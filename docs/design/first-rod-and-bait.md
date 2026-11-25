@@ -36,8 +36,8 @@ The bag's current supply contract cannot safely represent either path by togglin
 Physical sale and delivery remain separate work.
 
 Existing version-26 `StorePurchases` rows hold the reserved sales; no saved field,
-format, or migration is added. Reserved rows are retained beyond the normal lookback
-so an extended blocked crossing cannot erase a sale. Replay work grows with elapsed
+format, or migration is added. Reserved rows and other purchase rows needed to reproduce their deliveries are retained beyond the normal lookback
+so an extended blocked crossing cannot erase a sale or alter a past partial delivery. Replay work grows with elapsed
 days since the first retained reserved sale and purchase count, only when the day or
 purchases change. Reads within a settled day reuse the balance. A future compaction
 must retain the delivered balance and replay boundary atomically; simply dropping

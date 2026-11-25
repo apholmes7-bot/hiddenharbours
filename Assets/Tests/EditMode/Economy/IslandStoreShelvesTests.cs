@@ -260,6 +260,37 @@ namespace HiddenHarbours.Tests.Economy
         }
 
         [Test]
+        public void ReservedReplayRetainsOtherLinesThatAffectedAPastPartialDelivery()
+        {
+            var rods = Good("islandgood.test_rods", 10f, 10f, 10f, 0f);
+            var food = Good("islandgood.test_food", 10f, 10f, 10f, 0f);
+            IslandStoreShelves Make() => new IslandStoreShelves("shop.test_store",
+                new IslandStoreLedger(new[] { rods, food }, new MassVolume(12, 12),
+                    2, 4, Lookback, day => day == 2), new[]
+                {
+                    new IslandShelfLine { Id = Gas, Good = rods, UnitsPerItem = 1f,
+                        MaxOnShelf = 4, ShareOfGood = 0.1f, ReservedForSales = true },
+                    new IslandShelfLine { Id = Grocery, Good = food, UnitsPerItem = 1f, MaxOnShelf = 40 },
+                }, SecondsPerDay, Opens, Closes);
+            var shelves = Make();
+            for (int i = 0; i < 4; i++) Assert.IsTrue(shelves.TryTakeOne(Gas, At(0, Opens)));
+            for (int i = 0; i < 40; i++) Assert.IsTrue(shelves.TryTakeOne(Grocery, At(0, Opens)));
+            // Day 2 wants 24 rod units and 40 food units. The 12-unit load restores 0.75 rods.
+            // Erasing food sales would change the want to 44, restoring 1.09 rods from the same load.
+            Assert.That(shelves.CountAt(Gas, At(2, Opens)), Is.EqualTo(0));
+            double later = At(Lookback + 1, Opens);
+            Assert.That(shelves.CountAt(Gas, later), Is.EqualTo(0));
+            Assert.IsFalse(shelves.DropOldPurchases(later), "past delivery inputs are still needed");
+            Assert.That(shelves.CountAt(Gas, later), Is.EqualTo(0));
+            var rows = new List<StorePurchaseRowDto>();
+            shelves.ExportPurchases(rows);
+            Assert.That(rows.Count, Is.EqualTo(44));
+            var loaded = Make();
+            Assert.That(loaded.ImportPurchases(rows), Is.EqualTo(44));
+            Assert.That(loaded.CountAt(Gas, later), Is.EqualTo(0));
+        }
+
+        [Test]
         public void TwoBuyersShareTheReservedCount_AndARepeatedDeliveryReadCannotOverfillIt()
         {
             var lines = Lines();

@@ -186,10 +186,15 @@ namespace HiddenHarbours.Economy
         // Older draws can no longer reach any replay that starts at or after the day's lookback.
         private bool DropBefore(int oldestDay)
         {
+            // Other lines' purchases affect the load fraction on past deliveries too. Retain the
+            // complete replay input, including the back-room warmup before the oldest reserved sale.
+            for (int i = 0; i < _draws.Count; i++)
+                if (_reservedForSales[_draws[i].Line])
+                    oldestDay = Math.Min(oldestDay, _draws[i].Day - _ledger.LookbackDays);
             bool any = false;
             for (int i = _draws.Count - 1; i >= 0; i--)
             {
-                if (_draws[i].Day >= oldestDay || _reservedForSales[_draws[i].Line]) continue;
+                if (_draws[i].Day >= oldestDay) continue;
                 _draws.RemoveAt(i);
                 any = true;
             }
