@@ -53,18 +53,37 @@ namespace HiddenHarbours.Player
             bool on = config != null && config.MeshCatchInHand && _def != null;
             if (!on && _mesh == null) return false;
             _mesh ??= new HeldCatchMesh(_home, "LandedCatchMesh");
-            // From the free (left) hand, unless that hand is behind him at this facing: then the nearer one,
-            // so the fish he shows off is never hidden by his own body.
+            PickHand(config, figure);
+            float scale = config != null
+                ? HeldCatchMesh.ReadableScale(_def, _scale, config.HeldFishMinLengthPx)
+                : _scale;
+            return _mesh.TryDraw(config, _def, scale, _socket, 0, figure);
+        }
+
+        /// <summary>
+        /// Where the hand that will hold the fish is drawn this frame (world x, y), by the same pick of hand as
+        /// <see cref="TryDraw"/>: the point a lift out of the water should end at, so she arrives in the hand
+        /// that then holds her. False when the fish will not be drawn in a hand (the switch off, no mesh for
+        /// this catch, no mesh figure or no socket): the caller keeps its own hang point.
+        /// </summary>
+        public bool TryHandWorld(GameConfig config, IsoCharacterFigureRenderer figure, out Vector2 world)
+        {
+            world = default;
+            if (config == null || !config.MeshCatchInHand || _def == null) return false;
+            PickHand(config, figure);
+            return HeldCatchMesh.TrySocketWorld(figure, _socket, out world);
+        }
+
+        /// <summary>From the free (left) hand, unless that hand is behind him at this facing: then the nearer
+        /// one, so the fish he shows off is never hidden by his own body.</summary>
+        private void PickHand(GameConfig config, IsoCharacterFigureRenderer figure)
+        {
             string other = _socket == HeldPropSockets.LeftHandTool
                 ? HeldPropSockets.RightHandTool : HeldPropSockets.LeftHandTool;
             if (config != null && HeldCatchMesh.TrySocketDepth(figure, _socket, out float here)
                 && HeldCatchMesh.TrySocketDepth(figure, other, out float there))
                 _socket = HeldCatchMesh.NearerSocket(_socket, other, here, there,
                                                      config.HeldFishHandSwapDepthMeters);
-            float scale = config != null
-                ? HeldCatchMesh.ReadableScale(_def, _scale, config.HeldFishMinLengthPx)
-                : _scale;
-            return _mesh.TryDraw(config, _def, scale, _socket, 0, figure);
         }
 
         /// <summary>Stop drawing it (kept for the next landing).</summary>

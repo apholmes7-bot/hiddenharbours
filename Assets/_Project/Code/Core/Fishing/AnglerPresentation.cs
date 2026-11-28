@@ -112,6 +112,16 @@ namespace HiddenHarbours.Core
 
         /// <summary>The fish coming to his bait: her path, timing and look (all zero = none drawn).</summary>
         public AnglerApproachLook Approach;
+
+        /// <summary>
+        /// The cast's flight: how far into the release (0..1 of the cast beat) the rod has swept forward and the
+        /// line leaves its tip, and how high its end lobs above the straight path to the landing spot at the top
+        /// of the flight (m). Then, after touchdown, the seconds over which the line falls from its flying
+        /// tightness to its waiting sag.
+        /// </summary>
+        public float CastLeaveAt01;
+        public float CastArcHeightM;
+        public float CastSettleSeconds;
     }
 
     /// <summary>

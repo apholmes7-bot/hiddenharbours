@@ -254,10 +254,30 @@ namespace HiddenHarbours.Player
         public static bool TrySocketDepth(IsoCharacterFigureRenderer figure, string socket, out float depth)
         {
             depth = 0f;
+            if (!TrySocketPoint(figure, socket, out Vector3 world)) return false;
+            depth = world.z;
+            return true;
+        }
+
+        /// <summary>
+        /// Where <paramref name="socket"/> is drawn in the world (x, y) on the frame the figure last drew: the
+        /// point a held prop's grip is mounted at. False when the figure or the socket is not there.
+        /// </summary>
+        public static bool TrySocketWorld(IsoCharacterFigureRenderer figure, string socket, out Vector2 world)
+        {
+            world = default;
+            if (!TrySocketPoint(figure, socket, out Vector3 p)) return false;
+            world = new Vector2(p.x, p.y);
+            return true;
+        }
+
+        private static bool TrySocketPoint(IsoCharacterFigureRenderer figure, string socket, out Vector3 world)
+        {
+            world = default;
             if (figure == null || figure.SkinDef == null || figure.FacetTransform == null) return false;
             int bone = figure.SkinDef.IndexOfBone(socket);
             if (bone == CharacterSkinDef.NoBone || !figure.TryBonePoint(bone, out Vector3 p)) return false;
-            depth = figure.FacetTransform.TransformPoint(p).z;
+            world = figure.FacetTransform.TransformPoint(p);
             return true;
         }
 

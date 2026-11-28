@@ -242,6 +242,44 @@ namespace HiddenHarbours.Player
             return Mathf.Max(0f, arcHeightM) * 4f * t * (1f - t);
         }
 
+        /// <summary>
+        /// <paramref name="world"/> rounded to the nearest point of an art grid of
+        /// <paramref name="pixelsPerUnit"/> pixels per metre (a sprite placed there puts its pixels on the
+        /// grid's); unchanged for a grid of 0 or less. Pure.
+        /// </summary>
+        public static Vector2 SnapToArtGrid(Vector2 world, float pixelsPerUnit)
+        {
+            if (!(pixelsPerUnit > 0f)) return world;
+            return new Vector2(Mathf.Round(world.x * pixelsPerUnit) / pixelsPerUnit,
+                               Mathf.Round(world.y * pixelsPerUnit) / pixelsPerUnit);
+        }
+
+        /// <summary>
+        /// How far along its flight a cast line's end is, 0..1, <paramref name="release01"/> into the release:
+        /// held at the rod tip until the rod has swept forward (<paramref name="leaveAt01"/>), then out to the
+        /// landing spot, arriving as the release ends. Never decreasing. Pure.
+        /// </summary>
+        public static float CastFlight01(float release01, float leaveAt01)
+        {
+            float p = Mathf.Clamp01(release01);
+            float leave = Mathf.Clamp01(leaveAt01);
+            if (leave >= 1f) return p >= 1f ? 1f : 0f;
+            return p <= leave ? 0f : (p - leave) / (1f - leave);
+        }
+
+        /// <summary>
+        /// Where a cast line's end is in its flight: from the rod <paramref name="tip"/> to the
+        /// <paramref name="landing"/> spot along the straight path, lobbed up by <see cref="ArcLift"/>, so it
+        /// leaves the tip at 0 and touches down on the landing spot at 1. Pure.
+        /// </summary>
+        public static Vector2 CastFlightPoint(Vector2 tip, Vector2 landing, float flight01, float arcHeightM)
+        {
+            float t = Mathf.Clamp01(flight01);
+            Vector2 p = Vector2.Lerp(tip, landing, t);
+            p.y += ArcLift(t, arcHeightM);
+            return p;
+        }
+
         /// <summary>The deep fish's shadow offset from the line's entry point: a flattened circle (the
         /// ¾ iso view squashes y). Pure.</summary>
         public static Vector2 ShadowOffset(float thetaRad, float radiusM, float ySquash01)
