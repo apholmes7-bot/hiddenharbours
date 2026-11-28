@@ -40,7 +40,7 @@ namespace HiddenHarbours.Player
         private CharacterFigurePresenter _figure;
         private SpriteRenderer _bodySr, _fishSr, _splashSr, _approachSr, _bedShadowSr;
         private float _approachHeading;
-        private Vector2 _landFrom;      // the water point she was last drawn at in the surface fight
+        private Vector2 _landFrom;      // the line end last drawn to her in the surface fight
         private bool _landFromSet;
         private bool _underDrawn;      // this frame's fish under the water is drawn, at _underWorld
         private Vector2 _underWorld;
@@ -78,6 +78,12 @@ namespace HiddenHarbours.Player
         public SpriteRenderer BedShadowRenderer => _bedShadowSr;
         public SurfacedFishDrawer Fish => _fish;
         public LandedCatchHold Land => _land;
+
+        /// <summary>Where the landed fish was on the last drawn frame: on the line (hanging by her mouth from
+        /// the line's end) or in his hand, as the held mesh; both false when she was drawn neither way (not
+        /// landed, or the sprite fallback). For tests and plates.</summary>
+        public bool LandedOnLine { get; private set; }
+        public bool LandedInHand { get; private set; }
 
         /// <summary>Feed him from <paramref name="stand"/>. A new stand starts with no history.</summary>
         public void Bind(IAnglerStand stand)
@@ -183,7 +189,8 @@ namespace HiddenHarbours.Player
         }
 
         /// <summary>
-        /// LANDED, ON THE LINE: over <see cref="FishFeelSettings.LandLiftTravelSeconds"/> she travels hanging
+        /// LANDED AS A SPRITE, the fallback when <see cref="TryLandMesh"/> cannot draw her as the held mesh.
+        /// Over <see cref="FishFeelSettings.LandLiftTravelSeconds"/> she travels hanging
         /// head-up from the water point where she left it INTO THE HAND that will hold her
         /// (<see cref="LandedCatchHold.TryHandWorld"/>, read off his figure as it is drawn this frame), in front
         /// (the rod's over-fisher rung); there the held fish takes over, in his hand. False from then on.
@@ -215,6 +222,40 @@ namespace HiddenHarbours.Player
             return true;
         }
 
+        /// <summary>
+        /// LANDED, AS THE HELD MESH THROUGHOUT: she leaves the water hanging head-up by her mouth from the line's
+        /// end, rises to hang under the rod tip and is swung in to his free hand, which takes her at
+        /// <see cref="AnglerLook.LandTakeSeconds"/> (<see cref="RodPresenterMath.LandOnLinePoint"/>); from that
+        /// frame she is held by the jaw in that hand, the same mesh at the same size and turn, so the take does
+        /// not pop. The hand is chosen on the first landed frame and kept to the end of the landing. False (the
+        /// sprite path then) when she cannot be a mesh: no mesh figure, no held mesh for the catch, the switch
+        /// off. <paramref name="mouth"/> is where the line ends.
+        /// </summary>
+        private bool TryLandMesh(float seconds, in AnglerLook look, Vector2 tip, out Vector2 mouth, out bool onLine)
+        {
+            mouth = tip;
+            onLine = false;
+            GameConfig config = GameServices.Config;
+            IsoCharacterFigureRenderer figure = _figure != null ? _figure.AshoreFigure : null;
+            _land.StartFromFreeHand();   // a fresh pick (not yet locked) starts from the free hand
+            if (figure == null || !_land.TryHandWorld(config, figure, out Vector2 hand)) return false;
+            _land.HandLocked = true;   // chosen now, kept through the turn
+            onLine = look.LandTakeSeconds > 0f && seconds < look.LandTakeSeconds;
+            Vector2 at = hand;
+            float swing = 0f;
+            if (onLine)
+            {
+                Vector2 underTip = tip - new Vector2(0f, look.LandHookDropM);
+                at = RodPresenterMath.LandOnLinePoint(_landFromSet ? _landFrom : underTip, underTip, hand, seconds,
+                                                      look.LandTakeSeconds, look.LandUnderTipAt01);
+                swing = RodPresenterMath.LandSwingDegrees(seconds, look.LandTakeSeconds, look.LandSwingDegrees,
+                                                          look.LandSwingHz);
+            }
+            if (!_land.TryDrawHeldUp(config, figure, onLine, at, swing)) return false;
+            mouth = _land.Mesh.MouthWorld;
+            return true;
+        }
+
         /// <summary>Her renderer at the look's whole-number fish scale, whatever the parent's scale.</summary>
         private void ScaleFish(int scale)
         {
@@ -231,13 +272,16 @@ namespace HiddenHarbours.Player
             Vector2 tip = rod ? _figure.WorkPropTipWorld : angler;
 
             Vector2 far = tip;
-            bool hanging = false;
+            bool hanging = false, landMesh = false, onLine = false;
             if (s.Phase == FishingPhase.FightSurface)
             {
                 _landFrom = angler + new Vector2(s.FishOffsetX, s.FishOffsetY);   // where she will leave the water
                 _landFromSet = true;
             }
             else if (s.Phase != FishingPhase.Landed) _landFromSet = false;
+            // The hand is chosen afresh on the first landed frame, or on any frame that does not follow the last
+            // (a seek), so the same instant always holds her in the same hand.
+            if (s.Phase != FishingPhase.Landed || !consecutive) _land.HandLocked = false;
             if ((show & RodElements.FishSurface) != 0)
             {
                 float dt = consecutive ? (float)(now - _lastNow) : 0f;
@@ -260,6 +304,16 @@ namespace HiddenHarbours.Player
                     far = angler + new Vector2(s.FishOffsetX, s.FishOffsetY);
                 }
                 if (_fishSr.enabled) ScaleFish(scale);
+                // She leaves the water from where the line was last drawn to her, not from her logical point:
+                // the first landed frame starts at the same line end, so the exit does not jump.
+                if (s.Phase == FishingPhase.FightSurface) _landFrom = far;
+            }
+            else if (s.Phase == FishingPhase.Landed && TryLandMesh(seconds, in look, tip, out Vector2 mouth, out onLine))
+            {
+                // On the line or in his hand, always the mesh: never a sprite, never on her own.
+                _fish.Hide();
+                landMesh = true;
+                far = mouth;
             }
             else if (s.Phase == FishingPhase.Landed && TryHang(seconds, in look, angler, tip, out Vector2 grip))
             {
@@ -285,16 +339,21 @@ namespace HiddenHarbours.Player
             }
 
             LineFarEnd = far;
+            LandedOnLine = landMesh && onLine;
+            LandedInHand = landMesh && !onLine;
 
-            if ((show & RodElements.HeldFish) != 0 && !hanging)
+            if (landMesh) { }   // drawn above
+            else if ((show & RodElements.HeldFish) != 0 && !hanging)
             {
                 GameConfig config = GameServices.Config;
                 if (!_land.Wants(config) || !_land.TryDraw(config, _figure != null ? _figure.AshoreFigure : null))
                     _land.Hide();
+                else LandedInHand = s.Phase == FishingPhase.Landed;
             }
             else _land.Hide();
 
-            DrawsLine = rod && ((show & RodElements.Line) != 0 || hanging);
+            // Landed as the mesh, the hook is still in her mouth: the line runs to it, on the line and in hand.
+            DrawsLine = rod && ((show & RodElements.Line) != 0 || hanging || landMesh);
             if (DrawsLine)
             {
                 RodLineLook line = look.Line;
@@ -305,6 +364,12 @@ namespace HiddenHarbours.Player
                 // Just landed from the cast, the line falls from its flying tightness to its waiting sag.
                 float settle = s.Phase == FishingPhase.Waiting && look.CastSettleSeconds > 0f
                     ? Mathf.Clamp01(seconds / look.CastSettleSeconds) : 1f;
+                // Her weight on it, she hangs from a tight line; once she is in hand it falls back to its sag
+                // (the same settle, from the take).
+                if (landMesh)
+                    settle = onLine ? 0f
+                           : look.CastSettleSeconds > 0f
+                               ? Mathf.Clamp01((seconds - look.LandTakeSeconds) / look.CastSettleSeconds) : 1f;
                 _strand.Render(tip, far, in s, in line, in feel, RodPresenterMath.FightLoad01(s.RodBend01, s.Tension01),
                                0f, seconds, sorted, order, settle);
                 _lastFar = far;
@@ -456,7 +521,8 @@ namespace HiddenHarbours.Player
             if (_bedShadowSr != null) _bedShadowSr.enabled = false;
             _underDrawn = false;
             _landFromSet = false;
-            _land?.Hide();
+            LandedOnLine = LandedInHand = false;
+            if (_land != null) { _land.Hide(); _land.HandLocked = false; }
         }
 
         private void HideAll()

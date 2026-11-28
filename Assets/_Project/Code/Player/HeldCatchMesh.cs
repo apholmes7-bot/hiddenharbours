@@ -116,9 +116,116 @@ namespace HiddenHarbours.Player
             }
             LastRefusal = r;
             Drawing = r == Refusal.None;
+            HeldUp = false;
             if (Drawing) KeepReach(figure);
             else Hide();
             return Drawing;
+        }
+
+        /// <summary>True when the last draw was held up by the jaw (<see cref="TryDrawHeldUp"/>), false for the
+        /// rig's own tail-hung pose.</summary>
+        public bool HeldUp { get; private set; }
+
+        /// <summary>The fish's mouth in the world this frame (the end it is held up by, and the line's end while
+        /// it is on the line); the grip when nothing is drawn.</summary>
+        public Vector2 MouthWorld => _renderer != null && Drawing ? (Vector2)_renderer.TipWorld : GripWorld;
+
+        /// <summary>The figure-frame rotation of the last draw (the head-up flip with its swing). For tests.</summary>
+        public Quaternion MountRotationLocal { get; private set; } = Quaternion.identity;
+
+        private HeldPropMeshDef _flipDef;
+        private Quaternion _flip = Quaternion.identity;
+
+        /// <summary>
+        /// <b>The fish held up the way a fisherman holds one up</b>: by the jaw, head up, the body hanging below
+        /// the hand (the baked pose turned end over end in its own plane, so the same side faces the camera).
+        /// <paramref name="onLine"/> false: the mouth at <paramref name="socket"/>, in the hand. True: the mouth at
+        /// <paramref name="mouthWorld"/> (the line's end, world x, y; at the hand's depth), swung
+        /// <paramref name="swingDegrees"/> in the picture about the mouth. The same size and turn either way, so
+        /// the moment the hand takes her off the line is the same picture. Otherwise as <see cref="TryDraw"/>.
+        /// </summary>
+        public bool TryDrawHeldUp(GameConfig config, HeldPropMeshDef def, float scale, string socket,
+                                  IsoCharacterFigureRenderer figure, bool onLine, Vector2 mouthWorld, float swingDegrees)
+        {
+            Refusal r = Resolve(config, def, socket, figure, out Vector3 hand);
+            if (r == Refusal.None && !EnsureRenderer(config, def, scale, figure)) r = Refusal.BuildFailed;
+            Vector3 mouthLocal = hand;
+            Quaternion rot = Quaternion.identity;
+            if (r == Refusal.None)
+            {
+                Transform facet = figure.FacetTransform;
+                if (onLine && facet != null)
+                    mouthLocal = hand + LocalOffsetFor(facet.localToWorldMatrix,
+                                                       mouthWorld - (Vector2)facet.TransformPoint(hand));
+                rot = HeadUpFlip(def, _renderer.TipLocal);
+                if (onLine && facet != null && Mathf.Abs(swingDegrees) > 1e-4f)
+                {
+                    Matrix4x4 m = facet.localToWorldMatrix;
+                    Vector3 axis = facet.worldToLocalMatrix.MultiplyVector(Vector3.forward);
+                    if (axis.sqrMagnitude > 1e-12f)
+                        rot = Quaternion.AngleAxis((m.determinant < 0f ? -1f : 1f) * swingDegrees, axis.normalized) * rot;
+                }
+                // The mouth (the mesh's far end from its tail grip) is put at the point it is held by.
+                if (!_renderer.Mount(figure, mouthLocal - rot * _renderer.TipLocal, rot)) r = Refusal.NoMeshFigure;
+            }
+            LastRefusal = r;
+            Drawing = r == Refusal.None;
+            HeldUp = Drawing;
+            MountRotationLocal = rot;
+            if (Drawing) KeepReach(figure, (mouthLocal - hand).magnitude);
+            else Hide();
+            return Drawing;
+        }
+
+        /// <summary>
+        /// The figure-frame offset whose picture is <paramref name="worldDelta"/> (world x, y) under
+        /// <paramref name="localToWorld"/>: solved in the two figure axes that span the picture best, the third
+        /// left alone. Zero when the frame is degenerate. Pure.
+        /// </summary>
+        public static Vector3 LocalOffsetFor(Matrix4x4 localToWorld, Vector2 worldDelta)
+        {
+            Vector3 ax = localToWorld.MultiplyVector(Vector3.right);
+            Vector3 ay = localToWorld.MultiplyVector(Vector3.up);
+            Vector3 az = localToWorld.MultiplyVector(Vector3.forward);
+            float dxy = ax.x * ay.y - ax.y * ay.x, dxz = ax.x * az.y - ax.y * az.x, dyz = ay.x * az.y - ay.y * az.x;
+            float axy = Mathf.Abs(dxy), axz = Mathf.Abs(dxz), ayz = Mathf.Abs(dyz);
+            if (axy >= axz && axy >= ayz && axy > 1e-9f)
+                return new Vector3((worldDelta.x * ay.y - worldDelta.y * ay.x) / dxy,
+                                   (ax.x * worldDelta.y - ax.y * worldDelta.x) / dxy, 0f);
+            if (axz >= ayz && axz > 1e-9f)
+                return new Vector3((worldDelta.x * az.y - worldDelta.y * az.x) / dxz, 0f,
+                                   (ax.x * worldDelta.y - ax.y * worldDelta.x) / dxz);
+            if (ayz > 1e-9f)
+                return new Vector3(0f, (worldDelta.x * az.y - worldDelta.y * az.x) / dyz,
+                                   (ay.x * worldDelta.y - ay.y * worldDelta.x) / dyz);
+            return Vector3.zero;
+        }
+
+        /// <summary>
+        /// The half turn that stands a tail-hung fish on its head: about the mesh's thinnest side (squared off
+        /// its length, grip to <paramref name="tipLocal"/>), so its length reverses and the same flank still
+        /// faces out. Kept per def. Identity for a mesh with no length.
+        /// </summary>
+        private Quaternion HeadUpFlip(HeldPropMeshDef def, Vector3 tipLocal)
+        {
+            if (ReferenceEquals(def, _flipDef)) return _flip;
+            _flipDef = def;
+            _flip = HeadUpFlip(def != null && def.Mesh != null ? def.Mesh.bounds.size : Vector3.one,
+                               tipLocal - (def != null ? def.GripLocalMeters : Vector3.zero));
+            return _flip;
+        }
+
+        /// <summary>The half turn about the thinnest of <paramref name="boundsSize"/>'s axes, squared off
+        /// <paramref name="length"/>: it sends the length to its reverse. Pure.</summary>
+        public static Quaternion HeadUpFlip(Vector3 boundsSize, Vector3 length)
+        {
+            if (length.sqrMagnitude < 1e-12f) return Quaternion.identity;
+            Vector3 thin = boundsSize.x <= boundsSize.y && boundsSize.x <= boundsSize.z ? Vector3.right
+                         : boundsSize.y <= boundsSize.z ? Vector3.up : Vector3.forward;
+            Vector3 l = length.normalized;
+            Vector3 axis = thin - Vector3.Dot(thin, l) * l;
+            if (axis.sqrMagnitude < 1e-8f) axis = Vector3.Cross(l, Mathf.Abs(l.y) < 0.9f ? Vector3.up : Vector3.right);
+            return Quaternion.AngleAxis(180f, axis.normalized);
         }
 
         /// <summary>
@@ -359,13 +466,23 @@ namespace HiddenHarbours.Player
 
         /// <summary>The figure's overlay is padded by the fish's reach while it is drawn (its own claim,
         /// beside a rod's), and given back when it is not.</summary>
-        private void KeepReach(IsoCharacterFigureRenderer figure)
+        private void KeepReach(IsoCharacterFigureRenderer figure) => KeepReach(figure, 0f);
+
+        /// <summary>The pad, plus <paramref name="offHandMetres"/> when the fish is drawn off the hand (on the
+        /// line), rounded up to <see cref="ReachStepMetres"/> so a fish swinging in does not re-write the
+        /// overlay every frame.</summary>
+        private void KeepReach(IsoCharacterFigureRenderer figure, float offHandMetres)
         {
             if (!ReferenceEquals(figure, _reachFigure) && _reachFigure != null)
                 _reachFigure.SetHeldReachMetres(_reachClaimant, 0f);
             _reachFigure = figure;
-            if (figure != null && _renderer != null)
-                figure.SetHeldReachMetres(_reachClaimant, _renderer.TipLocal.magnitude);
+            if (figure == null || _renderer == null) return;
+            float reach = _renderer.TipLocal.magnitude;
+            if (HeldUp) reach = Mathf.Ceil((reach + Mathf.Max(0f, offHandMetres)) / ReachStepMetres) * ReachStepMetres;
+            figure.SetHeldReachMetres(_reachClaimant, reach);
         }
+
+        /// <summary>The step a fish's pad off the hand is rounded up to (m): overlay bookkeeping, not a tunable.</summary>
+        private const float ReachStepMetres = 0.25f;
     }
 }

@@ -280,49 +280,65 @@ namespace HiddenHarbours.Tests.PlayMode
             Debug.Log($"[{PlateDir}] landing water point {waterPoint} (feet {feet}): " +
                       (onHim ? "inside his figure, no rings" : "clear of him, rings"));
 
-            // 4c. Out of the water she rides the line up into his hand, whole and in front of him, head-up by the
-            //     gill, getting nearer his hand all the way.
-            double liftEnd = s.LandStart + LandFeel().LandLiftTravelSeconds;
-            yield return StepThrough(s.LandStart + 0.1d, s.LandStart + 0.5d * LandFeel().LandLiftTravelSeconds);
+            // 4c. Out of the water she rides the line, the held mesh hanging head-up by her mouth from the line's
+            //     end: no sprite, and getting nearer his hand all the way to the take.
+            AnglerLook look = _basil.Look;
+            double take = s.LandStart + look.LandTakeSeconds;
+            yield return StepThrough(s.LandStart + 0.1d, s.LandStart + 0.5d * look.LandTakeSeconds);
             AssertInSession(FishingPhase.Landed);
-            Assert.IsTrue(_angler.FishRenderer.enabled, "she is not seen on the line as she is lifted");
-            Assert.Greater(_angler.FishRenderer.sortingOrder, _basil.GetComponent<SpriteRenderer>().sortingOrder,
-                           "lifted, she hangs in front of him");
-            StringAssert.Contains("_gill", _angler.FishRenderer.sprite.name, "she does not hang head-up by the gill");
-            Assert.IsFalse(_angler.Land?.Mesh != null && _angler.Land.Mesh.Drawing,
-                           "she is in his hand while she still rides the line");
+            Assert.IsTrue(_angler.LandedOnLine, "she is not on the line as she is lifted");
+            Assert.IsFalse(_angler.FishRenderer.enabled, "a fish sprite is drawn on the line");
+            Assert.IsTrue(_angler.Land.Mesh != null && _angler.Land.Mesh.Drawing && _angler.Land.Mesh.HeldUp,
+                          "she is not the held mesh, head-up, on the line");
+            Assert.LessOrEqual(Vector2.Distance(_angler.LineFarEnd, _angler.Land.Mesh.MouthWorld), 1e-3f,
+                               "she does not hang from the line's end by her mouth");
             Assert.IsTrue(HeldCatchMesh.TrySocketWorld(_figure.AshoreFigure, _angler.Land.Socket, out Vector2 handMid),
                           "harness: his hand socket is not drawn");
             float midToHand = Vector2.Distance(_angler.LineFarEnd, handMid);
-            yield return StepThrough(s.LandStart + 0.5d * LandFeel().LandLiftTravelSeconds + StepSeconds, liftEnd - StepSeconds);
+            yield return StepThrough(s.LandStart + 0.5d * look.LandTakeSeconds + StepSeconds, take - StepSeconds);
             Assert.IsTrue(HeldCatchMesh.TrySocketWorld(_figure.AshoreFigure, _angler.Land.Socket, out Vector2 handLate));
             Assert.Less(Vector2.Distance(_angler.LineFarEnd, handLate), midToHand + 1e-3f,
-                        "the lift is not carrying her to his hand");
+                        "the line is not carrying her to his hand");
 
-            // 5. The landing: past the lift, the fish is in his hand, held at the hand's own anchor.
-            double land = s.LandStart + LandedSeen(s) + 0.3d;
+            // 4d. EVERY frame of the landing at 60 fps: never a floating fish (seen but neither on the line nor in
+            //     his hand), never a sprite, the mouth on the line's end or in his hand, and no pop at the take.
+            yield return EveryLandedFrame(s);
+
+            // 5. The landing: past the take, the fish is in his hand, held up by the jaw at the hand's own anchor.
+            double land = s.LandStart + LandedSeen(s) + 0.15d;
             yield return SeekAndDraw(land);
             AssertInSession(FishingPhase.Landed);
             Assert.IsNotNull(_angler.Land?.Mesh, "the landed fish's mesh was never made");
-            Assert.IsTrue(_angler.Land.Mesh.Drawing, "the landed fish is not in his hand");
+            Assert.IsTrue(_angler.Land.Mesh.Drawing && _angler.LandedInHand, "the landed fish is not in his hand");
             Assert.IsFalse(_angler.FishRenderer.enabled, "a second fish is drawn beside the one in his hand");
             Assert.IsTrue(HeldCatchMesh.TrySocketWorld(_figure.AshoreFigure, _angler.Land.Socket, out Vector2 hand),
                           "harness: his hand socket is not drawn");
-            Assert.LessOrEqual(Vector2.Distance(_angler.Land.Mesh.GripWorld, hand), 1e-3f,
-                               "the fish is not held at his hand's anchor");
+            Assert.LessOrEqual(Vector2.Distance(_angler.Land.Mesh.MouthWorld, hand), 1e-3f,
+                               "the fish is not held by the jaw at his hand's anchor");
             Assert.AreEqual("land", _figure.AshoreFigure != null ? _figure.AshoreFigure.DrawnStateKey : null,
                             "his figure is not on the land beat");
 
-            // 5b. The show-catch beat: turned round to the camera, the fish still in his hand.
+            // 5b. The show-catch beat: stepping round on his feet, then turned to the camera holding it up.
             AnglerScript script = s.Script;
-            double shown = s.LandStart + script.LandLiftSeconds + script.ShowCatchTurnSeconds + 0.2d;
+            ShowCatchScript beat = script.ShowCatch;
+            double beatStart = s.LandStart + script.LandLiftSeconds;
+            yield return SeekAndDraw(beatStart + 0.5d * beat.TurnSeconds);
+            AssertInSession(FishingPhase.Landed);
+            Assert.AreEqual(CharacterSkinStateMap.Walk, _figure.AshoreFigure != null ? _figure.AshoreFigure.DrawnStateKey : null,
+                            "he does not step round on his feet");
+            Assert.That(_basil.Beat.ShowCatchTurn01, Is.InRange(0.25f, 0.75f), "half way through the turn he is not half round");
+            Assert.IsTrue(_angler.LandedInHand, "stepping round, the fish is not in his hand");
+            Shoot("5a-stepping-round");
+            double shown = beatStart + beat.TurnSeconds + beat.RaiseSeconds + 0.5d * beat.ShowSeconds;
             yield return SeekAndDraw(shown);
             AssertInSession(FishingPhase.Landed);
             Assert.AreEqual(1f, _basil.Beat.ShowCatchTurn01, 1e-4f, "he is not turned round to show the catch");
             Assert.AreEqual(0f, Mathf.Abs(Mathf.DeltaAngle(_basil.GetComponent<IsoCharacterSprite>().HeadingDegrees,
                                                             _basil.Beat.FacingDegrees)), 0.5f,
                             "his sprite does not face the way the show-catch beat turns him");
-            Assert.IsTrue(_angler.Land.Mesh.Drawing, "turned round, the fish is not in his hand");
+            Assert.AreEqual("land", _figure.AshoreFigure != null ? _figure.AshoreFigure.DrawnStateKey : null,
+                            "he does not raise it to show it");
+            Assert.IsTrue(_angler.Land.Mesh.Drawing && _angler.LandedInHand, "turned round, the fish is not in his hand");
             Shoot("5b-show-catch");
             yield return SeekAndDraw(land);
             Shoot("5-land");
@@ -916,10 +932,105 @@ namespace HiddenHarbours.Tests.PlayMode
         private static FishFeelSettings LandFeel() =>
             GameServices.Config != null ? GameServices.Config.FishFeel : FishFeelSettings.Default;
 
-        /// <summary>How long into the landing she is on the line (the lift into his hand) or being lifted by the
-        /// activity, whichever is longer: past it she is in his hand.</summary>
-        private static double LandedSeen(Session s) =>
-            Mathf.Max(s.Script.LandLiftSeconds, LandFeel().LandLiftTravelSeconds);
+        /// <summary>How long into the landing she is on the line: past it (his hand's take) she is in his hand.</summary>
+        private double LandedSeen(Session s) => _basil.Look.LandTakeSeconds;
+
+        /// <summary>Tolerances for the take: how far her mouth may move and turn in one 60 fps frame across it
+        /// (his hand's own motion is well inside both), test bookkeeping.</summary>
+        private const float TakeStepMetres = 0.06f, TakeStepDegrees = 3f;
+
+        /// <summary>How far her mouth may move in any one 60 fps frame of the landing, the water exit included.
+        /// The figure is drawn on whole clip frames (pose to pose, the pixel look), so one frame of the landing
+        /// clip can carry his hand up to about 0.15 m as the arm comes up; a cut between clips (an arm jumping
+        /// from overhead to his side, 0.3 to 0.7 m) or an exit from the wrong point (0.4 m) is well past it.
+        /// Test bookkeeping.</summary>
+        private const float LandStepMetres = 0.16f;
+
+        /// <summary>
+        /// Every 60 fps frame of the landing: the fish is drawn only on the line or in his hand (a count of 0
+        /// frames otherwise, asserted), never as a sprite; on the line her mouth is the line's end, in hand it is
+        /// on his hand's anchor; across the take her mouth, turn and size do not jump; and no frame, from the
+        /// last one in the water to the end, moves her mouth more than <see cref="LandStepMetres"/>, so neither
+        /// the exit nor a change of clip as he steps round to show her pops.
+        /// </summary>
+        private IEnumerator EveryLandedFrame(Session s)
+        {
+            const double frame = 1d / 60d;
+            int floating = 0, sprites = 0, onLine = 0, inHand = 0, takes = 0;
+            bool lastOnLine = false, have = false;
+            Vector2 lastMouth = default;
+            Quaternion lastRot = Quaternion.identity;
+            float lastScale = 0f;
+            double end = s.LandStart + s.Script.LandSeconds - 0.05d;
+            // The last frame in the water: where the line ends there is where she leaves it from.
+            _clock.SeekTo(s.LandStart - 0.5d * frame);
+            yield return null;
+            Assert.IsTrue(_basil.TryGetAnglerState(out FishingState before, out _) && before.Phase == FishingPhase.FightSurface,
+                          "harness: the frame before the landing is not the surface fight");
+            Vector2 exitFrom = _angler.LineFarEnd;
+            bool first = true;
+            float maxStep = 0f;
+            double maxStepAt = 0d;
+            for (double t = s.LandStart + 0.5d * frame; t < end; t += frame)
+            {
+                _clock.SeekTo(t);
+                yield return null;   // never WaitForEndOfFrame in batchmode
+                if (!_basil.TryGetAnglerState(out FishingState fs, out _) || fs.Phase != FishingPhase.Landed) continue;
+                HeldCatchMesh mesh = _angler.Land?.Mesh;
+                bool meshOn = mesh != null && mesh.Drawing;
+                bool seen = meshOn || _angler.FishRenderer.enabled;
+                if (_angler.FishRenderer.enabled) sprites++;
+                if (seen && !_angler.LandedOnLine && !_angler.LandedInHand) floating++;
+                if (!meshOn) { have = false; continue; }
+                Vector2 mouth = mesh.MouthWorld;
+                if (first)
+                {
+                    first = false;
+                    Assert.LessOrEqual(Vector2.Distance(mouth, exitFrom), LandStepMetres,
+                                       "she jumps as she leaves the water: not from where the line was drawn to her");
+                }
+                if (have && Vector2.Distance(mouth, lastMouth) > maxStep)
+                {
+                    maxStep = Vector2.Distance(mouth, lastMouth);
+                    maxStepAt = t - s.LandStart;
+                }
+                if (_angler.LandedOnLine)
+                {
+                    onLine++;
+                    Assert.LessOrEqual(Vector2.Distance(mouth, _angler.LineFarEnd), 1e-3f,
+                                       $"at +{t - s.LandStart:0.000}s she is off the line's end");
+                }
+                else
+                {
+                    inHand++;
+                    Assert.IsTrue(HeldCatchMesh.TrySocketWorld(_figure.AshoreFigure, _angler.Land.Socket, out Vector2 h));
+                    Assert.LessOrEqual(Vector2.Distance(mouth, h), 1e-3f, $"at +{t - s.LandStart:0.000}s she is not in his hand");
+                    if (have && lastOnLine)
+                    {
+                        takes++;
+                        Assert.LessOrEqual(Vector2.Distance(mouth, lastMouth), TakeStepMetres, "she pops as his hand takes her");
+                        Assert.LessOrEqual(Quaternion.Angle(mesh.MountRotationLocal, lastRot), TakeStepDegrees,
+                                           "she turns as his hand takes her");
+                        Assert.AreEqual(lastScale, mesh.Scale, 1e-6f, "she changes size as his hand takes her");
+                    }
+                }
+                if (have && !lastOnLine && _angler.LandedOnLine)
+                    Assert.Fail($"at +{t - s.LandStart:0.000}s she went back on the line from his hand");
+                lastOnLine = _angler.LandedOnLine;
+                lastMouth = mouth;
+                lastRot = mesh.MountRotationLocal;
+                lastScale = mesh.Scale;
+                have = true;
+            }
+            Debug.Log($"[{PlateDir}] every landed frame: {onLine} on the line, {inHand} in hand, {takes} take(s), " +
+                      $"{floating} floating, {sprites} sprite, largest frame step {maxStep:0.000} m at +{maxStepAt:0.000}s");
+            Assert.AreEqual(0, floating, "frames with the fish seen but neither on the line nor in his hand");
+            Assert.AreEqual(0, sprites, "frames with the fish drawn as a sprite through the landing");
+            Assert.Greater(onLine, 0, "she was never on the line");
+            Assert.Greater(inHand, 0, "she was never in his hand");
+            Assert.AreEqual(1, takes, "the hand did not take her exactly once");
+            Assert.LessOrEqual(maxStep, LandStepMetres, $"she jumps {maxStep:0.000} m in one frame at +{maxStepAt:0.000}s of the landing");
+        }
 
         /// <summary>The contact strip: every this many frames of the clock's step.</summary>
         private const int ContactStride = 4;

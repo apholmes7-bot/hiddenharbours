@@ -37,6 +37,38 @@ namespace HiddenHarbours.Player
                 ? catchArt.HeldMeshFor(fishId, catchArt.SizedKindFor(fishId, weightKg), out _scale)
                 : null;
             _socket = HeldPropSockets.LeftHandTool;
+            HandLocked = false;
+        }
+
+        /// <summary>While true the hand is kept as it is (no swap to the nearer one): the caller locks it for a
+        /// landing once the hand has been chosen, so the fish never jumps hands while he turns to show it.
+        /// <see cref="Resolve"/> unlocks it.</summary>
+        public bool HandLocked { get; set; }
+
+        /// <summary>Start the hand's pick again from the free (left) hand, so a pick made fresh (a landing seen
+        /// from its first frame, or sought into) is a function of the pose alone, not of the last landing.</summary>
+        public void StartFromFreeHand()
+        {
+            if (!HandLocked) _socket = HeldPropSockets.LeftHandTool;
+        }
+
+        /// <summary>
+        /// Draw the fish held up by the jaw (<see cref="HeldCatchMesh.TryDrawHeldUp"/>): in the hand, or with
+        /// <paramref name="onLine"/> on the line, its mouth at <paramref name="mouthWorld"/>, swung
+        /// <paramref name="swingDegrees"/>. False draws nothing.
+        /// </summary>
+        public bool TryDrawHeldUp(GameConfig config, IsoCharacterFigureRenderer figure, bool onLine,
+                                  Vector2 mouthWorld, float swingDegrees)
+        {
+            if (config == null || !config.MeshCatchInHand || _def == null)
+            {
+                Hide();
+                return false;
+            }
+            _mesh ??= new HeldCatchMesh(_home, "LandedCatchMesh");
+            PickHand(config, figure);
+            float scale = HeldCatchMesh.ReadableScale(_def, _scale, config.HeldFishMinLengthPx);
+            return _mesh.TryDrawHeldUp(config, _def, scale, _socket, figure, onLine, mouthWorld, swingDegrees);
         }
 
         /// <summary>Would <see cref="TryDraw"/> do anything: the switch is on and there is a mesh for
@@ -78,6 +110,7 @@ namespace HiddenHarbours.Player
         /// one, so the fish he shows off is never hidden by his own body.</summary>
         private void PickHand(GameConfig config, IsoCharacterFigureRenderer figure)
         {
+            if (HandLocked) return;
             string other = _socket == HeldPropSockets.LeftHandTool
                 ? HeldPropSockets.RightHandTool : HeldPropSockets.LeftHandTool;
             if (config != null && HeldCatchMesh.TrySocketDepth(figure, _socket, out float here)

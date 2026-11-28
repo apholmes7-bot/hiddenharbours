@@ -43,12 +43,11 @@ namespace HiddenHarbours.Core
         /// session the tide is re-read at the bobber, in game seconds (0 = never mid-session).</summary>
         public float LongCastReachM, MinBobberDepthM, WaterRecheckSeconds;
 
-        /// <summary>The show-catch beat of the landing: once the lift is over (<see cref="LandLiftSeconds"/>) he
-        /// turns by <see cref="ShowCatchTurnDegrees"/> off his station's heading (signed, clockwise; 180 turns
-        /// a man looking out to sea round to the camera) over <see cref="ShowCatchTurnSeconds"/>, holds the
-        /// fish up, and turns back over the last <see cref="ShowCatchTurnSeconds"/> of <see cref="LandSeconds"/>.
-        /// A zero turn time is no turn.</summary>
-        public float ShowCatchTurnDegrees, ShowCatchTurnSeconds;
+        /// <summary>The show-catch beat of the landing (<see cref="ShowCatchBeat"/>): once the lift is over
+        /// (<see cref="LandLiftSeconds"/>) he steps round, raises the fish to the camera, holds it up, lowers it
+        /// and steps back, inside <see cref="LandSeconds"/>. Off (<see cref="ShowCatchScript.Enabled"/>), he holds
+        /// the fish where the lift left it. A player's beat a villager carries only for a showcase.</summary>
+        public ShowCatchScript ShowCatch;
 
         /// <summary>The longest a session can run, catch or none: the slot must hold it.</summary>
         public float LongestSessionSeconds => CastBackSeconds + CastSeconds + WaitMaxSeconds
@@ -72,8 +71,10 @@ namespace HiddenHarbours.Core
                 why = "a max is below its min";
             else if (!(LandLiftSeconds > 0f) || LandLiftSeconds > LandSeconds)
                 why = "the landing's lift is not inside (0, LandSeconds]";
-            else if (ShowCatchTurnSeconds < 0f || LandLiftSeconds + 2f * ShowCatchTurnSeconds > LandSeconds)
-                why = "the show-catch turn, out and back, does not fit in the landing after the lift";
+            else if (!ShowCatch.IsValid(out string showWhy))
+                why = "the show-catch beat: " + showWhy;
+            else if (LandLiftSeconds + ShowCatch.SecondsNeeded > LandSeconds)
+                why = "the show-catch beat does not fit in the landing after the lift";
             else if (TensionMin01 < 0f || TensionMax01 > 1f || TensionMax01 < TensionMin01)
                 why = "the tension band is not inside 0..1";
             else if (!(SlotSeconds > 0f) || SlotSeconds < LongestSessionSeconds)
@@ -114,9 +115,9 @@ namespace HiddenHarbours.Core
         public float SecondsToBite;
 
         /// <summary>
-        /// The show-catch beat (<see cref="AnglerScript.ShowCatchTurnDegrees"/>): how far round he is turned to
-        /// show his catch (0 = facing his station's heading, 1 = turned the whole way), and the compass heading
-        /// he faces with it (deg, 0 = North, clockwise). 0 and his station's heading outside the landing.
+        /// The show-catch beat (<see cref="AnglerScript.ShowCatch"/>): how far round he is turned to show his
+        /// catch (0 = facing his station's heading, 1 = turned the whole way), and the compass heading he faces
+        /// with it (deg, 0 = North, clockwise). 0 and his station's heading outside the beat.
         /// </summary>
         public float ShowCatchTurn01;
         public float FacingDegrees;
@@ -347,8 +348,15 @@ namespace HiddenHarbours.Core
             else if (phase == FishingPhase.Landed)
             {
                 landing = 1f;
-                beat.ShowCatchTurn01 = ShowCatchTurn01(in script, inPhase);
-                beat.FacingDegrees = stationHeadingDegrees + script.ShowCatchTurnDegrees * beat.ShowCatchTurn01;
+                // Showing the catch, once the lift has put it in his hand: the beat's clip and scrub, and his facing.
+                if (ShowCatchBeat.Evaluate(in script.ShowCatch, inPhase - script.LandLiftSeconds, out ShowCatchPose show))
+                {
+                    beat.StateKey = show.StateKey;
+                    beat.Scrub01 = show.Scrub01;
+                    beat.BeatStartSeconds = beat.PhaseStartSeconds + script.LandLiftSeconds;
+                    beat.ShowCatchTurn01 = show.Turn01;
+                    beat.FacingDegrees = stationHeadingDegrees + show.FacingOffsetDegrees;
+                }
             }
 
             // The rod's charge while he winds back; through the cast, how far into the release he is (the line's
@@ -367,20 +375,6 @@ namespace HiddenHarbours.Core
             float jitter = (U01(slotHash, StreamBearing) * 2f - 1f) * script.CastBearingJitterDegrees;
             float bearingRad = (stationHeadingDegrees + script.CastBearingDegrees + jitter) * Mathf.Deg2Rad;
             return new Vector2(Mathf.Sin(bearingRad), Mathf.Cos(bearingRad));   // compass: 0 = +y, clockwise
-        }
-
-        /// <summary>
-        /// The show-catch turn <paramref name="secondsLanded"/> into the landing, 0..1: nothing through the lift,
-        /// eased round over <see cref="AnglerScript.ShowCatchTurnSeconds"/>, held, and eased back over the last of
-        /// them, home again as the landing ends. 0 for a zero turn time. Pure.
-        /// </summary>
-        public static float ShowCatchTurn01(in AnglerScript script, float secondsLanded)
-        {
-            float turn = script.ShowCatchTurnSeconds;
-            if (!(turn > 0f)) return 0f;
-            float round = (secondsLanded - script.LandLiftSeconds) / turn;
-            float back = (script.LandSeconds - secondsLanded) / turn;
-            return Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(Mathf.Min(round, back)));
         }
 
         /// <summary>How long this slot's session runs from the slot's start (s), catch or none.</summary>

@@ -10,9 +10,10 @@ namespace HiddenHarbours.Tests.EditMode
     /// <summary>
     /// <b>The wharf angler's cast flies and his catch ends in his hand.</b> The cast's flight is a pure
     /// function of the release: held at the rod tip while the rod sweeps forward, then out along a lob,
-    /// never going back, and down on the very spot the wait fishes from. The landing lifts her into his hand
-    /// and the show-catch beat turns him round to show her and back again inside the landing, all off the
-    /// timeline's clock. His splash sheet sits on the water's pixel grid and has no dark outline.
+    /// never going back, and down on the very spot the wait fishes from. The landing brings her up on the line
+    /// and into his hand at the take, held up by the jaw, and the shared show-catch beat steps him round to
+    /// show her and back again inside the landing, all off the timeline's clock. His splash sheet sits on the
+    /// water's pixel grid and has no dark outline.
     /// </summary>
     public sealed class AnglerCastAndCatchTests
     {
@@ -32,7 +33,14 @@ namespace HiddenHarbours.Tests.EditMode
             LandSeconds = 4f, EmptyRetrieveSeconds = 3f, LandLiftSeconds = 1f,
             CastReachM = 7f, CastBearingDegrees = 0f, CastBearingJitterDegrees = 25f,
             RunSwingM = 1.2f, TensionMin01 = 0.35f, TensionMax01 = 0.8f, FightWaveHz = 0.45f,
-            ShowCatchTurnDegrees = -180f, ShowCatchTurnSeconds = 0.6f,
+            ShowCatch = Show(),
+        };
+
+        private static ShowCatchScript Show() => new ShowCatchScript
+        {
+            Enabled = true,
+            TurnDegrees = -180f, TurnSteps = 4, TurnSeconds = 0.8f, StepPivot01 = 0.45f, WalkStepsPerCycle = 2,
+            RaiseSeconds = 0.3f, RaiseFromScrub01 = 0f, RaiseScrub01 = 0.37f, ShowSeconds = 0.6f, BobScrub01 = 0.06f, BobHz = 1f,
         };
 
         private static readonly ShoreCatch Mackerel = new ShoreCatch("fish.atlantic_mackerel", 1.3f, 0.5f);
@@ -157,60 +165,239 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void TheShowCatchTurn_WaitsForTheLift_TurnsRound_Holds_AndIsHomeAsTheLandingEnds()
+        public void OnTheLine_SheRisesUnderTheTip_ThenSwingsIn_AndIsInTheHandExactlyAtTheTake()
         {
-            AnglerScript script = Script();
-            Assert.IsTrue(script.IsValid(out string why), why);
-            Assert.AreEqual(0f, AnglerTimeline.ShowCatchTurn01(in script, 0f));
-            Assert.AreEqual(0f, AnglerTimeline.ShowCatchTurn01(in script, script.LandLiftSeconds), "he turned during the lift");
-            Assert.AreEqual(1f, AnglerTimeline.ShowCatchTurn01(in script, script.LandLiftSeconds + script.ShowCatchTurnSeconds), 1e-6f);
-            Assert.AreEqual(1f, AnglerTimeline.ShowCatchTurn01(in script, 0.5f * (script.LandLiftSeconds + script.LandSeconds)), 1e-6f,
-                            "he is not turned round through the hold");
-            Assert.AreEqual(0f, AnglerTimeline.ShowCatchTurn01(in script, script.LandSeconds), 1e-6f, "he is not home as the landing ends");
+            var water = new Vector2(208.2f, 7.4f);
+            var underTip = new Vector2(207.9f, 8.6f);
+            var hand = new Vector2(206.8f, 6.7f);
+            const float take = 0.6f, under = 0.5f;
+            Assert.AreEqual(water, RodPresenterMath.LandOnLinePoint(water, underTip, hand, 0f, take, under));
+            Vector2 mid = RodPresenterMath.LandOnLinePoint(water, underTip, hand, under * take, take, under);
+            Assert.AreEqual(0f, Vector2.Distance(underTip, mid), 1e-5f, "she does not hang under the tip");
+            Assert.AreEqual(hand, RodPresenterMath.LandOnLinePoint(water, underTip, hand, take, take, under),
+                            "the line does not bring her to his hand at the take");
+            Assert.AreEqual(hand, RodPresenterMath.LandOnLinePoint(water, underTip, hand, take + 1f, take, under));
+            // Never a jump: a 60 fps step moves her no more than the path's fastest smoothstep allows.
+            Vector2 last = water;
+            for (int i = 1; i <= 120; i++)
+            {
+                Vector2 p = RodPresenterMath.LandOnLinePoint(water, underTip, hand, i / 120f * take, take, under);
+                Assert.That(Vector2.Distance(p, last), Is.LessThan(0.08f), $"she jumped at {i / 120f * take:0.000}s");
+                last = p;
+            }
 
-            AnglerScript none = script;
-            none.ShowCatchTurnSeconds = 0f;
-            Assert.AreEqual(0f, AnglerTimeline.ShowCatchTurn01(in none, 2f), "a zero turn time turned him");
-
-            AnglerScript tooLong = script;
-            tooLong.ShowCatchTurnSeconds = 2f;
-            Assert.IsFalse(tooLong.IsValid(out _), "a turn that does not fit in the landing was accepted");
+            Assert.AreEqual(0f, RodPresenterMath.LandSwingDegrees(take, take, 10f, 1.5f), "she still swings as the hand takes her");
+            Assert.AreEqual(0f, RodPresenterMath.LandSwingDegrees(take + 0.3f, take, 10f, 1.5f), "she swings in his hand");
+            Assert.That(Mathf.Abs(RodPresenterMath.LandSwingDegrees(0.15f, take, 10f, 1.5f)), Is.GreaterThan(1f),
+                        "she hangs dead still on the line");
+            float near = RodPresenterMath.LandSwingDegrees(take - 1f / 60f, take, 10f, 1.5f);
+            Assert.That(Mathf.Abs(near), Is.LessThan(0.5f), "the swing pops to rest at the take");
         }
 
         [Test]
-        public void TheTimeline_FacesHimRound_OnlyThroughTheLanding()
+        public void HeldUp_TheTailHungFish_IsStoodOnItsHead_InItsOwnPlane()
+        {
+            // A fish baked hanging by its tail: length down (-y), its flank facing the camera (thin in z).
+            var bounds = new Vector3(0.12f, 0.45f, 0.03f);
+            var length = new Vector3(0.01f, -0.44f, 0f);
+            Quaternion q = HeldCatchMesh.HeadUpFlip(bounds, length);
+            Assert.AreEqual(0f, Vector3.Distance(-length, q * length), 1e-5f, "the head is not stood up");
+            Vector3 flank = q * Vector3.forward;
+            Assert.That(Vector3.Dot(flank, Vector3.forward), Is.GreaterThan(0.999f), "a different side faces the camera");
+            Assert.AreEqual(Quaternion.identity, HeldCatchMesh.HeadUpFlip(bounds, Vector3.zero));
+        }
+
+        [Test]
+        public void TheOffsetOnTheLine_LandsWhereTheLineEnds_InAMirroredSquashedFigureFrame()
+        {
+            Matrix4x4 m = Matrix4x4.TRS(new Vector3(3f, 2f, 1f), Quaternion.Euler(30f, 0f, 20f), new Vector3(-1f, 0.8f, 0.6f));
+            var delta = new Vector2(0.7f, -1.3f);
+            Vector3 local = HeldCatchMesh.LocalOffsetFor(m, delta);
+            Vector3 world = m.MultiplyVector(local);
+            Assert.AreEqual(delta.x, world.x, 1e-4f);
+            Assert.AreEqual(delta.y, world.y, 1e-4f);
+            Assert.AreEqual(Vector3.zero, HeldCatchMesh.LocalOffsetFor(Matrix4x4.zero, delta));
+        }
+
+        // ---- the show-catch beat (a shared fisher's beat) ---------------------------------------------------
+
+        [Test]
+        public void TheShowCatchBeat_StepsRound_Raises_Shows_Lowers_AndStepsBack_InOrder()
+        {
+            ShowCatchScript show = Show();
+            Assert.IsTrue(show.IsValid(out string why), why);
+            Assert.IsFalse(ShowCatchBeat.Evaluate(in show, -0.01f, out _), "the beat began before the take");
+            int lastStage = (int)ShowCatchStage.TurnOut;
+            float lastTurn = 0f;
+            bool sawShow = false;
+            float lastRaise = 0f, lastLower = float.NaN;
+            int frames = 0;
+            for (float t = 0f; t < show.SecondsNeeded; t += (float)Step)
+            {
+                Assert.IsTrue(ShowCatchBeat.Evaluate(in show, t, out ShowCatchPose p), $"no pose at {t:0.000}s");
+                Assert.That((int)p.Stage, Is.GreaterThanOrEqualTo(lastStage), $"the beat went back a stage at {t:0.000}s");
+                Assert.That(p.Turn01, Is.InRange(0f, 1f));
+                Assert.AreEqual(show.TurnDegrees * p.Turn01, p.FacingOffsetDegrees, 1e-4f);
+                Assert.That(p.Scrub01, Is.InRange(0f, 1f));
+                if (p.Stage == ShowCatchStage.TurnOut)
+                {
+                    Assert.AreEqual(CharacterSkinStateMap.Walk, p.StateKey, "he does not step round on his feet");
+                    Assert.That(p.Turn01, Is.GreaterThanOrEqualTo(lastTurn - 1e-6f), "he turned back on the way out");
+                }
+                else if (p.Stage == ShowCatchStage.TurnBack)
+                {
+                    Assert.AreEqual(CharacterSkinStateMap.Walk, p.StateKey);
+                    Assert.That(p.Turn01, Is.LessThanOrEqualTo(lastTurn + 1e-6f), "he turned away again on the way back");
+                }
+                else
+                {
+                    Assert.AreEqual(FishingBeatMath.StateKeyFor(FishingPose.Land), p.StateKey);
+                    Assert.AreEqual(1f, p.Turn01, 1e-6f, "he is not turned round while he shows it");
+                    float low = Mathf.Min(show.RaiseFromScrub01, show.RaiseScrub01 - show.BobScrub01);
+                    float high = Mathf.Max(show.RaiseFromScrub01, show.RaiseScrub01);
+                    Assert.That(p.Scrub01, Is.InRange(low - 1e-5f, high + 1e-5f), "the raise left its stretch of the clip");
+                    if (p.Stage == ShowCatchStage.Raise)
+                    {
+                        // Up the clip from the low hand to the top, never back.
+                        Assert.That(Mathf.Abs(p.Scrub01 - show.RaiseFromScrub01),
+                                    Is.GreaterThanOrEqualTo(lastRaise - 1e-5f), "the raise went back down");
+                        lastRaise = Mathf.Abs(p.Scrub01 - show.RaiseFromScrub01);
+                    }
+                    if (p.Stage == ShowCatchStage.Show)
+                    {
+                        sawShow = true;
+                        Assert.That(p.Scrub01, Is.InRange(show.RaiseScrub01 - show.BobScrub01 - 1e-5f, show.RaiseScrub01 + 1e-5f),
+                                    "the hold left the top");
+                    }
+                    if (p.Stage == ShowCatchStage.Lower) lastLower = p.Scrub01;
+                }
+                // A turn, not a spin: no 60 fps frame turns him more than one facing step.
+                Assert.That(Mathf.Abs(p.Turn01 - lastTurn) * Mathf.Abs(show.TurnDegrees), Is.LessThan(45f));
+                lastStage = (int)p.Stage;
+                lastTurn = p.Turn01;
+                frames++;
+            }
+            Assert.IsTrue(sawShow, "he never held it up");
+            Assert.AreEqual(show.RaiseFromScrub01, lastLower, 0.03f, "the lowering does not bring the hand back down");
+            Assert.That(lastTurn, Is.LessThan(0.02f), "he is not home at the end");
+            Assert.IsFalse(ShowCatchBeat.Evaluate(in show, show.SecondsNeeded + 0.01f, out ShowCatchPose done));
+            Assert.AreEqual(ShowCatchStage.Done, done.Stage);
+            Assert.That(frames, Is.GreaterThan(100));
+        }
+
+        [Test]
+        public void TheTurn_IsStepped_OneFacingAFootfall_WithTheBodyLeadingEarlyInEachStep()
+        {
+            const int steps = 4;
+            const float pivot = 0.45f;
+            Assert.AreEqual(0f, ShowCatchBeat.StepTurn01(steps, pivot, 0f));
+            Assert.AreEqual(1f, ShowCatchBeat.StepTurn01(steps, pivot, 1f), 1e-6f);
+            for (int k = 0; k < steps; k++)
+            {
+                float start = (float)k / steps, pivoted = (k + pivot) / steps, end = (k + 1f) / steps;
+                Assert.AreEqual((float)k / steps, ShowCatchBeat.StepTurn01(steps, pivot, start), 1e-5f, $"step {k} did not start on its facing");
+                Assert.AreEqual((k + 1f) / steps, ShowCatchBeat.StepTurn01(steps, pivot, pivoted), 1e-5f, $"step {k} did not reach the next facing");
+                Assert.AreEqual((k + 1f) / steps, ShowCatchBeat.StepTurn01(steps, pivot, Mathf.Lerp(pivoted, end, 0.9f)), 1e-5f,
+                                $"he does not stand on facing {k + 1}");
+            }
+            float last = 0f;
+            for (int i = 0; i <= 400; i++)
+            {
+                float v = ShowCatchBeat.StepTurn01(steps, pivot, i / 400f);
+                Assert.That(v, Is.GreaterThanOrEqualTo(last - 1e-6f), "the turn went backwards");
+                last = v;
+            }
+
+            // His feet: the walk clip is half a cycle on (one footfall) at the start of each step.
+            ShowCatchScript show = Show();
+            for (int k = 0; k < show.TurnSteps; k++)
+            {
+                float t = (float)k / show.TurnSteps * show.TurnSeconds + 1e-5f;
+                Assert.IsTrue(ShowCatchBeat.Evaluate(in show, t, out ShowCatchPose p));
+                float expected = (k % show.WalkStepsPerCycle) / (float)show.WalkStepsPerCycle;
+                Assert.AreEqual(expected, p.Scrub01, 1e-3f, $"footfall {k} is not on its half of the walk cycle");
+            }
+        }
+
+        [Test]
+        public void TheTimeline_PlaysTheBeat_OnlyAfterTheLift_AndOff_HeJustHoldsIt()
         {
             AnglerScript script = Script();
+            Assert.IsTrue(script.IsValid(out string why), why);
             double start = AnglerTimeline.SlotStartSeconds(in script, Seed, KeyHash, 7);
-            bool sawLanding = false, sawTurned = false;
-            for (double t = start; t < start + script.SlotSeconds; t += 0.05d)
+            bool sawLanding = false, sawTurned = false, sawWalk = false;
+            for (double t = start; t < start + script.SlotSeconds; t += 0.02d)
             {
                 AnglerBeat b = At(in script, t);
-                if (b.Phase != FishingPhase.Landed)
+                Assert.AreEqual(b.FacingDegrees, At(in script, t).FacingDegrees, "the beat is not a function of the clock");
+                if (b.Phase != FishingPhase.Landed || b.SecondsInPhase < script.LandLiftSeconds)
                 {
-                    Assert.AreEqual(0f, b.ShowCatchTurn01, $"turned in {b.Phase}");
+                    Assert.AreEqual(0f, b.ShowCatchTurn01, $"turned in {b.Phase} at {b.SecondsInPhase:0.00}s");
                     Assert.AreEqual(Heading, b.FacingDegrees, $"not facing his station in {b.Phase}");
                     continue;
                 }
                 sawLanding = true;
-                Assert.AreEqual(AnglerTimeline.ShowCatchTurn01(in script, b.SecondsInPhase), b.ShowCatchTurn01, 1e-6f);
-                Assert.AreEqual(Heading + script.ShowCatchTurnDegrees * b.ShowCatchTurn01, b.FacingDegrees, 1e-4f);
+                bool posed = ShowCatchBeat.Evaluate(in script.ShowCatch, b.SecondsInPhase - script.LandLiftSeconds,
+                                                    out ShowCatchPose p);
+                if (!posed) { Assert.AreEqual(0f, b.ShowCatchTurn01); continue; }
+                Assert.AreEqual(p.StateKey, b.StateKey);
+                Assert.AreEqual(p.Scrub01, b.Scrub01, 1e-6f);
+                Assert.AreEqual(Heading + p.FacingOffsetDegrees, b.FacingDegrees, 1e-4f);
                 if (b.ShowCatchTurn01 >= 1f) sawTurned = true;
+                if (b.StateKey == CharacterSkinStateMap.Walk) sawWalk = true;
             }
             Assert.IsTrue(sawLanding, "harness: the slot had no landing");
             Assert.IsTrue(sawTurned, "he never turned the whole way to show the catch");
+            Assert.IsTrue(sawWalk, "he never stepped round");
+
+            AnglerScript off = script;
+            off.ShowCatch.Enabled = false;
+            Assert.IsTrue(off.IsValid(out why), why);
+            for (double t = start; t < start + off.SlotSeconds; t += 0.05d)
+            {
+                AnglerBeat b = At(in off, t);
+                Assert.AreEqual(0f, b.ShowCatchTurn01, "the beat played with its flag off");
+                Assert.AreEqual(Heading, b.FacingDegrees);
+                if (b.Phase == FishingPhase.Landed)
+                    Assert.AreEqual(FishingBeatMath.StateKeyFor(FishingPose.Land), b.StateKey, "off, he does not just hold it");
+            }
+
+            AnglerScript tooLong = script;
+            tooLong.ShowCatch.ShowSeconds = script.LandSeconds;
+            Assert.IsFalse(tooLong.IsValid(out _), "a beat that does not fit in the landing was accepted");
         }
 
         [Test]
-        public void TheWharfScript_StillHoldsItsLongestSession_AndTheTurnFits()
+        public void TheWharfScript_StillHoldsItsLongestSession_TheBeatIsOn_AndFits_AndTheTakeIsInTheLift()
         {
             var def = AssetDatabase.LoadAssetAtPath<ScriptableObject>(ActivityPath);
             var so = new SerializedObject(def);
             float land = so.FindProperty("Script.LandSeconds").floatValue;
             float lift = so.FindProperty("Script.LandLiftSeconds").floatValue;
-            float turn = so.FindProperty("Script.ShowCatchTurnSeconds").floatValue;
-            Assert.That(turn, Is.GreaterThan(0f), "the wharf angler never turns to show his catch");
-            Assert.That(lift + 2f * turn, Is.LessThan(land), "no time is left to hold the catch up turned round");
+            var show = new ShowCatchScript
+            {
+                Enabled = so.FindProperty("Script.ShowCatch.Enabled").boolValue,
+                TurnDegrees = so.FindProperty("Script.ShowCatch.TurnDegrees").floatValue,
+                TurnSteps = so.FindProperty("Script.ShowCatch.TurnSteps").intValue,
+                TurnSeconds = so.FindProperty("Script.ShowCatch.TurnSeconds").floatValue,
+                StepPivot01 = so.FindProperty("Script.ShowCatch.StepPivot01").floatValue,
+                WalkStepsPerCycle = so.FindProperty("Script.ShowCatch.WalkStepsPerCycle").intValue,
+                RaiseSeconds = so.FindProperty("Script.ShowCatch.RaiseSeconds").floatValue,
+                RaiseFromScrub01 = so.FindProperty("Script.ShowCatch.RaiseFromScrub01").floatValue,
+                RaiseScrub01 = so.FindProperty("Script.ShowCatch.RaiseScrub01").floatValue,
+                ShowSeconds = so.FindProperty("Script.ShowCatch.ShowSeconds").floatValue,
+                BobScrub01 = so.FindProperty("Script.ShowCatch.BobScrub01").floatValue,
+                BobHz = so.FindProperty("Script.ShowCatch.BobHz").floatValue,
+            };
+            Assert.IsTrue(show.Enabled, "the wharf angler's showcase beat is off");
+            Assert.IsTrue(show.IsValid(out string why), why);
+            Assert.That(lift + show.SecondsNeeded, Is.LessThanOrEqualTo(land), "the beat does not fit in the landing");
+            Assert.That(show.TurnSteps * 45f, Is.GreaterThanOrEqualTo(Mathf.Abs(show.TurnDegrees) - 1e-3f),
+                        "a step turns him more than one facing: a spin");
+            float take = so.FindProperty("Look.LandTakeSeconds").floatValue;
+            Assert.That(take, Is.GreaterThan(0f).And.LessThanOrEqualTo(lift), "the hand does not take her inside the lift");
+            float under = so.FindProperty("Look.LandUnderTipAt01").floatValue;
+            Assert.That(under, Is.GreaterThan(0f).And.LessThan(1f));
         }
 
         // ---- the splash ----------------------------------------------------------------------------------

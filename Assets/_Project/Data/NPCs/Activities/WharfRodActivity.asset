@@ -26,7 +26,7 @@ MonoBehaviour:
     DeepMaxSeconds: 6
     SurfaceMinSeconds: 3
     SurfaceMaxSeconds: 5
-    LandSeconds: 4
+    LandSeconds: 5.6
     EmptyRetrieveSeconds: 3
     LandLiftSeconds: 1
     CastReachM: 7
@@ -39,8 +39,19 @@ MonoBehaviour:
     LongCastReachM: 12
     MinBobberDepthM: 0.2
     WaterRecheckSeconds: 5
-    ShowCatchTurnDegrees: -180
-    ShowCatchTurnSeconds: 0.6
+    ShowCatch:
+      Enabled: 1
+      TurnDegrees: -135
+      TurnSteps: 3
+      TurnSeconds: 1.2
+      StepPivot01: 0.45
+      WalkStepsPerCycle: 2
+      RaiseSeconds: 0.4
+      RaiseFromScrub01: 0
+      RaiseScrub01: 0.37
+      ShowSeconds: 1
+      BobScrub01: 0.06
+      BobHz: 1
   Look:
     Line:
       MaxSagM: 0.55
@@ -99,5 +110,10 @@ MonoBehaviour:
     CastLeaveAt01: 0.3
     CastArcHeightM: 0.8
     CastSettleSeconds: 0.6
+    LandTakeSeconds: 0.6
+    LandHookDropM: 0.3
+    LandUnderTipAt01: 0.5
+    LandSwingDegrees: 10
+    LandSwingHz: 1.5
   CatchSpotId: spot.st_peters.wharf_head
   MaxSeaState01: 0.6

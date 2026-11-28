@@ -122,6 +122,20 @@ namespace HiddenHarbours.Core
         public float CastLeaveAt01;
         public float CastArcHeightM;
         public float CastSettleSeconds;
+
+        /// <summary>
+        /// The landing, on the line and into his hand: she leaves the water hanging head-up from the line's end
+        /// and rises to hang <see cref="LandHookDropM"/> under the rod tip by <see cref="LandUnderTipAt01"/> of
+        /// <see cref="LandTakeSeconds"/>, then is swung in to his free hand, which takes her at
+        /// <see cref="LandTakeSeconds"/> into the landing (s): from that frame she is held. On the line she swings
+        /// <see cref="LandSwingDegrees"/> either way at <see cref="LandSwingHz"/>, dying away to hang still as
+        /// the hand takes her, so the handover is the same pose.
+        /// </summary>
+        public float LandTakeSeconds;
+        public float LandHookDropM;
+        public float LandUnderTipAt01;
+        public float LandSwingDegrees;
+        public float LandSwingHz;
     }
 
     /// <summary>

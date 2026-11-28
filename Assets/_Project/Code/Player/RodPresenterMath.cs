@@ -280,6 +280,38 @@ namespace HiddenHarbours.Player
             return p;
         }
 
+        /// <summary>
+        /// <b>Where a landed fish's mouth is on the line</b>, <paramref name="secondsLanded"/> into the landing,
+        /// until the hand takes her at <paramref name="takeSeconds"/>: eased up out of the water from
+        /// <paramref name="waterPoint"/> to hang under the rod tip (<paramref name="underTip"/>) by
+        /// <paramref name="underTipAt01"/> of the take, then swung in to the <paramref name="hand"/>, reached
+        /// exactly at the take (and held there after it). An under-tip share outside (0, 1) skips the stop under
+        /// the tip. Pure.
+        /// </summary>
+        public static Vector2 LandOnLinePoint(Vector2 waterPoint, Vector2 underTip, Vector2 hand,
+                                              float secondsLanded, float takeSeconds, float underTipAt01)
+        {
+            if (!(takeSeconds > 0f)) return hand;
+            float u = Mathf.Clamp01(secondsLanded / takeSeconds);
+            if (!(underTipAt01 > 0f) || underTipAt01 >= 1f)
+                return Vector2.Lerp(waterPoint, hand, Mathf.SmoothStep(0f, 1f, u));
+            if (u < underTipAt01)
+                return Vector2.Lerp(waterPoint, underTip, Mathf.SmoothStep(0f, 1f, u / underTipAt01));
+            return Vector2.Lerp(underTip, hand, Mathf.SmoothStep(0f, 1f, (u - underTipAt01) / (1f - underTipAt01)));
+        }
+
+        /// <summary>
+        /// How far a landed fish on the line swings off hanging straight (deg, in the picture): either way by
+        /// <paramref name="swingDegrees"/> at <paramref name="swingHz"/>, dying away to 0 exactly as the hand
+        /// takes her (<paramref name="takeSeconds"/>), and 0 after. Pure.
+        /// </summary>
+        public static float LandSwingDegrees(float secondsLanded, float takeSeconds, float swingDegrees, float swingHz)
+        {
+            if (!(takeSeconds > 0f) || !(secondsLanded >= 0f) || secondsLanded >= takeSeconds) return 0f;
+            float fade = 1f - secondsLanded / takeSeconds;
+            return swingDegrees * Mathf.Sin(2f * Mathf.PI * swingHz * secondsLanded) * fade;
+        }
+
         /// <summary>The deep fish's shadow offset from the line's entry point: a flattened circle (the
         /// ¾ iso view squashes y). Pure.</summary>
         public static Vector2 ShadowOffset(float thetaRad, float radiusM, float ySquash01)
