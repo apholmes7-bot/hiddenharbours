@@ -70,7 +70,7 @@ namespace HiddenHarbours.Tests.RigBaking
             "hold", "cast", "bite", "strike", "reel", "land", "castBack", "castRelease", "dig",
             "row_oars",
             "idleShift", "idleScratch", "idleHips",
-            "showCatch", "stowCatch", "landBeside",
+            "showCatch", "stowCatch", "landBeside", "walkCarry",
         };
 
         IRigScriptHost _host, _host9;
@@ -308,7 +308,7 @@ namespace HiddenHarbours.Tests.RigBaking
                                     "astride_helm_jet_ski", "row_oars" };
             string[] missing = CharacterSkinAssetBaker.CastMeshStates
                 .Where(s => Array.IndexOf(calibrated, s) < 0 && !states.Contains(s)).ToArray();
-            Assert.AreEqual(42, CharacterSkinAssetBaker.CastMeshStates.Count(s => Array.IndexOf(calibrated, s) < 0));
+            Assert.AreEqual(43, CharacterSkinAssetBaker.CastMeshStates.Count(s => Array.IndexOf(calibrated, s) < 0));
             Assert.IsEmpty(missing,
                 $"the rig bakes no clip for [{string.Join(", ", missing)}], so every fresh cast def would " +
                 "refuse its switch and the cast bake would stop on the first NPC.");

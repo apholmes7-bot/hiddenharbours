@@ -2228,8 +2228,8 @@
    "rig": "characterIsoRig10.js",
    "exportSymbol": "CharacterIso10",
    "revision": "10.3",
-   "derivedFromRigSha256": "afb81bf3e58c7f3632ce876b44b17f66fe88724567e8f6d029ae50f03b6b2140",
-   "posesDerivedFromRigSha256": "8ff7bce8eac82937ff0250e1cb1591cb39f72544f0a345be73b4eff31c155dcb",
+   "derivedFromRigSha256": "d4137d83d4679ce231f4362513b86d44b4beebedc75556538e6330e4f62887c8",
+   "posesDerivedFromRigSha256": "01efc3b7c4ee9c06054674ffff8b161b7674ae0cf92967e4784ab24099f0becb",
    "builds": 30,
    "crown_m": [
     1.257,

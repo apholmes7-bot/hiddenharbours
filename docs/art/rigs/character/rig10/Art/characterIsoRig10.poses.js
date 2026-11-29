@@ -76,8 +76,10 @@
       hipsOut:0.060, hipsBack:0.020, hipsUp:0.060, hipsEl:[1,-0.5,0.1], leanBack:5, hipsFwd:0.012 };
     /* show the catch: the share of the clip the raise takes (the rest is the lift), the left palm's path on the Fisher (mid, top, peak),
        its elbow pole from the hang to the top, the rod's grip and pitch from the landing's last to the show, and the lean and chin */
-    const SHOW_FX={ topAt:8/12, mid:[-0.30,0.22,0.76], top:[-0.42,0.05,1.57], peak:[-0.42,0.05,1.69], el0:[-0.12,-1,-0.1], el1:[-0.6,0.1,-1],
+    const SHOW_FX={ topAt:8/12, mid:[-0.36,0.18,1.10], top:[-0.42,0.05,1.57], peak:[-0.42,0.05,1.69], el0:[-0.12,-1,-0.1], el1:[-0.6,0.1,-1],
       grip0:[0.15,0.18,0.99], grip1:[0.22,0.10,0.76], pitch0:88.9, pitch1:76, rodYaw:16, leanBack:3, chinUp:4 };
+  /* carry the catch: the left palm on the Fisher while he steps round (a bent arm, the fish at his hip, well clear of the deck) and its elbow pole */
+    const CARRY_FX={ hand:[-0.31,0.12,0.99], el:[-0.6,-0.7,-0.3] };
   const STOW_FX={ mid:[-0.22,0.16,0.62], front:[-0.07,0.23,0.62], el1:[-0.8,-0.3,-0.5], chinDown:4 };
     const WALK={ T:0.88, v:0.727, beta:0.55, lift:0.075, strike:12, toeOff:22, width:0.092, toeOut:5, bob:0.012, sway:0.016, hipYaw:5, hipRoll:2.2, lean:3, arm:0.13, armLen:0.455, armBend:0.05, drop:0.024 };
     const RUN ={ T:0.48, v:2.0, beta:0.36, lift:0.15, kick:0.10, strike:6, toeOff:28, width:0.078, toeOut:3, bob:0.020, sway:0.008, hipYaw:7, hipRoll:1.6, lean:10, run:true, drop:0.045 };
@@ -131,11 +133,11 @@
         g:[[0.10,0.22,0.80],[0.10,0.225,0.79],[0.10,0.23,0.775],[0.10,0.22,0.79],[0.13,0.18,0.90],[0.15,0.16,0.99],[0.17,0.14,1.05],[0.18,0.12,1.09],[0.18,0.12,1.10],[0.17,0.14,1.07],[0.16,0.16,1.03],[0.15,0.18,0.99]],
         L:[null,null,null,[0.05,0.28,0.88],[0.02,0.36,1.00],[-0.01,0.42,0.99],[-0.03,0.45,0.97],[-0.05,0.44,0.95],[-0.07,0.38,0.92],[-0.10,0.31,0.90],[-0.12,0.27,0.92],[-0.12,0.25,0.94]] },
       /* the villager's landing beside him: the rod swings up and out to his rod side (ry, the rod's yaw) so the fish hangs under the tip
-         outboard of his shoulder, never over his head; the left hand reaches across his chest to take it there (frames 6 to 7) and
-         brings it down to his left side, low under his chin, for the show to raise it from */
-      landBeside:{ p:[64,62,60,63,68,72,75,76,76,80,85,88.9], ry:[16,22,30,40,50,58,62,62,56,40,26,16], b:[.42,.44,.47,.45,.39,.34,.28,.23,.21,.19,.16,.13],
+         outboard of his shoulder, never over his head; the left hand reaches out low, under his chest, to take it there (frames 6 to 7) and
+         brings it across to the carry at his left hip (CARRY_FX), for the steps round and the show to raise it from */
+      landBeside:{ p:[64,62,60,63,68,72,75,76,76,80,85,88.9], ry:[18,36,51,63,70,75,78,77,68,50,30,16], b:[.42,.44,.47,.45,.39,.34,.28,.23,.21,.19,.16,.13],
         g:[[0.10,0.22,0.80],[0.11,0.22,0.80],[0.12,0.21,0.81],[0.14,0.20,0.85],[0.17,0.18,0.91],[0.20,0.16,0.96],[0.22,0.14,1.00],[0.22,0.14,1.02],[0.21,0.14,1.02],[0.19,0.15,1.01],[0.17,0.17,1.00],[0.15,0.18,0.99]],
-        L:[null,null,null,[0.06,0.20,0.85],[0.16,0.18,0.84],[0.26,0.16,0.83],[0.32,0.15,0.83],[0.34,0.14,0.82],[0.20,0.14,0.79],[0.08,0.14,0.76],[-0.04,0.14,0.74],[-0.12,0.14,0.72]] } };
+        L:[null,null,null,[0.06,0.20,0.85],[0.19,0.18,0.80],[0.36,0.16,0.75],[0.45,0.15,0.71],[0.49,0.14,0.70],[0.34,0.14,0.72],[0.06,0.14,0.75],[-0.16,0.12,0.78],[-0.31,0.12,0.90]] } };
     function rodTable(u,I,K,T,left){ const m=K.mode, p=ftab(u,T.p,m), b=ftab(u,T.b,m), g=K.bp(ftab(u,T.g,m));
       angler(I,K, T.lean?ftab(u,T.lean,m):5, T.yaw?ftab(u,T.yaw,m):26, T.dy?ftab(u,T.dy,m):0); rodGrip(I,K,g,p,16,b,left); }
     const fr=(u,n)=>Math.round(frac(u)*n)%n;
@@ -249,6 +251,10 @@
     const POSES = {
       idle,
       walk(u,I,K){ gait(u,I,K,WALK); },
+      /* stepping round with the catch (the show-catch beat's turn): the walk's legs, the rod kept up as the show starts it, and the fish carried at his hip in a bent left arm */
+      walkCarry(u,I,K){ gait(u,I,K,WALK); const dz=[0,0,I.pelvis.p[2]-K.D.pelvisZ];
+        rodGrip(I,K,vadd(K.bp(SHOW_FX.grip0),dz),SHOW_FX.pitch0,SHOW_FX.rodYaw,0,null);
+        I.arms.L={ w:inReach(I,K,'L',vadd(K.bp(CARRY_FX.hand),dz)), el:CARRY_FX.el }; },
       run(u,I,K){ gait(u,I,K,RUN); },
       hold(u,I,K){ const T=ROD.hold, p=ftab(u,T.p,K.mode), b=ftab(u,T.b,K.mode); angler(I,K,5,26,0); breath(I,u,0.8); rodGrip(I,K,K.bp([0.10,0.22,0.78+0.0015*(p-56)]),p,16,b,'butt'); },
       cast(u,I,K){ rodTable(u,I,K,ROD.cast,'butt'); const f=fr(u,10); face(I,'open',(f>=2&&f<=4)?'knit':'flat', f===5?'open':'flat'); },
@@ -317,23 +323,23 @@
         if(lean>0.8) face(I,'open','up','flat'); },
 
       /* ---- show the catch (the game scrubs it, ShowCatchBeat): built on idle f0, square to whoever he faces. The right palm keeps the
-         rod up beside him; the left hand brings the fish from the hang, up in front, to beside his left shoulder, held out clear of
+         rod up beside him; the left hand brings the fish from the carry at his hip, up in front, to beside his left shoulder, held out clear of
          the chest and the face (frames 0 to 8), then lifts it a touch higher, chin up and a smile (9 to 12). The game holds the top,
          plays the lift and lowers by scrubbing back. ---- */
       showCatch(u,I,K){ const t=fidgetT(u,K), I0=idleAt(K,0,0); copyIntent(I,I0);
         const a=clamp01(t/SHOW_FX.topAt), up=0.5*a+0.5*sm(a), lift=sm(clamp01((t-SHOW_FX.topAt)/(1-SHOW_FX.topAt)));
         I.chest.pitch-=SHOW_FX.leanBack*(0.6*up+0.4*lift); I.spine.pitch-=SHOW_FX.leanBack*0.4*up; I.head.pitch-=SHOW_FX.chinUp*up;
         rodGrip(I,K,K.bp(vlerp(SHOW_FX.grip0,SHOW_FX.grip1,up)),lerp(SHOW_FX.pitch0,SHOW_FX.pitch1,up),SHOW_FX.rodYaw,0,null);
-        const Bf=bodyOf(stooped(I,K),K.B), c0=fkp(Bf.Wc,I0.arms.L.c), top=K.bp(SHOW_FX.top);
+        const Bf=bodyOf(stooped(I,K),K.B), c0=K.bp(CARRY_FX.hand), top=K.bp(SHOW_FX.top);
         const w = t<SHOW_FX.topAt ? bez(c0,K.bp(SHOW_FX.mid),top,up) : vlerp(top,K.bp(SHOW_FX.peak),lift);
         I.arms.L={ w:inReach(I,K,'L',w), el:vlerp(SHOW_FX.el0,SHOW_FX.el1,up) };
         face(I,'open', lift>0.3?'up':'flat', up>0.6?'smile':'flat'); },
 
-      /* ---- stow the catch (the game scrubs it after the show, back round to the water): from the hang at his side the left hand
+      /* ---- stow the catch (the game scrubs it after the show, back round to the water): from the carry at his hip the left hand
          brings the fish in front of his belly, where his own body hides it from a camera behind him; the rod as the show starts it. ---- */
       stowCatch(u,I,K){ const t=fidgetT(u,K), I0=idleAt(K,0,0); copyIntent(I,I0); const s=sm(t);
         rodGrip(I,K,K.bp(SHOW_FX.grip0),SHOW_FX.pitch0,SHOW_FX.rodYaw,0,null);
-        const Bf=bodyOf(stooped(I,K),K.B), c0=fkp(Bf.Wc,I0.arms.L.c);
+        const Bf=bodyOf(stooped(I,K),K.B), c0=K.bp(CARRY_FX.hand);
         I.arms.L={ w:inReach(I,K,'L',bez(c0,K.bp(STOW_FX.mid),K.bp(STOW_FX.front),s)), el:vlerp(SHOW_FX.el0,STOW_FX.el1,s) };
         I.head.pitch+=STOW_FX.chinDown*s; },
 

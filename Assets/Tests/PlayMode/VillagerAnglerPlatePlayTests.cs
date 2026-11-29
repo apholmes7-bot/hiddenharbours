@@ -325,8 +325,9 @@ namespace HiddenHarbours.Tests.PlayMode
             double beatStart = s.LandStart + script.LandLiftSeconds;
             yield return SeekAndDraw(beatStart + 0.5d * beat.TurnSeconds);
             AssertInSession(FishingPhase.Landed);
-            Assert.AreEqual(CharacterSkinStateMap.Walk, _figure.AshoreFigure != null ? _figure.AshoreFigure.DrawnStateKey : null,
-                            "he does not step round on his feet");
+            Assert.AreEqual(string.IsNullOrEmpty(beat.TurnClipKey) ? CharacterSkinStateMap.Walk : beat.TurnClipKey,
+                            _figure.AshoreFigure != null ? _figure.AshoreFigure.DrawnStateKey : null,
+                            "he does not step round on his feet, carrying the fish");
             Assert.That(_basil.Beat.ShowCatchTurn01, Is.InRange(0.25f, 0.75f), "half way through the turn he is not half round");
             Assert.IsTrue(_angler.LandedInHand, "stepping round, the fish is not in his hand");
             Shoot("5a-stepping-round");
@@ -365,6 +366,15 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.LessOrEqual(_angler.Land.Mesh.FlankToViewDegrees, ShowBroadsideDegrees, "the fish he shows is not broadside to the camera");
             Assert.GreaterOrEqual(fb.size.y, ShowMinTallMetres, "the fish he shows is foreshortened on screen");
             Assert.GreaterOrEqual(fb.size.x, ShowMinWideMetres, "the fish he shows is a sliver on screen, seen edge-on");
+            // His fist under her jaw: her head and eye (the first FishHeadMetres down from her mouth) clear of his hand.
+            HeldCatchMesh shownMesh = _angler.Land.Mesh;
+            Vector2 showMouth = shownMesh.MouthWorld, towardTail = (shownMesh.GripWorld - showMouth).normalized;
+            Vector2 headEnd = showMouth + towardTail * FishHeadMetres;
+            Rect fishHead = Rect.MinMaxRect(Mathf.Min(showMouth.x, headEnd.x) - FishHeadHalfWidthMetres, Mathf.Min(showMouth.y, headEnd.y),
+                                            Mathf.Max(showMouth.x, headEnd.x) + FishHeadHalfWidthMetres, Mathf.Max(showMouth.y, headEnd.y));
+            Rect fist = new Rect(showHand.x - HandHalfMetres, showHand.y - HandHalfMetres, 2f * HandHalfMetres, 2f * HandHalfMetres);
+            Debug.Log($"[{PlateDir}] the show: her head {fishHead}, his fist {fist}, mouth {shownMesh.GripFromMouthWorldM:0.000} m past his hand");
+            Assert.IsFalse(fishHead.Overlaps(fist), $"his hand {fist} covers the head {fishHead} of the fish he shows");
             yield return SeekAndDraw(land);
             Shoot("5-land");
             string first = Fingerprint();
@@ -1018,6 +1028,9 @@ namespace HiddenHarbours.Tests.PlayMode
             _clock.SeekTo(s.LandStart - 0.5d * frame);
             yield return null;
             bool first = true;
+            AnglerLook look = _basil.Look;
+            float liftGap = float.PositiveInfinity, carryClear = float.PositiveInfinity;
+            double liftGapAt = 0d, carryClearAt = 0d;
             float maxStep = 0f;
             double maxStepAt = 0d;
             for (double t = s.LandStart + 0.5d * frame; t < end; t += frame)
@@ -1039,10 +1052,34 @@ namespace HiddenHarbours.Tests.PlayMode
                     heldMin = Mathf.Min(heldMin, held);
                     heldMax = Mathf.Max(heldMax, held);
                 }
-                // The lift: she stays clear of his head and face on screen, on his rod side, until his hand has her.
-                if (t - s.LandStart < s.Script.LandLiftSeconds && heldMr != null && heldMr.enabled
-                    && HeadBox(_figure.AshoreFigure, out Rect headBox) && FishBox(heldMr, out Rect fishBox) && headBox.Overlaps(fishBox))
-                    Assert.Fail($"at +{t - s.LandStart:0.000}s the fish {fishBox} passes over his head {headBox}");                if (first)
+                // The lift: she stays clear of his head and face on screen, on his rod side, by the look's clearance,
+                // until his hand has her.
+                double sinceLand = t - s.LandStart;
+                if (sinceLand < s.Script.LandLiftSeconds && heldMr != null && heldMr.enabled
+                    && HeadBox(_figure.AshoreFigure, out Rect headBox) && FishBox(heldMr, out Rect fishBox))
+                {
+                    float gap = ScreenGap(headBox, fishBox);
+                    if (gap < liftGap) { liftGap = gap; liftGapAt = sinceLand; }
+                    if (gap < look.LiftHeadClearanceM)
+                        Assert.Fail($"at +{sinceLand:0.000}s the fish {fishBox} passes {gap:0.000} m from his head {headBox}, " +
+                                    $"under the look's clearance {look.LiftHeadClearanceM:0.000} m");
+                }
+                // Stepping round (out to the camera and back to the water): she is carried clear of the deck.
+                double inBeat = sinceLand - s.Script.LandLiftSeconds;
+                ShowCatchScript sc = s.Script.ShowCatch;
+                double backFrom = sc.TurnSeconds + 2d * sc.RaiseSeconds + sc.ShowSeconds;
+                bool stepping = sc.Enabled && ((inBeat >= 0d && inBeat < sc.TurnSeconds) || (inBeat >= backFrom && inBeat < backFrom + sc.TurnSeconds));
+                if (stepping && heldMr != null && heldMr.enabled && FishBox(heldMr, out Rect carried)
+                    && BoneWorld(_figure.AshoreFigure, "foot_L", out Vector2 footL) && BoneWorld(_figure.AshoreFigure, "foot_R", out Vector2 footR))
+                {
+                    float clear = carried.yMin - Mathf.Min(footL.y, footR.y);
+                    if (clear < carryClear) { carryClear = clear; carryClearAt = sinceLand; }
+                    if (clear < look.CarryDeckClearanceM)
+                        Assert.Fail($"at +{sinceLand:0.000}s, stepping round, the fish {carried} hangs {clear:0.000} m over his feet " +
+                                    $"(left {footL}, right {footR}; her mouth {mouth}), under the look's clearance " +
+                                    $"{look.CarryDeckClearanceM:0.000} m");
+                }
+                if (first)
                 {
                     first = false;
                     Assert.LessOrEqual(Vector2.Distance(mouth, exitFrom), LandStepMetres,
@@ -1063,7 +1100,8 @@ namespace HiddenHarbours.Tests.PlayMode
                 {
                     inHand++;
                     Assert.IsTrue(HeldCatchMesh.TrySocketWorld(_figure.AshoreFigure, _angler.Land.Socket, out Vector2 h));
-                    Assert.LessOrEqual(Vector2.Distance(mouth, h), 1e-3f, $"at +{t - s.LandStart:0.000}s she is not in his hand");
+                    // Held by the mouth, or (showing her) his fist the grip's length under her jaw.
+                    Assert.AreEqual(mesh.GripFromMouthWorldM, Vector2.Distance(mouth, h), 1e-3f, $"at +{t - s.LandStart:0.000}s she is not in his hand");
                     if (have && lastOnLine)
                     {
                         takes++;
@@ -1082,7 +1120,9 @@ namespace HiddenHarbours.Tests.PlayMode
                 have = true;
             }
             Debug.Log($"[{PlateDir}] every landed frame: {onLine} on the line, {inHand} in hand, {takes} take(s), " +
-                      $"{floating} floating, {sprites} sprite, largest frame step {maxStep:0.000} m at +{maxStepAt:0.000}s");
+                      $"{floating} floating, {sprites} sprite, largest frame step {maxStep:0.000} m at +{maxStepAt:0.000}s; " +
+                      $"lift clearance to his head {liftGap:0.000} m at +{liftGapAt:0.000}s, carry over his feet {carryClear:0.000} m at +{carryClearAt:0.000}s");
+            Assert.That(carryClear, Is.LessThan(float.PositiveInfinity), "harness: he was never seen stepping round with her");
             Assert.AreEqual(0, floating, "frames with the fish seen but neither on the line nor in his hand");
             Assert.AreEqual(0, sprites, "frames with the fish drawn as a sprite through the landing");
             Assert.Greater(onLine, 0, "she was never on the line");
@@ -1115,6 +1155,20 @@ namespace HiddenHarbours.Tests.PlayMode
         /// neck bone up to this far over the head bone (m).</summary>
         private const float HeadHalfWidthMetres = 0.12f;
         private const float HeadTopOverBoneMetres = 0.25f;
+        /// <summary>The held fish's head at the show: the first this far down her from the mouth (m), this far either
+        /// side of her (m); and his fist, this far every way from the hand socket (m).</summary>
+        private const float FishHeadMetres = 0.06f;
+        private const float FishHeadHalfWidthMetres = 0.03f;
+        private const float HandHalfMetres = 0.04f;
+
+        /// <summary>The air between two screen boxes (m): the larger of their horizontal and vertical gaps, negative
+        /// when they overlap.</summary>
+        private static float ScreenGap(Rect a, Rect b)
+        {
+            float gx = Mathf.Max(b.xMin - a.xMax, a.xMin - b.xMax);
+            float gy = Mathf.Max(b.yMin - a.yMax, a.yMin - b.yMax);
+            return Mathf.Max(gx, gy);
+        }
 
         private static bool HeadBox(IsoCharacterFigureRenderer figure, out Rect box)
         {

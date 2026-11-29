@@ -254,9 +254,10 @@ namespace HiddenHarbours.Player
                 swing = RodPresenterMath.LandSwingDegrees(seconds, look.LandTakeSeconds, look.LandSwingDegrees,
                                                           look.LandSwingHz);
             }
-            // Showing her, her flat side is turned to the camera (eased in and out by the beat, never a flip).
+            // Showing her, her flat side is turned to the camera (eased in and out by the beat, never a flip), and his
+            // fist slides under her jaw as she turns, so her head stands clear above his hand.
             float faceCamera = !onLine && _stand is IAnglerShowCatch shows ? shows.ShowCatchFaceCamera01 : 0f;
-            if (!_land.TryDrawHeldUp(config, figure, onLine, at, swing, faceCamera)) return false;
+            if (!_land.TryDrawHeldUp(config, figure, onLine, at, swing, faceCamera, look.ShowGripFromMouthM)) return false;
             mouth = _land.Mesh.MouthWorld;
             return true;
         }

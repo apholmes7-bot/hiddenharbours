@@ -2,8 +2,8 @@
  "schema": "hidden-harbours/character-renders@3",
  "rig": "characterIsoRig10.js",
  "exportSymbol": "CharacterIso10",
- "derivedFromRigSha256": "afb81bf3e58c7f3632ce876b44b17f66fe88724567e8f6d029ae50f03b6b2140",
- "posesDerivedFromRigSha256": "8ff7bce8eac82937ff0250e1cb1591cb39f72544f0a345be73b4eff31c155dcb",
+ "derivedFromRigSha256": "d4137d83d4679ce231f4362513b86d44b4beebedc75556538e6330e4f62887c8",
+ "posesDerivedFromRigSha256": "01efc3b7c4ee9c06054674ffff8b161b7674ae0cf92967e4784ab24099f0becb",
  "revision": "10.3",
  "authoring": "tools/check.cjs --write renders every PNG from tools/kit.js renderPlan(); 4x is the 1x grid scaled by 4, nearest neighbour. rgbaSha256 is the SHA-256 of the pixels as straight RGBA bytes, row-major, empty pixels 0,0,0,0; pngSha256 the file's as shipped (another PNG encoder writes other bytes for the same pixels; tools/check.cjs holds the pixels and only notes a pngSha256 that differs).",
  "render": {

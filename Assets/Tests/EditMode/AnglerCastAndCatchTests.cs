@@ -586,5 +586,41 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(so.FindProperty("Script.ShowCatch.StowSeconds").floatValue, Is.GreaterThanOrEqualTo(0.9f),
                         "the stow hides the fish in a blink, not over 8 to 10 frames");
         }
+
+        [Test]
+        public void TheTurnClipKey_StepsHimRoundCarryingTheFish_AndEmptyKeepsThePlainWalk()
+        {
+            foreach (string key in new[] { null, "walkCarry" })
+            {
+                ShowCatchScript show = Show();
+                show.TurnClipKey = key;
+                int turning = 0;
+                for (float t = 0f; t < show.SecondsNeeded; t += 0.01f)
+                {
+                    Assert.IsTrue(ShowCatchBeat.Evaluate(in show, t, out ShowCatchPose p));
+                    if (p.Stage != ShowCatchStage.TurnOut && p.Stage != ShowCatchStage.TurnBack)
+                    {
+                        Assert.AreNotEqual("walkCarry", p.StateKey, $"the carry clip plays outside the turn ({p.Stage})");
+                        continue;
+                    }
+                    turning++;
+                    Assert.AreEqual(key ?? CharacterSkinStateMap.Walk, p.StateKey, $"he does not step round on the turn clip ({p.Stage})");
+                }
+                Assert.Greater(turning, 0, "harness: no turn was sampled");
+            }
+            var so = new SerializedObject(AssetDatabase.LoadAssetAtPath<ScriptableObject>(ActivityPath));
+            Assert.AreEqual("walkCarry", so.FindProperty("Script.ShowCatch.TurnClipKey").stringValue,
+                            "the wharf angler does not carry the fish as he steps round");
+        }
+
+        [Test]
+        public void TheWharfLook_GripsTheShowUnderTheJaw_AndNamesTheClearancesItsClipsKeep()
+        {
+            var so = new SerializedObject(AssetDatabase.LoadAssetAtPath<ScriptableObject>(ActivityPath));
+            float grip = so.FindProperty("Look.ShowGripFromMouthM").floatValue;
+            Assert.That(grip, Is.InRange(0.05f, 0.2f), "his fist is not under her jaw at the show: her head is hidden or he holds her by the belly");
+            Assert.Greater(so.FindProperty("Look.LiftHeadClearanceM").floatValue, 0f, "no clearance to his head is named for the lift");
+            Assert.Greater(so.FindProperty("Look.CarryDeckClearanceM").floatValue, 0f, "no clearance to the deck is named for the carry");
+        }
     }
 }

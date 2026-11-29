@@ -158,6 +158,17 @@ namespace HiddenHarbours.Player
         public bool TryDrawHeldUp(GameConfig config, HeldPropMeshDef def, float scale, string socket,
                                   IsoCharacterFigureRenderer figure, bool onLine, Vector2 mouthWorld, float swingDegrees,
                                   float faceCamera01)
+            => TryDrawHeldUp(config, def, scale, socket, figure, onLine, mouthWorld, swingDegrees, faceCamera01, 0f);
+
+        /// <summary>
+        /// As the overload above, and in the hand (<paramref name="onLine"/> false) gripped
+        /// <paramref name="gripFromMouthM"/> down the fish from her mouth (m, in her own length), eased in by
+        /// <paramref name="faceCamera01"/>: his fist under her jaw, her head and eye clear above it. At no turn the
+        /// mouth stays at the hand, so the take is unchanged.
+        /// </summary>
+        public bool TryDrawHeldUp(GameConfig config, HeldPropMeshDef def, float scale, string socket,
+                                  IsoCharacterFigureRenderer figure, bool onLine, Vector2 mouthWorld, float swingDegrees,
+                                  float faceCamera01, float gripFromMouthM)
         {
             Refusal r = Resolve(config, def, socket, figure, out Vector3 hand);
             if (r == Refusal.None && !EnsureRenderer(config, def, scale, figure)) r = Refusal.BuildFailed;
@@ -187,6 +198,16 @@ namespace HiddenHarbours.Player
                     if (w > 0f)
                         rot = Quaternion.Slerp(Quaternion.identity, FaceCameraTurn(m, rot * thin, rot * length), w) * rot;
                     FlankToViewDegrees = FlankToView(m, rot * thin);
+                }
+                GripFromMouthWorldM = 0f;
+                Vector3 along = rot * _renderer.TipLocal;
+                float grip = onLine ? 0f : Mathf.Min(Mathf.Max(0f, gripFromMouthM) * Mathf.Clamp01(faceCamera01), along.magnitude);
+                if (grip > 0f && along.sqrMagnitude > 1e-12f)
+                {
+                    // The fist closes under her jaw: the mouth rides up her own length past the hand.
+                    Vector3 past = along.normalized * grip;
+                    mouthLocal = hand + past;
+                    if (facet != null) GripFromMouthWorldM = ((Vector2)facet.localToWorldMatrix.MultiplyVector(past)).magnitude;
                 }
                 // The mouth (the mesh's far end from its tail grip) is put at the point it is held by.
                 if (!_renderer.Mount(figure, mouthLocal - rot * _renderer.TipLocal, rot)) r = Refusal.NoMeshFigure;
@@ -241,6 +262,10 @@ namespace HiddenHarbours.Player
         /// <summary>The angle (deg, 0..90) between the held fish's flat-side normal and the camera's view on the
         /// last held-up draw: 0 is broadside. NaN when nothing was drawn held up. For tests and plates.</summary>
         public float FlankToViewDegrees { get; private set; } = float.NaN;
+
+        /// <summary>How far her mouth is past his hand on screen this frame (world m): his grip under her jaw at
+        /// the show, 0 when she is held by the mouth or is on the line.</summary>
+        public float GripFromMouthWorldM { get; private set; }
 
         /// <summary>The mesh's thinnest bounds axis (its flat side's normal, in the mesh's own frame).</summary>
         private static Vector3 ThinAxis(HeldPropMeshDef def)

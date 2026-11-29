@@ -20,13 +20,17 @@ namespace HiddenHarbours.Tools.RigBaking
 
         /// <summary>The rig's land-beside clip (rig 10 ANIMS landBeside): a villager's landing, the rod swung up and out
         /// to his rod side so the fish hangs outboard of his shoulder, the free hand reaching across his chest to
-        /// take it there and bringing it back to the shared landing's last pose. The game scrubs it in place of
+        /// take it there and bringing it across to the carry at his hip. The game scrubs it in place of
         /// <c>land</c> when the angler's script names it (its LandClipKey).</summary>
         public const string LandBesideState = "landBeside";
 
+        /// <summary>The rig's carry walk (rig 10 ANIMS walkCarry): the walk's legs, the rod up, the fish carried at his
+        /// hip in a bent arm. The game steps him round on it (the show-catch script's TurnClipKey).</summary>
+        public const string WalkCarryState = "walkCarry";
+
         static string[] WithShowCatchState(string[] existing)
         {
-            var states = new List<string>(existing) { ShowCatchState, StowCatchState, LandBesideState };
+            var states = new List<string>(existing) { ShowCatchState, StowCatchState, LandBesideState, WalkCarryState };
             return states.ToArray();
         }
 
@@ -92,7 +96,7 @@ namespace HiddenHarbours.Tools.RigBaking
                     Debug.Log($"[show-catch] {preset}: draws no landing, left as found");
                     continue;
                 }
-                foreach (string clip in new[] { ShowCatchState, StowCatchState, LandBesideState })
+                foreach (string clip in new[] { ShowCatchState, StowCatchState, LandBesideState, WalkCarryState })
                 {
                     if (!def.TryGetClip(clip, out _))
                         throw new InvalidOperationException(
@@ -104,7 +108,7 @@ namespace HiddenHarbours.Tools.RigBaking
                 skins++;
             }
             AssetDatabase.SaveAssets();
-            Debug.Log($"[show-catch] switched on {ShowCatchState}, {StowCatchState} and {LandBesideState} for {skins} skins.");
+            Debug.Log($"[show-catch] switched on {ShowCatchState}, {StowCatchState}, {LandBesideState} and {WalkCarryState} for {skins} skins.");
         }
     }
 }

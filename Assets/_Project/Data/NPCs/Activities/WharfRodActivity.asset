@@ -43,11 +43,12 @@ MonoBehaviour:
     WaterRecheckSeconds: 5
     ShowCatch:
       Enabled: 1
-      TurnDegrees: -180
+      TurnDegrees: 180
       TurnSteps: 4
       TurnSeconds: 1.2
       StepPivot01: 0.45
       WalkStepsPerCycle: 2
+      TurnClipKey: walkCarry
       ClipKey: showCatch
       RaiseSeconds: 0.5
       RaiseFromScrub01: 0
@@ -123,5 +124,8 @@ MonoBehaviour:
     LandSwingHz: 1.5
     LandUnhookSeconds: 0.5
     LandUnhookTailM: 0.35
+    ShowGripFromMouthM: 0.12
+    LiftHeadClearanceM: 0.1
+    CarryDeckClearanceM: 0.25
   CatchSpotId: spot.st_peters.wharf_head
   MaxSeaState01: 0.6

@@ -30,7 +30,7 @@ out on frames 2 and 3 at 0.001 m above the ground, inside `GameConfig.HeldShovel
 `HeldShovelMeshTests.TheDig_TheBladeMeetsTheGround_AtTheDigsLowPoint` now runs.
 
 The pose library's LF sha256 is now
-`8ff7bce8eac82937ff0250e1cb1591cb39f72544f0a345be73b4eff31c155dcb`. `tools/check.cjs --write`
+`01efc3b7c4ee9c06054674ffff8b161b7674ae0cf92967e4784ab24099f0becb`. `tools/check.cjs --write`
 regenerated the builds, sidecars, options, golden report, manifest and sums. The pin moved in the
 row-stroke and seated-helm contracts, in the nine hull walks `hull-walk.mjs` writes, and in the
 ten re-baked skins. The dory's walk (`doryIsoRig.dory_iso.walk.json`) was re-pinned after main's
@@ -90,7 +90,7 @@ Phase A ported the game's bake to 10.3 and re-baked nothing. Phase B (below) re-
 | Drop | `C:/hh-drops/character-rig-kit-v10.3.zip`, 10,584,809 bytes, sha256 `85c3f19df1c4c0ac8ebcefab6b8bc3edc4549e96bdb3b6a3ae694eff62cb356d` |
 | Kit folder in the zip | `export/HH-character-kit-10-3-2026-10-03/`, 320 files |
 | On arrival | `SHA256SUMS.txt` lists 319 files: 319 ok, 0 differ, 0 missing, nothing unlisted but itself |
-| Rig | `Art/characterIsoRig10.js`, rev 10.3, pass 10, global `CharacterIso10`, sha256 (LF) `afb81bf3e58c7f3632ce876b44b17f66fe88724567e8f6d029ae50f03b6b2140` |
+| Rig | `Art/characterIsoRig10.js`, rev 10.3, pass 10, global `CharacterIso10`, sha256 (LF) `d4137d83d4679ce231f4362513b86d44b4beebedc75556538e6330e4f62887c8` |
 | Pose library | `Art/characterIsoRig10.poses.js`, sha256 (LF) `a28e5d92638d3cf1b26bbc49f887b23221acd3a9590bc36fd8b842ac6127c92d` |
 | Checks | `Art/characterIsoRig10.checks.js`, sha256 (LF) `49bd0b635c783e5f3678cd765ce3650682e1fba97b0ddb2cc025371c8c63f3e1` |
 | Frozen 10.2 | `Art/characterIsoRig10_2.js` (sha256 `fdc4bd9e20147bd59b4ccf649fcb32b755dd4964c7a451b204e7e5fc5c900d52`) and `Art/characterIsoRig10_2.poses.js` (`456f8afa09b31e7369586d86576caaa1d00b0bb3382ee91258fb09d73e560ec9`) define `CharacterIso10_2`, for the review pages only. Each is 10.2's file as #918 landed it, with one comment line added and its global renamed. The game loads neither |

@@ -27,6 +27,10 @@ namespace HiddenHarbours.Core
         /// <summary>The footfalls in one cycle of the walk clip his feet step with (2 for a left-right cycle).</summary>
         public int WalkStepsPerCycle;
 
+        /// <summary>The clip he steps round on, carrying the fish (the rig's <c>walkCarry</c>: the walk's legs, the
+        /// fish at his hip in a bent arm, clear of the deck). Empty steps round on the plain walk clip.</summary>
+        public string TurnClipKey;
+
         /// <summary>The clip he shows it on (the rig's show-the-catch clip, <c>showCatch</c>: the free hand
         /// brings the fish up in front of his shoulder, clear of his body, and lifts it). Raise, show and lower
         /// all scrub this one clip.</summary>
@@ -81,7 +85,7 @@ namespace HiddenHarbours.Core
     public struct ShowCatchPose
     {
         public ShowCatchStage Stage;
-        /// <summary>The clip ("walk" stepping round, the script's show clip raising and holding) and its scrub (0..1).</summary>
+        /// <summary>The clip (the turn clip, or "walk", stepping round, the script's show clip raising and holding) and its scrub (0..1).</summary>
         public string StateKey;
         public float Scrub01;
         /// <summary>How far round he is (0..1 of the turn) and the facing that gives, off where he started (deg).</summary>
@@ -190,7 +194,7 @@ namespace HiddenHarbours.Core
         private static void Turning(in ShowCatchScript script, ShowCatchStage stage, float turn01, float u, ref ShowCatchPose pose)
         {
             pose.Stage = stage;
-            pose.StateKey = CharacterSkinStateMap.Walk;
+            pose.StateKey = string.IsNullOrEmpty(script.TurnClipKey) ? CharacterSkinStateMap.Walk : script.TurnClipKey;
             // One footfall per facing step: the walk clip runs half a cycle per step for a left-right cycle.
             float cycles = u * script.TurnSteps / script.WalkStepsPerCycle;
             pose.Scrub01 = cycles - Mathf.Floor(cycles);

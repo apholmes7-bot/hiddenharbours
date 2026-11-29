@@ -155,6 +155,22 @@ namespace HiddenHarbours.Core
         /// </summary>
         public float LandUnhookSeconds;
         public float LandUnhookTailM;
+
+        /// <summary>
+        /// At the show his fist closes this far down the fish from her mouth (m), under the jaw, so her head and eye
+        /// stand clear above his hand. Eased in with her turn to the camera, so at the take (no turn yet) the mouth is
+        /// still at the hand and the take is the same picture. 0 holds her by the mouth throughout.
+        /// </summary>
+        public float ShowGripFromMouthM;
+
+        /// <summary>
+        /// The clearances the landing's clips are authored to keep (m), which the plate holds them to: through the
+        /// lift the fish's picture stays at least <see cref="LiftHeadClearanceM"/> to the side of his head's, and
+        /// while he steps round with her, her lowest point stays at least <see cref="CarryDeckClearanceM"/> above
+        /// his feet.
+        /// </summary>
+        public float LiftHeadClearanceM;
+        public float CarryDeckClearanceM;
     }
 
     /// <summary>
