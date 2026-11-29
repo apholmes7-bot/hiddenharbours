@@ -133,7 +133,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("wetFilm = ShoreWetFilmFlat(wetFilm);", src);
             StringAssert.DoesNotContain("wetFilm = ShoreToneHard(wetFilm);", src);
             // The foam left on the sand takes the same one see-through tone (the calm high-water strip, rejected solid).
-            StringAssert.Contains("leftFoamA = ShoreSheetFlat(leftFoamA / leftCeil) * leftCeil;", src);
+            // (With the drain off; the drain's ladder is its own flat tones, LeftFoamDrainStep.)
+            StringAssert.Contains("a = (_WashLeftFoamDrainTones < 0.5) ? ShoreSheetFlat(a / leftCeil) * leftCeil", src);
             int wetAt = src.IndexOf("float ShoreWetFilmFlat(float film01)", System.StringComparison.Ordinal);
             Assert.Greater(wetAt, 0, "the wet film's flat tone function");
             StringAssert.Contains("return ShoreSheetFlat(film01);",
@@ -155,9 +156,18 @@ namespace HiddenHarbours.Tests.Art.EditMode
             int washToneAt = src.IndexOf("float WashSurfTone(float v, float readCeil, float drawCeil)", System.StringComparison.Ordinal);
             Assert.Greater(washToneAt, 0, "the wash surf layers' tone function");
             string washTone = src.Substring(washToneAt, src.IndexOf("\n            }", washToneAt, System.StringComparison.Ordinal) - washToneAt);
-            StringAssert.Contains("ShoreToneHard(", washTone, "the wash's surf layers wear the shore's own tones");
+            StringAssert.Contains("ShoreToneDrain(", washTone, "the wash's surf layers wear the shore's own tones");
             foreach (string dither in new[] { "Bayer", "BandValue01", "Hash", "Noise", "smoothstep", "lerp" })
                 StringAssert.DoesNotContain(dither, washTone, "the wash's surf tones are thresholds only");
+            // The drain's tail and the left foam's drain ladder (the owner, 11-28) are thresholds only too.
+            foreach (string fn in new[] { "float ShoreToneDrain(float v01)", "float LeftFoamDrainStep(float v01, float churn01)" })
+            {
+                int fnAt = src.IndexOf(fn, System.StringComparison.Ordinal);
+                Assert.Greater(fnAt, 0, fn);
+                string fnBody = src.Substring(fnAt, src.IndexOf("\n            }", fnAt, System.StringComparison.Ordinal) - fnAt);
+                foreach (string dither in new[] { "Bayer", "BandValue01", "Hash", "Noise", "smoothstep", "lerp" })
+                    StringAssert.DoesNotContain(dither, fnBody, fn + " is thresholds only: no dither, no gradient");
+            }
             StringAssert.Contains("col.a *= wetFilm;", src);
             StringAssert.Contains("#include \"Assets/_Project/Art/Shaders/Include/CausticPattern.hlsl\"", src);
             StringAssert.DoesNotContain("#include \"Include/CausticPattern.hlsl\"", src);
@@ -268,7 +278,9 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.AreEqual(3, CountOf(src, "FetchMarch01(fetchProbeXY)"), "the one read with no lattice, and each half of the hard read once");
             Assert.AreEqual(3, CountOf(src, "SwellShelter01(fetchProbeXY)"), "the one read with no lattice, and each half of the hard read once");
             Assert.AreEqual(2, CountOf(src, "surfBoreFactors = surfFetchFactors;"), "one envelope where there is no ramp, and with no lattice");
-            Assert.AreEqual(2, CountOf(src, "surfBoreEnv, surfBoreFactors);"), "both births");
+            Assert.AreEqual(3, CountOf(src, "surfBoreEnv, surfBoreFactors);"),
+                "both births, and the crest before last for the carried left foam");
+            Assert.AreEqual(1, CountOf(src, "travelS + 2.0 * periodS,"), "the carry reads the crest before last once");
             StringAssert.Contains("float boreEdgeLeeFade = BoreEdgeLeeFade01(surfFetchEnv);", src);
             StringAssert.Contains("float4 leeStep = max(abs(leeFa.low - leeFb.low), abs(leeFa.high - leeFb.high));", src);
             StringAssert.Contains("Mathf.Max(0f, breakers.BoreHardReadStep)", File.ReadAllText(BridgePath));

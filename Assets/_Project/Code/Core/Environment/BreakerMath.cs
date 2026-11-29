@@ -1427,6 +1427,18 @@ namespace HiddenHarbours.Core
             return Mathf.Exp(-SecondsSinceTheCrest(phaseDegrees, periodSeconds) / tau);
         }
 
+        /// <summary>The bore's sheet as DRAWN with a build time (owner, 2026-11-28: the outer band "just appears
+        /// quickly"): <see cref="BoreSheet01"/> times a smoothstep over the first <paramref name="buildSeconds"/>
+        /// since the front passed, so the sheet builds over a moment instead of popping on. 0 = the sheet as born.
+        /// Twin: the shader's <c>_SurfSheetBuildSeconds</c>.</summary>
+        public static float BoreSheetBuilt01(float phaseDegrees, float periodSeconds, float decaySeconds, float buildSeconds)
+        {
+            float sheet = BoreSheet01(phaseDegrees, periodSeconds, decaySeconds);
+            if (buildSeconds <= 0.001f) return sheet;
+            float u = Mathf.Clamp01(SecondsSinceTheCrest(phaseDegrees, periodSeconds) / buildSeconds);
+            return sheet * (u * u * (3f - 2f * u));
+        }
+
         /// <summary>The whitewater's energy by the seconds the bore has actually RUN (the march's own
         /// travel integral, ADR 0040 rev 3) rather than by its metres over the LOCAL bore speed
         /// (<see cref="WhitewaterEnergy01"/>, the shipped sheet's law). The two agree at the break line

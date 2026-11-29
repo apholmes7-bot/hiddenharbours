@@ -26,7 +26,14 @@ namespace HiddenHarbours.Tests.EditMode
         const string WaterPath = "Assets/_Project/Art/Shaders/HiddenHarboursWater.shader";
         const string AdvectPath = "Assets/_Project/Art/Shaders/HiddenHarboursFoamBufferAdvect.shader";
         const string Dial = "_SurfFringeSequenceStrength";
-        const string BaseWaterHash = "ee406a100848d587fd1ce0180b219615756b191a0ce78dfad2e9281a4d97e129";
+        const string BaseWaterHash = "f05f05c416d30f0ff5aa95418764ea2489d6f4a272522da0c58f99458d65591a";
+        // Re-approved at the drain (fix/shore-wash-colour, the owner's look of 11-28: the shore foam "vanishes then just
+        // appears quickly, its like theres two foam bands"): the foam left on the sand steps down through flat tones
+        // (LeftFoamDrainStep under _WashLeftFoamDrainTones, spread in time by the churn through _WashLeftFoamBreakup, its top
+        // tone moved to the sheet's edge tone by _WashLeftFoamJoin), the crest before's foam keeps draining one period older
+        // (_WashLeftFoamCarry, its reach from the run-in two periods back), the wash's surf tones step on down the same
+        // ladder under the edge cut (ShoreToneDrain), and the bore's sheet builds over _SurfSheetBuildSeconds; every dial 0
+        // is the older arithmetic, and the B1 blocks are byte-identical.
         // Re-approved at the flat-toned sea (fix/shore-wash-colour, second pass): the bed under the water fades as one banded value
         // through FloorFadeWeight under _FloorFadeOneTone with _FloorFadeTint of the per-channel fade kept as a tint, the cloud
         // reflection goes to _CloudTones flat tones through CloudToneFlat, and the drift lanes to _DriftLineTones flat tones through
@@ -318,6 +325,20 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.That(Regex.Matches(yaml, Regex.Escape(toneKey)).Count, Is.EqualTo(1), files[i] + ": " + toneKey.Trim());
                     yaml = yaml.Replace(toneKey, "");
                 }
+                // The drain (fix/shore-wash-colour, the owner's look of 11-28: the foam "vanishes then just appears quickly,
+                // its like theres two foam bands"): every sea material gains the left foam's drain through three flat tones
+                // _WashLeftFoamDrainTones 3 with _WashLeftFoamBreakup 1, the carry _WashLeftFoamCarry 1, the join
+                // _WashLeftFoamJoin 1 and the sheet's build _SurfSheetBuildSeconds 0.3, and _WashLeftFoamSeconds moves 2 -> 3.
+                // Exactly those values are authorized; the new keys are stripped and the seconds map back before the hash.
+                // WaterFlatToneTests pins them.
+                foreach (string drainKey in new[] { "    - _SurfSheetBuildSeconds: 0.3\n", "    - _WashLeftFoamBreakup: 1\n",
+                             "    - _WashLeftFoamCarry: 1\n", "    - _WashLeftFoamDrainTones: 3\n", "    - _WashLeftFoamJoin: 1\n" })
+                {
+                    Assert.That(Regex.Matches(yaml, Regex.Escape(drainKey)).Count, Is.EqualTo(1), files[i] + ": " + drainKey.Trim());
+                    yaml = yaml.Replace(drainKey, "");
+                }
+                Assert.That(Regex.Matches(yaml, @"(?m)^    - _WashLeftFoamSeconds: 3$").Count, Is.EqualTo(1), files[i] + ": left foam seconds");
+                yaml = yaml.Replace("    - _WashLeftFoamSeconds: 3\n", "    - _WashLeftFoamSeconds: 2\n");
                 Assert.That(Hash(yaml.Replace("    - " + Dial + ": 0\n", "")), Is.EqualTo(originalHashes[i]),
                     files[i] + ": only the new zero key is authorized");
             }
@@ -348,7 +369,8 @@ namespace HiddenHarbours.Tests.EditMode
             MainSource(Read(WaterPath)); // Pins the edge, clip, sheet and both twins to approved main.
             Assert.That(Hash(Read(AdvectPath)), Is.EqualTo("c44e6f51d9260d92c832e7c4e4d319fa848475710ba64aaad57a9bc9f5bc0dfa"));
             Assert.That(Hash(Read("Assets/_Project/Code/Core/Environment/BreakerMath.cs")),
-                Is.EqualTo("b5be496cd26c821c89fa594e3fcd75b4593758d1c1b6036b4170d664fd4cdc45"));
+                // The drain (fix/shore-wash-colour, 11-28) adds BoreSheetBuilt01, the CPU twin of the shader's sheet build; BoreSheet01 unchanged; the pinned source includes it.
+                Is.EqualTo("df884f038d51a27775aaf2c8fe60e71bc17d05703d2a02bafe5a44893c4294e8"));
             Assert.That(Hash(Read("Assets/_Project/Code/Art/WaterSurface.cs")),
             // Intro at sea PR 2 moves the wind-shape lookup to the hour clock; the pinned source includes it.
             // The shore-normal pulse adds SwellShoreKeep, the CPU twin of the shader's swell yield; the pinned source includes it.
@@ -367,7 +389,9 @@ namespace HiddenHarbours.Tests.EditMode
                 // The foam band's ground bound (fix/stp-shoreline-repeat, 11-26) adds FoamBandDepth, the CPU twin of the shader's foamBandDepth; no surf twin moved; the pinned source includes it.
                 // The shore wash colour (fix/shore-wash-colour) adds _WakeBodyLiftChroma to the mood floats and publishes 1 - it as
                 // SeaPaletteState.BodyLiftGrey, so the wake sprites' mid stop greys with the band's; no surf twin moved; the pinned source includes it.
-                Is.EqualTo("70b738104085e5c9ac1f1bf7bb212c0672d3815333b8a2e09a4a801390e01b93"));
+                // The drain (fix/shore-wash-colour, 11-28) adds ShoreToneHard01, ShoreToneDrain01, LeftFoamDrainStep01, LeftFoamTopAlpha,
+                // LeftFoamToned01 and LeftFoamCarried01, the CPU twins of the shader's tones, drain ladder and carry; no surf twin moved; the pinned source includes them.
+                Is.EqualTo("36d5b098b3d690ad736a9605a81b953466d048f838db3031e5b4a1d2c3029ba8"));
         }
 
         static void RequireGpu()

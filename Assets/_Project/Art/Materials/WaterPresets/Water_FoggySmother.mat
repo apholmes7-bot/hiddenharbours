@@ -217,6 +217,7 @@ Material:
     - _SurfPocketBoost: 1.7
     - _SurfPocketWidth: 4
     - _SurfRunUpStrength: 1
+    - _SurfSheetBuildSeconds: 0.3
     - _SurfStrength: 1
     - _SurfSupersedeFringe: 1
     - _SurfSwellYield: 1
@@ -261,7 +262,11 @@ Material:
     - _WashGroundScale: 1.5
     - _WashLeeShare: 1
     - _WashLeftFoamOpacity: 0.6
-    - _WashLeftFoamSeconds: 2
+    - _WashLeftFoamBreakup: 1
+    - _WashLeftFoamCarry: 1
+    - _WashLeftFoamDrainTones: 3
+    - _WashLeftFoamJoin: 1
+    - _WashLeftFoamSeconds: 3
     - _WashLineOpacity: 0.85
     - _WashLineWidth: 0.1
     - _WashMaxCover: 0.6
