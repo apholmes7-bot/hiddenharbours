@@ -151,7 +151,7 @@ namespace HiddenHarbours.Art
                 // The pixel look's hand-in, on the call, as LateUpdate does it: a figure shown after her own
                 // LateUpdate (a presenter at order 100) or before it (a capture on the call) would otherwise draw
                 // one frame at full size. Play mode only, as LateUpdate is: edit mode hands nothing in.
-                if (Application.isPlaying && isActiveAndEnabled) IsoFacetFigureTarget.Sync(_facetMaterial, Visible);
+                if (Application.isPlaying && isActiveAndEnabled) IsoFacetFigureTarget.Sync(_facetMaterial, Visible, SeaDepthExempt());
             }
         }
 
@@ -1095,7 +1095,25 @@ namespace HiddenHarbours.Art
             if (IsAshore) WriteAshoreProperties();
             else WriteHullProperties();
             SyncInk();
-            IsoFacetFigureTarget.Sync(_facetMaterial, Visible);   // the figure pixel look; OFF: nothing
+            IsoFacetFigureTarget.Sync(_facetMaterial, Visible, SeaDepthExempt());   // the figure pixel look; OFF: nothing
+        }
+
+        /// <summary>
+        /// <b>Is the sea's depth kept off this figure this frame?</b> Only an ashore figure with no waterline
+        /// (<see cref="FigureWater.Dry"/>) standing <see cref="GameConfig.FigureDeckClearanceMetres"/> or more
+        /// above the still water, behind <see cref="GameConfig.FigureDryIgnoresSeaDepth"/>
+        /// (<see cref="CharacterFigureWaterline.IgnoresSeaDepth"/>). A rider aboard a hull is drawn and occluded
+        /// by the hull and is never exempt; any figure the sea is on keeps its line exactly as before. Reads
+        /// the on-foot depth only when it can matter (the look ON, ashore, dry).
+        /// </summary>
+        private bool SeaDepthExempt()
+        {
+            if (!IsAshore || _waterOn) return false;
+            GameConfig config = GameServices.Config;
+            bool gateOn = config != null && config.FigureDryIgnoresSeaDepth;
+            if (!gateOn || !GameServices.FigurePixelTarget) return false;
+            float depth = StandableSurfaces.OnFootDepthNow(transform.position);
+            return CharacterFigureWaterline.IgnoresSeaDepth(FigureWater.Dry, depth, true, config.FigureDeckClearanceMetres);
         }
 
         // ---------------------------------------------------------------- the rig's ink

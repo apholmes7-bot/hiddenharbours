@@ -100,6 +100,24 @@ namespace HiddenHarbours.Core
             return TryLine(mode, pelvisZ, shoulders, wadeDepth, swimAbovePelvis, treadBelowShoulders, out lineZ);
         }
 
+        /// <summary>
+        /// <b>Does the sea's depth stay off this figure?</b> A figure the sea is not on (<see cref="FigureWater.Dry"/>)
+        /// standing at least <paramref name="clearanceMetres"/> above the water (<paramref name="depthOverFeet"/>, the
+        /// on-foot depth: negative is dry ground or a deck above the water) is drawn with no sea in front of him,
+        /// so a wave lifted by the displaced sea at a wharf edge cannot eat his boots. Every mode with a
+        /// waterline (wade, swim, tread) keeps the sea's depth exactly as before; so does a dry figure closer to
+        /// the water than the clearance, and every figure while <paramref name="gateOn"/> is false
+        /// (<see cref="GameConfig.FigureDryIgnoresSeaDepth"/>). An unknown depth (NaN) keeps it; "no tide here"
+        /// (<see cref="float.NegativeInfinity"/>, the gate-off contract of the on-foot depth) is as dry as can be.
+        /// Pure, no allocation.
+        /// </summary>
+        public static bool IgnoresSeaDepth(FigureWater mode, float depthOverFeet, bool gateOn, float clearanceMetres)
+        {
+            if (!gateOn || mode != FigureWater.Dry || float.IsNaN(depthOverFeet)) return false;
+            float clearance = float.IsNaN(clearanceMetres) ? 0f : Mathf.Max(0f, clearanceMetres);
+            return depthOverFeet <= -clearance;
+        }
+
         private static bool Finite(float v) => !float.IsNaN(v) && !float.IsInfinity(v);
     }
 
