@@ -66,12 +66,12 @@ Material:
     - _FloorFadeTint: 0.15
     - _ArtGridSnap: 1
     - _CapAgeStrength: 1
-    - _CloudTones: 2
+    - _CloudTones: 0
     - _DepthBandDitherWin: 0.5
     - _DriftLineCut: 0.5
     - _DriftLineEdgeCut: 0.25
     - _DriftLineEdgeTone: 0.5
-    - _DriftLineTones: 2
+    - _DriftLineTones: 0
     - _MirrorForm: 1
     - _MirrorSheen: 0.3125
     - _MirrorTiltScale: 6

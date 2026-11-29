@@ -85,7 +85,7 @@ Material:
     - _CloudDriftSpeed: 0.06
     - _CloudScale: 0.06
     - _CloudSoftness: 0.6
-    - _CloudTones: 2
+    - _CloudTones: 0
     - _CloudStrength: 0.5
     - _CrossSwellScale: 0.16
     - _CrossSwellSpeed: 0.025
@@ -100,7 +100,7 @@ Material:
     - _DriftLineCut: 0.5
     - _DriftLineEdgeCut: 0.25
     - _DriftLineEdgeTone: 0.5
-    - _DriftLineTones: 2
+    - _DriftLineTones: 0
     - _DriftLineStretch: 5
     - _EnvelopeBandPatchMin: 0.5
     - _EnvelopeBandPatchScale: 0.025

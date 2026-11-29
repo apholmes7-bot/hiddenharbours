@@ -307,11 +307,12 @@ namespace HiddenHarbours.Tests.EditMode
                     yaml = yaml.Replace(washKey, "");
                 }
                 // The flat-toned sea (fix/shore-wash-colour, second pass): every sea material gains the bed's one-value fade
-                // _FloorFadeOneTone 1 with _FloorFadeTint 0.15, the cloud reflection's flat tones _CloudTones 2 and the drift
-                // lines' flat tones _DriftLineTones 2 at _DriftLineCut 0.5, _DriftLineEdgeCut 0.25 and _DriftLineEdgeTone 0.5.
-                // Exactly those seven values are authorized; they are stripped before the hash. WaterFlatToneTests pins them.
-                foreach (string toneKey in new[] { "    - _CloudTones: 2\n", "    - _DriftLineCut: 0.5\n", "    - _DriftLineEdgeCut: 0.25\n",
-                             "    - _DriftLineEdgeTone: 0.5\n", "    - _DriftLineTones: 2\n", "    - _FloorFadeOneTone: 1\n",
+                // _FloorFadeOneTone 1 with _FloorFadeTint 0.15; the cloud reflection's flat tones _CloudTones and the drift
+                // lines' flat tones _DriftLineTones ship at 0 (the older look) with _DriftLineCut 0.5, _DriftLineEdgeCut 0.25 and
+                // _DriftLineEdgeTone 0.5 ready. Exactly those seven values are authorized; they are stripped before the hash.
+                // WaterFlatToneTests pins them.
+                foreach (string toneKey in new[] { "    - _CloudTones: 0\n", "    - _DriftLineCut: 0.5\n", "    - _DriftLineEdgeCut: 0.25\n",
+                             "    - _DriftLineEdgeTone: 0.5\n", "    - _DriftLineTones: 0\n", "    - _FloorFadeOneTone: 1\n",
                              "    - _FloorFadeTint: 0.15\n" })
                 {
                     Assert.That(Regex.Matches(yaml, Regex.Escape(toneKey)).Count, Is.EqualTo(1), files[i] + ": " + toneKey.Trim());

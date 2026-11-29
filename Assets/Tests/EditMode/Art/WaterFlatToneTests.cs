@@ -18,7 +18,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
     /// faint tint. (2) the cloud reflection's cover is cut to a few flat tones above clear
     /// (<c>CloudToneFlat</c>, twin <see cref="WaterReflection.CloudToneFlat"/>). (3) the drift lanes go to a
     /// core and one softer edge (<c>DriftLaneTone</c>, twin <see cref="WaterDriftLines.LaneTone"/>).
-    /// Every dial defaults to the older look in the shader, bit for bit, and ships ON in the sea materials.
+    /// Every dial defaults to the older look in the shader, bit for bit. The sea materials ship the bed fade ON;
+    /// the cloud and drift tones ship at 0 (the older look) until their look is approved.
     /// </summary>
     public class WaterFlatToneTests
     {
@@ -126,15 +127,15 @@ namespace HiddenHarbours.Tests.Art.EditMode
             for (int c = 0; c < 3; c++) Assert.LessOrEqual(tint[c], t[c] + 1e-6f, "the bed only dims");
         }
 
-        // ---- every sea material ships the dials ON ----
+        // ---- every sea material ships the bed fade ON; the cloud and drift tones stay at the older look ----
 
         [Test]
-        public void EverySeaMaterial_ShipsTheDialsOn()
+        public void EverySeaMaterial_ShipsTheBedFadeOn_CloudAndDriftTonesOff()
         {
             string[] files = SeaMaterials();
             Assert.AreEqual(9, files.Length);
             var ship = new Dictionary<string, string> {
-                { "_FloorFadeOneTone", "1" }, { "_FloorFadeTint", "0.15" }, { "_CloudTones", "2" }, { "_DriftLineTones", "2" },
+                { "_FloorFadeOneTone", "1" }, { "_FloorFadeTint", "0.15" }, { "_CloudTones", "0" }, { "_DriftLineTones", "0" },
                 { "_DriftLineCut", "0.5" }, { "_DriftLineEdgeCut", "0.25" }, { "_DriftLineEdgeTone", "0.5" } };
             foreach (string f in files)
             {
