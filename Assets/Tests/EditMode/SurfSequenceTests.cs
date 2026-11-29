@@ -26,7 +26,13 @@ namespace HiddenHarbours.Tests.EditMode
         const string WaterPath = "Assets/_Project/Art/Shaders/HiddenHarboursWater.shader";
         const string AdvectPath = "Assets/_Project/Art/Shaders/HiddenHarboursFoamBufferAdvect.shader";
         const string Dial = "_SurfFringeSequenceStrength";
-        const string BaseWaterHash = "27c5a9d2bedf6ea5dc6db9dbcf4e7937638d062f6d282cfc2822a096c2f070cb";
+        const string BaseWaterHash = "9c82a5c84cb62519f9f82a778abecba0ac22fc0ae3cfb93d1e895f69bad1bf33";
+        // Re-approved at the shore wash colour (fix/shore-wash-colour, the owner's look at the shoreline of 11-28, the orange and
+        // blue water at the edge): the barrel's hollow takes _SurfBarrelBodyShare of its colour from its own water at
+        // _SurfBarrelBodyDark of its brightness, the wake walk's mid stop keeps _WakeBodyLiftChroma of the lifted water's colour
+        // (BodyLiftChroma, twin WakeFoamAgeing.BodyLiftChroma), and inside the wash the surf's sheet, lip and barrel weights go to
+        // the shore's flat tones through WashSurfTone under _WashSurfTones; 0, 1 and 0 are the older arithmetic bit-exact; no bore,
+        // march, timing or gate term moved, and the B1 blocks are byte-identical.
         // Re-approved at the shared art-grid gradients (fix/water-on-the-art-grid): hhWorldDx and hhWorldDy move into the
         // caustic include so its vein reads take the same explicit gradients as the sea's; only that declaration moved.
         // Re-approved at the sea on the art grid (fix/water-on-the-art-grid, the no-mixels ruling of 11-26): the fragment
@@ -286,6 +292,16 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.That(Regex.Matches(yaml, @"(?m)^    - _DepthBands: 5$").Count, Is.EqualTo(1), files[i] + ": depth bands");
                 Assert.That(Regex.Matches(yaml, @"(?m)^    - _DepthBandDitherWin: 0\.5$").Count, Is.EqualTo(1), files[i] + ": depth band dither");
                 yaml = yaml.Replace("    - _DepthBands: 5\n", "    - _DepthBands: 0\n").Replace("    - _DepthBandDitherWin: 0.5\n", "");
+                // The shore wash colour (fix/shore-wash-colour, the owner's look at the shoreline of 11-28): every sea material
+                // gains the barrel's own-water share _SurfBarrelBodyShare 1 at _SurfBarrelBodyDark 0.6, the wake walk's lift
+                // chroma _WakeBodyLiftChroma 0.5 and the wash's flat surf tones _WashSurfTones 1. Exactly those four values are
+                // authorized; they are stripped before the hash. ShoreRunUpWashTests and OneFoamLanguageTests pin what they hold.
+                foreach (string washKey in new[] { "    - _SurfBarrelBodyDark: 0.6\n", "    - _SurfBarrelBodyShare: 1\n",
+                             "    - _WakeBodyLiftChroma: 0.5\n", "    - _WashSurfTones: 1\n" })
+                {
+                    Assert.That(Regex.Matches(yaml, Regex.Escape(washKey)).Count, Is.EqualTo(1), files[i] + ": " + washKey.Trim());
+                    yaml = yaml.Replace(washKey, "");
+                }
                 Assert.That(Hash(yaml.Replace("    - " + Dial + ": 0\n", "")), Is.EqualTo(originalHashes[i]),
                     files[i] + ": only the new zero key is authorized");
             }
@@ -333,7 +349,9 @@ namespace HiddenHarbours.Tests.EditMode
             // The weather walls (feat/st-peters-weather-walls) pass the sampled weather through LocalWeather.Shade in SampleSimTargets and the rain strength through LocalWeather.Rain in PushUniforms: two lines, no surf twin moved, BreakerMath and both shaders untouched. With no local weather set, Shade returns the sample it was given and Rain returns the strength it was given (StPetersWeatherWallsTests.WithNoLocalWeather_TheWaterSurfaceIsFedExactlyWhatTheSimGave), so every value the surface pushes, the bore's inputs included, is bit-exact; the pinned source includes it.
             // The weather walls, second pass: the surface now asks LocalWeather.ShadeSurface, which shades only for an effect that asked for the water surface as data (CampaignBarrierDef.StormShadesWaterSurface, on for the four St Peters walls, off by default and off for the storm authored before them), and it reads the sim again at once when LocalWeather.SurfaceEdition changes, so a shade that lifts is not drawn on from a kept sample. No surf twin moved, BreakerMath and both shaders untouched. With no local weather, or with the earlier storm standing at full strength, ShadeSurface returns the sample it was given, Rain the strength it was given, and the edition never moves (StPetersWeatherWallsTests.WithNoLocalWeather_TheWaterSurfaceIsFedExactlyWhatTheSimGave and WithTheEarlierStormStandingAtFull_TheWaterSurfaceIsStillFedExactlyWhatTheSimGave); the pinned source includes it.
                 // The foam band's ground bound (fix/stp-shoreline-repeat, 11-26) adds FoamBandDepth, the CPU twin of the shader's foamBandDepth; no surf twin moved; the pinned source includes it.
-                Is.EqualTo("120d4175f44cd7bf96d94890a64c5dd5f5adf3687b97b7e9c52c8db600e83bf2"));
+                // The shore wash colour (fix/shore-wash-colour) adds _WakeBodyLiftChroma to the mood floats and publishes 1 - it as
+                // SeaPaletteState.BodyLiftGrey, so the wake sprites' mid stop greys with the band's; no surf twin moved; the pinned source includes it.
+                Is.EqualTo("70b738104085e5c9ac1f1bf7bb212c0672d3815333b8a2e09a4a801390e01b93"));
         }
 
         static void RequireGpu()

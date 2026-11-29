@@ -151,6 +151,13 @@ namespace HiddenHarbours.Tests.Art.EditMode
             string tone = src.Substring(toneAt, src.IndexOf("\n            }", toneAt, System.StringComparison.Ordinal) - toneAt);
             foreach (string dither in new[] { "Bayer", "BandValue01", "Hash", "Noise" })
                 StringAssert.DoesNotContain(dither, tone, "the shore foam's tones are chosen by threshold, never a dither pattern");
+            // The surf's own layers in the wash (fix/shore-wash-colour) take those same tones: no dither, no gradient.
+            int washToneAt = src.IndexOf("float WashSurfTone(float v, float readCeil, float drawCeil)", System.StringComparison.Ordinal);
+            Assert.Greater(washToneAt, 0, "the wash surf layers' tone function");
+            string washTone = src.Substring(washToneAt, src.IndexOf("\n            }", washToneAt, System.StringComparison.Ordinal) - washToneAt);
+            StringAssert.Contains("ShoreToneHard(", washTone, "the wash's surf layers wear the shore's own tones");
+            foreach (string dither in new[] { "Bayer", "BandValue01", "Hash", "Noise", "smoothstep", "lerp" })
+                StringAssert.DoesNotContain(dither, washTone, "the wash's surf tones are thresholds only");
             StringAssert.Contains("col.a *= wetFilm;", src);
             StringAssert.Contains("#include \"Assets/_Project/Art/Shaders/Include/CausticPattern.hlsl\"", src);
             StringAssert.DoesNotContain("#include \"Include/CausticPattern.hlsl\"", src);

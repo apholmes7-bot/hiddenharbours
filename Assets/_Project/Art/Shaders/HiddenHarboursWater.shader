@@ -527,6 +527,11 @@ Shader "HiddenHarbours/Water"
         // shadow, which is the whole reason a tube reads as a tube.
         _SurfBarrelShade   ("Barrel shading (how dark the hollow under the lip goes)", Range(0,1)) = 0.55
         _SurfBarrelColor   ("Barrel colour (the shadow inside the curl)", Color) = (0.16,0.26,0.34,1)
+        // A shadow is the water it falls on, darker: a fixed barrel colour read as a cool blue stripe on a
+        // warm dusk shore. The barrel is drawn toward its own water darkened to _SurfBarrelBodyDark of its
+        // brightness, by this share (0 = the fixed _SurfBarrelColor, the older barrel exactly).
+        _SurfBarrelBodyShare ("Barrel: share taken from the water under it (0 = the fixed colour)", Range(0,1)) = 0
+        _SurfBarrelBodyDark  ("Barrel: brightness of its water kept in the hollow", Range(0,1)) = 0.6
         // The POCKET is the powerful peeling zone beside the curl: breaking hard, broken JUST now.
         _SurfPocketWidth   ("Pocket width (m past the break it stays powerful)", Float) = 4
         _SurfPocketBoost   ("Pocket density boost", Range(1,3)) = 1.7
@@ -1195,6 +1200,10 @@ Shader "HiddenHarbours/Water"
         _ShoreFoamCut      ("Shore foam core cut (0..1 of its ceiling)", Range(0,1)) = 0.5
         _ShoreFoamEdgeCut  ("Shore foam edge cut (0..1 of its ceiling)", Range(0,1)) = 0.2
         _ShoreFoamEdgeTone ("Shore foam edge tone (0..1 of its ceiling)", Range(0,1)) = 0.5
+        // The surf's own layers inside the wash (the sheet, the lip and the barrel's hollow) wear the same flat
+        // tones, each relative to its own ceiling, so the wash never draws a smooth ramp of colour on the shore.
+        // 0 = the smooth wash layers as before, bit for bit; 1 = toned (only while _ShoreFoamTones is on).
+        _WashSurfTones     ("Wash: surf sheet, lip and barrel in flat tones (0 smooth, 1 toned)", Range(0,1)) = 0
         // The wet film on the art grid is never the foam's full core: one flat translucent tone (about the smooth
         // film's mean opacity) inside its outer cut, so the ground shows through it.
         _ShoreWetFilmCut   ("Shore wet film: outer cut (0..1 of its thinning)", Range(0,1)) = 0.2
@@ -1292,6 +1301,11 @@ Shader "HiddenHarbours/Water"
         // Mood-eased (WaterSurface.MoodFloatNames). C# twin: WakeFoamAgeing.BodyLift.
         _WakeBodyLift        ("Wake foam: mid stop, x its water's brightness", Range(1,4)) = 2
         _WakeBodyWhiten      ("Wake foam: mid stop, whitened toward the foam", Range(0,1)) = 0.05
+        // The mid stop's colour: x _WakeBodyLift multiplies the chroma of a coloured water as well as its
+        // brightness, so over warm dusk shallows the draining wash read as a vivid orange band. This keeps
+        // that share of the lifted water's colour and greys the rest at the same luma (1 = all of it, the
+        // older stop). Mood-eased. C# twin: WakeFoamAgeing.BodyLift.
+        _WakeBodyLiftChroma  ("Wake foam: mid stop, share of the lifted water's colour kept", Range(0,1)) = 1
 
         // ---- THE WAKE LIFT (water PR F, register row 27) -----------------------------------------
         // The owner, 2026-09-11: "i do want the wake to lift the water and create visual waves."
@@ -1778,6 +1792,7 @@ Shader "HiddenHarbours/Water"
                 float  _ShoreFoamCut;
                 float  _ShoreFoamEdgeCut;
                 float  _ShoreFoamEdgeTone;
+                float  _WashSurfTones;
                 float  _ShoreWetFilmCut;
                 float  _ShoreWetFilmTone;
                 // Deep-blue enrichment (bounded base-colour pull toward a rich navy in deep water).
@@ -1916,6 +1931,8 @@ Shader "HiddenHarbours/Water"
                 float4 _SurfLipColor;
                 float  _SurfBarrelShade;
                 float4 _SurfBarrelColor;
+                float  _SurfBarrelBodyShare;
+                float  _SurfBarrelBodyDark;
                 float  _SurfPocketWidth;
                 float  _SurfPocketBoost;
                 // The bore's look dials (ADR 0040 rev 3) — 0 = the exact passthrough, each.
@@ -2115,6 +2132,7 @@ Shader "HiddenHarbours/Water"
                 float  _WakeFoamDeepReach;
                 float  _WakeBodyLift;
                 float  _WakeBodyWhiten;
+                float  _WakeBodyLiftChroma;
                 // Water PR F (register row 27) — the WAKE LIFT's two dials. Either at 0 is the exact
                 // passthrough. Read by vertDisplaced only; the flat Universal2D pass carries no
                 // displacement of any kind, so it reads them not at all.
@@ -2401,6 +2419,16 @@ Shader "HiddenHarbours/Water"
                 if (_ShoreFoamTones < 0.5) return v01;
                 if (v01 >= _ShoreFoamCut) return 1.0;
                 return (_ShoreFoamTones >= 1.5 && v01 >= _ShoreFoamEdgeCut) ? saturate(_ShoreFoamEdgeTone) : 0.0;
+            }
+
+            // A surf layer's weight inside the wash, in the shore's flat tones: read against the ceiling it ramps
+            // toward (readCeil) and laid back at the ceiling it is drawn to (drawCeil, a stepped value), so the
+            // result is one of a few flat levels and never a ramp. Returns v unchanged while _WashSurfTones or
+            // _ShoreFoamTones is off.
+            float WashSurfTone(float v, float readCeil, float drawCeil)
+            {
+                if (_WashSurfTones < 0.5 || _ShoreFoamTones < 0.5 || readCeil <= 1e-4) return v;
+                return ShoreToneHard(saturate(v / readCeil)) * drawCeil;
             }
 
             // THE SEE-THROUGH SHEETS ON THE ART GRID (the wet film and the foam left on the sand): a 0..1 cover
@@ -4887,14 +4915,25 @@ Shader "HiddenHarbours/Water"
                                 : lerp(lift, body, (t - 0.5) * 2.0);
             }
 
+            // The lift's colour (TWIN of WakeFoamAgeing.BodyLiftChroma): keep `chroma` of the lifted water's
+            // colour and grey the rest at its own luma (Rec. 601). 1 returns the lifted colour.
+            float3 BodyLiftChroma(float3 lifted, float chroma)
+            {
+                float grey = dot(lifted, float3(0.299, 0.587, 0.114));
+                return lerp(float3(grey, grey, grey), lifted, saturate(chroma));
+            }
+
             // TWIN of WakeFoamAgeing.BodyLift (W4-1, 3A). The walk's MID stop: the water the foam rides on,
             // brightened x lift and whitened toward the foam - churned water is lighter than the water it
             // sits in and keeps its hue. The lift is floored at 1 (it never darkens the water) and capped
             // at the foam per channel (the mid stop is never brighter than the churn), so the walk's luma
             // cannot rise as it ages over any water darker than the foam. Linear colour, like the shader.
-            float3 WakeBodyLift(float3 body, float3 foam, float lift, float whiten)
+            // `chroma` (_WakeBodyLiftChroma) pales the lifted water toward its own grey before the cap at the
+            // foam is taken again, so the stop still never passes the churn in any channel; a warm evening sea
+            // lifted x2 no longer doubles its colour too. chroma 1 is the older full-colour stop.
+            float3 WakeBodyLift(float3 body, float3 foam, float lift, float whiten, float chroma)
             {
-                return lerp(min(body * max(lift, 1.0), foam), foam, saturate(whiten));
+                return lerp(min(BodyLiftChroma(min(body * max(lift, 1.0), foam), chroma), foam), foam, saturate(whiten));
             }
 
             // TWIN of WakeFoamAgeing.Age01FromFreshness. How OLD this patch of churn is, from the
@@ -4933,7 +4972,7 @@ Shader "HiddenHarbours/Water"
                 if (s <= 0.001) return legacy;
 
                 float t     = WakeFoamKnots(age01, _WakeFoamWhiteHold, _WakeFoamBlueReach, _WakeFoamDeepReach);
-                float3 lift = WakeBodyLift(body, _PaletteFoam.rgb, _WakeBodyLift, _WakeBodyWhiten);
+                float3 lift = WakeBodyLift(body, _PaletteFoam.rgb, _WakeBodyLift, _WakeBodyWhiten, _WakeBodyLiftChroma);
                 float3 ramp = WakeFoamRamp3(t, _PaletteFoam.rgb, lift, body);
                 return lerp(legacy, ramp, s);
             }
@@ -7838,7 +7877,15 @@ Shader "HiddenHarbours/Water"
                     // layer here.
                     float barrelV = saturate(surfBarrel * saturate(_SurfBarrelShade));
                     float barrel = lerp(SurfBandValue(barrelV, washThin > 0.001 ? 0.5 : bay), barrelV, washThin) * strength;
-                    col.rgb = lerp(col.rgb, _SurfBarrelColor.rgb, barrel * _SurfBarrelColor.a);
+                    // Inside the wash the hollow is drawn in the shore's flat tones, never a smooth ramp.
+                    float barrelCeil = strength * saturate(_SurfBarrelShade);
+                    if (washThin > 0.001) barrel = WashSurfTone(barrel, barrelCeil, barrelCeil);
+                    // The hollow is ITS OWN WATER, darkened: _SurfBarrelBodyShare of its colour comes from the
+                    // water under it (at _SurfBarrelBodyDark of its brightness) and the rest from the fixed
+                    // _SurfBarrelColor, so a warm evening sea shades into a warm hollow rather than a cold blue
+                    // band. 0 = the fixed colour alone, as before.
+                    float3 barrelTone = lerp(_SurfBarrelColor.rgb, col.rgb * saturate(_SurfBarrelBodyDark), saturate(_SurfBarrelBodyShare));
+                    col.rgb = lerp(col.rgb, barrelTone, barrel * _SurfBarrelColor.a);
 
                     // THE WHITEWATER: the sheet, pocket-boosted where it is young and violent.
                     // On the run-up wash: hard bands (no Bayer checker) at the wash's own opacity.
@@ -7871,6 +7918,11 @@ Shader "HiddenHarbours/Water"
                     float cover = lerp(surfBanded, washSheet,
                                        washThin) * strength
                                 * lerp(1.0, saturate(_WashSheetOpacity), saturate(washOnSand));
+                    // In the wash: read against its smooth ceiling, laid at a stepped one (the sand's opacity on
+                    // the sand, the full sheet off it), so the sheet is flat tones and its edge is a step.
+                    if (washThin > 0.001)
+                        cover = WashSurfTone(cover, strength * lerp(1.0, saturate(_WashSheetOpacity), saturate(washOnSand)),
+                                             strength * (washOnSand >= 0.5 ? saturate(_WashSheetOpacity) : 1.0));
                     float3 surfFoam = FoamAgedColor(lerp(surfAge01, washAge01, washThin), _SurfColor.rgb, _SurfAgeStrength, col.rgb);
                     col.rgb = lerp(col.rgb, surfFoam, cover * _SurfColor.a);
                     col.a   = max(col.a, cover * _SurfColor.a);
@@ -7884,6 +7936,7 @@ Shader "HiddenHarbours/Water"
                                                   0.0, washTorn, surfSheetBay, _FoamSheetWash.x);
                     float lip = lerp(lipBanded, washLip, washThin)
                               * strength * lerp(1.0, surfShoreBreak, shoreSurf);
+                    if (washThin > 0.001) lip = WashSurfTone(lip, strength, strength);
                     float3 lipFoam = FoamAgedColor(0.0, _SurfLipColor.rgb, _SurfAgeStrength, col.rgb);
                     col.rgb = lerp(col.rgb, lipFoam, lip * _SurfLipColor.a);
                     col.a   = max(col.a, lip * _SurfLipColor.a);

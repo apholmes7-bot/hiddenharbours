@@ -17,15 +17,55 @@ namespace HiddenHarbours.Tests.EditMode
     /// </summary>
     public class WakeFoamAgeingTests
     {
-        /// <summary>The SHIPPED Water.mat anchors and wake dials (_WakeBodyLift 2, _WakeBodyWhiten 0.05),
-        /// verbatim — so these tests measure the ramp against the palette the game actually draws with
-        /// rather than against a convenient invention.</summary>
+        /// <summary>The SHIPPED Water.mat anchors and wake dials (_WakeBodyLift 2, _WakeBodyWhiten 0.05,
+        /// _WakeBodyLiftChroma 0.5, published as a grey share of 0.5), verbatim — so these tests measure the
+        /// ramp against the palette the game actually draws with rather than against a convenient invention.</summary>
         static SeaPaletteState ShippedPalette() => new SeaPaletteState(
             deep:    new Color(0.02f, 0.08f, 0.26f, 1f),
             mid:     new Color(0.08f, 0.26f, 0.50f, 1f),
             shallow: new Color(0.16f, 0.50f, 0.72f, 1f),
             foam:    new Color(0.92f, 0.97f, 1.00f, 1f),
-            bodyLift: 2f, bodyWhiten: 0.05f, water: default);
+            bodyLift: 2f, bodyWhiten: 0.05f, bodyLiftGrey: 0.5f, water: default);
+
+        // ==== the lift's chroma (fix/shore-wash-colour) ================================================
+
+        static float Luma(Color c) => c.r * WakeFoamAgeing.LumaR + c.g * WakeFoamAgeing.LumaG + c.b * WakeFoamAgeing.LumaB;
+        static float Chroma(Color c) => Mathf.Max(c.r, Mathf.Max(c.g, c.b)) - Mathf.Min(c.r, Mathf.Min(c.g, c.b));
+
+        [Test]
+        public void LiftChromaOne_IsTheFullColourLift_BitExact()
+        {
+            Color foam = new Color(0.92f, 0.97f, 1f, 1f);
+            foreach (Color water in Waters)
+            {
+                Color full = WakeFoamAgeing.BodyLift(water, foam, 2f, 0.05f);
+                Color one = WakeFoamAgeing.BodyLift(water, foam, 2f, 0.05f, 1f);
+                for (int ch = 0; ch < 4; ch++)
+                    Assert.AreEqual(full[ch], one[ch], 0f, "chroma 1 must be the older lift, bit-exact (ch " + ch + ")");
+            }
+            Assert.AreEqual(0f, default(SeaPaletteState).BodyLiftGrey,
+                "an unpublished palette must keep the full colour (grey share 0)");
+        }
+
+        [Test]
+        public void LiftChromaHalf_KeepsTheLiftsBrightness_AndHalvesItsColour()
+        {
+            // A warm evening sea, the colour the backwash aged into an orange band at 18:26 (linear).
+            Color dusk = SeaPalette.ToLinear(new Color32(0x5d, 0x4e, 0x38, 0xff));
+            Color foam = SeaPalette.ToLinear(new Color(0.92f, 0.97f, 1f, 1f));
+
+            Color full = WakeFoamAgeing.BodyLift(dusk, foam, 2f, 0f, 1f);
+            Color half = WakeFoamAgeing.BodyLift(dusk, foam, 2f, 0f, 0.5f);
+
+            Assert.AreEqual(Luma(full), Luma(half), 1e-5f,
+                "greying the lifted water toward its own grey must keep its brightness (below the foam cap)");
+            Assert.AreEqual(Chroma(full) * 0.5f, Chroma(half), 1e-5f,
+                "chroma 0.5 keeps half the lifted water's colour");
+            Assert.Less(Chroma(WakeFoamAgeing.LiftOf(new Color32(0x5d, 0x4e, 0x38, 0xff), ShippedPalette())),
+                        Chroma(WakeFoamAgeing.LiftOf(new Color32(0x5d, 0x4e, 0x38, 0xff), new SeaPaletteState(
+                            Color.black, Color.black, Color.black, new Color(0.92f, 0.97f, 1f, 1f), 2f, 0.05f, default))),
+                "the shipped palette's mid stop over a warm evening sea is paler than the full-colour lift");
+        }
 
         /// <summary>
         /// Water the shipped sea actually draws, as the bodies an element can ride on (W4-1). Three are

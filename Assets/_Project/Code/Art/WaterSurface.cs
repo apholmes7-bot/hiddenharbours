@@ -435,7 +435,7 @@ namespace HiddenHarbours.Art
             "_ReflectionSunSharp",
             // the wake's mid stop (W4-1, design 3A): how much brighter than its water churned water reads,
             // and how far it whitens toward the foam — a look per mood (a fog can hush it), never physics.
-            "_WakeBodyLift", "_WakeBodyWhiten",
+            "_WakeBodyLift", "_WakeBodyWhiten", "_WakeBodyLiftChroma",
         };
         private static readonly string[] MoodColorNames =
         {
@@ -991,6 +991,7 @@ namespace HiddenHarbours.Art
                 EffectivePaletteColor(mat, PaletteFoamId),
                 EffectiveFloat(mat, WakeBodyLiftId, 1f),
                 EffectiveFloat(mat, WakeBodyWhitenId, 0f),
+                1f - EffectiveFloat(mat, WakeBodyLiftChromaId, 1f),
                 WaterBody(mat)));
         }
 
@@ -1067,6 +1068,7 @@ namespace HiddenHarbours.Art
         // W4-1 (design 3A): the wake's two dials and the water body's inputs, resolved once.
         private static readonly int WakeBodyLiftId     = Shader.PropertyToID("_WakeBodyLift");
         private static readonly int WakeBodyWhitenId   = Shader.PropertyToID("_WakeBodyWhiten");
+        private static readonly int WakeBodyLiftChromaId = Shader.PropertyToID("_WakeBodyLiftChroma");
         private static readonly int DepthRampId        = Shader.PropertyToID("_DepthRamp");
         private static readonly int ShallowColorId     = Shader.PropertyToID("_ShallowColor");
         private static readonly int DeepColorId        = Shader.PropertyToID("_DeepColor");
