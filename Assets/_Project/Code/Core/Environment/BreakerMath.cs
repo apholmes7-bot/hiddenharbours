@@ -1439,6 +1439,34 @@ namespace HiddenHarbours.Core
             return sheet * (u * u * (3f - 2f * u));
         }
 
+        /// <summary>How long after its crest the sheet's front reaches a point <paramref name="shoreX"/> metres
+        /// seaward of the still waterline (negative up the sand), owner 2026-11-29 ("then just appears quickly"):
+        /// in from <paramref name="fromMetres"/> to the line at <paramref name="sweepMps"/>, then up the sand at
+        /// <paramref name="upMps"/> (0 = the band's speed). <paramref name="sweepMps"/> 0 = no sweep, 0 everywhere.
+        /// Twin: the shader's <c>SurfSheetSweepDelay</c>.</summary>
+        public static float SheetSweepDelaySeconds(float shoreX, float sweepMps, float fromMetres, float upMps)
+        {
+            if (sweepMps <= 0.001f) return 0f;
+            if (shoreX >= 0f) return Mathf.Max(fromMetres - shoreX, 0f) / sweepMps;
+            float up = upMps > 0.001f ? upMps : sweepMps;
+            return -shoreX / up;
+        }
+
+        /// <summary>The bore's sheet as drawn with the sweep: born where the front has got to, aged and built from
+        /// its own arrival (<paramref name="delaySeconds"/> after the crest), 0 before it. Delay 0 =
+        /// <see cref="BoreSheetBuilt01"/> exactly. Twin: the shader's sheet block (sheetSince, sheetDelay).</summary>
+        public static float BoreSheetSwept01(float phaseDegrees, float periodSeconds, float decaySeconds, float buildSeconds,
+                                             float delaySeconds)
+        {
+            if (delaySeconds <= 0f) return BoreSheetBuilt01(phaseDegrees, periodSeconds, decaySeconds, buildSeconds);
+            float age = SecondsSinceTheCrest(phaseDegrees, periodSeconds) - delaySeconds;
+            if (age < 0f) return 0f;
+            float sheet = Mathf.Exp(-age / Mathf.Max(decaySeconds, 1e-3f));
+            if (buildSeconds <= 0.001f) return sheet;
+            float u = Mathf.Clamp01(age / buildSeconds);
+            return sheet * (u * u * (3f - 2f * u));
+        }
+
         /// <summary>The whitewater's energy by the seconds the bore has actually RUN (the march's own
         /// travel integral, ADR 0040 rev 3) rather than by its metres over the LOCAL bore speed
         /// (<see cref="WhitewaterEnergy01"/>, the shipped sheet's law). The two agree at the break line

@@ -133,6 +133,7 @@ Material:
     - _SurfCrestBoost: 1.6
     - _SurfCrestWidth: 3
     - _SurfDepositStrength: 1
+    - _SurfDepositSweepFromMetres: 2
     - _SurfEvolveSpeed: 0.5
     - _SurfFringeSequenceStrength: 0
     - _SurfFrontSlope: 1
@@ -144,6 +145,9 @@ Material:
     - _SurfPocketWidth: 4
     - _SurfRunUpStrength: 1
     - _SurfSheetBuildSeconds: 0.3
+    - _SurfSheetSweepFromMetres: 10
+    - _SurfSheetSweepMps: 5
+    - _SurfSheetSweepUpMps: 1
     - _SurfStrength: 1
     - _SurfSupersedeFringe: 1
     - _SurfSwellYield: 1

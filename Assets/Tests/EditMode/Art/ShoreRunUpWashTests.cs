@@ -241,7 +241,9 @@ namespace HiddenHarbours.Tests.Art.EditMode
             string src = Src();
             // The fade lives in LeftFoamToned (the drain's ladder and the carry read it at the age they are given).
             StringAssert.Contains("float leftFade = exp(-max(ageS, 0.0) / max(_WashLeftFoamSeconds, 1e-3));", src);
-            StringAssert.Contains("leftFoamA = LeftFoamToned(leftFoamAgeS, leftChurn, washPresence, boreEdgeLeeFade, leftCeil, leftTopA);", src);
+            StringAssert.Contains("float leftFoamSweptS = leftFoamAgeS - SurfSheetSweepDelay(surfShoreX);", src,
+                "the left foam ages from its own arrival (the sheet's sweep; 0 = the since-crest age itself)");
+            StringAssert.Contains("leftFoamA = LeftFoamToned(leftFoamSweptS, leftChurn, washPresence, boreEdgeLeeFade, leftCeil, leftTopA);", src);
             StringAssert.Contains("leftFoamAgeS = SurfSecondsSinceCrest(borePhase, periodS);", src,
                 "the left foam ages on the since-crest clock: pure time, no history buffer");
             StringAssert.Contains("if (!leftFoamOnly) clip(depth + edgeSwash + 1e-4);", src);

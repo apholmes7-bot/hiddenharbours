@@ -460,6 +460,10 @@ Shader "HiddenHarbours/Water"
         _WashLeftFoamCarry ("Run-up wash: the previous crest's left foam keeps draining under the new one (0 = none)", Range(0,1)) = 0
         _WashLeftFoamJoin  ("Run-up wash: left foam top tone moves to the sheet's edge tone (0 = the wet film's)", Range(0,1)) = 0
         _SurfSheetBuildSeconds ("Surf: seconds the bore's sheet takes to build after its front passes (0 = instant)", Range(0,2)) = 0
+        _SurfSheetSweepMps ("Surf: metres per second the sheet's front sweeps in to the waterline (0 = born over the band at once)", Range(0,10)) = 0
+        _SurfSheetSweepFromMetres ("Surf: metres seaward of the waterline the sheet's sweep starts", Range(0,10)) = 0
+        _SurfSheetSweepUpMps ("Surf: metres per second the sheet's front runs up the sand (0 = the sweep's speed)", Range(0,10)) = 0
+        _SurfDepositSweepFromMetres ("Surf: metres seaward of the waterline the deposited foam's sweep starts, at the sheet's speed (read by the foam pass)", Range(0,10)) = 0
         // The bore's residue is read through a tent this wide (m), so the foam buffer's cells never draw a stair.
         _WashResidueSoften ("Run-up wash: residue read softening width (m; ~ the foam buffer's cell)", Range(0,0.5)) = 0.125
         // v7 (the editor look of 11-15): the breaker's lip and barrel are a crest over WATER; above the still line
@@ -1953,6 +1957,7 @@ Shader "HiddenHarbours/Water"
                 float  _WashLeftFoamDrainTones, _WashLeftFoamBreakup, _WashLeftFoamCarry, _WashLeftFoamJoin;
                 float4 _WashLeftFoamDrainCuts, _WashLeftFoamDrainLevels;
                 float  _SurfSheetBuildSeconds;
+                float  _SurfSheetSweepMps, _SurfSheetSweepFromMetres, _SurfSheetSweepUpMps;
                 float  _SurfSwellYield, _SwellShoalDepth;
                 // B1 FRINGE UNIFORM BEGIN
                 float  _SurfFringeSequenceStrength;
@@ -4104,6 +4109,19 @@ Shader "HiddenHarbours/Water"
             // water edge, so a define added inside the twin costs the advect shader a mandatory edit and
             // buys it nothing. The drawn edge is this shader’s alone; its reference depth lives here.
             #define SURF_EDGE_REF_DEPTH 0.02
+
+            // Twin: BreakerMath.SheetSweepDelaySeconds - how long after its crest the sheet's front reaches a pixel
+            // shoreX metres seaward of the still waterline (negative up the sand): in from _SurfSheetSweepFromMetres
+            // to the line at _SurfSheetSweepMps, then up the sand at _SurfSheetSweepUpMps (0 = the band's speed).
+            // _SurfSheetSweepMps 0 = no sweep: 0 everywhere, the sheet as born. Outside TWIN B for the same reason
+            // as the define above: the advect pass reads its own copy of the sweep from _HHSurfDepositSweep.
+            float SurfSheetSweepDelay(float shoreX)
+            {
+                if (_SurfSheetSweepMps <= 0.001) return 0.0;
+                if (shoreX >= 0.0) return max(_SurfSheetSweepFromMetres - shoreX, 0.0) / _SurfSheetSweepMps;
+                float up = (_SurfSheetSweepUpMps > 0.001) ? _SurfSheetSweepUpMps : _SurfSheetSweepMps;
+                return -shoreX / up;
+            }
 
             // The direction whose land shadow sets the surf's envelope: the swell's march when the dominant
             // train is the swell, the wind's otherwise. Unit, or zero when neither is published.
@@ -6414,6 +6432,9 @@ Shader "HiddenHarbours/Water"
                 // The foam a wave leaves on the sand: the reach its crest got (metres of level, the run-up at the
                 // pulse's peak) and the seconds since that crest passed. No crest read here = nothing left.
                 float leftFoamReachM = 0.0, leftFoamAgeS = 0.0, leftFoamReach2M = 0.0, leftFoamPeriodS = 0.0;
+                // Metres seaward of the still waterline along the ground (negative up the sand): the depth over the
+                // floored ground slope, the same projection the beach band uses. The sheet's sweep reads it.
+                float surfShoreX = 0.0;
                 float2 surfFrontSlope = float2(0.0, 0.0);
                 // ADR 0040 rev 3: with the run-up dial up, the BEACH BAND - the metres of level the wash can
                 // reach above the still-water line - is evaluated too, or the drawn edge could never move
@@ -6434,6 +6455,7 @@ Shader "HiddenHarbours/Water"
                     // read different bores: hatched shards and a torn line at peak.
                     float3 groundFrame = GroundFrame(worldXY, _WashGroundScale);
                     groundDir = groundFrame.xy;
+                    surfShoreX = depth / max(max(groundFrame.z, saturate(_ShoreSlopeFloor)), 1e-3);
                     if (depth <= 0.0)
                     {
                         // v8 (the editor look of f07a839): projected from the point the depth was READ at
@@ -6647,11 +6669,27 @@ Shader "HiddenHarbours/Water"
                                                                   periodS, surfFreqScale, surfBoreEnv, surfBoreFactors);
                             float birth = SurfDrawnBoreBirth01(sheetBirth, previousBirth, borePhase, periodS);
                             surfBore = SurfBorePulse01(borePhase, _BreakerBore.x) * birth;
-                            surfSheet = SurfBoreSheet01(borePhase, periodS) * sheetBirth;
+                            // THE SHEET ARRIVES (owner, 11-29: "then just appears quickly"). The bore's clock is one
+                            // value over a whole march cell, and every sand pixel reads its waterline's, so the sheet
+                            // was born over a whole band in one frame: the outer band, then the run-up a second later.
+                            // With the sweep on it is born where a front has got to: from _SurfSheetSweepFromMetres
+                            // seaward of the waterline in to the line at _SurfSheetSweepMps, and from the line up the
+                            // sand at _SurfSheetSweepUpMps. It ages and builds from its own arrival, so a tone step
+                            // runs across the band behind the front, never over it at once. Off (0) = the sheet as
+                            // born, bit for bit. Twins: BreakerMath.SheetSweepDelaySeconds / BoreSheetSwept01.
+                            float sheetSince = SurfSecondsSinceCrest(borePhase, periodS);
+                            float sheetDelay = SurfSheetSweepDelay(surfShoreX);
+                            if (sheetDelay > 0.0)
+                            {
+                                float sheetAge = sheetSince - sheetDelay;
+                                surfSheet = (sheetAge >= 0.0) ? exp(-sheetAge / max(_BreakerParams.y, 1e-3)) * sheetBirth : 0.0;
+                            }
+                            else
+                                surfSheet = SurfBoreSheet01(borePhase, periodS) * sheetBirth;
                             // The sheet BUILDS over _SurfSheetBuildSeconds after its front passes instead of popping
                             // on (owner, 11-28). 0 = instant, bit for bit. Twin: BreakerMath.BoreSheetBuilt01.
                             if (_SurfSheetBuildSeconds > 0.001)
-                                surfSheet *= smoothstep(0.0, _SurfSheetBuildSeconds, SurfSecondsSinceCrest(borePhase, periodS));
+                                surfSheet *= smoothstep(0.0, _SurfSheetBuildSeconds, sheetSince - sheetDelay);
 
                             // The wash's reach: Hunt's law on the height the bore was BORN with (the
                             // depth-limited height at the break line, not the local one, which is 0 at the
@@ -6996,8 +7034,12 @@ Shader "HiddenHarbours/Water"
                     float leftCeil = min(saturate(_WashLeftFoamOpacity), saturate(_WashMaxCover));
                     float leftTopA = lerp(saturate(_ShoreWetFilmTone) * leftCeil, min(saturate(_ShoreFoamEdgeTone), leftCeil),
                                           saturate(_WashLeftFoamJoin));
-                    if (leftFoamOnly && leftFoamQ >= 0.0)
-                        leftFoamA = LeftFoamToned(leftFoamAgeS, leftChurn, washPresence, boreEdgeLeeFade, leftCeil, leftTopA);
+                    // THE LEFT FOAM ARRIVES too: the new crest's foam is laid where the run-up front has got to, up
+                    // the sand at the sheet's sweep, and ages from there; before its front it is not there yet (the
+                    // whole reach used to be laid fresh in one frame at the crest). Sweep off = as before, bit for bit.
+                    float leftFoamSweptS = leftFoamAgeS - SurfSheetSweepDelay(surfShoreX);
+                    if (leftFoamOnly && leftFoamQ >= 0.0 && leftFoamSweptS >= 0.0)
+                        leftFoamA = LeftFoamToned(leftFoamSweptS, leftChurn, washPresence, boreEdgeLeeFade, leftCeil, leftTopA);
                     if (leftFoamQ2 >= 0.0)
                         leftCarryA = saturate(_WashLeftFoamCarry)
                                    * LeftFoamToned(leftFoamAgeS + leftFoamPeriodS, leftChurn, washPresence, boreEdgeLeeFade, leftCeil, leftTopA);

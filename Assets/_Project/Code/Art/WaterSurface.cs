@@ -377,6 +377,10 @@ namespace HiddenHarbours.Art
         private static readonly int IdWakeFoamStrength = Shader.PropertyToID("_WakeFoamStrength");
         private static readonly int IdFoamDriftWindVsCurrent = Shader.PropertyToID("_FoamDriftWindVsCurrent");
         private static readonly int IdSurfDepositStrength = Shader.PropertyToID("_SurfDepositStrength");
+        private static readonly int IdSurfSheetSweepMps = Shader.PropertyToID("_SurfSheetSweepMps");
+        private static readonly int IdSurfDepositSweepFrom = Shader.PropertyToID("_SurfDepositSweepFromMetres");
+        private static readonly int IdShoreSlopeFloorRead = Shader.PropertyToID("_ShoreSlopeFloor");
+        private static readonly int IdWashGroundScaleRead = Shader.PropertyToID("_WashGroundScale");
         private static readonly int IdOceanSwellScaleRead = Shader.PropertyToID("_OceanSwellScale");
         private static readonly int IdShoreSampleStep = Shader.PropertyToID("_ShoreSampleStep");
 
@@ -896,6 +900,13 @@ namespace HiddenHarbours.Art
                 float drawnScale = live.HasProperty(IdOceanSwellScaleRead)
                     ? live.GetFloat(IdOceanSwellScaleRead) / DisplacedWaterSurface.WaveLegacyScaleRef : 1f;
                 FoamInjectionRegistry.PublishSurfDeposit(surfDeposit, drawnScale);
+                // …and the sweep the foam it lays arrives by: the sheet's speed, from the deposit's own start (shorter
+                // than the sheet's, so the residue is laid while the sheet still covers it).
+                FoamInjectionRegistry.PublishSurfDepositSweep(new Vector4(
+                    live.HasProperty(IdSurfSheetSweepMps) ? live.GetFloat(IdSurfSheetSweepMps) : 0f,
+                    live.HasProperty(IdSurfDepositSweepFrom) ? live.GetFloat(IdSurfDepositSweepFrom) : 0f,
+                    live.HasProperty(IdShoreSlopeFloorRead) ? live.GetFloat(IdShoreSlopeFloorRead) : 0f,
+                    live.HasProperty(IdWashGroundScaleRead) ? live.GetFloat(IdWashGroundScaleRead) : 0f));
             }
 
             // ⭐ THE WATERLINE, PUBLISHED (2026-08-06). Everything that is NOT water but MEETS the water

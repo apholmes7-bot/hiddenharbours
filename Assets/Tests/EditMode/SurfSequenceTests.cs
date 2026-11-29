@@ -26,7 +26,12 @@ namespace HiddenHarbours.Tests.EditMode
         const string WaterPath = "Assets/_Project/Art/Shaders/HiddenHarboursWater.shader";
         const string AdvectPath = "Assets/_Project/Art/Shaders/HiddenHarboursFoamBufferAdvect.shader";
         const string Dial = "_SurfFringeSequenceStrength";
-        const string BaseWaterHash = "f05f05c416d30f0ff5aa95418764ea2489d6f4a272522da0c58f99458d65591a";
+        const string BaseWaterHash = "1798bc81cd580729b2eb8d79c3953b4c230ead193e7f4d330dca4bf18360bcae";
+        // Re-approved at the arrival (fix/shore-wash-colour, the owner's look of 11-29: "then just appears quickly"): the bore's
+        // sheet is born where a front has got to, from _SurfSheetSweepFromMetres seaward of the waterline in at _SurfSheetSweepMps
+        // and up the sand at _SurfSheetSweepUpMps (SurfSheetSweepDelay, twin BreakerMath.SheetSweepDelaySeconds / BoreSheetSwept01),
+        // and the foam a crest leaves on the sand ages from that same arrival; every dial 0 is the older arithmetic, bit-exact,
+        // and the B1 blocks are byte-identical.
         // Re-approved at the drain (fix/shore-wash-colour, the owner's look of 11-28: the shore foam "vanishes then just
         // appears quickly, its like theres two foam bands"): the foam left on the sand steps down through flat tones
         // (LeftFoamDrainStep under _WashLeftFoamDrainTones, spread in time by the churn through _WashLeftFoamBreakup, its top
@@ -149,7 +154,8 @@ namespace HiddenHarbours.Tests.EditMode
             string deposit = Code(Read(AdvectPath));
             foreach (string expression in new[] {
                 "floatphase=SurfBoreClockPhaseDeg(breakLinePt,travelS,fs);",
-                "floatbore=SurfBorePulse01(phase,_BreakerBore.x)*birth;",
+                "floatpulsePhase=phase;",                                     // the arrival sweep reads the pulse later where the front has further to come; off = the bore phase itself
+                "floatbore=SurfBorePulse01(pulsePhase,_BreakerBore.x)*birth;",
                 "floatfront=breaking*alive*bore;",
                 "foam+=front*depositStrength*SURF_DEPOSIT_RATE*max(_HHSurfDeposit.z,0.0);" })
                 StringAssert.Contains(expression, deposit);
@@ -331,7 +337,13 @@ namespace HiddenHarbours.Tests.EditMode
                 // _WashLeftFoamJoin 1 and the sheet's build _SurfSheetBuildSeconds 0.3, and _WashLeftFoamSeconds moves 2 -> 3.
                 // Exactly those values are authorized; the new keys are stripped and the seconds map back before the hash.
                 // WaterFlatToneTests pins them.
-                foreach (string drainKey in new[] { "    - _SurfSheetBuildSeconds: 0.3\n", "    - _WashLeftFoamBreakup: 1\n",
+                // The arrival (fix/shore-wash-colour, the owner's look of 11-29: "then just appears quickly"): the sheet sweeps in
+                // _SurfSheetSweepFromMetres 10 at _SurfSheetSweepMps 5 and up the sand at _SurfSheetSweepUpMps 1, and the foam pass
+                // lays the bore's residue by the same sweep from _SurfDepositSweepFromMetres 2. Exactly those values are authorized
+                // and stripped before the hash. WaterFlatToneTests pins them.
+                foreach (string drainKey in new[] { "    - _SurfSheetSweepFromMetres: 10\n", "    - _SurfSheetSweepMps: 5\n",
+                             "    - _SurfSheetSweepUpMps: 1\n", "    - _SurfDepositSweepFromMetres: 2\n",
+                             "    - _SurfSheetBuildSeconds: 0.3\n", "    - _WashLeftFoamBreakup: 1\n",
                              "    - _WashLeftFoamCarry: 1\n", "    - _WashLeftFoamDrainTones: 3\n", "    - _WashLeftFoamJoin: 1\n" })
                 {
                     Assert.That(Regex.Matches(yaml, Regex.Escape(drainKey)).Count, Is.EqualTo(1), files[i] + ": " + drainKey.Trim());
@@ -367,10 +379,14 @@ namespace HiddenHarbours.Tests.EditMode
             // The wash lip (fix/thin-edge-marbling, second pass) adds _ShoreWashLip: the leading line sits a share of the film inside the drawn edge, its width follows the one foam's lace, and it is drawn through the one sheet's tear, cover and colour walk, older on the backwash (BreakerMath.WashLipInsetMeters, WashLipDrawn, WashLipWidthMeters, WashLipAge01). The bore's break gate, march and births read the probe's own envelope (surfBoreEnv) where the two lee reads step by more than _BoreLeeFade.z (BreakerMath.BoreTakesHardRead), and only the wash reads the lee lattice's ramp. With the lip dials at 0 the line is bit-exact; no B1 block moved; the pinned sources include it.
             // The final pass (fix/thin-edge-marbling) reads the lip younger over full water where no bore runs up (_ShoreThinEdge.z, BreakerMath.WashLipOverWater01 and WashLipStillAge01; 0 bit-exact), and takes the surf probe's fetch reads only where the gate can open or a shore consumer of the envelope can be non-zero (surfEnvRead), the shore zone and the gate's depth worked out first; no B1 block moved; the pinned sources include it.
             MainSource(Read(WaterPath)); // Pins the edge, clip, sheet and both twins to approved main.
-            Assert.That(Hash(Read(AdvectPath)), Is.EqualTo("c44e6f51d9260d92c832e7c4e4d319fa848475710ba64aaad57a9bc9f5bc0dfa"));
+            Assert.That(Hash(Read(AdvectPath)),
+                // The arrival (fix/shore-wash-colour, 11-29) reads the deposit's pulse later where its front has further to come, by the sheet's
+                // sweep from _HHSurfDepositSweep (0 = as before, bit-exact), outside both twins; the pinned source includes it.
+                Is.EqualTo("354a3d77df445d3f4340cd9ec2b84410358236d0aa406095456aa6c1813efeb0"));
             Assert.That(Hash(Read("Assets/_Project/Code/Core/Environment/BreakerMath.cs")),
                 // The drain (fix/shore-wash-colour, 11-28) adds BoreSheetBuilt01, the CPU twin of the shader's sheet build; BoreSheet01 unchanged; the pinned source includes it.
-                Is.EqualTo("df884f038d51a27775aaf2c8fe60e71bc17d05703d2a02bafe5a44893c4294e8"));
+                // The arrival (fix/shore-wash-colour, 11-29) adds SheetSweepDelaySeconds and BoreSheetSwept01, the CPU twins of the shader's sheet sweep; BoreSheet01 unchanged; the pinned source includes them.
+                Is.EqualTo("0d1500f5a96f176e7bf94db4462320ee17616adac69f673ff0258c95d3bedf16"));
             Assert.That(Hash(Read("Assets/_Project/Code/Art/WaterSurface.cs")),
             // Intro at sea PR 2 moves the wind-shape lookup to the hour clock; the pinned source includes it.
             // The shore-normal pulse adds SwellShoreKeep, the CPU twin of the shader's swell yield; the pinned source includes it.
@@ -391,7 +407,8 @@ namespace HiddenHarbours.Tests.EditMode
                 // SeaPaletteState.BodyLiftGrey, so the wake sprites' mid stop greys with the band's; no surf twin moved; the pinned source includes it.
                 // The drain (fix/shore-wash-colour, 11-28) adds ShoreToneHard01, ShoreToneDrain01, LeftFoamDrainStep01, LeftFoamTopAlpha,
                 // LeftFoamToned01 and LeftFoamCarried01, the CPU twins of the shader's tones, drain ladder and carry; no surf twin moved; the pinned source includes them.
-                Is.EqualTo("36d5b098b3d690ad736a9605a81b953466d048f838db3031e5b4a1d2c3029ba8"));
+                // The arrival (fix/shore-wash-colour, 11-29) publishes the sheet's sweep speed, _SurfDepositSweepFromMetres, the slope floor and the ground scale for the foam pass (FoamInjectionRegistry.PublishSurfDepositSweep); no surf twin moved; the pinned source includes it.
+                Is.EqualTo("82757640dcbced5cad8be04acc4f4b3c3a9ea8b630ca2fe51b66b665a28735b4"));
         }
 
         static void RequireGpu()

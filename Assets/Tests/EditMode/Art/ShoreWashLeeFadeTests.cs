@@ -145,7 +145,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("float BoreEdgeLeeFade01(float fetchEnv)", src);
             StringAssert.Contains("boreEdgeBlend *= boreEdgeLeeFade;", src);
             StringAssert.Contains("a *= leeFade;                               // fades into a lee with the run-up that left it", src);
-            StringAssert.Contains("LeftFoamToned(leftFoamAgeS, leftChurn, washPresence, boreEdgeLeeFade, leftCeil, leftTopA)", src);
+            StringAssert.Contains("LeftFoamToned(leftFoamSweptS, leftChurn, washPresence, boreEdgeLeeFade, leftCeil, leftTopA)", src);
             StringAssert.Contains("float leeSoftM = max(_BoreLeeFade.x, 0.0);", src);
             StringAssert.Contains("surfFetchFactors.low = lerp(leeFa.low, leeFb.low, leeFr);", src);
             StringAssert.Contains("SurfBreaking01(SURF_EDGE_REF_DEPTH", src);

@@ -307,8 +307,114 @@ namespace HiddenHarbours.Tests.Art.EditMode
             float after = HiddenHarbours.Core.BreakerMath.BoreSheetBuilt01(Deg(0.5f), Period, decay, build);
             Assert.AreEqual(HiddenHarbours.Core.BreakerMath.BoreSheet01(Deg(0.5f), Period, decay), after, 1e-6f,
                 "past the build the sheet is the sheet as born");
-            StringAssert.Contains("surfSheet*=smoothstep(0.0,_SurfSheetBuildSeconds,SurfSecondsSinceCrest(borePhase,periodS));",
+            StringAssert.Contains("surfSheet*=smoothstep(0.0,_SurfSheetBuildSeconds,sheetSince-sheetDelay);",
                 Squash(Read(WaterPath)));
+        }
+
+        // ---- the sheet ARRIVES (owner, 11-29: "then just appears quickly"): born where a front has got to -------------
+
+        // The shipped sweep (every sea material).
+        const float SweepMps = 5f, SweepFromMetres = 10f, SweepUpMps = 1f;
+        // The deposit's own start (the foam pass): the sheet's speed from 2 m, so the residue is laid under the sheet.
+        const float DepositSweepFromMetres = 2f;
+
+        [Test]
+        public void SheetSweep_DefaultsOff_AndShipsOnEverySeaMaterial()
+        {
+            string s = Squash(Read(WaterPath));
+            var m = Regex.Match(s, Regex.Escape("_SurfDepositSweepFromMetres(") + @"""[^""]*"",(?:Range\([^)]*\)|Float)\)=([-0-9.]+)");
+            Assert.IsTrue(m.Success, "_SurfDepositSweepFromMetres");
+            Assert.AreEqual("0", m.Groups[1].Value, "the deposit's sweep must default to today's look");
+            var ship = new Dictionary<string, string> {
+                { "_SurfSheetSweepMps", SweepMps.ToString(System.Globalization.CultureInfo.InvariantCulture) },
+                { "_SurfSheetSweepFromMetres", SweepFromMetres.ToString(System.Globalization.CultureInfo.InvariantCulture) },
+                { "_SurfSheetSweepUpMps", SweepUpMps.ToString(System.Globalization.CultureInfo.InvariantCulture) },
+                { "_SurfDepositSweepFromMetres", DepositSweepFromMetres.ToString(System.Globalization.CultureInfo.InvariantCulture) } };
+            foreach (string f in SeaMaterials())
+            {
+                string yaml = Read(f);
+                foreach (var kv in ship)
+                    Assert.AreEqual(1, Regex.Matches(yaml, "(?m)^    - " + Regex.Escape(kv.Key) + ": " + Regex.Escape(kv.Value) + "$").Count,
+                        f + ": " + kv.Key + " " + kv.Value);
+            }
+        }
+
+        [Test]
+        public void TheLeftFoamAndTheDeposit_ArriveByTheSameSweep()
+        {
+            // The foam a crest leaves on the sand is laid where its front has got to and ages from there.
+            string water = Squash(Read(WaterPath));
+            StringAssert.Contains("floatleftFoamSweptS=leftFoamAgeS-SurfSheetSweepDelay(surfShoreX);", water);
+            StringAssert.Contains("if(leftFoamOnly&&leftFoamQ>=0.0&&leftFoamSweptS>=0.0)", water);
+            StringAssert.Contains("leftFoamA=LeftFoamToned(leftFoamSweptS,", water);
+            // The foam pass reads the bore's front that many seconds later where it has further to come; off = as before.
+            string advect = Squash(Read("Assets/_Project/Art/Shaders/HiddenHarboursFoamBufferAdvect.shader"));
+            StringAssert.Contains("if(_HHSurfDepositSweep.x>0.001&&periodS>1e-4)", advect);
+            StringAssert.Contains("floatsweepDelay=max(_HHSurfDepositSweep.y-sweepX,0.0)/_HHSurfDepositSweep.x;", advect);
+            StringAssert.Contains("floatbore=SurfBorePulse01(pulsePhase,_BreakerBore.x)*birth;", advect);
+            // Its dials come from the live sea material, published each push and bound on the pass.
+            string surface = Squash(Read("Assets/_Project/Code/Art/WaterSurface.cs"));
+            StringAssert.Contains("Shader.PropertyToID(\"_SurfDepositSweepFromMetres\")", surface);
+            StringAssert.Contains("FoamInjectionRegistry.PublishSurfDepositSweep(", surface);
+            string feature = Squash(Read("Assets/_Project/Code/Art/IsoFacetHullFeature.cs"));
+            StringAssert.Contains("properties.SetVector(FoamShaderIds.SurfDepositSweep,data.SurfDepositSweep);", feature);
+            // The delay is the sheet's own law: the front reaches the line From / v seconds after the crest.
+            Assert.AreEqual(DepositSweepFromMetres / SweepMps,
+                HiddenHarbours.Core.BreakerMath.SheetSweepDelaySeconds(0f, SweepMps, DepositSweepFromMetres, SweepUpMps), 1e-5f);
+        }
+
+        [Test]
+        public void SheetSweep_Off_IsTheSheetAsBorn_BitForBit()
+        {
+            foreach (float x in new[] { -1f, -0.2f, 0f, 0.3f, 2f })
+                Assert.AreEqual(0f, HiddenHarbours.Core.BreakerMath.SheetSweepDelaySeconds(x, 0f, 1f, 1f));
+            for (int d = 0; d < 360; d += 5)
+                Assert.AreEqual(BitConverter.SingleToInt32Bits(HiddenHarbours.Core.BreakerMath.BoreSheetBuilt01(d, Period, 1.2f, 0.3f)),
+                                BitConverter.SingleToInt32Bits(HiddenHarbours.Core.BreakerMath.BoreSheetSwept01(d, Period, 1.2f, 0.3f, 0f)));
+            string s = Squash(Read(WaterPath));
+            foreach (string prop in new[] { "_SurfSheetSweepMps(", "_SurfSheetSweepFromMetres(", "_SurfSheetSweepUpMps(" })
+            {
+                var m = Regex.Match(s, Regex.Escape(prop) + @"""[^""]*"",(?:Range\([^)]*\)|Float)\)=([-0-9.]+)");
+                Assert.IsTrue(m.Success, prop);
+                Assert.AreEqual("0", m.Groups[1].Value, prop + " must default to today's look");
+            }
+            StringAssert.Contains("if(_SurfSheetSweepMps<=0.001)return0.0;", s);
+        }
+
+        [Test]
+        public void SheetSweep_On_ArrivesInFromTheSea_ThenUpTheSand_NeverEverywhereAtOnce()
+        {
+            float v = SweepMps, from = SweepFromMetres, up = SweepUpMps;
+            // The arrival never comes earlier further in: a front, not a switch.
+            float prev = -1f;
+            for (int i = 0; i <= 400; i++)
+            {
+                float x = from + 0.5f - i * 0.01f;                   // from past the sweep's start up onto the sand
+                float delay = HiddenHarbours.Core.BreakerMath.SheetSweepDelaySeconds(x, v, from, up);
+                Assert.GreaterOrEqual(delay, prev - 1e-6f, "x " + x); prev = delay;
+            }
+            Assert.AreEqual(from / v, HiddenHarbours.Core.BreakerMath.SheetSweepDelaySeconds(0f, v, from, up), 1e-5f);
+            Assert.AreEqual(0.5f / up, HiddenHarbours.Core.BreakerMath.SheetSweepDelaySeconds(-0.5f, v, from, up), 1e-5f);
+            // In one frame the front moves only v/60 m: of a band from the sweep's start to the line, at most a
+            // frame's share of it turns on.
+            float Deg(float sec) => 90f - sec / Period * 360f;
+            const int N = 200;
+            for (int f = 1; f <= 90; f++)
+            {
+                int on = 0, onBefore = 0;
+                for (int i = 0; i < N; i++)
+                {
+                    float x = from * i / (N - 1f);
+                    float d = HiddenHarbours.Core.BreakerMath.SheetSweepDelaySeconds(x, v, from, up);
+                    if (HiddenHarbours.Core.BreakerMath.BoreSheetSwept01(Deg(f / 60f), Period, 1.2f, 0.3f, d) > 0f) on++;
+                    if (HiddenHarbours.Core.BreakerMath.BoreSheetSwept01(Deg((f - 1) / 60f), Period, 1.2f, 0.3f, d) > 0f) onBefore++;
+                }
+                Assert.LessOrEqual(on - onBefore, Mathf.CeilToInt(N * (v / 60f) / from) + 1, "frame " + f);
+            }
+            // Behind the front the sheet ages from its own arrival: just reached is just born.
+            Assert.AreEqual(0f, HiddenHarbours.Core.BreakerMath.BoreSheetSwept01(Deg(0.4f), Period, 1.2f, 0.3f, 0.4f), 1e-6f);
+            Assert.AreEqual(HiddenHarbours.Core.BreakerMath.BoreSheetBuilt01(Deg(0.5f), Period, 1.2f, 0.3f),
+                            HiddenHarbours.Core.BreakerMath.BoreSheetSwept01(Deg(0.9f), Period, 1.2f, 0.3f, 0.4f), 1e-5f);
         }
     }
 }
