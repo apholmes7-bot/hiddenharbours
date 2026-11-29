@@ -62,9 +62,16 @@ Material:
     m_Ints: []
     m_Floats:
     - _AbsorptionBands: 6
+    - _FloorFadeOneTone: 1
+    - _FloorFadeTint: 0.15
     - _ArtGridSnap: 1
     - _CapAgeStrength: 1
+    - _CloudTones: 2
     - _DepthBandDitherWin: 0.5
+    - _DriftLineCut: 0.5
+    - _DriftLineEdgeCut: 0.25
+    - _DriftLineEdgeTone: 0.5
+    - _DriftLineTones: 2
     - _MirrorForm: 1
     - _MirrorSheen: 0.3125
     - _MirrorTiltScale: 6

@@ -26,7 +26,11 @@ namespace HiddenHarbours.Tests.EditMode
         const string WaterPath = "Assets/_Project/Art/Shaders/HiddenHarboursWater.shader";
         const string AdvectPath = "Assets/_Project/Art/Shaders/HiddenHarboursFoamBufferAdvect.shader";
         const string Dial = "_SurfFringeSequenceStrength";
-        const string BaseWaterHash = "9c82a5c84cb62519f9f82a778abecba0ac22fc0ae3cfb93d1e895f69bad1bf33";
+        const string BaseWaterHash = "ee406a100848d587fd1ce0180b219615756b191a0ce78dfad2e9281a4d97e129";
+        // Re-approved at the flat-toned sea (fix/shore-wash-colour, second pass): the bed under the water fades as one banded value
+        // through FloorFadeWeight under _FloorFadeOneTone with _FloorFadeTint of the per-channel fade kept as a tint, the cloud
+        // reflection goes to _CloudTones flat tones through CloudToneFlat, and the drift lanes to _DriftLineTones flat tones through
+        // DriftLaneTone; 0, 0 and 0 are the older arithmetic bit-exact; no surf, bore, wash or foam term moved.
         // Re-approved at the shore wash colour (fix/shore-wash-colour, the owner's look at the shoreline of 11-28, the orange and
         // blue water at the edge): the barrel's hollow takes _SurfBarrelBodyShare of its colour from its own water at
         // _SurfBarrelBodyDark of its brightness, the wake walk's mid stop keeps _WakeBodyLiftChroma of the lifted water's colour
@@ -301,6 +305,17 @@ namespace HiddenHarbours.Tests.EditMode
                 {
                     Assert.That(Regex.Matches(yaml, Regex.Escape(washKey)).Count, Is.EqualTo(1), files[i] + ": " + washKey.Trim());
                     yaml = yaml.Replace(washKey, "");
+                }
+                // The flat-toned sea (fix/shore-wash-colour, second pass): every sea material gains the bed's one-value fade
+                // _FloorFadeOneTone 1 with _FloorFadeTint 0.15, the cloud reflection's flat tones _CloudTones 2 and the drift
+                // lines' flat tones _DriftLineTones 2 at _DriftLineCut 0.5, _DriftLineEdgeCut 0.25 and _DriftLineEdgeTone 0.5.
+                // Exactly those seven values are authorized; they are stripped before the hash. WaterFlatToneTests pins them.
+                foreach (string toneKey in new[] { "    - _CloudTones: 2\n", "    - _DriftLineCut: 0.5\n", "    - _DriftLineEdgeCut: 0.25\n",
+                             "    - _DriftLineEdgeTone: 0.5\n", "    - _DriftLineTones: 2\n", "    - _FloorFadeOneTone: 1\n",
+                             "    - _FloorFadeTint: 0.15\n" })
+                {
+                    Assert.That(Regex.Matches(yaml, Regex.Escape(toneKey)).Count, Is.EqualTo(1), files[i] + ": " + toneKey.Trim());
+                    yaml = yaml.Replace(toneKey, "");
                 }
                 Assert.That(Hash(yaml.Replace("    - " + Dial + ": 0\n", "")), Is.EqualTo(originalHashes[i]),
                     files[i] + ": only the new zero key is authorized");

@@ -700,6 +700,10 @@ Shader "HiddenHarbours/Water"
         _CloudScale       ("Cloud reflection scale (small = bigger clouds)", Float) = 0.06
         _CloudDriftSpeed  ("Cloud drift speed (along the wind)", Float) = 0.06
         _CloudSoftness    ("Cloud edge softness (0 = crisp, 1 = wispy)", Range(0,1)) = 0.6
+        // The clouds in flat tones on the art grid: the soft cover rounded by hard thresholds to this many flat tones
+        // above clear (no dither, no ripple), so the reflection never draws a smooth ramp. Twin:
+        // WaterReflection.CloudToneFlat. 0 = the soft, rippled cover as before, bit for bit.
+        _CloudTones       ("Cloud reflection flat tones above clear (0 = smooth)", Range(0,4)) = 0
         _CloudColor       ("Cloud color (pale; tinted warm at dusk by the sky)", Color) = (0.86, 0.88, 0.92, 1.0)
         // The clouds' NIGHT share is MOONLIT (owner playtest 2026-07-23: the compensated full-strength night
         // clouds veiled the dimmed sea white). Scaled by the moon's presence x brightness; this dials the
@@ -920,6 +924,13 @@ Shader "HiddenHarbours/Water"
         _Turbidity        ("Turbidity sigma (1 per m; 0 = off / today)", Range(0,5)) = 0.0
         _AbsorptionRatio  ("Per channel extinction ratio (rgb, red = 1)", Vector) = (1, 0.18, 0.08, 0)
         _AbsorptionBands  ("Transmission posterize bands (0 = smooth; ON by default)", Range(0,32)) = 6
+        // The bed fades as ONE value: the least of the column's three banded transmissions, so no channel shows more
+        // of the bed than it did and the red never leaves a step ahead of the green and the blue (the cold band
+        // outside a red bed). The bed dims toward the water's own colour in the column's existing flat steps; the
+        // per-channel order is kept only as a faint tint (_FloorFadeTint). Twin: WaterAbsorption.FloorFadeWeight.
+        // _FloorFadeOneTone 0 = each channel fades on its own as before, bit for bit.
+        _FloorFadeOneTone ("Bed fades as one banded value (0 per channel, 1 one value)", Range(0,1)) = 0
+        _FloorFadeTint    ("Bed fade: share of the per-channel fade kept as a tint", Range(0,1)) = 0
 
         // ---- ADR 0027 #2: caustics DRIVEN BY THE SHARED WAVE FIELD (default OFF = today) ---------------
         // The seabed shimmer derives from the local CURVATURE of WaveFieldSample() — brightest where the
@@ -970,6 +981,13 @@ Shader "HiddenHarbours/Water"
         _DriftLineSeaStateLo ("Drift line sea-state rise (_Chop; 0 = glass has none)", Range(0,1)) = 0.05
         _DriftLineSeaStateHi ("Drift line sea-state gone (_Chop; storm has none)", Range(0,1)) = 0.6
         _DriftLineColor      ("Drift line colour (a=0 reuses foam colour)", Color) = (0.92, 0.96, 0.98, 0.0)
+        // The lanes in flat tones on the art grid, by hard thresholds (no dither): 1 = one tone (full at or above
+        // the cut, else clear), 2 = a full core and one softer edge tone. Twin: WaterDriftLines.LaneTone.
+        // 0 = the smooth ridged lanes as before, bit for bit.
+        _DriftLineTones      ("Drift line flat tones (0 smooth, 1 one tone, 2 core + edge)", Float) = 0
+        _DriftLineCut        ("Drift line core cut (0..1 of a lane)", Range(0,1)) = 0.5
+        _DriftLineEdgeCut    ("Drift line edge cut (0..1 of a lane)", Range(0,1)) = 0.25
+        _DriftLineEdgeTone   ("Drift line edge tone (0..1 of the core)", Range(0,1)) = 0.5
 
         [Header(Surface RAIN RINGS (dimple rings   night visible   Arc C   default OFF))]
         // Expanding concentric dimple RINGS stippled over the water where rain strikes the surface (P1 Sea
@@ -1980,6 +1998,7 @@ Shader "HiddenHarbours/Water"
                 float  _CloudScale;
                 float  _CloudDriftSpeed;
                 float  _CloudSoftness;
+                float  _CloudTones;
                 float4 _CloudColor;
                 float  _CloudMoonlitVis;
                 float  _MoonStrength;
@@ -2056,6 +2075,8 @@ Shader "HiddenHarbours/Water"
                 float  _Turbidity;
                 float4 _AbsorptionRatio;
                 float  _AbsorptionBands;
+                float  _FloorFadeOneTone;
+                float  _FloorFadeTint;
                 // Current drift lines (col.rgb; keyed to _FlowDir/_Flow — the tidal set) — Arc C, default OFF.
                 float  _DriftLineStrength;
                 float  _DriftLineSpeed;
@@ -2067,6 +2088,10 @@ Shader "HiddenHarbours/Water"
                 float  _DriftLineSeaStateLo;
                 float  _DriftLineSeaStateHi;
                 float4 _DriftLineColor;
+                float  _DriftLineTones;
+                float  _DriftLineCut;
+                float  _DriftLineEdgeCut;
+                float  _DriftLineEdgeTone;
                 // Surface rain rings (col.rgb; _RainIntensity is DERIVED in C# and pushed) — Arc C, default OFF.
                 float  _RainIntensity;
                 float  _RainRingStrength;
@@ -2244,6 +2269,18 @@ Shader "HiddenHarbours/Water"
             {
                 if (bands < 1.0) return t;
                 return floor(saturate(t) * bands + 0.5) / bands;
+            }
+
+            // The bed's weight in the composite (twin: WaterAbsorption.FloorFadeWeight). Off, each channel's own
+            // banded transmission, exactly as before. On, the least of the three: already one of the column's flat
+            // steps, never more of the bed in any channel than before, and one value for all three, so the bed dims
+            // toward the water's colour without a hue split; the per-channel order is kept as a tint of that share.
+            float3 FloorFadeWeight(float3 bandedT)
+            {
+                float3 t = saturate(bandedT);
+                if (_FloorFadeOneTone < 0.5) return t;
+                float one = min(t.r, min(t.g, t.b));
+                return lerp(float3(one, one, one), t, saturate(_FloorFadeTint));
             }
 
             // The seam (twin: WaterType.SeamWeight): 1 inside the surface, easing to 0 over _WaterTypeSeam
@@ -2436,6 +2473,24 @@ Shader "HiddenHarbours/Water"
             float ShoreSheetFlat(float v01)
             {
                 return (v01 >= _ShoreWetFilmCut) ? saturate(_ShoreWetFilmTone) : 0.0;
+            }
+
+            // THE CLOUD REFLECTION'S FLAT TONES (twin: WaterReflection.CloudToneFlat): a 0..1 cover rounded to one of
+            // _CloudTones flat tones above clear by hard thresholds. No dither. 0 tones returns the cover unchanged.
+            float CloudToneFlat(float v01)
+            {
+                float n = floor(_CloudTones + 0.5);
+                if (n < 1.0) return v01;
+                return floor(saturate(v01) * n + 0.5) / n;
+            }
+
+            // THE DRIFT LINES' FLAT TONES (twin: WaterDriftLines.LaneTone): a 0..1 lane to a full core and, at 2 tones,
+            // one softer edge tone, by hard thresholds. No dither. 0 tones returns the lane unchanged.
+            float DriftLaneTone(float v01)
+            {
+                if (_DriftLineTones < 0.5) return v01;
+                if (v01 >= _DriftLineCut) return 1.0;
+                return (_DriftLineTones >= 1.5 && v01 >= _DriftLineEdgeCut) ? saturate(_DriftLineEdgeTone) : 0.0;
             }
 
             // The wet film's thinning (1 = the whole water past the film): the water past the film stays whole.
@@ -5378,7 +5433,11 @@ Shader "HiddenHarbours/Water"
                     float soft = lerp(0.05, 0.4, saturate(_CloudSoftness));
                     float cloudMask = smoothstep(0.5 - soft, 0.5 + soft, clouds);
                     // the clouds ripple a touch with the surface at calm, and catch a little more light on crests.
+                    // In flat tones (_CloudTones) the rippled cover is then cut to its tones, so the ripple only moves
+                    // where a tone starts (its strength is kept) and each tone is one flat level.
                     cloudMask *= lerp(0.85, 1.15, surf) * lerp(0.9, 1.1, swellCrest);
+                    if (_CloudTones >= 0.5)
+                        cloudMask = CloudToneFlat(cloudMask);
                     // pale cloud colour, gently tinted toward the current sky (warm at dusk, cool at night).
                     float3 cloudCol = lerp(_CloudColor.rgb, sky, 0.35);
                     float3 cloudTerm = cloudCol * cloudMask * _CloudStrength;
@@ -6097,6 +6156,9 @@ Shader "HiddenHarbours/Water"
                     float conv = ConvergenceGate(dHxx, dHyy, dHxy, _FoamConvergencePinch);
                     lanes *= lerp(1.0, conv, saturate(_DriftLineConvergence));
                 }
+
+                // (4c) the lanes in flat tones on the art grid (_DriftLineTones; 0 = the smooth lanes, bit for bit).
+                lanes = DriftLaneTone(lanes);
 
                 // (5) gates: sea-state bell * foam-dodge (fade down as wind rises) * open-water (fade at shore).
                 float windDodge = 1.0 - saturate(_Roughness) * 0.7;          // ease off so they don't fight foam
@@ -7018,7 +7080,8 @@ Shader "HiddenHarbours/Water"
                         bedT = UnderWaterPropTransmission(bedT, propCover);
                     }
             #endif
-                    col.rgb = lerp(col.rgb, bed.rgb, saturate(bedT) * saturate(bed.a) * bedIn);
+                    // The bed's weight: per channel as before, or one banded value under _FloorFadeOneTone.
+                    col.rgb = lerp(col.rgb, bed.rgb, FloorFadeWeight(bedT) * saturate(bed.a) * bedIn);
                 }
             #endif
 

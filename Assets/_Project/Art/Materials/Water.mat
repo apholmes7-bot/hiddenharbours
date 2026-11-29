@@ -73,6 +73,8 @@ Material:
     - _MirrorTiltScale: 6
     - _BeamLitStrength: 1.6
     - _AbsorptionBands: 6
+    - _FloorFadeOneTone: 1
+    - _FloorFadeTint: 0.15
     - _BeamReliefMaxGain: 2.5
     - _BeamReliefMinElevation: 0.15
     - _BeamReliefStrength: 1
@@ -93,6 +95,7 @@ Material:
     - _CloudDriftSpeed: 0.06
     - _CloudScale: 0.06
     - _CloudSoftness: 0.6
+    - _CloudTones: 2
     - _CloudStrength: 0.5
     - _CrossSwellScale: 0.16
     - _CrossSwellSpeed: 0.025
@@ -107,6 +110,10 @@ Material:
     - _DriftLineSeaStateLo: 0.05
     - _DriftLineSpeed: 0.5
     - _DriftLineStrength: 0.35
+    - _DriftLineCut: 0.5
+    - _DriftLineEdgeCut: 0.25
+    - _DriftLineEdgeTone: 0.5
+    - _DriftLineTones: 2
     - _DriftLineConvergence: 0.5
     - _DriftLineStretch: 5
     - _EnvelopeBandPatchMin: 0.5
