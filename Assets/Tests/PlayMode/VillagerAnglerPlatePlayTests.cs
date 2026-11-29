@@ -329,17 +329,34 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.That(_basil.Beat.ShowCatchTurn01, Is.InRange(0.25f, 0.75f), "half way through the turn he is not half round");
             Assert.IsTrue(_angler.LandedInHand, "stepping round, the fish is not in his hand");
             Shoot("5a-stepping-round");
-            double shown = beatStart + beat.TurnSeconds + beat.RaiseSeconds + 0.5d * beat.ShowSeconds;
+            // The hold, after the proud lift: square to the camera, the fish up in front of his shoulder, its
+            // whole drawn length above his belt and the hand clear of his face.
+            double shown = beatStart + beat.TurnSeconds + beat.RaiseSeconds + beat.LiftSeconds
+                           + 0.5d * (beat.ShowSeconds - beat.LiftSeconds);
             yield return SeekAndDraw(shown);
             AssertInSession(FishingPhase.Landed);
             Assert.AreEqual(1f, _basil.Beat.ShowCatchTurn01, 1e-4f, "he is not turned round to show the catch");
             Assert.AreEqual(0f, Mathf.Abs(Mathf.DeltaAngle(_basil.GetComponent<IsoCharacterSprite>().HeadingDegrees,
                                                             _basil.Beat.FacingDegrees)), 0.5f,
                             "his sprite does not face the way the show-catch beat turns him");
-            Assert.AreEqual("land", _figure.AshoreFigure != null ? _figure.AshoreFigure.DrawnStateKey : null,
-                            "he does not raise it to show it");
+            Assert.AreEqual(0f, Mathf.DeltaAngle(_basil.Beat.FacingDegrees, CameraFacingDegrees), 0.5f,
+                            "he is not square to the camera as he shows it");
+            Assert.AreEqual(beat.ClipKey, _figure.AshoreFigure != null ? _figure.AshoreFigure.DrawnStateKey : null,
+                            "he does not show it on the show clip");
             Assert.IsTrue(_angler.Land.Mesh.Drawing && _angler.LandedInHand, "turned round, the fish is not in his hand");
+            IsoCharacterFigureRenderer shownFigure = _figure.AshoreFigure;
+            Assert.IsTrue(BoneWorld(shownFigure, "pelvis", out Vector2 belt), "harness: his pelvis is not drawn");
+            Assert.IsTrue(BoneWorld(shownFigure, "head", out Vector2 head), "harness: his head is not drawn");
+            MeshRenderer fishMr = _angler.Land.Mesh.Renderer.GetComponentInChildren<MeshRenderer>();
+            Assert.IsNotNull(fishMr, "harness: the held fish has no mesh renderer");
+            Bounds fb = fishMr.bounds;
+            Assert.IsTrue(HeldCatchMesh.TrySocketWorld(shownFigure, _angler.Land.Socket, out Vector2 showHand));
+            Debug.Log($"[{PlateDir}] the show: facing {_basil.Beat.FacingDegrees:0.0} deg, hand ({showHand.x - belt.x:0.000}, " +
+                      $"{showHand.y - belt.y:0.000}) m off his belt, fish {fb.min.y - belt.y:0.000}..{fb.max.y - belt.y:0.000} m " +
+                      $"over it, head ({head.x - belt.x:0.000}, {head.y - belt.y:0.000})");
             Shoot("5b-show-catch");
+            Assert.Greater(fb.min.y - belt.y, ShowAboveBeltMetres, "the fish he shows does not sit clearly above his belt");
+            Assert.Greater(Mathf.Abs(showHand.x - head.x), ShowClearOfFaceMetres, "the hand he shows it in is in front of his face");
             yield return SeekAndDraw(land);
             Shoot("5-land");
             string first = Fingerprint();
@@ -968,6 +985,30 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsTrue(_basil.TryGetAnglerState(out FishingState before, out _) && before.Phase == FishingPhase.FightSurface,
                           "harness: the frame before the landing is not the surface fight");
             Vector2 exitFrom = _angler.LineFarEnd;
+            // ONE FISH: the last second in the water, her drawn sprite's opaque length (m).
+            float surfaceMin = float.PositiveInfinity, surfaceMax = 0f, surfacePpu = float.NaN;
+            var pngs = new Dictionary<string, Texture2D>();
+            try
+            {
+                for (double t = s.LandStart - 1d; t < s.LandStart - 0.25d * frame; t += frame)
+                {
+                    _clock.SeekTo(t);
+                    yield return null;   // never WaitForEndOfFrame in batchmode
+                    if (!_angler.FishRenderer.enabled) continue;
+                    float len = OpaqueLengthMetres(_angler.FishRenderer, pngs);
+                    if (float.IsNaN(len)) continue;
+                    surfaceMin = Mathf.Min(surfaceMin, len);
+                    surfaceMax = Mathf.Max(surfaceMax, len);
+                    surfacePpu = _angler.FishRenderer.sprite.pixelsPerUnit;
+                }
+            }
+            finally
+            {
+                foreach (Texture2D png in pngs.Values) Object.DestroyImmediate(png);
+            }
+            float heldMin = float.PositiveInfinity, heldMax = 0f;
+            _clock.SeekTo(s.LandStart - 0.5d * frame);
+            yield return null;
             bool first = true;
             float maxStep = 0f;
             double maxStepAt = 0d;
@@ -983,6 +1024,13 @@ namespace HiddenHarbours.Tests.PlayMode
                 if (seen && !_angler.LandedOnLine && !_angler.LandedInHand) floating++;
                 if (!meshOn) { have = false; continue; }
                 Vector2 mouth = mesh.MouthWorld;
+                MeshRenderer heldMr = mesh.Renderer != null ? mesh.Renderer.GetComponentInChildren<MeshRenderer>() : null;
+                if (heldMr != null && heldMr.enabled && !float.IsNaN(DrawnLengthFromMouth(heldMr, mouth)))
+                {
+                    float held = DrawnLengthFromMouth(heldMr, mouth);
+                    heldMin = Mathf.Min(heldMin, held);
+                    heldMax = Mathf.Max(heldMax, held);
+                }
                 if (first)
                 {
                     first = false;
@@ -1030,6 +1078,94 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.Greater(inHand, 0, "she was never in his hand");
             Assert.AreEqual(1, takes, "the hand did not take her exactly once");
             Assert.LessOrEqual(maxStep, LandStepMetres, $"she jumps {maxStep:0.000} m in one frame at +{maxStepAt:0.000}s of the landing");
+
+            // ONE FISH: the sprite in the water, the fish on the line and the fish in his hand agree in size
+            // within OneFishPixels art pixels (her drawn length on screen: the sprite's opaque extent, the mesh's
+            // mouth-to-tail length).
+            float px = 1f / surfacePpu;   // one art pixel of her sprite, the art's own grid
+            Debug.Log($"[{PlateDir}] one fish: surface {surfaceMin:0.000}..{surfaceMax:0.000} m, held (line and hand) " +
+                      $"{heldMin:0.000}..{heldMax:0.000} m, {OneFishPixels} px = {OneFishPixels * px:0.000} m");
+            Assert.That(surfaceMax, Is.GreaterThan(0f), "harness: no fish sprite was drawn in her last second in the water");
+            Assert.That(heldMax, Is.GreaterThan(0f), "harness: the held mesh was never drawn");
+            // Her full length is her straightest frame in the water and her broadside view on the line or in his
+            // hand: the thrash frames curl her shorter, and the mesh turning with his hand foreshortens her.
+            Assert.LessOrEqual(Mathf.Abs(surfaceMax - heldMax), OneFishPixels * px + 1e-3f,
+                               "the fish in the water, on the line and in his hand are not one size");
+        }
+
+        /// <summary>The compass heading that faces the camera (the camera looks north): a fisher shows his catch square to it.</summary>
+        private const float CameraFacingDegrees = 180f;
+        /// <summary>How far the lowest point of the fish he shows is above his belt (his pelvis bone, on screen, m).</summary>
+        private const float ShowAboveBeltMetres = 0.1f;
+        /// <summary>How far the showing hand is to the side of his head on screen (m): out beside him, not over his face.</summary>
+        private const float ShowClearOfFaceMetres = 0.2f;
+
+        private static bool BoneWorld(IsoCharacterFigureRenderer figure, string bone, out Vector2 world)
+        {
+            world = default;
+            if (figure == null || figure.SkinDef == null || figure.FacetTransform == null) return false;
+            int i = figure.SkinDef.IndexOfBone(bone);
+            if (i == CharacterSkinDef.NoBone || !figure.TryBonePoint(i, out Vector3 p)) return false;
+            Vector3 w = figure.FacetTransform.TransformPoint(p);
+            world = new Vector2(w.x, w.y);
+            return true;
+        }
+
+        /// <summary>The held fish's drawn length (m): from her mouth to the farthest drawn vertex (her tail tip),
+        /// in the world plane. Unlike the renderer's bounds it does not grow as she tilts.</summary>
+        private static float DrawnLengthFromMouth(MeshRenderer mr, Vector2 mouth)
+        {
+            MeshFilter mf = mr.GetComponent<MeshFilter>();
+            if (mf == null || mf.sharedMesh == null) return float.NaN;
+            Matrix4x4 toWorld = mr.transform.localToWorldMatrix;
+            float far = 0f;
+            foreach (Vector3 v in mf.sharedMesh.vertices)
+            {
+                Vector3 w = toWorld.MultiplyPoint3x4(v);
+                far = Mathf.Max(far, Vector2.Distance(new Vector2(w.x, w.y), mouth));
+            }
+            return far;
+        }
+
+        /// <summary>How far the fish's drawn length may differ between the water, the line and his hand (art px).</summary>
+        private const float OneFishPixels = 2f;
+
+        /// <summary>The drawn sprite's opaque extent along its longer side (m): its texture read from the PNG on
+        /// disk (the import need not be readable), the frame's rect in it, at the renderer's scale. NaN when
+        /// there is no sprite or no editor.</summary>
+        private static float OpaqueLengthMetres(SpriteRenderer sr, Dictionary<string, Texture2D> pngs)
+        {
+#if UNITY_EDITOR
+            Sprite sp = sr != null ? sr.sprite : null;
+            if (sp == null || sp.texture == null) return float.NaN;
+            string path = UnityEditor.AssetDatabase.GetAssetPath(sp.texture);
+            if (string.IsNullOrEmpty(path) || !File.Exists(path)) return float.NaN;
+            if (!pngs.TryGetValue(path, out Texture2D png))
+            {
+                png = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+                if (!png.LoadImage(File.ReadAllBytes(path))) { Object.DestroyImmediate(png); return float.NaN; }
+                pngs[path] = png;
+            }
+            float k = png.width / (float)sp.texture.width;
+            Rect r = sp.rect;
+            int x0 = Mathf.RoundToInt(r.xMin * k), y0 = Mathf.RoundToInt(r.yMin * k);
+            int x1 = Mathf.RoundToInt(r.xMax * k), y1 = Mathf.RoundToInt(r.yMax * k);
+            int minX = int.MaxValue, minY = int.MaxValue, maxX = -1, maxY = -1;
+            for (int y = y0; y < y1; y++)
+                for (int x = x0; x < x1; x++)
+                    if (png.GetPixel(x, y).a > 0.5f)
+                    {
+                        if (x < minX) minX = x;
+                        if (x > maxX) maxX = x;
+                        if (y < minY) minY = y;
+                        if (y > maxY) maxY = y;
+                    }
+            if (maxX < 0) return float.NaN;
+            float artPx = Mathf.Max(maxX - minX + 1, maxY - minY + 1) / k;
+            return artPx / sp.pixelsPerUnit * Mathf.Abs(sr.transform.lossyScale.x);
+#else
+            return float.NaN;
+#endif
         }
 
         /// <summary>The contact strip: every this many frames of the clock's step.</summary>

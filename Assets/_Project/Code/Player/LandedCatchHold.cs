@@ -52,6 +52,15 @@ namespace HiddenHarbours.Player
             if (!HandLocked) _socket = HeldPropSockets.LeftHandTool;
         }
 
+        /// <summary>Hold her in the free (left) hand and keep it, with no swap by depth: for a landing first seen
+        /// after the take (sought into, or walked into view), when the hand the show raises is the free one and a
+        /// pick made from that later pose could put her in the rod hand.</summary>
+        public void LockFreeHand()
+        {
+            _socket = HeldPropSockets.LeftHandTool;
+            HandLocked = true;
+        }
+
         /// <summary>
         /// Draw the fish held up by the jaw (<see cref="HeldCatchMesh.TryDrawHeldUp"/>): in the hand, or with
         /// <paramref name="onLine"/> on the line, its mouth at <paramref name="mouthWorld"/>, swung

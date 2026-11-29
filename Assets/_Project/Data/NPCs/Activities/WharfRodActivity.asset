@@ -26,7 +26,7 @@ MonoBehaviour:
     DeepMaxSeconds: 6
     SurfaceMinSeconds: 3
     SurfaceMaxSeconds: 5
-    LandSeconds: 5.6
+    LandSeconds: 6.4
     EmptyRetrieveSeconds: 3
     LandLiftSeconds: 1
     CastReachM: 7
@@ -36,22 +36,27 @@ MonoBehaviour:
     TensionMin01: 0.35
     TensionMax01: 0.8
     FightWaveHz: 0.45
+    LandAsideM: 0.7
     LongCastReachM: 12
     MinBobberDepthM: 0.2
     WaterRecheckSeconds: 5
     ShowCatch:
       Enabled: 1
-      TurnDegrees: -135
-      TurnSteps: 3
+      TurnDegrees: -180
+      TurnSteps: 4
       TurnSeconds: 1.2
       StepPivot01: 0.45
       WalkStepsPerCycle: 2
-      RaiseSeconds: 0.4
+      ClipKey: showCatch
+      RaiseSeconds: 0.5
       RaiseFromScrub01: 0
-      RaiseScrub01: 0.37
-      ShowSeconds: 1
-      BobScrub01: 0.06
-      BobHz: 1
+      RaiseScrub01: 0.654
+      ShowSeconds: 1.6
+      LiftScrub01: 0.99
+      LiftSeconds: 0.45
+      StowClipKey: stowCatch
+      StowSeconds: 0.35
+      StowScrub01: 0.99
   Look:
     Line:
       MaxSagM: 0.55
@@ -84,7 +89,7 @@ MonoBehaviour:
     - {fileID: 8958423535173121114, guid: 569f17ce59944248bb2f75698d06ccc8, type: 3}
     - {fileID: -4411448151709350727, guid: 569f17ce59944248bb2f75698d06ccc8, type: 3}
     SplashFps: 14
-    FishDrawScale: 2
+    FishDrawScale: 1
     Approach:
       Seconds: 5
       FadeInSeconds: 0.6

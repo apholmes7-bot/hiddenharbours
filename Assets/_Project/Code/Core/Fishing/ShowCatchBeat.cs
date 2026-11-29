@@ -5,7 +5,7 @@ namespace HiddenHarbours.Core
 {
     /// <summary>
     /// <b>How a fisher shows his catch to the camera</b>, once it is in his hand: he steps round, raises it,
-    /// holds it up a beat, lowers it and steps back. Authored data, no defaults (rule 6). Not a villager's
+    /// holds it up a beat, lowers it, steps back and stows it in front of him. Authored data, no defaults (rule 6). Not a villager's
     /// habit: the beat is the player's to have; a villager carries it only when his activity turns it on
     /// (<see cref="Enabled"/>), for a showcase.
     /// </summary>
@@ -27,20 +27,34 @@ namespace HiddenHarbours.Core
         /// <summary>The footfalls in one cycle of the walk clip his feet step with (2 for a left-right cycle).</summary>
         public int WalkStepsPerCycle;
 
-        /// <summary>The raise (s, and the same to lower), the scrub of the landing clip it starts from (0..1,
-        /// the hand low, as close to the walk's arms as the clip comes) and the scrub at its top (0..1, the hand
-        /// up with the fish), the hold at the top (s), and the small lift through the hold: how far along the
-        /// clip it goes and back (scrub) at what rate (Hz). The top is a measured pose, not a guess: the frame
-        /// whose free hand stands highest on screen at the turned facing.</summary>
+        /// <summary>The clip he shows it on (the rig's show-the-catch clip, <c>showCatch</c>: the free hand
+        /// brings the fish up in front of his shoulder, clear of his body, and lifts it). Raise, show and lower
+        /// all scrub this one clip.</summary>
+        public string ClipKey;
+
+        /// <summary>The raise (s, and the same to lower), the scrub of the clip it starts from (0..1, the hand
+        /// low at his side, the walk's arms) and the scrub at its top (0..1, the fish up at his shoulder).</summary>
         public float RaiseSeconds;
         public float RaiseFromScrub01;
         public float RaiseScrub01;
+
+        /// <summary>The show (s, at the top): the small proud lift from the top to <see cref="LiftScrub01"/>
+        /// (0..1, the end of the clip's lift) over its first <see cref="LiftSeconds"/>, then held there for the
+        /// rest. The lower starts from the lifted hand.</summary>
         public float ShowSeconds;
-        public float BobScrub01;
-        public float BobHz;
+        public float LiftScrub01;
+        public float LiftSeconds;
+
+        /// <summary>The stow, once he is back round to his station: on its own clip (the rig's
+        /// <c>stowCatch</c>), over how long (s), up to what scrub (0..1). The hand brings the fish from his side
+        /// in front of him, where his own body hides it from the camera, and holds it there to the end of the
+        /// landing, so the fish is never seen to leave his hand.</summary>
+        public string StowClipKey;
+        public float StowSeconds;
+        public float StowScrub01;
 
         /// <summary>The seconds the whole beat takes (0 when off).</summary>
-        public float SecondsNeeded => Enabled ? 2f * TurnSeconds + 2f * RaiseSeconds + ShowSeconds : 0f;
+        public float SecondsNeeded => Enabled ? 2f * TurnSeconds + 2f * RaiseSeconds + ShowSeconds + StowSeconds : 0f;
 
         /// <summary>True when the beat can be played (or is off).</summary>
         public bool IsValid(out string why)
@@ -48,24 +62,26 @@ namespace HiddenHarbours.Core
             why = null;
             if (!Enabled) return true;
             if (TurnSteps < 1 || WalkStepsPerCycle < 1) why = "the turn needs at least one step, the walk one footfall";
-            else if (!(TurnSeconds > 0f) || RaiseSeconds < 0f || ShowSeconds < 0f || BobHz < 0f)
-                why = "a show-catch length or rate is negative (or the turn takes no time)";
+            else if (string.IsNullOrEmpty(ClipKey) || string.IsNullOrEmpty(StowClipKey)) why = "the show or the stow names no clip";
+            else if (!(TurnSeconds > 0f) || RaiseSeconds < 0f || ShowSeconds < 0f || LiftSeconds < 0f || StowSeconds < 0f)
+                why = "a show-catch length is negative (or the turn takes no time)";
+            else if (LiftSeconds > ShowSeconds) why = "the lift takes longer than the show";
             else if (!(StepPivot01 > 0f) || StepPivot01 > 1f) why = "the step's pivot is not inside (0, 1]";
             else if (RaiseFromScrub01 < 0f || RaiseFromScrub01 > 1f || RaiseScrub01 < 0f || RaiseScrub01 > 1f
-                     || BobScrub01 < 0f || RaiseScrub01 - BobScrub01 < 0f)
-                why = "the raise or its lift is not inside the landing clip";
+                     || LiftScrub01 < RaiseScrub01 || LiftScrub01 > 1f || StowScrub01 < 0f || StowScrub01 > 1f)
+                why = "the raise or its lift is not inside the show clip, in order";
             return why == null;
         }
     }
 
     /// <summary>Where in the show-catch beat he is.</summary>
-    public enum ShowCatchStage { Off, TurnOut, Raise, Show, Lower, TurnBack, Done }
+    public enum ShowCatchStage { Off, TurnOut, Raise, Show, Lower, TurnBack, Stow, Done }
 
     /// <summary>The body for one instant of the show-catch beat.</summary>
     public struct ShowCatchPose
     {
         public ShowCatchStage Stage;
-        /// <summary>The clip ("walk" stepping round, "land" raising and holding) and its scrub (0..1).</summary>
+        /// <summary>The clip ("walk" stepping round, the script's show clip raising and holding) and its scrub (0..1).</summary>
         public string StateKey;
         public float Scrub01;
         /// <summary>How far round he is (0..1 of the turn) and the facing that gives, off where he started (deg).</summary>
@@ -81,8 +97,9 @@ namespace HiddenHarbours.Core
     public static class ShowCatchBeat
     {
         /// <summary>
-        /// The pose <paramref name="seconds"/> into the beat. False (stage Off or Done, turned 0) when the beat
-        /// is off, invalid, not begun or over: the caller keeps its own pose.
+        /// The pose <paramref name="seconds"/> into the beat. False (stage Off) when the beat is off, invalid
+        /// or not begun: the caller keeps its own pose. Past <see cref="ShowCatchScript.SecondsNeeded"/> (stage
+        /// Done) it holds the stowed pose, turned home, for as long as the landing runs.
         /// </summary>
         public static bool Evaluate(in ShowCatchScript script, float seconds, out ShowCatchPose pose)
         {
@@ -92,7 +109,7 @@ namespace HiddenHarbours.Core
                 pose.Stage = ShowCatchStage.Off;
                 return false;
             }
-            string land = FishingBeatMath.StateKeyFor(FishingPose.Land);
+            string clip = script.ClipKey;
             float t = seconds;
             if (t < script.TurnSeconds)
             {
@@ -104,7 +121,7 @@ namespace HiddenHarbours.Core
             if (t < script.RaiseSeconds)
             {
                 pose.Stage = ShowCatchStage.Raise;
-                pose.StateKey = land;
+                pose.StateKey = clip;
                 pose.Scrub01 = Mathf.Lerp(script.RaiseFromScrub01, script.RaiseScrub01, Mathf.SmoothStep(0f, 1f, t / script.RaiseSeconds));
                 Facing(in script, 1f, ref pose);
                 return true;
@@ -113,10 +130,10 @@ namespace HiddenHarbours.Core
             if (t < script.ShowSeconds)
             {
                 pose.Stage = ShowCatchStage.Show;
-                pose.StateKey = land;
-                // The small lift: a dip back along the clip and up again, starting and ending at the top.
-                float lift = 0.5f * (1f - Mathf.Cos(2f * Mathf.PI * script.BobHz * t));
-                pose.Scrub01 = script.RaiseScrub01 - script.BobScrub01 * lift;
+                pose.StateKey = clip;
+                // The small proud lift from the top, then the hold on the lifted hand.
+                float lift = script.LiftSeconds > 0f ? Mathf.SmoothStep(0f, 1f, t / script.LiftSeconds) : 1f;
+                pose.Scrub01 = Mathf.Lerp(script.RaiseScrub01, script.LiftScrub01, lift);
                 Facing(in script, 1f, ref pose);
                 return true;
             }
@@ -124,8 +141,8 @@ namespace HiddenHarbours.Core
             if (t < script.RaiseSeconds)
             {
                 pose.Stage = ShowCatchStage.Lower;
-                pose.StateKey = land;
-                pose.Scrub01 = Mathf.Lerp(script.RaiseScrub01, script.RaiseFromScrub01, Mathf.SmoothStep(0f, 1f, t / script.RaiseSeconds));
+                pose.StateKey = clip;
+                pose.Scrub01 = Mathf.Lerp(script.LiftScrub01, script.RaiseFromScrub01, Mathf.SmoothStep(0f, 1f, t / script.RaiseSeconds));
                 Facing(in script, 1f, ref pose);
                 return true;
             }
@@ -136,8 +153,15 @@ namespace HiddenHarbours.Core
                 Turning(in script, ShowCatchStage.TurnBack, 1f - StepTurn01(script.TurnSteps, script.StepPivot01, u), u, ref pose);
                 return true;
             }
-            pose.Stage = ShowCatchStage.Done;
-            return false;
+            t -= script.TurnSeconds;
+            // Home again: the fish goes in front of him, out of the camera's sight, and stays there to the end of
+            // the landing (the stow holds past the beat's own length).
+            pose.Stage = t < script.StowSeconds ? ShowCatchStage.Stow : ShowCatchStage.Done;
+            pose.StateKey = script.StowClipKey;
+            float stow = script.StowSeconds > 0f ? Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t / script.StowSeconds)) : 1f;
+            pose.Scrub01 = script.StowScrub01 * stow;
+            Facing(in script, 0f, ref pose);
+            return true;
         }
 
         /// <summary>

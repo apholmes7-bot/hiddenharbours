@@ -54,6 +54,10 @@ namespace HiddenHarbours.Art
         // The aim last drawn, kept while the prop stays drawn: a clip with no tool track borrows it.
         private CharacterSkinDef.ToolKey _lastKey;
         private HeldPropMeshDef _lastKeyDef;
+        // The aim last drawn and, through a clip-change blend, the aim it began from.
+        private Quaternion _drawnAim = Quaternion.identity, _blendFromAim = Quaternion.identity;
+        private bool _hasDrawnAim, _wasBlending;
+        private float _lastBlendWeight = 1f;
 
         /// <param name="home">Where the renderer's object is made and given back to when hidden.</param>
         /// <param name="name">The renderer object's name.</param>
@@ -158,7 +162,31 @@ namespace HiddenHarbours.Art
 
             if (!figure.TryBonePoint(_mountBone, out gripLocal)) return Refusal.NoMeshFigure;
             aimLocal = HeldPropPose.FromBakedPose(_bakedPitch, _bakedYaw, key.Pitch, key.Yaw);
+            aimLocal = BlendAim(figure, aimLocal);
             return Refusal.None;
+        }
+
+        /// <summary>
+        /// The aim through the figure's own clip-change blend (<see cref="IsoCharacterFigureRenderer.DrawnBlending"/>):
+        /// while the hand is drawn part way from the pose it left to the new clip's, the prop's aim turns from
+        /// the aim last drawn to the new clip's by the same weight, so the hand and the tool in it move as one
+        /// instead of the tool flicking to its new aim. A blend begun again (its weight falls) starts from the
+        /// aim drawn on the frame before.
+        /// </summary>
+        private Quaternion BlendAim(IsoCharacterFigureRenderer figure, Quaternion aim)
+        {
+            bool blending = figure.DrawnBlending;
+            float weight = figure.DrawnBlendWeight;
+            if (blending && _hasDrawnAim)
+            {
+                if (!_wasBlending || weight < _lastBlendWeight) _blendFromAim = _drawnAim;
+                aim = Quaternion.Slerp(_blendFromAim, aim, Mathf.Clamp01(weight));
+            }
+            _wasBlending = blending && _hasDrawnAim;
+            _lastBlendWeight = weight;
+            _drawnAim = aim;
+            _hasDrawnAim = true;
+            return aim;
         }
 
         /// <summary>Stop drawing it.</summary>
@@ -166,6 +194,7 @@ namespace HiddenHarbours.Art
         {
             Drawing = false;
             _lastKeyDef = null;
+            _hasDrawnAim = _wasBlending = false;
             if (_renderer != null) _renderer.Hide();
             KeepReach(null);
         }

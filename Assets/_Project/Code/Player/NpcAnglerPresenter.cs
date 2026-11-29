@@ -238,6 +238,9 @@ namespace HiddenHarbours.Player
             GameConfig config = GameServices.Config;
             IsoCharacterFigureRenderer figure = _figure != null ? _figure.AshoreFigure : null;
             _land.StartFromFreeHand();   // a fresh pick (not yet locked) starts from the free hand
+            // First seen after the take: the free hand, as a landing watched from the water exit holds her, not a
+            // pick from wherever his hands are now (turned to show her, the rod hand can read nearer).
+            if (!_land.HandLocked && seconds >= look.LandTakeSeconds) _land.LockFreeHand();
             if (figure == null || !_land.TryHandWorld(config, figure, out Vector2 hand)) return false;
             _land.HandLocked = true;   // chosen now, kept through the turn
             onLine = look.LandTakeSeconds > 0f && seconds < look.LandTakeSeconds;

@@ -37,6 +37,11 @@ namespace HiddenHarbours.Core
         /// moves in (0..1), and the rate of her runs (Hz).</summary>
         public float RunSwingM, TensionMin01, TensionMax01, FightWaveHz;
 
+        /// <summary>How far to the side of his stand she comes in by the end of the fight (m, toward his rod
+        /// hand; 0 = straight in). Eased in over the fight, so at the wall she thrashes beside him, not hidden
+        /// behind his head and shoulders on screen.</summary>
+        public float LandAsideM;
+
         /// <summary>Water awareness (<see cref="AnglerWaterMath"/>): the longest cast he will make along the same
         /// bearing when his usual reach would land on dry ground at the tide (m; 0 = never longer than
         /// <see cref="CastReachM"/>), the least water the bobber must land in (m), and how often through a
@@ -60,7 +65,8 @@ namespace HiddenHarbours.Core
             why = null;
             if (CastBackSeconds < 0f || CastSeconds < 0f || WaitMinSeconds < 0f || BiteSeconds < 0f
                 || StrikeSeconds < 0f || DeepMinSeconds < 0f || SurfaceMinSeconds < 0f || LandSeconds < 0f
-                || EmptyRetrieveSeconds < 0f || CastReachM < 0f || RunSwingM < 0f || FightWaveHz < 0f)
+                || EmptyRetrieveSeconds < 0f || CastReachM < 0f || RunSwingM < 0f || FightWaveHz < 0f
+                || LandAsideM < 0f)
                 why = "a length, reach, swing or rate is negative";
             else if (LongCastReachM < 0f || MinBobberDepthM < 0f || WaterRecheckSeconds < 0f)
                 why = "a long-cast reach, bobber depth or re-check cadence is negative";
@@ -336,6 +342,11 @@ namespace HiddenHarbours.Core
                 offset = aim * (1f - p) + perp * (swing * (1f - p));
                 float pRate = span > 0f ? 1f / span : 0f;
                 run = -aim * pRate + perp * (swingRate * (1f - p) - swing * pRate);
+                // ...and in to the side of his rod hand, eased in, so at the wall she is beside him.
+                float facingRad = stationHeadingDegrees * Mathf.Deg2Rad;   // he faces his station through the fight
+                var rodSide = new Vector2(Mathf.Cos(facingRad), -Mathf.Sin(facingRad)) * script.LandAsideM;
+                offset += rodSide * (p * p * (3f - 2f * p));
+                run += rodSide * (6f * p * (1f - p) * pRate);
                 // Held off the bared ground, then at the deck's edge: she runs along each, never in over the mud
                 // or the planks.
                 HoldOff(in water.Waterline, ref offset, ref run);

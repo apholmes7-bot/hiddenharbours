@@ -40,7 +40,8 @@ namespace HiddenHarbours.Tests.EditMode
         {
             Enabled = true,
             TurnDegrees = -180f, TurnSteps = 4, TurnSeconds = 0.8f, StepPivot01 = 0.45f, WalkStepsPerCycle = 2,
-            RaiseSeconds = 0.3f, RaiseFromScrub01 = 0f, RaiseScrub01 = 0.37f, ShowSeconds = 0.6f, BobScrub01 = 0.06f, BobHz = 1f,
+            ClipKey = "showCatch", RaiseSeconds = 0.3f, RaiseFromScrub01 = 0f, RaiseScrub01 = 0.654f, ShowSeconds = 0.5f,
+            LiftScrub01 = 0.99f, LiftSeconds = 0.2f, StowClipKey = "stowCatch", StowSeconds = 0.2f, StowScrub01 = 0.99f,
         };
 
         private static readonly ShoreCatch Mackerel = new ShoreCatch("fish.atlantic_mackerel", 1.3f, 0.5f);
@@ -229,7 +230,8 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsFalse(ShowCatchBeat.Evaluate(in show, -0.01f, out _), "the beat began before the take");
             int lastStage = (int)ShowCatchStage.TurnOut;
             float lastTurn = 0f;
-            bool sawShow = false;
+            bool sawShow = false, sawStow = false;
+            float lastShow = 0f;
             float lastRaise = 0f, lastLower = float.NaN;
             int frames = 0;
             for (float t = 0f; t < show.SecondsNeeded; t += (float)Step)
@@ -251,11 +253,21 @@ namespace HiddenHarbours.Tests.EditMode
                 }
                 else
                 {
-                    Assert.AreEqual(FishingBeatMath.StateKeyFor(FishingPose.Land), p.StateKey);
+                    if (p.Stage == ShowCatchStage.Stow)
+                    {
+                        Assert.AreEqual(show.StowClipKey, p.StateKey, "he does not stow it on the stow clip");
+                        Assert.AreEqual(0f, p.Turn01, 1e-6f, "he stows it before he is home");
+                        Assert.That(p.Scrub01, Is.InRange(0f, show.StowScrub01 + 1e-5f));
+                        sawStow = true;
+                        lastStage = (int)p.Stage;
+                        lastTurn = p.Turn01;
+                        frames++;
+                        continue;
+                    }
+                    Assert.AreEqual(show.ClipKey, p.StateKey, "he does not show it on the show clip");
                     Assert.AreEqual(1f, p.Turn01, 1e-6f, "he is not turned round while he shows it");
-                    float low = Mathf.Min(show.RaiseFromScrub01, show.RaiseScrub01 - show.BobScrub01);
-                    float high = Mathf.Max(show.RaiseFromScrub01, show.RaiseScrub01);
-                    Assert.That(p.Scrub01, Is.InRange(low - 1e-5f, high + 1e-5f), "the raise left its stretch of the clip");
+                    Assert.That(p.Scrub01, Is.InRange(show.RaiseFromScrub01 - 1e-5f, show.LiftScrub01 + 1e-5f),
+                                "the raise left its stretch of the clip");
                     if (p.Stage == ShowCatchStage.Raise)
                     {
                         // Up the clip from the low hand to the top, never back.
@@ -266,8 +278,10 @@ namespace HiddenHarbours.Tests.EditMode
                     if (p.Stage == ShowCatchStage.Show)
                     {
                         sawShow = true;
-                        Assert.That(p.Scrub01, Is.InRange(show.RaiseScrub01 - show.BobScrub01 - 1e-5f, show.RaiseScrub01 + 1e-5f),
+                        Assert.That(p.Scrub01, Is.InRange(show.RaiseScrub01 - 1e-5f, show.LiftScrub01 + 1e-5f),
                                     "the hold left the top");
+                        Assert.That(p.Scrub01, Is.GreaterThanOrEqualTo(lastShow - 1e-5f), "the lift went back down");
+                        lastShow = p.Scrub01;
                     }
                     if (p.Stage == ShowCatchStage.Lower) lastLower = p.Scrub01;
                 }
@@ -278,10 +292,16 @@ namespace HiddenHarbours.Tests.EditMode
                 frames++;
             }
             Assert.IsTrue(sawShow, "he never held it up");
+            Assert.IsTrue(sawStow, "he never stowed it");
+            Assert.AreEqual(show.LiftScrub01, lastShow, 1e-3f, "the hold does not reach the lifted hand");
             Assert.AreEqual(show.RaiseFromScrub01, lastLower, 0.03f, "the lowering does not bring the hand back down");
             Assert.That(lastTurn, Is.LessThan(0.02f), "he is not home at the end");
-            Assert.IsFalse(ShowCatchBeat.Evaluate(in show, show.SecondsNeeded + 0.01f, out ShowCatchPose done));
+            // Past the beat he holds the stowed pose, home, for as long as the landing runs: never a cut.
+            Assert.IsTrue(ShowCatchBeat.Evaluate(in show, show.SecondsNeeded + 0.5f, out ShowCatchPose done));
             Assert.AreEqual(ShowCatchStage.Done, done.Stage);
+            Assert.AreEqual(show.StowClipKey, done.StateKey);
+            Assert.AreEqual(show.StowScrub01, done.Scrub01, 1e-5f);
+            Assert.AreEqual(0f, done.Turn01);
             Assert.That(frames, Is.GreaterThan(100));
         }
 
@@ -386,8 +406,12 @@ namespace HiddenHarbours.Tests.EditMode
                 RaiseFromScrub01 = so.FindProperty("Script.ShowCatch.RaiseFromScrub01").floatValue,
                 RaiseScrub01 = so.FindProperty("Script.ShowCatch.RaiseScrub01").floatValue,
                 ShowSeconds = so.FindProperty("Script.ShowCatch.ShowSeconds").floatValue,
-                BobScrub01 = so.FindProperty("Script.ShowCatch.BobScrub01").floatValue,
-                BobHz = so.FindProperty("Script.ShowCatch.BobHz").floatValue,
+                ClipKey = so.FindProperty("Script.ShowCatch.ClipKey").stringValue,
+                LiftScrub01 = so.FindProperty("Script.ShowCatch.LiftScrub01").floatValue,
+                LiftSeconds = so.FindProperty("Script.ShowCatch.LiftSeconds").floatValue,
+                StowClipKey = so.FindProperty("Script.ShowCatch.StowClipKey").stringValue,
+                StowSeconds = so.FindProperty("Script.ShowCatch.StowSeconds").floatValue,
+                StowScrub01 = so.FindProperty("Script.ShowCatch.StowScrub01").floatValue,
             };
             Assert.IsTrue(show.Enabled, "the wharf angler's showcase beat is off");
             Assert.IsTrue(show.IsValid(out string why), why);
@@ -400,6 +424,44 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(under, Is.GreaterThan(0f).And.LessThan(1f));
         }
 
+        [Test]
+        public void AtTheWall_SheComesInBesideHim_TowardHisRodHand_NotBehindHisHead()
+        {
+            var straight = Script();
+            var aside = Script();
+            aside.LandAsideM = 0.7f;
+            Assert.IsTrue(aside.IsValid(out string why), why);
+            Vector2 firstStraight = default, firstAside = default, lastStraight = default, lastAside = default;
+            bool seenFight = false, landed = false;
+            for (double now = 0d; now < straight.SlotSeconds && !landed; now += Step)
+            {
+                AnglerBeat s = At(in straight, now), a = At(in aside, now);
+                Assert.AreEqual(s.Phase, a.Phase, "the aside changed the session's phases");
+                bool fighting = s.Phase == FishingPhase.FightDeep || s.Phase == FishingPhase.FightSurface;
+                if (fighting)
+                {
+                    var so = new Vector2(s.State.FishOffsetX, s.State.FishOffsetY);
+                    var ao = new Vector2(a.State.FishOffsetX, a.State.FishOffsetY);
+                    if (!seenFight) { firstStraight = so; firstAside = ao; seenFight = true; }
+                    lastStraight = so; lastAside = ao;
+                    AnglerBeat again = At(in aside, now);
+                    Assert.AreEqual(ao.x, again.State.FishOffsetX, 0f, "the same instant gave two offsets");
+                    Assert.AreEqual(ao.y, again.State.FishOffsetY, 0f, "the same instant gave two offsets");
+                }
+                landed = seenFight && s.Phase == FishingPhase.Landed;
+            }
+            Assert.IsTrue(seenFight && landed, "no fight and landing in the slot");
+            Assert.That((firstAside - firstStraight).magnitude, Is.LessThan(0.01f), "she starts aside: the hook went in elsewhere");
+            // Facing north (heading 0), his rod hand is to the east.
+            Vector2 d = lastAside - lastStraight;
+            Assert.AreEqual(aside.LandAsideM, d.x, 0.02f, $"at the wall she is not beside him: {d}");
+            Assert.AreEqual(0f, d.y, 0.02f, $"the aside moved her nearer or further: {d}");
+            Assert.That(lastAside.x, Is.GreaterThan(0.5f), "at the wall she is still behind him on screen");
+
+            var def = AssetDatabase.LoadAssetAtPath<ScriptableObject>(ActivityPath);
+            float wharf = new SerializedObject(def).FindProperty("Script.LandAsideM").floatValue;
+            Assert.That(wharf, Is.GreaterThan(0.5f), "the wharf angler still lands her straight in, behind his head");
+        }
         // ---- the splash ----------------------------------------------------------------------------------
 
         [Test]

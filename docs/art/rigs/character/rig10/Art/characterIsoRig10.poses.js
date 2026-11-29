@@ -74,6 +74,11 @@
     const IDLE_FX={ shiftX:0.030, shiftDrop:0.006, hipRoll:2.5, stepOut:0.035, stepFwd:0.020, stepLift:0.030,
       scratchX:-0.040, scratchBack:0.260, scratchUp:-0.020, rub:0.018, scratchElLow:[0.05,-0.8,-0.6], scratchElEar:[0.3,0.45,-1], scratchEl:[0.4,0.2,1], scratchChest:[-0.06,0.12,0.30], scratchEar:[0.12,-0.05,-0.08], scratchNod:6, scratchTilt:5,
       hipsOut:0.060, hipsBack:0.020, hipsUp:0.060, hipsEl:[1,-0.5,0.1], leanBack:5, hipsFwd:0.012 };
+    /* show the catch: the share of the clip the raise takes (the rest is the lift), the left palm's path on the Fisher (mid, top, peak),
+       its elbow pole from the hang to the top, the rod's grip and pitch from the landing's last to the show, and the lean and chin */
+    const SHOW_FX={ topAt:8/12, mid:[-0.30,0.22,0.76], top:[-0.42,0.05,1.45], peak:[-0.42,0.05,1.55], el0:[-0.12,-1,-0.1], el1:[-0.6,0.1,-1],
+      grip0:[0.15,0.18,0.99], grip1:[0.22,0.10,0.76], pitch0:88.9, pitch1:76, rodYaw:16, leanBack:3, chinUp:4 };
+  const STOW_FX={ mid:[-0.22,0.16,0.62], front:[-0.07,0.23,0.62], el1:[-0.8,-0.3,-0.5], chinDown:4 };
     const WALK={ T:0.88, v:0.727, beta:0.55, lift:0.075, strike:12, toeOff:22, width:0.092, toeOut:5, bob:0.012, sway:0.016, hipYaw:5, hipRoll:2.2, lean:3, arm:0.13, armLen:0.455, armBend:0.05, drop:0.024 };
     const RUN ={ T:0.48, v:2.0, beta:0.36, lift:0.15, kick:0.10, strike:6, toeOff:28, width:0.078, toeOut:3, bob:0.020, sway:0.008, hipYaw:7, hipRoll:1.6, lean:10, run:true, drop:0.045 };
     /* stance: the foot runs back at the walk speed exactly — heel strike, flat, toe-off pivoting on the toe */
@@ -301,6 +306,27 @@
         for(const s of ['L','R']){ const g=G(s), hip=fkp(Wp, sk.rest[ix['hip_'+s]]), w=vadd(hip, [g*IDLE_FX.hipsOut*K.k.x, -IDLE_FX.hipsBack, IDLE_FX.hipsUp]);
           blendArm(I,K,s,I0.arms[s].c,w,on,vlerp([g*0.12,-1,-0.1],[g*IDLE_FX.hipsEl[0],IDLE_FX.hipsEl[1],IDLE_FX.hipsEl[2]],on)); }
         if(lean>0.8) face(I,'open','up','flat'); },
+
+      /* ---- show the catch (the game scrubs it, ShowCatchBeat): built on idle f0, square to whoever he faces. The right palm keeps the
+         rod up beside him; the left hand brings the fish from the hang, up in front, to beside his left shoulder, held out clear of
+         the chest and the face (frames 0 to 8), then lifts it a touch higher, chin up and a smile (9 to 12). The game holds the top,
+         plays the lift and lowers by scrubbing back. ---- */
+      showCatch(u,I,K){ const t=fidgetT(u,K), I0=idleAt(K,0,0); copyIntent(I,I0);
+        const a=clamp01(t/SHOW_FX.topAt), up=0.5*a+0.5*sm(a), lift=sm(clamp01((t-SHOW_FX.topAt)/(1-SHOW_FX.topAt)));
+        I.chest.pitch-=SHOW_FX.leanBack*(0.6*up+0.4*lift); I.spine.pitch-=SHOW_FX.leanBack*0.4*up; I.head.pitch-=SHOW_FX.chinUp*up;
+        rodGrip(I,K,K.bp(vlerp(SHOW_FX.grip0,SHOW_FX.grip1,up)),lerp(SHOW_FX.pitch0,SHOW_FX.pitch1,up),SHOW_FX.rodYaw,0,null);
+        const Bf=bodyOf(stooped(I,K),K.B), c0=fkp(Bf.Wc,I0.arms.L.c), top=K.bp(SHOW_FX.top);
+        const w = t<SHOW_FX.topAt ? bez(c0,K.bp(SHOW_FX.mid),top,up) : vlerp(top,K.bp(SHOW_FX.peak),lift);
+        I.arms.L={ w:inReach(I,K,'L',w), el:vlerp(SHOW_FX.el0,SHOW_FX.el1,up) };
+        face(I,'open', lift>0.3?'up':'flat', up>0.6?'smile':'flat'); },
+
+      /* ---- stow the catch (the game scrubs it after the show, back round to the water): from the hang at his side the left hand
+         brings the fish in front of his belly, where his own body hides it from a camera behind him; the rod as the show starts it. ---- */
+      stowCatch(u,I,K){ const t=fidgetT(u,K), I0=idleAt(K,0,0); copyIntent(I,I0); const s=sm(t);
+        rodGrip(I,K,K.bp(SHOW_FX.grip0),SHOW_FX.pitch0,SHOW_FX.rodYaw,0,null);
+        const Bf=bodyOf(stooped(I,K),K.B), c0=fkp(Bf.Wc,I0.arms.L.c);
+        I.arms.L={ w:inReach(I,K,'L',bez(c0,K.bp(STOW_FX.mid),K.bp(STOW_FX.front),s)), el:vlerp(SHOW_FX.el0,STOW_FX.el1,s) };
+        I.head.pitch+=STOW_FX.chinDown*s; },
 
       /* ---- boarding: built from idle at the dock and idle on the deck ---- */
       board(u,I,K){ const D=K.D, Rz=K.railZ, a=D.ankle, carried=!!K.carry, t=clamp01(u/0.9), I0=idleAt(K,0,0), I1=idleAt(K,Rz,0); copyIntent(I,I0);
