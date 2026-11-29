@@ -510,5 +510,81 @@ namespace HiddenHarbours.Tests.EditMode
             }
             finally { Object.DestroyImmediate(tex); }
         }
+
+        [Test]
+        public void TheFaceCameraTurn_EasesInOverTheRaise_IsWholeThroughTheShow_AndEasesOutOverTheLower()
+        {
+            ShowCatchScript show = Show();
+            float raiseAt = show.TurnSeconds, showAt = raiseAt + show.RaiseSeconds, lowerAt = showAt + show.ShowSeconds;
+            float backAt = lowerAt + show.RaiseSeconds;
+            float prev = 0f;
+            for (double t = 0d; t < show.SecondsNeeded + 1d; t += Step)
+            {
+                Assert.IsTrue(ShowCatchBeat.Evaluate(in show, (float)t, out ShowCatchPose a));
+                Assert.IsTrue(ShowCatchBeat.Evaluate(in show, (float)t, out ShowCatchPose b));
+                Assert.AreEqual(a.FaceCamera01, b.FaceCamera01, "equal inputs, a different turn");
+                float w = a.FaceCamera01;
+                Assert.That(w, Is.InRange(0f, 1f));
+                Assert.That(Mathf.Abs(w - prev), Is.LessThanOrEqualTo(0.1f), $"the fish flips at {t:F3}s ({prev} to {w})");
+                if (t < raiseAt || t >= backAt) Assert.AreEqual(0f, w, $"turned to the camera outside the show at {t:F3}s");
+                else if (t >= showAt && t < lowerAt) Assert.AreEqual(1f, w, $"not broadside through the show at {t:F3}s");
+                else if (t < showAt) Assert.GreaterOrEqual(w, prev, $"the raise turns it back at {t:F3}s");
+                else Assert.LessOrEqual(w, prev, $"the lower turns it on at {t:F3}s");
+                prev = w;
+            }
+        }
+
+        [Test]
+        public void TheFaceCameraTurn_ShowsTheFlatSide_WithTheMouthStraightUp_InAMirroredSquashedFrame()
+        {
+            Matrix4x4[] frames =
+            {
+                Matrix4x4.TRS(Vector3.zero, Quaternion.Euler(-30f, 25f, 0f), new Vector3(1f, 0.8f, 1f)),
+                Matrix4x4.Scale(new Vector3(-1f, 0.6f, 1f)) * Matrix4x4.Rotate(Quaternion.Euler(-35f, -140f, 0f)),
+                Matrix4x4.Rotate(Quaternion.Euler(-30f, 180f, 0f)),
+            };
+            Vector3[] normals = { Vector3.right, Vector3.up, Vector3.forward, new Vector3(0.3f, -0.8f, 0.5f) };
+            foreach (Matrix4x4 m in frames)
+            foreach (Vector3 n0 in normals)
+            {
+                Vector3 n = n0.normalized;
+                Vector3 l = Vector3.Cross(n, Mathf.Abs(n.y) < 0.9f ? Vector3.up : Vector3.right).normalized * 0.5f;
+                Quaternion q = HeldCatchMesh.FaceCameraTurn(m, n, l);
+                Assert.That(HeldCatchMesh.FlankToView(m, q * n), Is.LessThan(1f), $"not broadside ({m}, {n})");
+                Vector3 picture = m.MultiplyVector(q * l);
+                Assert.That(Mathf.Abs(picture.x), Is.LessThan(1e-3f), $"the mouth is not straight above the tail ({picture})");
+                Assert.That(picture.y, Is.GreaterThan(0f), $"the fish is upside down ({picture})");
+                Assert.AreEqual(1f, Mathf.Abs(Quaternion.Dot(q, HeldCatchMesh.FaceCameraTurn(m, n, l))), 1e-6f,
+                                "equal inputs, a different turn");
+            }
+        }
+
+        [Test]
+        public void TheLandClipKey_PlaysTheLiftOnTheVillagersOwnClip_AndEmptyKeepsTheSharedLanding()
+        {
+            foreach (string key in new[] { null, "landBeside" })
+            {
+                AnglerScript script = Script();
+                script.LandClipKey = key;
+                int lifts = 0;
+                for (long slot = 0; slot < 4; slot++)
+                {
+                    double start = AnglerTimeline.SlotStartSeconds(in script, Seed, KeyHash, slot);
+                    for (double t = start; t < start + script.SlotSeconds; t += Step)
+                    {
+                        AnglerBeat b = At(in script, t);
+                        if (b.Phase != FishingPhase.Landed || b.SecondsInPhase >= script.LandLiftSeconds) continue;
+                        lifts++;
+                        Assert.AreEqual(key ?? FishingBeatMath.StateKeyFor(FishingPose.Land), b.StateKey);
+                    }
+                }
+                Assert.Greater(lifts, 0, "harness: no landing was sampled");
+            }
+            var so = new SerializedObject(AssetDatabase.LoadAssetAtPath<ScriptableObject>(ActivityPath));
+            Assert.AreEqual("landBeside", so.FindProperty("Script.LandClipKey").stringValue,
+                            "the wharf angler does not land beside him");
+            Assert.That(so.FindProperty("Script.ShowCatch.StowSeconds").floatValue, Is.GreaterThanOrEqualTo(0.9f),
+                        "the stow hides the fish in a blink, not over 8 to 10 frames");
+        }
     }
 }

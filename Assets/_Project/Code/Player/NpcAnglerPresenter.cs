@@ -254,7 +254,9 @@ namespace HiddenHarbours.Player
                 swing = RodPresenterMath.LandSwingDegrees(seconds, look.LandTakeSeconds, look.LandSwingDegrees,
                                                           look.LandSwingHz);
             }
-            if (!_land.TryDrawHeldUp(config, figure, onLine, at, swing)) return false;
+            // Showing her, her flat side is turned to the camera (eased in and out by the beat, never a flip).
+            float faceCamera = !onLine && _stand is IAnglerShowCatch shows ? shows.ShowCatchFaceCamera01 : 0f;
+            if (!_land.TryDrawHeldUp(config, figure, onLine, at, swing, faceCamera)) return false;
             mouth = _land.Mesh.MouthWorld;
             return true;
         }
@@ -316,7 +318,8 @@ namespace HiddenHarbours.Player
                 // On the line or in his hand, always the mesh: never a sprite, never on her own.
                 _fish.Hide();
                 landMesh = true;
-                far = mouth;
+                far = onLine ? mouth : RodPresenterMath.UnhookedLineEnd(mouth, tip, seconds - look.LandTakeSeconds,
+                                                                        look.LandUnhookSeconds, look.LandUnhookTailM);
             }
             else if (s.Phase == FishingPhase.Landed && TryHang(seconds, in look, angler, tip, out Vector2 grip))
             {

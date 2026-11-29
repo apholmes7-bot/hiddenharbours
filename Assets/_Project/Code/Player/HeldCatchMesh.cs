@@ -146,6 +146,18 @@ namespace HiddenHarbours.Player
         /// </summary>
         public bool TryDrawHeldUp(GameConfig config, HeldPropMeshDef def, float scale, string socket,
                                   IsoCharacterFigureRenderer figure, bool onLine, Vector2 mouthWorld, float swingDegrees)
+            => TryDrawHeldUp(config, def, scale, socket, figure, onLine, mouthWorld, swingDegrees, 0f);
+
+        /// <summary>
+        /// As <see cref="TryDrawHeldUp(GameConfig, HeldPropMeshDef, float, string, IsoCharacterFigureRenderer, bool, Vector2, float)"/>,
+        /// and turned <paramref name="faceCamera01"/> of the way (0..1) to <b>show its flat side to the camera</b>:
+        /// rolled about its hang until its flank faces the view, then turned in that plane so the mouth is
+        /// straight above the tail on screen (<see cref="FaceCameraTurn"/>). The mouth stays where it is held;
+        /// the turn is the shortest one from the hang, so easing it in and out never flips the fish.
+        /// </summary>
+        public bool TryDrawHeldUp(GameConfig config, HeldPropMeshDef def, float scale, string socket,
+                                  IsoCharacterFigureRenderer figure, bool onLine, Vector2 mouthWorld, float swingDegrees,
+                                  float faceCamera01)
         {
             Refusal r = Resolve(config, def, socket, figure, out Vector3 hand);
             if (r == Refusal.None && !EnsureRenderer(config, def, scale, figure)) r = Refusal.BuildFailed;
@@ -164,6 +176,17 @@ namespace HiddenHarbours.Player
                     Vector3 axis = facet.worldToLocalMatrix.MultiplyVector(Vector3.forward);
                     if (axis.sqrMagnitude > 1e-12f)
                         rot = Quaternion.AngleAxis((m.determinant < 0f ? -1f : 1f) * swingDegrees, axis.normalized) * rot;
+                }
+                FlankToViewDegrees = float.NaN;
+                if (facet != null)
+                {
+                    Matrix4x4 m = facet.localToWorldMatrix;
+                    // The renderer's origin is the grip (the tail), so its tip is the tail-to-mouth length.
+                    Vector3 thin = ThinAxis(def), length = _renderer.TipLocal;
+                    float w = Mathf.Clamp01(faceCamera01);
+                    if (w > 0f)
+                        rot = Quaternion.Slerp(Quaternion.identity, FaceCameraTurn(m, rot * thin, rot * length), w) * rot;
+                    FlankToViewDegrees = FlankToView(m, rot * thin);
                 }
                 // The mouth (the mesh's far end from its tail grip) is put at the point it is held by.
                 if (!_renderer.Mount(figure, mouthLocal - rot * _renderer.TipLocal, rot)) r = Refusal.NoMeshFigure;
@@ -213,6 +236,73 @@ namespace HiddenHarbours.Player
             _flip = HeadUpFlip(def != null && def.Mesh != null ? def.Mesh.bounds.size : Vector3.one,
                                tipLocal - (def != null ? def.GripLocalMeters : Vector3.zero));
             return _flip;
+        }
+
+        /// <summary>The angle (deg, 0..90) between the held fish's flat-side normal and the camera's view on the
+        /// last held-up draw: 0 is broadside. NaN when nothing was drawn held up. For tests and plates.</summary>
+        public float FlankToViewDegrees { get; private set; } = float.NaN;
+
+        /// <summary>The mesh's thinnest bounds axis (its flat side's normal, in the mesh's own frame).</summary>
+        private static Vector3 ThinAxis(HeldPropMeshDef def)
+        {
+            Vector3 b = def != null && def.Mesh != null ? def.Mesh.bounds.size : Vector3.one;
+            return b.x <= b.y && b.x <= b.z ? Vector3.right : b.y <= b.z ? Vector3.up : Vector3.forward;
+        }
+
+        /// <summary>
+        /// The figure-frame direction the camera sees a flat thing broadest along, under
+        /// <paramref name="localToWorld"/> (the picture is world x, y): the cross of the picture's two rows, so a
+        /// flat side normal to it has the largest picture. Zero when the frame is degenerate. Pure.
+        /// </summary>
+        public static Vector3 ViewNormalLocal(Matrix4x4 localToWorld)
+        {
+            var r0 = new Vector3(localToWorld.m00, localToWorld.m01, localToWorld.m02);
+            var r1 = new Vector3(localToWorld.m10, localToWorld.m11, localToWorld.m12);
+            Vector3 c = Vector3.Cross(r0, r1);
+            return c.sqrMagnitude > 1e-12f ? c.normalized : Vector3.zero;
+        }
+
+        /// <summary>The angle (deg, 0..90) between <paramref name="normalLocal"/> and the view
+        /// (<see cref="ViewNormalLocal"/>), either side. NaN for a degenerate frame or normal. Pure.</summary>
+        public static float FlankToView(Matrix4x4 localToWorld, Vector3 normalLocal)
+        {
+            Vector3 c = ViewNormalLocal(localToWorld);
+            if (c == Vector3.zero || normalLocal.sqrMagnitude < 1e-12f) return float.NaN;
+            return Mathf.Acos(Mathf.Clamp01(Mathf.Abs(Vector3.Dot(c, normalLocal.normalized)))) * Mathf.Rad2Deg;
+        }
+
+        /// <summary>
+        /// <b>The turn that shows a held fish broadside</b>, in the figure's frame: the shortest turn of its flat
+        /// side's normal <paramref name="normalLocal"/> onto the view (whichever side of it is nearer, so the same
+        /// flank stays out), then a turn about the view so its tail-to-mouth <paramref name="lengthLocal"/> is
+        /// straight up in the picture (world +y). Identity for a degenerate frame. Pure; no allocation.
+        /// </summary>
+        public static Quaternion FaceCameraTurn(Matrix4x4 localToWorld, Vector3 normalLocal, Vector3 lengthLocal)
+        {
+            Vector3 c = ViewNormalLocal(localToWorld);
+            if (c == Vector3.zero || normalLocal.sqrMagnitude < 1e-12f || lengthLocal.sqrMagnitude < 1e-12f)
+                return Quaternion.identity;
+            Vector3 target = Vector3.Dot(normalLocal, c) < 0f ? -c : c;
+            Quaternion r1 = Quaternion.FromToRotation(normalLocal, target);
+            Vector3 l1 = r1 * lengthLocal;
+            var r0 = new Vector3(localToWorld.m00, localToWorld.m01, localToWorld.m02);
+            var r1Row = new Vector3(localToWorld.m10, localToWorld.m11, localToWorld.m12);
+            // r0 and r1 are both square to c, so the picture's x of the length turned by t about c is
+            // a cos t + b sin t: zero at t0 and t0 + 180; the one that points the mouth up is kept.
+            float a = Vector3.Dot(r0, l1), b = Vector3.Dot(r0, Vector3.Cross(c, l1));
+            float t0 = Mathf.Atan2(-a, b) * Mathf.Rad2Deg;
+            Quaternion best = Quaternion.identity;
+            float bestScore = float.NegativeInfinity;
+            for (int k = 0; k < 4; k++)
+            {
+                // Both senses of the turn and both roots: the handedness of the frame is not assumed.
+                float t = (k < 2 ? t0 : -t0) + (k % 2) * 180f;
+                Quaternion q = Quaternion.AngleAxis(t, c);
+                Vector3 l = q * l1;
+                float score = Vector3.Dot(r1Row, l) - 4f * Mathf.Abs(Vector3.Dot(r0, l));
+                if (score > bestScore) { bestScore = score; best = q; }
+            }
+            return best * r1;
         }
 
         /// <summary>The half turn about the thinnest of <paramref name="boundsSize"/>'s axes, squared off

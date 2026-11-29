@@ -64,10 +64,11 @@ namespace HiddenHarbours.Player
         /// <summary>
         /// Draw the fish held up by the jaw (<see cref="HeldCatchMesh.TryDrawHeldUp"/>): in the hand, or with
         /// <paramref name="onLine"/> on the line, its mouth at <paramref name="mouthWorld"/>, swung
-        /// <paramref name="swingDegrees"/>. False draws nothing.
+        /// <paramref name="swingDegrees"/>, and turned <paramref name="faceCamera01"/> of the way to show its flat
+        /// side to the camera. False draws nothing.
         /// </summary>
         public bool TryDrawHeldUp(GameConfig config, IsoCharacterFigureRenderer figure, bool onLine,
-                                  Vector2 mouthWorld, float swingDegrees)
+                                  Vector2 mouthWorld, float swingDegrees, float faceCamera01 = 0f)
         {
             if (config == null || !config.MeshCatchInHand || _def == null)
             {
@@ -77,7 +78,8 @@ namespace HiddenHarbours.Player
             _mesh ??= new HeldCatchMesh(_home, "LandedCatchMesh");
             PickHand(config, figure);
             float scale = HeldCatchMesh.ReadableScale(_def, _scale, config.HeldFishMinLengthPx);
-            return _mesh.TryDrawHeldUp(config, _def, scale, _socket, figure, onLine, mouthWorld, swingDegrees);
+            return _mesh.TryDrawHeldUp(config, _def, scale, _socket, figure, onLine, mouthWorld, swingDegrees,
+                                       faceCamera01);
         }
 
         /// <summary>Would <see cref="TryDraw"/> do anything: the switch is on and there is a mesh for

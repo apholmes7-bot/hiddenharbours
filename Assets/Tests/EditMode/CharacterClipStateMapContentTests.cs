@@ -63,9 +63,10 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.AreEqual(3, fidgetClips, "the shipped library's clip fidgets: idleShift, idleScratch, idleHips");
                 Assert.IsTrue(skin.DrawsAsMesh("showCatch"), file + ": showCatch switch");
                 Assert.IsTrue(skin.DrawsAsMesh("stowCatch"), file + ": stowCatch switch");
-                Assert.AreEqual(42, Array.FindAll(skin.MeshStates, s => Array.IndexOf(seated, s) < 0).Length,
-                    file + ": the 27 existing states plus eight rod clips, dig, row_oars, the three idle fidgets and the show and stow catch clips");
-                Assert.AreEqual(46, skin.MeshStates.Length, file);
+                Assert.IsTrue(skin.DrawsAsMesh("landBeside"), file + ": landBeside switch");
+                Assert.AreEqual(43, Array.FindAll(skin.MeshStates, s => Array.IndexOf(seated, s) < 0).Length,
+                    file + ": the 27 existing states plus eight rod clips, dig, row_oars, the three idle fidgets, the show and stow catch clips and the land-beside clip");
+                Assert.AreEqual(47, skin.MeshStates.Length, file);
             }
         }
     }

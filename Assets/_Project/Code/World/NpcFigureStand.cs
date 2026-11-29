@@ -42,7 +42,7 @@ namespace HiddenHarbours.World
     [DisallowMultipleComponent]
     [DefaultExecutionOrder(-1)]   // LateUpdate: after every Update (his routine's heading), before the sprite's (0)
     public sealed class NpcFigureStand : MonoBehaviour, ICharacterFigureWorkStand, ICharacterFigureBeatStand,
-                                         IAnglerStand, IAnglerApproach
+                                         IAnglerStand, IAnglerApproach, IAnglerShowCatch
     {
         private IsoCharacterSprite _character;
         private string _key;
@@ -152,6 +152,10 @@ namespace HiddenHarbours.World
             secondsToBite = float.NaN;
             return false;
         }
+
+        /// <inheritdoc/>
+        public float ShowCatchFaceCamera01
+            => Sample() == AnglerStatus.InSession ? _beat.ShowCatchFaceCamera01 : 0f;
 
         /// <inheritdoc/>
         public AnglerLook Look => _angling != null ? _angling.Look

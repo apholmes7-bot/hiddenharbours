@@ -26,9 +26,10 @@ MonoBehaviour:
     DeepMaxSeconds: 6
     SurfaceMinSeconds: 3
     SurfaceMaxSeconds: 5
-    LandSeconds: 6.4
+    LandSeconds: 7.2
     EmptyRetrieveSeconds: 3
     LandLiftSeconds: 1
+    LandClipKey: landBeside
     CastReachM: 7
     CastBearingDegrees: 0
     CastBearingJitterDegrees: 25
@@ -55,7 +56,7 @@ MonoBehaviour:
       LiftScrub01: 0.99
       LiftSeconds: 0.45
       StowClipKey: stowCatch
-      StowSeconds: 0.35
+      StowSeconds: 1
       StowScrub01: 0.99
   Look:
     Line:
@@ -120,5 +121,7 @@ MonoBehaviour:
     LandUnderTipAt01: 0.5
     LandSwingDegrees: 10
     LandSwingHz: 1.5
+    LandUnhookSeconds: 0.5
+    LandUnhookTailM: 0.35
   CatchSpotId: spot.st_peters.wharf_head
   MaxSeaState01: 0.6

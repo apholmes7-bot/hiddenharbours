@@ -18,9 +18,15 @@ namespace HiddenHarbours.Tools.RigBaking
         /// The game scrubs it after the show (the show-catch script's StowClipKey).</summary>
         public const string StowCatchState = "stowCatch";
 
+        /// <summary>The rig's land-beside clip (rig 10 ANIMS landBeside): a villager's landing, the rod swung up and out
+        /// to his rod side so the fish hangs outboard of his shoulder, the free hand reaching across his chest to
+        /// take it there and bringing it back to the shared landing's last pose. The game scrubs it in place of
+        /// <c>land</c> when the angler's script names it (its LandClipKey).</summary>
+        public const string LandBesideState = "landBeside";
+
         static string[] WithShowCatchState(string[] existing)
         {
-            var states = new List<string>(existing) { ShowCatchState, StowCatchState };
+            var states = new List<string>(existing) { ShowCatchState, StowCatchState, LandBesideState };
             return states.ToArray();
         }
 
@@ -86,7 +92,7 @@ namespace HiddenHarbours.Tools.RigBaking
                     Debug.Log($"[show-catch] {preset}: draws no landing, left as found");
                     continue;
                 }
-                foreach (string clip in new[] { ShowCatchState, StowCatchState })
+                foreach (string clip in new[] { ShowCatchState, StowCatchState, LandBesideState })
                 {
                     if (!def.TryGetClip(clip, out _))
                         throw new InvalidOperationException(
@@ -98,7 +104,7 @@ namespace HiddenHarbours.Tools.RigBaking
                 skins++;
             }
             AssetDatabase.SaveAssets();
-            Debug.Log($"[show-catch] switched on {ShowCatchState} and {StowCatchState} for {skins} skins.");
+            Debug.Log($"[show-catch] switched on {ShowCatchState}, {StowCatchState} and {LandBesideState} for {skins} skins.");
         }
     }
 }

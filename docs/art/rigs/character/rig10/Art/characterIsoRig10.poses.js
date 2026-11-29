@@ -76,7 +76,7 @@
       hipsOut:0.060, hipsBack:0.020, hipsUp:0.060, hipsEl:[1,-0.5,0.1], leanBack:5, hipsFwd:0.012 };
     /* show the catch: the share of the clip the raise takes (the rest is the lift), the left palm's path on the Fisher (mid, top, peak),
        its elbow pole from the hang to the top, the rod's grip and pitch from the landing's last to the show, and the lean and chin */
-    const SHOW_FX={ topAt:8/12, mid:[-0.30,0.22,0.76], top:[-0.42,0.05,1.45], peak:[-0.42,0.05,1.55], el0:[-0.12,-1,-0.1], el1:[-0.6,0.1,-1],
+    const SHOW_FX={ topAt:8/12, mid:[-0.30,0.22,0.76], top:[-0.42,0.05,1.57], peak:[-0.42,0.05,1.69], el0:[-0.12,-1,-0.1], el1:[-0.6,0.1,-1],
       grip0:[0.15,0.18,0.99], grip1:[0.22,0.10,0.76], pitch0:88.9, pitch1:76, rodYaw:16, leanBack:3, chinUp:4 };
   const STOW_FX={ mid:[-0.22,0.16,0.62], front:[-0.07,0.23,0.62], el1:[-0.8,-0.3,-0.5], chinDown:4 };
     const WALK={ T:0.88, v:0.727, beta:0.55, lift:0.075, strike:12, toeOff:22, width:0.092, toeOut:5, bob:0.012, sway:0.016, hipYaw:5, hipRoll:2.2, lean:3, arm:0.13, armLen:0.455, armBend:0.05, drop:0.024 };
@@ -129,7 +129,13 @@
       reel:{ p:[64,72,77.9,80,77.9,72,64,56,50.1,48,50.1,56], b:[.42,.5,.56,.58,.56,.5,.42,.42,.42,.42,.42,.42] },
       land:{ p:[64,60.1,53.8,58.1,72.2,85.2,97.6,109.6,110.1,103.8,95.8,88.9], b:[.42,.44,.47,.45,.39,.34,.28,.23,.21,.19,.16,.13],
         g:[[0.10,0.22,0.80],[0.10,0.225,0.79],[0.10,0.23,0.775],[0.10,0.22,0.79],[0.13,0.18,0.90],[0.15,0.16,0.99],[0.17,0.14,1.05],[0.18,0.12,1.09],[0.18,0.12,1.10],[0.17,0.14,1.07],[0.16,0.16,1.03],[0.15,0.18,0.99]],
-        L:[null,null,null,[0.05,0.28,0.88],[0.02,0.36,1.00],[-0.01,0.42,0.99],[-0.03,0.45,0.97],[-0.05,0.44,0.95],[-0.07,0.38,0.92],[-0.10,0.31,0.90],[-0.12,0.27,0.92],[-0.12,0.25,0.94]] } };
+        L:[null,null,null,[0.05,0.28,0.88],[0.02,0.36,1.00],[-0.01,0.42,0.99],[-0.03,0.45,0.97],[-0.05,0.44,0.95],[-0.07,0.38,0.92],[-0.10,0.31,0.90],[-0.12,0.27,0.92],[-0.12,0.25,0.94]] },
+      /* the villager's landing beside him: the rod swings up and out to his rod side (ry, the rod's yaw) so the fish hangs under the tip
+         outboard of his shoulder, never over his head; the left hand reaches across his chest to take it there (frames 6 to 7) and
+         brings it down to his left side, low under his chin, for the show to raise it from */
+      landBeside:{ p:[64,62,60,63,68,72,75,76,76,80,85,88.9], ry:[16,22,30,40,50,58,62,62,56,40,26,16], b:[.42,.44,.47,.45,.39,.34,.28,.23,.21,.19,.16,.13],
+        g:[[0.10,0.22,0.80],[0.11,0.22,0.80],[0.12,0.21,0.81],[0.14,0.20,0.85],[0.17,0.18,0.91],[0.20,0.16,0.96],[0.22,0.14,1.00],[0.22,0.14,1.02],[0.21,0.14,1.02],[0.19,0.15,1.01],[0.17,0.17,1.00],[0.15,0.18,0.99]],
+        L:[null,null,null,[0.06,0.20,0.85],[0.16,0.18,0.84],[0.26,0.16,0.83],[0.32,0.15,0.83],[0.34,0.14,0.82],[0.20,0.14,0.79],[0.08,0.14,0.76],[-0.04,0.14,0.74],[-0.12,0.14,0.72]] } };
     function rodTable(u,I,K,T,left){ const m=K.mode, p=ftab(u,T.p,m), b=ftab(u,T.b,m), g=K.bp(ftab(u,T.g,m));
       angler(I,K, T.lean?ftab(u,T.lean,m):5, T.yaw?ftab(u,T.yaw,m):26, T.dy?ftab(u,T.dy,m):0); rodGrip(I,K,g,p,16,b,left); }
     const fr=(u,n)=>Math.round(frac(u)*n)%n;
@@ -259,6 +265,9 @@
         I.arms.L={ w:vadd(c, vadd(vmul(d,0.04*Math.cos(th)), vmul(upv,0.04*Math.sin(th)))), el:[-0.8,-0.6,-0.6] }; face(I,'open','knit','grit'); },
       land(u,I,K){ const T=ROD.land, m=K.mode, p=ftab(u,T.p,m), b=ftab(u,T.b,m), g=K.bp(ftab(u,T.g,m)); angler(I,K,6,26,0);
         const Lp=T.L.map((q,k)=>q || vsub(T.g[k], vmul(rodDir(T.p[k],16),0.15))); rodGrip(I,K,g,p,16,b,K.bp(ftab(u,Lp,m)));
+        const f=fr(u,12); face(I,'open', f>=6&&f<=8?'knit':'flat', f>=6&&f<=8?'open':f>=9?'smile':'flat'); },
+      landBeside(u,I,K){ const T=ROD.landBeside, m=K.mode, p=ftab(u,T.p,m), b=ftab(u,T.b,m), ry=ftab(u,T.ry,m), g=K.bp(ftab(u,T.g,m)); angler(I,K,6,26,0);
+        const Lp=T.L.map((q,k)=>q || vsub(T.g[k], vmul(rodDir(T.p[k],T.ry[k]),0.15))); rodGrip(I,K,g,p,ry,b,K.bp(ftab(u,Lp,m)));
         const f=fr(u,12); face(I,'open', f>=6&&f<=8?'knit':'flat', f>=6&&f<=8?'open':f>=9?'smile':'flat'); },
       dig(u,I,K){ const D=K.D, m=K.mode, Lh=K.bp(ftab(u,DIG.L,m)), Rh=K.bp(ftab(u,DIG.R,m)), lean=ftab(u,DIG.lean,m), yaw=ftab(u,DIG.yaw,m);
         I.legs.L={ p:K.ft(-0.125,0.13), yaw:-8 }; I.legs.R={ p:K.ft(0.125,-0.08), yaw:20 };

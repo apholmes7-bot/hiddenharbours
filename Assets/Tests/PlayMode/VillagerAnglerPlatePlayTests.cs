@@ -315,7 +315,8 @@ namespace HiddenHarbours.Tests.PlayMode
                           "harness: his hand socket is not drawn");
             Assert.LessOrEqual(Vector2.Distance(_angler.Land.Mesh.MouthWorld, hand), 1e-3f,
                                "the fish is not held by the jaw at his hand's anchor");
-            Assert.AreEqual("land", _figure.AshoreFigure != null ? _figure.AshoreFigure.DrawnStateKey : null,
+            Assert.AreEqual(string.IsNullOrEmpty(s.Script.LandClipKey) ? "land" : s.Script.LandClipKey,
+                            _figure.AshoreFigure != null ? _figure.AshoreFigure.DrawnStateKey : null,
                             "his figure is not on the land beat");
 
             // 5b. The show-catch beat: stepping round on his feet, then turned to the camera holding it up.
@@ -357,6 +358,13 @@ namespace HiddenHarbours.Tests.PlayMode
             Shoot("5b-show-catch");
             Assert.Greater(fb.min.y - belt.y, ShowAboveBeltMetres, "the fish he shows does not sit clearly above his belt");
             Assert.Greater(Mathf.Abs(showHand.x - head.x), ShowClearOfFaceMetres, "the hand he shows it in is in front of his face");
+            // Broadside: the flat side faces the camera and the fish is drawn at its true length, a mackerel and
+            // not a sliver seen edge-on.
+            Debug.Log($"[{PlateDir}] the show: flank {_angler.Land.Mesh.FlankToViewDegrees:0.0} deg off the view, " +
+                      $"drawn {fb.size.x:0.000} m wide, {fb.size.y:0.000} m tall");
+            Assert.LessOrEqual(_angler.Land.Mesh.FlankToViewDegrees, ShowBroadsideDegrees, "the fish he shows is not broadside to the camera");
+            Assert.GreaterOrEqual(fb.size.y, ShowMinTallMetres, "the fish he shows is foreshortened on screen");
+            Assert.GreaterOrEqual(fb.size.x, ShowMinWideMetres, "the fish he shows is a sliver on screen, seen edge-on");
             yield return SeekAndDraw(land);
             Shoot("5-land");
             string first = Fingerprint();
@@ -1031,7 +1039,10 @@ namespace HiddenHarbours.Tests.PlayMode
                     heldMin = Mathf.Min(heldMin, held);
                     heldMax = Mathf.Max(heldMax, held);
                 }
-                if (first)
+                // The lift: she stays clear of his head and face on screen, on his rod side, until his hand has her.
+                if (t - s.LandStart < s.Script.LandLiftSeconds && heldMr != null && heldMr.enabled
+                    && HeadBox(_figure.AshoreFigure, out Rect headBox) && FishBox(heldMr, out Rect fishBox) && headBox.Overlaps(fishBox))
+                    Assert.Fail($"at +{t - s.LandStart:0.000}s the fish {fishBox} passes over his head {headBox}");                if (first)
                 {
                     first = false;
                     Assert.LessOrEqual(Vector2.Distance(mouth, exitFrom), LandStepMetres,
@@ -1095,6 +1106,41 @@ namespace HiddenHarbours.Tests.PlayMode
 
         /// <summary>The compass heading that faces the camera (the camera looks north): a fisher shows his catch square to it.</summary>
         private const float CameraFacingDegrees = 180f;
+        /// <summary>The held fish at the show: its flat side within this of the camera's view (deg), and its picture
+        /// at least this tall and this wide (m): a 0.45-0.54 m mackerel seen broadside, not edge-on.</summary>
+        private const float ShowBroadsideDegrees = 20f;
+        private const float ShowMinTallMetres = 0.40f;
+        private const float ShowMinWideMetres = 0.10f;
+        /// <summary>His head on screen for the lift's clearance: this far either side of the head bone (m), from his
+        /// neck bone up to this far over the head bone (m).</summary>
+        private const float HeadHalfWidthMetres = 0.12f;
+        private const float HeadTopOverBoneMetres = 0.25f;
+
+        private static bool HeadBox(IsoCharacterFigureRenderer figure, out Rect box)
+        {
+            box = default;
+            if (!BoneWorld(figure, "head", out Vector2 head) || !BoneWorld(figure, "neck", out Vector2 neck)) return false;
+            float bottom = Mathf.Min(neck.y, head.y);
+            box = Rect.MinMaxRect(head.x - HeadHalfWidthMetres, bottom, head.x + HeadHalfWidthMetres, head.y + HeadTopOverBoneMetres);
+            return true;
+        }
+
+        /// <summary>The held fish's picture: the world x, y box of its drawn vertices.</summary>
+        private static bool FishBox(MeshRenderer mr, out Rect box)
+        {
+            box = default;
+            MeshFilter mf = mr.GetComponent<MeshFilter>();
+            if (mf == null || mf.sharedMesh == null || mf.sharedMesh.vertexCount == 0) return false;
+            Matrix4x4 toWorld = mr.transform.localToWorldMatrix;
+            float x0 = float.MaxValue, y0 = float.MaxValue, x1 = float.MinValue, y1 = float.MinValue;
+            foreach (Vector3 v in mf.sharedMesh.vertices)
+            {
+                Vector3 w = toWorld.MultiplyPoint3x4(v);
+                x0 = Mathf.Min(x0, w.x); y0 = Mathf.Min(y0, w.y); x1 = Mathf.Max(x1, w.x); y1 = Mathf.Max(y1, w.y);
+            }
+            box = Rect.MinMaxRect(x0, y0, x1, y1);
+            return true;
+        }
         /// <summary>How far the lowest point of the fish he shows is above his belt (his pelvis bone, on screen, m).</summary>
         private const float ShowAboveBeltMetres = 0.1f;
         /// <summary>How far the showing hand is to the side of his head on screen (m): out beside him, not over his face.</summary>

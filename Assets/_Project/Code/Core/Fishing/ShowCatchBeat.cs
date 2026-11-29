@@ -87,6 +87,10 @@ namespace HiddenHarbours.Core
         /// <summary>How far round he is (0..1 of the turn) and the facing that gives, off where he started (deg).</summary>
         public float Turn01;
         public float FacingOffsetDegrees;
+        /// <summary>How far the held fish is rolled to show its flat side to the camera (0..1): eased in over the
+        /// raise, whole through the show, eased out over the lower, 0 otherwise. The presenter turns the fish about
+        /// its hang by this much, so it never flips and is broadside at the hold.</summary>
+        public float FaceCamera01;
     }
 
     /// <summary>
@@ -122,7 +126,9 @@ namespace HiddenHarbours.Core
             {
                 pose.Stage = ShowCatchStage.Raise;
                 pose.StateKey = clip;
-                pose.Scrub01 = Mathf.Lerp(script.RaiseFromScrub01, script.RaiseScrub01, Mathf.SmoothStep(0f, 1f, t / script.RaiseSeconds));
+                float up = Mathf.SmoothStep(0f, 1f, t / script.RaiseSeconds);
+                pose.Scrub01 = Mathf.Lerp(script.RaiseFromScrub01, script.RaiseScrub01, up);
+                pose.FaceCamera01 = up;
                 Facing(in script, 1f, ref pose);
                 return true;
             }
@@ -134,6 +140,7 @@ namespace HiddenHarbours.Core
                 // The small proud lift from the top, then the hold on the lifted hand.
                 float lift = script.LiftSeconds > 0f ? Mathf.SmoothStep(0f, 1f, t / script.LiftSeconds) : 1f;
                 pose.Scrub01 = Mathf.Lerp(script.RaiseScrub01, script.LiftScrub01, lift);
+                pose.FaceCamera01 = 1f;
                 Facing(in script, 1f, ref pose);
                 return true;
             }
@@ -142,7 +149,9 @@ namespace HiddenHarbours.Core
             {
                 pose.Stage = ShowCatchStage.Lower;
                 pose.StateKey = clip;
-                pose.Scrub01 = Mathf.Lerp(script.LiftScrub01, script.RaiseFromScrub01, Mathf.SmoothStep(0f, 1f, t / script.RaiseSeconds));
+                float down = Mathf.SmoothStep(0f, 1f, t / script.RaiseSeconds);
+                pose.Scrub01 = Mathf.Lerp(script.LiftScrub01, script.RaiseFromScrub01, down);
+                pose.FaceCamera01 = 1f - down;
                 Facing(in script, 1f, ref pose);
                 return true;
             }

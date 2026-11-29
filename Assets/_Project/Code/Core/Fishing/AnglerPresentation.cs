@@ -36,6 +36,17 @@ namespace HiddenHarbours.Core
         bool TryGetApproach(out string fishId, out float weightKg, out float secondsToBite);
     }
 
+    /// <summary>
+    /// <b>How far his held catch is turned to the camera</b>, read by pull beside <see cref="IAnglerStand"/>: the
+    /// show-catch beat's <see cref="ShowCatchPose.FaceCamera01"/> this frame (0..1; 0 when he is not showing a
+    /// catch). A function of the clock, never saved; a stand that does not implement it never turns the fish.
+    /// FLAG lead-architect: new Core pull contract.
+    /// </summary>
+    public interface IAnglerShowCatch
+    {
+        float ShowCatchFaceCamera01 { get; }
+    }
+
     /// <summary>Which of the swimming fish's baked anims a cell is drawn from.</summary>
     public enum SwimFishPose
     {
@@ -136,6 +147,14 @@ namespace HiddenHarbours.Core
         public float LandUnderTipAt01;
         public float LandSwingDegrees;
         public float LandSwingHz;
+
+        /// <summary>
+        /// Once she is in his hand he slips the hook: over <see cref="LandUnhookSeconds"/> from the take the line's
+        /// end leaves her mouth for a short slack tail <see cref="LandUnhookTailM"/> (m) under the rod tip, so the
+        /// line droops from the tip instead of running across his body to the fish. 0 seconds keeps it in her mouth.
+        /// </summary>
+        public float LandUnhookSeconds;
+        public float LandUnhookTailM;
     }
 
     /// <summary>

@@ -312,6 +312,20 @@ namespace HiddenHarbours.Player
             return swingDegrees * Mathf.Sin(2f * Mathf.PI * swingHz * secondsLanded) * fade;
         }
 
+        /// <summary>
+        /// Where the line ends once the fish is in his hand and he slips the hook: at her <paramref name="mouth"/>
+        /// at the take, eased over <paramref name="unhookSeconds"/> to a slack tail <paramref name="tailM"/> under the
+        /// rod <paramref name="tip"/>, and held there. <paramref name="secondsSinceTake"/> below 0, or no unhook time,
+        /// keeps it in her mouth. Pure.
+        /// </summary>
+        public static Vector2 UnhookedLineEnd(Vector2 mouth, Vector2 tip, float secondsSinceTake, float unhookSeconds,
+                                              float tailM)
+        {
+            if (!(unhookSeconds > 0f) || !(secondsSinceTake > 0f)) return mouth;
+            Vector2 tail = tip - new Vector2(0f, Mathf.Max(0f, tailM));
+            return Vector2.Lerp(mouth, tail, Mathf.SmoothStep(0f, 1f, secondsSinceTake / unhookSeconds));
+        }
+
         /// <summary>The deep fish's shadow offset from the line's entry point: a flattened circle (the
         /// ¾ iso view squashes y). Pure.</summary>
         public static Vector2 ShadowOffset(float thetaRad, float radiusM, float ySquash01)

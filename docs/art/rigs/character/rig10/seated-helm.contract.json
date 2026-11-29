@@ -2,8 +2,8 @@
  "schema": "hidden-harbours/seated-helm@1",
  "rig": "docs/art/rigs/character/rig10/Art/characterIsoRig10.js",
  "poses": "docs/art/rigs/character/rig10/Art/characterIsoRig10.poses.js",
- "rigSha256": "e75c5f47c82eeeee2a77879e5c9e6729b7d202cd545f53620ee2a4a072b99bc5",
- "posesSha256": "5c8abbb1d91b6516c378e636e9d63a2d7f0c8cc8bb4965a5bb02e478c9e48e6f",
+ "rigSha256": "afb81bf3e58c7f3632ce876b44b17f66fe88724567e8f6d029ae50f03b6b2140",
+ "posesSha256": "8ff7bce8eac82937ff0250e1cb1591cb39f72544f0a345be73b4eff31c155dcb",
  "rows": [
   {
    "hull": "boat.go_fast",
@@ -28,7 +28,7 @@
    "wheelZ": 0.78,
    "wheelY": 0.4,
    "walk": "docs/art/rigs/gameplay/goFastIsoRig.go_fast.walk.json",
-   "walkSha256": "cd5c940404403a01fe3baeb0adafb772a4c94d6edfb30b9485691637e89f457e"
+   "walkSha256": "ffc7a05725cf421d36ab21fa338226142e3e857fbc7e91bbed66d22ce298a6f4"
   },
   {
    "hull": "boat.bowrider",
@@ -53,7 +53,7 @@
    "wheelZ": 0.66,
    "wheelY": 0.38,
    "walk": "docs/art/rigs/gameplay/bowriderIsoRig.bowrider.walk.json",
-   "walkSha256": "1535d1f50104e46f613f33316e340ab28a2bb0cb0fd8b080e2bf30e7e056ac9b"
+   "walkSha256": "dc5459c14fa7a54da007b27b223481bce10c279b8b07fdd58bb3c87e2141599b"
   },
   {
    "hull": "boat.express_cruiser",
@@ -78,7 +78,7 @@
    "wheelZ": 0.79,
    "wheelY": 0.4,
    "walk": "docs/art/rigs/gameplay/cruiserIsoRig.express_cruiser.walk.json",
-   "walkSha256": "64a1f4489f7983ac3b517b3020768460fddcb69d93827d29fe22b9f11f06f923"
+   "walkSha256": "796175c820039d9778e39eeee766c1cab29b5909ef51274982d9b9c879e7b283"
   },
   {
    "hull": "boat.jet_ski",
@@ -131,7 +131,7 @@
     }
    },
    "walk": "docs/art/rigs/gameplay/jetSkiIsoRig.jet_ski.walk.json",
-   "walkSha256": "ccbaa209a058b4ab370920954a725bbc258f4bfeb216b70efba7934f15eb2df8"
+   "walkSha256": "a621b7de9fad25b157c64985bf6c69465fc079b977745153a09f7ec3b5ff2594"
   }
  ]
 }

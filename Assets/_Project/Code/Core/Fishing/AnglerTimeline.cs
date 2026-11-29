@@ -29,6 +29,11 @@ namespace HiddenHarbours.Core
         /// skin whose clips loop still reads them as single moves.</summary>
         public float LandLiftSeconds;
 
+        /// <summary>The clip the landing's lift is scrubbed on: empty for the shared landing (<c>land</c>, the
+        /// player's too), or a villager's own (the rig's <c>landBeside</c>: the rod swung out to his rod side so the
+        /// fish hangs outboard of his shoulder, the free hand reaching across to take it). Authored data.</summary>
+        public string LandClipKey;
+
         /// <summary>How far he casts (m), at what bearing off his station's heading (deg, clockwise), and how
         /// far a slot may turn it either way (deg).</summary>
         public float CastReachM, CastBearingDegrees, CastBearingJitterDegrees;
@@ -127,6 +132,10 @@ namespace HiddenHarbours.Core
         /// </summary>
         public float ShowCatchTurn01;
         public float FacingDegrees;
+
+        /// <summary>How far the held fish is rolled to face the camera (<see cref="ShowCatchPose.FaceCamera01"/>):
+        /// 0 outside the raise, show and lower.</summary>
+        public float ShowCatchFaceCamera01;
 
         /// <summary>True while a session is under way (any phase but Idle).</summary>
         public bool InSession => Phase != FishingPhase.Idle;
@@ -312,6 +321,7 @@ namespace HiddenHarbours.Core
                     beat.Scrub01 = script.StrikeSeconds > 0f ? Mathf.Clamp01(inFight / script.StrikeSeconds) : 1f;
                     break;
                 case FishingPose.Land:
+                    if (!string.IsNullOrEmpty(script.LandClipKey)) beat.StateKey = script.LandClipKey;
                     beat.Scrub01 = Mathf.Clamp01(inPhase / script.LandLiftSeconds);
                     break;
             }
@@ -366,6 +376,7 @@ namespace HiddenHarbours.Core
                     beat.Scrub01 = show.Scrub01;
                     beat.BeatStartSeconds = beat.PhaseStartSeconds + script.LandLiftSeconds;
                     beat.ShowCatchTurn01 = show.Turn01;
+                    beat.ShowCatchFaceCamera01 = show.FaceCamera01;
                     beat.FacingDegrees = stationHeadingDegrees + show.FacingOffsetDegrees;
                 }
             }
