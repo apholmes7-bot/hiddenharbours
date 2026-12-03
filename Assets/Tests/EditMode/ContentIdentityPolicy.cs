@@ -36,6 +36,7 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.Art.FoamTransportContactDef", new[] { "foam_contact" } },
             { "HiddenHarbours.Art.FuelContainerDef", new[] { "fuelstore" } },
             { "HiddenHarbours.Art.GrassThinningDef", new[] { "grassthin" } },
+            { "HiddenHarbours.Art.NavLightLookDef", new[] { "navlight_look" } },
             { "HiddenHarbours.Art.PlantClumpDef", new[] { "plant_clump" } },
             { "HiddenHarbours.Art.PlantSpeciesDef", new[] { "plant", "shoreplant" } },
             { "HiddenHarbours.Art.SeaweedDef", new[] { "decor" } },
