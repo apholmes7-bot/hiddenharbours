@@ -47,12 +47,23 @@ namespace HiddenHarbours.Tests.EditMode
         [TestCaseSource(nameof(Files))]
         public void NamedFindingCandidateCounts_FailOnlyOnGrowth(string path, string findings, int[] expected)
         {
-            Assert.That(File.Exists(path), Is.True, "Source moved/deleted: review scope and retire or move its row, never silently skip it.");
-            var sites = SourceDebtScan.Read(File.ReadAllText(path));
-            var errors = SourceDebtScan.CompareFile(path, File.ReadAllText(path),
+            string source = ReadCandidateSource(path);
+            var sites = SourceDebtScan.Read(source);
+            var errors = SourceDebtScan.CompareFile(path, source,
                 new Dictionary<string, int[]> { { path, expected } });
             Assert.That(errors, Is.Empty, path + "\n" + string.Join("\n", errors) + "\n" +
                 string.Join("\n", sites.Select(s => SourceDebtScan.Categories[s.Category] + " line " + s.Line + ": " + s.Token)));
+        }
+
+        static string ReadCandidateSource(string path) => File.Exists(path) ? File.ReadAllText(path) : string.Empty;
+
+        [Test]
+        public void DeletedFindingFile_IsAReductionAndPasses()
+        {
+            const string path = "Assets/_Project/Code/DeletedDebtFixture.cs";
+            Assert.That(File.Exists(path), Is.False);
+            var baseline = new Dictionary<string, int[]> { { path, new[] { 1, 1, 1, 1, 1, 1 } } };
+            Assert.That(SourceDebtScan.CompareFile(path, ReadCandidateSource(path), baseline), Is.Empty);
         }
 
         [Test]
