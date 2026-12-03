@@ -31,7 +31,17 @@ MonoBehaviour:
     BloomLiftMetres: 0
   - IdPrefix: light.st_peters.tavern_wall_lamp_
     Facing: {x: 0, y: -1}
-    WallBackMetres: 0.4
+    WallBackMetres: 0.2
+    HangsUnderCanopy: 0
+    BloomLiftMetres: 0
+  - IdPrefix: light.st_peters.tavern_west_wall_lamp_
+    Facing: {x: 1, y: 0}
+    WallBackMetres: 0.3
+    HangsUnderCanopy: 0
+    BloomLiftMetres: 0
+  - IdPrefix: light.st_peters.tavern_east_wall_lamp_
+    Facing: {x: -1, y: 0}
+    WallBackMetres: 0.3
     HangsUnderCanopy: 0
     BloomLiftMetres: 0
   _wallSoftMetres: 0.35

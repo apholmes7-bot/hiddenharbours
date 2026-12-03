@@ -22,6 +22,7 @@ namespace HiddenHarbours.World
         private readonly List<GameObject> _lamps = new List<GameObject>();
         private readonly List<GameObject> _openLamps = new List<GameObject>();
         private readonly List<GameObject> _nightPictures = new List<GameObject>();
+        private readonly List<GameObject> _nightWhileOpen = new List<GameObject>();
         private int _night = -1;   // -1 not yet decided, 0 day, 1 night
         private BuildingInterior _building;
         private float _sinceCheck;
@@ -82,6 +83,7 @@ namespace HiddenHarbours.World
                     litRenderer.sortingOrder = def.NightSortingOrder;
                     lit.SetActive(false);
                     _nightPictures.Add(lit);
+                    if (piece.NightOnlyWhileOpen) _nightWhileOpen.Add(lit);
                 }
             }
         }
@@ -96,9 +98,21 @@ namespace HiddenHarbours.World
             int want = night ? 1 : 0;
             if (want == _night) return false;
             _night = want;
-            for (int i = 0; i < _nightPictures.Count; i++)
-                if (_nightPictures[i] != null) _nightPictures[i].SetActive(want == 1);
+            ShowNightPictures();
             return true;
+        }
+
+        /// <summary>Each night picture shows at night; one put out with the lamps (<see
+        /// cref="StoreFrontPiece.NightOnlyWhileOpen"/>) also needs the place open.</summary>
+        private void ShowNightPictures()
+        {
+            for (int i = 0; i < _nightPictures.Count; i++)
+            {
+                GameObject picture = _nightPictures[i];
+                if (picture == null) continue;
+                bool want = _night == 1 && (_shown != 0 || !_nightWhileOpen.Contains(picture));
+                if (picture.activeSelf != want) picture.SetActive(want);
+            }
         }
 
         private static GameObject Light(GameObject lamp, StoreFrontPiece piece)
@@ -131,6 +145,7 @@ namespace HiddenHarbours.World
                 if (_displays[i] != null) ShowAsDecided(_displays[i]);
             for (int i = 0; i < _openLamps.Count; i++)
                 if (_openLamps[i] != null) _openLamps[i].SetActive(open == 1);
+            if (_nightWhileOpen.Count > 0 && _night != -1) ShowNightPictures();
             return true;
         }
 

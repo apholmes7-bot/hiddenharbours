@@ -38,7 +38,7 @@ MonoBehaviour:
     StationId: station.st_peters.tavern_table_a
     Activity: 3
     Why: her talk on the green done, across the road to the tavern, the round table by the stove
-  - StartHour: 22.5
+  - StartHour: 23.5
     StationId: station.st_peters.home_store
     Activity: 0
     Why: in, upstairs, and the storefront goes dark

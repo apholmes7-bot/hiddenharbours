@@ -158,6 +158,19 @@ namespace HiddenHarbours.Tests.PlayMode
                     report.Append('\n');
                 }
             }
+            // Which lamps the ground pools went to (the nearest few to the camera): a lamp that is lit but not
+            // chosen lights neither the floor nor the faces of the people on it.
+            foreach (var pools in Resources.FindObjectsOfTypeAll<LampPoolSystem>())
+            {
+                var chosen = typeof(LampPoolSystem).GetField("_chosen", BindingFlags.NonPublic | BindingFlags.Instance)
+                                                   ?.GetValue(pools) as System.Collections.Generic.List<SceneLight>;
+                if (chosen == null) continue;
+                report.Append("pools=").Append(chosen.Count).Append('\n');
+                foreach (SceneLight light in chosen)
+                    if (light != null)
+                        report.Append("  pool ").Append(light.name).Append(" at ")
+                              .Append(((Vector2)light.WorldOrigin).ToString("F2")).Append('\n');
+            }
             return report.ToString();
         }
 

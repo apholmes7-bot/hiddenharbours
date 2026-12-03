@@ -233,6 +233,46 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(night.gameObject.activeSelf, Is.False, "06:00: day again");
         }
 
+        /// <summary>A board whose lamps go out at closing (the tavern's) goes dark with them, in either order of
+        /// the hour and the dark; a board without the flag (the store's) stays lit all night as it always did.</summary>
+        [Test]
+        public void ABoardPutOutWithItsLamps_IsDarkWhileClosed_AndAnOrdinaryBoardStaysLit()
+        {
+            var def = ScriptableObject.CreateInstance<StoreFrontDef>();
+            _made.Add(def);
+            def.OpensHour = 12f;
+            def.ClosesHour = 24f;
+            var tex = new Texture2D(4, 2);
+            _made.Add(tex);
+            Sprite lit = Sprite.Create(tex, new Rect(0, 0, 4, 2), new Vector2(0.5f, 0f), 32f);
+            _made.Add(lit);
+            def.Pieces = new List<StoreFrontPiece>
+            {
+                new StoreFrontPiece { Id = "front.sign", HideWhileInside = true, NightSprite = lit, NightOnlyWhileOpen = true },
+                new StoreFrontPiece { Id = "front.plain_sign", HideWhileInside = true, NightSprite = lit },
+            };
+            var building = new GameObject("tavern");
+            _made.Add(building);
+            StoreFront front = StoreFront.Build(def, building.transform);
+            GameObject board = front.transform.Find("front.sign/front.sign.night").gameObject;
+            GameObject plain = front.transform.Find("front.plain_sign/front.plain_sign.night").gameObject;
+
+            front.ApplyHour(23f);
+            front.ApplyNight(true);
+            Assert.That(board.activeSelf, Is.True, "23:00, open and dark: the board is lit");
+            Assert.That(plain.activeSelf, Is.True);
+            front.ApplyHour(0.5f);
+            Assert.That(board.activeSelf, Is.False, "00:30, shut: out with its lamps");
+            Assert.That(plain.activeSelf, Is.True, "the ordinary board stays lit after closing");
+            front.ApplyNight(false);
+            front.ApplyNight(true);
+            Assert.That(board.activeSelf, Is.False, "the dark coming again never relights a shut board");
+            front.ApplyHour(12f);
+            Assert.That(board.activeSelf, Is.True, "open again (and still dark): lit");
+            front.ApplyNight(false);
+            Assert.That(board.activeSelf, Is.False, "day");
+        }
+
         /// <summary>The night picture draws over the day/night darkness (32760) and under the lamps' own glow
         /// (SceneLight's top order, 32767), and the shipped board's night picture is its day picture lit: the same
         /// size, pivot and density, so it lies exactly over it.</summary>

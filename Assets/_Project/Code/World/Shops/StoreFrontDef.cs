@@ -52,6 +52,11 @@ namespace HiddenHarbours.World
         /// <summary>A lamp that is put out while the place is closed (the tavern's door lamp after midnight).
         /// Off for every piece authored before it, whose lamps burn all night as they always did.</summary>
         public bool GlowsOnlyWhileOpen;
+
+        /// <summary>A night picture that is put out with the lamps while the place is closed (the tavern's board
+        /// after midnight): it shows only while open and lit. Off for every piece authored before it, whose
+        /// boards stay lit all night as they always did.</summary>
+        public bool NightOnlyWhileOpen;
     }
 
     /// <summary>

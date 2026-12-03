@@ -89,11 +89,6 @@ namespace HiddenHarbours.App.Editor
         /// in the lamp's glass and not in the air in front of the wall.</summary>
         public const float LampFlameRowFromTopPx = 4f;
 
-        /// <summary>Where the wall lamp's glow hangs from the lamp's foot: up at its flame (the cell's pivot to the
-        /// flame row, at the art's 32 pixels a metre).</summary>
-        public static Vector2 LampGlowOffset =>
-            new Vector2(0f, (WallLampLit.PivotPx.y - LampFlameRowFromTopPx) / ArtPixelsPerMetre);
-
         /// <summary>The interior art drop's pixels per metre (its sheets are sliced at this).</summary>
         public const int ArtPixelsPerMetre = 32;
 
@@ -106,6 +101,11 @@ namespace HiddenHarbours.App.Editor
         /// <summary>The wall lamps' glows are named from this, the prefix their mount is listed under in
         /// Resources/LampMounts (a lamp on a wall facing the camera).</summary>
         public const string LampGlowIdPrefix = "light.st_peters.tavern_wall_lamp_";
+
+        /// <summary>The door-end lamps on the west and east walls, each listed in Resources/LampMounts as a lamp on
+        /// a wall facing across the room.</summary>
+        public const string WestWallLampGlowIdPrefix = "light.st_peters.tavern_west_wall_lamp_",
+                            EastWallLampGlowIdPrefix = "light.st_peters.tavern_east_wall_lamp_";
 
         public static Vector2 Dooryard => Site + DooryardOffset;
 
@@ -172,16 +172,63 @@ namespace HiddenHarbours.App.Editor
             public readonly Vector2 Offset;
             public readonly bool Solid;
             public readonly bool Lamp;
+            public readonly LampWall Wall;
 
-            public Piece(string name, PropSheet sheet, int facing, Vector2 offset, bool solid, bool lamp = false)
+            public Piece(string name, PropSheet sheet, int facing, Vector2 offset, bool solid, bool lamp = false,
+                         LampWall wall = LampWall.Back)
             {
-                Name = name; Sheet = sheet; Facing = facing; Offset = offset; Solid = solid; Lamp = lamp;
+                Name = name; Sheet = sheet; Facing = facing; Offset = offset; Solid = solid; Lamp = lamp; Wall = wall;
             }
+        }
+
+        /// <summary>Which wall a lamp hangs on: the back wall (facing the camera), or a side wall at the door end
+        /// (facing across the room).</summary>
+        public enum LampWall { Back, West, East }
+
+        /// <summary>The cell of the wall lamp hung on the WEST wall (its bracket on the left, the lamp out to the
+        /// right, into the room) and the one on the EAST wall (bracket on the right).</summary>
+        public const int WestWallLampFacing = 6, EastWallLampFacing = 2;
+
+        /// <summary>The flame's column in the lit wall lamp's cells, pixels from the cell's left, measured off
+        /// InteriorProp_wallLamp_lit.png (the mean of its bright pixels): centred on the back-wall cell, out
+        /// from the bracket on the two side cells.</summary>
+        public const float WestWallLampFlameColumnPx = 16.17f, EastWallLampFlameColumnPx = 2.67f;
+
+        /// <summary>How far up the drawn art the flame is, screen metres: the cell's pivot to the flame row, at
+        /// the art's 32 pixels a metre. The glow's BLOOM is drawn there, in the lamp's glass; its foot stays on
+        /// the floor at the wall, where the lamp is fixed, so its pool lights the room in front of the wall
+        /// and never the wall and windows above it.</summary>
+        public static float LampFlameLiftMetres => (WallLampLit.PivotPx.y - LampFlameRowFromTopPx) / ArtPixelsPerMetre;
+
+        /// <summary>The flame's true height off the floor, metres (the screen lift undone by the camera's
+        /// tilt): what the pool's shape, the cast shadows and the faces of the people in the room are lit from.</summary>
+        public static float LampFlameHeightMetres => LampFlameLiftMetres / SpriteLightMath.HeightScale;
+
+        /// <summary>Where a wall lamp's glow stands from the lamp's foot: on the floor under its flame.</summary>
+        public static Vector2 GlowFootOffset(Piece p) => p.Wall switch
+        {
+            LampWall.West => new Vector2((WestWallLampFlameColumnPx - WallLampLit.PivotPx.x) / ArtPixelsPerMetre, 0f),
+            LampWall.East => new Vector2((EastWallLampFlameColumnPx - WallLampLit.PivotPx.x) / ArtPixelsPerMetre, 0f),
+            _ => Vector2.zero,
+        };
+
+        /// <summary>The placement id a wall lamp's glow is named with: the prefix its wall's mount is listed under
+        /// in Resources/LampMounts, then the lamp.</summary>
+        public static string GlowId(Piece p)
+        {
+            string prefix = p.Wall switch
+            {
+                LampWall.West => WestWallLampGlowIdPrefix,
+                LampWall.East => EastWallLampGlowIdPrefix,
+                _ => LampGlowIdPrefix,
+            };
+            return prefix + p.Name.Replace("wall lamp ", "").Replace(' ', '_');
         }
 
         /// <summary>The barroom, as the art drop's contact sheet lays it: the counter (its plain front to the
         /// room) and the open shelf behind it, three stools at the bar, two round tables with a stool each side
-        /// and a third by the east window, and four wall lamps along the back wall. Stools do not block: they
+        /// and a third by the east window, four wall lamps along the back wall and one on each side wall at the
+        /// door end. Stools do not block: they
         /// are what the villagers sit on.</summary>
         public static readonly Piece[] Furniture =
         {
@@ -203,6 +250,12 @@ namespace HiddenHarbours.App.Editor
             new Piece("wall lamp west", WallLamp, 0, new Vector2(-1.2f, 2.25f), false, lamp: true),
             new Piece("wall lamp east", WallLamp, 0, new Vector2(1.2f, 2.25f), false, lamp: true),
             new Piece("wall lamp far east", WallLamp, 0, new Vector2(3.6f, 2.25f), false, lamp: true),
+            // The door end: one lamp on each side wall, in front of the two front tables, so the people at them
+            // are lit on the faces the camera sees (the back-wall lamps are behind them).
+            new Piece("wall lamp door west", WallLamp, WestWallLampFacing, new Vector2(-4.65f, -1.9f), false,
+                      lamp: true, wall: LampWall.West),
+            new Piece("wall lamp door east", WallLamp, EastWallLampFacing, new Vector2(4.65f, -1.9f), false,
+                      lamp: true, wall: LampWall.East),
         };
 
         /// <summary>The seats' rows at <paramref name="site"/>.</summary>
@@ -386,19 +439,28 @@ namespace HiddenHarbours.App.Editor
                 lit.Add(on);
 
                 // Named as a placement id: the lamp mounts (Resources/LampMounts) know this prefix as a lamp on
-                // the back wall, so its pool lights the room in front and stops at the wall's top, never the
-                // ground behind the building.
-                var glow = new GameObject(LampGlowIdPrefix + p.Name.Replace("wall lamp ", "").Replace(' ', '_'));
+                // its wall, so its pool lights the room in front and stops at the wall, never the wall and its
+                // windows above nor the ground behind the building.
+                var glow = new GameObject(GlowId(p));
                 glow.transform.SetParent(go.transform, false);
-                glow.transform.localPosition = LampGlowOffset;
+                // The glow stands on the floor under the flame, and draws its bloom up in the glass. Stood at
+                // the flame itself it was taken for a lamp standing behind the back wall: its pool washed the
+                // wall and the panes white, and the people in the room, lit by their faces' turn toward the
+                // lamp, were lit only on their edges.
+                glow.transform.localPosition = GlowFootOffset(p);
+                var scene = glow.AddComponent<SceneLight>();
+                scene.BloomLiftMetres = LampFlameLiftMetres;
+                scene.LampHeightMeters = LampFlameHeightMetres;
                 // One of the village's own light presets, brighter or dimmer and wider by the tavern's data.
                 var light = glow.AddComponent<PreconfiguredLight>();
                 light.Preset = LampGlowPreset;
                 // The bloom is the lamp's own glass (the art's 0.24 m), not the preset's bulkhead fitting.
                 light.FittingWidthMetres = WallLampLit.FootW;
-                light.ReachOverrideMetres = def.LampGlowReachMetres;
+                bool doorEnd = p.Wall != LampWall.Back;
+                light.ReachOverrideMetres = doorEnd ? def.FrontLampGlowReachMetres : def.LampGlowReachMetres;
                 var so = new SerializedObject(light);
-                so.FindProperty("_intensityScale").floatValue = def.LampGlowIntensityScale;
+                so.FindProperty("_intensityScale").floatValue =
+                    doorEnd ? def.FrontLampGlowIntensityScale : def.LampGlowIntensityScale;
                 so.ApplyModifiedPropertiesWithoutUndo();
                 glow.SetActive(false);
                 lit.Add(glow);
@@ -427,6 +489,8 @@ namespace HiddenHarbours.App.Editor
                 {
                     Id = "front.sign", Sprite = LoadSprite(SignPath), Offset = SignOffset, SortingOrder = shellOrder + 1,
                     HideWhileInside = true, NightSprite = LoadSprite(SignNightPath),
+                    // Its lamps go out at closing, so the board they light goes dark with them.
+                    NightOnlyWhileOpen = true,
                 },
                 new StoreFrontPiece
                 {

@@ -43,11 +43,20 @@ namespace HiddenHarbours.World
 
         [Tooltip("How bright each wall lamp's glow is over the village light preset it is built from (1 = the " +
                  "preset's own brightness). Read when the tavern prefab is built.")]
-        [Min(0f)] public float LampGlowIntensityScale = 0.7f;
+        [Min(0f)] public float LampGlowIntensityScale = 0.3f;
 
         [Tooltip("How far each wall lamp's light reaches across the barroom floor, metres. Read when the tavern " +
                  "prefab is built.")]
         [Min(0f)] public float LampGlowReachMetres = 6f;
+
+        [Tooltip("How bright each of the two side-wall lamps at the door end is over the same village light " +
+                 "preset (1 = the preset's own brightness). They light the front tables and the faces of the people " +
+                 "at them, which the back-wall lamps behind those people cannot. Read when the tavern prefab is built.")]
+        [Min(0f)] public float FrontLampGlowIntensityScale = 3f;
+
+        [Tooltip("How far each door-end side-wall lamp's light reaches across the floor, metres. Read when the " +
+                 "tavern prefab is built.")]
+        [Min(0f)] public float FrontLampGlowReachMetres = 6f;
 
         [Header("The keeper (an owner question: who keeps the bar, and how they look)")]
         [Tooltip("Off until the owner names and dresses a keeper: the bar stands unstaffed and no villager " +

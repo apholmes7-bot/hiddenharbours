@@ -322,21 +322,68 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void EachGlowHangsAtItsFlame_AndIsMountedOnTheBackWall()
+        public void EachGlowStandsUnderItsFlame_BloomsInTheGlass_AndIsMountedOnItsWall()
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(StPetersTavern.PrefabPath);
             var glows = prefab.GetComponentsInChildren<HiddenHarbours.Art.PreconfiguredLight>(true);
-            Assert.That(glows.Length, Is.EqualTo(StPetersTavern.Furniture.Count(p => p.Lamp)), "one glow a wall lamp");
+            StPetersTavern.Piece[] lamps = StPetersTavern.Furniture.Where(p => p.Lamp).ToArray();
+            Assert.That(glows.Length, Is.EqualTo(lamps.Length), "one glow a wall lamp");
             HiddenHarbours.Art.LampMounts mounts = HiddenHarbours.Art.LampMounts.Current;
-            foreach (var glow in glows)
+            foreach (StPetersTavern.Piece p in lamps)
             {
+                var glow = glows.SingleOrDefault(g => g.name == StPetersTavern.GlowId(p));
+                Assert.That(glow, Is.Not.Null, p.Name + " has its glow");
                 Assert.That(glow.Preset, Is.EqualTo(StPetersTavern.LampGlowPreset), glow.name);
                 Assert.That(glow.FittingWidthMetres, Is.EqualTo(StPetersTavern.WallLampLit.FootW), glow.name + ": the lamp's own glass");
-                Assert.That((Vector2)glow.transform.localPosition, Is.EqualTo(StPetersTavern.LampGlowOffset), glow.name + ": at the flame");
+                Vector2 foot = glow.transform.localPosition;
+                Assert.That(foot, Is.EqualTo(StPetersTavern.GlowFootOffset(p)), glow.name + ": on the floor under the flame");
+                Assert.That(foot.y, Is.EqualTo(0f), glow.name + ": its foot is where the lamp is fixed, not up the wall");
+                var scene = glow.GetComponent<HiddenHarbours.Art.SceneLight>();
+                Assert.That(scene, Is.Not.Null, glow.name);
+                Assert.That(scene.BloomLiftMetres, Is.EqualTo(StPetersTavern.LampFlameLiftMetres).Within(1e-5f), glow.name + ": blooms in the glass");
+                Assert.That(scene.LampHeightMeters, Is.EqualTo(StPetersTavern.LampFlameHeightMetres).Within(1e-5f), glow.name + ": lit from the flame's height");
                 var mount = mounts.For(glow.name, glow.Preset);
                 Assert.That(mount.HasWall, Is.True, glow.name + " is listed as a lamp on a wall in Resources/LampMounts");
-                Assert.That(mount.Facing.y, Is.LessThan(0f), glow.name + ": the back wall faces the camera");
+                Vector2 facing = mount.Facing.normalized;
+                if (p.Wall == StPetersTavern.LampWall.Back)
+                    Assert.That(Vector2.Dot(facing, Vector2.down), Is.GreaterThan(0.99f), glow.name + ": the back wall faces the camera");
+                else
+                {
+                    // Square off its own wall into the room: turned toward the back it lit the yard outside the
+                    // side wall behind it.
+                    Vector2 into = p.Wall == StPetersTavern.LampWall.West ? Vector2.right : Vector2.left;
+                    Assert.That(Vector2.Dot(facing, into), Is.GreaterThan(0.99f), glow.name + ": faces into the room");
+                }
             }
+        }
+
+        [Test]
+        public void TheDoorEndHasALampOnEachSideWall_InFrontOfTheFrontTables()
+        {
+            StPetersTavern.Piece[] doorEnd = StPetersTavern.Furniture.Where(p => p.Lamp && p.Wall != StPetersTavern.LampWall.Back).ToArray();
+            Assert.That(doorEnd.Count(p => p.Wall == StPetersTavern.LampWall.West), Is.EqualTo(1));
+            Assert.That(doorEnd.Count(p => p.Wall == StPetersTavern.LampWall.East), Is.EqualTo(1));
+            float frontTables = StPetersTavern.Furniture.Where(p => p.Sheet.Stem == StPetersTavern.RoundTable.Stem).Min(p => p.Offset.y);
+            foreach (StPetersTavern.Piece p in doorEnd)
+            {
+                // South of the people at the front tables, so it lights the faces the camera sees.
+                Assert.That(p.Offset.y, Is.LessThan(frontTables), p.Name);
+                Assert.That(Mathf.Sign(p.Offset.x), Is.EqualTo(p.Wall == StPetersTavern.LampWall.West ? -1f : 1f), p.Name);
+                Assert.That(p.Facing, Is.EqualTo(p.Wall == StPetersTavern.LampWall.West
+                    ? StPetersTavern.WestWallLampFacing : StPetersTavern.EastWallLampFacing), p.Name);
+            }
+            TavernDef def = Def();
+            Assert.That(def.FrontLampGlowIntensityScale, Is.GreaterThan(0f));
+            Assert.That(def.FrontLampGlowReachMetres, Is.GreaterThan(0f));
+        }
+
+        [Test]
+        public void TheBoardGoesDarkWithItsLamps_AtClosing()
+        {
+            var front = AssetDatabase.LoadAssetAtPath<StoreFrontDef>(FrontPath);
+            StoreFrontPiece sign = front.Pieces.Single(p => p.Id == "front.sign");
+            Assert.That(sign.NightSprite, Is.Not.Null);
+            Assert.That(sign.NightOnlyWhileOpen, Is.True, "the lit board is put out with the lamps when it shuts");
         }
 
         [Test]
