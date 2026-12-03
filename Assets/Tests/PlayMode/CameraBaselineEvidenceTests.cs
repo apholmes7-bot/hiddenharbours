@@ -21,19 +21,38 @@ namespace HiddenHarbours.Tests.PlayMode
 {
     public class CameraRouteEvidenceTests
     {
+        ArrivalAtSeaPlayTests _route;
+
+        [UnityTearDown]
+        public IEnumerator TearDownRoute()
+        {
+            // A delegated iterator can fail at any yield. The runner must own its teardown,
+            // including failures from the evidence probe's final assertions.
+            var route = _route;
+            _route = null;
+            if (route != null) yield return route.TearDown();
+        }
+
         [UnityTest, Timeout(300000)]
         public IEnumerator IntroRoute()
         {
             if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null || string.IsNullOrEmpty(System.Environment.GetEnvironmentVariable("CAMERA_EVIDENCE")))
                 Assert.Ignore("Rendered route evidence requires a graphics device and an evidence destination.");
-            var route = new ArrivalAtSeaPlayTests();
-            route.PublishAFreshSave();
+            _route = new ArrivalAtSeaPlayTests();
+            _route.PublishAFreshSave();
             var go = new GameObject("Camera evidence");
-            var probe = go.AddComponent<OverlayEvidenceProbe>();
-            probe.Begin();
-            try { yield return route.NewGameOpensAtSeaCrossesWithoutASeatSnapAndStepsAshore(); }
-            finally { probe.End(); Object.DestroyImmediate(go); }
-            yield return route.TearDown();
+            OverlayEvidenceProbe probe = null;
+            try
+            {
+                probe = go.AddComponent<OverlayEvidenceProbe>();
+                probe.Begin();
+                yield return _route.NewGameOpensAtSeaCrossesWithoutASeatSnapAndStepsAshore();
+            }
+            finally
+            {
+                try { if (probe != null) probe.End(); }
+                finally { Object.DestroyImmediate(go); }
+            }
         }
 
         sealed class OverlayEvidenceProbe : MonoBehaviour
@@ -159,12 +178,23 @@ namespace HiddenHarbours.Tests.PlayMode
             {
                 UnityEngine.Rendering.RenderPipelineManager.endCameraRendering -= CameraEnded;
                 SceneManager.activeSceneChanged -= SceneChanged;
-                _rows?.Dispose();
-                if (_captureCamera != null && _captureCamera.targetTexture == _captureTarget)
-                    _captureCamera.targetTexture = null;
-                if (_captureTarget != null) RenderTexture.ReleaseTemporary(_captureTarget);
-                Application.targetFrameRate = _previousRate;
-                QualitySettings.vSyncCount = _previousVsync;
+                try { _rows?.Dispose(); }
+                finally
+                {
+                    _rows = null;
+                    try
+                    {
+                        if (_captureCamera != null && _captureCamera.targetTexture == _captureTarget)
+                            _captureCamera.targetTexture = null;
+                        if (_captureTarget != null) RenderTexture.ReleaseTemporary(_captureTarget);
+                        _captureTarget = null;
+                    }
+                    finally
+                    {
+                        Application.targetFrameRate = _previousRate;
+                        QualitySettings.vSyncCount = _previousVsync;
+                    }
+                }
                 File.WriteAllText(Folder + "baseline-restored-settings.json",
                     "{\"previous_target_frame_rate\":" + _previousRate + ",\"previous_vsync\":" + _previousVsync
                     + ",\"restored_target_frame_rate\":" + Application.targetFrameRate + ",\"restored_vsync\":" + QualitySettings.vSyncCount + "}");
