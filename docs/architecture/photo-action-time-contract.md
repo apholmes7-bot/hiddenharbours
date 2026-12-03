@@ -9,7 +9,7 @@ mean the same thing when the host replays them.
 
 Paths below are relative to `Assets/_Project/Code/`.
 
-- `Player/Photography/PlayerPhotoCamera.cs:103,138-139` passes
+- `Player/Photography/PlayerPhotoCamera.cs:103,133-134` passes
   `Time.unscaledTime` to `PhotoCameraModel.Shoot`.
 - `Player/Photography/PhotoCameraModel.cs:114-130` compares that reading with
   `_readyAt` before calling `PhotoAlbumRows.Add`. Consequently session uptime
