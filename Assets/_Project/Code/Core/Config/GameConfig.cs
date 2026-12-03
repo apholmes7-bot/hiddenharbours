@@ -1737,6 +1737,19 @@ namespace HiddenHarbours.Core
                  "the sea's waves still cut his boots as they always did.")]
         [Min(0f)] public float FigureDeckClearanceMetres = 0.1f;
 
+        [Tooltip("ON: a dry figure ashore (the same figures FigureDryIgnoresSeaDepth keeps clear of the sea) " +
+                 "stands in the hulls' depth at her real height above the still water, as a hull stands at " +
+                 "her heave. A boat moored under the pier head or alongside it then no longer cuts the boots " +
+                 "of a figure standing on the planks above her; a hull whose wheelhouse or rider truly rises " +
+                 "in front of her still covers her. OFF: every figure ashore stands at the still water, as " +
+                 "before. Riders aboard a hull are never touched. Read live.")]
+        public bool FigureDryStandsAtDeckHeight = true;
+
+        [Tooltip("The most (m) a dry figure ashore is stood above the still water in the hulls' depth " +
+                 "(FigureDryStandsAtDeckHeight). Higher ground than this counts as this high; it also stands " +
+                 "in for a place with no tide.")]
+        [Min(0f)] public float FigureDeckStandingMaxMetres = 8f;
+
         [Tooltip("ON: while the player swims or treads water the tools he carries (the rod) are stowed: " +
                  "neither the rod mesh on the figure nor the carried sprite is drawn, and they are drawn " +
                  "again the moment he finds his footing. The rod mesh has no waterline cut, so held on the " +

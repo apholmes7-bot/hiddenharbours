@@ -118,6 +118,28 @@ namespace HiddenHarbours.Core
             return depthOverFeet <= -clearance;
         }
 
+        /// <summary>
+        /// <b>How high a figure ashore stands above the still water, in the hulls' depth.</b> The hulls and
+        /// the figures share one depth buffer, and a hull is placed in it by how far she rides above the
+        /// still water (her heave). A figure ashore used to be placed as if her feet were AT the still water,
+        /// so any moored hull whose picture reached her feet on screen (a boat lying under the pier head, a
+        /// gunwale alongside) was nearer than her boots and cut them, though she stood metres above it on
+        /// the planks. This is the height she is placed at instead: the same figures
+        /// <see cref="IgnoresSeaDepth"/> lets stand clear of the sea (dry, at least
+        /// <paramref name="clearanceMetres"/> above the water, the gate <paramref name="gateOn"/> on) stand
+        /// at their real height over the water (<c>−</c><paramref name="depthOverFeet"/>), never more than
+        /// <paramref name="maxMetres"/>; every other figure stands at 0, exactly as before. "No tide here"
+        /// (<see cref="float.NegativeInfinity"/>) stands at the cap. A rider aboard a hull never asks: the
+        /// hull places him. Pure, no allocation.
+        /// </summary>
+        public static float DeckStandingHeight(FigureWater mode, float depthOverFeet, bool gateOn,
+                                               float clearanceMetres, float maxMetres)
+        {
+            if (!IgnoresSeaDepth(mode, depthOverFeet, gateOn, clearanceMetres)) return 0f;
+            float max = float.IsNaN(maxMetres) || float.IsPositiveInfinity(maxMetres) ? 0f : Mathf.Max(0f, maxMetres);
+            return Mathf.Clamp(-depthOverFeet, 0f, max);
+        }
+
         private static bool Finite(float v) => !float.IsNaN(v) && !float.IsInfinity(v);
     }
 

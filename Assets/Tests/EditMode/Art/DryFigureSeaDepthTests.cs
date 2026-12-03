@@ -90,6 +90,60 @@ namespace HiddenHarbours.Tests.Art.EditMode
             finally { Object.DestroyImmediate(fresh); }
         }
 
+        // ==================================================================== the deck height (Core)
+
+        [Test]
+        public void TheDeckHeight_IsHerHeightOverTheStillWater_OnlyWhenTheGateWouldPassHer()
+        {
+            const float clear = 0.1f, cap = 8f;
+            Assert.AreEqual(3.28f, CharacterFigureWaterline.DeckStandingHeight(FigureWater.Dry, -3.28f, true, clear, cap), 1e-6f,
+                            "dry on the pier head: her height over the still water");
+            Assert.AreEqual(clear, CharacterFigureWaterline.DeckStandingHeight(FigureWater.Dry, -clear, true, clear, cap), 1e-6f,
+                            "exactly the clearance");
+            Assert.AreEqual(0f, CharacterFigureWaterline.DeckStandingHeight(FigureWater.Dry, -0.05f, true, clear, cap),
+                            "closer to the water than the clearance: at the still water, as before");
+            Assert.AreEqual(0f, CharacterFigureWaterline.DeckStandingHeight(FigureWater.Dry, 0.2f, true, clear, cap), "water over her feet");
+            foreach (FigureWater wet in new[] { FigureWater.Wade, FigureWater.Swim, FigureWater.Tread })
+                Assert.AreEqual(0f, CharacterFigureWaterline.DeckStandingHeight(wet, -3f, true, clear, cap), wet + " stays at the water");
+            Assert.AreEqual(0f, CharacterFigureWaterline.DeckStandingHeight(FigureWater.Dry, -3f, false, clear, cap), "the gate OFF");
+            Assert.AreEqual(0f, CharacterFigureWaterline.DeckStandingHeight(FigureWater.Dry, float.NaN, true, clear, cap), "an unknown depth");
+            Assert.AreEqual(cap, CharacterFigureWaterline.DeckStandingHeight(FigureWater.Dry, float.NegativeInfinity, true, clear, cap),
+                            "no tide here: the cap");
+            Assert.AreEqual(cap, CharacterFigureWaterline.DeckStandingHeight(FigureWater.Dry, -40f, true, clear, cap), "the cap clamps");
+            Assert.AreEqual(0f, CharacterFigureWaterline.DeckStandingHeight(FigureWater.Dry, -3f, true, clear, float.NaN), "a NaN cap reads as none");
+            Assert.AreEqual(0f, CharacterFigureWaterline.DeckStandingHeight(FigureWater.Dry, -3f, true, clear, -1f), "a negative cap reads as none");
+            Assert.AreEqual(0f, CharacterFigureWaterline.DeckStandingHeight(FigureWater.Dry, -3f, true, clear, float.PositiveInfinity),
+                            "an infinite cap reads as none");
+        }
+
+        [Test]
+        public void TheDeckHeight_ShipsOn_WithACap_InTheConfig()
+        {
+            var fresh = ScriptableObject.CreateInstance<GameConfig>();
+            try
+            {
+                Assert.IsTrue(fresh.FigureDryStandsAtDeckHeight, "default ON");
+                Assert.That(fresh.FigureDeckStandingMaxMetres, Is.GreaterThan(3.5f),
+                            "above the St Peters pier head at low water");
+            }
+            finally { Object.DestroyImmediate(fresh); }
+        }
+
+        [Test]
+        public void OnlyTheAshoreFigure_StandsAtItsDeckHeight_TheHullsRidersDoNot()
+        {
+            string src = File.ReadAllText(FigurePath, Encoding.UTF8).Replace("\r\n", "\n");
+            StringAssert.Contains("private float DeckStandingHeight()", src);
+            StringAssert.Contains("if (!IsAshore || _waterOn) return 0f;", src, "a rider or a figure with a waterline: at the water");
+            StringAssert.Contains("if (config == null || !config.FigureDryStandsAtDeckHeight) return 0f;", src);
+            StringAssert.Contains("framePosition.z = DisplacedWaterMath.HullDepthBias(p.y, stand, in frame)", src,
+                                  "her heave in the hulls' depth is her deck height");
+            StringAssert.Contains("+ DisplacedWaterMath.HullShearCompensation(p.y, 0f, shear.x, in frame);", src,
+                                  "and her picture's shear is untouched");
+            Assert.AreEqual(1, Regex.Matches(src, @"float stand = DeckStandingHeight\(\);").Count,
+                            "one use: the ashore properties alone");
+        }
+
         // ==================================================================== the queues (Art)
 
         [Test]
