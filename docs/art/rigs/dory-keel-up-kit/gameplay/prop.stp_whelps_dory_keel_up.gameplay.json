@@ -1,0 +1,354 @@
+{
+  "derivedFromRigSha256": "ffa852dae00c1c19dafa228a8fc70f6d0321e06b281e1c6f838705239a5d97d8",
+  "sourceRigSha256": {
+    "docs/art/rigs/doryIsoRig.js": "914d04d167813dc9c4b64bcd58f2eaad779adea441879a087167c51f2d5f2027"
+  },
+  "schema": "hidden-harbours/dory-keel-up@1",
+  "generatedBy": "DoryKeelUpIso 1.0.0",
+  "key": "doryKeelUp",
+  "id": "prop.stp_whelps_dory_keel_up",
+  "name": "Upturned dory, mid-repair",
+  "defType": "SetPieceDef",
+  "scene": "keyscene.stp_whelps_lookout",
+  "sourceRig": {
+    "file": "doryIsoRig.js",
+    "global": "DoryIso",
+    "hull": "dory_iso",
+    "build": "oars",
+    "scheme": "pine-tar"
+  },
+  "units": "metres, the prop's own frame: +x right, +y her bow, +z up from the grass; the origin is amidships on the centreline, on the grass (the pivot)",
+  "bounds": {
+    "x": [
+      -0.98,
+      0.98
+    ],
+    "y": [
+      -2.243,
+      2.281
+    ],
+    "z": [
+      0,
+      0.987
+    ]
+  },
+  "layer": "raised",
+  "walk": "behind",
+  "mount": "ground",
+  "colliders": [
+    {
+      "type": "polygon",
+      "blocks": "walk",
+      "pts": [
+        [
+          -0.98,
+          -0.57
+        ],
+        [
+          -0.966,
+          -0.789
+        ],
+        [
+          -0.593,
+          -1.733
+        ],
+        [
+          -0.362,
+          -2.241
+        ],
+        [
+          0.362,
+          -2.241
+        ],
+        [
+          0.593,
+          -1.733
+        ],
+        [
+          0.98,
+          -0.67
+        ],
+        [
+          0.979,
+          0.867
+        ],
+        [
+          0.428,
+          1.769
+        ],
+        [
+          0.072,
+          2.273
+        ],
+        [
+          -0.072,
+          2.273
+        ],
+        [
+          -0.428,
+          1.769
+        ],
+        [
+          -0.969,
+          0.952
+        ],
+        [
+          -0.979,
+          0.733
+        ]
+      ]
+    }
+  ],
+  "rest": {
+    "pitchDeg": 1.5997,
+    "lift_m": 0.9823,
+    "cribTop_m": 0.48,
+    "lowestHull_m": 0.0784,
+    "rail": [
+      {
+        "crib": "aft",
+        "y": -0.62,
+        "lowestRail_m": 0.48
+      },
+      {
+        "crib": "fwd",
+        "y": 0.8,
+        "lowestRail_m": 0.48
+      }
+    ]
+  },
+  "repair": {
+    "freshFaces": 24,
+    "planks": [
+      {
+        "what": "strake",
+        "strake": 0,
+        "side": 1,
+        "y": [
+          -0.3,
+          1
+        ],
+        "note": "a new garboard, starboard, scarfed in amidships"
+      },
+      {
+        "what": "strake",
+        "strake": 1,
+        "side": -1,
+        "y": [
+          -1.55,
+          -0.55
+        ],
+        "note": "a new length of broad strake, port, aft"
+      },
+      {
+        "what": "bottom",
+        "x": [
+          0.06,
+          0.27
+        ],
+        "y": [
+          -0.8,
+          0.7
+        ],
+        "note": "a new bottom plank, starboard of the centreline"
+      }
+    ]
+  },
+  "cell": {
+    "w": 160,
+    "h": 116,
+    "pivot": [
+      80,
+      63
+    ],
+    "px_per_m": 32,
+    "elev_deg": 40,
+    "dirs": 8,
+    "order": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+    ],
+    "convention": "CounterClockwise",
+    "bake": "ccw = TRUE, as the dory"
+  },
+  "facings": [
+    {
+      "dir": 0,
+      "label": "N",
+      "bowFaces": "N",
+      "bowBearingDeg": 0
+    },
+    {
+      "dir": 1,
+      "label": "NE",
+      "bowFaces": "NW",
+      "bowBearingDeg": 315
+    },
+    {
+      "dir": 2,
+      "label": "E",
+      "bowFaces": "W",
+      "bowBearingDeg": 270
+    },
+    {
+      "dir": 3,
+      "label": "SE",
+      "bowFaces": "SW",
+      "bowBearingDeg": 225
+    },
+    {
+      "dir": 4,
+      "label": "S",
+      "bowFaces": "S",
+      "bowBearingDeg": 180
+    },
+    {
+      "dir": 5,
+      "label": "SW",
+      "bowFaces": "SE",
+      "bowBearingDeg": 135
+    },
+    {
+      "dir": 6,
+      "label": "W",
+      "bowFaces": "E",
+      "bowBearingDeg": 90
+    },
+    {
+      "dir": 7,
+      "label": "NW",
+      "bowFaces": "NE",
+      "bowBearingDeg": 45
+    }
+  ],
+  "anchors": {
+    "dir": 4,
+    "pivot": [
+      80,
+      63
+    ],
+    "cribs": [
+      {
+        "id": "aft",
+        "top": [
+          80,
+          38.5
+        ]
+      },
+      {
+        "id": "fwd",
+        "top": [
+          80,
+          67.7
+        ]
+      }
+    ],
+    "stemHead": [
+      81.4,
+      107.9
+    ],
+    "transom": [
+      78.4,
+      11.8
+    ],
+    "keelMid": [
+      80,
+      38.9
+    ]
+  },
+  "look": {
+    "dither": false,
+    "keyline": false,
+    "outlineArm": "{outline:true}",
+    "bands": "flat, dith 0 on every material",
+    "groundDressing": "shade + tufts, sprite only; opts.ground === false drops them"
+  },
+  "tunables": {
+    "cribs": [
+      {
+        "id": "aft",
+        "y": -0.62,
+        "yawDeg": 3.5
+      },
+      {
+        "id": "fwd",
+        "y": 0.8,
+        "yawDeg": -2.5
+      }
+    ],
+    "baulk": {
+      "len": 1.95,
+      "w": 0.22,
+      "h": 0.26
+    },
+    "sleeper": {
+      "len": 0.56,
+      "w": 0.2,
+      "h": 0.22,
+      "x": 0.64
+    },
+    "endGrainBias": -0.6,
+    "minClear_m": 0.02,
+    "restIterations": 48,
+    "restSamples": 9,
+    "lapBias": -1,
+    "fresh": [
+      {
+        "what": "strake",
+        "strake": 0,
+        "side": 1,
+        "y": [
+          -0.3,
+          1
+        ],
+        "note": "a new garboard, starboard, scarfed in amidships"
+      },
+      {
+        "what": "strake",
+        "strake": 1,
+        "side": -1,
+        "y": [
+          -1.55,
+          -0.55
+        ],
+        "note": "a new length of broad strake, port, aft"
+      },
+      {
+        "what": "bottom",
+        "x": [
+          0.06,
+          0.27
+        ],
+        "y": [
+          -0.8,
+          0.7
+        ],
+        "note": "a new bottom plank, starboard of the centreline"
+      }
+    ],
+    "grass": {
+      "seed": 24301,
+      "tuftsPerCribFoot": 3,
+      "tuftsPerEnd": 4,
+      "tuftsAlongRail": 10,
+      "blade_px": [
+        2,
+        4
+      ],
+      "blades": [
+        2,
+        4
+      ],
+      "spread_m": 0.07,
+      "shadeIdx": 1
+    },
+    "pad_px": 2
+  },
+  "notes": "A yard prop by the Whelps cottage. Not walked on, not interacted with; she is the dory the player owns, turned over to dry and be mended."
+}
