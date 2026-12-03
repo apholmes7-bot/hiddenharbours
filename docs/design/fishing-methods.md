@@ -106,7 +106,7 @@ Method sources: [rod fishing v2](rod-fishing-v2-brainstorm.md) and
 (`Code/Fishing/BiteSequenceSim.cs:57`), fight (`Code/Fishing/RodFightSim.cs:25`), jig
 (`Code/Fishing/JigWork.cs:47`), depth drop (`Code/Fishing/DepthDropMath.cs:45`) and schools
 (`Code/Fishing/FishSchoolMath.cs:43`) are built, with five tackle assets in `Data/Tackle/` and
-`gear.rod` (`Data/Tools/Rod.asset:17`). `license.cod` costs 120 and permits only `fish.atlantic_cod`
+`gear.rod` (`Data/Tools/Rod.asset:17`). `license.cod` costs 60 and permits only `fish.atlantic_cod`
 (`Data/Resources/Catalog/Licenses/CodLicense.asset:15-20`); species-based landing enforcement
 (`Code/Economy/CatchLicensePolicy.cs:29`) gates cod on every gear. Bait timing is the switchable
 catch-only rule above; scene rods without bait configured still spend none. The rough-weather
@@ -131,7 +131,11 @@ Method sources: [fish and content, section 3.5](fish-and-content.md#35-phased-ge
 - **Grounds and time:** inshore, all year on main. The canon's seasonal trap moves remain owed
   under their separate charter.
 - **Catch:** lobster and rock crab.
-- **Licence:** none on main; lobster is ungated.
+- **Licence:** none on main; lobster is ungated. *(Superseded as design 2026-11-23, canon §5.3's
+  amendment: lobster and crab need a licence; those licences are a fixed number in the world, passed
+  between holders and never sold over a counter, and the player first works as a hand on a lobster or
+  crab boat. Until he holds one, a lobster or crab he traps goes back automatically with a line naming
+  it. A direction, not a finished design.)*
 - **NPC fleet:** other boats' strings of buoys on the grounds, in their own colours, with seasonal
   pot moves still owed. Their landings move prices (M2-19).
 - **Automated later:** M2-33's powered winch takes the haul (P4); a sternman works the deck

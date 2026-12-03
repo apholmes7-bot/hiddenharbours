@@ -54,65 +54,93 @@ namespace HiddenHarbours.Tests.Economy
         }
 
         [Test]
-        public void IslandSellers_OfferNoBoatHardware_ExceptSounderBeforeItsMove()
+        public void OffersBySeller_MatchTheShippedCensus()
         {
             var sellers = Resources.LoadAll<SellerDef>(SellerDirectory.ResourceFolder).ToDictionary(s => s.Id);
-            var regions = new HashSet<string>(AssetDatabase.FindAssets("t:RegionDef", new[] { "Assets/_Project/Data" })
-                .Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadMainAssetAtPath)
-                .Select(a => new SerializedObject(a).FindProperty("Id").stringValue));
-            foreach (var seller in sellers.Values)
-                Assert.That(regions.Contains(seller.RegionId), Is.True, seller.Id + " needs a real region");
-            Assert.That(sellers["seller.leblancs"].RegionId, Is.EqualTo("region.st_peters"));
-            Assert.That(sellers[BoatGearSeller].RegionId, Is.EqualTo("region.nine_mile_creek"));
+            var offers = Offers();
+            Assert.That(offers.Length, Is.EqualTo(71), "including the four unlisted mending supplies and starting headlamp");
+            var expected = new Dictionary<string, int>
+            {
+                { "seller.hectors_barrel", 1 },
+                { "seller.leblancs", 21 },
+                { "seller.nmc_boat_gear_wholesaler", 10 },
+                { "seller.nmc_chandlery", 1 },
+                { "seller.nmc_fishing_gear_wholesaler", 13 },
+                { "seller.nmc_harbourmaster", 1 },
+                { "seller.nmc_industrial_yard", 4 },
+                { "seller.nmc_vehicle_dealer", 9 },
+                { "seller.nmc_wharf_market", 0 },
+                { "seller.nmc_yard", 20 },
+            };
+            Assert.That(sellers.Keys, Is.EquivalentTo(expected.Keys));
+            foreach (var row in expected)
+                Assert.That(offers.Sum(o => (o.Catalog.Sellers ?? new string[0]).Count(id => id == row.Key)),
+                    Is.EqualTo(row.Value), row.Key);
+            Assert.That(offers.Sum(o => (o.Catalog.Sellers ?? new string[0]).Length), Is.EqualTo(80));
+        }
+
+        // Main carries no classification or seller-region fields. Derive the same hardware rule from
+        // its existing offer types and fitted-outboard identity, without changing serialized data.
+        static bool IsBoatHardware(ICatalogListing offer) =>
+            offer is InstrumentOffer || (offer is ShipwrightOffer && offer.ListingId == OutboardId);
+
+        [Test]
+        public void IslandStore_OffersNoBoatHardware_AfterSounderRelocation()
+        {
+            var sellers = Resources.LoadAll<SellerDef>(SellerDirectory.ResourceFolder).ToDictionary(s => s.Id);
+            Assert.That(sellers.ContainsKey(IslandSeller), Is.True);
+            Assert.That(sellers.ContainsKey(BoatGearSeller), Is.True);
             AssertHardwareSellers(Offers(), sellers);
         }
 
         static void AssertHardwareSellers(ICatalogListing[] offers, Dictionary<string, SellerDef> sellers)
         {
             var sounder = offers.Single(o => o.ListingId == SounderId);
-            // The counter relocation has exactly two supported states, never a second simultaneous seller.
-            Assert.That(sounder.Catalog.Sellers,
-                Is.EquivalentTo(new[] { IslandSeller }).Or.EquivalentTo(new[] { BoatGearSeller }),
-                "The sounder must have its single existing seller or its single mainland replacement");
-            bool beforeMove = sounder.Catalog.Sellers.Single() == IslandSeller;
-            string[] expected = beforeMove ? new[] { IslandSeller + "|" + SounderId } : new string[0];
-            var found = new HashSet<string>();
-            foreach (var offer in offers)
+            Assert.That(sounder.Catalog.Sellers, Is.EquivalentTo(new[] { BoatGearSeller }),
+                "The sounder now has exactly its shipped mainland seller");
+            var hardware = offers.Where(IsBoatHardware).ToArray();
+            Assert.That(hardware.Select(o => o.ListingId), Is.EquivalentTo(new[]
             {
-                if (offer is InstrumentOffer || offer.ListingId == OutboardId)
-                    Assert.That(offer.Catalog.BoatHardware, Is.True, offer.ListingId + " boat fitting needs hardware classification");
-                if (!offer.Catalog.BoatHardware) continue;
-                foreach (string seller in offer.Catalog.Sellers ?? new string[0])
+                "boat.dory_outboard",
+                "instrument.autopilot",
+                "instrument.compass_dome",
+                "instrument.compass_flush",
+                "instrument.depth_sounder",
+                "instrument.fish_finder",
+                "instrument.gps",
+                "instrument.loran",
+                "instrument.radar",
+                "instrument.wind_dial",
+                "instrument.wind_display",
+            }), "Every helm instrument and the fitted outboard stays in the hardware census");
+            foreach (var offer in hardware)
+            {
+                Assert.That(offer.Catalog.Sellers, Is.Not.Null.And.Not.Empty, offer.ListingId);
+                foreach (string seller in offer.Catalog.Sellers)
                 {
                     Assert.That(sellers.ContainsKey(seller), Is.True, offer.ListingId + " names missing seller " + seller);
-                    if (sellers[seller].RegionId != "region.st_peters") continue;
-                    string key = seller + "|" + offer.ListingId;
-                    Assert.That(expected, Does.Contain(key),
-                        "Island seller " + seller + " offers boat hardware " + offer.ListingId + "; move the offer to a mainland seller");
-                    found.Add(key);
+                    Assert.That(seller, Is.Not.EqualTo(IslandSeller), offer.ListingId + " boat hardware belongs off the island");
                 }
             }
-            Assert.That(found, Is.EquivalentTo(expected),
-                "Only the existing sounder pair is allowed before relocation; no island hardware is allowed afterward");
         }
 
-        [TestCase(IslandSeller)]
-        [TestCase(BoatGearSeller)]
-        public void SounderRelocation_AcceptsEitherExactSingleSeller(string seller)
+        [Test]
+        public void SounderRelocation_AcceptsExactlyTheShippedMainlandSeller()
         {
-            WithSounderSellers(new[] { seller }, (offers, sellers) => AssertHardwareSellers(offers, sellers));
+            WithSounderSellers(new[] { BoatGearSeller }, (offers, sellers) => AssertHardwareSellers(offers, sellers));
         }
 
         static IEnumerable<TestCaseData> InvalidSounderSellers()
         {
             yield return new TestCaseData((object)new string[0]);
+            yield return new TestCaseData((object)new[] { IslandSeller });
             yield return new TestCaseData((object)new[] { IslandSeller, BoatGearSeller });
-            yield return new TestCaseData((object)new[] { IslandSeller, IslandSeller });
+            yield return new TestCaseData((object)new[] { BoatGearSeller, BoatGearSeller });
             yield return new TestCaseData((object)new[] { "seller.nmc_chandlery" });
         }
 
         [TestCaseSource(nameof(InvalidSounderSellers))]
-        public void SounderRelocation_RejectsMissingDuplicateOrUnrelatedSellers(string[] sellerIds)
+        public void SounderRelocation_RejectsMissingDuplicateIslandOrUnrelatedSellers(string[] sellerIds)
         {
             WithSounderSellers(sellerIds, (offers, sellers) =>
                 Assert.Throws<AssertionException>(() => AssertHardwareSellers(offers, sellers)));
@@ -133,16 +161,16 @@ namespace HiddenHarbours.Tests.Economy
             finally { Object.DestroyImmediate(copy); }
         }
 
-        [TestCase(false, "seller.hectors_barrel")]
-        [TestCase(true, IslandSeller)]
-        public void OutboardFitting_RejectsMissingClassificationOrAnIslandSeller(bool hardware, string seller)
+        [TestCase(IslandSeller)]
+        [TestCase("seller.missing")]
+        public void OutboardFitting_CannotEscapeHardwareChecks_WithAnIslandOrUnknownSeller(string seller)
         {
             var offers = Offers();
             int index = System.Array.FindIndex(offers, o => o.ListingId == OutboardId);
             var copy = Object.Instantiate((ShipwrightOffer)offers[index]);
             try
             {
-                copy.Catalog.BoatHardware = hardware;
+                Assert.That(IsBoatHardware(copy), Is.True, "The fitted outboard's type and id always classify it");
                 copy.Catalog.Sellers = new[] { seller };
                 offers[index] = copy;
                 var sellers = Resources.LoadAll<SellerDef>(SellerDirectory.ResourceFolder).ToDictionary(s => s.Id);
@@ -211,7 +239,16 @@ namespace HiddenHarbours.Tests.Economy
             foreach (string guid in AssetDatabase.FindAssets("t:ScriptableObject", new[] { CatalogSource.CatalogFolderPath }))
             {
                 var listing = AssetDatabase.LoadMainAssetAtPath(AssetDatabase.GUIDToAssetPath(guid)) as ICatalogListing;
-                if (listing == null || listing.Catalog.Sellers == null) continue;
+                if (listing == null) continue;
+                if (listing is LicenseDef licence && licence.Catalog.Listed)
+                {
+                    Assert.IsNotEmpty(licence.Catalog.Sellers, licence.Id + " is for sale without a seller");
+                    Assert.GreaterOrEqual(licence.Price, 0, licence.Id + " has a negative fee");
+                    foreach (string sellerId in licence.Catalog.Sellers)
+                        CollectionAssert.Contains(CatalogSource.For<LicenseDef>(sellerId), licence,
+                            licence.Id + " must resolve through the seller's runtime catalog");
+                }
+                if (listing.Catalog.Sellers == null) continue;
                 foreach (string sellerId in listing.Catalog.Sellers)
                     Assert.IsTrue(byId.ContainsKey(sellerId), "catalog seller missing: " + sellerId);
             }

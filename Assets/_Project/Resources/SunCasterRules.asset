@@ -54,6 +54,20 @@ MonoBehaviour:
   - '*Smoke*'
   - DeckRider
   - 'DeckGear_*'
+  - '*trolley_line*'
+  - '*trolley_stage*'
+  - '*net_shed_landing*'
+  - 'NorthWall_*'
+  - 'WaterSide_west_apron*'
+  - 'WaterSide_fleet_crib*'
+  - 'WaterSide_fleet_conc*'
+  - 'WaterSide_east_east*'
+  - 'WaterSide_arm_w_*'
+  - 'WaterSide_west_ramp*'
+  - float
+  - 'float_*'
+  - 'finger*'
+  - 'recFloat*'
   ExcludedScenes:
   - 'InitTestScene*'
   Classes:
@@ -68,6 +82,12 @@ MonoBehaviour:
     CastsGroundContact: 0
     FootOffset: 0
     AllowOutsideBands: 0
+  - Id: floating_mark
+    Names: ['NavBuoy_*']
+    CastsGroundContact: 0
+    FootOffset: 0
+    AllowOutsideBands: 0
+    Floats: 1
   - Id: thin_post
     Names: ['*Lamp*', '*Lantern*', '*Post*', '*Bollard*', '*Buoy*', '*NavMark*', '*powerPole*']
     CastsGroundContact: 0

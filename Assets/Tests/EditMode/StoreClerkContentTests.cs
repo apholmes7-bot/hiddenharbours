@@ -244,12 +244,15 @@ namespace HiddenHarbours.Tests.EditMode
             ids.AddRange(CatalogSource.For<SupplyDef>(LeBlancs).Select(o => o.Id));
             ids.AddRange(CatalogSource.For<InstrumentOffer>(LeBlancs).Select(o => o.Id));
             ids.AddRange(CatalogSource.For<LicenseDef>(LeBlancs).Select(o => o.Id));
+            // The cod licence is sold at her counter too (CodLicenceAtTheIslandStoreTests holds it there).
+            Assert.IsTrue(ids.Remove("license.cod"), "her book also holds the cod licence, so the island week can reach it");
 
             CollectionAssert.AreEquivalent(
-                new[] { "gear.rod", "bait.capelin", "supply.ice", "instrument.depth_sounder", "license.clam",
+                new[] { "gear.rod", "bait.capelin", "supply.ice", "license.clam",
                         "supply.bread", "supply.tinned_beans", "supply.oatcakes", "supply.soap_bar" },
                 ids, "her book on day one is the counter #356 built plus the first food staples and the bar of " +
-                     "soap, item for item (the Loran left her counter for the Nine Mile Creek boat/gear wholesaler)");
+                     "soap, item for item (the Loran and then the depth sounder left her counter for the Nine Mile " +
+                     "Creek boat/gear wholesaler)");
         }
 
         [Test]

@@ -277,6 +277,34 @@ namespace HiddenHarbours.Core
         [Tooltip("How close (m) you must stand to a bunk's own reach point, which is already the spot the " +
                  "rig says you stand on to use it — so this is a forgiving step, not a precise one.")]
         [Min(0.1f)] public float BunkReachMetres = DefaultBunkReachMetres;
+
+        /// <summary>How far (m, straight line) a boat's helm may be from her main entry door before she
+        /// gets a second cabin-light switch by the door, when no config is wired. 2.5 m sits between the
+        /// small cabin boats (helm 0.3-1.4 m from the door) and the flybridge and wheelhouse-deck boats
+        /// (3.2 m and up).</summary>
+        public const float DefaultCabinLightSwitchDoorDistanceMetres = 2.5f;
+
+        /// <summary>How close (m) to a cabin-light switch the player must stand, when no config is wired.</summary>
+        public const float DefaultCabinLightSwitchReachMetres = 1f;
+
+        [Tooltip("Cabin-light switches (owner 2026-11-25): every boat with a cabin has a switch at her helm. " +
+                 "When her helm is more than this many metres (straight line) from her entry door, she also " +
+                 "gets a second switch by the door. Both throw the same lights. A boat that names her own " +
+                 "switches in her visual def ignores this.")]
+        [Min(0f)] public float CabinLightSwitchDoorDistanceMetres = DefaultCabinLightSwitchDoorDistanceMetres;
+
+        [Tooltip("How close (m) you must stand to a cabin-light switch to press it.")]
+        [Min(0.1f)] public float CabinLightSwitchReachMetres = DefaultCabinLightSwitchReachMetres;
+
+        /// <summary>How far (m, on screen) a cabin-light switch's spot must stand from the helm station, when
+        /// no config is wired. Over the switcher's helm radius (0.5 m) with a margin, so a player standing at
+        /// the switch is never also at the helm.</summary>
+        public const float DefaultCabinLightSwitchHelmClearanceMetres = 0.75f;
+
+        [Tooltip("A cabin-light switch is moved to a spot on her cabin wall where nothing else takes the " +
+                 "press: at least this far (m, on screen, at every heading) from her helm station, and out of " +
+                 "every door's reach. Keep it above the helm radius (0.5 m).")]
+        [Min(0f)] public float CabinLightSwitchHelmClearanceMetres = DefaultCabinLightSwitchHelmClearanceMetres;
         [Tooltip("Season at elapsed day zero. Its offset uses DaysPerSeason, never a separate day count.")]
         public Season StartSeason = Season.HighSummer;
         [Tooltip("One-based day within the starting season. Changes labels, never simulation seconds.")]
@@ -635,6 +663,46 @@ namespace HiddenHarbours.Core
         /// PROPERTY, so Unity serializes nothing here and the asset-coverage test asks for no key.
         /// </summary>
         public float SurfSprayIntensity => Mathf.Clamp(1f + SurfSprayIntensityOffset, 0f, 2f);
+
+        [Header("Round floats (the waterline wraps the body)")]
+        [Tooltip("The player's pot float's radius at its waterline, in metres (the spindle float of the " +
+                 "pot-float rig, PotFloats_bullet). A round float meets the water in a circle the 3/4 camera " +
+                 "draws as an ellipse, so its waterline bows down across the near side and wraps up to the " +
+                 "sides; this is how wide that ellipse is. 0.084 is the rig's own barrel radius at the still " +
+                 "waterline (META.bullet.waterRadius; a test holds the two together). 0 = the old straight " +
+                 "cut. NPC pots take theirs from their TrapDef, the ambient fleet from its AmbientFleetDef, " +
+                 "the navigation marks from their own DiameterMeters.")]
+        [Min(0f)] public float LobsterFloatRadiusMeters = 0.084f;
+
+        [Tooltip("The player's pot float paint: the body coat. Buoy colour says whose gear it is, and the " +
+                 "player's is YELLOW. Swapped onto the baked float at draw time (one sheet for every owner).")]
+        public Color PlayerPotFloatColour = new Color32(0xe0, 0xb1, 0x3a, 0xff);
+        [Tooltip("The player's pot float paint: the band (shoulder stripe, stick tip, flag stripe).")]
+        public Color PlayerPotFloatBandColour = new Color32(0x9c, 0x4a, 0x3c, 0xff);
+        [Tooltip("The band every OTHER fisher's float wears when their data names only a body colour " +
+                 "(NPC pot days, the ambient fleet). Dark, so it reads on every body colour and never " +
+                 "matches the player's rust band.")]
+        public Color PotFloatBandColour = new Color32(0x2a, 0x3b, 0x52, 0xff);
+
+        [Header("Pot floats on the water (the ride and the drawn size)")]
+        [Tooltip("How far a trough may lower the player's spindle float's waterline, in metres (META.bullet.draft): " +
+                 "down toward its foot, never so far that its rope eye shows.")]
+        [Min(0f)] public float LobsterFloatDraftMeters = 0.08f;
+        [Tooltip("How far a crest may raise the player's spindle float's waterline, in metres (META.bullet.freeboard): " +
+                 "up to its shoulder band, so a crest washes over the body but never swamps the whole float.")]
+        [Min(0f)] public float LobsterFloatFreeboardMeters = 0.17f;
+        [Tooltip("How much of the wave a small foam float follows (0..1). It lifts by this share of the wave " +
+                 "height and only the rest climbs its side, held within its own reach (draft below, freeboard above). " +
+                 "Every pot and marker float rides this way; the navigation marks keep their own bob.")]
+        [Range(0.05f, 1f)] public float PotFloatSurfaceFollow = 0.75f;
+        [Tooltip("The pot and marker floats' drawn size against their true size (1 = true size: a spindle " +
+                 "float ~6 px wide at 32 px a metre). One number for every float; the waterline arc and the " +
+                 "ride scale with it. 2 = the owner's pick, 2026-11-25: true size read as a speck from the dory.")]
+        [Range(0.5f, 3f)] public float PotFloatDrawScale = 2f;
+        [Tooltip("Half-height of the pale waterline band on a pot or marker float, in the sprite's own texels. " +
+                 "The buoy default is a fraction of the sprite's height (several texels on a small float), which " +
+                 "bled down a thin stick as a pale tick in a trough. 1.5 = one bright row at the line.")]
+        [Range(0.5f, 4f)] public float PotFloatFoamTexels = 1.5f;
 
         [Header("Market (VS-16)")]
         [Tooltip("Demand D at the home cove (Coddle Cove) in priceMult = 1/(1+e·S/D). 1 = neutral baseline.")]
@@ -1051,9 +1119,10 @@ namespace HiddenHarbours.Core
                  "rod or mast still reflects; only the long rows under the hull itself fray.")]
         [Min(0f)] public float HullReflectionEndMinRunPixels = DefaultHullReflectionEndMinRunPixels;
 
-        /// <summary>The calm mirror's ship default: <b>0, off</b>. The owner liked 0.6 on the prototype
-        /// (2026-11-23) and asked for it behind a dial, off until he has seen it in game.</summary>
-        public const float DefaultWaterMirrorStrength = 0f;
+        /// <summary>The calm mirror's ship default: <b>0.6, on</b>. The owner liked 0.6 on the prototype
+        /// (2026-11-23), it merged behind the dial at 0, and he approved turning it on at 0.6 on
+        /// 2026-11-26. 0 still turns it off and gives the water exactly as before.</summary>
+        public const float DefaultWaterMirrorStrength = 0.6f;
 
         [Tooltip("THE CALM MIRROR: how strongly calm water mirrors what stands on it (0..1). Boats, their " +
                  "fittings, the crew aboard and figures ashore show their true reflection, the view from " +
@@ -3739,6 +3808,60 @@ namespace HiddenHarbours.Core
                  "the reel cycle takes over. 0 = the ordinary strike.")]
         [Min(0f)] public float BigOneStrikeHoldSeconds;
 
+        [Tooltip("ON THE LINE, SIDE-ON. A surfaced fish travelling within this many degrees of the line " +
+                 "(toward the fisher or away) is drawn ACROSS the line, showing her flank, instead of " +
+                 "end-on down it. The player and every villager angler share it. 0 = off (her travel alone " +
+                 "picks the picture).")]
+        [Range(0f, 90f)] public float FlankWithinLineDegrees;
+
+        [Tooltip("AT THE SURFACE, IN THE WATER. Cut the thrashing fish at her waterline: the art rows below " +
+                 "it are drawn under the water (tinted by Fish Underwater Tint), the rows above as baked. " +
+                 "The player and every villager angler share it. Off = the frame as baked.")]
+        public bool ThrashCutsAtWaterline;
+        [Tooltip("AT THE SURFACE, IN THE WATER. The same cut for the darting fish. The dart art already " +
+                 "bakes her under the surface, so the ship value is off.")]
+        public bool DartCutsAtWaterline;
+        [Tooltip("AT THE SURFACE, IN THE WATER. Where the waterline sits on her art, in whole art pixels " +
+                 "above the frame's pivot (the pivot is the water-surface point under her body's centre). " +
+                 "Negative lowers it.")]
+        [Range(-16, 16)] public int WaterlineRowsAbovePivot;
+        [Tooltip("AT THE SURFACE, IN THE WATER. The colour the rows under the waterline are multiplied by; " +
+                 "its alpha lets the sea show through them. White at full alpha = no change.")]
+        public Color FishUnderwaterTint;
+        [Tooltip("AT THE SURFACE, CHURN. While she thrashes, a small splash is thrown at her every this many " +
+                 "seconds she has been up (counted on the fight's own clock, never drawn at random). " +
+                 "0 = off.")]
+        [Min(0f)] public float ThrashChurnPeriodSeconds;
+        [Tooltip("AT THE SURFACE, CHURN. The churn plays the fisher's splash flipbook from this frame on, so it " +
+                 "is only the open rings round her (they frame her, sorted behind her), never the column and " +
+                 "crown of a break that would pile onto her. 0 = the whole splash.")]
+        [Min(0)] public int ThrashChurnFirstSplashFrame;
+        [Tooltip("AT THE SURFACE, BY THE FISHER. Half the width (m) of the fisher's drawn figure round his feet. " +
+                 "A darting fish whose drawn mouth would fall inside his figure (where the line, behind him, " +
+                 "cannot be seen) is drawn thrashing at the surface instead, mouth clear of him.")]
+        [Min(0f)] public float FisherFigureHalfWidthM;
+        [Tooltip("AT THE SURFACE, BY THE FISHER. The height (m) of the fisher's drawn figure above his feet, " +
+                 "for the rule above. 0 = off.")]
+        [Min(0f)] public float FisherFigureHeightM;
+
+        [Tooltip("THE LIFT. How long (s) a villager's landed fish takes to travel, hanging head-up on the line, " +
+                 "from the water point where she left it up to the hang point beside him. Match the angler " +
+                 "activity's LandLiftSeconds, which scrubs his land clip over the same beat. 0 = she is at the " +
+                 "hang point at once.")]
+        [Min(0f)] public float LandLiftTravelSeconds;
+        [Tooltip("THE CATCH SEEN. After the lift, how long (s) she hangs on the line at the hang point beside " +
+                 "him before she goes to his hand. 0 = straight to his hand.")]
+        [Min(0f)] public float LandHangSeconds;
+        [Tooltip("HANGING. Art rows the gill sheet's grip sits above its pivot: where the line meets her head " +
+                 "when she hangs from it (measured on the shipped gill sheets: the mackerel's small rung is 1, " +
+                 "her medium and large 2, so 1 sits on all three; the range over every species is 1 to 6).")]
+        public int HangGripRowsAbovePivot;
+        [Tooltip("THE HANG POINT, ACROSS. How far (m) to the side of his feet the line holds her up, on the side " +
+                 "his rod tip is: past FisherFigureHalfWidthM by more than the widest hanging fish at the " +
+                 "villager's draw scale, so the whole fish is drawn against the water or the wharf, never on him.")]
+        [Min(0f)] public float LandHangSideM;
+        [Tooltip("THE HANG POINT, UP. How high (m) above his feet the line holds her up (her grip).")]
+        [Min(0f)] public float LandHangHeightM;
         /// <summary>The reference feel — a first pass for the owner's plate, not a measured tuning.</summary>
         public static FishFeelSettings Default => new FishFeelSettings
         {
@@ -3787,6 +3910,20 @@ namespace HiddenHarbours.Core
             BigOneMarkFadeSeconds = 0.25f,
             BigOneMarkColor = new Color(1f, 0.85f, 0.2f, 1f),
             BigOneStrikeHoldSeconds = 0.35f,
+            FlankWithinLineDegrees = 30f,
+            ThrashCutsAtWaterline = true,
+            DartCutsAtWaterline = false,
+            WaterlineRowsAbovePivot = 0,
+            FishUnderwaterTint = new Color(0.45f, 0.66f, 0.72f, 0.55f),
+            ThrashChurnPeriodSeconds = 0.9f,
+            ThrashChurnFirstSplashFrame = 5,
+            FisherFigureHalfWidthM = 0.35f,
+            FisherFigureHeightM = 1.7f,
+            LandLiftTravelSeconds = 1f,
+            LandHangSeconds = 1.2f,
+            HangGripRowsAbovePivot = 1,
+            LandHangSideM = 1f,
+            LandHangHeightM = 1.5f,
         };
     }
 

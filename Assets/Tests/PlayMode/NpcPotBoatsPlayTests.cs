@@ -172,7 +172,10 @@ namespace HiddenHarbours.Tests.PlayMode
                 Assert.IsTrue(_boats.RopeOf(_def.Id, i).enabled, $"pot {i} has a rope");
                 Assert.IsFalse(_boats.PotOf(_def.Id, i).enabled, $"pot {i} is on the bottom in {-BedElevation} m, out of sight");
             }
-            Color worn = _boats.BuoyOf(_def.Id, 0).GetComponentInChildren<SpriteRenderer>().color;
+            // Her colour is painted onto the float by ramp swap, not multiplied over it.
+            var wave = _boats.BuoyOf(_def.Id, 0).GetComponent<BuoyWaveVisual>();
+            Assert.Greater(wave.PaintSwapCount, 0, "the float carries her paint");
+            Color worn = wave.PaintBody;
             Assert.That(worn.r, Is.GreaterThan(worn.g + 0.2f), "the float wears her red, not the player's yellow");
         }
 
@@ -389,6 +392,21 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.That(shown, Is.GreaterThan(0));
             Assert.IsFalse(deck.InHand.enabled);
             Assert.That((deck.StandDeckMeters - deck.HelmDeckMeters).magnitude, Is.LessThan(0.01f));
+        }
+
+        [UnityTest]
+        public IEnumerator HerDrawnDeckDestroyedBeforeSheIsUnbound_EveryFrameStaysQuiet()
+        {
+            Assert.IsTrue(_boats.TryBind(_def, _hull));
+            yield return At(_today.DepartSeconds - 60.0);
+            NpcPotDeck deck = _boats.DeckOf(_def.Id);
+            Assert.IsNotNull(deck);
+            Object.DestroyImmediate(deck.InHand.gameObject);
+            for (int i = 0; i < 3; i++) Assert.DoesNotThrow(_boats.Tick, "a lost hand renderer must not throw every frame");
+            Object.DestroyImmediate(_hull.gameObject);
+            for (int i = 0; i < 3; i++) Assert.DoesNotThrow(_boats.Tick, "a lost hull must not throw before the slow tick unbinds her");
+            yield return At(_today.DepartSeconds);
+            Assert.IsNull(_boats.DeckOf(_def.Id), "the next slow tick lets her go");
         }
 
         [UnityTest]

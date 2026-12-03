@@ -474,6 +474,90 @@ namespace HiddenHarbours.Core
         /// FLAG lead-architect: save schema v25 (storage contents).
         /// </summary>
         public List<StoredContainerDto> StoredContainers = new();
+
+        // ---- save v26: store purchases, paid special orders, the shopping bag ----------------------
+        // ONE bump carrying exactly these three things. Each is something the player did, which cannot be
+        // recomputed; nothing derived is here (shelf counts, deliveries and the villagers' buying are
+        // rebuilt from the calendar and the seed, rule 5). Rows in SaveRowsV26.cs.
+
+        /// <summary>
+        /// <b>What the player took off the store shelves</b>, one row per purchase instant per shelf line,
+        /// kept in (day, seconds, shop, line) order so replaying them over the calendar always gives the
+        /// same shelves. Written as each purchase is made and read back when the stores are built. Older saves start
+        /// with none, so their shelves are exactly what the calendar says.
+        /// </summary>
+        public List<StorePurchaseRowDto> StorePurchases = new();
+
+        /// <summary>
+        /// <b>Special orders the player has paid for</b>, one row per order. Added in v26 and
+        /// <b>reserved, not yet used</b>. A row that carries money or goods is never dropped by the load
+        /// repair. Older saves start with none.
+        /// </summary>
+        public List<SpecialOrderDto> SpecialOrders = new();
+
+        /// <summary>
+        /// The number the next special order takes (the n of <see cref="SpecialOrderDto.OrderId"/>). Starts
+        /// at 1, only ever goes up, and is held above every number already on a row, so no order number is
+        /// used twice. A saved counter, not a random id (rule 5). Added in v26, reserved with the orders.
+        /// </summary>
+        public int NextSpecialOrderNumber = 1;
+
+        /// <summary>
+        /// <b>The player's shopping bags that hold goods</b>, in his hand or set down, one row per bag. The
+        /// goods stay counted in <see cref="SupplyStock"/>; a row only says which are set aside in the bag.
+        /// A list although the game has one bag today, so more bags need no new version. The bag is read
+        /// and changed here directly (<see cref="ShoppingBagContents"/>). Older saves start with none (their
+        /// goods are simply in his supplies).
+        /// </summary>
+        public List<ShoppingBagDto> ShoppingBags = new();
+
+        // ---- save v27: clothes, the clothing rack's sales, skills (ADR 0064) -------------------------
+        // ONE bump carrying exactly these three lists. Each is something the player did, which cannot be
+        // recomputed. The two per-player lists are rows keyed by a player key (SavePlayerKeys) from the
+        // start, so a save with more players later adds rows and never moves these. Rows in SaveRowsV27.cs.
+
+        /// <summary>
+        /// <b>The clothes each player owns and has on</b>, one row per player (garment ids only). Added in v27
+        /// as <b>data only</b>: written and read through <see cref="PlayerClothingRows"/>. Older saves start
+        /// with none: he owns no garment and wears only his own outfit colours.
+        /// </summary>
+        public List<PlayerClothingDto> PlayerClothing = new();
+
+        /// <summary>
+        /// <b>Garments sold off each clothing rack</b>, one row per rack, garment and day, kept in (day, rack,
+        /// garment) order. A rack's stock is its Def's less what these rows sold. Added in v27 as <b>data
+        /// only</b> (<see cref="ClothingRackSaleRows"/>). Older saves start with none: every rack is full.
+        /// </summary>
+        public List<ClothingRackSaleDto> ClothingRackSales = new();
+
+        /// <summary>
+        /// <b>Each player's experience in each skill</b>, one row per player and skill (the rod-fishing skill
+        /// first). The level is worked out from it, never saved. Added in v27 as <b>data only</b>
+        /// (<see cref="PlayerSkillRows"/>). Older saves start with none: every skill at zero.
+        /// </summary>
+        public List<PlayerSkillDto> PlayerSkills = new();
+
+        /// <summary>
+        /// <b>The line and reel each player has fitted to each rod</b>, one row per player and rod; an empty part
+        /// id is the rod's own part, so a rod never fitted has no row. The parts he owns stay in
+        /// <see cref="OwnedGear"/>. Added in v27 as <b>data only</b> (<see cref="RodFittingRows"/>). Older saves
+        /// start with none: every rod carries its own parts.
+        /// </summary>
+        public List<RodFittingDto> RodFittings = new();
+
+        // ---- save v28: the photo album (owner 2026-11-26: "build the camera now with photo record added
+        // to save") -------------------------------------------------------------------------------------
+        // ONE bump carrying exactly this list. A picture is something the player did, which cannot be
+        // recomputed. Rows keyed by a player key from the start (the v27 rule). Rows in SaveRowsV28.cs.
+
+        /// <summary>
+        /// <b>The pictures each player has taken and kept</b>, one row per picture, in number order. A record
+        /// of what was in frame (subject ids, counts, poses, scores, game time, region) and one small
+        /// thumbnail per picture (owner 2026-11-26: "yes photoalbum should save small pictures as little
+        /// poloraids"; <see cref="PhotoThumbnail"/>, sized by the camera def). Added in v28
+        /// (<see cref="PhotoAlbumRows"/>). Older saves start with an empty album.
+        /// </summary>
+        public List<PhotoRecordDto> Photos = new();
     }
 
     /// <summary>

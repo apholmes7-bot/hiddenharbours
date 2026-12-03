@@ -299,6 +299,140 @@ plain serializable DTOs owned by `SaveService` (`architecture/tech-architecture.
 > keeps them shut until `HomeDeeds` says the home is his. The plan of ids, Defs and Ginny's placements is
 > `App/Editor/HomeStoragePlan.cs`.
 
+> **Save schema v26 (store purchases, paid special orders, the shopping bag: ONE bump for the three,
+> owner 2026-11-23)**: `SaveData` gained four append-only members (rows in Core/Save/SaveRowsV26.cs).
+> **The bag and the store purchases are read and written by the game; the special orders are reserved** (see the wiring note at the end of this block). The `v25→v26` step gives
+> each list an empty list and sets the counter to 1, so an older save loads with its shelves as the
+> calendar says, no order, no bag, and whatever he bought simply in his supplies; nothing else moves.
+> Each of the three is something the player did, which cannot be recomputed; shelf counts, deliveries and
+> the villagers' buying are still rebuilt from the calendar and the seed (rule 5).
+>
+> - `StorePurchases` (`StorePurchaseRowDto`: `ShopId`, `ShelfLineId`, `Units` double, `Day` int, `Seconds`
+>   double): one row per purchase instant per shelf line, the same four values the shelf's own running
+>   record of a draw holds (line, day, seconds, units) plus the shop. Kept in (day, seconds, shop, line)
+>   order, the one order they are replayed in. **Data only.** The repair drops a row with no shop or line,
+>   a negative day or time, or units that are zero, negative or not finite; sorts; and folds rows equal in
+>   shop, line, day and seconds into one with their units added. **The list is not left to grow:** the
+>   shelf only looks back a fixed number of days (its ledger's `LookbackDays`), so the writer prunes rows
+>   older than that look-back when it saves. The load repair does not prune by age (it has no clock and no
+>   shelf to ask).
+> - `SpecialOrders` (`SpecialOrderDto`: `OrderId`, `SellerId`, `DeliverToId`, `Lines`, `PaidPrice`,
+>   `OrderedAtSeconds`, `OrderedDay`, `DueDay`, `State`; each `SpecialOrderLineDto`: `ListingId`, `Count`,
+>   `PaidPrice`) and `NextSpecialOrderNumber`: **reserved, not yet used.** One row per paid order. An order
+>   may hold more than one kind of good (`Lines`), and `DeliverToId` names where it is collected (empty =
+>   the seller's own counter), so neither answer needs a further version. `OrderId` is
+>   `order.<seller>.<n>`, for example `order.seller.leblancs.3`: n is the digits after the LAST dot (the
+>   seller id has dots of its own) and comes from the counter, which starts at 1, never goes back and is
+>   held above every number on a row. A line's `ListingId` is the **special-order offer's Def id**
+>   (`specialorder.*`); the good it stands for is read from that offer, never from the save. `OrderedDay`
+>   is the game day he paid (`DayIndex`), saved beside `OrderedAtSeconds` so "due after ordered" compares
+>   two saved days and does not drift if the length of a day is retuned. `State` is an int (0 waiting,
+>   1 arrived, 2 collected).
+>   **Money:** the order's `PaidPrice` is the total and is the figure that stands; each line's `PaidPrice`
+>   is what was paid for that line, so one line can be refunded exactly. **The repair never rewrites
+>   money.** When the lines' prices do not add up to the order's total, both are kept exactly as they are;
+>   reconciling them is the feature's work. The one exception is a negative price (order or line), which
+>   reads 0, because it would be a refund that takes money.
+>   **A paid order is never dropped by a load**: the repair has no content to look an offer up in and no
+>   purse to refund to, so it drops a row only when it carries nothing (no money paid on the order AND no
+>   line left). A line is dropped only when it is unusable (no listing, or a count under 1) AND has no price
+>   above zero; **a line he paid for is always kept**, and so keeps its order, even if the order's own total
+>   reads 0. Lines for one listing fold into the first with counts added and prices added (the lines' sum is
+>   unchanged). An unreadable order time, a negative ordered day and a negative due day read 0 (due at
+>   once; the due day is never changed to fit the ordered day), a negative count on a kept line reads 0, and
+>   an unknown state reads as waiting. Ids are never rewritten. Refunding an order whose offer is gone, and
+>   dropping collected rows, are the feature's own work.
+> - `ShoppingBags` (`ShoppingBagDto`: `BagDefId`, `Held`, `Region`, `PosX`, `PosY`, `Level`, `HullId`,
+>   `ByTheBed`, `Items`; each `BagItemDto`: `SupplyId`, `Count`): one row per bag that holds goods, in his
+>   hand (`Held`) or set down at a region, position and storey. A list although there is one bag today.
+>   `HullId` is reserved for a bag set down aboard. **Data only.** The goods in a bag stay counted in
+>   `SupplyStock`; a row only says which are set aside, so **a damaged or dropped bag row can never lose
+>   goods** (the worst case is "found put away") and the repair never touches `SupplyStock`. It drops a
+>   bag with no kind, a set-down bag with no region, a position that is not finite or a storey below the
+>   ground, items with no id or no count, folds items of one kind, holds each item to what he owns less
+>   what earlier bags hold, and drops a bag left empty. A region no scene claims is kept. **A set-down bag
+>   must carry its region:** the writer always fills `Region` for a bag that is not in his hand, because the
+>   repair drops one that has none (it could never be found again), and its goods are then simply found put
+>   away.
+>
+> **Wiring (no further schema change).** The bag: `ShoppingBagContents` (Core) keeps no state and reads
+> and changes `ShoppingBags[0]` directly, so every save point writes the bag as it stands (held, or set
+> down with region, position, storey and by-the-bed) and a load needs no adoption step; the picture is
+> rebuilt from the row by the player's hands. A set-down bag always has a region (`region.unknown` where
+> the game knows none). The purchases: `IslandShelvesHost` (Economy) replaces a shop's rows as each
+> purchase is made (`StorePurchaseRows.ReplaceShop`, the repair's own order and fold) and hands them to
+> `IslandStoreShelves.ImportPurchases` when the stores are built; rows older than the ledger's lookback are
+> dropped. `SpecialOrders` and `NextSpecialOrderNumber` are untouched.
+>
+> **Opening a v26 save in an older build loses the three lists.** An older build does not know these
+> fields: it reads the file without them, holds the version at its own, and writes the file back without
+> purchases, orders or bags. Goods in a bag are safe (they are in `SupplyStock`) and the shelves read full
+> again, but **a paid order is gone with its money**. Going back a version is not supported for a save that
+> holds a paid order.
+
+> **Save schema v27 (clothes, the clothing rack's sales, skills, fitted rod parts: ONE bump for the four
+> lists, owner 2026-11-25 "Yes, plan v27"; ADR 0064; field list for the owner in
+> `docs/design/save-v27-field-list.md`)**:
+> `SaveData` gained four append-only lists (rows in Core/Save/SaveRowsV27.cs). **Data only:** nothing in the
+> game reads or writes them yet; the clothing, rod-skill and rod-parts changes wire themselves to the row
+> helpers. The `v26→v27` step gives each an empty list, so an older save loads with no garment owned or worn
+> (`WornOutfitId` untouched), every rack full, every skill at zero and every rod on its own parts; nothing
+> else moves.
+>
+> - `PlayerClothing` (`PlayerClothingDto`: `PlayerKey`, `OwnedClothing` and `WornClothing`, lists of
+>   `clothing.*` ids): one row per player. Worn is a list of ids; the slot is the garment Def's, and the
+>   wardrobe keeps one per slot. Helper: `PlayerClothingRows` (`Owned`, `Worn`, `Write`). Repair: empty key
+>   is `player.local`; empty ids and repeats dropped; a worn id he does not own is added to owned; rows for one
+>   player fold; no id is dropped for being unknown.
+> - `ClothingRackSales` (`ClothingRackSaleDto`: `RackId`, `ClothingId`, `Units` int, `Day` int): one row per
+>   rack, garment and day, in (day, rack, garment) order. Stock left = the rack Def's stock less the sum of
+>   units. No player key (racks are the world's). Helper: `ClothingRackSaleRows` (`Sold`, `Record`). Repair:
+>   drop rows with no id, units under 1 or a negative day; sort; fold equal rows, units added.
+> - `PlayerSkills` (`PlayerSkillDto`: `PlayerKey`, `SkillId`, `Experience` int): one row per player and
+>   skill. The level is derived from experience by the skill Def, never saved. Helper: `PlayerSkillRows`
+>   (`Experience`, `SetExperience`). Repair: drop rows with no skill id; empty key is `player.local`;
+>   negative experience reads 0; repeats keep the larger.
+> - `RodFittings` (`RodFittingDto`: `PlayerKey`, `RodKey` the rod's tool id, `LineId` a `fishing_line.*` id,
+>   `ReelId` a `reel.*` id): one row per player and rod he has changed. An empty part id is the rod's own
+>   default part, so a rod never fitted has no row. Parts bought stay presence in `OwnedGear` (no new field);
+>   consumable spare lines would need counted stock and are not in v27. Helper: `RodFittingRows` (`LineOf`,
+>   `ReelOf`, `Fit`; an id whose Def is missing reads as default, the row keeps it). Repair: drop rows with no
+>   rod key; empty key is `player.local`; null parts read empty; repeats fold into the first, a later row
+>   only filling a part left at default; a row with both parts at default is dropped; unknown ids kept.
+>
+> **Player keys** (`SavePlayerKeys.Local = "player.local"`, the save's own player): stable ids, never reused.
+> A later co-op step adds player records keyed the same way and leaves these rows where they are (ADR 0064 §6).
+>
+> **Opening a v27 save in an older build loses the four lists** (clothes, rack sales, skill, rod fittings); everything
+> else stays.
+
+> **Save schema v28 (the photo album, owner 2026-11-26: "yes build the camera now with photo record added to
+> save"; ADR 0066)**: `SaveData` gained ONE append-only list, `Photos` (rows in Core/Save/SaveRowsV28.cs). The
+> `v27→v28` step gives it an empty list; nothing else moves.
+>
+> - `Photos` (`PhotoRecordDto`: `PlayerKey`, `Number` int, `GameTimeSeconds` double, `RegionId`, `Score` int
+>   0..100, `Subjects`; each `PhotoSubjectDto`: `SubjectId` a `wildlife.*` id, `Count` int, `Pose` int in
+>   `WildlifePose` order, `Score` int 0..100; `Thumbnail` string): one row per kept picture. The record is
+>   what was in frame and how good a picture it was; the ONE image is `Thumbnail` (owner 2026-11-26: "yes
+>   photoalbum should save small pictures as little poloraids"): Base64 of a two-byte size header and RGB565
+>   pixels (`PhotoThumbnail`), its size the camera def's `ThumbnailWidthPx` x `ThumbnailHeightPx` (shipped
+>   48 x 34 = 4,356 characters a picture; 60 to an album, about 255 KiB a player at the cap), empty when
+>   none was taken. The PHOTO tab lays them out as an album: straight Polaroid cards (`PolaroidBorderPx`,
+>   the wider `PolaroidBottomBorderPx`, `PolaroidFrameColour`) in rows, `PolaroidMinGapPx` of air between,
+>   point filtered, what and how many written on each card's bottom strip (whole words, clipped to the
+>   card) and the day and place under it (`PolaroidCaptionGapPx` clear), wrapped at spaces only. A
+>   thumbnail that does not decode is cleared on load and the record kept. `Number` is the album number,
+>   unique across the list, never reused (`PhotoAlbumRows.NextNumber` = highest + 1). The album is capped per
+>   player by the camera def (`AlbumCapacity`); a full album keeps nothing new. Helper: `PhotoAlbumRows`
+>   (`Add`, `Count`, `Find`, `HasQualifying`). Repair: null rows and subjects with no id dropped, a photo left
+>   with no subject dropped; empty key is `player.local`; a negative or non-finite time reads 0; counts under
+>   1 read 1; an unknown pose reads Diving; scores clamp to 0..100; a repeated or non-positive number is
+>   renumbered above the highest; rows are kept in number order. Never improves a picture.
+> - Photo requests (Odile's seals) save nothing of their own: asked, pictured and done are ordinary flags, and
+>   "does the album hold one that will do" is read from `Photos` (the `QuestDef` doctrine).
+>
+> **Opening a v28 save in an older build loses the album**; everything else stays.
+
 **Recomputed, never saved:** tide height, wind, weather, sea state, visibility (from
 `worldSeed + gameTime`), dormant NPC positions, authored geometry, **a boat's effective helm fit and
 its depth-sounder reading** (ADR 0030), **which end of a bed the pillow is on** (see below), and

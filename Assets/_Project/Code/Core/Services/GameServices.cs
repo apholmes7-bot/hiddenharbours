@@ -187,6 +187,27 @@ namespace HiddenHarbours.Core
         private static IFishBehaviourFacts _fishBehaviour;
 
         /// <summary>
+        /// WHAT A VILLAGER ANGLER LANDS at a named spot (<see cref="IShoreCatchFacts"/>), for presentation
+        /// only. Published by the Fishing module; read once per session slot by an angler's stand.
+        /// <para><b>Never null</b>, like <see cref="FishBehaviour"/>: absent a publisher it reads as
+        /// <see cref="EmptyShoreCatchFacts"/>, under which nothing bites, so a villager reels in empty.</para>
+        /// FLAG lead-architect: new Core contract (the shore catch seam, ADR 0053 §11).
+        /// </summary>
+        public static IShoreCatchFacts ShoreCatch
+        {
+            get
+            {
+                IShoreCatchFacts facts = _shoreCatch;
+                if (facts is UnityEngine.Object producer && producer == null)
+                    return EmptyShoreCatchFacts.Instance;
+                return facts != null ? facts : EmptyShoreCatchFacts.Instance;
+            }
+            set => _shoreCatch = value;
+        }
+
+        private static IShoreCatchFacts _shoreCatch;
+
+        /// <summary>
         /// HOW BIG A SPECIES RUNS (<see cref="IFishSizeFacts"/>) — published by the Fishing module's
         /// species registry, read by copy that names a catch's size (<see cref="LiftLine"/>). May be
         /// null (a bare scene, an EditMode rig): readers then say nothing about size.
@@ -316,6 +337,35 @@ namespace HiddenHarbours.Core
         private static ITraitService _traits;
 
         /// <summary>
+        /// Every player's rod-fishing skill (owner ruling 2026-11-25): effective rod numbers = the held
+        /// rod + the angler's own skill. Fishing reads and feeds it by player key, never a single "the
+        /// player" (co-op). Never null: a default session-only <see cref="RodSkillBook"/> is made on first
+        /// read; a test assigns its own. Cleared by <see cref="Reset"/>.
+        /// FLAG lead-architect: new Core contract (rod skill).
+        /// </summary>
+        public static IRodSkillBook RodSkills
+        {
+            get => _rodSkills ??= new RodSkillBook();
+            set => _rodSkills = value;
+        }
+
+        private static IRodSkillBook _rodSkills;
+
+        /// <summary>
+        /// <b>Each player's rod fit</b> (rods from parts): which line and reel are on which of his rods.
+        /// Never null: a session-only <see cref="RodFittingBook"/> is made on first read; a test assigns its
+        /// own. Cleared by <see cref="Reset"/>.
+        /// FLAG lead-architect: new Core contract (rod fitting).
+        /// </summary>
+        public static IRodFittingBook RodFittings
+        {
+            get => _rodFittings ??= new RodFittingBook();
+            set => _rodFittings = value;
+        }
+
+        private static IRodFittingBook _rodFittings;
+
+        /// <summary>
         /// Hunger and tiredness (needs slice 1, owner ruling 2026-11-14): the local player's needs over
         /// <see cref="Save"/> and <see cref="Clock"/>. A seam reads the combined trait x needs factor through
         /// <see cref="CharacterFactors.Player"/>, never this directly. Never null: a default
@@ -402,6 +452,21 @@ namespace HiddenHarbours.Core
         private static ICleanlinessService _cleanliness;
 
         /// <summary>
+        /// Clothing (store clothing, pass 1): the shipped garments under <c>Resources/Clothing/</c> and one
+        /// wardrobe per player. The needs and the dirt read the local player's worn garments through it.
+        /// Never null: a default <see cref="ClothingService"/> is made on first read; a test assigns its own.
+        /// Cleared by <see cref="Reset"/>. Wearing nothing, every effect is exactly 1. Session-only.
+        /// FLAG lead-architect: new Core contract (clothing).
+        /// </summary>
+        public static IClothingService Clothing
+        {
+            get => _clothing ??= new ClothingService();
+            set => _clothing = value;
+        }
+
+        private static IClothingService _clothing;
+
+        /// <summary>
         /// The farm plots (farm slice 1): read-only questions about each plot's stage and the work due on it,
         /// recomputed from the Defs, the world seed and the day (rule 5). Never null: a default
         /// <see cref="FarmService"/> over the shipped Defs under <c>Resources/Farming/</c> is made on first
@@ -475,6 +540,30 @@ namespace HiddenHarbours.Core
         }
 
         private static IRelationshipService _relationships;
+
+        /// <summary>
+        /// The reader of the island week's facts: the seam a story gate asks "does his week hold?" through,
+        /// so the world never references the catch record or the sale that wrote those facts (rule 4).
+        /// Never null: on first read it is built from the shipped rules asset
+        /// (<see cref="CatchRecords.IslandWeekResourcesPath"/>); with no asset, or an invalid one, it is
+        /// <see cref="NullIslandWeekProgress"/>, under which no fact ever holds. A test assigns its own.
+        /// Cleared by <see cref="Reset"/>. It only reads: nothing is saved by it.
+        /// FLAG lead-architect: new Core seam (island week).
+        /// </summary>
+        public static IIslandWeekProgress IslandWeek
+        {
+            get => _islandWeek ??= LoadIslandWeek();
+            set => _islandWeek = value;
+        }
+
+        private static IIslandWeekProgress _islandWeek;
+
+        private static IIslandWeekProgress LoadIslandWeek()
+        {
+            var rules = UnityEngine.Resources.Load<IslandWeekRulesDef>(CatchRecords.IslandWeekResourcesPath);
+            if (rules == null || rules.ValidationError() != null) return NullIslandWeekProgress.Instance;
+            return new IslandWeekProgress(rules);
+        }
 
         /// <summary>
         /// Who is aboard which boat, in which role (crew slice R2): players and hired hands alike. Boarding
@@ -742,6 +831,21 @@ namespace HiddenHarbours.Core
         }
 
         private static ICatchHands _catchHands;
+
+        /// <summary>
+        /// <b>The paper shopping bag side of the player's hands</b> (buying at the shelf, slice 2): where a
+        /// store's shelf puts a bagged good, and where his storage asks for the shopping to be put away.
+        /// Published by the same <c>CarryHands</c> that publishes <see cref="Hands"/>, with the same lifetime
+        /// and the same fake-null laundering. Null in EditMode and before the core boots: a shelf then puts
+        /// the good straight into his supplies, as the counter always did.
+        /// </summary>
+        public static IShoppingBagHands BagHands
+        {
+            get => _bagHands is UnityEngine.Object o && o == null ? null : _bagHands;
+            set => _bagHands = value;
+        }
+
+        private static IShoppingBagHands _bagHands;
 
         /// <summary>
         /// <b>The hold she carries on her own person</b> — the clam pail on her belt, published by the
@@ -1452,7 +1556,7 @@ namespace HiddenHarbours.Core
             Config != null ? UnityEngine.Mathf.Max(0f, Config.HullReflectionEndMinRunPixels)
                 : GameConfig.DefaultHullReflectionEndMinRunPixels;
         /// <summary>The calm mirror's dial, clamped to 0..1 (<see cref="GameConfig.WaterMirrorStrength"/>);
-        /// the ship default 0 with no config.</summary>
+        /// the ship default (0.6) with no config.</summary>
         public static float WaterMirrorStrength =>
             Config != null ? UnityEngine.Mathf.Clamp01(Config.WaterMirrorStrength)
                 : GameConfig.DefaultWaterMirrorStrength;
@@ -1626,36 +1730,46 @@ namespace HiddenHarbours.Core
             Helm.Reset();                // both faces at once — one arbiter, one grant
             FishSchools = null;          // → EmptyFishSchools.Instance; this property is never null
             FishBehaviour = null;        // → EmptyFishBehaviourFacts.Instance; likewise never null
+            ShoreCatch = null;           // → EmptyShoreCatchFacts.Instance; likewise never null
             FishSizes = null;            // nullable by contract: no size word without a registry
             FishConservation = null;     // nullable by contract: nothing refused without a registry
             GiftableFacts = null;        // nullable by contract: the giver falls back to its kind default
             RadarContacts = null;        // → EmptyRadarSea.Instance; likewise never null
             BirdPresence = null;         // → EmptyBirdPresence.Instance; likewise never null
+            WildlifePresences.Reset();   // the seal haul-outs re-register when their region loads
             Save = null;
             Appearance = null;           // → a fresh default on next read; drops any open preview
             Traits = null;               // → a fresh default on next read; drops its catalog and cache
+            RodSkills = null;            // → a fresh default on next read; every skill back to zero
+            RodFittings = null;          // → a fresh default on next read; every rod on its default parts
             Needs = null;                // → a fresh default on next read; drops its stage baseline
             Body = null;                 // → a fresh default on next read
             Messes = null;               // → a fresh default on next read
             PlayerStrength = null;       // → the body, or the neutral reading
             CarriedLoad = null;          // → NoCarriedLoad.Instance (nothing carried)
             Cleanliness = null;          // → a fresh default on next read; drops its station catalog
-            KitchenPower = null;        // → AlwaysOnKitchenPower.Instance; this property is never null
+            Clothing = null;             // → a fresh default on next read; every wardrobe starts empty
+            KitchenPower = null;       // → AlwaysOnKitchenPower.Instance; this property is never null
             FoodPerishability = null;    // → NothingSpoilsPerishability.Instance; likewise never null
             KitchenStorageCatalog.Clear();
             Farm = null;                 // → a fresh default on next read; drops its catalog and baseline
             Cooking = null;              // drops the runner; the save's cook rows stay with the save
             Food = null;                 // → a fresh default on next read; drops its loaded food book
             Relationships = null;        // → a fresh default on next read; reseeds from the shipped ties
+            IslandWeek = null;           // → rebuilt from the shipped rules on next read
             Crew = null;                 // → a fresh, empty roster on next read
             Voyages = null;              // → EmptyVoyageCatalog.Instance; this property is never null
             CrossingGate = null;         // → AlwaysOpenCrossingGate.Instance; this property is never null
             IslandShelvesDirectory.Clear();   // no store's shelves outlive the services
+            ShelfTills.Clear();               // nor their tills
             TidalTerrain = null;
             StillWater = null;           // → EmptyStillWater.Instance; this property is never null
             PlayerTransform = null;
             Hands = null;
             CatchHands = null;
+            BagHands = null;
+            ShoppingBagContents.Clear();   // the bag stays with its save; only the last-asked game is forgotten
+            PlayerStorey.Clear();          // nobody is upstairs in a building that is gone
             PlayerHold = null;
             PlayerStorage.Clear();       // no container outlives the services that listed it
             CurrentRegionId = null;
