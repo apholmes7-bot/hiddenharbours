@@ -41,6 +41,10 @@ MonoBehaviour:
     Why: "the green in the evening \u2014 the half of the day the village is a place
       to be IN"
   - StartHour: 21.5
+    StationId: station.st_peters.tavern_bar_c
+    Activity: 3
+    Why: off the green and into the tavern for the last of the evening, a stool at the bar
+  - StartHour: 23
     StationId: station.st_peters.home_saltbox
     Activity: 0
     Why: in through her own door for the night

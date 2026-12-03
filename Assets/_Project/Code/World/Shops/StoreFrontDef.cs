@@ -48,6 +48,10 @@ namespace HiddenHarbours.World
         /// drawn over it above the night's darkness the way a lit window pane is, from sunset to sunrise (the
         /// shared sky's hours, <c>WatchFaceState.NightAt</c>). Same size and pivot as <see cref="Sprite"/>.</summary>
         public Sprite NightSprite;
+
+        /// <summary>A lamp that is put out while the place is closed (the tavern's door lamp after midnight).
+        /// Off for every piece authored before it, whose lamps burn all night as they always did.</summary>
+        public bool GlowsOnlyWhileOpen;
     }
 
     /// <summary>

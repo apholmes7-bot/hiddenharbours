@@ -233,6 +233,7 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.World.StoryGateDef", new[] { "story_gate" } },
             { "HiddenHarbours.World.SupplyGiftDef", new[] { "supplygift" } },
             { "HiddenHarbours.World.SupplyRunDef", new[] { "supplyrun" } },
+            { "HiddenHarbours.World.TavernDef", new[] { "tavern" } },
             { "HiddenHarbours.World.TidalBarDef", new[] { "bar" } },
             { "HiddenHarbours.World.TidalCreekDef", new[] { "creek", "gut" } },
             { "HiddenHarbours.World.TidalFormDef", new[] { "tidalform" } },

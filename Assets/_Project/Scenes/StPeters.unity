@@ -33305,6 +33305,7 @@ Transform:
   m_Children:
   - {fileID: 84642746}
   - {fileID: 729072595}
+  - {fileID: 1700154527}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &677586696
@@ -59942,7 +59943,8 @@ MonoBehaviour:
   - {x: -55, y: 2.5}
   - {x: 183.5, y: 4.392827}
   - {x: 207, y: 4.752202}
-  _nodeParents: ffffffff000000000100000001000000010000000000000000000000000000000000000000000000000000000a000000
+  - {x: -5.35, y: 4.1125}
+  _nodeParents: ffffffff000000000100000001000000010000000000000000000000000000000000000000000000000000000a00000000000000
   _nodeNames:
   - green
   - lane_store
@@ -59956,8 +59958,9 @@ MonoBehaviour:
   - flats_head
   - slip_head
   - wharf_head
-  _viaStart: 000000000000000000000000000000000000000000000000000000000000000000000000000000000200000008000000
-  _viaCount: 000000000000000000000000000000000000000000000000000000000000000000000000020000000600000000000000
+  - lane_tavern
+  _viaStart: 00000000000000000000000000000000000000000000000000000000000000000000000000000000020000000800000009000000
+  _viaCount: 00000000000000000000000000000000000000000000000000000000000000000000000002000000060000000000000000000000
   _via:
   - {x: -29.140698, y: 2.157101}
   - {x: -12.873958, y: 1.5494719}
@@ -89067,6 +89070,42 @@ MonoBehaviour:
     Why: "behind the post office counter. \u26A0\uFE0F Its street door is on the
       OPPOSITE wall to a house's and 1.68 m off its centre, both MEASURED \u2014
       see InsideStandPoint"
+  - Id: station.st_peters.tavern_bar_a
+    Position: {x: -6.69, y: 9.4675}
+    StandHeadingDegrees: 0
+    Interior: {fileID: 434402464}
+    LaneNodeName: lane_tavern
+    Why: a stool at the bar, the west end
+  - Id: station.st_peters.tavern_bar_b
+    Position: {x: -5.69, y: 9.4675}
+    StandHeadingDegrees: 0
+    Interior: {fileID: 434402464}
+    LaneNodeName: lane_tavern
+    Why: a stool at the bar, the middle
+  - Id: station.st_peters.tavern_bar_c
+    Position: {x: -4.69, y: 9.4675}
+    StandHeadingDegrees: 0
+    Interior: {fileID: 434402464}
+    LaneNodeName: lane_tavern
+    Why: a stool at the bar, the east end
+  - Id: station.st_peters.tavern_table_a
+    Position: {x: -9.75, y: 7.4875}
+    StandHeadingDegrees: 90
+    Interior: {fileID: 434402464}
+    LaneNodeName: lane_tavern
+    Why: the small table by the stove, west side
+  - Id: station.st_peters.tavern_table_b
+    Position: {x: -7.8, y: 7.4875}
+    StandHeadingDegrees: 270
+    Interior: {fileID: 434402464}
+    LaneNodeName: lane_tavern
+    Why: the small table by the stove, east side
+  - Id: station.st_peters.tavern_table_c
+    Position: {x: -6.05, y: 7.2875}
+    StandHeadingDegrees: 90
+    Interior: {fileID: 434402464}
+    LaneNodeName: lane_tavern
+    Why: the long table, its west bench
 --- !u!1 &1748750597
 GameObject:
   m_ObjectHideFlags: 0
@@ -98225,6 +98264,87 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1001 &1066089279
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 677509046}
+    m_Modifications:
+    - target: {fileID: 2595915282860439612, guid: b0d674e7c66976d4a87bf2e9da3f0cba, type: 3}
+      propertyPath: m_SortingOrder
+      value: 1167
+      objectReference: {fileID: 0}
+    - target: {fileID: 6608673940661734461, guid: b0d674e7c66976d4a87bf2e9da3f0cba, type: 3}
+      propertyPath: _occupant
+      value: 
+      objectReference: {fileID: 723418342}
+    - target: {fileID: 8571516271904200593, guid: b0d674e7c66976d4a87bf2e9da3f0cba, type: 3}
+      propertyPath: m_Name
+      value: tavern
+      objectReference: {fileID: 0}
+    - target: {fileID: 8776924595832778948, guid: b0d674e7c66976d4a87bf2e9da3f0cba, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -7.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 8776924595832778948, guid: b0d674e7c66976d4a87bf2e9da3f0cba, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 8.6875
+      objectReference: {fileID: 0}
+    - target: {fileID: 8776924595832778948, guid: b0d674e7c66976d4a87bf2e9da3f0cba, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8776924595832778948, guid: b0d674e7c66976d4a87bf2e9da3f0cba, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8776924595832778948, guid: b0d674e7c66976d4a87bf2e9da3f0cba, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8776924595832778948, guid: b0d674e7c66976d4a87bf2e9da3f0cba, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8776924595832778948, guid: b0d674e7c66976d4a87bf2e9da3f0cba, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8776924595832778948, guid: b0d674e7c66976d4a87bf2e9da3f0cba, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8776924595832778948, guid: b0d674e7c66976d4a87bf2e9da3f0cba, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8776924595832778948, guid: b0d674e7c66976d4a87bf2e9da3f0cba, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: b0d674e7c66976d4a87bf2e9da3f0cba, type: 3}
+--- !u!4 &1700154527 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8776924595832778948, guid: b0d674e7c66976d4a87bf2e9da3f0cba, type: 3}
+  m_PrefabInstance: {fileID: 1066089279}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &434402464 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6608673940661734461, guid: b0d674e7c66976d4a87bf2e9da3f0cba, type: 3}
+  m_PrefabInstance: {fileID: 1066089279}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6da83cde81fa407ebce1a31687d6c87a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.BuildingInterior
 --- !u!1 &1916210519
 GameObject:
   m_ObjectHideFlags: 0

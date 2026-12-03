@@ -380,6 +380,10 @@ namespace HiddenHarbours.App.Editor
                             InteriorBends(StPetersLandingLayout.WestEntryWalk()));
             Add(LaneWharfHead, BasilSpot, nSlip);
 
+            // --- WEST, on the road past the green: the tavern's door yard (owner, 2026-12-03). Last, so the
+            //     committed scene's table gained it as one appended node and every older index stands.
+            Add(LaneTavern, StPetersTavern.Dooryard, nGreen);
+
             return new LaneTable(names.ToArray(), positions.ToArray(), parents.ToArray(),
                                  viaStart.ToArray(), viaCount.ToArray(), via.ToArray());
         }
@@ -534,6 +538,12 @@ namespace HiddenHarbours.App.Editor
             Indoor(StationPostOfficeCounter, "postOffice", 0f, LanePostOffice,
                    "behind the post office counter. ⚠️ Its street door is on the OPPOSITE wall to a " +
                    "house's and 1.68 m off its centre, both MEASURED — see InsideStandPoint");
+
+            // --- the tavern's seats: offsets measured off its barroom, so they follow the building.
+            if (interiors.TryGetValue(StPetersTavern.BuildingName, out BuildingInterior tavern) && tavern != null)
+                list.AddRange(StPetersTavern.Stations(tavern));
+            else
+                Debug.LogWarning("[StPetersRoutines] no 'tavern' building stands, so its seats are not built.");
 
             // Ids are the resolver's only handle, so a duplicate is a silent mis-route.
             var duplicates = list.GroupBy(s => s.Id, System.StringComparer.Ordinal)
@@ -878,6 +888,10 @@ namespace HiddenHarbours.App.Editor
         public const string LaneSlipHead = "slip_head";
         public const string LaneWharfHead = "wharf_head";
 
+        /// <summary>A stride in front of the tavern's street door, off the green (owner, 2026-12-03). Derived
+        /// from <see cref="StPetersTavern.Site"/>, so moving the tavern moves it.</summary>
+        public const string LaneTavern = "lane_tavern";
+
         // Stations.
         const string P = "station.st_peters.";
         public const string StationGreenA = P + "green_a";
@@ -920,6 +934,21 @@ namespace HiddenHarbours.App.Editor
         public const string StationHomeSageB = P + "home_sage_b";
         public const string StationHomeStore = P + "home_store";
 
+        // The tavern's six seats (owner, 2026-12-03): three stools at the bar, three places at the tables.
+        public const string StationTavernBarA = P + "tavern_bar_a";
+        public const string StationTavernBarB = P + "tavern_bar_b";
+        public const string StationTavernBarC = P + "tavern_bar_c";
+        public const string StationTavernTableA = P + "tavern_table_a";
+        public const string StationTavernTableB = P + "tavern_table_b";
+        public const string StationTavernTableC = P + "tavern_table_c";
+
+        /// <summary>The tavern's seats, in the order <see cref="StPetersTavern.Seats"/> lays them.</summary>
+        public static readonly string[] TavernStationIds =
+        {
+            StationTavernBarA, StationTavernBarB, StationTavernBarC,
+            StationTavernTableA, StationTavernTableB, StationTavernTableC,
+        };
+
         /// <summary>The counter's three customer slots, in the order they are laid along it.</summary>
         public static readonly string[] CustomerSlotIds =
             { StationStoreCustomerA, StationStoreCustomerB, StationStoreCustomerC };
@@ -945,6 +974,8 @@ namespace HiddenHarbours.App.Editor
             StationFlatsHead, StationFlatsLookout, StationSlipHead, StationWharfHead,
             StationHomeSaltbox, StationHomeFarmhouse, StationHomeSageA, StationHomeSageB,
             StationHomeStore,
+            StationTavernBarA, StationTavernBarB, StationTavernBarC,
+            StationTavernTableA, StationTavernTableB, StationTavernTableC,
         };
 
         /// <summary>Every lane junction this region declares — the names a station may hang off.</summary>
@@ -952,7 +983,7 @@ namespace HiddenHarbours.App.Editor
         {
             LaneGreen, LaneStore, LaneSchool, LaneFarmhouse, LanePostOffice,
             LaneSaltbox, LaneSageCottage, LaneCottage, LaneGinnyPlot,
-            LaneFlatsHead, LaneSlipHead, LaneWharfHead,
+            LaneFlatsHead, LaneSlipHead, LaneWharfHead, LaneTavern,
         };
 
         // =====================================================================================

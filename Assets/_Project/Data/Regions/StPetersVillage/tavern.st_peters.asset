@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: feb1d3cfeeda734478edbcc7009b70af, type: 3}
+  m_Name: tavern.st_peters
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.TavernDef
+  Id: tavern.st_peters
+  RegionId: region.st_peters
+  BuildingName: tavern
+  OpensHour: 12
+  ClosesHour: 24
+  CheckRealSeconds: 1
+  KeeperStaffed: 0
+  Keeper: {fileID: 0}
+  Why: 'The village tavern on the road west of the green (owner 2026-12-03): open
+    noon to midnight, most of the village in of an evening, a few at midday. The bar
+    stands unstaffed until the owner names and dresses a keeper. Nothing is sold.'

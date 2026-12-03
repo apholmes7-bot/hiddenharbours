@@ -20,6 +20,7 @@ namespace HiddenHarbours.World
         private readonly List<GameObject> _displays = new List<GameObject>();
         private readonly List<GameObject> _onWall = new List<GameObject>();
         private readonly List<GameObject> _lamps = new List<GameObject>();
+        private readonly List<GameObject> _openLamps = new List<GameObject>();
         private readonly List<GameObject> _nightPictures = new List<GameObject>();
         private int _night = -1;   // -1 not yet decided, 0 day, 1 night
         private BuildingInterior _building;
@@ -66,7 +67,12 @@ namespace HiddenHarbours.World
                 if (def.Material != null) sr.sharedMaterial = def.Material;
                 if (piece.OnlyWhileOpen) _displays.Add(go);
                 if (piece.HideWhileInside) _onWall.Add(go);
-                if (piece.Glows) _lamps.Add(Light(go, piece));
+                if (piece.Glows)
+                {
+                    GameObject light = Light(go, piece);
+                    _lamps.Add(light);
+                    if (piece.GlowsOnlyWhileOpen) _openLamps.Add(light);
+                }
                 if (piece.NightSprite != null)
                 {
                     var lit = new GameObject(go.name + ".night");
@@ -123,6 +129,8 @@ namespace HiddenHarbours.World
             _shown = open;
             for (int i = 0; i < _displays.Count; i++)
                 if (_displays[i] != null) _displays[i].SetActive(open == 1);
+            for (int i = 0; i < _openLamps.Count; i++)
+                if (_openLamps[i] != null) _openLamps[i].SetActive(open == 1);
             return true;
         }
 
