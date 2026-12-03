@@ -1741,8 +1741,16 @@ namespace HiddenHarbours.Art
                     alongOffsetMetres + along + CliffRibWarpMath.ShiftMetres(in ribWarp, at), faceMetresS);
                 float relief = CliffRibWarpMath.DepthGain(in ribWarp, at);
                 // A wall that faces across the screen takes less of the roughness, or none (CliffJagMath.FacingGain).
-                float facing = CliffJagMath.FacingGain(in jag, outward, CliffWallGeometry.DrawnDown(brow, toe));
+                Vector2 columnDown = CliffWallGeometry.DrawnDown(brow, toe);
+                float facing = CliffJagMath.FacingGain(in jag, outward, columnDown);
                 float alongRelief = uRelief * faceMetresS;
+                // The roughness is laid down the station's own column where the wall faces across the screen
+                // (CliffJagMath.PushVector), and the column is kept in order down the face (CliffJagMath.KeepDown).
+                Vector2 LaidAt(float depth) => Vector2.Lerp(brow, toe, depth) + CliffJagMath.PushVector(
+                    in jag, outward, columnDown,
+                    CliffJagMath.Outward(in jag, displacement(uRelief, depth), relief, facing, alongRelief, depth));
+                Vector2[] floor = CliffJagMath.ColumnShare(in jag, outward, columnDown) > 0f
+                    ? CliffJagMath.ColumnFloor(LaidAt, brow, columnDown) : null;
 
                 // A band is bounded in DEPTH below the brow, so each station converts it to its own t —
                 // which is what lets two bands meet exactly at every station of a face whose height is
@@ -1767,8 +1775,7 @@ namespace HiddenHarbours.Art
                 for (int r = 0; r <= rows; r++)
                 {
                     float t = Mathf.Lerp(t0, t1, (float)r / rows);
-                    Vector2 p = Vector2.Lerp(brow, toe, t) + outward * CliffJagMath.Outward(
-                        in jag, displacement(uRelief, t), relief, facing, alongRelief, t);
+                    Vector2 p = CliffJagMath.KeepDown(LaidAt(t), t, floor);
                     // v counts DRAWN metres down the column from the BAND's own top, row by row (owner 11-26: no
                     // mixels; CliffWallGeometry.DrawnMetres). It was surface metres, the kit's rule, which draws a
                     // foreshortened face's texels shorter than the ground's.
@@ -1847,16 +1854,31 @@ namespace HiddenHarbours.Art
             Vector2[] uvsWas = (Vector2[])m.Uvs.Clone();
             Vector2[] elevationWas = (Vector2[])m.ElevationUv.Clone();
             Vector4[] bandWas = (Vector4[])m.BandUv.Clone();
-            void Extend(int v, int inner, Vector2 edge)
+            // The whole end line moves ONE way, by one step (owner 11 27: no face folds over itself). Moved vertex by
+            // vertex along its own row, a jagged end's rows leave it at different slants and the moved vertices crossed
+            // one another, folding the cover. Moved together, the line stays a line. Each vertex's channels are carried
+            // on by how far it moved square to the end line against how far its row runs square to it.
+            Vector2 Shift(int e, int next, Vector2 edge)
+            {
+                Vector2 sum = Vector2.zero;
+                for (int r = 0; r <= rows; r++)
+                {
+                    Vector2 on = vertsWas[e * rowVerts + r] - vertsWas[next * rowVerts + r];
+                    float step = on.magnitude;
+                    if (step >= CliffWallGeometry.CollapsedColumnMetres) sum += on / step;
+                }
+                if (sum.sqrMagnitude <= 1e-12f) return Vector2.zero;
+                Vector2 way = sum.normalized;
+                float square = Mathf.Abs(way.x * edge.y - way.y * edge.x);
+                return way * (coverMetres / Mathf.Max(square, CliffWallGeometry.LeastCoverSine));
+            }
+            void Extend(int v, int inner, Vector2 edge, Vector2 shift)
             {
                 Vector2 on = vertsWas[v] - vertsWas[inner];
-                float step = on.magnitude;
-                if (step < CliffWallGeometry.CollapsedColumnMetres) return;
-                on /= step;
-                float square = Mathf.Abs(on.x * edge.y - on.y * edge.x);
-                float move = coverMetres / Mathf.Max(square, CliffWallGeometry.LeastCoverSine);
-                float k = move / step;
-                Vector3 p = vertsWas[v] + (Vector3)(on * move);
+                if (on.magnitude < CliffWallGeometry.CollapsedColumnMetres) return;
+                float across = Mathf.Abs(on.x * edge.y - on.y * edge.x);
+                float k = Mathf.Abs(shift.x * edge.y - shift.y * edge.x) / Mathf.Max(across, CliffWallGeometry.CollapsedColumnMetres);
+                Vector3 p = vertsWas[v] + (Vector3)shift;
                 m.Verts[v] = p;
                 m.Uvs[v] = planar
                     ? CliffWallGeometry.ScreenPlanarUv(new Vector2(p.x + origin.x, p.y + origin.y), faceMetresS, faceMetresT)
@@ -1872,7 +1894,9 @@ namespace HiddenHarbours.Art
                 Vector2 edge = vertsWas[e * rowVerts + rows] - vertsWas[e * rowVerts];
                 if (edge.sqrMagnitude < CliffWallGeometry.CollapsedColumnMetres * CliffWallGeometry.CollapsedColumnMetres) continue;
                 edge.Normalize();
-                for (int r = 0; r <= rows; r++) Extend(e * rowVerts + r, next * rowVerts + r, edge);
+                Vector2 shift = Shift(e, next, edge);
+                if (shift == Vector2.zero) continue;
+                for (int r = 0; r <= rows; r++) Extend(e * rowVerts + r, next * rowVerts + r, edge, shift);
                 if (!sliced) continue;
                 // A re-cut end station's diagonal vertices stand on its line too. Each lies on its row's diagonal,
                 // which runs on to the next station's diagonal vertex, or to its row vertex where that one is whole.
@@ -1883,10 +1907,10 @@ namespace HiddenHarbours.Art
                 {
                     if (end == 0 && fi > 0f)
                         Extend(diagonals + ordinal[i] * rows + r,
-                               fj < 1f ? diagonals + ordinal[j] * rows + r : j * rowVerts + r, edge);
+                               fj < 1f ? diagonals + ordinal[j] * rows + r : j * rowVerts + r, edge, shift);
                     if (end == 1 && fj < 1f)
                         Extend(diagonals + ordinal[j] * rows + r,
-                               fi > 0f ? diagonals + ordinal[i] * rows + r : i * rowVerts + r + 1, edge);
+                               fi > 0f ? diagonals + ordinal[i] * rows + r : i * rowVerts + r + 1, edge, shift);
                 }
             }
         }
@@ -2002,9 +2026,16 @@ namespace HiddenHarbours.Art
                 float uRelief = ribWarp.IsOff ? u : CliffWallGeometry.TileU(
                     alongOffsetMetres + along + CliffRibWarpMath.ShiftMetres(in ribWarp, at), faceMetresS);
                 float relief = CliffRibWarpMath.DepthGain(in ribWarp, at);
-                float facing = CliffJagMath.FacingGain(in jag, outward, CliffWallGeometry.DrawnDown(browP, toeP));
+                Vector2 columnDown = CliffWallGeometry.DrawnDown(browP, toeP);
+                float facing = CliffJagMath.FacingGain(in jag, outward, columnDown);
                 float alongRelief = uRelief * faceMetresS;
                 float atBrow = CliffJagMath.Outward(in jag, displacement(uRelief, 0f), relief, facing, alongRelief, 0f);
+                // On the face the strip is laid as the face is (FaceMesh): down its own column, kept in order.
+                Vector2 LaidAt(float depth) => Vector2.Lerp(browP, toeP, depth) + CliffJagMath.PushVector(
+                    in jag, outward, columnDown,
+                    CliffJagMath.Outward(in jag, displacement(uRelief, depth), relief, facing, alongRelief, depth));
+                Vector2[] floor = CliffJagMath.ColumnShare(in jag, outward, columnDown) > 0f
+                    ? CliffJagMath.ColumnFloor(LaidAt, browP, columnDown) : null;
                 // Where the face tapers into the ground the toe strip seats on the face's shortened foot. Where a
                 // clifftop in front hides the lower face, both strips are cut there like the rock.
                 float keep = KeepAt(columns, c);
@@ -2029,8 +2060,7 @@ namespace HiddenHarbours.Art
                             ? (v - line) / (1f - line) * browFace          // metres below the brow
                             : keep * surface - (1f - v) * toeFace;         // ...up from the (kept) toe
                         faceT = Mathf.Min(Mathf.Clamp01(depth / surface), Mathf.Min(keep, clip));
-                        p = Vector2.Lerp(browP, toeP, faceT) + outward * CliffJagMath.Outward(
-                            in jag, displacement(uRelief, faceT), relief, facing, alongRelief, faceT);
+                        p = CliffJagMath.KeepDown(LaidAt(faceT), faceT, floor);
                     }
 
                     int idx = c * (rows + 1) + r;

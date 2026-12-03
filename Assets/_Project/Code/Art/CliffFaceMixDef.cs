@@ -99,6 +99,18 @@ namespace HiddenHarbours.Art
         [Tooltip("The narrowest bite a walker may enter, metres: narrower bites in the foot are filled in the collision " +
                  "(his foot is 0.7 m across), so nobody wedges in a notch.")]
         [Min(0f)] public float MinBiteMetres = 1f;
+        [Tooltip("Where the roughness is laid along each wall column instead of along the wall's outward normal (owner " +
+                 "11 27: rough AND vertical, and no face folds over itself). On a steep east or west wall the columns run " +
+                 "nearly along the brow on screen, so a push across them swings one column over the next and folds the " +
+                 "face. Slid down its own column by the push over the column's facing, a point lands on the same line " +
+                 "out from the brow, so the outline keeps the jag at full depth, but no column can cross another. " +
+                 "x = at or under this facing, all along the column; y = at or over it, all along the outward normal (a " +
+                 "south wall, as it always was); a smooth step between. (0, 0) = off; (1, 1) = every wall. A blend " +
+                 "still pushes part of the way across the column, so it can fold; every wall along its column cannot.")]
+        public Vector2 ColumnPushFacing = Vector2.zero;
+        [Tooltip("The least facing a column slide is worked out at: the slide is the push over the facing, so a column " +
+                 "almost square to its outward normal would slide without end. Under it the outline takes less of the jag.")]
+        [Range(0.01f, 1f)] public float ColumnPushLeastFacing = 0.2f;
         [Tooltip("How much of the roughness (the jag, and the rib warp's change of depth) a wall takes by how it faces " +
                  "the camera. The measure is how far a station's outward push runs along its drawn column: 1 on a south " +
                  "wall, near 0 on a steep east or west wall, where a push drags the rock sideways across a face that is " +
