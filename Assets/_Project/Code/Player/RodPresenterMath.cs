@@ -248,11 +248,7 @@ namespace HiddenHarbours.Player
         /// grid's); unchanged for a grid of 0 or less. Pure.
         /// </summary>
         public static Vector2 SnapToArtGrid(Vector2 world, float pixelsPerUnit)
-        {
-            if (!(pixelsPerUnit > 0f)) return world;
-            return new Vector2(Mathf.Round(world.x * pixelsPerUnit) / pixelsPerUnit,
-                               Mathf.Round(world.y * pixelsPerUnit) / pixelsPerUnit);
-        }
+            => WaterBreak.SnapToArtGrid(world, pixelsPerUnit);   // the one implementation (Core), shared with the pot haul
 
         /// <summary>
         /// How far along its flight a cast line's end is, 0..1, <paramref name="release01"/> into the release:
@@ -433,12 +429,7 @@ namespace HiddenHarbours.Player
         /// feet) comes back as it was. Pure.
         /// </summary>
         public static Vector2 HeldOut(Vector2 offset, float minOutM)
-        {
-            const float noBearingM = 1e-4f;
-            float d = offset.magnitude;
-            if (!(minOutM > 0f) || !(d < minOutM) || d < noBearingM) return offset;
-            return offset * (minOutM / d);
-        }
+            => WaterBreak.HeldOut(offset, minOutM);   // the one implementation (Core), shared with the pot haul
 
         /// <summary>
         /// Where a landed fish's grip (her head, on the line) is <paramref name="secondsLanded"/> into the
