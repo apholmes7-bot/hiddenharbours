@@ -301,6 +301,17 @@ namespace HiddenHarbours.Player
 
         private float _splashClock;       // seconds since the live splash began (RodSplashFlourish)
 
+        // THE SURFACE RIPPLES (with the look): rings born where the hooked fish or the sinking line breaks the
+        // water, each left on its own world point to play out (SurfaceRippleTrail). Never a shape that follows
+        // her or turns with her: her run reads from the trail of rings she leaves behind.
+        private SurfaceRippleTrail _rings;
+        private SpriteRenderer[] _ringSrs;
+        private float _rippleClock;       // the rings' own presentation clock (s)
+        private int _lastSinkRing = int.MinValue;
+
+        /// <summary>True when the look draws the surface ripples as born-and-left rings (not the old swirl).</summary>
+        public bool DrawsRipples => RodLook != null && RodLook.DrawsRipples;
+
         /// <summary>The species entry drawn for the current hook, or −1. For tests/tooling.</summary>
         public int SpeciesIndex => _fish != null ? _fish.SpeciesIndex : -1;
 
@@ -519,11 +530,13 @@ namespace HiddenHarbours.Player
             _bobberClock += dt;
             _slackEdgeClock += dt;
             if (_splash.Active) _splashClock += dt;
+            _rippleClock += dt;
             TickFishFeel(dt);
             if (_s.Phase == FishingPhase.FightDeep)
                 _shadowTheta += dt * (2f * Mathf.PI) / Mathf.Max(0.1f, _shadowPeriodSeconds);
 
             RenderSplash();   // a flourish may outlive the interaction (the result beat) — always ticked
+            RenderRings();    // so may the rings already on the water: each plays out where it was born
 
             DrawsLandedCatch = false;
             LandedOnLine = false;
@@ -1013,6 +1026,17 @@ namespace HiddenHarbours.Player
         /// </summary>
         private void RenderBoil(Vector2 pos)
         {
+            if (DrawsRipples)
+            {
+                // With the look: a ring is born where she is, and left there. She pulls, and they come
+                // faster (the reel read); she runs, and the rings trail out behind her (the lean read).
+                PlayerRodLookDef look = RodLook;
+                float interval = Mathf.Lerp(look.RippleCalmSeconds, look.RippleWorkingSeconds, Mathf.Clamp01(_s.RodBend01));
+                EnsureRings(look);
+                _rings.TryBirth(pos, _rippleClock, interval);
+                _rippleSr.enabled = false;
+                return;
+            }
             if (_rippleSprite == null) { _rippleSr.enabled = false; return; }
 
             // Effort read straight off the published rod load: 1 while she runs, ~0 when she gives.
@@ -1243,6 +1267,19 @@ namespace HiddenHarbours.Player
 
         private void RenderRipple(Vector2 entry)
         {
+            if (DrawsRipples)
+            {
+                // With the look: one ring born where the line enters the water at each whole ring of the
+                // sink (a literal depth count), left there to play out.
+                _rippleSr.enabled = false;
+                if (_s.RigDepthM <= 0f) { _lastSinkRing = int.MinValue; return; }
+                int ring = Mathf.FloorToInt(RodLineMath.SinkRipplePhase(_s.RigDepthM, _ripplesPerMeter));
+                if (ring == _lastSinkRing) return;
+                _lastSinkRing = ring;
+                EnsureRings(RodLook);
+                _rings.Birth(entry, _rippleClock);
+                return;
+            }
             if (_rippleSprite == null || _s.RigDepthM <= 0f) { _rippleSr.enabled = false; return; }
 
             float phase = RodLineMath.SinkRipplePhase(_s.RigDepthM, _ripplesPerMeter);
@@ -1256,6 +1293,62 @@ namespace HiddenHarbours.Player
             c.a = (1f - age) * 0.8f;
             _rippleSr.color = c;
             _rippleSr.enabled = true;
+        }
+
+        /// <summary>The look's ring slots and their renderers, made once (and again only if the look's count changes).</summary>
+        private void EnsureRings(PlayerRodLookDef look)
+        {
+            int n = Mathf.Max(1, look.RippleCount);
+            if (_rings != null && _rings.Capacity == n) return;
+            _rings = new SurfaceRippleTrail(n);
+            int had = _ringSrs != null ? _ringSrs.Length : 0;
+            if (had < n)
+            {
+                System.Array.Resize(ref _ringSrs, n);
+                for (int i = had; i < n; i++) _ringSrs[i] = MakeChild("SurfaceRipple" + i, _rippleSortingOrder);
+            }
+        }
+
+        /// <summary>
+        /// Draw every ring still on the water: the look's ring frames from <see cref="PlayerRodLookDef.RippleFirstFrame"/>
+        /// on, each on the point it was born at, on the sheet's pixel grid, unscaled and unturned (whole game pixels).
+        /// </summary>
+        private void RenderRings()
+        {
+            if (_ringSrs == null) return;
+            PlayerRodLookDef look = RodLook;
+            bool draws = _rings != null && look != null && look.DrawsRipples;
+            Sprite[] frames = draws ? look.SplashFrames : null;
+            int first = draws ? look.RippleFirstFrame : 0;
+            int count = draws ? frames.Length - first : 0;
+            float spf = draws ? 1f / look.RippleFps : 1f;
+            for (int i = 0; i < _ringSrs.Length; i++)
+            {
+                SpriteRenderer sr = _ringSrs[i];
+                if (sr == null) continue;
+                if (!draws || i >= _rings.Capacity || !_rings.TryGet(i, _rippleClock, spf, count, out Vector2 at, out int f)
+                    || frames[first + f] == null)
+                {
+                    sr.enabled = false;
+                    continue;
+                }
+                Sprite sprite = frames[first + f];
+                Vector2 snapped = RodPresenterMath.SnapToArtGrid(at, sprite.pixelsPerUnit);
+                sr.transform.SetPositionAndRotation(new Vector3(snapped.x, snapped.y, 0f), Quaternion.identity);
+                sr.transform.localScale = Vector3.one;
+                sr.sprite = sprite;
+                sr.color = Color.white;
+                if (sr.sortingOrder != _rippleSortingOrder) sr.sortingOrder = _rippleSortingOrder;
+                sr.enabled = true;
+            }
+        }
+
+        private void HideRings()
+        {
+            _rings?.Clear();
+            _lastSinkRing = int.MinValue;
+            if (_ringSrs == null) return;
+            foreach (SpriteRenderer sr in _ringSrs) if (sr != null) sr.enabled = false;
         }
 
         private void SplashAt(Vector2 pos, int firstFrame = 0)
@@ -1301,6 +1394,7 @@ namespace HiddenHarbours.Player
         {
             HideInteraction();
             _splash?.Hide();
+            HideRings();
         }
 
         private SpriteRenderer MakeChild(string childName, int order)

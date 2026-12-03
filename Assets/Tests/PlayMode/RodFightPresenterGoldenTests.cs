@@ -294,6 +294,76 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.Greater(seen.Count, 4, "harness: too few frames drawn to mean anything");
         }
 
+        // ---- the hooked fish's rings (with the look) --------------------------------------------------
+
+        [UnityTest]
+        public IEnumerator TheHookedFishsRings_AreBornWhereSheIs_StayThere_AndNeverTurnWithHer()
+        {
+            Fisher(out RodFightPresenter rod, out _);
+            var look = Track(ScriptableObject.CreateInstance<PlayerRodLookDef>());
+            look.LandLiftSeconds = 1f;
+            look.SplashFrames = Sheet("water", 8, 1);
+            look.SplashFps = 14f;
+            look.RippleFirstFrame = 4;
+            look.RippleFps = 8f;          // 4 ring frames: 0.5 s a ring, 25 frames at the fixed step
+            look.RippleCalmSeconds = 0.1f;
+            look.RippleWorkingSeconds = 0.1f;
+            look.RippleCount = 6;
+            rod.ConfigureRodLook(look);
+            Assert.IsTrue(rod.DrawsRipples, "harness: the look draws rings");
+
+            Publish(rod, State(FishingPhase.Bite, Bass, aimX: 2f, aimY: -1f));
+            yield return Frames(1);
+
+            SpriteRenderer swirl = Child<SpriteRenderer>(rod, "SinkRipple");
+            var held = new Dictionary<SpriteRenderer, (Vector3 at, int frame)>();
+            var bornAt = new HashSet<Vector3>();
+            for (int f = 0; f < 60; f++)
+            {
+                // She swims steadily away and round: anything that followed or turned with her would move.
+                Publish(rod, State(FishingPhase.FightDeep, Bass, tension: 0.3f, offX: 1.5f + 0.04f * f, offY: -1f + 0.02f * f));
+                yield return null;
+                Assert.IsFalse(swirl.enabled, $"frame {f}: the old swirl that follows her is drawn");
+                foreach (Transform t in rod.transform)
+                {
+                    if (!t.name.StartsWith("SurfaceRipple")) continue;
+                    var sr = t.GetComponent<SpriteRenderer>();
+                    if (!sr.enabled) { held.Remove(sr); continue; }
+                    int frame = int.Parse(sr.sprite.name.Substring(sr.sprite.name.IndexOf('#') + 1));
+                    Assert.That(frame, Is.InRange(4, 7), $"frame {f}: a ring drew the splash's column or crown");
+                    Assert.AreEqual(Quaternion.identity, t.rotation, $"frame {f}: a ring is turned");
+                    Assert.AreEqual(Vector3.one, t.lossyScale, $"frame {f}: a ring is stretched or squashed");
+                    Vector3 at = t.position;
+                    if (held.TryGetValue(sr, out var was) && frame >= was.frame)
+                        Assert.AreEqual(was.at, at, $"frame {f}: a ring moved off the point it was born at");
+                    else bornAt.Add(at);
+                    held[sr] = (at, frame);
+                }
+            }
+            Assert.That(bornAt.Count, Is.GreaterThanOrEqualTo(8), "she left a trail of rings, each on its own point");
+
+            // She is landed or lost: the rings already on the water play out and end; none are born after.
+            Publish(rod, FishingState.Idle);
+            yield return Frames(30);
+            foreach (Transform t in rod.transform)
+                if (t.name.StartsWith("SurfaceRipple"))
+                    Assert.IsFalse(t.GetComponent<SpriteRenderer>().enabled, $"{t.name} outlived its last frame");
+        }
+
+        [UnityTest]
+        public IEnumerator WithNoLook_TheOldSwirlStillDraws_AndNoRingsAreMade()
+        {
+            Fisher(out RodFightPresenter rod, out _);
+            Publish(rod, State(FishingPhase.Bite, Bass, aimX: 2f, aimY: -1f));
+            yield return Frames(1);
+            Publish(rod, State(FishingPhase.FightDeep, Bass, tension: 0.3f, offX: 2f, offY: -1f));
+            yield return Frames(3);
+            Assert.IsFalse(rod.DrawsRipples);
+            Assert.IsTrue(Child<SpriteRenderer>(rod, "SinkRipple").enabled, "harness: the old swirl draws with no look");
+            foreach (Transform t in rod.transform)
+                Assert.IsFalse(t.name.StartsWith("SurfaceRipple"), "a ring renderer was made with no look");
+        }
+
         // ---- cleanup on disable ---------------------------------------------------------------------
 
         [UnityTest]

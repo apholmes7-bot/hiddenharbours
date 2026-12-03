@@ -35,6 +35,24 @@ namespace HiddenHarbours.Player
         [Tooltip("The splash's playback rate (frames per second).")]
         [Min(0.1f)] public float SplashFps;
 
+        [Header("Surface ripples (the hooked fish working, the line sinking)")]
+        [Tooltip("The first splash frame played as a ring: the open, spreading rings after the column and crown. " +
+                 "Each ring is born where the fish or the line breaks the water, stays there and plays from this " +
+                 "frame to the splash's last, then ends.")]
+        [Min(0)] public int RippleFirstFrame;
+        [Tooltip("The rings' playback rate (frames per second). 0 keeps the old single swirl.")]
+        [Min(0f)] public float RippleFps;
+        [Tooltip("Seconds between rings while she holds (no load on the rod).")]
+        [Min(0.01f)] public float RippleCalmSeconds;
+        [Tooltip("Seconds between rings while she pulls (full load): she is loudest when she runs.")]
+        [Min(0.01f)] public float RippleWorkingSeconds;
+        [Tooltip("How many rings can be on the water at once; a new one past that takes the oldest's place.")]
+        [Min(1)] public int RippleCount;
+
+        /// <summary>True when the rings can be drawn: a rate, and ring frames inside the splash.</summary>
+        public bool DrawsRipples => RippleFps > 0f && RippleCount > 0 && SplashFrames != null
+                                    && RippleFirstFrame >= 0 && RippleFirstFrame < SplashFrames.Length;
+
         [Header("The cast's flight")]
         [Tooltip("How far into the line's flight (0..1) the rod has swept forward and the line leaves its tip.")]
         [Range(0f, 1f)] public float CastLeaveAt01;
@@ -97,6 +115,7 @@ namespace HiddenHarbours.Player
             else if (LandTakeSeconds > LandLiftSeconds) why = "the hand takes the fish after the lift has ended";
             else if (!ShowCatch.IsValid(out string showWhy)) why = "show-catch: " + showWhy;
             else if (SplashFrames != null && SplashFrames.Length > 0 && !(SplashFps > 0f)) why = "the splash has no rate";
+            else if (RippleFps > 0f && !DrawsRipples) why = "the ripples start past the splash's last frame";
             return why == null;
         }
 
