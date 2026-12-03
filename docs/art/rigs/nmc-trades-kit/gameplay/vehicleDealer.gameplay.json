@@ -1,0 +1,420 @@
+{
+ "schema": "hidden-harbours/nmc-set-piece@1",
+ "generatedBy": "nmc-trades-kit via NmcFishPlant 1.0.0",
+ "key": "vehicleDealer",
+ "id": "structure.nmc_vehicle_dealer",
+ "name": "The vehicle dealer (showroom and handover bay)",
+ "defType": "SetPieceDef",
+ "scene": null,
+ "units": "metres, the piece’s own frame: +x right, +y the show face, +z up from its ground point (the pivot)",
+ "bounds": {
+  "x": [
+   -8.62,
+   8.62
+  ],
+  "y": [
+   -6.12,
+   7.2
+  ],
+  "z": [
+   0,
+   5.59
+  ]
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -8,
+     -5.5
+    ],
+    [
+     8,
+     -5.5
+    ],
+    [
+     8,
+     5.5
+    ],
+    [
+     -8,
+     5.5
+    ]
+   ]
+  }
+ ],
+ "facings": [
+  {
+   "dir": 0,
+   "showFaces": "N",
+   "bearingDeg": 0,
+   "cameraSees": "its back"
+  },
+  {
+   "dir": 1,
+   "showFaces": "NW",
+   "bearingDeg": 315,
+   "cameraSees": "its back"
+  },
+  {
+   "dir": 2,
+   "showFaces": "W",
+   "bearingDeg": 270,
+   "cameraSees": "the show face, edge-on or at a diagonal"
+  },
+  {
+   "dir": 3,
+   "showFaces": "SW",
+   "bearingDeg": 225,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 4,
+   "showFaces": "S",
+   "bearingDeg": 180,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 5,
+   "showFaces": "SE",
+   "bearingDeg": 135,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 6,
+   "showFaces": "E",
+   "bearingDeg": 90,
+   "cameraSees": "the show face, edge-on or at a diagonal"
+  },
+  {
+   "dir": 7,
+   "showFaces": "NE",
+   "bearingDeg": 45,
+   "cameraSees": "its back"
+  }
+ ],
+ "cells": [
+  {
+   "dir": 0,
+   "w": 559,
+   "h": 384,
+   "pivot": [
+    279,
+    266
+   ]
+  },
+  {
+   "dir": 1,
+   "w": 675,
+   "h": 524,
+   "pivot": [
+    337,
+    322
+   ]
+  },
+  {
+   "dir": 2,
+   "w": 434,
+   "h": 459,
+   "pivot": [
+    234,
+    290
+   ]
+  },
+  {
+   "dir": 3,
+   "w": 694,
+   "h": 526,
+   "pivot": [
+    356,
+    322
+   ]
+  },
+  {
+   "dir": 4,
+   "w": 559,
+   "h": 389,
+   "pivot": [
+    279,
+    237
+   ]
+  },
+  {
+   "dir": 5,
+   "w": 675,
+   "h": 553,
+   "pivot": [
+    337,
+    322
+   ]
+  },
+  {
+   "dir": 6,
+   "w": 434,
+   "h": 466,
+   "pivot": [
+    199,
+    290
+   ]
+  },
+  {
+   "dir": 7,
+   "w": 694,
+   "h": 524,
+   "pivot": [
+    337,
+    322
+   ]
+  }
+ ],
+ "anchors": {
+  "door": [
+   2.5,
+   6.7,
+   0
+  ],
+  "threshold": [
+   2.5,
+   5.5,
+   0.15
+  ],
+  "bayDoor": [
+   -5.5,
+   7,
+   0
+  ],
+  "seller": [
+   5.4,
+   -3.2,
+   0.15
+  ],
+  "handover": [
+   -5.5,
+   0,
+   0.15
+  ],
+  "lights": [
+   {
+    "id": "light.dealer_bay",
+    "at": [
+     -5.5,
+     5.63,
+     3.47
+    ],
+    "kind": "wall pack over the handover bay door",
+    "castsShadows": true,
+    "atPx": [
+     455,
+     267.7
+    ]
+   },
+   {
+    "id": "light.dealer_sign_w",
+    "at": [
+     5.6,
+     6.6499999999999995,
+     4.85
+    ],
+    "kind": "gooseneck over the name board",
+    "castsShadows": true,
+    "atPx": [
+     99.8,
+     254.9
+    ]
+   },
+   {
+    "id": "light.dealer_sign_c",
+    "at": [
+     2.5,
+     6.6499999999999995,
+     4.85
+    ],
+    "kind": "gooseneck over the name board",
+    "castsShadows": true,
+    "atPx": [
+     199,
+     254.9
+    ]
+   },
+   {
+    "id": "light.dealer_sign_e",
+    "at": [
+     -0.5999999999999999,
+     6.6499999999999995,
+     4.85
+    ],
+    "kind": "gooseneck over the name board",
+    "castsShadows": true,
+    "atPx": [
+     298.2,
+     254.9
+    ]
+   }
+  ],
+  "words": [
+   {
+    "id": "words.nmc_vehicle_dealer",
+    "text": "",
+    "corners": [
+     [
+      6.7,
+      6.236,
+      4.58
+     ],
+     [
+      -1.7,
+      6.236,
+      4.58
+     ],
+     [
+      -1.7,
+      6.236,
+      3.68
+     ],
+     [
+      6.7,
+      6.236,
+      3.68
+     ]
+    ],
+    "note": "the showroom’s name board on the mansard; blank in pictures (the business has no name yet)",
+    "cornersPx": [
+     [
+      64.6,
+      253
+     ],
+     [
+      333.4,
+      253
+     ],
+     [
+      333.4,
+      275.1
+     ],
+     [
+      64.6,
+      275.1
+     ]
+    ]
+   }
+  ],
+  "note": "local x = -(screen right): +x is the left of the picture at dir 4; +y the front (the road side); the pivot is the building’s centre on the ground",
+  "px": {
+   "door": [
+    199,
+    374.8
+   ],
+   "threshold": [
+    199,
+    346.5
+   ],
+   "bayDoor": [
+    455,
+    381
+   ],
+   "seller": [
+    106.2,
+    167.5
+   ],
+   "handover": [
+    455,
+    233.3
+   ]
+  }
+ },
+ "options": {
+  "cutaway": false,
+  "bayOpen": false
+ },
+ "light": {
+  "emitters": [
+   "lamp",
+   "win"
+  ],
+  "when": "o.lit, from the game’s lamp rule (dusk to dawn; the plant while it works)"
+ },
+ "notes": "Stand it at dir 4 with its pivot on the building’s centre: the show face is the front (south) with the showroom’s glass and the handover bay door. The name board sits on the mansard with three gooseneck lamps. o.cutaway is the walk-in floor plan (vinyl tile, the sales office, the bay’s painted handover box); the desk, the key board and the brochure rack are their own pieces.",
+ "bake": {
+  "facings": [
+   4
+  ],
+  "note": "one facing, like the fish plant and the hall: the building never turns"
+ },
+ "programme": {
+  "source": "docs/world/nmc-dealer-lot.md (envelope 36 x 28 m)",
+  "floors": 1,
+  "grossM2": 176,
+  "zones": [
+   {
+    "key": "showroom",
+    "local": {
+     "x": [
+      -3,
+      8
+     ],
+     "y": [
+      -5.5,
+      5.5
+     ]
+    },
+    "m2": 121
+   },
+   {
+    "key": "salesOffice",
+    "local": {
+     "x": [
+      4.6,
+      8
+     ],
+     "y": [
+      -5.5,
+      -1.6
+     ]
+    },
+    "m2": 13.3
+   },
+   {
+    "key": "handoverBay",
+    "local": {
+     "x": [
+      -8,
+      -3
+     ],
+     "y": [
+      -5.5,
+      5.5
+     ]
+    },
+    "m2": 55
+   }
+  ]
+ },
+ "doors": [
+  {
+   "id": "showroom",
+   "wall": "front",
+   "local": [
+    2.5,
+    5.5,
+    0
+   ],
+   "width": 1.9000000000000001
+  },
+  {
+   "id": "handoverBay",
+   "wall": "front",
+   "local": [
+    -5.5,
+    5.5,
+    0
+   ],
+   "width": 3.5999999999999996,
+   "kind": "overhead door, drive-through for a handover"
+  }
+ ]
+}

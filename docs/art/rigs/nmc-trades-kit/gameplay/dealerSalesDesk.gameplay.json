@@ -1,0 +1,212 @@
+{
+ "schema": "hidden-harbours/nmc-set-piece@1",
+ "generatedBy": "nmc-trades-kit via NmcFishPlant 1.0.0",
+ "key": "dealerSalesDesk",
+ "id": "prop.nmc_dealer_sales_desk",
+ "name": "The sales desk (desk, terminal, three chairs)",
+ "defType": "SetPieceDef",
+ "scene": null,
+ "units": "metres, the piece’s own frame: +x right, +y the show face, +z up from its ground point (the pivot)",
+ "bounds": {
+  "x": [
+   -0.82,
+   0.82
+  ],
+  "y": [
+   -1.135,
+   1.2
+  ],
+  "z": [
+   0,
+   1.13
+  ]
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "floor",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -0.85,
+     -0.42
+    ],
+    [
+     0.85,
+     -0.42
+    ],
+    [
+     0.85,
+     0.42
+    ],
+    [
+     -0.85,
+     0.42
+    ]
+   ]
+  }
+ ],
+ "facings": [
+  {
+   "dir": 0,
+   "showFaces": "N",
+   "bearingDeg": 0,
+   "cameraSees": "its back"
+  },
+  {
+   "dir": 1,
+   "showFaces": "NW",
+   "bearingDeg": 315,
+   "cameraSees": "its back"
+  },
+  {
+   "dir": 2,
+   "showFaces": "W",
+   "bearingDeg": 270,
+   "cameraSees": "the show face, edge-on or at a diagonal"
+  },
+  {
+   "dir": 3,
+   "showFaces": "SW",
+   "bearingDeg": 225,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 4,
+   "showFaces": "S",
+   "bearingDeg": 180,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 5,
+   "showFaces": "SE",
+   "bearingDeg": 135,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 6,
+   "showFaces": "E",
+   "bearingDeg": 90,
+   "cameraSees": "the show face, edge-on or at a diagonal"
+  },
+  {
+   "dir": 7,
+   "showFaces": "NE",
+   "bearingDeg": 45,
+   "cameraSees": "its back"
+  }
+ ],
+ "cells": [
+  {
+   "dir": 0,
+   "w": 60,
+   "h": 78,
+   "pivot": [
+    30,
+    50
+   ]
+  },
+  {
+   "dir": 1,
+   "w": 80,
+   "h": 74,
+   "pivot": [
+    45,
+    52
+   ]
+  },
+  {
+   "dir": 2,
+   "w": 82,
+   "h": 59,
+   "pivot": [
+    42,
+    39
+   ]
+  },
+  {
+   "dir": 3,
+   "w": 80,
+   "h": 79,
+   "pivot": [
+    45,
+    49
+   ]
+  },
+  {
+   "dir": 4,
+   "w": 60,
+   "h": 80,
+   "pivot": [
+    30,
+    52
+   ]
+  },
+  {
+   "dir": 5,
+   "w": 80,
+   "h": 79,
+   "pivot": [
+    34,
+    49
+   ]
+  },
+  {
+   "dir": 6,
+   "w": 82,
+   "h": 60,
+   "pivot": [
+    40,
+    40
+   ]
+  },
+  {
+   "dir": 7,
+   "w": 80,
+   "h": 75,
+   "pivot": [
+    34,
+    52
+   ]
+  }
+ ],
+ "anchors": {
+  "seller": [
+   0,
+   -0.85,
+   0
+  ],
+  "buyers": [
+   [
+    -0.42,
+    0.94,
+    0
+   ],
+   [
+    0.42,
+    0.94,
+    0
+   ]
+  ],
+  "note": "the seller sits at -y facing +y; the buyers sit at +y",
+  "px": {
+   "seller": [
+    30,
+    34.5
+   ]
+  }
+ },
+ "options": {},
+ "light": {
+  "emitters": [
+   "win"
+  ],
+  "when": "o.lit, from the game’s lamp rule (dusk to dawn; the plant while it works)"
+ },
+ "notes": "The sales desk in the showroom (or the sales office): the seller behind it at -y, two buyers’ chairs in front. The terminal’s screen glows with o.lit.",
+ "bake": {
+  "facings": "all"
+ }
+}

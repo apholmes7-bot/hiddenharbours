@@ -1,0 +1,194 @@
+{
+ "schema": "hidden-harbours/nmc-set-piece@1",
+ "generatedBy": "nmc-trades-kit via NmcFishPlant 1.0.0",
+ "key": "industrialTyreStack",
+ "id": "prop.nmc_industrial_tyre_stack",
+ "name": "Tyre stacks",
+ "defType": "SetPieceDef",
+ "scene": null,
+ "units": "metres, the piece’s own frame: +x right, +y the show face, +z up from its ground point (the pivot)",
+ "bounds": {
+  "x": [
+   -2.032,
+   1.277
+  ],
+  "y": [
+   -0.492,
+   0.79
+  ],
+  "z": [
+   0,
+   1.715
+  ]
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -1.8,
+     -0.7
+    ],
+    [
+     1.4,
+     -0.7
+    ],
+    [
+     1.4,
+     0.9
+    ],
+    [
+     -1.8,
+     0.9
+    ]
+   ]
+  }
+ ],
+ "facings": [
+  {
+   "dir": 0,
+   "showFaces": "N",
+   "bearingDeg": 0,
+   "cameraSees": "its back"
+  },
+  {
+   "dir": 1,
+   "showFaces": "NW",
+   "bearingDeg": 315,
+   "cameraSees": "its back"
+  },
+  {
+   "dir": 2,
+   "showFaces": "W",
+   "bearingDeg": 270,
+   "cameraSees": "the show face, edge-on or at a diagonal"
+  },
+  {
+   "dir": 3,
+   "showFaces": "SW",
+   "bearingDeg": 225,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 4,
+   "showFaces": "S",
+   "bearingDeg": 180,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 5,
+   "showFaces": "SE",
+   "bearingDeg": 135,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 6,
+   "showFaces": "E",
+   "bearingDeg": 90,
+   "cameraSees": "the show face, edge-on or at a diagonal"
+  },
+  {
+   "dir": 7,
+   "showFaces": "NE",
+   "bearingDeg": 45,
+   "cameraSees": "its back"
+  }
+ ],
+ "cells": [
+  {
+   "dir": 0,
+   "w": 113,
+   "h": 64,
+   "pivot": [
+    69,
+    50
+   ]
+  },
+  {
+   "dir": 1,
+   "w": 86,
+   "h": 92,
+   "pivot": [
+    49,
+    61
+   ]
+  },
+  {
+   "dir": 2,
+   "w": 49,
+   "h": 98,
+   "pivot": [
+    29,
+    65
+   ]
+  },
+  {
+   "dir": 3,
+   "w": 99,
+   "h": 83,
+   "pivot": [
+    39,
+    59
+   ]
+  },
+  {
+   "dir": 4,
+   "w": 113,
+   "h": 75,
+   "pivot": [
+    44,
+    55
+   ]
+  },
+  {
+   "dir": 5,
+   "w": 86,
+   "h": 99,
+   "pivot": [
+    36,
+    73
+   ]
+  },
+  {
+   "dir": 6,
+   "w": 49,
+   "h": 106,
+   "pivot": [
+    19,
+    77
+   ]
+  },
+  {
+   "dir": 7,
+   "w": 99,
+   "h": 90,
+   "pivot": [
+    60,
+    66
+   ]
+  }
+ ],
+ "anchors": {
+  "use": [
+   0,
+   1.2,
+   0
+  ],
+  "px": {
+   "use": [
+    44,
+    79.7
+   ]
+  }
+ },
+ "options": {},
+ "light": null,
+ "notes": "Used and new rubber by the shed: a stack of truck tyres, a stack of car tyres, a tractor tyre on its tread.",
+ "bake": {
+  "facings": "all"
+ }
+}

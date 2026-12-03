@@ -1,0 +1,380 @@
+{
+ "schema": "hidden-harbours/nmc-set-piece@1",
+ "generatedBy": "nmc-trades-kit via NmcFishPlant 1.0.0",
+ "key": "gymHall",
+ "id": "structure.nmc_gym_hall",
+ "name": "The gym (a plain hall)",
+ "defType": "SetPieceDef",
+ "scene": null,
+ "units": "metres, the piece’s own frame: +x right, +y the show face, +z up from its ground point (the pivot)",
+ "bounds": {
+  "x": [
+   -8.4,
+   8.4
+  ],
+  "y": [
+   -6.4,
+   7.75
+  ],
+  "z": [
+   0,
+   6.55
+  ]
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -8,
+     -6
+    ],
+    [
+     8,
+     -6
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     -8,
+     6
+    ]
+   ]
+  }
+ ],
+ "facings": [
+  {
+   "dir": 0,
+   "showFaces": "N",
+   "bearingDeg": 0,
+   "cameraSees": "its back"
+  },
+  {
+   "dir": 1,
+   "showFaces": "NW",
+   "bearingDeg": 315,
+   "cameraSees": "its back"
+  },
+  {
+   "dir": 2,
+   "showFaces": "W",
+   "bearingDeg": 270,
+   "cameraSees": "the show face, edge-on or at a diagonal"
+  },
+  {
+   "dir": 3,
+   "showFaces": "SW",
+   "bearingDeg": 225,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 4,
+   "showFaces": "S",
+   "bearingDeg": 180,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 5,
+   "showFaces": "SE",
+   "bearingDeg": 135,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 6,
+   "showFaces": "E",
+   "bearingDeg": 90,
+   "cameraSees": "the show face, edge-on or at a diagonal"
+  },
+  {
+   "dir": 7,
+   "showFaces": "NE",
+   "bearingDeg": 45,
+   "cameraSees": "its back"
+  }
+ ],
+ "cells": [
+  {
+   "dir": 0,
+   "w": 545,
+   "h": 379,
+   "pivot": [
+    272,
+    248
+   ]
+  },
+  {
+   "dir": 1,
+   "w": 681,
+   "h": 543,
+   "pivot": [
+    342,
+    331
+   ]
+  },
+  {
+   "dir": 2,
+   "w": 460,
+   "h": 495,
+   "pivot": [
+    251,
+    323
+   ]
+  },
+  {
+   "dir": 3,
+   "w": 681,
+   "h": 541,
+   "pivot": [
+    342,
+    329
+   ]
+  },
+  {
+   "dir": 4,
+   "w": 545,
+   "h": 409,
+   "pivot": [
+    272,
+    246
+   ]
+  },
+  {
+   "dir": 5,
+   "w": 681,
+   "h": 541,
+   "pivot": [
+    338,
+    329
+   ]
+  },
+  {
+   "dir": 6,
+   "w": 460,
+   "h": 495,
+   "pivot": [
+    208,
+    323
+   ]
+  },
+  {
+   "dir": 7,
+   "w": 681,
+   "h": 543,
+   "pivot": [
+    338,
+    331
+   ]
+  }
+ ],
+ "anchors": {
+  "door": [
+   0,
+   7.2,
+   0
+  ],
+  "threshold": [
+   0,
+   6,
+   0.3
+  ],
+  "desk": [
+   -2.6,
+   3.2,
+   0.3
+  ],
+  "changingDoor": [
+   4,
+   2.35,
+   0.3
+  ],
+  "showerDoor": [
+   6.1,
+   -1,
+   0.3
+  ],
+  "lights": [
+   {
+    "id": "light.gym_sign_w",
+    "at": [
+     1.6,
+     6.62,
+     3.76
+    ],
+    "kind": "gooseneck over the wall sign and the door",
+    "castsShadows": true,
+    "atPx": [
+     220.8,
+     290
+    ]
+   },
+   {
+    "id": "light.gym_sign_e",
+    "at": [
+     -1.6,
+     6.62,
+     3.76
+    ],
+    "kind": "gooseneck over the wall sign and the door",
+    "castsShadows": true,
+    "atPx": [
+     323.2,
+     290
+    ]
+   }
+  ],
+  "words": [
+   {
+    "id": "words.nmc_gym",
+    "text": "",
+    "corners": [
+     [
+      2.5,
+      6.096,
+      3.58
+     ],
+     [
+      -2.5,
+      6.096,
+      3.58
+     ],
+     [
+      -2.5,
+      6.096,
+      3
+     ],
+     [
+      2.5,
+      6.096,
+      3
+     ]
+    ],
+    "note": "the gym’s sign over the door; blank in pictures",
+    "cornersPx": [
+     [
+      192,
+      283.6
+     ],
+     [
+      352,
+      283.6
+     ],
+     [
+      352,
+      297.8
+     ],
+     [
+      192,
+      297.8
+     ]
+    ]
+   }
+  ],
+  "note": "+x is the left of the picture at dir 4; the training floor is x [-8, 4], the changing room and showers x [4, 8]",
+  "px": {
+   "door": [
+    272,
+    394.1
+   ],
+   "threshold": [
+    272,
+    362.1
+   ],
+   "desk": [
+    355.2,
+    304.5
+   ],
+   "changingDoor": [
+    144,
+    287
+   ],
+   "showerDoor": [
+    76.8,
+    218.1
+   ]
+  }
+ },
+ "options": {
+  "cutaway": false
+ },
+ "light": {
+  "emitters": [
+   "lamp",
+   "win"
+  ],
+  "when": "o.lit, from the game’s lamp rule (dusk to dawn; the plant while it works)"
+ },
+ "notes": "Stand it at dir 4 on its centre: the front shows the double door under the wall sign and its two goosenecks, three high windows each side. o.cutaway is the floor plan: the training floor (12 x 12 m of rubber), the changing room (lino) and the showers (tile) behind a partition, the front desk inside the door.",
+ "bake": {
+  "facings": [
+   4
+  ],
+  "note": "one facing: the hall never turns"
+ },
+ "programme": {
+  "source": "owner ask 2026-11-15 and this pass; docs/world/nmc-gym.md (the hall back-room option)",
+  "floors": 1,
+  "grossM2": 192,
+  "zones": [
+   {
+    "key": "training",
+    "local": {
+     "x": [
+      -8,
+      4
+     ],
+     "y": [
+      -6,
+      6
+     ]
+    },
+    "m2": 144
+   },
+   {
+    "key": "changing",
+    "local": {
+     "x": [
+      4,
+      8
+     ],
+     "y": [
+      -1,
+      6
+     ]
+    },
+    "m2": 28
+   },
+   {
+    "key": "showers",
+    "local": {
+     "x": [
+      4,
+      8
+     ],
+     "y": [
+      -6,
+      -1
+     ]
+    },
+    "m2": 20
+   }
+  ]
+ },
+ "doors": [
+  {
+   "id": "front",
+   "wall": "front",
+   "local": [
+    0,
+    6,
+    0
+   ],
+   "width": 2
+  }
+ ]
+}

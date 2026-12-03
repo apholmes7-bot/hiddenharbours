@@ -1,0 +1,366 @@
+{
+ "schema": "hidden-harbours/nmc-set-piece@1",
+ "generatedBy": "nmc-trades-kit via NmcFishPlant 1.0.0",
+ "key": "dealerLot",
+ "id": "prop.nmc_dealer_lot",
+ "name": "The dealer’s lot (painted bays)",
+ "defType": "SetPieceDef",
+ "scene": null,
+ "units": "metres, the piece’s own frame: +x right, +y the show face, +z up from its ground point (the pivot)",
+ "bounds": {
+  "x": [
+   -13.5,
+   13.5
+  ],
+  "y": [
+   -8.6,
+   8.6
+  ],
+  "z": [
+   0,
+   0.15
+  ]
+ },
+ "layer": "ground",
+ "walk": "walkable",
+ "mount": "ground",
+ "colliders": [],
+ "facings": [
+  {
+   "dir": 0,
+   "showFaces": "N",
+   "bearingDeg": 0,
+   "cameraSees": "its back"
+  },
+  {
+   "dir": 1,
+   "showFaces": "NW",
+   "bearingDeg": 315,
+   "cameraSees": "its back"
+  },
+  {
+   "dir": 2,
+   "showFaces": "W",
+   "bearingDeg": 270,
+   "cameraSees": "the show face, edge-on or at a diagonal"
+  },
+  {
+   "dir": 3,
+   "showFaces": "SW",
+   "bearingDeg": 225,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 4,
+   "showFaces": "S",
+   "bearingDeg": 180,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 5,
+   "showFaces": "SE",
+   "bearingDeg": 135,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 6,
+   "showFaces": "E",
+   "bearingDeg": 90,
+   "cameraSees": "the show face, edge-on or at a diagonal"
+  },
+  {
+   "dir": 7,
+   "showFaces": "NE",
+   "bearingDeg": 45,
+   "cameraSees": "its back"
+  }
+ ],
+ "cells": [
+  {
+   "dir": 0,
+   "w": 871,
+   "h": 365,
+   "pivot": [
+    435,
+    184
+   ]
+  },
+  {
+   "dir": 1,
+   "w": 1008,
+   "h": 654,
+   "pivot": [
+    504,
+    329
+   ]
+  },
+  {
+   "dir": 2,
+   "w": 558,
+   "h": 567,
+   "pivot": [
+    279,
+    285
+   ]
+  },
+  {
+   "dir": 3,
+   "w": 1008,
+   "h": 654,
+   "pivot": [
+    504,
+    329
+   ]
+  },
+  {
+   "dir": 4,
+   "w": 872,
+   "h": 365,
+   "pivot": [
+    436,
+    184
+   ]
+  },
+  {
+   "dir": 5,
+   "w": 1008,
+   "h": 654,
+   "pivot": [
+    504,
+    329
+   ]
+  },
+  {
+   "dir": 6,
+   "w": 558,
+   "h": 567,
+   "pivot": [
+    279,
+    285
+   ]
+  },
+  {
+   "dir": 7,
+   "w": 1008,
+   "h": 654,
+   "pivot": [
+    504,
+    329
+   ]
+  }
+ ],
+ "anchors": {
+  "bays": [
+   {
+    "row": "back",
+    "k": 0,
+    "centre": [
+     -11.2,
+     -5.6000000000000005,
+     0
+    ],
+    "faces": "aisle (+y)"
+   },
+   {
+    "row": "back",
+    "k": 1,
+    "centre": [
+     -8.4,
+     -5.6000000000000005,
+     0
+    ],
+    "faces": "aisle (+y)"
+   },
+   {
+    "row": "back",
+    "k": 2,
+    "centre": [
+     -5.6,
+     -5.6000000000000005,
+     0
+    ],
+    "faces": "aisle (+y)"
+   },
+   {
+    "row": "back",
+    "k": 3,
+    "centre": [
+     -2.800000000000001,
+     -5.6000000000000005,
+     0
+    ],
+    "faces": "aisle (+y)"
+   },
+   {
+    "row": "back",
+    "k": 4,
+    "centre": [
+     -4.440892098500626e-16,
+     -5.6000000000000005,
+     0
+    ],
+    "faces": "aisle (+y)"
+   },
+   {
+    "row": "back",
+    "k": 5,
+    "centre": [
+     2.8000000000000003,
+     -5.6000000000000005,
+     0
+    ],
+    "faces": "aisle (+y)"
+   },
+   {
+    "row": "back",
+    "k": 6,
+    "centre": [
+     5.599999999999998,
+     -5.6000000000000005,
+     0
+    ],
+    "faces": "aisle (+y)"
+   },
+   {
+    "row": "back",
+    "k": 7,
+    "centre": [
+     8.399999999999999,
+     -5.6000000000000005,
+     0
+    ],
+    "faces": "aisle (+y)"
+   },
+   {
+    "row": "back",
+    "k": 8,
+    "centre": [
+     11.2,
+     -5.6000000000000005,
+     0
+    ],
+    "faces": "aisle (+y)"
+   },
+   {
+    "row": "front",
+    "k": 0,
+    "centre": [
+     -11.2,
+     5.6000000000000005,
+     0
+    ],
+    "faces": "road (+y)"
+   },
+   {
+    "row": "front",
+    "k": 1,
+    "centre": [
+     -8.4,
+     5.6000000000000005,
+     0
+    ],
+    "faces": "road (+y)"
+   },
+   {
+    "row": "front",
+    "k": 2,
+    "centre": [
+     -5.6,
+     5.6000000000000005,
+     0
+    ],
+    "faces": "road (+y)"
+   },
+   {
+    "row": "front",
+    "k": 3,
+    "centre": [
+     -2.800000000000001,
+     5.6000000000000005,
+     0
+    ],
+    "faces": "road (+y)"
+   },
+   {
+    "row": "front",
+    "k": 4,
+    "centre": [
+     -4.440892098500626e-16,
+     5.6000000000000005,
+     0
+    ],
+    "faces": "road (+y)"
+   },
+   {
+    "row": "front",
+    "k": 5,
+    "centre": [
+     2.8000000000000003,
+     5.6000000000000005,
+     0
+    ],
+    "faces": "road (+y)"
+   },
+   {
+    "row": "front",
+    "k": 6,
+    "centre": [
+     5.599999999999998,
+     5.6000000000000005,
+     0
+    ],
+    "faces": "road (+y)"
+   },
+   {
+    "row": "front",
+    "k": 7,
+    "centre": [
+     8.399999999999999,
+     5.6000000000000005,
+     0
+    ],
+    "faces": "road (+y)"
+   },
+   {
+    "row": "front",
+    "k": 8,
+    "centre": [
+     11.2,
+     5.6000000000000005,
+     0
+    ],
+    "faces": "road (+y)"
+   }
+  ],
+  "aisle": [
+   0,
+   0,
+   0
+  ],
+  "roadEdge": [
+   0,
+   8.6,
+   0
+  ],
+  "note": "eighteen bays 2.8 x 5.6 m; nine machines on display (nmc-dealer-lot.md), the rest staging or customers",
+  "px": {
+   "aisle": [
+    436,
+    184
+   ],
+   "roadEdge": [
+    436,
+    360.9
+   ]
+  }
+ },
+ "options": {},
+ "light": null,
+ "notes": "Flat ground paint and a 0.15 m curb, laid under the vehicles; its open edge (+y) meets the road. Bay centres are in anchors().bays for the display slots.",
+ "bake": {
+  "facings": [
+   4
+  ],
+  "note": "ground paint: stands with the showroom at dir 4"
+ }
+}
