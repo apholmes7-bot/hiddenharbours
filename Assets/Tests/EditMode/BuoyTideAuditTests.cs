@@ -11,8 +11,8 @@ using Object = UnityEngine.Object;
 namespace HiddenHarbours.Tests.EditMode
 {
     /// <summary>Known-defect witnesses, not an approved new look. The explicit acceptance cases are
-    /// intentionally red until a separately reviewed tide integration lands. The normal cases report the
-    /// shipped omission so CI can distinguish a changed premise from an unexecuted acceptance case.</summary>
+    /// intentionally red until a separately reviewed tide integration lands. Defect witnesses are also
+    /// explicit: the normal suite must not require the shipped omission to remain unfixed.</summary>
     public sealed class BuoyTideAuditTests
     {
         sealed class HeldClock : IGameClock
@@ -113,6 +113,7 @@ namespace HiddenHarbours.Tests.EditMode
 
         [TestCase(false)]
         [TestCase(true)]
+        [Explicit("Defect witness only: zero tide rise is not the wanted contract. See docs/design/buoy-tide-proposal.md; use the acceptance case when the tide ride is integrated.")]
         public void ShippedTick_DoesNotLiftTheBuoy_WhenTheTideChanges(bool eastCardinal)
         {
             float rise = ObserveRise(eastCardinal);
