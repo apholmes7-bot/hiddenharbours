@@ -37,7 +37,9 @@ namespace HiddenHarbours.Tests.RigBaking
 
         static string Num(double v) => v.ToString("R", CultureInfo.InvariantCulture);
 
-        static string ShellOpts(ShopKit.Build b) => $"Object.assign({{}},{Shell}.PRESETS['{b.Preset}'])";
+        // The build's own shell options: its preset, plus any overrides it carries (the tavern drops the
+        // preset's patio and post sign). The same literal the bake uses, so the tests bake what ships.
+        static string ShellOpts(ShopKit.Build b) => b.ShellOptionsJs(Shell);
 
         static string LevelOpts(ShopKit.Build b, string level) =>
             ShopLevelBaker.OptionsLiteral(b.Trade, level, b.Size);
@@ -225,6 +227,29 @@ namespace HiddenHarbours.Tests.RigBaking
                     Is.EqualTo(build.Size).Within(1e-9),
                     $"{build.Key}: Build.Size and the preset's size have drifted.");
             }
+        }
+
+        /// <summary>A build's shell overrides may only change keys its trade already defaults (the rig's
+        /// TYPES entry): a misspelt key is passed along, the rig ignores it, and the bake quietly keeps what it
+        /// was meant to drop. Overrides never change the trade or the size, which the shell shares with its
+        /// levels.</summary>
+        [Test]
+        public void EveryShellOverrideNamesAKeyItsTradeHas()
+        {
+            using IRigScriptHost host = WholeKit();
+
+            int checkedBuilds = 0;
+            foreach (var build in ShopKit.ShopSet)
+            {
+                if (string.IsNullOrEmpty(build.ShellOverrides)) continue;
+                checkedBuilds++;
+                string bad = host.EvaluateString(
+                    $"(function(){{var t={Shell}.TYPES['{build.Trade}'],o={build.ShellOverrides},b=[];" +
+                    "for(var k in o){if(!(k in t)||k==='type'||k==='size')b.push(k);}return b.join(',');})()");
+                Assert.That(bad, Is.Empty,
+                    $"{build.Key}: override key(s) '{bad}' are not keys of trade '{build.Trade}'.");
+            }
+            Assert.That(checkedBuilds, Is.GreaterThan(0), "no build carries overrides: the check checked nothing.");
         }
 
         /// <summary>The shell and every level of a build must resolve the SAME footprint — the kit's

@@ -1,0 +1,338 @@
+fileFormatVersion: 2
+guid: 0895c321d16019741a9b95703cee7b3f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3210884307823002997
+    second: ShopLevel_tavern_ground_0
+  - first:
+      213: -6010003678016576239
+    second: ShopLevel_tavern_ground_1
+  - first:
+      213: -692946448025161224
+    second: ShopLevel_tavern_ground_2
+  - first:
+      213: -2008632767389930730
+    second: ShopLevel_tavern_ground_3
+  - first:
+      213: -2421585636751360041
+    second: ShopLevel_tavern_ground_4
+  - first:
+      213: 80673290334775681
+    second: ShopLevel_tavern_ground_5
+  - first:
+      213: 9160400700408616206
+    second: ShopLevel_tavern_ground_6
+  - first:
+      213: 4187905636812350896
+    second: ShopLevel_tavern_ground_7
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ShopLevel_tavern_ground_d0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 553
+        width: 664
+        height: 553
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3851718}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df9c035df7dd05f4aabb74b6764317ef
+      internalID: -1346395629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShopLevel_tavern_ground_d1
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 553
+        width: 664
+        height: 553
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3851718}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e7a280e954bed04f86536a887fdfd28
+      internalID: -1759737258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShopLevel_tavern_ground_d2
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 553
+        width: 664
+        height: 553
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3851718}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 327a2f4d673bce546a7eb42a72c694e4
+      internalID: -1177171144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShopLevel_tavern_ground_d3
+      rect:
+        serializedVersion: 2
+        x: 1992
+        y: 553
+        width: 664
+        height: 553
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3851718}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba5e700ec3f839540a953ba01172d96d
+      internalID: 2045865850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShopLevel_tavern_ground_d4
+      rect:
+        serializedVersion: 2
+        x: 2656
+        y: 553
+        width: 664
+        height: 553
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3851718}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56e842c162a449d4b84b8864bd54826c
+      internalID: -114319797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShopLevel_tavern_ground_d5
+      rect:
+        serializedVersion: 2
+        x: 3320
+        y: 553
+        width: 664
+        height: 553
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3851718}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd56c2f6912d20b40b8bebb6bf0fc2b2
+      internalID: 21982385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShopLevel_tavern_ground_d6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 664
+        height: 553
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3851718}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b24912f17b1992428bf98b375e4806d
+      internalID: -2054672900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShopLevel_tavern_ground_d7
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 0
+        width: 664
+        height: 553
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3851718}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db0f206be0969c042a32796f944c6fdd
+      internalID: -1381470788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 81f57fc9fdc613e40ab741706fa34093
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ShopLevel_tavern_ground_d0: -1346395629
+      ShopLevel_tavern_ground_d1: -1759737258
+      ShopLevel_tavern_ground_d2: -1177171144
+      ShopLevel_tavern_ground_d3: 2045865850
+      ShopLevel_tavern_ground_d4: -114319797
+      ShopLevel_tavern_ground_d5: 21982385
+      ShopLevel_tavern_ground_d6: -2054672900
+      ShopLevel_tavern_ground_d7: -1381470788
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

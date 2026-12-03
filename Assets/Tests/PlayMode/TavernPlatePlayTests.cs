@@ -1,0 +1,205 @@
+using System.Collections;
+using System.Globalization;
+using System.IO;
+using System.Reflection;
+using HiddenHarbours.App;
+using HiddenHarbours.Art;
+using HiddenHarbours.Core;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+using Object = UnityEngine.Object;
+
+namespace HiddenHarbours.Tests.PlayMode
+{
+    /// <summary>
+    /// <b>The St Peters tavern, photographed.</b> An evidence run only, asked for on the command line with
+    /// <c>-tavernPlates &lt;dir&gt;</c>, and skipped everywhere else (CI has no graphics device, and the plates
+    /// are for a person to look at, not a number to assert). It takes the game's own camera at the game's own
+    /// lens on the tavern's ground point: outside at midday, at dusk and at 21:00, the site overview through a
+    /// wider lens, and inside (the player stood in the taproom) empty at noon and with the evening's
+    /// villagers at 21:00. Each plate gets a sidecar naming the hour, the camera and the lens, so the
+    /// pictures can be checked against the numbers.
+    /// </summary>
+    public class TavernPlatePlayTests
+    {
+        const string Region = "StPeters";
+        const string BuildingName = "tavern";
+        const float GameLensHalfHeight = 7.03125f;
+
+        WharfNightStage _stage;
+        ISaveService _previousSave;
+        bool _capturing;
+        Behaviour _lens;
+        int _refX, _refY;
+        object _crop;
+        bool _lensEnabled;
+
+        sealed class PlateSave : ISaveService
+        {
+            public SaveData Current { get; } = new SaveData();
+            public bool GetFlag(string key) => key == ArrivalOpening.ArrivedFlagKey;
+            public void SetFlag(string key, bool value) { }
+            public void Save() { }
+        }
+
+        static string Arg(string name)
+        {
+            string[] args = System.Environment.GetCommandLineArgs();
+            int at = System.Array.IndexOf(args, name);
+            return at >= 0 && at + 1 < args.Length ? args[at + 1] : null;
+        }
+
+        [UnityTest, Timeout(600000)]
+        public IEnumerator TheTavernOutsideAndInside_AtTheHoursItKeeps()
+        {
+            WharfNightStage.RequireAGraphicsDevice();
+            string output = Arg("-tavernPlates");
+            if (output == null) Assert.Ignore("Tavern plates are an explicitly requested GPU evidence run.");
+            Assert.AreNotEqual(SaveStore.DefaultPath, SaveStore.ActivePath, "the run must not touch the player's save");
+            Directory.CreateDirectory(output);
+            _capturing = true;
+            _previousSave = GameServices.Save;
+            GameServices.Save = new PlateSave();
+
+            _stage = new WharfNightStage(Region, "TavernPlates");
+            yield return _stage.Load();
+            ShellFlow.ContinueGame();
+            foreach (var opening in Object.FindObjectsByType<ArrivalOpening>(FindObjectsSortMode.None))
+                opening.enabled = false;
+            var clock = GameServices.Clock as HiddenHarbours.Environment.GameClock;
+            if (clock == null) clock = Object.FindFirstObjectByType<HiddenHarbours.Environment.GameClock>();
+            Assert.IsNotNull(clock);
+            GameServices.Clock = clock;
+            GameServices.Config = clock.Config;
+            clock.IsPaused = true;
+            clock.IsHeld = false;
+
+            // The site survey runs before the tavern stands (no building of that name yet): it frames the
+            // candidate sites named on the command line, "x,y;x,y;...".
+            GameObject tavern = GameObject.Find(BuildingName);
+            string survey = Arg("-tavernSurvey");
+            Vector2 subject = tavern != null ? (Vector2)tavern.transform.position : new Vector2(5f, 15f);
+            Time.timeScale = 1f;
+            yield return _stage.FrameOn(subject);
+            var follow = Object.FindAnyObjectByType<CameraFollow>();
+            Assert.IsNotNull(follow);
+            follow.enabled = false;
+            _lens = _stage.Camera.GetComponent("PixelPerfectCamera") as Behaviour;
+            Assert.IsNotNull(_lens);
+            _refX = Read<int>("refResolutionX");
+            _refY = Read<int>("refResolutionY");
+            _crop = Read<object>("cropFrame");
+            _lensEnabled = _lens.enabled;
+
+            if (survey != null)
+            {
+                yield return Lens(4f);
+                yield return Shoot(clock, output, "site-overview", new Vector2(8f, 16f), 12f);
+                yield return Lens(1f);
+                int n = 0;
+                foreach (string pair in survey.Split(';'))
+                {
+                    string[] xy = pair.Split(',');
+                    var at = new Vector2(float.Parse(xy[0], CultureInfo.InvariantCulture), float.Parse(xy[1], CultureInfo.InvariantCulture));
+                    yield return Shoot(clock, output, "site-candidate-" + (++n), at, 12f);
+                }
+                yield break;
+            }
+
+            Assert.IsNotNull(tavern, "the tavern is not standing in the scene");
+            var interior = tavern.GetComponent<HiddenHarbours.World.BuildingInterior>();
+            Assert.IsNotNull(interior, "the tavern has no seamless interior");
+            Vector2 ground = tavern.transform.position;
+            yield return Lens(1f);
+            yield return Shoot(clock, output, "outside-1200-midday", ground + new Vector2(0f, 1.5f), 12f);
+            yield return Shoot(clock, output, "outside-dusk", ground + new Vector2(0f, 1.5f), DuskHour(clock));
+            yield return Shoot(clock, output, "outside-2100-evening", ground + new Vector2(0f, 1.5f), 21f);
+            yield return Shoot(clock, output, "outside-0900-closed", ground + new Vector2(0f, 1.5f), 9f);
+            yield return Shoot(clock, output, "outside-0100-closed-night", ground + new Vector2(0f, 1.5f), 1f);
+
+            // Inside: the player stands in the taproom, so the shell comes away the way it does in play.
+            var player = GameObject.FindWithTag("Player");
+            Assert.IsNotNull(player, "no player to stand inside");
+            var body = player.GetComponent<Rigidbody2D>();
+            Vector2 inside = ground + new Vector2(0f, 0.6f);
+            if (body != null) body.position = inside;
+            player.transform.position = inside;
+            Time.timeScale = 1f;
+            for (int i = 0; i < 20; i++) yield return null;
+            yield return Shoot(clock, output, "inside-1000-empty", ground, 10f);
+            yield return Shoot(clock, output, "inside-2100-evening", ground, 21f);
+            File.WriteAllText(Path.Combine(output, "inside.txt"), "inside=" + interior.IsInside + "\n");
+        }
+
+        static float DuskHour(HiddenHarbours.Environment.GameClock clock)
+        {
+            // The sunset hour the shared sky uses: the first hour from 16:00 on that reads as night, less a
+            // quarter hour, so the plate is the last light with the windows just coming on.
+            for (float h = 16f; h < 23f; h += 0.25f)
+                if (WatchFaceState.NightAt(h)) return h + 0.25f;
+            return 19.5f;
+        }
+
+        IEnumerator Lens(float widen)
+        {
+            int referenceHeight = Mathf.RoundToInt(GameLensHalfHeight * 2f * widen * Read<int>("assetsPPU"));
+            Write("refResolutionY", referenceHeight);
+            Write("refResolutionX", Mathf.RoundToInt(referenceHeight * _stage.Camera.aspect));
+            Write("cropFrame", System.Enum.Parse(_crop.GetType(), "Letterbox"));
+            _lens.enabled = true;
+            Time.timeScale = 1f;
+            yield return null;
+            yield return null;
+        }
+
+        IEnumerator Shoot(HiddenHarbours.Environment.GameClock clock, string output, string name, Vector2 at, float hour)
+        {
+            Time.timeScale = 1f;
+            _stage.Camera.transform.position = new Vector3(at.x, at.y, _stage.Camera.transform.position.z);
+            clock.SeekTo((1.0 + hour / 24.0) * clock.Config.SecondsPerDay);
+            yield return new WaitForSeconds(0.6f);
+            Time.timeScale = 0f;
+            foreach (var cycle in Object.FindObjectsByType<DayNightController>(FindObjectsSortMode.None))
+                typeof(DayNightController).GetMethod("Tick", BindingFlags.NonPublic | BindingFlags.Instance)?.Invoke(cycle, null);
+            if (MoodGradeDirector.Instance != null) MoodGradeDirector.Instance.Tick();
+            for (int i = 0; i < 4; i++) yield return null;
+            byte[] frame = _stage.Capture();
+            var texture = new Texture2D(_stage.Width, _stage.Height, TextureFormat.RGBA32, false);
+            texture.LoadRawTextureData(frame);
+            texture.Apply();
+            File.WriteAllBytes(Path.Combine(output, name + ".png"), texture.EncodeToPNG());
+            Object.DestroyImmediate(texture);
+            Vector3 cam = _stage.Camera.transform.position;
+            File.WriteAllText(Path.Combine(output, name + ".txt"), string.Format(CultureInfo.InvariantCulture,
+                "hour={0:R}\ncameraX={1:R}\ncameraY={2:R}\northoHalfHeight={3:R}\nwidth={4}\nheight={5}\n",
+                clock.HourOfDay, cam.x, cam.y, _stage.Camera.orthographicSize, _stage.Width, _stage.Height));
+        }
+
+        T Read<T>(string property) => (T)_lens.GetType().GetProperty(property).GetValue(_lens);
+        void Write(string property, object value) => _lens.GetType().GetProperty(property).SetValue(_lens, value);
+
+        [UnityTearDown]
+        public IEnumerator Cleanup()
+        {
+            if (!_capturing) yield break;
+            if (_lens != null)
+            {
+                Write("refResolutionX", _refX);
+                Write("refResolutionY", _refY);
+                Write("cropFrame", _crop);
+                _lens.enabled = _lensEnabled;
+                _lens = null;
+            }
+            if (_stage != null) yield return _stage.TearDown();
+            _stage = null;
+            Time.timeScale = 1f;
+            LogAssert.ignoreFailingMessages = false;
+            ShellRestart.DestroyPersistentCore();
+            ShellFlow.Reset();
+            GameServices.Save = _previousSave;
+            _capturing = false;
+            yield return null;
+        }
+    }
+}
