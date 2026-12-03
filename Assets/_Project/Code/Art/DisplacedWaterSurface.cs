@@ -319,12 +319,13 @@ namespace HiddenHarbours.Art
         /// </summary>
         public void SetDisplaced(bool displaced)
         {
+            if (!DemoBuild.DevShortcutsAllowed) return;
             _displaced = displaced;
             if (!Application.isPlaying) return;
             if (displaced) Activate();
             else Deactivate();
             EventBus.Publish(new DevNotice(displaced
-                ? "Water → DISPLACED surface (ADR 0023). Press " + _toggleKey + " to flip back."
+                ? "Water → moving surface. Press " + _toggleKey + " to flip back."
                 : "Water → flat (today's look)."));
         }
 

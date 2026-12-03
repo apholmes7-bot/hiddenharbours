@@ -502,6 +502,7 @@ namespace HiddenHarbours.Art
         // the owner's "choppy/stuttery when transitioning between states": the sim may step, the surface may
         // not. Presentation only — nothing here feeds the sim or is saved (rule 5).
         private bool _targetsValid;              // a slow tick has sampled the sim at least once
+        private int _surfaceWeatherEdition;      // LocalWeather.SurfaceEdition as last sampled
         private EnvironmentSample _sample;       // the last sampled weather (the mood blend + rain read it)
         // (ADR 0027 #7, gains 2) The water type's values, folded on the slow tick and pushed every frame.
         // Sized once (rule 7): the push hands the same three arrays back each frame without allocating.
@@ -834,6 +835,13 @@ namespace HiddenHarbours.Art
             }
 
             // ---- SLOW TIER: re-read the deterministic sim + the mood anchors into the TARGETS -------------
+            // A local storm that shades the surface came on or lifted: read again now, not on the next
+            // slow tick, so its sample is not drawn on after it has gone.
+            if (_surfaceWeatherEdition != LocalWeather.SurfaceEdition)
+            {
+                _surfaceWeatherEdition = LocalWeather.SurfaceEdition;
+                _targetsValid = false;
+            }
             if (sampleSim || !_targetsValid) SampleSimTargets(env);
             // The sea-reach blend follows a tuning edit on the slow tier (no flood, no upload).
             if (sampleSim) SeaReachGlobals.RefreshBlend(this);
@@ -919,6 +927,7 @@ namespace HiddenHarbours.Art
             float rainIntensity = AmbientParticleMath.RainIntensity(
                 s.Visibility, s.SeaState01, _rainBaselineIntensity, _rainSeaStateWeight,
                 _rainVisOnset, _rainVisFull, _rainSeaOnset);
+            rainIntensity = LocalWeather.Rain(rainIntensity);   // and a local squall's own rain, as the drops do
             _mpb.SetFloat(IdRainIntensity, rainIntensity);
 
             // (ADR 0027 #7, gains 2) The water type, folded on the slow tick; a no-op for a surface that has
@@ -1090,7 +1099,7 @@ namespace HiddenHarbours.Art
         private void SampleSimTargets(IEnvironmentService env)
         {
             double now = GameServices.Clock != null ? GameServices.Clock.TotalSeconds : 0.0;
-            _sample = env.Sample();
+            _sample = LocalWeather.ShadeSurface(env.Sample());   // a local storm that asks for it is drawn too
             _targetWaterLevel = env.WaterLevelAt(now);
             _targetCurrent = _sample.CurrentVector;
             _targetWind = _sample.WindVector;
@@ -2823,6 +2832,23 @@ namespace HiddenHarbours.Art
         public static float FoamEdgeDither(float bayer01, float ditherMeters)
         {
             return (bayer01 - 0.5f) * ditherMeters;
+        }
+
+        /// <summary>
+        /// (2026-11-26, the Whelps shelf sheets) The DEPTH the shore foam band spans, the shader's
+        /// <c>foamBandDepth</c>. <c>_FoamWidth</c> is metres of water depth, so the band's width on the ground is
+        /// depth / slope: on a near-flat shelf a 0.45 m band became a sheet tens of metres across. With
+        /// <paramref name="maxGroundMetres"/> &gt; 0 the depth is capped at that many plan metres times the local
+        /// painted slope (<paramref name="shoreSlope01"/>, the shader's saturated <c>SeabedSlopeMag</c>), floored at
+        /// <paramref name="slopeFloor"/> so a flat texel run keeps a thin line. A coast steep enough that
+        /// width / slope is already inside the cap keeps its band exactly; 0 = the old depth-only band.
+        /// </summary>
+        public static float FoamBandDepth(float foamWidth, float maxGroundMetres, float shoreSlope01, float slopeFloor)
+        {
+            float depth = Mathf.Max(foamWidth, 1e-3f);
+            if (maxGroundMetres > 0f)
+                depth = Mathf.Max(Mathf.Min(depth, maxGroundMetres * Mathf.Max(shoreSlope01, Mathf.Clamp01(slopeFloor))), 1e-3f);
+            return depth;
         }
 
         // ==== Living foam: the SOFT-THRESHOLD (merge/separate) twin — pure mirror of the shader ==============

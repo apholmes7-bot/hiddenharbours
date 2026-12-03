@@ -13,7 +13,7 @@ namespace HiddenHarbours.Core
     public static class SaveMigration
     {
         /// <summary>The schema version this build writes. Bump when you add a field + a migration step.</summary>
-        public const int CurrentVersion = 25;
+        public const int CurrentVersion = 28;
 
         /// <summary>
         /// The region id Port Greywick was saved under before it was renamed Nine Mile Creek, and the id
@@ -412,6 +412,43 @@ namespace HiddenHarbours.Core
                 data.SchemaVersion = 25;
             }
 
+            // v25 -> v26: STORE PURCHASES, PAID SPECIAL ORDERS AND THE SHOPPING BAG (one bump for the three).
+            // An older game recorded none of them, so each starts empty: its shelves are what the calendar
+            // says, there is no order and no bag, and whatever he bought is simply in his supplies. Nothing
+            // is transformed and nothing else in the save moves.
+            if (data.SchemaVersion < 26)
+            {
+                data.StorePurchases = new System.Collections.Generic.List<StorePurchaseRowDto>();
+                data.SpecialOrders = new System.Collections.Generic.List<SpecialOrderDto>();
+                data.NextSpecialOrderNumber = 1;
+                data.ShoppingBags = new System.Collections.Generic.List<ShoppingBagDto>();
+                data.SchemaVersion = 26;
+            }
+
+            // v26 -> v27: CLOTHES, THE CLOTHING RACK'S SALES, SKILLS AND FITTED ROD PARTS (owner 2026-11-25:
+            // "Yes, plan v27"; ADR 0064). An older game recorded none of them, so each starts empty: he owns no
+            // garment and wears only his own outfit colours, every rack is full, every skill is at zero, and
+            // every rod carries its own line and reel. Nothing is transformed and nothing else in the save
+            // moves. Once this step has shipped, anything new is v28.
+            if (data.SchemaVersion < 27)
+            {
+                data.PlayerClothing = new System.Collections.Generic.List<PlayerClothingDto>();
+                data.ClothingRackSales = new System.Collections.Generic.List<ClothingRackSaleDto>();
+                data.PlayerSkills = new System.Collections.Generic.List<PlayerSkillDto>();
+                data.RodFittings = new System.Collections.Generic.List<RodFittingDto>();
+                data.SchemaVersion = 27;
+            }
+
+            // v27 -> v28: THE PHOTO ALBUM (owner 2026-11-26: "build the camera now with photo record added to
+            // save"; ADR 0066; each row carries one small thumbnail, owner 2026-11-26: "yes photoalbum should
+            // save small pictures as little poloraids"). An older game took no picture, so the album starts empty. Nothing is
+            // transformed and nothing else in the save moves. Once this step has shipped, anything new is v29.
+            if (data.SchemaVersion < 28)
+            {
+                data.Photos = new System.Collections.Generic.List<PhotoRecordDto>();
+                data.SchemaVersion = 28;
+            }
+
             // ---- future steps go here, each guarded by `if (data.SchemaVersion < N)` and bumping to N.
 
             // Defensive null-repair (a hand-edited or partial JSON can omit reference-typed fields).
@@ -461,6 +498,17 @@ namespace HiddenHarbours.Core
             HealV24Rows(data);
             data.StoredContainers ??= new System.Collections.Generic.List<StoredContainerDto>();
             HealStoredContainers(data.StoredContainers);
+            data.StorePurchases ??= new System.Collections.Generic.List<StorePurchaseRowDto>();
+            data.SpecialOrders ??= new System.Collections.Generic.List<SpecialOrderDto>();
+            data.ShoppingBags ??= new System.Collections.Generic.List<ShoppingBagDto>();
+            HealV26Rows(data);   // after SupplyStock's null-repair: a bag is held to what he owns
+            data.PlayerClothing ??= new System.Collections.Generic.List<PlayerClothingDto>();
+            data.ClothingRackSales ??= new System.Collections.Generic.List<ClothingRackSaleDto>();
+            data.PlayerSkills ??= new System.Collections.Generic.List<PlayerSkillDto>();
+            data.RodFittings ??= new System.Collections.Generic.List<RodFittingDto>();
+            HealV27Rows(data);
+            data.Photos ??= new System.Collections.Generic.List<PhotoRecordDto>();
+            HealPhotos(data.Photos);
             // Same defensive spirit as the null-repair above, for the one field where a zero is not a
             // value but a crash: a hand-edited JSON, or a row written by a build between the field landing
             // and this heal, would otherwise divide by it. Idempotent — after the v9 step there is nothing
@@ -637,6 +685,456 @@ namespace HiddenHarbours.Core
                 if (w == null || string.IsNullOrEmpty(w.HullId) || !w.ToWaypoint().IsValid) loran.RemoveAt(i);
             }
         }
+
+        /// <summary>
+        /// Repair the v26 rows: store purchases, special orders and shopping bags. Asset-free (no Def, no
+        /// config, no service) and idempotent. The one rule over all three: <b>a load never destroys
+        /// something the player paid for or owns</b>. A purchase row is only a note of what left a shelf, so a
+        /// bad one can go (the shelf reads a little fuller). A paid order is money, so it is kept. A bag row
+        /// only sets goods aside that are already counted in his supplies, so dropping one loses nothing.
+        /// </summary>
+        private static void HealV26Rows(SaveData data)
+        {
+            HealStorePurchases(data.StorePurchases);
+            HealSpecialOrders(data);
+            HealShoppingBags(data);
+        }
+
+        private static readonly System.Comparison<StorePurchaseRowDto> PurchaseOrder = ComparePurchases;
+
+        /// <summary>The one order purchase rows are kept and replayed in: day, seconds, shop, line.</summary>
+        private static int ComparePurchases(StorePurchaseRowDto a, StorePurchaseRowDto b)
+        {
+            int c = a.Day.CompareTo(b.Day);
+            if (c != 0) return c;
+            c = a.Seconds.CompareTo(b.Seconds);
+            if (c != 0) return c;
+            c = string.CompareOrdinal(a.ShopId, b.ShopId);
+            if (c != 0) return c;
+            return string.CompareOrdinal(a.ShelfLineId, b.ShelfLineId);
+        }
+
+        /// <summary>
+        /// Store purchases: drop a row with no shop or no line, a negative day or time, a time that is not a
+        /// finite number, or units that are zero, negative or not finite. Sort into the replay order, then
+        /// fold rows equal in shop, line, day and seconds into one (their units added, so nothing bought is
+        /// forgotten). Kept rows are not otherwise changed.
+        /// </summary>
+        private static void HealStorePurchases(System.Collections.Generic.List<StorePurchaseRowDto> rows)
+        {
+            for (int i = rows.Count - 1; i >= 0; i--)
+            {
+                StorePurchaseRowDto r = rows[i];
+                if (r == null || string.IsNullOrEmpty(r.ShopId) || string.IsNullOrEmpty(r.ShelfLineId)
+                    || r.Day < 0 || !IsFiniteNumber(r.Seconds) || r.Seconds < 0d
+                    || !IsFiniteNumber(r.Units) || r.Units <= 0d)
+                    rows.RemoveAt(i);
+            }
+            rows.Sort(PurchaseOrder);
+            for (int i = rows.Count - 1; i > 0; i--)
+            {
+                if (ComparePurchases(rows[i - 1], rows[i]) != 0) continue;
+                double sum = rows[i - 1].Units + rows[i].Units;
+                if (IsFiniteNumber(sum)) rows[i - 1].Units = sum;
+                rows.RemoveAt(i);
+            }
+        }
+
+        /// <summary>
+        /// Special orders (reserved at v26). <b>A row is dropped only when it carries nothing</b>: no money
+        /// paid on the order and no line left. Every other row is kept, whatever else is wrong with it,
+        /// because the repair cannot refund: an order with a missing id, an unknown state or no lines left
+        /// still holds what he paid, and the feature's own start-up decides what it becomes.
+        ///
+        /// <para><b>Money on a line counts as something too.</b> A line is dropped only when it is unusable
+        /// (no listing, or a count under 1) AND has no price above zero; a line he paid for stays, so it
+        /// keeps its order alive even when the order's own total reads 0. Lines for the same listing fold
+        /// into the first, counts added and prices added, so folding never changes what the lines sum to.
+        /// <b>The repair never rewrites money</b>: when the lines' prices do not add up to the order's total,
+        /// both are left exactly as they are (the total is the figure that stands; reconciling them is the
+        /// feature's work). The one exception is a negative price, on the order or on a line, which reads 0:
+        /// it would otherwise be a refund that takes money.</para>
+        ///
+        /// <para>Also inside a kept row: an unreadable or negative order time, a negative ordered day and a
+        /// negative due day read 0 (due at once, never later; the due day is never changed to fit the
+        /// ordered day); a negative count on a kept line reads 0; a state outside the
+        /// known ones reads as waiting, the one reading that can never cost him the goods. Ids are never
+        /// rewritten. The counter is held at 1 or more and above every number on any row, dropped rows
+        /// included, so no number is used twice.</para>
+        /// </summary>
+        private static void HealSpecialOrders(SaveData data)
+        {
+            System.Collections.Generic.List<SpecialOrderDto> orders = data.SpecialOrders;
+            int next = data.NextSpecialOrderNumber < 1 ? 1 : data.NextSpecialOrderNumber;
+            for (int i = 0; i < orders.Count; i++)
+            {
+                SpecialOrderDto o = orders[i];
+                if (o == null)
+                {
+                    orders.RemoveAt(i--);
+                    continue;
+                }
+                o.OrderId ??= "";
+                o.SellerId ??= "";
+                o.DeliverToId ??= "";
+                o.Lines ??= new System.Collections.Generic.List<SpecialOrderLineDto>();
+                for (int k = 0; k < o.Lines.Count; k++)
+                {
+                    SpecialOrderLineDto line = o.Lines[k];
+                    if (line != null && line.PaidPrice < 0) line.PaidPrice = 0;
+                    // A line goes only when it is unusable AND holds no money. A paid line stays, whatever
+                    // else is wrong with it: its price is the exact refund for that line.
+                    if (line == null
+                        || ((string.IsNullOrEmpty(line.ListingId) || line.Count < 1) && line.PaidPrice <= 0))
+                    {
+                        o.Lines.RemoveAt(k--);
+                        continue;
+                    }
+                    line.ListingId ??= "";
+                    if (line.Count < 0) line.Count = 0;
+                    for (int first = 0; first < k; first++)
+                    {
+                        if (!string.Equals(o.Lines[first].ListingId, line.ListingId, System.StringComparison.Ordinal))
+                            continue;
+                        o.Lines[first].Count = AddClamped(o.Lines[first].Count, line.Count);
+                        o.Lines[first].PaidPrice = AddClamped(o.Lines[first].PaidPrice, line.PaidPrice);
+                        o.Lines.RemoveAt(k--);
+                        break;
+                    }
+                }
+                if (o.PaidPrice < 0) o.PaidPrice = 0;
+                if (!IsFiniteNumber(o.OrderedAtSeconds) || o.OrderedAtSeconds < 0d) o.OrderedAtSeconds = 0d;
+                if (o.OrderedDay < 0) o.OrderedDay = 0;
+                if (o.DueDay < 0) o.DueDay = 0;
+                if (o.State < SpecialOrderDto.StateWaiting || o.State > SpecialOrderDto.StateCollected)
+                    o.State = SpecialOrderDto.StateWaiting;
+
+                int used = OrderNumberOf(o.OrderId);
+                if (used >= next && used < int.MaxValue) next = used + 1;
+
+                if (o.PaidPrice <= 0 && o.Lines.Count == 0) orders.RemoveAt(i--);
+            }
+            data.NextSpecialOrderNumber = next;
+        }
+
+        /// <summary>The n of an <c>order.&lt;seller&gt;.&lt;n&gt;</c> id: the digits after the last dot.
+        /// 0 when the id has no such number.</summary>
+        private static int OrderNumberOf(string orderId)
+        {
+            if (string.IsNullOrEmpty(orderId)) return 0;
+            int dot = orderId.LastIndexOf('.');
+            if (dot < 0 || dot == orderId.Length - 1) return 0;
+            long n = 0;
+            for (int i = dot + 1; i < orderId.Length; i++)
+            {
+                char c = orderId[i];
+                if (c < '0' || c > '9') return 0;
+                n = n * 10 + (c - '0');
+                if (n > int.MaxValue) return 0;
+            }
+            return (int)n;
+        }
+
+        /// <summary>
+        /// Shopping bags. The goods in a bag are counted in <see cref="SaveData.SupplyStock"/>, which this
+        /// never touches; a row only sets some of them aside. So every repair here errs toward "found put
+        /// away" and none can lose goods.
+        ///
+        /// <para>A bag is dropped when it has no kind, or when it was set down somewhere that is not a place
+        /// (no region, a position that is not a finite number, a storey below the ground): it could never be
+        /// found again and its goods would stay set aside for good. A bag in his hand needs no place, so its
+        /// unreadable place fields just read 0. A region no scene claims is kept: that is a content question,
+        /// and it may load later. Inside a kept bag: an item with no id or a count under 1 is dropped, items
+        /// of one kind fold into the first, and each is held to what he owns of it, less what earlier bags in
+        /// the list already hold; a bag left with nothing in it is dropped.</para>
+        /// </summary>
+        private static void HealShoppingBags(SaveData data)
+        {
+            System.Collections.Generic.List<ShoppingBagDto> bags = data.ShoppingBags;
+            var claimed = new System.Collections.Generic.Dictionary<string, int>(System.StringComparer.Ordinal);
+            for (int i = 0; i < bags.Count; i++)
+            {
+                ShoppingBagDto b = bags[i];
+                if (b == null)
+                {
+                    bags.RemoveAt(i--);
+                    continue;
+                }
+                b.BagDefId ??= "";
+                b.Region ??= "";
+                b.HullId ??= "";
+                b.Items ??= new System.Collections.Generic.List<BagItemDto>();
+
+                bool finite = IsFiniteNumber(b.PosX) && IsFiniteNumber(b.PosY);
+                if (b.Held)
+                {
+                    if (!finite) { b.PosX = 0f; b.PosY = 0f; }
+                    if (b.Level < 0) b.Level = 0;
+                }
+                bool isSomewhere = b.Held || (finite && b.Level >= 0 && b.Region.Length > 0);
+                if (b.BagDefId.Length == 0 || !isSomewhere)
+                {
+                    bags.RemoveAt(i--);
+                    continue;
+                }
+
+                for (int k = 0; k < b.Items.Count; k++)
+                {
+                    BagItemDto item = b.Items[k];
+                    if (item == null || string.IsNullOrEmpty(item.SupplyId) || item.Count < 1)
+                    {
+                        b.Items.RemoveAt(k--);
+                        continue;
+                    }
+                    for (int first = 0; first < k; first++)
+                    {
+                        if (!string.Equals(b.Items[first].SupplyId, item.SupplyId, System.StringComparison.Ordinal))
+                            continue;
+                        b.Items[first].Count = AddClamped(b.Items[first].Count, item.Count);
+                        b.Items.RemoveAt(k--);
+                        break;
+                    }
+                }
+                for (int k = 0; k < b.Items.Count; k++)
+                {
+                    BagItemDto item = b.Items[k];
+                    claimed.TryGetValue(item.SupplyId, out int taken);
+                    int free = OwnedSupply(data, item.SupplyId) - taken;
+                    if (item.Count > free) item.Count = free;
+                    if (item.Count < 1)
+                    {
+                        b.Items.RemoveAt(k--);
+                        continue;
+                    }
+                    claimed[item.SupplyId] = taken + item.Count;
+                }
+                if (b.Items.Count == 0) bags.RemoveAt(i--);
+            }
+        }
+
+        /// <summary>How many of a supply the save holds (the first row for the id, the way the supply locker
+        /// reads it). Read straight from the list on purpose: the repair must see what he OWNS, whatever a
+        /// bag sets aside.</summary>
+        private static int OwnedSupply(SaveData data, string supplyId)
+        {
+            System.Collections.Generic.List<SupplyStock> stock = data.SupplyStock;
+            for (int i = 0; i < stock.Count; i++)
+                if (stock[i].SupplyId == supplyId) return stock[i].Count > 0 ? stock[i].Count : 0;
+            return 0;
+        }
+
+        /// <summary>
+        /// The v27 rows' load repair: asset-free (it has no garment or skill content to ask) and idempotent.
+        /// It never takes away something he owns or has earned.
+        /// </summary>
+        private static void HealV27Rows(SaveData data)
+        {
+            HealPlayerClothing(data.PlayerClothing);
+            HealClothingRackSales(data.ClothingRackSales);
+            HealPlayerSkills(data.PlayerSkills);
+            HealRodFittings(data.RodFittings);
+        }
+
+        /// <summary>
+        /// The v28 album's load repair: asset-free and idempotent. A null picture, or a subject with no id, is
+        /// dropped, and so is a picture left with no subject (a picture of nothing is never kept). An empty
+        /// player key means the local player; a null region reads empty; a negative or non-finite time reads
+        /// 0; a count under 1 reads 1; a pose out of range reads the least picture (Diving) rather than a
+        /// better one; scores are held to 0..100 (a saved score is otherwise kept as written); a thumbnail
+        /// that does not decode reads empty (the picture is kept, its Polaroid drawn blank).
+        /// A number under 1, or one already used by an earlier row, is given the next free number, and the
+        /// album is kept in number order. Ids are never rewritten, known or not.
+        /// </summary>
+        private static void HealPhotos(System.Collections.Generic.List<PhotoRecordDto> rows)
+        {
+            for (int i = rows.Count - 1; i >= 0; i--)
+            {
+                PhotoRecordDto p = rows[i];
+                if (p == null) { rows.RemoveAt(i); continue; }
+                p.PlayerKey = SavePlayerKeys.Normalise(p.PlayerKey);
+                p.RegionId ??= "";
+                if (double.IsNaN(p.GameTimeSeconds) || double.IsInfinity(p.GameTimeSeconds) || p.GameTimeSeconds < 0d)
+                    p.GameTimeSeconds = 0d;
+                p.Subjects ??= new System.Collections.Generic.List<PhotoSubjectDto>();
+                for (int s = p.Subjects.Count - 1; s >= 0; s--)
+                {
+                    PhotoSubjectDto sub = p.Subjects[s];
+                    if (sub == null || string.IsNullOrEmpty(sub.SubjectId)) { p.Subjects.RemoveAt(s); continue; }
+                    if (sub.Count < 1) sub.Count = 1;
+                    if (sub.Pose < (int)WildlifePose.Resting || sub.Pose > (int)WildlifePose.Diving)
+                        sub.Pose = (int)WildlifePose.Diving;
+                    sub.Score = System.Math.Clamp(sub.Score, 0, 100);
+                }
+                if (p.Subjects.Count == 0) { rows.RemoveAt(i); continue; }
+                p.Score = System.Math.Clamp(p.Score, 0, 100);
+                // The little picture: one that does not decode is cleared, never the record it belongs to.
+                if (p.Thumbnail == null || (p.Thumbnail.Length > 0 && !PhotoThumbnail.IsValid(p.Thumbnail)))
+                    p.Thumbnail = "";
+            }
+
+            // Numbers: the first row to hold a number keeps it; a repeat or a non-positive one is renumbered
+            // past every number in the album, in row order.
+            int max = 0;
+            for (int i = 0; i < rows.Count; i++) if (rows[i].Number > max) max = rows[i].Number;
+            for (int i = 0; i < rows.Count; i++)
+            {
+                bool taken = rows[i].Number < 1;
+                for (int j = 0; j < i && !taken; j++) taken = rows[j].Number == rows[i].Number;
+                if (taken) rows[i].Number = ++max;
+            }
+            // Stable insertion sort by number (a list already in order is untouched).
+            for (int a = 1; a < rows.Count; a++)
+            {
+                PhotoRecordDto x = rows[a];
+                int b = a - 1;
+                while (b >= 0 && rows[b].Number > x.Number) { rows[b + 1] = rows[b]; b--; }
+                rows[b + 1] = x;
+            }
+        }
+
+        /// <summary>
+        /// Rod fittings: drop a null row or one with no rod; an empty player key means the local player; a null
+        /// part id reads empty (the rod's own part). Two rows for one player and rod fold into the first: it
+        /// stands, and a later one only fills a part the first leaves at default, so no part he chose is lost.
+        /// A row left with both parts at default is dropped (it means the same as no row). Part ids are never
+        /// rewritten, known or not.
+        /// </summary>
+        private static void HealRodFittings(System.Collections.Generic.List<RodFittingDto> rows)
+        {
+            for (int i = rows.Count - 1; i >= 0; i--)
+            {
+                RodFittingDto r = rows[i];
+                if (r == null || string.IsNullOrEmpty(r.RodKey)) { rows.RemoveAt(i); continue; }
+                r.PlayerKey = SavePlayerKeys.Normalise(r.PlayerKey);
+                r.LineId ??= "";
+                r.ReelId ??= "";
+            }
+            // Walk forward so a later duplicate folds into the first row, in order.
+            for (int i = 1; i < rows.Count; i++)
+            {
+                for (int j = 0; j < i; j++)
+                {
+                    if (!string.Equals(rows[j].PlayerKey, rows[i].PlayerKey, System.StringComparison.Ordinal)
+                        || !string.Equals(rows[j].RodKey, rows[i].RodKey, System.StringComparison.Ordinal))
+                        continue;
+                    if (rows[j].LineId.Length == 0) rows[j].LineId = rows[i].LineId;
+                    if (rows[j].ReelId.Length == 0) rows[j].ReelId = rows[i].ReelId;
+                    rows.RemoveAt(i);
+                    i--;
+                    break;
+                }
+            }
+            for (int i = rows.Count - 1; i >= 0; i--)
+                if (rows[i].LineId.Length == 0 && rows[i].ReelId.Length == 0) rows.RemoveAt(i);
+        }
+
+        /// <summary>
+        /// Clothes: drop a null row; an empty player key means the local player; drop empty ids and repeats
+        /// in both lists; a worn garment missing from what he owns is added to it (he was wearing it); rows
+        /// for one player fold into the first, their lists joined in order. A row with both lists empty is
+        /// kept as it is. Ids are never rewritten and no garment is dropped for being unknown: the save has
+        /// no content to know it by, and the wardrobe skips an id it cannot find.
+        /// </summary>
+        private static void HealPlayerClothing(System.Collections.Generic.List<PlayerClothingDto> rows)
+        {
+            for (int i = rows.Count - 1; i >= 0; i--)
+                if (rows[i] == null) rows.RemoveAt(i);
+            for (int i = 0; i < rows.Count; i++)
+            {
+                PlayerClothingDto row = rows[i];
+                row.PlayerKey = SavePlayerKeys.Normalise(row.PlayerKey);
+                row.OwnedClothing = Distinct(row.OwnedClothing);
+                row.WornClothing = Distinct(row.WornClothing);
+                for (int w = 0; w < row.WornClothing.Count; w++)
+                    PlayerClothingRows.AddOnce(row.OwnedClothing, row.WornClothing[w]);
+            }
+            for (int i = rows.Count - 1; i > 0; i--)
+            {
+                int first = -1;
+                for (int j = 0; j < i; j++)
+                    if (string.Equals(rows[j].PlayerKey, rows[i].PlayerKey, System.StringComparison.Ordinal)) { first = j; break; }
+                if (first < 0) continue;
+                for (int k = 0; k < rows[i].OwnedClothing.Count; k++)
+                    PlayerClothingRows.AddOnce(rows[first].OwnedClothing, rows[i].OwnedClothing[k]);
+                for (int k = 0; k < rows[i].WornClothing.Count; k++)
+                    PlayerClothingRows.AddOnce(rows[first].WornClothing, rows[i].WornClothing[k]);
+                rows.RemoveAt(i);
+            }
+        }
+
+        /// <summary>The ids of <paramref name="ids"/> in order, each once, none empty (a new list for null).</summary>
+        private static System.Collections.Generic.List<string> Distinct(System.Collections.Generic.List<string> ids)
+        {
+            var kept = new System.Collections.Generic.List<string>(ids?.Count ?? 0);
+            if (ids != null)
+                for (int i = 0; i < ids.Count; i++) PlayerClothingRows.AddOnce(kept, ids[i]);
+            return kept;
+        }
+
+        private static readonly System.Comparison<ClothingRackSaleDto> RackSaleOrder = ClothingRackSaleRows.Compare;
+
+        /// <summary>
+        /// Rack sales: drop a row with no rack or garment, units under 1 or a negative day; sort into (day,
+        /// rack, garment) order; fold rows equal in all three into one with their units added (so nothing sold
+        /// is forgotten and the rack never reads fuller than it is).
+        /// </summary>
+        private static void HealClothingRackSales(System.Collections.Generic.List<ClothingRackSaleDto> rows)
+        {
+            for (int i = rows.Count - 1; i >= 0; i--)
+            {
+                ClothingRackSaleDto r = rows[i];
+                if (r == null || string.IsNullOrEmpty(r.RackId) || string.IsNullOrEmpty(r.ClothingId)
+                    || r.Units <= 0 || r.Day < 0)
+                    rows.RemoveAt(i);
+            }
+            // List.Sort is not stable, but rows that compare equal are folded next, so the result is the same.
+            rows.Sort(RackSaleOrder);
+            for (int i = rows.Count - 1; i > 0; i--)
+            {
+                if (ClothingRackSaleRows.Compare(rows[i - 1], rows[i]) != 0) continue;
+                rows[i - 1].Units = AddClamped(rows[i - 1].Units, rows[i].Units);
+                rows.RemoveAt(i);
+            }
+        }
+
+        /// <summary>
+        /// Skills: drop a null row or one with no skill id; an empty player key means the local player; a
+        /// negative experience reads 0; two rows for one player and skill fold into the first keeping the
+        /// LARGER experience (two copies of one record are the same experience, not twice as much). Order is
+        /// otherwise kept.
+        /// </summary>
+        private static void HealPlayerSkills(System.Collections.Generic.List<PlayerSkillDto> rows)
+        {
+            for (int i = rows.Count - 1; i >= 0; i--)
+            {
+                PlayerSkillDto r = rows[i];
+                if (r == null || string.IsNullOrEmpty(r.SkillId)) { rows.RemoveAt(i); continue; }
+                r.PlayerKey = SavePlayerKeys.Normalise(r.PlayerKey);
+                if (r.Experience < 0) r.Experience = 0;
+            }
+            for (int i = rows.Count - 1; i > 0; i--)
+            {
+                for (int j = 0; j < i; j++)
+                {
+                    if (!string.Equals(rows[j].PlayerKey, rows[i].PlayerKey, System.StringComparison.Ordinal)
+                        || !string.Equals(rows[j].SkillId, rows[i].SkillId, System.StringComparison.Ordinal))
+                        continue;
+                    if (rows[i].Experience > rows[j].Experience) rows[j].Experience = rows[i].Experience;
+                    rows.RemoveAt(i);
+                    break;
+                }
+            }
+        }
+
+        private static int AddClamped(int a, int b)
+        {
+            long sum = (long)a + b;
+            return sum > int.MaxValue ? int.MaxValue : (int)sum;
+        }
+
+        private static bool IsFiniteNumber(double v) => !double.IsNaN(v) && !double.IsInfinity(v);
+
+        private static bool IsFiniteNumber(float v) => !float.IsNaN(v) && !float.IsInfinity(v);
 
         /// <summary>
         /// DROP a rest anchor that cannot be a position — a NaN or infinite coordinate, or a storey below

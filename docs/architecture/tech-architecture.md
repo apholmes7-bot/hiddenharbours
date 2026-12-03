@@ -207,6 +207,17 @@ Two additive Core pieces, both deterministic (recomputed from `(worldSeed, gameT
   `OnFootDepthNow`, `TidalWalkability`), and the water shader's fragment depth and the tidal faces
   (through `Art.StillWaterGlobals` and `Art/Shaders/Include/StillWater.hlsl`). ⚠ **Boats, clams, traps, fishing,
   vehicles and the sea's presenters stay on the tide** — ADR 0046 §6.2 gives the reason for each.
+- **Villager anglers** (ADR 0053 §10–§11) — `Core.ICharacterFigureBeatStand` (a work clip with a place in
+  time: state key, beat start on the figure's clock, optional scrub, held prop; priority driven > beat >
+  work, the work gates); `Core.IAnglerStand` + `AnglerLook` (an NPC's `FishingState` read by pull, never
+  the player's `FishingStateChanged`); `Core.IAnglerPresentationService` behind the static locator
+  `AnglerPresentation.Service` (implemented in Player, which shares the line, splash, surfaced fish and
+  fish-in-hand pieces with the player's presenter); `Core.IShoreCatchFacts` + `GameServices.ShoreCatch`
+  (what a villager lands, presentation only, never null: `EmptyShoreCatchFacts.Instance`).
+  `Core.FishingBeatMath` is the one phase → pose → state-key mapping for the player and every villager;
+  `Core.AnglerTimeline` is a pure function of `(worldSeed, npc key hash, slot index, clock)` over an
+  authored `AnglerScript`, O(1) at any game time, never saved (rule 5). `Core.FigureKeyHash` is the one
+  stable key hash. FLAG lead-architect: new contracts.
 
 ### 4.2 Region display-name seam (UI reads names without referencing World) — ADR 0009
 
@@ -432,6 +443,28 @@ without naming a class. Contracts, all additive:
   once `GameServices.CatchFactory` exists (a restore without it rebuilds nothing); until then it stays
   unbound and refuses every change, so an empty view can never be written over the saved catch.
   `GameServices.Reset` still clears the list; whatever outlives a Reset registers again.
+
+### Store purchases, special orders and the shopping bag on the save (save v26, schema only)
+
+Save v26 adds the rows for three things the player does that cannot be recomputed: what he took off a
+store shelf (`SaveData.StorePurchases`), special orders he has paid for (`SpecialOrders` with
+`NextSpecialOrderNumber`, reserved) and his shopping bags (`ShoppingBags`). The rows are plain Core DTOs
+(`Core/Save/SaveRowsV26.cs`); **no gameplay code reads or writes them yet**, and each later slice adds
+behaviour only, with no further version. The load repair is asset-free and idempotent, and holds one rule
+over all three: a load never destroys something the player paid for or owns (a paid order is always kept;
+a bag row only sets aside goods that stay counted in `SupplyStock`). Field list and repair rules:
+[`data-model.md`](data-model.md), save schema v26. Tests: `SaveMigrationV26Tests`.
+
+### Clothes, rack sales, skills and rod fittings on the save (save v27, ADR 0064, schema only)
+
+Save v27 adds four lists: each player's garments owned and worn (`SaveData.PlayerClothing`), what each
+clothing rack has sold (`ClothingRackSales`), each player's skill experience (`PlayerSkills`) and the line and
+reel each player has fitted to each rod he changed (`RodFittings`; empty = the rod's own part). Rows are
+plain Core DTOs with ids and ints only (`Core/Save/SaveRowsV27.cs`), reached through four stateless,
+null-safe helpers (`PlayerClothingRows`, `ClothingRackSaleRows`, `PlayerSkillRows`, `RodFittingRows`); **no gameplay code reads
+or writes them yet**. The per-player lists are keyed by a stable player key (`SavePlayerKeys.Local`) from the
+start, so co-op adds rows, never a migration of these. Field list and repair rules:
+[`data-model.md`](data-model.md), save schema v27. Tests: `SaveMigrationV27Tests`.
 
 ### Hulls sort among the scenery (ADR 0059, accepted 2026-11-17)
 
