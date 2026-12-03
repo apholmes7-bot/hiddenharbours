@@ -1,0 +1,253 @@
+[
+  {
+    "class": "1_dory",
+    "title": "Dory (oars)",
+    "dash": [],
+    "overhead_proposal": [],
+    "dash_width": 0,
+    "dash_pieces": 0,
+    "fits_band": true,
+    "overhead_width": 0,
+    "note": "nothing on purpose: a rowed boat has no helm instruments"
+  },
+  {
+    "class": "2_outboard_tiller",
+    "title": "Outboard tiller boats (dory outboard, punt, punt upgraded)",
+    "dash": [
+      "*tiller",
+      "gear",
+      "portable_tank"
+    ],
+    "overhead_proposal": [],
+    "dash_width": 472,
+    "dash_pieces": 3,
+    "fits_band": true,
+    "overhead_width": 0,
+    "note": "no band: these hulls steer by the tiller card. The tiller leans with the helm, the gear lamps stand beside it, the portable tank sits on the boards with its cap gauge"
+  },
+  {
+    "class": "3_console_skiff",
+    "title": "Outboard console skiffs and RIBs (console, sport, mk2, tender, Zodiac FRC)",
+    "dash": [
+      "cap",
+      "switches",
+      "tach",
+      "sounder",
+      "*wheel",
+      "compass",
+      "fuel",
+      "*drive",
+      "cap"
+    ],
+    "overhead_proposal": [],
+    "dash_width": 944,
+    "dash_pieces": 9,
+    "fits_band": true,
+    "overhead_width": 0,
+    "note": "the skiff band with every text plate replaced: rockers with symbols, the tach without numerals, the colour sounder, gear lamps in place of the gear letter. No autopilot: these hulls carry outboards"
+  },
+  {
+    "class": "3b_twin_skiff",
+    "title": "Twin-outboard skiffs and RIBs (sport twin, Zodiac Hurricane)",
+    "dash": [
+      "cap",
+      "switches",
+      "tach_twin",
+      "sounder",
+      "*wheel",
+      "compass",
+      "fuel",
+      "twin_levers",
+      "cap"
+    ],
+    "overhead_proposal": [],
+    "dash_width": 920,
+    "dash_pieces": 9,
+    "fits_band": true,
+    "overhead_width": 0,
+    "note": "tach_twin and the twin levers in place of the single tach and lever"
+  },
+  {
+    "class": "4_runabout",
+    "title": "Sterndrive and jet runabouts (bowrider, go-fast, express cruiser)",
+    "dash": [
+      "cap",
+      "switches",
+      "tach",
+      "temp_oil",
+      "speed",
+      "*wheel",
+      "compass",
+      "fuel",
+      "autopilot",
+      "*drive",
+      "cap"
+    ],
+    "overhead_proposal": [],
+    "dash_width": 1096,
+    "dash_pieces": 11,
+    "fits_band": true,
+    "overhead_width": 0,
+    "note": "inboard engines: temperature and oil, a speed log, the autopilot option (no outboard)"
+  },
+  {
+    "class": "5_novi",
+    "title": "Novi lobster boats (19 hulls)",
+    "dash": [
+      "cap",
+      "switches",
+      "tach",
+      "temp_oil",
+      "sounder",
+      "*wheel",
+      "compass_white",
+      "hauler",
+      "fuel",
+      "*drive",
+      "cap"
+    ],
+    "overhead_proposal": [
+      "radar",
+      "vhf",
+      "autopilot"
+    ],
+    "dash_width": 1096,
+    "dash_pieces": 11,
+    "fits_band": true,
+    "overhead_width": 336,
+    "note": "the pilothouse: diesel gauges, the colour sounder (rock against mud is the whole game for lobster and crab), the hauler control; radar, radio and the autopilot option overhead"
+  },
+  {
+    "class": "6_cape",
+    "title": "Cape Islander (1982 wheelhouse: the Loran hull)",
+    "dash": [
+      "cap",
+      "tach",
+      "temp_oil",
+      "sounder",
+      "loran",
+      "*wheel",
+      "compass_white",
+      "hauler",
+      "fuel",
+      "*drive",
+      "cap"
+    ],
+    "overhead_proposal": [
+      "switches",
+      "radar",
+      "plotter",
+      "vhf",
+      "autopilot"
+    ],
+    "dash_width": 1104,
+    "dash_pieces": 11,
+    "fits_band": true,
+    "overhead_width": 568,
+    "note": "the Loran beside the sounder; the switch panel, radar, plotter, radio and autopilot overhead"
+  },
+  {
+    "class": "7_sportfisher",
+    "title": "Sport fishers and motor yacht 84 (twin diesels, flybridge)",
+    "dash": [
+      "cap",
+      "switches",
+      "tach_twin",
+      "temp_oil",
+      "sounder",
+      "*wheel",
+      "compass",
+      "plotter",
+      "tanks",
+      "twin_levers",
+      "cap"
+    ],
+    "overhead_proposal": [
+      "radar",
+      "autopilot",
+      "vhf"
+    ],
+    "dash_width": 1080,
+    "dash_pieces": 11,
+    "fits_band": true,
+    "overhead_width": 336,
+    "note": "twin diesels and split tanks"
+  },
+  {
+    "class": "8_dragger",
+    "title": "Draggers and stern trawlers (wheelhouse)",
+    "dash": [
+      "cap",
+      "switches",
+      "warn_lamps",
+      "tach",
+      "temp_oil",
+      "sounder",
+      "*wheel",
+      "compass_white",
+      "winch",
+      "*drive",
+      "cap"
+    ],
+    "overhead_proposal": [
+      "radar",
+      "paper_chart",
+      "autopilot",
+      "vhf"
+    ],
+    "dash_width": 1096,
+    "dash_pieces": 11,
+    "fits_band": true,
+    "overhead_width": 448,
+    "note": "the winch control for the warps; the chart on the overhead shelf"
+  },
+  {
+    "class": "9_ship",
+    "title": "Ships (coastal packet, tanker, expedition yacht 120: the bridge)",
+    "dash": [
+      "cap",
+      "warn_lamps",
+      "temp_oil",
+      "sounder",
+      "radar",
+      "*wheel",
+      "compass_white",
+      "plotter",
+      "autopilot",
+      "telegraph",
+      "cap"
+    ],
+    "overhead_proposal": [
+      "vhf",
+      "tanks"
+    ],
+    "dash_width": 1072,
+    "dash_pieces": 11,
+    "fits_band": true,
+    "overhead_width": 176,
+    "note": "the engine order telegraph in place of a lever"
+  },
+  {
+    "class": "10_sloop",
+    "title": "Sloops (sloop 30, sloop 88)",
+    "dash": [
+      "cap",
+      "switches",
+      "sounder",
+      "speed",
+      "wind_speed",
+      "*wind",
+      "*wheel",
+      "compass",
+      "autopilot",
+      "vhf",
+      "cap"
+    ],
+    "overhead_proposal": [],
+    "dash_width": 1136,
+    "dash_pieces": 11,
+    "fits_band": true,
+    "overhead_width": 0,
+    "note": "sail: the wind dial (existing), wind speed and the speed log lead; the auxiliary engine is not drawn here"
+  }
+]
