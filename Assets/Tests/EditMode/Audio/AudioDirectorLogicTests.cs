@@ -309,5 +309,20 @@ namespace HiddenHarbours.Tests.Audio
             Assert.AreEqual(0.8f * (1f - AudioDirectorLogic.DuckDepth),
                 AudioDirectorLogic.DuckedGain(0.8f, 1f), Eps, "ducking scales the bus level, not replaces it");
         }
+
+        // ---- the catch sting: one per haul ---------------------------------------------------
+
+        [Test]
+        public void CatchStingDue_OnePerHaul_ThenAgainAfterTheGap()
+        {
+            Assert.IsTrue(AudioDirectorLogic.CatchStingDue(10d, double.NegativeInfinity, 0.25f),
+                "the first sting of the session always plays");
+            Assert.IsFalse(AudioDirectorLogic.CatchStingDue(10d, 10d, 0.25f),
+                "a second FishCaught on the same frame (a trap or pot haul) does not stack another sting");
+            Assert.IsFalse(AudioDirectorLogic.CatchStingDue(10.2d, 10d, 0.25f), "inside the gap: still the same haul");
+            Assert.IsTrue(AudioDirectorLogic.CatchStingDue(10.25d, 10d, 0.25f), "at the gap: the next catch is its own moment");
+            Assert.IsTrue(AudioDirectorLogic.CatchStingDue(10d, 10d, 0f), "a zero gap never holds a sting back");
+            Assert.IsTrue(AudioDirectorLogic.CatchStingDue(10d, 10d, float.NaN), "a broken gap never silences the sting");
+        }
     }
 }

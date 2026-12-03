@@ -60,6 +60,16 @@ namespace HiddenHarbours.Audio
         [Tooltip("The catch sting. Musical: it must sit in the same tonal world as the eventual score.")]
         public AudioClip CatchSting;
 
+        [Tooltip("How loud the catch sting plays, as a fraction of the SFX bus. It is a sustained musical " +
+                 "strum, so at full bus level it sits well over the short landing foley that can start on " +
+                 "the same frame. The public set's value is the one played, with or without the private pack.")]
+        [Range(0f, 1f)] public float CatchStingGain = 0.7f;
+
+        [Tooltip("A haul that lands several animals at once (a trap, a pot squared away) raises one " +
+                 "FishCaught per animal on the same frame. Within this many seconds of the last sting the " +
+                 "next one is not played again, so the haul gets one sting instead of a stack that clips.")]
+        [Min(0f)] public float CatchStingMinGapSeconds = 0.25f;
+
         [Tooltip("The earned made-it-home warmth. Musical, and it only fires when the trip was a worry.")]
         public AudioClip HomeWarmth;
 
