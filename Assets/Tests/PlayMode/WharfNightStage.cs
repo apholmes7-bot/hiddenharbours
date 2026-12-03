@@ -95,6 +95,11 @@ namespace HiddenHarbours.Tests.PlayMode
         /// anything.</summary>
         public IEnumerator Load()
         {
+            // The persistent roots that were there BEFORE this region came in, by identity: teardown
+            // destroys every other one (see TearDown).
+            _residentBefore.Clear();
+            foreach (GameObject go in PersistentRoots()) _residentBefore.Add(go);
+            _loaded = true;
             LogAssert.ignoreFailingMessages = true;
             yield return HiddenHarbours.Tests.Support.SceneSettle.Load(_sceneName, LoadSceneMode.Single);
             for (int i = 0; i < 6; i++) yield return null;
@@ -161,7 +166,18 @@ namespace HiddenHarbours.Tests.PlayMode
         /// the world — laws 3 and 4.</summary>
         public IEnumerator FrameOn(Vector2 at)
         {
-            var follow = Object.FindFirstObjectByType<CameraFollow>();
+            // ⚠ The follow and the camera are taken from the SAME core, the one this load brought. A core an
+            // earlier class left behind (#764) also has a CameraFollow and a Main Camera: picking the follow
+            // and Camera.main separately framed the anchor through one camera and read the plate back
+            // through the other, which sat 60 m away.
+            CameraFollow follow = null;
+            foreach (CameraFollow f in Object.FindObjectsByType<CameraFollow>(FindObjectsSortMode.None))
+            {
+                if (f == null) continue;
+                bool brought = !_residentBefore.Contains(f.transform.root.gameObject);
+                if (follow == null || brought) follow = f;
+                if (brought) break;
+            }
             if (follow == null)
             {
                 Assert.Ignore("SKIPPED — the region has no CameraFollow, so the plate would be framed by the " +
@@ -175,8 +191,13 @@ namespace HiddenHarbours.Tests.PlayMode
             // ⚠ Smooth = 0 means NEVER MOVE, not move instantly: the follow lerps by 1-exp(-Smooth·dt).
             follow.Smooth = 1000f;
 
-            Camera cam = Camera.main;
+            Camera cam = follow.GetComponent<Camera>();
+            if (cam == null) cam = Camera.main;
             Assert.IsNotNull(cam, "no main camera — the overlay and every light quad are pinned to it");
+            if (Camera.main != null && Camera.main != cam)
+                Debug.LogWarning($"[{_plateDir}] Camera.main is '{Camera.main.name}' in " +
+                                 $"'{Camera.main.gameObject.scene.name}', not the camera of the region now loaded: a " +
+                                 "core an earlier class left behind. The plate is taken through this load's camera.");
 
             Vector3 lastPos = cam.transform.position;
             float lastSize = cam.orthographicSize;
@@ -203,6 +224,34 @@ namespace HiddenHarbours.Tests.PlayMode
             for (int i = 0; i < 6; i++) yield return null;
 
             Time.timeScale = 0f;                    // law 1: and only now
+            for (int i = 0; i < 2; i++) yield return null;
+        }
+
+        /// <summary>Move an already-framed camera to another place, keeping its plate target (law 4): engine
+        /// time runs while the camera travels and stops again once it has arrived (laws 1 and 3). The game
+        /// clock is not touched, so the hour holds.</summary>
+        public IEnumerator ReFrameOn(Vector2 at)
+        {
+            Assert.IsNotNull(Camera, "ReFrameOn before FrameOn: there is no plate to keep");
+            var follow = Object.FindFirstObjectByType<CameraFollow>();
+            Assert.IsNotNull(follow, "the region lost its CameraFollow");
+            var anchor = Track(new GameObject("PlateAnchor"));
+            anchor.transform.position = new Vector3(at.x, at.y, 0f);
+            follow.Target = anchor.transform;
+            follow.Smooth = 1000f;
+            Time.timeScale = 1f;
+            Vector3 lastPos = Camera.transform.position;
+            int still = 0, frames = 0;
+            while (still < 5 && frames < 400)
+            {
+                yield return null;
+                frames++;
+                still = (Camera.transform.position - lastPos).sqrMagnitude > 1e-8f ? 0 : still + 1;
+                lastPos = Camera.transform.position;
+            }
+            Assert.Less(frames, 400, "the camera never stopped moving");
+            for (int i = 0; i < 6; i++) yield return null;
+            Time.timeScale = 0f;
             for (int i = 0; i < 2; i++) yield return null;
         }
 
@@ -274,6 +323,36 @@ namespace HiddenHarbours.Tests.PlayMode
                 if (s.IsValid() && s != clean && s.name == _sceneName)
                     yield return HiddenHarbours.Tests.Support.SceneSettle.Unload(s);
             }
+
+            // ⚠ #764: a Single load of a region promotes the persistent core's roots (the player, his
+            // dory, the main camera and its listener) into DontDestroyOnLoad, and unloading the region
+            // leaves them there. Every class that came after a stage inherited a live player with a
+            // collider, a live boat and a second listener; a raycast in the next class hit that player.
+            // Destroy exactly the roots this stage's load added, by identity, then clear the service
+            // slots that pointed into them. WharfBuildingPass2PlatePlayTests does the same.
+            if (_loaded)
+            {
+                foreach (GameObject go in PersistentRoots())
+                    if (go != null && !_residentBefore.Contains(go)) Object.DestroyImmediate(go);
+                _residentBefore.Clear();
+                GameServices.Reset();
+                _loaded = false;
+                yield return null;
+            }
+        }
+
+        private readonly HashSet<GameObject> _residentBefore = new HashSet<GameObject>();
+        private bool _loaded;
+
+        private static List<GameObject> PersistentRoots()
+        {
+            var probe = new GameObject("__ddolProbe");
+            Object.DontDestroyOnLoad(probe);
+            Scene s = probe.scene;
+            Object.DestroyImmediate(probe);
+            var roots = new List<GameObject>();
+            if (s.IsValid()) s.GetRootGameObjects(roots);
+            return roots;
         }
 
         // ---- the measurements ------------------------------------------------------------------------
@@ -331,6 +410,41 @@ namespace HiddenHarbours.Tests.PlayMode
                 }
             }
             return (n == 0 || lumaSum <= 0) ? 0f : (float)(stepSum / lumaSum);
+        }
+
+        /// <summary>
+        /// <see cref="RelativeLocalContrast"/> measured in LINEAR light: each read-back byte is taken back
+        /// through the sRGB curve before the luminance. A multiply scales linear light, so this is the
+        /// measure under which a multiply is exactly a no-op. The gamma measure is not: the sRGB curve
+        /// is steep near black, so lighting very dark ground (a few of 255) lifts its mean by more than
+        /// its 8-bit steps, and the gamma ratio falls although no detail is lost and nothing clips.
+        /// </summary>
+        public float RelativeLocalContrastLinear(byte[] frame, bool[] mask)
+        {
+            double stepSum = 0, lumaSum = 0; int n = 0;
+            for (int y = 0; y < Height - 1; y++)
+            {
+                for (int x = 0; x < Width - 1; x++)
+                {
+                    int p = y * Width + x;
+                    if (!mask[p]) continue;
+                    double c = LumaLinear(frame, p);
+                    stepSum += System.Math.Abs(LumaLinear(frame, p + 1) - c)
+                             + System.Math.Abs(LumaLinear(frame, p + Width) - c);
+                    lumaSum += c;
+                    n++;
+                }
+            }
+            return (n == 0 || lumaSum <= 0) ? 0f : (float)(stepSum / lumaSum);
+        }
+
+        /// <summary>Luminance of a read-back pixel in linear light (the bytes are gamma).</summary>
+        public static double LumaLinear(byte[] frame, int pixel)
+        {
+            int i = pixel * 4;
+            return 0.299 * Mathf.GammaToLinearSpace(frame[i] / 255f)
+                 + 0.587 * Mathf.GammaToLinearSpace(frame[i + 1] / 255f)
+                 + 0.114 * Mathf.GammaToLinearSpace(frame[i + 2] / 255f);
         }
 
         /// <summary>Mean luminance over a mask, 0..1 — "how lit is this patch".</summary>

@@ -149,6 +149,29 @@ namespace HiddenHarbours.Art
             }
         }
 
+        /// <summary>
+        /// The figure's silhouette-mask child copies his sprite for the leaves' see-through, so any shadow
+        /// from it is his shadow twice: a second lamp shadow, and a second sun shadow over his own whose
+        /// edges show where the copy's pose differs. It casts none: the installer never gives it a caster,
+        /// and switches off one it finds there.
+        /// </summary>
+        private static bool IsSilhouetteMask(SpriteRenderer renderer) =>
+            renderer.gameObject.name == SilhouetteMaskSource.MaskChildName;
+
+        /// <summary>
+        /// A face cut at the live waterline (<see cref="TidalFaceWaterline"/>: a quay course, a ladder down to
+        /// low water) draws only what stands above the tide, but a sun caster throws its WHOLE sprite from its
+        /// foot, which is under water most of the day: the St Peters ladder laid a slanting ladder across open
+        /// water, uncut, at every tide. Only a HUNG face loses its caster: one whose lip is set at a deck above
+        /// the water (lip elevation above zero) and whose picture is measured down from that lip (the ladders,
+        /// the tyres and fender strings), so most of its sprite hangs below the tide. A face standing up from
+        /// the bed keeps its caster: a Whelps rock (lip at zero), a quay or breakwater crib (no hanging heights),
+        /// because its shadow on dry rock and on the water beside it is true. One already on a face is left alone.
+        /// </summary>
+        public static bool HangsInTheTide(SpriteRenderer renderer) =>
+            renderer.TryGetComponent<TidalFaceWaterline>(out var face) && face.IsConfigured && face.LipElevation > 0f &&
+            face.HangsFromItsLip;
+
         /// <summary>Only new or changed candidates evaluate data; a settled pass allocates nothing.</summary>
         public SpriteShadow Consider(SpriteRenderer renderer)
         {
@@ -161,6 +184,11 @@ namespace HiddenHarbours.Art
             {
                 var rule = _rules.ClassFor(renderer);
                 if (rule != null && rule.CastOnWalkingDeck) SpriteShadow.Attach(renderer, true);
+                if (IsSilhouetteMask(renderer))
+                {
+                    existing.CastsLampShadow = false;
+                    existing.enabled = false;
+                }
                 _known[renderer] = new Candidate { Renderer = renderer, Shadow = existing };
                 return existing;
             }
@@ -168,11 +196,12 @@ namespace HiddenHarbours.Art
                 previous.Enabled == renderer.enabled && previous.Active == active) return null;
             var next = new Candidate { Renderer = renderer, Sprite = renderer.sprite, Order = renderer.sortingOrder,
                 Enabled = renderer.enabled, Active = active };
-            if (_rules.Qualifies(renderer, out var settings))
+            if (!IsSilhouetteMask(renderer) && !HangsInTheTide(renderer) && _rules.Qualifies(renderer, out var settings))
             {
                 next.Shadow = SpriteShadow.Attach(renderer, settings != null && settings.CastOnWalkingDeck);
                 next.Shadow.CastsGroundContact = settings != null ? settings.CastsGroundContact : _rules.DefaultGroundContact;
                 next.Shadow.FootOffset = settings != null ? settings.FootOffset : _rules.DefaultFootOffset;
+                next.Shadow.CastsLampShadow = settings == null || !settings.Floats;
                 _installed.Add(next.Shadow);
                 // A scene load must not wake every distant caster until the next arrival scan.
                 ApplyVisibility(next.Shadow, _rules.CameraDistanceMetres > 0f ? Camera.main : null,
