@@ -137,12 +137,14 @@ namespace HiddenHarbours.Tests.EditMode
                                 Is.EqualTo(watched[(line.Id, day)]), line.Id + " day " + day);
         }
 
-        [TestCase(1, 3, false, 4)]
-        [TestCase(4, 0, false, 4)]
-        [TestCase(1, 3, true, 3)]
-        [TestCase(4, 0, true, 2)]
+        [TestCase(1, 3, false, 4, false)]
+        [TestCase(4, 0, false, 4, false)]
+        [TestCase(1, 3, true, 3, false)]
+        [TestCase(4, 0, true, 2, false)]
+        [TestCase(4, 0, false, 4, true)]
+        [TestCase(4, 0, true, 2, true)]
         public void RodSalesRemainGoneAcrossBlockedNights_AndOnlyADeliveryRefillsThem(
-            int bought, int left, bool extendedGap, int restored)
+            int bought, int left, bool extendedGap, int restored, bool separateInstants)
         {
             int deliveryDay = extendedGap ? 2 * (_def.Ledger.LookbackDays + 1) : 2;
             IslandStoreShelves Make() => IslandStoreShelves.FromDef(
@@ -151,20 +153,47 @@ namespace HiddenHarbours.Tests.EditMode
             const string rod = "line.fishing_rod";
             double now = At(0, _def.OpensHour);
             Assert.That(original.CountAt(rod, now), Is.EqualTo(4));
-            for (int i = 0; i < bought; i++) Assert.IsTrue(original.TryTakeOne(rod, now));
+            for (int i = 0; i < bought; i++)
+                Assert.IsTrue(original.TryTakeOne(rod, now + (separateInstants ? i : 0)));
             Assert.That(original.CountAt(rod, At(0, _def.ClosesHour)), Is.EqualTo(left));
             Assert.IsFalse(original.RunCameOn(1));
             Assert.That(original.CountAt(rod, At(1, _def.OpensHour)), Is.EqualTo(left));
             Assert.IsFalse(original.DropOldPurchases(At(deliveryDay - 1, _def.OpensHour)),
                 "the lookback must not erase a reserved sale during a blocked crossing");
+            double unitsPerRod = _def.Lines.Single(line => line.Id == rod).UnitsPerItem;
+            var draws = new List<StorePurchaseRowDto>();
+            original.ExportPurchases(draws);
+            Assert.That(draws.Count, Is.EqualTo(bought), "the shelves retain each purchase before saving");
+            Assert.That(draws.Sum(row => row.Units), Is.EqualTo(bought * unitsPerRod));
+
+            // The save contract folds one shop/line/day/instant into one row, summing all its units.
+            // Distinct instants remain separate; neither representation may lose a bought rod.
+            int savedRows = separateInstants ? bought : 1;
+            void AssertSavedPurchases(List<StorePurchaseRowDto> rows)
+            {
+                Assert.That(rows.Count, Is.EqualTo(savedRows));
+                Assert.That(rows.Sum(row => row.Units), Is.EqualTo(bought * unitsPerRod));
+                for (int i = 0; i < rows.Count; i++)
+                {
+                    Assert.That(rows[i].ShopId, Is.EqualTo(original.ShopId));
+                    Assert.That(rows[i].ShelfLineId, Is.EqualTo(rod));
+                    Assert.That(rows[i].Day, Is.EqualTo(0));
+                    Assert.That(rows[i].Seconds, Is.EqualTo(now + (separateInstants ? i : 0)));
+                    Assert.That(rows[i].Units, Is.EqualTo((separateInstants ? 1 : bought) * unitsPerRod));
+                }
+            }
+
             var save = SaveMigration.NewGame();
             IslandShelvesHost.WritePurchases(save, original);
-            Assert.That(save.StorePurchases.Count, Is.EqualTo(bought));
+            AssertSavedPurchases(save.StorePurchases);
             SaveData loaded = SaveSerialization.FromJson(SaveSerialization.ToJson(save));
             Assert.That(loaded.SchemaVersion, Is.EqualTo(SaveMigration.CurrentVersion));
-            Assert.That(loaded.StorePurchases.Count, Is.EqualTo(bought));
+            AssertSavedPurchases(loaded.StorePurchases);
             var replayed = Make();
-            Assert.That(IslandShelvesHost.ReadPurchases(loaded, replayed), Is.EqualTo(bought));
+            Assert.That(IslandShelvesHost.ReadPurchases(loaded, replayed), Is.EqualTo(savedRows));
+            draws.Clear();
+            replayed.ExportPurchases(draws);
+            AssertSavedPurchases(draws);
             foreach (var shelves in new[] { original, replayed })
             {
                 Assert.That(shelves.CountAt(rod, At(deliveryDay - 1, _def.ClosesHour)), Is.EqualTo(left));

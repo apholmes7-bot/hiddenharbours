@@ -70,13 +70,27 @@ migration correctly clears its unsupported purchase rows. The old-game case stil
 starts at version 25 and checks exact gear, bait, money, seed and current schema
 after migration; no production migration rule changes.
 
+Saving folds purchases at the same shop, line, day and instant into one row with
+their units summed. Four rods bought together therefore become one row holding
+five supply units; four purchases at distinct instants remain four rows. The
+blocked-night fixture checks the exact count, total quantity, per-row quantity,
+shop, line, day and time before and after JSON reload and import. Both timings
+retain the same exact blocked-night and delivery counts. The previous fixture's
+per-purchase saved-row assumption contradicted the existing save contract; no
+stock expectation or save behavior changes to correct it.
+
 The refresh compiles current Core, Economy, Environment and World source and the
 affected tests against Unity managed libraries. Standalone model tests use a
 data-only ScriptableObject shim: the previous pruning code fails the mixed-line
-regressions and the retained-input correction passes. This is not Unity execution,
-asset import, real-tide or JSON proof. The requested native EditMode reproduction,
-content validation, PlayMode and visual verification remain pending because no
-editor lease was available. No physical purchase or first-week playthrough is proved.
+regressions and the retained-input correction passes.
+
+Native EditMode validation reproduced both saved-row-count failures in the previous
+fixture while all 21 existing bag-and-purchase save cases passed. After correcting
+the fixture, all 189 cases across 12 named classes passed with no failures or skips,
+including the six blocked-night cases, JSON round trips, real-tide shelves, ledger
+replay, stock rules, shelf purchases and seller/stock content guards. This repair
+changes tests and documentation only. No new PlayMode run, visual verification,
+physical purchase flow or first-week playthrough is claimed.
 
 The replay keeps the same maximum-day guard as the dormant-stock retirement. Its
 unchanged regression pins 44 calendar queries and dawn/dusk stock of 60/40, so adding
