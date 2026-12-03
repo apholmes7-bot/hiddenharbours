@@ -10,6 +10,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 using HiddenHarbours.Art;
 using HiddenHarbours.Core;
+using HiddenHarbours.Tests.Support;
 using Object = UnityEngine.Object;
 
 namespace HiddenHarbours.Tests.PlayMode
@@ -40,13 +41,9 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             var config = GameServices.Config;
             Assert.IsNotNull(config);
-            int daysPerYear = config.DaysPerSeason * 4;
-            for (int day = 0; day < daysPerYear; day++)
-            {
-                CalendarDate candidate = GameCalendar.AtDay(day, config.DaysPerSeason, config.StartDayOfYear);
-                if (candidate.Season == date.Season && candidate.DayOfSeason == date.DayOfSeason && candidate.Year == date.Year)
-                    return day;
-            }
+            int day = PlateCalendar.ElapsedDay(config, date.Season, date.DayOfSeason);
+            CalendarDate candidate = GameCalendar.AtDay(day, config.DaysPerSeason, config.StartDayOfYear);
+            if (candidate.Year == date.Year) return day;
             Assert.Fail($"No elapsed day in the first year names {date.Season} {date.DayOfSeason}, year {date.Year}.");
             return -1;
         }
@@ -81,7 +78,7 @@ namespace HiddenHarbours.Tests.PlayMode
             var fields = Object.FindObjectsByType<PlantField>(FindObjectsSortMode.None);
             Assert.AreEqual(1, fields.Length, "St Peters ships one plant field");
             var field = fields[0];
-            if (after) Assert.AreEqual(9089, field.AuthoredPlantCount);
+            if (after) Assert.AreEqual(9020, field.AuthoredPlantCount); // 9089 less the 45 that stood on the cottage above the Whelps and the 24 on the paths by it, plus 14 tufts at its yard's edge, less the 10 cleared from the trolley stage and the net shed's doorway, less the 4 the keeper's garden walk and beds took (plant.stp_ne_light_266, _287, _288, _295)
             else
             {
                 field.enabled = false;

@@ -27,7 +27,7 @@ namespace HiddenHarbours.Economy
                  "a fish that requires a license names this id. Never reuse or rename.")]
         public string Id = "license.cod";
         [Tooltip("Player-facing name shown in the buy UI (ui-ux). Flavour only; the id is canonical.")]
-        public string DisplayName = "Cod Fishing License";
+        public string DisplayName = "Cod Fishing Licence";
         [TextArea] public string Flavor = "Nine Mile Creek's harbourmaster signs you off to take cod on rod and line.";
 
         [Header("Cost")]
@@ -35,6 +35,16 @@ namespace HiddenHarbours.Economy
         [Tooltip("Licence fee in ₲. The economy-owned tunable — what the vendor charges (no magic number " +
                  "in code).")]
         public int Price = 120;
+
+        [Header("First licence fee recovery")]
+        [Tooltip("Existing saved grant flag required for the seller to cover a shortfall. Empty disables recovery.")]
+        public string FeeRecoveryGrantFlag = "";
+        [Tooltip("Saved flag recording that this licence's shortfall was covered once.")]
+        public string FeeRecoveryUsedFlag = "";
+        [Tooltip("Only this seller may cover the shortfall; the player pays his remaining coins.")]
+        public string FeeRecoverySellerId = "";
+        [Tooltip("Shown in the book only when the seller is covering a shortfall.")]
+        [TextArea] public string FeeRecoveryNote = "";
 
         [Header("What it permits (the runtime catch gate)")]
         [Tooltip("Stable FishSpeciesDef ids this licence legally unlocks (e.g. \"fish.atlantic_cod\"). " +

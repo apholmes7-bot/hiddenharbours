@@ -3,8 +3,11 @@ namespace HiddenHarbours.Tests.EditMode
     public partial class ModuleBoundaryTests
     {
         // Original base f1b4ab2f59f417eda06f2239f7dee25d4c52ad23, 2026-11-22.
-        // Reconciled with d46bde303e6aa256d23d47a05ede5d7d6f38e51e, 2026-11-25:
-        // calm-mirror phase fallback added; two old speech clock lines replaced by one injected read.
+        // Reconciled with bd571ba5c7015086c3518cf911f310ff08f8986f:
+        // 1,660 runtime sources; 186 exact fingerprints / 191 occurrences.
+        // Since d46bde303e: 30 new/changed fingerprints, two stale render fingerprints removed.
+        // Known faults include photo shutter eligibility and trial starting-place timeout;
+        // this test records them explicitly and does not fix or approve their behaviour.
         // Unchanged entries retain their original source line references.
         // Companion audit: docs/design/randomness-and-clock-source-audit.md (separate documentation change).
         // Each fingerprint hashes the complete whitespace-normalized source line in UTF-8, not just
@@ -14,6 +17,36 @@ namespace HiddenHarbours.Tests.EditMode
         {
             // PRESENTATION, base line(s) 709: Camera framing time only.
             new SourceAllowance("App/CameraFollow.cs", "ce7d79846921bda0f372f516bd77ad3a318e1308ae092e9220f24b0f8cc8720a", 1),
+            // TRANSPORT, current line(s) 162: Connection-status or shutdown deadline only; no world-model clock or random draw.
+            new SourceAllowance("App/CoopComposition/CoopDevStart.cs", "ae121ec9b7727b563c90a55e40fec04239e01047fcb84eceddf976516f14fc74", 1),
+            // TRANSPORT, current line(s) 174: Connection-status or shutdown deadline only; no world-model clock or random draw.
+            new SourceAllowance("App/CoopComposition/CoopDevStart.cs", "19274bc71480ad103d7c3e77d7c8ba37f6e351d871aabf0f8501667d0d1c5898", 1),
+            // SIM, current line(s) 294: KNOWN FAULT: session-time starting-place timeout can keep a late participant at the berth instead of the assigned slot at equal seed/game time; trial placement only.
+            new SourceAllowance("App/CoopComposition/CoopDevStart.cs", "083016f77814fb6054f9519384102d073e8ebd5dc0aa7756d21896d6eed2c924", 1),
+            // SIM, current line(s) 295: KNOWN FAULT: session-time starting-place timeout can keep a late participant at the berth instead of the assigned slot at equal seed/game time; trial placement only.
+            new SourceAllowance("App/CoopComposition/CoopDevStart.cs", "05e3469e3354f83f97e0d2e071c9e0234a7b82091ee324cd235d3b724501cbe4", 1),
+            // TRANSPORT, current line(s) 322: Connection-status or shutdown deadline only; no world-model clock or random draw.
+            new SourceAllowance("App/CoopComposition/CoopDevStart.cs", "c2834f131469dcb84c80cd3e611883cf5c69f9cbca2b555d3a9b3e2869c4c95d", 1),
+            // TRANSPORT, current line(s) 324: Connection-status or shutdown deadline only; no world-model clock or random draw.
+            new SourceAllowance("App/CoopComposition/CoopDevStart.cs", "893221831495d1d26171080a1c8d08ca7138921575ca75521a76d16636e73225", 1),
+            // TOOLING, current line(s) 51: Opt-in process proof duration, screenshot settling or retry timing; samples explicit game time and shuts down the proof session.
+            new SourceAllowance("App/CoopComposition/CoopProcessProof.cs", "1491bb998dc4615b5fff0419fdc31b4faf44cfdb9178bc892fc73599de686a6a", 1),
+            // TOOLING, current line(s) 55: Opt-in process proof duration, screenshot settling or retry timing; samples explicit game time and shuts down the proof session.
+            new SourceAllowance("App/CoopComposition/CoopProcessProof.cs", "342a9e70c10829e3deeca5cd991225a4c156e8a4329273456a36011fb5c87779", 1),
+            // TOOLING, current line(s) 102: Opt-in process proof duration, screenshot settling or retry timing; samples explicit game time and shuts down the proof session.
+            new SourceAllowance("App/CoopComposition/CoopProcessProof.cs", "be7751d560b1d2d559015e47a65c132a77abe5d423d0605e76a0175c75c298ff", 1),
+            // TOOLING, current line(s) 103: Opt-in process proof duration, screenshot settling or retry timing; samples explicit game time and shuts down the proof session.
+            new SourceAllowance("App/CoopComposition/CoopProcessProof.cs", "7a237b9b0d1201924b0945154bfa4cf1a806563ff1de3615716b2ade5806ac88", 1),
+            // TOOLING, current line(s) 104: Opt-in process proof duration, screenshot settling or retry timing; samples explicit game time and shuts down the proof session.
+            new SourceAllowance("App/CoopComposition/CoopProcessProof.cs", "7c74fddc94a958ccc4213ab43d366ce19cfbdcb0d170cfe7a9ee3ff393b6519d", 1),
+            // TOOLING, current line(s) 110: Opt-in process proof duration, screenshot settling or retry timing; samples explicit game time and shuts down the proof session.
+            new SourceAllowance("App/CoopComposition/CoopProcessProof.cs", "a67e6491edcb6fa3d8a8bb2d037ab007681bda93b73203141aa965ce0755244b", 1),
+            // TOOLING, current line(s) 76: Opt-in automated title-menu press; absent in ordinary play.
+            new SourceAllowance("App/CoopComposition/CoopTrialPanel.cs", "7c6d612adfac16a9cccb26fa20309ff98500f02b6b20a1e64ae3e7694456d894", 1),
+            // TRANSPORT, current line(s) 99: Schedules publishing the host clock/seed snapshot; no new simulation seed or model draw.
+            new SourceAllowance("App/CoopSpike/CoopBoatReplica.cs", "654d80891682cf7cb8e4e086848bcaa515824c90deb73669310b009b95fc2767", 1),
+            // TRANSPORT, current line(s) 102: Schedules publishing the host clock/seed snapshot; no new simulation seed or model draw.
+            new SourceAllowance("App/CoopSpike/CoopBoatReplica.cs", "d6373c397b944631d15ace0290dda7c3d817b4c9c1a79d0a06b75dc8805a39f9", 1),
             // PRESENTATION, base line(s) 160: Camera shake phase only.
             new SourceAllowance("App/FightStrainCamera.cs", "c8f91b4c3b6033e0a93570eb390a144a564eb0bbdfd8adea3e1f26f8aa0cba1f", 1),
             // PRESENTATION, base line(s) 14: Crane picture refresh only.
@@ -34,6 +67,8 @@ namespace HiddenHarbours.Tests.EditMode
             new SourceAllowance("Art/AmbientParticleMath.cs", "086b8abf50c6fe4a9b7d50eb61ce603c81351a2f42c4724649af67090a5f3c9b", 1),
             // PRESENTATION, base line(s) 623: Spotlight flicker only; process-dependent hash is also presentation.
             new SourceAllowance("Art/BoatSpotlight.cs", "258b3530a082bd9c1915ef4c41ca146238c715320afa5d47430e333e89321810", 1),
+            // PRESENTATION, current line(s) 643: Cabin pane glow phase fallback without a game clock; only material properties change.
+            new SourceAllowance("Art/BoatWindowGlow.cs", "425515a902828b903371a3a205eca49a1c4fc5c6c10b0afa270825e093e86694", 1),
             // PRESENTATION, current line 247: Mirror ripple phase fallback when the game clock is absent; no simulation mutation.
             new SourceAllowance("Art/CalmMirror.cs", "7880186a505fbb2a207accdda77a10b193a37d069d8ab85ffff933f2e0d5160c", 1),
             // PRESENTATION, base line(s) 27: Comment or literal only; no executed read, RNG construction or divergence at this hit.
@@ -90,12 +125,12 @@ namespace HiddenHarbours.Tests.EditMode
             new SourceAllowance("Art/SceneLight.cs", "32478a69cb7c55f61104566673dbd8170d5254c6a6ea90452b3b2712b7c97a3e", 1),
             // PRESENTATION, base line(s) 521: Lamp flicker phase; engine-time fallback without a clock.
             new SourceAllowance("Art/SceneLight.cs", "425515a902828b903371a3a205eca49a1c4fc5c6c10b0afa270825e093e86694", 1),
+            // PRESENTATION, base line(s) 24: Comment or literal only; no executed read, RNG construction or divergence at this hit.
+            new SourceAllowance("Art/SeaMistEmitter.cs", "8f09c7538a0f29143444f4c53e8f66150356f398c7fc4404e0f718569fc5211e", 1),
             // PRESENTATION, base line(s) 39: Comment or literal only; no executed read, RNG construction or divergence at this hit.
             new SourceAllowance("Art/SeagullFlockMath.cs", "114226cdf2fbbc452a740347197da759d87125cc5983f4c16a3616460c9dc989", 1),
             // PRESENTATION, base line(s) 14: Comment or literal only; no executed read, RNG construction or divergence at this hit.
             new SourceAllowance("Art/SeagullSplashMath.cs", "054b852aa36e33a08eb392ff4e9416a1bf6c1fb8e896302d715a9e14f8e4bfb3", 1),
-            // PRESENTATION, base line(s) 24: Comment or literal only; no executed read, RNG construction or divergence at this hit.
-            new SourceAllowance("Art/SeaMistEmitter.cs", "8f09c7538a0f29143444f4c53e8f66150356f398c7fc4404e0f718569fc5211e", 1),
             // PRESENTATION, base line(s) 15: Comment or literal only; no executed read, RNG construction or divergence at this hit.
             new SourceAllowance("Art/SeaweedMath.cs", "8af53a6786e34a994349f21057e93fb37bc45e5ceb4661ae9680e744b4a9a636", 1),
             // PRESENTATION, base line(s) 19: Comment or literal only; no executed read, RNG construction or divergence at this hit.
@@ -182,6 +217,8 @@ namespace HiddenHarbours.Tests.EditMode
             new SourceAllowance("Core/Iso/CharacterFigureBlink.cs", "dddbf9c53f58e3c4e5dfddec6c7ebd0e259ab327d96f5abc31465af4893d0c1b", 1),
             // PRESENTATION, base line(s) 61: Comment or literal only; no executed read, RNG construction or divergence at this hit.
             new SourceAllowance("Core/Iso/CharacterSkinPose.cs", "3575dfb3a27edb8246ef5842f3f4fa4edd491332aa4a8fd195c410bbca79154d", 1),
+            // MENTION, current line(s) 42: Comment/XML documentation only; no executed clock read or RNG construction at this hit.
+            new SourceAllowance("Core/Iso/IdleFidgetSchedule.cs", "5b169c96f03c2f34c3e0db7a208c8adef5d42df4a3da15d38bdcd2836caa53c1", 1),
             // PRESENTATION, base line(s) 26: Comment or literal only; no executed read, RNG construction or divergence at this hit.
             new SourceAllowance("Core/Nav/LoranMath.cs", "f9e1134a8a98706fb8dd630dcea0c1574a82cc3f52e3dcb2f53b2ffd27c9132e", 1),
             // PRESENTATION, base line(s) 45: Comment or literal only; no executed read, RNG construction or divergence at this hit.
@@ -200,6 +237,8 @@ namespace HiddenHarbours.Tests.EditMode
             new SourceAllowance("Environment/WeatherModel.cs", "6be7ac7be6046a28eb50c3d0adc2f394fd727146a066d98d102842ce896b4b5c", 1),
             // SIM, base line(s) 198: Comment or literal only; no executed read, RNG construction or divergence at this hit.
             new SourceAllowance("Environment/WeatherModel.cs", "68816d8b34ac186aab518c96fcd0b0a1452bade5307c0771dc570a8133a27582", 1),
+            // MENTION, current line(s) 20: Comment/XML documentation only; no executed clock read or RNG construction at this hit.
+            new SourceAllowance("Environment/Wildlife/SealSchedule.cs", "9649abaacee672049f40756e192533ad133c2d1b597462dc5faaedc41a3a374b", 1),
             // SIM, base line(s) 60: Acceptable caller stream; null throws. Equal seed, draw order and action/delta history reproduce it; this declaration creates no entropy.
             new SourceAllowance("Fishing/BiteSequenceSim.cs", "2daf23921f4cc652841cb49175304f106341b9590de46302b4fcc20b1ca34a7a", 1),
             // SIM, base line(s) 92: Acceptable caller stream; null throws. Equal seed, draw order and action/delta history reproduce it; this declaration creates no entropy.
@@ -232,14 +271,20 @@ namespace HiddenHarbours.Tests.EditMode
             new SourceAllowance("Fishing/FishFight.cs", "2daf23921f4cc652841cb49175304f106341b9590de46302b4fcc20b1ca34a7a", 1),
             // SIM, base line(s) 116: Acceptable caller stream; null throws. Equal seed, draw order and action/delta history reproduce it; this declaration creates no entropy.
             new SourceAllowance("Fishing/FishFight.cs", "a4e20224a75f2c478ab19bd6171677d03270a8c3506568e6ea998a7b1b822280", 1),
+            // SIM, base line(s) 26: Comment or literal only; no executed read, RNG construction or divergence at this hit.
+            new SourceAllowance("Fishing/FishSchoolMath.cs", "cb5041db335afb2c52fe1d677234e8b6f19caacf6748ee16b12ba78575ff4111", 1),
             // SIM, base line(s) 107: Acceptable explicit stream: default seed hashes world seed, region and cast game time; nonzero override and missing-service zero remain explicit limitations.
             new SourceAllowance("Fishing/FishingController.cs", "aea62d8bc4f70b4e37705046c6d8bec0287731da9a146e2e5f9deb344e23f6f9", 1),
             // SIM, base line(s) 390: Acceptable explicit stream: default seed hashes world seed, region and cast game time; nonzero override and missing-service zero remain explicit limitations.
             new SourceAllowance("Fishing/FishingController.cs", "a8024cda86cd7ea8999b9c5c726ff1632178611dd991f71c2ac9cf6deb2cdb7e", 1),
-            // SIM, base line(s) 26: Comment or literal only; no executed read, RNG construction or divergence at this hit.
-            new SourceAllowance("Fishing/FishSchoolMath.cs", "cb5041db335afb2c52fe1d677234e8b6f19caacf6748ee16b12ba78575ff4111", 1),
+            // MENTION, current line(s) 10: Comment/XML documentation only; no executed clock read or RNG construction at this hit.
+            new SourceAllowance("Fishing/LineShyCatch.cs", "238a2a58059df9fb0eb04adf10fbfa16d51474e8baf25cc7ff993a5df8d85f1d", 1),
+            // SIM, current line(s) 21: Explicit caller-supplied RNG parameter; this declaration creates no entropy. Equal seeded stream and draw/action history reproduce it.
+            new SourceAllowance("Fishing/LineShyCatch.cs", "93936892e9575f7a40070f24d29136f0cc911b1c812d69b44e9c3dccfde0a30d", 1),
             // SIM, base line(s) 76: Acceptable: seed hashes world seed, line ID, set game time and hook index; equal placement inputs reproduce the draw.
             new SourceAllowance("Fishing/LonglineCatch.cs", "d80dc0f2ea613f937a25c3c98cf2e00a608dc0b757be61a5622d3dddc7563712", 1),
+            // SIM, current line(s) 156: Seed comes from world seed, stable bed id, explicit game time and prior successful picks; no hidden entropy.
+            new SourceAllowance("Fishing/PickingBedSession.cs", "ec941bfd4dff3673e9054bd7e5598de7bf02eb886efcda2f97e46013be89ce59", 1),
             // SIM, base line(s) 17: Comment or literal only; no executed read, RNG construction or divergence at this hit.
             new SourceAllowance("Fishing/PlacedTrapCatch.cs", "04f33aaf5f605394b4098ba6c3ceecc4b5310622638274d074a43b57ba3c3a6e", 1),
             // SIM, base line(s) 58: Acceptable: supplied stream or seed from world seed, trap ID, placement game time and animal index; equal inputs reproduce the draw.
@@ -254,6 +299,14 @@ namespace HiddenHarbours.Tests.EditMode
             new SourceAllowance("Fishing/RodFightRhythm.cs", "dacf5311cd12e11fc2376b3886fb89a65cce7ea1257a72e274c8b1c260d2d708", 1),
             // SIM, base line(s) 98: Acceptable caller stream; null throws. Equal seed, draw order and action/delta history reproduce it; this declaration creates no entropy.
             new SourceAllowance("Fishing/RodFightSim.cs", "b65e9e72d71bde5803c387b8d6b4c06c042584b3a21cd8dab42c9da12cc94599", 1),
+            // SIM, current line(s) 103: Explicit caller-supplied RNG parameter; this declaration creates no entropy. Equal seeded stream and draw/action history reproduce it.
+            new SourceAllowance("Fishing/RodFightSim.cs", "8122ad68a53f55c068af1773e78853e8a242d6f36c6f99a142dfc3fd200dc49e", 1),
+            // MENTION, current line(s) 16: Comment/XML documentation only; no executed clock read or RNG construction at this hit.
+            new SourceAllowance("Fishing/ShoreCatchFacts.cs", "4adda2387f1f62bdc73bd238e180ae13149d6ef464e92ab5462f2fbaafaa5401", 1),
+            // MENTION, current line(s) 18: Comment/XML documentation only; no executed clock read or RNG construction at this hit.
+            new SourceAllowance("Fishing/ShoreCatchFacts.cs", "653c8dacb20b855d09013ec19997108589bc2ef51ab3d6f69a369592486ba8fa", 1),
+            // SIM, current line(s) 75: Explicit stable seed from world seed, angler key, time-slot index and spot id; no hidden entropy.
+            new SourceAllowance("Fishing/ShoreCatchFacts.cs", "eb347554f2ea2f7b61e7ebb2c9cc23fdfc8207e94107a25b039632c914c1b15b", 1),
             // SIM, base line(s) 75: Comment or literal only; no executed read, RNG construction or divergence at this hit.
             new SourceAllowance("Fishing/StableHash.cs", "5c4d77961390304d69b84395e778f60570a79b348303fd2223b153613cfd455a", 1),
             // SIM, base line(s) 72: Comment or literal only; no executed read, RNG construction or divergence at this hit.
@@ -268,14 +321,16 @@ namespace HiddenHarbours.Tests.EditMode
             new SourceAllowance("Player/DeckRiderMeshPresenter.cs", "56862ba15b4b6b0e8e875665f162e9642406455f932883214b27937dda54f567", 1),
             // PRESENTATION, base line(s) 816: Visual seat/ladder tween timing only.
             new SourceAllowance("Player/DeckRiderMeshPresenter.cs", "1cec403c2a04172676c5717682e5a2451ac95c77f6d56ecbc6cd17b1831551fe", 1),
+            // SIM, current line(s) 103: KNOWN FAULT: session-time shutter cooldown gates PhotoAlbumRows.Add through PhotoCameraModel.Shoot; equal seed/game time and shutter input can keep or refuse a photo.
+            new SourceAllowance("Player/Photography/PlayerPhotoCamera.cs", "2fb92a6e8810f46e2150c5f470583a5033f668e0a49b55a4754e55db07090868", 1),
             // PRESENTATION, base line(s) 100: Cosmetic froth animation only.
             new SourceAllowance("Player/PlayerFrothPresenter.cs", "030c0681464ab12b0b3d7fde3f73462ad646d7ad4e009941da9502440cc32bc7", 1),
-            // PRESENTATION, base line(s) 454: Comment or literal only; no executed read, RNG construction or divergence at this hit.
-            new SourceAllowance("Player/RodFightPresenter.cs", "e9f121caf2124191ec89e587c0a1fb5eace28b9968bdd333a3cfbae4bd274d4a", 1),
             // PRESENTATION, base line(s) 994: Drawn churn and shudder phases only.
             new SourceAllowance("Player/RodFightPresenter.cs", "f40d0e39b1dec542ba398cd2dfc9ad0dcebc513c86b5bb9695bcc90ce38c84e0", 1),
-            // PRESENTATION, base line(s) 1267: Drawn churn and shudder phases only.
-            new SourceAllowance("Player/RodFightPresenter.cs", "f4f2120ae288a20e463c032817ab4b3d8604260b54dbe1c587f3caf9c2f1e483", 1),
+            // MENTION, current line(s) 1049: Comment/XML documentation only; no executed clock read or RNG construction at this hit.
+            new SourceAllowance("Player/RodFightPresenter.cs", "189fd952bfe7ee89408386d11196a8684d7a0b82e4448b4da35808b043aeb057", 1),
+            // PRESENTATION, current line(s) 1054: Drawn rod-line shudder phase only; replaces the prior render-call fingerprint.
+            new SourceAllowance("Player/RodFightPresenter.cs", "23f825371860436d9916bae797e08d426b2e3f62e61e61a235c355d756314378", 1),
             // PRESENTATION, base line(s) 161: Cosmetic dirt/odour animation only.
             new SourceAllowance("Player/StinkLines.cs", "4406073d59c754f9e982f59e05e6f839b5bf126e89cbbf283976a0bd323f6d1e", 1),
             // PRESENTATION, base line(s) 22: User-requested appearance shuffle; rolls body/colours/outfit, not traits or world outcomes.
@@ -294,14 +349,16 @@ namespace HiddenHarbours.Tests.EditMode
             new SourceAllowance("UI/RadarOverlayHost.cs", "4cd3cff69159a6014108fbdc950d58b53c9f63c13b98fd4d30fbd2fd96055004", 1),
             // PRESENTATION, base line(s) 170: Sounder alarm blink only.
             new SourceAllowance("UI/SounderOverlayHost.cs", "6ecbf87b5ff8812811a5f2c38d373dc1ec7fc41abbee4db873fb0640d210a0e9", 1),
-            // SIM, base line(s) 219: KNOWN FAULT: wall-time roster caching can change rank and the day outing at equal seed/time when discovery occurs in different batches.
-            new SourceAllowance("World/Beach/BeachLifeDirector.cs", "2fb92a6e8810f46e2150c5f470583a5033f668e0a49b55a4754e55db07090868", 1),
+            // PRESENTATION, current line(s) 156: Viewfinder flash and result-line expiry only; does not write album rows.
+            new SourceAllowance("UI/ViewfinderOverlay.cs", "2fb92a6e8810f46e2150c5f470583a5033f668e0a49b55a4754e55db07090868", 1),
             // SIM, base line(s) 156: KNOWN FAULT: wall-time talk timeout/body cache can change who is held or eligible for a conversation at equal seed/time.
             new SourceAllowance("World/Beach/BeachLifeDirector.Gatherings.cs", "5a6d098015c3e4fe6b8b1ca19c38fc3b2d6ca9f2f7ad840c7543a77899ecbd07", 1),
             // SIM, base line(s) 259: KNOWN FAULT: wall-time talk timeout/body cache can change who is held or eligible for a conversation at equal seed/time.
             new SourceAllowance("World/Beach/BeachLifeDirector.Gatherings.cs", "23ee4e4ac0dffe7b5da663538066fbc58e06fdcf6eef3c6f32b19e33852d18b7", 1),
             // SIM, base line(s) 333: KNOWN FAULT: wall-time talk timeout/body cache can change who is held or eligible for a conversation at equal seed/time.
             new SourceAllowance("World/Beach/BeachLifeDirector.Gatherings.cs", "2fb92a6e8810f46e2150c5f470583a5033f668e0a49b55a4754e55db07090868", 1),
+            // SIM, base line(s) 219: KNOWN FAULT: wall-time roster caching can change rank and the day outing at equal seed/time when discovery occurs in different batches.
+            new SourceAllowance("World/Beach/BeachLifeDirector.cs", "2fb92a6e8810f46e2150c5f470583a5033f668e0a49b55a4754e55db07090868", 1),
             // PRESENTATION, current line 222: Injected speech cooldown clock with engine-time fallback; barrier forces and weather precede this read.
             new SourceAllowance("World/Campaign/CampaignBarrierDirector.cs", "f6a57df5bc90a7a79b01b703c67baad8a38d8aba5c8c5f4ce98afb3a64ec03c3", 1),
             // SIM, base line(s) 10: Comment or literal only; no executed read, RNG construction or divergence at this hit.
@@ -312,6 +369,8 @@ namespace HiddenHarbours.Tests.EditMode
             new SourceAllowance("World/InnerVoiceDirector.cs", "658843e014c8a99cda53d76c96b784a2640eb08152c6de6267bf9d422e469a28", 1),
             // SIM, base line(s) 247: KNOWN FAULT: repeat-line eligibility and session speech history differ with elapsed session time at equal seed/time; not a catch/price fault.
             new SourceAllowance("World/InnerVoiceDirector.cs", "262b46d866c7e2d3863a6c6ceb425fd05c40c24dfbc379f720b29494905453ba", 1),
+            // PRESENTATION, current line(s) 77: Beam rotation and flash phase fallback without the game clock; no simulation mutation.
+            new SourceAllowance("World/LightStation/LightStationLamp.cs", "c32e3ecbc93383f4787a7a014e57f95f59f7907dc3d7fd0cd7e7d8eafd456415", 1),
             // SIM, base line(s) 90, 164: KNOWN FAULT: equal game-time re-entry can travel or refuse depending on elapsed session time; limited to legacy/arrival trigger paths.
             new SourceAllowance("World/RegionPassage.cs", "38f80cf360d078bde413fc57f7b80449fc537137534240045cb7d5ea956a5cf8", 2),
             // SIM, base line(s) 130: KNOWN FAULT: equal game-time re-entry can travel or refuse depending on elapsed session time; limited to legacy/arrival trigger paths.
