@@ -204,6 +204,23 @@ namespace HiddenHarbours.Art
         [Tooltip("Rows a tide mark is tall, in ground texels: wet dark basalt, level along the wall.")]
         [Min(0)] public int TideMarkTexels = 2;
 
+        [Header("Broken ledges down the face (owner 11 27: keep the verticality; count 0 = off)")]
+        [Tooltip("How many ledges cross a wall's face, at even shares of its depth (0 to 4). Each is a few rows lit over " +
+                 "a few rows of shade, so the face reads as a near-vertical wall broken by ledges, not a slope.")]
+        [Range(0, 4)] public int LedgeTierCount = 0;
+        [Tooltip("How far a run's ledge wanders up or down, as a share of the face's depth.")]
+        [Range(0f, 0.5f)] public float LedgeTierJitter = 0.04f;
+        [Tooltip("The share of a ledge's runs that are drawn, 0 to 1: the rest are gaps, so a ledge breaks off.")]
+        [Range(0f, 1f)] public float LedgeTierShare = 0.6f;
+        [Tooltip("A run's length along the wall, in ground texels, min and max.")]
+        public Vector2Int LedgeTierRunTexels = new Vector2Int(10, 40);
+        [Tooltip("Rows of a ledge's lit top, in ground texels (one band lighter).")]
+        [Min(0)] public int LedgeTierLitRows = 1;
+        [Tooltip("Rows of shade under a ledge's lip, in ground texels (one band darker, and LedgeTierShadeTiers tiers).")]
+        [Min(0)] public int LedgeTierShadeRows = 2;
+        [Tooltip("How many shade tiers down the shade under a ledge's lip is drawn (1 or 2).")]
+        [Range(1, 2)] public int LedgeTierShadeTiers = 1;
+
         [Header("The bank's own lip (owner 11 27: banks with no wall read tall)")]
         [Tooltip("The strip a bank with no cliff wall hangs, where it differs from the wall's (its own rock riser under the " +
                  "soil). None = the bank hangs the wall's TurfLip.")]

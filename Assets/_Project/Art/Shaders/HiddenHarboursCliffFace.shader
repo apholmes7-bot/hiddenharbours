@@ -128,6 +128,9 @@ Shader "HiddenHarbours/CliffFace"
         [HideInInspector] _ButtressB ("Buttresses: bed rows, jog, ramp deep share", Vector) = (18, 0, 0, 0)
         // A: tide zone share of the face, mark pitch, mark rows, on.
         [HideInInspector] _Tide ("Tide marks: zone share, pitch, rows, on", Vector) = (0, 0, 0, 0)
+        // Broken ledges down the face (CliffLedge): count, jitter, share, on; run min, run max, lit rows, shade rows.
+        [HideInInspector] _Ledge ("Ledges: count, jitter, share, on", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _LedgeB ("Ledges: run min, run max, lit rows, shade rows", Vector) = (10, 40, 1, 2)
         [HideInInspector] _FaultC ("Fault: variant face block scale, variant face throw scale", Vector) = (1, 1, 0, 0)
         [HideInInspector][NoScaleOffset] _UnlitVariant ("Px variant face index", 2D) = "black" {}
         [HideInInspector][NoScaleOffset] _NormalVariant ("Px variant face normal", 2D) = "bump" {}
@@ -354,6 +357,8 @@ Shader "HiddenHarbours/CliffFace"
                 float4 _Buttress;
                 float4 _ButtressB;
                 float4 _Tide;
+            float4 _Ledge;
+            float4 _LedgeB;
             CBUFFER_END
 
             // The shared field's HEIGHT at a plan position, transcribed from the water shader's
@@ -575,6 +580,32 @@ Shader "HiddenHarbours/CliffFace"
                 return m < _Tide.z ? 1.0 : 0.0;
             }
 
+            // Broken ledges down the face (owner 11 27: a near-vertical wall with broken ledges, not a slope).
+            // t is the whole face depth at the cell (0 brow, 1 foot), rowT the depth one texel row of world y spans,
+            // x the cell's ground texel column. Returns (band step, shade tiers): (1, 0) on a ledge's lit top,
+            // (-1, _Ledge.w tiers) in the shade under its lip, else 0. _Ledge.w is 0 where the ledges are off. Twin: CliffHeightMath.LedgeTier (0.3 is LedgeJogShare).
+            float2 CliffLedgeTier(float t, float rowT, float x)
+            {
+                if (rowT <= 0.0) return float2(0.0, 0.0);
+                [unroll] for (int i = 1; i <= 4; i++)
+                {
+                    float k = (float)i;
+                    if (k > _Ledge.x) break;
+                    float span  = _LedgeB.y - _LedgeB.x + 1.0;
+                    float len   = _LedgeB.x + floor(CliffHash(float2(k, 7.0), 60.0) * span);
+                    float phase = floor(CliffHash(float2(k, 8.0), 60.0) * len);
+                    float run   = floor((x + phase) / len);
+                    if (CliffHash(float2(run, k), 61.0) >= _Ledge.z) continue;
+                    float at  = k / (_Ledge.x + 1.0) + (CliffHash(float2(run, k), 62.0) - 0.5) * 2.0 * _Ledge.y;
+                    float jog = CliffHash(float2(run, k), 63.0) < 0.3
+                              ? (CliffHash(float2(run, k), 64.0) < 0.5 ? -1.0 : 1.0) : 0.0;
+                    float row = floor((t - at) / rowT) + jog;
+                    if (row >= 0.0 && row < _LedgeB.z) return float2(1.0, 0.0);
+                    if (row >= _LedgeB.z && row < _LedgeB.z + _LedgeB.w) return float2(-1.0, _Ledge.w);
+                }
+                return float2(0.0, 0.0);
+            }
+
             // 1 in the shaded side of a buttress, else 0. Twin: CliffHeightMath.ButtressShade.
             float CliffButtressShade(float2 wc)
             {
@@ -763,6 +794,17 @@ Shader "HiddenHarbours/CliffFace"
                                          + ((_Buttress.w > 0.5 && faceMass) ? CliffButtressShade(heightCell) : 0.0),
                                            (_Tide.w > 0.5 && faceMass) ? CliffTideMark(cellFaceT, heightCell.y) : 0.0,
                                            0.0);
+                // THE BROKEN LEDGES (see CliffLedgeTier): the face depth one texel row of world y spans, solved from
+                // the depth's screen derivatives like the cell step above; a ledge overrides the ramp's step.
+                // The derivatives are taken outside the branch (they need the whole quad).
+                float faceTdx = ddx(IN.band.w), faceTdy = ddy(IN.band.w);
+                if (_Ledge.w > 0.5 && faceMass && abs(gridDet) > 1e-12)
+                {
+                    float  dTdWy  = (gridWx.x * faceTdy - gridWy.x * faceTdx) / gridDet;
+                    float2 ledge  = CliffLedgeTier(cellFaceT, abs(dTdWy) / CLIFF_TEXELS_PER_METRE, heightCell.x);
+                    if (ledge.x != 0.0) rampShift.x = ledge.x;
+                    rampShift.y += ledge.y;
+                }
 
                 half4 unlit = SAMPLE_TEXTURE2D_LOD(_Unlit,  sampler_Unlit,  baseUv, 0);
                 half4 nrm   = SAMPLE_TEXTURE2D_LOD(_Normal, sampler_Normal, baseUv, 0);

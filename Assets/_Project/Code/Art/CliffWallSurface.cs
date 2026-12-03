@@ -310,6 +310,8 @@ namespace HiddenHarbours.Art
         private static readonly int IdButtress = Shader.PropertyToID("_Buttress");
         private static readonly int IdButtressB = Shader.PropertyToID("_ButtressB");
         private static readonly int IdTide = Shader.PropertyToID("_Tide");
+        private static readonly int IdLedge = Shader.PropertyToID("_Ledge");
+        private static readonly int IdLedgeB = Shader.PropertyToID("_LedgeB");
         private static readonly int IdFaultC = Shader.PropertyToID("_FaultC");
         private static readonly int IdPaletteVariant =Shader.PropertyToID("_PaletteVariant");
         private static readonly int IdVariantOn = Shader.PropertyToID("_VariantOn");
@@ -2156,6 +2158,10 @@ namespace HiddenHarbours.Art
             _mpb.SetVector(IdButtressB, height.ShaderButtressB);
             // Tide marks low on the face, and no blue basalt above them (CliffTide), on the same faces as the mass.
             _mpb.SetVector(IdTide, CliffTide.From(_mix).Shader(mass));
+            // Broken ledges down the face (CliffLedge, owner 11 27: keep the verticality), on the same faces.
+            CliffLedge ledge = CliffLedge.From(_mix);
+            _mpb.SetVector(IdLedge, ledge.ShaderA(mass));
+            _mpb.SetVector(IdLedgeB, ledge.ShaderB);
             _mpb.SetFloat(IdWallAzimuth, _wallAzimuth);
             _mpb.SetFloat(IdBatter, _batter);
             _mpb.SetVector(IdBakeL, new Vector4(_bakeLight.x, _bakeLight.y, _bakeLight.z, 0f));

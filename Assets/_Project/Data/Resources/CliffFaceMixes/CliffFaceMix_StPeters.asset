@@ -70,6 +70,13 @@ MonoBehaviour:
   TideZoneShare: 0.35
   TideMarkPitchTexels: 9
   TideMarkTexels: 2
+  LedgeTierCount: 3
+  LedgeTierJitter: 0.04
+  LedgeTierShare: 0.6
+  LedgeTierRunTexels: {x: 10, y: 40}
+  LedgeTierLitRows: 2
+  LedgeTierShadeRows: 4
+  LedgeTierShadeTiers: 2
   ShoreBrowTurfLip: {fileID: 11400000, guid: 9ef327013cc946668fd59e961c5346c5, type: 2}
   ShearedTurfLip: {fileID: 0}
   LedgeCalm: 1
