@@ -226,6 +226,7 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.World.RoutineDef", new[] { "routine" } },
             { "HiddenHarbours.World.SaltPanDef", new[] { "pan" } },
             { "HiddenHarbours.World.ShoreRockDef", new[] { "rock" } },
+            { "HiddenHarbours.World.ShoreRockPlacementDef", new[] { "rockplacement" } },
             { "HiddenHarbours.World.ShopShelfSlotsDef", new[] { "shelfslots" } },
             { "HiddenHarbours.World.SlipBoatSaleDef", new[] { "slipsale" } },
             { "HiddenHarbours.World.StoreFrontDef", new[] { "storefront" } },

@@ -84,8 +84,16 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void TheDeletedRockPngs_AreGone()
         {
+            // GUIDToAssetPath alone is not proof: a cached Library can still map a deleted file's GUID to its
+            // old path (CI did, with the file gone from the checkout). Gone means no file on disk and nothing
+            // the asset database can load at whatever path it still names.
             foreach (string g in DeletedRockPngGuids)
-                Assert.That(AssetDatabase.GUIDToAssetPath(g), Is.Null.Or.Empty, g + " is still an asset");
+            {
+                string path = AssetDatabase.GUIDToAssetPath(g);
+                if (string.IsNullOrEmpty(path)) continue;
+                Assert.IsFalse(File.Exists(path), g + " is still a file at " + path);
+                Assert.IsNull(AssetDatabase.LoadMainAssetAtPath(path), g + " still loads as an asset at " + path);
+            }
         }
 
         [Test]
