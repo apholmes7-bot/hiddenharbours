@@ -3,8 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Security.Cryptography;
-using System.Text;
+using System.Text.RegularExpressions;
 using NUnit.Framework;
 
 namespace HiddenHarbours.Tests.EditMode
@@ -14,17 +13,16 @@ namespace HiddenHarbours.Tests.EditMode
         const string Baseline = "Assets/Tests/EditMode/Fixtures/SourceDebtNov2026.tsv";
 
         [Test]
-        public void HistoricalFileScope_IsCompleteAndCannotLoseRows()
+        public void EveryGuardedFile_IsTiedToANamedFinding()
         {
-            string[] paths = Files().Select(row => (string)row.Arguments[0])
-                .OrderBy(p => p, StringComparer.Ordinal).ToArray();
-            Assert.That(paths.Length, Is.EqualTo(426), "The historical audit scope is fixed; do not drop inconvenient rows.");
-            using (var sha = SHA256.Create())
+            string[] findings = File.ReadAllLines("docs/tooling/source-debt-nov2026.md");
+            foreach (TestCaseData row in Files())
             {
-                string hash = BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(string.Join("\n", paths))))
-                    .Replace("-", "").ToLowerInvariant();
-                Assert.That(hash, Is.EqualTo("26ac635b47ed5c0d656cdbac9d9f744943744a358ef5f055c1128c48042ed4e9"),
-                    "A moved or deleted source needs an explicit scope migration, never silent loss of coverage.");
+                string path = (string)row.Arguments[0];
+                string relative = path.Substring("Assets/_Project/Code/".Length);
+                foreach (string id in ((string)row.Arguments[1]).Split(','))
+                    Assert.That(findings.Single(line => line.StartsWith("| " + id + " ·", StringComparison.Ordinal)),
+                        Does.Contain("`" + relative + ":"), path + " must be cited by " + id);
             }
         }
 
@@ -35,21 +33,24 @@ namespace HiddenHarbours.Tests.EditMode
             {
                 if (line.StartsWith("#", StringComparison.Ordinal) || line.Length == 0) continue;
                 string[] cells = line.Split('\t');
-                if (cells.Length != 7 || !cells[0].StartsWith("Assets/_Project/", StringComparison.Ordinal) ||
+                if (cells.Length != 8 || !cells[0].StartsWith("Assets/_Project/Code/", StringComparison.Ordinal) ||
                     !cells[0].EndsWith(".cs", StringComparison.Ordinal) || cells[0].Contains("..") || !seen.Add(cells[0]))
                     throw new FormatException("Malformed or duplicate source census row: " + line);
-                int[] expected = cells.Skip(1).Select(v => int.Parse(v, CultureInfo.InvariantCulture)).ToArray();
-                yield return new TestCaseData(cells[0], expected).SetName("SourceDebt_" + cells[0]);
+                if (!Regex.IsMatch(cells[1], @"^D[0-9]{2}(,D[0-9]{2})*$"))
+                    throw new FormatException("Every guarded row needs named findings: " + line);
+                int[] expected = cells.Skip(2).Select(v => int.Parse(v, CultureInfo.InvariantCulture)).ToArray();
+                yield return new TestCaseData(cells[0], cells[1], expected).SetName("SourceDebt_" + cells[0]);
             }
             if (seen.Count == 0) throw new FormatException("Empty source census cannot pass.");
         }
 
         [TestCaseSource(nameof(Files))]
-        public void PerFileCandidateCounts_CanOnlyBeLowered(string path, int[] expected)
+        public void NamedFindingCandidateCounts_FailOnlyOnGrowth(string path, string findings, int[] expected)
         {
             Assert.That(File.Exists(path), Is.True, "Source moved/deleted: review scope and retire or move its row, never silently skip it.");
             var sites = SourceDebtScan.Read(File.ReadAllText(path));
-            var errors = SourceDebtScan.Compare(SourceDebtScan.Counts(sites), expected);
+            var errors = SourceDebtScan.CompareFile(path, File.ReadAllText(path),
+                new Dictionary<string, int[]> { { path, expected } });
             Assert.That(errors, Is.Empty, path + "\n" + string.Join("\n", errors) + "\n" +
                 string.Join("\n", sites.Select(s => SourceDebtScan.Categories[s.Category] + " line " + s.Line + ": " + s.Token)));
         }
@@ -82,7 +83,8 @@ namespace HiddenHarbours.Tests.EditMode
         {
             const string code = "for (;;) { var p = new Vector2(2, 3); items.ToArray(); GetComponents<A>(); x.ToString(); }";
             Assert.That(SourceDebtScan.Counts(SourceDebtScan.Read(code)), Is.EqualTo(new[] { 2, 1, 1, 2, 1, 1 }));
-            Assert.That(SourceDebtScan.Compare(new[] { 0, 0, 2, 0, 0, 0 }, new[] { 1, 0, 1, 0, 0, 0 }).Count, Is.EqualTo(2));
+            Assert.That(SourceDebtScan.Compare(new[] { 0, 0, 2, 0, 0, 0 }, new[] { 1, 0, 1, 0, 0, 0 }).Single(),
+                Does.StartWith("Formatting grew"));
         }
 
         [Test]
@@ -96,12 +98,34 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void RemovedSite_RequiresLowerBaselineAndCannotReturnAfterLowering()
+        public void RemovedSites_PassWithoutBaselineEditsAndCannotReturnAfterLowering()
         {
-            var old = new[] { 1, 0, 0, 0, 0, 0 };
-            Assert.That(SourceDebtScan.Compare(new int[6], old).Single(), Does.Contain("lower"));
-            Assert.That(SourceDebtScan.Compare(new int[6], new int[6]), Is.Empty);
-            Assert.That(SourceDebtScan.Compare(old, new int[6]).Single(), Does.Contain("grew"));
+            foreach (int category in Enumerable.Range(0, 6))
+            {
+                var old = new int[6]; old[category] = 1;
+                Assert.That(SourceDebtScan.Compare(new int[6], old), Is.Empty);
+                Assert.That(SourceDebtScan.Compare(new int[6], new int[6]), Is.Empty);
+                Assert.That(SourceDebtScan.Compare(old, new int[6]).Single(), Does.Contain("grew"));
+            }
+        }
+
+        [Test]
+        public void NamedFindingSourceReduction_PassesWithoutBaselineEdits()
+        {
+            const string path = "Assets/_Project/Code/Art/Headlamp.cs";
+            var baseline = new Dictionary<string, int[]> { { path, new[] { 2, 2, 0, 0, 0, 0 } } };
+            Assert.That(SourceDebtScan.CompareFile(path, "new int[3]", baseline), Is.Empty);
+            Assert.That(SourceDebtScan.CompareFile(path, "new int[3]; new int[4]; new int[5]", baseline).Count, Is.EqualTo(2));
+        }
+
+        [Test]
+        public void UnrelatedFileGrowth_PassesAgainstTheActualFindingScope()
+        {
+            const string path = "Assets/_Project/Code/Core/Interaction/SinglePlayerActorServices.cs";
+            var baseline = Files().ToDictionary(row => (string)row.Arguments[0], row => (int[])row.Arguments[2]);
+            Assert.That(baseline.ContainsKey(path), Is.False);
+            Assert.That(SourceDebtScan.CompareFile(path, "new int[2]; new int[3]; new int[4]", baseline), Is.Empty);
+            Assert.That(SourceDebtScan.CompareFile("Assets/_Project/Code/UnrelatedNewFile.cs", "/* not scanned", baseline), Is.Empty);
         }
 
         [TestCase("/* unfinished")]

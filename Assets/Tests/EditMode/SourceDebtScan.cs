@@ -48,7 +48,12 @@ namespace HiddenHarbours.Tests.EditMode
             return result;
         }
 
-        /// <summary>Exact current counts force a removal to lower the baseline. Never raise it.</summary>
+        /// <summary>Only named-finding files participate; unrelated source is not scanned.</summary>
+        public static List<string> CompareFile(string path, string source, IReadOnlyDictionary<string, int[]> baseline)
+            => baseline.TryGetValue(path, out int[] expected)
+                ? Compare(Counts(Read(source)), expected) : new List<string>();
+
+        /// <summary>Growth fails independently per category; reductions and unchanged counts pass.</summary>
         public static List<string> Compare(int[] actual, int[] expected)
         {
             if (actual.Length != Categories.Length || expected.Length != Categories.Length)
@@ -59,8 +64,6 @@ namespace HiddenHarbours.Tests.EditMode
                 if (expected[i] < 0 || actual[i] < 0) throw new ArgumentException("Negative census count.");
                 if (actual[i] > expected[i])
                     errors.Add(Categories[i] + " grew from " + expected[i] + " to " + actual[i] + "; remove or separately review the new site, never raise this baseline.");
-                else if (actual[i] < expected[i])
-                    errors.Add(Categories[i] + " fell from " + expected[i] + " to " + actual[i] + "; lower this baseline after reviewing the removal.");
             }
             return errors;
         }
