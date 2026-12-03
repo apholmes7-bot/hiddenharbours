@@ -1,0 +1,90 @@
+{
+  "schema": "hh.helm-piece/1",
+  "id": "helm_piece.compass",
+  "name": "Compass, black card, wordless (the band compass piece for skiffs and runabouts)",
+  "size": [
+    112,
+    144
+  ],
+  "scale": "drawn at 1 rig px; shown at the band's whole-number scale k (1 from 720p to 1440p, 2 at 4K); never resampled by a fraction, never rotated as a raster",
+  "kind": "band piece (housing = HelmBandPlateRender.Blank, transparent outside it)",
+  "stack": "body, then each part in the order listed, then overlay",
+  "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+  "body": {
+    "sheet": "sheets/compass_body.png",
+    "cell": [
+      112,
+      144
+    ],
+    "cells": [
+      "day",
+      "night",
+      "off",
+      "broken"
+    ]
+  },
+  "overlay": {
+    "sheet": "sheets/compass_overlay.png",
+    "cell": [
+      112,
+      144
+    ],
+    "cells": [
+      "day",
+      "night",
+      "off",
+      "broken"
+    ]
+  },
+  "parts": [
+    {
+      "name": "card",
+      "at": [
+        24,
+        40
+      ],
+      "cell": [
+        65,
+        65
+      ],
+      "drive": "frame strip: frame = round(heading / 5) % 72. The card is drawn at each heading on the grid (not a rotated raster); the red lubber line is in every frame",
+      "value": "heading 0..359 (IActiveBoatService)",
+      "off_frames": "use the night row with the dark card: rows are day, night; the off (unlit at night) card is the third sheet",
+      "procedural": {
+        "card_radius": 32
+      },
+      "sheet": "sheets/compass_card.png",
+      "frames": 72,
+      "columns": 31,
+      "lines_per_state": 3,
+      "rows": [
+        "day",
+        "night"
+      ]
+    },
+    {
+      "name": "card_unlit",
+      "at": [
+        24,
+        40
+      ],
+      "cell": [
+        65,
+        65
+      ],
+      "drive": "as card, for the off state (no panel light at night)",
+      "value": "heading",
+      "sheet": "sheets/compass_card_unlit.png",
+      "frames": 72,
+      "columns": 31,
+      "lines_per_state": 3,
+      "rows": [
+        "day and night (an emissive picture: the same both ways)"
+      ]
+    }
+  ],
+  "hits": {},
+  "replaces": "the band compass piece's blank plate (HelmBandPieceKind.Compass draws no compass)",
+  "carried_by": "the skiffs, RIBs, runabouts and sloops",
+  "reads": "the heading is the card under the red lubber line: a filled red arrowhead is north, long heavy ticks the cardinals"
+}

@@ -1,0 +1,164 @@
+{
+  "schema": "hh.helm-piece/1",
+  "id": "helm_piece.radar",
+  "name": "Radar: round CRT under a rubber daylight hood",
+  "size": [
+    112,
+    144
+  ],
+  "scale": "drawn at 1 rig px; shown at the band's whole-number scale k (1 from 720p to 1440p, 2 at 4K); never resampled by a fraction, never rotated as a raster",
+  "kind": "band piece (housing = HelmBandPlateRender.Blank, transparent outside it)",
+  "stack": "body, then each part in the order listed, then overlay",
+  "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+  "body": {
+    "sheet": "sheets/radar_body.png",
+    "cell": [
+      112,
+      144
+    ],
+    "cells": [
+      "day",
+      "night",
+      "off",
+      "broken"
+    ]
+  },
+  "overlay": {
+    "sheet": "sheets/radar_overlay.png",
+    "cell": [
+      112,
+      144
+    ],
+    "cells": [
+      "day",
+      "night",
+      "off",
+      "broken"
+    ]
+  },
+  "parts": [
+    {
+      "name": "sweep",
+      "at": [
+        21,
+        25
+      ],
+      "cell": [
+        67,
+        67
+      ],
+      "drive": "frame strip: frame = floor(bearing / 7.5) of the sweep; the stepped afterglow trails it",
+      "value": "sweep bearing",
+      "note": "draw it before the echoes so a fresh echo shows over the trail",
+      "sheet": "sheets/radar_sweep.png",
+      "frames": 48,
+      "columns": 30,
+      "lines_per_state": 2,
+      "rows": [
+        "day",
+        "night"
+      ]
+    },
+    {
+      "name": "echo",
+      "at": [
+        0,
+        0
+      ],
+      "cell": [
+        5,
+        5
+      ],
+      "drive": "stamp at a contact: frame 0 as the sweep passes, then 1, 2, 3 as it decays over the turn (pivot 2,2)",
+      "value": "RadarContacts and the land echo",
+      "land_tones": [
+        "#6bf0a0",
+        "#3f9068",
+        "#1d5a3c"
+      ],
+      "land_tones_night": [
+        "#ffc247",
+        "#c7942f",
+        "#4a3305"
+      ],
+      "sheet": "sheets/radar_echo.png",
+      "frames": 4,
+      "columns": 4,
+      "lines_per_state": 1,
+      "rows": [
+        "day",
+        "night"
+      ]
+    },
+    {
+      "name": "range_knob",
+      "at": [
+        75,
+        111
+      ],
+      "cell": [
+        15,
+        15
+      ],
+      "drive": "frame = range step 0..5 (the knob's pointer is the range read)",
+      "value": "RadarRig range scale index",
+      "sheet": "sheets/radar_range_knob.png",
+      "frames": 6,
+      "columns": 6,
+      "lines_per_state": 1,
+      "rows": [
+        "day",
+        "night"
+      ]
+    },
+    {
+      "name": "power_lamp",
+      "at": [
+        95,
+        19
+      ],
+      "cell": [
+        7,
+        7
+      ],
+      "drive": "overlay while transmitting",
+      "value": "radar on",
+      "sheet": "sheets/radar_power_lamp.png",
+      "frames": 1,
+      "columns": 1,
+      "lines_per_state": 1,
+      "rows": [
+        "day and night (an emissive picture: the same both ways)"
+      ]
+    }
+  ],
+  "hits": {
+    "gain": {
+      "x": 14,
+      "y": 106,
+      "w": 24,
+      "h": 24
+    },
+    "sea": {
+      "x": 42,
+      "y": 106,
+      "w": 24,
+      "h": 24
+    },
+    "range": {
+      "x": 70,
+      "y": 106,
+      "w": 24,
+      "h": 24
+    },
+    "card": {
+      "x": 21,
+      "y": 25,
+      "w": 67,
+      "h": 67
+    }
+  },
+  "reads": "head-up PPI: heading flash straight up, two range rings, echoes as stepped phosphor blobs that fade over a turn. The range is the range knob's pointer (six detents), never a number",
+  "replaces": "the band's radar housing (the word RADAR). The raised radar card (text bar, readout table, smooth round echoes) is the dated, text-heavy piece: this is its period, wordless face",
+  "period": "a mid-1980s small-craft radar: round CRT, rubber viewing hood, green phosphor; amber at night"
+}

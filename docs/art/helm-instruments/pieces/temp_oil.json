@@ -1,0 +1,104 @@
+{
+  "schema": "hh.helm-piece/1",
+  "id": "helm_piece.temp_oil",
+  "name": "Engine water temperature and oil pressure",
+  "size": [
+    64,
+    144
+  ],
+  "scale": "drawn at 1 rig px; shown at the band's whole-number scale k (1 from 720p to 1440p, 2 at 4K); never resampled by a fraction, never rotated as a raster",
+  "kind": "band piece (housing = HelmBandPlateRender.Blank, transparent outside it)",
+  "stack": "body, then each part in the order listed, then overlay",
+  "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+  "body": {
+    "sheet": "sheets/temp_oil_body.png",
+    "cell": [
+      64,
+      144
+    ],
+    "cells": [
+      "day",
+      "night",
+      "off",
+      "broken"
+    ]
+  },
+  "overlay": {
+    "sheet": "sheets/temp_oil_overlay.png",
+    "cell": [
+      64,
+      144
+    ],
+    "cells": [
+      "day",
+      "night",
+      "off",
+      "broken"
+    ]
+  },
+  "parts": [
+    {
+      "name": "needle_temp",
+      "at": [
+        12,
+        22
+      ],
+      "cell": [
+        41,
+        41
+      ],
+      "drive": "frame strip: frame = round(value01 * (frames - 1))",
+      "value": "water temperature 0..1 (cold .. hot; red from 0.8)",
+      "pivot": [
+        20,
+        20
+      ],
+      "sweep_deg": [
+        -60,
+        60
+      ],
+      "off_frame": 0,
+      "sheet": "sheets/temp_oil_needle_temp.png",
+      "frames": 17,
+      "columns": 17,
+      "lines_per_state": 1,
+      "rows": [
+        "day",
+        "night"
+      ]
+    },
+    {
+      "name": "needle_oil",
+      "at": [
+        12,
+        82
+      ],
+      "cell": [
+        41,
+        41
+      ],
+      "drive": "frame strip: frame = round(value01 * (frames - 1))",
+      "value": "oil pressure 0..1 (red below 0.2)",
+      "pivot": [
+        20,
+        20
+      ],
+      "sweep_deg": [
+        -60,
+        60
+      ],
+      "off_frame": 0,
+      "sheet": "sheets/temp_oil_needle_oil.png",
+      "frames": 17,
+      "columns": 17,
+      "lines_per_state": 1,
+      "rows": [
+        "day",
+        "night"
+      ]
+    }
+  ],
+  "hits": {},
+  "reads": "two small faces: the thermometer face (top) is hot when the needle reaches the red band on the right; the oil-can face (bottom) is low when it sits in the red band on the left",
+  "source_note": "Core has no temperature or oil model yet (WorkingHelm Engine flag is logic only): until one lands, the host holds temp at 0.5 and oil at 0.6 while running, 0 when off"
+}

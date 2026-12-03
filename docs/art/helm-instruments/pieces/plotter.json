@@ -1,0 +1,176 @@
+{
+  "schema": "hh.helm-piece/1",
+  "id": "helm_piece.plotter",
+  "name": "Chart plotter (early-1990s monochrome LCD)",
+  "size": [
+    120,
+    144
+  ],
+  "scale": "drawn at 1 rig px; shown at the band's whole-number scale k (1 from 720p to 1440p, 2 at 4K); never resampled by a fraction, never rotated as a raster",
+  "kind": "band piece (housing = HelmBandPlateRender.Blank, transparent outside it)",
+  "stack": "body, then each part in the order listed, then overlay",
+  "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+  "body": {
+    "sheet": "sheets/plotter_body.png",
+    "cell": [
+      120,
+      144
+    ],
+    "cells": [
+      "day",
+      "night",
+      "off",
+      "broken"
+    ]
+  },
+  "overlay": {
+    "sheet": "sheets/plotter_overlay.png",
+    "cell": [
+      120,
+      144
+    ],
+    "cells": [
+      "day",
+      "night",
+      "off",
+      "broken"
+    ]
+  },
+  "parts": [
+    {
+      "name": "own_boat",
+      "at": [
+        0,
+        0
+      ],
+      "cell": [
+        9,
+        9
+      ],
+      "drive": "stamp at the own-ship position, frame = round(heading / 22.5) % 16 (pivot 4,4)",
+      "value": "own position and heading",
+      "pivot": [
+        4,
+        4
+      ],
+      "sheet": "sheets/plotter_own_boat.png",
+      "frames": 16,
+      "columns": 16,
+      "lines_per_state": 1,
+      "rows": [
+        "day",
+        "night"
+      ]
+    },
+    {
+      "name": "marks",
+      "at": [
+        0,
+        0
+      ],
+      "cell": [
+        9,
+        9
+      ],
+      "drive": "stamps: 0 waypoint flag, 1 mark, 2 cursor (pivot 4,4 for 1 and 2; the flag's pole foot at 1,8)",
+      "value": "NavLocker waypoints and marks",
+      "sheet": "sheets/plotter_marks.png",
+      "frames": 3,
+      "columns": 3,
+      "lines_per_state": 1,
+      "rows": [
+        "day",
+        "night"
+      ]
+    },
+    {
+      "name": "range_pips",
+      "at": [
+        16,
+        88
+      ],
+      "cell": [
+        88,
+        4
+      ],
+      "drive": "frame = range step 1..6 (more pips = wider view); frame 0 = all dark",
+      "value": "NavRig RANGE_STEPS index",
+      "sheet": "sheets/plotter_range_pips.png",
+      "frames": 7,
+      "columns": 7,
+      "lines_per_state": 1,
+      "rows": [
+        "day",
+        "night"
+      ]
+    },
+    {
+      "name": "sample_chart",
+      "at": [
+        12,
+        14
+      ],
+      "cell": [
+        96,
+        80
+      ],
+      "drive": "ILLUSTRATION ONLY (contact sheets): the host keeps drawing the real chart from NavChartSource, with these four tones",
+      "value": "none",
+      "tones": {
+        "water": "#cbd2c4",
+        "land": "#54604f",
+        "coast, route, symbols": "#1c2119",
+        "contour (dotted)": "#3a4436"
+      },
+      "tones_night": {
+        "water": "#2b1d04",
+        "land": "#c7942f",
+        "coast, route, symbols": "#ffd77a",
+        "contour (dotted)": "#ffc247"
+      },
+      "sheet": "sheets/plotter_sample_chart.png",
+      "frames": 1,
+      "columns": 1,
+      "lines_per_state": 1,
+      "rows": [
+        "day",
+        "night"
+      ]
+    }
+  ],
+  "hits": {
+    "zoom_in": {
+      "x": 9,
+      "y": 102,
+      "w": 24,
+      "h": 24
+    },
+    "zoom_out": {
+      "x": 35,
+      "y": 102,
+      "w": 24,
+      "h": 24
+    },
+    "mark": {
+      "x": 61,
+      "y": 102,
+      "w": 24,
+      "h": 24
+    },
+    "cursor": {
+      "x": 87,
+      "y": 102,
+      "w": 24,
+      "h": 24
+    },
+    "card": {
+      "x": 12,
+      "y": 14,
+      "w": 96,
+      "h": 80
+    }
+  },
+  "reads": "a picture screen: coast, contour, route and the own-boat dart; the range is the row of pips along the bottom (no scale numbers), the keys carry pictograms (in, out, mark, cursor). No position digits, no labels: a skipper reads where the dart sits against the coast",
+  "replaces": "the band's plotter housing (the word PLOTTER); the raised chartplotter card keeps its own art",
+  "period": "an early-1990s monochrome LCD plotter, amber backlight at night (the fleet's night idiom)"
+}
