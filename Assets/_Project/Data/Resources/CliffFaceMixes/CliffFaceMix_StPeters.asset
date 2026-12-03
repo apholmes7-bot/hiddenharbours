@@ -89,4 +89,18 @@ MonoBehaviour:
   LedgeSaturationKeep: 0.8
   LedgeContrastKeep: 0.85
   LedgeCalmPivot: 0.08
+  GrowthFacingDegrees: {x: 45, y: 135}
+  GrowthFootMetres: -4
+  GrowthWeedTopMetres: -1
+  GrowthMusselTopMetres: 0.2
+  GrowthTopMetres: 1
+  GrowthCover: {x: 0.75, y: 0.6, z: 0.4}
+  GrowthThinning: 0.5
+  GrowthSteps: 4
+  GrowthClusterTexels: 3
+  GrowthReferenceLuma: 0.35
+  GrowthWeedColour: {r: 0.36, g: 0.37, b: 0.15, a: 1}
+  GrowthWeedGreenColour: {r: 0.22, g: 0.33, b: 0.17, a: 1}
+  GrowthMusselColour: {r: 0.17, g: 0.19, b: 0.27, a: 1}
+  GrowthBarnacleColour: {r: 0.74, g: 0.73, b: 0.67, a: 1}
   Why: 'Owner 11 25: a mix of our current cliffs and the boards'' cliffs, for variance. About half the coast wears the boards'' cliffs (their coursed faces and their colours), in stretches of ten to a few tens of metres, short enough that no long wall is all one skin (pass 2: run 10 m and seed 6, chosen by simulation over the live St Peters toes so each of the seven framed stretches shows at least a quarter of each skin), changing over about six metres as the rock''s own blocks give way (pass 3: doubled so no join reads as a cut). The skin choice is presentation only. Rough edges (owner 11 26, "where the jaggedness and rough edges"): the brow and the foot broken at three scales; the foot''s blockers stand on the same broken line, closed over a 1 m bite so no walker wedges in a notch.'

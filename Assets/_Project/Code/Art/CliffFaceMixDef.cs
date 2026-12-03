@@ -269,6 +269,35 @@ namespace HiddenHarbours.Art
         [Tooltip("The brightness the spread is drawn in toward (linear luma, 0 to 1).")]
         [Range(0f, 1f)] public float LedgeCalmPivot = 0.12f;
 
+        [Header("Marine growth in the tidal band (owner 12 03: the foot reads apart from the face; facing (0, 0) = off)")]
+        [Tooltip("The compass bearings of a wall's outward face that carry growth, from x to y degrees (clockwise). " +
+                 "(0, 0) = off. The growth is fixed to elevation, so it sits where the tide works the rock and is " +
+                 "drawn under the water's own tint where the sea covers it.")]
+        public Vector2 GrowthFacingDegrees = Vector2.zero;
+        [Tooltip("Elevation (m above chart datum) at and below which the growth is at full cover: the foot of the band.")]
+        public float GrowthFootMetres = -2.2f;
+        [Tooltip("Top of the weed (lowest zone), m. Rockweed and green weed below it, mussel clusters above.")]
+        public float GrowthWeedTopMetres = -1f;
+        [Tooltip("Top of the mussel clusters, m. Barnacle speckle above it.")]
+        public float GrowthMusselTopMetres = 0.2f;
+        [Tooltip("Top of all growth, m: nothing grows above it (keep it at or under the rub band's top, high water).")]
+        public float GrowthTopMetres = 1f;
+        [Tooltip("Cover at the foot, 0 to 1: x weed, y mussels, z barnacles.")]
+        public Vector3 GrowthCover = new Vector3(0.8f, 0.75f, 0.4f);
+        [Tooltip("Share of the cover lost by the top of the band, 0 to 1 (denser low, thinner high).")]
+        [Range(0f, 1f)] public float GrowthThinning = 0.5f;
+        [Tooltip("Flat steps the thinning is drawn in (no smooth ramp).")]
+        [Range(1, 8)] public int GrowthSteps = 4;
+        [Tooltip("A weed tuft and a mussel cluster are this many ground texels a side, frayed at their edges.")]
+        [Range(1, 4)] public int GrowthClusterTexels = 2;
+        [Tooltip("The brightness of lit rock the growth colours are drawn at (linear luma): brighter rock draws them " +
+                 "brighter, shaded rock darker, so they keep the face's light steps.")]
+        [Range(0.05f, 1f)] public float GrowthReferenceLuma = 0.35f;
+        public Color GrowthWeedColour = new Color(0.36f, 0.37f, 0.15f, 1f);
+        public Color GrowthWeedGreenColour = new Color(0.22f, 0.33f, 0.17f, 1f);
+        public Color GrowthMusselColour = new Color(0.10f, 0.12f, 0.19f, 1f);
+        public Color GrowthBarnacleColour = new Color(0.74f, 0.73f, 0.67f, 1f);
+
         [TextArea] public string Why = "";
 
         /// <summary>True when the mix draws anything: a variant skin with a palette and a share above zero.</summary>

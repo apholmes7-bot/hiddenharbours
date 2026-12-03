@@ -312,6 +312,13 @@ namespace HiddenHarbours.Art
         private static readonly int IdTide = Shader.PropertyToID("_Tide");
         private static readonly int IdLedge = Shader.PropertyToID("_Ledge");
         private static readonly int IdLedgeB = Shader.PropertyToID("_LedgeB");
+        private static readonly int IdGrowth = Shader.PropertyToID("_Growth");
+        private static readonly int IdGrowthB = Shader.PropertyToID("_GrowthB");
+        private static readonly int IdGrowthC = Shader.PropertyToID("_GrowthC");
+        private static readonly int IdGrowthWeed = Shader.PropertyToID("_GrowthWeed");
+        private static readonly int IdGrowthWeedGreen = Shader.PropertyToID("_GrowthWeedGreen");
+        private static readonly int IdGrowthMussel = Shader.PropertyToID("_GrowthMussel");
+        private static readonly int IdGrowthBarnacle = Shader.PropertyToID("_GrowthBarnacle");
         private static readonly int IdFaultC = Shader.PropertyToID("_FaultC");
         private static readonly int IdPaletteVariant =Shader.PropertyToID("_PaletteVariant");
         private static readonly int IdVariantOn = Shader.PropertyToID("_VariantOn");
@@ -2375,6 +2382,19 @@ namespace HiddenHarbours.Art
             CliffLedge ledge = CliffLedge.From(_mix);
             _mpb.SetVector(IdLedge, ledge.ShaderA(mass));
             _mpb.SetVector(IdLedgeB, ledge.ShaderB);
+            // Marine growth in the tidal band (owner 12 03), on walls facing into the mix's window. Off with
+            // no mix or an empty window, so every other wall draws as before.
+            var growth = CliffWaterlineMath.CliffGrowth.From(_mix, _wallAzimuth);
+            _mpb.SetVector(IdGrowth, growth.ShaderA);
+            _mpb.SetVector(IdGrowthB, growth.ShaderB);
+            _mpb.SetVector(IdGrowthC, growth.ShaderC(_mix != null ? _mix.GrowthReferenceLuma : 1f));
+            if (_mix != null)
+            {
+                _mpb.SetColor(IdGrowthWeed, _mix.GrowthWeedColour);
+                _mpb.SetColor(IdGrowthWeedGreen, _mix.GrowthWeedGreenColour);
+                _mpb.SetColor(IdGrowthMussel, _mix.GrowthMusselColour);
+                _mpb.SetColor(IdGrowthBarnacle, _mix.GrowthBarnacleColour);
+            }
             _mpb.SetFloat(IdWallAzimuth, _wallAzimuth);
             _mpb.SetFloat(IdBatter, _batter);
             _mpb.SetVector(IdBakeL, new Vector4(_bakeLight.x, _bakeLight.y, _bakeLight.z, 0f));

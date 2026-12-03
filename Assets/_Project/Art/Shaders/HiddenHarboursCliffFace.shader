@@ -188,6 +188,18 @@ Shader "HiddenHarbours/CliffFace"
         // How broken the foam collar is. 0 is a solid stroke, 1 is flecks.
         _FoamBreak ("Foam collar break up", Range(0, 1)) = 0.85
 
+        [Header(MARINE GROWTH in the tidal band. Owner 12 03. Pushed per wall from the CliffFaceMixDef)]
+        // Fixed to elevation: weed lowest, mussels above, barnacles above them, nothing over the top.
+        // _Growth: foot, weed top, mussel top, top (m). _GrowthB: weed, mussel, barnacle cover, on.
+        // _GrowthC: thinning, steps, cluster texels, reference luma. Twin: CliffWaterlineMath.Pick.
+        _Growth ("Growth bands, metres", Vector) = (-2.2, -1, 0.2, 1)
+        _GrowthB ("Growth cover and on", Vector) = (0, 0, 0, 0)
+        _GrowthC ("Growth thinning, steps, cluster, luma", Vector) = (0.5, 4, 2, 0.35)
+        _GrowthWeed ("Olive weed", Color) = (0.36, 0.37, 0.15, 1)
+        _GrowthWeedGreen ("Green weed", Color) = (0.22, 0.33, 0.17, 1)
+        _GrowthMussel ("Mussel", Color) = (0.10, 0.12, 0.19, 1)
+        _GrowthBarnacle ("Barnacle", Color) = (0.74, 0.73, 0.67, 1)
+
         [Header(Sprite common)]
         _Color ("Tint", Color) = (1, 1, 1, 1)
         _AlphaClip ("Alpha clip threshold", Range(0, 1)) = 0.01
@@ -359,6 +371,13 @@ Shader "HiddenHarbours/CliffFace"
                 float4 _Tide;
             float4 _Ledge;
             float4 _LedgeB;
+            float4 _Growth;
+            float4 _GrowthB;
+            float4 _GrowthC;
+            float4 _GrowthWeed;
+            float4 _GrowthWeedGreen;
+            float4 _GrowthMussel;
+            float4 _GrowthBarnacle;
             CBUFFER_END
 
             // The shared field's HEIGHT at a plan position, transcribed from the water shader's
@@ -520,6 +539,31 @@ Shader "HiddenHarbours/CliffFace"
                 float d = x * (y + 33.33) + y * (z + 33.33) + z * (x + 33.33);
                 x += d; y += d; z += d;
                 return frac((x + y) * z);
+            }
+
+            // MARINE GROWTH (owner 12 03): what grows at an elevation e in a GROUND texel cell (the screen's
+            // own pixel grid, so a clump is square on screen even where a steep wall lays its elevation rows
+            // thinner than a pixel). 0 none, 1 olive weed, 2 green weed, 3 mussel, 4 barnacle.
+            // Twin: CliffWaterlineMath.Pick, GrowthDensity (0.8 is its ClusterFrayKeep).
+            float CliffGrowthPick(float e, float2 cell)
+            {
+                if (_GrowthB.w < 0.5) return 0.0;
+                if (e >= _Growth.w) return 0.0;
+                float steps = max(_GrowthC.y, 1.0);
+                float f = saturate((e - _Growth.x) / max(_Growth.w - _Growth.x, 1e-3));
+                float density = 1.0 - saturate(_GrowthC.x) * (ceil(f * steps) / steps);
+                float clusterN = max(_GrowthC.z, 1.0);
+                float2 block = floor(cell / clusterN);
+                if (e < _Growth.y)
+                {
+                    if (CliffHash(block, 11.0) < saturate(_GrowthB.x) * density && CliffHash(cell, 12.0) < 0.8)
+                        return CliffHash(block, 13.0) < 0.5 ? 2.0 : 1.0;
+                    return 0.0;
+                }
+                if (e < _Growth.z)
+                    return CliffHash(block, 14.0) < saturate(_GrowthB.y) * density && CliffHash(cell, 15.0) < 0.8
+                         ? 3.0 : 0.0;
+                return CliffHash(cell, 16.0) < saturate(_GrowthB.z) * density ? 4.0 : 0.0;
             }
 
             // ---- HEIGHT (owner 11 27: the walls lost their height; keep the new look) -------------------
@@ -907,6 +951,21 @@ Shader "HiddenHarbours/CliffFace"
 
                 if (_WaterlineStrength > 0.001 && _HHSeaLevelWorld.w > 0.5 && cellWaterline.z > 0.5)
                 {
+                    // MARINE GROWTH (owner 12 03): weed, mussel clusters and barnacle speckle fixed to the
+                    // tidal band's ELEVATION on walls whose mix turns it on (the per wall facing window is
+                    // judged on the CPU and arrives in _GrowthB.w). Drawn BEFORE the drown tint, so it
+                    // darkens under water. Each colour is carried by the lit rock's own light against a
+                    // reference luma, so it dims at dusk with the face. Whole cells; no ramp, no dither.
+                    float growth = CliffGrowthPick((cell.y + 0.5) / CLIFF_TEXELS_PER_METRE,
+                                                   floor(gridW * CLIFF_TEXELS_PER_METRE));
+                    if (growth > 0.5)
+                    {
+                        float3 gc = growth < 1.5 ? _GrowthWeed.rgb
+                                  : growth < 2.5 ? _GrowthWeedGreen.rgb
+                                  : growth < 3.5 ? _GrowthMussel.rgb : _GrowthBarnacle.rgb;
+                        float light = dot(lit, float3(0.299, 0.587, 0.114)) / max(_GrowthC.w, 0.05);
+                        lit = lerp(lit, saturate(gc * light), saturate(_WaterlineStrength));
+                    }
                     // Judged at the cell's centre row, so every band edge lands on a texel row.
                     // Twin: CliffWaterlineMath.CellElevation, SubmergenceMetres.
                     float submergence = cellWaterline.y - (cell.y + 0.5) / CLIFF_TEXELS_PER_METRE;
