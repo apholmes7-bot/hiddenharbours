@@ -111,15 +111,21 @@ namespace HiddenHarbours.Tests.PlayMode
             var interior = tavern.GetComponent<HiddenHarbours.World.BuildingInterior>();
             Assert.IsNotNull(interior, "the tavern has no seamless interior");
             Vector2 ground = tavern.transform.position;
+            yield return Lens(4f);
+            yield return Shoot(clock, output, "site-overview-after", new Vector2(8f, 16f), 12f);
+            yield return Lens(2f);
+            yield return Shoot(clock, output, "outside-1200-wide", ground + new Vector2(0f, 1.5f), 12f);
             yield return Lens(1f);
             yield return Shoot(clock, output, "outside-1200-midday", ground + new Vector2(0f, 1.5f), 12f);
             yield return Shoot(clock, output, "outside-dusk", ground + new Vector2(0f, 1.5f), DuskHour(clock));
             yield return Shoot(clock, output, "outside-2100-evening", ground + new Vector2(0f, 1.5f), 21f);
+            // The windows come on with the village's, at the shared sky's sunset: a plate an hour after 21:00.
+            yield return Shoot(clock, output, "outside-2200-night", ground + new Vector2(0f, 1.5f), 22f);
             yield return Shoot(clock, output, "outside-0900-closed", ground + new Vector2(0f, 1.5f), 9f);
             yield return Shoot(clock, output, "outside-0100-closed-night", ground + new Vector2(0f, 1.5f), 1f);
 
             // Inside: the player stands in the taproom, so the shell comes away the way it does in play.
-            var player = GameObject.FindWithTag("Player");
+            Transform player = GameServices.PlayerTransform;
             Assert.IsNotNull(player, "no player to stand inside");
             var body = player.GetComponent<Rigidbody2D>();
             Vector2 inside = ground + new Vector2(0f, 0.6f);
@@ -137,7 +143,7 @@ namespace HiddenHarbours.Tests.PlayMode
             // The sunset hour the shared sky uses: the first hour from 16:00 on that reads as night, less a
             // quarter hour, so the plate is the last light with the windows just coming on.
             for (float h = 16f; h < 23f; h += 0.25f)
-                if (WatchFaceState.NightAt(h)) return h + 0.25f;
+                if (WatchFaceState.NightAt(h)) return h - 0.25f;
             return 19.5f;
         }
 
