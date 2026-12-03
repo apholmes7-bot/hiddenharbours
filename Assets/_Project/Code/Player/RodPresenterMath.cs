@@ -414,6 +414,20 @@ namespace HiddenHarbours.Player
                 : lastFarEnd;
 
         /// <summary>
+        /// As <see cref="ResultSplashAt(in FishingState, Vector2, Vector2)"/>, told where she was last DRAWN on the
+        /// water (<paramref name="waterExit"/>, the line's end at her on the last surface frame, when
+        /// <paramref name="waterExitSet"/>): out of the surface fight the splash goes there, where the picture shows
+        /// her leave the water, not at her logical point, which the drawn fish lags and which can sit under the rod
+        /// tip where she then hangs, so the rings read as round her in the air. The caller spawns it once at that
+        /// world point and leaves it there.
+        /// </summary>
+        public static Vector2 ResultSplashAt(in FishingState prev, Vector2 angler, Vector2 lastFarEnd,
+                                             Vector2 waterExit, bool waterExitSet)
+            => prev.Phase == FishingPhase.FightSurface && waterExitSet
+                ? waterExit
+                : ResultSplashAt(in prev, angler, lastFarEnd);
+
+        /// <summary>
         /// Where a landed fish's grip (her head, on the line) is <paramref name="secondsLanded"/> into the
         /// landing: from <paramref name="waterPoint"/> up to <paramref name="tip"/> over
         /// <paramref name="liftSeconds"/>, eased out, then held at the tip. Pure.

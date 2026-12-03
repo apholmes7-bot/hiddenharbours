@@ -229,8 +229,10 @@ namespace HiddenHarbours.Tests.PlayMode
                 else Assert.IsFalse(splash.enabled, $"{e.name}: splashed");
             }
 
-            // The result out of the surface fight: where she leaves the water, never the line's last far end
-            // (her mouth is drawn over his body as she is lifted), for a landing and for a snap alike.
+            // The result out of the surface fight: on the water where she was last DRAWN (the line's far end on
+            // her mouth in the last surfaced frame), never her logical point, which the drawn fish lags and
+            // which sits under the rod tip as she is reeled in (the rings then hang in the air round her),
+            // and never the far end once she is lifted. For a landing and for a snap alike.
             foreach (FishingPhase result in new[] { FishingPhase.Landed, FishingPhase.Snapped })
             {
                 Publish(rod, FishingState.Idle);
@@ -239,7 +241,10 @@ namespace HiddenHarbours.Tests.PlayMode
                 yield return Frames(30);
                 LineRenderer line = Child<LineRenderer>(rod, "FishingLine");
                 Assert.IsTrue(line.enabled && line.positionCount > 1, $"harness ({result}): the line is out");
-                Vector2 water = angler + new Vector2(1.2f, 0.4f);
+                Vector3 farEnd = line.GetPosition(line.positionCount - 1);
+                Vector2 water = line.useWorldSpace ? farEnd : line.transform.TransformPoint(farEnd);
+                Assert.Greater((water - (angler + new Vector2(1.2f, 0.4f))).magnitude, 1e-3f,
+                    $"harness ({result}): the drawn fish sits on her logical point, so this proves nothing");
                 Publish(rod, State(result, Cod, kg: 5.59f));
                 yield return Frames(1);
                 Assert.IsTrue(splash.enabled, $"{result}: no result splash");

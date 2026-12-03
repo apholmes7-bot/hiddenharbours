@@ -468,7 +468,8 @@ namespace HiddenHarbours.Player
                     case RodSplashEdge.Breaks:
                         SplashAt(angler + new Vector2(next.FishOffsetX, next.FishOffsetY)); break;
                     case RodSplashEdge.Result:
-                        Vector2 water = RodPresenterMath.ResultSplashAt(in prev, angler, _lastFarEnd);
+                        Vector2 water = RodPresenterMath.ResultSplashAt(in prev, angler, _lastFarEnd, _landFrom,
+                                                                        _landFromSet);
                         // With the look: never a splash on the fisher himself (a fish landed off a pull at his
                         // feet has no water to splash), as the wharf angler.
                         if (RodLook == null || !RodPresenterMath.InFisherFigure(water, angler,

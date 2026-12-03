@@ -87,7 +87,15 @@ namespace HiddenHarbours.Tests.EditMode
                 Same("Look." + f, f);
             Same("Script.LandLiftSeconds", "LandLiftSeconds");
             Same("Script.LandClipKey", "LandClipKey");
-            Same("Script.ShowCatch", "ShowCatch");
+            // The show-catch is the angler's, field for field, but for the stow: the angler puts his fish away, the
+            // player carries his on at his side, so his beat ends as he steps back round (no stow, which would hide
+            // the fish behind his body and then show it again in the carry).
+            foreach (string f in new[] { "Enabled", "TurnDegrees", "TurnSteps", "TurnSeconds", "StepPivot01",
+                                         "WalkStepsPerCycle", "TurnClipKey", "ClipKey", "RaiseSeconds",
+                                         "RaiseFromScrub01", "RaiseScrub01", "ShowSeconds", "LiftScrub01",
+                                         "LiftSeconds", "StowClipKey", "StowScrub01" })
+                Same("Script.ShowCatch." + f, "ShowCatch." + f);
+            Assert.AreEqual(0f, Shipped().ShowCatch.StowSeconds, "he keeps the fish in sight: no stow behind his body");
         }
 
         // ---- the landing beat --------------------------------------------------------------------------
@@ -128,7 +136,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(order.Length - 1, at, "the beat never reached its end");
 
             PlayerLandingPose done = PlayerLandingBeat.Evaluate(look, end);
-            Assert.AreEqual(sc.StowClipKey, done.StateKey, "past the beat he holds the stow");
+            Assert.IsFalse(done.Running, "past the beat the carry has him");
             Assert.AreEqual(0f, done.Turn01, 1e-6f, "home again: no turn left on him");
         }
 
@@ -152,10 +160,10 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void TheShowBeat_TakesAboutTheAnglersLength()
         {
-            // The beat runs on in the picture after the Landed result: kept to the angler's own length.
+            // The beat runs on in the picture after the Landed result: the angler's own length less his stow.
             PlayerRodLookDef look = Shipped();
-            Assert.AreEqual(6f, look.ShowCatch.SecondsNeeded, 1e-4f);
-            Assert.AreEqual(look.LandLiftSeconds + 6f, look.LandingSecondsNeeded, 1e-4f);
+            Assert.AreEqual(5f, look.ShowCatch.SecondsNeeded, 1e-4f);
+            Assert.AreEqual(look.LandLiftSeconds + 5f, look.LandingSecondsNeeded, 1e-4f);
         }
 
         [TestCase(0f, 1f, 180f)]     // facing out to sea: the whole way round, the script's way
@@ -251,6 +259,27 @@ namespace HiddenHarbours.Tests.EditMode
             noSkin.OnFishingStateChanged(Publish(FishingPhase.Landed));
             noSkin.OnFishingStateChanged(Publish(FishingPhase.Idle));
             Assert.AreEqual(FishingPose.None, noSkin.Pose, "no skin carrying the beat's clips: the old hand-back");
+        }
+
+        // ---- the water-exit splash sits on the water ---------------------------------------------------
+
+        static FishingState Surfaced(FishingPhase phase)
+            => new FishingState(phase, 0f, 0f, null, null, FishCategory.InshoreGroundfish, 0f,
+                depth01: 0f, slackWindowOpen: false, rodBend01: 0f, fishOffsetX: 0.2f, fishOffsetY: 1.8f,
+                castCharge01: 0f, castAimX: 0f, castAimY: 0f, rigDepthM: 0f);
+
+        [Test]
+        public void TheWaterExitSplash_GoesWhereSheWasLastDrawnOnTheWater_NotUnderTheTipWhereSheHangs()
+        {
+            Vector2 feet = new Vector2(10f, 5f), drawnExit = new Vector2(10.6f, 5.9f), mouthUp = new Vector2(10.4f, 6.8f);
+            FishingState surface = Surfaced(FishingPhase.FightSurface), deep = Surfaced(FishingPhase.FightDeep);
+            Assert.AreEqual(drawnExit, RodPresenterMath.ResultSplashAt(in surface, feet, mouthUp, drawnExit, true),
+                            "out of the surface fight: where the picture showed her leave the water");
+            Assert.AreEqual(feet + new Vector2(0.2f, 1.8f),
+                            RodPresenterMath.ResultSplashAt(in surface, feet, mouthUp, drawnExit, false),
+                            "never drawn on the surface: her logical point, as before");
+            Assert.AreEqual(mouthUp, RodPresenterMath.ResultSplashAt(in deep, feet, mouthUp, drawnExit, true),
+                            "from any other beat the line's last end, as before");
         }
 
         // ---- the presenter throws the look's splash --------------------------------------------------

@@ -52,5 +52,5 @@ MonoBehaviour:
     LiftScrub01: 0.99
     LiftSeconds: 0.45
     StowClipKey: stowCatch
-    StowSeconds: 1
+    StowSeconds: 0
     StowScrub01: 0.99

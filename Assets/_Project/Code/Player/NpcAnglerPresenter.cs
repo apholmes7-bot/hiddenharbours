@@ -162,7 +162,7 @@ namespace HiddenHarbours.Player
                     {
                         // Out of the surface fight the rings go where she left the water, unless that point is
                         // drawn inside his figure, where they read as rings round his waist: then none.
-                        Vector2 at = RodPresenterMath.ResultSplashAt(in _last, angler, _lastFar);
+                        Vector2 at = RodPresenterMath.ResultSplashAt(in _last, angler, _lastFar, _landFrom, _landFromSet);
                         FishFeelSettings feel = GameServices.Config != null ? GameServices.Config.FishFeel : FishFeelSettings.Default;
                         if (_last.Phase != FishingPhase.FightSurface
                             || !RodPresenterMath.InFisherFigure(at, angler, feel.FisherFigureHalfWidthM, feel.FisherFigureHeightM))
