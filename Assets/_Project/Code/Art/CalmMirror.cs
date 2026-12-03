@@ -35,6 +35,20 @@ namespace HiddenHarbours.Art
             => dial > 0f ? SeaFade(seaState01, s) : 0f;
 
         /// <summary>
+        /// The hull reflection's fade length (metres above the waterline it takes to be gone) while the mirror
+        /// owns <paramref name="handover"/> of the calm water. The fade belongs to the water's own streaky
+        /// reflection (the sunset rowing clip, 11-22); the mirror reads the same picture as a TRUE reflection,
+        /// where a dory's topsides and the crew aboard must reach the water whole. So the fade stretches as
+        /// the mirror takes over: the given length at handover 0 (rough water, the water's look), no fade at
+        /// all (0) at handover 1 (calm water, the mirror's). A length of 0 or less (no fade) stays as it is.
+        /// </summary>
+        public static float HullFadeMeters(float fadeMeters, float handover)
+        {
+            if (fadeMeters <= 0f || handover <= 0f) return fadeMeters;
+            return handover >= 1f - 1e-3f ? 0f : fadeMeters / (1f - handover);
+        }
+
+        /// <summary>
         /// Pack every standable deck with a drawn outline (<see cref="IStandableOutline"/>) that touches
         /// <paramref name="view"/> into convex quads for the mirror's deck test: corners 0 and 1 in
         /// <paramref name="a"/>, 2 and 3 in <paramref name="b"/>, and in <paramref name="h"/>.x the height on
@@ -46,8 +60,25 @@ namespace HiddenHarbours.Art
         public static int PackTops(IReadOnlyList<IStandableSurface> surfaces, Rect view, float waterLevel,
                                    Vector2[] outline, float[] elevation, Vector4[] a, Vector4[] b, Vector4[] h)
         {
+            Texture2D atlas = null;
+            return PackTops(surfaces, view, waterLevel, outline, elevation, a, b, h, null, ref atlas);
+        }
+
+        /// <summary>
+        /// The same packing, and each quad's UNDERSIDE (<see cref="IReflectedUnderside"/>): <paramref name="h"/>.y
+        /// its fascia rows, <paramref name="h"/>.z 1 when it has one (0 = none: the face band and open gaps,
+        /// exactly as before), and in <paramref name="u"/> its cell (texels: x, y, width, height).
+        /// <paramref name="atlas"/> is the one sheet every laid underside shares: the one passed in, or else the
+        /// first usable piece's; a piece on any other sheet is not laid. <paramref name="u"/> may be null (no
+        /// undersides at all). No allocation.
+        /// </summary>
+        public static int PackTops(IReadOnlyList<IStandableSurface> surfaces, Rect view, float waterLevel,
+                                   Vector2[] outline, float[] elevation, Vector4[] a, Vector4[] b, Vector4[] h,
+                                   Vector4[] u, ref Texture2D atlas)
+        {
             if (surfaces == null || outline == null || elevation == null || a == null || b == null || h == null) return 0;
             int max = Mathf.Min(a.Length, Mathf.Min(b.Length, h.Length));
+            if (u != null) max = Mathf.Min(max, u.Length);
             int n = 0;
             for (int s = 0; s < surfaces.Count && n < max; s++)
             {
@@ -64,12 +95,26 @@ namespace HiddenHarbours.Art
                 }
                 if (xMax < view.xMin || xMin > view.xMax || yMax < view.yMin || yMin > view.yMax) continue;
                 float face = Mathf.Max(0f, elevation[low] - waterLevel) * IsoGround.HeightScale;
+                Vector4 cell = Vector4.zero;
+                float fascia = 0f, laid = 0f;
+                if (u != null && surfaces[s] is IReflectedUnderside reflected)
+                {
+                    UndersideDef under = reflected.Underside;
+                    if (under != null && under.IsUsable && (atlas == null || atlas == under.Atlas))
+                    {
+                        atlas = under.Atlas;
+                        cell = new Vector4(under.Cell.x, under.Cell.y, under.Cell.width, under.Cell.height);
+                        fascia = under.FasciaRows;
+                        laid = 1f;
+                    }
+                }
                 for (int i = 1; i + 1 < k && n < max; i += 2)
                 {
                     int j = Mathf.Min(i + 2, k - 1);
                     a[n] = new Vector4(outline[0].x, outline[0].y, outline[i].x, outline[i].y);
                     b[n] = new Vector4(outline[i + 1].x, outline[i + 1].y, outline[j].x, outline[j].y);
-                    h[n] = new Vector4(face, 0f, 0f, 0f);
+                    h[n] = new Vector4(face, fascia, laid, 0f);
+                    if (u != null) u[n] = cell;
                     n++;
                 }
             }
@@ -87,7 +132,7 @@ namespace HiddenHarbours.Art
     /// The calm mirror (the owner, 2026-11-23: calm water shows a TRUE reflection). Driven from
     /// <see cref="IsoFacetHullFeature.AddRenderPasses"/> once per camera per frame.
     ///
-    /// <para>Dial 0 (<see cref="GameConfig.WaterMirrorStrength"/>, the shipped default): the two globals it
+    /// <para>Dial 0 (<see cref="GameConfig.WaterMirrorStrength"/>; the ship default is 0.6): the two globals it
     /// owns stay 0, which is also their unset value, the camera is never touched and no pass is recorded,
     /// so every pixel is today's.</para>
     ///
@@ -110,6 +155,9 @@ namespace HiddenHarbours.Art
         static readonly int TopHId = Shader.PropertyToID("_CalmMirrorTopH");
         static readonly int TopsId = Shader.PropertyToID("_CalmMirrorTops");
         static readonly int BandId = Shader.PropertyToID("_CalmMirrorBand");
+        static readonly int TopUId = Shader.PropertyToID("_CalmMirrorTopU");
+        static readonly int UnderTexId = Shader.PropertyToID("_CalmMirrorUnderTex");
+        static readonly int UnderId = Shader.PropertyToID("_CalmMirrorUnder");
         internal const string ShaderName = "Hidden/HiddenHarbours/CalmMirror";
 
         /// <summary>The most deck quads the mirror tests per frame: the length of the shader's arrays
@@ -119,6 +167,8 @@ namespace HiddenHarbours.Art
         // The largest outline one surface hands over (a polygon past it is cut to its first corners).
         const int MaxOutlineCorners = 16;
         static readonly Vector4[] s_TopA = new Vector4[MaxTops], s_TopB = new Vector4[MaxTops], s_TopH = new Vector4[MaxTops];
+        // Each quad's underside cell in the one underside sheet (texels: x, y, width, height).
+        static readonly Vector4[] s_TopU = new Vector4[MaxTops];
         static readonly Vector2[] s_Outline = new Vector2[MaxOutlineCorners];
         static readonly float[] s_OutlineElevation = new float[MaxOutlineCorners];
 
@@ -131,6 +181,10 @@ namespace HiddenHarbours.Art
         /// <summary>True while the camera being set up runs the mirror. Read by the mesh mirror pass to
         /// take figures ashore in.</summary>
         internal static bool Active { get; private set; }
+
+        /// <summary>The handover published for the camera being set up (0 while the mirror is off). Read by
+        /// the mesh mirror pass to stretch the hull fade (<see cref="CalmMirrorMath.HullFadeMeters"/>).</summary>
+        internal static float Handover { get; private set; }
 
         /// <summary>Looks only: 1 shows the pixel classes, 2 the true layer's coverage. Never saved.</summary>
         internal static float DebugView;
@@ -150,7 +204,8 @@ namespace HiddenHarbours.Art
                        && SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null;
             WaterMirrorSettings s = GameServices.WaterMirror;
             float sea = SeaState();
-            Publish(run ? CalmMirrorMath.Handover(dial, sea, s) : 0f, run ? 1f : 0f);
+            Handover = run ? CalmMirrorMath.Handover(dial, sea, s) : 0f;
+            Publish(Handover, run ? 1f : 0f);
             Active = run;
             if (!run)
             {
@@ -171,7 +226,10 @@ namespace HiddenHarbours.Art
                 if (shader == null || !shader.isSupported) return;
                 s_Material = CoreUtils.CreateEngineMaterial(shader);
             }
-            s_Pass ??= new Pass { renderPassEvent = RenderPassEvent.AfterRenderingTransparents };
+            // The pass copies the camera colour, so it needs a texture it can describe: without an intermediate
+            // texture the active colour is the back buffer or the camera's own target, which has no descriptor,
+            // and reading one throws inside the render graph and loses the camera's whole frame.
+            s_Pass ??= new Pass { renderPassEvent = RenderPassEvent.AfterRenderingTransparents, requiresIntermediateTexture = true };
             s_Pass.Material = s_Material;
             s_Pass.Strength = CalmMirrorMath.EffectiveStrength(dial, sea, s);
             s_Pass.Roughness = CalmMirrorMath.Roughness(sea, s);
@@ -184,6 +242,7 @@ namespace HiddenHarbours.Art
         {
             Publish(0f, 0f);
             Active = false;
+            Handover = 0f;
             RestoreCamera();
             CoreUtils.Destroy(s_Material);
             s_Material = null;
@@ -232,7 +291,7 @@ namespace HiddenHarbours.Art
                 var resources = frameData.Get<UniversalResourceData>();
                 var cameraData = frameData.Get<UniversalCameraData>();
                 TextureHandle target = resources.activeColorTexture;
-                if (!target.IsValid() || Material == null) return;
+                if (!target.IsValid() || Material == null || resources.isActiveTargetBackBuffer) return;
                 TextureDesc desc = graph.GetTextureDesc(target);
                 // The classes ride the alpha channel; a target without one has nothing to read.
                 if (!GraphicsFormatUtility.HasAlphaChannel(desc.format) || desc.width <= 0 || desc.height <= 0) return;
@@ -258,21 +317,29 @@ namespace HiddenHarbours.Art
 
                 // Decks: tops are never mirrored, faces mirror about the real waterline (DeckAware).
                 int tops = 0;
+                Texture2D underAtlas = null;
                 if (s.DeckAware && StandableSurfaces.Count > 0)
                 {
                     IEnvironmentService env = GameServices.Environment;
                     float level = env != null ? env.WaterLevelAt(GameServices.Clock != null ? GameServices.Clock.TotalSeconds : 0.0) : 0f;
                     var view = new Rect(c.x - w * 0.5f - 1f, c.y - h * 0.5f - 1f, w + 2f, h + 2f);
                     tops = CalmMirrorMath.PackTops(StandableSurfaces.Active, view, level, s_Outline, s_OutlineElevation,
-                                                   s_TopA, s_TopB, s_TopH);
+                                                   s_TopA, s_TopB, s_TopH, s_TopU, ref underAtlas);
                 }
                 LastTopCount = tops;
                 Material.SetVectorArray(TopAId, s_TopA);
                 Material.SetVectorArray(TopBId, s_TopB);
                 Material.SetVectorArray(TopHId, s_TopH);
+                // Undersides: one sheet for every deck in view (UndersideDef); x the share laid, 0 = none at all.
+                Material.SetVectorArray(TopUId, s_TopU);
+                Material.SetTexture(UnderTexId, underAtlas != null ? underAtlas : Texture2D.blackTexture);
+                Material.SetVector(UnderId, new Vector4(underAtlas != null ? Mathf.Clamp01(s.UndersideShare) : 0f, 0f, 0f, 0f));
                 Material.SetVector(TopsId, new Vector4(tops, Mathf.Max(0f, s.FaceSnapMetres) * IsoGround.HeightScale,
                     Mathf.Max(0f, s.FaceFeatherMetres) * IsoGround.HeightScale, Mathf.Clamp01(s.FaceBandShare)));
-                Material.SetVector(BandId, (Vector4)s.FaceBandColour);
+                // w: one art pixel in world units, the slack the deck test allows the drawn art past its outline.
+                Vector4 band = (Vector4)s.FaceBandColour;
+                band.w = 1f / ppm;
+                Material.SetVector(BandId, band);
 
                 desc.name = "_HHCalmMirrorCopy";
                 desc.clearBuffer = false;
