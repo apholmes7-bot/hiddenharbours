@@ -144,6 +144,13 @@ namespace HiddenHarbours.Core
         /// </summary>
         public float LandTakeSeconds;
         public float LandHookDropM;
+        /// <summary>
+        /// How near his feet the hooked fish is ever drawn on the water (m), measured along her bearing from him:
+        /// reeled in closer, she is drawn held this far out, so she breaks the surface for the lift out on the
+        /// water, clear of his figure, and is swung in on the line; the exit splash goes on the water there.
+        /// Presentation only (the fight is untouched); 0 draws her at her published point.
+        /// </summary>
+        public float LandBreakOutM;
         public float LandUnderTipAt01;
         public float LandSwingDegrees;
         public float LandSwingHz;

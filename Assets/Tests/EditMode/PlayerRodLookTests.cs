@@ -82,7 +82,7 @@ namespace HiddenHarbours.Tests.EditMode
             Same("Look.SplashFrames", "SplashFrames");
             Same("Look.SplashFps", "SplashFps");
             foreach (string f in new[] { "CastLeaveAt01", "CastArcHeightM", "CastSettleSeconds", "LandTakeSeconds",
-                                         "LandHookDropM", "LandUnderTipAt01", "LandSwingDegrees", "LandSwingHz",
+                                         "LandHookDropM", "LandBreakOutM", "LandUnderTipAt01", "LandSwingDegrees", "LandSwingHz",
                                          "LandUnhookSeconds", "LandUnhookTailM", "ShowGripFromMouthM" })
                 Same("Look." + f, f);
             Same("Script.LandLiftSeconds", "LandLiftSeconds");
@@ -280,6 +280,29 @@ namespace HiddenHarbours.Tests.EditMode
                             "never drawn on the surface: her logical point, as before");
             Assert.AreEqual(mouthUp, RodPresenterMath.ResultSplashAt(in deep, feet, mouthUp, drawnExit, true),
                             "from any other beat the line's last end, as before");
+        }
+
+        [Test]
+        public void SheBreaksTheSurface_OutOnTheWater_HeldAtTheLooksDistanceAlongHerBearing_AndTheSplashGoesThere()
+        {
+            float outM = Shipped().LandBreakOutM;
+            Assert.Greater(outM, 0f, "the shipped look holds her out from his feet");
+            Vector2 close = new Vector2(0.6f, 0.8f);   // 1 m out, closer than the look's distance
+            Vector2 held = RodPresenterMath.HeldOut(close, outM);
+            Assert.AreEqual(outM, held.magnitude, 1e-5f, "reeled in close, she is drawn at the look's distance");
+            Assert.AreEqual(0f, Vector2.Angle(close, held), 1e-3f, "on her own bearing from him");
+            Vector2 far = close * (outM * 2f);
+            Assert.AreEqual(far, RodPresenterMath.HeldOut(far, outM), "already further out: where she is");
+            Assert.AreEqual(close, RodPresenterMath.HeldOut(close, 0f), "no distance: her published point, as before");
+            Assert.AreEqual(Vector2.zero, RodPresenterMath.HeldOut(Vector2.zero, outM), "no bearing: left alone");
+
+            var drawer = new SurfacedFishDrawer(null) { MinOutM = outM };
+            Vector2 feet = new Vector2(10f, 5f);
+            FishingState s = Surfaced(FishingPhase.FightSurface);
+            Vector2 water = drawer.WaterPoint(feet, in s);
+            Assert.AreEqual(outM, (water - feet).magnitude, 1e-4f, "the drawer draws her on the water out there");
+            Assert.AreEqual(water, RodPresenterMath.ResultSplashAt(in s, feet, water + Vector2.up, water, true),
+                            "and the exit splash goes on that water point, not at her mouth above it");
         }
 
         // ---- the presenter throws the look's splash --------------------------------------------------

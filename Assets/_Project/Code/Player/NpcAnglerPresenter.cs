@@ -41,6 +41,7 @@ namespace HiddenHarbours.Player
         private SpriteRenderer _bodySr, _fishSr, _splashSr, _approachSr, _bedShadowSr;
         private float _approachHeading;
         private Vector2 _landFrom;      // the line end last drawn to her in the surface fight
+        private Vector2 _landWater;     // her water point in the last surface frame: where the exit splash goes
         private bool _landFromSet;
         private bool _underDrawn;      // this frame's fish under the water is drawn, at _underWorld
         private Vector2 _underWorld;
@@ -149,10 +150,13 @@ namespace HiddenHarbours.Player
                 _land.Resolve(table != null ? table.CatchArt : null, s.FishId, s.WeightKg);
             }
 
-            Vector2 fishPos = angler + new Vector2(s.FishOffsetX, s.FishOffsetY);
+            // Never drawn nearer his feet on the water than the look's break-out distance (presentation only).
+            _fish.MinOutM = look.LandBreakOutM;
+            Vector2 fishPos = _fish.WaterPoint(angler, in s);
+            Vector2 published = angler + new Vector2(s.FishOffsetX, s.FishOffsetY);   // her motion is read off this
             if (consecutive && !samePhase)
             {
-                if (s.Phase == FishingPhase.FightSurface) { _fish.OnSurfaced(); _fish.ResetMotion(fishPos); }
+                if (s.Phase == FishingPhase.FightSurface) { _fish.OnSurfaced(); _fish.ResetMotion(published); }
                 switch (RodPresenterMath.SplashFor(in _last, in s))
                 {
                     case RodSplashEdge.Touchdown: SplashAt(angler + new Vector2(s.CastAimX, s.CastAimY), look, now - seconds); break;
@@ -162,7 +166,7 @@ namespace HiddenHarbours.Player
                     {
                         // Out of the surface fight the rings go where she left the water, unless that point is
                         // drawn inside his figure, where they read as rings round his waist: then none.
-                        Vector2 at = RodPresenterMath.ResultSplashAt(in _last, angler, _lastFar, _landFrom, _landFromSet);
+                        Vector2 at = RodPresenterMath.ResultSplashAt(in _last, angler, _lastFar, _landWater, _landFromSet);
                         FishFeelSettings feel = GameServices.Config != null ? GameServices.Config.FishFeel : FishFeelSettings.Default;
                         if (_last.Phase != FishingPhase.FightSurface
                             || !RodPresenterMath.InFisherFigure(at, angler, feel.FisherFigureHalfWidthM, feel.FisherFigureHeightM))
@@ -173,7 +177,7 @@ namespace HiddenHarbours.Player
             }
             else if (!consecutive)
             {
-                _fish.ResetMotion(fishPos);
+                _fish.ResetMotion(published);
                 if (s.Phase == FishingPhase.FightSurface) _fish.Prime(seconds);
             }
 
@@ -260,7 +264,8 @@ namespace HiddenHarbours.Player
             bool hanging = false, landMesh = false, onLine = false;
             if (s.Phase == FishingPhase.FightSurface)
             {
-                _landFrom = angler + new Vector2(s.FishOffsetX, s.FishOffsetY);   // where she will leave the water
+                _landFrom = _fish.WaterPoint(angler, in s);   // where she will leave the water
+                _landWater = _landFrom;                       // and where the exit splash goes, on the water
                 _landFromSet = true;
             }
             else if (s.Phase != FishingPhase.Landed) _landFromSet = false;
@@ -286,7 +291,7 @@ namespace HiddenHarbours.Player
                                                                                   look.SplashFrames != null ? look.SplashFrames.Length : 0))
                 {
                     _fish.Hide();
-                    far = angler + new Vector2(s.FishOffsetX, s.FishOffsetY);
+                    far = _fish.WaterPoint(angler, in s);
                 }
                 if (_fishSr.enabled) ScaleFish(scale);
                 // She leaves the water from where the line was last drawn to her, not from her logical point:

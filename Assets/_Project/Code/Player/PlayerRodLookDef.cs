@@ -44,6 +44,11 @@ namespace HiddenHarbours.Player
         [Min(0f)] public float CastSettleSeconds;
 
         [Header("The landing: the lift, on the line, into his hand")]
+        [Tooltip("How near his feet the hooked fish is ever drawn on the water (m, along her bearing from him). " +
+                 "Reeled in closer, she is drawn held this far out, so she breaks the surface for the lift out on " +
+                 "the water and is swung in on the line; the exit splash lands there, clear of him. 0 draws her at " +
+                 "her published point. Presentation only.")]
+        [Min(0f)] public float LandBreakOutM;
         [Tooltip("The clip the lift is scrubbed on (the rig's landBeside: the rod swung out to his rod side, the " +
                  "fish taken low and wide in his free hand). Empty plays the plain land clip as before.")]
         public string LandClipKey;

@@ -291,6 +291,7 @@ namespace HiddenHarbours.Player
         private Vector2 _castLanding;
         private bool _castLandingSet;
         private Vector2 _landFrom;
+        private Vector2 _landWater;   // her water point on the last surface frame: where the exit splash goes
         private bool _landFromSet;
         private FishingState _landedState = FishingState.Idle;   // the line's state through the beat after Landed
 
@@ -466,9 +467,9 @@ namespace HiddenHarbours.Player
                     case RodSplashEdge.PulledUnder:
                         SplashAt(angler + new Vector2(prev.CastAimX, prev.CastAimY)); break;
                     case RodSplashEdge.Breaks:
-                        SplashAt(angler + new Vector2(next.FishOffsetX, next.FishOffsetY)); break;
+                        SplashAt(BreakOutWaterPoint(angler, in next)); break;
                     case RodSplashEdge.Result:
-                        Vector2 water = RodPresenterMath.ResultSplashAt(in prev, angler, _lastFarEnd, _landFrom,
+                        Vector2 water = RodPresenterMath.ResultSplashAt(in prev, angler, _lastFarEnd, _landWater,
                                                                         _landFromSet);
                         // With the look: never a splash on the fisher himself (a fish landed off a pull at his
                         // feet has no water to splash), as the wharf angler.
@@ -623,8 +624,10 @@ namespace HiddenHarbours.Player
             else if ((show & RodElements.FishSurface) != 0)
             {
                 far = RenderSurfaceFish(angler, dt);
-                // She leaves the water from where the line was last drawn to her: the landing starts there.
+                // She leaves the water from where the line was last drawn to her: the landing starts there, and
+                // the exit splash goes on the water under her.
                 _landFrom = far;
+                _landWater = BreakOutWaterPoint(angler, in _s);
                 _landFromSet = true;
                 // She's visible now, but the READ must not change under the player halfway through the
                 // fight: the same swirl keeps marking the same run direction, so the lean is one
@@ -1082,6 +1085,7 @@ namespace HiddenHarbours.Player
             int fishOrder = _playerSr != null
                 ? EffectSorting.FishOnLineOrder(_playerSr.sortingOrder, _s.FishOffsetY)
                 : _waterElementOrder;
+            _fish.MinOutM = BreakOutM;
             Vector2 mouth = _fish.Render(angler, in _s, dt, _stateClock, _surfaceClock, _fishSecondsPerFrame,
                                          _fishDartSpeedMps, FishSpeedSmoothing01, fishOrder, 1f,
                                          out bool splashDue, out Vector2 splashAt);
@@ -1090,10 +1094,17 @@ namespace HiddenHarbours.Player
             if (_fish.InBreakColumn(_surfaceClock, SplashFps, SplashFrameCount))
             {
                 _fish.Hide();
-                return angler + new Vector2(_s.FishOffsetX, _s.FishOffsetY);
+                return BreakOutWaterPoint(angler, in _s);
             }
             return mouth;
         }
+
+        /// <summary>How near his feet she is ever drawn on the water: the look's break-out distance, 0 without it.</summary>
+        private float BreakOutM => RodLook != null ? RodLook.LandBreakOutM : 0f;
+
+        /// <summary>Her water point for <paramref name="s"/>, held out by the look's break-out distance.</summary>
+        private Vector2 BreakOutWaterPoint(Vector2 angler, in FishingState s)
+            => angler + RodPresenterMath.HeldOut(new Vector2(s.FishOffsetX, s.FishOffsetY), BreakOutM);
 
         /// <summary>The landed catch in the fisher's hands: the species' held sheet (gill or tail — a
         /// build-time pick from the rig's hold.hands) pinned to the LAND pose's baked hand anchors,
