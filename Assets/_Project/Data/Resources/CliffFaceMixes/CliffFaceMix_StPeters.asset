@@ -64,6 +64,8 @@ MonoBehaviour:
   ButtressJogTexels: 3
   HeightOnShearedWalls: 1
   StepShearedWalls: 1
+  ColumnTurfLips: 1
+  ColumnTurfLipDownShare: 0.5
   StepRunTexels: {x: 12, y: 40}
   StepJogTexels: 3
   NoFaultOnSteppedWalls: 1

@@ -183,6 +183,17 @@ namespace HiddenHarbours.Art
                  "unrotated (owner 11 27: the bends did not read as pixel art). Off = they are laid down the column.")]
         public bool StepShearedWalls = false;
 
+        [Tooltip("A wall laid on the screen grid (facing across the screen, or stepped) hangs its turf lip in upright " +
+                 "columns of whole ground texels, each moved by whole texels to follow its brow, instead of the rigid strip " +
+                 "laid along the brow that sheared every texel wherever the brow slanted (owner 11 26: no mixels). " +
+                 "Off = the strip is laid along the brow as it was.")]
+        public bool ColumnTurfLips = false;
+
+        [Tooltip("The least share of a wall's stretches whose face is drawn more down the screen than across it for its " +
+                 "lip to be laid in columns. A wall drawn sideways keeps the strip laid along its brow: turned a quarter " +
+                 "round, the strip's level soil and rock would stand as upright stripes.")]
+        [Range(0f, 1f)] public float ColumnTurfLipDownShare = 0.5f;
+
         [Tooltip("A stepped wall's bed runs, in ground texels: a run holds its level at least x long, ends once the brow " +
                  "has drifted StepJogTexels from it, and never runs past y. x 0 = no runs: the bedding steps a texel " +
                  "wherever the brow does (owner 11 27, round three: long hand-pixelled steps, not a mosaic).")]

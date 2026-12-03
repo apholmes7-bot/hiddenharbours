@@ -1247,7 +1247,9 @@ namespace HiddenHarbours.Art
             CliffWallMeshData m = TurfLipMesh(columns, lip.StripMetresS, lip.InlandMetres, lip.FaceMetres,
                                               _alongOffsetMetres, _faceMetresS, ProfileAt, elevationValid,
                                               transform.position, _ribWarp, _jag, lip.RiserFadeMetres,
-                                              CellCoverMetres);
+                                              CellCoverMetres, ScreenGrid && _mix != null && _mix.ColumnTurfLips,
+                                              lip.StripTexels, lip.MeshLineRow, _mix != null ? _mix.ColumnTurfLipDownShare : 1f);
+            if (m.Verts.Length == 0) return;
             Emit(TurfLipChildName, m.Verts, m.Uvs, m.Tris, lip.Strip, null, null, localOrder: 1,
                  m.ElevationUv, m.SeaPlanUv, decal: true, m.Colors, m.BandUv);
         }
@@ -1266,10 +1268,16 @@ namespace HiddenHarbours.Art
                                                     System.Func<float, float, float> displacement,
                                                     float elevationValid, Vector3 origin,
                                                     CliffRibWarp ribWarp = default, CliffJag jag = default,
-                                                    float riserFadeMetres = 0f, float coverMetres = 0f)
+                                                    float riserFadeMetres = 0f, float coverMetres = 0f,
+                                                    bool columned = false, Vector2Int stripTexels = default,
+                                                    int lineRow = 0, float columnDownShare = 0.5f)
         {
             CliffWallSample[] samples = columns.Whole;
             int stations = samples.Length;
+            // Per station, for a lip laid in columns (ColumnTurfLipMesh): its line point, drawn down and face shown.
+            var linePoints = new Vector2[stations];
+            var downs = new Vector2[stations];
+            var shownMetres = new float[stations];
             var verts = new Vector3[stations * 2];
             var uvs = new Vector2[verts.Length];
             var elevationUv = new Vector2[verts.Length];
@@ -1307,6 +1315,9 @@ namespace HiddenHarbours.Art
                 float clip = ClipAt(columns, c);
                 float shown = Mathf.Min(faceMetres, drawn * Mathf.Min(keep, clip));
                 float faceT = drawn > 1e-4f ? Mathf.Clamp01(shown / drawn) : 0f;
+                linePoints[c] = line;
+                downs[c] = down;
+                shownMetres[c] = shown;
                 float u = stripMetresS > 0f ? metres / stripMetresS : 0f;
 
                 // The same fades the brow strip took: out before an open run end, and under a clifftop in front.
@@ -1345,6 +1356,32 @@ namespace HiddenHarbours.Art
                     colors[c * 2 + 1].a *= kept;
                 }
 
+            if (columned && stripTexels.x > 0 && stripTexels.y > lineRow && ColumnsSuit(downs, columnDownShare))
+            {
+                var alpha = new float[stations];
+                var top = new Vector2[stations];
+                var foot = new Vector2[stations];
+                var sea = new Vector2[stations];
+                for (int c = 0; c < stations; c++)
+                {
+                    alpha[c] = colors[c * 2].a;
+                    top[c] = elevationUv[c * 2];
+                    foot[c] = elevationUv[c * 2 + 1];
+                    sea[c] = seaPlanUv[c * 2];
+                }
+                // A re-cut wall draws only its own stretch: its own stations, each a mix of the whole two around it.
+                if (columns.Sliced && columns.Gap != null && columns.At != null)
+                {
+                    linePoints = AtOwnStations(columns, linePoints);
+                    top = AtOwnStations(columns, top);
+                    foot = AtOwnStations(columns, foot);
+                    sea = AtOwnStations(columns, sea);
+                    shownMetres = AtOwnStations(columns, shownMetres);
+                    alpha = AtOwnStations(columns, alpha);
+                }
+                return ColumnTurfLipMesh(linePoints, shownMetres, alpha, top, foot, sea, stripTexels, lineRow, origin);
+            }
+
             if (coverMetres <= 0f) return Laid(columns, 1, verts, uvs, elevationUv, seaPlanUv, colors);
 
             // On a wall laid on the screen grid the strip's own edges are cut on the ground's cells too (see
@@ -1361,6 +1398,152 @@ namespace HiddenHarbours.Art
             return lip;
         }
 
+        /// <summary>
+        /// ⭐ The turf lip of a wall laid on the screen grid, in COLUMNS (overnight round: its lip was still the rigid
+        /// strip laid along the brow, so wherever the brow slanted the strip's texels sheared across the cells the face
+        /// under it is cut on). One ground texel column at a time across the screen: the column's line row is its line
+        /// point rounded to the texel row, and the strip hangs straight down from it whole texels tall, cut where the
+        /// face is (never squeezed). Every corner lies on the ground's texel grid and a strip texel is a ground texel,
+        /// as on a bank with no wall (<see cref="ShoreBrowLipMath"/>). Only a wall drawn down the screen is laid so
+        /// (<see cref="ColumnsSuit"/>): turned a quarter round for a wall drawn sideways, the strip's level soil and
+        /// rock would stand as upright stripes. The arrays are per station, in order along the wall: the line point,
+        /// the metres of face the strip may reach down, the alpha, the elevation at the line and at the strip's foot,
+        /// and the toe plan. Pure.
+        /// </summary>
+        public static CliffWallMeshData ColumnTurfLipMesh(Vector2[] line, float[] shownMetres, float[] alpha,
+                                                          Vector2[] elevationTop, Vector2[] elevationFoot,
+                                                          Vector2[] seaPlan, Vector2Int stripTexels, int lineRow,
+                                                          Vector3 origin)
+        {
+            const float T = CliffWaterlineMath.TexelsPerMetre;
+            var verts = new List<Vector3>();
+            var uvs = new List<Vector2>();
+            var elevation = new List<Vector2>();
+            var sea = new List<Vector2>();
+            var colors = new List<Color>();
+            var tris = new List<int>();
+            int n = line == null ? 0 : line.Length;
+            int faceRows = Mathf.Max(0, stripTexels.y - lineRow);
+            var cols = new SortedDictionary<int, LipColumn>();
+            if (n >= 2 && stripTexels.x > 0 && faceRows > 0)
+            {
+                // One column for each texel centre the brow crosses; where the brow doubles back, the first keeps it.
+                for (int s = 0; s + 1 < n; s++)
+                {
+                    Vector2 a = line[s] * T, b = line[s + 1] * T;
+                    if (Mathf.Abs(b.x - a.x) < 1e-5f) continue;
+                    int x0 = Mathf.CeilToInt(Mathf.Min(a.x, b.x) - 0.5f), x1 = Mathf.CeilToInt(Mathf.Max(a.x, b.x) - 0.5f) - 1;
+                    for (int x = x0; x <= x1; x++)
+                    {
+                        if (cols.ContainsKey(x)) continue;
+                        float k = Mathf.Clamp01((x + 0.5f - a.x) / (b.x - a.x));
+                        cols[x] = new LipColumn(
+                            Mathf.RoundToInt(Mathf.Lerp(a.y, b.y, k)),
+                            Mathf.Clamp(Mathf.RoundToInt(Mathf.Lerp(shownMetres[s], shownMetres[s + 1], k) * T), 0, faceRows),
+                            alpha != null ? Mathf.Lerp(alpha[s], alpha[s + 1], k) : 1f,
+                            Vector2.Lerp(elevationTop[s], elevationTop[s + 1], k),
+                            Vector2.Lerp(elevationFoot[s], elevationFoot[s + 1], k),
+                            Vector2.Lerp(seaPlan[s], seaPlan[s + 1], k));
+                    }
+                }
+                EmitColumns(cols, stripTexels, lineRow, origin, verts, uvs, elevation, sea, colors, tris);
+            }
+            return new CliffWallMeshData
+            {
+                Verts = verts.ToArray(), Uvs = uvs.ToArray(), ElevationUv = elevation.ToArray(),
+                SeaPlanUv = sea.ToArray(), Colors = colors.ToArray(), Tris = tris.ToArray(),
+            };
+        }
+
+        /// <summary>Whether a wall's lip may be laid in columns: at least <paramref name="share"/> of its stretches
+        /// have their face drawn more down the screen than across it.</summary>
+        public static bool ColumnsSuit(Vector2[] drawnDown, float share)
+        {
+            if (drawnDown == null || drawnDown.Length < 2) return false;
+            int down = 0;
+            for (int i = 0; i + 1 < drawnDown.Length; i++)
+            {
+                Vector2 d = drawnDown[i] + drawnDown[i + 1];
+                if (Mathf.Abs(d.y) >= Mathf.Abs(d.x)) down++;
+            }
+            return down >= share * (drawnDown.Length - 1);
+        }
+
+        private readonly struct LipColumn
+        {
+            public readonly int Row, Shown;
+            public readonly float Alpha;
+            public readonly Vector2 ElevationTop, ElevationFoot, Sea;
+            public LipColumn(int row, int shown, float alpha, Vector2 top, Vector2 foot, Vector2 sea)
+            { Row = row; Shown = shown; Alpha = alpha; ElevationTop = top; ElevationFoot = foot; Sea = sea; }
+        }
+
+        // How far the alpha may drift along one quad before it is split (the shader crumbles by alpha in pixels).
+        private const float ColumnAlphaStep = 0.05f;
+
+        private static void EmitColumns(SortedDictionary<int, LipColumn> cols,
+                                        Vector2Int stripTexels, int lineRow, Vector3 origin, List<Vector3> verts,
+                                        List<Vector2> uvs, List<Vector2> elevation, List<Vector2> sea,
+                                        List<Color> colors, List<int> tris)
+        {
+            const float texel = 1f / CliffWaterlineMath.TexelsPerMetre;
+            Vector3 W(float fx, float fy)
+            {
+                return new Vector3(fx - origin.x, fy - origin.y, 0f);
+            }
+            var keys = new List<int>(cols.Keys);
+            int i = 0;
+            while (i < keys.Count)
+            {
+                LipColumn first = cols[keys[i]];
+                int j = i;
+                while (j + 1 < keys.Count && keys[j + 1] == keys[j] + 1)
+                {
+                    LipColumn next = cols[keys[j + 1]];
+                    if (next.Row != first.Row || next.Shown != first.Shown || Mathf.Abs(next.Alpha - first.Alpha) > ColumnAlphaStep) break;
+                    j++;
+                }
+                LipColumn last = cols[keys[j]];
+                float x0 = keys[i] * texel, x1 = (keys[j] + 1) * texel;
+                float top = (first.Row + lineRow) * texel, foot = (first.Row - first.Shown) * texel;
+                int period = Mathf.FloorToInt(keys[i] / (float)stripTexels.x);
+                float u0 = (keys[i] - period * stripTexels.x) / (float)stripTexels.x;
+                float u1 = (keys[j] + 1 - period * stripTexels.x) / (float)stripTexels.x;
+                float vFoot = 1f - (lineRow + first.Shown) / (float)stripTexels.y;
+                int v = verts.Count;
+                verts.Add(W(x0, top)); uvs.Add(new Vector2(u0, 1f)); elevation.Add(first.ElevationTop); sea.Add(first.Sea); colors.Add(new Color(1f, 1f, 1f, first.Alpha));
+                verts.Add(W(x1, top)); uvs.Add(new Vector2(u1, 1f)); elevation.Add(last.ElevationTop); sea.Add(last.Sea); colors.Add(new Color(1f, 1f, 1f, last.Alpha));
+                verts.Add(W(x1, foot)); uvs.Add(new Vector2(u1, vFoot)); elevation.Add(last.ElevationFoot); sea.Add(last.Sea); colors.Add(new Color(1f, 1f, 1f, last.Alpha));
+                verts.Add(W(x0, foot)); uvs.Add(new Vector2(u0, vFoot)); elevation.Add(first.ElevationFoot); sea.Add(first.Sea); colors.Add(new Color(1f, 1f, 1f, first.Alpha));
+                tris.Add(v); tris.Add(v + 1); tris.Add(v + 2);
+                tris.Add(v); tris.Add(v + 2); tris.Add(v + 3);
+                i = j + 1;
+            }
+        }
+
+        /// <summary>A per-whole-station array read at a re-cut wall's own stations (<see cref="CliffWallColumns.Gap"/>,
+        /// <see cref="CliffWallColumns.At"/>): a whole station's own value, a cut one the straight mix of the two around it.</summary>
+        private static Vector2[] AtOwnStations(CliffWallColumns columns, Vector2[] whole)
+        {
+            var own = new Vector2[columns.Gap.Length];
+            for (int j = 0; j < own.Length; j++)
+            {
+                int g = columns.Gap[j];
+                own[j] = columns.At[j] > 0f && g + 1 < whole.Length ? Vector2.Lerp(whole[g], whole[g + 1], columns.At[j]) : whole[g];
+            }
+            return own;
+        }
+
+        private static float[] AtOwnStations(CliffWallColumns columns, float[] whole)
+        {
+            var own = new float[columns.Gap.Length];
+            for (int j = 0; j < own.Length; j++)
+            {
+                int g = columns.Gap[j];
+                own[j] = columns.At[j] > 0f && g + 1 < whole.Length ? Mathf.Lerp(whole[g], whole[g + 1], columns.At[j]) : whole[g];
+            }
+            return own;
+        }
         // ── The mesh as data ────────────────────────────────────────────────────────────────────────
         // Static and engine-light (the profile is read through a delegate, the origin is passed in), so a
         // test lays the exact floats a chunk draws with no scene, texture or renderer.
