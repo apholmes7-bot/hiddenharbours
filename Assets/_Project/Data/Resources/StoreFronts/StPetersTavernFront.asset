@@ -13,17 +13,18 @@ MonoBehaviour:
   m_Name: StPetersTavernFront
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.StoreFrontDef
   Id: storefront.st_peters_tavern
-  ShopId:
+  ShopId: 
   BuildingName: tavern
   OpensHour: 12
   ClosesHour: 24
   CheckRealSeconds: 1
   NightSortingOrder: 32765
+  LitFromHour: 20.5
   Material: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
   Pieces:
   - Id: front.windows_lit
-    Sprite: {fileID: 21300000, guid: 276ddd9b40c64ede8a6715953f073b58, type: 3}
-    Offset: {x: -0.53125, y: -2.625}
+    Sprite: {fileID: 0}
+    Offset: {x: 0, y: 0}
     SortingOrder: 1168
     OnlyWhileOpen: 1
     HideWhileInside: 1
@@ -36,8 +37,8 @@ MonoBehaviour:
     GlowsOnlyWhileOpen: 0
   - Id: front.sign
     Sprite: {fileID: 21300000, guid: 11c06b017a604e12b7cb58d70312eaa9, type: 3}
-    Offset: {x: -1.28125, y: -1.09375}
-    SortingOrder: 1169
+    Offset: {x: 0, y: 0.5625}
+    SortingOrder: 1168
     OnlyWhileOpen: 0
     HideWhileInside: 1
     Glows: 0
@@ -45,51 +46,38 @@ MonoBehaviour:
     GlowColor: {r: 1, g: 0.84, b: 0.58, a: 1}
     GlowRangeMetres: 1.25
     GlowIntensity: 1
-    NightSprite: {fileID: 0}
+    NightSprite: {fileID: 21300000, guid: 11a7b7ae6fc40d748a4cf35935633b87, type: 3}
     GlowsOnlyWhileOpen: 0
-  - Id: front.sign_lit
-    Sprite: {fileID: 21300000, guid: 500cb28ab9834ff5b8cd55790ea8f49a, type: 3}
-    Offset: {x: -1.28125, y: -1.09375}
+  - Id: front.sign_lamp_left
+    Sprite: {fileID: 21300000, guid: 6a8e31c1c5b745628421b54968e6d48d, type: 3}
+    Offset: {x: -0.8125, y: 0.9375}
     SortingOrder: 1169
-    OnlyWhileOpen: 1
-    HideWhileInside: 1
-    Glows: 0
-    GlowOffset: {x: 0, y: 0}
-    GlowColor: {r: 1, g: 0.84, b: 0.58, a: 1}
-    GlowRangeMetres: 1.25
-    GlowIntensity: 1
-    NightSprite: {fileID: 21300000, guid: d327b2e2298d4b8cb62c07f9a9b762fc, type: 3}
-    GlowsOnlyWhileOpen: 0
-  - Id: front.sign_lantern
-    Sprite: {fileID: 21300000, guid: ffe1640e0d02427f844cf621f321453f, type: 3}
-    Offset: {x: -0.4375, y: -0.4375}
-    SortingOrder: 1170
     OnlyWhileOpen: 0
     HideWhileInside: 1
     Glows: 1
-    GlowOffset: {x: 0, y: 0.125}
+    GlowOffset: {x: 0.109, y: 0.016}
     GlowColor: {r: 1, g: 0.84, b: 0.58, a: 1}
     GlowRangeMetres: 1.25
     GlowIntensity: 1
     NightSprite: {fileID: 0}
     GlowsOnlyWhileOpen: 1
-  - Id: front.door_lamp
-    Sprite: {fileID: 21300000, guid: 63655567b7984b96be8e0e95723dc047, type: 3}
-    Offset: {x: 2.84375, y: -1.3125}
-    SortingOrder: 1170
+  - Id: front.sign_lamp_right
+    Sprite: {fileID: 21300000, guid: d11c83bbc2e24fb3b5f73e5639fef5c6, type: 3}
+    Offset: {x: 0.8125, y: 0.9375}
+    SortingOrder: 1169
     OnlyWhileOpen: 0
     HideWhileInside: 1
     Glows: 1
-    GlowOffset: {x: 0.0625, y: 0.125}
+    GlowOffset: {x: -0.109, y: 0.016}
     GlowColor: {r: 1, g: 0.84, b: 0.58, a: 1}
     GlowRangeMetres: 1.25
     GlowIntensity: 1
     NightSprite: {fileID: 0}
     GlowsOnlyWhileOpen: 1
   - Id: front.bench
-    Sprite: {fileID: 21300000, guid: ac988b136986431aa06b3ea07b62e0ef, type: 3}
-    Offset: {x: -1.9375, y: -3.8125}
-    SortingOrder: 1182
+    Sprite: {fileID: -39307889, guid: ac988b136986431aa06b3ea07b62e0ef, type: 3}
+    Offset: {x: 2.3125, y: -2.59}
+    SortingOrder: 1178
     OnlyWhileOpen: 0
     HideWhileInside: 0
     Glows: 0

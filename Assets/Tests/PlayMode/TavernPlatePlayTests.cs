@@ -117,9 +117,9 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Shoot(clock, output, "outside-1200-wide", ground + new Vector2(0f, 1.5f), 12f);
             yield return Lens(1f);
             yield return Shoot(clock, output, "outside-1200-midday", ground + new Vector2(0f, 1.5f), 12f);
-            yield return Shoot(clock, output, "outside-dusk", ground + new Vector2(0f, 1.5f), DuskHour(clock));
+            // Dusk by the tavern's own hour: its lamps and windows come on before the shared sunset.
+            yield return Shoot(clock, output, "outside-dusk", ground + new Vector2(0f, 1.5f), TavernDuskHour());
             yield return Shoot(clock, output, "outside-2100-evening", ground + new Vector2(0f, 1.5f), 21f);
-            // The windows come on with the village's, at the shared sky's sunset: a plate an hour after 21:00.
             yield return Shoot(clock, output, "outside-2200-night", ground + new Vector2(0f, 1.5f), 22f);
             yield return Shoot(clock, output, "outside-0900-closed", ground + new Vector2(0f, 1.5f), 9f);
             yield return Shoot(clock, output, "outside-0100-closed-night", ground + new Vector2(0f, 1.5f), 1f);
@@ -133,9 +133,41 @@ namespace HiddenHarbours.Tests.PlayMode
             player.transform.position = inside;
             Time.timeScale = 1f;
             for (int i = 0; i < 20; i++) yield return null;
-            yield return Shoot(clock, output, "inside-1000-empty", ground, 10f);
+            yield return Shoot(clock, output, "inside-1200-midday", ground, 12f);
             yield return Shoot(clock, output, "inside-2100-evening", ground, 21f);
+            File.WriteAllText(Path.Combine(output, "lamps-2100.txt"), LampReport());
+            yield return Shoot(clock, output, "inside-2300-late", ground, 23f);
+            File.WriteAllText(Path.Combine(output, "lamps-2300.txt"), LampReport());
             File.WriteAllText(Path.Combine(output, "inside.txt"), "inside=" + interior.IsInside + "\n");
+        }
+
+        static string LampReport()
+        {
+            // What the barroom's lamps were doing when the plate was taken: lit or not, and each glow's light.
+            var report = new System.Text.StringBuilder();
+            foreach (var lamps in Object.FindObjectsByType<HiddenHarbours.World.TavernLamps>(FindObjectsSortMode.None))
+            {
+                report.Append("lit=").Append(lamps.Lit).Append('\n');
+                foreach (GameObject o in lamps.LitObjects)
+                {
+                    if (o == null) continue;
+                    var light = o.GetComponent<SceneLight>();
+                    report.Append(o.name).Append(" active=").Append(o.activeInHierarchy);
+                    if (light != null)
+                        report.Append(" intensity=").Append(light.Intensity.ToString("R", CultureInfo.InvariantCulture));
+                    report.Append('\n');
+                }
+            }
+            return report.ToString();
+        }
+
+        static float TavernDuskHour()
+        {
+            // A quarter hour after the tavern lights up, by its own data value.
+            var def = UnityEditor.AssetDatabase.LoadAssetAtPath<HiddenHarbours.World.TavernDef>(
+                "Assets/_Project/Data/Regions/StPetersVillage/tavern.st_peters.asset");
+            Assert.IsNotNull(def, "no tavern def");
+            return def.LampsLitFromHour + 0.25f;
         }
 
         static float DuskHour(HiddenHarbours.Environment.GameClock clock)
@@ -164,7 +196,9 @@ namespace HiddenHarbours.Tests.PlayMode
             Time.timeScale = 1f;
             _stage.Camera.transform.position = new Vector3(at.x, at.y, _stage.Camera.transform.position.z);
             clock.SeekTo((1.0 + hour / 24.0) * clock.Config.SecondsPerDay);
-            yield return new WaitForSeconds(0.6f);
+            // Longer than the slowest clock check in the scene (the tavern's lamps and front look once a real
+            // second), so every hour-driven piece has caught up with the seek before the frame is taken.
+            yield return new WaitForSecondsRealtime(1.5f);
             Time.timeScale = 0f;
             foreach (var cycle in Object.FindObjectsByType<DayNightController>(FindObjectsSortMode.None))
                 typeof(DayNightController).GetMethod("Tick", BindingFlags.NonPublic | BindingFlags.Instance)?.Invoke(cycle, null);

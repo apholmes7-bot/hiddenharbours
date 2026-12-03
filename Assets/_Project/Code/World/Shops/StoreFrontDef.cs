@@ -94,6 +94,11 @@ namespace HiddenHarbours.World
                  "window pane is, and just under the lamps' own glow (32767).")]
         public int NightSortingOrder = 32765;
 
+        [Tooltip("Optional: the hour (0 to 24) this place lights its lit night pictures (its windows, its board) " +
+                 "before the shared sunset, from dusk. 0 keeps the shared sky's sunset to sunrise, as every front " +
+                 "authored before it does. The pictures still show only while their piece is out.")]
+        [Range(0f, 24f)] public float LitFromHour;
+
         [Tooltip("The material the pieces draw with (the village props' lit sprite material). Optional.")]
         public Material Material;
 
@@ -106,5 +111,13 @@ namespace HiddenHarbours.World
 
         /// <summary>True when this store is open at <paramref name="hourOfDay"/>.</summary>
         public bool IsOpenAt(float hourOfDay) => IsOpenAt(hourOfDay, OpensHour, ClosesHour);
+
+        /// <summary>True when the lit night pictures should show at <paramref name="hourOfDay"/>, given whether
+        /// the shared sky calls it night: night, or past <paramref name="litFromHour"/> when that is set.</summary>
+        public static bool IsLitAt(float hourOfDay, bool skyNight, float litFromHour)
+            => skyNight || (litFromHour > 0f && hourOfDay >= litFromHour);
+
+        /// <summary>True when this front's lit night pictures should show.</summary>
+        public bool IsLitAt(float hourOfDay, bool skyNight) => IsLitAt(hourOfDay, skyNight, LitFromHour);
     }
 }

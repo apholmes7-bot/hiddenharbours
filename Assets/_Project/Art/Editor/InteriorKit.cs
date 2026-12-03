@@ -116,6 +116,9 @@ namespace HiddenHarbours.Art.Editor
             "size", "floor", "floorTone", "wall", "paper", "wainscot",
             "windows", "winDensity", "door", "dividers", "hearth", "stairs", "beams", "weather",
             "shell", "storey",
+            // false: the room without the coastal pass's cottage plan (its sofa, beds, stair and kitchen
+            // painted into the room). For a room that is not a home, whose furniture stands as props.
+            "coastalPass",
         };
 
         /// <summary>Every option key a PROP build is allowed to dial, grep-verified the same way against
@@ -593,6 +596,52 @@ namespace HiddenHarbours.Art.Editor
                     ["weather"] = 0.25,
                 }, "flattened village room; one bed upstairs, no residents"),
 
+            // ⭐ THE ST PETERS TAVERN'S BARROOM (owner 2026-12-03, "open 12-12"). Its shell is baked on
+            // its own, outside the village kit (Buildings/Tavern/Village_stPetersTavern.json, the tavern
+            // art drop's options), so the dials below are that shell's, exactly: grey shingle, brown
+            // roof, porch 'none' (the door on the +X eave, as the harbour gable's). Board walls and wide
+            // boards underfoot, the stove's hearth on the back wall, and NO beams: the beam bands read
+            // as stripes across the floor under the bar.
+            Build.RoomDialled("stPetersTavern", "St Peters tavern — the barroom", new Dictionary<string, object>
+                {
+                    ["size"] = 0.6,
+                    ["shell"] = new Dictionary<string, object>
+                    {
+                        ["era"] = "plain",
+                        ["shape"] = "gable",
+                        ["siding"] = "shingle",
+                        ["body"] = "greyShingle",
+                        ["roof"] = "asphaltBrown",
+                        ["size"] = 0.6,
+                        ["windows"] = "twoOverTwo",
+                        ["winDensity"] = 0.75,
+                        ["attic"] = "gable",
+                        ["porch"] = "none",
+                        ["upperWindows"] = false,
+                        ["dormers"] = 0,
+                        ["chimneys"] = 1,
+                        ["shutters"] = "none",
+                        ["doorPaint"] = "red",
+                        ["stovepipe"] = true,
+                        ["roofPatches"] = 3,
+                        ["weather"] = 0.6,
+                    },
+                    ["storey"] = "ground",
+                    ["floor"] = "wideBoard",
+                    ["wall"] = "board",
+                    ["wainscot"] = false,
+                    ["windows"] = "twoOverTwo",
+                    ["winDensity"] = 0.75,
+                    ["door"] = true,
+                    ["dividers"] = 0,
+                    ["hearth"] = true,
+                    ["beams"] = false,
+                    ["weather"] = 0.45,
+                    // Not a home: no cottage plan painted in (sofa, beds, stair, kitchen). The bar, its
+                    // shelf, the stools and the tables stand from the tavern prefab instead.
+                    ["coastalPass"] = false,
+                }, "the barroom: the bar, its shelf, stools and two round tables stand from the tavern prefab"),
+
         };
 
         /// <summary>
@@ -668,6 +717,14 @@ namespace HiddenHarbours.Art.Editor
         /// <c>sageCottage</c> is the inside of the village building named <c>sageCottage</c>, and a
         /// test asserts the two resolve the same <c>size</c>. Returns null for a room with no shell.
         /// </summary>
+        /// <summary>The sidecar of a room's OWN drawn shell, for a room whose shell is not in the village kit's
+        /// contract (an art drop drawn for one building): what <see cref="InteriorCatalog.DoorwayModelMetres"/>
+        /// reads the shell's door wall from. Null for every room whose shell is in the kit.</summary>
+        public static string OwnShellSidecarFor(string roomKey) =>
+            roomKey == "stPetersTavern"
+                ? "Assets/_Project/Art/Sprites/Buildings/Tavern/Village_stPetersTavern.json"
+                : null;
+
         public static string ExteriorKeyFor(string roomKey)
         {
             string key = roomKey;

@@ -36,6 +36,19 @@ namespace HiddenHarbours.World
                  "slower than this.")]
         [Min(0.1f)] public float CheckRealSeconds = 1f;
 
+        [Tooltip("Hour of the day (0 to 24) the barroom's lamps and the lit windows come on while it is open: " +
+                 "dusk, before the shared sunset. Its store front's LitFromHour carries the same hour (a content " +
+                 "test holds the two together). After the shared sunset they are lit regardless, while open.")]
+        [Range(0f, 24f)] public float LampsLitFromHour = 20.5f;
+
+        [Tooltip("How bright each wall lamp's glow is over the village light preset it is built from (1 = the " +
+                 "preset's own brightness). Read when the tavern prefab is built.")]
+        [Min(0f)] public float LampGlowIntensityScale = 0.7f;
+
+        [Tooltip("How far each wall lamp's light reaches across the barroom floor, metres. Read when the tavern " +
+                 "prefab is built.")]
+        [Min(0f)] public float LampGlowReachMetres = 6f;
+
         [Header("The keeper (an owner question: who keeps the bar, and how they look)")]
         [Tooltip("Off until the owner names and dresses a keeper: the bar stands unstaffed and no villager " +
                  "is sent behind it. Turning it on without a keeper below is a content-test failure.")]
@@ -57,5 +70,10 @@ namespace HiddenHarbours.World
 
         /// <summary>True when this tavern is open at <paramref name="hourOfDay"/>.</summary>
         public bool IsOpenAt(float hourOfDay) => IsOpenAt(hourOfDay, OpensHour, ClosesHour);
+
+        /// <summary>True when the lamps are lit at <paramref name="hourOfDay"/>: open, and dusk
+        /// (<see cref="LampsLitFromHour"/>) or the shared sky's night.</summary>
+        public bool LampsLitAt(float hourOfDay, bool skyNight)
+            => IsOpenAt(hourOfDay) && StoreFrontDef.IsLitAt(hourOfDay, skyNight, LampsLitFromHour);
     }
 }

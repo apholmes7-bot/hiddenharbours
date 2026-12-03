@@ -270,5 +270,95 @@ namespace HiddenHarbours.Tests.EditMode
             }
             finally { Object.DestroyImmediate(go); }
         }
+
+        // ---- the lights --------------------------------------------------------------------------
+
+        [Test]
+        public void TheWindowsAndTheLampsLightFromTheTavernsOwnDusk_HeldInOneHour()
+        {
+            TavernDef def = Def();
+            var front = AssetDatabase.LoadAssetAtPath<StoreFrontDef>(FrontPath);
+            Assert.That(def.LampsLitFromHour, Is.GreaterThan(def.OpensHour).And.LessThan(def.ClosesHour),
+                        "dusk falls while it is open");
+            Assert.That(front.LitFromHour, Is.EqualTo(def.LampsLitFromHour), "the windows light with the lamps");
+            Assert.That(front.Pieces.Any(p => p.Id == "front.windows_lit" && p.NightSprite != null && p.OnlyWhileOpen), Is.True,
+                        "the lit windows, only while open");
+        }
+
+        [TestCase(12f, false, false)] [TestCase(19f, false, false)] [TestCase(20.5f, false, true)]
+        [TestCase(23.5f, false, true)] [TestCase(13f, true, true)] [TestCase(0.5f, true, false)]
+        public void TheLampsAreLit_WhileOpenAndFromDuskOrNight(float hour, bool skyNight, bool lit) =>
+            Assert.That(Def().LampsLitAt(hour, skyNight), Is.EqualTo(lit));
+
+        [Test]
+        public void IsLitAt_ZeroKeepsTheSharedSunsetOnly()
+        {
+            Assert.That(StoreFrontDef.IsLitAt(21f, false, 0f), Is.False);
+            Assert.That(StoreFrontDef.IsLitAt(21f, true, 0f), Is.True);
+            Assert.That(StoreFrontDef.IsLitAt(21f, false, 20f), Is.True);
+            Assert.That(StoreFrontDef.IsLitAt(19f, false, 20f), Is.False);
+        }
+
+        [Test]
+        public void ThePrefabsLampsSwitchTheirLitPicturesAndGlows()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(StPetersTavern.PrefabPath);
+            var go = Object.Instantiate(prefab);
+            try
+            {
+                var lamps = go.GetComponent<TavernLamps>();
+                Assert.That(lamps, Is.Not.Null, "the prefab carries its TavernLamps");
+                Assert.That(lamps.Def, Is.EqualTo(Def()));
+                int wallLamps = StPetersTavern.Furniture.Count(p => p.Lamp);
+                Assert.That(lamps.LitObjects.Length, Is.EqualTo(wallLamps * 2), "each lamp's lit picture and its glow");
+                Assert.That(lamps.LitObjects.All(o => o != null), Is.True);
+                Assert.That(lamps.ApplyHour(21f, false), Is.True);
+                Assert.That(lamps.LitObjects.All(o => o.activeSelf), Is.True, "lit at nine at night");
+                Assert.That(lamps.ApplyHour(12f, false), Is.False);
+                Assert.That(lamps.LitObjects.Any(o => o.activeSelf), Is.False, "out at noon");
+                Assert.That(lamps.ApplyHour(1f, true), Is.False, "out once it is shut, dark or not");
+            }
+            finally { Object.DestroyImmediate(go); }
+        }
+
+        [Test]
+        public void EachGlowHangsAtItsFlame_AndIsMountedOnTheBackWall()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(StPetersTavern.PrefabPath);
+            var glows = prefab.GetComponentsInChildren<HiddenHarbours.Art.PreconfiguredLight>(true);
+            Assert.That(glows.Length, Is.EqualTo(StPetersTavern.Furniture.Count(p => p.Lamp)), "one glow a wall lamp");
+            HiddenHarbours.Art.LampMounts mounts = HiddenHarbours.Art.LampMounts.Current;
+            foreach (var glow in glows)
+            {
+                Assert.That(glow.Preset, Is.EqualTo(StPetersTavern.LampGlowPreset), glow.name);
+                Assert.That(glow.FittingWidthMetres, Is.EqualTo(StPetersTavern.WallLampLit.FootW), glow.name + ": the lamp's own glass");
+                Assert.That((Vector2)glow.transform.localPosition, Is.EqualTo(StPetersTavern.LampGlowOffset), glow.name + ": at the flame");
+                var mount = mounts.For(glow.name, glow.Preset);
+                Assert.That(mount.HasWall, Is.True, glow.name + " is listed as a lamp on a wall in Resources/LampMounts");
+                Assert.That(mount.Facing.y, Is.LessThan(0f), glow.name + ": the back wall faces the camera");
+            }
+        }
+
+        [Test]
+        public void EveryPieceOfFurnitureStandsOnTheFloor_AndEverySeatIsAStool()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(StPetersTavern.PrefabPath);
+            var go = Object.Instantiate(prefab);
+            try
+            {
+                go.transform.position = StPetersTavern.Site;
+                var bi = go.GetComponent<BuildingInterior>();
+                foreach (StPetersTavern.Piece p in StPetersTavern.Furniture)
+                    Assert.That(bi.Footprint.Contains(StPetersTavern.Site + p.Offset, 0f), Is.True, p.Name);
+                foreach (StPetersTavern.Seat s in StPetersTavern.Seats)
+                    Assert.That(StPetersTavern.Furniture.Any(p => p.Sheet.Stem == StPetersTavern.Stool.Stem &&
+                                                               Vector2.Distance(p.Offset, s.Offset) < 0.01f), Is.True,
+                                s.Id + " sits on a stool");
+                Transform furniture = go.transform.Find("Furniture");
+                Assert.That(furniture, Is.Not.Null);
+                Assert.That(furniture.childCount, Is.GreaterThanOrEqualTo(StPetersTavern.Furniture.Length));
+            }
+            finally { Object.DestroyImmediate(go); }
+        }
     }
 }

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -214,10 +214,9 @@ namespace HiddenHarbours.Tests.RigBaking
         {
             foreach (InteriorKit.Build room in InteriorKit.RoomSet)
             {
-                // Ginny's room stands inside her own shell, baked outside the village kit.
-                VillageBuildingKit.Build? shell = room.Key == GinnyCottageShellBake.Key
-                    ? GinnyCottageShellBake.Build()
-                    : VillageBuildingKit.FindBuild(InteriorKit.ExteriorKeyFor(room.Key));
+                // Ginny's room and the tavern's barroom stand inside shells baked outside the village kit.
+                VillageBuildingKit.Build? shell = InteriorBakeMenu.OwnShellFor(room.Key)
+                    ?? VillageBuildingKit.FindBuild(InteriorKit.ExteriorKeyFor(room.Key));
                 Assert.IsNotNull(shell, $"{room.Key} stands inside a village shell of the same key");
 
                 string own = VillageBuildingBakeMenu.BaseOptionsLiteralFor(
@@ -311,7 +310,9 @@ namespace HiddenHarbours.Tests.RigBaking
                                     "puts its door on, so each facing stands under the same facing\n" + reg.Report);
                     // The harbour gable's door is in its cross gable on the +X eave (the board's look):
                     // no gable, and the room's doorway stands on its +X wall under it.
-                    bool eaveDoor = InteriorKit.ExteriorKeyFor(room.Key) == "harbourGable";
+                    // The tavern's own shell (its art drop) has no porch: its door is on the +X eave too.
+                    bool eaveDoor = InteriorKit.ExteriorKeyFor(room.Key) == "harbourGable" ||
+                                    room.Key == StPetersTavernShell.Key;
                     Assert.AreEqual(eaveDoor ? 0 : +1, reg.ExteriorGable, room.Key + "\n" + reg.Report);
                     if (eaveDoor) StringAssert.Contains("+X eave", reg.Report, room.Key);
                     Assert.AreEqual(+1, reg.InteriorGable, room.Key);
@@ -329,6 +330,8 @@ namespace HiddenHarbours.Tests.RigBaking
             using IRigScriptHost host = ReturnedHost();
             foreach (InteriorKit.Build room in InteriorKit.RoomSet)
             {
+                // A room drawn under its own shell (an art drop's) is never stood under a size-only house.
+                if (InteriorKit.OwnShellSidecarFor(room.Key) != null) continue;
                 string opts = InteriorBakeMenu.OptionsLiteralFor(room);
                 string sizeOnly = InteriorRigBaker.ExteriorOptsFor(InteriorBakeMenu.RequestFor(room).WithExterior(null));
                 var ex = Assert.Throws<InvalidOperationException>(() => InteriorRigAzimuthProbe.MeasureRegistration(

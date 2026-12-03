@@ -128,12 +128,22 @@ namespace HiddenHarbours.World
             if (open == _shown) return false;
             _shown = open;
             for (int i = 0; i < _displays.Count; i++)
-                if (_displays[i] != null) _displays[i].SetActive(open == 1);
+                if (_displays[i] != null) ShowAsDecided(_displays[i]);
             for (int i = 0; i < _openLamps.Count; i++)
                 if (_openLamps[i] != null) _openLamps[i].SetActive(open == 1);
             return true;
         }
 
+        /// <summary>A piece is shown when both rules allow it: a display only while open, a wall piece only
+        /// while the player is outside. A piece that is both (the tavern's lit windows) answers to both, so the
+        /// hour turning never brings back a piece the wall took away, nor stepping out one the hour put away.</summary>
+        private void ShowAsDecided(GameObject piece)
+        {
+            bool open = _shown != 0 || !_displays.Contains(piece);
+            bool outside = _wallShown != 0 || !_onWall.Contains(piece);
+            bool want = open && outside;
+            if (piece.activeSelf != want) piece.SetActive(want);
+        }
         /// <summary>Hides the wall pieces while <paramref name="inside"/> and shows them otherwise. Returns true
         /// when that changed anything. Public so a test drives it without an occupant.</summary>
         public bool ApplyInside(bool inside)
@@ -142,7 +152,7 @@ namespace HiddenHarbours.World
             if (shown == _wallShown) return false;
             _wallShown = shown;
             for (int i = 0; i < _onWall.Count; i++)
-                if (_onWall[i] != null) _onWall[i].SetActive(shown == 1);
+                if (_onWall[i] != null) ShowAsDecided(_onWall[i]);
             return true;
         }
 
@@ -169,8 +179,10 @@ namespace HiddenHarbours.World
             if (clock != null)
             {
                 ApplyHour(clock.HourOfDay);
-                // The board is lit over the same hours as the village's windows: the shared sky's sunset to sunrise.
-                if (_nightPictures.Count > 0) ApplyNight(WatchFaceState.NightAt(clock.HourOfDay));
+                // The board is lit over the same hours as the village's windows (the shared sky's sunset to
+                // sunrise), or from the front's own dusk hour when it names one (the tavern's windows).
+                if (_nightPictures.Count > 0)
+                    ApplyNight(_def.IsLitAt(clock.HourOfDay, WatchFaceState.NightAt(clock.HourOfDay)));
             }
             if (_onWall.Count > 0) ApplyInside(_building != null && _building.IsInside);
         }

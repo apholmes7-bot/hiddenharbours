@@ -164,14 +164,28 @@ namespace HiddenHarbours.App.Editor
                     StPetersLayerRefresh.ParseInt(Of(interior, "_facing")),
                     StPetersLayerRefresh.ParseInt(Of(interior, "_facings")),
                     StPetersLayerRefresh.ParseFloat(Of(interior, "_groundDepthScale")));
+                Vector2[] corners = floor.Corners();
                 yield return new Zone
                 {
                     Path = (parent != null ? PathOf(scene, parent) + "/" : "") + name,
-                    Corners = floor.Corners(),
+                    Corners = corners,
                     Wall = StPetersLayerRefresh.ParseFloat(Of(interior, "_wallThicknessMetres")),
-                    Rise = StPetersLayerRefresh.ParseFloat(Of(interior, "_upperLevelY")),
+                    Rise = Mathf.Max(StPetersLayerRefresh.ParseFloat(Of(interior, "_upperLevelY")),
+                                     DrawnRiseBehind(path, corners.Max(c => c.y) - (origin.y + y))),
                 };
             }
+        }
+
+        /// <summary>How far the prefab's shell picture stands above its back wall: the roof the camera sees
+        /// over the ground behind the building. A plant rooted there is hidden by the roof but its shadow and
+        /// its top are drawn over it, so that ground is kept clear the way an upper storey's rise is.
+        /// <paramref name="backWallAbovePivot"/> is the floor's far edge above the building's ground point.</summary>
+        static float DrawnRiseBehind(string prefabPath, float backWallAbovePivot)
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
+            var sr = prefab != null ? prefab.GetComponent<SpriteRenderer>() : null;
+            if (sr == null || sr.sprite == null) return 0f;
+            return Mathf.Max(0f, sr.sprite.bounds.max.y - backWallAbovePivot);
         }
 
         static string PathOf(StPetersLayerRefresh.SceneYaml scene, StPetersLayerRefresh.Doc tr)

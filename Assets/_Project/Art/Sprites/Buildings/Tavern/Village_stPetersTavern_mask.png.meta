@@ -1,0 +1,344 @@
+fileFormatVersion: 2
+guid: b2a07ee741abbb3468bb88e54c956a37
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8872516844803345878
+    second: Village_stPetersTavern_mask_0
+  - first:
+      213: 8226740040023416702
+    second: Village_stPetersTavern_mask_1
+  - first:
+      213: -866724075347322124
+    second: Village_stPetersTavern_mask_2
+  - first:
+      213: -5202385734799268932
+    second: Village_stPetersTavern_mask_3
+  - first:
+      213: 3019907582564523169
+    second: Village_stPetersTavern_mask_4
+  - first:
+      213: -4521150684932611098
+    second: Village_stPetersTavern_mask_5
+  - first:
+      213: -8009681398184102573
+    second: Village_stPetersTavern_mask_6
+  - first:
+      213: 2112995849676941672
+    second: Village_stPetersTavern_mask_7
+  - first:
+      213: -6480346209512537413
+    second: Village_stPetersTavern_mask_8
+  - first:
+      213: -5149587197377913524
+    second: Village_stPetersTavern_mask_9
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 0
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Village_stPetersTavern_mask_d0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 459
+        width: 424
+        height: 459
+      alignment: 9
+      pivot: {x: 0.5, y: 0.291939}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9aeb18064dbc31d49a0a2e58cad700f8
+      internalID: 1234342456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Village_stPetersTavern_mask_d1
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 459
+        width: 424
+        height: 459
+      alignment: 9
+      pivot: {x: 0.5, y: 0.291939}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a0b66c19c523c94f90ce433331de4c1
+      internalID: -1234814937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Village_stPetersTavern_mask_d2
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 459
+        width: 424
+        height: 459
+      alignment: 9
+      pivot: {x: 0.5, y: 0.291939}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6aabe12f0e4095344b26aa382402c52e
+      internalID: 660974296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Village_stPetersTavern_mask_d3
+      rect:
+        serializedVersion: 2
+        x: 1272
+        y: 459
+        width: 424
+        height: 459
+      alignment: 9
+      pivot: {x: 0.5, y: 0.291939}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a34946f96aae40246ad7c720cffba9b1
+      internalID: -1893273210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Village_stPetersTavern_mask_d4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 424
+        height: 459
+      alignment: 9
+      pivot: {x: 0.5, y: 0.291939}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7350e479177b7ad41967274825afdc70
+      internalID: -1466256427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Village_stPetersTavern_mask_d5
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 0
+        width: 424
+        height: 459
+      alignment: 9
+      pivot: {x: 0.5, y: 0.291939}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf6dd2cce629eef418b6c162ba904df1
+      internalID: -1951153721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Village_stPetersTavern_mask_d6
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 0
+        width: 424
+        height: 459
+      alignment: 9
+      pivot: {x: 0.5, y: 0.291939}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c3c45d36c354274a98b95662ff41c60
+      internalID: 335759103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Village_stPetersTavern_mask_d7
+      rect:
+        serializedVersion: 2
+        x: 1272
+        y: 0
+        width: 424
+        height: 459
+      alignment: 9
+      pivot: {x: 0.5, y: 0.291939}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc388c6ebeb550340a5e4fa37fbb935c
+      internalID: 2136632453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 445fa254da797b843bb8e9d012099251
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Village_stPetersTavern_mask_d0: 1234342456
+      Village_stPetersTavern_mask_d1: -1234814937
+      Village_stPetersTavern_mask_d2: 660974296
+      Village_stPetersTavern_mask_d3: -1893273210
+      Village_stPetersTavern_mask_d4: -1466256427
+      Village_stPetersTavern_mask_d5: -1951153721
+      Village_stPetersTavern_mask_d6: 335759103
+      Village_stPetersTavern_mask_d7: 2136632453
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

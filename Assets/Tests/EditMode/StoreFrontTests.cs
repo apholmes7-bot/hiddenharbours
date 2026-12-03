@@ -165,6 +165,36 @@ namespace HiddenHarbours.Tests.EditMode
         /// <summary>A piece with a night picture gets it as a hidden child drawn at the front's night order; it
         /// shows from sunset and goes again at sunrise, and goes in with the wall while he is inside.</summary>
         [Test]
+        public void APieceOnTheWallThatIsOutOnlyWhileOpen_AnswersToBoth_InEitherOrder()
+        {
+            var def = ScriptableObject.CreateInstance<StoreFrontDef>();
+            _made.Add(def);
+            def.OpensHour = 12f;
+            def.ClosesHour = 24f;
+            def.Pieces = new List<StoreFrontPiece>
+            {
+                new StoreFrontPiece { Id = "front.windows_lit", OnlyWhileOpen = true, HideWhileInside = true },
+            };
+            var building = new GameObject("tavern");
+            _made.Add(building);
+            StoreFront front = StoreFront.Build(def, building.transform);
+            GameObject windows = front.transform.Find("front.windows_lit").gameObject;
+
+            front.ApplyHour(9f);
+            front.ApplyInside(true);
+            Assert.That(windows.activeSelf, Is.False, "shut, and he is inside");
+            front.ApplyHour(12f);
+            Assert.That(windows.activeSelf, Is.False, "the door opening never brings back what the wall took away");
+            front.ApplyInside(false);
+            Assert.That(windows.activeSelf, Is.True, "open, and he is outside");
+            front.ApplyHour(0.5f);
+            Assert.That(windows.activeSelf, Is.False, "shut again");
+            front.ApplyInside(true);
+            front.ApplyInside(false);
+            Assert.That(windows.activeSelf, Is.False, "stepping out never brings back what closing put away");
+        }
+
+        [Test]
         public void TheBoardsNightPicture_ShowsFromSunsetToSunrise_OverTheDark_AndGoesInWithTheWall()
         {
             var def = ScriptableObject.CreateInstance<StoreFrontDef>();

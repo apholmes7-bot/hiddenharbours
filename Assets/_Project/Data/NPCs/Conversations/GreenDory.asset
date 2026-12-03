@@ -33,6 +33,6 @@ MonoBehaviour:
   StationId: station.st_peters.green_b
   RadiusMetres: 3
   EarliestHour: 19.75
-  LatestHour: 20.75
+  LatestHour: 20.5
   Repeatable: 0
   GapSeconds: 3600

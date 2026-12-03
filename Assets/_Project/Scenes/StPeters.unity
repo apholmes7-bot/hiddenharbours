@@ -59943,7 +59943,7 @@ MonoBehaviour:
   - {x: -55, y: 2.5}
   - {x: 183.5, y: 4.392827}
   - {x: 207, y: 4.752202}
-  - {x: -5.35, y: 4.1125}
+  - {x: -7.25, y: 5.0875}
   _nodeParents: ffffffff000000000100000001000000010000000000000000000000000000000000000000000000000000000a00000000000000
   _nodeNames:
   - green
@@ -89071,41 +89071,41 @@ MonoBehaviour:
       OPPOSITE wall to a house's and 1.68 m off its centre, both MEASURED \u2014
       see InsideStandPoint"
   - Id: station.st_peters.tavern_bar_a
-    Position: {x: -6.69, y: 9.4675}
+    Position: {x: -5.7, y: 9.3075}
     StandHeadingDegrees: 0
     Interior: {fileID: 434402464}
     LaneNodeName: lane_tavern
     Why: a stool at the bar, the west end
   - Id: station.st_peters.tavern_bar_b
-    Position: {x: -5.69, y: 9.4675}
+    Position: {x: -4.95, y: 9.3075}
     StandHeadingDegrees: 0
     Interior: {fileID: 434402464}
     LaneNodeName: lane_tavern
     Why: a stool at the bar, the middle
   - Id: station.st_peters.tavern_bar_c
-    Position: {x: -4.69, y: 9.4675}
+    Position: {x: -4.2, y: 9.3075}
     StandHeadingDegrees: 0
     Interior: {fileID: 434402464}
     LaneNodeName: lane_tavern
     Why: a stool at the bar, the east end
   - Id: station.st_peters.tavern_table_a
-    Position: {x: -9.75, y: 7.4875}
+    Position: {x: -11, y: 9.1875}
     StandHeadingDegrees: 90
     Interior: {fileID: 434402464}
     LaneNodeName: lane_tavern
-    Why: the small table by the stove, west side
+    Why: the round table by the stove, its west stool
   - Id: station.st_peters.tavern_table_b
-    Position: {x: -7.8, y: 7.4875}
+    Position: {x: -9.3, y: 9.1875}
     StandHeadingDegrees: 270
     Interior: {fileID: 434402464}
     LaneNodeName: lane_tavern
-    Why: the small table by the stove, east side
+    Why: the round table by the stove, its east stool
   - Id: station.st_peters.tavern_table_c
-    Position: {x: -6.05, y: 7.2875}
+    Position: {x: -10.3, y: 7.3375}
     StandHeadingDegrees: 90
     Interior: {fileID: 434402464}
     LaneNodeName: lane_tavern
-    Why: the long table, its west bench
+    Why: the round table by the door, its west stool
 --- !u!1 &1748750597
 GameObject:
   m_ObjectHideFlags: 0
@@ -151583,7 +151583,7 @@ Transform:
   m_GameObject: {fileID: 1791140894}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -12.5, y: 16, z: 0}
+  m_LocalPosition: {x: -14.25, y: 16, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

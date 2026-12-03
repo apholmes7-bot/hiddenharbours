@@ -18,6 +18,9 @@ MonoBehaviour:
   OpensHour: 12
   ClosesHour: 24
   CheckRealSeconds: 1
+  LampsLitFromHour: 20.5
+  LampGlowIntensityScale: 0.7
+  LampGlowReachMetres: 6
   KeeperStaffed: 0
   Keeper: {fileID: 0}
   Why: 'The village tavern on the road west of the green (owner 2026-12-03): open

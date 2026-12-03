@@ -34,10 +34,10 @@ MonoBehaviour:
     StationId: station.st_peters.green_c
     Activity: 3
     Why: shuts up and comes down to the green
-  - StartHour: 20.8
+  - StartHour: 20.65
     StationId: station.st_peters.tavern_table_a
     Activity: 3
-    Why: her talk on the green done, across the road to the tavern, the small table by the stove
+    Why: her talk on the green done, across the road to the tavern, the round table by the stove
   - StartHour: 22.5
     StationId: station.st_peters.home_store
     Activity: 0
