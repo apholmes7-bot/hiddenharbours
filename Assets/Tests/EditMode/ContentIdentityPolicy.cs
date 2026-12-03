@@ -169,6 +169,7 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.Fishing.TrawlHandlingAssetDef", new[] { "trawl_handling" } },
             { "HiddenHarbours.Fishing.WharfVisitDef", new[] { "wharf_visit" } },
             { "HiddenHarbours.Player.FreezerDef", new[] { "freezer" } },
+            { "HiddenHarbours.Player.PlayerRodLookDef", new[] { "rod_look" } },
             { "HiddenHarbours.Player.StowageDef", new[] { "stowage" } },
             { "HiddenHarbours.Player.ToolDef", new[] { "tool" } },
             { "HiddenHarbours.Tools.GoodsModel.GoodsContainerDef", new[] { "container" } },

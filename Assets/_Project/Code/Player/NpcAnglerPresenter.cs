@@ -233,33 +233,12 @@ namespace HiddenHarbours.Player
         /// </summary>
         private bool TryLandMesh(float seconds, in AnglerLook look, Vector2 tip, out Vector2 mouth, out bool onLine)
         {
-            mouth = tip;
-            onLine = false;
-            GameConfig config = GameServices.Config;
+            // The one landing path, shared with the player (LandedCatchHold.TryDrawLanding).
             IsoCharacterFigureRenderer figure = _figure != null ? _figure.AshoreFigure : null;
-            _land.StartFromFreeHand();   // a fresh pick (not yet locked) starts from the free hand
-            // First seen after the take: the free hand, as a landing watched from the water exit holds her, not a
-            // pick from wherever his hands are now (turned to show her, the rod hand can read nearer).
-            if (!_land.HandLocked && seconds >= look.LandTakeSeconds) _land.LockFreeHand();
-            if (figure == null || !_land.TryHandWorld(config, figure, out Vector2 hand)) return false;
-            _land.HandLocked = true;   // chosen now, kept through the turn
-            onLine = look.LandTakeSeconds > 0f && seconds < look.LandTakeSeconds;
-            Vector2 at = hand;
-            float swing = 0f;
-            if (onLine)
-            {
-                Vector2 underTip = tip - new Vector2(0f, look.LandHookDropM);
-                at = RodPresenterMath.LandOnLinePoint(_landFromSet ? _landFrom : underTip, underTip, hand, seconds,
-                                                      look.LandTakeSeconds, look.LandUnderTipAt01);
-                swing = RodPresenterMath.LandSwingDegrees(seconds, look.LandTakeSeconds, look.LandSwingDegrees,
-                                                          look.LandSwingHz);
-            }
-            // Showing her, her flat side is turned to the camera (eased in and out by the beat, never a flip), and his
-            // fist slides under her jaw as she turns, so her head stands clear above his hand.
-            float faceCamera = !onLine && _stand is IAnglerShowCatch shows ? shows.ShowCatchFaceCamera01 : 0f;
-            if (!_land.TryDrawHeldUp(config, figure, onLine, at, swing, faceCamera, look.ShowGripFromMouthM)) return false;
-            mouth = _land.Mesh.MouthWorld;
-            return true;
+            float faceCamera = _stand is IAnglerShowCatch shows ? shows.ShowCatchFaceCamera01 : 0f;
+            LandingHang hang = LandingHang.From(in look);
+            return _land.TryDrawLanding(GameServices.Config, figure, seconds, tip, _landFrom, _landFromSet, in hang,
+                                        faceCamera, out mouth, out onLine);
         }
 
         /// <summary>Her renderer at the look's whole-number fish scale, whatever the parent's scale.</summary>
