@@ -225,6 +225,13 @@ namespace HiddenHarbours.Art
         [Tooltip("The strip a bank with no cliff wall hangs, where it differs from the wall's (its own rock riser under the " +
                  "soil). None = the bank hangs the wall's TurfLip.")]
         public CliffTurfLipDef ShoreBrowTurfLip;
+        [Tooltip("The short strip a bank with no wall hangs where it faces across the screen or away from it (no face is " +
+                 "seen there, only the turf's edge: the fringe, the rolled sod and its shade), laid a quarter turn or a " +
+                 "mirror round so no texel is sheared (ShoreBrowLipMath.Facing). None = those banks hang no lip.")]
+        public CliffTurfLipDef ShoreBrowEdgeTurfLip;
+        [Tooltip("Whether the edge strip is also hung on the banks that face ACROSS the screen, laid a quarter turn round " +
+                 "(its blades then lie sideways, over the edge). Off = only the banks facing away hang it.")]
+        public bool ShoreBrowEdgeAcross = true;
         [Tooltip("The strip a wall NOT laid on the screen grid hangs (the stepped walls: a rock riser and a grass terrace " +
                  "between tiers). None = it hangs TurfLip like every wall.")]
         public CliffTurfLipDef ShearedTurfLip;

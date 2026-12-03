@@ -78,6 +78,8 @@ MonoBehaviour:
   LedgeTierShadeRows: 4
   LedgeTierShadeTiers: 2
   ShoreBrowTurfLip: {fileID: 11400000, guid: 9ef327013cc946668fd59e961c5346c5, type: 2}
+  ShoreBrowEdgeTurfLip: {fileID: 11400000, guid: 9ca82b47c7a646a1a852281d9b6ca5cf, type: 2}
+  ShoreBrowEdgeAcross: 0
   ShearedTurfLip: {fileID: 0}
   LedgeCalm: 1
   LedgeSaturationKeep: 0.8
