@@ -1,4 +1,4 @@
-/* NINE MILE CREEK FISH PLANT KIT (globalThis.NmcFishPlant), 1.0.0, 2026-11-14.
+/* NINE MILE CREEK FISH PLANT KIT (globalThis.NmcFishPlant), 1.1.0, 2026-12-03 (1.0.0, 2026-11-14).
    The truck-fed plant at site A on the south farm, drawn to docs/design/nmc-fish-plant-key-scene-brief.md and
    docs/design/nmc-fish-plant-truck-court.md: a 48 x 28 m one-storey shed (1,344 m2), its east loading face, the
    dock apron with the two truck standing positions, the 12 m gate, and the court's small pieces.
@@ -17,10 +17,20 @@
    Every sidecar carries its anchors in the local frame, in the brief's (u, v) and in world metres at site A.
 
    WORDS ARE DATA: every board the game letters is blank, tagged 'words.<id>', its corners in anchors().words. The
-   business has no name yet (the brief leaves it open). EMITTERS: faces with em set ('win', 'lamp') glow with o.lit (0-1); the roof lights ('rooflight') glow at o.roofLit of it. */
+   business has no name yet (the brief leaves it open). EMITTERS: faces with em set ('win', 'lamp') glow with o.lit (0-1); the roof lights ('rooflight') glow at o.roofLit of it.
+
+   1.1.0 (append-only: no piece, symbol, option or anchor removed or renamed). The owner's sign rule: a board sits ON the
+   building and is lit by gooseneck lamps, so the south board carries three goosenecks on its frame and the east gable
+   board two, each published in anchors().lights. The loading face gets dock shelters (black seal curtains round I1 and
+   I2) and pit levellers in the I1 and I2 thresholds (drawn in the cutaway and behind an open door; the hinged lips that
+   bridge the 0.5 m bumper gap are the dock apron's, plantDock o.levellers). The interior working pieces and the wharf
+   conveyor are the companion kit's (nmcFishPlantFitOut.js), drawn through this one. The owner's pixel law (no mixels,
+   flat stepped tones, no dither) is in render: every piece of this kit carries pixelPass 'despeckle' (see despeckle), so any
+   host that bakes through render gets it. relight reads o.lights as the lamp list only when it is an array (the gate's and
+   the yard light's option lights: true is not lamps). */
 (function (root) {
   'use strict';
-  const VERSION = '1.0.0', PPU = 32, D2R = Math.PI / 180, SE = Math.sin(40 * D2R), CE = Math.cos(40 * D2R);
+  const VERSION = '1.1.0', PPU = 32, D2R = Math.PI / 180, SE = Math.sin(40 * D2R), CE = Math.cos(40 * D2R);
   const LT = () => { const c = root.CoastalPass; if (!c || !c.light) throw new Error('NmcFishPlant needs coastalPass.js (CoastalPass.light) loaded first'); return c.light; };
   // ---- ramps, dark -> light, six steps. Shared names carry the set pieces kit's values; two are this kit's own.
   const RAMPS = {
@@ -73,6 +83,10 @@
     // cast slab, a joint every 3 m, a stain here and there
     slab: (u, v) => { if (fr1(u, 3) < 0.02 || fr1(v, 3) < 0.02) return -1; const h = hash2(Math.floor(u / 0.75), Math.floor(v / 0.75)) % 37; return h === 0 ? -1 : 0; },
     chequer: (u, v) => (Math.floor((u + v) / 0.07) + Math.floor((u - v) / 0.07)) & 1 ? 0 : -1,
+    // 1.1.0: tread plate drawn big enough to read as raised bars, not as a speckle: one short bar in each 0.25 m cell,
+    // the bars turned alternately (at 32 px = 1 m a bar is 3 x 2 px, an 8 px cell)
+    tread: (u, v) => { const i = Math.floor(u / 0.25), j = Math.floor(v / 0.25), a = fr1(u, 0.25), b = fr1(v, 0.25);
+      return (i + j) & 1 ? (a > 0.3 && a < 0.7 && b > 0.38 && b < 0.62 ? -1 : 0) : (b > 0.3 && b < 0.7 && a > 0.38 && a < 0.62 ? -1 : 0); },
   };
   // walls take their lines from the height, so the courses run level round a building
   function FTz(out, v, mat, b, tag, name, em) { F(out, v, mat, b, tag, em || null, { uv: v.map(p => [p[0] + p[1], p[2]]), tex: TEX[name] }); }
@@ -117,6 +131,18 @@
   // a wall lamp on a south (+y) wall, and one on the east (-x) wall: a steel hood, a lens that emits
   function lampS(out, x, y, z, tag) { box(out, x - 0.16, x + 0.16, y, y + 0.24, z, z + 0.1, 'iron', tag + '.hood'); box(out, x - 0.1, x + 0.1, y + 0.04, y + 0.2, z - 0.12, z, 'lampW', tag + '.lens', { em: 'lamp' }); }
   function lampE(out, x, y, z, tag) { box(out, x - 0.3, x, y - 0.2, y + 0.2, z, z + 0.1, 'iron', tag + '.hood'); box(out, x - 0.26, x - 0.04, y - 0.13, y + 0.13, z - 0.14, z, 'lampW', tag + '.lens', { em: 'lamp' }); }
+  // a gooseneck sign lamp (1.1.0): a plate on the face at (x, y, z), a pipe arm that rises and bows out along the plan
+  // direction (dx, dy) by `reach`, and a dish shade at its end looking down and back at the board, the lamp hanging just
+  // below the rim (it emits). Returns the lamp's point, for anchors().lights.
+  function gooseneck(out, x, y, z, dx, dy, reach, tag) {
+    const P = (s, h) => [x + dx * s * reach, y + dy * s * reach, z + h], px = Math.abs(dy) > 0.5 ? 0.07 : 0.03, py = Math.abs(dy) > 0.5 ? 0.03 : 0.07;
+    box(out, x - px, x + px, y - py, y + py, z - 0.09, z + 0.09, 'iron', tag + '.plate');
+    const arc = [[0, 0], [0.02, 0.3], [0.12, 0.55], [0.4, 0.68], [0.7, 0.62], [0.92, 0.42], [1, 0.28]];   // up off the frame, over, and down at the board
+    for (let k = 0; k + 1 < arc.length; k++) stick(out, P(arc[k][0], arc[k][1]), P(arc[k + 1][0], arc[k + 1][1]), 0.05, 'iron', tag + '.arm');
+    const E = P(1, 0.28); cyl(out, E[0], E[1], E[2] - 0.17, E[2] + 0.03, 0.19, 0.06, 10, 'navy', tag + '.shade');
+    cyl(out, E[0], E[1], E[2] - 0.24, E[2] - 0.15, 0.09, 0.09, 8, 'lampW', tag + '.lamp', false, 'lamp');
+    return [E[0], E[1], E[2] - 0.2];
+  }
 
   // =====================================================================================================================
   //  THE SITE (the brief's numbers, in one place)
@@ -194,7 +220,7 @@
     pivotBrief: [-24, 0], bake: { facings: [4], note: 'one facing: the plant never turns, and eight would not fit a 4096 sheet' },
     build(o) {
       const out = [], { X0, X1, Y0, YM, Y1, ZE, ZR, YC, ZL, ZLT, BASE, CUT } = PL, cut = !!o.cutaway, open = o.doors === 'open';
-      const top = (z) => cut ? Math.min(z, CUT) : z, words = [];
+      const top = (z) => cut ? Math.min(z, CUT) : z, words = [], signLamps = [];
       // ---- the slab and the block upstand
       box(out, X0 - 0.06, X1 + 0.06, Y0 - 0.06, Y1 + 0.06, -0.3, 0.1, 'conc', 'foundation', { noTop: true });
       // ---- the main shed's walls: north, the clerestory strip over the lean-to, the two gables
@@ -230,6 +256,8 @@
         box(out, UX(-0.5), UX(-7.7), ySg, ySg + 0.06, 3.28, 4.04, 'navy', 'sign.frame'); F(out, FC.slice(), 'board', 0.25, 'words.nmc_fish_plant');
         for (const u of [-7.2, -4.1, -1.0]) { stick(out, [UX(u), ySg - 0.02, 3.2], [UX(u), ySg - 0.02, 4.0], 0.06, 'iron', 'sign.post'); stick(out, [UX(u), ySg - 0.02, 3.9], [UX(u), ySg - 0.9, 3.42], 0.05, 'iron', 'sign.stay'); }
         words.push({ id: 'words.nmc_fish_plant', text: o.text || '', corners: FC.slice().reverse(), note: 'the board standing on the lean-to\u2019s eave over the public door; the business has no name yet, blank in pictures' });
+        // 1.1.0: three goosenecks on the board's top rail, bowed out over its face and looking back down at it
+        for (const [k, u] of [[1, -6.9], [2, -4.1], [3, -1.3]]) signLamps.push({ id: 'light.sign_' + k, at: gooseneck(out, UX(u), ySg + 0.03, 4.0, 0, 1, 0.5, 'sign.lamp' + k), kind: 'gooseneck sign lamp, looking down at the south board' });
         const NB = [[UX(-1.9), yS + 0.05, 1.2], [UX(-0.9), yS + 0.05, 1.2], [UX(-0.9), yS + 0.05, 2.0], [UX(-1.9), yS + 0.05, 2.0]];
         box(out, UX(-0.84), UX(-1.96), yS, yS + 0.04, 1.14, 2.06, 'wood', 'notice.frame'); F(out, NB.slice(), 'board', 0.2, 'words.nmc_fish_plant_notice');
         words.push({ id: 'words.nmc_fish_plant_notice', text: '', corners: NB.slice().reverse(), note: 'the delivery hours board by the door; the game’s to letter' });
@@ -254,11 +282,21 @@
       const xE = X0;
       for (const d of DOORS.filter(q => q.wall === 'E')) { const ya = -(d.c + d.w / 2), yb = -(d.c - d.w / 2), h = top(d.h);
         for (const y of [ya - 0.16, yb]) box(out, xE - 0.12, xE, y, y + 0.16, 0, top(d.h + 0.14), 'yellow', 'dock.' + d.id + '.post');
+        // 1.1.0: a pit leveller in each intake threshold, 2.0 m wide and 2.4 m into the floor: a dark steel pit frame, a
+        // tread-plate deck hinged at its back edge, black and yellow toe strips down both sides (its lip is the apron's)
+        if (d.id !== 'outbound' && (cut || open)) { const yc = -d.c, t = 'dock.' + d.id + '.leveller';
+          flat(out, xE + 0.02, xE + 2.52, yc - 1.12, yc + 1.12, 0.113, 'iron', -1, t + '.pit');
+          flat(out, xE + 0.06, xE + 2.4, yc - 1.0, yc + 1.0, 0.117, 'galv', 0, t + '.deck', 'tread');
+          flat(out, xE + 2.4, xE + 2.48, yc - 1.0, yc + 1.0, 0.118, 'cast', 0, t + '.hinge');
+          for (const s of [-1, 1]) for (let k = 0; k < 12; k++) flat(out, xE + 0.06 + k * 0.2, xE + 0.26 + k * 0.2, s > 0 ? yc + 1.0 : yc - 1.08, s > 0 ? yc + 1.08 : yc - 1.0, 0.119, k & 1 ? 'tyre' : 'yellow', 0.2, t + '.toe'); }
         if (cut) { panelX(out, xE - 0.02, -1, ya, yb, 0.02, 0.06, 'yellow', 0, 'dock.' + d.id + '.sill'); continue; }
         box(out, xE - 0.12, xE, ya - 0.16, yb + 0.16, d.h, d.h + 0.14, 'yellow', 'dock.' + d.id + '.head');
         if (open) { panelX(out, xE - 0.02, -1, ya, yb, 0.02, d.h - 0.55, 'chalk', -0.2, 'dock.' + d.id + '.inside'); panelX(out, xE - 0.04, -1, ya, yb, d.h - 0.55, d.h, 'navy', 0.1, 'dock.' + d.id + '.door', 'slats'); }
         else panelX(out, xE - 0.03, -1, ya, yb, 0.02, d.h, 'navy', 0.1, 'dock.' + d.id + '.door', 'slats');
         if (d.id !== 'outbound') for (const y of [ya - 0.62, yb + 0.22]) box(out, xE - 0.3, xE, y, y + 0.4, 0.55, 1.25, 'tyre', 'dock.' + d.id + '.bumper');
+        // 1.1.0: the dock shelter, two black seal pads up the door's sides above the bumpers, a yellow guide stripe on each
+        if (d.id !== 'outbound') for (const [y0, y1] of [[ya - 0.48, ya - 0.17], [yb + 0.17, yb + 0.48]]) { box(out, xE - 0.45, xE, y0, y1, 1.35, d.h + 0.1, 'tyre', 'dock.' + d.id + '.seal');
+          panelX(out, xE - 0.455, -1, y0 + 0.08, y1 - 0.08, d.h - 0.9, d.h - 0.4, 'yellow', 0.1, 'dock.' + d.id + '.seal.stripe'); }
         lampE(out, xE, (ya + yb) / 2, 3.98, 'lamp.' + d.id);
       }
       if (!cut) {
@@ -273,6 +311,7 @@
         const GB = [[xE - 0.07, 1.2, 5.75], [xE - 0.07, -7.2, 5.75], [xE - 0.07, -7.2, 6.75], [xE - 0.07, 1.2, 6.75]];
         box(out, xE - 0.06, xE, -7.3, 1.3, 5.68, 6.82, 'navy', 'gable.sign.frame'); F(out, GB.slice(), 'board', 0.05, 'words.nmc_fish_plant_gable');
         words.push({ id: 'words.nmc_fish_plant_gable', text: o.text || '', corners: GB.slice(), note: 'the board on the east gable, toward the gate and Route 91; blank in pictures' });
+        for (const [k, y] of [[1, -5.1], [2, -0.9]]) signLamps.push({ id: 'light.gable_sign_' + k, at: gooseneck(out, xE - 0.06, y, 6.78, -1, 0, 0.5, 'gable.sign.lamp' + k), kind: 'gooseneck sign lamp, looking down at the east gable board' });
         lampE(out, xE, YC, 7.15, 'lamp.gable');
         // a louvre high in the west gable
         panelX(out, X1 + 0.02, 1, YC - 0.8, YC + 0.8, 6.2, 7.2, 'alum', 0, 'west.louvre', 'louvre');
@@ -348,7 +387,7 @@
           { id: 'light.public_door', at: [UX(-4), Y1 + 0.12, 2.42], kind: 'door lamp' }, { id: 'light.staff_door', at: [UX(-33), Y1 + 0.12, 2.42], kind: 'door lamp' },
           { id: 'light.service_door', at: [UX(-43), Y1 + 0.12, 2.52], kind: 'door lamp' }, { id: 'light.intake1', at: [X0 - 0.15, 0, 3.86], kind: 'dock lamp, under the canopy' },
           { id: 'light.intake2', at: [X0 - 0.15, -8, 3.86], kind: 'dock lamp, under the canopy' }, { id: 'light.outbound', at: [X0 - 0.15, -12, 3.86], kind: 'dock lamp, under the canopy' },
-          { id: 'light.gable_flood', at: [X0 - 0.15, YC, 7.03], kind: 'court floodlight at the east peak' }],
+          { id: 'light.gable_flood', at: [X0 - 0.15, YC, 7.03], kind: 'court floodlight at the east peak' }, ...signLamps],
         words, note: 'truckStop is the rear bumper (brief u 0.5), truckAxle the rear axle (u 2.5); the truck’s nose points east, local -x' };
       if (cut) A.lights = [];
       return { faces: out, mats: allMats(out), anchors: A };
@@ -367,13 +406,18 @@
      to the chosen truck, so the default lies on the slab. */
   PIECES.plantDock = {
     id: 'structure.nmc_fish_plant_dock', name: 'The loading dock apron', defType: 'SetPieceDef', scene: null, layer: 'floor', walk: 'on', mount: 'ground',
-    footprints: [], defaults: { plate: 0.03, guides: true, lines: true }, pivotBrief: [0, 0], bake: { facings: [4], note: 'paired with the plant’s east face' },
+    footprints: [], defaults: { plate: 0.03, guides: true, lines: true, levellers: true }, pivotBrief: [0, 0], bake: { facings: [4], note: 'paired with the plant’s east face' },
     build(o) { const out = [], X = (u) => -u, zs = 0.03, zl = 0.036, pz = Math.max(zs, +o.plate || zs);
       flat(out, X(9), X(0), -14.5, 4, zs, 'conc', 0, 'apron.slab', 'slab'); box(out, X(9), X(0), -14.5, 4, 0, zs, 'conc', 'apron.edge', { noTop: true });
       const line = (u0, u1, v0, v1, tag) => flat(out, X(u1), X(u0), -v1, -v0, zl, 'lineY', 0.1, tag);
       for (const b of SITE.bays) { const v = b.v;
         if (o.lines) { line(0.5, 8.5, v - 1.46, v - 1.34, 'bay.' + b.id + '.line'); line(0.5, 8.5, v + 1.34, v + 1.46, 'bay.' + b.id + '.line'); line(8.38, 8.5, v - 1.34, v + 1.34, 'bay.' + b.id + '.line'); line(0.44, 0.56, v - 1.34, v + 1.34, 'bay.' + b.id + '.stop'); }
-        flat(out, X(0.62), X(-0.02), -(v + 1.1), -(v - 1.1), pz + 0.02, 'iron', 0.1, 'plate.' + b.id, 'chequer'); box(out, X(0.62), X(-0.02), -(v + 1.1), -(v - 1.1), zs, pz + 0.02, 'iron', 'plate.' + b.id + '.edge', { noTop: true });
+        if (o.levellers) { // 1.1.0: the pit leveller's hinged lip, out of the threshold and over the bumper gap: tread plate, a yellow
+          // nose where it lands on the truck bed, black and yellow toe guards down its sides (the deck and pit are the plant's)
+          flat(out, X(0.5), X(-0.02), -(v + 1.0), -(v - 1.0), pz + 0.02, 'galv', 0.1, 'plate.' + b.id, 'tread'); flat(out, X(0.62), X(0.5), -(v + 1.0), -(v - 1.0), pz + 0.02, 'yellow', 0.1, 'plate.' + b.id + '.nose');
+          box(out, X(0.62), X(-0.02), -(v + 1.0), -(v - 1.0), zs, pz + 0.02, 'cast', 'plate.' + b.id + '.edge', { noTop: true });
+          for (const s of [-1, 1]) for (let k = 0; k < 3; k++) { const u0 = -0.02 + k * 0.22; box(out, X(u0 + 0.22), X(u0), s > 0 ? -(v + 1.06) : -(v - 1.0), s > 0 ? -(v + 1.0) : -(v - 1.06), zs, pz + 0.1, k & 1 ? 'tyre' : 'yellow', 'plate.' + b.id + '.toe'); } }
+        else { flat(out, X(0.62), X(-0.02), -(v + 1.1), -(v - 1.1), pz + 0.02, 'iron', 0.1, 'plate.' + b.id, 'chequer'); box(out, X(0.62), X(-0.02), -(v + 1.1), -(v - 1.1), zs, pz + 0.02, 'iron', 'plate.' + b.id + '.edge', { noTop: true }); }
         if (o.guides) for (const s of [-1, 1]) { const vv = v + s * 1.62; box(out, X(2.8), X(0.7), -(vv + 0.05), -(vv - 0.05), zs, 0.2, 'yellow', 'guide.' + b.id); } }
       if (o.lines) { line(0.5, 3.0, -4.06, -3.94, 'apron.keepclear'); line(2.94, 3.06, -4, 14, 'apron.keepclear'); line(0.5, 3.0, 13.94, 14.06, 'apron.keepclear'); }
       const A = { apron: [X(4.5), -5.25, zs], truckStop1: [X(0.5), 0, 0], truckAxle1: [X(2.5), 0, 0], truckNose1: [X(8.5), 0, 0], truckStop2: [X(0.5), -8, 0], truckAxle2: [X(2.5), -8, 0], truckNose2: [X(8.5), -8, 0],
@@ -465,9 +509,35 @@
     const pad = 3, ox = Math.ceil(-x0) + pad, oy = Math.ceil(-y0) + pad; return { w: Math.ceil(x1 - x0) + 2 * pad + 1, h: Math.ceil(y1 - y0) + 2 * pad + 1, px: ox, py: oy, C: Object.assign({}, B, { ox, oy }) }; }
   function frame(key, dir, o) { const B0 = built(key, o), c = cellOf(B0, dir), fr = LT().frame(B0.mdl, c.C, c.w, c.h); fr.cell = c; fr.piece = key; fr.dir = dir | 0; fr.built = B0; if (!fr.C) fr.C = c.C; return fr; }
   function skyOf(o) { return LT().skyOf(o || {}); }
+  // o.lights is the lamp list only when it is an array: a piece option of that name (the gate's lights: true) is not lamps
+  // and must not reach the light (1.1.0: the editor's baker passes a piece's options straight into render)
   // the roof lights are their own emitter: they pass the work lights below, so they glow at o.roofLit (default 0.5) of o.lit
-  function relight(fr, sky, o) { o = o || {}; const lit = o.lit != null ? +o.lit : 0, roof = lit * (o.roofLit != null ? +o.roofLit : 0.5); return LT().relight(fr, sky || skyOf(o), { outline: !!o.outline, lights: o.lights || [], emit: (name) => name === 'rooflight' ? roof : lit }); }
-  function render(key, dir, o) { o = o || {}; const fr = frame(key, dir, o); return { w: fr.W, h: fr.H, px: fr.cell.px, py: fr.cell.py, rgba: relight(fr, o.sky || skyOf(o), o), frame: fr }; }
+  function relight(fr, sky, o) { o = o || {}; const lit = o.lit != null ? +o.lit : 0, roof = lit * (o.roofLit != null ? +o.roofLit : 0.5); return LT().relight(fr, sky || skyOf(o), { outline: !!o.outline, lights: Array.isArray(o.lights) ? o.lights : [], emit: (name) => name === 'rooflight' ? roof : lit }); }
+  // THE OWNER'S PIXEL LAW (2026-11-26: no mixels, flat stepped tones, no dither). The light bands every pixel on one ladder,
+  // but where a band edge crosses a grazing face (a curved tank, a lit edge, the sun map's own grain) it leaves lone pixels
+  // and pairs a band off their neighbours, which read as dither. Every 4-connected run of one colour of one or two pixels
+  // that is wholly inside the sprite (no transparent 4-neighbour: a silhouette is never eaten) is repainted in the colour that
+  // rings it most (a tie goes to the lower colour value). Deterministic; reads the input, returns a copy. Every piece of this
+  // kit and of its fit-out kit carries pixelPass 'despeckle', so render applies it in any host (Node, the editor's baker);
+  // o.despeckle true or false overrides it. A kit installed into this one (the community hall) is untouched.
+  function despeckle(rgba, w, h) {
+    const N = w * h, src = new Int32Array(N), out = new Uint8ClampedArray(rgba), seen = new Uint8Array(N); let changed = 0;
+    for (let i = 0; i < N; i++) src[i] = rgba[i * 4 + 3] ? (rgba[i * 4] << 16) | (rgba[i * 4 + 1] << 8) | rgba[i * 4 + 2] : -1;
+    const nb = (i, k) => { const x = i % w, y = (i / w) | 0; return k === 0 ? (x > 0 ? i - 1 : -1) : k === 1 ? (x < w - 1 ? i + 1 : -1) : k === 2 ? (y > 0 ? i - w : -1) : (y < h - 1 ? i + w : -1); };
+    for (let i = 0; i < N; i++) { if (seen[i] || src[i] < 0) continue;
+      const c = src[i], comp = [i]; seen[i] = 1; let big = false;
+      for (let q = 0; q < comp.length && !big; q++) for (let k = 0; k < 4; k++) { const j = nb(comp[q], k); if (j >= 0 && !seen[j] && src[j] === c) { seen[j] = 1; comp.push(j); if (comp.length > 2) { big = true; break; } } }
+      if (big) continue;
+      const ring = new Map(); let edge = false;
+      for (const p of comp) for (let k = 0; k < 4; k++) { const j = nb(p, k); if (j < 0 || src[j] < 0) { edge = true; break; } if (src[j] !== c) ring.set(src[j], (ring.get(src[j]) || 0) + 1); }
+      if (edge || !ring.size) continue;
+      let best = -1, bn = -1; for (const [col, n] of ring) if (n > bn || (n === bn && col < best)) { best = col; bn = n; }
+      for (const p of comp) { out[p * 4] = (best >> 16) & 255; out[p * 4 + 1] = (best >> 8) & 255; out[p * 4 + 2] = best & 255; changed++; } }
+    return { rgba: out, changed };
+  }
+  function render(key, dir, o) { o = o || {}; const fr = frame(key, dir, o), P = PIECES[key]; let rgba = relight(fr, o.sky || skyOf(o), o), despeckled = 0;
+    if (o.despeckle === true || (o.despeckle == null && P && P.pixelPass === 'despeckle')) { const d = despeckle(rgba, fr.W, fr.H); rgba = d.rgba; despeckled = d.changed; }
+    return { w: fr.W, h: fr.H, px: fr.cell.px, py: fr.cell.py, rgba, frame: fr, despeckled }; }
   function castShadow(fr, sky) { return LT().castShadow(fr, sky, { z: 0 }); }
   function view(fr, ch, sky) { return LT().view(fr, ch, sky); }
   const NAMES = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
@@ -499,7 +569,8 @@
       light: B0.b.faces.some(f => f.em) ? { emitters: [...new Set(B0.b.faces.map(f => f.em).filter(Boolean))].sort(), when: 'o.lit, from the game’s lamp rule (dusk to dawn; the plant while it works)' } : null, notes: P.notes,
       ...(P.bake ? { bake: P.bake } : {}), ...(site ? { site } : {}), ...(P.extra ? P.extra(s) : {}) };
   }
-  const API = { VERSION, PPU, RAMPS, TEX, PIECES, KEYS: Object.keys(PIECES), SITE, ZONES, OPENINGS, DOORS, PL, roofZ, spec, built, basis, projRaw, cellOf, frame, relight, render, castShadow, view, facings, anchors, footprint, siteOf, gameplay, skyOf, NAMES,
+  for (const k of Object.keys(PIECES)) PIECES[k].pixelPass = 'despeckle';   // 1.1.0: this kit's own pieces (see despeckle)
+  const API = { VERSION, PPU, RAMPS, TEX, PIECES, KEYS: Object.keys(PIECES), SITE, ZONES, OPENINGS, DOORS, PL, roofZ, spec, built, basis, projRaw, cellOf, frame, relight, render, despeckle, castShadow, view, facings, anchors, footprint, siteOf, gameplay, skyOf, NAMES,
     helpers: { F, FT, FTz, box, boxT, stick, cyl, panelX, panelY, flat, mats, allMats } };
   root.NmcFishPlant = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;

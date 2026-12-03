@@ -1,7 +1,7 @@
 {
  "schema": "hidden-harbours/nmc-set-piece@1",
- "generatedBy": "NmcFishPlant 1.0.0",
- "derivedFromRigSha256": "a83ae8687592de43902259157195ecc4ff3128f36d850f4844f08623e37f32d9",
+ "generatedBy": "NmcFishPlant 1.1.0",
+ "derivedFromRigSha256": "e8f838f98a8e5eace32809b6205ee1fc4754897f3590b7f243db56348b81b4fa",
  "key": "plantDock",
  "id": "structure.nmc_fish_plant_dock",
  "name": "The loading dock apron",
@@ -98,10 +98,10 @@
   {
    "dir": 2,
    "w": 601,
-   "h": 194,
+   "h": 196,
    "pivot": [
     133,
-    5
+    7
    ]
   },
   {
@@ -257,7 +257,8 @@
  "options": {
   "plate": 0.03,
   "guides": true,
-  "lines": true
+  "lines": true,
+  "levellers": true
  },
  "light": null,
  "notes": "Lay it at dir 4 with its pivot on I1’s threshold, world (-241, -40), flush to the plant’s east wall. The yellow keep-clear line is the brief’s work apron, u [0.5, 3.0], v [-4, 14]: closed to walking while a truck moves.",

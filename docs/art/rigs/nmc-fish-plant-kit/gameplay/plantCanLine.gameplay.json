@@ -1,0 +1,218 @@
+{
+ "schema": "hidden-harbours/nmc-set-piece@1",
+ "generatedBy": "NmcFishPlant 1.1.0",
+ "kit": "NmcFishPlantFitOut 1.0.0",
+ "derivedFromRigSha256": "e8f838f98a8e5eace32809b6205ee1fc4754897f3590b7f243db56348b81b4fa",
+ "derivedFromFitOutSha256": "7460adb5e17fba2da8b15fb5f17a19374575a6a952126ba7ef92289c08760729",
+ "key": "plantCanLine",
+ "id": "prop.nmc_plant_can_line",
+ "name": "Canning line run",
+ "defType": "SetPieceDef",
+ "scene": null,
+ "units": "metres, the piece’s own frame: +x right, +y the show face, +z up from its ground point (the pivot)",
+ "bounds": {
+  "x": [
+   -2,
+   2
+  ],
+  "y": [
+   -0.29,
+   0.29
+  ],
+  "z": [
+   0,
+   1.045
+  ]
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -2,
+     -0.32
+    ],
+    [
+     2,
+     -0.32
+    ],
+    [
+     2,
+     0.32
+    ],
+    [
+     -2,
+     0.32
+    ]
+   ]
+  }
+ ],
+ "facings": [
+  {
+   "dir": 0,
+   "showFaces": "N",
+   "bearingDeg": 0,
+   "cameraSees": "its back"
+  },
+  {
+   "dir": 1,
+   "showFaces": "NW",
+   "bearingDeg": 315,
+   "cameraSees": "its back"
+  },
+  {
+   "dir": 2,
+   "showFaces": "W",
+   "bearingDeg": 270,
+   "cameraSees": "the show face, edge-on or at a diagonal"
+  },
+  {
+   "dir": 3,
+   "showFaces": "SW",
+   "bearingDeg": 225,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 4,
+   "showFaces": "S",
+   "bearingDeg": 180,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 5,
+   "showFaces": "SE",
+   "bearingDeg": 135,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 6,
+   "showFaces": "E",
+   "bearingDeg": 90,
+   "cameraSees": "the show face, edge-on or at a diagonal"
+  },
+  {
+   "dir": 7,
+   "showFaces": "NE",
+   "bearingDeg": 45,
+   "cameraSees": "its back"
+  }
+ ],
+ "cells": [
+  {
+   "dir": 0,
+   "w": 135,
+   "h": 43,
+   "pivot": [
+    67,
+    33
+   ]
+  },
+  {
+   "dir": 1,
+   "w": 110,
+   "h": 97,
+   "pivot": [
+    55,
+    60
+   ]
+  },
+  {
+   "dir": 2,
+   "w": 26,
+   "h": 114,
+   "pivot": [
+    13,
+    70
+   ]
+  },
+  {
+   "dir": 3,
+   "w": 110,
+   "h": 97,
+   "pivot": [
+    55,
+    60
+   ]
+  },
+  {
+   "dir": 4,
+   "w": 135,
+   "h": 43,
+   "pivot": [
+    67,
+    33
+   ]
+  },
+  {
+   "dir": 5,
+   "w": 110,
+   "h": 97,
+   "pivot": [
+    55,
+    60
+   ]
+  },
+  {
+   "dir": 6,
+   "w": 26,
+   "h": 114,
+   "pivot": [
+    13,
+    70
+   ]
+  },
+  {
+   "dir": 7,
+   "w": 110,
+   "h": 97,
+   "pivot": [
+    55,
+    60
+   ]
+  }
+ ],
+ "anchors": {
+  "feedIn": [
+   -2,
+   0,
+   0.95
+  ],
+  "feedOut": [
+   2,
+   0,
+   0.95
+  ],
+  "px": {
+   "feedIn": [
+    131,
+    9.7
+   ],
+   "feedOut": [
+    3,
+    9.7
+   ]
+  }
+ },
+ "options": {
+  "len": 4,
+  "cans": true
+ },
+ "light": null,
+ "notes": "Belt runs local -x to +x. The cans are a picture of the line running, not stock: a stopped line can be baked with o.cans false.",
+ "bake": {
+  "facings": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ }
+}

@@ -1,7 +1,7 @@
 {
  "schema": "hidden-harbours/nmc-set-piece@1",
- "generatedBy": "NmcFishPlant 1.0.0",
- "derivedFromRigSha256": "a83ae8687592de43902259157195ecc4ff3128f36d850f4844f08623e37f32d9",
+ "generatedBy": "NmcFishPlant 1.1.0",
+ "derivedFromRigSha256": "e8f838f98a8e5eace32809b6205ee1fc4754897f3590b7f243db56348b81b4fa",
  "key": "fishPlant",
  "id": "structure.nmc_fish_plant",
  "name": "The fish plant",
@@ -15,7 +15,7 @@
   ],
   "y": [
    -14.5,
-   15.25
+   15.28
   ],
   "z": [
    0,
@@ -103,10 +103,10 @@
   {
    "dir": 0,
    "w": 1653,
-   "h": 704,
+   "h": 725,
    "pivot": [
     867,
-    403
+    425
    ]
   },
   {
@@ -166,10 +166,10 @@
   {
    "dir": 7,
    "w": 1814,
-   "h": 1223,
+   "h": 1231,
    "pivot": [
     931,
-    657
+    665
    ]
   }
  ],
@@ -334,6 +334,71 @@
     "atPx": [
      1557.8,
      237
+    ]
+   },
+   {
+    "id": "light.sign_1",
+    "at": [
+     -17.1,
+     15.09,
+     4.08
+    ],
+    "kind": "gooseneck sign lamp, looking down at the south board",
+    "atPx": [
+     1332.2,
+     681.4
+    ]
+   },
+   {
+    "id": "light.sign_2",
+    "at": [
+     -19.9,
+     15.09,
+     4.08
+    ],
+    "kind": "gooseneck sign lamp, looking down at the south board",
+    "atPx": [
+     1421.8,
+     681.4
+    ]
+   },
+   {
+    "id": "light.sign_3",
+    "at": [
+     -22.7,
+     15.09,
+     4.08
+    ],
+    "kind": "gooseneck sign lamp, looking down at the south board",
+    "atPx": [
+     1511.4,
+     681.4
+    ]
+   },
+   {
+    "id": "light.gable_sign_1",
+    "at": [
+     -24.56,
+     -5.1,
+     6.86
+    ],
+    "kind": "gooseneck sign lamp, looking down at the east gable board",
+    "atPx": [
+     1570.9,
+     197.9
+    ]
+   },
+   {
+    "id": "light.gable_sign_2",
+    "at": [
+     -24.56,
+     -0.9,
+     6.86
+    ],
+    "kind": "gooseneck sign lamp, looking down at the east gable board",
+    "atPx": [
+     1570.9,
+     284.3
     ]
    }
   ],
@@ -906,6 +971,86 @@
      -37
     ],
     "z": 7.03
+   },
+   "light.sign_1": {
+    "local": [
+     -17.1,
+     15.09,
+     4.08
+    ],
+    "brief": [
+     -6.9,
+     -15.09
+    ],
+    "world": [
+     -247.9,
+     -55.09
+    ],
+    "z": 4.08
+   },
+   "light.sign_2": {
+    "local": [
+     -19.9,
+     15.09,
+     4.08
+    ],
+    "brief": [
+     -4.1,
+     -15.09
+    ],
+    "world": [
+     -245.1,
+     -55.09
+    ],
+    "z": 4.08
+   },
+   "light.sign_3": {
+    "local": [
+     -22.7,
+     15.09,
+     4.08
+    ],
+    "brief": [
+     -1.3,
+     -15.09
+    ],
+    "world": [
+     -242.3,
+     -55.09
+    ],
+    "z": 4.08
+   },
+   "light.gable_sign_1": {
+    "local": [
+     -24.56,
+     -5.1,
+     6.86
+    ],
+    "brief": [
+     0.56,
+     5.1
+    ],
+    "world": [
+     -240.44,
+     -34.9
+    ],
+    "z": 6.86
+   },
+   "light.gable_sign_2": {
+    "local": [
+     -24.56,
+     -0.9,
+     6.86
+    ],
+    "brief": [
+     0.56,
+     0.9
+    ],
+    "world": [
+     -240.44,
+     -39.1
+    ],
+    "z": 6.86
    }
   },
   "colliders": [

@@ -1,0 +1,208 @@
+{
+ "schema": "hidden-harbours/nmc-set-piece@1",
+ "generatedBy": "NmcFishPlant 1.1.0",
+ "kit": "NmcFishPlantFitOut 1.0.0",
+ "derivedFromRigSha256": "e8f838f98a8e5eace32809b6205ee1fc4754897f3590b7f243db56348b81b4fa",
+ "derivedFromFitOutSha256": "7460adb5e17fba2da8b15fb5f17a19374575a6a952126ba7ef92289c08760729",
+ "key": "plantRetort",
+ "id": "prop.nmc_plant_retort",
+ "name": "Retorts",
+ "defType": "SetPieceDef",
+ "scene": null,
+ "units": "metres, the piece’s own frame: +x right, +y the show face, +z up from its ground point (the pivot)",
+ "bounds": {
+  "x": [
+   -1.45,
+   1.45
+  ],
+  "y": [
+   -1.12,
+   0.665
+  ],
+  "z": [
+   0,
+   2.75
+  ]
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -1.55,
+     -1.05
+    ],
+    [
+     1.55,
+     -1.05
+    ],
+    [
+     1.55,
+     0.75
+    ],
+    [
+     -1.55,
+     0.75
+    ]
+   ]
+  }
+ ],
+ "facings": [
+  {
+   "dir": 0,
+   "showFaces": "N",
+   "bearingDeg": 0,
+   "cameraSees": "its back"
+  },
+  {
+   "dir": 1,
+   "showFaces": "NW",
+   "bearingDeg": 315,
+   "cameraSees": "its back"
+  },
+  {
+   "dir": 2,
+   "showFaces": "W",
+   "bearingDeg": 270,
+   "cameraSees": "the show face, edge-on or at a diagonal"
+  },
+  {
+   "dir": 3,
+   "showFaces": "SW",
+   "bearingDeg": 225,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 4,
+   "showFaces": "S",
+   "bearingDeg": 180,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 5,
+   "showFaces": "SE",
+   "bearingDeg": 135,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 6,
+   "showFaces": "E",
+   "bearingDeg": 90,
+   "cameraSees": "the show face, edge-on or at a diagonal"
+  },
+  {
+   "dir": 7,
+   "showFaces": "NE",
+   "bearingDeg": 45,
+   "cameraSees": "its back"
+  }
+ ],
+ "cells": [
+  {
+   "dir": 0,
+   "w": 100,
+   "h": 94,
+   "pivot": [
+    50,
+    69
+   ]
+  },
+  {
+   "dir": 1,
+   "w": 101,
+   "h": 120,
+   "pivot": [
+    41,
+    80
+   ]
+  },
+  {
+   "dir": 2,
+   "w": 65,
+   "h": 133,
+   "pivot": [
+    25,
+    100
+   ]
+  },
+  {
+   "dir": 3,
+   "w": 101,
+   "h": 127,
+   "pivot": [
+    41,
+    104
+   ]
+  },
+  {
+   "dir": 4,
+   "w": 100,
+   "h": 101,
+   "pivot": [
+    50,
+    89
+   ]
+  },
+  {
+   "dir": 5,
+   "w": 101,
+   "h": 123,
+   "pivot": [
+    60,
+    98
+   ]
+  },
+  {
+   "dir": 6,
+   "w": 65,
+   "h": 125,
+   "pivot": [
+    39,
+    91
+   ]
+  },
+  {
+   "dir": 7,
+   "w": 101,
+   "h": 119,
+   "pivot": [
+    60,
+    79
+   ]
+  }
+ ],
+ "anchors": {
+  "operator": [
+   0,
+   1.2,
+   0
+  ],
+  "px": {
+   "operator": [
+    50,
+    113.7
+   ]
+  }
+ },
+ "options": {
+  "n": 2
+ },
+ "light": null,
+ "notes": "Stand the gauges (+y) to the aisle; the steam header runs along the back wall. A 1.45 m pitch between vessels.",
+ "bake": {
+  "facings": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ }
+}

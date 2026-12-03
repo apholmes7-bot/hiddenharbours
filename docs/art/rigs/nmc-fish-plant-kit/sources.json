@@ -1,6 +1,6 @@
 {
  "schema": "hidden-harbours/nmc-fish-plant-sources@1",
- "note": "This kit carries no copy of the light: it loads the set pieces kit’s, in this order, then its own rig. Hashes are SHA-256 over LF line endings.",
+ "note": "This kit carries no copy of the light: it loads the set pieces kit’s, in this order, then its own rig, then the fit-out kit (drawn through the rig; it installs itself). Hashes are SHA-256 over LF line endings.",
  "load": [
   {
    "file": "../nmc-set-pieces-kit/lib/weatherSky.js",
@@ -12,7 +12,11 @@
   },
   {
    "file": "nmcFishPlant.js",
-   "sha256Lf": "a83ae8687592de43902259157195ecc4ff3128f36d850f4844f08623e37f32d9"
+   "sha256Lf": "e8f838f98a8e5eace32809b6205ee1fc4754897f3590b7f243db56348b81b4fa"
+  },
+  {
+   "file": "nmcFishPlantFitOut.js",
+   "sha256Lf": "7460adb5e17fba2da8b15fb5f17a19374575a6a952126ba7ef92289c08760729"
   }
  ]
 }

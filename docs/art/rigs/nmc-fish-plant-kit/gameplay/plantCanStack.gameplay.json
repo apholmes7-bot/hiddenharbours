@@ -1,0 +1,208 @@
+{
+ "schema": "hidden-harbours/nmc-set-piece@1",
+ "generatedBy": "NmcFishPlant 1.1.0",
+ "kit": "NmcFishPlantFitOut 1.0.0",
+ "derivedFromRigSha256": "e8f838f98a8e5eace32809b6205ee1fc4754897f3590b7f243db56348b81b4fa",
+ "derivedFromFitOutSha256": "7460adb5e17fba2da8b15fb5f17a19374575a6a952126ba7ef92289c08760729",
+ "key": "plantCanStack",
+ "id": "prop.nmc_plant_can_stack",
+ "name": "Stack of cans",
+ "defType": "SetPieceDef",
+ "scene": null,
+ "units": "metres, the piece’s own frame: +x right, +y the show face, +z up from its ground point (the pivot)",
+ "bounds": {
+  "x": [
+   -0.6,
+   0.6
+  ],
+  "y": [
+   -0.5,
+   0.5
+  ],
+  "z": [
+   0,
+   0.53
+  ]
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -0.62,
+     -0.52
+    ],
+    [
+     0.62,
+     -0.52
+    ],
+    [
+     0.62,
+     0.52
+    ],
+    [
+     -0.62,
+     0.52
+    ]
+   ]
+  }
+ ],
+ "facings": [
+  {
+   "dir": 0,
+   "showFaces": "N",
+   "bearingDeg": 0,
+   "cameraSees": "its back"
+  },
+  {
+   "dir": 1,
+   "showFaces": "NW",
+   "bearingDeg": 315,
+   "cameraSees": "its back"
+  },
+  {
+   "dir": 2,
+   "showFaces": "W",
+   "bearingDeg": 270,
+   "cameraSees": "the show face, edge-on or at a diagonal"
+  },
+  {
+   "dir": 3,
+   "showFaces": "SW",
+   "bearingDeg": 225,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 4,
+   "showFaces": "S",
+   "bearingDeg": 180,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 5,
+   "showFaces": "SE",
+   "bearingDeg": 135,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 6,
+   "showFaces": "E",
+   "bearingDeg": 90,
+   "cameraSees": "the show face, edge-on or at a diagonal"
+  },
+  {
+   "dir": 7,
+   "showFaces": "NE",
+   "bearingDeg": 45,
+   "cameraSees": "its back"
+  }
+ ],
+ "cells": [
+  {
+   "dir": 0,
+   "w": 46,
+   "h": 40,
+   "pivot": [
+    23,
+    26
+   ]
+  },
+  {
+   "dir": 1,
+   "w": 57,
+   "h": 51,
+   "pivot": [
+    28,
+    32
+   ]
+  },
+  {
+   "dir": 2,
+   "w": 39,
+   "h": 45,
+   "pivot": [
+    19,
+    28
+   ]
+  },
+  {
+   "dir": 3,
+   "w": 57,
+   "h": 51,
+   "pivot": [
+    28,
+    32
+   ]
+  },
+  {
+   "dir": 4,
+   "w": 46,
+   "h": 40,
+   "pivot": [
+    23,
+    26
+   ]
+  },
+  {
+   "dir": 5,
+   "w": 57,
+   "h": 51,
+   "pivot": [
+    28,
+    32
+   ]
+  },
+  {
+   "dir": 6,
+   "w": 40,
+   "h": 45,
+   "pivot": [
+    20,
+    28
+   ]
+  },
+  {
+   "dir": 7,
+   "w": 57,
+   "h": 51,
+   "pivot": [
+    28,
+    32
+   ]
+  }
+ ],
+ "anchors": {
+  "forks": [
+   0,
+   0.6,
+   0.07
+  ],
+  "px": {
+   "forks": [
+    23,
+    36.6
+   ]
+  }
+ },
+ "options": {
+  "tiers": 3
+ },
+ "light": null,
+ "notes": "Set dressing: unlabelled cans cooling by the retorts, before labelling and casing. Not stock.",
+ "bake": {
+  "facings": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ }
+}
