@@ -1,0 +1,22 @@
+# Named-finding growth ceilings from bd571ba5c7015086c3518cf911f310ff08f8986f. Reductions pass.
+# Path	Findings	Numbers	Construction	Formatting	Materialization	Discovery	Loops
+Assets/_Project/Code/Art/CalmMirror.cs	D01	18	20	0	0	1	3
+Assets/_Project/Code/Art/CharacterFigureLife.cs	D03	0	4	0	0	0	0
+Assets/_Project/Code/Art/CliffFaultMath.cs	D22	26	15	0	0	0	0
+Assets/_Project/Code/Art/CliffJagMath.cs	D22	28	7	0	0	0	15
+Assets/_Project/Code/Art/CliffWallGeometry.cs	D21	50	14	0	0	0	17
+Assets/_Project/Code/Art/CliffWallSurface.cs	D20	68	121	12	4	2	64
+Assets/_Project/Code/Art/Headlamp.cs	D04	61	40	2	2	5	6
+Assets/_Project/Code/Boats/AmbientFleetPresenter.cs	D09	54	40	3	0	2	25
+Assets/_Project/Code/Boats/DeckFreshnessTag.cs	D14,D15	16	5	0	0	4	0
+Assets/_Project/Code/Core/Iso/IdleFidgetSchedule.cs	D03	23	2	0	0	0	2
+Assets/_Project/Code/Player/FishWaterlineCut.cs	D19	0	7	0	0	0	0
+Assets/_Project/Code/Player/Photography/PhotoThumbnailCapture.cs	D17	2	5	0	1	0	0
+Assets/_Project/Code/Player/RodFightPresenter.cs	D06	80	28	4	0	8	5
+Assets/_Project/Code/UI/CharacterCreatorPanel.cs	D05	121	58	3	7	32	26
+Assets/_Project/Code/UI/HudController.cs	D11,D12	84	69	2	0	14	2
+Assets/_Project/Code/UI/ViewfinderOverlay.cs	D07,D08	17	9	0	0	6	2
+Assets/_Project/Code/World/Campaign/CampaignBarrierDirector.cs	D16	1	7	0	1	2	2
+Assets/_Project/Code/World/NotebookPresenter.cs	D13,D18	50	41	5	0	13	12
+Assets/_Project/Code/World/Photography/NotebookPhotoPage.cs	D18	8	4	7	0	0	3
+Assets/_Project/Code/World/Routines/VillagerRoutine.cs	D10	10	11	4	1	3	3
