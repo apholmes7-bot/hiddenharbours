@@ -5,10 +5,11 @@ using UnityEngine.Rendering;
 namespace HiddenHarbours.Fishing
 {
     /// <summary>
-    /// The pooled one-shot <b>splash burst</b> for the trap loop — the owner's painted haul-break flipbook
-    /// (trap-kit art) played once at a world position: when a pot breaks the surface at haul-end
-    /// (<see cref="TrapHaulController"/>) and when a fresh set hits the water
-    /// (<see cref="PlacedTrapService"/>). WHAT plays is data on the trap
+    /// The pooled one-shot <b>splash burst</b> for the trap loop — the haul-break flipbook played once at a
+    /// world point on the water: when a pot breaks the surface at haul-end (<see cref="TrapHaulController"/>, beside
+    /// the hull at the hauler, <see cref="WaterBreak.BesideTheHauler"/>), when a fresh set hits the water
+    /// (<see cref="PlacedTrapService"/>), and for the NPC pot boats. The caller says where on the water; this
+    /// puts it on the sheet's pixel grid. WHAT plays is data on the trap
     /// (<see cref="TrapDef.SplashBurstFrames"/> / <see cref="TrapDef.SplashBurstFps"/> — rules 2+6);
     /// this is only the pooled player.
     ///
@@ -55,6 +56,9 @@ namespace HiddenHarbours.Fishing
 
         /// <summary>Live bursts right now (tests / diagnostics).</summary>
         public int ActiveCount => _liveCount;
+
+        /// <summary>Where the last burst was put, on its sheet's pixel grid (tests / diagnostics). Null before any.</summary>
+        public static Vector2? LastAt { get; private set; }
 
         /// <summary>
         /// Play a one-shot splash flipbook at <paramref name="at"/>. Null/empty <paramref name="frames"/>
@@ -110,6 +114,11 @@ namespace HiddenHarbours.Fishing
 
             if (!_pool[slot].Alive) _liveCount++;
             _pool[slot] = new Burst { Alive = true, Frames = frames, Fps = fps, Age = 0f };
+
+            // On the sheet's own pixel grid (the water's, at its pixels per metre), so the burst's pixels land on the
+            // water's and never between them: one pixel size on screen. Every cell of a sheet shares its grid.
+            at = WaterBreak.SnapToArtGrid(at, frames[0] != null ? frames[0].pixelsPerUnit : 0f);
+            LastAt = at;
 
             SpriteRenderer sr = _renderers[slot];
             _groups[slot].sortingOrder = EffectSorting.OrderAt(SortedEffect.TrapSplash, at.y);   // ADR 0059 step 2

@@ -49,9 +49,10 @@ namespace HiddenHarbours.Fishing
         public Sprite TrapSpriteWet;
 
         [Header("Splash (the haul-break burst — pooled one-shot FX, data not code)")]
-        [Tooltip("The splash flipbook played ONCE at the buoy when this pot breaks the surface at haul-end, " +
-                 "and when a fresh set hits the water (T). Sheet cells in order; empty = no splash (the " +
-                 "greybox behaviour). Pivot = the artist's surface point, so frame 0 sits on the waterline.")]
+        [Tooltip("The splash flipbook played ONCE on the water when this pot breaks the surface at haul-end (beside " +
+                 "the hull at the hauler) and when a fresh set hits the water (T). Sheet cells in order; empty = no " +
+                 "splash (the greybox behaviour). Pivot = the artist's surface point, so frame 0 sits on the " +
+                 "waterline; it is drawn on the sheet's pixel grid. The shipped pots use the water's AnglerSplash.")]
         public Sprite[] SplashBurstFrames = System.Array.Empty<Sprite>();
         [Min(1f)]
         [Tooltip("Frames per second the splash burst plays at (the artist's brief: ~14-18; 16 reads right). " +
