@@ -187,6 +187,51 @@ namespace HiddenHarbours.Tests.PlayMode
             return 0;
         }
 
+        // ---- the haul-break splash ----------------------------------------------------------------
+
+        [UnityTest]
+        public IEnumerator HaulEnd_TheSplashBreaksOnTheWaterBesideTheHauler_NotOutAtTheBuoy()
+        {
+            FishSpeciesRegistry.Register(MakeLobster());
+            (TrapDef trap, BaitDef bait) = MakeContent(MakeDeckDef());
+            var tex = new Texture2D(48, 48) { filterMode = FilterMode.Point };
+            _spawned.Add(tex);
+            const float ppu = 32f;
+            Sprite cell = Sprite.Create(tex, new Rect(0, 0, 48, 48), new Vector2(0.5f, 14f / 48f), ppu);
+            _spawned.Add(cell);
+            trap.SplashBurstFrames = new[] { cell, cell };
+            trap.SplashBurstFps = 14f;
+            _save.BaitStock = new List<BaitStock> { new BaitStock(bait.Id, 1) };
+
+            var svcGo = new GameObject("PlacedTrapService");
+            _spawned.Add(svcGo);
+            var svc = svcGo.AddComponent<PlacedTrapService>();
+            svc.Configure(new[] { trap }, new[] { bait }, svcGo.transform);
+            var boatGo = new GameObject("Dory");
+            boatGo.transform.position = new Vector2(1f, 1f);
+            _spawned.Add(boatGo);
+            var haul = boatGo.AddComponent<TrapHaulController>();
+            haul.Configure(svc, boatGo.transform, new CapHold(), "region.coddle_cove", calmHaulRate: 0.6f);
+            EventBus.Publish(new ControlModeChanged(ControlMode.OnDeck));
+
+            Vector2 buoy = new Vector2(3.9f, 1.7f);   // inside the 4 m reach, well out from the boat
+            Assert.IsNotNull(svc.PlaceTrap(trap, bait, buoy, "region.st_peters"));
+            Vector2? setAt = TrapSplashFx.LastAt;
+            Assert.IsTrue(haul.TryStartHaul());
+            haul.TickHaul(1f, holding: true);
+            haul.TickHaul(1f, holding: true);
+            Assert.IsFalse(haul.IsHauling, "the pot surfaced");
+            yield return null;
+
+            Vector2 expected = WaterBreak.SnapToArtGrid(haul.HaulBreakPoint(buoy), ppu);
+            Assert.IsTrue(TrapSplashFx.LastAt.HasValue && TrapSplashFx.LastAt != setAt, "the haul-break splash played");
+            Vector2 at = TrapSplashFx.LastAt.Value;
+            Assert.That((at - expected).magnitude, Is.LessThan(1e-4f), "where the pot breaks the water");
+            Assert.That((at - buoy).magnitude, Is.GreaterThan(1f), "beside the boat, not out at the buoy");
+            Assert.That(at.x * ppu, Is.EqualTo(Mathf.Round(at.x * ppu)).Within(1e-3f), "on whole art pixels");
+            Assert.That(at.y * ppu, Is.EqualTo(Mathf.Round(at.y * ppu)).Within(1e-3f), "on whole art pixels");
+        }
+
         // ---- the full cycle ---------------------------------------------------------------------
 
         [UnityTest]
