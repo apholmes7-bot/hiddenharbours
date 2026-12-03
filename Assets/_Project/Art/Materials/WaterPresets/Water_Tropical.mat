@@ -62,6 +62,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _AbsorptionBands: 6
+    - _DepthDitherWashMute: 1
     - _FloorFadeOneTone: 1
     - _FloorFadeTint: 0.15
     - _ArtGridSnap: 1
@@ -188,6 +189,7 @@ Material:
     - _WakeFoamThreshold: 0.12
     - _WakeFoamWhiteHold: 0.12
     - _WashAnatomyFade: 0.05
+    - _WashFloorPainted: 1
     - _WashGroundScale: 1.5
     - _WashLeeShare: 1
     - _WashLeftFoamOpacity: 0.6

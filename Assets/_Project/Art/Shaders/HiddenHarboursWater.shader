@@ -947,6 +947,14 @@ Shader "HiddenHarbours/Water"
         // _FloorFadeOneTone 0 = each channel fades on its own as before, bit for bit.
         _FloorFadeOneTone ("Bed fades as one banded value (0 per channel, 1 one value)", Range(0,1)) = 0
         _FloorFadeTint    ("Bed fade: share of the per-channel fade kept as a tint", Range(0,1)) = 0
+        // Inside the run-up wash the floor in the shallows (the ground's kit read through the water, W4-4b) is not
+        // read: the bed there is the painted bake, one quiet flat tone of the wet sand. At the rock foot the kit's
+        // dark, wet-tinted rock texels came out of the grade as a saturated, pixel-noisy teal strip each backwash.
+        // 1 = the painted bed inside the wash band; 0 = the floor as elsewhere, bit for bit.
+        _WashFloorPainted ("Wash: the painted bed, not the floor in the shallows, inside the run-up wash (0 = as elsewhere)", Range(0,1)) = 0
+        // The depth bands' Bayer edge window inside the run-up wash: this share of _DepthBandDitherWin is taken off
+        // there, so the thin backwash sheet steps by hard band edges instead of a checker. 0 = the window as elsewhere.
+        _DepthDitherWashMute ("Depth bands: share of the dither window muted inside the run-up wash (0 = as elsewhere)", Range(0,1)) = 0
 
         // ---- ADR 0027 #2: caustics DRIVEN BY THE SHARED WAVE FIELD (default OFF = today) ---------------
         // The seabed shimmer derives from the local CURVATURE of WaveFieldSample() — brightest where the
@@ -2097,6 +2105,8 @@ Shader "HiddenHarbours/Water"
                 float  _AbsorptionBands;
                 float  _FloorFadeOneTone;
                 float  _FloorFadeTint;
+                float  _WashFloorPainted;
+                float  _DepthDitherWashMute;
                 // Current drift lines (col.rgb; keyed to _FlowDir/_Flow — the tidal set) — Arc C, default OFF.
                 float  _DriftLineStrength;
                 float  _DriftLineSpeed;
@@ -6979,6 +6989,10 @@ Shader "HiddenHarbours/Water"
                 // inside the drowned rim for the whole blend. Exactly washPresence wherever the reach is 1.
                 float washPresenceSea = max(smoothstep(0.0, max(_WashPresenceRamp, 1e-3), boreEdgeBlend), washSeaBreaksOpen);
                 float washOnSand = washPresence * (1.0 - smoothstep(0.0, max(_WashSeawardDepth, 1e-3), depth));
+                // THE WASH BAND, as one hard per-pixel test (no ramp): a shore the wash owns, out to _WashSeawardDepth. Read by the
+                // floor's gate (_WashFloorPainted) and the depth bands' dither (_DepthDitherWashMute); both 0 = no
+                // change anywhere.
+                float washBand = step(0.5, washPresence) * step(depth, _WashSeawardDepth);
                 // THE LINE IS MEASURED ON THE GROUND, PER PIXEL (v7, the editor look of 11-15): a wet pixel is on
                 // the line when the drawn edge lies within _WashLineWidth metres of ground SHOREWARD of it, i.e.
                 // the seabed one line-width up the shore normal is above the same drawn level. The run-up is held
@@ -7052,9 +7066,14 @@ Shader "HiddenHarbours/Water"
                 // cell (one art pixel) inside _DepthBandDitherWin of each rounding boundary, so a depth step is a
                 // broken pixel edge, never a hard contour ring. BandValue01 over N + 1 levels is the same
                 // rounding as floor(dt * N + 0.5) / N outside the window; _DepthBandDitherWin 0 is that rounding.
+                // Inside the run-up wash _DepthDitherWashMute takes its share of the window off (twin:
+                // WhitecapSalienceMath.WashDitherWindow); 0 = the window as before, bit for bit.
+                float depthDitherWin = (_DepthDitherWashMute > 0.001)
+                                     ? _DepthBandDitherWin * (1.0 - saturate(_DepthDitherWashMute) * washBand)
+                                     : _DepthBandDitherWin;
                 if (_DepthBands >= 1.0)
-                    dt = (_DepthBandDitherWin > 0.0)
-                       ? BandValue01(dt, _DepthBands + 1.0, _DepthBandDitherWin, BayerWorld(worldXY))
+                    dt = (depthDitherWin > 0.0)
+                       ? BandValue01(dt, _DepthBands + 1.0, depthDitherWin, BayerWorld(worldXY))
                        : floor(dt * _DepthBands + 0.5) / _DepthBands;
             #if defined(_USE_DEPTHRAMP)
                 // Owner hand-paints the exact shallow->deep colours in a 1D ramp (shallow at u=0). When
@@ -7193,9 +7212,11 @@ Shader "HiddenHarbours/Water"
                     // 0, so the lerp below weighs the bed 0), the bed stays the bake's, bit for bit. On, the bed
                     // is the ground, through the SAME column below: absorbed per channel by the mood's own
                     // depths, then lit by the caustics and graded like the painted bed it replaces.
+                    // Inside the run-up wash under _WashFloorPainted the bed stays the painted bake (one flat tone of
+                    // the wet sand; twin: ShallowsFloorMath.ReadsFloor). 0 = the floor's gate as before, bit for bit.
                     [branch]
                     if (_ShallowsFloor > 0.5 && _DetailLoaded > 0.5 && bedIn > 0.0
-                        && max(bedT.r, max(bedT.g, bedT.b)) > 0.0)
+                        && max(bedT.r, max(bedT.g, bedT.b)) > 0.0 && washBand * _WashFloorPainted < 0.5)
                         bed = ShallowsFloorBed(bed, worldXY, waveSlope, max(depthC, 0.0), elevation + depth,
                                                floorDx, floorDy);
                     // W4-4c: the props under the water (ShallowsPropsBed), over the floor, through the SAME

@@ -26,7 +26,12 @@ namespace HiddenHarbours.Tests.EditMode
         const string WaterPath = "Assets/_Project/Art/Shaders/HiddenHarboursWater.shader";
         const string AdvectPath = "Assets/_Project/Art/Shaders/HiddenHarboursFoamBufferAdvect.shader";
         const string Dial = "_SurfFringeSequenceStrength";
-        const string BaseWaterHash = "1798bc81cd580729b2eb8d79c3953b4c230ead193e7f4d330dca4bf18360bcae";
+        const string BaseWaterHash = "c6da30e8c92a41b935dfb46c838dc32e5ab9c9bd587d69561f625c19ab7452a1";
+        // Re-approved at the shore finish (fix/shore-wash-colour, the take-six look: a teal strip at the rock foot and a
+        // checker in the backwash): one hard wash band (washBand) gates the floor in the shallows off inside the run-up wash
+        // under _WashFloorPainted (the bed stays the painted bake; twin ShallowsFloorMath.ReadsFloor) and mutes the depth
+        // bands' Bayer window there under _DepthDitherWashMute (twin WhitecapSalienceMath.WashDitherWindow); both 0 are the
+        // older arithmetic bit-exact; no surf, bore, wash or foam term moved, and the B1 blocks are byte-identical.
         // Re-approved at the arrival (fix/shore-wash-colour, the owner's look of 11-29: "then just appears quickly"): the bore's
         // sheet is born where a front has got to, from _SurfSheetSweepFromMetres seaward of the waterline in at _SurfSheetSweepMps
         // and up the sand at _SurfSheetSweepUpMps (SurfSheetSweepDelay, twin BreakerMath.SheetSweepDelaySeconds / BoreSheetSwept01),
@@ -351,6 +356,15 @@ namespace HiddenHarbours.Tests.EditMode
                 }
                 Assert.That(Regex.Matches(yaml, @"(?m)^    - _WashLeftFoamSeconds: 3$").Count, Is.EqualTo(1), files[i] + ": left foam seconds");
                 yaml = yaml.Replace("    - _WashLeftFoamSeconds: 3\n", "    - _WashLeftFoamSeconds: 2\n");
+                // The shore finish (fix/shore-wash-colour, the take-six look): inside the run-up wash the bed stays the painted
+                // bake, _WashFloorPainted 1 (the teal strip at the rock foot was the floor in the shallows' wet rock), and the
+                // depth bands lose their Bayer window there, _DepthDitherWashMute 1 (the backwash checker). Exactly those two
+                // values are authorized and stripped before the hash. WaterShoreFinishTests pins them.
+                foreach (string finishKey in new[] { "    - _DepthDitherWashMute: 1\n", "    - _WashFloorPainted: 1\n" })
+                {
+                    Assert.That(Regex.Matches(yaml, Regex.Escape(finishKey)).Count, Is.EqualTo(1), files[i] + ": " + finishKey.Trim());
+                    yaml = yaml.Replace(finishKey, "");
+                }
                 Assert.That(Hash(yaml.Replace("    - " + Dial + ": 0\n", "")), Is.EqualTo(originalHashes[i]),
                     files[i] + ": only the new zero key is authorized");
             }
