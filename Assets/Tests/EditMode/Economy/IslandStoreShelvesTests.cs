@@ -259,8 +259,9 @@ namespace HiddenHarbours.Tests.Economy
             Assert.That(shelves.CountAt("line.test_rods", At(3, Opens)), Is.EqualTo(restored));
         }
 
-        [Test]
-        public void ReservedReplayRetainsOtherLinesThatAffectedAPastPartialDelivery()
+        [TestCase(0)]
+        [TestCase(1)]
+        public void ReservedReplayRetainsOtherLinesThatAffectedAPastPartialDelivery(int rodDay)
         {
             var rods = Good("islandgood.test_rods", 10f, 10f, 10f, 0f);
             var food = Good("islandgood.test_food", 10f, 10f, 10f, 0f);
@@ -273,8 +274,8 @@ namespace HiddenHarbours.Tests.Economy
                     new IslandShelfLine { Id = Grocery, Good = food, UnitsPerItem = 1f, MaxOnShelf = 40 },
                 }, SecondsPerDay, Opens, Closes);
             var shelves = Make();
-            for (int i = 0; i < 4; i++) Assert.IsTrue(shelves.TryTakeOne(Gas, At(0, Opens)));
             for (int i = 0; i < 40; i++) Assert.IsTrue(shelves.TryTakeOne(Grocery, At(0, Opens)));
+            for (int i = 0; i < 4; i++) Assert.IsTrue(shelves.TryTakeOne(Gas, At(rodDay, Opens)));
             // Day 2 wants 24 rod units and 40 food units. The 12-unit load restores 0.75 rods.
             // Erasing food sales would change the want to 44, restoring 1.09 rods from the same load.
             Assert.That(shelves.CountAt(Gas, At(2, Opens)), Is.EqualTo(0));

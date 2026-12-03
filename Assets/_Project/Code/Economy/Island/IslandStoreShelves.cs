@@ -177,7 +177,8 @@ namespace HiddenHarbours.Economy
 
         /// <summary>
         /// Drops the purchases no replay can reach from <paramref name="totalSeconds"/> on: those made
-        /// before the ledger's lookback, except booked reserves whose sales must survive a longer gap.
+        /// before the ledger's lookback, except booked reserves and all purchase rows needed to replay
+        /// their past deliveries, including the warmup before the oldest reserved sale.
         /// True when any went (the save's rows are then out of date).
         /// </summary>
         public bool DropOldPurchases(double totalSeconds)

@@ -23,6 +23,9 @@ MonoBehaviour:
   SleepGameHoursPerRealSecond: 1
   BunkRequiresMooredOrAnchored: 1
   BunkReachMetres: 1
+  CabinLightSwitchDoorDistanceMetres: 2.5
+  CabinLightSwitchReachMetres: 1
+  CabinLightSwitchHelmClearanceMetres: 0.75
   StartSeason: 1
   StartDayOfSeason: 1
   DaysPerWeek: 7
@@ -192,12 +195,21 @@ MonoBehaviour:
     RunUpCoefficient: 1
     RunUpCapMeters: 0.35
   SurfSprayIntensityOffset: 0
+  LobsterFloatRadiusMeters: 0.084
+  PlayerPotFloatColour: {r: 0.8784314, g: 0.69411767, b: 0.22745098, a: 1}
+  PlayerPotFloatBandColour: {r: 0.6117647, g: 0.2901961, b: 0.23529412, a: 1}
+  PotFloatBandColour: {r: 0.16470589, g: 0.23137255, b: 0.32156864, a: 1}
+  LobsterFloatDraftMeters: 0.08
+  LobsterFloatFreeboardMeters: 0.17
+  PotFloatSurfaceFollow: 0.75
+  PotFloatDrawScale: 2
+  PotFloatFoamTexels: 1.5
   MarketDemandCove: 1
   MarketDemandNineMileCreek: 1.4
-  MarketDemandStPetersStore: 0.7
+  MarketDemandStPetersStore: 1
   MarketPriceLevelCove: 1
   MarketPriceLevelNineMileCreek: 1
-  MarketPriceLevelStPetersStore: 0.6
+  MarketPriceLevelStPetersStore: 0.9
   MarketDailyRecovery: 0.5
   FrontedLicenceFee: 20
   MaxOneHandFishLengthMeters: 0.62
@@ -385,7 +397,7 @@ MonoBehaviour:
   HullReflectionEndCutPixels: 3
   HullReflectionEndThinPixels: 3
   HullReflectionEndMinRunPixels: 12
-  WaterMirrorStrength: 0
+  WaterMirrorStrength: 0.6
   WaterMirror:
     SeaFadeStart: 0.15
     SeaFadeEnd: 0.75
@@ -405,6 +417,7 @@ MonoBehaviour:
     FaceFeatherMetres: 0.12
     FaceBandColour: {r: 0.16, g: 0.14, b: 0.12, a: 1}
     FaceBandShare: 0.85
+    UndersideShare: 0.85
   BoatLegacyCabinGlow: 0
   WalkerAutoLantern: 0
   WalkerHeadlampHoldSeconds: 0.4
@@ -532,6 +545,20 @@ MonoBehaviour:
     BigOneMarkFadeSeconds: 0.25
     BigOneMarkColor: {r: 1, g: 0.85, b: 0.2, a: 1}
     BigOneStrikeHoldSeconds: 0.35
+    FlankWithinLineDegrees: 30
+    ThrashCutsAtWaterline: 1
+    DartCutsAtWaterline: 0
+    WaterlineRowsAbovePivot: 0
+    FishUnderwaterTint: {r: 0.45, g: 0.66, b: 0.72, a: 0.55}
+    ThrashChurnPeriodSeconds: 0.9
+    ThrashChurnFirstSplashFrame: 5
+    FisherFigureHalfWidthM: 0.35
+    FisherFigureHeightM: 1.7
+    LandLiftTravelSeconds: 1
+    LandHangSeconds: 1.2
+    HangGripRowsAbovePivot: 1
+    LandHangSideM: 1
+    LandHangHeightM: 1.5
   FishSchools:
     CellSizeMetres: 22
     SlotHours: 2.5

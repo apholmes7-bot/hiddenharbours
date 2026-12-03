@@ -125,7 +125,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(loaded.Money, Is.EqualTo(85));
             Assert.That(loaded.WorldSeed, Is.EqualTo(73));
             Assert.That(loaded.ShoppingBags, Is.Empty);
-            Assert.That(loaded.SchemaVersion, Is.EqualTo(26));
+            Assert.That(loaded.SchemaVersion, Is.EqualTo(SaveMigration.CurrentVersion));
 
             var watched = new Dictionary<(string, int), int>();
             for (int day = 0; day <= _def.Ledger.LookbackDays; day++)
@@ -157,9 +157,12 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(original.CountAt(rod, At(1, _def.OpensHour)), Is.EqualTo(left));
             Assert.IsFalse(original.DropOldPurchases(At(deliveryDay - 1, _def.OpensHour)),
                 "the lookback must not erase a reserved sale during a blocked crossing");
-            var save = new SaveData();
+            var save = SaveMigration.NewGame();
             IslandShelvesHost.WritePurchases(save, original);
+            Assert.That(save.StorePurchases.Count, Is.EqualTo(bought));
             SaveData loaded = SaveSerialization.FromJson(SaveSerialization.ToJson(save));
+            Assert.That(loaded.SchemaVersion, Is.EqualTo(SaveMigration.CurrentVersion));
+            Assert.That(loaded.StorePurchases.Count, Is.EqualTo(bought));
             var replayed = Make();
             Assert.That(IslandShelvesHost.ReadPurchases(loaded, replayed), Is.EqualTo(bought));
             foreach (var shelves in new[] { original, replayed })

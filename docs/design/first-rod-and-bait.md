@@ -36,8 +36,10 @@ The bag's current supply contract cannot safely represent either path by togglin
 Physical sale and delivery remain separate work.
 
 Existing version-26 `StorePurchases` rows hold the reserved sales; no saved field,
-format, or migration is added. Reserved rows and other purchase rows needed to reproduce their deliveries are retained beyond the normal lookback
-so an extended blocked crossing cannot erase a sale or alter a past partial delivery. Replay work grows with elapsed
+format, or migration is added. Reserved rows and other purchase rows needed to
+reproduce their deliveries are retained beyond the normal lookback, including the
+back-room warmup before the first reserved sale. An extended blocked crossing
+cannot erase a sale or alter a past partial delivery. Replay work grows with elapsed
 days since the first retained reserved sale and purchase count, only when the day or
 purchases change. Reads within a settled day reuse the balance. A future compaction
 must retain the delivered balance and replay boundary atomically; simply dropping
@@ -62,5 +64,20 @@ prices, count and listing wiring. Existing confirmation tests retain the 85 to 2
 purse sequence and exact ownership/bait credits. The counted-listing validator accepts
 gear as well as supply and bait, retaining uniqueness and seller checks.
 
-Compilation, EditMode, PlayMode and content validation await CI. No local editor or
-visual verification was run, and no physical purchase or first-week playthrough is proved.
+The blocked-night reload fixture uses `SaveMigration.NewGame()` before recording
+current purchases. A bare `new SaveData()` is unversioned, so the existing legacy
+migration correctly clears its unsupported purchase rows. The old-game case still
+starts at version 25 and checks exact gear, bait, money, seed and current schema
+after migration; no production migration rule changes.
+
+The refresh compiles current Core, Economy, Environment and World source and the
+affected tests against Unity managed libraries. Standalone model tests use a
+data-only ScriptableObject shim: the previous pruning code fails the mixed-line
+regressions and the retained-input correction passes. This is not Unity execution,
+asset import, real-tide or JSON proof. The requested native EditMode reproduction,
+content validation, PlayMode and visual verification remain pending because no
+editor lease was available. No physical purchase or first-week playthrough is proved.
+
+The replay keeps the same maximum-day guard as the dormant-stock retirement. Its
+unchanged regression pins 44 calendar queries and dawn/dusk stock of 60/40, so adding
+the per-day reserve callback cannot reintroduce integer wraparound at the final day.

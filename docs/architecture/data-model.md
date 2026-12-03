@@ -370,6 +370,69 @@ plain serializable DTOs owned by `SaveService` (`architecture/tech-architecture.
 > again, but **a paid order is gone with its money**. Going back a version is not supported for a save that
 > holds a paid order.
 
+> **Save schema v27 (clothes, the clothing rack's sales, skills, fitted rod parts: ONE bump for the four
+> lists, owner 2026-11-25 "Yes, plan v27"; ADR 0064; field list for the owner in
+> `docs/design/save-v27-field-list.md`)**:
+> `SaveData` gained four append-only lists (rows in Core/Save/SaveRowsV27.cs). **Data only:** nothing in the
+> game reads or writes them yet; the clothing, rod-skill and rod-parts changes wire themselves to the row
+> helpers. The `v26→v27` step gives each an empty list, so an older save loads with no garment owned or worn
+> (`WornOutfitId` untouched), every rack full, every skill at zero and every rod on its own parts; nothing
+> else moves.
+>
+> - `PlayerClothing` (`PlayerClothingDto`: `PlayerKey`, `OwnedClothing` and `WornClothing`, lists of
+>   `clothing.*` ids): one row per player. Worn is a list of ids; the slot is the garment Def's, and the
+>   wardrobe keeps one per slot. Helper: `PlayerClothingRows` (`Owned`, `Worn`, `Write`). Repair: empty key
+>   is `player.local`; empty ids and repeats dropped; a worn id he does not own is added to owned; rows for one
+>   player fold; no id is dropped for being unknown.
+> - `ClothingRackSales` (`ClothingRackSaleDto`: `RackId`, `ClothingId`, `Units` int, `Day` int): one row per
+>   rack, garment and day, in (day, rack, garment) order. Stock left = the rack Def's stock less the sum of
+>   units. No player key (racks are the world's). Helper: `ClothingRackSaleRows` (`Sold`, `Record`). Repair:
+>   drop rows with no id, units under 1 or a negative day; sort; fold equal rows, units added.
+> - `PlayerSkills` (`PlayerSkillDto`: `PlayerKey`, `SkillId`, `Experience` int): one row per player and
+>   skill. The level is derived from experience by the skill Def, never saved. Helper: `PlayerSkillRows`
+>   (`Experience`, `SetExperience`). Repair: drop rows with no skill id; empty key is `player.local`;
+>   negative experience reads 0; repeats keep the larger.
+> - `RodFittings` (`RodFittingDto`: `PlayerKey`, `RodKey` the rod's tool id, `LineId` a `fishing_line.*` id,
+>   `ReelId` a `reel.*` id): one row per player and rod he has changed. An empty part id is the rod's own
+>   default part, so a rod never fitted has no row. Parts bought stay presence in `OwnedGear` (no new field);
+>   consumable spare lines would need counted stock and are not in v27. Helper: `RodFittingRows` (`LineOf`,
+>   `ReelOf`, `Fit`; an id whose Def is missing reads as default, the row keeps it). Repair: drop rows with no
+>   rod key; empty key is `player.local`; null parts read empty; repeats fold into the first, a later row
+>   only filling a part left at default; a row with both parts at default is dropped; unknown ids kept.
+>
+> **Player keys** (`SavePlayerKeys.Local = "player.local"`, the save's own player): stable ids, never reused.
+> A later co-op step adds player records keyed the same way and leaves these rows where they are (ADR 0064 §6).
+>
+> **Opening a v27 save in an older build loses the four lists** (clothes, rack sales, skill, rod fittings); everything
+> else stays.
+
+> **Save schema v28 (the photo album, owner 2026-11-26: "yes build the camera now with photo record added to
+> save"; ADR 0066)**: `SaveData` gained ONE append-only list, `Photos` (rows in Core/Save/SaveRowsV28.cs). The
+> `v27→v28` step gives it an empty list; nothing else moves.
+>
+> - `Photos` (`PhotoRecordDto`: `PlayerKey`, `Number` int, `GameTimeSeconds` double, `RegionId`, `Score` int
+>   0..100, `Subjects`; each `PhotoSubjectDto`: `SubjectId` a `wildlife.*` id, `Count` int, `Pose` int in
+>   `WildlifePose` order, `Score` int 0..100; `Thumbnail` string): one row per kept picture. The record is
+>   what was in frame and how good a picture it was; the ONE image is `Thumbnail` (owner 2026-11-26: "yes
+>   photoalbum should save small pictures as little poloraids"): Base64 of a two-byte size header and RGB565
+>   pixels (`PhotoThumbnail`), its size the camera def's `ThumbnailWidthPx` x `ThumbnailHeightPx` (shipped
+>   48 x 34 = 4,356 characters a picture; 60 to an album, about 255 KiB a player at the cap), empty when
+>   none was taken. The PHOTO tab lays them out as an album: straight Polaroid cards (`PolaroidBorderPx`,
+>   the wider `PolaroidBottomBorderPx`, `PolaroidFrameColour`) in rows, `PolaroidMinGapPx` of air between,
+>   point filtered, what and how many written on each card's bottom strip (whole words, clipped to the
+>   card) and the day and place under it (`PolaroidCaptionGapPx` clear), wrapped at spaces only. A
+>   thumbnail that does not decode is cleared on load and the record kept. `Number` is the album number,
+>   unique across the list, never reused (`PhotoAlbumRows.NextNumber` = highest + 1). The album is capped per
+>   player by the camera def (`AlbumCapacity`); a full album keeps nothing new. Helper: `PhotoAlbumRows`
+>   (`Add`, `Count`, `Find`, `HasQualifying`). Repair: null rows and subjects with no id dropped, a photo left
+>   with no subject dropped; empty key is `player.local`; a negative or non-finite time reads 0; counts under
+>   1 read 1; an unknown pose reads Diving; scores clamp to 0..100; a repeated or non-positive number is
+>   renumbered above the highest; rows are kept in number order. Never improves a picture.
+> - Photo requests (Odile's seals) save nothing of their own: asked, pictured and done are ordinary flags, and
+>   "does the album hold one that will do" is read from `Photos` (the `QuestDef` doctrine).
+>
+> **Opening a v28 save in an older build loses the album**; everything else stays.
+
 **Recomputed, never saved:** tide height, wind, weather, sea state, visibility (from
 `worldSeed + gameTime`), dormant NPC positions, authored geometry, **a boat's effective helm fit and
 its depth-sounder reading** (ADR 0030), **which end of a bed the pillow is on** (see below), and
