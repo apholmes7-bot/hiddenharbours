@@ -15,6 +15,16 @@ namespace HiddenHarbours.Tests.Economy
         const string SounderId = "instrument.depth_sounder";
         const string OutboardId = "boat.dory_outboard";
 
+        // Ruling 2026-11-25: these four mending supplies are given by villagers, not sold.
+        // Remove an id from this exemption when its sourcing rule changes.
+        static readonly string[] VillagerGivenMendingSupplyIds =
+        {
+            "supply.copper_nails",
+            "supply.linseed_paint",
+            "supply.oakum",
+            "supply.patch_plank",
+        };
+
         static ICatalogListing[] Offers() => AssetDatabase.FindAssets("t:ScriptableObject",
                 new[] { "Assets/_Project/Data" })
             .Select(AssetDatabase.GUIDToAssetPath)
@@ -37,6 +47,11 @@ namespace HiddenHarbours.Tests.Economy
                     Assert.That(offer.Catalog.Sellers, Is.Empty);
                     continue;
                 }
+                if (VillagerGivenMendingSupplyIds.Contains(offer.ListingId))
+                {
+                    AssertVillagerGivenMendingSupply(offer);
+                    continue;
+                }
                 Assert.That(offer.Catalog.Sellers, Is.Not.Null.And.Not.Empty, offer.ListingId + " names no seller");
                 string item = offer is VehicleOffer vehicle ? vehicle.VehicleId :
                     offer is PotOffer pot ? pot.TrapDefId : offer.ListingId;
@@ -51,6 +66,35 @@ namespace HiddenHarbours.Tests.Economy
                 if (offer is VehicleOffer v)
                     Assert.That(offer.Catalog.Sellers, Does.Contain(v.SellerId), v.Id + " purchase seller differs from catalog");
             }
+        }
+
+        static void AssertVillagerGivenMendingSupply(ICatalogListing offer)
+        {
+            Assert.That(offer, Is.InstanceOf<SupplyDef>(), offer.ListingId);
+            Assert.That(offer.Catalog.Listed, Is.False, offer.ListingId + " is given by villagers");
+            Assert.That(offer.Catalog.Sellers, Is.Not.Null.And.Empty,
+                offer.ListingId + " gained a seller; update the named villager-given exemption");
+        }
+
+        [TestCaseSource(nameof(VillagerGivenMendingSupplyIds))]
+        public void VillagerGivenMendingSupply_ExistsExactlyOnceAndRemainsUnsold(string id)
+        {
+            var matches = Offers().Where(offer => offer.ListingId == id).ToArray();
+            Assert.That(matches, Has.Length.EqualTo(1), id);
+            AssertVillagerGivenMendingSupply(matches[0]);
+        }
+
+        [TestCaseSource(nameof(VillagerGivenMendingSupplyIds))]
+        public void VillagerGivenMendingSupply_RejectsASellerUntilTheExemptionIsUpdated(string id)
+        {
+            var original = (SupplyDef)Offers().Single(offer => offer.ListingId == id);
+            var copy = Object.Instantiate(original);
+            try
+            {
+                copy.Catalog.Sellers = new[] { IslandSeller };
+                Assert.Throws<AssertionException>(() => AssertVillagerGivenMendingSupply(copy));
+            }
+            finally { Object.DestroyImmediate(copy); }
         }
 
         [Test]
