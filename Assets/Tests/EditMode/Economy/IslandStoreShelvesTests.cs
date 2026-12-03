@@ -236,6 +236,81 @@ namespace HiddenHarbours.Tests.Economy
 
         // ---- bounds and validation -----------------------------------------------------------------------
 
+        [TestCase(0.0, 0)]
+        [TestCase(12.0, 2)]
+        [TestCase(1000.0, 4)]
+        public void AReservedLineReceivesOnlyTheDeliveredFractionOfItsBookedShortfall(double capacity, int restored)
+        {
+            // Target 40, reserve 4. Four sold plus two days' use = 24 wanted on day 2.
+            // The day 0 run delivers nothing because the room starts full.
+            var good = Good("islandgood.test_rods", 10f, 10f, 10f, 0f);
+            var ledger = new IslandStoreLedger(new[] { good }, new MassVolume(capacity, capacity),
+                2, 4, Lookback, _ => true);
+            var shelves = new IslandStoreShelves("shop.test_store", ledger, new[]
+            {
+                new IslandShelfLine { Id = "line.test_rods", Good = good, UnitsPerItem = 1f,
+                    MaxOnShelf = 4, ShareOfGood = 0.1f, ReservedForSales = true },
+            }, SecondsPerDay, Opens, Closes);
+            for (int i = 0; i < 4; i++) Assert.IsTrue(shelves.TryTakeOne("line.test_rods", At(0, Opens)));
+            Assert.That(shelves.CountAt("line.test_rods", At(0, Closes)), Is.EqualTo(0));
+            Assert.That(shelves.CountAt("line.test_rods", At(1, Opens)), Is.EqualTo(0));
+            Assert.That(shelves.CountAt("line.test_rods", At(2, Opens)), Is.EqualTo(restored));
+            Assert.That(shelves.CountAt("line.test_rods", At(2, Closes)), Is.EqualTo(restored));
+            Assert.That(shelves.CountAt("line.test_rods", At(3, Opens)), Is.EqualTo(restored));
+        }
+
+        [TestCase(0)]
+        [TestCase(1)]
+        public void ReservedReplayRetainsOtherLinesThatAffectedAPastPartialDelivery(int rodDay)
+        {
+            var rods = Good("islandgood.test_rods", 10f, 10f, 10f, 0f);
+            var food = Good("islandgood.test_food", 10f, 10f, 10f, 0f);
+            IslandStoreShelves Make() => new IslandStoreShelves("shop.test_store",
+                new IslandStoreLedger(new[] { rods, food }, new MassVolume(12, 12),
+                    2, 4, Lookback, day => day == 2), new[]
+                {
+                    new IslandShelfLine { Id = Gas, Good = rods, UnitsPerItem = 1f,
+                        MaxOnShelf = 4, ShareOfGood = 0.1f, ReservedForSales = true },
+                    new IslandShelfLine { Id = Grocery, Good = food, UnitsPerItem = 1f, MaxOnShelf = 40 },
+                }, SecondsPerDay, Opens, Closes);
+            var shelves = Make();
+            for (int i = 0; i < 40; i++) Assert.IsTrue(shelves.TryTakeOne(Grocery, At(0, Opens)));
+            for (int i = 0; i < 4; i++) Assert.IsTrue(shelves.TryTakeOne(Gas, At(rodDay, Opens)));
+            // Day 2 wants 24 rod units and 40 food units. The 12-unit load restores 0.75 rods.
+            // Erasing food sales would change the want to 44, restoring 1.09 rods from the same load.
+            Assert.That(shelves.CountAt(Gas, At(2, Opens)), Is.EqualTo(0));
+            double later = At(Lookback + 1, Opens);
+            Assert.That(shelves.CountAt(Gas, later), Is.EqualTo(0));
+            Assert.IsFalse(shelves.DropOldPurchases(later), "past delivery inputs are still needed");
+            Assert.That(shelves.CountAt(Gas, later), Is.EqualTo(0));
+            var rows = new List<StorePurchaseRowDto>();
+            shelves.ExportPurchases(rows);
+            Assert.That(rows.Count, Is.EqualTo(44));
+            var loaded = Make();
+            Assert.That(loaded.ImportPurchases(rows), Is.EqualTo(44));
+            Assert.That(loaded.CountAt(Gas, later), Is.EqualTo(0));
+        }
+
+        [Test]
+        public void TwoBuyersShareTheReservedCount_AndARepeatedDeliveryReadCannotOverfillIt()
+        {
+            var lines = Lines();
+            lines[0].ReservedForSales = true;
+            var shelves = new IslandStoreShelves("shop.test_store", Ledger(Always), lines, SecondsPerDay, Opens, Closes);
+            Assert.IsTrue(shelves.TryTakeOne(Gas, At(0, Opens)));
+            Assert.IsTrue(shelves.TryTakeOne(Gas, At(0, Opens)));
+            Assert.That(shelves.CountAt(Gas, At(1, Opens)), Is.EqualTo(2));
+            for (int i = 0; i < 3; i++)
+            {
+                shelves.SlowTick(At(2, Opens));
+                Assert.That(shelves.CountAt(Gas, At(2, Opens)), Is.EqualTo(4));
+            }
+            Assert.IsTrue(shelves.TryTakeOne(Gas, At(2, 12)));
+            Assert.That(shelves.CountAt(Gas, At(2, Opens)), Is.EqualTo(4));
+            Assert.That(shelves.CountAt(Gas, At(2, Closes)), Is.EqualTo(3));
+            Assert.That(shelves.CountAt(Gas, At(3, Opens)), Is.EqualTo(3));
+        }
+
         [Test]
         public void CountsStayWithinTheShelf_AndBadAsksAreRefused()
         {
