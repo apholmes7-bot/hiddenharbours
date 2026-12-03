@@ -168,6 +168,31 @@ namespace HiddenHarbours.Tests.EditMode
             }
         }
 
+        /// <summary>Owner 2026-12-03: the supply is handed over only at home. So every ladder's hours must send the
+        /// player to the giver's home at least once, and every hour a clue gives for a home station must be a home
+        /// hour by the gift's own reckoning.</summary>
+        [Test]
+        public void EveryLadder_SendsThePlayerHomeAtLeastOnce_AtHoursTheGiverIsHome()
+        {
+            var wrong = new List<string>();
+            foreach (ClueLadderDef ladder in LoadAll<ClueLadderDef>())
+            {
+                SupplyGiftDef gift = ladder.Gift;
+                if (gift == null) continue;
+                var claims = ladder.Rungs.SelectMany(r => r.Hints ?? new ClueHint[0])
+                                   .SelectMany(h => h.Hours ?? new ClueWhereabouts[0]).ToList();
+                var homeClaims = claims.Where(c => gift.HomeStationIds.Contains(c.StationId)).ToList();
+                if (homeClaims.Count == 0) wrong.Add($"{ladder.Id}: no clue gives an hour at {gift.GiverNpcId}'s home");
+                foreach (ClueWhereabouts c in homeClaims)
+                foreach (object day in System.Enum.GetValues(typeof(HiddenHarbours.Core.Weekday)))
+                {
+                    float bad = Samples(c).Cast<float?>().FirstOrDefault(h => !gift.IsHomeAt((HiddenHarbours.Core.Weekday)day, h.Value)) ?? -1f;
+                    if (bad >= 0f) wrong.Add($"{ladder.Id}: {c.StationId} {c.FromHour}-{c.ToHour} is not a home hour on {day} at {bad:0.##}h");
+                }
+            }
+            Assert.That(wrong, Is.Empty);
+        }
+
         [Test]
         public void Sabotage_ALineGivingHoursWithoutData_IsCaught()
         {
