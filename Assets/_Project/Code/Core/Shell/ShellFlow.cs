@@ -92,7 +92,14 @@ namespace HiddenHarbours.Core
         {
             var save = GameServices.Save;
             if (save != null) save.BeginNewGame();
+            // A new game has no usable boat: the only dory lies broken on the St Peters slip. Set here, on
+            // the explicit New Game only, so a Continue and an old save keep the boat they had.
+            SlipDoryStory.BeginForNewGame(save);
             EnterWorld();
+
+            // The island week begins here, on the explicit New Game only: a Continue and an older save
+            // never get it. After the world is entered, so the write is allowed and lands in the file.
+            IslandWeekStart.BeginForNewGame(save);
         }
 
         /// <summary>
