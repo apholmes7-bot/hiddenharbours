@@ -374,6 +374,9 @@ namespace HiddenHarbours.App
                 }
 
                 case NpcPotPhase.Aboard:
+                    // She breaks the surface at the end of the haul: the haul-break burst on the water beside the
+                    // hull at the hauler, as the player's own haul. Only on the edge itself, never on a load or a seek.
+                    if (was == NpcPotPhase.Hauling) SplashBesideHer(boat, rail, pose.HeadingDegrees);
                     HideBuoy(pot);
                     HideRope(pot);
                     ShowPot(pot, def.Trap.TrapSprite, rail, 1f);
@@ -382,11 +385,9 @@ namespace HiddenHarbours.App
 
                 case NpcPotPhase.Setting:
                 {
-                    if (was != NpcPotPhase.Setting && was != NpcPotPhase.Soaking && def.Trap.SplashBurstFrames != null
-                        && def.Trap.SplashBurstFrames.Length > 0)
-                    {
-                        TrapSplashFx.Play(def.Trap.SplashBurstFrames, def.Trap.SplashBurstFps, rail);
-                    }
+                    // The pot goes over: on the water beside her hull at the hauler, never on her deck at the rail.
+                    if (was != NpcPotPhase.Setting && was != NpcPotPhase.Soaking)
+                        SplashBesideHer(boat, rail, pose.HeadingDegrees);
 
                     float below = depth * state.Phase01;
                     Vector2 sinking = PotRopeMath.DrawnAtDepth(Vector2.Lerp(rail, state.Seabed, state.Phase01), below,
@@ -415,6 +416,34 @@ namespace HiddenHarbours.App
                     break;
                 }
             }
+        }
+
+        /// <summary>Where her pot breaks the water: out to the side she works (starboard of the hauler, the side
+        /// <see cref="NpcPotDayDef.HaulerLocalMeters"/> lies on) by <see cref="NpcPotDayDef.HaulBreakOutMeters"/>,
+        /// beside her hull at waterline height (<see cref="WaterBreak.BesideTheHauler"/>). Pure; public for tests.</summary>
+        public static Vector2 HaulBreakPoint(NpcPotDayDef def, Vector2 rail, float headingDegrees)
+        {
+            float side = def.HaulerLocalMeters.x < 0f ? -1f : 1f;
+            return WaterBreak.BesideTheHauler(rail, NpcPotDay.Starboard(headingDegrees) * side, def.HaulBreakOutMeters);
+        }
+
+        /// <summary>Where the splash is drawn: that point kept <see cref="NpcPotDayDef.HaulBreakClearMeters"/> clear
+        /// of the outline of <paramref name="hull"/> and carried into her picture at this tide
+        /// (<see cref="WaterBreak.OnTheWaterBeside"/>). Public for tests.</summary>
+        public static Vector2 DrawnBreakPoint(NpcPotDayDef def, Vector2 rail, float headingDegrees, Component hull)
+        {
+            float side = def.HaulerLocalMeters.x < 0f ? -1f : 1f;
+            return WaterBreak.OnTheWaterBeside(hull, HaulBreakPoint(def, rail, headingDegrees),
+                                               NpcPotDay.Starboard(headingDegrees) * side, def.HaulBreakClearMeters);
+        }
+
+        private static void SplashBesideHer(Boat boat, Vector2 rail, float headingDegrees)
+        {
+            NpcPotDayDef def = boat.Def;
+            TrapDef trap = def.Trap;
+            if (trap == null || trap.SplashBurstFrames == null || trap.SplashBurstFrames.Length == 0) return;
+            TrapSplashFx.Play(trap.SplashBurstFrames, trap.SplashBurstFps,
+                              DrawnBreakPoint(def, rail, headingDegrees, boat.HullTransform));
         }
 
         /// <summary>The order gear worked at her rail sorts at: her root group's order (the boat's one writer,
