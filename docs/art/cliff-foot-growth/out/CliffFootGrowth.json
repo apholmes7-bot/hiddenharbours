@@ -1,0 +1,525 @@
+{
+  "kit": "cliffFootGrowth",
+  "pxPerMetre": 32,
+  "view": "plan",
+  "light": "upper-left",
+  "filter": "point",
+  "alpha": "1-bit",
+  "pivot": "centre",
+  "palette": {
+    "rockweed": [
+      "#252920",
+      "#343220",
+      "#463d20",
+      "#5e5122",
+      "#7d6a3a",
+      "#968049"
+    ],
+    "moss": [
+      "#243a2e",
+      "#3f5e30",
+      "#577a39",
+      "#7fa87e"
+    ],
+    "mussel": [
+      "#1c2730",
+      "#28303b",
+      "#363b49",
+      "#49536b",
+      "#8b97ac",
+      "#443927",
+      "#a29686"
+    ],
+    "barnacle": [
+      "#6f6e6b",
+      "#98928a",
+      "#a29686",
+      "#b8b09c",
+      "#d9d2c0"
+    ]
+  },
+  "pieces": [
+    {
+      "id": "decor.cliff_foot_rockweed_fill",
+      "file": "CliffFootGrowth_rockweed_fill.png",
+      "kind": "rockweed",
+      "piece": "fill",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tileable": true,
+      "coverage": 0.525,
+      "colours": [
+        "#252920",
+        "#343220",
+        "#463d20",
+        "#5e5122",
+        "#7d6a3a",
+        "#968049"
+      ],
+      "what": "seamless 2 m drape of knotted wrack over the ledge, rock showing between strands"
+    },
+    {
+      "id": "decor.cliff_foot_rockweed_drape",
+      "file": "CliffFootGrowth_rockweed_drape.png",
+      "kind": "rockweed",
+      "piece": "drape",
+      "size": [
+        44,
+        34
+      ],
+      "metres": [
+        1.375,
+        1.062
+      ],
+      "tileable": false,
+      "coverage": 0.441,
+      "colours": [
+        "#252920",
+        "#343220",
+        "#463d20",
+        "#5e5122",
+        "#7d6a3a",
+        "#968049"
+      ],
+      "what": "a big drape hanging seaward from a crack, five holdfasts"
+    },
+    {
+      "id": "decor.cliff_foot_rockweed_clump",
+      "file": "CliffFootGrowth_rockweed_clump.png",
+      "kind": "rockweed",
+      "piece": "clump",
+      "size": [
+        30,
+        24
+      ],
+      "metres": [
+        0.938,
+        0.75
+      ],
+      "tileable": false,
+      "coverage": 0.329,
+      "colours": [
+        "#252920",
+        "#343220",
+        "#463d20",
+        "#5e5122",
+        "#7d6a3a",
+        "#968049"
+      ],
+      "what": "a clump from two holdfasts"
+    },
+    {
+      "id": "decor.cliff_foot_rockweed_tuft",
+      "file": "CliffFootGrowth_rockweed_tuft.png",
+      "kind": "rockweed",
+      "piece": "tuft",
+      "size": [
+        18,
+        16
+      ],
+      "metres": [
+        0.562,
+        0.5
+      ],
+      "tileable": false,
+      "coverage": 0.135,
+      "colours": [
+        "#252920",
+        "#343220",
+        "#463d20",
+        "#5e5122",
+        "#7d6a3a",
+        "#968049"
+      ],
+      "what": "one holdfast's tuft"
+    },
+    {
+      "id": "decor.cliff_foot_rockweed_sprig",
+      "file": "CliffFootGrowth_rockweed_sprig.png",
+      "kind": "rockweed",
+      "piece": "sprig",
+      "size": [
+        10,
+        10
+      ],
+      "metres": [
+        0.312,
+        0.312
+      ],
+      "tileable": false,
+      "coverage": 0.22,
+      "colours": [
+        "#252920",
+        "#343220",
+        "#463d20",
+        "#5e5122",
+        "#7d6a3a"
+      ],
+      "what": "a single short sprig"
+    },
+    {
+      "id": "decor.cliff_foot_moss_fill",
+      "file": "CliffFootGrowth_moss_fill.png",
+      "kind": "moss",
+      "piece": "fill",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tileable": true,
+      "coverage": 0.588,
+      "colours": [
+        "#243a2e",
+        "#3f5e30",
+        "#577a39",
+        "#7fa87e"
+      ],
+      "what": "seamless 2 m of green cushions in patches, rock between"
+    },
+    {
+      "id": "decor.cliff_foot_moss_mat",
+      "file": "CliffFootGrowth_moss_mat.png",
+      "kind": "moss",
+      "piece": "mat",
+      "size": [
+        40,
+        28
+      ],
+      "metres": [
+        1.25,
+        0.875
+      ],
+      "tileable": false,
+      "coverage": 0.535,
+      "colours": [
+        "#243a2e",
+        "#3f5e30",
+        "#577a39",
+        "#7fa87e"
+      ],
+      "what": "a broad mat of cushions"
+    },
+    {
+      "id": "decor.cliff_foot_moss_cushion",
+      "file": "CliffFootGrowth_moss_cushion.png",
+      "kind": "moss",
+      "piece": "cushion",
+      "size": [
+        24,
+        18
+      ],
+      "metres": [
+        0.75,
+        0.562
+      ],
+      "tileable": false,
+      "coverage": 0.616,
+      "colours": [
+        "#243a2e",
+        "#3f5e30",
+        "#577a39",
+        "#7fa87e"
+      ],
+      "what": "a cushion clump"
+    },
+    {
+      "id": "decor.cliff_foot_moss_tuft",
+      "file": "CliffFootGrowth_moss_tuft.png",
+      "kind": "moss",
+      "piece": "tuft",
+      "size": [
+        14,
+        11
+      ],
+      "metres": [
+        0.438,
+        0.344
+      ],
+      "tileable": false,
+      "coverage": 0.435,
+      "colours": [
+        "#243a2e",
+        "#3f5e30",
+        "#577a39",
+        "#7fa87e"
+      ],
+      "what": "a small tuft"
+    },
+    {
+      "id": "decor.cliff_foot_moss_fleck",
+      "file": "CliffFootGrowth_moss_fleck.png",
+      "kind": "moss",
+      "piece": "fleck",
+      "size": [
+        8,
+        7
+      ],
+      "metres": [
+        0.25,
+        0.219
+      ],
+      "tileable": false,
+      "coverage": 0.464,
+      "colours": [
+        "#243a2e",
+        "#3f5e30",
+        "#577a39",
+        "#7fa87e"
+      ],
+      "what": "a fleck"
+    },
+    {
+      "id": "decor.cliff_foot_mussel_fill",
+      "file": "CliffFootGrowth_mussel_fill.png",
+      "kind": "mussel",
+      "piece": "fill",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tileable": true,
+      "coverage": 0.603,
+      "colours": [
+        "#1c2730",
+        "#28303b",
+        "#363b49",
+        "#443927",
+        "#49536b",
+        "#8b97ac",
+        "#a29686"
+      ],
+      "what": "seamless 2 m of bed in the cracks, rock between"
+    },
+    {
+      "id": "decor.cliff_foot_mussel_bed",
+      "file": "CliffFootGrowth_mussel_bed.png",
+      "kind": "mussel",
+      "piece": "bed",
+      "size": [
+        40,
+        28
+      ],
+      "metres": [
+        1.25,
+        0.875
+      ],
+      "tileable": false,
+      "coverage": 0.636,
+      "colours": [
+        "#1c2730",
+        "#28303b",
+        "#363b49",
+        "#443927",
+        "#49536b",
+        "#8b97ac",
+        "#a29686"
+      ],
+      "what": "a bed filling a hollow"
+    },
+    {
+      "id": "decor.cliff_foot_mussel_cluster",
+      "file": "CliffFootGrowth_mussel_cluster.png",
+      "kind": "mussel",
+      "piece": "cluster",
+      "size": [
+        24,
+        17
+      ],
+      "metres": [
+        0.75,
+        0.531
+      ],
+      "tileable": false,
+      "coverage": 0.64,
+      "colours": [
+        "#1c2730",
+        "#28303b",
+        "#363b49",
+        "#443927",
+        "#49536b",
+        "#a29686"
+      ],
+      "what": "a cluster"
+    },
+    {
+      "id": "decor.cliff_foot_mussel_clump",
+      "file": "CliffFootGrowth_mussel_clump.png",
+      "kind": "mussel",
+      "piece": "clump",
+      "size": [
+        13,
+        10
+      ],
+      "metres": [
+        0.406,
+        0.312
+      ],
+      "tileable": false,
+      "coverage": 0.577,
+      "colours": [
+        "#1c2730",
+        "#28303b",
+        "#363b49",
+        "#443927",
+        "#49536b",
+        "#8b97ac"
+      ],
+      "what": "a clump of a dozen"
+    },
+    {
+      "id": "decor.cliff_foot_mussel_few",
+      "file": "CliffFootGrowth_mussel_few.png",
+      "kind": "mussel",
+      "piece": "few",
+      "size": [
+        8,
+        7
+      ],
+      "metres": [
+        0.25,
+        0.219
+      ],
+      "tileable": false,
+      "coverage": 0.464,
+      "colours": [
+        "#1c2730",
+        "#28303b",
+        "#363b49",
+        "#443927",
+        "#49536b"
+      ],
+      "what": "two or three"
+    },
+    {
+      "id": "decor.cliff_foot_barnacle_fill",
+      "file": "CliffFootGrowth_barnacle_fill.png",
+      "kind": "barnacle",
+      "piece": "fill",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tileable": true,
+      "coverage": 0.159,
+      "colours": [
+        "#6f6e6b",
+        "#98928a",
+        "#a29686",
+        "#b8b09c",
+        "#d9d2c0"
+      ],
+      "what": "seamless 2 m of crust in patches thinning to speckle"
+    },
+    {
+      "id": "decor.cliff_foot_barnacle_crust",
+      "file": "CliffFootGrowth_barnacle_crust.png",
+      "kind": "barnacle",
+      "piece": "crust",
+      "size": [
+        40,
+        28
+      ],
+      "metres": [
+        1.25,
+        0.875
+      ],
+      "tileable": false,
+      "coverage": 0.367,
+      "colours": [
+        "#6f6e6b",
+        "#98928a",
+        "#a29686",
+        "#b8b09c",
+        "#d9d2c0"
+      ],
+      "what": "a crust with a crowded core"
+    },
+    {
+      "id": "decor.cliff_foot_barnacle_patch",
+      "file": "CliffFootGrowth_barnacle_patch.png",
+      "kind": "barnacle",
+      "piece": "patch",
+      "size": [
+        24,
+        18
+      ],
+      "metres": [
+        0.75,
+        0.562
+      ],
+      "tileable": false,
+      "coverage": 0.361,
+      "colours": [
+        "#6f6e6b",
+        "#98928a",
+        "#a29686",
+        "#b8b09c",
+        "#d9d2c0"
+      ],
+      "what": "a patch"
+    },
+    {
+      "id": "decor.cliff_foot_barnacle_spot",
+      "file": "CliffFootGrowth_barnacle_spot.png",
+      "kind": "barnacle",
+      "piece": "spot",
+      "size": [
+        14,
+        11
+      ],
+      "metres": [
+        0.438,
+        0.344
+      ],
+      "tileable": false,
+      "coverage": 0.331,
+      "colours": [
+        "#6f6e6b",
+        "#98928a",
+        "#a29686",
+        "#b8b09c",
+        "#d9d2c0"
+      ],
+      "what": "a spot"
+    },
+    {
+      "id": "decor.cliff_foot_barnacle_speck",
+      "file": "CliffFootGrowth_barnacle_speck.png",
+      "kind": "barnacle",
+      "piece": "speck",
+      "size": [
+        9,
+        8
+      ],
+      "metres": [
+        0.281,
+        0.25
+      ],
+      "tileable": false,
+      "coverage": 0.056,
+      "colours": [
+        "#6f6e6b",
+        "#d9d2c0"
+      ],
+      "what": "a few scattered"
+    }
+  ]
+}
