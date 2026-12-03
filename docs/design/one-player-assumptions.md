@@ -1,6 +1,6 @@
 # One-player assumptions
 
-This is an executable census of the first-week seams at `98f9f3c55a1bfb3dda2e2c52a035138b0d9fab7a`.
+This is an executable census of the first-week seams at `bd571ba5c7015086c3518cf911f310ff08f8986f`.
 The entries below are the ratchet itself: `OnePlayerAssumptionTests` reads this document,
 then compares exact occurrence counts by rule, runtime file and declaring member. Paths
 are relative to `Assets/_Project/Code/`. No gameplay behavior changes here.
@@ -18,11 +18,10 @@ save file; this census neither implements nor changes that ending.
 These decisions follow the co-op plan in [#1563](https://github.com/apholmes7-bot/hiddenharbours/pull/1563)
 and the first-week canon in [ADR 0062](../adr/0062-the-first-week-is-closed-by-weather.md).
 The earlier ownership audit in [#1521](https://github.com/apholmes7-bot/hiddenharbours/pull/1521)
-informed this census. Its files are not copied or changed. On this source baseline,
-`ModuleBoundaryTests.cs` checks assembly boundaries and `PlayerTransformRelayTests.cs`
-checks relay lifetime; neither performs a member census. The proposed lexical audit
-in #1521 remains separate; this adds reflection, locator consumers, exact member counts,
-shared-state classifications and stale-entry rejection.
+is now on main; its files are not copied or changed. Its named lexical-token guard caps
+counts and includes flat save/instance fields. This census adds exact per-member counts,
+stale-entry rejection, personal locator consumers, broader lookup forms and independent
+runtime metadata coverage. Keep both: the census does not replace the audit's save-field rules.
 
 `PER PLAYER` identifies a personal binding or selection that must become explicit.
 `SHARED` includes legitimate world registries and immutable resources retained by the
@@ -67,29 +66,41 @@ rather than silently ignoring it. Future syntax needs a recognition test before 
 
 ## Remaining design and persistence work
 
-The existing save is version 26; this change adds no saved field, snapshot, migration or
-runtime state. A later save step must map today's personal rows to the initial player and
-serialize player-keyed body, clothing, skill, equipment custody, caught notes, region and
-both last-bed references. It must preserve a leaving guest's held instances without
-duplicating them. The separate version 27 proposal is not modified or treated as a promise
-that every co-op persistence requirement is already covered.
+The existing save is version 28; this change adds no saved field, snapshot, migration or
+runtime state. Main already has player-keyed clothing and skill rows. That is not complete
+co-op persistence: body state, equipment custody, caught notes, region and both last-bed
+references still need an ownership audit and migration where unkeyed. A leaving guest's
+held instances must remain with that player without duplication.
 
 The bed flags in `World/InteriorBed.cs` and the flat rest rows in `Core/Save/SaveData.cs`
 remain semantic debt: a bed must be claimable by a particular sleeper, with a per-player
 last land bed and last boat bed. These instance/data declarations are outside the static
 reference patterns; `RestQuorum`, sleep identity uses and `RestLocker` below guard their
-current global entry points. Skill and fitted rod parts are proposed separately and are
-not present at this baseline; new global personal services will fail this ratchet.
+current global entry points. Skill, fitted rods and clothing are now on main. Their shared
+registries expose player-keyed access; their local-player defaults still require caller review.
+The new roster provider takes participant identities, while its unset fallback remains local.
 
 Friendship edges need the acting player's identity even if the village graph is shared.
 The daily gift cap's scope is still uncertain. The cooking runner's station/actor lifetime
 and machine-local presenter bindings also need verification. None is silently approved
 as shared merely because it is a singleton today.
 
-No editor, scene, gameplay integration or full EditMode run was performed for this change.
-Standalone lexical cases and an independent source-syntax comparison exercise the census;
-the runtime-assembly reflection case and project compilation await CI. A passing census
-does not establish playable co-op or certify scene placement.
+No editor, scene or gameplay integration run was performed for this refresh. All 43 NUnit
+fixture cases pass outside Unity, including the metadata check over 13 current runtime
+assemblies compiled with the pinned compiler and cached external dependencies. An
+independent syntax check agrees on all static declarations and personal service uses.
+Engine lifecycle, code weaving and the full native suite remain CI work; this does not
+establish playable co-op or certify scene placement.
+
+The refresh fixes literal chunks inside interpolated strings being mistaken for punctuation
+or keywords. In a string like `"{label}[{index}]"`, that could lose a namespace and attribute
+a later lookup to the wrong member. Eight regression cases preserve namespace, member
+identity and the expressions inside interpolations; the reflection assertion stays intact.
+
+The exact census is 518 findings / 541 occurrences in 1,660 runtime files (previously
+445 / 467). Seventy-four keys were added and one retired; no retained count increased.
+The retired `BoatWakeEmitter.BuildTierSprites` lookup is now correctly owned by `Rescan`.
+Added personal globals are recorded debt from main, not permission to introduce more.
 
 ## Pinned census by system
 
@@ -122,15 +133,21 @@ does not establish playable co-op or certify scene placement.
 - `personal-save|Player/PlayerGear.cs|PlayerGear.Owns` (1) -- PER PLAYER -- Resolve the acting player's equipment and custody; a shared purchase record must not grant a second physical rod.
 - `service-use|Boats/BoatFuelTank.cs|BoatFuelTank.HeldVessel|GameServices.Hands` (1) -- PER PLAYER -- Pass the acting player's carrier through Core; retain custody with that player on leaving.
 - `service-use|Core/Body/BodyService.cs|BodyService.BodyService|GameServices.CarriedLoad` (1) -- PER PLAYER -- Measure the acting player's carried load, not a process-wide carrier.
+- `service-use|Core/Food/FoodEater.cs|FoodEater.FoodEater|GameServices.BagHands` (1) -- PER PLAYER -- Pass the acting player's bag carrier into eating, mending or interaction; take goods only from that player's physical bag.
 - `service-use|Core/Food/FoodEater.cs|FoodEater.FoodEater|GameServices.CatchHands` (1) -- PER PLAYER -- Pass the acting player's catch hands; transfer the physical catch once.
 - `service-use|Core/Food/RecipeRunner.cs|RecipeRunner.RecipeRunner|GameServices.CatchHands` (1) -- PER PLAYER -- Pass the acting player's catch hands; transfer the physical catch once.
 - `service-use|Core/Interaction/ICarriable.cs|CarriedItem.InHand|GameServices.Hands` (1) -- PER PLAYER -- Pass the acting player's carrier through Core; retain custody with that player on leaving.
+- `service-use|Core/Interaction/SinglePlayerActorServices.cs|SinglePlayerActorServices.TryResolve|GameServices.BagHands` (1) -- PER PLAYER -- Keep this compatibility adapter restricted to the explicit local key; guests use ActorServicesByPlayer and must never fall back to these hands.
+- `service-use|Core/Interaction/SinglePlayerActorServices.cs|SinglePlayerActorServices.TryResolve|GameServices.Hands` (1) -- PER PLAYER -- Keep this compatibility adapter restricted to the explicit local key; guests use ActorServicesByPlayer and must never fall back to these hands.
+- `service-use|Economy/DoryMendingStation.cs|DoryMendingStation.Interact|GameServices.BagHands` (1) -- PER PLAYER -- Pass the acting player's bag carrier into eating, mending or interaction; take goods only from that player's physical bag.
 - `service-use|Economy/FuelPump.cs|FuelPump.HeldVessel|GameServices.Hands` (1) -- PER PLAYER -- Pass the acting player's carrier through Core; retain custody with that player on leaving.
 - `service-use|Economy/WharfSellPoint.cs|WharfSellPoint.SellOverTheCounter|GameServices.Hands` (1) -- PER PLAYER -- Pass the acting player's carrier through Core; retain custody with that player on leaving.
 - `service-use|Fishing/ClamDig.cs|ClamDig.CatchHandsAvailable|GameServices.CatchHands` (1) -- PER PLAYER -- Pass the acting player's catch hands; transfer the physical catch once.
 - `service-use|Fishing/ClamDig.cs|ClamDig.EnsureBucket|GameServices.PlayerHold` (1) -- PER PLAYER -- Select the acting player's carried bucket or explicitly named storage.
 - `service-use|Fishing/ClamDig.cs|ClamDig.HandsAlreadyFull|GameServices.Hands` (1) -- PER PLAYER -- Pass the acting player's carrier through Core; retain custody with that player on leaving.
 - `service-use|Fishing/ClamDig.cs|ClamDig.TryLandInHand|GameServices.CatchHands` (1) -- PER PLAYER -- Pass the acting player's catch hands; transfer the physical catch once.
+- `service-use|Fishing/DevFishingInput.cs|DevFishingInput.RodInHand|GameServices.Hands` (1) -- PER PLAYER -- Pass the acting player's carrier through Core; retain custody with that player on leaving.
+- `service-use|Fishing/FishingController.cs|FishingController.CaptureRodAlone|GameServices.Hands` (1) -- PER PLAYER -- Pass the acting player's carrier through Core; retain custody with that player on leaving.
 - `service-use|Fishing/FishingController.cs|FishingController.TryLandInHand|GameServices.CatchHands` (1) -- PER PLAYER -- Pass the acting player's catch hands; transfer the physical catch once.
 - `service-use|Player/CarriableBucket.cs|CarriableBucket.ResolveHands|GameServices.Hands` (1) -- PER PLAYER -- Pass the acting player's carrier through Core; retain custody with that player on leaving.
 - `service-use|Player/CarriableFuelContainer.cs|CarriableFuelContainer.ResolveHands|GameServices.Hands` (1) -- PER PLAYER -- Pass the acting player's carrier through Core; retain custody with that player on leaving.
@@ -150,10 +167,12 @@ does not establish playable co-op or certify scene placement.
 - `service-use|Player/ClamBucket.cs|ClamBucket.OnEnable|GameServices.PlayerHold` (1) -- PER PLAYER -- Select the acting player's carried bucket or explicitly named storage.
 - `service-use|Player/DeckRiderMeshPresenter.cs|DeckRiderMeshPresenter.CarryNow|GameServices.Hands` (1) -- PER PLAYER -- Pass the acting player's carrier through Core; retain custody with that player on leaving.
 - `service-use|Player/DigImpactRelay.cs|DigImpactRelay.Reader|GameServices.Hands` (1) -- PER PLAYER -- Pass the acting player's carrier through Core; retain custody with that player on leaving.
+- `service-use|Player/Photography/PlayerPhotoCamera.cs|PlayerPhotoCamera.Update|GameServices.Hands` (2) -- PER PLAYER -- Pass the acting player's carrier through Core; retain custody with that player on leaving.
 - `service-use|Player/StowageRack.cs|StowageRack.PublishedHands|GameServices.Hands` (1) -- PER PLAYER -- Pass the acting player's carrier through Core; retain custody with that player on leaving.
 - `service-use|UI/HudController.cs|HudController.UpdateHelmFishingHint|GameServices.Hands` (1) -- PER PLAYER -- Pass the acting player's carrier through Core; retain custody with that player on leaving.
 - `service-use|World/Shops/ShelfGood.cs|ShelfGood.HasFreeHand|GameServices.Hands` (1) -- PER PLAYER -- Pass the acting player's carrier through Core; retain custody with that player on leaving.
 - `service-use|World/Shops/ShelfGood.cs|ShelfGood.Press|GameServices.BagHands` (1) -- PER PLAYER -- Pass the shopper's bag hands; the purchase must enter his actual carried bag.
+- `service-use|World/WorldInteractor.cs|WorldInteractor.Begin|GameServices.BagHands` (1) -- PER PLAYER -- Pass the acting player's bag carrier into eating, mending or interaction; take goods only from that player's physical bag.
 - `service-use|World/WorldInteractor.cs|WorldInteractor.GatherGifts|GameServices.CatchHands` (1) -- PER PLAYER -- Pass the acting player's catch hands; transfer the physical catch once.
 - `service-use|World/WorldInteractor.cs|WorldInteractor.GatherGifts|GameServices.Hands` (1) -- PER PLAYER -- Pass the acting player's carrier through Core; retain custody with that player on leaving.
 - `service-use|World/WorldInteractor.cs|WorldInteractor.GatherGifts|GameServices.PlayerHold` (1) -- PER PLAYER -- Select the acting player's carried bucket or explicitly named storage.
@@ -180,6 +199,7 @@ does not establish playable co-op or certify scene placement.
 - `service-use|Core/Cleanliness/CleanlinessResponder.cs|CleanlinessResponder.OnWater|GameServices.Cleanliness` (1) -- PER PLAYER -- Resolve dirt and washing against the acting player's cleanliness.
 - `service-use|Core/Food/FoodEater.cs|FoodEater.FoodEater|GameServices.Body` (1) -- PER PLAYER -- Pass the acting player's body into the operation.
 - `service-use|Core/Food/FoodEater.cs|FoodEater.FoodEater|GameServices.Needs` (1) -- PER PLAYER -- Resolve hunger, fatigue and recovery from the acting player's needs.
+- `service-use|Core/Food/HeldFoodInteraction.cs|HeldFoodInteraction.HeldFoodInteraction|GameServices.Food` (1) -- PER PLAYER -- Give the eating action its player and his held item; debit that item once.
 - `service-use|Core/Kitchen/SeatSession.cs|SeatSession.Needs|GameServices.Needs` (1) -- PER PLAYER -- Resolve hunger, fatigue and recovery from the acting player's needs.
 - `service-use|Core/Needs/CharacterFactors.cs|CharacterFactors.Player|GameServices.Body` (1) -- PER PLAYER -- Pass the acting player's body into the operation.
 - `service-use|Core/Needs/CharacterFactors.cs|CharacterFactors.Player|GameServices.Needs` (1) -- PER PLAYER -- Resolve hunger, fatigue and recovery from the acting player's needs.
@@ -195,6 +215,10 @@ does not establish playable co-op or certify scene placement.
 - `service-use|Core/Save/SleepFlow.cs|SleepFlow.Wake|GameServices.Needs` (1) -- PER PLAYER -- Resolve hunger, fatigue and recovery from the acting player's needs.
 - `service-use|Environment/GameClock.cs|GameClock.TickNeeds|GameServices.Needs` (1) -- PER PLAYER -- Resolve hunger, fatigue and recovery from the acting player's needs.
 - `service-use|Fishing/FishingController.cs|FishingController.WithBiteWaitTrait|GameServices.Traits` (1) -- PER PLAYER -- Resolve the acting player's traits before applying action modifiers.
+- `service-use|Player/CarriableShoppingBag.cs|CarriableShoppingBag.ActionAvailable|GameServices.Food` (1) -- PER PLAYER -- Give the eating action its player and his held item; debit that item once.
+- `service-use|Player/CarriableShoppingBag.cs|CarriableShoppingBag.Foods|GameServices.Food` (1) -- PER PLAYER -- Give the eating action its player and his held item; debit that item once.
+- `service-use|Player/CarriableShoppingBag.cs|CarriableShoppingBag.Interact|GameServices.Food` (1) -- PER PLAYER -- Give the eating action its player and his held item; debit that item once.
+- `service-use|Player/CarryHands.Food.cs|CarryHands.RegisterFoodChoices|GameServices.Food` (1) -- PER PLAYER -- Give the eating action its player and his held item; debit that item once.
 - `service-use|Player/DeckRiderMeshPresenter.cs|DeckRiderMeshPresenter.OnEnable|GameServices.Appearance` (1) -- PER PLAYER -- Bind appearance to the acting player; keep worn choices in his record.
 - `service-use|Player/StinkLines.cs|StinkLinesPresenter.LateUpdate|GameServices.Cleanliness` (1) -- PER PLAYER -- Resolve dirt and washing against the acting player's cleanliness.
 - `service-use|UI/CharacterCreatorModel.cs|CharacterCreatorModel.CharacterCreatorModel|GameServices.Appearance` (1) -- PER PLAYER -- Bind appearance to the acting player; keep worn choices in his record.
@@ -209,23 +233,37 @@ does not establish playable co-op or certify scene placement.
 - `static|Core/Services/GameServices.cs|GameServices.Appearance` (1) -- PER PLAYER -- Bind appearance to the acting player; keep worn choices in his record.
 - `static|Core/Services/GameServices.cs|GameServices.Body` (1) -- PER PLAYER -- Pass the acting player's body into the operation.
 - `static|Core/Services/GameServices.cs|GameServices.Cleanliness` (1) -- PER PLAYER -- Resolve dirt and washing against the acting player's cleanliness.
+- `static|Core/Services/GameServices.cs|GameServices.Clothing` (1) -- SHARED -- Shared registry with player-keyed records; resolve the acting player explicitly instead of a Local accessor or empty-key fallback.
 - `static|Core/Services/GameServices.cs|GameServices.Food` (1) -- PER PLAYER -- Give the eating action its player and his held item; debit that item once.
 - `static|Core/Services/GameServices.cs|GameServices.Needs` (1) -- PER PLAYER -- Resolve hunger, fatigue and recovery from the acting player's needs.
 - `static|Core/Services/GameServices.cs|GameServices.PlayerStrength` (1) -- PER PLAYER -- Read the acting player's strength when computing work.
+- `static|Core/Services/GameServices.cs|GameServices.RodFittings` (1) -- SHARED -- Shared registry with player-keyed records; resolve the acting player explicitly instead of a Local accessor or empty-key fallback.
+- `static|Core/Services/GameServices.cs|GameServices.RodSkills` (1) -- SHARED -- Shared registry with player-keyed records; resolve the acting player explicitly instead of a Local accessor or empty-key fallback.
 - `static|Core/Services/GameServices.cs|GameServices.Traits` (1) -- PER PLAYER -- Resolve the acting player's traits before applying action modifiers.
 - `static|Core/Services/GameServices.cs|GameServices._appearance` (1) -- PER PLAYER -- Bind appearance to the acting player; keep worn choices in his record.
 - `static|Core/Services/GameServices.cs|GameServices._body` (1) -- PER PLAYER -- Pass the acting player's body into the operation.
 - `static|Core/Services/GameServices.cs|GameServices._cleanliness` (1) -- PER PLAYER -- Resolve dirt and washing against the acting player's cleanliness.
+- `static|Core/Services/GameServices.cs|GameServices._clothing` (1) -- SHARED -- Shared registry with player-keyed records; resolve the acting player explicitly instead of a Local accessor or empty-key fallback.
 - `static|Core/Services/GameServices.cs|GameServices._food` (1) -- PER PLAYER -- Give the eating action its player and his held item; debit that item once.
 - `static|Core/Services/GameServices.cs|GameServices._needs` (1) -- PER PLAYER -- Resolve hunger, fatigue and recovery from the acting player's needs.
 - `static|Core/Services/GameServices.cs|GameServices._playerStrength` (1) -- PER PLAYER -- Read the acting player's strength when computing work.
+- `static|Core/Services/GameServices.cs|GameServices._rodFittings` (1) -- SHARED -- Shared registry with player-keyed records; resolve the acting player explicitly instead of a Local accessor or empty-key fallback.
+- `static|Core/Services/GameServices.cs|GameServices._rodSkills` (1) -- SHARED -- Shared registry with player-keyed records; resolve the acting player explicitly instead of a Local accessor or empty-key fallback.
 - `static|Core/Services/GameServices.cs|GameServices._traits` (1) -- PER PLAYER -- Resolve the acting player's traits before applying action modifiers.
 
 ### Dory, boarding and helm
 
+- `lookup|App/CoopComposition/CoopDevStart.cs|CoopDevStart.Awake|FindFirstObjectByType<PlayerWalkController>` (1) -- PER PLAYER -- Trial composition or proof selects the first local body, boat or rider; bind the participant explicitly before expanding the trial.
+- `lookup|App/CoopComposition/CoopDevStart.cs|CoopDevStart.Start|FindFirstObjectByType<BoatController>` (1) -- PER PLAYER -- Trial composition or proof selects the first local body, boat or rider; bind the participant explicitly before expanding the trial.
+- `lookup|App/CoopComposition/CoopDevStart.cs|CoopDevStart.Start|FindFirstObjectByType<ControlSwitcher>` (1) -- PER PLAYER -- Trial composition or proof selects the first local body, boat or rider; bind the participant explicitly before expanding the trial.
+- `lookup|App/CoopComposition/CoopDevStart.cs|CoopDevStart.Start|FindFirstObjectByType<PlayerWalkController>` (1) -- PER PLAYER -- Trial composition or proof selects the first local body, boat or rider; bind the participant explicitly before expanding the trial.
+- `lookup|App/CoopComposition/CoopProcessProof.cs|CoopProcessProof.RecordPlacement|FindFirstObjectByType<BoatController>` (1) -- PER PLAYER -- Trial composition or proof selects the first local body, boat or rider; bind the participant explicitly before expanding the trial.
+- `lookup|App/CoopComposition/CoopProcessProof.cs|CoopProcessProof.RecordPlacement|FindFirstObjectByType<DeckRiderVisual>` (1) -- PER PLAYER -- Trial composition or proof selects the first local body, boat or rider; bind the participant explicitly before expanding the trial.
+- `lookup|App/CoopComposition/CoopReplicaView.cs|CoopReplicaView.LocalPictureDatum|FindFirstObjectByType<BoatController>` (1) -- PER PLAYER -- Trial composition or proof selects the first local body, boat or rider; bind the participant explicitly before expanding the trial.
 - `lookup|App/PersistentHoldProxy.cs|PersistentHoldProxy.Resolve|FindAnyObjectByType<ShipHold>` (1) -- PER PLAYER -- Select the shared hull by stable hull identity or this player's boarding claim; never take an arbitrary boat.
 - `lookup|Boats/AmbientFleetPresenter.cs|AmbientFleetPresenter.EvaluateGate|FindAnyObjectByType<BoatController>` (1) -- PER PLAYER -- Select the shared hull by stable hull identity or this player's boarding claim; never take an arbitrary boat.
 - `service-use|Art/BoatSpotlight.cs|BoatSpotlight.PlayerSwitchesThisBeam|GameServices.Helm` (1) -- PER PLAYER -- Use one exclusive helm claim per shared hull plus a separate occupant set.
+- `service-use|Art/WalkerLights.cs|WalkerLights.BoatSpotlightAnswersTheKey|GameServices.Helm` (1) -- PER PLAYER -- Use one exclusive helm claim per shared hull plus a separate occupant set.
 - `service-use|Audio/AudioDirector.cs|AudioDirector.SampleBoat|GameServices.ActiveBoat` (1) -- PER PLAYER -- Resolve which hull this player is aboard; the dory itself stays shared.
 - `service-use|Boats/ActiveBoatProbe.cs|ActiveBoatProbe.OnDisable|GameServices.ActiveBoat` (2) -- PER PLAYER -- Resolve which hull this player is aboard; the dory itself stays shared.
 - `service-use|Boats/ActiveBoatProbe.cs|ActiveBoatProbe.OnEnable|GameServices.ActiveBoat` (1) -- PER PLAYER -- Resolve which hull this player is aboard; the dory itself stays shared.
@@ -234,6 +272,7 @@ does not establish playable co-op or certify scene placement.
 - `service-use|Boats/BoatCutaway.cs|BoatCutaway.PlayerIsAtThisHelm|GameServices.Helm` (1) -- PER PLAYER -- Use one exclusive helm claim per shared hull plus a separate occupant set.
 - `service-use|Boats/BoatFuelTank.cs|BoatFuelTank.OnDisable|GameServices.ActiveBoatFuel` (2) -- PER PLAYER -- Select the hull through the acting player; fuel remains shared hull state.
 - `service-use|Boats/BoatFuelTank.cs|BoatFuelTank.OnEnable|GameServices.ActiveBoatFuel` (1) -- PER PLAYER -- Select the hull through the acting player; fuel remains shared hull state.
+- `service-use|Boats/CabinLightSwitch.cs|CabinLightSwitch.IsOnPlayersBoat|GameServices.Helm` (1) -- PER PLAYER -- Use one exclusive helm claim per shared hull plus a separate occupant set.
 - `service-use|Boats/DevBoatInput.cs|DevBoatInput.RowingStationManned|GameServices.Helm` (1) -- PER PLAYER -- Use one exclusive helm claim per shared hull plus a separate occupant set.
 - `service-use|Boats/HelmControlRelay.cs|HelmControlRelay.IsPlayerHelm|GameServices.Helm` (1) -- PER PLAYER -- Use one exclusive helm claim per shared hull plus a separate occupant set.
 - `service-use|Boats/HelmControlRelay.cs|HelmControlRelay.IsPlayersBoat|GameServices.Helm` (1) -- PER PLAYER -- Use one exclusive helm claim per shared hull plus a separate occupant set.
@@ -242,6 +281,7 @@ does not establish playable co-op or certify scene placement.
 - `service-use|Core/Nav/NavTrackRecorder.cs|NavTrackRecorder.Tick|GameServices.HelmInstruments` (1) -- PER PLAYER -- Select the named hull's instruments through this player's view or helm claim.
 - `service-use|Economy/FuelPump.cs|FuelPump.TargetVessel|GameServices.ActiveBoatFuel` (1) -- PER PLAYER -- Select the hull through the acting player; fuel remains shared hull state.
 - `service-use|Economy/StallReach.cs|StallReach.Enable|GameServices.ActiveBoat` (1) -- PER PLAYER -- Resolve which hull this player is aboard; the dory itself stays shared.
+- `service-use|Fishing/FishingController.cs|FishingController.OnLanded|GameServices.Helm` (1) -- PER PLAYER -- Use one exclusive helm claim per shared hull plus a separate occupant set.
 - `service-use|Player/ControlSwitcher.cs|ControlSwitcher.OnDestroy|GameServices.Helm` (4) -- PER PLAYER -- Use one exclusive helm claim per shared hull plus a separate occupant set.
 - `service-use|Player/ControlSwitcher.cs|ControlSwitcher.PublishBoatOwnership|GameServices.Helm` (2) -- PER PLAYER -- Use one exclusive helm claim per shared hull plus a separate occupant set.
 - `service-use|UI/ChartplotterOverlayHost.cs|ChartplotterOverlayHost.BuildState|GameServices.ActiveBoat` (1) -- PER PLAYER -- Resolve which hull this player is aboard; the dory itself stays shared.
@@ -257,11 +297,11 @@ does not establish playable co-op or certify scene placement.
 - `service-use|UI/RadarOverlayHost.cs|RadarOverlayHost.Update|GameServices.HelmInstruments` (1) -- PER PLAYER -- Select the named hull's instruments through this player's view or helm claim.
 - `service-use|UI/SounderOverlayHost.cs|SounderOverlayHost.Update|GameServices.HelmInstruments` (1) -- PER PLAYER -- Select the named hull's instruments through this player's view or helm claim.
 - `service-use|World/Campaign/CampaignBarrierDirector.cs|CampaignBarrierDirector.Step|GameServices.Helm` (2) -- PER PLAYER -- Use one exclusive helm claim per shared hull plus a separate occupant set.
-- `static|Core/Services/GameServices.cs|GameServices.ActiveBoat` (1) -- PER PLAYER -- Resolve which hull this player is aboard; the dory itself stays shared.
 - `static|Core/Services/GameServices.cs|GameServices.ActiveBoatFuel` (1) -- PER PLAYER -- Select the hull through the acting player; fuel remains shared hull state.
-- `static|Core/Services/GameServices.cs|GameServices.Helm` (1) -- PER PLAYER -- Use one exclusive helm claim per shared hull plus a separate occupant set.
+- `static|Core/Services/GameServices.cs|GameServices.ActiveBoat` (1) -- PER PLAYER -- Resolve which hull this player is aboard; the dory itself stays shared.
 - `static|Core/Services/GameServices.cs|GameServices.HelmControl` (1) -- PER PLAYER -- Bind input to the player holding the hull's exclusive helm claim.
 - `static|Core/Services/GameServices.cs|GameServices.HelmInstruments` (1) -- PER PLAYER -- Select the named hull's instruments through this player's view or helm claim.
+- `static|Core/Services/GameServices.cs|GameServices.Helm` (1) -- PER PLAYER -- Use one exclusive helm claim per shared hull plus a separate occupant set.
 - `static|Player/ControlSwitcher.cs|ControlSwitcher._helmFallbackLogged` (1) -- UNSURE -- This static flag suppresses a fallback warning, not a helm claim; it may stay diagnostic-only, but must never select a player.
 
 ### Position, regions and arrival
@@ -280,11 +320,13 @@ does not establish playable co-op or certify scene placement.
 - `service-use|App/ArrivalOpening.Sea.cs|ArrivalOpening.BeginSeaHop|GameServices.PendingArrivalKey` (2) -- PER PLAYER -- Keep the destination entry key on the travelling player's transition.
 - `service-use|App/ArrivalOpening.cs|ArrivalOpening.Spawn|GameServices.PlayerTransform` (1) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.
 - `service-use|App/CameraFollow.cs|CameraFollow.Bounds|GameServices.CurrentRegionBounds` (1) -- PER PLAYER -- Resolve bounds for the queried player's region; bind the local view separately.
+- `service-use|App/CoopComposition/CoopProcessProof.cs|CoopProcessProof.Start|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
 - `service-use|App/RegionAnchor.cs|RegionAnchor.ConfigureExtent|GameServices.CurrentRegionBounds` (1) -- PER PLAYER -- Resolve bounds for the queried player's region; bind the local view separately.
 - `service-use|App/RegionAnchor.cs|RegionAnchor.OnDisable|GameServices.CurrentRegionBounds` (2) -- PER PLAYER -- Resolve bounds for the queried player's region; bind the local view separately.
 - `service-use|App/RegionAnchor.cs|RegionAnchor.OnDisable|GameServices.CurrentRegionId` (2) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
 - `service-use|App/RegionAnchor.cs|RegionAnchor.OnEnable|GameServices.CurrentRegionBounds` (1) -- PER PLAYER -- Resolve bounds for the queried player's region; bind the local view separately.
 - `service-use|App/RegionAnchor.cs|RegionAnchor.OnEnable|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
+- `service-use|App/RegionTravelCoordinator.cs|RegionTravelCoordinator.ApplyBoatWithhold|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
 - `service-use|App/RegionTravelCoordinator.cs|RegionTravelCoordinator.BeginCrossing|GameServices.PendingArrivalKey` (1) -- PER PLAYER -- Keep the destination entry key on the travelling player's transition.
 - `service-use|App/RegionTravelCoordinator.cs|RegionTravelCoordinator.FixedUpdate|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
 - `service-use|App/RegionTravelCoordinator.cs|RegionTravelCoordinator.OnActiveSceneChanged|GameServices.ConsumePendingArrivalKey` (1) -- PER PLAYER -- Consume only the travelling player's pending entry key.
@@ -311,8 +353,14 @@ does not establish playable co-op or certify scene placement.
 - `service-use|Core/Save/RestSaveResponder.cs|RestSaveResponder.Write|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
 - `service-use|Core/Save/RestWakeRestorer.cs|RestWakeRestorer.Wake|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
 - `service-use|Core/Save/RestWakeRestorer.cs|RestWakeRestorer.Wake|GameServices.PlayerTransform` (1) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.
+- `service-use|Economy/DoryMendingStation.cs|DoryMendingStation.Interact|GameServices.PlayerTransform` (1) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.
+- `service-use|Economy/DoryMendingStation.cs|DoryMendingStation.Launch|GameServices.Whereabouts` (1) -- PER PLAYER -- Query whereabouts by player key so the guest can occupy another region.
+- `service-use|Economy/DoryMendingStation.cs|DoryMendingStation.Press|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
+- `service-use|Economy/DoryMendingStation.cs|DoryMendingStation.TickHeld|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
+- `service-use|Economy/DoryMendingStation.cs|DoryMendingStation.Update|GameServices.PlayerTransform` (1) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.
 - `service-use|Environment/DugHolePresenter.cs|DugHolePresenter.OnMoment|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
 - `service-use|Environment/DugHolePresenter.cs|DugHolePresenter.Update|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
+- `service-use|Environment/Wildlife/SealHaulout.cs|SealHaulout.Tick|GameServices.PlayerTransform` (1) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.
 - `service-use|Fishing/FishingController.cs|FishingController.EffectiveRegionId|GameServices.CurrentRegionId` (2) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
 - `service-use|Fishing/IFishSchoolWorld.cs|LiveFishSchoolWorld.RegionId|GameServices.CurrentRegionId` (2) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
 - `service-use|Player/CarriableShoppingBag.cs|CarriableShoppingBag.StandsHere|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
@@ -321,6 +369,7 @@ does not establish playable co-op or certify scene placement.
 - `service-use|Player/ChestFreezerArt.cs|ChestFreezerArt.LateUpdate|GameServices.PlayerTransform` (1) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.
 - `service-use|Player/CookingStationFixture.cs|CookingStationFixture.Say|GameServices.PlayerTransform` (1) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.
 - `service-use|Player/FreezerContentsPresenter.cs|FreezerContentsPresenter.LateUpdate|GameServices.PlayerTransform` (1) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.
+- `service-use|Player/Photography/PlayerPhotoCamera.cs|PlayerPhotoCamera.Update|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
 - `service-use|UI/CharacterCreatorPanel.cs|CharacterCreatorPanel.CaptureWorld|GameServices.PlayerTransform` (1) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.
 - `service-use|UI/CharacterCreatorPanel.cs|CharacterCreatorPanel.LateUpdate|GameServices.PlayerTransform` (1) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.
 - `service-use|UI/ChartplotterOverlayHost.cs|ChartplotterOverlayHost.CommitName|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
@@ -336,11 +385,13 @@ does not establish playable co-op or certify scene placement.
 - `service-use|World/Campaign/CampaignBarrierDirector.cs|CampaignBarrierDirector.Step|GameServices.PlayerTransform` (1) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.
 - `service-use|World/Conversations/NpcConversationDirector.cs|NpcConversationDirector.AnyAuthoredForCurrentRegion|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
 - `service-use|World/Conversations/NpcConversationDirector.cs|NpcConversationDirector.TryStartOne|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
+- `service-use|World/FootbridgeDeck.cs|FootbridgeDeck.FixedUpdate|GameServices.PlayerTransform` (1) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.
 - `service-use|World/InnerVoiceDirector.cs|InnerVoiceDirector.TrySpeak|GameServices.PlayerTransform` (1) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.
 - `service-use|World/InnerVoiceDirector.cs|InnerVoiceDirector.Update|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
 - `service-use|World/InnerVoiceDirector.cs|InnerVoiceDirector.Update|GameServices.PlayerTransform` (1) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.
 - `service-use|World/RegionPassage.cs|RegionPassage.Activate|GameServices.PendingArrivalKey` (2) -- PER PLAYER -- Keep the destination entry key on the travelling player's transition.
 - `service-use|World/RegionPassage.cs|RegionPassage.OnTriggerEnter2D|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
+- `service-use|World/SlipDory.cs|SlipDory.Think|GameServices.PlayerTransform` (1) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.
 - `service-use|World/Washrooms/SitPoint.cs|SitPoint.Update|GameServices.PlayerTransform` (1) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.
 - `service-use|World/Washrooms/WashStationPoint.cs|WashStationPoint.Update|GameServices.PlayerTransform` (1) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.
 - `service-use|World/WorldInteractor.cs|WorldInteractor.ResolvePlayer|GameServices.PlayerTransform` (1) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.
@@ -360,15 +411,22 @@ does not establish playable co-op or certify scene placement.
 - `identity-use|Core/Save/SleepFlow.cs|SleepFlow.Release|RestQuorum.LocalSleeper` (1) -- PER PLAYER -- Replace the fixed sleeper number with the acting player key; retain exclusive bed claims.
 - `identity-use|Core/Save/SleepFlow.cs|SleepFlow.Wake|RestQuorum.LocalSleeper` (1) -- PER PLAYER -- Replace the fixed sleeper number with the acting player key; retain exclusive bed claims.
 - `identity|Core/Save/RestQuorum.cs|RestQuorum.LocalSleeper` (1) -- PER PLAYER -- Replace the fixed sleeper number with the acting player key; retain exclusive bed claims.
+- `lookup|App/CoopComposition/CoopDevStart.cs|CoopDevStart.Awake|FindObjectsByType<SaveService>` (1) -- SHARED -- Trial setup or proof inspects session-wide save/opening objects; keep this bounded to the explicit memory-only trial session.
+- `lookup|App/CoopComposition/CoopDevStart.cs|CoopDevStart.Start|FindObjectsByType<ArrivalOpening>` (1) -- SHARED -- Trial setup or proof inspects session-wide save/opening objects; keep this bounded to the explicit memory-only trial session.
+- `lookup|App/CoopComposition/CoopProcessProof.cs|CoopProcessProof.Start|FindAnyObjectByType<SaveService>` (1) -- SHARED -- Trial setup or proof inspects session-wide save/opening objects; keep this bounded to the explicit memory-only trial session.
 - `lookup|App/ShellRestart.cs|ShellRestart.DestroyPersistentCore|FindObjectsByType<PersistentObject>` (1) -- SHARED -- Session teardown may enumerate persistent objects; only host session shutdown should end every player's world.
 - `personal-save|Core/Save/RestLocker.cs|RestLocker.Anchor` (1) -- PER PLAYER -- Take the player record explicitly; retain his last land bed and last boat bed separately.
 - `personal-save|Core/Save/RestLocker.cs|RestLocker.Place` (1) -- PER PLAYER -- Take the player record explicitly; retain his last land bed and last boat bed separately.
 - `static|App/ShellRestart.cs|ShellRestart._instance` (1) -- SHARED -- Keep session save and shutdown authority on the host; a guest leaving must retain his held things in his record.
 - `static|Core/Save/RestQuorum.cs|RestQuorum.Occupants` (1) -- SHARED -- The bed-to-sleeper claim map is correctly shared; use real player keys and a session roster for quorum.
+- `static|Core/Save/RestQuorum.cs|RestQuorum.ParticipantSource` (1) -- SHARED -- Session-wide roster provider; include every participating player and clear it at session teardown. The unset legacy fallback is still one player.
 - `static|Core/Save/RestQuorum.cs|RestQuorum.Players` (1) -- PER PLAYER -- Replace the literal player count with the present-player roster; require each player in a separate bed.
+- `static|Core/Save/RestQuorum.cs|RestQuorum.Rule` (1) -- SHARED -- Pure roster rule over explicit player and bunk identities; retain one shared evaluator.
 - `static|Core/Save/SaveService.cs|SaveService._instance` (1) -- SHARED -- Keep session save and shutdown authority on the host; a guest leaving must retain his held things in his record.
 - `static|Core/Services/GameServices.cs|GameServices.Clock` (1) -- SHARED -- World time is shared; restrict pause and authoritative clock changes to the host.
+- `static|Core/Services/GameServices.cs|GameServices.IslandWeek` (1) -- SHARED -- Shared island progression rules over a supplied save and day; let the host own story transitions.
 - `static|Core/Services/GameServices.cs|GameServices.Save` (1) -- SHARED -- Only the host writes the session save; later persistence must serialize player-keyed records.
+- `static|Core/Services/GameServices.cs|GameServices._islandWeek` (1) -- SHARED -- Shared island progression rules over a supplied save and day; let the host own story transitions.
 - `static|Core/Shell/ShellPause.cs|ShellPause.IsPaused` (1) -- SHARED -- World pause is shared but host-only; route guest menus to local input suppression instead.
 - `static|Core/Shell/ShellPause.cs|ShellPause._clockWasPaused` (1) -- SHARED -- World pause is shared but host-only; route guest menus to local input suppression instead.
 - `static|Core/Shell/ShellPause.cs|ShellPause._frozeClock` (1) -- SHARED -- World pause is shared but host-only; route guest menus to local input suppression instead.
@@ -381,6 +439,7 @@ does not establish playable co-op or certify scene placement.
 - `static|Core/Services/GameServices.cs|GameServices.Relationships` (1) -- SHARED -- The graph can be shared because its edges carry identities; replace fixed player identity at callers, not the whole graph.
 - `static|Core/Services/GameServices.cs|GameServices._relationships` (1) -- SHARED -- The graph can be shared because its edges carry identities; replace fixed player identity at callers, not the whole graph.
 - `static|World/Gifts/GiftLedger.cs|GiftLedger.Shared` (1) -- UNSURE -- The ledger keys the session and recipient only. Decide whether the daily gift cap is per giver or per recipient before adding a player key.
+- `static|World/Photography/PhotoRequestTalk.cs|PhotoRequestWatcher._instance` (1) -- PER PLAYER -- Forward PhotoTaken.PlayerKey to the album query; the watcher currently discards it and checks the local album.
 
 ### Local presentation and menus
 
@@ -404,6 +463,8 @@ does not establish playable co-op or certify scene placement.
 - `static|Core/Services/GameServices.cs|GameServices.WorldUnitsPerRenderedPixel` (1) -- PER PLAYER -- Bind this view or transition state to the local player; it must not drive another player's arrival or input.
 - `static|Economy/CatalogBookPresenter.cs|CatalogBookPresenter._instance` (1) -- PER PLAYER -- Keep a local view instance bound to an explicit player; all actions and data reads must use that binding.
 - `static|Economy/SellScreen.cs|SellScreen._instance` (1) -- PER PLAYER -- Keep a local view instance bound to an explicit player; all actions and data reads must use that binding.
+- `static|Player/Photography/PlayerPhotoCamera.cs|PlayerPhotoCamera.Instance` (1) -- PER PLAYER -- Bind camera controls, hands and album writes to the acting player; the singleton cannot select another participant.
+- `static|Player/Photography/PlayerPhotoCamera.cs|PlayerPhotoCamera._instance` (1) -- PER PLAYER -- Bind camera controls, hands and album writes to the acting player; the singleton cannot select another participant.
 - `static|UI/BoatUiWindowInput.cs|BoatUiWindowInput._instance` (1) -- PER PLAYER -- Keep a local view instance bound to an explicit player; all actions and data reads must use that binding.
 - `static|UI/CharacterCreatorOpener.cs|CharacterCreatorOpener._instance` (1) -- PER PLAYER -- Keep a local view instance bound to an explicit player; all actions and data reads must use that binding.
 - `static|UI/ChartplotterOverlayHost.cs|ChartplotterOverlayHost.Instance` (1) -- PER PLAYER -- Keep a local view instance bound to an explicit player; all actions and data reads must use that binding.
@@ -420,6 +481,7 @@ does not establish playable co-op or certify scene placement.
 - `static|UI/RadarOverlayHost.cs|RadarOverlayHost.Instance` (1) -- PER PLAYER -- Keep a local view instance bound to an explicit player; all actions and data reads must use that binding.
 - `static|UI/RadarOverlayHost.cs|RadarOverlayHost._instance` (1) -- PER PLAYER -- Keep a local view instance bound to an explicit player; all actions and data reads must use that binding.
 - `static|UI/RegionFadeOverlay.cs|RegionFadeOverlay._instance` (1) -- PER PLAYER -- Keep a local view instance bound to an explicit player; all actions and data reads must use that binding.
+- `static|UI/Shell/DemoClosingCard.cs|DemoClosingCard._instance` (1) -- PER PLAYER -- Keep a local view instance bound to an explicit player; all actions and data reads must use that binding.
 - `static|UI/Shell/PauseMenu.cs|PauseMenu._instance` (1) -- PER PLAYER -- Keep a local view instance bound to an explicit player; all actions and data reads must use that binding.
 - `static|UI/Shell/SettingsSheet.cs|SettingsSheet._instance` (1) -- PER PLAYER -- Keep a local view instance bound to an explicit player; all actions and data reads must use that binding.
 - `static|UI/Shell/ShellPresenter.cs|ShellPresenter._instance` (1) -- PER PLAYER -- Keep a local view instance bound to an explicit player; all actions and data reads must use that binding.
@@ -427,6 +489,8 @@ does not establish playable co-op or certify scene placement.
 - `static|UI/SounderOverlayHost.cs|SounderOverlayHost.Instance` (1) -- PER PLAYER -- Keep a local view instance bound to an explicit player; all actions and data reads must use that binding.
 - `static|UI/SounderOverlayHost.cs|SounderOverlayHost._instance` (1) -- PER PLAYER -- Keep a local view instance bound to an explicit player; all actions and data reads must use that binding.
 - `static|UI/TidePanel.cs|TidePanel._instance` (1) -- PER PLAYER -- Keep a local view instance bound to an explicit player; all actions and data reads must use that binding.
+- `static|UI/ViewfinderOverlay.cs|ViewfinderOverlay.Instance` (1) -- PER PLAYER -- Keep a local view instance bound to an explicit player; all actions and data reads must use that binding.
+- `static|UI/ViewfinderOverlay.cs|ViewfinderOverlay._instance` (1) -- PER PLAYER -- Keep a local view instance bound to an explicit player; all actions and data reads must use that binding.
 - `static|UI/WardrobePicker.cs|WardrobePicker.Instance` (1) -- PER PLAYER -- Keep a local view instance bound to an explicit player; all actions and data reads must use that binding.
 - `static|UI/WardrobePicker.cs|WardrobePicker._instance` (1) -- PER PLAYER -- Keep a local view instance bound to an explicit player; all actions and data reads must use that binding.
 - `static|World/AmbientSpeechPresenter.cs|AmbientSpeechPresenter.Instance` (1) -- PER PLAYER -- Keep a local view instance bound to an explicit player; all actions and data reads must use that binding.
@@ -435,15 +499,18 @@ does not establish playable co-op or certify scene placement.
 
 ### Shared resources and world registries
 
+- `lookup|App/CoopComposition/CoopDevStart.cs|CoopDevStart.BindReplicas|FindObjectsByType<CoopBoatReplica>` (1) -- SHARED -- Enumerate the connected replica set and retain owner/slot identity; never choose a participant by enumeration order.
+- `lookup|App/CoopComposition/CoopProcessProof.cs|CoopProcessProof.RecordPlacement|FindObjectsByType<CoopReplicaView>` (1) -- SHARED -- Enumerate the connected replica set and retain owner/slot identity; never choose a participant by enumeration order.
 - `lookup|App/NpcPotBoats.cs|NpcPotBoats.BindFromLibrary|FindObjectsByType<MooredBoat>` (1) -- SHARED -- This locates world moorings; scope the enumeration to the requested region when two regions are live.
 - `lookup|Art/GrassField.cs|GrassField.GatherAnchors|FindObjectsByType<SpriteRenderer>` (1) -- SHARED -- These are world objects, not one person; preserve the set and pass a region or interaction origin when selecting from it.
 - `lookup|Art/TerrainShoreLineBinding.cs|TerrainShoreLineBinding.CaptureFallback|FindObjectsByType<CliffWallSurface>` (1) -- SHARED -- These are world objects, not one person; preserve the set and pass a region or interaction origin when selecting from it.
 - `lookup|Art/TerrainShoreLineBinding.cs|TerrainShoreLineBinding.CaptureWalls|FindObjectsByType<CliffWallSurface>` (1) -- SHARED -- These are world objects, not one person; preserve the set and pass a region or interaction origin when selecting from it.
 - `lookup|Art/WaterSurface.cs|WaterSurface.ResolveLandTilemaps|FindObjectsByType<Tilemap>` (1) -- SHARED -- These are world objects, not one person; preserve the set and pass a region or interaction origin when selecting from it.
 - `lookup|Art/WaterSurface.cs|WaterSurface.ResolveShoreFence|FindObjectsByType<EdgeCollider2D>` (1) -- SHARED -- These are world objects, not one person; preserve the set and pass a region or interaction origin when selecting from it.
-- `lookup|Boats/BoatWakeEmitter.cs|BoatWakeEmitter.BuildTierSprites|FindObjectsByType<BoatController>` (1) -- SHARED -- This enumerates hulls to prepare shared foam resources; keep enumeration, not first-player selection.
+- `lookup|Boats/BoatWakeEmitter.cs|BoatWakeEmitter.Rescan|FindObjectsByType<BoatController>` (1) -- SHARED -- Enumerates all hulls for shared wake presentation; preserve the set. Corrected member ownership from BuildTierSprites after the interpolation-token fix.
 - `lookup|Economy/BuyCatalog.cs|BuyCatalog.Find|FindObjectsByType<T>` (1) -- UNSURE -- A generic scene enumeration can contain personal objects; require an explicit region and actor or custody predicate before selecting one.
 - `lookup|Economy/CounterSellDesk.cs|CounterSellDesk.BuyOnly|FindObjectsByType<WharfSellPoint>` (1) -- SHARED -- These are world objects, not one person; preserve the set and pass a region or interaction origin when selecting from it.
+- `lookup|Environment/Wildlife/SealHaulout.cs|SealHaulout.FindCover|FindObjectsByType<SpriteRenderer>` (1) -- SHARED -- These are world objects, not one person; preserve the set and pass a region or interaction origin when selecting from it.
 - `lookup|Fishing/ClamDigger.cs|ClamDigger.NearestDiggable|FindObjectsByType<ClamDig>` (1) -- SHARED -- These are world objects, not one person; preserve the set and pass a region or interaction origin when selecting from it.
 - `lookup|Player/CatchDumpInput.cs|CatchDumpInput.DumpSpoiledEverywhere|FindObjectsByType<MonoBehaviour>` (1) -- UNSURE -- A generic scene enumeration can contain personal objects; require an explicit region and actor or custody predicate before selecting one.
 - `lookup|World/Beach/BeachLifeDirector.Gatherings.cs|BeachLifeDirector.RefreshBodies|FindObjectsByType<VillagerRoutine>` (1) -- SHARED -- These are world objects, not one person; preserve the set and pass a region or interaction origin when selecting from it.
@@ -451,6 +518,7 @@ does not establish playable co-op or certify scene placement.
 - `lookup|World/Conversations/NpcConversationDirector.cs|NpcConversationDirector.RebuildRoster|FindObjectsByType<RoutineStations>` (1) -- SHARED -- These are world objects, not one person; preserve the set and pass a region or interaction origin when selecting from it.
 - `lookup|World/Conversations/NpcConversationDirector.cs|NpcConversationDirector.RebuildRoster|FindObjectsByType<VillagerRoutine>` (1) -- SHARED -- These are world objects, not one person; preserve the set and pass a region or interaction origin when selecting from it.
 - `lookup|World/Shops/SoldOutSignsDirector.cs|SoldOutSignsDirector.HangAll|FindObjectsByType<BuildingInterior>` (1) -- SHARED -- These are world objects, not one person; preserve the set and pass a region or interaction origin when selecting from it.
+- `lookup|World/Shops/StoreFrontsDirector.cs|StoreFrontsDirector.DressAll|FindObjectsByType<BuildingInterior>` (1) -- SHARED -- World presentation registry; retain explicit region and object inputs when more than one region is active.
 - `static|App/CameraFollow.cs|CameraFollow.ZoomSettings` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
 - `static|App/NpcPotBoats.cs|NpcPotBoats.Instance` (1) -- SHARED -- This owns world objects or facts; use a session or region registry when both players occupy different places.
 - `static|App/NpcPotBoats.cs|NpcPotBoats._instance` (1) -- SHARED -- This owns world objects or facts; use a session or region registry when both players occupy different places.
@@ -458,9 +526,17 @@ does not establish playable co-op or certify scene placement.
 - `static|App/NpcTrawlBoats.cs|NpcTrawlBoats._instance` (1) -- SHARED -- This owns world objects or facts; use a session or region registry when both players occupy different places.
 - `static|Art/BoatLampLook.cs|BoatLampLook.Current` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
 - `static|Art/BoatLampLook.cs|BoatLampLook.s_Current` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
+- `static|Art/CliffRibWarpDef.cs|CliffRibWarpDef.Current` (1) -- SHARED -- Shared configuration, enum-size metadata or immutable empty rows; keep individual clothing state in the keyed wardrobe.
+- `static|Art/CliffRibWarpDef.cs|CliffRibWarpDef.s_Current` (1) -- SHARED -- Shared configuration, enum-size metadata or immutable empty rows; keep individual clothing state in the keyed wardrobe.
+- `static|Art/CloudShadowSystem.cs|CloudShadowSystem.Instance` (1) -- SHARED -- World presentation registry; retain explicit region and object inputs when more than one region is active.
+- `static|Art/CloudShadowSystem.cs|CloudShadowSystem._instance` (1) -- SHARED -- World presentation registry; retain explicit region and object inputs when more than one region is active.
+- `static|Art/GlassLook.cs|GlassLook.Current` (1) -- SHARED -- Shared configuration, enum-size metadata or immutable empty rows; keep individual clothing state in the keyed wardrobe.
+- `static|Art/GlassLook.cs|GlassLook.s_Current` (1) -- SHARED -- Shared configuration, enum-size metadata or immutable empty rows; keep individual clothing state in the keyed wardrobe.
 - `static|Art/GroundPrintRenderer.cs|GroundPrintRenderer.Instance` (1) -- SHARED -- This owns rendering resources or effects for a set of world objects; retain shared resources and explicit object or region inputs.
 - `static|Art/GroundPrintRenderer.cs|GroundPrintRenderer.s_instance` (1) -- SHARED -- This owns rendering resources or effects for a set of world objects; retain shared resources and explicit object or region inputs.
 - `static|Art/HullMeshReflection.cs|PacketOrder.Instance` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
+- `static|Art/LampMounts.cs|LampMounts.Current` (1) -- SHARED -- Shared configuration, enum-size metadata or immutable empty rows; keep individual clothing state in the keyed wardrobe.
+- `static|Art/LampMounts.cs|LampMounts.s_Current` (1) -- SHARED -- Shared configuration, enum-size metadata or immutable empty rows; keep individual clothing state in the keyed wardrobe.
 - `static|Art/LampPoolSystem.cs|LampPoolSystem.Instance` (1) -- SHARED -- This owns rendering resources or effects for a set of world objects; retain shared resources and explicit object or region inputs.
 - `static|Art/LampPoolSystem.cs|LampPoolSystem.s_Instance` (1) -- SHARED -- This owns rendering resources or effects for a set of world objects; retain shared resources and explicit object or region inputs.
 - `static|Art/LampShadowSystem.cs|LampShadowSystem.Instance` (1) -- SHARED -- This owns rendering resources or effects for a set of world objects; retain shared resources and explicit object or region inputs.
@@ -477,10 +553,10 @@ does not establish playable co-op or certify scene placement.
 - `static|Art/PlayerSubmergeVisual.cs|PlayerSubmergeVisual.IdRefractSpeed` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
 - `static|Art/PlayerSubmergeVisual.cs|PlayerSubmergeVisual.IdSpriteHeightPx` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
 - `static|Art/PlayerSubmergeVisual.cs|PlayerSubmergeVisual.IdSubmergeDim` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
-- `static|Art/PlayerSubmergeVisual.cs|PlayerSubmergeVisual.IdSubmergeTint` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
 - `static|Art/PlayerSubmergeVisual.cs|PlayerSubmergeVisual.IdSubmergeTintAmount` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
-- `static|Art/PlayerSubmergeVisual.cs|PlayerSubmergeVisual.IdWaterlineFoam` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
+- `static|Art/PlayerSubmergeVisual.cs|PlayerSubmergeVisual.IdSubmergeTint` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
 - `static|Art/PlayerSubmergeVisual.cs|PlayerSubmergeVisual.IdWaterlineFoamWidth` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
+- `static|Art/PlayerSubmergeVisual.cs|PlayerSubmergeVisual.IdWaterlineFoam` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
 - `static|Art/PlayerSubmergeVisual.cs|PlayerSubmergeVisual.IdWaterlineFrac` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
 - `static|Art/SeaweedPresenter.cs|SeaweedPresenter._instance` (1) -- SHARED -- This owns rendering resources or effects for a set of world objects; retain shared resources and explicit object or region inputs.
 - `static|Art/ShorePlantTideDriver.cs|ShorePlantTideDriver.s_instance` (1) -- SHARED -- This owns rendering resources or effects for a set of world objects; retain shared resources and explicit object or region inputs.
@@ -499,18 +575,22 @@ does not establish playable co-op or certify scene placement.
 - `static|Core/Body/IPlayerStrength.cs|NoCarriedLoad.Instance` (1) -- SHARED -- This is a stateless fallback provider; retain one instance and keep real personal state outside it.
 - `static|Core/Cleanliness/StinkLinesSettings.cs|StinkLinesSettings.Current` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
 - `static|Core/Cleanliness/WashVisualsSettings.cs|WashVisualsSettings.Current` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
+- `static|Core/Clothing/PlayerWardrobe.cs|PlayerWardrobe.DirtCount` (1) -- SHARED -- Shared configuration, enum-size metadata or immutable empty rows; keep individual clothing state in the keyed wardrobe.
+- `static|Core/Clothing/PlayerWardrobe.cs|PlayerWardrobe.NeedCount` (1) -- SHARED -- Shared configuration, enum-size metadata or immutable empty rows; keep individual clothing state in the keyed wardrobe.
 - `static|Core/Config/GameConfig.cs|PlayerZoomSettings.Default` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
 - `static|Core/Crew/VoyageSpec.cs|EmptyVoyageCatalog.Instance` (1) -- SHARED -- This is a stateless fallback provider; retain one instance and keep real personal state outside it.
 - `static|Core/Environment/IStillWater.cs|EmptyStillWater.Instance` (1) -- SHARED -- This is a stateless fallback provider; retain one instance and keep real personal state outside it.
 - `static|Core/Fishing/ClamShowSettings.cs|ClamShowSettings.Current` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
 - `static|Core/Fishing/IFishBehaviourFacts.cs|EmptyFishBehaviourFacts.Instance` (1) -- SHARED -- This is a stateless fallback provider; retain one instance and keep real personal state outside it.
 - `static|Core/Fishing/IFishSchools.cs|EmptyFishSchools.Instance` (1) -- SHARED -- This is a stateless fallback provider; retain one instance and keep real personal state outside it.
+- `static|Core/Fishing/IShoreCatchFacts.cs|EmptyShoreCatchFacts.Instance` (1) -- SHARED -- Stateless fallback facts over explicit inputs; keep one provider and no personal mutable state here.
 - `static|Core/GroundPrints/DugHoleSettings.cs|DugHoleSettings.Current` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
 - `static|Core/GroundPrints/GroundPrintSettings.cs|GroundPrintSettings.Current` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
 - `static|Core/Kitchen/KitchenSeams.cs|AlwaysOnKitchenPower.Instance` (1) -- SHARED -- This is a stateless fallback provider; retain one instance and keep real personal state outside it.
 - `static|Core/Kitchen/KitchenSeams.cs|NothingSpoilsPerishability.Instance` (1) -- SHARED -- This is a stateless fallback provider; retain one instance and keep real personal state outside it.
 - `static|Core/Nav/IRadarContacts.cs|EmptyRadarSea.Instance` (1) -- SHARED -- This is a stateless fallback provider; retain one instance and keep real personal state outside it.
 - `static|Core/Save/ISaveService.cs|ImmediateSaveScope.Instance` (1) -- SHARED -- This is a stateless fallback provider; retain one instance and keep real personal state outside it.
+- `static|Core/Save/PlayerClothingRows.cs|PlayerClothingRows.None` (1) -- SHARED -- Shared configuration, enum-size metadata or immutable empty rows; keep individual clothing state in the keyed wardrobe.
 - `static|Core/Services/GameServices.cs|GameServices.AudioMix` (1) -- SHARED -- Configuration, definitions or local output settings carry no personal ownership; retain the shared provider.
 - `static|Core/Services/GameServices.cs|GameServices.BirdPresence` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
 - `static|Core/Services/GameServices.cs|GameServices.CatchFactory` (1) -- SHARED -- Configuration, definitions or local output settings carry no personal ownership; retain the shared provider.
@@ -528,11 +608,12 @@ does not establish playable co-op or certify scene placement.
 - `static|Core/Services/GameServices.cs|GameServices.KitchenPower` (1) -- SHARED -- World work or facilities remain shared; give operations an explicit facility, region and actor when necessary.
 - `static|Core/Services/GameServices.cs|GameServices.Messes` (1) -- SHARED -- World work or facilities remain shared; give operations an explicit facility, region and actor when necessary.
 - `static|Core/Services/GameServices.cs|GameServices.RadarContacts` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
-- `static|Core/Services/GameServices.cs|GameServices.StillWater` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
+- `static|Core/Services/GameServices.cs|GameServices.ShoreCatch` (1) -- SHARED -- Shared catch-facts provider taking explicit world seed, angler, spot and time slot; retain those inputs.
 - `static|Core/Services/GameServices.cs|GameServices.StillWaterChanged` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
+- `static|Core/Services/GameServices.cs|GameServices.StillWater` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
 - `static|Core/Services/GameServices.cs|GameServices.SwellClimates` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
-- `static|Core/Services/GameServices.cs|GameServices.TidalTerrain` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
 - `static|Core/Services/GameServices.cs|GameServices.TidalTerrainChanged` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
+- `static|Core/Services/GameServices.cs|GameServices.TidalTerrain` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
 - `static|Core/Services/GameServices.cs|GameServices.Voyages` (1) -- SHARED -- World work or facilities remain shared; give operations an explicit facility, region and actor when necessary.
 - `static|Core/Services/GameServices.cs|GameServices.WorldFrame` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
 - `static|Core/Services/GameServices.cs|GameServices._birdPresence` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
@@ -545,10 +626,12 @@ does not establish playable co-op or certify scene placement.
 - `static|Core/Services/GameServices.cs|GameServices._kitchenPower` (1) -- SHARED -- World work or facilities remain shared; give operations an explicit facility, region and actor when necessary.
 - `static|Core/Services/GameServices.cs|GameServices._messes` (1) -- SHARED -- World work or facilities remain shared; give operations an explicit facility, region and actor when necessary.
 - `static|Core/Services/GameServices.cs|GameServices._radarContacts` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
+- `static|Core/Services/GameServices.cs|GameServices._shoreCatch` (1) -- SHARED -- Shared catch-facts provider taking explicit world seed, angler, spot and time slot; retain those inputs.
 - `static|Core/Services/GameServices.cs|GameServices._stillWater` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
 - `static|Core/Services/GameServices.cs|GameServices._tidalTerrain` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
 - `static|Core/Services/GameServices.cs|GameServices._voyages` (1) -- SHARED -- World work or facilities remain shared; give operations an explicit facility, region and actor when necessary.
 - `static|Core/Services/IBirdPresence.cs|EmptyBirdPresence.Instance` (1) -- SHARED -- This is a stateless fallback provider; retain one instance and keep real personal state outside it.
+- `static|Core/Services/NullIslandWeekProgress.cs|NullIslandWeekProgress.Instance` (1) -- SHARED -- Stateless fallback facts over explicit inputs; keep one provider and no personal mutable state here.
 - `static|Core/Time/WatchFaceState.cs|DaylightHours.Shared` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
 - `static|Core/Time/WatchFaceState.cs|DaylightHours._shared` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
 - `static|Core/Traits/TraitService.cs|ById.Instance` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
@@ -564,3 +647,4 @@ does not establish playable co-op or certify scene placement.
 - `static|World/Campaign/CampaignBarrierDirector.cs|CampaignBarrierDirector.Instance` (1) -- SHARED -- This owns world objects or facts; use a session or region registry when both players occupy different places.
 - `static|World/Conversations/NpcConversationDirector.cs|NpcConversationDirector.Instance` (1) -- SHARED -- This owns world objects or facts; use a session or region registry when both players occupy different places.
 - `static|World/Shops/SoldOutSignsDirector.cs|SoldOutSignsDirector._instance` (1) -- SHARED -- This owns world objects or facts; use a session or region registry when both players occupy different places.
+- `static|World/Shops/StoreFrontsDirector.cs|StoreFrontsDirector._instance` (1) -- SHARED -- World presentation registry; retain explicit region and object inputs when more than one region is active.

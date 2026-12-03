@@ -43,10 +43,23 @@ namespace HiddenHarbours.App
             // The persistent boat hold is one of the player's storage containers (what the gift rows list).
             // The region scenes' dev boats are not: only this core's hold is listed.
             if (_hold != null) PlayerStorage.Register(_hold);
+            EventBus.Subscribe<GameLoaded>(OnGameLoaded);
+            EventBus.Subscribe<SlipDoryLaunched>(OnSlipDoryLaunched);
         }
+
+        // A new game keeps the sailing boat out of the world until the slip dory is launched
+        // (SlipDoryStory). Read at the first frame and again whenever a game is loaded over this one.
+        private void Start() => ApplyBoatWithhold();
+
+        private void OnGameLoaded(GameLoaded e) => ApplyBoatWithhold();
+
+        // The mended slip dory went down the slip: the save no longer withholds his boat, so show her.
+        private void OnSlipDoryLaunched(SlipDoryLaunched e) => ApplyBoatWithhold();
 
         private void OnDisable()
         {
+            EventBus.Unsubscribe<GameLoaded>(OnGameLoaded);
+            EventBus.Unsubscribe<SlipDoryLaunched>(OnSlipDoryLaunched);
             SceneManager.activeSceneChanged -= OnActiveSceneChanged;
             // A rig switched off mid-fade must never leave the screen black: drop the fade and clear the cover.
             _seamFade.Reset();
@@ -419,6 +432,7 @@ namespace HiddenHarbours.App
         readonly List<string> _warmScenes = new List<string>();
         // The edge a seam crossing came in by, held until the mover is well inside it (PR 1223 play look).
         readonly SeamArrivalLatch _arrivalLatch = new SeamArrivalLatch();
+        string _refusedRegion;
 
         /// <summary>True while a seam arrival's edge is latched (read-only, for probes and tests).</summary>
         public bool SeamArrivalLatched => _arrivalLatch.Latched;
@@ -467,6 +481,16 @@ namespace HiddenHarbours.App
                 && d.Kind == CrossingKind.Cross
                 && _arrivalLatch.HoldsBack(arrived.LocalRect, mover.position, d.Edge))
                 d = CrossingDecision.Stay;
+            if (d.Kind == CrossingKind.Cross && _map != null
+                && _map.TryGet(d.To.RegionId, out RegionDef destination)
+                && !RegionBuildAvailability.IsAvailable(destination.Id, destination.SceneName))
+            {
+                if (_refusedRegion != destination.Id)
+                    EventBus.Publish(new RegionTravelRefused(destination.Id, destination.SceneName));
+                _refusedRegion = destination.Id;
+                d = new CrossingDecision(CrossingKind.Boundary, default, default, default, d.Edge);
+            }
+            else _refusedRegion = null;
             // Inside the region the mover may be heading for a neighbour; past an edge it is crossing or held.
             if (d.Kind == CrossingKind.Stay) WarmNeighbour(frame, here, mover.position, velocity);
             else TendWarmNeighbour(null, null);
@@ -631,7 +655,9 @@ namespace HiddenHarbours.App
                 return false;
             }
             CrossingDecision ahead = frame.Resolve(here, a.Probe, 0f);
-            if (ahead.Kind != CrossingKind.Cross)
+            if (ahead.Kind != CrossingKind.Cross || _map == null
+                || !_map.TryGet(ahead.To.RegionId, out RegionDef target)
+                || !RegionBuildAvailability.IsAvailable(target.Id, target.SceneName))
             {
                 _seamFade.NoApproach();   // a world boundary ahead: no fade, the edge holds the mover
                 return false;
@@ -707,7 +733,8 @@ namespace HiddenHarbours.App
             bool heading = _map != null && frame.TryGetApproachingNeighbour(here, moverLocal, velocity,
                     Mathf.Max(GameServices.RegionPreloadMinHeadingSpeed, MinHeadingSpeed),
                     GameServices.RegionPreloadDistanceMetres, out RegionFrame next)
-                && _map.TryGet(next.RegionId, out target) && target != null;
+                && _map.TryGet(next.RegionId, out target) && target != null
+                && RegionBuildAvailability.IsAvailable(target.Id, target.SceneName);
             TendWarmNeighbour(heading ? target.Id : null, heading ? target : null);
         }
 
@@ -862,8 +889,23 @@ namespace HiddenHarbours.App
             return from ?? "";
         }
 
+        // True while the save says there is no usable boat yet (SlipDoryStory): she stays hidden wherever
+        // the travel code would otherwise show her. Refreshed by ApplyBoatWithhold, never per frame.
+        bool _boatWithheld;
+
+        /// <summary>Re-read whether the save withholds the sailing boat and show or hide her to match. A
+        /// save without the story flag (every game begun before it, and every test boot) changes nothing.</summary>
+        void ApplyBoatWithhold()
+        {
+            bool withheld = SlipDoryStory.WithholdsPlayersBoat(GameServices.Save);
+            if (withheld == _boatWithheld) return;
+            _boatWithheld = withheld;
+            UpdateBoatPresence(GameServices.CurrentRegionId);
+        }
+
         void ShowBoat(bool present)
         {
+            if (_boatWithheld) present = false;
             if (_boat != null && _boat.gameObject.activeSelf != present) _boat.gameObject.SetActive(present);
         }
 

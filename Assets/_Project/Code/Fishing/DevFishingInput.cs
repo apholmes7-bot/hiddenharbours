@@ -75,11 +75,11 @@ namespace HiddenHarbours.Fishing
         /// rebound these lines move with it.
         /// </summary>
         public const string NoticeCastAtHelm =
-            "No casting from the helm — E to step back on deck, then cast.";
+            "No casting from the helm — " + KeyNames.Interact + " to step back on deck, then cast.";
 
         /// <inheritdoc cref="NoticeCastAtHelm"/>
         public const string NoticeCastNeedsRod =
-            "Pick up a rod first (E) — then hold left mouse or Space and flick to cast.";
+            "Pick up a rod first with " + KeyNames.Interact + " — then hold " + KeyNames.LeftMouse + " or " + KeyNames.Space + " and flick to cast.";
 
         /// <summary>The handline FSM this drives (required sibling). Resolved lazily + cached so it works
         /// whether Awake has run (play mode) or not (EditMode AddComponent doesn't fire Awake).</summary>
@@ -172,11 +172,14 @@ namespace HiddenHarbours.Fishing
         {
             get
             {
-                if (_requireRodInHand && !CarriedItem.InHand(_rodToolId)) return false;
+                if (_requireRodInHand && !RodInHand) return false;
                 if (_requireRodOwnership && !OwnsRod()) return false;
                 return true;
             }
         }
+
+        private bool RodInHand => CarriedItem.InHand(_rodToolId)
+            || (_rodToolId == "tool.rod" && CarriedRod.TryRead(GameServices.Hands, out _));
 
         private bool OwnsRod()
         {
@@ -288,7 +291,7 @@ namespace HiddenHarbours.Fishing
             if (_requireReleaseBeforeCast) return;
             if (InteractionGate.IsBlocked || ShellFlow.WorldInputBlocked || CastActionClaim.IsClaimed) return;
 
-            bool rodInHand = CarriedItem.InHand(_rodToolId);
+            bool rodInHand = RodInHand;
             if (_mode == ControlMode.Aboard)
             {
                 if (rodInHand) EventBus.Publish(new DevNotice(NoticeCastAtHelm));

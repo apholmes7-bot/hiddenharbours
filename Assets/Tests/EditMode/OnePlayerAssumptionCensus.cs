@@ -72,7 +72,7 @@ namespace HiddenHarbours.Tests.EditMode
             hits[key] = count + 1;
         }
 
-        internal struct Token { internal int Start, Length; }
+        internal struct Token { internal int Start, Length; internal bool Literal; }
         internal sealed class Buffer
         {
             internal readonly List<Token> Tokens = new List<Token>();
@@ -155,13 +155,15 @@ namespace HiddenHarbours.Tests.EditMode
             }
 
             private bool Is(int i, string text) => i >= 0 && i < _tokens.Count &&
+                !_tokens[i].Literal &&
                 _tokens[i].Length == text.Length &&
                 string.CompareOrdinal(_source, _tokens[i].Start, text, 0, text.Length) == 0;
             private string Text(int i) => i >= 0 && i < _tokens.Count
                 ? _source.Substring(_tokens[i].Start, _tokens[i].Length) : "";
             private int Close(int i) => i >= 0 && i < _close.Count ? _close[i] : i;
             private string Resolve(string name) => _aliases.TryGetValue(name, out string canonical) ? canonical : name;
-            private void AddToken(int start, int end) => _tokens.Add(new Token { Start = start, Length = end - start });
+            private void AddToken(int start, int end, bool literal = false) =>
+                _tokens.Add(new Token { Start = start, Length = end - start, Literal = literal });
 
             private void Tokenize(int start, int end)
             {
@@ -193,7 +195,9 @@ namespace HiddenHarbours.Tests.EditMode
                             if (interpolated && _source[i] == '{')
                             {
                                 if (i + 1 < end && _source[i + 1] == '{') { i += 2; continue; }
-                                AddToken(literal, i);
+                                // A literal chunk can be exactly "[", ";" or a keyword. It is not
+                                // syntax; only the expression between interpolation braces is code.
+                                AddToken(literal, i, true);
                                 int expression = ++i, depth = 1;
                                 // Find the end without confusing a quoted brace with an interpolation boundary.
                                 while (i < end && depth > 0)
@@ -220,7 +224,7 @@ namespace HiddenHarbours.Tests.EditMode
                             }
                             i++;
                         }
-                        if (i > literal) AddToken(literal, i);
+                        if (i > literal) AddToken(literal, i, true);
                         continue;
                     }
                     if (char.IsLetterOrDigit(c) || c == '_')

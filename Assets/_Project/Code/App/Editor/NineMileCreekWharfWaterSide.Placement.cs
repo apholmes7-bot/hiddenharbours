@@ -17,6 +17,8 @@ namespace HiddenHarbours.App.Editor
     public static partial class NineMileCreekWharfLandSide
     {
         const string WaterStep = "18-wharf-water-side";
+        /// <summary>The material a <see cref="TidalFaceWaterline"/> draws its face through.</summary>
+        public const string TidalFaceMaterialPath = "Assets/_Project/Resources/TidalFace.mat";
         static object WM(object value, string key) => DeckSidecarJson.Member(value, key);
         static IReadOnlyList<object> WA(object value) => DeckSidecarJson.AsArray(value);
         static float WN(object value) => DeckSidecarJson.Float(value);
@@ -63,10 +65,10 @@ namespace HiddenHarbours.App.Editor
                 long id=Id(node.Key+"/"+key);node.Components.Add(id);
                 Docs.Add((node.Name+"/"+key,MonoBehaviourYaml(id,node.Go,WaterScript(path,assembly,type),fields)));return id;
             }
-            public void Picture(WaterNode n, Sprite sprite, int order)
+            public void Picture(WaterNode n, Sprite sprite, int order, ObjRef? pictureMaterial = null)
             {
                 long id=Id(n.Key+"/sprite");n.Components.Add(id);
-                Docs.Add((n.Name+"/sprite",SpriteRendererYaml(id,n.Go,material,SpriteAsset(sprite),order)));
+                Docs.Add((n.Name+"/sprite",SpriteRendererYaml(id,n.Go,pictureMaterial??material,SpriteAsset(sprite),order)));
             }
             public void Source(WaterNode node, SetPieceDef def, string path, string row, int dir) => Mono(node,"source",
                 "Assets/_Project/Code/Art/SetPiecePlacement.cs","HiddenHarbours.Art","HiddenHarbours.Art.SetPiecePlacement",
@@ -134,7 +136,8 @@ namespace HiddenHarbours.App.Editor
                         for(float x=rect.xMin;x<=rect.xMax+.001f;x+=.2f)for(float y=rect.yMin;y<=rect.yMax+.001f;y+=.2f)bed=Mathf.Max(bed,ground.ElevationAt(new Vector2(x,y)));
                         var surface=writer.Node(row.Id+"/surface/"+name,id,Vector2.zero,root);
                         floats[name]=writer.Mono(surface,"surface","Assets/_Project/Code/World/FloatingPlatform.cs","HiddenHarbours.World","HiddenHarbours.World.FloatingPlatform",
-                            new[]{"  _id: "+id,"  _footprint:",RectFields(rect),"  _freeboardMetres: "+F(WN(WM(p,"freeboard"))),"  _draughtMetres: "+F(WN(WM(p,"draught"))),"  _bedElevation: "+F(bed)});
+                            new[]{"  _id: "+id,"  _footprint:",RectFields(rect),"  _freeboardMetres: "+F(WN(WM(p,"freeboard"))),"  _draughtMetres: "+F(WN(WM(p,"draught"))),"  _bedElevation: "+F(bed)}
+                            .Concat(UndersideAssignment.LinesFor(UndersideAssignment.NineMileCreekScene,id)).ToArray());
                     }
                     foreach(string partKey in keys.OrderBy(k=>k=="fleet_crib"))
                     {
@@ -147,8 +150,26 @@ namespace HiddenHarbours.App.Editor
                         if(gang==null)node.PictureScaleY=1f/IsoGround.GroundDepthScale;
                         Sprite sprite=WaterSprite(def,partKey==keys[0]?null:name,0);
                         string layer=WS(WM(p,"motionLayer"));
-                        int order=NineMileCreekWharf.FloatSortingOrder+(layer=="back"?-1:layer=="front"?1:0);
-                        writer.Picture(node,sprite,order);
+                        // Fixed: not a float, not one of a float's back/front motion layers, not a brow rung.
+                        bool fixedPart=!WB(WM(p,"floating"))&&gang==null&&layer!="back"&&layer!="front";
+                        // A gangway lies ON the quay it bridges, so it takes the gangway rung, one over the fixed parts: on their rung the tie is broken by draw order.
+                        int order=gang!=null?NineMileCreekWharf.GangwaySortingOrder:fixedPart?NineMileCreekWharf.FixedWaterSideSortingOrder:NineMileCreekWharf.FloatSortingOrder+(layer=="back"?-1:layer=="front"?1:0);
+                        // A fixed part with one straight seaward lip is cut at the waterline: its face shows above the sea, the sea below it.
+                        object walkRaw=WM(p,"walkPolygon");float lip=0f;
+                        var neighbours=parts.Where(q=>q!=p&&WS(WM(q,"harbour"))==key&&!WB(WM(q,"floating"))&&WM(q,"walkPolygon")!=null)
+                            .Select(q=>{var w=WA(WM(q,"walkPolygon")).Select(WP).ToArray();return Rect.MinMaxRect(w.Min(v=>v.x),w.Min(v=>v.y),w.Max(v=>v.x),w.Max(v=>v.y));}).ToArray();
+                        bool cut=fixedPart&&walkRaw!=null&&NineMileCreekWharf.TryWaterlineLip(WA(walkRaw).Select(WP).ToArray(),WM(WM(WM(p,"module"),"o"),"toeZ")==null,neighbours,out lip);
+                        // A slipway runs down into the sea: its water's edge climbs the ramp with the tide, cut the same way.
+                        object slipOptions=WM(WM(p,"module"),"o");float slopeRun=0f;
+                        bool slip=!cut&&fixedPart&&walkRaw!=null&&WS(WM(WM(p,"module"),"key"))==NineMileCreekWharf.SlipwayModule&&
+                            NineMileCreekWharf.TrySlipwayWaterline(WA(walkRaw).Select(WP).ToArray(),WN(WM(slipOptions,"deckZ")),WN(WM(slipOptions,"toeZ")),WN(WM(slipOptions,"run")),out lip,out slopeRun);
+                        writer.Picture(node,sprite,order,cut||slip?WaterAsset(TidalFaceMaterialPath,2100000,2):(ObjRef?)null);
+                        if(cut)writer.Mono(node,"waterline","Assets/_Project/Code/Art/TidalFaceWaterline.cs","HiddenHarbours.Art","HiddenHarbours.Art.TidalFaceWaterline",
+                            new[]{"  _lipWorldY: "+F(lip),"  _lipElevation: "+F(elevation),"  _ridesTheTide: 1","  _configured: 1",
+                                  "  _dressing: "+(int)NineMileCreekWharf.DressingFor(WS(WM(WM(p,"module"),"key")))});
+                        if(slip)writer.Mono(node,"waterline","Assets/_Project/Code/Art/TidalFaceWaterline.cs","HiddenHarbours.Art","HiddenHarbours.Art.TidalFaceWaterline",
+                            new[]{"  _lipWorldY: "+F(lip),"  _lipElevation: "+F(elevation),"  _ridesTheTide: 1","  _configured: 1",
+                                  "  _slopeRunPerMetre: "+F(slopeRun),"  _dressing: 0"});
                         if(WB(WM(p,"floating")))writer.Mono(node,"ride","Assets/_Project/Code/World/FloatingPlatformVisual.cs","HiddenHarbours.World","HiddenHarbours.World.FloatingPlatformVisual",
                             new[]{"  _platform: {fileID: "+floats[name]+"}","  _bakedDeckElevation: "+F(WN(WM(p,"freeboard"))*node.PictureScaleY),"  _planY: "+F(at.y)});
                         else if(gang!=null)
@@ -157,7 +178,8 @@ namespace HiddenHarbours.App.Editor
                             var surface=writer.Node(row.Id+"/surface/"+id,id,Vector2.zero,root);
                             long brow=writer.Mono(surface,"brow","Assets/_Project/Code/World/GangwayPlatform.cs","HiddenHarbours.World","HiddenHarbours.World.GangwayPlatform",
                                 new[]{"  _id: "+id,"  _shoreEnd: "+Vec2Yaml(WP(WM(gang,"hinge"))),"  _floatEnd: "+Vec2Yaml(WP(WM(gang,"landing"))),
-                                    "  _halfWidthMetres: "+F(WN(WM(gang,"width"))*.5f),"  _abutmentElevation: "+F(elevation),"  _landing: {fileID: "+floats[WS(WM(gang,"floatModule"))]+"}"});
+                                    "  _halfWidthMetres: "+F(WN(WM(gang,"width"))*.5f),"  _abutmentElevation: "+F(elevation),"  _landing: {fileID: "+floats[WS(WM(gang,"floatModule"))]+"}"}
+                                    .Concat(UndersideAssignment.LinesFor(UndersideAssignment.NineMileCreekScene,id)).ToArray());
                             var poses=parts.Where(q=>WS(WM(q,"harbour"))==key&&WM(q,"gangway")!=null&&WS(WM(WM(q,"gangway"),"id"))==WS(WM(gang,"id"))).OrderBy(q=>WN(WM(WM(q,"gangway"),"step"))).ToArray();
                             long visual=writer.Mono(node,"slope","Assets/_Project/Code/World/GangwayVisual.cs","HiddenHarbours.World","HiddenHarbours.World.GangwayVisual",
                                 new[]{"  _brow: {fileID: "+brow+"}","  _rungs:"}.Concat(poses.Select(q=>"  - "+SpriteAsset(WaterSprite(def,WS(WM(q,"name")),0)).Sprite.Yaml))
@@ -173,7 +195,8 @@ namespace HiddenHarbours.App.Editor
                             if(toeRaw!=null)toe=WN(toeRaw)-2.2f;
                             Vector2 from=new Vector2(at.x,poly.Max(q=>q.y)),to=new Vector2(at.x,poly.Min(q=>q.y));
                             writer.Mono(surface,"walk","Assets/_Project/Code/App/NmcWharfWalkSurface.cs","HiddenHarbours.App","HiddenHarbours.App.NmcWharfWalkSurface",
-                                new[]{"  _id: "+row.Id+"."+name,"  _polygon:"}.Concat(poly.Select(q=>"  - "+Vec2Yaml(q))).Concat(new[]{"  _slopeFrom: "+Vec2Yaml(from),"  _slopeTo: "+Vec2Yaml(to),"  _fromElevation: "+F(elevation),"  _toElevation: "+F(toe)}));
+                                new[]{"  _id: "+row.Id+"."+name,"  _polygon:"}.Concat(poly.Select(q=>"  - "+Vec2Yaml(q))).Concat(new[]{"  _slopeFrom: "+Vec2Yaml(from),"  _slopeTo: "+Vec2Yaml(to),"  _fromElevation: "+F(elevation),"  _toElevation: "+F(toe)})
+                                    .Concat(UndersideAssignment.LinesFor(UndersideAssignment.NineMileCreekScene,name+".walk")));
                         }
                     }
                     foreach(var anchor in def.Anchors.Where(a=>a.Name.StartsWith("cleat.")||a.Name.Contains(".cleat.")))
@@ -192,7 +215,7 @@ namespace HiddenHarbours.App.Editor
                         var n=writer.Node(row.Id+"/"+anchor.Name,anchor.Name,row.At+(Vector2)anchor.Position,root);
                         writer.Mono(n,"climb","Assets/_Project/Code/World/WharfLadder.cs","HiddenHarbours.World","HiddenHarbours.World.WharfLadder",
                             new[]{"  _id: "+anchor.Name,"  _topElevationMeters: "+F(anchor.Position.z),"  _climbTopScreenOffset: "+F(NineMileCreekGroundPlan.LadderClimbTopScreenOffset),
-                                "  _spanWidthMetres: 0.45","  _spanSlowTickSeconds: 0.5","  _faceHeadingDegrees: 180","  _rungMetres: "+F(LadderBoardingMath.RigRungMetres),"  _standoffMetres: "+F(LadderBoardingMath.RigStandoffMetres)});
+                                "  _spanWidthMetres: 0.45","  _spanSlowTickSeconds: 0.5","  _faceHeadingDegrees: 180","  _rungMetres: "+F(LadderBoardingMath.RigRungMetres),"  _standoffMetres: "+F(LadderBoardingMath.RigStandoffMetres)}.Concat(NineMileCreekWharfLandSide.LadderKindFields()));
                     }
                 }
                 else if(row.Kind=="boat")
@@ -231,8 +254,14 @@ namespace HiddenHarbours.App.Editor
                         new[]{"  _day: "+SpriteAsset(sprite).Sprite.Yaml,"  _night: "+SpriteAsset(WaterSprite(def,"stowed",SetPieceDef.FrameForRigDir(row.Dir))).Sprite.Yaml});
                     if(row.Piece=="harbourLight")
                     {
-                        bool west=row.Id.EndsWith("west");writer.Mono(rowNode,"lamp","Assets/_Project/Code/Art/SceneLight.cs","HiddenHarbours.Art","HiddenHarbours.Art.SceneLight",
-                            new[]{"  _shape: 1","  _range: 6","  _color: "+(west?"{r: 0.1, g: 1, b: 0.25, a: 1}":"{r: 1, g: 0.1, b: 0.05, a: 1}"),"  _intensity: 1.2","  _edgeSoftness: 0.6","  _gateThreshold: 0.12","  _gateSoftness: 0.35","  _gateFallback: 1","  _sortingOrder: 32767"});
+                        // A navigation marker, not a flood: a small glow on the lens (the Def's lamp anchor, drawn at the
+                        // camera's height scale), no ground pool. Its size, strength and colours are the wharf's lighting record.
+                        bool west=row.Id.EndsWith("west");var lighting=Lighting();
+                        if(!def.TryGetAnchor("lamp",out Vector3 lens))throw new Refusal(row.Id+": the harbour light has no lamp anchor.");
+                        writer.Mono(rowNode,"lamp","Assets/_Project/Code/Art/SceneLight.cs","HiddenHarbours.Art","HiddenHarbours.Art.SceneLight",
+                            new[]{"  _shape: 1","  _range: "+F(lighting.MarkerBloomMetres),"  _color: "+ColorYaml(west?lighting.WestGreen:lighting.EastRed),
+                                "  _intensity: "+F(lighting.MarkerIntensity),"  _edgeSoftness: "+F(lighting.MarkerEdgeSoftness),"  _gateThreshold: 0.12","  _gateSoftness: 0.35","  _gateFallback: 1","  _sortingOrder: 32767",
+                                "  _castsShadows: 0","  _lampHeightMeters: "+F(lens.z),"  _bloomLiftMetres: "+F(lens.z*IsoGround.HeightScale),"  _reachMetres: 0"});
                     }
                 }
             }

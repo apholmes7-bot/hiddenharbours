@@ -216,6 +216,27 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(members.Single(m => m.Name == "Actor").FullOwner, Is.EqualTo("A.Example+Nested"));
         }
 
+        [TestCase("[")]
+        [TestCase("]")]
+        [TestCase("(")]
+        [TestCase(")")]
+        [TestCase(";")]
+        [TestCase("class")]
+        [TestCase("namespace")]
+        [TestCase("=>")]
+        public void SourceScan_InterpolationTextCannotChangeScopesOrHideExpressions(string literal)
+        {
+            var hits = new Dictionary<string, int>();
+            var members = OnePlayerAssumptionCensus.Scan("World/Example.cs",
+                "namespace A { class Example { static Example _shared; " +
+                "string Label() => $\"{0}" + literal + "{GameServices.Hands}\"; } }", hits);
+            Assert.That(hits.Keys, Is.EquivalentTo(new[] {
+                "static|World/Example.cs|Example._shared",
+                "service-use|World/Example.cs|Example.Label|GameServices.Hands" }));
+            Assert.That(hits.Values, Is.EquivalentTo(new[] { 1, 1 }));
+            Assert.That(members.Single(m => m.Name == "_shared").FullOwner, Is.EqualTo("A.Example"));
+        }
+
         [Test]
         public void ReflectedClassification_FollowsInterfacesWithoutReadingTheInstance()
         {
