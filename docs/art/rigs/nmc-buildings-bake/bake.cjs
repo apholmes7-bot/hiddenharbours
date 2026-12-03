@@ -7,10 +7,14 @@
      <Name>_exterior.png   the whole building, roof on: the shell's sprite (BuildingInterior hides it while you are inside)
      <Name>_cutaway.png    roof lifted, walls cut at 1.1 m: the room's sprite (shown while you are inside)
      <Name>.json           the sidecar: each sprite's size and pivot, the footprint, the door, the sort offset, the boards
+     <Name>_exterior_night.png  (the fish plant) the night picture: what glows and what its own lamps light, with their
+                           shadows, transparent elsewhere, on the exterior's rect and pivot (pixel-pass.cjs)
+   The fish plant's sprites come out of the kit's render despeckled (1.1.0: the owner's no-dither law); the hall's do not.
    A sprite's pivot is the projection of the building's centre on the ground (the prefab root of PR 1276's shell), so
    both sprites sit at local (0, 0) under the root. The .meta beside each PNG is written once (fresh GUID and sprite ids)
    and on a re-bake only its rect and pivot change, so references survive. Default outDir: the art folder below. */
 const fs = require('fs'), path = require('path'), vm = require('vm'), zlib = require('zlib'), crypto = require('crypto');
+const PX = require('./pixel-pass.cjs');
 const HERE = __dirname, RIGS = path.resolve(HERE, '..'), ROOT = path.resolve(RIGS, '../../..');
 const OUT = path.resolve(process.argv[2] || path.join(ROOT, 'Assets/_Project/Art/Sprites/Buildings/NineMileCreek'));
 
@@ -36,7 +40,7 @@ function png(w, h, rgba) { const src = Buffer.from(rgba.buffer, rgba.byteOffset,
 const SE = Math.sin(40 * Math.PI / 180);
 const BUILDINGS = [
   { name: 'NmcFishPlant', key: 'fishPlant', shell: 'NmcFishPlant', centre: [-265, -40], widthEW: 48, depthNS: 28, door: { wall: 'S', world: [-245, -49], localKey: 'door' },
-    exterior: { doors: 'closed' }, cutaway: { cutaway: true } },
+    exterior: { doors: 'closed' }, cutaway: { cutaway: true }, night: { time: 22.5, cloud: 0.05, ambient: 0.25 } },
   { name: 'NmcCommunityHall', key: 'communityHall', shell: 'NmcCommunityHall', centre: [-153, 62.5], widthEW: 12, depthNS: 18, door: { wall: 'W', world: [-159, 62.5 + 0.5 * SE], localKey: 'door' },
     exterior: {}, cutaway: { cutaway: true } },
 ];
@@ -87,9 +91,20 @@ function bake(ctx, b, outDir, writeMetas) {
     const pvx = r.px / r.w, pvy = (r.h - r.py) / r.h, a = NF.anchors(b.key, 4, opts);
     side.sprites[kind] = { file: name + '.png', sprite: name, w: r.w, h: r.h, pivotPx: [r.px, r.py], pivotUnity: [r3(pvx), r3(pvy)],
       worldUnits: [r3(r.w / NF.PPU), r3(r.h / NF.PPU)], doorPx: a.px && a.px[b.door.localKey], words: (a.words || []).map(w => ({ id: w.id, cornersPx: w.cornersPx })),
-      lightsPx: (a.lights || []).map(l => ({ id: l.id, atPx: l.atPx })) };
+      lightsPx: (a.lights || []).map(l => ({ id: l.id, atPx: l.atPx })), ...(r.despeckled ? { pixelPass: 'despeckle (the kit’s own render): ' + r.despeckled + ' px' } : {}) };
     if (writeMetas) fs.writeFileSync(file + '.meta', spriteMeta(readOr(file + '.meta'), name, r.w, r.h, pvx, pvy));
     console.log('WROTE ' + name + '.png ' + r.w + 'x' + r.h + ' pivot ' + r.px + ',' + r.py);
+  }
+  if (b.night) {
+    const nsky = PX.nightSky(ctx.WeatherSky, b.night), n = PX.nightOverlay(NF, b.key, b.exterior, nsky, PX.plantLamp), d = NF.despeckle(n.rgba, n.w, n.h), name = b.name + '_exterior_night', file = path.join(outDir, name + '.png');
+    const ex = side.sprites.exterior; if (n.w !== ex.w || n.h !== ex.h || n.px !== ex.pivotPx[0] || n.py !== ex.pivotPx[1]) throw new Error(name + ': not on the exterior’s rect');
+    fs.writeFileSync(file, png(n.w, n.h, d.rgba));
+    side.sprites.exteriorNight = { file: name + '.png', sprite: name, w: n.w, h: n.h, pivotPx: ex.pivotPx, pivotUnity: ex.pivotUnity, worldUnits: ex.worldUnits, nightSky: b.night,
+      draws: 'over the night darkness (a StoreFront-style night picture: sorting order above DayNightController’s overlay), only from dusk to dawn',
+      holds: 'window glass, the roof lights at half, every lamp lens, and each surface the plant’s own lamps reach, lit only where the lamp can see it (shadow rays against the model)',
+      stats: Object.assign({}, n.stats, { despeckled: d.changed }), lamps: n.lights.map(l => ({ id: l.id, kind: l.kind, colour: l.c, intensity: l.I, radiusMetres: l.r })) };
+    if (writeMetas) fs.writeFileSync(file + '.meta', spriteMeta(readOr(file + '.meta'), name, n.w, n.h, n.px / n.w, (n.h - n.py) / n.h));
+    console.log('WROTE ' + name + '.png ' + n.w + 'x' + n.h + ' ' + JSON.stringify(n.stats));
   }
   side.door = { wall: b.door.wall, world: b.door.world.map(r3), note: 'the shell’s DoorWorld (NmcBuildingShells): the threshold; the art’s door lands on it' };
   const sf = path.join(outDir, b.name + '.json'); fs.writeFileSync(sf, JSON.stringify(side, null, 1) + '\n');
@@ -103,4 +118,4 @@ if (require.main === module) {
   for (const b of BUILDINGS) bake(ctx, b, OUT, metas);
   console.log('DONE in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s' + (metas ? '' : ' (no metas: a scratch out dir)'));
 }
-module.exports = { load, png, BUILDINGS, bake };
+module.exports = { load, png, BUILDINGS, bake, spriteMeta, readOr, textMeta };

@@ -11,6 +11,7 @@ PR 1276 merges, and is described below.
 | `../nmc-fish-plant-kit/nmcFishPlant.js` | The fish plant model (#1203), baked exactly as drawn. |
 | `../nmc-community-hall-kit/nmcCommunityHall.js` | The parish hall model (new). It draws through the plant kit's rasteriser and light, using the set pieces kit's ramps. |
 | `bake.cjs` | Writes the sprites below, their `.meta` files and one sidecar per building. A re-bake keeps the GUIDs and sprite ids. |
+| `pixel-pass.cjs` | The fish plant's night picture: what glows, and what its own lamps light, with shadow rays against the model. |
 | `contact-sheet.cjs` | The review sheet: 1x and 2x, roof on and roof hidden, beside the wharf cold store. It also draws massing proposals for the two wholesalers. These are review props only, not kit pieces. |
 
 Run from the repository root (Node 18+, built-ins only; the sheet also needs Chrome):
@@ -26,6 +27,7 @@ Output, in `Assets/_Project/Art/Sprites/Buildings/NineMileCreek/`:
 |---|---|---|---|
 | `NmcFishPlant_exterior` | 1653 x 788 | 785, 471 | the fish plant's `Shell` |
 | `NmcFishPlant_cutaway` | 1549 x 619 | 773, 319 | the fish plant's `Interior` |
+| `NmcFishPlant_exterior_night` | 1653 x 788 | 785, 471 | a `Night` renderer over the darkness (sorting order 32765), dusk to dawn; see `docs/art/nmc-fish-plant-import-list.md` |
 | `NmcCommunityHall_exterior` | 463 x 581 | 250, 386 | the hall's `Shell` |
 | `NmcCommunityHall_cutaway` | 447 x 423 | 250, 228 | the hall's `Interior` |
 
@@ -64,6 +66,12 @@ For each building:
 
 The best place to make this change is a step in `NmcBuildingShells.BuildPrefab` that loads the sprites by path, so a
 prefab rebuild keeps them.
+
+## The fish plant at kit 1.1.0
+
+The plant now bakes despeckled (the kit's own render). Its boards carry gooseneck lamps, and it has a night picture.
+The full import list, including the night sprite, the lamp anchors and the interior pieces, is
+`docs/art/nmc-fish-plant-import-list.md`.
 
 ## Known limits
 
