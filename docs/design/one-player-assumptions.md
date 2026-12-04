@@ -577,6 +577,7 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `static|Core/Clothing/PlayerWardrobe.cs|PlayerWardrobe.DirtCount` (1) -- SHARED -- Shared configuration, enum-size metadata or immutable empty rows; keep individual clothing state in the keyed wardrobe.
 - `static|Core/Clothing/PlayerWardrobe.cs|PlayerWardrobe.NeedCount` (1) -- SHARED -- Shared configuration, enum-size metadata or immutable empty rows; keep individual clothing state in the keyed wardrobe.
 - `static|Core/Config/GameConfig.cs|PlayerZoomSettings.Default` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
+- `static|Core/Crew/IBoatOwnerHulls.cs|EmptyBoatOwnerHulls.Instance` (1) -- SHARED -- This is a stateless fallback provider; retain one instance and keep real personal state outside it.
 - `static|Core/Crew/VoyageSpec.cs|EmptyVoyageCatalog.Instance` (1) -- SHARED -- This is a stateless fallback provider; retain one instance and keep real personal state outside it.
 - `static|Core/Economy/NpcFleetLandings.cs|EmptyNpcFleetLandings.Instance` (1) -- SHARED -- Stateless fallback: no NPC boat lands anything; keep one provider and no personal mutable state here.
 - `static|Core/Environment/IStillWater.cs|EmptyStillWater.Instance` (1) -- SHARED -- This is a stateless fallback provider; retain one instance and keep real personal state outside it.
@@ -593,9 +594,11 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `static|Core/Save/PlayerClothingRows.cs|PlayerClothingRows.None` (1) -- SHARED -- Shared configuration, enum-size metadata or immutable empty rows; keep individual clothing state in the keyed wardrobe.
 - `static|Core/Services/GameServices.cs|GameServices.AudioMix` (1) -- SHARED -- Configuration, definitions or local output settings carry no personal ownership; retain the shared provider.
 - `static|Core/Services/GameServices.cs|GameServices.BirdPresence` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
+- `static|Core/Services/GameServices.cs|GameServices.BoatOwnerHulls` (1) -- SHARED -- Keep world facts shared; which hull each boat owner sails is the same for every player.
 - `static|Core/Services/GameServices.cs|GameServices.CatchFactory` (1) -- SHARED -- Configuration, definitions or local output settings carry no personal ownership; retain the shared provider.
 - `static|Core/Services/GameServices.cs|GameServices.Config` (1) -- SHARED -- Configuration, definitions or local output settings carry no personal ownership; retain the shared provider.
 - `static|Core/Services/GameServices.cs|GameServices.Crew` (1) -- SHARED -- World work or facilities remain shared; give operations an explicit facility, region and actor when necessary.
+- `static|Core/Services/GameServices.cs|GameServices.CrewAboard` (1) -- SHARED -- World work or facilities remain shared; signing on already takes the acting player's id, so keep it keyed by member.
 - `static|Core/Services/GameServices.cs|GameServices.CrossingGate` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
 - `static|Core/Services/GameServices.cs|GameServices.Environment` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
 - `static|Core/Services/GameServices.cs|GameServices.Farm` (1) -- SHARED -- World work or facilities remain shared; give operations an explicit facility, region and actor when necessary.
@@ -605,6 +608,7 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `static|Core/Services/GameServices.cs|GameServices.FishSizes` (1) -- SHARED -- Configuration, definitions or local output settings carry no personal ownership; retain the shared provider.
 - `static|Core/Services/GameServices.cs|GameServices.FoodPerishability` (1) -- SHARED -- Configuration, definitions or local output settings carry no personal ownership; retain the shared provider.
 - `static|Core/Services/GameServices.cs|GameServices.GiftableFacts` (1) -- SHARED -- Configuration, definitions or local output settings carry no personal ownership; retain the shared provider.
+- `static|Core/Services/GameServices.cs|GameServices.HandShare` (1) -- SHARED -- Configuration, definitions or local output settings carry no personal ownership; retain the shared provider.
 - `static|Core/Services/GameServices.cs|GameServices.KitchenPower` (1) -- SHARED -- World work or facilities remain shared; give operations an explicit facility, region and actor when necessary.
 - `static|Core/Services/GameServices.cs|GameServices.Messes` (1) -- SHARED -- World work or facilities remain shared; give operations an explicit facility, region and actor when necessary.
 - `static|Core/Services/GameServices.cs|GameServices.NpcFleetLandings` (1) -- SHARED -- Keep world facts shared; the NPC fleet's landings are a pure function of world seed and day, the same for every player.
@@ -618,12 +622,15 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `static|Core/Services/GameServices.cs|GameServices.Voyages` (1) -- SHARED -- World work or facilities remain shared; give operations an explicit facility, region and actor when necessary.
 - `static|Core/Services/GameServices.cs|GameServices.WorldFrame` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
 - `static|Core/Services/GameServices.cs|GameServices._birdPresence` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
+- `static|Core/Services/GameServices.cs|GameServices._boatOwnerHulls` (1) -- SHARED -- Keep world facts shared; which hull each boat owner sails is the same for every player.
 - `static|Core/Services/GameServices.cs|GameServices._crew` (1) -- SHARED -- World work or facilities remain shared; give operations an explicit facility, region and actor when necessary.
+- `static|Core/Services/GameServices.cs|GameServices._crewAboard` (1) -- SHARED -- World work or facilities remain shared; signing on already takes the acting player's id, so keep it keyed by member.
 - `static|Core/Services/GameServices.cs|GameServices._crossingGate` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
 - `static|Core/Services/GameServices.cs|GameServices._farm` (1) -- SHARED -- World work or facilities remain shared; give operations an explicit facility, region and actor when necessary.
 - `static|Core/Services/GameServices.cs|GameServices._fishBehaviour` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
 - `static|Core/Services/GameServices.cs|GameServices._fishSchools` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
 - `static|Core/Services/GameServices.cs|GameServices._foodPerishability` (1) -- SHARED -- Configuration, definitions or local output settings carry no personal ownership; retain the shared provider.
+- `static|Core/Services/GameServices.cs|GameServices._handShare` (1) -- SHARED -- Configuration, definitions or local output settings carry no personal ownership; retain the shared provider.
 - `static|Core/Services/GameServices.cs|GameServices._kitchenPower` (1) -- SHARED -- World work or facilities remain shared; give operations an explicit facility, region and actor when necessary.
 - `static|Core/Services/GameServices.cs|GameServices._messes` (1) -- SHARED -- World work or facilities remain shared; give operations an explicit facility, region and actor when necessary.
 - `static|Core/Services/GameServices.cs|GameServices._npcFleetLandings` (1) -- SHARED -- Keep world facts shared; the NPC fleet's landings are a pure function of world seed and day, the same for every player.
