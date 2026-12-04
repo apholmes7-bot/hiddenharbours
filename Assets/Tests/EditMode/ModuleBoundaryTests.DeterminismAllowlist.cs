@@ -332,8 +332,8 @@ namespace HiddenHarbours.Tests.EditMode
             new SourceAllowance("Player/RodFightPresenter.cs", "f40d0e39b1dec542ba398cd2dfc9ad0dcebc513c86b5bb9695bcc90ce38c84e0", 1),
             // MENTION, current line(s) 1049: Comment/XML documentation only; no executed clock read or RNG construction at this hit.
             new SourceAllowance("Player/RodFightPresenter.cs", "189fd952bfe7ee89408386d11196a8684d7a0b82e4448b4da35808b043aeb057", 1),
-            // PRESENTATION, current line(s) 1054: Drawn rod-line shudder phase only; replaces the prior render-call fingerprint.
-            new SourceAllowance("Player/RodFightPresenter.cs", "23f825371860436d9916bae797e08d426b2e3f62e61e61a235c355d756314378", 1),
+            // PRESENTATION, current line(s) 1173: Drawn rod-line shudder phase only; the render call also passes the cast's settle, which reads no clock.
+            new SourceAllowance("Player/RodFightPresenter.cs", "100a1150e17915040869d14c1e533a58f06a42179f46af1ce5ed8c38b7a0f489", 1),
             // PRESENTATION, base line(s) 161: Cosmetic dirt/odour animation only.
             new SourceAllowance("Player/StinkLines.cs", "4406073d59c754f9e982f59e05e6f839b5bf126e89cbbf283976a0bd323f6d1e", 1),
             // PRESENTATION, base line(s) 22: User-requested appearance shuffle; rolls body/colours/outfit, not traits or world outcomes.
