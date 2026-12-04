@@ -449,6 +449,7 @@ MonoBehaviour:
   HullCausticMaxUpwardNormal: 0.5
   FigurePixelTarget: 1
   FigureHeadingSteps: 0
+  FigureBeatClipBlendSeconds: 0.25
   MeshCharacter: 1
   MeshCharacterAshore: 1
   MeshCast: 1

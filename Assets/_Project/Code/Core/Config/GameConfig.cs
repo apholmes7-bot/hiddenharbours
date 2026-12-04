@@ -1369,6 +1369,13 @@ namespace HiddenHarbours.Core
         [Min(0)]
         public int FigureHeadingSteps = DefaultFigureHeadingSteps;
 
+        [Tooltip("Inside a scripted beat (a fisher showing his catch, say), how long a change of clip " +
+                 "takes to blend from the pose last drawn into the new clip (s): his arms move from the " +
+                 "landing pose into his walking step instead of jumping. 0 cuts straight to the new " +
+                 "clip. Read live.")]
+        [Min(0f)]
+        public float FigureBeatClipBlendSeconds = 0.25f;
+
         /// <summary>
         /// Ship default — <b>ON</b>, by the owner's 2026-09-12 ruling ("ship it on"), taken with
         /// the look debt below written down and accepted: he wants her in play before the shader
