@@ -9,8 +9,8 @@
      20     the bluff: rocks A B C D E and the stair face
      21-24  the Falls: water frames 0 to 7, two to a row, each laid over the rock
    Day is the bake's sky (14:00); night is 22:30, cloud 0.05, need 1 (the pieces' own night render: nothing is lit). The Falls' water has
-   no night picture of its own (it takes the scene's night lighting): its night row darkens the day frames by the rock's own night to
-   day ratio, as a preview only. The sheets are previews: the sprites are the bake's. */
+   no night picture of its own (it takes the scene's night lighting): its night row darkens the day water by the rock's own night to
+   day ratio and shows the wet rock as the night rock, wet, as a preview only. The sheets are previews: the sprites are the bake's. */
 const fs = require('fs'), path = require('path');
 const KIT = path.resolve(__dirname, '..'), H = require(KIT + '/lib/host.cjs'), LOOK = require(KIT + '/lib/look.cjs'), BK = require(KIT + '/bake.cjs'), FA = require(KIT + '/falls.cjs');
 const BG = { green: [111, 138, 90], grey: [128, 128, 128] }, GAP = 8, PAD = 12;
@@ -22,10 +22,13 @@ function sheet(ctx, night, falls) {
   const R = falls.rock, sp = ctx.NmcSetPieces, sky = ctx.WeatherSky.at(night ? BK.NIGHT : BK.DAY);
   const rr = sp.render(R.piece.piece, R.dir, Object.assign({ sky, lit: 0, outline: false }, night ? { need: 1 } : {}, R.opts)), rf = { w: rr.w, h: rr.h, rgba: new Uint8ClampedArray(rr.rgba), fr: rr.frame }; LOOK.flatten(rf);
   let sd = [0, 0, 0], sn = [0, 0, 0]; for (let i = 0; i < rr.w * rr.h; i++) if (rf.rgba[i * 4 + 3]) for (let k = 0; k < 3; k++) { sn[k] += rf.rgba[i * 4 + k]; sd[k] += R.flat.rgba[i * 4 + k]; }
+  const tones = new Set(Object.values(FA.TONES).map(c => c[0] << 16 | c[1] << 8 | c[2]));
   const lum = (night ? (sn[0] + sn[1] + sn[2]) / (sd[0] + sd[1] + sd[2]) : 1), ratio = [lum, lum, lum], frs = [];
   for (const fr of falls.frames) { const W = falls.w, Hh = falls.h, o = new Uint8Array(W * Hh * 4);
     for (let y = 0; y < Hh; y++) for (let x = 0; x < W; x++) { const i = y * W + x, rx = x - falls.rockAt[0] + R.crop.x0, ry = y - falls.rockAt[1] + R.crop.y0;
-      if (fr[i * 4 + 3]) { for (let k = 0; k < 3; k++) o[i * 4 + k] = Math.round(fr[i * 4 + k] * ratio[k]); o[i * 4 + 3] = 255; }
+      const onRock = rx >= 0 && ry >= 0 && rx < rr.w && ry < rr.h && rf.rgba[(ry * rr.w + rx) * 4 + 3], isTone = tones.has(fr[i * 4] << 16 | fr[i * 4 + 1] << 8 | fr[i * 4 + 2]);
+      if (fr[i * 4 + 3] && !isTone && onRock && night) { const c = FA.WET([rf.rgba[(ry * rr.w + rx) * 4], rf.rgba[(ry * rr.w + rx) * 4 + 1], rf.rgba[(ry * rr.w + rx) * 4 + 2]]); o[i * 4] = c[0]; o[i * 4 + 1] = c[1]; o[i * 4 + 2] = c[2]; o[i * 4 + 3] = 255; }   // wet rock: the night rock, wet
+      else if (fr[i * 4 + 3]) { for (let k = 0; k < 3; k++) o[i * 4 + k] = Math.round(fr[i * 4 + k] * ratio[k]); o[i * 4 + 3] = 255; }
       else if (rx >= 0 && ry >= 0 && rx < rr.w && ry < rr.h && rf.rgba[(ry * rr.w + rx) * 4 + 3]) o.set(rf.rgba.subarray((ry * rr.w + rx) * 4, (ry * rr.w + rx) * 4 + 4), i * 4); }
     frs.push({ w: W, h: Hh, rgba: o }); }
   for (let k = 0; k < frs.length; k += 2) rows.push(frs.slice(k, k + 2));

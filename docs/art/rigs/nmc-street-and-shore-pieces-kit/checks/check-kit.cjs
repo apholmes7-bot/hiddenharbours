@@ -10,7 +10,7 @@
       different colour from the last: a gradient or dither)
    5  size: each sprite's width is its footprint's width at that facing times 32 (less 6 px, plus 20 px for mirrors, oars, motors, turf)
    6  the Falls: every frame the same size; the rock sprite's box (#1672's crop of the same render) inside it at rockTopLeftInFrame;
-      the loop seamless (frame FRAMES is frame 0); every water pixel one of the five tones, or wet rock over rock
+      the loop seamless (frame FRAMES is frame 0); every water pixel one of the water's tones, or wet rock over rock
    7  rows: one SetPieceDef per piece, its id type.snake_case with a SetPieceDef prefix (harbour prop station structure), unique among the
       set pieces and in the identity ledger, and an identity fixture whose Guid is the row's meta's
    8  words: "bucket", never "pail"; PNGs are LFS-tracked by .gitattributes */
@@ -95,7 +95,7 @@ function noise(W, Hh, key, face) { let lone = 0, checker = 0, band = 0; const K 
   for (const s of sprites.filter(q => q.water)) { const a = imgs.get(s.rel).rgba;
     for (let y = 0; y < s.h; y++) for (let x = 0; x < s.w; x++) { const i = (y * s.w + x) * 4; if (!a[i + 3] || tones.has(a[i] << 16 | a[i + 1] << 8 | a[i + 2])) continue;
       const rx = x - A.rockAt[0] + R.crop.x0, ry = y - A.rockAt[1] + R.crop.y0, onRock = rx >= 0 && ry >= 0 && rx < R.r.w && ry < R.r.h && R.r.frame.gb.a[ry * R.r.w + rx]; if (onRock) wet++; else off++; } }
-  check('the Falls: every water pixel is one of the five tones, or wet rock over the rock', !off, wet + ' wet-rock pixels over 8 frames, ' + off + ' stray'); }
+  check('the Falls: every water pixel is one of the water\u2019s ' + Object.keys(FA.TONES).length + ' tones, or wet rock over the rock', !off, wet + ' wet-rock pixels over 8 frames, ' + off + ' stray'); }
 
 // 7 rows
 { const ids = new Map(); for (const f of fs.readdirSync(path.join(ROOT, BK.DATA))) if (f.endsWith('.asset')) { const m = /^  Id: (.*)$/m.exec(fs.readFileSync(path.join(ROOT, BK.DATA, f), 'utf8')); if (m) ids.set(m[1].trim(), (ids.get(m[1].trim()) || 0) + 1); }

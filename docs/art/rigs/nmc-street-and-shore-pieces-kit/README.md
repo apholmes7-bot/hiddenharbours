@@ -20,7 +20,7 @@ exists keeps its GUID).
 | `parts.js` | The ramps every piece uses (all named `ss...`, added to `NmcStores.RAMP` at run time) and the builders the stores kit lacks: a lying cylinder, a waterline clip, a ragged rock slab |
 | `vehicles.js` | Five vehicle bodies, each in any paint (`o.paint`): kinds `ssPickupCrew`, `ssPickupWork`, `ssVan`, `ssSedan`, `ssCrossover` |
 | `boats.js` | One open-boat hull builder from an offsets table; kinds `ssTownDoryHauled`, `ssBuffDory`, `ssPunt`, `ssAluSkiff`, `ssWorkSkiff`; `o.state` `moored` or `hauled` |
-| `bluff.js` | The bluff's red sandstone in bedded, jointed blocks: `ssBluffRock` (`o.k` A to E) and `ssBluffStairFace` |
+| `bluff.js` | The bluff's red sandstone as fractured columns and blocks: `ssBluffRock` (`o.k` A to E) and `ssBluffStairFace` |
 | `falls.cjs` | The Falls' water: 8 looping frames over the cascade rock |
 | `bake.cjs` | The bake |
 | `lib/host.cjs` | Loads the four delivered files unmodified into one vm context, then this kit's files; the PNG writer and reader |
@@ -99,42 +99,63 @@ Dories are 4.5 m (boats-and-navigation §1.1); the skiffs 4.2 to 4.8 m. The two 
 
 ### The bluff
 
-The south shore's red sandstone face, in the px cliff kit's Sandstone tones: rough AND vertical. Every face is a vertical plane;
-the rock stands in horizontal beds, each split by vertical joints into blocks with ragged plans, each bed set forward or back of
-the one under it, so the face reads as near-vertical rock broken by ledges and open joints. Folder `.../StreetAndShore/Bluff/`.
+The south shore's red face as natural fractured sandstone, in the shore rock sheets' sandstone tones
+(`Assets/_Project/Art/Sprites/Shore/RockPx/tex/*_sandstone.png`): rough AND vertical, never coursed like a wall. Every rock face
+is a vertical plane.
+- **Columns:** the face stands in upright columns of varied width (0.3 to 1.3 m). Vertical cracks part them: some shut, some open
+  to the dark rock behind, some open to the sky at the top.
+- **Blocks:** each column parts at a few wavy bedding planes, by its own choice, so the ledges are irregular and break off. A
+  block may split again by a short vertical joint, so the joints run one, two or all the beds.
+- **Fractured faces:** each block's face is broken to a prow (two or three planes, one lit and one in shadow), and its top is
+  tipped, so no ledge or top edge runs level.
+- **Silhouette:** the top edge is jagged and notched. Columns end at their own heights, some carry a narrower tooth, and the end
+  columns stand lower, so the sides step down.
+- **Turf:** a thin mat on each column top, each overhanging by its own amount (some not at all). Its edge is a light turf tone,
+  so turf and rock part by tone alone, with no dark line between.
 
 | Id | Size (m) | Foot point | Sprite (w x h @ pivot) |
 |----|----------|------------|------------------------|
-| `structure.nmc_bluff_rock_a` | w 4.0, d 0.9, h 3.3 (+0.1 turf) | the toe of the face, middle of its width | 135x103 @68,102 |
-| `structure.nmc_bluff_rock_b` | w 2.6, d 0.9, h 3.3 (+0.1 turf), overhangs 0.3 at the top | as A | 92x106 @46,102 |
-| `structure.nmc_bluff_rock_c` | w 1.8, d 1.3, h 3.3 (+0.1 turf), a buttress | as A (2 px under the picture: the toe is set back) | 66x109 @33,111 |
-| `structure.nmc_bluff_rock_d` | w 1.8, d 1.2, h 1.2, a fallen block | as A (3 px under the picture) | 67x48 @34,51 |
-| `structure.nmc_bluff_rock_e` | w 3.2, d 0.9, h 1.6, a low step | as A | 110x61 @55,59 |
-| `structure.nmc_bluff_stair_face` | w 2.6, run 5.88, drop 3.87 | the lookout deck's own origin: place it at the deck's At and Z | 92x208 @46,1 |
+| `structure.nmc_bluff_rock_a` | w 4.0, d 0.9, h 3.3 (+0.1 turf) | the toe of the face, middle of its width | 132x114 @66,106 |
+| `structure.nmc_bluff_rock_b` | w 2.6, d 0.9, h 3.3 (+0.1 turf), overhangs 0.3 at the top | as A | 87x114 @43,109 |
+| `structure.nmc_bluff_rock_c` | w 1.8, d 1.3, h 3.3 (+0.1 turf), a buttress (its shoulders set back 0.45 and 0.4 lower) | as A | 59x116 @28,110 |
+| `structure.nmc_bluff_rock_d` | w 1.8, d 1.2, h 1.2, a fallen block (a few big fractured pieces and a chip in front) | as A | 58x58 @29,50 |
+| `structure.nmc_bluff_rock_e` | w 3.2, d 0.9, h 1.6, a low step | as A | 105x71 @53,64 |
+| `structure.nmc_bluff_stair_face` | w 2.6, run 5.88, drop 3.87 | the lookout deck's own origin: place it at the deck's At and Z (2 px above the picture) | 87x215 @44,-2 |
 
 The stair face is the rock under the lookout deck's stair (`NmcShoreEstates.bluffDeck`, its record dims: d 2, stairs
-`[{side S, at 0, w 1.2, zFoot -3.75}]`, z 0.12): a spur of the face stepping down under the flight in five ledges, so the stair
-stands on rock all the way to the beach. In the deck's frame: the lip at the deck's south edge (n -1), the foot 3.75 m down and
-5.88 m south of the lip (anchors `deck`, `lip`, `foot` in its row).
+`[{side S, at 0, w 1.2, zFoot -3.75}]`, z 0.12). It is a spur of the face stepping down under the flight in five fractured
+ledges, each kept under the stringers, so the stair stands on rock all the way to the beach. In the deck's frame the lip is at
+the deck's south edge (n -1), and the foot is 3.75 m down and 5.88 m south of the lip (anchors `deck`, `lip`, `foot` in its row).
 
 ### The Falls' water
 
 `structure.nmc_the_falls_water` is the existing row (`Assets/_Project/Data/SetPieces/SetPiece_nmc_cascade.asset`); these frames
 are its water. The rock is rendered as the key scenes bake (#1672) renders it: `NmcSetPieces.render('cascade', 0, record options)`
-from `KeyScene_nmc_the_falls.asset`, 14:00, unlit, ringless; its crop is 220x244 with the pivot at 169,159.
+from `KeyScene_nmc_the_falls.asset`, 14:00, unlit, ringless. Its crop is 220x244 with the pivot at 169,159.
 
 - 8 frames, looping (frame 8 is frame 0), suggested 8 fps. Folder `.../StreetAndShore/Falls/`, `nmc_the_falls_water_f0.png` to
   `_f7.png`.
-- Every frame is 362x244 with the pivot at 169,159: the same ground point (the cascade's origin) and the same height as the rock
-  sprite. The rock sprite's top left falls at 0,0 in the frame; the frame runs 142 px further right, where the third foot's foam and
-  the pool's lanes reach past the rock's box.
-- The falling sheet over each of the three lips (streaks down the fall, a lit run sliding down each), the lip's white edge and the
-  glassy tongue above it, the boil at each foot and the foam breaking up downstream, foam lanes drifting on the pool, and the rock
-  the spray reaches one tone darker (the set pieces kit's own redstoneWet to redstone ratio; only the dry stone, round each foot and
-  beside each curtain). Where the rock is nearer the camera than the water the frame is clear.
-- Five flat water tones: `#f2f6f3`, `#d6e2e0`, `#b4c6c7`, `#91a9ae`, `#6d8b94`. Still water is left clear (the scene's own water).
-- Night: no night version. The frames are day colours and take the scene's night lighting like every day sprite; the contact
-  sheet's night rows only preview that by darkening them.
+- Every frame is 366x244 with the pivot at 169,159: the same ground point (the cascade's origin) and the same height as the rock
+  sprite. The rock sprite's top left falls at 0,0 in the frame. The frame runs 146 px further right, where the third foot's foam
+  and the pool reach past the rock's box.
+- **The water surface:** every pixel of the channel the rock does not hide is water, so the Falls read as water on any ground.
+  - It is lighter where it runs (the reach above the first lip and the treads), darker in the pool, and darker again further out.
+  - The reach and the pool's far end stop at a ragged edge, where the scene's own water carries on.
+  - Water runs on round the blocks in the stream; only the parts of the blocks above the water show.
+- **The white water:**
+  - the falling sheet over each of the three lips: streaks down the fall, with a lit run sliding down each
+  - the lip's white edge and the glassy tongue above it
+  - the boil at each foot and the foam breaking up downstream
+  - foam rings: arcs spreading from each foot, one ring-spacing per loop
+  - foam lanes drifting on the pool
+- **Wet rock:** the rock the spray reaches is one tone darker (the set pieces kit's own redstoneWet to redstone ratio; only the
+  dry stone, round each foot and beside each curtain). Where the rock is nearer the camera than the water, the frame is clear.
+- **Tones:** eight flat water tones and no others.
+  - white water: `#f2f6f3`, `#d6e2e0`, `#b4c6c7`, `#91a9ae`
+  - glassy tongue: `#6d8b94`
+  - surface: `#819ea6` where it runs, `#64838e` in the pool, `#56747f` further out
+- **Night:** no night version. The frames are day colours and take the scene's night lighting like every day sprite. The contact
+  sheet's night rows only preview that, by darkening the water and showing the wet rock as the night rock, wet.
 
 ## Data rows
 
@@ -171,7 +192,7 @@ tone). `checks/check-kit.cjs` checks, on what the bake wrote:
 3. alpha only 0 or 255; no keyline colour (`#1a1c22`, `#101d21`); no dark one-pixel ring round the silhouette;
 4. no lone pixel, no 2 x 2 checker, no one-pixel stepped band inside a face (the water: in the whole picture);
 5. each sprite's width is its footprint at that facing times 32 (-6 / +20 px for mirrors, oars, motors, turf);
-6. the Falls: frame size, the rock box inside on the same ground point, the loop seamless, only the five tones or wet rock;
+6. the Falls: frame size, the rock box inside on the same ground point, the loop seamless, only the water's eight tones or wet rock;
 7. one row per piece, id shape and prefix, unique, identity fixture on the row's GUID;
 8. "bucket", never "pail"; PNGs are LFS-tracked.
 

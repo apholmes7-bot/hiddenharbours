@@ -8,21 +8,27 @@
      the falling sheet over each lip   streaks along the fall, a lit run sliding down each streak frame by frame; the lip's pale edge
                                        and the glassy tongue just above it
      foam at each foot                 clumps of white water boiling off the foot and drifting downstream, thinning with distance
-     the pool surface                  foam lanes drifting on the pool; still water is left clear for the scene's own water
+     foam rings                        arcs spreading from each foot, one ring-spacing per loop, broken across the channel
+     the water surface                 every pixel of the channel the rock does not hide is water: lighter where it runs (the reach
+                                       above the first lip and the treads), darker in the pool and darker again further out, with
+                                       foam lanes drifting on it; the reach and the pool's far end stop at a ragged edge, where the
+                                       scene's own water carries on. So the Falls read as water on any ground
      wet rock                          the rock the spray reaches (round each foot and beside each curtain) one tone darker
-   Five flat water tones (white, pale, pale blue-grey, blue-grey, deep blue-grey) and the rock's own colours darkened by one fixed
-   map: no dither, no gradient, no lone pixel. FRAMES frames loop: every moving pattern repeats after exactly one cycle.
+   Eight flat water tones (TONES: white water w0 to w3, the glassy tongue w4, the surface s0 to s2) and the rock's own colours darkened
+   by one fixed map: no dither, no gradient, no lone pixel. FRAMES frames loop: every moving pattern repeats after exactly one cycle.
    Where the rock stands nearer the camera than the water, the frame is clear, so the rock shows; laid over the rock sprite at the same
-   ground point (the cascade's origin) the frames meet it pixel for pixel. The frame is larger than the rock sprite: the third foot and
-   the pool reach past the rock's own box. ROCK_IN_FRAME gives where the rock sprite's top-left falls in the frame. */
+   ground point (the cascade's origin) the frames meet it pixel for pixel. The frame is larger than the rock sprite: the reach, the
+   third foot and the pool run past the rock's own box. frames() gives where the rock sprite's top left falls in the frame (rockAt). */
 const path = require('path');
 const REC = require('./lib/keySceneRecord.cjs'), LOOK = require('./lib/look.cjs');
 const ROOT = path.resolve(__dirname, '../../../..');
 const RECORD = 'Assets/_Project/Data/KeyScenes/KeyScene_nmc_the_falls.asset', ID = 'structure.nmc_the_falls_water';
 const SKY = { time: 14, cloud: 0.1, wind: 0.3 }, PPU = 32, SE = Math.sin(40 * Math.PI / 180), CE = Math.cos(40 * Math.PI / 180);
 const FRAMES = 8;
-const TONES = { w0: [242, 246, 243], w1: [214, 226, 224], w2: [180, 198, 199], w3: [145, 169, 174], w4: [109, 139, 148] };
-const ORDER = ['w0', 'w1', 'w2', 'w3', 'w4'];
+// white water w0..w3 (white, pale, pale blue-grey, blue-grey), the glassy tongue w4; the water surface: s0 where it runs (the reach and
+// the treads), s1 the pool, s2 the pool further out
+const TONES = { w0: [242, 246, 243], w1: [214, 226, 224], w2: [180, 198, 199], w3: [145, 169, 174], w4: [109, 139, 148], s0: [129, 158, 166], s1: [100, 131, 142], s2: [86, 116, 127] };
+const ORDER = ['w0', 'w1', 'w2', 'w3', 'w4', 's0', 's1', 's2'];
 // wet rock: the dry stone's colour times the set pieces kit's own redstoneWet / redstone ratio (the mean over its six steps, per channel)
 const WET = (c) => [Math.round(c[0] * 0.69), Math.round(c[1] * 0.67), Math.round(c[2] * 0.70)];
 const hsh = (a, b, s) => { let h = Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263) + Math.imul(s | 0, 1274126177) | 0; h ^= h >>> 13; h = Math.imul(h, 1103515245) | 0; h ^= h >>> 16; return (h >>> 0) / 4294967296; };
@@ -54,7 +60,7 @@ function frame(ctx, R, f) {
   const gb = R.r.frame.gb, RW = R.r.w, RH = R.r.h, rx0 = R.r.px - K.px, ry0 = R.r.py - K.py;   // canvas pixel (x, y) is render pixel (x + rx0, y + ry0)
   const L = o.lips, Z = o.levels, sd = o.seed | 0, NL = L.length;
   const put = (i, c) => { rgba[i * 4] = c[0]; rgba[i * 4 + 1] = c[1]; rgba[i * 4 + 2] = c[2]; rgba[i * 4 + 3] = 255; };
-  const tone = (k) => TONES[ORDER[Math.max(0, Math.min(4, k))]];
+  const tone = (k) => TONES[ORDER[Math.max(0, Math.min(ORDER.length - 1, k))]];
   const wetMask = new Uint8Array(W * H), dryMi = R.r.frame.mdl.MI.redstone;
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const i = y * W + x, lx = (x + 0.5 - K.px) / PPU, u = (K.py - y - 0.5) / PPU, rxp = x + rx0, ryp = y + ry0, inR = rxp >= 0 && ryp >= 0 && rxp < RW && ryp < RH, ri = inR ? ryp * RW + rxp : -1;
@@ -66,22 +72,33 @@ function frame(ctx, R, f) {
       const dW = ly * CE - g.z * SE, hidden = ri >= 0 && gb.a[ri] && gb.d[ri] < dW - 0.02;
       let hole = false; for (let k = 0; k < NL && !hole; k++) { const xl = L[k][0] + SP.lipOff(o, k, fq), d = L[k][1]; if (lx < xl - 0.75 || lx > xl + d * 0.8) continue; const ext = 0.12 * CE / SE / Wd;   // the blocks the water parts round (the kit's own test)
         for (const [fa, fb] of o.islands[k]) if (fq >= fa - 0.004 && fq <= fb + ext) { hole = true; break; } }
-      if (fq >= 0 && fq <= 1 && !hidden && !hole) {
-        if (g.seg === 'curtain') {   // the falling sheet: the lip's white edge, then streaks down the fall, a lit run sliding down each
+      if (fq >= 0 && fq <= 1 && !hidden) {
+        if (!hole && g.seg === 'curtain') {   // the falling sheet: the lip's white edge, then streaks down the fall, a lit run sliding down each
           const band = Math.floor((ly + 20) / 0.13), b0 = hsh(band, g.k, sd + 1), base = b0 < 0.45 ? 1 : b0 < 0.85 ? 2 : 3;
           if (g.t < 0.14) tk = 0; else { const q = frac(g.t * 1.1 - ph + hsh(band, g.k, sd + 2)); tk = q < 0.3 ? base - 1 : base; }
-        } else { const s = g.s, pool = g.seg === 'pool', taper = Math.max(0, Math.min(1, (o.x1 - lx) / 3));
+        } else if (!hole) { const s = g.s, pool = g.seg === 'pool', taper = Math.max(0, Math.min(1, (o.x1 - lx) / 3)), poolEnd = 3.4 + 0.7 * hsh(Math.floor(ly / 0.35), 1, sd + 13);
           if (g.toLip < 0.18 && g.toLip >= 0) tk = 4;                       // the glassy tongue over the lip
-          else if (s < 1e8) {                                             // below a foot: the boil, the foam breaking up, then lanes
+          else if (s < 1e8) {                                             // below a foot: the boil, the foam breaking up, its rings, then lanes
             const Lb = (pool ? 1.2 : 0.75) + 0.45 * hsh(Math.floor(ly / 0.4), g.k, sd + 3);
             if (s < 0.22) tk = 0;
             else if (s < Lb) { const CX = 0.3, CY = 0.24, M = 4, xs = s - ph * CX * M, ci = Math.floor(xs / CX), cj = Math.floor(ly / CY), dens = 1 - (s - 0.22) / (Lb - 0.22); let best = 9;
               for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) { const a = mod(ci + di, M), bq = cj + dj, cx = (ci + di + 0.2 + 0.6 * hsh(a, bq, sd + 4)) * CX, cy = (bq + 0.2 + 0.6 * hsh(a, bq, sd + 5)) * CY,
                 rr = (0.07 + 0.07 * hsh(a, bq, sd + 6)) * (0.6 + 0.8 * dens), dd = Math.hypot(xs - cx, (ly - cy) * 1.25) / rr; if (dd < best) best = dd; }
-              tk = best < 1 ? (dens > 0.5 ? 0 : 1) : best < 1.5 ? (dens > 0.35 ? 1 : 2) : dens > 0.6 ? 2 : -1;
-            } else if (taper > 0) { const P = pool ? 1.6 : 1.0, lane = Math.floor(ly / 0.19), inLane = frac(ly / 0.19) < 0.5, xs = s - ph * P, h1 = hsh(lane, g.k, sd + 7);
+              tk = best < 1 ? (dens > 0.5 ? 0 : 1) : best < 1.5 ? (dens > 0.35 ? 1 : 2) : dens > 0.6 ? 2 : -1; }
+            // the foam rings: arcs spreading from the foot, one ring-spacing per loop, broken across the channel
+            const RZ = 0.4;   // the rings' reach past the foam; the lanes start beyond it
+            if (tk < 0 && s >= 0.22 && s < Lb + RZ && frac(s / 0.42 - ph) < 0.2 && hsh(Math.floor(ly / 0.28), g.k, sd + 12) < 0.62) tk = s < Lb ? 1 : 2;
+            if (tk < 0 && s >= Lb + RZ && taper > 0) { const P = pool ? 1.6 : 1.0, lane = Math.floor(ly / 0.19), inLane = frac(ly / 0.19) < 0.5, xs = s - ph * P, h1 = hsh(lane, g.k, sd + 7);
               const reach = (pool ? 3.2 : 1.2) * hsh(lane, g.k, sd + 9) * taper, len = 0.16 + 0.2 * hsh(lane, g.k, sd + 10);
-              if (inLane && s - Lb < reach && frac(xs / P + h1) < len) tk = hsh(lane, g.k, sd + 11) < 0.35 ? 1 : 2; } } } } }
+              if (inLane && s - Lb - RZ < reach && (!pool || s < poolEnd - 0.12) && frac(xs / P + h1) < len) tk = hsh(lane, g.k, sd + 11) < 0.35 ? 1 : 2; } } }
+        // the water surface under the white water: lighter where it runs, darker in the pool and darker again further out; the reach
+        // above the first lip and the pool's far end stop at a ragged edge (the scene's own water carries on from there)
+        if (tk < 0) { const rag = (k) => hsh(Math.floor(ly / 0.35), k, sd + 13);
+          if (g.seg === 'curtain') tk = 3;
+          else if (g.seg === 'pool') tk = g.s < 3.4 + 0.7 * rag(1) ? (g.s < 1.9 + 0.5 * rag(2) ? 6 : 7) : -1;
+          else if (g.seg === 'reach') tk = g.toLip < 1.5 + 0.6 * rag(3) ? 5 : -1;
+          else tk = 5; } }
+      }
     if (tk >= 0) { put(i, tone(tk)); continue; }
     // the rock where the spray lands, one tone darker (only where the rock is what the camera sees)
     if (ri >= 0 && gb.a[ri] && gb.mi[ri] === dryMi) { const X = gb.X[ri], Yr = gb.Y[ri], Zr = gb.Z[ri]; let wet = false;   // only the dry stone: the kit's blocks in the water are already its wet stone

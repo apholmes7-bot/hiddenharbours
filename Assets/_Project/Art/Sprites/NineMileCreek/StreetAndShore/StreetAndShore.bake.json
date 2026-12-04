@@ -2057,11 +2057,11 @@
      "setPieceFrame": 4,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Bluff/nmc_bluff_rock_a.png",
      "guid": "c09e556708dc59cbf80fc54cf49f0298",
-     "w": 135,
-     "h": 103,
+     "w": 132,
+     "h": 114,
      "pivotPx": [
-      68,
-      102
+      66,
+      106
      ]
     }
    ]
@@ -2119,11 +2119,11 @@
      "setPieceFrame": 4,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Bluff/nmc_bluff_rock_b.png",
      "guid": "934bfe83a593f3f05b3483534c90a17c",
-     "w": 92,
-     "h": 106,
+     "w": 87,
+     "h": 114,
      "pivotPx": [
-      46,
-      102
+      43,
+      109
      ]
     }
    ]
@@ -2181,11 +2181,11 @@
      "setPieceFrame": 4,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Bluff/nmc_bluff_rock_c.png",
      "guid": "e423af8661f802c273bc5aa2a6bec8e8",
-     "w": 66,
-     "h": 109,
+     "w": 59,
+     "h": 116,
      "pivotPx": [
-      33,
-      111
+      28,
+      110
      ]
     }
    ]
@@ -2243,11 +2243,11 @@
      "setPieceFrame": 4,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Bluff/nmc_bluff_rock_d.png",
      "guid": "a4f9575f3dd49f3b7818d2552f2c6e03",
-     "w": 67,
-     "h": 48,
+     "w": 58,
+     "h": 58,
      "pivotPx": [
-      34,
-      51
+      29,
+      50
      ]
     }
    ]
@@ -2305,11 +2305,11 @@
      "setPieceFrame": 4,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Bluff/nmc_bluff_rock_e.png",
      "guid": "94ccb462d70921a5341fc5c6998db45a",
-     "w": 110,
-     "h": 61,
+     "w": 105,
+     "h": 71,
      "pivotPx": [
-      55,
-      59
+      53,
+      64
      ]
     }
    ]
@@ -2376,11 +2376,11 @@
      "setPieceFrame": 4,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Bluff/nmc_bluff_stair_face.png",
      "guid": "7565a203cafd17f49dafef407fb0a944",
-     "w": 92,
-     "h": 208,
+     "w": 87,
+     "h": 215,
      "pivotPx": [
-      46,
-      1
+      44,
+      -2
      ]
     }
    ]
@@ -2716,7 +2716,7 @@
    "note": "the key scenes bake’s crop of the same render (#1672): its pixel bbox"
   },
   "frame": {
-   "w": 362,
+   "w": 366,
    "h": 244,
    "pivotPx": [
     169,
@@ -2756,6 +2756,21 @@
     109,
     139,
     148
+   ],
+   "s0": [
+    129,
+    158,
+    166
+   ],
+   "s1": [
+    100,
+    131,
+    142
+   ],
+   "s2": [
+    86,
+    116,
+    127
    ]
   },
   "night": "none: the frames are day colours and take the scene’s night lighting like every day sprite",

@@ -3,7 +3,7 @@
  "scripts": [
   {
    "path": "docs/art/rigs/nmc-street-and-shore-pieces-kit/parts.js",
-   "sha256Lf": "d6870c519bd3b6e1e8deffb01f31bec976eff1eb015be2ec841512a7d5045d11"
+   "sha256Lf": "f942cb8043c3f99a7aa8a82aa3e04880e432121b2df31e24ecb24f3ac6980966"
   },
   {
    "path": "docs/art/rigs/nmc-street-and-shore-pieces-kit/vehicles.js",
@@ -15,11 +15,11 @@
   },
   {
    "path": "docs/art/rigs/nmc-street-and-shore-pieces-kit/bluff.js",
-   "sha256Lf": "55246dd60d565ca820dcd45a960db670fafa2d4609e5e4f2b6e46e5dc94566d1"
+   "sha256Lf": "03e10c75d4bd952cc2ac4ea0e3d972f8f9909a1d8e871ea94313aa2570e4b91a"
   },
   {
    "path": "docs/art/rigs/nmc-street-and-shore-pieces-kit/falls.cjs",
-   "sha256Lf": "7b47886f95362444f65f00453e346e653ff4d14b4de7ad324b682048c6195545"
+   "sha256Lf": "ac74a73b2e233df3bd0f18828cea3a72ce78c9eee4f7d14d75fc76d5ee923e64"
   },
   {
    "path": "docs/art/rigs/nmc-street-and-shore-pieces-kit/bake.cjs",
@@ -535,79 +535,79 @@
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Bluff/nmc_bluff_rock_a.png",
-   "rgbaSha256": "3160beae9b8160a6f6b3cdbfa2fea1c297e64f83aacfb79be83951e7266f53c5",
-   "fileSha256": "931175a0534c672d119ab8479b86eba15b2bafe984c2874ac19a9532f6d1ffa1",
-   "lookPixels": 576
+   "rgbaSha256": "8bd97fbccf02957c32350c8d2aa919f89e8b5b123785900933dc9f232d87f3af",
+   "fileSha256": "2653e0402cf9fd357bce5a04ec845cbfb9c94de601046600b273ba67f5b7941e",
+   "lookPixels": 1156
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Bluff/nmc_bluff_rock_b.png",
-   "rgbaSha256": "cdcab1803e4b2fcc08283b259d253d3232c3a6647d13497f4bfdac5af8a926ed",
-   "fileSha256": "0459e3bf4d3962aa24d3f8360fb87223ac6183011f363b296a7c43dc22b43234",
-   "lookPixels": 591
+   "rgbaSha256": "41ddd35e5dde91ef7a62497799fd7eace2f9794f95559a0ecc633d0e7eeef0a4",
+   "fileSha256": "1196b104190a6a8e59076705a38b2d8a78a29ca2b64f78edfa7b80b47137a3c8",
+   "lookPixels": 631
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Bluff/nmc_bluff_rock_c.png",
-   "rgbaSha256": "1d0b66cdde2868fdd70e7d67685d49ce1464eaf2797d6bcd7f3f5237f0e77e66",
-   "fileSha256": "da2d400237a9bf08028592c97f31d5c618b5b45e307fff44609f88b964a82e5d",
-   "lookPixels": 520
+   "rgbaSha256": "fff991858245a0bb0f11853c75a6334c3ea29429ad65066e6f7ae8284c463dfd",
+   "fileSha256": "678af39c51ee9160235f34974d324c53608952280c2533a778ce8fb57639992b",
+   "lookPixels": 424
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Bluff/nmc_bluff_rock_d.png",
-   "rgbaSha256": "8c4b29b5654aad2b95f620050cc86dd80708d6f55ff3a9c0a3afec635dc296b6",
-   "fileSha256": "c2adab0773889c0baf4c9235603ba65a668c3b85e185911f29f7ca571776c11f",
-   "lookPixels": 112
+   "rgbaSha256": "d1bd4bee263e3280fdb5a6fc2205e4ae0505acdb11144403b213e6479ff7dd8b",
+   "fileSha256": "4b60cd7fe0062cf643b91aa83e379757e3b472320afa05bbd810eb89a8ee7119",
+   "lookPixels": 178
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Bluff/nmc_bluff_rock_e.png",
-   "rgbaSha256": "dcf7d8f54fd2b43171809a6c825144d6607d74656af88d0f101ce9ae3feeffea",
-   "fileSha256": "947b58f045673daafab48461538172d570d9c1d5e94e3bdf385a1263a4f9d53f",
-   "lookPixels": 152
+   "rgbaSha256": "eaf23d01725c1b3682b0a66f2284d939458d497dd781a463b943477f0cb191d0",
+   "fileSha256": "95c252c873840191f91ffce4f78f8b9c22d2bbcaca1047c8b0635e9a1376c18f",
+   "lookPixels": 352
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Bluff/nmc_bluff_stair_face.png",
-   "rgbaSha256": "47a9736bada731b63b961b341ed782654111144bbb9fc541bdfabf53d3ae4803",
-   "fileSha256": "1e99be1f21c9bc23fd36d1df8370d43b45c7629486a299bc4fbf6b01c5392147",
-   "lookPixels": 901
+   "rgbaSha256": "59ec2caa36273fa745b953c5319614481316eed3a86f9aed96f45c4d679a170d",
+   "fileSha256": "f8feb51f08065b4de6ec854d57564c18b084253a177c4c9b706367dc1cb68985",
+   "lookPixels": 1054
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Falls/nmc_the_falls_water_f0.png",
-   "rgbaSha256": "0f328482beea541c4663ee25e9838f16ac8e1e21ca2e977d152cdc1a4896e5bb",
-   "fileSha256": "7303d593c9d4bcb03da39199697bc4237907a35e2a982a5b35d0239d4d8065c5"
+   "rgbaSha256": "91f34ef9861f3852532c636be57e083dd4e185e669d7d5095c0529447d62a195",
+   "fileSha256": "fba303a3b8f02e6e897a76670c76f58d71046c4a1c3baa8bde32eb1d095bd89e"
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Falls/nmc_the_falls_water_f1.png",
-   "rgbaSha256": "6d04bde2cd9ebf2bcf1f510c20fbb0a52d1ef3576d0aedd5520528666bd71aa6",
-   "fileSha256": "5f3e4ee4380ba9abe5c7ecb4e8d8a3e16998fda7573f5c63cb26c199519d14b1"
+   "rgbaSha256": "d826a6943e5cef038c4153412330ca3ef7b376a2d87b4e78c287ee98b5fe28b8",
+   "fileSha256": "6e4887babcaeac1171cd566df7dd453a95a73c149d00925a43f77b36efa742f4"
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Falls/nmc_the_falls_water_f2.png",
-   "rgbaSha256": "41cc85f9647ec4dc741e2495758e8c242846192212604af923d07316440eaca8",
-   "fileSha256": "f5599c1b0d15aab2d0e3415a6b2515cafdb27bee2bc88bef19e523da66c6c80a"
+   "rgbaSha256": "12d184aeb329fbe36a87c13be5524b9e5eec6813f652e289ef1f1cc694c911b9",
+   "fileSha256": "4ee4e75d50a87ffcdaf725a8a988b8aaab6e8177d615419132deee64a5fa9f1b"
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Falls/nmc_the_falls_water_f3.png",
-   "rgbaSha256": "789611d3e0df11b8cc7ad80cfb88c25a6dd4a2c97091e98f6f5d1ea4bc80622f",
-   "fileSha256": "48dada08cc3cc1c098d7b8fb30f8e09dd57c5c5abad948135d098b90df4e512b"
+   "rgbaSha256": "578dbaaa8d379c0dec471e10d19dec55f080619a6082531dcb704472db8e357e",
+   "fileSha256": "87583915a7c4fdfe4243da458b086ef6405d48b67680c6aee226950c7b970ec7"
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Falls/nmc_the_falls_water_f4.png",
-   "rgbaSha256": "6e539fdc941305c96d7edd92753ea805141a61dad2874c303cd79f88577ed819",
-   "fileSha256": "6cefc3e6d8820c6f27e19e4e1bac301601af168eb191077066b2c8d04398dae0"
+   "rgbaSha256": "02bb48c8d7e73a169246fd3e6350e3e068866944503bf4fa8493986adae35def",
+   "fileSha256": "307add5967910b61fc26b7d77814daf38f1146d20dbd295281fbd525dd1678de"
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Falls/nmc_the_falls_water_f5.png",
-   "rgbaSha256": "bf27746d053cc256f607704ff1bae23d44e9640e504ba564388dac32099e4d9c",
-   "fileSha256": "122a786d130d92ca26dc682f9ebfb95448a829f8096549ffe26184b019121235"
+   "rgbaSha256": "abac532c0361d660772d2e9dd52d8343f25f3ddbd289cc6859266926d6c0784d",
+   "fileSha256": "7707124a45eade210641057383ca8b318b9aa4bda4b18d03ef64eefe9d7df116"
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Falls/nmc_the_falls_water_f6.png",
-   "rgbaSha256": "959c274bdbbfcdf5d3d053fde0778fa2ef643e37b320ead00e0d789006a95de1",
-   "fileSha256": "5c1d7bf47dc04225e288361c8dd3c3994e265981720ba8a31db4ca6f33b4e1d7"
+   "rgbaSha256": "a707a1c89077762a67dbc2ae68bb5206a9d37711379b227ebe35f71e6d43432f",
+   "fileSha256": "51aa5b38aa5d739ac53b1fd55460e206075e2e5fcf98c01400c9a7d73f52bb05"
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Falls/nmc_the_falls_water_f7.png",
-   "rgbaSha256": "3958ecb382aa66d43c1b9877d8ced1256a5b95841087e4643b3c97ce5636cedf",
-   "fileSha256": "e11425f2118701ceb35c2802349e82d8c09d9fcf5ee0caf9de0c9f38a5a4bec4"
+   "rgbaSha256": "2698bb4da78e67eeadd1eabda4b5a884a02ea7642e40193fa922feae71b1435a",
+   "fileSha256": "3b4ff8cdaafa04b7a0b0dec9103d28dc3316a9643aebb50c59b6da49f806084b"
   }
  ]
 }
