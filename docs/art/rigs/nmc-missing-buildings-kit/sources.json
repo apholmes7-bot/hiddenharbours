@@ -1,0 +1,36 @@
+{
+ "schema": "hidden-harbours/nmc-missing-buildings-sources@1",
+ "scripts": {
+  "docs/art/rigs/nmc-set-pieces-kit/lib/weatherSky.js": "38300697d5fe685b4800b2a5252aa3c9f0fbcb08bad40e80f6ce3aee1e9c7062",
+  "docs/art/rigs/nmc-set-pieces-kit/lib/coastalPass.js": "041b0bc32040c10a1bafc57da1d3f19e76047285c2b802861cff67caca5b166d",
+  "docs/art/rigs/nmc-set-pieces-kit/nmcSetPieces.js": "9f64906237501c7bdf0bcf0aa402f9443d2e2299fd8c97da0b72f68f62f7d966",
+  "docs/art/rigs/plaza-stores/nmcStores.js": "823ce694e88354c29183bf2f1ac613bc5cb17ac2066ad05ec074601f576452c8",
+  "docs/art/rigs/nmc-missing-buildings-kit/nmcMissingBuildings.js": "82a768ef1bf9e8934860bbe5b5d3027edeb95579413a5be32119e53f13834d20",
+  "docs/art/rigs/nmc-missing-buildings-kit/pieces.cjs": "643b1fb67dffff1354d7169cb87d70d6b5ceef65be22581a3c6de118ffb6f3e5",
+  "docs/art/rigs/nmc-missing-buildings-kit/bake.cjs": "b9245f36d8513d5c68405f7a6ed5bc5bee5113a9816694bbc310a0dbd77f80cf",
+  "docs/art/rigs/nmc-missing-buildings-kit/lib/host.cjs": "513b870961ca160412cc8f1da8271ee9b08f658e05203d1515090f94bffa323e",
+  "docs/art/rigs/nmc-missing-buildings-kit/lib/look.cjs": "865ebaac489c8d7f1045f767297a584e85af89b59140d46014588d1beeb8610b",
+  "docs/art/rigs/nmc-missing-buildings-kit/lib/render.cjs": "869ea28ad59716b647613312c1c37e17a8b8a51f1972f7a9a8db0833b07e3bd3",
+  "docs/art/rigs/nmc-missing-buildings-kit/lib/meta.cjs": "da9d3ea0cb08534df59cdde4ca966e78036700a8179fcf08f040a884b3a417fc"
+ },
+ "pictures": {
+  "NmcMissing_restaurantBar.png": "1f8ac3e672a4e082a52950c3ffce4fa3afea19a50c6f956732168981c58ce4fc",
+  "NmcMissing_restaurantBar_glow.png": "0e88929414c99644f63686ae0769ef30b529870df58c60338166a815149ec7d3",
+  "NmcMissing_canneryLofts.png": "09f8e8c9f3de0af5eaff00d741d0a840d9a88f788badd3b8c81023fd3c47ac01",
+  "NmcMissing_canneryLofts_glow.png": "c3e28f5c0f9d4d89f25a32f0294b7d05394708d290e942f078d1f01b3be58f41",
+  "NmcMissing_walkup.png": "eb21678df609d27edb06cf8482ffd58ba54e2895f8f931692bd2a7008ed903e6",
+  "NmcMissing_walkup_glow.png": "ee64c4167d2386f4f2a55d587c88fe38e048a5135379d98470caa0f5303926e0",
+  "NmcMissing_terrace.png": "95ba3d0b69d69f46f919d23b8511e39a6572e0fad4e76675c5671e8211700805",
+  "NmcMissing_terrace_glow.png": "5459053c0e65e6c85a05da83915fda1100b2718f0f68ad68898323d2ad5cffdf",
+  "NmcMissing_comfortStation.png": "655361b719e96e990d628dd0ef69dee3ab23083ae526b1650e3feef24335e113",
+  "NmcMissing_comfortStation_glow.png": "be698d5accb99392e58858657d21d0672a12598d950b8028050492d604902a67",
+  "NmcMissing_tennisCourt.png": "8cab5e432e511b9f22945a5b90310bb67259b0a09f1db08140ea4e1bfcaf4c07",
+  "NmcMissing_tennisCourt_glow.png": "0fad3810e7b1a4ff5e8261707f0b0a58276706d6f57d0cfed6bec0f7f1500bac",
+  "NmcMissing_camperA6.png": "2fb464a991f052003aba7dabc205dc8858a847ed8b194b333628bc74c9fe1d59",
+  "NmcMissing_camperA6_glow.png": "9de8118d7d95ae4f3bf9d53c613b458a78ac7dcb916cd25c44f78616a86d60bd",
+  "NmcMissing_camperA10.png": "f297d104333a9bc513289778b464a6df8b55418032a75fd6f128ea261d62ef20",
+  "NmcMissing_camperA10_glow.png": "08391b15093ed17d4f0470c1acad8fb63f957694354a77007664fc83cb8352cb",
+  "NmcMissing_camperA24.png": "d6cad700a6a6b1f7566f4cf497395abf052c641e73f926a19e21bda4db666e2e",
+  "NmcMissing_camperA24_glow.png": "1a1904410dcd6fdb18e1a0d488a0cc14f80e8cf05e15c47f934e753ce1cb96b6"
+ }
+}

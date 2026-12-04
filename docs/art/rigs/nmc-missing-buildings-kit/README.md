@@ -1,0 +1,74 @@
+# Nine Mile Creek: the missing buildings and three fix-ups
+
+The buildings the main street and plaza records name but nothing drew, and new pictures for three campground pieces whose
+first pictures broke the look rules. Every picture is drawn at 32 px a metre from the fixed 40 degree camera, in flat stepped
+tones, with no keyline, and re-bakes byte for byte from this folder.
+
+## Run
+
+```
+node docs/art/rigs/nmc-missing-buildings-kit/bake.cjs                    # write every picture, meta, sidecar, data row (about 30 s)
+node docs/art/rigs/nmc-missing-buildings-kit/bake.cjs --check            # write nothing; exit 1 if any file would change
+node docs/art/rigs/nmc-missing-buildings-kit/checks/check-kit.cjs        # the look rules and contracts, the re-bake included
+node docs/art/rigs/nmc-missing-buildings-kit/review/contact-sheet.cjs    # review/contact-sheet.png
+```
+
+Node 18 or later, built-ins only. No Unity needed.
+
+## The pieces
+
+Sizes are the picture's, at 32 px a metre (metres = pixels / 32). The pivot is the foot point: the record row's `At` on the
+ground. Each piece's gameplay sidecar (`gameplay/<key>.gameplay.json`) gives its size in metres, footprint blocks, sort line,
+lights, doors, words and panes, in metres from the pivot (+x east, +y north, as the row shows it).
+
+| Piece | Record id | Picture | Metres | Pivot (px) | Foot point |
+|---|---|---|---|---|---|
+| Restaurant and bar (main street) | `structure.nmc_restaurant_bar` | 448 x 688 | 14.00 x 21.50 | 224, 685 | the row's At on Water Street; the front wall 3.25 m north of it |
+| Cannery loft block (plaza) | `structure.nmc_plaza_cannery` | 994 x 738 | 31.06 x 23.06 | 497, 735 | the row's At; the front 1.85 m north |
+| Walk-up (plaza) | `structure.nmc_plaza_walkup` | 832 x 598 | 26.00 x 18.69 | 367, 595 | the row's At; the front 1.54 m north |
+| Coastal terrace (plaza) | `structure.nmc_plaza_terrace` | 910 x 573 | 28.44 x 17.91 | 455, 570 | the row's At; the front 1.54 m north |
+| Comfort station, loop A (replacement) | `structure.nmc_camp_comfort_a` | 274 x 224 | 8.56 x 7.00 | 137, 135 | the building's centre on the ground |
+| Tennis court (replacement) | `structure.nmc_camp_tennis` | 567 x 737 | 17.72 x 23.03 | 265, 405 | the court's centre on the ground |
+| Teal bantam trailer (replacement) | `camper.nmc_camp_a6` | 185 x 122 | 5.78 x 3.81 | 75, 75 | the body's centre on the ground |
+| Bare clipper trailer (replacement) | `camper.nmc_camp_a10` | 281 x 139 | 8.78 x 4.34 | 120, 81 | the body's centre on the ground |
+| Cream clipper trailer (replacement) | `camper.nmc_camp_a24` | 281 x 127 | 8.78 x 3.97 | 161, 105 | the body's centre on the ground |
+
+Every piece has a `_glow` picture at the same size and pivot: only the pixels its lights change at night (lit panes in the
+warm-glass steps, lamp heads, the sign boards and words under their goosenecks, the light the lamps throw), transparent
+elsewhere. Show it over the day picture from dusk.
+
+The five replacements keep the size, pivot and id of the pictures they replace (open PR #1673's `NmcCamp_comfortStation_d4_4f53cda1.png`,
+`NmcCamp_tennisCourt_d4_4f53cda1.png`, `NmcCamp_CamperIso_d6_6bc915c2.png`, `NmcCamp_CamperIso_d6_2843d0ac.png`,
+`NmcCamp_CamperIso_d2_0d892f39.png`), so a scene that places those can take these instead.
+
+## How it is drawn
+
+- `nmcMissingBuildings.js` builds each piece as plan-metre geometry on NmcStores' builder (`plaza-stores/nmcStores.js`), lit by
+  the shared light pass (`nmc-set-pieces-kit/lib/coastalPass.js`). The four kit files load unmodified (`lib/host.cjs`); no texture of
+  the light pass is used, so nothing aliases into stipple.
+- `lib/look.cjs` is the look pass on each render: flatten (the light pass's coarse occlusion speckle, inside a face only), one tone
+  per trim and roofing face, one tone per ring of a trailer's lofted skin, courses and seams laid on whole pixels by face tag
+  (clapboard, brick, cedar, battens, standing seams, slate), sign words in NmcStores' 5 x 7 font, the warm-glass rule on every lit
+  pane (a warm centre, a mid step, a darker warm edge against frame and bars; curtains, blinds and cafe curtains as flat darker warm
+  shapes), the light the lamps throw as two flat warm steps with a clean edge (no shadow-map fringe or streaks), the tennis
+  fence's chain-link as a flat pale tint over the court rendered without it, and a last despeckle.
+- `lib/render.cjs` renders a piece by day (`WeatherSky.at({ time: 14, cloud: 0.1, wind: 0.3 })`) and by night
+  (`WeatherSky.at({ time: 22.5, cloud: 0.05 })`, lights off and on), runs the look pass and fits the canvas.
+- `pieces.cjs` lists the pieces, their record rows, options, canvases and courses.
+
+## Data rows
+
+`bake.cjs` writes a `SetPieceDef` (`Assets/_Project/Data/SetPieces/SetPiece_nmc_<key>.asset`) and its identity fixture
+(`Assets/Tests/EditMode/Fixtures/DefIdentityAdditions/<guid>.json`) for the six `structure.*` pieces: one frame, rig dir 4 (the
+only facing the records use), the sprite referenced by its meta's GUID and internal id, colliders from the footprint blocks, door
+anchors, the lamp rule, and the sidecar as `GameplayJson`. The record types the restaurant and the plaza blocks as buildings
+(`BuildingDef`, a rig preset with no asset class), so their art rows are set pieces. The three trailers' ids are `camper.*`, which
+`SetPieceDef`'s identity policy does not take and no vehicle Def holds, so they get no data row; their sidecars and the manifest
+carry everything a row would.
+
+## Files written
+
+- `Assets/_Project/Art/Sprites/NineMileCreek/MissingBuildings/NmcMissing_<key>.png`, `..._glow.png`, their metas, the folder meta,
+  and `NmcMissingBuildings.sprites.json` (every picture, size, pivot and pixels' sha256)
+- `gameplay/<key>.gameplay.json`, `sources.json` (the sha256 of every script loaded and every picture's pixels)
+- the six set piece rows and fixtures above; `review/contact-sheet.png`
