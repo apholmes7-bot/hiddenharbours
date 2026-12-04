@@ -83,6 +83,10 @@ namespace HiddenHarbours.World
             // ... its shallowing down the run-out (from Line[RunOutFrom], the brook's last point) and its braid bar
             public double ShallowTo = 1, BraidMid, BraidLength, BraidHeight, BraidHalf, BraidOffset;
             public int RunOutFrom = -1;
+
+            // an offshore deep: its floor, where its fall starts and ends, its fade, and its wander (reads the window, the
+            // level, the centre and reach as its held circle, and the seed)
+            public double DeepFloor, DeepFrom, DeepTo, DeepFade, DeepWander, DeepWanderLambda, DeepHoldHalfWidth, DeepHoldFade;
         }
 
         /// <summary>What one ask did: the cells it laid (a patch) or changed (the game's), and its largest raise and cut.</summary>
@@ -214,6 +218,8 @@ namespace HiddenHarbours.World
                 Wander = Num(d.BedWander.x), WanderLambda = Num(d.BedWander.y), FadeIn = Num(d.BedFade.x), FadeOut = Num(d.BedFade.y), Floor = Num(d.BedFloor), DryAbove = Num(d.BedDryAbove), Seed = d.Seed,
                 ShallowTo = Num(d.BedShallowTo), BraidMid = Num(d.BedBraid.x), BraidLength = Num(d.BedBraid.y), BraidHeight = Num(d.BedBraid.z),
                 BraidHalf = Num(d.BedBraid.w), BraidOffset = Num(d.BedBraidOffset),
+                DeepFloor = Num(d.DeepFloor), DeepFrom = Num(d.DeepRun.x), DeepTo = Num(d.DeepRun.y), DeepFade = Num(d.DeepFade),
+                DeepWander = Num(d.DeepWander.x), DeepWanderLambda = Num(d.DeepWander.y), DeepHoldHalfWidth = Num(d.DeepHoldHalfWidth), DeepHoldFade = Num(d.DeepHoldFade),
             };
             if (d.Kind == GroundAskKind.BrookBed && d.Stream != null && d.Stream.Points != null && d.Stream.Points.Length > 0)
                 a.RunOutFrom = Math.Max(0, d.Stream.Points.Length - 1 - Math.Max(0, d.FromStation));
@@ -260,6 +266,7 @@ namespace HiddenHarbours.World
                     case GroundAskKind.ChannelHold: ChannelHold(r, a, k, springLow, rec); ReachOfLine(rec, a.Line, g.Mpp); break;
                     case GroundAskKind.HollowFill: HollowFill(r, a, k, rec); Reach(rec, a.WinX0, a.WinY0, a.WinX1, a.WinY1); break;
                     case GroundAskKind.BrookBed: BrookBed(r, a, k, rec); break;
+                    case GroundAskKind.OffshoreDeep: OffshoreDeep(r, a, k, rec); Reach(rec, a.WinX0, a.WinY0, a.WinX1, a.WinY1); break;
                     case GroundAskKind.Rule: Reach(rec, a.CentreX - a.Reach, a.CentreY - a.Reach, a.CentreX + a.Reach, a.CentreY + a.Reach); break;
                     default: throw new InvalidDataException("[GroundFileImport] " + a.Id + ": no such kind " + a.Kind + ".");
                 }
@@ -624,6 +631,138 @@ namespace HiddenHarbours.World
                 r.E[i] = en;
                 r.Owner[i] = k;
                 rec.Cells++;
+            }
+        }
+
+        // ---- an offshore deep: the floor falling away from the shore ---------------------------------------------------
+
+        /// <summary>
+        /// Open water deepened offshore, never raised. A cell is open water when it stands at or under the ask's
+        /// <see cref="Ask.Level"/>; every other cell is the shore. Each open cell inside the ellipse the window bounds moves
+        /// toward <see cref="Ask.DeepFloor"/> by w = Ss(the ellipse's inside depth / fade) × Ss(the held circle's outside
+        /// distance / hold fade) × Ss((its distance to the Line − the fairway hold) / hold fade, when the ask holds a fairway)
+        /// × Ss((d − from) / (to − from)), d its distance to the nearest shore cell (the whole map's, read
+        /// before the ask moves anything) plus the seeded wander. A shore cell is never touched, nor a cell already at or under
+        /// the floor, so the ask cannot reach the harbour, a flat, a beach or a creek: only the floor that was already open sea.
+        /// The order cells are visited in cannot matter: the distances are read first and an open cell stays open.
+        /// </summary>
+        static void OffshoreDeep(Result r, Ask a, int k, AskRecord rec)
+        {
+            if (!(a.DeepFloor < a.Level)) throw new InvalidDataException("[GroundFileImport] " + a.Id + ": an offshore deep's floor must lie under its level.");
+            if (!(a.DeepFrom >= 0) || !(a.DeepTo > a.DeepFrom) || !(a.DeepFade > 0) || !(a.DeepWander >= 0) || (a.DeepWander > 0 && !(a.DeepWanderLambda > 0)))
+                throw new InvalidDataException("[GroundFileImport] " + a.Id + ": an offshore deep's run must rise from 0 or more, its fade be positive and its wander's wavelength positive.");
+            if (!(a.WinX1 > a.WinX0) || !(a.WinY1 > a.WinY0)) throw new InvalidDataException("[GroundFileImport] " + a.Id + ": an offshore deep's window is empty.");
+            var g = r.Grid;
+            if (!g.Win(a.WinX0, a.WinY0, a.WinX1, a.WinY1, out int r0, out int r1, out int c0, out int c1))
+                throw new InvalidDataException("[GroundFileImport] " + a.Id + ": the window misses the map.");
+            double[] dist = DistanceToShore(r.E, g, a.Level);
+            double cx = 0.5 * (a.WinX0 + a.WinX1), cy = 0.5 * (a.WinY0 + a.WinY1);
+            double ax = 0.5 * (a.WinX1 - a.WinX0), ay = 0.5 * (a.WinY1 - a.WinY0), half = Math.Min(ax, ay);
+            if (!(a.DeepHoldHalfWidth >= 0)) throw new InvalidDataException("[GroundFileImport] " + a.Id + ": an offshore deep's fairway hold cannot be negative.");
+            bool fairway = a.DeepHoldHalfWidth > 0 && a.Line != null && a.Line.Length >= 2;
+            if (!(a.DeepHoldFade >= 0)) throw new InvalidDataException("[GroundFileImport] " + a.Id + ": an offshore deep's hold fade cannot be negative.");
+            double holdFade = a.DeepHoldFade > 0 ? a.DeepHoldFade : a.DeepFade;
+            for (int row = r0; row < r1; row++)
+            {
+                double y = g.YG(row), uy = (y - cy) / ay;
+                for (int c = c0; c < c1; c++)
+                {
+                    int i = row * g.W + c;
+                    double e = r.E[i];
+                    if (!(e <= a.Level) || !(e > a.DeepFloor)) continue;
+                    double x = g.XG(c), ux = (x - cx) / ax;
+                    double w = Ss((1 - Math.Sqrt(ux * ux + uy * uy)) * half / a.DeepFade);
+                    if (!(w > 0)) continue;
+                    if (a.Reach > 0)
+                    {
+                        double dx = x - a.CentreX, dy = y - a.CentreY;
+                        w *= Ss((Math.Sqrt(dx * dx + dy * dy) - a.Reach) / holdFade);
+                        if (!(w > 0)) { rec.Held++; continue; }
+                    }
+                    if (fairway)
+                    {
+                        w *= Ss((DistanceToPolyline(a.Line, x, y) - a.DeepHoldHalfWidth) / holdFade);
+                        if (!(w > 0)) { rec.Held++; continue; }
+                    }
+                    double d = dist[i] + (a.DeepWander > 0 ? a.DeepWander * SNoise(x, y, a.Seed, a.DeepWanderLambda) : 0);
+                    w *= Ss((d - a.DeepFrom) / (a.DeepTo - a.DeepFrom));
+                    if (!(w > 0)) continue;
+                    double en = e + w * (a.DeepFloor - e);
+                    if (en == e) continue;
+                    Track(rec, en - e, i);
+                    r.E[i] = en;
+                    r.Owner[i] = k;
+                    rec.Cells++;
+                }
+            }
+        }
+
+        /// <summary>The distance (world units) from (x, y) to the nearest point of the polyline <paramref name="p"/>.</summary>
+        public static double DistanceToPolyline(PlanPoint[] p, double x, double y)
+        {
+            double best = double.PositiveInfinity;
+            for (int s = 0; s + 1 < p.Length; s++)
+            {
+                double ex = p[s + 1].X - p[s].X, ey = p[s + 1].Y - p[s].Y, len2 = ex * ex + ey * ey;
+                double t = len2 > 0 ? Math.Max(0, Math.Min(1, ((x - p[s].X) * ex + (y - p[s].Y) * ey) / len2)) : 0;
+                double dx = x - (p[s].X + t * ex), dy = y - (p[s].Y + t * ey);
+                best = Math.Min(best, Math.Sqrt(dx * dx + dy * dy));
+            }
+            return best;
+        }
+
+        /// <summary>
+        /// Every cell's distance (world units, plan order) to the nearest cell standing above <paramref name="level"/>, centre
+        /// to centre: the exact Euclidean distance transform (Felzenszwalb and Huttenlocher), a column pass then a row pass, in
+        /// doubles, so it is a pure function of the ground. A map with no such cell answers +infinity everywhere.
+        /// </summary>
+        public static double[] DistanceToShore(double[] e, TerrainPlanGrid g, double level)
+        {
+            const double Far = 1e20;
+            int w = g.W, h = g.H, n = Math.Max(w, h);
+            var f = new double[g.Count];
+            bool any = false;
+            for (int i = 0; i < f.Length; i++) { bool shore = !(e[i] <= level); f[i] = shore ? 0 : Far; any |= shore; }
+            var o = new double[f.Length];
+            if (!any) { for (int i = 0; i < o.Length; i++) o[i] = double.PositiveInfinity; return o; }
+            var line = new double[n]; var dt = new double[n]; var v = new int[n]; var z = new double[n + 1];
+            for (int c = 0; c < w; c++)
+            {
+                for (int row = 0; row < h; row++) line[row] = f[row * w + c];
+                Edt1(line, h, dt, v, z);
+                for (int row = 0; row < h; row++) f[row * w + c] = dt[row];
+            }
+            for (int row = 0; row < h; row++)
+            {
+                Array.Copy(f, row * w, line, 0, w);
+                Edt1(line, w, dt, v, z);
+                for (int c = 0; c < w; c++) o[row * w + c] = Math.Sqrt(dt[c]) * g.Mpp;
+            }
+            return o;
+        }
+
+        /// <summary>One line of the squared distance transform: the lower envelope of the parabolas (q − p)² + f(p).</summary>
+        static void Edt1(double[] f, int n, double[] d, int[] v, double[] z)
+        {
+            int k = 0;
+            v[0] = 0; z[0] = double.NegativeInfinity; z[1] = double.PositiveInfinity;
+            for (int q = 1; q < n; q++)
+            {
+                double s = ((f[q] + (double)q * q) - (f[v[k]] + (double)v[k] * v[k])) / (2.0 * q - 2.0 * v[k]);
+                while (s <= z[k])
+                {
+                    k--;
+                    s = ((f[q] + (double)q * q) - (f[v[k]] + (double)v[k] * v[k])) / (2.0 * q - 2.0 * v[k]);
+                }
+                k++;
+                v[k] = q; z[k] = s; z[k + 1] = double.PositiveInfinity;
+            }
+            k = 0;
+            for (int q = 0; q < n; q++)
+            {
+                while (z[k + 1] < q) k++;
+                double dq = q - v[k];
+                d[q] = dq * dq + f[v[k]];
             }
         }
 

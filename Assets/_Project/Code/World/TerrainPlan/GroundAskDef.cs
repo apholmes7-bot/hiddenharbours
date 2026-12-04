@@ -32,6 +32,12 @@ namespace HiddenHarbours.World
         /// run-out to the low-water line, so its thread of water has a smooth natural edge (cut and fill).
         /// </summary>
         BrookBed = 5,
+
+        /// <summary>
+        /// Open water deepened away from the shore, never raised: the floor falls off by the distance to the nearest ground
+        /// standing above its level, inside an ellipse and outside a held circle (an offshore shelf and the deep beyond it).
+        /// </summary>
+        OffshoreDeep = 6,
     }
 
     /// <summary>
@@ -132,14 +138,15 @@ namespace HiddenHarbours.World
         [Tooltip("The line is walked at this step (units); every texel its bilinear read touches is a hold cell.")]
         public float FootprintStep = 0.02f;
 
-        [Header("A rule (Kind = Rule); HollowFill's seed")]
-        [Tooltip("The rule's centre (world units), or the texel a hollow fill starts from...")]
+        [Header("A rule (Kind = Rule); HollowFill's seed; OffshoreDeep's held circle")]
+        [Tooltip("The rule's centre (world units), the texel a hollow fill starts from, or the centre of the circle an offshore deep holds...")]
         public Vector2 Centre;
-        [Tooltip("...and the rule's reach (units).")]
+        [Tooltip("...and the rule's reach (units), or the held circle's radius (0: none).")]
         public float Reach;
 
         [Header("HollowFill (fix 4): a closed hollow to its spill")]
-        [Tooltip("The spill level the hollow was measured at (m): the import stops when the ground's own spill is not this.")]
+        [Tooltip("The spill level the hollow was measured at (m): the import stops when the ground's own spill is not this. " +
+                 "OffshoreDeep: ground at or under it is open water, and ground above it is the shore the fall is measured from.")]
         public float Level;
         [Tooltip("How far the ground's spill may sit from Level (m) before the import stops.")]
         public float LevelTolerance = 0.01f;
@@ -181,5 +188,19 @@ namespace HiddenHarbours.World
         public Vector2 BedDamp;
         [Tooltip("The ground zone damp sand beside the thread is painted (a TerrainPlanZones name). Only plain sand is repainted.")]
         public string BedDampZone = "ripple";
+
+        [Header("OffshoreDeep: open water deepened offshore, never raised (reads WindowMin/Max, Level, Centre/Reach, Seed)")]
+        [Tooltip("The floor the deep falls to (m). Only open water, ground at or under Level, is deepened, and never below this.")]
+        public float DeepFloor = -12f;
+        [Tooltip("The fall starts x m from the nearest ground standing above Level and reaches DeepFloor y m out (smoothstep between).")]
+        public Vector2 DeepRun = new Vector2(8f, 55f);
+        [Tooltip("The deep fades in over this many metres inside the ellipse WindowMin..WindowMax bounds, and outside the held circle.")]
+        public float DeepFade = 35f;
+        [Tooltip("The distance to the shore wanders by up to x m over a wavelength of y m (seeded by Seed): a ragged shelf edge. x 0: none.")]
+        public Vector2 DeepWander = new Vector2(7f, 40f);
+        [Tooltip("Within this many metres of the ask's Line (a fairway: the arrival route the harbour holds) nothing deepens; the deep fades in over DeepFade beyond it. 0, or no Line: none.")]
+        public float DeepHoldHalfWidth;
+        [Tooltip("The deep fades in over this many metres beyond the held circle and the fairway hold. 0: DeepFade.")]
+        public float DeepHoldFade;
     }
 }

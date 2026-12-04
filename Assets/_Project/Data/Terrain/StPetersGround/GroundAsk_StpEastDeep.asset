@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9228011ec33219cb900c857cd02fc999, type: 3}
+  m_Name: GroundAsk_StpEastDeep
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.GroundAskDef
+  Id: ground.stp_east_deep
+  DisplayName: 'The Deep east of the island'
+  Source: 1
+  Kind: 6
+  Retired: 0
+  IssueBoxes: []
+  RetirementWhy:
+  Rule: 'Deepen seabed (owner, 2026-12-04): the open floor east of the island falls away from the shelf into a deep of
+    12 m, so a lobster pot (3 m at the least) has ground at the spring low. Only open water at or under the old floor
+    moves, and only down: the harbour, the slip, the approach cut, the beaches, the flats and the creek mouths stand
+    above it and are never read. The fall starts 8 m out from the nearest shallower ground and reaches the floor 35 m
+    out, its edge wandering 7 m; it fades out inside an ellipse that stops short of the east door and the region''s
+    edges (the plan''s 20 m edge keep and its 6 m feather), so every seam keeps the 4 m floor, outside a held circle
+    over the approach cut, and 36 m clear of the
+    entrance fairway (its half width, the keep''s margin and its feather), so the arrival route reads as it did;
+    beyond those two holds the deep comes in over 8 m.'
+  Package:
+  GroundFileSha256:
+  Scene:
+  FileKind:
+  Ruled:
+  BoxMin: {x: 0, y: 0}
+  BoxMax: {x: 0, y: 0}
+  Step: 0.25
+  Width: 0
+  Height: 0
+  Patch: {fileID: 0}
+  PatchSha256:
+  PatchRange: {x: -4, y: 12}
+  Line:
+  - {x: 340, y: 40}
+  - {x: 262, y: 26}
+  - {x: 255, y: 0}
+  - {x: 211, y: -0.26654786}
+  LineOf:
+  LineSource: StPetersNavMarks.Entrance.Waypoints
+  WindowMin: {x: 190, y: -234}
+  WindowMax: {x: 354, y: 215}
+  ShoreYScaleDeg: 40
+  SampleStep: 0.05
+  SampleRunOut: 6
+  Softness: 0.25
+  Sigma: 1
+  KernelSigmas: 4
+  AlongIn: {x: 0.5, y: 5}
+  AlongOut: {x: 13, y: 1}
+  SeaFade: {x: -1.2, y: 0.8}
+  LandFade: {x: 6, y: 2}
+  SeaZ: -1.05
+  SeaTail: 9
+  Margin: 0.05
+  FootprintStep: 0.02
+  Centre: {x: 230, y: 0}
+  Reach: 32
+  Level: -3.99
+  LevelTolerance: 0.01
+  KeepOutOf:
+  Stream: {fileID: 0}
+  FromStation: 0
+  BedHalfWidth: {x: 0.8, y: 1.2}
+  BedDepth: 0.22
+  BankWidth: 2
+  BedWander: {x: 0.3, y: 6}
+  BedFade: {x: 4, y: 2}
+  BedFloor: 0.35
+  BedDryAbove: 2.2
+  Seed: 9301
+  BedShallowTo: 1
+  BedBraid: {x: 0, y: 0, z: 0, w: 0}
+  BedBraidOffset: 0
+  BedDamp: {x: 0, y: 0}
+  BedDampZone: ripple
+  DeepFloor: -12
+  DeepRun: {x: 8, y: 35}
+  DeepFade: 35
+  DeepWander: {x: 7, y: 40}
+  DeepHoldHalfWidth: 36
+  DeepHoldFade: 8

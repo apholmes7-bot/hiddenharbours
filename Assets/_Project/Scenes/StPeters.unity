@@ -61157,7 +61157,7 @@ MonoBehaviour:
   _material: {fileID: 2100000, guid: f8b02d3c5e60594ab17c4d9e0f21a3b5, type: 2}
   _sortingOrder: -21
   _heightTexture: {fileID: 2800000, guid: 4b7e2c9a1d6f4e3aa8c50f2b9d71e6c4, type: 3}
-  _heightMin: -4
+  _heightMin: -13
   _heightMax: 12
   _detailArray256: {fileID: 2729896900585281598, guid: 9eb63aa02acc68540b3b7a835b4d8d47, type: 3}
   _detailArray512: {fileID: 18700000, guid: 8c0da9ac9cc7ea640b61f54b9647b3ce, type: 2}
@@ -95200,7 +95200,7 @@ MonoBehaviour:
   _heightWorldCenter: {x: 0, y: 0}
   _heightWorldSize: {x: 760, y: 520}
   _heightResolution: 256
-  _heightMin: -4
+  _heightMin: -13
   _heightMax: 12
   _paintedHeightTex: {fileID: 2800000, guid: 4b7e2c9a1d6f4e3aa8c50f2b9d71e6c4, type: 3}
   _seabedTexture: {fileID: 2800000, guid: 4f2c5d2a7b42a5e4bbd474103eb31267, type: 3}
