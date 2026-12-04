@@ -127,6 +127,9 @@ namespace HiddenHarbours.Core
         BoatHullMismatch = 21,
         /// <summary>No boat key was given.</summary>
         InvalidBoat = 22,
+        /// <summary>No boat is registered for this boat owner (<see cref="IBoatOwnerHulls"/>), so there is
+        /// no boat to sign on to. The detail names the owner id.</summary>
+        UnknownBoatOwner = 23,
     }
 
     /// <summary>

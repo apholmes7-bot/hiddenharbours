@@ -605,6 +605,53 @@ namespace HiddenHarbours.Core
         private static IVoyageCatalog _voyages;
 
         /// <summary>
+        /// Which hull each boat owner sails (deckhand slice S2): the Boats module registers its catalog as
+        /// each moored boat wakes. <b>Never null</b>: unregistered it reads <see cref="EmptyBoatOwnerHulls"/>,
+        /// under which every owner is unknown. Cleared by <see cref="Reset"/>.
+        /// FLAG lead-architect: new Core contract (crew).
+        /// </summary>
+        public static IBoatOwnerHulls BoatOwnerHulls
+        {
+            get
+            {
+                IBoatOwnerHulls owners = _boatOwnerHulls;
+                if (owners is UnityEngine.Object producer && producer == null) return EmptyBoatOwnerHulls.Instance;
+                return owners != null ? owners : EmptyBoatOwnerHulls.Instance;
+            }
+            set => _boatOwnerHulls = value;
+        }
+
+        private static IBoatOwnerHulls _boatOwnerHulls;
+
+        /// <summary>
+        /// Working aboard a skipper's boat (deckhand slice S2): sign on by the boat owner's id, and who is
+        /// aboard in which role, over <see cref="Crew"/>. Never null: a default <see cref="Core.CrewAboard"/>
+        /// over the live services is made on first read; a test assigns its own. Cleared by
+        /// <see cref="Reset"/>. In memory only: not saved yet.
+        /// FLAG lead-architect: new Core contract (crew).
+        /// </summary>
+        public static ICrewAboard CrewAboard
+        {
+            get => _crewAboard ??= new Core.CrewAboard();
+            set => _crewAboard = value;
+        }
+
+        private static ICrewAboard _crewAboard;
+
+        /// <summary>
+        /// The terms of hand work (deckhand slice S2): the hand's role, his share by trust stage and the
+        /// muster. Loaded from <c>Resources/Crew/HandShare</c> on first read; null only when that asset is
+        /// missing (content validation guards it). A test assigns its own. Cleared by <see cref="Reset"/>.
+        /// </summary>
+        public static HandShareDef HandShare
+        {
+            get => _handShare != null ? _handShare : (_handShare = HandShareDef.Load());
+            set => _handShare = value;
+        }
+
+        private static HandShareDef _handShare;
+
+        /// <summary>
         /// Whether a gated crossing (the St Peters bar at low water) can be set out on at a given game hour:
         /// the seam a cross-region NPC routine asks before it leaves one region for the next (owner ask
         /// 2026-11-15). Never null: <see cref="AlwaysOpenCrossingGate.Instance"/> until a real gate is
@@ -1781,6 +1828,9 @@ namespace HiddenHarbours.Core
             IslandWeek = null;           // → rebuilt from the shipped rules on next read
             Crew = null;                 // → a fresh, empty roster on next read
             Voyages = null;              // → EmptyVoyageCatalog.Instance; this property is never null
+            BoatOwnerHulls = null;       // → EmptyBoatOwnerHulls.Instance; this property is never null
+            CrewAboard = null;           // → a fresh default over the live services on next read
+            HandShare = null;            // → reloaded from Resources on next read
             CrossingGate = null;         // → AlwaysOpenCrossingGate.Instance; this property is never null
             IslandShelvesDirectory.Clear();   // no store's shelves outlive the services
             ShelfTills.Clear();               // nor their tills
