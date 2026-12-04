@@ -36,6 +36,10 @@ namespace HiddenHarbours.App
         private readonly int[] _shown;
         private readonly Vector2 _helm, _rail, _bench;
         private readonly Vector2[] _crateStand;
+        private readonly Vector2[][] _slotDeck;        // each stowed animal's deck point, per grade
+        private readonly SpriteRenderer[] _crateBoxes; // the crate itself, when the Def stows as crates
+        private float _placedHeading = float.NaN;
+        private Vector2 _inHandDeck;
 
         private int _areaHint;
         private Vector2 _stand;
@@ -78,6 +82,8 @@ namespace HiddenHarbours.App
             int grades = (def.GradeBreaksMm != null ? def.GradeBreaksMm.Length : 0) + 1;
             _crateStand = new Vector2[grades];
             _crates = new SpriteRenderer[grades][];
+            _slotDeck = new Vector2[grades][];
+            _crateBoxes = new SpriteRenderer[grades];
             _shown = new int[grades];
 
             _root = new GameObject("NpcPotDeck_" + def.Id);
@@ -93,17 +99,24 @@ namespace HiddenHarbours.App
 
             for (int g = 0; g < grades; g++)
             {
-                Vector2 crate = def.CrateLocalMeters + def.CrateStepLocalMeters * g;
-                _crateStand[g] = OnDeck(crate);
+                _crateStand[g] = OnDeck(def.CrateLocalMeters + def.CrateStepLocalMeters * g);
+                Vector2 crate = _crateStand[g];   // the crate stands on her deck, so what is in it does too
                 int capacity = Mathf.Max(1, def.CrateShownCapacity);
                 int perRow = Mathf.Max(1, def.CrateRowLength);
                 int rows = (capacity + perRow - 1) / perRow;
                 _crates[g] = new SpriteRenderer[capacity];
+                _slotDeck[g] = new Vector2[capacity];
+                if (def.StowAsCrates && def.LandingCrateSprite != null)
+                {
+                    _crateBoxes[g] = Make($"CrateBox{g}", crate, layer, order);
+                    _crateBoxes[g].sprite = def.LandingCrateSprite;   // drawn at the game's own pixel size
+                }
                 for (int j = 0; j < capacity; j++)
                 {
                     float across = ((j % perRow) + 0.5f) / perRow - 0.5f;
                     float along = ((j / perRow) + 0.5f) / rows - 0.5f;
                     Vector2 at = crate + new Vector2(across * def.CrateInsideMeters.x, along * def.CrateInsideMeters.y);
+                    _slotDeck[g][j] = at;
                     _crates[g][j] = Make($"Crate{g}_{j}", at, layer, order);
                     _crates[g][j].transform.localScale = new Vector3(def.CatchDrawScale, def.CatchDrawScale, 1f);
                 }
@@ -262,6 +275,7 @@ namespace HiddenHarbours.App
             if (_wasReturning && !returning) Splash();
             _wasReturning = returning;
             FillCrates(catchOfTheDay, now, landing);
+            PlaceTheCrates();
         }
 
         // ---- the hand ---------------------------------------------------------------------------------
@@ -318,7 +332,8 @@ namespace HiddenHarbours.App
                 float scale = sprite == _def.LandingCrateSprite ? 1f : _def.CatchDrawScale;
                 _inHand.transform.localScale = new Vector3(scale, scale, 1f);
             }
-            _inHand.transform.localPosition = new Vector3(hullLocal.x, hullLocal.y, 0f);
+            _inHandDeck = hullLocal;
+            PlaceOnDeck(_inHand, hullLocal);
             if (!_inHand.enabled) _inHand.enabled = true;
         }
 
@@ -341,6 +356,13 @@ namespace HiddenHarbours.App
                 int stowed = catchOfTheDay != null ? catchOfTheDay.StowedAt(now, g) : 0;
                 if (landed && landing.AboardAt(now, g) == 0) stowed = 0;   // that crate has gone up the ladder
                 int show = Mathf.Min(stowed, _crates[g].Length);
+                if (_crateBoxes[g] != null)
+                {
+                    // Stowed as crates: the crate stands on the sole once it holds a keeper; the animals are in it.
+                    bool full = show > 0;
+                    if (_crateBoxes[g].enabled != full) _crateBoxes[g].enabled = full;
+                    show = 0;
+                }
                 if (show == _shown[g] && !newDay) continue;
 
                 int slot = 0;
@@ -360,6 +382,52 @@ namespace HiddenHarbours.App
                 _shown[g] = slot;
             }
             if (catchOfTheDay != null) _shownDay = catchOfTheDay.DayIndex;
+        }
+
+        // ---- on her drawn deck -------------------------------------------------------------------------
+
+        /// <summary>The hull's drawn heading, compass degrees: her presenter's when she is skinned, else the
+        /// heading her transform turns her to.</summary>
+        private float DrawnHeading(out float elevation)
+        {
+            IBoatHullPresenter p = _hull != null ? _hull.GetComponentInChildren<IBoatHullPresenter>() : null;
+            if (p is Object o && o == null) p = null;
+            elevation = p != null ? p.BakeElevationDegrees : DeckAreaMath.PlanViewElevationDegrees;
+            return p != null ? p.DrawnHeadingDegrees() : -_hull.transform.eulerAngles.z;
+        }
+
+        /// <summary>
+        /// Stands a deck renderer on the deck as the hull is DRAWN: the deck point projected through her drawn
+        /// heading and bake elevation at the height of the deck under it (<see cref="DeckAreaMath.DeckToWorld"/>,
+        /// the stern gear's own placement), and kept upright. A pixel sprite turned with the hull is resampled
+        /// and stands on its side; one placed at sea level hangs off the drawn rail.
+        /// </summary>
+        private void PlaceOnDeck(SpriteRenderer r, Vector2 deckPoint)
+        {
+            if (r == null || _hull == null) return;
+            float height = 0f;
+            if (_deck != null && _deck.HasWalkableDeck())
+            {
+                int hint = 0;
+                _deck.ClampToWalkable(deckPoint, ref hint, out height);
+            }
+            float heading = DrawnHeading(out float elevation);
+            Vector2 offset = DeckAreaMath.DeckToWorld(deckPoint, height, heading, elevation);
+            Vector3 boat = _hull.transform.position;
+            r.transform.SetPositionAndRotation(new Vector3(boat.x + offset.x, boat.y + offset.y, boat.z), Quaternion.identity);
+        }
+
+        /// <summary>Re-stands the crates when her drawn heading turns (they ride her position as her children).</summary>
+        private void PlaceTheCrates()
+        {
+            float heading = DrawnHeading(out _);
+            if (!float.IsNaN(_placedHeading) && Mathf.Abs(Mathf.DeltaAngle(_placedHeading, heading)) < FacingEpsilonDegrees) return;
+            _placedHeading = heading;
+            for (int g = 0; g < _crates.Length; g++)
+            {
+                PlaceOnDeck(_crateBoxes[g], _crateStand[g]);
+                for (int j = 0; j < _crates[g].Length; j++) PlaceOnDeck(_crates[g][j], _slotDeck[g][j]);
+            }
         }
 
         private SpriteRenderer Make(string name, Vector2 hullLocal, int sortingLayer, int sortingOrder)

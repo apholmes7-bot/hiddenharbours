@@ -313,6 +313,21 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void HerCatch_StandsInCrates_InsideHerCockpit_AtThePixelSize()
+        {
+            Assert.That(_def.StowAsCrates, Is.True, "her stowed catch is drawn as crates, not scaled animal sprites");
+            Assert.IsNotNull(_def.LandingCrateSprite, "the crate she stows and carries");
+            float half = _owner.Boat.LengthMeters * 0.5f;
+            int grades = (_def.GradeBreaksMm != null ? _def.GradeBreaksMm.Length : 0) + 1;
+            for (int g = 0; g < grades; g++)
+            {
+                Vector2 crate = _def.CrateLocalMeters + _def.CrateStepLocalMeters * g;
+                Assert.That(Mathf.Abs(crate.x), Is.LessThan(HullHalfBeamMeters - 0.5f), $"crate {g} at {crate} is over her rail");
+                Assert.That(crate.y, Is.InRange(-half + 0.5f, 0f), $"crate {g} at {crate} is not in her cockpit, aft of midships");
+            }
+        }
+
+        [Test]
         public void TheScene_HoldsHerMooring_AndThePatchIsAlreadyApplied()
         {
             StPetersLayerRefresh.ScriptRef script = new StPetersLayerRefresh.EditorVillageLightAssets().ScriptFor(typeof(MooredBoat));

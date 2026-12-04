@@ -168,6 +168,10 @@ namespace HiddenHarbours.Fishing
         [Tooltip("How far over the side a returned animal is dropped, metres from the rail.")]
         [Min(0f)] public float ReturnOverTheSideMeters = 0.9f;
 
+        [Tooltip("Draw the stowed catch as her crates standing on the sole (LandingCrateSprite, at the game's own pixel " +
+                 "size) instead of each animal laid in its crate at CatchDrawScale. Off = the animals are drawn, as before.")]
+        public bool StowAsCrates;
+
         [Tooltip("Scale an animal's deck sprite is drawn at in her hand and in a crate, so it reads at its real size beside her.")]
         [Range(0.05f, 2f)] public float CatchDrawScale = 0.4f;
 

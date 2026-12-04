@@ -22,6 +22,10 @@ namespace HiddenHarbours.Tests.PlayMode
         private const float SettleRealSeconds = 0.5f;
         /// <summary>How long before her hour the dawn plate is taken, in game hours.</summary>
         private const float DawnLeadHours = 0.75f;
+        /// <summary>Days looked through for one with a catch to land.</summary>
+        private const int MaxDaysAhead = 8;
+        /// <summary>Frames the presenter is given to build a day after a seek.</summary>
+        private const int SettleFrames = 4;
 
         private WharfNightStage _stage;
         private bool _autoBindWas;
@@ -68,13 +72,26 @@ namespace HiddenHarbours.Tests.PlayMode
             GameConfig config = GameServices.Config;
             double day = config.SecondsPerDay;
             int dayIndex = NpcPotDay.DayIndexOf(clock.TotalSeconds, day);
+
+            // A fresh world draws a fresh seed, so a given day may land nothing: take the first of the next few
+            // days that has a catch to land, at the same dawn hour.
+            double dawn = clock.TotalSeconds - dayIndex * day;
+            for (int ahead = 0; ahead < MaxDaysAhead; ahead++)
+            {
+                clock.SeekTo((dayIndex + ahead) * day + dawn);
+                for (int f = 0; f < SettleFrames; f++) yield return null;
+                NpcPotLanding probe = boats.LandingOf(DefId);
+                if (probe != null && probe.HasLanding) { dayIndex += ahead; break; }
+            }
+            clock.SeekTo(dayIndex * day + dawn);
+            for (int f = 0; f < SettleFrames; f++) yield return null;
             NpcPotDay today = NpcPotDay.Build(def, GameServices.Environment.WorldSeed, dayIndex, day,
                                               config.DaysPerSeason, config.StartDayOfYear);
             Assert.That(today.Fishing, Is.True, $"day {dayIndex} is in her season");
-            int midPot = today.PotCount / 2;
+            int lastPot = today.PotCount - 1;   // by the last haul the morning's keepers are in her crates
 
-            yield return Shoot("1-moored-at-dawn.png", clock.TotalSeconds, () => hull.transform.position);
-            yield return Shoot("2-hauling-at-her-pots.png", (today.HaulStart[midPot] + today.HaulEnd[midPot]) * 0.5,
+            yield return Shoot("r2-1-moored-at-dawn.png", clock.TotalSeconds, () => hull.transform.position);
+            yield return Shoot("r2-2-hauling-at-her-pots.png", (today.HaulStart[lastPot] + today.HaulEnd[lastPot]) * 0.5,
                                () => hull.transform.position);
 
             NpcPotLanding plan = boats.LandingOf(DefId);
@@ -88,8 +105,8 @@ namespace HiddenHarbours.Tests.PlayMode
                 if (plan.AtCounterAt(t) > 0) down = t;
             }
             Assert.That(onWharf, Is.GreaterThan(0), "she never carries a crate onto the wharf");
-            yield return Shoot("3-landing-on-the-wharf.png", onWharf, () => plan.MomentAt(onWharf).Position);
-            if (down > 0) yield return Shoot("4-crates-down-on-the-wharf.png", down + 0.5, () => plan.CounterPosition);
+            yield return Shoot("r2-3-landing-on-the-wharf.png", onWharf, () => plan.MomentAt(onWharf).Position);
+            if (down > 0) yield return Shoot("r2-4-crates-down-on-the-wharf.png", down + 0.5, () => plan.CounterPosition);
         }
 
         private IEnumerator Shoot(string name, double clockSeconds, System.Func<Vector2> focus)
