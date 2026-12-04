@@ -99,8 +99,11 @@ namespace HiddenHarbours.Tests.Art.EditMode
         {
             RenderQueueRange all = RenderQueueRange.all;
             Assert.AreEqual(all.lowerBound, IsoFacetFigureTarget.SceneQueue.lowerBound, "the scene list starts where every list does");
-            Assert.AreEqual(IsoFacetFigureTarget.SceneQueue.upperBound + 1, IsoFacetFigureTarget.FigureQueue.lowerBound,
-                            "no queue between the two lists, none in both");
+            // The dry figures' queue (DryFigureSeaDepthTests) sits between the two, one queue wide.
+            Assert.AreEqual(IsoFacetFigureTarget.SceneQueue.upperBound + 1, IsoFacetFigureTarget.DryFigureQueue.lowerBound,
+                            "no queue between the scene list and the dry figures, none in both");
+            Assert.AreEqual(IsoFacetFigureTarget.DryFigureQueue.upperBound + 1, IsoFacetFigureTarget.FigureQueue.lowerBound,
+                            "no queue between the dry figures and the figure list, none in both");
             Assert.AreEqual(all.upperBound, IsoFacetFigureTarget.FigureQueue.upperBound, "the figure list ends where every list does");
             Assert.AreEqual(IsoFacetFigureTarget.FigureRenderQueue, IsoFacetFigureTarget.FigureQueue.lowerBound,
                             "the figure list is the figure queue alone");
@@ -198,7 +201,10 @@ namespace HiddenHarbours.Tests.Art.EditMode
                          @"Name\s+""(\w+)""[^}]*?Stencil\s*\{\s*Ref\s+(\d+)\s+ReadMask\s+(\d+)\s+Comp\s+(\w+)\s*\}"))
                 tests[pass.Groups[1].Value] = new StencilTest(int.Parse(pass.Groups[2].Value),
                                                               int.Parse(pass.Groups[3].Value), pass.Groups[4].Value);
-            Assert.AreEqual(3, tests.Count, "three stencil-tested passes: the export, the coverage and the edge");
+            Assert.AreEqual(4, tests.Count, "four stencil-tested passes: the depth copy, the export, the coverage and the edge");
+            Assert.IsTrue(tests.TryGetValue("HHFigureTargetDepth", out StencilTest depth), "the depth pass's stencil block is not where it was");
+            Assert.IsTrue(depth.Passes(0), "depth: the sea's depth is copied where no dry figure drew");
+            Assert.IsFalse(depth.Passes(IsoFacetFigureTarget.FigureStencil), "depth: never over a dry figure (stencil 1)");
             Assert.IsTrue(tests.TryGetValue("HHFigureTargetExport", out StencilTest export), "the export pass's stencil block is not where it was");
             Assert.IsTrue(tests.TryGetValue("HHFigureTargetCoverage", out StencilTest coverage), "the coverage pass's stencil block is not where it was");
             Assert.IsTrue(tests.TryGetValue("HHFigureTargetEdge", out StencilTest edge), "the edge pass's stencil block is not where it was");

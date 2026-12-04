@@ -30,3 +30,10 @@ MonoBehaviour:
   - 'That bag won''t take another thing. Empty it and come back.'
   BagElsewhereLines:
   - 'Where''s your bag got to? Fetch it and I''ll fill it.'
+  GiverRoutine: {fileID: 11400000, guid: a13348fe530d96a4e8d6eae9feaf76ac, type: 2}
+  HomeStationIds:
+  - station.st_peters.saltbox_dooryard
+  CallAtStationIds: []
+  AwayLines:
+  - 'Oh, I''ve something at home for you, dear. Not on me, though.'
+  - 'Come round to my step {when}, and I''ll have it ready.'

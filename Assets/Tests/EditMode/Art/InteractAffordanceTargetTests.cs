@@ -157,6 +157,47 @@ namespace HiddenHarbours.Tests.Art.EditMode
         }
 
         [Test]
+        public void Resolve_ThePlayerAboardAFixturesRoot_IsNeverLit_AndTheFixturesOwnPictureIs()
+        {
+            // The St Peters dory, on deck: the ice box is registered on her root and the player is
+            // parented under it. His shadow renderer draws (it carries a body-sheet frame) and comes first.
+            GameObject boat = Make("Dory");
+            GameObject player = Make("Player", boat.transform);
+            Body(player).forceRenderingOff = true;
+            SpriteRenderer shadow = Body(Make("SpriteShadow", player.transform));
+            SpriteRenderer tote = Body(Make("Tote", boat.transform));
+
+            Assert.IsTrue(InteractAffordanceTargets.IsDrawn(shadow), "the precondition: his shadow draws");
+            Assert.IsTrue(InteractAffordanceTargets.IsThePlayerAboard(shadow, boat.transform, player.transform));
+            Assert.IsFalse(InteractAffordanceTargets.IsThePlayerAboard(tote, boat.transform, player.transform));
+            Assert.AreSame(tote, InteractAffordanceTargets.Resolve(boat.transform, player.transform, _scratch),
+                "The player standing in a fixture is not the fixture: lighting his shadow put a copy of the " +
+                "old sprite sheet on the water at his plan position.");
+        }
+
+        [Test]
+        public void Resolve_ThePlayerAboardAMeshDrawnFixture_LightsNothing()
+        {
+            GameObject boat = Make("Dory");
+            GameObject player = Make("Player", boat.transform);
+            Body(Make("SpriteShadow", player.transform));
+
+            Assert.IsNull(InteractAffordanceTargets.Resolve(boat.transform, player.transform, _scratch),
+                "A mesh-drawn fixture with only the player's renderers under it has nothing to light.");
+        }
+
+        [Test]
+        public void Resolve_ACarriedThingUnderThePlayer_KeepsItsOwnPicture()
+        {
+            GameObject player = Make("Player");
+            GameObject bucket = Make("Bucket", player.transform);
+            SpriteRenderer bucketSprite = Body(bucket);
+
+            Assert.IsFalse(InteractAffordanceTargets.IsThePlayerAboard(bucketSprite, bucket.transform, player.transform));
+            Assert.AreSame(bucketSprite, InteractAffordanceTargets.Resolve(bucket.transform, player.transform, _scratch));
+        }
+
+        [Test]
         public void ThePresenter_ResolvesThroughTheRule_AndNeverTakesTheFirstChildRenderer()
         {
             // The presenter itself runs only in Play mode, so pin that it asks this rule (at bind time and

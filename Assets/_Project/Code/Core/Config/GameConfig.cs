@@ -1733,6 +1733,30 @@ namespace HiddenHarbours.Core
                  "beside him. Wading keeps it.")]
         public bool FigureSwimHidesSunShadow = true;
 
+        [Tooltip("ON: a figure the sea is not on (dry ground or a wharf deck, no waterline) is drawn with no " +
+                 "sea in front of him, so at a wharf edge at high water a wave lifted by the moving sea no " +
+                 "longer eats his boots. Wading, swimming and treading figures keep the sea's cut exactly as " +
+                 "before, and so do the riders aboard a hull. Needs the figure pixel look ON. Read live.")]
+        public bool FigureDryIgnoresSeaDepth = true;
+
+        [Tooltip("How far (m) a dry figure's feet must stand above the still water for the sea's depth to " +
+                 "stay off him (FigureDryIgnoresSeaDepth). Closer than this, on a wet step or the tideline, " +
+                 "the sea's waves still cut his boots as they always did.")]
+        [Min(0f)] public float FigureDeckClearanceMetres = 0.1f;
+
+        [Tooltip("ON: a dry figure ashore (the same figures FigureDryIgnoresSeaDepth keeps clear of the sea) " +
+                 "stands in the hulls' depth at her real height above the still water, as a hull stands at " +
+                 "her heave. A boat moored under the pier head or alongside it then no longer cuts the boots " +
+                 "of a figure standing on the planks above her; a hull whose wheelhouse or rider truly rises " +
+                 "in front of her still covers her. OFF: every figure ashore stands at the still water, as " +
+                 "before. Riders aboard a hull are never touched. Read live.")]
+        public bool FigureDryStandsAtDeckHeight = true;
+
+        [Tooltip("The most (m) a dry figure ashore is stood above the still water in the hulls' depth " +
+                 "(FigureDryStandsAtDeckHeight). Higher ground than this counts as this high; it also stands " +
+                 "in for a place with no tide.")]
+        [Min(0f)] public float FigureDeckStandingMaxMetres = 8f;
+
         [Tooltip("ON: while the player swims or treads water the tools he carries (the rod) are stowed: " +
                  "neither the rod mesh on the figure nor the carried sprite is drawn, and they are drawn " +
                  "again the moment he finds his footing. The rod mesh has no waterline cut, so held on the " +

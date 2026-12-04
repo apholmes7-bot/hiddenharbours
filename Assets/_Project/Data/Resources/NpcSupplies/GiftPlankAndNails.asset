@@ -31,3 +31,12 @@ MonoBehaviour:
   - 'That bag won''t take another thing. Empty it and come back.'
   BagElsewhereLines:
   - 'Where''s your bag got to? Fetch it and I''ll fill it.'
+  GiverRoutine: {fileID: 11400000, guid: 5c106339ebb0dd2ba1e9e7a07e3bd175, type: 2}
+  HomeStationIds:
+  - station.st_peters.whelps_cottage_door
+  - station.st_peters.whelps_cottage_inside
+  CallAtStationIds:
+  - station.st_peters.whelps_cottage_door
+  AwayLines:
+  - 'There is something at the cottage I have been keeping for you.'
+  - 'Call at my door {when}. The seals will keep till then.'

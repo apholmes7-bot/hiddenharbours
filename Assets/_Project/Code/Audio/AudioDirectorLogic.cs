@@ -245,5 +245,19 @@ namespace HiddenHarbours.Audio
         /// <summary>Bed gain after ducking: a live cue pulls the ambience/music down under it.</summary>
         public static float DuckedGain(float baseGain, float duck01)
             => baseGain * (1f - DuckDepth * Mathf.Clamp01(duck01));
+
+        // ---- the catch sting: one per haul --------------------------------------------------
+        // FishCaught is raised once per animal, so a trap or a pot squared away raises several on one
+        // frame. Summed, the same strum several times over is louder by the count and clips; one sting
+        // per haul is the reward, and the rest are the same moment.
+
+        /// <summary>Whether the catch sting may play at <paramref name="nowSeconds"/>, given when it last
+        /// played (<see cref="double.NegativeInfinity"/> for never) and the set's minimum gap. A gap of
+        /// zero or less never holds a sting back.</summary>
+        public static bool CatchStingDue(double nowSeconds, double lastPlayedSeconds, float minGapSeconds)
+        {
+            if (double.IsNegativeInfinity(lastPlayedSeconds) || !(minGapSeconds > 0f)) return true;
+            return nowSeconds - lastPlayedSeconds >= minGapSeconds;
+        }
     }
 }
