@@ -1031,6 +1031,8 @@ namespace HiddenHarbours.App.Editor
             yield return scene => NineMileCreekGroundSteps.PadMeadow(scene, clear, s.Step);
             foreach (string root in new[] { "CreekHedgerows", "CreekTrees", "CreekUnderstorey", "CreekMarsh" })
                 yield return scene => NineMileCreekGroundSteps.PadPlanting(scene, root, clear, s.Step, why);
+            // a house for sale's yard: the meadow off its walks and beds, the planting off its runs and walks
+            foreach (Func<SceneYaml, LayerPatch> yard in NmcSaleHouseYards.ClearPlanners(s)) yield return yard;
         }
 
         /// <summary>Every shell's patches over <paramref name="text"/>, in order; <paramref name="after"/> is the

@@ -121,7 +121,7 @@ TextureImporter:
         width: 422
         height: 343
       alignment: 9
-      pivot: {x: 0.46682464, y: 0.32361516}
+      pivot: {x: 0.46682464, y: 0.09877551}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []

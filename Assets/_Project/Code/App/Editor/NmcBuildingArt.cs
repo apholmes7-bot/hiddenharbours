@@ -148,12 +148,50 @@ namespace HiddenHarbours.App.Editor
         /// <summary>The art pivot's world offset from the building's ground point.</summary>
         public static Vector2 ArtOffset(ArtDressing d) => WorldOf(d.ArtFromCentreMetres);
 
-        /// <summary>The sidecar's sort foot: the front wall's foot below the art's pivot, world units.</summary>
+        /// <summary>The sidecar's sort foot: the front wall's foot below the art's plan centre, world units.</summary>
         public static float SortFoot(ArtDressing d)
         {
             Match m = Regex.Match(File.ReadAllText(d.Sidecar), "\"sortPivotYOffsetUnits\"\\s*:\\s*(-?[0-9.]+)");
             if (!m.Success) throw new Refusal($"{d.Sidecar} names no sortPivotYOffsetUnits.");
             return float.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture);
+        }
+
+        /// <summary>The sidecar's plan centre on the exterior, pixels from its top-left (<c>exterior.pivotPx</c>).</summary>
+        public static Vector2 PlanCentrePx(ArtDressing d)
+        {
+            string text = File.ReadAllText(d.Sidecar);
+            int from = text.IndexOf("\"exterior\"", StringComparison.Ordinal);
+            Match m = from < 0 ? Match.Empty : Regex.Match(text.Substring(from),
+                "\"pivotPx\"\\s*:\\s*\\[\\s*(-?[0-9.]+)\\s*,\\s*(-?[0-9.]+)\\s*\\]");
+            if (!m.Success) throw new Refusal($"{d.Sidecar} names no exterior pivotPx.");
+            return new Vector2(float.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture),
+                               float.Parse(m.Groups[2].Value, CultureInfo.InvariantCulture));
+        }
+
+        /// <summary>
+        /// Where the exterior's transform stands from the building's ground point: wherever its import pivot is,
+        /// the art's plan centre lands on <see cref="ArtOffset"/>. The houses' exteriors are pivoted at their front
+        /// wall's foot (as the village's buildings are), so the sun shadow the runtime gives them grows from the foot
+        /// back over the roof, not out over the yard; the wholesalers keep their plan-centre pivot.
+        /// </summary>
+        public static Vector2 ExteriorAt(ArtDressing d)
+        {
+            Sprite ext = LoadSprite(d.Exterior);
+            Vector2 c = PlanCentrePx(d);
+            return ArtOffset(d) - PivotToPlanCentre(d);
+        }
+
+        /// <summary>The front wall's foot below the exterior's own pivot, world units (0 for a house pivoted there).</summary>
+        public static float SortFootFromPivot(ArtDressing d) => SortFoot(d) + PivotToPlanCentre(d).y;
+
+        /// <summary>From the exterior's import pivot to its plan centre, world units; exactly zero for an exterior
+        /// pivoted at its plan centre (the wholesalers), so their prefabs and fronts carry no float dust.</summary>
+        static Vector2 PivotToPlanCentre(ArtDressing d)
+        {
+            Sprite ext = LoadSprite(d.Exterior);
+            Vector2 c = PlanCentrePx(d);
+            Vector2 o = PixelOffset(ext, c.x, c.y);
+            return o.sqrMagnitude < 1e-8f ? Vector2.zero : o;
         }
 
         /// <summary>The exterior's lamps, each its id and its world offset from the art's pivot.</summary>
@@ -221,11 +259,11 @@ namespace HiddenHarbours.App.Editor
 
                 // the exterior on the shell, sorted at the front wall's foot
                 Transform shell = root.transform.Find("Shell") ?? throw new Refusal($"{s.PrefabPath} has no Shell.");
-                Picture(shell, LoadSprite(d.Exterior), art);
-                Need<YSortSprite>(shell.gameObject).SortPivotYOffset = SortFoot(d);
-                // No projected sprite shadow, as no other building in the game carries one: the picture is a
-                // three-quarter view pivoted at its centre (roof and face are both "height" to the shear), so the
-                // shadow lays a slab out in front of the face and a pool on the doorstep (plates 12-03).
+                Picture(shell, LoadSprite(d.Exterior), ExteriorAt(d));
+                Need<YSortSprite>(shell.gameObject).SortPivotYOffset = SortFootFromPivot(d);
+                // No baked sprite shadow: the sun casters installer gives a house its shadow at runtime, from the
+                // exterior's pivot. Pivoted at its plan centre, that shadow laid a dark slab out in front of the face
+                // and over the lot (plates 12-03), so the houses' exteriors are pivoted at the front wall's foot.
                 var cast = shell.GetComponent<SpriteShadow>();
                 if (cast != null) Object.DestroyImmediate(cast, true);
 
@@ -265,6 +303,14 @@ namespace HiddenHarbours.App.Editor
                     var post = Need<BoxCollider2D>(t.gameObject);
                     post.size = new Vector2(ForSalePostMetres, ForSalePostMetres * IsoGround.GroundDepthScale);
                     post.offset = Vector2.zero;
+                }
+
+                // the yard: fence or hedge, beds, and the walk to the lane
+                HouseYardDef yard = NmcSaleHouseYards.For(s.Name);
+                if (yard != null)
+                {
+                    Transform outside = root.transform.Find(OutsideName) ?? NewChild(root.transform, OutsideName);
+                    Debug.Log("[NmcBuildingArt] " + NmcSaleHouseYards.Dress(outside, yard));
                 }
 
                 PrefabUtility.SaveAsPrefabAsset(root, s.PrefabPath);
@@ -314,7 +360,7 @@ namespace HiddenHarbours.App.Editor
             def.OpensHour = opens;
             def.ClosesHour = closes;
             def.Material = AssetDatabase.LoadAssetAtPath<Material>(AssetDatabase.GUIDToAssetPath(VillagePropsMaterialGuid));
-            Vector2 art = ArtOffset(d);
+            Vector2 art = ExteriorAt(d);
             var pieces = new List<StoreFrontPiece>
             {
                 new StoreFrontPiece

@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c1e2a71c72742e893b5aad20fc693de, type: 3}
+  m_Name: HouseYard_nmc_sale_house_saltbox
+  m_EditorClassIdentifier: 
+  Id: yard.nmc_sale_house_saltbox
+  BuildingName: NmcHouseShoreLaneSaltbox
+  Why: "The fisherman's saltbox faces the water with its deck, and turns its back to Shore Lane: a picket line closes the lane side, the walk comes round the east end from the deck steps to the lot's drive, and the beds sit where the deck and the walk will show them."
+  Fence: 1
+  Outline:
+  - {x: -7.8, y: 5.2}
+  - {x: 7.2, y: 5.2}
+  - {x: 7.2, y: -6.8}
+  - {x: -7.8, y: -6.8}
+  FenceRuns:
+  - Id: prop.nmc_sale_house_saltbox_lane_pickets
+    Path:
+    - {x: -7.2, y: 5.2}
+    - {x: 4.2, y: 5.2}
+    Why: "the lane side, from the gear shed's corner to the east end; it stops 2 m short of the drive pad"
+  Gates: []
+  Dressing:
+  - Id: prop.nmc_sale_house_saltbox_east_bed
+    Kind: borderBed
+    FacesDegrees: 90
+    At: {x: 5, y: 0.4}
+    Why: "a bed along the east end, beside the walk"
+  - Id: prop.nmc_sale_house_saltbox_deck_planter
+    Kind: barrelPlanter
+    FacesDegrees: 180
+    At: {x: 4.6, y: -5.2}
+    Why: "a barrel of flowers at the foot of the deck steps"
+  - Id: prop.nmc_sale_house_saltbox_drive_planter
+    Kind: barrelPlanter
+    FacesDegrees: 180
+    At: {x: 4.9, y: 4.6}
+    Why: "a barrel where the walk meets the drive"
+  - Id: prop.nmc_sale_house_saltbox_vegetables
+    Kind: vegRows
+    FacesDegrees: 180
+    At: {x: -5.6, y: -4.2}
+    Why: "vegetable rows in front of the gear shed, where the maple stood"
+  WalkKitId: proppiecekit.stp_light_pieces
+  WalkPiece: plank
+  Walks:
+  - Id: prop.nmc_sale_house_saltbox_walk
+    Path:
+    - {x: 3.2, y: -6.2}
+    - {x: 6.2, y: -6.2}
+    - {x: 6.2, y: 7.2}
+    Why: "from the deck steps round the east end to the lot's drive pad on Shore Lane"
+  ClearPlanting:
+  - serializedVersion: 2
+    x: -8
+    y: -5.6
+    width: 1.8
+    height: 4.8
+  Needed:
+  - "a mailbox: lot 6's box stands on the shared three-box plank by Shore Lane in the shore-lane key scene, not on main yet"

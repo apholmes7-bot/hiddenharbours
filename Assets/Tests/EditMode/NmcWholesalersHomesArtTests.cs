@@ -67,19 +67,21 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(shellArt.sprite, Is.SameAs(NmcBuildingArt.LoadSprite(d.Exterior)));
             Assert.That(roomArt.sprite, Is.SameAs(NmcBuildingArt.LoadSprite(d.Cutaway)));
             Assert.That(prefab.GetComponent<BuildingInterior>(), Is.Not.Null);
-            Vector2 art = NmcBuildingArt.ArtOffset(d);
+            Assert.That(((Vector2)shell.localPosition - NmcBuildingArt.ExteriorAt(d)).magnitude, Is.LessThan(Tolerance),
+                        "the exterior stands where its plan centre lands on the art's offset");
+            Assert.That(((Vector2)room.localPosition - NmcBuildingArt.ArtOffset(d)).magnitude, Is.LessThan(Tolerance),
+                        "the cutaway stands at the art's pivot");
             foreach (Transform t in new[] { shell, room })
             {
-                Assert.That(((Vector2)t.localPosition - art).magnitude, Is.LessThan(Tolerance), t.name + " stands at the art's pivot");
                 Assert.That(t.localScale, Is.EqualTo(Vector3.one), t.name + ": scaled art is a mixel");
                 Assert.That(t.GetComponent<SpriteRenderer>().color, Is.EqualTo(Color.white), t.name + " untinted");
             }
-            Assert.That(shell.GetComponent<YSortSprite>().SortPivotYOffset, Is.EqualTo(NmcBuildingArt.SortFoot(d)).Within(Tolerance));
+            Assert.That(shell.GetComponent<YSortSprite>().SortPivotYOffset, Is.EqualTo(NmcBuildingArt.SortFootFromPivot(d)).Within(Tolerance));
             Assert.That(NmcBuildingArt.SortFoot(d),
                         Is.EqualTo(-d.Shell.LengthMetres * 0.5f * IsoGround.GroundDepthScale).Within(0.01f),
                         "the sidecar's sort foot is the shell's front wall's foot");
             Assert.That(prefab.GetComponentsInChildren<SpriteShadow>(true), Is.Empty,
-                        "no projected sprite shadow: a centre-pivoted three-quarter picture lays it out in front of the face");
+                        "no baked sprite shadow on the prefab: the runtime sun caster gives each building its own");
         }
 
         /// <summary>The bungalow's site had a red oak standing over its east end; each house keeps a front yard clear
@@ -175,7 +177,7 @@ namespace HiddenHarbours.Tests.EditMode
             var glows = front.Pieces.Where(p => p.Glows).ToList();
             Assert.That(glows.Count, Is.EqualTo(lamps.Count), "a light per painted lamp");
             Sprite ext = NmcBuildingArt.LoadSprite(d.Exterior);
-            Vector2 art = NmcBuildingArt.ArtOffset(d);
+            Vector2 art = NmcBuildingArt.ExteriorAt(d);
             float halfWidth = d.Shell.WidthMetres * 0.5f, foot = NmcBuildingArt.SortFoot(d);
             float top = (ext.rect.height - ext.pivot.y) / ext.pixelsPerUnit;
             foreach (StoreFrontPiece lamp in glows)
@@ -197,7 +199,7 @@ namespace HiddenHarbours.Tests.EditMode
             Sprite ext = NmcBuildingArt.LoadSprite(d.Exterior);
             StoreFrontPiece night = front.Pieces.Single(p => p.NightSprite != null);
             Assert.That(night.HideWhileInside, Is.True);
-            Assert.That((night.Offset - NmcBuildingArt.ArtOffset(d)).magnitude, Is.LessThan(Tolerance));
+            Assert.That((night.Offset - NmcBuildingArt.ExteriorAt(d)).magnitude, Is.LessThan(Tolerance));
             Assert.That(night.NightSpriteWhileOpen, Is.Not.Null, "the windows lit while it is open after dark");
             Assert.That(night.NightSprite, Is.Not.SameAs(night.NightSpriteWhileOpen));
             foreach (Sprite s in new[] { night.NightSprite, night.NightSpriteWhileOpen })
@@ -206,6 +208,19 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.That(s.pivot, Is.EqualTo(ext.pivot), s.name);
                 Assert.That(s.pixelsPerUnit, Is.EqualTo(ext.pixelsPerUnit), s.name);
             }
+        }
+
+        /// <summary>A house's exterior is pivoted at its front wall's foot, so the runtime sun shadow grows from the
+        /// foot back over the roof; pivoted at the plan centre it laid a dark slab out over the front yard.</summary>
+        [Test]
+        public void EachHouseExterior_IsPivotedAtItsFrontWallsFoot([ValueSource(nameof(HouseNames))] string name)
+        {
+            var d = Of(name);
+            Assert.That(NmcBuildingArt.SortFootFromPivot(d), Is.EqualTo(0f).Within(1f / 32f), "the pivot is the front wall's foot");
+            Sprite ext = NmcBuildingArt.LoadSprite(d.Exterior), night = NmcBuildingArt.LoadSprite(d.Night);
+            Assert.That(night, Is.Not.Null, d.Night);
+            Assert.That(night.pivot, Is.EqualTo(ext.pivot), "the night picture lies exactly over the day one");
+            Assert.That(night.rect.size, Is.EqualTo(ext.rect.size));
         }
 
         [Test]

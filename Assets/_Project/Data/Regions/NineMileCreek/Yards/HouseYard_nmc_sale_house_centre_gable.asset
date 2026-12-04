@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c1e2a71c72742e893b5aad20fc693de, type: 3}
+  m_Name: HouseYard_nmc_sale_house_centre_gable
+  m_EditorClassIdentifier: 
+  Id: yard.nmc_sale_house_centre_gable
+  BuildingName: NmcHouseCentreGable
+  Why: "The centre-gable house faces south with Shore Lane off its east end: a hedge runs along the lane side and the south boundary, open where the walk goes through, with beds either side of the door and a kitchen garden and a clothesline in the side yard."
+  Fence: 6
+  Outline:
+  - {x: -7.95, y: 4}
+  - {x: 9.25, y: 4}
+  - {x: 9.25, y: -7.4}
+  - {x: -7.95, y: -7.4}
+  FenceRuns:
+  - Id: prop.nmc_sale_house_centre_gable_lane_hedge
+    Path:
+    - {x: 9.25, y: 3.6}
+    - {x: 9.25, y: -2.8}
+    Why: "the lane side, north of the walk"
+  - Id: prop.nmc_sale_house_centre_gable_south_hedge
+    Path:
+    - {x: 9.25, y: -4.8}
+    - {x: 9.25, y: -7.4}
+    - {x: -7.35, y: -7.4}
+    Why: "the lane side south of the walk, turning along the south boundary"
+  Gates: []
+  Dressing:
+  - Id: prop.nmc_sale_house_centre_gable_bed_east
+    Kind: borderBed
+    FacesDegrees: 180
+    At: {x: 1.65, y: -3}
+    Why: "a bed along the front, east of the door"
+  - Id: prop.nmc_sale_house_centre_gable_bed_west
+    Kind: borderBed
+    FacesDegrees: 180
+    At: {x: -4.75, y: -3}
+    Why: "a bed along the front, west of the door"
+  - Id: prop.nmc_sale_house_centre_gable_vegetables
+    Kind: vegRows
+    FacesDegrees: 180
+    At: {x: 3.25, y: -5.8}
+    Why: "a kitchen garden between the walk and the south hedge"
+  - Id: prop.nmc_sale_house_centre_gable_clothesline
+    Kind: clothesline
+    FacesDegrees: 180
+    At: {x: -3.75, y: -5.6}
+    Why: "the washing line in the side yard"
+  - Id: prop.nmc_sale_house_centre_gable_gap_planter
+    Kind: barrelPlanter
+    FacesDegrees: 180
+    At: {x: 8.05, y: -2.6}
+    Why: "a barrel inside the hedge gap"
+  WalkKitId: proppiecekit.stp_light_pieces
+  WalkPiece: plank
+  Walks:
+  - Id: prop.nmc_sale_house_centre_gable_walk
+    Path:
+    - {x: -1.75, y: -2.7}
+    - {x: -1.75, y: -3.8}
+    - {x: 15.45, y: -3.8}
+    Why: "from the front step east through the hedge gap onto Shore Lane"
+  ClearPlanting: []
+  Needed:
+  - "a mailbox at the lane: there is no mailbox art on main"
+  - "a gravel parking pad off the lane: there is no pad or gravel art on main, and the roads are baked into the terrain"

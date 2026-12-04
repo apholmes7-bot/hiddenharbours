@@ -202,6 +202,7 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.World.GroundPatchDef", new[] { "patch" } },
             { "HiddenHarbours.World.GroundPlatformDef", new[] { "ground" } },
             { "HiddenHarbours.World.GroundRampDef", new[] { "ground" } },
+            { "HiddenHarbours.World.HouseYardDef", new[] { "yard" } },
             { "HiddenHarbours.World.InnerVoiceLineDef", new[] { "innervoice" } },
             { "HiddenHarbours.World.KeySceneDef", new[] { "keyscene" } },
             { "HiddenHarbours.World.KnockDoorDef", new[] { "door" } },
