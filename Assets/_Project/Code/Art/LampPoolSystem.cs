@@ -433,8 +433,8 @@ namespace HiddenHarbours.Art
                 // pixels changed. The factor that reconstructs albedo × (ambient + lamp) from a frame
                 // holding albedo × ambient is exactly 1 + lamp/ambient. See LightMath.PoolBaseGain.
                 // The hand-over weight scales the whole lift, so a pool fades in and out instead of popping.
-                float gain = LightMath.PoolBaseGain(p.PoolStrength, light.Intensity, gate, ambient, p.PoolMaxGain)
-                             * slot.Weight;
+                float gain = LightMath.PoolBaseGain(p.PoolStrength, light.Intensity, gate, ambient,
+                                 SceneLight.PoolCeiling(p.PoolMaxGain, light.PoolMaxGain)) * slot.Weight;
 
                 slot.Renderer.GetPropertyBlock(_mpb);
                 _mpb.SetColor(IdPoolColor, new Color(c.r, c.g, c.b, gain));
