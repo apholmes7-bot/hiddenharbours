@@ -49,6 +49,11 @@ WELL = (46, 33, 22, 255)            # the stairwell's depth: the barroom's dark 
 WELL_EDGE = (82, 57, 37, 255)
 RAIL = (116, 89, 60, 255)           # the flat's wainscot brown
 RAIL_LIGHT = (152, 113, 74, 255)
+WAINSCOT = (116, 89, 60, 255)       # a cut wall's inside face: the flat's wainscot brown
+WAINSCOT_SHADE = (96, 72, 48, 255)  # its east texel, a step down
+WAINSCOT_SKIRT = (82, 57, 37, 255)  # the skirting board at its foot: the barroom's darkest board
+SILL = (152, 113, 74, 255)          # the doorway's sill board: the flat's light plank
+SILL_EDGE = (105, 72, 45, 255)      # its camera-facing edge: the dark plank
 
 # ---- the geometry (world metres from the storey's ground centre). StPetersTavern.Rooms holds the same numbers. ----
 OUTER_HALF_W, OUTER_HALF_D = 6.02, 2.8416      # 12.04 m across; 8.88 m deep at the 0.64 squash
@@ -58,6 +63,17 @@ UPPER_WALL_Z = 1.55                            # the flat's knee wall top (its b
 
 PARTITION_X0, PARTITION_X1 = 2.87, 3.17        # the ground floor's dividing wall
 PARTITION_DOOR_Y0 = 1.73                       # its doorway runs from here to the back wall, behind the bar
+STUB_Z = 0.45                                  # the cut wall's height: a wall base, half the houses' 0.9 m cutH, so
+                                               # the doorway behind it still shows from the camera's elevation
+JAMB_Z = 0.45                                  # the doorway's far jamb, against the back wall: the wall's height
+JAMB_D = 0.12                                  # each jamb's depth along the wall
+FRONT_WALL_T = 0.19                            # the front wall's thickness: the partition stops at its inner face
+SILL_OVERHANG = 0.03                           # the sill board's lip past the wall's faces
+SKIRT_TEXELS = 2
+PARTITION_POST_YS = (-1.0, 0.0)                # the posts the partition's two lamps hang on (StPetersTavern.Furniture);
+                                               # both south of 0.25, so neither post hides the doorway behind the bar
+POST_Z = 2.2                                   # a post's top: over the wall lamp's drawing (53 px, ~2.16 m true)
+POST_D = 0.3                                   # a post's depth along the wall (square: the wall's thickness)
 
 STAIR_X0, STAIR_X1 = 4.97, 5.72                # the flight, along the east wall
 STAIR_Y0, STAIR_Y1 = -0.58, 1.92               # its foot (south) and its head (north)
@@ -110,9 +126,57 @@ def cap_ns(c, xc, y0, y1, z):
     c.rect(u + CAP_TEXELS - 1, v0, u + CAP_TEXELS, v1, CAP_SHADE)
 
 
+def stub_face(c, x0, x1, y, z0, z1):
+    """A camera-facing end of a cut wall at y, from z0 to z1: the room's wainscot, a lighter board at its foot."""
+    u0, _ = c.uv(x0, 0)
+    u1, _ = c.uv(x1, 0)
+    _, vt = c.uv(0, y, z1)
+    _, vb = c.uv(0, y, z0)
+    c.rect(u0, vt, u1, vb, WAINSCOT)
+    c.rect(u0, vb - SKIRT_TEXELS, u1, vb, WAINSCOT_SKIRT)
+    c.rect(u1 - 1, vt, u1, vb, WAINSCOT_SHADE)
+
+
+def stub_top(c, x0, x1, y0, y1, z):
+    """A cut wall's top at height z, its full thickness: the pale cap on the cut, its east texel shaded."""
+    u0, _ = c.uv(x0, 0)
+    u1, _ = c.uv(x1, 0)
+    _, vn = c.uv(0, y1, z)
+    _, vs = c.uv(0, y0, z)
+    c.rect(u0, vn, u1, vs, CAP)
+    c.rect(u1 - 1, vn, u1, vs, CAP_SHADE)
+
+
 def partition():
+    """Round 6: the dividing wall as the village cuts its walls (interiorIsoRig's cutaway 'section'): a stub to
+    STUB_Z, its whole thickness, the pale cap on the cut, its camera-facing end in the room's wainscot, then the
+    doorway behind the bar: the wall stops, a sill board crosses the floor and a jamb stub stands against the back wall.
+    Two posts rise out of it to carry the lamps that hang on it. Round 5 drew only the 3.5 m wall's cap, which floated a
+    storey above its own foot and read as a rail."""
     c = Canvas()
-    cap_ns(c, (PARTITION_X0 + PARTITION_X1) / 2, -OUTER_HALF_D, PARTITION_DOOR_Y0, GROUND_WALL_Z)
+    x0, x1 = PARTITION_X0, PARTITION_X1
+    front = -OUTER_HALF_D + FRONT_WALL_T
+    # the sill board across the doorway, on the floor (drawn first: the jamb and the wall stand in front of it)
+    u0, _ = c.uv(x0 - SILL_OVERHANG, 0)
+    u1, _ = c.uv(x1 + SILL_OVERHANG, 0)
+    _, vn = c.uv(0, INNER_BACK_Y)
+    _, vs = c.uv(0, PARTITION_DOOR_Y0)
+    c.rect(u0, vn, u1, vs, SILL)
+    c.rect(u0, vs - 1, u1, vs, SILL_EDGE)
+    # the jamb against the back wall
+    stub_face(c, x0, x1, INNER_BACK_Y - JAMB_D, 0.0, JAMB_Z)
+    stub_top(c, x0, x1, INNER_BACK_Y - JAMB_D, INNER_BACK_Y, JAMB_Z)
+    # then the wall's run from the doorway to the front wall, back to front (the painter's order), broken by the
+    # posts its two lamps hang on: the barroom's door-end lamp on its west face, the backroom's on its east face
+    north = PARTITION_DOOR_Y0
+    for yc in sorted(PARTITION_POST_YS, reverse=True):
+        ps, pn = yc - POST_D / 2, yc + POST_D / 2
+        stub_top(c, x0, x1, pn, north, STUB_Z)
+        stub_face(c, x0, x1, ps, 0.0, POST_Z)
+        stub_top(c, x0, x1, ps, pn, POST_Z)
+        north = ps
+    stub_top(c, x0, x1, front, north, STUB_Z)
+    stub_face(c, x0, x1, front, 0.0, STUB_Z)
     return c, ((PARTITION_X0 + PARTITION_X1) / 2, PARTITION_DOOR_Y0, 0.0)
 
 
@@ -231,6 +295,8 @@ def main():
         "deliveryDoorBox": list(box),
         "geometry": {
             "partitionX0": PARTITION_X0, "partitionX1": PARTITION_X1, "partitionDoorY0": PARTITION_DOOR_Y0,
+            "partitionStubZ": STUB_Z, "partitionJambZ": JAMB_Z, "partitionPostZ": POST_Z,
+            "partitionPostYs": list(PARTITION_POST_YS),"partitionFrontY": round(-OUTER_HALF_D + FRONT_WALL_T, 4),
             "stairX0": STAIR_X0, "stairX1": STAIR_X1, "stairY0": STAIR_Y0, "stairY1": STAIR_Y1,
             "closetX0": CLOSET_X0, "closetX1": CLOSET_X1, "closetFrontY0": CLOSET_FRONT_Y0,
             "closetFrontY1": CLOSET_FRONT_Y1, "closetDoorY0": CLOSET_DOOR_Y0, "closetDoorY1": CLOSET_DOOR_Y1,

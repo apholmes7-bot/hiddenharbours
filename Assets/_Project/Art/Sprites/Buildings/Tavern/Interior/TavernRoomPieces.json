@@ -3,10 +3,10 @@
   "ppm": 32,
   "pieces": [
     {
-      "w": 5,
-      "h": 146,
-      "pivotX": 0.528,
-      "pivotY": 0.413425,
+      "w": 11,
+      "h": 181,
+      "pivotX": 0.512727,
+      "pivotY": 0.77547,
       "stem": "TavernRoom_Partition",
       "storey": 0,
       "anchorX": 3.02,
@@ -53,6 +53,14 @@
     "partitionX0": 2.87,
     "partitionX1": 3.17,
     "partitionDoorY0": 1.73,
+    "partitionStubZ": 0.45,
+    "partitionJambZ": 0.45,
+    "partitionPostZ": 2.2,
+    "partitionPostYs": [
+      -1.0,
+      0.0
+    ],
+    "partitionFrontY": -2.6516,
     "stairX0": 4.97,
     "stairX1": 5.72,
     "stairY0": -0.58,

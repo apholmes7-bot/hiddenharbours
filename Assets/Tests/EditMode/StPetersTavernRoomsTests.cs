@@ -13,7 +13,8 @@ namespace HiddenHarbours.Tests.EditMode
     /// <summary>
     /// <b>The Dory &amp; Lantern, round 5</b> (owner 2026-12-03: "the tavern should be larger with a backroom for
     /// stores/kegs/maintenance", "create an apartment above it"). The rooms' drawn pieces agree with the numbers
-    /// the builder lays furniture by, every indoor lamp's pool stays inside its own room, the flat is a home
+    /// the builder lays furniture by (round 6: the partition a wall base with a post under each lamp on it), every
+    /// indoor lamp's pool stays inside the house's outer walls, the flat is a home
     /// (kitchen and bathroom, a bed, somewhere to sit), and its lit windows go out when the keeper goes to bed.
     /// </summary>
     public sealed class StPetersTavernRoomsTests
@@ -177,21 +178,59 @@ namespace HiddenHarbours.Tests.EditMode
         // ---- the lamps -----------------------------------------------------------------------------
 
         [Test]
-        public void EveryIndoorLampsPool_StaysInsideItsOwnRoom()
+        public void EveryIndoorLampsPool_StaysInsideTheHouse()
         {
+            // Round 6: inside the outer walls, not each room's: the partition has no grass behind it.
             TavernDef def = Def();
+            float x0 = -StPetersTavern.Rooms.OuterHalfWidth, x1 = StPetersTavern.Rooms.OuterHalfWidth;
             foreach (StPetersTavern.Piece p in StPetersTavern.Furniture.Where(p => p.Lamp))
             {
                 float reach = StPetersTavern.LampReach(p, def);
                 Vector2 at = p.Offset + StPetersTavern.GlowFootOffset(p);
-                (float x0, float x1) = StPetersTavern.Rooms.Span(p.Room);
                 Assert.That(reach, Is.GreaterThan(0.5f), p.Name + " lights something");
                 Assert.That(reach, Is.LessThanOrEqualTo(at.y + StPetersTavern.Rooms.OuterHalfDepth + 1e-4f), p.Name + ": not past the front wall");
+                if (p.Wall != StPetersTavern.LampWall.Back)
+                    Assert.That(reach, Is.LessThanOrEqualTo(StPetersTavern.Rooms.OuterHalfDepth - at.y + 1e-4f), p.Name + ": not past the back wall");
                 if (p.Wall != StPetersTavern.LampWall.West)
-                    Assert.That(reach, Is.LessThanOrEqualTo(at.x - x0 + 1e-4f), p.Name + ": not past its room's west wall");
+                    Assert.That(reach, Is.LessThanOrEqualTo(at.x - x0 + 1e-4f), p.Name + ": not past the west wall");
                 if (p.Wall != StPetersTavern.LampWall.East)
-                    Assert.That(reach, Is.LessThanOrEqualTo(x1 - at.x + 1e-4f), p.Name + ": not past its room's east wall");
+                    Assert.That(reach, Is.LessThanOrEqualTo(x1 - at.x + 1e-4f), p.Name + ": not past the east wall");
             }
+        }
+
+        [Test]
+        public void TheBarroomsBackLampsPools_ReachOverThePartition()
+        {
+            // Round 6: the east back lamp lit a 2.5 m pool when the partition stopped it, and most of the floor was
+            // lit by nothing but the evening tint.
+            TavernDef def = Def();
+            StPetersTavern.Piece east = StPetersTavern.Furniture.Single(p => p.Name == "wall lamp east");
+            Vector2 at = east.Offset + StPetersTavern.GlowFootOffset(east);
+            Assert.That(StPetersTavern.LampReach(east, def), Is.GreaterThan(StPetersTavern.Rooms.PartitionX0 - at.x + 1f));
+        }
+
+        [Test]
+        public void ThePartitionIsAWallBase_WithAPostUnderEachLampOnIt()
+        {
+            StPetersTavern.RoomPiecesRecord rec = StPetersTavern.ReadRoomPieces();
+            Assert.That(rec.geometry.partitionStubZ, Is.EqualTo(StPetersTavern.Rooms.PartitionStubZ).Within(Tol));
+            Assert.That(rec.geometry.partitionPostZ, Is.EqualTo(StPetersTavern.Rooms.PartitionPostZ).Within(Tol));
+            Assert.That(rec.geometry.partitionPostYs, Is.EqualTo(StPetersTavern.Rooms.PartitionPostYs).Within(Tol));
+            Assert.That(StPetersTavern.Rooms.PartitionStubZ, Is.LessThan(1f), "a wall base, cut below the sills");
+
+            // Every lamp hung on the partition (either face) hangs on one of its posts, and every post carries one.
+            var onPartition = StPetersTavern.Furniture.Where(p => p.Lamp && p.Room != Room.Flat &&
+                (p.Wall == StPetersTavern.LampWall.East && p.Room == Room.Public ||
+                 p.Wall == StPetersTavern.LampWall.West && p.Room == Room.Backroom)).ToArray();
+            Assert.That(onPartition.Select(p => p.Offset.y).OrderBy(y => y),
+                        Is.EqualTo(StPetersTavern.Rooms.PartitionPostYs.OrderBy(y => y)).Within(Tol));
+
+            // No post stands in front of the doorway behind the bar: its top's screen row stays south of the
+            // doorway's sill.
+            foreach (float y in StPetersTavern.Rooms.PartitionPostYs)
+                Assert.That(y + 0.15f + StPetersTavern.Rooms.PartitionPostZ * SpriteLightMath.HeightScale,
+                            Is.LessThan(StPetersTavern.Rooms.PartitionDoorY0 + StPetersTavern.Rooms.PartitionStubZ * SpriteLightMath.HeightScale),
+                            "the post at " + y + " hides the doorway");
         }
 
         [Test]

@@ -175,6 +175,11 @@ namespace HiddenHarbours.App.Editor
             public const float PartitionX0 = 2.87f, PartitionX1 = 3.17f;
             /// <summary>The partition's doorway runs from here to the back wall, behind the bar.</summary>
             public const float PartitionDoorY0 = 1.73f;
+            /// <summary>Round 6: the partition is drawn cut to a wall base this high, as the village cuts its walls,
+            /// with a post rising out of it at each lamp that hangs on it (its door-end lamp and the backroom's)
+            /// to this height.</summary>
+            public const float PartitionStubZ = 0.45f, PartitionPostZ = 2.2f;
+            public static readonly float[] PartitionPostYs = { -1.0f, 0.0f };
             /// <summary>The backroom's stair, up along the east wall, foot south and head north.</summary>
             public const float StairX0 = 4.97f, StairX1 = 5.72f, StairY0 = -0.58f, StairY1 = 1.92f;
             /// <summary>The flat's bathroom closet in the north-west corner: its east wall and its front.</summary>
@@ -384,7 +389,9 @@ namespace HiddenHarbours.App.Editor
             new Piece("keg on the floor", Keg, 0, new Vector2(4.2f, -1.35f), true, room: TavernRoom.Backroom),
             new Piece("crate by the partition", Crate, 0, new Vector2(3.6f, -2.3f), true, room: TavernRoom.Backroom),
             new Piece("crate by the delivery door", Crate, 0, new Vector2(4.2f, -2.4f), true, room: TavernRoom.Backroom),
-            new Piece("wall lamp backroom", WallLamp, WestWallLampFacing, new Vector2(3.24f, 1.0f), false,
+            // On the partition's second post (round 6: the partition is cut to a wall base, and each lamp on it
+            // hangs on a post that rises out of it, make_tavern_rooms.py), south of the doorway it would hide.
+            new Piece("wall lamp backroom", WallLamp, WestWallLampFacing, new Vector2(3.24f, 0.0f), false,
                       lamp: true, wall: LampWall.West, room: TavernRoom.Backroom),
 
             // ---- the flat
@@ -404,10 +411,12 @@ namespace HiddenHarbours.App.Editor
         };
 
         /// <summary>
-        /// <b>A lamp's reach, fitted to its room</b> (the evening-indoors fix: a lamp's pool must not light the
+        /// <b>A lamp's reach, fitted to the house</b> (the evening-indoors fix: a lamp's pool must not light the
         /// grass outside the wall). The less of the room's own cap from the tavern's data and the distance from
-        /// the lamp's glow, along the floor, to each of its room's walls but the one it hangs on (its mount's
-        /// wall gate already stops the pool there).
+        /// the lamp's glow, along the floor, to each OUTER wall but the one it hangs on (its mount's wall gate
+        /// already stops the pool there). Round 6: not to the partition. Round 5 stopped the barroom's pools
+        /// there too, which left its east lamp a 2.5 m pool and most of the floor lit by nothing but the evening
+        /// tint; the partition has no grass behind it, and in the cutaway it is a wall base the light reaches over.
         /// </summary>
         public static float LampReach(Piece p, TavernDef def)
         {
@@ -418,7 +427,7 @@ namespace HiddenHarbours.App.Editor
                 _ => p.Wall == LampWall.Back ? def.LampGlowReachMetres : def.FrontLampGlowReachMetres,
             };
             Vector2 at = p.Offset + GlowFootOffset(p);
-            (float x0, float x1) = Rooms.Span(p.Room);
+            float x0 = -Rooms.OuterHalfWidth, x1 = Rooms.OuterHalfWidth;
             float reach = cap;
             reach = Mathf.Min(reach, at.y + Rooms.OuterHalfDepth);                       // the front wall
             if (p.Wall != LampWall.Back) reach = Mathf.Min(reach, Rooms.OuterHalfDepth - at.y);
@@ -851,6 +860,14 @@ namespace HiddenHarbours.App.Editor
             public int ppm;
             public RoomPieceEntry[] pieces;
             public int[] deliveryDoorBox;
+            public RoomPiecesGeometry geometry;
+        }
+
+        /// <summary>The partition's cut, as the drawing script wrote it (round 6), read back by the tests.</summary>
+        [Serializable] public sealed class RoomPiecesGeometry
+        {
+            public float partitionStubZ, partitionJambZ, partitionPostZ, partitionFrontY;
+            public float[] partitionPostYs;
         }
 
         /// <summary>The written pieces' record (make_tavern_rooms.py).</summary>
