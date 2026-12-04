@@ -1,0 +1,45 @@
+{
+ "schema": "hidden-harbours/nmc-key-scene-piece@1",
+ "generatedBy": "north-creek-bake/bake.cjs",
+ "kind": "hoop",
+ "scene": "keyscene.nmc_north_creek",
+ "units": "plan metres about the piece’s origin, e east, n north, z up, in its own unturned frame (dir 4, the show face south)",
+ "variants": [
+  {
+   "sprite": "NmcCreek_hoop_d4_4f53cda1",
+   "dir": 4,
+   "options": {},
+   "kind": "hoop",
+   "foot": [
+    -0.75,
+    0.75,
+    -0.55,
+    1.4
+   ],
+   "walk": "solid",
+   "collider": {
+    "shape": "box",
+    "box": [
+     -0.45,
+     0.45,
+     0.3,
+     1.4
+    ]
+   },
+   "sortN": 0.3,
+   "lights": [],
+   "anchors": {
+    "rim": [
+     0,
+     -0.29,
+     3.05
+    ],
+    "shoot": [
+     0,
+     -2.4,
+     0
+    ]
+   }
+  }
+ ]
+}

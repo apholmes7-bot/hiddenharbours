@@ -1,0 +1,164 @@
+{
+ "schema": "hidden-harbours/nmc-shore-piece@1",
+ "generatedBy": "nmc-shore-kit/bake.cjs, NmcShorePieces 0.1 (the shore kit, 12-04)",
+ "key": "NmcShore_estatePool_1",
+ "piece": "estatePool",
+ "kit": "NmcShoreEstates.estatePool",
+ "name": "estate 2’s pool (12 x 4.8 m) on its bluestone terrace",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.nmc_south_shore"
+ ],
+ "ids": [
+  "structure.nmc_south_shore_pool_2"
+ ],
+ "units": "metres, the piece’s own frame: +e east (right), +n north (away from the camera), +z up from its ground point (the pivot); the show face is south",
+ "sprite": {
+  "file": "NmcShore_estatePool_1.png",
+  "w": 547,
+  "h": 232,
+  "pivotPx": [
+   273,
+   134
+  ],
+  "pivotUnity": [
+   0.499086,
+   0.422414
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "night": null
+ },
+ "bounds": {
+  "e": [
+   -8.5,
+   8.5
+  ],
+  "n": [
+   -4.6,
+   4.293
+  ],
+  "z": [
+   -0.13,
+   2.32
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "layer": "floor",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -6,
+     -2.4
+    ],
+    [
+     6,
+     -2.4
+    ],
+    [
+     6,
+     2.4
+    ],
+    [
+     -6,
+     2.4
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -2.4,
+  "pivotYOffsetUnits": -1.543,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "stations": [
+  {
+   "id": "poolSteps",
+   "verb": "swim",
+   "at": [
+    -5.4,
+    0,
+    -0.13
+   ],
+   "stand": [
+    -6.8,
+    0
+   ],
+   "px": [
+    100.2,
+    137.187
+   ]
+  }
+ ],
+ "options": {
+  "w": 12,
+  "d": 4.8,
+  "deck": [
+   -8.5,
+   8.5,
+   -4.6,
+   3.6
+  ],
+  "furn": [
+   {
+    "k": "chaise",
+    "e": -5.2,
+    "n": 3,
+    "f": "S",
+    "m": "trimW"
+   },
+   {
+    "k": "chaise",
+    "e": -3.4,
+    "n": 3,
+    "f": "S",
+    "m": "trimW"
+   },
+   {
+    "k": "chaise",
+    "e": 3.4,
+    "n": 3,
+    "f": "S",
+    "m": "trimW"
+   },
+   {
+    "k": "chaise",
+    "e": 5.2,
+    "n": 3,
+    "f": "S",
+    "m": "trimW"
+   },
+   {
+    "k": "umb",
+    "e": 0,
+    "n": 3,
+    "r": 1.4,
+    "h": 2.3,
+    "m": "navy",
+    "m2": "trimW"
+   }
+  ],
+  "g": {
+   "e0": -12,
+   "n0": -8,
+   "s": 1,
+   "w": 25,
+   "h": 16,
+   "note": "the ground round it from its floor, 1 m grid, sampled from the laid ground (the scene computes it)"
+  }
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "faces": "S (dir 4); its steps at the shallow (west) end"
+}

@@ -1,0 +1,90 @@
+{
+ "schema": "hidden-harbours/nmc-shore-piece@1",
+ "generatedBy": "nmc-shore-kit/bake.cjs, NmcShorePieces 0.1 (the shore kit, 12-04)",
+ "key": "NmcShore_pottingBench",
+ "piece": "pottingBench",
+ "kit": "NmcShoreLane (shore-lane/nmcShoreLaneProps.js), pottingBench",
+ "name": "The potting bench",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.nmc_shore_lane"
+ ],
+ "ids": [
+  "prop.nmc_shore_lane_8_potting"
+ ],
+ "units": "metres, the piece’s own frame: +e east (right), +n north (away from the camera), +z up from its ground point (the pivot); the show face is south",
+ "sprite": {
+  "file": "NmcShore_pottingBench.png",
+  "w": 54,
+  "h": 59,
+  "pivotPx": [
+   27,
+   51
+  ],
+  "pivotUnity": [
+   0.5,
+   0.135593
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "night": null
+ },
+ "bounds": {
+  "e": [
+   -0.8,
+   0.8
+  ],
+  "n": [
+   -0.35,
+   0.35
+  ],
+  "z": [
+   0,
+   1.771
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -0.8,
+     -0.35
+    ],
+    [
+     0.8,
+     -0.35
+    ],
+    [
+     0.8,
+     0.35
+    ],
+    [
+     -0.8,
+     0.35
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -0.35,
+  "pivotYOffsetUnits": -0.225,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "stations": [],
+ "options": {},
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "faces": "S (dir 4)"
+}

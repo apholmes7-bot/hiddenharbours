@@ -207,6 +207,7 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.World.GroundRampDef", new[] { "ground" } },
             { "HiddenHarbours.World.InnerVoiceLineDef", new[] { "innervoice" } },
             { "HiddenHarbours.World.KeySceneDef", new[] { "keyscene" } },
+            { "HiddenHarbours.World.KeySceneFittingsDef", new[] { "fittings" } },
             { "HiddenHarbours.World.KnockDoorDef", new[] { "door" } },
             { "HiddenHarbours.World.KnowledgePageDef", new[] { "knowledge" } },
             { "HiddenHarbours.World.LightPostDef", new[] { "light" } },
