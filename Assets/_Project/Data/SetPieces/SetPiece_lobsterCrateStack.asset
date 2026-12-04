@@ -1,0 +1,134 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01b51978faec4dbb8e54e23107a97ef5, type: 3}
+  m_Name: SetPiece_lobsterCrateStack
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SetPieceDef
+  Id: prop.lobster_crate_stack
+  DisplayName: 'Lobster crates, two high'
+  RigKey: lobster_crate_stack
+  SceneId: 
+  BakedOptionsJson: '{"state":"stack"}'
+  Layer: raised
+  Walk: solid
+  Mount: ground
+  BoundsMin: {x: -0.475, y: -0.3, z: 0}
+  BoundsMax: {x: 0.475, y: 0.3, z: 0.7}
+  Frames:
+  - Sprite: {fileID: -4855808381841241844, guid: e1572ac27d5fc174b777cdd4061f4a2c, type: 3}
+    RigDir: 0
+    ShowFaces: N
+    BearingDeg: 0
+    CameraSees: its back
+    NativeSize: {x: 72, y: 72}
+    NativePivot: {x: 36, y: 52}
+    Crop: {x: 21, y: 29}
+    Pivot: {x: 15, y: 23}
+  - Sprite: {fileID: -5542757043014288927, guid: 557a20f3e86fa667e315012f72c7ba66, type: 3}
+    RigDir: 7
+    ShowFaces: NE
+    BearingDeg: 45
+    CameraSees: its back
+    NativeSize: {x: 72, y: 72}
+    NativePivot: {x: 36, y: 52}
+    Crop: {x: 19, y: 24}
+    Pivot: {x: 17, y: 28}
+  - Sprite: {fileID: 4253011578301094398, guid: bd45d2b686ba2c38c8598d4848502995, type: 3}
+    RigDir: 6
+    ShowFaces: E
+    BearingDeg: 90
+    CameraSees: the show face, edge-on or at a diagonal
+    NativeSize: {x: 72, y: 72}
+    NativePivot: {x: 36, y: 52}
+    Crop: {x: 26, y: 26}
+    Pivot: {x: 10, y: 26}
+  - Sprite: {fileID: 8325669410482793403, guid: 9bc1bc170c56811a3bf1d5d62dbba23d, type: 3}
+    RigDir: 5
+    ShowFaces: SE
+    BearingDeg: 135
+    CameraSees: the show face
+    NativeSize: {x: 72, y: 72}
+    NativePivot: {x: 36, y: 52}
+    Crop: {x: 19, y: 24}
+    Pivot: {x: 17, y: 28}
+  - Sprite: {fileID: -1571808146949317046, guid: bc0f04a86c521fbc5b7d24f76199ffc9, type: 3}
+    RigDir: 4
+    ShowFaces: S
+    BearingDeg: 180
+    CameraSees: the show face
+    NativeSize: {x: 72, y: 72}
+    NativePivot: {x: 36, y: 52}
+    Crop: {x: 21, y: 29}
+    Pivot: {x: 15, y: 23}
+  - Sprite: {fileID: -1780987564965642494, guid: ff6090a4e0821e8920883b4994c30bcc, type: 3}
+    RigDir: 3
+    ShowFaces: SW
+    BearingDeg: 225
+    CameraSees: the show face
+    NativeSize: {x: 72, y: 72}
+    NativePivot: {x: 36, y: 52}
+    Crop: {x: 19, y: 24}
+    Pivot: {x: 17, y: 28}
+  - Sprite: {fileID: 5169740415039900943, guid: b2c3b18a6b03b95729db7161f85a1c89, type: 3}
+    RigDir: 2
+    ShowFaces: W
+    BearingDeg: 270
+    CameraSees: the show face, edge-on or at a diagonal
+    NativeSize: {x: 72, y: 72}
+    NativePivot: {x: 36, y: 52}
+    Crop: {x: 26, y: 26}
+    Pivot: {x: 10, y: 26}
+  - Sprite: {fileID: 563980134595486986, guid: 9c3f08d9a6c6126ea9963430290649bd, type: 3}
+    RigDir: 1
+    ShowFaces: NW
+    BearingDeg: 315
+    CameraSees: its back
+    NativeSize: {x: 72, y: 72}
+    NativePivot: {x: 36, y: 52}
+    Crop: {x: 19, y: 24}
+    Pivot: {x: 17, y: 28}
+  CellSize: {x: 34, y: 39}
+  PixelsPerMetre: 32
+  ElevationDeg: 40
+  BakedLit: 0
+  Colliders:
+  - Type: polygon
+    Blocks: walk
+    Points:
+    - {x: 0.45, y: 0.3}
+    - {x: -0.45, y: 0.3}
+    - {x: -0.45, y: -0.3}
+    - {x: 0.45, y: -0.3}
+  Anchors:
+  - Name: top
+    Position: {x: 0, y: 0, z: 0.7}
+  Path: []
+  TideMarks: []
+  Words: []
+  HasLight: 0
+  Light:
+    Emitters: []
+    When: 
+  IsAnimated: 0
+  Animated:
+    Part: 
+    Input: 
+    Steps: 0
+    BakedAtDeg: 0
+    RigDir: 0
+    Headings: []
+  GameplayJson: '{"schema":"hidden-harbours/deck-catch-piece@1","key":"lobster_crate_stack","id":"prop.lobster_crate_stack","state":"stack","dims":{"length":0.9,"width":0.6,"height":0.35,"stackHeight":0.7},"top":0.7,"anchor":"the ground under the middle of the lower crate","footprint":[[0.45,0.3],[-0.45,0.3],[-0.45,-0.3],[0.45,-0.3]],"sortLine":"y-sort at the pivot (its ground point)","lights":null}'
+  State: stack
+  Variants: []
+  HasVendor: 0
+  Vendor:
+    Seller: 
+    At: {x: 0, y: 0, z: 0}
