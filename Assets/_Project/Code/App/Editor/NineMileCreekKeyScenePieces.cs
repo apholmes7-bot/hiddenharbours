@@ -28,7 +28,8 @@ namespace HiddenHarbours.App.Editor
     ///
     /// <para><b>How a row finds its picture</b>, first match wins: (1) a bake manifest under
     /// <see cref="ArtFolder"/> that names the row (the key-scene bake's <c>*.bake.json</c>, the town bake's
-    /// <c>*.today.json</c>, the creek-and-camp bake's <c>*.sprites.json</c> with walls from its gameplay sidecars); (2) a <see cref="SetPieceDef"/> of the scene with frames, by its rig key. Each placed row
+    /// <c>*.today.json</c>, the creek-and-camp bake's <c>*.sprites.json</c> with walls from its gameplay sidecars, the shore bake's
+    /// <c>nmcShore.today.json</c> with walls from each sprite's sidecar); (2) a <see cref="SetPieceDef"/> of the scene with frames, by its rig key. Each placed row
     /// stands at its ground point (<see cref="KeyScenePiece.At"/>) with a sprite, a static y-sort on its sort line, a
     /// walk-blocking polygon when its piece blocks, a day/night swap when the bake drew a lit picture, and the set
     /// piece's source component when it came from a Def.</para>
@@ -103,6 +104,7 @@ namespace HiddenHarbours.App.Editor
                 if (schema.Text == BakeSchema) ReadBake(file, json, all);
                 else if (schema.Text == TownSchema) ReadTown(file, json, all);
                 else if (schema.Text == SpritesSchema) ReadSprites(file, json, all, sidecars ??= ReadSidecars());
+                else if (schema.Text == ShoreSchema) ReadShore(file, json, all);
             }
             return all;
         }
@@ -288,6 +290,53 @@ namespace HiddenHarbours.App.Editor
                     row.Walls.Add(c.Get("pts").Items.Select(pt => new Vector2(pt.Items[0].Float(id), pt.Items[1].Float(id))).ToArray());
                 }
                 Put(rows, id, row);
+            }
+        }
+
+        // ---- the shore bake (south shore, Shore Lane): one manifest for two scenes, each sprite naming its own sidecar --
+
+        public const string ShoreSchema = "hidden-harbours/nmc-shore-today@1";
+        public const string ShoreSidecarSchema = "hidden-harbours/nmc-shore-piece@1";
+
+        /// <summary>The shore bake: rows by id with their scene, sprite and sort line; each sprite's file beside the
+        /// manifest and its sidecar under the kit folder, whose walk-blocking polygons are in the frame of the facing the
+        /// picture was drawn at and are turned to the row's. The night pictures are overlays (lit windows only), not
+        /// whole pictures, so they are not a day/night swap and are left for the lighting step.</summary>
+        static void ReadShore(string file, Json json, Dictionary<string, Dictionary<string, ManifestRow>> all)
+        {
+            string folder = Path.GetDirectoryName(file).Replace('\\', '/');
+            string kitFolder = json.Get("kit").Get("folder").Str(file + " kit folder");
+            var sprites = new Dictionary<string, (string file, List<Vector2[]> walls, int frameDir)>(StringComparer.Ordinal);
+            foreach (Json s in json.Get("sprites").Items)
+            {
+                string name = s.Get("name").Str(file + " sprite name");
+                string sidecarPath = kitFolder + "/" + s.Get("sidecar").Str(file + " " + name + " sidecar");
+                if (!File.Exists(sidecarPath)) throw new Refusal($"{Step}: {name}'s sidecar {sidecarPath} is missing.");
+                Json car = Json.Parse(File.ReadAllText(sidecarPath), sidecarPath);
+                if (car.Get("schema")?.Text != ShoreSidecarSchema) throw new Refusal($"{Step}: {sidecarPath} is not a shore piece sidecar.");
+                var walls = new List<Vector2[]>();
+                foreach (Json c in car.Get("colliders")?.Items ?? new List<Json>())
+                {
+                    if (c.Get("type")?.Text != PolygonShape || c.Get("blocks")?.Text != BlocksWalk) continue;
+                    walls.Add(c.Get("pts").Items.Select(pt => new Vector2(pt.Items[0].Float(sidecarPath), pt.Items[1].Float(sidecarPath))).ToArray());
+                }
+                sprites[name] = (s.Get("file").Str(file + " " + name + " file"), walls, car.Get("sprite").Get("dir").Int(sidecarPath + " dir"));
+            }
+            foreach (Json r in json.Get("rows").Items)
+            {
+                string id = r.Get("id").Str(file + " id");
+                string name = r.Get("sprite").Str(file + " " + id + " sprite");
+                if (!sprites.TryGetValue(name, out var sprite)) throw new Refusal($"{Step}: {file}: {id} names no baked sprite '{name}'.");
+                int dir = r.Get("dir").Int(file + " " + id + " dir");
+                var row = new ManifestRow
+                {
+                    File = file, SpritePath = folder + "/" + sprite.file, SpriteName = name,
+                    HasSortY = r.Get("sortY") != null && r.Get("sortY").Kind == Json.Of.Number,
+                };
+                if (row.HasSortY) row.SortY = r.Get("sortY").Float(file + " " + id + " sortY");
+                foreach (Vector2[] wall in sprite.walls)
+                    row.Walls.Add(wall.Select(pt => SetPieceDef.ToWorld(pt, dir - sprite.frameDir)).ToArray());
+                Put(SceneRows(all, r.Get("scene").Str(file + " " + id + " scene")), id, row);
             }
         }
 

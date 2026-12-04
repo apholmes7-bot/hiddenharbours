@@ -1,0 +1,110 @@
+{
+ "schema": "hidden-harbours/nmc-shore-piece@1",
+ "generatedBy": "nmc-shore-kit/bake.cjs, NmcShorePieces 0.1 (the shore kit, 12-04)",
+ "key": "NmcShore_canoe",
+ "piece": "canoe",
+ "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), canoe",
+ "name": "A canoe on the pond’s shore",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.nmc_south_shore"
+ ],
+ "ids": [
+  "prop.nmc_south_shore_3_canoe"
+ ],
+ "units": "metres, the piece’s own frame: +e east (right), +n north (away from the camera), +z up from its ground point (the pivot); the show face is south",
+ "sprite": {
+  "file": "NmcShore_canoe.png",
+  "w": 156,
+  "h": 25,
+  "pivotPx": [
+   78,
+   20
+  ],
+  "pivotUnity": [
+   0.5,
+   0.2
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "night": null
+ },
+ "bounds": {
+  "e": [
+   -2.4,
+   2.4
+  ],
+  "n": [
+   -0.45,
+   0.45
+  ],
+  "z": [
+   0.02,
+   0.54
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -2.4,
+     -0.5
+    ],
+    [
+     2.4,
+     -0.5
+    ],
+    [
+     2.4,
+     0.5
+    ],
+    [
+     -2.4,
+     0.5
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -0.5,
+  "pivotYOffsetUnits": -0.321,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "stations": [
+  {
+   "id": "canoe",
+   "verb": "launch",
+   "at": [
+    0,
+    -0.45,
+    0.2
+   ],
+   "stand": [
+    0,
+    -1.1
+   ],
+   "px": [
+    78,
+    24.353
+   ]
+  }
+ ],
+ "options": {
+  "m": "seaG"
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "faces": "S (dir 4)"
+}
