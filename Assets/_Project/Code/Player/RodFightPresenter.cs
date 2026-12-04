@@ -85,6 +85,14 @@ namespace HiddenHarbours.Player
         [SerializeField, Min(0.1f)] private float _splashFps = 14f;
         [SerializeField] private Sprite _rippleSprite;
 
+        [Header("The rod's look (the cast's flight, the current splash, the landing)")]
+        [Tooltip("The look the wharf angler shares: the cast flying off the rod tip, the current water's " +
+                 "splash on the art grid, the landed fish on the line and into his hand, the show-catch. " +
+                 "Empty = loaded from Resources/" + PlayerRodLookDef.ResourcesPath + "; absent there too = " +
+                 "the old look (the splash and the lob above).")]
+        [SerializeField] private PlayerRodLookDef _rodLook;
+        private bool _rodLookConfigured;
+
         [Header("The line (owner-tunable feel, rule 6)")]
         [Tooltip("Segments the line is drawn with (more = smoother sag/shudder). Visual only.")]
         [SerializeField, Range(2, 32)] private int _lineSegments = 12;
@@ -249,11 +257,60 @@ namespace HiddenHarbours.Player
         /// <summary>She has just broken the surface and the splash's column and crown are playing: no fish is
         /// drawn this frame (<see cref="SurfacedFishDrawer.InBreakColumn"/>). For tests and plates.</summary>
         public bool FishInBreakColumn => _fish != null && _s.Phase == FishingPhase.FightSurface
-                                         && _fish.InBreakColumn(_surfaceClock, _splashFps, SplashFrameCount);
-        private int SplashFrameCount => _splashFrames != null ? _splashFrames.Length : 0;
+                                         && _fish.InBreakColumn(_surfaceClock, SplashFps, SplashFrameCount);
+        private int SplashFrameCount => SplashFrames != null ? SplashFrames.Length : 0;
+
+        /// <summary>The rod's look: the wired Def, else the shipped one (null = the old look, or a test that
+        /// configured none).</summary>
+        public PlayerRodLookDef RodLook =>
+            _rodLook != null ? _rodLook : _rodLookConfigured ? null : PlayerRodLookDef.Shipped;
+
+        /// <summary>Wire the rod's look directly (tests / a builder). Null here means NO look (the old splash,
+        /// lob and landing), not the Resources lookup an unwired component falls back to.</summary>
+        public void ConfigureRodLook(PlayerRodLookDef look)
+        {
+            _rodLook = look;
+            _rodLookConfigured = true;
+        }
+
+        private bool LookSplash => RodLook != null && RodLook.SplashFrames != null && RodLook.SplashFrames.Length > 0;
+        /// <summary>The splash flipbook thrown: the look's (the current water's) when it has one, else the wired.</summary>
+        public Sprite[] SplashFrames => LookSplash ? RodLook.SplashFrames : _splashFrames;
+        private float SplashFps => LookSplash ? RodLook.SplashFps : _splashFps;
+
+        /// <summary>True on a frame the landed fish is drawn by the shared landing (on the line, then in his hand,
+        /// through the show-catch to the stow). The carried catch is held out of the picture on those frames
+        /// (<c>CarryHands</c>, order 102), so there is one fish, never two.</summary>
+        public bool DrawsLandedCatch { get; private set; }
+
+        /// <summary>True on a frame the landed fish hangs on the line (before his hand takes her). For tests and plates.</summary>
+        public bool LandedOnLine { get; private set; }
+
+        // The cast's landing (world), recovered from the published aim while it flies (the player publishes the
+        // aim scaled by the flight's progress), and where the line was last drawn to her in the surface fight.
+        private Vector2 _castLanding;
+        private bool _castLandingSet;
+        private Vector2 _landFrom;
+        private Vector2 _landWater;   // her water point on the last surface frame: where the exit splash goes
+        private bool _landFromSet;
+        private FishingState _landedState = FishingState.Idle;   // the line's state through the beat after Landed
+
+        /// <summary>Below this published flight progress the cast's landing is not recovered from its scaled aim.</summary>
+        private const float CastAimRecoverMin01 = 1e-3f;
         private Vector2 _lastFarEnd;      // where the line last ended (splash anchor for results)
 
         private float _splashClock;       // seconds since the live splash began (RodSplashFlourish)
+
+        // THE SURFACE RIPPLES (with the look): rings born where the hooked fish or the sinking line breaks the
+        // water, each left on its own world point to play out (SurfaceRippleTrail). Never a shape that follows
+        // her or turns with her: her run reads from the trail of rings she leaves behind.
+        private SurfaceRippleTrail _rings;
+        private SpriteRenderer[] _ringSrs;
+        private float _rippleClock;       // the rings' own presentation clock (s)
+        private int _lastSinkRing = int.MinValue;
+
+        /// <summary>True when the look draws the surface ripples as born-and-left rings (not the old swirl).</summary>
+        public bool DrawsRipples => RodLook != null && RodLook.DrawsRipples;
 
         /// <summary>The species entry drawn for the current hook, or −1. For tests/tooling.</summary>
         public int SpeciesIndex => _fish != null ? _fish.SpeciesIndex : -1;
@@ -421,11 +478,24 @@ namespace HiddenHarbours.Player
                     case RodSplashEdge.PulledUnder:
                         SplashAt(angler + new Vector2(prev.CastAimX, prev.CastAimY)); break;
                     case RodSplashEdge.Breaks:
-                        SplashAt(angler + new Vector2(next.FishOffsetX, next.FishOffsetY)); break;
+                        SplashAt(BreakOutWaterPoint(angler, in next)); break;
                     case RodSplashEdge.Result:
-                        SplashAt(RodPresenterMath.ResultSplashAt(in prev, angler, _lastFarEnd)); break;
+                        Vector2 water = RodPresenterMath.ResultSplashAt(in prev, angler, _lastFarEnd, _landWater,
+                                                                        _landFromSet);
+                        // With the look: never a splash on the fisher himself (a fish landed off a pull at his
+                        // feet has no water to splash), as the wharf angler.
+                        if (RodLook == null || !RodPresenterMath.InFisherFigure(water, angler,
+                                _feel.FisherFigureHalfWidthM, _feel.FisherFigureHeightM))
+                            SplashAt(water);
+                        break;
                 }
+                // A fresh landing picks its hand afresh; anything but the landing forgets the surface exit.
+                if (next.Phase == FishingPhase.Landed && _landHold != null) _landHold.HandLocked = false;
+                if (next.Phase == FishingPhase.Cast) _castLandingSet = false;
+                if (next.Phase != FishingPhase.Landed && next.Phase != FishingPhase.FightSurface
+                    && next.Phase != FishingPhase.Idle) _landFromSet = false;
             }
+            if (next.Phase == FishingPhase.Landed) _landedState = next;
 
             // The slack tell's edge — the pop plays from the false→true transition (RodLineMath doc).
             if (next.SlackWindowOpen && !_slackWasOpen) _slackEdgeClock = 0f;
@@ -434,12 +504,22 @@ namespace HiddenHarbours.Player
             // Species lookup only when the id actually changes, and the RUNG only when the species or
             // the weight moves (SurfacedFishDrawer.Resolve). What she does on the line is asked once
             // per species through the Core seam (rule 4 — Player does not reference Fishing).
-            if (_fish != null && _fish.Resolve(in next, _species, _fishArt, GameServices.FishBehaviour, _fightJumpPeriodSeconds))
+            // With the look the landed fish outlives the Landed result (the show-catch beat), so the hand-back to
+            // Idle, which carries no fish, must not take her mesh away mid-beat.
+            bool keepLanded = RodLook != null && prev.Phase == FishingPhase.Landed && next.Phase == FishingPhase.Idle;
+            if (_fish != null && _fish.Resolve(in next, _species, _fishArt, GameServices.FishBehaviour, _fightJumpPeriodSeconds)
+                && !keepLanded)
             {
                 // The same fish as a mesh for the landing, at the sized kind the hands will carry it as.
                 FishArtLibrary table = _fishArt != null ? _fishArt : FishArtLibrary.Shared;
                 _landHold.Resolve(table != null ? table.CatchArt : null, next.FishId, next.WeightKg);
             }
+            // With the look, his rod stays in his rod hand through the beat, so the fish goes to the free hand
+            // from the first landed frame and stays there: a pick by depth could put her in the rod hand once he
+            // has turned to the camera.
+            if (RodLook != null && _landHold != null && next.Phase == FishingPhase.Landed
+                && prev.Phase != FishingPhase.Landed)
+                _landHold.LockFreeHand();
         }
 
         private void LateUpdate()
@@ -450,15 +530,36 @@ namespace HiddenHarbours.Player
             _bobberClock += dt;
             _slackEdgeClock += dt;
             if (_splash.Active) _splashClock += dt;
+            _rippleClock += dt;
             TickFishFeel(dt);
             if (_s.Phase == FishingPhase.FightDeep)
                 _shadowTheta += dt * (2f * Mathf.PI) / Mathf.Max(0.1f, _shadowPeriodSeconds);
 
             RenderSplash();   // a flourish may outlive the interaction (the result beat) — always ticked
+            RenderRings();    // so may the rings already on the water: each plays out where it was born
 
+            DrawsLandedCatch = false;
+            LandedOnLine = false;
             if (!_s.IsActive)
             {
                 HideInteraction(keepMeshRod: true);
+                // THE LANDING PLAYS ON past the Landed result (the show-catch beat, then the stow) while he
+                // stands: the rod stays in his hand, the fish in his fist, the slack tail at the tip.
+                if (_animator != null && _animator.LandingRunning && RodLook != null)
+                {
+                    DrawsMeshRod = TryDrawMeshRod();
+                    if (DrawsMeshRod && TryDrawLanding(_meshRod.TipWorld, out Vector2 landedFar, out float landedSettle))
+                    {
+                        DrawsLandedCatch = true;
+                        RenderLine(_meshRod.TipWorld, landedFar, in _landedState, landedSettle);
+                        LineAnchorWorld = _meshRod.TipWorld;
+                        return;
+                    }
+                    HideLandMesh();
+                    _strand.Hide();
+                    if (!DrawsMeshRod) _meshRod?.Hide();
+                    return;
+                }
                 // THE CARRIED ROD (ADR 0053 D1): out of a fishing state the rod he carries is drawn as
                 // its mesh at the rig's held pose on his hand, when the mesh body draws him and the rod's
                 // Def asks for it. DrawsRod then holds the carried sprite out of the picture (CarryHands),
@@ -512,8 +613,9 @@ namespace HiddenHarbours.Player
 
             if ((show & RodElements.Bobber) != 0)
             {
-                if (RenderBobber(angler, castAim, out Vector2 attach)) { far = attach; farValid = rodDrawn; }
-                else if (castPath) far = angler + castAim;
+                Vector2 castEnd = CastEndAt(angler, castAim, tip);
+                if (RenderBobber(castEnd, out Vector2 attach)) { far = attach; farValid = rodDrawn; }
+                else if (castPath) far = castEnd;
             }
             else _bobberSr.enabled = false;
 
@@ -535,6 +637,11 @@ namespace HiddenHarbours.Player
             else if ((show & RodElements.FishSurface) != 0)
             {
                 far = RenderSurfaceFish(angler, dt);
+                // She leaves the water from where the line was last drawn to her: the landing starts there, and
+                // the exit splash goes on the water under her.
+                _landFrom = far;
+                _landWater = BreakOutWaterPoint(angler, in _s);
+                _landFromSet = true;
                 // She's visible now, but the READ must not change under the player halfway through the
                 // fight: the same swirl keeps marking the same run direction, so the lean is one
                 // continuous skill from the hookup to the net rather than two different games.
@@ -550,8 +657,21 @@ namespace HiddenHarbours.Player
             bool fishShown = (show & (RodElements.FishShadow | RodElements.FishSurface)) != 0;
             if (!fishShown) _deepRunning01 = 0f;
 
-            if ((show & RodElements.HeldFish) != 0) RenderHeldFish(hands);
+            // LANDED with the look: the shared landing (on the line from the water exit, then in his free hand,
+            // shown to the camera) and the line runs to her mouth, then to its slack tail. Otherwise as before.
+            float settle01 = 1f;
+            if (_s.Phase == FishingPhase.Landed && rodDrawn && TryDrawLanding(tip, out Vector2 landedAt, out settle01))
+            {
+                _heldSr.enabled = false;
+                far = landedAt;
+                DrawsLandedCatch = true;
+            }
+            else if ((show & RodElements.HeldFish) != 0) RenderHeldFish(hands);
             else { _heldSr.enabled = false; HideLandMesh(); }
+            // The line just landed from a cast falls from its flying tightness to its sag (the look's settle).
+            PlayerRodLookDef look = RodLook;
+            if (look != null && castPath && _s.Phase == FishingPhase.Waiting && look.CastSettleSeconds > 0f)
+                settle01 = Mathf.Clamp01(_stateClock / look.CastSettleSeconds);
 
             // The weighted path's line runs straight down to the entry point.
             if ((show & RodElements.Line) != 0 && !castPath
@@ -566,7 +686,11 @@ namespace HiddenHarbours.Player
             RodLeanDegrees = 0f;
             if (rodDrawn && _s.IsFightPhase) tip = LeanRodUnderLoad(unloadedTip, far);
 
-            if ((show & RodElements.Line) != 0 && farValid) { RenderLine(tip, far); LineAnchorWorld = tip; }
+            if (((show & RodElements.Line) != 0 || DrawsLandedCatch) && farValid)
+            {
+                RenderLine(tip, far, in _s, settle01);
+                LineAnchorWorld = tip;
+            }
             else _strand.Hide();
 
             if (farValid) _lastFarEnd = far;
@@ -615,7 +739,9 @@ namespace HiddenHarbours.Player
                 rod = _hands.HeldFightRod;
                 if (rod == null) rod = _hands.SlungFightRod;
                 if (_hands.ToolsStowed && rod != null && !(rod.StowOnBack && rod.StowWhileSwimming)) rod = null;
-                use = _s.IsActive ? HeldRodMesh.Use.Fishing
+                // The landing's beat after the result still has the rod in his rod hand (the angler's own use).
+                bool landing = _animator != null && _animator.LandingRunning && RodLook != null;
+                use = _s.IsActive || landing ? HeldRodMesh.Use.Fishing
                     : _hands.FightRodHandsBusy || _hands.ToolsStowed ? HeldRodMesh.Use.HandsBusy
                     : HeldRodMesh.Use.Free;
             }
@@ -810,7 +936,7 @@ namespace HiddenHarbours.Player
         // Fixed state order in _bobberStates (the builder's contract): float, nibble, strike, fly.
         private const int BobFloat = 0, BobNibble = 1, BobStrike = 2, BobFly = 3;
 
-        private bool RenderBobber(Vector2 angler, Vector2 castAim, out Vector2 attach)
+        private bool RenderBobber(Vector2 castEnd, out Vector2 attach)
         {
             attach = default;
             if (_bobberStates == null || _bobberStates.Length < 4) { _bobberSr.enabled = false; return false; }
@@ -847,9 +973,7 @@ namespace HiddenHarbours.Player
                 frame = RodPresenterMath.FlipFrame(_bobberClock, state.SecondsPerFrame, state.Frames.Length);
             }
 
-            Vector2 pos = angler + castAim;
-            if (_s.Phase == FishingPhase.Cast)
-                pos.y += RodPresenterMath.ArcLift(_s.CastCharge01, _castArcHeightM);
+            Vector2 pos = castEnd;   // flying: on its flight (CastEndAt); else the published landing
             if (_s.Phase == FishingPhase.BiteNibble)   // the tease's small dip (§10.2)
             {
                 float loopSeconds = Mathf.Max(1e-3f, state.SecondsPerFrame * state.Frames.Length);
@@ -902,6 +1026,17 @@ namespace HiddenHarbours.Player
         /// </summary>
         private void RenderBoil(Vector2 pos)
         {
+            if (DrawsRipples)
+            {
+                // With the look: a ring is born where she is, and left there. She pulls, and they come
+                // faster (the reel read); she runs, and the rings trail out behind her (the lean read).
+                PlayerRodLookDef look = RodLook;
+                float interval = Mathf.Lerp(look.RippleCalmSeconds, look.RippleWorkingSeconds, Mathf.Clamp01(_s.RodBend01));
+                EnsureRings(look);
+                _rings.TryBirth(pos, _rippleClock, interval);
+                _rippleSr.enabled = false;
+                return;
+            }
             if (_rippleSprite == null) { _rippleSr.enabled = false; return; }
 
             // Effort read straight off the published rod load: 1 while she runs, ~0 when she gives.
@@ -974,18 +1109,26 @@ namespace HiddenHarbours.Player
             int fishOrder = _playerSr != null
                 ? EffectSorting.FishOnLineOrder(_playerSr.sortingOrder, _s.FishOffsetY)
                 : _waterElementOrder;
+            _fish.MinOutM = BreakOutM;
             Vector2 mouth = _fish.Render(angler, in _s, dt, _stateClock, _surfaceClock, _fishSecondsPerFrame,
                                          _fishDartSpeedMps, FishSpeedSmoothing01, fishOrder, 1f,
                                          out bool splashDue, out Vector2 splashAt);
             if (splashDue) SplashAt(splashAt, _fish.SplashFirstFrame);
             // The break's column and crown carry no fish; the line ends at the water point under them.
-            if (_fish.InBreakColumn(_surfaceClock, _splashFps, SplashFrameCount))
+            if (_fish.InBreakColumn(_surfaceClock, SplashFps, SplashFrameCount))
             {
                 _fish.Hide();
-                return angler + new Vector2(_s.FishOffsetX, _s.FishOffsetY);
+                return BreakOutWaterPoint(angler, in _s);
             }
             return mouth;
         }
+
+        /// <summary>How near his feet she is ever drawn on the water: the look's break-out distance, 0 without it.</summary>
+        private float BreakOutM => RodLook != null ? RodLook.LandBreakOutM : 0f;
+
+        /// <summary>Her water point for <paramref name="s"/>, held out by the look's break-out distance.</summary>
+        private Vector2 BreakOutWaterPoint(Vector2 angler, in FishingState s)
+            => angler + RodPresenterMath.HeldOut(new Vector2(s.FishOffsetX, s.FishOffsetY), BreakOutM);
 
         /// <summary>The landed catch in the fisher's hands: the species' held sheet (gill or tail — a
         /// build-time pick from the rig's hold.hands) pinned to the LAND pose's baked hand anchors,
@@ -1043,21 +1186,100 @@ namespace HiddenHarbours.Player
             SlackSettleSeconds = _slackSettleSeconds,
         };
 
-        private void RenderLine(Vector2 tip, Vector2 far)
+        private void RenderLine(Vector2 tip, Vector2 far, in FishingState s, float castSettle01)
         {
             // ADR 0059: the line rides the fisher's own order, behind him (Core EffectSorting.RodLineRungs),
             // not a parked 50. The shudder's phase is taken at Time.time, as it always was for the player.
             bool sorted = _playerSr != null;
             int lineOrder = sorted ? EffectSorting.OrderOver(SortedEffect.RodLine, _playerSr.sortingOrder) : 0;
             RodLineLook look = LineLook();
-            _strand.Render(tip, far, in _s, in look, in _feel, FightLoad01(), _slackEdgeClock,
-                           Time.time, sorted, lineOrder);
+            _strand.Render(tip, far, in s, in look, in _feel, FightLoad01(), _slackEdgeClock,
+                           Time.time, sorted, lineOrder, castSettle01);
+        }
+
+        // ---- the look: the cast's flight and the landing ---------------------------------------------
+
+        /// <summary>
+        /// Where the cast's far end is: with the look, while it flies, held at the rod tip while the rod sweeps
+        /// forward and then lobbed out to the landing (<see cref="RodPresenterMath.CastFlightPoint"/>, the wharf
+        /// angler's flight), the landing recovered from the aim the player publishes scaled by the flight's
+        /// progress; without the look, the old lob from his feet. Outside the cast, the published landing.
+        /// </summary>
+        private Vector2 CastEndAt(Vector2 angler, Vector2 castAim, Vector2 tip)
+        {
+            Vector2 pos = angler + castAim;
+            if (_s.Phase != FishingPhase.Cast) return pos;
+            PlayerRodLookDef look = RodLook;
+            if (look == null)
+            {
+                pos.y += RodPresenterMath.ArcLift(_s.CastCharge01, _castArcHeightM);
+                return pos;
+            }
+            float charge = _s.CastCharge01;
+            if (charge > CastAimRecoverMin01)
+            {
+                _castLanding = angler + castAim / charge;
+                _castLandingSet = true;
+            }
+            if (!_castLandingSet) return tip;
+            return RodPresenterMath.CastFlightPoint(tip, _castLanding,
+                                                    RodPresenterMath.CastFlight01(charge, look.CastLeaveAt01),
+                                                    look.CastArcHeightM);
+        }
+
+        /// <summary>
+        /// The landed fish by the shared landing (<see cref="LandedCatchHold.TryDrawLanding"/>, the wharf
+        /// angler's): on the line from where she left the water, swung in under the tip to his free hand, then
+        /// held by the jaw and turned to the camera through the show-catch. The seconds are the animator's
+        /// landing clock, so the body and the fish keep one time. False (the old held-fish path then) with no
+        /// look, no mesh figure, or no held mesh for the catch. <paramref name="far"/> is where the line ends,
+        /// <paramref name="settle01"/> how far it has fallen to its sag.
+        /// </summary>
+        private bool TryDrawLanding(Vector2 tip, out Vector2 far, out float settle01)
+        {
+            far = tip;
+            settle01 = 1f;
+            PlayerRodLookDef look = RodLook;
+            if (look == null || _animator == null || !_animator.LandingRunning || _landHold == null) return false;
+            if (_meshPresenter == null) TryGetComponent(out _meshPresenter);
+            IsoCharacterFigureRenderer figure = LiveFigure();
+            if (figure == null) return false;
+            float seconds = _animator.LandingSeconds;
+            LandingHang hang = look.Hang;
+            float faceCamera = _animator.LandingPose.FaceCamera01;
+            if (!_landHold.TryDrawLanding(GameServices.Config, figure, seconds, tip, _landFrom, _landFromSet,
+                                          in hang, faceCamera, out Vector2 mouth, out bool onLine))
+                return false;
+            LandedOnLine = onLine;
+            if (onLine)
+            {
+                far = mouth;
+                settle01 = 0f;
+                return true;
+            }
+            float sinceTake = seconds - look.LandTakeSeconds;
+            far = RodPresenterMath.UnhookedLineEnd(mouth, tip, sinceTake, look.LandUnhookSeconds, look.LandUnhookTailM);
+            settle01 = look.CastSettleSeconds > 0f ? Mathf.Clamp01(sinceTake / look.CastSettleSeconds) : 1f;
+            return true;
         }
 
         // ---- ripples + splash ------------------------------------------------------------------------
 
         private void RenderRipple(Vector2 entry)
         {
+            if (DrawsRipples)
+            {
+                // With the look: one ring born where the line enters the water at each whole ring of the
+                // sink (a literal depth count), left there to play out.
+                _rippleSr.enabled = false;
+                if (_s.RigDepthM <= 0f) { _lastSinkRing = int.MinValue; return; }
+                int ring = Mathf.FloorToInt(RodLineMath.SinkRipplePhase(_s.RigDepthM, _ripplesPerMeter));
+                if (ring == _lastSinkRing) return;
+                _lastSinkRing = ring;
+                EnsureRings(RodLook);
+                _rings.Birth(entry, _rippleClock);
+                return;
+            }
             if (_rippleSprite == null || _s.RigDepthM <= 0f) { _rippleSr.enabled = false; return; }
 
             float phase = RodLineMath.SinkRipplePhase(_s.RigDepthM, _ripplesPerMeter);
@@ -1073,9 +1295,65 @@ namespace HiddenHarbours.Player
             _rippleSr.enabled = true;
         }
 
+        /// <summary>The look's ring slots and their renderers, made once (and again only if the look's count changes).</summary>
+        private void EnsureRings(PlayerRodLookDef look)
+        {
+            int n = Mathf.Max(1, look.RippleCount);
+            if (_rings != null && _rings.Capacity == n) return;
+            _rings = new SurfaceRippleTrail(n);
+            int had = _ringSrs != null ? _ringSrs.Length : 0;
+            if (had < n)
+            {
+                System.Array.Resize(ref _ringSrs, n);
+                for (int i = had; i < n; i++) _ringSrs[i] = MakeChild("SurfaceRipple" + i, _rippleSortingOrder);
+            }
+        }
+
+        /// <summary>
+        /// Draw every ring still on the water: the look's ring frames from <see cref="PlayerRodLookDef.RippleFirstFrame"/>
+        /// on, each on the point it was born at, on the sheet's pixel grid, unscaled and unturned (whole game pixels).
+        /// </summary>
+        private void RenderRings()
+        {
+            if (_ringSrs == null) return;
+            PlayerRodLookDef look = RodLook;
+            bool draws = _rings != null && look != null && look.DrawsRipples;
+            Sprite[] frames = draws ? look.SplashFrames : null;
+            int first = draws ? look.RippleFirstFrame : 0;
+            int count = draws ? frames.Length - first : 0;
+            float spf = draws ? 1f / look.RippleFps : 1f;
+            for (int i = 0; i < _ringSrs.Length; i++)
+            {
+                SpriteRenderer sr = _ringSrs[i];
+                if (sr == null) continue;
+                if (!draws || i >= _rings.Capacity || !_rings.TryGet(i, _rippleClock, spf, count, out Vector2 at, out int f)
+                    || frames[first + f] == null)
+                {
+                    sr.enabled = false;
+                    continue;
+                }
+                Sprite sprite = frames[first + f];
+                Vector2 snapped = RodPresenterMath.SnapToArtGrid(at, sprite.pixelsPerUnit);
+                sr.transform.SetPositionAndRotation(new Vector3(snapped.x, snapped.y, 0f), Quaternion.identity);
+                sr.transform.localScale = Vector3.one;
+                sr.sprite = sprite;
+                sr.color = Color.white;
+                if (sr.sortingOrder != _rippleSortingOrder) sr.sortingOrder = _rippleSortingOrder;
+                sr.enabled = true;
+            }
+        }
+
+        private void HideRings()
+        {
+            _rings?.Clear();
+            _lastSinkRing = int.MinValue;
+            if (_ringSrs == null) return;
+            foreach (SpriteRenderer sr in _ringSrs) if (sr != null) sr.enabled = false;
+        }
+
         private void SplashAt(Vector2 pos, int firstFrame = 0)
         {
-            if (_splash != null && _splash.Begin(pos, _splashFrames, firstFrame)) _splashClock = 0f;
+            if (_splash != null && _splash.Begin(pos, SplashFrames, firstFrame)) _splashClock = 0f;
         }
 
         private void RenderSplash()
@@ -1086,7 +1364,8 @@ namespace HiddenHarbours.Player
             int splashOrder = sorted
                 ? EffectSorting.RodSplashOrder(_playerSr.sortingOrder, _splash.Position.y - transform.position.y)
                 : 0;
-            _splash.Render(_splashClock, _splashFrames, _splashFps, sorted, splashOrder);
+            // The look's splash is the current water's, put on its sheet's pixel grid as the angler's is.
+            _splash.Render(_splashClock, SplashFrames, SplashFps, sorted, splashOrder, onArtGrid: LookSplash);
         }
 
         // ---- plumbing --------------------------------------------------------------------------------
@@ -1115,6 +1394,7 @@ namespace HiddenHarbours.Player
         {
             HideInteraction();
             _splash?.Hide();
+            HideRings();
         }
 
         private SpriteRenderer MakeChild(string childName, int order)

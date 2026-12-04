@@ -326,7 +326,15 @@ namespace HiddenHarbours.App
         {
             TrapDef trap = _def.Trap;
             if (trap == null || trap.SplashBurstFrames == null || trap.SplashBurstFrames.Length == 0) return;
-            Vector2 at = _inHand.transform.position;   // where the hand let go, in the world
+            // Where it went in: over the side from the hauler by the return's reach, clear of her hull, on the
+            // water her picture is drawn on. Not wherever the hand is drawn this frame: by now the hand may already hold the next animal
+            // at the rail, which put the splash on her deck.
+            Transform hull = _hull.transform;
+            Vector2 hauler = hull.TransformPoint(new Vector3(_def.HaulerLocalMeters.x, _def.HaulerLocalMeters.y, 0f));
+            Vector2 overTheSide = hull.right * (_def.HaulerLocalMeters.x < 0f ? -1f : 1f);
+            Vector2 at = WaterBreak.OnTheWaterBeside(hull,
+                WaterBreak.BesideTheHauler(hauler, overTheSide, _def.ReturnOverTheSideMeters), overTheSide,
+                _def.HaulBreakClearMeters);
             TrapSplashFx.Play(trap.SplashBurstFrames, trap.SplashBurstFps, at);
         }
 

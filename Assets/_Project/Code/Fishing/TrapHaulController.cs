@@ -129,6 +129,15 @@ namespace HiddenHarbours.Fishing
                  "the hauler's hands. X is applied TOWARD the buoy's side (the sprite faces the pot and the " +
                  "rope leaves on that side), Y straight up. Tune to land the rope in the drawn fists.")]
         [SerializeField] private Vector2 _ropeHandOffset = new Vector2(0.35f, 0.9f);
+        [Tooltip("How far out from the hauler (m, along the rope toward the buoy) the pot breaks the water at " +
+                 "haul-end: the splash goes there, on the water beside the hull, not out at the buoy and never on " +
+                 "the deck or over him. Measured from the rope anchor's feet when one is wired, else the rail. " +
+                 "0 = at the hauler. Visual only.")]
+        [Min(0f)][SerializeField] private float _haulBreakOutM = 1.2f;
+        [Tooltip("How far clear of her hull's outline (metres) that splash is kept: a break-out that would land on " +
+                 "her deck (a buoy off her bow or stern, the hauler mid-deck) is pushed along the rope until it is " +
+                 "this far off her side. Visual only.")]
+        [Min(0f)][SerializeField] private float _haulBreakClearM = 0.2f;
 
         // Wave field: GameConfig.WaveField via GameServices (ADR 0018 §(5)) — the hauled pot rides the
         // same sea as the boat it is being hauled onto.
@@ -398,13 +407,13 @@ namespace HiddenHarbours.Fishing
             HideRope();
             if (trap == null) { Publish(TrapHaulPhase.Idle, false); return; }
 
-            // She breaks the surface — the owner's painted haul-break burst at the buoy, whatever the
-            // outcome (aboard, instant-land, or up empty: the pot physically surfaced either way). Purely
+            // She breaks the surface — the haul-break burst on the water beside the hull at the hauler, whatever
+            // the outcome (aboard, instant-land, or up empty: the pot physically surfaced either way). Purely
             // cosmetic and data-driven (TrapDef.SplashBurstFrames; empty slot = no splash), played BEFORE
             // the landing path can remove the trap object.
             if (trap.Trap != null)
                 TrapSplashFx.Play(trap.Trap.SplashBurstFrames, trap.Trap.SplashBurstFps,
-                                  trap.transform.position);
+                                  HaulBreakPoint(trap.transform.position));
 
             EnsureHold();
             CatchContext ctx = BuildContext();
@@ -433,6 +442,18 @@ namespace HiddenHarbours.Fishing
                 Debug.Log("[TrapHaul] Up she comes — empty. Not ready yet (or no room aboard). Left her to soak.");
             }
             ResetHaulState();
+        }
+
+        /// <summary>Where a pot whose buoy is at <paramref name="buoy"/> breaks the water at haul-end: out from the
+        /// hauler (the rope anchor's feet when wired, else the rail) toward the buoy by the break-out distance
+        /// (<see cref="WaterBreak.BesideTheHauler"/>), kept clear of her hull and drawn on the water her picture is
+        /// drawn on at this tide (<see cref="WaterBreak.OnTheWaterBeside"/>). Public so a test can hold it to the
+        /// splash.</summary>
+        public Vector2 HaulBreakPoint(Vector2 buoy)
+        {
+            Vector2 hauler = _ropeAnchor != null ? (Vector2)_ropeAnchor.position : (Vector2)Rail.position;
+            return WaterBreak.OnTheWaterBeside(Rail, WaterBreak.BesideTheHauler(hauler, buoy - hauler, _haulBreakOutM),
+                                               buoy - hauler, _haulBreakClearM);
         }
 
         private void ResetHaulState()
