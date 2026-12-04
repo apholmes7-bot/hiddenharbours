@@ -40,7 +40,8 @@
      "colour": "#ffcf86",
      "reachM": 3.2,
      "intensity": 0.55,
-     "when": "dusk"
+     "when": "dusk",
+     "castsShadows": true
     }
    ],
    "anchors": {
@@ -91,7 +92,8 @@
      "colour": "#ffcf86",
      "reachM": 3.2,
      "intensity": 0.55,
-     "when": "dusk"
+     "when": "dusk",
+     "castsShadows": true
     }
    ],
    "anchors": {
@@ -142,7 +144,8 @@
      "colour": "#ffcf86",
      "reachM": 3.2,
      "intensity": 0.55,
-     "when": "dusk"
+     "when": "dusk",
+     "castsShadows": true
     }
    ],
    "anchors": {
@@ -193,7 +196,8 @@
      "colour": "#ffcf86",
      "reachM": 3.2,
      "intensity": 0.55,
-     "when": "dusk"
+     "when": "dusk",
+     "castsShadows": true
     }
    ],
    "anchors": {
@@ -244,7 +248,8 @@
      "colour": "#ffcf86",
      "reachM": 3.2,
      "intensity": 0.55,
-     "when": "dusk"
+     "when": "dusk",
+     "castsShadows": true
     }
    ],
    "anchors": {
@@ -295,7 +300,8 @@
      "colour": "#ffcf86",
      "reachM": 3.2,
      "intensity": 0.55,
-     "when": "dusk"
+     "when": "dusk",
+     "castsShadows": true
     }
    ],
    "anchors": {

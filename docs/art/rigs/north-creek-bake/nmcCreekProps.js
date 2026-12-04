@@ -228,8 +228,8 @@
       case 'dockBench': g.anchors.seat = [0, r2(d.d / 2 - 0.2), d.seatZ]; g.anchors.stand = [0, r2(-d.d / 2 - 0.45), 0]; break;
       case 'gardenBed': g.walk = 'none'; g.collider = null; break;
       case 'hoop': g.collider = boxOf([-d.baseW / 2, d.baseW / 2, d.poleN - 0.25, d.poleN - 0.25 + d.baseD]); g.sortN = r2(d.poleN - 0.25); g.anchors.rim = [0, -0.29, d.rimZ]; g.anchors.shoot = [0, -2.4, 0]; break;
-      case 'lampPost': g.collider = boxOf([-0.11, 0.11, -0.11, 0.11]); g.sortN = -0.11; g.lights.push({ at: [0, 0, r2(d.h - 0.2)], colour: '#ffcf86', reachM: d.reach, intensity: d.intensity, when: 'dusk' }); break;
-      case 'lawnRing': g.collider = boxOf([-d.bowlR, d.bowlR, -d.bowlR, d.bowlR]); g.sortN = r2(-d.bowlR); g.lights.push({ at: [0, 0, r2(d.bowlZ + 0.3)], colour: '#ff9a4a', reachM: 3.2, intensity: 0.5, when: 'dusk' });
+      case 'lampPost': g.collider = boxOf([-0.11, 0.11, -0.11, 0.11]); g.sortN = -0.11; g.lights.push({ at: [0, 0, r2(d.h - 0.2)], colour: '#ffcf86', reachM: d.reach, intensity: d.intensity, when: 'dusk', castsShadows: true }); break;
+      case 'lawnRing': g.collider = boxOf([-d.bowlR, d.bowlR, -d.bowlR, d.bowlR]); g.sortN = r2(-d.bowlR); g.lights.push({ at: [0, 0, r2(d.bowlZ + 0.3)], colour: '#ff9a4a', reachM: 3.2, intensity: 0.5, when: 'dusk', castsShadows: true });
         g.anchors.seats = [[0, d.ring, 0.28, 'S'], [d.ring, 0, 0.28, 'W'], [0, -d.ring, 0.28, 'N'], [-d.ring, 0, 0.28, 'E']]; g.anchors.fire = [0, 0, d.bowlZ]; break;
       case 'mailbox': g.collider = boxOf(o.style === 'stone' ? [-0.26, 0.26, -0.22, 0.22] : [-0.08, 0.08, -0.08, 0.08]); g.sortN = o.style === 'stone' ? -0.22 : -0.08; g.anchors.interact = [0, -0.7, 0]; break;
       case 'paddleboards': g.collider = boxOf([-d.w / 2 - 0.05, d.w / 2 + 0.05, -d.d / 2, d.d / 2]); break;

@@ -4,7 +4,7 @@
  "note": "The north creek’s pieces as sprites, baked by node from the rig sources. Nothing here is placed in the scene.",
  "record": {
   "file": "Assets/_Project/Data/KeyScenes/KeyScene_nmc_north_creek.asset",
-  "sha256Lf": "0eba46708b0e0fe50573174f03823d7ba36742eeab8b985199020895e6fb1d17",
+  "sha256Lf": "fe0f93202fc60cba05a7cd8e4d7ad45d98d577bd8c9d980b366a20778896ef49",
   "pieces": 53
  },
  "kit": {
@@ -35,7 +35,7 @@
    },
    {
     "path": "docs/art/rigs/north-creek-bake/nmcCreekProps.js",
-    "sha256Lf": "5cf66b6a1afb9ce083fd231d6ffd2187636f31c0cf4e72038006d0002a67dca8"
+    "sha256Lf": "cd0bf7ba21f3f273c5c1cacc30032ad11e57d546daec618fa448c2c0c34a947c"
    }
   ]
  },

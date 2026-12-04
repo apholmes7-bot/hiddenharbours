@@ -4,7 +4,7 @@
  "note": "The campground’s pieces as sprites, baked by node from the rig sources. Nothing here is placed in the scene.",
  "record": {
   "file": "Assets/_Project/Data/KeyScenes/KeyScene_nmc_campground.asset",
-  "sha256Lf": "2a6b7c672bc0055ac873e9eabed98f5371be801819fb65ab527c13471ed17421",
+  "sha256Lf": "b73c9ea0deab63ae992cb4bfc97aa4920e2fa3263ef30dd598cdb639b8768737",
   "pieces": 178
  },
  "kit": {
@@ -31,7 +31,7 @@
    },
    {
     "path": "docs/art/rigs/campground/nmcCampKit.js",
-    "sha256Lf": "a7b3c31a4e0f3846daa6d7048edf432ae6054b79fa00962aeccc8e853df304ce"
+    "sha256Lf": "8a925ea18871df15e5f389c469e2b992ae34f5ac956e83b3b2afa8fcd2a2f92f"
    },
    {
     "path": "docs/art/rigs/camper-iso-kit/camperIsoRig.js",

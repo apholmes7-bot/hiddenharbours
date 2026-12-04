@@ -303,7 +303,7 @@
 
   // ---- the kinds' labels and feet ---------------------------------------------------------------------------------------------------------------
   const r2 = (v) => Math.round(v * 100) / 100, bx = (a) => a.map(r2);
-  function gameplay(kind, o) { o = o || {}; if (!DIM[kind]) return null; const D = DIM[kind](o), light = (at, colour, reachM, intensity) => ({ at: bx(at), colour, reachM, intensity, when: 'dusk' }); let g;
+  function gameplay(kind, o) { o = o || {}; if (!DIM[kind]) return null; const D = DIM[kind](o), light = (at, colour, reachM, intensity) => ({ at: bx(at), colour, reachM, intensity, when: 'dusk', castsShadows: true }); let g;
     if (kind === 'boxCamper') { const body = [-D.L / 2, D.L / 2 + D.nose, -D.hw, D.hw]; g = { foot: [-D.L / 2 - 0.12, D.L / 2 + D.nose + D.tongue + 0.14, -D.hw - 2.3, D.hw], walk: 'solid', collider: { shape: 'box', box: bx(body) }, sortN: -D.hw, lights: [light([D.eD, -D.hw - 0.47, D.zLamp], WARM, 3.2, 0.55)], anchors: { door: [D.eD, -D.hw, D.zf], hitch: [D.L / 2 + D.nose + D.tongue, 0, D.zf - 0.06] } }; }
     else if (kind === 'fifthWheel') g = { foot: [D.e0 - 0.12, D.e1, -D.hw - 2.5, D.hw + 0.55], walk: 'solid', collider: { shape: 'box', box: bx([D.e0, D.e1, -D.hw, D.hw + 0.55]) }, sortN: -D.hw, lights: [light([D.eD, -D.hw - 0.47, D.zLamp], WARM, 3.2, 0.55)], anchors: { door: [D.eD, -D.hw, D.zf], hitch: [D.eNeck + 1.1, 0, D.zNeck - 0.35] } };
     else if (kind === 'popup') { const x = D.L / 2 + D.bunk; g = { foot: [-x, x + D.tongue + 0.14, -D.hw - 1.94, D.hw + 0.2], walk: 'solid', collider: { shape: 'box', box: bx([-x, x, -D.hw, D.hw]) }, sortN: -D.hw, lights: [light([D.eD, -D.hw - 0.47, D.zLamp], WARM, 3.2, 0.55)], anchors: { door: [D.eD, -D.hw, D.zf], hitch: [x + D.tongue, 0, D.zf - 0.04] } }; }

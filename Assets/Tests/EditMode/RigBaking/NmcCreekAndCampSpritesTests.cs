@@ -209,13 +209,19 @@ namespace HiddenHarbours.Tests.RigBaking
         }
 
         [Test]
-        public void BothScenesStayUnplaced_UntilTheirPlacementStepLands()
+        public void BothScenesArePlaced_EveryBakedRowStands()
         {
             foreach (var s in Scenes)
             {
-                string text = File.ReadAllText(Records + s.Record, Encoding.UTF8);
-                Assert.That(Regex.IsMatch(text, @"^  Placed: 0\s*$", RegexOptions.Multiline), Is.True,
-                    s.Scene + " was turned on: this fixture's art is baked but the scene step that places it is a separate change");
+                string text = File.ReadAllText(Records + s.Record, Encoding.UTF8).Replace("\r\n", "\n");
+                Assert.That(Regex.IsMatch(text, @"^  Placed: 1$", RegexOptions.Multiline), Is.True,
+                    s.Scene + " is not turned on: the key scene pieces step (21) places it from its record");
+                Match list = Regex.Match(text, @"^  PlacementIds:\n((?:  - [^\n]+\n?)*)", RegexOptions.Multiline);
+                Assert.That(list.Success, Is.True, s.Scene + " has no PlacementIds: apply the key scene pieces step");
+                string[] placed = Regex.Matches(list.Groups[1].Value, @"^  - (\S+)$", RegexOptions.Multiline).Cast<Match>().Select(x => x.Groups[1].Value).ToArray();
+                ManifestFile m = Load(s);
+                Assert.That(placed, Is.EquivalentTo(m.placements.Select(p => p.id)),
+                    s.Scene + ": the placed rows are not the baked rows (re-apply the key scene pieces step)");
             }
         }
     }

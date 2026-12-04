@@ -28,7 +28,8 @@
      "colour": "#f6f0dc",
      "reachM": 9,
      "intensity": 0.7,
-     "when": "dusk"
+     "when": "dusk",
+     "castsShadows": true
     },
     {
      "at": [
@@ -39,7 +40,8 @@
      "colour": "#f6f0dc",
      "reachM": 9,
      "intensity": 0.7,
-     "when": "dusk"
+     "when": "dusk",
+     "castsShadows": true
     },
     {
      "at": [
@@ -50,7 +52,8 @@
      "colour": "#f6f0dc",
      "reachM": 9,
      "intensity": 0.7,
-     "when": "dusk"
+     "when": "dusk",
+     "castsShadows": true
     },
     {
      "at": [
@@ -61,7 +64,8 @@
      "colour": "#f6f0dc",
      "reachM": 9,
      "intensity": 0.7,
-     "when": "dusk"
+     "when": "dusk",
+     "castsShadows": true
     }
    ],
    "anchors": {
