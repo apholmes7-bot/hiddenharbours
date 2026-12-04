@@ -112,6 +112,9 @@ namespace HiddenHarbours.Tests.PlayMode
 
             yield return Shoot("r2-4-aboard-at-the-berth-daylight.png", today.ReturnSeconds + 5.0, player, ride);
             Assert.AreEqual(NpcPotBoatStage.AtBerth, today.PoseAt(today.ReturnSeconds + 5.0).Stage);
+            // A plate leaves engine time frozen (the stage's FrameOn, law 1) and the hop plays on engine time:
+            // run it again or he hangs mid-hop.
+            Time.timeScale = 1f;
             Assert.IsTrue(ride.TryStepAshore(), "he could not step off at home");
             until = Time.realtimeSinceStartup + StepTimeoutSeconds;
             while (ride.IsRiding && Time.realtimeSinceStartup < until) yield return null;
