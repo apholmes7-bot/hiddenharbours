@@ -1,0 +1,190 @@
+{
+ "schema": "hidden-harbours/nmc-missing-building@1",
+ "generatedBy": "NmcMissingBuildings 1.0",
+ "key": "walkup",
+ "id": "structure.nmc_plaza_walkup",
+ "name": "The walk-up",
+ "defType": "SetPieceDef",
+ "scene": "keyscene.nmc_plaza",
+ "record": {
+  "rowDir": 4,
+  "kit": "WalkupIso, its walkup8 preset",
+  "at": [
+   -240.9,
+   27.56
+  ],
+  "footprintM": [
+   22.6,
+   18.9
+  ],
+  "defType": "BuildingDef"
+ },
+ "replaces": null,
+ "rendered": {
+  "kind": "mb_walkup",
+  "renderDir": 4,
+  "options": {},
+  "ppu": 32,
+  "elevationDeg": 40,
+  "look": "lib/look.cjs: flatten, unify, courses, letters, warm glass, despeckle"
+ },
+ "sprite": {
+  "file": "NmcMissing_walkup.png",
+  "glow": "NmcMissing_walkup_glow.png",
+  "w": 832,
+  "h": 598,
+  "sizeM": [
+   26,
+   18.688
+  ],
+  "pivotPx": [
+   367,
+   595
+  ],
+  "pivotUnity": [
+   0.441106,
+   0.005017
+  ]
+ },
+ "units": "metres from the pivot (the foot point: the row\u2019s At on the ground): +x east, +y north, +z up, as the row shows the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "sizeM": {
+  "w": 22.6,
+  "d": 18.9,
+  "h": 7.97,
+  "floor": 0.45
+ },
+ "bounds": {
+  "x": [
+   -11.4,
+   14.48
+  ],
+  "y": [
+   0.04,
+   20.54
+  ],
+  "z": [
+   0,
+   8.93
+  ]
+ },
+ "blocks": [
+  [
+   [
+    -11.3,
+    1.54
+   ],
+   [
+    11.3,
+    1.54
+   ],
+   [
+    11.3,
+    20.44
+   ],
+   [
+    -11.3,
+    20.44
+   ]
+  ],
+  [
+   [
+    11.3,
+    8.2
+   ],
+   [
+    14.28,
+    8.2
+   ],
+   [
+    14.28,
+    12.6
+   ],
+   [
+    11.3,
+    12.6
+   ]
+  ],
+  [
+   [
+    7.49,
+    0.04
+   ],
+   [
+    9.69,
+    0.04
+   ],
+   [
+    9.69,
+    1.54
+   ],
+   [
+    7.49,
+    1.54
+   ]
+  ]
+ ],
+ "sortLine": {
+  "y": 1.54,
+  "px": 563,
+  "note": "a figure north of this line (above it on screen) is drawn behind the piece"
+ },
+ "lights": [
+  {
+   "at": [
+    7.44,
+    1.29,
+    2.3
+   ],
+   "kind": "lamp",
+   "over": null,
+   "when": "dusk to dawn"
+  },
+  {
+   "at": [
+    9.74,
+    1.29,
+    2.3
+   ],
+   "kind": "lamp",
+   "over": null,
+   "when": "dusk to dawn"
+  },
+  {
+   "at": [
+    11.35,
+    8.65,
+    8.75
+   ],
+   "kind": "lamp",
+   "over": null,
+   "when": "dusk to dawn"
+  }
+ ],
+ "doors": [
+  {
+   "id": "door.walkup",
+   "verb": "enter",
+   "at": [
+    8.59,
+    1.54,
+    0.75
+   ],
+   "stand": [
+    8.59,
+    0.74
+   ]
+  }
+ ],
+ "words": [],
+ "panes": {
+  "lit": 8,
+  "unlit": 2,
+  "curtained": 0,
+  "blinds": 6,
+  "cafeCurtains": 0
+ }
+}
