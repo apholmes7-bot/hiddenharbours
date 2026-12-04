@@ -945,6 +945,25 @@ again.
   Subscribed on enable, unsubscribed on disable, event-time only
   (`GiftRefreshesContainerPicturesTests`).
 
+### 5.8 As built: relationships grow and are saved (relationships slice 2, owner 2026-12-04)
+
+"Yes build relationships properly, save change is fine." What shipped (ADR 0067):
+
+- **The day applies.** At each midnight (`DayStarted`) `RelationshipDays` applies the day's recorded events,
+  so a stage crossing is announced as `RelationshipStageChanged` the morning after. No clock, no dice.
+- **Talk counts.** Every Talk with a person records `Talked`, player to her. The rule row on the relationship
+  config makes it count once a day however often he talks: 1 point a day, so **ten days of talking to the same
+  person makes her an Acquaintance** (from 10), 35 a Friend and 70 Close by talk alone. Gifts (5.4) now move
+  too, on top: a loved gift is worth eight days of talk. Missed days only delay; nothing decays (5.1).
+- **Saved since v29.** The strengths of every pair go in the save after each midnight and are laid over the
+  shipped seeds on load. A save from before v29 loads everyone as seeded. Today's talk and gifts are applied
+  at midnight, so a sleep (the save) carries them and a quit in the middle of a day loses that day's.
+- **Still nothing on screen.** No number, bar or heart (the 2026-11-14 ruling). The first reader of a stage
+  is the tavern's stair gate (its own branch); talk, routines and prices do not yet change with a stage.
+- **Still owed:** the other event kinds (worked together, shared employer restored, custom given and
+  diverted, introduced) are raised by nothing yet; helping with work and questlines (5.3) have no hook; town
+  standing (5.2) is not built.
+
 ---
 
 ## 6. Dialogue approach (high level)

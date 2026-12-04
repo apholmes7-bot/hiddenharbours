@@ -530,7 +530,8 @@ namespace HiddenHarbours.Core
         /// crew system, the cannery, the shops, talk and routines never reference each other (rule 4). Never
         /// null: a default <see cref="RelationshipService"/> over the shipped <see cref="RelationshipTieDef"/>s
         /// and <see cref="RelationshipConfig"/> is made on first read; a test assigns its own. Cleared by
-        /// <see cref="Reset"/>. In memory only until relationships slice 2 adds it to the save.
+        /// <see cref="Reset"/>. Saved since v29 (relationships slice 2): <see cref="RelationshipDays"/> applies
+        /// each day and binds the default service's strengths to the save.
         /// FLAG lead-architect: new Core contract (relationships).
         /// </summary>
         public static IRelationshipService Relationships

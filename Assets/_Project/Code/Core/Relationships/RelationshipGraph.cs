@@ -169,13 +169,13 @@ namespace HiddenHarbours.Core
             return changes;
         }
 
-        // ---- PERSISTENCE SEAM (relationships slice 2) ------------------------------------------------
+        // ---- PERSISTENCE SEAM (relationships slice 2, save v29) ----------------------------------------
         // Strengths are shaped by the player's actions, so unlike tide and weather they must be SAVED.
-        // Slice 1 keeps them in memory only (the next save version is taken by another change). Slice 2
-        // adds a list of RelationshipPairState to SaveData with a migration, writes Snapshot() on save and
-        // calls Restore() on load. Pending events are not part of the seam: apply the day before saving.
+        // SaveData.RelationshipPairs holds them; RelationshipDays writes Snapshot() after each midnight's
+        // ApplyDay and, on load, RelationshipService lays the saved rows over the seeds through Restore().
+        // Pending events are not part of the seam: they are applied at the next midnight.
 
-        /// <summary>Every stored pair, in ordinal pair order. For the save (slice 2) and tests.</summary>
+        /// <summary>Every stored pair, in ordinal pair order. For the save (v29) and tests.</summary>
         public List<RelationshipPairState> Snapshot()
         {
             var keys = new List<PairKey>(_strengths.Keys);
