@@ -593,7 +593,7 @@ All data-driven, behind Core seams:
   — so the #193 haul→deck→re-set cycle is stock-neutral by construction (see ADR 0020 addendum).
   Fishing gates the fresh T-set on that derivation (`PlaceResult.NoPotStock`, cozy toast: *"No spare
   pots aboard — the shipwright sells them"*) without referencing Economy.
-- **The cozy starter kit (`GameConfig.StarterPotKit`, default 2 lobster + 1 crab):** granted once per
+- **The cozy starter kit (`GameConfig.StarterPotKit`, default 1 crab pot; since 2026-12-04 no lobster pots, which come from Basil Samson once the dory is mended, see `limited-licences-and-crewing.md` 5.1):** granted once per
   game, flag-guarded (`StartingPots`, the `StartingGear`/`StartingBait` pattern) — new games and
   pre-update saves alike start playable; every further pot is bought. Owner-tunable on the config
   asset, no code, no scene rebuild.

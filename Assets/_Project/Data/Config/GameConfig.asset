@@ -619,8 +619,6 @@ MonoBehaviour:
     LowFuelFraction: 0.15
     NewBoatArrivesFull: 1
   StarterPotKit:
-  - TrapDefId: trap.lobster
-    Count: 2
   - TrapDefId: trap.crab
     Count: 1
   PlayerZoom:
