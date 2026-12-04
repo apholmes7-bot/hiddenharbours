@@ -1,0 +1,67 @@
+{
+  "note": "Written by docs/art/st-peters-tavern/make_tavern_rooms.py. Pivots are Unity's (bottom-left, normalised); each anchor is the world point (metres from its storey's ground centre) the pivot stands on.",
+  "ppm": 32,
+  "pieces": [
+    {
+      "w": 5,
+      "h": 146,
+      "pivotX": 0.528,
+      "pivotY": 0.413425,
+      "stem": "TavernRoom_Partition",
+      "storey": 0,
+      "anchorX": 3.02,
+      "anchorY": 1.73
+    },
+    {
+      "w": 24,
+      "h": 160,
+      "pivotX": 0.501667,
+      "pivotY": 0.50275,
+      "stem": "TavernRoom_Stair",
+      "storey": 0,
+      "anchorX": 5.345,
+      "anchorY": 1.92
+    },
+    {
+      "w": 25,
+      "h": 103,
+      "pivotX": 0.4816,
+      "pivotY": 0.004272,
+      "stem": "TavernRoom_Stairwell",
+      "storey": 1,
+      "anchorX": 5.345,
+      "anchorY": -0.58
+    },
+    {
+      "w": 56,
+      "h": 94,
+      "pivotX": 0.913571,
+      "pivotY": 0.004681,
+      "stem": "TavernRoom_Closet",
+      "storey": 1,
+      "anchorX": -4.12,
+      "anchorY": 0.92
+    }
+  ],
+  "deliveryDoorBox": [
+    385,
+    412,
+    429,
+    488
+  ],
+  "geometry": {
+    "partitionX0": 2.87,
+    "partitionX1": 3.17,
+    "partitionDoorY0": 1.73,
+    "stairX0": 4.97,
+    "stairX1": 5.72,
+    "stairY0": -0.58,
+    "stairY1": 1.92,
+    "closetX0": -4.27,
+    "closetX1": -3.97,
+    "closetFrontY0": 0.92,
+    "closetFrontY1": 1.11,
+    "closetDoorY0": 1.56,
+    "closetDoorY1": 2.07
+  }
+}

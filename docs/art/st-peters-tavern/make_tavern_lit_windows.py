@@ -26,6 +26,9 @@ LIT = (238, 196, 122, 255)       # the round-4 lit-pane colour
 # at 423..450, the lamppost's lantern at 498..501. The wall between the two storeys (the hood and the name board) has
 # no glass, so any row in 382..422 splits them; the middle is used.
 SPLIT_ROW = 400
+# Round 5: the ground floor's east window is the backroom's delivery door now (make_tavern_rooms.py draws it over the
+# window), so its panes are left dark: the columns of make_tavern_rooms.WINDOW_PATCH.
+DELIVERY_COLUMNS = (393, 429)
 
 
 def main():
@@ -43,7 +46,7 @@ def main():
                 continue
             if y < SPLIT_ROW:
                 upper.putpixel((x, y), LIT); counts[1] += 1
-            else:
+            elif not DELIVERY_COLUMNS[0] <= x < DELIVERY_COLUMNS[1]:
                 ground.putpixel((x, y), LIT); counts[0] += 1
     if not counts[0] or not counts[1]:
         raise SystemExit(f"expected lit texels on both storeys, found ground {counts[0]}, upper {counts[1]}")
