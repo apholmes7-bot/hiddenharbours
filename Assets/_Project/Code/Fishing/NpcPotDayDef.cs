@@ -28,6 +28,11 @@ namespace HiddenHarbours.Fishing
         [Tooltip("The region scene this boat works from. The day runs only while that scene is loaded.")]
         public string RegionSceneName = "NineMileCreek";
 
+        [Tooltip("The open season she fishes under (one FishingSeasonDef: her water's own lobster season). On a " +
+                 "closed day she stays at her berth and her pots are ashore; on the first open day she carries " +
+                 "them out and sets them. Empty = she fishes every day of the year.")]
+        public FishingSeasonDef Season;
+
         [Tooltip("The pot she fishes: its soak, capacity, depth range, sprites and splash.")]
         public TrapDef Trap;
 

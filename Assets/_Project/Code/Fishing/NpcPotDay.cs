@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using HiddenHarbours.Core;
 using UnityEngine;
 
 namespace HiddenHarbours.Fishing
@@ -38,6 +39,8 @@ namespace HiddenHarbours.Fishing
         Aboard,
         /// <summary>Going down again at today's position.</summary>
         Setting,
+        /// <summary>Out of the water: her season is closed, or it is setting day and the pot is still aboard.</summary>
+        Ashore,
     }
 
     /// <summary>The boat at one instant: a lookup on the day's track, never an integration.</summary>
@@ -124,6 +127,10 @@ namespace HiddenHarbours.Fishing
         private float _berthHeading;
 
         public int DayIndex { get; private set; }
+        /// <summary>False on a day her season is closed: she stays at her berth and her pots are ashore.</summary>
+        public bool Fishing { get; private set; } = true;
+        /// <summary>True on the first open day after a closed one: she carries the pots out and only sets them.</summary>
+        public bool SettingDay { get; private set; }
         /// <summary>Clock second the day begins.</summary>
         public double DayStartSeconds { get; private set; }
         /// <summary>Clock second she casts off.</summary>
@@ -211,13 +218,44 @@ namespace HiddenHarbours.Fishing
         /// <summary>The stable instance id of an NPC pot, for the catch maths. Never a player pot's id.</summary>
         public static string PotInstanceId(NpcPotDayDef def, int potIndex) => "npc." + def.Id + "." + potIndex;
 
-        /// <summary>Builds the day. Call <see cref="Problem"/> first; a Def with a problem gives a day at the berth.</summary>
+        /// <summary>
+        /// Whether her season is open on day <paramref name="dayIndex"/>: a pure read of the calendar
+        /// (<see cref="GameCalendar.AtDay"/>) against her <see cref="NpcPotDayDef.Season"/>. No season = every day.
+        /// </summary>
+        public static bool FishesOn(NpcPotDayDef def, int dayIndex, int daysPerSeason, int startDayOfYear)
+        {
+            if (def == null || def.Season == null) return true;
+            CalendarDate date = GameCalendar.AtDay(dayIndex, daysPerSeason, startDayOfYear);
+            return FishingSeasonMath.IsOpen(def.Season, new SeasonDate(date.Season, date.DayOfSeason, daysPerSeason));
+        }
+
+        /// <summary>Builds the day. Call <see cref="Problem"/> first; a Def with a problem gives a day at the berth.
+        /// Reads no season: every day is a working day (see the calendar overload).</summary>
         public static NpcPotDay Build(NpcPotDayDef def, int worldSeed, int dayIndex, double secondsPerDay)
+            => Build(def, worldSeed, dayIndex, secondsPerDay, fishing: true, settingDay: false);
+
+        /// <summary>
+        /// Builds the day under her season (<see cref="FishesOn"/>): a closed day is a day at the berth with
+        /// her pots ashore, and the first open day after a closed one is setting day. A Def with no season
+        /// builds exactly the day the plain overload does.
+        /// </summary>
+        public static NpcPotDay Build(NpcPotDayDef def, int worldSeed, int dayIndex, double secondsPerDay,
+                                      int daysPerSeason, int startDayOfYear)
+        {
+            bool open = FishesOn(def, dayIndex, daysPerSeason, startDayOfYear);
+            bool openYesterday = FishesOn(def, dayIndex - 1, daysPerSeason, startDayOfYear);
+            return Build(def, worldSeed, dayIndex, secondsPerDay, open, open && !openYesterday);
+        }
+
+        private static NpcPotDay Build(NpcPotDayDef def, int worldSeed, int dayIndex, double secondsPerDay,
+                                       bool fishing, bool settingDay)
         {
             var day = new NpcPotDay
             {
                 DayIndex = dayIndex,
                 DayStartSeconds = dayIndex * secondsPerDay,
+                Fishing = fishing,
+                SettingDay = settingDay,
             };
             if (Problem(def) != null)
             {
@@ -235,6 +273,19 @@ namespace HiddenHarbours.Fishing
             day.HaulEnd = new double[n];
             day.SetStart = new double[n];
             day.SetEnd = new double[n];
+
+            if (!fishing)
+            {
+                // Closed: she never casts off. The arrays keep their length so a pot can still be asked about
+                // (it answers Ashore), and every time is the day's start.
+                for (int i = 0; i < n; i++)
+                {
+                    day.SetPositions[i] = PotPosition(def, worldSeed, dayIndex, i);
+                    day.GaffStart[i] = day.HaulStart[i] = day.HaulEnd[i] = day.SetStart[i] = day.SetEnd[i] = day.DayStartSeconds;
+                }
+                day.DepartSeconds = day.ReturnSeconds = day.DayStartSeconds;
+                return day;
+            }
 
             double gameMinute = secondsPerDay / 1440.0;
             double jitter = (Hash01(worldSeed, def.Id, dayIndex, -1, StreamDepart) * 2.0 - 1.0)
@@ -262,6 +313,19 @@ namespace HiddenHarbours.Fishing
                 Vector2 lying = PotPosition(def, worldSeed, dayIndex - 1, i);   // where yesterday's set left it
                 Vector2 today = PotPosition(def, worldSeed, dayIndex, i);
                 day.SetPositions[i] = today;
+
+                if (settingDay)
+                {
+                    // Setting day: the pots came out with her. Run to each mark and put the pot over; nothing to haul.
+                    if (i == 0)
+                        cursor.Move(segments, StationFor(def, today), def.CruiseSpeed, NpcPotBoatStage.PassageOut, -1, holdHeading: false);
+                    else
+                        cursor.Move(segments, StationFor(def, today), def.WorkSpeed, NpcPotBoatStage.Shifting, i, holdHeading: true);
+                    day.GaffStart[i] = day.HaulStart[i] = day.HaulEnd[i] = day.SetStart[i] = cursor.T;
+                    cursor.Dwell(segments, def.SetSeconds, NpcPotBoatStage.Setting, i, bearing);
+                    day.SetEnd[i] = cursor.T;
+                    continue;
+                }
 
                 if (i == 0)
                     cursor.Move(segments, StationFor(def, lying), def.CruiseSpeed, NpcPotBoatStage.PassageOut, -1, holdHeading: false);
@@ -330,6 +394,18 @@ namespace HiddenHarbours.Fishing
             int i = potIndex;
             if (today == null || yesterday == null || i < 0 || i >= today.PotCount || i >= yesterday.PotCount)
                 return default;
+
+            if (!today.Fishing)
+                return new NpcPotState(NpcPotPhase.Ashore, 0f, today.SetPositions[i], today.DayStartSeconds);
+            if (today.SettingDay || !yesterday.Fishing)
+            {
+                Vector2 mark = today.SetPositions[i];
+                if (totalSeconds < today.SetStart[i])
+                    return new NpcPotState(NpcPotPhase.Ashore, 0f, mark, today.SetEnd[i]);
+                if (totalSeconds < today.SetEnd[i])
+                    return new NpcPotState(NpcPotPhase.Setting, Unit(today.SetStart[i], today.SetEnd[i], totalSeconds), mark, today.SetEnd[i]);
+                return new NpcPotState(NpcPotPhase.Soaking, 0f, mark, today.SetEnd[i]);
+            }
 
             Vector2 lying = yesterday.SetPositions[i];
             double lyingSince = yesterday.SetEnd[i];

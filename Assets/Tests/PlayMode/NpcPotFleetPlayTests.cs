@@ -92,7 +92,7 @@ namespace HiddenHarbours.Tests.PlayMode
             foreach (string guid in AssetDatabase.FindAssets("t:NpcPotDayDef", new[] { DataRoot }))
             {
                 var def = AssetDatabase.LoadAssetAtPath<NpcPotDayDef>(AssetDatabase.GUIDToAssetPath(guid));
-                if (def == null) continue;
+                if (def == null || def.RegionSceneName != "NineMileCreek") continue;   // the creek fleet; the island boat has her own
                 Assert.IsTrue(owners.TryGetValue(def.OwnerId, out BoatOwnerDef owner), def.OwnerId);
                 var go = new GameObject($"Moored_{owner.Id}");
                 go.SetActive(false);

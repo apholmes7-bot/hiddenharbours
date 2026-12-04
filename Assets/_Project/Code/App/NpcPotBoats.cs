@@ -214,8 +214,12 @@ namespace HiddenHarbours.App
                 if (boat.Today == null || boat.Today.DayIndex != dayIndex || boat.Seed != seed
                     || boat.SecondsPerDay != secondsPerDay)
                 {
-                    boat.Today = NpcPotDay.Build(boat.Def, seed, dayIndex, secondsPerDay);
-                    boat.Yesterday = NpcPotDay.Build(boat.Def, seed, dayIndex - 1, secondsPerDay);
+                    // Her season is read off the calendar the clock keeps (a Def with no season fishes every day).
+                    GameConfig config = GameServices.Config;
+                    int daysPerSeason = config != null ? config.DaysPerSeason : GameConfig.DefaultDaysPerSeason;
+                    int startDayOfYear = config != null ? config.StartDayOfYear : GameConfig.DefaultDaysPerSeason;
+                    boat.Today = NpcPotDay.Build(boat.Def, seed, dayIndex, secondsPerDay, daysPerSeason, startDayOfYear);
+                    boat.Yesterday = NpcPotDay.Build(boat.Def, seed, dayIndex - 1, secondsPerDay, daysPerSeason, startDayOfYear);
                     boat.Catch = NpcPotDayCatch.Build(boat.Def, seed, boat.Today, boat.Yesterday, clock.Season,
                                                       env.WaterLevelAt, secondsPerDay);
                     boat.Landing = NpcPotLanding.Build(boat.Def, boat.Today, boat.Catch);
@@ -253,7 +257,8 @@ namespace HiddenHarbours.App
                             ? _terrain.ElevationAt(state.Seabed)
                             : boat.WaterLevel - boat.Def.Trap.MinSoakDepthMeters;
                     }
-                    if (!slowTick && !changed && state.Phase == NpcPotPhase.Soaking) continue;   // nothing moves it
+                    if (!slowTick && !changed && (state.Phase == NpcPotPhase.Soaking || state.Phase == NpcPotPhase.Ashore))
+                        continue;   // nothing moves it
                     DrawPot(boat, pot, i, state, pose, changed);
                 }
             }
@@ -372,6 +377,12 @@ namespace HiddenHarbours.App
                     SetOrder(pot.PotRenderer, def.RopeSortingOrder);
                     break;
                 }
+
+                case NpcPotPhase.Ashore:   // her season is closed, or it is still aboard on setting day
+                    HideBuoy(pot);
+                    HideRope(pot);
+                    HidePot(pot);
+                    break;
 
                 case NpcPotPhase.Aboard:
                     HideBuoy(pot);

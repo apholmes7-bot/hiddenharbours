@@ -235,8 +235,31 @@ namespace HiddenHarbours.Tests.EditMode
                     $"{who} at {At2(at)} stands {Shown(GapTo(band, at))} m from the crossing door");
 
             // Nothing on the island drives itself but the boat that brings the player in.
-            Assert.That(Behaviours(MooredBoatSource), Is.Empty,
-                "the island moors a boat of its own: her swing must now be held clear of the crossing door");
+            // The island's own boats (Monique Landry's lobster boat): her whole working day, from the berth out to her
+            // pots and home, is held clear of the crossing door, not only the spot she lies at.
+            foreach (Doc boat in Behaviours(MooredBoatSource))
+            {
+                string ownerGuid = NineMileCreekLiveGround.RefGuid(boat.Field("_owner"));
+                var owner = UnityEditor.AssetDatabase.LoadAssetAtPath<HiddenHarbours.Boats.BoatOwnerDef>(
+                    UnityEditor.AssetDatabase.GUIDToAssetPath(ownerGuid));
+                Assert.IsNotNull(owner, $"moored boat &{boat.FileId} names no owner");
+                var library = Resources.Load<HiddenHarbours.Fishing.NpcPotDayLibrary>(HiddenHarbours.Fishing.NpcPotDayLibrary.ResourcesPath);
+                HiddenHarbours.Fishing.NpcPotDayDef day = library.Days.FirstOrDefault(d => d != null && d.OwnerId == owner.Id);
+                Assert.IsNotNull(day, $"{owner.Id} moors on the island with no working day to hold clear of the crossing door");
+                float nearest = float.MaxValue;
+                foreach (int seed in new[] { 0, 4242 })
+                    for (int dayIndex = 0; dayIndex < 4; dayIndex++)
+                    {
+                        var d = HiddenHarbours.Fishing.NpcPotDay.Build(day, seed, dayIndex, GameConfig.DefaultSecondsPerDay);
+                        for (double t = d.DepartSeconds; t <= d.ReturnSeconds; t += 1.0)
+                            nearest = Mathf.Min(nearest, GapTo(band, d.PoseAt(t).Position));
+                        for (int i = 0; i < day.PotCount; i++)
+                            nearest = Mathf.Min(nearest, GapTo(band, HiddenHarbours.Fishing.NpcPotDay.PotPosition(day, seed, dayIndex, i)));
+                    }
+                TestContext.WriteLine($"{owner.Id}'s working day: nearest {Shown(nearest)} m from the door");
+                Assert.That(nearest, Is.GreaterThanOrEqualTo(FarFromTheDoor),
+                    $"{owner.Id}'s working day passes {Shown(nearest)} m from the crossing door");
+            }
             Assert.That(Behaviours(ScheduledTripSource), Is.Empty,
                 "a scheduled trip runs on the island: its route must now be held clear of the crossing door");
             List<Doc> openings = Behaviours(ArrivalOpeningSource);
