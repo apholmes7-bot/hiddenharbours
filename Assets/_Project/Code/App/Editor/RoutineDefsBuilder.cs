@@ -99,7 +99,7 @@ namespace HiddenHarbours.App.Editor
                            "the green in the evening — the half of the day the village is a place to be IN"),
                         At(21.50f, StPetersRoutines.StationTavernBarC, RoutineActivity.Recreation,
                            "off the green and into the tavern for the last of the evening, a stool at the bar"),
-                        At(23.00f, StPetersRoutines.StationHomeSaltbox, RoutineActivity.Home,
+                        At(23.25f, StPetersRoutines.StationHomeSaltbox, RoutineActivity.Home,
                            "in through her own door for the night"),
                     }),
 
@@ -117,11 +117,11 @@ namespace HiddenHarbours.App.Editor
                            "is a moment neither of them was scripted into"),
                         At(14.50f, StPetersRoutines.StationStoreCounter, RoutineActivity.Work,
                            "back behind the counter"),
-                        At(19.00f, StPetersRoutines.StationGreenC, RoutineActivity.Recreation,
+                        At(18.50f, StPetersRoutines.StationGreenC, RoutineActivity.Recreation,
                            "shuts up and comes down to the green"),
                         At(20.65f, StPetersRoutines.StationTavernTableA, RoutineActivity.Recreation,
                            "her talk on the green done, across the road to the tavern, the round table by the stove"),
-                        At(22.50f, StPetersRoutines.StationHomeStore, RoutineActivity.Home,
+                        At(23.25f, StPetersRoutines.StationHomeStore, RoutineActivity.Home,
                            "in, upstairs, and the storefront goes dark"),
                     }),
 
@@ -169,7 +169,7 @@ namespace HiddenHarbours.App.Editor
                            "in off the flats to the green"),
                         At(20.25f, StPetersRoutines.StationTavernBarB, RoutineActivity.Recreation,
                            "off the green and into the tavern, the middle stool"),
-                        At(23.00f, StPetersRoutines.StationHomeSageA, RoutineActivity.Home,
+                        At(23.25f, StPetersRoutines.StationHomeSageA, RoutineActivity.Home,
                            "in, one side of the doorway lane"),
                     }),
 
