@@ -54,9 +54,9 @@ namespace HiddenHarbours.Tests.Audio
         };
 
         /// <summary>The slots deliberately left empty — and they are empty for two different reasons.
-        /// Three are UNSOURCED: no CC0 recording of oars working in water could be found (HullRow), and
-        /// the two musical cues wait until there is a score for them to sit inside (foley guide
-        /// section 9). CastEntry is the opposite case — it is ALREADY VOICED. FishingController
+        /// Two are UNSOURCED: no CC0 recording of oars working in water could be found (HullRow), and
+        /// the home warmth waits for a score to sit inside (foley guide section 9; the catch sting has
+        /// been filled with the owner's pick). CastEntry is the opposite case — it is ALREADY VOICED. FishingController
         /// publishes JuiceMomentCue(CastEntry) in the same call that emits Cast -> Waiting, which
         /// FishingAudioLogic turns into the real _splashDown recording; a clip in this slot would land
         /// on top of an identical hit rather than under it, so what it needs is a shared bus and a
@@ -64,10 +64,10 @@ namespace HiddenHarbours.Tests.Audio
         /// pinning the list by name catches.</summary>
         private static readonly HashSet<string> DocumentedHeldSlots = new HashSet<string>
         {
-            "HullRow", "CatchSting", "HomeWarmth", "CastEntry",
+            "HullRow", "HomeWarmth", "CastEntry",
         };
 
-        private const int ExpectedFilledSlots = 23;
+        private const int ExpectedFilledSlots = 24;
 
         // ---- fixture ----------------------------------------------------------------------------
 
@@ -148,6 +148,21 @@ namespace HiddenHarbours.Tests.Audio
                 $"The lane has shipped {ExpectedFilledSlots} filled slots; this build has " +
                 $"{ClipFields().Count() - empty.Count}. A slot does not go back to null without a " +
                 "reason written down here and in LICENSES.md.");
+        }
+
+        [Test]
+        public void CatchStingSlot_CarriesTheOwnersRecording_AtATunedLevel()
+        {
+            var set = LoadSet();
+            Assert.IsNotNull(set.CatchSting,
+                "CatchSting is empty again. The owner picked the warm pluck for the landed-and-shown moment " +
+                "(SFX/catch_sting.wav, LICENSES.md row 24); without it the procedural beep comes back.");
+            Assert.AreEqual("catch_sting", set.CatchSting.name, "the slot holds SFX/catch_sting.wav");
+            Assert.That(set.CatchStingGain, Is.GreaterThan(0f).And.LessThanOrEqualTo(1f),
+                "CatchStingGain is the sting's level on the SFX bus: above zero or it is silent, at most 1.");
+            Assert.That(set.CatchStingMinGapSeconds, Is.GreaterThan(0f).And.LessThan(set.CatchSting.length),
+                "the gap collapses one haul's FishCaught events into one sting; it must be shorter than the " +
+                "sting itself, or two separate catches in a row would lose their second.");
         }
 
         // ---- the shape the runtime assumes ------------------------------------------------------

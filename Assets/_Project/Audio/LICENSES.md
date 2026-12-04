@@ -64,10 +64,10 @@ runtime, and baking either into a clip would take that control away from it.
 | 21 | `Ambient/moderate_sea_bed.ogg` | `_moderateSeaBed` | [Oceanwavescrushing](https://commons.wikimedia.org/wiki/File:Oceanwavescrushing.ogg) | `Oceanwavescrushing.ogg` | Luftrum | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) — credit Luftrum; adapted by Codex: mono, high-pass, trimmed, seamless loop, level, Vorbis encode | 2026-09-13 | **L**, window t=50.00–68.11 s (18.05 s plus 60 ms overlap), mono fold, zero-phase 70 Hz high-pass, 60 ms wrap crossfade, peak −12 dBFS, Vorbis q6. Original medium surf recording, no added reverb/width. |
 | 22 | `Ambient/rough_sea_bed.ogg` | `_roughSeaBed` | [underwater or space engine rumble](https://opengameart.org/content/underwater-or-space-engine-rumble) | `underwater_or_space_engine.ogg` | gmason | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 2026-09-13 | **L**, window t=10.00–28.11 s (18.05 s plus 60 ms overlap), mono fold, zero-phase 70 Hz high-pass, 96→44.1 kHz band-limited resample, 60 ms wrap crossfade, peak −12 dBFS, Vorbis q6. The item says it is a wild, windy ocean recording already low-passed at 100/200 Hz; this is the heavy water body beneath the wind tell. |
 | 23 | `SFX/foghorn.wav` | `_foghorn` | [Original foghorn at East Brother Island Lighthouse](https://commons.wikimedia.org/wiki/File:Original_foghorn_at_East_Brother_Island_Lighthouse.ogg) | `Original_foghorn_at_East_Brother_Island_Lighthouse.ogg` | Elwood P. Dowd | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 2026-09-13 | **S**, window t=0.35–3.15 s, mono, zero-phase 70 Hz high-pass, 32→44.1 kHz band-limited resample, 30 ms raised-sine fade in and 220 ms fade out, peak −3 dBFS, 16-bit PCM WAV. A real lighthouse's horn, no synthetic reverb or stereo width. |
+| 24 | `SFX/catch_sting.wav` | `_catchSting` | **Original, made in-house.** Generated from scratch by a numpy script (candidate 3, "warm pluck", of five the owner auditioned): an A major strum (A3, E4, A4, C#5, 22 ms apart) on Karplus-Strong strings, E5 on top at 0.36 s, 8 % noise-convolution room with a fixed seed. No sample, recording, preset or download is in it. | `achievement-3-warm_pluck.wav` (48 kHz, 24-bit, peak −1 dBFS) | the project | Original work of the project; no third-party licence applies | 2026-12-02 | −2 dB to the **S** peak of −3 dBFS · soxr resample 48→44.1 kHz · TPDF dither to 16-bit. No trim (its tail decays to the end of the file), no filter. Played at `CatchStingGain` 0.7 of the SFX bus: a sustained strum over short foley |
 
-**Committed audio: 2,873,509 bytes = 2.740 MiB across 23 files** (content gate ceiling 6 MiB).
-This PR changes 840,574 gross audio bytes across four files (including the replacement in row 7),
-and adds 489,588 net bytes. All audio is Git LFS-tracked.
+**Committed audio: 3,001,443 bytes = 2.862 MiB across 24 files** (content gate ceiling 6 MiB).
+Row 24 adds 127,934 bytes. All audio is Git LFS-tracked.
 
 ### Reproducible processing for rows 7 and 21–23
 
@@ -109,13 +109,13 @@ more than 10× margin.
 
 For the same reason the importers are set to **PCM** (`compressionFormat: 0`) with `normalize: 0`: the
 clip Unity hands the game is byte-for-byte the file in this folder, so the seam we measured is the seam
-that plays, and the −12 / −3 dBFS peaks survive import. Repo cost is 2.740 MiB; decoded at 16-bit,
-the 23 clips total about 9.86 MiB of audio data. Moving the beds to Vorbis or streaming later is an
+that plays, and the −12 / −3 dBFS peaks survive import. Repo cost is 2.862 MiB; decoded at 16-bit,
+the 24 clips total about 9.98 MiB of audio data. Moving the beds to Vorbis or streaming later is an
 **importer setting**, not a re-export.
 
 ## Slots deliberately left empty
 
-An empty slot is honest; a wrong licence is not. The first three keep the procedural placeholder from
+An empty slot is honest; a wrong licence is not. The first two keep the procedural placeholder from
 `ProceduralAudio.cs` that has been covering them all along, and the game is complete without them.
 Three of the four moment slots (charter §4.5) are filled by rows 18–20 above. The fourth is held for a
 different reason from every other row in this table: it is not unsourced, it is **already voiced**.
@@ -123,8 +123,7 @@ different reason from every other row in this table: it is not unsourced, it is 
 | Slot | Why it is empty | What would fill it |
 |---|---|---|
 | `_hullRow` | No CC0 recording of **oars working in water** was found on OpenGameArt or Wikimedia Commons. Every rowing recording located was NC, SA, or from a pack whose terms forbid redistributing the raw files. | **Owner shopping list.** Freesound requires an account, and this lane does not create accounts. Search Freesound for `rowing oar boat`, filter to **CC0**, and confirm the licence on the item page rather than the search chip; drop what you like into `_inbox/` and this lane will process and slot it. |
-| `_catchSting` | Musical, not foley. `docs/audio/foley-production-guide.md` §9 holds both stings until there is a score for them to sit inside, so they land in the same tonal world instead of clashing with it. | Kenney's [Music Jingles](https://kenney.nl/assets/music-jingles) (CC0) is a ready placeholder if the owner wants one now — an inspector edit and a row here, no code. |
-| `_homeWarmth` | As above. The earned made-it-home exhale is the warmest moment in the game and deserves the score's key. | The same Kenney set. |
+| `_homeWarmth` | Musical, not foley. `docs/audio/foley-production-guide.md` §9 held both stings until there is a score for them to sit inside; the catch sting has since been filled by the owner's pick (row 24, A major), so a warmth recorded later should sit in that key. The earned made-it-home exhale is the warmest moment in the game. | Kenney's [Music Jingles](https://kenney.nl/assets/music-jingles) (CC0) is a ready placeholder if the owner wants one now — an inspector edit and a row here, no code. |
 | `_castEntry` | **Already voiced.** `FishingController.BeginWaiting` publishes `JuiceMomentCue(CastEntry)` in the same call that emits `Cast → Waiting`, and `FishingAudioLogic` turns that transition into `_splashDown` (row 11) — a real recording, same frame, same rig position. A second clip at full level on top of it is a doubled hit, not a layer. | **A level, before a file.** Follow-up (a) in `AUDIO-MANIFEST.md` — folding both players onto shared buses — is what makes a quiet under-layer possible; a small line-entry plip at roughly −9 dB belongs here once a cue can be laid *under* another. Until then the honest state is null. |
 
 ## Adding a clip later
