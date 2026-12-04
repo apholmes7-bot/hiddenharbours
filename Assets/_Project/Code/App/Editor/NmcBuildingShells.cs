@@ -208,6 +208,9 @@ namespace HiddenHarbours.App.Editor
             /// <summary>The trade this building houses, as its <c>SellerDef</c> id; empty for a building with no
             /// counter. The shell only names it: offers and stock stay where they are until the owner rules.</summary>
             public string SellerId = "";
+            /// <summary>Ground cleared in front of the door beyond <see cref="ClearMarginMetres"/>, metres: a front
+            /// yard, so no tree stands over the doorway or hides the face. 0 (the default) clears the margin only.</summary>
+            public float YardMetres;
             public string PrefabPath => PrefabFolder + "/" + Name + ".prefab";
         }
 
@@ -498,8 +501,10 @@ namespace HiddenHarbours.App.Editor
                 // the shop: the trade counter, the electronics case on the back wall, shelf markers
                 new Block("TradeCounter", 1.8f, 4.4f, -0.9f, -0.4f, 1.05f, Wood, true),
                 new Block("ElectronicsCase", -4.2f, -1.0f, 0.45f, 0.95f, 1.2f, GlassCase, true),
-                new Block("WallShelfWest", -5.7f, -5.2f, -3.6f, 0.9f, 2.0f, Wood, true),
-                new Block("ShelfGondola", -3.4f, -2.6f, -3.0f, -1.0f, 1.5f, Wood, true),
+                // the shelves stand face on to the door, the way their art draws them (11-28 art pass)
+                new Block("WallShelfWest", -5.8f, -4.0f, -2.2f, -1.75f, 2.0f, Wood, true),
+                new Block("ShelfGondola", -3.8f, -2.0f, -3.2f, -2.75f, 1.5f, Wood, true),
+                new Block("AntennaReels", 2.2f, 3.9f, -3.5f, -2.8f, 1.2f, Wood, true),
                 // the stock room: shelving, a pallet, the staff microwave
                 new Block("StockShelving", -5.7f, -1.0f, 3.6f, 4.2f, 2.2f, Wood, true),
                 new Block("StockPallet", -5.0f, -3.6f, 1.8f, 3.0f, 1.0f, Wood, true),
@@ -564,12 +569,15 @@ namespace HiddenHarbours.App.Editor
                 new Block("WashroomWallEast", 7.9f, 9f, 3.35f, 3.65f, CutWallMetres, Partition, true),
                 // the trade floor: the counter east of the way in (the seller stands behind it), shelf markers
                 new Block("TradeCounter", 3.0f, 7.5f, -3.0f, -2.4f, 1.05f, Wood, true),
-                new Block("WallShelfEast", 8.2f, 8.7f, -6.4f, -1.0f, 2.2f, Wood, true),
-                new Block("TackleGondola", 0.2f, 1.0f, -6.0f, -3.5f, 1.6f, Wood, true),
+                // the shelves stand face on to the door, the way their art draws them (11-28 art pass)
+                new Block("WallShelfEast", 7.0f, 8.8f, -1.5f, -1.05f, 2.2f, Wood, true),
+                new Block("TackleGondola", -0.6f, 1.2f, -5.2f, -4.75f, 1.6f, Wood, true),
                 // the bulk display
                 new Block("PotStack", -5.0f, -3.0f, -6.5f, -4.5f, 1.8f, PotGreen, true),
                 new Block("NetBales", -5.0f, -3.4f, -2.6f, -1.2f, 1.2f, DarkSteel, true),
                 new Block("RopeCoils", -2.6f, -1.4f, -2.4f, -1.2f, 0.8f, RopeYellow, true),
+                new Block("FloatBins", -8.4f, -6.4f, -3.0f, -2.1f, 0.9f, PotGreen, true),
+                new Block("OilskinRack", -8.3f, -6.6f, -1.6f, -1.0f, 1.7f, Wood, true),
                 // the warehouse: pallet racking and a floor stack, clear of the aisle from the doorway
                 new Block("PalletRackWest", -8.6f, -7.4f, 0.4f, 6.6f, 3.2f, Steel, true),
                 new Block("PalletRackNorth", -6.5f, 3.8f, 5.6f, 6.6f, 3.2f, Steel, true),
@@ -588,7 +596,8 @@ namespace HiddenHarbours.App.Editor
         };
 
         /// <summary>Every shell this file places, in step order.</summary>
-        public static readonly Shell[] All = { FishPlant, CommunityHall, BoatGearWholesaler, FishingGearWholesaler };
+        public static readonly Shell[] All = { FishPlant, CommunityHall, BoatGearWholesaler, FishingGearWholesaler,
+                                                NmcSaleHouses.Saltbox, NmcSaleHouses.CentreGable, NmcSaleHouses.Bungalow };
 
         /// <summary>The metres a Def's footprint tile covers (<c>nmc-gym.md</c>: one tile, one metre).</summary>
         public const float TileMetres = 1f;
@@ -619,8 +628,16 @@ namespace HiddenHarbours.App.Editor
         public static Rect ClearRect(Shell s)
         {
             Rect r = WorldRect(s);
-            return Rect.MinMaxRect(r.xMin - ClearMarginMetres, r.yMin - ClearMarginMetres,
-                                   r.xMax + ClearMarginMetres, r.yMax + ClearMarginMetres);
+            float west = ClearMarginMetres, east = ClearMarginMetres, south = ClearMarginMetres, north = ClearMarginMetres;
+            if (s.YardMetres > 0f)
+            {
+                // the yard runs out on the door's side: the dominant axis from the centre to the doorway
+                Vector2 outward = DoorWorld(s) - s.Centre;
+                if (Mathf.Abs(outward.x) > Mathf.Abs(outward.y)) { if (outward.x > 0f) east += s.YardMetres; else west += s.YardMetres; }
+                else if (outward.y > 0f) north += s.YardMetres;
+                else south += s.YardMetres;
+            }
+            return Rect.MinMaxRect(r.xMin - west, r.yMin - south, r.xMax + east, r.yMax + north);
         }
 
         /// <summary>The world point of the shell's doorway: the threshold the player crosses.</summary>

@@ -48,6 +48,11 @@ namespace HiddenHarbours.World
         /// drawn over it above the night's darkness the way a lit window pane is, from sunset to sunrise (the
         /// shared sky's hours, <c>WatchFaceState.NightAt</c>). Same size and pivot as <see cref="Sprite"/>.</summary>
         public Sprite NightSprite;
+
+        /// <summary>Optional: the lit picture used instead of <see cref="NightSprite"/> while the store is still
+        /// open after dark (its windows lit as well as its board). Same size and pivot. Empty = the one night
+        /// picture at every hour of the night. Append-only: a front written before it keeps its meaning.</summary>
+        public Sprite NightSpriteWhileOpen;
     }
 
     /// <summary>
