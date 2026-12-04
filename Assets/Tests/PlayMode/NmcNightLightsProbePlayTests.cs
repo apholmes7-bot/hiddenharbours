@@ -105,6 +105,19 @@ namespace HiddenHarbours.Tests.PlayMode
                         prof.PoolsEnabled = was;
                         LampPoolSystem.Instance.PublishFrame(_cam, true);
                     }
+
+                    // The same frame with pools but no cast shadows: tells a pool edge from a shadow.
+                    LampShadowProfile shadowProf = LampShadowSystem.Instance != null ? LampShadowSystem.Instance.Profile : null;
+                    if (shadowProf != null)
+                    {
+                        float was = shadowProf.Strength;
+                        shadowProf.Strength = 0f;
+                        LampShadowSystem.Instance.PublishFrame(_cam, true);
+                        LampPoolSystem.Instance?.PublishFrame(_cam, true);
+                        Save(name + "-noshadow.png");
+                        shadowProf.Strength = was;
+                        LampShadowSystem.Instance.PublishFrame(_cam, true);
+                    }
                 }
             }
             File.WriteAllText(Path.Combine(_dir, "probe.txt"), _log.ToString());
