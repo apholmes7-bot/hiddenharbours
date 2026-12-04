@@ -21,6 +21,11 @@ MonoBehaviour:
   BerthHeadingDegrees: 90
   DraughtMeters: 1.15
   KeelClearanceMeters: 0.2
+  LiesToMooring: 1
+  MooringPosition: {x: 232, y: 4.4}
+  MooringHeadingDegrees: 90
+  AlongsideBeforeDepartSeconds: 75
+  AlongsideAfterReturnSeconds: 240
   DepartHour: 6
   DepartJitterMinutes: 20
   PassageOut:
@@ -60,14 +65,15 @@ MonoBehaviour:
   - 95
   - 110
   BenchLocalMeters: {x: 0.8, y: -1.6}
-  CrateLocalMeters: {x: -1, y: -1.4}
-  CrateStepLocalMeters: {x: 0, y: -0.8}
+  CrateLocalMeters: {x: -0.2, y: -1.2}
+  CrateStepLocalMeters: {x: 0, y: -0.75}
   CrateInsideMeters: {x: 0.75, y: 0.5}
   CrateRowLength: 4
   CrateShownCapacity: 16
   ReturnOverTheSideMeters: 0.9
   StowAsCrates: 1
   CatchDrawScale: 0.4
+  HandHeightMeters: 0.9
   CatchSortingOrder: 30
   LandingRoute:
   - {x: 213, y: 4.4}

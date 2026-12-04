@@ -173,7 +173,7 @@ namespace HiddenHarbours.Tests.EditMode
                     for (int day = 0; day < DaysProbed; day++)
                     {
                         NpcPotDay d = NpcPotDay.Build(def, seed, day, GameConfig.DefaultSecondsPerDay);
-                        for (double t = d.DepartSeconds; t <= d.ReturnSeconds; t += TrackStepClockSeconds)
+                        for (double t = d.ActiveFromSeconds; t <= d.ActiveUntilSeconds; t += TrackStepClockSeconds)
                         {
                             NpcPotBoatPose pose = d.PoseAt(t);
                             float bed = ground.ElevationAt(pose.Position);

@@ -19,8 +19,8 @@ namespace HiddenHarbours.App.Editor
     /// the skipper on deck and her whole working day are made at runtime from the data (<see cref="NpcPotDayDef"/>,
     /// <c>App/NpcPotBoats</c>), so the scene never holds a hull mesh or a pot.
     ///
-    /// <para><b>Where she lies is the day's own number.</b> The berth position and heading are read off her
-    /// <see cref="NpcPotDayDef"/> (<see cref="MoniqueDayPath"/>), the same numbers her day starts and ends at, so the
+    /// <para><b>Where she lies is the day's own number.</b> Where she rests (her swing mooring, or her berth when
+    /// she has none) is read off her <see cref="NpcPotDayDef"/> (<see cref="MoniqueDayPath"/>), the same numbers her day starts and ends at, so the
     /// scene and the day cannot disagree. Nothing outside the root is touched except the scene's root list, once.</para>
     /// </summary>
     public static partial class StPetersLayerRefresh
@@ -117,7 +117,8 @@ namespace HiddenHarbours.App.Editor
                 throw new Refusal($"{IslandBoatsStep}: the owner has no guid.");
             return new List<IslandMooring>
             {
-                new IslandMooring(owner.Id, new ObjRef(local, guid, 2), day.BerthPosition, day.BerthHeadingDegrees),
+                // Where she rests: her swing mooring when she lies to one, else her berth (the day's own numbers).
+                new IslandMooring(owner.Id, new ObjRef(local, guid, 2), NpcPotDay.RestPosition(day), NpcPotDay.RestHeadingDegrees(day)),
             };
         }
 

@@ -251,7 +251,7 @@ namespace HiddenHarbours.Tests.EditMode
                     for (int dayIndex = 0; dayIndex < 4; dayIndex++)
                     {
                         var d = HiddenHarbours.Fishing.NpcPotDay.Build(day, seed, dayIndex, GameConfig.DefaultSecondsPerDay);
-                        for (double t = d.DepartSeconds; t <= d.ReturnSeconds; t += 1.0)
+                        for (double t = d.ActiveFromSeconds; t <= d.ActiveUntilSeconds; t += 1.0)
                             nearest = Mathf.Min(nearest, GapTo(band, d.PoseAt(t).Position));
                         for (int i = 0; i < day.PotCount; i++)
                             nearest = Mathf.Min(nearest, GapTo(band, HiddenHarbours.Fishing.NpcPotDay.PotPosition(day, seed, dayIndex, i)));

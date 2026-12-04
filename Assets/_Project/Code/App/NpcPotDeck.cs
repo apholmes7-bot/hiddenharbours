@@ -2,6 +2,7 @@ using UnityEngine;
 using HiddenHarbours.Boats;
 using HiddenHarbours.Core;
 using HiddenHarbours.Fishing;
+using HiddenHarbours.Player;
 
 namespace HiddenHarbours.App
 {
@@ -12,9 +13,15 @@ namespace HiddenHarbours.App
     /// out of the pot, carries a keeper to the bench to band it and on to the crate for its grade, and puts a
     /// short or a berried one back over the side. Nothing moves that is not in the hand.
     ///
-    /// <para>Everything here is a child of the hull, in hull-local metres (x = starboard, y = toward the
-    /// bow), so it rides and turns with her. Renderers are made at binding and reused; a frame allocates
-    /// nothing.</para>
+    /// <para><b>Where it is drawn.</b> Every point is authored in hull-local metres (x = starboard, y = toward
+    /// the bow) and stood on the deck as the hull is DRAWN, once a frame after she has posed herself
+    /// (<see cref="Place"/>, from the presenter's <c>LateUpdate</c>): the picture's own origin, her drawn
+    /// heading and bake elevation, and the roll, pitch and heave she applied
+    /// (<see cref="DrawnDeckPoint"/>, the stern gear's placement). The renderers are children of the hull
+    /// only so they go with her; their world position and rotation are written every frame, so the
+    /// hull's turning transform never carries them. Nothing is rescaled: crates and the animal in her
+    /// hand are drawn at the game's own pixel size. Renderers are made at binding and reused; a frame
+    /// allocates nothing.</para>
     /// </summary>
     public sealed class NpcPotDeck
     {
@@ -38,8 +45,15 @@ namespace HiddenHarbours.App
         private readonly Vector2[] _crateStand;
         private readonly Vector2[][] _slotDeck;        // each stowed animal's deck point, per grade
         private readonly SpriteRenderer[] _crateBoxes; // the crate itself, when the Def stows as crates
-        private float _placedHeading = float.NaN;
-        private Vector2 _inHandDeck;
+        private readonly IBoatHullPresenter _resolvedHull;   // found once at binding; the host's live one wins
+        private BoatHullPresenterHost _host;
+        private Vector3 _inHandDeck;                         // hull-local metres, z above the keel
+        private Vector2 _inHandScreenOffset;                 // a carried crate's lift off her hands, world metres
+        // The held sprite last looked up, so the art table is asked only when the animal or her facing changes.
+        private string _heldSpecies;
+        private float _heldWeightKg;
+        private int _heldFacingKey = int.MinValue;
+        private Sprite _heldSprite;
 
         private int _areaHint;
         private Vector2 _stand;
@@ -52,6 +66,8 @@ namespace HiddenHarbours.App
         public Vector2 StandDeckMeters => _stand;
         /// <summary>The animal in the hand; disabled when the hand is empty.</summary>
         public SpriteRenderer InHand => _inHand;
+        /// <summary>Where her hand holds what she carries: hull-local metres, z above the keel.</summary>
+        public Vector3 InHandDeckMeters => _inHandDeck;
         /// <summary>The step last drawn.</summary>
         public NpcDeckStep Step { get; private set; }
         public int GradeCount => _crates.Length;
@@ -73,6 +89,7 @@ namespace HiddenHarbours.App
                 _skipper.RequireExactFigureState = true;
             }
             _deck = hull.Visual != null ? hull.Visual.Deck : null;
+            _resolvedHull = BoatHullPresenterHost.Resolve(hull.gameObject);
 
             Vector3 helm = MooredBoat.StandPointOf(_deck);
             _helm = new Vector2(helm.x, helm.y);
@@ -117,8 +134,7 @@ namespace HiddenHarbours.App
                     float along = ((j / perRow) + 0.5f) / rows - 0.5f;
                     Vector2 at = crate + new Vector2(across * def.CrateInsideMeters.x, along * def.CrateInsideMeters.y);
                     _slotDeck[g][j] = at;
-                    _crates[g][j] = Make($"Crate{g}_{j}", at, layer, order);
-                    _crates[g][j].transform.localScale = new Vector3(def.CatchDrawScale, def.CatchDrawScale, 1f);
+                    _crates[g][j] = Make($"Crate{g}_{j}", at, layer, order);   // the lay sprite, at its own size
                 }
             }
             _inHand = Make("InHand", _rail, layer, order + 1);
@@ -144,7 +160,8 @@ namespace HiddenHarbours.App
             Vector2 stand = _helm;
             Vector2 velocity = Vector2.zero;
             float facing = 0f;            // degrees off the bow the hand faces
-            Sprite carried = null;
+            Sprite carried = null;        // a crate in her hands
+            NpcPotAnimal? held = null;    // or an animal
             Vector2 carriedAt = default;
             NpcDeckStep step = NpcDeckStep.Idle;
             bool returning = false;
@@ -204,7 +221,7 @@ namespace HiddenHarbours.App
                             velocity = WalkVelocity(cameFrom, _rail, moment.Step01 / WalkShare, _def.PickSeconds * WalkShare);
                             if (moment.Step01 >= WalkShare)
                             {
-                                carried = animals[moment.Animal].Sprite;
+                                held = animals[moment.Animal];
                                 carriedAt = Vector2.Lerp(_def.HaulerLocalMeters, stand,
                                                          Mathf.InverseLerp(WalkShare, 1f, moment.Step01));
                             }
@@ -213,7 +230,7 @@ namespace HiddenHarbours.App
                         case NpcDeckStep.Banding:
                             stand = Vector2.Lerp(_rail, _bench, Mathf.Clamp01(moment.Step01 / WalkShare));
                             velocity = WalkVelocity(_rail, _bench, moment.Step01 / WalkShare, _def.BandSeconds * WalkShare);
-                            carried = animals[moment.Animal].Sprite;
+                            held = animals[moment.Animal];
                             carriedAt = stand;
                             break;
 
@@ -223,7 +240,7 @@ namespace HiddenHarbours.App
                             stand = Vector2.Lerp(_bench, crate, moment.Step01);
                             velocity = WalkVelocity(_bench, crate, moment.Step01, _def.StowSeconds);
                             facing = NpcPotDay.Bearing(_bench, crate, StarboardDegrees);
-                            carried = animals[moment.Animal].Sprite;
+                            held = animals[moment.Animal];
                             carriedAt = stand;
                             break;
                         }
@@ -231,7 +248,7 @@ namespace HiddenHarbours.App
                         case NpcDeckStep.Returning:
                         {
                             Vector2 overTheSide = _def.HaulerLocalMeters + Vector2.right * _def.ReturnOverTheSideMeters;
-                            carried = animals[moment.Animal].Sprite;
+                            held = animals[moment.Animal];
                             carriedAt = Vector2.Lerp(_rail, overTheSide, Mathf.SmoothStep(0f, 1f, moment.Step01));
                             returning = true;
                             break;
@@ -258,6 +275,7 @@ namespace HiddenHarbours.App
                     facing = at.HeadingDegrees - pose.HeadingDegrees;
                     velocity = new Vector2(Vector2.Dot(at.Velocity, NpcPotDay.Starboard(_def.BerthHeadingDegrees)),
                                            Vector2.Dot(at.Velocity, NpcPotDay.Along(_def.BerthHeadingDegrees)));
+                    held = null;
                     if (at.Crate >= 0 && at.Step == NpcLandingStep.Carrying)
                     {
                         carried = _def.LandingCrateSprite;
@@ -270,12 +288,107 @@ namespace HiddenHarbours.App
             StandAt(stand);
             if (velocity.sqrMagnitude > 0f) facing = NpcPotDay.Bearing(Vector2.zero, velocity, facing);
             if (_skipper != null) _skipper.HoldSpeed(velocity.magnitude);
-            Face(pose.HeadingDegrees + facing);
-            Carry(carried, carriedAt);
+            float faces = pose.HeadingDegrees + facing;
+            Face(faces);
+            if (held.HasValue) Carry(HeldSprite(held.Value.Item, faces), carriedAt, crate: false);
+            else Carry(carried, carriedAt, crate: true);
             if (_wasReturning && !returning) Splash();
             _wasReturning = returning;
             FillCrates(catchOfTheDay, now, landing);
-            PlaceTheCrates();
+        }
+
+        /// <summary>
+        /// Stands the hand's catch and the crates on her deck as she is drawn THIS frame. Called once a frame
+        /// after the hull has posed herself (the presenter's <c>LateUpdate</c>), so the picture's origin and
+        /// the attitude read are the ones on screen.
+        /// </summary>
+        public void Place()
+        {
+            if (_root == null || _hull == null || _inHand == null) return;   // torn down before she was unbound
+            IBoatHullPresenter hull = LiveHull();
+            Vector2 boat = _hull.transform.position;
+            float fallbackHeading = -_hull.transform.eulerAngles.z;
+            if (_inHand.enabled)
+            {
+                Vector2 at = DrawnDeckPoint(boat, hull, _inHandDeck, fallbackHeading) + _inHandScreenOffset;
+                SetWorld(_inHand, at);
+            }
+            for (int g = 0; g < _crates.Length; g++)
+            {
+                // The crate boxes are stood even while empty: three transforms, and where a crate is drawn is
+                // then always readable (the proofs ask it at any heading).
+                if (_crateBoxes[g] != null)
+                    SetWorld(_crateBoxes[g], DrawnDeckPoint(boat, hull, OnTheSole(_crateStand[g]), fallbackHeading));
+                for (int j = 0; j < _crates[g].Length; j++)
+                    if (_crates[g][j].enabled)
+                        SetWorld(_crates[g][j], DrawnDeckPoint(boat, hull, OnTheSole(_slotDeck[g][j]), fallbackHeading));
+            }
+        }
+
+        /// <summary>The crate box for <paramref name="grade"/>, or null when the Def does not stow as crates.</summary>
+        public SpriteRenderer CrateBox(int grade) => grade >= 0 && grade < _crateBoxes.Length ? _crateBoxes[grade] : null;
+
+        /// <summary>
+        /// ⭐ <b>Where a deck point is DRAWN this frame</b>, world metres. A hull with a continuous attitude (a
+        /// mesh) is drawn rocked, heaved and bobbed: the point is the picture's own origin plus the point
+        /// projected through her drawn heading, bake elevation and APPLIED roll, pitch and heave
+        /// (<see cref="MountedRockPoseMath.TryDrawnPoint"/>, the stern gear's placement). A sprite hull's rock
+        /// is her baked frame grid, so the point is projected level from her physics root through her drawn
+        /// heading and elevation, as the rider and the stern gear do. With no presenter at all, the plan view
+        /// through <paramref name="fallbackHeadingDegrees"/>.
+        /// </summary>
+        public static Vector2 DrawnDeckPoint(Vector2 boatPosition, IBoatHullPresenter hull, Vector3 deckPoint,
+                                             float fallbackHeadingDegrees)
+        {
+            var flat = new Vector2(deckPoint.x, deckPoint.y);
+            if (hull == null) return boatPosition + DeckAreaMath.DeckToWorld(flat, deckPoint.z, fallbackHeadingDegrees);
+            float heading = hull.DrawnHeadingDegrees();
+            float elevation = hull.BakeElevationDegrees;
+            if (hull.SupportsContinuousRock && hull.Visual != null &&
+                MountedRockPoseMath.TryDrawnPoint(hull.Visual.position, deckPoint, heading, hull.AppliedRollDegrees,
+                                                  hull.AppliedPitchDegrees, hull.AppliedHeaveMeters, elevation,
+                                                  out Vector2 drawn))
+                return drawn;
+            return boatPosition + DeckAreaMath.DeckToWorld(flat, deckPoint.z, heading, elevation);
+        }
+
+        /// <summary>The hull's presenter this frame: the host's current one, else the one found at binding.
+        /// Presenters are plain objects, never components, so they cannot be found by a component search.</summary>
+        public IBoatHullPresenter LiveHull()
+        {
+            if (_host == null && _hull != null) _hull.TryGetComponent(out _host);
+            IBoatHullPresenter p = _host != null && _host.Presenter != null ? _host.Presenter : _resolvedHull;
+            return p is Object o && o == null ? null : p;
+        }
+
+        /// <summary>A deck point on the sole under it: the walkable deck's own height there.</summary>
+        private Vector3 OnTheSole(Vector2 deckPoint)
+        {
+            if (_deck == null || !_deck.HasWalkableDeck()) return new Vector3(deckPoint.x, deckPoint.y, 0f);
+            int hint = 0;
+            _deck.ClampToWalkable(deckPoint, ref hint, out float height);
+            return new Vector3(deckPoint.x, deckPoint.y, height);
+        }
+
+        private static void SetWorld(SpriteRenderer r, Vector2 at)
+        {
+            Transform t = r.transform;
+            t.SetPositionAndRotation(new Vector3(at.x, at.y, t.position.z), Quaternion.identity);
+        }
+
+        /// <summary>The animal in her hand, from the catch art's held sheet at her facing; null (nothing drawn)
+        /// when the species has no held art. Looked up only when the animal or her facing cell changes.</summary>
+        private Sprite HeldSprite(in CatchItem item, float facingDegrees)
+        {
+            int key = Mathf.RoundToInt(Mathf.Repeat(facingDegrees, 360f));
+            if (!ReferenceEquals(item.SpeciesId, _heldSpecies) || item.WeightKg != _heldWeightKg || key != _heldFacingKey)
+            {
+                _heldSpecies = item.SpeciesId;
+                _heldWeightKg = item.WeightKg;
+                _heldFacingKey = key;
+                _heldSprite = FishArtLibrary.HeldCatchSprite(item.SpeciesId, item.WeightKg, facingDegrees);
+            }
+            return _heldSprite;
         }
 
         // ---- the hand ---------------------------------------------------------------------------------
@@ -319,21 +432,25 @@ namespace HiddenHarbours.App
             _skipper.HoldHeading(Mathf.Repeat(headingDegrees, 360f));
         }
 
-        private void Carry(Sprite sprite, Vector2 hullLocal)
+        /// <summary>What is in her hands this frame, and where on the deck; drawn by <see cref="Place"/>. A crate
+        /// is held at her feet and lifted by the Def's carry offset (as she carries it ashore); an animal at her
+        /// hands' height. Both at the art's own pixel size.</summary>
+        private void Carry(Sprite sprite, Vector2 hullLocal, bool crate)
         {
+            float height = 0f;
+            if (_deck != null && _deck.HasWalkableDeck())
+            {
+                int hint = 0;
+                _deck.ClampToWalkable(hullLocal, ref hint, out height);
+            }
+            _inHandDeck = new Vector3(hullLocal.x, hullLocal.y, crate ? height : height + _def.HandHeightMeters);
+            _inHandScreenOffset = crate ? _def.CrateCarryOffsetMeters : Vector2.zero;
             if (sprite == null)
             {
                 if (_inHand.enabled) _inHand.enabled = false;
                 return;
             }
-            if (_inHand.sprite != sprite)
-            {
-                _inHand.sprite = sprite;
-                float scale = sprite == _def.LandingCrateSprite ? 1f : _def.CatchDrawScale;
-                _inHand.transform.localScale = new Vector3(scale, scale, 1f);
-            }
-            _inHandDeck = hullLocal;
-            PlaceOnDeck(_inHand, hullLocal);
+            if (_inHand.sprite != sprite) _inHand.sprite = sprite;
             if (!_inHand.enabled) _inHand.enabled = true;
         }
 
@@ -341,7 +458,9 @@ namespace HiddenHarbours.App
         {
             TrapDef trap = _def.Trap;
             if (trap == null || trap.SplashBurstFrames == null || trap.SplashBurstFrames.Length == 0) return;
-            Vector2 at = _inHand.transform.position;   // where the hand let go, in the world
+            // Where the hand let go, in the world: the over-the-side point on her drawn hull, even when the
+            // animal itself had no held art to draw.
+            Vector2 at = DrawnDeckPoint(_hull.transform.position, LiveHull(), _inHandDeck, -_hull.transform.eulerAngles.z);
             TrapSplashFx.Play(trap.SplashBurstFrames, trap.SplashBurstFps, at);
         }
 
@@ -359,9 +478,11 @@ namespace HiddenHarbours.App
                 if (_crateBoxes[g] != null)
                 {
                     // Stowed as crates: the crate stands on the sole once it holds a keeper; the animals are in it.
+                    // ShownInCrate still counts what the crate holds; no animal is drawn loose.
                     bool full = show > 0;
                     if (_crateBoxes[g].enabled != full) _crateBoxes[g].enabled = full;
-                    show = 0;
+                    _shown[g] = show;
+                    continue;
                 }
                 if (show == _shown[g] && !newDay) continue;
 
@@ -372,9 +493,12 @@ namespace HiddenHarbours.App
                     for (int k = 0; k < animals.Count && slot < show; k++)
                     {
                         if (!animals[k].Keeper || animals[k].Grade != g || now < animals[k].DoneAt) continue;
-                        SpriteRenderer r = _crates[g][slot++];
-                        if (r.sprite != animals[k].Sprite) r.sprite = animals[k].Sprite;
-                        if (!r.enabled) r.enabled = true;
+                        // The catch art's lay sprite at its own size; a species with none is not drawn.
+                        SpriteRenderer r = _crates[g][slot];
+                        Sprite laid = FishArtLibrary.LaidCatchSprite(animals[k].Item.SpeciesId, animals[k].Item.WeightKg, slot);
+                        slot++;
+                        if (r.sprite != laid) r.sprite = laid;
+                        if (r.enabled != (laid != null)) r.enabled = laid != null;
                     }
                 }
                 for (int j = slot; j < _crates[g].Length; j++)
@@ -382,52 +506,6 @@ namespace HiddenHarbours.App
                 _shown[g] = slot;
             }
             if (catchOfTheDay != null) _shownDay = catchOfTheDay.DayIndex;
-        }
-
-        // ---- on her drawn deck -------------------------------------------------------------------------
-
-        /// <summary>The hull's drawn heading, compass degrees: her presenter's when she is skinned, else the
-        /// heading her transform turns her to.</summary>
-        private float DrawnHeading(out float elevation)
-        {
-            IBoatHullPresenter p = _hull != null ? _hull.GetComponentInChildren<IBoatHullPresenter>() : null;
-            if (p is Object o && o == null) p = null;
-            elevation = p != null ? p.BakeElevationDegrees : DeckAreaMath.PlanViewElevationDegrees;
-            return p != null ? p.DrawnHeadingDegrees() : -_hull.transform.eulerAngles.z;
-        }
-
-        /// <summary>
-        /// Stands a deck renderer on the deck as the hull is DRAWN: the deck point projected through her drawn
-        /// heading and bake elevation at the height of the deck under it (<see cref="DeckAreaMath.DeckToWorld"/>,
-        /// the stern gear's own placement), and kept upright. A pixel sprite turned with the hull is resampled
-        /// and stands on its side; one placed at sea level hangs off the drawn rail.
-        /// </summary>
-        private void PlaceOnDeck(SpriteRenderer r, Vector2 deckPoint)
-        {
-            if (r == null || _hull == null) return;
-            float height = 0f;
-            if (_deck != null && _deck.HasWalkableDeck())
-            {
-                int hint = 0;
-                _deck.ClampToWalkable(deckPoint, ref hint, out height);
-            }
-            float heading = DrawnHeading(out float elevation);
-            Vector2 offset = DeckAreaMath.DeckToWorld(deckPoint, height, heading, elevation);
-            Vector3 boat = _hull.transform.position;
-            r.transform.SetPositionAndRotation(new Vector3(boat.x + offset.x, boat.y + offset.y, boat.z), Quaternion.identity);
-        }
-
-        /// <summary>Re-stands the crates when her drawn heading turns (they ride her position as her children).</summary>
-        private void PlaceTheCrates()
-        {
-            float heading = DrawnHeading(out _);
-            if (!float.IsNaN(_placedHeading) && Mathf.Abs(Mathf.DeltaAngle(_placedHeading, heading)) < FacingEpsilonDegrees) return;
-            _placedHeading = heading;
-            for (int g = 0; g < _crates.Length; g++)
-            {
-                PlaceOnDeck(_crateBoxes[g], _crateStand[g]);
-                for (int j = 0; j < _crates[g].Length; j++) PlaceOnDeck(_crates[g][j], _slotDeck[g][j]);
-            }
         }
 
         private SpriteRenderer Make(string name, Vector2 hullLocal, int sortingLayer, int sortingOrder)

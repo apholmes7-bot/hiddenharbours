@@ -356,10 +356,15 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return At(animal.PickedAt + 0.9 * _def.PickSeconds);
             Assert.That(deck.Step, Is.EqualTo(NpcDeckStep.Picking));
             Assert.That((deck.StandDeckMeters - deck.RailDeckMeters).magnitude, Is.LessThan(0.01f));
-            if (animal.Sprite != null)
+            // In her hand the animal is drawn from its held sheet at the deck's own pixel size, never the
+            // shelf icon scaled down; with no held art for it, nothing is drawn rather than a mixel.
+            Sprite heldArt = HiddenHarbours.Player.FishArtLibrary.HeldCatchSprite(animal.Item.SpeciesId, animal.Item.WeightKg, 0f);
+            Assert.That(deck.InHand.enabled, Is.EqualTo(heldArt != null), "the animal is in her hand when it has held art");
+            if (heldArt != null)
             {
-                Assert.IsTrue(deck.InHand.enabled, "the animal is in her hand");
-                Assert.That(deck.InHand.sprite, Is.EqualTo(animal.Sprite));
+                Assert.That(deck.InHand.sprite.texture, Is.EqualTo(heldArt.texture), "drawn from its held sheet");
+                Assert.That(deck.InHand.sprite.pixelsPerUnit, Is.EqualTo(heldArt.pixelsPerUnit));
+                Assert.That((deck.InHand.transform.lossyScale - Vector3.one).magnitude, Is.LessThan(1e-4f), "at the pixel size, not scaled");
             }
             int before = deck.ShownInCrate(animal.Grade);
             Assert.That(before, Is.EqualTo(caught.StowedAt(animal.PickedAt, animal.Grade)));
@@ -374,9 +379,16 @@ namespace HiddenHarbours.Tests.PlayMode
             Vector2 crate = deck.CrateDeckMeters(animal.Grade);
             Assert.That((deck.StandDeckMeters - (deck.BenchDeckMeters + crate) * 0.5f).magnitude, Is.LessThan(0.05f),
                         "half way through the carry she is half way to the crate");
-            if (animal.Sprite != null)
-                Assert.That(((Vector2)deck.InHand.transform.localPosition - deck.StandDeckMeters).magnitude, Is.LessThan(0.01f),
-                            "and the animal is where her hand is");
+            if (deck.InHand.enabled)
+            {
+                deck.Place();   // in play the presenter's LateUpdate does this once the hull has posed
+                Vector3 handDeck = deck.InHandDeckMeters;
+                Assert.That(((Vector2)handDeck - deck.StandDeckMeters).magnitude, Is.LessThan(0.01f), "held at her stand");
+                Assert.That(handDeck.z, Is.GreaterThanOrEqualTo(_def.HandHeightMeters), "at hand height above her deck");
+                Vector2 hand = NpcPotDeck.DrawnDeckPoint(_hull.transform.position, deck.LiveHull(), handDeck, -_hull.transform.eulerAngles.z);
+                Assert.That(((Vector2)deck.InHand.transform.position - hand).magnitude, Is.LessThan(0.05f),
+                            "and the animal is where her hand is on the drawn deck");
+            }
 
             yield return At(animal.DoneAt + 0.05);
             Assert.That(deck.ShownInCrate(animal.Grade), Is.EqualTo(before + 1), "it is in the crate for its grade");

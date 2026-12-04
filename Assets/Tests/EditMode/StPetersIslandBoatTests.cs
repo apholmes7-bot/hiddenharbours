@@ -146,12 +146,14 @@ namespace HiddenHarbours.Tests.EditMode
                     NpcPotBoatPose dawn = today.PoseAt(today.DayStartSeconds + 1.0);
                     NpcPotBoatPose noonish = today.PoseAt((today.DepartSeconds + today.ReturnSeconds) * 0.5);
                     NpcPotBoatPose night = today.PoseAt(today.DayStartSeconds + _day - 1.0);
-                    Assert.That(dawn.Stage, Is.EqualTo(NpcPotBoatStage.AtBerth));
-                    Assert.That((dawn.Position - _def.BerthPosition).magnitude, Is.LessThan(0.01f), "at her berth before she goes");
+                    Vector2 rest = NpcPotDay.RestPosition(_def);
+                    Assert.That(dawn.Stage, Is.EqualTo(NpcPotBoatStage.AtMooring));
+                    Assert.That((dawn.Position - rest).magnitude, Is.LessThan(0.01f), "on her mooring before she goes");
                     Assert.That(noonish.Stage, Is.Not.EqualTo(NpcPotBoatStage.AtBerth), "out at her pots mid-trip");
                     Assert.That((noonish.Position - _def.BerthPosition).magnitude, Is.GreaterThan(20f), "well off the wharf mid-trip");
-                    Assert.That(night.Stage, Is.EqualTo(NpcPotBoatStage.AtBerth));
-                    Assert.That((night.Position - _def.BerthPosition).magnitude, Is.LessThan(0.01f), "back at her berth for the night");
+                    Assert.That(night.Stage, Is.EqualTo(NpcPotBoatStage.AtMooring));
+                    Assert.That((night.Position - rest).magnitude, Is.LessThan(0.01f), "back on her mooring for the night");
+                    Assert.That(HourOf(today, today.ActiveUntilSeconds), Is.LessThan(HomeByHour), $"seed {seed} day {d}: on her mooring by the evening");
                 }
             }
         }
@@ -216,8 +218,8 @@ namespace HiddenHarbours.Tests.EditMode
                 for (double t = shut.DayStartSeconds; t < shut.DayStartSeconds + _day; t += 30.0)
                 {
                     NpcPotBoatPose p = shut.PoseAt(t);
-                    Assert.That(p.Stage, Is.EqualTo(NpcPotBoatStage.AtBerth), "she stays fast on a closed day");
-                    Assert.That((p.Position - _def.BerthPosition).magnitude, Is.LessThan(0.01f));
+                    Assert.That(p.Resting, Is.True, "she stays on her mooring on a closed day");
+                    Assert.That((p.Position - NpcPotDay.RestPosition(_def)).magnitude, Is.LessThan(0.01f));
                     for (int i = 0; i < _def.PotCount; i++)
                         Assert.That(NpcPotDay.PotAt(shut, lastOpen, i, t).Phase, Is.EqualTo(NpcPotPhase.Ashore), "her pots are ashore");
                 }
@@ -310,6 +312,50 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(hull.Overlaps(arrival), Is.False, $"her hull {hull} lies over the arrival berth {arrival}");
             Assert.That(hull.Overlaps(doryRect), Is.False, $"her hull {hull} lies over the dory {doryRect}");
             Assert.That(hull.xMin, Is.GreaterThanOrEqualTo(StPetersLandingLayout.Floor.xMax), "her stern is off the deck, not on it");
+
+            Assert.That(_def.LiesToMooring, Is.True, "she lies to a swing mooring, not across the wharf head");
+            Vector2 m = NpcPotDay.RestPosition(_def);
+            Assert.That(Mathf.Abs(Mathf.DeltaAngle(NpcPotDay.RestHeadingDegrees(_def), 90f)), Is.LessThan(0.01f),
+                        "the clearance below assumes she lies east-west");
+            Rect mooring = Rect.MinMaxRect(m.x - half, m.y - HullHalfBeamMeters, m.x + half, m.y + HullHalfBeamMeters);
+            Rect approach = Rect.MinMaxRect(arrival.xMin, arrival.yMin, float.MaxValue, arrival.yMax);
+            Assert.That(mooring.Overlaps(approach), Is.False, $"her mooring {mooring} lies in the arrival's approach {approach}");
+            Assert.That(mooring.Overlaps(doryRect), Is.False, $"her mooring {mooring} lies over the dory {doryRect}");
+            Assert.That(mooring.Overlaps(hull), Is.False, $"her mooring {mooring} would foul her own berth {hull}");
+        }
+
+        [Test]
+        public void SheComesAlongside_LongEnoughForAHand_AndLandsBeforeSheGoesBack()
+        {
+            int day = FirstHaulingDay();
+            double shortestWait = double.MaxValue, tightestLanding = double.MaxValue;
+            foreach (int seed in Seeds)
+            {
+                for (int d = day; d < day + 6; d++)
+                {
+                    NpcPotDay today = Build(seed, d), yesterday = Build(seed, d - 1);
+                    string where = $"seed {seed} day {d}";
+                    Assert.That(today.AlongsideFromSeconds, Is.GreaterThan(today.ActiveFromSeconds), where + ": she comes in from the mooring");
+                    Assert.That(today.DepartSeconds - today.AlongsideFromSeconds, Is.GreaterThanOrEqualTo(_def.AlongsideBeforeDepartSeconds - 1e-6),
+                                where + ": alongside long enough for a hand to step aboard");
+                    for (double t = today.AlongsideFromSeconds; t < today.DepartSeconds; t += 1.0)
+                    {
+                        NpcPotBoatPose p = today.PoseAt(t);
+                        Assert.That(p.Stage, Is.EqualTo(NpcPotBoatStage.AtBerth), $"{where} at {t}");
+                        Assert.That((p.Position - _def.BerthPosition).magnitude, Is.LessThan(0.01f), $"{where} at {t}");
+                    }
+                    shortestWait = System.Math.Min(shortestWait, today.DepartSeconds - today.AlongsideFromSeconds);
+                    for (double t = today.ReturnSeconds; t < today.LeavesBerthSeconds; t += 1.0)
+                        Assert.That((today.PoseAt(t).Position - _def.BerthPosition).magnitude, Is.LessThan(0.01f), $"{where}: fast alongside at {t}");
+                    var caught = NpcPotDayCatch.Build(_def, seed, today, yesterday, SeasonOn(d), Tide, _day);
+                    NpcPotLanding landing = NpcPotLanding.Build(_def, today, caught);
+                    if (landing.TripCount == 0) continue;
+                    tightestLanding = System.Math.Min(tightestLanding, today.LeavesBerthSeconds - landing.EndSeconds);
+                    Assert.That(landing.EndSeconds, Is.LessThanOrEqualTo(today.LeavesBerthSeconds),
+                                $"{where}: she casts off for the mooring {landing.EndSeconds - today.LeavesBerthSeconds:0.0} s before she is back aboard");
+                }
+            }
+            TestContext.WriteLine($"shortest wait alongside {shortestWait:0.0} s, landing spare {tightestLanding:0.0} s");
         }
 
         [Test]

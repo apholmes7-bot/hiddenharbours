@@ -49,6 +49,24 @@ namespace HiddenHarbours.Fishing
         [Tooltip("Water the content test demands under her keel along the track at spring low.")]
         [Min(0f)] public float KeelClearanceMeters = 0.2f;
 
+        [Header("Swing mooring (off = she lies at her berth whenever she is not working)")]
+        [Tooltip("She rests on a swing mooring in clear water instead of at her berth, and comes alongside the berth " +
+                 "only to take a hand aboard before she casts off and to land her catch, then goes back to the mooring.")]
+        public bool LiesToMooring;
+
+        [Tooltip("Where her mooring holds her, world metres. The scene's moored boat lies here.")]
+        public Vector2 MooringPosition;
+
+        [Tooltip("Her bow's compass heading on the mooring (head to the stream).")]
+        public float MooringHeadingDegrees = 90f;
+
+        [Tooltip("Clock seconds she lies fast alongside her berth before she casts off: long enough for a hand to step aboard.")]
+        [Min(0f)] public float AlongsideBeforeDepartSeconds = 120f;
+
+        [Tooltip("Clock seconds she stays alongside once she is home, before she goes back to her mooring. Her landing " +
+                 "must be done inside it; the content test holds every landing to it.")]
+        [Min(0f)] public float AlongsideAfterReturnSeconds = 600f;
+
         [Header("Clock")]
         [Tooltip("The hour of the game day she casts off.")]
         [Range(0f, 24f)] public float DepartHour = 6f;
@@ -169,11 +187,16 @@ namespace HiddenHarbours.Fishing
         [Min(0f)] public float ReturnOverTheSideMeters = 0.9f;
 
         [Tooltip("Draw the stowed catch as her crates standing on the sole (LandingCrateSprite, at the game's own pixel " +
-                 "size) instead of each animal laid in its crate at CatchDrawScale. Off = the animals are drawn, as before.")]
+                 "size) instead of each animal laid in its crate (the catch art's lay sprite, also at the game's own size).")]
         public bool StowAsCrates;
 
-        [Tooltip("Scale an animal's deck sprite is drawn at in her hand and in a crate, so it reads at its real size beside her.")]
+        [Tooltip("NO LONGER READ: nothing on her deck is drawn rescaled (one pixel size on screen). The animal in her " +
+                 "hand is the catch art's held sheet at its own size, or nothing when the species has none. Kept so " +
+                 "existing assets load unchanged.")]
         [Range(0.05f, 2f)] public float CatchDrawScale = 0.4f;
+
+        [Tooltip("How far above the deck her hands are, metres: where an animal she holds is drawn on her drawn deck.")]
+        [Min(0f)] public float HandHeightMeters = 0.9f;
 
         [Tooltip("NO LONGER READ (ADR 0059 step 2): the catch takes the skipper's order, or the band's Y-sort " +
                  "at the boat's pivot when she has none (Core EffectSorting). Kept so existing assets load unchanged.")]
