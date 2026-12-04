@@ -283,7 +283,7 @@ namespace HiddenHarbours.Tools.RigBaking
         public static VillageBuildingKit.Build? OwnShellFor(string roomKey)
         {
             if (roomKey == GinnyCottageShellBake.Key) return GinnyCottageShellBake.Build();
-            if (roomKey == StPetersTavernShell.Key) return StPetersTavernShell.Build();
+            if (roomKey == StPetersTavernShell.Key || roomKey == StPetersTavernShell.UpperKey) return StPetersTavernShell.Build();
             return null;
         }
 

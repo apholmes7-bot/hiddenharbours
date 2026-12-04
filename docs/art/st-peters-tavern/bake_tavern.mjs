@@ -43,16 +43,17 @@ const BUILDING_CAP = 2048;      // VillageBuildingKit.ImportSizeCap
 const PROP_CAP = 2048;          // InteriorKit's import cap for a prop sheet
 
 // ---- the tavern -------------------------------------------------------------------------------------------------
-// A weathered cedar-shingle public house: one tall storey (upperWindows:false leaves a plain band of wall above the
-// ground-floor windows, which is where the name board goes, above the door hood), a brown cedar roof mended in three
-// places, a red door, a chimney and a galvanised stovepipe for the stove inside. size 0.6 is what gives the wall
-// band its 25 rows over the hood at the door: the board (13 rows, built like LeBlanc's) and the gooseneck lamps over
-// its ends (11 rows) fit with a row to spare. Smaller sizes leave 15 (0.4) or 23 (0.55) rows.
+// A weathered cedar-shingle public house, two storeys: the barroom and its backroom below, the keeper's flat above
+// (owner 2026-12-03, round 5: "the tavern should be larger with a backroom ... an apartment above it"). size 1.2
+// gives a 12.04 m front and 8.88 m depth (the round-4 house was size 0.6, 9.52 x 7.44 m) and a 6.0 m wall, tall
+// enough that upperWindows:true puts a row of upper windows over the ground row; the name board and its gooseneck
+// lamps hang in the band of shingle between the door hood and the upper sills. A brown cedar roof mended in three
+// places, a red door, a chimney and a galvanised stovepipe for the stove inside.
 export const TAVERN = {
   key: 'stPetersTavern',
   label: 'St Peters tavern',
-  optionsJs: "{era:'plain',shape:'gable',siding:'shingle',body:'greyShingle',roof:'asphaltBrown',size:0.6," +
-    "windows:'twoOverTwo',winDensity:0.75,attic:'gable',porch:'none',upperWindows:false,dormers:0,chimneys:1," +
+  optionsJs: "{era:'plain',shape:'gable',siding:'shingle',body:'greyShingle',roof:'asphaltBrown',size:1.2," +
+    "windows:'twoOverTwo',winDensity:0.75,attic:'gable',porch:'none',upperWindows:true,dormers:0,chimneys:1," +
     "shutters:'none',doorPaint:'red',stovepipe:true,roofPatches:3,weather:0.6}",
 };
 
@@ -65,6 +66,13 @@ export const PIECES = [
     note: 'the open shelf run that stands behind the bar' },
   { key: 'stool',      prop: 'stool',      optionsJs: "{wood:'oak',weather:0.4}", note: 'a bar stool' },
   { key: 'roundTable', prop: 'roundTable', optionsJs: "{wood:'oak',weather:0.4}", note: 'a round pedestal table for the room' },
+  // Round 5: the backroom's stores and the flat's sitting corner. Hard-used pine and oak in the backroom.
+  { key: 'keg',        prop: 'barrel',     optionsJs: "{wood:'oak',weather:0.55}", note: 'a hooped keg, stacked in the backroom' },
+  { key: 'crate',      prop: 'crate',      optionsJs: "{wood:'pine',weather:0.6}", note: 'a slatted crate of stores' },
+  { key: 'workbench',  prop: 'table',      optionsJs: "{wood:'pine',len:0.25,weather:0.7}", note: 'the maintenance bench: a plain pine table run against the backroom wall' },
+  { key: 'toolShelf',  prop: 'shelf',      optionsJs: "{wood:'pine',len:0.3,weather:0.65}", note: 'an open shelf of tools and spares over the bench' },
+  { key: 'armchair',   prop: 'armchair',   optionsJs: "{paint:'red',fabric:'blue',fabric2:'cream',wood:'walnut',weather:0.3}", note: "the keeper's armchair in the flat" },
+  { key: 'rug',        prop: 'rug',        optionsJs: "{fabric:'red',fabric2:'gold',len:0.2,weather:0.3}", note: 'a bordered rug for the sitting corner' },
 ];
 
 // ---- loading the rigs -------------------------------------------------------------------------------------------

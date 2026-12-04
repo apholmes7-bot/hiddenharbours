@@ -21,6 +21,9 @@ namespace HiddenHarbours.Tools.RigBaking
         /// <summary>The build key, which is also the barroom's room key and the sheet stem root.</summary>
         public const string Key = "stPetersTavern";
 
+        /// <summary>The keeper's flat over the barroom: the room kit's upper-storey room inside the same shell.</summary>
+        public const string UpperKey = "stPetersTavernUpper";
+
         /// <summary>Where the sheets live: outside the village kit's folder on purpose.</summary>
         public const string Folder = "Assets/_Project/Art/Sprites/Buildings/Tavern";
 
@@ -35,12 +38,12 @@ namespace HiddenHarbours.Tools.RigBaking
             ["siding"] = "shingle",
             ["body"] = "greyShingle",
             ["roof"] = "asphaltBrown",
-            ["size"] = 0.6,
+            ["size"] = 1.2,
             ["windows"] = "twoOverTwo",
             ["winDensity"] = 0.75,
             ["attic"] = "gable",
             ["porch"] = "none",
-            ["upperWindows"] = false,
+            ["upperWindows"] = true,
             ["dormers"] = 0,
             ["chimneys"] = 1,
             ["shutters"] = "none",

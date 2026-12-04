@@ -602,9 +602,11 @@ namespace HiddenHarbours.Art.Editor
             // roof, porch 'none' (the door on the +X eave, as the harbour gable's). Board walls and wide
             // boards underfoot, the stove's hearth on the back wall, and NO beams: the beam bands read
             // as stripes across the floor under the bar.
+            // Round 5 (owner 2026-12-03): the house grew to size 1.2, two storeys, so the barroom, the backroom
+            // behind the bar and the keeper's flat above all stand in one 12.04 x 8.88 m footprint.
             Build.RoomDialled("stPetersTavern", "St Peters tavern — the barroom", new Dictionary<string, object>
                 {
-                    ["size"] = 0.6,
+                    ["size"] = 1.2,
                     ["shell"] = new Dictionary<string, object>
                     {
                         ["era"] = "plain",
@@ -612,12 +614,12 @@ namespace HiddenHarbours.Art.Editor
                         ["siding"] = "shingle",
                         ["body"] = "greyShingle",
                         ["roof"] = "asphaltBrown",
-                        ["size"] = 0.6,
+                        ["size"] = 1.2,
                         ["windows"] = "twoOverTwo",
                         ["winDensity"] = 0.75,
                         ["attic"] = "gable",
                         ["porch"] = "none",
-                        ["upperWindows"] = false,
+                        ["upperWindows"] = true,
                         ["dormers"] = 0,
                         ["chimneys"] = 1,
                         ["shutters"] = "none",
@@ -640,7 +642,50 @@ namespace HiddenHarbours.Art.Editor
                     // Not a home: no cottage plan painted in (sofa, beds, stair, kitchen). The bar, its
                     // shelf, the stools and the tables stand from the tavern prefab instead.
                     ["coastalPass"] = false,
-                }, "the barroom: the bar, its shelf, stools and two round tables stand from the tavern prefab"),
+                }, "the barroom and the backroom behind the bar: the bar, its shelf, stools, tables, kegs and the " +
+                   "workbench stand from the tavern prefab"),
+
+            // THE KEEPER'S FLAT over the tavern (round 5). The same shell, exactly, one storey up: plaster and
+            // cream paper over a wainscot, plank floor, no hearth on its back wall (the kitchen run stands
+            // there) and no beams. Its kitchen, bathroom, bed and sitting corner stand from the tavern prefab.
+            Build.RoomDialled("stPetersTavernUpper", "St Peters tavern — the keeper's flat", new Dictionary<string, object>
+                {
+                    ["size"] = 1.2,
+                    ["shell"] = new Dictionary<string, object>
+                    {
+                        ["era"] = "plain",
+                        ["shape"] = "gable",
+                        ["siding"] = "shingle",
+                        ["body"] = "greyShingle",
+                        ["roof"] = "asphaltBrown",
+                        ["size"] = 1.2,
+                        ["windows"] = "twoOverTwo",
+                        ["winDensity"] = 0.75,
+                        ["attic"] = "gable",
+                        ["porch"] = "none",
+                        ["upperWindows"] = true,
+                        ["dormers"] = 0,
+                        ["chimneys"] = 1,
+                        ["shutters"] = "none",
+                        ["doorPaint"] = "red",
+                        ["stovepipe"] = true,
+                        ["roofPatches"] = 3,
+                        ["weather"] = 0.6,
+                    },
+                    ["storey"] = "upper",
+                    ["floor"] = "plank",
+                    ["wall"] = "plaster",
+                    ["paper"] = "cream",
+                    ["wainscot"] = true,
+                    ["windows"] = "twoOverTwo",
+                    ["winDensity"] = 0.75,
+                    ["door"] = true,
+                    ["dividers"] = 0,
+                    ["hearth"] = false,
+                    ["beams"] = false,
+                    ["weather"] = 0.3,
+                    ["coastalPass"] = false,
+                }, "the keeper's flat: kitchen, bathroom, bed and sitting corner stand from the tavern prefab"),
 
         };
 
@@ -721,7 +766,7 @@ namespace HiddenHarbours.Art.Editor
         /// contract (an art drop drawn for one building): what <see cref="InteriorCatalog.DoorwayModelMetres"/>
         /// reads the shell's door wall from. Null for every room whose shell is in the kit.</summary>
         public static string OwnShellSidecarFor(string roomKey) =>
-            roomKey == "stPetersTavern"
+            roomKey == "stPetersTavern" || roomKey == "stPetersTavernUpper"
                 ? "Assets/_Project/Art/Sprites/Buildings/Tavern/Village_stPetersTavern.json"
                 : null;
 
