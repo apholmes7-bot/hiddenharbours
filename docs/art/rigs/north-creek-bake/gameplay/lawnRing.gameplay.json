@@ -1,0 +1,85 @@
+{
+ "schema": "hidden-harbours/nmc-key-scene-piece@1",
+ "generatedBy": "north-creek-bake/bake.cjs",
+ "kind": "lawnRing",
+ "scene": "keyscene.nmc_north_creek",
+ "units": "plan metres about the piece’s origin, e east, n north, z up, in its own unturned frame (dir 4, the show face south)",
+ "variants": [
+  {
+   "sprite": "NmcCreek_lawnRing_d4_22098fb1",
+   "dir": 4,
+   "options": {
+    "mats": [
+     "yel",
+     "seaG",
+     "red",
+     "trimW"
+    ]
+   },
+   "kind": "lawnRing",
+   "foot": [
+    -1.95,
+    1.95,
+    -1.95,
+    1.95
+   ],
+   "walk": "solid",
+   "collider": {
+    "shape": "box",
+    "box": [
+     -0.42,
+     0.42,
+     -0.42,
+     0.42
+    ]
+   },
+   "sortN": -0.42,
+   "lights": [
+    {
+     "at": [
+      0,
+      0,
+      0.72
+     ],
+     "colour": "#ff9a4a",
+     "reachM": 3.2,
+     "intensity": 0.5,
+     "when": "dusk"
+    }
+   ],
+   "anchors": {
+    "seats": [
+     [
+      0,
+      1.45,
+      0.28,
+      "S"
+     ],
+     [
+      1.45,
+      0,
+      0.28,
+      "W"
+     ],
+     [
+      0,
+      -1.45,
+      0.28,
+      "N"
+     ],
+     [
+      -1.45,
+      0,
+      0.28,
+      "E"
+     ]
+    ],
+    "fire": [
+     0,
+     0,
+     0.42
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "schema": "hidden-harbours/nmc-key-scene-piece@1",
+ "generatedBy": "north-creek-bake/bake.cjs",
+ "kind": "hedge",
+ "scene": "keyscene.nmc_north_creek",
+ "units": "plan metres about the piece’s origin, e east, n north, z up, in its own unturned frame (dir 4, the show face south)",
+ "variants": [
+  {
+   "sprite": "NmcCreek_hedge_d4_dedd8aef",
+   "dir": 4,
+   "options": {
+    "len": 4.4,
+    "h": 0.9,
+    "d": 0.75
+   },
+   "kind": "hedge",
+   "foot": [
+    -2.2,
+    2.2,
+    -0.375,
+    0.375
+   ],
+   "walk": "solid",
+   "collider": {
+    "shape": "box",
+    "box": [
+     -2.2,
+     2.2,
+     -0.375,
+     0.375
+    ]
+   },
+   "sortN": -0.375,
+   "lights": [],
+   "anchors": {}
+  },
+  {
+   "sprite": "NmcCreek_hedge_d4_83d5b908",
+   "dir": 4,
+   "options": {
+    "len": 7.2,
+    "h": 0.9,
+    "d": 0.75
+   },
+   "kind": "hedge",
+   "foot": [
+    -3.6,
+    3.6,
+    -0.375,
+    0.375
+   ],
+   "walk": "solid",
+   "collider": {
+    "shape": "box",
+    "box": [
+     -3.6,
+     3.6,
+     -0.375,
+     0.375
+    ]
+   },
+   "sortN": -0.375,
+   "lights": [],
+   "anchors": {}
+  }
+ ]
+}

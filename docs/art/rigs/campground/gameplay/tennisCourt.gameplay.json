@@ -1,0 +1,165 @@
+{
+ "schema": "hidden-harbours/nmc-key-scene-piece@1",
+ "generatedBy": "campground/bake.cjs",
+ "kind": "tennisCourt",
+ "scene": "keyscene.nmc_campground",
+ "units": "plan metres about the piece’s origin, e east, n north, z up, in its own unturned frame (dir 4, the show face south)",
+ "variants": [
+  {
+   "sprite": "NmcCamp_tennisCourt_d4_4f53cda1",
+   "dir": 4,
+   "options": {},
+   "foot": [
+    -8.25,
+    9.45,
+    -16,
+    16
+   ],
+   "walk": "over",
+   "collider": null,
+   "sortN": 16,
+   "lights": [
+    {
+     "at": [
+      -4.95,
+      -7.5,
+      6.6
+     ],
+     "colour": "#f6f0dc",
+     "reachM": 9,
+     "intensity": 0.7,
+     "when": "dusk"
+    },
+    {
+     "at": [
+      4.95,
+      -7.5,
+      6.6
+     ],
+     "colour": "#f6f0dc",
+     "reachM": 9,
+     "intensity": 0.7,
+     "when": "dusk"
+    },
+    {
+     "at": [
+      -4.95,
+      7.5,
+      6.6
+     ],
+     "colour": "#f6f0dc",
+     "reachM": 9,
+     "intensity": 0.7,
+     "when": "dusk"
+    },
+    {
+     "at": [
+      4.95,
+      7.5,
+      6.6
+     ],
+     "colour": "#f6f0dc",
+     "reachM": 9,
+     "intensity": 0.7,
+     "when": "dusk"
+    }
+   ],
+   "anchors": {
+    "gate": [
+     8.25,
+     0,
+     0
+    ],
+    "net": [
+     0,
+     0,
+     1.04
+    ],
+    "poles": [
+     [
+      -8,
+      -7.5,
+      0
+     ],
+     [
+      8,
+      -7.5,
+      0
+     ],
+     [
+      -8,
+      7.5,
+      0
+     ],
+     [
+      8,
+      7.5,
+      0
+     ]
+    ]
+   },
+   "solids": [
+    [
+     -8.25,
+     8.25,
+     -16.05,
+     -15.95
+    ],
+    [
+     -8.25,
+     8.25,
+     15.95,
+     16.05
+    ],
+    [
+     -8.3,
+     -8.2,
+     -16,
+     16
+    ],
+    [
+     8.2,
+     8.3,
+     -16,
+     -0.6
+    ],
+    [
+     8.2,
+     8.3,
+     0.6,
+     16
+    ],
+    [
+     -6.44,
+     6.45,
+     -0.05,
+     0.05
+    ],
+    [
+     -8.07,
+     -7.93,
+     -7.57,
+     -7.43
+    ],
+    [
+     7.93,
+     8.07,
+     -7.57,
+     -7.43
+    ],
+    [
+     -8.07,
+     -7.93,
+     7.43,
+     7.57
+    ],
+    [
+     7.93,
+     8.07,
+     7.43,
+     7.57
+    ]
+   ]
+  }
+ ]
+}
