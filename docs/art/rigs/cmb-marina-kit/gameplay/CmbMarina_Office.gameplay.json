@@ -1,0 +1,465 @@
+{
+ "schema": "hidden-harbours/cmb-marina-piece@1",
+ "generatedBy": "cmb-marina-kit/bake.cjs, CmbMarinaPieces 1.0 (2026-12-04: Group A)",
+ "key": "CmbMarina_Office",
+ "piece": "marinaOffice",
+ "kind": "cmbOffice",
+ "name": "The marina office and chandlery",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.cmb_marina_ashore"
+ ],
+ "ids": [
+  "structure.cmb_marina_office"
+ ],
+ "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
+ "sprite": {
+  "file": "CmbMarina_Office.png",
+  "w": 466,
+  "h": 327,
+  "pivotPx": [
+   233,
+   221
+  ],
+  "pivotUnity": [
+   0.5,
+   0.324159
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": "CmbMarina_Office_glow.png"
+ },
+ "size": {
+  "w": 14,
+  "d": 9,
+  "h": 8.38,
+  "floor": 0.3
+ },
+ "bounds": {
+  "e": [
+   -7.25,
+   7.25
+  ],
+  "n": [
+   -5.1,
+   4.75
+  ],
+  "z": [
+   0,
+   8.375
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footprint": [
+  -7.05,
+  7.05,
+  -4.5,
+  4.55
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -7.05,
+     -2.95
+    ],
+    [
+     7.05,
+     -2.95
+    ],
+    [
+     7.05,
+     4.55
+    ],
+    [
+     -7.05,
+     4.55
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -7.05,
+     -4.5
+    ],
+    [
+     -6.95,
+     -4.5
+    ],
+    [
+     -6.95,
+     -2.95
+    ],
+    [
+     -7.05,
+     -2.95
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     6.95,
+     -4.5
+    ],
+    [
+     7.05,
+     -4.5
+    ],
+    [
+     7.05,
+     -2.95
+    ],
+    [
+     6.95,
+     -2.95
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -4.5,
+  "pivotYOffsetUnits": -2.893,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge, in the piece’s own frame before its facing. A row with its own SortY in the record overrides this."
+ },
+ "stations": [
+  {
+   "id": "officeDoor",
+   "verb": "enter",
+   "at": [
+    -2.9,
+    -2.9,
+    0.3
+   ],
+   "stand": [
+    -2.9,
+    -3.8
+   ],
+   "px": [
+    140.2,
+    273.297
+   ]
+  },
+  {
+   "id": "chandleryDoor",
+   "verb": "enter",
+   "at": [
+    0,
+    -2.9,
+    0.3
+   ],
+   "stand": [
+    0,
+    -3.8
+   ],
+   "px": [
+    233,
+    273.297
+   ]
+  }
+ ],
+ "options": {},
+ "boards": [
+  {
+   "id": "name",
+   "rows": [
+    "prop.cmb_marina_name_board"
+   ],
+   "words": null,
+   "waitingFor": "the marina’s name",
+   "lettering": "none: the board is drawn blank; the name goes on as a layer of its own over these corners once the owner gives it",
+   "cornersM": [
+    [
+     -1.55,
+     -2.96,
+     3.65
+    ],
+    [
+     1.55,
+     -2.96,
+     3.65
+    ],
+    [
+     1.55,
+     -2.96,
+     4.35
+    ],
+    [
+     -1.55,
+     -2.96,
+     4.35
+    ]
+   ],
+   "cornersPx": [
+    [
+     183.4,
+     192.411
+    ],
+    [
+     282.6,
+     192.411
+    ],
+    [
+     282.6,
+     175.251
+    ],
+    [
+     183.4,
+     175.251
+    ]
+   ]
+  },
+  {
+   "id": "office",
+   "rows": [
+    "prop.cmb_office_sign"
+   ],
+   "words": "OFFICE",
+   "waitingFor": null,
+   "lettering": "painted on the board in this sprite",
+   "cornersM": [
+    [
+     -3.85,
+     -2.96,
+     2.6
+    ],
+    [
+     -1.95,
+     -2.96,
+     2.6
+    ],
+    [
+     -1.95,
+     -2.96,
+     3.02
+    ],
+    [
+     -3.85,
+     -2.96,
+     3.02
+    ]
+   ],
+   "cornersPx": [
+    [
+     109.8,
+     218.15
+    ],
+    [
+     170.6,
+     218.15
+    ],
+    [
+     170.6,
+     207.854
+    ],
+    [
+     109.8,
+     207.854
+    ]
+   ]
+  },
+  {
+   "id": "chandlery",
+   "rows": [
+    "prop.cmb_chandlery_sign"
+   ],
+   "words": "CHANDLERY",
+   "waitingFor": null,
+   "lettering": "painted on the board in this sprite",
+   "cornersM": [
+    [
+     -1.3,
+     -2.98,
+     2.64
+    ],
+    [
+     1.3,
+     -2.98,
+     2.64
+    ],
+    [
+     1.3,
+     -2.98,
+     3.06
+    ],
+    [
+     -1.3,
+     -2.98,
+     3.06
+    ]
+   ],
+   "cornersPx": [
+    [
+     191.4,
+     217.581
+    ],
+    [
+     274.6,
+     217.581
+    ],
+    [
+     274.6,
+     207.285
+    ],
+    [
+     191.4,
+     207.285
+    ]
+   ]
+  }
+ ],
+ "light": {
+  "emitters": [
+   "win",
+   "glow"
+  ],
+  "when": "dusk to dawn (the game’s lamp rule)",
+  "lights": [
+   {
+    "at": [
+     -0.868,
+     -3.24,
+     4.71
+    ],
+    "px": [
+     205.224,
+     172.186
+    ],
+    "colour": "#ffd9a0",
+    "intensity": 0.55,
+    "reachM": 3.2,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     0.868,
+     -3.24,
+     4.71
+    ],
+    "px": [
+     260.776,
+     172.186
+    ],
+    "colour": "#ffd9a0",
+    "intensity": 0.55,
+    "reachM": 3.2,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     -3.47,
+     -3.2,
+     3.34
+    ],
+    "px": [
+     121.96,
+     204.947
+    ],
+    "colour": "#ffd9a0",
+    "intensity": 0.45,
+    "reachM": 2.6,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     -2.33,
+     -3.2,
+     3.34
+    ],
+    "px": [
+     158.44,
+     204.947
+    ],
+    "colour": "#ffd9a0",
+    "intensity": 0.45,
+    "reachM": 2.6,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     -0.78,
+     -3.2,
+     3.34
+    ],
+    "px": [
+     208.04,
+     204.947
+    ],
+    "colour": "#ffd9a0",
+    "intensity": 0.45,
+    "reachM": 2.6,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     0.78,
+     -3.2,
+     3.34
+    ],
+    "px": [
+     257.96,
+     204.947
+    ],
+    "colour": "#ffd9a0",
+    "intensity": 0.45,
+    "reachM": 2.6,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     0,
+     -3.9,
+     2.5
+    ],
+    "px": [
+     233,
+     239.936
+    ],
+    "colour": "#ffd39a",
+    "intensity": 0.4,
+    "reachM": 3.5,
+    "when": "night",
+    "castsShadows": true
+   }
+  ]
+ },
+ "building": {
+  "door": {
+   "at": [
+    -2.9,
+    -2.9,
+    0.3
+   ],
+   "facing": "S",
+   "px": [
+    140.2,
+    273.297
+   ]
+  },
+  "glowingWindows": 6,
+  "interior": "the office, a chandlery counter, washrooms and showers (the plan)",
+  "kitchen": "staff microwave counter",
+  "bathroom": "toilets and showers",
+  "windows": "marine: no cross frames",
+  "interiorNote": "Exteriors only in this lane: the interior is not drawn."
+ }
+}

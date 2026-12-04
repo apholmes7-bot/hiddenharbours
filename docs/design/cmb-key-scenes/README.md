@@ -208,6 +208,18 @@ PRO SHOP, CANTEEN, STOP, and each tee's HOLE n PAR n. The store has no name in t
 
 None of these blocks Group A's small pieces. Questions 3, 4, 5, 7 and 9 decide the marina's big ones.
 
+## 7a. Group A, the marina: drawn (2026-12-04)
+
+The marina's pictures are baked: [`docs/art/rigs/cmb-marina-kit/`](../../art/rigs/cmb-marina-kit/README.md).
+- **Water side:** the wharf rig and marina kit at Cumberland's sizes: floats, fingers, the fixed pier, the bulkhead, the
+  breakwater and jetty, the ramp, the 16 m gangway in nine tide steps, and the fixtures.
+- **Shore side:** the office and chandlery, the washroom block, the boat shed, the fuel locker and pumps, the dock cart,
+  the NO WAKE sign, the cradle and the jack stands.
+
+The big pieces follow this page's recommended answers to questions 3, 4, 5 and 7. The bar float (question 9) waits.
+If the owner answers otherwise, the records change and the kit bakes again; row ids stay. Every row stays unplaced.
+The marina's name board is drawn blank, its corners in the office's sidecar.
+
 ## 8. Not this lane's
 
 Boats and their rigs, the door to Nine Mile Creek, the marina's purchase, charters and the resort's business, golf

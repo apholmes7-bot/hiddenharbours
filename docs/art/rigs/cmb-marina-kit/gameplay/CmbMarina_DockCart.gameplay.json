@@ -1,0 +1,104 @@
+{
+ "schema": "hidden-harbours/cmb-marina-piece@1",
+ "generatedBy": "cmb-marina-kit/bake.cjs, CmbMarinaPieces 1.0 (2026-12-04: Group A)",
+ "key": "CmbMarina_DockCart",
+ "piece": "dockCart",
+ "kind": "cmbDockCart",
+ "name": "A dock cart",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.cmb_marina"
+ ],
+ "ids": [
+  "prop.cmb_dock_cart_1",
+  "prop.cmb_dock_cart_2",
+  "prop.cmb_dock_cart_3"
+ ],
+ "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
+ "sprite": {
+  "file": "CmbMarina_DockCart.png",
+  "w": 36,
+  "h": 52,
+  "pivotPx": [
+   18,
+   40
+  ],
+  "pivotUnity": [
+   0.5,
+   0.230769
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 0.8,
+  "d": 1.4,
+  "h": 0.9,
+  "floor": 0
+ },
+ "bounds": {
+  "e": [
+   -0.52,
+   0.52
+  ],
+  "n": [
+   -0.663,
+   0.82
+  ],
+  "z": [
+   0,
+   0.92
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footprint": [
+  -0.48,
+  0.48,
+  -0.6,
+  0.85
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -0.48,
+     -0.6
+    ],
+    [
+     0.48,
+     -0.6
+    ],
+    [
+     0.48,
+     0.85
+    ],
+    [
+     -0.48,
+     0.85
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -0.6,
+  "pivotYOffsetUnits": -0.386,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge, in the piece’s own frame before its facing. A row with its own SortY in the record overrides this."
+ },
+ "stations": [],
+ "options": {},
+ "boards": [],
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

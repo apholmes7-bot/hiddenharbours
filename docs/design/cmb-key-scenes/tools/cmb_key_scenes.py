@@ -207,9 +207,10 @@ for pid, piece, x, nm in (('prop.cmb_fuel_pump_gas', 'fuelPump', 238, 'the gasol
     m.row(pid, 'setPiece', piece, KIT['A'], (x, -156.9), 'A', 'missing', on='water', z=0.5, dir_=0, owner='CMB4', name=nm,
           size=[0.7, 0.5, 1.6], source='dock.cmb_t_head: the fuel pump and the pump-out on its north face', question='Q4',
           reuse='candidates: GasStation dispenser_sDock, Utility fuelPump (look-rule check owed)' if piece == 'fuelPump' else 'MarinaGeo pump-out (marinaRig.js)')
-m.row('structure.cmb_fuel_locker', 'setPiece', 'fuelLocker', KIT['A'], (241, -157.9), 'A', 'missing', on='water', z=0.5, dir_=0,
+m.row('structure.cmb_fuel_locker', 'setPiece', 'fuelLocker', KIT['A'], (241, -157.9), 'A', 'missing', on='water', z=0.5, dir_=4,
       owner='CMB4', name='the fuel attendant’s locker: hose reels, spill kit, the FUEL board', size=[2.2, 1.2, 2.1], question='Q4')
-sign_row(m, 'prop.cmb_fuel_sign', 'structure.cmb_fuel_locker', 'its north face', (241, -157.3), 1.6, lettering='FUEL', dir_=0)
+# the locker faces south, across the T-head's walk, so its board reads from the camera (a north face is never seen)
+sign_row(m, 'prop.cmb_fuel_sign', 'structure.cmb_fuel_locker', 'its south face', (241, -158.55), 2.4, lettering='FUEL', dir_=4)
 peds = [(223.9, l[0][1]) for l in DOCKS['dock.cmb_main_pier_fingers']['lines']] + \
        [(251.1, l[0][1]) for l in DOCKS['dock.cmb_east_pier_fingers']['lines']] + \
        [(x, -159.2) for x in (210, 220, 230, 240)] + [(226.2, -132), (226.2, -140), (263, -137)]
@@ -263,8 +264,9 @@ for k, (x, y, ux, uy) in enumerate(pts):
     m.row('structure.cmb_jetty_deck_%d' % k, 'setPiece', 'jettyDeck', KIT['A'], (x, y), 'A', 'missing', z=zc, dir_=4, owner='CMB3',
           walk='on', layer='floor', name='the jetty’s deck: timber on its crest, a rail on the basin side', size=[2.4, round(step, 2)],
           source='ridge.cmb_jetty', extra={'run': [round(ux, 3), round(uy, 3)]})
-m.row('prop.cmb_no_wake_sign', 'setPiece', 'postSign', KIT['A'], (182.4, -145), 'A', 'missing', z=3.0, dir_=3,
-      name='a sign on two posts at the jetty’s head, facing the mouth', lettering='NO WAKE', size=[1.4, 0.2, 2.2])
+# faces south, not south-west: at a diagonal facing its 5 x 7 letters squeeze until N reads as H
+m.row('prop.cmb_no_wake_sign', 'setPiece', 'postSign', KIT['A'], (182.4, -145), 'A', 'missing', z=3.0, dir_=4,
+      name='a sign on two posts at the jetty’s head, facing south over the mouth', lettering='NO WAKE', size=[1.4, 0.2, 2.2])
 m.row('structure.cmb_launch_ramp', 'setPiece', 'launchRamp', KIT['A'], (166, -136), 'A', 'missing', z=ground(166, -136), dir_=4,
       owner='CMB2', walk='on', layer='floor', name='the launch ramp: grooved concrete, 5 m wide, 1 in 7.9', size=[5, 44],
       source='slip.cmb_launch_ramp (plan.json grading)', extra={'from': [166, -114, 3.2], 'to': [166, -158, -2.4], 'pieces': 'head, run (tiles north to south), toe'})

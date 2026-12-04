@@ -1,0 +1,1432 @@
+{
+ "schema": "hidden-harbours/cmb-marina-today@1",
+ "note": "The new pieces of keyscene.cmb_marina and keyscene.cmb_marina_ashore as baked: one sprite per distinct picture, each row pointing at its sprite; each sign board row at the building it is drawn on. Written by bake.cjs; do not edit by hand.",
+ "kit": {
+  "folder": "docs/art/rigs/cmb-marina-kit",
+  "scripts": [
+   {
+    "path": "nmc-set-pieces-kit/lib/weatherSky.js",
+    "sha256Lf": "38300697d5fe685b4800b2a5252aa3c9f0fbcb08bad40e80f6ce3aee1e9c7062"
+   },
+   {
+    "path": "nmc-set-pieces-kit/lib/coastalPass.js",
+    "sha256Lf": "041b0bc32040c10a1bafc57da1d3f19e76047285c2b802861cff67caca5b166d"
+   },
+   {
+    "path": "plaza-stores/nmcStores.js",
+    "sha256Lf": "823ce694e88354c29183bf2f1ac613bc5cb17ac2066ad05ec074601f576452c8"
+   },
+   {
+    "path": "nmc-shore-kit/lib/shoreLaneLib.js",
+    "sha256Lf": "18a9423dec9b2858c7c2fce5193d5a89b76d3538539fe5ddbc5fd77c5d45c7a5"
+   },
+   {
+    "path": "cmb-marina-kit/cmbMarinaPieces.js",
+    "sha256Lf": "e547279764e6b7e972f734c105d01aeb5431972ada5aed54be90d2d6f9db9f3f"
+   }
+  ],
+  "revisions": {
+   "NmcStores": "1.1 (10-06: the side docks)",
+   "CmbMarinaPieces": "1.0 (2026-12-04: Group A)"
+  },
+  "shoreLaneLibrary": "the stand-in (nmc-shore-kit/lib/shoreLaneLib.js), as Nine Mile Creek’s shore pieces"
+ },
+ "bake": {
+  "sky": {
+   "time": 14,
+   "cloud": 0.1,
+   "wind": 0.3
+  },
+  "lit": 0,
+  "outline": false,
+  "edgeStep": 0.86,
+  "ppu": 32,
+  "facing": "each row’s own Dir",
+  "night": "_glow",
+  "importSizeCap": 4096
+ },
+ "scenes": [
+  {
+   "id": "keyscene.cmb_marina",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_cmb_marina.asset",
+   "sha256Lf": "ba88a7468c3a6d52b2da9412d42c77311563e1fa90989f97d306f50cc6d01bd0",
+   "placed": false,
+   "rows": 112
+  },
+  {
+   "id": "keyscene.cmb_marina_ashore",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_cmb_marina_ashore.asset",
+   "sha256Lf": "d0d0c00b65e7408489b43329af79d98bd7c9189716e5469c752afe3e8daaadd5",
+   "placed": false,
+   "rows": 30
+  }
+ ],
+ "sprites": [
+  {
+   "name": "CmbMarina_FuelPump_gas",
+   "piece": "fuelPump",
+   "kind": "cmbFuelPump",
+   "dir": 0,
+   "file": "CmbMarina_FuelPump_gas.png",
+   "w": 33,
+   "h": 53,
+   "pivotPx": [
+    19,
+    46
+   ],
+   "glow": "CmbMarina_FuelPump_gas_glow.png",
+   "sidecar": "gameplay/CmbMarina_FuelPump_gas.gameplay.json",
+   "rows": 1,
+   "opaque": 1299
+  },
+  {
+   "name": "CmbMarina_FuelPump_diesel",
+   "piece": "fuelPump",
+   "kind": "cmbFuelPump",
+   "dir": 0,
+   "file": "CmbMarina_FuelPump_diesel.png",
+   "w": 33,
+   "h": 53,
+   "pivotPx": [
+    19,
+    46
+   ],
+   "glow": "CmbMarina_FuelPump_diesel_glow.png",
+   "sidecar": "gameplay/CmbMarina_FuelPump_diesel.gameplay.json",
+   "rows": 1,
+   "opaque": 1299
+  },
+  {
+   "name": "CmbMarina_FuelLocker",
+   "piece": "fuelLocker",
+   "kind": "cmbFuelLocker",
+   "dir": 4,
+   "file": "CmbMarina_FuelLocker.png",
+   "w": 106,
+   "h": 78,
+   "pivotPx": [
+    52,
+    63
+   ],
+   "glow": "CmbMarina_FuelLocker_glow.png",
+   "sidecar": "gameplay/CmbMarina_FuelLocker.gameplay.json",
+   "rows": 1,
+   "opaque": 6184
+  },
+  {
+   "name": "CmbMarina_DockCart",
+   "piece": "dockCart",
+   "kind": "cmbDockCart",
+   "dir": 4,
+   "file": "CmbMarina_DockCart.png",
+   "w": 36,
+   "h": 52,
+   "pivotPx": [
+    18,
+    40
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbMarina_DockCart.gameplay.json",
+   "rows": 3,
+   "opaque": 994
+  },
+  {
+   "name": "CmbMarina_PostSign",
+   "piece": "postSign",
+   "kind": "cmbPostSign",
+   "dir": 4,
+   "file": "CmbMarina_PostSign.png",
+   "w": 46,
+   "h": 58,
+   "pivotPx": [
+    23,
+    57
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbMarina_PostSign.gameplay.json",
+   "rows": 1,
+   "opaque": 944
+  },
+  {
+   "name": "CmbMarina_Office",
+   "piece": "marinaOffice",
+   "kind": "cmbOffice",
+   "dir": 4,
+   "file": "CmbMarina_Office.png",
+   "w": 466,
+   "h": 327,
+   "pivotPx": [
+    233,
+    221
+   ],
+   "glow": "CmbMarina_Office_glow.png",
+   "sidecar": "gameplay/CmbMarina_Office.gameplay.json",
+   "rows": 1,
+   "opaque": 128219
+  },
+  {
+   "name": "CmbMarina_Washrooms",
+   "piece": "washroomBlock",
+   "kind": "cmbWashrooms",
+   "dir": 4,
+   "file": "CmbMarina_Washrooms.png",
+   "w": 214,
+   "h": 219,
+   "pivotPx": [
+    107,
+    148
+   ],
+   "glow": "CmbMarina_Washrooms_glow.png",
+   "sidecar": "gameplay/CmbMarina_Washrooms.gameplay.json",
+   "rows": 1,
+   "opaque": 41830
+  },
+  {
+   "name": "CmbMarina_BoatShed",
+   "piece": "boatShed",
+   "kind": "cmbBoatShed",
+   "dir": 4,
+   "file": "CmbMarina_BoatShed.png",
+   "w": 798,
+   "h": 547,
+   "pivotPx": [
+    399,
+    398
+   ],
+   "glow": "CmbMarina_BoatShed_glow.png",
+   "sidecar": "gameplay/CmbMarina_BoatShed.gameplay.json",
+   "rows": 1,
+   "opaque": 378513
+  },
+  {
+   "name": "CmbMarina_Cradle",
+   "piece": "boatCradle",
+   "kind": "cmbCradle",
+   "dir": 4,
+   "file": "CmbMarina_Cradle.png",
+   "w": 78,
+   "h": 164,
+   "pivotPx": [
+    39,
+    91
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbMarina_Cradle.gameplay.json",
+   "rows": 3,
+   "opaque": 5010
+  },
+  {
+   "name": "CmbMarina_JackStands",
+   "piece": "jackStands",
+   "kind": "cmbJackStands",
+   "dir": 4,
+   "file": "CmbMarina_JackStands.png",
+   "w": 82,
+   "h": 110,
+   "pivotPx": [
+    41,
+    66
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbMarina_JackStands.gameplay.json",
+   "rows": 2,
+   "opaque": 1748
+  }
+ ],
+ "rows": [
+  {
+   "id": "prop.cmb_fuel_pump_gas",
+   "scene": "keyscene.cmb_marina",
+   "sprite": "CmbMarina_FuelPump_gas",
+   "at": [
+    238,
+    -156.9
+   ],
+   "z": 0.5,
+   "dir": 0,
+   "standsOn": "water",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_fuel_pump_diesel",
+   "scene": "keyscene.cmb_marina",
+   "sprite": "CmbMarina_FuelPump_diesel",
+   "at": [
+    242,
+    -156.9
+   ],
+   "z": 0.5,
+   "dir": 0,
+   "standsOn": "water",
+   "sortY": null
+  },
+  {
+   "id": "structure.cmb_fuel_locker",
+   "scene": "keyscene.cmb_marina",
+   "sprite": "CmbMarina_FuelLocker",
+   "at": [
+    241,
+    -157.9
+   ],
+   "z": 0.5,
+   "dir": 4,
+   "standsOn": "water",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_dock_cart_1",
+   "scene": "keyscene.cmb_marina",
+   "sprite": "CmbMarina_DockCart",
+   "at": [
+    221,
+    -124.4
+   ],
+   "z": 3.4,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_dock_cart_2",
+   "scene": "keyscene.cmb_marina",
+   "sprite": "CmbMarina_DockCart",
+   "at": [
+    230,
+    -124.4
+   ],
+   "z": 3.4,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_dock_cart_3",
+   "scene": "keyscene.cmb_marina",
+   "sprite": "CmbMarina_DockCart",
+   "at": [
+    248,
+    -124.4
+   ],
+   "z": 3.4,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_no_wake_sign",
+   "scene": "keyscene.cmb_marina",
+   "sprite": "CmbMarina_PostSign",
+   "at": [
+    182.4,
+    -145
+   ],
+   "z": 3,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "structure.cmb_marina_office",
+   "scene": "keyscene.cmb_marina_ashore",
+   "sprite": "CmbMarina_Office",
+   "at": [
+    196,
+    -112
+   ],
+   "z": 3.4,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": -116.5
+  },
+  {
+   "id": "structure.cmb_marina_washrooms",
+   "scene": "keyscene.cmb_marina_ashore",
+   "sprite": "CmbMarina_Washrooms",
+   "at": [
+    185.8,
+    -120.5
+   ],
+   "z": 3.4,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": -123
+  },
+  {
+   "id": "structure.cmb_marina_shed",
+   "scene": "keyscene.cmb_marina_ashore",
+   "sprite": "CmbMarina_BoatShed",
+   "at": [
+    248,
+    -112
+   ],
+   "z": 3.4,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": -119
+  },
+  {
+   "id": "prop.cmb_boat_cradle_1",
+   "scene": "keyscene.cmb_marina_ashore",
+   "sprite": "CmbMarina_Cradle",
+   "at": [
+    266,
+    -114
+   ],
+   "z": 3.4,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_boat_cradle_2",
+   "scene": "keyscene.cmb_marina_ashore",
+   "sprite": "CmbMarina_Cradle",
+   "at": [
+    272,
+    -114
+   ],
+   "z": 3.4,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_boat_cradle_3",
+   "scene": "keyscene.cmb_marina_ashore",
+   "sprite": "CmbMarina_Cradle",
+   "at": [
+    278,
+    -114
+   ],
+   "z": 3.4,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_jack_stands_1",
+   "scene": "keyscene.cmb_marina_ashore",
+   "sprite": "CmbMarina_JackStands",
+   "at": [
+    282.5,
+    -109
+   ],
+   "z": 3.4,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_jack_stands_2",
+   "scene": "keyscene.cmb_marina_ashore",
+   "sprite": "CmbMarina_JackStands",
+   "at": [
+    282.5,
+    -118
+   ],
+   "z": 3.4,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  }
+ ],
+ "boardsOnBuildings": [
+  {
+   "id": "prop.cmb_fuel_sign",
+   "scene": "keyscene.cmb_marina",
+   "drawnOn": "structure.cmb_fuel_locker",
+   "sprite": "CmbMarina_FuelLocker",
+   "board": "fuel",
+   "words": "FUEL",
+   "waitingFor": null
+  },
+  {
+   "id": "prop.cmb_marina_name_board",
+   "scene": "keyscene.cmb_marina_ashore",
+   "drawnOn": "structure.cmb_marina_office",
+   "sprite": "CmbMarina_Office",
+   "board": "name",
+   "words": null,
+   "waitingFor": "the marina’s name"
+  },
+  {
+   "id": "prop.cmb_office_sign",
+   "scene": "keyscene.cmb_marina_ashore",
+   "drawnOn": "structure.cmb_marina_office",
+   "sprite": "CmbMarina_Office",
+   "board": "office",
+   "words": "OFFICE",
+   "waitingFor": null
+  },
+  {
+   "id": "prop.cmb_chandlery_sign",
+   "scene": "keyscene.cmb_marina_ashore",
+   "drawnOn": "structure.cmb_marina_office",
+   "sprite": "CmbMarina_Office",
+   "board": "chandlery",
+   "words": "CHANDLERY",
+   "waitingFor": null
+  },
+  {
+   "id": "prop.cmb_washrooms_sign",
+   "scene": "keyscene.cmb_marina_ashore",
+   "drawnOn": "structure.cmb_marina_washrooms",
+   "sprite": "CmbMarina_Washrooms",
+   "board": "washrooms",
+   "words": "WASHROOMS SHOWERS",
+   "waitingFor": null
+  },
+  {
+   "id": "prop.cmb_shed_sign",
+   "scene": "keyscene.cmb_marina_ashore",
+   "drawnOn": "structure.cmb_marina_shed",
+   "sprite": "CmbMarina_BoatShed",
+   "board": "boatShed",
+   "words": "BOAT SHED",
+   "waitingFor": null
+  }
+ ],
+ "notBakedHere": [
+  {
+   "id": "structure.cmb_bulkhead_00",
+   "scene": "keyscene.cmb_marina",
+   "piece": "bulkheadFace",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: bulkhead_8"
+  },
+  {
+   "id": "structure.cmb_bulkhead_01",
+   "scene": "keyscene.cmb_marina",
+   "piece": "bulkheadFace",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: bulkhead_8"
+  },
+  {
+   "id": "structure.cmb_bulkhead_02",
+   "scene": "keyscene.cmb_marina",
+   "piece": "bulkheadFace",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: bulkhead_8"
+  },
+  {
+   "id": "structure.cmb_bulkhead_03",
+   "scene": "keyscene.cmb_marina",
+   "piece": "bulkheadFace",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: bulkhead_8"
+  },
+  {
+   "id": "structure.cmb_bulkhead_04",
+   "scene": "keyscene.cmb_marina",
+   "piece": "bulkheadFace",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: bulkhead_8"
+  },
+  {
+   "id": "structure.cmb_bulkhead_05",
+   "scene": "keyscene.cmb_marina",
+   "piece": "bulkheadFace",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: bulkhead_8"
+  },
+  {
+   "id": "structure.cmb_bulkhead_06",
+   "scene": "keyscene.cmb_marina",
+   "piece": "bulkheadFace",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: bulkhead_8"
+  },
+  {
+   "id": "structure.cmb_bulkhead_07",
+   "scene": "keyscene.cmb_marina",
+   "piece": "bulkheadFace",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: bulkhead_8"
+  },
+  {
+   "id": "structure.cmb_bulkhead_08",
+   "scene": "keyscene.cmb_marina",
+   "piece": "bulkheadFace",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: bulkhead_8"
+  },
+  {
+   "id": "structure.cmb_bulkhead_09",
+   "scene": "keyscene.cmb_marina",
+   "piece": "bulkheadFace",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: bulkhead_8"
+  },
+  {
+   "id": "structure.cmb_bulkhead_10",
+   "scene": "keyscene.cmb_marina",
+   "piece": "bulkheadFace",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: bulkhead_8"
+  },
+  {
+   "id": "structure.cmb_bulkhead_11",
+   "scene": "keyscene.cmb_marina",
+   "piece": "bulkheadFace",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: bulkhead_8"
+  },
+  {
+   "id": "structure.cmb_bulkhead_12",
+   "scene": "keyscene.cmb_marina",
+   "piece": "bulkheadFace",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: bulkhead_8"
+  },
+  {
+   "id": "structure.cmb_bulkhead_return_w",
+   "scene": "keyscene.cmb_marina",
+   "piece": "bulkheadReturn",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: bulkhead_4"
+  },
+  {
+   "id": "structure.cmb_bulkhead_return_e",
+   "scene": "keyscene.cmb_marina",
+   "piece": "bulkheadReturn",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: bulkhead_4"
+  },
+  {
+   "id": "dock.cmb_main_pier",
+   "scene": "keyscene.cmb_marina",
+   "piece": "fixedPier",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: pier_fixed"
+  },
+  {
+   "id": "structure.cmb_main_gangway",
+   "scene": "keyscene.cmb_marina",
+   "piece": "gangway",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: gangway_16_s0..s8"
+  },
+  {
+   "id": "dock.cmb_t_head",
+   "scene": "keyscene.cmb_marina",
+   "piece": "walkwayFloat",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: float_walk, float_walk_end"
+  },
+  {
+   "id": "dock.cmb_east_pier",
+   "scene": "keyscene.cmb_marina",
+   "piece": "walkwayFloat",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: float_walk, float_walk_end"
+  },
+  {
+   "id": "structure.cmb_east_gangway",
+   "scene": "keyscene.cmb_marina",
+   "piece": "gangway",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: gangway_16_s0..s8"
+  },
+  {
+   "id": "dock.cmb_main_finger_1",
+   "scene": "keyscene.cmb_marina",
+   "piece": "fingerFloat",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: finger_12"
+  },
+  {
+   "id": "dock.cmb_main_finger_2",
+   "scene": "keyscene.cmb_marina",
+   "piece": "fingerFloat",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: finger_12"
+  },
+  {
+   "id": "dock.cmb_main_finger_3",
+   "scene": "keyscene.cmb_marina",
+   "piece": "fingerFloat",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: finger_12"
+  },
+  {
+   "id": "dock.cmb_main_finger_4",
+   "scene": "keyscene.cmb_marina",
+   "piece": "fingerFloat",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: finger_12"
+  },
+  {
+   "id": "dock.cmb_main_finger_5",
+   "scene": "keyscene.cmb_marina",
+   "piece": "fingerFloat",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: finger_12"
+  },
+  {
+   "id": "dock.cmb_east_finger_1",
+   "scene": "keyscene.cmb_marina",
+   "piece": "fingerFloat",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: finger_8"
+  },
+  {
+   "id": "dock.cmb_east_finger_2",
+   "scene": "keyscene.cmb_marina",
+   "piece": "fingerFloat",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: finger_8"
+  },
+  {
+   "id": "dock.cmb_east_finger_3",
+   "scene": "keyscene.cmb_marina",
+   "piece": "fingerFloat",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: finger_8"
+  },
+  {
+   "id": "dock.cmb_east_finger_4",
+   "scene": "keyscene.cmb_marina",
+   "piece": "fingerFloat",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: finger_8"
+  },
+  {
+   "id": "dock.cmb_east_finger_5",
+   "scene": "keyscene.cmb_marina",
+   "piece": "fingerFloat",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: finger_8"
+  },
+  {
+   "id": "dock.cmb_bar_float",
+   "scene": "keyscene.cmb_marina",
+   "piece": "barFloat",
+   "group": "A",
+   "drawnBy": "nobody yet: waits for Q9 (the bar float)"
+  },
+  {
+   "id": "structure.cmb_float_bar",
+   "scene": "keyscene.cmb_marina",
+   "piece": "venueBar",
+   "group": "A",
+   "drawnBy": "nobody yet: waits for Q9 (the bar float)"
+  },
+  {
+   "id": "structure.cmb_float_stage",
+   "scene": "keyscene.cmb_marina",
+   "piece": "venueStage",
+   "group": "A",
+   "drawnBy": "nobody yet: waits for Q9 (the bar float)"
+  },
+  {
+   "id": "prop.cmb_pump_out",
+   "scene": "keyscene.cmb_marina",
+   "piece": "pumpOut",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: pump_out"
+  },
+  {
+   "id": "prop.cmb_pedestal_01",
+   "scene": "keyscene.cmb_marina",
+   "piece": "utilityPedestal",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: pedestal"
+  },
+  {
+   "id": "prop.cmb_pedestal_02",
+   "scene": "keyscene.cmb_marina",
+   "piece": "utilityPedestal",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: pedestal"
+  },
+  {
+   "id": "prop.cmb_pedestal_03",
+   "scene": "keyscene.cmb_marina",
+   "piece": "utilityPedestal",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: pedestal"
+  },
+  {
+   "id": "prop.cmb_pedestal_04",
+   "scene": "keyscene.cmb_marina",
+   "piece": "utilityPedestal",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: pedestal"
+  },
+  {
+   "id": "prop.cmb_pedestal_05",
+   "scene": "keyscene.cmb_marina",
+   "piece": "utilityPedestal",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: pedestal"
+  },
+  {
+   "id": "prop.cmb_pedestal_06",
+   "scene": "keyscene.cmb_marina",
+   "piece": "utilityPedestal",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: pedestal"
+  },
+  {
+   "id": "prop.cmb_pedestal_07",
+   "scene": "keyscene.cmb_marina",
+   "piece": "utilityPedestal",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: pedestal"
+  },
+  {
+   "id": "prop.cmb_pedestal_08",
+   "scene": "keyscene.cmb_marina",
+   "piece": "utilityPedestal",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: pedestal"
+  },
+  {
+   "id": "prop.cmb_pedestal_09",
+   "scene": "keyscene.cmb_marina",
+   "piece": "utilityPedestal",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: pedestal"
+  },
+  {
+   "id": "prop.cmb_pedestal_10",
+   "scene": "keyscene.cmb_marina",
+   "piece": "utilityPedestal",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: pedestal"
+  },
+  {
+   "id": "prop.cmb_pedestal_11",
+   "scene": "keyscene.cmb_marina",
+   "piece": "utilityPedestal",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: pedestal"
+  },
+  {
+   "id": "prop.cmb_pedestal_12",
+   "scene": "keyscene.cmb_marina",
+   "piece": "utilityPedestal",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: pedestal"
+  },
+  {
+   "id": "prop.cmb_pedestal_13",
+   "scene": "keyscene.cmb_marina",
+   "piece": "utilityPedestal",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: pedestal"
+  },
+  {
+   "id": "prop.cmb_pedestal_14",
+   "scene": "keyscene.cmb_marina",
+   "piece": "utilityPedestal",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: pedestal"
+  },
+  {
+   "id": "prop.cmb_pedestal_15",
+   "scene": "keyscene.cmb_marina",
+   "piece": "utilityPedestal",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: pedestal"
+  },
+  {
+   "id": "prop.cmb_pedestal_16",
+   "scene": "keyscene.cmb_marina",
+   "piece": "utilityPedestal",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: pedestal"
+  },
+  {
+   "id": "prop.cmb_pedestal_17",
+   "scene": "keyscene.cmb_marina",
+   "piece": "utilityPedestal",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: pedestal"
+  },
+  {
+   "id": "prop.cmb_dock_box_1",
+   "scene": "keyscene.cmb_marina",
+   "piece": "dockBox",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: dock_box"
+  },
+  {
+   "id": "prop.cmb_dock_box_2",
+   "scene": "keyscene.cmb_marina",
+   "piece": "dockBox",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: dock_box"
+  },
+  {
+   "id": "prop.cmb_dock_box_3",
+   "scene": "keyscene.cmb_marina",
+   "piece": "dockBox",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: dock_box"
+  },
+  {
+   "id": "prop.cmb_dock_box_4",
+   "scene": "keyscene.cmb_marina",
+   "piece": "dockBox",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: dock_box"
+  },
+  {
+   "id": "prop.cmb_dock_box_5",
+   "scene": "keyscene.cmb_marina",
+   "piece": "dockBox",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: dock_box"
+  },
+  {
+   "id": "prop.cmb_dock_box_6",
+   "scene": "keyscene.cmb_marina",
+   "piece": "dockBox",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: dock_box"
+  },
+  {
+   "id": "prop.cmb_life_ring_1",
+   "scene": "keyscene.cmb_marina",
+   "piece": "lifeRingPost",
+   "group": "A",
+   "drawnBy": "reused: Assets/_Project/Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_lifeRingPost.png"
+  },
+  {
+   "id": "prop.cmb_life_ring_2",
+   "scene": "keyscene.cmb_marina",
+   "piece": "lifeRingPost",
+   "group": "A",
+   "drawnBy": "reused: Assets/_Project/Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_lifeRingPost.png"
+  },
+  {
+   "id": "prop.cmb_life_ring_3",
+   "scene": "keyscene.cmb_marina",
+   "piece": "lifeRingPost",
+   "group": "A",
+   "drawnBy": "reused: Assets/_Project/Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_lifeRingPost.png"
+  },
+  {
+   "id": "prop.cmb_life_ring_4",
+   "scene": "keyscene.cmb_marina",
+   "piece": "lifeRingPost",
+   "group": "A",
+   "drawnBy": "reused: Assets/_Project/Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_lifeRingPost.png"
+  },
+  {
+   "id": "prop.cmb_life_ring_5",
+   "scene": "keyscene.cmb_marina",
+   "piece": "lifeRingPost",
+   "group": "A",
+   "drawnBy": "reused: Assets/_Project/Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_lifeRingPost.png"
+  },
+  {
+   "id": "prop.cmb_dock_lamp_01",
+   "scene": "keyscene.cmb_marina",
+   "piece": "marinaLamp",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: lamp_post"
+  },
+  {
+   "id": "prop.cmb_dock_lamp_02",
+   "scene": "keyscene.cmb_marina",
+   "piece": "marinaLamp",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: lamp_post"
+  },
+  {
+   "id": "prop.cmb_dock_lamp_03",
+   "scene": "keyscene.cmb_marina",
+   "piece": "marinaLamp",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: lamp_post"
+  },
+  {
+   "id": "prop.cmb_dock_lamp_04",
+   "scene": "keyscene.cmb_marina",
+   "piece": "marinaLamp",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: lamp_post"
+  },
+  {
+   "id": "prop.cmb_dock_lamp_05",
+   "scene": "keyscene.cmb_marina",
+   "piece": "marinaLamp",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: lamp_post"
+  },
+  {
+   "id": "prop.cmb_dock_lamp_06",
+   "scene": "keyscene.cmb_marina",
+   "piece": "marinaLamp",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: lamp_post"
+  },
+  {
+   "id": "prop.cmb_dock_lamp_07",
+   "scene": "keyscene.cmb_marina",
+   "piece": "marinaLamp",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: lamp_post"
+  },
+  {
+   "id": "prop.cmb_dock_lamp_08",
+   "scene": "keyscene.cmb_marina",
+   "piece": "marinaLamp",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: lamp_post"
+  },
+  {
+   "id": "prop.cmb_dock_lamp_09",
+   "scene": "keyscene.cmb_marina",
+   "piece": "marinaLamp",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: lamp_post"
+  },
+  {
+   "id": "prop.cmb_dock_lamp_10",
+   "scene": "keyscene.cmb_marina",
+   "piece": "marinaLamp",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: lamp_post"
+  },
+  {
+   "id": "prop.cmb_dock_lamp_11",
+   "scene": "keyscene.cmb_marina",
+   "piece": "marinaLamp",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: lamp_post"
+  },
+  {
+   "id": "prop.cmb_dock_lamp_12",
+   "scene": "keyscene.cmb_marina",
+   "piece": "marinaLamp",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: lamp_post"
+  },
+  {
+   "id": "prop.cmb_gate_main",
+   "scene": "keyscene.cmb_marina",
+   "piece": "gangwayGate",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: gate"
+  },
+  {
+   "id": "prop.cmb_gate_east",
+   "scene": "keyscene.cmb_marina",
+   "piece": "gangwayGate",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: gate"
+  },
+  {
+   "id": "structure.cmb_breakwater_00",
+   "scene": "keyscene.cmb_marina",
+   "piece": "rubbleMound",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: breakwater_8"
+  },
+  {
+   "id": "structure.cmb_breakwater_01",
+   "scene": "keyscene.cmb_marina",
+   "piece": "rubbleMound",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: breakwater_8"
+  },
+  {
+   "id": "structure.cmb_breakwater_02",
+   "scene": "keyscene.cmb_marina",
+   "piece": "rubbleMound",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: breakwater_8"
+  },
+  {
+   "id": "structure.cmb_breakwater_03",
+   "scene": "keyscene.cmb_marina",
+   "piece": "rubbleMound",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: breakwater_8"
+  },
+  {
+   "id": "structure.cmb_breakwater_04",
+   "scene": "keyscene.cmb_marina",
+   "piece": "rubbleMound",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: breakwater_8"
+  },
+  {
+   "id": "structure.cmb_breakwater_05",
+   "scene": "keyscene.cmb_marina",
+   "piece": "rubbleMound",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: breakwater_8"
+  },
+  {
+   "id": "structure.cmb_breakwater_06",
+   "scene": "keyscene.cmb_marina",
+   "piece": "rubbleMound",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: breakwater_8"
+  },
+  {
+   "id": "structure.cmb_breakwater_07",
+   "scene": "keyscene.cmb_marina",
+   "piece": "rubbleMound",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: breakwater_8"
+  },
+  {
+   "id": "structure.cmb_breakwater_08",
+   "scene": "keyscene.cmb_marina",
+   "piece": "rubbleMound",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: breakwater_8"
+  },
+  {
+   "id": "structure.cmb_breakwater_09",
+   "scene": "keyscene.cmb_marina",
+   "piece": "rubbleMound",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: breakwater_8"
+  },
+  {
+   "id": "structure.cmb_breakwater_10",
+   "scene": "keyscene.cmb_marina",
+   "piece": "rubbleMound",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: breakwater_8"
+  },
+  {
+   "id": "structure.cmb_breakwater_head",
+   "scene": "keyscene.cmb_marina",
+   "piece": "rubbleHead",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: breakwater_head"
+  },
+  {
+   "id": "navmark.cmb_breakwater_light",
+   "scene": "keyscene.cmb_marina",
+   "piece": "beacon",
+   "group": "other",
+   "drawnBy": "reused: Art/Sprites/Utility/beacon.png (look-rule check owed)"
+  },
+  {
+   "id": "structure.cmb_jetty_rubble_0",
+   "scene": "keyscene.cmb_marina",
+   "piece": "rubbleMound",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: jetty_rubble_8"
+  },
+  {
+   "id": "structure.cmb_jetty_deck_0",
+   "scene": "keyscene.cmb_marina",
+   "piece": "jettyDeck",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: jetty_deck_8"
+  },
+  {
+   "id": "structure.cmb_jetty_rubble_1",
+   "scene": "keyscene.cmb_marina",
+   "piece": "rubbleMound",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: jetty_rubble_8"
+  },
+  {
+   "id": "structure.cmb_jetty_deck_1",
+   "scene": "keyscene.cmb_marina",
+   "piece": "jettyDeck",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: jetty_deck_8"
+  },
+  {
+   "id": "structure.cmb_jetty_rubble_2",
+   "scene": "keyscene.cmb_marina",
+   "piece": "rubbleMound",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: jetty_rubble_8"
+  },
+  {
+   "id": "structure.cmb_jetty_deck_2",
+   "scene": "keyscene.cmb_marina",
+   "piece": "jettyDeck",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: jetty_deck_8"
+  },
+  {
+   "id": "structure.cmb_launch_ramp",
+   "scene": "keyscene.cmb_marina",
+   "piece": "launchRamp",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: ramp_run"
+  },
+  {
+   "id": "rock.cmb_point_ledge_1",
+   "scene": "keyscene.cmb_marina",
+   "piece": "ledge",
+   "group": "D",
+   "drawnBy": "reused: rock-px-kit sandstone ledges (look-rule check owed)"
+  },
+  {
+   "id": "rock.cmb_point_ledge_2",
+   "scene": "keyscene.cmb_marina",
+   "piece": "ledge",
+   "group": "D",
+   "drawnBy": "reused: rock-px-kit sandstone ledges (look-rule check owed)"
+  },
+  {
+   "id": "rock.cmb_point_ledge_3",
+   "scene": "keyscene.cmb_marina",
+   "piece": "ledge",
+   "group": "D",
+   "drawnBy": "reused: rock-px-kit sandstone ledges (look-rule check owed)"
+  },
+  {
+   "id": "rock.cmb_point_ledge_4",
+   "scene": "keyscene.cmb_marina",
+   "piece": "ledge",
+   "group": "D",
+   "drawnBy": "reused: rock-px-kit sandstone ledges (look-rule check owed)"
+  },
+  {
+   "id": "rock.cmb_point_ledge_5",
+   "scene": "keyscene.cmb_marina",
+   "piece": "ledge",
+   "group": "D",
+   "drawnBy": "reused: rock-px-kit sandstone ledges (look-rule check owed)"
+  },
+  {
+   "id": "structure.cmb_point_bank_1",
+   "scene": "keyscene.cmb_marina",
+   "piece": "bankFace",
+   "group": "D",
+   "drawnBy": "CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)"
+  },
+  {
+   "id": "structure.cmb_point_bank_2",
+   "scene": "keyscene.cmb_marina",
+   "piece": "bankFace",
+   "group": "D",
+   "drawnBy": "CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)"
+  },
+  {
+   "id": "structure.cmb_point_bank_3",
+   "scene": "keyscene.cmb_marina",
+   "piece": "bankFace",
+   "group": "D",
+   "drawnBy": "CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)"
+  },
+  {
+   "id": "prop.cmb_travel_lift",
+   "scene": "keyscene.cmb_marina_ashore",
+   "piece": "travelLift",
+   "group": "A",
+   "drawnBy": "reused: Art/Sprites/Shipyard/Iso/travelLift.png (look-rule check owed)"
+  },
+  {
+   "id": "boat.cmb_hauled_1",
+   "scene": "keyscene.cmb_marina_ashore",
+   "piece": "hullOnStands",
+   "group": "other",
+   "drawnBy": "reused: Art/Sprites/NineMileCreek/Yard hardA, hardB, hardC"
+  },
+  {
+   "id": "boat.cmb_hauled_2",
+   "scene": "keyscene.cmb_marina_ashore",
+   "piece": "hullOnStands",
+   "group": "other",
+   "drawnBy": "reused: Art/Sprites/NineMileCreek/Yard hardA, hardB, hardC"
+  },
+  {
+   "id": "boat.cmb_hauled_3",
+   "scene": "keyscene.cmb_marina_ashore",
+   "piece": "hullOnStands",
+   "group": "other",
+   "drawnBy": "reused: Art/Sprites/NineMileCreek/Yard hardA, hardB, hardC"
+  },
+  {
+   "id": "prop.cmb_car_park_lamp_1",
+   "scene": "keyscene.cmb_marina_ashore",
+   "piece": "marinaLamp",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: lamp_post"
+  },
+  {
+   "id": "prop.cmb_car_park_lamp_2",
+   "scene": "keyscene.cmb_marina_ashore",
+   "piece": "marinaLamp",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: lamp_post"
+  },
+  {
+   "id": "vehicle.cmb_marina_car_1",
+   "scene": "keyscene.cmb_marina_ashore",
+   "piece": "parkedCar",
+   "group": "E",
+   "drawnBy": "reused: candidates: road fleet kit (docs/art/rigs/road-fleet-kit), dually iso kit"
+  },
+  {
+   "id": "vehicle.cmb_marina_car_2",
+   "scene": "keyscene.cmb_marina_ashore",
+   "piece": "parkedCar",
+   "group": "E",
+   "drawnBy": "reused: candidates: road fleet kit (docs/art/rigs/road-fleet-kit), dually iso kit"
+  },
+  {
+   "id": "vehicle.cmb_marina_car_3",
+   "scene": "keyscene.cmb_marina_ashore",
+   "piece": "parkedCar",
+   "group": "E",
+   "drawnBy": "reused: candidates: road fleet kit (docs/art/rigs/road-fleet-kit), dually iso kit"
+  },
+  {
+   "id": "vehicle.cmb_marina_car_4",
+   "scene": "keyscene.cmb_marina_ashore",
+   "piece": "parkedCar",
+   "group": "E",
+   "drawnBy": "reused: candidates: road fleet kit (docs/art/rigs/road-fleet-kit), dually iso kit"
+  },
+  {
+   "id": "prop.cmb_picnic_table_1",
+   "scene": "keyscene.cmb_marina_ashore",
+   "piece": "picnicTable",
+   "group": "A",
+   "drawnBy": "reused: Art/Sprites/NineMileCreek/FuelStop/SetPiece_picnic.png or Wharf/Decor picnicTable"
+  },
+  {
+   "id": "prop.cmb_picnic_table_2",
+   "scene": "keyscene.cmb_marina_ashore",
+   "piece": "picnicTable",
+   "group": "A",
+   "drawnBy": "reused: Art/Sprites/NineMileCreek/FuelStop/SetPiece_picnic.png or Wharf/Decor picnicTable"
+  },
+  {
+   "id": "prop.cmb_bench_1",
+   "scene": "keyscene.cmb_marina_ashore",
+   "piece": "bench",
+   "group": "A",
+   "drawnBy": "reused: Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_bench.png"
+  },
+  {
+   "id": "prop.cmb_bench_2",
+   "scene": "keyscene.cmb_marina_ashore",
+   "piece": "bench",
+   "group": "A",
+   "drawnBy": "reused: Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_bench.png"
+  },
+  {
+   "id": "prop.cmb_flagpole",
+   "scene": "keyscene.cmb_marina_ashore",
+   "piece": "flagpole",
+   "group": "A",
+   "drawnBy": "reused: Art/Sprites/Wharf/Decor/flagpole.png (look-rule check owed)"
+  },
+  {
+   "id": "prop.cmb_bin_screen",
+   "scene": "keyscene.cmb_marina_ashore",
+   "piece": "binScreen",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: waste"
+  },
+  {
+   "id": "prop.cmb_waste_oil_tank",
+   "scene": "keyscene.cmb_marina_ashore",
+   "piece": "oilTank",
+   "group": "A",
+   "drawnBy": "bakeWater.cjs: oil_tank"
+  }
+ ],
+ "files": {
+  "CmbMarina_FuelPump_gas.png": {
+   "w": 33,
+   "h": 53,
+   "sha256": "c25235b0df78fc5c403fee17aee48bbeb189309e8d457bea30079447818e7dbe"
+  },
+  "CmbMarina_FuelPump_gas_glow.png": {
+   "w": 33,
+   "h": 53,
+   "sha256": "266a3aec8860af6f44cd4ca630e33e449bf25cdc7c4b5a059018c5c705cad1cc"
+  },
+  "CmbMarina_FuelPump_diesel.png": {
+   "w": 33,
+   "h": 53,
+   "sha256": "b6a465072510d433daca5234a931c34f3aa00e9c923bfb63a73dc1928a48f93a"
+  },
+  "CmbMarina_FuelPump_diesel_glow.png": {
+   "w": 33,
+   "h": 53,
+   "sha256": "266a3aec8860af6f44cd4ca630e33e449bf25cdc7c4b5a059018c5c705cad1cc"
+  },
+  "CmbMarina_FuelLocker.png": {
+   "w": 106,
+   "h": 78,
+   "sha256": "288db322ef6b9b3e2c9f44313b945dbfbb45f48e267cf800e2437379c9fc2b85"
+  },
+  "CmbMarina_FuelLocker_glow.png": {
+   "w": 106,
+   "h": 78,
+   "sha256": "c463752caecfe9b8ea93faea034f17e676e66a685f370553219bde9bf863be34"
+  },
+  "CmbMarina_DockCart.png": {
+   "w": 36,
+   "h": 52,
+   "sha256": "9d21a3c7d2b124eccf29063d11b9edf4b2e10d6edcb306a20341a862d8c1ab6c"
+  },
+  "CmbMarina_PostSign.png": {
+   "w": 46,
+   "h": 58,
+   "sha256": "a88b8fd6a6a4781e623cbdfe36493b1381df575b1474b2bbdca6aeda467bca9e"
+  },
+  "CmbMarina_Office.png": {
+   "w": 466,
+   "h": 327,
+   "sha256": "f72d1d3292012d73d21ba0be0554d51c813064481e213d038d06d18735430072"
+  },
+  "CmbMarina_Office_glow.png": {
+   "w": 466,
+   "h": 327,
+   "sha256": "17d36f6c79222683195dabbdd391bb8578249f35ca2692bb964390ab0b2df3fd"
+  },
+  "CmbMarina_Washrooms.png": {
+   "w": 214,
+   "h": 219,
+   "sha256": "8c56b4934fdce5002ac4ed10b0ee47b3310e0eb417798531a4e5088971fd89a5"
+  },
+  "CmbMarina_Washrooms_glow.png": {
+   "w": 214,
+   "h": 219,
+   "sha256": "7f4d444d52ec063005690d72a412d200baea991c9f691ed79547296b76034ad3"
+  },
+  "CmbMarina_BoatShed.png": {
+   "w": 798,
+   "h": 547,
+   "sha256": "ef9e13fe47ccff308bd060340adeeec5875c9a7eb849156c8c3b960deb3bd1e3"
+  },
+  "CmbMarina_BoatShed_glow.png": {
+   "w": 798,
+   "h": 547,
+   "sha256": "7c12aabcd83a0eed070f20622c2a613462c12aa0bb98365e046f3edc4bb619ff"
+  },
+  "CmbMarina_Cradle.png": {
+   "w": 78,
+   "h": 164,
+   "sha256": "ccd657c0c8efbf4d185660d8836033d630e63369a5609deed43db7a64cc03219"
+  },
+  "CmbMarina_JackStands.png": {
+   "w": 82,
+   "h": 110,
+   "sha256": "ecdd021864fbc1f081fbacd8ccce8927a3fc408400468ebfe9aecff04cc5ff7b"
+  }
+ },
+ "sidecars": {
+  "CmbMarina_FuelPump_gas.gameplay.json": "c6821631ba59271c8af310d55ac983476f5462f40530b64a94470b837b68db58",
+  "CmbMarina_FuelPump_diesel.gameplay.json": "721d9e852330588a2ecee4f17d688e026b09f9eb64c6eb1a457925d5fda20ae6",
+  "CmbMarina_FuelLocker.gameplay.json": "b86bd229033e703efd812b275aa94d26199975230b60375adfea49231d76af9d",
+  "CmbMarina_DockCart.gameplay.json": "ceb8f2eb23abf8e4900ab3c6af6336d1ad9e6f458b37f03fafc9a9cee0f89af0",
+  "CmbMarina_PostSign.gameplay.json": "c808d9b7309ee9577aaee4f8742e9165f9c9316d23345a82be2a186921419ae6",
+  "CmbMarina_Office.gameplay.json": "24b145b4de5e0f9ca2e11c1e424ae6fad46c238ffff7df6a0175d8d5012cf484",
+  "CmbMarina_Washrooms.gameplay.json": "5ce8fc04a91dbd359691d8f242870d7488b246a78ce1b5e8a47c4ddcabe3cdeb",
+  "CmbMarina_BoatShed.gameplay.json": "a0055060d34a1d04141a911567c9078c1ecf123d239c38f9988c386d675b0594",
+  "CmbMarina_Cradle.gameplay.json": "a230a39a0402d32b8b2a44eecfdc0793090d3258834db079469548418035f6e0",
+  "CmbMarina_JackStands.gameplay.json": "a735396da89eb472c508eed24506d0a5dfdb3e106f1b89c8677700478712f761"
+ }
+}
