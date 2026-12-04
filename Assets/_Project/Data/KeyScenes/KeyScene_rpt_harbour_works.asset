@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: keyscene.rpt_harbour_works
   DisplayName: the harbour works
   RegionId: region.rice_point
-  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 26220 bytes, sha256 94e5ca4c31c4d3a935c2cfd20870f1ebf8a3f44c34f5f72caf63a2b9a3729c49, scene keyscene.rpt_harbour_works
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 26976 bytes, sha256 befb72c0f6b4c50e58176ef9fa8210b1972d8c4ff3b77a9997f95c10e7378a64, scene keyscene.rpt_harbour_works
   Placed: 0
   Pieces:
   - Id: shed.rpt_store
@@ -31,7 +31,7 @@ MonoBehaviour:
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 7
+    Dir: 3
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -42,10 +42,12 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: rpt.rotDeg
+      Value: -27.9
     - Key: rpt.uv
       Value: '[-28,-12]'
     - Key: rpt.sizeM
-      Value: '[12,8,5.5]'
+      Value: '[12,8,6.9]'
     - Key: rpt.note
       Value: 'the old store reopened as the harbour office and store: shingled, a board sign over the door, two gooseneck lamps, single-pane windows lit at night'
     - Key: rpt.group
@@ -65,7 +67,7 @@ MonoBehaviour:
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 6
+    Dir: 3
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -76,6 +78,8 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: rpt.rotDeg
+      Value: -27.9
     - Key: rpt.uv
       Value: '[-55,-3]'
     - Key: rpt.sizeM
@@ -99,7 +103,7 @@ MonoBehaviour:
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 6
+    Dir: 3
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -110,10 +114,12 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: rpt.rotDeg
+      Value: -27.9
     - Key: rpt.uv
       Value: '[-20.2,7.75]'
     - Key: rpt.sizeM
-      Value: '[3.6,4.4,3.4]'
+      Value: '[3.6,4.4,4.3]'
     - Key: rpt.note
       Value: a small shed over the platform scale where the catch is weighed before the truck
     - Key: rpt.group
@@ -293,7 +299,7 @@ MonoBehaviour:
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 4
+    Dir: 3
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -304,10 +310,12 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: rpt.rotDeg
+      Value: -27.9
     - Key: rpt.uv
       Value: '[-49,6]'
     - Key: rpt.sizeM
-      Value: '[1.4,1,1.4]'
+      Value: '[1.4,1.1,1.4]'
     - Key: rpt.note
       Value: a timber drum of trawl warp on its side
     - Key: rpt.group
@@ -327,7 +335,7 @@ MonoBehaviour:
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 4
+    Dir: 3
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -338,10 +346,12 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: rpt.rotDeg
+      Value: -27.9
     - Key: rpt.uv
       Value: '[-47.5,8.5]'
     - Key: rpt.sizeM
-      Value: '[1.4,1,1.4]'
+      Value: '[1.4,1.1,1.4]'
     - Key: rpt.group
       Value: A
     - Key: rpt.groundZ

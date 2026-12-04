@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: keyscene.rpt_wharf
   DisplayName: the trawler wharf
   RegionId: region.rice_point
-  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 26220 bytes, sha256 94e5ca4c31c4d3a935c2cfd20870f1ebf8a3f44c34f5f72caf63a2b9a3729c49, scene keyscene.rpt_wharf
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 26976 bytes, sha256 befb72c0f6b4c50e58176ef9fa8210b1972d8c4ff3b77a9997f95c10e7378a64, scene keyscene.rpt_wharf
   Placed: 0
   Pieces:
   - Id: crib.rpt_head
@@ -103,7 +103,7 @@ MonoBehaviour:
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 4
+    Dir: 3
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -114,6 +114,8 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: rpt.rotDeg
+      Value: -27.9
     - Key: rpt.uv
       Value: '[31.6,-22]'
     - Key: rpt.sizeM
@@ -137,7 +139,7 @@ MonoBehaviour:
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 4
+    Dir: 3
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -148,6 +150,8 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: rpt.rotDeg
+      Value: -27.9
     - Key: rpt.uv
       Value: '[31.6,-14]'
     - Key: rpt.sizeM
@@ -169,7 +173,7 @@ MonoBehaviour:
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 4
+    Dir: 3
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -180,6 +184,8 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: rpt.rotDeg
+      Value: -27.9
     - Key: rpt.uv
       Value: '[31.6,-6]'
     - Key: rpt.sizeM
@@ -201,7 +207,7 @@ MonoBehaviour:
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 4
+    Dir: 3
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -212,6 +218,8 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: rpt.rotDeg
+      Value: -27.9
     - Key: rpt.uv
       Value: '[31.6,2]'
     - Key: rpt.sizeM
@@ -233,7 +241,7 @@ MonoBehaviour:
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 4
+    Dir: 3
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -244,6 +252,8 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: rpt.rotDeg
+      Value: -27.9
     - Key: rpt.uv
       Value: '[31.6,10]'
     - Key: rpt.sizeM
@@ -265,7 +275,7 @@ MonoBehaviour:
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 4
+    Dir: 3
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -276,6 +286,8 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: rpt.rotDeg
+      Value: -27.9
     - Key: rpt.uv
       Value: '[24,-25.6]'
     - Key: rpt.sizeM
@@ -299,7 +311,7 @@ MonoBehaviour:
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 4
+    Dir: 3
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -310,6 +322,8 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: rpt.rotDeg
+      Value: -27.9
     - Key: rpt.uv
       Value: '[30,-25.6]'
     - Key: rpt.sizeM
@@ -556,7 +570,7 @@ MonoBehaviour:
     Kit: nmcSetPieces
     Piece: wharfCrane
     State: 
-    At: {x: -58.135, y: -110.656}
+    At: {x: -59.538, y: -113.307}
     Z: 3.4
     StandsOn: deck
     MountHost: 
@@ -575,7 +589,7 @@ MonoBehaviour:
     Words: []
     Options:
     - Key: rpt.uv
-      Value: '[30.6,-10]'
+      Value: '[30.6,-13]'
     - Key: rpt.note
       Value: lifts the catch out of the hold at the face
     - Key: rpt.reference
@@ -597,7 +611,7 @@ MonoBehaviour:
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 5
+    Dir: 3
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -608,10 +622,12 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: rpt.rotDeg
+      Value: -27.9
     - Key: rpt.uv
       Value: '[26,8.5]'
     - Key: rpt.sizeM
-      Value: '[6,5,4.2]'
+      Value: '[6,5,4.6]'
     - Key: rpt.note
       Value: 'the head shed rebuilt as the wharf''s gear store; a word sign on its face wall, two gooseneck lamps, single-pane windows'
     - Key: rpt.group
@@ -624,14 +640,14 @@ MonoBehaviour:
     Kit: RptHarbour (rice-point-kit/rptHarbour.js)
     Piece: iceHouse
     State: 
-    At: {x: -58.665, y: -100.757}
+    At: {x: -61.004, y: -105.176}
     Z: 3.4
     StandsOn: deck
     MountHost: 
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 5
+    Dir: 3
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -642,10 +658,12 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: rpt.rotDeg
+      Value: -27.9
     - Key: rpt.uv
-      Value: '[25.5,-1.5]'
+      Value: '[25.5,-6.5]'
     - Key: rpt.sizeM
-      Value: '[7,7,7.5]'
+      Value: '[7,7,8.1]'
     - Key: rpt.note
       Value: 'the ice house: a flake-ice plant over an insulated bin, its chute to the face; a word sign on the face wall'
     - Key: rpt.group
@@ -658,14 +676,14 @@ MonoBehaviour:
     Kit: RptHarbour (rice-point-kit/rptHarbour.js)
     Piece: iceChute
     State: 
-    At: {x: -55.572, y: -102.395}
+    At: {x: -57.911, y: -106.814}
     Z: 7.9
     StandsOn: mount
     MountHost: structure.rpt_ice_house
     MountAnchor: chute
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 5
+    Dir: 3
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -676,10 +694,12 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: rpt.rotDeg
+      Value: -27.9
     - Key: rpt.uv
-      Value: '[29,-1.5]'
+      Value: '[29,-6.5]'
     - Key: rpt.sizeM
-      Value: '[0.7,5,0.7]'
+      Value: '[5.3,0.6,2]'
     - Key: rpt.note
       Value: 'a hinged steel chute from the ice house''s face wall, 4.5 m over the deck, out over the hold of a boat at the face'
     - Key: rpt.group

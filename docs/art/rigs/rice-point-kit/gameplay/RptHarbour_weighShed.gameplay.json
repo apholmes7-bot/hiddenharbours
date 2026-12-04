@@ -1,0 +1,155 @@
+{
+ "schema": "hidden-harbours/rpt-piece@1",
+ "generatedBy": "rice-point-kit/bake.cjs, RptHarbour 1.0 (Rice Point group A, 12-04)",
+ "key": "RptHarbour_weighShed",
+ "piece": "weighShed",
+ "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+ "name": "The weigh shed",
+ "defType": "BuildingDef",
+ "scenes": [
+  "keyscene.rpt_harbour_works"
+ ],
+ "ids": [
+  "structure.rpt_weigh_shed"
+ ],
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece itself stands square to the wharf frame, turned -27.9 degrees (clockwise) off the grid, so its show face looks 207.9 degrees (south-south-west)",
+ "sprite": {
+  "file": "RptHarbour_weighShed.png",
+  "w": 190,
+  "h": 213,
+  "pivotPx": [
+   95,
+   153
+  ],
+  "pivotUnity": [
+   0.5,
+   0.28169
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "turnDeg": -27.9,
+  "night": "RptHarbour_weighShed_night.png"
+ },
+ "sizeM": {
+  "alongWharf": 3.6,
+  "acrossWharf": 4.4,
+  "h": 4.3,
+  "note": "in the wharf frame, before the turn"
+ },
+ "bounds": {
+  "e": [
+   -2.958,
+   2.958
+  ],
+  "n": [
+   -3.124,
+   3.124
+  ],
+  "z": [
+   0,
+   4.35
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footWharfFrame": [
+  -1.8,
+  1.8,
+  -2.2,
+  2.2
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -2.62,
+     -1.102
+    ],
+    [
+     0.561,
+     -2.787
+    ],
+    [
+     2.62,
+     1.102
+    ],
+    [
+     -0.561,
+     2.787
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -2.787,
+  "pivotYOffsetUnits": -1.791,
+  "southBoundary": [
+   [
+    -2.62,
+    -1.102
+   ],
+   [
+    0.561,
+    -2.787
+   ],
+   [
+    2.62,
+    1.102
+   ]
+  ],
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost corner, as the Nine Mile Creek pieces. The piece is turned off the grid, so one sort line is only right at that corner: along its east and west sides the true line is southBoundary (west to east, metres). A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "anchors": {},
+ "stations": [],
+ "door": {
+  "at": [
+   -2.002,
+   -1.43,
+   0.02
+  ],
+  "facing": "S of the wharf frame",
+  "px": [
+   30.936,
+   181.924
+  ]
+ },
+ "sign": {
+  "words": "SCALE",
+  "on": "its south face (the wharf frame’s), a painted board under two gooseneck lamps (one on the weigh shed)",
+  "record": "the record’s Words stay empty: there is no Rice Point words table yet, so the words are painted into the picture"
+ },
+ "options": {},
+ "light": {
+  "emitters": [
+   "win",
+   "glow"
+  ],
+  "when": "dusk to dawn (the game’s lamp rule)",
+  "lights": [
+   {
+    "at": [
+     -0.712,
+     -2.52,
+     3.173
+    ],
+    "px": [
+     72.221,
+     127.046
+    ],
+    "colour": "#ffd9a0",
+    "intensity": 0.55,
+    "reachM": 2.6,
+    "when": "night",
+    "castsShadows": true
+   }
+  ]
+ },
+ "residence": null
+}

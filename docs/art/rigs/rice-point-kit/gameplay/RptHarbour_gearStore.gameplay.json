@@ -1,0 +1,171 @@
+{
+ "schema": "hidden-harbours/rpt-piece@1",
+ "generatedBy": "rice-point-kit/bake.cjs, RptHarbour 1.0 (Rice Point group A, 12-04)",
+ "key": "RptHarbour_gearStore",
+ "piece": "gearStore",
+ "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+ "name": "The gear store",
+ "defType": "BuildingDef",
+ "scenes": [
+  "keyscene.rpt_wharf"
+ ],
+ "ids": [
+  "shed.rpt_head_shed"
+ ],
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece itself stands square to the wharf frame, turned -27.9 degrees (clockwise) off the grid, so its show face looks 207.9 degrees (south-south-west)",
+ "sprite": {
+  "file": "RptHarbour_gearStore.png",
+  "w": 268,
+  "h": 242,
+  "pivotPx": [
+   134,
+   165
+  ],
+  "pivotUnity": [
+   0.5,
+   0.318182
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "turnDeg": -27.9,
+  "night": "RptHarbour_gearStore_night.png"
+ },
+ "sizeM": {
+  "alongWharf": 6,
+  "acrossWharf": 5,
+  "h": 4.6,
+  "note": "in the wharf frame, before the turn"
+ },
+ "bounds": {
+  "e": [
+   -4.159,
+   4.159
+  ],
+  "n": [
+   -3.951,
+   3.951
+  ],
+  "z": [
+   0,
+   4.65
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footWharfFrame": [
+  -3,
+  3,
+  -2.5,
+  2.5
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "deck",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -3.821,
+     -0.806
+    ],
+    [
+     1.481,
+     -3.613
+    ],
+    [
+     3.821,
+     0.806
+    ],
+    [
+     -1.481,
+     3.613
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -3.613,
+  "pivotYOffsetUnits": -2.322,
+  "southBoundary": [
+   [
+    -3.821,
+    -0.806
+   ],
+   [
+    1.481,
+    -3.613
+   ],
+   [
+    3.821,
+    0.806
+   ]
+  ],
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost corner, as the Nine Mile Creek pieces. The piece is turned off the grid, so one sort line is only right at that corner: along its east and west sides the true line is southBoundary (west to east, metres). A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "anchors": {},
+ "stations": [],
+ "door": {
+  "at": [
+   -1.17,
+   -2.209,
+   0.02
+  ],
+  "facing": "S of the wharf frame",
+  "px": [
+   96.56,
+   209.947
+  ]
+ },
+ "sign": {
+  "words": "GEAR STORE",
+  "on": "its south face (the wharf frame’s), a painted board under two gooseneck lamps (one on the weigh shed)",
+  "record": "the record’s Words stay empty: there is no Rice Point words table yet, so the words are painted into the picture"
+ },
+ "options": {},
+ "light": {
+  "emitters": [
+   "win",
+   "glow"
+  ],
+  "when": "dusk to dawn (the game’s lamp rule)",
+  "lights": [
+   {
+    "at": [
+     -2.5,
+     -1.981,
+     3.217
+    ],
+    "px": [
+     54.01,
+     126.875
+    ],
+    "colour": "#ffd9a0",
+    "intensity": 0.55,
+    "reachM": 2.6,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     -0.233,
+     -3.181,
+     3.217
+    ],
+    "px": [
+     126.544,
+     151.561
+    ],
+    "colour": "#ffd9a0",
+    "intensity": 0.55,
+    "reachM": 2.6,
+    "when": "night",
+    "castsShadows": true
+   }
+  ]
+ },
+ "residence": null
+}

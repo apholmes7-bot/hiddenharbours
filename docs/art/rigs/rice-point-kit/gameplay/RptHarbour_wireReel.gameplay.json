@@ -1,0 +1,121 @@
+{
+ "schema": "hidden-harbours/rpt-piece@1",
+ "generatedBy": "rice-point-kit/bake.cjs, RptHarbour 1.0 (Rice Point group A, 12-04)",
+ "key": "RptHarbour_wireReel",
+ "piece": "wireReel",
+ "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+ "name": "Wire reel",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.rpt_harbour_works"
+ ],
+ "ids": [
+  "prop.rpt_wire_reel_1",
+  "prop.rpt_wire_reel_2"
+ ],
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece itself stands square to the wharf frame, turned -27.9 degrees (clockwise) off the grid, so its show face looks 207.9 degrees (south-south-west)",
+ "sprite": {
+  "file": "RptHarbour_wireReel.png",
+  "w": 54,
+  "h": 61,
+  "pivotPx": [
+   27,
+   44
+  ],
+  "pivotUnity": [
+   0.5,
+   0.278689
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "turnDeg": -27.9,
+  "night": null
+ },
+ "sizeM": {
+  "alongWharf": 1.4,
+  "acrossWharf": 1.1,
+  "h": 1.4,
+  "note": "in the wharf frame, before the turn"
+ },
+ "bounds": {
+  "e": [
+   -0.805,
+   0.805
+  ],
+  "n": [
+   -0.837,
+   0.837
+  ],
+  "z": [
+   0,
+   1.4
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footWharfFrame": [
+  -0.62,
+  0.62,
+  -0.55,
+  0.55
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -0.805,
+     -0.196
+    ],
+    [
+     0.291,
+     -0.776
+    ],
+    [
+     0.805,
+     0.196
+    ],
+    [
+     -0.291,
+     0.776
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -0.776,
+  "pivotYOffsetUnits": -0.499,
+  "southBoundary": [
+   [
+    -0.805,
+    -0.196
+   ],
+   [
+    0.291,
+    -0.776
+   ],
+   [
+    0.805,
+    0.196
+   ]
+  ],
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost corner, as the Nine Mile Creek pieces. The piece is turned off the grid, so one sort line is only right at that corner: along its east and west sides the true line is southBoundary (west to east, metres). A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "anchors": {},
+ "stations": [],
+ "door": null,
+ "sign": null,
+ "options": {},
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "residence": null
+}

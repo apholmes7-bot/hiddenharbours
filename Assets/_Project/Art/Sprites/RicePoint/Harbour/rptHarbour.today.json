@@ -1,0 +1,779 @@
+{
+ "schema": "hidden-harbours/rpt-harbour-today@1",
+ "note": "Every Rice Point key-scene row drawn by the RptHarbour library (group A: the wharf and the harbour works) as baked: one sprite per distinct picture, each row pointing at its sprite. Written by bake.cjs; do not edit by hand.",
+ "kit": {
+  "folder": "docs/art/rigs/rice-point-kit",
+  "scripts": [
+   {
+    "path": "nmc-set-pieces-kit/lib/weatherSky.js",
+    "sha256Lf": "38300697d5fe685b4800b2a5252aa3c9f0fbcb08bad40e80f6ce3aee1e9c7062"
+   },
+   {
+    "path": "nmc-set-pieces-kit/lib/coastalPass.js",
+    "sha256Lf": "041b0bc32040c10a1bafc57da1d3f19e76047285c2b802861cff67caca5b166d"
+   },
+   {
+    "path": "plaza-stores/nmcStores.js",
+    "sha256Lf": "823ce694e88354c29183bf2f1ac613bc5cb17ac2066ad05ec074601f576452c8"
+   },
+   {
+    "path": "rice-point-kit/rptHarbour.js",
+    "sha256Lf": "0b8b194aba7a1035aac0cd60e92e0d981b5f7e2e6f57b51bf73a877fab8b1eb1"
+   }
+  ],
+  "recordReader": {
+   "path": "nmc-shore-kit/lib/keyScene.cjs",
+   "sha256Lf": "0cf783e079305ab529bcacd76ce4bfad2f493804708a0ddccec37e52db38b512"
+  },
+  "revisions": {
+   "NmcStores": "1.1 (10-06: the side docks)",
+   "RptHarbour": "1.0 (Rice Point group A, 12-04)"
+  }
+ },
+ "bake": {
+  "sky": {
+   "time": 14,
+   "cloud": 0.1,
+   "wind": 0.3
+  },
+  "lit": 0,
+  "outline": false,
+  "edgeStep": 0.86,
+  "ppu": 32,
+  "dir": 4,
+  "facings": 1,
+  "turnDeg": [
+   -27.9
+  ],
+  "importSizeCap": 4096,
+  "night": "window panes and lamp heads (their emitters), and each word board with its letters as its gooseneck lamps light it"
+ },
+ "scenes": [
+  {
+   "id": "keyscene.rpt_wharf",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_wharf.asset",
+   "sha256Lf": "536967d640bff2d1acad1b16d49742f605118d708a818d23d7859e2b95202b8e",
+   "placed": false,
+   "rows": 31
+  },
+  {
+   "id": "keyscene.rpt_harbour_works",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_harbour_works.asset",
+   "sha256Lf": "da29c9e9ef485b31ca62268ecd9c86f386efa2ef448b46fa37f9c8874c8b675f",
+   "placed": false,
+   "rows": 12
+  }
+ ],
+ "recordsRead": [
+  {
+   "id": "keyscene.rpt_wharf",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_wharf.asset",
+   "sha256Lf": "536967d640bff2d1acad1b16d49742f605118d708a818d23d7859e2b95202b8e"
+  },
+  {
+   "id": "keyscene.rpt_harbour_works",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_harbour_works.asset",
+   "sha256Lf": "da29c9e9ef485b31ca62268ecd9c86f386efa2ef448b46fa37f9c8874c8b675f"
+  },
+  {
+   "id": "keyscene.rpt_fish_landing",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_fish_landing.asset",
+   "sha256Lf": "91ab7019fe33f596d5f5377ba04f1e7063e12e2f00c67820987a24f359fe7bab"
+  },
+  {
+   "id": "keyscene.rpt_beached_trawler",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_beached_trawler.asset",
+   "sha256Lf": "ebc5c6e4f12d9aa378bee933b3162e6d8308a161f292a34798d177c6eb275e5b"
+  },
+  {
+   "id": "keyscene.rpt_cove_marsh",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_cove_marsh.asset",
+   "sha256Lf": "a715d21540c97d913f52027edd51facd70e84c8e1da07605c798341fbd056147"
+  },
+  {
+   "id": "keyscene.rpt_road_in",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_road_in.asset",
+   "sha256Lf": "46894d2d930d8a2498680b002dc23d2d4b80cece7e01cff2b5e683db9a699314"
+  },
+  {
+   "id": "keyscene.rpt_point_ledges",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_point_ledges.asset",
+   "sha256Lf": "8b2b6e05fbb990fddd242b4cba17e9966510fd3f300eb588d96e6fac8fbc89d2"
+  }
+ ],
+ "sprites": [
+  {
+   "name": "RptHarbour_bollard",
+   "piece": "bollard",
+   "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+   "file": "RptHarbour_bollard.png",
+   "w": 18,
+   "h": 28,
+   "pivotPx": [
+    9,
+    23
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptHarbour_bollard.gameplay.json",
+   "rows": 7,
+   "opaque": 295
+  },
+  {
+   "name": "RptHarbour_gearStore",
+   "piece": "gearStore",
+   "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+   "file": "RptHarbour_gearStore.png",
+   "w": 268,
+   "h": 242,
+   "pivotPx": [
+    134,
+    165
+   ],
+   "night": "RptHarbour_gearStore_night.png",
+   "sidecar": "gameplay/RptHarbour_gearStore.gameplay.json",
+   "rows": 1,
+   "opaque": 42902
+  },
+  {
+   "name": "RptHarbour_iceHouse",
+   "piece": "iceHouse",
+   "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+   "file": "RptHarbour_iceHouse.png",
+   "w": 330,
+   "h": 355,
+   "pivotPx": [
+    165,
+    255
+   ],
+   "night": "RptHarbour_iceHouse_night.png",
+   "sidecar": "gameplay/RptHarbour_iceHouse.gameplay.json",
+   "rows": 1,
+   "opaque": 85177
+  },
+  {
+   "name": "RptHarbour_iceChute",
+   "piece": "iceChute",
+   "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+   "file": "RptHarbour_iceChute.png",
+   "w": 160,
+   "h": 107,
+   "pivotPx": [
+    7,
+    10
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptHarbour_iceChute.gameplay.json",
+   "rows": 1,
+   "opaque": 3626
+  },
+  {
+   "name": "RptHarbour_harbourOffice",
+   "piece": "harbourOffice",
+   "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+   "file": "RptHarbour_harbourOffice.png",
+   "w": 487,
+   "h": 368,
+   "pivotPx": [
+    244,
+    235
+   ],
+   "night": "RptHarbour_harbourOffice_night.png",
+   "sidecar": "gameplay/RptHarbour_harbourOffice.gameplay.json",
+   "rows": 1,
+   "opaque": 113779
+  },
+  {
+   "name": "RptHarbour_netLoft",
+   "piece": "netLoft",
+   "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+   "file": "RptHarbour_netLoft.png",
+   "w": 464,
+   "h": 513,
+   "pivotPx": [
+    232,
+    344
+   ],
+   "night": "RptHarbour_netLoft_night.png",
+   "sidecar": "gameplay/RptHarbour_netLoft.gameplay.json",
+   "rows": 1,
+   "opaque": 150499
+  },
+  {
+   "name": "RptHarbour_weighShed",
+   "piece": "weighShed",
+   "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+   "file": "RptHarbour_weighShed.png",
+   "w": 190,
+   "h": 213,
+   "pivotPx": [
+    95,
+    153
+   ],
+   "night": "RptHarbour_weighShed_night.png",
+   "sidecar": "gameplay/RptHarbour_weighShed.gameplay.json",
+   "rows": 1,
+   "opaque": 28097
+  },
+  {
+   "name": "RptHarbour_wireReel",
+   "piece": "wireReel",
+   "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+   "file": "RptHarbour_wireReel.png",
+   "w": 54,
+   "h": 61,
+   "pivotPx": [
+    27,
+    44
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptHarbour_wireReel.gameplay.json",
+   "rows": 2,
+   "opaque": 1924
+  }
+ ],
+ "rows": [
+  {
+   "id": "prop.rpt_bollard_face_1",
+   "scene": "keyscene.rpt_wharf",
+   "sprite": "RptHarbour_bollard",
+   "at": [
+    -62.866,
+    -121.729
+   ],
+   "z": 3.4,
+   "dir": 3,
+   "turnDeg": -27.9,
+   "standsOn": "deck",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -0.174,
+   "nightLit": false
+  },
+  {
+   "id": "prop.rpt_bollard_face_2",
+   "scene": "keyscene.rpt_wharf",
+   "sprite": "RptHarbour_bollard",
+   "at": [
+    -59.123,
+    -114.659
+   ],
+   "z": 3.4,
+   "dir": 3,
+   "turnDeg": -27.9,
+   "standsOn": "deck",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -0.174,
+   "nightLit": false
+  },
+  {
+   "id": "prop.rpt_bollard_face_3",
+   "scene": "keyscene.rpt_wharf",
+   "sprite": "RptHarbour_bollard",
+   "at": [
+    -55.379,
+    -107.588
+   ],
+   "z": 3.4,
+   "dir": 3,
+   "turnDeg": -27.9,
+   "standsOn": "deck",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -0.174,
+   "nightLit": false
+  },
+  {
+   "id": "prop.rpt_bollard_face_4",
+   "scene": "keyscene.rpt_wharf",
+   "sprite": "RptHarbour_bollard",
+   "at": [
+    -51.636,
+    -100.518
+   ],
+   "z": 3.4,
+   "dir": 3,
+   "turnDeg": -27.9,
+   "standsOn": "deck",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -0.174,
+   "nightLit": false
+  },
+  {
+   "id": "prop.rpt_bollard_face_5",
+   "scene": "keyscene.rpt_wharf",
+   "sprite": "RptHarbour_bollard",
+   "at": [
+    -47.893,
+    -93.448
+   ],
+   "z": 3.4,
+   "dir": 3,
+   "turnDeg": -27.9,
+   "standsOn": "deck",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -0.174,
+   "nightLit": false
+  },
+  {
+   "id": "prop.rpt_bollard_end_1",
+   "scene": "keyscene.rpt_wharf",
+   "sprite": "RptHarbour_bollard",
+   "at": [
+    -71.267,
+    -121.355
+   ],
+   "z": 3.4,
+   "dir": 3,
+   "turnDeg": -27.9,
+   "standsOn": "deck",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -0.174,
+   "nightLit": false
+  },
+  {
+   "id": "prop.rpt_bollard_end_2",
+   "scene": "keyscene.rpt_wharf",
+   "sprite": "RptHarbour_bollard",
+   "at": [
+    -65.964,
+    -124.162
+   ],
+   "z": 3.4,
+   "dir": 3,
+   "turnDeg": -27.9,
+   "standsOn": "deck",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -0.174,
+   "nightLit": false
+  },
+  {
+   "id": "shed.rpt_head_shed",
+   "scene": "keyscene.rpt_wharf",
+   "sprite": "RptHarbour_gearStore",
+   "at": [
+    -53.544,
+    -92.153
+   ],
+   "z": 3.4,
+   "dir": 3,
+   "turnDeg": -27.9,
+   "standsOn": "deck",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -2.322,
+   "nightLit": true
+  },
+  {
+   "id": "structure.rpt_ice_house",
+   "scene": "keyscene.rpt_wharf",
+   "sprite": "RptHarbour_iceHouse",
+   "at": [
+    -61.004,
+    -105.176
+   ],
+   "z": 3.4,
+   "dir": 3,
+   "turnDeg": -27.9,
+   "standsOn": "deck",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -3.041,
+   "nightLit": true
+  },
+  {
+   "id": "prop.rpt_ice_chute",
+   "scene": "keyscene.rpt_wharf",
+   "sprite": "RptHarbour_iceChute",
+   "at": [
+    -57.911,
+    -106.814
+   ],
+   "z": 7.9,
+   "dir": 3,
+   "turnDeg": -27.9,
+   "standsOn": "mount",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -1.732,
+   "nightLit": false
+  },
+  {
+   "id": "shed.rpt_store",
+   "scene": "keyscene.rpt_harbour_works",
+   "sprite": "RptHarbour_harbourOffice",
+   "at": [
+    -110.861,
+    -85.004
+   ],
+   "z": 4,
+   "dir": 3,
+   "turnDeg": -27.9,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -4.077,
+   "nightLit": true
+  },
+  {
+   "id": "structure.rpt_net_loft",
+   "scene": "keyscene.rpt_harbour_works",
+   "sprite": "RptHarbour_netLoft",
+   "at": [
+    -130.513,
+    -64.417
+   ],
+   "z": 5.024,
+   "dir": 3,
+   "turnDeg": -27.9,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -5.18,
+   "nightLit": true
+  },
+  {
+   "id": "structure.rpt_weigh_shed",
+   "scene": "keyscene.rpt_harbour_works",
+   "sprite": "RptHarbour_weighShed",
+   "at": [
+    -94.727,
+    -71.199
+   ],
+   "z": 4,
+   "dir": 3,
+   "turnDeg": -27.9,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -1.791,
+   "nightLit": true
+  },
+  {
+   "id": "prop.rpt_wire_reel_1",
+   "scene": "keyscene.rpt_harbour_works",
+   "sprite": "RptHarbour_wireReel",
+   "at": [
+    -120.999,
+    -59.27
+   ],
+   "z": 5.021,
+   "dir": 3,
+   "turnDeg": -27.9,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -0.499,
+   "nightLit": false
+  },
+  {
+   "id": "prop.rpt_wire_reel_2",
+   "scene": "keyscene.rpt_harbour_works",
+   "sprite": "RptHarbour_wireReel",
+   "at": [
+    -118.503,
+    -57.762
+   ],
+   "z": 5.019,
+   "dir": 3,
+   "turnDeg": -27.9,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -0.499,
+   "nightLit": false
+  }
+ ],
+ "notBakedHere": [
+  {
+   "id": "crib.rpt_head",
+   "scene": "keyscene.rpt_wharf",
+   "kit": "wharfRig2 (docs/art/rigs/wharf-rig-kit-v2)",
+   "piece": "crib",
+   "group": "ref",
+   "drawnBy": "the shared crib family, baked for NMC by nmc-marina-kit/checks/bake-water-side.cjs; Rice Point needs its own layout bake (12 x 38 head, deck +3.4, bed to -7)"
+  },
+  {
+   "id": "crib.rpt_approach",
+   "scene": "keyscene.rpt_wharf",
+   "kit": "wharfRig2 (docs/art/rigs/wharf-rig-kit-v2)",
+   "piece": "crib",
+   "group": "ref",
+   "drawnBy": "as crib.rpt_head"
+  },
+  {
+   "id": "ladder.rpt_face_north",
+   "scene": "keyscene.rpt_wharf",
+   "kit": "wharf-fender-kit",
+   "piece": "prop.wharf_ladder_nmc",
+   "group": "ref",
+   "drawnBy": "Art/Sprites (SetPiece_wharfLadderNmc): drawn for a +3.4 deck and the 0 +/- 2.2 tide, which Rice Point shares"
+  },
+  {
+   "id": "ladder.rpt_face_south",
+   "scene": "keyscene.rpt_wharf",
+   "kit": "wharf-fender-kit",
+   "piece": "prop.wharf_ladder_nmc",
+   "group": "ref",
+   "drawnBy": "as ladder.rpt_face_north"
+  },
+  {
+   "id": "ladder.rpt_end",
+   "scene": "keyscene.rpt_wharf",
+   "kit": "wharf-fender-kit",
+   "piece": "prop.wharf_ladder_nmc",
+   "group": "ref",
+   "drawnBy": "as ladder.rpt_face_north"
+  },
+  {
+   "id": "ladder.rpt_inner",
+   "scene": "keyscene.rpt_wharf",
+   "kit": "wharf-fender-kit",
+   "piece": "prop.wharf_ladder_nmc",
+   "group": "ref",
+   "drawnBy": "as ladder.rpt_face_north"
+  },
+  {
+   "id": "prop.rpt_wharf_lamp_1",
+   "scene": "keyscene.rpt_wharf",
+   "kit": "fuelStopRig (pass 6)",
+   "piece": "lampPole",
+   "group": "ref",
+   "drawnBy": "SetPiece_lampPole, as the NMC wharf uses it"
+  },
+  {
+   "id": "prop.rpt_wharf_lamp_2",
+   "scene": "keyscene.rpt_wharf",
+   "kit": "fuelStopRig (pass 6)",
+   "piece": "lampPole",
+   "group": "ref",
+   "drawnBy": "SetPiece_lampPole"
+  },
+  {
+   "id": "prop.rpt_wharf_lamp_3",
+   "scene": "keyscene.rpt_wharf",
+   "kit": "fuelStopRig (pass 6)",
+   "piece": "lampPole",
+   "group": "ref",
+   "drawnBy": "SetPiece_lampPole"
+  },
+  {
+   "id": "prop.rpt_head_derrick",
+   "scene": "keyscene.rpt_wharf",
+   "kit": "nmcSetPieces",
+   "piece": "wharfCrane",
+   "group": "ref",
+   "drawnBy": "the NMC wharf crane (nmc-set-pieces-kit); its jib swings over the berth"
+  },
+  {
+   "id": "prop.rpt_head_totes_1",
+   "scene": "keyscene.rpt_wharf",
+   "kit": "wharfDecor",
+   "piece": "toteStack",
+   "group": "ref",
+   "drawnBy": "Art/Sprites/Wharf/Decor"
+  },
+  {
+   "id": "prop.rpt_head_totes_2",
+   "scene": "keyscene.rpt_wharf",
+   "kit": "wharfDecor",
+   "piece": "toteStack",
+   "group": "ref",
+   "drawnBy": "Art/Sprites/Wharf/Decor"
+  },
+  {
+   "id": "prop.rpt_head_totes_3",
+   "scene": "keyscene.rpt_wharf",
+   "kit": "wharfDecor",
+   "piece": "toteStack",
+   "group": "ref",
+   "drawnBy": "Art/Sprites/Wharf/Decor"
+  },
+  {
+   "id": "prop.rpt_head_fish_boxes",
+   "scene": "keyscene.rpt_wharf",
+   "kit": "wharfDecor",
+   "piece": "crateStack",
+   "group": "ref",
+   "drawnBy": "Art/Sprites/Wharf/Decor"
+  },
+  {
+   "id": "prop.rpt_head_trawl_doors",
+   "scene": "keyscene.rpt_wharf",
+   "kit": "wharfDecor",
+   "piece": "trawlDoor",
+   "group": "ref",
+   "drawnBy": "Art/Sprites/Wharf/Decor"
+  },
+  {
+   "id": "prop.rpt_head_net_pile",
+   "scene": "keyscene.rpt_wharf",
+   "kit": "wharfDecor",
+   "piece": "netPile",
+   "group": "ref",
+   "drawnBy": "Art/Sprites/Wharf/Decor"
+  },
+  {
+   "id": "prop.rpt_fuel_bowser",
+   "scene": "keyscene.rpt_wharf",
+   "kit": "fuel-storage-kit",
+   "piece": "pump_sSingle_diesel",
+   "group": "ref",
+   "drawnBy": "Art/Sprites/FuelStorage; the hose is drawn at runtime"
+  },
+  {
+   "id": "prop.rpt_water_standpipe",
+   "scene": "keyscene.rpt_wharf",
+   "kit": "Utility",
+   "piece": "standpipe",
+   "group": "ref",
+   "drawnBy": "Art/Sprites/Utility"
+  },
+  {
+   "id": "gull.rpt_wharf_gull_1",
+   "scene": "keyscene.rpt_wharf",
+   "kit": "seagull",
+   "piece": "perch",
+   "group": "ref",
+   "drawnBy": "seagull"
+  },
+  {
+   "id": "gull.rpt_wharf_gull_2",
+   "scene": "keyscene.rpt_wharf",
+   "kit": "seagull",
+   "piece": "perch",
+   "group": "ref",
+   "drawnBy": "seagull"
+  },
+  {
+   "id": "boat.rpt_face_trawler",
+   "scene": "keyscene.rpt_wharf",
+   "kit": "trawler (the trawler lane's)",
+   "piece": "berth.rpt_trawler_face",
+   "group": "owned",
+   "drawnBy": "the day trawler alongside the face, as its TrawlerDef berths it (heading 27.9); not drawn or placed here"
+  },
+  {
+   "id": "prop.rpt_net_rack_1",
+   "scene": "keyscene.rpt_harbour_works",
+   "kit": "wharfDecor",
+   "piece": "netFrame",
+   "group": "ref",
+   "drawnBy": "Art/Sprites/Wharf/Decor (the mending rack)"
+  },
+  {
+   "id": "prop.rpt_net_rack_2",
+   "scene": "keyscene.rpt_harbour_works",
+   "kit": "wharfDecor",
+   "piece": "netFrame",
+   "group": "ref",
+   "drawnBy": "Art/Sprites/Wharf/Decor"
+  },
+  {
+   "id": "prop.rpt_yard_net_pile",
+   "scene": "keyscene.rpt_harbour_works",
+   "kit": "wharfDecor",
+   "piece": "netPile",
+   "group": "ref",
+   "drawnBy": "Art/Sprites/Wharf/Decor"
+  },
+  {
+   "id": "prop.rpt_yard_trawl_doors",
+   "scene": "keyscene.rpt_harbour_works",
+   "kit": "wharfDecor",
+   "piece": "trawlDoor",
+   "group": "ref",
+   "drawnBy": "Art/Sprites/Wharf/Decor"
+  },
+  {
+   "id": "prop.rpt_net_reel",
+   "scene": "keyscene.rpt_harbour_works",
+   "kit": "wharfDecor",
+   "piece": "netReel",
+   "group": "ref",
+   "drawnBy": "Art/Sprites/Wharf/Decor"
+  },
+  {
+   "id": "prop.rpt_yard_wood_stack",
+   "scene": "keyscene.rpt_harbour_works",
+   "kit": "wharfDecor",
+   "piece": "woodStack",
+   "group": "ref",
+   "drawnBy": "Art/Sprites/Wharf/Decor"
+  },
+  {
+   "id": "prop.rpt_office_bench",
+   "scene": "keyscene.rpt_harbour_works",
+   "kit": "wharfDecor",
+   "piece": "bench",
+   "group": "ref",
+   "drawnBy": "Art/Sprites/Wharf/Decor"
+  }
+ ],
+ "files": {
+  "RptHarbour_bollard.png": {
+   "w": 18,
+   "h": 28,
+   "sha256": "9f848309bf73f576926fa5d0674ae9babf0d5abe72b18fd67d760a714da694cd"
+  },
+  "RptHarbour_gearStore.png": {
+   "w": 268,
+   "h": 242,
+   "sha256": "723d9d191c6533cf07dc2c2eeef6ce5696de5b2a0eb28e2b9775289b469150f6"
+  },
+  "RptHarbour_gearStore_night.png": {
+   "w": 268,
+   "h": 242,
+   "sha256": "4d368232d129342e8e792c853f018a79df84ed608b6ed40e22ee7ac33b656f78"
+  },
+  "RptHarbour_iceHouse.png": {
+   "w": 330,
+   "h": 355,
+   "sha256": "afd02414b7154f3b3847f6d624f2b99449e4fb4b3b2b5182a993bbe74ebb7c4e"
+  },
+  "RptHarbour_iceHouse_night.png": {
+   "w": 330,
+   "h": 355,
+   "sha256": "3c8173833e7d2785236205baeb5056d253815a4ecf26d7ffbb706e43b28a8acc"
+  },
+  "RptHarbour_iceChute.png": {
+   "w": 160,
+   "h": 107,
+   "sha256": "a19fa8ecc9b813fcca52dbc4ae67f327d04d8cfa39570ea390b7567715dff94f"
+  },
+  "RptHarbour_harbourOffice.png": {
+   "w": 487,
+   "h": 368,
+   "sha256": "ed254a398753ac23e531cad4f4e3847fd28b0abda16e601887023d6f16da03e5"
+  },
+  "RptHarbour_harbourOffice_night.png": {
+   "w": 487,
+   "h": 368,
+   "sha256": "9fa1b818efadea0d69ae430947a15945816f2d373cf17dc71130102c79b68698"
+  },
+  "RptHarbour_netLoft.png": {
+   "w": 464,
+   "h": 513,
+   "sha256": "3ef19a01f7acadd868067aefafb025d139aa5cccef377413c09213534860ddc4"
+  },
+  "RptHarbour_netLoft_night.png": {
+   "w": 464,
+   "h": 513,
+   "sha256": "9ef8afd80d5ad1692b3f26d971a7200d25cb9b3d83559763c0cd2e73d757f58e"
+  },
+  "RptHarbour_weighShed.png": {
+   "w": 190,
+   "h": 213,
+   "sha256": "144262cf9c0dc582592ea8a1ccd04ea1418da61d67233c6e4b4ed016a0437be1"
+  },
+  "RptHarbour_weighShed_night.png": {
+   "w": 190,
+   "h": 213,
+   "sha256": "f37d88240036902f70bfa79601331e8f50d9f8253017d9fc32eec14af13527b6"
+  },
+  "RptHarbour_wireReel.png": {
+   "w": 54,
+   "h": 61,
+   "sha256": "0860bddd2b455f9a48242d7b3c6ccae37dc18b4feb3fcab510c6411a32aaf85d"
+  }
+ },
+ "sidecars": {
+  "RptHarbour_bollard.gameplay.json": "542200aa8d21a329d9d9c0b9475cabbef652be1f5b2e2a745525347932465a7e",
+  "RptHarbour_gearStore.gameplay.json": "5f9b7fdc1c1a19289d7456b46ae5b4995462e338fb789866b74e1913f40910ef",
+  "RptHarbour_iceHouse.gameplay.json": "233ae3a0315719c22b66d9ff176e65ebda3e9ace97c49b459d0ff28cf9a10df8",
+  "RptHarbour_iceChute.gameplay.json": "17d8449fb57c8dd3c256ab7d7d09bef0b744e4cdd0a3f084b846c1ec7f2c3398",
+  "RptHarbour_harbourOffice.gameplay.json": "074d25739cdb40ecd2e3ba78f28b8800c2fb58dab106b5dd50f8dba135f37746",
+  "RptHarbour_netLoft.gameplay.json": "8b1b646c442d6d90910c031eb0a1909ca2ad41f491fc123be2014051e5972999",
+  "RptHarbour_weighShed.gameplay.json": "be567dcd1417fcd5ca12cb4cfa2ddc658475224ac7db0ca9f942598490010940",
+  "RptHarbour_wireReel.gameplay.json": "bb64c87496b11f61efe3eabf33aa3c90a7c544cfe10527371e5a2b37670c3fa5"
+ }
+}

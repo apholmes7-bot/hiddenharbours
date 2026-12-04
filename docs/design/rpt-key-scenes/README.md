@@ -101,7 +101,9 @@ the anchor height in the plan. Every record is written with `Placed: 0`, `Placem
 `HasFoot: 0`, `HasSortY: 0`: the foot, sort line, collider and placement come with each group's bake
 manifest and the named placement step. Each row also carries `rpt.uv` (its wharf-frame place),
 `rpt.sizeM`, `rpt.note`, `rpt.reference` (where an existing piece is), `rpt.group` and
-`rpt.groundZ` in its Options.
+`rpt.groundZ` in its Options. A piece drawn square to the wharf frame also carries `rpt.rotDeg`
+(-27.9: the frame's turn off the grid, clockwise), and its `Dir` is 3, the nearest of eight to the
+way its front looks (bearing 208).
 
 A record's `.meta` and identity file are written once, with a fresh GUID, and never rewritten.
 Sign words stay in the plan (`sign`) and in each piece's sidecar, never in a record: a record's boards
@@ -138,13 +140,13 @@ NMC shore kit does it.
 | group | piece | rows | size | note |
 |-------|-------|------|------|------|
 | A | bollard | 7 | 0.4 x 0.4 x 0.7 | timber, iron-capped |
-| A | gearStore | `shed.rpt_head_shed` | 6 x 5 x 4.2 | word sign, two gooseneck lamps, marine windows |
-| A | iceHouse | `structure.rpt_ice_house` | 7 x 7 x 7.5 | flake-ice plant over a bin; word sign |
-| A | iceChute | `prop.rpt_ice_chute` | 0.7 x 5 x 0.7 | mounted on the ice house, 4.5 m over the deck |
-| A | harbourOffice | `shed.rpt_store` | 12 x 8 x 5.5 | the old store reopened; word sign over the door |
+| A | gearStore | `shed.rpt_head_shed` | 6 x 5 x 4.6 | word sign, two gooseneck lamps, marine windows |
+| A | iceHouse | `structure.rpt_ice_house` | 7 x 7 x 8.1 | flake-ice plant over a bin; word sign |
+| A | iceChute | `prop.rpt_ice_chute` | 5.3 x 0.6 x 2.0 | mounted on the ice house, 4.5 m over the deck |
+| A | harbourOffice | `shed.rpt_store` | 12 x 8 x 6.9 | the old store reopened; word sign over the door |
 | A | netLoft | `structure.rpt_net_loft` | 8 x 14 x 8.5 | two storeys, loading door and beam |
-| A | weighShed | `structure.rpt_weigh_shed` | 3.6 x 4.4 x 3.4 | over the platform scale |
-| A | wireReel | 2 | 1.4 x 1.0 x 1.4 | trawl warp on a timber drum |
+| A | weighShed | `structure.rpt_weigh_shed` | 3.6 x 4.4 x 4.3 | over the platform scale |
+| A | wireReel | 2 | 1.4 x 1.1 x 1.4 | trawl warp on a timber drum |
 | B | truckDock | `structure.rpt_truck_dock` | 6 x 7 x 1.2 | loading platform at truck-bed height |
 | B | timeClockShed | `structure.rpt_time_clock` | 1.8 x 1.5 x 2.6 | the crew's punch clock |
 | B | dually, forklift | 2 | (rig sizes) | bakes of existing rigs |
@@ -168,11 +170,11 @@ touch them.
    the face today, with a day trip and a truck run to the NMC plant. This plan draws a working wharf
    today. Confirm. Is the package's "as found" look retired, or kept as an older board?
 2. **Where the works stand.** The yard is 24 x 30 m around an 18 m turning circle, too small for the
-   works. Proposed: the ice house on the head (u 22..29), the truck dock and landing on the yard's west
+   works. Proposed: the ice house on the head (u 22..29, v -10..-3, its chute over the trawler's berth and clear of the gear store's sign), the truck dock and landing on the yard's west
    side, the weigh shed by the approach root, the net loft on the shed pad. The shed pad is the
    package's stage-3 cold store site, and the trap yard is its stage-2 bait shed site. Keep those free
    for growth, or use them now?
-3. **Sign words.** Proposed: HARBOUR OFFICE, ICE, GEAR STORE, NET LOFT, WEIGH SCALE, baked into the
+3. **Sign words.** Proposed: HARBOUR OFFICE, ICE, GEAR STORE, NET LOFT, SCALE (the weigh shed: WEIGH SCALE would not fit its 3.6 m face in letters large enough to read), baked into the
    picture. Should any board carry a name (a co-op, a buyer, the place)? Should a Rice Point words
    table be made, as St Peters has?
 4. **Fenders.** The NMC fender string fits Rice Point's deck (+3.4) and tide exactly. But a fender run

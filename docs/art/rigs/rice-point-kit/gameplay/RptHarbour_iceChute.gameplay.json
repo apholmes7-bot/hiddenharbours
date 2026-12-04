@@ -1,0 +1,86 @@
+{
+ "schema": "hidden-harbours/rpt-piece@1",
+ "generatedBy": "rice-point-kit/bake.cjs, RptHarbour 1.0 (Rice Point group A, 12-04)",
+ "key": "RptHarbour_iceChute",
+ "piece": "iceChute",
+ "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+ "name": "The ice chute",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.rpt_wharf"
+ ],
+ "ids": [
+  "prop.rpt_ice_chute"
+ ],
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece itself stands square to the wharf frame, turned -27.9 degrees (clockwise) off the grid, so its show face looks 207.9 degrees (south-south-west)",
+ "sprite": {
+  "file": "RptHarbour_iceChute.png",
+  "w": 160,
+  "h": 107,
+  "pivotPx": [
+   7,
+   10
+  ],
+  "pivotUnity": [
+   0.04375,
+   0.906542
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "turnDeg": -27.9,
+  "night": null
+ },
+ "sizeM": {
+  "alongWharf": 5.3,
+  "acrossWharf": 0.6,
+  "h": 2,
+  "note": "in the wharf frame, before the turn"
+ },
+ "bounds": {
+  "e": [
+   -0.199,
+   4.766
+  ],
+  "n": [
+   -2.695,
+   0.328
+  ],
+  "z": [
+   -1.85,
+   0.08
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footWharfFrame": null,
+ "layer": "overhead",
+ "walk": "over",
+ "mount": {
+  "on": "mount",
+  "host": "iceHouse",
+  "hostRow": "structure.rpt_ice_house",
+  "anchor": "chute",
+  "anchorZ": 4.5,
+  "note": "drawn about its anchor: the pivot is the hinge on the host’s wall; place it at the host row’s ground point plus the host’s anchor"
+ },
+ "colliders": [],
+ "sort": {
+  "southEdgeM": -2.695,
+  "pivotYOffsetUnits": -1.732,
+  "southBoundary": [],
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost corner, as the Nine Mile Creek pieces. The piece is turned off the grid, so one sort line is only right at that corner: along its east and west sides the true line is southBoundary (west to east, metres). A mount sorts with its host, just in front of it."
+ },
+ "anchors": {},
+ "stations": [],
+ "door": null,
+ "sign": null,
+ "options": {},
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "residence": null
+}

@@ -1,0 +1,126 @@
+{
+ "schema": "hidden-harbours/rpt-piece@1",
+ "generatedBy": "rice-point-kit/bake.cjs, RptHarbour 1.0 (Rice Point group A, 12-04)",
+ "key": "RptHarbour_bollard",
+ "piece": "bollard",
+ "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+ "name": "Timber bollard",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.rpt_wharf"
+ ],
+ "ids": [
+  "prop.rpt_bollard_face_1",
+  "prop.rpt_bollard_face_2",
+  "prop.rpt_bollard_face_3",
+  "prop.rpt_bollard_face_4",
+  "prop.rpt_bollard_face_5",
+  "prop.rpt_bollard_end_1",
+  "prop.rpt_bollard_end_2"
+ ],
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece itself stands square to the wharf frame, turned -27.9 degrees (clockwise) off the grid, so its show face looks 207.9 degrees (south-south-west)",
+ "sprite": {
+  "file": "RptHarbour_bollard.png",
+  "w": 18,
+  "h": 28,
+  "pivotPx": [
+   9,
+   23
+  ],
+  "pivotUnity": [
+   0.5,
+   0.178571
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "turnDeg": -27.9,
+  "night": null
+ },
+ "sizeM": {
+  "alongWharf": 0.4,
+  "acrossWharf": 0.4,
+  "h": 0.7,
+  "note": "in the wharf frame, before the turn"
+ },
+ "bounds": {
+  "e": [
+   -0.257,
+   0.257
+  ],
+  "n": [
+   -0.257,
+   0.257
+  ],
+  "z": [
+   0,
+   0.67
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footWharfFrame": [
+  -0.2,
+  0.2,
+  -0.2,
+  0.2
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "deck",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -0.27,
+     -0.083
+    ],
+    [
+     0.083,
+     -0.27
+    ],
+    [
+     0.27,
+     0.083
+    ],
+    [
+     -0.083,
+     0.27
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -0.27,
+  "pivotYOffsetUnits": -0.174,
+  "southBoundary": [
+   [
+    -0.27,
+    -0.083
+   ],
+   [
+    0.083,
+    -0.27
+   ],
+   [
+    0.27,
+    0.083
+   ]
+  ],
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost corner, as the Nine Mile Creek pieces. The piece is turned off the grid, so one sort line is only right at that corner: along its east and west sides the true line is southBoundary (west to east, metres). A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "anchors": {},
+ "stations": [],
+ "door": null,
+ "sign": null,
+ "options": {},
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "residence": null
+}

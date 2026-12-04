@@ -1,0 +1,187 @@
+{
+ "schema": "hidden-harbours/rpt-piece@1",
+ "generatedBy": "rice-point-kit/bake.cjs, RptHarbour 1.0 (Rice Point group A, 12-04)",
+ "key": "RptHarbour_harbourOffice",
+ "piece": "harbourOffice",
+ "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+ "name": "The harbour office",
+ "defType": "BuildingDef",
+ "scenes": [
+  "keyscene.rpt_harbour_works"
+ ],
+ "ids": [
+  "shed.rpt_store"
+ ],
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece itself stands square to the wharf frame, turned -27.9 degrees (clockwise) off the grid, so its show face looks 207.9 degrees (south-south-west)",
+ "sprite": {
+  "file": "RptHarbour_harbourOffice.png",
+  "w": 487,
+  "h": 368,
+  "pivotPx": [
+   244,
+   235
+  ],
+  "pivotUnity": [
+   0.501027,
+   0.361413
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "turnDeg": -27.9,
+  "night": "RptHarbour_harbourOffice_night.png"
+ },
+ "sizeM": {
+  "alongWharf": 12,
+  "acrossWharf": 8,
+  "h": 6.9,
+  "note": "in the wharf frame, before the turn"
+ },
+ "bounds": {
+  "e": [
+   -7.58,
+   7.58
+  ],
+  "n": [
+   -6.748,
+   6.748
+  ],
+  "z": [
+   0,
+   6.9
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footWharfFrame": [
+  -6,
+  6,
+  -4,
+  4
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -7.174,
+     -0.727
+    ],
+    [
+     3.431,
+     -6.343
+    ],
+    [
+     7.174,
+     0.727
+    ],
+    [
+     -3.431,
+     6.343
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -6.343,
+  "pivotYOffsetUnits": -4.077,
+  "southBoundary": [
+   [
+    -7.174,
+    -0.727
+   ],
+   [
+    3.431,
+    -6.343
+   ],
+   [
+    7.174,
+    0.727
+   ]
+  ],
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost corner, as the Nine Mile Creek pieces. The piece is turned off the grid, so one sort line is only right at that corner: along its east and west sides the true line is southBoundary (west to east, metres). A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "anchors": {},
+ "stations": [],
+ "door": {
+  "at": [
+   5.279,
+   -2.852,
+   0.3
+  ],
+  "facing": "E of the wharf frame",
+  "px": [
+   412.928,
+   286.309
+  ]
+ },
+ "sign": {
+  "words": "HARBOUR OFFICE",
+  "on": "its south face (the wharf frame’s), a painted board under two gooseneck lamps (one on the weigh shed)",
+  "record": "the record’s Words stay empty: there is no Rice Point words table yet, so the words are painted into the picture"
+ },
+ "options": {},
+ "light": {
+  "emitters": [
+   "win",
+   "glow"
+  ],
+  "when": "dusk to dawn (the game’s lamp rule)",
+  "lights": [
+   {
+    "at": [
+     -2.764,
+     -3.538,
+     3.135
+    ],
+    "px": [
+     155.559,
+     230.921
+    ],
+    "colour": "#ffd9a0",
+    "intensity": 0.55,
+    "reachM": 2.6,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     1.102,
+     -5.585,
+     3.135
+    ],
+    "px": [
+     279.258,
+     273.021
+    ],
+    "colour": "#ffd9a0",
+    "intensity": 0.55,
+    "reachM": 2.6,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     5.744,
+     -3.042,
+     2.6
+    ],
+    "px": [
+     427.823,
+     233.827
+    ],
+    "colour": "#ffd9a0",
+    "intensity": 0.4,
+    "reachM": 2.2,
+    "when": "night",
+    "castsShadows": true
+   }
+  ]
+ },
+ "residence": null
+}

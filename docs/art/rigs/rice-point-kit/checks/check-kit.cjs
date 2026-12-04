@@ -1,0 +1,73 @@
+'use strict';
+/* check-kit.cjs: the Rice Point group A kit and its bake. Node 18+, built-ins only (git for the LFS rule).
+     node docs/art/rigs/rice-point-kit/checks/check-kit.cjs
+   Draws every picture again from the Rice Point key scene records and holds it against what is committed: the PNGs, the night
+   overlays, the metas, the sidecars, the manifest and the pin tables; and holds the pictures to the look rules. One PASS or FAIL
+   line per check, then one RESULT line. */
+const fs = require('fs'), path = require('path'), cp = require('child_process'), H = require('../lib/host.cjs'), BK = require('../bake.cjs');
+let n = 0, bad = 0; const row = (ok, id, msg) => { n++; if (!ok) bad++; console.log((ok ? 'PASS' : 'FAIL') + '  ' + id + (msg ? '  ' + msg : '')); };
+const ART = path.join(H.ROOT, BK.ART), today = JSON.parse(fs.readFileSync(path.join(ART, 'rptHarbour.today.json'), 'utf8')), ctx = H.load(), P = BK.plan(), done = BK.drawAll(ctx, P);
+const tsv = (f) => fs.readFileSync(path.join(H.KIT, 'pins', f), 'utf8').trim().split('\n').slice(1).map(l => l.split('\t'));
+
+// 1. sources: the kit scripts and the records are the ones the bake read
+row(JSON.stringify(today.kit.scripts) === JSON.stringify(H.scriptHashes()), 'scripts', 'the manifest’s script hashes are the files on disk');
+row(P.scenes.every(s => today.recordsRead.find(t => t.id === s.id && t.sha256Lf === s.sha256Lf)), 'records', 'the manifest’s record hashes are the seven KeySceneDef assets on disk');
+row(today.kit.recordReader.sha256Lf === H.sha(H.lf(path.join(H.RIGS, 'nmc-shore-kit/lib/keyScene.cjs'))), 'record-reader', 'the shared record reader is the one the bake used');
+
+// 2. rows: every RptHarbour row of every record is baked, and nothing else
+const mine = P.scenes.flatMap(s => s.rec.rows.filter(r => /^RptHarbour\b/.test(r.kit)).map(r => r.id)), baked = today.rows.map(r => r.id);
+row(mine.length === 15 && JSON.stringify(mine.slice().sort()) === JSON.stringify(baked.slice().sort()), 'rows', mine.length + ' RptHarbour rows: ' + today.rows.length + ' baked on ' + today.sprites.length + ' sprites; ' + today.notBakedHere.length + ' rows of the same scenes drawn elsewhere');
+row(P.scenes.flatMap(s => s.rec.rows).filter(r => /^RptHarbour\b/.test(r.kit)).every(r => r.options['rpt.group'] === 'A' && r.options['rpt.rotDeg'] === -27.9 && r.dir === 3), 'rows-frame', 'each is a group A row, turned -27.9 degrees with the wharf frame, its record facing 3 (south-west, the nearest of eight to its 207.9)');
+row(new Set(baked).size === baked.length && baked.every(id => /^(structure|shed|prop)\.rpt_[a-z0-9_]+$/.test(id)), 'ids', 'every row id is unique and type.snake_case');
+row(JSON.stringify(tsv('rows.tsv').map(r => r[0]).sort()) === JSON.stringify(baked.concat(today.notBakedHere.map(r => r.id)).sort()) && tsv('sprites.tsv').length === today.sprites.length, 'pin-tables', 'pins/rows.tsv and pins/sprites.tsv list the same rows and sprites as the manifest');
+row(P.scenes.every(s => !s.rec.placed) && P.scenes.every(s => !/PlacementIds:\s*\n\s+- /.test(fs.readFileSync(path.join(H.ROOT, s.file), 'utf8'))), 'unplaced', 'every Rice Point record is still Placed: 0, with no row placed');
+row(P.scenes.every(s => /\n    Words: \[\]/.test(fs.readFileSync(path.join(H.ROOT, s.file), 'utf8')) && !/\n    Words:\s*\n\s+- /.test(fs.readFileSync(path.join(H.ROOT, s.file), 'utf8'))), 'words-empty', 'no record carries words: the sign words are painted into the pictures');
+
+// 3. each picture: drawn again, byte for byte the committed PNG; its night overlay; its meta; its sidecar; the look rules
+const isKey = (p, i) => BK.OLD_KEYLINES.some(k => p[i] === k[0] && p[i + 1] === k[1] && p[i + 2] === k[2]);
+const lone = []; let same = 0, nightOk = 0, metaOk = 0, sideOk = 0, keyPx = 0, half = 0, checker = 0, warmMin = 9, flatMax = 0, lightsOk = 0; const fails = [];
+for (const { sp, d, f } of done) { const file = path.join(ART, sp.name + '.png'), disk = fs.existsSync(file) ? fs.readFileSync(file) : null, fresh = H.png(f.w, f.h, f.day), pin = today.files[sp.name + '.png'];
+  if (disk && fresh.equals(disk) && pin && pin.sha256 === H.sha(disk) && pin.w === f.w && pin.h === f.h) same++; else fails.push(sp.name + ': png');
+  const img = disk ? H.unpng(disk) : { w: 0, h: 0, rgba: [] }, px = img.rgba;
+  for (let i = 0; i < img.w * img.h; i++) { const a = px[i * 4 + 3]; if (a !== 0 && a !== 255) half++; if (a && isKey(px, i * 4)) keyPx++; }
+  // no dither: a dithered fill is a checkerboard of two tones, so its 3 x 3 checker patches come in touching runs. A lone patch is
+  // where two thin edges cross on the 28 degree turn (a sill end, a stepped eave); it is counted, not failed
+  const at = (x, y) => (y * img.w + x) * 4, eq = (i, j) => px[i] === px[j] && px[i + 1] === px[j + 1] && px[i + 2] === px[j + 2] && px[i + 3] === px[j + 3], hits = new Set();
+  for (let y = 1; y + 1 < img.h; y++) for (let x = 1; x + 1 < img.w; x++) { const c = at(x, y); if (!px[c + 3]) continue; const o = [at(x - 1, y), at(x + 1, y), at(x, y - 1), at(x, y + 1)], dg = [at(x - 1, y - 1), at(x + 1, y - 1), at(x - 1, y + 1), at(x + 1, y + 1)];
+    if (!eq(o[0], c) && o.every(k => eq(k, o[0])) && dg.every(k => eq(k, c))) hits.add(y * img.w + x); }
+  for (const i of hits) { if (hits.has(i + 1) || hits.has(i + img.w)) checker++; else lone.push(sp.name + ' ' + (i % img.w) + ',' + (i / img.w | 0)); }
+  // flat stepped tones: a material shows its ramp steps, so a picture's colours stay few
+  const cols = new Set(); for (let i = 0; i < img.w * img.h; i++) if (px[i * 4 + 3]) cols.add(px[i * 4] << 16 | px[i * 4 + 1] << 8 | px[i * 4 + 2]); flatMax = Math.max(flatMax, cols.size);
+  // the night overlay: the same size, only lit pixels, and for each window two or three warm steps
+  const nf = path.join(ART, sp.name + '_night.png'), hasN = fs.existsSync(nf);
+  if (f.night) { const nb = hasN ? fs.readFileSync(nf) : null, ni = nb ? H.unpng(nb) : null; let only = !!ni && ni.w === f.w && ni.h === f.h && nb.equals(H.png(f.w, f.h, f.night)) && today.files[sp.name + '_night.png'].sha256 === H.sha(nb);
+    if (ni) for (let i = 0; i < ni.w * ni.h && only; i++) { const a = ni.rgba[i * 4 + 3]; if (a !== 0 && a !== 255) only = false; }
+    if (only) nightOk++; else fails.push(sp.name + ': night');
+    const byWin = new Map(); for (let i = 0; i < d.w * d.h; i++) { if (!d.lit[i]) continue; const em = d.EM[d.emAt[i]] || ''; if (!/^win:/.test(em)) continue; if (!byWin.has(em)) byWin.set(em, new Set()); byWin.get(em).add(d.night[i * 4] << 16 | d.night[i * 4 + 1] << 8 | d.night[i * 4 + 2]); }
+    for (const s of byWin.values()) warmMin = Math.min(warmMin, s.size);
+  } else if (hasN) fails.push(sp.name + ': a night file with nothing lit'); else nightOk++;
+  // the meta: PPU 32, point filter, no compression, the pivot where the bake put it
+  const meta = fs.existsSync(file + '.meta') ? fs.readFileSync(file + '.meta', 'utf8') : '', pv = /\n      pivot: \{x: ([\d.]+), y: ([\d.]+)\}/.exec(meta);
+  if (/spritePixelsToUnits: 32\n/.test(meta) && /filterMode: 0\n/.test(meta) && /\n  textureCompression|textureCompression: 0/.test(meta) && !/textureCompression: [1-9]/.test(meta) && pv && Math.abs(+pv[1] - f.px / f.w) < 1e-6 && Math.abs(+pv[2] - (f.h - f.py) / f.h) < 1e-6 && new RegExp('width: ' + f.w + '\\n').test(meta) && new RegExp('height: ' + f.h + '\\n').test(meta)) metaOk++; else fails.push(sp.name + ': meta');
+  // the sidecar: as the bake writes it, its pins agree, colliders closed, lights the model's lamps
+  const sf = path.join(H.KIT, 'gameplay', sp.name + '.gameplay.json'), text = JSON.stringify(BK.sidecar(ctx, sp, d, f, P), null, 1) + '\n', sc = JSON.parse(text);
+  if (fs.existsSync(sf) && fs.readFileSync(sf, 'utf8') === text && today.sidecars[sp.name + '.gameplay.json'] === H.sha(Buffer.from(text, 'utf8')) && sc.colliders.every(c => c.pts.length >= 3)) sideOk++; else fails.push(sp.name + ': sidecar');
+  if (sc.light.lights.length === d.lamps.length && (!sc.sign || sc.light.lights.length >= 1)) lightsOk++; else fails.push(sp.name + ': lights'); }
+row(same === done.length, 'pngs', same + '/' + done.length + ' pictures drawn again are byte for byte the committed PNGs, and the manifest’s sha256');
+row(nightOk === done.length, 'night', 'every lit piece has a night overlay the same size as its day picture, only lit pixels, and nothing else has one');
+row(warmMin >= 2 && warmMin <= 3, 'warm-steps', 'every lit window shows ' + warmMin + ' or more warm steps (two or three, never one pale block)');
+row(metaOk === done.length, 'metas', 'every sprite imports at 32 PPU, point filter, no compression, with the bake’s rect and pivot');
+row(sideOk === done.length, 'sidecars', 'every sidecar is what the bake writes, pinned in the manifest, its colliders closed');
+row(lightsOk === done.length, 'lights', 'every sidecar lists its model’s lamps; every building with words has a lamp over them');
+row(keyPx === 0, 'no-keyline', keyPx + ' pixels in a retired outline colour');
+row(half === 0, 'hard-alpha', half + ' half-transparent pixels (every pixel is drawn or empty)');
+row(checker === 0, 'no-dither', checker + ' touching checkerboard patches (a dithered fill); ' + lone.length + ' lone crossing' + (lone.length === 1 ? '' : 's') + (lone.length ? ' (' + lone.join('; ') + ')' : ''));
+row(flatMax <= 160, 'flat-tones', 'at most ' + flatMax + ' colours in one picture (flat ramp steps under one light, no gradients)');
+const ppu = done.every(q => q.sp.dir === 4) && today.bake.ppu === 32 && today.bake.outline === false;
+row(ppu, 'one-scale', 'every picture drawn at 32 px a metre, dir 4, no outline, shown at scale 1 (the manifest’s bake block)');
+// 4. LFS: every picture this bake writes is stored through Git LFS
+const attr = (f) => { try { return cp.execFileSync('git', ['check-attr', 'filter', '--', f], { cwd: H.ROOT, encoding: 'utf8' }); } catch (e) { return ''; } };
+row(Object.keys(today.files).every(f => /filter: lfs/.test(attr(path.join(BK.ART, f)))), 'lfs', 'every PNG of the bake is under a Git LFS rule in .gitattributes');
+if (fails.length) console.log('  ' + fails.join('\n  '));
+console.log('RESULT ' + (bad ? 'FAIL' : 'PASS') + '  ' + (n - bad) + '/' + n + ' checks');
+process.exit(bad ? 1 : 0);

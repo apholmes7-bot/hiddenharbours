@@ -1,0 +1,171 @@
+'use strict';
+/* bake.cjs: the gameplay sprites of Rice Point's wharf and harbour works (group A), from the key scene records.
+     node docs/art/rigs/rice-point-kit/bake.cjs [outDir]
+   Node 18+, built-ins only. No Unity, no browser. Reads the seven Rice Point KeySceneDef records, takes every row whose kit is
+   this kit's library (RptHarbour), draws it at the record's own options through the Nine Mile Creek rasteriser (NmcStores on
+   CoastalPass.light, the fixed 40 degree camera, 32 px = 1 m) under the bake sky every Nine Mile Creek sheet uses
+   (WeatherSky.at({ time: 14, cloud: 0.1, wind: 0.3 })), and writes, as nmc-shore-kit/bake.cjs does:
+     <outDir>/<Sprite>.png            the piece at dir 4, already turned onto the region grid by the row's rpt.rotDeg (the
+                                      wharf frame's -27.9), cropped, its pivot the row's ground point (a mount: its anchor)
+     <outDir>/<Sprite>_night.png      for a piece with lit parts: the window panes and lamp heads as they glow after dark, and a
+                                      word board with its letters as its two gooseneck lamps light it; nothing else, the same
+                                      size and pivot (drawn over the day sprite)
+     <outDir>/rptHarbour.today.json   the manifest: kit script hashes, each record's hash, every row -> its sprite, its place,
+                                      its sort line, every PNG's and sidecar's sha256, and the rows of the same scenes that
+                                      other kits draw
+     gameplay/<Sprite>.gameplay.json  the sidecar (beside this script): bounds, colliders, foot, sort, walk, mount, anchors,
+                                      the sign, lights (each casts shadows)
+   Rows that draw the same picture (same piece, same turn, same options) share one sprite.
+   A .meta beside each PNG is written once (fresh GUID) and on a re-bake only its rect and pivot change. Default outDir is
+   Assets/_Project/Art/Sprites/RicePoint/Harbour; with another outDir no meta, sidecar or pin is written. */
+const fs = require('fs'), path = require('path'), crypto = require('crypto');
+const H = require('./lib/host.cjs'), KS = require('../nmc-shore-kit/lib/keyScene.cjs');
+const ART = 'Assets/_Project/Art/Sprites/RicePoint/Harbour', DATA = 'Assets/_Project/Data/KeyScenes', LIB = 'RptHarbour', PREFIX = 'RptHarbour_';
+const SCENES = ['keyscene.rpt_wharf', 'keyscene.rpt_harbour_works', 'keyscene.rpt_fish_landing', 'keyscene.rpt_beached_trawler', 'keyscene.rpt_cove_marsh', 'keyscene.rpt_road_in', 'keyscene.rpt_point_ledges'];
+const recordPath = (id) => DATA + '/KeyScene_' + id.replace('keyscene.', '') + '.asset';
+const BAKE_SKY = { time: 14, cloud: 0.1, wind: 0.3 }, PPU = 32, SE = Math.sin(40 * Math.PI / 180), CE = Math.cos(40 * Math.PI / 180), DIR = 4;
+const OLD_KEYLINES = [[0x1a, 0x1c, 0x22], [0x10, 0x1d, 0x21]];           // the retired outline colours (ADR 0031); none may come back
+const EDGE_STEP = 0.86;                                                  // a silhouette pixel is its own fill, one tone darker
+const SIGN_LIT = /^sign\.(board|letter|rim)$/;                           // a word board's faces: in the night picture as its lamps light them
+const r3 = (v) => +(+v).toFixed(3), family = (kit) => /^[A-Za-z0-9]+/.exec(kit)[0];
+/* how a walker meets each piece: solid (blocked by its colliders), over (overhead: no collider) */
+const WALK = { iceChute: 'over' }, LAYER = { iceChute: 'overhead' };
+
+// ---- the rows, and the pictures they need ------------------------------------------------------------------------------------------------
+function plan() {
+  const scenes = SCENES.map(id => { const file = recordPath(id), rec = KS.read(path.join(H.ROOT, file)); if (rec.id !== id) throw new Error(file + ' is ' + rec.id); return { id, file, rec, sha256Lf: H.sha(H.lf(path.join(H.ROOT, file))) }; });
+  const sprites = [], byKey = new Map(), count = {}, rows = [], notBaked = [];
+  for (const s of scenes) for (const r of s.rec.rows) { if (family(r.kit) !== LIB) continue;
+    const options = {}; for (const k of Object.keys(r.options)) if (!k.startsWith('rpt.')) options[k] = r.options[k];
+    const rot = r.options['rpt.rotDeg'] != null ? +r.options['rpt.rotDeg'] : 0, key = r.piece + '|' + rot + '|' + JSON.stringify(options); let sp = byKey.get(key);
+    if (!sp) { count[r.piece] = (count[r.piece] || 0) + 1; sp = { piece: r.piece, kit: r.kit, dir: DIR, rot, options, n: count[r.piece], ids: [], scenes: [], first: r, rows: [] }; byKey.set(key, sp); sprites.push(sp); }
+    sp.ids.push(r.id); sp.rows.push(r); if (!sp.scenes.includes(s.id)) sp.scenes.push(s.id); rows.push({ row: r, scene: s.id, sp }); }
+  const baked = new Set(rows.map(q => q.scene));
+  for (const s of scenes) if (baked.has(s.id)) for (const r of s.rec.rows) if (family(r.kit) !== LIB) notBaked.push({ id: r.id, scene: s.id, kit: r.kit, piece: r.piece, group: r.options['rpt.group'] || '', drawnBy: r.options['rpt.reference'] || r.options['rpt.note'] || r.kit });
+  for (const sp of sprites) sp.name = PREFIX + sp.piece + (count[sp.piece] > 1 ? '_' + sp.n : '');
+  return { scenes, sprites, rows, notBaked };
+}
+
+// ---- one picture ---------------------------------------------------------------------------------------------------------------------
+function draw(ctx, sp) {
+  const NS = ctx.NmcStores, CPL = ctx.CoastalPass.light, sky = ctx.WeatherSky.at(BAKE_SKY), o = Object.assign(JSON.parse(JSON.stringify(sp.options)), { rot: sp.rot });
+  if (!NS.B[sp.piece] || !ctx.RptHarbour.KINDS[sp.piece]) throw new Error('no builder for ' + sp.piece + ' (' + sp.kit + ')');
+  const fr = NS.frame(sp.piece, DIR, o), day = NS.relight(fr, sky, { lit: 0 }), night = NS.relight(fr, CPL.NIGHT_SKY, { need: 1 }), m = fr.mdl, g = fr.gb;
+  const N = fr.W * fr.H, lit = new Uint8Array(N);
+  for (let i = 0; i < N; i++) if (g.a[i] && (/^(win|glow)/.test(m.EM[g.em[i]] || '') || SIGN_LIT.test(m.TAGS[g.tg[i]] || ''))) lit[i] = 1;
+  return { w: fr.W, h: fr.H, px: fr.C.ox, py: fr.C.oy, a: g.a, day, night, lit, EM: m.EM, emAt: g.em, lamps: m.lamps || [], model: m, st: m.st || [], door: m.door || null };
+}
+/* crop to the drawn pixels, step the silhouette, cut the night overlay (nmc-shore-kit's finish, unchanged) */
+function finish(d) {
+  const { w, h } = d, al = d.a, on = (i) => al[i] || d.lit[i]; let x0 = w, x1 = -1, y0 = h, y1 = -1; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (on(y * w + x)) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  if (x1 < 0) throw new Error('nothing drawn'); x0 = Math.max(0, x0 - 1); y0 = Math.max(0, y0 - 1); x1 = Math.min(w - 1, x1 + 1); y1 = Math.min(h - 1, y1 + 1);
+  const W = x1 - x0 + 1, Hh = y1 - y0 + 1, day = new Uint8Array(W * Hh * 4), night = new Uint8Array(W * Hh * 4), A = (x, y) => x >= 0 && y >= 0 && x < w && y < h && al[y * w + x] === 1; let lit = 0, opaque = 0, stepped = 0;
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const i = y * w + x, a = i * 4, b = ((y - y0) * W + (x - x0)) * 4;
+    if (d.lit[i]) { night[b] = d.night[a]; night[b + 1] = d.night[a + 1]; night[b + 2] = d.night[a + 2]; night[b + 3] = 255; lit++; } if (!al[i]) continue; opaque++;
+    // the edge step: only where the form is thick enough to carry it (three pixels in from the open side), so a rail or a post keeps its tone
+    const open = (dx, dy) => !A(x + dx, y + dy) && A(x - dx, y - dy) && A(x - 2 * dx, y - 2 * dy), k = open(1, 0) || open(-1, 0) || open(0, 1) || open(0, -1) ? EDGE_STEP : 1; if (k !== 1) stepped++;
+    day[b] = Math.round(d.day[a] * k); day[b + 1] = Math.round(d.day[a + 1] * k); day[b + 2] = Math.round(d.day[a + 2] * k); day[b + 3] = 255; }
+  return { w: W, h: Hh, px: d.px - x0, py: d.py - y0, day, night: lit ? night : null, lit, opaque, stepped };
+}
+
+// ---- where a walker meets it, and how it sorts -----------------------------------------------------------------------------------------
+/* the wharf frame's turn, counterclockwise degrees: (e, n) in the piece's own frame -> the region grid, as RptHarbour's turn() */
+const turnPt = (deg, e, n) => { const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return [r3(e * c - n * s), r3(e * s + n * c)]; };
+const rectPoly = (deg, e0, e1, n0, n1) => [[e0, n0], [e1, n0], [e1, n1], [e0, n1]].map(([e, n]) => turnPt(deg, e, n));
+function colliders(ctx, sp) { const K = ctx.RptHarbour.KINDS[sp.piece], walk = WALK[sp.piece] || 'solid', P = [];
+  if (walk === 'solid' && K.foot) P.push({ type: 'polygon', blocks: 'walk', pts: rectPoly(sp.rot, ...K.foot) });
+  return { walk, colliders: P }; }
+/* the south side of a convex outline, west to east: the chain from its westmost to its eastmost corner through its southmost */
+function southChain(pts) { if (!pts.length) return [];
+  let iw = 0, ie = 0; pts.forEach((p, i) => { if (p[0] < pts[iw][0] || (p[0] === pts[iw][0] && p[1] < pts[iw][1])) iw = i; if (p[0] > pts[ie][0] || (p[0] === pts[ie][0] && p[1] < pts[ie][1])) ie = i; });
+  const walkFrom = (step) => { const out = [pts[iw]]; for (let i = iw; i !== ie;) { i = (i + step + pts.length) % pts.length; out.push(pts[i]); } return out; };
+  const a = walkFrom(1), b = walkFrom(-1), low = (c) => Math.min(...c.map(p => p[1])) + c.reduce((s, p) => s + p[1], 0) / c.length * 1e-6;
+  return low(a) <= low(b) ? a : b; }
+function bounds(model) { let b = [1e9, -1e9, 1e9, -1e9, 1e9, -1e9]; for (const f of model.faces) for (const p of f.v) { const e = -p[0], n = -p[1]; if (e < b[0]) b[0] = e; if (e > b[1]) b[1] = e; if (n < b[2]) b[2] = n; if (n > b[3]) b[3] = n; if (p[2] < b[4]) b[4] = p[2]; if (p[2] > b[5]) b[5] = p[2]; }
+  return { e: [r3(b[0]), r3(b[1])], n: [r3(b[2]), r3(b[3])], z: [r3(b[4]), r3(b[5])] }; }
+/* plan metres -> the sprite's pixels, from its top-left (dir 4: east draws right, north and up draw up the screen) */
+const toPx = (f, e, n, z) => [r3(f.px + e * PPU), r3(f.py - (n * SE + (z || 0) * CE) * PPU)];
+
+function sidecar(ctx, sp, d, f, P) {
+  const K = ctx.RptHarbour.KINDS[sp.piece], col = colliders(ctx, sp), bb = bounds(d.model), pts = col.colliders.flatMap(c => c.pts), chain = southChain(col.colliders.length ? col.colliders[0].pts : []);
+  const south = pts.length ? Math.min(...pts.map(p => p[1])) : bb.n[0];
+  const lights = d.lamps.map(l => ({ at: [r3(-l.p[0]), r3(-l.p[1]), r3(l.p[2])], px: toPx(f, -l.p[0], -l.p[1], l.p[2]), colour: l.c, intensity: r3(l.I), reachM: r3(l.r), when: 'night', castsShadows: true }));
+  const anchors = {}; for (const [k, a] of Object.entries(K.anchors || {})) { const [e, n] = turnPt(sp.rot, a[0], a[1]); anchors[k] = { at: [e, n, r3(a[2])], px: toPx(f, e, n, a[2]), wharfFrame: a }; }
+  let mount = sp.first.standsOn || 'ground';
+  if (K.mount) { const host = P.rows.find(q => q.sp.piece === K.mount.host && q.scene === sp.scenes[0]); mount = { on: 'mount', host: K.mount.host, hostRow: host ? host.row.id : null, anchor: K.mount.anchor, anchorZ: host ? r3(sp.first.z - host.row.z) : null,
+    note: 'drawn about its anchor: the pivot is the hinge on the host’s wall; place it at the host row’s ground point plus the host’s anchor' }; }
+  const side = { schema: 'hidden-harbours/rpt-piece@1', generatedBy: 'rice-point-kit/bake.cjs, RptHarbour ' + ctx.RptHarbour.revision, key: sp.name, piece: sp.piece, kit: sp.kit, name: K.label,
+    defType: K.sign ? 'BuildingDef' : 'SetPieceDef', scenes: sp.scenes, ids: sp.ids,
+    units: 'metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece itself stands square to the wharf frame, turned ' + sp.rot + ' degrees (clockwise) off the grid, so its show face looks ' + r3(180 - sp.rot) + ' degrees (south-south-west)',
+    sprite: { file: sp.name + '.png', w: f.w, h: f.h, pivotPx: [f.px, f.py], pivotUnity: [+(f.px / f.w).toFixed(6), +((f.h - f.py) / f.h).toFixed(6)], ppu: PPU, dir: sp.dir, turnDeg: sp.rot, night: f.night ? sp.name + '_night.png' : null },
+    sizeM: { alongWharf: K.size[0], acrossWharf: K.size[1], h: K.size[2], note: 'in the wharf frame, before the turn' },
+    bounds: bb, foot: [0, 0], footWharfFrame: K.foot, layer: LAYER[sp.piece] || 'raised', walk: col.walk, mount, colliders: col.colliders,
+    sort: { southEdgeM: r3(south), pivotYOffsetUnits: r3(south * SE), southBoundary: chain,
+      note: 'YSortSprite.SortPivotYOffset: the foot of its southmost corner, as the Nine Mile Creek pieces. The piece is turned off the grid, so one sort line is only right at that corner: along its east and west sides the true line is southBoundary (west to east, metres). ' + (K.mount ? 'A mount sorts with its host, just in front of it.' : 'A row that carries its own SortY in the record overrides this (see the manifest).') },
+    anchors, stations: (d.st || []).map(s => ({ id: s.id, verb: s.verb, at: (s.at || []).map(r3), stand: (s.stand || []).map(r3) })),
+    door: d.door ? { at: [r3(d.door.e), r3(d.door.n), r3(d.door.z)], facing: d.door.facing + ' of the wharf frame', px: toPx(f, d.door.e, d.door.n, d.door.z) } : null,
+    sign: K.sign ? { words: sp.options.sign || K.sign, on: 'its south face (the wharf frame’s), a painted board under two gooseneck lamps (one on the weigh shed)', record: 'the record’s Words stay empty: there is no Rice Point words table yet, so the words are painted into the picture' } : null,
+    options: sp.options,
+    light: { emitters: [...new Set(d.EM.filter(Boolean).map(n => n.split(':')[0]))], when: lights.length || f.night ? 'dusk to dawn (the game’s lamp rule)' : 'none', lights },
+    residence: null };
+  return side; }
+
+// ---- metas (a single sprite, PPU 32, point, no compression: the Nine Mile Creek buildings' import, as nmc-shore-kit/bake.cjs) -------------
+const hex = (n) => crypto.randomBytes(n).toString('hex'), int64 = () => crypto.randomBytes(8).readBigInt64LE().toString();
+const readOr = (f) => fs.existsSync(f) ? fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n') : null;
+function spriteMeta(old, sprite, w, h, pvx, pvy) {
+  const guid = old ? old.match(/^guid: ([0-9a-f]{32})/m)[1] : hex(16), spriteID = old ? old.match(/^      spriteID: ([0-9a-f]{32})/m)[1] : hex(16), internalID = old ? old.match(/^      internalID: (-?\d+)/m)[1] : int64();
+  const tableID = old ? old.match(/^      213: (-?\d+)/m)[1] : int64(), sheetID = old ? old.match(/^    spriteID: ([0-9a-f]{32})/m)[1] : hex(16), num = (v) => (+v).toFixed(8).replace(/0+$/, '').replace(/\.$/, '');
+  const plat = (target) => ['  - serializedVersion: 4', '    buildTarget: ' + target, '    maxTextureSize: 4096', '    resizeAlgorithm: 0', '    textureFormat: -1', '    textureCompression: 0', '    compressionQuality: 50', '    crunchedCompression: 0',
+    '    allowsAlphaSplitting: 0', '    overridden: 0', '    ignorePlatformSupport: 0', '    androidETC2FallbackOverride: 0', '    forceMaximumCompressionQuality_BC6H_BC7: 0'];
+  return ['fileFormatVersion: 2', 'guid: ' + guid, 'TextureImporter:', '  internalIDToNameTable:', '  - first:', '      213: ' + tableID, '    second: ' + sprite, '  externalObjects: {}', '  serializedVersion: 13', '  mipmaps:', '    mipMapMode: 0',
+    '    enableMipMap: 0', '    sRGBTexture: 1', '    linearTexture: 0', '    fadeOut: 0', '    borderMipMap: 0', '    mipMapsPreserveCoverage: 0', '    alphaTestReferenceValue: 0.5', '    mipMapFadeDistanceStart: 1', '    mipMapFadeDistanceEnd: 3', '  bumpmap:',
+    '    convertToNormalMap: 0', '    externalNormalMap: 0', '    heightScale: 0.25', '    normalMapFilter: 0', '    flipGreenChannel: 0', '  isReadable: 0', '  streamingMipmaps: 0', '  streamingMipmapsPriority: 0', '  vTOnly: 0', '  ignoreMipmapLimit: 0',
+    '  grayScaleToAlpha: 0', '  generateCubemap: 6', '  cubemapConvolution: 0', '  seamlessCubemap: 0', '  textureFormat: 1', '  maxTextureSize: 2048', '  textureSettings:', '    serializedVersion: 2', '    filterMode: 0', '    aniso: 1', '    mipBias: 0',
+    '    wrapU: 1', '    wrapV: 1', '    wrapW: 1', '  nPOTScale: 0', '  lightmap: 0', '  compressionQuality: 50', '  spriteMode: 2', '  spriteExtrude: 1', '  spriteMeshType: 0', '  alignment: 9', '  spritePivot: {x: 0.5, y: 0.5}', '  spritePixelsToUnits: ' + PPU,
+    '  spriteBorder: {x: 0, y: 0, z: 0, w: 0}', '  spriteGenerateFallbackPhysicsShape: 1', '  alphaUsage: 1', '  alphaIsTransparency: 1', '  spriteTessellationDetail: -1', '  textureType: 8', '  textureShape: 1', '  singleChannelComponent: 0', '  flipbookRows: 1',
+    '  flipbookColumns: 1', '  maxTextureSizeSet: 0', '  compressionQualitySet: 0', '  textureFormatSet: 0', '  ignorePngGamma: 0', '  applyGammaDecoding: 0', '  swizzle: 50462976', '  cookieLightType: 0', '  platformSettings:',
+    ...plat('DefaultTexturePlatform'), ...plat('Standalone'), ...plat('iOS'), '  spriteSheet:', '    serializedVersion: 2', '    sprites:', '    - serializedVersion: 2', '      name: ' + sprite, '      rect:', '        serializedVersion: 2', '        x: 0', '        y: 0',
+    '        width: ' + w, '        height: ' + h, '      alignment: 9', '      pivot: {x: ' + num(pvx) + ', y: ' + num(pvy) + '}', '      border: {x: 0, y: 0, z: 0, w: 0}', '      customData: ', '      outline: []', '      physicsShape: []', '      tessellationDetail: 0',
+    '      bones: []', '      spriteID: ' + spriteID, '      internalID: ' + internalID, '      vertices: []', '      indices: ', '      edges: []', '      weights: []', '    outline: []', '    customData: ', '    physicsShape: []', '    bones: []', '    spriteID: ' + sheetID,
+    '    internalID: 0', '    vertices: []', '    indices: ', '    edges: []', '    weights: []', '    secondaryTextures: []', '    spriteCustomMetadata:', '      entries: []', '    nameFileIdTable:', '      ' + sprite + ': ' + internalID, '  mipmapLimitGroupName: ',
+    '  pSDRemoveMatte: 0', '  userData: ', '  assetBundleName: ', '  assetBundleVariant: ', ''].join('\n');
+}
+const textMeta = (old) => old || ['fileFormatVersion: 2', 'guid: ' + hex(16), 'TextScriptImporter:', '  externalObjects: {}', '  userData: ', '  assetBundleName: ', '  assetBundleVariant: ', ''].join('\n');
+const folderMeta = (old) => old || ['fileFormatVersion: 2', 'guid: ' + hex(16), 'folderAsset: yes', 'DefaultImporter:', '  externalObjects: {}', '  userData: ', '  assetBundleName: ', '  assetBundleVariant: ', ''].join('\n');
+
+/* draws every picture: [{ sp, d (the frame), f (the finished pixels) }] */
+function drawAll(ctx, P, log) { return P.sprites.map(sp => { const d = draw(ctx, sp), f = finish(d); if (log) log(sp, f); return { sp, d, f }; }); }
+
+function bake(outDir, opts) { opts = opts || {}; const real = !!opts.real, ctx = H.load(), P = plan(), t0 = Date.now(), files = {}, sidecars = {}, gdir = path.join(H.KIT, 'gameplay');
+  fs.mkdirSync(outDir, { recursive: true }); if (real) { fs.mkdirSync(gdir, { recursive: true }); fs.mkdirSync(path.join(H.KIT, 'pins'), { recursive: true }); for (const f of fs.readdirSync(gdir)) if (f.startsWith(PREFIX) && f.endsWith('.gameplay.json')) fs.unlinkSync(path.join(gdir, f)); }
+  const put = (name, w, h, rgba, pvx, pvy) => { const file = path.join(outDir, name + '.png'), bytes = H.png(w, h, rgba); fs.writeFileSync(file, bytes); files[name + '.png'] = { w, h, sha256: H.sha(bytes) }; if (real) fs.writeFileSync(file + '.meta', spriteMeta(readOr(file + '.meta'), name, w, h, pvx, pvy)); };
+  const done = drawAll(ctx, P, (sp, f) => console.log('BAKED ' + sp.name + ' ' + f.w + 'x' + f.h + ' pivot ' + f.px + ',' + f.py + (f.night ? ' +night (' + f.lit + ' px)' : '') + '  x' + sp.ids.length));
+  for (const { sp, d, f } of done) { const pvx = f.px / f.w, pvy = (f.h - f.py) / f.h; put(sp.name, f.w, f.h, f.day, pvx, pvy); if (f.night) put(sp.name + '_night', f.w, f.h, f.night, pvx, pvy);
+    const sc = sidecar(ctx, sp, d, f, P), text = JSON.stringify(sc, null, 1) + '\n'; sp.lightCount = sc.light.lights.length; sp.sort = sc.sort; sidecars[sp.name + '.gameplay.json'] = H.sha(Buffer.from(text, 'utf8')); if (real) fs.writeFileSync(path.join(gdir, sp.name + '.gameplay.json'), text); sp.f = f; }
+  const today = { schema: 'hidden-harbours/rpt-harbour-today@1',
+    note: 'Every Rice Point key-scene row drawn by the RptHarbour library (group A: the wharf and the harbour works) as baked: one sprite per distinct picture, each row pointing at its sprite. Written by bake.cjs; do not edit by hand.',
+    kit: { folder: 'docs/art/rigs/rice-point-kit', scripts: H.scriptHashes(), recordReader: { path: 'nmc-shore-kit/lib/keyScene.cjs', sha256Lf: H.sha(H.lf(path.join(H.RIGS, 'nmc-shore-kit/lib/keyScene.cjs'))) },
+      revisions: { NmcStores: ctx.NmcStores.revision, RptHarbour: ctx.RptHarbour.revision } },
+    bake: { sky: BAKE_SKY, lit: 0, outline: false, edgeStep: EDGE_STEP, ppu: PPU, dir: DIR, facings: 1, turnDeg: [...new Set(P.sprites.map(sp => sp.rot))], importSizeCap: 4096,
+      night: 'window panes and lamp heads (their emitters), and each word board with its letters as its gooseneck lamps light it' },
+    scenes: P.scenes.filter(s => P.rows.some(q => q.scene === s.id)).map(s => ({ id: s.id, file: s.file, sha256Lf: s.sha256Lf, placed: s.rec.placed, rows: s.rec.rows.length })),
+    recordsRead: P.scenes.map(s => ({ id: s.id, file: s.file, sha256Lf: s.sha256Lf })),
+    sprites: P.sprites.map(sp => ({ name: sp.name, piece: sp.piece, kit: sp.kit, file: sp.name + '.png', w: sp.f.w, h: sp.f.h, pivotPx: [sp.f.px, sp.f.py], night: sp.f.night ? sp.name + '_night.png' : null, sidecar: 'gameplay/' + sp.name + '.gameplay.json', rows: sp.ids.length, opaque: sp.f.opaque })),
+    rows: P.rows.map(({ row, scene, sp }) => ({ id: row.id, scene, sprite: sp.name, at: row.at, z: row.z, dir: row.dir, turnDeg: sp.rot, standsOn: row.standsOn || 'ground', sortY: row.hasSortY ? row.sortY : null,
+      sortPivotYOffsetUnits: row.hasSortY ? r3((row.sortY - row.at[1]) * SE) : sp.sort.pivotYOffsetUnits, nightLit: !!sp.f.night })),
+    notBakedHere: P.notBaked, files, sidecars };
+  const tf = path.join(outDir, 'rptHarbour.today.json'); fs.writeFileSync(tf, JSON.stringify(today, null, 1) + '\n');
+  // the pins, as plain tables beside this script: what a test reads without a JSON parser
+  if (real) { const sh = (n) => (files[n] || {}).sha256 || '-';
+    fs.writeFileSync(path.join(H.KIT, 'pins', 'sprites.tsv'), ['sprite\tpiece\tw\th\tpivotX\tpivotY\tpngSha256\tnightSha256\tsidecarSha256\tlights\trows'].concat(P.sprites.map(sp => [sp.name, sp.piece, sp.f.w, sp.f.h, sp.f.px, sp.f.py, sh(sp.name + '.png'), sh(sp.name + '_night.png'), sidecars[sp.name + '.gameplay.json'], sp.lightCount, sp.ids.length].join('\t'))).join('\n') + '\n');
+    fs.writeFileSync(path.join(H.KIT, 'pins', 'rows.tsv'), ['id\tscene\tsprite'].concat(P.rows.map(({ row, scene, sp }) => [row.id, scene, sp.name].join('\t')), P.notBaked.map(r => [r.id, r.scene, '-'].join('\t'))).join('\n') + '\n');
+    fs.writeFileSync(path.join(H.KIT, 'pins', 'scripts.tsv'), ['path\tsha256Lf'].concat(H.scriptHashes().map(s => s.path + '\t' + s.sha256Lf), ['nmc-shore-kit/lib/keyScene.cjs\t' + today.kit.recordReader.sha256Lf], P.scenes.map(s => s.file + '\t' + s.sha256Lf)).join('\n') + '\n'); }
+  if (real) { fs.writeFileSync(tf + '.meta', textMeta(readOr(tf + '.meta'))); const parent = path.dirname(outDir); fs.writeFileSync(parent + '.meta', folderMeta(readOr(parent + '.meta'))); fs.writeFileSync(outDir + '.meta', folderMeta(readOr(outDir + '.meta')));
+    for (const f of fs.readdirSync(outDir)) if (f.endsWith('.png') && !files[f]) { fs.unlinkSync(path.join(outDir, f)); if (fs.existsSync(path.join(outDir, f + '.meta'))) fs.unlinkSync(path.join(outDir, f + '.meta')); console.log('REMOVED ' + f + ' (no row draws it)'); } }
+  console.log('DONE ' + P.sprites.length + ' sprites for ' + P.rows.length + ' rows (' + P.notBaked.length + ' rows of the same scenes drawn elsewhere) in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s' + (real ? '' : ' (a scratch out dir: no metas, no sidecars)'));
+  return today;
+}
+
+if (require.main === module) { const arg = process.argv[2]; bake(path.resolve(arg || path.join(H.ROOT, ART)), { real: !arg }); }
+module.exports = { ART, DATA, SCENES, BAKE_SKY, PPU, EDGE_STEP, OLD_KEYLINES, PREFIX, plan, draw, finish, drawAll, sidecar, colliders, southChain, turnPt, bake, recordPath, toPx };
