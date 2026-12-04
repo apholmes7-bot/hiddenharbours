@@ -1,0 +1,472 @@
+using System.Collections.Generic;
+using UnityEngine;
+using HiddenHarbours.Boats;
+using HiddenHarbours.Core;
+using HiddenHarbours.Fishing;
+using HiddenHarbours.Player;
+
+namespace HiddenHarbours.App
+{
+    /// <summary>
+    /// <b>A hand aboard a skipper's pot boat</b> (P3, P4: he learns the work on someone else's deck before he
+    /// owns one). When the player is signed on to a boat owner (<see cref="GameServices.CrewAboard"/>) and that
+    /// owner's pot boat lies at her berth, he is offered <i>Step aboard</i>. Once aboard he stays aboard: when
+    /// her day casts off he goes with her, walks her deck under way and at the pots, and is offered
+    /// <i>Step ashore</i> again only when she is back at her berth.
+    ///
+    /// <para><b>He rides, he never steers.</b> The hull is placed by <see cref="NpcPotBoats"/> from the clock
+    /// alone (rule 5). This component only reads where the presenter put her and seats him on her deck by
+    /// POSITION, in <c>LateUpdate</c>, after the hull has moved. Nothing here writes a hull, so her path is
+    /// the same with him aboard or not. There is no helm offer and the player's own boat controls are told he
+    /// is carried (<see cref="CarriedAboardChanged"/>), which shuts their boarding and step-ashore checks.</para>
+    ///
+    /// <para><b>The pieces are the arrival's own.</b> Her deck walk is <see cref="ArrivalDeckWalk"/> (clamped to
+    /// the hull's measured walkable areas every step, so he cannot leave her deck or fall through it); his
+    /// figure is told what it is standing on through <see cref="ICarriedFigure"/>; the camera frames her
+    /// through <see cref="ActiveBoatChanged"/> plus <see cref="CarriedAboardChanged"/>, as it framed the
+    /// arrival passage. A hull with no measured deck seats him at her step-ashore point and does not walk.</para>
+    ///
+    /// <para><b>Not here:</b> the deck work, the pay and the sign-on talk. They call <see cref="IsAboard"/>,
+    /// <see cref="RidingDefId"/> and the crew seam; see the class's public members.</para>
+    /// </summary>
+    [DisallowMultipleComponent]
+    public sealed class NpcPotCrewRide : MonoBehaviour
+    {
+        /// <summary>Id of the step-aboard offer on one boat: this prefix plus her pot-day Def id.</summary>
+        public const string StepAboardIdPrefix = "crew.step_aboard#";
+
+        /// <summary>Id of the step-ashore offer while he is aboard.</summary>
+        public const string StepAshoreId = "crew.step_ashore";
+
+        private const float HeadlessReachMetres = 1f;   // only with no GameConfig loaded (a bare fixture)
+
+        private enum Phase { Ashore, SteppingAboard, Aboard, SteppingAshore }
+
+        /// <summary>The live rider, or null before the presenter installs it.</summary>
+        public static NpcPotCrewRide Instance { get; private set; }
+
+        private NpcPotBoats _boats;
+        private readonly List<StepAboardOffer> _aboardOffers = new List<StepAboardOffer>(4);
+        private CrewStepAshoreOffer _ashoreOffer;
+
+        private string _actingPlayerId;
+        private IControlIntentSource<DeckIntents> _input;
+
+        private Phase _phase = Phase.Ashore;
+        private string _defId;
+        private NpcPotDayDef _def;
+        private MooredBoat _hull;
+        private Transform _hullRoot;
+        private ArrivalDeckWalk _walk;
+
+        private Transform _player;
+        private Behaviour _playerWalk;   // his on-foot walk, held off while he rides
+        private Rigidbody2D _body;
+        private bool _bodyWasSimulated;
+        private ICarriedFigure _figure;
+
+        private bool _hasBoardedFrom;
+        private Vector2 _boardedFrom;
+        private Vector3 _stepFrom;
+        private Vector2 _stepLanding;
+        private float _stepElapsed, _stepSeconds;
+
+        private void Awake()
+        {
+            if (Instance != null && Instance != this) { Destroy(this); return; }
+            Instance = this;
+            _boats = GetComponent<NpcPotBoats>();
+            _ashoreOffer = new CrewStepAshoreOffer(this);
+        }
+
+        private void OnDisable()
+        {
+            if (_phase != Phase.Ashore) Drop("the boats went down with him aboard");
+            for (int i = 0; i < _aboardOffers.Count; i++) Interactables.Unregister(_aboardOffers[i]);
+            _aboardOffers.Clear();
+            Interactables.Unregister(_ashoreOffer);
+        }
+
+        private void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
+        }
+
+        // ---- what the deck work, the sign-on and a test may ask or call ---------------------------
+
+        /// <summary>True from the moment he steps aboard until he is standing on the wharf again.</summary>
+        public bool IsRiding => _phase != Phase.Ashore;
+
+        /// <summary>True while he is standing on her deck (not mid-hop).</summary>
+        public bool IsAboard => _phase == Phase.Aboard;
+
+        /// <summary>The pot-day Def id of the boat he is on, or null ashore.</summary>
+        public string RidingDefId => _phase != Phase.Ashore ? _defId : null;
+
+        /// <summary>The boat owner id of the boat he is on, or null ashore.</summary>
+        public string RidingOwnerId => _phase != Phase.Ashore && _def != null ? _def.OwnerId : null;
+
+        /// <summary>True when the hull he is on has a measured deck he can walk.</summary>
+        public bool CanWalkTheDeck => _walk != null && _walk.CanWalk;
+
+        /// <summary>Where he stands on her deck, hull metres (x starboard, y bow).</summary>
+        public Vector2 DeckLocalPosition => _walk != null ? _walk.LocalPosition : Vector2.zero;
+
+        /// <summary>
+        /// The acting player's crew id. Blank (the default) means any player on her roster counts, which is
+        /// the single player today; co-op passes each player's own id.
+        /// </summary>
+        public void ConfigureActingPlayer(string playerId) => _actingPlayerId = playerId;
+
+        /// <summary>Hand the deck walk a different input source (a test's held intents). Null restores the
+        /// device bindings, the same Deck map the player walks his own boat with.</summary>
+        public void ConfigureWalkInput(IControlIntentSource<DeckIntents> source) => _input = source;
+
+        private IControlIntentSource<DeckIntents> WalkInput => _input ??= new DeviceDeckIntentSource();
+
+        /// <summary>
+        /// True when he may step aboard <paramref name="defId"/>'s boat now: he is ashore, he is signed on to
+        /// her owner, and she lies at her berth. Distance is the interact verb's business (the offer's reach).
+        /// </summary>
+        public bool CanBoard(string defId)
+        {
+            if (_phase != Phase.Ashore || _boats == null || GameServices.PlayerTransform == null) return false;
+            if (!_boats.TryGetBoat(defId, out NpcPotDayDef def, out MooredBoat _, out NpcPotBoatPose pose)) return false;
+            if (!NpcPotCrewRules.MayBoard(pose.Stage)) return false;
+            ICrewAboard crew = GameServices.CrewAboard;
+            return crew != null && NpcPotCrewRules.IsSignedOn(crew.Aboard(def.OwnerId), _actingPlayerId);
+        }
+
+        /// <summary>
+        /// Step aboard <paramref name="defId"/>'s boat: the same call the <i>Step aboard</i> offer makes when the
+        /// player presses interact on it (public so a test or a debug command can drive it). Refused, with
+        /// nothing changed, when <see cref="CanBoard"/> is false or he is holding his own boat's line.
+        /// </summary>
+        public bool TryBoard(string defId)
+        {
+            if (!CanBoard(defId)) return false;
+            if (HoldingAnOwnLine())
+            {
+                Debug.Log("[NpcPotCrewRide] He is holding his own boat's line; he cannot step aboard another boat.");
+                return false;
+            }
+            _boats.TryGetBoat(defId, out NpcPotDayDef def, out MooredBoat hull, out NpcPotBoatPose _);
+
+            _player = GameServices.PlayerTransform;
+            _defId = defId;
+            _def = def;
+            _hull = hull;
+            _hullRoot = hull.transform;
+            _walk = new ArrivalDeckWalk(hull.gameObject,
+                                        CharacterFactors.ApplyPlayer(def.CrewDeckWalkMetersPerSecond, TraitStat.WalkSpeed));
+            float heading = DrawnHeading();
+            if (_walk.CanWalk) _walk.SeedFromDeckPoint(def.StepAshoreLocalMeters, heading, heading);
+
+            _hasBoardedFrom = true;
+            _boardedFrom = _player.position;
+            HoldThePlayer();
+            BeginStep(Phase.SteppingAboard, Seat());
+            return true;
+        }
+
+        /// <summary>True when he is standing on her deck, she lies at her berth, and there is a landing to step to.</summary>
+        public bool CanStepAshore
+        {
+            get
+            {
+                if (_phase != Phase.Aboard || _boats == null) return false;
+                if (!_boats.TryGetBoat(_defId, out NpcPotDayDef def, out MooredBoat _, out NpcPotBoatPose pose)) return false;
+                return NpcPotCrewRules.MayStepAshore(pose.Stage)
+                       && NpcPotCrewRules.TryLanding(def.LandingRoute, _hasBoardedFrom, _boardedFrom, out _);
+            }
+        }
+
+        /// <summary>Where he will land if he steps ashore, or false while there is no landing.</summary>
+        public bool TryGetLanding(out Vector2 landing)
+        {
+            landing = default;
+            return _def != null && NpcPotCrewRules.TryLanding(_def.LandingRoute, _hasBoardedFrom, _boardedFrom, out landing);
+        }
+
+        /// <summary>Step off her onto the wharf: the call the <i>Step ashore</i> offer makes. Refused at sea.</summary>
+        public bool TryStepAshore()
+        {
+            if (!CanStepAshore || !TryGetLanding(out Vector2 landing)) return false;
+            if (_figure != null) _figure.Release();   // his own drawer plays the hop, as on the arrival
+            _stepLanding = landing;
+            BeginStep(Phase.SteppingAshore, new Vector3(landing.x, landing.y, _player.position.z));
+            return true;
+        }
+
+        /// <summary>
+        /// Walk him about her deck: states an intent and writes no transform (the seat in <c>LateUpdate</c>
+        /// places him). Update hands it the real keys; public so a PlayMode test can walk him. False when he
+        /// is not standing on her deck or her deck is not measured.
+        /// </summary>
+        public bool WalkTheDeck(Vector2 moveInput, float deltaSeconds)
+        {
+            if (_phase != Phase.Aboard || _walk == null || _hullRoot == null) return false;
+            return _walk.Step(moveInput, deltaSeconds, DrawnHeading(), BakeElevation(), null, 0f);
+        }
+
+        // ---- the frame ----------------------------------------------------------------------------
+
+        private void Update()
+        {
+            if (_phase == Phase.Ashore) return;
+            if (_hull == null || _player == null) { Drop("her scene went down with him aboard"); return; }
+            if (!_boats.TryGetBoat(_defId, out _, out _, out _)) { Drop("her day stopped with him aboard"); return; }
+
+            KeepThePlayerHeld();
+
+            if (_phase == Phase.Aboard)
+            {
+                Vector2 move = WalkInput.Read().Move;
+                if (MoveActionClaim.IsClaimed || InteractionGate.IsBlocked || ShellFlow.WorldInputBlocked)
+                    move = Vector2.zero;
+                WalkTheDeck(move, Time.deltaTime);
+                PoseTheHand();
+                return;
+            }
+            _stepElapsed += Time.deltaTime;
+        }
+
+        private void LateUpdate()
+        {
+            if (_phase == Phase.Ashore || _hull == null || _player == null) return;
+
+            switch (_phase)
+            {
+                case Phase.Aboard:
+                    _player.position = Seat();
+                    break;
+
+                case Phase.SteppingAboard:
+                {
+                    float v = _stepElapsed / _stepSeconds;
+                    _player.position = NpcPotCrewRules.HopAt(_stepFrom, Seat(), v, _def.CrewStepHopMeters);
+                    if (v < 1f) break;
+                    _phase = Phase.Aboard;
+                    PoseTheHand();
+                    break;
+                }
+
+                case Phase.SteppingAshore:
+                {
+                    float v = _stepElapsed / _stepSeconds;
+                    var landing = new Vector3(_stepLanding.x, _stepLanding.y, _player.position.z);
+                    _player.position = NpcPotCrewRules.HopAt(_stepFrom, landing, v, _def.CrewStepHopMeters);
+                    if (v < 1f) break;
+                    ReleaseThePlayer();
+                    break;
+                }
+            }
+        }
+
+        // ---- holding him ----------------------------------------------------------------------------
+
+        private void BeginStep(Phase phase, Vector3 to)
+        {
+            _phase = phase;
+            _stepElapsed = 0f;
+            _stepFrom = _player.position;
+            float walk = _def.CrewDeckWalkMetersPerSecond;
+            _stepSeconds = NpcPotCrewRules.StepSeconds(Vector2.Distance(_stepFrom, to), walk, _def.CrewStepHopMeters,
+                                                       _def.CrewStepSeconds);
+        }
+
+        /// <summary>The arrival's hold: his walk and body off, the hull's framing on, and he reads as standing on
+        /// planking (<see cref="ControlMode.OnDeck"/>) without the player's own boat mode being touched.</summary>
+        private void HoldThePlayer()
+        {
+            _playerWalk = _player.GetComponentInParent<PlayerWalkController>();
+            _body = _player.GetComponentInParent<Rigidbody2D>();
+            if (_body != null)
+            {
+                _bodyWasSimulated = _body.simulated;
+                _body.linearVelocity = Vector2.zero;
+            }
+            KeepThePlayerHeld();
+            _figure = CarriedFigure.Of(_player);
+
+            BoatHullDef hullDef = _hull.Owner != null ? _hull.Owner.Boat : null;
+            if (hullDef != null)
+                EventBus.Publish(new ActiveBoatChanged(hullDef.Id, hullDef.CameraWorldHeightMeters, hullDef.LengthMeters));
+            EventBus.Publish(new CarriedAboardChanged(true));
+            EventBus.Publish(new ControlModeChanged(ControlMode.OnDeck));
+            Interactables.Register(_ashoreOffer);
+        }
+
+        /// <summary>Asked every frame he is held: the player's own controls re-assert his walk by mode, and a
+        /// walk left on would be a second writer of his position.</summary>
+        private void KeepThePlayerHeld()
+        {
+            if (_playerWalk != null && _playerWalk.enabled) _playerWalk.enabled = false;
+            if (_body != null && _body.simulated) _body.simulated = false;
+        }
+
+        private void ReleaseThePlayer()
+        {
+            if (_playerWalk != null) _playerWalk.enabled = true;
+            if (_body != null) _body.simulated = _bodyWasSimulated;
+            if (_figure != null) _figure.Release();
+            Interactables.Unregister(_ashoreOffer);
+
+            _phase = Phase.Ashore;
+            _defId = null;
+            _def = null;
+            _hull = null;
+            _hullRoot = null;
+            _walk = null;
+            _player = null;
+            _playerWalk = null;
+            _body = null;
+            _figure = null;
+            _hasBoardedFrom = false;
+
+            EventBus.Publish(new CarriedAboardChanged(false));
+            EventBus.Publish(new ControlModeChanged(ControlMode.OnFoot));
+        }
+
+        /// <summary>Her hull is gone (region unloaded, boat unbound): set him down where he is and say so.</summary>
+        private void Drop(string why)
+        {
+            // Onto the wharf if there is one to put him on, so a boat that stops being worked never leaves him
+            // standing over the water; otherwise where he stands, and the warning says so.
+            Vector2 landing = default;
+            bool landed = _player != null && TryGetLanding(out landing);
+            if (landed) _player.position = new Vector3(landing.x, landing.y, _player.position.z);
+            Debug.LogWarning($"[NpcPotCrewRide] {why}; he is set down {(landed ? "on her landing" : "where he stands")}.");
+            ReleaseThePlayer();
+        }
+
+        private void PoseTheHand()
+        {
+            if (_figure == null || _hullRoot == null) return;
+            if (_walk != null && _walk.CanWalk && _walk.IsSeated)
+            {
+                Vector2 deck = _walk.LocalPosition;
+                _figure.Carry(_hullRoot, new Vector3(deck.x, deck.y, _walk.HeightMetres), CharacterStance.Balance,
+                              _walk.HeadingDegrees(DrawnHeading()), _walk.SpeedMetresPerSecond);
+                return;
+            }
+            Vector2 at = _def.StepAshoreLocalMeters;
+            _figure.Carry(_hullRoot, new Vector3(at.x, at.y, 0f), CharacterStance.Balance, DrawnHeading(), 0f);
+        }
+
+        /// <summary>Where he stands on her this frame: the deck walk's point through her drawn projection, or her
+        /// step-ashore point turned by her heading on a hull with no measured deck.</summary>
+        private Vector3 Seat()
+        {
+            float z = _player.position.z;
+            float heading = DrawnHeading();
+            if (_walk != null && _walk.CanWalk)
+            {
+                if (!_walk.IsSeated) _walk.SeedFromDeckPoint(_def.StepAshoreLocalMeters, heading, heading);
+                return _walk.WorldPosition(_hullRoot, heading, BakeElevation(), z);
+            }
+            Vector3 offset = _hullRoot.rotation * new Vector3(_def.StepAshoreLocalMeters.x, _def.StepAshoreLocalMeters.y, 0f);
+            return new Vector3(_hullRoot.position.x + offset.x, _hullRoot.position.y + offset.y, z);
+        }
+
+        private float DrawnHeading() => DeckWalkController.DrawnHeadingDegreesOf(_hullRoot);
+
+        private float BakeElevation() => DeckWalkController.BakeElevationDegreesOf(_hullRoot);
+
+        /// <summary>Carrying him off while he holds his own boat's line would tow his boat behind hers.</summary>
+        private static bool HoldingAnOwnLine()
+        {
+            BoatMooring[] lines = FindObjectsByType<BoatMooring>();   // once per press, never per frame
+            for (int i = 0; i < lines.Length; i++)
+                if (lines[i] != null && lines[i].IsHeld) return true;
+            return false;
+        }
+
+        // ---- the offers -----------------------------------------------------------------------------
+
+        /// <summary>One step-aboard offer per bound boat, made when she binds and dropped when she unbinds;
+        /// the step-ashore offer is registered only while he rides. Re-registering is a no-op, so a test that
+        /// clears the registry gets them back on the next sync. Called on the presenter's slow tick.</summary>
+        internal void SyncOffers()
+        {
+            if (_boats == null) return;
+            for (int i = _aboardOffers.Count - 1; i >= 0; i--)
+            {
+                StepAboardOffer offer = _aboardOffers[i];
+                if (_boats.TryGetBoat(offer.DefId, out _, out _, out _)) { Interactables.Register(offer); continue; }
+                Interactables.Unregister(offer);
+                _aboardOffers.RemoveAt(i);
+            }
+            for (int b = 0; b < _boats.BoundCount; b++)
+            {
+                if (!_boats.TryGetBoatAt(b, out NpcPotDayDef def, out MooredBoat hull, out _)) continue;
+                if (HasOffer(def.Id)) continue;
+                BoatHullDef hullDef = hull.Owner != null ? hull.Owner.Boat : null;
+                float reach = NpcPotCrewRules.BoardReach(hullDef != null ? hullDef.LengthMeters : 0f,
+                                                         GameServices.Config != null ? GameServices.Config.BoardReachMetres : 0f);
+                var made = new StepAboardOffer(this, def.Id, reach);
+                _aboardOffers.Add(made);
+                Interactables.Register(made);
+            }
+            if (_phase != Phase.Ashore) Interactables.Register(_ashoreOffer);
+            else Interactables.Unregister(_ashoreOffer);
+        }
+
+        private bool HasOffer(string defId)
+        {
+            for (int i = 0; i < _aboardOffers.Count; i++)
+                if (_aboardOffers[i].DefId == defId) return true;
+            return false;
+        }
+
+        internal Vector2 HullPositionOf(string defId)
+            => _boats != null && _boats.TryGetBoat(defId, out _, out MooredBoat hull, out _)
+                ? (Vector2)hull.transform.position : Vector2.zero;
+
+        internal Vector2 PlayerPosition => _player != null ? (Vector2)_player.position : Vector2.zero;
+
+        /// <summary><i>Step aboard</i> on one skipper's boat, for a hand signed on to her.</summary>
+        private sealed class StepAboardOffer : IInteractable
+        {
+            private readonly NpcPotCrewRide _ride;
+            private readonly string _id;
+
+            public StepAboardOffer(NpcPotCrewRide ride, string defId, float reachMetres)
+            {
+                _ride = ride;
+                DefId = defId;
+                _id = StepAboardIdPrefix + defId;
+                ReachMeters = reachMetres;
+            }
+
+            public string DefId { get; }
+            public string Id => _id;
+            public string VerbLabel => "Step aboard";
+            public Vector2 WorldPosition => _ride.HullPositionOf(DefId);
+            public float ReachMeters { get; }
+            public int Priority => InteractPriority.Fixture;
+            public InteractContext Contexts => InteractContext.OnFoot;
+            public bool RequiresFacing => false;
+            public bool IsAvailable => _ride != null && _ride.CanBoard(DefId);
+            public void Interact(in InteractActor actor) { if (_ride != null) _ride.TryBoard(DefId); }
+        }
+
+        /// <summary><i>Step ashore</i> from anywhere on her deck, only while she lies at her berth.</summary>
+        private sealed class CrewStepAshoreOffer : IInteractable
+        {
+            private readonly NpcPotCrewRide _ride;
+
+            public CrewStepAshoreOffer(NpcPotCrewRide ride) => _ride = ride;
+
+            public string Id => StepAshoreId;
+            public string VerbLabel => "Step ashore";
+            public Vector2 WorldPosition => _ride.PlayerPosition;   // he carries the way off with him
+            public float ReachMeters => GameServices.Config != null ? GameServices.Config.StepAshoreReachMetres : HeadlessReachMetres;
+            public int Priority => InteractPriority.Fixture;
+            public InteractContext Contexts => InteractContext.OnFoot | InteractContext.OnDeck;
+            public bool RequiresFacing => false;
+            public bool IsAvailable => _ride != null && _ride.CanStepAshore;
+            public void Interact(in InteractActor actor) { if (_ride != null) _ride.TryStepAshore(); }
+        }
+    }
+}

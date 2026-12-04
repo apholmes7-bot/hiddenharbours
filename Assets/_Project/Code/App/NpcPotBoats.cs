@@ -52,6 +52,7 @@ namespace HiddenHarbours.App
         private float _nextSlowTick;
         private Material _ropeMaterial;
         private ITidalTerrain _terrain;   // read on the slow tick
+        private NpcPotCrewRide _crew;     // a hand riding one of these boats (reads, never writes, a hull)
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Install()
@@ -67,6 +68,10 @@ namespace HiddenHarbours.App
             if (_instance != null && _instance != this) { Destroy(gameObject); return; }
             _instance = this;
             _library = Resources.Load<NpcPotDayLibrary>(NpcPotDayLibrary.ResourcesPath);
+            // A hand signed on to one of these boats rides her (NpcPotCrewRide). It reads the poses this
+            // presenter has already placed and never writes a hull, so the day stays the clock's.
+            _crew = GetComponent<NpcPotCrewRide>();
+            if (_crew == null) _crew = gameObject.AddComponent<NpcPotCrewRide>();
         }
 
         private void OnDestroy()
@@ -117,6 +122,32 @@ namespace HiddenHarbours.App
 
         /// <summary>Her figure and crates ashore, or null.</summary>
         public NpcPotLandingWalk LandingWalkOf(string defId) => Find(defId)?.Walk;
+
+        /// <summary>
+        /// The bound boat at <paramref name="index"/> (0 to <see cref="BoundCount"/> - 1): her Def, her hull and
+        /// the pose this presenter last placed her at. False for a bad index, a hull whose scene went down, or a
+        /// boat not yet placed. A read of what <see cref="Tick"/> already computed; it allocates nothing.
+        /// </summary>
+        public bool TryGetBoatAt(int index, out NpcPotDayDef def, out MooredBoat hull, out NpcPotBoatPose pose)
+        {
+            def = null; hull = null; pose = default;
+            if (index < 0 || index >= _boats.Count) return false;
+            return Describe(_boats[index], out def, out hull, out pose);
+        }
+
+        /// <summary><see cref="TryGetBoatAt"/> by Def id.</summary>
+        public bool TryGetBoat(string defId, out NpcPotDayDef def, out MooredBoat hull, out NpcPotBoatPose pose)
+        {
+            def = null; hull = null; pose = default;
+            Boat boat = Find(defId);
+            return boat != null && Describe(boat, out def, out hull, out pose);
+        }
+
+        private static bool Describe(Boat boat, out NpcPotDayDef def, out MooredBoat hull, out NpcPotBoatPose pose)
+        {
+            def = boat.Def; hull = boat.Hull; pose = boat.Pose;
+            return boat.Placed && boat.Hull != null;
+        }
 
         /// <summary>
         /// Binds <paramref name="hull"/> to <paramref name="def"/>'s day. The library path calls this for each Def
@@ -190,6 +221,7 @@ namespace HiddenHarbours.App
                 _nextSlowTick = Time.unscaledTime + SlowTickSeconds;
                 DropDeadBindings();
                 if (AutoBind) BindFromLibrary();
+                if (_crew != null) _crew.SyncOffers();   // a step-aboard offer per bound boat
             }
             if (_boats.Count == 0) return;
 
@@ -239,6 +271,8 @@ namespace HiddenHarbours.App
 
                 NpcPotBoatPose pose = boat.Today.PoseAt(now);
                 PlaceHull(boat, pose);
+                boat.Pose = pose;
+                boat.Placed = true;
                 boat.Deck.Tick(in pose, boat.Today, boat.Catch, now, boat.Landing);
                 boat.Walk.Tick(boat.Landing, now);
 
@@ -619,6 +653,8 @@ namespace HiddenHarbours.App
             public float WaterLevel, Stream;
             public float LastHeading;
             public bool UnderWay, RestingAtBerth;
+            public NpcPotBoatPose Pose;   // where PlaceHull last put her (read by a hand riding her)
+            public bool Placed;
         }
 
         private sealed class Pot
