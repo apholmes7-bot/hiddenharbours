@@ -649,6 +649,7 @@ namespace HiddenHarbours.Art
                 public Vector4[] Segments, Shapes;
                 public Vector4[] DispTrackA, DispTrackB, DispTrackC, DispShape;   // PR 11b
                 public Vector4 SurfDeposit;   // ADR 0040 rev 3: strength, drawn scale, dt
+                public Vector4 SurfDepositSweep;   // the sheet's sweep: m/s, start metres, slope floor, ground scale
             }
 
             private class TransportPassData
@@ -1002,6 +1003,7 @@ namespace HiddenHarbours.Art
                         passData.DispShape = state.DispShape;
                         passData.SurfDeposit = new Vector4(FoamInjectionRegistry.SurfDepositStrength,
                                                            FoamInjectionRegistry.DrawnWaveScale, dt, 0f);
+                        passData.SurfDepositSweep = FoamInjectionRegistry.SurfDepositSweep;
 
                         builder.UseTexture(prevTex, AccessFlags.Read);
                         builder.SetRenderAttachment(nextTex, 0);
@@ -1027,6 +1029,7 @@ namespace HiddenHarbours.Art
                             properties.SetVectorArray(FoamShaderIds.DispersalTrackC, data.DispTrackC);
                             properties.SetVectorArray(FoamShaderIds.DispersalShape, data.DispShape);
                             properties.SetVector(FoamShaderIds.SurfDeposit, data.SurfDeposit);
+                            properties.SetVector(FoamShaderIds.SurfDepositSweep, data.SurfDepositSweep);
                             properties.SetVector(BlitScaleBias, new Vector4(1, 1, 0, 0));
                             ctx.cmd.DrawProcedural(Matrix4x4.identity, data.Material, 0,
                                 MeshTopology.Triangles, 3, 1, properties);
