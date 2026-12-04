@@ -52,14 +52,22 @@ const LEAN = {
   picketNS: { px: 12, hinge: 0.5 } // NS pieces only; hinged at the rails' mid height so they meet an upright post within a pixel
 };
 
-// ---- a cleanup every picture gets: a lone pixel inside a face takes its neighbours' tone (the no-noise rule) ------------------
+// ---- a cleanup every picture gets: a pixel with no neighbour of its own tone takes its neighbours' tone (the no-noise rule) -----
 function settle(pic) {
-  const { w, h, rgba } = pic; const at = (x, y) => (y * w + x) * 4; let changed = true, guard = 0;
-  while (changed && guard++ < 8) { changed = false;
-    for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const i = at(x, y); if (!rgba[i + 3]) continue;
-      const nb = [at(x - 1, y), at(x + 1, y), at(x, y - 1), at(x, y + 1)]; if (nb.some(j => !rgba[j + 3])) continue;
-      const same = nb.every(j => rgba[j] === rgba[nb[0]] && rgba[j + 1] === rgba[nb[0] + 1] && rgba[j + 2] === rgba[nb[0] + 2]);
-      if (same && (rgba[i] !== rgba[nb[0]] || rgba[i + 1] !== rgba[nb[0] + 1] || rgba[i + 2] !== rgba[nb[0] + 2])) { rgba[i] = rgba[nb[0]]; rgba[i + 1] = rgba[nb[0] + 1]; rgba[i + 2] = rgba[nb[0] + 2]; changed = true; } } }
+  // a pixel with no neighbour (left, right, up, down) of its own tone is a speck: it takes the tone most of its neighbours
+  // have (empty counts as a tone, so a speck standing off a silhouette is cleared; a tie keeps the pixel filled). Repeats
+  // until nothing changes. Neighbours outside the picture are not counted.
+  const { w, h, rgba } = pic; let changed = true, guard = 0;
+  const val = (x, y) => { const i = (y * w + x) * 4; return rgba[i + 3] ? (rgba[i] << 16) | (rgba[i + 1] << 8) | rgba[i + 2] : -1; };
+  while (changed && guard++ < 12) { changed = false;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const c = val(x, y); if (c < 0) continue;
+      const nb = []; if (x > 0) nb.push(val(x - 1, y)); if (x < w - 1) nb.push(val(x + 1, y)); if (y > 0) nb.push(val(x, y - 1)); if (y < h - 1) nb.push(val(x, y + 1));
+      if (!nb.length || nb.includes(c)) continue;
+      const count = new Map(); for (const v of nb) count.set(v, (count.get(v) || 0) + 1);
+      let best = null, bn = 0; for (const [v, k] of count) if (k > bn || (k === bn && best === -1 && v >= 0)) { best = v; bn = k; }
+      const i = (y * w + x) * 4;
+      if (best < 0) rgba[i + 3] = 0, rgba[i] = rgba[i + 1] = rgba[i + 2] = 0; else { rgba[i] = best >> 16; rgba[i + 1] = (best >> 8) & 255; rgba[i + 2] = best & 255; }
+      changed = true; } }
   return pic;
 }
 
@@ -119,30 +127,44 @@ for (const [nm, arms] of [['CornerNE', 'NE'], ['CornerSE', 'SE'], ['CornerSW', '
 // =========================================================================================================================
 // GRAVEL LANE. A 3 m module: 96 px across, 62 rows up; bays and junctions are the same size, so a lane is laid on a 3 m
 // grid. The shape is a distance field in plan metres (d > 0 inside); its edge is pushed in and out by a stepped noise that
-// repeats every 3 m both ways, and steps down onto the grass in two flat tones (worn gravel, then worn dirt). Stones are
-// two-pixel clusters on a lattice that also repeats every 3 m; two wheel tracks run 0.75 m either side of the middle.
+// repeats every 3 m both ways, and steps down onto the grass in two flat tones (worn gravel, then a dirt verge). Two wheel
+// tracks run as flat bands 0.75 m either side of the middle. The rest is one flat gravel tone with sparse STONES: small
+// pixel clusters (2x1, 2x2, 3x1, 3x2, 4x2 px) one tone lighter or darker, each whole inside the plain gravel or not drawn.
+// A stone's cell is 6 px across and 3/16 m up, 16 cells each way in 3 m, so cells meet the module's edges and stones never
+// cross them; the hash repeats every 3 m, so neighbouring modules carry on the same pattern.
 // =========================================================================================================================
 const LN = { half: 1.5, track: 0.75, tw: 0.21, edge: 0.1, worn: 0.2, amp: 0.1 };
+const STONE = { cells: 16, cellN: 3 / 16, cellPx: 6, p: 0.62, light: 0.55,
+  shapes: [[2, 1], [2, 2], [3, 1], [3, 2], [3, 2], [4, 2], [2, 2]] };   // [w px, h rows]
 function noise3(e, n) { // stepped value noise, period 3 m, 0.15 m cells, quantised to quarters, in [-1, 1]
   const N = 20, c = 3 / N, x = e / c, y = n / c, ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy;
   const v = (i, j) => hsh(((i % N) + N) % N, ((j % N) + N) % N, 71) * 2 - 1;
   const a = v(ix, iy) * (1 - fx) + v(ix + 1, iy) * fx, b = v(ix, iy + 1) * (1 - fx) + v(ix + 1, iy + 1) * fx, r = a * (1 - fy) + b * fy;
   return Math.round(r * 4) / 4;
 }
-function stoneAt(e, n) { // the stone lattice: 2 px x 3/31 m cells, period 3 m both ways -> 0 none, 1 light, 2 dark
-  const i = ((Math.floor(e * 16) % 48) + 48) % 48, j = ((Math.floor(n * 31 / 3) % 31) + 31) % 31, k = hsh(i, j, 97);
-  return k < 0.08 ? 1 : k < 0.13 ? 2 : 0;
-}
 function laneModule(frame, shape) {
-  // shape(e, n) -> { d, track } in metres
-  const { x0, y0, w, h } = frame, rgba = new Uint8ClampedArray(w * h * 4);
+  // shape(e, n) -> { d, track } in metres. Pass 1: the flat bands; pass 2: the stones, each whole inside plain gravel.
+  const { x0, y0, w, h } = frame, rgba = new Uint8ClampedArray(w * h * 4), kind = new Uint8Array(w * h);   // 0 grass, 1 verge, 2 worn, 3 track, 4 gravel
+  const put = (x, y, c) => { const i = (y * w + x) * 4; rgba[i] = c[0]; rgba[i + 1] = c[1]; rgba[i + 2] = c[2]; rgba[i + 3] = 255; };
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const e = (x0 + x + 0.5) / PPM, n = -(y0 + y + 0.5) / DEPTH, s = shape(e, n), d = s.d + LN.amp * noise3(e, n);
     if (d < 0) continue;
-    let c; const st = stoneAt(e, n);
-    if (d < LN.edge) c = T.gEdge; else if (d < LN.worn) c = st === 1 ? T.gBase : T.gWorn;
-    else if (s.track) c = st === 2 ? T.gDark : T.gTrack; else c = st === 1 ? T.gLight : st === 2 ? T.gDark : T.gBase;
-    const i = (y * w + x) * 4; rgba[i] = c[0]; rgba[i + 1] = c[1]; rgba[i + 2] = c[2]; rgba[i + 3] = 255; }
+    const k = d < LN.edge ? 1 : d < LN.worn ? 2 : s.track ? 3 : 4; kind[y * w + x] = k;
+    put(x, y, [null, T.gEdge, T.gWorn, T.gTrack, T.gBase][k]);
+  }
+  const N = STONE.cells, ci0 = Math.floor(x0 / STONE.cellPx), ci1 = Math.ceil((x0 + w) / STONE.cellPx);
+  const cj0 = Math.floor(-(y0 + h) / DEPTH / STONE.cellN) - 1, cj1 = Math.ceil(-y0 / DEPTH / STONE.cellN) + 1;
+  for (let j = cj0; j <= cj1; j++) for (let i = ci0; i < ci1; i++) {
+    const a = ((i % N) + N) % N, b = ((j % N) + N) % N;
+    if (hsh(a, b, 131) >= STONE.p) continue;
+    const [sw, sh] = STONE.shapes[Math.floor(hsh(a, b, 132) * STONE.shapes.length)];
+    const top = Math.round(-DEPTH * (j + 1) * STONE.cellN), rows = Math.round(-DEPTH * j * STONE.cellN) - top;   // the cell's rows
+    const jx = Math.floor(hsh(a, b, 133) * (STONE.cellPx - sw)), jy = Math.floor(hsh(a, b, 134) * Math.max(1, rows - sh));
+    const sx = i * STONE.cellPx + jx - x0, sy = top + jy - y0, c = hsh(a, b, 135) < STONE.light ? T.gLight : T.gDark;
+    let whole = jy + sh <= rows - 1;   // the cell's last row stays plain, so a stone never touches the next cell's
+    for (let yy = 0; whole && yy < sh; yy++) for (let xx = 0; whole && xx < sw; xx++) { const X = sx + xx, Y = sy + yy; whole = X >= 0 && X < w && Y >= 1 && Y < h - 1 && kind[Y * w + X] === 4; }
+    if (whole) for (let yy = 0; yy < sh; yy++) for (let xx = 0; xx < sw; xx++) put(sx + xx, sy + yy, c);
+  }
   return settle({ w, h, rgba, px: -x0, py: -y0 });
 }
 const H5 = LN.half, tracksAt = (v) => Math.abs(Math.abs(v) - LN.track) < LN.tw;
@@ -223,39 +245,82 @@ function trimX(p, x0, w) { const out = new Uint8ClampedArray(w * p.h * 4); for (
 
 // =========================================================================================================================
 // HEDGES. One projection for both directions (lean 8 px a metre, hinged at the ground), so a corner joins with no seam.
-// Faces carry leaf clumps: a clump is a brick-laid cell, its upper-left lit a step, its lower-right shaded a step.
+// Faces carry leaf MASSES, not per-pixel texture: flat blobs 3 to 6 px drawn as pixel shapes, lit masses one tone up (each
+// on its own shadow, one tone down, a pixel below and right) and a few shadow pockets, on a flat middle tone. Each mass is placed on a lattice in plan metres that repeats every
+// metre and is measured from the run's vertex (a bay's ground point is half a metre from it), so the masses of a bay, its
+// neighbours, the corner fills and the bays that cross at a corner land on the same pixels.
 // A bay draws its top and its camera faces along its length and never its end faces; ends and corners are their own pieces.
 // =========================================================================================================================
 const HG = { hedge: { h: 1.5, d: 0.9, pal: T.privet }, hedgeLow: { h: 1.0, d: 0.7, pal: T.box } };
-function clump(tones, u, v, cu, cv) {
-  // a clump is a rounded cell of a brick lay: its rim (the cell's corners) shaded a step, its upper-left lit a step
-  const iv = Math.floor(v / cv), off = (iv & 1) ? 0.5 : 0, uu = u / cu + off, iu = Math.floor(uu), fu = uu - iu - 0.5, fv = v / cv - iv - 0.5;
-  const per = Math.round(1 / cu), k = hsh(((iu % per) + per) % per, iv, 7), base = k < 0.18 ? 0 : k > 0.82 ? 2 : 1, r2 = fu * fu * 4 + fv * fv * 4;
-  if (r2 > 1.05) return tones[Math.max(0, base - 1)];
-  return tones[(-fu + fv) > 0.38 ? Math.min(2, base + 1) : base];
+const MASS = {
+  cell: 0.2, per: 5,                    // a 0.2 m lattice, 5 cells a metre (period 1 m along a run)
+  lit: [['.####.', '######', '######', '.####.'], ['.###.', '#####', '#####', '.###.'], ['.###.', '#####', '.###.'], ['.##.', '####', '.##.']],
+  dark: [['####', '.##.'], ['###', '.#.'], ['.#.', '###', '.#.'], ['.##.', '####']],
+  pLit: 0.62, pDark: 0.3,
+};
+const mod = (a, m) => ((a % m) + m) % m;
+/* a face's masses: toPoint(u, v) -> the 3D point of lattice coordinate (u, v) on the face; u repeats every metre (from the
+   vertex), v is the other way (plan metres on a top, height on a side). Returns col(pt) for canvas.face. */
+function massTex(C, tones, toPoint, u0, u1, v0, v1, seed, vPeriodic) {
+  const map = new Map(), c = MASS.cell, stamp = (x, y, mask, tone) => mask.forEach((row, j) => { for (let i = 0; i < row.length; i++) if (row[i] === '#') map.set((x + i) + ',' + (y + j), tone); });
+  const iu0 = Math.floor(u0 / c) - 2, iu1 = Math.ceil(u1 / c) + 2, iv0 = Math.floor(v0 / c) - 2, iv1 = Math.ceil(v1 / c) + 2;
+  const key = (iu, iv, k) => hsh(mod(iu, MASS.per), vPeriodic ? mod(iv, MASS.per) : iv, seed * 16 + k);
+  for (const pass of ['dark', 'lit']) for (let iv = iv0; iv <= iv1; iv++) for (let iu = iu0; iu <= iu1; iu++) {
+    const lit = pass === 'lit', off = lit ? 0 : 0.5, k0 = lit ? 0 : 4;
+    if (key(iu, iv, k0) >= (lit ? MASS.pLit : MASS.pDark)) continue;
+    const shapes = MASS[pass], mask = shapes[Math.floor(key(iu, iv, k0 + 1) * shapes.length)];
+    const u = (iu + off + 0.15 + 0.5 * key(iu, iv, k0 + 2)) * c, v = (iv + off + 0.15 + 0.5 * key(iu, iv, k0 + 3)) * c;
+    const s = C.proj(toPoint(u, v));
+    const x = Math.floor(s[0]) - (mask[0].length >> 1), y = Math.floor(s[1]) - (mask.length >> 1);
+    if (lit) stamp(x + 1, y + 1, mask, tones[0]);   // a lit mass sits on its own shadow: one step down, a pixel below and right
+    stamp(x, y, mask, lit ? tones[2] : tones[0]);
+  }
+  return (pt) => { const s = C.proj(pt); return map.get(Math.floor(s[0] + 1e-6) + ',' + Math.floor(s[1] + 1e-6)) || tones[1]; };
 }
-function hedgeFaces(kind) {
-  const { h, pal } = HG[kind], cu = 1 / 6, fz = pal.foot ? 0.12 : -1;
-  return {
-    topEW: (p) => clump(pal.top, p[0], p[1], cu, 0.15), topNS: (p) => clump(pal.top, p[1], p[0], cu, 0.15),
-    s: (p) => p[2] < fz ? pal.foot[p[2] < fz / 2 ? 0 : 1] : clump(pal.s, p[0], p[2], cu, 0.2),
-    e: (p) => p[2] < fz ? pal.foot[p[2] < fz / 2 ? 0 : 1] : clump(pal.e, p[1], p[2], cu, 0.2), h };
+/* the faces of a hedge piece whose ground point sits (oe, on) metres from the vertex the lattice is measured from. The top's
+   lattice is (e, n) from the vertex for every piece, so where an east-west and a north-south bay overlap at a corner they
+   draw the same masses; a south face's lattice runs along e, an east face's along n. */
+function hedgeFaces(kind, C, oe, on) {
+  const { h, pal } = HG[kind], R = 1.6, seed = kind === 'hedge' ? 1 : 2;
+  return { h,
+    top: massTex(C, pal.top, (u, v) => [u - oe, v - on, h], -R, R, -R, R, seed, true),
+    s: (nFace) => massTex(C, pal.s, (u, z) => [u - oe, nFace, z], -R, R, 0, h, seed + 4, false),
+    e: (eFace) => massTex(C, pal.e, (u, z) => [eFace, u - on, z], -R, R, 0, h, seed + 8, false) };
+}
+/* a hedge's masses are shapes, not specks: a patch of one tone smaller than min pixels (4-connected) takes the tone that
+   borders it most. Repeats until none is left; empty pixels are never filled and never counted as a tone. */
+function absorb(pic, min) {
+  const { w, h, rgba } = pic, val = (i) => rgba[i * 4 + 3] ? (rgba[i * 4] << 16) | (rgba[i * 4 + 1] << 8) | rgba[i * 4 + 2] : -1;
+  for (let pass = 0; pass < 8; pass++) {
+    const seen = new Uint8Array(w * h); let changed = false;
+    for (let i0 = 0; i0 < w * h; i0++) { if (seen[i0] || val(i0) < 0) continue;
+      const c = val(i0), part = [i0], st = [i0]; seen[i0] = 1; const border = new Map();
+      while (st.length) { const j = st.pop(), x = j % w, y = (j / w) | 0;
+        for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= w || Y >= h) continue; const k = Y * w + X, v = val(k);
+          if (v === c) { if (!seen[k]) { seen[k] = 1; part.push(k); st.push(k); } } else if (v >= 0) border.set(v, (border.get(v) || 0) + 1); } }
+      if (part.length >= min || !border.size) continue;
+      let best = -1, bn = 0; for (const [v, n] of border) if (n > bn || (n === bn && v < best)) { best = v; bn = n; }
+      for (const k of part) { rgba[k * 4] = best >> 16; rgba[k * 4 + 1] = (best >> 8) & 255; rgba[k * 4 + 2] = best & 255; } changed = true; }
+    if (!changed) break;
+  }
+  return pic;
 }
 function hedgeCanvas() { return canvas(LEAN.hedge.px, LEAN.hedge.hinge); }
 const HEDGE = {};
 for (const kind of Object.keys(HG)) {
   const { d } = HG[kind], hd = d / 2, ext = 0.025;
-  HEDGE[kind + 'EW'] = () => { const F = hedgeFaces(kind), C = hedgeCanvas(); C.box(-0.5, 0.5, -hd, hd, 0, F.h, { top: F.topEW, s: F.s }); return settle(C.picture()); };
-  HEDGE[kind + 'NS'] = () => { const F = hedgeFaces(kind), C = hedgeCanvas(); C.box(-hd, hd, -0.5 - ext, 0.5 + ext, 0, F.h, { top: F.topNS, e: F.e }); return settle(C.picture()); };
+  // an east-west bay's ground point is half a metre east of the vertex west of it; a north-south bay's half a metre north
+  HEDGE[kind + 'EW'] = () => { const C = hedgeCanvas(), F = hedgeFaces(kind, C, 0.5, 0); C.box(-0.5, 0.5, -hd, hd, 0, F.h, { top: F.top, s: F.s(-hd) }); return settle(absorb(C.picture(), 3)); };
+  HEDGE[kind + 'NS'] = () => { const C = hedgeCanvas(), F = hedgeFaces(kind, C, 0, 0.5); C.box(-hd, hd, -0.5 - ext, 0.5 + ext, 0, F.h, { top: F.top, e: F.e(hd) }); return settle(absorb(C.picture(), 3)); };
   // corner fills, named like the path and lane junctions by the ways the hedge leaves the vertex (CornerNE: runs north and
   // east, so it fills the vertex's south-west quadrant): the quadrant the two bays leave open, with only the outside faces
   for (const [nm, qe, qn, faces] of [['CornerSW', 1, 1, 'e'], ['CornerSE', -1, 1, ''], ['CornerNE', -1, -1, 's'], ['CornerNW', 1, -1, 'se']]) {
-    HEDGE[kind + nm] = () => { const F = hedgeFaces(kind), C = hedgeCanvas(), e0 = Math.min(0, qe * hd), e1 = Math.max(0, qe * hd), n0 = Math.min(0, qn * hd), n1 = Math.max(0, qn * hd);
-      C.box(e0, e1, n0, n1, 0, F.h, { top: F.topEW, s: faces.includes('s') ? F.s : null, e: faces.includes('e') ? F.e : null }); return settle(C.picture()); };
+    HEDGE[kind + nm] = () => { const C = hedgeCanvas(), F = hedgeFaces(kind, C, 0, 0), e0 = Math.min(0, qe * hd), e1 = Math.max(0, qe * hd), n0 = Math.min(0, qn * hd), n1 = Math.max(0, qn * hd);
+      C.box(e0, e1, n0, n1, 0, F.h, { top: F.top, s: faces.includes('s') ? F.s(n0) : null, e: faces.includes('e') ? F.e(e1) : null }); return settle(absorb(C.picture(), 3)); };
   }
   // ends: a NS run's south end shows its south face; an EW run's east end shows its east face (north and west ends show nothing)
-  HEDGE[kind + 'EndS'] = () => { const F = hedgeFaces(kind), C = hedgeCanvas(); C.face([[-hd, 0, 0], [hd, 0, 0], [hd, 0, F.h], [-hd, 0, F.h]], F.s, { normal: [0, -1, 0] }); return settle(C.picture()); };
-  HEDGE[kind + 'EndE'] = () => { const F = hedgeFaces(kind), C = hedgeCanvas(); C.face([[0, -hd, 0], [0, hd, 0], [0, hd, F.h], [0, -hd, F.h]], F.e, { normal: [1, 0, 0] }); return settle(C.picture()); };
+  HEDGE[kind + 'EndS'] = () => { const C = hedgeCanvas(), F = hedgeFaces(kind, C, 0, 0); C.face([[-hd, 0, 0], [hd, 0, 0], [hd, 0, F.h], [-hd, 0, F.h]], F.s(0), { normal: [0, -1, 0] }); return settle(absorb(C.picture(), 3)); };
+  HEDGE[kind + 'EndE'] = () => { const C = hedgeCanvas(), F = hedgeFaces(kind, C, 0, 0); C.face([[0, -hd, 0], [0, hd, 0], [0, hd, F.h], [0, -hd, F.h]], F.e(0), { normal: [1, 0, 0] }); return settle(absorb(C.picture(), 3)); };
 }
 
 // =========================================================================================================================

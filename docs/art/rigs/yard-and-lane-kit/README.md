@@ -52,8 +52,28 @@ metre north is 32 sin 40 = 20.57 px and a metre up is 32 cos 40 = 24.51 px.
   straights between junctions on a 1 m plan grid; a corner, junction or end sits on the vertex where centre lines meet.
 - **Lane tile: 96 x 62 px = 3 m x 3 m**, the same rule on a 3 m plan grid. The pads are 96 x 103 px (3 x 5 m) and
   160 x 62 px (5 x 3 m).
-- Gravel edges are soft, stepped and irregular (stepped value noise, no dither, no gradient): a darker dirt verge, a worn
-  band, the field, two tyre tracks; outside the edge is transparent so the grass shows.
+- Gravel edges are soft, stepped and irregular (the edge line is pushed in and out in steps, no dither, no gradient): a
+  darker dirt verge, a flat worn band, then the gravel; outside the edge is transparent so the grass shows. The two wheel
+  tracks are flat bands.
+- The gravel itself is one flat tone with sparse stones: clusters of 2x1, 2x2, 3x1, 3x2 or 4x2 px, one tone lighter or
+  darker, covering about 11 to 14 percent of the plain gravel. A stone's cell is 6 px across and 3/16 m up, 16 cells
+  each way in a 3 m module, so cells meet the module's edges and a stone never crosses one; the pattern repeats every
+  3 m, so neighbouring modules carry on the same pattern. A stone is drawn whole inside plain gravel or not at all.
+
+## Hedges: leaf masses
+
+A hedge's top and faces are a flat middle tone carrying leaf masses: flat blobs 3 to 6 px drawn as pixel shapes, a lit
+mass one tone up sitting on its own shadow (one tone down, a pixel below and right), and a few shadow pockets. Masses
+are placed on a 0.2 m lattice in plan metres that repeats every metre and is measured from the run's vertex, so a bay,
+its neighbours, the corner fills and the bays that cross at a corner put their masses on the same pixels. A patch of
+one tone under 3 px is merged into its neighbours, so no speck is left.
+
+## No specks
+
+Every picture goes through one cleanup: a pixel with no neighbour (left, right, up, down) of its own tone takes the tone
+most of its neighbours have. `checks/check-kit.cjs` fails on any such pixel in any picture, on a hedge patch under 3 px,
+and on gravel whose stones cover less than 8 or more than 16 percent of it or form a cluster over 8 px.
+`--pictures-from <dir>` runs those look rules on the pictures of another tree (for example an older bake).
 
 ## Standing runs that go north-south (the lean)
 
