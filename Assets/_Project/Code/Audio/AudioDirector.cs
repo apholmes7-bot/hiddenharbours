@@ -130,6 +130,9 @@ namespace HiddenHarbours.Audio
         private double _lastFogGameSeconds;
         private bool _hasFogClockSample;
         private MusicCycle _songCycle;  // what the music bus plays next (null until the set is read)
+        private float _catchStingGain = 1f;     // the set's CatchStingGain (1 without a set: the old behaviour)
+        private float _catchStingMinGap;        // the set's CatchStingMinGapSeconds (0 without a set)
+        private double _lastCatchSting = double.NegativeInfinity;   // unscaled time the sting last played
 
         // ---- lifecycle ----------------------------------------------------------------------
 
@@ -173,6 +176,8 @@ namespace HiddenHarbours.Audio
             if (set.OutboardEngine != null) _outboardEngine = set.OutboardEngine;
             if (set.WindTell       != null) _windTell       = set.WindTell;
             if (set.CatchSting     != null) _catchSting     = set.CatchSting;
+            _catchStingGain = set.CatchStingGain;
+            _catchStingMinGap = set.CatchStingMinGapSeconds;
             if (set.HomeWarmth     != null) _homeWarmth     = set.HomeWarmth;
 
             // The three moments (juice charter §4.5): a null slot stays null — silent, no placeholder;
@@ -416,7 +421,16 @@ namespace HiddenHarbours.Audio
                 _                   => null,
             };
             if (clip == null) return;
-            _cue.PlayOneShot(clip);
+            if (cue == AudioCue.CatchSting)
+            {
+                // One sting per haul (a trap or pot raises one FishCaught per animal on the same frame),
+                // at the set's level: it is a sustained strum over short foley, not another hit.
+                double now = Time.unscaledTimeAsDouble;
+                if (!AudioDirectorLogic.CatchStingDue(now, _lastCatchSting, _catchStingMinGap)) return;
+                _lastCatchSting = now;
+                _cue.PlayOneShot(clip, Mathf.Clamp01(_catchStingGain));
+            }
+            else _cue.PlayOneShot(clip);
             _duck = 1f; // duck the beds under the cue
         }
 
