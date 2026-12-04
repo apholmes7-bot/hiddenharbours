@@ -1,0 +1,187 @@
+{
+  "schema": "hidden-harbours/deck-catch-piece@1",
+  "generatedBy": "deck-catch-kit bake.cjs",
+  "key": "lobster_banded",
+  "name": "Banded lobster on the deck",
+  "what": "the same lobster with a pale band on each claw (a banded keeper)",
+  "kind": "deck",
+  "ppu": 32,
+  "scale": 1,
+  "elevationDeg": 40,
+  "anchor": "the middle of the animal’s footprint on the deck",
+  "lights": null,
+  "night": "none: nothing on it carries a light",
+  "sortLine": "y-sort at the pivot (its ground point)",
+  "pictures": [
+    {
+      "name": "LobsterBanded_N",
+      "file": "DeckGear/DeckCatch/LobsterBanded_N.png",
+      "heading": "N",
+      "w": 6,
+      "h": 7,
+      "pivotPx": [
+        3,
+        4
+      ],
+      "pivotUnity": [
+        0.5,
+        0.4286
+      ],
+      "metres": [
+        0.1875,
+        0.2188
+      ],
+      "guid": "5bde09a14de58f6a1fe1552cb037712a",
+      "fileID": "5530351642436905617"
+    },
+    {
+      "name": "LobsterBanded_NE",
+      "file": "DeckGear/DeckCatch/LobsterBanded_NE.png",
+      "heading": "NE",
+      "w": 11,
+      "h": 7,
+      "pivotPx": [
+        5,
+        3
+      ],
+      "pivotUnity": [
+        0.4545,
+        0.5714
+      ],
+      "metres": [
+        0.3438,
+        0.2188
+      ],
+      "guid": "fbaff7d84b077349e76d7c77a1c7186e",
+      "fileID": "4087955263807921305"
+    },
+    {
+      "name": "LobsterBanded_E",
+      "file": "DeckGear/DeckCatch/LobsterBanded_E.png",
+      "heading": "E",
+      "w": 12,
+      "h": 5,
+      "pivotPx": [
+        6,
+        3
+      ],
+      "pivotUnity": [
+        0.5,
+        0.4
+      ],
+      "metres": [
+        0.375,
+        0.1563
+      ],
+      "guid": "8d3894f30880d1709ab5afe89bb4aef2",
+      "fileID": "-8875862595146890800"
+    },
+    {
+      "name": "LobsterBanded_SE",
+      "file": "DeckGear/DeckCatch/LobsterBanded_SE.png",
+      "heading": "SE",
+      "w": 11,
+      "h": 7,
+      "pivotPx": [
+        5,
+        3
+      ],
+      "pivotUnity": [
+        0.4545,
+        0.5714
+      ],
+      "metres": [
+        0.3438,
+        0.2188
+      ],
+      "guid": "0950fb1f2b1726b3e31629992612462f",
+      "fileID": "3040177378691413389"
+    },
+    {
+      "name": "LobsterBanded_S",
+      "file": "DeckGear/DeckCatch/LobsterBanded_S.png",
+      "heading": "S",
+      "w": 6,
+      "h": 7,
+      "pivotPx": [
+        3,
+        3
+      ],
+      "pivotUnity": [
+        0.5,
+        0.5714
+      ],
+      "metres": [
+        0.1875,
+        0.2188
+      ],
+      "guid": "06c4ddf27ef1900830e9bdbb3bfc97d0",
+      "fileID": "-6161483663228582844"
+    },
+    {
+      "name": "LobsterBanded_SW",
+      "file": "DeckGear/DeckCatch/LobsterBanded_SW.png",
+      "heading": "SW",
+      "w": 11,
+      "h": 7,
+      "pivotPx": [
+        6,
+        3
+      ],
+      "pivotUnity": [
+        0.5455,
+        0.5714
+      ],
+      "metres": [
+        0.3438,
+        0.2188
+      ],
+      "guid": "6a2fe6fe0a98d89c83824bdddef90a37",
+      "fileID": "2231832964631972651"
+    },
+    {
+      "name": "LobsterBanded_W",
+      "file": "DeckGear/DeckCatch/LobsterBanded_W.png",
+      "heading": "W",
+      "w": 12,
+      "h": 5,
+      "pivotPx": [
+        6,
+        3
+      ],
+      "pivotUnity": [
+        0.5,
+        0.4
+      ],
+      "metres": [
+        0.375,
+        0.1563
+      ],
+      "guid": "d68bc9900373c79e213f356420da30c0",
+      "fileID": "3207669289047898751"
+    },
+    {
+      "name": "LobsterBanded_NW",
+      "file": "DeckGear/DeckCatch/LobsterBanded_NW.png",
+      "heading": "NW",
+      "w": 11,
+      "h": 7,
+      "pivotPx": [
+        6,
+        3
+      ],
+      "pivotUnity": [
+        0.5455,
+        0.5714
+      ],
+      "metres": [
+        0.3438,
+        0.2188
+      ],
+      "guid": "9cd2ebc3e2961750e626bb37e5922eab",
+      "fileID": "136362813709728241"
+    }
+  ],
+  "bodyMetres": 0.32,
+  "footprint": "none: deck catch does not block"
+}

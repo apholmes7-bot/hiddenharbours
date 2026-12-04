@@ -1,0 +1,760 @@
+{
+  "schema": "hidden-harbours/deck-catch-piece@1",
+  "generatedBy": "deck-catch-kit bake.cjs",
+  "key": "lobster_crate",
+  "name": "Lobster crate",
+  "what": "slatted wooden lobster crate, 0.9 x 0.6 x 0.35 m, lid on: empty, half full and full (lobsters seen through the slats)",
+  "kind": "setpiece",
+  "ppu": 32,
+  "scale": 1,
+  "elevationDeg": 40,
+  "anchor": "the ground under the middle of the crate",
+  "lights": null,
+  "night": "none: nothing on it carries a light",
+  "sortLine": "y-sort at the pivot (its ground point)",
+  "pictures": [
+    {
+      "name": "LobsterCrate_Empty_N",
+      "file": "DeckGear/DeckCatch/LobsterCrate_Empty_N.png",
+      "heading": "N",
+      "state": "empty",
+      "dir": 0,
+      "w": 30,
+      "h": 21,
+      "pivotPx": [
+        15,
+        15
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2857
+      ],
+      "metres": [
+        0.9375,
+        0.6563
+      ],
+      "guid": "3e828e3698d8ebbbe4cc3b8d991bd293",
+      "fileID": "-3290912996206740248"
+    },
+    {
+      "name": "LobsterCrate_Empty_NW",
+      "file": "DeckGear/DeckCatch/LobsterCrate_Empty_NW.png",
+      "heading": "NW",
+      "state": "empty",
+      "dir": 1,
+      "w": 34,
+      "h": 30,
+      "pivotPx": [
+        17,
+        19
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3667
+      ],
+      "metres": [
+        1.0625,
+        0.9375
+      ],
+      "guid": "ef47ea3e6718e0736013310b1a137ea6",
+      "fileID": "2954791072345654976"
+    },
+    {
+      "name": "LobsterCrate_Empty_W",
+      "file": "DeckGear/DeckCatch/LobsterCrate_Empty_W.png",
+      "heading": "W",
+      "state": "empty",
+      "dir": 2,
+      "w": 20,
+      "h": 27,
+      "pivotPx": [
+        10,
+        18
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3333
+      ],
+      "metres": [
+        0.625,
+        0.8438
+      ],
+      "guid": "edb299cf441cf4ebe1ddce855fc4b895",
+      "fileID": "-8449694491286456056"
+    },
+    {
+      "name": "LobsterCrate_Empty_SW",
+      "file": "DeckGear/DeckCatch/LobsterCrate_Empty_SW.png",
+      "heading": "SW",
+      "state": "empty",
+      "dir": 3,
+      "w": 34,
+      "h": 30,
+      "pivotPx": [
+        17,
+        19
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3667
+      ],
+      "metres": [
+        1.0625,
+        0.9375
+      ],
+      "guid": "f6ea42c668ef34a0a0881f833656f4ad",
+      "fileID": "-2701817121468286870"
+    },
+    {
+      "name": "LobsterCrate_Empty_S",
+      "file": "DeckGear/DeckCatch/LobsterCrate_Empty_S.png",
+      "heading": "S",
+      "state": "empty",
+      "dir": 4,
+      "w": 30,
+      "h": 21,
+      "pivotPx": [
+        15,
+        15
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2857
+      ],
+      "metres": [
+        0.9375,
+        0.6563
+      ],
+      "guid": "34e54ac013a8a24e788a5a01450c6d1b",
+      "fileID": "-9198672131124724100"
+    },
+    {
+      "name": "LobsterCrate_Empty_SE",
+      "file": "DeckGear/DeckCatch/LobsterCrate_Empty_SE.png",
+      "heading": "SE",
+      "state": "empty",
+      "dir": 5,
+      "w": 34,
+      "h": 30,
+      "pivotPx": [
+        17,
+        19
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3667
+      ],
+      "metres": [
+        1.0625,
+        0.9375
+      ],
+      "guid": "1bd1b86496c04866c70506886a70eb03",
+      "fileID": "6144348079669292949"
+    },
+    {
+      "name": "LobsterCrate_Empty_E",
+      "file": "DeckGear/DeckCatch/LobsterCrate_Empty_E.png",
+      "heading": "E",
+      "state": "empty",
+      "dir": 6,
+      "w": 20,
+      "h": 27,
+      "pivotPx": [
+        10,
+        18
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3333
+      ],
+      "metres": [
+        0.625,
+        0.8438
+      ],
+      "guid": "dfb3b2c01441b885422c5e3c97780c31",
+      "fileID": "-7551918353980269571"
+    },
+    {
+      "name": "LobsterCrate_Empty_NE",
+      "file": "DeckGear/DeckCatch/LobsterCrate_Empty_NE.png",
+      "heading": "NE",
+      "state": "empty",
+      "dir": 7,
+      "w": 34,
+      "h": 30,
+      "pivotPx": [
+        17,
+        19
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3667
+      ],
+      "metres": [
+        1.0625,
+        0.9375
+      ],
+      "guid": "ee6159efd03a44cf145fcdc9845730dd",
+      "fileID": "2831706714163401133"
+    },
+    {
+      "name": "LobsterCrate_Half_N",
+      "file": "DeckGear/DeckCatch/LobsterCrate_Half_N.png",
+      "heading": "N",
+      "state": "half",
+      "dir": 0,
+      "w": 30,
+      "h": 21,
+      "pivotPx": [
+        15,
+        15
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2857
+      ],
+      "metres": [
+        0.9375,
+        0.6563
+      ],
+      "guid": "c1afba5e8f80e280917a9ae5bfee4d70",
+      "fileID": "8900091831019629418"
+    },
+    {
+      "name": "LobsterCrate_Half_NW",
+      "file": "DeckGear/DeckCatch/LobsterCrate_Half_NW.png",
+      "heading": "NW",
+      "state": "half",
+      "dir": 1,
+      "w": 34,
+      "h": 30,
+      "pivotPx": [
+        17,
+        19
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3667
+      ],
+      "metres": [
+        1.0625,
+        0.9375
+      ],
+      "guid": "61a334d39d530c75fd310130f43145aa",
+      "fileID": "9055244087070561416"
+    },
+    {
+      "name": "LobsterCrate_Half_W",
+      "file": "DeckGear/DeckCatch/LobsterCrate_Half_W.png",
+      "heading": "W",
+      "state": "half",
+      "dir": 2,
+      "w": 20,
+      "h": 27,
+      "pivotPx": [
+        10,
+        18
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3333
+      ],
+      "metres": [
+        0.625,
+        0.8438
+      ],
+      "guid": "7347f9e0647502b4cad2016e31fa8dcc",
+      "fileID": "-3980132411241945268"
+    },
+    {
+      "name": "LobsterCrate_Half_SW",
+      "file": "DeckGear/DeckCatch/LobsterCrate_Half_SW.png",
+      "heading": "SW",
+      "state": "half",
+      "dir": 3,
+      "w": 34,
+      "h": 30,
+      "pivotPx": [
+        17,
+        19
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3667
+      ],
+      "metres": [
+        1.0625,
+        0.9375
+      ],
+      "guid": "61da62d910dd5010e220cd0b6810498f",
+      "fileID": "-4929167995172998815"
+    },
+    {
+      "name": "LobsterCrate_Half_S",
+      "file": "DeckGear/DeckCatch/LobsterCrate_Half_S.png",
+      "heading": "S",
+      "state": "half",
+      "dir": 4,
+      "w": 30,
+      "h": 21,
+      "pivotPx": [
+        15,
+        15
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2857
+      ],
+      "metres": [
+        0.9375,
+        0.6563
+      ],
+      "guid": "3c6a211ed9e8f99f1fa6eb58b4964386",
+      "fileID": "1950418599076909091"
+    },
+    {
+      "name": "LobsterCrate_Half_SE",
+      "file": "DeckGear/DeckCatch/LobsterCrate_Half_SE.png",
+      "heading": "SE",
+      "state": "half",
+      "dir": 5,
+      "w": 34,
+      "h": 30,
+      "pivotPx": [
+        17,
+        19
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3667
+      ],
+      "metres": [
+        1.0625,
+        0.9375
+      ],
+      "guid": "9cb670fdd52338103d6b6e1272077d47",
+      "fileID": "1392382798132175967"
+    },
+    {
+      "name": "LobsterCrate_Half_E",
+      "file": "DeckGear/DeckCatch/LobsterCrate_Half_E.png",
+      "heading": "E",
+      "state": "half",
+      "dir": 6,
+      "w": 20,
+      "h": 27,
+      "pivotPx": [
+        10,
+        18
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3333
+      ],
+      "metres": [
+        0.625,
+        0.8438
+      ],
+      "guid": "3876ae3e6e4720ea0d907ae49c0b0d4e",
+      "fileID": "-4573974795390097299"
+    },
+    {
+      "name": "LobsterCrate_Half_NE",
+      "file": "DeckGear/DeckCatch/LobsterCrate_Half_NE.png",
+      "heading": "NE",
+      "state": "half",
+      "dir": 7,
+      "w": 34,
+      "h": 30,
+      "pivotPx": [
+        17,
+        19
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3667
+      ],
+      "metres": [
+        1.0625,
+        0.9375
+      ],
+      "guid": "87b37cb257ebd589ba9aca6a80e04f19",
+      "fileID": "-8313800000282889504"
+    },
+    {
+      "name": "LobsterCrate_Full_N",
+      "file": "DeckGear/DeckCatch/LobsterCrate_Full_N.png",
+      "heading": "N",
+      "state": "full",
+      "dir": 0,
+      "w": 30,
+      "h": 21,
+      "pivotPx": [
+        15,
+        15
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2857
+      ],
+      "metres": [
+        0.9375,
+        0.6563
+      ],
+      "guid": "7484cb1575aabdebd86252a47f8b710c",
+      "fileID": "2253353023544946642"
+    },
+    {
+      "name": "LobsterCrate_Full_NW",
+      "file": "DeckGear/DeckCatch/LobsterCrate_Full_NW.png",
+      "heading": "NW",
+      "state": "full",
+      "dir": 1,
+      "w": 34,
+      "h": 30,
+      "pivotPx": [
+        17,
+        19
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3667
+      ],
+      "metres": [
+        1.0625,
+        0.9375
+      ],
+      "guid": "a8c8afd3148f13af1fced3b006eb9f6f",
+      "fileID": "-1891501142322188202"
+    },
+    {
+      "name": "LobsterCrate_Full_W",
+      "file": "DeckGear/DeckCatch/LobsterCrate_Full_W.png",
+      "heading": "W",
+      "state": "full",
+      "dir": 2,
+      "w": 20,
+      "h": 27,
+      "pivotPx": [
+        10,
+        18
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3333
+      ],
+      "metres": [
+        0.625,
+        0.8438
+      ],
+      "guid": "d504f051dfd19a171759cd0a33ea6f03",
+      "fileID": "3714127411326241332"
+    },
+    {
+      "name": "LobsterCrate_Full_SW",
+      "file": "DeckGear/DeckCatch/LobsterCrate_Full_SW.png",
+      "heading": "SW",
+      "state": "full",
+      "dir": 3,
+      "w": 34,
+      "h": 30,
+      "pivotPx": [
+        17,
+        19
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3667
+      ],
+      "metres": [
+        1.0625,
+        0.9375
+      ],
+      "guid": "a8189e72ebf7e199aae79ce410009bb1",
+      "fileID": "-6044699455641254836"
+    },
+    {
+      "name": "LobsterCrate_Full_S",
+      "file": "DeckGear/DeckCatch/LobsterCrate_Full_S.png",
+      "heading": "S",
+      "state": "full",
+      "dir": 4,
+      "w": 30,
+      "h": 21,
+      "pivotPx": [
+        15,
+        15
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2857
+      ],
+      "metres": [
+        0.9375,
+        0.6563
+      ],
+      "guid": "7b8208abab131024193d740b1b3ce1b7",
+      "fileID": "-4189403123863145370"
+    },
+    {
+      "name": "LobsterCrate_Full_SE",
+      "file": "DeckGear/DeckCatch/LobsterCrate_Full_SE.png",
+      "heading": "SE",
+      "state": "full",
+      "dir": 5,
+      "w": 34,
+      "h": 30,
+      "pivotPx": [
+        17,
+        19
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3667
+      ],
+      "metres": [
+        1.0625,
+        0.9375
+      ],
+      "guid": "3e71a493eca1dfae4177334cd928c5ee",
+      "fileID": "5742202094169188089"
+    },
+    {
+      "name": "LobsterCrate_Full_E",
+      "file": "DeckGear/DeckCatch/LobsterCrate_Full_E.png",
+      "heading": "E",
+      "state": "full",
+      "dir": 6,
+      "w": 20,
+      "h": 27,
+      "pivotPx": [
+        10,
+        18
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3333
+      ],
+      "metres": [
+        0.625,
+        0.8438
+      ],
+      "guid": "5e82bb3176c9fca75f330b9d8504f8d8",
+      "fileID": "-1928424410749867710"
+    },
+    {
+      "name": "LobsterCrate_Full_NE",
+      "file": "DeckGear/DeckCatch/LobsterCrate_Full_NE.png",
+      "heading": "NE",
+      "state": "full",
+      "dir": 7,
+      "w": 34,
+      "h": 30,
+      "pivotPx": [
+        17,
+        19
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3667
+      ],
+      "metres": [
+        1.0625,
+        0.9375
+      ],
+      "guid": "96946e6bf0bef5ef0036e7897d751a5c",
+      "fileID": "-2266715096706146253"
+    }
+  ],
+  "id": "prop.lobster_crate",
+  "dims": {
+    "length": 0.9,
+    "width": 0.6,
+    "height": 0.35,
+    "stackHeight": 0.7
+  },
+  "states": [
+    "empty",
+    "half",
+    "full"
+  ],
+  "footprint": "polygon, metres from the pivot, per rig dir (blocks walk)",
+  "footprints": [
+    {
+      "dir": 0,
+      "showFaces": "N",
+      "points": [
+        [
+          0.45,
+          0.3
+        ],
+        [
+          -0.45,
+          0.3
+        ],
+        [
+          -0.45,
+          -0.3
+        ],
+        [
+          0.45,
+          -0.3
+        ]
+      ]
+    },
+    {
+      "dir": 1,
+      "showFaces": "NW",
+      "points": [
+        [
+          0.1061,
+          0.5303
+        ],
+        [
+          -0.5303,
+          -0.1061
+        ],
+        [
+          -0.1061,
+          -0.5303
+        ],
+        [
+          0.5303,
+          0.1061
+        ]
+      ]
+    },
+    {
+      "dir": 2,
+      "showFaces": "W",
+      "points": [
+        [
+          -0.3,
+          0.45
+        ],
+        [
+          -0.3,
+          -0.45
+        ],
+        [
+          0.3,
+          -0.45
+        ],
+        [
+          0.3,
+          0.45
+        ]
+      ]
+    },
+    {
+      "dir": 3,
+      "showFaces": "SW",
+      "points": [
+        [
+          -0.5303,
+          0.1061
+        ],
+        [
+          0.1061,
+          -0.5303
+        ],
+        [
+          0.5303,
+          -0.1061
+        ],
+        [
+          -0.1061,
+          0.5303
+        ]
+      ]
+    },
+    {
+      "dir": 4,
+      "showFaces": "S",
+      "points": [
+        [
+          -0.45,
+          -0.3
+        ],
+        [
+          0.45,
+          -0.3
+        ],
+        [
+          0.45,
+          0.3
+        ],
+        [
+          -0.45,
+          0.3
+        ]
+      ]
+    },
+    {
+      "dir": 5,
+      "showFaces": "SE",
+      "points": [
+        [
+          -0.1061,
+          -0.5303
+        ],
+        [
+          0.5303,
+          0.1061
+        ],
+        [
+          0.1061,
+          0.5303
+        ],
+        [
+          -0.5303,
+          -0.1061
+        ]
+      ]
+    },
+    {
+      "dir": 6,
+      "showFaces": "E",
+      "points": [
+        [
+          0.3,
+          -0.45
+        ],
+        [
+          0.3,
+          0.45
+        ],
+        [
+          -0.3,
+          0.45
+        ],
+        [
+          -0.3,
+          -0.45
+        ]
+      ]
+    },
+    {
+      "dir": 7,
+      "showFaces": "NE",
+      "points": [
+        [
+          0.5303,
+          -0.1061
+        ],
+        [
+          -0.1061,
+          0.5303
+        ],
+        [
+          -0.5303,
+          0.1061
+        ],
+        [
+          0.1061,
+          -0.5303
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,390 @@
+{
+  "schema": "hidden-harbours/deck-catch-piece@1",
+  "generatedBy": "deck-catch-kit bake.cjs",
+  "key": "lobster_crate_stack",
+  "name": "Lobster crates, two high",
+  "what": "two full lobster crates, the upper on the lower’s lid",
+  "kind": "setpiece",
+  "ppu": 32,
+  "scale": 1,
+  "elevationDeg": 40,
+  "anchor": "the ground under the middle of the lower crate",
+  "lights": null,
+  "night": "none: nothing on it carries a light",
+  "sortLine": "y-sort at the pivot (its ground point)",
+  "pictures": [
+    {
+      "name": "LobsterCrateStack_N",
+      "file": "DeckGear/DeckCatch/LobsterCrateStack_N.png",
+      "heading": "N",
+      "state": "stack",
+      "dir": 0,
+      "w": 30,
+      "h": 29,
+      "pivotPx": [
+        15,
+        23
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2069
+      ],
+      "metres": [
+        0.9375,
+        0.9063
+      ],
+      "guid": "e1572ac27d5fc174b777cdd4061f4a2c",
+      "fileID": "-4855808381841241844"
+    },
+    {
+      "name": "LobsterCrateStack_NW",
+      "file": "DeckGear/DeckCatch/LobsterCrateStack_NW.png",
+      "heading": "NW",
+      "state": "stack",
+      "dir": 1,
+      "w": 34,
+      "h": 39,
+      "pivotPx": [
+        17,
+        28
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2821
+      ],
+      "metres": [
+        1.0625,
+        1.2188
+      ],
+      "guid": "9c3f08d9a6c6126ea9963430290649bd",
+      "fileID": "563980134595486986"
+    },
+    {
+      "name": "LobsterCrateStack_W",
+      "file": "DeckGear/DeckCatch/LobsterCrateStack_W.png",
+      "heading": "W",
+      "state": "stack",
+      "dir": 2,
+      "w": 20,
+      "h": 35,
+      "pivotPx": [
+        10,
+        26
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2571
+      ],
+      "metres": [
+        0.625,
+        1.0938
+      ],
+      "guid": "b2c3b18a6b03b95729db7161f85a1c89",
+      "fileID": "5169740415039900943"
+    },
+    {
+      "name": "LobsterCrateStack_SW",
+      "file": "DeckGear/DeckCatch/LobsterCrateStack_SW.png",
+      "heading": "SW",
+      "state": "stack",
+      "dir": 3,
+      "w": 34,
+      "h": 39,
+      "pivotPx": [
+        17,
+        28
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2821
+      ],
+      "metres": [
+        1.0625,
+        1.2188
+      ],
+      "guid": "ff6090a4e0821e8920883b4994c30bcc",
+      "fileID": "-1780987564965642494"
+    },
+    {
+      "name": "LobsterCrateStack_S",
+      "file": "DeckGear/DeckCatch/LobsterCrateStack_S.png",
+      "heading": "S",
+      "state": "stack",
+      "dir": 4,
+      "w": 30,
+      "h": 29,
+      "pivotPx": [
+        15,
+        23
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2069
+      ],
+      "metres": [
+        0.9375,
+        0.9063
+      ],
+      "guid": "bc0f04a86c521fbc5b7d24f76199ffc9",
+      "fileID": "-1571808146949317046"
+    },
+    {
+      "name": "LobsterCrateStack_SE",
+      "file": "DeckGear/DeckCatch/LobsterCrateStack_SE.png",
+      "heading": "SE",
+      "state": "stack",
+      "dir": 5,
+      "w": 34,
+      "h": 39,
+      "pivotPx": [
+        17,
+        28
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2821
+      ],
+      "metres": [
+        1.0625,
+        1.2188
+      ],
+      "guid": "9bc1bc170c56811a3bf1d5d62dbba23d",
+      "fileID": "8325669410482793403"
+    },
+    {
+      "name": "LobsterCrateStack_E",
+      "file": "DeckGear/DeckCatch/LobsterCrateStack_E.png",
+      "heading": "E",
+      "state": "stack",
+      "dir": 6,
+      "w": 20,
+      "h": 35,
+      "pivotPx": [
+        10,
+        26
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2571
+      ],
+      "metres": [
+        0.625,
+        1.0938
+      ],
+      "guid": "bd45d2b686ba2c38c8598d4848502995",
+      "fileID": "4253011578301094398"
+    },
+    {
+      "name": "LobsterCrateStack_NE",
+      "file": "DeckGear/DeckCatch/LobsterCrateStack_NE.png",
+      "heading": "NE",
+      "state": "stack",
+      "dir": 7,
+      "w": 34,
+      "h": 39,
+      "pivotPx": [
+        17,
+        28
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2821
+      ],
+      "metres": [
+        1.0625,
+        1.2188
+      ],
+      "guid": "557a20f3e86fa667e315012f72c7ba66",
+      "fileID": "-5542757043014288927"
+    }
+  ],
+  "id": "prop.lobster_crate_stack",
+  "dims": {
+    "length": 0.9,
+    "width": 0.6,
+    "height": 0.35,
+    "stackHeight": 0.7
+  },
+  "states": [
+    "stack"
+  ],
+  "footprint": "polygon, metres from the pivot, per rig dir (blocks walk)",
+  "footprints": [
+    {
+      "dir": 0,
+      "showFaces": "N",
+      "points": [
+        [
+          0.45,
+          0.3
+        ],
+        [
+          -0.45,
+          0.3
+        ],
+        [
+          -0.45,
+          -0.3
+        ],
+        [
+          0.45,
+          -0.3
+        ]
+      ]
+    },
+    {
+      "dir": 1,
+      "showFaces": "NW",
+      "points": [
+        [
+          0.1061,
+          0.5303
+        ],
+        [
+          -0.5303,
+          -0.1061
+        ],
+        [
+          -0.1061,
+          -0.5303
+        ],
+        [
+          0.5303,
+          0.1061
+        ]
+      ]
+    },
+    {
+      "dir": 2,
+      "showFaces": "W",
+      "points": [
+        [
+          -0.3,
+          0.45
+        ],
+        [
+          -0.3,
+          -0.45
+        ],
+        [
+          0.3,
+          -0.45
+        ],
+        [
+          0.3,
+          0.45
+        ]
+      ]
+    },
+    {
+      "dir": 3,
+      "showFaces": "SW",
+      "points": [
+        [
+          -0.5303,
+          0.1061
+        ],
+        [
+          0.1061,
+          -0.5303
+        ],
+        [
+          0.5303,
+          -0.1061
+        ],
+        [
+          -0.1061,
+          0.5303
+        ]
+      ]
+    },
+    {
+      "dir": 4,
+      "showFaces": "S",
+      "points": [
+        [
+          -0.45,
+          -0.3
+        ],
+        [
+          0.45,
+          -0.3
+        ],
+        [
+          0.45,
+          0.3
+        ],
+        [
+          -0.45,
+          0.3
+        ]
+      ]
+    },
+    {
+      "dir": 5,
+      "showFaces": "SE",
+      "points": [
+        [
+          -0.1061,
+          -0.5303
+        ],
+        [
+          0.5303,
+          0.1061
+        ],
+        [
+          0.1061,
+          0.5303
+        ],
+        [
+          -0.5303,
+          -0.1061
+        ]
+      ]
+    },
+    {
+      "dir": 6,
+      "showFaces": "E",
+      "points": [
+        [
+          0.3,
+          -0.45
+        ],
+        [
+          0.3,
+          0.45
+        ],
+        [
+          -0.3,
+          0.45
+        ],
+        [
+          -0.3,
+          -0.45
+        ]
+      ]
+    },
+    {
+      "dir": 7,
+      "showFaces": "NE",
+      "points": [
+        [
+          0.5303,
+          -0.1061
+        ],
+        [
+          -0.1061,
+          0.5303
+        ],
+        [
+          -0.5303,
+          0.1061
+        ],
+        [
+          0.1061,
+          -0.5303
+        ]
+      ]
+    }
+  ]
+}

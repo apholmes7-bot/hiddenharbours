@@ -1,0 +1,60 @@
+{
+  "schema": "hidden-harbours/deck-catch-piece@1",
+  "generatedBy": "deck-catch-kit bake.cjs",
+  "key": "lobster_held_banded",
+  "name": "Banded lobster held in the player’s hand",
+  "what": "banded lobster held up in the player’s hand",
+  "kind": "held",
+  "ppu": 32,
+  "scale": 1,
+  "elevationDeg": 40,
+  "anchor": "the grip: the middle of the hand across the lobster’s back (pins to the character rig’s hand anchor)",
+  "lights": null,
+  "night": "none: nothing on it carries a light",
+  "sortLine": "the carrier’s: draw it with the hand that holds it",
+  "pictures": [
+    {
+      "name": "LobsterHeldBanded_L",
+      "file": "DeckGear/DeckCatch/LobsterHeldBanded_L.png",
+      "heading": "L",
+      "w": 10,
+      "h": 8,
+      "pivotPx": [
+        5,
+        2
+      ],
+      "pivotUnity": [
+        0.5,
+        0.75
+      ],
+      "metres": [
+        0.3125,
+        0.25
+      ],
+      "guid": "83ff2eea7a9ecdbc3f52b87ebae29f1c",
+      "fileID": "-4310385111636059463"
+    },
+    {
+      "name": "LobsterHeldBanded_R",
+      "file": "DeckGear/DeckCatch/LobsterHeldBanded_R.png",
+      "heading": "R",
+      "w": 10,
+      "h": 8,
+      "pivotPx": [
+        5,
+        2
+      ],
+      "pivotUnity": [
+        0.5,
+        0.75
+      ],
+      "metres": [
+        0.3125,
+        0.25
+      ],
+      "guid": "e48fedbf552cf4e00efe648e63d053e4",
+      "fileID": "-8573411479576575025"
+    }
+  ],
+  "bodyMetres": 0.32
+}
