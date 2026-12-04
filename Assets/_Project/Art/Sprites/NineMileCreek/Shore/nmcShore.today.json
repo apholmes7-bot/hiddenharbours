@@ -65,15 +65,15 @@
   {
    "id": "keyscene.nmc_south_shore",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_nmc_south_shore.asset",
-   "sha256Lf": "aa5f5348cc130e458cec304e2e280208247cafb98d669dd06a90c28a75816dca",
-   "placed": false,
+   "sha256Lf": "11f2be7a874d2912767a1fcc4b88b6335fa8dad9e55364d5449af94c9b823a73",
+   "placed": true,
    "rows": 66
   },
   {
    "id": "keyscene.nmc_shore_lane",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_nmc_shore_lane.asset",
-   "sha256Lf": "a02bd1f48cdb36ba2ba2257f04b62b809dc3556e8ef3f69fe0e05e8b394177a2",
-   "placed": false,
+   "sha256Lf": "feea7fbd6c5e14fad02f8d76a381a77e1858576a1dbab58cfec7a1cd8df07d60",
+   "placed": true,
    "rows": 40
   }
  ],
