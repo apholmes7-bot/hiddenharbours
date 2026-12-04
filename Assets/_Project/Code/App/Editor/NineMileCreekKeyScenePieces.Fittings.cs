@@ -379,13 +379,25 @@ namespace HiddenHarbours.App.Editor
                 string key = row.Id + "/walk";
                 long g = alloc(key + "/go"), t = alloc(key + "/tr"), s = alloc(key + "/surface");
                 children.Add(t);
-                wanted.Add((key + "/go", W.GameObjectYaml(g, "walk", new[] { t, s })));
+                // Named for its row, so each deck is one name in the scene (the underside check reads decks by name).
+                string deckId = row.Id + ".walk";
+                wanted.Add((key + "/go", W.GameObjectYaml(g, deckId, new[] { t, s })));
                 wanted.Add((key + "/tr", W.TransformYaml(t, g, Vector2.zero, Array.Empty<long>(), pieceTransform)));
+                var deckFields = new List<string> { "  _id: " + deckId, "  _footprint:", "    serializedVersion: 2",
+                    "    x: " + F(rect.x), "    y: " + F(rect.y), "    width: " + F(rect.width), "    height: " + F(rect.height),
+                    "  _deckElevation: " + F(row.Z + art.Deck.Z) };
+                // The calm mirror's picture of the deck: where its planks are drawn, and the piles it shows below them.
+                if (fittings.DeckDrawnLifted) deckFields.Add("  _drawnLiftedByDeck: 1");
+                if (fittings.DeckUnderside != null)
+                {
+                    if (!fittings.DeckUnderside.IsUsable) throw new Refusal($"{Step}: {FittingsPath} names an unusable deck underside.");
+                    if (!AssetDatabase.TryGetGUIDAndLocalFileIdentifier(fittings.DeckUnderside, out string undersideGuid, out long _))
+                        throw new Refusal($"{Step}: {FittingsPath}'s deck underside is not an asset.");
+                    deckFields.Add("  _underside: {fileID: 11400000, guid: " + undersideGuid + ", type: 2}");
+                }
                 wanted.Add((key + "/surface", W.MonoBehaviourYaml(s, g,
                     W.Script("Assets/_Project/Code/World/StandablePlatform.cs", "HiddenHarbours.World", "HiddenHarbours.World.StandablePlatform"),
-                    new[] { "  _id: " + row.Id + ".walk", "  _footprint:", "    serializedVersion: 2",
-                        "    x: " + F(rect.x), "    y: " + F(rect.y), "    width: " + F(rect.width), "    height: " + F(rect.height),
-                        "  _deckElevation: " + F(row.Z + art.Deck.Z) })));
+                    deckFields)));
             }
             return children;
         }

@@ -61,6 +61,12 @@ namespace HiddenHarbours.World
         [Tooltip("The kit sidecars' walk words that mean a standable deck. A deck whose anchors give its shore end, far " +
                  "end, width and deck height is stood on at that height.")]
         public string[] DeckWalkWords = { "deck" };
+        [Tooltip("The underside the calm water shows below a kit deck over water (its piles and beams), so the " +
+                 "region's decks read as one family. None: the deck reflects no underside.")]
+        public HiddenHarbours.Core.UndersideDef DeckUnderside;
+        [Tooltip("Whether a kit deck's art draws the planks its deck height up the screen of its footprint (kit art " +
+                 "on piles), for the calm mirror. Never read by walking.")]
+        public bool DeckDrawnLifted = true;
 
         [Header("Footprints a bake does not give")]
         [Tooltip("Blocking footprints for pieces whose bake has no gameplay sidecar, matched by piece key and, when set, " +

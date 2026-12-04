@@ -74,6 +74,8 @@ MonoBehaviour:
   MinGlowPixels: 24
   DeckWalkWords:
   - deck
+  DeckUnderside: {fileID: 11400000, guid: cb324355a29849c4a9a7501fc62e9044, type: 2}
+  DeckDrawnLifted: 1
   Footprints:
   - Piece: CamperIso
     OptionKey: variant
