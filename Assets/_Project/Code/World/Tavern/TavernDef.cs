@@ -90,6 +90,15 @@ namespace HiddenHarbours.World
                  "shared sky's night) in the evening, whether or not the bar is open.")]
         [Range(0f, 12f)] public float FlatLampsOutHour = 0.75f;
 
+        [Header("Visiting the flat (owner 2026-12-04: once the player has a relationship with the keeper)")]
+        [Tooltip("How well the player must stand with the keeper before the stair takes him up to the flat. The " +
+                 "owner named no tier; Acquaintance (says hello by name) is the first warm one. The keeper and his " +
+                 "own day are never held by it.")]
+        public HiddenHarbours.Core.RelationshipStage FlatOpensAtStage = HiddenHarbours.Core.RelationshipStage.Acquaintance;
+
+        [Tooltip("What the stair says when it will not take the player up yet. Empty for silence.")]
+        public string FlatClosedLine = "That's the keeper's own place up there. Not without being asked.";
+
         [Header("The keeper (an owner question: who keeps the bar, and how they look)")]
         [Tooltip("Off until the owner names and dresses a keeper: the bar stands unstaffed and no villager " +
                  "is sent behind it. Turning it on without a keeper below is a content-test failure.")]
@@ -108,6 +117,10 @@ namespace HiddenHarbours.World
             if (closesHour >= opensHour) return hourOfDay >= opensHour && hourOfDay < closesHour;
             return hourOfDay >= opensHour || hourOfDay < closesHour;
         }
+
+        /// <summary>True when a player standing at <paramref name="stage"/> with the keeper may go up to the
+        /// flat: at or warmer than <see cref="FlatOpensAtStage"/>.</summary>
+        public bool FlatOpenTo(HiddenHarbours.Core.RelationshipStage stage) => stage >= FlatOpensAtStage;
 
         /// <summary>True when this tavern is open at <paramref name="hourOfDay"/>.</summary>
         public bool IsOpenAt(float hourOfDay) => IsOpenAt(hourOfDay, OpensHour, ClosesHour);

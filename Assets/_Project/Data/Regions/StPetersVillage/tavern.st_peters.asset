@@ -30,6 +30,8 @@ MonoBehaviour:
   FlatLampGlowIntensityScale: 0.6
   FlatLampGlowReachMetres: 4
   FlatLampsOutHour: 0.75
+  FlatOpensAtStage: 1
+  FlatClosedLine: That's the keeper's own place up there. Not without being asked.
   KeeperStaffed: 1
   Keeper: {fileID: 11400000, guid: 9a463bb2f9454f779ebbd183834953d8, type: 2}
   Why: 'The village tavern on the road west of the green (owner 2026-12-03): open

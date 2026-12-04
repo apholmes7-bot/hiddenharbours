@@ -62,6 +62,17 @@ namespace HiddenHarbours.World
                  "so going up lands you on the landing at its head and going down at its foot.")]
         [SerializeField] private Transform _landing;
 
+        [Tooltip("Optional. A component on this building that says whether the player may take this half " +
+                 "(an IStairGate, e.g. the tavern's flat gate). Empty: the stair is open, as every house's is.")]
+        [SerializeField] private MonoBehaviour _gate;
+
+        /// <summary>The gate this half asks, or null for an open stair.</summary>
+        public IStairGate Gate => _gate as IStairGate;
+
+        /// <summary>Set (or clear, with null) the gate. The component must implement
+        /// <see cref="IStairGate"/>; anything else is refused and the stair stays open.</summary>
+        public void SetGate(MonoBehaviour gate) => _gate = gate is IStairGate ? gate : null;
+
         /// <summary>Which storey this half works from — see <see cref="_fromLevel"/>.</summary>
         public int FromLevel => _fromLevel;
 
@@ -142,6 +153,17 @@ namespace HiddenHarbours.World
         public bool Climb()
         {
             if (_interior == null) return false;
+
+            // A shut gate answers the press with its line and leaves him where he stands, the way a door
+            // that will not open says so (IStairGate).
+            IStairGate gate = Gate;
+            if (gate != null && !gate.LetsThePlayerThrough())
+            {
+                if (!string.IsNullOrEmpty(gate.ClosedLine))
+                    EventBus.Publish(new DevNotice(gate.ClosedLine));
+                return false;
+            }
+
             bool moved = _landing != null
                 ? _interior.TryGoToLevel(_toLevel, _landing.position)
                 : _interior.TryGoToLevel(_toLevel);
