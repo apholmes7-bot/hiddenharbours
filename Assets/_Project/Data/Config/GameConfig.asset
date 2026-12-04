@@ -211,6 +211,15 @@ MonoBehaviour:
   MarketPriceLevelNineMileCreek: 1
   MarketPriceLevelStPetersStore: 0.9
   MarketDailyRecovery: 0.5
+  NpcLandingMarket:
+    Enabled: 1
+    NineMileCreekPort: NineMileCreek
+    SupplyPerLandedUnit: 0.02
+    MaxPriceDip: 0.25
+    MaxPriceLift: 0.15
+    CarryDays: 3
+    CarryFraction: 0.5
+    Baselines: []
   FrontedLicenceFee: 20
   MaxOneHandFishLengthMeters: 0.62
   FishLengthPerKgCubeRootMeters: 0.477

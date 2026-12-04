@@ -50,6 +50,23 @@ namespace HiddenHarbours.Economy
         public static float SellerPriceLevel(Market market)
             => CharacterFactors.ApplyPlayer(market != null ? market.PriceLevel : 1f, TraitStat.SellPrice);
 
+        /// <summary>
+        /// <see cref="SellerPriceLevel(Market)"/> for one category, with the NPC fleet's landing factor
+        /// (<see cref="Market.FleetPriceFactor"/>, plan slice S7) folded in. Exactly the per-outlet level
+        /// wherever the fleet has no say (every market but Nine Mile Creek, or no landings), so those prices
+        /// are bit-for-bit unchanged. The quote, the till and <see cref="Market.NextUnitPrice"/> all read it.
+        /// </summary>
+        public static float SellerPriceLevel(Market market, FishCategory category)
+            => WithFleet(SellerPriceLevel(market), market, category);
+
+        /// <summary>The per-outlet level times the fleet factor; untouched when the factor is exactly 1.</summary>
+        private static float WithFleet(float level, Market market, FishCategory category)
+        {
+            if (market == null) return level;
+            float fleet = market.FleetPriceFactor(category);
+            return fleet == 1f ? level : level * fleet;
+        }
+
         /// <summary>How many of <paramref name="speciesId"/> are in the hold (sellable or not).</summary>
         public static int CountOf(IHold hold, string speciesId)
         {
@@ -111,6 +128,7 @@ namespace HiddenHarbours.Economy
                 {
                     supply = market != null ? market.SupplyOf(it.Category) : 0f;
                     demand = market != null ? market.DemandFor(it.Category) : 1f;
+                    priceLevel = WithFleet(priceLevel, market, it.Category);   // one species = one category
                     marketRead = true;
                 }
                 total += SellPricing.MarginalPrice(it.BaseValue, it.SupplyElasticity, supply, taken,
@@ -156,6 +174,7 @@ namespace HiddenHarbours.Economy
                     supply = market != null ? market.SupplyOf(it.Category) : 0f;
                     demand = market != null ? market.DemandFor(it.Category) : 1f;
                     soldCategory = it.Category;
+                    priceLevel = WithFleet(priceLevel, market, it.Category);
                     marketRead = true;
                 }
                 total += SellPricing.MarginalPrice(it.BaseValue, it.SupplyElasticity, supply, sold,
@@ -201,7 +220,8 @@ namespace HiddenHarbours.Economy
                 float demand = market != null ? market.DemandFor(it.Category) : 1f;
                 int already = soldPerCategory.TryGetValue(it.Category, out int s) ? s : 0;
                 grandTotal += SellPricing.MarginalPrice(it.BaseValue, it.SupplyElasticity, baseSupply,
-                                                        already, demand, spoil.ValueMultiplier(it), priceLevel);
+                                                        already, demand, spoil.ValueMultiplier(it),
+                                                        WithFleet(priceLevel, market, it.Category));
                 soldPerCategory[it.Category] = already + 1;
                 soldCount++;
             }

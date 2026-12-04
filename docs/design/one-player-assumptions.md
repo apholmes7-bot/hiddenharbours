@@ -579,6 +579,7 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `static|Core/Clothing/PlayerWardrobe.cs|PlayerWardrobe.NeedCount` (1) -- SHARED -- Shared configuration, enum-size metadata or immutable empty rows; keep individual clothing state in the keyed wardrobe.
 - `static|Core/Config/GameConfig.cs|PlayerZoomSettings.Default` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
 - `static|Core/Crew/VoyageSpec.cs|EmptyVoyageCatalog.Instance` (1) -- SHARED -- This is a stateless fallback provider; retain one instance and keep real personal state outside it.
+- `static|Core/Economy/NpcFleetLandings.cs|EmptyNpcFleetLandings.Instance` (1) -- SHARED -- Stateless fallback: no NPC boat lands anything; keep one provider and no personal mutable state here.
 - `static|Core/Environment/IStillWater.cs|EmptyStillWater.Instance` (1) -- SHARED -- This is a stateless fallback provider; retain one instance and keep real personal state outside it.
 - `static|Core/Fishing/ClamShowSettings.cs|ClamShowSettings.Current` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
 - `static|Core/Fishing/IFishBehaviourFacts.cs|EmptyFishBehaviourFacts.Instance` (1) -- SHARED -- This is a stateless fallback provider; retain one instance and keep real personal state outside it.
@@ -607,6 +608,7 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `static|Core/Services/GameServices.cs|GameServices.GiftableFacts` (1) -- SHARED -- Configuration, definitions or local output settings carry no personal ownership; retain the shared provider.
 - `static|Core/Services/GameServices.cs|GameServices.KitchenPower` (1) -- SHARED -- World work or facilities remain shared; give operations an explicit facility, region and actor when necessary.
 - `static|Core/Services/GameServices.cs|GameServices.Messes` (1) -- SHARED -- World work or facilities remain shared; give operations an explicit facility, region and actor when necessary.
+- `static|Core/Services/GameServices.cs|GameServices.NpcFleetLandings` (1) -- SHARED -- Keep world facts shared; the NPC fleet's landings are a pure function of world seed and day, the same for every player.
 - `static|Core/Services/GameServices.cs|GameServices.RadarContacts` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
 - `static|Core/Services/GameServices.cs|GameServices.ShoreCatch` (1) -- SHARED -- Shared catch-facts provider taking explicit world seed, angler, spot and time slot; retain those inputs.
 - `static|Core/Services/GameServices.cs|GameServices.StillWaterChanged` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
@@ -625,6 +627,7 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `static|Core/Services/GameServices.cs|GameServices._foodPerishability` (1) -- SHARED -- Configuration, definitions or local output settings carry no personal ownership; retain the shared provider.
 - `static|Core/Services/GameServices.cs|GameServices._kitchenPower` (1) -- SHARED -- World work or facilities remain shared; give operations an explicit facility, region and actor when necessary.
 - `static|Core/Services/GameServices.cs|GameServices._messes` (1) -- SHARED -- World work or facilities remain shared; give operations an explicit facility, region and actor when necessary.
+- `static|Core/Services/GameServices.cs|GameServices._npcFleetLandings` (1) -- SHARED -- Keep world facts shared; the NPC fleet's landings are a pure function of world seed and day, the same for every player.
 - `static|Core/Services/GameServices.cs|GameServices._radarContacts` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
 - `static|Core/Services/GameServices.cs|GameServices._shoreCatch` (1) -- SHARED -- Shared catch-facts provider taking explicit world seed, angler, spot and time slot; retain those inputs.
 - `static|Core/Services/GameServices.cs|GameServices._stillWater` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
