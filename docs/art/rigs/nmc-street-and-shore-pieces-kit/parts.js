@@ -32,9 +32,11 @@
     ssOutboard: ['#2a2d30', '#34383b', '#3f4347', '#4b5054', '#585d61', '#666b6f'], ssGalv: ['#5b6062', '#71777a', '#888e91', '#a0a5a7', '#b6babc', '#cbcecf'],
     ssTimber: ['#3a2c1e', '#4b3a28', '#5d4933', '#6f593f', '#82694c', '#94795a'], ssRope: ['#6f6040', '#7f6f4b', '#8d7b53', '#a99567', '#c3af7f', '#d7c699'],
     ssGravel: ['#4e4a44', '#5f5a53', '#716b63', '#837c73', '#958e84', '#a69f95'],
-    // the bluff: red sandstone (the px cliff kit's Sandstone, its own tones), its weathered top, the turf on its lip, its wet foot
-    ssSand: ['#43312b', '#59382d', '#6e4232', '#854a35', '#a6583b', '#b16643'], ssSandTop: ['#854a35', '#a6583b', '#b16643', '#bb7650', '#c2805a', '#c98c64'],
-    ssSandDeep: ['#2d2828', '#382c29', '#43312b', '#4f342c', '#59382d', '#683f31'], ssTurf: ['#28372c', '#2f4231', '#384731', '#4a5a38', '#5e653e', '#6c7446'],
+    // the bluff: red sandstone in the shore rock sheets' sandstone tones (Shore/RockPx/*_sandstone), its weathered top, the dark rock
+    // behind its cracks, the turf on its lip and the turf's edge (light, so turf and rock part by tone with no dark line)
+    ssSand: ['#46322b', '#533931', '#714332', '#895a41', '#a6583b', '#b06542'], ssSandTop: ['#784a3a', '#895a41', '#a6583b', '#b06542', '#c07f58', '#c98c64'],
+    ssSandDeep: ['#2b2524', '#352d2b', '#3c3431', '#46322b', '#533931', '#5f473c'], ssTurf: ['#46553a', '#4c5a3c', '#52603e', '#5a663f', '#636d42', '#6c7446'],
+    ssTurfSide: ['#66733f', '#6c7446', '#727a4a', '#7a8250', '#828a56', '#8a925c'],
   });
 
   /* a cylinder lying along e from e0 to e1, its axis at (n, z), radius r, k sides; o.cap paints the end discs, o.hub a disc on the outer end */
