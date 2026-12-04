@@ -100,6 +100,46 @@ namespace HiddenHarbours.Core
             return TryLine(mode, pelvisZ, shoulders, wadeDepth, swimAbovePelvis, treadBelowShoulders, out lineZ);
         }
 
+        /// <summary>
+        /// <b>Does the sea's depth stay off this figure?</b> A figure the sea is not on (<see cref="FigureWater.Dry"/>)
+        /// standing at least <paramref name="clearanceMetres"/> above the water (<paramref name="depthOverFeet"/>, the
+        /// on-foot depth: negative is dry ground or a deck above the water) is drawn with no sea in front of him,
+        /// so a wave lifted by the displaced sea at a wharf edge cannot eat his boots. Every mode with a
+        /// waterline (wade, swim, tread) keeps the sea's depth exactly as before; so does a dry figure closer to
+        /// the water than the clearance, and every figure while <paramref name="gateOn"/> is false
+        /// (<see cref="GameConfig.FigureDryIgnoresSeaDepth"/>). An unknown depth (NaN) keeps it; "no tide here"
+        /// (<see cref="float.NegativeInfinity"/>, the gate-off contract of the on-foot depth) is as dry as can be.
+        /// Pure, no allocation.
+        /// </summary>
+        public static bool IgnoresSeaDepth(FigureWater mode, float depthOverFeet, bool gateOn, float clearanceMetres)
+        {
+            if (!gateOn || mode != FigureWater.Dry || float.IsNaN(depthOverFeet)) return false;
+            float clearance = float.IsNaN(clearanceMetres) ? 0f : Mathf.Max(0f, clearanceMetres);
+            return depthOverFeet <= -clearance;
+        }
+
+        /// <summary>
+        /// <b>How high a figure ashore stands above the still water, in the hulls' depth.</b> The hulls and
+        /// the figures share one depth buffer, and a hull is placed in it by how far she rides above the
+        /// still water (her heave). A figure ashore used to be placed as if her feet were AT the still water,
+        /// so any moored hull whose picture reached her feet on screen (a boat lying under the pier head, a
+        /// gunwale alongside) was nearer than her boots and cut them, though she stood metres above it on
+        /// the planks. This is the height she is placed at instead: the same figures
+        /// <see cref="IgnoresSeaDepth"/> lets stand clear of the sea (dry, at least
+        /// <paramref name="clearanceMetres"/> above the water, the gate <paramref name="gateOn"/> on) stand
+        /// at their real height over the water (<c>−</c><paramref name="depthOverFeet"/>), never more than
+        /// <paramref name="maxMetres"/>; every other figure stands at 0, exactly as before. "No tide here"
+        /// (<see cref="float.NegativeInfinity"/>) stands at the cap. A rider aboard a hull never asks: the
+        /// hull places him. Pure, no allocation.
+        /// </summary>
+        public static float DeckStandingHeight(FigureWater mode, float depthOverFeet, bool gateOn,
+                                               float clearanceMetres, float maxMetres)
+        {
+            if (!IgnoresSeaDepth(mode, depthOverFeet, gateOn, clearanceMetres)) return 0f;
+            float max = float.IsNaN(maxMetres) || float.IsPositiveInfinity(maxMetres) ? 0f : Mathf.Max(0f, maxMetres);
+            return Mathf.Clamp(-depthOverFeet, 0f, max);
+        }
+
         private static bool Finite(float v) => !float.IsNaN(v) && !float.IsInfinity(v);
     }
 

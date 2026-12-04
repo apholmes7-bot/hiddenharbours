@@ -9,7 +9,8 @@
 //   0. DEPTH: the hull feature's private z-buffer (written by the displaced water before any hull)
 //      read at the screen pixel under each texel's centre, so a figure the lifted sea covers stays
 //      covered at the new size. A raw depth copy: the target's projection keeps the camera's depth
-//      rows, so the same point lands at the same depth in both.
+//      rows, so the same point lands at the same depth in both. It skips stencil 1: the dry figures
+//      (GameConfig.FigureDryIgnoresSeaDepth) draw before it, and the sea's depth stays off them.
 //   1. EXPORT: the resolved low picture copied out wherever the stencil's context bit is clear —
 //      0 and 1. 2 (a hull with no figure behind it) stays out, so the full-size hulls are never
 //      replaced; 3 is pass 3's.
@@ -88,6 +89,14 @@ Shader "Hidden/HiddenHarbours/FigurePixelTarget"
             ZWrite On
             Cull Off
             ColorMask 0
+            // A dry figure drawn before this copy (stencil 1) keeps its own depth: the sea's lifted surface
+            // is not copied over his texels. With no dry pass the stencil is clear and every texel is copied.
+            Stencil
+            {
+                Ref 1
+                ReadMask 1
+                Comp NotEqual
+            }
             HLSLPROGRAM
             #pragma vertex Vert
             #pragma fragment fragDepth

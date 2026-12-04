@@ -161,6 +161,24 @@ namespace HiddenHarbours.World
         /// the words for it.</summary>
         public static string[] Give(SupplyGiftDef gift, ISaveService save, IFlagStore flags, IShoppingBagHands hands)
         {
+            // Where the giver is comes from the clock: with no clock nobody can say, and they give where met.
+            IGameClock clock = GameServices.Clock;
+            if (clock == null) return GiveAtHome(gift, save, flags, hands);
+            return Give(gift, save, flags, hands, clock.Weekday, clock.HourOfDay);
+        }
+
+        /// <summary>Pick the giver's row at <paramref name="hour"/> on <paramref name="weekday"/>: at home they hand
+        /// it over; away they say they have something at home for him and when to come, and nothing changes.</summary>
+        public static string[] Give(SupplyGiftDef gift, ISaveService save, IFlagStore flags, IShoppingBagHands hands,
+                                    Weekday weekday, float hour)
+        {
+            if (gift != null && !gift.IsHomeAt(weekday, hour) && gift.AwayLines != null && gift.AwayLines.Length > 0)
+                return gift.AwayLinesFor(weekday);
+            return GiveAtHome(gift, save, flags, hands);
+        }
+
+        static string[] GiveAtHome(SupplyGiftDef gift, ISaveService save, IFlagStore flags, IShoppingBagHands hands)
+        {
             SupplyGiftOutcome outcome = SupplyGiftResponder.TryGive(
                 gift, save, hands, gift != null ? FindBag(gift.BagId) : null, flags, SlipDoryStory.HostHere);
             return gift != null ? gift.LinesFor(outcome) : null;
