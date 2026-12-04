@@ -1,0 +1,2805 @@
+{
+ "schema": "hidden-harbours/nmc-street-and-shore@1",
+ "kit": "docs/art/rigs/nmc-street-and-shore-pieces-kit",
+ "ppu": 32,
+ "elevationDeg": 40,
+ "sky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "look": {
+  "file": "docs/art/rigs/nmc-street-and-shore-pieces-kit/lib/look.cjs",
+  "tuning": {
+   "radius": 3,
+   "blobPx": 4,
+   "passes": 3
+  }
+ },
+ "facings": "n e s w: the compass point the nose, bow or show face points to; rigDir is the kit’s (counterclockwise from north), setPieceFrame SetPieceDef’s clockwise frame (8 - rigDir) % 8",
+ "lights": "none: no piece has a lamp or a lit pane (vehicles parked, lamps off), so no _glow picture",
+ "pieces": [
+  {
+   "id": "prop.nmc_parked_pickup_crew_red",
+   "name": "A crew cab pickup, short box, parked (red)",
+   "kind": "ssPickupCrew",
+   "options": {
+    "paint": "ssRed"
+   },
+   "group": "Vehicles",
+   "sizeM": {
+    "w": 2,
+    "l": 5.3,
+    "h": 1.9
+   },
+   "foot": "the ground under the middle of the body (the plan centre of the four tyres, z 0)",
+   "footprintM": [
+    -1,
+    1,
+    -2.65,
+    2.65
+   ],
+   "footprintFrame": "plan metres [e0, e1, n0, n1] (e east, n north) with the piece facing south; turn it with the facing",
+   "sortPointM": [
+    0,
+    0
+   ],
+   "boundsM": {
+    "min": [
+     -1,
+     -2.65,
+     0
+    ],
+    "max": [
+     1,
+     2.65,
+     1.9
+    ]
+   },
+   "anchorsM": {
+    "foot": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lights": [],
+   "sprites": [
+    {
+     "facing": "n",
+     "bearingDeg": 0,
+     "rigDir": 0,
+     "setPieceFrame": 0,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_crew_red_n.png",
+     "guid": "07111995a6d40c4d23b5c9abcd3fbb23",
+     "w": 70,
+     "h": 123,
+     "pivotPx": [
+      35,
+      78
+     ]
+    },
+    {
+     "facing": "e",
+     "bearingDeg": 90,
+     "rigDir": 6,
+     "setPieceFrame": 2,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_crew_red_e.png",
+     "guid": "9a3fdf16290e41d0240f4c669a6b3748",
+     "w": 171,
+     "h": 84,
+     "pivotPx": [
+      85,
+      64
+     ]
+    },
+    {
+     "facing": "s",
+     "bearingDeg": 180,
+     "rigDir": 4,
+     "setPieceFrame": 4,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_crew_red_s.png",
+     "guid": "9d0e8b2f3b3e4f3c7957921bad736746",
+     "w": 70,
+     "h": 126,
+     "pivotPx": [
+      35,
+      81
+     ]
+    },
+    {
+     "facing": "w",
+     "bearingDeg": 270,
+     "rigDir": 2,
+     "setPieceFrame": 6,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_crew_red_w.png",
+     "guid": "73569c3f8828985062676e42dc5a99b3",
+     "w": 171,
+     "h": 84,
+     "pivotPx": [
+      86,
+      64
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prop.nmc_parked_pickup_crew_silver",
+   "name": "A crew cab pickup, short box, parked (silver)",
+   "kind": "ssPickupCrew",
+   "options": {
+    "paint": "ssSilver"
+   },
+   "group": "Vehicles",
+   "sizeM": {
+    "w": 2,
+    "l": 5.3,
+    "h": 1.9
+   },
+   "foot": "the ground under the middle of the body (the plan centre of the four tyres, z 0)",
+   "footprintM": [
+    -1,
+    1,
+    -2.65,
+    2.65
+   ],
+   "footprintFrame": "plan metres [e0, e1, n0, n1] (e east, n north) with the piece facing south; turn it with the facing",
+   "sortPointM": [
+    0,
+    0
+   ],
+   "boundsM": {
+    "min": [
+     -1,
+     -2.65,
+     0
+    ],
+    "max": [
+     1,
+     2.65,
+     1.9
+    ]
+   },
+   "anchorsM": {
+    "foot": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lights": [],
+   "sprites": [
+    {
+     "facing": "n",
+     "bearingDeg": 0,
+     "rigDir": 0,
+     "setPieceFrame": 0,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_crew_silver_n.png",
+     "guid": "84ea03df85ce6a78f5052bf74901d515",
+     "w": 70,
+     "h": 123,
+     "pivotPx": [
+      35,
+      78
+     ]
+    },
+    {
+     "facing": "e",
+     "bearingDeg": 90,
+     "rigDir": 6,
+     "setPieceFrame": 2,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_crew_silver_e.png",
+     "guid": "2e281240d45d47a27862cffa81e62454",
+     "w": 171,
+     "h": 84,
+     "pivotPx": [
+      85,
+      64
+     ]
+    },
+    {
+     "facing": "s",
+     "bearingDeg": 180,
+     "rigDir": 4,
+     "setPieceFrame": 4,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_crew_silver_s.png",
+     "guid": "46004796dcf4097b250a1dfdd574344e",
+     "w": 70,
+     "h": 126,
+     "pivotPx": [
+      35,
+      81
+     ]
+    },
+    {
+     "facing": "w",
+     "bearingDeg": 270,
+     "rigDir": 2,
+     "setPieceFrame": 6,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_crew_silver_w.png",
+     "guid": "ecdd340ff9f9a4f9ffc094817b340ec6",
+     "w": 171,
+     "h": 84,
+     "pivotPx": [
+      86,
+      64
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prop.nmc_parked_pickup_work_white",
+   "name": "A regular cab pickup, long box, rack and toolbox, parked (white)",
+   "kind": "ssPickupWork",
+   "options": {
+    "paint": "ssWhite"
+   },
+   "group": "Vehicles",
+   "sizeM": {
+    "w": 2,
+    "l": 5.3,
+    "h": 1.94
+   },
+   "foot": "the ground under the middle of the body (the plan centre of the four tyres, z 0)",
+   "footprintM": [
+    -1,
+    1,
+    -2.65,
+    2.65
+   ],
+   "footprintFrame": "plan metres [e0, e1, n0, n1] (e east, n north) with the piece facing south; turn it with the facing",
+   "sortPointM": [
+    0,
+    0
+   ],
+   "boundsM": {
+    "min": [
+     -1,
+     -2.65,
+     0
+    ],
+    "max": [
+     1,
+     2.65,
+     1.94
+    ]
+   },
+   "anchorsM": {
+    "foot": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lights": [],
+   "sprites": [
+    {
+     "facing": "n",
+     "bearingDeg": 0,
+     "rigDir": 0,
+     "setPieceFrame": 0,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_work_white_n.png",
+     "guid": "715ab72f647a199719bd1400b64a248f",
+     "w": 70,
+     "h": 122,
+     "pivotPx": [
+      35,
+      78
+     ]
+    },
+    {
+     "facing": "e",
+     "bearingDeg": 90,
+     "rigDir": 6,
+     "setPieceFrame": 2,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_work_white_e.png",
+     "guid": "5deacf23bb79285ad42d89f56a1d50d0",
+     "w": 171,
+     "h": 88,
+     "pivotPx": [
+      85,
+      68
+     ]
+    },
+    {
+     "facing": "s",
+     "bearingDeg": 180,
+     "rigDir": 4,
+     "setPieceFrame": 4,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_work_white_s.png",
+     "guid": "5ab35a2b596862f84b345a1c7bc4a412",
+     "w": 70,
+     "h": 125,
+     "pivotPx": [
+      35,
+      81
+     ]
+    },
+    {
+     "facing": "w",
+     "bearingDeg": 270,
+     "rigDir": 2,
+     "setPieceFrame": 6,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_work_white_w.png",
+     "guid": "55fc966b6d0e925d5a7a2fbeb1f176d8",
+     "w": 171,
+     "h": 88,
+     "pivotPx": [
+      86,
+      68
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prop.nmc_parked_pickup_work_green",
+   "name": "A regular cab pickup, long box, rack and toolbox, parked (green)",
+   "kind": "ssPickupWork",
+   "options": {
+    "paint": "ssForest"
+   },
+   "group": "Vehicles",
+   "sizeM": {
+    "w": 2,
+    "l": 5.3,
+    "h": 1.94
+   },
+   "foot": "the ground under the middle of the body (the plan centre of the four tyres, z 0)",
+   "footprintM": [
+    -1,
+    1,
+    -2.65,
+    2.65
+   ],
+   "footprintFrame": "plan metres [e0, e1, n0, n1] (e east, n north) with the piece facing south; turn it with the facing",
+   "sortPointM": [
+    0,
+    0
+   ],
+   "boundsM": {
+    "min": [
+     -1,
+     -2.65,
+     0
+    ],
+    "max": [
+     1,
+     2.65,
+     1.94
+    ]
+   },
+   "anchorsM": {
+    "foot": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lights": [],
+   "sprites": [
+    {
+     "facing": "n",
+     "bearingDeg": 0,
+     "rigDir": 0,
+     "setPieceFrame": 0,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_work_green_n.png",
+     "guid": "cde7b0b91416594080036d010832d40e",
+     "w": 70,
+     "h": 122,
+     "pivotPx": [
+      35,
+      78
+     ]
+    },
+    {
+     "facing": "e",
+     "bearingDeg": 90,
+     "rigDir": 6,
+     "setPieceFrame": 2,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_work_green_e.png",
+     "guid": "b39020186e6913cd1aadaf8c913e2a75",
+     "w": 171,
+     "h": 88,
+     "pivotPx": [
+      85,
+      68
+     ]
+    },
+    {
+     "facing": "s",
+     "bearingDeg": 180,
+     "rigDir": 4,
+     "setPieceFrame": 4,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_work_green_s.png",
+     "guid": "d5b4a8b3ed31c71e3e13e53bb00842ed",
+     "w": 70,
+     "h": 125,
+     "pivotPx": [
+      35,
+      81
+     ]
+    },
+    {
+     "facing": "w",
+     "bearingDeg": 270,
+     "rigDir": 2,
+     "setPieceFrame": 6,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_work_green_w.png",
+     "guid": "037ffe0dcb11bb6871d1b9421a600b88",
+     "w": 171,
+     "h": 88,
+     "pivotPx": [
+      86,
+      68
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prop.nmc_parked_van_white",
+   "name": "A cargo van, parked (white)",
+   "kind": "ssVan",
+   "options": {
+    "paint": "ssWhite"
+   },
+   "group": "Vehicles",
+   "sizeM": {
+    "w": 2,
+    "l": 5.2,
+    "h": 2.2
+   },
+   "foot": "the ground under the middle of the body (the plan centre of the four tyres, z 0)",
+   "footprintM": [
+    -1,
+    1,
+    -2.6,
+    2.6
+   ],
+   "footprintFrame": "plan metres [e0, e1, n0, n1] (e east, n north) with the piece facing south; turn it with the facing",
+   "sortPointM": [
+    0,
+    0
+   ],
+   "boundsM": {
+    "min": [
+     -1,
+     -2.6,
+     0
+    ],
+    "max": [
+     1,
+     2.6,
+     2.2
+    ]
+   },
+   "anchorsM": {
+    "foot": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lights": [],
+   "sprites": [
+    {
+     "facing": "n",
+     "bearingDeg": 0,
+     "rigDir": 0,
+     "setPieceFrame": 0,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_van_white_n.png",
+     "guid": "e8e1806c636d761e8551994653e6f045",
+     "w": 70,
+     "h": 122,
+     "pivotPx": [
+      35,
+      77
+     ]
+    },
+    {
+     "facing": "e",
+     "bearingDeg": 90,
+     "rigDir": 6,
+     "setPieceFrame": 2,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_van_white_e.png",
+     "guid": "2b79f19a5ee3ef52c8046e7af7ad9b5d",
+     "w": 168,
+     "h": 94,
+     "pivotPx": [
+      84,
+      74
+     ]
+    },
+    {
+     "facing": "s",
+     "bearingDeg": 180,
+     "rigDir": 4,
+     "setPieceFrame": 4,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_van_white_s.png",
+     "guid": "cce345a0716e75d44b38741ca49d98f7",
+     "w": 70,
+     "h": 152,
+     "pivotPx": [
+      35,
+      107
+     ]
+    },
+    {
+     "facing": "w",
+     "bearingDeg": 270,
+     "rigDir": 2,
+     "setPieceFrame": 6,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_van_white_w.png",
+     "guid": "20899599005ddf5a4ec3e42739aeaffe",
+     "w": 168,
+     "h": 94,
+     "pivotPx": [
+      84,
+      74
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prop.nmc_parked_van_blue",
+   "name": "A cargo van, parked (blue)",
+   "kind": "ssVan",
+   "options": {
+    "paint": "ssBlue"
+   },
+   "group": "Vehicles",
+   "sizeM": {
+    "w": 2,
+    "l": 5.2,
+    "h": 2.2
+   },
+   "foot": "the ground under the middle of the body (the plan centre of the four tyres, z 0)",
+   "footprintM": [
+    -1,
+    1,
+    -2.6,
+    2.6
+   ],
+   "footprintFrame": "plan metres [e0, e1, n0, n1] (e east, n north) with the piece facing south; turn it with the facing",
+   "sortPointM": [
+    0,
+    0
+   ],
+   "boundsM": {
+    "min": [
+     -1,
+     -2.6,
+     0
+    ],
+    "max": [
+     1,
+     2.6,
+     2.2
+    ]
+   },
+   "anchorsM": {
+    "foot": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lights": [],
+   "sprites": [
+    {
+     "facing": "n",
+     "bearingDeg": 0,
+     "rigDir": 0,
+     "setPieceFrame": 0,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_van_blue_n.png",
+     "guid": "9c08b36ed0ee49d0b66f9e7be374e317",
+     "w": 70,
+     "h": 122,
+     "pivotPx": [
+      35,
+      77
+     ]
+    },
+    {
+     "facing": "e",
+     "bearingDeg": 90,
+     "rigDir": 6,
+     "setPieceFrame": 2,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_van_blue_e.png",
+     "guid": "d19fffaf0f2ab2d003d9dca22d785fff",
+     "w": 168,
+     "h": 94,
+     "pivotPx": [
+      84,
+      74
+     ]
+    },
+    {
+     "facing": "s",
+     "bearingDeg": 180,
+     "rigDir": 4,
+     "setPieceFrame": 4,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_van_blue_s.png",
+     "guid": "5172c057cfd56b69087fe130aada8ad7",
+     "w": 70,
+     "h": 152,
+     "pivotPx": [
+      35,
+      107
+     ]
+    },
+    {
+     "facing": "w",
+     "bearingDeg": 270,
+     "rigDir": 2,
+     "setPieceFrame": 6,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_van_blue_w.png",
+     "guid": "b180b3b8c440458ac7217c61b75b2477",
+     "w": 168,
+     "h": 94,
+     "pivotPx": [
+      84,
+      74
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prop.nmc_parked_sedan_tan",
+   "name": "A four door sedan, parked (tan)",
+   "kind": "ssSedan",
+   "options": {
+    "paint": "ssTan"
+   },
+   "group": "Vehicles",
+   "sizeM": {
+    "w": 1.8,
+    "l": 4.6,
+    "h": 1.44
+   },
+   "foot": "the ground under the middle of the body (the plan centre of the four tyres, z 0)",
+   "footprintM": [
+    -0.9,
+    0.9,
+    -2.3,
+    2.3
+   ],
+   "footprintFrame": "plan metres [e0, e1, n0, n1] (e east, n north) with the piece facing south; turn it with the facing",
+   "sortPointM": [
+    0,
+    0
+   ],
+   "boundsM": {
+    "min": [
+     -0.9,
+     -2.3,
+     0
+    ],
+    "max": [
+     0.9,
+     2.3,
+     1.44
+    ]
+   },
+   "anchorsM": {
+    "foot": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lights": [],
+   "sprites": [
+    {
+     "facing": "n",
+     "bearingDeg": 0,
+     "rigDir": 0,
+     "setPieceFrame": 0,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_sedan_tan_n.png",
+     "guid": "60f077de72fdd188312780356e6f63e9",
+     "w": 64,
+     "h": 110,
+     "pivotPx": [
+      32,
+      67
+     ]
+    },
+    {
+     "facing": "e",
+     "bearingDeg": 90,
+     "rigDir": 6,
+     "setPieceFrame": 2,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_sedan_tan_e.png",
+     "guid": "4c4f6a189026cce635117701f472dbf5",
+     "w": 150,
+     "h": 68,
+     "pivotPx": [
+      75,
+      50
+     ]
+    },
+    {
+     "facing": "s",
+     "bearingDeg": 180,
+     "rigDir": 4,
+     "setPieceFrame": 4,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_sedan_tan_s.png",
+     "guid": "ba1cfa91961bacabb67357c30e747da4",
+     "w": 64,
+     "h": 113,
+     "pivotPx": [
+      32,
+      70
+     ]
+    },
+    {
+     "facing": "w",
+     "bearingDeg": 270,
+     "rigDir": 2,
+     "setPieceFrame": 6,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_sedan_tan_w.png",
+     "guid": "435e0805fd24c9b43b7d929ead351355",
+     "w": 150,
+     "h": 68,
+     "pivotPx": [
+      75,
+      50
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prop.nmc_parked_sedan_teal",
+   "name": "A four door sedan, parked (teal)",
+   "kind": "ssSedan",
+   "options": {
+    "paint": "ssTeal"
+   },
+   "group": "Vehicles",
+   "sizeM": {
+    "w": 1.8,
+    "l": 4.6,
+    "h": 1.44
+   },
+   "foot": "the ground under the middle of the body (the plan centre of the four tyres, z 0)",
+   "footprintM": [
+    -0.9,
+    0.9,
+    -2.3,
+    2.3
+   ],
+   "footprintFrame": "plan metres [e0, e1, n0, n1] (e east, n north) with the piece facing south; turn it with the facing",
+   "sortPointM": [
+    0,
+    0
+   ],
+   "boundsM": {
+    "min": [
+     -0.9,
+     -2.3,
+     0
+    ],
+    "max": [
+     0.9,
+     2.3,
+     1.44
+    ]
+   },
+   "anchorsM": {
+    "foot": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lights": [],
+   "sprites": [
+    {
+     "facing": "n",
+     "bearingDeg": 0,
+     "rigDir": 0,
+     "setPieceFrame": 0,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_sedan_teal_n.png",
+     "guid": "1aae4f22a19462578fa58c98f6360efc",
+     "w": 64,
+     "h": 110,
+     "pivotPx": [
+      32,
+      67
+     ]
+    },
+    {
+     "facing": "e",
+     "bearingDeg": 90,
+     "rigDir": 6,
+     "setPieceFrame": 2,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_sedan_teal_e.png",
+     "guid": "4902d772edebd0cf8764697c7d1e4f10",
+     "w": 150,
+     "h": 68,
+     "pivotPx": [
+      75,
+      50
+     ]
+    },
+    {
+     "facing": "s",
+     "bearingDeg": 180,
+     "rigDir": 4,
+     "setPieceFrame": 4,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_sedan_teal_s.png",
+     "guid": "18afbf909396161e15163496cafca638",
+     "w": 64,
+     "h": 113,
+     "pivotPx": [
+      32,
+      70
+     ]
+    },
+    {
+     "facing": "w",
+     "bearingDeg": 270,
+     "rigDir": 2,
+     "setPieceFrame": 6,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_sedan_teal_w.png",
+     "guid": "602fdbb9000d4d10355803d7a81371a5",
+     "w": 150,
+     "h": 68,
+     "pivotPx": [
+      75,
+      50
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prop.nmc_parked_crossover_copper",
+   "name": "A five door crossover, parked (copper)",
+   "kind": "ssCrossover",
+   "options": {
+    "paint": "ssCopper"
+   },
+   "group": "Vehicles",
+   "sizeM": {
+    "w": 1.84,
+    "l": 4.6,
+    "h": 1.7
+   },
+   "foot": "the ground under the middle of the body (the plan centre of the four tyres, z 0)",
+   "footprintM": [
+    -0.92,
+    0.92,
+    -2.3,
+    2.3
+   ],
+   "footprintFrame": "plan metres [e0, e1, n0, n1] (e east, n north) with the piece facing south; turn it with the facing",
+   "sortPointM": [
+    0,
+    0
+   ],
+   "boundsM": {
+    "min": [
+     -0.92,
+     -2.3,
+     0
+    ],
+    "max": [
+     0.92,
+     2.3,
+     1.7
+    ]
+   },
+   "anchorsM": {
+    "foot": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lights": [],
+   "sprites": [
+    {
+     "facing": "n",
+     "bearingDeg": 0,
+     "rigDir": 0,
+     "setPieceFrame": 0,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_crossover_copper_n.png",
+     "guid": "64ac9ddd6e236dd18b0faa007e3905a0",
+     "w": 66,
+     "h": 109,
+     "pivotPx": [
+      33,
+      69
+     ]
+    },
+    {
+     "facing": "e",
+     "bearingDeg": 90,
+     "rigDir": 6,
+     "setPieceFrame": 2,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_crossover_copper_e.png",
+     "guid": "5b314b9cd3fee67216a350dfd847d3b6",
+     "w": 150,
+     "h": 74,
+     "pivotPx": [
+      75,
+      56
+     ]
+    },
+    {
+     "facing": "s",
+     "bearingDeg": 180,
+     "rigDir": 4,
+     "setPieceFrame": 4,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_crossover_copper_s.png",
+     "guid": "4ad7d84c217b99255c1ad48a73fce22a",
+     "w": 66,
+     "h": 120,
+     "pivotPx": [
+      33,
+      80
+     ]
+    },
+    {
+     "facing": "w",
+     "bearingDeg": 270,
+     "rigDir": 2,
+     "setPieceFrame": 6,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_crossover_copper_w.png",
+     "guid": "5ce1820874203bf721a04e9d5a726195",
+     "w": 150,
+     "h": 74,
+     "pivotPx": [
+      75,
+      56
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prop.nmc_parked_crossover_silver",
+   "name": "A five door crossover, parked (silver)",
+   "kind": "ssCrossover",
+   "options": {
+    "paint": "ssSilver"
+   },
+   "group": "Vehicles",
+   "sizeM": {
+    "w": 1.84,
+    "l": 4.6,
+    "h": 1.7
+   },
+   "foot": "the ground under the middle of the body (the plan centre of the four tyres, z 0)",
+   "footprintM": [
+    -0.92,
+    0.92,
+    -2.3,
+    2.3
+   ],
+   "footprintFrame": "plan metres [e0, e1, n0, n1] (e east, n north) with the piece facing south; turn it with the facing",
+   "sortPointM": [
+    0,
+    0
+   ],
+   "boundsM": {
+    "min": [
+     -0.92,
+     -2.3,
+     0
+    ],
+    "max": [
+     0.92,
+     2.3,
+     1.7
+    ]
+   },
+   "anchorsM": {
+    "foot": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lights": [],
+   "sprites": [
+    {
+     "facing": "n",
+     "bearingDeg": 0,
+     "rigDir": 0,
+     "setPieceFrame": 0,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_crossover_silver_n.png",
+     "guid": "0930c64b3564b0398fd521862db89b4a",
+     "w": 66,
+     "h": 109,
+     "pivotPx": [
+      33,
+      69
+     ]
+    },
+    {
+     "facing": "e",
+     "bearingDeg": 90,
+     "rigDir": 6,
+     "setPieceFrame": 2,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_crossover_silver_e.png",
+     "guid": "95fcf838c123f217ca5befce3bc974d7",
+     "w": 150,
+     "h": 74,
+     "pivotPx": [
+      75,
+      56
+     ]
+    },
+    {
+     "facing": "s",
+     "bearingDeg": 180,
+     "rigDir": 4,
+     "setPieceFrame": 4,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_crossover_silver_s.png",
+     "guid": "ccac8c8c5726d950e515e209a3916ecf",
+     "w": 66,
+     "h": 120,
+     "pivotPx": [
+      33,
+      80
+     ]
+    },
+    {
+     "facing": "w",
+     "bearingDeg": 270,
+     "rigDir": 2,
+     "setPieceFrame": 6,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_crossover_silver_w.png",
+     "guid": "06fdf00090f48cab61e6714bd2974b4a",
+     "w": 150,
+     "h": 74,
+     "pivotPx": [
+      75,
+      56
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prop.nmc_town_dory_hauled",
+   "name": "The town dory, hauled out keel up on two trestles",
+   "kind": "ssTownDoryHauled",
+   "options": {
+    "state": "hauled"
+   },
+   "group": "Boats",
+   "state": "hauled",
+   "sizeM": {
+    "w": 1.54,
+    "l": 4.5,
+    "h": 1.178
+   },
+   "foot": "the ground under the middle of the hull (z 0)",
+   "footprintM": [
+    -0.77,
+    0.77,
+    -2.25,
+    2.25
+   ],
+   "footprintFrame": "plan metres [e0, e1, n0, n1] (e east, n north) with the piece facing south; turn it with the facing",
+   "sortPointM": [
+    0,
+    0
+   ],
+   "boundsM": {
+    "min": [
+     -0.77,
+     -2.25,
+     0
+    ],
+    "max": [
+     0.77,
+     2.25,
+     1.178
+    ]
+   },
+   "anchorsM": {
+    "foot": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lights": [],
+   "sprites": [
+    {
+     "facing": "n",
+     "bearingDeg": 0,
+     "rigDir": 0,
+     "setPieceFrame": 0,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_town_dory_hauled_n.png",
+     "guid": "9898dab408eba20c4597bcaf284bd6c6",
+     "w": 62,
+     "h": 105,
+     "pivotPx": [
+      31,
+      70
+     ]
+    },
+    {
+     "facing": "e",
+     "bearingDeg": 90,
+     "rigDir": 6,
+     "setPieceFrame": 2,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_town_dory_hauled_e.png",
+     "guid": "2915309f48ce7d872d78510a58d768d3",
+     "w": 145,
+     "h": 57,
+     "pivotPx": [
+      72,
+      37
+     ]
+    },
+    {
+     "facing": "s",
+     "bearingDeg": 180,
+     "rigDir": 4,
+     "setPieceFrame": 4,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_town_dory_hauled_s.png",
+     "guid": "332ed51a549f4ce05fb57bcc1decb800",
+     "w": 62,
+     "h": 112,
+     "pivotPx": [
+      31,
+      72
+     ]
+    },
+    {
+     "facing": "w",
+     "bearingDeg": 270,
+     "rigDir": 2,
+     "setPieceFrame": 6,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_town_dory_hauled_w.png",
+     "guid": "35b87b62206b49e8a185bd7a7b9bda06",
+     "w": 145,
+     "h": 57,
+     "pivotPx": [
+      73,
+      37
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prop.nmc_buff_dory_moored",
+   "name": "A Banks dory in buff and green, moored",
+   "kind": "ssBuffDory",
+   "options": {
+    "state": "moored"
+   },
+   "group": "Boats",
+   "state": "moored",
+   "sizeM": {
+    "w": 1.54,
+    "l": 4.5,
+    "h": 0.732
+   },
+   "foot": "the middle of the hull on the waterline (the water surface, z 0); the hull under it is left out",
+   "footprintM": [
+    -0.77,
+    0.77,
+    -2.25,
+    2.25
+   ],
+   "footprintFrame": "plan metres [e0, e1, n0, n1] (e east, n north) with the piece facing south; turn it with the facing",
+   "sortPointM": [
+    0,
+    0
+   ],
+   "boundsM": {
+    "min": [
+     -0.77,
+     -2.25,
+     0
+    ],
+    "max": [
+     0.77,
+     2.25,
+     0.732
+    ]
+   },
+   "anchorsM": {
+    "foot": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lights": [],
+   "sprites": [
+    {
+     "facing": "n",
+     "bearingDeg": 0,
+     "rigDir": 0,
+     "setPieceFrame": 0,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_buff_dory_moored_n.png",
+     "guid": "f3f7b27069137a40549571e54141babe",
+     "w": 48,
+     "h": 111,
+     "pivotPx": [
+      24,
+      65
+     ]
+    },
+    {
+     "facing": "e",
+     "bearingDeg": 90,
+     "rigDir": 6,
+     "setPieceFrame": 2,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_buff_dory_moored_e.png",
+     "guid": "4194b68a5019a337a0863db8bb3221b7",
+     "w": 145,
+     "h": 34,
+     "pivotPx": [
+      72,
+      24
+     ]
+    },
+    {
+     "facing": "s",
+     "bearingDeg": 180,
+     "rigDir": 4,
+     "setPieceFrame": 4,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_buff_dory_moored_s.png",
+     "guid": "aef28ace53076f1500f051e45ab3f942",
+     "w": 48,
+     "h": 104,
+     "pivotPx": [
+      24,
+      60
+     ]
+    },
+    {
+     "facing": "w",
+     "bearingDeg": 270,
+     "rigDir": 2,
+     "setPieceFrame": 6,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_buff_dory_moored_w.png",
+     "guid": "66073b80102b654e2ab0a6dbe449aefa",
+     "w": 145,
+     "h": 34,
+     "pivotPx": [
+      73,
+      24
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prop.nmc_buff_dory_hauled",
+   "name": "A Banks dory in buff and green, hauled out upright on two skids",
+   "kind": "ssBuffDory",
+   "options": {
+    "state": "hauled"
+   },
+   "group": "Boats",
+   "state": "hauled",
+   "sizeM": {
+    "w": 1.54,
+    "l": 4.5,
+    "h": 0.992
+   },
+   "foot": "the ground under the middle of the hull (z 0)",
+   "footprintM": [
+    -0.77,
+    0.77,
+    -2.25,
+    2.25
+   ],
+   "footprintFrame": "plan metres [e0, e1, n0, n1] (e east, n north) with the piece facing south; turn it with the facing",
+   "sortPointM": [
+    0,
+    0
+   ],
+   "boundsM": {
+    "min": [
+     -0.77,
+     -2.25,
+     0
+    ],
+    "max": [
+     0.77,
+     2.25,
+     0.992
+    ]
+   },
+   "anchorsM": {
+    "foot": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lights": [],
+   "sprites": [
+    {
+     "facing": "n",
+     "bearingDeg": 0,
+     "rigDir": 0,
+     "setPieceFrame": 0,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_buff_dory_hauled_n.png",
+     "guid": "ea203a2fe07976a70275b74701bbe8be",
+     "w": 48,
+     "h": 113,
+     "pivotPx": [
+      24,
+      72
+     ]
+    },
+    {
+     "facing": "e",
+     "bearingDeg": 90,
+     "rigDir": 6,
+     "setPieceFrame": 2,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_buff_dory_hauled_e.png",
+     "guid": "7d0b22f98f8e0743f0a7b18e0dcca254",
+     "w": 145,
+     "h": 43,
+     "pivotPx": [
+      72,
+      30
+     ]
+    },
+    {
+     "facing": "s",
+     "bearingDeg": 180,
+     "rigDir": 4,
+     "setPieceFrame": 4,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_buff_dory_hauled_s.png",
+     "guid": "9cdfc1412c9e6e05cf6b160ac326a05d",
+     "w": 48,
+     "h": 105,
+     "pivotPx": [
+      24,
+      67
+     ]
+    },
+    {
+     "facing": "w",
+     "bearingDeg": 270,
+     "rigDir": 2,
+     "setPieceFrame": 6,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_buff_dory_hauled_w.png",
+     "guid": "0f78c336713e74c9fe3c933c335dfe69",
+     "w": 145,
+     "h": 43,
+     "pivotPx": [
+      73,
+      30
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prop.nmc_plank_skiff_moored",
+   "name": "A flat-bottomed plank skiff, moored",
+   "kind": "ssPunt",
+   "options": {
+    "state": "moored"
+   },
+   "group": "Boats",
+   "state": "moored",
+   "sizeM": {
+    "w": 1.5,
+    "l": 4.2,
+    "h": 0.852
+   },
+   "foot": "the middle of the hull on the waterline (the water surface, z 0); the hull under it is left out",
+   "footprintM": [
+    -0.75,
+    0.75,
+    -2.1,
+    2.1
+   ],
+   "footprintFrame": "plan metres [e0, e1, n0, n1] (e east, n north) with the piece facing south; turn it with the facing",
+   "sortPointM": [
+    0,
+    0
+   ],
+   "boundsM": {
+    "min": [
+     -0.75,
+     -2.1,
+     0
+    ],
+    "max": [
+     0.75,
+     2.1,
+     0.852
+    ]
+   },
+   "anchorsM": {
+    "foot": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lights": [],
+   "sprites": [
+    {
+     "facing": "n",
+     "bearingDeg": 0,
+     "rigDir": 0,
+     "setPieceFrame": 0,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_plank_skiff_moored_n.png",
+     "guid": "890910d190d1daaf61f31f9e74c9f6e8",
+     "w": 48,
+     "h": 108,
+     "pivotPx": [
+      24,
+      65
+     ]
+    },
+    {
+     "facing": "e",
+     "bearingDeg": 90,
+     "rigDir": 6,
+     "setPieceFrame": 2,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_plank_skiff_moored_e.png",
+     "guid": "30445b4eaf5bbb086841c5f61a12566e",
+     "w": 135,
+     "h": 37,
+     "pivotPx": [
+      67,
+      24
+     ]
+    },
+    {
+     "facing": "s",
+     "bearingDeg": 180,
+     "rigDir": 4,
+     "setPieceFrame": 4,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_plank_skiff_moored_s.png",
+     "guid": "7617fa01ea0a8c1e758ea47132e3e45e",
+     "w": 48,
+     "h": 92,
+     "pivotPx": [
+      24,
+      54
+     ]
+    },
+    {
+     "facing": "w",
+     "bearingDeg": 270,
+     "rigDir": 2,
+     "setPieceFrame": 6,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_plank_skiff_moored_w.png",
+     "guid": "f4eccf89b333672a114244bef94a496f",
+     "w": 135,
+     "h": 37,
+     "pivotPx": [
+      68,
+      24
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prop.nmc_plank_skiff_hauled",
+   "name": "A flat-bottomed plank skiff, hauled out upside down on two trestles",
+   "kind": "ssPunt",
+   "options": {
+    "state": "hauled"
+   },
+   "group": "Boats",
+   "state": "hauled",
+   "sizeM": {
+    "w": 1.5,
+    "l": 4.2,
+    "h": 1.272
+   },
+   "foot": "the ground under the middle of the hull (z 0)",
+   "footprintM": [
+    -0.75,
+    0.75,
+    -2.1,
+    2.1
+   ],
+   "footprintFrame": "plan metres [e0, e1, n0, n1] (e east, n north) with the piece facing south; turn it with the facing",
+   "sortPointM": [
+    0,
+    0
+   ],
+   "boundsM": {
+    "min": [
+     -0.75,
+     -2.1,
+     0
+    ],
+    "max": [
+     0.75,
+     2.1,
+     1.272
+    ]
+   },
+   "anchorsM": {
+    "foot": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lights": [],
+   "sprites": [
+    {
+     "facing": "n",
+     "bearingDeg": 0,
+     "rigDir": 0,
+     "setPieceFrame": 0,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_plank_skiff_hauled_n.png",
+     "guid": "8707f3ed50294fc1c9690a8e52707903",
+     "w": 64,
+     "h": 92,
+     "pivotPx": [
+      32,
+      66
+     ]
+    },
+    {
+     "facing": "e",
+     "bearingDeg": 90,
+     "rigDir": 6,
+     "setPieceFrame": 2,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_plank_skiff_hauled_e.png",
+     "guid": "ae423fbda91e9925af8977d348a38d0d",
+     "w": 135,
+     "h": 64,
+     "pivotPx": [
+      67,
+      44
+     ]
+    },
+    {
+     "facing": "s",
+     "bearingDeg": 180,
+     "rigDir": 4,
+     "setPieceFrame": 4,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_plank_skiff_hauled_s.png",
+     "guid": "17a6603567d5c1cddf63345f62433267",
+     "w": 64,
+     "h": 111,
+     "pivotPx": [
+      32,
+      74
+     ]
+    },
+    {
+     "facing": "w",
+     "bearingDeg": 270,
+     "rigDir": 2,
+     "setPieceFrame": 6,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_plank_skiff_hauled_w.png",
+     "guid": "7d1d1e3dcf1f247d3de1afa4d1f54775",
+     "w": 135,
+     "h": 64,
+     "pivotPx": [
+      68,
+      44
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prop.nmc_alu_skiff_moored",
+   "name": "An aluminium skiff with a small outboard, moored",
+   "kind": "ssAluSkiff",
+   "options": {
+    "state": "moored"
+   },
+   "group": "Boats",
+   "state": "moored",
+   "sizeM": {
+    "w": 1.68,
+    "l": 4.3,
+    "h": 1.322
+   },
+   "foot": "the middle of the hull on the waterline (the water surface, z 0); the hull under it is left out",
+   "footprintM": [
+    -0.84,
+    0.84,
+    -2.15,
+    2.15
+   ],
+   "footprintFrame": "plan metres [e0, e1, n0, n1] (e east, n north) with the piece facing south; turn it with the facing",
+   "sortPointM": [
+    0,
+    0
+   ],
+   "boundsM": {
+    "min": [
+     -0.84,
+     -2.15,
+     0
+    ],
+    "max": [
+     0.84,
+     2.15,
+     1.322
+    ]
+   },
+   "anchorsM": {
+    "foot": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lights": [],
+   "sprites": [
+    {
+     "facing": "n",
+     "bearingDeg": 0,
+     "rigDir": 0,
+     "setPieceFrame": 0,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_alu_skiff_moored_n.png",
+     "guid": "f6c8a1d6f18622d322a59205915a7222",
+     "w": 54,
+     "h": 116,
+     "pivotPx": [
+      27,
+      67
+     ]
+    },
+    {
+     "facing": "e",
+     "bearingDeg": 90,
+     "rigDir": 6,
+     "setPieceFrame": 2,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_alu_skiff_moored_e.png",
+     "guid": "0e1cc3c6ac6d1e54d79a0c8871085036",
+     "w": 149,
+     "h": 40,
+     "pivotPx": [
+      80,
+      27
+     ]
+    },
+    {
+     "facing": "s",
+     "bearingDeg": 180,
+     "rigDir": 4,
+     "setPieceFrame": 4,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_alu_skiff_moored_s.png",
+     "guid": "cbbf932a9d1f5763888b64c3d6d3a62a",
+     "w": 54,
+     "h": 110,
+     "pivotPx": [
+      27,
+      70
+     ]
+    },
+    {
+     "facing": "w",
+     "bearingDeg": 270,
+     "rigDir": 2,
+     "setPieceFrame": 6,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_alu_skiff_moored_w.png",
+     "guid": "03b9cdf4372aad29891d65265fb4a4da",
+     "w": 149,
+     "h": 40,
+     "pivotPx": [
+      69,
+      27
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prop.nmc_alu_skiff_hauled",
+   "name": "An aluminium skiff with a small outboard, hauled out on its trailer",
+   "kind": "ssAluSkiff",
+   "options": {
+    "state": "hauled"
+   },
+   "group": "Boats",
+   "state": "hauled",
+   "sizeM": {
+    "w": 1.84,
+    "l": 5.35,
+    "h": 2.062
+   },
+   "foot": "the ground under the middle of the hull (z 0)",
+   "footprintM": [
+    -0.92,
+    0.92,
+    -3.2,
+    2.15
+   ],
+   "footprintFrame": "plan metres [e0, e1, n0, n1] (e east, n north) with the piece facing south; turn it with the facing",
+   "sortPointM": [
+    0,
+    0
+   ],
+   "boundsM": {
+    "min": [
+     -0.92,
+     -2.15,
+     0
+    ],
+    "max": [
+     0.92,
+     3.2,
+     2.062
+    ]
+   },
+   "anchorsM": {
+    "foot": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lights": [],
+   "sprites": [
+    {
+     "facing": "n",
+     "bearingDeg": 0,
+     "rigDir": 0,
+     "setPieceFrame": 0,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_alu_skiff_hauled_n.png",
+     "guid": "a37d002b0d36ed15e16e8dc8a4a3394b",
+     "w": 62,
+     "h": 114,
+     "pivotPx": [
+      31,
+      85
+     ]
+    },
+    {
+     "facing": "e",
+     "bearingDeg": 90,
+     "rigDir": 6,
+     "setPieceFrame": 2,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_alu_skiff_hauled_e.png",
+     "guid": "f48ed0c36ae1489c6e7c104c1b1280ab",
+     "w": 181,
+     "h": 65,
+     "pivotPx": [
+      80,
+      46
+     ]
+    },
+    {
+     "facing": "s",
+     "bearingDeg": 180,
+     "rigDir": 4,
+     "setPieceFrame": 4,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_alu_skiff_hauled_s.png",
+     "guid": "6cf2ea19db904f16cd97fcca5c0e4c42",
+     "w": 62,
+     "h": 143,
+     "pivotPx": [
+      31,
+      88
+     ]
+    },
+    {
+     "facing": "w",
+     "bearingDeg": 270,
+     "rigDir": 2,
+     "setPieceFrame": 6,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_alu_skiff_hauled_w.png",
+     "guid": "d7e1dc88e773679576d6e4e33c748533",
+     "w": 181,
+     "h": 65,
+     "pivotPx": [
+      101,
+      46
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prop.nmc_work_skiff_moored",
+   "name": "A fibreglass work skiff with a tiller outboard, moored",
+   "kind": "ssWorkSkiff",
+   "options": {
+    "state": "moored"
+   },
+   "group": "Boats",
+   "state": "moored",
+   "sizeM": {
+    "w": 1.88,
+    "l": 4.8,
+    "h": 1.382
+   },
+   "foot": "the middle of the hull on the waterline (the water surface, z 0); the hull under it is left out",
+   "footprintM": [
+    -0.94,
+    0.94,
+    -2.4,
+    2.4
+   ],
+   "footprintFrame": "plan metres [e0, e1, n0, n1] (e east, n north) with the piece facing south; turn it with the facing",
+   "sortPointM": [
+    0,
+    0
+   ],
+   "boundsM": {
+    "min": [
+     -0.94,
+     -2.4,
+     0
+    ],
+    "max": [
+     0.94,
+     2.4,
+     1.382
+    ]
+   },
+   "anchorsM": {
+    "foot": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lights": [],
+   "sprites": [
+    {
+     "facing": "n",
+     "bearingDeg": 0,
+     "rigDir": 0,
+     "setPieceFrame": 0,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_work_skiff_moored_n.png",
+     "guid": "67ecb1738333ec6f70f5ca45a0a4e6c9",
+     "w": 60,
+     "h": 127,
+     "pivotPx": [
+      30,
+      73
+     ]
+    },
+    {
+     "facing": "e",
+     "bearingDeg": 90,
+     "rigDir": 6,
+     "setPieceFrame": 2,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_work_skiff_moored_e.png",
+     "guid": "ef62e2713562673d52c18b4f91842cbd",
+     "w": 169,
+     "h": 46,
+     "pivotPx": [
+      92,
+      31
+     ]
+    },
+    {
+     "facing": "s",
+     "bearingDeg": 180,
+     "rigDir": 4,
+     "setPieceFrame": 4,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_work_skiff_moored_s.png",
+     "guid": "355e0d817cab389d96cf6be38c009abb",
+     "w": 60,
+     "h": 127,
+     "pivotPx": [
+      30,
+      81
+     ]
+    },
+    {
+     "facing": "w",
+     "bearingDeg": 270,
+     "rigDir": 2,
+     "setPieceFrame": 6,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_work_skiff_moored_w.png",
+     "guid": "0014708d51cc684cd0d7612a1107a94c",
+     "w": 169,
+     "h": 46,
+     "pivotPx": [
+      77,
+      31
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prop.nmc_work_skiff_hauled",
+   "name": "A fibreglass work skiff with a tiller outboard, hauled out on keel blocks and jack stands",
+   "kind": "ssWorkSkiff",
+   "options": {
+    "state": "hauled"
+   },
+   "group": "Boats",
+   "state": "hauled",
+   "sizeM": {
+    "w": 1.88,
+    "l": 4.8,
+    "h": 1.902
+   },
+   "foot": "the ground under the middle of the hull (z 0)",
+   "footprintM": [
+    -0.94,
+    0.94,
+    -2.4,
+    2.4
+   ],
+   "footprintFrame": "plan metres [e0, e1, n0, n1] (e east, n north) with the piece facing south; turn it with the facing",
+   "sortPointM": [
+    0,
+    0
+   ],
+   "boundsM": {
+    "min": [
+     -0.94,
+     -2.4,
+     0
+    ],
+    "max": [
+     0.94,
+     2.4,
+     1.902
+    ]
+   },
+   "anchorsM": {
+    "foot": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lights": [],
+   "sprites": [
+    {
+     "facing": "n",
+     "bearingDeg": 0,
+     "rigDir": 0,
+     "setPieceFrame": 0,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_work_skiff_hauled_n.png",
+     "guid": "c4ad42b9468e1b7afab6d5425b61cd19",
+     "w": 74,
+     "h": 127,
+     "pivotPx": [
+      37,
+      86
+     ]
+    },
+    {
+     "facing": "e",
+     "bearingDeg": 90,
+     "rigDir": 6,
+     "setPieceFrame": 2,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_work_skiff_hauled_e.png",
+     "guid": "78c2891972d3ee379e740b8cb214f348",
+     "w": 169,
+     "h": 67,
+     "pivotPx": [
+      92,
+      43
+     ]
+    },
+    {
+     "facing": "s",
+     "bearingDeg": 180,
+     "rigDir": 4,
+     "setPieceFrame": 4,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_work_skiff_hauled_s.png",
+     "guid": "2a2efc1828efd453e2b0e82bcb3966a7",
+     "w": 74,
+     "h": 127,
+     "pivotPx": [
+      37,
+      94
+     ]
+    },
+    {
+     "facing": "w",
+     "bearingDeg": 270,
+     "rigDir": 2,
+     "setPieceFrame": 6,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_work_skiff_hauled_w.png",
+     "guid": "f14c09e3e1c6d67bb389ac2ab1d1a039",
+     "w": 169,
+     "h": 67,
+     "pivotPx": [
+      77,
+      43
+     ]
+    }
+   ]
+  },
+  {
+   "id": "structure.nmc_bluff_rock_a",
+   "name": "A wide face of the bluff",
+   "kind": "ssBluffRock",
+   "options": {
+    "k": "A"
+   },
+   "group": "Bluff",
+   "sizeM": {
+    "w": 4,
+    "d": 0.9,
+    "h": 3.4
+   },
+   "foot": "the toe of the face, at the middle of its width, on the ground it stands on",
+   "footprintM": [
+    -2,
+    2,
+    0,
+    0.9
+   ],
+   "footprintFrame": "plan metres [e0, e1, n0, n1] (e east, n north) with the piece facing south; turn it with the facing",
+   "sortPointM": [
+    0,
+    0
+   ],
+   "boundsM": {
+    "min": [
+     -2,
+     -0.9,
+     0
+    ],
+    "max": [
+     2,
+     0,
+     3.4
+    ]
+   },
+   "anchorsM": {
+    "foot": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lights": [],
+   "sprites": [
+    {
+     "facing": "s",
+     "bearingDeg": 180,
+     "rigDir": 4,
+     "setPieceFrame": 4,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Bluff/nmc_bluff_rock_a.png",
+     "guid": "c09e556708dc59cbf80fc54cf49f0298",
+     "w": 135,
+     "h": 103,
+     "pivotPx": [
+      68,
+      102
+     ]
+    }
+   ]
+  },
+  {
+   "id": "structure.nmc_bluff_rock_b",
+   "name": "A narrow face of the bluff, overhanging at its top",
+   "kind": "ssBluffRock",
+   "options": {
+    "k": "B"
+   },
+   "group": "Bluff",
+   "sizeM": {
+    "w": 2.6,
+    "d": 0.9,
+    "h": 3.4
+   },
+   "foot": "the toe of the face, at the middle of its width, on the ground it stands on",
+   "footprintM": [
+    -1.3,
+    1.3,
+    0,
+    0.9
+   ],
+   "footprintFrame": "plan metres [e0, e1, n0, n1] (e east, n north) with the piece facing south; turn it with the facing",
+   "sortPointM": [
+    0,
+    0
+   ],
+   "boundsM": {
+    "min": [
+     -1.3,
+     -0.9,
+     0
+    ],
+    "max": [
+     1.3,
+     0,
+     3.4
+    ]
+   },
+   "anchorsM": {
+    "foot": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lights": [],
+   "sprites": [
+    {
+     "facing": "s",
+     "bearingDeg": 180,
+     "rigDir": 4,
+     "setPieceFrame": 4,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Bluff/nmc_bluff_rock_b.png",
+     "guid": "934bfe83a593f3f05b3483534c90a17c",
+     "w": 92,
+     "h": 106,
+     "pivotPx": [
+      46,
+      102
+     ]
+    }
+   ]
+  },
+  {
+   "id": "structure.nmc_bluff_rock_c",
+   "name": "A buttress of the bluff",
+   "kind": "ssBluffRock",
+   "options": {
+    "k": "C"
+   },
+   "group": "Bluff",
+   "sizeM": {
+    "w": 1.8,
+    "d": 1.3,
+    "h": 3.4
+   },
+   "foot": "the toe of the face, at the middle of its width, on the ground it stands on",
+   "footprintM": [
+    -0.9,
+    0.9,
+    0,
+    1.3
+   ],
+   "footprintFrame": "plan metres [e0, e1, n0, n1] (e east, n north) with the piece facing south; turn it with the facing",
+   "sortPointM": [
+    0,
+    0
+   ],
+   "boundsM": {
+    "min": [
+     -0.9,
+     -1.3,
+     0
+    ],
+    "max": [
+     0.9,
+     0,
+     3.4
+    ]
+   },
+   "anchorsM": {
+    "foot": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lights": [],
+   "sprites": [
+    {
+     "facing": "s",
+     "bearingDeg": 180,
+     "rigDir": 4,
+     "setPieceFrame": 4,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Bluff/nmc_bluff_rock_c.png",
+     "guid": "e423af8661f802c273bc5aa2a6bec8e8",
+     "w": 66,
+     "h": 109,
+     "pivotPx": [
+      33,
+      111
+     ]
+    }
+   ]
+  },
+  {
+   "id": "structure.nmc_bluff_rock_d",
+   "name": "A fallen block at the bluff’s foot",
+   "kind": "ssBluffRock",
+   "options": {
+    "k": "D"
+   },
+   "group": "Bluff",
+   "sizeM": {
+    "w": 1.8,
+    "d": 1.2,
+    "h": 1.2
+   },
+   "foot": "the toe of the face, at the middle of its width, on the ground it stands on",
+   "footprintM": [
+    -0.9,
+    0.9,
+    0,
+    1.2
+   ],
+   "footprintFrame": "plan metres [e0, e1, n0, n1] (e east, n north) with the piece facing south; turn it with the facing",
+   "sortPointM": [
+    0,
+    0
+   ],
+   "boundsM": {
+    "min": [
+     -0.9,
+     -1.2,
+     0
+    ],
+    "max": [
+     0.9,
+     0,
+     1.2
+    ]
+   },
+   "anchorsM": {
+    "foot": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lights": [],
+   "sprites": [
+    {
+     "facing": "s",
+     "bearingDeg": 180,
+     "rigDir": 4,
+     "setPieceFrame": 4,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Bluff/nmc_bluff_rock_d.png",
+     "guid": "a4f9575f3dd49f3b7818d2552f2c6e03",
+     "w": 67,
+     "h": 48,
+     "pivotPx": [
+      34,
+      51
+     ]
+    }
+   ]
+  },
+  {
+   "id": "structure.nmc_bluff_rock_e",
+   "name": "A low step of the bluff",
+   "kind": "ssBluffRock",
+   "options": {
+    "k": "E"
+   },
+   "group": "Bluff",
+   "sizeM": {
+    "w": 3.2,
+    "d": 0.9,
+    "h": 1.6
+   },
+   "foot": "the toe of the face, at the middle of its width, on the ground it stands on",
+   "footprintM": [
+    -1.6,
+    1.6,
+    0,
+    0.9
+   ],
+   "footprintFrame": "plan metres [e0, e1, n0, n1] (e east, n north) with the piece facing south; turn it with the facing",
+   "sortPointM": [
+    0,
+    0
+   ],
+   "boundsM": {
+    "min": [
+     -1.6,
+     -0.9,
+     0
+    ],
+    "max": [
+     1.6,
+     0,
+     1.6
+    ]
+   },
+   "anchorsM": {
+    "foot": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lights": [],
+   "sprites": [
+    {
+     "facing": "s",
+     "bearingDeg": 180,
+     "rigDir": 4,
+     "setPieceFrame": 4,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Bluff/nmc_bluff_rock_e.png",
+     "guid": "94ccb462d70921a5341fc5c6998db45a",
+     "w": 110,
+     "h": 61,
+     "pivotPx": [
+      55,
+      59
+     ]
+    }
+   ]
+  },
+  {
+   "id": "structure.nmc_bluff_stair_face",
+   "name": "The rock under a lookout deck’s stair",
+   "kind": "ssBluffStairFace",
+   "options": {},
+   "group": "Bluff",
+   "sizeM": {
+    "w": 2.6,
+    "run": 5.88,
+    "drop": 3.87
+   },
+   "foot": "the lookout deck’s own origin (place it at the deck’s At and Z); the rock runs down and south from the deck’s south edge",
+   "footprintM": [
+    -1.3,
+    1.3,
+    -6.88,
+    -0.1
+   ],
+   "footprintFrame": "plan metres [e0, e1, n0, n1] (e east, n north) with the piece facing south; turn it with the facing",
+   "sortPointM": [
+    0,
+    -6.88
+   ],
+   "boundsM": {
+    "min": [
+     -1.3,
+     0.09999999999999998,
+     -3.75
+    ],
+    "max": [
+     1.3,
+     6.88,
+     0.1
+    ]
+   },
+   "anchorsM": {
+    "deck": [
+     0,
+     0,
+     0
+    ],
+    "foot": [
+     0,
+     6.88,
+     -3.75
+    ],
+    "lip": [
+     0,
+     1,
+     0
+    ]
+   },
+   "lights": [],
+   "deck": "NmcShoreEstates.bluffDeck at its record dims: d 2, stairs [{side S, at 0, w 1.2, zFoot -3.75}], z 0.12; the flight drops 3.87 m over 5.88 m",
+   "sprites": [
+    {
+     "facing": "s",
+     "bearingDeg": 180,
+     "rigDir": 4,
+     "setPieceFrame": 4,
+     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Bluff/nmc_bluff_stair_face.png",
+     "guid": "7565a203cafd17f49dafef407fb0a944",
+     "w": 92,
+     "h": 208,
+     "pivotPx": [
+      46,
+      1
+     ]
+    }
+   ]
+  }
+ ],
+ "falls": {
+  "id": "structure.nmc_the_falls_water",
+  "row": "Assets/_Project/Data/SetPieces/SetPiece_nmc_cascade.asset (the existing row; these frames are its water)",
+  "record": "Assets/_Project/Data/KeyScenes/KeyScene_nmc_the_falls.asset",
+  "rockRender": {
+   "piece": "cascade",
+   "dir": 0,
+   "options": {
+    "edges": [
+     [
+      -6,
+      -2.72,
+      2.58
+     ],
+     [
+      -5.75,
+      -2.74,
+      2.56
+     ],
+     [
+      -5.5,
+      -2.75,
+      2.53
+     ],
+     [
+      -5.25,
+      -2.77,
+      2.51
+     ],
+     [
+      -5,
+      -2.79,
+      2.49
+     ],
+     [
+      -4.75,
+      -2.82,
+      2.46
+     ],
+     [
+      -4.5,
+      -2.84,
+      2.44
+     ],
+     [
+      -4.25,
+      -2.86,
+      2.44
+     ],
+     [
+      -4,
+      -2.89,
+      2.41
+     ],
+     [
+      -3.75,
+      -2.91,
+      2.39
+     ],
+     [
+      -3.5,
+      -2.91,
+      2.39
+     ],
+     [
+      -3.25,
+      -2.92,
+      2.4
+     ],
+     [
+      -3,
+      -2.94,
+      2.4
+     ],
+     [
+      -2.75,
+      -2.96,
+      2.42
+     ],
+     [
+      -2.5,
+      -2.97,
+      2.43
+     ],
+     [
+      -2.25,
+      -3,
+      2.44
+     ],
+     [
+      -2,
+      -3.01,
+      2.47
+     ],
+     [
+      -1.75,
+      -3.02,
+      2.52
+     ],
+     [
+      -1.5,
+      -3.04,
+      2.56
+     ],
+     [
+      -1.25,
+      -3.05,
+      2.65
+     ],
+     [
+      -1,
+      -3.04,
+      2.76
+     ],
+     [
+      -0.75,
+      -3.05,
+      2.85
+     ],
+     [
+      -0.5,
+      -3.07,
+      2.93
+     ],
+     [
+      -0.25,
+      -3.08,
+      3.04
+     ],
+     [
+      0,
+      -3.09,
+      3.13
+     ],
+     [
+      0.25,
+      -3.11,
+      3.21
+     ],
+     [
+      0.5,
+      -3.12,
+      3.3
+     ],
+     [
+      0.75,
+      -3.13,
+      3.37
+     ],
+     [
+      1,
+      -3.12,
+      3.44
+     ],
+     [
+      1.25,
+      -3.14,
+      3.5
+     ],
+     [
+      1.5,
+      -3.15,
+      3.55
+     ],
+     [
+      1.75,
+      -3.14,
+      3.62
+     ],
+     [
+      2,
+      -3.13,
+      3.69
+     ],
+     [
+      2.25,
+      -3.13,
+      3.75
+     ],
+     [
+      2.5,
+      -3.12,
+      3.82
+     ],
+     [
+      2.75,
+      -3.11,
+      3.91
+     ],
+     [
+      3,
+      -3.12,
+      4
+     ],
+     [
+      3.25,
+      -3.13,
+      4.11
+     ],
+     [
+      3.5,
+      -3.16,
+      4.22
+     ],
+     [
+      3.75,
+      -3.19,
+      4.35
+     ],
+     [
+      4,
+      -3.24,
+      4.48
+     ],
+     [
+      4.25,
+      -3.29,
+      4.61
+     ],
+     [
+      4.5,
+      -3.36,
+      4.74
+     ],
+     [
+      4.75,
+      -3.43,
+      4.87
+     ],
+     [
+      5,
+      -3.5,
+      5
+     ],
+     [
+      5.25,
+      -3.57,
+      5.13
+     ],
+     [
+      5.5,
+      -3.64,
+      5.24
+     ],
+     [
+      5.75,
+      -3.69,
+      5.35
+     ],
+     [
+      6,
+      -3.74,
+      5.44
+     ],
+     [
+      6.25,
+      -3.79,
+      5.53
+     ],
+     [
+      6.5,
+      -3.82,
+      5.6
+     ],
+     [
+      6.75,
+      -3.85,
+      5.67
+     ],
+     [
+      7,
+      -3.88,
+      5.72
+     ],
+     [
+      7.25,
+      -3.89,
+      5.75
+     ],
+     [
+      7.5,
+      -3.89,
+      5.77
+     ],
+     [
+      7.75,
+      -3.89,
+      5.77
+     ],
+     [
+      8,
+      -3.87,
+      5.77
+     ],
+     [
+      8.25,
+      -3.84,
+      5.76
+     ],
+     [
+      8.5,
+      -3.81,
+      5.77
+     ],
+     [
+      8.75,
+      -3.79,
+      5.76
+     ],
+     [
+      9,
+      -3.77,
+      5.77
+     ]
+    ],
+    "x0": -5.5,
+    "x1": 8.5,
+    "seed": 29
+   }
+  },
+  "rockSprite": {
+   "w": 220,
+   "h": 244,
+   "pivotPx": [
+    169,
+    159
+   ],
+   "note": "the key scenes bake’s crop of the same render (#1672): its pixel bbox"
+  },
+  "frame": {
+   "w": 362,
+   "h": 244,
+   "pivotPx": [
+    169,
+    159
+   ],
+   "rockTopLeftInFrame": [
+    0,
+    0
+   ],
+   "note": "lay a frame over the rock at the same ground point (the cascade’s origin): the rock sprite’s top left falls at rockTopLeftInFrame"
+  },
+  "frames": 8,
+  "loop": true,
+  "suggestedFps": 8,
+  "tones": {
+   "w0": [
+    242,
+    246,
+    243
+   ],
+   "w1": [
+    214,
+    226,
+    224
+   ],
+   "w2": [
+    180,
+    198,
+    199
+   ],
+   "w3": [
+    145,
+    169,
+    174
+   ],
+   "w4": [
+    109,
+    139,
+    148
+   ]
+  },
+  "night": "none: the frames are day colours and take the scene’s night lighting like every day sprite",
+  "sprites": [
+   {
+    "frame": 0,
+    "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Falls/nmc_the_falls_water_f0.png",
+    "guid": "7bf42c573b5c239e174d6795c5cd50bf"
+   },
+   {
+    "frame": 1,
+    "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Falls/nmc_the_falls_water_f1.png",
+    "guid": "7e8918a03109c22a5841fce28fef0901"
+   },
+   {
+    "frame": 2,
+    "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Falls/nmc_the_falls_water_f2.png",
+    "guid": "d3872c0885142fd9a4ea8bc83bd0a2e0"
+   },
+   {
+    "frame": 3,
+    "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Falls/nmc_the_falls_water_f3.png",
+    "guid": "ecc2107cc09dfe4ccf2dde1271f42dfa"
+   },
+   {
+    "frame": 4,
+    "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Falls/nmc_the_falls_water_f4.png",
+    "guid": "d64ad4df137b3c2e864f6e259dff7077"
+   },
+   {
+    "frame": 5,
+    "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Falls/nmc_the_falls_water_f5.png",
+    "guid": "2bc5a3ed2073f295133176b6c3fefffe"
+   },
+   {
+    "frame": 6,
+    "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Falls/nmc_the_falls_water_f6.png",
+    "guid": "3b1ce9838e46603dc395b8d7e98bea1c"
+   },
+   {
+    "frame": 7,
+    "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Falls/nmc_the_falls_water_f7.png",
+    "guid": "8803e7c1705da908533fee9956332b0b"
+   }
+  ]
+ }
+}
