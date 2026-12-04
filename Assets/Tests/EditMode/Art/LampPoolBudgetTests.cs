@@ -106,6 +106,47 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.Less(shipped.PoolColourWhiteShare, 0.5f, "the ground light stays warm");
         }
 
+        [Test]
+        public void ShippedProfile_PoolEdgeFadesOverMostOfTheReach()
+        {
+            var shipped = Resources.Load<LampShadowProfile>("LampShadowProfile");
+            Assert.GreaterOrEqual(shipped.PoolEdgeSoftness, 0.8f,
+                "under a ceiling of 48 a short fade read as a hard scalloped rim between pools (the creek wharf, 2026-12-04)");
+        }
+
+        // ---- the flood head ---------------------------------------------------------------------------
+
+        [Test]
+        public void AFloodsGlow_IsItsHeadsOwnSize_NoCoreWhiten()
+        {
+            GlassLook look = GlassLook.Current;
+            Assert.LessOrEqual(look.FloodBloomShare, 0.5f, "radius half the head width = a glow the head's own size");
+            Assert.AreEqual(0f, look.FloodLens.Whiten, Eps, "a near-white flood pulled further to white was the white disc");
+            Assert.AreEqual(0f, look.FloodLens.BodyWhiten, Eps);
+            Assert.AreEqual(LightPresets.BloomForFitting(0.68f) * look.FloodBloomShare,
+                            LightPresets.BloomFor(LightPresets.Kind.Floodlight, 0.68f), Eps);
+            Assert.AreEqual(LightPresets.BloomForFitting(0.4f), LightPresets.BloomFor(LightPresets.Kind.Lightpost, 0.4f), Eps,
+                "every other lamp keeps its whole bloom");
+        }
+
+        [Test]
+        public void AStampedFlood_WearsTheHeadSizedGlow()
+        {
+            var go = new GameObject("floodHead") { hideFlags = HideFlags.HideAndDontSave };
+            try
+            {
+                var light = go.AddComponent<SceneLight>();
+                float head = LightPresets.For(LightPresets.Kind.Floodlight).Range * GlassLook.Current.FloodBloomShare;
+                LightPresets.Apply(light, LightPresets.Kind.Floodlight);
+                Assert.AreEqual(head, light.Range, Eps, "the archetype head, scaled once");
+                LightPresets.Apply(light, LightPresets.Kind.Floodlight);
+                Assert.AreEqual(head, light.Range, Eps, "a second stamp does not shrink it again");
+                LightPresets.ApplyFitting(light, LightPresets.Kind.Floodlight, 0.68f);
+                Assert.AreEqual(LightPresets.BloomFor(LightPresets.Kind.Floodlight, 0.68f), light.Range, Eps);
+            }
+            finally { Object.DestroyImmediate(go); }
+        }
+
         // ---- the slots ------------------------------------------------------------------------------
 
         private sealed class Rig : System.IDisposable
