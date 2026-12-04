@@ -276,6 +276,82 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsTrue(_body.simulated, "his body is his own again");
         }
 
+        /// <summary>His rig as a region's stand-in builds it: a body sprite, then the real player's deck rider
+        /// added by <see cref="HiddenHarbours.Player.DeckRiderVisual.EnsureOn"/>.</summary>
+        HiddenHarbours.Player.DeckRiderVisual DressThePlayer(out SpriteRenderer body)
+        {
+            var tex = new Texture2D(8, 16) { filterMode = FilterMode.Point };
+            _spawned.Add(tex);
+            Sprite sprite = Sprite.Create(tex, new Rect(0, 0, 8, 16), new Vector2(0.5f, 0f), 32f);
+            _spawned.Add(sprite);
+            body = _player.gameObject.AddComponent<SpriteRenderer>();
+            body.sprite = sprite;
+            body.sortingOrder = 10;   // the stand-in rig's fixed order, far under any hull
+            return HiddenHarbours.Player.DeckRiderVisual.EnsureOn(_player.gameObject);
+        }
+
+        void AssertHeIsDrawnOnHer(HiddenHarbours.Player.DeckRiderVisual rider, SpriteRenderer body, string when)
+        {
+            var drawn = rider.RiderTransform.GetComponent<SpriteRenderer>();
+            var group = _hull.GetComponent<UnityEngine.Rendering.SortingGroup>();
+            Assert.IsNotNull(group, $"{when}: her hull sorts as one group");
+            Assert.IsTrue(rider.IsCarried && rider.IsDrawing, $"{when}: his rider draws him");
+            Assert.IsTrue(drawn.enabled && drawn.gameObject.activeInHierarchy, $"{when}: a renderer for his body is on");
+            Assert.AreSame(body.sprite, drawn.sprite, $"{when}: it carries his own cell");
+            Assert.IsFalse(body.enabled, $"{when}: one figure, not two");
+            Assert.AreEqual(group.sortingLayerID, drawn.sortingLayerID, $"{when}: on her sorting layer");
+            Assert.Greater(drawn.sortingOrder, group.sortingOrder, $"{when}: drawn over her deck and cockpit sole");
+            // Under her house where it stands between him and the camera: her own geometry, per pixel. The hull
+            // holds his slot at his feet and hands back a non-empty fore-id range his shader discards against.
+            Assert.GreaterOrEqual(rider.DeckOccupantSlot, 0, $"{when}: her hull holds a deck slot for him");
+            Assert.Greater(rider.DeckOccluderId, 0f, $"{when}: her nearer geometry has an id to hide him behind");
+            Assert.GreaterOrEqual(rider.DeckOccluderIdTop, rider.DeckOccluderId, $"{when}: a non-empty hiding range");
+            Vector3 stand = rider.DeckStandRigLocal;
+            Vector2 deck = _ride.DeckLocalPosition;
+            Assert.That(Vector2.Distance(new Vector2(stand.x, stand.y), deck), Is.LessThan(OnDeckSlackMetres),
+                        $"{when}: his slot is where he stands");
+        }
+
+        [UnityTest]
+        public IEnumerator Riding_HeIsDrawnOverHerDeck_AndHiddenByHerHouse_OnPassageAndAtAPot()
+        {
+            HiddenHarbours.Player.DeckRiderVisual rider = DressThePlayer(out SpriteRenderer body);
+            _boats.Unbind(_def.Id);
+            Assert.IsTrue(_boats.TryBind(_def, _hull));
+            double berth = _today.DayStartSeconds + 5.0;
+            yield return At(berth);
+            EnsureDeck();
+            Assert.IsTrue(GameServices.CrewAboard.SignOnPlayer(_def.OwnerId, PlayerId).Allowed);
+            Assert.IsTrue(body.enabled && !rider.IsDrawing, "ashore his body draws and the rider is dark");
+
+            Assert.IsTrue(_ride.TryBoard(_def.Id));
+            yield return Until(() => _ride.IsAboard, "the hop aboard lands");
+            yield return null;
+            AssertHeIsDrawnOnHer(rider, body, "at the berth");
+
+            double passage = _today.DepartSeconds + 30.0;
+            yield return At(passage);
+            AssertHeIsDrawnOnHer(rider, body, "on passage");
+
+            int midPot = _today.PotCount / 2;
+            double hauling = (_today.HaulStart[midPot] + _today.HaulEnd[midPot]) * 0.5;
+            yield return At(hauling);
+            Assert.That(_today.PoseAt(hauling).Stage, Is.EqualTo(NpcPotBoatStage.Hauling));
+            AssertHeIsDrawnOnHer(rider, body, "at a hauling stop");
+            for (int i = 0; i < 30; i++) _ride.WalkTheDeck(Vector2.up, 0.1f);   // forward, toward her house
+            yield return null;
+            yield return null;
+            AssertHeIsDrawnOnHer(rider, body, "after walking forward to her house");
+
+            yield return At(_today.ReturnSeconds + 5.0);
+            Assert.IsTrue(_ride.TryStepAshore());
+            yield return Until(() => !_ride.IsRiding, "the hop ashore lands");
+            yield return null;
+            Assert.IsFalse(rider.IsCarried || rider.IsDrawing, "set down: the rider is dark");
+            Assert.IsTrue(body.enabled, "and his body draws again");
+            Assert.AreEqual(-1, rider.DeckOccupantSlot, "and her deck slot is given back");
+        }
+
         [UnityTest]
         public IEnumerator SignedOnButAshoreWhenSheLeaves_SheGoesWithoutHim()
         {

@@ -289,6 +289,9 @@ namespace HiddenHarbours.App
                 _body.linearVelocity = Vector2.zero;
             }
             KeepThePlayerHeld();
+            // His figure must be drawable on a hull: the travelled-in player is built with a deck rider, and a
+            // region's editor-only stand-in rig gets the same one here (a no-op on the real rig).
+            DeckRiderVisual.EnsureOn(_player.gameObject);
             _figure = CarriedFigure.Of(_player);
 
             BoatHullDef hullDef = _hull.Owner != null ? _hull.Owner.Boat : null;
