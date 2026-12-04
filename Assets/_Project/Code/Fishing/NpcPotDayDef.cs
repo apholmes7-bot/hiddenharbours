@@ -28,6 +28,11 @@ namespace HiddenHarbours.Fishing
         [Tooltip("The region scene this boat works from. The day runs only while that scene is loaded.")]
         public string RegionSceneName = "NineMileCreek";
 
+        [Tooltip("The open season she fishes under (one FishingSeasonDef: her water's own lobster season). On a " +
+                 "closed day she stays at her berth and her pots are ashore; on the first open day she carries " +
+                 "them out and sets them. Empty = she fishes every day of the year.")]
+        public FishingSeasonDef Season;
+
         [Tooltip("The pot she fishes: its soak, capacity, depth range, sprites and splash.")]
         public TrapDef Trap;
 
@@ -43,6 +48,25 @@ namespace HiddenHarbours.Fishing
 
         [Tooltip("Water the content test demands under her keel along the track at spring low.")]
         [Min(0f)] public float KeelClearanceMeters = 0.2f;
+
+        [Header("Swing mooring (off = she lies at her berth whenever she is not working)")]
+        [Tooltip("She rests on a swing mooring in clear water instead of at her berth, and comes alongside the berth " +
+                 "only to take a hand aboard before she casts off and to land her catch, then goes back to the mooring.")]
+        public bool LiesToMooring;
+
+        [Tooltip("Where her mooring holds her, world metres. The scene's moored boat lies here.")]
+        public Vector2 MooringPosition;
+
+        [Tooltip("Her bow's compass heading on the mooring (head to the stream).")]
+        public float MooringHeadingDegrees = 90f;
+
+        [Tooltip("Clock seconds she lies fast alongside her berth before she casts off: long enough for a hand to step aboard.")]
+        [Min(0f)] public float AlongsideBeforeDepartSeconds = 120f;
+
+        [Tooltip("Clock seconds she stays alongside past her longest landing (a crate of every grade up the ladder, " +
+                 "along the route and back), before she goes back to her mooring. The landing itself is measured from " +
+                 "the route, so moving the route never strands her walking the wharf.")]
+        [Min(0f)] public float AlongsideAfterLandingSeconds = 20f;
 
         [Header("Clock")]
         [Tooltip("The hour of the game day she casts off.")]
@@ -163,8 +187,17 @@ namespace HiddenHarbours.Fishing
         [Tooltip("How far over the side a returned animal is dropped, metres from the rail.")]
         [Min(0f)] public float ReturnOverTheSideMeters = 0.9f;
 
-        [Tooltip("Scale an animal's deck sprite is drawn at in her hand and in a crate, so it reads at its real size beside her.")]
+        [Tooltip("Draw the stowed catch as her crates standing on the sole (LandingCrateSprite, at the game's own pixel " +
+                 "size) instead of each animal laid in its crate (the catch art's lay sprite, also at the game's own size).")]
+        public bool StowAsCrates;
+
+        [Tooltip("NO LONGER READ: nothing on her deck is drawn rescaled (one pixel size on screen). The animal in her " +
+                 "hand is the catch art's held sheet at its own size, or nothing when the species has none. Kept so " +
+                 "existing assets load unchanged.")]
         [Range(0.05f, 2f)] public float CatchDrawScale = 0.4f;
+
+        [Tooltip("How far above the deck her hands are, metres: where an animal she holds is drawn on her drawn deck.")]
+        [Min(0f)] public float HandHeightMeters = 0.9f;
 
         [Tooltip("NO LONGER READ (ADR 0059 step 2): the catch takes the skipper's order, or the band's Y-sort " +
                  "at the boat's pivot when she has none (Core EffectSorting). Kept so existing assets load unchanged.")]

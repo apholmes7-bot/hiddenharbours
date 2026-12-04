@@ -26,5 +26,13 @@ namespace HiddenHarbours.Art
             Near(lowA, lowB) && Near(highA, highB);
 
         private static bool Near(float a, float b) => System.Math.Abs(a - b) <= SameFrameToleranceMetres;
+
+        /// <summary>
+        /// The run-up wash's part of the water shader's floor gate (<c>_WashFloorPainted</c>): does the floor in the
+        /// shallows read here, the rest of the gate (switch, detail, rect, column) already passed? Inside the wash band
+        /// (<paramref name="inWashBand"/> 1) with the dial at 1 the bed stays the painted bake, one flat tone of the wet
+        /// sand; the dial at 0, or outside the band, the floor reads as before. Change one, change BOTH in the same PR.
+        /// </summary>
+        public static bool ReadsFloor(float washFloorPainted, float inWashBand) => inWashBand * washFloorPainted < 0.5f;
     }
 }

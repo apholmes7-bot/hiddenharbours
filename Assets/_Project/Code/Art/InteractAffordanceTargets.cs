@@ -45,8 +45,30 @@ namespace HiddenHarbours.Art
             => where != null && player != null && where == player;
 
         /// <summary>
+        /// True when <paramref name="renderer"/> belongs to the player standing INSIDE the registrant
+        /// rather than to the registrant itself: the player is parented somewhere under
+        /// <paramref name="where"/> (aboard a boat whose root carries the fixture) and the renderer is
+        /// his. A registrant that is itself under the player (a carried bucket) keeps its own renderers.
+        /// </summary>
+        public static bool IsThePlayerAboard(SpriteRenderer renderer, Transform where, Transform player)
+        {
+            if (renderer == null || where == null || player == null) return false;
+            if (where.IsChildOf(player)) return false;
+            return player.IsChildOf(where) && renderer.transform.IsChildOf(player);
+        }
+
+        /// <summary>
         /// The renderer the highlight copies for a registrant at <paramref name="where"/>: the first one
-        /// under it that is drawn, or null. Null for a registrant on the player's own object.
+        /// under it that is drawn and is not the player's, or null. Null for a registrant on the player's
+        /// own object.
+        ///
+        /// <para><b>The player aboard is not the fixture (2026-12-03).</b> Standing on the St Peters
+        /// dory's deck, the player is parented under her root, and the ice box registered on that root
+        /// is the fixture on offer. The first drawn renderer under the root was his own
+        /// <c>SpriteShadow</c>, which carries a frame of the old body sheet: the lift copied it at his
+        /// plan position, so a pale figure stood on the water north of a hull the tide draws lower.
+        /// His renderers are skipped wherever he stands inside a registrant.</para>
+        ///
         /// <paramref name="scratch"/> is filled and cleared here, so nothing is allocated per call.
         /// </summary>
         public static SpriteRenderer Resolve(Transform where, Transform player, List<SpriteRenderer> scratch)
@@ -59,6 +81,7 @@ namespace HiddenHarbours.Art
             for (int i = 0; i < scratch.Count; i++)
             {
                 if (!IsDrawn(scratch[i])) continue;
+                if (IsThePlayerAboard(scratch[i], where, player)) continue;
                 found = scratch[i];
                 break;
             }
