@@ -505449,7 +505449,7 @@ GameObject:
   - component: {fileID: 779440259}
   - component: {fileID: 720444667}
   m_Layer: 0
-  m_Name: walk
+  m_Name: structure.nmc_creek_dock_1.walk
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -505490,6 +505490,8 @@ MonoBehaviour:
     width: 7
     height: 1.5
   _deckElevation: 2.79999995
+  _drawnLiftedByDeck: 1
+  _underside: {fileID: 11400000, guid: cb324355a29849c4a9a7501fc62e9044, type: 2}
 --- !u!1 &354422740
 GameObject:
   m_ObjectHideFlags: 0
@@ -505501,7 +505503,7 @@ GameObject:
   - component: {fileID: 1175735579}
   - component: {fileID: 1736750078}
   m_Layer: 0
-  m_Name: walk
+  m_Name: structure.nmc_creek_dock_2.walk
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -505542,6 +505544,8 @@ MonoBehaviour:
     width: 7
     height: 1.5
   _deckElevation: 2.79999995
+  _drawnLiftedByDeck: 1
+  _underside: {fileID: 11400000, guid: cb324355a29849c4a9a7501fc62e9044, type: 2}
 --- !u!1 &146007024
 GameObject:
   m_ObjectHideFlags: 0
@@ -505553,7 +505557,7 @@ GameObject:
   - component: {fileID: 1578734184}
   - component: {fileID: 274041411}
   m_Layer: 0
-  m_Name: walk
+  m_Name: structure.nmc_creek_dock_3.walk
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -505594,6 +505598,8 @@ MonoBehaviour:
     width: 7
     height: 1.5
   _deckElevation: 2.79999995
+  _drawnLiftedByDeck: 1
+  _underside: {fileID: 11400000, guid: cb324355a29849c4a9a7501fc62e9044, type: 2}
 --- !u!1 &1443576064
 GameObject:
   m_ObjectHideFlags: 0
@@ -505605,7 +505611,7 @@ GameObject:
   - component: {fileID: 1156417450}
   - component: {fileID: 1866188714}
   m_Layer: 0
-  m_Name: walk
+  m_Name: structure.nmc_creek_dock_4.walk
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -505646,6 +505652,8 @@ MonoBehaviour:
     width: 7
     height: 1.5
   _deckElevation: 2.79999995
+  _drawnLiftedByDeck: 1
+  _underside: {fileID: 11400000, guid: cb324355a29849c4a9a7501fc62e9044, type: 2}
 --- !u!1 &1484651051
 GameObject:
   m_ObjectHideFlags: 0
@@ -505657,7 +505665,7 @@ GameObject:
   - component: {fileID: 1694152497}
   - component: {fileID: 1639556951}
   m_Layer: 0
-  m_Name: walk
+  m_Name: structure.nmc_creek_dock_5.walk
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -505698,6 +505706,8 @@ MonoBehaviour:
     width: 7
     height: 1.5
   _deckElevation: 2.79999995
+  _drawnLiftedByDeck: 1
+  _underside: {fileID: 11400000, guid: cb324355a29849c4a9a7501fc62e9044, type: 2}
 --- !u!1 &863674529
 GameObject:
   m_ObjectHideFlags: 0
@@ -505709,7 +505719,7 @@ GameObject:
   - component: {fileID: 1917164728}
   - component: {fileID: 1958766321}
   m_Layer: 0
-  m_Name: walk
+  m_Name: structure.nmc_creek_dock_6.walk
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -505750,6 +505760,8 @@ MonoBehaviour:
     width: 7
     height: 1.5
   _deckElevation: 2.79999995
+  _drawnLiftedByDeck: 1
+  _underside: {fileID: 11400000, guid: cb324355a29849c4a9a7501fc62e9044, type: 2}
 --- !u!1 &1689509689
 GameObject:
   m_ObjectHideFlags: 0
@@ -505761,7 +505773,7 @@ GameObject:
   - component: {fileID: 1178031378}
   - component: {fileID: 1609813278}
   m_Layer: 0
-  m_Name: walk
+  m_Name: structure.nmc_creek_dock_7.walk
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -505802,6 +505814,8 @@ MonoBehaviour:
     width: 7
     height: 1.5
   _deckElevation: 2.79999995
+  _drawnLiftedByDeck: 1
+  _underside: {fileID: 11400000, guid: cb324355a29849c4a9a7501fc62e9044, type: 2}
 --- !u!1 &1190543398
 GameObject:
   m_ObjectHideFlags: 0
