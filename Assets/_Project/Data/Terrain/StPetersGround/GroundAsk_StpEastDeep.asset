@@ -13,21 +13,25 @@ MonoBehaviour:
   m_Name: GroundAsk_StpEastDeep
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.GroundAskDef
   Id: ground.stp_east_deep
-  DisplayName: 'The Deep east of the island'
+  DisplayName: 'The shelf east of the island'
   Source: 1
   Kind: 6
   Retired: 0
   IssueBoxes: []
   RetirementWhy:
-  Rule: 'Deepen seabed (owner, 2026-12-04): the open floor east of the island falls away from the shelf into a deep of
-    12 m, so a lobster pot (3 m at the least) has ground at the spring low. Only open water at or under the old floor
-    moves, and only down: the harbour, the slip, the approach cut, the beaches, the flats and the creek mouths stand
-    above it and are never read. The fall starts 8 m out from the nearest shallower ground and reaches the floor 35 m
-    out, its edge wandering 7 m; it fades out inside an ellipse that stops short of the east door and the region''s
-    edges (the plan''s 20 m edge keep and its 6 m feather), so every seam keeps the 4 m floor, outside a held circle
-    over the approach cut, and 36 m clear of the
-    entrance fairway (its half width, the keep''s margin and its feather), so the arrival route reads as it did;
-    beyond those two holds the deep comes in over 8 m.'
+  Rule: 'Deepen seabed (owner, 2026-12-04): east and south-east of the island the open floor falls away into a shelf,
+    so a lobster pot (3 m at the least) has ground at the spring low. Only open water at or under the old floor moves,
+    and only down: the harbour, the slip, the approach cut, the beaches, the flats and the creek mouths stand above it
+    and are never read. The shelf leaves the shore 9 m out (wandering 10 m) and settles 3.6 m under the old floor with
+    a 26 m e-folding run, so most of it lies 5 to 8 m deep, with broad relief, a few deeper holes and a few rocky rises.
+    It shoals back out about 135 m from the shore along a wandering line, fading over 40 m, and around the island''s
+    north and west, and rises at up to a 0.28 bank from a line 0 to 2 m inside the window''s edges (the plan''s 20 m
+    edge keep and its 6 m feather) so every seam keeps the 4 m floor and the island fisher''s pot string reaches 341 m
+    east. Nothing moves within 36 m of the entrance fairway (its half width, the keep''s margin and its feather) or
+    within the held circle over the approach cut; both holds bulge outward by up to 18 m, and beyond them the floor
+    falls no faster than a wandering 0.15 to 0.45 bank. Every bank comes in from level (over 3 m at the holds, 12 m at
+    the edges), because the water steers its swell up any slope it finds at shallow depth and drew a pale line along
+    the hard foot of the first, steeper deep.'
   Package:
   GroundFileSha256:
   Scene:
@@ -48,8 +52,8 @@ MonoBehaviour:
   - {x: 211, y: -0.26654786}
   LineOf:
   LineSource: StPetersNavMarks.Entrance.Waypoints
-  WindowMin: {x: 190, y: -234}
-  WindowMax: {x: 354, y: 215}
+  WindowMin: {x: -60, y: -234}
+  WindowMax: {x: 354, y: 234}
   ShoreYScaleDeg: 40
   SampleStep: 0.05
   SampleRunOut: 6
@@ -78,15 +82,24 @@ MonoBehaviour:
   BedFade: {x: 4, y: 2}
   BedFloor: 0.35
   BedDryAbove: 2.2
-  Seed: 9301
+  Seed: 9401
   BedShallowTo: 1
   BedBraid: {x: 0, y: 0, z: 0, w: 0}
   BedBraidOffset: 0
   BedDamp: {x: 0, y: 0}
   BedDampZone: ripple
   DeepFloor: -12
-  DeepRun: {x: 8, y: 35}
-  DeepFade: 35
-  DeepWander: {x: 7, y: 40}
+  DeepShelf: 3.6
+  DeepRun: {x: 9, y: 26, z: 10}
+  DeepWander: {x: 10, y: 70}
+  DeepOuter: {x: 135, y: 30, z: 90, w: 40}
+  DeepSector: {x: -30, y: -0.2, z: 0.5, w: 0.35}
+  DeepSectorCentre: {x: 130, y: 0, z: 80}
+  DeepRelief: {x: 1.2, y: 55}
+  DeepHoles: {x: 6, y: 40, z: 0.3, w: 0.35}
+  DeepRises: {x: 2, y: 22, z: 0.35, w: 0.45}
   DeepHoldHalfWidth: 36
-  DeepHoldFade: 8
+  DeepHoldWander: {x: 18, y: 60}
+  DeepHoldBank: {x: 0.15, y: 0.45, z: 50, w: 3}
+  DeepEdge: {x: 2, y: 0.28, z: 45, w: 12}
+  DeepBlend: 0.8

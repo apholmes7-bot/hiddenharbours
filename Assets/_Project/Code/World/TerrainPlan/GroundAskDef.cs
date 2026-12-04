@@ -189,18 +189,47 @@ namespace HiddenHarbours.World
         [Tooltip("The ground zone damp sand beside the thread is painted (a TerrainPlanZones name). Only plain sand is repainted.")]
         public string BedDampZone = "ripple";
 
-        [Header("OffshoreDeep: open water deepened offshore, never raised (reads WindowMin/Max, Level, Centre/Reach, Seed)")]
-        [Tooltip("The floor the deep falls to (m). Only open water, ground at or under Level, is deepened, and never below this.")]
+        [Header("OffshoreDeep: a shelf deepened offshore, never raised (reads WindowMin/Max, Level, Centre/Reach, Line, Seed)")]
+        [Tooltip("The deepest the shelf may go (m). Only open water, ground at or under Level, is deepened, and never below this.")]
         public float DeepFloor = -12f;
-        [Tooltip("The fall starts x m from the nearest ground standing above Level and reaches DeepFloor y m out (smoothstep between).")]
-        public Vector2 DeepRun = new Vector2(8f, 55f);
-        [Tooltip("The deep fades in over this many metres inside the ellipse WindowMin..WindowMax bounds, and outside the held circle.")]
-        public float DeepFade = 35f;
-        [Tooltip("The distance to the shore wanders by up to x m over a wavelength of y m (seeded by Seed): a ragged shelf edge. x 0: none.")]
-        public Vector2 DeepWander = new Vector2(7f, 40f);
-        [Tooltip("Within this many metres of the ask's Line (a fairway: the arrival route the harbour holds) nothing deepens; the deep fades in over DeepFade beyond it. 0, or no Line: none.")]
+        [Tooltip("How far under Level the shelf settles offshore (m), before its relief, holes and rises.")]
+        public float DeepShelf = 3.5f;
+        [Tooltip("The shelf leaves the shore x m out from the nearest ground standing above Level, falls toward DeepShelf with an " +
+                 "e-folding run of y m, and eases in over its first z m (no kink at its edge).")]
+        public Vector3 DeepRun = new Vector3(9f, 26f, 10f);
+        [Tooltip("The distance to the shore wanders by x m over a wavelength of y m (seeded by Seed): a ragged shelf edge. x 0: none.")]
+        public Vector2 DeepWander = new Vector2(10f, 70f);
+        [Tooltip("The shelf's offshore limit: it shoals back out x m from the shore, the limit wandering by y m over a wavelength of " +
+                 "z m, over w m. x 0: no limit.")]
+        public Vector4 DeepOuter;
+        [Tooltip("The shelf lies toward one side of the island: seen from DeepSectorCentre, it is whole within the bearing x° " +
+                 "(east 0, north 90) where the cosine of the angle off it is at least z, and gone where it is under y; that cosine " +
+                 "wanders by w. y = z: everywhere.")]
+        public Vector4 DeepSector;
+        [Tooltip("The point the sector's bearing is read from (world units), and the wavelength (m) of its wander in z.")]
+        public Vector3 DeepSectorCentre;
+        [Tooltip("The shelf's broad relief: x m up and down over a wavelength of y m. x 0: none.")]
+        public Vector2 DeepRelief;
+        [Tooltip("A few deeper holes: x m more where the seeded field over a wavelength of y m rises past z, coming in over w " +
+                 "(field units). x 0: none.")]
+        public Vector4 DeepHoles;
+        [Tooltip("A few rocky rises: x m less where the seeded field over a wavelength of y m rises past z, coming in over w. x 0: none.")]
+        public Vector4 DeepRises;
+        [Tooltip("Within this many metres of the ask's Line (a fairway: the arrival route the harbour holds) nothing deepens. " +
+                 "0, or no Line: none.")]
         public float DeepHoldHalfWidth;
-        [Tooltip("The deep fades in over this many metres beyond the held circle and the fairway hold. 0: DeepFade.")]
-        public float DeepHoldFade;
+        [Tooltip("The fairway hold and the held circle bulge outward by up to x m over a wavelength of y m (never inward), so " +
+                 "their edges read as a bar, not a line.")]
+        public Vector2 DeepHoldWander;
+        [Tooltip("Beyond the fairway hold and the held circle the shelf may fall no faster than a bank of x to y (m per m), the " +
+                 "slope wandering between them over z m and coming in from level over the first w m (0: at once), so the bank " +
+                 "has no hard foot.")]
+        public Vector4 DeepHoldBank = new Vector4(0.1f, 0.4f, 50f, 0f);
+        [Tooltip("Inside the window's edges the shelf rises back to Level no steeper than y (m per m), the edge held in by 0 to x m " +
+                 "over a wavelength of z m and the slope coming in from level over the first w m (0: at once): the seams keep the " +
+                 "old floor.")]
+        public Vector4 DeepEdge = new Vector4(20f, 0.1f, 70f, 0f);
+        [Tooltip("The width (m) of the smooth minimum that joins the shelf to its banks: no crease where they meet.")]
+        public float DeepBlend = 0.8f;
     }
 }

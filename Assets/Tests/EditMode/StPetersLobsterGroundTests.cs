@@ -14,14 +14,17 @@ namespace HiddenHarbours.Tests.EditMode
     /// <summary>
     /// <b>ST PETERS HAS LOBSTER GROUND</b> (owner, 2026-12-04: "Deepen seabed"). The painted seabed bottomed out at −4 m, so at
     /// a spring low every St Peters water was 1.8 m deep and no lobster pot (3 m at the least) could be set. The game's ask
-    /// <c>ground.stp_east_deep</c> lets the open floor east of the island fall away into a deep of 12 m. This fixture pins:
+    /// <c>ground.stp_east_deep</c> lets the open floor east and south-east of the island fall away into a shelf, mostly 5 to 8 m
+    /// deep with a few holes and rises, never under 12 m. This fixture pins:
     /// <list type="number">
-    /// <item>the deep holds a dozen pots or more, legal at the spring low, in the named lobster ground east of the island;</item>
+    /// <item>the shelf holds a dozen pots or more, legal at the spring low, in the named lobster ground east of the island, and
+    /// 20,000 m² or more in all; most of it is mid-depth, the holes are few, and it falls gently; the fisher's pot line off the
+    /// south ground is legal;</item>
     /// <item>the first week's ground did not move: the harbour, the slip, the approach, the pocket, the beaches, the flats and the
     /// crossing read what they read on main, and the ask only ever lowered cells that stood at or under the old floor;</item>
     /// <item>every seam keeps the 4 m floor: nothing moved near the region's edges or the east door;</item>
-    /// <item>the ask is a pure function of the ground: the same twice, never raising, never touching the shore, the held circle
-    /// or anything outside its ellipse, its distances exact.</item>
+    /// <item>the ask is a pure function of the ground: the same twice, never raising, never touching the shore, the held circle,
+    /// the fairway or anything outside its window, its sector or its offshore limit, its distances exact.</item>
     /// </list>
     /// </summary>
     public class StPetersLobsterGroundTests
@@ -43,6 +46,35 @@ namespace HiddenHarbours.Tests.EditMode
 
         /// <summary>A re-encode of the same metres at the new range rounds within half a code of either range (m).</summary>
         const float SameGround = 1e-3f;
+
+        /// <summary>The owner's floor for the whole shelf's pot-legal water at the spring low (m²).</summary>
+        const int MinimumLegalSquareMetres = 20000;
+
+        /// <summary>Mid-depth: a bed no deeper than this (m), 5 to 8 m of water at mean tide. Most of the lobster ground is.</summary>
+        const float MidBedDeepest = -8f;
+        const float MidShare = 0.6f;
+
+        /// <summary>A hole: a bed deeper than this (m). The shelf has a few, never a floor of them.</summary>
+        const float HoleBed = -9f;
+        const float HoleShare = 0.1f;
+
+        /// <summary>
+        /// The deepened floor's slope (m per m): its median where the bed crosses the pot depth (within
+        /// <see cref="PotDepthBand"/>), and its 99th percentile over every deepened cell. A shelf, not a wall: the 3.6 m
+        /// step this ask replaced read 0.17 and 1.3, and drew a pale line along its rim at the spring low.
+        /// </summary>
+        const double GentleRimSlope = 0.12;
+        const double GentleSlope99 = 1.0;
+        const double PotDepthBand = 0.25;
+
+        /// <summary>
+        /// An island fisher's string of pots off the south ground (StpLandryMoniquePotDay): the first, the step east, the
+        /// count, and how far each day's set may lie further along the string.
+        /// </summary>
+        static readonly Vector2 FisherFirstPot = new Vector2(268f, -40f);
+        const float FisherPotStepMetres = 14f;
+        const int FisherPots = 6;
+        const float FisherDailyShiftMetres = 3f;
 
         // Main's ground before the deep (e963395d), read from the committed R16 map at texel centres outside Unity.
         static readonly (string Name, float X, float Y, float Elevation)[] MainGround =
@@ -149,16 +181,71 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void TheDeep_FallsToTwelveMetres_AndNoFurther()
+        public void TheShelf_IsMostlyMidDepth_WithAFewHoles_AndNoDeeperThanItsFloor()
         {
-            float deepest = float.PositiveInfinity;
-            for (float y = LobsterGround.yMin; y <= LobsterGround.yMax; y += 2f)
-            for (float x = LobsterGround.xMin; x <= LobsterGround.xMax; x += 2f)
-                deepest = Mathf.Min(deepest, _map.Field.ElevationAt(new Vector2(x, y)));
             var ask = Ask();
-            Assert.AreEqual(ask.DeepFloor, deepest, 0.05f, "the deep reaches its floor inside the lobster ground");
-            Assert.GreaterOrEqual(deepest, _map.MinElevation, "the deep fits the map's range");
-            Assert.LessOrEqual(_map.MinElevation, ask.DeepFloor, "the map's range reaches the deep's floor");
+            int legal = 0, mid = 0, moved = 0, holes = 0;
+            float deepest = float.PositiveInfinity;
+            for (float y = ask.WindowMin.y + 0.5f; y < ask.WindowMax.y; y += 1f)
+            for (float x = ask.WindowMin.x + 0.5f; x < ask.WindowMax.x; x += 1f)
+            {
+                var p = new Vector2(x, y);
+                float bed = _map.Field.ElevationAt(p);
+                deepest = Mathf.Min(deepest, bed);
+                if (bed < StPetersBuilder.DeepHarbourElevation - SameGround) moved++;
+                if (bed < HoleBed) holes++;
+                if (!PotLegalAtSpringLow(p)) continue;
+                legal++;
+                if (bed >= MidBedDeepest) mid++;
+            }
+            TestContext.WriteLine($"{AskId}: {moved} m² deepened, {legal} m² pot-legal at the spring low, {mid} of them on a bed no deeper than " +
+                                  $"{MidBedDeepest} m, {holes} m² deeper than {HoleBed} m; the deepest {deepest:0.00} m");
+            Assert.GreaterOrEqual(legal, MinimumLegalSquareMetres, "the shelf's pot-legal water at the spring low");
+            Assert.GreaterOrEqual(mid, MidShare * legal, $"most of the lobster ground is mid-depth (a bed no deeper than {MidBedDeepest} m)");
+            Assert.Greater(holes, 0, $"the shelf has a few holes deeper than {HoleBed} m");
+            Assert.LessOrEqual(holes, HoleShare * moved, "the holes are a few, not a floor");
+            Assert.GreaterOrEqual(deepest, ask.DeepFloor - SameGround, "the shelf never goes under its floor");
+            Assert.LessOrEqual(_map.MinElevation, ask.DeepFloor, "the map's range reaches the shelf's floor");
+        }
+
+        [Test]
+        public void TheShelf_FallsGently()
+        {
+            var plan = StPetersTerrainPlan.LoadPlan();
+            var imp = StPetersTerrainPlan.Import(plan);
+            var rec = imp.Asks.Single(a => a.Id == AskId);
+            var g = imp.Grid;
+            double potBed = _springLow - _minSoak;
+            var slopes = new List<double>();
+            var rim = new List<double>();
+            foreach (int i in rec.Changed)
+            {
+                int r = i / g.W, c = i % g.W;
+                if (r == 0 || c == 0 || r == g.H - 1 || c == g.W - 1) continue;
+                double sx = (imp.E[i + 1] - imp.E[i - 1]) / (2 * g.Mpp), sy = (imp.E[i + g.W] - imp.E[i - g.W]) / (2 * g.Mpp);
+                double slope = Math.Sqrt(sx * sx + sy * sy);
+                slopes.Add(slope);
+                if (Math.Abs(imp.E[i] - potBed) < PotDepthBand) rim.Add(slope);
+            }
+            slopes.Sort();
+            rim.Sort();
+            Assert.IsNotEmpty(rim, "the shelf crosses the pot depth somewhere");
+            double p99 = slopes[(int)(0.99 * (slopes.Count - 1))], rimMedian = rim[rim.Count / 2];
+            TestContext.WriteLine($"{AskId}: slope over {slopes.Count} deepened cells, median {slopes[slopes.Count / 2]:0.000}, 99th percentile {p99:0.000}, " +
+                                  $"steepest {slopes[slopes.Count - 1]:0.000}; median {rimMedian:0.000} over {rim.Count} cells where the bed crosses {potBed:0.00} m");
+            Assert.LessOrEqual(rimMedian, GentleRimSlope, "the shelf falls gently through the pot depth: no rim where pot ground begins");
+            Assert.LessOrEqual(p99, GentleSlope99, "the shelf falls gently: no wall anywhere it deepened");
+        }
+
+        [Test]
+        public void TheSouthGround_ReachesTheFisherPotLine()
+        {
+            for (int k = 0; k < FisherPots; k++)
+            for (float shift = 0f; shift <= FisherDailyShiftMetres; shift += 0.5f)
+            {
+                var p = FisherFirstPot + new Vector2(k * FisherPotStepMetres + shift, 0f);
+                Assert.IsTrue(PotLegalAtSpringLow(p), $"pot {k} at {p} has {_springLow - _map.Field.ElevationAt(p):0.00} m of water at the spring low");
+            }
         }
 
         // ---- 2: the first week's ground stands as it was -------------------------------------------------------------------
@@ -267,7 +354,9 @@ namespace HiddenHarbours.Tests.EditMode
         {
             Id = "ground.test_deep", Source = GroundAskSource.Game, Kind = GroundAskKind.OffshoreDeep,
             WinX0 = 2, WinY0 = 2, WinX1 = 78, WinY1 = 58, Level = -3.99, CentreX = 70, CentreY = 30, Reach = 5,
-            DeepFloor = -12, DeepFrom = 4, DeepTo = 20, DeepFade = 6, DeepWander = 2, DeepWanderLambda = 15, Seed = 77,
+            DeepFloor = -12, DeepShelf = 9, DeepFrom = 4, DeepEFold = 3, DeepOnset = 2, DeepWander = 2, DeepWanderLambda = 15, Seed = 77,
+            DeepReliefAmp = 0.5, DeepReliefLambda = 20, DeepHoldWander = 2, DeepHoldLambda = 10,
+            DeepBankMin = 0.5, DeepBankMax = 1, DeepBankLambda = 10, DeepBankRamp = 1, DeepEdgeIn = 1, DeepEdgeBank = 2, DeepEdgeLambda = 10, DeepEdgeRamp = 1, DeepBlend = 0.5,
         };
 
         static GroundFileImport.Result Import(Func<int, int, double> ground, GroundFileImport.Ask ask)
@@ -285,7 +374,7 @@ namespace HiddenHarbours.Tests.EditMode
         static double Island(int r, int c) => c < 20 ? 2.0 : -4.0;
 
         [Test]
-        public void TheRule_IsPure_NeverRaises_AndKeepsTheShoreTheCircleAndTheEllipse()
+        public void TheRule_IsPure_NeverRaises_AndKeepsTheShoreTheCircleAndTheWindow()
         {
             var a = Import(Island, DeepAsk());
             var b = Import(Island, DeepAsk());
@@ -301,14 +390,32 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.LessOrEqual(a.E[i], before, $"raised at ({x}, {y})");
                 if (before > -3.99) Assert.AreEqual(before, a.E[i], $"the shore moved at ({x}, {y})");
                 if (Math.Sqrt((x - 70) * (x - 70) + (y - 30) * (y - 30)) <= 5) Assert.AreEqual(before, a.E[i], $"the held circle moved at ({x}, {y})");
-                double ux = (x - 40) / 38, uy = (y - 30) / 28;
-                if (ux * ux + uy * uy >= 1) Assert.AreEqual(before, a.E[i], $"outside the ellipse moved at ({x}, {y})");
+                if (x <= 2 || x >= 78 || y <= 2 || y >= 58) Assert.AreEqual(before, a.E[i], $"outside the window moved at ({x}, {y})");
                 Assert.GreaterOrEqual(a.E[i], -12.0, $"below the floor at ({x}, {y})");
                 if (a.E[i] < before) lowered++;
             }
             Assert.Greater(lowered, 0, "the deep lowered nothing");
             Assert.AreEqual(lowered, a.Asks[0].Cells, "the record counts the cells it lowered");
             Assert.LessOrEqual(a.E[g.RowOf(30) * g.W + g.ColOf(45)], -11.9, "far from the shore and the edges the floor is reached");
+        }
+
+        [Test]
+        public void TheRule_KeepsToItsSectorAndItsOffshoreLimit()
+        {
+            var ask = DeepAsk();
+            ask.DeepSectorX = 30; ask.DeepSectorY = 30; ask.DeepSectorBearing = 0; ask.DeepSectorNone = 0; ask.DeepSectorFull = 0.5;
+            ask.DeepOuterReach = 30; ask.DeepOuterFade = 5;
+            var a = Import(Island, ask);
+            var g = a.Grid;
+            int lowered = 0;
+            for (int i = 0; i < g.Count; i++)
+            {
+                double x = g.XG(i % g.W), y = g.YG(i / g.W);
+                if (x <= 30) Assert.AreEqual(a.Base[i], a.E[i], $"behind the sector's bearing moved at ({x}, {y})");
+                if (x - 19.5 >= 30) Assert.AreEqual(a.Base[i], a.E[i], $"past the offshore limit moved at ({x}, {y})");
+                if (a.E[i] < a.Base[i]) lowered++;
+            }
+            Assert.Greater(lowered, 0, "the deep lowered nothing inside its sector and limit");
         }
 
         [Test]

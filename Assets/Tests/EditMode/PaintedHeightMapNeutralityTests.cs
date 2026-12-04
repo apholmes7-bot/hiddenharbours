@@ -343,7 +343,7 @@ namespace HiddenHarbours.Tests.EditMode
                         // independent PNG decode, little-endian R16, bottom row first; equals the manifest's height
                         // values. The beds move 9,853 texels, none inside the north cut; the 1e-5 m decode bar stands.
                         // Then ground.stp_east_deep (owner, 2026-12-04): the open floor east of the island falls to -12 m, and the range widens to -13..12 m.
-                        CodesSha256 = "3dd1e0407709e88ba8c66e5527abe0e92237163cb2c23b36f150ee4dbf4d8d94",
+                        CodesSha256 = "9ace80e6c8b0906ee85e7997015ce061b2a6c6f98b4972754399586eb96fde99",
                     };
                 case "NineMileCreek":
                     return new CommittedMap

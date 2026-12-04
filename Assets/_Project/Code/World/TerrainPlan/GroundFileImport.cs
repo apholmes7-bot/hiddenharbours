@@ -84,9 +84,16 @@ namespace HiddenHarbours.World
             public double ShallowTo = 1, BraidMid, BraidLength, BraidHeight, BraidHalf, BraidOffset;
             public int RunOutFrom = -1;
 
-            // an offshore deep: its floor, where its fall starts and ends, its fade, and its wander (reads the window, the
-            // level, the centre and reach as its held circle, and the seed)
-            public double DeepFloor, DeepFrom, DeepTo, DeepFade, DeepWander, DeepWanderLambda, DeepHoldHalfWidth, DeepHoldFade;
+            // an offshore deep (a shelf): its floor and settled depth, its run off the shore and its wander, its offshore limit,
+            // its sector, its relief, holes and rises, its fairway hold and banks, its edge and its blend (reads the window, the
+            // level, the centre and reach as its held circle, the line as its fairway, and the seed)
+            public double DeepFloor, DeepShelf, DeepFrom, DeepEFold, DeepOnset, DeepWander, DeepWanderLambda;
+            public double DeepOuterReach, DeepOuterWander, DeepOuterLambda, DeepOuterFade;
+            public double DeepSectorBearing, DeepSectorNone, DeepSectorFull, DeepSectorWander, DeepSectorX, DeepSectorY, DeepSectorLambda;
+            public double DeepReliefAmp, DeepReliefLambda, DeepHoleAmp, DeepHoleLambda, DeepHoleFrom, DeepHoleOver;
+            public double DeepRiseAmp, DeepRiseLambda, DeepRiseFrom, DeepRiseOver;
+            public double DeepHoldHalfWidth, DeepHoldWander, DeepHoldLambda, DeepBankMin, DeepBankMax, DeepBankLambda, DeepBankRamp;
+            public double DeepEdgeIn, DeepEdgeBank, DeepEdgeLambda, DeepEdgeRamp, DeepBlend;
         }
 
         /// <summary>What one ask did: the cells it laid (a patch) or changed (the game's), and its largest raise and cut.</summary>
@@ -218,8 +225,17 @@ namespace HiddenHarbours.World
                 Wander = Num(d.BedWander.x), WanderLambda = Num(d.BedWander.y), FadeIn = Num(d.BedFade.x), FadeOut = Num(d.BedFade.y), Floor = Num(d.BedFloor), DryAbove = Num(d.BedDryAbove), Seed = d.Seed,
                 ShallowTo = Num(d.BedShallowTo), BraidMid = Num(d.BedBraid.x), BraidLength = Num(d.BedBraid.y), BraidHeight = Num(d.BedBraid.z),
                 BraidHalf = Num(d.BedBraid.w), BraidOffset = Num(d.BedBraidOffset),
-                DeepFloor = Num(d.DeepFloor), DeepFrom = Num(d.DeepRun.x), DeepTo = Num(d.DeepRun.y), DeepFade = Num(d.DeepFade),
-                DeepWander = Num(d.DeepWander.x), DeepWanderLambda = Num(d.DeepWander.y), DeepHoldHalfWidth = Num(d.DeepHoldHalfWidth), DeepHoldFade = Num(d.DeepHoldFade),
+                DeepFloor = Num(d.DeepFloor), DeepShelf = Num(d.DeepShelf), DeepFrom = Num(d.DeepRun.x), DeepEFold = Num(d.DeepRun.y), DeepOnset = Num(d.DeepRun.z),
+                DeepWander = Num(d.DeepWander.x), DeepWanderLambda = Num(d.DeepWander.y),
+                DeepOuterReach = Num(d.DeepOuter.x), DeepOuterWander = Num(d.DeepOuter.y), DeepOuterLambda = Num(d.DeepOuter.z), DeepOuterFade = Num(d.DeepOuter.w),
+                DeepSectorBearing = Num(d.DeepSector.x), DeepSectorNone = Num(d.DeepSector.y), DeepSectorFull = Num(d.DeepSector.z), DeepSectorWander = Num(d.DeepSector.w),
+                DeepSectorX = Num(d.DeepSectorCentre.x), DeepSectorY = Num(d.DeepSectorCentre.y), DeepSectorLambda = Num(d.DeepSectorCentre.z),
+                DeepReliefAmp = Num(d.DeepRelief.x), DeepReliefLambda = Num(d.DeepRelief.y),
+                DeepHoleAmp = Num(d.DeepHoles.x), DeepHoleLambda = Num(d.DeepHoles.y), DeepHoleFrom = Num(d.DeepHoles.z), DeepHoleOver = Num(d.DeepHoles.w),
+                DeepRiseAmp = Num(d.DeepRises.x), DeepRiseLambda = Num(d.DeepRises.y), DeepRiseFrom = Num(d.DeepRises.z), DeepRiseOver = Num(d.DeepRises.w),
+                DeepHoldHalfWidth = Num(d.DeepHoldHalfWidth), DeepHoldWander = Num(d.DeepHoldWander.x), DeepHoldLambda = Num(d.DeepHoldWander.y),
+                DeepBankMin = Num(d.DeepHoldBank.x), DeepBankMax = Num(d.DeepHoldBank.y), DeepBankLambda = Num(d.DeepHoldBank.z), DeepBankRamp = Num(d.DeepHoldBank.w),
+                DeepEdgeIn = Num(d.DeepEdge.x), DeepEdgeBank = Num(d.DeepEdge.y), DeepEdgeLambda = Num(d.DeepEdge.z), DeepEdgeRamp = Num(d.DeepEdge.w), DeepBlend = Num(d.DeepBlend),
             };
             if (d.Kind == GroundAskKind.BrookBed && d.Stream != null && d.Stream.Points != null && d.Stream.Points.Length > 0)
                 a.RunOutFrom = Math.Max(0, d.Stream.Points.Length - 1 - Math.Max(0, d.FromStation));
@@ -634,61 +650,108 @@ namespace HiddenHarbours.World
             }
         }
 
-        // ---- an offshore deep: the floor falling away from the shore ---------------------------------------------------
+        // ---- an offshore deep: a shelf falling away from the shore ------------------------------------------------------
+
+        // The seeded fields an offshore deep reads, each its own: the ask's seed plus one of these.
+        const int DeepSaltWander = 0, DeepSaltRelief = 11, DeepSaltHoles = 23, DeepSaltRises = 37, DeepSaltHold = 53,
+                  DeepSaltCircle = 59, DeepSaltBank = 61, DeepSaltEdge = 67, DeepSaltOuter = 71, DeepSaltSector = 79;
 
         /// <summary>
-        /// Open water deepened offshore, never raised. A cell is open water when it stands at or under the ask's
-        /// <see cref="Ask.Level"/>; every other cell is the shore. Each open cell inside the ellipse the window bounds moves
-        /// toward <see cref="Ask.DeepFloor"/> by w = Ss(the ellipse's inside depth / fade) × Ss(the held circle's outside
-        /// distance / hold fade) × Ss((its distance to the Line − the fairway hold) / hold fade, when the ask holds a fairway)
-        /// × Ss((d − from) / (to − from)), d its distance to the nearest shore cell (the whole map's, read
-        /// before the ask moves anything) plus the seeded wander. A shore cell is never touched, nor a cell already at or under
-        /// the floor, so the ask cannot reach the harbour, a flat, a beach or a creek: only the floor that was already open sea.
-        /// The order cells are visited in cannot matter: the distances are read first and an open cell stays open.
+        /// Open water deepened offshore into a shelf, never raised. A cell is open water when it stands at or under the ask's
+        /// <see cref="Ask.Level"/>; every other cell is the shore. Each open cell inside the window is lowered to
+        /// Level − D, never under <see cref="Ask.DeepFloor"/>, where D is built from its distance d to the nearest shore cell
+        /// (the whole map's, read before the ask moves anything) wandered by a seeded field:
+        /// <list type="number">
+        /// <item>the shelf: (1 − exp(−s / e-fold)) × Ss(s / onset) × (DeepShelf + relief + holes − rises), s = d − from;</item>
+        /// <item>its offshore limit: × Ss((reach + wander − d) / fade), a coast-following line that wanders;</item>
+        /// <item>its sector: × Ss((cos(bearing off the sector's axis) + wander − none) / (full − none));</item>
+        /// <item>its banks: no deeper than a seeded slope times the distance past the fairway hold and the held circle (each
+        /// bulging outward by a seeded wander), nor than the edge slope times the distance inside the window's edges (held in
+        /// by a seeded wander), each run ramped so its slope comes in from level (no hard foot for the water to draw), each
+        /// joined by a smooth minimum.</item>
+        /// </list>
+        /// A shore cell is never touched, nor a cell already at or under the floor, so the ask cannot reach the harbour, a flat,
+        /// a beach or a creek; no cell within the fairway hold or the held circle moves. The order cells are visited in cannot
+        /// matter: the distances are read first and an open cell stays open.
         /// </summary>
         static void OffshoreDeep(Result r, Ask a, int k, AskRecord rec)
         {
-            if (!(a.DeepFloor < a.Level)) throw new InvalidDataException("[GroundFileImport] " + a.Id + ": an offshore deep's floor must lie under its level.");
-            if (!(a.DeepFrom >= 0) || !(a.DeepTo > a.DeepFrom) || !(a.DeepFade > 0) || !(a.DeepWander >= 0) || (a.DeepWander > 0 && !(a.DeepWanderLambda > 0)))
-                throw new InvalidDataException("[GroundFileImport] " + a.Id + ": an offshore deep's run must rise from 0 or more, its fade be positive and its wander's wavelength positive.");
-            if (!(a.WinX1 > a.WinX0) || !(a.WinY1 > a.WinY0)) throw new InvalidDataException("[GroundFileImport] " + a.Id + ": an offshore deep's window is empty.");
+            string id = "[GroundFileImport] " + a.Id + ": an offshore deep's ";
+            if (!(a.DeepFloor < a.Level)) throw new InvalidDataException(id + "floor must lie under its level.");
+            if (!(a.DeepShelf >= 0) || !(a.DeepFrom >= 0) || !(a.DeepEFold > 0) || !(a.DeepOnset >= 0))
+                throw new InvalidDataException(id + "shelf depth and run must be 0 or more, and its e-folding run positive.");
+            if (!Waves(a.DeepWander, a.DeepWanderLambda) || !Waves(a.DeepReliefAmp, a.DeepReliefLambda) || !Waves(a.DeepHoleAmp, a.DeepHoleLambda) ||
+                !Waves(a.DeepRiseAmp, a.DeepRiseLambda) || !Waves(a.DeepHoldWander, a.DeepHoldLambda) || !Waves(a.DeepEdgeIn, a.DeepEdgeLambda))
+                throw new InvalidDataException(id + "wanders must be 0 or more, each with a positive wavelength.");
+            if ((a.DeepHoleAmp > 0 && !(a.DeepHoleOver > 0)) || (a.DeepRiseAmp > 0 && !(a.DeepRiseOver > 0)))
+                throw new InvalidDataException(id + "holes and rises must come in over a positive span.");
+            if (a.DeepOuterReach > 0 && (!(a.DeepOuterFade > 0) || !Waves(a.DeepOuterWander, a.DeepOuterLambda)))
+                throw new InvalidDataException(id + "offshore limit must fade over a positive width, its wander with a positive wavelength.");
+            bool sector = a.DeepSectorFull != a.DeepSectorNone;
+            if (sector && (!(a.DeepSectorFull > a.DeepSectorNone) || !Waves(a.DeepSectorWander, a.DeepSectorLambda)))
+                throw new InvalidDataException(id + "sector must be whole above where it is gone, its wander with a positive wavelength.");
+            if (!(a.DeepHoldHalfWidth >= 0) || !(a.DeepBankMin > 0) || !(a.DeepBankMax >= a.DeepBankMin) || !(a.DeepBankLambda > 0) ||
+                !(a.DeepEdgeBank > 0) || !(a.DeepBlend > 0) || !(a.DeepBankRamp >= 0) || !(a.DeepEdgeRamp >= 0))
+                throw new InvalidDataException(id + "hold and ramps cannot be negative, and its banks, edge slope and blend must be positive.");
+            if (!(a.WinX1 > a.WinX0) || !(a.WinY1 > a.WinY0)) throw new InvalidDataException(id + "window is empty.");
             var g = r.Grid;
             if (!g.Win(a.WinX0, a.WinY0, a.WinX1, a.WinY1, out int r0, out int r1, out int c0, out int c1))
                 throw new InvalidDataException("[GroundFileImport] " + a.Id + ": the window misses the map.");
             double[] dist = DistanceToShore(r.E, g, a.Level);
-            double cx = 0.5 * (a.WinX0 + a.WinX1), cy = 0.5 * (a.WinY0 + a.WinY1);
-            double ax = 0.5 * (a.WinX1 - a.WinX0), ay = 0.5 * (a.WinY1 - a.WinY0), half = Math.Min(ax, ay);
-            if (!(a.DeepHoldHalfWidth >= 0)) throw new InvalidDataException("[GroundFileImport] " + a.Id + ": an offshore deep's fairway hold cannot be negative.");
             bool fairway = a.DeepHoldHalfWidth > 0 && a.Line != null && a.Line.Length >= 2;
-            if (!(a.DeepHoldFade >= 0)) throw new InvalidDataException("[GroundFileImport] " + a.Id + ": an offshore deep's hold fade cannot be negative.");
-            double holdFade = a.DeepHoldFade > 0 ? a.DeepHoldFade : a.DeepFade;
+            double bearing = Radians(a.DeepSectorBearing);
             for (int row = r0; row < r1; row++)
             {
-                double y = g.YG(row), uy = (y - cy) / ay;
+                double y = g.YG(row);
                 for (int c = c0; c < c1; c++)
                 {
                     int i = row * g.W + c;
                     double e = r.E[i];
                     if (!(e <= a.Level) || !(e > a.DeepFloor)) continue;
-                    double x = g.XG(c), ux = (x - cx) / ax;
-                    double w = Ss((1 - Math.Sqrt(ux * ux + uy * uy)) * half / a.DeepFade);
-                    if (!(w > 0)) continue;
+                    double x = g.XG(c);
+                    double inside = Math.Min(Math.Min(x - a.WinX0, a.WinX1 - x), Math.Min(y - a.WinY0, a.WinY1 - y));
+                    if (!(inside > 0)) continue;
+
+                    // the holds first: nothing within them moves
+                    double bank = a.DeepBankMin + (a.DeepBankMax - a.DeepBankMin) * 0.5 * (1 + Clip(SNoise(x, y, a.Seed + DeepSaltBank, a.DeepBankLambda), -1, 1));
+                    double held = double.PositiveInfinity;
+                    if (fairway)
+                        held = DistanceToPolyline(a.Line, x, y) - a.DeepHoldHalfWidth - Bulge(a.DeepHoldWander, x, y, a.Seed + DeepSaltHold, a.DeepHoldLambda);
                     if (a.Reach > 0)
                     {
                         double dx = x - a.CentreX, dy = y - a.CentreY;
-                        w *= Ss((Math.Sqrt(dx * dx + dy * dy) - a.Reach) / holdFade);
-                        if (!(w > 0)) { rec.Held++; continue; }
+                        held = Math.Min(held, Math.Sqrt(dx * dx + dy * dy) - a.Reach - Bulge(a.DeepHoldWander, x, y, a.Seed + DeepSaltCircle, a.DeepHoldLambda));
                     }
-                    if (fairway)
+                    if (!(held > 0)) { rec.Held++; continue; }
+
+                    // the shelf
+                    double d = dist[i] + (a.DeepWander > 0 ? a.DeepWander * SNoise(x, y, a.Seed + DeepSaltWander, a.DeepWanderLambda) : 0);
+                    double s = Math.Max(0, d - a.DeepFrom);
+                    double prof = (1 - Math.Exp(-s / a.DeepEFold)) * (a.DeepOnset > 0 ? Ss(s / a.DeepOnset) : 1);
+                    double depth = a.DeepShelf;
+                    if (a.DeepReliefAmp > 0) depth += a.DeepReliefAmp * SNoise(x, y, a.Seed + DeepSaltRelief, a.DeepReliefLambda);
+                    if (a.DeepHoleAmp > 0) depth += a.DeepHoleAmp * Ss((SNoise(x, y, a.Seed + DeepSaltHoles, a.DeepHoleLambda) - a.DeepHoleFrom) / a.DeepHoleOver);
+                    if (a.DeepRiseAmp > 0) depth -= a.DeepRiseAmp * Ss((SNoise(x, y, a.Seed + DeepSaltRises, a.DeepRiseLambda) - a.DeepRiseFrom) / a.DeepRiseOver);
+                    double D = prof * Math.Max(0, depth);
+                    if (a.DeepOuterReach > 0)
                     {
-                        w *= Ss((DistanceToPolyline(a.Line, x, y) - a.DeepHoldHalfWidth) / holdFade);
-                        if (!(w > 0)) { rec.Held++; continue; }
+                        double reach = a.DeepOuterReach + (a.DeepOuterWander > 0 ? a.DeepOuterWander * SNoise(x, y, a.Seed + DeepSaltOuter, a.DeepOuterLambda) : 0);
+                        D *= Ss((reach - dist[i]) / a.DeepOuterFade);
                     }
-                    double d = dist[i] + (a.DeepWander > 0 ? a.DeepWander * SNoise(x, y, a.Seed, a.DeepWanderLambda) : 0);
-                    w *= Ss((d - a.DeepFrom) / (a.DeepTo - a.DeepFrom));
-                    if (!(w > 0)) continue;
-                    double en = e + w * (a.DeepFloor - e);
-                    if (en == e) continue;
+                    if (sector)
+                    {
+                        double cosOff = Math.Cos(Math.Atan2(y - a.DeepSectorY, x - a.DeepSectorX) - bearing) +
+                                        (a.DeepSectorWander > 0 ? a.DeepSectorWander * SNoise(x, y, a.Seed + DeepSaltSector, a.DeepSectorLambda) : 0);
+                        D *= Ss((cosOff - a.DeepSectorNone) / (a.DeepSectorFull - a.DeepSectorNone));
+                    }
+
+                    // the banks: beyond the holds and inside the window's edges, no steeper than their slopes
+                    if (!double.IsPositiveInfinity(held)) D = Smin(D, bank * Ramped(held, a.DeepBankRamp), a.DeepBlend);
+                    double edge = inside - Inset(a.DeepEdgeIn, x, y, a.Seed + DeepSaltEdge, a.DeepEdgeLambda);
+                    D = Math.Max(0, Smin(D, a.DeepEdgeBank * Ramped(Math.Max(0, edge), a.DeepEdgeRamp), a.DeepBlend));
+
+                    double en = Math.Max(a.DeepFloor, Math.Min(e, a.Level - D));
+                    if (!(en < e)) continue;
                     Track(rec, en - e, i);
                     r.E[i] = en;
                     r.Owner[i] = k;
@@ -696,6 +759,23 @@ namespace HiddenHarbours.World
                 }
             }
         }
+
+        /// <summary>A wander of 0 or more with, when it wanders, a positive wavelength.</summary>
+        static bool Waves(double amplitude, double lambda) => amplitude >= 0 && (amplitude == 0 || lambda > 0);
+
+        /// <summary>A seeded bulge of 0 to <paramref name="amplitude"/> (m): the field's positive half, so it only ever pushes out.</summary>
+        static double Bulge(double amplitude, double x, double y, long seed, double lambda) =>
+            amplitude > 0 ? amplitude * Clip(SNoise(x, y, seed, lambda), 0, 1) : 0;
+
+        /// <summary>
+        /// The run h (m) past a bank's foot as the bank reads it: h²/2r over the first r m, so the slope comes in from level,
+        /// then h − r/2, so it meets the full slope with no kink. An r of 0 reads h itself.
+        /// </summary>
+        static double Ramped(double h, double r) => r > 0 && h < r ? h * h / (2 * r) : h - Math.Max(0, r) / 2;
+
+        /// <summary>A seeded inset of 0 to <paramref name="amplitude"/> (m) over the field's whole swing, so an edge wanders both ways about its middle.</summary>
+        static double Inset(double amplitude, double x, double y, long seed, double lambda) =>
+            amplitude > 0 ? amplitude * 0.5 * (1 + Clip(SNoise(x, y, seed, lambda), -1, 1)) : 0;
 
         /// <summary>The distance (world units) from (x, y) to the nearest point of the polyline <paramref name="p"/>.</summary>
         public static double DistanceToPolyline(PlanPoint[] p, double x, double y)
