@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Id: yard.nmc_sale_house_bungalow
   BuildingName: NmcHouseHipBungalow
-  Why: "The hip-roof bungalow faces Shore Lane's bend: a picket fence closes the front and both sides, with a gate on the walk, beds along the front, a kitchen garden and a dory turned planter in the side yards."
+  Why: "The hip-roof bungalow faces Shore Lane's bend: a picket fence along the front with a gate on the walk, beds along the front, a kitchen garden and a dory turned planter in the side yards. The sides are open: the kit's north-south picket picture is a sliver."
   Fence: 1
   Outline:
   - {x: -6.8, y: 3.2}
@@ -24,16 +24,14 @@ MonoBehaviour:
   FenceRuns:
   - Id: prop.nmc_sale_house_bungalow_west_pickets
     Path:
-    - {x: -6.8, y: 2.8}
     - {x: -6.8, y: -7}
     - {x: -1, y: -7}
-    Why: "the west side and the front, to the gate"
+    Why: "the front, west of the gate"
   - Id: prop.nmc_sale_house_bungalow_east_pickets
     Path:
     - {x: 0.8, y: -7}
     - {x: 6.8, y: -7}
-    - {x: 6.8, y: 2.8}
-    Why: "the front from the gate, and the east side"
+    Why: "the front, east of the gate"
   Gates:
   - {x: -0.1, y: -7}
   Dressing:
@@ -70,7 +68,29 @@ MonoBehaviour:
     - {x: -0.1, y: -2.9}
     - {x: -0.1, y: -7.8}
     - {x: -3.6, y: -10.9}
+    StepEveryMetres: 0
     Why: "from the front step through the gate to Shore Lane's bend"
+  Patches:
+  - Id: prop.nmc_sale_house_bungalow_lane_gravel_nw
+    Sheet: Assets/_Project/Art/Tilesets/RoadsV3/RoadIso3_gravel_new_blob47.png
+    Picture: RoadIso3_gravel_new_blob47_20_top
+    At: {x: -4.3, y: -10.6}
+    Why: "worn gravel where the walk meets Shore Lane: the lane's own surface is not drawn on this branch"
+  - Id: prop.nmc_sale_house_bungalow_lane_gravel_ne
+    Sheet: Assets/_Project/Art/Tilesets/RoadsV3/RoadIso3_gravel_new_blob47.png
+    Picture: RoadIso3_gravel_new_blob47_26_top
+    At: {x: -3.3, y: -10.6}
+    Why: "worn gravel where the walk meets Shore Lane: the lane's own surface is not drawn on this branch"
+  - Id: prop.nmc_sale_house_bungalow_lane_gravel_sw
+    Sheet: Assets/_Project/Art/Tilesets/RoadsV3/RoadIso3_gravel_new_blob47.png
+    Picture: RoadIso3_gravel_new_blob47_16_top
+    At: {x: -4.3, y: -11.6}
+    Why: "worn gravel where the walk meets Shore Lane: the lane's own surface is not drawn on this branch"
+  - Id: prop.nmc_sale_house_bungalow_lane_gravel_se
+    Sheet: Assets/_Project/Art/Tilesets/RoadsV3/RoadIso3_gravel_new_blob47.png
+    Picture: RoadIso3_gravel_new_blob47_34_top
+    At: {x: -3.3, y: -11.6}
+    Why: "worn gravel where the walk meets Shore Lane: the lane's own surface is not drawn on this branch"
   ClearPlanting: []
   Needed:
   - "a mailbox at the lane: there is no mailbox art on main"

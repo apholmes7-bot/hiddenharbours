@@ -52,6 +52,9 @@ namespace HiddenHarbours.World
 
         public HouseYardWalk[] Walks = Array.Empty<HouseYardWalk>();
 
+        [Tooltip("Flat ground patches laid under the walks (worn gravel where a walk meets a lane).")]
+        public HouseYardPatch[] Patches = Array.Empty<HouseYardPatch>();
+
         [Tooltip("Ground cleared of trees and shrubs beyond the runs, walks and beds (a tree over a roof), metres from the building's ground point.")]
         public Rect[] ClearPlanting = Array.Empty<Rect>();
 
@@ -103,6 +106,17 @@ namespace HiddenHarbours.World
                 if (!ids.Add(walk.Id ?? "")) problems.Add($"{who}: '{walk.Id}' is used twice.");
                 if (!PropId(walk.Id)) problems.Add($"{who}: walk id '{walk.Id}' is not prop.<snake_case>.");
                 if (walk.Path == null || walk.Path.Length < 2) problems.Add($"{who}: walk '{walk.Id}' has under two points.");
+                if (!(walk.StepEveryMetres >= 0f) || float.IsInfinity(walk.StepEveryMetres))
+                    problems.Add($"{who}: walk '{walk.Id}' has a step spacing that is not a positive length or 0.");
+            }
+
+            foreach (HouseYardPatch patch in Patches ?? Array.Empty<HouseYardPatch>())
+            {
+                if (patch == null) { problems.Add($"{who}: an empty patch row."); continue; }
+                if (!ids.Add(patch.Id ?? "")) problems.Add($"{who}: '{patch.Id}' is used twice.");
+                if (!PropId(patch.Id)) problems.Add($"{who}: patch id '{patch.Id}' is not prop.<snake_case>.");
+                if (string.IsNullOrEmpty(patch.Sheet) || string.IsNullOrEmpty(patch.Picture))
+                    problems.Add($"{who}: patch '{patch.Id}' names no sheet and picture.");
             }
             if ((Walks?.Length ?? 0) > 0 && (string.IsNullOrEmpty(WalkKitId) || string.IsNullOrEmpty(WalkPiece)))
                 problems.Add($"{who}: walks with no kit piece to lay them with.");
@@ -162,6 +176,23 @@ namespace HiddenHarbours.World
     {
         public string Id = "";
         public Vector2[] Path = Array.Empty<Vector2>();
+        [Tooltip("0 lays the walk end to end, with end pieces and bends. Above 0, single pieces stepped this far apart " +
+                 "(ground metres, rounded to fit) with the grass between them: stepping planks.")]
+        [Min(0f)] public float StepEveryMetres;
+        [TextArea] public string Why = "";
+    }
+
+    /// <summary>One flat ground patch in a house yard (worn gravel where a walk meets a lane), a picture from an
+    /// existing ground sheet laid under the walks.</summary>
+    [Serializable]
+    public sealed class HouseYardPatch
+    {
+        public string Id = "";
+        [Tooltip("The sheet's asset path.")]
+        public string Sheet = "";
+        [Tooltip("The picture's name on that sheet.")]
+        public string Picture = "";
+        public Vector2 At;
         [TextArea] public string Why = "";
     }
 }

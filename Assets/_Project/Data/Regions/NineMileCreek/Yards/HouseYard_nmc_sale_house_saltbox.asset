@@ -57,7 +57,9 @@ MonoBehaviour:
     - {x: 3.2, y: -6.2}
     - {x: 6.2, y: -6.2}
     - {x: 6.2, y: 7.2}
-    Why: "from the deck steps round the east end to the lot's drive pad on Shore Lane"
+    StepEveryMetres: 1.6
+    Why: "stepping planks from the deck steps round the east end to the lot's drive pad on Shore Lane; stepped, because a solid plank run up the long north-south leg read as a pole"
+  Patches: []
   ClearPlanting:
   - serializedVersion: 2
     x: -8

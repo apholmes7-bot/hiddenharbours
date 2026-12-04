@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using HiddenHarbours.App.Editor;
 using HiddenHarbours.Art.Editor;
+using HiddenHarbours.Core;
 using HiddenHarbours.World;
 using NUnit.Framework;
 using UnityEditor;
@@ -54,7 +55,7 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.That(d.Problems(), Is.Empty, d.Id);
                 Assert.That(NmcBuildingArt.All.Any(a => !a.IsShop && a.Shell.Name == d.BuildingName), Is.True, d.Id + " is not a house for sale");
             }
-            var pieceIds = all.SelectMany(d => d.FenceRuns.Select(r => r.Id).Concat(d.Dressing.Select(p => p.Id)).Concat(d.Walks.Select(w => w.Id))).ToList();
+            var pieceIds = all.SelectMany(d => d.FenceRuns.Select(r => r.Id).Concat(d.Dressing.Select(p => p.Id)).Concat(d.Walks.Select(w => w.Id)).Concat(d.Patches.Select(p => p.Id))).ToList();
             Assert.That(pieceIds.Distinct().Count(), Is.EqualTo(pieceIds.Count), "piece ids are unique across the yards");
         }
 
@@ -132,17 +133,107 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(dressing.childCount, Is.EqualTo(def.Dressing.Length));
             foreach (HouseYardPiece p in def.Dressing)
                 Assert.That(dressing.Find(p.Id), Is.Not.Null, p.Id);
-            Assert.That(walks.childCount, Is.GreaterThan(0), "planks");
+            Assert.That(walks.childCount, Is.GreaterThan(def.Patches.Length), "planks");
+            foreach (HouseYardPatch p in def.Patches)
+            {
+                Transform patch = walks.Find(p.Id);
+                Assert.That(patch, Is.Not.Null, p.Id);
+                Assert.That(patch.GetComponent<SpriteRenderer>().sortingOrder, Is.EqualTo(NmcSaleHouseYards.PatchSortingOrder),
+                            p.Id + " lies under the planks");
+            }
             foreach (Transform plank in walks)
             {
                 var r = plank.GetComponent<SpriteRenderer>();
                 Assert.That(r.sprite, Is.Not.Null, plank.name);
-                Assert.That(r.sortingOrder, Is.EqualTo(HiddenHarbours.Core.SortingBands.DecorFloor), plank.name + " lies on the floor");
+                bool isPatch = def.Patches.Any(p => p.Id == plank.name);
+                Assert.That(r.sortingOrder, Is.EqualTo(isPatch ? NmcSaleHouseYards.PatchSortingOrder : HiddenHarbours.Core.SortingBands.DecorFloor),
+                            plank.name + " lies on the floor");
+                Assert.That(NmcSaleHouseYards.PatchSortingOrder, Is.LessThan(HiddenHarbours.Core.SortingBands.DecorFloor));
                 Assert.That(plank.lossyScale, Is.EqualTo(Vector3.one), plank.name + ": a scaled plank is a mixel");
                 Vector2 px = (Vector2)plank.localPosition * 32f;
                 Assert.That(px.x - Mathf.Round(px.x), Is.EqualTo(0f).Within(1e-3f), plank.name + " is between pixels");
                 Assert.That(px.y - Mathf.Round(px.y), Is.EqualTo(0f).Within(1e-3f), plank.name + " is between pixels");
             }
+        }
+
+        /// <summary>The kit's north-south picket and hedge pictures read as poles and separate bushes, so the
+        /// yards fence only along east-west lines (12-04 review of the noon plates).</summary>
+        [Test]
+        public void EachFenceRun_RunsEastWest_WhereTheKitsPicturesReadAsALine([ValueSource(nameof(HouseNames))] string house)
+        {
+            foreach (HouseYardRun r in Yard(house).FenceRuns)
+                for (int i = 0; i + 1 < r.Path.Length; i++)
+                    Assert.That(Mathf.Abs(r.Path[i + 1].y - r.Path[i].y), Is.LessThan(Tolerance), $"{r.Id} segment {i} is not east-west");
+        }
+
+        /// <summary>No bed, planter or washing line stands across a walk (the centre gable's line stood over its
+        /// front step): each piece's footprint, its kit width along its face and a hand either side, is clear of every walk.</summary>
+        [Test]
+        public void NoYardPiece_StandsAcrossAWalk([ValueSource(nameof(HouseNames))] string house)
+        {
+            HouseYardDef def = Yard(house);
+            YardKit.Contract contract = YardKit.Load();
+            const float HalfDepthGround = 0.4f;
+            foreach (HouseYardPiece p in def.Dressing)
+            {
+                float half = contract.Find(p.Kind).footprintWidthMetres * 0.5f;
+                bool alongNorth = Mathf.Abs(Mathf.DeltaAngle(p.FacesDegrees, 90f)) < 45f || Mathf.Abs(Mathf.DeltaAngle(p.FacesDegrees, 270f)) < 45f;
+                Vector2 halfExtent = alongNorth ? new Vector2(HalfDepthGround, half * IsoGround.GroundDepthScale)
+                                                : new Vector2(half, HalfDepthGround * IsoGround.GroundDepthScale);
+                Rect foot = new Rect(p.At - halfExtent, halfExtent * 2f);
+                foreach (HouseYardWalk w in def.Walks)
+                    for (int i = 0; i + 1 < w.Path.Length; i++)
+                        for (int k = 0; k <= 20; k++)
+                            Assert.That(foot.Contains(Vector2.Lerp(w.Path[i], w.Path[i + 1], k / 20f)), Is.False, $"{p.Id} stands across {w.Id}");
+            }
+        }
+
+        /// <summary>Each gravel patch tile is a real picture on its sheet and lies where a walk meets its lane (a
+        /// 2 x 2 m pad of four tiles about the walk's end).</summary>
+        [Test]
+        public void EachGroundPatch_IsAKitPicture_AtAWalksLaneEnd([ValueSource(nameof(HouseNames))] string house)
+        {
+            HouseYardDef def = Yard(house);
+            foreach (HouseYardPatch p in def.Patches)
+            {
+                Assert.That(NmcSaleHouseYards.PatchPicture(p), Is.Not.Null, $"{p.Id}: no '{p.Picture}' on {p.Sheet}");
+                Assert.That(def.Walks.Any(w => (w.Path[w.Path.Length - 1] - p.At).magnitude < 1.5f), Is.True, p.Id + " is at no walk's end");
+            }
+        }
+
+        /// <summary>The saltbox's walk is stepping planks: main pieces only, no end caps, grass between each pair.</summary>
+        [Test]
+        public void TheSaltboxWalk_IsSteppingPlanks_WithGrassBetween()
+        {
+            HouseYardDef def = Yard("NmcHouseShoreLaneSaltbox");
+            PropPieceKitEntry e = NmcSaleHouseYards.WalkKit(def).EntryFor(def.WalkPiece);
+            foreach (HouseYardWalk w in def.Walks)
+            {
+                Assert.That(w.StepEveryMetres, Is.GreaterThan(e.Main.PlanLengthMetres), w.Id + " is stepped");
+                List<NmcSaleHouseYards.WalkPart> parts = NmcSaleHouseYards.LayWalk(w, e);
+                Assert.That(parts.Count, Is.GreaterThan(2));
+                Assert.That(parts.All(p => p.Def == e.Main), Is.True, "no end caps or bends on stepping planks");
+                for (int i = 0; i + 1 < parts.Count; i++)
+                {
+                    if (parts[i].Sprite != parts[i + 1].Sprite) continue;   // a pair across the turn lies crosswise
+                    Assert.That(PropRunLayout.GroundLength(parts[i + 1].At - parts[i].At), Is.GreaterThan(e.Main.PlanLengthMetres + 0.2f),
+                                $"{parts[i].Name} and {parts[i + 1].Name} touch: no grass between");
+                }
+            }
+        }
+
+        [Test]
+        public void Stepped_SpacesPiecesEvenlyByGroundLength_AndTurnsEachToItsSegment()
+        {
+            var path = new[] { new Vector2(0f, 0f), new Vector2(3f, 0f), new Vector2(3f, 3f * IsoGround.GroundDepthScale) };
+            PropRunLayout.Layout layout = PropRunLayout.Stepped(path, 1.5f);
+            Assert.That(layout.Parts.Count, Is.EqualTo(4), "6 m of ground at 1.5 m");
+            Assert.That(layout.Parts[0].At.x, Is.EqualTo(0.75f).Within(1e-4f));
+            Assert.That(layout.Parts[1].At.x, Is.EqualTo(2.25f).Within(1e-4f));
+            Assert.That(layout.Parts[1].Direction.y, Is.EqualTo(0f), "the second piece lies on the east-west leg");
+            Assert.That(layout.Parts[2].At.y, Is.EqualTo(0.75f * IsoGround.GroundDepthScale).Within(1e-4f));
+            Assert.That(layout.Parts[3].Direction.x, Is.EqualTo(0f), "the last piece lies on the north-south leg");
+            Assert.That(layout.Parts.All(p => p.Role == PropRunLayout.Role.Bay), Is.True);
         }
 
         [Test]

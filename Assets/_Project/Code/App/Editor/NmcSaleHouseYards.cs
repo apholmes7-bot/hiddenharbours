@@ -35,6 +35,10 @@ namespace HiddenHarbours.App.Editor
         public const float PlantingClearMetres = 0.75f;
         /// <summary>Beyond a bed's footprint radius, the ground the meadow and planting step off (metres).</summary>
         public const float BedClearMetres = 0.3f;
+        /// <summary>How far about a ground patch's middle the meadow steps off (metres): a one-metre gravel tile.</summary>
+        public const float PatchClearMetres = 0.6f;
+        /// <summary>A ground patch lies one order under the decor band's floor, so the planks lie on it.</summary>
+        public const int PatchSortingOrder = SortingBands.DecorFloor - 1;
         /// <summary>The roots the clearing steps retire planting from: the creek's planter's four.</summary>
         public static readonly string[] PlantingRoots = { "CreekHedgerows", "CreekTrees", "CreekUnderstorey", "CreekMarsh" };
 
@@ -178,14 +182,25 @@ namespace HiddenHarbours.App.Editor
         }
 
         /// <summary>A walk laid as the St Peters plank runs are (<see cref="PropRunLayout.Walk"/>): pieces end to end,
-        /// a bend where it turns, an end piece at each end facing out.</summary>
+        /// a bend where it turns, an end piece at each end facing out. A walk with a step spacing is laid as stepping
+        /// planks instead (<see cref="PropRunLayout.Stepped"/>): single main pieces with the grass between them.</summary>
         public static List<WalkPart> LayWalk(HouseYardWalk walk, PropPieceKitEntry e)
         {
             if (e?.Main == null || !e.Main.IsFloor) throw new Refusal($"{walk.Id}: the walk piece is not a floor run.");
-            var runs = new List<Vector2[]>();
-            for (int i = 0; i + 1 < walk.Path.Length; i++) runs.Add(new[] { walk.Path[i], walk.Path[i + 1] });
-            PropRunLayout.Layout layout = PropRunLayout.Walk(runs, e.Main.PlanLengthMetres, e.End != null ? e.End.PlanLengthMetres : 0f,
-                                                             e.CornerTurnDegrees, e.Bend != null, e.End != null);
+            PropRunLayout.Layout layout;
+            if (walk.StepEveryMetres > 0f)
+            {
+                if (walk.StepEveryMetres <= e.Main.PlanLengthMetres)
+                    throw new Refusal($"{walk.Id}: a step of {walk.StepEveryMetres} m leaves no grass between {e.Main.PlanLengthMetres} m pieces.");
+                layout = PropRunLayout.Stepped(walk.Path, walk.StepEveryMetres);
+            }
+            else
+            {
+                var runs = new List<Vector2[]>();
+                for (int i = 0; i + 1 < walk.Path.Length; i++) runs.Add(new[] { walk.Path[i], walk.Path[i + 1] });
+                layout = PropRunLayout.Walk(runs, e.Main.PlanLengthMetres, e.End != null ? e.End.PlanLengthMetres : 0f,
+                                            e.CornerTurnDegrees, e.Bend != null, e.End != null);
+            }
             var parts = new List<WalkPart>();
             int index = 0;
             foreach (PropRunLayout.Part part in layout.Parts)
@@ -219,6 +234,8 @@ namespace HiddenHarbours.App.Editor
             foreach (HouseYardWalk w in def.Walks)
                 for (int s = 0; s + 1 < w.Path.Length; s++)
                     if (DistanceToSegment(p, w.Path[s], w.Path[s + 1]) <= MeadowClearMetres) return true;
+            foreach (HouseYardPatch patch in def.Patches)
+                if ((p - patch.At).magnitude <= PatchClearMetres) return true;
             return UnderABed(def, contract, p);
         }
 
@@ -252,6 +269,7 @@ namespace HiddenHarbours.App.Editor
                 .Concat(def.FenceRuns.SelectMany(r => r.Path))
                 .Concat(def.Walks.SelectMany(w => w.Path))
                 .Concat(def.Dressing.Select(d => d.At))
+                .Concat(def.Patches.Select(d => d.At))
                 .Concat(def.ClearPlanting.SelectMany(c => new[] { c.min, c.max }));
             Vector2 lo = new Vector2(float.MaxValue, float.MaxValue), hi = -lo;
             foreach (Vector2 q in pts) { lo = Vector2.Min(lo, q); hi = Vector2.Max(hi, q); }
@@ -339,13 +357,23 @@ namespace HiddenHarbours.App.Editor
                 YardCatalog.Configure(t.gameObject, placement, sprite);
             }
 
-            // the walks, on the floor under everything that stands
+            // the walks, on the floor under everything that stands, and the ground patches under the walks
+            Material material = AssetDatabase.LoadAssetAtPath<Material>(AssetDatabase.GUIDToAssetPath(NmcBuildingArt.VillagePropsMaterialGuid));
             Transform walks = NewChild(root, WalksName);
+            foreach (HouseYardPatch patch in def.Patches)
+            {
+                Sprite sprite = PatchPicture(patch) ?? throw new Refusal($"{def.Id}: no picture '{patch.Picture}' on {patch.Sheet}.");
+                Transform t = NewChild(walks, patch.Id);
+                t.localPosition = Snap(patch.At);
+                var r = t.gameObject.AddComponent<SpriteRenderer>();
+                r.sprite = sprite;
+                r.sortingOrder = PatchSortingOrder;
+                if (material != null) r.sharedMaterial = material;
+            }
             int planks = 0;
             if (def.Walks.Length > 0)
             {
                 PropPieceKitEntry e = WalkKit(def).EntryFor(def.WalkPiece) ?? throw new Refusal($"{def.Id}: the kit has no '{def.WalkPiece}'.");
-                Material material = AssetDatabase.LoadAssetAtPath<Material>(AssetDatabase.GUIDToAssetPath(NmcBuildingArt.VillagePropsMaterialGuid));
                 foreach (HouseYardWalk walk in def.Walks)
                 foreach (WalkPart part in LayWalk(walk, e))
                 {
@@ -360,8 +388,13 @@ namespace HiddenHarbours.App.Editor
                     planks++;
                 }
             }
-            return $"{def.Id}: {fence.Count} fence piece(s), {def.Dressing.Length} bed(s) and planter(s), {planks} plank(s)";
+            return $"{def.Id}: {fence.Count} fence piece(s), {def.Dressing.Length} bed(s) and planter(s), {planks} plank(s), " +
+                   $"{def.Patches.Length} ground patch(es)";
         }
+
+        /// <summary>A patch's picture: the named sprite on its sheet, or null.</summary>
+        public static Sprite PatchPicture(HouseYardPatch patch) =>
+            AssetDatabase.LoadAllAssetsAtPath(patch.Sheet).OfType<Sprite>().FirstOrDefault(s => s.name == patch.Picture);
 
         static Transform NewChild(Transform parent, string name)
         {

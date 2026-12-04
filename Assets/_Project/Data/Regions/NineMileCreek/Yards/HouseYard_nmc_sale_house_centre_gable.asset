@@ -14,25 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Id: yard.nmc_sale_house_centre_gable
   BuildingName: NmcHouseCentreGable
-  Why: "The centre-gable house faces south with Shore Lane off its east end: a hedge runs along the lane side and the south boundary, open where the walk goes through, with beds either side of the door and a kitchen garden and a clothesline in the side yard."
+  Why: "The centre-gable house faces south with Shore Lane off its east end: one hedge runs along the south boundary, the walk goes out east to the lane, with beds either side of the door, a kitchen garden in front and a clothesline in the west side yard."
   Fence: 6
   Outline:
-  - {x: -7.95, y: 4}
+  - {x: -14.75, y: 4}
   - {x: 9.25, y: 4}
   - {x: 9.25, y: -7.4}
-  - {x: -7.95, y: -7.4}
+  - {x: -14.75, y: -7.4}
   FenceRuns:
-  - Id: prop.nmc_sale_house_centre_gable_lane_hedge
-    Path:
-    - {x: 9.25, y: 3.6}
-    - {x: 9.25, y: -2.8}
-    Why: "the lane side, north of the walk"
   - Id: prop.nmc_sale_house_centre_gable_south_hedge
     Path:
-    - {x: 9.25, y: -4.8}
     - {x: 9.25, y: -7.4}
-    - {x: -7.35, y: -7.4}
-    Why: "the lane side south of the walk, turning along the south boundary"
+    - {x: -14.35, y: -7.4}
+    Why: "the south boundary, from the lane corner past the west side yard; the lane side is left open, because the kit's north-south hedge picture reads as a column of separate bushes"
   Gates: []
   Dressing:
   - Id: prop.nmc_sale_house_centre_gable_bed_east
@@ -53,13 +47,13 @@ MonoBehaviour:
   - Id: prop.nmc_sale_house_centre_gable_clothesline
     Kind: clothesline
     FacesDegrees: 180
-    At: {x: -3.75, y: -5.6}
-    Why: "the washing line in the side yard"
+    At: {x: -11.05, y: -0.6}
+    Why: "the washing line in the west side yard, clear of the front step"
   - Id: prop.nmc_sale_house_centre_gable_gap_planter
     Kind: barrelPlanter
     FacesDegrees: 180
     At: {x: 8.05, y: -2.6}
-    Why: "a barrel inside the hedge gap"
+    Why: "a barrel where the walk leaves the yard"
   WalkKitId: proppiecekit.stp_light_pieces
   WalkPiece: plank
   Walks:
@@ -68,7 +62,29 @@ MonoBehaviour:
     - {x: -1.75, y: -2.7}
     - {x: -1.75, y: -3.8}
     - {x: 15.45, y: -3.8}
-    Why: "from the front step east through the hedge gap onto Shore Lane"
+    StepEveryMetres: 0
+    Why: "from the front step east onto Shore Lane"
+  Patches:
+  - Id: prop.nmc_sale_house_centre_gable_lane_gravel_nw
+    Sheet: Assets/_Project/Art/Tilesets/RoadsV3/RoadIso3_gravel_new_blob47.png
+    Picture: RoadIso3_gravel_new_blob47_20_top
+    At: {x: 15.15, y: -3.3}
+    Why: "worn gravel where the walk meets Shore Lane: the lane's own surface is not drawn on this branch"
+  - Id: prop.nmc_sale_house_centre_gable_lane_gravel_ne
+    Sheet: Assets/_Project/Art/Tilesets/RoadsV3/RoadIso3_gravel_new_blob47.png
+    Picture: RoadIso3_gravel_new_blob47_26_top
+    At: {x: 16.15, y: -3.3}
+    Why: "worn gravel where the walk meets Shore Lane: the lane's own surface is not drawn on this branch"
+  - Id: prop.nmc_sale_house_centre_gable_lane_gravel_sw
+    Sheet: Assets/_Project/Art/Tilesets/RoadsV3/RoadIso3_gravel_new_blob47.png
+    Picture: RoadIso3_gravel_new_blob47_16_top
+    At: {x: 15.15, y: -4.3}
+    Why: "worn gravel where the walk meets Shore Lane: the lane's own surface is not drawn on this branch"
+  - Id: prop.nmc_sale_house_centre_gable_lane_gravel_se
+    Sheet: Assets/_Project/Art/Tilesets/RoadsV3/RoadIso3_gravel_new_blob47.png
+    Picture: RoadIso3_gravel_new_blob47_34_top
+    At: {x: 16.15, y: -4.3}
+    Why: "worn gravel where the walk meets Shore Lane: the lane's own surface is not drawn on this branch"
   ClearPlanting: []
   Needed:
   - "a mailbox at the lane: there is no mailbox art on main"
