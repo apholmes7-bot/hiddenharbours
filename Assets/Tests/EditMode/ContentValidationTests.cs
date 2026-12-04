@@ -50,8 +50,13 @@ namespace HiddenHarbours.Tests.EditMode
                 string path = AssetDatabase.GetAssetPath(scene);
                 RegisterUniqueId(seen, scene.Id, path, nameof(KeySceneDef));
                 Assert.That(regions.Exists(r => r.Id == scene.RegionId), Is.True, scene.Id + " region");
-                // H9 Phase B moved this premise: the fuel stop's thirty rows are placed beside the wharf's.
-                Assert.That(scene.Placed, Is.EqualTo(scene.Id == "keyscene.nmc_wharf" || scene.Id == "keyscene.nmc_fuel_stop"), scene.Id);
+                // H9 Phase B moved this premise: the fuel stop's thirty rows are placed beside the wharf's. The key-scene
+                // gameplay art moved it again: any other creek scene may be turned on for the key-scene pieces step, and
+                // then it names exactly the rows that step stands up.
+                if (scene.Id == "keyscene.nmc_wharf" || scene.Id == "keyscene.nmc_fuel_stop")
+                    Assert.That(scene.Placed, Is.True, scene.Id);
+                else if (scene.Placed)
+                    Assert.That(scene.PlacementIds, Is.Not.Empty, scene.Id + " is placed and names no rows");
                 Assert.That(scene.Source, Does.Contain("sha256"), scene.Id);
                 foreach (var piece in scene.Pieces)
                 {
