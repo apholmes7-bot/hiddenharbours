@@ -83,6 +83,24 @@ namespace HiddenHarbours.Tests.EditMode
                         "the staff door opens behind the counter, out of the customers' side");
         }
 
+        /// <summary>Round 9: the way behind the bar, from the counter's back to the back shelf's front, takes a
+        /// man's feet with room to spare (the walker's foot circle and its contact skin), or the staff door and
+        /// the stair beyond it are out of reach. At the old row the gap was exactly the feet: impassable.</summary>
+        [Test]
+        public void TheWayBehindTheBar_TakesHisFeet()
+        {
+            const float FootRadius = 0.35f;   // the player's foot circle (PersistentCoreBuilder)
+            const float Spare = 0.1f;
+            StPetersTavern.Piece counter = StPetersTavern.Furniture.Single(p => p.Name == "bar counter");
+            StPetersTavern.Piece shelf = StPetersTavern.Furniture.Single(p => p.Name == "back shelf");
+            Assert.That(counter.Facing % 4, Is.EqualTo(0), "the counter stands square to the room");
+            Assert.That(shelf.Facing % 4, Is.EqualTo(0), "the shelf stands square to the room");
+            float back = counter.Offset.y + counter.Sheet.FootD * SpriteLightMath.GroundDepthScale * 0.5f;
+            float front = shelf.Offset.y - shelf.Sheet.FootD * SpriteLightMath.GroundDepthScale * 0.5f;
+            Assert.That(front - back, Is.GreaterThanOrEqualTo(2f * FootRadius + Spare),
+                        $"behind the bar: {back:0.00} to {front:0.00}");
+        }
+
         // ---- the backroom ------------------------------------------------------------------------
 
         [Test]

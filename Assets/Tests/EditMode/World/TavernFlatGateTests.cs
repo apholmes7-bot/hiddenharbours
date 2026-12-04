@@ -15,6 +15,7 @@ namespace HiddenHarbours.Tests.World.EditMode
     public class TavernFlatGateTests
     {
         const string KeeperId = "npc.test_keeper";
+        const string Local = InteractActor.LocalPlayerKey;
         readonly List<Object> _spawned = new();
         readonly List<string> _notices = new();
         System.Action<DevNotice> _listen;
@@ -62,13 +63,13 @@ namespace HiddenHarbours.Tests.World.EditMode
         [TestCase(RelationshipStage.Strained)]
         [TestCase(RelationshipStage.Stranger)]
         public void BelowTheTaverns_Stage_TheFlatIsClosed(RelationshipStage stage) =>
-            Assert.That(TavernFlatGate.LetsThrough(Def(), new StandsAt(stage)), Is.False);
+            Assert.That(TavernFlatGate.LetsThrough(Def(), new StandsAt(stage), Local), Is.False);
 
         [TestCase(RelationshipStage.Acquaintance)]
         [TestCase(RelationshipStage.Friend)]
         [TestCase(RelationshipStage.Close)]
         public void AtTheStage_OrWarmer_TheFlatIsOpen(RelationshipStage stage) =>
-            Assert.That(TavernFlatGate.LetsThrough(Def(), new StandsAt(stage)), Is.True);
+            Assert.That(TavernFlatGate.LetsThrough(Def(), new StandsAt(stage), Local), Is.True);
 
         [Test]
         public void TheStageIsTheTavernsData_NotANumberInCode()
@@ -76,16 +77,16 @@ namespace HiddenHarbours.Tests.World.EditMode
             Assert.That(Keep(ScriptableObject.CreateInstance<TavernDef>()).FlatOpensAtStage, Is.EqualTo(RelationshipStage.Acquaintance),
                         "the lowest warm tier by default (the owner named none)");
             TavernDef stricter = Def(RelationshipStage.Friend);
-            Assert.That(TavernFlatGate.LetsThrough(stricter, new StandsAt(RelationshipStage.Acquaintance)), Is.False);
-            Assert.That(TavernFlatGate.LetsThrough(stricter, new StandsAt(RelationshipStage.Friend)), Is.True);
+            Assert.That(TavernFlatGate.LetsThrough(stricter, new StandsAt(RelationshipStage.Acquaintance), Local), Is.False);
+            Assert.That(TavernFlatGate.LetsThrough(stricter, new StandsAt(RelationshipStage.Friend), Local), Is.True);
         }
 
         [Test]
         public void ATavernWithNoKeeper_KeepsItsStairOpen()
         {
             var def = Keep(ScriptableObject.CreateInstance<TavernDef>());
-            Assert.That(TavernFlatGate.LetsThrough(def, new StandsAt(RelationshipStage.Stranger)), Is.True);
-            Assert.That(TavernFlatGate.LetsThrough(null, new StandsAt(RelationshipStage.Stranger)), Is.True);
+            Assert.That(TavernFlatGate.LetsThrough(def, new StandsAt(RelationshipStage.Stranger), Local), Is.True);
+            Assert.That(TavernFlatGate.LetsThrough(null, new StandsAt(RelationshipStage.Stranger), Local), Is.True);
         }
 
         [Test]
@@ -98,7 +99,7 @@ namespace HiddenHarbours.Tests.World.EditMode
                 (InteriorStair stair, BuildingInterior interior, TavernFlatGate gate) = StandStair();
                 gate.Configure(Def());
 
-                Assert.That(stair.Climb(), Is.False);
+                Assert.That(stair.Climb(InteractActor.LocalPlayerKey), Is.False);
                 Assert.That(interior.Level, Is.EqualTo(0));
                 Assert.That(_notices, Is.EqualTo(new[] { "Not yet." }), "the closed line, the way a shut door says so");
             }
@@ -114,10 +115,17 @@ namespace HiddenHarbours.Tests.World.EditMode
                 GameServices.Relationships = new StandsAt(RelationshipStage.Acquaintance);
                 (InteriorStair stair, _, TavernFlatGate gate) = StandStair();
                 gate.Configure(Def());
-                stair.Climb();   // this rig's house has no storey above, so the stair itself goes nowhere
+                stair.Climb(InteractActor.LocalPlayerKey);   // this rig's house has no storey above, so the stair itself goes nowhere
                 Assert.That(_notices, Does.Not.Contain("Not yet."), "an open gate never speaks");
             }
             finally { GameServices.Relationships = before; }
+        }
+
+        [Test]
+        public void APressWithNoPlayerNamed_IsRefused()
+        {
+            Assert.That(TavernFlatGate.LetsThrough(Def(), new StandsAt(RelationshipStage.Close), null), Is.False);
+            Assert.That(TavernFlatGate.LetsThrough(Def(), new StandsAt(RelationshipStage.Close), ""), Is.False);
         }
 
         [Test]

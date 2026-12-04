@@ -555,9 +555,14 @@ namespace HiddenHarbours.App.Editor
             },
             furnishings: new[]
             {
-                new Furnishing("seaChest", new Vector2(-5.35f, -3.55f), 4,
-                               "the head of the stair, on the landing north of the stairwell by the kitchen; going up, " +
-                               "he arrives here",
+                new Furnishing("seaChest", new Vector2(-4.45f, -2.70f), 4,
+                               "the head of the stair: he steps off the top of the flight onto the floor beside the " +
+                               "stairwell, in front of the fridge; going up, he arrives here. Round 9: the stand-in is " +
+                               "where his PIVOT lands and his feet are a stride south of it, so it cannot stand on the " +
+                               "narrow landing north of the well (his feet came down in the stairwell and the landing " +
+                               "push stood him on the north wall line); and clear of the fridge's stop, which the " +
+                               "kitchen fits at run time a foot-offset south of its art (at -3.30 the walk audit " +
+                               "found him pushed 0.27 m south on arrival)",
                                InteriorFixture.StairDown),
             },
             partitions: new[]

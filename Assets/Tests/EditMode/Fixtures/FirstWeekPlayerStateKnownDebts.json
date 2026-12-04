@@ -593,14 +593,6 @@
       "Reason": "The literal player relationship endpoint merges two people; supply the acting player identity."
     },
     {
-      "Id": "D083",
-      "Rule": "SP005",
-      "Path": "World/Tavern/TavernFlatGate.cs",
-      "Token": "RelationshipGraph.PlayerId",
-      "Count": 1,
-      "Reason": "The flat's stair asks how the one local player stands with the keeper; a second player needs the stair to pass the pressing player's identity."
-    },
-    {
       "Id": "D075",
       "Rule": "SP006",
       "Path": "Core/Save/RestQuorum.cs",

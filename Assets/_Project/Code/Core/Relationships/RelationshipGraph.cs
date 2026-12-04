@@ -76,6 +76,15 @@ namespace HiddenHarbours.Core
         /// is a tie with this id.</summary>
         public const string PlayerId = "player";
 
+        /// <summary>
+        /// The id a player stands under in the web, from the identity of the player acting
+        /// (<see cref="InteractActor.PlayerKey"/>). A caller that acts for a player hands his key in and asks
+        /// here, rather than naming <see cref="PlayerId"/> itself, so the one place that decides how a player
+        /// stands in the web is this one. Today every player stands under the one shared id (see
+        /// <see cref="PlayerId"/>); no key at all is nobody, and answers null.
+        /// </summary>
+        public static string EndpointOf(string playerKey) => string.IsNullOrEmpty(playerKey) ? null : PlayerId;
+
         private readonly RelationshipStageThresholds _thresholds;
         private readonly Dictionary<RelationshipEventKind, RelationshipRule> _rules =
             new Dictionary<RelationshipEventKind, RelationshipRule>();

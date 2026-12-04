@@ -26,20 +26,22 @@ namespace HiddenHarbours.World
         public void Configure(TavernDef def) => _def = def;
 
         /// <inheritdoc/>
-        public bool LetsThePlayerThrough() => LetsThrough(_def, GameServices.Relationships);
+        public bool LetsThrough(string playerKey) => LetsThrough(_def, GameServices.Relationships, playerKey);
 
         /// <inheritdoc/>
         public string ClosedLine => _def != null ? _def.FlatClosedLine : "";
 
         /// <summary>
-        /// The whole rule, pure: open when the tavern has a keeper and the player stands with him at the
-        /// tavern's stage or warmer. A tavern with no keeper (or no def) keeps its stair open, as a house's is.
+        /// The whole rule, pure: open when the tavern has a keeper and the player who pressed
+        /// (<paramref name="playerKey"/>) stands with him at the tavern's stage or warmer. A tavern with no
+        /// keeper (or no def) keeps its stair open, as a house's is. A press with no player named is refused.
         /// </summary>
-        public static bool LetsThrough(TavernDef def, IRelationshipService relationships)
+        public static bool LetsThrough(TavernDef def, IRelationshipService relationships, string playerKey)
         {
             if (def == null || def.Keeper == null || string.IsNullOrEmpty(def.Keeper.Id)) return true;
-            if (relationships == null) return false;
-            return def.FlatOpenTo(relationships.Stage(RelationshipGraph.PlayerId, def.Keeper.Id));
+            string endpoint = RelationshipGraph.EndpointOf(playerKey);
+            if (relationships == null || endpoint == null) return false;
+            return def.FlatOpenTo(relationships.Stage(endpoint, def.Keeper.Id));
         }
     }
 }

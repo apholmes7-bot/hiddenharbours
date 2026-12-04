@@ -139,9 +139,9 @@ namespace HiddenHarbours.App.Editor
         /// where the chimney is.</summary>
         public static readonly Seat[] Seats =
         {
-            new Seat(StPetersRoutines.StationTavernBarA, new Vector2(1.07f, 1.0f), 0f, "a stool at the bar, the west end"),
-            new Seat(StPetersRoutines.StationTavernBarB, new Vector2(1.77f, 1.0f), 0f, "a stool at the bar, the middle"),
-            new Seat(StPetersRoutines.StationTavernBarC, new Vector2(2.47f, 1.0f), 0f, "a stool at the bar, the east end"),
+            new Seat(StPetersRoutines.StationTavernBarA, new Vector2(1.07f, 0.8f), 0f, "a stool at the bar, the west end"),
+            new Seat(StPetersRoutines.StationTavernBarB, new Vector2(1.77f, 0.8f), 0f, "a stool at the bar, the middle"),
+            new Seat(StPetersRoutines.StationTavernBarC, new Vector2(2.47f, 0.8f), 0f, "a stool at the bar, the east end"),
             new Seat(StPetersRoutines.StationTavernTableA, new Vector2(-5.05f, 1.15f), 90f, "the round table by the stove, its west stool"),
             new Seat(StPetersRoutines.StationTavernTableB, new Vector2(-3.35f, 1.15f), 270f, "the round table by the stove, its east stool"),
             new Seat(StPetersRoutines.StationTavernTableC, new Vector2(-4.45f, -1.35f), 90f, "the round table by the door, its west stool"),
@@ -384,6 +384,12 @@ namespace HiddenHarbours.App.Editor
             return prefix + p.Name.Replace("wall lamp ", "").Replace(' ', '_');
         }
 
+        /// <summary>The counter's row (round 9). At 1.5 the gap between its back and the back shelf was 0.70 m,
+        /// exactly the width of a man's feet (the walker's foot circle, 0.35 m radius), so nobody could get
+        /// behind the bar to the backroom doorway and the stair up to the flat was out of reach on foot. At 1.3
+        /// the gap is 0.90 m; the stools and the bar seats come south with it.</summary>
+        public const float BarCounterY = 1.3f;
+
         /// <summary>
         /// <b>The furniture, three rooms</b> (round 5). Offsets from the storey's ground centre, world metres.
         ///
@@ -406,12 +412,15 @@ namespace HiddenHarbours.App.Editor
         /// </summary>
         public static readonly Piece[] Furniture =
         {
+            // The counter's row is BarCounterY (round 9): far enough from the back shelf to walk behind.
             // ---- the barroom
-            new Piece("bar counter", BarCounter, 4, new Vector2(1.77f, 1.5f), true),
-            new Piece("back shelf", BackShelf, 0, new Vector2(1.77f, 2.5f), true),
-            new Piece("bar stool west", Stool, 0, new Vector2(1.07f, 1.0f), false),
-            new Piece("bar stool middle", Stool, 0, new Vector2(1.77f, 1.0f), false),
-            new Piece("bar stool east", Stool, 0, new Vector2(2.47f, 1.0f), false),
+            new Piece("bar counter", BarCounter, 4, new Vector2(1.77f, BarCounterY), true),
+            // Round 9: west along the back wall, so its east end leaves him room to turn up into the staff door
+            // (centred on the counter, its corner and the partition's left a pinch narrower than his feet).
+            new Piece("back shelf", BackShelf, 0, new Vector2(1.4f, 2.5f), true),
+            new Piece("bar stool west", Stool, 0, new Vector2(1.07f, 0.8f), false),
+            new Piece("bar stool middle", Stool, 0, new Vector2(1.77f, 0.8f), false),
+            new Piece("bar stool east", Stool, 0, new Vector2(2.47f, 0.8f), false),
             new Piece("round table by the stove", RoundTable, 0, new Vector2(-4.2f, 1.15f), true),
             new Piece("stove table stool west", Stool, 0, new Vector2(-5.05f, 1.15f), false),
             new Piece("stove table stool east", Stool, 0, new Vector2(-3.35f, 1.15f), false),
@@ -436,11 +445,17 @@ namespace HiddenHarbours.App.Editor
                       lamp: true, wall: LampWall.East),
 
             // ---- the backroom
-            new Piece("tool shelf", ToolShelf, 0, new Vector2(3.8f, 2.55f), true, room: TavernRoom.Backroom),
-            new Piece("workbench", Workbench, 0, new Vector2(4.2f, 0.6f), true, room: TavernRoom.Backroom),
+            // Round 9: east of the staff door, not against it. At x 3.8 its west end stood 0.1 m past the
+            // partition, and the gap between the two corners (0.71 m) was narrower than his feet.
+            new Piece("tool shelf", ToolShelf, 0, new Vector2(4.5f, 2.55f), true, room: TavernRoom.Backroom),
+            // Round 9: end-on against the stair run's west face, not across the middle of the floor. Square to the
+            // room it spanned the backroom from the partition almost to the run (0.37 m and 0.09 m either side),
+            // so nobody could get from the staff door to the stair.
+            new Piece("workbench", Workbench, 2, new Vector2(4.56f, 1.2f), true, room: TavernRoom.Backroom),
             new Piece("keg by the partition north", Keg, 0, new Vector2(3.55f, -0.6f), true, room: TavernRoom.Backroom),
             new Piece("keg by the partition south", Keg, 0, new Vector2(3.55f, -1.35f), true, room: TavernRoom.Backroom),
-            new Piece("keg on the floor", Keg, 0, new Vector2(4.2f, -1.35f), true, room: TavernRoom.Backroom),
+            // Round 9: the third keg ("on the floor", at 4.2, -1.35) is gone: its corner and the stair run's left
+            // a 0.71 m pinch on the only way to the stair's foot.
             new Piece("crate by the partition", Crate, 0, new Vector2(3.6f, -2.3f), true, room: TavernRoom.Backroom),
             new Piece("crate by the delivery door", Crate, 0, new Vector2(4.2f, -2.4f), true, room: TavernRoom.Backroom),
             // On the partition's second post (round 6: the partition is cut to a wall base, and each lamp on it
