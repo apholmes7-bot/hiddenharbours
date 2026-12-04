@@ -385,7 +385,7 @@ namespace HiddenHarbours.Art
             // The banks that own no cliff wall hang their turf lip from the ground itself (ShoreBrowLipMath).
             if (_shoreBrowLip == null && _shoreLines != null)
                 _shoreBrowLip = ShoreBrowLipSurface.Create(transform, CliffFaceMixDef.ForScene(gameObject.scene.name),
-                                                           _shoreLines.BrowLipRuns);
+                                                           _shoreLines.BrowLipRuns, _shoreLines.BrowEdgeLipRuns);
             PushAll();
         }
 
