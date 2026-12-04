@@ -1,0 +1,1047 @@
+{
+ "schema": "hidden-harbours/yard-and-lane-contract@1",
+ "kit": "yardAndLane",
+ "kitDef": "proppiecekit.yard_and_lane",
+ "ppu": 32,
+ "view": "3/4 top-down, 40 degrees: 32 px a metre east, 20.5692 px a metre north, 24.5134 px a metre up",
+ "lean": "a north-south standing run leans its top west so its east face and top show (hedges 8 px a metre of height; pickets 12 px a metre, hinged at 0.5 m)",
+ "pieces": [
+  {
+   "piece": "flagPathEW",
+   "file": "YardLane_flagPathEW.png",
+   "def": "proppiece.yard_flagstone_path",
+   "layer": "floor",
+   "w": 32,
+   "h": 21,
+   "pivotPx": [
+    16,
+    11
+   ],
+   "sizeMetres": [
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "piece": "flagPathNS",
+   "file": "YardLane_flagPathNS.png",
+   "def": "proppiece.yard_flagstone_path",
+   "layer": "floor",
+   "w": 32,
+   "h": 21,
+   "pivotPx": [
+    16,
+    11
+   ],
+   "sizeMetres": [
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "piece": "flagPathCornerNE",
+   "file": "YardLane_flagPathCornerNE.png",
+   "def": "proppiece.yard_flagstone_path_corner_ne",
+   "layer": "floor",
+   "w": 32,
+   "h": 21,
+   "pivotPx": [
+    16,
+    11
+   ],
+   "sizeMetres": [
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "piece": "flagPathCornerSE",
+   "file": "YardLane_flagPathCornerSE.png",
+   "def": "proppiece.yard_flagstone_path_corner_se",
+   "layer": "floor",
+   "w": 32,
+   "h": 21,
+   "pivotPx": [
+    16,
+    11
+   ],
+   "sizeMetres": [
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "piece": "flagPathCornerSW",
+   "file": "YardLane_flagPathCornerSW.png",
+   "def": "proppiece.yard_flagstone_path_corner_sw",
+   "layer": "floor",
+   "w": 32,
+   "h": 21,
+   "pivotPx": [
+    16,
+    11
+   ],
+   "sizeMetres": [
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "piece": "flagPathCornerNW",
+   "file": "YardLane_flagPathCornerNW.png",
+   "def": "proppiece.yard_flagstone_path_corner_nw",
+   "layer": "floor",
+   "w": 32,
+   "h": 21,
+   "pivotPx": [
+    16,
+    11
+   ],
+   "sizeMetres": [
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "piece": "flagPathTeeN",
+   "file": "YardLane_flagPathTeeN.png",
+   "def": "proppiece.yard_flagstone_path_tee_n",
+   "layer": "floor",
+   "w": 32,
+   "h": 21,
+   "pivotPx": [
+    16,
+    11
+   ],
+   "sizeMetres": [
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "piece": "flagPathTeeE",
+   "file": "YardLane_flagPathTeeE.png",
+   "def": "proppiece.yard_flagstone_path_tee_e",
+   "layer": "floor",
+   "w": 32,
+   "h": 21,
+   "pivotPx": [
+    16,
+    11
+   ],
+   "sizeMetres": [
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "piece": "flagPathTeeS",
+   "file": "YardLane_flagPathTeeS.png",
+   "def": "proppiece.yard_flagstone_path_tee_s",
+   "layer": "floor",
+   "w": 32,
+   "h": 21,
+   "pivotPx": [
+    16,
+    11
+   ],
+   "sizeMetres": [
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "piece": "flagPathTeeW",
+   "file": "YardLane_flagPathTeeW.png",
+   "def": "proppiece.yard_flagstone_path_tee_w",
+   "layer": "floor",
+   "w": 32,
+   "h": 21,
+   "pivotPx": [
+    16,
+    11
+   ],
+   "sizeMetres": [
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "piece": "flagPathEndN",
+   "file": "YardLane_flagPathEndN.png",
+   "def": "proppiece.yard_flagstone_path_end_n",
+   "layer": "floor",
+   "w": 32,
+   "h": 21,
+   "pivotPx": [
+    16,
+    11
+   ],
+   "sizeMetres": [
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "piece": "flagPathEndE",
+   "file": "YardLane_flagPathEndE.png",
+   "def": "proppiece.yard_flagstone_path_end_e",
+   "layer": "floor",
+   "w": 32,
+   "h": 21,
+   "pivotPx": [
+    16,
+    11
+   ],
+   "sizeMetres": [
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "piece": "flagPathEndS",
+   "file": "YardLane_flagPathEndS.png",
+   "def": "proppiece.yard_flagstone_path_end_s",
+   "layer": "floor",
+   "w": 32,
+   "h": 21,
+   "pivotPx": [
+    16,
+    11
+   ],
+   "sizeMetres": [
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "piece": "flagPathEndW",
+   "file": "YardLane_flagPathEndW.png",
+   "def": "proppiece.yard_flagstone_path_end_w",
+   "layer": "floor",
+   "w": 32,
+   "h": 21,
+   "pivotPx": [
+    16,
+    11
+   ],
+   "sizeMetres": [
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "piece": "flagPathCross",
+   "file": "YardLane_flagPathCross.png",
+   "def": "proppiece.yard_flagstone_path_cross",
+   "layer": "floor",
+   "w": 32,
+   "h": 21,
+   "pivotPx": [
+    16,
+    11
+   ],
+   "sizeMetres": [
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "piece": "laneEW",
+   "file": "YardLane_laneEW.png",
+   "def": "proppiece.yard_gravel_lane",
+   "layer": "floor",
+   "w": 96,
+   "h": 62,
+   "pivotPx": [
+    48,
+    31
+   ],
+   "sizeMetres": [
+    3,
+    3,
+    0
+   ]
+  },
+  {
+   "piece": "laneNS",
+   "file": "YardLane_laneNS.png",
+   "def": "proppiece.yard_gravel_lane",
+   "layer": "floor",
+   "w": 96,
+   "h": 62,
+   "pivotPx": [
+    48,
+    31
+   ],
+   "sizeMetres": [
+    3,
+    3,
+    0
+   ]
+  },
+  {
+   "piece": "laneBendNE",
+   "file": "YardLane_laneBendNE.png",
+   "def": "proppiece.yard_gravel_lane_bend_ne",
+   "layer": "floor",
+   "w": 96,
+   "h": 62,
+   "pivotPx": [
+    48,
+    31
+   ],
+   "sizeMetres": [
+    3,
+    3,
+    0
+   ]
+  },
+  {
+   "piece": "laneBendSE",
+   "file": "YardLane_laneBendSE.png",
+   "def": "proppiece.yard_gravel_lane_bend_se",
+   "layer": "floor",
+   "w": 96,
+   "h": 62,
+   "pivotPx": [
+    48,
+    31
+   ],
+   "sizeMetres": [
+    3,
+    3,
+    0
+   ]
+  },
+  {
+   "piece": "laneBendSW",
+   "file": "YardLane_laneBendSW.png",
+   "def": "proppiece.yard_gravel_lane_bend_sw",
+   "layer": "floor",
+   "w": 96,
+   "h": 62,
+   "pivotPx": [
+    48,
+    31
+   ],
+   "sizeMetres": [
+    3,
+    3,
+    0
+   ]
+  },
+  {
+   "piece": "laneBendNW",
+   "file": "YardLane_laneBendNW.png",
+   "def": "proppiece.yard_gravel_lane_bend_nw",
+   "layer": "floor",
+   "w": 96,
+   "h": 62,
+   "pivotPx": [
+    48,
+    31
+   ],
+   "sizeMetres": [
+    3,
+    3,
+    0
+   ]
+  },
+  {
+   "piece": "laneTeeN",
+   "file": "YardLane_laneTeeN.png",
+   "def": "proppiece.yard_gravel_lane_tee_n",
+   "layer": "floor",
+   "w": 96,
+   "h": 62,
+   "pivotPx": [
+    48,
+    31
+   ],
+   "sizeMetres": [
+    3,
+    3,
+    0
+   ]
+  },
+  {
+   "piece": "laneTeeE",
+   "file": "YardLane_laneTeeE.png",
+   "def": "proppiece.yard_gravel_lane_tee_e",
+   "layer": "floor",
+   "w": 96,
+   "h": 62,
+   "pivotPx": [
+    48,
+    31
+   ],
+   "sizeMetres": [
+    3,
+    3,
+    0
+   ]
+  },
+  {
+   "piece": "laneTeeS",
+   "file": "YardLane_laneTeeS.png",
+   "def": "proppiece.yard_gravel_lane_tee_s",
+   "layer": "floor",
+   "w": 96,
+   "h": 62,
+   "pivotPx": [
+    48,
+    31
+   ],
+   "sizeMetres": [
+    3,
+    3,
+    0
+   ]
+  },
+  {
+   "piece": "laneTeeW",
+   "file": "YardLane_laneTeeW.png",
+   "def": "proppiece.yard_gravel_lane_tee_w",
+   "layer": "floor",
+   "w": 96,
+   "h": 62,
+   "pivotPx": [
+    48,
+    31
+   ],
+   "sizeMetres": [
+    3,
+    3,
+    0
+   ]
+  },
+  {
+   "piece": "laneEndN",
+   "file": "YardLane_laneEndN.png",
+   "def": "proppiece.yard_gravel_lane_end_n",
+   "layer": "floor",
+   "w": 96,
+   "h": 62,
+   "pivotPx": [
+    48,
+    31
+   ],
+   "sizeMetres": [
+    3,
+    3,
+    0
+   ]
+  },
+  {
+   "piece": "laneEndE",
+   "file": "YardLane_laneEndE.png",
+   "def": "proppiece.yard_gravel_lane_end_e",
+   "layer": "floor",
+   "w": 96,
+   "h": 62,
+   "pivotPx": [
+    48,
+    31
+   ],
+   "sizeMetres": [
+    3,
+    3,
+    0
+   ]
+  },
+  {
+   "piece": "laneEndS",
+   "file": "YardLane_laneEndS.png",
+   "def": "proppiece.yard_gravel_lane_end_s",
+   "layer": "floor",
+   "w": 96,
+   "h": 62,
+   "pivotPx": [
+    48,
+    31
+   ],
+   "sizeMetres": [
+    3,
+    3,
+    0
+   ]
+  },
+  {
+   "piece": "laneEndW",
+   "file": "YardLane_laneEndW.png",
+   "def": "proppiece.yard_gravel_lane_end_w",
+   "layer": "floor",
+   "w": 96,
+   "h": 62,
+   "pivotPx": [
+    48,
+    31
+   ],
+   "sizeMetres": [
+    3,
+    3,
+    0
+   ]
+  },
+  {
+   "piece": "laneCross",
+   "file": "YardLane_laneCross.png",
+   "def": "proppiece.yard_gravel_lane_cross",
+   "layer": "floor",
+   "w": 96,
+   "h": 62,
+   "pivotPx": [
+    48,
+    31
+   ],
+   "sizeMetres": [
+    3,
+    3,
+    0
+   ]
+  },
+  {
+   "piece": "gravelPadNS",
+   "file": "YardLane_gravelPadNS.png",
+   "def": "proppiece.yard_gravel_pad_ns",
+   "layer": "floor",
+   "w": 96,
+   "h": 103,
+   "pivotPx": [
+    48,
+    51
+   ],
+   "sizeMetres": [
+    3,
+    5,
+    0
+   ]
+  },
+  {
+   "piece": "gravelPadEW",
+   "file": "YardLane_gravelPadEW.png",
+   "def": "proppiece.yard_gravel_pad_ew",
+   "layer": "floor",
+   "w": 160,
+   "h": 62,
+   "pivotPx": [
+    80,
+    31
+   ],
+   "sizeMetres": [
+    5,
+    3,
+    0
+   ]
+  },
+  {
+   "piece": "picketEW",
+   "file": "YardLane_picketEW.png",
+   "def": "proppiece.yard_picket_fence",
+   "layer": "raised",
+   "w": 32,
+   "h": 25,
+   "pivotPx": [
+    16,
+    24
+   ],
+   "sizeMetres": [
+    1,
+    0.08,
+    0.97
+   ]
+  },
+  {
+   "piece": "picketNS",
+   "file": "YardLane_picketNS.png",
+   "def": "proppiece.yard_picket_fence",
+   "layer": "raised",
+   "w": 12,
+   "h": 40,
+   "pivotPx": [
+    6,
+    32
+   ],
+   "sizeMetres": [
+    0.08,
+    1,
+    0.97
+   ]
+  },
+  {
+   "piece": "picketPost",
+   "file": "YardLane_picketPost.png",
+   "def": "proppiece.yard_picket_post",
+   "layer": "raised",
+   "w": 6,
+   "h": 30,
+   "pivotPx": [
+    3,
+    29
+   ],
+   "sizeMetres": [
+    0.16,
+    0.16,
+    1.1
+   ]
+  },
+  {
+   "piece": "picketGateEW",
+   "file": "YardLane_picketGateEW.png",
+   "def": "proppiece.yard_picket_gate",
+   "layer": "raised",
+   "w": 28,
+   "h": 25,
+   "pivotPx": [
+    14,
+    24
+   ],
+   "sizeMetres": [
+    0.88,
+    0.08,
+    0.97
+   ]
+  },
+  {
+   "piece": "picketGateNS",
+   "file": "YardLane_picketGateNS.png",
+   "def": "proppiece.yard_picket_gate",
+   "layer": "raised",
+   "w": 11,
+   "h": 37,
+   "pivotPx": [
+    5,
+    30
+   ],
+   "sizeMetres": [
+    0.08,
+    0.88,
+    0.97
+   ]
+  },
+  {
+   "piece": "hedgeEW",
+   "file": "YardLane_hedgeEW.png",
+   "def": "proppiece.yard_privet_hedge",
+   "layer": "raised",
+   "w": 44,
+   "h": 55,
+   "pivotPx": [
+    28,
+    46
+   ],
+   "sizeMetres": [
+    1,
+    0.9,
+    1.5
+   ]
+  },
+  {
+   "piece": "hedgeNS",
+   "file": "YardLane_hedgeNS.png",
+   "def": "proppiece.yard_privet_hedge",
+   "layer": "raised",
+   "w": 40,
+   "h": 56,
+   "pivotPx": [
+    26,
+    48
+   ],
+   "sizeMetres": [
+    0.9,
+    1,
+    1.5
+   ]
+  },
+  {
+   "piece": "hedgeCornerNE",
+   "file": "YardLane_hedgeCornerNE.png",
+   "def": "proppiece.yard_privet_hedge_corner_ne",
+   "layer": "raised",
+   "w": 27,
+   "h": 46,
+   "pivotPx": [
+    26,
+    37
+   ],
+   "sizeMetres": [
+    0.45,
+    0.45,
+    1.5
+   ]
+  },
+  {
+   "piece": "hedgeCornerSE",
+   "file": "YardLane_hedgeCornerSE.png",
+   "def": "proppiece.yard_privet_hedge_corner_se",
+   "layer": "raised",
+   "w": 27,
+   "h": 47,
+   "pivotPx": [
+    26,
+    46
+   ],
+   "sizeMetres": [
+    0.45,
+    0.45,
+    1.5
+   ]
+  },
+  {
+   "piece": "hedgeCornerSW",
+   "file": "YardLane_hedgeCornerSW.png",
+   "def": "proppiece.yard_privet_hedge_corner_sw",
+   "layer": "raised",
+   "w": 26,
+   "h": 47,
+   "pivotPx": [
+    12,
+    46
+   ],
+   "sizeMetres": [
+    0.45,
+    0.45,
+    1.5
+   ]
+  },
+  {
+   "piece": "hedgeCornerNW",
+   "file": "YardLane_hedgeCornerNW.png",
+   "def": "proppiece.yard_privet_hedge_corner_nw",
+   "layer": "raised",
+   "w": 26,
+   "h": 46,
+   "pivotPx": [
+    12,
+    37
+   ],
+   "sizeMetres": [
+    0.45,
+    0.45,
+    1.5
+   ]
+  },
+  {
+   "piece": "hedgeEndS",
+   "file": "YardLane_hedgeEndS.png",
+   "def": "proppiece.yard_privet_hedge_end_s",
+   "layer": "raised",
+   "w": 40,
+   "h": 38,
+   "pivotPx": [
+    26,
+    37
+   ],
+   "sizeMetres": [
+    0.9,
+    0,
+    1.5
+   ]
+  },
+  {
+   "piece": "hedgeEndE",
+   "file": "YardLane_hedgeEndE.png",
+   "def": "proppiece.yard_privet_hedge_end_e",
+   "layer": "raised",
+   "w": 13,
+   "h": 52,
+   "pivotPx": [
+    12,
+    44
+   ],
+   "sizeMetres": [
+    0,
+    0.9,
+    1.5
+   ]
+  },
+  {
+   "piece": "hedgeLowEW",
+   "file": "YardLane_hedgeLowEW.png",
+   "def": "proppiece.yard_box_hedge",
+   "layer": "raised",
+   "w": 40,
+   "h": 39,
+   "pivotPx": [
+    24,
+    32
+   ],
+   "sizeMetres": [
+    1,
+    0.7,
+    1
+   ]
+  },
+  {
+   "piece": "hedgeLowNS",
+   "file": "YardLane_hedgeLowNS.png",
+   "def": "proppiece.yard_box_hedge",
+   "layer": "raised",
+   "w": 30,
+   "h": 44,
+   "pivotPx": [
+    19,
+    35
+   ],
+   "sizeMetres": [
+    0.7,
+    1,
+    1
+   ]
+  },
+  {
+   "piece": "hedgeLowCornerNE",
+   "file": "YardLane_hedgeLowCornerNE.png",
+   "def": "proppiece.yard_box_hedge_corner_ne",
+   "layer": "raised",
+   "w": 20,
+   "h": 32,
+   "pivotPx": [
+    19,
+    25
+   ],
+   "sizeMetres": [
+    0.35,
+    0.35,
+    1
+   ]
+  },
+  {
+   "piece": "hedgeLowCornerSE",
+   "file": "YardLane_hedgeLowCornerSE.png",
+   "def": "proppiece.yard_box_hedge_corner_se",
+   "layer": "raised",
+   "w": 20,
+   "h": 33,
+   "pivotPx": [
+    19,
+    32
+   ],
+   "sizeMetres": [
+    0.35,
+    0.35,
+    1
+   ]
+  },
+  {
+   "piece": "hedgeLowCornerSW",
+   "file": "YardLane_hedgeLowCornerSW.png",
+   "def": "proppiece.yard_box_hedge_corner_sw",
+   "layer": "raised",
+   "w": 19,
+   "h": 33,
+   "pivotPx": [
+    8,
+    32
+   ],
+   "sizeMetres": [
+    0.35,
+    0.35,
+    1
+   ]
+  },
+  {
+   "piece": "hedgeLowCornerNW",
+   "file": "YardLane_hedgeLowCornerNW.png",
+   "def": "proppiece.yard_box_hedge_corner_nw",
+   "layer": "raised",
+   "w": 19,
+   "h": 32,
+   "pivotPx": [
+    8,
+    25
+   ],
+   "sizeMetres": [
+    0.35,
+    0.35,
+    1
+   ]
+  },
+  {
+   "piece": "hedgeLowEndS",
+   "file": "YardLane_hedgeLowEndS.png",
+   "def": "proppiece.yard_box_hedge_end_s",
+   "layer": "raised",
+   "w": 30,
+   "h": 26,
+   "pivotPx": [
+    19,
+    25
+   ],
+   "sizeMetres": [
+    0.7,
+    0,
+    1
+   ]
+  },
+  {
+   "piece": "hedgeLowEndE",
+   "file": "YardLane_hedgeLowEndE.png",
+   "def": "proppiece.yard_box_hedge_end_e",
+   "layer": "raised",
+   "w": 9,
+   "h": 36,
+   "pivotPx": [
+    8,
+    30
+   ],
+   "sizeMetres": [
+    0,
+    0.7,
+    1
+   ]
+  },
+  {
+   "piece": "mailboxEastWhite",
+   "file": "YardLane_mailboxEastWhite.png",
+   "def": "proppiece.yard_mailbox_east_white",
+   "layer": "raised",
+   "w": 16,
+   "h": 39,
+   "pivotPx": [
+    8,
+    38
+   ],
+   "sizeMetres": [
+    0.5,
+    0.26,
+    1.44
+   ]
+  },
+  {
+   "piece": "mailboxWestWhite",
+   "file": "YardLane_mailboxWestWhite.png",
+   "def": "proppiece.yard_mailbox_west_white",
+   "layer": "raised",
+   "w": 16,
+   "h": 34,
+   "pivotPx": [
+    8,
+    33
+   ],
+   "sizeMetres": [
+    0.5,
+    0.26,
+    1.44
+   ]
+  },
+  {
+   "piece": "mailboxEastBlack",
+   "file": "YardLane_mailboxEastBlack.png",
+   "def": "proppiece.yard_mailbox_east_black",
+   "layer": "raised",
+   "w": 16,
+   "h": 39,
+   "pivotPx": [
+    8,
+    38
+   ],
+   "sizeMetres": [
+    0.5,
+    0.26,
+    1.44
+   ]
+  },
+  {
+   "piece": "mailboxWestBlack",
+   "file": "YardLane_mailboxWestBlack.png",
+   "def": "proppiece.yard_mailbox_west_black",
+   "layer": "raised",
+   "w": 16,
+   "h": 34,
+   "pivotPx": [
+    8,
+    33
+   ],
+   "sizeMetres": [
+    0.5,
+    0.26,
+    1.44
+   ]
+  },
+  {
+   "piece": "mailboxEastCedar",
+   "file": "YardLane_mailboxEastCedar.png",
+   "def": "proppiece.yard_mailbox_east_cedar",
+   "layer": "raised",
+   "w": 16,
+   "h": 39,
+   "pivotPx": [
+    8,
+    38
+   ],
+   "sizeMetres": [
+    0.5,
+    0.26,
+    1.44
+   ]
+  },
+  {
+   "piece": "mailboxWestCedar",
+   "file": "YardLane_mailboxWestCedar.png",
+   "def": "proppiece.yard_mailbox_west_cedar",
+   "layer": "raised",
+   "w": 16,
+   "h": 34,
+   "pivotPx": [
+    8,
+    33
+   ],
+   "sizeMetres": [
+    0.5,
+    0.26,
+    1.44
+   ]
+  },
+  {
+   "piece": "mailboxesEast",
+   "file": "YardLane_mailboxesEast.png",
+   "def": "proppiece.yard_mailboxes_east",
+   "layer": "raised",
+   "w": 16,
+   "h": 70,
+   "pivotPx": [
+    8,
+    52
+   ],
+   "sizeMetres": [
+    0.5,
+    2,
+    1.48
+   ]
+  },
+  {
+   "piece": "mailboxesWest",
+   "file": "YardLane_mailboxesWest.png",
+   "def": "proppiece.yard_mailboxes_west",
+   "layer": "raised",
+   "w": 16,
+   "h": 65,
+   "pivotPx": [
+    8,
+    47
+   ],
+   "sizeMetres": [
+    0.5,
+    2,
+    1.48
+   ]
+  }
+ ]
+}
