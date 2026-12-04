@@ -209,6 +209,7 @@ namespace HiddenHarbours.Tests.PlayMode
             for (int i = 0; i < 20; i++) yield return null;
             yield return Shoot(clock, output, "backroom-1200", back, 12f);
             yield return Shoot(clock, output, "backroom-2100", back, 21f);
+            yield return Shoot(clock, output, "backroom-2300", back, 23f);
 
             // The flat over it, by the stair.
             Assert.IsTrue(interior.TryGoToLevel(1), "the stair would not take the player up");
@@ -216,6 +217,8 @@ namespace HiddenHarbours.Tests.PlayMode
             for (int i = 0; i < 20; i++) yield return null;
             Vector2 flat = interior.FootprintFor(1).Centre;
             yield return Shoot(clock, output, "flat-1200-day", flat, 12f);
+            yield return Shoot(clock, output, "flat-2100-evening", flat, 21f);
+            yield return Shoot(clock, output, "flat-2300-late", flat, 23f);
             yield return Shoot(clock, output, "flat-2330-night", flat, 23.5f);
             File.WriteAllText(Path.Combine(output, "flat.txt"), "level=" + interior.Level + " centre=" + flat.ToString("F2")
                 + " player=" + ((Vector2)player.position).ToString("F2") + "\n");
