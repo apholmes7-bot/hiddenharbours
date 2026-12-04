@@ -1,0 +1,159 @@
+'use strict';
+/* warmGlass.cjs: THE WARM-GLASS RULE for every lit window pane in a night picture. Node 18+, built-ins only.
+   The rule is written out in README.md ("The warm-glass rule"); this file is its only implementation. Other bakes call it
+   in one line:
+
+     const WG = require('<rigs>/nmc-warm-glass/warmGlass.cjs');
+     const glow = WG.glowOf('NmcFishPlant_exterior', nightRender);      // a light pass render: { w, h, rgba, frame | fr }
+     const glow = WG.fromPictures('grocery_8f3fde', day, night);         // two pictures { w, h, rgba } of one size
+     const glow = WG.fromMask('SetPiece_shed', w, h, mask, keys);        // a pane mask you already have
+
+   Each returns { w, h, rgba, labels, panes, windows, unframed }: the _glow overlay (only the changed pixels, alpha 0 or 255, the size of the
+   picture it was given) and the list of panes and windows it painted. Nothing here reads a clock or Math.random: the same
+   input always gives the same bytes. */
+
+// ---- the ramp: the light pass's own WARM ramp (coastalPass.js, CoastalPass.light.WARM), so a pane sits in the same light as
+// every lamp lens the light pass draws. Every pixel this module writes is one of these six hexes.
+const RAMP = {
+  deep: '#5c3a1a',    // WARM[0]: a carried-over lamp pixel darker than half way; never in a pane
+  shade: '#93602b',   // WARM[1]: a curtain or blind; the edge step of a dim pane (a roof light)
+  edge: '#c88b3d',    // WARM[2]: a lit pane's edge step, against its frame
+  mid: '#e6b35a',     // WARM[3]: a lit pane's middle step
+  centre: '#f6d68b',  // WARM[4]: a lit pane's warm centre
+  hot: '#fff0c2',     // WARM[5]: a carried-over lamp lens; never in a pane
+};
+const HEXES = [RAMP.deep, RAMP.shade, RAMP.edge, RAMP.mid, RAMP.centre, RAMP.hot];
+const rgb = (hex) => [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)];
+const RGB = Object.fromEntries(Object.entries(RAMP).map(([k, v]) => [k, rgb(v)]));
+// the three steps of a pane, outermost first: a lit window, and a dim pane (a roof light, which passes the work lights at half)
+const STEPS = { 1: ['edge', 'mid', 'centre'], 2: ['shade', 'edge', 'mid'] };
+const LAMP = ['hot', 'deep'];   // the only tones a carried-over lamp lens takes
+// treatments: h % 16 -> 0..4 curtain, 5..8 blind, 9..15 plain (5/16, 4/16, 7/16)
+const TREAT = { curtainBelow: 5, blindBelow: 9, of: 16 };
+const BLIND_DEPTH = [1 / 4, 1 / 3, 3 / 5];
+const GAP = 2;               // panes whose boxes are at most 2 px apart (a glazing bar) are one window
+const MIN_CURTAIN = [4, 5];  // a window at least 4 px wide and 5 px tall can carry a curtain
+const MIN_BLIND = [3, 4];    // ... at least 3 wide and 4 tall a blind
+const PARTED_W = 16;         // a curtain on a window at least 16 px wide may be parted (both sides)
+const PARTED_K = 0.6;        // ... each half of a parted pair is 0.6 of a single drape's width
+const UNFRAMED = 0.1;        // a pane more than 1 in 10 of whose surrounding pixels are transparent has no frame: left unlit
+const DRAPE_H = 12;          // a window at least 12 px tall and taller than wide hangs a drape gathered at a tie-back; others a straight band
+
+// FNV-1a, 32 bit: the deterministic choice per window
+function fnv(s) { let x = 0x811c9dc5; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 0x01000193) >>> 0; } return x >>> 0; }
+
+/* step bands of a pane from its depth D (the largest 4-neighbour distance of any pane pixel to the nearest non-pane pixel;
+   an edge pixel has d = 1). Returns the step index 0 edge, 1 middle, 2 centre for a pixel at distance d. */
+function bandOf(d, D) {
+  if (D <= 1) return 1;                    // a pane 1-2 px thick: one flat step, the middle tone
+  if (D === 2) return d <= 1 ? 1 : 2;      // 3-4 px thick: two steps, middle edge and warm centre
+  const e = Math.max(1, Math.floor(D / 6)), m = Math.max(1, Math.floor(D / 3));
+  return d <= e ? 0 : d <= e + m ? 1 : 2;  // 5 px and thicker: three steps, edge, middle, centre
+}
+/* the band widths for a pane of thickness t px (its thinnest direction), for the README table */
+function bandsFor(t) { const D = Math.ceil(t / 2); if (D <= 1) return { steps: 1, edge: 0, mid: t, centre: 0 };
+  if (D === 2) return { steps: 2, edge: 0, mid: 1, centre: t - 2 };
+  const e = Math.max(1, Math.floor(D / 6)), m = Math.max(1, Math.floor(D / 3)); return { steps: 3, edge: e, mid: m, centre: Math.max(0, t - 2 * (e + m)) }; }
+
+/* the core. mask: Uint8Array w*h, 0 not glass, 1 lit window glass, 2 dim glass (a roof light). o.keys: optional Int32Array
+   w*h, a stable identity per glass pixel (the light pass's face id), so one window chooses the same curtain from every
+   facing. o.copy: optional { rgba, mask } of other lit pixels (lamp lenses) to carry into the overlay unchanged (snapped to
+   the ramp). o.rgba: optional, the picture itself (its alpha finds unframed panes). Returns { w, h, rgba, labels, panes, windows, unframed } (labels: each pixel's pane index, -1 elsewhere). */
+function paint(id, w, h, mask, o) {
+  o = o || {}; const N = w * h, lab = new Int32Array(N).fill(-1); let panes = []; const out = new Uint8Array(N * 4), tone = new Int8Array(N).fill(-1);
+  // 1. panes: 4-connected runs of one glass level, labelled in raster order
+  const stack = new Int32Array(N);
+  for (let s = 0; s < N; s++) { if (!mask[s] || lab[s] >= 0) continue; const lv = mask[s], P = { i: panes.length, level: lv, px: [], x0: w, y0: h, x1: -1, y1: -1, key: Infinity };
+    let sp = 0; stack[sp++] = s; lab[s] = P.i;
+    while (sp) { const q = stack[--sp], x = q % w, y = (q - x) / w; P.px.push(q); if (x < P.x0) P.x0 = x; if (x > P.x1) P.x1 = x; if (y < P.y0) P.y0 = y; if (y > P.y1) P.y1 = y;
+      if (o.keys && o.keys[q] >= 0 && o.keys[q] < P.key) P.key = o.keys[q];
+      if (x > 0 && mask[q - 1] === lv && lab[q - 1] < 0) { lab[q - 1] = P.i; stack[sp++] = q - 1; }
+      if (x < w - 1 && mask[q + 1] === lv && lab[q + 1] < 0) { lab[q + 1] = P.i; stack[sp++] = q + 1; }
+      if (y > 0 && mask[q - w] === lv && lab[q - w] < 0) { lab[q - w] = P.i; stack[sp++] = q - w; }
+      if (y < h - 1 && mask[q + w] === lv && lab[q + w] < 0) { lab[q + w] = P.i; stack[sp++] = q + w; } }
+    P.px.sort((a, b) => a - b); panes.push(P); }
+  // 1b. a pane with no frame: more than UNFRAMED of the pixels around it are transparent in the picture (o.rgba). That is a sheet
+  // of glass hanging in the air (a kit defect), not a window in a wall: it is left unlit and reported, never painted
+  const unframed = [];
+  if (o.rgba) for (const P of panes) { let all = 0, open = 0; const seen = new Set();
+    for (const q of P.px) { const x = q % w, y = (q - x) / w; for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) { const X = x + dx, Y = y + dy, j = Y * w + X;
+      if (X < 0 || Y < 0 || X >= w || Y >= h) { all++; open++; continue; } if (lab[j] === P.i || seen.has(j)) continue; seen.add(j); all++; if (!o.rgba[j * 4 + 3]) open++; } }
+    if (all && open / all > UNFRAMED) { P.unframed = true; unframed.push({ box: [P.x0, P.y0, P.x1, P.y1], px: P.px.length }); for (const q of P.px) lab[q] = -1; } }
+  const all = panes; panes = all.filter(P => !P.unframed); panes.forEach((P, k) => { P.i = k; for (const q of P.px) lab[q] = k; });
+  // 2. steps: the city-block distance of each pane pixel to the nearest pixel outside its pane, banded by the pane's depth
+  for (const P of panes) { const bw = P.x1 - P.x0 + 3, bh = P.y1 - P.y0 + 3, d = new Int32Array(bw * bh), INF = 1 << 29;
+    for (const q of P.px) { const x = q % w, y = (q - x) / w; d[(y - P.y0 + 1) * bw + (x - P.x0 + 1)] = INF; }
+    for (let y = 1; y < bh - 1; y++) for (let x = 1; x < bw - 1; x++) { const k = y * bw + x; if (d[k]) d[k] = Math.min(d[k], d[k - bw] + 1, d[k - 1] + 1); }
+    for (let y = bh - 2; y >= 1; y--) for (let x = bw - 2; x >= 1; x--) { const k = y * bw + x; if (d[k]) d[k] = Math.min(d[k], d[k + bw] + 1, d[k + 1] + 1); }
+    let D = 0; for (const q of P.px) { const x = q % w, y = (q - x) / w, v = d[(y - P.y0 + 1) * bw + (x - P.x0 + 1)]; if (v > D) D = v; }
+    P.depth = D; P.steps = D <= 1 ? 1 : D === 2 ? 2 : 3;
+    for (const q of P.px) { const x = q % w, y = (q - x) / w; tone[q] = bandOf(d[(y - P.y0 + 1) * bw + (x - P.x0 + 1)], D); } }
+  // 3. windows: lit panes that share a key, or whose boxes are at most GAP px apart, are one window (union-find, smallest index wins)
+  const lit = panes.filter(P => P.level === 1), par = panes.map((_, i) => i), find = (i) => { while (par[i] !== i) i = par[i] = par[par[i]]; return i; };
+  const join = (a, b) => { a = find(a); b = find(b); if (a !== b) { if (a < b) par[b] = a; else par[a] = b; } };
+  for (let a = 0; a < lit.length; a++) for (let b = a + 1; b < lit.length; b++) { const A = lit[a], B = lit[b];
+    const gx = Math.max(0, Math.max(A.x0, B.x0) - Math.min(A.x1, B.x1) - 1), gy = Math.max(0, Math.max(A.y0, B.y0) - Math.min(A.y1, B.y1) - 1);
+    if ((A.key !== Infinity && A.key === B.key) || (gx <= GAP && gy <= GAP)) join(A.i, B.i); }
+  const W = new Map(); for (const P of lit) { const r = find(P.i); if (!W.has(r)) W.set(r, { panes: [], x0: w, y0: h, x1: -1, y1: -1, key: Infinity }); const V = W.get(r);
+    V.panes.push(P); V.x0 = Math.min(V.x0, P.x0); V.y0 = Math.min(V.y0, P.y0); V.x1 = Math.max(V.x1, P.x1); V.y1 = Math.max(V.y1, P.y1); V.key = Math.min(V.key, P.key); }
+  const windows = [...W.values()];
+  // 4. the curtain or blind on a deterministic subset: FNV-1a of "<id>|<key>", key = the window's face id or else its box corner
+  const shade = new Uint8Array(N);
+  for (const V of windows) { const ww = V.x1 - V.x0 + 1, wh = V.y1 - V.y0 + 1, key = V.key !== Infinity ? 'f' + V.key : V.x0 + ',' + V.y0, hv = fnv(id + '|' + key), sel = hv % TREAT.of;
+    V.hash = hv.toString(16).padStart(8, '0'); V.treat = 'plain';
+    const inV = new Set(); for (const P of V.panes) for (const q of P.px) inV.add(q);
+    if (sel < TREAT.curtainBelow && ww >= MIN_CURTAIN[0] && wh >= MIN_CURTAIN[1]) {
+      const parted = ww >= PARTED_W && ((hv >>> 5) & 1) === 1, side = ((hv >>> 4) & 1) ? 'right' : 'left'; const drape = wh >= DRAPE_H && wh >= ww; V.treat = parted ? 'curtains parted' : 'curtain ' + side;
+      for (let y = V.y0; y <= V.y1; y++) { let a = -1, b = -1; for (let x = V.x0; x <= V.x1; x++) if (inV.has(y * w + x)) { if (a < 0) a = x; b = x; } if (a < 0) continue;
+        const span = b - a + 1, r = wh > 1 ? (y - V.y0) / (wh - 1) : 0, f = !drape ? 0.25 : r <= 0.6 ? 0.34 - 0.16 * (r / 0.6) : 0.22;
+        const cap = parted ? Math.floor(span / 2) - 1 : span - 2; let cw = Math.min(cap, Math.max(1, Math.round(span * (parted ? f * PARTED_K : f)))); if (cw < 1) continue;
+        for (let x = a; x <= b; x++) { const q = y * w + x; if (!inV.has(q)) continue; const L = x - a < cw, R = b - x < cw;
+          if (parted ? (L || R) : side === 'left' ? L : R) shade[q] = 1; } } }
+    else if (sel >= TREAT.curtainBelow && sel < TREAT.blindBelow && ww >= MIN_BLIND[0] && wh >= MIN_BLIND[1]) {
+      const frac = BLIND_DEPTH[(hv >>> 6) % 3], dep = Math.max(1, Math.round(wh * frac)); V.treat = 'blind ' + ['1/4', '1/3', '3/5'][(hv >>> 6) % 3];
+      for (let x = V.x0; x <= V.x1; x++) { let t = -1; for (let y = V.y0; y <= V.y1; y++) { const q = y * w + x; if (!inV.has(q)) continue; if (t < 0) t = y; if (y - t < dep) shade[q] = 1; } } } }
+  // 5. colour, then fold away any lone pixel (a pane pixel whose 4 neighbours are all one other pane colour) into its neighbours
+  const col = new Int8Array(N).fill(-1), NAMES = Object.keys(RAMP);
+  for (const P of panes) for (const q of P.px) col[q] = shade[q] ? NAMES.indexOf('shade') : NAMES.indexOf(STEPS[P.level][tone[q]]);
+  const fix = col.slice();
+  for (const P of panes) for (const q of P.px) { const x = q % w, y = (q - x) / w; if (x === 0 || y === 0 || x === w - 1 || y === h - 1) continue;
+    const n = [col[q - 1], col[q + 1], col[q - w], col[q + w]]; if (n[0] >= 0 && n.every(v => v === n[0]) && n[0] !== col[q]) fix[q] = n[0]; }
+  for (const P of panes) { const used = new Set(); for (const q of P.px) { const c = NAMES[fix[q]], a = q * 4, v = RGB[c]; out[a] = v[0]; out[a + 1] = v[1]; out[a + 2] = v[2]; out[a + 3] = 255; used.add(c); }
+    P.tones = [...used].sort(); }
+  // 6. other lit pixels (lamp lenses), carried over in the two lamp tones only (never a pane tone, so a lens never reads as a
+  // step of the pane beside it): the nearest of hot and deep
+  if (o.copy) for (let q = 0; q < N; q++) { if (!o.copy.mask[q] || mask[q] || lab[q] >= 0) continue; const a = q * 4, s = o.copy.rgba; let best = LAMP[0], bd = 1e9;
+    for (const k of LAMP) { const v = RGB[k], dd = (v[0] - s[a]) ** 2 + (v[1] - s[a + 1]) ** 2 + (v[2] - s[a + 2]) ** 2; if (dd < bd) { bd = dd; best = k; } }
+    const v = RGB[best]; out[a] = v[0]; out[a + 1] = v[1]; out[a + 2] = v[2]; out[a + 3] = 255; }
+  return { w, h, rgba: out, labels: lab, panes: panes.map(P => ({ i: P.i, level: P.level, box: [P.x0, P.y0, P.x1, P.y1], px: P.px.length, depth: P.depth, steps: P.steps, tones: P.tones, key: P.key === Infinity ? null : P.key })),
+    windows: windows.map(V => ({ box: [V.x0, V.y0, V.x1, V.y1], panes: V.panes.map(P => P.i), key: V.key === Infinity ? null : V.key, hash: V.hash, treat: V.treat })), unframed };
+}
+
+/* emitter names the light pass gives glass: 'win', 'win:<anything>' (lit window glass), 'rooflight' (dim glass) */
+const levelOfEmitter = (name) => !name ? 0 : name === 'rooflight' ? 2 : /^win(:|$)/.test(name) ? 1 : 0;
+/* from a CoastalPass light render { w, h, rgba, frame | fr }: the frame's emitter tags name the panes, its face ids key the
+   windows, and the render's other emitter pixels (lamp lenses, lanterns) are carried over */
+function glowOf(id, R, o) {
+  const fr = R.frame || R.fr, gb = fr.gb, EM = fr.mdl.EM, W = R.w, H = R.h, N = W * H, mask = new Uint8Array(N), keys = new Int32Array(N).fill(-1), other = new Uint8Array(N);
+  if (fr.W !== W || fr.H !== H) throw new Error('warmGlass: the frame is ' + fr.W + 'x' + fr.H + ', the picture ' + W + 'x' + H);
+  const lv = EM.map(levelOfEmitter);
+  for (let i = 0; i < N; i++) { if (!gb.a[i] || !R.rgba[i * 4 + 3]) continue; const e = gb.em[i]; if (!e) continue; if (lv[e]) { mask[i] = lv[e]; keys[i] = gb.fid ? gb.fid[i] : -1; } else if (R.rgba[i * 4 + 3]) other[i] = 1; }
+  return paint(id, W, H, mask, Object.assign({ keys, rgba: R.rgba, copy: { rgba: R.rgba, mask: other } }, o));
+}
+/* from a pane mask you already have (e.g. a material's pixels in a rig with no emitters) */
+function fromMask(id, w, h, mask, keys, o) { return paint(id, w, h, mask, Object.assign({ keys }, o)); }
+/* from two pictures of one size: a pane pixel is opaque in both and lit at night: warm and bright (R >= 170, R >= G >= B,
+   R - B >= 60). This cannot tell a lamp lens from a pane: every lit run is painted as a pane. Pass o.isPane(box, px) to keep
+   some runs out (they are then carried over as they are, snapped to the ramp). */
+function isLit(r, g, b) { return r >= 170 && r >= g && g >= b && r - b >= 60; }
+function fromPictures(id, day, night, o) {
+  o = o || {}; if (day.w !== night.w || day.h !== night.h) throw new Error('warmGlass: day ' + day.w + 'x' + day.h + ' and night ' + night.w + 'x' + night.h + ' differ');
+  const N = day.w * day.h, mask = new Uint8Array(N), d = day.rgba, n = night.rgba;
+  for (let i = 0; i < N; i++) { const a = i * 4; if (d[a + 3] === 255 && n[a + 3] === 255 && isLit(n[a], n[a + 1], n[a + 2])) mask[i] = 1; }
+  if (o.isPane) { const pre = paint(id, day.w, day.h, mask), other = new Uint8Array(N);
+    const drop = new Set(pre.panes.filter(P => !o.isPane(P.box, P.px)).map(P => P.i));
+    for (let q = 0; q < N; q++) if (mask[q] && drop.has(pre.labels[q])) { mask[q] = 0; other[q] = 1; }
+    return paint(id, day.w, day.h, mask, { rgba: n, copy: { rgba: n, mask: other } }); }
+  return paint(id, day.w, day.h, mask, { rgba: n });
+}
+module.exports = { RAMP, HEXES, STEPS, LAMP, TREAT, BLIND_DEPTH, GAP, MIN_CURTAIN, MIN_BLIND, PARTED_W, PARTED_K, DRAPE_H, UNFRAMED, fnv, bandOf, bandsFor, paint, glowOf, fromMask, fromPictures, isLit, levelOfEmitter };
