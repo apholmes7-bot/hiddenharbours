@@ -244,7 +244,7 @@ namespace HiddenHarbours.Tests.RigBaking
             new Snapshot("interior", "docs/art/rigs/village-return/houses-kit/Art/interiorIsoRig.js",
                          "InteriorIso", AzimuthConvention.CounterClockwise, "house", "coastalPass"),
             new Snapshot("interiorProp", "docs/art/rigs/interiorPropRig.js",
-                         "PropIso", AzimuthConvention.CounterClockwise),
+                         "PropIso", AzimuthConvention.CounterClockwise, "edgeStep"),
             new Snapshot("lobsterBoat", "docs/art/rigs/lobsterBoatIsoRig.js",
                          "LobsterBoatIso", AzimuthConvention.CounterClockwise),
             // Eighteen hulls off one generator (fleet rig pack). CCW re-measured against

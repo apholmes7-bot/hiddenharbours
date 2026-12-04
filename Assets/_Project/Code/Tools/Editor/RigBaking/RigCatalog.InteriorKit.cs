@@ -51,8 +51,10 @@ namespace HiddenHarbours.Tools.RigBaking
                 // room floor point with no offset maths. Exposes project() like the room does, which is
                 // how InteriorRigAzimuthProbe proves the two share one camera and one turntable rather
                 // than declaring it. Its render() takes (name, dir, opts), not (dir, opts).
+                // Its silhouette ring is stepped by _shared/edgeStep.js (2026-12-03), so that loads first.
                 ["interiorProp"] = new RigEntry($"{RigFolder}/interiorPropRig.js", "PropIso",
-                                                AzimuthConvention.CounterClockwise),
+                                                AzimuthConvention.CounterClockwise,
+                                                new[] { "edgeStep" }),
             };
     }
 }

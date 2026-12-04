@@ -3,7 +3,7 @@
    APPLIANCES the compositor drops onto the interior floor grid (Phase 3). Each prop is one
    parametric 3D model baked to pixel sheets through the SHARED 3/4 camera: 45deg steps, elev 40deg,
    flat-facet shading from the fixed upper-LEFT key, z-buffered, ordered dither, per-face uv texture,
-   depth-edge darkening, 1px keyline, NO AA. 32 px = 1 m. All 8 facings fall out of one model, so a
+   depth-edge darkening, stepped edge (no keyline), NO AA. 32 px = 1 m. All 8 facings fall out of one model, so a
    prop rotates in lockstep with the room and the villagers standing beside it.
 
    PROP ORIGIN: floor-centre of the prop footprint (== the room-rig pivot), so PropIso.render(name,dir)
@@ -79,6 +79,10 @@
   const GLASSD  = ['#7d9ea6','#a1c2c6','#cfe6e8'], GLASSN=['#141d2b','#233247','#3d5570'];
   const FIRE    = ['#7a2a10','#b5541a','#e59433','#f6cf6a'];
   const KEY     = '#1a1c22';
+  // KEYLINE OFF by default (owner 2026-12-03, after ADR 0031): the silhouette ring keeps its pixels but each
+  // takes the fill beside it one step darker (_shared/edgeStep.js, loaded first). {outline:true} draws the
+  // old flat KEY ring, kept for comparison, the same switch iso-rig-pack has. KEY stays exported.
+  const KEYLINE_DEFAULT = false;
 
   // ---- shading (identical recipe to interiorIsoRig) ----
   const GAIN = 3.1, BIAS = 2.55, EDGE = 0.16;
@@ -682,7 +686,7 @@
       ceramic:{ramp:t(CERAMIC)}, fabric:{ramp:t(BODY[s.fabric]||BODY.red)}, fabric2:{ramp:t(BODY[s.fabric2]||BODY.cream)},
       glass:{ramp: night?GLASSN:GLASSD}, fire:{ramp:FIRE}, trim:{ramp:t(TRIM)} }; }
 
-  // ---- rasteriser (identical recipe; single object → always keyline) ----
+  // ---- rasteriser (identical recipe; single object → always a silhouette ring, stepped unless {outline:true}) ----
   function paint(faces, B, MATS){ const N=W*H;
     const zbuf=new Float32Array(N).fill(Infinity), dep=new Float32Array(N);
     const rbuf=new Array(N).fill(null), ibuf=new Int16Array(N), nbuf=new Array(N).fill(null);
@@ -708,7 +712,7 @@
     }
     return { rbuf, ibuf, nbuf, dep };
   }
-  function post(bufs, s){ const { rbuf, ibuf, nbuf, dep }=bufs, N=W*H, out=new Array(N).fill(null);
+  function post(bufs, s){ const { rbuf, ibuf, nbuf, dep }=bufs, N=W*H, out=new Array(N).fill(null), ring=bufs.ring=new Uint8Array(N);
     for(let i=0;i<N;i++){ if(rbuf[i]) out[i]=rbuf[i][ibuf[i]]; }
     for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const i=y*W+x; if(!rbuf[i]) continue;
       for(const [dx,dy] of [[1,0],[0,1]]){ const nx=x+dx,ny=y+dy; if(nx>=W||ny>=H) continue; const j=ny*W+nx; if(!rbuf[j]) continue;
@@ -724,8 +728,15 @@
       if(n===0){ out[i]=null; rbuf[i]=null; } }
     for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const i=y*W+x; if(out[i]) continue; let touch=false;
       for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx=x+dx,ny=y+dy; if(nx>=0&&nx<W&&ny>=0&&ny<H&&rbuf[ny*W+nx]){ touch=true; break; } }
-      if(touch) out[i]=KEY; }
+      if(touch){ out[i]=KEY; ring[i]=1; } }
     return out;
+  }
+  // the ring as drawn: the flat KEY with {outline:true}, otherwise the fill beside it one step darker
+  function finishRing(cols, ring, opts){
+    if(opts.outline===undefined ? KEYLINE_DEFAULT : opts.outline!==false) return cols;
+    const E=root.HHEdgeStep;
+    if(!E) throw new Error('interiorPropRig: load docs/art/rigs/_shared/edgeStep.js first (or pass {outline:true})');
+    return E.stepColours(cols, W, H, (i)=>ring[i]===1 && cols[i]!==null);
   }
   function toRGBA(cols){ const rgba=new Uint8ClampedArray(W*H*4);
     for(let i=0;i<W*H;i++){ const c=cols[i]; if(!c){ rgba[i*4+3]=0; continue; } const [r,g,bl]=hex2rgb(c); rgba[i*4]=r;rgba[i*4+1]=g;rgba[i*4+2]=bl;rgba[i*4+3]=255; }
@@ -735,7 +746,8 @@
   function render(name, dir, opts){ opts=(typeof opts==='number')?{elev:opts}:(opts||{});
     const s=resolve(name,opts), B=camBasis({dir,elev:opts.elev}), MATS=makeMats(s), out=[];
     (PROPS[name]||PROPS.chair).build(out, s);
-    return toRGBA(post(paint(out,B,MATS), s));
+    const bufs=paint(out,B,MATS);
+    return toRGBA(finishRing(post(bufs, s), bufs.ring, opts));
   }
   // exact, not nominal: a run prop reports the width its builder actually draws
   function footprint(name, opts){ const s=resolve(name,opts), P=PROPS[name]||PROPS.chair;
@@ -771,5 +783,5 @@
 
   root.PropIso = { W, H, PX, pivot:{x:cx,y:groundY}, defaultElev:DEFAULT_ELEV,
     order:['N','NE','E','SE','S','SW','W','NW'], WOODS, WORKTOPS, IRON, TIN, BRASS, CERAMIC, STONE, BODY, TRIM, KEY,
-    PROPS, CATS, ERAS, list, byEra, footprint, height, mats, emit, render, project };
+    PROPS, CATS, ERAS, list, byEra, footprint, height, mats, emit, render, project, KEYLINE_DEFAULT };
 })(typeof globalThis!=='undefined'?globalThis:window);
