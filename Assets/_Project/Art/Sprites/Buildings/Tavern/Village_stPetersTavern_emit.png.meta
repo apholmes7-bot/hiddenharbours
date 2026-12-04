@@ -117,11 +117,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 459
-        width: 424
-        height: 459
+        y: 556
+        width: 505
+        height: 556
       alignment: 9
-      pivot: {x: 0.5, y: 0.291939}
+      pivot: {x: 0.4990099, y: 0.28597122}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -138,12 +138,12 @@ TextureImporter:
       name: Village_stPetersTavern_emit_d1
       rect:
         serializedVersion: 2
-        x: 424
-        y: 459
-        width: 424
-        height: 459
+        x: 505
+        y: 556
+        width: 505
+        height: 556
       alignment: 9
-      pivot: {x: 0.5, y: 0.291939}
+      pivot: {x: 0.4990099, y: 0.28597122}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -160,12 +160,12 @@ TextureImporter:
       name: Village_stPetersTavern_emit_d2
       rect:
         serializedVersion: 2
-        x: 848
-        y: 459
-        width: 424
-        height: 459
+        x: 1010
+        y: 556
+        width: 505
+        height: 556
       alignment: 9
-      pivot: {x: 0.5, y: 0.291939}
+      pivot: {x: 0.4990099, y: 0.28597122}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -182,12 +182,12 @@ TextureImporter:
       name: Village_stPetersTavern_emit_d3
       rect:
         serializedVersion: 2
-        x: 1272
-        y: 459
-        width: 424
-        height: 459
+        x: 1515
+        y: 556
+        width: 505
+        height: 556
       alignment: 9
-      pivot: {x: 0.5, y: 0.291939}
+      pivot: {x: 0.4990099, y: 0.28597122}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -206,10 +206,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 424
-        height: 459
+        width: 505
+        height: 556
       alignment: 9
-      pivot: {x: 0.5, y: 0.291939}
+      pivot: {x: 0.4990099, y: 0.28597122}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -226,12 +226,12 @@ TextureImporter:
       name: Village_stPetersTavern_emit_d5
       rect:
         serializedVersion: 2
-        x: 424
+        x: 505
         y: 0
-        width: 424
-        height: 459
+        width: 505
+        height: 556
       alignment: 9
-      pivot: {x: 0.5, y: 0.291939}
+      pivot: {x: 0.4990099, y: 0.28597122}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -248,12 +248,12 @@ TextureImporter:
       name: Village_stPetersTavern_emit_d6
       rect:
         serializedVersion: 2
-        x: 848
+        x: 1010
         y: 0
-        width: 424
-        height: 459
+        width: 505
+        height: 556
       alignment: 9
-      pivot: {x: 0.5, y: 0.291939}
+      pivot: {x: 0.4990099, y: 0.28597122}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -270,12 +270,12 @@ TextureImporter:
       name: Village_stPetersTavern_emit_d7
       rect:
         serializedVersion: 2
-        x: 1272
+        x: 1515
         y: 0
-        width: 424
-        height: 459
+        width: 505
+        height: 556
       alignment: 9
-      pivot: {x: 0.5, y: 0.291939}
+      pivot: {x: 0.4990099, y: 0.28597122}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []

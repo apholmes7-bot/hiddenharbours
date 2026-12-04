@@ -138,11 +138,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 326
-        width: 388
-        height: 326
+        y: 396
+        width: 478
+        height: 396
       alignment: 9
-      pivot: {x: 0.5, y: 0.38650307}
+      pivot: {x: 0.5, y: 0.3888889}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +159,12 @@ TextureImporter:
       name: Interior_stPetersTavern_d1
       rect:
         serializedVersion: 2
-        x: 388
-        y: 326
-        width: 388
-        height: 326
+        x: 478
+        y: 396
+        width: 478
+        height: 396
       alignment: 9
-      pivot: {x: 0.5, y: 0.38650307}
+      pivot: {x: 0.5, y: 0.3888889}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +181,12 @@ TextureImporter:
       name: Interior_stPetersTavern_d2
       rect:
         serializedVersion: 2
-        x: 776
-        y: 326
-        width: 388
-        height: 326
+        x: 956
+        y: 396
+        width: 478
+        height: 396
       alignment: 9
-      pivot: {x: 0.5, y: 0.38650307}
+      pivot: {x: 0.5, y: 0.3888889}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +203,12 @@ TextureImporter:
       name: Interior_stPetersTavern_d3
       rect:
         serializedVersion: 2
-        x: 1164
-        y: 326
-        width: 388
-        height: 326
+        x: 1434
+        y: 396
+        width: 478
+        height: 396
       alignment: 9
-      pivot: {x: 0.5, y: 0.38650307}
+      pivot: {x: 0.5, y: 0.3888889}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +225,12 @@ TextureImporter:
       name: Interior_stPetersTavern_d4
       rect:
         serializedVersion: 2
-        x: 1552
-        y: 326
-        width: 388
-        height: 326
+        x: 0
+        y: 0
+        width: 478
+        height: 396
       alignment: 9
-      pivot: {x: 0.5, y: 0.38650307}
+      pivot: {x: 0.5, y: 0.3888889}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +247,12 @@ TextureImporter:
       name: Interior_stPetersTavern_d5
       rect:
         serializedVersion: 2
-        x: 0
+        x: 478
         y: 0
-        width: 388
-        height: 326
+        width: 478
+        height: 396
       alignment: 9
-      pivot: {x: 0.5, y: 0.38650307}
+      pivot: {x: 0.5, y: 0.3888889}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +269,12 @@ TextureImporter:
       name: Interior_stPetersTavern_d6
       rect:
         serializedVersion: 2
-        x: 388
+        x: 956
         y: 0
-        width: 388
-        height: 326
+        width: 478
+        height: 396
       alignment: 9
-      pivot: {x: 0.5, y: 0.38650307}
+      pivot: {x: 0.5, y: 0.3888889}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +291,12 @@ TextureImporter:
       name: Interior_stPetersTavern_d7
       rect:
         serializedVersion: 2
-        x: 776
+        x: 1434
         y: 0
-        width: 388
-        height: 326
+        width: 478
+        height: 396
       alignment: 9
-      pivot: {x: 0.5, y: 0.38650307}
+      pivot: {x: 0.5, y: 0.3888889}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []

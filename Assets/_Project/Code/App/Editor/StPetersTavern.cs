@@ -41,6 +41,9 @@ namespace HiddenHarbours.App.Editor
         /// <summary>The room kit's key for the barroom, and the shell's sheet key.</summary>
         public const string RoomKey = StPetersTavernShell.Key;
 
+        /// <summary>The room kit's key for the keeper's flat over the barroom (the same shell, one storey up).</summary>
+        public const string UpperRoomKey = StPetersTavernShell.UpperKey;
+
         /// <summary>The building's GameObject name: what <see cref="TavernDef.BuildingName"/> and the store
         /// front's <c>BuildingName</c> find it by.</summary>
         public const string BuildingName = "tavern";
@@ -148,12 +151,22 @@ namespace HiddenHarbours.App.Editor
             public readonly Vector2 PivotPx;
             public readonly float FootW, FootD;
 
-            public PropSheet(string stem, int cellW, int cellH, Vector2 pivotPx, float footW, float footD)
+            /// <summary>The folder the sheet is in: the tavern drop's interior folder, or the room kit's props
+            /// folder for a kit piece the flat borrows (its bed).</summary>
+            public readonly string Folder;
+
+            public PropSheet(string stem, int cellW, int cellH, Vector2 pivotPx, float footW, float footD,
+                             string folder = null)
             {
                 Stem = stem; CellW = cellW; CellH = cellH; PivotPx = pivotPx; FootW = footW; FootD = footD;
+                Folder = folder;
             }
 
-            public string Path => $"{InteriorArtFolder}/{Stem}.png";
+            public string Path => $"{Folder ?? InteriorArtFolder}/{Stem}.png";
+
+            /// <summary>True for a sheet of the tavern's own drop, which <see cref="SliceArt"/> slices; a kit
+            /// sheet is the room kit's, already sliced by it.</summary>
+            public bool OwnDrop => Folder == null;
         }
 
         public static readonly PropSheet BarCounter = new PropSheet("InteriorProp_barCounter", 76, 72, new Vector2(38, 47), 2.2f, 0.62f);
@@ -163,7 +176,28 @@ namespace HiddenHarbours.App.Editor
         public static readonly PropSheet WallLamp = new PropSheet("InteriorProp_wallLamp", 21, 53, new Vector2(10.5f, 53), 0.24f, 0.1f);
         public static readonly PropSheet WallLampLit = new PropSheet("InteriorProp_wallLamp_lit", 21, 53, new Vector2(10.5f, 53), 0.24f, 0.1f);
 
-        public static readonly PropSheet[] PropSheets = { BarCounter, BackShelf, Stool, RoundTable, WallLamp, WallLampLit };
+        // Round 5 (owner 2026-12-03: "the tavern should be larger with a backroom for stores/kegs/maintenance" and
+        // "an apartment above it"): the backroom's kegs, crates, bench and tool shelf and the flat's armchair and
+        // rug, baked by bake_tavern.mjs from the same prop rig (InteriorProps_tavern.json).
+        public static readonly PropSheet Keg = new PropSheet("InteriorProp_keg", 24, 39, new Vector2(12, 31), 0.64f, 0.64f);
+        public static readonly PropSheet Crate = new PropSheet("InteriorProp_crate", 32, 35, new Vector2(16, 25), 0.6f, 0.6f);
+        public static readonly PropSheet Workbench = new PropSheet("InteriorProp_workbench", 52, 51, new Vector2(26, 35), 1.325f, 0.78f);
+        public static readonly PropSheet ToolShelf = new PropSheet("InteriorProp_toolShelf", 40, 69, new Vector2(20, 55), 1.14f, 0.3f);
+        public static readonly PropSheet Armchair = new PropSheet("InteriorProp_armchair", 36, 45, new Vector2(18, 33), 0.72f, 0.72f);
+        public static readonly PropSheet Rug = new PropSheet("InteriorProp_rug", 64, 43, new Vector2(32, 22), 1.66f, 1.05f);
+
+        /// <summary>The room kit's own pieces the flat borrows (Interiors.json): its bed, a dresser, a table and
+        /// its chairs. Already sliced by the kit, by the same <c>_d{facing}</c> names.</summary>
+        public const string KitPropFolder = "Assets/_Project/Art/Sprites/Interiors/Props";
+        public static readonly PropSheet KitBed = new PropSheet("InteriorProp_bed", 84, 79, new Vector2(42, 51), 1.5f, 2.05f, KitPropFolder);
+        public static readonly PropSheet KitDresser = new PropSheet("InteriorProp_dresser", 40, 49, new Vector2(20, 36), 1.0f, 0.5f, KitPropFolder);
+        public static readonly PropSheet KitTable = new PropSheet("InteriorProp_table", 54, 53, new Vector2(27, 36), 2.315f, 0.78f, KitPropFolder);
+        public static readonly PropSheet KitChair = new PropSheet("InteriorProp_chair", 24, 41, new Vector2(12, 33), 0.44f, 0.42f, KitPropFolder);
+
+        public static readonly PropSheet[] PropSheets =
+        {
+            BarCounter, BackShelf, Stool, RoundTable, WallLamp, WallLampLit, Keg, Crate, Workbench, ToolShelf, Armchair, Rug,
+        };
 
         /// <summary>One piece of furniture: which sheet, which facing, where, whether it blocks, and whether it
         /// is a wall lamp (which also carries its lit picture and glow).</summary>
@@ -286,7 +320,7 @@ namespace HiddenHarbours.App.Editor
         {
             StPetersTavernShell.Slice();
             foreach (PropSheet p in PropSheets)
-                if (!ApplianceSheetSlicer.Slice(p.Path, 1, 8, p.CellW, p.CellH, p.PivotPx, PixelsPerUnit,
+                if (p.OwnDrop && !ApplianceSheetSlicer.Slice(p.Path, 1, 8, p.CellW, p.CellH, p.PivotPx, PixelsPerUnit,
                                                 (r, c) => SpriteName(p.Stem, c)))
                     throw new Refusal($"slicing {p.Path} failed; see the errors above.");
             if (!ApplianceSheetSlicer.Slice(BenchPath, 1, 8, 60, 60, new Vector2(30, 42), PixelsPerUnit,
@@ -296,6 +330,7 @@ namespace HiddenHarbours.App.Editor
             SliceSingle(SignNightPath, new Vector2(0.5f, 0f));
             VillageBuildingKit.Entry shell = StPetersTavernShell.Entry();
             SliceSingle(WindowsLitPath, VillageBuildingKit.NormalizedPivot(shell));
+            SliceSingle(UpperWindowsLitPath, VillageBuildingKit.NormalizedPivot(shell));
             AssetDatabase.SaveAssets();
         }
 
@@ -304,6 +339,8 @@ namespace HiddenHarbours.App.Editor
         public const string SignNightPath = ArtFolder + "/TavernFront_SignNight.png";
         public const string BenchPath = ArtFolder + "/TavernFront_Bench.png";
         public const string WindowsLitPath = ArtFolder + "/TavernFront_WindowsLit.png";
+        /// <summary>The upper storey's panes lit (make_tavern_lit_windows.py): the keeper's flat after dusk.</summary>
+        public const string UpperWindowsLitPath = ArtFolder + "/TavernFront_UpperWindowsLit.png";
 
         static void SliceSingle(string path, Vector2 pivot)
         {
@@ -342,6 +379,7 @@ namespace HiddenHarbours.App.Editor
             {
                 SliceArt();
                 Debug.Log("[StPetersTavern] " + InteriorBakeMenu.BakeOneRoom(RoomKey));
+                Debug.Log("[StPetersTavern] " + InteriorBakeMenu.BakeOneRoom(UpperRoomKey));
                 AssetDatabase.SaveAssets();
                 EditorApplication.Exit(0);
             }
