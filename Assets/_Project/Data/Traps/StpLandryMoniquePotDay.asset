@@ -31,9 +31,9 @@ MonoBehaviour:
   PassageOut:
   - {x: 226, y: 2.5}
   - {x: 255, y: 0}
-  - {x: 264, y: -20}
+  - {x: 264, y: -30}
   PassageHome:
-  - {x: 300, y: -12}
+  - {x: 300, y: -20}
   - {x: 255, y: 0}
   - {x: 226, y: 2.5}
   HarbourLegCount: 2
@@ -42,7 +42,7 @@ MonoBehaviour:
   WorkSpeed: 1.6
   TurnSeconds: 4
   MakeFastSeconds: 8
-  StringStart: {x: 268, y: -30}
+  StringStart: {x: 268, y: -40}
   StringBearingDegrees: 90
   PotCount: 6
   PotSpacingMeters: 14
