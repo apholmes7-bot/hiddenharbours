@@ -93,6 +93,12 @@ recompute effPrice from §1.2
   what makes the world feel *worked* even when the player is ashore (P3). It is **not** a full agent sim
   of every NPC — it's a believable supply curve. (Named NPCs' *social* lives are
   [`npcs-and-routines.md`](npcs-and-routines.md); their *economic output* is this aggregate.)
+  **Built (slice S7):** the three Nine Mile Creek pot boats' keepers, from the same pure `NpcPotDay` /
+  `NpcPotDayCatch` the boats are drawn from, reach the creek market through the Core seam
+  `INpcFleetLandings`. The market multiplies a capped factor into the price level from the next day
+  (`GameConfig.NpcLandingMarket`: elasticity, dip and lift caps, carry days); St Peters and the cove
+  never feel it. Recomputed from `(worldSeed, day)`, never saved. The Rice Point trawler joins when it
+  has a catch model (S9).
 
 ### 1.4 Multiple buyers / markets, auction house, contracts
 

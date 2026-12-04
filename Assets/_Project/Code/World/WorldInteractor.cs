@@ -439,7 +439,11 @@ namespace HiddenHarbours.World
             if (_presenter == null) return;
 
             bool metBefore = _flags.Get(it.CompletionFlag);
-            if (BeginStoryGate(it, metBefore)) return;
+            if (BeginStoryGate(it, metBefore))
+            {
+                RecordTalk(it);
+                return;
+            }
 
             // Content as DATA first (CLAUDE.md rule 2): an NpcDef → DialogueDef supplies the lines when
             // wired; only fall back to the legacy WorldStrings table for the older string-driven cove
@@ -493,6 +497,7 @@ namespace HiddenHarbours.World
             }
 
             string flag = it.CompletionFlag;
+            RecordTalk(it);
             Speak(it, text, rows,
                   it.HasNpcData ? npc.Dialogue.Id : it.ConversationId,
                   () =>
@@ -502,6 +507,29 @@ namespace HiddenHarbours.World
                       if (photoHeard != null && !_presenter.WasCancelled) photoHeard();
                   });
         }
+
+        /// <summary>
+        /// <b>He talked with her</b> (relationships slice 2, "daily chat"): one
+        /// <see cref="RelationshipEventKind.Talked"/> event, player to that person, queued on
+        /// <see cref="IRelationshipService"/> and applied at the next midnight. Every conversation records one;
+        /// the rule's per-pair daily cap on the relationship config makes talking to her five times today worth
+        /// exactly what once is, so no ledger is kept here. Only a person you Talk to with an id counts: a Read
+        /// thing (a letter, a wreck) or an id-less legacy interactable records nothing.
+        /// </summary>
+        private void RecordTalk(Interactable it)
+        {
+            NpcDef npc = it != null ? it.Npc : null;
+            if (npc == null || npc.Kind != InteractKind.Talk || string.IsNullOrEmpty(npc.Id)) return;
+            RecordFromActor(CurrentActor().PlayerKey, RelationshipEventKind.Talked, npc.Id);
+        }
+
+        /// <summary>Queue a relationship event from the acting player (<paramref name="playerKey"/>, the
+        /// session's key for whoever pressed) to <paramref name="npcId"/>. Talk and gifts both come here; Core
+        /// decides which endpoint in the web that player records under
+        /// (<see cref="RelationshipGraph.EndpointFor"/>), so this module never names a player.</summary>
+        private static void RecordFromActor(string playerKey, RelationshipEventKind kind, string npcId)
+            => GameServices.Relationships.Record(
+                   new RelationshipEvent(kind, RelationshipGraph.EndpointFor(playerKey), npcId));
 
         /// <summary>
         /// A story gate rides on an ordinary Talk with somebody he already knows (their opening is never
@@ -632,7 +660,7 @@ namespace HiddenHarbours.World
 
                 GiftLedger.Shared.Count(npc.Id, day, session);
                 if (GiftRule.TryRelationshipKind(reaction, out RelationshipEventKind kind))
-                    GameServices.Relationships.Record(new RelationshipEvent(kind, RelationshipGraph.PlayerId, npc.Id));
+                    RecordFromActor(CurrentActor().PlayerKey, kind, npc.Id);
                 EventBus.Publish(new GiftGiven(npc.Id, item.Id, reaction, day));
             }
 

@@ -754,6 +754,11 @@ namespace HiddenHarbours.Core
                  "on day rollover, not per frame.")]
         [Range(0f, 1f)] public float MarketDailyRecovery = 0.5f;
 
+        [Tooltip("Plan slice S7: the NPC fleet's landings move the Nine Mile Creek market. A big landing day " +
+                 "dips that category's price there from the next day, never past Max Price Dip; St Peters and " +
+                 "the cove never feel it. Recomputed from the world seed and the day, never saved.")]
+        public NpcLandingMarketSettings NpcLandingMarket = NpcLandingMarketSettings.Default;
+
         [Header("The fronted licence fee (plan-to-m1 §7.5 — the Aunt Ginny beat)")]
         // ⚠ THIS NUMBER EXISTS TO PREVENT A DEADLOCK, not for flavour. CatchLicensePolicy.MayLand FAILS
         // CLOSED: a species some licence gates cannot be landed without that licence. The clam licence gates
@@ -1369,6 +1374,13 @@ namespace HiddenHarbours.Core
         [Min(0)]
         public int FigureHeadingSteps = DefaultFigureHeadingSteps;
 
+        [Tooltip("Inside a scripted beat (a fisher showing his catch, say), how long a change of clip " +
+                 "takes to blend from the pose last drawn into the new clip (s): his arms move from the " +
+                 "landing pose into his walking step instead of jumping. 0 cuts straight to the new " +
+                 "clip. Read live.")]
+        [Min(0f)]
+        public float FigureBeatClipBlendSeconds = 0.25f;
+
         /// <summary>
         /// Ship default — <b>ON</b>, by the owner's 2026-09-12 ruling ("ship it on"), taken with
         /// the look debt below written down and accepted: he wants her in play before the shader
@@ -1726,6 +1738,30 @@ namespace HiddenHarbours.Core
                  "the hidden body sprite's, standing upright, and on open water it read as a ghost " +
                  "beside him. Wading keeps it.")]
         public bool FigureSwimHidesSunShadow = true;
+
+        [Tooltip("ON: a figure the sea is not on (dry ground or a wharf deck, no waterline) is drawn with no " +
+                 "sea in front of him, so at a wharf edge at high water a wave lifted by the moving sea no " +
+                 "longer eats his boots. Wading, swimming and treading figures keep the sea's cut exactly as " +
+                 "before, and so do the riders aboard a hull. Needs the figure pixel look ON. Read live.")]
+        public bool FigureDryIgnoresSeaDepth = true;
+
+        [Tooltip("How far (m) a dry figure's feet must stand above the still water for the sea's depth to " +
+                 "stay off him (FigureDryIgnoresSeaDepth). Closer than this, on a wet step or the tideline, " +
+                 "the sea's waves still cut his boots as they always did.")]
+        [Min(0f)] public float FigureDeckClearanceMetres = 0.1f;
+
+        [Tooltip("ON: a dry figure ashore (the same figures FigureDryIgnoresSeaDepth keeps clear of the sea) " +
+                 "stands in the hulls' depth at her real height above the still water, as a hull stands at " +
+                 "her heave. A boat moored under the pier head or alongside it then no longer cuts the boots " +
+                 "of a figure standing on the planks above her; a hull whose wheelhouse or rider truly rises " +
+                 "in front of her still covers her. OFF: every figure ashore stands at the still water, as " +
+                 "before. Riders aboard a hull are never touched. Read live.")]
+        public bool FigureDryStandsAtDeckHeight = true;
+
+        [Tooltip("The most (m) a dry figure ashore is stood above the still water in the hulls' depth " +
+                 "(FigureDryStandsAtDeckHeight). Higher ground than this counts as this high; it also stands " +
+                 "in for a place with no tide.")]
+        [Min(0f)] public float FigureDeckStandingMaxMetres = 8f;
 
         [Tooltip("ON: while the player swims or treads water the tools he carries (the rod) are stowed: " +
                  "neither the rod mesh on the figure nor the carried sprite is drawn, and they are drawn " +

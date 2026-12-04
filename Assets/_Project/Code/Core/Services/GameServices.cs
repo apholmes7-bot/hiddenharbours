@@ -530,7 +530,8 @@ namespace HiddenHarbours.Core
         /// crew system, the cannery, the shops, talk and routines never reference each other (rule 4). Never
         /// null: a default <see cref="RelationshipService"/> over the shipped <see cref="RelationshipTieDef"/>s
         /// and <see cref="RelationshipConfig"/> is made on first read; a test assigns its own. Cleared by
-        /// <see cref="Reset"/>. In memory only until relationships slice 2 adds it to the save.
+        /// <see cref="Reset"/>. Saved since v29 (relationships slice 2): <see cref="RelationshipDays"/> applies
+        /// each day and binds the default service's strengths to the save.
         /// FLAG lead-architect: new Core contract (relationships).
         /// </summary>
         public static IRelationshipService Relationships
@@ -1707,6 +1708,27 @@ namespace HiddenHarbours.Core
         public static ICatchItemFactory CatchFactory { get; set; }
 
         /// <summary>
+        /// WHAT THE NPC FLEET LANDS, day by day (<see cref="INpcFleetLandings"/>, plan slice S7). Published by
+        /// the Fishing module from its NPC pot days; read by the Economy module's market, which dips the Nine
+        /// Mile Creek price after a big landing day. <b>Never null</b>: absent a publisher it reads as
+        /// <see cref="EmptyNpcFleetLandings"/>, under which no boat lands anything and no price moves.
+        /// Cleared by <see cref="Reset"/>. Recomputed, never saved.
+        /// FLAG lead-architect: new Core contract (NPC landings into the market).
+        /// </summary>
+        public static INpcFleetLandings NpcFleetLandings
+        {
+            get => _npcFleetLandings ?? EmptyNpcFleetLandings.Instance;
+            set => _npcFleetLandings = value;
+        }
+
+        private static INpcFleetLandings _npcFleetLandings;
+
+        /// <summary>The NPC-landings market tuning (<see cref="GameConfig.NpcLandingMarket"/>), or its
+        /// shipped default with no config.</summary>
+        public static NpcLandingMarketSettings NpcLandingMarket =>
+            Config != null ? Config.NpcLandingMarket : NpcLandingMarketSettings.Default;
+
+        /// <summary>
         /// The player's four bus volumes (M1 §7.8's settings sheet). Registered by the self-installing
         /// <c>AudioDirector</c>, which owns the faders; read/written by the settings UI, which references
         /// only Core and therefore cannot reach the Audio module directly (rule 4). OPTIONAL and NOT part
@@ -1783,6 +1805,7 @@ namespace HiddenHarbours.Core
             WorldUnitsPerRenderedPixel = 0f;   // 0 = no camera has reported; every snap inert
             Config = null;
             CatchFactory = null;
+            NpcFleetLandings = null;     // → EmptyNpcFleetLandings.Instance; this property is never null
             AudioMix = null;
             LocalWeather.Clear();        // an authored local shade never outlives the services
         }

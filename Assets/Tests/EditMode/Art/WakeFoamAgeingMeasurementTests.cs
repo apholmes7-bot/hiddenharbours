@@ -544,6 +544,21 @@ namespace HiddenHarbours.Tests.Art.EditMode
             foreach (string dial in dials)
                 Assert.That(names, Does.Contain(dial),
                     $"{dial} is not in MoodFloatNames, so a weather change snaps it instead of easing it.");
+
+            // The shore wash colour (fix/shore-wash-colour): the mid stop keeps half the lifted water's colour on
+            // every material, so a warm evening sea lifted x2 does not draw an orange band where the backwash ages.
+            // The shader's default is the passthrough (1, the full colour); the look ships on the nine materials.
+            Assert.AreEqual(1f, ShaderFloatDefault(shader, "_WakeBodyLiftChroma"), 1e-6f,
+                "the shader's default _WakeBodyLiftChroma is not the passthrough");
+            foreach (string path in NineWaters)
+            {
+                Match m = Regex.Match(Read(path), @"\n\s*-\s_WakeBodyLiftChroma:\s*(-?[\d.eE+-]+)");
+                Assert.IsTrue(m.Success, $"{path} does not serialize _WakeBodyLiftChroma.");
+                Assert.AreEqual(0.5f, float.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture), 1e-6f,
+                    $"{path} carries _WakeBodyLiftChroma {m.Groups[1].Value}, not the shipped 0.5.");
+            }
+            Assert.That(names, Does.Contain("_WakeBodyLiftChroma"),
+                "_WakeBodyLiftChroma is not in MoodFloatNames, so a weather change snaps it instead of easing it.");
         }
 
         // ---- the water, as the shader draws it --------------------------------------------------
@@ -562,7 +577,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
             public Color Shallow, Deep, DeepBlue, Legacy;
             public Color PaletteDeep, PaletteMid, PaletteShallow, PaletteFoam;
             public float ShallowDepth, DeepDepth, Bands, DeepBlueStart, DeepBlueStrength;
-            public float BodyLift, BodyWhiten, AgeStrength;
+            public float BodyLift, BodyWhiten, BodyLiftChroma, AgeStrength;
 
             /// <summary>The water at <paramref name="depth"/>, display sRGB, alpha 1.</summary>
             public Color At(float depth)
@@ -585,7 +600,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
             }
 
             public SeaPaletteState Palette() => new SeaPaletteState(
-                PaletteDeep, PaletteMid, PaletteShallow, PaletteFoam, BodyLift, BodyWhiten,
+                PaletteDeep, PaletteMid, PaletteShallow, PaletteFoam, BodyLift, BodyWhiten, 1f - BodyLiftChroma,
                 new SeaWaterBody(UsesRamp ? Ramp : null, Shallow, Deep, ShallowDepth, DeepDepth, Bands,
                                  DeepBlue, DeepBlueStart, DeepBlueStrength));
         }
@@ -614,6 +629,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 DeepBlueStrength = MatFloatOr(mat, shader, "_DeepBlueStrength"),
                 BodyLift = MatFloatOr(mat, shader, "_WakeBodyLift"),
                 BodyWhiten = MatFloatOr(mat, shader, "_WakeBodyWhiten"),
+                BodyLiftChroma = MatFloatOr(mat, shader, "_WakeBodyLiftChroma"),
                 AgeStrength = MatFloatOr(mat, shader, "_WakeFoamAgeStrength"),
             };
 
