@@ -290,7 +290,10 @@ namespace HiddenHarbours.Tests.EditMode
             {
                 StringAssert.IsMatch("^license\\.[a-z][a-z0-9_]*$", l.Id);
                 Assert.IsTrue(ids.Add(l.Id), "duplicate licence " + l.Id);
-                Assert.IsNotEmpty(l.PermittedSpeciesIds, l.Id + " must name what it permits");
+                // A limited-class licence (never sold over a counter) may gate nothing until its gate is
+                // ruled; an ordinary counter licence that permits nothing is a fee for nothing.
+                if (l.SoldOverCounter)
+                    Assert.IsNotEmpty(l.PermittedSpeciesIds, l.Id + " must name what it permits");
                 foreach (string species in l.PermittedSpeciesIds)
                 {
                     Assert.IsFalse(string.IsNullOrEmpty(species), l.Id + " has an empty permission");

@@ -81,6 +81,8 @@ namespace HiddenHarbours.Economy
         {
             if (license == null || string.IsNullOrEmpty(license.Id))
                 return new BuyQuote(BuyRowKind.License, 0, false, false);
+            if (license.NotSoldOverCounter)   // a limited-class licence is never sold at a counter
+                return new BuyQuote(BuyRowKind.License, license.Price, false, false);
 
             bool held = (licenses != null && licenses.IsLicensed(license.Id))
                         || (save?.OwnedLicenses != null && save.OwnedLicenses.Contains(license.Id));
@@ -128,6 +130,7 @@ namespace HiddenHarbours.Economy
                 Debug.LogWarning("[LicenseVendor] License has no id — cannot grant.", this);
                 return false;
             }
+            if (license.NotSoldOverCounter) return false;   // limited class: never sold here, nothing charged
 
             string licenseId = license.Id;
             var inProgress = PurchasesInProgress.GetValue(wallet, _ => new HashSet<string>());

@@ -36,6 +36,15 @@ namespace HiddenHarbours.Economy
                  "in code).")]
         public int Price = 120;
 
+        [Header("Limited class")]
+        [Tooltip("ON for a limited-class licence (lobster, rock crab): the fisheries registry issues a fixed " +
+                 "number and they pass between fishers, so no store or licence counter ever sells one, " +
+                 "whatever its catalog listing says. OFF (the default) for an ordinary counter licence.")]
+        public bool NotSoldOverCounter;
+
+        /// <summary>True when a counter may offer and sell this licence (<see cref="NotSoldOverCounter"/> off).</summary>
+        public bool SoldOverCounter => !NotSoldOverCounter;
+
         [Header("First licence fee recovery")]
         [Tooltip("Existing saved grant flag required for the seller to cover a shortfall. Empty disables recovery.")]
         public string FeeRecoveryGrantFlag = "";
