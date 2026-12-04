@@ -120,6 +120,7 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.Core.SupplyRoleDef", new[] { "supplyrole" } },
             { "HiddenHarbours.Core.SwellClimateDef", new[] { "swell" } },
             { "HiddenHarbours.Core.TraitDef", new[] { "trait" } },
+            { "HiddenHarbours.Core.UnderLicenceArrangementDef", new[] { "arrangement" } },
             { "HiddenHarbours.Core.UndersideDef", new[] { "underside" } },
             { "HiddenHarbours.Core.VehicleMeshDef", new[] { "vehiclemesh" } },
             { "HiddenHarbours.Core.WashStationDef", new[] { "washstation" } },
