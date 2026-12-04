@@ -2,6 +2,7 @@ using System.Collections;
 using System.Globalization;
 using System.IO;
 using System.Reflection;
+using System.Text;
 using HiddenHarbours.App;
 using HiddenHarbours.Art;
 using HiddenHarbours.Core;
@@ -20,21 +21,28 @@ namespace HiddenHarbours.Tests.PlayMode
     /// the kind a lit barroom carries (the work-floodlight preset at a barroom's brightness and reach). No room
     /// on this branch carries its own lamps yet, so the fixture hangs them, the way a room builder would.
     ///
-    /// <para>Inside, each hour is taken twice in the SAME frame (engine time stopped): once with the lamps
-    /// marked as lamps in a room, once without. The pair is the before/after of the indoor pool colour alone,
-    /// with nothing else in the frame able to move between them. The mark is found by name, so the same file
-    /// runs on a build that does not have it (it then takes the unmarked plate only).</para>
+    /// <para>Every view is taken twice in the SAME frame (engine time stopped): with the room light
+    /// (<see cref="RoomAmbient"/>, put on the room sheet as a builder would) on and off. The pair is the
+    /// before/after of the room light alone, with nothing else in the frame able to move between them. The
+    /// player stands in the room for every plate, so the outdoor pairs (21:00 and 23:00) show whether
+    /// anything beyond the walls changed. <c>-eveningIndoorsHouse tavern -eveningIndoorsOwnLamps</c> runs
+    /// the same pairs on a room that carries its own lamps, framed from its pivot as its own plates are.</para>
     /// </summary>
     public class EveningIndoorsPlatePlayTests
     {
         const string Region = "StPeters";
         const string HouseName = "redSaltbox";
         const string GreenLampName = "light.st_peters.lantern_post_green";
-        const string IndoorMark = "Indoor";
-        const string OwnColourDial = "IndoorPoolOwnColour";
-        const string ProfileResource = "LampShadowProfile";
-        static readonly float[] OwnColourSweep = { 0.75f, 1f };
+        const string HouseArg = "-eveningIndoorsHouse";
+        const string OwnLampsArg = "-eveningIndoorsOwnLamps";
+        const string BloomCheckArg = "-eveningIndoorsBloomCheck";
+        // Where the player stands: a step up from the hung-lamp room's centre, or from a lamp-carrying
+        // room's pivot (the tavern's own plates stand him 0.6 m in and frame its front 1.5 m up).
+        const float HungLampsStandStepMetres = 0.3f;
+        const float OwnLampsStandStepMetres = 0.6f;
+        const float OwnLampsFrontStepMetres = 1.5f;
         static readonly float[] Hours = { 12f, 20f, 21f, 23f };
+        static readonly float[] OutsideHours = { 21f, 23f };
 
         // The lamps, as the barroom carries them: the work-floodlight look, the back pair dimmed and the
         // door-end pair brighter and farther, the flame a little under head height.
@@ -92,65 +100,145 @@ namespace HiddenHarbours.Tests.PlayMode
             clock.IsPaused = true;
             clock.IsHeld = false;
 
-            GameObject house = GameObject.Find(HouseName);
-            Assert.IsNotNull(house, "no " + HouseName + " in the scene");
+            // The house: the fixture saltbox (lamps hung here), or a room that carries its own lamps
+            // ("-eveningIndoorsHouse tavern -eveningIndoorsOwnLamps"), framed from its pivot as its own
+            // plates frame it.
+            string houseName = Arg(HouseArg) ?? HouseName;
+            bool ownLamps = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), OwnLampsArg) >= 0;
+            GameObject house = GameObject.Find(houseName);
+            Assert.IsNotNull(house, "no " + houseName + " in the scene");
             var interior = house.GetComponent<HiddenHarbours.World.BuildingInterior>();
-            Assert.IsNotNull(interior, HouseName + " has no seamless interior");
+            Assert.IsNotNull(interior, houseName + " has no seamless interior");
             GameObject green = GameObject.Find(GreenLampName);
             Assert.IsNotNull(green, "no lantern on the green");
 
             var footprint = interior.Footprint;
-            Vector2 centre = footprint.Centre;
+            Vector2 pivot = house.transform.position;
+            Vector2 centre = ownLamps ? pivot : footprint.Centre;
+            Vector2 standAt = centre + new Vector2(0f, ownLamps ? OwnLampsStandStepMetres : HungLampsStandStepMetres);
             Vector2 greenAt = (Vector2)green.transform.position + new Vector2(0f, 1f);
-            Vector2 houseFront = centre + new Vector2(0f, -footprint.LengthMetres * footprint.DepthScale);
+            Vector2 houseFront = ownLamps ? pivot + new Vector2(0f, OwnLampsFrontStepMetres)
+                                          : centre + new Vector2(0f, -footprint.LengthMetres * footprint.DepthScale);
 
             Time.timeScale = 1f;
-            yield return _stage.FrameOn(greenAt);
+            yield return _stage.FrameOn(centre);
             var follow = Object.FindAnyObjectByType<CameraFollow>();
             Assert.IsNotNull(follow);
             follow.enabled = false;
 
-            foreach (float hour in Hours)
-                yield return Shoot(clock, output, "outside-green-" + Stamp(hour), greenAt, hour);
-            foreach (float hour in Hours)
-                yield return Shoot(clock, output, "outside-house-" + Stamp(hour), houseFront, hour);
-
-            // Inside: the player stands in the room, so the shell comes away the way it does in play.
+            // The player stands in the room for EVERY plate, so the shell is off and the room sheet shown
+            // the way it is in play, and the outdoor pairs prove the room light stops at the walls.
             Transform player = GameServices.PlayerTransform;
             Assert.IsNotNull(player, "no player to stand inside");
             var body = player.GetComponent<Rigidbody2D>();
-            Vector2 inside = centre + new Vector2(0f, 0.3f);
-            if (body != null) body.position = inside;
-            player.transform.position = inside;
-            HangLamps(footprint);
+            if (body != null) body.position = standAt;
+            player.transform.position = standAt;
+            if (!ownLamps) HangLamps(footprint);
+            SetMark(true);
+            // The room light, put on the room sheet the way a room builder would.
+            RoomAmbient ambient = RoomAmbient.Attach(interior.RoomRenderer);
+            Assert.IsNotNull(ambient, houseName + " has no room sheet");
             Time.timeScale = 1f;
             for (int i = 0; i < 20; i++) yield return null;
-            PropertyInfo mark = typeof(SceneLight).GetProperty(IndoorMark, BindingFlags.Public | BindingFlags.Instance);
-            PropertyInfo ownColour = typeof(LampShadowProfile).GetProperty(OwnColourDial, BindingFlags.Public | BindingFlags.Instance);
-            var profile = Resources.Load<LampShadowProfile>(ProfileResource);
+
+            var report = new StringBuilder();
             foreach (float hour in Hours)
             {
-                SetMark(mark, mark != null);
-                yield return Shoot(clock, output, "inside-" + Stamp(hour), centre, hour);
-                if (mark == null) continue;
-                // The dial, swept in the same frozen frame: how much of the tint the room's lamps take out.
-                if (ownColour != null && profile != null)
-                {
-                    float shipped = (float)ownColour.GetValue(profile);
-                    foreach (float w in OwnColourSweep)
-                    {
-                        ownColour.SetValue(profile, w);
-                        for (int i = 0; i < 2; i++) yield return null;
-                        SavePlate(clock, output, "inside-" + Stamp(hour) + "-own" + Mathf.RoundToInt(w * 100f).ToString("000", CultureInfo.InvariantCulture));
-                    }
-                    ownColour.SetValue(profile, shipped);
-                }
-                SetMark(mark, false);
-                for (int i = 0; i < 2; i++) yield return null;
-                SavePlate(clock, output, "inside-" + Stamp(hour) + "-unmarked");
+                yield return Pair(clock, output, ambient, interior.RoomRenderer, "inside-" + Stamp(hour), centre, hour, report);
+                if (System.Array.IndexOf(OutsideHours, hour) < 0) continue;
+                yield return Pair(clock, output, ambient, interior.RoomRenderer, "outside-house-" + Stamp(hour), houseFront, hour, report);
+                yield return Pair(clock, output, ambient, interior.RoomRenderer, "outside-green-" + Stamp(hour), greenAt, hour, report);
             }
-            File.WriteAllText(Path.Combine(output, "inside.txt"),
-                "inside=" + interior.IsInside + "\nmarkFound=" + (mark != null) + "\nlamps=" + _lamps.Length + "\n");
+            report.Append("inside=").Append(interior.IsInside).Append("\nhouse=").Append(houseName)
+                  .Append("\nownLamps=").Append(ownLamps).Append("\nhungLamps=").Append(_lamps.Length).Append('\n');
+            File.WriteAllText(Path.Combine(output, "inside.txt"), report.ToString());
+        }
+
+        /// <summary>One view, twice in the same frozen frame: the room light on ("-after") and off ("-before").
+        /// Nothing else in the frame can move between the two.</summary>
+        IEnumerator Pair(HiddenHarbours.Environment.GameClock clock, string output, RoomAmbient ambient,
+                         SpriteRenderer room, string name, Vector2 at, float hour, StringBuilder report)
+        {
+            ambient.enabled = true;
+            yield return Shoot(clock, output, name + "-after", at, hour);
+            report.Append(name).Append(": lit=").Append(ambient.IsLit).Append(" factor=")
+                  .Append(ambient.Factor.ToString("F3")).Append('\n');
+            WriteRoomRect(output, name, ambient, room);
+            File.WriteAllText(Path.Combine(output, name + "-after-pools.txt"), PoolReport());
+            ambient.enabled = false;
+            for (int i = 0; i < 2; i++) yield return null;
+            SavePlate(clock, output, name + "-before");
+            File.WriteAllText(Path.Combine(output, name + "-before-pools.txt"), PoolReport());
+            ambient.enabled = true;
+            if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), BloomCheckArg) < 0) yield break;
+            // The same pair with the grade's bloom held off at the moment of capture: what of the outdoor
+            // change is the post-process halo of the brighter room, and what (if anything) is light.
+            var cameraData = _stage.Camera.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();
+            bool post = cameraData != null && cameraData.renderPostProcessing;
+            for (int i = 0; i < 2; i++) yield return null;
+            int volumes = HoldBloomOff();
+            if (cameraData != null) cameraData.renderPostProcessing = false;
+            SavePlate(clock, output, name + "-nobloom-after");
+            WriteRoomRect(output, name + "-nobloom", ambient, room);
+            if (cameraData != null) cameraData.renderPostProcessing = post;
+            ambient.enabled = false;
+            for (int i = 0; i < 2; i++) yield return null;
+            HoldBloomOff();
+            if (cameraData != null) cameraData.renderPostProcessing = false;
+            SavePlate(clock, output, name + "-nobloom-before");
+            if (cameraData != null) cameraData.renderPostProcessing = post;
+            ambient.enabled = true;
+            report.Append(name).Append(": post=").Append(post).Append(" bloomVolumes=").Append(volumes).Append('\n');
+        }
+
+        /// <summary>Every lamp pool drawn this frame, as its property block holds it.</summary>
+        static string PoolReport()
+        {
+            var sb = new StringBuilder();
+            var mpb = new MaterialPropertyBlock();
+            foreach (var r in Resources.FindObjectsOfTypeAll<MeshRenderer>())   // the pools are hidden objects
+            {
+                if (r.sharedMaterial == null || r.sharedMaterial.shader == null) continue;
+                if (r.sharedMaterial.shader.name != "HiddenHarbours/LampPool") continue;
+                r.GetPropertyBlock(mpb);
+                sb.Append(r.name).Append(" on=").Append(r.enabled && r.gameObject.activeInHierarchy)
+                  .Append(" layer=").Append(r.sortingLayerName).Append(" order=").Append(r.sortingOrder)
+                  .Append(" color=").Append(mpb.GetVector("_PoolColor").ToString("F4"))
+                  .Append(" room=").Append(mpb.GetVector("_PoolRoom").ToString("F2"))
+                  .Append(" roomColor=").Append(mpb.GetVector("_PoolRoomColor").ToString("F4"))
+                  .Append(" lamp=").Append(mpb.GetVector("_PoolLamp").ToString("F2")).Append('\n');
+            }
+            foreach (var r in Object.FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.InstanceID))
+                if (r.name == "RoomLight")
+                    sb.Append("RoomLight on=").Append(r.enabled).Append(" layer=").Append(r.sortingLayerName)
+                      .Append(" order=").Append(r.sortingOrder).Append(" bounds=").Append(r.bounds).Append('\n');
+            return sb.ToString();
+        }
+
+        static int HoldBloomOff()
+        {
+            int found = 0;
+            foreach (var volume in Object.FindObjectsByType<UnityEngine.Rendering.Volume>(FindObjectsSortMode.None))
+            {
+                var profile = volume.profile;   // the volume's own runtime copy, never the asset
+                if (profile != null && profile.TryGet(out UnityEngine.Rendering.Universal.Bloom bloom))
+                {
+                    bloom.active = false;
+                    bloom.intensity.value = 0f;
+                    found++;
+                }
+            }
+            return found;
+        }
+
+        /// <summary>The room sheet's screen rectangle in plate pixels (origin bottom-left, as captured).</summary>
+        void WriteRoomRect(string output, string name, RoomAmbient ambient, SpriteRenderer room)
+        {
+            Bounds b = ambient.IsLit ? ambient.Edge : room.bounds;
+            Vector3 lo = _stage.Camera.WorldToScreenPoint(b.min), hi = _stage.Camera.WorldToScreenPoint(b.max);
+            float sx = (float)_stage.Width / _stage.Camera.pixelWidth, sy = (float)_stage.Height / _stage.Camera.pixelHeight;
+            File.WriteAllText(Path.Combine(output, name + "-room.txt"), string.Format(CultureInfo.InvariantCulture,
+                "roomMinX={0:R}\nroomMinY={1:R}\nroomMaxX={2:R}\nroomMaxY={3:R}\n", lo.x * sx, lo.y * sy, hi.x * sx, hi.y * sy));
         }
 
         GameObject[] _lamps = new GameObject[0];
@@ -181,11 +269,10 @@ namespace HiddenHarbours.Tests.PlayMode
             return go;
         }
 
-        void SetMark(PropertyInfo mark, bool on)
+        void SetMark(bool on)
         {
-            if (mark == null) return;
             foreach (GameObject go in _lamps)
-                if (go != null) mark.SetValue(go.GetComponent<SceneLight>(), on);
+                if (go != null) go.GetComponent<SceneLight>().Indoor = on;
         }
 
         static string Stamp(float hour) => Mathf.RoundToInt(hour * 100f).ToString("0000", CultureInfo.InvariantCulture);
