@@ -1,0 +1,205 @@
+{
+  "schema": "hidden-harbours/tavern-furniture-sources@1",
+  "generatedBy": "TavernFurniture 1.0.0",
+  "note": "sha256 of every script the bake loads (LF line ends) and of every picture's RGBA pixels",
+  "scripts": [
+    {
+      "file": "docs/art/rigs/nmc-set-pieces-kit/lib/weatherSky.js",
+      "sha256": "38300697d5fe685b4800b2a5252aa3c9f0fbcb08bad40e80f6ce3aee1e9c7062"
+    },
+    {
+      "file": "docs/art/rigs/nmc-set-pieces-kit/lib/coastalPass.js",
+      "sha256": "041b0bc32040c10a1bafc57da1d3f19e76047285c2b802861cff67caca5b166d"
+    },
+    {
+      "file": "docs/art/rigs/nmc-set-pieces-kit/nmcSetPieces.js",
+      "sha256": "9f64906237501c7bdf0bcf0aa402f9443d2e2299fd8c97da0b72f68f62f7d966"
+    },
+    {
+      "file": "docs/art/rigs/plaza-stores/nmcStores.js",
+      "sha256": "823ce694e88354c29183bf2f1ac613bc5cb17ac2066ad05ec074601f576452c8"
+    },
+    {
+      "file": "docs/art/rigs/tavern-flat-and-bar-kit/tavernFurniture.js",
+      "sha256": "d9833b965126edbd8446f1c15d3b76f0488a52d4e63fa7a5f80d3f746e483599"
+    },
+    {
+      "file": "docs/art/rigs/tavern-flat-and-bar-kit/lib/host.cjs",
+      "sha256": "4f4cc5c5f6395240b924c6cb731c98206d470a0f72c9de393ef4e2b4f603adb3"
+    },
+    {
+      "file": "docs/art/rigs/tavern-flat-and-bar-kit/lib/look.cjs",
+      "sha256": "5391861dc45e1b3fa88dfdc4d6007b819d9c0bc6c7fe451bc462acb746432592"
+    },
+    {
+      "file": "docs/art/rigs/tavern-flat-and-bar-kit/lib/draw.cjs",
+      "sha256": "497e4b10cb6584798a8bcfb985f8d9dae321f89c94fdc20954dc91d7c7b6736b"
+    },
+    {
+      "file": "docs/art/rigs/tavern-flat-and-bar-kit/lib/unity.cjs",
+      "sha256": "f98fab6a098764522497b1c6f8ce1b05f39885207a3f59deed126e6459a1c9cf"
+    },
+    {
+      "file": "docs/art/rigs/tavern-flat-and-bar-kit/bake.cjs",
+      "sha256": "fe07303503418edabcbad240ae9325f86c3f80ccdc8ee31583d7225fd7ff25ee"
+    }
+  ],
+  "pictures": [
+    {
+      "file": "Assets/_Project/Art/Sprites/Interiors/Props/Tavern/SetPiece_tavern_diningTable.png",
+      "w": 384,
+      "h": 48,
+      "sha256": "82d6a49436a46ca900875e704c52be926b60583373daa5c835f301ba8265d1d7"
+    },
+    {
+      "file": "Assets/_Project/Art/Sprites/Interiors/Props/Tavern/SetPiece_tavern_diningChair.png",
+      "w": 176,
+      "h": 37,
+      "sha256": "04767c5fa29430dcc44e836bd28c80c5b75837202e322f39db07d2925075ce20"
+    },
+    {
+      "file": "Assets/_Project/Art/Sprites/Interiors/Props/Tavern/SetPiece_tavern_wardrobe.png",
+      "w": 344,
+      "h": 75,
+      "sha256": "c7a2c0c8da66be821b5846b6ade2214dd3b167d4ca8f481dc9549b75e1135149"
+    },
+    {
+      "file": "Assets/_Project/Art/Sprites/Interiors/Props/Tavern/SetPiece_tavern_bookshelf.png",
+      "w": 272,
+      "h": 69,
+      "sha256": "dfc00b0109de67c0b02d2be91a0c93f98c3319a6792666ad94c34f100b64b645"
+    },
+    {
+      "file": "Assets/_Project/Art/Sprites/Interiors/Props/Tavern/SetPiece_tavern_writingDesk.png",
+      "w": 320,
+      "h": 43,
+      "sha256": "46c264e82f328f4b50bca06bde7c5200a27b4b119163e7b54567adfd01464dc4"
+    },
+    {
+      "file": "Assets/_Project/Art/Sprites/Interiors/Props/Tavern/SetPiece_tavern_coatStand.png",
+      "w": 160,
+      "h": 56,
+      "sha256": "fb21ff3d65e75f2888f10e699cbf9f221b39fc77e130a8a32f858496873be548"
+    },
+    {
+      "file": "Assets/_Project/Art/Sprites/Interiors/Props/Tavern/SetPiece_tavern_braidedRug.png",
+      "w": 528,
+      "h": 43,
+      "sha256": "8bcb606a9251cd6274a26f811dbc5a6cf0667aff2f52c513ed7340c29bba4bd3"
+    },
+    {
+      "file": "Assets/_Project/Art/Sprites/Interiors/Props/Tavern/SetPiece_tavern_woodBox.png",
+      "w": 224,
+      "h": 29,
+      "sha256": "6d1f005c6fbb2e333db8a80911c80e1285d445459655afec1437db9441489410"
+    },
+    {
+      "file": "Assets/_Project/Art/Sprites/Interiors/Props/Tavern/SetPiece_tavern_pictureSchooner.png",
+      "w": 144,
+      "h": 22,
+      "sha256": "5f66fb8279de6896d6c4b49e6999f3211660d9834201b7cade1d94fea301caae"
+    },
+    {
+      "file": "Assets/_Project/Art/Sprites/Interiors/Props/Tavern/SetPiece_tavern_pictureHarbour.png",
+      "w": 176,
+      "h": 25,
+      "sha256": "83f40c78a48a4d9820cd329e9255acf5ba990ff12f3bcf097c5fc4c98055287c"
+    },
+    {
+      "file": "Assets/_Project/Art/Sprites/Interiors/Props/Tavern/SetPiece_tavern_pictureLighthouse.png",
+      "w": 96,
+      "h": 20,
+      "sha256": "3895a4ee4663baf17417fa71811c7f3c2197153d90c2956705d037ed89ef0a5b"
+    },
+    {
+      "file": "Assets/_Project/Art/Sprites/Interiors/Props/Tavern/SetPiece_tavern_floorLamp.png",
+      "w": 128,
+      "h": 46,
+      "sha256": "6bb4978eceb2e2997f8a58b7fa9a6dd4a8cc62ed7202687bf166a652bb50b1aa"
+    },
+    {
+      "file": "Assets/_Project/Art/Sprites/Interiors/Props/Tavern/SetPiece_tavern_floorLamp_glow.png",
+      "w": 128,
+      "h": 46,
+      "sha256": "70e3ef8dafa39630badc942c4a5ed8717cc7bf9fbc76c512b5eeb43f3e0b80f9"
+    },
+    {
+      "file": "Assets/_Project/Art/Sprites/Interiors/Props/Tavern/SetPiece_tavern_tableLampBrass.png",
+      "w": 80,
+      "h": 18,
+      "sha256": "b8ce2b09cb0a454a5670f9b08623c6fb575d7690da172b3a5459b0ea76cae2c7"
+    },
+    {
+      "file": "Assets/_Project/Art/Sprites/Interiors/Props/Tavern/SetPiece_tavern_tableLampBrass_glow.png",
+      "w": 80,
+      "h": 18,
+      "sha256": "a03d3712a01f6734a371db05ee64c43d3f07be846f93b8fce07231652014c52d"
+    },
+    {
+      "file": "Assets/_Project/Art/Sprites/Interiors/Props/Tavern/SetPiece_tavern_tableLampJar.png",
+      "w": 96,
+      "h": 16,
+      "sha256": "a05894a46093cbe054cb8da02c2f754c866d3bae9ba98f0944fc14fee4b61b1e"
+    },
+    {
+      "file": "Assets/_Project/Art/Sprites/Interiors/Props/Tavern/SetPiece_tavern_tableLampJar_glow.png",
+      "w": 96,
+      "h": 16,
+      "sha256": "0cdd28af7ed4c47d1ba411f450179934fc10d6bba72c7b6701175a1ea008a663"
+    },
+    {
+      "file": "Assets/_Project/Art/Sprites/Interiors/Props/Tavern/SetPiece_tavern_dartboard.png",
+      "w": 336,
+      "h": 43,
+      "sha256": "b2f3a832e1a0f7dc59f1b25d3f8ad52a0c0ed4cb19ed40b25302ce4284e2e3ad"
+    },
+    {
+      "file": "Assets/_Project/Art/Sprites/Interiors/Props/Tavern/SetPiece_tavern_wallClock.png",
+      "w": 112,
+      "h": 21,
+      "sha256": "3b074350977d82458f9fca951d90eda6d96148b100c272dd29a87c69c337bf0e"
+    },
+    {
+      "file": "Assets/_Project/Art/Sprites/Interiors/Props/Tavern/SetPiece_tavern_chalkboard.png",
+      "w": 464,
+      "h": 74,
+      "sha256": "1b80a074cd36fda7444966027ceec335418ef017f851043d08eea9a1b228a9b0"
+    },
+    {
+      "file": "Assets/_Project/Art/Sprites/Interiors/Props/Tavern/SetPiece_tavern_backBar.png",
+      "w": 656,
+      "h": 107,
+      "sha256": "9e695ebeaf70fdbb722ce8855d1bb16506bbeef79c5d71fb22ad3d30d1a6f93c"
+    },
+    {
+      "file": "Assets/_Project/Art/Sprites/Interiors/Props/Tavern/SetPiece_tavern_pubTable.png",
+      "w": 200,
+      "h": 34,
+      "sha256": "19ab37efe22954a784dc9a6bf7f6ad005610e080ca9b3daf8b573d1166f196e8"
+    },
+    {
+      "file": "Assets/_Project/Art/Sprites/Interiors/Props/Tavern/SetPiece_tavern_pubStool.png",
+      "w": 128,
+      "h": 21,
+      "sha256": "41a70883f49b8acae1e0ba70e7995ab984185b54d6f69aec772ee25a4331083d"
+    },
+    {
+      "file": "Assets/_Project/Art/Sprites/Interiors/Props/Tavern/SetPiece_tavern_highTop.png",
+      "w": 256,
+      "h": 43,
+      "sha256": "726a0d774077e194fd4bb8ab61227115df0309f7e457a2f272d14fb02ea7a05b"
+    },
+    {
+      "file": "Assets/_Project/Art/Sprites/Interiors/Props/Tavern/SetPiece_tavern_highStool.png",
+      "w": 144,
+      "h": 30,
+      "sha256": "9dab899220dc25bedd16fbc80c0d2035a01ed6a469b98cbd65c8ea064c24d153"
+    },
+    {
+      "file": "Assets/_Project/Art/Sprites/Interiors/Props/Tavern/SetPiece_tavern_booth.png",
+      "w": 608,
+      "h": 79,
+      "sha256": "c5b464bb5bed94822f407ef31cb2f68aecba6cb4a1f0be9870b563e486b6c787"
+    }
+  ]
+}
