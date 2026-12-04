@@ -37,6 +37,8 @@ namespace HiddenHarbours.Tests.PlayMode
         int _refX, _refY;
         object _crop;
         bool _lensEnabled;
+        IRelationshipService _previousRelationships;
+        bool _swappedRelationships;
 
         sealed class PlateSave : ISaveService
         {
@@ -114,6 +116,10 @@ namespace HiddenHarbours.Tests.PlayMode
             var interior = tavern.GetComponent<HiddenHarbours.World.BuildingInterior>();
             Assert.IsNotNull(interior, "the tavern has no seamless interior");
             Vector2 ground = tavern.transform.position;
+            // "-tavernFlatOnly": just the round-8 plates (the keeper's storey and the gated flat).
+            bool flatOnly = Arg("-tavernFlatOnly") != null;
+            if (!flatOnly)
+            {
             yield return Lens(4f);
             yield return Shoot(clock, output, "site-overview-after", new Vector2(8f, 16f), 12f);
             yield return Lens(2f);
@@ -128,6 +134,8 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Shoot(clock, output, "outside-2330-flat-lit", ground + new Vector2(0f, 1.5f), 23.5f);
             yield return Shoot(clock, output, "outside-0900-closed", ground + new Vector2(0f, 1.5f), 9f);
             yield return Shoot(clock, output, "outside-0100-closed-night", ground + new Vector2(0f, 1.5f), 1f);
+            }
+            else yield return Lens(1f);
 
             // Inside: the player stands in the taproom, so the shell comes away the way it does in play.
             Transform player = GameServices.PlayerTransform;
@@ -138,6 +146,10 @@ namespace HiddenHarbours.Tests.PlayMode
             player.transform.position = inside;
             Time.timeScale = 1f;
             for (int i = 0; i < 20; i++) yield return null;
+            GameObject keeper = GameObject.Find("HubertGaudet");
+            Assert.IsNotNull(keeper, "the tavern keeper is not in the scene");
+            if (!flatOnly)
+            {
             yield return Shoot(clock, output, "inside-1200-midday", ground, 12f);
             yield return Shoot(clock, output, "inside-2100-evening", ground, 21f);
             File.WriteAllText(Path.Combine(output, "lamps-2100.txt"), LampReport());
@@ -169,8 +181,6 @@ namespace HiddenHarbours.Tests.PlayMode
             }
 
             // The keeper close, behind his bar of an evening.
-            GameObject keeper = GameObject.Find("HubertGaudet");
-            Assert.IsNotNull(keeper, "the tavern keeper is not in the scene");
             clock.SeekTo((1.0 + 21.0 / 24.0) * clock.Config.SecondsPerDay);
             Time.timeScale = 1f;
             yield return new WaitForSecondsRealtime(4f);
@@ -196,6 +206,17 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Lens(1f);
             yield return Shoot(clock, output, "keeper-beside-wendell-2100-game", twoMen, 21f);
             Object.Destroy(wendell);
+            }
+
+            // Round 8: the keeper lives upstairs. With the player in the bar at one in the morning (abed) and at
+            // half past eight (his tea in the armchair) he is on the flat's storey, so the bar does not draw him.
+            var log = new System.Text.StringBuilder();
+            yield return Shoot(clock, output, "bar-0100-keeper-upstairs", ground, 1f);
+            log.Append(KeeperLine("bar 01:00", keeper, interior));
+            yield return Shoot(clock, output, "bar-0830-keeper-upstairs", ground, 8.5f);
+            log.Append(KeeperLine("bar 08:30", keeper, interior));
+            yield return Shoot(clock, output, "bar-2100-keeper-at-the-bar", ground, 21f);
+            log.Append(KeeperLine("bar 21:00", keeper, interior));
 
             // The backroom: framed on its stair (the stair stands along the backroom's east wall).
             HiddenHarbours.World.InteriorStair up = null;
@@ -207,21 +228,63 @@ namespace HiddenHarbours.Tests.PlayMode
             player.transform.position = back;
             Time.timeScale = 1f;
             for (int i = 0; i < 20; i++) yield return null;
-            yield return Shoot(clock, output, "backroom-1200", back, 12f);
-            yield return Shoot(clock, output, "backroom-2100", back, 21f);
-            yield return Shoot(clock, output, "backroom-2300", back, 23f);
+            if (!flatOnly)
+            {
+                yield return Shoot(clock, output, "backroom-1200", back, 12f);
+                yield return Shoot(clock, output, "backroom-2100", back, 21f);
+                yield return Shoot(clock, output, "backroom-2300", back, 23f);
+            }
 
-            // The flat over it, by the stair.
-            Assert.IsTrue(interior.TryGoToLevel(1), "the stair would not take the player up");
+            // The flat over it, up the gated stair. A stranger to the keeper is refused with the tavern's
+            // line; the stage is raised HERE, in this fixture only (nothing in play raises it yet), and then
+            // the same press climbs.
+            var notices = new System.Collections.Generic.List<string>();
+            System.Action<DevNotice> listen = n => notices.Add(n.Text);
+            EventBus.Subscribe(listen);
+            _previousRelationships = GameServices.Relationships;
+            _swappedRelationships = true;
+            GameServices.Relationships = new PlateStanding(RelationshipStage.Stranger);
+            bool refused = !up.Climb();
+            log.Append("stranger press: refused=" + refused + " level=" + interior.Level
+                       + " notice=\"" + string.Join("|", notices) + "\"\n");
+            GameServices.Relationships = new PlateStanding(RelationshipStage.Acquaintance);
+            bool climbed = up.Climb();
+            EventBus.Unsubscribe(listen);
+            log.Append("acquaintance press: climbed=" + climbed + " level=" + interior.Level + "\n");
+            Assert.IsTrue(refused, "a stranger was let up to the keeper's flat");
+            Assert.IsTrue(climbed && interior.Level == 1, "the stair would not take an acquaintance up");
             Time.timeScale = 1f;
             for (int i = 0; i < 20; i++) yield return null;
             Vector2 flat = interior.FootprintFor(1).Centre;
-            yield return Shoot(clock, output, "flat-1200-day", flat, 12f);
-            yield return Shoot(clock, output, "flat-2100-evening", flat, 21f);
-            yield return Shoot(clock, output, "flat-2300-late", flat, 23f);
-            yield return Shoot(clock, output, "flat-2330-night", flat, 23.5f);
-            File.WriteAllText(Path.Combine(output, "flat.txt"), "level=" + interior.Level + " centre=" + flat.ToString("F2")
-                + " player=" + ((Vector2)player.position).ToString("F2") + "\n");
+            yield return Shoot(clock, output, "flat-1200-player", flat, 12f);
+            log.Append(KeeperLine("flat 12:00", keeper, interior));
+            yield return Shoot(clock, output, "flat-2300-player", flat, 23f);
+            log.Append(KeeperLine("flat 23:00", keeper, interior));
+            yield return Shoot(clock, output, "flat-0100-keeper-abed", flat, 1f);
+            log.Append(KeeperLine("flat 01:00", keeper, interior));
+            yield return Shoot(clock, output, "flat-0830-keeper-armchair", flat, 8.5f);
+            log.Append(KeeperLine("flat 08:30", keeper, interior));
+            yield return Shoot(clock, output, "flat-1140-keeper-kitchen", flat, 11f + 40f / 60f);
+            log.Append(KeeperLine("flat 11:40", keeper, interior));
+            log.Append("player=" + ((Vector2)player.position).ToString("F2") + " flat centre=" + flat.ToString("F2") + "\n");
+            File.WriteAllText(Path.Combine(output, "flat.txt"), log.ToString());
+        }
+
+        static string KeeperLine(string label, GameObject keeper, HiddenHarbours.World.BuildingInterior interior)
+        {
+            var sprite = keeper.GetComponent<SpriteRenderer>();
+            return string.Format(CultureInfo.InvariantCulture, "{0}: keeper at {1} drawn={2}; player inside={3} level={4}\n",
+                label, ((Vector2)keeper.transform.position).ToString("F2"), sprite != null && sprite.enabled,
+                interior.IsInside, interior.Level);
+        }
+
+        sealed class PlateStanding : IRelationshipService
+        {
+            readonly RelationshipStage _stage;
+            public PlateStanding(RelationshipStage stage) { _stage = stage; }
+            public RelationshipStage Stage(string a, string b) => _stage;
+            public bool Record(in RelationshipEvent e) => false;
+            public int ApplyDay() => 0;
         }
 
         static string LampReport()
@@ -334,6 +397,8 @@ namespace HiddenHarbours.Tests.PlayMode
             ShellRestart.DestroyPersistentCore();
             ShellFlow.Reset();
             GameServices.Save = _previousSave;
+            if (_swappedRelationships) GameServices.Relationships = _previousRelationships;
+            _swappedRelationships = false;
             _capturing = false;
             yield return null;
         }

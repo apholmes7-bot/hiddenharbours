@@ -17,12 +17,21 @@ MonoBehaviour:
   Npc: {fileID: 11400000, guid: 9a463bb2f9454f779ebbd183834953d8, type: 2}
   Entries:
   - StartHour: 0.25
-    StationId: station.st_peters.home_tavern
+    StationId: station.st_peters.tavern_flat_bed
     Activity: 0
     Why: the bar shut and swept, through the backroom and up the stair to bed
     Uninterruptible: 0
-    RegionId: 
-    CrossingCarrierId: 
+    RegionId:
+    CrossingCarrierId:
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+  - StartHour: 8
+    StationId: station.st_peters.tavern_flat_armchair
+    Activity: 0
+    Why: 'up with the light: his tea in the armchair by the front window'
+    Uninterruptible: 0
+    RegionId:
+    CrossingCarrierId:
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 0}
   - StartHour: 9
@@ -44,9 +53,9 @@ MonoBehaviour:
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 0}
   - StartHour: 11.25
-    StationId: station.st_peters.home_tavern
+    StationId: station.st_peters.tavern_flat_kitchen
     Activity: 0
-    Why: home through the back, to get the place ready
+    Why: home through the back and up to his own stove for a bite before he opens
     Uninterruptible: 0
     RegionId: 
     CrossingCarrierId: 

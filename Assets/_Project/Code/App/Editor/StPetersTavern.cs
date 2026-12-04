@@ -123,10 +123,13 @@ namespace HiddenHarbours.App.Editor
             public readonly Vector2 Offset;
             public readonly float Heading;
             public readonly string Why;
+            /// <summary>Which storey: 0 the barroom and backroom, 1 the flat. A flat station's offset is from the
+            /// flat's own ground centre, and its row stands it where the flat is drawn (<see cref="UpperLift"/>).</summary>
+            public readonly int Level;
 
-            public Seat(string id, Vector2 offset, float heading, string why)
+            public Seat(string id, Vector2 offset, float heading, string why, int level = 0)
             {
-                Id = id; Offset = offset; Heading = heading; Why = why;
+                Id = id; Offset = offset; Heading = heading; Why = why; Level = level;
             }
         }
 
@@ -144,15 +147,66 @@ namespace HiddenHarbours.App.Editor
             new Seat(StPetersRoutines.StationTavernTableC, new Vector2(-4.45f, -1.35f), 90f, "the round table by the door, its west stool"),
         };
 
-        /// <summary>The keeper's two places (round 5): behind the bar, facing the room, and home, at the foot of
-        /// his stair in the backroom (the routine engine has no storeys; standing there, he has gone up).</summary>
+        /// <summary>The keeper's places: behind the bar, facing the room, and the foot of his stair in the backroom
+        /// (round 5, when the routine engine had no storeys); and since round 8 his rooms upstairs in the flat, on
+        /// storey 1: by his bed, at his stove, and in his armchair. Nobody else is sent up there.</summary>
         public static readonly Seat[] Posts =
         {
             new Seat(StPetersRoutines.StationTavernKeeper, new Vector2(1.77f, 2.05f), 180f,
                      "behind the bar, between the counter and the back shelf, facing the room"),
             new Seat(StPetersRoutines.StationHomeTavern, new Vector2(5.3f, -1.2f), 0f,
                      "the foot of the stair in the backroom, up to the flat over the barroom"),
+            new Seat(StPetersRoutines.StationTavernFlatBed, new Vector2(-3.5f, -0.9f), 270f,
+                     "upstairs in the flat, beside his bed", level: 1),
+            new Seat(StPetersRoutines.StationTavernFlatKitchen, new Vector2(3.0f, 1.75f), 0f,
+                     "upstairs in the flat, at his own stove on the north wall", level: 1),
+            new Seat(StPetersRoutines.StationTavernFlatArmchair, new Vector2(1.9f, -1.55f), 90f,
+                     "upstairs in the flat, in the west armchair by the front window", level: 1),
         };
+
+        /// <summary>The ground floor's way to the stair, from the barroom: the partition's doorway behind the bar
+        /// (its middle), then the stair's foot, which the builder reads off the up-stair.</summary>
+        public static Vector2 PartitionDoorwayOffset =>
+            new Vector2((Rooms.PartitionX0 + Rooms.PartitionX1) * 0.5f, (Rooms.PartitionDoorY0 + Rooms.OuterHalfDepth) * 0.5f);
+
+        /// <summary>Where the stair is, read off the stood prefab: the up-stair (the foot, on the ground floor), the
+        /// down-stair (the head, where the flat is drawn) and how far up the screen the flat stands.</summary>
+        public readonly struct StairFacts
+        {
+            public readonly Vector2 FootOffset, HeadOffset, Lift;
+            public StairFacts(Vector2 footOffset, Vector2 headOffset, Vector2 lift)
+            {
+                FootOffset = footOffset; HeadOffset = headOffset; Lift = lift;
+            }
+        }
+
+        /// <summary>Read <see cref="StairFacts"/> off a stood tavern whose root is at <paramref name="site"/>.</summary>
+        public static StairFacts StairFactsOf(BuildingInterior interior, Vector2 site)
+        {
+            InteriorStair up = null, down = null;
+            foreach (InteriorStair s in interior.GetComponentsInChildren<InteriorStair>(true))
+            {
+                if (s.FromLevel == 0 && s.ToLevel == 1 && up == null) up = s;
+                if (s.FromLevel == 1 && s.ToLevel == 0 && down == null) down = s;
+            }
+            if (up == null || down == null) throw new Refusal("the tavern has no stair pair to send the keeper up.");
+            return new StairFacts((Vector2)up.transform.position - site, (Vector2)down.transform.position - site,
+                                  UpperLift(interior));
+        }
+
+        /// <summary>Read <see cref="StairFacts"/> off the prefab, stood for a moment at <see cref="Site"/>.</summary>
+        public static StairFacts StairFactsFromPrefab()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath)
+                         ?? throw new Refusal($"no prefab at {PrefabPath}.");
+            var go = (GameObject)Object.Instantiate(prefab);
+            try
+            {
+                go.transform.position = new Vector3(Site.x, Site.y, 0f);
+                return StairFactsOf(go.GetComponent<BuildingInterior>(), Site);
+            }
+            finally { Object.DestroyImmediate(go); }
+        }
 
         /// <summary>Every station the tavern lays: the seats, then the keeper's places.</summary>
         public static IEnumerable<Seat> AllStations => Seats.Concat(Posts);
@@ -484,10 +538,19 @@ namespace HiddenHarbours.App.Editor
         public const string ShopsRootName = "IslandShops";
 
         /// <summary>The seats' rows at <paramref name="site"/>.</summary>
-        public static List<TavernStationRow> Rows(Vector2 site) => AllStations.Select(s => new TavernStationRow
-        {
-            Id = s.Id, Position = site + s.Offset, Heading = s.Heading, Why = s.Why,
-        }).ToList();
+        public static List<TavernStationRow> Rows(Vector2 site) => Rows(site, StairFactsFromPrefab());
+
+        /// <summary>The seats' rows at <paramref name="site"/>, the flat's stood where the flat is drawn and walked
+        /// to by <paramref name="stair"/>.</summary>
+        public static List<TavernStationRow> Rows(Vector2 site, StairFacts stair) => AllStations.Select(s => s.Level == 0
+            ? new TavernStationRow { Id = s.Id, Position = site + s.Offset, Heading = s.Heading, Why = s.Why }
+            : new TavernStationRow
+            {
+                Id = s.Id, Position = site + s.Offset + stair.Lift, Heading = s.Heading, Why = s.Why,
+                Storey = s.Level,
+                StairApproach = new[] { site + PartitionDoorwayOffset, site + stair.FootOffset },
+                StairHead = site + stair.HeadOffset,
+            }).ToList();
 
         /// <summary>The seats and the keeper's places as a built world's station entries, for the routine
         /// builder.</summary>
@@ -638,6 +701,7 @@ namespace HiddenHarbours.App.Editor
                 litObjects.Add(StandNightGlass(go.transform, furniture, def));
                 go.AddComponent<TavernDoor>().Configure(def);
                 go.AddComponent<TavernLamps>().Configure(def, litObjects.ToArray(), flatLit.ToArray());
+                int gated = GateTheFlat(go, def);
 
                 Directory.CreateDirectory(PrefabFolder);
                 PrefabUtility.SaveAsPrefabAsset(go, PrefabPath, out bool saved);
@@ -646,7 +710,7 @@ namespace HiddenHarbours.App.Editor
                           $"stood ({lift.y:0.###} world up), {Furniture.Length} piece(s) of furniture, " +
                           $"{Furniture.Count(p => p.Lamp)} lamp(s) ({flatLit.Count / 2} in the flat), {drawn} drawn room " +
                           $"piece(s), {fixtures} kitchen and bathroom fixture(s), {standIns} stair stand-in(s) hidden, " +
-                          $"night glass on the panes, TavernDoor on {def.Id}.");
+                          $"night glass on the panes, TavernDoor on {def.Id}, {gated} stair half gated to the flat.");
             }
             finally { Object.DestroyImmediate(go); }
 
@@ -668,6 +732,21 @@ namespace HiddenHarbours.App.Editor
                             ?? throw new Refusal($"the stood tavern has no {child} picture to light.");
                 RoomAmbient.Attach(sheet);
             }
+        }
+
+        /// <summary>Round 8 (owner 2026-12-04): the flat is the keeper's own until the player stands with him at
+        /// <see cref="TavernDef.FlatOpensAtStage"/>. A <see cref="TavernFlatGate"/> on the building, asked by the
+        /// stair's up half (the down half stays open, so nobody is ever shut upstairs). Returns how many halves.</summary>
+        public static int GateTheFlat(GameObject building, TavernDef def)
+        {
+            var gate = building.GetComponent<TavernFlatGate>();
+            if (gate == null) gate = building.AddComponent<TavernFlatGate>();
+            gate.Configure(def);
+            int n = 0;
+            foreach (InteriorStair stair in building.GetComponentsInChildren<InteriorStair>(true))
+                if (stair.FromLevel == 0 && stair.ToLevel == 1) { stair.SetGate(gate); n++; }
+            if (n != 1) throw new Refusal($"the tavern has {n} up-stair halves to gate; expected one.");
+            return n;
         }
 
         /// <summary>How far up the screen the flat stands over the barroom: its footprint's centre less the
@@ -1192,10 +1271,12 @@ namespace HiddenHarbours.App.Editor
                 InteriorFootprint flat = bi.FootprintFor(1);
                 Vector2 lift = UpperLift(bi);
                 var log = new StringBuilder();
-                foreach (TavernStationRow row in Rows(Site))
+                foreach (TavernStationRow row in Rows(Site, StairFactsOf(bi, Site)))
                 {
-                    if (!floor.Contains(row.Position, SeatInsetMetres))
-                        throw new Refusal($"{row.Id} at {row.Position} is not {SeatInsetMetres} m inside the tavern's floor.");
+                    InteriorFootprint on = row.Storey == 1 ? flat : floor;
+                    if (!on.Contains(row.Position, SeatInsetMetres))
+                        throw new Refusal($"{row.Id} at {row.Position} is not {SeatInsetMetres} m inside the tavern's " +
+                                          $"{(row.Storey == 1 ? "flat" : "floor")}.");
                     log.Append($"{row.Id} {row.Position} ok; ");
                 }
                 foreach (Piece p in Furniture)

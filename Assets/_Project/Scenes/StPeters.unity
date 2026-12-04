@@ -89119,6 +89119,39 @@ MonoBehaviour:
     Interior: {fileID: 434402464}
     LaneNodeName: lane_tavern
     Why: the foot of the stair in the backroom, up to the flat over the barroom
+  - Id: station.st_peters.tavern_flat_bed
+    Position: {x: -10.75, y: 10.254164}
+    StandHeadingDegrees: 270
+    Interior: {fileID: 434402464}
+    LaneNodeName: lane_tavern
+    Why: upstairs in the flat, beside his bed
+    Storey: 1
+    StairApproach:
+    - {x: -4.23, y: 10.9733}
+    - {x: -1.9499998, y: 7.723318}
+    StairHead: {x: -1.8999996, y: 13.436058}
+  - Id: station.st_peters.tavern_flat_kitchen
+    Position: {x: -4.25, y: 12.904163}
+    StandHeadingDegrees: 0
+    Interior: {fileID: 434402464}
+    LaneNodeName: lane_tavern
+    Why: upstairs in the flat, at his own stove on the north wall
+    Storey: 1
+    StairApproach:
+    - {x: -4.23, y: 10.9733}
+    - {x: -1.9499998, y: 7.723318}
+    StairHead: {x: -1.8999996, y: 13.436058}
+  - Id: station.st_peters.tavern_flat_armchair
+    Position: {x: -5.35, y: 9.604163}
+    StandHeadingDegrees: 90
+    Interior: {fileID: 434402464}
+    LaneNodeName: lane_tavern
+    Why: upstairs in the flat, in the west armchair by the front window
+    Storey: 1
+    StairApproach:
+    - {x: -4.23, y: 10.9733}
+    - {x: -1.9499998, y: 7.723318}
+    StairHead: {x: -1.8999996, y: 13.436058}
 --- !u!1 &1748750597
 GameObject:
   m_ObjectHideFlags: 0

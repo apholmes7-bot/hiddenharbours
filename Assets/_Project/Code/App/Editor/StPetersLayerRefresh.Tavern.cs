@@ -68,6 +68,10 @@ namespace HiddenHarbours.App.Editor
             public Vector2 Position;
             public float Heading;
             public string Why;
+            /// <summary>0 for the barroom and backroom; 1 for the flat, whose rows also carry the way up.</summary>
+            public int Storey;
+            public Vector2[] StairApproach;
+            public Vector2 StairHead;
         }
 
         /// <summary>
@@ -258,6 +262,12 @@ namespace HiddenHarbours.App.Editor
                     $"    Interior: {{fileID: {Id(interior)}}}",
                     "    LaneNodeName: " + Plain(laneNode),
                     "    Why: " + Plain(row.Why));
+                // Round 8: an upstairs row says its storey and its way up (RoutineStationEntry's own field order).
+                if (row.Storey > 0)
+                    entry += "\n" + string.Join("\n",
+                        new[] { "    Storey: " + row.Storey, "    StairApproach:" }
+                            .Concat((row.StairApproach ?? new Vector2[0]).Select(p => "    - " + Vec2Yaml(p)))
+                            .Concat(new[] { "    StairHead: " + Vec2Yaml(row.StairHead) }));
                 if (!text.ContainsKey(row.Id)) order.Add(row.Id);
                 text[row.Id] = entry;
             }

@@ -946,13 +946,24 @@ namespace HiddenHarbours.App.Editor
         public const string StationTavernKeeper = P + "tavern_keeper";
         public const string StationHomeTavern = P + "home_tavern";
 
+        // Round 8 (owner 2026-12-04: the flat can be visited, so the keeper must really live in it): his rooms
+        // upstairs, on storey 1.
+        public const string StationTavernFlatBed = P + "tavern_flat_bed";
+        public const string StationTavernFlatKitchen = P + "tavern_flat_kitchen";
+        public const string StationTavernFlatArmchair = P + "tavern_flat_armchair";
+
+        /// <summary>The keeper's three places upstairs in the flat (storey 1).</summary>
+        public static readonly string[] TavernFlatStationIds =
+            { StationTavernFlatBed, StationTavernFlatKitchen, StationTavernFlatArmchair };
+
         /// <summary>The tavern's stations, in the order <see cref="StPetersTavern.AllStations"/> lays them: the
-        /// seats, then the keeper's two places.</summary>
+        /// seats, then the keeper's places (behind the bar, the stair foot, then his three upstairs).</summary>
         public static readonly string[] TavernStationIds =
         {
             StationTavernBarA, StationTavernBarB, StationTavernBarC,
             StationTavernTableA, StationTavernTableB, StationTavernTableC,
             StationTavernKeeper, StationHomeTavern,
+            StationTavernFlatBed, StationTavernFlatKitchen, StationTavernFlatArmchair,
         };
 
         /// <summary>The six places a villager sits as a customer: the tavern's stations less the keeper's. The
@@ -992,6 +1003,7 @@ namespace HiddenHarbours.App.Editor
             StationTavernBarA, StationTavernBarB, StationTavernBarC,
             StationTavernTableA, StationTavernTableB, StationTavernTableC,
             StationTavernKeeper, StationHomeTavern,
+            StationTavernFlatBed, StationTavernFlatKitchen, StationTavernFlatArmchair,
         };
 
         /// <summary>Every lane junction this region declares — the names a station may hang off.</summary>

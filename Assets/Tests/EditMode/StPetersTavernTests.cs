@@ -140,13 +140,14 @@ namespace HiddenHarbours.Tests.EditMode
 
         [TestCase(1f)] [TestCase(4f)] [TestCase(8.5f)]
         public void AfterClosing_TheKeeperIsHomeInTheFlat_UntilMorning(float hour) =>
-            Assert.That(HubertAt(hour), Is.EqualTo(StPetersRoutines.StationHomeTavern));
+            Assert.That(StPetersRoutines.TavernFlatStationIds, Contains.Item(HubertAt(hour)),
+                        "upstairs in his own flat (round 8: real stops on the flat's storey)");
 
         [Test]
         public void TheKeeperGoesUpAfterClosing_NotBeforeIt()
         {
             RoutineEntry home = Hubert().Entries.First();
-            Assert.That(home.StationId, Is.EqualTo(StPetersRoutines.StationHomeTavern));
+            Assert.That(home.StationId, Is.EqualTo(StPetersRoutines.StationTavernFlatBed));
             Assert.That(home.Activity, Is.EqualTo(RoutineActivity.Home));
             float closesAfterMidnight = Def().ClosesHour % 24f;
             Assert.That(home.StartHour - Hubert().ScheduleJitterMinutes / 60f, Is.GreaterThanOrEqualTo(closesAfterMidnight),
@@ -353,12 +354,104 @@ namespace HiddenHarbours.Tests.EditMode
                 go.transform.position = StPetersTavern.Site;
                 var bi = go.GetComponent<BuildingInterior>();
                 foreach (TavernStationRow row in StPetersTavern.Rows(StPetersTavern.Site))
-                    Assert.That(bi.Footprint.Contains(row.Position, StPetersTavern.SeatInsetMetres), Is.True, row.Id);
+                    Assert.That(bi.FootprintFor(row.Storey).Contains(row.Position, StPetersTavern.SeatInsetMetres), Is.True,
+                                row.Id + " on storey " + row.Storey);
                 Assert.That(bi.Footprint.Contains(StPetersTavern.Dooryard, 0f), Is.False, "the junction is outdoors");
                 Vector2 stride = bi.DoorWorld + Vector2.down * StPetersTavern.DooryardStrideMetres;
                 Assert.That(Vector2.Distance(stride, StPetersTavern.Dooryard), Is.LessThanOrEqualTo(StPetersTavern.DooryardToleranceMetres));
             }
             finally { Object.DestroyImmediate(go); }
+        }
+
+        // ---- the flat: the gate and the keeper's own storey (round 8) ------------------------------
+
+        [Test]
+        public void TheUpStairAsksTheFlatGate_AndTheWayDownIsAlwaysOpen()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(StPetersTavern.PrefabPath);
+            var go = Object.Instantiate(prefab);
+            try
+            {
+                InteriorStair[] stairs = go.GetComponentsInChildren<InteriorStair>(true);
+                InteriorStair up = stairs.Single(s => s.FromLevel == 0 && s.ToLevel == 1);
+                InteriorStair down = stairs.Single(s => s.FromLevel == 1 && s.ToLevel == 0);
+                Assert.That(up.Gate, Is.InstanceOf<TavernFlatGate>(), "the way up asks how the player stands with the keeper");
+                Assert.That(((TavernFlatGate)up.Gate).Def, Is.EqualTo(Def()), "and reads the St Peters tavern's stage");
+                Assert.That(down.Gate, Is.Null, "nobody is ever shut in upstairs");
+                Assert.That(Def().FlatOpensAtStage, Is.EqualTo(RelationshipStage.Acquaintance));
+                Assert.That(Def().FlatClosedLine, Is.Not.Empty);
+            }
+            finally { Object.DestroyImmediate(go); }
+        }
+
+        [Test]
+        public void TheKeeperClimbsToHisOwnFlat_WhateverThePlayersStanding()
+        {
+            IRelationshipService before = GameServices.Relationships;
+            var spawned = new List<Object>();
+            try
+            {
+                GameServices.Relationships = new StrangerToAll();
+                var go = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(StPetersTavern.PrefabPath));
+                spawned.Add(go);
+                go.transform.position = StPetersTavern.Site;
+                var bi = go.GetComponent<BuildingInterior>();
+                List<TavernStationRow> rows = StPetersTavern.Rows(StPetersTavern.Site, StPetersTavern.StairFactsOf(bi, StPetersTavern.Site));
+
+                var stationsGo = new GameObject("stations");
+                spawned.Add(stationsGo);
+                var stations = stationsGo.AddComponent<RoutineStations>();
+                stations.Configure(rows.Select(r => new RoutineStationEntry
+                {
+                    Id = r.Id, Position = r.Position, Interior = bi, LaneNodeName = "tavern",
+                    Storey = r.Storey, StairApproach = r.StairApproach, StairHead = r.StairHead,
+                }).ToArray());
+                var lanesGo = new GameObject("lanes");
+                spawned.Add(lanesGo);
+                var lanes = lanesGo.AddComponent<RoutineLanes>();
+                lanes.Configure(new[] { StPetersTavern.Dooryard + Vector2.down * 6f, StPetersTavern.Dooryard },
+                                new[] { RoutineLaneTree.NoParent, 0 }, new[] { "green", "tavern" },
+                                new int[2], new int[2], System.Array.Empty<Vector2>());
+
+                // Hubert's own day, the blocks spent in his own house.
+                RoutineDef real = Hubert();
+                var day = ScriptableObject.CreateInstance<RoutineDef>();
+                spawned.Add(day);
+                day.Id = real.Id;
+                day.WalkSpeedMetresPerSecond = real.WalkSpeedMetresPerSecond;
+                day.ScheduleJitterMinutes = 0f;
+                day.Entries = real.Entries.Where(e => System.Array.IndexOf(StPetersRoutines.TavernStationIds, e.StationId) >= 0).ToArray();
+                Assert.That(day.Entries.Length, Is.GreaterThanOrEqualTo(3));
+
+                RoutinePlan plan = RoutinePlanner.Build(day, stations, lanes, 7, out _, out string problem);
+                Assert.That(plan, Is.Not.Null, problem);
+                Assert.That(plan.HasStoreys, Is.True);
+                float sph = GameConfig.DefaultSecondsPerDay / RoutineSchedule.HoursPerDay;
+
+                RoutinePose night = plan.SampleAt(1f, sph);
+                Assert.That(night.Storey, Is.EqualTo(1), "abed upstairs at one in the morning, the stair shut or not");
+                Assert.That(Vector2.Distance(night.Position, rows.Single(r => r.Id == StPetersRoutines.StationTavernFlatBed).Position),
+                            Is.LessThan(1e-3f));
+                Assert.That(RoutinePlan.IsVisible(night.Shelter, true, night.Storey, 0), Is.False, "and not drawn in the bar below");
+
+                RoutinePose evening = plan.SampleAt(21f, sph);
+                Assert.That(evening.Storey, Is.EqualTo(0), "behind the bar at nine at night");
+                Assert.That(Vector2.Distance(evening.Position, rows.Single(r => r.Id == StPetersRoutines.StationTavernKeeper).Position),
+                            Is.LessThan(1e-3f));
+                Assert.That(RoutinePlan.IsVisible(evening.Shelter, true, evening.Storey, 0), Is.True);
+            }
+            finally
+            {
+                GameServices.Relationships = before;
+                foreach (Object o in spawned) if (o != null) Object.DestroyImmediate(o);
+            }
+        }
+
+        sealed class StrangerToAll : IRelationshipService
+        {
+            public RelationshipStage Stage(string a, string b) => RelationshipStage.Stranger;
+            public bool Record(in RelationshipEvent e) => false;
+            public int ApplyDay() => 0;
         }
 
         // ---- the lights --------------------------------------------------------------------------
