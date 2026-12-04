@@ -99,6 +99,7 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.Core.HullMeshDef", new[] { "hullmesh" } },
             { "HiddenHarbours.Core.HullPaintSchemeDef", new[] { "paint" } },
             { "HiddenHarbours.Core.HullPropMeshDef", new[] { "hullprop", "vehicleprop" } },
+            { "HiddenHarbours.Core.HandShareDef", new[] { "handshare" } },
             { "HiddenHarbours.Core.IdleFidgetDef", new[] { "idle" } },
             { "HiddenHarbours.Core.IdleFidgetLibraryDef", new[] { "idlefidgets" } },
             { "HiddenHarbours.Core.IslandGoodDef", new[] { "islandgood" } },
