@@ -13,7 +13,8 @@ namespace HiddenHarbours.Tests.RigBaking
     /// set-pieces kit: the drop's <c>hh-nmc-key-scenes/fuel-stop/</c> filed under its own folder name. The four files
     /// are pinned by the size and sha256 of their LF bytes (the drop's bytes are LF; a box with core.autocrlf checks
     /// text out with CRLF and CI checks it out LF). Only the named sibling export and bake files may accompany them;
-    /// no delivered file is an LFS pointer.
+    /// no delivered file is an LFS pointer. The rig's pin moved once, for the look rules pass: gooseneck lamps over the
+    /// store's sign and larger lettering drawn on the one pixel size; the other three files are the drop's.
     /// File reads only: no rig host, no editor.
     /// </summary>
     public class FuelStopKitIntakeTests
@@ -21,7 +22,7 @@ namespace HiddenHarbours.Tests.RigBaking
         const string Kit = "docs/art/rigs/fuel-stop/";
         static readonly (string File, long LfBytes, string Sha256Lf)[] Delivered =
         {
-            ("fuelStopRig.js", 61538, "1fc476b3a5e8d7ed1099c2680a7db931e0bf91d444ade8cb5a64134b74839e25"),
+            ("fuelStopRig.js", 64139, "0f6d5bac45cb7eac9110a4ce9cdc309800082affc598366b063a136b80b205e8"),
             ("nmcFuelStop.js", 38753, "f111bb6ff419a21b497e3558d5992604a7e20249f9d07b0ce9a86cc5e1ea7ccb"),
             ("nfsBake2c.js", 3932, "22c36af750d21bd970abf5a2faf9ce1e90132841636d86144302edb7b2a3c31e"),
             ("nfsBakePage2c.html", 2740, "58185806bea373555181110f9988a2acfcbb7828e63a687860d300b094a8d67d"),
@@ -51,7 +52,8 @@ namespace HiddenHarbours.Tests.RigBaking
             var files = Directory.GetFiles(prefix, "*", SearchOption.AllDirectories)
                 .Select(f => Path.GetFullPath(f).Substring(prefix.Length).TrimStart('\\', '/').Replace('\\', '/'));
             var authored = new[] { "README.md", "fuelStopGameplay.js", "fuelStopBake.html", "checks/check-kit.cjs",
-                "checks/write-today.cjs", "checks/bake-headless.cjs", "checks/check-sheets.cjs" };
+                "checks/write-today.cjs", "checks/bake-headless.cjs", "checks/check-sheets.cjs", "checks/contact-sheet.cjs",
+                "review/fuel-stop.contact.png", "review/fuel-stop.close.png" };
             var kinds = new[] { "store", "canopy", "truck", "pylon", "iceBox", "propane", "air", "vacuum",
                 "dumpster", "bench", "firewood", "lampPole", "barSign", "stopSign", "picnic", "wheelStop", "bin" };
             Assert.That(files, Is.EquivalentTo(Delivered.Select(d => d.File).Concat(authored)

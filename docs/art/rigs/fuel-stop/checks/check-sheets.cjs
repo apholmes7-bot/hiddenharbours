@@ -6,7 +6,7 @@ const today = JSON.parse(raw), contract = JSON.parse(fs.readFileSync(path.join(f
 for (const p of today.pieces) {
   const sidecar = JSON.parse(fs.readFileSync(path.join(__dirname, '../gameplay', p.key+'.gameplay.json')));
   assert.deepEqual(sidecar.gameplay, p.gameplay);
-  assert.equal(sidecar.derivedFromRigSha256, '1fc476b3a5e8d7ed1099c2680a7db931e0bf91d444ade8cb5a64134b74839e25');
+  assert.equal(sidecar.derivedFromRigSha256, '0f6d5bac45cb7eac9110a4ce9cdc309800082affc598366b063a136b80b205e8');
 }
 const {ctx} = require('./write-today.cjs');
 const zlib = require('node:zlib');

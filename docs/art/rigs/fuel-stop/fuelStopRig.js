@@ -1,3 +1,6 @@
+/* NINE MILE CREEK, THE LOOK RULES PASS: the store's sign takes four gooseneck lamps over it (GOOSE below), and lettering larger than
+   one pixel per font pixel has its corners cut so no letter is drawn in enlarged blocks (textTex). Bounds, cells, pivots and
+   stations are as they were. The part 2C header follows. */
 /* NINE MILE CREEK, KEY SCENES PART 2C (hh-nmc-key-scenes/fuel-stop/, 2026-09-30): the wharf return's copy with one change, call 7 as
    leaned (ruled 09-30): the store's goods board reads "COFFEE  ICE  BAIT" (the groceries go to the plaza's grocery, the bait to the rivers
    and the wharf). The three name boards stay blank (the name is open). Same file name, same global (FuelStop).
@@ -78,6 +81,8 @@
   const GRADES = { reg: { label: 'REGULAR', short: 'REG', mat: 'red' }, sup: { label: 'SUPREME', short: 'SUP', mat: 'blue' }, dsl: { label: 'DIESEL', short: 'DSL', mat: 'amber' },
     kero: { label: 'STOVE OIL', short: 'KERO', mat: 'ivory' }, def: { label: 'DIESEL EXHAUST FLUID', short: 'DEF', mat: 'blue' } };
   const PRICE = { reg: 172.9, sup: 199.9, dsl: 189.4, kero: 154.9 };
+  // the store sign's gooseneck lamps, in metres: where along the board, the arm's rise and reach, its thickness, the shade's half width, and its light
+  const GOOSE = { at: [-3.3, -1.1, 1.1, 3.3], rise: 0.36, reach: 0.44, arm: 0.06, shade: 0.17, colour: '#fff4e2', power: 0.7, reachLit: 2.6 };
   if (root.StationIso && root.StationIso.PRICE) { const P0 = root.StationIso.PRICE; if (P0.gas) PRICE.reg = P0.gas; if (P0.diesel) PRICE.dsl = P0.diesel; if (P0.kero) PRICE.kero = P0.kero; }
 
   // ---- a 5 x 7 font, laid as a texture on a sign face: one font pixel is exactly 3, 2 or 1 screen px on a south face ----------
@@ -103,10 +108,17 @@
   G('-', ['00000', '00000', '00000', '11111', '00000', '00000', '00000']); G('$', ['00100', '01111', '10100', '01110', '00101', '11110', '00100']);
   G('>', ['01000', '00100', '00010', '00001', '00010', '00100', '01000']); G(' ', ['00000', '00000', '00000', '00000', '00000', '00000', '00000']);
   /* text on a face whose uv is (e along it, z up it): +1 on a letter pixel, -1 between. uC the text's centre, v0 its foot. */
+  /* A letter above one pixel per font pixel is not drawn as enlarged blocks: every corner of a font pixel is cut or filled from its
+     two neighbours, so a diagonal steps one pixel at a time and the whole sign stays on the one pixel size. */
   function textTex(str, uC, v0, scale) {
     const cw = scale / S, ch = scale / (S * CE40), n = str.length, us = uC - (n * 6 - 1) * cw / 2;
-    return (u, v) => { const c = Math.floor((u - us) / cw), r = 6 - Math.floor((v - v0) / ch); if (c < 0 || r < 0 || r > 6 || c >= n * 6) return -1;
-      const k = (c / 6) | 0, cc = c - k * 6; if (cc === 5) return -1; const g = FONT[str[k]]; return g && ((g[r] >> (4 - cc)) & 1) ? 1 : -1; }; }
+    const bit = (c, r) => { if (c < 0 || r < 0 || r > 6 || c >= n * 6) return 0; const k = (c / 6) | 0, cc = c - k * 6; if (cc === 5) return 0; const g = FONT[str[k]]; return g && ((g[r] >> (4 - cc)) & 1) ? 1 : 0; };
+    return (u, v) => { const fu = (u - us) / cw, fv = (v - v0) / ch, c = Math.floor(fu), rr = Math.floor(fv), r = 6 - rr; if (c < 0 || r < 0 || r > 6 || c >= n * 6) return -1;
+      let on = bit(c, r);
+      if (scale > 1) { const sx = Math.min(scale - 1, Math.floor((fu - c) * scale)), sy = Math.min(scale - 1, Math.floor((fv - rr) * scale));
+        const hx = sx === 0 ? -1 : sx === scale - 1 ? 1 : 0, hy = sy === 0 ? 1 : sy === scale - 1 ? -1 : 0;
+        if (hx && hy) { const H = bit(c + hx, r), V = bit(c, r + hy); if (H === V && H !== on && H !== bit(c, r - hy) && V !== bit(c - hx, r)) on = H; } }
+      return on ? 1 : -1; }; }
   const textW = (str, scale) => (str.length * 6 - 1) * scale / S, textH = (scale) => 7 * scale / (S * CE40);
 
   const TEX = {
@@ -270,6 +282,14 @@
       plate(C, -4.5, 4.5, nS - 0.005, z2, z2 + textH(2), 'sign', { tag: 'show.sign', em: 'neon:teal', tex: textTex(l2, 0, z2, 2) });
       for (const z of [sz0 + 0.08, sz1 - 0.08]) tube(C, -4.62, 4.62, nS - 0.005, z, 'red', { d: 0.03 });
       for (const e of [-4.62, 4.62]) box(C, e - 0.03, e + 0.03, nS - 0.035, nS - 0.005, sz0 + 0.08, sz1 - 0.08, 'tube', { tag: 'neon.tube', em: 'neon:red', b: 1, noN: true });
+      // gooseneck lamps over the sign: an arm off the board's top, out over its face, a green shade lit beneath. Seen from
+      // straight behind they stand hidden by the board and are not drawn.
+      if (faceN(C, [0, -1]) < 0.9) for (const e of GOOSE.at) { const n0 = -hl - 0.03, zt = sz1 + GOOSE.rise, nt = n0 - GOOSE.reach;
+        stick(C, [e, n0, sz1], [e, n0, zt - 0.1], GOOSE.arm, 'frame', { tag: 'show.lamp' }); stick(C, [e, n0, zt - 0.1], [e, n0 - 0.12, zt], GOOSE.arm, 'frame', { tag: 'show.lamp' });
+        stick(C, [e, n0 - 0.12, zt], [e, nt, zt], GOOSE.arm, 'frame', { tag: 'show.lamp' }); stick(C, [e, nt, zt], [e, nt, zt - 0.07], GOOSE.arm, 'frame', { tag: 'show.lamp' });
+        box(C, e - GOOSE.shade, e + GOOSE.shade, nt - GOOSE.shade, nt + GOOSE.shade, zt - 0.19, zt - 0.07, 'green', { tag: 'show.lamp', bot: true });
+        box(C, e - GOOSE.shade + 0.03, e + GOOSE.shade - 0.03, nt - GOOSE.shade - 0.004, nt + GOOSE.shade - 0.03, zt - 0.2, zt - 0.16, 'enamel', { tag: 'show.lamp', em: 'glow:white', b: 1, noTop: true, bot: true });
+        lamp(C, e, nt, zt - 0.2, GOOSE.colour, GOOSE.power, GOOSE.reachLit); }
     }
     // round the back: the service door, the meter, the tank vents up the wall
     if (!Wb.drop || !s.cut) { box(C, -7.62, -6.58, hl - 0.02, hl + 0.05, fz, 2.25, 'steel', { tag: 'service.door', noN: false });
@@ -474,7 +494,7 @@
   const MODELS = new Map();
   function camBasis(dir, elev) { const th = dir * Math.PI / 4, e = (elev != null ? elev : ELEV) * DEG; return { ct: Math.cos(th), st: Math.sin(th), se: Math.sin(e), ce: Math.cos(e) }; }
   function liveModel(kind, opts, dir) { const CP = root.CoastalPass; if (!CP || !CP.light) throw new Error('FuelStop needs CoastalPass (coastalPass.js) loaded first');
-    const s = resolve(kind, opts), key = kind + '|' + JSON.stringify(s) + '|' + (s.cut ? dir | 0 : 'x'); let m = MODELS.get(key); if (m) return m;
+    const s = resolve(kind, opts), key = kind + '|' + JSON.stringify(s) + '|' + (s.cut ? dir | 0 : kind === 'store' && !(dir & 7) ? 'back' : 'x'); let m = MODELS.get(key); if (m) return m;
     const C = assemble(kind, opts, dir); m = CP.light.model(C.out, mats(s)); m.kind = kind; m.s = s; m.lamps = C.lamps; m.st = C.st; m.indoor = C.indoor; m.dims = C.dims; m.door = C.door || null;
     m.EK = m.EM.map(nm => { const q = /^(neon|led|glow):(\w+)/.exec(nm || ''); return q ? { type: q[1], col: q[2] } : null; });
     if (MODELS.size > 40) MODELS.delete(MODELS.keys().next().value); MODELS.set(key, m); return m; }

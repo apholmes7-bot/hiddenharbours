@@ -1,6 +1,6 @@
 # Fuel stop export and sheets
 
-The four delivered files are pinned unchanged by FuelStopKitIntakeTests. The H9 sibling
+The four delivered files are pinned by FuelStopKitIntakeTests; `fuelStopRig.js` carries one later pass (below), the other three are unchanged. The H9 sibling
 `fuelStopGameplay.js` adds the 17-kind export contract. It reads the rig's station and
 footprint APIs; anchors and standing points turn by pi into SetPieceDef's model frame.
 The authored composition at dir 4 therefore remains unchanged.
@@ -33,3 +33,29 @@ NineMileCreekFuelStopPlan's validated 39 placements. The two gull perches use th
 The ruled service anchors are prices_read at the pylon base, buy_propane at the propane row,
 and buy_ice at the ice box. SUPREME serves mixed; KERO serves stove_oil. DEF is drawn only.
 No new stock, fee or price is introduced here.
+
+## The look rules pass
+
+`fuelStopRig.js` gained two things and nothing else. The store's sign takes four gooseneck lamps over it
+(`GOOSE`: places along the board, rise, reach, arm, shade, light), each a lamp in the rig's own night light.
+Lettering above one pixel per font pixel has its corners cut or filled (`textTex`), so a large letter steps one
+pixel at a time and is not a block enlargement. Bounds, cells, pivots, crops, stations and anchors are as they
+were, so the committed import settings and Defs stay valid: seen from straight behind (facing 0) the lamps stand
+hidden by the board and are not drawn, which keeps that frame its size. Only the store, pylon, truck and ice box
+sheets changed.
+
+After any rig edit, in this order: `write-today.cjs`, `bake-headless.cjs` into an empty folder, copy the sheets and
+`fuelStop.contract.json` over the committed ones, move the rig hash in `check-sheets.cjs` and
+`FuelStopKitIntakeTests`, then `check-kit.cjs` and `check-sheets.cjs <folder> --pixels`. On Linux as root, point
+`H9_BROWSER` at a wrapper that adds `--no-sandbox`.
+
+## Review sheets
+
+```
+node docs/art/rigs/fuel-stop/checks/contact-sheet.cjs [before-ref]
+```
+
+writes `review/fuel-stop.contact.png` (every placed kind at facing 4, as the rig stood at `before-ref`, default
+`main`, and as it stands, each on mid grey and on asphalt) and `review/fuel-stop.close.png` (the changed parts at
+three times size). Still open, not ruled, and so not drawn: the station's name (three blank boards), and whether the
+pylon's drawn prices (the rig's `PRICE` table) should stay or read from the live station.
