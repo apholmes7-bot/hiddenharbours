@@ -217,6 +217,10 @@ namespace HiddenHarbours.Fishing
         [Tooltip("Height of the hop between the wharf and her deck, metres.")]
         [Min(0f)] public float CrewStepHopMeters = 0.35f;
 
+        [Tooltip("Where a hand stands when he steps aboard, hull-local metres (x starboard, y bow): her open cockpit " +
+                 "aft of the house, clear of her hauler. Clamped onto her walkable deck.")]
+        public Vector2 CrewStandLocalMeters = new Vector2(-0.6f, -3.5f);
+
         [Tooltip("How fast a hand walks her deck, metres of deck per second (before the player's own traits).")]
         [Min(0.1f)] public float CrewDeckWalkMetersPerSecond = 2.5f;
 

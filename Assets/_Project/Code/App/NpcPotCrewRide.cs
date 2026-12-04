@@ -24,7 +24,7 @@ namespace HiddenHarbours.App
     /// the hull's measured walkable areas every step, so he cannot leave her deck or fall through it); his
     /// figure is told what it is standing on through <see cref="ICarriedFigure"/>; the camera frames her
     /// through <see cref="ActiveBoatChanged"/> plus <see cref="CarriedAboardChanged"/>, as it framed the
-    /// arrival passage. A hull with no measured deck seats him at her step-ashore point and does not walk.</para>
+    /// arrival passage. A hull with no measured deck seats him at her crew stand point and does not walk.</para>
     ///
     /// <para><b>Not here:</b> the deck work, the pay and the sign-on talk. They call <see cref="IsAboard"/>,
     /// <see cref="RidingDefId"/> and the crew seam; see the class's public members.</para>
@@ -38,7 +38,7 @@ namespace HiddenHarbours.App
         /// <summary>Id of the step-ashore offer while he is aboard.</summary>
         public const string StepAshoreId = "crew.step_ashore";
 
-        private const float HeadlessReachMetres = 1f;   // only with no GameConfig loaded (a bare fixture)
+        private const float HeadlessReachMetres = 1.5f;   // only with no GameConfig loaded (a bare fixture)
 
         private enum Phase { Ashore, SteppingAboard, Aboard, SteppingAshore }
 
@@ -58,6 +58,7 @@ namespace HiddenHarbours.App
         private MooredBoat _hull;
         private Transform _hullRoot;
         private ArrivalDeckWalk _walk;
+        private BoatCabinDoor _door;
 
         private Transform _player;
         private Behaviour _playerWalk;   // his on-foot walk, held off while he rides
@@ -157,10 +158,11 @@ namespace HiddenHarbours.App
             _def = def;
             _hull = hull;
             _hullRoot = hull.transform;
+            _door = hull.GetComponentInChildren<BoatCabinDoor>(true);   // keeps him out of her house on deck
             _walk = new ArrivalDeckWalk(hull.gameObject,
                                         CharacterFactors.ApplyPlayer(def.CrewDeckWalkMetersPerSecond, TraitStat.WalkSpeed));
             float heading = DrawnHeading();
-            if (_walk.CanWalk) _walk.SeedFromDeckPoint(def.StepAshoreLocalMeters, heading, heading);
+            if (_walk.CanWalk) _walk.SeedFromDeckPoint(def.CrewStandLocalMeters, heading, heading);
 
             _hasBoardedFrom = true;
             _boardedFrom = _player.position;
@@ -206,7 +208,7 @@ namespace HiddenHarbours.App
         public bool WalkTheDeck(Vector2 moveInput, float deltaSeconds)
         {
             if (_phase != Phase.Aboard || _walk == null || _hullRoot == null) return false;
-            return _walk.Step(moveInput, deltaSeconds, DrawnHeading(), BakeElevation(), null, 0f);
+            return _walk.Step(moveInput, deltaSeconds, DrawnHeading(), BakeElevation(), _door, 0f);
         }
 
         // ---- the frame ----------------------------------------------------------------------------
@@ -318,6 +320,7 @@ namespace HiddenHarbours.App
             _hull = null;
             _hullRoot = null;
             _walk = null;
+            _door = null;
             _player = null;
             _playerWalk = null;
             _body = null;
@@ -350,22 +353,22 @@ namespace HiddenHarbours.App
                               _walk.HeadingDegrees(DrawnHeading()), _walk.SpeedMetresPerSecond);
                 return;
             }
-            Vector2 at = _def.StepAshoreLocalMeters;
+            Vector2 at = _def.CrewStandLocalMeters;
             _figure.Carry(_hullRoot, new Vector3(at.x, at.y, 0f), CharacterStance.Balance, DrawnHeading(), 0f);
         }
 
         /// <summary>Where he stands on her this frame: the deck walk's point through her drawn projection, or her
-        /// step-ashore point turned by her heading on a hull with no measured deck.</summary>
+        /// crew stand point turned by her heading on a hull with no measured deck.</summary>
         private Vector3 Seat()
         {
             float z = _player.position.z;
             float heading = DrawnHeading();
             if (_walk != null && _walk.CanWalk)
             {
-                if (!_walk.IsSeated) _walk.SeedFromDeckPoint(_def.StepAshoreLocalMeters, heading, heading);
+                if (!_walk.IsSeated) _walk.SeedFromDeckPoint(_def.CrewStandLocalMeters, heading, heading);
                 return _walk.WorldPosition(_hullRoot, heading, BakeElevation(), z);
             }
-            Vector3 offset = _hullRoot.rotation * new Vector3(_def.StepAshoreLocalMeters.x, _def.StepAshoreLocalMeters.y, 0f);
+            Vector3 offset = _hullRoot.rotation * new Vector3(_def.CrewStandLocalMeters.x, _def.CrewStandLocalMeters.y, 0f);
             return new Vector3(_hullRoot.position.x + offset.x, _hullRoot.position.y + offset.y, z);
         }
 
@@ -402,9 +405,13 @@ namespace HiddenHarbours.App
                 if (!_boats.TryGetBoatAt(b, out NpcPotDayDef def, out MooredBoat hull, out _)) continue;
                 if (HasOffer(def.Id)) continue;
                 BoatHullDef hullDef = hull.Owner != null ? hull.Owner.Boat : null;
-                float reach = NpcPotCrewRules.BoardReach(hullDef != null ? hullDef.LengthMeters : 0f,
-                                                         GameServices.Config != null ? GameServices.Config.BoardReachMetres : 0f);
-                var made = new StepAboardOffer(this, def.Id, reach);
+                // Offered at the top of her ladder (where her skipper steps ashore too), within the game's own
+                // boarding reach; a boat with no landing route is offered from her hull, half her length further.
+                float boardReach = GameServices.Config != null ? GameServices.Config.BoardReachMetres : HeadlessReachMetres;
+                bool atLadder = def.LandingRoute != null && def.LandingRoute.Length > 0;
+                float reach = atLadder ? boardReach
+                                       : NpcPotCrewRules.BoardReach(hullDef != null ? hullDef.LengthMeters : 0f, boardReach);
+                var made = new StepAboardOffer(this, def.Id, reach, atLadder, atLadder ? def.LandingRoute[0] : Vector2.zero);
                 _aboardOffers.Add(made);
                 Interactables.Register(made);
             }
@@ -431,9 +438,14 @@ namespace HiddenHarbours.App
             private readonly NpcPotCrewRide _ride;
             private readonly string _id;
 
-            public StepAboardOffer(NpcPotCrewRide ride, string defId, float reachMetres)
+            private readonly bool _atLadder;
+            private readonly Vector2 _ladderTop;
+
+            public StepAboardOffer(NpcPotCrewRide ride, string defId, float reachMetres, bool atLadder, Vector2 ladderTop)
             {
                 _ride = ride;
+                _atLadder = atLadder;
+                _ladderTop = ladderTop;
                 DefId = defId;
                 _id = StepAboardIdPrefix + defId;
                 ReachMeters = reachMetres;
@@ -442,7 +454,7 @@ namespace HiddenHarbours.App
             public string DefId { get; }
             public string Id => _id;
             public string VerbLabel => "Step aboard";
-            public Vector2 WorldPosition => _ride.HullPositionOf(DefId);
+            public Vector2 WorldPosition => _atLadder ? _ladderTop : _ride.HullPositionOf(DefId);
             public float ReachMeters { get; }
             public int Priority => InteractPriority.Fixture;
             public InteractContext Contexts => InteractContext.OnFoot;

@@ -63,6 +63,12 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsNotNull(ride);
 
             Transform player = GameServices.PlayerTransform;
+            if (player == null)
+            {
+                // A region loaded on its own has its player on foot but no boot scene to publish him.
+                var walk = Object.FindAnyObjectByType<HiddenHarbours.Player.PlayerWalkController>();
+                if (walk != null) { player = walk.transform; GameServices.PlayerTransform = player; }
+            }
             Assert.IsNotNull(player, "the region spawned no player");
 
             IGameClock clock = GameServices.Clock;
@@ -118,6 +124,10 @@ namespace HiddenHarbours.Tests.PlayMode
             else { yield return _stage.FrameOn(at); _framed = true; }
             _stage.SavePlate(name, _stage.Capture());
             Debug.Log($"[{PlateDir}] {name}: clock {GameServices.Clock.HourOfDay:0.00} h, player {player.position}");
+            // What draws him at this plate: every renderer on his rig, on or off, and where.
+            foreach (Renderer r in player.GetComponentsInChildren<Renderer>(true))
+                Debug.Log($"[{PlateDir}] {name} renderer '{r.name}' ({r.GetType().Name}) on={r.enabled && r.gameObject.activeInHierarchy} " +
+                          $"layer={r.sortingLayerName}/{r.sortingOrder} at {r.transform.position}");
         }
     }
 }

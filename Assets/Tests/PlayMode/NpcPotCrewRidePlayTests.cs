@@ -29,6 +29,7 @@ namespace HiddenHarbours.Tests.PlayMode
         const double Day = GameConfig.DefaultSecondsPerDay;
         const int WorkedDay = 2;
         const float OnDeckSlackMetres = 0.02f;
+        const float DrawnLiftSlackMetres = 1f;   // a deck point is drawn lifted by its height above the keel
         const float StepTimeoutSeconds = 5f;
 
         sealed class Sea : IEnvironmentService
@@ -190,7 +191,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Vector2 clamped = Deck.ClampToWalkable(local, ref hint, out _);
             Assert.That((clamped - local).magnitude, Is.LessThan(OnDeckSlackMetres),
                         $"{when}: he stands on her walkable deck (local {local})");
-            float half = _owner.Boat.LengthMeters * 0.5f;
+            float half = _owner.Boat.LengthMeters * 0.5f + DrawnLiftSlackMetres;
             Assert.That(((Vector2)_player.position - Hull).magnitude, Is.LessThan(half),
                         $"{when}: he is drawn on her, not beside her");
         }
@@ -212,6 +213,7 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTest]
         public IEnumerator SignedOnAndAboard_HeGoesOutWithHer_StaysOnDeckAtAPot_AndStepsOffAtTheWharf()
         {
+            _boats.Unbind(_def.Id);   // an earlier class's binding may outlive its scene until the next slow tick
             Assert.IsTrue(_boats.TryBind(_def, _hull));
             double berth = _today.DayStartSeconds + 5.0;
             Assume.That(berth, Is.LessThan(_today.DepartSeconds));
@@ -277,6 +279,7 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTest]
         public IEnumerator SignedOnButAshoreWhenSheLeaves_SheGoesWithoutHim()
         {
+            _boats.Unbind(_def.Id);   // an earlier class's binding may outlive its scene until the next slow tick
             Assert.IsTrue(_boats.TryBind(_def, _hull));
             yield return At(_today.DayStartSeconds + 5.0);
             Assert.IsTrue(GameServices.CrewAboard.SignOnPlayer(_def.OwnerId, PlayerId).Allowed);
