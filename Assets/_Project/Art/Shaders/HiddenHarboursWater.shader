@@ -367,6 +367,14 @@ Shader "HiddenHarbours/Water"
         _ShorewardBias    ("Shoreward bias strength (0 = wind-led, 1 = roll in)", Range(0,1)) = 0.7
         _ShorewardFalloff ("Shoreward falloff depth (m, fades to wind out at sea)", Float) = 2.5
         _ShoreSampleStep  ("Shore gradient sample step (m)", Float) = 0.4
+        //   _ShorewardDryFull / _ShorewardDryReach — the steer only acts where dry land (ground at or over
+        //                         the water level at this tide) lies uphill within reach: full strength while
+        //                         it is within _ShorewardDryFull metres, easing to none by _ShorewardDryReach.
+        //                         A real beach keeps its roll-in exactly; the foot of a submerged bank far from
+        //                         any shore (where the steer's drift offset tore a pale line through the water
+        //                         at a low tide) is left on the wind. Reach 0 = steer wherever the bed slopes.
+        _ShorewardDryFull  ("Shoreward steer: full while dry land is within (m)", Float) = 0
+        _ShorewardDryReach ("Shoreward steer: none once dry land is past (m, 0 = off)", Float) = 0
 
         [Header(Shore waves   the wave trains turn to meet each beach face on)]
         // Inside a band of distance offshore (the field WaterSurface builds once from the seabed) every
@@ -1874,6 +1882,8 @@ Shader "HiddenHarbours/Water"
                 // Shoreward swell/foam bias (near-coast roll-in; visual direction only).
                 float  _ShorewardBias;
                 float  _ShorewardFalloff;
+                float  _ShorewardDryFull;
+                float  _ShorewardDryReach;
                 float  _ShoreSampleStep;
                 float  _SwashAmplitude;
                 float  _SwashSpeed;
@@ -3292,6 +3302,38 @@ Shader "HiddenHarbours/Water"
 
             // ==== TWIN A (end) ====
 
+            // ---- the STEER's shore direction: ShoreDir, only where a real shore lies uphill ----------------
+            // ShoreDir is unit length wherever the bed has ANY slope, so the swell/foam steer also turned on
+            // over submerged banks far from any shore. The foam and caps drift by FoamDriftDir * (_Flow * t),
+            // an offset that grows with time, so even a small turn of the drift across a bank's foot tears the
+            // pattern there into a pale line at a low tide. Here the steer keeps ShoreDir only where the march
+            // uphill along it finds dry land (seabed at or over _WaterLevel, this tide's waterline) within
+            // _ShorewardDryReach metres: full within _ShorewardDryFull, easing to none by the reach, none when
+            // no dry land is found. A real beach keeps its roll-in exactly; reach 0 = ShoreDir everywhere.
+            // Twin: WaterSurface.ShoreDryKeep. VISUAL only (rule 5): no depth, sim or save is read or moved.
+            #define SHORE_DRY_SAMPLES 8
+            float2 ShoreSteerDir(float2 worldXY)
+            {
+                float2 dir = ShoreDir(worldXY);
+                if (_ShorewardDryReach <= 0.0 || dot(dir, dir) < 1e-6) return dir;
+            #if defined(_USE_HEIGHTTEX)
+                float step = _ShorewardDryReach / SHORE_DRY_SAMPLES;
+                float before = SeabedElevation(worldXY);
+                float dryAt = -1.0;
+                [unroll] for (int i = 1; i <= SHORE_DRY_SAMPLES; i++)
+                {
+                    float e = SeabedElevation(worldXY + dir * (step * i));
+                    if (dryAt < 0.0 && e >= _WaterLevel)
+                        dryAt = step * (i - 1 + saturate((_WaterLevel - before) / max(e - before, 1e-4)));
+                    before = e;
+                }
+                if (dryAt < 0.0) return float2(0, 0);
+                return dir * (1.0 - smoothstep(min(_ShorewardDryFull, _ShorewardDryReach), _ShorewardDryReach, dryAt));
+            #else
+                return dir;
+            #endif
+            }
+
             // ---- near-shore WEIGHT: how strongly to steer toward shore at this depth ------------------------
             // Full at the wet edge (depth ~ 0), fading to 0 by _ShorewardFalloff metres deep, scaled by the
             // master _ShorewardBias. So waves/foam roll IN near the coast and the OPEN sea keeps its existing
@@ -3326,7 +3368,7 @@ Shader "HiddenHarbours/Water"
                 float2 d = (dot(_OceanSwellDir.xy, _OceanSwellDir.xy) > 1e-6)
                              ? _OceanSwellDir.xy : _WindDir.xy;
                 float2 baseDir = normalize(d + float2(0, 1e-4));
-                return BiasTowardShore(baseDir, ShoreDir(worldXY), ShorewardWeight(depth));
+                return BiasTowardShore(baseDir, ShoreSteerDir(worldXY), ShorewardWeight(depth));
             }
 
             // ---- ROLLING OCEAN SWELL (the cohesion keystone) -------------------------------------------------
@@ -3377,7 +3419,7 @@ Shader "HiddenHarbours/Water"
                 float2 current = normalize(_FlowDir.xy + float2(1e-4, 0));
                 float2 blend   = lerp(current, wind, saturate(_FoamDriftWindVsCurrent));
                 float2 baseDir = normalize(blend + float2(1e-4, 1e-4));
-                return BiasTowardShore(baseDir, ShoreDir(worldXY), ShorewardWeight(depth));
+                return BiasTowardShore(baseDir, ShoreSteerDir(worldXY), ShorewardWeight(depth));
             }
 
             // ---- foam DENSITY: how solid/widespread the foam reads, driven by sea-state (wind/roughness) -------
