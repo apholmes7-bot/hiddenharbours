@@ -44,9 +44,17 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTearDown]
         public IEnumerator TearDown()
         {
-            NpcPotBoats.AutoBind = _autoBindWas;
+            // Let go of every day the real scene bound before the scene goes, so the shared presenter is left
+            // as found for the test after this one (it would refuse to bind a day still bound here).
+            NpcPotBoats.AutoBind = false;
+            NpcPotBoats boats = NpcPotBoats.Instance;
+            NpcPotDayLibrary library = Resources.Load<NpcPotDayLibrary>(NpcPotDayLibrary.ResourcesPath);
+            if (boats != null && library != null)
+                foreach (NpcPotDayDef d in library.Days)
+                    if (d != null) boats.Unbind(d.Id);
             if (_stage != null) yield return _stage.TearDown();
             _stage = null;
+            NpcPotBoats.AutoBind = _autoBindWas;
         }
 
         [UnityTest, Timeout(600000)]
@@ -105,9 +113,9 @@ namespace HiddenHarbours.Tests.PlayMode
             Vector2 head = (Vector2)(HiddenHarbours.App.Editor.StPetersBuilder.DoryMooredPos
                                      + HiddenHarbours.App.Editor.StPetersBuilder.DockZonePos) * 0.5f;
             Vector2 harbour = Vector2.Lerp(head, NpcPotDay.RestPosition(def), 0.5f);
-            yield return Shoot("r3-1-on-her-mooring-at-dawn.png", today.ActiveFromSeconds - MooringLeadSeconds, () => harbour);
-            yield return Shoot("r3-2-alongside-before-she-goes.png", (today.AlongsideFromSeconds + today.DepartSeconds) * 0.5, () => head);
-            yield return Shoot("r3-3-hauling-at-her-pots.png", (today.HaulStart[lastPot] + today.HaulEnd[lastPot]) * 0.5,
+            yield return Shoot("r4-1-on-her-mooring-at-dawn.png", today.ActiveFromSeconds - MooringLeadSeconds, () => harbour);
+            yield return Shoot("r4-2-alongside-before-she-goes.png", (today.AlongsideFromSeconds + today.DepartSeconds) * 0.5, () => head);
+            yield return Shoot("r4-3-hauling-at-her-pots.png", (today.HaulStart[lastPot] + today.HaulEnd[lastPot]) * 0.5,
                                () => hull.transform.position);
 
             // Two moments under way on headings at least a quarter turn apart, after the first haul (crates aboard).
@@ -121,9 +129,9 @@ namespace HiddenHarbours.Tests.PlayMode
                 else if (Mathf.Abs(Mathf.DeltaAngle(p.HeadingDegrees, firstHeading)) >= MinHeadingSpreadDegrees) secondAt = t;
             }
             Assert.That(secondAt, Is.GreaterThan(0), "she never turns a quarter turn under way");
-            yield return Shoot($"r3-4-under-way-heading-{Mathf.RoundToInt(Mathf.Repeat(firstHeading, 360f))}.png", firstAt, () => hull.transform.position);
+            yield return Shoot($"r4-4-under-way-heading-{Mathf.RoundToInt(Mathf.Repeat(firstHeading, 360f))}.png", firstAt, () => hull.transform.position);
             float secondHeading = today.PoseAt(secondAt).HeadingDegrees;
-            yield return Shoot($"r3-5-under-way-heading-{Mathf.RoundToInt(Mathf.Repeat(secondHeading, 360f))}.png", secondAt, () => hull.transform.position);
+            yield return Shoot($"r4-5-under-way-heading-{Mathf.RoundToInt(Mathf.Repeat(secondHeading, 360f))}.png", secondAt, () => hull.transform.position);
 
             NpcPotLanding plan = boats.LandingOf(DefId);
             Assert.IsNotNull(plan);
@@ -136,11 +144,11 @@ namespace HiddenHarbours.Tests.PlayMode
                 if (plan.AtCounterAt(t) > 0) down = t;
             }
             Assert.That(onWharf, Is.GreaterThan(0), "she never carries a crate onto the wharf");
-            yield return Shoot("r3-6-landing-in-daylight.png", onWharf, () => head);
-            if (down > 0) yield return Shoot("r3-7-crates-down-on-the-wharf.png", down + 0.5, () => plan.CounterPosition);
+            yield return Shoot("r4-landing.png", onWharf, () => head);
+            if (down > 0) yield return Shoot("r4-7-crates-down-on-the-wharf.png", down + 0.5, () => plan.CounterPosition);
             if (today.LeavesBerthSeconds > plan.EndSeconds)
-                yield return Shoot("r3-7b-alongside-in-daylight.png", (plan.EndSeconds + today.LeavesBerthSeconds) * 0.5, () => head);
-            yield return Shoot("r3-8-back-on-her-mooring.png", today.ActiveUntilSeconds + 5.0, () => harbour);
+                yield return Shoot("r4-alongside-in-daylight.png", (plan.EndSeconds + today.LeavesBerthSeconds) * 0.5, () => head);
+            yield return Shoot("r4-8-back-on-her-mooring.png", today.ActiveUntilSeconds + 5.0, () => harbour);
         }
 
         private IEnumerator Shoot(string name, double clockSeconds, System.Func<Vector2> focus)

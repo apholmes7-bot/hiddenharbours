@@ -70,7 +70,7 @@ namespace HiddenHarbours.Tests.PlayMode
         NpcPotDayDef _def;
         MooredBoat _hull;
         NpcPotBoats _boats;
-        bool _autoBindWas;
+        bool _autoBindWas, _registryWasEmpty;
 
         [SetUp]
         public void SetUp()
@@ -95,6 +95,7 @@ namespace HiddenHarbours.Tests.PlayMode
             _hull = go.AddComponent<MooredBoat>();
             _hull.Configure(owner, NpcPotDay.RestHeadingDegrees(_def));
             go.SetActive(true);
+            _registryWasEmpty = FishSpeciesRegistry.Count == 0;   // put back as found: a real-scene test after this does not re-register
             foreach (string guid in AssetDatabase.FindAssets("t:FishSpeciesDef", new[] { "Assets/_Project/Data/Fish" }))
             {
                 var fish = AssetDatabase.LoadAssetAtPath<FishSpeciesDef>(AssetDatabase.GUIDToAssetPath(guid));
@@ -104,6 +105,8 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.Ignore("Needs the AssetDatabase: this drives the real committed Def and owner.");
 #endif
             _boats = NpcPotBoats.Instance;
+            // A real-scene plate before this one may have left her day bound on the shared presenter.
+            if (_boats != null && _boats.IsBound(_def.Id)) _boats.Unbind(_def.Id);
             if (_boats == null)
             {
                 var host = new GameObject("[NpcPotBoats] (test)");
@@ -120,7 +123,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 if (o != null) Object.Destroy(o);
             _spawned.Clear();
             NpcPotBoats.AutoBind = _autoBindWas;
-            // The species registry is left filled: a real-scene test after this one does not re-register it.
+            if (_registryWasEmpty) FishSpeciesRegistry.Reset();
             GameServices.Reset();
         }
 

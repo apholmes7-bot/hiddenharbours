@@ -17,15 +17,15 @@ MonoBehaviour:
   RegionSceneName: StPeters
   Season: {fileID: 11400000, guid: bfa82f8edf5b4b9cb1150174c585f9bb, type: 2}
   Trap: {fileID: 11400000, guid: 028d7dace8964b369c36e8b39f67a3d0, type: 2}
-  BerthPosition: {x: 218.3, y: 4.4}
+  BerthPosition: {x: 219.2, y: 4.4}
   BerthHeadingDegrees: 90
   DraughtMeters: 1.15
   KeelClearanceMeters: 0.2
   LiesToMooring: 1
   MooringPosition: {x: 232, y: 4.4}
   MooringHeadingDegrees: 90
-  AlongsideBeforeDepartSeconds: 75
-  AlongsideAfterReturnSeconds: 240
+  AlongsideBeforeDepartSeconds: 120
+  AlongsideAfterLandingSeconds: 20
   DepartHour: 6
   DepartJitterMinutes: 20
   PassageOut:
@@ -76,10 +76,10 @@ MonoBehaviour:
   HandHeightMeters: 0.9
   CatchSortingOrder: 30
   LandingRoute:
-  - {x: 213, y: 4.4}
+  - {x: 213.4, y: 4.4}
   - {x: 211.5, y: 3.8}
   - {x: 203.5, y: 3.8}
-  StepAshoreLocalMeters: {x: 0, y: -3.9}
+  StepAshoreLocalMeters: {x: 0, y: -4.1}
   LandingHelmLocalMeters: {x: 0, y: 1}
   LandingStartDelaySeconds: 10
   LandingWalkSpeed: 1.3

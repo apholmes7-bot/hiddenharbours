@@ -355,7 +355,13 @@ namespace HiddenHarbours.Tests.EditMode
                                 $"{where}: she casts off for the mooring {landing.EndSeconds - today.LeavesBerthSeconds:0.0} s before she is back aboard");
                 }
             }
-            TestContext.WriteLine($"shortest wait alongside {shortestWait:0.0} s, landing spare {tightestLanding:0.0} s");
+            double longest = NpcPotLanding.LongestSeconds(_def);
+            Assert.That(longest, Is.GreaterThan(0d), "her landing route can be walked");
+            Debug.Log($"[StPetersIslandBoat] wait alongside before casting off {shortestWait:0.0} s " +
+                      $"({shortestWait / _day * 1440.0:0} game minutes); longest landing {longest:0.0} s; " +
+                      $"tightest landing spare {tightestLanding:0.0} s; stern to wharf head " +
+                      $"{_def.BerthPosition.x - _owner.Boat.LengthMeters * 0.5f - StPetersLandingLayout.Floor.xMax:0.00} m; " +
+                      $"step ashore to ladder top {(NpcPotLanding.ToWorld(_def, _def.StepAshoreLocalMeters) - _def.LandingRoute[0]).magnitude:0.00} m");
         }
 
         [Test]

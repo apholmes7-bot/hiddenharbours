@@ -401,7 +401,7 @@ namespace HiddenHarbours.Fishing
             if (def.LiesToMooring)
             {
                 // Home: fast alongside while she lands, then back out to her mooring.
-                cursor.Dwell(segments, def.AlongsideAfterReturnSeconds, NpcPotBoatStage.AtBerth, -1, def.BerthHeadingDegrees);
+                cursor.Dwell(segments, (float)(NpcPotLanding.LongestSeconds(def) + def.AlongsideAfterLandingSeconds), NpcPotBoatStage.AtBerth, -1, def.BerthHeadingDegrees);
                 day.LeavesBerthSeconds = cursor.T;
                 cursor.Move(segments, def.MooringPosition, def.HarbourSpeed, NpcPotBoatStage.Harbour, -1, holdHeading: false);
                 cursor.Dwell(segments, def.MakeFastSeconds, NpcPotBoatStage.MakingFast, -1, def.MooringHeadingDegrees);

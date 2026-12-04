@@ -63,9 +63,10 @@ namespace HiddenHarbours.Fishing
         [Tooltip("Clock seconds she lies fast alongside her berth before she casts off: long enough for a hand to step aboard.")]
         [Min(0f)] public float AlongsideBeforeDepartSeconds = 120f;
 
-        [Tooltip("Clock seconds she stays alongside once she is home, before she goes back to her mooring. Her landing " +
-                 "must be done inside it; the content test holds every landing to it.")]
-        [Min(0f)] public float AlongsideAfterReturnSeconds = 600f;
+        [Tooltip("Clock seconds she stays alongside past her longest landing (a crate of every grade up the ladder, " +
+                 "along the route and back), before she goes back to her mooring. The landing itself is measured from " +
+                 "the route, so moving the route never strands her walking the wharf.")]
+        [Min(0f)] public float AlongsideAfterLandingSeconds = 20f;
 
         [Header("Clock")]
         [Tooltip("The hour of the game day she casts off.")]

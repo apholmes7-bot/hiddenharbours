@@ -70,7 +70,7 @@ namespace HiddenHarbours.Tests.PlayMode
         MooredBoat _hull;
         NpcPotBoats _boats;
         NpcPotDay _today, _yesterday;
-        bool _autoBindWas;
+        bool _autoBindWas, _registryWasEmpty;
 
         [SetUp]
         public void SetUp()
@@ -105,6 +105,7 @@ namespace HiddenHarbours.Tests.PlayMode
             go.SetActive(true);
 
             // The deck reads the catch off the species registry; a bare test scene has not booted it.
+            _registryWasEmpty = FishSpeciesRegistry.Count == 0;   // put back as found: a real-scene test after this does not re-register
             foreach (string guid in AssetDatabase.FindAssets("t:FishSpeciesDef", new[] { "Assets/_Project/Data/Fish" }))
             {
                 var fish = AssetDatabase.LoadAssetAtPath<FishSpeciesDef>(AssetDatabase.GUIDToAssetPath(guid));
@@ -115,6 +116,8 @@ namespace HiddenHarbours.Tests.PlayMode
 #endif
 
             _boats = NpcPotBoats.Instance;
+            // A real-scene plate before this one may have left her day bound on the shared presenter.
+            if (_boats != null && _boats.IsBound(_def.Id)) _boats.Unbind(_def.Id);
             if (_boats == null)
             {
                 var host = new GameObject("[NpcPotBoats] (test)");
@@ -134,6 +137,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 if (o != null) Object.Destroy(o);
             _spawned.Clear();
             NpcPotBoats.AutoBind = _autoBindWas;
+            if (_registryWasEmpty) FishSpeciesRegistry.Reset();
             GameServices.Reset();
         }
 
