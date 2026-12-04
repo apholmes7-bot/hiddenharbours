@@ -76,6 +76,19 @@ namespace HiddenHarbours.Core
         /// is a tie with this id.</summary>
         public const string PlayerId = "player";
 
+        /// <summary>
+        /// The id the ACTING player records under, from the session's player key
+        /// (<see cref="InteractActor.PlayerKey"/>). Callers pass who is acting and never name a player
+        /// themselves, so the ownership decision lives here, in one place. Today relationships are shared
+        /// world state (ADR 0067: one village, one business, the whole crew stands under
+        /// <see cref="PlayerId"/>), so every key maps to it; a per-player web changes only this mapping.
+        /// </summary>
+        public static string EndpointFor(string playerKey)
+        {
+            _ = playerKey;   // shared by ruling today; the parameter is the seam a per-player web reads
+            return PlayerId;
+        }
+
         private readonly RelationshipStageThresholds _thresholds;
         private readonly Dictionary<RelationshipEventKind, RelationshipRule> _rules =
             new Dictionary<RelationshipEventKind, RelationshipRule>();
