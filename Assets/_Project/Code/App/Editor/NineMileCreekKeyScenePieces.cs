@@ -34,10 +34,12 @@ namespace HiddenHarbours.App.Editor
     /// walk-blocking polygon when its piece blocks, a day/night swap when the bake drew a lit picture, and the set
     /// piece's source component when it came from a Def.</para>
     ///
-    /// <para>Not placed here, kept as data: lights, the bridge's drive and walk strips, the Falls' water, and rows
-    /// whose kits are owned by other steps (rocks, boats, vehicles, other buildings).</para>
+    /// <para>Each placed row also carries its fittings (<c>NineMileCreekKeyScenePieces.Fittings.cs</c>, tuned by
+    /// <see cref="KeySceneFittingsDef"/>): its lamps, the spill below its lit windows, its deck, and a footprint where its
+    /// bake gives none. Not placed here, kept as data: the bridge's drive strips, the Falls' water, stairs as slopes, and
+    /// rows whose kits are owned by other steps (rocks, boats, vehicles, other buildings).</para>
     /// </summary>
-    public static class NineMileCreekKeyScenePieces
+    public static partial class NineMileCreekKeyScenePieces
     {
         public const string Step = "21-key-scene-pieces";
         public const string PatchFolder = "artifacts/nmc-key-scenes";
@@ -65,6 +67,9 @@ namespace HiddenHarbours.App.Editor
             public List<Vector2[]> Walls = new List<Vector2[]>();
             public SetPieceDef Def;
             public string DefPath;
+            public List<PieceLight> Lights = new List<PieceLight>();
+            public string GlowPath;
+            public DeckStrip Deck;
         }
 
         sealed class ManifestRow
@@ -80,6 +85,11 @@ namespace HiddenHarbours.App.Editor
             /// <summary>Whether <see cref="Walls"/> are in the piece's own frame (turned by the row's facing here) rather
             /// than already turned to the world.</summary>
             public bool WallsInPieceFrame;
+            /// <summary>The row's lights, in world axes from its ground point.</summary>
+            public List<PieceLight> Lights = new List<PieceLight>();
+            /// <summary>The bake's lit-window overlay, when it drew one.</summary>
+            public string GlowPath;
+            public DeckStrip Deck;
         }
 
         /// <summary>The town bake's blocks are turned to the row's facing by the bake (a north-south fence runs north-south
@@ -127,6 +137,8 @@ namespace HiddenHarbours.App.Editor
         {
             public List<Vector2[]> Walls = new List<Vector2[]>();
             public int FrameDir;
+            public List<PieceLight> Lights = new List<PieceLight>();
+            public DeckStrip Deck;
         }
 
         /// <summary>The creek-and-camp sidecars' variants by sprite name (the facing they are drawn at), and the set-pieces
@@ -170,6 +182,7 @@ namespace HiddenHarbours.App.Editor
                             if (c.Get("box") != null) car.Walls.Add(Box(c.Get("box"), file + " " + sprite));
                             foreach (Json b in c.Get("boxes")?.Items ?? new List<Json>()) car.Walls.Add(Box(b, file + " " + sprite));
                         }
+                        car.Lights = ReadLights(v.Get("lights"), file + " " + sprite);
                         if (all.BySprite.ContainsKey(sprite)) throw new Refusal($"{Step}: {sprite} has two gameplay sidecars ({file}).");
                         all.BySprite.Add(sprite, car);
                     }
@@ -184,6 +197,7 @@ namespace HiddenHarbours.App.Editor
                         if (c.Get("type")?.Text != PolygonShape || c.Get("blocks")?.Text != BlocksWalk) continue;
                         car.Walls.Add(c.Get("pts").Items.Select(pt => new Vector2(pt.Items[0].Float(file), pt.Items[1].Float(file))).ToArray());
                     }
+                    car.Deck = ReadDeck(json, file, Fittings());
                     all.ByKitPiece[json.Get("key").Str(file + " key")] = car;
                 }
             }
@@ -197,10 +211,11 @@ namespace HiddenHarbours.App.Editor
         {
             string scene = json.Get("scene").Str(file + " scene");
             string folder = json.Get("folder").Str(file + " folder");
-            var sprites = new Dictionary<string, (string file, string kit, string piece)>(StringComparer.Ordinal);
+            var sprites = new Dictionary<string, (string file, string kit, string piece, string glow)>(StringComparer.Ordinal);
             foreach (Json s in json.Get("sprites").Items)
                 sprites[s.Get("sprite").Str(file + " sprite")] = (s.Get("file").Str(file + " file"),
-                    s.Get("kit")?.Text ?? "", s.Get("piece")?.Text ?? "");
+                    s.Get("kit")?.Text ?? "", s.Get("piece")?.Text ?? "",
+                    s.Get("glow") == null || s.Get("glow").Kind == Json.Of.Null ? null : s.Get("glow").Str(file + " glow"));
             var rows = SceneRows(all, scene);
             foreach (Json p in json.Get("placements").Items)
             {
@@ -211,6 +226,7 @@ namespace HiddenHarbours.App.Editor
                 var row = new ManifestRow
                 {
                     File = file, SpritePath = folder + "/" + sprite.file, SpriteName = name,
+                    GlowPath = sprite.glow == null ? null : folder + "/" + sprite.glow,
                     HasSortY = p.Get("sortY") != null && p.Get("sortY").Kind == Json.Of.Number,
                 };
                 if (row.HasSortY) row.SortY = p.Get("sortY").Float(file + " " + id + " sortY");
@@ -218,8 +234,12 @@ namespace HiddenHarbours.App.Editor
                     : sprite.kit.StartsWith(PieceFrameKitPrefix, StringComparison.Ordinal) && sidecars.ByKitPiece.TryGetValue(sprite.piece, out Sidecar byKit) ? byKit
                     : null;
                 if (car != null)
+                {
                     foreach (Vector2[] wall in car.Walls)
                         row.Walls.Add(wall.Select(pt => SetPieceDef.ToWorld(pt, dir - car.FrameDir)).ToArray());
+                    row.Lights.AddRange(car.Lights.Select(l => l.Turned(dir - car.FrameDir)));
+                    row.Deck = car.Deck?.Turned(dir - car.FrameDir);
+                }
                 Put(rows, id, row);
             }
         }
@@ -306,7 +326,7 @@ namespace HiddenHarbours.App.Editor
         {
             string folder = Path.GetDirectoryName(file).Replace('\\', '/');
             string kitFolder = json.Get("kit").Get("folder").Str(file + " kit folder");
-            var sprites = new Dictionary<string, (string file, List<Vector2[]> walls, int frameDir)>(StringComparer.Ordinal);
+            var sprites = new Dictionary<string, (string file, List<Vector2[]> walls, int frameDir, string night)>(StringComparer.Ordinal);
             foreach (Json s in json.Get("sprites").Items)
             {
                 string name = s.Get("name").Str(file + " sprite name");
@@ -320,7 +340,9 @@ namespace HiddenHarbours.App.Editor
                     if (c.Get("type")?.Text != PolygonShape || c.Get("blocks")?.Text != BlocksWalk) continue;
                     walls.Add(c.Get("pts").Items.Select(pt => new Vector2(pt.Items[0].Float(sidecarPath), pt.Items[1].Float(sidecarPath))).ToArray());
                 }
-                sprites[name] = (s.Get("file").Str(file + " " + name + " file"), walls, car.Get("sprite").Get("dir").Int(sidecarPath + " dir"));
+                Json night = s.Get("night");
+                sprites[name] = (s.Get("file").Str(file + " " + name + " file"), walls, car.Get("sprite").Get("dir").Int(sidecarPath + " dir"),
+                    night == null || night.Kind == Json.Of.Null ? null : night.Str(file + " " + name + " night"));
             }
             foreach (Json r in json.Get("rows").Items)
             {
@@ -331,6 +353,7 @@ namespace HiddenHarbours.App.Editor
                 var row = new ManifestRow
                 {
                     File = file, SpritePath = folder + "/" + sprite.file, SpriteName = name,
+                    GlowPath = sprite.night == null ? null : folder + "/" + sprite.night,
                     HasSortY = r.Get("sortY") != null && r.Get("sortY").Kind == Json.Of.Number,
                 };
                 if (row.HasSortY) row.SortY = r.Get("sortY").Float(file + " " + id + " sortY");
@@ -378,7 +401,9 @@ namespace HiddenHarbours.App.Editor
                     Sprite = LoadSprite(m.SpritePath, m.SpriteName, m.SpriteFileId),
                     Night = m.NightPath == null ? null : LoadSprite(m.NightPath, Path.GetFileNameWithoutExtension(m.NightPath), 0),
                     SortY = m.HasSortY ? m.SortY : row.HasSortY ? row.SortY : row.At.y,
+                    GlowPath = m.GlowPath, Deck = m.Deck,
                 };
+                r.Lights.AddRange(m.Lights);
                 foreach (Vector2[] wall in m.Walls)
                 {
                     if (wall.Length < 3) throw new Refusal($"{Step}: {row.Id}: a block of {wall.Length} points in {m.File}.");
@@ -435,6 +460,9 @@ namespace HiddenHarbours.App.Editor
 
         public static List<ScenePlan> PlanScenes()
         {
+            s_fittings = null;
+            s_pictures.Clear();
+            KeySceneFittingsDef fittings = Fittings();
             var manifests = ReadManifests();
             var plans = new List<ScenePlan>();
             foreach (var (scene, path) in PlacedScenes())
@@ -450,6 +478,7 @@ namespace HiddenHarbours.App.Editor
                     if (row.Variants == null || !row.Variants.Contains(KeySceneDef.Today)) continue;
                     if (only.Count > 0 && !only.Contains(row.Id)) continue;
                     Resolved art = Resolve(row, manifest, defs);
+                    if (art != null) Fit(scene, row, art, fittings);
                     if (art == null)
                     {
                         if (only.Count > 0) throw new Refusal($"{Step}: {scene.Id} lists {row.Id} to place, and nothing draws it.");
@@ -478,6 +507,7 @@ namespace HiddenHarbours.App.Editor
             ScriptRef sortScript = W.Script("Assets/_Project/Code/Art/YSortSprite.cs", "HiddenHarbours.Art", "HiddenHarbours.Art.YSortSprite");
             ScriptRef dayNight = W.Script("Assets/_Project/Code/Art/CottageDayNight.cs", "HiddenHarbours.Art", "HiddenHarbours.Art.CottageDayNight");
             ScriptRef source = W.Script("Assets/_Project/Code/Art/SetPiecePlacement.cs", "HiddenHarbours.Art", "HiddenHarbours.Art.SetPiecePlacement");
+            KeySceneFittingsDef fittings = Fittings();
             foreach (var (row, art) in plan.Placed)
             {
                 long pg = Alloc(row.Id + "/go"), pt = Alloc(row.Id + "/tr"), sr = Alloc(row.Id + "/sprite"), sort = Alloc(row.Id + "/sort");
@@ -510,8 +540,9 @@ namespace HiddenHarbours.App.Editor
                         "  _def: " + W.Asset(art.DefPath).Yaml, "  _definitionId: " + art.Def.Id,
                         "  _placementId: " + row.Id, "  _rigDir: " + row.Dir.ToString(CultureInfo.InvariantCulture) })));
                 }
+                List<long> fitted = PlaceFittings(row, art, pt, Alloc, parts, fittings);
                 wanted.Add((row.Id + "/go", W.GameObjectYaml(pg, row.Id, comps)));
-                wanted.Add((row.Id + "/tr", W.TransformYaml(pt, pg, row.At, Array.Empty<long>(), tr)));
+                wanted.Add((row.Id + "/tr", W.TransformYaml(pt, pg, row.At, fitted, tr)));
                 wanted.AddRange(parts);
                 children.Add(pt);
             }

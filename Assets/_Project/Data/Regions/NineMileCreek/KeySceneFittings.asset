@@ -1,0 +1,98 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d4729ee283e4644b693c08ea8a69eec, type: 3}
+  m_Name: KeySceneFittings
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.KeySceneFittingsDef
+  Id: fittings.nmc_key_scenes
+  DisplayName: Nine Mile Creek key scenes
+  LitWhen:
+  - dusk
+  - night
+  UnlitWhen:
+  - none
+  - day
+  LampLooks:
+  - Colour: '#ffcf86'
+    Preset: HungLantern
+    FittingWidthMetres: 0.25
+    IntensityAtPreset: 0.55
+    Note: a camper's porch lamp; the creek's lamp post
+  - Colour: '#ffd79a'
+    Preset: HungLantern
+    FittingWidthMetres: 0.3
+    IntensityAtPreset: 0.55
+    Note: the comfort station's door lamps
+  - Colour: '#ffc774'
+    Preset: Lightpost
+    FittingWidthMetres: 0.3
+    IntensityAtPreset: 0.55
+    Note: the pool area's post lamps
+  - Colour: '#8fe0ff'
+    Preset: Worklight
+    FittingWidthMetres: 0.4
+    IntensityAtPreset: 0.55
+    Note: the pool's underwater light
+  - Colour: '#f6f0dc'
+    Preset: Floodlight
+    FittingWidthMetres: 0.25
+    IntensityAtPreset: 0.7
+    Note: the tennis court's floodlights; a 0.6 m fitting read as a white disc on the night plate, so the head
+      is drawn at a lantern's size
+  - Colour: '#ff8a3c'
+    Preset: Lantern
+    FittingWidthMetres: 0.5
+    IntensityAtPreset: 1
+    Note: a campsite fire ring
+  - Colour: '#ffa04a'
+    Preset: Lantern
+    FittingWidthMetres: 0.5
+    IntensityAtPreset: 0.95
+    Note: a beach fire; the chairs' fire on the south shore
+  - Colour: '#ff9a4a'
+    Preset: Lantern
+    FittingWidthMetres: 0.4
+    IntensityAtPreset: 0.95
+    Note: a lawn fire ring on the north creek
+  RecordLightsCastShadows: 1
+  PlaceWindowGlow: 1
+  WindowGlowPreset: WindowGlow
+  WindowGlowIntensityScale: 1
+  WindowGlowReachMetres: 2.4
+  WindowGlowCastsShadows: 0
+  GlowAlphaThreshold: 0.5
+  GlowMergeMetres: 1.5
+  MaxGlowsPerPiece: 3
+  MinGlowPixels: 24
+  DeckWalkWords:
+  - deck
+  Footprints:
+  - Piece: CamperIso
+    OptionKey: variant
+    OptionValue: bantam
+    LengthMetres: 4.34
+    WidthMetres: 1.98
+    FrameDir: 0
+    Source: docs/art/rigs/camper-iso-kit/README.md, body L x W (Bantam), origin the body footprint's ground centre, +y
+      the hitch
+  - Piece: CamperIso
+    OptionKey: variant
+    OptionValue: clipper
+    LengthMetres: 7.16
+    WidthMetres: 2.2
+    FrameDir: 0
+    Source: docs/art/rigs/camper-iso-kit/README.md, body L x W (Clipper), origin the body footprint's ground centre, +y
+      the hitch
+  Why: The creek's placed key scenes (landing, north creek, campground, south shore, Shore Lane) as the bakes and records
+    give them. Lamps keep the bake's place, reach, strength and shadow word; their colour picks the shared preset, whose
+    lit-glass look keeps a lamp a small bright fitting rather than a soft blob or a white disc. Window glow is the spill
+    below each cluster of lit glass in the bake's overlay; the panes themselves wait for an emitter sheet. The camper kit
+    ships no gameplay sidecar, so its body footprint is read off its README.
