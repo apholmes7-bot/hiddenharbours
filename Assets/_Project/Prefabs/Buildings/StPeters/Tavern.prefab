@@ -1162,6 +1162,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9056929462410297868}
   - component: {fileID: 8175159861607612033}
+  - component: {fileID: 7234008397892504869}
   m_Layer: 0
   m_Name: InteriorUpper
   m_TagString: Untagged
@@ -1244,6 +1245,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &7234008397892504869
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1546073872138678068}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aece33ceb57d40518f1adc1ab6ad01ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.RoomAmbient
+  _room: {fileID: 8175159861607612033}
 --- !u!1 &1570618726326807226
 GameObject:
   m_ObjectHideFlags: 0
@@ -6228,6 +6242,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1800645521973467153}
   - component: {fileID: 5472745788313228312}
+  - component: {fileID: 6935842274315380119}
   m_Layer: 0
   m_Name: Interior
   m_TagString: Untagged
@@ -6310,6 +6325,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &6935842274315380119
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7290832142868947528}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aece33ceb57d40518f1adc1ab6ad01ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.RoomAmbient
+  _room: {fileID: 5472745788313228312}
 --- !u!1 &7512922386095452116
 GameObject:
   m_ObjectHideFlags: 0
@@ -7773,9 +7801,9 @@ Transform:
   - {fileID: 6149380751759287510}
   - {fileID: 6027584009432562363}
   - {fileID: 5727819501299300340}
-  - {fileID: 1798033412276386886}
+  - {fileID: 4267975898088211698}
   - {fileID: 9174421676925700200}
-  - {fileID: 7105261776264001924}
+  - {fileID: 4707375808604143920}
   - {fileID: 973537384700802893}
   - {fileID: 5048530657404728659}
   - {fileID: 5267848595191035018}
@@ -9106,7 +9134,7 @@ MonoBehaviour:
   _minOrder: 2
   _maxOrder: 2402
   _pivotYOffset: 0
---- !u!1001 &408704867738453698
+--- !u!1001 &3596785831212162
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -9114,63 +9142,67 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 335784458882848525}
     m_Modifications:
-    - target: {fileID: 2116664568372689540, guid: 011c92d48b40684438a5014bc4358d5a, type: 3}
+    - target: {fileID: 1679890575335221209, guid: 3a17cb235b8446c41b2d1d20a0822b0f, type: 3}
+      propertyPath: m_Name
+      value: KitchenSink
+      objectReference: {fileID: 0}
+    - target: {fileID: 5727694008600273475, guid: 3a17cb235b8446c41b2d1d20a0822b0f, type: 3}
+      propertyPath: _id
+      value: fixture.st_peters.tavern.kitchen_sink
+      objectReference: {fileID: 0}
+    - target: {fileID: 7437403525050957638, guid: 3a17cb235b8446c41b2d1d20a0822b0f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.4000006
+      value: 2.6000001
       objectReference: {fileID: 0}
-    - target: {fileID: 2116664568372689540, guid: 011c92d48b40684438a5014bc4358d5a, type: 3}
+    - target: {fileID: 7437403525050957638, guid: 3a17cb235b8446c41b2d1d20a0822b0f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 4.9092555
+      value: 4.934967
       objectReference: {fileID: 0}
-    - target: {fileID: 2116664568372689540, guid: 011c92d48b40684438a5014bc4358d5a, type: 3}
+    - target: {fileID: 7437403525050957638, guid: 3a17cb235b8446c41b2d1d20a0822b0f, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2116664568372689540, guid: 011c92d48b40684438a5014bc4358d5a, type: 3}
+    - target: {fileID: 7437403525050957638, guid: 3a17cb235b8446c41b2d1d20a0822b0f, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 2116664568372689540, guid: 011c92d48b40684438a5014bc4358d5a, type: 3}
+    - target: {fileID: 7437403525050957638, guid: 3a17cb235b8446c41b2d1d20a0822b0f, type: 3}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2116664568372689540, guid: 011c92d48b40684438a5014bc4358d5a, type: 3}
+    - target: {fileID: 7437403525050957638, guid: 3a17cb235b8446c41b2d1d20a0822b0f, type: 3}
       propertyPath: m_LocalRotation.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2116664568372689540, guid: 011c92d48b40684438a5014bc4358d5a, type: 3}
+    - target: {fileID: 7437403525050957638, guid: 3a17cb235b8446c41b2d1d20a0822b0f, type: 3}
       propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2116664568372689540, guid: 011c92d48b40684438a5014bc4358d5a, type: 3}
+    - target: {fileID: 7437403525050957638, guid: 3a17cb235b8446c41b2d1d20a0822b0f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2116664568372689540, guid: 011c92d48b40684438a5014bc4358d5a, type: 3}
+    - target: {fileID: 7437403525050957638, guid: 3a17cb235b8446c41b2d1d20a0822b0f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2116664568372689540, guid: 011c92d48b40684438a5014bc4358d5a, type: 3}
+    - target: {fileID: 7437403525050957638, guid: 3a17cb235b8446c41b2d1d20a0822b0f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4739240499944767174, guid: 011c92d48b40684438a5014bc4358d5a, type: 3}
+    - target: {fileID: 8979622393243261543, guid: 3a17cb235b8446c41b2d1d20a0822b0f, type: 3}
       propertyPath: _wallOffset
       value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 6069593847639722371, guid: 011c92d48b40684438a5014bc4358d5a, type: 3}
-      propertyPath: m_Name
-      value: Fridge
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 011c92d48b40684438a5014bc4358d5a, type: 3}
---- !u!4 &1798033412276386886 stripped
+  m_SourcePrefab: {fileID: 100100000, guid: 3a17cb235b8446c41b2d1d20a0822b0f, type: 3}
+--- !u!4 &4707375808604143920 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: 2116664568372689540, guid: 011c92d48b40684438a5014bc4358d5a, type: 3}
-  m_PrefabInstance: {fileID: 408704867738453698}
+  m_CorrespondingSourceObject: {fileID: 7437403525050957638, guid: 3a17cb235b8446c41b2d1d20a0822b0f, type: 3}
+  m_PrefabInstance: {fileID: 3596785831212162}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &980431122733167823
 PrefabInstance:
@@ -9250,66 +9282,62 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 335784458882848525}
     m_Modifications:
-    - target: {fileID: 1679890575335221209, guid: 3a17cb235b8446c41b2d1d20a0822b0f, type: 3}
-      propertyPath: m_Name
-      value: KitchenSink
-      objectReference: {fileID: 0}
-    - target: {fileID: 5727694008600273475, guid: 3a17cb235b8446c41b2d1d20a0822b0f, type: 3}
-      propertyPath: _id
-      value: fixture.st_peters.tavern.kitchen_sink
-      objectReference: {fileID: 0}
-    - target: {fileID: 7437403525050957638, guid: 3a17cb235b8446c41b2d1d20a0822b0f, type: 3}
+    - target: {fileID: 2116664568372689540, guid: 011c92d48b40684438a5014bc4358d5a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.6000001
+      value: 4.4000006
       objectReference: {fileID: 0}
-    - target: {fileID: 7437403525050957638, guid: 3a17cb235b8446c41b2d1d20a0822b0f, type: 3}
+    - target: {fileID: 2116664568372689540, guid: 011c92d48b40684438a5014bc4358d5a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 4.934967
+      value: 4.9092555
       objectReference: {fileID: 0}
-    - target: {fileID: 7437403525050957638, guid: 3a17cb235b8446c41b2d1d20a0822b0f, type: 3}
+    - target: {fileID: 2116664568372689540, guid: 011c92d48b40684438a5014bc4358d5a, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7437403525050957638, guid: 3a17cb235b8446c41b2d1d20a0822b0f, type: 3}
+    - target: {fileID: 2116664568372689540, guid: 011c92d48b40684438a5014bc4358d5a, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 7437403525050957638, guid: 3a17cb235b8446c41b2d1d20a0822b0f, type: 3}
+    - target: {fileID: 2116664568372689540, guid: 011c92d48b40684438a5014bc4358d5a, type: 3}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7437403525050957638, guid: 3a17cb235b8446c41b2d1d20a0822b0f, type: 3}
+    - target: {fileID: 2116664568372689540, guid: 011c92d48b40684438a5014bc4358d5a, type: 3}
       propertyPath: m_LocalRotation.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7437403525050957638, guid: 3a17cb235b8446c41b2d1d20a0822b0f, type: 3}
+    - target: {fileID: 2116664568372689540, guid: 011c92d48b40684438a5014bc4358d5a, type: 3}
       propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7437403525050957638, guid: 3a17cb235b8446c41b2d1d20a0822b0f, type: 3}
+    - target: {fileID: 2116664568372689540, guid: 011c92d48b40684438a5014bc4358d5a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7437403525050957638, guid: 3a17cb235b8446c41b2d1d20a0822b0f, type: 3}
+    - target: {fileID: 2116664568372689540, guid: 011c92d48b40684438a5014bc4358d5a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7437403525050957638, guid: 3a17cb235b8446c41b2d1d20a0822b0f, type: 3}
+    - target: {fileID: 2116664568372689540, guid: 011c92d48b40684438a5014bc4358d5a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8979622393243261543, guid: 3a17cb235b8446c41b2d1d20a0822b0f, type: 3}
+    - target: {fileID: 4739240499944767174, guid: 011c92d48b40684438a5014bc4358d5a, type: 3}
       propertyPath: _wallOffset
       value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6069593847639722371, guid: 011c92d48b40684438a5014bc4358d5a, type: 3}
+      propertyPath: m_Name
+      value: Fridge
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 3a17cb235b8446c41b2d1d20a0822b0f, type: 3}
---- !u!4 &7105261776264001924 stripped
+  m_SourcePrefab: {fileID: 100100000, guid: 011c92d48b40684438a5014bc4358d5a, type: 3}
+--- !u!4 &4267975898088211698 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: 7437403525050957638, guid: 3a17cb235b8446c41b2d1d20a0822b0f, type: 3}
+  m_CorrespondingSourceObject: {fileID: 2116664568372689540, guid: 011c92d48b40684438a5014bc4358d5a, type: 3}
   m_PrefabInstance: {fileID: 2766620031431769718}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &4188327658522430744

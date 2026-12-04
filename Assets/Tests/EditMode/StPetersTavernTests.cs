@@ -421,6 +421,40 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void EachRoomPicture_HasItsRoomLight_AndEveryLampOnItIsIndoor()
+        {
+            // Round 7: the barroom and backroom share the ground floor's picture, the flat has its own; each takes
+            // the even room light, and is lit by the indoor lamps whose foot stands on it.
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(StPetersTavern.PrefabPath);
+            var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
+            try
+            {
+                var rooms = new Dictionary<int, HiddenHarbours.Art.RoomAmbient>();
+                foreach (var (child, level) in new[] { (BuildingInteriorStander.RoomChildName, 0), (BuildingInteriorStander.UpperRoomChildName, 1) })
+                {
+                    var sheet = go.transform.Find(child)?.GetComponent<SpriteRenderer>();
+                    Assert.That(sheet, Is.Not.Null, child);
+                    var ambient = sheet.GetComponent<HiddenHarbours.Art.RoomAmbient>();
+                    Assert.That(ambient, Is.Not.Null, child + " has its room light");
+                    Assert.That(ambient.Room, Is.SameAs(sheet), child + ": lights its own picture");
+                    rooms[level] = ambient;
+                }
+                var glows = go.GetComponentsInChildren<HiddenHarbours.Art.SceneLight>(true)
+                              .GroupBy(s => s.name).ToDictionary(g => g.Key, g => g.First());
+                foreach (StPetersTavern.Piece p in StPetersTavern.Furniture.Where(p => p.Lamp))
+                {
+                    Assert.That(glows.TryGetValue(StPetersTavern.GlowId(p), out var glow), Is.True, p.Name + " has its glow");
+                    Assert.That(glow.Indoor, Is.True, p.Name + ": marked indoor");
+                    Bounds b = rooms[p.Level].Room.bounds;
+                    Vector2 foot = glow.transform.position;
+                    Assert.That(foot.x, Is.InRange(b.min.x, b.max.x), p.Name + ": its foot stands on its room's picture (x)");
+                    Assert.That(foot.y, Is.InRange(b.min.y, b.max.y), p.Name + ": its foot stands on its room's picture (y)");
+                }
+            }
+            finally { Object.DestroyImmediate(go); }
+        }
+
+        [Test]
         public void EachGlowStandsUnderItsFlame_BloomsInTheGlass_AndIsMountedOnItsWall()
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(StPetersTavern.PrefabPath);

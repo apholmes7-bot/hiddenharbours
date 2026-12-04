@@ -633,6 +633,7 @@ namespace HiddenHarbours.App.Editor
                 var flatLit = new List<GameObject>();
                 Furnish(furniture, upper, lift, front.NightSortingOrder, def, pieceDefs, litObjects, flatLit);
                 int drawn = StandRoomPieces(go.transform, furniture, upper, lift);
+                LightTheRooms(go.transform);
                 int fixtures = StandFlatFixtures(interior, upper);
                 litObjects.Add(StandNightGlass(go.transform, furniture, def));
                 go.AddComponent<TavernDoor>().Configure(def);
@@ -650,6 +651,23 @@ namespace HiddenHarbours.App.Editor
             finally { Object.DestroyImmediate(go); }
 
             ConfigureFront(front, def);
+        }
+
+        /// <summary>
+        /// Round 7: each room picture gets its even room light (<see cref="RoomAmbient"/>): the ground floor's,
+        /// which is the barroom and the backroom both (one picture, the partition drawn over it), and the flat's.
+        /// While an indoor lamp standing on a picture is lit, its pixels take a room light of their own instead of
+        /// the evening's orange and the night's black, clipped to the picture so the ground outside is untouched.
+        /// Every lamp <see cref="Furnish"/> stands is marked indoor already.
+        /// </summary>
+        static void LightTheRooms(Transform building)
+        {
+            foreach (string child in new[] { BuildingInteriorStander.RoomChildName, BuildingInteriorStander.UpperRoomChildName })
+            {
+                var sheet = building.Find(child)?.GetComponent<SpriteRenderer>()
+                            ?? throw new Refusal($"the stood tavern has no {child} picture to light.");
+                RoomAmbient.Attach(sheet);
+            }
         }
 
         /// <summary>How far up the screen the flat stands over the barroom: its footprint's centre less the
