@@ -26,6 +26,9 @@ namespace HiddenHarbours.Tests.PlayMode
         const string Region = "StPeters";
         const string BuildingName = "tavern";
         const float GameLensHalfHeight = 7.03125f;
+        /// <summary>How far east of the keeper Wendell's standee stands, metres (still behind the bar), and
+        /// which way it faces (south, to the camera).</summary>
+        const float WendellStandeeStep = 0.8f, StandeeHeadingDegrees = 180f;
 
         WharfNightStage _stage;
         ISaveService _previousSave;
@@ -142,6 +145,29 @@ namespace HiddenHarbours.Tests.PlayMode
             File.WriteAllText(Path.Combine(output, "lamps-2300.txt"), LampReport());
             File.WriteAllText(Path.Combine(output, "inside.txt"), "inside=" + interior.IsInside + "\n");
 
+            // The indoor lamps' own-colour share, swept on request ("-tavernShares 0.75,1"): the same room at
+            // 21:00 and 23:00 at each share, the shipped profile put back after. Evidence for a choice that is
+            // the lighting's to make, not this room's; nothing here is saved.
+            string shares = Arg("-tavernShares");
+            if (shares != null)
+            {
+                var profile = Resources.Load<LampShadowProfile>("LampShadowProfile");
+                Assert.IsNotNull(profile, "no lamp shadow profile");
+                float shipped = profile.IndoorPoolOwnColour;
+                try
+                {
+                    foreach (string s in shares.Split(','))
+                    {
+                        float share = float.Parse(s, CultureInfo.InvariantCulture);
+                        profile.IndoorPoolOwnColour = share;
+                        string tag = "-share" + Mathf.RoundToInt(share * 100f).ToString("000", CultureInfo.InvariantCulture);
+                        yield return Shoot(clock, output, "inside-2100-evening" + tag, ground, 21f);
+                        yield return Shoot(clock, output, "inside-2300-late" + tag, ground, 23f);
+                    }
+                }
+                finally { profile.IndoorPoolOwnColour = shipped; }
+            }
+
             // The keeper close, behind his bar of an evening.
             GameObject keeper = GameObject.Find("HubertGaudet");
             Assert.IsNotNull(keeper, "the tavern keeper is not in the scene");
@@ -151,7 +177,25 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Lens(0.5f);
             yield return Shoot(clock, output, "keeper-2100-close", (Vector2)keeper.transform.position + new Vector2(0f, 0.6f), 21f);
             File.WriteAllText(Path.Combine(output, "keeper.txt"), "keeper at " + ((Vector2)keeper.transform.position).ToString("F2") + "\n");
+
+            // And beside Wendell, to tell the two apart: Wendell keeps the fish buyer's truck at Nine Mile Creek and
+            // is not on the island, so a standee in his own baked build stands a step east of the keeper, in the
+            // same light, at the close lens and at the game's own.
+            var wendellDef = UnityEditor.AssetDatabase.LoadAssetAtPath<HiddenHarbours.World.NpcDef>(
+                "Assets/_Project/Data/NPCs/WendellArsenault.asset");
+            Assert.IsNotNull(wendellDef, "no Wendell def");
+            var wendell = new GameObject("WendellStandee");
+            wendell.transform.position = keeper.transform.position + new Vector3(WendellStandeeStep, 0f, 0f);
+            var wendellSprite = wendell.AddComponent<SpriteRenderer>();
+            HiddenHarbours.App.Editor.NpcBodyDresser.Dress(wendell, wendellSprite, wendellDef, null, null, Color.white,
+                                                            StandeeHeadingDegrees);
+            wendell.AddComponent<YSortSprite>();
+            Vector2 twoMen = (Vector2)keeper.transform.position + new Vector2(WendellStandeeStep / 2f, 0.6f);
+            yield return Shoot(clock, output, "keeper-beside-wendell-1200-close", twoMen, 12f);
+            yield return Shoot(clock, output, "keeper-beside-wendell-2100-close", twoMen, 21f);
             yield return Lens(1f);
+            yield return Shoot(clock, output, "keeper-beside-wendell-2100-game", twoMen, 21f);
+            Object.Destroy(wendell);
 
             // The backroom: framed on its stair (the stair stands along the backroom's east wall).
             HiddenHarbours.World.InteriorStair up = null;
