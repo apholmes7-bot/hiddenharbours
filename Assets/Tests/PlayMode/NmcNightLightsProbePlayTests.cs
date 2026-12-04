@@ -70,7 +70,19 @@ namespace HiddenHarbours.Tests.PlayMode
                 : (DaylightHours.DefaultSunsetHour + DaylightHours.DefaultNightHour) / 2.0;
             double day = GameServices.Config.SecondsPerDay;
 
-            foreach (var (when, hour) in new[] { ("dusk", dusk), ("night", NightHour) })
+            var times = new List<(string, double)> { ("dusk", dusk), ("night", NightHour) };
+            // Optional: other hours to shoot instead, as label=hour pairs (e.g. "day=12" for a daylight plate).
+            string hours = ArgValue(Arg + "Hours");
+            if (!string.IsNullOrEmpty(hours))
+            {
+                times.Clear();
+                foreach (string pair in hours.Split(new[] { ',' }, System.StringSplitOptions.RemoveEmptyEntries))
+                {
+                    string[] kv = pair.Split('=');
+                    times.Add((kv[0], double.Parse(kv[1], System.Globalization.CultureInfo.InvariantCulture)));
+                }
+            }
+            foreach (var (when, hour) in times)
             {
                 _cam.targetTexture = null;
                 for (var e = SeekAndSettle(day + hour / 24.0 * day); e.MoveNext();) yield return e.Current;
