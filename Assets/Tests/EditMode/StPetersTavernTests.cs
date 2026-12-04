@@ -310,7 +310,8 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.That(lamps, Is.Not.Null, "the prefab carries its TavernLamps");
                 Assert.That(lamps.Def, Is.EqualTo(Def()));
                 int wallLamps = StPetersTavern.Furniture.Count(p => p.Lamp);
-                Assert.That(lamps.LitObjects.Length, Is.EqualTo(wallLamps * 2), "each lamp's lit picture and its glow");
+                Assert.That(lamps.LitObjects.Length, Is.EqualTo(wallLamps * 2 + 1),
+                            "each lamp's lit picture and its glow, and the night glass on the panes");
                 Assert.That(lamps.LitObjects.All(o => o != null), Is.True);
                 Assert.That(lamps.ApplyHour(21f, false), Is.True);
                 Assert.That(lamps.LitObjects.All(o => o.activeSelf), Is.True, "lit at nine at night");
@@ -375,6 +376,61 @@ namespace HiddenHarbours.Tests.EditMode
             TavernDef def = Def();
             Assert.That(def.FrontLampGlowIntensityScale, Is.GreaterThan(0f));
             Assert.That(def.FrontLampGlowReachMetres, Is.GreaterThan(0f));
+        }
+
+        [Test]
+        public void FromInsideAtNight_EveryPaneIsDarkGlass_SwitchedWithTheLamps()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(StPetersTavern.PrefabPath);
+            var go = Object.Instantiate(prefab);
+            try
+            {
+                var lamps = go.GetComponent<TavernLamps>();
+                GameObject glass = lamps.LitObjects.SingleOrDefault(o => o != null && o.name == StPetersTavern.NightGlassName);
+                Assert.That(glass, Is.Not.Null, "the night glass is switched with the lamps");
+                Assert.That(glass.transform.parent.name, Is.EqualTo("Furniture"), "shown only while someone is inside");
+                var room = go.transform.Find("Interior").GetComponent<SpriteRenderer>();
+                var sr = glass.GetComponent<SpriteRenderer>();
+                Assert.That(sr.sortingLayerID, Is.EqualTo(room.sortingLayerID));
+                Assert.That(sr.sortingOrder, Is.EqualTo(room.sortingOrder + 1), "just over the room, under everything in it");
+                Assert.That(sr.sprite.rect.size, Is.EqualTo(room.sprite.rect.size), "the room picture's own cell");
+                Assert.That(Vector2.Distance(sr.sprite.pivot, room.sprite.pivot), Is.LessThan(0.01f), "at the room's own pivot");
+                Assert.That(sr.sprite.pixelsPerUnit, Is.EqualTo(room.sprite.pixelsPerUnit));
+                Assert.That((Vector2)glass.transform.position, Is.EqualTo((Vector2)room.transform.position));
+
+                // Over every pane and nothing else, and dark.
+                var sheet = new Texture2D(2, 2);
+                var night = new Texture2D(2, 2);
+                try
+                {
+                    Assert.That(sheet.LoadImage(System.IO.File.ReadAllBytes(AssetDatabase.GetAssetPath(room.sprite.texture))), Is.True);
+                    Assert.That(night.LoadImage(System.IO.File.ReadAllBytes(StPetersTavern.NightGlassPath)), Is.True);
+                    Rect r = room.sprite.rect;
+                    Color32[] s = sheet.GetPixels32(), n = night.GetPixels32();
+                    Color colour = Def().NightGlassColour;
+                    float darkest = Mathf.Max(colour.r, colour.g, colour.b);
+                    int panes = 0;
+                    for (int y = 0; y < (int)r.height; y++)
+                        for (int x = 0; x < (int)r.width; x++)
+                        {
+                            Color32 a = s[((int)r.y + y) * sheet.width + (int)r.x + x];
+                            Color32 b = n[y * night.width + x];
+                            bool isGlass = StPetersTavern.IsGlass(a);
+                            Assert.That(b.a > 0, Is.EqualTo(isGlass), $"pixel ({x},{y})");
+                            if (!isGlass) continue;
+                            panes++;
+                            Assert.That(Mathf.Max(b.r, b.g, b.b) / 255f, Is.LessThan(darkest * 1.25f), $"dark glass at ({x},{y})");
+                        }
+                    Assert.That(panes, Is.GreaterThan(0), "the barroom has window glass to darken");
+                }
+                finally { Object.DestroyImmediate(sheet); Object.DestroyImmediate(night); }
+
+                Assert.That(lamps.ApplyHour(21f, false), Is.True);
+                Assert.That(glass.activeSelf, Is.True, "dark glass while the lamps are lit");
+                lamps.ApplyHour(12f, false);
+                Assert.That(glass.activeSelf, Is.False, "the day's pale sky at noon");
+            }
+            finally { Object.DestroyImmediate(go); }
         }
 
         [Test]

@@ -93,10 +93,13 @@ namespace HiddenHarbours.App.Editor
         public const int ArtPixelsPerMetre = 32;
 
         /// <summary>Which village light the wall lamps carry. Not the window glow: its 2700 K amber, laid over the
-        /// barroom's brown boards under the evening grade, read as a red wash in the 21:00 plate; the 4300 K work
-        /// lamp lights the same boards a warm brown, which is what a lit room looks like. Its brightness and reach
-        /// are the tavern's data (<see cref="TavernDef.LampGlowIntensityScale"/>, <see cref="TavernDef.LampGlowReachMetres"/>).</summary>
-        public const LightPresets.Kind LampGlowPreset = LightPresets.Kind.Worklight;
+        /// barroom's brown boards under the evening grade, read as a red wash in the 21:00 plate. Not the 4300 K
+        /// work lamp either: the evening grade is already orange, and a lamp that multiplies the room by its own
+        /// warm colour on top of it washed floor, tables and people into one orange in the round-3 21:00 plate.
+        /// The 5600 K flood is nearly neutral, so it lifts the room's own colours and leaves the warmth to the
+        /// grade. Its brightness and reach are the tavern's data (<see cref="TavernDef.LampGlowIntensityScale"/>,
+        /// <see cref="TavernDef.LampGlowReachMetres"/> and the door-end pair's own two).</summary>
+        public const LightPresets.Kind LampGlowPreset = LightPresets.Kind.Floodlight;
 
         /// <summary>The wall lamps' glows are named from this, the prefix their mount is listed under in
         /// Resources/LampMounts (a lamp on a wall facing the camera).</summary>
@@ -386,6 +389,7 @@ namespace HiddenHarbours.App.Editor
                 Transform furniture = go.transform.Find(BuildingInteriorStander.PropsChildName)
                                       ?? throw new Refusal("the stood barroom has no furniture root.");
                 List<GameObject> litObjects = Furnish(furniture, front.NightSortingOrder, def);
+                litObjects.Add(StandNightGlass(go.transform, furniture, def));
                 go.AddComponent<TavernDoor>().Configure(def);
                 go.AddComponent<TavernLamps>().Configure(def, litObjects.ToArray());
 
@@ -393,7 +397,8 @@ namespace HiddenHarbours.App.Editor
                 PrefabUtility.SaveAsPrefabAsset(go, PrefabPath, out bool saved);
                 if (!saved) throw new Refusal($"could not save {PrefabPath}.");
                 Debug.Log($"[StPetersTavern] Built {PrefabPath}: shell d{ExteriorFacing}, barroom stood, " +
-                          $"{Furniture.Length} piece(s) of furniture, {litObjects.Count / 2} lamp(s), TavernDoor on {def.Id}.");
+                          $"{Furniture.Length} piece(s) of furniture, {Furniture.Count(p => p.Lamp)} lamp(s), " +
+                          $"night glass on the panes, TavernDoor on {def.Id}.");
             }
             finally { Object.DestroyImmediate(go); }
 
@@ -466,6 +471,114 @@ namespace HiddenHarbours.App.Editor
                 lit.Add(glow);
             }
             return lit;
+        }
+
+        // ---- the night glass -------------------------------------------------------------------------
+
+        /// <summary>The barroom's window glass at night, drawn over the room's own panes.</summary>
+        public const string NightGlassName = "night glass";
+
+        /// <summary>Written by <see cref="StandNightGlass"/> from the baked barroom, never painted by hand.</summary>
+        public const string NightGlassPath = InteriorArtFolder + "/InteriorNightGlass_stPetersTavern.png";
+
+        /// <summary>The room kit paints window glass as the pale sky of the day: (207, 230, 232) with a lighter
+        /// sheen of (223, 240, 241) in Interior_stPetersTavern.png. The frames, the trim and the cream skirting
+        /// beside them are as light, but grey or cream: never bluer than they are red. These two keys tell them
+        /// apart.</summary>
+        public const int GlassMinGreenAndBlue = 180, GlassMinBlueOverRed = 10;
+
+        /// <summary>True for a pixel of the room's window glass.</summary>
+        public static bool IsGlass(Color32 c) =>
+            c.a > 0 && c.g >= GlassMinGreenAndBlue && c.b >= GlassMinGreenAndBlue && c.b - c.r >= GlassMinBlueOverRed;
+
+        /// <summary>
+        /// <b>From inside at night a window is dark glass.</b> The barroom's art paints its panes the pale day sky,
+        /// so under the night grade they read pale grey from inside while the lit-window picture glows outside.
+        /// This writes a picture of the room's glass alone, recoloured to <see cref="TavernDef.NightGlassColour"/>
+        /// with each pixel's own sheen kept, at the room picture's own pivot and scale, and stands it just over the
+        /// room in the furniture (so it shows only while someone is inside). It is switched with the lamps.
+        /// </summary>
+        static GameObject StandNightGlass(Transform building, Transform furniture, TavernDef def)
+        {
+            Transform roomTransform = building.Find(BuildingInteriorStander.RoomChildName)
+                                      ?? throw new Refusal("the stood barroom has no room picture.");
+            var room = roomTransform.GetComponent<SpriteRenderer>();
+            if (room == null || room.sprite == null) throw new Refusal("the barroom's room picture has no sprite.");
+            Sprite roomSprite = room.sprite;
+            if (!Mathf.Approximately(roomSprite.pixelsPerUnit, PixelsPerUnit))
+                throw new Refusal($"the barroom is drawn at {roomSprite.pixelsPerUnit} px/m, not {PixelsPerUnit}.");
+
+            int panes = WriteNightGlass(roomSprite, def.NightGlassColour);
+            SliceSingle(NightGlassPath, new Vector2(roomSprite.pivot.x / roomSprite.rect.width,
+                                                    roomSprite.pivot.y / roomSprite.rect.height));
+
+            var glass = new GameObject(NightGlassName);
+            glass.transform.SetParent(furniture, false);
+            glass.transform.localPosition = roomTransform.localPosition - furniture.localPosition;
+            glass.transform.localScale = roomTransform.localScale;
+            var sr = glass.AddComponent<SpriteRenderer>();
+            sr.sprite = LoadSprite(NightGlassPath);
+            sr.sharedMaterial = room.sharedMaterial;
+            sr.sortingLayerID = room.sortingLayerID;
+            sr.sortingOrder = room.sortingOrder + 1;
+            glass.SetActive(false);
+            Debug.Log($"[StPetersTavern] Night glass over {panes} pixel(s) of the barroom's panes.");
+            return glass;
+        }
+
+        /// <summary>Writes <see cref="NightGlassPath"/> from the room picture's cell: the glass pixels in
+        /// <paramref name="night"/>, scaled by each one's shade over the glass's mean shade, the rest clear.
+        /// Returns how many glass pixels it found.</summary>
+        static int WriteNightGlass(Sprite roomSprite, Color night)
+        {
+            string sheet = AssetDatabase.GetAssetPath(roomSprite.texture);
+            var source = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            try
+            {
+                if (!source.LoadImage(File.ReadAllBytes(sheet)))
+                    throw new Refusal($"could not read {sheet}.");
+                Rect r = roomSprite.rect;
+                int x0 = Mathf.RoundToInt(r.x), y0 = Mathf.RoundToInt(r.y);
+                int w = Mathf.RoundToInt(r.width), h = Mathf.RoundToInt(r.height);
+                Color32[] px = source.GetPixels32();
+
+                float shadeSum = 0f;
+                int found = 0;
+                for (int y = 0; y < h; y++)
+                    for (int x = 0; x < w; x++)
+                    {
+                        Color32 c = px[(y0 + y) * source.width + x0 + x];
+                        if (!IsGlass(c)) continue;
+                        shadeSum += c.r + c.g + c.b;
+                        found++;
+                    }
+                if (found == 0) throw new Refusal($"no window glass found in the barroom's picture in {sheet}.");
+                float meanShade = shadeSum / found;
+
+                var output = new Texture2D(w, h, TextureFormat.RGBA32, false);
+                try
+                {
+                    var outPx = new Color32[w * h];
+                    for (int y = 0; y < h; y++)
+                        for (int x = 0; x < w; x++)
+                        {
+                            Color32 c = px[(y0 + y) * source.width + x0 + x];
+                            if (!IsGlass(c)) continue;
+                            float sheen = (c.r + c.g + c.b) / meanShade;
+                            outPx[y * w + x] = (Color32)new Color(Mathf.Clamp01(night.r * sheen),
+                                                                  Mathf.Clamp01(night.g * sheen),
+                                                                  Mathf.Clamp01(night.b * sheen), 1f);
+                        }
+                    output.SetPixels32(outPx);
+                    output.Apply(false);
+                    File.WriteAllBytes(Path.Combine(Directory.GetCurrentDirectory(), NightGlassPath),
+                                       output.EncodeToPNG());
+                }
+                finally { Object.DestroyImmediate(output); }
+                AssetDatabase.ImportAsset(NightGlassPath, ImportAssetOptions.ForceUpdate);
+                return found;
+            }
+            finally { Object.DestroyImmediate(source); }
         }
 
         /// <summary>The front: the board and its two lamps on the wall above the porch hood, the lit windows

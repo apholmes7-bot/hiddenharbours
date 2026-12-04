@@ -1,0 +1,650 @@
+fileFormatVersion: 2
+guid: 62439064742949845a1e2cf144ea21e0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8823837322557657165
+    second: InteriorNightGlass_stPetersTavern_0
+  - first:
+      213: 5326292165024251729
+    second: InteriorNightGlass_stPetersTavern_1
+  - first:
+      213: -7905509138885774016
+    second: InteriorNightGlass_stPetersTavern_2
+  - first:
+      213: 9139348703534660359
+    second: InteriorNightGlass_stPetersTavern_3
+  - first:
+      213: -6616104475864465094
+    second: InteriorNightGlass_stPetersTavern_4
+  - first:
+      213: 7172087978068159884
+    second: InteriorNightGlass_stPetersTavern_5
+  - first:
+      213: 5158329804180610058
+    second: InteriorNightGlass_stPetersTavern_6
+  - first:
+      213: -3649857100971060971
+    second: InteriorNightGlass_stPetersTavern_7
+  - first:
+      213: 3467449576481343798
+    second: InteriorNightGlass_stPetersTavern_8
+  - first:
+      213: 4932077222672269220
+    second: InteriorNightGlass_stPetersTavern_9
+  - first:
+      213: -4952594944657199584
+    second: InteriorNightGlass_stPetersTavern_10
+  - first:
+      213: -3840428632763338357
+    second: InteriorNightGlass_stPetersTavern_11
+  - first:
+      213: 2221659333893621747
+    second: InteriorNightGlass_stPetersTavern_12
+  - first:
+      213: 5040380961707186028
+    second: InteriorNightGlass_stPetersTavern_13
+  - first:
+      213: -8854246186951538443
+    second: InteriorNightGlass_stPetersTavern_14
+  - first:
+      213: -3764030610046279987
+    second: InteriorNightGlass_stPetersTavern_15
+  - first:
+      213: 3834726673024095887
+    second: InteriorNightGlass_stPetersTavern_16
+  - first:
+      213: -2963753261798969628
+    second: InteriorNightGlass_stPetersTavern_17
+  - first:
+      213: 7730537990748025025
+    second: InteriorNightGlass_stPetersTavern_18
+  - first:
+      213: 6572840040434142527
+    second: InteriorNightGlass_stPetersTavern_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.38650307}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: InteriorNightGlass_stPetersTavern_0
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 237
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4012ee4b41947a70800000000000000
+      internalID: 8823837322557657165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteriorNightGlass_stPetersTavern_1
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 222
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15f7732118acae940800000000000000
+      internalID: 5326292165024251729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteriorNightGlass_stPetersTavern_2
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 237
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 045fb18c25df94290800000000000000
+      internalID: -7905509138885774016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteriorNightGlass_stPetersTavern_3
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 222
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70b3c98393d75de70800000000000000
+      internalID: 9139348703534660359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteriorNightGlass_stPetersTavern_4
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 237
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a310a376800ee24a0800000000000000
+      internalID: -6616104475864465094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteriorNightGlass_stPetersTavern_5
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 222
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8d2a964400688360800000000000000
+      internalID: 7172087978068159884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteriorNightGlass_stPetersTavern_6
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 237
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0cde7c70a1169740800000000000000
+      internalID: 5158329804180610058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteriorNightGlass_stPetersTavern_7
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 222
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 511deafed4a195dc0800000000000000
+      internalID: -3649857100971060971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteriorNightGlass_stPetersTavern_8
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 237
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 639cfbab40bde1030800000000000000
+      internalID: 3467449576481343798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteriorNightGlass_stPetersTavern_9
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 222
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4affc2e4a12427440800000000000000
+      internalID: 4932077222672269220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteriorNightGlass_stPetersTavern_10
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 237
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02eef474329d44bb0800000000000000
+      internalID: -4952594944657199584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteriorNightGlass_stPetersTavern_11
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 222
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b81f6e6818e04bac0800000000000000
+      internalID: -3840428632763338357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteriorNightGlass_stPetersTavern_12
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 237
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f709a0b46be4de10800000000000000
+      internalID: 2221659333893621747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteriorNightGlass_stPetersTavern_13
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 222
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c67d23397c703f540800000000000000
+      internalID: 5040380961707186028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteriorNightGlass_stPetersTavern_14
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 237
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f885e831066f1580800000000000000
+      internalID: -8854246186951538443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteriorNightGlass_stPetersTavern_15
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 222
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dce9e745a1a73cbc0800000000000000
+      internalID: -3764030610046279987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteriorNightGlass_stPetersTavern_16
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 237
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f861154879fa73530800000000000000
+      internalID: 3834726673024095887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteriorNightGlass_stPetersTavern_17
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 222
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ee219c6c12aed6d0800000000000000
+      internalID: -2963753261798969628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteriorNightGlass_stPetersTavern_18
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 237
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c0b23d2853684b60800000000000000
+      internalID: 7730537990748025025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteriorNightGlass_stPetersTavern_19
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 222
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3d8a8f313b673b50800000000000000
+      internalID: 6572840040434142527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      InteriorNightGlass_stPetersTavern_0: 8823837322557657165
+      InteriorNightGlass_stPetersTavern_1: 5326292165024251729
+      InteriorNightGlass_stPetersTavern_10: -4952594944657199584
+      InteriorNightGlass_stPetersTavern_11: -3840428632763338357
+      InteriorNightGlass_stPetersTavern_12: 2221659333893621747
+      InteriorNightGlass_stPetersTavern_13: 5040380961707186028
+      InteriorNightGlass_stPetersTavern_14: -8854246186951538443
+      InteriorNightGlass_stPetersTavern_15: -3764030610046279987
+      InteriorNightGlass_stPetersTavern_16: 3834726673024095887
+      InteriorNightGlass_stPetersTavern_17: -2963753261798969628
+      InteriorNightGlass_stPetersTavern_18: 7730537990748025025
+      InteriorNightGlass_stPetersTavern_19: 6572840040434142527
+      InteriorNightGlass_stPetersTavern_2: -7905509138885774016
+      InteriorNightGlass_stPetersTavern_3: 9139348703534660359
+      InteriorNightGlass_stPetersTavern_4: -6616104475864465094
+      InteriorNightGlass_stPetersTavern_5: 7172087978068159884
+      InteriorNightGlass_stPetersTavern_6: 5158329804180610058
+      InteriorNightGlass_stPetersTavern_7: -3649857100971060971
+      InteriorNightGlass_stPetersTavern_8: 3467449576481343798
+      InteriorNightGlass_stPetersTavern_9: 4932077222672269220
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -21,8 +21,9 @@ MonoBehaviour:
   LampsLitFromHour: 20.5
   LampGlowIntensityScale: 0.3
   LampGlowReachMetres: 6
-  FrontLampGlowIntensityScale: 3
-  FrontLampGlowReachMetres: 6
+  FrontLampGlowIntensityScale: 1.2
+  FrontLampGlowReachMetres: 7
+  NightGlassColour: {r: 0.08, g: 0.1, b: 0.14, a: 1}
   KeeperStaffed: 0
   Keeper: {fileID: 0}
   Why: 'The village tavern on the road west of the green (owner 2026-12-03): open
