@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f54899a1b1f36945962af0d3e6db371, type: 3}
+  m_Name: PropPiece_YardLane_gravelPadNS
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.PropPieceDef
+  Id: proppiece.yard_gravel_pad_ns
+  DisplayName: Gravel parking pad
+  Layer: floor
+  Sprites:
+  - {fileID: -2343611041233120145, guid: 466b98715a8b1d22156814aca8e749ec, type: 3}
+  DirectionStepDegrees: 0
+  PlanLengthMetres: 0
+  HeightMetres: 0
+  RunColliderThicknessMetres: 0
+  Colliders: []
+  CastsShadow: 0
