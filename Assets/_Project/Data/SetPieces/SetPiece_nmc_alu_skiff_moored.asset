@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01b51978faec4dbb8e54e23107a97ef5, type: 3}
+  m_Name: SetPiece_nmc_alu_skiff_moored
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SetPieceDef
+  Id: prop.nmc_alu_skiff_moored
+  DisplayName: 'An aluminium skiff with a small outboard, moored'
+  RigKey: ssAluSkiff
+  SceneId: ''
+  BakedOptionsJson: '{"state":"moored"}'
+  Layer: raised
+  Walk: behind
+  Mount: ground
+  BoundsMin: {x: -0.84, y: -2.15, z: 0}
+  BoundsMax: {x: 0.84, y: 2.15, z: 1.322}
+  Frames: []
+  CellSize: {x: 0, y: 0}
+  PixelsPerMetre: 32
+  ElevationDeg: 40
+  BakedLit: 0
+  Colliders: []
+  Anchors:
+  - Name: foot
+    Position: {x: 0, y: 0, z: 0}
+  Path: []
+  TideMarks: []
+  Words: []
+  HasLight: 0
+  Light:
+    Emitters: []
+    When: ''
+  IsAnimated: 0
+  GameplayJson: '{"schema":"hidden-harbours/nmc-street-and-shore@1/piece","defType":"SetPieceDef","id":"prop.nmc_alu_skiff_moored","name":"An aluminium skiff with a small outboard, moored","kind":"ssAluSkiff","options":{"state":"moored"},"group":"Boats","state":"moored","sizeM":{"w":1.68,"l":4.3,"h":1.322},"foot":"the middle of the hull on the waterline (the water surface, z 0); the hull under it is left out","footprintM":[-0.84,0.84,-2.15,2.15],"footprintFrame":"plan metres [e0, e1, n0, n1] (e east, n north) with the piece facing south; turn it with the facing","sortPointM":[0,0],"boundsM":{"min":[-0.84,-2.15,0],"max":[0.84,2.15,1.322]},"anchorsM":{"foot":[0,0,0]},"lights":[],"sprites":[{"facing":"n","bearingDeg":0,"rigDir":0,"setPieceFrame":0,"sprite":"Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_alu_skiff_moored_n.png","guid":"f6c8a1d6f18622d322a59205915a7222","w":54,"h":116,"pivotPx":[27,67]},{"facing":"e","bearingDeg":90,"rigDir":6,"setPieceFrame":2,"sprite":"Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_alu_skiff_moored_e.png","guid":"0e1cc3c6ac6d1e54d79a0c8871085036","w":149,"h":40,"pivotPx":[80,27]},{"facing":"s","bearingDeg":180,"rigDir":4,"setPieceFrame":4,"sprite":"Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_alu_skiff_moored_s.png","guid":"cbbf932a9d1f5763888b64c3d6d3a62a","w":54,"h":110,"pivotPx":[27,70]},{"facing":"w","bearingDeg":270,"rigDir":2,"setPieceFrame":6,"sprite":"Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_alu_skiff_moored_w.png","guid":"03b9cdf4372aad29891d65265fb4a4da","w":149,"h":40,"pivotPx":[69,27]}]}'
+  State: 'moored'
+  Variants: []
+  HasVendor: 0

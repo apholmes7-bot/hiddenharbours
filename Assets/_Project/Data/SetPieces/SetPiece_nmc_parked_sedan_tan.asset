@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01b51978faec4dbb8e54e23107a97ef5, type: 3}
+  m_Name: SetPiece_nmc_parked_sedan_tan
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SetPieceDef
+  Id: prop.nmc_parked_sedan_tan
+  DisplayName: 'A four door sedan, parked (tan)'
+  RigKey: ssSedan
+  SceneId: ''
+  BakedOptionsJson: '{"paint":"ssTan"}'
+  Layer: raised
+  Walk: behind
+  Mount: ground
+  BoundsMin: {x: -0.9, y: -2.3, z: 0}
+  BoundsMax: {x: 0.9, y: 2.3, z: 1.44}
+  Frames: []
+  CellSize: {x: 0, y: 0}
+  PixelsPerMetre: 32
+  ElevationDeg: 40
+  BakedLit: 0
+  Colliders: []
+  Anchors:
+  - Name: foot
+    Position: {x: 0, y: 0, z: 0}
+  Path: []
+  TideMarks: []
+  Words: []
+  HasLight: 0
+  Light:
+    Emitters: []
+    When: ''
+  IsAnimated: 0
+  GameplayJson: '{"schema":"hidden-harbours/nmc-street-and-shore@1/piece","defType":"SetPieceDef","id":"prop.nmc_parked_sedan_tan","name":"A four door sedan, parked (tan)","kind":"ssSedan","options":{"paint":"ssTan"},"group":"Vehicles","sizeM":{"w":1.8,"l":4.6,"h":1.44},"foot":"the ground under the middle of the body (the plan centre of the four tyres, z 0)","footprintM":[-0.9,0.9,-2.3,2.3],"footprintFrame":"plan metres [e0, e1, n0, n1] (e east, n north) with the piece facing south; turn it with the facing","sortPointM":[0,0],"boundsM":{"min":[-0.9,-2.3,0],"max":[0.9,2.3,1.44]},"anchorsM":{"foot":[0,0,0]},"lights":[],"sprites":[{"facing":"n","bearingDeg":0,"rigDir":0,"setPieceFrame":0,"sprite":"Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_sedan_tan_n.png","guid":"60f077de72fdd188312780356e6f63e9","w":64,"h":110,"pivotPx":[32,67]},{"facing":"e","bearingDeg":90,"rigDir":6,"setPieceFrame":2,"sprite":"Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_sedan_tan_e.png","guid":"4c4f6a189026cce635117701f472dbf5","w":150,"h":68,"pivotPx":[75,50]},{"facing":"s","bearingDeg":180,"rigDir":4,"setPieceFrame":4,"sprite":"Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_sedan_tan_s.png","guid":"ba1cfa91961bacabb67357c30e747da4","w":64,"h":113,"pivotPx":[32,70]},{"facing":"w","bearingDeg":270,"rigDir":2,"setPieceFrame":6,"sprite":"Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_sedan_tan_w.png","guid":"435e0805fd24c9b43b7d929ead351355","w":150,"h":68,"pivotPx":[75,50]}]}'
+  State: ''
+  Variants: []
+  HasVendor: 0

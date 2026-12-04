@@ -71,7 +71,7 @@ function defAsset(p, g, assetName) {
   return ['%YAML 1.1', '%TAG !u! tag:unity3d.com,2011:', '--- !u!114 &11400000', 'MonoBehaviour:', '  m_ObjectHideFlags: 0', '  m_CorrespondingSourceObject: {fileID: 0}',
     '  m_PrefabInstance: {fileID: 0}', '  m_PrefabAsset: {fileID: 0}', '  m_GameObject: {fileID: 0}', '  m_Enabled: 1', '  m_EditorHideFlags: 0',
     '  m_Script: {fileID: 11500000, guid: ' + SETPIECE_SCRIPT + ', type: 3}', '  m_Name: ' + assetName, '  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SetPieceDef',
-    '  Id: ' + p.id, '  DisplayName: ' + q(p.label), '  RigKey: ' + p.kind, "  SceneId: ''", '  BakedOptionsJson: ' + q(JSON.stringify(p.o)), '  Layer: ' + p.layer, '  Walk: ' + p.walk,
+    '  Id: ' + p.id, '  DisplayName: ' + q(p.label.replace(/\u2019/g, "'")), '  RigKey: ' + p.kind, "  SceneId: ''", '  BakedOptionsJson: ' + q(JSON.stringify(p.o)), '  Layer: ' + p.layer, '  Walk: ' + p.walk,
     '  Mount: ground', '  BoundsMin: ' + v3(g.boundsM.min), '  BoundsMax: ' + v3(g.boundsM.max), '  Frames: []', '  CellSize: {x: 0, y: 0}', '  PixelsPerMetre: ' + PPU,
     '  ElevationDeg: ' + ELEV, '  BakedLit: 0', '  Colliders: []', '  Anchors:', ...anchors, '  Path: []', '  TideMarks: []', '  Words: []', '  HasLight: 0', '  Light:',
     '    Emitters: []', "    When: ''", '  IsAnimated: 0', '  GameplayJson: ' + q(ascii(JSON.stringify(g))), '  State: ' + q(p.state || ''), '  Variants: []', '  HasVendor: 0', ''].join('\n'); }
@@ -112,7 +112,7 @@ function bake(outRoot, log) {
     // the row and its identity
     const assetName = 'SetPiece_' + p.name, arel = DATA + '/' + assetName + '.asset', ag = guid(arel), gj = Object.assign({ schema: SCHEMA + '/piece', defType: 'SetPieceDef' }, entry);
     put(arel, defAsset(p, Object.assign({}, gj, { anchorsM: g.anchorsM, boundsM: g.boundsM }), assetName));
-    put(arel + '.meta', M.assetMeta(ag, 'Street and shore pieces: metadata row; sprites baked beside it in the manifest, frames not wired'));
+    put(arel + '.meta', M.assetMeta(ag, 'Street and shore pieces metadata row; sprites in StreetAndShore.bake.json, frames not wired'));
     const frel = FIX + '/' + ag + '.json'; put(frel, JSON.stringify({ Type: DEF_TYPE, Guid: ag, Id: p.id }, null, 2) + '\n'); put(frel + '.meta', M.textMeta(guid(frel)));
   }
   // the Falls' water

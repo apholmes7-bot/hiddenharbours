@@ -1,0 +1,8 @@
+fileFormatVersion: 2
+guid: 5072f389cdbd5d8ae86fcfc3cb3a8123
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: Street and shore pieces metadata row; sprites in StreetAndShore.bake.json, frames not wired
+  assetBundleName:
+  assetBundleVariant:
