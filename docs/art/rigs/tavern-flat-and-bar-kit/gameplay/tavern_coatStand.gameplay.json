@@ -1,0 +1,323 @@
+{
+  "schema": "hidden-harbours/tavern-furniture-piece@1",
+  "generatedBy": "TavernFurniture 1.0.0",
+  "key": "coatStand",
+  "id": "prop.tavern_coat_stand",
+  "name": "Coat stand with an oilskin",
+  "defType": "SetPieceDef",
+  "scene": "",
+  "group": "flat",
+  "units": "metres. Plan: e east, n north, z up, the show face south at dir 4. Piece frame (bounds, colliders, points): (-e, -n, z), +x right, +y the show face, +z up.",
+  "size": {
+    "w": 0.5,
+    "d": 0.5,
+    "h": 1.96,
+    "px": {
+      "w": 16,
+      "d": 16
+    },
+    "note": "A piece is its metres x 32 pixels across at dir 4 (32 px/m, scale 1)."
+  },
+  "foot": {
+    "e": [
+      -0.25,
+      0.25
+    ],
+    "n": [
+      -0.25,
+      0.25
+    ]
+  },
+  "bounds": {
+    "x": [
+      -0.23,
+      0.23
+    ],
+    "y": [
+      -0.186,
+      0.222
+    ],
+    "z": [
+      -0.005,
+      1.94
+    ]
+  },
+  "layer": "raised",
+  "walk": "solid",
+  "mount": "ground",
+  "wall": null,
+  "hang": null,
+  "hangZ": null,
+  "anchor": {
+    "kind": "floor contact",
+    "z": 0,
+    "note": "The pivot is the floor centre of the footprint."
+  },
+  "sort": {
+    "layer": "raised",
+    "rule": "y-sorted with figures on its front edge, the footprint's show-face side",
+    "frontY": 0.25
+  },
+  "colliders": [
+    {
+      "type": "polygon",
+      "blocks": "walk",
+      "pts": [
+        [
+          0.25,
+          0.25
+        ],
+        [
+          -0.25,
+          0.25
+        ],
+        [
+          -0.25,
+          -0.25
+        ],
+        [
+          0.25,
+          -0.25
+        ]
+      ]
+    }
+  ],
+  "points": {
+    "hooks": [
+      0,
+      0,
+      1.74
+    ]
+  },
+  "light": null,
+  "facings": [
+    {
+      "dir": 0,
+      "showFaces": "N",
+      "bearingDeg": 0,
+      "cameraSees": "its back"
+    },
+    {
+      "dir": 7,
+      "showFaces": "NE",
+      "bearingDeg": 45,
+      "cameraSees": "its back, at a diagonal"
+    },
+    {
+      "dir": 6,
+      "showFaces": "E",
+      "bearingDeg": 90,
+      "cameraSees": "its side (the show face to the east)"
+    },
+    {
+      "dir": 5,
+      "showFaces": "SE",
+      "bearingDeg": 135,
+      "cameraSees": "the show face, at a diagonal"
+    },
+    {
+      "dir": 4,
+      "showFaces": "S",
+      "bearingDeg": 180,
+      "cameraSees": "the show face"
+    },
+    {
+      "dir": 3,
+      "showFaces": "SW",
+      "bearingDeg": 225,
+      "cameraSees": "the show face, at a diagonal"
+    },
+    {
+      "dir": 2,
+      "showFaces": "W",
+      "bearingDeg": 270,
+      "cameraSees": "its side (the show face to the west)"
+    },
+    {
+      "dir": 1,
+      "showFaces": "NW",
+      "bearingDeg": 315,
+      "cameraSees": "its back, at a diagonal"
+    }
+  ],
+  "cells": [
+    {
+      "dir": 0,
+      "w": 29,
+      "h": 68,
+      "pivot": [
+        14,
+        56
+      ]
+    },
+    {
+      "dir": 7,
+      "w": 32,
+      "h": 69,
+      "pivot": [
+        14,
+        56
+      ]
+    },
+    {
+      "dir": 6,
+      "w": 28,
+      "h": 68,
+      "pivot": [
+        12,
+        56
+      ]
+    },
+    {
+      "dir": 5,
+      "w": 32,
+      "h": 69,
+      "pivot": [
+        14,
+        56
+      ]
+    },
+    {
+      "dir": 4,
+      "w": 29,
+      "h": 68,
+      "pivot": [
+        14,
+        56
+      ]
+    },
+    {
+      "dir": 3,
+      "w": 32,
+      "h": 69,
+      "pivot": [
+        16,
+        56
+      ]
+    },
+    {
+      "dir": 2,
+      "w": 28,
+      "h": 68,
+      "pivot": [
+        14,
+        56
+      ]
+    },
+    {
+      "dir": 1,
+      "w": 32,
+      "h": 69,
+      "pivot": [
+        16,
+        56
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "SetPiece_tavern_coatStand.png",
+    "cell": [
+      20,
+      56
+    ],
+    "frames": [
+      {
+        "frame": 0,
+        "dir": 0,
+        "pivot": [
+          10,
+          50
+        ],
+        "crop": [
+          4,
+          6
+        ]
+      },
+      {
+        "frame": 1,
+        "dir": 7,
+        "pivot": [
+          9,
+          50
+        ],
+        "crop": [
+          5,
+          6
+        ]
+      },
+      {
+        "frame": 2,
+        "dir": 6,
+        "pivot": [
+          9,
+          50
+        ],
+        "crop": [
+          3,
+          6
+        ]
+      },
+      {
+        "frame": 3,
+        "dir": 5,
+        "pivot": [
+          9,
+          50
+        ],
+        "crop": [
+          5,
+          6
+        ]
+      },
+      {
+        "frame": 4,
+        "dir": 4,
+        "pivot": [
+          10,
+          50
+        ],
+        "crop": [
+          4,
+          6
+        ]
+      },
+      {
+        "frame": 5,
+        "dir": 3,
+        "pivot": [
+          11,
+          50
+        ],
+        "crop": [
+          5,
+          6
+        ]
+      },
+      {
+        "frame": 6,
+        "dir": 2,
+        "pivot": [
+          10,
+          50
+        ],
+        "crop": [
+          4,
+          6
+        ]
+      },
+      {
+        "frame": 7,
+        "dir": 1,
+        "pivot": [
+          11,
+          50
+        ],
+        "crop": [
+          5,
+          6
+        ]
+      }
+    ]
+  },
+  "notes": "A walnut stand on four feet; a yellow oilskin hangs on its south hook and a sou’wester sits on top."
+}

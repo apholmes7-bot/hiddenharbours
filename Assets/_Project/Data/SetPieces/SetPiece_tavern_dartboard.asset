@@ -1,0 +1,131 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01b51978faec4dbb8e54e23107a97ef5, type: 3}
+  m_Name: SetPiece_tavern_dartboard
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SetPieceDef
+  Id: prop.tavern_dartboard
+  DisplayName: Dartboard in its cabinet
+  RigKey: dartboard
+  SceneId: 
+  BakedOptionsJson: '{}'
+  Layer: raised
+  Walk: behind
+  Mount: wall
+  BoundsMin: {x: -0.625, y: 0, z: 1.42}
+  BoundsMax: {x: 0.625, y: 0.052, z: 2.04}
+  Frames:
+  - Sprite: {fileID: 1034559298, guid: c3b06087a40810f52096a1bc0b60d60b, type: 3}
+    RigDir: 0
+    ShowFaces: 'N'
+    BearingDeg: 0
+    CameraSees: its back
+    NativeSize: {x: 54, y: 31}
+    NativePivot: {x: 26, y: 8}
+    Crop: {x: 5, y: -6}
+    Pivot: {x: 21, y: 14}
+  - Sprite: {fileID: 873353144, guid: c3b06087a40810f52096a1bc0b60d60b, type: 3}
+    RigDir: 7
+    ShowFaces: NE
+    BearingDeg: 45
+    CameraSees: its back, at a diagonal
+    NativeSize: {x: 43, y: 48}
+    NativePivot: {x: 21, y: 16}
+    Crop: {x: 1, y: 2}
+    Pivot: {x: 20, y: 14}
+  - Sprite: {fileID: 2096354334, guid: c3b06087a40810f52096a1bc0b60d60b, type: 3}
+    RigDir: 6
+    ShowFaces: E
+    BearingDeg: 90
+    CameraSees: its side (the show face to the east)
+    NativeSize: {x: 16, y: 55}
+    NativePivot: {x: 7, y: 19}
+    Crop: {x: -13, y: 5}
+    Pivot: {x: 20, y: 14}
+  - Sprite: {fileID: 57894760, guid: c3b06087a40810f52096a1bc0b60d60b, type: 3}
+    RigDir: 5
+    ShowFaces: SE
+    BearingDeg: 135
+    CameraSees: the show face, at a diagonal
+    NativeSize: {x: 43, y: 48}
+    NativePivot: {x: 21, y: 16}
+    Crop: {x: 1, y: 3}
+    Pivot: {x: 20, y: 13}
+  - Sprite: {fileID: -564463791, guid: c3b06087a40810f52096a1bc0b60d60b, type: 3}
+    RigDir: 4
+    ShowFaces: S
+    BearingDeg: 180
+    CameraSees: the show face
+    NativeSize: {x: 54, y: 31}
+    NativePivot: {x: 26, y: 7}
+    Crop: {x: 5, y: -7}
+    Pivot: {x: 21, y: 14}
+  - Sprite: {fileID: -1735120322, guid: c3b06087a40810f52096a1bc0b60d60b, type: 3}
+    RigDir: 3
+    ShowFaces: SW
+    BearingDeg: 225
+    CameraSees: the show face, at a diagonal
+    NativeSize: {x: 43, y: 48}
+    NativePivot: {x: 21, y: 16}
+    Crop: {x: 0, y: 3}
+    Pivot: {x: 21, y: 13}
+  - Sprite: {fileID: 1266044928, guid: c3b06087a40810f52096a1bc0b60d60b, type: 3}
+    RigDir: 2
+    ShowFaces: W
+    BearingDeg: 270
+    CameraSees: its side (the show face to the west)
+    NativeSize: {x: 16, y: 55}
+    NativePivot: {x: 8, y: 19}
+    Crop: {x: -13, y: 5}
+    Pivot: {x: 21, y: 14}
+  - Sprite: {fileID: 1591994948, guid: c3b06087a40810f52096a1bc0b60d60b, type: 3}
+    RigDir: 1
+    ShowFaces: NW
+    BearingDeg: 315
+    CameraSees: its back, at a diagonal
+    NativeSize: {x: 43, y: 48}
+    NativePivot: {x: 21, y: 16}
+    Crop: {x: 0, y: 2}
+    Pivot: {x: 21, y: 14}
+  CellSize: {x: 42, y: 43}
+  PixelsPerMetre: 32
+  ElevationDeg: 40
+  BakedLit: 0
+  Colliders: []
+  Anchors:
+  - Name: bull
+    Position: {x: 0, y: 0.054, z: 1.73}
+  - Name: hang
+    Position: {x: 0, y: 0, z: 2.04}
+  - Name: oche
+    Position: {x: 0, y: 2.424, z: 0}
+  Path: []
+  TideMarks: []
+  Words: []
+  HasLight: 0
+  Light:
+    Emitters: []
+    When: 
+  IsAnimated: 0
+  Animated:
+    Part: 
+    Input: 
+    Steps: 0
+    BakedAtDeg: 0
+    RigDir: 0
+    Headings: []
+  GameplayJson: '{"schema":"hidden-harbours/tavern-furniture-piece@1","generatedBy":"TavernFurniture 1.0.0","key":"dartboard","id":"prop.tavern_dartboard","name":"Dartboard in its cabinet","defType":"SetPieceDef","scene":"","group":"bar","units":"metres. Plan: e east, n north, z up, the show face south at dir 4. Piece frame (bounds, colliders, points): (-e, -n, z), +x right, +y the show face, +z up.","size":{"w":1.25,"d":0.05,"h":2.04,"px":{"w":40,"d":2},"note":"A piece is its metres x 32 pixels across at dir 4 (32 px/m, scale 1)."},"foot":{"e":[-0.625,0.625],"n":[-0.05,0]},"bounds":{"x":[-0.625,0.625],"y":[0,0.052],"z":[1.42,2.04]},"layer":"raised","walk":"behind","mount":"wall","wall":"north","hang":2.04,"hangZ":2.04,"anchor":{"kind":"hanging point","z":2.04,"note":"The pivot is the hook on the wall, 2.04 m above the floor point at the wall''s foot (the design height 2.04 m, snapped to a whole pixel). The wall plane is the piece''s back."},"sort":{"layer":"raised","rule":"with the wall it hangs on: behind every figure in the room, over the wall''s own tiles"},"colliders":[],"points":{"bull":[0,0.054,1.73],"hang":[0,0,2.04],"oche":[0,2.424,0]},"light":null,"facings":[{"dir":0,"showFaces":"N","bearingDeg":0,"cameraSees":"its back"},{"dir":7,"showFaces":"NE","bearingDeg":45,"cameraSees":"its back, at a diagonal"},{"dir":6,"showFaces":"E","bearingDeg":90,"cameraSees":"its side (the show face to the east)"},{"dir":5,"showFaces":"SE","bearingDeg":135,"cameraSees":"the show face, at a diagonal"},{"dir":4,"showFaces":"S","bearingDeg":180,"cameraSees":"the show face"},{"dir":3,"showFaces":"SW","bearingDeg":225,"cameraSees":"the show face, at a diagonal"},{"dir":2,"showFaces":"W","bearingDeg":270,"cameraSees":"its side (the show face to the west)"},{"dir":1,"showFaces":"NW","bearingDeg":315,"cameraSees":"its back, at a diagonal"}],"cells":[{"dir":0,"w":54,"h":31,"pivot":[26,8]},{"dir":7,"w":43,"h":48,"pivot":[21,16]},{"dir":6,"w":16,"h":55,"pivot":[7,19]},{"dir":5,"w":43,"h":48,"pivot":[21,16]},{"dir":4,"w":54,"h":31,"pivot":[26,7]},{"dir":3,"w":43,"h":48,"pivot":[21,16]},{"dir":2,"w":16,"h":55,"pivot":[8,19]},{"dir":1,"w":43,"h":48,"pivot":[21,16]}],"sheet":{"file":"SetPiece_tavern_dartboard.png","cell":[42,43],"frames":[{"frame":0,"dir":0,"pivot":[21,14],"crop":[5,-6]},{"frame":1,"dir":7,"pivot":[20,14],"crop":[1,2]},{"frame":2,"dir":6,"pivot":[20,14],"crop":[-13,5]},{"frame":3,"dir":5,"pivot":[20,13],"crop":[1,3]},{"frame":4,"dir":4,"pivot":[21,14],"crop":[5,-7]},{"frame":5,"dir":3,"pivot":[21,13],"crop":[0,3]},{"frame":6,"dir":2,"pivot":[21,14],"crop":[-13,5]},{"frame":7,"dir":1,"pivot":[21,14],"crop":[0,2]}]},"notes":"A bristle board in a walnut cabinet with its doors open flat, a chalk score panel inside each. The bull at 1.73 m (regulation). Hangs from the cabinet top centre at 2.04 m. Leave 2.37 m clear in front for the oche."}'
+  State: 
+  Variants: []
+  HasVendor: 0
+  Vendor:
+    Seller: 
+    At: {x: 0, y: 0, z: 0}

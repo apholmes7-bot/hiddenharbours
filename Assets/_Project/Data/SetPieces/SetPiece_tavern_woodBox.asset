@@ -1,0 +1,134 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01b51978faec4dbb8e54e23107a97ef5, type: 3}
+  m_Name: SetPiece_tavern_woodBox
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SetPieceDef
+  Id: prop.tavern_wood_box
+  DisplayName: Wood box
+  RigKey: woodBox
+  SceneId: 
+  BakedOptionsJson: '{}'
+  Layer: raised
+  Walk: solid
+  Mount: ground
+  BoundsMin: {x: -0.35, y: -0.225, z: 0}
+  BoundsMax: {x: 0.35, y: 0.227, z: 0.595}
+  Frames:
+  - Sprite: {fileID: -1785338696, guid: ecf86601675ded00659034ad59f5bd70, type: 3}
+    RigDir: 0
+    ShowFaces: 'N'
+    BearingDeg: 0
+    CameraSees: its back
+    NativeSize: {x: 37, y: 34}
+    NativePivot: {x: 18, y: 22}
+    Crop: {x: 4, y: 3}
+    Pivot: {x: 14, y: 19}
+  - Sprite: {fileID: -1896754964, guid: ecf86601675ded00659034ad59f5bd70, type: 3}
+    RigDir: 7
+    ShowFaces: NE
+    BearingDeg: 45
+    CameraSees: its back, at a diagonal
+    NativeSize: {x: 41, y: 42}
+    NativePivot: {x: 20, y: 25}
+    Crop: {x: 6, y: 6}
+    Pivot: {x: 14, y: 19}
+  - Sprite: {fileID: -1438348466, guid: ecf86601675ded00659034ad59f5bd70, type: 3}
+    RigDir: 6
+    ShowFaces: E
+    BearingDeg: 90
+    CameraSees: its side (the show face to the east)
+    NativeSize: {x: 29, y: 42}
+    NativePivot: {x: 14, y: 26}
+    Crop: {x: 0, y: 5}
+    Pivot: {x: 14, y: 21}
+  - Sprite: {fileID: 328908379, guid: ecf86601675ded00659034ad59f5bd70, type: 3}
+    RigDir: 5
+    ShowFaces: SE
+    BearingDeg: 135
+    CameraSees: the show face, at a diagonal
+    NativeSize: {x: 41, y: 43}
+    NativePivot: {x: 20, y: 26}
+    Crop: {x: 6, y: 6}
+    Pivot: {x: 14, y: 20}
+  - Sprite: {fileID: 430749814, guid: ecf86601675ded00659034ad59f5bd70, type: 3}
+    RigDir: 4
+    ShowFaces: S
+    BearingDeg: 180
+    CameraSees: the show face
+    NativeSize: {x: 37, y: 35}
+    NativePivot: {x: 18, y: 22}
+    Crop: {x: 4, y: 2}
+    Pivot: {x: 14, y: 20}
+  - Sprite: {fileID: -646338746, guid: ecf86601675ded00659034ad59f5bd70, type: 3}
+    RigDir: 3
+    ShowFaces: SW
+    BearingDeg: 225
+    CameraSees: the show face, at a diagonal
+    NativeSize: {x: 41, y: 43}
+    NativePivot: {x: 20, y: 26}
+    Crop: {x: 6, y: 6}
+    Pivot: {x: 14, y: 20}
+  - Sprite: {fileID: -2103971731, guid: ecf86601675ded00659034ad59f5bd70, type: 3}
+    RigDir: 2
+    ShowFaces: W
+    BearingDeg: 270
+    CameraSees: its side (the show face to the west)
+    NativeSize: {x: 29, y: 42}
+    NativePivot: {x: 14, y: 26}
+    Crop: {x: 0, y: 5}
+    Pivot: {x: 14, y: 21}
+  - Sprite: {fileID: 547029942, guid: ecf86601675ded00659034ad59f5bd70, type: 3}
+    RigDir: 1
+    ShowFaces: NW
+    BearingDeg: 315
+    CameraSees: its back, at a diagonal
+    NativeSize: {x: 41, y: 42}
+    NativePivot: {x: 20, y: 25}
+    Crop: {x: 6, y: 6}
+    Pivot: {x: 14, y: 19}
+  CellSize: {x: 28, y: 29}
+  PixelsPerMetre: 32
+  ElevationDeg: 40
+  BakedLit: 0
+  Colliders:
+  - Type: polygon
+    Blocks: walk
+    Points:
+    - {x: 0.35, y: 0.225}
+    - {x: -0.35, y: 0.225}
+    - {x: -0.35, y: -0.225}
+    - {x: 0.35, y: -0.225}
+  Anchors:
+  - Name: interact
+    Position: {x: 0, y: 0.65, z: 0}
+  Path: []
+  TideMarks: []
+  Words: []
+  HasLight: 0
+  Light:
+    Emitters: []
+    When: 
+  IsAnimated: 0
+  Animated:
+    Part: 
+    Input: 
+    Steps: 0
+    BakedAtDeg: 0
+    RigDir: 0
+    Headings: []
+  GameplayJson: '{"schema":"hidden-harbours/tavern-furniture-piece@1","generatedBy":"TavernFurniture 1.0.0","key":"woodBox","id":"prop.tavern_wood_box","name":"Wood box","defType":"SetPieceDef","scene":"","group":"flat","units":"metres. Plan: e east, n north, z up, the show face south at dir 4. Piece frame (bounds, colliders, points): (-e, -n, z), +x right, +y the show face, +z up.","size":{"w":0.7,"d":0.45,"h":0.62,"px":{"w":22,"d":14},"note":"A piece is its metres x 32 pixels across at dir 4 (32 px/m, scale 1)."},"foot":{"e":[-0.35,0.35],"n":[-0.225,0.225]},"bounds":{"x":[-0.35,0.35],"y":[-0.225,0.227],"z":[0,0.595]},"layer":"raised","walk":"solid","mount":"ground","wall":null,"hang":null,"hangZ":null,"anchor":{"kind":"floor contact","z":0,"note":"The pivot is the floor centre of the footprint."},"sort":{"layer":"raised","rule":"y-sorted with figures on its front edge, the footprint''s show-face side","frontY":0.225},"colliders":[{"type":"polygon","blocks":"walk","pts":[[0.35,0.225],[-0.35,0.225],[-0.35,-0.225],[0.35,-0.225]]}],"points":{"interact":[0,0.65,0]},"light":null,"facings":[{"dir":0,"showFaces":"N","bearingDeg":0,"cameraSees":"its back"},{"dir":7,"showFaces":"NE","bearingDeg":45,"cameraSees":"its back, at a diagonal"},{"dir":6,"showFaces":"E","bearingDeg":90,"cameraSees":"its side (the show face to the east)"},{"dir":5,"showFaces":"SE","bearingDeg":135,"cameraSees":"the show face, at a diagonal"},{"dir":4,"showFaces":"S","bearingDeg":180,"cameraSees":"the show face"},{"dir":3,"showFaces":"SW","bearingDeg":225,"cameraSees":"the show face, at a diagonal"},{"dir":2,"showFaces":"W","bearingDeg":270,"cameraSees":"its side (the show face to the west)"},{"dir":1,"showFaces":"NW","bearingDeg":315,"cameraSees":"its back, at a diagonal"}],"cells":[{"dir":0,"w":37,"h":34,"pivot":[18,22]},{"dir":7,"w":41,"h":42,"pivot":[20,25]},{"dir":6,"w":29,"h":42,"pivot":[14,26]},{"dir":5,"w":41,"h":43,"pivot":[20,26]},{"dir":4,"w":37,"h":35,"pivot":[18,22]},{"dir":3,"w":41,"h":43,"pivot":[20,26]},{"dir":2,"w":29,"h":42,"pivot":[14,26]},{"dir":1,"w":41,"h":42,"pivot":[20,25]}],"sheet":{"file":"SetPiece_tavern_woodBox.png","cell":[28,29],"frames":[{"frame":0,"dir":0,"pivot":[14,19],"crop":[4,3]},{"frame":1,"dir":7,"pivot":[14,19],"crop":[6,6]},{"frame":2,"dir":6,"pivot":[14,21],"crop":[0,5]},{"frame":3,"dir":5,"pivot":[14,20],"crop":[6,6]},{"frame":4,"dir":4,"pivot":[14,20],"crop":[4,2]},{"frame":5,"dir":3,"pivot":[14,20],"crop":[6,6]},{"frame":6,"dir":2,"pivot":[14,21],"crop":[0,5]},{"frame":7,"dir":1,"pivot":[14,19],"crop":[6,6]}]},"notes":"A pine box of split birch and maple, cut ends to the front. Stands beside the stove."}'
+  State: 
+  Variants: []
+  HasVendor: 0
+  Vendor:
+    Seller: 
+    At: {x: 0, y: 0, z: 0}

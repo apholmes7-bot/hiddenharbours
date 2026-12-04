@@ -1,0 +1,134 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01b51978faec4dbb8e54e23107a97ef5, type: 3}
+  m_Name: SetPiece_tavern_coatStand
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SetPieceDef
+  Id: prop.tavern_coat_stand
+  DisplayName: Coat stand with an oilskin
+  RigKey: coatStand
+  SceneId: 
+  BakedOptionsJson: '{}'
+  Layer: raised
+  Walk: solid
+  Mount: ground
+  BoundsMin: {x: -0.23, y: -0.186, z: -0.005}
+  BoundsMax: {x: 0.23, y: 0.222, z: 1.94}
+  Frames:
+  - Sprite: {fileID: -1093822591, guid: d90ea453c5090a6bb62c70b3b2f3e428, type: 3}
+    RigDir: 0
+    ShowFaces: 'N'
+    BearingDeg: 0
+    CameraSees: its back
+    NativeSize: {x: 29, y: 68}
+    NativePivot: {x: 14, y: 56}
+    Crop: {x: 4, y: 6}
+    Pivot: {x: 10, y: 50}
+  - Sprite: {fileID: 1339777308, guid: d90ea453c5090a6bb62c70b3b2f3e428, type: 3}
+    RigDir: 7
+    ShowFaces: NE
+    BearingDeg: 45
+    CameraSees: its back, at a diagonal
+    NativeSize: {x: 32, y: 69}
+    NativePivot: {x: 14, y: 56}
+    Crop: {x: 5, y: 6}
+    Pivot: {x: 9, y: 50}
+  - Sprite: {fileID: 996505094, guid: d90ea453c5090a6bb62c70b3b2f3e428, type: 3}
+    RigDir: 6
+    ShowFaces: E
+    BearingDeg: 90
+    CameraSees: its side (the show face to the east)
+    NativeSize: {x: 28, y: 68}
+    NativePivot: {x: 12, y: 56}
+    Crop: {x: 3, y: 6}
+    Pivot: {x: 9, y: 50}
+  - Sprite: {fileID: -1545733901, guid: d90ea453c5090a6bb62c70b3b2f3e428, type: 3}
+    RigDir: 5
+    ShowFaces: SE
+    BearingDeg: 135
+    CameraSees: the show face, at a diagonal
+    NativeSize: {x: 32, y: 69}
+    NativePivot: {x: 14, y: 56}
+    Crop: {x: 5, y: 6}
+    Pivot: {x: 9, y: 50}
+  - Sprite: {fileID: -1517514989, guid: d90ea453c5090a6bb62c70b3b2f3e428, type: 3}
+    RigDir: 4
+    ShowFaces: S
+    BearingDeg: 180
+    CameraSees: the show face
+    NativeSize: {x: 29, y: 68}
+    NativePivot: {x: 14, y: 56}
+    Crop: {x: 4, y: 6}
+    Pivot: {x: 10, y: 50}
+  - Sprite: {fileID: -662649272, guid: d90ea453c5090a6bb62c70b3b2f3e428, type: 3}
+    RigDir: 3
+    ShowFaces: SW
+    BearingDeg: 225
+    CameraSees: the show face, at a diagonal
+    NativeSize: {x: 32, y: 69}
+    NativePivot: {x: 16, y: 56}
+    Crop: {x: 5, y: 6}
+    Pivot: {x: 11, y: 50}
+  - Sprite: {fileID: -697827100, guid: d90ea453c5090a6bb62c70b3b2f3e428, type: 3}
+    RigDir: 2
+    ShowFaces: W
+    BearingDeg: 270
+    CameraSees: its side (the show face to the west)
+    NativeSize: {x: 28, y: 68}
+    NativePivot: {x: 14, y: 56}
+    Crop: {x: 4, y: 6}
+    Pivot: {x: 10, y: 50}
+  - Sprite: {fileID: 301078421, guid: d90ea453c5090a6bb62c70b3b2f3e428, type: 3}
+    RigDir: 1
+    ShowFaces: NW
+    BearingDeg: 315
+    CameraSees: its back, at a diagonal
+    NativeSize: {x: 32, y: 69}
+    NativePivot: {x: 16, y: 56}
+    Crop: {x: 5, y: 6}
+    Pivot: {x: 11, y: 50}
+  CellSize: {x: 20, y: 56}
+  PixelsPerMetre: 32
+  ElevationDeg: 40
+  BakedLit: 0
+  Colliders:
+  - Type: polygon
+    Blocks: walk
+    Points:
+    - {x: 0.25, y: 0.25}
+    - {x: -0.25, y: 0.25}
+    - {x: -0.25, y: -0.25}
+    - {x: 0.25, y: -0.25}
+  Anchors:
+  - Name: hooks
+    Position: {x: 0, y: 0, z: 1.74}
+  Path: []
+  TideMarks: []
+  Words: []
+  HasLight: 0
+  Light:
+    Emitters: []
+    When: 
+  IsAnimated: 0
+  Animated:
+    Part: 
+    Input: 
+    Steps: 0
+    BakedAtDeg: 0
+    RigDir: 0
+    Headings: []
+  GameplayJson: '{"schema":"hidden-harbours/tavern-furniture-piece@1","generatedBy":"TavernFurniture 1.0.0","key":"coatStand","id":"prop.tavern_coat_stand","name":"Coat stand with an oilskin","defType":"SetPieceDef","scene":"","group":"flat","units":"metres. Plan: e east, n north, z up, the show face south at dir 4. Piece frame (bounds, colliders, points): (-e, -n, z), +x right, +y the show face, +z up.","size":{"w":0.5,"d":0.5,"h":1.96,"px":{"w":16,"d":16},"note":"A piece is its metres x 32 pixels across at dir 4 (32 px/m, scale 1)."},"foot":{"e":[-0.25,0.25],"n":[-0.25,0.25]},"bounds":{"x":[-0.23,0.23],"y":[-0.186,0.222],"z":[-0.005,1.94]},"layer":"raised","walk":"solid","mount":"ground","wall":null,"hang":null,"hangZ":null,"anchor":{"kind":"floor contact","z":0,"note":"The pivot is the floor centre of the footprint."},"sort":{"layer":"raised","rule":"y-sorted with figures on its front edge, the footprint''s show-face side","frontY":0.25},"colliders":[{"type":"polygon","blocks":"walk","pts":[[0.25,0.25],[-0.25,0.25],[-0.25,-0.25],[0.25,-0.25]]}],"points":{"hooks":[0,0,1.74]},"light":null,"facings":[{"dir":0,"showFaces":"N","bearingDeg":0,"cameraSees":"its back"},{"dir":7,"showFaces":"NE","bearingDeg":45,"cameraSees":"its back, at a diagonal"},{"dir":6,"showFaces":"E","bearingDeg":90,"cameraSees":"its side (the show face to the east)"},{"dir":5,"showFaces":"SE","bearingDeg":135,"cameraSees":"the show face, at a diagonal"},{"dir":4,"showFaces":"S","bearingDeg":180,"cameraSees":"the show face"},{"dir":3,"showFaces":"SW","bearingDeg":225,"cameraSees":"the show face, at a diagonal"},{"dir":2,"showFaces":"W","bearingDeg":270,"cameraSees":"its side (the show face to the west)"},{"dir":1,"showFaces":"NW","bearingDeg":315,"cameraSees":"its back, at a diagonal"}],"cells":[{"dir":0,"w":29,"h":68,"pivot":[14,56]},{"dir":7,"w":32,"h":69,"pivot":[14,56]},{"dir":6,"w":28,"h":68,"pivot":[12,56]},{"dir":5,"w":32,"h":69,"pivot":[14,56]},{"dir":4,"w":29,"h":68,"pivot":[14,56]},{"dir":3,"w":32,"h":69,"pivot":[16,56]},{"dir":2,"w":28,"h":68,"pivot":[14,56]},{"dir":1,"w":32,"h":69,"pivot":[16,56]}],"sheet":{"file":"SetPiece_tavern_coatStand.png","cell":[20,56],"frames":[{"frame":0,"dir":0,"pivot":[10,50],"crop":[4,6]},{"frame":1,"dir":7,"pivot":[9,50],"crop":[5,6]},{"frame":2,"dir":6,"pivot":[9,50],"crop":[3,6]},{"frame":3,"dir":5,"pivot":[9,50],"crop":[5,6]},{"frame":4,"dir":4,"pivot":[10,50],"crop":[4,6]},{"frame":5,"dir":3,"pivot":[11,50],"crop":[5,6]},{"frame":6,"dir":2,"pivot":[10,50],"crop":[4,6]},{"frame":7,"dir":1,"pivot":[11,50],"crop":[5,6]}]},"notes":"A walnut stand on four feet; a yellow oilskin hangs on its south hook and a sou’wester sits on top."}'
+  State: 
+  Variants: []
+  HasVendor: 0
+  Vendor:
+    Seller: 
+    At: {x: 0, y: 0, z: 0}

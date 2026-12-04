@@ -1,0 +1,128 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01b51978faec4dbb8e54e23107a97ef5, type: 3}
+  m_Name: SetPiece_tavern_tableLampBrass
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SetPieceDef
+  Id: prop.tavern_table_lamp_brass
+  DisplayName: Table lamp, brass
+  RigKey: tableLampBrass
+  SceneId: 
+  BakedOptionsJson: '{}'
+  Layer: raised
+  Walk: behind
+  Mount: table
+  BoundsMin: {x: -0.135, y: -0.135, z: 0}
+  BoundsMax: {x: 0.135, y: 0.135, z: 0.5}
+  Frames:
+  - Sprite: {fileID: 382616139, guid: 80ea32a2e8e233db23376bde08849b91, type: 3}
+    RigDir: 0
+    ShowFaces: 'N'
+    BearingDeg: 0
+    CameraSees: its back
+    NativeSize: {x: 23, y: 30}
+    NativePivot: {x: 11, y: 20}
+    Crop: {x: 6, y: 5}
+    Pivot: {x: 5, y: 15}
+  - Sprite: {fileID: -348860017, guid: 80ea32a2e8e233db23376bde08849b91, type: 3}
+    RigDir: 7
+    ShowFaces: NE
+    BearingDeg: 45
+    CameraSees: its back, at a diagonal
+    NativeSize: {x: 23, y: 30}
+    NativePivot: {x: 11, y: 20}
+    Crop: {x: 6, y: 5}
+    Pivot: {x: 5, y: 15}
+  - Sprite: {fileID: 50139919, guid: 80ea32a2e8e233db23376bde08849b91, type: 3}
+    RigDir: 6
+    ShowFaces: E
+    BearingDeg: 90
+    CameraSees: its side (the show face to the east)
+    NativeSize: {x: 23, y: 30}
+    NativePivot: {x: 11, y: 20}
+    Crop: {x: 6, y: 5}
+    Pivot: {x: 5, y: 15}
+  - Sprite: {fileID: 1068194693, guid: 80ea32a2e8e233db23376bde08849b91, type: 3}
+    RigDir: 5
+    ShowFaces: SE
+    BearingDeg: 135
+    CameraSees: the show face, at a diagonal
+    NativeSize: {x: 23, y: 30}
+    NativePivot: {x: 11, y: 20}
+    Crop: {x: 6, y: 5}
+    Pivot: {x: 5, y: 15}
+  - Sprite: {fileID: -1979288335, guid: 80ea32a2e8e233db23376bde08849b91, type: 3}
+    RigDir: 4
+    ShowFaces: S
+    BearingDeg: 180
+    CameraSees: the show face
+    NativeSize: {x: 23, y: 30}
+    NativePivot: {x: 11, y: 20}
+    Crop: {x: 6, y: 5}
+    Pivot: {x: 5, y: 15}
+  - Sprite: {fileID: -621026374, guid: 80ea32a2e8e233db23376bde08849b91, type: 3}
+    RigDir: 3
+    ShowFaces: SW
+    BearingDeg: 225
+    CameraSees: the show face, at a diagonal
+    NativeSize: {x: 23, y: 30}
+    NativePivot: {x: 11, y: 20}
+    Crop: {x: 6, y: 5}
+    Pivot: {x: 5, y: 15}
+  - Sprite: {fileID: 1176976462, guid: 80ea32a2e8e233db23376bde08849b91, type: 3}
+    RigDir: 2
+    ShowFaces: W
+    BearingDeg: 270
+    CameraSees: its side (the show face to the west)
+    NativeSize: {x: 23, y: 30}
+    NativePivot: {x: 11, y: 20}
+    Crop: {x: 6, y: 5}
+    Pivot: {x: 5, y: 15}
+  - Sprite: {fileID: -692614885, guid: 80ea32a2e8e233db23376bde08849b91, type: 3}
+    RigDir: 1
+    ShowFaces: NW
+    BearingDeg: 315
+    CameraSees: its back, at a diagonal
+    NativeSize: {x: 23, y: 30}
+    NativePivot: {x: 11, y: 20}
+    Crop: {x: 6, y: 5}
+    Pivot: {x: 5, y: 15}
+  CellSize: {x: 10, y: 18}
+  PixelsPerMetre: 32
+  ElevationDeg: 40
+  BakedLit: 0
+  Colliders: []
+  Anchors:
+  - Name: light
+    Position: {x: 0, y: 0, z: 0.38}
+  Path: []
+  TideMarks: []
+  Words: []
+  HasLight: 1
+  Light:
+    Emitters:
+    - glow
+    When: switched on
+  IsAnimated: 0
+  Animated:
+    Part: 
+    Input: 
+    Steps: 0
+    BakedAtDeg: 0
+    RigDir: 0
+    Headings: []
+  GameplayJson: '{"schema":"hidden-harbours/tavern-furniture-piece@1","generatedBy":"TavernFurniture 1.0.0","key":"tableLampBrass","id":"prop.tavern_table_lamp_brass","name":"Table lamp, brass","defType":"SetPieceDef","scene":"","group":"flat","units":"metres. Plan: e east, n north, z up, the show face south at dir 4. Piece frame (bounds, colliders, points): (-e, -n, z), +x right, +y the show face, +z up.","size":{"w":0.28,"d":0.28,"h":0.5,"px":{"w":9,"d":9},"note":"A piece is its metres x 32 pixels across at dir 4 (32 px/m, scale 1)."},"foot":{"e":[-0.14,0.14],"n":[-0.14,0.14]},"bounds":{"x":[-0.135,0.135],"y":[-0.135,0.135],"z":[0,0.5]},"layer":"raised","walk":"behind","mount":"table","wall":null,"hang":null,"hangZ":null,"anchor":{"kind":"base on a tabletop","z":0,"note":"The pivot is the base''s contact point. Set it on a table, desk or shelf top (the furniture''s tabletop/desktop/worktop point)."},"sort":{"layer":"raised","rule":"just after the furniture it stands on (that piece''s sort line, nudged forward)"},"colliders":[],"points":{"light":[0,0,0.38]},"light":{"emitters":["glow"],"when":"switched on","glow":"SetPiece_tavern_tableLampBrass_glow.png","lamps":[{"at":[0,0,0.38],"colour":"#ffd9a0","intensity":0.6,"radius":0.9}],"shade":"warm stepped: edge, middle and centre tones of the shade, the open top brightest"},"facings":[{"dir":0,"showFaces":"N","bearingDeg":0,"cameraSees":"its back"},{"dir":7,"showFaces":"NE","bearingDeg":45,"cameraSees":"its back, at a diagonal"},{"dir":6,"showFaces":"E","bearingDeg":90,"cameraSees":"its side (the show face to the east)"},{"dir":5,"showFaces":"SE","bearingDeg":135,"cameraSees":"the show face, at a diagonal"},{"dir":4,"showFaces":"S","bearingDeg":180,"cameraSees":"the show face"},{"dir":3,"showFaces":"SW","bearingDeg":225,"cameraSees":"the show face, at a diagonal"},{"dir":2,"showFaces":"W","bearingDeg":270,"cameraSees":"its side (the show face to the west)"},{"dir":1,"showFaces":"NW","bearingDeg":315,"cameraSees":"its back, at a diagonal"}],"cells":[{"dir":0,"w":23,"h":30,"pivot":[11,20]},{"dir":7,"w":23,"h":30,"pivot":[11,20]},{"dir":6,"w":23,"h":30,"pivot":[11,20]},{"dir":5,"w":23,"h":30,"pivot":[11,20]},{"dir":4,"w":23,"h":30,"pivot":[11,20]},{"dir":3,"w":23,"h":30,"pivot":[11,20]},{"dir":2,"w":23,"h":30,"pivot":[11,20]},{"dir":1,"w":23,"h":30,"pivot":[11,20]}],"sheet":{"file":"SetPiece_tavern_tableLampBrass.png","cell":[10,18],"frames":[{"frame":0,"dir":0,"pivot":[5,15],"crop":[6,5]},{"frame":1,"dir":7,"pivot":[5,15],"crop":[6,5]},{"frame":2,"dir":6,"pivot":[5,15],"crop":[6,5]},{"frame":3,"dir":5,"pivot":[5,15],"crop":[6,5]},{"frame":4,"dir":4,"pivot":[5,15],"crop":[6,5]},{"frame":5,"dir":3,"pivot":[5,15],"crop":[6,5]},{"frame":6,"dir":2,"pivot":[5,15],"crop":[6,5]},{"frame":7,"dir":1,"pivot":[5,15],"crop":[6,5]}]},"notes":"A brass column lamp with a linen drum shade, for a table or the desk. Its anchor is the base: stand it on the furniture top."}'
+  State: 
+  Variants: []
+  HasVendor: 0
+  Vendor:
+    Seller: 
+    At: {x: 0, y: 0, z: 0}

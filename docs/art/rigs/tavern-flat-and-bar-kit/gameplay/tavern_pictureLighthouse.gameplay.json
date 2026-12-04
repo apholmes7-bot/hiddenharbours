@@ -1,0 +1,299 @@
+{
+  "schema": "hidden-harbours/tavern-furniture-piece@1",
+  "generatedBy": "TavernFurniture 1.0.0",
+  "key": "pictureLighthouse",
+  "id": "prop.tavern_picture_lighthouse",
+  "name": "Picture: a lighthouse on the rocks",
+  "defType": "SetPieceDef",
+  "scene": "",
+  "group": "flat",
+  "units": "metres. Plan: e east, n north, z up, the show face south at dir 4. Piece frame (bounds, colliders, points): (-e, -n, z), +x right, +y the show face, +z up.",
+  "size": {
+    "w": 0.313,
+    "d": 0.03,
+    "h": 1.78,
+    "px": {
+      "w": 10,
+      "d": 1
+    },
+    "note": "A piece is its metres x 32 pixels across at dir 4 (32 px/m, scale 1)."
+  },
+  "foot": {
+    "e": [
+      -0.15625,
+      0.15625
+    ],
+    "n": [
+      -0.03,
+      0
+    ]
+  },
+  "bounds": {
+    "x": [
+      -0.156,
+      0.156
+    ],
+    "y": [
+      0.004,
+      0.032
+    ],
+    "z": [
+      1.326,
+      1.784
+    ]
+  },
+  "layer": "raised",
+  "walk": "behind",
+  "mount": "wall",
+  "wall": "north",
+  "hang": 1.78,
+  "hangZ": 1.795,
+  "anchor": {
+    "kind": "hanging point",
+    "z": 1.795,
+    "note": "The pivot is the hook on the wall, 1.795 m above the floor point at the wall's foot (the design height 1.78 m, snapped to a whole pixel). The wall plane is the piece's back."
+  },
+  "sort": {
+    "layer": "raised",
+    "rule": "with the wall it hangs on: behind every figure in the room, over the wall's own tiles"
+  },
+  "colliders": [],
+  "points": {
+    "hang": [
+      0,
+      0,
+      1.795
+    ]
+  },
+  "light": null,
+  "facings": [
+    {
+      "dir": 0,
+      "showFaces": "N",
+      "bearingDeg": 0,
+      "cameraSees": "its back"
+    },
+    {
+      "dir": 7,
+      "showFaces": "NE",
+      "bearingDeg": 45,
+      "cameraSees": "its back, at a diagonal"
+    },
+    {
+      "dir": 6,
+      "showFaces": "E",
+      "bearingDeg": 90,
+      "cameraSees": "its side (the show face to the east)"
+    },
+    {
+      "dir": 5,
+      "showFaces": "SE",
+      "bearingDeg": 135,
+      "cameraSees": "the show face, at a diagonal"
+    },
+    {
+      "dir": 4,
+      "showFaces": "S",
+      "bearingDeg": 180,
+      "cameraSees": "the show face"
+    },
+    {
+      "dir": 3,
+      "showFaces": "SW",
+      "bearingDeg": 225,
+      "cameraSees": "the show face, at a diagonal"
+    },
+    {
+      "dir": 2,
+      "showFaces": "W",
+      "bearingDeg": 270,
+      "cameraSees": "its side (the show face to the west)"
+    },
+    {
+      "dir": 1,
+      "showFaces": "NW",
+      "bearingDeg": 315,
+      "cameraSees": "its back, at a diagonal"
+    }
+  ],
+  "cells": [
+    {
+      "dir": 0,
+      "w": 24,
+      "h": 26,
+      "pivot": [
+        11,
+        7
+      ]
+    },
+    {
+      "dir": 7,
+      "w": 22,
+      "h": 31,
+      "pivot": [
+        10,
+        9
+      ]
+    },
+    {
+      "dir": 6,
+      "w": 15,
+      "h": 32,
+      "pivot": [
+        6,
+        9
+      ]
+    },
+    {
+      "dir": 5,
+      "w": 22,
+      "h": 31,
+      "pivot": [
+        10,
+        8
+      ]
+    },
+    {
+      "dir": 4,
+      "w": 24,
+      "h": 26,
+      "pivot": [
+        11,
+        6
+      ]
+    },
+    {
+      "dir": 3,
+      "w": 22,
+      "h": 31,
+      "pivot": [
+        11,
+        8
+      ]
+    },
+    {
+      "dir": 2,
+      "w": 15,
+      "h": 32,
+      "pivot": [
+        8,
+        9
+      ]
+    },
+    {
+      "dir": 1,
+      "w": 22,
+      "h": 31,
+      "pivot": [
+        11,
+        9
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "SetPiece_tavern_pictureLighthouse.png",
+    "cell": [
+      12,
+      20
+    ],
+    "frames": [
+      {
+        "frame": 0,
+        "dir": 0,
+        "pivot": [
+          6,
+          5
+        ],
+        "crop": [
+          5,
+          2
+        ]
+      },
+      {
+        "frame": 1,
+        "dir": 7,
+        "pivot": [
+          5,
+          4
+        ],
+        "crop": [
+          5,
+          5
+        ]
+      },
+      {
+        "frame": 2,
+        "dir": 6,
+        "pivot": [
+          6,
+          4
+        ],
+        "crop": [
+          0,
+          5
+        ]
+      },
+      {
+        "frame": 3,
+        "dir": 5,
+        "pivot": [
+          5,
+          4
+        ],
+        "crop": [
+          5,
+          4
+        ]
+      },
+      {
+        "frame": 4,
+        "dir": 4,
+        "pivot": [
+          6,
+          4
+        ],
+        "crop": [
+          5,
+          2
+        ]
+      },
+      {
+        "frame": 5,
+        "dir": 3,
+        "pivot": [
+          6,
+          4
+        ],
+        "crop": [
+          5,
+          4
+        ]
+      },
+      {
+        "frame": 6,
+        "dir": 2,
+        "pivot": [
+          6,
+          4
+        ],
+        "crop": [
+          2,
+          5
+        ]
+      },
+      {
+        "frame": 7,
+        "dir": 1,
+        "pivot": [
+          6,
+          4
+        ],
+        "crop": [
+          5,
+          5
+        ]
+      }
+    ]
+  },
+  "notes": "A white-framed portrait of a red-capped lighthouse on its rock, 0.31 x 0.45 m. Hangs from its top centre at 1.78 m."
+}

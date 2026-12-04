@@ -1,0 +1,134 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01b51978faec4dbb8e54e23107a97ef5, type: 3}
+  m_Name: SetPiece_tavern_bookshelf
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SetPieceDef
+  Id: prop.tavern_bookshelf
+  DisplayName: Bookshelf
+  RigKey: bookshelf
+  SceneId: 
+  BakedOptionsJson: '{}'
+  Layer: raised
+  Walk: solid
+  Mount: ground
+  BoundsMin: {x: -0.489, y: -0.16, z: 0}
+  BoundsMax: {x: 0.489, y: 0.18, z: 1.9}
+  Frames:
+  - Sprite: {fileID: 64613342, guid: b77ea750cd7e3ec5cda305f76cfff549, type: 3}
+    RigDir: 0
+    ShowFaces: 'N'
+    BearingDeg: 0
+    CameraSees: its back
+    NativeSize: {x: 46, y: 68}
+    NativePivot: {x: 22, y: 57}
+    Crop: {x: 5, y: -1}
+    Pivot: {x: 17, y: 58}
+  - Sprite: {fileID: 1203893144, guid: b77ea750cd7e3ec5cda305f76cfff549, type: 3}
+    RigDir: 7
+    ShowFaces: NE
+    BearingDeg: 45
+    CameraSees: its back, at a diagonal
+    NativeSize: {x: 44, y: 80}
+    NativePivot: {x: 21, y: 63}
+    Crop: {x: 4, y: 5}
+    Pivot: {x: 17, y: 58}
+  - Sprite: {fileID: 524694012, guid: b77ea750cd7e3ec5cda305f76cfff549, type: 3}
+    RigDir: 6
+    ShowFaces: E
+    BearingDeg: 90
+    CameraSees: its side (the show face to the east)
+    NativeSize: {x: 25, y: 81}
+    NativePivot: {x: 12, y: 63}
+    Crop: {x: -4, y: 5}
+    Pivot: {x: 16, y: 58}
+  - Sprite: {fileID: 798447034, guid: b77ea750cd7e3ec5cda305f76cfff549, type: 3}
+    RigDir: 5
+    ShowFaces: SE
+    BearingDeg: 135
+    CameraSees: the show face, at a diagonal
+    NativeSize: {x: 44, y: 80}
+    NativePivot: {x: 21, y: 63}
+    Crop: {x: 4, y: 5}
+    Pivot: {x: 17, y: 58}
+  - Sprite: {fileID: 552099296, guid: b77ea750cd7e3ec5cda305f76cfff549, type: 3}
+    RigDir: 4
+    ShowFaces: S
+    BearingDeg: 180
+    CameraSees: the show face
+    NativeSize: {x: 46, y: 68}
+    NativePivot: {x: 22, y: 56}
+    Crop: {x: 5, y: -2}
+    Pivot: {x: 17, y: 58}
+  - Sprite: {fileID: 199710904, guid: b77ea750cd7e3ec5cda305f76cfff549, type: 3}
+    RigDir: 3
+    ShowFaces: SW
+    BearingDeg: 225
+    CameraSees: the show face, at a diagonal
+    NativeSize: {x: 44, y: 80}
+    NativePivot: {x: 22, y: 63}
+    Crop: {x: 5, y: 5}
+    Pivot: {x: 17, y: 58}
+  - Sprite: {fileID: 1921360970, guid: b77ea750cd7e3ec5cda305f76cfff549, type: 3}
+    RigDir: 2
+    ShowFaces: W
+    BearingDeg: 270
+    CameraSees: its side (the show face to the west)
+    NativeSize: {x: 25, y: 81}
+    NativePivot: {x: 12, y: 63}
+    Crop: {x: -5, y: 5}
+    Pivot: {x: 17, y: 58}
+  - Sprite: {fileID: -271967117, guid: b77ea750cd7e3ec5cda305f76cfff549, type: 3}
+    RigDir: 1
+    ShowFaces: NW
+    BearingDeg: 315
+    CameraSees: its back, at a diagonal
+    NativeSize: {x: 44, y: 80}
+    NativePivot: {x: 22, y: 63}
+    Crop: {x: 5, y: 5}
+    Pivot: {x: 17, y: 58}
+  CellSize: {x: 34, y: 69}
+  PixelsPerMetre: 32
+  ElevationDeg: 40
+  BakedLit: 0
+  Colliders:
+  - Type: polygon
+    Blocks: walk
+    Points:
+    - {x: 0.469, y: 0.16}
+    - {x: -0.469, y: 0.16}
+    - {x: -0.469, y: -0.16}
+    - {x: 0.469, y: -0.16}
+  Anchors:
+  - Name: interact
+    Position: {x: 0, y: 0.61, z: 0}
+  Path: []
+  TideMarks: []
+  Words: []
+  HasLight: 0
+  Light:
+    Emitters: []
+    When: 
+  IsAnimated: 0
+  Animated:
+    Part: 
+    Input: 
+    Steps: 0
+    BakedAtDeg: 0
+    RigDir: 0
+    Headings: []
+  GameplayJson: '{"schema":"hidden-harbours/tavern-furniture-piece@1","generatedBy":"TavernFurniture 1.0.0","key":"bookshelf","id":"prop.tavern_bookshelf","name":"Bookshelf","defType":"SetPieceDef","scene":"","group":"flat","units":"metres. Plan: e east, n north, z up, the show face south at dir 4. Piece frame (bounds, colliders, points): (-e, -n, z), +x right, +y the show face, +z up.","size":{"w":0.938,"d":0.32,"h":1.9,"px":{"w":30,"d":10},"note":"A piece is its metres x 32 pixels across at dir 4 (32 px/m, scale 1)."},"foot":{"e":[-0.46875,0.46875],"n":[-0.16,0.16]},"bounds":{"x":[-0.489,0.489],"y":[-0.16,0.18],"z":[0,1.9]},"layer":"raised","walk":"solid","mount":"ground","wall":"north","hang":null,"hangZ":null,"anchor":{"kind":"floor contact","z":0,"note":"The pivot is the floor centre of the footprint."},"sort":{"layer":"raised","rule":"y-sorted with figures on its front edge, the footprint''s show-face side","frontY":0.16},"colliders":[{"type":"polygon","blocks":"walk","pts":[[0.469,0.16],[-0.469,0.16],[-0.469,-0.16],[0.469,-0.16]]}],"points":{"interact":[0,0.61,0]},"light":null,"facings":[{"dir":0,"showFaces":"N","bearingDeg":0,"cameraSees":"its back"},{"dir":7,"showFaces":"NE","bearingDeg":45,"cameraSees":"its back, at a diagonal"},{"dir":6,"showFaces":"E","bearingDeg":90,"cameraSees":"its side (the show face to the east)"},{"dir":5,"showFaces":"SE","bearingDeg":135,"cameraSees":"the show face, at a diagonal"},{"dir":4,"showFaces":"S","bearingDeg":180,"cameraSees":"the show face"},{"dir":3,"showFaces":"SW","bearingDeg":225,"cameraSees":"the show face, at a diagonal"},{"dir":2,"showFaces":"W","bearingDeg":270,"cameraSees":"its side (the show face to the west)"},{"dir":1,"showFaces":"NW","bearingDeg":315,"cameraSees":"its back, at a diagonal"}],"cells":[{"dir":0,"w":46,"h":68,"pivot":[22,57]},{"dir":7,"w":44,"h":80,"pivot":[21,63]},{"dir":6,"w":25,"h":81,"pivot":[12,63]},{"dir":5,"w":44,"h":80,"pivot":[21,63]},{"dir":4,"w":46,"h":68,"pivot":[22,56]},{"dir":3,"w":44,"h":80,"pivot":[22,63]},{"dir":2,"w":25,"h":81,"pivot":[12,63]},{"dir":1,"w":44,"h":80,"pivot":[22,63]}],"sheet":{"file":"SetPiece_tavern_bookshelf.png","cell":[34,69],"frames":[{"frame":0,"dir":0,"pivot":[17,58],"crop":[5,-1]},{"frame":1,"dir":7,"pivot":[17,58],"crop":[4,5]},{"frame":2,"dir":6,"pivot":[16,58],"crop":[-4,5]},{"frame":3,"dir":5,"pivot":[17,58],"crop":[4,5]},{"frame":4,"dir":4,"pivot":[17,58],"crop":[5,-2]},{"frame":5,"dir":3,"pivot":[17,58],"crop":[5,5]},{"frame":6,"dir":2,"pivot":[17,58],"crop":[-5,5]},{"frame":7,"dir":1,"pivot":[17,58],"crop":[5,5]}]},"notes":"Oak, four shelves of books (spines in six cloth colours, a few lying flat). Backs onto the north wall (its back at n +0.16)."}'
+  State: 
+  Variants: []
+  HasVendor: 0
+  Vendor:
+    Seller: 
+    At: {x: 0, y: 0, z: 0}

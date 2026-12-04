@@ -1,0 +1,304 @@
+{
+  "schema": "hidden-harbours/tavern-furniture-piece@1",
+  "generatedBy": "TavernFurniture 1.0.0",
+  "key": "wallClock",
+  "id": "prop.tavern_wall_clock",
+  "name": "Schoolhouse clock",
+  "defType": "SetPieceDef",
+  "scene": "",
+  "group": "bar",
+  "units": "metres. Plan: e east, n north, z up, the show face south at dir 4. Piece frame (bounds, colliders, points): (-e, -n, z), +x right, +y the show face, +z up.",
+  "size": {
+    "w": 0.4,
+    "d": 0.08,
+    "h": 2.2,
+    "px": {
+      "w": 13,
+      "d": 3
+    },
+    "note": "A piece is its metres x 32 pixels across at dir 4 (32 px/m, scale 1)."
+  },
+  "foot": {
+    "e": [
+      -0.2,
+      0.2
+    ],
+    "n": [
+      -0.08,
+      0
+    ]
+  },
+  "bounds": {
+    "x": [
+      -0.2,
+      0.2
+    ],
+    "y": [
+      0,
+      0.082
+    ],
+    "z": [
+      1.56,
+      2.2
+    ]
+  },
+  "layer": "raised",
+  "walk": "behind",
+  "mount": "wall",
+  "wall": "north",
+  "hang": 2.2,
+  "hangZ": 2.203,
+  "anchor": {
+    "kind": "hanging point",
+    "z": 2.203,
+    "note": "The pivot is the hook on the wall, 2.203 m above the floor point at the wall's foot (the design height 2.2 m, snapped to a whole pixel). The wall plane is the piece's back."
+  },
+  "sort": {
+    "layer": "raised",
+    "rule": "with the wall it hangs on: behind every figure in the room, over the wall's own tiles"
+  },
+  "colliders": [],
+  "points": {
+    "dial": [
+      0,
+      0.082,
+      2
+    ],
+    "hang": [
+      0,
+      0,
+      2.203
+    ]
+  },
+  "light": null,
+  "facings": [
+    {
+      "dir": 0,
+      "showFaces": "N",
+      "bearingDeg": 0,
+      "cameraSees": "its back"
+    },
+    {
+      "dir": 7,
+      "showFaces": "NE",
+      "bearingDeg": 45,
+      "cameraSees": "its back, at a diagonal"
+    },
+    {
+      "dir": 6,
+      "showFaces": "E",
+      "bearingDeg": 90,
+      "cameraSees": "its side (the show face to the east)"
+    },
+    {
+      "dir": 5,
+      "showFaces": "SE",
+      "bearingDeg": 135,
+      "cameraSees": "the show face, at a diagonal"
+    },
+    {
+      "dir": 4,
+      "showFaces": "S",
+      "bearingDeg": 180,
+      "cameraSees": "the show face"
+    },
+    {
+      "dir": 3,
+      "showFaces": "SW",
+      "bearingDeg": 225,
+      "cameraSees": "the show face, at a diagonal"
+    },
+    {
+      "dir": 2,
+      "showFaces": "W",
+      "bearingDeg": 270,
+      "cameraSees": "its side (the show face to the west)"
+    },
+    {
+      "dir": 1,
+      "showFaces": "NW",
+      "bearingDeg": 315,
+      "cameraSees": "its back, at a diagonal"
+    }
+  ],
+  "cells": [
+    {
+      "dir": 0,
+      "w": 27,
+      "h": 32,
+      "pivot": [
+        13,
+        8
+      ]
+    },
+    {
+      "dir": 7,
+      "w": 25,
+      "h": 34,
+      "pivot": [
+        11,
+        9
+      ]
+    },
+    {
+      "dir": 6,
+      "w": 17,
+      "h": 34,
+      "pivot": [
+        7,
+        8
+      ]
+    },
+    {
+      "dir": 5,
+      "w": 25,
+      "h": 33,
+      "pivot": [
+        11,
+        7
+      ]
+    },
+    {
+      "dir": 4,
+      "w": 27,
+      "h": 31,
+      "pivot": [
+        13,
+        6
+      ]
+    },
+    {
+      "dir": 3,
+      "w": 25,
+      "h": 33,
+      "pivot": [
+        13,
+        7
+      ]
+    },
+    {
+      "dir": 2,
+      "w": 17,
+      "h": 34,
+      "pivot": [
+        9,
+        8
+      ]
+    },
+    {
+      "dir": 1,
+      "w": 25,
+      "h": 34,
+      "pivot": [
+        13,
+        8
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "SetPiece_tavern_wallClock.png",
+    "cell": [
+      14,
+      21
+    ],
+    "frames": [
+      {
+        "frame": 0,
+        "dir": 0,
+        "pivot": [
+          7,
+          3
+        ],
+        "crop": [
+          6,
+          5
+        ]
+      },
+      {
+        "frame": 1,
+        "dir": 7,
+        "pivot": [
+          6,
+          3
+        ],
+        "crop": [
+          5,
+          6
+        ]
+      },
+      {
+        "frame": 2,
+        "dir": 6,
+        "pivot": [
+          6,
+          2
+        ],
+        "crop": [
+          1,
+          6
+        ]
+      },
+      {
+        "frame": 3,
+        "dir": 5,
+        "pivot": [
+          6,
+          2
+        ],
+        "crop": [
+          5,
+          5
+        ]
+      },
+      {
+        "frame": 4,
+        "dir": 4,
+        "pivot": [
+          7,
+          2
+        ],
+        "crop": [
+          6,
+          4
+        ]
+      },
+      {
+        "frame": 5,
+        "dir": 3,
+        "pivot": [
+          8,
+          2
+        ],
+        "crop": [
+          5,
+          5
+        ]
+      },
+      {
+        "frame": 6,
+        "dir": 2,
+        "pivot": [
+          8,
+          2
+        ],
+        "crop": [
+          1,
+          6
+        ]
+      },
+      {
+        "frame": 7,
+        "dir": 1,
+        "pivot": [
+          8,
+          3
+        ],
+        "crop": [
+          5,
+          5
+        ]
+      }
+    ]
+  },
+  "notes": "A walnut schoolhouse regulator: an octagonal head with a brass bezel and a cream dial at a quarter past twelve, a drop case with its pendulum. Hangs from the head top at 2.20 m."
+}
