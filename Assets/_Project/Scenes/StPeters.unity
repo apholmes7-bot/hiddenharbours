@@ -164851,6 +164851,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 149331645}
+  - {fileID: 312436420}
   - {fileID: 1606031642}
   - {fileID: 481613419}
   - {fileID: 863561472}
@@ -165416,6 +165417,13 @@ MonoBehaviour:
     OutOfSight: 1
     LaneNodeName: 
     Why: 'indoors in the keeper''s house'
+  - Id: station.st_peters.light_keepers_house_step
+    Position: {x: 199.5, y: 56.05}
+    StandHeadingDegrees: 180
+    Interior: {fileID: 0}
+    OutOfSight: 0
+    LaneNodeName: 
+    Why: 'on the house step, answering a knock at night'
 --- !u!114 &1279079500
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -178033,6 +178041,52 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HiddenHarbours.Environment::HiddenHarbours.Environment.SealHaulout
   _haulout: {fileID: 11400000, guid: 42b9682c7dcffc748979f4aa02b27b24, type: 2}
+--- !u!1 &1670168329
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 312436420}
+  - component: {fileID: 948279850}
+  m_Layer: 0
+  m_Name: LightKeepersHouseDoor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &312436420
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1670168329}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 199.5, y: 56.7, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 527077028}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &948279850
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1670168329}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29a78f4b936c4a3798c0e41a9832a246, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.KnockDoor
+  _def: {fileID: 11400000, guid: fdcee25842fa42c9a27e1ba511f218e3, type: 2}
+  _household: {fileID: 1830772899}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
