@@ -1,0 +1,111 @@
+{
+ "schema": "hidden-harbours/nmc-key-scene-piece@1",
+ "generatedBy": "campground/bake.cjs",
+ "kind": "fifthWheel",
+ "scene": "keyscene.nmc_campground",
+ "units": "plan metres about the piece’s origin, e east, n north, z up, in its own unturned frame (dir 4, the show face south)",
+ "variants": [
+  {
+   "sprite": "NmcCamp_fifthWheel_d4_3ac31768",
+   "dir": 4,
+   "options": {
+    "paint": "charcoal",
+    "mat": "canvasB"
+   },
+   "foot": [
+    -5.32,
+    5.2,
+    -3.75,
+    1.8
+   ],
+   "walk": "solid",
+   "collider": {
+    "shape": "box",
+    "box": [
+     -5.2,
+     5.2,
+     -1.25,
+     1.8
+    ]
+   },
+   "sortN": -1.25,
+   "lights": [
+    {
+     "at": [
+      1.95,
+      -1.72,
+      2.9
+     ],
+     "colour": "#ffcf86",
+     "reachM": 3.2,
+     "intensity": 0.55,
+     "when": "dusk",
+     "castsShadows": true
+    }
+   ],
+   "anchors": {
+    "door": [
+     1.95,
+     -1.25,
+     0.62
+    ],
+    "hitch": [
+     3.8,
+     0,
+     1.37
+    ]
+   }
+  },
+  {
+   "sprite": "NmcCamp_fifthWheel_d0_dcf43fc1",
+   "dir": 0,
+   "options": {
+    "paint": "gold",
+    "mat": "canvasT"
+   },
+   "foot": [
+    -5.32,
+    5.2,
+    -3.75,
+    1.8
+   ],
+   "walk": "solid",
+   "collider": {
+    "shape": "box",
+    "box": [
+     -5.2,
+     5.2,
+     -1.25,
+     1.8
+    ]
+   },
+   "sortN": -1.25,
+   "lights": [
+    {
+     "at": [
+      1.95,
+      -1.72,
+      2.9
+     ],
+     "colour": "#ffcf86",
+     "reachM": 3.2,
+     "intensity": 0.55,
+     "when": "dusk",
+     "castsShadows": true
+    }
+   ],
+   "anchors": {
+    "door": [
+     1.95,
+     -1.25,
+     0.62
+    ],
+    "hitch": [
+     3.8,
+     0,
+     1.37
+    ]
+   }
+  }
+ ]
+}
