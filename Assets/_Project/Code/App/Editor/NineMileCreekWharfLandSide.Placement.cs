@@ -86,22 +86,22 @@ namespace HiddenHarbours.App.Editor
             if (!match.Success) throw new Refusal("Missing asset GUID: " + path);
             return match.Groups[1].Value;
         }
-        static ObjRef Asset(string path) => new ObjRef(11400000, GuidAt(path), 2);
-        static ScriptRef Script(string path, string assembly, string name) =>
+        internal static ObjRef Asset(string path) => new ObjRef(11400000, GuidAt(path), 2);
+        internal static ScriptRef Script(string path, string assembly, string name) =>
             new ScriptRef(new ObjRef(11500000, GuidAt(path), 3), assembly + "::" + name);
-        static SpriteRef SpriteAsset(Sprite sprite)
+        internal static SpriteRef SpriteAsset(Sprite sprite)
         {
             if (sprite == null || !AssetDatabase.TryGetGUIDAndLocalFileIdentifier(sprite, out string guid, out long id))
                 throw new Refusal("A wharf placement has no imported sprite.");
             return new SpriteRef(new ObjRef(id, guid, 3), sprite.rect.size / sprite.pixelsPerUnit);
         }
         static long Allocate(IdAllocator ids, string root, string key) => ids.Next("nmc-h6/" + root + "/" + key);
-        static Doc ExistingRoot(SceneYaml scene, string name) => scene.Docs.SingleOrDefault(d =>
+        internal static Doc ExistingRoot(SceneYaml scene, string name) => scene.Docs.SingleOrDefault(d =>
             d.ClassId == 1 && !d.Stripped && d.Field("m_Name") == name && scene.TransformOf(d).FieldRef("m_Father") == 0);
 
         /// <param name="besideRoot">A new document joins its standing root's own block rather than the file's tail:
         /// the vendor anchors add a component to a root written long ago, and it belongs with that root's documents.</param>
-        static LayerPatch WriteRoot(SceneYaml scene, string name, long rootId, List<(string name, string text)> wanted, string step = PlacementStep,
+        internal static LayerPatch WriteRoot(SceneYaml scene, string name, long rootId, List<(string name, string text)> wanted, string step = PlacementStep,
             bool besideRoot = false)
         {
             Doc root = ExistingRoot(scene, name);
