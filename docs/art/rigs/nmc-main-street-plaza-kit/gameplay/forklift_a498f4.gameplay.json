@@ -1,0 +1,82 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "forklift_a498f4",
+ "piece": "forklift",
+ "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.0 (the record names NmcStores, whose props file was not delivered)",
+ "scenes": [
+  "nmcPlaza"
+ ],
+ "rows": [
+  "prop.nmc_yard_forklift"
+ ],
+ "dir": 4,
+ "options": {},
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "forklift_a498f4.png",
+  "w": 54,
+  "h": 121,
+  "pivotPx": [
+   26,
+   80
+  ],
+  "pivotUnity": [
+   0.481,
+   0.339
+  ],
+  "inkPx": [
+   6,
+   6,
+   45,
+   112
+  ]
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 2.5,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -0.625,
+     -1.4
+    ],
+    [
+     0.625,
+     -1.4
+    ],
+    [
+     0.625,
+     1.4
+    ],
+    [
+     -0.625,
+     1.4
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": -1.4,
+  "pivotToSouthEdgePx": 29,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [],
+ "lights": [],
+ "windows": 0,
+ "emitters": [],
+ "lit": false,
+ "words": []
+}

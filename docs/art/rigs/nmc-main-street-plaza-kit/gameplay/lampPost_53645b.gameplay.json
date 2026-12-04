@@ -1,0 +1,108 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "lampPost_53645b",
+ "piece": "lampPost",
+ "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.0 (the record names NmcCreekHouses, whose props file was not delivered)",
+ "scenes": [
+  "nmcPlaza"
+ ],
+ "rows": [
+  "prop.nmc_flats_lantern_w1",
+  "prop.nmc_flats_lantern_w2",
+  "prop.nmc_flats_lantern_w3",
+  "prop.nmc_flats_lantern_e1",
+  "prop.nmc_flats_lantern_e2"
+ ],
+ "dir": 4,
+ "options": {},
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "lampPost_53645b.png",
+  "w": 25,
+  "h": 94,
+  "pivotPx": [
+   12,
+   84
+  ],
+  "pivotUnity": [
+   0.48,
+   0.106
+  ],
+  "inkPx": [
+   7,
+   7,
+   16,
+   85
+  ],
+  "night": "lampPost_53645b_night.png"
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "nightSky": {
+  "time": 22.5,
+  "cloud": 0.05
+ },
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 3.08,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -0.175,
+     -0.175
+    ],
+    [
+     0.175,
+     -0.175
+    ],
+    [
+     0.175,
+     0.175
+    ],
+    [
+     -0.175,
+     0.175
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": -0.175,
+  "pivotToSouthEdgePx": 4,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [],
+ "lights": [
+  {
+   "at": [
+    0,
+    0
+   ],
+   "z": 2.75,
+   "colour": "#ffcf8a",
+   "strength": 0.7,
+   "radiusMetres": 5,
+   "atPx": [
+    12,
+    17
+   ]
+  }
+ ],
+ "windows": 0,
+ "emitters": [
+  "glow"
+ ],
+ "lit": true,
+ "words": []
+}

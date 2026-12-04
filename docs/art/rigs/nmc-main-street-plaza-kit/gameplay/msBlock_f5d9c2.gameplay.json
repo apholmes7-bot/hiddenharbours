@@ -1,0 +1,159 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "msBlock_f5d9c2",
+ "piece": "msBlock",
+ "source": "main-street/nmcMainStreet.js 1.0 (main street redrawn, 10-05)",
+ "scenes": [
+  "nmcMainStreet"
+ ],
+ "rows": [
+  "structure.nmc_main_street_east_captains"
+ ],
+ "dir": 4,
+ "options": {
+  "id": "east_captains",
+  "w": 12,
+  "d": 11,
+  "fl": [
+   3.4,
+   3
+  ],
+  "base": 0.45,
+  "clad": "cedarN",
+  "tex": "shingle",
+  "top": {
+   "t": "gambrel",
+   "bk": 1.6,
+   "p": 1.6,
+   "pu": 0.5,
+   "ov": 0.3,
+   "roof": "roofA"
+  },
+  "up": "cap",
+  "bays": [
+   {
+    "w": 4,
+    "door": 1,
+    "dw": 1,
+    "dh": 2.3,
+    "gw": 1,
+    "n": 1
+   },
+   {
+    "w": 4,
+    "gw": 2,
+    "gww": 1,
+    "gwh": 1.9,
+    "n": 2
+   },
+   {
+    "w": 4,
+    "door": 1,
+    "dw": 1,
+    "dh": 2.3,
+    "gw": 1,
+    "n": 1
+   }
+  ],
+  "porch": {
+   "d": 2,
+   "e0": -6,
+   "e1": 6,
+   "z": 0.45,
+   "h": 2.6,
+   "steps": 1.8,
+   "sc": 0
+  }
+ },
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "msBlock_f5d9c2.png",
+  "w": 423,
+  "h": 587,
+  "pivotPx": [
+   210,
+   515
+  ],
+  "pivotUnity": [
+   0.496,
+   0.123
+  ],
+  "inkPx": [
+   6,
+   6,
+   413,
+   577
+  ],
+  "night": "msBlock_f5d9c2_night.png"
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "nightSky": {
+  "time": 22.5,
+  "cloud": 0.05
+ },
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 11.16,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -6,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     11
+    ],
+    [
+     -6,
+     11
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": 0,
+  "pivotToSouthEdgePx": 0,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [],
+ "lights": [
+  {
+   "at": [
+    0,
+    -1
+   ],
+   "z": 2.85,
+   "colour": "#ffd39a",
+   "strength": 0.5,
+   "radiusMetres": 4,
+   "atPx": [
+    210,
+    466
+   ]
+  }
+ ],
+ "windows": 9,
+ "emitters": [
+  "dim",
+  "win"
+ ],
+ "lit": true,
+ "words": []
+}

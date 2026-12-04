@@ -1,0 +1,82 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "propaneCage_8dc5d2",
+ "piece": "propaneCage",
+ "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.0 (the record names NmcStores, whose props file was not delivered)",
+ "scenes": [
+  "nmcPlaza"
+ ],
+ "rows": [
+  "prop.nmc_lumber_propane"
+ ],
+ "dir": 4,
+ "options": {},
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "propaneCage_8dc5d2.png",
+  "w": 77,
+  "h": 71,
+  "pivotPx": [
+   38,
+   55
+  ],
+  "pivotUnity": [
+   0.494,
+   0.225
+  ],
+  "inkPx": [
+   7,
+   6,
+   68,
+   62
+  ]
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 1.66,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -0.95,
+     -0.35
+    ],
+    [
+     0.95,
+     -0.35
+    ],
+    [
+     0.95,
+     0.35
+    ],
+    [
+     -0.95,
+     0.35
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": -0.35,
+  "pivotToSouthEdgePx": 7,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [],
+ "lights": [],
+ "windows": 0,
+ "emitters": [],
+ "lit": false,
+ "words": []
+}

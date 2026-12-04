@@ -1,0 +1,84 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "flagpole_5f8bfb",
+ "piece": "flagpole",
+ "source": "south-shore/nmcShoreEstates.js 1.0 (the south shore redrawn, 10-04)",
+ "scenes": [
+  "nmcMainStreet"
+ ],
+ "rows": [
+  "prop.nmc_post_office_flag"
+ ],
+ "dir": 4,
+ "options": {
+  "h": 7.2
+ },
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "flagpole_5f8bfb.png",
+  "w": 70,
+  "h": 200,
+  "pivotPx": [
+   10,
+   191
+  ],
+  "pivotUnity": [
+   0.143,
+   0.045
+  ],
+  "inkPx": [
+   6,
+   7,
+   61,
+   192
+  ]
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 7.5,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -1.1,
+     -0.25
+    ],
+    [
+     1.1,
+     -0.25
+    ],
+    [
+     1.1,
+     0.25
+    ],
+    [
+     -1.1,
+     0.25
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": -0.25,
+  "pivotToSouthEdgePx": 5,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [],
+ "lights": [],
+ "windows": 0,
+ "emitters": [],
+ "lit": false,
+ "words": []
+}

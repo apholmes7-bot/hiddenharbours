@@ -1,0 +1,86 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "msProp_a74c5e",
+ "piece": "msProp",
+ "source": "main-street/nmcMainStreet.js 1.0 (main street redrawn, 10-05)",
+ "scenes": [
+  "nmcMainStreet"
+ ],
+ "rows": [
+  "prop.nmc_main_street_hoops_w",
+  "prop.nmc_main_street_hoops_e"
+ ],
+ "dir": 4,
+ "options": {
+  "k": "hoops",
+  "nh": 2
+ },
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "msProp_a74c5e.png",
+  "w": 45,
+  "h": 48,
+  "pivotPx": [
+   22,
+   33
+  ],
+  "pivotUnity": [
+   0.489,
+   0.313
+  ],
+  "inkPx": [
+   7,
+   6,
+   36,
+   39
+  ]
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 1.6,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -1,
+     -0.5
+    ],
+    [
+     1,
+     -0.5
+    ],
+    [
+     1,
+     0.5
+    ],
+    [
+     -1,
+     0.5
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": -0.5,
+  "pivotToSouthEdgePx": 10,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [],
+ "lights": [],
+ "windows": 0,
+ "emitters": [],
+ "lit": false,
+ "words": []
+}

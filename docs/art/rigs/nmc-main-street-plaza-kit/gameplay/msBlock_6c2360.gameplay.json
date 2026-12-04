@@ -1,0 +1,277 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "msBlock_6c2360",
+ "piece": "msBlock",
+ "source": "main-street/nmcMainStreet.js 1.0 (main street redrawn, 10-05)",
+ "scenes": [
+  "nmcMainStreet"
+ ],
+ "rows": [
+  "structure.nmc_main_street_east_corner"
+ ],
+ "dir": 4,
+ "options": {
+  "id": "east_corner",
+  "w": 8.2,
+  "d": 12.6,
+  "fl": [
+   4.3,
+   3.35,
+   3.4
+  ],
+  "clad": "brick",
+  "chamW": 2.4,
+  "top": {
+   "t": "flat",
+   "par": 1.2,
+   "cor": "corbel"
+  },
+  "up": "seg",
+  "bays": [
+   {
+    "w": 5.8,
+    "n": 2,
+    "upTop": "round",
+    "s": {
+     "id": "barber",
+     "word": "BARBER",
+     "sign": "navy",
+     "ink": "trimW",
+     "frame": "navy",
+     "door": "R",
+     "disp": "shelves",
+     "aw": {
+      "t": "stripe",
+      "m": [
+       "red",
+       "trimW"
+      ]
+     },
+     "goose": true
+    }
+   }
+  ],
+  "chamWBays": [
+   {
+    "w": 3.39,
+    "n": 1,
+    "upTop": "round",
+    "s": {
+     "id": "deli",
+     "word": "DELI",
+     "sign": "cream",
+     "ink": "awnG",
+     "frame": "awnG",
+     "door": "C",
+     "dw": 1.3,
+     "disp": "cafe",
+     "open": 1,
+     "goose": true
+    }
+   }
+  ],
+  "roof": {
+   "hvac": [
+    [
+     1.6,
+     8.6,
+     1.2,
+     1,
+     0.8
+    ]
+   ],
+   "chim": [
+    [
+     -3.3,
+     12.1
+    ]
+   ],
+   "hatch": [
+    [
+     2.4,
+     4.6
+    ]
+   ]
+  },
+  "walk": [
+   {
+    "k": "cafe",
+    "e": -4.6,
+    "n": -1.7,
+    "um": "awnG",
+    "um2": "cream"
+   },
+   {
+    "k": "sandwich",
+    "e": 2.4,
+    "n": -1.2
+   }
+  ]
+ },
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "msBlock_6c2360.png",
+  "w": 328,
+  "h": 648,
+  "pivotPx": [
+   185,
+   600
+  ],
+  "pivotUnity": [
+   0.564,
+   0.074
+  ],
+  "inkPx": [
+   7,
+   6,
+   319,
+   638
+  ],
+  "night": "msBlock_6c2360_night.png"
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "nightSky": {
+  "time": 22.5,
+  "cloud": 0.05
+ },
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 12.25,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -4.1,
+     0
+    ],
+    [
+     4.1,
+     0
+    ],
+    [
+     4.1,
+     12.6
+    ],
+    [
+     -4.1,
+     12.6
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": 0,
+  "pivotToSouthEdgePx": 0,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [
+  {
+   "id": "door.barber",
+   "verb": "enter",
+   "at": [
+    3.25,
+    0.3
+   ],
+   "stand": [
+    3.25,
+    -0.9
+   ],
+   "atPx": [
+    289,
+    590
+   ]
+  },
+  {
+   "id": "door.deli",
+   "verb": "enter",
+   "at": [
+    -2.69,
+    1.41
+   ],
+   "stand": [
+    -3.54,
+    0.57
+   ],
+   "atPx": [
+    99,
+    567
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "at": [
+    -0.25,
+    -0.56
+   ],
+   "z": 4.31,
+   "colour": "#ffd9a0",
+   "strength": 0.5,
+   "radiusMetres": 3,
+   "atPx": [
+    177,
+    506
+   ]
+  },
+  {
+   "at": [
+    2.65,
+    -0.56
+   ],
+   "z": 4.31,
+   "colour": "#ffd9a0",
+   "strength": 0.5,
+   "radiusMetres": 3,
+   "atPx": [
+    270,
+    506
+   ]
+  },
+  {
+   "at": [
+    -3.897,
+    1.405
+   ],
+   "z": 4.31,
+   "colour": "#ffd9a0",
+   "strength": 0.5,
+   "radiusMetres": 3,
+   "atPx": [
+    60,
+    465
+   ]
+  },
+  {
+   "at": [
+    -2.698,
+    0.206
+   ],
+   "z": 4.31,
+   "colour": "#ffd9a0",
+   "strength": 0.5,
+   "radiusMetres": 3,
+   "atPx": [
+    99,
+    490
+   ]
+  }
+ ],
+ "windows": 11,
+ "emitters": [
+  "dim",
+  "win"
+ ],
+ "lit": true,
+ "words": []
+}

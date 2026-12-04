@@ -1,0 +1,205 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "msBlock_3776fa",
+ "piece": "msBlock",
+ "source": "main-street/nmcMainStreet.js 1.0 (main street redrawn, 10-05)",
+ "scenes": [
+  "nmcMainStreet"
+ ],
+ "rows": [
+  "structure.nmc_main_street_gallery"
+ ],
+ "dir": 4,
+ "options": {
+  "id": "gallery",
+  "w": 12,
+  "d": 9.6,
+  "fl": [
+   4.2,
+   1.8
+  ],
+  "clad": "shingleG",
+  "tex": "shingle",
+  "top": {
+   "t": "gambrel",
+   "bk": 1.6,
+   "p": 1.6,
+   "pu": 0.5,
+   "ov": 0.3,
+   "roof": "roofA"
+  },
+  "up": "cap",
+  "bays": [
+   {
+    "w": 3,
+    "gw": 1,
+    "n": 0,
+    "box": "trimW"
+   },
+   {
+    "w": 6,
+    "n": 0,
+    "s": {
+     "id": "gallery",
+     "word": "GALLERY",
+     "sign": "barn",
+     "ink": "trimW",
+     "frame": "trimW",
+     "door": "C",
+     "dw": 1.6,
+     "disp": "gallery",
+     "aw": {
+      "t": "solid",
+      "m": [
+       "barn"
+      ],
+      "word": "CRAFT CO-OP",
+      "ink": "trimW",
+      "pj": 1.2
+     },
+     "goose": true
+    }
+   },
+   {
+    "w": 3,
+    "gw": 1,
+    "n": 0,
+    "box": "trimW"
+   }
+  ],
+  "walk": [
+   {
+    "k": "sandwich",
+    "e": -1.8,
+    "n": -1
+   },
+   {
+    "k": "planter",
+    "e": 3.4,
+    "n": -0.5,
+    "sq": 1
+   }
+  ]
+ },
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "msBlock_3776fa.png",
+  "w": 422,
+  "h": 510,
+  "pivotPx": [
+   210,
+   477
+  ],
+  "pivotUnity": [
+   0.498,
+   0.065
+  ],
+  "inkPx": [
+   6,
+   7,
+   413,
+   501
+  ],
+  "night": "msBlock_3776fa_night.png"
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "nightSky": {
+  "time": 22.5,
+  "cloud": 0.05
+ },
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 10.76,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -6,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     9.6
+    ],
+    [
+     -6,
+     9.6
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": 0,
+  "pivotToSouthEdgePx": 0,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [
+  {
+   "id": "door.gallery",
+   "verb": "enter",
+   "at": [
+    0,
+    0.3
+   ],
+   "stand": [
+    0,
+    -0.9
+   ],
+   "atPx": [
+    210,
+    467
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "at": [
+    -1.5,
+    -0.56
+   ],
+   "z": 4.31,
+   "colour": "#ffd9a0",
+   "strength": 0.5,
+   "radiusMetres": 3,
+   "atPx": [
+    162,
+    383
+   ]
+  },
+  {
+   "at": [
+    1.5,
+    -0.56
+   ],
+   "z": 4.31,
+   "colour": "#ffd9a0",
+   "strength": 0.5,
+   "radiusMetres": 3,
+   "atPx": [
+    258,
+    383
+   ]
+  }
+ ],
+ "windows": 6,
+ "emitters": [
+  "win"
+ ],
+ "lit": true,
+ "words": []
+}

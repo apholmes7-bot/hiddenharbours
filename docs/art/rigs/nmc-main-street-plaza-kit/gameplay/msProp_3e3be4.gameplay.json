@@ -1,0 +1,64 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "msProp_3e3be4",
+ "piece": "msProp",
+ "source": "main-street/nmcMainStreet.js 1.0 (main street redrawn, 10-05)",
+ "scenes": [
+  "nmcMainStreet"
+ ],
+ "rows": [
+  "prop.nmc_water_street_tree_1",
+  "prop.nmc_water_street_tree_2",
+  "prop.nmc_water_street_tree_3",
+  "prop.nmc_route_91_town_tree"
+ ],
+ "dir": 4,
+ "options": {
+  "k": "grate"
+ },
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "msProp_3e3be4.png",
+  "w": 63,
+  "h": 75,
+  "pivotPx": [
+   31,
+   55
+  ],
+  "pivotUnity": [
+   0.492,
+   0.267
+  ],
+  "inkPx": [
+   7,
+   6,
+   54,
+   66
+  ]
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 1.6,
+ "walk": "walkable",
+ "colliders": [],
+ "sort": {
+  "southEdgeMetres": 0,
+  "pivotToSouthEdgePx": 0,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [],
+ "lights": [],
+ "windows": 0,
+ "emitters": [],
+ "lit": false,
+ "words": []
+}

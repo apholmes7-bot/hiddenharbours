@@ -1,0 +1,371 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "lumber_31621d",
+ "piece": "lumber",
+ "source": "plaza-stores/nmcStores.js 1.1 (10-06: the side docks), sign lamps by nmcTownProps.js",
+ "scenes": [
+  "nmcPlaza"
+ ],
+ "rows": [
+  "structure.nmc_plaza_lumber"
+ ],
+ "dir": 4,
+ "options": {
+  "walk": 5.5,
+  "dock": {
+   "side": "W",
+   "w": 11,
+   "n0": -1,
+   "doors": [
+    {
+     "e": -20,
+     "kind": "lift"
+    },
+    {
+     "e": -14.6,
+     "kind": "drive"
+    }
+   ]
+  }
+ },
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "lumber_31621d.png",
+  "w": 1154,
+  "h": 746,
+  "pivotPx": [
+   746,
+   399
+  ],
+  "pivotUnity": [
+   0.646,
+   0.465
+  ],
+  "inkPx": [
+   6,
+   7,
+   1146,
+   737
+  ],
+  "night": "lumber_31621d_night.png"
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "nightSky": {
+  "time": 22.5,
+  "cloud": 0.05
+ },
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 10.3,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -12,
+     -11
+    ],
+    [
+     12,
+     -11
+    ],
+    [
+     12,
+     11
+    ],
+    [
+     -12,
+     11
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -23,
+     -1
+    ],
+    [
+     -12,
+     -1
+    ],
+    [
+     -12,
+     11
+    ],
+    [
+     -23,
+     11
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": -11,
+  "pivotToSouthEdgePx": 226,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [
+  {
+   "id": "bay1",
+   "verb": "dock",
+   "at": [
+    -20,
+    -1
+   ],
+   "stand": [
+    -20,
+    -4.3
+   ],
+   "atPx": [
+    106,
+    416
+   ]
+  },
+  {
+   "id": "bay2",
+   "verb": "driveIn",
+   "at": [
+    -14.6,
+    -1
+   ],
+   "stand": [
+    -14.6,
+    -4.3
+   ],
+   "atPx": [
+    279,
+    416
+   ]
+  },
+  {
+   "id": "doorIn",
+   "verb": "enter",
+   "at": [
+    -2.3,
+    -12.2
+   ],
+   "stand": [
+    -2.3,
+    -13.8
+   ],
+   "atPx": [
+    672,
+    646
+   ]
+  },
+  {
+   "id": "doorOut",
+   "verb": "exit",
+   "at": [
+    2.3,
+    -12.2
+   ],
+   "stand": [
+    2.3,
+    -11
+   ],
+   "atPx": [
+    820,
+    646
+   ]
+  },
+  {
+   "id": "desk",
+   "verb": "order",
+   "at": [
+    -8.9,
+    -9.6
+   ],
+   "stand": [
+    -8.9,
+    -8.8
+   ],
+   "atPx": [
+    461,
+    571
+   ]
+  },
+  {
+   "id": "paint",
+   "verb": "tint",
+   "at": [
+    8,
+    -1.8
+   ],
+   "stand": [
+    8,
+    -3.2
+   ],
+   "atPx": [
+    1002,
+    412
+   ]
+  },
+  {
+   "id": "staffRoom",
+   "verb": "rest",
+   "at": [
+    6.2,
+    8.7
+   ],
+   "stand": [
+    6.2,
+    7.4
+   ],
+   "atPx": [
+    944,
+    216
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "at": [
+    -20,
+    -2.4
+   ],
+   "z": 4.4,
+   "colour": "#fff4e2",
+   "strength": 0.6,
+   "radiusMetres": 4.4,
+   "atPx": [
+    106,
+    341
+   ]
+  },
+  {
+   "at": [
+    -14.6,
+    -2.4
+   ],
+   "z": 4.4,
+   "colour": "#fff4e2",
+   "strength": 0.6,
+   "radiusMetres": 4.4,
+   "atPx": [
+    279,
+    341
+   ]
+  },
+  {
+   "at": [
+    -9,
+    -12.7
+   ],
+   "z": 4.2,
+   "colour": "#fff4e2",
+   "strength": 0.5,
+   "radiusMetres": 3.6,
+   "atPx": [
+    458,
+    557
+   ]
+  },
+  {
+   "at": [
+    -4.8,
+    -12.7
+   ],
+   "z": 4.2,
+   "colour": "#fff4e2",
+   "strength": 0.5,
+   "radiusMetres": 3.6,
+   "atPx": [
+    592,
+    557
+   ]
+  },
+  {
+   "at": [
+    0,
+    -12.7
+   ],
+   "z": 4.2,
+   "colour": "#fff4e2",
+   "strength": 0.5,
+   "radiusMetres": 3.6,
+   "atPx": [
+    746,
+    557
+   ]
+  },
+  {
+   "at": [
+    4.8,
+    -12.7
+   ],
+   "z": 4.2,
+   "colour": "#fff4e2",
+   "strength": 0.5,
+   "radiusMetres": 3.6,
+   "atPx": [
+    900,
+    557
+   ]
+  },
+  {
+   "at": [
+    9,
+    -12.7
+   ],
+   "z": 4.2,
+   "colour": "#fff4e2",
+   "strength": 0.5,
+   "radiusMetres": 3.6,
+   "atPx": [
+    1034,
+    557
+   ]
+  },
+  {
+   "at": [
+    -1.4,
+    -12.78
+   ],
+   "z": 7.82,
+   "colour": "#ffd9a0",
+   "strength": 0.5,
+   "radiusMetres": 3.2,
+   "atPx": [
+    701,
+    470
+   ]
+  },
+  {
+   "at": [
+    1.4,
+    -12.78
+   ],
+   "z": 7.82,
+   "colour": "#ffd9a0",
+   "strength": 0.5,
+   "radiusMetres": 3.2,
+   "atPx": [
+    791,
+    470
+   ]
+  }
+ ],
+ "windows": 3,
+ "emitters": [
+  "glow",
+  "led",
+  "neon",
+  "win"
+ ],
+ "lit": true,
+ "words": []
+}

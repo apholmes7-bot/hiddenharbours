@@ -1,0 +1,84 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "msProp_296828",
+ "piece": "msProp",
+ "source": "main-street/nmcMainStreet.js 1.0 (main street redrawn, 10-05)",
+ "scenes": [
+  "nmcMainStreet"
+ ],
+ "rows": [
+  "prop.nmc_square_drink"
+ ],
+ "dir": 4,
+ "options": {
+  "k": "drink"
+ },
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "msProp_296828.png",
+  "w": 34,
+  "h": 45,
+  "pivotPx": [
+   14,
+   34
+  ],
+  "pivotUnity": [
+   0.412,
+   0.244
+  ],
+  "inkPx": [
+   7,
+   6,
+   25,
+   36
+  ]
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 1.6,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -1,
+     -0.5
+    ],
+    [
+     1,
+     -0.5
+    ],
+    [
+     1,
+     0.5
+    ],
+    [
+     -1,
+     0.5
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": -0.5,
+  "pivotToSouthEdgePx": 10,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [],
+ "lights": [],
+ "windows": 0,
+ "emitters": [],
+ "lit": false,
+ "words": []
+}

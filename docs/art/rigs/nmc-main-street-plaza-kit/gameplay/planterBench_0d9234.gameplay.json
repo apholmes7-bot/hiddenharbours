@@ -1,0 +1,82 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "planterBench_0d9234",
+ "piece": "planterBench",
+ "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.0 (the record names NmcStores, whose props file was not delivered)",
+ "scenes": [
+  "nmcPlaza"
+ ],
+ "rows": [
+  "prop.nmc_flats_cannery_bench"
+ ],
+ "dir": 4,
+ "options": {},
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "planterBench_0d9234.png",
+  "w": 104,
+  "h": 54,
+  "pivotPx": [
+   48,
+   38
+  ],
+  "pivotUnity": [
+   0.462,
+   0.296
+  ],
+  "inkPx": [
+   6,
+   7,
+   95,
+   45
+  ]
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 1.2,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -1.45,
+     -0.4
+    ],
+    [
+     1.45,
+     -0.4
+    ],
+    [
+     1.45,
+     0.4
+    ],
+    [
+     -1.45,
+     0.4
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": -0.4,
+  "pivotToSouthEdgePx": 8,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [],
+ "lights": [],
+ "windows": 0,
+ "emitters": [],
+ "lit": false,
+ "words": []
+}

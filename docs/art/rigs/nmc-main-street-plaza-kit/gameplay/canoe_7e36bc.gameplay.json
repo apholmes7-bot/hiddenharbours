@@ -1,0 +1,84 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "canoe_7e36bc",
+ "piece": "canoe",
+ "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.0 (the record names NmcCreekHouses, whose props file was not delivered)",
+ "scenes": [
+  "nmcMainStreet"
+ ],
+ "rows": [
+  "prop.nmc_outfitter_canoe"
+ ],
+ "dir": 4,
+ "options": {
+  "m": "awnG"
+ },
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "canoe_7e36bc.png",
+  "w": 168,
+  "h": 48,
+  "pivotPx": [
+   83,
+   31
+  ],
+  "pivotUnity": [
+   0.494,
+   0.354
+  ],
+  "inkPx": [
+   6,
+   6,
+   159,
+   39
+  ]
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 1,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -2.4,
+     -0.45
+    ],
+    [
+     2.4,
+     -0.45
+    ],
+    [
+     2.4,
+     0.45
+    ],
+    [
+     -2.4,
+     0.45
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": -0.45,
+  "pivotToSouthEdgePx": 9,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [],
+ "lights": [],
+ "windows": 0,
+ "emitters": [],
+ "lit": false,
+ "words": []
+}

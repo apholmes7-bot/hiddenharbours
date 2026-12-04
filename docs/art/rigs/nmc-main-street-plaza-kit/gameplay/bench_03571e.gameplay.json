@@ -1,0 +1,242 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "bench_03571e",
+ "piece": "bench",
+ "source": "nmc-set-pieces-kit/nmcSetPieces.js 1.4.0",
+ "scenes": [
+  "nmcMainStreet"
+ ],
+ "rows": [
+  "prop.nmc_square_bench_1",
+  "prop.nmc_square_bench_2",
+  "prop.nmc_square_bench_3",
+  "prop.nmc_main_street_bench_1",
+  "prop.nmc_main_street_bench_2"
+ ],
+ "dir": 4,
+ "options": {},
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "bench_03571e.png",
+  "w": 65,
+  "h": 41,
+  "pivotPx": [
+   32,
+   32
+  ],
+  "pivotUnity": [
+   0.492,
+   0.22
+  ],
+  "inkPx": [
+   3,
+   3,
+   60,
+   36
+  ]
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "from": "NmcSetPieces.gameplay, unchanged (the piece’s own frame)",
+ "kitGameplay": {
+  "schema": "hidden-harbours/nmc-set-piece@1",
+  "generatedBy": "NmcSetPieces 1.4.0",
+  "key": "bench",
+  "id": "prop.nmc_bench",
+  "name": "Bench",
+  "defType": "SetPieceDef",
+  "scene": "keyscene.nmc_the_falls",
+  "units": "metres, the piece’s own frame: +x right, +y the show face, +z up from its ground point (the pivot)",
+  "bounds": {
+   "x": [
+    -0.9,
+    0.9
+   ],
+   "y": [
+    -0.32,
+    0.22
+   ],
+   "z": [
+    0,
+    0.9
+   ]
+  },
+  "layer": "raised",
+  "walk": "solid",
+  "mount": "ground",
+  "colliders": [
+   {
+    "type": "polygon",
+    "blocks": "walk",
+    "pts": [
+     [
+      -0.9,
+      -0.3
+     ],
+     [
+      0.9,
+      -0.3
+     ],
+     [
+      0.9,
+      0.3
+     ],
+     [
+      -0.9,
+      0.3
+     ]
+    ]
+   }
+  ],
+  "facings": [
+   {
+    "dir": 0,
+    "showFaces": "N",
+    "bearingDeg": 0,
+    "cameraSees": "its back"
+   },
+   {
+    "dir": 1,
+    "showFaces": "NW",
+    "bearingDeg": 315,
+    "cameraSees": "its back"
+   },
+   {
+    "dir": 2,
+    "showFaces": "W",
+    "bearingDeg": 270,
+    "cameraSees": "the show face, edge-on or at a diagonal"
+   },
+   {
+    "dir": 3,
+    "showFaces": "SW",
+    "bearingDeg": 225,
+    "cameraSees": "the show face"
+   },
+   {
+    "dir": 4,
+    "showFaces": "S",
+    "bearingDeg": 180,
+    "cameraSees": "the show face"
+   },
+   {
+    "dir": 5,
+    "showFaces": "SE",
+    "bearingDeg": 135,
+    "cameraSees": "the show face"
+   },
+   {
+    "dir": 6,
+    "showFaces": "E",
+    "bearingDeg": 90,
+    "cameraSees": "the show face, edge-on or at a diagonal"
+   },
+   {
+    "dir": 7,
+    "showFaces": "NE",
+    "bearingDeg": 45,
+    "cameraSees": "its back"
+   }
+  ],
+  "cells": [
+   {
+    "dir": 0,
+    "w": 65,
+    "h": 30,
+    "pivot": [
+     32,
+     20
+    ]
+   },
+   {
+    "dir": 1,
+    "w": 60,
+    "h": 52,
+    "pivot": [
+     28,
+     33
+    ]
+   },
+   {
+    "dir": 2,
+    "w": 25,
+    "h": 63,
+    "pivot": [
+     11,
+     43
+    ]
+   },
+   {
+    "dir": 3,
+    "w": 60,
+    "h": 60,
+    "pivot": [
+     28,
+     42
+    ]
+   },
+   {
+    "dir": 4,
+    "w": 65,
+    "h": 41,
+    "pivot": [
+     32,
+     32
+    ]
+   },
+   {
+    "dir": 5,
+    "w": 60,
+    "h": 60,
+    "pivot": [
+     31,
+     42
+    ]
+   },
+   {
+    "dir": 6,
+    "w": 25,
+    "h": 63,
+    "pivot": [
+     14,
+     43
+    ]
+   },
+   {
+    "dir": 7,
+    "w": 60,
+    "h": 52,
+    "pivot": [
+     31,
+     33
+    ]
+   }
+  ],
+  "anchors": {
+   "sit": [
+    0,
+    0.05,
+    0.44
+   ],
+   "px": {
+    "sit": [
+     32,
+     22.2
+    ]
+   }
+  },
+  "options": {},
+  "light": null,
+  "notes": "Stand it facing the view (local +Y)."
+ },
+ "lit": false,
+ "height": 0.9
+}

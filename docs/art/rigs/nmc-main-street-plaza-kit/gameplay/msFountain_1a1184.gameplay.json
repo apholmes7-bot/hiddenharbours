@@ -1,0 +1,102 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "msFountain_1a1184",
+ "piece": "msFountain",
+ "source": "main-street/nmcMainStreet.js 1.0 (main street redrawn, 10-05)",
+ "scenes": [
+  "nmcMainStreet"
+ ],
+ "rows": [
+  "structure.nmc_square_fountain"
+ ],
+ "dir": 4,
+ "options": {},
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "msFountain_1a1184.png",
+  "w": 127,
+  "h": 116,
+  "pivotPx": [
+   63,
+   70
+  ],
+  "pivotUnity": [
+   0.496,
+   0.397
+  ],
+  "inkPx": [
+   6,
+   7,
+   119,
+   108
+  ],
+  "night": "msFountain_1a1184_night.png"
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "nightSky": {
+  "time": 22.5,
+  "cloud": 0.05
+ },
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 2.6,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -2,
+     -2
+    ],
+    [
+     2,
+     -2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     -2,
+     2
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": -2,
+  "pivotToSouthEdgePx": 41,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [],
+ "lights": [
+  {
+   "at": [
+    0,
+    -1.3
+   ],
+   "z": 0.5,
+   "colour": "#e8f4ff",
+   "strength": 0.4,
+   "radiusMetres": 2.5,
+   "atPx": [
+    63,
+    84
+   ]
+  }
+ ],
+ "windows": 0,
+ "emitters": [],
+ "lit": true,
+ "words": []
+}

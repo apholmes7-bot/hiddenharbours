@@ -1,0 +1,281 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "msPatio_f3fd95",
+ "piece": "msPatio",
+ "source": "main-street/nmcMainStreet.js 1.0 (main street redrawn, 10-05)",
+ "scenes": [
+  "nmcMainStreet"
+ ],
+ "rows": [
+  "structure.nmc_restaurant_terrace"
+ ],
+ "dir": 4,
+ "options": {
+  "w": 3.4,
+  "d": 10,
+  "tables": [
+   [
+    0,
+    -3.2,
+    "red"
+   ],
+   [
+    0,
+    0,
+    "awnG"
+   ],
+   [
+    0,
+    3.2,
+    "red"
+   ]
+  ],
+  "lights": 1
+ },
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "msPatio_f3fd95.png",
+  "w": 126,
+  "h": 300,
+  "pivotPx": [
+   62,
+   176
+  ],
+  "pivotUnity": [
+   0.492,
+   0.413
+  ],
+  "inkPx": [
+   6,
+   6,
+   117,
+   290
+  ],
+  "night": "msPatio_f3fd95_night.png"
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "nightSky": {
+  "time": 22.5,
+  "cloud": 0.05
+ },
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 2.8,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -1.7,
+     -5
+    ],
+    [
+     1.7,
+     -5
+    ],
+    [
+     1.7,
+     -4.9
+    ],
+    [
+     -1.7,
+     -4.9
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -1.7,
+     -5
+    ],
+    [
+     -1.6,
+     -5
+    ],
+    [
+     -1.6,
+     5
+    ],
+    [
+     -1.7,
+     5
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     1.6,
+     -5
+    ],
+    [
+     1.7,
+     -5
+    ],
+    [
+     1.7,
+     5
+    ],
+    [
+     1.6,
+     5
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": -5,
+  "pivotToSouthEdgePx": 103,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [],
+ "lights": [
+  {
+   "at": [
+    -1.7,
+    5
+   ],
+   "z": 2.6,
+   "colour": "#ffcf8a",
+   "strength": 0.22,
+   "radiusMetres": 2,
+   "atPx": [
+    8,
+    9
+   ]
+  },
+  {
+   "at": [
+    0,
+    5
+   ],
+   "z": 2.35,
+   "colour": "#ffcf8a",
+   "strength": 0.22,
+   "radiusMetres": 2,
+   "atPx": [
+    62,
+    16
+   ]
+  },
+  {
+   "at": [
+    1.7,
+    5
+   ],
+   "z": 2.6,
+   "colour": "#ffcf8a",
+   "strength": 0.22,
+   "radiusMetres": 2,
+   "atPx": [
+    116,
+    9
+   ]
+  },
+  {
+   "at": [
+    -1.7,
+    -5
+   ],
+   "z": 2.4,
+   "colour": "#ffcf8a",
+   "strength": 0.22,
+   "radiusMetres": 2,
+   "atPx": [
+    8,
+    220
+   ]
+  },
+  {
+   "at": [
+    -1.7,
+    -3.182
+   ],
+   "z": 2.301,
+   "colour": "#ffcf8a",
+   "strength": 0.22,
+   "radiusMetres": 2,
+   "atPx": [
+    8,
+    185
+   ]
+  },
+  {
+   "at": [
+    -1.7,
+    -1.364
+   ],
+   "z": 2.245,
+   "colour": "#ffcf8a",
+   "strength": 0.22,
+   "radiusMetres": 2,
+   "atPx": [
+    8,
+    149
+   ]
+  },
+  {
+   "at": [
+    -1.7,
+    0.455
+   ],
+   "z": 2.262,
+   "colour": "#ffcf8a",
+   "strength": 0.22,
+   "radiusMetres": 2,
+   "atPx": [
+    8,
+    111
+   ]
+  },
+  {
+   "at": [
+    -1.7,
+    2.273
+   ],
+   "z": 2.357,
+   "colour": "#ffcf8a",
+   "strength": 0.22,
+   "radiusMetres": 2,
+   "atPx": [
+    8,
+    71
+   ]
+  },
+  {
+   "at": [
+    -1.7,
+    4.091
+   ],
+   "z": 2.511,
+   "colour": "#ffcf8a",
+   "strength": 0.22,
+   "radiusMetres": 2,
+   "atPx": [
+    8,
+    30
+   ]
+  }
+ ],
+ "windows": 0,
+ "emitters": [
+  "glow"
+ ],
+ "lit": true,
+ "words": []
+}

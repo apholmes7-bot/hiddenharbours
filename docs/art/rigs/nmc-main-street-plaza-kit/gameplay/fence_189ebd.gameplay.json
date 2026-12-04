@@ -1,0 +1,111 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "fence_189ebd",
+ "piece": "fence",
+ "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.0 (the record names NmcStores, whose props file was not delivered)",
+ "scenes": [
+  "nmcPlaza"
+ ],
+ "rows": [
+  "prop.nmc_yard_fence_s",
+  "prop.nmc_yard_fence_n"
+ ],
+ "dir": 4,
+ "options": {
+  "len": 30,
+  "gate": [
+   -9,
+   -3
+  ]
+ },
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "fence_189ebd.png",
+  "w": 977,
+  "h": 70,
+  "pivotPx": [
+   488,
+   61
+  ],
+  "pivotUnity": [
+   0.499,
+   0.129
+  ],
+  "inkPx": [
+   7,
+   7,
+   968,
+   61
+  ]
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 2.15,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -15,
+     -0.1
+    ],
+    [
+     -9,
+     -0.1
+    ],
+    [
+     -9,
+     0.1
+    ],
+    [
+     -15,
+     0.1
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -3,
+     -0.1
+    ],
+    [
+     15,
+     -0.1
+    ],
+    [
+     15,
+     0.1
+    ],
+    [
+     -3,
+     0.1
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": -0.1,
+  "pivotToSouthEdgePx": 2,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [],
+ "lights": [],
+ "windows": 0,
+ "emitters": [],
+ "lit": false,
+ "words": []
+}

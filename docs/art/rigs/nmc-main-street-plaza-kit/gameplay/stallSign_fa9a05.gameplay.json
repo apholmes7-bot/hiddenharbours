@@ -1,0 +1,93 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "stallSign_fa9a05",
+ "piece": "stallSign",
+ "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.0 (the record names NmcStores, whose props file was not delivered)",
+ "scenes": [
+  "nmcMainStreet",
+  "nmcPlaza"
+ ],
+ "rows": [
+  "prop.nmc_lot_access_10",
+  "prop.nmc_lot_access_11",
+  "prop.nmc_lot_access_14",
+  "prop.nmc_lot_access_15",
+  "prop.nmc_lot_access_3",
+  "prop.nmc_lot_access_4",
+  "prop.nmc_lot_access_s2_8",
+  "prop.nmc_lot_access_s2_9",
+  "prop.nmc_flats_access_cannery",
+  "prop.nmc_flats_access_walkup",
+  "prop.nmc_flats_access_terrace"
+ ],
+ "dir": 4,
+ "options": {},
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "stallSign_fa9a05.png",
+  "w": 27,
+  "h": 67,
+  "pivotPx": [
+   13,
+   59
+  ],
+  "pivotUnity": [
+   0.481,
+   0.119
+  ],
+  "inkPx": [
+   7,
+   7,
+   18,
+   59
+  ]
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 2.1,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -0.2,
+     -0.05
+    ],
+    [
+     0.2,
+     -0.05
+    ],
+    [
+     0.2,
+     0.05
+    ],
+    [
+     -0.2,
+     0.05
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": -0.05,
+  "pivotToSouthEdgePx": 1,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [],
+ "lights": [],
+ "windows": 0,
+ "emitters": [],
+ "lit": false,
+ "words": []
+}

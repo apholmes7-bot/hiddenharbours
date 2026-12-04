@@ -1,0 +1,86 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "msCar_9dda3c",
+ "piece": "msCar",
+ "source": "main-street/nmcMainStreet.js 1.0 (main street redrawn, 10-05)",
+ "scenes": [
+  "nmcMainStreet"
+ ],
+ "rows": [
+  "vehicle.nmc_water_street_car_a5",
+  "vehicle.nmc_water_street_car_b1"
+ ],
+ "dir": 1,
+ "options": {
+  "body": "hatch",
+  "paint": "carW"
+ },
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "msCar_9dda3c.png",
+  "w": 151,
+  "h": 117,
+  "pivotPx": [
+   75,
+   72
+  ],
+  "pivotUnity": [
+   0.497,
+   0.385
+  ],
+  "inkPx": [
+   7,
+   7,
+   142,
+   108
+  ]
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 1)",
+ "foot": [
+  0,
+  0
+ ],
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 1.6,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -0.795,
+     2.139
+    ],
+    [
+     -2.139,
+     0.795
+    ],
+    [
+     0.795,
+     -2.139
+    ],
+    [
+     2.139,
+     -0.795
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": -2.139,
+  "pivotToSouthEdgePx": 44,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [],
+ "lights": [],
+ "windows": 0,
+ "emitters": [],
+ "lit": false,
+ "words": []
+}

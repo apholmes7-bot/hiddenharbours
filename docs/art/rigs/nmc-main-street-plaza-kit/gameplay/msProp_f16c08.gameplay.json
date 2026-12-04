@@ -1,0 +1,89 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "msProp_f16c08",
+ "piece": "msProp",
+ "source": "main-street/nmcMainStreet.js 1.0 (main street redrawn, 10-05)",
+ "scenes": [
+  "nmcMainStreet"
+ ],
+ "rows": [
+  "prop.nmc_outfitter_kayaks_1"
+ ],
+ "dir": 4,
+ "options": {
+  "k": "kayaks",
+  "ms": [
+   "red",
+   "yel",
+   "teal"
+  ]
+ },
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "msProp_f16c08.png",
+  "w": 130,
+  "h": 78,
+  "pivotPx": [
+   64,
+   57
+  ],
+  "pivotUnity": [
+   0.492,
+   0.269
+  ],
+  "inkPx": [
+   7,
+   7,
+   120,
+   69
+  ]
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 1.6,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -1,
+     -0.5
+    ],
+    [
+     1,
+     -0.5
+    ],
+    [
+     1,
+     0.5
+    ],
+    [
+     -1,
+     0.5
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": -0.5,
+  "pivotToSouthEdgePx": 10,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [],
+ "lights": [],
+ "windows": 0,
+ "emitters": [],
+ "lit": false,
+ "words": []
+}

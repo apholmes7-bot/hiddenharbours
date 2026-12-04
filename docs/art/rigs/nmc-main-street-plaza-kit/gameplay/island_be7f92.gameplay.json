@@ -1,0 +1,92 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "island_be7f92",
+ "piece": "island",
+ "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.0 (the record names NmcStores, whose props file was not delivered)",
+ "scenes": [
+  "nmcPlaza"
+ ],
+ "rows": [
+  "prop.nmc_lot_island_01",
+  "prop.nmc_lot_island_02",
+  "prop.nmc_lot_island_03",
+  "prop.nmc_lot_island_04",
+  "prop.nmc_lot_island_n2_w",
+  "prop.nmc_lot_island_n2_e",
+  "prop.nmc_lot_island_s2_w",
+  "prop.nmc_lot_island_s2_e"
+ ],
+ "dir": 4,
+ "options": {
+  "len": 2,
+  "w": 5.5
+ },
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "island_be7f92.png",
+  "w": 79,
+  "h": 138,
+  "pivotPx": [
+   39,
+   73
+  ],
+  "pivotUnity": [
+   0.494,
+   0.471
+  ],
+  "inkPx": [
+   7,
+   6,
+   70,
+   129
+  ]
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 0.8,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -1,
+     -2.75
+    ],
+    [
+     1,
+     -2.75
+    ],
+    [
+     1,
+     2.75
+    ],
+    [
+     -1,
+     2.75
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": -2.75,
+  "pivotToSouthEdgePx": 57,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [],
+ "lights": [],
+ "windows": 0,
+ "emitters": [],
+ "lit": false,
+ "words": []
+}

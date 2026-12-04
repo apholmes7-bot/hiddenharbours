@@ -1,0 +1,87 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "produceBins_61fa6a",
+ "piece": "produceBins",
+ "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.0 (the record names NmcStores, whose props file was not delivered)",
+ "scenes": [
+  "nmcPlaza"
+ ],
+ "rows": [
+  "prop.nmc_grocery_produce_bins"
+ ],
+ "dir": 4,
+ "options": {
+  "mats": [
+   "prodO",
+   "prodR"
+  ]
+ },
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "produceBins_61fa6a.png",
+  "w": 73,
+  "h": 54,
+  "pivotPx": [
+   36,
+   38
+  ],
+  "pivotUnity": [
+   0.493,
+   0.296
+  ],
+  "inkPx": [
+   7,
+   7,
+   64,
+   45
+  ]
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 0.95,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -0.95,
+     -0.425
+    ],
+    [
+     0.95,
+     -0.425
+    ],
+    [
+     0.95,
+     0.425
+    ],
+    [
+     -0.95,
+     0.425
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": -0.425,
+  "pivotToSouthEdgePx": 9,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [],
+ "lights": [],
+ "windows": 0,
+ "emitters": [],
+ "lit": false,
+ "words": []
+}

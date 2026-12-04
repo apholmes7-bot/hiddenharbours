@@ -1,0 +1,179 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "msBlock_173970",
+ "piece": "msBlock",
+ "source": "main-street/nmcMainStreet.js 1.0 (main street redrawn, 10-05)",
+ "scenes": [
+  "nmcMainStreet"
+ ],
+ "rows": [
+  "structure.nmc_main_street_east_row"
+ ],
+ "dir": 4,
+ "options": {
+  "id": "east_row",
+  "w": 22.4,
+  "d": 10.5,
+  "fl": [
+   3.4,
+   3,
+   3
+  ],
+  "base": 0.45,
+  "clad": "brick",
+  "top": {
+   "t": "flat",
+   "par": 1.1,
+   "cor": "corbel"
+  },
+  "up": "seg",
+  "bays": [
+   {
+    "w": 5.6,
+    "door": 1,
+    "dw": 1,
+    "dc": 1.2,
+    "dh": 2.35,
+    "gw": 2,
+    "gww": 1,
+    "gwh": 1.9,
+    "n": 2
+   },
+   {
+    "w": 5.6,
+    "door": 1,
+    "dw": 1,
+    "dc": 1.2,
+    "dh": 2.35,
+    "gw": 2,
+    "gww": 1,
+    "gwh": 1.9,
+    "n": 2
+   },
+   {
+    "w": 5.6,
+    "door": 1,
+    "dw": 1,
+    "dc": 1.2,
+    "dh": 2.35,
+    "gw": 2,
+    "gww": 1,
+    "gwh": 1.9,
+    "n": 2
+   },
+   {
+    "w": 5.6,
+    "door": 1,
+    "dw": 1,
+    "dc": 1.2,
+    "dh": 2.35,
+    "gw": 2,
+    "gww": 1,
+    "gwh": 1.9,
+    "n": 2
+   }
+  ],
+  "roof": {
+   "chim": [
+    [
+     -8.4,
+     5
+    ],
+    [
+     -2.8,
+     5
+    ],
+    [
+     2.8,
+     5
+    ],
+    [
+     8.4,
+     5
+    ]
+   ],
+   "hatch": [
+    [
+     0,
+     7.5
+    ]
+   ]
+  }
+ },
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "msBlock_173970.png",
+  "w": 739,
+  "h": 504,
+  "pivotPx": [
+   369,
+   486
+  ],
+  "pivotUnity": [
+   0.499,
+   0.036
+  ],
+  "inkPx": [
+   7,
+   6,
+   730,
+   495
+  ],
+  "night": "msBlock_173970_night.png"
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "nightSky": {
+  "time": 22.5,
+  "cloud": 0.05
+ },
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 10.5,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -11.2,
+     0
+    ],
+    [
+     11.2,
+     0
+    ],
+    [
+     11.2,
+     10.5
+    ],
+    [
+     -11.2,
+     10.5
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": 0,
+  "pivotToSouthEdgePx": 0,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [],
+ "lights": [],
+ "windows": 24,
+ "emitters": [
+  "dim",
+  "win"
+ ],
+ "lit": true,
+ "words": []
+}

@@ -1,0 +1,92 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "msCharger_825f2f",
+ "piece": "msCharger",
+ "source": "main-street/nmcMainStreet.js 1.0 (main street redrawn, 10-05)",
+ "scenes": [
+  "nmcMainStreet"
+ ],
+ "rows": [
+  "structure.nmc_lot_chargers"
+ ],
+ "dir": 4,
+ "options": {
+  "n": 2,
+  "gap": 3
+ },
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "msCharger_825f2f.png",
+  "w": 224,
+  "h": 85,
+  "pivotPx": [
+   102,
+   63
+  ],
+  "pivotUnity": [
+   0.455,
+   0.259
+  ],
+  "inkPx": [
+   6,
+   6,
+   215,
+   76
+  ],
+  "night": "msCharger_825f2f_night.png"
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "nightSky": {
+  "time": 22.5,
+  "cloud": 0.05
+ },
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 2.3,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -3.5,
+     -0.5
+    ],
+    [
+     3.5,
+     -0.5
+    ],
+    [
+     3.5,
+     0.5
+    ],
+    [
+     -3.5,
+     0.5
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": -0.5,
+  "pivotToSouthEdgePx": 10,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [],
+ "lights": [],
+ "windows": 0,
+ "emitters": [
+  "glow"
+ ],
+ "lit": true,
+ "words": []
+}

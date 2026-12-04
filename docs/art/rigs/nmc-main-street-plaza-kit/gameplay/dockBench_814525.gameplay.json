@@ -1,0 +1,85 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "dockBench_814525",
+ "piece": "dockBench",
+ "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.0 (the record names NmcCreekHouses, whose props file was not delivered)",
+ "scenes": [
+  "nmcPlaza"
+ ],
+ "rows": [
+  "prop.nmc_flats_walkup_bench",
+  "prop.nmc_flats_terrace_bench_3"
+ ],
+ "dir": 4,
+ "options": {
+  "m": "trimW"
+ },
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "dockBench_814525.png",
+  "w": 62,
+  "h": 45,
+  "pivotPx": [
+   30,
+   33
+  ],
+  "pivotUnity": [
+   0.484,
+   0.267
+  ],
+  "inkPx": [
+   6,
+   6,
+   53,
+   36
+  ]
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 0.9,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -0.75,
+     -0.25
+    ],
+    [
+     0.75,
+     -0.25
+    ],
+    [
+     0.75,
+     0.25
+    ],
+    [
+     -0.75,
+     0.25
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": -0.25,
+  "pivotToSouthEdgePx": 5,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [],
+ "lights": [],
+ "windows": 0,
+ "emitters": [],
+ "lit": false,
+ "words": []
+}

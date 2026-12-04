@@ -1,0 +1,85 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "bikeRack_ad6856",
+ "piece": "bikeRack",
+ "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.0 (the record names NmcStores, whose props file was not delivered)",
+ "scenes": [
+  "nmcPlaza"
+ ],
+ "rows": [
+  "prop.nmc_grocery_bikes",
+  "prop.nmc_flats_bikes_cannery",
+  "prop.nmc_flats_bikes_walkup",
+  "prop.nmc_flats_walkup_bikes_front"
+ ],
+ "dir": 4,
+ "options": {},
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "bikeRack_ad6856.png",
+  "w": 85,
+  "h": 48,
+  "pivotPx": [
+   42,
+   33
+  ],
+  "pivotUnity": [
+   0.494,
+   0.313
+  ],
+  "inkPx": [
+   7,
+   7,
+   76,
+   39
+  ]
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 0.85,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -1.1,
+     -0.35
+    ],
+    [
+     1.1,
+     -0.35
+    ],
+    [
+     1.1,
+     0.35
+    ],
+    [
+     -1.1,
+     0.35
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": -0.35,
+  "pivotToSouthEdgePx": 7,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [],
+ "lights": [],
+ "windows": 0,
+ "emitters": [],
+ "lit": false,
+ "words": []
+}

@@ -1,0 +1,107 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "lotPole_a7ef72",
+ "piece": "lotPole",
+ "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.0 (the record names NmcStores, whose props file was not delivered)",
+ "scenes": [
+  "nmcPlaza"
+ ],
+ "rows": [
+  "prop.nmc_lot_pole_s2_w",
+  "prop.nmc_lot_pole_s2_e"
+ ],
+ "dir": 4,
+ "options": {
+  "heads": 1
+ },
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "lotPole_a7ef72.png",
+  "w": 70,
+  "h": 206,
+  "pivotPx": [
+   15,
+   193
+  ],
+  "pivotUnity": [
+   0.214,
+   0.063
+  ],
+  "inkPx": [
+   6,
+   7,
+   60,
+   197
+  ],
+  "night": "lotPole_a7ef72_night.png"
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "nightSky": {
+  "time": 22.5,
+  "cloud": 0.05
+ },
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 7.5,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -0.75,
+     -0.3
+    ],
+    [
+     0.75,
+     -0.3
+    ],
+    [
+     0.75,
+     0.3
+    ],
+    [
+     -0.75,
+     0.3
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": -0.3,
+  "pivotToSouthEdgePx": 6,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [],
+ "lights": [
+  {
+   "at": [
+    1.1,
+    0
+   ],
+   "z": 7.1,
+   "colour": "#ffe9c4",
+   "strength": 0.9,
+   "radiusMetres": 9,
+   "atPx": [
+    50,
+    19
+   ]
+  }
+ ],
+ "windows": 0,
+ "emitters": [
+  "glow"
+ ],
+ "lit": true,
+ "words": []
+}

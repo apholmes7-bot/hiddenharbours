@@ -1,0 +1,86 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "hedge_557b5f",
+ "piece": "hedge",
+ "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.0 (the record names NmcCreekHouses, whose props file was not delivered)",
+ "scenes": [
+  "nmcPlaza"
+ ],
+ "rows": [
+  "prop.nmc_flats_hedge_walkup"
+ ],
+ "dir": 4,
+ "options": {
+  "len": 26.1,
+  "h": 1,
+  "d": 0.7
+ },
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "hedge_557b5f.png",
+  "w": 850,
+  "h": 53,
+  "pivotPx": [
+   424,
+   38
+  ],
+  "pivotUnity": [
+   0.499,
+   0.283
+  ],
+  "inkPx": [
+   6,
+   6,
+   841,
+   44
+  ]
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 1,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -13.05,
+     -0.35
+    ],
+    [
+     13.05,
+     -0.35
+    ],
+    [
+     13.05,
+     0.35
+    ],
+    [
+     -13.05,
+     0.35
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": -0.35,
+  "pivotToSouthEdgePx": 7,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [],
+ "lights": [],
+ "windows": 0,
+ "emitters": [],
+ "lit": false,
+ "words": []
+}

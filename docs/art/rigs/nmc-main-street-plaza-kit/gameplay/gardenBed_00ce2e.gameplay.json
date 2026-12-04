@@ -1,0 +1,87 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "gardenBed_00ce2e",
+ "piece": "gardenBed",
+ "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.0 (the record names NmcCreekHouses, whose props file was not delivered)",
+ "scenes": [
+  "nmcPlaza"
+ ],
+ "rows": [
+  "prop.nmc_flats_walkup_bed_w",
+  "prop.nmc_flats_walkup_bed_e"
+ ],
+ "dir": 4,
+ "options": {
+  "w": 6.6,
+  "d": 1.5,
+  "mix": "hydrangea"
+ },
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "gardenBed_00ce2e.png",
+  "w": 231,
+  "h": 63,
+  "pivotPx": [
+   115,
+   39
+  ],
+  "pivotUnity": [
+   0.498,
+   0.381
+  ],
+  "inkPx": [
+   7,
+   6,
+   222,
+   53
+  ]
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 0.72,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -3.3,
+     -0.75
+    ],
+    [
+     3.3,
+     -0.75
+    ],
+    [
+     3.3,
+     0.75
+    ],
+    [
+     -3.3,
+     0.75
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": -0.75,
+  "pivotToSouthEdgePx": 15,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [],
+ "lights": [],
+ "windows": 0,
+ "emitters": [],
+ "lit": false,
+ "words": []
+}

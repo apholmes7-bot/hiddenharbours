@@ -1,0 +1,85 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "raisedBeds_1d8d25",
+ "piece": "raisedBeds",
+ "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.0 (the record names NmcShoreLane, whose props file was not delivered)",
+ "scenes": [
+  "nmcPlaza"
+ ],
+ "rows": [
+  "prop.nmc_flats_garden_beds_2"
+ ],
+ "dir": 4,
+ "options": {
+  "n": 2,
+  "seed": 1
+ },
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "raisedBeds_1d8d25.png",
+  "w": 101,
+  "h": 56,
+  "pivotPx": [
+   50,
+   35
+  ],
+  "pivotUnity": [
+   0.495,
+   0.375
+  ],
+  "inkPx": [
+   7,
+   6,
+   92,
+   46
+  ]
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 0.8,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -1.5,
+     -0.6
+    ],
+    [
+     1.5,
+     -0.6
+    ],
+    [
+     1.5,
+     0.6
+    ],
+    [
+     -1.5,
+     0.6
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": -0.6,
+  "pivotToSouthEdgePx": 12,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [],
+ "lights": [],
+ "windows": 0,
+ "emitters": [],
+ "lit": false,
+ "words": []
+}
