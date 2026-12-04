@@ -55,6 +55,10 @@ namespace HiddenHarbours.Tools.RigBaking
             new Outfit(CharacterRigKit.Rig10, "basil", "Basil", "skipper", "Skipper", "Basil",
                        ("garment", "sweater"), ("shirt", "cream"), ("outfit", "char"),
                        ("hat", "captain"), ("hatCol", "navy")),
+            // Hubert Gaudet, who keeps The Dory & Lantern (2026-12-03): the broad deck boss's body (an outfit
+            // changes the clothes, never the person) in a white shirt and a canvas bar apron, bareheaded.
+            new Outfit(CharacterRigKit.Rig10, "hubert", "Hubert", "deckboss", "DeckBoss", "Hubert",
+                       ("garment", "apron"), ("shirt", "white"), ("outfit", "char"), ("hat", "none")),
         };
 
         /// <summary>The outfit baked under <paramref name="key"/> from <paramref name="kit"/>, or null.</summary>

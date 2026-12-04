@@ -230,6 +230,27 @@ namespace HiddenHarbours.App.Editor
                         At(20.00f, StPetersRoutines.StationCottageStep, RoutineActivity.Home,
                            "in off the garden onto her own step, on her own ground, for the night"),
                     }),
+
+            // -----------------------------------------------------------------------------------------
+            new Day("HubertGaudet", "routine.hubert_gaudet", walkSpeed: 1.10f, jitterMinutes: 3f,
+                    why: "the tavern keeper LIVES OVER THE TAVERN (owner 2026-12-03: \"a new resident, create " +
+                         "an apartment above it\"). He opens the door at noon and keeps the bar until midnight, " +
+                         "then up the backroom stair to bed; his mornings are the island's like anyone's. " +
+                         "His home station is in the backroom at the stair's foot: a routine has no storeys, " +
+                         "so 'upstairs' is the foot of the stair, behind the staff door",
+                    new[]
+                    {
+                        At(0.25f, StPetersRoutines.StationHomeTavern, RoutineActivity.Home,
+                           "the bar shut and swept, through the backroom and up the stair to bed"),
+                        At(9.00f, StPetersRoutines.StationStoreCustomerA, RoutineActivity.Errand,
+                           "his morning errand: down the lane to LeBlanc's while the counter is quiet"),
+                        At(10.25f, StPetersRoutines.StationPostOfficeDoor, RoutineActivity.Errand,
+                           "and on to the post office for the mail before he opens"),
+                        At(11.25f, StPetersRoutines.StationHomeTavern, RoutineActivity.Home,
+                           "home through the back, to get the place ready"),
+                        At(12.00f, StPetersRoutines.StationTavernKeeper, RoutineActivity.Work,
+                           "behind the bar at noon when the door opens, and there until it shuts at midnight"),
+                    }),
         };
 
         [MenuItem(MenuBuild, priority = 240)]

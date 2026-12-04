@@ -67,6 +67,29 @@ namespace HiddenHarbours.World
                  "Only the store front's lit windows glow, and only from outside. Read when the tavern prefab is built.")]
         public Color NightGlassColour = new Color(0.08f, 0.10f, 0.14f, 1f);
 
+        [Header("The backroom and the keeper's flat (owner 2026-12-03: a backroom, an apartment above)")]
+        [Tooltip("How bright the backroom's wall lamp is over the same village light preset. It is lit with the " +
+                 "barroom's lamps. Read when the tavern prefab is built.")]
+        [Min(0f)] public float BackroomLampGlowIntensityScale = 0.6f;
+
+        [Tooltip("The most the backroom lamp's light reaches, metres. The builder takes the less of this and the " +
+                 "distance to the room's own walls, so the pool never lights the ground outside. Read when the " +
+                 "tavern prefab is built.")]
+        [Min(0f)] public float BackroomLampGlowReachMetres = 4f;
+
+        [Tooltip("How bright each of the flat's wall lamps is over the same village light preset. Read when the " +
+                 "tavern prefab is built.")]
+        [Min(0f)] public float FlatLampGlowIntensityScale = 0.6f;
+
+        [Tooltip("The most each of the flat's lamps reaches, metres; capped by the flat's walls as above. Read when " +
+                 "the tavern prefab is built.")]
+        [Min(0f)] public float FlatLampGlowReachMetres = 4f;
+
+        [Tooltip("Hour after midnight (0 to 12) the flat's lamps and its lit front windows go out: the keeper has " +
+                 "shut the bar at ClosesHour and gone up to bed. They come on again at LampsLitFromHour (or the " +
+                 "shared sky's night) in the evening, whether or not the bar is open.")]
+        [Range(0f, 12f)] public float FlatLampsOutHour = 0.75f;
+
         [Header("The keeper (an owner question: who keeps the bar, and how they look)")]
         [Tooltip("Off until the owner names and dresses a keeper: the bar stands unstaffed and no villager " +
                  "is sent behind it. Turning it on without a keeper below is a content-test failure.")]
@@ -93,5 +116,13 @@ namespace HiddenHarbours.World
         /// (<see cref="LampsLitFromHour"/>) or the shared sky's night.</summary>
         public bool LampsLitAt(float hourOfDay, bool skyNight)
             => IsOpenAt(hourOfDay) && StoreFrontDef.IsLitAt(hourOfDay, skyNight, LampsLitFromHour);
+
+        /// <summary>True when the keeper's flat is lit at <paramref name="hourOfDay"/>: from dusk (or the shared
+        /// sky's night) in the evening until <see cref="FlatLampsOutHour"/> after midnight, then dark through the
+        /// small hours and the morning (<see cref="StoreFrontPiece.NoonHour"/>), open or shut. The front's lit
+        /// upper windows go out at the same hour (<see cref="StoreFrontPiece.NightUntilHour"/>).</summary>
+        public bool FlatLitAt(float hourOfDay, bool skyNight)
+            => !StoreFrontPiece.PutOutAt(hourOfDay, FlatLampsOutHour)
+               && StoreFrontDef.IsLitAt(hourOfDay, skyNight, LampsLitFromHour);
     }
 }

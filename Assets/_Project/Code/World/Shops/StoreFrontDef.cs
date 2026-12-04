@@ -57,6 +57,20 @@ namespace HiddenHarbours.World
         /// after midnight): it shows only while open and lit. Off for every piece authored before it, whose
         /// boards stay lit all night as they always did.</summary>
         public bool NightOnlyWhileOpen;
+
+        /// <summary>A night picture put out after this early-morning hour (0 to 12) and lit again at the evening:
+        /// a lamp someone carries up to bed and puts out (the tavern keeper's flat over the barroom). 0 = never put
+        /// out early, as every piece authored before it. Out from this hour until <see cref="NoonHour"/>.</summary>
+        [Range(0f, 12f)] public float NightUntilHour;
+
+        /// <summary>Where the morning ends for <see cref="NightUntilHour"/>: a picture put out after midnight stays
+        /// out until noon, so the dark before dawn does not light it again.</summary>
+        public const float NoonHour = 12f;
+
+        /// <summary>True when a night picture with <paramref name="untilHour"/> is put out at
+        /// <paramref name="hourOfDay"/>.</summary>
+        public static bool PutOutAt(float hourOfDay, float untilHour) =>
+            untilHour > 0f && hourOfDay >= untilHour && hourOfDay < NoonHour;
     }
 
     /// <summary>

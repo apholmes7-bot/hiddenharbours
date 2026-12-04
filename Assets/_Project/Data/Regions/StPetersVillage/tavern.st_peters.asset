@@ -25,8 +25,14 @@ MonoBehaviour:
   FrontLampGlowIntensityScale: 1.2
   FrontLampGlowReachMetres: 7
   NightGlassColour: {r: 0.08, g: 0.1, b: 0.14, a: 1}
-  KeeperStaffed: 0
-  Keeper: {fileID: 0}
+  BackroomLampGlowIntensityScale: 0.6
+  BackroomLampGlowReachMetres: 4
+  FlatLampGlowIntensityScale: 0.6
+  FlatLampGlowReachMetres: 4
+  FlatLampsOutHour: 0.75
+  KeeperStaffed: 1
+  Keeper: {fileID: 11400000, guid: 9a463bb2f9454f779ebbd183834953d8, type: 2}
   Why: 'The village tavern on the road west of the green (owner 2026-12-03): open
-    noon to midnight, most of the village in of an evening, a few at midday. The bar
-    stands unstaffed until the owner names and dresses a keeper. Nothing is sold.'
+    noon to midnight, most of the village in of an evening, a few at midday. Kept by
+    Hubert Gaudet, who lives in the flat over it (round 5: a backroom behind the bar,
+    the flat above). Nothing is sold.'

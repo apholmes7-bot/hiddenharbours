@@ -19,9 +19,12 @@ namespace HiddenHarbours.World
         [SerializeField] private TavernDef _def;
         [Tooltip("What is switched on while the lamps are lit: each lamp's lit picture and its glow.")]
         [SerializeField] private GameObject[] _lit = new GameObject[0];
+        [Tooltip("What is switched on while the keeper's flat over the barroom is lit (TavernDef.FlatLitAt): its lamps' lit pictures and glows.")]
+        [SerializeField] private GameObject[] _flatLit = new GameObject[0];
 
         private float _sinceCheck;
         private int _shown = -1;   // -1 not yet decided, 0 out, 1 lit
+        private int _flatShown = -1;
 
         /// <summary>The tavern these lamps belong to.</summary>
         public TavernDef Def => _def;
@@ -32,12 +35,20 @@ namespace HiddenHarbours.World
         /// <summary>The objects switched with the lamps.</summary>
         public GameObject[] LitObjects => _lit;
 
+        /// <summary>The objects switched with the flat's lamps.</summary>
+        public GameObject[] FlatLitObjects => _flatLit;
+
+        /// <summary>True while the flat's lamps are lit.</summary>
+        public bool FlatLit => _flatShown == 1;
+
         /// <summary>For the prefab builder and tests.</summary>
-        public void Configure(TavernDef def, GameObject[] lit)
+        public void Configure(TavernDef def, GameObject[] lit, GameObject[] flatLit = null)
         {
             _def = def;
             _lit = lit ?? new GameObject[0];
+            _flatLit = flatLit ?? new GameObject[0];
             _shown = -1;
+            _flatShown = -1;
         }
 
         /// <summary>Lights or puts out the lamps for <paramref name="hourOfDay"/>, given whether the shared sky
@@ -48,10 +59,21 @@ namespace HiddenHarbours.World
             if (want != _shown)
             {
                 _shown = want;
-                for (int i = 0; i < _lit.Length; i++)
-                    if (_lit[i] != null && _lit[i].activeSelf != (want == 1)) _lit[i].SetActive(want == 1);
+                Switch(_lit, want == 1);
+            }
+            int flat = _def != null && _def.FlatLitAt(hourOfDay, skyNight) ? 1 : 0;
+            if (flat != _flatShown)
+            {
+                _flatShown = flat;
+                Switch(_flatLit, flat == 1);
             }
             return want == 1;
+        }
+
+        private static void Switch(GameObject[] objects, bool on)
+        {
+            for (int i = 0; i < objects.Length; i++)
+                if (objects[i] != null && objects[i].activeSelf != on) objects[i].SetActive(on);
         }
 
         private void OnEnable()

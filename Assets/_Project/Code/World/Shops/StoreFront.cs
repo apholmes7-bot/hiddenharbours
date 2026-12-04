@@ -24,6 +24,9 @@ namespace HiddenHarbours.World
         private readonly List<GameObject> _nightPictures = new List<GameObject>();
         private readonly List<GameObject> _nightWhileOpen = new List<GameObject>();
         private int _night = -1;   // -1 not yet decided, 0 day, 1 night
+        private readonly List<GameObject> _nightUntil = new List<GameObject>();
+        private readonly List<float> _nightUntilHour = new List<float>();
+        private float _hour = -1f;   // the hour last looked at, for the pictures put out early; -1 not yet
         private BuildingInterior _building;
         private float _sinceCheck;
         private int _shown = -1;   // -1 not yet decided, 0 put away, 1 out
@@ -84,6 +87,7 @@ namespace HiddenHarbours.World
                     lit.SetActive(false);
                     _nightPictures.Add(lit);
                     if (piece.NightOnlyWhileOpen) _nightWhileOpen.Add(lit);
+                    if (piece.NightUntilHour > 0f) { _nightUntil.Add(lit); _nightUntilHour.Add(piece.NightUntilHour); }
                 }
             }
         }
@@ -111,8 +115,18 @@ namespace HiddenHarbours.World
                 GameObject picture = _nightPictures[i];
                 if (picture == null) continue;
                 bool want = _night == 1 && (_shown != 0 || !_nightWhileOpen.Contains(picture));
+                int early = _nightUntil.IndexOf(picture);
+                if (early >= 0 && _hour >= 0f && StoreFrontPiece.PutOutAt(_hour, _nightUntilHour[early])) want = false;
                 if (picture.activeSelf != want) picture.SetActive(want);
             }
+        }
+
+        /// <summary>Tells the front the hour, for the night pictures put out early in the morning (<see
+        /// cref="StoreFrontPiece.NightUntilHour"/>). Public so a test drives it without a clock.</summary>
+        public void ApplyLateHour(float hourOfDay)
+        {
+            _hour = hourOfDay;
+            if (_nightUntil.Count > 0 && _night != -1) ShowNightPictures();
         }
 
         private static GameObject Light(GameObject lamp, StoreFrontPiece piece)
@@ -194,6 +208,7 @@ namespace HiddenHarbours.World
             if (clock != null)
             {
                 ApplyHour(clock.HourOfDay);
+                if (_nightUntil.Count > 0) ApplyLateHour(clock.HourOfDay);
                 // The board is lit over the same hours as the village's windows (the shared sky's sunset to
                 // sunrise), or from the front's own dusk hour when it names one (the tavern's windows).
                 if (_nightPictures.Count > 0)

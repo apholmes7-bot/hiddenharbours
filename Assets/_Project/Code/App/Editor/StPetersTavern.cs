@@ -71,9 +71,9 @@ namespace HiddenHarbours.App.Editor
         public static readonly Vector2 Site = new Vector2(-7.25f, 8.6875f);
 
         /// <summary>The junction the villagers walk to, from the ground centre: a stride out in front of the street
-        /// door (the door in the middle of the 9.52 m eave front, the front wall 2.39 m south of centre at the
-        /// ground's 0.64 depth scale).</summary>
-        public static readonly Vector2 DooryardOffset = new Vector2(0f, -3.6f);
+        /// door (the door in the middle of the 12.04 m eave front, the front wall 2.84 m south of centre at the
+        /// ground's 0.64 depth scale; round 5 grew the house from 9.52 x 7.44 m).</summary>
+        public static readonly Vector2 DooryardOffset = new Vector2(0f, -4.05f);
 
         /// <summary>How far the junction may sit from a stride in front of the door the room actually has.</summary>
         public const float DooryardToleranceMetres = 0.35f;
@@ -130,17 +130,75 @@ namespace HiddenHarbours.App.Editor
             }
         }
 
-        /// <summary>The six seats, each on a stool in <see cref="Furniture"/>. The bar runs along the back wall
-        /// east of the door; the round table by the stove stands at the west end, where the chimney is.</summary>
+        /// <summary>The six seats the villagers' days name, each on a stool in <see cref="Furniture"/> (there are
+        /// more stools than seats: the room is laid for a busier night than the island has people). The bar runs
+        /// along the backroom partition east of the door; the round table by the stove stands at the west end,
+        /// where the chimney is.</summary>
         public static readonly Seat[] Seats =
         {
-            new Seat(StPetersRoutines.StationTavernBarA, new Vector2(1.55f, 0.62f), 0f, "a stool at the bar, the west end"),
-            new Seat(StPetersRoutines.StationTavernBarB, new Vector2(2.3f, 0.62f), 0f, "a stool at the bar, the middle"),
-            new Seat(StPetersRoutines.StationTavernBarC, new Vector2(3.05f, 0.62f), 0f, "a stool at the bar, the east end"),
-            new Seat(StPetersRoutines.StationTavernTableA, new Vector2(-3.75f, 0.5f), 90f, "the round table by the stove, its west stool"),
-            new Seat(StPetersRoutines.StationTavernTableB, new Vector2(-2.05f, 0.5f), 270f, "the round table by the stove, its east stool"),
-            new Seat(StPetersRoutines.StationTavernTableC, new Vector2(-3.05f, -1.35f), 90f, "the round table by the door, its west stool"),
+            new Seat(StPetersRoutines.StationTavernBarA, new Vector2(1.07f, 1.0f), 0f, "a stool at the bar, the west end"),
+            new Seat(StPetersRoutines.StationTavernBarB, new Vector2(1.77f, 1.0f), 0f, "a stool at the bar, the middle"),
+            new Seat(StPetersRoutines.StationTavernBarC, new Vector2(2.47f, 1.0f), 0f, "a stool at the bar, the east end"),
+            new Seat(StPetersRoutines.StationTavernTableA, new Vector2(-5.05f, 1.15f), 90f, "the round table by the stove, its west stool"),
+            new Seat(StPetersRoutines.StationTavernTableB, new Vector2(-3.35f, 1.15f), 270f, "the round table by the stove, its east stool"),
+            new Seat(StPetersRoutines.StationTavernTableC, new Vector2(-4.45f, -1.35f), 90f, "the round table by the door, its west stool"),
         };
+
+        /// <summary>The keeper's two places (round 5): behind the bar, facing the room, and home, at the foot of
+        /// his stair in the backroom (the routine engine has no storeys; standing there, he has gone up).</summary>
+        public static readonly Seat[] Posts =
+        {
+            new Seat(StPetersRoutines.StationTavernKeeper, new Vector2(1.77f, 2.05f), 180f,
+                     "behind the bar, between the counter and the back shelf, facing the room"),
+            new Seat(StPetersRoutines.StationHomeTavern, new Vector2(5.3f, -1.2f), 0f,
+                     "the foot of the stair in the backroom, up to the flat over the barroom"),
+        };
+
+        /// <summary>Every station the tavern lays: the seats, then the keeper's places.</summary>
+        public static IEnumerable<Seat> AllStations => Seats.Concat(Posts);
+
+        /// <summary>
+        /// <b>The rooms, round 5</b> (owner 2026-12-03: "larger with a backroom for stores/kegs/maintenance",
+        /// "an apartment above it"). World metres from the storey's ground centre: x east, y north at the
+        /// ground's 0.64 depth scale. The room kit bakes each storey as one open room; the wall between the
+        /// barroom and the backroom, the stair and the flat's bathroom closet are drawn over it by
+        /// <c>docs/art/st-peters-tavern/make_tavern_rooms.py</c>, which holds the same numbers (a test reads
+        /// its TavernRoomPieces.json back against these), and their colliders are the upper-level plan's
+        /// (<see cref="StPetersInteriors.UpperLevelFor"/>, in the room's own turned frame).
+        /// </summary>
+        public static class Rooms
+        {
+            /// <summary>The outer walls: 12.04 m along the street, 8.88 m deep.</summary>
+            public const float OuterHalfWidth = 6.02f, OuterHalfDepth = 2.8416f;
+            /// <summary>The wall between the barroom (west) and the backroom (east), on the facade's middle
+            /// east window's mullion so neither room loses half a window.</summary>
+            public const float PartitionX0 = 2.87f, PartitionX1 = 3.17f;
+            /// <summary>The partition's doorway runs from here to the back wall, behind the bar.</summary>
+            public const float PartitionDoorY0 = 1.73f;
+            /// <summary>The backroom's stair, up along the east wall, foot south and head north.</summary>
+            public const float StairX0 = 4.97f, StairX1 = 5.72f, StairY0 = -0.58f, StairY1 = 1.92f;
+            /// <summary>The flat's bathroom closet in the north-west corner: its east wall and its front.</summary>
+            public const float ClosetX0 = -4.27f, ClosetX1 = -3.97f, ClosetFrontY0 = 0.92f, ClosetFrontY1 = 1.11f;
+            /// <summary>The closet's door in its east wall.</summary>
+            public const float ClosetDoorY0 = 1.56f, ClosetDoorY1 = 2.07f;
+
+            /// <summary>The written pieces' record and its folder.</summary>
+            public const string PiecesRecordPath = InteriorArtFolder + "/TavernRoomPieces.json";
+            public const string PartitionStem = "TavernRoom_Partition", StairStem = "TavernRoom_Stair",
+                                StairwellStem = "TavernRoom_Stairwell", ClosetStem = "TavernRoom_Closet";
+
+            /// <summary>The box a room's lamps light, x0, x1 (the storey's whole depth): the barroom west of
+            /// the partition, the backroom east of it, the flat the whole storey.</summary>
+            public static (float x0, float x1) Span(TavernRoom room) => room switch
+            {
+                TavernRoom.Backroom => (PartitionX1, OuterHalfWidth),
+                TavernRoom.Flat => (-OuterHalfWidth, OuterHalfWidth),
+                _ => (-OuterHalfWidth, PartitionX0),
+            };
+        }
+
+        /// <summary>Which room a piece stands in. The flat is the storey above.</summary>
+        public enum TavernRoom { Public, Backroom, Flat }
 
         /// <summary>One of the art drop's interior sheets: eight facings in a row, its cell, its pivot from the
         /// cell's top-left and its floor footprint (InteriorProps_tavern.json).</summary>
@@ -210,12 +268,17 @@ namespace HiddenHarbours.App.Editor
             public readonly bool Solid;
             public readonly bool Lamp;
             public readonly LampWall Wall;
+            public readonly TavernRoom Room;
 
             public Piece(string name, PropSheet sheet, int facing, Vector2 offset, bool solid, bool lamp = false,
-                         LampWall wall = LampWall.Back)
+                         LampWall wall = LampWall.Back, TavernRoom room = TavernRoom.Public)
             {
                 Name = name; Sheet = sheet; Facing = facing; Offset = offset; Solid = solid; Lamp = lamp; Wall = wall;
+                Room = room;
             }
+
+            /// <summary>The storey it stands on: the flat is one up.</summary>
+            public int Level => Room == TavernRoom.Flat ? 1 : 0;
         }
 
         /// <summary>Which wall a lamp hangs on: the back wall (facing the camera), or a side wall at the door end
@@ -262,48 +325,165 @@ namespace HiddenHarbours.App.Editor
             return prefix + p.Name.Replace("wall lamp ", "").Replace(' ', '_');
         }
 
-        /// <summary>The barroom, as the art drop's contact sheet lays it: the counter (its plain front to the
-        /// room) and the open shelf behind it, three stools at the bar, two round tables with a stool each side
-        /// and a third by the east window, four wall lamps along the back wall and one on each side wall at the
-        /// door end. Stools do not block: they
-        /// are what the villagers sit on.</summary>
+        /// <summary>
+        /// <b>The furniture, three rooms</b> (round 5). Offsets from the storey's ground centre, world metres.
+        ///
+        /// <para><b>The barroom</b> (x -5.72 to the partition at 2.87): the counter along the partition's west
+        /// side, its plain front to the room and its flap at the west end, the open shelf behind it, three stools
+        /// at the bar; four round tables, two along the back by the stove and two by the front, a stool each side.
+        /// Three wall lamps along the back wall and one at the door end on each side, the east one on the
+        /// partition.</para>
+        ///
+        /// <para><b>The backroom</b> (staff only, through the doorway behind the bar): the tool shelf on the back
+        /// wall, the workbench in the middle of the floor, kegs along the partition and crates by the street's
+        /// delivery door, the stair up the east wall, one lamp on the partition.</para>
+        ///
+        /// <para><b>The flat</b> (the storey above): the bed against the west wall, the dresser on the back
+        /// wall, two armchairs on a rug in the front east corner, three wall lamps. Its kitchen and bathroom are
+        /// the room kit's own fixtures (<see cref="FlatFixtures"/>), its stairwell and closet drawn
+        /// (<see cref="Rooms"/>).</para>
+        ///
+        /// <para>Stools do not block: they are what the villagers sit on. The rug is walked on.</para>
+        /// </summary>
         public static readonly Piece[] Furniture =
         {
-            new Piece("bar counter", BarCounter, 4, new Vector2(2.3f, 1.15f), true),
-            new Piece("back shelf", BackShelf, 0, new Vector2(2.3f, 2.12f), true),
-            new Piece("bar stool west", Stool, 0, new Vector2(1.55f, 0.62f), false),
-            new Piece("bar stool middle", Stool, 0, new Vector2(2.3f, 0.62f), false),
-            new Piece("bar stool east", Stool, 0, new Vector2(3.05f, 0.62f), false),
-            new Piece("round table by the stove", RoundTable, 0, new Vector2(-2.9f, 0.5f), true),
-            new Piece("stove table stool west", Stool, 0, new Vector2(-3.75f, 0.5f), false),
-            new Piece("stove table stool east", Stool, 0, new Vector2(-2.05f, 0.5f), false),
-            new Piece("round table by the door", RoundTable, 0, new Vector2(-2.2f, -1.35f), true),
-            new Piece("door table stool west", Stool, 0, new Vector2(-3.05f, -1.35f), false),
-            new Piece("door table stool east", Stool, 0, new Vector2(-1.35f, -1.35f), false),
-            new Piece("round table by the east window", RoundTable, 0, new Vector2(2.4f, -1.35f), true),
-            new Piece("east table stool west", Stool, 0, new Vector2(1.55f, -1.35f), false),
-            new Piece("east table stool east", Stool, 0, new Vector2(3.25f, -1.35f), false),
-            new Piece("wall lamp far west", WallLamp, 0, new Vector2(-3.6f, 2.25f), false, lamp: true),
-            new Piece("wall lamp west", WallLamp, 0, new Vector2(-1.2f, 2.25f), false, lamp: true),
-            new Piece("wall lamp east", WallLamp, 0, new Vector2(1.2f, 2.25f), false, lamp: true),
-            new Piece("wall lamp far east", WallLamp, 0, new Vector2(3.6f, 2.25f), false, lamp: true),
-            // The door end: one lamp on each side wall, in front of the two front tables, so the people at them
-            // are lit on the faces the camera sees (the back-wall lamps are behind them).
-            new Piece("wall lamp door west", WallLamp, WestWallLampFacing, new Vector2(-4.65f, -1.9f), false,
+            // ---- the barroom
+            new Piece("bar counter", BarCounter, 4, new Vector2(1.77f, 1.5f), true),
+            new Piece("back shelf", BackShelf, 0, new Vector2(1.77f, 2.5f), true),
+            new Piece("bar stool west", Stool, 0, new Vector2(1.07f, 1.0f), false),
+            new Piece("bar stool middle", Stool, 0, new Vector2(1.77f, 1.0f), false),
+            new Piece("bar stool east", Stool, 0, new Vector2(2.47f, 1.0f), false),
+            new Piece("round table by the stove", RoundTable, 0, new Vector2(-4.2f, 1.15f), true),
+            new Piece("stove table stool west", Stool, 0, new Vector2(-5.05f, 1.15f), false),
+            new Piece("stove table stool east", Stool, 0, new Vector2(-3.35f, 1.15f), false),
+            new Piece("round table at the back", RoundTable, 0, new Vector2(-1.7f, 1.15f), true),
+            new Piece("back table stool west", Stool, 0, new Vector2(-2.55f, 1.15f), false),
+            new Piece("back table stool east", Stool, 0, new Vector2(-0.85f, 1.15f), false),
+            new Piece("round table by the door", RoundTable, 0, new Vector2(-3.6f, -1.35f), true),
+            new Piece("door table stool west", Stool, 0, new Vector2(-4.45f, -1.35f), false),
+            new Piece("door table stool east", Stool, 0, new Vector2(-2.75f, -1.35f), false),
+            new Piece("round table by the east window", RoundTable, 0, new Vector2(1.7f, -1.35f), true),
+            new Piece("east table stool west", Stool, 0, new Vector2(0.85f, -1.35f), false),
+            new Piece("east table stool east", Stool, 0, new Vector2(2.55f, -1.35f), false),
+            new Piece("wall lamp far west", WallLamp, 0, new Vector2(-3.9f, 2.62f), false, lamp: true),
+            new Piece("wall lamp west", WallLamp, 0, new Vector2(-1.4f, 2.62f), false, lamp: true),
+            new Piece("wall lamp east", WallLamp, 0, new Vector2(0.4f, 2.62f), false, lamp: true),
+            // The door end: one lamp on each side wall, in front of the front tables, so the people at them are
+            // lit on the faces the camera sees (the back-wall lamps are behind them). The east one hangs on the
+            // partition. Both stand far enough back from the front wall that their pools stay indoors.
+            new Piece("wall lamp door west", WallLamp, WestWallLampFacing, new Vector2(-5.65f, -1.0f), false,
                       lamp: true, wall: LampWall.West),
-            new Piece("wall lamp door east", WallLamp, EastWallLampFacing, new Vector2(4.65f, -1.9f), false,
+            new Piece("wall lamp door east", WallLamp, EastWallLampFacing, new Vector2(2.8f, -1.0f), false,
                       lamp: true, wall: LampWall.East),
+
+            // ---- the backroom
+            new Piece("tool shelf", ToolShelf, 0, new Vector2(3.8f, 2.55f), true, room: TavernRoom.Backroom),
+            new Piece("workbench", Workbench, 0, new Vector2(4.2f, 0.6f), true, room: TavernRoom.Backroom),
+            new Piece("keg by the partition north", Keg, 0, new Vector2(3.55f, -0.6f), true, room: TavernRoom.Backroom),
+            new Piece("keg by the partition south", Keg, 0, new Vector2(3.55f, -1.35f), true, room: TavernRoom.Backroom),
+            new Piece("keg on the floor", Keg, 0, new Vector2(4.2f, -1.35f), true, room: TavernRoom.Backroom),
+            new Piece("crate by the partition", Crate, 0, new Vector2(3.6f, -2.3f), true, room: TavernRoom.Backroom),
+            new Piece("crate by the delivery door", Crate, 0, new Vector2(4.2f, -2.4f), true, room: TavernRoom.Backroom),
+            new Piece("wall lamp backroom", WallLamp, WestWallLampFacing, new Vector2(3.24f, 1.0f), false,
+                      lamp: true, wall: LampWall.West, room: TavernRoom.Backroom),
+
+            // ---- the flat
+            new Piece("bed", KitBed, 2, new Vector2(-4.69f, -0.32f), true, room: TavernRoom.Flat),
+            new Piece("dresser", KitDresser, 0, new Vector2(-2.6f, 2.45f), true, room: TavernRoom.Flat),
+            new Piece("rug", Rug, 0, new Vector2(3.05f, -1.7f), false, room: TavernRoom.Flat),
+            new Piece("armchair east", Armchair, 2, new Vector2(4.2f, -1.7f), true, room: TavernRoom.Flat),
+            new Piece("armchair west", Armchair, 6, new Vector2(1.9f, -1.7f), true, room: TavernRoom.Flat),
+            // The flat's knee wall is lower than the lamp's drawing, so its back lamp is stood a little forward
+            // of the wall, where its picture reaches the wall's top and not the roof above it.
+            new Piece("wall lamp flat back", WallLamp, 0, new Vector2(-1.0f, 2.05f), false, lamp: true,
+                      room: TavernRoom.Flat),
+            new Piece("wall lamp flat west", WallLamp, WestWallLampFacing, new Vector2(-5.65f, -1.6f), false,
+                      lamp: true, wall: LampWall.West, room: TavernRoom.Flat),
+            new Piece("wall lamp flat east", WallLamp, EastWallLampFacing, new Vector2(5.65f, -1.4f), false,
+                      lamp: true, wall: LampWall.East, room: TavernRoom.Flat),
         };
 
+        /// <summary>
+        /// <b>A lamp's reach, fitted to its room</b> (the evening-indoors fix: a lamp's pool must not light the
+        /// grass outside the wall). The less of the room's own cap from the tavern's data and the distance from
+        /// the lamp's glow, along the floor, to each of its room's walls but the one it hangs on (its mount's
+        /// wall gate already stops the pool there).
+        /// </summary>
+        public static float LampReach(Piece p, TavernDef def)
+        {
+            float cap = p.Room switch
+            {
+                TavernRoom.Backroom => def.BackroomLampGlowReachMetres,
+                TavernRoom.Flat => def.FlatLampGlowReachMetres,
+                _ => p.Wall == LampWall.Back ? def.LampGlowReachMetres : def.FrontLampGlowReachMetres,
+            };
+            Vector2 at = p.Offset + GlowFootOffset(p);
+            (float x0, float x1) = Rooms.Span(p.Room);
+            float reach = cap;
+            reach = Mathf.Min(reach, at.y + Rooms.OuterHalfDepth);                       // the front wall
+            if (p.Wall != LampWall.Back) reach = Mathf.Min(reach, Rooms.OuterHalfDepth - at.y);
+            if (p.Wall != LampWall.West) reach = Mathf.Min(reach, at.x - x0);
+            if (p.Wall != LampWall.East) reach = Mathf.Min(reach, x1 - at.x);
+            return Mathf.Max(0f, reach);
+        }
+
+        /// <summary>How bright a lamp is over its preset, by its room (the tavern's data).</summary>
+        public static float LampIntensity(Piece p, TavernDef def) => p.Room switch
+        {
+            TavernRoom.Backroom => def.BackroomLampGlowIntensityScale,
+            TavernRoom.Flat => def.FlatLampGlowIntensityScale,
+            _ => p.Wall == LampWall.Back ? def.LampGlowIntensityScale : def.FrontLampGlowIntensityScale,
+        };
+
+        /// <summary>
+        /// <b>The flat's kitchen and bathroom</b> (standing rule: a residence has both), the room kit's own
+        /// fixtures stood the way <see cref="InteriorFixturePlacement"/> stands every house's: rows in the plan
+        /// frame of <see cref="RoomFixturePlan"/>, whose +y runs to the door. The tavern's room is turned a
+        /// quarter (its door on the room model's side wall), so in this frame world x = -plan x and world y =
+        /// -plan y x 0.64: the plan's Back wall is the flat's north wall, its Left the west. The kitchen runs
+        /// along the north wall east of middle, beside the stair head; the bathroom is the closet in the
+        /// north-west corner. Kept here, not in <see cref="RoomFixturePlan"/>'s table, which holds the houses'.
+        /// </summary>
+        public static readonly RoomFixturePlan.Row[] FlatFixtures =
+        {
+            // the kitchen's fridge, at the stair head end
+            FlatRow(RoomFixturePlan.Kind.Fridge, new Vector2(-4.40f, -3.80f), RoomFixturePlan.Wall.Back),
+            // the stove beside it
+            FlatRow(RoomFixturePlan.Kind.Stove, new Vector2(-3.55f, -3.84f), RoomFixturePlan.Wall.Back),
+            // the sink
+            FlatRow(RoomFixturePlan.Kind.KitchenSink, new Vector2(-2.60f, -3.84f), RoomFixturePlan.Wall.Back),
+            // a counter to work at, the kitchen's west end
+            FlatRow(RoomFixturePlan.Kind.PrepCounter, new Vector2(-1.60f, -3.84f), RoomFixturePlan.Wall.Back),
+            // the closet's toilet, against the north wall
+            FlatRow(RoomFixturePlan.Kind.Toilet, new Vector2(5.37f, -3.79f), RoomFixturePlan.Wall.Back),
+            // its basin, by the closet door
+            FlatRow(RoomFixturePlan.Kind.BathroomSink, new Vector2(4.57f, -3.89f), RoomFixturePlan.Wall.Back),
+            // the shower against the west wall
+            FlatRow(RoomFixturePlan.Kind.Shower, new Vector2(5.27f, -2.215f), RoomFixturePlan.Wall.Left),
+        };
+
+        /// <summary>One of the flat's fixture rows: the tavern's id part, its building, the flat's room on the
+        /// tavern's plan, the street door to the south.</summary>
+        static RoomFixturePlan.Row FlatRow(RoomFixturePlan.Kind kind, Vector2 at, RoomFixturePlan.Wall wall) =>
+            new RoomFixturePlan.Row(FixtureBuildingKey, ShopsRootName, BuildingName, UpperRoomKey, RoomKey, 1, kind, at,
+                                    RoomFixturePlan.Compass.South, wall);
+
+        /// <summary>The id part of the flat's fixtures: <c>fixture.st_peters.tavern.&lt;slot&gt;</c>.</summary>
+        public const string FixtureBuildingKey = "tavern";
+
+        /// <summary>The scene root the tavern hangs under.</summary>
+        public const string ShopsRootName = "IslandShops";
+
         /// <summary>The seats' rows at <paramref name="site"/>.</summary>
-        public static List<TavernStationRow> Rows(Vector2 site) => Seats.Select(s => new TavernStationRow
+        public static List<TavernStationRow> Rows(Vector2 site) => AllStations.Select(s => new TavernStationRow
         {
             Id = s.Id, Position = site + s.Offset, Heading = s.Heading, Why = s.Why,
         }).ToList();
 
-        /// <summary>The seats as a built world's station entries, for the routine builder.</summary>
+        /// <summary>The seats and the keeper's places as a built world's station entries, for the routine
+        /// builder.</summary>
         public static IEnumerable<RoutineStationEntry> Stations(BuildingInterior tavern) =>
-            Seats.Select(s => new RoutineStationEntry
+            AllStations.Select(s => new RoutineStationEntry
             {
                 Id = s.Id, Position = (Vector2)tavern.transform.position + s.Offset, StandHeadingDegrees = s.Heading,
                 Interior = tavern, LaneNodeName = StPetersRoutines.LaneTavern, Why = s.Why,
@@ -331,6 +511,10 @@ namespace HiddenHarbours.App.Editor
             VillageBuildingKit.Entry shell = StPetersTavernShell.Entry();
             SliceSingle(WindowsLitPath, VillageBuildingKit.NormalizedPivot(shell));
             SliceSingle(UpperWindowsLitPath, VillageBuildingKit.NormalizedPivot(shell));
+            SliceSingle(DeliveryDoorPath, VillageBuildingKit.NormalizedPivot(shell));
+            // The drawn partition, stair, stairwell and closet, each pivoted on its anchor (make_tavern_rooms.py).
+            foreach (RoomPieceEntry e in ReadRoomPieces().pieces)
+                SliceSingle($"{InteriorArtFolder}/{e.stem}.png", new Vector2(e.pivotX, e.pivotY));
             AssetDatabase.SaveAssets();
         }
 
@@ -406,6 +590,7 @@ namespace HiddenHarbours.App.Editor
             Texture2D mask = AssetDatabase.LoadAssetAtPath<Texture2D>($"{ArtFolder}/{VillageBuildingKit.StemFor(RoomKey, VillageBuildingKit.Channel.Mask)}.png");
             Texture2D normal = AssetDatabase.LoadAssetAtPath<Texture2D>($"{ArtFolder}/{VillageBuildingKit.StemFor(RoomKey, VillageBuildingKit.Channel.Normal)}.png");
             if (mask == null || normal == null) throw new Refusal("the tavern shell's light channels are not on disk.");
+            Dictionary<string, PropPieceDef> pieceDefs = WritePieceDefs();
 
             var go = new GameObject(BuildingName);
             try
@@ -419,23 +604,38 @@ namespace HiddenHarbours.App.Editor
                 // tavern are lit by its own hours (the store front's lit windows), not the village's sunset.
                 go.AddComponent<SpriteLightBinder>().SetSheets(mask, normal);
 
+                // Round 5: the flat over the barroom stands through the island's own upper-level pattern (the
+                // plan named after the room, StPetersInteriors.UpperLevelFor): its stair halves, the stairwell's
+                // and closet's colliders, the ground floor's partition and stair run.
                 var stood = BuildingInteriorStander.Stand(go, RoomKey, InteriorFamily.VillageBuilding, ExteriorFacing,
-                                                          occupant: null, upperPlanKey: null, shell: sr,
+                                                          occupant: null, upperPlanKey: RoomKey, shell: sr,
                                                           logPrefix: "[StPetersTavern]");
                 if (!stood.Enterable) throw new Refusal("the tavern's barroom did not stand; run PrepareArtBatch.");
+                var interior = go.GetComponent<BuildingInterior>()
+                               ?? throw new Refusal("the stood tavern has no BuildingInterior.");
 
                 Transform furniture = go.transform.Find(BuildingInteriorStander.PropsChildName)
                                       ?? throw new Refusal("the stood barroom has no furniture root.");
-                List<GameObject> litObjects = Furnish(furniture, front.NightSortingOrder, def);
+                Transform upper = go.transform.Find(BuildingInteriorStander.UpperPropsChildName)
+                                  ?? throw new Refusal("the stood tavern has no flat: its upper-level plan did not stand.");
+                Vector2 lift = UpperLift(interior);
+                int standIns = HideStairStandIns(go.transform);
+                var litObjects = new List<GameObject>();
+                var flatLit = new List<GameObject>();
+                Furnish(furniture, upper, lift, front.NightSortingOrder, def, pieceDefs, litObjects, flatLit);
+                int drawn = StandRoomPieces(go.transform, furniture, upper, lift);
+                int fixtures = StandFlatFixtures(interior, upper);
                 litObjects.Add(StandNightGlass(go.transform, furniture, def));
                 go.AddComponent<TavernDoor>().Configure(def);
-                go.AddComponent<TavernLamps>().Configure(def, litObjects.ToArray());
+                go.AddComponent<TavernLamps>().Configure(def, litObjects.ToArray(), flatLit.ToArray());
 
                 Directory.CreateDirectory(PrefabFolder);
                 PrefabUtility.SaveAsPrefabAsset(go, PrefabPath, out bool saved);
                 if (!saved) throw new Refusal($"could not save {PrefabPath}.");
-                Debug.Log($"[StPetersTavern] Built {PrefabPath}: shell d{ExteriorFacing}, barroom stood, " +
-                          $"{Furniture.Length} piece(s) of furniture, {Furniture.Count(p => p.Lamp)} lamp(s), " +
+                Debug.Log($"[StPetersTavern] Built {PrefabPath}: shell d{ExteriorFacing}, barroom, backroom and flat " +
+                          $"stood ({lift.y:0.###} world up), {Furniture.Length} piece(s) of furniture, " +
+                          $"{Furniture.Count(p => p.Lamp)} lamp(s) ({flatLit.Count / 2} in the flat), {drawn} drawn room " +
+                          $"piece(s), {fixtures} kitchen and bathroom fixture(s), {standIns} stair stand-in(s) hidden, " +
                           $"night glass on the panes, TavernDoor on {def.Id}.");
             }
             finally { Object.DestroyImmediate(go); }
@@ -443,33 +643,57 @@ namespace HiddenHarbours.App.Editor
             ConfigureFront(front, def);
         }
 
-        /// <summary>Stand the furniture under the room's furniture root (shown only while someone is inside).
-        /// Returns the lamps' lit pictures and glows, which <see cref="TavernLamps"/> switches.</summary>
-        static List<GameObject> Furnish(Transform root, int nightSortingOrder, TavernDef def)
+        /// <summary>How far up the screen the flat stands over the barroom: its footprint's centre less the
+        /// ground floor's (the rig's declared storey, projected; InteriorLevelLayout.UpperLevelY).</summary>
+        public static Vector2 UpperLift(BuildingInterior interior) =>
+            interior.FootprintFor(1).ModelToWorld(Vector2.zero) - interior.FootprintFor(0).ModelToWorld(Vector2.zero);
+
+        /// <summary>The stair halves' stand-in pictures and boxes go: the stair is drawn (TavernRoom_Stair and
+        /// TavernRoom_Stairwell) and its run is the plan's ground wall. Their interacts stay. Returns how many.</summary>
+        static int HideStairStandIns(Transform building)
         {
-            var lit = new List<GameObject>();
+            int n = 0;
+            foreach (InteriorStair stair in building.GetComponentsInChildren<InteriorStair>(true))
+            {
+                if (stair.TryGetComponent(out SpriteRenderer sr)) sr.enabled = false;
+                if (stair.TryGetComponent(out PolygonCollider2D box)) box.enabled = false;
+                n++;
+            }
+            return n;
+        }
+
+        /// <summary>Stand the furniture: the barroom's and the backroom's under the ground floor's furniture root
+        /// (shown only while someone is inside), the flat's under the storey above's, lifted with it. Gathers the
+        /// lamps' lit pictures and glows, the ground floor's into <paramref name="lit"/> and the flat's into
+        /// <paramref name="flatLit"/>, which <see cref="TavernLamps"/> switches.</summary>
+        static void Furnish(Transform ground, Transform upper, Vector2 lift, int nightSortingOrder, TavernDef def,
+                            IReadOnlyDictionary<string, PropPieceDef> pieceDefs, List<GameObject> lit,
+                            List<GameObject> flatLit)
+        {
             foreach (Piece p in Furniture)
             {
+                bool flat = p.Level == 1;
                 var go = new GameObject(p.Name);
-                go.transform.SetParent(root, false);
-                go.transform.localPosition = p.Offset;
+                go.transform.SetParent(flat ? upper : ground, false);
+                go.transform.localPosition = p.Offset + (flat ? lift : Vector2.zero);
                 var sr = go.AddComponent<SpriteRenderer>();
-                sr.sprite = LoadSprite(p.Sheet.Path, SpriteName(p.Sheet.Stem, p.Facing));
+                pieceDefs.TryGetValue(p.Sheet.Stem, out PropPieceDef pieceDef);
+                sr.sprite = pieceDef != null && pieceDef.Sprites.Length > p.Facing && pieceDef.Sprites[p.Facing] != null
+                    ? pieceDef.Sprites[p.Facing]
+                    : LoadSprite(p.Sheet.Path, SpriteName(p.Sheet.Stem, p.Facing));
                 sr.sortingOrder = InteriorCatalog.PropSortingOrder;
-                go.AddComponent<YSortSprite>();
+                var ysort = go.AddComponent<YSortSprite>();
+                // A floor piece (the rug) is ranked at the floor's far edge: under everything standing on it.
+                if (pieceDef != null && pieceDef.IsFloor)
+                    ysort.SortPivotYOffset = FloorPieceSortY - p.Offset.y;
                 if (p.Solid)
                 {
-                    // The footprint as the facing shows it: facings 0 and 4 are square to the room.
-                    bool across = p.Facing % 4 == 0;
-                    float w = across ? p.Sheet.FootW : p.Sheet.FootD;
-                    float d = (across ? p.Sheet.FootD : p.Sheet.FootW) * SpriteLightMath.GroundDepthScale;
+                    Vector2[] path = pieceDef != null && pieceDef.Colliders.Length > 0
+                        ? Turned(pieceDef.Colliders[0].Points, p.Facing)
+                        : Box(p.Sheet, p.Facing);
                     var col = go.AddComponent<PolygonCollider2D>();
                     col.pathCount = 1;
-                    col.SetPath(0, new[]
-                    {
-                        new Vector2(-w / 2f, -d / 2f), new Vector2(w / 2f, -d / 2f),
-                        new Vector2(w / 2f, d / 2f), new Vector2(-w / 2f, d / 2f),
-                    });
+                    col.SetPath(0, path);
                 }
                 if (!p.Lamp) continue;
 
@@ -479,7 +703,7 @@ namespace HiddenHarbours.App.Editor
                 onSr.sprite = LoadSprite(WallLampLit.Path, SpriteName(WallLampLit.Stem, p.Facing));
                 onSr.sortingOrder = nightSortingOrder;
                 on.SetActive(false);
-                lit.Add(on);
+                (flat ? flatLit : lit).Add(on);
 
                 // Named as a placement id: the lamp mounts (Resources/LampMounts) know this prefix as a lamp on
                 // its wall, so its pool lights the room in front and stops at the wall, never the wall and its
@@ -494,21 +718,219 @@ namespace HiddenHarbours.App.Editor
                 var scene = glow.AddComponent<SceneLight>();
                 scene.BloomLiftMetres = LampFlameLiftMetres;
                 scene.LampHeightMeters = LampFlameHeightMetres;
-                // One of the village's own light presets, brighter or dimmer and wider by the tavern's data.
+                // A lamp in a room: its pool takes the room's own colours under the evening grade, not the
+                // dusk's orange (the evening-indoors fix, LightMath.IndoorPoolColor).
+                scene.Indoor = true;
+                // One of the village's own light presets, brighter or dimmer and wider by the tavern's data,
+                // its reach fitted to its room so the pool never lights the ground outside the walls.
                 var light = glow.AddComponent<PreconfiguredLight>();
                 light.Preset = LampGlowPreset;
                 // The bloom is the lamp's own glass (the art's 0.24 m), not the preset's bulkhead fitting.
                 light.FittingWidthMetres = WallLampLit.FootW;
-                bool doorEnd = p.Wall != LampWall.Back;
-                light.ReachOverrideMetres = doorEnd ? def.FrontLampGlowReachMetres : def.LampGlowReachMetres;
+                light.ReachOverrideMetres = LampReach(p, def);
                 var so = new SerializedObject(light);
-                so.FindProperty("_intensityScale").floatValue =
-                    doorEnd ? def.FrontLampGlowIntensityScale : def.LampGlowIntensityScale;
+                so.FindProperty("_intensityScale").floatValue = LampIntensity(p, def);
                 so.ApplyModifiedPropertiesWithoutUndo();
                 glow.SetActive(false);
-                lit.Add(glow);
+                (flat ? flatLit : lit).Add(glow);
             }
-            return lit;
+        }
+
+        /// <summary>Where a floor piece is ranked, from the storey's ground centre: a hand inside the floor's far
+        /// edge, so it draws over the room's picture and under everything standing on the floor.</summary>
+        public const float FloorPieceSortY = Rooms.OuterHalfDepth - FloorFarEdgeInsetMetres;
+
+        /// <summary>How far inside the floor's far edge a floor piece or a drawn wall upstairs is ranked.</summary>
+        public const float FloorFarEdgeInsetMetres = 0.1f;
+
+        /// <summary>The footprint a sheet's facing shows, as a box: facings 0 and 4 are square to the room.</summary>
+        static Vector2[] Box(PropSheet sheet, int facing)
+        {
+            bool across = facing % 4 == 0;
+            float w = across ? sheet.FootW : sheet.FootD;
+            float d = (across ? sheet.FootD : sheet.FootW) * SpriteLightMath.GroundDepthScale;
+            return new[]
+            {
+                new Vector2(-w / 2f, -d / 2f), new Vector2(w / 2f, -d / 2f),
+                new Vector2(w / 2f, d / 2f), new Vector2(-w / 2f, d / 2f),
+            };
+        }
+
+        /// <summary>A piece def's collider (drawn for facing 0, world metres) for <paramref name="facing"/>: a
+        /// quarter turn swaps its width and depth, the depth squashed by the ground's scale.</summary>
+        public static Vector2[] Turned(Vector2[] points, int facing)
+        {
+            if (facing % 4 == 0) return points.ToArray();
+            float k = SpriteLightMath.GroundDepthScale;
+            return points.Select(q => new Vector2(q.y / k, q.x * k)).ToArray();
+        }
+
+        // ---- the backroom's and the flat's new props, as data ---------------------------------------
+
+        /// <summary>Where the round-5 props' Defs live, one asset each.</summary>
+        public const string PieceDefFolder = "Assets/_Project/Data/Regions/StPetersVillage/TavernPieces";
+
+        /// <summary>One new prop's Def: its sheet, its stable id, its name, how tall it stands (for the record)
+        /// and whether it lies on the floor.</summary>
+        public readonly struct PieceDefRow
+        {
+            public readonly PropSheet Sheet;
+            public readonly string Id, DisplayName;
+            public readonly float HeightMetres;
+            public readonly bool Floor;
+
+            public PieceDefRow(PropSheet sheet, string id, string displayName, float heightMetres, bool floor = false)
+            {
+                Sheet = sheet; Id = id; DisplayName = displayName; HeightMetres = heightMetres; Floor = floor;
+            }
+
+            public string AssetPath => $"{PieceDefFolder}/PropPiece_Tavern{DisplayName.Replace(" ", "")}.asset";
+        }
+
+        /// <summary>The six round-5 props (InteriorProps_tavern.json, baked by bake_tavern.mjs). Heights from the
+        /// prop rig's own boxes.</summary>
+        public static readonly PieceDefRow[] PieceDefRows =
+        {
+            new PieceDefRow(Keg, "proppiece.tavern_keg", "Keg", 0.82f),
+            new PieceDefRow(Crate, "proppiece.tavern_crate", "Crate", 0.55f),
+            new PieceDefRow(Workbench, "proppiece.tavern_workbench", "Workbench", 0.9f),
+            new PieceDefRow(ToolShelf, "proppiece.tavern_tool_shelf", "Tool Shelf", 1.75f),
+            new PieceDefRow(Armchair, "proppiece.tavern_armchair", "Armchair", 0.95f),
+            new PieceDefRow(Rug, "proppiece.tavern_rug", "Rug", 0.01f, floor: true),
+        };
+
+        /// <summary>Write (or refresh in place, keeping each asset's guid) the round-5 props' Defs: the eight
+        /// facings' pictures, the facing-0 footprint as its collider (none for the rug, which is walked on).
+        /// Returns them by sheet stem.</summary>
+        public static Dictionary<string, PropPieceDef> WritePieceDefs()
+        {
+            Directory.CreateDirectory(PieceDefFolder);
+            var byStem = new Dictionary<string, PropPieceDef>();
+            foreach (PieceDefRow row in PieceDefRows)
+            {
+                var asset = AssetDatabase.LoadAssetAtPath<PropPieceDef>(row.AssetPath);
+                bool created = asset == null;
+                if (created) asset = ScriptableObject.CreateInstance<PropPieceDef>();
+                asset.Id = row.Id;
+                asset.DisplayName = row.DisplayName;
+                asset.Layer = row.Floor ? PropPieceDef.FloorLayer : PropPieceDef.RaisedLayer;
+                asset.Sprites = Enumerable.Range(0, InteriorKit.Facings)
+                                          .Select(f => LoadSprite(row.Sheet.Path, SpriteName(row.Sheet.Stem, f))).ToArray();
+                asset.DirectionStepDegrees = 0f;
+                asset.PlanLengthMetres = 0f;
+                asset.HeightMetres = row.HeightMetres;
+                asset.RunColliderThicknessMetres = 0f;
+                asset.Colliders = row.Floor
+                    ? Array.Empty<PropPieceShape>()
+                    : new[] { new PropPieceShape { Points = Box(row.Sheet, 0) } };
+                asset.CastsShadow = false;
+                if (created) AssetDatabase.CreateAsset(asset, row.AssetPath);
+                else EditorUtility.SetDirty(asset);
+                byStem[row.Sheet.Stem] = asset;
+            }
+            AssetDatabase.SaveAssets();
+            return byStem;
+        }
+
+        // ---- the drawn walls and stair ------------------------------------------------------------
+
+        /// <summary>How far over the room's picture the ground floor's drawn walls and stair are: over the night
+        /// glass (one over), since the stair stands in front of the east window.</summary>
+        public const int RoomPieceOrderOverRoom = 2;
+
+        [Serializable] public sealed class RoomPieceEntry
+        {
+            public string stem;
+            public int storey;
+            public float anchorX, anchorY, pivotX, pivotY;
+            public int w, h;
+        }
+
+        [Serializable] public sealed class RoomPiecesRecord
+        {
+            public int ppm;
+            public RoomPieceEntry[] pieces;
+            public int[] deliveryDoorBox;
+        }
+
+        /// <summary>The written pieces' record (make_tavern_rooms.py).</summary>
+        public static RoomPiecesRecord ReadRoomPieces()
+        {
+            string full = Path.Combine(Directory.GetCurrentDirectory(), Rooms.PiecesRecordPath);
+            if (!File.Exists(full)) throw new Refusal($"no {Rooms.PiecesRecordPath}; run make_tavern_rooms.py.");
+            var rec = JsonUtility.FromJson<RoomPiecesRecord>(File.ReadAllText(full));
+            if (rec?.pieces == null || rec.pieces.Length == 0) throw new Refusal($"{Rooms.PiecesRecordPath} lists no pieces.");
+            return rec;
+        }
+
+        /// <summary>Stand the drawn partition and stair over the barroom's picture and the stairwell and closet
+        /// over the flat's, each at its anchor. The ground floor's draw over its room at a fixed order (the room
+        /// is buried in the footprint); the flat's join the Y-sort band at the floor's far edge, as the flat's
+        /// own picture does. Returns how many.</summary>
+        static int StandRoomPieces(Transform building, Transform ground, Transform upper, Vector2 lift)
+        {
+            var room = building.Find(BuildingInteriorStander.RoomChildName)?.GetComponent<SpriteRenderer>()
+                       ?? throw new Refusal("the stood barroom has no room picture.");
+            var upperRoom = building.Find(BuildingInteriorStander.UpperRoomChildName)?.GetComponent<SpriteRenderer>()
+                            ?? throw new Refusal("the stood flat has no room picture.");
+            int n = 0;
+            foreach (RoomPieceEntry e in ReadRoomPieces().pieces)
+            {
+                bool flat = e.storey == 1;
+                var go = new GameObject(e.stem);
+                go.transform.SetParent(flat ? upper : ground, false);
+                go.transform.localPosition = new Vector2(e.anchorX, e.anchorY) + (flat ? lift : Vector2.zero);
+                var sr = go.AddComponent<SpriteRenderer>();
+                sr.sprite = LoadSprite($"{InteriorArtFolder}/{e.stem}.png");
+                SpriteRenderer under = flat ? upperRoom : room;
+                sr.sharedMaterial = under.sharedMaterial;
+                sr.sortingLayerID = under.sortingLayerID;
+                if (flat)
+                {
+                    sr.sortingOrder = InteriorCatalog.PropSortingOrder;
+                    go.AddComponent<YSortSprite>().SortPivotYOffset = FloorPieceSortY - e.anchorY;
+                }
+                else sr.sortingOrder = room.sortingOrder + RoomPieceOrderOverRoom;
+                n++;
+            }
+            return n;
+        }
+
+        /// <summary>Stand the flat's kitchen and bathroom (<see cref="FlatFixtures"/>) under the storey above's
+        /// furniture, the way <see cref="InteriorFixturePlacement.StandInterior"/> stands a house's: the plan row
+        /// to the storey's footprint, the art turned to its wall, the interact named by the row's id. Returns
+        /// how many.</summary>
+        static int StandFlatFixtures(BuildingInterior interior, Transform upper)
+        {
+            InteriorFootprint footprint = interior.FootprintFor(1);
+            int n = 0;
+            foreach (RoomFixturePlan.Row row in FlatFixtures)
+            {
+                InteriorFixturePlacement.Site site = InteriorFixturePlacement.SiteOf(row);
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(site.Prefab)
+                             ?? throw new Refusal($"{site.Prefab} is missing.");
+                var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab, upper);
+                go.name = site.Name;
+                Vector2 world = footprint.ModelToWorld(InteriorFixturePlacement.ModelPoint(footprint, site));
+                go.transform.position = new Vector3(world.x, world.y, 0f);
+                int modelWall = InteriorFixturePlacement.ModelWall(footprint, site);
+                var art = go.GetComponentInChildren<ApplianceArt>(true);
+                if (modelWall >= 0 && art != null)
+                {
+                    var aso = new SerializedObject(art);
+                    aso.FindProperty("_wallOffset").intValue = modelWall;
+                    aso.ApplyModifiedPropertiesWithoutUndo();
+                }
+                MonoBehaviour point = site.InteractId != null ? InteriorFixturePlacement.IdComponentOf(go) : null;
+                if (point != null)
+                {
+                    var so = new SerializedObject(point);
+                    so.FindProperty("_id").stringValue = site.InteractId;
+                    so.ApplyModifiedPropertiesWithoutUndo();
+                }
+                n++;
+            }
+            return n;
         }
 
         // ---- the night glass -------------------------------------------------------------------------
@@ -619,13 +1041,14 @@ namespace HiddenHarbours.App.Editor
             finally { Object.DestroyImmediate(source); }
         }
 
-        /// <summary>The front: the board and its two lamps on the wall above the porch hood, the lit windows
-        /// over the shell, and the bench by the door. Written onto the front's Def so its pieces are the art
+        /// <summary>The front: the board and its two lamps on the wall above the porch hood, the lit windows of
+        /// both storeys over the shell, the backroom's delivery door over the east window with its kegs and a
+        /// crate beside it, and the bench by the door. Written onto the front's Def so its pieces are the art
         /// drop's and its dusk hour is the tavern's.</summary>
         static void ConfigureFront(StoreFrontDef front, TavernDef def)
         {
-            int shellOrder = TavernPrefabFacts.Read(Directory.GetCurrentDirectory(), PrefabPath).OrderAt(Site.y);
-            int benchOrder = TavernPrefabFacts.Read(Directory.GetCurrentDirectory(), PrefabPath).OrderAt(Site.y + BenchOffset.y);
+            TavernPrefabFacts facts = TavernPrefabFacts.Read(Directory.GetCurrentDirectory(), PrefabPath);
+            int shellOrder = facts.OrderAt(Site.y);
             var lampLeft = LoadSprite(LampLeftPath);
             var lampRight = LoadSprite(LampRightPath);
             front.LitFromHour = def.LampsLitFromHour;
@@ -635,6 +1058,22 @@ namespace HiddenHarbours.App.Editor
                 {
                     Id = "front.windows_lit", Sprite = null, Offset = Vector2.zero, SortingOrder = shellOrder + 1,
                     OnlyWhileOpen = true, HideWhileInside = true, NightSprite = LoadSprite(WindowsLitPath),
+                },
+                // The flat's windows: lit from dusk whether the bar is open or shut, out when the keeper has gone
+                // to bed (TavernDef.FlatLampsOutHour), as the flat's own lamps are (TavernLamps).
+                new StoreFrontPiece
+                {
+                    Id = "front.upper_windows_lit", Sprite = null, Offset = Vector2.zero, SortingOrder = shellOrder + 1,
+                    HideWhileInside = true, NightSprite = LoadSprite(UpperWindowsLitPath),
+                    NightUntilHour = def.FlatLampsOutHour,
+                },
+                // The backroom's street door for deliveries, drawn over the facade's east ground window at the
+                // shell's own size and pivot (make_tavern_rooms.py). A picture on the wall: the house has one
+                // doorway, the front door, and this one is staff's, so it does not open.
+                new StoreFrontPiece
+                {
+                    Id = "front.delivery_door", Sprite = LoadSprite(DeliveryDoorPath), Offset = Vector2.zero,
+                    SortingOrder = shellOrder + 1, HideWhileInside = true,
                 },
                 new StoreFrontPiece
                 {
@@ -658,27 +1097,53 @@ namespace HiddenHarbours.App.Editor
                 new StoreFrontPiece
                 {
                     Id = "front.bench", Sprite = LoadSprite(BenchPath, SpriteName("TavernFront_Bench", 0)),
-                    Offset = BenchOffset, SortingOrder = benchOrder,
+                    Offset = BenchOffset, SortingOrder = facts.OrderAt(Site.y + BenchOffset.y),
                 },
+                Yard("front.keg_by_the_delivery_door", Keg, YardKegOffset, facts),
+                Yard("front.keg_by_the_delivery_door_2", Keg, YardKeg2Offset, facts),
+                Yard("front.crate_by_the_delivery_door", Crate, YardCrateOffset, facts),
             };
             EditorUtility.SetDirty(front);
             AssetDatabase.SaveAssets();
         }
 
-        /// <summary>The board's foot over the door hood, in the clear shingle band (the art drop's README).</summary>
-        public static readonly Vector2 SignOffset = new Vector2(0f, 0.5625f);
+        /// <summary>A prop stood on the ground in front of the house (no collider: the yard's own pieces do not
+        /// block, and the path to the door stays open), ranked by its foot.</summary>
+        static StoreFrontPiece Yard(string id, PropSheet sheet, Vector2 offset, TavernPrefabFacts facts) =>
+            new StoreFrontPiece
+            {
+                Id = id, Sprite = LoadSprite(sheet.Path, SpriteName(sheet.Stem, 0)), Offset = offset,
+                SortingOrder = facts.OrderAt(Site.y + offset.y),
+            };
+
+        /// <summary>The backroom's street door over the facade's east window (make_tavern_rooms.py).</summary>
+        public const string DeliveryDoorPath = ArtFolder + "/TavernFront_DeliveryDoor.png";
+
+        /// <summary>The board's foot over the door hood, in the clear shingle band between the storeys (the art
+        /// drop's README; round 5 raised the eaves, so the band is measured off the new cell 2).</summary>
+        public static readonly Vector2 SignOffset = new Vector2(0f, SignFootUp);
+        public const float SignFootUp = 0.1875f;
         /// <summary>The gooseneck lamps over the board's ends, and where each bulb's light hangs. Each stands two
         /// texels in from its end of the board, as over LeBlanc's: the board is THE DORY &amp; LANTERN, 116 texels
-        /// wide (make_tavern_pieces.py), so 56 texels out from the middle at 32 a metre. Same height as before.</summary>
-        public const float LampAcross = 1.75f, LampUp = 0.9375f, LampGlowAcross = 0.109f, LampGlowUp = 0.016f;
+        /// wide (make_tavern_pieces.py), so 56 texels out from the middle at 32 a metre. The same rise over the
+        /// board's foot as before round 5.</summary>
+        public const float LampAcross = 1.75f, LampUp = SignFootUp + LampRiseOverBoardFoot,
+                           LampGlowAcross = 0.109f, LampGlowUp = 0.016f;
+        /// <summary>The lamps' height over the board's foot (0.9375 over a foot at 0.5625 before round 5).</summary>
+        public const float LampRiseOverBoardFoot = 0.375f;
         /// <summary>How far in from each end of the board its lamp stands, metres (two texels).</summary>
         public const float LampInsetFromBoardEnd = 0.0625f;
-        /// <summary>The bench against the front wall east of the door.</summary>
-        public static readonly Vector2 BenchOffset = new Vector2(2.3125f, -2.59f);
+        /// <summary>The bench against the front wall between the door and the middle east window.</summary>
+        public static readonly Vector2 BenchOffset = new Vector2(1.8f, -3.05f);
+        /// <summary>Two kegs and a crate against the front wall west of the delivery door, clear of its step.</summary>
+        public static readonly Vector2 YardKegOffset = new Vector2(3.3f, -3.15f),
+                                       YardKeg2Offset = new Vector2(3.62f, -3.3f),
+                                       YardCrateOffset = new Vector2(3.95f, -3.2f);
 
         /// <summary>Stand the prefab at <see cref="Site"/> for a moment and check the seats, the furniture and the
-        /// junction against the room it really has. Refuses a seat or a piece outside the floor, or a junction
-        /// off the door.</summary>
+        /// junction against the rooms it really has: each piece on its own storey's floor, the barroom's and the
+        /// backroom's on their side of the partition. Refuses a seat or a piece out of place, or a junction off
+        /// the door.</summary>
         public static string CheckAgainstTheRoom()
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath)
@@ -688,7 +1153,9 @@ namespace HiddenHarbours.App.Editor
             {
                 go.transform.position = new Vector3(Site.x, Site.y, 0f);
                 var bi = go.GetComponent<BuildingInterior>();
-                InteriorFootprint floor = bi.Footprint;
+                InteriorFootprint floor = bi.FootprintFor(0);
+                InteriorFootprint flat = bi.FootprintFor(1);
+                Vector2 lift = UpperLift(bi);
                 var log = new StringBuilder();
                 foreach (TavernStationRow row in Rows(Site))
                 {
@@ -697,14 +1164,21 @@ namespace HiddenHarbours.App.Editor
                     log.Append($"{row.Id} {row.Position} ok; ");
                 }
                 foreach (Piece p in Furniture)
-                    if (!floor.Contains(Site + p.Offset, p.Lamp ? LampInsetMetres : 0.1f))
-                        throw new Refusal($"the {p.Name} at {Site + p.Offset} is not on the tavern's floor.");
+                {
+                    InteriorFootprint on = p.Level == 1 ? flat : floor;
+                    Vector2 at = Site + p.Offset + (p.Level == 1 ? lift : Vector2.zero);
+                    if (!on.Contains(at, p.Lamp ? LampInsetMetres : 0.1f))
+                        throw new Refusal($"the {p.Name} at {at} is not on the tavern's {(p.Level == 1 ? "flat's" : "")} floor.");
+                    (float x0, float x1) = Rooms.Span(p.Room);
+                    if (p.Offset.x < x0 || p.Offset.x > x1)
+                        throw new Refusal($"the {p.Name} at x {p.Offset.x} is not in the {p.Room} ({x0}..{x1}).");
+                }
                 Vector2 door = bi.DoorWorld;
                 Vector2 yard = door + Vector2.down * DooryardStrideMetres;
                 float off = Vector2.Distance(yard, Dooryard);
                 if (off > DooryardToleranceMetres)
                     throw new Refusal($"the junction {Dooryard} is {off:0.00} m from a stride in front of the door ({yard}).");
-                log.Append($"door {door}, junction {Dooryard} ({off:0.00} m off the stride)");
+                log.Append($"door {door}, junction {Dooryard} ({off:0.00} m off the stride), flat {lift.y:0.###} up");
                 return log.ToString();
             }
             finally { Object.DestroyImmediate(go); }
@@ -735,7 +1209,13 @@ namespace HiddenHarbours.App.Editor
             LayerPatch routines = PlanTavernRoutines(scene, interior, Rows(Site), StPetersRoutines.LaneTavern, Dooryard,
                                                      StPetersRoutines.LaneGreen);
             scene = routines.Apply(scene);
-            var patches = new List<LayerPatch> { instance, routines };
+            // Round 5: the keeper who lives over it, stood among the islanders at the door-yard and listed with
+            // the interactor (StPetersLayerRefresh.TavernKeeper).
+            LayerPatch keeper = PlanTavernKeeper(scene, Dooryard, new EditorTavernKeeperAssets());
+            scene = keeper.Apply(scene);
+            LayerPatch register = RegisterTavernKeeper(scene);
+            scene = register.Apply(scene);
+            var patches = new List<LayerPatch> { instance, routines, keeper, register };
 
             string after = scene.Render();
             Directory.CreateDirectory(PatchFolder);
@@ -760,6 +1240,34 @@ namespace HiddenHarbours.App.Editor
                 Run(true);
                 StPetersBuildingClearance.ApplyToGround();
                 AssetDatabase.SaveAssets();
+                EditorApplication.Exit(0);
+            }
+            catch (Exception e)
+            {
+                Debug.LogError("[StPetersTavern] FAILED: " + e);
+                EditorApplication.Exit(1);
+            }
+        }
+
+        /// <summary>Batch, round 5 in one pass: slice the drawn room pieces, author the keeper's routine and dress
+        /// him (his outfit's skin and build), then build the prefab and patch the scene as <see cref="ApplyBatch"/>.
+        /// <c>-executeMethod HiddenHarbours.App.Editor.StPetersTavern.KeeperBatch</c></summary>
+        public static void KeeperBatch()
+        {
+            try
+            {
+                SliceArt();
+                AssetDatabase.Refresh();
+                RoutineDefsBuilder.Build();
+                CharacterOutfitsBuilder.Build();
+                AssetDatabase.SaveAssets();
+                AssetDatabase.Refresh();
+                BuildPrefab();
+                AssetDatabase.Refresh();
+                Run(true);
+                StPetersBuildingClearance.ApplyToGround();
+                AssetDatabase.SaveAssets();
+                Debug.Log("[StPetersTavern] KeeperBatch OK");
                 EditorApplication.Exit(0);
             }
             catch (Exception e)

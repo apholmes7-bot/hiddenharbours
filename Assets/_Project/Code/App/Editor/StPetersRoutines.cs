@@ -942,8 +942,23 @@ namespace HiddenHarbours.App.Editor
         public const string StationTavernTableB = P + "tavern_table_b";
         public const string StationTavernTableC = P + "tavern_table_c";
 
-        /// <summary>The tavern's seats, in the order <see cref="StPetersTavern.Seats"/> lays them.</summary>
+        // Round 5 (owner 2026-12-03: "a new resident" who keeps the tavern and lives over it): his two places.
+        public const string StationTavernKeeper = P + "tavern_keeper";
+        public const string StationHomeTavern = P + "home_tavern";
+
+        /// <summary>The tavern's stations, in the order <see cref="StPetersTavern.AllStations"/> lays them: the
+        /// seats, then the keeper's two places.</summary>
         public static readonly string[] TavernStationIds =
+        {
+            StationTavernBarA, StationTavernBarB, StationTavernBarC,
+            StationTavernTableA, StationTavernTableB, StationTavernTableC,
+            StationTavernKeeper, StationHomeTavern,
+        };
+
+        /// <summary>The six places a villager sits as a customer: the tavern's stations less the keeper's. The
+        /// hours rule (nobody sent in while it is shut, one block one seat) is about these; the keeper's day
+        /// runs past closing, to tidy up and go up to bed.</summary>
+        public static readonly string[] TavernSeatIds =
         {
             StationTavernBarA, StationTavernBarB, StationTavernBarC,
             StationTavernTableA, StationTavernTableB, StationTavernTableC,
@@ -976,6 +991,7 @@ namespace HiddenHarbours.App.Editor
             StationHomeStore,
             StationTavernBarA, StationTavernBarB, StationTavernBarC,
             StationTavernTableA, StationTavernTableB, StationTavernTableC,
+            StationTavernKeeper, StationHomeTavern,
         };
 
         /// <summary>Every lane junction this region declares — the names a station may hang off.</summary>

@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e462da886a40bdc4b939f20562ce84c3, type: 3}
+  m_Name: HubertGaudetRoutine
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.RoutineDef
+  Id: routine.hubert_gaudet
+  RegionId: region.st_peters
+  Npc: {fileID: 11400000, guid: 9a463bb2f9454f779ebbd183834953d8, type: 2}
+  Entries:
+  - StartHour: 0.25
+    StationId: station.st_peters.home_tavern
+    Activity: 0
+    Why: the bar shut and swept, through the backroom and up the stair to bed
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+  - StartHour: 9
+    StationId: station.st_peters.store_customer_a
+    Activity: 2
+    Why: 'his morning errand: down the lane to LeBlanc''s while the counter is quiet'
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+  - StartHour: 10.25
+    StationId: station.st_peters.post_office_door
+    Activity: 2
+    Why: and on to the post office for the mail before he opens
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+  - StartHour: 11.25
+    StationId: station.st_peters.home_tavern
+    Activity: 0
+    Why: home through the back, to get the place ready
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+  - StartHour: 12
+    StationId: station.st_peters.tavern_keeper
+    Activity: 1
+    Why: behind the bar at noon when the door opens, and there until it shuts at
+      midnight
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+  WalkSpeedMetresPerSecond: 1.1
+  ScheduleJitterMinutes: 3
+  CatchUpSpeedMultiplier: 1.6
+  WeeklyDays: []
+  Crossings: []
