@@ -21,7 +21,7 @@
     },
     {
       "file": "docs/art/rigs/tavern-flat-and-bar-kit/tavernFurniture.js",
-      "sha256": "d9833b965126edbd8446f1c15d3b76f0488a52d4e63fa7a5f80d3f746e483599"
+      "sha256": "8df4fc1cbbb32db9fef35d9f6527299a73e84eb57b820b6480f7ddaf3f70b306"
     },
     {
       "file": "docs/art/rigs/tavern-flat-and-bar-kit/lib/host.cjs",
@@ -163,13 +163,13 @@
       "file": "Assets/_Project/Art/Sprites/Interiors/Props/Tavern/SetPiece_tavern_chalkboard.png",
       "w": 464,
       "h": 74,
-      "sha256": "1b80a074cd36fda7444966027ceec335418ef017f851043d08eea9a1b228a9b0"
+      "sha256": "77f20b3cfaccaa3ad3133e0e136d0686109069b6cabd7613b4969264a2f3fe81"
     },
     {
       "file": "Assets/_Project/Art/Sprites/Interiors/Props/Tavern/SetPiece_tavern_backBar.png",
       "w": 656,
       "h": 107,
-      "sha256": "9e695ebeaf70fdbb722ce8855d1bb16506bbeef79c5d71fb22ad3d30d1a6f93c"
+      "sha256": "21a88e5b496feb8f5f8c7f9b08b686f3fddd03a8f249ae0f8f654a9865337ca7"
     },
     {
       "file": "Assets/_Project/Art/Sprites/Interiors/Props/Tavern/SetPiece_tavern_pubTable.png",

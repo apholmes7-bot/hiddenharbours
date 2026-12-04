@@ -95,7 +95,7 @@
 
   // ---- a 3 x 5 chalk font: every glyph 4-connected, so no stroke is a lone pixel ------------------------------------------------
   const FONT3 = {};
-  [['A', '111 101 111 101 101'], ['B', '110 101 111 101 110'], ['C', '111 100 100 100 111'], ['D', '110 101 101 101 110'], ['E', '111 100 110 100 111'],
+  [['A', '111 101 111 101 101'], ['B', '111 101 110 101 111'], ['C', '111 100 100 100 111'], ['D', '110 101 101 101 110'], ['E', '111 100 110 100 111'],
     ['F', '111 100 110 100 100'], ['H', '101 101 111 101 101'], ['I', '111 010 010 010 111'], ['L', '100 100 100 100 111'], ['O', '111 101 101 101 111'],
     ['P', '111 101 111 100 100'], ['R', '111 101 110 101 101'], ['S', '111 100 111 001 111'], ['T', '111 010 010 010 010'], ['W', '101 101 111 111 101'],
     ['Y', '101 101 111 010 010'], ['&', '110 101 011 101 111'], [' ', '000 000 000 000 000']].forEach(([c, r]) => { FONT3[c] = r.split(' '); });
@@ -364,14 +364,15 @@
     const W = 1.2, D = 0.25;
     box(C, -W, W, -D, D, 0, 0.08, 'tvWalnut', { tag: 'bar.plinth', b: -1 });
     box(C, -W + 0.02, W - 0.02, -D + 0.02, D, 0.08, 0.92, 'tvWalnut', { tag: 'bar.base' });
-    box(C, -W - 0.02, W + 0.02, -D - 0.02, D, 0.92, 0.96, 'tvOak', { tag: 'bar.worktop', b: 1 });
+    box(C, -W - 0.02, W + 0.02, -D - 0.02, D - 0.02, 0.92, 0.96, 'tvOak', { tag: 'bar.worktop', b: 1 });
     const nF = -D + 0.02 - 0.002;
     for (const e of [-0.6, 0, 0.6]) paint(C, Array(rowsFor(0.8)).fill('d'), { d: ['tvWalnut', -2] }, gx(e) - 0.5 / S, nF, 0.1, 'bar.seam');
     for (const e of [-0.9, -0.3, 0.3, 0.9]) paint(C, ['kk'], { k: ['tvBrass', 1] }, gx(e) - 1 / S, nF - 0.002, 0.72, 'bar.pull');
     // the glasses on the worktop: upturned pints and tumblers
     for (let i = 0; i < 14; i++) { const e = gx(-1.05 + i * 0.16), tall = i % 3 !== 2; box(C, e, e + 2 / S, -0.15, -0.09, 0.96, 0.96 + (tall ? 0.15 : 0.09), 'tvGlassC', { tag: 'bar.glass', b: tall ? 0 : 1 }); }
     // the upper: posts, the mirror back, three shelves, the cornice
-    box(C, -W + 0.02, W - 0.02, D - 0.04, D, 0.96, 2.1, 'tvMirror', { tag: 'bar.mirror' });
+    box(C, -W + 0.02, W - 0.02, D - 0.04, D - 0.02, 0.96, 2.1, 'tvMirror', { tag: 'bar.mirror' });
+    box(C, -W + 0.02, W - 0.02, D - 0.02, D, 0.08, 2.1, 'tvWalnut', { tag: 'bar.backboard' });   // one plain board down the whole back
     for (const e of [-W + 0.02, -0.04, W - 0.1]) box(C, e, e + 0.08, -0.02, D, 0.96, 2.12, 'tvWalnut', { tag: 'bar.post' });
     const shelves = [1.25, 1.56, 1.87];
     for (const z of shelves) box(C, -W + 0.1, W - 0.1, 0.0, D - 0.04, z - 0.03, z, 'tvOak', { tag: 'bar.shelf' });
