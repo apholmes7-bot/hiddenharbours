@@ -9,8 +9,9 @@
    prove that per rig by rendering sample cells both ways. It is also the pass for generators with no
    in-rig hook (the Python sheets) and hand-made PNGs.
 
-     node edgeStepSheet.cjs <in.png> <out.png> [--key=#1a1c22] [--cells=meta|grid:COLSxROWS|whole]
-          [--meta=<in.png.meta>]
+     node edgeStepSheet.cjs <in.png> <out.png> [--key=#1a1c22[,#rrggbb...]] [--ring=touch|all]
+          [--cells=meta|grid:COLSxROWS|whole] [--meta=<in.png.meta>]
+   --ring=all steps every pixel of the key colour(s): for a drawn outline colour rather than a flood ring.
    Prints one JSON line: { ring, cells, changed }.  No dependencies beyond node's zlib. */
 'use strict';
 const fs = require('fs');
@@ -98,16 +99,22 @@ function cellsFor(opt, w, h, file) {
   return rects;
 }
 
-/** The pass on a decoded image, in place. Returns counts. */
-function stepSheet(img, cells, keyHex) {
-  const k = [parseInt(keyHex.slice(1, 3), 16), parseInt(keyHex.slice(3, 5), 16), parseInt(keyHex.slice(5, 7), 16)];
+/** The pass on a decoded image, in place. Returns counts.
+ *  keyHex: one '#rrggbb' or several joined by ','. ringMode 'touch' (default): a key pixel is the ring when
+ *  it touches a non-key opaque pixel (the flood ring of a baked rig). 'all': every opaque key pixel is the
+ *  ring (a hand-drawn outline colour, inner separators included). */
+function stepSheet(img, cells, keyHex, ringMode) {
+  const keys = String(keyHex).split(',').map((h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]);
+  const all = ringMode === 'all';
+  if (ringMode && ringMode !== 'all' && ringMode !== 'touch') throw new Error('ring mode ' + ringMode + ' (touch|all)');
   const { w, rgba } = img; let ring = 0, changed = 0;
-  const isKey = (i) => rgba[i * 4 + 3] === 255 && rgba[i * 4] === k[0] && rgba[i * 4 + 1] === k[1] && rgba[i * 4 + 2] === k[2];
+  const isKey = (i) => rgba[i * 4 + 3] === 255 && keys.some((k) => rgba[i * 4] === k[0] && rgba[i * 4 + 1] === k[1] && rgba[i * 4 + 2] === k[2]);
   for (const c of cells) {
     const cw = c.w | 0, ch = c.h | 0, buf = new Uint8Array(cw * ch * 4), mask = new Uint8Array(cw * ch);
     for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) { const s = ((c.y + y) * w + (c.x + x)) * 4; buf.set(rgba.subarray(s, s + 4), (y * cw + x) * 4); }
     for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
       const i = y * cw + x, gi = (c.y + y) * w + (c.x + x); if (!isKey(gi)) continue;
+      if (all) { mask[i] = 1; continue; }
       for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
         const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= cw || ny >= ch) continue;
         const gj = (c.y + ny) * w + (c.x + nx); if (rgba[gj * 4 + 3] && !isKey(gj)) { mask[i] = 1; break; }
@@ -128,10 +135,10 @@ module.exports = { decodePng, encodePng, metaRects, cellsFor, stepSheet };
 
 if (require.main === module) {
   const args = process.argv.slice(2), pos = args.filter((a) => !a.startsWith('--')), opt = (n) => { const a = args.find((x) => x.startsWith('--' + n + '=')); return a ? a.slice(n.length + 3) : null; };
-  if (pos.length < 2) { console.error('usage: node edgeStepSheet.cjs <in.png> <out.png> [--key=#1a1c22] [--cells=meta|grid:CxR|whole] [--meta=path]'); process.exit(2); }
+  if (pos.length < 2) { console.error('usage: node edgeStepSheet.cjs <in.png> <out.png> [--key=#1a1c22[,#rrggbb...]] [--ring=touch|all] [--cells=meta|grid:CxR|whole] [--meta=path]'); process.exit(2); }
   const img = decodePng(fs.readFileSync(pos[0]));
   const cellsOpt = opt('meta') ? 'meta=' + opt('meta') : (opt('cells') || 'meta');
-  const r = stepSheet(img, cellsFor(cellsOpt === 'meta' ? null : cellsOpt, img.w, img.h, pos[0]), opt('key') || '#1a1c22');
+  const r = stepSheet(img, cellsFor(cellsOpt === 'meta' ? null : cellsOpt, img.w, img.h, pos[0]), opt('key') || '#1a1c22', opt('ring') || 'touch');
   fs.writeFileSync(pos[1], encodePng(img.w, img.h, img.rgba));
   console.log(JSON.stringify(Object.assign({ file: path.basename(pos[0]) }, r)));
 }

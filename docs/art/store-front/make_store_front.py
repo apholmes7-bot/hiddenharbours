@@ -3,7 +3,12 @@
 Drawn at the village's pixel scale (32 px a metre), point filtered, each pivoted at its bottom centre so it
 stands on the ground (or, for the board and its lamps, is fixed to the store's face) where the store front data puts it (Data/Resources/StoreFronts/StPetersGeneralStoreFront).
 
-    python make_store_front.py <out_dir>
+    python make_store_front.py <out_dir> [--outline]
+
+No keyline (ADR 0031): the dark-wood outline "D" is drawn, then stepped by the shared edge step
+(docs/art/rigs/_shared/edgeStep.js, through edge_step_png.py; needs node) so each of its pixels takes the fill
+beside it one step darker. --outline keeps the old flat outline for comparison. The lamps are thin iron and
+have no outline to step.
 
 StoreFront_Sign          the name board on the face above the awning: "LeBlanc's", hidden while inside
 StoreFront_SignNight     the board as its lamps light it after sunset, drawn over the night like a lit pane
@@ -17,6 +22,11 @@ import os
 import sys
 
 from PIL import Image
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rigs", "_shared"))
+import edge_step_png  # noqa: E402
+
+OUTLINE = "--outline" in sys.argv
 
 P = {
     "D": (52, 36, 28),      # outline, dark wood
@@ -56,6 +66,11 @@ P = {
     "N": (84, 124, 92),     # lamp shade light
     "u": (240, 228, 188),   # bulb glass
 }
+
+def unkeyed(img):
+    """The drawn outline stepped into the fill beside it, unless --outline."""
+    return img if OUTLINE else edge_step_png.step(img, [P["D"]], ring="all")
+
 
 def canvas(w, h):
     return Image.new("RGBA", (w, h), (0, 0, 0, 0))
@@ -119,7 +134,7 @@ def sign():
     write(img, name, HAND, (w - tw) // 2, 3, "c")
     for cx in (5, w - 6):
         put(img, cx, 4, "C"); put(img, cx - 1, 5, "C"); put(img, cx, 5, "c"); put(img, cx + 1, 5, "C"); put(img, cx, 6, "C")
-    return img
+    return unkeyed(img)
 
 
 def sign_night():
@@ -193,7 +208,7 @@ def potato_crate():
         rect(img, sx + 1, sy + 4, sx + 3, sy + 4, "o")
         put(img, sx + 1, sy + 1, "P"); put(img, sx + 2, sy + 1, "P")
         put(img, sx + 3, sy + 3, "o")
-    return img
+    return unkeyed(img)
 
 
 def buoy(img, x, y, top, top_light):
@@ -280,4 +295,5 @@ def main(out):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else ".")
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    main(args[0] if args else ".")
