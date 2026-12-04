@@ -1,0 +1,46 @@
+{
+ "schema": "hidden-harbours/yard-and-lane-piece@1",
+ "piece": "picketNS",
+ "def": "proppiece.yard_picket_fence",
+ "defAsset": "Assets/_Project/Data/PropPieces/YardAndLane/PropPiece_YardLane_picket.asset",
+ "run": "ns",
+ "display": "White picket fence",
+ "family": "picket",
+ "layer": "raised",
+ "ppu": 32,
+ "sprite": {
+  "file": "YardLane_picketNS.png",
+  "w": 12,
+  "h": 40,
+  "pivotPx": [
+   6,
+   32
+  ],
+  "pivotUnity": [
+   0.5,
+   0.2
+  ]
+ },
+ "sizeMetres": {
+  "east": 0.08,
+  "north": 1,
+  "up": 0.97
+ },
+ "anchor": "the bay’s middle on the fence line, at the ground (the picture leans; its rails’ mid height stands over this point)",
+ "note": null,
+ "opens": null,
+ "units": "plan metres from the ground point: +e east, +n north (a north metre is 0.6428 world units, ADR 0042)",
+ "walk": "solid along the run",
+ "footprint": [
+  {
+   "e0": -0.075,
+   "n0": -0.5,
+   "e1": 0.075,
+   "n1": 0.5
+  }
+ ],
+ "sortLine": "the ground line through the pivot: a figure north of it is drawn behind, south of it in front",
+ "castsShadow": false,
+ "lights": [],
+ "night": "none (no window or lamp)"
+}

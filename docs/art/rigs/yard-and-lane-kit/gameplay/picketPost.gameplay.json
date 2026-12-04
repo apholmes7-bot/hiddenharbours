@@ -1,0 +1,46 @@
+{
+ "schema": "hidden-harbours/yard-and-lane-piece@1",
+ "piece": "picketPost",
+ "def": "proppiece.yard_picket_post",
+ "defAsset": "Assets/_Project/Data/PropPieces/YardAndLane/PropPiece_YardLane_picketPost.asset",
+ "run": null,
+ "display": "White picket post",
+ "family": "picket",
+ "layer": "raised",
+ "ppu": 32,
+ "sprite": {
+  "file": "YardLane_picketPost.png",
+  "w": 6,
+  "h": 30,
+  "pivotPx": [
+   3,
+   29
+  ],
+  "pivotUnity": [
+   0.5,
+   0.03333333
+  ]
+ },
+ "sizeMetres": {
+  "east": 0.16,
+  "north": 0.16,
+  "up": 1.1
+ },
+ "anchor": "the post’s foot",
+ "note": "every corner, end and gate post of the fence",
+ "opens": null,
+ "units": "plan metres from the ground point: +e east, +n north (a north metre is 0.6428 world units, ADR 0042)",
+ "walk": "solid",
+ "footprint": [
+  {
+   "e0": -0.08,
+   "n0": -0.08,
+   "e1": 0.08,
+   "n1": 0.08
+  }
+ ],
+ "sortLine": "the ground line through the pivot: a figure north of it is drawn behind, south of it in front",
+ "castsShadow": false,
+ "lights": [],
+ "night": "none (no window or lamp)"
+}

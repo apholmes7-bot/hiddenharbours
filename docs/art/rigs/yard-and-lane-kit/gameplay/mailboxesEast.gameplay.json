@@ -1,0 +1,52 @@
+{
+ "schema": "hidden-harbours/yard-and-lane-piece@1",
+ "piece": "mailboxesEast",
+ "def": "proppiece.yard_mailboxes_east",
+ "defAsset": "Assets/_Project/Data/PropPieces/YardAndLane/PropPiece_YardLane_mailboxesEast.asset",
+ "run": null,
+ "display": "Three post boxes on a plank",
+ "family": "mail",
+ "layer": "raised",
+ "ppu": 32,
+ "sprite": {
+  "file": "YardLane_mailboxesEast.png",
+  "w": 16,
+  "h": 70,
+  "pivotPx": [
+   8,
+   52
+  ],
+  "pivotUnity": [
+   0.5,
+   0.25714286
+  ]
+ },
+ "sizeMetres": {
+  "east": 0.5,
+  "north": 2,
+  "up": 1.48
+ },
+ "anchor": "the plank’s middle, at the ground between its two posts",
+ "note": "doors to the east; the plank runs north and south",
+ "opens": null,
+ "units": "plan metres from the ground point: +e east, +n north (a north metre is 0.6428 world units, ADR 0042)",
+ "walk": "solid at the two posts",
+ "footprint": [
+  {
+   "e0": -0.06,
+   "n0": -0.86,
+   "e1": 0.06,
+   "n1": -0.74
+  },
+  {
+   "e0": -0.06,
+   "n0": 0.74,
+   "e1": 0.06,
+   "n1": 0.86
+  }
+ ],
+ "sortLine": "the ground line through the pivot: a figure north of it is drawn behind, south of it in front",
+ "castsShadow": true,
+ "lights": [],
+ "night": "none (no window or lamp)"
+}

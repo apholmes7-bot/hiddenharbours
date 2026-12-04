@@ -1,0 +1,39 @@
+{
+ "schema": "hidden-harbours/yard-and-lane-piece@1",
+ "piece": "hedgeLowEndE",
+ "def": "proppiece.yard_box_hedge_end_e",
+ "defAsset": "Assets/_Project/Data/PropPieces/YardAndLane/PropPiece_YardLane_hedgeLowEndE.asset",
+ "run": null,
+ "display": "Low box hedge end",
+ "family": "hedge",
+ "layer": "raised",
+ "ppu": 32,
+ "sprite": {
+  "file": "YardLane_hedgeLowEndE.png",
+  "w": 9,
+  "h": 36,
+  "pivotPx": [
+   8,
+   30
+  ],
+  "pivotUnity": [
+   0.88888889,
+   0.16666667
+  ]
+ },
+ "sizeMetres": {
+  "east": 0,
+  "north": 0.7,
+  "up": 1
+ },
+ "anchor": "the end of the hedge line, at the ground",
+ "note": "an east-west hedge’s east end (its east face)",
+ "opens": null,
+ "units": "plan metres from the ground point: +e east, +n north (a north metre is 0.6428 world units, ADR 0042)",
+ "walk": "solid (the run it ends carries the block)",
+ "footprint": [],
+ "sortLine": "the ground line through the pivot: a figure north of it is drawn behind, south of it in front",
+ "castsShadow": false,
+ "lights": [],
+ "night": "none (no window or lamp)"
+}

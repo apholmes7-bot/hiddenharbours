@@ -1,0 +1,402 @@
+{
+ "schema": "hidden-harbours/yard-and-lane-sources@1",
+ "note": "Every file the bake loads, at LF, and every picture it wrote (sha256 of the RGBA pixels). checks/check-kit.cjs holds the bake to these.",
+ "scripts": [
+  {
+   "path": "docs/art/rigs/yard-and-lane-kit/bake.cjs",
+   "sha256Lf": "90424f0779fbac3908138a5ae2433fb5cd5ca04b7261377148b0087d57632fc4"
+  },
+  {
+   "path": "docs/art/rigs/yard-and-lane-kit/yardLanePieces.cjs",
+   "sha256Lf": "122444f6fe574d2936fac358fcb3f2382cea43753ddceeb78dc66349ea9f007d"
+  },
+  {
+   "path": "docs/art/rigs/yard-and-lane-kit/lib/catalogue.cjs",
+   "sha256Lf": "d44983da471fe9197ae4f65af9170e90d09182413fb7c44e4491a1130467cb29"
+  },
+  {
+   "path": "docs/art/rigs/yard-and-lane-kit/lib/raster.cjs",
+   "sha256Lf": "3aee37b9cd26940f12f626b1ca14039f01159e27144bd830a7877c3d8c0a665c"
+  },
+  {
+   "path": "docs/art/rigs/yard-and-lane-kit/lib/finish.cjs",
+   "sha256Lf": "50037138e868848e19ebc758991261055f52056cc9273988d1745827e1ab5738"
+  },
+  {
+   "path": "docs/art/rigs/yard-and-lane-kit/lib/png.cjs",
+   "sha256Lf": "5b84531f08b41d8ab0dcd4586c493c76e256ad70d7c3d43297f899fcd45bb28e"
+  },
+  {
+   "path": "docs/art/rigs/yard-and-lane-kit/lib/meta.cjs",
+   "sha256Lf": "4c7b21e172c0e10a296e75a8ae2ca65251e9acf968857e768d651eb1d913fa15"
+  }
+ ],
+ "pictures": [
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_flagPathEW.png",
+   "w": 32,
+   "h": 21,
+   "sha256Rgba": "9f8595123892b39c4c67ed1e1b96254450c082e669d1d6114cb46f7b9da820c0"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_flagPathNS.png",
+   "w": 32,
+   "h": 21,
+   "sha256Rgba": "5dbd2863fdfbefe21cbffb6c188ca281377e5e051cf3c851a83c966fdfebf978"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_flagPathCornerNE.png",
+   "w": 32,
+   "h": 21,
+   "sha256Rgba": "f9483e307726c74ddc60833bd462f13215edafe2dadd10e49ba823564caaa5c3"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_flagPathCornerSE.png",
+   "w": 32,
+   "h": 21,
+   "sha256Rgba": "f59ba0ce190d04816fa2d70f4b2fa889cd5b0bce9d6e6811cc2ed8a9a170c170"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_flagPathCornerSW.png",
+   "w": 32,
+   "h": 21,
+   "sha256Rgba": "91383f742688f0e3acf8e03af08d04d5c4bcf637aa04fc7e193e12e2b6a5220b"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_flagPathCornerNW.png",
+   "w": 32,
+   "h": 21,
+   "sha256Rgba": "ab86f1195165d4371a6fa12282a66f2d13dccf99315cbecc8aafd20deba7cdc1"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_flagPathTeeN.png",
+   "w": 32,
+   "h": 21,
+   "sha256Rgba": "3b69fb14d470c99d12b4aa0b00ce150930c01b59b801742be95f81a10d058fe5"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_flagPathTeeE.png",
+   "w": 32,
+   "h": 21,
+   "sha256Rgba": "4a097e12c5650c5b3184da03b7186cb8b2bda06136204722ba64080db6a29b17"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_flagPathTeeS.png",
+   "w": 32,
+   "h": 21,
+   "sha256Rgba": "c67da06d2d6f01239ee41b9ed31b2495d30e4eb31d61a5aa3d805a928b7d9cfa"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_flagPathTeeW.png",
+   "w": 32,
+   "h": 21,
+   "sha256Rgba": "aa383dcc1c45a745d686fbbd2318be0992eefb879169929d3e8b1345e1ac0327"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_flagPathEndN.png",
+   "w": 32,
+   "h": 21,
+   "sha256Rgba": "4c21fdd5fd9de5f605db0807f02fba01edcec4a85d34291ad70d850893c958c9"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_flagPathEndE.png",
+   "w": 32,
+   "h": 21,
+   "sha256Rgba": "ce3980ce7ba863b8dce3eca1749c009e25a82957cbc7826cc078b560e56703ab"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_flagPathEndS.png",
+   "w": 32,
+   "h": 21,
+   "sha256Rgba": "7ccc020658a573ebd2b48688cd042383015e6e32531b7ae036492f7422d958d2"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_flagPathEndW.png",
+   "w": 32,
+   "h": 21,
+   "sha256Rgba": "d9a72cc366d7b6b2e7d55ca4117888147246797ae6c9f7763405613a09d9cf8e"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_flagPathCross.png",
+   "w": 32,
+   "h": 21,
+   "sha256Rgba": "cb0578fe141b74a3914cddba3d8db5fd4badf976ab50a02e8d00e83ce695d23e"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_laneEW.png",
+   "w": 96,
+   "h": 62,
+   "sha256Rgba": "737287e41688990e99ed7101cb9f0da0e46b77263f187dabb1f082e7a91661c0"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_laneNS.png",
+   "w": 96,
+   "h": 62,
+   "sha256Rgba": "ffa9099975b4aa1eee06d2cfecce00bca7eb34268ea9cf8cfbc8e9cfb0227180"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_laneBendNE.png",
+   "w": 96,
+   "h": 62,
+   "sha256Rgba": "ab4a62011ab3fa9060082e19e6b185bd535767c19ef4bf2ba299f950d3001143"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_laneBendSE.png",
+   "w": 96,
+   "h": 62,
+   "sha256Rgba": "0da4fdce92fb0163250c99b5c597e8b011a48dcf79f31c69c679f8e100239f91"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_laneBendSW.png",
+   "w": 96,
+   "h": 62,
+   "sha256Rgba": "f5a3420265e583a4c8080d5b326682e4d7682a8bc6c0f90fe226bd1e475acfc2"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_laneBendNW.png",
+   "w": 96,
+   "h": 62,
+   "sha256Rgba": "924c5d037c869f43fa96535d048beb3f3704c7f9e2d2e3f99e270edf6c5d2742"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_laneTeeN.png",
+   "w": 96,
+   "h": 62,
+   "sha256Rgba": "81375a86afde6baf4c77cad3232295b6ded0ba0a9c68e2c7904bea8aae610e32"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_laneTeeE.png",
+   "w": 96,
+   "h": 62,
+   "sha256Rgba": "926740130edd0180124f29af753602da12280824341335fd00c49261d296f9dc"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_laneTeeS.png",
+   "w": 96,
+   "h": 62,
+   "sha256Rgba": "2d581ae80b2b482e353e99a11182a8c80f992fc680e789ca0239c53f9a450306"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_laneTeeW.png",
+   "w": 96,
+   "h": 62,
+   "sha256Rgba": "83f4cc5399c8d7428d66bd8024eda52b92b6b6b0c6f1c0f183fbd8a76b8a5f89"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_laneEndN.png",
+   "w": 96,
+   "h": 62,
+   "sha256Rgba": "2ff568132e7cb526f6911efb3b359ea421fe553abf7a001ee33dcfb642f0b8e0"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_laneEndE.png",
+   "w": 96,
+   "h": 62,
+   "sha256Rgba": "0317f9b7ca228f81d645a8e7523ccaa346a745f0fa0add2b765cfb6fdb14f1ce"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_laneEndS.png",
+   "w": 96,
+   "h": 62,
+   "sha256Rgba": "c45c2a2a085fe964027bc4e88b97f6c023540e3fcc688e7962c0c08debd12cf5"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_laneEndW.png",
+   "w": 96,
+   "h": 62,
+   "sha256Rgba": "46406f5124736580ace130111d81da855641af7170802b8963d579dfe7c204ae"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_laneCross.png",
+   "w": 96,
+   "h": 62,
+   "sha256Rgba": "09d6858b73be5bf5e7b47fa1bd2f7c9f14ad688d8a168a9deeffe563206736ee"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_gravelPadNS.png",
+   "w": 96,
+   "h": 103,
+   "sha256Rgba": "62e9cbb6e17587af7b774c2854057e78316477ce4bd68af4b365aafb17722d1d"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_gravelPadEW.png",
+   "w": 160,
+   "h": 62,
+   "sha256Rgba": "d40b93e58e820c994c43b33ad57e616e83750de1e494949055173a2a34aeba8e"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_picketEW.png",
+   "w": 32,
+   "h": 25,
+   "sha256Rgba": "7cbdc3ecbba3528fa571668da2883bb416be43428145815bedeb96f589fd7c26"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_picketNS.png",
+   "w": 12,
+   "h": 40,
+   "sha256Rgba": "8c110d1099cbf728e297f9c87dfc2c9b54b9ae678b38688870a96f1a5660ebc2"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_picketPost.png",
+   "w": 6,
+   "h": 30,
+   "sha256Rgba": "fc3230bf7a04cb97306f5ce192600069454d2be2655e68f3c6dff157a63a8744"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_picketGateEW.png",
+   "w": 28,
+   "h": 25,
+   "sha256Rgba": "2cbb32fd1c3a38c59d89febaaf5f7d62c45ffabc57bb5c9617618d56ee7b29c2"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_picketGateNS.png",
+   "w": 11,
+   "h": 37,
+   "sha256Rgba": "009479a77f450ffdcc33b1b028cee3acb18b1b662ff480e4883dec93d2929603"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_hedgeEW.png",
+   "w": 44,
+   "h": 55,
+   "sha256Rgba": "655f6d13a41c9be9644ba9633e1922520e826bdf07bbca13ee3658cefeacb7fe"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_hedgeNS.png",
+   "w": 40,
+   "h": 56,
+   "sha256Rgba": "7c4fc23725a0df8035f1084114205ff4881f48905ff17f2034332e8a8b1add34"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_hedgeCornerNE.png",
+   "w": 27,
+   "h": 46,
+   "sha256Rgba": "e9f055f2ef268ce68822edfc2eb0231234bed07b32b8c240dc6fd041ca875db0"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_hedgeCornerSE.png",
+   "w": 27,
+   "h": 47,
+   "sha256Rgba": "d6bbeae27d1232b2e49b04b8aa885f0d1697c0131302a24b74963f6972203471"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_hedgeCornerSW.png",
+   "w": 26,
+   "h": 47,
+   "sha256Rgba": "760d65cab292fb20db2346fe260617b21a0295f059745687bb19aefdb3f4868d"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_hedgeCornerNW.png",
+   "w": 26,
+   "h": 46,
+   "sha256Rgba": "24f7cb85be5ee914d940ecd83254f62a589a356852484f77138436da96b3ab8f"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_hedgeEndS.png",
+   "w": 40,
+   "h": 38,
+   "sha256Rgba": "a09a01dec5b6ae3ee6886f03ca5fc44dcf6eafffa8d084e345dc827f23664625"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_hedgeEndE.png",
+   "w": 13,
+   "h": 52,
+   "sha256Rgba": "255a019c118c21c5d77c0617a734cea135349a3c1f0ab98017afbc8714a9dffd"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_hedgeLowEW.png",
+   "w": 40,
+   "h": 39,
+   "sha256Rgba": "2cdced6696e0ed2b2168089579eba2f42847596c5c7d9dc14bb6576cc92953f3"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_hedgeLowNS.png",
+   "w": 30,
+   "h": 44,
+   "sha256Rgba": "0f86ea3fc4a5b66d679fdd50e0d555ab98bd9c3fbbf0966988c9cfbe5fceb3f0"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_hedgeLowCornerNE.png",
+   "w": 20,
+   "h": 32,
+   "sha256Rgba": "fe78b073183d93431024f417ab095000f165f1d1e456f90dae9795c31d6bb5d1"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_hedgeLowCornerSE.png",
+   "w": 20,
+   "h": 33,
+   "sha256Rgba": "412d98c5768fceb8c10a50efcdb83b1399247ca6f29e63ed9328530f2a21c448"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_hedgeLowCornerSW.png",
+   "w": 19,
+   "h": 33,
+   "sha256Rgba": "e5372586140f55f7e2a0c4e9186532b189b48dfd2718f470793c2fe28ffd3bb4"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_hedgeLowCornerNW.png",
+   "w": 19,
+   "h": 32,
+   "sha256Rgba": "4f49b842bb2080c6b8c8a79e7e878fe8789ea1c39316c2e53efb2826704a719e"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_hedgeLowEndS.png",
+   "w": 30,
+   "h": 26,
+   "sha256Rgba": "aec778cfdba14e6c16ffd0b74edc991d9ec3e9e1458222dc2dc9783c82762352"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_hedgeLowEndE.png",
+   "w": 9,
+   "h": 36,
+   "sha256Rgba": "9a268e7f676405cd61bc3aa0366ee3d02150854acccf19341767a1b07a0213da"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_mailboxEastWhite.png",
+   "w": 16,
+   "h": 39,
+   "sha256Rgba": "2484411a89d7bfe27b60f9d248cd6166e8bd85eb92e327188aa1a6d6cf7abb31"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_mailboxWestWhite.png",
+   "w": 16,
+   "h": 34,
+   "sha256Rgba": "7e1d369bf87959817929f08b43921c572a3dad91db024265c98e8269e863c04c"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_mailboxEastBlack.png",
+   "w": 16,
+   "h": 39,
+   "sha256Rgba": "7bc49b9fbbaa24b6ef4987d4bd0d2e1b31e8a9f72096a34c6e98fcd12112adae"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_mailboxWestBlack.png",
+   "w": 16,
+   "h": 34,
+   "sha256Rgba": "564c529b65737cb314a7a5d197f0680a6a27dd489cd1962aebcd831e1e567d7e"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_mailboxEastCedar.png",
+   "w": 16,
+   "h": 39,
+   "sha256Rgba": "598add0b309eb64879bca3239af19bd6361771f302e57e6f1bce68462f98b91d"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_mailboxWestCedar.png",
+   "w": 16,
+   "h": 34,
+   "sha256Rgba": "c8bcd1f5d1a00452c81e11679364dcaad07b913bc15e47ba0ec3a60c78ac03e5"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_mailboxesEast.png",
+   "w": 16,
+   "h": 70,
+   "sha256Rgba": "728ad7af3bc3fb14403be348ecd6815a1f88aa5c4bcf8d08230257811e513b65"
+  },
+  {
+   "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_mailboxesWest.png",
+   "w": 16,
+   "h": 65,
+   "sha256Rgba": "6916e97d7e60cdaa1a994d2cd48f8c39ffeca30faa6ed16a80c174addc3781cf"
+  }
+ ]
+}

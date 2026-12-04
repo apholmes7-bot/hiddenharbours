@@ -1,0 +1,46 @@
+{
+ "schema": "hidden-harbours/yard-and-lane-piece@1",
+ "piece": "hedgeEW",
+ "def": "proppiece.yard_privet_hedge",
+ "defAsset": "Assets/_Project/Data/PropPieces/YardAndLane/PropPiece_YardLane_hedge.asset",
+ "run": "ew",
+ "display": "Privet hedge",
+ "family": "hedge",
+ "layer": "raised",
+ "ppu": 32,
+ "sprite": {
+  "file": "YardLane_hedgeEW.png",
+  "w": 44,
+  "h": 55,
+  "pivotPx": [
+   28,
+   46
+  ],
+  "pivotUnity": [
+   0.63636364,
+   0.16363636
+  ]
+ },
+ "sizeMetres": {
+  "east": 1,
+  "north": 0.9,
+  "up": 1.5
+ },
+ "anchor": "the bay’s middle on the hedge line, at the ground (its top leans 8 px a metre of height west)",
+ "note": null,
+ "opens": null,
+ "units": "plan metres from the ground point: +e east, +n north (a north metre is 0.6428 world units, ADR 0042)",
+ "walk": "solid along the run",
+ "footprint": [
+  {
+   "e0": -0.5,
+   "n0": -0.45,
+   "e1": 0.5,
+   "n1": 0.45
+  }
+ ],
+ "sortLine": "the ground line through the pivot: a figure north of it is drawn behind, south of it in front",
+ "castsShadow": false,
+ "lights": [],
+ "night": "none (no window or lamp)"
+}
