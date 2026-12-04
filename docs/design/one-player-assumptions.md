@@ -650,6 +650,9 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `static|Fishing/TrapSplashFx.cs|TrapSplashFx._instance` (1) -- SHARED -- This owns rendering resources or effects for a set of world objects; retain shared resources and explicit object or region inputs.
 - `static|Player/FishArtLibrary.cs|FishArtLibrary.Shared` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
 - `static|Player/PlayerFrothPresenter.cs|PlayerFrothPresenter._glyph` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
+- `static|Player/PlayerRodLookDef.cs|PlayerRodLookDef.Shipped` (1) -- SHARED -- The one shipped rod-look asset, loaded once from Resources; immutable content every player draws with, no player-state split is needed.
+- `static|Player/PlayerRodLookDef.cs|PlayerRodLookDef.s_shipped` (1) -- SHARED -- The one shipped rod-look asset, loaded once from Resources; immutable content every player draws with, no player-state split is needed.
+- `static|Player/PlayerRodLookDef.cs|PlayerRodLookDef.s_shippedLoaded` (1) -- SHARED -- Records only that the shared rod-look asset was looked up; it never selects a player.
 - `static|Player/PlayerWalkController.cs|PlayerWalkController.WalkCycle` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
 - `static|UI/ChooserAxisRepeat.cs|ChooserAxisTuning.Current` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
 - `static|World/Beach/BeachLifeDirector.cs|BeachLifeDirector.Instance` (1) -- SHARED -- This owns world objects or facts; use a session or region registry when both players occupy different places.

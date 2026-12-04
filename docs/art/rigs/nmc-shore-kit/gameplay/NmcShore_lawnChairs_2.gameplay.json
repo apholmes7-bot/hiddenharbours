@@ -1,0 +1,96 @@
+{
+ "schema": "hidden-harbours/nmc-shore-piece@1",
+ "generatedBy": "nmc-shore-kit/bake.cjs, NmcShorePieces 0.1 (the shore kit, 12-04)",
+ "key": "NmcShore_lawnChairs_2",
+ "piece": "lawnChairs",
+ "kit": "NmcShoreEstates (south-shore/nmcShoreEstates.js), lawnChairs",
+ "name": "two Adirondacks on the crest, turned to the sea",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.nmc_shore_lane"
+ ],
+ "ids": [
+  "prop.nmc_shore_lane_8_chairs"
+ ],
+ "units": "metres, the piece’s own frame: +e east (right), +n north (away from the camera), +z up from its ground point (the pivot); the show face is south",
+ "sprite": {
+  "file": "NmcShore_lawnChairs_2.png",
+  "w": 74,
+  "h": 43,
+  "pivotPx": [
+   37,
+   35
+  ],
+  "pivotUnity": [
+   0.5,
+   0.186047
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "night": null
+ },
+ "bounds": {
+  "e": [
+   -1.13,
+   1.13
+  ],
+  "n": [
+   -0.4,
+   0.36
+  ],
+  "z": [
+   0,
+   1.08
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -2,
+     -2
+    ],
+    [
+     2,
+     -2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     -2,
+     2
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -2,
+  "pivotYOffsetUnits": -1.286,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "stations": [],
+ "options": {
+  "n": 2,
+  "m": [
+   "trimW",
+   "seaG"
+  ]
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "faces": "S (dir 4)"
+}

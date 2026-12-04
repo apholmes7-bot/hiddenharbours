@@ -1,0 +1,36 @@
+{
+ "schema": "hidden-harbours/nmc-key-scene-piece@1",
+ "generatedBy": "north-creek-bake/bake.cjs",
+ "kind": "splitRail",
+ "scene": "keyscene.nmc_north_creek",
+ "units": "plan metres about the piece’s origin, e east, n north, z up, in its own unturned frame (dir 4, the show face south)",
+ "variants": [
+  {
+   "sprite": "NmcCreek_splitRail_d4_40783451",
+   "dir": 4,
+   "options": {
+    "len": 4.8
+   },
+   "kind": "splitRail",
+   "foot": [
+    -2.48,
+    2.48,
+    -0.08,
+    0.08
+   ],
+   "walk": "solid",
+   "collider": {
+    "shape": "box",
+    "box": [
+     -2.48,
+     2.48,
+     -0.08,
+     0.08
+    ]
+   },
+   "sortN": 0,
+   "lights": [],
+   "anchors": {}
+  }
+ ]
+}

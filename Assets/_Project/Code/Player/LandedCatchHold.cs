@@ -84,6 +84,46 @@ namespace HiddenHarbours.Player
                                        faceCamera01, gripFromMouthM);
         }
 
+        /// <summary>
+        /// LANDED, AS THE HELD MESH THROUGHOUT (shared by the wharf angler and the player): she leaves the water
+        /// hanging head-up by her mouth from the line's end (<paramref name="landFrom"/>, where the line was last
+        /// drawn to her, when <paramref name="landFromSet"/>), rises to hang under the rod tip and is swung in to
+        /// the free hand, which takes her at <see cref="LandingHang.TakeSeconds"/>; from that frame she is held by
+        /// the jaw in that hand, the same mesh at the same size and turn, so the take does not pop. The hand is
+        /// chosen on the first landed frame and kept to the end of the landing (the caller unlocks it on a fresh
+        /// landing). <paramref name="faceCamera01"/> turns her flat side to the camera once in hand. False (the
+        /// caller's sprite path then) when she cannot be a mesh. <paramref name="mouth"/> is where the line ends.
+        /// </summary>
+        public bool TryDrawLanding(GameConfig config, IsoCharacterFigureRenderer figure, float seconds, Vector2 tip,
+                                   Vector2 landFrom, bool landFromSet, in LandingHang hang, float faceCamera01,
+                                   out Vector2 mouth, out bool onLine)
+        {
+            mouth = tip;
+            onLine = false;
+            StartFromFreeHand();   // a fresh pick (not yet locked) starts from the free hand
+            // First seen after the take: the free hand, as a landing watched from the water exit holds her, not a
+            // pick from wherever his hands are now (turned to show her, the rod hand can read nearer).
+            if (!HandLocked && seconds >= hang.TakeSeconds) LockFreeHand();
+            if (figure == null || !TryHandWorld(config, figure, out Vector2 hand)) return false;
+            HandLocked = true;   // chosen now, kept through the turn
+            onLine = hang.TakeSeconds > 0f && seconds < hang.TakeSeconds;
+            Vector2 at = hand;
+            float swing = 0f;
+            if (onLine)
+            {
+                Vector2 underTip = tip - new Vector2(0f, hang.HookDropM);
+                at = RodPresenterMath.LandOnLinePoint(landFromSet ? landFrom : underTip, underTip, hand, seconds,
+                                                      hang.TakeSeconds, hang.UnderTipAt01);
+                swing = RodPresenterMath.LandSwingDegrees(seconds, hang.TakeSeconds, hang.SwingDegrees, hang.SwingHz);
+            }
+            // Showing her, her flat side is turned to the camera (eased in and out by the beat, never a flip), and
+            // the fist slides under her jaw as she turns, so her head stands clear above the hand.
+            float face = onLine ? 0f : faceCamera01;
+            if (!TryDrawHeldUp(config, figure, onLine, at, swing, face, hang.GripFromMouthM)) return false;
+            mouth = _mesh.MouthWorld;
+            return true;
+        }
+
         /// <summary>Would <see cref="TryDraw"/> do anything: the switch is on and there is a mesh for
         /// this catch, or a mesh was made and must be told this frame's answer.</summary>
         public bool Wants(GameConfig config)

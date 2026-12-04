@@ -1,0 +1,73 @@
+{
+ "schema": "hidden-harbours/nmc-key-scene-piece@1",
+ "generatedBy": "campground/bake.cjs",
+ "kind": "cooler",
+ "scene": "keyscene.nmc_campground",
+ "units": "plan metres about the piece’s origin, e east, n north, z up, in its own unturned frame (dir 4, the show face south)",
+ "variants": [
+  {
+   "sprite": "NmcCamp_cooler_d4_a5f77d16",
+   "dir": 4,
+   "options": {
+    "m": "flyR"
+   },
+   "foot": [
+    -0.4,
+    0.4,
+    -0.21,
+    0.21
+   ],
+   "walk": "solid",
+   "collider": {
+    "shape": "box",
+    "box": [
+     -0.36,
+     0.36,
+     -0.21,
+     0.21
+    ]
+   },
+   "sortN": -0.21,
+   "lights": [],
+   "anchors": {
+    "lid": [
+     0,
+     0,
+     0.4
+    ]
+   }
+  },
+  {
+   "sprite": "NmcCamp_cooler_d4_6bd194f0",
+   "dir": 4,
+   "options": {
+    "m": "canvasB"
+   },
+   "foot": [
+    -0.4,
+    0.4,
+    -0.21,
+    0.21
+   ],
+   "walk": "solid",
+   "collider": {
+    "shape": "box",
+    "box": [
+     -0.36,
+     0.36,
+     -0.21,
+     0.21
+    ]
+   },
+   "sortN": -0.21,
+   "lights": [],
+   "anchors": {
+    "lid": [
+     0,
+     0,
+     0.4
+    ]
+   }
+  }
+ ]
+}
