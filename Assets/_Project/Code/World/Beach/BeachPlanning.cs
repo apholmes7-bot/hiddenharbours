@@ -185,6 +185,39 @@ namespace HiddenHarbours.World
         }
 
         /// <summary>
+        /// Could this routine ever be given an outing in <paramref name="regionId"/>: does any day of it
+        /// (the plain day or a weekly one) have a block strictly inside the day whose activity a beach
+        /// activity of the region replaces and admits. Only such people take a place in the rank
+        /// <see cref="TryPlanDay"/> spreads over the lines, so somebody whose day can never reach the
+        /// sand (a keeper behind his bar) does not move everybody after him onto other lines.
+        /// </summary>
+        public static bool CouldEverGo(RoutineDef routine, IReadOnlyList<BeachActivityDef> activities,
+                                       string regionId)
+        {
+            if (routine == null || activities == null) return false;
+            if (MayVary(routine.Id, routine.Entries, activities, regionId)) return true;
+            if (routine.WeeklyDays != null)
+                foreach (RoutineWeeklyDay day in routine.WeeklyDays)
+                    if (MayVary(routine.Id, day.Entries, activities, regionId)) return true;
+            return false;
+        }
+
+        private static bool MayVary(string routineId, RoutineEntry[] entries,
+                                    IReadOnlyList<BeachActivityDef> activities, string regionId)
+        {
+            if (entries == null) return false;
+            for (int i = 1; i < entries.Length - 1; i++)
+                for (int a = 0; a < activities.Count; a++)
+                {
+                    BeachActivityDef activity = activities[a];
+                    if (activity == null || !activity.IsRunnable || activity.Beach == null) continue;
+                    if (!string.Equals(activity.Beach.RegionId, regionId, System.StringComparison.Ordinal)) continue;
+                    if (entries[i].Activity == activity.Replaces && activity.Admits(routineId)) return true;
+                }
+            return false;
+        }
+
+        /// <summary>
         /// Vary <paramref name="authored"/> with at most one beach outing. Returns false (and the day is
         /// the authored day) when no activity's gates pass.
         ///

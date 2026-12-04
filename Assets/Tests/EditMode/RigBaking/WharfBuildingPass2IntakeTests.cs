@@ -79,8 +79,9 @@ namespace HiddenHarbours.Tests.RigBaking
         [Test]
         public void DeliveredKitMatchesPinnedManifestAndLfBytes()
         {
+            // Re-pinned when interiorPropRig.js stepped its outer edge (the landed copy's line moved with it).
             Assert.That(Sha(File.ReadAllBytes(Full(Kit + "SHA256SUMS.txt"))),
-                Is.EqualTo("e2b555946ae3a985a3d756ce530ab14479480cb9530219f3d14148645034490d"));
+                Is.EqualTo("f36e56ac5ae259f0f76642a352ebdada2835b349ac9091419bb8002c4e2f9ba6"));
             var lines = Lf(Kit + "SHA256SUMS.txt").Split('\n').Where(l => l.Length > 0).ToArray();
             Assert.That(lines.Length, Is.EqualTo(28));
             foreach (string line in lines)
@@ -110,6 +111,7 @@ namespace HiddenHarbours.Tests.RigBaking
         {
             var expected = new[]
             {
+                "docs/art/rigs/_shared/edgeStep.js",
                 "docs/art/rigs/interiorPropRig.js",
                 "docs/art/rigs/village-return/houses-kit/Art/coastalPass.js",
                 "docs/art/rigs/building-lifecycle-kit/buildingLifecycleRig.js",
