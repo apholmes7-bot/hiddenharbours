@@ -226,6 +226,12 @@ namespace HiddenHarbours.Art
                  "searchlight sets it from its own throw.")]
         [Min(0f)] [SerializeField] private float _reachMetres;
 
+        [Tooltip("Is this lamp INSIDE a room (a barroom's wall lamp, a kitchen lantern)? ON: its pool adds " +
+                 "the room's own colours under the lamp's own colour, and only the unlit part of the room " +
+                 "keeps the evening tint (LightMath.IndoorPoolColor, dialled by the LampShadowProfile). OFF: " +
+                 "the pool scales the tinted frame as every outdoor lamp does.")]
+        [SerializeField] private bool _indoor;
+
         /// <summary>The height a lamp that never said (2.5 m — the searchlight's own shipped figure).</summary>
         public const float DefaultLampHeightMeters = 2.5f;
 
@@ -634,6 +640,8 @@ namespace HiddenHarbours.Art
         /// this at zero by default, and only the searchlight, which is aimed at the world, sets it.</para>
         /// </summary>
         public float ReachMetres { get => _reachMetres; set => _reachMetres = Mathf.Max(0f, value); }
+        /// <summary>Is this lamp inside a room? Its pool then lights in the room's own colours, not the tint's.</summary>
+        public bool Indoor { get => _indoor; set => _indoor = value; }
         /// <summary>Night-gate darkness threshold (0..1) — read-only mirror for the shadow system.</summary>
         public float GateThreshold => _gateThreshold;
         /// <summary>Night-gate fade band (0..1).</summary>

@@ -57,6 +57,18 @@ namespace HiddenHarbours.Art
                  "nothing.")]
         [Min(0f)] [SerializeField] private float _shoreLampDeckLiftMetres = 1.5f;
 
+        [Header("Lamps in rooms")]
+        [Tooltip("How much of the evening tint a lamp marked as INSIDE a room takes back out of the light it " +
+                 "adds: 1 = what the lamp adds is the room's own colour under the lamp's colour (the unlit " +
+                 "part of the room still carries the tint), 0 = it lights like an outdoor lamp (byte-identical " +
+                 "to before). 0.5 keeps the room's colours with half the evening's warmth left in the lamp " +
+                 "light, read off plates at 21:00 and 23:00. Outdoor lamps are never touched.")]
+        [Range(0f, 1f)] [SerializeField] private float _indoorPoolOwnColour = 0.5f;
+
+        [Tooltip("The most times over any ONE colour channel an indoor lamp's light may be lifted to take the " +
+                 "tint out. Bounds the correction when the tint has an almost-empty channel.")]
+        [Min(1f)] [SerializeField] private float _indoorPoolMaxChannelLift = 4f;
+
         [Header("Darkness")]
         [Tooltip("THE dial. The fraction of the light at a pixel a lamp's shadow removes, at the caster's " +
                  "feet, at the cone's core: 1 = a fully shadowed pixel keeps none of the lamp's light, 0 = " +
@@ -137,6 +149,10 @@ namespace HiddenHarbours.Art
         public bool PoolsLightMeshFaces { get => _poolsLightMeshFaces; set => _poolsLightMeshFaces = value; }
         /// <summary>How far a shore lamp's ground stands above the still sea when it lights a mesh (m).</summary>
         public float ShoreLampDeckLiftMetres { get => _shoreLampDeckLiftMetres; set => _shoreLampDeckLiftMetres = Mathf.Max(0f, value); }
+        /// <summary>How much of the tint an indoor lamp takes out of the light it adds (0..1).</summary>
+        public float IndoorPoolOwnColour { get => _indoorPoolOwnColour; set => _indoorPoolOwnColour = Mathf.Clamp01(value); }
+        /// <summary>The cap on any one channel's lift for an indoor lamp (never below 1).</summary>
+        public float IndoorPoolMaxChannelLift { get => _indoorPoolMaxChannelLift; set => _indoorPoolMaxChannelLift = Mathf.Max(1f, value); }
 
         public float Strength { get => _strength; set => _strength = Mathf.Clamp01(value); }
         public Color ShadowColor { get => _shadowColor; set => _shadowColor = value; }

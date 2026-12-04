@@ -18,6 +18,8 @@ MonoBehaviour:
   _maxPools: 8
   _poolsLightMeshFaces: 1
   _shoreLampDeckLiftMetres: 1.5
+  _indoorPoolOwnColour: 0.5
+  _indoorPoolMaxChannelLift: 4
   _strength: 0.8
   _shadowColor: {r: 0.04, g: 0.05, b: 0.1, a: 1}
   _maxShadows: 48

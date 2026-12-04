@@ -328,6 +328,11 @@ namespace HiddenHarbours.Art
                 Vector2 axis = cone ? light.BeamDirection.normalized : Vector2.up;
 
                 Color c = light.Color;
+                // A lamp in a room lights the room's own colours: the tint's hue comes back out of what it
+                // adds (LightMath.IndoorPoolColor). Every unmarked lamp ships its colour exactly as before.
+                if (light.Indoor)
+                    c = LightMath.IndoorPoolColor(c, tint, p.IndoorPoolOwnColour, p.IndoorPoolMaxChannelLift,
+                                                  QualitySettings.activeColorSpace == ColorSpace.Linear);
                 // ⚠⚠ DIVIDED BY THE NIGHT'S OWN LUMINANCE, and that division is what makes the pass
                 // visible at all. A multiply is bounded by what it multiplies, and by the time this pass
                 // runs ADR 0013's tint has crushed the pier to a mean luminance around 0.04 — so a naive

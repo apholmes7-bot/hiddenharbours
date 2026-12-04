@@ -786,6 +786,56 @@ namespace HiddenHarbours.Art
         /// zero is a frame with no cycle running, not an infinitely dark one.</summary>
         public const float MinPoolAmbientLuminance = 0.02f;
 
+        /// <summary>The floor under one LINEAR tint channel in <see cref="IndoorPoolColor"/>, and the
+        /// reference luminance below which there is no tint to take out (no cycle running).</summary>
+        public const float MinIndoorTintChannel = 1e-4f;
+
+        /// <summary>
+        /// <b>A lamp in a room lights the room in the room's own colours.</b> The pool multiplies the frame,
+        /// and the frame already holds <c>albedo × tint</c>: one gain for all three channels gives back
+        /// <c>albedo × tint × (1 + gain × lamp)</c>, so the light the lamp ADDS carries the evening's hue too.
+        /// At dusk that tint is deep orange, and a lit room went one flat orange however bright the lamps were.
+        ///
+        /// <para>This returns the colour a lamp marked as being in a room ships to the pool instead: each
+        /// channel of the lamp's colour scaled by <c>reference / tint_c</c>, where <c>reference</c> is the
+        /// tint's own Rec. 709 luminance. The added light is then <c>albedo × reference × gain × lamp</c> —
+        /// the surface's own colour under the lamp's own colour, at the brightness the lamp had before
+        /// (a neutral tint changes nothing, and a neutral lamp's added luminance is unchanged). The room's
+        /// unlit part keeps the tint, so the room still reads as evening and still goes dim when no lamp is
+        /// on. The sums are done in linear light when the project renders linear, which is where the blend
+        /// happens.</para>
+        ///
+        /// <para><paramref name="ownColour"/> blends from the lamp's colour untouched (0, bit for bit) to the
+        /// full correction (1); between them the lamp light keeps that share of the evening's hue. <paramref name="maxChannelLift"/> caps how many times over any one channel is
+        /// lifted, so a tint with an almost-empty channel cannot ask the pool for a spike.</para>
+        /// </summary>
+        public static Color IndoorPoolColor(Color lamp, Color tint, float ownColour, float maxChannelLift,
+                                            bool linearSpace)
+        {
+            float w = Mathf.Clamp01(ownColour);
+            if (w <= 0f) return lamp;
+            float tr = linearSpace ? Mathf.GammaToLinearSpace(tint.r) : tint.r;
+            float tg = linearSpace ? Mathf.GammaToLinearSpace(tint.g) : tint.g;
+            float tb = linearSpace ? Mathf.GammaToLinearSpace(tint.b) : tint.b;
+            float reference = 0.2126f * tr + 0.7152f * tg + 0.0722f * tb;
+            if (reference <= MinIndoorTintChannel) return lamp;
+            float cap = Mathf.Max(maxChannelLift, 1f);
+            return new Color(
+                IndoorPoolChannel(lamp.r, tr, reference, w, cap, linearSpace),
+                IndoorPoolChannel(lamp.g, tg, reference, w, cap, linearSpace),
+                IndoorPoolChannel(lamp.b, tb, reference, w, cap, linearSpace),
+                lamp.a);
+        }
+
+        private static float IndoorPoolChannel(float lamp, float tint, float reference, float weight, float cap,
+                                               bool linearSpace)
+        {
+            float ratio = Mathf.Min(reference / Mathf.Max(tint, MinIndoorTintChannel), cap);
+            float scale = Mathf.Lerp(1f, ratio, weight);
+            if (!linearSpace) return lamp * scale;
+            return Mathf.LinearToGammaSpace(Mathf.GammaToLinearSpace(lamp) * scale);
+        }
+
         /// <summary>
         /// A stable, reproducible hash of an int to <c>[0,1)</c> (no <see cref="System.Random"/>). Used only
         /// to give each light a constant flicker phase offset. Pure / deterministic.
