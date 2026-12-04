@@ -98,6 +98,11 @@ unchanged; a bait is bought by the lot, as at the counter). Sea worm, squid stri
 the book but unlisted; they are now listed for the store and for the Nine Mile Creek fishing wholesaler,
 whose counter also gets a vendor for each (the wholesaler list already named them).
 
+Those three were also example lines in the special-order book. A special order is for goods the store
+does not normally keep, so (owner, 2026-12-04) their three special-order lines are retired, assets and
+ids kept: the book now offers herring, mackerel and fish scrap only (see
+`special-orders-at-the-counter.md`). A paid order for a retired line stays owed and is marked for refund.
+
 The island's bait top-up (10 kg a day) carries all four. Every number below is **PROPOSAL**:
 
 | Shelf line | Share of the bait top-up | Per item | Most on the shelf |
