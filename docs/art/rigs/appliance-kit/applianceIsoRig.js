@@ -1,7 +1,7 @@
 /* Parametric ISO APPLIANCE rig: the bathroom and kitchen fixtures a player USES (bath, water closet,
    basin, shower, wharf shower, cook stove, prep counter, microwave). Same turntable, camera and
    shading recipe as interiorPropRig.js (45deg steps, elev 40deg, flat-facet shading from the fixed
-   upper-left key, z-buffered, ordered dither, depth-edge darkening, 1px keyline, no AA, 32 px = 1 m),
+   upper-left key, z-buffered, ordered dither, depth-edge darkening, stepped edge, no AA, 32 px = 1 m),
    so an appliance stands on the room floor beside the furniture with nothing to reconcile.
 
    WHY A SEPARATE RIG. interiorPropRig.js is pinned by digest in the interior contract and every yard
@@ -76,6 +76,10 @@
   const FROST     = ['#7d97a3','#9bb3bd','#bacdd4','#d4e2e6','#e7f0f2','#f5fafb'];
   const FROSTFISH = ['#46545d','#5d6e77','#788a93','#96a8af','#b5c4ca','#d3dee1'];
   const KEY     = '#1a1c22';
+  // KEYLINE OFF by default (owner 2026-12-03, after ADR 0031): the silhouette ring keeps its pixels but each
+  // takes the fill beside it one step darker (_shared/edgeStep.js, loaded first). {outline:true} draws the
+  // old flat KEY ring, kept for comparison, the same switch iso-rig-pack has.
+  const KEYLINE_DEFAULT = false;
 
   // ---- shading (identical recipe to interiorPropRig) ----
   const GAIN = 3.1, BIAS = 2.55, EDGE = 0.16;
@@ -913,7 +917,7 @@
     }
     return { rbuf, ibuf, nbuf, dep, lbuf };
   }
-  function post(bufs, s){ const { rbuf, ibuf, nbuf, dep }=bufs, N=W*H, out=new Array(N).fill(null);
+  function post(bufs, s){ const { rbuf, ibuf, nbuf, dep }=bufs, N=W*H, out=new Array(N).fill(null), ring=bufs.ring=new Uint8Array(N);
     for(let i=0;i<N;i++){ if(rbuf[i]) out[i]=rbuf[i][ibuf[i]]; }
     for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const i=y*W+x; if(!rbuf[i]) continue;
       for(const [dx,dy] of [[1,0],[0,1]]){ const nx=x+dx,ny=y+dy; if(nx>=W||ny>=H) continue; const j=ny*W+nx; if(!rbuf[j]) continue;
@@ -929,8 +933,15 @@
       if(n===0){ out[i]=null; rbuf[i]=null; } }
     for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const i=y*W+x; if(out[i]) continue; let touch=false;
       for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx=x+dx,ny=y+dy; if(nx>=0&&nx<W&&ny>=0&&ny<H&&rbuf[ny*W+nx]){ touch=true; break; } }
-      if(touch) out[i]=KEY; }
+      if(touch){ out[i]=KEY; ring[i]=1; } }
     return out;
+  }
+  // the ring as drawn: the flat KEY with {outline:true}, otherwise the fill beside it one step darker
+  function finishRing(cols, ring, opts){
+    if(opts.outline===undefined ? KEYLINE_DEFAULT : opts.outline!==false) return cols;
+    const E=root.HHEdgeStep;
+    if(!E) throw new Error('applianceIsoRig: load docs/art/rigs/_shared/edgeStep.js first (or pass {outline:true})');
+    return E.stepColours(cols, W, H, (i)=>ring[i]===1 && cols[i]!==null);
   }
   // keep only the near layer of a full render: its own pixels, and the keyline pixels that border them
   function nearOnly(cols, bufs){ const { rbuf, lbuf }=bufs, N=W*H, out=new Array(N).fill(null);
@@ -950,7 +961,7 @@
     const at = P.seat || P.splitAt, near = s.split==='near' && at;
     if(near) faces=splitFaces(faces, B, at);
     const bufs=paint(faces,B,MATS), cols=post(bufs, s);
-    return toRGBA(near ? nearOnly(cols, bufs) : cols);
+    return toRGBA(finishRing(near ? nearOnly(cols, bufs) : cols, bufs.ring, opts));
   }
   function footprint(name){ const P=PROPS[name]||PROPS.bath; return { w:P.foot[0], d:P.foot[1] }; }
   function height(name, opts){ const out=[]; (PROPS[name]||PROPS.bath).build(out, resolve(name,opts));
@@ -960,5 +971,6 @@
   function list(){ return Object.keys(PROPS); }
 
   root.ApplianceIso = { W, H, PX, pivot:{x:cx,y:groundY}, defaultElev:DEFAULT_ELEV,
-    order:['N','NE','E','SE','S','SW','W','NW'], PROPS, list, footprint, height, seat, render, project, freezerWell };
+    order:['N','NE','E','SE','S','SW','W','NW'], PROPS, list, footprint, height, seat, render, project, freezerWell,
+    KEY, KEYLINE_DEFAULT };
 })(typeof globalThis!=='undefined'?globalThis:window);

@@ -23,7 +23,9 @@ namespace HiddenHarbours.Tools.RigBaking
                 // carry the states (fill, pour, froth, flush, run) and split:'near' for the layer drawn in
                 // front of a figure using the piece.
                 ["appliance"] = new RigEntry($"{RigFolder}/appliance-kit/applianceIsoRig.js", "ApplianceIso",
-                                             AzimuthConvention.CounterClockwise),
+                                             AzimuthConvention.CounterClockwise,
+                                             // the stepped edge that replaced the keyline ring (2026-12-03)
+                                             prerequisites: new[] { "edgeStep" }),
             };
     }
 }
