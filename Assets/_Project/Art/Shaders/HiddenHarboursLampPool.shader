@@ -52,6 +52,10 @@ Shader "HiddenHarbours/LampPool"
         // A lamp on a wall: xy = the way the wall faces (0 = a free-standing lamp, no wall), z = how far
         // behind the lamp's foot the wall line stands (m), w = the soft edge (m).
         _PoolWall       ("xy wall facing, z wall back m, w soft m", Vector) = (0, 0, 0, 0.35)
+        // A lamp in a lit room (RoomAmbient): the room's world rectangle (xy min, zw max; zero = none) and
+        // the colour x gain the pool uses INSIDE it, where the frame holds the room's ambient.
+        _PoolRoom       ("Lit room rect (xy min, zw max)", Vector) = (0, 0, 0, 0)
+        _PoolRoomColor  ("In-room colour (rgb) x gain (a)", Color) = (1, 0.88, 0.62, 1)
     }
 
     SubShader
@@ -98,6 +102,10 @@ Shader "HiddenHarbours/LampPool"
                 // A wall-mounted lamp: xy = the way the wall faces, z = the wall line's distance behind
                 // the lamp's foot, w = soft edge, metres. xy zero = free-standing (no wall, gate 1).
                 float4 _PoolWall;
+                // A lamp in a lit room: its rectangle (xy min, zw max; zero width = none) and the colour x
+                // gain used inside it (RoomAmbient). Outside the rectangle the pool is _PoolColor, unchanged.
+                float4 _PoolRoom;
+                float4 _PoolRoomColor;
             CBUFFER_END
 
             // ---- THE GAIN OF ONE POOL AT ONE POINT (ADR 0016) -----------------------------------------------
@@ -173,13 +181,18 @@ Shader "HiddenHarbours/LampPool"
                 // HHLampPoolGain so the two copies of that function stay the same text.
                 float throwGate = _PoolGate.z > _PoolGate.y + 1e-4
                     ? smoothstep(_PoolGate.y, _PoolGate.z, dot(toFrag, _PoolCone.zw)) : 1.0;
-                float gain = HHLampPoolGain(incidence, toFrag, d, reach, _PoolColor.a, _PoolCone, _PoolWall)
+                // 6 · THE ROOM: inside a lit room's rectangle the frame holds the room's ambient, so the pool
+                // reads the room's colour x gain there (RoomAmbient); everywhere else, exactly _PoolColor.
+                bool inRoom = _PoolRoom.z > _PoolRoom.x
+                    && all(i.worldXY >= _PoolRoom.xy) && all(i.worldXY <= _PoolRoom.zw);
+                float4 poolColor = inRoom ? _PoolRoomColor : _PoolColor;
+                float gain = HHLampPoolGain(incidence, toFrag, d, reach, poolColor.a, _PoolCone, _PoolWall)
                            * saturate(_PoolGate.x) * throwGate;
                 if (gain <= 1e-4) return half4(0, 0, 0, 0);
 
                 // The colour rides the gain: a sodium lamp warms the planks it lifts, and the multiply
                 // means a channel the ground does not return cannot be invented here.
-                return half4(_PoolColor.rgb * gain, 0);
+                return half4(poolColor.rgb * gain, 0);
             }
             ENDHLSL
         }

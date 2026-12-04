@@ -827,6 +827,98 @@ namespace HiddenHarbours.Art
                 lamp.a);
         }
 
+        /// <summary>
+        /// <b>The even light of a lit room</b>: the per-channel factor a lit room's own pixels are multiplied
+        /// by, over the frame the day/night tint has already darkened. The frame holds <c>albedo × tint</c>;
+        /// this returns <c>F = A / tint</c>, so the room ends up holding <c>albedo × A</c>, where the room's
+        /// ambient <c>A</c> is built from the tint in two steps, both dialled in data:
+        /// <list type="number">
+        /// <item><b>The evening's hue, partly taken out.</b> <c>A = lerp(tint, Y × w, share)</c>, where
+        /// <c>Y</c> is the tint's Rec. 709 luminance and <c>w</c> is the room light's colour scaled to unit
+        /// luminance. The brightness is the tint's; only its hue moves toward the room light's.</item>
+        /// <item><b>A floor of brightness.</b> Where the tint is darker than <paramref name="floorLuminance"/>,
+        /// room light of colour <c>w</c> makes up the difference, so a lit room at midnight is not as dark
+        /// as the night outside.</item>
+        /// </list>
+        /// The factor is capped per channel at <paramref name="maxLift"/> and blended from 1 (nothing) by
+        /// <paramref name="lit"/>, how lit the room's lamps are (their night gate), so the room follows the
+        /// outdoor grade exactly when its lamps are out and eases in as they come on. Sums are in linear
+        /// light when the project renders linear; the factor is a linear multiplier then.
+        /// </summary>
+        public static Vector3 RoomAmbientFactor(Color tint, Color roomLight, float share, float floorLuminance,
+                                                float maxLift, float lit, bool linearSpace)
+        {
+            float k = Mathf.Clamp01(lit);
+            if (k <= 0f) return Vector3.one;
+            Vector3 t = linearSpace ? Linear(tint) : new Vector3(tint.r, tint.g, tint.b);
+            float y = Rec709(t);
+            if (y <= MinIndoorTintChannel) return Vector3.one;
+            Vector3 w = linearSpace ? Linear(roomLight) : new Vector3(roomLight.r, roomLight.g, roomLight.b);
+            float wy = Rec709(w);
+            w = wy > MinIndoorTintChannel ? w / wy : Vector3.one;
+            float s = Mathf.Clamp01(share);
+            float deficit = Mathf.Max(0f, floorLuminance - y);
+            float cap = Mathf.Max(maxLift, 1f);
+            return new Vector3(
+                RoomAmbientChannel(t.x, y, w.x, s, deficit, cap, k),
+                RoomAmbientChannel(t.y, y, w.y, s, deficit, cap, k),
+                RoomAmbientChannel(t.z, y, w.z, s, deficit, cap, k));
+        }
+
+        /// <summary>The room's ambient as the colour a tint is held in (sRGB in a linear project): the tint
+        /// times <see cref="RoomAmbientFactor"/>. What a lamp in that room should treat as its night, since
+        /// that is what the frame under it now holds.</summary>
+        public static Color RoomAmbientTint(Color tint, Vector3 factor, bool linearSpace)
+        {
+            if (!linearSpace)
+                return new Color(tint.r * factor.x, tint.g * factor.y, tint.b * factor.z, tint.a);
+            return new Color(Mathf.LinearToGammaSpace(Mathf.GammaToLinearSpace(tint.r) * factor.x),
+                             Mathf.LinearToGammaSpace(Mathf.GammaToLinearSpace(tint.g) * factor.y),
+                             Mathf.LinearToGammaSpace(Mathf.GammaToLinearSpace(tint.b) * factor.z), tint.a);
+        }
+
+        /// <summary>
+        /// How many times brighter a lit room's ambient is than the outdoor tint it replaced: the luminance of
+        /// the room's ambient over the tint's, both taken in the project's colour space (1 when no tint).
+        /// </summary>
+        public static float RoomAmbientRatio(Color tint, Color roomTint, bool linearSpace)
+        {
+            Vector3 t = linearSpace ? Linear(tint) : new Vector3(tint.r, tint.g, tint.b);
+            Vector3 r = linearSpace ? Linear(roomTint) : new Vector3(roomTint.r, roomTint.g, roomTint.b);
+            float y = Rec709(t);
+            return y > MinIndoorTintChannel ? Mathf.Max(0f, Rec709(r)) / y : 1f;
+        }
+
+        /// <summary>
+        /// <b>A lamp's pool inside a lit room never burns hotter than it did before the room was lit.</b> The
+        /// pool's gain against the room's ambient (<paramref name="roomGain"/>) would put its brightest patch at
+        /// ambient x (1 + gain); the same patch outdoors-lit was tint x (1 + <paramref name="outdoorGain"/>),
+        /// and the room's ambient is <paramref name="ambientRatio"/> times the tint. Anything over that peak is
+        /// a highlight the grade's bloom spreads past the walls onto the ground outside, so the gain is held to
+        /// the old peak; <paramref name="minGain"/> keeps the patches showing on top of the room's light when
+        /// the old pool was dimmer than the room light itself (a midnight pool held by the gain cap).
+        /// </summary>
+        public static float RoomPoolGain(float roomGain, float outdoorGain, float ambientRatio, float minGain)
+        {
+            float g = Mathf.Max(0f, roomGain);
+            if (ambientRatio <= 0f) return g;
+            float samePeak = (1f + Mathf.Max(0f, outdoorGain)) / ambientRatio - 1f;
+            return Mathf.Min(g, Mathf.Max(samePeak, Mathf.Max(0f, minGain)));
+        }
+
+        private static float RoomAmbientChannel(float tint, float y, float w, float share, float deficit,
+                                                float cap, float lit)
+        {
+            float ambient = Mathf.Lerp(tint, y * w, share) + w * deficit;
+            float factor = Mathf.Min(ambient / Mathf.Max(tint, MinIndoorTintChannel), cap);
+            return Mathf.Lerp(1f, factor, lit);
+        }
+
+        private static Vector3 Linear(Color c) =>
+            new Vector3(Mathf.GammaToLinearSpace(c.r), Mathf.GammaToLinearSpace(c.g), Mathf.GammaToLinearSpace(c.b));
+
+        private static float Rec709(Vector3 c) => 0.2126f * c.x + 0.7152f * c.y + 0.0722f * c.z;
+
         private static float IndoorPoolChannel(float lamp, float tint, float reference, float weight, float cap,
                                                bool linearSpace)
         {

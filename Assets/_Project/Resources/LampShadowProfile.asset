@@ -20,6 +20,13 @@ MonoBehaviour:
   _shoreLampDeckLiftMetres: 1.5
   _indoorPoolOwnColour: 0.5
   _indoorPoolMaxChannelLift: 4
+  _roomLightEnabled: 1
+  _roomLightColour: {r: 1, g: 0.92, b: 0.8, a: 1}
+  _roomLightShare: 0.95
+  _roomLightFloorLuminance: 0.16
+  _roomLightMaxLift: 64
+  _roomLightMaskCutoff: 0.5
+  _roomLightPoolMinGain: 1
   _strength: 0.8
   _shadowColor: {r: 0.04, g: 0.05, b: 0.1, a: 1}
   _maxShadows: 48

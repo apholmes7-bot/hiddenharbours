@@ -69,6 +69,40 @@ namespace HiddenHarbours.Art
                  "tint out. Bounds the correction when the tint has an almost-empty channel.")]
         [Min(1f)] [SerializeField] private float _indoorPoolMaxChannelLift = 4f;
 
+        [Header("The room light (a lit room's even ambient, RoomAmbient)")]
+        [Tooltip("Do lit rooms get an even room light over their own pixels? OFF = a lit room carries the " +
+                 "outdoor tint between its lamp pools, the frame before (byte-identical).")]
+        [SerializeField] private bool _roomLightEnabled = true;
+
+        [Tooltip("The room light's colour (sRGB). Only its HUE is used (it is scaled to unit brightness): the " +
+                 "evening tint's hue is moved toward it, and any brightness the floor adds is this colour. A " +
+                 "pale warm white keeps the room reading as lamplight while its materials keep their colours.")]
+        [SerializeField] private Color _roomLightColour = new Color(1f, 0.92f, 0.8f, 1f);
+
+        [Tooltip("How much of the evening/night tint's HUE a lit room takes out, toward the room light's: " +
+                 "0 = the room keeps the outdoor tint, 1 = the room's ambient is the room light's hue at the " +
+                 "tint's brightness.")]
+        [Range(0f, 1f)] [SerializeField] private float _roomLightShare = 0.95f;
+
+        [Tooltip("The least brightness (linear Rec. 709 luminance of the ambient) a lit room keeps: where the " +
+                 "night outside is darker than this, room light makes up the difference, so a lit room at " +
+                 "midnight still reads. 0 = no floor.")]
+        [Min(0f)] [SerializeField] private float _roomLightFloorLuminance = 0.16f;
+
+        [Tooltip("The most times over any one colour channel the room light may lift what the tint left. " +
+                 "Bounds the lift on the darkest nights and in an almost-empty channel.")]
+        [Min(1f)] [SerializeField] private float _roomLightMaxLift = 64f;
+
+        [Tooltip("The room sprite's alpha above which a pixel is the room's: the room light is drawn through " +
+                 "the room sheet's own shape, so it stops at the walls and never reaches the ground outside.")]
+        [Range(0.01f, 1f)] [SerializeField] private float _roomLightMaskCutoff = 0.5f;
+
+        [Tooltip("The least a lamp's pool may still add over a lit room's light (its gain): patches show on top " +
+                 "of the room light even when the lamp's old pool was dimmer than it. A pool is otherwise held " +
+                 "to the brightest patch it made before the room was lit, so the grade's bloom spreads no new " +
+                 "halo past the walls.")]
+        [Min(0f)] [SerializeField] private float _roomLightPoolMinGain = 1f;
+
         [Header("Darkness")]
         [Tooltip("THE dial. The fraction of the light at a pixel a lamp's shadow removes, at the caster's " +
                  "feet, at the cone's core: 1 = a fully shadowed pixel keeps none of the lamp's light, 0 = " +
@@ -153,6 +187,20 @@ namespace HiddenHarbours.Art
         public float IndoorPoolOwnColour { get => _indoorPoolOwnColour; set => _indoorPoolOwnColour = Mathf.Clamp01(value); }
         /// <summary>The cap on any one channel's lift for an indoor lamp (never below 1).</summary>
         public float IndoorPoolMaxChannelLift { get => _indoorPoolMaxChannelLift; set => _indoorPoolMaxChannelLift = Mathf.Max(1f, value); }
+        /// <summary>Do lit rooms get the even room light?</summary>
+        public bool RoomLightEnabled { get => _roomLightEnabled; set => _roomLightEnabled = value; }
+        /// <summary>The room light's colour (sRGB); only its hue is used.</summary>
+        public Color RoomLightColour { get => _roomLightColour; set => _roomLightColour = value; }
+        /// <summary>How much of the tint's hue a lit room takes out (0..1).</summary>
+        public float RoomLightShare { get => _roomLightShare; set => _roomLightShare = Mathf.Clamp01(value); }
+        /// <summary>The least linear luminance a lit room's ambient keeps.</summary>
+        public float RoomLightFloorLuminance { get => _roomLightFloorLuminance; set => _roomLightFloorLuminance = Mathf.Max(0f, value); }
+        /// <summary>The cap on any one channel's lift by the room light (never below 1).</summary>
+        public float RoomLightMaxLift { get => _roomLightMaxLift; set => _roomLightMaxLift = Mathf.Max(1f, value); }
+        /// <summary>The room sprite alpha above which a pixel takes the room light.</summary>
+        public float RoomLightMaskCutoff { get => _roomLightMaskCutoff; set => _roomLightMaskCutoff = Mathf.Clamp(value, 0.01f, 1f); }
+        /// <summary>The least gain a lamp's pool keeps over a lit room's light (LightMath.RoomPoolGain).</summary>
+        public float RoomLightPoolMinGain { get => _roomLightPoolMinGain; set => _roomLightPoolMinGain = Mathf.Max(0f, value); }
 
         public float Strength { get => _strength; set => _strength = Mathf.Clamp01(value); }
         public Color ShadowColor { get => _shadowColor; set => _shadowColor = value; }
