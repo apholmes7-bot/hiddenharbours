@@ -64,6 +64,28 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(front.Pieces.Any(p => p.Id == "front.sign"), Is.True, "the sign hangs on the building");
         }
 
+        [Test]
+        public void ItIsTheDoryAndLantern_AndBothLampsHangOverTheEndsOfItsBoard()
+        {
+            Assert.That(Def().DisplayName, Is.EqualTo("The Dory & Lantern"), "owner 2026-12-03: \"call it The Dory & Lantern\"");
+
+            var front = AssetDatabase.LoadAssetAtPath<StoreFrontDef>(FrontPath);
+            Assert.That(front, Is.Not.Null, FrontPath);
+            StoreFrontPiece sign = front.Pieces.Single(p => p.Id == "front.sign");
+            Assert.That(sign.Sprite, Is.Not.Null, "the board has its picture");
+            Assert.That(sign.NightSprite, Is.Not.Null, "and its night picture");
+            Assert.That(sign.NightSprite.rect.size, Is.EqualTo(sign.Sprite.rect.size), "day and night boards are one size");
+            float halfBoard = sign.Sprite.rect.width / sign.Sprite.pixelsPerUnit / 2f;
+            foreach (string id in new[] { "front.sign_lamp_left", "front.sign_lamp_right" })
+            {
+                StoreFrontPiece lamp = front.Pieces.Single(p => p.Id == id);
+                Assert.That(Mathf.Abs(lamp.Offset.x - sign.Offset.x),
+                            Is.EqualTo(halfBoard - StPetersTavern.LampInsetFromBoardEnd).Within(1e-4f),
+                            id + " stands over its end of the board, as over LeBlanc's");
+                Assert.That(lamp.Offset.y, Is.GreaterThan(sign.Offset.y), id + " hangs above the board");
+            }
+        }
+
         [TestCase(11.99f, false)] [TestCase(12f, true)] [TestCase(18f, true)] [TestCase(23.99f, true)]
         [TestCase(0f, false)] [TestCase(3f, false)] [TestCase(9f, false)]
         public void IsOpenAt_NoonUpToMidnight(float hour, bool open) =>

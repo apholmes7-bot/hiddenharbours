@@ -15,6 +15,7 @@ MonoBehaviour:
   Id: tavern.st_peters
   RegionId: region.st_peters
   BuildingName: tavern
+  DisplayName: The Dory & Lantern
   OpensHour: 12
   ClosesHour: 24
   CheckRealSeconds: 1

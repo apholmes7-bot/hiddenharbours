@@ -2,9 +2,9 @@
 taproom. Drawn the way the store front's pieces are (docs/art/store-front/make_store_front.py): 32 px a metre, point
 filtered, flat stepped tones, no dither, each pivoted at its bottom centre.
 
-    python make_tavern_pieces.py [out_dir]        # default: ./out beside this script
+    python make_tavern_pieces.py [out_dir] [--outline]   # default: ./out beside this script
 
-TavernFront_Sign           the name board, TAVERN, fixed to the wall above the door hood; hidden while inside
+TavernFront_Sign           the name board, THE DORY & LANTERN, fixed to the wall above the door hood; hidden inside
 TavernFront_SignNight      the board as its two lamps light it after dark, drawn over the night like a lit pane
 InteriorProp_wallLamp      a brass wall lamp on an iron bracket, eight facings in one row (cell i = +45 deg * i,
                            the interior props' turntable); its pivot is the floor point under the wall plate
@@ -21,6 +21,14 @@ import os
 import sys
 
 from PIL import Image
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rigs", "_shared"))
+import edge_step_png  # noqa: E402
+
+# No keyline (ADR 0031) on the wall lamp: its views are drawn with the prop rig's KEY "K" as before, then every K
+# pixel is stepped by the shared edge step (docs/art/rigs/_shared/edgeStep.js, through edge_step_png.py; needs node)
+# to the fill beside it, one step darker. --outline keeps the old flat keyline for comparison.
+OUTLINE = "--outline" in sys.argv
 
 P = {
     # store front (make_store_front.py)
@@ -89,9 +97,26 @@ HAND = {
     "E": ["#####", ".#..#", ".#...", ".###.", ".#...", ".#..#", "#####"],
     "R": ["####.", ".#..#", ".#..#", ".###.", ".#.#.", ".#..#", "##..#"],
     "N": ["##..#", ".##.#", ".##.#", ".#.##", ".#.##", ".#..#", "##..#"],
+    # Added for the owner's name (2026-12-03), "The Dory & Lantern", in the same hand: H and Y take A's and V's split
+    # feet, D and L take E's and R's inset stem, the ampersand is the painter's loop with its kicked tail.
+    "H": ["##.##", "#...#", "#...#", "#####", "#...#", "#...#", "##.##"],
+    "D": ["####.", ".#..#", ".#..#", ".#..#", ".#..#", ".#..#", "####."],
+    "O": [".###.", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."],
+    "Y": ["##.##", "#...#", ".#.#.", "..#..", "..#..", "..#..", ".###."],
+    "L": ["###..", ".#...", ".#...", ".#...", ".#...", ".#..#", "#####"],
+    "&": [".##..", "#..#.", "#.#..", ".#...", "#.#.#", "#..#.", ".##.#"],
+    " ": ["..", "..", "..", "..", "..", "..", ".."],
 }
 
-BOARD_W, BOARD_H = 56, 13
+# The owner's name for the tavern (2026-12-03). It is also TavernDef.DisplayName (tavern.st_peters.asset); the board is
+# painted from these words, so the two say the same thing.
+NAME = "THE DORY & LANTERN"
+# One line, in the board's one size of letter: the clear band under the eave has no room for a second line with the
+# gooseneck lamps above it, but the wall has the width. The board keeps LeBlanc's 13 rows and its diamond at each end;
+# it is as wide as the name plus the old margin from the frame to the letters.
+NAME_MARGIN = 9
+BOARD_H = 13
+BOARD_W = 2 * NAME_MARGIN + sum(len(HAND[ch][0]) for ch in NAME) + (len(NAME) - 1)
 
 
 def sign():
@@ -107,12 +132,12 @@ def sign():
     rect(img, 1, h - 2, w - 2, h - 2, "v")
     rect(img, 2, 2, w - 3, h - 3, "o")
     rect(img, 2, 2, w - 3, 2, "O")
-    name = "TAVERN"
-    tw = text_width(name, HAND, 1)
-    write(img, name, HAND, (w - tw) // 2, 3, "c")
+    tw = text_width(NAME, HAND, 1)
+    write(img, NAME, HAND, (w - tw) // 2, 3, "c")
     for cx in (5, w - 6):
         put(img, cx, 4, "C"); put(img, cx - 1, 5, "C"); put(img, cx, 5, "c"); put(img, cx + 1, 5, "C"); put(img, cx, 6, "C")
-    return img
+    # No keyline (ADR 0031), as LeBlanc's board now: the dark-wood outline is stepped into the frame beside it.
+    return img if OUTLINE else edge_step_png.step(img, [P["D"]], ring="all")
 
 
 def sign_night():
@@ -280,7 +305,9 @@ def wall_lamp_sheet(lit):
                     continue
                 key = LIT.get(key, key) if lit else UNLIT.get(key, key)
                 put(sheet, ox + x, y, key)
-    return sheet
+    # The cells sit CELL_W apart with the lamp at most LAMP_W wide, so the helper's 2 px look-round never reaches a
+    # neighbouring facing and the whole sheet can be stepped at once.
+    return sheet if OUTLINE else edge_step_png.step(sheet, [P["K"]], ring="all")
 
 
 def main(out):
@@ -292,4 +319,5 @@ def main(out):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "out"))
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    main(args[0] if args else os.path.join(os.path.dirname(os.path.abspath(__file__)), "out"))

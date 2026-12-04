@@ -24,7 +24,7 @@
       "footprintW": 2.2,
       "footprintD": 0.62,
       "height": 0.9,
-      "ditheredTexelsFlattened": 2628,
+      "ditheredTexelsFlattened": 2933,
       "note": "the bar: the counter run in bare walnut with a butcher-block top (paint:null leaves the wood showing)"
     },
     {
@@ -48,7 +48,7 @@
       "footprintW": 1.46,
       "footprintD": 0.3,
       "height": 1.7,
-      "ditheredTexelsFlattened": 2102,
+      "ditheredTexelsFlattened": 2155,
       "note": "the open shelf run that stands behind the bar"
     },
     {
@@ -72,7 +72,7 @@
       "footprintW": 0.4,
       "footprintD": 0.4,
       "height": 0.47,
-      "ditheredTexelsFlattened": 248,
+      "ditheredTexelsFlattened": 308,
       "note": "a bar stool"
     },
     {
@@ -96,7 +96,7 @@
       "footprintW": 1.24,
       "footprintD": 1.24,
       "height": 0.73,
-      "ditheredTexelsFlattened": 180,
+      "ditheredTexelsFlattened": 267,
       "note": "a round pedestal table for the room"
     }
   ]

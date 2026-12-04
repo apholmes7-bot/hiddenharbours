@@ -13,8 +13,8 @@ scene, prefab, Def asset or C#.
 | `Village_stPetersTavern_mask.png` | 1696x918, RGBA | L2 light mask: key, rim, depth, coverage |
 | `Village_stPetersTavern_normal.png` | 1696x918, RGBA | L2 normals |
 | `Village_stPetersTavern.json` | | sidecar: pivot (212,325), anchors (door, ridge, chimney, stovepipe), footprint 7.44 x 9.52 m, the rig options |
-| `TavernFront_Sign.png` | 56x13 | the name board, TAVERN, fixed to the wall above the door hood |
-| `TavernFront_SignNight.png` | 56x13 | the board as its two lamps light it after dark |
+| `TavernFront_Sign.png` | 116x13 | the name board, THE DORY & LANTERN (the owner's name, 2026-12-03), fixed to the wall above the door hood |
+| `TavernFront_SignNight.png` | 116x13 | the board as its two lamps light it after dark |
 | `TavernFront_Bench.png` (+ `.json`) | 480x60, 8x1 cells of 60x60 | the outside bench (the wharf bench, re-baked flat) |
 | `InteriorProp_barCounter.png` | 608x72, 8x1 cells of 76x72 | bar counter, walnut with a butcher-block top, 2.2 x 0.62 m, 0.9 m high |
 | `InteriorProp_backShelf.png` | 400x77, 8x1 cells of 50x77 | back-bar shelf, walnut, 1.46 m wide, 1.7 m high |
@@ -42,8 +42,13 @@ scene, prefab, Def asset or C#.
   rule is no dither, so these sheets come from the same source with the dither threshold held at one half: each texel
   takes the nearer step. It is a single, asserted text substitution of the `BAYER` table; nothing else changes. The
   bench takes the same substitution in the wharf decor rig. Alpha is unchanged.
+- **No keyline** (ADR 0031). The prop rig no longer rings a piece in `#1a1c22`: each silhouette pixel takes the fill
+  beside it one step darker, through the shared edge step (`docs/art/rigs/_shared/edgeStep.js`), which
+  `bake_tavern.mjs` installs before any rig runs. The proof's table is the committed, re-stepped table.
 - **Hand-drawn**: only the board (day, night) and the wall lamp (unlit, lit), by `make_tavern_pieces.py`, in colours
-  that already exist in the repo (listed in its header).
+  that already exist in the repo (listed in its header). The lamp is drawn with the rig's KEY and then every KEY pixel
+  is stepped by the same helper (`edge_step_png.py`, which needs node); `--outline` keeps the old keyline and
+  reproduces the earlier sheets pixel for pixel.
 
 ```bash
 git lfs pull --include="Assets/_Project/Art/Sprites/Buildings/Village/Village_generalStore*.png,Assets/_Project/Art/Sprites/Interiors/Props/InteriorProp_table.png,Assets/_Project/Art/Sprites/Wharf/Decor/bench.png,Assets/_Project/Art/Sprites/Buildings/Shops/StoreFront/*.png,Assets/_Project/Art/Sprites/Interiors/Props/InteriorProp_chair.png"

@@ -25,6 +25,10 @@ namespace HiddenHarbours.World
         [Tooltip("The name of the tavern's GameObject in its region scene (the one carrying its BuildingInterior).")]
         public string BuildingName = "tavern";
 
+        [Tooltip("The tavern's name as the player sees it, the same words its board over the door is painted with. " +
+                 "St Peters' is the owner's (2026-12-03): The Dory & Lantern. BuildingName stays the scene object's name.")]
+        public string DisplayName = "";
+
         [Tooltip("Hour of the day (0 to 24) the door opens. The owner's 2026-12-03 ruling: noon.")]
         [Range(0f, 24f)] public float OpensHour = 12f;
 

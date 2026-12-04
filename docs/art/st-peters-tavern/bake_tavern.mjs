@@ -29,11 +29,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const OUT = path.join(REPO, 'docs/art/st-peters-tavern/out');
-const { decodePng, encodePng } = await import(path.join(REPO, 'tools/rig-recipes/lib/png.mjs'));
+const { decodePng, encodePng } = await import(pathToFileURL(path.join(REPO, 'tools/rig-recipes/lib/png.mjs')).href);
 
 const VR = 'docs/art/rigs/village-return/houses-kit/Art';
 const PROP_RIG = 'docs/art/rigs/interiorPropRig.js';
@@ -69,6 +69,13 @@ export const PIECES = [
 
 // ---- loading the rigs -------------------------------------------------------------------------------------------
 const read = (rel) => fs.readFileSync(path.join(REPO, rel), 'utf8');
+
+// The prop rig no longer draws a keyline round a piece: it steps the silhouette ring to the fill beside it, one step
+// darker, through the shared edge-step helper (RigCatalog's "edgeStep" prerequisite of the prop rig). It reads the
+// helper when it paints, so the helper is installed once, here, before any rig runs.
+const EDGE_STEP = 'docs/art/rigs/_shared/edgeStep.js';
+(0, eval)(read(EDGE_STEP));
+if (!globalThis.HHEdgeStep) throw new Error(`${EDGE_STEP} ran but did not install globalThis.HHEdgeStep`);
 const BAYER_SRC = 'const BAYER = [[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]].map(r=>r.map(v=>(v+0.5)/16));';
 const BAYER_FLAT = 'const BAYER = [[0.5,0.5,0.5,0.5],[0.5,0.5,0.5,0.5],[0.5,0.5,0.5,0.5],[0.5,0.5,0.5,0.5]];';
 
@@ -91,7 +98,7 @@ function flatSource(rel) {
  *  the rig verbatim or flat. Mirrors tools/rig-recipes/lib/recipe.mjs render(), which the proof uses as the check. */
 async function bakeBench(flat) {
   const recipe = JSON.parse(read(BENCH_RECIPE));
-  const { expand } = await import(path.join(REPO, 'tools/rig-recipes/lib/recipe.mjs'));
+  const { expand } = await import(pathToFileURL(path.join(REPO, 'tools/rig-recipes/lib/recipe.mjs')).href);
   const saved = globalThis[recipe.rig.global];
   delete globalThis[recipe.rig.global];
   (0, eval)(flat ? flatSource(recipe.rig.source) : read(recipe.rig.source));

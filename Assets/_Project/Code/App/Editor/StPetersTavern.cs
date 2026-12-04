@@ -629,8 +629,12 @@ namespace HiddenHarbours.App.Editor
 
         /// <summary>The board's foot over the door hood, in the clear shingle band (the art drop's README).</summary>
         public static readonly Vector2 SignOffset = new Vector2(0f, 0.5625f);
-        /// <summary>The gooseneck lamps over the board's ends, and where each bulb's light hangs.</summary>
-        public const float LampAcross = 0.8125f, LampUp = 0.9375f, LampGlowAcross = 0.109f, LampGlowUp = 0.016f;
+        /// <summary>The gooseneck lamps over the board's ends, and where each bulb's light hangs. Each stands two
+        /// texels in from its end of the board, as over LeBlanc's: the board is THE DORY &amp; LANTERN, 116 texels
+        /// wide (make_tavern_pieces.py), so 56 texels out from the middle at 32 a metre. Same height as before.</summary>
+        public const float LampAcross = 1.75f, LampUp = 0.9375f, LampGlowAcross = 0.109f, LampGlowUp = 0.016f;
+        /// <summary>How far in from each end of the board its lamp stands, metres (two texels).</summary>
+        public const float LampInsetFromBoardEnd = 0.0625f;
         /// <summary>The bench against the front wall east of the door.</summary>
         public static readonly Vector2 BenchOffset = new Vector2(2.3125f, -2.59f);
 
