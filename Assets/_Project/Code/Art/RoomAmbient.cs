@@ -59,6 +59,9 @@ namespace HiddenHarbours.Art
         private Bounds _bounds;
         private Sprite _boundsSprite;
         private Vector2 _localLo, _localHi;
+        private Texture2D _sheetTexture;
+        private Vector4 _sheetUv, _sheetUvNow;
+        private float _cutoff;
         private Color _ambientTint;
         private Vector3 _factor = Vector3.one;
 
@@ -66,8 +69,16 @@ namespace HiddenHarbours.Art
         public SpriteRenderer Room => _room;
         /// <summary>The factor its pixels were last multiplied by (1,1,1 while unlit).</summary>
         public Vector3 Factor => _factor;
-        /// <summary>The world rectangle of the room sheet's drawn pixels, as last measured.</summary>
+        /// <summary>The world rectangle of the room sheet (its whole texture rect), as last measured.</summary>
         public Bounds Edge => _bounds;
+        /// <summary>The room's ambient: the tint times this room's factor (what a lamp in it sits on).</summary>
+        public Color AmbientTint => _ambientTint;
+        /// <summary>The sheet's texture, for an exact alpha test (null: test the rectangle only).</summary>
+        public Texture2D SheetTexture => _sheetTexture;
+        /// <summary>UV min (xy) and max (zw) of <see cref="Edge"/> on <see cref="SheetTexture"/>, flips applied.</summary>
+        public Vector4 SheetUv => _sheetUvNow;
+        /// <summary>The sheet alpha above which a pixel is the room's (the same cut the room light draws by).</summary>
+        public float MaskCutoff => _cutoff;
         /// <summary>Is it lighting its room now?</summary>
         public bool IsLit => _light != null && _light.enabled;
         /// <summary>The rooms lit this frame (read by the lamp pools).</summary>
@@ -84,25 +95,23 @@ namespace HiddenHarbours.Art
         }
 
         /// <summary>
-        /// The ambient a lamp standing at <paramref name="foot"/> should treat as its night INSIDE its room: the
-        /// tint times the room light of the lit room it stands in, and that room's world rectangle (the lamp
-        /// pool uses the room's numbers only inside it, so its spill on the ground outside is untouched).
-        /// False anywhere else.
+        /// The lit room a lamp standing at <paramref name="foot"/> is in: its <see cref="AmbientTint"/> is what
+        /// the lamp should treat as its night INSIDE the room, and its sheet (<see cref="Edge"/>,
+        /// <see cref="SheetTexture"/>, <see cref="SheetUv"/>, <see cref="MaskCutoff"/>) says exactly where
+        /// inside is, so the pool's spill on the ground outside is untouched. False anywhere else.
         /// </summary>
-        public static bool TryAmbientAt(Vector2 foot, out Color ambientTint, out Bounds roomBounds)
+        public static bool TryRoomAt(Vector2 foot, out RoomAmbient room)
         {
             for (int i = 0; i < s_Lit.Count; i++)
             {
-                RoomAmbient room = s_Lit[i];
-                if (room != null && Contains2D(room._bounds, foot))
+                RoomAmbient r = s_Lit[i];
+                if (r != null && Contains2D(r._bounds, foot))
                 {
-                    ambientTint = room._ambientTint;
-                    roomBounds = room._bounds;
+                    room = r;
                     return true;
                 }
             }
-            ambientTint = default;
-            roomBounds = default;
+            room = null;
             return false;
         }
 
@@ -155,7 +164,8 @@ namespace HiddenHarbours.Art
                 Hide();
                 return;
             }
-            _bounds = OpaqueBounds();
+            _bounds = SheetRect();
+            _cutoff = p.RoomLightMaskCutoff;
             Color tint = Shader.GetGlobalColor(IdDayNightTint);
             float luma = LightMath.Luminance(tint);
             float lit = LitBy(_bounds, LampShadowSystem.LiveLights, luma, luma >= CycleActiveLuminance);
@@ -171,25 +181,37 @@ namespace HiddenHarbours.Art
             Show(p);
         }
 
-        /// <summary>The world rectangle of the room sheet's DRAWN pixels: the sprite's own mesh (an imported
-        /// sheet's tight outline), not its texture rectangle, whose transparent margin lies over the ground
-        /// outside. The lamp pools use it as the room's edge. The local box is read once per sprite.</summary>
-        private Bounds OpaqueBounds()
+        /// <summary>The world rectangle of the room sheet's whole texture rect, and the UV rectangle that maps
+        /// it onto the sheet's texture, so a lamp pool can test the sheet's own ALPHA (the drawn room, not its
+        /// transparent margin over the ground outside). Read once per sprite; flips swap the UV ends.</summary>
+        private Bounds SheetRect()
         {
             Sprite sprite = _room.sprite;
             if (sprite != _boundsSprite)
             {
                 _boundsSprite = sprite;
-                Vector2[] v = sprite.vertices;   // once per sprite, not per frame
-                Vector2 lo = v.Length > 0 ? v[0] : Vector2.zero, hi = lo;
-                for (int i = 1; i < v.Length; i++) { lo = Vector2.Min(lo, v[i]); hi = Vector2.Max(hi, v[i]); }
-                if (_room.flipX) { float t = lo.x; lo.x = -hi.x; hi.x = -t; }
-                if (_room.flipY) { float t = lo.y; lo.y = -hi.y; hi.y = -t; }
-                _localLo = lo;
-                _localHi = hi;
+                float ppu = Mathf.Max(sprite.pixelsPerUnit, 1e-4f);
+                Rect r = sprite.rect;
+                Vector2 pivot = sprite.pivot;
+                _localLo = -pivot / ppu;
+                _localHi = (r.size - pivot) / ppu;
+                Texture2D tex = sprite.texture;
+                // A tightly packed atlas sprite has no rectangle to map: the pools then fall back to the box.
+                bool mappable = tex != null && !(sprite.packed && sprite.packingMode == SpritePackingMode.Tight);
+                _sheetTexture = mappable ? tex : null;
+                if (mappable)
+                {
+                    Rect t = sprite.packed ? sprite.textureRect : r;
+                    _sheetUv = new Vector4(t.xMin / tex.width, t.yMin / tex.height, t.xMax / tex.width, t.yMax / tex.height);
+                }
             }
+            Vector2 lo = _localLo, hi = _localHi;
+            Vector4 uv = _sheetUv;
+            if (_room.flipX) { float t = lo.x; lo.x = -hi.x; hi.x = -t; uv = new Vector4(uv.z, uv.y, uv.x, uv.w); }
+            if (_room.flipY) { float t = lo.y; lo.y = -hi.y; hi.y = -t; uv = new Vector4(uv.x, uv.w, uv.z, uv.y); }
+            _sheetUvNow = uv;
             Transform t0 = _room.transform;
-            Vector3 a = t0.TransformPoint(_localLo), b = t0.TransformPoint(_localHi);
+            Vector3 a = t0.TransformPoint(lo), b = t0.TransformPoint(hi);
             var bounds = new Bounds(a, Vector3.zero);
             bounds.Encapsulate(b);
             return bounds;

@@ -21,9 +21,9 @@ MonoBehaviour:
   _indoorPoolOwnColour: 0.5
   _indoorPoolMaxChannelLift: 4
   _roomLightEnabled: 1
-  _roomLightColour: {r: 1, g: 0.92, b: 0.8, a: 1}
-  _roomLightShare: 0.95
-  _roomLightFloorLuminance: 0.16
+  _roomLightColour: {r: 1, g: 0.97, b: 0.9, a: 1}
+  _roomLightShare: 1
+  _roomLightFloorLuminance: 0.22
   _roomLightMaxLift: 64
   _roomLightMaskCutoff: 0.5
   _roomLightPoolMinGain: 1

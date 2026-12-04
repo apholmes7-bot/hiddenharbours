@@ -77,17 +77,17 @@ namespace HiddenHarbours.Art
         [Tooltip("The room light's colour (sRGB). Only its HUE is used (it is scaled to unit brightness): the " +
                  "evening tint's hue is moved toward it, and any brightness the floor adds is this colour. A " +
                  "pale warm white keeps the room reading as lamplight while its materials keep their colours.")]
-        [SerializeField] private Color _roomLightColour = new Color(1f, 0.92f, 0.8f, 1f);
+        [SerializeField] private Color _roomLightColour = new Color(1f, 0.97f, 0.9f, 1f);
 
         [Tooltip("How much of the evening/night tint's HUE a lit room takes out, toward the room light's: " +
                  "0 = the room keeps the outdoor tint, 1 = the room's ambient is the room light's hue at the " +
                  "tint's brightness.")]
-        [Range(0f, 1f)] [SerializeField] private float _roomLightShare = 0.95f;
+        [Range(0f, 1f)] [SerializeField] private float _roomLightShare = 1f;
 
         [Tooltip("The least brightness (linear Rec. 709 luminance of the ambient) a lit room keeps: where the " +
                  "night outside is darker than this, room light makes up the difference, so a lit room at " +
                  "midnight still reads. 0 = no floor.")]
-        [Min(0f)] [SerializeField] private float _roomLightFloorLuminance = 0.16f;
+        [Min(0f)] [SerializeField] private float _roomLightFloorLuminance = 0.22f;
 
         [Tooltip("The most times over any one colour channel the room light may lift what the tint left. " +
                  "Bounds the lift on the darkest nights and in an almost-empty channel.")]

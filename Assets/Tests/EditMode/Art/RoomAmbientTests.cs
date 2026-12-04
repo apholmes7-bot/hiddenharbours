@@ -17,14 +17,14 @@ namespace HiddenHarbours.Tests.Art.EditMode
     public class RoomAmbientTests
     {
         private const float Eps = 1e-4f;
-        private const float Share = 0.95f;
-        private const float Floor = 0.16f;
+        private const float Share = 1f;
+        private const float Floor = 0.22f;
         private const float MaxLift = 64f;
 
         // The 21:00 village tint (sRGB, as the global holds it), a deep-night tint and the room light.
         private static readonly Color DuskTint = new Color(0.69f, 0.37f, 0.32f, 1f);
         private static readonly Color NightTint = new Color(0.05f, 0.07f, 0.14f, 1f);
-        private static readonly Color RoomLight = new Color(1f, 0.92f, 0.8f, 1f);
+        private static readonly Color RoomLight = new Color(1f, 0.97f, 0.9f, 1f);
 
         private static Vector3 Lin(Color c) =>
             new Vector3(Mathf.GammaToLinearSpace(c.r), Mathf.GammaToLinearSpace(c.g), Mathf.GammaToLinearSpace(c.b));
@@ -72,8 +72,9 @@ namespace HiddenHarbours.Tests.Art.EditMode
         [Test]
         public void ABrightEvening_KeepsItsBrightness()
         {
-            Assert.Greater(Y(Lin(DuskTint)), Floor, "the fixture tint is above the floor");
-            Assert.AreEqual(Y(Lin(DuskTint)), Y(Ambient(DuskTint, Share, Floor)), Eps,
+            var early = new Color(0.8f, 0.5f, 0.42f, 1f);   // an early dusk, brighter than the floor
+            Assert.Greater(Y(Lin(early)), Floor, "the fixture tint is above the floor");
+            Assert.AreEqual(Y(Lin(early)), Y(Ambient(early, Share, Floor)), Eps,
                 "taking the hue out moves no luminance: the room is as bright as the evening, warmer-neutral");
         }
 
@@ -138,7 +139,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
         [Test]
         public void TryAmbientAt_NoLitRoom_LeavesTheOutdoorTint()
         {
-            Assert.IsFalse(RoomAmbient.TryAmbientAt(Vector2.zero, out _, out _), "no room is lit in an empty edit scene");
+            Assert.IsFalse(RoomAmbient.TryRoomAt(Vector2.zero, out _), "no room is lit in an empty edit scene");
         }
 
         [Test]
@@ -220,6 +221,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 "_Project/Art/Shaders/HiddenHarboursLampPool.shader")).Replace("\r\n", "\n");
             StringAssert.Contains("bool inRoom = _PoolRoom.z > _PoolRoom.x", shader);
             StringAssert.Contains("all(i.worldXY >= _PoolRoom.xy) && all(i.worldXY <= _PoolRoom.zw)", shader);
+            StringAssert.Contains("inRoom = SAMPLE_TEXTURE2D_LOD(_PoolRoomTex, sampler_PoolRoomTex, uv, 0).a >= _PoolRoomCutoff;", shader);
             StringAssert.Contains("float4 poolColor = inRoom ? _PoolRoomColor : _PoolColor;", shader);
             StringAssert.Contains("return half4(poolColor.rgb * gain, 0);", shader);
         }

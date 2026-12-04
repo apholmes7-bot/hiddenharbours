@@ -64,7 +64,7 @@ Shader "HiddenHarbours/RoomAmbient"
             half4 frag(Varyings IN) : SV_Target
             {
                 half a = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv).a;
-                clip(a - _Cutoff);
+                clip(a - _Cutoff);   // the same cut the lamp pools take "inside the room" by
                 return half4(_RoomFactor.rgb, 1.0);
             }
             ENDHLSL

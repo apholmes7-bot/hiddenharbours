@@ -56,6 +56,11 @@ Shader "HiddenHarbours/LampPool"
         // the colour x gain the pool uses INSIDE it, where the frame holds the room's ambient.
         _PoolRoom       ("Lit room rect (xy min, zw max)", Vector) = (0, 0, 0, 0)
         _PoolRoomColor  ("In-room colour (rgb) x gain (a)", Color) = (1, 0.88, 0.62, 1)
+        // The room sheet, so "inside" is the sheet's own drawn pixels: its texture, the UV rect that maps
+        // the room rect onto it (zw <= xy = no sheet, the rectangle alone) and the alpha cut.
+        [NoScaleOffset] _PoolRoomTex ("Room sheet", 2D) = "white" {}
+        _PoolRoomUv     ("Room sheet UV (xy min, zw max)", Vector) = (0, 0, 0, 0)
+        _PoolRoomCutoff ("Room sheet alpha cut", Float) = 0
     }
 
     SubShader
@@ -106,7 +111,11 @@ Shader "HiddenHarbours/LampPool"
                 // gain used inside it (RoomAmbient). Outside the rectangle the pool is _PoolColor, unchanged.
                 float4 _PoolRoom;
                 float4 _PoolRoomColor;
+                float4 _PoolRoomUv;
+                float  _PoolRoomCutoff;
             CBUFFER_END
+            TEXTURE2D(_PoolRoomTex);
+            SAMPLER(sampler_PoolRoomTex);
 
             // ---- THE GAIN OF ONE POOL AT ONE POINT (ADR 0016) -----------------------------------------------
             // Given how squarely the lamp's ray meets the surface (incidence) and where the point stands from
@@ -185,6 +194,13 @@ Shader "HiddenHarbours/LampPool"
                 // reads the room's colour x gain there (RoomAmbient); everywhere else, exactly _PoolColor.
                 bool inRoom = _PoolRoom.z > _PoolRoom.x
                     && all(i.worldXY >= _PoolRoom.xy) && all(i.worldXY <= _PoolRoom.zw);
+                // ...and on the sheet's own drawn pixels, not its transparent margin over the ground.
+                if (inRoom && _PoolRoomUv.z != _PoolRoomUv.x)
+                {
+                    float2 k = (i.worldXY - _PoolRoom.xy) / max(_PoolRoom.zw - _PoolRoom.xy, 1e-4);
+                    float2 uv = lerp(_PoolRoomUv.xy, _PoolRoomUv.zw, k);
+                    inRoom = SAMPLE_TEXTURE2D_LOD(_PoolRoomTex, sampler_PoolRoomTex, uv, 0).a >= _PoolRoomCutoff;
+                }
                 float4 poolColor = inRoom ? _PoolRoomColor : _PoolColor;
                 float gain = HHLampPoolGain(incidence, toFrag, d, reach, poolColor.a, _PoolCone, _PoolWall)
                            * saturate(_PoolGate.x) * throwGate;

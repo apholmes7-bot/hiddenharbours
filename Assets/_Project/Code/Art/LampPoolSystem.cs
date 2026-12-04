@@ -83,6 +83,9 @@ namespace HiddenHarbours.Art
         private static readonly int IdPoolWall = Shader.PropertyToID("_PoolWall");
         private static readonly int IdPoolRoom = Shader.PropertyToID("_PoolRoom");
         private static readonly int IdPoolRoomColor = Shader.PropertyToID("_PoolRoomColor");
+        private static readonly int IdPoolRoomUv = Shader.PropertyToID("_PoolRoomUv");
+        private static readonly int IdPoolRoomCutoff = Shader.PropertyToID("_PoolRoomCutoff");
+        private static readonly int IdPoolRoomTex = Shader.PropertyToID("_PoolRoomTex");
         private static readonly int IdHullPlane = Shader.PropertyToID("_HHLampHullPlane");
         private static readonly int IdFaceCount = Shader.PropertyToID("_HHLampFaceCount");
         private static readonly int IdFaceScale = Shader.PropertyToID("_HHLampFaceScale");
@@ -349,9 +352,14 @@ namespace HiddenHarbours.Art
                 // the pool is exactly the one above, so the ground beyond the walls does not change.
                 // The gate stays on the outdoor night. No lit room: the room slot ships empty.
                 Vector4 roomRect = Vector4.zero;
+                Vector4 roomUv = Vector4.zero;          // zw <= xy: no sheet to test, the rectangle alone
+                Texture roomSheet = Texture2D.whiteTexture;
+                float roomCut = 0f;
                 Color roomColor = new Color(c.r, c.g, c.b, gain);
-                if (light.Indoor && RoomAmbient.TryAmbientAt(lamp, out Color roomTint, out Bounds room))
+                if (light.Indoor && RoomAmbient.TryRoomAt(lamp, out RoomAmbient lit))
                 {
+                    Color roomTint = lit.AmbientTint;
+                    Bounds room = lit.Edge;
                     Color rc = LightMath.IndoorPoolColor(light.Color, roomTint, p.IndoorPoolOwnColour,
                                                          p.IndoorPoolMaxChannelLift, linear);
                     float roomGain = LightMath.PoolBaseGain(p.PoolStrength, light.Intensity, gate,
@@ -362,12 +370,21 @@ namespace HiddenHarbours.Art
                                                       p.RoomLightPoolMinGain);
                     roomColor = new Color(rc.r, rc.g, rc.b, roomGain);
                     roomRect = new Vector4(room.min.x, room.min.y, room.max.x, room.max.y);
+                    if (lit.SheetTexture != null)
+                    {
+                        roomSheet = lit.SheetTexture;
+                        roomUv = lit.SheetUv;
+                    }
+                    roomCut = lit.MaskCutoff;
                 }
 
                 slot.Renderer.GetPropertyBlock(_mpb);
                 _mpb.SetColor(IdPoolColor, new Color(c.r, c.g, c.b, gain));
                 _mpb.SetColor(IdPoolRoomColor, roomColor);
                 _mpb.SetVector(IdPoolRoom, roomRect);
+                _mpb.SetVector(IdPoolRoomUv, roomUv);
+                _mpb.SetFloat(IdPoolRoomCutoff, roomCut);
+                _mpb.SetTexture(IdPoolRoomTex, roomSheet);
                 _mpb.SetVector(IdPoolLamp, new Vector4(lamp.x, lamp.y, light.LampHeightMeters, reach));
                 _mpb.SetVector(IdPoolCone, new Vector4(p.PoolEdgeSoftness, cosHalf, axis.x, axis.y));
                 // The night gate is already inside `gain` (PoolBaseGain takes it), so the shader's own
