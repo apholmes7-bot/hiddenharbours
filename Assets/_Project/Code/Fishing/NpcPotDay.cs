@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using HiddenHarbours.Core;
 using UnityEngine;
 
 namespace HiddenHarbours.Fishing
@@ -21,8 +22,12 @@ namespace HiddenHarbours.Fishing
         /// <summary>The pot is going back over.</summary>
         Setting,
         PassageHome,
-        /// <summary>Alongside, swinging to the berth's heading.</summary>
+        /// <summary>Alongside, swinging to the berth's heading (or picking up her mooring, onto its heading).</summary>
         MakingFast,
+        /// <summary>Resting on her swing mooring (a Def that <see cref="NpcPotDayDef.LiesToMooring"/>). Not boardable.</summary>
+        AtMooring,
+        /// <summary>Inside the harbour between her mooring and her berth, either way.</summary>
+        Harbour,
     }
 
     /// <summary>Where one pot is in its day.</summary>
@@ -38,6 +43,8 @@ namespace HiddenHarbours.Fishing
         Aboard,
         /// <summary>Going down again at today's position.</summary>
         Setting,
+        /// <summary>Out of the water: her season is closed, or it is setting day and the pot is still aboard.</summary>
+        Ashore,
     }
 
     /// <summary>The boat at one instant: a lookup on the day's track, never an integration.</summary>
@@ -67,7 +74,10 @@ namespace HiddenHarbours.Fishing
 
         /// <summary>True while she is making way through the water (lamps, wake).</summary>
         public bool UnderWay => Stage == NpcPotBoatStage.PassageOut || Stage == NpcPotBoatStage.PassageHome
-                                || Stage == NpcPotBoatStage.Shifting;
+                                || Stage == NpcPotBoatStage.Shifting || Stage == NpcPotBoatStage.Harbour;
+
+        /// <summary>True while she lies still: fast at her berth or on her mooring.</summary>
+        public bool Resting => Stage == NpcPotBoatStage.AtBerth || Stage == NpcPotBoatStage.AtMooring;
     }
 
     /// <summary>One pot at one instant.</summary>
@@ -99,6 +109,11 @@ namespace HiddenHarbours.Fishing
     /// gaff the buoy, haul the pot, work it on deck, ease to today's position and set it again; then run home
     /// and make fast.</para>
     ///
+    /// <para><b>A swing mooring</b> (<see cref="NpcPotDayDef.LiesToMooring"/>): she rests on it instead of at her
+    /// berth, comes in and lies alongside before she casts off (long enough for a hand to step aboard), and once
+    /// home stays alongside to land, then goes back out to it. Every time is still the clock's; a Def without a
+    /// mooring builds exactly the day it always did.</para>
+    ///
     /// <para><b>Two days make a pot.</b> A pot lies where the latest set put it: today's once today's set is
     /// done, yesterday's until today's haul. So <see cref="PotAt"/> takes today's plan and yesterday's and needs
     /// nothing else. The fishery did not start with the player: day 0 hauls what day -1 set.</para>
@@ -120,16 +135,33 @@ namespace HiddenHarbours.Fishing
         private const int StreamShift = 2;
 
         private Segment[] _segments = Array.Empty<Segment>();
-        private Vector2 _berth;
-        private float _berthHeading;
+        private Vector2 _rest;
+        private float _restHeading;
+        private NpcPotBoatStage _restStage = NpcPotBoatStage.AtBerth;
 
         public int DayIndex { get; private set; }
+        /// <summary>False on a day her season is closed: she stays at her berth and her pots are ashore.</summary>
+        public bool Fishing { get; private set; } = true;
+        /// <summary>True on the first open day after a closed one: she carries the pots out and only sets them.</summary>
+        public bool SettingDay { get; private set; }
         /// <summary>Clock second the day begins.</summary>
         public double DayStartSeconds { get; private set; }
         /// <summary>Clock second she casts off.</summary>
         public double DepartSeconds { get; private set; }
         /// <summary>Clock second she is fast at the berth again.</summary>
         public double ReturnSeconds { get; private set; }
+        /// <summary>Clock second she leaves where she rests: <see cref="DepartSeconds"/>, or earlier when she slips
+        /// her mooring to come alongside first.</summary>
+        public double ActiveFromSeconds { get; private set; }
+        /// <summary>Clock second she rests again: <see cref="ReturnSeconds"/>, or later when she goes back to her
+        /// mooring after landing.</summary>
+        public double ActiveUntilSeconds { get; private set; }
+        /// <summary>Clock second she is fast alongside her berth before she casts off (a hand may step aboard from
+        /// then until <see cref="DepartSeconds"/>). The day's start for a boat that lies at her berth all night.</summary>
+        public double AlongsideFromSeconds { get; private set; }
+        /// <summary>Clock second she casts off from her berth for her mooring once home; the day's end for a boat
+        /// that lies at her berth all night. Her landing must be done by then.</summary>
+        public double LeavesBerthSeconds { get; private set; }
         public int PotCount => SetPositions.Length;
 
         /// <summary>Where today's set puts each pot.</summary>
@@ -208,25 +240,69 @@ namespace HiddenHarbours.Fishing
         public static Vector2 StationFor(NpcPotDayDef def, Vector2 pot)
             => pot - Starboard(def.StringBearingDegrees) * def.LayAlongsideMeters;
 
+        /// <summary>Where she rests when she is not working: her mooring when she lies to one, else her berth.
+        /// The scene's moored boat lies here.</summary>
+        public static Vector2 RestPosition(NpcPotDayDef def)
+            => def != null && def.LiesToMooring ? def.MooringPosition : def != null ? def.BerthPosition : Vector2.zero;
+
+        /// <summary>Her heading where she rests (<see cref="RestPosition"/>).</summary>
+        public static float RestHeadingDegrees(NpcPotDayDef def)
+            => def != null && def.LiesToMooring ? def.MooringHeadingDegrees : def != null ? def.BerthHeadingDegrees : 0f;
+
         /// <summary>The stable instance id of an NPC pot, for the catch maths. Never a player pot's id.</summary>
         public static string PotInstanceId(NpcPotDayDef def, int potIndex) => "npc." + def.Id + "." + potIndex;
 
-        /// <summary>Builds the day. Call <see cref="Problem"/> first; a Def with a problem gives a day at the berth.</summary>
+        /// <summary>
+        /// Whether her season is open on day <paramref name="dayIndex"/>: a pure read of the calendar
+        /// (<see cref="GameCalendar.AtDay"/>) against her <see cref="NpcPotDayDef.Season"/>. No season = every day.
+        /// </summary>
+        public static bool FishesOn(NpcPotDayDef def, int dayIndex, int daysPerSeason, int startDayOfYear)
+        {
+            if (def == null || def.Season == null) return true;
+            CalendarDate date = GameCalendar.AtDay(dayIndex, daysPerSeason, startDayOfYear);
+            return FishingSeasonMath.IsOpen(def.Season, new SeasonDate(date.Season, date.DayOfSeason, daysPerSeason));
+        }
+
+        /// <summary>Builds the day. Call <see cref="Problem"/> first; a Def with a problem gives a day at the berth.
+        /// Reads no season: every day is a working day (see the calendar overload).</summary>
         public static NpcPotDay Build(NpcPotDayDef def, int worldSeed, int dayIndex, double secondsPerDay)
+            => Build(def, worldSeed, dayIndex, secondsPerDay, fishing: true, settingDay: false);
+
+        /// <summary>
+        /// Builds the day under her season (<see cref="FishesOn"/>): a closed day is a day at the berth with
+        /// her pots ashore, and the first open day after a closed one is setting day. A Def with no season
+        /// builds exactly the day the plain overload does.
+        /// </summary>
+        public static NpcPotDay Build(NpcPotDayDef def, int worldSeed, int dayIndex, double secondsPerDay,
+                                      int daysPerSeason, int startDayOfYear)
+        {
+            bool open = FishesOn(def, dayIndex, daysPerSeason, startDayOfYear);
+            bool openYesterday = FishesOn(def, dayIndex - 1, daysPerSeason, startDayOfYear);
+            return Build(def, worldSeed, dayIndex, secondsPerDay, open, open && !openYesterday);
+        }
+
+        private static NpcPotDay Build(NpcPotDayDef def, int worldSeed, int dayIndex, double secondsPerDay,
+                                       bool fishing, bool settingDay)
         {
             var day = new NpcPotDay
             {
                 DayIndex = dayIndex,
                 DayStartSeconds = dayIndex * secondsPerDay,
+                Fishing = fishing,
+                SettingDay = settingDay,
             };
+            day.AlongsideFromSeconds = day.DayStartSeconds;
+            day.LeavesBerthSeconds = day.DayStartSeconds + secondsPerDay;
             if (Problem(def) != null)
             {
-                day.DepartSeconds = day.ReturnSeconds = day.DayStartSeconds;
+                day.DepartSeconds = day.ReturnSeconds = day.ActiveFromSeconds = day.ActiveUntilSeconds = day.DayStartSeconds;
                 return day;
             }
 
-            day._berth = def.BerthPosition;
-            day._berthHeading = def.BerthHeadingDegrees;
+            day._rest = RestPosition(def);
+            day._restHeading = RestHeadingDegrees(def);
+            day._restStage = def.LiesToMooring ? NpcPotBoatStage.AtMooring : NpcPotBoatStage.AtBerth;
+            if (def.LiesToMooring) day.AlongsideFromSeconds = day.LeavesBerthSeconds = day.DayStartSeconds;
 
             int n = def.PotCount;
             day.SetPositions = new Vector2[n];
@@ -236,12 +312,31 @@ namespace HiddenHarbours.Fishing
             day.SetStart = new double[n];
             day.SetEnd = new double[n];
 
+            if (!fishing)
+            {
+                // Closed: she never casts off. The arrays keep their length so a pot can still be asked about
+                // (it answers Ashore), and every time is the day's start.
+                for (int i = 0; i < n; i++)
+                {
+                    day.SetPositions[i] = PotPosition(def, worldSeed, dayIndex, i);
+                    day.GaffStart[i] = day.HaulStart[i] = day.HaulEnd[i] = day.SetStart[i] = day.SetEnd[i] = day.DayStartSeconds;
+                }
+                day.DepartSeconds = day.ReturnSeconds = day.ActiveFromSeconds = day.ActiveUntilSeconds = day.DayStartSeconds;
+                return day;
+            }
+
             double gameMinute = secondsPerDay / 1440.0;
             double jitter = (Hash01(worldSeed, def.Id, dayIndex, -1, StreamDepart) * 2.0 - 1.0)
                             * def.DepartJitterMinutes * gameMinute;
             day.DepartSeconds = day.DayStartSeconds + def.DepartHour / 24.0 * secondsPerDay + jitter;
 
-            var segments = new List<Segment>(def.PassageOut.Length + def.PassageHome.Length + n * 6 + 2);
+            var segments = new List<Segment>(def.PassageOut.Length + def.PassageHome.Length + n * 6 + 8);
+            day.ActiveFromSeconds = day.DepartSeconds;
+            if (def.LiesToMooring)
+            {
+                day.AlongsideFromSeconds = ComeAlongside(def, day.DepartSeconds, segments, out double slipped);
+                day.ActiveFromSeconds = slipped;
+            }
             var cursor = new Cursor
             {
                 T = day.DepartSeconds,
@@ -262,6 +357,19 @@ namespace HiddenHarbours.Fishing
                 Vector2 lying = PotPosition(def, worldSeed, dayIndex - 1, i);   // where yesterday's set left it
                 Vector2 today = PotPosition(def, worldSeed, dayIndex, i);
                 day.SetPositions[i] = today;
+
+                if (settingDay)
+                {
+                    // Setting day: the pots came out with her. Run to each mark and put the pot over; nothing to haul.
+                    if (i == 0)
+                        cursor.Move(segments, StationFor(def, today), def.CruiseSpeed, NpcPotBoatStage.PassageOut, -1, holdHeading: false);
+                    else
+                        cursor.Move(segments, StationFor(def, today), def.WorkSpeed, NpcPotBoatStage.Shifting, i, holdHeading: true);
+                    day.GaffStart[i] = day.HaulStart[i] = day.HaulEnd[i] = day.SetStart[i] = cursor.T;
+                    cursor.Dwell(segments, def.SetSeconds, NpcPotBoatStage.Setting, i, bearing);
+                    day.SetEnd[i] = cursor.T;
+                    continue;
+                }
 
                 if (i == 0)
                     cursor.Move(segments, StationFor(def, lying), def.CruiseSpeed, NpcPotBoatStage.PassageOut, -1, holdHeading: false);
@@ -289,19 +397,56 @@ namespace HiddenHarbours.Fishing
             cursor.Dwell(segments, def.MakeFastSeconds, NpcPotBoatStage.MakingFast, -1, def.BerthHeadingDegrees);
 
             day.ReturnSeconds = cursor.T;
+            day.ActiveUntilSeconds = cursor.T;
+            if (def.LiesToMooring)
+            {
+                // Home: fast alongside while she lands, then back out to her mooring.
+                cursor.Dwell(segments, (float)(NpcPotLanding.LongestSeconds(def) + def.AlongsideAfterLandingSeconds), NpcPotBoatStage.AtBerth, -1, def.BerthHeadingDegrees);
+                day.LeavesBerthSeconds = cursor.T;
+                cursor.Move(segments, def.MooringPosition, def.HarbourSpeed, NpcPotBoatStage.Harbour, -1, holdHeading: false);
+                cursor.Dwell(segments, def.MakeFastSeconds, NpcPotBoatStage.MakingFast, -1, def.MooringHeadingDegrees);
+                day.ActiveUntilSeconds = cursor.T;
+            }
             day._segments = segments.ToArray();
             return day;
         }
 
-        /// <summary>True when she is fast again before the day ends, which <see cref="PotAt"/> relies on.</summary>
-        public bool FitsTheDay(double secondsPerDay)
-            => DepartSeconds >= DayStartSeconds && ReturnSeconds <= DayStartSeconds + secondsPerDay;
+        /// <summary>
+        /// The morning of a boat that lies to a swing mooring: she slips it, runs in to her berth at harbour speed,
+        /// makes fast, and lies alongside for <see cref="NpcPotDayDef.AlongsideBeforeDepartSeconds"/>, ending exactly
+        /// at <paramref name="departSeconds"/>. Appended to <paramref name="into"/>; returns the clock second she
+        /// is fast alongside (a hand may step aboard from then); <paramref name="slipsMooring"/> is when she leaves the mooring.
+        /// </summary>
+        private static double ComeAlongside(NpcPotDayDef def, double departSeconds, List<Segment> into, out double slipsMooring)
+        {
+            int first = into.Count;
+            var come = new Cursor { T = 0.0, Position = def.MooringPosition, Heading = def.MooringHeadingDegrees, Turn = def.TurnSeconds };
+            come.Move(into, def.BerthPosition, def.HarbourSpeed, NpcPotBoatStage.Harbour, -1, holdHeading: false);
+            come.Dwell(into, def.MakeFastSeconds, NpcPotBoatStage.MakingFast, -1, def.BerthHeadingDegrees);
+            double fast = come.T;
+            come.Dwell(into, def.AlongsideBeforeDepartSeconds, NpcPotBoatStage.AtBerth, -1, def.BerthHeadingDegrees);
+            double shift = departSeconds - come.T;   // laid out from zero, then slid so the last ends at departure
+            for (int i = first; i < into.Count; i++)
+            {
+                Segment s = into[i];
+                s.T0 += shift;
+                s.T1 = i == into.Count - 1 ? departSeconds : s.T1 + shift;
+                into[i] = s;
+            }
+            slipsMooring = shift;
+            return fast + shift;
+        }
 
-        /// <summary>The boat at <paramref name="totalSeconds"/>. Outside the working day she is at her berth.</summary>
+        /// <summary>True when she is resting again before the day ends, which <see cref="PotAt"/> relies on.</summary>
+        public bool FitsTheDay(double secondsPerDay)
+            => ActiveFromSeconds >= DayStartSeconds && ActiveUntilSeconds <= DayStartSeconds + secondsPerDay;
+
+        /// <summary>The boat at <paramref name="totalSeconds"/>. Outside the working day she is where she rests
+        /// (<see cref="RestPosition"/>): at her berth, or on her mooring.</summary>
         public NpcPotBoatPose PoseAt(double totalSeconds)
         {
-            if (_segments.Length == 0 || totalSeconds < DepartSeconds || totalSeconds >= ReturnSeconds)
-                return new NpcPotBoatPose(_berth, _berthHeading, NpcPotBoatStage.AtBerth, -1, 0f);
+            if (_segments.Length == 0 || totalSeconds < ActiveFromSeconds || totalSeconds >= ActiveUntilSeconds)
+                return new NpcPotBoatPose(_rest, _restHeading, _restStage, -1, 0f);
 
             int lo = 0, hi = _segments.Length - 1;
             while (lo < hi)
@@ -330,6 +475,18 @@ namespace HiddenHarbours.Fishing
             int i = potIndex;
             if (today == null || yesterday == null || i < 0 || i >= today.PotCount || i >= yesterday.PotCount)
                 return default;
+
+            if (!today.Fishing)
+                return new NpcPotState(NpcPotPhase.Ashore, 0f, today.SetPositions[i], today.DayStartSeconds);
+            if (today.SettingDay || !yesterday.Fishing)
+            {
+                Vector2 mark = today.SetPositions[i];
+                if (totalSeconds < today.SetStart[i])
+                    return new NpcPotState(NpcPotPhase.Ashore, 0f, mark, today.SetEnd[i]);
+                if (totalSeconds < today.SetEnd[i])
+                    return new NpcPotState(NpcPotPhase.Setting, Unit(today.SetStart[i], today.SetEnd[i], totalSeconds), mark, today.SetEnd[i]);
+                return new NpcPotState(NpcPotPhase.Soaking, 0f, mark, today.SetEnd[i]);
+            }
 
             Vector2 lying = yesterday.SetPositions[i];
             double lyingSince = yesterday.SetEnd[i];
