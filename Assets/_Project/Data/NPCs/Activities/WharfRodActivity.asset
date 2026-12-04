@@ -119,6 +119,7 @@ MonoBehaviour:
     CastSettleSeconds: 0.6
     LandTakeSeconds: 0.6
     LandHookDropM: 0.3
+    LandBreakOutM: 2
     LandUnderTipAt01: 0.5
     LandSwingDegrees: 10
     LandSwingHz: 1.5

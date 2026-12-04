@@ -414,6 +414,33 @@ namespace HiddenHarbours.Player
                 : lastFarEnd;
 
         /// <summary>
+        /// As <see cref="ResultSplashAt(in FishingState, Vector2, Vector2)"/>, told where she was last DRAWN on the
+        /// water (<paramref name="waterExit"/>, her water point on the last surface frame, held out from his feet by
+        /// the look's break-out distance, when <paramref name="waterExitSet"/>): out of the surface fight the splash
+        /// goes there, on the water where the picture shows her break the surface for the lift, never at her mouth
+        /// (drawn above the water) and never close in under his hands. The caller spawns it once at that world point
+        /// and leaves it there.
+        /// </summary>
+        public static Vector2 ResultSplashAt(in FishingState prev, Vector2 angler, Vector2 lastFarEnd,
+                                             Vector2 waterExit, bool waterExitSet)
+            => prev.Phase == FishingPhase.FightSurface && waterExitSet
+                ? waterExit
+                : ResultSplashAt(in prev, angler, lastFarEnd);
+
+        /// <summary>
+        /// A fish's offset from the fisher's feet, held at least <paramref name="minOutM"/> out along its own
+        /// bearing: an offset already that far out, a distance of 0 or less, or an offset with no bearing (at his
+        /// feet) comes back as it was. Pure.
+        /// </summary>
+        public static Vector2 HeldOut(Vector2 offset, float minOutM)
+        {
+            const float noBearingM = 1e-4f;
+            float d = offset.magnitude;
+            if (!(minOutM > 0f) || !(d < minOutM) || d < noBearingM) return offset;
+            return offset * (minOutM / d);
+        }
+
+        /// <summary>
         /// Where a landed fish's grip (her head, on the line) is <paramref name="secondsLanded"/> into the
         /// landing: from <paramref name="waterPoint"/> up to <paramref name="tip"/> over
         /// <paramref name="liftSeconds"/>, eased out, then held at the tip. Pure.
