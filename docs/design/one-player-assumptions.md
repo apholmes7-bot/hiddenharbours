@@ -433,7 +433,6 @@ Added personal globals are recorded debt from main, not permission to introduce 
 
 ### Notebook, gifts and relationships
 
-- `identity-use|World/WorldInteractor.cs|WorldInteractor.Give|RelationshipGraph.PlayerId` (1) -- PER PLAYER -- Pass the acting player's relationship identity; the graph may remain a shared registry of separately keyed edges.
 - `identity|Core/Relationships/RelationshipGraph.cs|RelationshipGraph.PlayerId` (1) -- PER PLAYER -- Pass the acting player's relationship identity; the graph may remain a shared registry of separately keyed edges.
 - `static|Core/Fishing/CatchRecord.cs|CatchRecords.Log` (1) -- PER PLAYER -- Keep a catch log per player; carry the acting player identity on catch events and record it once.
 - `static|Core/Services/GameServices.cs|GameServices.Relationships` (1) -- SHARED -- The graph can be shared because its edges carry identities; replace fixed player identity at callers, not the whole graph.
