@@ -1,0 +1,208 @@
+# Rice Point key scenes: inventory, plan and records
+
+Step 1 of the Rice Point art: what Rice Point holds today, the key scenes proposed for it, and one
+key-scene record per scene with every row **unplaced**. No picture is drawn in this step. Nothing
+here was opened or run in Unity: the records were written by a Node script and checked only by that
+script (see "How the records are made").
+
+Files:
+
+| file | what |
+|------|------|
+| `rpt-key-scenes.json` | the plan: every scene and every row (the source the records are written from) |
+| `write-records.cjs` | writes the records from the plan; `--check` says whether any file would change |
+| `rpt-key-scenes-map.png` | the map sketch: the region and the harbour, scene boxes, rows coloured by group |
+| `Assets/_Project/Data/KeyScenes/KeyScene_rpt_*.asset` | the seven KeySceneDef records, `Placed: 0` |
+| `Assets/Tests/EditMode/Fixtures/DefIdentityAdditions/<guid>.json` | one identity registration per record |
+
+![Rice Point key scenes](rpt-key-scenes-map.png)
+
+## 1. Inventory: what Rice Point holds
+
+### Finished (in the repository and working)
+
+| what | where |
+|------|-------|
+| Region, tide 0 +/- 2.2 (the same as Nine Mile Creek) | `Data/Regions/RicePoint.asset` |
+| Ground package: coast, roads and lanes as data, lots, the wharf frame, growth stages, the package's key scenes | `Data/Terrain/RicePointGround/plan.json` |
+| Height raster, dredged to -7 at the face by the harbour works | `Data/Terrain/RicePointGround/` (+ `harbour-works.json`, `GroundFileIntake.RicePointWorks.cs`) |
+| Seabed, surface rules, starter substrate paint, bathymetry | `RicePointSeabed.asset`, `surface-rules.json`, `GroundFileIntake.RicePointPaint.cs`, `Art/Terrain/Bathymetry/RicePoint.hhbathymetry` |
+| Scene: ground, doors, the wreck, dev core, camera | `Scenes/RicePoint.unity` |
+| Doors, including the Nine Mile Creek seam | `RicePointPlan.asset`, `RicePointDoors.cs`, `NineMileCreekRicePointDoors.cs` |
+| The beached stern trawler, its NPC and dialogue | `Data/Wrecks/RicePointSternTrawler.asset`, `Data/NPCs/RicePointWreck.asset` |
+| Trawler berths at the face and outside | `Data/Berths/RicePointTrawlerFace.asset`, `RicePointTrawlerOutside.asset` |
+| The day trawler at the face | `Data/Trawlers/RicePointFaceTrawlDay.asset` |
+| Fish store at the wharf and the truck run to the plant | `Data/FishSupplyChain/rice_point_wharf.asset`, `rice_point_to_plant_run.asset`, `rice_point_to_plant_cargo.asset` |
+| Lobster season | `Data/FishingSeasons/LobsterRicePoint.asset` |
+| The point house as a home for sale (names `structure.rpt_point_house`) | `Data/Homes/RicePointPointHouse.asset` |
+| Tests: region, ground, crib faces, berth, wreck, doors, plates | `Assets/Tests/EditMode/RicePoint*`, `Assets/Tests/PlayMode/RicePoint*` |
+
+### Stand-in (something is there, but not the real thing)
+
+| what | today | the real thing |
+|------|-------|----------------|
+| The wharf (approach and head cribs) | crib faces graded into the height raster only | crib art from the shared crib kit (open question 5) |
+| The wreck's paint | `Paint` is empty, so the hull shows its plain scheme | a wrecked scheme exists already: `SternTrawlerIso_Wrecked.asset` (open question 7) |
+| The ground | starter substrate paint, no road surfaces, no faces, no scatter | RPT road and coast-face steps |
+
+### Missing (nothing drawn or placed)
+
+- Every building: the old store, the head shed, the ice house, the net loft, the weigh shed, the
+  truck dock and time clock booth, six houses (strand, cove, brook, marsh cottage, wharf house, point
+  house).
+- Every standing piece on the wharf and yard: bollards, ladders, lamps, the crane, totes, fuel pump,
+  standpipe, net racks. Most exist in shared kits and need only placing (table in section 4).
+- Fender runs for the face (the NMC string fits; open question 4).
+- Shore pieces: rocks on the ledges, marsh plants, driftwood, the wreck's litter.
+- Bank and cliff faces along the point and the road surfaces (RPT coast-face and road steps).
+- Key-scene records: **added by this step**.
+- A words table for Rice Point signs (none exists; NMC's records leave Words empty for the words lane).
+
+## 2. The key scenes
+
+Seven scenes. Where the ground package already named a scene, its id and box are kept.
+
+| # | id | name | box (x0, x1, y0, y1) | rows | what it shows | groups |
+|---|----|------|----------------------|------|---------------|--------|
+| 1 | `keyscene.rpt_wharf` | the trawler wharf | -100, -36, -134, -72 | 31 | the head and approach, the day trawler at the face, the ice house and chute, the gear store, bollards, ladders, lamps, crane, totes, fuel pump | A, ref |
+| 2 | `keyscene.rpt_harbour_works` | the harbour works | -142, -88, -100, -50 | 12 | the harbour office (the old store reopened), the net loft and net yard, the weigh shed | A, ref |
+| 3 | `keyscene.rpt_fish_landing` | the fish landing | -128, -86, -96, -52 | 10 | the truck dock, the dually backed to it, the forklift, pallets, the time clock booth | B, ref |
+| 4 | `keyscene.rpt_beached_trawler` | the beached trawler | -150, -95, -140, -108 | 12 | the wreck (already placed by its Def) and what has come off it: plate, warp, a lifebuoy, rope, floats | C, ref, owned |
+| 5 | `keyscene.rpt_cove_marsh` | the cove head | -60, 30, -60, 15 | 13 | the salt marsh: cordgrass low, salt hay on the platform, black rush on the upper edge, cattail by the brook | ref |
+| 6 | `keyscene.rpt_road_in` | the road in | -100, 310, -70, 50 | 14 | the five houses along Route 91 with mailboxes and yards | D, ref |
+| 7 | `keyscene.rpt_point_ledges` | the point at spring low | -215, -95, -165, -60 | 11 | the point house, the bench on the bank top, the ledges bared | E, ref |
+
+Package scenes not carried as records: `keyscene.rpt_strand_crossing` (the strand house is in "the
+road in"), `keyscene.rpt_gut` (water and the trawler's run, not art pieces) and
+`keyscene.rpt_back_shore` (the camp and dune, with the farm, are left for later). Open question 9.
+
+Groups: **A** wharf and harbour works, **B** landing and trucks, **C** the shore, **D** the road and
+houses, **E** the point. `ref` rows use a piece that already exists; `owned` rows are another lane's
+(the wreck, the trawler) and are shown only so the scene reads whole.
+
+## 3. How the records are made
+
+```
+node docs/design/rpt-key-scenes/write-records.cjs           # write
+node docs/design/rpt-key-scenes/write-records.cjs --check   # exits 1 if any file would change
+```
+
+Node 18 or later, built-ins only. The script reads the plan, the package's wharf frame and the
+committed height raster, then writes each record in the same field order as the Nine Mile Creek
+records. Rules it enforces (each one stops the run):
+
+- ids are `type.rpt_snake_case`, scene ids `keyscene.rpt_*`, every id unique across the scenes;
+- kinds are KeySceneDef's kinds plus `vehicle`, as the NMC records use it;
+- every row stands inside the region; a mount row names a host row, and only a mount row does.
+
+Heights are read, never typed: a ground row's Z comes off the height raster at its place; a deck row's
+off the wharf deck (+3.4 on the head, the approach ramping from the yard's +4.0); a mount row's from
+the anchor height in the plan. Every record is written with `Placed: 0`, `PlacementIds: []`,
+`HasFoot: 0`, `HasSortY: 0`: the foot, sort line, collider and placement come with each group's bake
+manifest and the named placement step. Each row also carries `rpt.uv` (its wharf-frame place),
+`rpt.sizeM`, `rpt.note`, `rpt.reference` (where an existing piece is), `rpt.group` and
+`rpt.groundZ` in its Options.
+
+A record's `.meta` and identity file are written once, with a fresh GUID, and never rewritten.
+Sign words stay in the plan (`sign`) and in each piece's sidecar, never in a record: a record's boards
+carry words-table ids, and St Peters' tests forbid sign text in the key-scene folder.
+
+## 4. What already exists and is referenced, not redrawn
+
+| piece | rows | where it is |
+|-------|------|-------------|
+| crib (approach, head) | `crib.rpt_*` | `docs/art/rigs/wharf-rig-kit-v2` (wharfRig2); NMC baked its cribs through `nmc-marina-kit/checks/bake-water-side.cjs` |
+| wharf ladder | `ladder.rpt_*` | `wharf-fender-kit`, `prop.wharf_ladder_nmc` (`SetPiece_wharfLadderNmc`): drawn for a +3.4 deck and the 0 +/- 2.2 tide |
+| fender string | (a fender run, not a row) | `wharf-fender-kit`, `prop.wharf_fender_string_nmc`: same deck and tide; open question 4 |
+| lamp pole | `prop.rpt_wharf_lamp_*`, `prop.rpt_landing_lamp` | `fuel-stop` (`SetPiece_lampPole`), as on the NMC wharf |
+| wharf crane | `prop.rpt_head_derrick` | `nmc-set-pieces-kit`, `wharfCrane` |
+| totes, fish boxes, trawl doors, net pile, net racks, net reel, pallets, scale, wood stack, bench | many | `Art/Sprites/Wharf/Decor` (kit `wharfDecor`) |
+| diesel pump | `prop.rpt_fuel_bowser` | `fuel-storage-kit`, `pump_sSingle_diesel` |
+| standpipe | `prop.rpt_water_standpipe` | `Art/Sprites/Utility` |
+| dually truck | `vehicle.rpt_landing_dually` | `vehicleIsoRig.js` (mesh rig; no sprite yet: Group B bakes it) |
+| forklift | `vehicle.rpt_landing_forklift` | the shipyard rig (rig only: Group B bakes it) |
+| rocks | `rock.rpt_*` | `Art/Sprites/Shore/RockPx` (kit `pxRockIso3`) |
+| marsh plants | `plant.rpt_marsh_*` | `Art/Sprites/Shore/Plants` (shore plant rig) |
+| driftwood, rope, floats, trap lath | `prop.rpt_*_driftwood` and others | shore finds (kit `shoreFinds`) |
+| gulls | `gull.rpt_*` | seagull kit, `perch` |
+| mailbox, picket fence, clothesline, vegetable rows | road-in and point rows | NMC north creek and shore lane props, yard kit |
+| bench on the point | `prop.rpt_point_bench` | `nmc-set-pieces-kit`, `bench` |
+| the wreck | `wreck.rpt_stern_trawler` | `Data/Wrecks/RicePointSternTrawler.asset` (already in the scene) |
+
+## 5. What is to be drawn, by group
+
+Sizes are metres: width across the front, depth front to back, height to the top. The foot, sort
+line and walk outline of each piece are fixed in its group's bake manifest and sidecar, the way the
+NMC shore kit does it.
+
+| group | piece | rows | size | note |
+|-------|-------|------|------|------|
+| A | bollard | 7 | 0.4 x 0.4 x 0.7 | timber, iron-capped |
+| A | gearStore | `shed.rpt_head_shed` | 6 x 5 x 4.2 | word sign, two gooseneck lamps, marine windows |
+| A | iceHouse | `structure.rpt_ice_house` | 7 x 7 x 7.5 | flake-ice plant over a bin; word sign |
+| A | iceChute | `prop.rpt_ice_chute` | 0.7 x 5 x 0.7 | mounted on the ice house, 4.5 m over the deck |
+| A | harbourOffice | `shed.rpt_store` | 12 x 8 x 5.5 | the old store reopened; word sign over the door |
+| A | netLoft | `structure.rpt_net_loft` | 8 x 14 x 8.5 | two storeys, loading door and beam |
+| A | weighShed | `structure.rpt_weigh_shed` | 3.6 x 4.4 x 3.4 | over the platform scale |
+| A | wireReel | 2 | 1.4 x 1.0 x 1.4 | trawl warp on a timber drum |
+| B | truckDock | `structure.rpt_truck_dock` | 6 x 7 x 1.2 | loading platform at truck-bed height |
+| B | timeClockShed | `structure.rpt_time_clock` | 1.8 x 1.5 x 2.6 | the crew's punch clock |
+| B | dually, forklift | 2 | (rig sizes) | bakes of existing rigs |
+| C | rustedPlate, wireCable, lifebuoy | 4 | see rows | off the wreck |
+| D | strandHouse, coveHouse, brookHouse, marshCottage, wharfHouse | 5 | see rows | each a residence with a kitchen and a bathroom |
+| E | pointHouse | `structure.rpt_point_house` | 10 x 8 x 7.5 | a residence with a kitchen and a bathroom |
+
+The look rules hold for every piece: no outlines, 32 px a metre at scale 1, flat stepped tones,
+three-quarter top-down like the NMC buildings, signs with readable words on the building lit by
+gooseneck lamps, a night picture for every building with windows (lit panes in two or three warm
+steps), marine windows without a cross frame, every residence with a kitchen and a bathroom.
+The works on the wharf frame are drawn square to it (28 degrees off the grid), not in eight facings.
+
+## 6. Open questions
+
+Answer by number. Group A carries on while these are read; the other groups wait on the ones that
+touch them.
+
+1. **Today's wharf.** The ground package's stage 0 has the wharf unused: the store boarded, the power
+   dead, the head shed half roofless, two bollards rotted. The 2026-11-12 ruling has trawlers working
+   the face today, with a day trip and a truck run to the NMC plant. This plan draws a working wharf
+   today. Confirm. Is the package's "as found" look retired, or kept as an older board?
+2. **Where the works stand.** The yard is 24 x 30 m around an 18 m turning circle, too small for the
+   works. Proposed: the ice house on the head (u 22..29), the truck dock and landing on the yard's west
+   side, the weigh shed by the approach root, the net loft on the shed pad. The shed pad is the
+   package's stage-3 cold store site, and the trap yard is its stage-2 bait shed site. Keep those free
+   for growth, or use them now?
+3. **Sign words.** Proposed: HARBOUR OFFICE, ICE, GEAR STORE, NET LOFT, WEIGH SCALE, baked into the
+   picture. Should any board carry a name (a co-op, a buyer, the place)? Should a Rice Point words
+   table be made, as St Peters has?
+4. **Fenders.** The NMC fender string fits Rice Point's deck (+3.4) and tide exactly. But a fender run
+   (`WharfFenderRunDef`) describes only a face lying east-west (one lip y, a list of x), and Rice
+   Point's face runs 28 degrees off the grid. Who extends the fender run, or should a Rice Point
+   string be drawn at the face's angle?
+5. **The cribs.** The shared crib kit makes whole modules, and NMC's were baked by the water-side
+   step. Bake Rice Point's approach and head in Group A, or leave them to a water-side step?
+6. **Off-grid pieces.** Pieces drawn here are square to the wharf frame. Referenced eight-facing
+   pieces (ladders, crane, pump) can only take the nearest facing, about 17 degrees off the face. Is
+   that acceptable, or should those be redrawn at the frame angle?
+7. **The wreck's paint.** `SternTrawlerIso_Wrecked.asset` exists, but the WreckDef's Paint is empty and
+   the design note says the rig has no paint axis. Should the wreck lane set it?
+8. **The wharf house.** Is it lived in today, or the crew bunkhouse (the package's stage 2)? It is
+   drawn as a lived two-storey clapboard house unless told otherwise.
+9. **Scenes not carried.** The strand crossing, the gut, the back shore with its camp, and the farm
+   are not in this plan. Should any of them be added?
+10. **The ledge pools.** They lie about 130 m from the cove marsh, so they are in the point scene,
+    not the package's cove scene. Acceptable?
+11. **A mark on the point.** Neither the package nor the design note puts a light or day mark on the
+    point, so none is planned. Should there be one?
+12. **Lamps at night.** The referenced lamp pole has no night picture; the lighting code lights the
+    ground around it. Should its lit head get a night overlay?
+13. **The crane's period.** Is the NMC wharf crane right for a 1980s-90s wharf, or should a
+    stiff-leg derrick be drawn?
+14. **Trucks.** The dually and the forklift have no sprites yet; Group B bakes them. A 53-foot reefer
+    cannot turn in the 18 m circle, so none is planned. Acceptable?
+
+## 7. Not run
+
+No Unity editor, GPU or C# compiler was available. No test was run, in EditMode or PlayMode. The
+records have not been imported. What was checked: the writer's own rules, and a second run of the
+writer that changed no file.
