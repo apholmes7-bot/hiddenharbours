@@ -1,0 +1,2460 @@
+{
+ "schema": "villager-outfit-audit@1",
+ "nearDeltaE": 15,
+ "rigSha256": "35f9151cd2e2f6a89442e78a2d58813698610a6e8763c1cc12eef8caff2792c8",
+ "creator": {
+  "bodies": [
+   {
+    "id": "char_build.fisher",
+    "structure": {
+     "garment": "overalls",
+     "bottom": "-",
+     "hat": "none"
+    }
+   },
+   {
+    "id": "char_build.ginny",
+    "structure": {
+     "garment": "overalls",
+     "bottom": "-",
+     "hat": "hood"
+    }
+   },
+   {
+    "id": "char_build.skipper",
+    "structure": {
+     "garment": "oilskins",
+     "bottom": "-",
+     "hat": "souwester"
+    }
+   },
+   {
+    "id": "char_build.nan",
+    "structure": {
+     "garment": "skirt",
+     "bottom": "-",
+     "hat": "kerchief"
+    }
+   },
+   {
+    "id": "char_build.deckboss",
+    "structure": {
+     "garment": "vest",
+     "bottom": "trousers",
+     "hat": "flatcap"
+    }
+   },
+   {
+    "id": "char_build.packer",
+    "structure": {
+     "garment": "apron",
+     "bottom": "trousers",
+     "hat": "kerchief"
+    }
+   },
+   {
+    "id": "char_build.cutter",
+    "structure": {
+     "garment": "apron",
+     "bottom": "trousers",
+     "hat": "none"
+    }
+   },
+   {
+    "id": "char_build.hand",
+    "structure": {
+     "garment": "workshirt",
+     "bottom": "trousers",
+     "hat": "ballcap"
+    }
+   }
+  ],
+  "refused": [
+   {
+    "id": "char_build.boy",
+    "preset": "boy",
+    "castOnly": "age child"
+   },
+   {
+    "id": "char_build.girl",
+    "preset": "girl",
+    "castOnly": "age child"
+   }
+  ],
+  "starters": [
+   {
+    "id": "outfit.harbour_teal",
+    "label": "Harbour Teal",
+    "outfit": "teal",
+    "shirt": "white"
+   },
+   {
+    "id": "outfit.oilskins",
+    "label": "Oilskins",
+    "outfit": "oil",
+    "shirt": "navy"
+   },
+   {
+    "id": "outfit.rust_and_cream",
+    "label": "Rust and Cream",
+    "outfit": "rust",
+    "shirt": "cream"
+   },
+   {
+    "id": "outfit.squall_grey",
+    "label": "Squall Grey",
+    "outfit": "slate",
+    "shirt": "white"
+   },
+   {
+    "id": "outfit.spruce",
+    "label": "Spruce",
+    "outfit": "moss",
+    "shirt": "ochre"
+   },
+   {
+    "id": "outfit.deep_navy",
+    "label": "Deep Navy",
+    "outfit": "navy",
+    "shirt": "cream"
+   },
+   {
+    "id": "outfit.dogwatch",
+    "label": "Dogwatch",
+    "outfit": "slate",
+    "shirt": "moss"
+   },
+   {
+    "id": "outfit.capelin",
+    "label": "Capelin",
+    "outfit": "teal",
+    "shirt": "ochre"
+   }
+  ]
+ },
+ "characters": [
+  {
+   "n": 1,
+   "key": "aunt_ginny",
+   "name": "Aunt Ginny",
+   "status": "kept",
+   "base": "ginny",
+   "before": {
+    "structure": {
+     "garment": "overalls",
+     "bottom": "-",
+     "hat": "hood"
+    },
+    "colours": {
+     "outfit": "rust",
+     "shirt": "moss",
+     "hatCol": "navy"
+    },
+    "matches": [],
+    "creator": [
+     {
+      "body": "char_build.ginny",
+      "recipe": {
+       "outfit": "rust",
+       "shirt": "moss",
+       "hatCol": "navy"
+      }
+     }
+    ]
+   },
+   "after": {
+    "structure": {
+     "garment": "overalls",
+     "bottom": "-",
+     "hat": "hood"
+    },
+    "colours": {
+     "outfit": "rust",
+     "shirt": "moss",
+     "hatCol": "navy"
+    },
+    "hair": null,
+    "matches": [],
+    "creator": [
+     {
+      "body": "char_build.ginny",
+      "recipe": {
+       "outfit": "rust",
+       "shirt": "moss",
+       "hatCol": "navy"
+      }
+     }
+    ]
+   },
+   "build": null
+  },
+  {
+   "n": 2,
+   "key": "basil",
+   "name": "Basil Samson",
+   "status": "kept",
+   "base": "basil",
+   "before": {
+    "structure": {
+     "garment": "sweater",
+     "bottom": "trousers",
+     "hat": "captain"
+    },
+    "colours": {
+     "outfit": "char",
+     "shirt": "cream",
+     "hatCol": "navy"
+    },
+    "matches": [],
+    "creator": []
+   },
+   "after": {
+    "structure": {
+     "garment": "sweater",
+     "bottom": "trousers",
+     "hat": "captain"
+    },
+    "colours": {
+     "outfit": "char",
+     "shirt": "cream",
+     "hatCol": "navy"
+    },
+    "hair": null,
+    "matches": [],
+    "creator": []
+   },
+   "build": null
+  },
+  {
+   "n": 3,
+   "key": "hector_bernard",
+   "name": "Hector Bernard",
+   "status": "kept",
+   "base": "skipper",
+   "before": {
+    "structure": {
+     "garment": "oilskins",
+     "bottom": "-",
+     "hat": "souwester"
+    },
+    "colours": {
+     "outfit": "oil",
+     "shirt": "navy",
+     "hatCol": "oil"
+    },
+    "matches": [
+     15,
+     24
+    ],
+    "creator": [
+     {
+      "body": "char_build.skipper",
+      "recipe": {
+       "outfit": "oil",
+       "shirt": "navy",
+       "hatCol": "oil"
+      }
+     }
+    ]
+   },
+   "after": {
+    "structure": {
+     "garment": "oilskins",
+     "bottom": "-",
+     "hat": "souwester"
+    },
+    "colours": {
+     "outfit": "oil",
+     "shirt": "navy",
+     "hatCol": "oil"
+    },
+    "hair": null,
+    "matches": [],
+    "creator": [
+     {
+      "body": "char_build.skipper",
+      "recipe": {
+       "outfit": "oil",
+       "shirt": "navy",
+       "hatCol": "oil"
+      }
+     }
+    ]
+   },
+   "build": null
+  },
+  {
+   "n": 4,
+   "key": "sam_landry",
+   "name": "Sam Landry",
+   "status": "kept",
+   "base": "boy",
+   "before": {
+    "structure": {
+     "garment": "sweater",
+     "bottom": "trousers",
+     "hat": "watchcap"
+    },
+    "colours": {
+     "outfit": "navy",
+     "shirt": "red",
+     "hatCol": "navy"
+    },
+    "matches": [],
+    "creator": []
+   },
+   "after": {
+    "structure": {
+     "garment": "sweater",
+     "bottom": "trousers",
+     "hat": "watchcap"
+    },
+    "colours": {
+     "outfit": "navy",
+     "shirt": "red",
+     "hatCol": "navy"
+    },
+    "hair": null,
+    "matches": [],
+    "creator": []
+   },
+   "build": null
+  },
+  {
+   "n": 5,
+   "key": "lucie_landry",
+   "name": "Lucie Landry",
+   "status": "kept",
+   "base": "girl",
+   "before": {
+    "structure": {
+     "garment": "workshirt",
+     "bottom": "trousers",
+     "hat": "none"
+    },
+    "colours": {
+     "outfit": "moss",
+     "shirt": "cream"
+    },
+    "matches": [],
+    "creator": []
+   },
+   "after": {
+    "structure": {
+     "garment": "workshirt",
+     "bottom": "trousers",
+     "hat": "none"
+    },
+    "colours": {
+     "outfit": "moss",
+     "shirt": "cream"
+    },
+    "hair": null,
+    "matches": [],
+    "creator": []
+   },
+   "build": null
+  },
+  {
+   "n": 6,
+   "key": "rose_macisaac",
+   "name": "Rose MacIsaac",
+   "status": "changed",
+   "base": "cutter",
+   "before": {
+    "structure": {
+     "garment": "apron",
+     "bottom": "trousers",
+     "hat": "none"
+    },
+    "colours": {
+     "outfit": "moss",
+     "shirt": "ochre",
+     "apronCol": "rubber"
+    },
+    "matches": [
+     10,
+     22,
+     25
+    ],
+    "creator": [
+     {
+      "body": "char_build.cutter",
+      "recipe": {
+       "outfit": "moss",
+       "shirt": "ochre",
+       "apronCol": "rubber"
+      }
+     }
+    ]
+   },
+   "after": {
+    "structure": {
+     "garment": "pinafore",
+     "bottom": "-",
+     "hat": "none"
+    },
+    "colours": {
+     "outfit": "wine",
+     "shirt": "cream"
+    },
+    "hair": null,
+    "matches": [],
+    "creator": []
+   },
+   "build": {
+    "id": "char_build.rose_macisaac",
+    "guid": "495694a4be38127d650d40adadeec56c",
+    "asset": "Assets/_Project/Data/Characters/VillagerBuilds/RoseMacIsaacBuild.asset",
+    "wired": null,
+    "owed": [
+     "CharacterBuildsBuilder.CastMapping owns RoseMacIsaac.Build: map it to this build"
+    ]
+   }
+  },
+  {
+   "n": 7,
+   "key": "marguerite_leblanc",
+   "name": "Marguerite LeBlanc",
+   "status": "changed",
+   "base": "packer",
+   "before": {
+    "structure": {
+     "garment": "apron",
+     "bottom": "trousers",
+     "hat": "kerchief"
+    },
+    "colours": {
+     "outfit": "slate",
+     "shirt": "white",
+     "hatCol": "teal",
+     "apronCol": "canvas"
+    },
+    "matches": [
+     12,
+     17,
+     20,
+     27
+    ],
+    "creator": [
+     {
+      "body": "char_build.packer",
+      "recipe": {
+       "outfit": "slate",
+       "shirt": "white",
+       "hatCol": "teal",
+       "apronCol": "canvas"
+      }
+     }
+    ]
+   },
+   "after": {
+    "structure": {
+     "garment": "apron",
+     "bottom": "longskirt",
+     "hat": "kerchief"
+    },
+    "colours": {
+     "outfit": "plum",
+     "shirt": "cream",
+     "hatCol": "oat",
+     "apronCol": "white"
+    },
+    "hair": null,
+    "matches": [],
+    "creator": []
+   },
+   "build": {
+    "id": "char_build.marguerite_leblanc",
+    "guid": "b082a965adfac82d018a8e1447278354",
+    "asset": "Assets/_Project/Data/Characters/VillagerBuilds/MargueriteLeBlancBuild.asset",
+    "wired": null,
+    "owed": [
+     "CharacterBuildsBuilder.CastMapping owns MargueriteLeBlanc.Build: map it to this build"
+    ]
+   }
+  },
+  {
+   "n": 8,
+   "key": "eileen_doiron",
+   "name": "Eileen Doiron",
+   "status": "changed",
+   "base": "nan",
+   "before": {
+    "structure": {
+     "garment": "skirt",
+     "bottom": "-",
+     "hat": "kerchief"
+    },
+    "colours": {
+     "outfit": "slate",
+     "shirt": "cream",
+     "hatCol": "rust"
+    },
+    "matches": [
+     28
+    ],
+    "creator": [
+     {
+      "body": "char_build.nan",
+      "recipe": {
+       "outfit": "slate",
+       "shirt": "cream",
+       "hatCol": "rust"
+      }
+     }
+    ]
+   },
+   "after": {
+    "structure": {
+     "garment": "skirt",
+     "bottom": "-",
+     "hat": "beret"
+    },
+    "colours": {
+     "outfit": "moss",
+     "shirt": "white",
+     "hatCol": "navy"
+    },
+    "hair": null,
+    "matches": [],
+    "creator": []
+   },
+   "build": {
+    "id": "char_build.eileen_doiron",
+    "guid": "dca809d177fbc094c4420f625684635e",
+    "asset": "Assets/_Project/Data/Characters/VillagerBuilds/EileenDoironBuild.asset",
+    "wired": null,
+    "owed": [
+     "CharacterBuildsBuilder.CastMapping owns EileenDoiron.Build: map it to this build"
+    ]
+   }
+  },
+  {
+   "n": 9,
+   "key": "junior_poirier",
+   "name": "Junior Poirier",
+   "status": "changed",
+   "base": "hand",
+   "before": {
+    "structure": {
+     "garment": "workshirt",
+     "bottom": "trousers",
+     "hat": "ballcap"
+    },
+    "colours": {
+     "outfit": "slate",
+     "shirt": "ochre",
+     "hatCol": "navy"
+    },
+    "matches": [
+     13,
+     29
+    ],
+    "creator": [
+     {
+      "body": "char_build.hand",
+      "recipe": {
+       "outfit": "slate",
+       "shirt": "ochre",
+       "hatCol": "navy"
+      }
+     }
+    ]
+   },
+   "after": {
+    "structure": {
+     "garment": "waders",
+     "bottom": "-",
+     "hat": "watchcap"
+    },
+    "colours": {
+     "outfit": "khaki",
+     "shirt": "red",
+     "hatCol": "char"
+    },
+    "hair": null,
+    "matches": [],
+    "creator": []
+   },
+   "build": {
+    "id": "char_build.junior_poirier",
+    "guid": "25477ee82e2b2584c8f8649fc9814a3a",
+    "asset": "Assets/_Project/Data/Characters/VillagerBuilds/JuniorPoirierBuild.asset",
+    "wired": null,
+    "owed": [
+     "CharacterBuildsBuilder.CastMapping owns JuniorPoirier.Build: map it to this build"
+    ]
+   }
+  },
+  {
+   "n": 10,
+   "key": "monique_landry",
+   "name": "Monique Landry",
+   "status": "new",
+   "base": "cutter",
+   "before": {
+    "structure": {
+     "garment": "apron",
+     "bottom": "trousers",
+     "hat": "none"
+    },
+    "colours": {
+     "outfit": "moss",
+     "shirt": "ochre",
+     "apronCol": "rubber"
+    },
+    "matches": [
+     6,
+     22,
+     25
+    ],
+    "creator": [
+     {
+      "body": "char_build.cutter",
+      "recipe": {
+       "outfit": "moss",
+       "shirt": "ochre",
+       "apronCol": "rubber"
+      }
+     }
+    ]
+   },
+   "after": {
+    "structure": {
+     "garment": "oilskins",
+     "bottom": "-",
+     "hat": "watchcap"
+    },
+    "colours": {
+     "outfit": "orange",
+     "shirt": "navy",
+     "hatCol": "teal"
+    },
+    "hair": null,
+    "matches": [],
+    "creator": []
+   },
+   "build": {
+    "id": "char_build.monique_landry",
+    "guid": "02c41a1a1aa3809475db01b599982932",
+    "asset": "Assets/_Project/Data/Characters/VillagerBuilds/MoniqueLandryBuild.asset",
+    "wired": "Assets/_Project/Data/NPCs/MoniqueLandry.asset",
+    "owed": []
+   }
+  },
+  {
+   "n": 11,
+   "key": "angus_gillis",
+   "name": "Angus Gillis",
+   "status": "new",
+   "base": "fisher",
+   "before": {
+    "structure": {
+     "garment": "overalls",
+     "bottom": "-",
+     "hat": "none"
+    },
+    "colours": {
+     "outfit": "teal",
+     "shirt": "white"
+    },
+    "matches": [
+     16,
+     21,
+     30
+    ],
+    "creator": [
+     {
+      "body": "char_build.fisher",
+      "recipe": {
+       "outfit": "teal",
+       "shirt": "white"
+      }
+     },
+     {
+      "starter": "outfit.harbour_teal",
+      "distances": {
+       "outfit": 0,
+       "shirt": 0
+      }
+     }
+    ]
+   },
+   "after": {
+    "structure": {
+     "garment": "lifevest",
+     "bottom": "trousers",
+     "hat": "watchcap"
+    },
+    "colours": {
+     "outfit": "denim",
+     "shirt": "slate",
+     "hatCol": "rust",
+     "apronCol": "yellow"
+    },
+    "hair": "ginger",
+    "matches": [],
+    "creator": []
+   },
+   "build": {
+    "id": "char_build.angus_gillis",
+    "guid": "e4d2d52169a974e369df5a9a72f1e215",
+    "asset": "Assets/_Project/Data/Characters/VillagerBuilds/AngusGillisBuild.asset",
+    "wired": "Assets/_Project/Data/NPCs/AngusGillis.asset",
+    "owed": []
+   }
+  },
+  {
+   "n": 12,
+   "key": "theresa_gillis",
+   "name": "Theresa Gillis",
+   "status": "changed",
+   "base": "packer",
+   "before": {
+    "structure": {
+     "garment": "apron",
+     "bottom": "trousers",
+     "hat": "kerchief"
+    },
+    "colours": {
+     "outfit": "slate",
+     "shirt": "white",
+     "hatCol": "teal",
+     "apronCol": "canvas"
+    },
+    "matches": [
+     7,
+     17,
+     20,
+     27
+    ],
+    "creator": [
+     {
+      "body": "char_build.packer",
+      "recipe": {
+       "outfit": "slate",
+       "shirt": "white",
+       "hatCol": "teal",
+       "apronCol": "canvas"
+      }
+     }
+    ]
+   },
+   "after": {
+    "structure": {
+     "garment": "coveralls",
+     "bottom": "-",
+     "hat": "kerchief"
+    },
+    "colours": {
+     "outfit": "sky",
+     "hatCol": "white"
+    },
+    "hair": null,
+    "matches": [],
+    "creator": []
+   },
+   "build": {
+    "id": "char_build.theresa_gillis",
+    "guid": "3d3d04820bc7285f12e8d5ee7a9d58ba",
+    "asset": "Assets/_Project/Data/Characters/VillagerBuilds/TheresaGillisBuild.asset",
+    "wired": "Assets/_Project/Data/NPCs/TheresaGillis.asset",
+    "owed": []
+   }
+  },
+  {
+   "n": 13,
+   "key": "dougie_macneil",
+   "name": "Dougie MacNeil",
+   "status": "changed",
+   "base": "hand",
+   "before": {
+    "structure": {
+     "garment": "workshirt",
+     "bottom": "trousers",
+     "hat": "ballcap"
+    },
+    "colours": {
+     "outfit": "slate",
+     "shirt": "ochre",
+     "hatCol": "navy"
+    },
+    "matches": [
+     9,
+     29
+    ],
+    "creator": [
+     {
+      "body": "char_build.hand",
+      "recipe": {
+       "outfit": "slate",
+       "shirt": "ochre",
+       "hatCol": "navy"
+      }
+     }
+    ]
+   },
+   "after": {
+    "structure": {
+     "garment": "apron",
+     "bottom": "trousers",
+     "hat": "ballcap"
+    },
+    "colours": {
+     "outfit": "char",
+     "shirt": "red",
+     "hatCol": "teal",
+     "apronCol": "orange"
+    },
+    "hair": null,
+    "matches": [],
+    "creator": []
+   },
+   "build": {
+    "id": "char_build.dougie_macneil",
+    "guid": "1206412225382928fa93eff8cf11fb42",
+    "asset": "Assets/_Project/Data/Characters/VillagerBuilds/DougieMacNeilBuild.asset",
+    "wired": "Assets/_Project/Data/NPCs/DougieMacNeil.asset",
+    "owed": []
+   }
+  },
+  {
+   "n": 14,
+   "key": "rene_chiasson",
+   "name": "Rene Chiasson",
+   "status": "changed",
+   "base": "deckboss",
+   "before": {
+    "structure": {
+     "garment": "vest",
+     "bottom": "trousers",
+     "hat": "flatcap"
+    },
+    "colours": {
+     "outfit": "navy",
+     "shirt": "slate",
+     "hatCol": "char"
+    },
+    "matches": [
+     19,
+     26
+    ],
+    "creator": [
+     {
+      "body": "char_build.deckboss",
+      "recipe": {
+       "outfit": "navy",
+       "shirt": "slate",
+       "hatCol": "char"
+      }
+     }
+    ]
+   },
+   "after": {
+    "structure": {
+     "garment": "breton",
+     "bottom": "trousers",
+     "hat": "flatcap"
+    },
+    "colours": {
+     "outfit": "navy",
+     "shirt": "cream",
+     "hatCol": "char",
+     "apronCol": "red"
+    },
+    "hair": null,
+    "matches": [],
+    "creator": []
+   },
+   "build": {
+    "id": "char_build.rene_chiasson",
+    "guid": "e1be8b2d84429f9277bc8d337067f57c",
+    "asset": "Assets/_Project/Data/Characters/VillagerBuilds/ReneChiassonBuild.asset",
+    "wired": "Assets/_Project/Data/NPCs/ReneChiasson.asset",
+    "owed": []
+   }
+  },
+  {
+   "n": 15,
+   "key": "paul_landry",
+   "name": "Paul Landry",
+   "status": "changed",
+   "base": "skipper",
+   "before": {
+    "structure": {
+     "garment": "oilskins",
+     "bottom": "-",
+     "hat": "souwester"
+    },
+    "colours": {
+     "outfit": "oil",
+     "shirt": "navy",
+     "hatCol": "oil"
+    },
+    "matches": [
+     3,
+     24
+    ],
+    "creator": [
+     {
+      "body": "char_build.skipper",
+      "recipe": {
+       "outfit": "oil",
+       "shirt": "navy",
+       "hatCol": "oil"
+      }
+     }
+    ]
+   },
+   "after": {
+    "structure": {
+     "garment": "workshirt",
+     "bottom": "trousers",
+     "hat": "flatcap"
+    },
+    "colours": {
+     "outfit": "khaki",
+     "shirt": "sky",
+     "hatCol": "oat"
+    },
+    "hair": null,
+    "matches": [],
+    "creator": []
+   },
+   "build": {
+    "id": "char_build.paul_landry",
+    "guid": "1716971338a28df5c7d7c88ea81e98bd",
+    "asset": "Assets/_Project/Data/Characters/VillagerBuilds/PaulLandryBuild.asset",
+    "wired": "Assets/_Project/Data/NPCs/PaulLandry.asset",
+    "owed": []
+   }
+  },
+  {
+   "n": 16,
+   "key": "alban_doucet",
+   "name": "Alban Doucet",
+   "status": "changed",
+   "base": "fisher",
+   "before": {
+    "structure": {
+     "garment": "overalls",
+     "bottom": "-",
+     "hat": "none"
+    },
+    "colours": {
+     "outfit": "teal",
+     "shirt": "white"
+    },
+    "matches": [
+     11,
+     21,
+     30
+    ],
+    "creator": [
+     {
+      "body": "char_build.fisher",
+      "recipe": {
+       "outfit": "teal",
+       "shirt": "white"
+      }
+     },
+     {
+      "starter": "outfit.harbour_teal",
+      "distances": {
+       "outfit": 0,
+       "shirt": 0
+      }
+     }
+    ]
+   },
+   "after": {
+    "structure": {
+     "garment": "greatcoat",
+     "bottom": "-",
+     "hat": "watchcap"
+    },
+    "colours": {
+     "outfit": "navy",
+     "shirt": "white",
+     "hatCol": "black",
+     "apronCol": "red"
+    },
+    "hair": "salt",
+    "matches": [],
+    "creator": []
+   },
+   "build": {
+    "id": "char_build.alban_doucet",
+    "guid": "e9947671edf61bb2afb6284eebb90dbd",
+    "asset": "Assets/_Project/Data/Characters/VillagerBuilds/AlbanDoucetBuild.asset",
+    "wired": "Assets/_Project/Data/NPCs/AlbanDoucet.asset",
+    "owed": []
+   }
+  },
+  {
+   "n": 17,
+   "key": "odile_marchand",
+   "name": "Odile Marchand",
+   "status": "changed",
+   "base": "packer",
+   "before": {
+    "structure": {
+     "garment": "apron",
+     "bottom": "trousers",
+     "hat": "kerchief"
+    },
+    "colours": {
+     "outfit": "slate",
+     "shirt": "white",
+     "hatCol": "teal",
+     "apronCol": "canvas"
+    },
+    "matches": [
+     7,
+     12,
+     20,
+     27
+    ],
+    "creator": [
+     {
+      "body": "char_build.packer",
+      "recipe": {
+       "outfit": "slate",
+       "shirt": "white",
+       "hatCol": "teal",
+       "apronCol": "canvas"
+      }
+     }
+    ]
+   },
+   "after": {
+    "structure": {
+     "garment": "cardigan",
+     "bottom": "longskirt",
+     "hat": "sunhat"
+    },
+    "colours": {
+     "outfit": "teal",
+     "shirt": "cream",
+     "hatCol": "straw"
+    },
+    "hair": null,
+    "matches": [],
+    "creator": []
+   },
+   "build": {
+    "id": "char_build.odile_marchand",
+    "guid": "d6b2cf7d543ddd36370ac8a1d9c88772",
+    "asset": "Assets/_Project/Data/Characters/VillagerBuilds/OdileMarchandBuild.asset",
+    "wired": "Assets/_Project/Data/NPCs/OdileMarchand.asset",
+    "owed": []
+   }
+  },
+  {
+   "n": 18,
+   "key": "hubert_gaudet",
+   "name": "Hubert Gaudet",
+   "status": "new",
+   "base": "deckboss",
+   "before": null,
+   "after": {
+    "structure": {
+     "garment": "apron",
+     "bottom": "trousers",
+     "hat": "bowler"
+    },
+    "colours": {
+     "outfit": "khaki",
+     "shirt": "white",
+     "hatCol": "black",
+     "apronCol": "black"
+    },
+    "hair": null,
+    "matches": [],
+    "creator": []
+   },
+   "build": {
+    "id": "char_build.hubert_gaudet",
+    "guid": "396d6b5266ba1e5180f88d4d5842f829",
+    "asset": "Assets/_Project/Data/Characters/VillagerBuilds/HubertGaudetBuild.asset",
+    "wired": null,
+    "owed": [
+     "no NpcDef yet: add the NPC row with Build = char_build.hubert_gaudet"
+    ]
+   }
+  },
+  {
+   "n": 19,
+   "key": "wendell_arsenault",
+   "name": "Wendell Arsenault",
+   "status": "changed",
+   "base": "deckboss",
+   "before": {
+    "structure": {
+     "garment": "vest",
+     "bottom": "trousers",
+     "hat": "flatcap"
+    },
+    "colours": {
+     "outfit": "navy",
+     "shirt": "slate",
+     "hatCol": "char"
+    },
+    "matches": [
+     14,
+     26
+    ],
+    "creator": [
+     {
+      "body": "char_build.deckboss",
+      "recipe": {
+       "outfit": "navy",
+       "shirt": "slate",
+       "hatCol": "char"
+      }
+     }
+    ]
+   },
+   "after": {
+    "structure": {
+     "garment": "peacoat",
+     "bottom": "trousers",
+     "hat": "flatcap"
+    },
+    "colours": {
+     "outfit": "char",
+     "shirt": "white",
+     "hatCol": "rust"
+    },
+    "hair": null,
+    "matches": [],
+    "creator": []
+   },
+   "build": {
+    "id": "char_build.wendell_arsenault",
+    "guid": "e4316aa44b76f585d5c03549d3fbc7da",
+    "asset": "Assets/_Project/Data/Characters/VillagerBuilds/WendellArsenaultBuild.asset",
+    "wired": null,
+    "owed": [
+     "CharacterBuildsBuilder.CastMapping owns WendellArsenault.Build: map it to this build"
+    ]
+   }
+  },
+  {
+   "n": 20,
+   "key": "claudette_boudreau",
+   "name": "Claudette Boudreau",
+   "status": "changed",
+   "base": "packer",
+   "before": {
+    "structure": {
+     "garment": "apron",
+     "bottom": "trousers",
+     "hat": "kerchief"
+    },
+    "colours": {
+     "outfit": "slate",
+     "shirt": "white",
+     "hatCol": "teal",
+     "apronCol": "canvas"
+    },
+    "matches": [
+     7,
+     12,
+     17,
+     27
+    ],
+    "creator": [
+     {
+      "body": "char_build.packer",
+      "recipe": {
+       "outfit": "slate",
+       "shirt": "white",
+       "hatCol": "teal",
+       "apronCol": "canvas"
+      }
+     }
+    ]
+   },
+   "after": {
+    "structure": {
+     "garment": "vest",
+     "bottom": "skirt",
+     "hat": "none"
+    },
+    "colours": {
+     "outfit": "moss",
+     "shirt": "white"
+    },
+    "hair": null,
+    "matches": [],
+    "creator": []
+   },
+   "build": {
+    "id": "char_build.claudette_boudreau",
+    "guid": "3a7a94e3856b1a7f610fcb33df1575b7",
+    "asset": "Assets/_Project/Data/Characters/VillagerBuilds/ClaudetteBoudreauBuild.asset",
+    "wired": null,
+    "owed": [
+     "CharacterBuildsBuilder.CastMapping owns ClaudetteBoudreau.Build: map it to this build"
+    ]
+   }
+  },
+  {
+   "n": 21,
+   "key": "lionel_cormier",
+   "name": "Lionel Cormier",
+   "status": "changed",
+   "base": "fisher",
+   "before": {
+    "structure": {
+     "garment": "overalls",
+     "bottom": "-",
+     "hat": "none"
+    },
+    "colours": {
+     "outfit": "teal",
+     "shirt": "white"
+    },
+    "matches": [
+     11,
+     16,
+     30
+    ],
+    "creator": [
+     {
+      "body": "char_build.fisher",
+      "recipe": {
+       "outfit": "teal",
+       "shirt": "white"
+      }
+     },
+     {
+      "starter": "outfit.harbour_teal",
+      "distances": {
+       "outfit": 0,
+       "shirt": 0
+      }
+     }
+    ]
+   },
+   "after": {
+    "structure": {
+     "garment": "coveralls",
+     "bottom": "-",
+     "hat": "ballcap"
+    },
+    "colours": {
+     "outfit": "slate",
+     "hatCol": "rust"
+    },
+    "hair": "brown",
+    "matches": [],
+    "creator": []
+   },
+   "build": {
+    "id": "char_build.lionel_cormier",
+    "guid": "903bef5b6f7a55c39ff112b938fff2fd",
+    "asset": "Assets/_Project/Data/Characters/VillagerBuilds/LionelCormierBuild.asset",
+    "wired": "Assets/_Project/Data/NPCs/LionelCormier.asset",
+    "owed": []
+   }
+  },
+  {
+   "n": 22,
+   "key": "bernadette_pitre",
+   "name": "Bernadette Pitre",
+   "status": "changed",
+   "base": "cutter",
+   "before": {
+    "structure": {
+     "garment": "apron",
+     "bottom": "trousers",
+     "hat": "none"
+    },
+    "colours": {
+     "outfit": "moss",
+     "shirt": "ochre",
+     "apronCol": "rubber"
+    },
+    "matches": [
+     6,
+     10,
+     25
+    ],
+    "creator": [
+     {
+      "body": "char_build.cutter",
+      "recipe": {
+       "outfit": "moss",
+       "shirt": "ochre",
+       "apronCol": "rubber"
+      }
+     }
+    ]
+   },
+   "after": {
+    "structure": {
+     "garment": "longsleeve",
+     "bottom": "trousers",
+     "hat": "bucket"
+    },
+    "colours": {
+     "outfit": "denim",
+     "shirt": "ochre",
+     "hatCol": "navy"
+    },
+    "hair": null,
+    "matches": [],
+    "creator": []
+   },
+   "build": {
+    "id": "char_build.bernadette_pitre",
+    "guid": "7902c455c5619aa1b377dc9898a02ba5",
+    "asset": "Assets/_Project/Data/Characters/VillagerBuilds/BernadettePitreBuild.asset",
+    "wired": "Assets/_Project/Data/NPCs/BernadettePitre.asset",
+    "owed": []
+   }
+  },
+  {
+   "n": 23,
+   "key": "nmc_retired_fisher",
+   "name": "Retired fisher (selling his licence)",
+   "status": "new",
+   "base": "skipper",
+   "before": null,
+   "after": {
+    "structure": {
+     "garment": "cardigan",
+     "bottom": "trousers",
+     "hat": "flatcap"
+    },
+    "colours": {
+     "outfit": "moss",
+     "shirt": "cream",
+     "hatCol": "navy"
+    },
+    "hair": null,
+    "matches": [],
+    "creator": []
+   },
+   "build": {
+    "id": "char_build.nmc_retired_fisher",
+    "guid": "38d2e8f5689181f1d0c6fa2063ee47da",
+    "asset": "Assets/_Project/Data/Characters/VillagerBuilds/NmcRetiredFisherBuild.asset",
+    "wired": null,
+    "owed": [
+     "no NpcDef yet: add the NPC row with Build = char_build.nmc_retired_fisher"
+    ]
+   }
+  },
+  {
+   "n": 24,
+   "key": "leo_arsenault",
+   "name": "Leo Arsenault",
+   "status": "new",
+   "base": "skipper",
+   "before": {
+    "structure": {
+     "garment": "oilskins",
+     "bottom": "-",
+     "hat": "souwester"
+    },
+    "colours": {
+     "outfit": "oil",
+     "shirt": "navy",
+     "hatCol": "oil"
+    },
+    "matches": [
+     3,
+     15
+    ],
+    "creator": [
+     {
+      "body": "char_build.skipper",
+      "recipe": {
+       "outfit": "oil",
+       "shirt": "navy",
+       "hatCol": "oil"
+      }
+     }
+    ]
+   },
+   "after": {
+    "structure": {
+     "garment": "oilskins",
+     "bottom": "-",
+     "hat": "ballcap"
+    },
+    "colours": {
+     "outfit": "navy",
+     "shirt": "red",
+     "hatCol": "rust"
+    },
+    "hair": null,
+    "matches": [],
+    "creator": []
+   },
+   "build": {
+    "id": "char_build.leo_arsenault",
+    "guid": "2403faef7f98b60208d4a13315a21efa",
+    "asset": "Assets/_Project/Data/Characters/VillagerBuilds/LeoArsenaultBuild.asset",
+    "wired": null,
+    "owed": [
+     "ArsenaultLeo.Skipper is a CharacterVisualDef: point it at this outfit's visual after the bake"
+    ]
+   }
+  },
+  {
+   "n": 25,
+   "key": "yvette_doiron",
+   "name": "Yvette Doiron",
+   "status": "new",
+   "base": "cutter",
+   "before": {
+    "structure": {
+     "garment": "apron",
+     "bottom": "trousers",
+     "hat": "none"
+    },
+    "colours": {
+     "outfit": "moss",
+     "shirt": "ochre",
+     "apronCol": "rubber"
+    },
+    "matches": [
+     6,
+     10,
+     22
+    ],
+    "creator": [
+     {
+      "body": "char_build.cutter",
+      "recipe": {
+       "outfit": "moss",
+       "shirt": "ochre",
+       "apronCol": "rubber"
+      }
+     }
+    ]
+   },
+   "after": {
+    "structure": {
+     "garment": "overalls",
+     "bottom": "-",
+     "hat": "watchcap"
+    },
+    "colours": {
+     "outfit": "oil",
+     "shirt": "red",
+     "hatCol": "navy"
+    },
+    "hair": null,
+    "matches": [],
+    "creator": []
+   },
+   "build": {
+    "id": "char_build.yvette_doiron",
+    "guid": "8b6a36ae33c5979d3b3fc1f4d7c5d9f7",
+    "asset": "Assets/_Project/Data/Characters/VillagerBuilds/YvetteDoironBuild.asset",
+    "wired": null,
+    "owed": [
+     "DoironYvette.Skipper is a CharacterVisualDef: point it at this outfit's visual after the bake"
+    ]
+   }
+  },
+  {
+   "n": 26,
+   "key": "marie_gallant",
+   "name": "Marie Gallant",
+   "status": "new",
+   "base": "packer",
+   "before": {
+    "structure": {
+     "garment": "vest",
+     "bottom": "trousers",
+     "hat": "flatcap"
+    },
+    "colours": {
+     "outfit": "navy",
+     "shirt": "slate",
+     "hatCol": "char"
+    },
+    "matches": [
+     14,
+     19
+    ],
+    "creator": [
+     {
+      "body": "char_build.deckboss",
+      "recipe": {
+       "outfit": "navy",
+       "shirt": "slate",
+       "hatCol": "char"
+      }
+     }
+    ]
+   },
+   "after": {
+    "structure": {
+     "garment": "oilskins",
+     "bottom": "-",
+     "hat": "bucket"
+    },
+    "colours": {
+     "outfit": "teal",
+     "shirt": "white",
+     "hatCol": "char"
+    },
+    "hair": null,
+    "matches": [],
+    "creator": []
+   },
+   "build": {
+    "id": "char_build.marie_gallant",
+    "guid": "d1ed618131ab14cbc0a619c6780fd3ab",
+    "asset": "Assets/_Project/Data/Characters/VillagerBuilds/MarieGallantBuild.asset",
+    "wired": null,
+    "owed": [
+     "GallantMarie.Skipper is a CharacterVisualDef: point it at this outfit's visual after the bake"
+    ]
+   }
+  },
+  {
+   "n": 27,
+   "key": "celeste_bernard",
+   "name": "Celeste Bernard",
+   "status": "changed",
+   "base": "packer",
+   "before": {
+    "structure": {
+     "garment": "apron",
+     "bottom": "trousers",
+     "hat": "kerchief"
+    },
+    "colours": {
+     "outfit": "slate",
+     "shirt": "white",
+     "hatCol": "teal",
+     "apronCol": "canvas"
+    },
+    "matches": [
+     7,
+     12,
+     17,
+     20
+    ],
+    "creator": [
+     {
+      "body": "char_build.packer",
+      "recipe": {
+       "outfit": "slate",
+       "shirt": "white",
+       "hatCol": "teal",
+       "apronCol": "canvas"
+      }
+     }
+    ]
+   },
+   "after": {
+    "structure": {
+     "garment": "lifevest",
+     "bottom": "shorts",
+     "hat": "sunhat"
+    },
+    "colours": {
+     "outfit": "khaki",
+     "shirt": "white",
+     "hatCol": "straw",
+     "apronCol": "red"
+    },
+    "hair": null,
+    "matches": [],
+    "creator": []
+   },
+   "build": {
+    "id": "char_build.celeste_bernard",
+    "guid": "e53bde211f4b838500714338fed01504",
+    "asset": "Assets/_Project/Data/Characters/VillagerBuilds/CelesteBernardBuild.asset",
+    "wired": null,
+    "owed": [
+     "BernardCeleste.Skipper is a CharacterVisualDef: point it at this outfit's visual after the bake"
+    ]
+   }
+  },
+  {
+   "n": 28,
+   "key": "alma_boudreau",
+   "name": "Alma Boudreau",
+   "status": "changed",
+   "base": "nan",
+   "before": {
+    "structure": {
+     "garment": "skirt",
+     "bottom": "-",
+     "hat": "kerchief"
+    },
+    "colours": {
+     "outfit": "slate",
+     "shirt": "cream",
+     "hatCol": "rust"
+    },
+    "matches": [
+     8
+    ],
+    "creator": [
+     {
+      "body": "char_build.nan",
+      "recipe": {
+       "outfit": "slate",
+       "shirt": "cream",
+       "hatCol": "rust"
+      }
+     }
+    ]
+   },
+   "after": {
+    "structure": {
+     "garment": "sweater",
+     "bottom": "longskirt",
+     "hat": "kerchief"
+    },
+    "colours": {
+     "outfit": "char",
+     "shirt": "red",
+     "hatCol": "navy"
+    },
+    "hair": null,
+    "matches": [],
+    "creator": []
+   },
+   "build": {
+    "id": "char_build.alma_boudreau",
+    "guid": "3f967c999c95b5e9d5d3d7c5256b6215",
+    "asset": "Assets/_Project/Data/Characters/VillagerBuilds/AlmaBoudreauBuild.asset",
+    "wired": null,
+    "owed": [
+     "BoudreauAlma.Skipper is a CharacterVisualDef: point it at this outfit's visual after the bake"
+    ]
+   }
+  },
+  {
+   "n": 29,
+   "key": "ross_macdonald",
+   "name": "Ross MacDonald",
+   "status": "changed",
+   "base": "hand",
+   "before": {
+    "structure": {
+     "garment": "workshirt",
+     "bottom": "trousers",
+     "hat": "ballcap"
+    },
+    "colours": {
+     "outfit": "slate",
+     "shirt": "ochre",
+     "hatCol": "navy"
+    },
+    "matches": [
+     9,
+     13
+    ],
+    "creator": [
+     {
+      "body": "char_build.hand",
+      "recipe": {
+       "outfit": "slate",
+       "shirt": "ochre",
+       "hatCol": "navy"
+      }
+     }
+    ]
+   },
+   "after": {
+    "structure": {
+     "garment": "hoodie",
+     "bottom": "trousers",
+     "hat": "ballcap"
+    },
+    "colours": {
+     "outfit": "black",
+     "shirt": "moss",
+     "hatCol": "oil"
+    },
+    "hair": null,
+    "matches": [],
+    "creator": []
+   },
+   "build": {
+    "id": "char_build.ross_macdonald",
+    "guid": "96c4d7936d71418c25778a4a18e399b3",
+    "asset": "Assets/_Project/Data/Characters/VillagerBuilds/RossMacDonaldBuild.asset",
+    "wired": null,
+    "owed": [
+     "MacdonaldRoss.Skipper is a CharacterVisualDef: point it at this outfit's visual after the bake"
+    ]
+   }
+  },
+  {
+   "n": 30,
+   "key": "dan_peters",
+   "name": "Dan Peters",
+   "status": "changed",
+   "base": "fisher",
+   "before": {
+    "structure": {
+     "garment": "overalls",
+     "bottom": "-",
+     "hat": "none"
+    },
+    "colours": {
+     "outfit": "teal",
+     "shirt": "white"
+    },
+    "matches": [
+     11,
+     16,
+     21
+    ],
+    "creator": [
+     {
+      "body": "char_build.fisher",
+      "recipe": {
+       "outfit": "teal",
+       "shirt": "white"
+      }
+     },
+     {
+      "starter": "outfit.harbour_teal",
+      "distances": {
+       "outfit": 0,
+       "shirt": 0
+      }
+     }
+    ]
+   },
+   "after": {
+    "structure": {
+     "garment": "tee",
+     "bottom": "cropped",
+     "hat": "bucket"
+    },
+    "colours": {
+     "outfit": "slate",
+     "shirt": "ochre",
+     "hatCol": "oat"
+    },
+    "hair": "black",
+    "matches": [],
+    "creator": []
+   },
+   "build": {
+    "id": "char_build.dan_peters",
+    "guid": "87329a60663f14d13bcc6aed4993c0fd",
+    "asset": "Assets/_Project/Data/Characters/VillagerBuilds/DanPetersBuild.asset",
+    "wired": null,
+    "owed": [
+     "PetersDan.Skipper is a CharacterVisualDef: point it at this outfit's visual after the bake"
+    ]
+   }
+  },
+  {
+   "n": 31,
+   "key": "mara_fenwick",
+   "name": "Mara Fenwick",
+   "status": "proposal",
+   "base": "hand",
+   "before": {
+    "structure": {
+     "garment": "workshirt",
+     "bottom": "trousers",
+     "hat": "ballcap"
+    },
+    "colours": {
+     "outfit": "cream",
+     "shirt": "moss",
+     "hatCol": "oat"
+    },
+    "matches": [],
+    "creator": [
+     {
+      "body": "char_build.hand",
+      "recipe": {
+       "outfit": "cream",
+       "shirt": "moss",
+       "hatCol": "oat"
+      }
+     }
+    ]
+   },
+   "after": {
+    "structure": {
+     "garment": "sweater",
+     "bottom": "trousers",
+     "hat": "none"
+    },
+    "colours": {
+     "outfit": "cream",
+     "shirt": "moss"
+    },
+    "hair": "grey",
+    "matches": [],
+    "creator": []
+   },
+   "build": null
+  },
+  {
+   "n": 32,
+   "key": "tobin_rell",
+   "name": "Tobin Rell",
+   "status": "proposal",
+   "base": "hand",
+   "before": {
+    "structure": {
+     "garment": "workshirt",
+     "bottom": "trousers",
+     "hat": "ballcap"
+    },
+    "colours": {
+     "outfit": "slate",
+     "shirt": "red",
+     "hatCol": "char"
+    },
+    "matches": [],
+    "creator": [
+     {
+      "body": "char_build.hand",
+      "recipe": {
+       "outfit": "slate",
+       "shirt": "red",
+       "hatCol": "char"
+      }
+     }
+    ]
+   },
+   "after": {
+    "structure": {
+     "garment": "tee",
+     "bottom": "trousers",
+     "hat": "none"
+    },
+    "colours": {
+     "outfit": "slate",
+     "shirt": "red"
+    },
+    "hair": "black",
+    "matches": [],
+    "creator": []
+   },
+   "build": null
+  },
+  {
+   "n": 33,
+   "key": "elsi_brindle",
+   "name": "Elsi Brindle",
+   "status": "proposal",
+   "base": "cutter",
+   "before": {
+    "structure": {
+     "garment": "apron",
+     "bottom": "trousers",
+     "hat": "none"
+    },
+    "colours": {
+     "outfit": "char",
+     "shirt": "sky",
+     "apronCol": "rubber"
+    },
+    "matches": [],
+    "creator": [
+     {
+      "body": "char_build.cutter",
+      "recipe": {
+       "outfit": "char",
+       "shirt": "sky",
+       "apronCol": "rubber"
+      }
+     }
+    ]
+   },
+   "after": {
+    "structure": {
+     "garment": "cardigan",
+     "bottom": "trousers",
+     "hat": "none"
+    },
+    "colours": {
+     "outfit": "denim",
+     "shirt": "cream"
+    },
+    "hair": "ginger",
+    "matches": [],
+    "creator": []
+   },
+   "build": null
+  },
+  {
+   "n": 34,
+   "key": "orrin_vale",
+   "name": "Orrin Vale",
+   "status": "proposal",
+   "base": "skipper",
+   "before": {
+    "structure": {
+     "garment": "oilskins",
+     "bottom": "-",
+     "hat": "souwester"
+    },
+    "colours": {
+     "outfit": "navy",
+     "shirt": "navy",
+     "hatCol": "oat"
+    },
+    "matches": [],
+    "creator": [
+     {
+      "body": "char_build.skipper",
+      "recipe": {
+       "outfit": "navy",
+       "shirt": "navy",
+       "hatCol": "oat"
+      }
+     }
+    ]
+   },
+   "after": {
+    "structure": {
+     "garment": "sweater",
+     "bottom": "trousers",
+     "hat": "ballcap"
+    },
+    "colours": {
+     "outfit": "navy",
+     "shirt": "navy",
+     "hatCol": "oat"
+    },
+    "hair": "grey",
+    "matches": [],
+    "creator": []
+   },
+   "build": null
+  },
+  {
+   "n": 35,
+   "key": "nella_tarn",
+   "name": "Nella Tarn",
+   "status": "proposal",
+   "base": "ginny",
+   "before": {
+    "structure": {
+     "garment": "overalls",
+     "bottom": "-",
+     "hat": "hood"
+    },
+    "colours": {
+     "outfit": "plum",
+     "shirt": "cream",
+     "hatCol": "char"
+    },
+    "matches": [],
+    "creator": [
+     {
+      "body": "char_build.ginny",
+      "recipe": {
+       "outfit": "plum",
+       "shirt": "cream",
+       "hatCol": "char"
+      }
+     }
+    ]
+   },
+   "after": {
+    "structure": {
+     "garment": "peacoat",
+     "bottom": "trousers",
+     "hat": "none"
+    },
+    "colours": {
+     "outfit": "plum",
+     "shirt": "cream"
+    },
+    "hair": "black",
+    "matches": [],
+    "creator": []
+   },
+   "build": null
+  },
+  {
+   "n": 36,
+   "key": "vey_corren",
+   "name": "Vey Corren",
+   "status": "proposal",
+   "base": "hand",
+   "before": {
+    "structure": {
+     "garment": "workshirt",
+     "bottom": "trousers",
+     "hat": "ballcap"
+    },
+    "colours": {
+     "outfit": "char",
+     "shirt": "moss",
+     "hatCol": "char"
+    },
+    "matches": [],
+    "creator": [
+     {
+      "body": "char_build.hand",
+      "recipe": {
+       "outfit": "char",
+       "shirt": "moss",
+       "hatCol": "char"
+      }
+     }
+    ]
+   },
+   "after": {
+    "structure": {
+     "garment": "tee",
+     "bottom": "trousers",
+     "hat": "none"
+    },
+    "colours": {
+     "outfit": "char",
+     "shirt": "moss"
+    },
+    "hair": "black",
+    "matches": [],
+    "creator": []
+   },
+   "build": null
+  },
+  {
+   "n": 37,
+   "key": "ione_merrow",
+   "name": "Ione Merrow",
+   "status": "proposal",
+   "base": "nan",
+   "before": {
+    "structure": {
+     "garment": "skirt",
+     "bottom": "-",
+     "hat": "kerchief"
+    },
+    "colours": {
+     "outfit": "khaki",
+     "shirt": "ochre",
+     "hatCol": "oat"
+    },
+    "matches": [],
+    "creator": [
+     {
+      "body": "char_build.nan",
+      "recipe": {
+       "outfit": "khaki",
+       "shirt": "ochre",
+       "hatCol": "oat"
+      }
+     }
+    ]
+   },
+   "after": {
+    "structure": {
+     "garment": "cardigan",
+     "bottom": "trousers",
+     "hat": "none"
+    },
+    "colours": {
+     "outfit": "oil",
+     "shirt": "white"
+    },
+    "hair": "white",
+    "matches": [],
+    "creator": []
+   },
+   "build": null
+  },
+  {
+   "n": 38,
+   "key": "pell_wickett",
+   "name": "Pell Wickett",
+   "status": "proposal",
+   "base": "hand",
+   "before": {
+    "structure": {
+     "garment": "workshirt",
+     "bottom": "trousers",
+     "hat": "ballcap"
+    },
+    "colours": {
+     "outfit": "cream",
+     "shirt": "cream",
+     "hatCol": "navy"
+    },
+    "matches": [],
+    "creator": [
+     {
+      "body": "char_build.hand",
+      "recipe": {
+       "outfit": "cream",
+       "shirt": "cream",
+       "hatCol": "navy"
+      }
+     }
+    ]
+   },
+   "after": {
+    "structure": {
+     "garment": "sweater",
+     "bottom": "trousers",
+     "hat": "ballcap"
+    },
+    "colours": {
+     "outfit": "cream",
+     "shirt": "cream",
+     "hatCol": "navy"
+    },
+    "hair": "sand",
+    "matches": [],
+    "creator": []
+   },
+   "build": null
+  }
+ ],
+ "pairsBefore": [
+  {
+   "a": "hector_bernard",
+   "b": "paul_landry",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0,
+    "hatCol": 0
+   }
+  },
+  {
+   "a": "hector_bernard",
+   "b": "leo_arsenault",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0,
+    "hatCol": 0
+   }
+  },
+  {
+   "a": "rose_macisaac",
+   "b": "monique_landry",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0,
+    "apronCol": 0
+   }
+  },
+  {
+   "a": "rose_macisaac",
+   "b": "bernadette_pitre",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0,
+    "apronCol": 0
+   }
+  },
+  {
+   "a": "rose_macisaac",
+   "b": "yvette_doiron",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0,
+    "apronCol": 0
+   }
+  },
+  {
+   "a": "marguerite_leblanc",
+   "b": "theresa_gillis",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0,
+    "hatCol": 0,
+    "apronCol": 0
+   }
+  },
+  {
+   "a": "marguerite_leblanc",
+   "b": "odile_marchand",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0,
+    "hatCol": 0,
+    "apronCol": 0
+   }
+  },
+  {
+   "a": "marguerite_leblanc",
+   "b": "claudette_boudreau",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0,
+    "hatCol": 0,
+    "apronCol": 0
+   }
+  },
+  {
+   "a": "marguerite_leblanc",
+   "b": "celeste_bernard",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0,
+    "hatCol": 0,
+    "apronCol": 0
+   }
+  },
+  {
+   "a": "eileen_doiron",
+   "b": "alma_boudreau",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0,
+    "hatCol": 0
+   }
+  },
+  {
+   "a": "junior_poirier",
+   "b": "dougie_macneil",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0,
+    "hatCol": 0
+   }
+  },
+  {
+   "a": "junior_poirier",
+   "b": "ross_macdonald",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0,
+    "hatCol": 0
+   }
+  },
+  {
+   "a": "monique_landry",
+   "b": "bernadette_pitre",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0,
+    "apronCol": 0
+   }
+  },
+  {
+   "a": "monique_landry",
+   "b": "yvette_doiron",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0,
+    "apronCol": 0
+   }
+  },
+  {
+   "a": "angus_gillis",
+   "b": "alban_doucet",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0
+   }
+  },
+  {
+   "a": "angus_gillis",
+   "b": "lionel_cormier",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0
+   }
+  },
+  {
+   "a": "angus_gillis",
+   "b": "dan_peters",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0
+   }
+  },
+  {
+   "a": "theresa_gillis",
+   "b": "odile_marchand",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0,
+    "hatCol": 0,
+    "apronCol": 0
+   }
+  },
+  {
+   "a": "theresa_gillis",
+   "b": "claudette_boudreau",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0,
+    "hatCol": 0,
+    "apronCol": 0
+   }
+  },
+  {
+   "a": "theresa_gillis",
+   "b": "celeste_bernard",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0,
+    "hatCol": 0,
+    "apronCol": 0
+   }
+  },
+  {
+   "a": "dougie_macneil",
+   "b": "ross_macdonald",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0,
+    "hatCol": 0
+   }
+  },
+  {
+   "a": "rene_chiasson",
+   "b": "wendell_arsenault",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0,
+    "hatCol": 0
+   }
+  },
+  {
+   "a": "rene_chiasson",
+   "b": "marie_gallant",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0,
+    "hatCol": 0
+   }
+  },
+  {
+   "a": "paul_landry",
+   "b": "leo_arsenault",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0,
+    "hatCol": 0
+   }
+  },
+  {
+   "a": "alban_doucet",
+   "b": "lionel_cormier",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0
+   }
+  },
+  {
+   "a": "alban_doucet",
+   "b": "dan_peters",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0
+   }
+  },
+  {
+   "a": "odile_marchand",
+   "b": "claudette_boudreau",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0,
+    "hatCol": 0,
+    "apronCol": 0
+   }
+  },
+  {
+   "a": "odile_marchand",
+   "b": "celeste_bernard",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0,
+    "hatCol": 0,
+    "apronCol": 0
+   }
+  },
+  {
+   "a": "wendell_arsenault",
+   "b": "marie_gallant",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0,
+    "hatCol": 0
+   }
+  },
+  {
+   "a": "claudette_boudreau",
+   "b": "celeste_bernard",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0,
+    "hatCol": 0,
+    "apronCol": 0
+   }
+  },
+  {
+   "a": "lionel_cormier",
+   "b": "dan_peters",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0
+   }
+  },
+  {
+   "a": "bernadette_pitre",
+   "b": "yvette_doiron",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0,
+    "apronCol": 0
+   }
+  }
+ ],
+ "pairsAfter": [],
+ "watch": [
+  {
+   "a": "basil",
+   "b": "pell_wickett",
+   "axis": "shirt",
+   "deltaE": 0
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+'use strict';
+/* cast.cjs: every character, before (as the repository dresses them today) and after (outfits.json), as full rig builds, with
+   what the near rule compares: the STRUCTURE (garment, its bottom when it takes one, hat) and the COLOUR of every garment axis
+   that shows on the front view. Plus the creator's offer in the same terms. Pure: reads the repo and the rig, writes nothing. */
+const fs = require('fs'), path = require('path');
+const RIG = require('./rig.cjs'), REPO = require('./repo.cjs'), COL = require('./colour.cjs'), IDS = require('./ids.cjs');
+
+const KIT = path.resolve(__dirname, '..');
+const DESIGN = JSON.parse(fs.readFileSync(path.join(KIT, 'outfits.json'), 'utf8'));
+const GARMENT_AXES = ['outfit', 'shirt', 'hatCol', 'apronCol'];
+/* which rig materials paint which colour axis (CharacterIso10's paint roles) */
+const MAT_AXIS = { over: 'outfit', overD: 'outfit', overL: 'outfit', shirt: 'shirt', shirtD: 'shirt', hat: 'hatCol', hatL: 'hatCol', hatD: 'hatCol', apron: 'apronCol', apronD: 'apronCol' };
+
+function structureOf(C, b) { return { garment: b.garment, bottom: RIG.isTop(C, b.garment) ? b.bottom : '-', hat: b.hat }; }
+const structKey = (s) => s.garment + '/' + s.bottom + '/' + s.hat;
+
+function shown(R) {
+  const n = {}; for (let i = 0; i < R.W * R.H; i++) { if (!R.rgba[i * 4 + 3]) continue; const ax = MAT_AXIS[R.mats[R.mat[i]]]; if (ax) n[ax] = (n[ax] || 0) + 1; }
+  return n;
+}
+function describe(C, build) {
+  const R = RIG.front(C, build), px = shown(R), axes = GARMENT_AXES.filter((a) => px[a] > 0);
+  return { build, render: R, structure: structureOf(C, build), axes, px, colours: Object.fromEntries(axes.map((a) => [a, build[a]])) };
+}
+
+/* the near rule, in one place */
+function compare(C, A, B) {
+  if (structKey(A.structure) !== structKey(B.structure)) return { near: false, sameStructure: false };
+  const axes = [...new Set(A.axes.concat(B.axes))], d = {};
+  for (const ax of axes) d[ax] = +COL.rampDistance(C, ax, A.build[ax], B.build[ax]).toFixed(1);
+  const near = axes.every((ax) => d[ax] <= DESIGN.nearDeltaE), exact = axes.every((ax) => d[ax] === 0);
+  return { near, exact, sameStructure: true, distances: d };
+}
+
+function load() {
+  const { C } = RIG.load();
+  const builds = REPO.builds(), visuals = REPO.visuals(), npcs = REPO.npcs(), owners = REPO.owners(), outfits = REPO.castOutfits();
+  const creator = REPO.creator(builds), bb = REPO.buildsBuilder();
+  const rigFor = (preset, colours) => {
+    if (outfits[preset]) return RIG.buildOf(C, outfits[preset].base, Object.assign({}, outfits[preset].changes, colours));
+    return RIG.buildOf(C, preset, colours);
+  };
+  const people = DESIGN.characters.map((d) => {
+    let before = null, now = null;
+    if (d.source.npc) {
+      const n = npcs.find((x) => x.asset === d.source.npc); if (!n) throw new Error('cast.cjs: no NPC asset ' + d.source.npc);
+      /* 'was' records the build the NPC wore on main. Once data.cjs points the NPC at its own build (which lives outside
+         Data/Characters/Builds), the original look is still read from that recorded build, so the audit's 'before' holds. */
+      const own = n.build === IDS.buildGuid(d.key), b = own ? Object.values(builds).find((x) => x.id === d.was) : builds[n.build];
+      if (!b) throw new Error('cast.cjs: ' + n.asset + (own ? ' records no original build ("was")' : ' has no build'));
+      if (!own && d.was && b.id !== d.was) throw new Error('cast.cjs: ' + n.asset + ' wears ' + b.id + ', outfits.json records ' + d.was);
+      now = { kind: 'npc', npc: n, buildId: own ? IDS.buildId(d.key) : b.id, was: b.id, preset: b.preset, colours: b.colours, from: n.path + ' -> ' + b.id };
+      before = describe(C, rigFor(b.preset, b.colours));
+    } else if (d.source.owner) {
+      const o = owners.find((x) => x.asset === d.source.owner); if (!o) throw new Error('cast.cjs: no owner asset ' + d.source.owner);
+      const v = visuals[o.skipper]; if (!v) throw new Error('cast.cjs: ' + o.asset + ' has no skipper figure');
+      now = { kind: 'owner', owner: o, buildId: null, preset: v.preset, colours: {}, from: o.path + ' -> ' + v.id };
+      before = describe(C, rigFor(v.preset, {}));
+    }
+    let after;
+    if (d.outfit === 'current') { if (!before) throw new Error(d.key + ': kept but has no current look'); after = before; }
+    else after = describe(C, RIG.buildOf(C, d.base, d.outfit));
+    return Object.assign({}, d, { now, before, after });
+  });
+  const bodies = creator.bodies.map((b) => Object.assign({ body: b }, describe(C, RIG.buildOf(C, b.preset, {}))));
+  return { C, DESIGN, people, creator, bodies, bb, builds, visuals, npcs, owners };
+}
+
+/* Every pair of characters that matches or nearly matches, in one state ('before' or 'after'). */
+function pairs(C, people, state) {
+  const out = [], list = people.filter((p) => p[state]);
+  for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+    const r = compare(C, list[i][state], list[j][state]); if (r.near) out.push({ a: list[i], b: list[j], r });
+  }
+  return out;
+}
+/* The creator's offer: a character is within reach of the player when the creator offers a body of the same structure,
+   because every colour axis is then the player's free choice (CharacterCreatorModel.ColourOptions walks all of them). */
+function creatorHits(C, bodies, creator, look) {
+  const hits = [];
+  for (const b of bodies) if (structKey(b.structure) === structKey(look.structure)) {
+    const recipe = Object.fromEntries(look.axes.map((a) => [a, look.build[a]]));
+    hits.push({ body: b.body.id, recipe });
+  }
+  /* the starter outfits are a subset (fisher body, outfit + shirt), named when one is within the threshold */
+  const fisher = bodies.find((b) => b.body.preset === creator.wardrobeBody);
+  if (fisher && structKey(fisher.structure) === structKey(look.structure))
+    for (const s of creator.starters) {
+      const d = { outfit: COL.rampDistance(C, 'outfit', s.outfit, look.build.outfit), shirt: COL.rampDistance(C, 'shirt', s.shirt, look.build.shirt) };
+      if (d.outfit <= DESIGN.nearDeltaE && d.shirt <= DESIGN.nearDeltaE) hits.push({ starter: s.id, distances: { outfit: +d.outfit.toFixed(1), shirt: +d.shirt.toFixed(1) } });
+    }
+  return hits;
+}
+/* Looks to keep an eye on: the same garment and main colour within the threshold, but a different hat or bottom. Not a
+   match by the rule; listed so the owner can judge them by eye. */
+function watch(C, people) {
+  const out = [], list = people.filter((p) => p.after);
+  for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+    const A = list[i].after, B = list[j].after;
+    if (A.structure.garment !== B.structure.garment || structKey(A.structure) === structKey(B.structure)) continue;
+    const main = (L) => ((L.px.outfit || 0) >= (L.px.shirt || 0) ? 'outfit' : 'shirt'), ax = main(A);
+    if (ax !== main(B)) continue;
+    const d = COL.rampDistance(C, ax, A.build[ax], B.build[ax]);
+    if (d <= DESIGN.nearDeltaE) out.push({ a: list[i], b: list[j], axis: ax, d: +d.toFixed(1) });
+  }
+  return out;
+}
+
+module.exports = { KIT, DESIGN, GARMENT_AXES, load, pairs, creatorHits, watch, compare, structKey, structureOf };

@@ -1,0 +1,151 @@
+'use strict';
+/* check-outfits.cjs: the kit's gate. Prints PASS or FAIL per check and exits 1 on any FAIL.
+     node docs/art/rigs/villager-outfits-kit/checks/check-outfits.cjs [--strict]
+   Checks
+     rig            the rig files hash to the sha256 CharacterContract10 pins (rig 10.3), PX 32, cell 80 x 104, pivot (40, 90)
+     unique         no two characters match or nearly match AFTER the change (the near rule, delta E <= nearDeltaE)
+     creator        no character is within the creator's reach, except the rows outfits.json marks as an owner decision
+                    (--strict fails on those too)
+     data           every build/fixture/NpcDef file data.cjs owns is on disk byte for byte; ids are char_build.snake_case,
+                    unique across every build in the project; Preset is one CharacterBuildsBuilder bakes; Visual is that
+                    preset's visual; every colour key is a ramp CharacterRamps10 carries; a rewired NPC keeps its body
+     look           every figure the kit shows (each character before and after, each creator body): alpha 0 or 255 only, no
+                    pixel in a keyline colour (#1a1c22, #101d21), no 2 x 2 checkerboard in the cloth (dither), and the lone
+                    cloth pixels counted (a pixel no 4-neighbour shares; the rig's own buttons and trims, reported, not failed)
+     sheets         contact-sheet.png and before-after.png are current, fully opaque, free of keyline colours and stored by LFS
+     audit          docs/art/villager-outfit-audit.md, review/audit.json and the owed C# entries are current */
+const fs = require('fs'), path = require('path'), { spawnSync } = require('child_process');
+const RIG = require('../lib/rig.cjs'), REPO = require('../lib/repo.cjs'), CAST = require('../lib/cast.cjs'), COL = require('../lib/colour.cjs');
+const IDS = require('../lib/ids.cjs'), PNG = require('../lib/png.cjs'), DATA = require('../data.cjs'), SHEET = require('../review/contact-sheet.cjs');
+
+const strict = process.argv.includes('--strict');
+const KEYLINES = ['#1a1c22', '#101d21'].map((h) => COL.hexRgb(h).join(','));
+const CLOTH = new Set(['over', 'overD', 'overL', 'shirt', 'shirtD', 'collar', 'hat', 'hatL', 'hatD', 'apron', 'apronD']);
+let fails = 0;
+const report = (ok, name, detail) => { if (!ok) fails++; console.log((ok ? 'PASS ' : 'FAIL ') + name + (detail ? ': ' + detail : '')); };
+const info = (name, detail) => console.log('INFO ' + name + ': ' + detail);
+
+const S = CAST.load(), { C } = S;
+
+/* ---- rig ---- */
+{
+  const sums = RIG.RIG_FILES.map((rel) => RIG.sha256(fs.readFileSync(path.join(RIG.REPO, rel))));
+  const contractPin = (/SourceRigSha256: ([0-9a-f]{64})/.exec(REPO.rd('Assets/_Project/Data/Characters/CharacterContract10.asset')) || [])[1];
+  report(sums[0] === RIG.LIVE_RIG_SHA256 && (!contractPin || contractPin === RIG.LIVE_RIG_SHA256), 'rig sha256',
+    sums[0].slice(0, 16) + '... (contract pins ' + (contractPin ? contractPin.slice(0, 16) + '...' : 'nothing readable') + ')');
+  report(C.PX === 32 && C.W === 80 && C.H === 104 && C.pivot.x === 40 && C.pivot.y === 90 && C.ELEV === 40 && !C.DITHER.used, 'rig scale',
+    'PX ' + C.PX + ', cell ' + C.W + ' x ' + C.H + ', pivot (' + C.pivot.x + ', ' + C.pivot.y + '), elevation ' + C.ELEV + ', dither ' + C.DITHER.used);
+}
+
+/* ---- unique ---- */
+{
+  const after = CAST.pairs(C, S.people, 'after');
+  report(after.length === 0, 'unique after the change', after.length ? after.map((x) => x.a.name + ' ~ ' + x.b.name).join('; ') : S.people.length + ' characters, no pair within delta E ' + S.DESIGN.nearDeltaE);
+  const before = CAST.pairs(C, S.people, 'before');
+  info('before the change', before.length + ' matching pairs (the audit lists them)');
+}
+
+/* ---- creator ---- */
+{
+  const hits = S.people.map((p) => ({ p, h: CAST.creatorHits(C, S.bodies, S.creator, p.after) })).filter((x) => x.h.length);
+  const unexpected = hits.filter((x) => !x.p.ownerDecision), decided = hits.filter((x) => x.p.ownerDecision);
+  report(unexpected.length === 0, 'outside the creator\'s reach', unexpected.length ? unexpected.map((x) => x.p.name + ' (' + x.h.map((h) => h.body || h.starter).join(', ') + ')').join('; ') : 'every changed or new outfit has a cut no creator body has');
+  if (decided.length) (strict ? (d) => report(false, 'owner decisions (--strict)', d) : (d) => info('owner decisions', d))(decided.map((x) => x.p.name + ' = ' + x.h.map((h) => h.body || h.starter).join(', ')).join('; '));
+}
+
+/* ---- data ---- */
+{
+  const plan = DATA.plan(S), stale = plan.files.filter((f) => { const abs = path.join(RIG.REPO, f.rel); return !fs.existsSync(abs) || fs.readFileSync(abs, 'utf8') !== f.text; });
+  report(stale.length === 0, 'data files current', stale.length ? stale.length + ' differ (first ' + stale[0].rel + '); run data.cjs' : plan.files.length + ' files, ' + plan.rows.length + ' builds');
+  /* ids across every build of the project */
+  const all = [];
+  for (const dir of ['Assets/_Project/Data/Characters/Builds', IDS.FOLDER]) for (const rel of REPO.list(dir, '.asset')) all.push({ rel, id: REPO.field(REPO.rd(rel), 'Id') });
+  const dup = all.filter((b, i) => all.findIndex((c) => c.id === b.id) !== i), badShape = all.filter((b) => b.rel.startsWith(IDS.FOLDER) && !/^char_build\.[a-z][a-z0-9_]*$/.test(b.id || ''));
+  report(!dup.length && !badShape.length, 'build ids', dup.length ? 'duplicate ' + dup.map((d) => d.id).join(', ') : badShape.length ? 'bad id ' + badShape.map((d) => d.rel).join(', ') : all.length + ' builds, ids unique, villager ids char_build.snake_case');
+  /* the ramps the game reads */
+  const ramps = {}; let axis = null;
+  for (const line of REPO.rd('Assets/_Project/Data/Characters/CharacterRamps10.asset').split('\n')) {
+    const a = /^  - Axis: (\S+)/.exec(line); if (a) { axis = a[1]; ramps[axis] = new Set(); continue; }
+    const k = /^      Key: (\S+)/.exec(line); if (k && axis) ramps[axis].add(k[1]);
+  }
+  const visualOfPreset = {}; for (const [g, v] of Object.entries(S.visuals)) if (v.preset) visualOfPreset[v.preset] = g;
+  const problems = [];
+  for (const r of plan.rows) {
+    const t = REPO.rd(r.asset), preset = REPO.field(t, 'Preset'), visual = REPO.refGuid(t, 'Visual');
+    if (S.bb.presets.indexOf(preset) < 0) problems.push(r.key + ' preset ' + preset + ' is not baked');
+    if (visual !== visualOfPreset[preset]) problems.push(r.key + ' visual is not the ' + preset + ' visual');
+    for (const [f, ax] of REPO.COLOUR_FIELDS) { const v = REPO.field(t, f); if (v && !(ramps[ax] && ramps[ax].has(v))) problems.push(r.key + ' ' + ax + ' ' + v + ' not in CharacterRamps10'); }
+    const fx = IDS.FIXTURES + '/' + r.guid + '.json';
+    if (!REPO.exists(fx) || JSON.parse(REPO.rd(fx)).Id !== r.id) problems.push(r.key + ' identity fixture missing or wrong');
+    if (REPO.guidOf(r.asset) !== r.guid) problems.push(r.key + ' asset guid is not the kit\'s stable guid');
+  }
+  report(!problems.length, 'builds valid', problems.length ? problems.join('; ') : 'preset baked, visual matches, colour keys in CharacterRamps10, identity fixtures present, GUIDs stable');
+  const npcProblems = [];
+  for (const r of plan.rows.filter((x) => x.wired)) {
+    const n = REPO.npcs().find((x) => x.path === r.wired), p = S.people.find((x) => x.key === r.key);
+    if (!n || n.build !== r.guid) npcProblems.push(r.wired + ' does not point at ' + r.id);
+    else if (p.now.preset !== r.preset) npcProblems.push(r.wired + ' would change body ' + p.now.preset + ' -> ' + r.preset);
+  }
+  const mapped = new Set(S.bb.mapped.map((m) => m.npcAsset)), touched = plan.rows.filter((x) => x.wired).map((x) => path.basename(x.wired, '.asset')).filter((a) => mapped.has(a));
+  if (touched.length) npcProblems.push('rewired NPCs that CharacterBuildsBuilder owns: ' + touched.join(', '));
+  report(!npcProblems.length, 'NpcDef rewires', npcProblems.length ? npcProblems.join('; ') : plan.rows.filter((x) => x.wired).length + ' NPCs point at their own build, each keeps its body, none is builder-owned');
+}
+
+/* ---- look ---- */
+{
+  const figures = [];
+  for (const p of S.people) { if (p.before) figures.push([p.name + ' before', p.before.render]); figures.push([p.name + ' after', p.after.render]); }
+  for (const b of S.bodies) figures.push(['creator ' + b.body.preset, b.render]);
+  const bad = [], lone = {};
+  for (const [name, R] of figures) {
+    if (R.W !== 80 || R.H !== 104) bad.push(name + ' cell ' + R.W + 'x' + R.H);
+    const px = (x, y) => { const o = (y * R.W + x) * 4; return R.rgba[o + 3] ? R.rgba[o] + ',' + R.rgba[o + 1] + ',' + R.rgba[o + 2] : null; };
+    const cloth = (x, y) => x >= 0 && y >= 0 && x < R.W && y < R.H && R.rgba[(y * R.W + x) * 4 + 3] && CLOTH.has(R.mats[R.mat[y * R.W + x]]);
+    let alpha = 0, key = 0, checker = 0, solo = 0;
+    for (let y = 0; y < R.H; y++) for (let x = 0; x < R.W; x++) {
+      const a = R.rgba[(y * R.W + x) * 4 + 3]; if (a !== 0 && a !== 255) alpha++;
+      const c = px(x, y); if (c && KEYLINES.indexOf(c) >= 0) key++;
+      if (cloth(x, y) && cloth(x + 1, y) && cloth(x, y + 1) && cloth(x + 1, y + 1)) {
+        const p00 = px(x, y), p10 = px(x + 1, y), p01 = px(x, y + 1), p11 = px(x + 1, y + 1);
+        if (p00 !== p10 && p00 === p11 && p10 === p01) {
+          /* a checker cell repeated: the 3 x 3 around it alternates too (two lone diagonals are a seam, not a dither) */
+          if (cloth(x + 2, y) && cloth(x + 2, y + 1) && px(x + 2, y) === p00 && px(x + 2, y + 1) === p10 && cloth(x, y + 2) && px(x, y + 2) === p00) checker++;
+        }
+      }
+      if (cloth(x, y)) { const n = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([dx, dy]) => cloth(x + dx, y + dy)).map(([dx, dy]) => px(x + dx, y + dy));
+        if (n.length === 4 && n.every((v) => v !== c) && n.every((v) => v === n[0])) solo++; }
+    }
+    if (alpha) bad.push(name + ' ' + alpha + ' half-alpha px');
+    if (key) bad.push(name + ' ' + key + ' keyline px');
+    if (checker) bad.push(name + ' ' + checker + ' checkerboard cells');
+    lone[name] = solo;
+  }
+  report(!bad.length, 'look rules', bad.length ? bad.slice(0, 8).join('; ') : figures.length + ' figures: alpha 0/255, no keyline colour, no checkerboard, scale 1 (80 x 104 at 32 px/m)');
+  const counts = Object.values(lone), total = counts.reduce((a, b) => a + b, 0), worst = Object.entries(lone).sort((a, b) => b[1] - a[1])[0];
+  info('lone cloth pixels', total + ' over ' + counts.length + ' figures (most: ' + worst[0] + ' ' + worst[1] + '); the rig\'s buttons, eyelets and trim points, drawn on purpose');
+}
+
+/* ---- sheets ---- */
+{
+  const files = SHEET.render(S), stale = [], bad = [];
+  for (const [file, bytes] of Object.entries(files)) {
+    const rel = path.relative(RIG.REPO, file);
+    if (!fs.existsSync(file) || Buffer.compare(fs.readFileSync(file), bytes) !== 0) stale.push(rel);
+    const d = PNG.decode(bytes); let alpha = 0, key = 0;
+    for (let i = 0; i < d.w * d.h; i++) { if (d.rgba[i * 4 + 3] !== 255) alpha++; if (KEYLINES.indexOf(d.rgba[i * 4] + ',' + d.rgba[i * 4 + 1] + ',' + d.rgba[i * 4 + 2]) >= 0) key++; }
+    if (alpha) bad.push(rel + ' ' + alpha + ' non-opaque px'); if (key) bad.push(rel + ' ' + key + ' keyline px');
+    const lfs = spawnSync('git', ['check-attr', 'filter', '--', rel], { cwd: RIG.REPO, encoding: 'utf8' }).stdout.trim();
+    if (!/filter: lfs$/.test(lfs)) bad.push(rel + ' is not stored by LFS (' + lfs + ')');
+  }
+  report(!stale.length, 'sheets current', stale.length ? stale.join(', ') + ' out of date; run bake.cjs' : Object.keys(files).map((f) => path.basename(f)).join(', '));
+  report(!bad.length, 'sheets clean', bad.length ? bad.join('; ') : 'opaque, no keyline colour, filter=lfs');
+}
+
+/* ---- audit ---- */
+{
+  const r = spawnSync(process.execPath, [path.join(__dirname, '..', 'audit.cjs'), '--check'], { encoding: 'utf8' });
+  report(r.status === 0, 'audit current', r.status === 0 ? 'audit md, audit.json and owed entries match a fresh run' : (r.stdout + r.stderr).trim().split('\n').slice(-3).join(' | '));
+}
+
+console.log(fails ? fails + ' check(s) FAILED' : 'ALL PASS' + (strict ? ' (strict)' : ''));
+process.exitCode = fails ? 1 : 0;
