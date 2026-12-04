@@ -1165,6 +1165,53 @@ namespace HiddenHarbours.Art
                     });
                 }
 
+                // ---- transient MRT for the facet draw ------------------------------------
+                // Made before the sea so the full-size dry figures (below) can draw into it first.
+                TextureHandle facet = default, dark = default, key = default, depthVal = default;
+                if (drawHulls)
+                {
+                    facet = MakeColorTarget(renderGraph, w, h, "_HHFacetTex");
+                    dark = HullCausticLighting.Enabled && DrawWater
+                        ? renderGraph.ImportTexture(GetCausticDarkTarget(cameraData.camera.GetEntityId(), w, h),
+                            new ImportResourceParams { clearOnFirstUse = true, clearColor = Color.clear, discardOnLastUse = false })
+                        : MakeColorTarget(renderGraph, w, h, "_HHDarkTex");
+                    key = MakeColorTarget(renderGraph, w, h, "_HHKeyTex");
+                    // Kept past the frame's resolve (was a transient of the same format and clear): the
+                    // lamp pools read it as _HHHullDepthTex to light her faces by the way they face.
+                    depthVal = renderGraph.ImportTexture(GetHullDepthTarget(cameraData.camera.GetEntityId(), w, h),
+                        new ImportResourceParams { clearOnFirstUse = true, clearColor = Color.clear, discardOnLastUse = false });
+                }
+
+                // ---- the DRY figures, ahead of the sea (GameConfig.FigureDryIgnoresSeaDepth) -----------
+                // A figure the sea is not on, standing clear of the water, sits in the dry figures' queue
+                // (IsoFacetFigureTarget.Sync). When the art-pixel target will not take the figures this frame
+                // (screen pixel already an art pixel, or a camera it cannot plan), the full-size list below
+                // draws them after the sea, whose lifted depth at a wharf edge would eat their boots. So they
+                // draw here first, into the same MRT and z-buffer: their colour is in before the sea writes
+                // its depth. The sea then cannot draw behind them, and anything nearer than them still draws
+                // over them. The list below still holds them; their second draw writes the same values where
+                // it passes. Nothing is recorded with no dry figure live, or when the target takes them.
+                if (drawHulls && DrawWater && IsoFacetFigureTarget.DryFiguresLive &&
+                    !_figureTarget.WillRecord(cameraData, w, h, ResolveMaterial))
+                {
+                    using var builder = renderGraph.AddRasterRenderPass<FacetPassData>(
+                        "HH Hull Dry Figures", out FacetPassData passData, profilingSampler);
+                    var sorting = new SortingSettings(cameraData.camera) { criteria = SortingCriteria.None };
+                    var drawing = new DrawingSettings(s_FacetTag, sorting) { perObjectData = PerObjectData.None };
+                    passData.Renderers = renderGraph.CreateRendererList(new RendererListParams(renderingData.cullResults,
+                        drawing, new FilteringSettings(IsoFacetFigureTarget.DryFigureQueue)));
+                    builder.UseRendererList(passData.Renderers);
+                    builder.SetRenderAttachment(facet, 0);
+                    builder.SetRenderAttachment(dark, 1);
+                    builder.SetRenderAttachment(key, 2);
+                    builder.SetRenderAttachment(depthVal, 3);
+                    builder.SetRenderAttachmentDepth(depthBuf);
+                    builder.SetRenderFunc((FacetPassData data, RasterGraphContext ctx) =>
+                    {
+                        ctx.cmd.DrawRendererList(data.Renderers);
+                    });
+                }
+
                 if (DrawWater)
                 {
                     RTHandle waterTarget = GetWaterTarget(cameraData.camera.GetEntityId(), w, h);
@@ -1246,22 +1293,6 @@ namespace HiddenHarbours.Art
                 IsoFacetFigureTarget.Neighbours figures = default;
                 bool figuresLow = drawHulls && _figureTarget.Record(renderGraph, cameraData, renderingData,
                     depthBuf, DrawWater, w, h, ResolveMaterial, profilingSampler, out figures);
-
-                // ---- transient MRT for the facet draw ------------------------------------
-                TextureHandle facet = default, dark = default, key = default, depthVal = default;
-                if (drawHulls)
-                {
-                    facet = MakeColorTarget(renderGraph, w, h, "_HHFacetTex");
-                    dark = HullCausticLighting.Enabled && DrawWater
-                        ? renderGraph.ImportTexture(GetCausticDarkTarget(cameraData.camera.GetEntityId(), w, h),
-                            new ImportResourceParams { clearOnFirstUse = true, clearColor = Color.clear, discardOnLastUse = false })
-                        : MakeColorTarget(renderGraph, w, h, "_HHDarkTex");
-                    key = MakeColorTarget(renderGraph, w, h, "_HHKeyTex");
-                    // Kept past the frame's resolve (was a transient of the same format and clear): the
-                    // lamp pools read it as _HHHullDepthTex to light her faces by the way they face.
-                    depthVal = renderGraph.ImportTexture(GetHullDepthTarget(cameraData.camera.GetEntityId(), w, h),
-                        new ImportResourceParams { clearOnFirstUse = true, clearColor = Color.clear, discardOnLastUse = false });
-                }
 
                 if (drawHulls)
                 using (var builder = renderGraph.AddRasterRenderPass<FacetPassData>(
