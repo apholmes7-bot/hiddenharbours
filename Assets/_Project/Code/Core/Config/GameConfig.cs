@@ -754,6 +754,11 @@ namespace HiddenHarbours.Core
                  "on day rollover, not per frame.")]
         [Range(0f, 1f)] public float MarketDailyRecovery = 0.5f;
 
+        [Tooltip("Plan slice S7: the NPC fleet's landings move the Nine Mile Creek market. A big landing day " +
+                 "dips that category's price there from the next day, never past Max Price Dip; St Peters and " +
+                 "the cove never feel it. Recomputed from the world seed and the day, never saved.")]
+        public NpcLandingMarketSettings NpcLandingMarket = NpcLandingMarketSettings.Default;
+
         [Header("The fronted licence fee (plan-to-m1 §7.5 — the Aunt Ginny beat)")]
         // ⚠ THIS NUMBER EXISTS TO PREVENT A DEADLOCK, not for flavour. CatchLicensePolicy.MayLand FAILS
         // CLOSED: a species some licence gates cannot be landed without that licence. The clam licence gates
