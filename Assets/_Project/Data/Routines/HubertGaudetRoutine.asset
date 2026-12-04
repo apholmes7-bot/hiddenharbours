@@ -34,7 +34,7 @@ MonoBehaviour:
     CrossingCarrierId:
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 0}
-  - StartHour: 9
+  - StartHour: 8.75
     StationId: station.st_peters.store_customer_a
     Activity: 2
     Why: 'his morning errand: down the lane to LeBlanc''s while the counter is quiet'
@@ -43,7 +43,7 @@ MonoBehaviour:
     CrossingCarrierId: 
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 0}
-  - StartHour: 10.25
+  - StartHour: 9.25
     StationId: station.st_peters.post_office_door
     Activity: 2
     Why: and on to the post office for the mail before he opens
@@ -52,7 +52,7 @@ MonoBehaviour:
     CrossingCarrierId: 
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 0}
-  - StartHour: 11.25
+  - StartHour: 9.75
     StationId: station.st_peters.tavern_flat_kitchen
     Activity: 0
     Why: home through the back and up to his own stove for a bite before he opens

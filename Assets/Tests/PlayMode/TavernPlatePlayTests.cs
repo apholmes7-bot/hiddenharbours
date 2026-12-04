@@ -235,25 +235,39 @@ namespace HiddenHarbours.Tests.PlayMode
                 yield return Shoot(clock, output, "backroom-2300", back, 23f);
             }
 
-            // The flat over it, up the gated stair. A stranger to the keeper is refused with the tavern's
-            // line; the stage is raised HERE, in this fixture only (nothing in play raises it yet), and then
+            // The flat over it, up the gated stair, through the stair's own press from its foot. A stranger to
+            // the keeper is refused with the tavern's line (round 9: shot, the bar at 21:00 with the line on
+            // screen); the stage is raised HERE, in this fixture only (nothing in play raises it yet), and then
             // the same press climbs.
+            Vector2 foot = up.transform.position;
+            if (body != null) body.position = foot;
+            player.transform.position = foot;
+            Time.timeScale = 1f;
+            for (int i = 0; i < 20; i++) yield return null;
             var notices = new System.Collections.Generic.List<string>();
             System.Action<DevNotice> listen = n => notices.Add(n.Text);
             EventBus.Subscribe(listen);
             _previousRelationships = GameServices.Relationships;
             _swappedRelationships = true;
             GameServices.Relationships = new PlateStanding(RelationshipStage.Stranger);
-            bool refused = !up.Climb();
+            yield return Shoot(clock, output, "bar-2100-stranger-refused", ground, 21f,
+                               () => up.Interact(new InteractActor(player.position, Vector2.up, InteractContext.OnFoot)),
+                               toastOnPlate: true);
+            bool refused = interior.Level == 0;
             log.Append("stranger press: refused=" + refused + " level=" + interior.Level
                        + " notice=\"" + string.Join("|", notices) + "\"\n");
             GameServices.Relationships = new PlateStanding(RelationshipStage.Acquaintance);
-            bool climbed = up.Climb();
-            EventBus.Unsubscribe(listen);
-            log.Append("acquaintance press: climbed=" + climbed + " level=" + interior.Level + "\n");
-            Assert.IsTrue(refused, "a stranger was let up to the keeper's flat");
-            Assert.IsTrue(climbed && interior.Level == 1, "the stair would not take an acquaintance up");
             Time.timeScale = 1f;
+            up.Interact(new InteractActor(player.position, Vector2.up, InteractContext.OnFoot));
+            for (int i = 0; i < 600 && interior.IsClimbing; i++) yield return null;
+            EventBus.Unsubscribe(listen);
+            Vector2 landedAt = player.position;
+            log.Append("acquaintance press: level=" + interior.Level + " landed at " + landedAt.ToString("F2")
+                       + " feet " + interior.FootingOf(player).ToString("F2") + " stair head "
+                       + ((Vector2)up.Landing.position).ToString("F2") + "\n");
+            Assert.IsTrue(refused, "a stranger was let up to the keeper's flat");
+            Assert.That(notices, Is.Not.Empty, "the refusal said its line");
+            Assert.IsTrue(interior.Level == 1, "the stair would not take an acquaintance up");
             for (int i = 0; i < 20; i++) yield return null;
             Vector2 flat = interior.FootprintFor(1).Centre;
             yield return Shoot(clock, output, "flat-1200-player", flat, 12f);
@@ -264,8 +278,14 @@ namespace HiddenHarbours.Tests.PlayMode
             log.Append(KeeperLine("flat 01:00", keeper, interior));
             yield return Shoot(clock, output, "flat-0830-keeper-armchair", flat, 8.5f);
             log.Append(KeeperLine("flat 08:30", keeper, interior));
-            yield return Shoot(clock, output, "flat-1140-keeper-kitchen", flat, 11f + 40f / 60f);
-            log.Append(KeeperLine("flat 11:40", keeper, interior));
+            // Round 9: his spell at his own stove, home from the errands by a quarter past eleven.
+            foreach (float hour in new[] { 11f + 15f / 60f, 11.5f, 11f + 50f / 60f })
+            {
+                string at = Mathf.FloorToInt(hour).ToString("00", CultureInfo.InvariantCulture) +
+                            Mathf.RoundToInt((hour % 1f) * 60f).ToString("00", CultureInfo.InvariantCulture);
+                yield return Shoot(clock, output, "flat-" + at + "-keeper-kitchen", flat, hour);
+                log.Append(KeeperLine("flat " + at, keeper, interior));
+            }
             log.Append("player=" + ((Vector2)player.position).ToString("F2") + " flat centre=" + flat.ToString("F2") + "\n");
             File.WriteAllText(Path.Combine(output, "flat.txt"), log.ToString());
         }
@@ -350,7 +370,8 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return null;
         }
 
-        IEnumerator Shoot(HiddenHarbours.Environment.GameClock clock, string output, string name, Vector2 at, float hour)
+        IEnumerator Shoot(HiddenHarbours.Environment.GameClock clock, string output, string name, Vector2 at, float hour,
+                          System.Action beforeCapture = null, bool toastOnPlate = false)
         {
             Time.timeScale = 1f;
             _stage.Camera.transform.position = new Vector3(at.x, at.y, _stage.Camera.transform.position.z);
@@ -358,12 +379,35 @@ namespace HiddenHarbours.Tests.PlayMode
             // Longer than the slowest clock check in the scene (the tavern's lamps and front look once a real
             // second), so every hour-driven piece has caught up with the seek before the frame is taken.
             yield return new WaitForSecondsRealtime(1.5f);
+            // Something to do just before the frame (a press whose toast should be on it), and the toasts drawn
+            // INTO the plate: their canvas is an overlay the stage camera never renders, so for this one frame it
+            // draws through that camera instead, and is put back after.
+            beforeCapture?.Invoke();
+            Canvas toast = null;
+            RenderMode toastWas = RenderMode.ScreenSpaceOverlay;
+            Camera toastCameraWas = null;
+            if (toastOnPlate)
+            {
+                foreach (var c in Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None))
+                    if (c.name == "DevToast_Canvas") toast = c;
+                Assert.IsNotNull(toast, "no toast canvas to draw the refusal line");
+                toastWas = toast.renderMode;
+                toastCameraWas = toast.worldCamera;
+                toast.renderMode = RenderMode.ScreenSpaceCamera;
+                toast.worldCamera = _stage.Camera;
+                toast.planeDistance = 1f;
+            }
             Time.timeScale = 0f;
             foreach (var cycle in Object.FindObjectsByType<DayNightController>(FindObjectsSortMode.None))
                 typeof(DayNightController).GetMethod("Tick", BindingFlags.NonPublic | BindingFlags.Instance)?.Invoke(cycle, null);
             if (MoodGradeDirector.Instance != null) MoodGradeDirector.Instance.Tick();
             for (int i = 0; i < 4; i++) yield return null;
             byte[] frame = _stage.Capture();
+            if (toast != null)
+            {
+                toast.renderMode = toastWas;
+                toast.worldCamera = toastCameraWas;
+            }
             var texture = new Texture2D(_stage.Width, _stage.Height, TextureFormat.RGBA32, false);
             texture.LoadRawTextureData(frame);
             texture.Apply();
