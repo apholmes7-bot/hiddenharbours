@@ -1,0 +1,235 @@
+{
+ "schema": "hidden-harbours/nmc-missing-building@1",
+ "generatedBy": "NmcMissingBuildings 1.0",
+ "key": "comfortStation",
+ "id": "structure.nmc_camp_comfort_a",
+ "name": "The loop A comfort station",
+ "defType": "SetPieceDef",
+ "scene": "keyscene.nmc_campground",
+ "record": {
+  "rowDir": 4,
+  "kit": "NmcSetPieces comfortStation",
+  "at": [
+   -6,
+   -66
+  ],
+  "footprintM": [
+   8,
+   6
+  ],
+  "defType": "SetPieceDef"
+ },
+ "replaces": {
+  "sameSize": true,
+  "samePivot": true,
+  "sameId": true,
+  "pr": 1673,
+  "file": "NmcCamp_comfortStation_d4_4f53cda1.png",
+  "why": "its roof read as brick and its porch hid the door words and lamps"
+ },
+ "rendered": {
+  "kind": "mb_comfortStation",
+  "renderDir": 4,
+  "options": {},
+  "ppu": 32,
+  "elevationDeg": 40,
+  "look": "lib/look.cjs: flatten, unify, courses, letters, warm glass, despeckle"
+ },
+ "sprite": {
+  "file": "NmcMissing_comfortStation.png",
+  "glow": "NmcMissing_comfortStation_glow.png",
+  "w": 274,
+  "h": 224,
+  "sizeM": [
+   8.563,
+   7
+  ],
+  "pivotPx": [
+   137,
+   135
+  ],
+  "pivotUnity": [
+   0.5,
+   0.397321
+  ]
+ },
+ "units": "metres from the pivot (the foot point: the row\u2019s At on the ground): +x east, +y north, +z up, as the row shows the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "sizeM": {
+  "w": 8,
+  "d": 6,
+  "h": 4.67,
+  "floor": 0.15
+ },
+ "bounds": {
+  "x": [
+   -4.26,
+   4.26
+  ],
+  "y": [
+   -3.66,
+   3.26
+  ],
+  "z": [
+   0,
+   4.67
+  ]
+ },
+ "blocks": [
+  [
+   [
+    -4,
+    -3
+   ],
+   [
+    4,
+    -3
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    -4,
+    3
+   ]
+  ]
+ ],
+ "sortLine": {
+  "y": -3,
+  "px": 197,
+  "note": "a figure north of this line (above it on screen) is drawn behind the piece"
+ },
+ "lights": [
+  {
+   "at": [
+    -2,
+    -3.25,
+    2.44
+   ],
+   "kind": "lamp",
+   "over": null,
+   "when": "dusk to dawn"
+  },
+  {
+   "at": [
+    2,
+    -3.25,
+    2.44
+   ],
+   "kind": "lamp",
+   "over": null,
+   "when": "dusk to dawn"
+  }
+ ],
+ "doors": [
+  {
+   "id": "door.men",
+   "verb": "enter",
+   "at": [
+    -2,
+    -3,
+    0.17
+   ],
+   "stand": [
+    -2,
+    -3.8
+   ]
+  },
+  {
+   "id": "door.women",
+   "verb": "enter",
+   "at": [
+    2,
+    -3,
+    0.17
+   ],
+   "stand": [
+    2,
+    -3.8
+   ]
+  }
+ ],
+ "words": [
+  {
+   "text": "MEN",
+   "painted": true,
+   "kind": "a plate on the door",
+   "scale": 1,
+   "lit": false,
+   "board": [
+    [
+     -2.48,
+     -3.09,
+     1.4
+    ],
+    [
+     -1.52,
+     -3.09,
+     1.4
+    ],
+    [
+     -1.52,
+     -3.09,
+     1.74
+    ],
+    [
+     -2.48,
+     -3.09,
+     1.74
+    ]
+   ],
+   "letterPx": [
+    65,
+    157,
+    17,
+    7
+   ]
+  },
+  {
+   "text": "WOMEN",
+   "painted": true,
+   "kind": "a plate on the door",
+   "scale": 1,
+   "lit": false,
+   "board": [
+    [
+     1.52,
+     -3.09,
+     1.4
+    ],
+    [
+     2.48,
+     -3.09,
+     1.4
+    ],
+    [
+     2.48,
+     -3.09,
+     1.74
+    ],
+    [
+     1.52,
+     -3.09,
+     1.74
+    ]
+   ],
+   "letterPx": [
+    187,
+    157,
+    29,
+    7
+   ]
+  }
+ ],
+ "panes": {
+  "lit": 3,
+  "unlit": 0,
+  "curtained": 0,
+  "blinds": 3,
+  "cafeCurtains": 0
+ }
+}

@@ -1,0 +1,138 @@
+{
+ "schema": "hidden-harbours/nmc-missing-building@1",
+ "generatedBy": "NmcMissingBuildings 1.0",
+ "key": "camperA6",
+ "id": "camper.nmc_camp_a6",
+ "name": "A teal bantam trailer",
+ "defType": null,
+ "scene": "keyscene.nmc_campground",
+ "record": {
+  "rowDir": 6,
+  "kit": "CamperIso",
+  "defType": "VehicleDef"
+ },
+ "replaces": {
+  "sameSize": true,
+  "samePivot": true,
+  "sameId": true,
+  "pr": 1673,
+  "file": "NmcCamp_CamperIso_d6_6bc915c2.png",
+  "why": "CamperIso shades with an ordered dither"
+ },
+ "rendered": {
+  "kind": "mb_camper",
+  "renderDir": 4,
+  "options": {
+   "variant": "bantam",
+   "paint": "teal",
+   "awning": true,
+   "winAwn": true
+  },
+  "ppu": 32,
+  "elevationDeg": 40,
+  "look": "lib/look.cjs: flatten, unify, courses, letters, warm glass, despeckle"
+ },
+ "sprite": {
+  "file": "NmcMissing_camperA6.png",
+  "glow": "NmcMissing_camperA6_glow.png",
+  "w": 185,
+  "h": 122,
+  "sizeM": [
+   5.781,
+   3.813
+  ],
+  "pivotPx": [
+   75,
+   75
+  ],
+  "pivotUnity": [
+   0.405405,
+   0.385246
+  ]
+ },
+ "units": "metres from the pivot (the foot point: the row\u2019s At on the ground): +x east, +y north, +z up, as the row shows the piece (dir 6)",
+ "foot": [
+  0,
+  0
+ ],
+ "sizeM": {
+  "w": 4.34,
+  "d": 1.98,
+  "h": 2.68,
+  "floor": 0.68
+ },
+ "bounds": {
+  "x": [
+   -2.34,
+   3.33
+  ],
+  "y": [
+   -2.173,
+   0.985
+  ],
+  "z": [
+   0,
+   2.68
+  ]
+ },
+ "blocks": [
+  [
+   [
+    -2.17,
+    -0.99
+   ],
+   [
+    2.17,
+    -0.99
+   ],
+   [
+    2.17,
+    0.99
+   ],
+   [
+    -2.17,
+    0.99
+   ]
+  ]
+ ],
+ "sortLine": {
+  "y": -0.99,
+  "px": 95,
+  "note": "a figure north of this line (above it on screen) is drawn behind the piece"
+ },
+ "lights": [
+  {
+   "at": [
+    0.7,
+    -1.31,
+    2.07
+   ],
+   "kind": "lamp",
+   "over": null,
+   "when": "dusk to dawn"
+  }
+ ],
+ "doors": [
+  {
+   "id": "door.camper",
+   "verb": "enter",
+   "at": [
+    0.18,
+    -0.99,
+    0.68
+   ],
+   "stand": [
+    0.18,
+    -1.69
+   ]
+  }
+ ],
+ "words": [],
+ "panes": {
+  "lit": 2,
+  "unlit": 0,
+  "curtained": 2,
+  "blinds": 0,
+  "cafeCurtains": 0
+ }
+}
