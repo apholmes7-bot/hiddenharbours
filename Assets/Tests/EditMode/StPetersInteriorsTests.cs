@@ -299,9 +299,12 @@ namespace HiddenHarbours.Tests.EditMode
                     // A room fitted out by the fixture plan (Ginny's kitchen and washroom) counts those
                     // stations as well: a stove, a fridge and a basin are what make it lived in. The tavern's
                     // barroom is furnished by its own prefab (its bar, shelf, stools and tables are its art
-                    // drop's, not kit props), so those pieces count too.
+                    // drop's, not kit props), so those pieces count too; so is the keeper's flat over it, with
+                    // its own kitchen and bathroom (round 5).
                     Assert.GreaterOrEqual(seen.Count + RoomFixturePlan.Rows.Count(r => r.PlanKey == room.Key && r.Level == 0)
-                                          + (room.Key == StPetersTavern.RoomKey ? StPetersTavern.Furniture.Length : 0), 4,
+                                          + (room.Key == StPetersTavern.RoomKey ? StPetersTavern.Furniture.Count(p => p.Level == 0) : 0)
+                                          + (room.Key == StPetersTavern.UpperRoomKey
+                                              ? StPetersTavern.Furniture.Count(p => p.Level == 1) + StPetersTavern.FlatFixtures.Length : 0), 4,
                                       $"'{room.Key}' is baked but barely furnished — a room the player " +
                                       "can walk into should look lived in, not like a rehearsal space");
             }

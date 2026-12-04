@@ -29,7 +29,7 @@ namespace HiddenHarbours.Tests.EditMode
             return def;
         }
 
-        static readonly HashSet<string> Seats = new HashSet<string>(StPetersRoutines.TavernStationIds, System.StringComparer.Ordinal);
+        static readonly HashSet<string> Seats = new HashSet<string>(StPetersRoutines.TavernSeatIds, System.StringComparer.Ordinal);
 
         /// <summary>Every day a St Peters villager can live: the base day and each weekly variant.</summary>
         static IEnumerable<(RoutineDef routine, string day, RoutineEntry[] entries, float jitterHours)> Days()
@@ -101,12 +101,80 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void TheBarIsUnstaffed_UntilTheOwnerNamesAKeeper()
+        public void TheBarIsKept_ByItsOwnResident_WhoAloneIsSentBehindIt()
         {
             TavernDef def = Def();
-            Assert.That(def.KeeperStaffed, Is.False, "no keeper until the owner names and dresses one");
-            Assert.That(def.Keeper, Is.Null);
-            Assert.That(Days().Any(d => d.entries.Any(e => e.StationId.Contains("tavern_keeper"))), Is.False);
+            Assert.That(def.KeeperStaffed, Is.True, "round 5 (owner 2026-12-03): a new resident keeps it");
+            Assert.That(def.Keeper, Is.Not.Null, "a staffed bar names its keeper");
+            Assert.That(def.Keeper.Id, Is.EqualTo("npc.hubert_gaudet"));
+            Assert.That(def.Keeper.Build, Is.Not.Null, "he has a body of his own");
+            Assert.That(def.Keeper.Build.Preset, Is.EqualTo("hubert"), "his own outfit, not another villager's");
+            var behind = Days().Where(d => d.entries.Any(e => e.StationId == StPetersRoutines.StationTavernKeeper))
+                               .Select(d => d.routine).Distinct().ToList();
+            Assert.That(behind.Count, Is.EqualTo(1), "one keeper behind the bar");
+            Assert.That(behind[0].Npc, Is.EqualTo(def.Keeper), "and it is the one the tavern names");
+        }
+
+        // ---- the keeper's day --------------------------------------------------------------------
+
+        static RoutineDef Hubert() => StPetersRoutines.LoadRoutines().Single(r => r.Id == "routine.hubert_gaudet");
+
+        static string HubertAt(float hour)
+        {
+            RoutineDef r = Hubert();
+            float[] hours = r.Entries.Select(e => e.StartHour).ToArray();
+            return r.Entries[RoutineSchedule.BlockIndexAt(hour, hours)].StationId;
+        }
+
+        [TestCase(12.1f)] [TestCase(15f)] [TestCase(21f)] [TestCase(23.9f)]
+        public void TheKeeperIsBehindTheBar_FromNoonToMidnight(float hour) =>
+            Assert.That(HubertAt(hour), Is.EqualTo(StPetersRoutines.StationTavernKeeper));
+
+        [Test]
+        public void TheKeeperGoesBehindTheBarAtOpening_AndNotBefore()
+        {
+            RoutineEntry bar = Hubert().Entries.Single(e => e.StationId == StPetersRoutines.StationTavernKeeper);
+            Assert.That(bar.StartHour, Is.EqualTo(Def().OpensHour), "behind the bar when the door opens");
+            Assert.That(bar.Activity, Is.EqualTo(RoutineActivity.Work));
+        }
+
+        [TestCase(1f)] [TestCase(4f)] [TestCase(8.5f)]
+        public void AfterClosing_TheKeeperIsHomeInTheFlat_UntilMorning(float hour) =>
+            Assert.That(HubertAt(hour), Is.EqualTo(StPetersRoutines.StationHomeTavern));
+
+        [Test]
+        public void TheKeeperGoesUpAfterClosing_NotBeforeIt()
+        {
+            RoutineEntry home = Hubert().Entries.First();
+            Assert.That(home.StationId, Is.EqualTo(StPetersRoutines.StationHomeTavern));
+            Assert.That(home.Activity, Is.EqualTo(RoutineActivity.Home));
+            float closesAfterMidnight = Def().ClosesHour % 24f;
+            Assert.That(home.StartHour - Hubert().ScheduleJitterMinutes / 60f, Is.GreaterThanOrEqualTo(closesAfterMidnight),
+                        "he locks up first");
+            Assert.That(home.StartHour, Is.LessThan(Def().FlatLampsOutHour), "and is upstairs before the flat goes dark");
+        }
+
+        [Test]
+        public void TheKeeperHasAMorningErrandInTheVillage()
+        {
+            var errands = Hubert().Entries.Where(e => e.Activity == RoutineActivity.Errand).ToList();
+            Assert.That(errands, Is.Not.Empty, "some morning errand in the village");
+            Assert.That(errands.All(e => e.StartHour >= 6f && e.StartHour < Def().OpensHour), Is.True, "in the morning, before he opens");
+            Assert.That(errands.All(e => System.Array.IndexOf(StPetersRoutines.TavernStationIds, e.StationId) < 0), Is.True,
+                        "out in the village, not in his own house");
+        }
+
+        [Test]
+        public void TheKeepersHomeIsInTheBackroom_AtTheStairFoot_AndHisPostBehindTheCounter()
+        {
+            Vector2 home = StPetersTavern.Posts.Single(s => s.Id == StPetersRoutines.StationHomeTavern).Offset;
+            Vector2 post = StPetersTavern.Posts.Single(s => s.Id == StPetersRoutines.StationTavernKeeper).Offset;
+            (float bx0, float bx1) = StPetersTavern.Rooms.Span(StPetersTavern.TavernRoom.Backroom);
+            Assert.That(home.x, Is.InRange(bx0, bx1), "his home station is behind the staff door");
+            (float px0, float px1) = StPetersTavern.Rooms.Span(StPetersTavern.TavernRoom.Public);
+            Assert.That(post.x, Is.InRange(px0, px1), "his post is in the barroom");
+            StPetersTavern.Piece counter = StPetersTavern.Furniture.Single(p => p.Name == "bar counter");
+            Assert.That(post.y, Is.GreaterThan(counter.Offset.y), "behind the counter, on the far side from the customers");
         }
 
         // ---- the door ----------------------------------------------------------------------------
@@ -331,15 +399,23 @@ namespace HiddenHarbours.Tests.EditMode
                 var lamps = go.GetComponent<TavernLamps>();
                 Assert.That(lamps, Is.Not.Null, "the prefab carries its TavernLamps");
                 Assert.That(lamps.Def, Is.EqualTo(Def()));
-                int wallLamps = StPetersTavern.Furniture.Count(p => p.Lamp);
+                int wallLamps = StPetersTavern.Furniture.Count(p => p.Lamp && p.Room != StPetersTavern.TavernRoom.Flat);
+                int flatLamps = StPetersTavern.Furniture.Count(p => p.Lamp && p.Room == StPetersTavern.TavernRoom.Flat);
                 Assert.That(lamps.LitObjects.Length, Is.EqualTo(wallLamps * 2 + 1),
-                            "each lamp's lit picture and its glow, and the night glass on the panes");
-                Assert.That(lamps.LitObjects.All(o => o != null), Is.True);
+                            "each barroom and backroom lamp's lit picture and its glow, and the night glass on the panes");
+                Assert.That(lamps.FlatLitObjects.Length, Is.EqualTo(flatLamps * 2), "each of the flat's lamps, picture and glow");
+                Assert.That(flatLamps, Is.GreaterThanOrEqualTo(1), "the flat has lamps of its own");
+                Assert.That(lamps.LitObjects.Concat(lamps.FlatLitObjects).All(o => o != null), Is.True);
                 Assert.That(lamps.ApplyHour(21f, false), Is.True);
                 Assert.That(lamps.LitObjects.All(o => o.activeSelf), Is.True, "lit at nine at night");
+                Assert.That(lamps.FlatLitObjects.All(o => o.activeSelf), Is.True, "the flat lit at nine at night too");
                 Assert.That(lamps.ApplyHour(12f, false), Is.False);
                 Assert.That(lamps.LitObjects.Any(o => o.activeSelf), Is.False, "out at noon");
-                Assert.That(lamps.ApplyHour(1f, true), Is.False, "out once it is shut, dark or not");
+                Assert.That(lamps.FlatLitObjects.Any(o => o.activeSelf), Is.False, "the flat dark at noon");
+                Assert.That(lamps.ApplyHour(0.5f, true), Is.False, "the barroom out once it is shut, dark or not");
+                Assert.That(lamps.FlatLitObjects.All(o => o.activeSelf), Is.True, "the keeper going up to bed at half past twelve");
+                Assert.That(lamps.ApplyHour(1f, true), Is.False);
+                Assert.That(lamps.FlatLitObjects.Any(o => o.activeSelf), Is.False, "and the flat dark once he is in bed");
             }
             finally { Object.DestroyImmediate(go); }
         }
@@ -383,15 +459,19 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void TheDoorEndHasALampOnEachSideWall_InFrontOfTheFrontTables()
         {
-            StPetersTavern.Piece[] doorEnd = StPetersTavern.Furniture.Where(p => p.Lamp && p.Wall != StPetersTavern.LampWall.Back).ToArray();
+            StPetersTavern.Piece[] doorEnd = StPetersTavern.Furniture.Where(p => p.Lamp && p.Wall != StPetersTavern.LampWall.Back &&
+                                                                               p.Room == StPetersTavern.TavernRoom.Public).ToArray();
             Assert.That(doorEnd.Count(p => p.Wall == StPetersTavern.LampWall.West), Is.EqualTo(1));
             Assert.That(doorEnd.Count(p => p.Wall == StPetersTavern.LampWall.East), Is.EqualTo(1));
-            float frontTables = StPetersTavern.Furniture.Where(p => p.Sheet.Stem == StPetersTavern.RoundTable.Stem).Min(p => p.Offset.y);
+            // Round 5: the front tables' people sit on the tables' stools; the door-end lamps hang a little north
+            // of the stools' row so their pools stay indoors (the evening-indoors fix), still in front of the back
+            // tables' people, whose faces the back-wall lamps behind them cannot light.
+            float backTables = StPetersTavern.Furniture.Where(p => p.Sheet.Stem == StPetersTavern.RoundTable.Stem).Max(p => p.Offset.y);
             foreach (StPetersTavern.Piece p in doorEnd)
             {
-                // South of the people at the front tables, so it lights the faces the camera sees.
-                Assert.That(p.Offset.y, Is.LessThan(frontTables), p.Name);
-                Assert.That(Mathf.Sign(p.Offset.x), Is.EqualTo(p.Wall == StPetersTavern.LampWall.West ? -1f : 1f), p.Name);
+                Assert.That(p.Offset.y, Is.LessThan(backTables), p.Name);
+                Assert.That(Mathf.Sign(p.Offset.x - (StPetersTavern.Rooms.OuterHalfWidth * -1f + StPetersTavern.Rooms.PartitionX0) / 2f),
+                            Is.EqualTo(p.Wall == StPetersTavern.LampWall.West ? -1f : 1f), p.Name + ": on its own side of the barroom");
                 Assert.That(p.Facing, Is.EqualTo(p.Wall == StPetersTavern.LampWall.West
                     ? StPetersTavern.WestWallLampFacing : StPetersTavern.EastWallLampFacing), p.Name);
             }
@@ -473,15 +553,17 @@ namespace HiddenHarbours.Tests.EditMode
             {
                 go.transform.position = StPetersTavern.Site;
                 var bi = go.GetComponent<BuildingInterior>();
-                foreach (StPetersTavern.Piece p in StPetersTavern.Furniture)
+                foreach (StPetersTavern.Piece p in StPetersTavern.Furniture.Where(p => p.Level == 0))
                     Assert.That(bi.Footprint.Contains(StPetersTavern.Site + p.Offset, 0f), Is.True, p.Name);
+                // Each storey's pieces on that storey's floor and each room's on its side of the partition.
+                Assert.DoesNotThrow(() => StPetersTavern.CheckAgainstTheRoom());
                 foreach (StPetersTavern.Seat s in StPetersTavern.Seats)
                     Assert.That(StPetersTavern.Furniture.Any(p => p.Sheet.Stem == StPetersTavern.Stool.Stem &&
                                                                Vector2.Distance(p.Offset, s.Offset) < 0.01f), Is.True,
                                 s.Id + " sits on a stool");
                 Transform furniture = go.transform.Find("Furniture");
                 Assert.That(furniture, Is.Not.Null);
-                Assert.That(furniture.childCount, Is.GreaterThanOrEqualTo(StPetersTavern.Furniture.Length));
+                Assert.That(furniture.childCount, Is.GreaterThanOrEqualTo(StPetersTavern.Furniture.Count(p => p.Level == 0)));
             }
             finally { Object.DestroyImmediate(go); }
         }

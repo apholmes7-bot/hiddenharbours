@@ -121,6 +121,8 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Shoot(clock, output, "outside-dusk", ground + new Vector2(0f, 1.5f), TavernDuskHour());
             yield return Shoot(clock, output, "outside-2100-evening", ground + new Vector2(0f, 1.5f), 21f);
             yield return Shoot(clock, output, "outside-2200-night", ground + new Vector2(0f, 1.5f), 22f);
+            // Half past eleven: the flat's lamp burns over the bar while the keeper still serves below.
+            yield return Shoot(clock, output, "outside-2330-flat-lit", ground + new Vector2(0f, 1.5f), 23.5f);
             yield return Shoot(clock, output, "outside-0900-closed", ground + new Vector2(0f, 1.5f), 9f);
             yield return Shoot(clock, output, "outside-0100-closed-night", ground + new Vector2(0f, 1.5f), 1f);
 
@@ -139,6 +141,40 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Shoot(clock, output, "inside-2300-late", ground, 23f);
             File.WriteAllText(Path.Combine(output, "lamps-2300.txt"), LampReport());
             File.WriteAllText(Path.Combine(output, "inside.txt"), "inside=" + interior.IsInside + "\n");
+
+            // The keeper close, behind his bar of an evening.
+            GameObject keeper = GameObject.Find("HubertGaudet");
+            Assert.IsNotNull(keeper, "the tavern keeper is not in the scene");
+            clock.SeekTo((1.0 + 21.0 / 24.0) * clock.Config.SecondsPerDay);
+            Time.timeScale = 1f;
+            yield return new WaitForSecondsRealtime(4f);
+            yield return Lens(0.5f);
+            yield return Shoot(clock, output, "keeper-2100-close", (Vector2)keeper.transform.position + new Vector2(0f, 0.6f), 21f);
+            File.WriteAllText(Path.Combine(output, "keeper.txt"), "keeper at " + ((Vector2)keeper.transform.position).ToString("F2") + "\n");
+            yield return Lens(1f);
+
+            // The backroom: framed on its stair (the stair stands along the backroom's east wall).
+            HiddenHarbours.World.InteriorStair up = null;
+            foreach (var stair in tavern.GetComponentsInChildren<HiddenHarbours.World.InteriorStair>(true))
+                if (stair.FromLevel == 0 && stair.ToLevel == 1) up = stair;
+            Assert.IsNotNull(up, "the tavern has no stair up");
+            Vector2 back = (Vector2)up.transform.position + new Vector2(-1.2f, 0f);
+            if (body != null) body.position = back;
+            player.transform.position = back;
+            Time.timeScale = 1f;
+            for (int i = 0; i < 20; i++) yield return null;
+            yield return Shoot(clock, output, "backroom-1200", back, 12f);
+            yield return Shoot(clock, output, "backroom-2100", back, 21f);
+
+            // The flat over it, by the stair.
+            Assert.IsTrue(interior.TryGoToLevel(1), "the stair would not take the player up");
+            Time.timeScale = 1f;
+            for (int i = 0; i < 20; i++) yield return null;
+            Vector2 flat = interior.FootprintFor(1).Centre;
+            yield return Shoot(clock, output, "flat-1200-day", flat, 12f);
+            yield return Shoot(clock, output, "flat-2330-night", flat, 23.5f);
+            File.WriteAllText(Path.Combine(output, "flat.txt"), "level=" + interior.Level + " centre=" + flat.ToString("F2")
+                + " player=" + ((Vector2)player.position).ToString("F2") + "\n");
         }
 
         static string LampReport()
