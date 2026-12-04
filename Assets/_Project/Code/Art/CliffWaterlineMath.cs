@@ -267,5 +267,99 @@ namespace HiddenHarbours.Art
         /// brow, which is the loudest possible failure for a silent global. Pure.
         /// </summary>
         public static bool HasPublishedSea(Vector4 seaLevelWorld) => seaLevelWorld.w > 0.5f;
+
+        // ==== MARINE GROWTH IN THE TIDAL BAND (owner 12 03) ========================================
+        // "Place more moss and mussel beds/barnacles ... to make it more distinguishable from the
+        // cliffs." Fixed to ELEVATION, not to the live line: weed lowest, mussel clusters above it,
+        // barnacle speckle above them, nothing over the band's top (the rub band, never the dry face).
+        // Cover is full at the foot and thins upward in flat steps. Whole texels; no ramp, no dither.
+
+        /// <summary>What grows in a cell: nothing, olive weed, green weed, a mussel, a barnacle.</summary>
+        public enum Growth { None = 0, Weed = 1, WeedGreen = 2, Mussel = 3, Barnacle = 4 }
+
+        /// <summary>The share of a cluster's cells kept, so a tuft or a clump has a frayed edge.</summary>
+        public const float ClusterFrayKeep = 0.8f;
+
+        /// <summary>One wall's growth settings, read from its mix and its facing.</summary>
+        public readonly struct CliffGrowth
+        {
+            public readonly bool On;
+            public readonly float Foot, WeedTop, MusselTop, Top;
+            public readonly Vector3 Cover;
+            public readonly float Thinning;
+            public readonly int Steps, Cluster;
+
+            public CliffGrowth(bool on, float foot, float weedTop, float musselTop, float top, Vector3 cover,
+                               float thinning, int steps, int cluster)
+            {
+                Foot = foot; WeedTop = weedTop; MusselTop = musselTop; Top = top;
+                Cover = new Vector3(Mathf.Clamp01(cover.x), Mathf.Clamp01(cover.y), Mathf.Clamp01(cover.z));
+                Thinning = Mathf.Clamp01(thinning);
+                Steps = Mathf.Max(1, steps);
+                Cluster = Mathf.Max(1, cluster);
+                On = on && top > foot;
+            }
+
+            /// <summary>The growth of a wall facing <paramref name="azimuthDegrees"/> under this mix.</summary>
+            public static CliffGrowth From(CliffFaceMixDef mix, float azimuthDegrees) => mix == null
+                ? default
+                : new CliffGrowth(FacesInto(azimuthDegrees, mix.GrowthFacingDegrees), mix.GrowthFootMetres,
+                                  mix.GrowthWeedTopMetres, mix.GrowthMusselTopMetres, mix.GrowthTopMetres,
+                                  mix.GrowthCover, mix.GrowthThinning, mix.GrowthSteps, mix.GrowthClusterTexels);
+
+            /// <summary>The shader's _Growth: foot, weed top, mussel top, top.</summary>
+            public Vector4 ShaderA => new Vector4(Foot, WeedTop, MusselTop, Top);
+            /// <summary>The shader's _GrowthB: weed, mussel and barnacle cover, on.</summary>
+            public Vector4 ShaderB => new Vector4(Cover.x, Cover.y, Cover.z, On ? 1f : 0f);
+            /// <summary>The shader's _GrowthC: thinning, steps, cluster texels, reference luma.</summary>
+            public Vector4 ShaderC(float referenceLuma) => new Vector4(Thinning, Steps, Cluster, Mathf.Max(referenceLuma, 0.05f));
+        }
+
+        /// <summary>Whether a compass bearing lies in the window from <c>window.x</c> clockwise to
+        /// <c>window.y</c> degrees. An empty window (x == y) holds nothing. Pure.</summary>
+        public static bool FacesInto(float azimuthDegrees, Vector2 window)
+        {
+            if (Mathf.Approximately(window.x, window.y)) return false;
+            float from = Mod(window.x, 360f), span = Mod(window.y - window.x, 360f);
+            return Mod(azimuthDegrees - from, 360f) <= span;
+        }
+
+        /// <summary>The cover multiplier at an elevation: 1 at and under the foot, 1 − thinning at the top,
+        /// in flat steps between. Pure.</summary>
+        public static float GrowthDensity(in CliffGrowth g, float elevation)
+        {
+            float f = Mathf.Clamp01((elevation - g.Foot) / Mathf.Max(g.Top - g.Foot, 1e-3f));
+            float stepped = Mathf.Ceil(f * g.Steps) / g.Steps;
+            return 1f - g.Thinning * stepped;
+        }
+
+        /// <summary>
+        /// What grows at <paramref name="elevation"/> (the face cell's centre row, <see cref="CellElevation"/>)
+        /// in a GROUND texel cell (<paramref name="groundCell"/>, floor of world position × texels a metre:
+        /// the screen's own pixel grid, so a clump is square on screen even where a steep wall lays its
+        /// elevation rows thinner than a pixel). Weed and mussels grow in clumps of
+        /// <see cref="CliffGrowth.Cluster"/> ground texels a side, frayed; barnacles are single texels.
+        /// Nothing at or over the top, and nothing when off. The shader's CliffGrowthPick is the same
+        /// arithmetic. Pure.
+        /// </summary>
+        public static Growth Pick(in CliffGrowth g, float elevation, Vector2 groundCell)
+        {
+            if (!g.On) return Growth.None;
+            float e = elevation;
+            Vector2 cell = groundCell;
+            if (e >= g.Top) return Growth.None;
+            float density = GrowthDensity(in g, e);
+            var block = new Vector2(Mathf.Floor(cell.x / g.Cluster), Mathf.Floor(cell.y / g.Cluster));
+            if (e < g.WeedTop)
+            {
+                if (Hash01(block, 11f) < g.Cover.x * density && Hash01(cell, 12f) < ClusterFrayKeep)
+                    return Hash01(block, 13f) < 0.5f ? Growth.WeedGreen : Growth.Weed;
+                return Growth.None;
+            }
+            if (e < g.MusselTop)
+                return Hash01(block, 14f) < g.Cover.y * density && Hash01(cell, 15f) < ClusterFrayKeep
+                    ? Growth.Mussel : Growth.None;
+            return Hash01(cell, 16f) < g.Cover.z * density ? Growth.Barnacle : Growth.None;
+        }
     }
 }

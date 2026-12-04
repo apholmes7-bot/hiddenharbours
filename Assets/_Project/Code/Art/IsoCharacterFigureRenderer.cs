@@ -151,7 +151,7 @@ namespace HiddenHarbours.Art
                 // The pixel look's hand-in, on the call, as LateUpdate does it: a figure shown after her own
                 // LateUpdate (a presenter at order 100) or before it (a capture on the call) would otherwise draw
                 // one frame at full size. Play mode only, as LateUpdate is: edit mode hands nothing in.
-                if (Application.isPlaying && isActiveAndEnabled) IsoFacetFigureTarget.Sync(_facetMaterial, Visible);
+                if (Application.isPlaying && isActiveAndEnabled) IsoFacetFigureTarget.Sync(_facetMaterial, Visible, SeaDepthExempt());
             }
         }
 
@@ -1095,7 +1095,43 @@ namespace HiddenHarbours.Art
             if (IsAshore) WriteAshoreProperties();
             else WriteHullProperties();
             SyncInk();
-            IsoFacetFigureTarget.Sync(_facetMaterial, Visible);   // the figure pixel look; OFF: nothing
+            IsoFacetFigureTarget.Sync(_facetMaterial, Visible, SeaDepthExempt());   // the figure pixel look; OFF: nothing
+        }
+
+        /// <summary>
+        /// <b>Is the sea's depth kept off this figure this frame?</b> Only an ashore figure with no waterline
+        /// (<see cref="FigureWater.Dry"/>) standing <see cref="GameConfig.FigureDeckClearanceMetres"/> or more
+        /// above the still water, behind <see cref="GameConfig.FigureDryIgnoresSeaDepth"/>
+        /// (<see cref="CharacterFigureWaterline.IgnoresSeaDepth"/>). A rider aboard a hull is drawn and occluded
+        /// by the hull and is never exempt; any figure the sea is on keeps its line exactly as before. Reads
+        /// the on-foot depth only when it can matter (the look ON, ashore, dry).
+        /// </summary>
+        private bool SeaDepthExempt()
+        {
+            if (!IsAshore || _waterOn) return false;
+            GameConfig config = GameServices.Config;
+            bool gateOn = config != null && config.FigureDryIgnoresSeaDepth;
+            if (!gateOn || !GameServices.FigurePixelTarget) return false;
+            float depth = StandableSurfaces.OnFootDepthNow(transform.position);
+            return CharacterFigureWaterline.IgnoresSeaDepth(FigureWater.Dry, depth, true, config.FigureDeckClearanceMetres);
+        }
+
+        /// <summary>
+        /// <b>How high this figure ashore stands above the still water in the hulls' depth</b>
+        /// (<see cref="CharacterFigureWaterline.DeckStandingHeight"/>, behind
+        /// <see cref="GameConfig.FigureDryStandsAtDeckHeight"/>): her real height over the water when she is
+        /// dry and clear of it, capped at <see cref="GameConfig.FigureDeckStandingMaxMetres"/>; 0 aboard, with a
+        /// waterline on her, or with the switch off, exactly as before.
+        /// </summary>
+        private float DeckStandingHeight()
+        {
+            if (!IsAshore || _waterOn) return 0f;
+            GameConfig config = GameServices.Config;
+            if (config == null || !config.FigureDryStandsAtDeckHeight) return 0f;
+            float depth = StandableSurfaces.OnFootDepthNow(transform.position);
+            return CharacterFigureWaterline.DeckStandingHeight(FigureWater.Dry, depth, true,
+                                                               config.FigureDeckClearanceMetres,
+                                                               config.FigureDeckStandingMaxMetres);
         }
 
         // ---------------------------------------------------------------- the rig's ink
@@ -1366,8 +1402,9 @@ namespace HiddenHarbours.Art
         /// <summary>
         /// <b>Ashore, what a hull writes for itself</b> — for her own root, with her own id: the
         /// dither origin, the depth shear, the id with NO fore block, the frame's calibrated depth
-        /// (bias plus shear compensation, at zero heave, exactly as <c>IsoFacetHullRenderer.ApplyPose</c>
-        /// places a hull; no displaced sea ⇒ no frame ⇒ no bias and no shear), and the sort copied
+        /// (bias plus shear compensation, exactly as <c>IsoFacetHullRenderer.ApplyPose</c> places a hull, her
+        /// deck height above the still water standing in for a hull's heave in the bias,
+        /// <see cref="DeckStandingHeight"/>; no displaced sea ⇒ no frame ⇒ no bias and no shear), and the sort copied
         /// from the source onto the SortingGroup and the overlay, as <c>SetSorting</c> writes a hull's.
         /// </summary>
         internal void WriteAshoreProperties()
@@ -1381,7 +1418,11 @@ namespace HiddenHarbours.Art
             if (DisplacedWaterRegistry.TryGetIsoDepthFrame(out WaterIsoDepthFrame frame))
             {
                 shear = new Vector4(DisplacedWaterMath.HullDepthShear(_def.ElevationDeg), frame.ReferenceY, 0f, 0f);
-                framePosition.z = DisplacedWaterMath.HullDepthBias(p.y, 0f, in frame)
+                // She stands at her deck height above the still water, as a hull stands at her heave
+                // (GameConfig.FigureDryStandsAtDeckHeight); 0 for every figure the sea is on, as before. Her
+                // drawn root is not lifted on screen, so the shear's compensation keeps heave 0.
+                float stand = DeckStandingHeight();
+                framePosition.z = DisplacedWaterMath.HullDepthBias(p.y, stand, in frame)
                                   + DisplacedWaterMath.HullShearCompensation(p.y, 0f, shear.x, in frame);
             }
             if (_ashoreFrame.position != framePosition)

@@ -10,7 +10,8 @@ namespace HiddenHarbours.Art
     /// (<see cref="HeldPropSockets"/>), by the SAME pose rule (<see cref="HeldPropPose"/>): the grip is the
     /// mount bone's point on the frame drawn and the aim is the clip's own tool key for that frame, turned
     /// from the aim the mesh was baked at. On a frame whose clip holds no tool, the nearest frame's aim is
-    /// used; a clip that never aims a tool of the prop's family draws nothing.
+    /// used; a clip that never aims a tool of the prop's family draws nothing, unless the caller is in a beat
+    /// (<see cref="KeepAimOnToollessClip"/>): then it keeps the aim last drawn while the prop stayed in hand.
     ///
     /// <para><b>Aimed only.</b> The player's driver also carries a tool on a free gait and slings the rod on
     /// his back; a villager holds her tool only while her work clip uses it, so neither is here. Anything
@@ -50,6 +51,13 @@ namespace HiddenHarbours.Art
         private int _mountBone = CharacterSkinDef.NoBone;
         private string _clipKey;
         private CharacterSkinDef.ToolKey[] _clipTrack;
+        // The aim last drawn, kept while the prop stays drawn: a clip with no tool track borrows it.
+        private CharacterSkinDef.ToolKey _lastKey;
+        private HeldPropMeshDef _lastKeyDef;
+        // The aim last drawn and, through a clip-change blend, the aim it began from.
+        private Quaternion _drawnAim = Quaternion.identity, _blendFromAim = Quaternion.identity;
+        private bool _hasDrawnAim, _wasBlending;
+        private float _lastBlendWeight = 1f;
 
         /// <param name="home">Where the renderer's object is made and given back to when hidden.</param>
         /// <param name="name">The renderer object's name.</param>
@@ -67,6 +75,11 @@ namespace HiddenHarbours.Art
 
         /// <summary>True on a frame the prop is drawn.</summary>
         public bool Drawing { get; private set; }
+
+        /// <summary>Set by the caller for a frame inside a beat: a clip that aims no tool then keeps the aim
+        /// last drawn (the prop stays in hand while the beat steps him round on the walk clip). Off, such a
+        /// clip draws nothing.</summary>
+        public bool KeepAimOnToollessClip { get; set; }
 
         /// <summary>The renderer, once built. For tests and plates.</summary>
         public IsoFacetHeldPropRenderer Renderer => _renderer;
@@ -135,19 +148,53 @@ namespace HiddenHarbours.Art
             if (_mountBone == CharacterSkinDef.NoBone) return Refusal.NoMountBone;
 
             ResolveClip(figure.DrawnStateKey);
-            if (!HeldPropPose.TryNearestHeldKey(_clipTrack, figure.DrawnFrame, _def.Family,
-                                                out CharacterSkinDef.ToolKey key))
-                return Refusal.ClipAimsNoTool;
+            if (HeldPropPose.TryNearestHeldKey(_clipTrack, figure.DrawnFrame, _def.Family,
+                                               out CharacterSkinDef.ToolKey key))
+            {
+                _lastKey = key;
+                _lastKeyDef = _def;
+            }
+            // A clip that aims no tool (the feet stepping him round inside a beat) keeps the aim the hand last
+            // held it at, so the tool stays in hand, unmoved in his grip; with none held since it was last
+            // hidden, nothing is drawn.
+            else if (KeepAimOnToollessClip && ReferenceEquals(_lastKeyDef, _def) && _lastKeyDef != null) key = _lastKey;
+            else return Refusal.ClipAimsNoTool;
 
             if (!figure.TryBonePoint(_mountBone, out gripLocal)) return Refusal.NoMeshFigure;
             aimLocal = HeldPropPose.FromBakedPose(_bakedPitch, _bakedYaw, key.Pitch, key.Yaw);
+            aimLocal = BlendAim(figure, aimLocal);
             return Refusal.None;
+        }
+
+        /// <summary>
+        /// The aim through the figure's own clip-change blend (<see cref="IsoCharacterFigureRenderer.DrawnBlending"/>):
+        /// while the hand is drawn part way from the pose it left to the new clip's, the prop's aim turns from
+        /// the aim last drawn to the new clip's by the same weight, so the hand and the tool in it move as one
+        /// instead of the tool flicking to its new aim. A blend begun again (its weight falls) starts from the
+        /// aim drawn on the frame before.
+        /// </summary>
+        private Quaternion BlendAim(IsoCharacterFigureRenderer figure, Quaternion aim)
+        {
+            bool blending = figure.DrawnBlending;
+            float weight = figure.DrawnBlendWeight;
+            if (blending && _hasDrawnAim)
+            {
+                if (!_wasBlending || weight < _lastBlendWeight) _blendFromAim = _drawnAim;
+                aim = Quaternion.Slerp(_blendFromAim, aim, Mathf.Clamp01(weight));
+            }
+            _wasBlending = blending && _hasDrawnAim;
+            _lastBlendWeight = weight;
+            _drawnAim = aim;
+            _hasDrawnAim = true;
+            return aim;
         }
 
         /// <summary>Stop drawing it.</summary>
         public void Hide()
         {
             Drawing = false;
+            _lastKeyDef = null;
+            _hasDrawnAim = _wasBlending = false;
             if (_renderer != null) _renderer.Hide();
             KeepReach(null);
         }

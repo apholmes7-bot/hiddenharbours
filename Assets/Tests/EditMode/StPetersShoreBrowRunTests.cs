@@ -65,7 +65,7 @@ namespace HiddenHarbours.Tests.EditMode
             var result = Build();
             Assert.Greater(result.Lines[kind].Length, 0, "the island's real banks must keep their strips");
             foreach (float length in ShoreLineDerivation.RunLengths(result.Lines[kind]))
-                Assert.That(length, Is.GreaterThanOrEqualTo(_def.BrowMinimumRunMetres - 1e-3f), $"a {length:0.00} m scrap of brow");
+                Assert.That(length, Is.GreaterThanOrEqualTo(_def.MinimumRunMetres(kind == 0) - 1e-3f), $"a {length:0.00} m scrap of brow");
         }
 
         // The owner's 'field': open turf at +5.5 to +6 m, eight metres inland of the north shore's spring high.
@@ -79,6 +79,24 @@ namespace HiddenHarbours.Tests.EditMode
             var p = new Vector2(x, y);
             Assert.IsFalse(ShoreLineDerivation.InBand(1, result.Sample(1, p)), $"a bank face is drawn on the grass at {p}");
             Assert.IsFalse(ShoreLineDerivation.InBand(0, result.Sample(0, p)), $"a turf lip is drawn on the grass at {p}");
+        }
+
+        [Test] public void TheBankFace_DropsRunsUnderTwiceItsWidth()
+        {
+            var def = AssetDatabase.LoadAssetAtPath<TerrainShoreLinesDef>(DefPath);
+            Assert.That(def.MinimumRunMetres(false), Is.GreaterThanOrEqualTo(2f * ShoreLineDerivation.StripMetres),
+                "a bank face run under twice the strip's width draws a half disc");
+            Assert.AreEqual(def.BrowMinimumRunMetres, def.MinimumRunMetres(true), "the turf strip keeps its own minimum");
+        }
+
+        // The two brown half discs behind the north shore (overnight round): scraps of bank face 4 and 7 m long.
+        [TestCase(34.5f, 67f)]
+        [TestCase(26f, 66.7f)]
+        public void TheKnollsBehindTheNorthShore_HaveNoBankFace(float x, float y)
+        {
+            var result = Build();
+            var p = new Vector2(x, y);
+            Assert.IsFalse(ShoreLineDerivation.InBand(1, result.Sample(1, p)), $"a bank face is drawn on the grass at {p}");
         }
     }
 }
