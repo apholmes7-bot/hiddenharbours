@@ -50,6 +50,8 @@ MonoBehaviour:
   DailyShiftMeters: 3
   LayAlongsideMeters: 3.2
   HaulerLocalMeters: {x: 1.3, y: -0.8}
+  HaulBreakOutMeters: 0.9
+  HaulBreakClearMeters: 0.2
   GaffSeconds: 6
   HaulSeconds: 14
   DeckWorkSeconds: 30

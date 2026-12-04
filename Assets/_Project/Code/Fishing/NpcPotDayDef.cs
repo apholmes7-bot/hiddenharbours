@@ -100,6 +100,15 @@ namespace HiddenHarbours.Fishing
         [Tooltip("Where the rope comes aboard, hull-local metres (x = starboard, y = toward the bow).")]
         public Vector2 HaulerLocalMeters = new Vector2(1.3f, -0.8f);
 
+        [Tooltip("How far out to starboard of the hauler (m) a pot breaks the water, coming up at haul-end and going " +
+                 "over on the set: the splash goes there, on the water beside her hull, never on her deck or over her " +
+                 "hand. 0 = at the hauler. Visual only.")]
+        [Min(0f)] public float HaulBreakOutMeters = 0.9f;
+        [Tooltip("How far clear of her hull's outline (m) that splash, and the splash of a short going back over " +
+                 "the side, is kept: a point that would land on her deck or her rail is pushed out over the side " +
+                 "until it is this far off her. Visual only.")]
+        [Min(0f)] public float HaulBreakClearMeters = 0.2f;
+
         [Header("The job at each pot (clock seconds)")]
         [Tooltip("Gaffing the buoy: it is drawn from its float to the rail.")]
         [Min(0.1f)] public float GaffSeconds = 6f;

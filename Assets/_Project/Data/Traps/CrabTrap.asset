@@ -21,15 +21,15 @@ MonoBehaviour:
   BuoyFreeboardMeters: 0.12
   TrapSpriteWet: {fileID: 21300000, guid: e52ae3043dcb8e9fbd24f817b90e216f, type: 3}
   SplashBurstFrames:
-  - {fileID: -1164736854261958497, guid: 14b020d426052fa8ed59edf86df76859, type: 3}
-  - {fileID: 732158073382240692, guid: 14b020d426052fa8ed59edf86df76859, type: 3}
-  - {fileID: -1929976222771213117, guid: 14b020d426052fa8ed59edf86df76859, type: 3}
-  - {fileID: 7502845539170666822, guid: 14b020d426052fa8ed59edf86df76859, type: 3}
-  - {fileID: 437714781892716645, guid: 14b020d426052fa8ed59edf86df76859, type: 3}
-  - {fileID: -1280746555800692511, guid: 14b020d426052fa8ed59edf86df76859, type: 3}
-  - {fileID: 8958423535173121114, guid: 14b020d426052fa8ed59edf86df76859, type: 3}
-  - {fileID: -4411448151709350727, guid: 14b020d426052fa8ed59edf86df76859, type: 3}
-  SplashBurstFps: 16
+  - {fileID: -1164736854261958497, guid: 569f17ce59944248bb2f75698d06ccc8, type: 3}
+  - {fileID: 732158073382240692, guid: 569f17ce59944248bb2f75698d06ccc8, type: 3}
+  - {fileID: -1929976222771213117, guid: 569f17ce59944248bb2f75698d06ccc8, type: 3}
+  - {fileID: 7502845539170666822, guid: 569f17ce59944248bb2f75698d06ccc8, type: 3}
+  - {fileID: 437714781892716645, guid: 569f17ce59944248bb2f75698d06ccc8, type: 3}
+  - {fileID: -1280746555800692511, guid: 569f17ce59944248bb2f75698d06ccc8, type: 3}
+  - {fileID: 8958423535173121114, guid: 569f17ce59944248bb2f75698d06ccc8, type: 3}
+  - {fileID: -4411448151709350727, guid: 569f17ce59944248bb2f75698d06ccc8, type: 3}
+  SplashBurstFps: 14
   CapacityUnits: 3
   AllowedCatchFishIds:
   - fish.rock_crab
