@@ -1,0 +1,278 @@
+{
+ "schema": "hidden-harbours/nmc-missing-buildings-sprites@1",
+ "bake": "docs/art/rigs/nmc-missing-buildings-kit/bake.cjs",
+ "ppu": 32,
+ "elevationDeg": 40,
+ "note": "Pivot = the piece\u2019s foot point (the record row\u2019s At on the ground). A _glow picture holds only the pixels the lights change at night; show it over the day picture from dusk.",
+ "sprites": [
+  {
+   "key": "restaurantBar",
+   "id": "structure.nmc_restaurant_bar",
+   "file": "NmcMissing_restaurantBar.png",
+   "glow": "NmcMissing_restaurantBar_glow.png",
+   "w": 448,
+   "h": 688,
+   "sizeM": [
+    14,
+    21.5
+   ],
+   "pivotPx": [
+    224,
+    685
+   ],
+   "pivot": [
+    0.5,
+    0.00436
+   ],
+   "rowDir": 4,
+   "rgbaSha256": "1f8ac3e672a4e082a52950c3ffce4fa3afea19a50c6f956732168981c58ce4fc",
+   "glowPixels": 24660,
+   "glowRgbaSha256": "0e88929414c99644f63686ae0769ef30b529870df58c60338166a815149ec7d3",
+   "replaces": null,
+   "setPieceDef": "SetPiece_nmc_restaurantBar.asset"
+  },
+  {
+   "key": "canneryLofts",
+   "id": "structure.nmc_plaza_cannery",
+   "file": "NmcMissing_canneryLofts.png",
+   "glow": "NmcMissing_canneryLofts_glow.png",
+   "w": 994,
+   "h": 738,
+   "sizeM": [
+    31.063,
+    23.063
+   ],
+   "pivotPx": [
+    497,
+    735
+   ],
+   "pivot": [
+    0.5,
+    0.004065
+   ],
+   "rowDir": 4,
+   "rgbaSha256": "09f8e8c9f3de0af5eaff00d741d0a840d9a88f788badd3b8c81023fd3c47ac01",
+   "glowPixels": 40533,
+   "glowRgbaSha256": "c3e28f5c0f9d4d89f25a32f0294b7d05394708d290e942f078d1f01b3be58f41",
+   "replaces": null,
+   "setPieceDef": "SetPiece_nmc_canneryLofts.asset"
+  },
+  {
+   "key": "walkup",
+   "id": "structure.nmc_plaza_walkup",
+   "file": "NmcMissing_walkup.png",
+   "glow": "NmcMissing_walkup_glow.png",
+   "w": 832,
+   "h": 598,
+   "sizeM": [
+    26,
+    18.688
+   ],
+   "pivotPx": [
+    367,
+    595
+   ],
+   "pivot": [
+    0.441106,
+    0.005017
+   ],
+   "rowDir": 4,
+   "rgbaSha256": "eb21678df609d27edb06cf8482ffd58ba54e2895f8f931692bd2a7008ed903e6",
+   "glowPixels": 17364,
+   "glowRgbaSha256": "ee64c4167d2386f4f2a55d587c88fe38e048a5135379d98470caa0f5303926e0",
+   "replaces": null,
+   "setPieceDef": "SetPiece_nmc_walkup.asset"
+  },
+  {
+   "key": "terrace",
+   "id": "structure.nmc_plaza_terrace",
+   "file": "NmcMissing_terrace.png",
+   "glow": "NmcMissing_terrace_glow.png",
+   "w": 910,
+   "h": 573,
+   "sizeM": [
+    28.438,
+    17.906
+   ],
+   "pivotPx": [
+    455,
+    570
+   ],
+   "pivot": [
+    0.5,
+    0.005236
+   ],
+   "rowDir": 4,
+   "rgbaSha256": "95ba3d0b69d69f46f919d23b8511e39a6572e0fad4e76675c5671e8211700805",
+   "glowPixels": 50086,
+   "glowRgbaSha256": "5459053c0e65e6c85a05da83915fda1100b2718f0f68ad68898323d2ad5cffdf",
+   "replaces": null,
+   "setPieceDef": "SetPiece_nmc_terrace.asset"
+  },
+  {
+   "key": "comfortStation",
+   "id": "structure.nmc_camp_comfort_a",
+   "file": "NmcMissing_comfortStation.png",
+   "glow": "NmcMissing_comfortStation_glow.png",
+   "w": 274,
+   "h": 224,
+   "sizeM": [
+    8.563,
+    7
+   ],
+   "pivotPx": [
+    137,
+    135
+   ],
+   "pivot": [
+    0.5,
+    0.397321
+   ],
+   "rowDir": 4,
+   "rgbaSha256": "655361b719e96e990d628dd0ef69dee3ab23083ae526b1650e3feef24335e113",
+   "glowPixels": 2828,
+   "glowRgbaSha256": "be698d5accb99392e58858657d21d0672a12598d950b8028050492d604902a67",
+   "replaces": {
+    "sameSize": true,
+    "samePivot": true,
+    "sameId": true,
+    "pr": 1673,
+    "file": "NmcCamp_comfortStation_d4_4f53cda1.png",
+    "why": "its roof read as brick and its porch hid the door words and lamps"
+   },
+   "setPieceDef": "SetPiece_nmc_comfortStation.asset"
+  },
+  {
+   "key": "tennisCourt",
+   "id": "structure.nmc_camp_tennis",
+   "file": "NmcMissing_tennisCourt.png",
+   "glow": "NmcMissing_tennisCourt_glow.png",
+   "w": 567,
+   "h": 737,
+   "sizeM": [
+    17.719,
+    23.031
+   ],
+   "pivotPx": [
+    265,
+    405
+   ],
+   "pivot": [
+    0.467372,
+    0.450475
+   ],
+   "rowDir": 4,
+   "rgbaSha256": "8cab5e432e511b9f22945a5b90310bb67259b0a09f1db08140ea4e1bfcaf4c07",
+   "glowPixels": 53698,
+   "glowRgbaSha256": "0fad3810e7b1a4ff5e8261707f0b0a58276706d6f57d0cfed6bec0f7f1500bac",
+   "replaces": {
+    "sameSize": true,
+    "samePivot": true,
+    "sameId": true,
+    "pr": 1673,
+    "file": "NmcCamp_tennisCourt_d4_4f53cda1.png",
+    "why": "its fence was drawn as dark rails and a dithered mesh"
+   },
+   "setPieceDef": "SetPiece_nmc_tennisCourt.asset"
+  },
+  {
+   "key": "camperA6",
+   "id": "camper.nmc_camp_a6",
+   "file": "NmcMissing_camperA6.png",
+   "glow": "NmcMissing_camperA6_glow.png",
+   "w": 185,
+   "h": 122,
+   "sizeM": [
+    5.781,
+    3.813
+   ],
+   "pivotPx": [
+    75,
+    75
+   ],
+   "pivot": [
+    0.405405,
+    0.385246
+   ],
+   "rowDir": 6,
+   "rgbaSha256": "2fb464a991f052003aba7dabc205dc8858a847ed8b194b333628bc74c9fe1d59",
+   "glowPixels": 2861,
+   "glowRgbaSha256": "9de8118d7d95ae4f3bf9d53c613b458a78ac7dcb916cd25c44f78616a86d60bd",
+   "replaces": {
+    "sameSize": true,
+    "samePivot": true,
+    "sameId": true,
+    "pr": 1673,
+    "file": "NmcCamp_CamperIso_d6_6bc915c2.png",
+    "why": "CamperIso shades with an ordered dither"
+   },
+   "setPieceDef": null
+  },
+  {
+   "key": "camperA10",
+   "id": "camper.nmc_camp_a10",
+   "file": "NmcMissing_camperA10.png",
+   "glow": "NmcMissing_camperA10_glow.png",
+   "w": 281,
+   "h": 139,
+   "sizeM": [
+    8.781,
+    4.344
+   ],
+   "pivotPx": [
+    120,
+    81
+   ],
+   "pivot": [
+    0.427046,
+    0.417266
+   ],
+   "rowDir": 6,
+   "rgbaSha256": "f297d104333a9bc513289778b464a6df8b55418032a75fd6f128ea261d62ef20",
+   "glowPixels": 228,
+   "glowRgbaSha256": "08391b15093ed17d4f0470c1acad8fb63f957694354a77007664fc83cb8352cb",
+   "replaces": {
+    "sameSize": true,
+    "samePivot": true,
+    "sameId": true,
+    "pr": 1673,
+    "file": "NmcCamp_CamperIso_d6_2843d0ac.png",
+    "why": "CamperIso shades with an ordered dither"
+   },
+   "setPieceDef": null
+  },
+  {
+   "key": "camperA24",
+   "id": "camper.nmc_camp_a24",
+   "file": "NmcMissing_camperA24.png",
+   "glow": "NmcMissing_camperA24_glow.png",
+   "w": 281,
+   "h": 127,
+   "sizeM": [
+    8.781,
+    3.969
+   ],
+   "pivotPx": [
+    161,
+    105
+   ],
+   "pivot": [
+    0.572954,
+    0.173228
+   ],
+   "rowDir": 2,
+   "rgbaSha256": "d6cad700a6a6b1f7566f4cf497395abf052c641e73f926a19e21bda4db666e2e",
+   "glowPixels": 1041,
+   "glowRgbaSha256": "1a1904410dcd6fdb18e1a0d488a0cc14f80e8cf05e15c47f934e753ce1cb96b6",
+   "replaces": {
+    "sameSize": true,
+    "samePivot": true,
+    "sameId": true,
+    "pr": 1673,
+    "file": "NmcCamp_CamperIso_d2_0d892f39.png",
+    "why": "CamperIso shades with an ordered dither"
+   },
+   "setPieceDef": null
+  }
+ ]
+}
