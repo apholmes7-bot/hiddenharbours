@@ -85,7 +85,7 @@
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
   // ---- geometry helpers (the St Peters kit's, verbatim in behaviour) ---------------------------------------------------------
   function F(out, v, mat, b, tag, em, tx) { const f = { v, mat, b: b || 0, db: 0, tag: tag || null, em: em || null }; if (tx) { f.uv = tx.uv; f.tex = tx.tex; } out.push(f); }
-  const TEX = {
+  const coursesEvery = (px) => { const c = px / (PPU * SE); return (u, v) => ((v / c) % 1 + 1) % 1 < 1 / px ? -1 : 0; }, TEX = {
     hribs: (u, v) => ((v / 0.115) % 1 + 1) % 1 < 0.3 ? -1 : 0,                       // aluminium siding, horizontal
     ribs: (u) => ((u / 0.16) % 1 + 1) % 1 < 0.45 ? 0 : -1,
     boards: (u, v) => ((v / 0.2) % 1 + 1) % 1 < 0.16 ? -1 : 0,
@@ -98,7 +98,7 @@
     wire: (u, v) => ((u / 0.05) % 1 + 1) % 1 < 0.5 && ((v / 0.05) % 1 + 1) % 1 < 0.5 ? 0 : -1,
     // 1.2.0: coursed ashlar (0.42 m courses, 0.9 m blocks, broken joints, a lighter block now and then); brick pavers in running bond
     ashlar: (u, v) => { const row = Math.floor(v / 0.42), fv = v - row * 0.42; if (fv < 0.045) return -1; const uu = u + ((row & 1) ? 0.45 : 0), col = Math.floor(uu / 0.9), fu = uu - col * 0.9; if (fu < 0.045) return -1; return (((col * 73856093) ^ (row * 19349663)) >>> 0) % 7 === 0 ? 1 : 0; },
-    pavers: (u, v) => { const row = Math.floor(v / 0.1); return ((v / 0.1) % 1 + 1) % 1 < 0.14 || ((((u / 0.2) + (row & 1) * 0.5) % 1) + 1) % 1 < 0.1 ? -1 : 0; },
+    pavers: (u, v) => { const row = Math.floor(v / 0.1); return ((v / 0.1) % 1 + 1) % 1 < 0.14 || ((((u / 0.2) + (row & 1) * 0.5) % 1) + 1) % 1 < 0.1 ? -1 : 0; },   paverCourses: coursesEvery(10), ashlarCourses: coursesEvery(19),   // the Route 91 bridge's walks and parapets, seen from above: a joint one pixel wide every 10 and 19 pixels, never a stipple
     // 1.3.0: sandstone bedding: beds about 0.2 m, a lighter bed now and then, a joint every metre or so
     bedding: (u, v) => { const row = Math.floor(v / 0.2), fv = v - row * 0.2; if (fv < 0.035) return -1; const col = Math.floor(u / 1.1 + row * 0.37), fu = u / 1.1 + row * 0.37 - col; if (fu < 0.03) return -1; let h = Math.imul(row + 7, 374761393) ^ Math.imul(col + 3, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) % 6 === 0 ? 1 : 0; },
   };
@@ -592,8 +592,8 @@
       for (const a of [-hr + 0.15, hr - 0.27]) F(out, [[a, -hL, D + 0.004], [a + 0.12, -hL, D + 0.004], [a + 0.12, hL, D + 0.004], [a, hL, D + 0.004]], 'lineW', 0.12, 'deck.edgeLine');
       for (const s of [-1, 1]) {
         box(out, s < 0 ? -kb : hr, s < 0 ? -hr : kb, -hL, hL, D - 0.02, D + 0.15, 'granite', 'deck.kerb');
-        boxT(out, s < 0 ? -pw : kb, s < 0 ? -kb : pw, -hL, hL, D - 0.02, D + 0.14, 'brick', 'deck.sidewalk', 'pavers');
-        boxT(out, s < 0 ? -hw : pw, s < 0 ? -pw : hw, -hL, hL, D - 0.02, D + 0.5, 'granite', 'deck.parapet', 'ashlar');
+        boxT(out, s < 0 ? -pw : kb, s < 0 ? -kb : pw, -hL, hL, D - 0.02, D + 0.14, 'brick', 'deck.sidewalk', 'paverCourses');
+        boxT(out, s < 0 ? -hw : pw, s < 0 ? -pw : hw, -hL, hL, D - 0.02, D + 0.5, 'granite', 'deck.parapet', 'ashlarCourses');
         railRun(out, [s * (hw - 0.22), -hL + 0.95], [s * (hw - 0.22), hL - 0.95], D + 0.5, 0.64, { post: 1.8, mat: 'railGreen', rails: [0.6, 0.3, 0.08], tag: 'deck.railing' }); }
       // the newels: granite, capped, a lantern on each, a bronze plate on the face toward the approach
       const NWh = 0.48, words = [];
@@ -1043,11 +1043,11 @@
   // =====================================================================================================================
   //  THE CAMERA, THE CELL, THE LIGHT (the St Peters kit's)
   // =====================================================================================================================
-  const MODELS = new Map();
+  const MODELS = new Map(), FLAT = { aoRes: 32, sunRes: 64, thinPx: 6, thinRadius: 2, listedRadius: 6, blobPx: 6, texturedAgree: 3, passes: 3, listed: { routeBridge: ['deck.sidewalk', 'deck.parapet', 'deck.kerb'] } };   // the light maps as fine as the 32 px art grid or finer; the flat pass's limits; the faces a fine railing shadows
   function spec(key, o) { const P = PIECES[key]; if (!P) throw new Error('NmcSetPieces: no piece "' + key + '"'); return Object.assign({}, P.defaults, o || {}); }
   function geomKey(key, o) { const s = spec(key, o), g = {}; for (const k of Object.keys(PIECES[key].defaults)) g[k] = s[k]; return key + '|' + JSON.stringify(g); }
   function built(key, o) { const gk = geomKey(key, o); let B = MODELS.get(gk); if (B) return B;
-    const s = spec(key, o), b = PIECES[key].build(s), mdl = LT().model(b.faces, b.mats, { aoRes: 12, sunRes: 24 });
+    const s = spec(key, o), b = PIECES[key].build(s), mdl = LT().model(b.faces, b.mats, { aoRes: FLAT.aoRes, sunRes: FLAT.sunRes });
     B = { key, s, b, mdl }; MODELS.set(gk, B); if (MODELS.size > 64) MODELS.delete(MODELS.keys().next().value); return B; }
   function basis(dir) { const a = ((dir | 0) % 8) * Math.PI / 4; return { ct: Math.cos(a), st: Math.sin(a), se: SE, ce: CE, S: PPU }; }
   function projRaw(p, B) { const xr = p[0] * B.ct - p[1] * B.st, yr = p[0] * B.st + p[1] * B.ct; return [xr * B.S, -(yr * B.se + p[2] * B.ce) * B.S, yr * B.ce - p[2] * B.se]; }
@@ -1056,7 +1056,49 @@
     const pad = 3, ox = Math.ceil(-x0) + pad, oy = Math.ceil(-y0) + pad; return { w: Math.ceil(x1 - x0) + 2 * pad + 1, h: Math.ceil(y1 - y0) + 2 * pad + 1, px: ox, py: oy, C: Object.assign({}, B, { ox, oy }) }; }
   function frame(key, dir, o) { const B0 = built(key, o), c = cellOf(B0, dir), fr = LT().frame(B0.mdl, c.C, c.w, c.h); fr.cell = c; fr.piece = key; fr.dir = dir | 0; fr.built = B0; if (!fr.C) fr.C = c.C; return fr; }
   function skyOf(o) { return LT().skyOf(o || {}); }
-  function relight(fr, sky, o) { o = o || {}; const lit = o.lit != null ? +o.lit : 0; return LT().relight(fr, sky || skyOf(o), { outline: !!o.outline, lights: o.lights || [], emit: () => lit }); }
+  function relight(fr, sky, o) { o = o || {}; const lit = o.lit != null ? +o.lit : 0, px = LT().relight(fr, sky || skyOf(o), { outline: !!o.outline, lights: o.lights || [], emit: () => lit }); if (!o.outline && o.flat !== false) flat(fr, px); return px; }
+  /* FLAT TONES. The light reads occlusion maps, and a map texel never lands square on an art pixel, so a lit frame can carry
+     stray pixels inside a face that should be one flat tone. Flat stepped tones are the look, so the light ends with this pass:
+       THIN   a face at most FLAT.thinPx wide on screen, or one a piece lists by tag (FLAT.listed), takes, pixel by pixel, the
+              commonest colour of its own pixels on the same texture step in a (2 r + 1) window: paint lines, kerbs and the
+              walks under a railing lose their ticks; shadows keep their shape and courses their joints.
+       BLOBS  inside one untextured face, an island of at most FLAT.blobPx pixels that does not touch the silhouette takes the
+              commonest colour its own face carries round it (the tick a paint line leaves on the road beside it). Inside a textured face only a single pixel is taken, and only when at least
+              FLAT.texturedAgree of its four neighbours agree and sit on its own texture step, so a joint or a board gap one
+              pixel wide is never taken for a stray.
+     The silhouette, every boundary between two faces and every colour stay the light's: no pixel gains a colour its own face
+     did not already carry in this frame. Deterministic. { flat: false } gives the light as it left CoastalPass. */
+  function flat(fr, px) {
+    const W = fr.W, H = fr.H, gb = fr.gb, faces = fr.mdl.faces, tags = fr.mdl.TAGS, N = W * H, col = new Int32Array(N); let changed = 0;
+    for (let i = 0; i < N; i++) col[i] = px[i * 4 + 3] ? (px[i * 4] << 16 | px[i * 4 + 1] << 8 | px[i * 4 + 2]) : -1;
+    const put = (i, c) => { col[i] = c; px[i * 4] = c >> 16; px[i * 4 + 1] = (c >> 8) & 255; px[i * 4 + 2] = c & 255; };
+    const box = new Map(), listed = FLAT.listed[fr.piece] || [], thin = new Map();
+    for (let i = 0; i < N; i++) { if (col[i] < 0) continue; const f = gb.fid[i], x = i % W, y = (i / W) | 0; let b = box.get(f); if (!b) box.set(f, b = [x, x, y, y]); if (x < b[0]) b[0] = x; if (x > b[1]) b[1] = x; if (y < b[2]) b[2] = y; if (y > b[3]) b[3] = y; }
+    for (const [f, b] of box) { if (listed.includes(tags[faces[f].ti])) thin.set(f, FLAT.listedRadius); else if (!faces[f].tex && Math.min(b[1] - b[0], b[3] - b[2]) + 1 <= FLAT.thinPx) thin.set(f, FLAT.thinRadius); }
+    if (thin.size) { const src = col.slice();
+      for (let i = 0; i < N; i++) { const f = gb.fid[i]; if (src[i] < 0 || !thin.has(f)) continue; const R = thin.get(f), x = i % W, y = (i / W) | 0, votes = new Map();
+        for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue; const j = yy * W + xx; if (src[j] < 0 || gb.fid[j] !== f || gb.sb[j] !== gb.sb[i]) continue; votes.set(src[j], (votes.get(src[j]) || 0) + 1); }
+        let best = src[i], bn = votes.get(src[i]) || 0; for (const [c, n] of votes) if (n > bn) { best = c; bn = n; }
+        if (best !== src[i]) { put(i, best); changed++; } } }
+    const stamp = new Int32Array(N);
+    for (let pass = 1; pass <= FLAT.passes; pass++) { let did = 0, mark = 0; stamp.fill(0);
+      for (let s = 0; s < N; s++) { if (stamp[s] || col[s] < 0) continue; const fid = gb.fid[s], c = col[s], textured = !!faces[fid].tex, cap = textured ? 1 : FLAT.blobPx;
+        const comp = [s]; stamp[s] = ++mark; let ok = true; const border = new Map();
+        for (let q = 0; q < comp.length && ok; q++) { const i = comp[q], x = i % W, y = (i / W) | 0;
+          for (const j of [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, y > 0 ? i - W : -1, y < H - 1 ? i + W : -1]) {
+            if (j < 0 || col[j] < 0) { ok = false; break; }
+            if (gb.fid[j] !== fid) { if (textured) { ok = false; break; } continue; }
+            if (col[j] !== c) { if (!textured || gb.sb[j] === gb.sb[i]) border.set(col[j], (border.get(col[j]) || 0) + 1); continue; }
+            if (stamp[j] === mark) continue;
+            if (stamp[j] || comp.length >= cap) { ok = false; break; }
+            stamp[j] = mark; comp.push(j); } }
+        if (!ok || !border.size) continue;
+        let best = -1, bn = 0, tot = 0; for (const [k, n] of border) { tot += n; if (n > bn || (n === bn && k < best)) { best = k; bn = n; } }
+        if (textured ? bn < FLAT.texturedAgree : bn * 2 < tot) continue;
+        for (const i of comp) put(i, best); did += comp.length; }
+      changed += did; if (!did) break; }
+    return changed;
+  }
   function render(key, dir, o) { o = o || {}; const fr = frame(key, dir, o); return { w: fr.W, h: fr.H, px: fr.cell.px, py: fr.cell.py, rgba: relight(fr, o.sky || skyOf(o), o), frame: fr }; }
   function castShadow(fr, sky) { return LT().castShadow(fr, sky, { z: 0 }); }
   function view(fr, ch, sky) { return LT().view(fr, ch, sky); }
@@ -1081,7 +1123,7 @@
   }
   // a piece painted pixel by pixel (the Falls' water): { w, h, px, py, rgba, Z }
   function paint(key, o) { const P = PIECES[key]; if (!P || !P.paint) throw new Error('NmcSetPieces: ' + key + ' has no painter'); return P.paint(spec(key, o)); }
-  const API = { VERSION, PPU, RAMPS, PIECES, KEYS: Object.keys(PIECES), CRANE, LOADS, CRANE_STATES, craneState, craneIK, craneTipZ, spec, built, basis, projRaw, cellOf, frame, relight, render, castShadow, view, facings, anchors, footprint, gameplay, skyOf, NAMES, paint, fallsZ, lipOff };
+  const API = { VERSION, PPU, RAMPS, PIECES, KEYS: Object.keys(PIECES), CRANE, LOADS, CRANE_STATES, craneState, craneIK, craneTipZ, spec, built, basis, projRaw, cellOf, frame, relight, render, flat, FLAT, castShadow, view, facings, anchors, footprint, gameplay, skyOf, NAMES, paint, fallsZ, lipOff };
   root.NmcSetPieces = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
