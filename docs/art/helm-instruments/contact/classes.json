@@ -1,0 +1,231 @@
+[
+  {
+    "class": "1_dory",
+    "title": "Dory (oars)",
+    "band": [],
+    "band_width": 0,
+    "band_pieces": 0,
+    "fits_band": true,
+    "note": "nothing on purpose: a rowed boat has no helm instruments"
+  },
+  {
+    "class": "2_outboard_tiller",
+    "title": "Outboard tiller boats (dory outboard, punt, punt upgraded)",
+    "band": [
+      "*tiller_dory",
+      "*tiller_punt",
+      "gear",
+      "portable_tank"
+    ],
+    "band_width": 808,
+    "band_pieces": 4,
+    "fits_band": true,
+    "note": "no band: these hulls steer by the tiller card, now drawn at each lean. The dory outboard carries the small tiller, the punt and punt upgraded the heavier one; the gear lamps stand beside it and the portable tank sits on the boards with its cap gauge"
+  },
+  {
+    "class": "3_console_skiff",
+    "title": "Outboard console skiffs and RIBs (console, sport, mk2, tender, Zodiac FRC)",
+    "band": [
+      "cap",
+      "switches",
+      "tach",
+      "sounder",
+      "*wheel",
+      "compass_white",
+      "fuel",
+      "*drive_g",
+      "cap"
+    ],
+    "band_width": 944,
+    "band_pieces": 9,
+    "fits_band": true,
+    "note": "open boat, white card. No autopilot: these hulls carry outboards"
+  },
+  {
+    "class": "3b_twin_skiff",
+    "title": "Twin-outboard skiffs and RIBs (sport twin, Zodiac Hurricane)",
+    "band": [
+      "cap",
+      "switches",
+      "tach_twin",
+      "sounder",
+      "*wheel",
+      "compass_white",
+      "fuel",
+      "twin_levers",
+      "cap"
+    ],
+    "band_width": 920,
+    "band_pieces": 9,
+    "fits_band": true,
+    "note": "open boat, white card; tach_twin and the twin levers in place of the single tach and lever"
+  },
+  {
+    "class": "4_runabout",
+    "title": "Sterndrive and jet runabouts (bowrider, go-fast, express cruiser)",
+    "band": [
+      "cap",
+      "switches",
+      "tach",
+      "temp_oil",
+      "sounder",
+      "*wheel",
+      "compass_white",
+      "speed",
+      "fuel",
+      "*drive",
+      "cap"
+    ],
+    "band_width": 1096,
+    "band_pieces": 11,
+    "fits_band": true,
+    "note": "open boat, white card; inboard engines: temperature and oil, a speed log. No autopilot (ruled out)"
+  },
+  {
+    "class": "5_novi",
+    "title": "Novi lobster boats (19 hulls)",
+    "band": [
+      "cap",
+      "switches",
+      "tach",
+      "sounder",
+      "radar",
+      "*wheel",
+      "compass",
+      "hauler",
+      "fuel",
+      "*drive",
+      "cap"
+    ],
+    "band_width": 1144,
+    "band_pieces": 11,
+    "fits_band": true,
+    "note": "wheelhouse, black card: the pilot band's own set with the hauler where the plotter housing was. No Loran (ruled out). Left out for want of room: temp_oil, vhf, autopilot"
+  },
+  {
+    "class": "6_cape",
+    "title": "Cape Islander (1982 wheelhouse: the Loran hull)",
+    "band": [
+      "cap",
+      "switches",
+      "tach",
+      "sounder",
+      "loran",
+      "*wheel",
+      "compass",
+      "radar",
+      "fuel",
+      "*drive",
+      "cap"
+    ],
+    "band_width": 1176,
+    "band_pieces": 11,
+    "fits_band": true,
+    "note": "wheelhouse, black card; the Loran beside the sounder. No plotter (ruled out). Left out for want of room: temp_oil, vhf, autopilot. Until a hauler can be driven the radar holds the hauler's place (see 6b)"
+  },
+  {
+    "class": "6b_cape_hauler",
+    "title": "Cape Islander, once a hauler can be driven",
+    "band": [
+      "cap",
+      "switches",
+      "tach",
+      "sounder",
+      "loran",
+      "*wheel",
+      "compass",
+      "hauler",
+      "fuel",
+      "*drive",
+      "cap"
+    ],
+    "band_width": 1152,
+    "band_pieces": 11,
+    "fits_band": true,
+    "note": "the owner's ruling of 12-05: the hauler in place of the radar once the game can drive a hauler. Left out: radar, temp_oil, vhf, autopilot"
+  },
+  {
+    "class": "7_sportfisher",
+    "title": "Sport fishers and motor yacht 84 (twin diesels)",
+    "band": [
+      "cap",
+      "switches",
+      "tach_twin",
+      "sounder",
+      "radar",
+      "*wheel",
+      "compass",
+      "plotter",
+      "tanks",
+      "twin_levers",
+      "cap"
+    ],
+    "band_width": 1128,
+    "band_pieces": 11,
+    "fits_band": true,
+    "note": "wheelhouse (the lower helm), black card; twin diesels and split tanks. Left out: temp_oil, vhf, autopilot"
+  },
+  {
+    "class": "8_dragger",
+    "title": "Draggers and stern trawlers (wheelhouse)",
+    "band": [
+      "cap",
+      "tach",
+      "sounder",
+      "radar",
+      "paper_chart",
+      "*wheel",
+      "compass",
+      "winch",
+      "fuel",
+      "*drive",
+      "cap"
+    ],
+    "band_width": 1168,
+    "band_pieces": 11,
+    "fits_band": true,
+    "note": "wheelhouse, black card; the winch control for the warps and the paper chart. Left out: switches, warn_lamps, temp_oil, vhf, autopilot"
+  },
+  {
+    "class": "9_ship",
+    "title": "Ships (coastal packet, tanker, expedition yacht 120: the bridge)",
+    "band": [
+      "cap",
+      "warn_lamps",
+      "sounder",
+      "radar",
+      "vhf",
+      "*wheel",
+      "compass",
+      "plotter",
+      "autopilot",
+      "telegraph",
+      "cap"
+    ],
+    "band_width": 1120,
+    "band_pieces": 11,
+    "fits_band": true,
+    "note": "bridge, black card; the engine order telegraph in place of a lever. Left out: temp_oil, tanks"
+  },
+  {
+    "class": "10_sloop",
+    "title": "Sloops (sloop 30, sloop 88)",
+    "band": [
+      "cap",
+      "switches",
+      "sounder",
+      "speed",
+      "wind_speed",
+      "*wind",
+      "*wheel",
+      "compass_white",
+      "autopilot",
+      "vhf",
+      "cap"
+    ],
+    "band_width": 1136,
+    "band_pieces": 11,
+    "fits_band": true,
+    "note": "open cockpit, white card; sail: the redrawn wind dial, wind speed and the speed log lead; the auxiliary engine is not drawn here"
+  }
+]
