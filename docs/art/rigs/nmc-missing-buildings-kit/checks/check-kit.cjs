@@ -28,7 +28,11 @@
        says it is lit; its tube colour is none of the colours main street's signs use;
      each _sign picture is the day picture's size, its meta the day picture's rect and pivot; it is flat (one colour, the tube's,
        fully opaque: no halo, no falloff) and holds the sign's tube pixels and nothing else (its face's glyphs at 1:1, each the
-       unlit tube colour by day); no _sign file is left behind for a sign that is not lit.
+       unlit tube colour by day); no _sign file is left behind for a sign that is not lit; a piece with no lit sign passes with
+       no sign entry and no _sign picture at all;
+   and round 7 of 12-05 (era): every piece records its era (rustic, mid or contemporary, as pieces.cjs judges it) and why; a rustic
+     building has no lit sign and no LED, metal halide or neon lamp; a mid one at most one modest lit sign (neon or a backlit box)
+     and no LED or metal halide lamp.
      the re-bake writes the same bytes; the pinned kit files are the ones sources.json names; no file of this folder uses the
    word the handoff retires for a bucket. */
 const fs = require('fs'), path = require('path'), cp = require('child_process');
@@ -41,7 +45,7 @@ const hex = (r, g, b) => '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0'
 /* round 5 and 6 of 12-05: lamp kinds and lit signs. A lamp's colour must suit its kind: incandescent and sodium warm (red well over
    blue); metal halide and LED a white that is neutral or cool (blue at least red's less 24, every channel over 180); fluorescent
    green-white (green the strongest); navigation and marker lights red, green or white; neon its own colour. */
-const HEX = /^#[0-9a-f]{6}$/, WHEN = ['always', 'at night', 'opening hours'], SIGN_KINDS = ['neon', 'backlit box'];
+const HEX = /^#[0-9a-f]{6}$/, WHEN = ['always', 'at night', 'opening hours'], SIGN_KINDS = ['neon', 'backlit box'], ERAS = ['rustic', 'mid', 'contemporary'];
 const LIGHT_KINDS = ['high-pressure sodium', 'metal halide', 'LED', 'fluorescent', 'incandescent', 'neon', 'navigation light', 'marker light'];
 const rgbOf = (h) => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16)), dist = (a, b) => { const p = rgbOf(a), q = rgbOf(b); return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]); };
 const suits = (kind, h) => { const [r, g, b] = rgbOf(h);
@@ -108,7 +112,12 @@ for (const p of P) {
   const asset = p.def ? fs.readFileSync(path.join(ROOT, DEFS, 'SetPiece_nmc_' + p.key + '.asset'), 'utf8') : null;
   // lit signs (round 5 of 12-05): the full data, and a _sign picture the day picture's size and pivot holding the tubes alone, flat
   { const litM = ctx().NmcStores.frame('mb_' + p.kind, p.dir, p.opts).mdl.dims.x.signs.filter(q => q.neon), LS = side.litSigns || [], SM = s.signs || [];
-    ok(Array.isArray(side.litSigns) && LS.length === litM.length && SM.length === litM.length, p.key + ': one sidecar entry and one _sign picture for each lit sign (' + litM.length + ')');
+    ok((side.litSigns === undefined || Array.isArray(side.litSigns)) && LS.length === litM.length && SM.length === litM.length, p.key + ': one sidecar entry and one _sign picture for each lit sign, none at all if it has none (' + litM.length + ')');
+    // round 7: the building's era, and its signs and lamps fit it
+    const kinds = side.lights.map(l => l.kind);
+    ok(ERAS.includes(side.era) && side.era === p.era && typeof side.eraWhy === 'string' && side.eraWhy.length > 0, p.key + ': its era is recorded (' + side.era + ': ' + side.eraWhy + ')');
+    if (side.era === 'rustic') ok(!LS.length && !SM.length && !kinds.some(k => ['LED', 'metal halide', 'neon'].includes(k)), p.key + ': a rustic building has no lit sign and no LED, metal halide or neon lamp (' + LS.length + ' lit signs; ' + kinds.join(', ') + ')');
+    if (side.era === 'mid') ok(LS.length <= 1 && LS.every(q => SIGN_KINDS.includes(q.kind)) && !kinds.some(k => ['LED', 'metal halide'].includes(k)), p.key + ': a mid building has at most one modest lit sign and no LED or metal halide lamp (' + kinds.join(', ') + ')');
     for (const f of fs.readdirSync(folder).filter(f => f.startsWith(p.file + '_sign') && /\.png(\.meta)?$/.test(f))) ok(LS.some(q => f === q.sprite || f === q.sprite + '.meta'), p.key + ': no _sign file left behind (' + f + ')');
     LS.forEach((q, k) => { const ms = litM[k] || { neon: {} }, sm = SM[k] || {}, w = side.words.find(x => x.lit === q.id);
       ok(q.id === 'sign_' + (k + 1) && typeof q.text === 'string' && q.text.length > 0 && SIGN_KINDS.includes(q.kind) && q.sprite === p.file + '_sign' + (k ? '_' + (k + 1) : '') + '.png'
