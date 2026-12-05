@@ -98,7 +98,7 @@
                 155.7432861328125,
                 209.1947784423828
             ],
-            "pngBytes": 306714,
+            "pngBytes": 159199,
             "runtimeBytesRgba32": 4467456,
             "cropSaving": 0.9123615622520447
         },
@@ -192,7 +192,7 @@
                 NaN,
                 NaN
             ],
-            "pngBytes": 359731,
+            "pngBytes": 176076,
             "runtimeBytesRgba32": 4547840,
             "cropSaving": 0.8929415941238403
         },
@@ -286,7 +286,7 @@
                 148.7432861328125,
                 199.14041137695313
             ],
-            "pngBytes": 281081,
+            "pngBytes": 147550,
             "runtimeBytesRgba32": 4070400,
             "cropSaving": 0.920150637626648
         },
@@ -380,7 +380,7 @@
                 164.7432861328125,
                 222.77633666992188
             ],
-            "pngBytes": 343076,
+            "pngBytes": 177504,
             "runtimeBytesRgba32": 4195760,
             "cropSaving": 0.901229739189148
         },
@@ -474,7 +474,7 @@
                 183.7432861328125,
                 250.939453125
             ],
-            "pngBytes": 412009,
+            "pngBytes": 213760,
             "runtimeBytesRgba32": 5268160,
             "cropSaving": 0.8759849071502686
         },
@@ -568,7 +568,7 @@
                 158.7432861328125,
                 213.7219696044922
             ],
-            "pngBytes": 316570,
+            "pngBytes": 163459,
             "runtimeBytesRgba32": 3880320,
             "cropSaving": 0.9086553454399109
         },
@@ -662,7 +662,7 @@
                 177.7432861328125,
                 232.7219696044922
             ],
-            "pngBytes": 261952,
+            "pngBytes": 142418,
             "runtimeBytesRgba32": 4141760,
             "cropSaving": 0.9025009274482727
         },
@@ -756,7 +756,7 @@
                 161.7432861328125,
                 218.2491455078125
             ],
-            "pngBytes": 330097,
+            "pngBytes": 168436,
             "runtimeBytesRgba32": 4032000,
             "cropSaving": 0.9050847291946411
         },
@@ -850,7 +850,7 @@
                 180.7432861328125,
                 237.2491455078125
             ],
-            "pngBytes": 268350,
+            "pngBytes": 146813,
             "runtimeBytesRgba32": 4284000,
             "cropSaving": 0.8991525173187256
         },
@@ -944,7 +944,7 @@
                 161.7432861328125,
                 218.2491455078125
             ],
-            "pngBytes": 333880,
+            "pngBytes": 172741,
             "runtimeBytesRgba32": 4032000,
             "cropSaving": 0.9050847291946411
         },
@@ -1038,7 +1038,7 @@
                 180.7432861328125,
                 237.2491455078125
             ],
-            "pngBytes": 269592,
+            "pngBytes": 148001,
             "runtimeBytesRgba32": 4284000,
             "cropSaving": 0.8991525173187256
         }
@@ -1080,7 +1080,7 @@
             "floorY": [],
             "hearthX": [],
             "hearthY": [],
-            "pngBytes": 12737,
+            "pngBytes": 10367,
             "runtimeBytesRgba32": 212352,
             "cropSaving": 0.9686389565467835
         },
@@ -1111,7 +1111,7 @@
             "footprintWidthMetres": 0.0,
             "footprintLengthMetres": 0.0,
             "storeyHeightMetres": 0.0,
-            "propFootprintWidth": 2.315000057220459,
+            "propFootprintWidth": 1.4149999618530274,
             "propFootprintDepth": 0.7799999713897705,
             "convention": "CounterClockwise",
             "doorX": [],
@@ -1120,7 +1120,7 @@
             "floorY": [],
             "hearthX": [],
             "hearthY": [],
-            "pngBytes": 5916,
+            "pngBytes": 3802,
             "runtimeBytesRgba32": 91584,
             "cropSaving": 0.9864744544029236
         },
@@ -1160,7 +1160,7 @@
             "floorY": [],
             "hearthX": [],
             "hearthY": [],
-            "pngBytes": 3379,
+            "pngBytes": 2322,
             "runtimeBytesRgba32": 31488,
             "cropSaving": 0.9953497052192688
         },
@@ -1200,7 +1200,7 @@
             "floorY": [],
             "hearthX": [],
             "hearthY": [],
-            "pngBytes": 4680,
+            "pngBytes": 2836,
             "runtimeBytesRgba32": 62720,
             "cropSaving": 0.99073725938797
         },
@@ -1240,7 +1240,7 @@
             "floorY": [],
             "hearthX": [],
             "hearthY": [],
-            "pngBytes": 3673,
+            "pngBytes": 2157,
             "runtimeBytesRgba32": 40320,
             "cropSaving": 0.9940453767776489
         }
