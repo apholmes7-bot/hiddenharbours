@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Fishing::HiddenHarbours.Fishing.PickingBedDef
   Id: pickingbed.st_peters_west_trail_mussels
   RegionId: region.st_peters
-  Position: {x: 9, y: -78}
+  Position: {x: -12, y: -66}
   Species: {fileID: 11400000, guid: e4f23dee389b556783c3affd8a9376fe, type: 2}
   Capacity: 16
   RegrowDays: 2
-  UncoveredBelowMetres: 0
+  UncoveredBelowMetres: -0.65
   ReachMetres: 1.25
   MarkerSprite: {fileID: -1056436743, guid: 9728f37a99fef4cbf30f14b41260c348, type: 3}
   MarkerMaterial: {fileID: 0}

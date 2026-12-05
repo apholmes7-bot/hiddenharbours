@@ -43,12 +43,12 @@ The host reaches St Peters through the named layer-refresh step `PickingBeds` (`
 
 | Placed bed | Position | Capacity | Regrowth | Uncovered below | Marker |
 | --- | --- | ---: | ---: | ---: | --- |
-| `pickingbed.st_peters_west_trail_mussels` | (9, -78) | 16 | 2 days | 0 m | knotted wrack |
-| `pickingbed.st_peters_west_ledge_mussels` | (-2, -74) | 16 | 2 days | 0 m | knotted wrack |
+| `pickingbed.st_peters_west_trail_mussels` | (-12, -66) | 16 | 2 days | -0.65 m | knotted wrack |
+| `pickingbed.st_peters_west_ledge_mussels` | (-5.8, -74.6) | 16 | 2 days | -0.6 m | knotted wrack |
 | `pickingbed.st_peters_ledge_bench_mussels` | (-8, -65.5) | 16 | 2 days | -0.45 m | knotted wrack |
-| `pickingbed.st_peters_west_trail_oysters` | (5, -83) | 8 | 4 days | -0.65 m | bladderwrack |
+| `pickingbed.st_peters_west_trail_oysters` | (-10.5, -70) | 8 | 4 days | -0.8 m | bladderwrack |
 
-The positions are on the south-west ledge run, reached by the west trail (its foot is near (25, -81)), read from the painted height map: each sits at or just below its uncovered height, so it bares on every low tide including neaps (neap low water is about -0.99 m). They are 56 to 77 m from the nearest clam hole. Walkability and the look in the scene are not verified in the editor.
+The positions are on the south-west ledge run, reached by the west trail (its foot is near (25, -81)), read from the painted height map: each sits at or just below its uncovered height, so it bares on every low tide including neaps (neap low water is about -0.99 m). Each sits on weedy rock, not sand (checked in pictures of the scene at low and high water, midday and night); three first positions on bare sand were moved onto the nearest rock, and the ids were kept, so "west_trail" in an id names the route, not the spot. They are at least 55 m from the nearest clam hole. The straight walk from the trail foot to each bed crosses no solid collider and stays dry at a neap low water (`PickingBedPlatePlayTests` records it). The player was placed at each bed in the test, not walked there by hand.
 
 ## Saving later
 

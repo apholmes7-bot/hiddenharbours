@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Fishing::HiddenHarbours.Fishing.PickingBedDef
   Id: pickingbed.st_peters_west_trail_oysters
   RegionId: region.st_peters
-  Position: {x: 5, y: -83}
+  Position: {x: -10.5, y: -70}
   Species: {fileID: 11400000, guid: a35538f9782e2022a40831ca5e5f2f5f, type: 2}
   Capacity: 8
   RegrowDays: 4
-  UncoveredBelowMetres: -0.65
+  UncoveredBelowMetres: -0.8
   ReachMetres: 1.25
   MarkerSprite: {fileID: -480496990, guid: 3e0c4c744b7eae6653bdbb0e6efb932c, type: 3}
   MarkerMaterial: {fileID: 0}
