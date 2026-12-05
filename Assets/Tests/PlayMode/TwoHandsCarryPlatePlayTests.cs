@@ -279,5 +279,62 @@ namespace HiddenHarbours.Tests.PlayMode
 
             File.WriteAllLines(Path.Combine(_out, "notes.txt"), notes);
         }
+
+        /// <summary>
+        /// At the helm and at the oars his hands are on the wheel and the looms, so what he carries is put
+        /// away (<see cref="GameConfig.CarriedStowModes"/>): the shovel and the bucket are not drawn, the rod
+        /// rides his back. Then free again, each is back in the hand it was in.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator Plate_HelmAndOars_PutTheHeldThingsAway_AndGiveThemBack()
+        {
+            PlatesWanted();
+            var notes = new List<string>();
+
+            Fisher f = BuildFisher(Vector2.zero);
+            CarriableTool shovel = Tool(ShovelPath, new Vector2(0.2f, 0f));
+            CarriableBucket bucket = ClamBucket(new Vector2(0.3f, 0f), clams: 8);
+            yield return Settle();
+            Assert.AreEqual(CarryRefusal.None, f.Hands.TryPickUp(shovel));
+            Assert.AreEqual(CarryRefusal.None, f.Hands.TryPickUp(bucket));
+            CarryHandSide shovelHand = f.Hands.Slots.SideOf(shovel), bucketHand = f.Hands.Slots.SideOf(bucket);
+            yield return Settle();
+
+            yield return ShootStance(f, CharacterStance.Helm, "E-helm-shovel-bucket", notes);
+            yield return ShootStance(f, CharacterStance.Oars, "F-oars-shovel-bucket", notes);
+            Assert.AreEqual(shovelHand, f.Hands.Slots.SideOf(shovel), "the shovel is back in the same hand");
+            Assert.AreEqual(bucketHand, f.Hands.Slots.SideOf(bucket), "the bucket is back in the same hand");
+
+            f.Hands.TryPlace(shovel);
+            shovel.gameObject.SetActive(false);
+            CarriableTool rod = Tool(RodPath, new Vector2(0.2f, 0f));
+            yield return Settle();
+            Assert.AreEqual(CarryRefusal.None, f.Hands.TryPickUp(rod));
+            yield return ShootStance(f, CharacterStance.Helm, "G-helm-rod-bucket", notes);
+            yield return ShootStance(f, CharacterStance.Oars, "H-oars-rod-bucket", notes);
+
+            File.WriteAllLines(Path.Combine(_out, "notes-helm-oars.txt"), notes);
+        }
+
+        private IEnumerator ShootStance(Fisher f, CharacterStance stance, string prefix, List<string> notes)
+        {
+            foreach ((string name, float heading) in Facings)
+            {
+                f.Character.Stance = stance;
+                f.Character.HoldHeading(heading);
+                yield return Settle();
+                f.Character.Stance = stance;
+                yield return null;
+                Assert.IsTrue(f.Hands.HeldItemsStowed, $"{prefix}-{name}: the {stance} stows what he holds");
+                notes.Add($"{prefix}-{name}: stowed {f.Hands.HeldItemsStowed} drawn stance {f.Character.DrawnStance} " +
+                          $"slots L={f.Hands.Slots.Left?.DefId ?? "-"} R={f.Hands.Slots.Right?.DefId ?? "-"} " +
+                          $"pail mesh {(f.Hands.PailMesh != null && f.Hands.PailMesh.Drawing)} " +
+                          $"tool mesh {(f.Hands.ToolMesh != null && f.Hands.ToolMesh.Drawing)}");
+                Shoot(f.Go.transform.position, $"{prefix}-{name}");
+            }
+            f.Character.Stance = CharacterStance.Free;
+            yield return Settle();
+            Assert.IsFalse(f.Hands.HeldItemsStowed, $"{prefix}: free again");
+        }
     }
 }

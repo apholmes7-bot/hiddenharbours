@@ -128,6 +128,47 @@ namespace HiddenHarbours.Core
     }
 
     /// <summary>
+    /// <b>The modes in which whatever is in the hands is put out of the picture</b> rather than drawn:
+    /// his hands are on a wheel, the looms, a ladder's rungs, a steering wheel, or he is sat or lying
+    /// down, and a held thing hung from a wrist that is somewhere else floats or cuts through him. Which
+    /// modes stow is DATA (<see cref="GameConfig.CarriedStowModes"/>), so the owner can turn any one back
+    /// on without code. The hands themselves are never touched: what was in the left hand is in the left
+    /// hand again the frame the mode ends.
+    /// </summary>
+    [System.Flags]
+    public enum CarryStowModes
+    {
+        None = 0,
+        /// <summary>At a wheel or tiller (the helm stance).</summary>
+        Helm = 1 << 0,
+        /// <summary>At the oars (the oars stance).</summary>
+        Oars = 1 << 1,
+        /// <summary>On a ladder (the ladder clip).</summary>
+        Ladder = 1 << 2,
+        /// <summary>Seated on, in or under a fixture (a seat, a bath, a shower).</summary>
+        Seated = 1 << 3,
+        /// <summary>In a bed or bunk (the sleep beat).</summary>
+        Bunk = 1 << 4,
+        /// <summary>At the wheel of a vehicle.</summary>
+        Driving = 1 << 5,
+        /// <summary>Swimming or treading water.</summary>
+        Swim = 1 << 6,
+    }
+
+    /// <summary>The stow rule as pure maths: allocation-free, so the carrier can read it every frame.</summary>
+    public static class CarryStow
+    {
+        /// <summary>The modes that stow on the shipped config: every mode but <see cref="CarryStowModes.Swim"/>,
+        /// which keeps its own older switch.</summary>
+        public const CarryStowModes DefaultModes = CarryStowModes.Helm | CarryStowModes.Oars | CarryStowModes.Ladder
+                                                  | CarryStowModes.Seated | CarryStowModes.Bunk
+                                                  | CarryStowModes.Driving;
+
+        /// <summary>True when any mode he is in right now is one the config stows in.</summary>
+        public static bool Stows(CarryStowModes enabled, CarryStowModes now) => (enabled & now) != 0;
+    }
+
+    /// <summary>
     /// <b>A carrier with TWO hands</b> — the optional half of <see cref="ICarrier"/>, published so a lane
     /// that only has the read contract can still ask about the second hand.
     ///

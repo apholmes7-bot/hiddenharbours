@@ -1769,6 +1769,14 @@ namespace HiddenHarbours.Core
                  "swim pose it stood out of the water at full strength. Wading keeps them in his hands.")]
         public bool SwimStowsCarriedTools = true;
 
+        [Tooltip("The modes in which everything the player carries is put out of the picture (a rod rides " +
+                 "his back when its Def slings it): at the helm, at the oars, on a ladder, seated on a " +
+                 "fixture, in a bunk, driving. His hands are somewhere else then, and a held thing hung from " +
+                 "where his wrist would be floats or cuts through him. Each thing comes back to the SAME hand " +
+                 "when the mode ends. Untick a mode to keep things drawn in it. Swim is governed by " +
+                 "SwimStowsCarriedTools.")]
+        public CarryStowModes CarriedStowModes = CarryStow.DefaultModes;
+
         /// <summary>Code default for <see cref="HeldPropLineWidthPx"/>.</summary>
         public const float DefaultHeldPropLineWidthPx = 1.5f;
 

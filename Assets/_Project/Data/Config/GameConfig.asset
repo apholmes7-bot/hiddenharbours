@@ -1027,6 +1027,7 @@ MonoBehaviour:
   FigureDryStandsAtDeckHeight: 1
   FigureDeckStandingMaxMetres: 8
   SwimStowsCarriedTools: 1
+  CarriedStowModes: 63
   MeshRodInHand: 1
   HeldPropLineWidthPx: 1.5
   MeshCatchInHand: 1
