@@ -5,9 +5,11 @@
    For each piece in pieces.cjs (render: lib/render.cjs, the look pass: lib/look.cjs):
      Assets/_Project/Art/Sprites/NineMileCreek/MissingBuildings/<file>.png         the piece by day; its pivot is its foot point
      Assets/_Project/Art/Sprites/NineMileCreek/MissingBuildings/<file>_glow.png    window glass only (the lit panes), same size and pivot
+     Assets/_Project/Art/Sprites/NineMileCreek/MissingBuildings/<file>_sign.png    a lit sign's tubes alone in full colour, flat, same size and pivot
      the .meta beside each (PPU 32, point filter, no compression, one sprite, alignment 9 at the pivot) and beside the folder;
      NmcMissingBuildings.sprites.json beside them (every picture, its size, pivot and pixels' sha256);
-     gameplay/<key>.gameplay.json here (size in metres, foot, footprint blocks, sort line, lights, doors, words, panes);
+     gameplay/<key>.gameplay.json here (size in metres, foot, footprint blocks, sort line, lights with their kinds and colours, lit signs,
+       doors, words, panes);
      Assets/_Project/Data/SetPieces/SetPiece_nmc_<key>.asset (+ .meta) and its identity fixture, for a piece whose row is a SetPieceDef;
      sources.json here (the sha256 of every script loaded and of every picture's pixels).
    A .meta that exists keeps its GUID and sprite ids; a new one gets fresh ones once, and every later bake reads them back. */
@@ -24,6 +26,8 @@ const readOr = (f) => M.readOr(f);
 const asciiJson = (o, sp) => JSON.stringify(o, null, sp).replace(/[\u007f-￿]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
 const yq = (s) => "'" + String(s).replace(/'/g, "''") + "'";
 const v3 = (a) => '{x: ' + r3(a[0]) + ', y: ' + r3(a[1]) + ', z: ' + r3(a[2]) + '}', v2 = (a) => '{x: ' + r3(a[0]) + ', y: ' + r3(a[1]) + '}';
+
+const lit_ = (m) => m.signs.filter(s => s.neon); // the lit signs, in the model's order (sign_1, sign_2, ...)
 
 function sidecar(p, R, files) {
   const m = R.model, d = m.dims, cv = R.cv, turned = p.dir !== 4, sx = turned ? -1 : 1; // a piece rendered at dir 0 is the plan turned round
@@ -45,14 +49,19 @@ function sidecar(p, R, files) {
     bounds: { x: [r3(Math.min(sx * m.bounds[0], sx * m.bounds[1])), r3(Math.max(sx * m.bounds[0], sx * m.bounds[1]))], y: [r3(Math.min(sx * m.bounds[2], sx * m.bounds[3])), r3(Math.max(sx * m.bounds[2], sx * m.bounds[3]))], z: [m.bounds[4], m.bounds[5]] },
     blocks: m.blocks.map(b => b.map(pt)),
     sortLine: { y: r3(front), px: Math.round(cv.py - front * SE * PPU), note: 'a figure north of this line (above it on screen) is drawn behind the piece' },
-    lights: m.lamps.map((l, k) => ({ id: 'lamp_' + (k + 1), kind: l.kind, at: pt(l.at).slice(0, 2), heightM: r3(l.at[2]), px: pix(l.at),
+    lights: m.lamps.map((l, k) => ({ id: 'lamp_' + (k + 1), fixture: l.fixture, kind: l.kind, hex: l.col, at: pt(l.at).slice(0, 2), heightM: r3(l.at[2]), px: pix(l.at),
       over: l.sign != null ? (m.signs[l.sign].blank ? 'the name board (blank)' : m.signs[l.sign].text) : null, aim: l.aim ? pt(l.aim) : null,
       light: { colour: l.col, radiusM: l.r, intensity: l.I }, when: 'dusk to dawn', drawn: 'unlit in the day picture and absent from the _glow: the game lights it here' })),
+    litSigns: lit_(m).map((s, k) => { const c = [s.eC, s.n, (s.z0 + s.z1) / 2]; return { id: 'sign_' + (k + 1), text: s.text, kind: s.neon.kind, sprite: files.signs[k],
+      colours: [s.neon.tube], unlitColour: s.neon.unlit, castLight: { colour: s.neon.cast, radiusM: s.neon.r, strength: s.neon.I }, when: s.neon.when,
+      at: pt(c).slice(0, 2), heightM: r3(c[2]), px: pix(c), tubePixels: s.tubePixels, board: corners(s).map(pt), boardPx: corners(s).map(pix), letterPx: s.px,
+      drawn: 'by day the letters are the unlit tube (unlitColour); the _sign picture holds the tubes alone in full colour, flat: show it over the day picture while the sign is lit; the game adds the bloom and casts the light from sign_' + (k + 1) }; }),
     doors: m.st.map(s => ({ id: s.id, verb: s.verb, at: pt(s.at), stand: pt(s.stand) })),
     words: m.signs.map(s => s.blank
       ? { id: s.words, text: null, blank: true, kind: 'a sign board left blank: the name is not decided; the game letters it from the strings table', lamps: s.lamps,
           board: corners(s).map(pt), boardPx: corners(s).map(pix), letterPx: s.px }
-      : { ...(s.words ? { id: s.words } : {}), text: s.text, painted: true, kind: s.relief ? 'relief letters in the wall' : s.onDoor ? 'a plate on the door' : 'a sign board', face: s.face, onePixelPerPixel: true, lamps: s.lamps,
+      : { ...(s.words ? { id: s.words } : {}), text: s.text, ...(s.neon ? { painted: false, lit: 'sign_' + (lit_(m).indexOf(s) + 1) } : { painted: true }),
+          kind: s.neon ? 'neon tube letters on a sign board' : s.relief ? 'relief letters in the wall' : s.onDoor ? 'a plate on the door' : 'a sign board', face: s.face, onePixelPerPixel: true, lamps: s.lamps,
           board: corners(s).map(pt), boardPx: corners(s).map(pix), letterPx: s.px }),
     panes: { lit: lit.length, unlit: m.wins.length - lit.length, curtained: lit.filter(w => w.drape).length, blinds: lit.filter(w => w.blindZ != null).length, cafeCurtains: lit.filter(w => w.cafeZ != null).length },
   }; }
@@ -61,12 +70,12 @@ function setPieceAsset(p, R, side, sm) {
   const m = R.model, cv = R.cv, X = (q) => [-q[0], -q[1], q[2] || 0]; // piece metres (+x right, +y the show face) are the plan's (-e, -n)
   const anchors = [['foot', [0, 0, 0]], ['top', [0, (m.bounds[2] + m.bounds[3]) / 2, m.bounds[5]]]];
   m.st.forEach((s, k) => anchors.push([s.id.replace(/^door\./, 'door_').replace(/\W/g, '_') + (m.st.slice(0, k).some(q => q.id === s.id) ? '_' + k : ''), s.at]));
-  m.lamps.forEach((l, k) => anchors.push(['lamp_' + (k + 1), l.at]));
+  m.lamps.forEach((l, k) => anchors.push(['lamp_' + (k + 1), l.at])); lit_(m).forEach((s, k) => anchors.push(['sign_' + (k + 1), [s.eC, s.n, (s.z0 + s.z1) / 2]]));
   const words = m.signs.filter(s => s.words).map(s => ['  - Id: ' + s.words, '    BodyId: ', '    Corners:',
     ...[[s.eC - s.w / 2, s.n, s.z0], [s.eC + s.w / 2, s.n, s.z0], [s.eC + s.w / 2, s.n, s.z1], [s.eC - s.w / 2, s.n, s.z1]].map(q => '    - ' + v3(X(q))),
     '    HasPoint: 0', '    Point: {x: 0, y: 0, z: 0}', '    Size: 0', '    Bind: ', '    Format: []']).flat();
   anchors.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
-  const ems = [...new Set([m.lamps.length ? 'lamp' : null, m.wins.some(w => w.lit) ? 'win' : null].filter(Boolean))].sort();
+  const ems = [...new Set([m.lamps.length ? 'lamp' : null, lit_(m).length ? 'sign' : null, m.wins.some(w => w.lit) ? 'win' : null].filter(Boolean))].sort();
   const lines = ['%YAML 1.1', '%TAG !u! tag:unity3d.com,2011:', '--- !u!114 &11400000', 'MonoBehaviour:', '  m_ObjectHideFlags: 0', '  m_CorrespondingSourceObject: {fileID: 0}',
     '  m_PrefabInstance: {fileID: 0}', '  m_PrefabAsset: {fileID: 0}', '  m_GameObject: {fileID: 0}', '  m_Enabled: 1', '  m_EditorHideFlags: 0',
     '  m_Script: {fileID: 11500000, guid: ' + SETPIECE_SCRIPT + ', type: 3}', '  m_Name: SetPiece_nmc_' + p.key, '  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SetPieceDef',
@@ -78,7 +87,8 @@ function setPieceAsset(p, R, side, sm) {
     '  Colliders:', ...m.blocks.flatMap(b => ['  - Type: polygon', '    Blocks: walk', '    Points:', ...b.map(q => '    - ' + v2(X(q)))]),
     '  Anchors:', ...anchors.flatMap(([n, q]) => ['  - Name: ' + n, '    Position: ' + v3(X(q))]),
     '  Path: []', '  TideMarks: []', ...(words.length ? ['  Words:', ...words] : ['  Words: []']), '  HasLight: ' + (ems.length ? 1 : 0), '  Light:', '    Emitters:' + (ems.length ? '' : ' []'), ...ems.map(e => '    - ' + e),
-    '    When: ' + (ems.length ? yq("dusk to dawn: the _glow picture (window glass only) over the day picture; the game lights each lamp at its anchor (lamp_n) and sidecar entry") : ''),
+    '    When: ' + (ems.length ? yq("dusk to dawn: the _glow picture (window glass only) over the day picture; the game lights each lamp at its anchor (lamp_n) and sidecar entry" +
+      (lit_(m).length ? '; a lit sign: its _sign picture over the day picture while it is lit (its sidecar entry says when), its light cast from its anchor (sign_n)' : '')) : ''),
     '  IsAnimated: 0', '  Animated:', '    Part: ', '    Input: ', '    Steps: 0', '    BakedAtDeg: 0', '    RigDir: 0', '    Headings: []',
     "  GameplayJson: '" + asciiJson(side).replace(/'/g, "''") + "'", '  State: ', '  Variants: []', '  HasVendor: 0', '  Vendor:', '    Seller: ', '    At: {x: 0, y: 0, z: 0}', ''];
   return lines.join('\n'); }
@@ -89,23 +99,27 @@ function main() {
   for (const f of H.FILES) sources.scripts['docs/art/rigs/' + f] = H.shaText(path.join(H.RIGS, f));
   for (const f of ['pieces.cjs', 'bake.cjs', 'lib/host.cjs', 'lib/look.cjs', 'lib/fonts.cjs', 'lib/render.cjs', 'lib/meta.cjs']) sources.scripts[rel(path.join(KIT, f))] = H.shaText(path.join(KIT, f));
   for (const p of P) {
-    const R = renderPiece(p), cv = R.cv, files = { day: p.file + '.png', glow: R.glow.n ? p.file + '_glow.png' : null };
+    const R = renderPiece(p), cv = R.cv, files = { day: p.file + '.png', glow: R.glow.n ? p.file + '_glow.png' : null, signs: R.signGlows.map((g, k) => p.file + '_sign' + (k ? '_' + (k + 1) : '') + '.png') };
     const dayF = path.join(folder, files.day); out(dayF, H.png(cv.w, cv.h, R.day.rgba));
     const old = readOr(dayF + '.meta'), meta = M.spriteMeta(old, p.file, cv.w, cv.h, cv.px / cv.w, (cv.h - cv.py) / cv.h); out(dayF + '.meta', meta);
     if (files.glow) { const gF = path.join(folder, files.glow); out(gF, H.png(cv.w, cv.h, R.glow.rgba)); out(gF + '.meta', M.spriteMeta(readOr(gF + '.meta'), p.file + '_glow', cv.w, cv.h, cv.px / cv.w, (cv.h - cv.py) / cv.h)); }
+    R.signGlows.forEach((g, k) => { const sF = path.join(folder, files.signs[k]); out(sF, H.png(cv.w, cv.h, g.rgba));
+      out(sF + '.meta', M.spriteMeta(readOr(sF + '.meta'), files.signs[k].replace(/\.png$/, ''), cv.w, cv.h, cv.px / cv.w, (cv.h - cv.py) / cv.h)); });
     sources.pictures[files.day] = H.shaPixels(R.day.rgba); if (files.glow) sources.pictures[files.glow] = H.shaPixels(R.glow.rgba);
+    R.signGlows.forEach((g, k) => { sources.pictures[files.signs[k]] = H.shaPixels(g.rgba); });
     const side = sidecar(p, R, files); out(path.join(KIT, 'gameplay', p.key + '.gameplay.json'), asciiJson(side, 1) + '\n');
     manifest.push({ key: p.key, id: p.id, file: files.day, glow: files.glow, w: cv.w, h: cv.h, sizeM: side.sprite.sizeM, pivotPx: side.sprite.pivotPx, pivot: side.sprite.pivotUnity, rowDir: p.rowDir,
-      rgbaSha256: sources.pictures[files.day], glowPixels: R.glow.n, glowRgbaSha256: files.glow ? sources.pictures[files.glow] : null, replaces: side.replaces, setPieceDef: p.def ? 'SetPiece_nmc_' + p.key + '.asset' : null });
+      rgbaSha256: sources.pictures[files.day], glowPixels: R.glow.n, glowRgbaSha256: files.glow ? sources.pictures[files.glow] : null,
+      signs: R.signGlows.map((g, k) => ({ file: files.signs[k], id: 'sign_' + (k + 1), pixels: g.n, rgbaSha256: sources.pictures[files.signs[k]] })), replaces: side.replaces, setPieceDef: p.def ? 'SetPiece_nmc_' + p.key + '.asset' : null });
     if (p.def) { const g = /^guid: ([0-9a-f]{32})/m.exec(meta)[1], internalID = /^      internalID: (-?\d+)/m.exec(meta)[1];
       const aF = abs(DEFS + '/SetPiece_nmc_' + p.key + '.asset'); out(aF, setPieceAsset(p, R, side, { guid: g, internalID }));
       const am = M.assetMeta(readOr(aF + '.meta')); out(aF + '.meta', am); const ag = /^guid: ([0-9a-f]{32})/m.exec(am)[1];
       const fx = abs(FIXTURES + '/' + ag + '.json'); out(fx, '{\n  "Type": "HiddenHarbours.Art.SetPieceDef",\n  "Guid": "' + ag + '",\n  "Id": "' + p.id + '"\n}\n'); out(fx + '.meta', M.textMeta(readOr(fx + '.meta'))); }
-    console.log(p.key.padEnd(15), (cv.w + ' x ' + cv.h).padEnd(10), 'pivot', String(cv.px + ',' + cv.py).padEnd(8), (cv.w / PPU).toFixed(2) + ' x ' + (cv.h / PPU).toFixed(2) + ' m', 'glow', R.glow.n);
+    console.log(p.key.padEnd(15), (cv.w + ' x ' + cv.h).padEnd(10), 'pivot', String(cv.px + ',' + cv.py).padEnd(8), (cv.w / PPU).toFixed(2) + ' x ' + (cv.h / PPU).toFixed(2) + ' m', 'glow', R.glow.n, ...(R.signGlows.length ? ['sign', R.signGlows.map(g => g.n).join('+')] : []));
   }
   const mf = path.join(folder, 'NmcMissingBuildings.sprites.json');
   out(mf, asciiJson({ schema: 'hidden-harbours/nmc-missing-buildings-sprites@1', bake: 'docs/art/rigs/nmc-missing-buildings-kit/bake.cjs', ppu: PPU, elevationDeg: 40,
-    note: 'Pivot = the piece’s foot point (the record row’s At on the ground). A _glow picture holds window glass only (the lit panes in warm steps); show it over the day picture from dusk. Lamps are not painted: each sidecar records them for the game to light.', sprites: manifest }, 1) + '\n');
+    note: 'Pivot = the piece’s foot point (the record row’s At on the ground). A _glow picture holds window glass only (the lit panes in warm steps); show it over the day picture from dusk. A _sign picture holds a lit sign\u2019s tubes alone in full colour, flat (no halo, no falloff): show it over the day picture while the sign is lit. Lamps are not painted: each sidecar records them (fixture, kind of light, colour) for the game to light.', sprites: manifest }, 1) + '\n');
   out(mf + '.meta', M.textMeta(readOr(mf + '.meta')));
   out(path.join(KIT, 'sources.json'), asciiJson(sources, 1) + '\n');
   console.log((CHECK ? 'check: ' : 'baked: ') + written.length + ' files, ' + changed.length + (CHECK ? ' would change' : ' changed') + ' (' + ((Date.now() - t0) / 1000).toFixed(1) + ' s)');

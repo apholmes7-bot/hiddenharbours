@@ -13,7 +13,8 @@
      tennisCourt    structure.nmc_camp_tennis      campground: the tennis court, its chain-link fence redrawn by tone
      camper         camper.nmc_camp_a6/a10/a24     campground: the aluminium trailers, redrawn in flat stepped tones { variant bantam|clipper,
                                                    paint teal|cream|null (bare), awning, winAwn }
-   Every model also fills C.signs (each sign's words and board), C.wins (each lit or unlit pane group: its curtain or blind), C.dims and
+   Every model also fills C.signs (each sign's words and board; a lit sign's neon: its tube colour lit and unlit, its cast light and when it
+   is lit), C.goose (each lamp: its fixture, its kind of light from LIGHT and that kind's colour), C.wins (each lit or unlit pane group: its curtain or blind), C.dims and
    C.blocks (footprint boxes in plan metres), which the bake turns into the sidecars. */
 (function (root) {
   'use strict';
@@ -21,6 +22,17 @@
   const { F, box, plate, flat, stick, cyl, lamp, wall } = NS.lib, B = NS.B, K = NS.KINDS, PRE = 'mb_';
   const def = (name, label, foot, fn) => { B[PRE + name] = function (C) { C.signs = []; C.wins = []; C.blocks = []; C.goose = []; fn(C); C.dims = Object.assign({}, C.dims, { x: { signs: C.signs, wins: C.wins, blocks: C.blocks, lamps: C.goose } }); }; K[PRE + name] = { label, foot }; };
   const hsh = (a, b, s) => { let h = Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263) + Math.imul(s | 0, 1274126177) | 0; h ^= h >>> 13; h = Math.imul(h, 1103515245) | 0; h ^= h >>> 16; return (h >>> 0) / 4294967296; };
+
+  /* ---- the kinds of lamp (round 6 of 12-05) and the colour each casts. Lamps are never painted: the sidecar carries the kind and colour,
+     the game casts the light. Mixed the way a real town does: the old buildings on the old street, the porches and the trailers are
+     incandescent; the campground's comfort station has compact fluorescents in its lanterns; the tennis court's floods are metal halide.
+     LIGHT_KINDS lists every kind the round allows; the check-kit holds each lamp to it. ------------------------------------------------- */
+  const LIGHT = { incandescent: '#ffc774', fluorescent: '#e2f5df', 'metal halide': '#e4edff' };
+  const LIGHT_KINDS = ['high-pressure sodium', 'metal halide', 'LED', 'fluorescent', 'incandescent', 'neon', 'navigation light', 'marker light'];
+  /* the restaurant's BAR sign in neon (round 5 of 12-05): warm orange tube, a colour no other main street business uses (their OPEN signs
+     are red, the grocery green, the lumber store cream, the fuel stop red, cyan and blue). tube: the lit colour (the _sign picture);
+     unlit: the same tube dark, by day; cast: the light the game casts from it, r metres, strength I; when: opening hours */
+  const NEON_BAR = { kind: 'neon', tube: '#ff7a1a', unlit: '#b8622e', cast: '#ff9a50', r: 2.5, I: 0.35, when: 'opening hours' };
 
   // ---- ramps, dark to light (six steps; the light pass reads step 3 as the lit tone). Prefixed mb so no other kit's ramp is touched ----------
   const RAMPS = {
@@ -69,22 +81,24 @@
     return em; }
   /* a sign board proud of a south wall at n: its words are laid on whole pixels by look.cjs (scale 2 = 10 x 14 px letters) */
   /* a sign board: the words in a face drawn at its own size (lib/fonts.cjs: small 5 x 7, mid 7 x 11, tall 11 x 19), one art pixel per
-     pixel; o.blank: a board whose name is not decided, left blank, its corners kept for the game to letter (o.words: its string id) */
+     pixel; o.blank: a board whose name is not decided, left blank, its corners kept for the game to letter (o.words: its string id);
+     o.neon: a lit sign, its letters neon tube: drawn in the unlit tube colour by day, and baked again alone in the full tube colour as
+     the _sign picture (the game shows it when the sign is lit and casts its light from neon.cast, neon.r metres, strength neon.I) */
   function sign(C, text, eC, n, z0, z1, w, o) { o = o || {}; const id = C.signs.length, tag = 'sign.board:' + id;
     box(C, eC - w / 2, eC + w / 2, n - 0.07, n, z0, z1, o.mat || 'mbSign', { tag });
     if (o.edge !== false) { const t = 0.05, m = o.edgeMat || 'mbTrimW'; box(C, eC - w / 2 - t, eC + w / 2 + t, n - 0.075, n, z1, z1 + t, m, { tag: 'sign.edge' }); box(C, eC - w / 2 - t, eC + w / 2 + t, n - 0.075, n, z0 - t, z0, m, { tag: 'sign.edge' }); }
-    C.signs.push({ id, tag, text: o.blank ? '' : text, eC, n: n - 0.07, z0, z1, w, face: o.face || 'mid', blank: !!o.blank, words: o.words || null, ink: o.ink || '#e6d39c', inkLit: o.inkLit || '#fff1c8', lamps: 0, relief: !!o.relief }); return id; }
+    C.signs.push({ id, tag, text: o.blank ? '' : text, eC, n: n - 0.07, z0, z1, w, face: o.face || 'mid', blank: !!o.blank, words: o.words || null, ink: o.neon ? o.neon.unlit : o.ink || '#e6d39c', inkLit: o.neon ? o.neon.tube : o.inkLit || '#fff1c8', neon: o.neon || null, lamps: 0, relief: !!o.relief }); return id; }
   /* a gooseneck over a sign: an arm out of the wall at n, the shade, and a lit bulb under it (the glow lights the bulb and the board) */
   function goose(C, signId, e, n, z) {
     stick(C, [e, n, z + 0.12], [e, n - 0.42, z + 0.24], 0.05, 'mbIron', { tag: 'goose.arm' }); stick(C, [e, n - 0.42, z + 0.24], [e, n - 0.56, z + 0.08], 0.05, 'mbIron', { tag: 'goose.arm' });
     cyl(C, e, n - 0.58, 0.14, z - 0.06, z + 0.08, 8, 'mbIron', { tag: 'goose.shade', top: 'mbIron' });
     box(C, e - 0.06, e + 0.06, n - 0.64, n - 0.52, z - 0.13, z - 0.06, 'mbLensW', { tag: 'lamp.lens', em: 'glow:amber' });
     box(C, e - 0.06, e + 0.06, n - 0.03, n, z + 0.06, z + 0.2, 'mbIron', { tag: 'goose.plate' });
-    lamp(C, e, n - 0.58, z - 0.1, '#ffd9a0', 0.26, 1.9); C.goose.push({ kind: 'gooseneck', sign: signId, at: [e, n - 0.58, z - 0.095], col: '#ffd9a0', I: 0.26, r: 1.9 }); if (signId != null) C.signs[signId].lamps++; }
-  /* a wall lantern (a box lamp on a bracket) */
-  function lantern(C, e, n, z, mat) { box(C, e - 0.05, e + 0.05, n - 0.16, n, z + 0.12, z + 0.18, mat || 'mbIron', { tag: 'lantern.arm' });
+    lamp(C, e, n - 0.58, z - 0.1, '#ffd9a0', 0.26, 1.9); C.goose.push({ fixture: 'gooseneck', kind: 'incandescent', sign: signId, at: [e, n - 0.58, z - 0.095], col: '#ffd9a0', I: 0.26, r: 1.9 }); if (signId != null) C.signs[signId].lamps++; }
+  /* a wall lantern (a box lamp on a bracket); kind: its kind of light (LIGHT), incandescent unless named */
+  function lantern(C, e, n, z, mat, kind) { kind = kind || 'incandescent'; const col = LIGHT[kind]; box(C, e - 0.05, e + 0.05, n - 0.16, n, z + 0.12, z + 0.18, mat || 'mbIron', { tag: 'lantern.arm' });
     box(C, e - 0.1, e + 0.1, n - 0.3, n - 0.1, z - 0.18, z + 0.16, mat || 'mbIron', { tag: 'lantern.body' });
-    box(C, e - 0.07, e + 0.07, n - 0.31, n - 0.29, z - 0.12, z + 0.1, 'mbLensW', { tag: 'lamp.lens', em: 'glow:amber' }); lamp(C, e, n - 0.25, z, '#ffc774', 0.22, 1.7); C.goose.push({ kind: 'wall lantern', sign: null, at: [e, n - 0.3, z - 0.01], col: '#ffc774', I: 0.22, r: 1.7 }); }
+    box(C, e - 0.07, e + 0.07, n - 0.31, n - 0.29, z - 0.12, z + 0.1, 'mbLensW', { tag: 'lamp.lens', em: 'glow:amber' }); lamp(C, e, n - 0.25, z, col, 0.22, 1.7); C.goose.push({ fixture: 'wall lantern', kind, sign: null, at: [e, n - 0.3, z - 0.01], col, I: 0.22, r: 1.7 }); }
   /* a door leaf with an optional glazed upper part and a transom; doors face south at n */
   function door(C, e0, e1, n, z0, z1, mat, o) { o = o || {}; const fm = o.frame || 'mbTrimW', s = 0.1;
     box(C, e0 - s, e0, n - 0.06, n, z0, z1 + s, fm, { tag: 'door.frame' }); box(C, e1, e1 + s, n - 0.06, n, z0, z1 + s, fm, { tag: 'door.frame' }); box(C, e0, e1, n - 0.06, n, z1, z1 + s, fm, { tag: 'door.frame' });
@@ -152,9 +166,12 @@
     door(C, 2.7, 3.7, NF, zP, 2.85, 'mbOxblood', { glass: true, glassFrom: 0.45, lit: true, transom: 0.45, id: 'door.bar' });
     steps(C, 0, NP, 2.4, zP, 3); steps(C, 3.2, NF, 1.4, zP, 3);
     for (const e of [-1.55, 1.55]) lantern(C, e, NP, 2.55);
-    // the signs and their goosenecks; the restaurant's name (THE TIDE TABLE) was decided 12-05
-    const sR = sign(C, 'THE TIDE TABLE', 0, NP - 0.08, 3.58, 4.3, 4.3, { face: 'mid', words: 'words.nmc_restaurant_bar' }), sB = sign(C, 'BAR', 4.35, NF - 0.08, 3.58, 4.3, 2.1, { face: 'mid' });
-    for (const e of [-1.6, 1.6]) goose(C, sR, e, NP - 0.08, 4.98); for (const e of [3.8, 4.9]) goose(C, sB, e, NF - 0.08, 4.98);
+    // the signs; the restaurant's name (THE TIDE TABLE) was decided 12-05 and stays a painted board under its two goosenecks. BAR is
+    // neon (round 5 of 12-05): the same board, place and letters, the letters warm orange tube. A neon sign lights itself, so the two
+    // goosenecks that hung over BAR are gone; its light is the sign's own (NEON_BAR.cast, cast by the game)
+    const sR = sign(C, 'THE TIDE TABLE', 0, NP - 0.08, 3.58, 4.3, 4.3, { face: 'mid', words: 'words.nmc_restaurant_bar' });
+    sign(C, 'BAR', 4.35, NF - 0.08, 3.58, 4.3, 2.1, { face: 'mid', neon: NEON_BAR });
+    for (const e of [-1.6, 1.6]) goose(C, sR, e, NP - 0.08, 4.98);
     // the upper floor: windows with hoods and shutters
     const upper = [[-5.2, NF], [-3.5, NF], [3.2, NF], [5.3, NF], [-0.775, NP], [0.775, NP]];
     upper.forEach(([c, n], k) => { const w = n === NP ? 0.475 : 0.5, z0 = n === NP ? 5.0 : 5.15, zt = n === NP ? 7.1 : 7.05;
@@ -350,7 +367,7 @@
     // the doors, their hoods, their words and their lanterns
     for (const [x, word] of [[-2.0, 'MEN'], [2.0, 'WOMEN']]) { door(C, x - 0.45, x + 0.45, Y0, 0.17, 2.2, 'mbShutter', { frame: 'mbTrimW', id: 'door.' + word.toLowerCase() });
       const s = sign(C, word, x, Y0 - 0.02, 1.4, 1.74, 0.96, { mat: 'mbTrimW', edge: false, face: 'small', ink: '#2b4637', inkLit: '#3a2a12' }); C.signs[s].onDoor = true;
-      lantern(C, x, Y0, 2.44, 'mbIron'); }
+      lantern(C, x, Y0, 2.44, 'mbIron', 'fluorescent'); }
     for (const [u0, u1] of [[0.35, 1.15], [3.25, 4.75], [6.85, 7.65]]) windowIn(C, X0 + u0, X0 + u1, Y0, 1.75, 2.3, { cols: u1 - u0 > 1 ? 2 : 1, frame: 'mbTrimW', lit: true, blindZ: 2.15, sill: false, set: 0.1 });
     for (const x of [-3.3, 3.3]) { box(C, x - 0.35, x + 0.35, Y0 - 0.04, Y0, 1.05, 1.35, 'mbAlu', { tag: 'vent' }); for (let z = 1.1; z < 1.33; z += 0.08) box(C, x - 0.32, x + 0.32, Y0 - 0.05, Y0 - 0.04, z, z + 0.03, 'mbSteel', { tag: 'vent.louvre', b: 1 }); }
     box(C, -0.15, 0.2, Y0 - 0.62, Y0 - 0.3, 0, 0.9, 'mbGalv', { tag: 'fountain' }); box(C, -0.2, 0.25, Y0 - 0.66, Y0 - 0.26, 0.9, 0.98, 'mbGalv', { tag: 'fountain.bowl', b: 1 });
@@ -386,7 +403,7 @@
     // the lights: a pole inside the fence, an arm over the court, a head turned down, its lens lit at night
     for (const p of poles) { const s = Math.sign(p.e), z = zLight; cyl(C, p.e, p.n, 0.07, 0, z + 0.3, 8, 'mbPole', { tag: 'light.pole' }); stick(C, [p.e, p.n, z + 0.25], [p.head, p.n, z + 0.25], 0.06, 'mbPole', { tag: 'light.arm' });
       box(C, Math.min(p.head, p.head - s * 0.5), Math.max(p.head, p.head - s * 0.5), p.n - 0.3, p.n + 0.3, z + 0.06, z + 0.22, 'mbHead', { tag: 'light.head', bot: true });
-      box(C, p.head - s * 0.25 - 0.2, p.head - s * 0.25 + 0.2, p.n - 0.32, p.n - 0.3, z + 0.08, z + 0.2, 'mbLensW', { tag: 'lamp.lens', em: 'glow:amber' }); lamp(C, p.pool, p.n, z, '#f6f0dc', 0.7, 9); C.goose.push({ kind: 'floodlight', sign: null, at: [p.head - s * 0.25, p.n - 0.31, z + 0.14], aim: [p.pool, p.n, 0], col: '#f6f0dc', I: 0.7, r: 9 }); }
+      box(C, p.head - s * 0.25 - 0.2, p.head - s * 0.25 + 0.2, p.n - 0.32, p.n - 0.3, z + 0.08, z + 0.2, 'mbLensW', { tag: 'lamp.lens', em: 'glow:amber' }); lamp(C, p.pool, p.n, z, LIGHT['metal halide'], 0.7, 9); C.goose.push({ fixture: 'floodlight', kind: 'metal halide', sign: null, at: [p.head - s * 0.25, p.n - 0.31, z + 0.14], aim: [p.pool, p.n, 0], col: LIGHT['metal halide'], I: 0.7, r: 9 }); }
     C.dims = { w: 16.5, d: 32, h: zLight + 0.3, floor: 0, front: -hd, back: hd };
     C.blocks.push(rect(-hw, hw, -hd - 0.05, -hd + 0.05), rect(-hw, hw, hd - 0.05, hd + 0.05), rect(-hw - 0.05, -hw + 0.05, -hd, hd), rect(hw - 0.05, hw + 0.05, -hd, gate.n0), rect(hw - 0.05, hw + 0.05, gate.n1, hd), rect(-ne, ne, -0.05, 0.05));
   });
@@ -428,7 +445,7 @@
       if (wk) Q(C, [a, b, c, d], 'glass', { tag: 'win.pane', em: emFor(wk) }); else Q(C, [a, b, c, d], belt ? 'mbAlu' : skin, { tag: isDoor ? 'camper.door' : belt ? 'camper.belt' : 'camper.skin:' + band + ':' + j, b: isDoor ? -1 : 0 }); }
     for (const R of [capT[1], capN[1]]) Q(C, R, skin, { tag: 'camper.skin' });
     // the door's lamp and the door's handle, on the curb side
-    { const e = V.door[1] + 0.18, n = -prof(e).w - 0.02; box(C, e - 0.06, e + 0.06, n - 0.08, n, 2.0, 2.14, 'mbLensW', { tag: 'lamp.lens', em: 'glow:amber' }); lamp(C, e, n - 0.3, 2.07, '#ffcf86', 0.28, 2.0); C.goose.push({ kind: 'porch light', sign: null, at: [e, n - 0.04, 2.07], col: '#ffcf86', I: 0.28, r: 2.0 }); }
+    { const e = V.door[1] + 0.18, n = -prof(e).w - 0.02; box(C, e - 0.06, e + 0.06, n - 0.08, n, 2.0, 2.14, 'mbLensW', { tag: 'lamp.lens', em: 'glow:amber' }); lamp(C, e, n - 0.3, 2.07, '#ffcf86', 0.28, 2.0); C.goose.push({ fixture: 'porch light', kind: 'incandescent', sign: null, at: [e, n - 0.04, 2.07], col: '#ffcf86', I: 0.28, r: 2.0 }); }
     // the chassis: frame rails, the A-frame tongue, the coupler, the jack, two propane bottles; the wheels; corner jacks; the tail lights
     for (const s of [-1, 1]) box(C, -L2 + 0.25, L2 - 0.15, s * (V.hw - 0.32) - 0.05, s * (V.hw - 0.32) + 0.05, V.bot - 0.14, V.bot - 0.02, 'mbChassis', { tag: 'chassis.rail' });
     const tip = L2 + V.tongue; for (const s of [-1, 1]) stick(C, [L2 - 0.3, s * (V.hw - 0.32), V.bot - 0.08], [tip - 0.2, 0, 0.42], 0.08, 'mbChassis', { tag: 'chassis.tongue' });
@@ -457,5 +474,5 @@
     C.st.push({ id: 'door.camper', verb: 'enter', at: [(V.door[0] + V.door[1]) / 2, -V.hw, V.floor], stand: [(V.door[0] + V.door[1]) / 2, -V.hw - 0.7] });
   });
 
-  root.NmcMissingBuildings = { revision: '1.1', PRE, KINDS: Object.keys(K).filter(k => k.startsWith(PRE)), camperDims, RAMPS };
+  root.NmcMissingBuildings = { revision: '1.2 (12-05: BAR in neon, lamp kinds)', LIGHT, LIGHT_KINDS, NEON_BAR, PRE, KINDS: Object.keys(K).filter(k => k.startsWith(PRE)), camperDims, RAMPS };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

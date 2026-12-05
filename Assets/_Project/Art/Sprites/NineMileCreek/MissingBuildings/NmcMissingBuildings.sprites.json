@@ -3,7 +3,7 @@
  "bake": "docs/art/rigs/nmc-missing-buildings-kit/bake.cjs",
  "ppu": 32,
  "elevationDeg": 40,
- "note": "Pivot = the piece\u2019s foot point (the record row\u2019s At on the ground). A _glow picture holds window glass only (the lit panes in warm steps); show it over the day picture from dusk. Lamps are not painted: each sidecar records them for the game to light.",
+ "note": "Pivot = the piece\u2019s foot point (the record row\u2019s At on the ground). A _glow picture holds window glass only (the lit panes in warm steps); show it over the day picture from dusk. A _sign picture holds a lit sign\u2019s tubes alone in full colour, flat (no halo, no falloff): show it over the day picture while the sign is lit. Lamps are not painted: each sidecar records them (fixture, kind of light, colour) for the game to light.",
  "sprites": [
   {
    "key": "restaurantBar",
@@ -25,9 +25,17 @@
     0.00436
    ],
    "rowDir": 4,
-   "rgbaSha256": "691d98bb20e2753bff5062d9a6544ee87d40ded6f07b3b29569c2a88b09e22b1",
+   "rgbaSha256": "a4c811366e3d78b4bc8289acc69b637c22e8ff55988886a0b2629ffd278fb2cf",
    "glowPixels": 13133,
    "glowRgbaSha256": "84f6614971a54a92bf0c4488534131671953b03ea0788cdf854bcb3dcd86088e",
+   "signs": [
+    {
+     "file": "NmcMissing_restaurantBar_sign.png",
+     "id": "sign_1",
+     "pixels": 94,
+     "rgbaSha256": "d7d02149ba8c6097e9e95b4ca2d531623b0facda90067e8a733feae639140ea1"
+    }
+   ],
    "replaces": null,
    "setPieceDef": "SetPiece_nmc_restaurantBar.asset"
   },
@@ -54,6 +62,7 @@
    "rgbaSha256": "4159ada98eff8661fbdc9fe537edbc523246f29926498d7a7da233cdffa6a671",
    "glowPixels": 37828,
    "glowRgbaSha256": "4db2bd629eb7e9a53338eada10861471ed734e43ca5b43f5eea94c9d968e5995",
+   "signs": [],
    "replaces": null,
    "setPieceDef": "SetPiece_nmc_canneryLofts.asset"
   },
@@ -80,6 +89,7 @@
    "rgbaSha256": "0d3656fa88b41c9c9b37967272926d6cd321e3441bbda7f5b7fbe0512d453b27",
    "glowPixels": 14806,
    "glowRgbaSha256": "18bcf4e2336c3eb8d1d5ceb02cf2a2cd95624d18c3a8b82bf03b759ce30bab9c",
+   "signs": [],
    "replaces": null,
    "setPieceDef": "SetPiece_nmc_walkup.asset"
   },
@@ -106,6 +116,7 @@
    "rgbaSha256": "71a4d71e30858bf2a49710583d451c35c17fc533ebef3800e528883a948503ea",
    "glowPixels": 46502,
    "glowRgbaSha256": "9614fc7137a371e9e6a8ec25722f94189bfc8535b8f39954a36aafcf142822df",
+   "signs": [],
    "replaces": null,
    "setPieceDef": "SetPiece_nmc_terrace.asset"
   },
@@ -132,6 +143,7 @@
    "rgbaSha256": "aa3858856d811f5bf0af86af33bcbda7faefe16d4583e410ddfe4f064787060e",
    "glowPixels": 1176,
    "glowRgbaSha256": "00c33f22d85424164979c6de30ba7f76aa37930ffcf860a1b25f4eb82a8181b3",
+   "signs": [],
    "replaces": {
     "sameSize": true,
     "samePivot": true,
@@ -165,6 +177,7 @@
    "rgbaSha256": "697b4230a07051cac618230033819b9da643ee8cb8d7da34180655c6463437a0",
    "glowPixels": 0,
    "glowRgbaSha256": null,
+   "signs": [],
    "replaces": {
     "sameSize": true,
     "samePivot": true,
@@ -198,6 +211,7 @@
    "rgbaSha256": "1858ab61e886d10f2d827022b10da04c53af2c48debb84d2ca5da4b2a1816f55",
    "glowPixels": 87,
    "glowRgbaSha256": "f3400ac5827038d1927e38ccd71f9161c418c572fd586f6d6bb7e542fae6e069",
+   "signs": [],
    "replaces": {
     "sameSize": true,
     "samePivot": true,
@@ -231,6 +245,7 @@
    "rgbaSha256": "a09ddf93488f3c7cd02fc7ff1c3528d20f5999f84af1a0aafcc28012b11062b0",
    "glowPixels": 0,
    "glowRgbaSha256": null,
+   "signs": [],
    "replaces": {
     "sameSize": true,
     "samePivot": true,
@@ -264,6 +279,7 @@
    "rgbaSha256": "7f8737c7ae19d65a312e788ed6b0c600cba12dde85806d3b42a0420943aee811",
    "glowPixels": 1041,
    "glowRgbaSha256": "520ee2a17cc7f4a2b671f55b0811bf54b7abb4b222749f3a0675fd111bc946c6",
+   "signs": [],
    "replaces": {
     "sameSize": true,
     "samePivot": true,

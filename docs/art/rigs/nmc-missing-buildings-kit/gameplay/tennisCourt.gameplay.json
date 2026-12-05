@@ -1,6 +1,6 @@
 {
  "schema": "hidden-harbours/nmc-missing-building@1",
- "generatedBy": "NmcMissingBuildings 1.1",
+ "generatedBy": "NmcMissingBuildings 1.2 (12-05: BAR in neon, lamp kinds)",
  "key": "tennisCourt",
  "id": "structure.nmc_camp_tennis",
  "name": "The tennis court",
@@ -196,7 +196,9 @@
  "lights": [
   {
    "id": "lamp_1",
-   "kind": "floodlight",
+   "fixture": "floodlight",
+   "kind": "metal halide",
+   "hex": "#e4edff",
    "at": [
     -6.65,
     -7.81
@@ -213,7 +215,7 @@
     0
    ],
    "light": {
-    "colour": "#f6f0dc",
+    "colour": "#e4edff",
     "radiusM": 9,
     "intensity": 0.7
    },
@@ -222,7 +224,9 @@
   },
   {
    "id": "lamp_2",
-   "kind": "floodlight",
+   "fixture": "floodlight",
+   "kind": "metal halide",
+   "hex": "#e4edff",
    "at": [
     6.65,
     -7.81
@@ -239,7 +243,7 @@
     0
    ],
    "light": {
-    "colour": "#f6f0dc",
+    "colour": "#e4edff",
     "radiusM": 9,
     "intensity": 0.7
    },
@@ -248,7 +252,9 @@
   },
   {
    "id": "lamp_3",
-   "kind": "floodlight",
+   "fixture": "floodlight",
+   "kind": "metal halide",
+   "hex": "#e4edff",
    "at": [
     -6.65,
     7.19
@@ -265,7 +271,7 @@
     0
    ],
    "light": {
-    "colour": "#f6f0dc",
+    "colour": "#e4edff",
     "radiusM": 9,
     "intensity": 0.7
    },
@@ -274,7 +280,9 @@
   },
   {
    "id": "lamp_4",
-   "kind": "floodlight",
+   "fixture": "floodlight",
+   "kind": "metal halide",
+   "hex": "#e4edff",
    "at": [
     6.65,
     7.19
@@ -291,7 +299,7 @@
     0
    ],
    "light": {
-    "colour": "#f6f0dc",
+    "colour": "#e4edff",
     "radiusM": 9,
     "intensity": 0.7
    },
@@ -299,6 +307,7 @@
    "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
   }
  ],
+ "litSigns": [],
  "doors": [],
  "words": [],
  "panes": {

@@ -1,6 +1,6 @@
 {
  "schema": "hidden-harbours/nmc-missing-building@1",
- "generatedBy": "NmcMissingBuildings 1.1",
+ "generatedBy": "NmcMissingBuildings 1.2 (12-05: BAR in neon, lamp kinds)",
  "key": "camperA24",
  "id": "camper.nmc_camp_a24",
  "name": "A cream clipper trailer",
@@ -103,7 +103,9 @@
  "lights": [
   {
    "id": "lamp_1",
-   "kind": "porch light",
+   "fixture": "porch light",
+   "kind": "incandescent",
+   "hex": "#ffcf86",
    "at": [
     -0.62,
     1.16
@@ -124,6 +126,7 @@
    "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
   }
  ],
+ "litSigns": [],
  "doors": [
   {
    "id": "door.camper",

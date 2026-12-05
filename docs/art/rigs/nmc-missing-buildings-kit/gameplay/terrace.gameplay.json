@@ -1,6 +1,6 @@
 {
  "schema": "hidden-harbours/nmc-missing-building@1",
- "generatedBy": "NmcMissingBuildings 1.1",
+ "generatedBy": "NmcMissingBuildings 1.2 (12-05: BAR in neon, lamp kinds)",
  "key": "terrace",
  "id": "structure.nmc_plaza_terrace",
  "name": "The coastal terrace",
@@ -171,7 +171,9 @@
  "lights": [
   {
    "id": "lamp_1",
-   "kind": "wall lantern",
+   "fixture": "wall lantern",
+   "kind": "incandescent",
+   "hex": "#ffc774",
    "at": [
     -7.32,
     1.24
@@ -193,7 +195,9 @@
   },
   {
    "id": "lamp_2",
-   "kind": "wall lantern",
+   "fixture": "wall lantern",
+   "kind": "incandescent",
+   "hex": "#ffc774",
    "at": [
     -0.32,
     1.24
@@ -215,7 +219,9 @@
   },
   {
    "id": "lamp_3",
-   "kind": "wall lantern",
+   "fixture": "wall lantern",
+   "kind": "incandescent",
+   "hex": "#ffc774",
    "at": [
     6.68,
     1.24
@@ -237,7 +243,9 @@
   },
   {
    "id": "lamp_4",
-   "kind": "wall lantern",
+   "fixture": "wall lantern",
+   "kind": "incandescent",
+   "hex": "#ffc774",
    "at": [
     13.68,
     1.24
@@ -258,6 +266,7 @@
    "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
   }
  ],
+ "litSigns": [],
  "doors": [
   {
    "id": "door.house1",

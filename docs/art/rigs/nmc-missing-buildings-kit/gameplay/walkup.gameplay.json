@@ -1,6 +1,6 @@
 {
  "schema": "hidden-harbours/nmc-missing-building@1",
- "generatedBy": "NmcMissingBuildings 1.1",
+ "generatedBy": "NmcMissingBuildings 1.2 (12-05: BAR in neon, lamp kinds)",
  "key": "walkup",
  "id": "structure.nmc_plaza_walkup",
  "name": "The walk-up",
@@ -135,7 +135,9 @@
  "lights": [
   {
    "id": "lamp_1",
-   "kind": "wall lantern",
+   "fixture": "wall lantern",
+   "kind": "incandescent",
+   "hex": "#ffc774",
    "at": [
     7.44,
     1.24
@@ -157,7 +159,9 @@
   },
   {
    "id": "lamp_2",
-   "kind": "wall lantern",
+   "fixture": "wall lantern",
+   "kind": "incandescent",
+   "hex": "#ffc774",
    "at": [
     9.74,
     1.24
@@ -179,7 +183,9 @@
   },
   {
    "id": "lamp_3",
-   "kind": "wall lantern",
+   "fixture": "wall lantern",
+   "kind": "incandescent",
+   "hex": "#ffc774",
    "at": [
     11.35,
     8.6
@@ -200,6 +206,7 @@
    "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
   }
  ],
+ "litSigns": [],
  "doors": [
   {
    "id": "door.walkup",

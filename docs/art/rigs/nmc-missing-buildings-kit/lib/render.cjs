@@ -27,7 +27,9 @@ function renderPiece(p) {
   const keep = signs.filter(s => !s.blank).map(s => s.px); for (const im of [day, off, on]) for (let k = 0, did = 1; did && k < 4; k++) did = L.despeckle(im, keep) + L.speck(im, keep); // until neither finds a dot
   const g = L.glow(on, off), cv = L.canvasFor(day, p.target || null, 2);
   const out = { cv, day: L.fit(day, cv, p.key), off: L.fit(off, cv, p.key + ' night'), on: L.fit(on, cv, p.key + ' lit'), glow: Object.assign(L.fit(g, cv, p.key + ' glow'), { n: g.n }) };
-  const dx = cv.px - fr.C.ox, dy = cv.py - fr.C.oy; for (const s of signs) s.px = [s.px[0] + dx, s.px[1] + dy, s.px[2], s.px[3]];
+  // each lit sign's own picture (its tube pixels alone, full colour, flat), on the same canvas as the day picture
+  out.signGlows = signs.filter(s => s.neon).map(s => { const sg = L.signGlow(day, s); return Object.assign(L.fit(sg, cv, p.key + ' sign ' + s.text), { n: sg.n, sign: s.id }); });
+  const dx = cv.px - fr.C.ox, dy = cv.py - fr.C.oy; for (const s of signs) { s.px = [s.px[0] + dx, s.px[1] + dy, s.px[2], s.px[3]]; if (s.tube) { s.tubePixels = s.tube.length; delete s.tube; } }
   // bounds in the piece's own metres: x = e, y = n, z (model points are (-e, -n, z))
   let b = [1e9, -1e9, 1e9, -1e9, 1e9, -1e9]; for (const f of fr.mdl.faces) for (const v of f.v) { const e = -v[0], n = -v[1], z = v[2];
     b = [Math.min(b[0], e), Math.max(b[1], e), Math.min(b[2], n), Math.max(b[3], n), Math.min(b[4], z), Math.max(b[5], z)]; }

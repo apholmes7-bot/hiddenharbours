@@ -1,6 +1,6 @@
 {
  "schema": "hidden-harbours/nmc-missing-building@1",
- "generatedBy": "NmcMissingBuildings 1.1",
+ "generatedBy": "NmcMissingBuildings 1.2 (12-05: BAR in neon, lamp kinds)",
  "key": "canneryLofts",
  "id": "structure.nmc_plaza_cannery",
  "name": "The cannery loft block",
@@ -117,7 +117,9 @@
  "lights": [
   {
    "id": "lamp_1",
-   "kind": "wall lantern",
+   "fixture": "wall lantern",
+   "kind": "incandescent",
+   "hex": "#ffc774",
    "at": [
     10.59,
     1.55
@@ -139,7 +141,9 @@
   },
   {
    "id": "lamp_2",
-   "kind": "wall lantern",
+   "fixture": "wall lantern",
+   "kind": "incandescent",
+   "hex": "#ffc774",
    "at": [
     13.79,
     1.55
@@ -161,7 +165,9 @@
   },
   {
    "id": "lamp_3",
-   "kind": "gooseneck",
+   "fixture": "gooseneck",
+   "kind": "incandescent",
+   "hex": "#ffd9a0",
    "at": [
     -7.793,
     1.27
@@ -183,7 +189,9 @@
   },
   {
    "id": "lamp_4",
-   "kind": "gooseneck",
+   "fixture": "gooseneck",
+   "kind": "incandescent",
+   "hex": "#ffd9a0",
    "at": [
     -5.193,
     1.27
@@ -204,6 +212,7 @@
    "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
   }
  ],
+ "litSigns": [],
  "doors": [
   {
    "id": "door.cannery",

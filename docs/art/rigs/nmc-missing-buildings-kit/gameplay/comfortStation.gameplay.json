@@ -1,6 +1,6 @@
 {
  "schema": "hidden-harbours/nmc-missing-building@1",
- "generatedBy": "NmcMissingBuildings 1.1",
+ "generatedBy": "NmcMissingBuildings 1.2 (12-05: BAR in neon, lamp kinds)",
  "key": "comfortStation",
  "id": "structure.nmc_camp_comfort_a",
  "name": "The loop A comfort station",
@@ -106,7 +106,9 @@
  "lights": [
   {
    "id": "lamp_1",
-   "kind": "wall lantern",
+   "fixture": "wall lantern",
+   "kind": "fluorescent",
+   "hex": "#e2f5df",
    "at": [
     -2,
     -3.3
@@ -119,7 +121,7 @@
    "over": null,
    "aim": null,
    "light": {
-    "colour": "#ffc774",
+    "colour": "#e2f5df",
     "radiusM": 1.7,
     "intensity": 0.22
    },
@@ -128,7 +130,9 @@
   },
   {
    "id": "lamp_2",
-   "kind": "wall lantern",
+   "fixture": "wall lantern",
+   "kind": "fluorescent",
+   "hex": "#e2f5df",
    "at": [
     2,
     -3.3
@@ -141,7 +145,7 @@
    "over": null,
    "aim": null,
    "light": {
-    "colour": "#ffc774",
+    "colour": "#e2f5df",
     "radiusM": 1.7,
     "intensity": 0.22
    },
@@ -149,6 +153,7 @@
    "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
   }
  ],
+ "litSigns": [],
  "doors": [
   {
    "id": "door.men",

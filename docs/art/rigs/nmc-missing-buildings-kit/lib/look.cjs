@@ -132,7 +132,8 @@ function despeckle(r, keep) {
 const rowsEvery = (n) => n / (CE * PPU), colsEvery = (n) => n / PPU;
 
 /** Sign words: signs from the model (C.signs, each naming its face), faces = fonts.faces(FONT), mode 'day' | 'off' | 'lit'; dayRef =
-    the day picture (for 'off'/'lit'). Sets s.px = [x, y, w, h], the letters' box (a blank board: the board's own box). */
+    the day picture (for 'off'/'lit'). Sets s.px = [x, y, w, h], the letters' box (a blank board: the board's own box). A neon sign
+    (s.neon) is lit in its tube colour whatever lamps it has; by day its tube pixels are kept in s.tube for signGlow. */
 function letters(r, signs, faces, mode, dayRef) {
   const W = r.w, H = r.h, px = r.rgba, gb = r.fr.gb; let n = 0;
   for (const s of signs) { const cx = r.px + s.eC * PPU, zc = (s.z0 + s.z1) / 2, cy = r.py - (s.n * SE + zc * CE) * PPU;
@@ -141,12 +142,13 @@ function letters(r, signs, faces, mode, dayRef) {
     const f = faces[s.face]; if (!f) throw new Error('letters: no face ' + s.face);
     const gl = [...s.text].map(ch => { const g = ch === ' ' ? [] : f.glyph(ch); if (!g) throw new Error('letters: the ' + s.face + ' face has no ' + JSON.stringify(ch)); return g; });
     const wOf = (g) => g.length ? g[0].length : 3, tw = gl.reduce((t, g) => t + wOf(g), 0) + f.gap * (gl.length - 1);
-    const x0 = Math.round(cx - tw / 2), y0 = Math.round(cy - f.h / 2), ink = h2r(s.ink), inkLit = s.inkLit && s.lamps ? h2r(s.inkLit) : null; s.px = [x0, y0, tw, f.h];
+    const x0 = Math.round(cx - tw / 2), y0 = Math.round(cy - f.h / 2), ink = h2r(s.ink), inkLit = s.neon ? h2r(s.neon.tube) : s.inkLit && s.lamps ? h2r(s.inkLit) : null; s.px = [x0, y0, tw, f.h];
+    if (mode === 'day' && s.neon) s.tube = [];
     let gx = x0; for (const g of gl) { for (let rr = 0; rr < g.length; rr++) for (let cc = 0; cc < g[rr].length; cc++) { if (g[rr][cc] !== '#') continue;
         const X = gx + cc, Y = y0 + rr; if (X < 0 || Y < 0 || X >= W || Y >= H) continue; const i = Y * W + X;
         if (!px[i * 4 + 3] || tagAt(r.fr, i) !== s.tag || Math.abs(gb.nz[i]) > 0.3) continue; let c = ink;
         if (mode !== 'day') { if (mode === 'lit' && inkLit) c = inkLit; else { const d = dayRef.rgba, a = i * 4; c = [0, 1, 2].map(q => Math.round(ink[q] * Math.min(1.2, px[a + q] / Math.max(1, d[a + q])))); } }
-        put(px, i, pack(c[0], c[1], c[2])); n++; }
+        put(px, i, pack(c[0], c[1], c[2])); if (mode === 'day' && s.neon) s.tube.push(i); n++; }
       gx += wOf(g) + f.gap; } }
   return n; }
 
@@ -187,6 +189,14 @@ function glow(lit, off) { const N = lit.w * lit.h, o = new Uint8Array(N * 4), wa
   for (let i = 0; i < N; i++) { const a = i * 4; if (!lit.rgba[a + 3] || !lit.glass || !lit.glass[i] || !warm.has(pack(lit.rgba[a], lit.rgba[a + 1], lit.rgba[a + 2]))) continue;
     if (lit.rgba[a] === off.rgba[a] && lit.rgba[a + 1] === off.rgba[a + 1] && lit.rgba[a + 2] === off.rgba[a + 2]) continue;
     o[a] = lit.rgba[a]; o[a + 1] = lit.rgba[a + 1]; o[a + 2] = lit.rgba[a + 2]; o[a + 3] = 255; n++; } return { w: lit.w, h: lit.h, px: lit.px, py: lit.py, rgba: o, n }; }
+
+/** A lit sign's own picture (round 5 of 12-05): the day picture's canvas, transparent but for the sign's tube pixels, each in the
+    tube's full colour, flat: no halo, no falloff, no light on the wall (the game adds the bloom and casts the light). The tube pixels
+    are the ones letters() laid by day; each must still hold the unlit tube colour after the despeckle, or this throws. */
+function signGlow(day, s) { const N = day.w * day.h, o = new Uint8Array(N * 4), unlit = pack(...h2r(s.neon.unlit)), [r, g, b] = h2r(s.neon.tube);
+  for (const i of s.tube) { if (colOf(day.rgba, i) !== unlit) throw new Error('signGlow: the tube of ' + JSON.stringify(s.text) + ' lost a pixel by day at ' + (i % day.w) + ',' + ((i / day.w) | 0));
+    const a = i * 4; o[a] = r; o[a + 1] = g; o[a + 2] = b; o[a + 3] = 255; }
+  return { w: day.w, h: day.h, px: day.px, py: day.py, rgba: o, n: s.tube.length }; }
 
 /** The last despeckle, across faces: islands of at most SPECK pixels of one colour (eight-way) take the commonest opaque colour round
     them (the silhouette never moves). keep = boxes left alone (sign words); a pixel on a keepSliver tag or in the warm glass stays. */
@@ -232,4 +242,4 @@ function measure(im) { const W = im.w, H = im.h, p = im.rgba, N = W * H, c = new
       if (a !== b && b >= 0 && c[i - 1] === b && c[i - W] === b && c[i + W] === b && c[i - W - 1] === a && c[i - W + 1] === a && c[i + W - 1] === a && c[i + W + 1] === a) checker++; } }
   return { alpha, keyline: key, lone, checker, ring, ringDark, ringDarkShare: ring ? ringDark / ring : 0, palette: pal.size }; }
 
-module.exports = { TUNING, WARM, SE, CE, PPU, h2r, flatten, open, OPEN, blobs, unify, courses, rowsEvery, colsEvery, letters, warmGlass, despeckle, meshTint, glow, speck, GLASS, SPECK, ink, canvasFor, fit, measure };
+module.exports = { TUNING, WARM, SE, CE, PPU, h2r, flatten, open, OPEN, blobs, unify, courses, rowsEvery, colsEvery, letters, warmGlass, despeckle, meshTint, glow, signGlow, speck, GLASS, SPECK, ink, canvasFor, fit, measure };

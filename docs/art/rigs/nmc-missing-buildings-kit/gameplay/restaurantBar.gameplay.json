@@ -1,6 +1,6 @@
 {
  "schema": "hidden-harbours/nmc-missing-building@1",
- "generatedBy": "NmcMissingBuildings 1.1",
+ "generatedBy": "NmcMissingBuildings 1.2 (12-05: BAR in neon, lamp kinds)",
  "key": "restaurantBar",
  "id": "structure.nmc_restaurant_bar",
  "name": "The restaurant and bar",
@@ -155,7 +155,9 @@
  "lights": [
   {
    "id": "lamp_1",
-   "kind": "wall lantern",
+   "fixture": "wall lantern",
+   "kind": "incandescent",
+   "hex": "#ffc774",
    "at": [
     -1.55,
     2.35
@@ -177,7 +179,9 @@
   },
   {
    "id": "lamp_2",
-   "kind": "wall lantern",
+   "fixture": "wall lantern",
+   "kind": "incandescent",
+   "hex": "#ffc774",
    "at": [
     1.55,
     2.35
@@ -199,7 +203,9 @@
   },
   {
    "id": "lamp_3",
-   "kind": "gooseneck",
+   "fixture": "gooseneck",
+   "kind": "incandescent",
+   "hex": "#ffd9a0",
    "at": [
     -1.6,
     1.99
@@ -221,7 +227,9 @@
   },
   {
    "id": "lamp_4",
-   "kind": "gooseneck",
+   "fixture": "gooseneck",
+   "kind": "incandescent",
+   "hex": "#ffd9a0",
    "at": [
     1.6,
     1.99
@@ -240,50 +248,81 @@
    },
    "when": "dusk to dawn",
    "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
-  },
+  }
+ ],
+ "litSigns": [
   {
-   "id": "lamp_5",
-   "kind": "gooseneck",
-   "at": [
-    3.8,
-    2.59
+   "id": "sign_1",
+   "text": "BAR",
+   "kind": "neon",
+   "sprite": "NmcMissing_restaurantBar_sign.png",
+   "colours": [
+    "#ff7a1a"
    ],
-   "heightM": 4.885,
-   "px": [
-    346,
-    512
-   ],
-   "over": "BAR",
-   "aim": null,
-   "light": {
-    "colour": "#ffd9a0",
-    "radiusM": 1.9,
-    "intensity": 0.26
+   "unlitColour": "#b8622e",
+   "castLight": {
+    "colour": "#ff9a50",
+    "radiusM": 2.5,
+    "strength": 0.35
    },
-   "when": "dusk to dawn",
-   "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
-  },
-  {
-   "id": "lamp_6",
-   "kind": "gooseneck",
+   "when": "opening hours",
    "at": [
-    4.9,
-    2.59
+    4.35,
+    3.1
    ],
-   "heightM": 4.885,
+   "heightM": 3.94,
    "px": [
-    381,
-    512
+    363,
+    525
    ],
-   "over": "BAR",
-   "aim": null,
-   "light": {
-    "colour": "#ffd9a0",
-    "radiusM": 1.9,
-    "intensity": 0.26
-   },
-   "when": "dusk to dawn",
-   "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
+   "tubePixels": 94,
+   "board": [
+    [
+     3.3,
+     3.1,
+     3.58
+    ],
+    [
+     5.4,
+     3.1,
+     3.58
+    ],
+    [
+     5.4,
+     3.1,
+     4.3
+    ],
+    [
+     3.3,
+     3.1,
+     4.3
+    ]
+   ],
+   "boardPx": [
+    [
+     330,
+     533
+    ],
+    [
+     397,
+     533
+    ],
+    [
+     397,
+     516
+    ],
+    [
+     330,
+     516
+    ]
+   ],
+   "letterPx": [
+    351,
+    519,
+    25,
+    11
+   ],
+   "drawn": "by day the letters are the unlit tube (unlitColour); the _sign picture holds the tubes alone in full colour, flat: show it over the day picture while the sign is lit; the game adds the bloom and casts the light from sign_1"
   }
  ],
  "doors": [
@@ -372,11 +411,12 @@
   },
   {
    "text": "BAR",
-   "painted": true,
-   "kind": "a sign board",
+   "painted": false,
+   "lit": "sign_1",
+   "kind": "neon tube letters on a sign board",
    "face": "mid",
    "onePixelPerPixel": true,
-   "lamps": 2,
+   "lamps": 0,
    "board": [
     [
      3.3,
