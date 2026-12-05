@@ -290,7 +290,7 @@ namespace HiddenHarbours.Player
             // Asked BEFORE the set-down empties a hand: a full pair beside something loose is the case the
             // line has to explain.
             bool handsFull = wasCarried && CarryRung.HandsFullBesideLooseThing(_hands, actor);
-            CarryRefusal refusal = wasCarried ? _hands.TryPlace(this) : _hands.TryPickUp(this);
+            CarryRefusal refusal = wasCarried ? _hands.TryPlace(this, actor.Context == InteractContext.OnDeck) : _hands.TryPickUp(this);
 
             if (refusal != CarryRefusal.None)
             {

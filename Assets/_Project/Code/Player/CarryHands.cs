@@ -593,6 +593,20 @@ namespace HiddenHarbours.Player
         public CarryRefusal TryPlace() => TryPlace(Carried);
 
         /// <summary>
+        /// The press path's form: <paramref name="aboard"/> is the actor's mode (OnDeck). Aboard, a thing
+        /// goes down on the deck being walked or stays in hand; it never falls through to the ashore
+        /// set-down (which would re-parent it to a region while the boat sails off), even when no deck
+        /// walk is live under him.
+        /// </summary>
+        public CarryRefusal TryPlace(ICarriable thing, bool aboard)
+        {
+            if (!aboard) return TryPlace(thing);
+            if (TryDeckUnderfoot(out IDeckSetDown underfoot, out Vector3 feetRigLocal, out float deckBearing))
+                return TryPlaceOnDeck(thing, underfoot, feetRigLocal, deckBearing);
+            return TryPlaceOnDeck(thing, null, Vector3.zero, 0f);
+        }
+
+        /// <summary>
         /// Set one carried thing down at the fisher's feet. Returns <see cref="CarryRefusal.None"/> on
         /// success; the other hand is untouched either way.
         ///

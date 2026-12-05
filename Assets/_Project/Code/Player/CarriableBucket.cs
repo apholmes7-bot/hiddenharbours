@@ -314,7 +314,7 @@ namespace HiddenHarbours.Player
 
             bool wasCarried = IsCarried;
             bool handsFull = wasCarried && CarryRung.HandsFullBesideLooseThing(_hands, actor);
-            CarryRefusal refusal = wasCarried ? _hands.TryPlace(this) : _hands.TryPickUp(this);
+            CarryRefusal refusal = wasCarried ? _hands.TryPlace(this, actor.Context == InteractContext.OnDeck) : _hands.TryPickUp(this);
             if (refusal != CarryRefusal.None)
             {
                 EventBus.Publish(new DevNotice(CarryMath.Message(refusal)));
