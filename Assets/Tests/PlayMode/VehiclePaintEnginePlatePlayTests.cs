@@ -126,12 +126,26 @@ namespace HiddenHarbours.Tests.PlayMode
             for (int i = 0; i < 3; i++) parked.Add(Park(van, new Vector2(-6f + i * 6f, -4.4f), VanHeading));
             for (int i = 0; i < 4; i++) yield return null;
 
+            // The row rule (owner 2026-12-05): each row wears what the pure rule gives for its placements, and no
+            // two neighbours of one model share a scheme.
+            var expectedPaint = new Dictionary<ParkedVehicle, VehiclePaintSchemeDef>();
+            foreach (var model in parked.GroupBy(p => p.Vehicle))
+            {
+                var members = model.ToList();
+                int[] row = VehiclePaintPick.IndicesInRow(WorldSeed, members.Select(p =>
+                    new VehiclePaintPick.RowPlacement(VehiclePaintPick.PlacementKey(p.Vehicle.Id, p.transform.position),
+                                                      p.transform.position)).ToList(),
+                    model.Key.PaintSchemes.Length, ParkedVehicle.NeighbourRadiusMeters);
+                for (int i = 0; i < members.Count; i++) expectedPaint[members[i]] = model.Key.PaintSchemes[row[i]];
+                for (int i = 1; i < members.Count; i++)
+                    Assert.That(members[i].Paint, Is.Not.SameAs(members[i - 1].Paint),
+                        $"{members[i - 1].name} and {members[i].name}: two neighbours in one colour");
+            }
             foreach (var p in parked)
             {
                 Assert.That(p.IsSkinned, Is.True, p.name + ": not skinned");
                 Assert.That(p.AwaitingWorldSeed, Is.False, p.name + ": the world seed was up before she was placed");
-                var expected = ParkedVehicle.ResolvePaint(p.Vehicle, null, "", p.transform.position, WorldSeed);
-                Assert.That(p.Paint, Is.Not.Null.And.SameAs(expected), p.name + ": wears her seeded default");
+                Assert.That(p.Paint, Is.Not.Null.And.SameAs(expectedPaint[p]), p.name + ": wears her pick in the row");
                 var body = p.GetComponentInChildren<IsoFacetHullRenderer>(true);
                 Assert.That(body, Is.Not.Null);
                 Assert.That(body.IsConfigured, Is.True);

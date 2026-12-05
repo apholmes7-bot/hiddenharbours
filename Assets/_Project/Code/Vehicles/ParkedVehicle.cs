@@ -45,6 +45,17 @@ namespace HiddenHarbours.Vehicles
         private VehiclePaintSchemeDef _wornPaint;
         private Coroutine _seedWait;
 
+        // The row rule (owner 2026-12-05): a pick that equals a nearby same-model vehicle's scheme takes the
+        // next one. Every vehicle that has been dressed with a model's schemes is enrolled here; a pick is
+        // settled once, and the vehicles dressed in ONE frame are settled together as a batch through the pure
+        // VehiclePaintPick.IndicesInRow, so the result does not depend on which of them woke first. Not saved.
+        private static readonly System.Collections.Generic.List<ParkedVehicle> s_enrolled =
+            new System.Collections.Generic.List<ParkedVehicle>();
+        private Vector2 _placedAt;
+        private int _pickIndex = -1;
+        private int _pickSeed;
+        private int _pickFrame = -1;
+
         /// <summary>The paint scheme she is drawn in; null when she wears her mesh's own colours (or while
         /// <see cref="AwaitingWorldSeed"/>).</summary>
         public VehiclePaintSchemeDef Paint => _wornPaint;
@@ -95,6 +106,7 @@ namespace HiddenHarbours.Vehicles
             _vehicle = vehicle;
             _drivable = drivable;
             _paintResolved = false;
+            _pickIndex = -1;
             if (isActiveAndEnabled) Skin();
         }
 
@@ -107,6 +119,7 @@ namespace HiddenHarbours.Vehicles
             _paint = paint;
             _paintKey = paintKey ?? "";
             _paintResolved = false;
+            _pickIndex = -1;
             if (isActiveAndEnabled) Skin();
         }
 
@@ -158,6 +171,7 @@ namespace HiddenHarbours.Vehicles
                 _resolvedKey = string.IsNullOrEmpty(_paintKey)
                     ? VehiclePaintPick.PlacementKey(_vehicle.Id, transform.position)
                     : _paintKey;
+                _placedAt = transform.position;
                 _paintResolved = true;
             }
             // No environment yet (a scene enabled before the bootstrap, a bare fixture): a pick would have to
@@ -175,10 +189,80 @@ namespace HiddenHarbours.Vehicles
             }
 
             int seed = environment != null ? environment.WorldSeed : 0;   // unread unless a pick is made
-            _wornPaint = ResolvePaint(_vehicle, _paint, _resolvedKey, transform.position, seed);
+            _wornPaint = PaintInRow(seed);
             _rig = VehicleSkinner.Apply(gameObject, _vehicle, Controller, _wornPaint);
             SetDrawn(true);
         }
+
+        /// <summary>The radius of the row rule, from <see cref="GameConfig"/> (its default with no config).</summary>
+        public static float NeighbourRadiusMeters =>
+            GameServices.Config != null ? GameServices.Config.VehiclePaintNeighbourRadiusMeters
+                                        : GameConfig.DefaultVehiclePaintNeighbourRadiusMeters;
+
+        /// <summary>
+        /// Her paint with the row rule applied. A named scheme is returned as named (and enrolled, so pickers
+        /// beside her avoid it). A settled pick is kept. Otherwise every enrolled vehicle of her model that was
+        /// picked in THIS frame is settled again with her as one batch, against the settled schemes of the rest;
+        /// a batch-mate whose scheme moves is re-dressed before anything has been drawn.
+        /// </summary>
+        private VehiclePaintSchemeDef PaintInRow(int seed)
+        {
+            VehiclePaintSchemeDef[] schemes = _vehicle.PaintSchemes;
+            if (_paint != null || schemes == null || schemes.Length == 0)
+            {
+                Enrol();
+                return ResolvePaint(_vehicle, _paint, _resolvedKey, transform.position, seed);
+            }
+            if (_pickIndex >= 0 && _pickIndex < schemes.Length && _pickSeed == seed) return schemes[_pickIndex];
+
+            Enrol();
+            _pickSeed = seed;
+            _pickFrame = Time.frameCount;
+            _pickIndex = -1;
+
+            s_enrolled.RemoveAll(v => v == null);
+            var members = new System.Collections.Generic.List<ParkedVehicle>();
+            var row = new System.Collections.Generic.List<VehiclePaintPick.RowPlacement>();
+            foreach (ParkedVehicle v in s_enrolled)
+            {
+                if (v._vehicle == null || v._vehicle.Id != _vehicle.Id || !v._paintResolved) continue;
+                int fixedIndex;
+                if (v._paint != null) fixedIndex = System.Array.IndexOf(schemes, v._paint);
+                else if (v._pickSeed == seed && v._pickFrame == _pickFrame) fixedIndex = -1;   // this batch
+                else if (v._pickIndex >= 0 && v._pickSeed == seed) fixedIndex = v._pickIndex;
+                else continue;                                                                  // not yet picked
+                if (v._paint != null && fixedIndex < 0) continue;   // a scheme outside her list constrains nothing
+                members.Add(v);
+                row.Add(new VehiclePaintPick.RowPlacement(v._resolvedKey, v._placedAt, fixedIndex));
+            }
+
+            int[] picks = VehiclePaintPick.IndicesInRow(seed, row, schemes.Length, NeighbourRadiusMeters);
+            for (int i = 0; i < members.Count; i++)
+            {
+                ParkedVehicle v = members[i];
+                if (row[i].FixedIndex >= 0) continue;
+                int was = v._pickIndex;
+                v._pickIndex = picks[i];
+                if (v != this && was != picks[i] && was >= 0) v.Redress();
+            }
+            return schemes[_pickIndex];
+        }
+
+        private void Enrol()
+        {
+            if (!s_enrolled.Contains(this)) s_enrolled.Add(this);
+        }
+
+        /// <summary>Put on her settled pick again (a batch-mate's later arrival moved it, in the same frame).</summary>
+        private void Redress()
+        {
+            if (!isActiveAndEnabled || AwaitingWorldSeed || _vehicle == null) return;
+            _wornPaint = _vehicle.PaintSchemes[_pickIndex];
+            _rig = VehicleSkinner.Apply(gameObject, _vehicle, Controller, _wornPaint);
+            SetDrawn(true);
+        }
+
+        private void OnDestroy() => s_enrolled.Remove(this);
 
         /// <summary>Re-dress her once the world seed exists (the play-time path; a test calls
         /// <see cref="Skin"/> itself, since EditMode runs no coroutine).</summary>

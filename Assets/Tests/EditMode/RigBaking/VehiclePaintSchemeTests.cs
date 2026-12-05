@@ -408,6 +408,162 @@ namespace HiddenHarbours.Tests.RigBaking
             }
         }
 
+        // ---- the row rule (owner 2026-12-05): a row does not repeat its neighbour's colour -------------------
+
+        static readonly Vector2[] DuallyRow =
+            Enumerable.Range(0, 5).Select(i => new Vector2(-9f + i * 4.5f, 3.2f)).ToArray();   // the engine plate's row
+
+        static IEnumerable<int[]> Permutations(int n)
+        {
+            var a = Enumerable.Range(0, n).ToArray();
+            yield return (int[])a.Clone();
+            var c = new int[n];
+            for (int i = 0; i < n;)
+            {
+                if (c[i] < i)
+                {
+                    int j = i % 2 == 0 ? 0 : c[i];
+                    (a[j], a[i]) = (a[i], a[j]);
+                    yield return (int[])a.Clone();
+                    c[i]++; i = 0;
+                }
+                else { c[i] = 0; i++; }
+            }
+        }
+
+        /// <summary>Five Duallys in a row, over 64 seeds: no two neighbours wear one scheme, the same seed gives
+        /// the same row every time, and every one of the 120 orders the row could be listed (woken) in gives that
+        /// same row.</summary>
+        [Test]
+        public void FiveDuallysInARow_NeverShowTwoEqualNeighbours_AndTheRowDoesNotDependOnWakeOrder()
+        {
+            var dually = AssetDatabase.LoadAssetAtPath<VehicleDef>(VehicleFolder + "/Dually3500.asset");
+            int count = dually.PaintSchemes.Length;
+            Assert.That(count, Is.GreaterThanOrEqualTo(3), "two neighbours each side need three schemes to avoid");
+            float radius = GameConfig.DefaultVehiclePaintNeighbourRadiusMeters;
+            Assert.That(radius, Is.GreaterThan(4.5f).And.LessThan(9f), "the next bay is in reach, the one after is not");
+            string[] keys = DuallyRow.Select(at => VehiclePaintPick.PlacementKey(dually.Id, at)).ToArray();
+            var perms = Permutations(5).ToList();
+            Assert.That(perms, Has.Count.EqualTo(120));
+
+            int collidedDefaults = 0;
+            for (int seed = 1; seed <= 64; seed++)
+            {
+                var placements = Enumerable.Range(0, 5)
+                    .Select(i => new VehiclePaintPick.RowPlacement(keys[i], DuallyRow[i])).ToArray();
+                int[] row = VehiclePaintPick.IndicesInRow(seed, placements, count, radius);
+                for (int i = 1; i < 5; i++)
+                    Assert.That(row[i], Is.Not.EqualTo(row[i - 1]), $"seed {seed}: bays {i - 1} and {i} share a colour");
+                Assert.That(VehiclePaintPick.IndicesInRow(seed, placements, count, radius), Is.EqualTo(row),
+                    $"seed {seed}: the same seed must give the same row");
+                foreach (int[] p in perms)
+                {
+                    int[] shuffled = VehiclePaintPick.IndicesInRow(seed, p.Select(i => placements[i]).ToArray(), count, radius);
+                    for (int k = 0; k < 5; k++)
+                        Assert.That(shuffled[k], Is.EqualTo(row[p[k]]),
+                            $"seed {seed}, order {string.Join(",", p)}: the row depends on the order it woke in");
+                }
+                for (int i = 1; i < 5; i++)
+                    if (VehiclePaintPick.Index(seed, keys[i], count) == VehiclePaintPick.Index(seed, keys[i - 1], count))
+                        collidedDefaults++;
+            }
+            Assert.That(collidedDefaults, Is.GreaterThan(0), "no seed repeated a neighbour's default: the rule went untested");
+        }
+
+        /// <summary>The step is the NEXT scheme in her list, a settled (named or earlier) neighbour is never moved,
+        /// a neighbour beyond the radius does not count, and a radius of 0 turns the rule off.</summary>
+        [Test]
+        public void TheLaterPlacementTakesTheNextScheme_ASettledOneNeverMoves()
+        {
+            const int count = 5;
+            for (int seed = 1; seed <= 64; seed++)
+            {
+                var a = new VehiclePaintPick.RowPlacement("k.a", new Vector2(0f, 0f));
+                int pa = VehiclePaintPick.Index(seed, "k.a", count);
+                // b stands 4 m away and is settled on a's pick; a is free: it must step to the next scheme.
+                var b = new VehiclePaintPick.RowPlacement("k.b", new Vector2(4f, 0f), pa);
+                int[] r = VehiclePaintPick.IndicesInRow(seed, new[] { a, b }, count, 8f);
+                Assert.That(r[1], Is.EqualTo(pa), "a settled placement keeps its scheme");
+                Assert.That(r[0], Is.EqualTo((pa + 1) % count), "the free one takes the next scheme in the list");
+
+                var far = new VehiclePaintPick.RowPlacement("k.b", new Vector2(9f, 0f), pa);
+                Assert.That(VehiclePaintPick.IndicesInRow(seed, new[] { a, far }, count, 8f)[0], Is.EqualTo(pa),
+                            "beyond the radius a neighbour does not count");
+                Assert.That(VehiclePaintPick.IndicesInRow(seed, new[] { a, b }, count, 0f)[0], Is.EqualTo(pa),
+                            "radius 0: the rule is off");
+            }
+        }
+
+        /// <summary>Real parked vehicles: five Duallys dressed left to right, and then five dressed right to left
+        /// in the same spots, wear the same row, with no two neighbours alike and the row the pure rule gives; a
+        /// sixth with a NAMED scheme in the middle of a row keeps it.</summary>
+        [Test]
+        public void ParkedDuallys_WearTheSameRowWhicheverWokeFirst_AndANamedOneKeepsItsScheme()
+        {
+            var saved = VehicleMeshPresentation.Service;
+            var savedEnv = GameServices.Environment;
+            VehicleMeshPresentation.Service = new RecordingPresentation();
+            const int seed = 4242;
+            GameServices.Environment = new SeedEnv(seed);
+            var dually = AssetDatabase.LoadAssetAtPath<VehicleDef>(VehicleFolder + "/Dually3500.asset");
+            var made = new List<GameObject>();
+            try
+            {
+                VehiclePaintSchemeDef[] Dress(IEnumerable<int> order)
+                {
+                    var byBay = new ParkedVehicle[5];
+                    foreach (int i in order)
+                    {
+                        var go = new GameObject($"row-dually-{i}");
+                        made.Add(go);
+                        go.transform.position = DuallyRow[i];
+                        var p = go.AddComponent<ParkedVehicle>();
+                        p.Configure(dually, drivable: false);
+                        p.Skin();
+                        byBay[i] = p;
+                    }
+                    var paints = byBay.Select(p => p.Paint).ToArray();
+                    foreach (var go in made) Object.DestroyImmediate(go);
+                    made.Clear();
+                    return paints;
+                }
+
+                var forward = Dress(new[] { 0, 1, 2, 3, 4 });
+                var backward = Dress(new[] { 4, 3, 2, 1, 0 });
+                var shuffled = Dress(new[] { 2, 0, 4, 1, 3 });
+                Assert.That(backward, Is.EqualTo(forward), "dressed right to left, the row changed");
+                Assert.That(shuffled, Is.EqualTo(forward), "dressed out of order, the row changed");
+                for (int i = 1; i < 5; i++) Assert.That(forward[i], Is.Not.SameAs(forward[i - 1]), $"bays {i - 1} and {i}");
+                int[] pure = VehiclePaintPick.IndicesInRow(seed,
+                    DuallyRow.Select(at => new VehiclePaintPick.RowPlacement(VehiclePaintPick.PlacementKey(dually.Id, at), at)).ToArray(),
+                    dually.PaintSchemes.Length, ParkedVehicle.NeighbourRadiusMeters);
+                Assert.That(forward, Is.EqualTo(pure.Select(i => dually.PaintSchemes[i]).ToArray()));
+
+                // A named scheme is never changed, even when it equals a neighbour's pick.
+                var named = forward[1];
+                var go2 = new GameObject("row-dually-named");
+                made.Add(go2);
+                go2.transform.position = DuallyRow[1] + new Vector2(0f, 1f);
+                var left = new GameObject("row-dually-left"); made.Add(left);
+                left.transform.position = DuallyRow[1];
+                var pl = left.AddComponent<ParkedVehicle>();
+                pl.Configure(dually, drivable: false);
+                pl.Skin();
+                var pn = go2.AddComponent<ParkedVehicle>();
+                pn.Configure(dually, drivable: false);
+                pn.ConfigurePaint(pl.Paint);
+                pn.Skin();
+                Assert.That(pn.Paint, Is.SameAs(pl.Paint), "a named scheme is kept as named");
+                Assert.That(named, Is.Not.Null);
+            }
+            finally
+            {
+                foreach (var go in made) if (go != null) Object.DestroyImmediate(go);
+                VehicleMeshPresentation.Service = saved;
+                GameServices.Environment = savedEnv;
+            }
+        }
+
         sealed class SeedEnv : IEnvironmentService
         {
             public SeedEnv(int seed) { WorldSeed = seed; }
