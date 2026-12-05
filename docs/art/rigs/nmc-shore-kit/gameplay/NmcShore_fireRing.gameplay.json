@@ -18,18 +18,18 @@
  "sprite": {
   "file": "NmcShore_fireRing.png",
   "w": 48,
-  "h": 35,
+  "h": 40,
   "pivotPx": [
    23,
-   19
+   24
   ],
   "pivotUnity": [
    0.479167,
-   0.457143
+   0.4
   ],
   "ppu": 32,
   "dir": 0,
-  "night": null
+  "night": "NmcShore_fireRing_night.png"
  },
  "bounds": {
   "x": [
@@ -99,7 +99,7 @@
     ],
     "px": [
      23,
-     4.292
+     9.292
     ],
     "colour": "#ffa04a",
     "intensity": 0.95,

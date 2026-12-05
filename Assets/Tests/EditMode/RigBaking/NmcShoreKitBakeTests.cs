@@ -178,8 +178,11 @@ namespace HiddenHarbours.Tests.RigBaking
             }
             var lamp = sprites.Single(s => s.Piece == "lampPost");
             Assert.That(lamp.Lights, Is.EqualTo(1), "the lantern post carries one light");
-            Assert.That(lamp.NightSha, Is.EqualTo("-"), "the lantern post has no painted glow: the game lights it from the sidecar");
-            Assert.That(sprites.Where(s => !s.Residence && s.Piece != "gardenShed").All(s => s.NightSha == "-"), "only buildings with windows have a night picture");
+            // the placed scene hangs a glow child on the lantern posts, gate piers and fire ring, so those keep a lantern-glass or
+            // flame picture until the placing step is run without them (bake.cjs GLOW_KEPT); nothing else but a building has one
+            var keptForThePlacedScene = new[] { "lampPost", "gatePiers", "fireRing" };
+            Assert.That(sprites.Where(s => !s.Residence && s.Piece != "gardenShed" && !keptForThePlacedScene.Contains(s.Piece)).All(s => s.NightSha == "-"),
+                "only buildings with windows, and the pieces the placed scene glows, have a night picture");
             if (read == 0) Assert.Ignore("the overlays are LFS pointers in this checkout; the sidecar half of this test ran");
         }
 

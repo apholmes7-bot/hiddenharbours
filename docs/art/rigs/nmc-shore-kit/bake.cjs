@@ -28,6 +28,7 @@ const LINE_MIN_PX = 12;                                                  // ...a
 const SHARED_SPRITE = { fireRing: 'Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_fireRing_d0_a36bc7bf.png' }; // ruled 12-05: these rows use the shared picture; this bake's copy stays only until the placing step is run again
 const NIGHT_DIM_EVERY = 3, NIGHT_SPLIT_MIN_PX = 4, NIGHT_UPPER_SHARE = 0.4;      // see the night glass in finish()
 const LAMP_TYPE = { lamp: 'incandescent', fire: 'fire' };                    // ruled 12-05: each light names its kind and a hex colour. Every lamp in these two scenes is a warm incandescent lantern (posts, porches, gate piers); a fire's light is a fire's
+const GLOW_KEPT = ['lampPost', 'gatePiers', 'fireRing'];                       // the placed scene hangs a glow child on these pieces' lantern glass and flames. Their glow pictures stay (flat steps, glass and flame only, no halo or pool) until the placing step is run without them; then empty this list
 const SUN_MAP_RES = 96;                                                  // sun shadow map texels a metre (the pass's own default leaves a ragged band where an upper eave shades a low roof)
 const WARM_GLASS = [[214, 146, 66], [244, 184, 92], [255, 214, 128]];    // the night picture: window glass in three flat warm steps, dim to bright, and nothing else
 const r3 = (v) => +(+v).toFixed(3), family = (kit) => /^[A-Za-z0-9]+/.exec(kit)[0];
@@ -58,13 +59,13 @@ function draw(ctx, sp) {
     const SP = ctx.NmcSetPieces, R = SP.render(sp.piece, sp.dir, Object.assign({}, o, { sky, lit: 0 })), L = SP.render(sp.piece, sp.dir, Object.assign({}, o, { sky: CPL.NIGHT_SKY, lit: 1 }));
     const px = Math.max(R.px, L.px), py = Math.max(R.py, L.py), w = px + Math.max(R.w - R.px, L.w - L.px), h = py + Math.max(R.h - R.py, L.h - L.py), a = new Uint8Array(w * h), day = new Uint8Array(w * h * 4), night = new Uint8Array(w * h * 4), lit = new Uint8Array(w * h);
     const g0 = R.frame.gb, g1 = L.frame.gb; for (let y = 0; y < R.h; y++) for (let x = 0; x < R.w; x++) { if (!g0.a[y * R.w + x]) continue; const i = (y + py - R.py) * w + x + px - R.px; a[i] = 1; for (let c = 0; c < 4; c++) day[i * 4 + c] = R.rgba[(y * R.w + x) * 4 + c]; }
-    for (let y = 0; y < L.h; y++) for (let x = 0; x < L.w; x++) { const j = y * L.w + x; continue; /* a fire's glow is the game's light, not a painted picture */ if (!g1.a[j] || !g1.em[j]) continue; const i = (y + py - L.py) * w + x + px - L.px; lit[i] = 1; for (let c = 0; c < 4; c++) night[i * 4 + c] = L.rgba[j * 4 + c]; }
+    for (let y = 0; y < L.h; y++) for (let x = 0; x < L.w; x++) { const j = y * L.w + x; if (!GLOW_KEPT.includes(sp.piece) || !g1.a[j] || !g1.em[j]) continue; const i = (y + py - L.py) * w + x + px - L.px; lit[i] = 1; for (let c = 0; c < 4; c++) night[i * 4 + c] = L.rgba[j * 4 + c]; }
     return { w, h, px, py, a, day, night, lit, EM: L.frame.mdl.EM, lamps: [], model: null, st: [], dims: null, door: null, setPiece: SP.gameplay(sp.piece, o) }; }
   if (!NS.B[sp.piece]) throw new Error('no builder for ' + sp.piece + ' (' + sp.kit + ')');
   if (o.g && !o.g.z && !HOUSES.includes(sp.piece)) o.g.z = new Array(o.g.w * o.g.h).fill(0);     // a prop stands on level ground; a house keeps the creek recipe's fall
   const fr = NS.frame(sp.piece, DIR, o); if (fr.mdl.sunRes !== SUN_MAP_RES) { fr.mdl.sunRes = SUN_MAP_RES; fr.mdl.sun.clear(); }
   const day = NS.relight(fr, sky, { lit: 0 }), night = NS.relight(fr, CPL.NIGHT_SKY, { need: 1 }), m = fr.mdl;
-  const N = fr.W * fr.H, lit = new Uint8Array(N); for (let i = 0; i < N; i++) if (fr.gb.a[i] && /^win/.test(m.EM[fr.gb.em[i]] || '')) lit[i] = 1;
+  const N = fr.W * fr.H, lit = new Uint8Array(N); for (let i = 0; i < N; i++) if (fr.gb.a[i] && (GLOW_KEPT.includes(sp.piece) ? /^(win|glow)/ : /^win/).test(m.EM[fr.gb.em[i]] || '')) lit[i] = 1;
   return { w: fr.W, h: fr.H, px: fr.C.ox, py: fr.C.oy, a: fr.gb.a, day, night, lit, EM: m.EM, lamps: m.lamps || [], model: m, st: m.st || [], dims: m.dims || null, door: m.door || null };
 }
 /* crop to the drawn pixels, step the silhouette, cut the night overlay */
@@ -82,10 +83,10 @@ function flatten(v, W, Hh, min, lineMin) { const N = W * Hh, seen = new Int32Arr
   return changed; }
 
 function finish(d) {
-  const { w, h } = d, al = d.a; let x0 = w, x1 = -1, y0 = h, y1 = -1; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (al[y * w + x]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  const { w, h } = d, al = d.a; let x0 = w, x1 = -1, y0 = h, y1 = -1; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (al[y * w + x] || d.lit[y * w + x]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   if (x1 < 0) throw new Error('nothing drawn'); x0 = Math.max(0, x0 - 1); y0 = Math.max(0, y0 - 1); x1 = Math.min(w - 1, x1 + 1); y1 = Math.min(h - 1, y1 + 1);
   const W = x1 - x0 + 1, Hh = y1 - y0 + 1, N = W * Hh, col = new Int32Array(N).fill(-1), litM = new Uint8Array(N), lum = new Float32Array(N); let lit = 0, opaque = 0, stepped = 0, lo = 1e9, hi = -1;
-  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const i = y * w + x, a = i * 4, b = (y - y0) * W + (x - x0); if (!al[i]) continue; opaque++; col[b] = (d.day[a] << 16) | (d.day[a + 1] << 8) | d.day[a + 2];
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const i = y * w + x, a = i * 4, b = (y - y0) * W + (x - x0); if (al[i]) { opaque++; col[b] = (d.day[a] << 16) | (d.day[a + 1] << 8) | d.day[a + 2]; }
     if (d.lit[i]) { litM[b] = 1; lit++; const L = 0.299 * d.night[a] + 0.587 * d.night[a + 1] + 0.114 * d.night[a + 2]; lum[b] = L; if (L < lo) lo = L; if (L > hi) hi = L; } }
     const flattened = flatten(col, W, Hh, SHAPE_MIN_PX, LINE_MIN_PX);
   // the edge step: only where the form is thick enough to carry it (EDGE_MIN_PX in from the open side), so a rail, a picket or a post keeps its tone
@@ -202,4 +203,4 @@ function bake(outDir, opts) { opts = opts || {}; const real = !!opts.real, ctx =
 }
 
 if (require.main === module) { const arg = process.argv[2]; bake(path.resolve(arg || path.join(H.ROOT, ART)), { real: !arg }); }
-module.exports = { ART, DATA, SCENES, BAKE_SKY, PPU, EDGE_STEP, EDGE_MIN_PX, SHAPE_MIN_PX, LINE_MIN_PX, WARM_GLASS, SHARED_SPRITE, LAMP_TYPE, flatten, OLD_KEYLINES, HOUSES, RESIDENCES, plan, draw, finish, drawAll, sidecar, bake, recordPath, toPx };
+module.exports = { ART, DATA, SCENES, BAKE_SKY, PPU, EDGE_STEP, EDGE_MIN_PX, SHAPE_MIN_PX, LINE_MIN_PX, WARM_GLASS, SHARED_SPRITE, LAMP_TYPE, GLOW_KEPT, flatten, OLD_KEYLINES, HOUSES, RESIDENCES, plan, draw, finish, drawAll, sidecar, bake, recordPath, toPx };
