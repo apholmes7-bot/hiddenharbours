@@ -63,8 +63,13 @@ WHT = [_hex(c) for c in ('#8f9a99', '#aab4b2', '#c6cfcb', '#dde4de', '#eef2ec', 
 LITEF = {'face': _hex('#e7ece3'), 'ring': _hex('#c2cabf'), 'ink': _hex('#1a2226'), 'dim': _hex('#5c6b6a'),
          'n': _hex('#c23a2b'), 'rose': _hex('#2a343a')}
 
+# The wheel's own ramps (wheelRig.js): its rubber rim runs one step lighter than RUBBER, and the king
+# spoke is marked in the fleet's cove gold.
+RUBBER_W = RUBBER + [_hex('#42505a')]
+GOLD = [_hex(c) for c in ('#7a5a1c', '#a8842a', '#e0b13a')]
+
 PALETTE = set()
-for _ramp in (GRAPH, STEEL, RUBBER, CHR, RED, GREEN, BRASS, CORK, WOOD, AMB, LCD, PHO, SEA, PAPER,
+for _ramp in (GRAPH, STEEL, RUBBER, RUBBER_W, GOLD, CHR, RED, GREEN, BRASS, CORK, WOOD, AMB, LCD, PHO, SEA, PAPER,
               WATER, TANK, WHT, list(LITEF.values())):
     PALETTE.update(_ramp)
 PALETTE.update(ECHO.values())
@@ -172,7 +177,10 @@ class Canvas:
 
     def shaded_disc(self, cx, cy, r, ramp, convex=True, ri=-1, lo=0.0, hi=1.0):
         """A disc (or ring when ri >= 0) whose every pixel is snapped to a ramp step from the fixed key.
-        convex: a raised part (lit upper-left). Otherwise a bowl (lit lower-right)."""
+        convex: a raised part (lit upper-left). Otherwise a bowl (lit lower-right).
+        A tone that would land on a lone pixel takes its neighbours' tone instead: the steps are flat
+        shapes, never single dots."""
+        tone = {}
         for x, y in self.disc_pixels(cx, cy, r):
             dx, dy = x - cx, y - cy
             d = math.hypot(dx, dy)
@@ -183,7 +191,15 @@ class Canvas:
             else:
                 nx, ny = dx / d, dy / d
             t = lit(nx, ny) if convex else 1.0 - lit(nx, ny)
-            self.px(x, y, step(ramp, lo + (hi - lo) * t))
+            tone[(x, y)] = step(ramp, lo + (hi - lo) * t)
+        for _ in range(2):
+            for (x, y), c in list(tone.items()):
+                nb = [tone[(x + i, y + j)] for i in (-1, 0, 1) for j in (-1, 0, 1)
+                      if (i or j) and (x + i, y + j) in tone]
+                if nb and c not in nb:
+                    tone[(x, y)] = max(set(nb), key=nb.count)
+        for (x, y), c in tone.items():
+            self.px(x, y, c)
 
     def thick_line(self, x0, y0, x1, y1, w, c):
         """The rigs' thickLine, verbatim."""
@@ -263,6 +279,32 @@ class Canvas:
     def colours(self):
         m = self.a[:, :, 3] > 0
         return {tuple(int(v) for v in c) for c in np.unique(self.a[m][:, :3], axis=0)} if m.any() else set()
+
+    def despeckle(self):
+        """Give every lone pixel (no neighbour of its own colour, eight ways round) the colour most of
+        its neighbours have, transparency included. The look rules allow no single-pixel dots: a
+        tone is a flat shape two pixels or more. Returns how many pixels changed."""
+        a = self.a
+        op = a[:, :, 3] > 0
+        rgb = a[:, :, :3].astype(np.int64)
+        key = np.where(op, (rgb[:, :, 0] << 16) | (rgb[:, :, 1] << 8) | rgb[:, :, 2], -1)
+        H, W = key.shape
+        k = np.pad(key, 1, constant_values=-1)
+        same = np.zeros((H, W), bool)
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                if dx or dy:
+                    same |= k[1 + dy:1 + dy + H, 1 + dx:1 + dx + W] == key
+        lone = op & ~same
+        ys, xs = np.nonzero(lone)
+        for y, x in zip(ys.tolist(), xs.tolist()):
+            nb = [int(k[1 + y + dy, 1 + x + dx]) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
+            v = max(set(nb), key=nb.count)
+            if v < 0:
+                a[y, x] = (0, 0, 0, 0)
+            else:
+                a[y, x] = ((v >> 16) & 255, (v >> 8) & 255, v & 255, 255)
+        return len(ys)
 
     def check(self, name=''):
         al = np.unique(self.a[:, :, 3])

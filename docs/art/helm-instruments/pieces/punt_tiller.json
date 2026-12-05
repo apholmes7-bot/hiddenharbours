@@ -231,7 +231,7 @@
     ]
   ],
   "reads": "the arm leans with the helm; the lit band beside the twist grip is the throttle; the red button stops the motor. The gear is shown beside the card by the gear piece (ahead, neutral, astern)",
-  "replaces": "the dory outboard's small tiller on the punt and punt_upgraded (a stand-in); and, for every tiller, the rotated-raster lean (HelmOverlayHost rotates the card's RectTransform, so at k>1 its pixels turn into rotated squares: mixels). These frames are drawn at each lean instead",
+  "replaces": "the dory outboard's small tiller on the punt and punt_upgraded (a stand-in); and the rotated-raster lean (HelmOverlayHost rotates the card's RectTransform, so at k>1 its pixels turn into rotated squares: mixels). These frames are drawn at each lean instead",
   "carried_by": "punt, punt_upgraded (650 and 825 engine power)",
   "host_note": "the card is wider than the 120 px tiller card so the leaning arm fits: place it by its pivot (168, 214), which sits where the old card's pivot (60, 214) did"
 }

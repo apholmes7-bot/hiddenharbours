@@ -120,13 +120,13 @@
         "water": "#cbd2c4",
         "land": "#54604f",
         "coast, route, symbols": "#1c2119",
-        "contour (dotted)": "#3a4436"
+        "contour (dashed)": "#3a4436"
       },
       "tones_night": {
         "water": "#2b1d04",
         "land": "#c7942f",
         "coast, route, symbols": "#ffd77a",
-        "contour (dotted)": "#ffc247"
+        "contour (dashed)": "#ffc247"
       },
       "sheet": "sheets/plotter_sample_chart.png",
       "frames": 1,

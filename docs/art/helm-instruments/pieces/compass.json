@@ -1,7 +1,7 @@
 {
   "schema": "hh.helm-piece/1",
   "id": "helm_piece.compass",
-  "name": "Compass, black card, wordless (the band compass piece for skiffs and runabouts)",
+  "name": "Compass, black card, wordless (wheelhouses: Novi, Cape, sport fishers, draggers, ships)",
   "size": [
     112,
     144
@@ -85,6 +85,6 @@
   ],
   "hits": {},
   "replaces": "the band compass piece's blank plate (HelmBandPieceKind.Compass draws no compass)",
-  "carried_by": "the skiffs, RIBs, runabouts and sloops",
+  "carried_by": "the wheelhouses: the Novi lobster boats, the Cape Islander, the sport fishers' lower helm, the draggers and the ships' bridge",
   "reads": "the heading is the card under the red lubber line: a filled red arrowhead is north, long heavy ticks the cardinals"
 }

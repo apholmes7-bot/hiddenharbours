@@ -29,12 +29,13 @@ import json
 import math
 import os
 import sys
+import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 from helmpx import (AMB, BRASS, CHR, ECHO, GRAPH, GREEN, LCD, LITEF, PAPER, PHO, PLATE, POP, RED,  # noqa: E402
-                    RUBBER, SEA, STEEL, TANK, WATER, WHT, Canvas, dirv, icon, lit, step)
+                    GOLD, RUBBER, RUBBER_W, SEA, STEEL, TANK, WATER, WHT, Canvas, dirv, icon, lit, step)
 
 H = 144
 INSET_X, INSET_Y, RADIUS, RIM = 4, 8, 6, 2
@@ -60,45 +61,59 @@ def lcg(seed):
 def housing(cv, night):
     """HelmBandPlateRender.Blank, so a piece drops into the band beside the plates it replaces."""
     w, h = cv.w - 2 * INSET_X, cv.h - 2 * INSET_Y
-    cv.rrect(INSET_X, INSET_Y, w, h, RADIUS, PLATE['rim_night' if night else 'rim_day'])
+    # The rim is the panel tone, one step darker than the face: no near-black keyline round the piece.
+    cv.rrect(INSET_X, INSET_Y, w, h, RADIUS, PLATE['panel_night' if night else 'panel_day'])
     cv.rrect(INSET_X + RIM, INSET_Y + RIM, w - 2 * RIM, h - 2 * RIM, RADIUS - 1,
              PLATE['face_night' if night else 'face_day'])
 
 
 def case(cv, x, y, w, h, r, night, ramp=GRAPH):
-    """An instrument case: 1 px dark outline, a lit top and left edge, a shadowed foot."""
+    """An instrument case, told from the plate by tone alone: a lit top and left edge, the body, a
+    shadowed foot band. No keyline."""
     k = -1 if night else 0
-    cv.rrect(x, y, w, h, r, ramp[0])
-    cv.rrect(x + 1, y + 1, w - 2, h - 2, max(0, r - 1), ramp[max(0, 3 + k)])
-    cv.rrect(x + 1, y + 2, w - 2, h - 3, max(0, r - 1), ramp[max(0, 2 + k)])
-    cv.rrect(x + 2, y + 2, w - 3, h - 4, max(0, r - 1), ramp[max(0, 2 + k)])
+    lit = ramp[min(len(ramp) - 1, 4 + k)]
+    cv.rrect(x, y, w, h, r, ramp[max(0, 2 + k)])
+    # the lit edges run straight between the rounded corners, so no lone pixel is left at a corner
+    cv.rect(x + r, y, w - 2 * r, 1, lit)
+    cv.rect(x, y + r, 1, h - 2 * r, lit)
     cv.rect(x + r, y + h - 3, w - 2 * r, 2, ramp[max(0, 1 + k)])
 
 
-def recess(cv, x, y, w, h, r, fill, edge=RUBBER[0]):
-    """A window sunk into a case: dark lip, shadow on the top and left inner edge."""
-    cv.rrect(x - 1, y - 1, w + 2, h + 2, r + 1, edge)
+def recess(cv, x, y, w, h, r, fill, night=False, ramp=GRAPH):
+    """A window sunk into a case, told by tone: a lit lip on the bottom and right, and a shadowed lip
+    on the top and left only when the window is darker than the case. No keyline."""
+    k = -1 if night else 0
     cv.rrect(x, y, w, h, r, fill)
+    lit = ramp[min(len(ramp) - 1, 3 + k)]
+    cv.rect(x + r, y + h, w - 2 * r, 1, lit)
+    cv.rect(x + w, y + r, 1, h - 2 * r, lit)
+    if luma(fill) < luma(ramp[max(0, 2 + k)]):
+        shade = ramp[max(0, 1 + k)]
+        cv.rect(x + r, y - 1, w - 2 * r, 1, shade)
+        cv.rect(x - 1, y + r, 1, h - 2 * r, shade)
+
+
+def luma(c):
+    return 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]
 
 
 def screw(cv, cx, cy, r=2, ramp=CHR):
-    cv.circle(cx, cy, r, ramp[0])
-    cv.circle(cx, cy, r - 1, ramp[2])
-    cv.px(cx - 1, cy - 1, ramp[3])
-    cv.rect(cx - r + 1, cy, 2 * r - 1, 1, ramp[0])
+    """A slotted head: no keyline, a two-pixel catch-light upper left, the slot a tone down."""
+    # drawn as a 4x4 head pixel by pixel so every tone is a run of two or more (no lone pixel)
+    cv.rect(cx - 1, cy - 2, 2, 1, ramp[3])
+    cv.rect(cx - 2, cy - 1, 4, 1, ramp[2])
+    cv.rect(cx - 2, cy, 4, 1, ramp[1])
+    cv.rect(cx - 1, cy + 1, 2, 1, ramp[2])
 
 
 def bezel(cv, cx, cy, ro, ri, night, ramp=CHR):
-    """A round raised bezel: outline, then a ring stepped from the fixed key."""
-    cv.circle(cx, cy, ro + 1, RUBBER[0])
+    """A round raised bezel: a ring stepped from the fixed key. No keyline inside or out."""
     hi = 0.72 if night else 0.9
     cv.shaded_disc(cx, cy, ro, ramp, convex=True, ri=ri, lo=0.15, hi=hi)
-    cv.ring(cx, cy, ri, ri - 1, ramp[0])
 
 
 def lens(cv, cx, cy, r, colour_off, glint):
-    """An unlit lamp lens in its chrome ring."""
-    cv.circle(cx, cy, r + 2, RUBBER[0])
+    """An unlit lamp lens in its chrome ring (no keyline)."""
     cv.shaded_disc(cx, cy, r + 1, CHR, convex=True, ri=r, lo=0.2, hi=0.9)
     cv.circle(cx, cy, r, colour_off)
     cv.px(cx - r // 2, cy - r // 2, glint)
@@ -142,9 +157,8 @@ def crack(cv, x0, y0, x1, y1, seed, colour=POP['crack'], shadow=None, branches=2
         t = i / n
         pts.append((x0 + (x1 - x0) * t + (rnd() - 0.5) * 6, y0 + (y1 - y0) * t + (rnd() - 0.5) * 6))
     pts.append((x1, y1))
+    # (no offset shadow line: where the crack runs diagonal it would leave lone shadow pixels)
     for (ax, ay), (bx, by) in zip(pts, pts[1:]):
-        if shadow:
-            cv.thick_line(ax + 1, ay + 1, bx + 1, by + 1, 1, shadow)
         cv.thick_line(ax, ay, bx, by, 1, colour)
     for b in range(branches):
         ax, ay = pts[1 + int(rnd() * (len(pts) - 2))]
@@ -157,13 +171,14 @@ def crack(cv, x0, y0, x1, y1, seed, colour=POP['crack'], shadow=None, branches=2
 def knob(cv, cx, cy, r, ang, night, pointer=True, ramp=RUBBER, knurl=True, ptr_col=None):
     """A round knob drawn AT its angle with the light fixed: shaded cap, knurls and pointer turn,
     the highlight does not."""
-    cv.circle(cx, cy, r + 1, RUBBER[0])
     cv.shaded_disc(cx, cy, r, ramp, convex=True, lo=0.25, hi=0.95 if not night else 0.7)
-    if knurl:
-        for k in range(12):
-            a = ang + k * 30
+    if knurl and r >= 8:
+        # knurls as short radial flats, two pixels long, turning with the knob (never single dots)
+        for k in range(8):
+            a = ang + 22.5 + k * 45
             dx, dy = dirv(a)
-            cv.px(cx + dx * (r - 0.5), cy + dy * (r - 0.5), ramp[0])
+            cv.thick_line(cx + dx * (r - 3.0), cy + dy * (r - 3.0), cx + dx * (r - 0.6), cy + dy * (r - 0.6), 1,
+                          ramp[1])
     cv.shaded_disc(cx, cy, max(1, r - 3), ramp, convex=True, lo=0.45, hi=1.0 if not night else 0.8)
     if pointer:
         dx, dy = dirv(ang)
@@ -196,11 +211,10 @@ class Gauge:
     def face(self, cv, night, dead=False):
         cx, cy, R = self.cx, self.cy, self.R
         bezel(cv, cx, cy, R, R - 3, night)
-        cv.circle(cx, cy, R - 4, RUBBER[0])
         face = AMB[0] if night else RUBBER[1]
         if dead:
             face = RUBBER[1]
-        cv.circle(cx, cy, self.face_r, face)
+        cv.circle(cx, cy, R - 3, face)
         maj = AMB[7] if night else CHR[5]
         mnr = AMB[5] if night else CHR[3]
         if dead:
@@ -247,8 +261,9 @@ class Gauge:
         col = AMB[8] if night else POP['orange']
         cv.thick_line(ox - dx * self.tail, oy - dy * self.tail, tip[0], tip[1], self.needle_w, col)
         hub = max(2, self.R // 12)
-        cv.circle(ox, oy, hub + 1, RUBBER[0])
-        cv.shaded_disc(ox, oy, hub, CHR, convex=True, lo=0.2, hi=0.9 if not night else 0.6)
+        cv.circle(ox, oy, hub, CHR[3] if not night else CHR[2])
+        if hub >= 3:
+            cv.rect(ox - 1, oy - 1, 2, 1, CHR[5] if not night else CHR[3])
         return cv
 
     def glint(self, cv, night):
@@ -305,6 +320,12 @@ def sheet_rows(rows):
 
 
 def write_piece(p):
+    # no lone pixels anywhere: every cell and frame is despeckled before it is laid out
+    seen = set()
+    for cv in [*p.body.values(), *p.overlay.values()] + [f for x in p.parts for f in x['day'] + x['night']]:
+        if id(cv) not in seen:
+            seen.add(id(cv))
+            cv.despeckle()
     os.makedirs(SHEETS, exist_ok=True)
     os.makedirs(PIECES, exist_ok=True)
     rec = {
@@ -520,12 +541,11 @@ def make_gear():
     for s in STATES:
         night = s == 'night'
         cv = p.body[s]
-        cv.rrect(1, 22, 22, 100, 4, PLATE['rim_night' if night else 'rim_day'])
+        cv.rrect(1, 22, 22, 100, 4, PLATE['panel_night' if night else 'panel_day'])
         cv.rrect(2, 23, 20, 98, 3, PLATE['face_night' if night else 'face_day'])
         for y, sym, fam in rows:
             off, sym_off, glint, *_ = LAMP[fam]
-            cv.rrect(4, y, 16, 22, 3, RUBBER[0])
-            cv.rrect(5, y + 1, 14, 20, 2, off)
+            cv.rrect(4, y, 16, 22, 3, off)
             icon(cv, sym, 12, y + 11, sym_off, centre=True)
     crack(p.overlay['broken'], 4, 40, 20, 100, seed=9, shadow=None, branches=1)
     lit_frames = []
@@ -556,7 +576,7 @@ def make_tanks():
         cv = p.body[s]
         housing(cv, night)
         for x, sym in zip(xs, syms):
-            cv.rect(x, y0, 12, n * seg_h + 3, RUBBER[0])
+            cv.rect(x, y0, 12, n * seg_h + 3, GRAPH[1] if not night else RUBBER[1])
             cv.rect(x + 1, y0 + 1, 10, n * seg_h + 1, GRAPH[1] if not night else RUBBER[1])
             for k in range(n):
                 cv.rect(x + 2, y0 + 2 + k * seg_h, 8, seg_h - 1, GRAPH[2] if not night else RUBBER[2])
@@ -577,7 +597,7 @@ def make_tanks():
                         col = (RED[3] if k < 3 else AMB[5]) if not night else (RED[4] if k < 3 else AMB[6])
                     c.rect(0, yy, 8, seg_h - 1, col)
                     if k < 3 and sym != 'water':
-                        c.px(0, yy, GRAPH[2] if not night else RUBBER[2])  # the low segments are notched
+                        c.rect(0, yy, 2, 2, GRAPH[2] if not night else RUBBER[2])  # the low segments are notched
                 out.append(c)
         p.part(f'bar_{i}', frames_d, frames_n, (x + 2, y0 + 2),
                'frame strip: frame = round(level01 * 16) (0 = empty: no segment lit)',
@@ -601,7 +621,7 @@ def rocker(sym, on, night, capped=False):
     the upper end in, so the lit lens and the bright bevel move — a shape cue, not colour alone."""
     c = Canvas(SOCK_W - 2, SOCK_H - 2)
     w, h = c.w, c.h
-    c.rrect(0, 0, w, h, 3, RUBBER[0])
+    c.rrect(0, 0, w, h, 3, RUBBER[2] if not night else RUBBER[1])
     # lens (left square)
     lx, ly, ls = 2, 3, 16
     if capped:
@@ -623,14 +643,11 @@ def rocker(sym, on, night, capped=False):
     hi = RUBBER[4] if not night else RUBBER[3]
     if on:
         c.rect(px0, 11, pw, 1, hi)       # the raised lower half catches the light on its top edge
-        c.rect(px0, 2, pw, 1, RUBBER[0])
     else:
         c.rect(px0, 2, pw, 1, CHR[2] if not night else RUBBER[4])
-        c.rect(px0, 19, pw, 1, RUBBER[0])
-    # ridge marks on the raised half
-    ry = 14 if on else 5
-    for k in range(3):
-        c.rect(px0 + 4, ry + k * 2, pw - 8, 1, RUBBER[0])
+    # one grip ridge on the raised half: a flat band two pixels tall, a tone below the paddle
+    ry = 15 if on else 6
+    c.rect(px0 + 4, ry, pw - 8, 2, RUBBER[3] if not night else RUBBER[2])
     if capped:
         c.rect(px0, 2, pw, 18, RUBBER[2])
         c.rect(px0, 2, pw, 1, RUBBER[3])
@@ -645,8 +662,11 @@ def make_switches():
         housing(cv, night)
         case(cv, 7, 12, 98, 120, 4, night)
         for x, y in SOCKETS:
-            cv.rrect(x, y, SOCK_W, SOCK_H, 3, RUBBER[0])
-            cv.rrect(x + 1, y + 1, SOCK_W - 2, SOCK_H - 2, 3, RUBBER[1])
+            # the socket, sunk: a lit lip bottom and right, the dark well top and left (no keyline)
+            cv.rrect(x, y, SOCK_W, SOCK_H, 3, RUBBER[1])
+            lip = GRAPH[3] if not night else GRAPH[2]
+            cv.rect(x + 3, y + SOCK_H - 1, SOCK_W - 6, 1, lip)
+            cv.rect(x + SOCK_W - 1, y + 3, 1, SOCK_H - 6, lip)
         screw(cv, 12, 128)
         screw(cv, 100, 128)
     crack(p.overlay['broken'], 14, 40, 98, 96, seed=4242, colour=GRAPH[4], shadow=RUBBER[0])
@@ -720,12 +740,13 @@ def bottom_profile(kind):
 ECHO_BANDS = {
     # (colour, rows) from the bottom's top edge downward: strong to weak
     'rock': [('red', 4), ('brown', 2), ('orange', 2), ('yellow', 2), ('green', 2), ('cyan', 2), ('blue', 3)],
-    'sand': [('orange', 2), ('yellow', 2), ('green', 1), ('cyan', 1), ('blue', 1)],
-    'mud': [('yellow', 1), ('green', 2), ('cyan', 3), ('blue', 9)],
+    'sand': [('orange', 2), ('yellow', 2), ('green', 2), ('cyan', 2)],
+    'mud': [('yellow', 2), ('green', 2), ('cyan', 3), ('blue', 9)],
 }
+# every band is two rows or more, so no colour is ever a lone pixel at a step in the bottom
 SECOND = {
-    'rock': [('orange', 1), ('yellow', 1), ('green', 1), ('cyan', 1), ('blue', 2)],
-    'sand': [('cyan', 1), ('blue', 1)],
+    'rock': [('orange', 2), ('green', 2), ('blue', 2)],
+    'sand': [('cyan', 2), ('blue', 2)],
     'mud': [],
 }
 STRIP_TOP = 8         # the nominal bottom sits on this row of the strip
@@ -751,11 +772,6 @@ def echo_strip(kind, second=False):
             c.px(x, yl, ECHO['green'])
             yl2 = STRIP_TOP + prof[x] + 14 + int(round(math.sin(2 * math.pi * x / 49.33 + 2)))
             c.px(x, yl2, ECHO['cyan'])
-    if kind == 'rock' and not second:
-        # hard ground rings: the rock's top is ragged, so give its shoulders single bright pixels
-        for x in range(1, STRIP_W - 1):
-            if prof[x] < prof[x - 1] and prof[x] < prof[x + 1]:
-                c.px(x, STRIP_TOP + prof[x] - 1, ECHO['orange'])
     return c
 
 
@@ -784,9 +800,6 @@ def _screen_scale(c):
     for yy in range(ZERO_Y, SCR_H, 5):
         major = (yy - ZERO_Y) % 20 == 0
         c.rect(0, yy, 4 if major else 2, 1, SEA[4] if major else SEA[3])
-        if major and yy > ZERO_Y:
-            for xx in range(6, SCR_W, 4):
-                c.px(xx, yy, SEA[1])
 
 
 def make_sounder():
@@ -796,7 +809,7 @@ def make_sounder():
         cv = p.body[s]
         housing(cv, night)
         case(cv, 7, 11, 98, 122, 4, night)
-        recess(cv, SCR_X, SCR_Y, SCR_W, SCR_H, 2, SEA[0] if s != 'off' else RUBBER[0])
+        recess(cv, SCR_X, SCR_Y, SCR_W, SCR_H, 2, SEA[0] if s != 'off' else RUBBER[0], night=night)
         if s in ('day', 'night', 'broken'):
             scr = Canvas(SCR_W, SCR_H, SEA[0])
             if s != 'broken':
@@ -899,7 +912,7 @@ def make_loran():
         cv = p.body[s]
         housing(cv, night)
         case(cv, 7, 11, 106, 122, 4, night, ramp=STEEL)
-        recess(cv, WX, WY, WW, WH, 2, RUBBER[0])
+        recess(cv, WX, WY, WW, WH, 2, RUBBER[0], night=night, ramp=STEEL)
         unlit = AMB[1] if s not in ('off',) else RUBBER[1]
         for i in range(nseg):
             cdi_seg(i, unlit, cv, 0, 0)
@@ -915,9 +928,10 @@ def make_loran():
         cv.rect(14, 104, 14, 1, STEEL[0])
         lamp_unlit(cv, 21, 116, 4, 'amber', None)
         for (kx, ky), sym in zip(keys, key_syms):
-            cv.rrect(kx, ky, 24, 24, 3, STEEL[0])
-            cv.rrect(kx + 1, ky + 1, 22, 21, 3, STEEL[3] if not night else STEEL[2])
-            cv.rrect(kx + 1, ky + 2, 22, 20, 3, STEEL[2] if not night else STEEL[1])
+            cv.rrect(kx, ky, 24, 24, 3, STEEL[2] if not night else STEEL[1])
+            cv.rect(kx + 3, ky, 18, 1, STEEL[3] if not night else STEEL[2])
+            cv.rect(kx + 3, ky + 23, 18, 1, STEEL[1] if not night else STEEL[0])
+            cv.rect(kx + 23, ky + 3, 1, 18, STEEL[1] if not night else STEEL[0])
             col = (RED[3] if sym == 'flag' else CHR[5]) if not night else AMB[6]
             icon(cv, sym, kx + 12, ky + 12, col, centre=True)
     p.overlay['day'].thick_line(WX + 3, WY + 2, WX + 14, WY + 2, 1, GRAPH[3])
@@ -1010,15 +1024,15 @@ def sample_chart():
         c.px(edge[y] - 1, y, LCD[0])
     c.circle(72, 22, 6, LCD[2])
     c.ring(72, 22, 6, 5, LCD[0])
-    # a depth contour, dotted (spaced pixels, not a dither)
-    for y in range(0, PL_H, 3):
-        c.px(edge[y] + 12, y, LCD[1])
+    # a depth contour, dashed (two-pixel dashes, never single dots)
+    for y in range(0, PL_H - 1, 4):
+        c.rect(edge[y] + 12, y, 1, 2, LCD[1])
     # route (dashed) to a waypoint, the track (dots) behind the boat
     for t in range(0, 40, 4):
         c.rect(58 + t // 2, 64 - t, 2, 1, LCD[0])
     icon(c, 'flag', 78, 18, LCD[0])
-    for k in range(0, 18, 3):
-        c.px(56 - k // 3, 66 + k, LCD[0])
+    for k in range(0, 18, 4):
+        c.rect(56 - k // 3, 66 + k, 1, 2, LCD[0])
     c.blit(own_boat(30), 54, 60)
     return c
 
@@ -1033,15 +1047,17 @@ def make_plotter():
         housing(cv, night)
         case(cv, 7, 10, 106, 124, 4, night)
         if s == 'off':
-            recess(cv, PL_X, PL_Y, PL_W, PL_H, 2, LCD[3])
+            recess(cv, PL_X, PL_Y, PL_W, PL_H, 2, LCD[3], night=night)
         elif s == 'broken':
-            recess(cv, PL_X, PL_Y, PL_W, PL_H, 2, LCD[4])
+            recess(cv, PL_X, PL_Y, PL_W, PL_H, 2, LCD[4], night=night)
         else:
-            recess(cv, PL_X, PL_Y, PL_W, PL_H, 2, AMB[1] if night else LCD[5])
+            recess(cv, PL_X, PL_Y, PL_W, PL_H, 2, AMB[1] if night else LCD[5], night=night)
         for (kx, ky), sym in zip(keys, key_syms):
-            cv.rrect(kx, ky, 24, 24, 3, RUBBER[0])
-            cv.rrect(kx + 1, ky + 1, 22, 22, 3, RUBBER[3] if not night else RUBBER[2])
-            cv.rect(kx + 3, ky + 2, 18, 1, RUBBER[4] if not night else RUBBER[3])
+            # a raised key: shadow side bottom and right a tone down, lit top edge (no keyline)
+            cv.rrect(kx, ky, 24, 24, 3, RUBBER[3] if not night else RUBBER[2])
+            cv.rect(kx + 3, ky, 18, 1, RUBBER[4] if not night else RUBBER[3])
+            cv.rect(kx + 3, ky + 23, 18, 1, RUBBER[2] if not night else RUBBER[1])
+            cv.rect(kx + 23, ky + 3, 1, 18, RUBBER[2] if not night else RUBBER[1])
             col = (RED[3] if sym == 'flag' else CHR[4]) if not night else AMB[6]
             icon(cv, sym, kx + 12, ky + 12, col, centre=True)
     p.overlay['day'].thick_line(PL_X + 3, PL_Y + 3, PL_X + 16, PL_Y + 3, 1, LCD[4])
@@ -1082,9 +1098,9 @@ def make_plotter():
            'ILLUSTRATION ONLY (contact sheets): the host keeps drawing the real chart from NavChartSource, with these '
            'four tones', 'none',
            tones={'water': '#cbd2c4', 'land': '#54604f', 'coast, route, symbols': '#1c2119',
-                  'contour (dotted)': '#3a4436'},
+                  'contour (dashed)': '#3a4436'},
            tones_night={'water': '#2b1d04', 'land': '#c7942f', 'coast, route, symbols': '#ffd77a',
-                        'contour (dotted)': '#ffc247'})
+                        'contour (dashed)': '#ffc247'})
     for i, ((kx, ky), sym) in enumerate(zip(keys, key_syms)):
         p.hit(['zoom_in', 'zoom_out', 'mark', 'cursor'][i], kx, ky, 24, 24)
     p.hit('card', PL_X, PL_Y, PL_W, PL_H)
@@ -1235,7 +1251,6 @@ def make_radar():
         housing(cv, night)
         case(cv, 7, 11, 98, 122, 4, night)
         # the hood: a thick rubber cone round the tube, heavier at the top (it shades the glass)
-        cv.circle(cx, cy, RD_R + 8, RUBBER[0])
         cv.shaded_disc(cx, cy, RD_R + 7, RUBBER, convex=False, ri=RD_R + 1, lo=0.1, hi=0.8)
         cv.rect(cx - RD_R - 5, cy - RD_R - 7, 2 * RD_R + 11, 3, RUBBER[2] if not night else RUBBER[1])
         if s in ('off', 'broken'):
@@ -1328,8 +1343,8 @@ def compass_card(heading, night=False, dark=False, white=False):
         elif k % 2 == 0:
             L, w = 3, 1
         else:
-            L, w = 1, 1
-        col = maj if k % 2 == 0 else mnr
+            continue          # no 5 degree marks: at 32 px they would be single dots round the rim
+        col = maj if k % 9 == 0 else mnr
         c.thick_line(cx + dx * (CP_R - 1 - L), cy + dy * (CP_R - 1 - L), cx + dx * (CP_R - 1), cy + dy * (CP_R - 1), w, col)
     # the rose: a thin four-point star
     for q in range(4):
@@ -1348,15 +1363,14 @@ def compass_card(heading, night=False, dark=False, white=False):
     c.circle(cx, cy, 2, mnr if not white else maj)
     # fixed: the lubber line at the top, drawn into every frame so it is always over the card
     c.rect(cx - 1, 0, 2, 9, RED[3] if not night else RED[5])
-    c.px(cx - 2, 0, RED[2] if not night else RED[4])
-    c.px(cx + 1, 0, RED[2] if not night else RED[4])
+    c.rect(cx - 2, 0, 4, 2, RED[3] if not night else RED[5])
     return c
 
 
 def make_compass(white=False):
     key = 'compass_white' if white else 'compass'
-    name = ('Flush compass, white Ritchie-style card without numerals (the pilothouse flush unit, refined)' if white
-            else 'Compass, black card, wordless (the band compass piece for skiffs and runabouts)')
+    name = ('Compass, white Ritchie-style card without numerals (open boats: skiffs, RIBs, runabouts, sloops)' if white
+            else 'Compass, black card, wordless (wheelhouses: Novi, Cape, sport fishers, draggers, ships)')
     p = Piece(key, name, 112)
     cx, cy = CP_C
     for s in STATES:
@@ -1364,12 +1378,13 @@ def make_compass(white=False):
         cv = p.body[s]
         housing(cv, night)
         if white:   # gelcoat bezel, lit top half, as compassRig.js paintFlush
-            cv.circle(cx, cy, 39, RUBBER[0])
             cv.shaded_disc(cx, cy, 38, WHT, convex=True, ri=33, lo=0.0, hi=0.45 if night else 1.0)
-            cv.ring(cx, cy, 34, 33, RUBBER[1])
+            well = RED[1] if night else WHT[0]
         else:
             bezel(cv, cx, cy, 38, 33, night)
-        cv.circle(cx, cy, CP_R, RUBBER[0])
+            well = RUBBER[1] if night else RUBBER[2]
+        # the well the card floats in: one mid tone between bezel and card, never a near-black keyline
+        cv.circle(cx, cy, 33, well)
         for k in range(4):
             dx, dy = dirv(45 + k * 90)
             screw(cv, int(round(cx + dx * 35.5)), int(round(cy + dy * 35.5)), 2)
@@ -1377,7 +1392,7 @@ def make_compass(white=False):
     for s in ('day', 'off'):
         ov = p.overlay[s]
         ov.thick_line(cx - 20, cy - 18, cx - 13, cy - 25, 1, glint)
-        ov.px(cx - 23, cy - 13, glint)
+        ov.rect(cx - 23, cy - 14, 1, 2, glint)
     ov = p.overlay['broken']
     # a bubble in the fluid, top right (a dark rim and a bright catch-light, so it reads on either card),
     # and a cracked dome
@@ -1399,8 +1414,10 @@ def make_compass(white=False):
     p.meta['replaces'] = (('the flush Ritchie card, whose 1 px numerals and letters break up at band size: same '
                            'white gelcoat and card colours, ticks and a filled north arrow instead of text') if white
                           else 'the band compass piece\'s blank plate (HelmBandPieceKind.Compass draws no compass)')
-    p.meta['carried_by'] = ('the pilothouse hulls with the flush mount (Novi, Cape, wheelhouses)' if white
-                            else 'the skiffs, RIBs, runabouts and sloops')
+    # the owner's ruling of 12-05: the white card on open boats, the black card in wheelhouses
+    p.meta['carried_by'] = ('the open boats: the console and twin skiffs and RIBs, the runabouts and the sloops'
+                            if white else 'the wheelhouses: the Novi lobster boats, the Cape Islander, the sport '
+                            'fishers\' lower helm, the draggers and the ships\' bridge')
     p.meta['reads'] = 'the heading is the card under the red lubber line: a filled red arrowhead is north, long heavy ticks the cardinals'
     return p
 
@@ -1435,7 +1452,7 @@ def make_autopilot():
         housing(cv, night)
         case(cv, 7, 11, 98, 122, 4, night)
         # rudder angle window (top): port half red with triangle marks, starboard half green with square marks
-        recess(cv, 14, 15, 84, 32, 2, RUBBER[1] if not night else AMB[0])
+        recess(cv, 14, 15, 84, 32, 2, RUBBER[1] if not night else AMB[0], night=night)
         ox, oy = 56, 49
         cv.annulus_arc(ox, oy, 30, 28, -60, -1, RED[3] if not night else RED[4])
         cv.annulus_arc(ox, oy, 30, 28, 1, 60, GREEN[2] if not night else GREEN[3])
@@ -1452,8 +1469,7 @@ def make_autopilot():
                 tx, ty = int(round(ox + dx * 25)), int(round(oy + dy * 25))
                 cv.rect(tx - 1, ty - 1, 3, 3, col)
         # course knob skirt: 36 ticks, the knob itself is a part
-        cv.circle(kx, ky, 27, RUBBER[0])
-        cv.circle(kx, ky, 26, GRAPH[1] if not night else RUBBER[1])
+        cv.circle(kx, ky, 27, GRAPH[1] if not night else RUBBER[1])
         for k in range(36):
             dx, dy = dirv(k * 10)
             L = 4 if k % 9 == 0 else 2
@@ -1461,11 +1477,10 @@ def make_autopilot():
                           (CHR[5] if k % 9 == 0 else CHR[3]) if not night else (AMB[7] if k % 9 == 0 else AMB[4]))
         # mode lamp and the mode lever's gate
         lamp_unlit(cv, 88, 66, 8, 'green', 'auto')
-        cv.rrect(80, 84, 16, 34, 3, RUBBER[0])
-        cv.rrect(81, 85, 14, 32, 3, GRAPH[1])
-        cv.rect(87, 88, 2, 26, RUBBER[0])
-        cv.px(76, 90, CHR[4] if not night else AMB[6])        # gate dot: up = auto
-        cv.px(76, 112, CHR[3] if not night else AMB[4])       # down = standby
+        cv.rrect(80, 84, 16, 34, 3, GRAPH[1] if not night else RUBBER[1])
+        cv.rect(87, 88, 2, 26, RUBBER[1] if not night else RUBBER[0])
+        cv.rect(75, 89, 2, 2, CHR[4] if not night else AMB[6])        # gate mark: up = auto
+        cv.rect(75, 111, 2, 2, CHR[3] if not night else AMB[4])       # down = standby
         screw(cv, 12, 128)
         screw(cv, 100, 128)
     # overlays
@@ -1487,8 +1502,7 @@ def make_autopilot():
         c = Canvas(14, 32)
         y = 2 if up else 16
         c.rect(6, 12 if up else 12, 2, 8, CHR[2])
-        c.circle(7, y + 6, 5, RUBBER[0])
-        c.shaded_disc(7, y + 6, 4, CHR, convex=True, lo=0.2, hi=1.0)
+        c.shaded_disc(7, y + 6, 5, CHR, convex=True, lo=0.2, hi=1.0)
         lev.append(c)
     p.part('mode_lever', lev, None, (81, 85), 'frame 0 = up (auto), frame 1 = down (standby)', 'autopilot engaged')
     p.part('mode_lamp', [lamp_lit(8, 'green', 'auto'), lamp_lit(8, 'amber', 'auto')], None, (80, 58),
@@ -1520,18 +1534,17 @@ def ch_knob(k, night):
 def mic(on_hook, night):
     c = Canvas(20, 38)
     if on_hook:
-        c.rrect(4, 2, 12, 22, 4, RUBBER[0])
-        c.rrect(5, 3, 10, 20, 3, RUBBER[3] if not night else RUBBER[2])
-        c.rect(6, 4, 1, 14, RUBBER[4] if not night else RUBBER[3])
-        for k in range(4):
-            c.rect(8, 6 + k * 3, 5, 1, RUBBER[1])
-        c.rect(15, 9, 2, 6, RUBBER[1])
+        c.rrect(4, 2, 12, 22, 4, RUBBER[3] if not night else RUBBER[2])
+        c.rect(5, 4, 2, 15, RUBBER[4] if not night else RUBBER[3])
+        for k in range(2):
+            c.rect(8, 6 + k * 5, 5, 2, RUBBER[1])
+        c.rect(15, 9, 2, 6, RUBBER[2])
         y0 = 25
     else:
         y0 = 4
     # the coiled cord hangs from the mic (or from the radio's foot when the mic is lifted)
     for y in range(y0, 36, 3):
-        c.thick_line(5, y, 14, y + 2, 1, RUBBER[0])
+        c.thick_line(5, y, 14, y + 2, 1, RUBBER[2] if not night else RUBBER[1])
     return c
 
 
@@ -1544,7 +1557,7 @@ def make_vhf():
         housing(cv, night)
         case(cv, 7, 11, 98, 84, 4, night, ramp=RUBBER)
         # speaker grille
-        recess(cv, 14, 18, 34, 46, 2, RUBBER[1])
+        recess(cv, 14, 18, 34, 46, 2, RUBBER[1], night=night, ramp=RUBBER)
         for k in range(10):
             cv.rect(16, 21 + k * 4, 30, 2, RUBBER[0])
         icon(cv, 'speaker', 31, 74, CHR[3] if not night else AMB[5], centre=True)
@@ -1556,8 +1569,8 @@ def make_vhf():
                 icon(cv, 'sixteen', int(round(cx + dx * 19)), int(round(cy + dy * 19)), RED[3] if not night else RED[4],
                      centre=True)
             else:
-                cv.px(cx + dx * 18, cy + dy * 18, CHR[4] if not night else AMB[6])
-        cv.circle(cx, cy, 14, RUBBER[0])
+                tx, ty = int(round(cx + dx * 18)), int(round(cy + dy * 18))
+                cv.rect(tx - 1, ty - 1, 2, 2, CHR[4] if not night else AMB[6])
         # tx and rx lamps
         lamp_unlit(cv, 58, 82, 3, 'red', None)
         lamp_unlit(cv, 70, 82, 3, 'green', None)
@@ -1571,7 +1584,7 @@ def make_vhf():
     ov = p.overlay['broken']
     crack(ov, 14, 30, 100, 80, seed=156, colour=GRAPH[4], shadow=RUBBER[0])
     ov.rect(18, 118, 4, 1, RUBBER[0])           # the cord hanging cut, its copper showing
-    ov.px(22, 118, BRASS[3])
+    ov.rect(22, 118, 2, 1, BRASS[3])
     p.part('channel_knob', [ch_knob(k, False) for k in range(12)], [ch_knob(k, True) for k in range(12)],
            (cx - 15, cy - 15), 'frame = channel detent 0..11; detent 9 is the calling and distress channel (the red ring)',
            'the set channel (no radio model yet)')
@@ -1604,13 +1617,11 @@ def valve_lever(pos, night):
     pulled back the ball comes down and the shaft foreshortens."""
     c = Canvas(20, 96)
     bx, by = 10, VALVE_BALL[pos]
-    c.rect(bx - 2, by, 5, VALVE_PIVOT - by, CHR[0])
-    c.rect(bx - 1, by, 3, VALVE_PIVOT - by, CHR[2] if not night else CHR[1])
+    c.rect(bx - 2, by, 5, VALVE_PIVOT - by, CHR[1])                       # shade side, right
+    c.rect(bx - 2, by, 4, VALVE_PIVOT - by, CHR[2] if not night else CHR[1])
     c.rect(bx - 1, by, 1, VALVE_PIVOT - by, CHR[4] if not night else CHR[2])
-    c.circle(bx, VALVE_PIVOT, 4, CHR[0])
-    c.shaded_disc(bx, VALVE_PIVOT, 3, STEEL, convex=True, lo=0.2, hi=0.9 if not night else 0.6)
-    c.circle(bx, by, 6, RUBBER[0])
-    c.shaded_disc(bx, by, 5, RED, convex=True, lo=0.2, hi=1.0 if not night else 0.75)
+    c.shaded_disc(bx, VALVE_PIVOT, 4, STEEL, convex=True, lo=0.2, hi=0.9 if not night else 0.6)
+    c.shaded_disc(bx, by, 6, RED, convex=True, lo=0.2, hi=1.0 if not night else 0.75)
     return c
 
 
@@ -1629,8 +1640,8 @@ def make_hauler(twin=False):
         # the valve block (painted machinery grey) and its slots
         for lx in levers:
             case(cv, lx - 14, 20, 28, 106, 3, night, ramp=STEEL)
-            cv.rect(lx - 2, 32, 4, 80, RUBBER[0])
-            cv.rect(lx - 1, 33, 2, 78, RUBBER[1])
+            cv.rect(lx - 2, 32, 4, 80, RUBBER[1])
+            cv.rect(lx + 2, 32, 1, 80, STEEL[3] if not night else STEEL[2])   # the slot's lit far lip
             icon(cv, 'up', lx, 26 + 1, CHR[4] if not night else AMB[6], centre=True)
             icon(cv, 'down', lx, 120, CHR[4] if not night else AMB[6], centre=True)
         if twin:
@@ -1680,12 +1691,10 @@ def short_lever(drive, night):
     ky = int(round(58 - drive * 40))
     sx = 20
     top = ky + 6
-    c.rect(sx - 3, top, 7, base_y - top, CHR[0])
-    c.rect(sx - 2, top, 5, base_y - top, CHR[2] if not night else CHR[1])
-    c.rect(sx - 2, top, 2, base_y - top, CHR[4] if not night else CHR[3])
-    c.rect(sx + 2, top, 1, base_y - top, CHR[1] if not night else CHR[0])
-    c.circle(sx, ky, 10, RUBBER[0])
-    c.shaded_disc(sx, ky, 9, RUBBER, convex=True, lo=0.25, hi=1.0 if not night else 0.8)
+    c.rect(sx - 3, top, 6, base_y - top, CHR[2] if not night else CHR[1])
+    c.rect(sx - 3, top, 2, base_y - top, CHR[4] if not night else CHR[3])
+    c.rect(sx + 2, top, 1, base_y - top, CHR[1])
+    c.shaded_disc(sx, ky, 10, RUBBER, convex=True, lo=0.25, hi=1.0 if not night else 0.8)
     c.px(sx - 4, ky - 5, RUBBER[4] if not night else RUBBER[3])
     c.px(sx - 3, ky - 5, RUBBER[4] if not night else RUBBER[3])
     return c
@@ -1710,13 +1719,12 @@ def make_twin_levers():
         housing(cv, night)
         case(cv, 8, 112, 104, 22, 4, night, ramp=CHR if not night else GRAPH)
         for lx in xs:
-            cv.rect(lx + 16, 16, 8, 100, RUBBER[0])
-            cv.rect(lx + 17, 17, 6, 98, RUBBER[1])
+            cv.rect(lx + 16, 16, 8, 100, RUBBER[1])
+            cv.rect(lx + 24, 16, 1, 100, GRAPH[4] if not night else GRAPH[3])   # the slot's lit far lip
             for k, (sym, fam) in enumerate((('up', 'green'), ('stop', 'amber'), ('down', 'red'))):
                 y = 30 + k * 28
                 off, so, gl, *_ = LAMP[fam]
-                cv.rrect(lx + 30, y, 12, 14, 2, RUBBER[0])
-                cv.rect(lx + 31, y + 1, 10, 12, off)
+                cv.rrect(lx + 30, y, 12, 14, 2, off)
                 gear_symbol(cv, lx + 31, y + 1, sym, so)
         cv.circle(18, 126, 2, RED[3])
         cv.circle(72 + 30, 126, 2, GREEN[2])
@@ -1764,13 +1772,12 @@ def make_telegraph():
         cv = p.body[s]
         housing(cv, night)
         case(cv, 7, 11, 74, 122, 4, night)
-        cv.rect(40, 18, 8, 108, RUBBER[0])
-        cv.rect(41, 19, 6, 106, RUBBER[1])
+        cv.rect(40, 18, 8, 108, RUBBER[1])
+        cv.rect(48, 18, 1, 108, GRAPH[4] if not night else GRAPH[3])     # the slot's lit far lip
         for y, (sym, n, fam) in zip(det_y, orders):
             for x in (14, 54):
                 off, so, gl, *_ = LAMP[fam]
-                cv.rect(x, y - 5, 20, 11, RUBBER[0])
-                cv.rect(x + 1, y - 4, 18, 9, off)
+                cv.rect(x, y - 5, 20, 11, off)
                 chevrons(cv, x, y - 5, sym, n, so)
             cv.rect(36, y, 3, 1, CHR[3] if not night else AMB[5])
     crack(p.overlay['broken'], 14, 30, 74, 110, seed=60, colour=GRAPH[4], shadow=RUBBER[0])
@@ -1779,8 +1786,8 @@ def make_telegraph():
     for y in det_y:
         for night, out in ((False, handles), (True, handles_n)):
             c = Canvas(20, H)
-            c.rrect(0, y - 6, 20, 12, 3, RUBBER[0])
-            c.rrect(1, y - 5, 18, 10, 3, BRASS[2] if not night else BRASS[1])
+            c.rrect(0, y - 6, 20, 12, 3, BRASS[2] if not night else BRASS[1])
+            c.rect(19, y - 3, 1, 6, BRASS[1] if not night else BRASS[0])
             c.rect(2, y - 5, 16, 2, BRASS[4] if not night else BRASS[2])
             c.rect(2, y + 3, 16, 1, BRASS[1] if not night else BRASS[0])
             out.append(c)
@@ -1831,9 +1838,11 @@ def make_portable_tank():
         cv = p.body[s]
         k = 1 if night else 0
         # the tank body: rounded, ribbed, lit from the upper left, sitting on the boards
-        cv.rrect(14, 52, 86, 80, 10, TANK[0])
-        cv.rrect(15, 53, 84, 78, 9, TANK[max(0, 3 - k)])
-        cv.rrect(15, 60, 84, 71, 9, TANK[max(0, 2 - k)])
+        lit_c, mid_c = TANK[max(0, 3 - k)], TANK[max(0, 2 - k)]
+        cv.rrect(14, 52, 86, 80, 10, lit_c)
+        below = np.all(cv.a[59:132, 14:100, :3] == np.array(lit_c, dtype=np.uint8), axis=2)
+        cv.a[59:132, 14:100, :3][below] = mid_c          # the lit top band, then the body, one outline shape
+        cv.rect(99, 62, 1, 60, TANK[max(0, 1 - k)])      # shade side, straight between the corners
         cv.rect(19, 54, 40, 2, TANK[max(0, 5 - k)])
         cv.rect(16, 64, 2, 52, TANK[max(0, 4 - k)])
         for y in (78, 96, 114):
@@ -1841,30 +1850,28 @@ def make_portable_tank():
             cv.rect(20, y + 1, 74, 1, TANK[max(0, 4 - k)])
         cv.rect(16, 126, 82, 4, TANK[0])
         # the filler cap with its gauge (a little dial behind a window)
-        cv.circle(gx, gy, 15, RUBBER[0])
-        cv.shaded_disc(gx, gy, 14, RUBBER, convex=True, lo=0.25, hi=0.95 if not night else 0.7)
-        cv.circle(gx, gy + 3, 10, RUBBER[0])
+        cv.shaded_disc(gx, gy, 15, RUBBER, convex=True, lo=0.25, hi=0.95 if not night else 0.7)
         cv.circle(gx, gy + 3, 9, POP['foam'] if not night else GRAPH[2])
         for i in range(5):
             dx, dy = dirv(-60 + i * 30)
-            cv.px(gx + dx * 8, gy + 3 + dy * 8, RUBBER[0] if i % 2 == 0 else GRAPH[3])
-        cv.px(gx - 7, gy - 1, RED[3])          # empty end marked red
+            col = RED[3] if i == 0 else (RUBBER[1] if i % 2 == 0 else GRAPH[3])   # empty end marked red
+            cv.thick_line(gx + dx * 6.6, gy + 3 + dy * 6.6, gx + dx * 8.4, gy + 3 + dy * 8.4, 1, col)
         # the carry handle and the hose with its primer bulb
-        cv.rrect(64, 40, 26, 16, 5, RUBBER[0])
-        cv.rrect(66, 42, 22, 12, 4, RUBBER[3] if not night else RUBBER[2])
-        cv.rrect(70, 46, 14, 6, 2, RUBBER[0])
+        cv.rrect(64, 40, 26, 16, 5, RUBBER[3] if not night else RUBBER[2])
+        cv.rect(69, 55, 16, 1, RUBBER[2] if not night else RUBBER[1])
+        cv.rect(89, 45, 1, 6, RUBBER[2] if not night else RUBBER[1])
+        cv.rrect(70, 46, 14, 6, 2, TANK[max(0, 3 - k)])       # the tank's top seen through the handle
         if s != 'off':
-            cv.circle(96, 60, 4, CHR[0])
-            cv.circle(96, 60, 3, CHR[2] if not night else CHR[1])
-            cv.thick_line(99, 62, 104, 70, 3, RUBBER[0])
-            ellipse(cv, 104, 80, 4, 8, RUBBER[0])
-            ellipse(cv, 104, 80, 3, 7, RUBBER[3] if not night else RUBBER[2])
-            cv.rect(102, 76, 1, 6, RUBBER[4] if not night else RUBBER[3])
-            cv.thick_line(104, 89, 106, 112, 3, RUBBER[0])
-            cv.thick_line(106, 112, 109, 143, 3, RUBBER[0])
+            cv.circle(96, 60, 4, CHR[2] if not night else CHR[1])
+            cv.rect(94, 58, 2, 1, CHR[4] if not night else CHR[2])
+            cv.thick_line(99, 62, 104, 70, 3, RUBBER[1])
+            ellipse(cv, 104, 80, 4, 8, RUBBER[3] if not night else RUBBER[2])
+            cv.rect(102, 75, 2, 7, RUBBER[4] if not night else RUBBER[3])
+            cv.thick_line(104, 89, 106, 112, 3, RUBBER[1])
+            cv.thick_line(106, 112, 109, 143, 3, RUBBER[1])
         else:   # disconnected: the hose lies loose on the boards
             cv.circle(96, 60, 4, CHR[1])
-            cv.thick_line(70, 136, 104, 132, 3, RUBBER[0])
+            cv.thick_line(70, 136, 104, 132, 3, RUBBER[1])
             cv.circle(80, 135, 5, RUBBER[3])
     ov = p.overlay['broken']
     crack(ov, gx - 8, gy - 2, gx + 8, gy + 10, seed=6, colour=CHR[5], shadow=None, branches=1)
@@ -1900,9 +1907,21 @@ def _tiller_P(lean):
     return P, ca, sa
 
 
-def punt_tiller_frame(lean, throttle, night, broken=False):
-    """The heavier punt tiller DRAWN AT ITS LEAN on the grid: every shape is placed by rotating its
-    points about the pivot, then filled flat; the lit edge is chosen from the fixed key per lean."""
+# The two tillers share one drawing; only the proportions differ. The dory outboard's is the small
+# 5 hp tiller of TillerRig (narrow arm, short grip, a gear rocker on the grip); the punt's is heavier.
+TILLERS = {
+    'punt': dict(arm=(46, 30, 74, 206), grip=(44, 10, 76, 74), band=76, stop=(60, 92, 9), clip=(60, 118, 6),
+                 tell=150, rocker=None),
+    'dory': dict(arm=(50, 44, 70, 206), grip=(48, 14, 72, 72), band=72, stop=(60, 88, 7), clip=(60, 130, 5),
+                 tell=152, rocker=(60, 108)),
+}
+
+
+def tiller_frame(kind, lean, throttle, night, broken=False):
+    """A tiller DRAWN AT ITS LEAN on the grid: every shape is placed by rotating its points about the
+    pivot, then filled flat; the lit edge is chosen from the fixed key per lean. No keyline anywhere:
+    each part is told from the next by its own tone."""
+    T = TILLERS[kind]
     c = Canvas(TW, TH)
     P, ca, sa = _tiller_P(lean)
 
@@ -1916,74 +1935,380 @@ def punt_tiller_frame(lean, throttle, night, broken=False):
     k = 1 if night else 0
     G = GRAPH
     ox = TPX - _TD
-    # the clamp and swivel bracket stay put: they are the boat's
-    c.rrect(ox + 30, 222, 60, 18, 6, G[0])
-    c.rrect(ox + 31, 223, 58, 16, 5, G[max(0, 3 - k)])
+    # the clamp and swivel bracket stay put: they are the boat's (shade edge bottom and right, lit top)
+    c.rrect(ox + 30, 222, 60, 18, 6, G[max(0, 3 - k)])
+    c.rect(ox + 36, 222, 48, 1, G[max(0, 4 - k)])
     c.rect(ox + 33, 232, 54, 6, G[max(0, 2 - k)])
-    c.circle(TPX, TPY, 13, G[0])
-    c.shaded_disc(TPX, TPY, 12, STEEL, convex=True, lo=0.2, hi=0.9 if not night else 0.6)
-    # the arm: outline, body, and its two long edges lit or shaded from the fixed key at this lean
-    quad(46, 30, 74, 206, G[0])
-    quad(47, 31, 73, 205, G[max(0, 2 - k)])
+    c.shaded_disc(TPX, TPY, 13, STEEL, convex=True, lo=0.2, hi=0.9 if not night else 0.6)
+    # the arm: body, and its two long edges lit or shaded from the fixed key at this lean
+    ax0, ay0, ax1, ay1 = T['arm']
+    quad(ax0, ay0, ax1, ay1, G[max(0, 2 - k)])
     t_left = lit(-ca, -sa)
     t_right = lit(ca, sa)
-    quad(47, 40, 50, 200, G[max(0, min(5, int(round(1 + 4 * t_left))) - k)])
-    quad(70, 40, 73, 200, G[max(0, min(5, int(round(1 + 4 * t_right))) - k)])
-    # the twist grip: rubber with ribs, and the throttle band (lit segments up the grip)
-    quad(44, 10, 76, 74, RUBBER[0])
-    quad(45, 11, 75, 73, RUBBER[max(0, 3 - k)])
-    for yy in range(16, 70, 6):
-        quad(45, yy, 75, yy + 1, RUBBER[1])
+    quad(ax0, ay0 + 10, ax0 + 3, ay1 - 6, G[max(0, min(5, int(round(1 + 4 * t_left))) - k)])
+    quad(ax1 - 3, ay0 + 10, ax1, ay1 - 6, G[max(0, min(5, int(round(1 + 4 * t_right))) - k)])
+    # the twist grip: rubber, with ribs as flat bands two pixels tall, and the throttle band beside it
+    gx0, gy0, gx1, gy1 = T['grip']
+    quad(gx0, gy0, gx1, gy1, RUBBER[max(0, 3 - k)])
+    quad(gx0, gy0, gx0 + 2, gy1, RUBBER[max(0, 4 - k)])
+    for yy in range(gy0 + 8, gy1 - 4, 9):
+        quad(gx0 + 2, yy, gx1, yy + 2, RUBBER[max(0, 2 - k)])
+    bx = T['band']
+    quad(bx, gy0 + 4, bx + 4, gy1 - 4, RUBBER[max(0, 2 - k)])
     seg = int(round(throttle * 4))
+    step_h = (gy1 - gy0 - 8) // 4
     for i in range(4):
-        y0 = 66 - i * 13
+        y1 = gy1 - 4 - i * step_h
         col = (GREEN[3] if i < seg else GREEN[0]) if not night else (GREEN[3] if i < seg else RUBBER[1])
-        quad(76, y0 - 9, 80, y0, RUBBER[0])
-        quad(77, y0 - 8, 80, y0 - 1, col)
-    # stop button (red) and the kill cord clip
-    disc(60, 92, 9, G[0])
-    disc(60, 92, 8, RED[2] if not night else RED[1])
-    disc(59, 91, 4, RED[4] if not night else RED[3])
-    disc(60, 118, 6, RED[1])
-    disc(60, 118, 4, RED[3])
+        quad(bx + 1, y1 - step_h + 2, bx + 4, y1 - 1, col)
+    # the stop button (red, domed) and the kill cord's clip
+    sx, sy, sr = T['stop']
+    disc(sx, sy, sr, RED[2] if not night else RED[1])
+    disc(sx - 2, sy - 2, max(2, sr // 2), RED[4] if not night else RED[3])
+    if T['rocker']:
+        # the gear rocker on the grip, wordless: ahead above, astern below (the gear piece lights the gear)
+        rx, ry = T['rocker']
+        quad(rx - 5, ry - 8, rx + 5, ry + 8, RUBBER[max(0, 2 - k)])
+        quad(rx - 4, ry - 7, rx + 4, ry - 1, RUBBER[max(0, 4 - k)])
+        c.poly([P(rx, ry - 6), P(rx + 3, ry - 2), P(rx - 3, ry - 2)], CHR[3] if not night else AMB[4])
+        c.poly([P(rx - 3, ry + 2), P(rx + 3, ry + 2), P(rx, ry + 6)], CHR[3] if not night else AMB[4])
+    cx_, cy_, cr = T['clip']
+    disc(cx_, cy_, cr, RED[2] if not night else RED[1])
+    disc(cx_ - 1, cy_ - 1, 2, RED[3] if not night else RED[2])
     # telltales: the cooling-water telltale and the run lamp
-    disc(54, 150, 2, GREEN[3] if throttle > 0 else GREEN[0])
-    disc(66, 150, 2, POP['teal'])
+    ty = T['tell']
+    disc(54, ty, 2, GREEN[3] if throttle > 0 else GREEN[0])
+    disc(66, ty, 2, POP['teal'])
     if broken:
-        quad(50, 176, 70, 178, POP['crack'])
-        quad(56, 170, 58, 186, POP['crack'])
+        mid = (ay0 + ay1) // 2 + 40
+        quad(ax0 + 4, mid, ax1 - 4, mid + 2, POP['crack'])
+        quad(56, mid - 6, 58, mid + 10, POP['crack'])
     return c
 
 
-def make_punt_tiller():
-    p = Piece('punt_tiller', 'Heavier punt tiller, drawn at its lean (card, 336x244, pivot 168,214)', TW, TH, card=True)
+def make_tiller(kind='punt'):
+    if kind == 'punt':
+        p = Piece('punt_tiller', 'Heavier punt tiller, drawn at its lean (card, 336x244, pivot 168,214)', TW, TH,
+                  card=True)
+    else:
+        p = Piece('dory_tiller', 'Dory outboard tiller, redrawn at its lean (card, 336x244, pivot 168,214)', TW, TH,
+                  card=True)
     for s in STATES:
         p.body[s] = Canvas(TW, TH)  # everything leans, so the body is empty: the frames are the picture
     for thr, nm in zip(TILLER_THROTTLE, ('idle', 'half', 'full')):
-        p.part(f'arm_{nm}', [punt_tiller_frame(ln, thr, False) for ln in TILLER_LEANS],
-               [punt_tiller_frame(ln, thr, True) for ln in TILLER_LEANS], (0, 0),
+        p.part(f'arm_{nm}', [tiller_frame(kind, ln, thr, False) for ln in TILLER_LEANS],
+               [tiller_frame(kind, ln, thr, True) for ln in TILLER_LEANS], (0, 0),
                'frame = lean_step = round((swing / 45 + 1) * 4): 0 is 45 deg one way, 4 upright, 8 the other (the '
                'handle swings opposite the turn, as HelmOverlayHost does today). One strip per throttle step: idle, '
                'half, full (the grip\'s lit band). Draw the frame INSTEAD of rotating the card',
                f'steer, at throttle {thr}', leans_deg=TILLER_LEANS, pivot=[TPX, TPY])
-    p.part('arm_broken', [punt_tiller_frame(ln, 0.0, False, broken=True) for ln in TILLER_LEANS], None, (0, 0),
+    p.part('arm_broken', [tiller_frame(kind, ln, 0.0, False, broken=True) for ln in TILLER_LEANS], None, (0, 0),
            'the broken state: lean frames with a split arm, engine stopped', 'steer')
     stops = []
     for ln in TILLER_LEANS:
         P, _, _ = _tiller_P(ln)
-        X, Y = P(60, 92)
+        X, Y = P(*TILLERS[kind]['stop'][:2])
         stops.append([int(round(X)) - 12, int(round(Y)) - 12, 24, 24])
     hx, hy, _, _ = stops[4]
     p.hit('stop', hx, hy, 24, 24)
     p.meta['stop_hit_per_lean'] = stops
     p.meta['reads'] = ('the arm leans with the helm; the lit band beside the twist grip is the throttle; the red button '
                        'stops the motor. The gear is shown beside the card by the gear piece (ahead, neutral, astern)')
-    p.meta['replaces'] = ('the dory outboard\'s small tiller on the punt and punt_upgraded (a stand-in); and, for every '
-                          'tiller, the rotated-raster lean (HelmOverlayHost rotates the card\'s RectTransform, so at k>1 '
-                          'its pixels turn into rotated squares: mixels). These frames are drawn at each lean instead')
-    p.meta['carried_by'] = 'punt, punt_upgraded (650 and 825 engine power)'
+    raster = ('the rotated-raster lean (HelmOverlayHost rotates the card\'s RectTransform, so at k>1 its pixels turn '
+              'into rotated squares: mixels). These frames are drawn at each lean instead')
+    if kind == 'punt':
+        p.meta['replaces'] = 'the dory outboard\'s small tiller on the punt and punt_upgraded (a stand-in); and ' + raster
+        p.meta['carried_by'] = 'punt, punt_upgraded (650 and 825 engine power)'
+    else:
+        p.meta['replaces'] = ('TillerRig (120x244), redrawn in the same hand as the band pieces with no keyline and no '
+                              'printed F/R: the gear rocker carries arrows and the gear piece lights the gear; and ' +
+                              raster)
+        p.meta['carried_by'] = 'dory_outboard'
     p.meta['host_note'] = ('the card is wider than the 120 px tiller card so the leaning arm fits: place it by its pivot '
                            '(168, 214), which sits where the old card\'s pivot (60, 214) did')
+    return p
+
+
+# =============================================================================================
+# 14. the redrawn wheel, lever and wind dial (the existing rigs, in the same hand as the band pieces)
+# =============================================================================================
+_LN = math.hypot(-0.60, -0.72)
+_LX, _LY, _LZ = -0.60 / _LN, -0.72 / _LN, 0.62           # wheelRig.js LIGHT and LZ
+
+
+def _pick(ramp, t):
+    t = np.clip(t, 0.0, 1.0)
+    return np.clip(np.round(t * (len(ramp) - 1)), 0, len(ramp) - 1).astype(int)
+
+
+def _paint(img, mask, ramp, t):
+    idx = _pick(ramp, t)
+    pal = np.array(ramp, dtype=np.uint8)
+    img[mask, :3] = pal[idx[mask]]
+    img[mask, 3] = 255
+
+
+# The wheel: WheelRig's destroyer wheel (R 92, rim 15, eight spokes, eight turned knobs, hub 24), solved
+# per pixel at each angle under the fixed key, as the rig does, but with no keyline on the rim, the knobs
+# or the spokes. The band shows its top half with the hub on the bottom edge (HelmBandGeometry.HubX/HubY).
+WH_W, WH_HX, WH_HY = 256, 128, 144
+WH_R, WH_RI, WH_RO, WH_KNOBL, WH_HUBR = 92, 84, 100, 19, 24
+WH_STEP = 1.875                 # degrees between frames: 3 px at the rim
+WH_N = 24                       # frames over the 45 degree period of eight spokes
+KING_N = 192                    # king-spoke stamps over a full turn
+KING_CELL = 32
+
+
+def _cyl(q, ax, ay):
+    px_, py_ = -ay, ax
+    nz = np.sqrt(np.clip(1 - q * q, 0, 1))
+    d = px_ * q * _LX + py_ * q * _LY + nz * _LZ
+    return np.clip(0.16 + 0.84 * np.clip(d, 0, 1), 0, 1)
+
+
+def _wheel_fields(deg, xs, ys):
+    """Per-pixel layers of the wheel at deg, for pixel centres (xs, ys) in band coordinates."""
+    dx, dy = xs + 0.5 - WH_HX, ys + 0.5 - WH_HY
+    r = np.hypot(dx, dy)
+    rr = np.where(r == 0, 1, r)
+    face = np.clip(0.5 + 0.5 * (dx / rr * _LX + dy / rr * _LY), 0, 1)
+    spokes, knobs = [], []
+    for k in range(8):
+        a = math.radians(deg + k * 45)
+        ax, ay = math.sin(a), -math.cos(a)
+        along = dx * ax + dy * ay
+        across = dx * (-ay) + dy * ax
+        u = np.clip((along - WH_HUBR) / (WH_RI - WH_HUBR), 0, 1)
+        hw = 2.9 - 0.7 * u
+        m = (along >= WH_HUBR - 2) & (along <= WH_RI + 2) & (np.abs(across) <= hw)
+        spokes.append((m, _cyl(np.clip(across / hw, -1, 1), ax, ay)))
+        t0, t1 = WH_RO - 4, WH_RO + WH_KNOBL
+        u = np.clip((along - t0) / (t1 - t0), 0, 1)
+        prof = 0.30 + 0.70 * np.sin(math.pi * np.clip((u + 0.10) / 1.10, 0, 1))
+        hw = 1.9 + 3.9 * prof
+        m = (along >= t0 - 1) & (along <= t1 + 1) & (np.abs(across) <= hw)
+        t = _cyl(np.clip(across / hw, -1, 1), ax, ay)
+        t = np.where(u > 0.93, t * 0.55, t)
+        knobs.append((m, t, u < 0.16))
+    s = (r - WH_RI) / (WH_RO - WH_RI)
+    rim = (r >= WH_RI) & (r <= WH_RO)
+    sec = 1 - np.abs(s - 0.40) * 1.55
+    rim_t = np.clip(0.10 + 0.62 * face + 0.30 * sec, 0, 1)
+    hub = r <= WH_HUBR + 2
+    hub_t = np.where(r > WH_HUBR - 1, 0.22 + 0.5 * face,
+                     np.where(r > WH_HUBR * 0.55, 0.34 + 0.5 * face,
+                              np.where(r > WH_HUBR * 0.42, 0.18, 0.40 + 0.45 * face)))
+    adeg = np.degrees(np.arctan2(dx, -dy))
+    return dict(r=r, spokes=spokes, knobs=knobs, rim=rim, rim_t=rim_t, hub=hub, hub_t=hub_t, adeg=adeg)
+
+
+def wheel_frame(deg, night):
+    c = Canvas(WH_W, H)
+    ys, xs = np.mgrid[0:H, 0:WH_W].astype(np.float64)
+    f = _wheel_fields(deg, xs, ys)
+    dim = 0.62 if night else 1.0
+    img = c.a
+    for m, t in f['spokes']:
+        _paint(img, m, STEEL, (0.10 + 0.85 * t) * dim)
+    _paint(img, f['rim'], RUBBER_W, f['rim_t'] * dim)
+    for m, t, _ in f['knobs']:
+        _paint(img, m, GRAPH, (0.08 + 0.80 * t) * dim)
+    _paint(img, f['hub'], GRAPH, f['hub_t'] * dim)
+    return c
+
+
+def king_stamp(j, night):
+    """The king spoke's gold (a rim band of +-7.5 degrees and the knob's collar) at angle j * 1.875,
+    in a 32 px cell placed at at_each[j]; pixels below the band's edge are left out."""
+    deg = j * WH_STEP
+    a = math.radians(deg)
+    ox = int(round(WH_HX + WH_R * math.sin(a))) - KING_CELL // 2
+    oy = int(round(WH_HY - WH_R * math.cos(a))) - KING_CELL // 2
+    c = Canvas(KING_CELL, KING_CELL)
+    ys, xs = np.mgrid[0:KING_CELL, 0:KING_CELL].astype(np.float64)
+    f = _wheel_fields(deg, xs + ox, ys + oy)
+    dim = 0.62 if night else 1.0
+    inside = (ys + oy < H) & (ys + oy >= 0)
+    diff = (f['adeg'] - deg + 180) % 360 - 180
+    covered = f['hub'].copy()
+    for m, _, _ in f['knobs']:
+        covered |= m
+    gold_rim = f['rim'] & (np.abs(diff) < 7.5) & ~covered & inside
+    _paint(c.a, gold_rim, GOLD, (0.15 + 0.85 * f['rim_t']) * dim)
+    km, kt, collar = f['knobs'][0]
+    _paint(c.a, km & collar & ~f['hub'] & inside, GOLD, (0.25 + 0.7 * kt) * dim)
+    return c, [ox, oy]
+
+
+def make_wheel():
+    p = Piece('wheel', 'Destroyer wheel, redrawn (band piece: the top half, hub on the bottom edge)', WH_W)
+    for s in STATES:
+        p.body[s] = Canvas(WH_W, H)
+    p.part('spokes', [wheel_frame(i * WH_STEP, False) for i in range(WH_N)],
+           [wheel_frame(i * WH_STEP, True) for i in range(WH_N)], (0, 0),
+           'frame = round(deg / 1.875) % 24: rim, spokes, knobs and hub drawn at each angle (eight spokes repeat every '
+           '45 degrees); deg is the wheel angle, WheelRig.step\'s deg', 'the wheel angle (BoatController steer x lock)')
+    stamps_d, stamps_n, at = [], [], []
+    for j in range(KING_N):
+        cd, xy = king_stamp(j, False)
+        cn, _ = king_stamp(j, True)
+        stamps_d.append(cd)
+        stamps_n.append(cn)
+        at.append(xy)
+    p.part('king', stamps_d, stamps_n, (0, 0),
+           'stamp j = round(deg / 1.875) % 192 at at_each[j], over spokes frame j % 24: the gold rim band and knob '
+           'collar of the king spoke (dead ahead at deg 0). Its pixels below the band are already left out',
+           'the wheel angle', at_each=at)
+    p.hit('grab', 0, 16, WH_W, H - 16)
+    p.meta['reads'] = 'the wheel turns under the hand; the gold king spoke shows where dead ahead is on the wheel'
+    p.meta['replaces'] = ('WheelRig\'s per-repaint draw in the band (its 1 px keylines on rim, knobs and spokes): the '
+                          'same geometry and light, pre-drawn at 1.875 degree steps with no keyline')
+    p.meta['states_note'] = 'the wheel has no power: off and broken draw the day frames; night draws the night row'
+    return p
+
+
+# The lever: LeverRig's binnacle lever (chrome or graphite arm, a wide rubber palm grip, chrome collar
+# and cap), drawn through the drive piece's 96 x 144 window with the rig's own perspective (pitch 17,
+# camera 760), at 25 steps of the throw. No keyline: tone only. The throw is re-centred as LeverRig2's
+# astern-pose pass asks (neutral lean 18, throw 28.5, so full astern sits 63 degrees off the view axis
+# instead of 73 and the grip no longer collapses into a blob), and the pivot sits 4 px lower than the
+# rig's window so the cap clears the top edge at full ahead.
+LV_W = 96
+LV_PX, LV_PY = 48, 186          # LeverRig's pivot (116, 300) less the window's origin (68, 118), plus 4
+LV_TH0, LV_THROW, LV_PITCH, LV_CAMD = 18.0, 28.5, 17.0, 760.0
+LV_N = 25
+LV_NODES = [(0, 15.5, 1.00, 'arm', 0.0), (14, 14.4, 1.00, 'arm', 0.0), (34, 12.6, 1.02, 'arm', 0.0),
+            (58, 11.2, 1.05, 'arm', -1.0), (82, 10.2, 1.08, 'arm', -2.6), (100, 9.6, 1.14, 'arm', -3.8),
+            (110, 10.0, 1.26, 'collar', -4.4), (117, 11.8, 1.46, 'collar', -4.8), (123, 14.6, 1.62, 'grip', -5.2),
+            (133, 16.8, 1.68, 'grip', -5.6), (145, 17.4, 1.68, 'grip', -6.0), (156, 16.6, 1.64, 'grip', -6.2),
+            (165, 13.8, 1.52, 'grip', -6.2), (173, 10.0, 1.34, 'cap', -6.2), (178, 6.0, 1.14, 'cap', -6.2)]
+_LVL = (lambda v: (v[0] / math.hypot(*v), v[1] / math.hypot(*v), v[2] / math.hypot(*v)))((-0.50, 0.70, 0.51))
+
+
+def _lv_at(h):
+    for (h0, r0, e0, m0, b0), (h1, r1, e1, m1, b1) in zip(LV_NODES, LV_NODES[1:]):
+        if h0 <= h <= h1:
+            t = (h - h0) / (h1 - h0)
+            return r0 + (r1 - r0) * t, e0 + (e1 - e0) * t, (m0 if t < 0.5 else m1), b0 + (b1 - b0) * t
+    return LV_NODES[-1][1], LV_NODES[-1][2], LV_NODES[-1][3], LV_NODES[-1][4]
+
+
+def lever_frame(sig, night, finish='chrome'):
+    c = Canvas(LV_W, H)
+    th = math.radians(LV_TH0 - sig * LV_THROW)
+    ct, st = math.cos(th), math.sin(th)
+    cA, sA = math.cos(math.radians(LV_PITCH)), math.sin(math.radians(LV_PITCH))
+    dvy, dvz = ct * cA - st * sA, ct * sA + st * cA          # the lever's axis in view
+    my, mz = -dvz, dvy                                        # the side of the barrel that faces the camera
+    arm = CHR if finish == 'chrome' else GRAPH
+    ramps = {'arm': arm, 'collar': CHR, 'cap': CHR, 'grip': RUBBER_W}
+    dim = 0.66 if night else 1.0
+    ys, xs = np.mgrid[0:H, 0:LV_W].astype(np.float64)
+    img = c.a
+    h = 0.0
+    while h <= 178.0:
+        r, ell, mat, bend = _lv_at(h)
+        y0, z0 = h * ct - bend * st, h * st + bend * ct
+        vy, vz = y0 * cA - z0 * sA, y0 * sA + z0 * cA
+        k = LV_CAMD / (LV_CAMD - vz)
+        sx, sy = LV_PX, LV_PY - vy * k
+        rx, ry = r * ell * k, max(0.6, r * k * abs(dvz))
+        if sy - ry < H and sy + ry >= 0:
+            q = (xs + 0.5 - sx) / rx
+            v = (ys + 0.5 - sy) / ry
+            m = q * q + v * v <= 1.0
+            if m.any():
+                nz = np.sqrt(np.clip(1 - q * q, 0, 1))
+                d = q * _LVL[0] + nz * (my * _LVL[1] + mz * _LVL[2])
+                if mat == 'cap' and h > 170:
+                    d = d * 0.6 + 0.4 * (dvy * _LVL[1] + dvz * _LVL[2])     # the cap's crown faces up
+                t = np.clip(0.18 + 0.82 * np.clip(d, 0, 1), 0, 1)
+                _paint(img, m, ramps[mat], t * dim)
+        h += 0.5
+    return c
+
+
+def lever_grip(sig):
+    th = math.radians(LV_TH0 - sig * LV_THROW)
+    ct, st = math.cos(th), math.sin(th)
+    cA, sA = math.cos(math.radians(LV_PITCH)), math.sin(math.radians(LV_PITCH))
+    y0, z0 = 145 * ct + 6 * st, 145 * st - 6 * ct
+    vy, vz = y0 * cA - z0 * sA, y0 * sA + z0 * cA
+    k = LV_CAMD / (LV_CAMD - vz)
+    return [LV_PX, int(round(LV_PY - vy * k))]
+
+
+def make_lever():
+    p = Piece('lever', 'Binnacle lever, redrawn (the drive piece\'s 96 px window; the gear piece fills its 24 px column)',
+              LV_W)
+    for s in STATES:
+        night = s == 'night'
+        cv = p.body[s]
+        housing(cv, night)
+        for y, sym in ((20, 'up'), (128, 'down')):
+            icon(cv, sym, LV_PX - 22, y, CHR[3] if not night else AMB[5], centre=True)
+    sigs = [-1 + 2 * i / (LV_N - 1) for i in range(LV_N)]
+    for fin in ('chrome', 'graphite'):
+        p.part(f'lever_{fin}', [lever_frame(sg, False, fin) for sg in sigs], [lever_frame(sg, True, fin) for sg in sigs],
+               (0, 0), 'frame = round((drive + 1) / 2 * 24): 0 full astern, 12 neutral, 24 full ahead; drawn at each '
+               'step with LeverRig\'s perspective (the grip rides up and away for ahead, down and nearer for astern)',
+               'drive -1..+1 (throttle and shift on one lever)', finish=fin,
+               carried_by=('sport, Novi and Cape helms' if fin == 'chrome' else 'the console helm'))
+    p.meta['grip_at_frame'] = [lever_grip(sg) for sg in sigs]
+    p.hit('grip', 0, 0, LV_W, H)
+    p.meta['reads'] = 'the grip\'s height and size in the window is the throw; the gear lamps beside it name the gear'
+    p.meta['replaces'] = ('LeverRig\'s per-1/48 redraw in the drive window (keylines and a dark outline on the grip): the '
+                          'same geometry and light, pre-drawn at 25 steps with no keyline, the throw re-centred as '
+                          'LeverRig2 recommends')
+    return p
+
+
+def make_wind():
+    """The wind dial's band piece without its drum digits: apparent wind angle only (the speed is the
+    wind_speed piece's), red to port and green to starboard, brighter in the close-hauled sectors."""
+    g = Gauge(56, 72, 38, -180, 180, majors=12, minors=3, zones=((0.0, 0.5, 'red'), (0.5, 1.0, 'green')), frames=72,
+              tail=8)
+    p = Piece('wind', 'Wind dial, redrawn without digits (apparent wind angle)', 112)
+    for s in STATES:
+        night = s == 'night'
+        dead = s in ('off', 'broken')
+        cv = p.body[s]
+        housing(cv, night)
+        g.face(cv, night, dead=dead)
+        ro = g.face_r - 1
+        if not dead:
+            for a0, a1, col in ((-50, -25, RED[4] if night else RED[3]), (25, 50, GREEN[3] if night else GREEN[2])):
+                cv.annulus_arc(g.cx, g.cy, ro - 2, ro - 4, a0, a1, col)
+        # the boat, bow up: a flat hull shape, not an outline
+        hull = GRAPH[3] if not night else AMB[3]
+        if dead:
+            hull = GRAPH[2]
+        cx, cy = g.cx, g.cy
+        cv.poly([(cx, cy - 13), (cx + 5, cy - 5), (cx + 5, cy + 9), (cx - 5, cy + 9), (cx - 5, cy - 5)], hull)
+    g.glint(p.overlay['day'], False)
+    g.glint(p.overlay['off'], False)
+    crack(p.overlay['broken'], g.cx - g.face_r + 4, g.cy - 8, g.cx + g.face_r - 6, g.cy + g.face_r - 10, seed=4404)
+    g.needle(0.62, False, p.overlay['broken'], g.cx, g.cy, bent=38)
+    s_, at = g.needle_cell()
+    p.part('needle', [g.needle(i / 72.0, False) for i in range(72)], [g.needle(i / 72.0, True) for i in range(72)], at,
+           'frame = round((awa + 180) / 5) % 72; awa is the apparent wind angle off the bow, + to starboard. The needle '
+           'is drawn at each angle', 'apparent wind angle (HelmWind.TryRead, SailDrive.ResolveWind)',
+           pivot=[g.face_r, g.face_r])
+    p.meta['reads'] = ('the needle points where the wind comes from, off the bow; red half = wind on the port side, '
+                       'green = starboard; the bright sectors are close-hauled (25 to 50 degrees)')
+    p.meta['replaces'] = 'the wind dial piece of WindRig (grade 1), whose drum digits break the no-text rule'
+    return p
+
+
+def make_cap():
+    """The band's end cap, redrawn with the panel tone for its rim (no near-black keyline)."""
+    p = Piece('cap', 'Band end cap', 16)
+    for s in STATES:
+        night = s == 'night'
+        cv = p.body[s]
+        cv.rrect(4, 8, 8, H - 16, 3, PLATE['panel_night' if night else 'panel_day'])
+        cv.rrect(5, 9, 6, H - 18, 2, PLATE['face_night' if night else 'face_day'])
+    p.meta['replaces'] = 'the band\'s end caps (HelmBandPlateRender), whose rim is the near-black plate rim'
     return p
 
 
@@ -1992,7 +2317,9 @@ def build():
     makers = [make_tach, make_tach_twin, make_fuel, make_temp_oil, make_speed, make_wind_speed, make_lamps, make_gear,
               make_tanks, make_switches, make_sounder, make_loran, make_plotter, make_paper_chart, make_radar,
               make_compass, lambda: make_compass(True), make_autopilot, make_vhf, lambda: make_hauler(False),
-              lambda: make_hauler(True),              make_twin_levers, make_telegraph, make_portable_tank, make_punt_tiller]
+              lambda: make_hauler(True),              make_twin_levers, make_telegraph, make_portable_tank, make_tiller,
+              lambda: make_tiller('dory'), make_wheel, make_lever, make_wind,
+              make_cap]
     out = []
     for m in makers:
         p = m()

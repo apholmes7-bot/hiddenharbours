@@ -1,7 +1,7 @@
 {
   "schema": "hh.helm-piece/1",
   "id": "helm_piece.compass_white",
-  "name": "Flush compass, white Ritchie-style card without numerals (the pilothouse flush unit, refined)",
+  "name": "Compass, white Ritchie-style card without numerals (open boats: skiffs, RIBs, runabouts, sloops)",
   "size": [
     112,
     144
@@ -85,6 +85,6 @@
   ],
   "hits": {},
   "replaces": "the flush Ritchie card, whose 1 px numerals and letters break up at band size: same white gelcoat and card colours, ticks and a filled north arrow instead of text",
-  "carried_by": "the pilothouse hulls with the flush mount (Novi, Cape, wheelhouses)",
+  "carried_by": "the open boats: the console and twin skiffs and RIBs, the runabouts and the sloops",
   "reads": "the heading is the card under the red lubber line: a filled red arrowhead is north, long heavy ticks the cardinals"
 }
