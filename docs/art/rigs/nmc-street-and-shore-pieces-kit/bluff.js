@@ -71,7 +71,7 @@
         nf = nFront + set + (o.batter || 0) * h + over + acc;
         const tilt = (hsh(seed, i * 17 + c, 21) - 0.5) * (isTop ? 0.5 : 0.36), a0 = e + ja, a1 = eb + jb, sd = seed * 977 + i * 41 + c;
         // a short joint: this block alone parts in two (its own set-back each side)
-        if (a1 - a0 > 0.62 && hsh(seed, i * 19 + c, 22) < 0.4) { const f = a0 + (a1 - a0) * (0.36 + 0.28 * hsh(seed, i * 19 + c, 23)), g = 0.03 + 0.03 * hsh(seed, i * 19 + c, 24), d2 = (hsh(seed, i * 19 + c, 25) - 0.4) * 0.16;
+        if (a1 - a0 > 0.62 && hsh(seed, i * 19 + c, 22) < 0.4) { const f = a0 + (a1 - a0) * (0.36 + 0.28 * hsh(seed, i * 19 + c, 23)), g = 0.07 + 0.03 * hsh(seed, i * 19 + c, 24), d2 = (hsh(seed, i * 19 + c, 25) - 0.4) * 0.16;
           const ra = block(C, a0, f - g / 2, nf, nBack, za, zb, 'ssSand', topMat, sd, 'rock.col', tilt), rb = block(C, f + g / 2, a1, nf + d2, nBack, za, zb + (hsh(sd, 5, 5) - 0.5) * 0.12, 'ssSand', topMat, sd + 7, 'rock.col', -tilt * 0.6);
           if (isTop) ends = [ra[0], rb[1]]; }
         else { const r = block(C, a0, a1, nf, nBack, za, zb, 'ssSand', topMat, sd, 'rock.col', tilt); if (isTop) ends = r; }
@@ -82,7 +82,7 @@
         const nt = nf + 0.06 + 0.14 * hsh(seed, i, 17), r = block(C, te, te + tw, nt, nBack, lo - 0.04, hi + th, 'ssSand', topMat, seed * 577 + i, 'rock.tooth', (hsh(seed, i, 26) - 0.5) * 0.5);
         cols.push({ e0: last.a0, e1: last.a1, top: hi, lo, nf, tooth: { e0: te, e1: te + tw, top: Math.max(...r), lo: Math.min(...r), nf: nt } }); }
       else cols.push({ e0: last.a0, e1: last.a1, top: hi, lo, nf });
-      e = eb + (hsh(seed, i, 18) < 0.45 ? 0 : 0.04 + 0.08 * hsh(seed, i, 19)); i++; }
+      e = eb + (hsh(seed, i, 18) < 0.45 ? 0 : 0.07 + 0.07 * hsh(seed, i, 19)); i++; }   // an open crack is two pixels or more
     return cols; }
   /* the turf: a thin mat on each column top, each overhanging by its own amount (none to 0.1 m), its edge in a light turf tone so turf
      and rock part by tone alone */

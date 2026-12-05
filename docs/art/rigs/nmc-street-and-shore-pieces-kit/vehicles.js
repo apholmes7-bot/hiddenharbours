@@ -14,6 +14,10 @@
   const NS = root.NmcStores, SS = root.NmcStreetShore; if (!NS || !SS) throw new Error('vehicles.js: load nmcStores.js and parts.js first');
   const { F, box, flat, stick } = NS.lib, { hcyl } = SS.lib, B = NS.B, K = NS.KINDS;
   const lerp = (a, b, t) => a + (b - a) * t;
+  /* the wheel arch, in tyre radii: its radius and the height of its crown (under 2, the tyre's top); the bumpers' wrap round the corners
+     (m), so a side view shows each bumper as a block, not a pale line end on */
+  const ARCH = { r: 1.25, crown: 1.3 }, WRAP = 0.14, PROUD = 0.02;   // PROUD: how far a bumper stands past the body's end (under a pixel, so
+                                                                     // its top is no pale strip at the end of a side view)
 
   /* the bodies. prof: the top line along the centre, nose to tail, [n, z, what the run to the next point is]; belt: the waist the glass
      stands on; tumble: how far the glass leans in by the roof; spans: the upper side from the windscreen back, [n to, glass | paint] */
@@ -41,8 +45,10 @@
     // the top line at n (front section only), and its width at z (the glass leans in above the belt)
     const topZ = (n) => { for (let i = 0; i + 1 < pr.length; i++) if (n <= pr[i + 1][0] + 1e-9) return lerp(pr[i][1], pr[i + 1][1], (n - pr[i][0]) / ((pr[i + 1][0] - pr[i][0]) || 1)); return pr[pr.length - 1][1]; };
     const wAt = (z) => z <= belt + 1e-6 ? hw - 0.03 : hw - 0.03 - S.tumble * (z - belt) / Math.max(0.01, roof - belt);
-    // the bottom of the side at n: the sill, or a wheel arch
-    const botZ = (n) => { let z = S.sill; for (const a of S.axles) { const d = Math.abs(n - a); if (d < S.arch) z = Math.max(z, S.R + Math.sqrt(S.arch * S.arch - d * d)); } return z; };
+    // the bottom of the side at n: the sill, or a shallow arch whose crown stays below the tyre's top, so the body hides the upper part
+    // of every wheel (the owner's rule 3: a side view shows the roof and the near side, the wheels partly hidden by the body)
+    const ra = S.R * ARCH.r, zArc = S.R * ARCH.crown - ra;
+    const botZ = (n) => { let z = S.sill; for (const a of S.axles) { const d = Math.abs(n - a); if (d < ra) z = Math.max(z, zArc + Math.sqrt(ra * ra - d * d)); } return z; };
     // ---- the lower body: two sides in slices (the arches cut into them), the chamfered nose and tail, the hood and deck on top
     const sideRun = (na, nb, top, mat, tag) => { const N = Math.max(2, Math.ceil((nb - na) / 0.06));
       for (let i = 0; i < N; i++) { const a = lerp(na, nb, i / N), b = lerp(na, nb, (i + 1) / N), za = botZ(a), zb = botZ(b), ta = top(a), tb = top(b); if (ta - za < 0.01 && tb - zb < 0.01) continue;
@@ -94,9 +100,9 @@
       for (const s of [-1, 1]) { flat(C, s > 0 ? hw - t : -hw, s > 0 ? hw : -hw + t, b.n0, tail, b.top, p, { tag: 'bed.rail' });
         F(C, [[s * (hw - t), b.n0, b.floor], [s * (hw - t), tail - t, b.floor], [s * (hw - t), tail - t, b.top], [s * (hw - t), b.n0, b.top]], 'ssLiner', { tag: 'bed.inside' }); }
       flat(C, -hw + t, hw - t, b.n0 + t, tail - t, b.floor, 'ssLiner', { tag: 'bed.floor' });
-      box(C, -hw, hw, b.n0, b.n0 + t, S.sill + 0.1, b.top, p, { tag: 'bed.front', s: { mat: 'ssLiner' }, nf: { mat: 'ssLiner' } });
+      box(C, -hw + 0.005, hw - 0.005, b.n0, b.n0 + t, S.sill + 0.1, b.top, p, { tag: 'bed.front', s: { mat: 'ssLiner' }, nf: { mat: 'ssLiner' } });
       F(C, [[-hw, b.n0 + t, b.floor], [hw, b.n0 + t, b.floor], [hw, b.n0 + t, b.top], [-hw, b.n0 + t, b.top]], 'ssLiner', { tag: 'bed.front' });
-      box(C, -hw, hw, tail - t, tail, S.sill, b.top, p, { tag: 'bed.gate', s: { mat: 'ssLiner' } });
+      box(C, -hw + 0.005, hw - 0.005, tail - t, tail, S.sill, b.top, p, { tag: 'bed.gate', s: { mat: 'ssLiner' } });
       for (const a of [S.axles[1]]) for (const s of [-1, 1]) box(C, s > 0 ? hw - t - 0.26 : -hw + t, s > 0 ? hw - t : -hw + t + 0.26, a - 0.46, a + 0.46, b.floor, b.floor + 0.24, 'ssLiner', { tag: 'bed.hump' });
       for (const s of [-1, 1]) box(C, s * (hw - 0.07) - 0.06, s * (hw - 0.07) + 0.06, tail - 0.005, tail + 0.012, b.top - 0.36, b.top - 0.06, 'ssTail', { tag: 'lamp.tail' });
       box(C, -0.22, 0.22, tail - 0.005, tail + 0.014, S.sill + 0.16, S.sill + 0.3, 'ssPlate', { tag: 'plate' });
@@ -104,19 +110,18 @@
       if (b.rack) { const nr = b.n0 + 0.04, zt = roof + 0.06; for (const s of [-1, 1]) box(C, s * (hw - 0.05) - 0.04, s * (hw - 0.05) + 0.04, nr - 0.04, nr + 0.04, b.top, zt, 'ssTrim', { tag: 'rack.post' });
         box(C, -hw + 0.05, hw - 0.05, nr - 0.04, nr + 0.04, zt - 0.08, zt, 'ssTrim', { tag: 'rack.bar' }); box(C, -hw + 0.09, hw - 0.09, nr - 0.012, nr + 0.012, b.top + 0.32, zt - 0.08, 'ssGalv', { tag: 'rack.screen' }); } }
     // ---- trim: the bumpers, the grille, the lamps, the mirrors, a rub strip, roof rails
-    const nb0 = n0 - 0.06, zb0 = S.sill - 0.1, zb1 = S.sill + 0.2;
-    box(C, -hw + 0.04, hw - 0.04, nb0, n0 + 0.02, zb0, zb1, S.bumper, { tag: 'bumper' });
-    box(C, -hw + 0.04, hw - 0.04, nEnd - 0.02, nEnd + 0.06, zb0, zb1, S.bumper, { tag: 'bumper' });
+    const nb0 = n0 - PROUD, zb0 = S.sill - 0.1, zb1 = S.sill + 0.2;
+    box(C, -hw - 0.01, hw + 0.01, nb0, n0 + WRAP, zb0, zb1, S.bumper, { tag: 'bumper' });
+    box(C, -hw - 0.01, hw + 0.01, nEnd - WRAP, nEnd + PROUD, zb0, zb1, S.bumper, { tag: 'bumper' });
     const gz0 = zb1 + 0.04, gz1 = zf - 0.06; if (gz1 - gz0 > 0.08) box(C, -hw + c + 0.3, hw - c - 0.3, n0 - 0.012, n0 + 0.005, gz0, gz1, 'ssTrim', { tag: 'grille' });
     for (const s of [-1, 1]) box(C, s * (hw - c - 0.15) - 0.15, s * (hw - c - 0.15) + 0.15, n0 - 0.014, n0 + 0.005, Math.max(gz0, zf - 0.22), zf - 0.05, 'ssLamp', { tag: 'lamp.head' });
     box(C, -0.22, 0.22, nb0 - 0.012, nb0 + 0.004, zb0 + 0.06, zb0 + 0.2, 'ssPlate', { tag: 'plate' });
     for (const s of [-1, 1]) box(C, s * (hw + 0.04) - 0.06, s * (hw + 0.04) + 0.06, nW + 0.1, nW + 0.2, belt + 0.02, belt + 0.18, S.bumper === 'ssChrome' ? 'ssTrim' : p, { tag: 'mirror' });
     if (S.rub) for (const s of [-1, 1]) F(C, [[s * (hw + 0.008), n0 + c, S.rub[0]], [s * (hw + 0.008), nEnd - c, S.rub[0]], [s * (hw + 0.008), nEnd - c, S.rub[1]], [s * (hw + 0.008), n0 + c, S.rub[1]]], 'ssTrim', { tag: 'rub' });
     if (S.rails) { const nr0 = pr[2][0] + 0.15, nr1 = pr[3][0] - 0.1, er = wAt(roof) - 0.08; for (const s of [-1, 1]) box(C, s * er - 0.03, s * er + 0.03, nr0, nr1, roof, roof + 0.06, 'ssTrim', { tag: 'rails' }); }
-    // ---- the wheels and the arches behind them
+    // ---- the wheels, inside the body's sides (the arch is shallower than the tyre, so nothing shows behind it)
     for (const a of S.axles) for (const s of [-1, 1]) {
-      const e0 = s > 0 ? hw - 0.28 : -hw + 0.02, e1 = s > 0 ? hw - 0.02 : -hw + 0.28; hcyl(C, e0, e1, a, S.R, S.R, 12, 'ssTyre', { tag: 'wheel', hub: 'ssChrome', outer: s, hubR: 0.55 });
-      const Q = []; for (let i = 0; i <= 8; i++) { const t = i / 8 * Math.PI; Q.push([s * (hw - 0.3), a + Math.cos(t) * S.arch, S.R + Math.sin(t) * S.arch]); } F(C, Q, 'ssLiner', { tag: 'arch' }); }
+      const e0 = s > 0 ? hw - 0.28 : -hw + 0.02, e1 = s > 0 ? hw - 0.02 : -hw + 0.28; hcyl(C, e0, e1, a, S.R, S.R, 12, 'ssTyre', { tag: 'wheel', hub: 'ssChrome', outer: s, hubR: 0.55 }); }
     C.dims = { w: S.W, d: S.L, h: S.bed && S.bed.rack ? roof + 0.06 : roof + (S.rails ? 0.06 : 0), floor: 0 };
   }
   for (const k of Object.keys(BODY)) { const S = BODY[k]; B[k] = function (C) { build(C, S); }; K[k] = { label: S.label, foot: [-S.W / 2, S.W / 2, -S.L / 2, S.L / 2] }; }

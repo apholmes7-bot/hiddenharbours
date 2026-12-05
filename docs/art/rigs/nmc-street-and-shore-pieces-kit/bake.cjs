@@ -3,30 +3,32 @@
    Node 18+, built-ins only. Byte for byte: the same scripts always write the same files.
      node docs/art/rigs/nmc-street-and-shore-pieces-kit/bake.cjs [outRoot]        (outRoot defaults to the repository)
    What it writes (paths from the repository root):
-     Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/{Vehicles,Boats,Bluff,Falls}/*.png + .meta   the sprites
+     Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/{Vehicles,Boats,Bluff}/*.png + .meta         the sprites
      Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/StreetAndShore.bake.json + .meta             the gameplay manifest
      Assets/_Project/Data/SetPieces/SetPiece_nmc_<name>.asset + .meta                                       one SetPieceDef per piece
      Assets/Tests/EditMode/Fixtures/DefIdentityAdditions/<guid>.json + .meta                                each row's identity
      docs/art/rigs/nmc-street-and-shore-pieces-kit/sources.json                                            sha256 of scripts and pixels
-   The light-pass pieces (vehicles, boats, bluff) render through NmcStores (14:00, cloud 0.1, wind 0.3, weather 0), take the look pass
-   (lib/look.cjs) and are cropped to their pixels; a moored boat loses its hull's pixels under the waterline. The Falls' water is
-   painted by falls.cjs. Nothing here is lit at night: no piece has a lamp or a lit pane, so no _glow picture is written. */
+   Every piece (vehicles, boats, bluff) renders through NmcStores (14:00, cloud 0.1, wind 0.3, weather 0), takes the look pass
+   (lib/look.cjs) and is cropped to its pixels; a moored boat loses its hull's pixels under the waterline. Nothing here is lit at
+   night: no piece has a lamp or a lit pane, so no _glow picture is written. */
 const fs = require('fs'), path = require('path');
-const H = require('./lib/host.cjs'), LOOK = require('./lib/look.cjs'), M = require('./lib/meta.cjs'), FA = require('./falls.cjs');
+const H = require('./lib/host.cjs'), LOOK = require('./lib/look.cjs'), M = require('./lib/meta.cjs');
 const KITREL = 'docs/art/rigs/nmc-street-and-shore-pieces-kit';
 const ART = 'Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore', DATA = 'Assets/_Project/Data/SetPieces', FIX = 'Assets/Tests/EditMode/Fixtures/DefIdentityAdditions';
 const SETPIECE_SCRIPT = '01b51978faec4dbb8e54e23107a97ef5', DEF_TYPE = 'HiddenHarbours.Art.SetPieceDef', SCHEMA = 'hidden-harbours/nmc-street-and-shore@1';
 const DAY = { time: 14, cloud: 0.1, wind: 0.3 }, NIGHT = { time: 22.5, cloud: 0.05 }, PPU = 32, ELEV = 40;
-const SCRIPTS = ['parts.js', 'vehicles.js', 'boats.js', 'bluff.js', 'falls.cjs', 'bake.cjs', 'lib/host.cjs', 'lib/look.cjs', 'lib/meta.cjs', 'lib/keySceneRecord.cjs'];
+const SCRIPTS = ['parts.js', 'vehicles.js', 'boats.js', 'bluff.js', 'bake.cjs', 'lib/host.cjs', 'lib/look.cjs', 'lib/meta.cjs'];
 // a facing is the compass point the piece's nose, bow or show face points to; the rig dir turns counterclockwise from north (0 N, 2 W, 4 S, 6 E)
 const FACE = { n: 0, w: 2, s: 4, e: 6 }, ALL4 = ['n', 'e', 's', 'w'], BEARING = { n: 0, e: 90, s: 180, w: 270 };
 const frameOf = (dir) => (8 - dir) % 8;   // SetPieceDef's clockwise frame for a rig dir
+// the look pass's tuning per group (lib/look.cjs): vehicles and boats are plain painted faces, so a minor tone inside a face goes
+const LOOK_BY_GROUP = { Vehicles: { minor: 0.4 }, Boats: { minor: 0.4 }, Bluff: {} };
 
 // ---- the plan: every piece, its rows and its sprites ---------------------------------------------------------------------------
 const PAINT = { ssRed: 'red', ssSilver: 'silver', ssWhite: 'white', ssForest: 'green', ssBlue: 'blue', ssTan: 'tan', ssTeal: 'teal', ssCopper: 'copper' };
 const VEH = [['ssPickupCrew', 'pickup_crew', ['ssRed', 'ssSilver']], ['ssPickupWork', 'pickup_work', ['ssWhite', 'ssForest']], ['ssVan', 'van', ['ssWhite', 'ssBlue']],
   ['ssSedan', 'sedan', ['ssTan', 'ssTeal']], ['ssCrossover', 'crossover', ['ssCopper', 'ssSilver']]];
-const BOATS = [['ssTownDoryHauled', 'town_dory'], ['ssBuffDory', 'buff_dory'], ['ssPunt', 'plank_skiff'], ['ssAluSkiff', 'alu_skiff'], ['ssWorkSkiff', 'work_skiff']];
+const BOATS = [['ssBuffDory', 'buff_dory'], ['ssPunt', 'plank_skiff'], ['ssAluSkiff', 'alu_skiff'], ['ssWorkSkiff', 'work_skiff']];
 const HAUL = { keelUp: 'upside down on two trestles', skids: 'upright on two skids', trailer: 'on its trailer', blocks: 'on keel blocks and jack stands' };
 function plan(ctx) { const NS = ctx.NmcStores, SS = ctx.NmcStreetShore, P = [];
   for (const [kind, base, paints] of VEH) for (const paint of paints) { const name = 'nmc_parked_' + base + '_' + PAINT[paint];
@@ -35,7 +37,7 @@ function plan(ctx) { const NS = ctx.NmcStores, SS = ctx.NmcStreetShore, P = [];
   for (const [kind, base] of BOATS) { const Hh = SS.BOATS[kind];
     for (const state of Hh.states) { const name = 'nmc_' + base + '_' + state;
       P.push({ group: 'Boats', name, id: 'prop.' + name, kind, o: { state }, facings: ALL4, state,
-        label: kind === 'ssTownDoryHauled' ? Hh.label + ' on two trestles' : Hh.label + (state === 'moored' ? ', moored' : ', hauled out ' + HAUL[Hh.haul]),
+        label: Hh.label + (state === 'moored' ? ', moored' : ', hauled out ' + HAUL[Hh.haul]),
         foot: state === 'moored' ? 'the middle of the hull on the waterline (the water surface, z 0); the hull under it is left out' : 'the ground under the middle of the hull (z 0)',
         layer: 'raised', walk: 'behind' }); } }
   for (const k of Object.keys(SS.BLUFF)) { const name = 'nmc_bluff_rock_' + k.toLowerCase();
@@ -53,7 +55,7 @@ function shot(ctx, p, dir, night) {
   let masked = 0;
   if (p.o.state === 'moored') { const gb = r.fr.gb, TAGS = r.fr.mdl.TAGS;
     for (let i = 0; i < r.w * r.h; i++) if (gb.a[i] && /^out\./.test(TAGS[gb.tg[i]] || '') && gb.Z[i] < 0) { r.rgba[i * 4 + 3] = 0; masked++; } }
-  const look = LOOK.flatten(r);
+  const look = LOOK.flatten(r, LOOK_BY_GROUP[p.group]);
   let x0 = r.w, y0 = r.h, x1 = -1, y1 = -1;
   for (let y = 0; y < r.h; y++) for (let x = 0; x < r.w; x++) if (r.rgba[(y * r.w + x) * 4 + 3]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   if (x1 < 0) throw new Error(p.name + ' dir ' + dir + ': empty render');
@@ -95,10 +97,10 @@ function bake(outRoot, log) {
   outRoot = path.resolve(outRoot || H.ROOT); const ctx = H.load(), P = plan(ctx), files = new Map(), put = (rel, data) => files.set(rel, Buffer.isBuffer(data) ? data : Buffer.from(data, 'utf8'));
   const guid = (rel) => M.guidFor(outRoot, rel), sources = { schema: SCHEMA + '/sources', scripts: [], delivered: H.FILES.slice(0, 4).map(f => ({ path: 'docs/art/rigs/' + f, sha256Lf: H.shaText(path.join(H.RIGS, f)) })), outputs: [] };
   for (const f of SCRIPTS) sources.scripts.push({ path: KITREL + '/' + f, sha256Lf: H.shaText(path.join(H.KIT, f)) });
-  const manifest = { schema: SCHEMA, kit: KITREL, ppu: PPU, elevationDeg: ELEV, sky: DAY, look: { file: KITREL + '/lib/look.cjs', tuning: LOOK.TUNING },
+  const manifest = { schema: SCHEMA, kit: KITREL, ppu: PPU, elevationDeg: ELEV, sky: DAY, look: { file: KITREL + '/lib/look.cjs', tuning: LOOK.TUNING, byGroup: LOOK_BY_GROUP },
     facings: 'n e s w: the compass point the nose, bow or show face points to; rigDir is the kit’s (counterclockwise from north), setPieceFrame SetPieceDef’s clockwise frame (8 - rigDir) % 8',
-    lights: 'none: no piece has a lamp or a lit pane (vehicles parked, lamps off), so no _glow picture', pieces: [], falls: null };
-  for (const folder of ['', '/Vehicles', '/Boats', '/Bluff', '/Falls']) put(ART + folder + '.meta', M.folderMeta(guid(ART + folder)));
+    lights: 'none: no piece has a lamp or a lit pane (vehicles parked, lamps off), so no _glow picture', pieces: [] };
+  for (const folder of ['', '/Vehicles', '/Boats', '/Bluff']) put(ART + folder + '.meta', M.folderMeta(guid(ART + folder)));
   for (const p of P) {
     const g = geometry(ctx, p), entry = { id: p.id, name: p.label, kind: p.kind, options: p.o, group: p.group, state: p.state || undefined, sizeM: g.sizeM, foot: p.foot,
       footprintM: g.footprintM, footprintFrame: 'plan metres [e0, e1, n0, n1] (e east, n north) with the piece facing south; turn it with the facing', sortPointM: g.sortM,
@@ -115,21 +117,11 @@ function bake(outRoot, log) {
     put(arel + '.meta', M.assetMeta(ag, 'Street and shore pieces metadata row; sprites in StreetAndShore.bake.json, frames not wired'));
     const frel = FIX + '/' + ag + '.json'; put(frel, JSON.stringify({ Type: DEF_TYPE, Guid: ag, Id: p.id }, null, 2) + '\n'); put(frel + '.meta', M.textMeta(guid(frel)));
   }
-  // the Falls' water
-  const A = FA.frames(ctx), FR = A.rock;
-  manifest.falls = { id: FA.ID, row: DATA + '/SetPiece_nmc_cascade.asset (the existing row; these frames are its water)', record: FA.RECORD, rockRender: { piece: FR.piece.piece, dir: FR.dir, options: FR.opts },
-    rockSprite: { w: FR.crop.w, h: FR.crop.h, pivotPx: [FR.crop.px, FR.crop.py], note: 'the key scenes bake’s crop of the same render (#1672): its pixel bbox' },
-    frame: { w: A.w, h: A.h, pivotPx: [A.px, A.py], rockTopLeftInFrame: A.rockAt, note: 'lay a frame over the rock at the same ground point (the cascade’s origin): the rock sprite’s top left falls at rockTopLeftInFrame' },
-    frames: FA.FRAMES, loop: true, suggestedFps: 8, tones: FA.TONES, night: 'none: the frames are day colours and take the scene’s night lighting like every day sprite', sprites: [] };
-  A.frames.forEach((rgba, n) => { const sprite = 'nmc_the_falls_water_f' + n, rel = ART + '/Falls/' + sprite + '.png', pngBuf = H.png(A.w, A.h, rgba);
-    put(rel, pngBuf); put(rel + '.meta', M.spriteMeta(guid(rel), rel, sprite, A.w, A.h, A.px / A.w, (A.h - A.py) / A.h));
-    manifest.falls.sprites.push({ frame: n, sprite: rel, guid: guid(rel) }); sources.outputs.push({ path: rel, rgbaSha256: H.sha(Buffer.from(rgba)), fileSha256: H.sha(pngBuf) });
-    if (log) log(rel + '  ' + A.w + 'x' + A.h + '  pivot ' + A.px + ',' + A.py); });
   const mrel = ART + '/StreetAndShore.bake.json'; put(mrel, JSON.stringify(manifest, null, 1) + '\n'); put(mrel + '.meta', M.textMeta(guid(mrel)));
   put(KITREL + '/sources.json', JSON.stringify(sources, null, 1) + '\n');
-  return { files, manifest, plan: P, ctx, falls: A }; }
+  return { files, manifest, plan: P, ctx }; }
 
 function write(outRoot, files) { for (const [rel, buf] of files) { const f = path.join(outRoot, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, buf); } }
 if (require.main === module) { const outRoot = path.resolve(process.argv[2] || H.ROOT), t0 = Date.now(), B = bake(outRoot, console.log); write(outRoot, B.files);
-  console.log('WROTE ' + B.files.size + ' files (' + B.manifest.pieces.length + ' pieces, ' + B.manifest.falls.frames + ' water frames) in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s'); }
-module.exports = { KITREL, ART, DATA, FIX, DAY, NIGHT, PPU, FACE, SCRIPTS, plan, shot, geometry, bake, write, spriteName };
+  console.log('WROTE ' + B.files.size + ' files (' + B.manifest.pieces.length + ' pieces) in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s'); }
+module.exports = { KITREL, ART, DATA, FIX, DAY, NIGHT, PPU, ELEV, FACE, SCRIPTS, plan, shot, geometry, bake, write, spriteName };

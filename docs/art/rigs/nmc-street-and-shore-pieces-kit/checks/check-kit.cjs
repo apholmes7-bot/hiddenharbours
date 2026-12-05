@@ -4,18 +4,20 @@
    1  re-bake: the bake, run in memory, gives every committed file byte for byte (sprites, metas, rows, fixtures, manifest, sources)
    2  metas: every sprite's meta is one sprite, its rect the whole picture, 32 px to the metre, point filter, no compression, no mips,
       alignment 9 with the manifest's pivot; every new folder has its meta
-   3  pixels: alpha only 0 or 255; no keyline colour (#1a1c22, #101d21); no dark one-pixel ring round the silhouette
-   4  noise: no lone pixel (four neighbours one other colour) and no 2 x 2 checker inside one face (light-pass pieces: the render's own
-      faces; the water: the whole picture, clear counted as a colour); no stepped band (four pixels in a line inside one face, each a
-      different colour from the last: a gradient or dither)
+   3  pixels: alpha only 0 or 255; no keyline colour (#1a1c22, #101d21); no dark outline round the silhouette (the owner's rule 2:
+      under 5% of any picture's edge pixels darker than the pixel inside them)
+   4  noise: no lone pixel (four neighbours one other colour) and no 2 x 2 checker inside one face (the render's own faces); no stepped
+      band (four pixels in a line inside one face, each a different colour from the last: a gradient or dither); and, on the written
+      pictures, no one-pixel line or speck anywhere, inside the silhouette or along it, and no one-pixel limb (the owner's rule 1: a
+      shape is two pixels or larger; lib/look.cjs slivers())
    5  size: each sprite's width is its footprint's width at that facing times 32 (less 6 px, plus 20 px for mirrors, oars, motors, turf)
-   6  the Falls: every frame the same size; the rock sprite's box (#1672's crop of the same render) inside it at rockTopLeftInFrame;
-      the loop seamless (frame FRAMES is frame 0); every water pixel one of the water's tones, or wet rock over rock
+   6  wheels: in every side facing (E, W) the body hides the top of each wheel: the tyre shows at most 80% of its height (the owner's
+      rule 3: never a flat side view on full round wheels)
    7  rows: one SetPieceDef per piece, its id type.snake_case with a SetPieceDef prefix (harbour prop station structure), unique among the
       set pieces and in the identity ledger, and an identity fixture whose Guid is the row's meta's
    8  words: "bucket", never "pail"; PNGs are LFS-tracked by .gitattributes */
 const fs = require('fs'), path = require('path');
-const KIT = path.resolve(__dirname, '..'), H = require(KIT + '/lib/host.cjs'), BK = require(KIT + '/bake.cjs'), FA = require(KIT + '/falls.cjs'), LOOK = require(KIT + '/lib/look.cjs');
+const KIT = path.resolve(__dirname, '..'), H = require(KIT + '/lib/host.cjs'), BK = require(KIT + '/bake.cjs'), LOOK = require(KIT + '/lib/look.cjs');
 const ROOT = H.ROOT, rd = (rel) => fs.readFileSync(path.join(ROOT, rel)), ex = (rel) => fs.existsSync(path.join(ROOT, rel));
 const lines = []; let fails = 0;
 const check = (name, ok, detail) => { lines.push((ok ? 'PASS ' : 'FAIL ') + name + (detail ? '  (' + detail + ')' : '')); if (!ok) fails++; };
@@ -27,8 +29,7 @@ const t0 = Date.now(), B = BK.bake(ROOT), ctx = B.ctx, man = B.manifest;
 
 // 2 metas
 const sprites = [];
-for (const p of man.pieces) for (const s of p.sprites) sprites.push({ id: p.id, piece: p, rel: s.sprite, w: s.w, h: s.h, px: s.pivotPx[0], py: s.pivotPx[1], facing: s.facing, rigDir: s.rigDir, water: false });
-for (const s of man.falls.sprites) sprites.push({ id: man.falls.id, rel: s.sprite, w: man.falls.frame.w, h: man.falls.frame.h, px: man.falls.frame.pivotPx[0], py: man.falls.frame.pivotPx[1], water: true, frame: s.frame });
+for (const p of man.pieces) for (const s of p.sprites) sprites.push({ id: p.id, piece: p, rel: s.sprite, w: s.w, h: s.h, px: s.pivotPx[0], py: s.pivotPx[1], facing: s.facing, rigDir: s.rigDir });
 { const bad = [];
   for (const s of sprites) { const m = rd(s.rel + '.meta').toString('utf8'), want = (k, v) => { const re = new RegExp('^\\s*' + k + ': (.*)$', 'mg'); let a, n = 0; while ((a = re.exec(m))) { n++; if (a[1].trim() !== String(v)) return false; } return n > 0; };
     const pv = /^      pivot: \{x: (-?[0-9.]+), y: (-?[0-9.]+)\}$/m.exec(m), pvx = s.px / s.w, pvy = (s.h - s.py) / s.h;
@@ -36,7 +37,7 @@ for (const s of man.falls.sprites) sprites.push({ id: man.falls.id, rel: s.sprit
       && want('width', s.w) && want('height', s.h) && (m.match(/^    - serializedVersion: 2$/mg) || []).length === 1 && pv && Math.abs(+pv[1] - pvx) < 1e-6 && Math.abs(+pv[2] - pvy) < 1e-6;
     if (!ok) bad.push(s.rel); }
   check('every sprite meta: one sprite, whole-picture rect, PPU 32, point filter, no compression, no mips, pivot at the foot', !bad.length, sprites.length + ' sprites' + (bad.length ? '; bad: ' + bad.slice(0, 4).join(', ') : ''));
-  const folders = [BK.ART, ...['Vehicles', 'Boats', 'Bluff', 'Falls'].map(f => BK.ART + '/' + f)].filter(f => !ex(f + '.meta'));
+  const folders = [BK.ART, ...['Vehicles', 'Boats', 'Bluff'].map(f => BK.ART + '/' + f)].filter(f => !ex(f + '.meta'));
   check('every new folder has its meta', !folders.length, folders.join(', ')); }
 
 // 3 pixels
@@ -53,7 +54,7 @@ const imgs = new Map(); for (const s of sprites) imgs.set(s.rel, H.unpng(rd(s.re
   check('picture sizes are the manifest’s', !sizeBad.length, sizeBad.slice(0, 4).join(', '));
   check('alpha only 0 or 255', !partial, partial + ' partial pixels');
   check('no keyline colour (#1a1c22, #101d21)', !keyl, keyl + ' pixels');
-  check('no dark one-pixel ring (silhouette pixels darker than the pixel inside them by more than 24, under 25% of the edge)', worstRing < 0.25, 'worst ' + (100 * worstRing).toFixed(1) + '% in ' + path.basename(worstRel)); }
+  check('no dark outline (silhouette pixels darker than the pixel inside them by more than 24: under 5% of any edge)', worstRing < 0.05, 'worst ' + (100 * worstRing).toFixed(1) + '% in ' + path.basename(worstRel)); }
 
 // 4 noise
 function noise(W, Hh, key, face) { let lone = 0, checker = 0, band = 0; const K = (x, y) => key(y * W + x), Fc = (x, y) => face(y * W + x);
@@ -72,12 +73,10 @@ function noise(W, Hh, key, face) { let lone = 0, checker = 0, band = 0; const K 
   check('light-pass pieces: no lone pixel inside a face', !tot.lone, tot.lone + ' pixels' + (where.length ? '; ' + where.slice(0, 3).join('; ') : ''));
   check('light-pass pieces: no 2 x 2 checker inside a face (dither)', !tot.checker, tot.checker + ' blocks');
   check('light-pass pieces: no stepped band inside a face (gradient)', !tot.band, tot.band + ' runs');
-  const wt = { lone: 0, checker: 0, band: 0 };
-  const tones = new Set(Object.values(FA.TONES).map(c => c[0] << 16 | c[1] << 8 | c[2]));
-  for (const s of sprites.filter(q => q.water)) { const a = imgs.get(s.rel).rgba, key = (i) => a[i * 4 + 3] ? (a[i * 4] << 16 | a[i * 4 + 1] << 8 | a[i * 4 + 2]) : -1;
-    const r = noise(s.w, s.h, key, () => 0), rb = noise(s.w, s.h, key, (i) => key(i) < 0 || tones.has(key(i)) ? 0 : null);   // bands: runs of water and clear only (wet rock steps with the rock's own faces)
-    wt.lone += r.lone; wt.checker += r.checker; wt.band += rb.band; }
-  check('the Falls\u2019 water: no lone pixel, no 2 x 2 checker (whole picture, clear counted as a colour), no stepped band in the water', !wt.lone && !wt.checker && !wt.band, JSON.stringify(wt)); }
+  let inside = 0, limb = 0; const thin = [];
+  for (const sp of sprites) { const r = LOOK.slivers(imgs.get(sp.rel)); inside += r.inside; limb += r.limb; if (r.inside || r.limb) thin.push(path.basename(sp.rel) + ' ' + r.inside + '/' + r.limb); }
+  check('no one-pixel line or speck, inside the silhouette or along it (shapes two pixels or larger)', !inside, inside + ' pixels' + (thin.length ? '; ' + thin.slice(0, 3).join(', ') : ''));
+  check('no one-pixel limb (a line one pixel wide with clear both sides)', !limb, limb + ' pixels'); }
 
 // 5 size
 { const bad = []; let n = 0;
@@ -86,16 +85,15 @@ function noise(W, Hh, key, face) { let lone = 0, checker = 0, band = 0; const K 
       if (s.w < want - 6 || s.w > want + 20) bad.push(path.basename(s.sprite) + ' ' + s.w + ' px for ' + across.toFixed(2) + ' m'); } }
   check('sprite widths are the footprint in metres times 32 (-6 / +20 px)', !bad.length, n + ' sprites' + (bad.length ? '; ' + bad.slice(0, 4).join(', ') : '')); }
 
-// 6 the Falls
-{ const F = man.falls, A = B.falls, R = A.rock, inside = F.frame.rockTopLeftInFrame[0] >= 0 && F.frame.rockTopLeftInFrame[1] >= 0 && F.frame.rockTopLeftInFrame[0] + F.rockSprite.w <= F.frame.w && F.frame.rockTopLeftInFrame[1] + F.rockSprite.h <= F.frame.h
-    && F.frame.rockTopLeftInFrame[0] + F.rockSprite.pivotPx[0] === F.frame.pivotPx[0] && F.frame.rockTopLeftInFrame[1] + F.rockSprite.pivotPx[1] === F.frame.pivotPx[1];
-  check('the Falls: ' + F.frames + ' frames of ' + F.frame.w + 'x' + F.frame.h + ', the rock sprite (' + F.rockSprite.w + 'x' + F.rockSprite.h + ', pivot ' + F.rockSprite.pivotPx + ') inside at ' + F.frame.rockTopLeftInFrame + ' on the same ground point', inside && F.sprites.length === FA.FRAMES);
-  const f0 = FA.frame(ctx, R, 0), f8 = FA.frame(ctx, R, FA.FRAMES); check('the Falls: the loop is seamless (frame ' + FA.FRAMES + ' is frame 0)', Buffer.from(f0.rgba).equals(Buffer.from(f8.rgba)));
-  const tones = new Set(Object.values(FA.TONES).map(c => c[0] << 16 | c[1] << 8 | c[2])); let off = 0, wet = 0;
-  for (const s of sprites.filter(q => q.water)) { const a = imgs.get(s.rel).rgba;
-    for (let y = 0; y < s.h; y++) for (let x = 0; x < s.w; x++) { const i = (y * s.w + x) * 4; if (!a[i + 3] || tones.has(a[i] << 16 | a[i + 1] << 8 | a[i + 2])) continue;
-      const rx = x - A.rockAt[0] + R.crop.x0, ry = y - A.rockAt[1] + R.crop.y0, onRock = rx >= 0 && ry >= 0 && rx < R.r.w && ry < R.r.h && R.r.frame.gb.a[ry * R.r.w + rx]; if (onRock) wet++; else off++; } }
-  check('the Falls: every water pixel is one of the water\u2019s ' + Object.keys(FA.TONES).length + ' tones, or wet rock over the rock', !off, wet + ' wet-rock pixels over 8 frames, ' + off + ' stray'); }
+// 6 wheels: the body hides the top of each wheel in a side view
+{ const bad = []; let n = 0, worst = 0;
+  for (const p of BK.plan(ctx).filter(q => q.group === 'Vehicles')) for (const f of ['e', 'w']) { const S = ctx.NmcStreetShore.VEHICLES[p.kind];
+    const r = ctx.NmcStores.render(p.kind, BK.FACE[f], Object.assign({ sky: ctx.WeatherSky.at(BK.DAY), weather: 0 }, p.o)), T = r.fr.mdl.TAGS, gb = r.fr.gb, full = 2 * S.R * Math.cos(BK.ELEV * Math.PI / 180) * BK.PPU;
+    // each wheel: the visible tyre's rows within the columns round its axle (the near wheels hide the far ones)
+    const cols = new Map(); for (let y = 0; y < r.h; y++) for (let x = 0; x < r.w; x++) { const i = y * r.w + x; if (!gb.a[i] || T[gb.tg[i]] !== 'wheel') continue; const k = Math.round(x / (S.R * BK.PPU * 2.6));
+      const c = cols.get(k) || [1e9, -1]; c[0] = Math.min(c[0], y); c[1] = Math.max(c[1], y); cols.set(k, c); }
+    for (const [, c] of cols) { const frac = (c[1] - c[0] + 1) / full; n++; worst = Math.max(worst, frac); if (frac > 0.8) bad.push(BK.spriteName(p, f) + ' ' + (100 * frac).toFixed(0) + '%'); } }
+  check('side facings: the body hides the top of every wheel (the tyre shows at most 80% of its height)', !bad.length && n > 0, n + ' wheels, the most shown ' + (100 * worst).toFixed(0) + '%' + (bad.length ? '; ' + bad.slice(0, 4).join(', ') : '')); }
 
 // 7 rows
 { const ids = new Map(); for (const f of fs.readdirSync(path.join(ROOT, BK.DATA))) if (f.endsWith('.asset')) { const m = /^  Id: (.*)$/m.exec(fs.readFileSync(path.join(ROOT, BK.DATA, f), 'utf8')); if (m) ids.set(m[1].trim(), (ids.get(m[1].trim()) || 0) + 1); }

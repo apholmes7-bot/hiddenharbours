@@ -12,8 +12,20 @@
   "file": "docs/art/rigs/nmc-street-and-shore-pieces-kit/lib/look.cjs",
   "tuning": {
    "radius": 3,
+   "narrow": 4,
+   "minor": 0,
    "blobPx": 4,
-   "passes": 3
+   "passes": 3,
+   "thinRounds": 40
+  },
+  "byGroup": {
+   "Vehicles": {
+    "minor": 0.4
+   },
+   "Boats": {
+    "minor": 0.4
+   },
+   "Bluff": {}
   }
  },
  "facings": "n e s w: the compass point the nose, bow or show face points to; rigDir is the kit’s (counterclockwise from north), setPieceFrame SetPieceDef’s clockwise frame (8 - rigDir) % 8",
@@ -73,7 +85,7 @@
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_crew_red_n.png",
      "guid": "07111995a6d40c4d23b5c9abcd3fbb23",
      "w": 70,
-     "h": 123,
+     "h": 122,
      "pivotPx": [
       35,
       78
@@ -86,10 +98,10 @@
      "setPieceFrame": 2,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_crew_red_e.png",
      "guid": "9a3fdf16290e41d0240f4c669a6b3748",
-     "w": 171,
+     "w": 168,
      "h": 84,
      "pivotPx": [
-      85,
+      84,
       64
      ]
     },
@@ -101,7 +113,7 @@
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_crew_red_s.png",
      "guid": "9d0e8b2f3b3e4f3c7957921bad736746",
      "w": 70,
-     "h": 126,
+     "h": 125,
      "pivotPx": [
       35,
       81
@@ -114,10 +126,10 @@
      "setPieceFrame": 6,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_crew_red_w.png",
      "guid": "73569c3f8828985062676e42dc5a99b3",
-     "w": 171,
+     "w": 168,
      "h": 84,
      "pivotPx": [
-      86,
+      84,
       64
      ]
     }
@@ -177,7 +189,7 @@
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_crew_silver_n.png",
      "guid": "84ea03df85ce6a78f5052bf74901d515",
      "w": 70,
-     "h": 123,
+     "h": 122,
      "pivotPx": [
       35,
       78
@@ -190,10 +202,10 @@
      "setPieceFrame": 2,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_crew_silver_e.png",
      "guid": "2e281240d45d47a27862cffa81e62454",
-     "w": 171,
+     "w": 168,
      "h": 84,
      "pivotPx": [
-      85,
+      84,
       64
      ]
     },
@@ -205,7 +217,7 @@
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_crew_silver_s.png",
      "guid": "46004796dcf4097b250a1dfdd574344e",
      "w": 70,
-     "h": 126,
+     "h": 125,
      "pivotPx": [
       35,
       81
@@ -218,10 +230,10 @@
      "setPieceFrame": 6,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_crew_silver_w.png",
      "guid": "ecdd340ff9f9a4f9ffc094817b340ec6",
-     "w": 171,
+     "w": 168,
      "h": 84,
      "pivotPx": [
-      86,
+      84,
       64
      ]
     }
@@ -294,10 +306,10 @@
      "setPieceFrame": 2,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_work_white_e.png",
      "guid": "5deacf23bb79285ad42d89f56a1d50d0",
-     "w": 171,
+     "w": 168,
      "h": 88,
      "pivotPx": [
-      85,
+      84,
       68
      ]
     },
@@ -322,10 +334,10 @@
      "setPieceFrame": 6,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_work_white_w.png",
      "guid": "55fc966b6d0e925d5a7a2fbeb1f176d8",
-     "w": 171,
+     "w": 168,
      "h": 88,
      "pivotPx": [
-      86,
+      84,
       68
      ]
     }
@@ -398,10 +410,10 @@
      "setPieceFrame": 2,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_work_green_e.png",
      "guid": "b39020186e6913cd1aadaf8c913e2a75",
-     "w": 171,
+     "w": 168,
      "h": 88,
      "pivotPx": [
-      85,
+      84,
       68
      ]
     },
@@ -426,10 +438,10 @@
      "setPieceFrame": 6,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_work_green_w.png",
      "guid": "037ffe0dcb11bb6871d1b9421a600b88",
-     "w": 171,
+     "w": 168,
      "h": 88,
      "pivotPx": [
-      86,
+      84,
       68
      ]
     }
@@ -489,7 +501,7 @@
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_van_white_n.png",
      "guid": "e8e1806c636d761e8551994653e6f045",
      "w": 70,
-     "h": 122,
+     "h": 121,
      "pivotPx": [
       35,
       77
@@ -502,10 +514,10 @@
      "setPieceFrame": 2,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_van_white_e.png",
      "guid": "2b79f19a5ee3ef52c8046e7af7ad9b5d",
-     "w": 168,
+     "w": 166,
      "h": 94,
      "pivotPx": [
-      84,
+      83,
       74
      ]
     },
@@ -517,7 +529,7 @@
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_van_white_s.png",
      "guid": "cce345a0716e75d44b38741ca49d98f7",
      "w": 70,
-     "h": 152,
+     "h": 151,
      "pivotPx": [
       35,
       107
@@ -530,10 +542,10 @@
      "setPieceFrame": 6,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_van_white_w.png",
      "guid": "20899599005ddf5a4ec3e42739aeaffe",
-     "w": 168,
+     "w": 166,
      "h": 94,
      "pivotPx": [
-      84,
+      83,
       74
      ]
     }
@@ -593,7 +605,7 @@
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_van_blue_n.png",
      "guid": "9c08b36ed0ee49d0b66f9e7be374e317",
      "w": 70,
-     "h": 122,
+     "h": 121,
      "pivotPx": [
       35,
       77
@@ -606,10 +618,10 @@
      "setPieceFrame": 2,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_van_blue_e.png",
      "guid": "d19fffaf0f2ab2d003d9dca22d785fff",
-     "w": 168,
+     "w": 166,
      "h": 94,
      "pivotPx": [
-      84,
+      83,
       74
      ]
     },
@@ -621,7 +633,7 @@
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_van_blue_s.png",
      "guid": "5172c057cfd56b69087fe130aada8ad7",
      "w": 70,
-     "h": 152,
+     "h": 151,
      "pivotPx": [
       35,
       107
@@ -634,10 +646,10 @@
      "setPieceFrame": 6,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_van_blue_w.png",
      "guid": "b180b3b8c440458ac7217c61b75b2477",
-     "w": 168,
+     "w": 166,
      "h": 94,
      "pivotPx": [
-      84,
+      83,
       74
      ]
     }
@@ -697,7 +709,7 @@
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_sedan_tan_n.png",
      "guid": "60f077de72fdd188312780356e6f63e9",
      "w": 64,
-     "h": 110,
+     "h": 109,
      "pivotPx": [
       32,
       67
@@ -710,10 +722,10 @@
      "setPieceFrame": 2,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_sedan_tan_e.png",
      "guid": "4c4f6a189026cce635117701f472dbf5",
-     "w": 150,
+     "w": 148,
      "h": 68,
      "pivotPx": [
-      75,
+      74,
       50
      ]
     },
@@ -725,7 +737,7 @@
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_sedan_tan_s.png",
      "guid": "ba1cfa91961bacabb67357c30e747da4",
      "w": 64,
-     "h": 113,
+     "h": 112,
      "pivotPx": [
       32,
       70
@@ -738,10 +750,10 @@
      "setPieceFrame": 6,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_sedan_tan_w.png",
      "guid": "435e0805fd24c9b43b7d929ead351355",
-     "w": 150,
+     "w": 148,
      "h": 68,
      "pivotPx": [
-      75,
+      74,
       50
      ]
     }
@@ -801,7 +813,7 @@
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_sedan_teal_n.png",
      "guid": "1aae4f22a19462578fa58c98f6360efc",
      "w": 64,
-     "h": 110,
+     "h": 109,
      "pivotPx": [
       32,
       67
@@ -814,10 +826,10 @@
      "setPieceFrame": 2,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_sedan_teal_e.png",
      "guid": "4902d772edebd0cf8764697c7d1e4f10",
-     "w": 150,
+     "w": 148,
      "h": 68,
      "pivotPx": [
-      75,
+      74,
       50
      ]
     },
@@ -829,7 +841,7 @@
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_sedan_teal_s.png",
      "guid": "18afbf909396161e15163496cafca638",
      "w": 64,
-     "h": 113,
+     "h": 112,
      "pivotPx": [
       32,
       70
@@ -842,10 +854,10 @@
      "setPieceFrame": 6,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_sedan_teal_w.png",
      "guid": "602fdbb9000d4d10355803d7a81371a5",
-     "w": 150,
+     "w": 148,
      "h": 68,
      "pivotPx": [
-      75,
+      74,
       50
      ]
     }
@@ -905,7 +917,7 @@
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_crossover_copper_n.png",
      "guid": "64ac9ddd6e236dd18b0faa007e3905a0",
      "w": 66,
-     "h": 109,
+     "h": 108,
      "pivotPx": [
       33,
       69
@@ -918,10 +930,10 @@
      "setPieceFrame": 2,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_crossover_copper_e.png",
      "guid": "5b314b9cd3fee67216a350dfd847d3b6",
-     "w": 150,
+     "w": 148,
      "h": 74,
      "pivotPx": [
-      75,
+      74,
       56
      ]
     },
@@ -933,7 +945,7 @@
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_crossover_copper_s.png",
      "guid": "4ad7d84c217b99255c1ad48a73fce22a",
      "w": 66,
-     "h": 120,
+     "h": 119,
      "pivotPx": [
       33,
       80
@@ -946,10 +958,10 @@
      "setPieceFrame": 6,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_crossover_copper_w.png",
      "guid": "5ce1820874203bf721a04e9d5a726195",
-     "w": 150,
+     "w": 148,
      "h": 74,
      "pivotPx": [
-      75,
+      74,
       56
      ]
     }
@@ -1009,7 +1021,7 @@
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_crossover_silver_n.png",
      "guid": "0930c64b3564b0398fd521862db89b4a",
      "w": 66,
-     "h": 109,
+     "h": 108,
      "pivotPx": [
       33,
       69
@@ -1022,10 +1034,10 @@
      "setPieceFrame": 2,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_crossover_silver_e.png",
      "guid": "95fcf838c123f217ca5befce3bc974d7",
-     "w": 150,
+     "w": 148,
      "h": 74,
      "pivotPx": [
-      75,
+      74,
       56
      ]
     },
@@ -1037,7 +1049,7 @@
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_crossover_silver_s.png",
      "guid": "ccac8c8c5726d950e515e209a3916ecf",
      "w": 66,
-     "h": 120,
+     "h": 119,
      "pivotPx": [
       33,
       80
@@ -1050,116 +1062,11 @@
      "setPieceFrame": 6,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_crossover_silver_w.png",
      "guid": "06fdf00090f48cab61e6714bd2974b4a",
-     "w": 150,
+     "w": 148,
      "h": 74,
      "pivotPx": [
-      75,
+      74,
       56
-     ]
-    }
-   ]
-  },
-  {
-   "id": "prop.nmc_town_dory_hauled",
-   "name": "The town dory, hauled out keel up on two trestles",
-   "kind": "ssTownDoryHauled",
-   "options": {
-    "state": "hauled"
-   },
-   "group": "Boats",
-   "state": "hauled",
-   "sizeM": {
-    "w": 1.54,
-    "l": 4.5,
-    "h": 1.178
-   },
-   "foot": "the ground under the middle of the hull (z 0)",
-   "footprintM": [
-    -0.77,
-    0.77,
-    -2.25,
-    2.25
-   ],
-   "footprintFrame": "plan metres [e0, e1, n0, n1] (e east, n north) with the piece facing south; turn it with the facing",
-   "sortPointM": [
-    0,
-    0
-   ],
-   "boundsM": {
-    "min": [
-     -0.77,
-     -2.25,
-     0
-    ],
-    "max": [
-     0.77,
-     2.25,
-     1.178
-    ]
-   },
-   "anchorsM": {
-    "foot": [
-     0,
-     0,
-     0
-    ]
-   },
-   "lights": [],
-   "sprites": [
-    {
-     "facing": "n",
-     "bearingDeg": 0,
-     "rigDir": 0,
-     "setPieceFrame": 0,
-     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_town_dory_hauled_n.png",
-     "guid": "9898dab408eba20c4597bcaf284bd6c6",
-     "w": 62,
-     "h": 105,
-     "pivotPx": [
-      31,
-      70
-     ]
-    },
-    {
-     "facing": "e",
-     "bearingDeg": 90,
-     "rigDir": 6,
-     "setPieceFrame": 2,
-     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_town_dory_hauled_e.png",
-     "guid": "2915309f48ce7d872d78510a58d768d3",
-     "w": 145,
-     "h": 57,
-     "pivotPx": [
-      72,
-      37
-     ]
-    },
-    {
-     "facing": "s",
-     "bearingDeg": 180,
-     "rigDir": 4,
-     "setPieceFrame": 4,
-     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_town_dory_hauled_s.png",
-     "guid": "332ed51a549f4ce05fb57bcc1decb800",
-     "w": 62,
-     "h": 112,
-     "pivotPx": [
-      31,
-      72
-     ]
-    },
-    {
-     "facing": "w",
-     "bearingDeg": 270,
-     "rigDir": 2,
-     "setPieceFrame": 6,
-     "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_town_dory_hauled_w.png",
-     "guid": "35b87b62206b49e8a185bd7a7b9bda06",
-     "w": 145,
-     "h": 57,
-     "pivotPx": [
-      73,
-      37
      ]
     }
    ]
@@ -1218,10 +1125,10 @@
      "setPieceFrame": 0,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_buff_dory_moored_n.png",
      "guid": "f3f7b27069137a40549571e54141babe",
-     "w": 48,
+     "w": 50,
      "h": 111,
      "pivotPx": [
-      24,
+      25,
       65
      ]
     },
@@ -1232,10 +1139,10 @@
      "setPieceFrame": 2,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_buff_dory_moored_e.png",
      "guid": "4194b68a5019a337a0863db8bb3221b7",
-     "w": 145,
+     "w": 146,
      "h": 34,
      "pivotPx": [
-      72,
+      73,
       24
      ]
     },
@@ -1246,11 +1153,11 @@
      "setPieceFrame": 4,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_buff_dory_moored_s.png",
      "guid": "aef28ace53076f1500f051e45ab3f942",
-     "w": 48,
-     "h": 104,
+     "w": 50,
+     "h": 105,
      "pivotPx": [
-      24,
-      60
+      25,
+      61
      ]
     },
     {
@@ -1260,7 +1167,7 @@
      "setPieceFrame": 6,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_buff_dory_moored_w.png",
      "guid": "66073b80102b654e2ab0a6dbe449aefa",
-     "w": 145,
+     "w": 146,
      "h": 34,
      "pivotPx": [
       73,
@@ -1323,10 +1230,10 @@
      "setPieceFrame": 0,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_buff_dory_hauled_n.png",
      "guid": "ea203a2fe07976a70275b74701bbe8be",
-     "w": 48,
+     "w": 50,
      "h": 113,
      "pivotPx": [
-      24,
+      25,
       72
      ]
     },
@@ -1337,10 +1244,10 @@
      "setPieceFrame": 2,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_buff_dory_hauled_e.png",
      "guid": "7d0b22f98f8e0743f0a7b18e0dcca254",
-     "w": 145,
+     "w": 146,
      "h": 43,
      "pivotPx": [
-      72,
+      73,
       30
      ]
     },
@@ -1351,10 +1258,10 @@
      "setPieceFrame": 4,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_buff_dory_hauled_s.png",
      "guid": "9cdfc1412c9e6e05cf6b160ac326a05d",
-     "w": 48,
+     "w": 50,
      "h": 105,
      "pivotPx": [
-      24,
+      25,
       67
      ]
     },
@@ -1365,7 +1272,7 @@
      "setPieceFrame": 6,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_buff_dory_hauled_w.png",
      "guid": "0f78c336713e74c9fe3c933c335dfe69",
-     "w": 145,
+     "w": 146,
      "h": 43,
      "pivotPx": [
       73,
@@ -1442,10 +1349,10 @@
      "setPieceFrame": 2,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_plank_skiff_moored_e.png",
      "guid": "30445b4eaf5bbb086841c5f61a12566e",
-     "w": 135,
+     "w": 136,
      "h": 37,
      "pivotPx": [
-      67,
+      68,
       24
      ]
     },
@@ -1470,7 +1377,7 @@
      "setPieceFrame": 6,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_plank_skiff_moored_w.png",
      "guid": "f4eccf89b333672a114244bef94a496f",
-     "w": 135,
+     "w": 136,
      "h": 37,
      "pivotPx": [
       68,
@@ -1547,10 +1454,10 @@
      "setPieceFrame": 2,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_plank_skiff_hauled_e.png",
      "guid": "ae423fbda91e9925af8977d348a38d0d",
-     "w": 135,
-     "h": 64,
+     "w": 136,
+     "h": 65,
      "pivotPx": [
-      67,
+      68,
       44
      ]
     },
@@ -1575,8 +1482,8 @@
      "setPieceFrame": 6,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_plank_skiff_hauled_w.png",
      "guid": "7d1d1e3dcf1f247d3de1afa4d1f54775",
-     "w": 135,
-     "h": 64,
+     "w": 136,
+     "h": 65,
      "pivotPx": [
       68,
       44
@@ -1653,10 +1560,10 @@
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_alu_skiff_moored_e.png",
      "guid": "0e1cc3c6ac6d1e54d79a0c8871085036",
      "w": 149,
-     "h": 40,
+     "h": 41,
      "pivotPx": [
       80,
-      27
+      28
      ]
     },
     {
@@ -1681,10 +1588,10 @@
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_alu_skiff_moored_w.png",
      "guid": "03b9cdf4372aad29891d65265fb4a4da",
      "w": 149,
-     "h": 40,
+     "h": 41,
      "pivotPx": [
       69,
-      27
+      28
      ]
     }
    ]
@@ -1968,10 +1875,10 @@
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_work_skiff_hauled_e.png",
      "guid": "78c2891972d3ee379e740b8cb214f348",
      "w": 169,
-     "h": 67,
+     "h": 68,
      "pivotPx": [
       92,
-      43
+      44
      ]
     },
     {
@@ -1996,10 +1903,10 @@
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_work_skiff_hauled_w.png",
      "guid": "f14c09e3e1c6d67bb389ac2ab1d1a039",
      "w": 169,
-     "h": 67,
+     "h": 68,
      "pivotPx": [
       77,
-      43
+      44
      ]
     }
    ]
@@ -2057,7 +1964,7 @@
      "setPieceFrame": 4,
      "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Bluff/nmc_bluff_rock_a.png",
      "guid": "c09e556708dc59cbf80fc54cf49f0298",
-     "w": 132,
+     "w": 133,
      "h": 114,
      "pivotPx": [
       66,
@@ -2385,436 +2292,5 @@
     }
    ]
   }
- ],
- "falls": {
-  "id": "structure.nmc_the_falls_water",
-  "row": "Assets/_Project/Data/SetPieces/SetPiece_nmc_cascade.asset (the existing row; these frames are its water)",
-  "record": "Assets/_Project/Data/KeyScenes/KeyScene_nmc_the_falls.asset",
-  "rockRender": {
-   "piece": "cascade",
-   "dir": 0,
-   "options": {
-    "edges": [
-     [
-      -6,
-      -2.72,
-      2.58
-     ],
-     [
-      -5.75,
-      -2.74,
-      2.56
-     ],
-     [
-      -5.5,
-      -2.75,
-      2.53
-     ],
-     [
-      -5.25,
-      -2.77,
-      2.51
-     ],
-     [
-      -5,
-      -2.79,
-      2.49
-     ],
-     [
-      -4.75,
-      -2.82,
-      2.46
-     ],
-     [
-      -4.5,
-      -2.84,
-      2.44
-     ],
-     [
-      -4.25,
-      -2.86,
-      2.44
-     ],
-     [
-      -4,
-      -2.89,
-      2.41
-     ],
-     [
-      -3.75,
-      -2.91,
-      2.39
-     ],
-     [
-      -3.5,
-      -2.91,
-      2.39
-     ],
-     [
-      -3.25,
-      -2.92,
-      2.4
-     ],
-     [
-      -3,
-      -2.94,
-      2.4
-     ],
-     [
-      -2.75,
-      -2.96,
-      2.42
-     ],
-     [
-      -2.5,
-      -2.97,
-      2.43
-     ],
-     [
-      -2.25,
-      -3,
-      2.44
-     ],
-     [
-      -2,
-      -3.01,
-      2.47
-     ],
-     [
-      -1.75,
-      -3.02,
-      2.52
-     ],
-     [
-      -1.5,
-      -3.04,
-      2.56
-     ],
-     [
-      -1.25,
-      -3.05,
-      2.65
-     ],
-     [
-      -1,
-      -3.04,
-      2.76
-     ],
-     [
-      -0.75,
-      -3.05,
-      2.85
-     ],
-     [
-      -0.5,
-      -3.07,
-      2.93
-     ],
-     [
-      -0.25,
-      -3.08,
-      3.04
-     ],
-     [
-      0,
-      -3.09,
-      3.13
-     ],
-     [
-      0.25,
-      -3.11,
-      3.21
-     ],
-     [
-      0.5,
-      -3.12,
-      3.3
-     ],
-     [
-      0.75,
-      -3.13,
-      3.37
-     ],
-     [
-      1,
-      -3.12,
-      3.44
-     ],
-     [
-      1.25,
-      -3.14,
-      3.5
-     ],
-     [
-      1.5,
-      -3.15,
-      3.55
-     ],
-     [
-      1.75,
-      -3.14,
-      3.62
-     ],
-     [
-      2,
-      -3.13,
-      3.69
-     ],
-     [
-      2.25,
-      -3.13,
-      3.75
-     ],
-     [
-      2.5,
-      -3.12,
-      3.82
-     ],
-     [
-      2.75,
-      -3.11,
-      3.91
-     ],
-     [
-      3,
-      -3.12,
-      4
-     ],
-     [
-      3.25,
-      -3.13,
-      4.11
-     ],
-     [
-      3.5,
-      -3.16,
-      4.22
-     ],
-     [
-      3.75,
-      -3.19,
-      4.35
-     ],
-     [
-      4,
-      -3.24,
-      4.48
-     ],
-     [
-      4.25,
-      -3.29,
-      4.61
-     ],
-     [
-      4.5,
-      -3.36,
-      4.74
-     ],
-     [
-      4.75,
-      -3.43,
-      4.87
-     ],
-     [
-      5,
-      -3.5,
-      5
-     ],
-     [
-      5.25,
-      -3.57,
-      5.13
-     ],
-     [
-      5.5,
-      -3.64,
-      5.24
-     ],
-     [
-      5.75,
-      -3.69,
-      5.35
-     ],
-     [
-      6,
-      -3.74,
-      5.44
-     ],
-     [
-      6.25,
-      -3.79,
-      5.53
-     ],
-     [
-      6.5,
-      -3.82,
-      5.6
-     ],
-     [
-      6.75,
-      -3.85,
-      5.67
-     ],
-     [
-      7,
-      -3.88,
-      5.72
-     ],
-     [
-      7.25,
-      -3.89,
-      5.75
-     ],
-     [
-      7.5,
-      -3.89,
-      5.77
-     ],
-     [
-      7.75,
-      -3.89,
-      5.77
-     ],
-     [
-      8,
-      -3.87,
-      5.77
-     ],
-     [
-      8.25,
-      -3.84,
-      5.76
-     ],
-     [
-      8.5,
-      -3.81,
-      5.77
-     ],
-     [
-      8.75,
-      -3.79,
-      5.76
-     ],
-     [
-      9,
-      -3.77,
-      5.77
-     ]
-    ],
-    "x0": -5.5,
-    "x1": 8.5,
-    "seed": 29
-   }
-  },
-  "rockSprite": {
-   "w": 220,
-   "h": 244,
-   "pivotPx": [
-    169,
-    159
-   ],
-   "note": "the key scenes bake’s crop of the same render (#1672): its pixel bbox"
-  },
-  "frame": {
-   "w": 366,
-   "h": 244,
-   "pivotPx": [
-    169,
-    159
-   ],
-   "rockTopLeftInFrame": [
-    0,
-    0
-   ],
-   "note": "lay a frame over the rock at the same ground point (the cascade’s origin): the rock sprite’s top left falls at rockTopLeftInFrame"
-  },
-  "frames": 8,
-  "loop": true,
-  "suggestedFps": 8,
-  "tones": {
-   "w0": [
-    242,
-    246,
-    243
-   ],
-   "w1": [
-    214,
-    226,
-    224
-   ],
-   "w2": [
-    180,
-    198,
-    199
-   ],
-   "w3": [
-    145,
-    169,
-    174
-   ],
-   "w4": [
-    109,
-    139,
-    148
-   ],
-   "s0": [
-    129,
-    158,
-    166
-   ],
-   "s1": [
-    100,
-    131,
-    142
-   ],
-   "s2": [
-    86,
-    116,
-    127
-   ]
-  },
-  "night": "none: the frames are day colours and take the scene’s night lighting like every day sprite",
-  "sprites": [
-   {
-    "frame": 0,
-    "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Falls/nmc_the_falls_water_f0.png",
-    "guid": "7bf42c573b5c239e174d6795c5cd50bf"
-   },
-   {
-    "frame": 1,
-    "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Falls/nmc_the_falls_water_f1.png",
-    "guid": "7e8918a03109c22a5841fce28fef0901"
-   },
-   {
-    "frame": 2,
-    "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Falls/nmc_the_falls_water_f2.png",
-    "guid": "d3872c0885142fd9a4ea8bc83bd0a2e0"
-   },
-   {
-    "frame": 3,
-    "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Falls/nmc_the_falls_water_f3.png",
-    "guid": "ecc2107cc09dfe4ccf2dde1271f42dfa"
-   },
-   {
-    "frame": 4,
-    "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Falls/nmc_the_falls_water_f4.png",
-    "guid": "d64ad4df137b3c2e864f6e259dff7077"
-   },
-   {
-    "frame": 5,
-    "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Falls/nmc_the_falls_water_f5.png",
-    "guid": "2bc5a3ed2073f295133176b6c3fefffe"
-   },
-   {
-    "frame": 6,
-    "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Falls/nmc_the_falls_water_f6.png",
-    "guid": "3b1ce9838e46603dc395b8d7e98bea1c"
-   },
-   {
-    "frame": 7,
-    "sprite": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Falls/nmc_the_falls_water_f7.png",
-    "guid": "8803e7c1705da908533fee9956332b0b"
-   }
-  ]
- }
+ ]
 }

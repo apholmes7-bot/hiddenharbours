@@ -21,9 +21,9 @@
     ssLamp: ['#8c8a7c', '#a6a493', '#bfbca9', '#d4d1bd', '#e5e2cf', '#f2efdf'], ssTail: ['#4a0e10', '#651517', '#811d1e', '#9c2726', '#b23530', '#c4473e'],
     ssAmber: ['#6a4210', '#865516', '#a2691e', '#bb7e29', '#d09538', '#e0ab4c'], ssLiner: ['#232527', '#2a2d30', '#323538', '#3b3e42', '#44484c', '#4e5256'],
     ssPlate: ['#8f8e83', '#a6a59a', '#bcbbb0', '#d0cfc4', '#e0dfd5', '#edece3'],
-    // boats: the town dory's own (doryIsoRig.js 'pine-tar'), a dory buff and green, a grey punt, an aluminium skiff, a white work skiff
-    ssPineTar: ['#33271b', '#473627', '#5e4630', '#6b4f35', '#8a6a48', '#9a7853'], ssOak: ['#4b3925', '#675030', '#846940', '#a18453', '#b99b67', '#ccb17d'],
-    ssTar: ['#281f16', '#34281c', '#413223', '#4e3d2b', '#5b4832', '#68533a'], ssPine: ['#4f4130', '#665540', '#7d6950', '#937d60', '#a89172', '#b9a384'],
+    // boats: a dory buff and green, a grey punt, an aluminium skiff, a white work skiff
+    ssOak: ['#4b3925', '#675030', '#846940', '#a18453', '#b99b67', '#ccb17d'],
+    ssPine: ['#4f4130', '#665540', '#7d6950', '#937d60', '#a89172', '#b9a384'],
     ssBuff: ['#5f4b22', '#7e652c', '#9d8038', '#ba9b48', '#d0b35e', '#e0c779'], ssDoryGreen: ['#12261a', '#183524', '#20472f', '#2b5b3c', '#39714c', '#4c8760'],
     ssBuffIn: ['#4f4124', '#64532e', '#7a663a', '#8f7947', '#a28b56', '#b39d67'], ssPuntGrey: ['#3b4448', '#4c565b', '#5f6a6f', '#737e83', '#889397', '#9ea8ab'],
     ssBottomRed: ['#3e1610', '#5a2218', '#7a3022', '#96402c', '#a8452f', '#bd5d45'], ssAlu: ['#5a6064', '#71777b', '#8a9094', '#a3a9ac', '#bbc0c2', '#d1d5d6'],

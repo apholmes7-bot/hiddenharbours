@@ -3,27 +3,23 @@
  "scripts": [
   {
    "path": "docs/art/rigs/nmc-street-and-shore-pieces-kit/parts.js",
-   "sha256Lf": "f942cb8043c3f99a7aa8a82aa3e04880e432121b2df31e24ecb24f3ac6980966"
+   "sha256Lf": "72c640644de54bb93b04ad302fd449f345e0bb4d26d8fe2ae2941df3e55d3696"
   },
   {
    "path": "docs/art/rigs/nmc-street-and-shore-pieces-kit/vehicles.js",
-   "sha256Lf": "89e90f594287ace5fde662cb5ca1111970dd13c0e277f405a6aca68099bc59be"
+   "sha256Lf": "fc74202e0343e338b74e39886259a4953b76ad466dfa301695081e02ec628d68"
   },
   {
    "path": "docs/art/rigs/nmc-street-and-shore-pieces-kit/boats.js",
-   "sha256Lf": "0776c54f8b5797b2b252c19b2967f00d06e56c2522d192696199b3c5f9819ca1"
+   "sha256Lf": "e6fa70a3d40ab834bbf7ead3aa268721ad978d682a74986697dae7761fa0abcd"
   },
   {
    "path": "docs/art/rigs/nmc-street-and-shore-pieces-kit/bluff.js",
-   "sha256Lf": "03e10c75d4bd952cc2ac4ea0e3d972f8f9909a1d8e871ea94313aa2570e4b91a"
-  },
-  {
-   "path": "docs/art/rigs/nmc-street-and-shore-pieces-kit/falls.cjs",
-   "sha256Lf": "ac74a73b2e233df3bd0f18828cea3a72ce78c9eee4f7d14d75fc76d5ee923e64"
+   "sha256Lf": "1fa96df9682d0dd5e6f1f141e112baba4f3755d758ce19e3a2485face7db6ee9"
   },
   {
    "path": "docs/art/rigs/nmc-street-and-shore-pieces-kit/bake.cjs",
-   "sha256Lf": "25a2d92655259d92ce288352d829ec276e770ac9f58a94b10523022a0def4511"
+   "sha256Lf": "c95dd5f92d83a71a14e6c49ea09e506060f3d3378a52cd4de13240da70938b9a"
   },
   {
    "path": "docs/art/rigs/nmc-street-and-shore-pieces-kit/lib/host.cjs",
@@ -31,15 +27,11 @@
   },
   {
    "path": "docs/art/rigs/nmc-street-and-shore-pieces-kit/lib/look.cjs",
-   "sha256Lf": "a0c2d5fb348a57539c7f9995b27267a8c9cfc7faa4943f9eecd35eb54357c8f7"
+   "sha256Lf": "84a0ee3349d3382e49aae77cb1de92d7fcdbe2639950220d16abd902ee06ddaa"
   },
   {
    "path": "docs/art/rigs/nmc-street-and-shore-pieces-kit/lib/meta.cjs",
    "sha256Lf": "72ec48ee433d2f8ed24ab8d08342d81ba02e2561d8031dc8089d7ee7248fc135"
-  },
-  {
-   "path": "docs/art/rigs/nmc-street-and-shore-pieces-kit/lib/keySceneRecord.cjs",
-   "sha256Lf": "d27cc50d93da9542bc6b11a45f10a2442ffdf94c8033d9ecf1434c996c24b97e"
   }
  ],
  "delivered": [
@@ -63,551 +55,487 @@
  "outputs": [
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_crew_red_n.png",
-   "rgbaSha256": "ea6f6d92f838e8ec27b157cf1ae06fefef3cd5eb17f5cd295a82793d434ca494",
-   "fileSha256": "148cc70e1f4d39612406352c1d2dd12252beddc19d5d76a8a5c9853aa83ccc86",
-   "lookPixels": 576
+   "rgbaSha256": "24a7c64af19dfaa35fb60e4fa969ad436296de094e46468abb0512d08f4b9c92",
+   "fileSha256": "c8730e0c1777e622cb0c5785912ee624c1dfe1b46b07bd1aa217ccd4963ee597",
+   "lookPixels": 1193
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_crew_red_e.png",
-   "rgbaSha256": "ada90b9588b696b81c4d601bc3e5c4d5e073bda74da791d514a37c7de2b0d36e",
-   "fileSha256": "4508404e3b738b07ce57036c9cac48aabc36767ba1ce0712d7737fc747ad4c6a",
-   "lookPixels": 691
+   "rgbaSha256": "c52e4eaf252396b094f4c8ca2175efa43ff5f370d7f2d506713eb51133d680df",
+   "fileSha256": "fec3d4f18c5cc707b3bd173871159e124b1807d625a22d1bd5140978be8fc082",
+   "lookPixels": 1886
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_crew_red_s.png",
-   "rgbaSha256": "43cee1b033e2279a4a17bfe7691ea7f8f5552933e63ff6194b6ec40cdb8c6739",
-   "fileSha256": "33ce476cbe8767be800601ac4b05999a5106623217c802f1572f8b8f45e5d1a2",
-   "lookPixels": 497
+   "rgbaSha256": "756f29c4b05b5b229b7b09933f7cd2a7d4eebe5508f00c848f2d95efe72aaebc",
+   "fileSha256": "17b6c29892b97edc52ee0b4bfe3cbd19e33771d134d91ca794d0ae8c0cddb17c",
+   "lookPixels": 1070
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_crew_red_w.png",
-   "rgbaSha256": "18e2dfc92fba7eea00f80dfcb7fa242b65a4c08ed6481addf559cce5d2221b1c",
-   "fileSha256": "8a4b11e7cebedbc45289935193b90daf7ca2120dd2526b1f285abe8b81f44516",
-   "lookPixels": 687
+   "rgbaSha256": "5783ef3c311d8d4753f94d0477495c1229d42e9d89d7f7a393afe58159628a3a",
+   "fileSha256": "1b6f40049d608298a184b0c128699d7ef840d613194ff99fd67c9d48013f6b39",
+   "lookPixels": 2369
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_crew_silver_n.png",
-   "rgbaSha256": "6129ac5aebea7906c2f11266e5fd0b83c4471467f9199dd58a1b9b309be1f700",
-   "fileSha256": "c03fa40ae87455785faaabefe418e4e236225de231dee29a4965ad4d738b2f95",
-   "lookPixels": 576
+   "rgbaSha256": "27c1ecf9c5d27115f1fbc4d117dee3f2de0fd91b3c60cd24f0eb06a6971c0f35",
+   "fileSha256": "0cf21945636c4d4ea524be526ba8a11f3d567704543d72ad9974153ea62255b0",
+   "lookPixels": 1193
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_crew_silver_e.png",
-   "rgbaSha256": "0e9f76dc042d811d7fc1a83e10e0b3bde8583fdd34858e2f61c17302ba1d4bec",
-   "fileSha256": "766614fa468ba12e1f0a75e32103c61042b280b230b33c25ad4e0058282e0521",
-   "lookPixels": 691
+   "rgbaSha256": "ae27ceacf74eceb310e73d10b48dd17d1b2a709d52345c186b68f2f6d81b17b9",
+   "fileSha256": "61b4f3b3871277467e9a2f190994a8ddc1773004bc258cd1b40590b62ce3794d",
+   "lookPixels": 1886
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_crew_silver_s.png",
-   "rgbaSha256": "f6e99b408e7c021f3b405642c9823822c1fdca8a3d97410ae57d94f7273ee3aa",
-   "fileSha256": "e40fa4cb262bf12d1b3ea1e29f793278bf12430cad234434c045e6c167490149",
-   "lookPixels": 497
+   "rgbaSha256": "79dbaf36f1667737a25f8e986d80246ee79f67ca3b953d4f9680342226e22ce0",
+   "fileSha256": "aeec750d4c08a798baeb52c9ba2080d47bc2e2f466cfc3c0f16625f10b606bbc",
+   "lookPixels": 1070
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_crew_silver_w.png",
-   "rgbaSha256": "0cc8d59a656a9501e7d98eeee6c527e4211d07b05c646591a257426e958df1b1",
-   "fileSha256": "c08687073282b77410b92f895cfc053fd80c2df4c7171b2c99dd1cd3dc8add03",
-   "lookPixels": 687
+   "rgbaSha256": "fb1e9cf46845cd1614373e0dbcbe78051e8fb6d3ef8de3c313a52850e08bb8d2",
+   "fileSha256": "c5179938a7cd476114a3a5b704ac049d51bce5582434abad8c999a8c00ab3564",
+   "lookPixels": 2369
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_work_white_n.png",
-   "rgbaSha256": "bbb74ef5aa78bbf773b3254c67418b67ed91e4205cf2c0d3f859abaf679c20d3",
-   "fileSha256": "6e6e0a8b9a236b90c9fa47260eb3fa7a23d8160af12dcdc6a1f8420aa268c1b6",
-   "lookPixels": 641
+   "rgbaSha256": "fdd58d4bb7ba554ff63d5eaf8707525210bfed68d74fb050047d91e0542289b0",
+   "fileSha256": "7c5ccd908d06daef5b33448bffdd67e44068485f2b39c228d9da465305f508b3",
+   "lookPixels": 1855
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_work_white_e.png",
-   "rgbaSha256": "ed8d28db23d2dc9800c1b4080a0301bc20208dacc6659115fa1ce3ee23677da8",
-   "fileSha256": "fecde5e2f3497b53be0198772dc6b4f4c01bbd77956843bd1245dc63e45b3cfe",
-   "lookPixels": 722
+   "rgbaSha256": "7e968702c036a62eb5b10620fa77295eab5f69d271e1e1aebe5d933028723457",
+   "fileSha256": "6a038529c5ecb15af76045bdf319ca268dcba6338570ed8da2f9ccf604916bb7",
+   "lookPixels": 1976
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_work_white_s.png",
-   "rgbaSha256": "28363dfe07d0ad1e7987219a123e2bdffae23a0d0ead58f15c9458b38c09f271",
-   "fileSha256": "b201c49a5641dd6ccce0e77c51af66112c25fcbe0a9035efec04cf7ddb763035",
-   "lookPixels": 549
+   "rgbaSha256": "c4e03d18e30de3045a1b0bdef4f7b874086c5ca0dd16e9e8178eb350c682bccf",
+   "fileSha256": "02c6984a1b2ba50e0d74a0d5cf84f30cd7a52050f52f9bf00313e6de419bd8cd",
+   "lookPixels": 1344
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_work_white_w.png",
-   "rgbaSha256": "ee553b3da838c7e913265a850db26377bd8ecf68631e093728d5e19d9d49e47a",
-   "fileSha256": "e2858ef2b2bef0d9138a143b7154049cc134ea80f9d4175c4e32e3f233a303cc",
-   "lookPixels": 755
+   "rgbaSha256": "0af7503060393e3c303efbd31cb076a44241fbc5cea819d6a9bf6246a6f75dc4",
+   "fileSha256": "44792fa07aa44613c6c17dc4b959533d15b95d3c3b8e7781e1d72d3c5ba9d7cb",
+   "lookPixels": 2496
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_work_green_n.png",
-   "rgbaSha256": "7029e7b849e8ed4fc9926a02bf92cd29719c9a4cca0c12467653bf850a64232d",
-   "fileSha256": "b6e13b183e73f243cc22c52b4fb864ecc2ed103e1fbdd5757d43587da8e7fbe9",
-   "lookPixels": 641
+   "rgbaSha256": "7c668d60bb8d41aa1000cdbf9f7f35728c6d56de3f34d507e97cbbc636e5559c",
+   "fileSha256": "c04bbab6fd8dd70d2f684c99cf2dba9b9928f2a1f4b16d56e24881af1ee9e409",
+   "lookPixels": 1855
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_work_green_e.png",
-   "rgbaSha256": "ce857b35cb7036ade3078c7cf1858c5aaff1ed84ad7ea07f8ce0b30f3841274f",
-   "fileSha256": "c74697a588c401ac266de0ac069dd345f413105038aac229a9e9200e2d7a14c9",
-   "lookPixels": 722
+   "rgbaSha256": "544389f1d8fe9ca43e4cb8cfbca770f8d4f01227495a1120b9fc91c88e530dec",
+   "fileSha256": "597b5ae1e6ac8484a1831b3e7ff5e8fa1e6b08fb49e69e33ebcde1aaebabd21e",
+   "lookPixels": 1976
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_work_green_s.png",
-   "rgbaSha256": "d4b9849bab15362812cbece82cfc1b21bb876b9ffeae84c194159b6dd5f296f9",
-   "fileSha256": "f3da9a58ab75fee3c936b759fc5e8a25bd5fd90f7d119490b1586eb6fbd6ab45",
-   "lookPixels": 549
+   "rgbaSha256": "059415cb8e5892ab3dc674afba6f85aeebc2e70b3c1db6231fa5c463026ce8ca",
+   "fileSha256": "793149f26ce15b0eb8d2545de57d113c274f83ea24f27cff19c1062a01a11026",
+   "lookPixels": 1344
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_pickup_work_green_w.png",
-   "rgbaSha256": "97249b89871cbcd6cb82fe54a54982b29940b6179f15b644cf8125cf30611143",
-   "fileSha256": "0e20ac6a67dae5a3e6e55c81f26f9d1f28a4801ff6f29038c6b6dd07c8c1a972",
-   "lookPixels": 755
+   "rgbaSha256": "238962d1c96a0b2373d3681f1e1f3bb59731a40646e6744dcb680f852a24a42a",
+   "fileSha256": "6dd50b76895eec63c48f393a00cd26c318494cc58629b3c30d4b251ab369403c",
+   "lookPixels": 2496
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_van_white_n.png",
-   "rgbaSha256": "7192d2327a5811f60a2e02a7db1e1a79c10f318842134ec35de596a96fcadea1",
-   "fileSha256": "a0e416b856a778633f4adc66c4142f9babda9cf1de07120a77b65856c174e41f",
-   "lookPixels": 347
+   "rgbaSha256": "3262a34042e181841d1f1c44bbe28bb27eb8a7981df82ff43fb7ab146d4e7de3",
+   "fileSha256": "800d737d8a547306d4c280c7ef5edfe7e144199606fc81c93731b695be66434d",
+   "lookPixels": 554
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_van_white_e.png",
-   "rgbaSha256": "507826f62c5fe2c50a62b51a2dca022fda8b69fb4a717934cba7b2651effd5b5",
-   "fileSha256": "6a2a4caa2667cb1819e633a87c9e067d286a7a7a67601b57e45549a76e4ccc47",
-   "lookPixels": 303
+   "rgbaSha256": "75145ef5b7c66d5ce996abb3f470b5fc92a914ebff82eaf4da5973f02f338ff3",
+   "fileSha256": "e367c80d013cb39d84be6233abc0c1dbd93b4b874134ed34913bd54b4987c49e",
+   "lookPixels": 771
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_van_white_s.png",
-   "rgbaSha256": "4fabc249d73fd215fb40d9e5d2cd1ed9dd3027084e46a515c1e890a7217de51e",
-   "fileSha256": "3e62be866cf13b5fdf71b0228a49ee3ff34ac8e5fb798b71b15e35e2e021019e",
-   "lookPixels": 371
+   "rgbaSha256": "b3361d07800e723eb66b6d3223574770573a418e6ae5c9a6669f2c6138231117",
+   "fileSha256": "5053f5a3f0f2de7630dcf1c28b66cc0b00544b1cbad630cec7b814d1ee533b3a",
+   "lookPixels": 822
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_van_white_w.png",
-   "rgbaSha256": "eabaa54078bf2baf7cd156a791c39b980fa81bdbb60dff236875d7d84e323ba2",
-   "fileSha256": "60687e1a3399051535ff5beaac6cd5795cf6a66ee17c266b2164a77608b9548d",
-   "lookPixels": 456
+   "rgbaSha256": "0ed3f6aeda57784b7176075091af1d800521cb336338bbe5db5d1e18c67a9d8c",
+   "fileSha256": "fa856e3b604a228fe7b173eebe2d4c3334861b78e35ec72d7fb0e4a47ccd20d7",
+   "lookPixels": 739
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_van_blue_n.png",
-   "rgbaSha256": "c4d69bac33d6b43e0a8a7e91990d2b2d5457b4f5e50ef7a92418105d3ff3868a",
-   "fileSha256": "dd1c1dfe58f195e6a04a73b80276c7cc9131e35141fda61c012172568cda141a",
-   "lookPixels": 347
+   "rgbaSha256": "873052bfeec58d830e00e150492e85a8e9e53092428c65f876bc46a4ebceeeee",
+   "fileSha256": "51c684032610fd55d3b9eea9af1b4b162e48b8674baee5ab7fd623afe38c99a7",
+   "lookPixels": 554
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_van_blue_e.png",
-   "rgbaSha256": "abb6de50e4d5be1f1b6b1f38865b31eb6547d16f20c209e34f159270a1b51a28",
-   "fileSha256": "b7eda06b04fae5540923a3fb4b4144c6fc44c3202cb1a2b208b4bd7c5bc1098c",
-   "lookPixels": 303
+   "rgbaSha256": "7144bf4f33aa4f9e823bae7fb92af8350f19dbdbe788fad6c3b99ed51a35ebe4",
+   "fileSha256": "4b4985767824fcc42a0283e63c98f2c78970ed7a4530cd71a807c8d9de63c2ba",
+   "lookPixels": 771
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_van_blue_s.png",
-   "rgbaSha256": "48268132f3a40c97d5d855dd6e825d99619e72d839699b77c03c96cd2a36abd0",
-   "fileSha256": "7243d42a955d58f881dda2ddc2355f164056b315e21d5d76d12f512a0c4663c4",
-   "lookPixels": 371
+   "rgbaSha256": "61de3b715c3baaf270ff819f16c77564fdf3f9718eb914fb94b559702739c6f6",
+   "fileSha256": "a37354147d59c46539dad476e7a08686359213d947227679a929d117736d82db",
+   "lookPixels": 822
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_van_blue_w.png",
-   "rgbaSha256": "d10e9060d030f4d1dc9ac3d8523d4bb1c304f8e21fd19b4bbdc93717c9f09570",
-   "fileSha256": "ce9c2aebeddf6169b0226f50286b7f9a12197b3528f8e721eb37e7db670f06ec",
-   "lookPixels": 456
+   "rgbaSha256": "9110bc46a46474a180a0724aed4c6806927fb953b995062064c84f2717c02676",
+   "fileSha256": "d8ea1a5b183e50b38e1ae74c859776efb722aeb4af0690b1b871ba5887469d96",
+   "lookPixels": 739
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_sedan_tan_n.png",
-   "rgbaSha256": "07d52275e2bb73eaf89df3c7cbb75e9513bab46f48b651678c741b3b664e283e",
-   "fileSha256": "d51021463ddf0803315ca96e85423d76a450bb49e75945dfa4c90684dfe1ee46",
-   "lookPixels": 131
+   "rgbaSha256": "798467fd51a8f59a382a9e3f0f7f888280700d70d19caa83eab1b7c8e2c6d0de",
+   "fileSha256": "2ee5e8cb093c222bc165cddcf163007f7cd2ad3ca1e1eee1280bfa4f9dc1615b",
+   "lookPixels": 260
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_sedan_tan_e.png",
-   "rgbaSha256": "1e9a1997cdd88d95033f719003eb4492f7d86b40dbe822b613f46cd6938019fb",
-   "fileSha256": "847cc9700e948029f0cda9331e241e11897eb1c25a67d82135a5ed4765976da7",
-   "lookPixels": 249
+   "rgbaSha256": "805ebca63e509c3507e6f027ad1966d54f9744ae7ed4963d6353b40ab197f39b",
+   "fileSha256": "80b3700f0736a2c4c581bc232c886a5a35606526f0728ffe2c39aedc8450fc42",
+   "lookPixels": 998
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_sedan_tan_s.png",
-   "rgbaSha256": "960f400e9612c240463f220bbbb37a69bbb4b67fb8a4cd2b6e6a609f132804b3",
-   "fileSha256": "a1967a767722c3e6af4eaeece15188e012ab122b3ac3608b3f3b392d51980c65",
-   "lookPixels": 164
+   "rgbaSha256": "68d566558b3cc3c9d3b526aedbe359eabc89ef2f6cd91932a08db31a6cd1420c",
+   "fileSha256": "090f80789da57083a393b74ad483412528ce09075231a8b9b59fbb6fb2267ec4",
+   "lookPixels": 380
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_sedan_tan_w.png",
-   "rgbaSha256": "71668906bffec34b3e1edd0622d4c3c5862dc5a00c37d67d1a10c649038b68b1",
-   "fileSha256": "3f1d626f71e852d2291c9ec749eda3e797efdd18462621700dfec7d1304f9ea6",
-   "lookPixels": 281
+   "rgbaSha256": "98ce37fcdab103987a220efcd6043555743e0cb47888605f12eca9595e902d96",
+   "fileSha256": "24a2affd533707974ae789e012aa6382d2c88f82e62a30d2db147e70611e7494",
+   "lookPixels": 1067
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_sedan_teal_n.png",
-   "rgbaSha256": "ad6ced19101aae385163a408d97d30b9210dd72e1196d0dac83dcce35c815e38",
-   "fileSha256": "b158baeb6207f153131cdb51b4d1e42dc162f2216e919881eb93dfc4f6efa8b6",
-   "lookPixels": 131
+   "rgbaSha256": "08a4cdeb9b231b6a96ea2e496fb0df1076dcbeb8e6d01f686d58273d4a755f0f",
+   "fileSha256": "5ea649ddd3c5455fcf1bf889beff09864644362b2c08ba5e4a958a639aabefe4",
+   "lookPixels": 260
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_sedan_teal_e.png",
-   "rgbaSha256": "846e1277537197583901c368847969677459504a8deeaa33014aea8081a46b4e",
-   "fileSha256": "5c943d04b32cb1c0a1acf9fa64b78a4cb16df3199c16188a460337d00ec523b9",
-   "lookPixels": 249
+   "rgbaSha256": "959063f1f59fbb828f8e6ed78a2a0e7d9505b3826e196cf206dcf92c7de79c27",
+   "fileSha256": "7eb866fc590fff539add5b062be2b30cf67ab62b8b5e51f62d3d6ebddb9fc5e4",
+   "lookPixels": 998
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_sedan_teal_s.png",
-   "rgbaSha256": "a0921099aefe30a662237eb9fd4512f7606cb50b9c6de20983f0ac4d41cbb38e",
-   "fileSha256": "c93a8bf2489b6bef1942d901a15993e0cf97374b42eacd3bbc9016635733a138",
-   "lookPixels": 164
+   "rgbaSha256": "0031cf09176015aa684fec0062af995cbd9028135ceba993a6b2c993fe5bd37e",
+   "fileSha256": "76444638ac37d0b46318f5bbcc31da611c1d1c2e799b98db596bd9b181755efc",
+   "lookPixels": 380
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_sedan_teal_w.png",
-   "rgbaSha256": "3cc15d4896cc8768ebcd89701dd471cc0d387cd0808e047ca34b8685799cebb0",
-   "fileSha256": "f8c382c4bb93f6dcc6bf6ca578306928042172052b7d341f4dd25c738addc9ac",
-   "lookPixels": 281
+   "rgbaSha256": "b5c4e95e50ccd5bf173fe3d2b295ead3b01a7748e98b2e7642172bd1e2fd47c9",
+   "fileSha256": "9357f0ae61726858cfb616bd41c12a9c2cf499092d9a08a6e08dd99dba896ba9",
+   "lookPixels": 1067
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_crossover_copper_n.png",
-   "rgbaSha256": "83912737c6c0b45b0fa36a9ad845ca4dfcbbbd54a81203b1b8777a6bf69d143f",
-   "fileSha256": "59846b78a1ab838947b5793e464144448e84c608946a127315d37237b577c329",
-   "lookPixels": 425
+   "rgbaSha256": "4e984844f2814114005594324d6cb8b2a96ed9c19f5c9bbfebd1a2203c2f7051",
+   "fileSha256": "675451bbbfff6513454bf7a94a1f4175581fe968b63085cf0f6160a309aecb28",
+   "lookPixels": 748
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_crossover_copper_e.png",
-   "rgbaSha256": "6863219b1822fcb982e8d78b3b53ed5b3ab830dde2f302097567efd7356c914d",
-   "fileSha256": "92fc51b147b2adf4a37a181bcea569cef25bab499fd64f20e6b478a299e38fe8",
-   "lookPixels": 367
+   "rgbaSha256": "796a2f981ecd216355f827ceb3821b7a99441717873ade9cac3df5b9f965b8ed",
+   "fileSha256": "1335f5791e0203f8ba2587820e31fd819a66e19f1345cefd793bdbe69e2855de",
+   "lookPixels": 1159
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_crossover_copper_s.png",
-   "rgbaSha256": "a620cf284552a01853afee84ed3351fe0960eaf9c604125526f0839b5d4b499a",
-   "fileSha256": "383384281b6b68a9f80da21f4e2caf4ef34eb8a53d0436e4e93a018108307c3e",
-   "lookPixels": 368
+   "rgbaSha256": "8a1a83f1afd39f61082940486e8f3ac70f367ba7019f7ef3a38ab9af20090a6c",
+   "fileSha256": "2184ec820be569c299b2a8beea8225a9cd24c4d75dc5fb449c0b839a2e637ade",
+   "lookPixels": 845
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_crossover_copper_w.png",
-   "rgbaSha256": "f32c7784b05454c7f1bd00a053791cc782fbebdc96b1fc6d67383a66cab49fc9",
-   "fileSha256": "f4498122d4d57ec27e6fc2091888733dde45f5bed9fb37b7e9b72921be0e6ec3",
-   "lookPixels": 473
+   "rgbaSha256": "664ada1da6c7f5d47d5b2aff0abff6e218a5850234facdd702a3b52a8134b054",
+   "fileSha256": "fdbb8177bcbbf7a78d5fffa3676906ea6df967b44b3a0ff25943255f2a0c74b6",
+   "lookPixels": 1477
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_crossover_silver_n.png",
-   "rgbaSha256": "fab6a396dc691bcc9af6166196088b4a77fafa54b79900203accb15d8ae0214a",
-   "fileSha256": "b1143d91083616e247b6657c9bbc280b12f1407b4cda54d301564efb97e36af0",
-   "lookPixels": 425
+   "rgbaSha256": "86280bdb672a39c6a496ed2b84f0f50659826928d8e607051c2c4cbceb2051b4",
+   "fileSha256": "2a1f7fa545e2aadf06d7d989bc6a6e5903292f29394ef40e097d16b69b0501a6",
+   "lookPixels": 748
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_crossover_silver_e.png",
-   "rgbaSha256": "894cb6a16e1b797ccbbb0ee2a3aad0661d0a39b400b54382c62728a75fdbd32d",
-   "fileSha256": "7077d7effcac45510ccce016347d44699f05a416681c0d9d0271cd49393cc546",
-   "lookPixels": 367
+   "rgbaSha256": "e9f065c40c3f15e6fb2fce053ed0e2f946f280597e9b6f85b48e76a00930ae0a",
+   "fileSha256": "8b737f4ddbf4f1484461600ff037352baf1a93253134153a44aa4bcb10d485df",
+   "lookPixels": 1159
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_crossover_silver_s.png",
-   "rgbaSha256": "1e7365b25bec9c898ebd57f269aa3aef4773bdd3365d62df0e6ee456292b4dc7",
-   "fileSha256": "90749a21766870debb2fbccf6ff2266d3e8574833c61f378fdc9845382380600",
-   "lookPixels": 368
+   "rgbaSha256": "36a5bd0453e4d64b63e44a824a7df928d435348ebdd2facf0a58bd2a11da7f4f",
+   "fileSha256": "d1b299722a636c6292a3fcbe2e3debc01ae293e6146866ec26553270502211f4",
+   "lookPixels": 845
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/nmc_parked_crossover_silver_w.png",
-   "rgbaSha256": "89d8f4fcc36ad15889866f57bf04675775f17347f55d97e27a9ecd070000a3aa",
-   "fileSha256": "953116db73b3b1a78f894ad13053d794dbe7c52d2af1547a76ce135b311f7cae",
-   "lookPixels": 473
-  },
-  {
-   "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_town_dory_hauled_n.png",
-   "rgbaSha256": "8e994253c4e5758b7aabc0adad6894be18fac2176888656b21759290f7b491d7",
-   "fileSha256": "24349115a4c36cc636cb6ed883fdf7b9d8096831f37fb6215b1097e2c01bb181",
-   "lookPixels": 52
-  },
-  {
-   "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_town_dory_hauled_e.png",
-   "rgbaSha256": "2a8cf0254d963501178f9fdda930f8269e9b96dd1d44f2eb4e438a0182dc56f2",
-   "fileSha256": "362a53cbd2de611ae872d53560b75573f51f4cb3f3d5dfa669cba818abdd0fe4",
-   "lookPixels": 64
-  },
-  {
-   "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_town_dory_hauled_s.png",
-   "rgbaSha256": "b1e8323a2a9b1464c3ca97aea9066d4a419c54d40eb05a5bc3350bc2de33ac52",
-   "fileSha256": "5e16f3f17ce9c69b8b89683db522a55f5d6f0b25e9f9bb0c7822fd4c5dc2086f",
-   "lookPixels": 73
-  },
-  {
-   "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_town_dory_hauled_w.png",
-   "rgbaSha256": "dab8376c644c93f41dd9d1321375d78de95d112b0540090de272c98d5f95abb9",
-   "fileSha256": "fe145b0d64b36c3d3590bf5550772388a2728b09adcaba25f4eb24aec093bfb2",
-   "lookPixels": 113
+   "rgbaSha256": "2713af5ecebacbfcc28170bfd77b7ddfc23cf47d40ec5bec21ad6f3b918a08c3",
+   "fileSha256": "7e625a597fe956f451987732aa5f7f4843dcef926284b9fbd1a7c847232ea3fa",
+   "lookPixels": 1477
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_buff_dory_moored_n.png",
-   "rgbaSha256": "c3b97af0ebde96454c2635b7bfba0fdf642c48a25431ad01f8db4b4a6762d9ad",
-   "fileSha256": "951aaa945d004675e289a1bcb10195a70d591244f89f6fdff2d764bccc9b6a9d",
-   "lookPixels": 635,
+   "rgbaSha256": "3b365fb579dfb6aaf2849c118e5531f00329a9342af710cb02a5e39e8f285305",
+   "fileSha256": "b92c4c6df953eb661e90f8068cf4eb4bf22451a90bd3af844436752d8b773953",
+   "lookPixels": 1203,
    "maskedUnderWater": 8
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_buff_dory_moored_e.png",
-   "rgbaSha256": "73c761d5a9a031b42064393e67f2e5bf13a307439bf207f4984c8bea424bac83",
-   "fileSha256": "76a82220946f0644832aba1c9756613e2144d9b863f304738a7b17415107a8b6",
-   "lookPixels": 628,
+   "rgbaSha256": "d8fdd355e2632270d13fef444cc0bc9875c027773ea10eef94859df3d3d79669",
+   "fileSha256": "69e67ef6bce24c96af82ad3a192fff2cb8c20e0d7ef55f5fcc07f549d0eddc7a",
+   "lookPixels": 1085,
    "maskedUnderWater": 135
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_buff_dory_moored_s.png",
-   "rgbaSha256": "96fc6d27e60a41fc0076dbec8b77b00feea4b31a192fc87bc096d0d48ac787e4",
-   "fileSha256": "7e5ebe96c9455ee1d8971adb8002b069cbd1f48694f317c8a5ae8b377ca5d025",
-   "lookPixels": 553,
+   "rgbaSha256": "f63c0fcd1ad9398699eeb67c28d773f433e11edf154f7e342ea45dcd0948440b",
+   "fileSha256": "6f9ab726b3b3a86dce7c6be8e9697613d63d0312663911e36cadb3b1c371f9d3",
+   "lookPixels": 870,
    "maskedUnderWater": 4
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_buff_dory_moored_w.png",
-   "rgbaSha256": "bdb8f0b609c076b36eb82c7972612d7ea49817439878a58750a0ae7bcc57d2c9",
-   "fileSha256": "7c6327bf6cb960bd098e43a0350849e3d508bfe4fc11d6c2c235b1cfb03ce01c",
-   "lookPixels": 594,
+   "rgbaSha256": "b093ef0c9708a52f905cb56fb946556c4fd512b11dc25d7270c2a77b782e6503",
+   "fileSha256": "bfd8f908c8e64d0eceac6578137fc7f08621ccd1c09e07df62a7cd65e1fdebd9",
+   "lookPixels": 909,
    "maskedUnderWater": 134
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_buff_dory_hauled_n.png",
-   "rgbaSha256": "3005257297f20279b9f1e388b29bbb18d9f8cd83c69c9df0b54e187fdce714d8",
-   "fileSha256": "bc4bb9e60f358031328ea292a18250ae1a97e3365aaeeae0309ccf08b8ca4323",
-   "lookPixels": 657
+   "rgbaSha256": "92bc849627308a7cb22570594dffc106211626a2d5e7ef5eb9f07bbb1feeda4b",
+   "fileSha256": "24835676fcb46d683b4d83b4e85c3b4ded67634b26d3cc46841b6a9424edce55",
+   "lookPixels": 1226
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_buff_dory_hauled_e.png",
-   "rgbaSha256": "bc29e2946615055b61f77a162d42f1400ca52873c1642f568ec1b57765155fbc",
-   "fileSha256": "ea0ff9763fae7afae28fd71567f21830cf2a090792975f16c310c3703f071945",
-   "lookPixels": 644
+   "rgbaSha256": "01c71ae886cec336aba8699c9863fa266010e9622d824da60ee6379fc1ff30aa",
+   "fileSha256": "db0acdbf7fbc64070db6297eebd6bb18fce5485c9d1dd641b3a0dadbc49024b5",
+   "lookPixels": 1149
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_buff_dory_hauled_s.png",
-   "rgbaSha256": "ea05893f94f97ab0bffe9619050ce7d8776b68b63c97d3ba54ec21558de00d7a",
-   "fileSha256": "4db1a830127fafcf163973ce101ee6ddd2b1c6056dea8332d04d252ec9f992c1",
-   "lookPixels": 624
+   "rgbaSha256": "f371aa06b1440d4e2598260fcd3f6a1cea10e5c982276315ecb471c7dffed551",
+   "fileSha256": "6826eca6a8af3b63f73a26cf36293607fadb782f869384283748dd400de2b615",
+   "lookPixels": 952
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_buff_dory_hauled_w.png",
-   "rgbaSha256": "630dd32e4bdcc3a53983ced3b7214669e0e4a88e067c90fc072a2b8562f94e8a",
-   "fileSha256": "1fd04d55610f377df788fb427b0ae745478129fdce20884444fec633649e3a9b",
-   "lookPixels": 570
+   "rgbaSha256": "3b4564bbe4d5263c5149c0e3bf5bd73b56d7153564e8a0e3213bad610dd6bed9",
+   "fileSha256": "7031b391cc082d4f030ade9aead57de76990c593348280a8bb099329c05d4abc",
+   "lookPixels": 969
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_plank_skiff_moored_n.png",
-   "rgbaSha256": "44cd3b8bfd8e590390a5b13487a05f7050ccc0c34f978433361ff45287436d79",
-   "fileSha256": "a7301ad5b1011fd3c08b7b1988143612cafc5b9266663531409ddc44b0fcc322",
-   "lookPixels": 812,
+   "rgbaSha256": "e7d7d399c85ac962479901bf566ced9f95bd21c7ad5d304be998a07b1663592d",
+   "fileSha256": "563dfe61c37c8762b1ea9b2b791fb35409483f7671d6880311d7ec3659608925",
+   "lookPixels": 1359,
    "maskedUnderWater": 71
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_plank_skiff_moored_e.png",
-   "rgbaSha256": "332eb26522a122acdd96087fce77becd399e1ef4a246a2e35bddab5212ec6d4c",
-   "fileSha256": "8de00acb481143a9fbfbac93150f3fcec76bfa277e4f3ded67fd4f23616a44b4",
-   "lookPixels": 605,
+   "rgbaSha256": "c80e0ec8e538652052182ac62fef7e918023f24f1d337210a4062f43651a3592",
+   "fileSha256": "156b0246b0aeb4b64a167d8459a21f1e8e3037f0bbca8d5e328a18f9e3ecbe61",
+   "lookPixels": 1078,
    "maskedUnderWater": 176
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_plank_skiff_moored_s.png",
-   "rgbaSha256": "d3894e2b6a9bf4c1a469a1477932669285bfd293fc40ad37ac563cb2fa84f48f",
-   "fileSha256": "3f2b8ba7c115c0961a6c5091817e2ccc5fa8710e3a9105dd0c047631cb60b637",
-   "lookPixels": 646,
-   "maskedUnderWater": 10
+   "rgbaSha256": "5a87ed20cb9e177d2766a50d6ea03b30564ac63043bcb98be42e115512c76ae4",
+   "fileSha256": "256fc9783f0cf8c67bd4e794431eaa4b347bc267e6307329bae8290180bebf50",
+   "lookPixels": 1037,
+   "maskedUnderWater": 8
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_plank_skiff_moored_w.png",
-   "rgbaSha256": "8a6c757d4daa82c6a90a639b72f381587f0a84416ecbaa1d5ae7632196b49d6e",
-   "fileSha256": "348381dea81c7436165f5924ffe68f3fa5ba7ffe12a9739f9336723d57e5b937",
-   "lookPixels": 608,
+   "rgbaSha256": "fbf4594135edabba4dd068d04aeb75eb855c80adac92a89bf4ebe8a2f240612e",
+   "fileSha256": "abfaf0b2e93f8ba8ab75a57651ddb8f7df7ab23a130d02f330e64478af563b8b",
+   "lookPixels": 1030,
    "maskedUnderWater": 176
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_plank_skiff_hauled_n.png",
-   "rgbaSha256": "7064d1efb39706ea60d182562295926e23896bfbb22b7b1a0fd8997e00a04e96",
-   "fileSha256": "708da1bf0e4a156948d1be166d5dfcb3d9098d3cf96aff5b94c99c6a520b9ce6",
-   "lookPixels": 98
+   "rgbaSha256": "e0e3b46084577eeb2fbed047ed4b64b0cd40706b654c0e84199dc8c515a23241",
+   "fileSha256": "b71db3f6471c4f6e490eaea44f16334c403669c70fb649b9454020353e651473",
+   "lookPixels": 392
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_plank_skiff_hauled_e.png",
-   "rgbaSha256": "47537e4eccdc15aaeac53f88560e332dc21de9ea681d931e45a7c3890f6f96f9",
-   "fileSha256": "11efc17549a3381001dc24e6ff828326d0fe75ea8a09a89774880d362191deb6",
-   "lookPixels": 152
+   "rgbaSha256": "46c8850f476ed976cdc615eae54fb1ad5181fda3bfd09c947b9222617afefe4d",
+   "fileSha256": "3973b34bf5aa5262311a8408a7f740b01bd5032ceec57a53f84b193823831278",
+   "lookPixels": 327
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_plank_skiff_hauled_s.png",
-   "rgbaSha256": "cd36e364ad12359b41fffee5dc671d2b639107a6397da4d2cdb5458dfdb4f21e",
-   "fileSha256": "ddbe5832642d99b91202ac0e26f2e0d147621a9b7ea7ff21ce52ca81f8e0da0a",
-   "lookPixels": 116
+   "rgbaSha256": "c92d51b925ed78c88ee24eb7eb35a2882fada9078a47fca4d5ac4e9b3729eecd",
+   "fileSha256": "95f2579575647640a88cf4dc8140c0a018e8bd6d02384759bd19f88163d729bf",
+   "lookPixels": 404
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_plank_skiff_hauled_w.png",
-   "rgbaSha256": "3f23d7a59b02149d18c6acbbdf04eaff1a549afc8e77608536017456dc93683a",
-   "fileSha256": "588b9cbbe3546ecc9747f31ca70e66ecabce85de5be21e0f4065a8b528e73a27",
-   "lookPixels": 158
+   "rgbaSha256": "01b655ec31ffed8f6b709a0c4093769e5673413108bdd08c58ffd204f680ce8f",
+   "fileSha256": "6a5fcc609eed1fbfbdc668783fbe95b81fadd317d3080ebbeab953621c701152",
+   "lookPixels": 350
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_alu_skiff_moored_n.png",
-   "rgbaSha256": "6237f448d07ac17299f362fd49a5dcb8b3f1e02dcca492f0c1845569d9818ae4",
-   "fileSha256": "c0ab25115bfa2f0691507e0d15e5f0fa3229efa76ab55384999840cc78496524",
-   "lookPixels": 473,
+   "rgbaSha256": "80904683f423d332dd925e78fbe98d536111226a621b1b16426cbb2bd1ef30b5",
+   "fileSha256": "10b337c1fc49919d5ade1b2b7f0d211f57529bd18b5bd81ab993711066f0de3f",
+   "lookPixels": 976,
    "maskedUnderWater": 124
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_alu_skiff_moored_e.png",
-   "rgbaSha256": "9b280cfde2a35dc5315c8e377cffbaa8f5726ed4117f0a27824e150aa6b3ea38",
-   "fileSha256": "650a3b55c1d3297792fbd08bbdf22a1801934629c6ae9188e558345302089f15",
-   "lookPixels": 425,
+   "rgbaSha256": "66dad29b2f6ac22cf941eb0e1dc41f8cb78f03ae0f30258e63d6d7db7c587739",
+   "fileSha256": "40dade2f84c59c3f82c0c96e2c8a27e34a039b41bb6c2e4e4a4972254dd070ab",
+   "lookPixels": 717,
    "maskedUnderWater": 204
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_alu_skiff_moored_s.png",
-   "rgbaSha256": "68d96d88bcea47331428df4cb37ff94817f9ce743e8811ac93424db790f7322d",
-   "fileSha256": "2cff7669cb4b17a7dddee4b22675ec9aa7cefab0cae275194d569df6e3852545",
-   "lookPixels": 559,
-   "maskedUnderWater": 6
+   "rgbaSha256": "e0a25d9056aab578416345b83f789a9f87f678ed76576b2410c25060f48b92bb",
+   "fileSha256": "9d8cf3bce3b2dc3c03814c8ce7436cd777940ec936fb6b4f65b03846d053ea03",
+   "lookPixels": 1091,
+   "maskedUnderWater": 4
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_alu_skiff_moored_w.png",
-   "rgbaSha256": "5da10decc24256f5876b7ffd85b41bcd75e0a12760f851666969b454f0765f18",
-   "fileSha256": "921e942aa0d184066c1057f9f26d922bac8aca085c6353762c6fe444f8f5db7e",
-   "lookPixels": 358,
+   "rgbaSha256": "88ac295c8dcad6a030fcb1523226de10bb44aa564383f7a7655194109e4af57c",
+   "fileSha256": "3991250f38003052bd8e394a87d951933777dd51bd7a3e570a749ef31693ed53",
+   "lookPixels": 506,
    "maskedUnderWater": 204
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_alu_skiff_hauled_n.png",
-   "rgbaSha256": "1503d20b66ce1837c533a0eed5bddc64cd6beb2062de232fb248dc0b83077498",
-   "fileSha256": "acc343b046d44e823cf884163afd010577708f057bb24ce744d947a8c5ad6254",
-   "lookPixels": 625
+   "rgbaSha256": "69d2ac4b5d7163baeccde78a687277b1c573cf7e31e24e1c6d419e6660298585",
+   "fileSha256": "47dcb5f782b4443b2ef50d498662ca8424cd29930fc4d68d3452cce032a72a68",
+   "lookPixels": 1229
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_alu_skiff_hauled_e.png",
-   "rgbaSha256": "9751f9ab66d609012d40b5f5ddf986d41bdbd1fc775b9439c6311e79551a1dca",
-   "fileSha256": "ebff0b8f7469b9a0c7283e543a8d40349ae67f4f1893ec1ad848f2b03648a737",
-   "lookPixels": 753
+   "rgbaSha256": "031010951bdb8885d884e3bcb7f3eda5b156e65fe51d4a572a51f1903a2c7fb7",
+   "fileSha256": "dd668976d529bada5fb379d4c3f43dba6866eb38268d096c2086b6ee3ae930f4",
+   "lookPixels": 1403
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_alu_skiff_hauled_s.png",
-   "rgbaSha256": "e4f61b165d43bb2c5eea4367c925c67646870336e09ff23ee2e4a4bcb200d140",
-   "fileSha256": "81c570fe82de31ec3bf916836d3ac5572a658f638fe594cc0fa943be34bc6bd7",
-   "lookPixels": 740
+   "rgbaSha256": "0793cf649685c08a11be68f950888674687a51b980e795e6fc707b95cdb253f0",
+   "fileSha256": "38bd1cb423b1887e2ef7c48cb84c82e35f79b42341ed9c845f81cc9e1fe4a12f",
+   "lookPixels": 1627
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_alu_skiff_hauled_w.png",
-   "rgbaSha256": "2d884ab124d34a201380f7bb24830a7ac53422593411b3e5666faf553b75ad40",
-   "fileSha256": "781219bd3ad860126f8c0d733a9597fce052f1da2683289bd881c7b493b98b71",
-   "lookPixels": 778
+   "rgbaSha256": "8b657c3e71008f565b2cd2de7599f0fce1c5f4b6da5f467b28fcc3af0bafaa33",
+   "fileSha256": "c6738eba69a0f93c7ff34d072289a5704c0fd1c185eb70378eb96199930d3c92",
+   "lookPixels": 1371
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_work_skiff_moored_n.png",
-   "rgbaSha256": "5def8a71897c9f8d73be2a449dd216f98b758f69cba3540b783f6bcf0eb2a79e",
-   "fileSha256": "dc68d7a1392ff58c3a0e265999c59ac63885613ea0d92b05f8a8c5f19a3a678c",
-   "lookPixels": 456,
+   "rgbaSha256": "05fad5737e59a7dfff3eb529f85af5dae1ad1d16102bb141f1b77e287a7b3155",
+   "fileSha256": "993808d57650d0da3b29cf3e1a4504b0262aba3ca9ba554c54495b543d5600fc",
+   "lookPixels": 1050,
    "maskedUnderWater": 174
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_work_skiff_moored_e.png",
-   "rgbaSha256": "cf867b15e78bb495f2202ea4d1958f3405d2c8fdf3191cde09c18c00ba5fef42",
-   "fileSha256": "a83fa58198735cb8e75833fb6bb2a9aa63f96dcb468ac68d6e30c6fda6d2be7b",
-   "lookPixels": 441,
+   "rgbaSha256": "0c5c6af69edfe30343a97cd857083752f62b22407dd7def65f6dd30a978a48f7",
+   "fileSha256": "4e5dbcbe3e71ed08ee902a17dbb1b39a8dae46a290964965c06f470eb98a1ad0",
+   "lookPixels": 669,
    "maskedUnderWater": 284
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_work_skiff_moored_s.png",
-   "rgbaSha256": "24990e555140091c2a4e5fe8ee773dc6f5d6d128d69bddc7ab63a3efbf47b6fc",
-   "fileSha256": "1a99cc30c8a49a4ab1a1b15332ebd54124bc65c934c35f4e573d26fa82d9dd54",
-   "lookPixels": 533,
-   "maskedUnderWater": 12
+   "rgbaSha256": "4680b0eb0ee28065a65e1d315e148159ce69114ab8f5b29e56b76c329cd85c7c",
+   "fileSha256": "bb428fa5c9aa91a49991d458aef3656a4e66c2a13710ddb5ace50ccf4c7d7eba",
+   "lookPixels": 1640,
+   "maskedUnderWater": 10
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_work_skiff_moored_w.png",
-   "rgbaSha256": "e856e25cd89c63467b51daea32b481bb2fb307c42e69e1c95b49e776c9d9217a",
-   "fileSha256": "3d05a701d4a3abc15912986cf83abfc10bf1455e54506146e1f70d7506e82254",
-   "lookPixels": 397,
+   "rgbaSha256": "3905a6c693b9e031fa1c0f4459711050b587dec01563939c45e656795046089d",
+   "fileSha256": "138138d59cb8a40200d1293d2b0c836ff7792c59617f954301e4639772847193",
+   "lookPixels": 621,
    "maskedUnderWater": 284
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_work_skiff_hauled_n.png",
-   "rgbaSha256": "4ac02b247fc721972e76a9dbd2ab52888ae65393c001f9339e5f8ea4c244f425",
-   "fileSha256": "c7b98beb08c83eb5bb871580de948aa7073b79fedd1b8d46da53fda087db9261",
-   "lookPixels": 448
+   "rgbaSha256": "799e83ea1595e779bde39f445ac804bf5a551e63da55ee4500e2dbb5860872cc",
+   "fileSha256": "cc9ff84b3b10846133c6d09961a33290aaa11bc9f4eeaa34b3295809b7361ac5",
+   "lookPixels": 1072
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_work_skiff_hauled_e.png",
-   "rgbaSha256": "dc50422d451442d2c2637a7e67ed46953ef36deb1106905ce55da942a726492a",
-   "fileSha256": "61c8feedd44f397daef29b57249c6c3b846deafaeb622f6b4247c78c46aa3ff3",
-   "lookPixels": 525
+   "rgbaSha256": "59d96deac5d2a330e873d34c821d2132f35f9f3cf2a41396ed65dfbc1845aa11",
+   "fileSha256": "fbf327821327afcc7faa23b822611e2a692ad806f844059177beb21615c6f185",
+   "lookPixels": 734
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_work_skiff_hauled_s.png",
-   "rgbaSha256": "8c1624aa0106ee7bde4762c40ddef2af1cceb85c6e0e2b995c412d48ece78751",
-   "fileSha256": "10fbdcdb34d1631f595fbb60021a546a10b06b880fc9330edab0c14a38042a08",
-   "lookPixels": 616
+   "rgbaSha256": "8517ff7f8243e7f5ac3cb1fe6ec1ab696684803ce4b79f330d7b799a8367a8ae",
+   "fileSha256": "e97f60055e750629d8ba854bc1c046844661e4ec2ba705c04760a78c23b4a697",
+   "lookPixels": 1632
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_work_skiff_hauled_w.png",
-   "rgbaSha256": "d4cc000ab5c9ded713aa4c4695ff80e7f3775da120393da2493f29ff88f3e59a",
-   "fileSha256": "ee3abd32ec0b71fe16eb689fb8bfee5af2757ceb2176f7afd23cecb009757339",
-   "lookPixels": 436
+   "rgbaSha256": "6d46f3445a4e565121e5acca4546eca25aa1b15a4048e6c81c2f46a6ca44867e",
+   "fileSha256": "92e7e58939f78f830ef9b020f83e6730b7ce310a7e661c5df1bbbd8e198d45a0",
+   "lookPixels": 746
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Bluff/nmc_bluff_rock_a.png",
-   "rgbaSha256": "8bd97fbccf02957c32350c8d2aa919f89e8b5b123785900933dc9f232d87f3af",
-   "fileSha256": "2653e0402cf9fd357bce5a04ec845cbfb9c94de601046600b273ba67f5b7941e",
-   "lookPixels": 1156
+   "rgbaSha256": "2102dfa809392e2fa4e9275ded808c3b728005d0c5f2de9df833235043c3c495",
+   "fileSha256": "008b25062e7d79a6d733c3aa76fe11f1c2fc10c78e6c73ebda4a43b6fe7d84b0",
+   "lookPixels": 1433
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Bluff/nmc_bluff_rock_b.png",
-   "rgbaSha256": "41ddd35e5dde91ef7a62497799fd7eace2f9794f95559a0ecc633d0e7eeef0a4",
-   "fileSha256": "1196b104190a6a8e59076705a38b2d8a78a29ca2b64f78edfa7b80b47137a3c8",
-   "lookPixels": 631
+   "rgbaSha256": "6c5656f5085c4a64eaa009cca38a422e9ec555739e4b163783ac050ed46ed2c1",
+   "fileSha256": "502cd99d402f811f584645df19d81bc5e73887b76a8d82fa5c4eaffb9f358141",
+   "lookPixels": 767
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Bluff/nmc_bluff_rock_c.png",
-   "rgbaSha256": "fff991858245a0bb0f11853c75a6334c3ea29429ad65066e6f7ae8284c463dfd",
-   "fileSha256": "678af39c51ee9160235f34974d324c53608952280c2533a778ce8fb57639992b",
-   "lookPixels": 424
+   "rgbaSha256": "52c0639f5649fbd432ce94ce9cec2a8bb5d63019d875a5d9a9490136eb117a02",
+   "fileSha256": "2181d9a91e50025be5fdc4782f7ddf2a46e2182b38e3eb06e80a96d3b199377b",
+   "lookPixels": 543
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Bluff/nmc_bluff_rock_d.png",
-   "rgbaSha256": "d1bd4bee263e3280fdb5a6fc2205e4ae0505acdb11144403b213e6479ff7dd8b",
-   "fileSha256": "4b60cd7fe0062cf643b91aa83e379757e3b472320afa05bbd810eb89a8ee7119",
-   "lookPixels": 178
+   "rgbaSha256": "2497328db59bbc373900b02711b4ac29211618b32f64bc55f292955eaab033b9",
+   "fileSha256": "001260828ed396f18814f012fe27c8282c93311365060c48df4a509bf361b5d6",
+   "lookPixels": 183
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Bluff/nmc_bluff_rock_e.png",
-   "rgbaSha256": "eaf23d01725c1b3682b0a66f2284d939458d497dd781a463b943477f0cb191d0",
-   "fileSha256": "95c252c873840191f91ffce4f78f8b9c22d2bbcaca1047c8b0635e9a1376c18f",
-   "lookPixels": 352
+   "rgbaSha256": "f154278d3c4c538a09901d61962584a2d1e40921d0263b38fe8cf40cbd6d2dac",
+   "fileSha256": "24dcda39c80d70a27ae01966dbe8bbe03570b6e604a5d1ebb49b53d460a1883b",
+   "lookPixels": 442
   },
   {
    "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Bluff/nmc_bluff_stair_face.png",
-   "rgbaSha256": "59ec2caa36273fa745b953c5319614481316eed3a86f9aed96f45c4d679a170d",
-   "fileSha256": "f8feb51f08065b4de6ec854d57564c18b084253a177c4c9b706367dc1cb68985",
-   "lookPixels": 1054
-  },
-  {
-   "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Falls/nmc_the_falls_water_f0.png",
-   "rgbaSha256": "91f34ef9861f3852532c636be57e083dd4e185e669d7d5095c0529447d62a195",
-   "fileSha256": "fba303a3b8f02e6e897a76670c76f58d71046c4a1c3baa8bde32eb1d095bd89e"
-  },
-  {
-   "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Falls/nmc_the_falls_water_f1.png",
-   "rgbaSha256": "d826a6943e5cef038c4153412330ca3ef7b376a2d87b4e78c287ee98b5fe28b8",
-   "fileSha256": "6e4887babcaeac1171cd566df7dd453a95a73c149d00925a43f77b36efa742f4"
-  },
-  {
-   "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Falls/nmc_the_falls_water_f2.png",
-   "rgbaSha256": "12d184aeb329fbe36a87c13be5524b9e5eec6813f652e289ef1f1cc694c911b9",
-   "fileSha256": "4ee4e75d50a87ffcdaf725a8a988b8aaab6e8177d615419132deee64a5fa9f1b"
-  },
-  {
-   "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Falls/nmc_the_falls_water_f3.png",
-   "rgbaSha256": "578dbaaa8d379c0dec471e10d19dec55f080619a6082531dcb704472db8e357e",
-   "fileSha256": "87583915a7c4fdfe4243da458b086ef6405d48b67680c6aee226950c7b970ec7"
-  },
-  {
-   "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Falls/nmc_the_falls_water_f4.png",
-   "rgbaSha256": "02bb48c8d7e73a169246fd3e6350e3e068866944503bf4fa8493986adae35def",
-   "fileSha256": "307add5967910b61fc26b7d77814daf38f1146d20dbd295281fbd525dd1678de"
-  },
-  {
-   "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Falls/nmc_the_falls_water_f5.png",
-   "rgbaSha256": "abac532c0361d660772d2e9dd52d8343f25f3ddbd289cc6859266926d6c0784d",
-   "fileSha256": "7707124a45eade210641057383ca8b318b9aa4bda4b18d03ef64eefe9d7df116"
-  },
-  {
-   "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Falls/nmc_the_falls_water_f6.png",
-   "rgbaSha256": "a707a1c89077762a67dbc2ae68bb5206a9d37711379b227ebe35f71e6d43432f",
-   "fileSha256": "51aa5b38aa5d739ac53b1fd55460e206075e2e5fcf98c01400c9a7d73f52bb05"
-  },
-  {
-   "path": "Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Falls/nmc_the_falls_water_f7.png",
-   "rgbaSha256": "2698bb4da78e67eeadd1eabda4b5a884a02ea7642e40193fa922feae71b1435a",
-   "fileSha256": "3b4ff8cdaafa04b7a0b0dec9103d28dc3316a9643aebb50c59b6da49f806084b"
+   "rgbaSha256": "1c8f39f534013dae9c8cd402ae4ce9e8eb6ece19e3b0f3dfa065b844126d7a71",
+   "fileSha256": "dd731954377d06f8f507863a0bf0ab46b54d47eebe5031122aab77b3bdd3c526",
+   "lookPixels": 1706
   }
  ]
 }
