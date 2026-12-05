@@ -13,7 +13,7 @@ namespace HiddenHarbours.Tests.RigBaking
     /// The South Shore and Shore Lane key scenes' pieces as baked by <c>docs/art/rigs/nmc-shore-kit/bake.cjs</c>:
     /// every row of the two records has a picture or is named as a boat or vehicle rig's, each picture is the pinned
     /// PNG with its pivot inside it, at 32 px a metre and point filtered, each has its gameplay sidecar, each house
-    /// has its night overlay, and no silhouette edge carries a retired outline colour. The pins are the plain tables
+    /// has a night picture that is window glass only, and no silhouette edge carries a retired outline colour. The pins are the plain tables
     /// under <c>nmc-shore-kit/pins/</c>, written by the bake. File reads and one image decode per sprite: no rig host.
     /// </summary>
     public class NmcShoreKitBakeTests
@@ -25,6 +25,9 @@ namespace HiddenHarbours.Tests.RigBaking
         const int SouthShoreRows = 66, ShoreLaneRows = 40, RowsOtherRigsDraw = 5, Residences = 9;
 
         /// <summary>The outline colours the look rules retired: the old rig keyline and the set-pieces kit's.</summary>
+        /// <summary>The night picture's whole palette: window glass in three flat warm steps (bake.cjs WARM_GLASS).</summary>
+        static readonly Color32[] WarmGlass = { new Color32(214, 146, 66, 255), new Color32(244, 184, 92, 255), new Color32(255, 214, 128, 255) };
+
         static readonly Color32[] RetiredOutlines = { new Color32(0x1a, 0x1c, 0x22, 255), new Color32(0x10, 0x1d, 0x21, 255) };
 
         sealed class Pin
@@ -130,6 +133,7 @@ namespace HiddenHarbours.Tests.RigBaking
                     Assert.That(text, Does.Contain(key), s.Sprite + " sidecar lacks " + key);
                 Assert.That(Regex.Matches(text, "\"castsShadows\": true").Count, Is.EqualTo(s.Lights), s.Sprite + ": every light casts shadows");
                 Assert.That(text, Does.Not.Contain("\"castsShadows\": false"));
+                Assert.That(Regex.Matches(text, "\"lampType\": \"(incandescent|fire)\"").Count, Is.EqualTo(s.Lights), s.Sprite + ": every light names its lamp type");
                 Assert.That(Regex.IsMatch(text, "\\bpails?\\b", RegexOptions.IgnoreCase), Is.False, s.Sprite + ": the word is bucket");
             }
         }
@@ -163,10 +167,22 @@ namespace HiddenHarbours.Tests.RigBaking
                 Assert.That(BigEndian(png, 16), Is.EqualTo(s.W), s.Sprite + " night overlay width");
                 Assert.That(BigEndian(png, 20), Is.EqualTo(s.H), s.Sprite + " night overlay height");
                 Assert.That(Sha256Hex(png), Is.EqualTo(s.NightSha), s.Sprite + " night overlay");
+                var tex = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+                try
+                {
+                    Assert.That(tex.LoadImage(png), s.Sprite + " night picture decodes");
+                    int offPalette = tex.GetPixels32().Count(c => c.a != 0 && !WarmGlass.Any(g => g.r == c.r && g.g == c.g && g.b == c.b && c.a == 255));
+                    Assert.That(offPalette, Is.Zero, s.Sprite + " night picture holds something other than flat warm window glass");
+                }
+                finally { UnityEngine.Object.DestroyImmediate(tex); }
             }
             var lamp = sprites.Single(s => s.Piece == "lampPost");
             Assert.That(lamp.Lights, Is.EqualTo(1), "the lantern post carries one light");
-            Assert.That(lamp.NightSha, Is.Not.EqualTo("-"), "the lantern post has a lit overlay");
+            // the placed scene hangs a glow child on the lantern posts, gate piers and fire ring, so those keep a lantern-glass or
+            // flame picture until the placing step is run without them (bake.cjs GLOW_KEPT); nothing else but a building has one
+            var keptForThePlacedScene = new[] { "lampPost", "gatePiers", "fireRing" };
+            Assert.That(sprites.Where(s => !s.Residence && s.Piece != "gardenShed" && !keptForThePlacedScene.Contains(s.Piece)).All(s => s.NightSha == "-"),
+                "only buildings with windows, and the pieces the placed scene glows, have a night picture");
             if (read == 0) Assert.Ignore("the overlays are LFS pointers in this checkout; the sidecar half of this test ran");
         }
 
