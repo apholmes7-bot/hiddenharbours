@@ -38,6 +38,11 @@ const STEPS = { pts: [[2, 13], [-1, 1], [-1, -11]], zs: [0.59, 0.06, -1.61] };
 /* the fourth lot's cottage is the first design turned east for west and painted (step 1's recommended answer to Q8, which stands) */
 const TURNED = new Set(['structure.cmb_resort_cottage_4']);
 /* record piece -> the kind that draws it, its sprite's name, its options (or one sprite per state) */
+/* each piece's era (the owner's round 7, 2026-12-05: signs and lamps follow the building's own age and look): the lodge is the resort's
+   newer main building, and its gate sign and path lamps are new with it, so they are contemporary, with LED lamps; the guest cottages are
+   old island summer cottages, rustic, a warm lamp at each door. Written into the sidecar of every building and every piece with a lamp
+   or a board; the bake stops if a lamp does not fit its piece's era. */
+const ERA = { cmbLodge: 'contemporary', cmbGateSign: 'contemporary', cmbPathLamp: 'contemporary', cmbCottage: 'rustic' };
 const PIECES = {
   resortLodge: { kind: 'cmbLodge', name: () => 'Lodge', building: true },
   guestCottage: { kind: 'cmbCottage', building: true, opts: (r) => Object.assign({ design: String(r.options['cmb.design'] || 'a') }, TURNED.has(r.id) ? { turned: 1 } : {}), name: (o) => 'Cottage_' + o.design + (o.turned ? 'Turned' : '') },
@@ -195,7 +200,7 @@ function sidecar(ctx, sp, pic, onHost) {
     sprite: { file: sp.name + '.png', w: f.w, h: f.h, pivotPx: [f.px, f.py], pivotUnity: [+(f.px / f.w).toFixed(6), +((f.h - f.py) / f.h).toFixed(6)], ppu: PPU, dir: sp.dir, glow: f.night ? sp.name + '_glow.png' : null },
     size: d.dims, bounds: bb, foot: [0, 0], footprint: sp.kind === 'cmbGateSign' ? [cols[0].pts[0][0], cols[0].pts[1][0], -0.45, 0.35] : K.foot, layer: sp.flat ? 'ground' : 'raised', walk: sp.flat ? 'deck' : cols.length ? 'solid' : 'open', mount: first.standsOn || 'ground', colliders: cols, decks: dk,
     sort: { southEdgeM: r3(south), pivotYOffsetUnits: r3(south * SE), note: sp.flat ? 'A deck on the ground: it sorts under anything standing on or beside it (layer ground).' : sp.kind === 'cmbUmbrella' ? 'Stands in its table (the same point): sorts just in front of the table so the canopy draws over it.' : 'YSortSprite.SortPivotYOffset: the foot of its southmost solid edge, in the piece’s own frame before its facing. A row with its own SortY in the record overrides this.' },
-    stations, options: sp.options, map: sp.map, boards, fronts,
+    stations, options: sp.options, map: sp.map, boards, fronts, era: LK.eraFor(ERA[sp.kind], sp, lights, boards),
     light: { emitters: [...new Set(d.EM.filter(Boolean).map(n => n.split(':')[0]))], when: lights.length || f.night ? 'dusk to dawn (the game’s lamp rule)' : 'none', lights } };
   if (sp.building) { const wins = new Set(d.EM.filter(n => /^win/.test(n || ''))).size; side.building = { door: d.door ? { at: [r3(d.door.e), r3(d.door.n), r3(d.door.z)], facing: d.door.facing, px: toPx(d.door.e, d.door.n, d.door.z) } : null, glowingWindows: wins,
     storeys: first.options['cmb.storeys'] || null, kitchen: first.options['cmb.kitchen'] || null, bathroom: first.options['cmb.bathroom'] || null, design: sp.options.design || null, turned: !!sp.options.turned,

@@ -87,12 +87,19 @@ const missing = LIST.filter(([, ks]) => !ks.every(k => names.has(k))).map(([l]) 
 const front = lodge.fronts.some(q => q.id === 'diningFront') && lodge.boards.some(b => b.words === 'DINING ROOM'), nights = done.filter(q => q.sp.building).every(q => q.f.night);
 row(!missing.length && front && nights, 'group-b', LIST.length + ' items of the handoff’s Group B list each have their pictures; the dining room and bar front is drawn on the lodge; every building has its night picture' + (missing.length ? '; missing: ' + missing.join(', ') : ''));
 
-// 9. lamp kinds (the owner's rulings of 2026-12-05, rounds 5 and 6): every lamp names its kind and that kind's colour. The cottages' porch
-//    lamps, the door lanterns and the verandah's lights are incandescent; the path lamps and the signs' goosenecks are new LED fittings.
+// 9. lamp kinds (the owner's rulings of 2026-12-05, rounds 5 to 7): every lamp names its kind and that kind's colour, and follows its
+//    building's era. The cottages are rustic: their porch and door lamps are incandescent. The lodge, its gate sign and the path lamps are
+//    contemporary: every lamp on them is LED, the lodge's door lanterns and verandah lights included.
 { const LKc = require('../../cmb-marina-kit/lib/lampKinds.cjs'), byKind = {}; let ok = true;
   for (const q of done) for (const l of ((side(q.sp.name).light || {}).lights || [])) { ok = ok && LKc.KINDS[l.lampKind] === l.colour; (byKind[l.lampKind] = byKind[l.lampKind] || new Set()).add(q.sp.name.replace('CmbResort_', '')); }
   const names = Object.keys(byKind).sort();
-  ok = ok && names.join() === 'LED,incandescent' && byKind.LED.has('PathLamp') && byKind.LED.has('GateSign') && !byKind.incandescent.has('PathLamp') && byKind.incandescent.has('Cottage_b');
+  ok = ok && names.join() === 'LED,incandescent' && byKind.LED.has('PathLamp') && byKind.LED.has('GateSign') && byKind.LED.has('Lodge') && [...byKind.incandescent].every(n => /^Cottage_/.test(n)) && byKind.incandescent.has('Cottage_b');
   row(ok, 'lamp-kinds', names.map(k => k + ' (' + LKc.KINDS[k] + '): ' + [...byKind[k]].join(', ')).join('; ')); }
+// eras (round 7): every building, and every piece with a lamp or a board, records its era: the lodge, the gate sign and the path lamps
+// contemporary, the cottages rustic; no other sidecar names one
+{ const want = (q) => /^cmbCottage$/.test(q.sp.kind) ? 'rustic' : 'contemporary', wrong = [], got = {};
+  for (const q of done) { const sc = side(q.sp.name), needs = q.sp.building || ((sc.light || {}).lights || []).length || (sc.boards || []).length;
+    if (needs ? sc.era !== want(q) : sc.era !== undefined) wrong.push(q.sp.name); else if (needs) (got[sc.era] = got[sc.era] || []).push(q.sp.name.replace('CmbResort_', '')); }
+  row(!wrong.length && got.rustic && got.contemporary, 'eras', Object.keys(got).sort().map(k => k + ': ' + got[k].join(', ')).join('; ') + (wrong.length ? '; wrong: ' + wrong.join(', ') : '')); }
 console.log('RESULT  ' + (n - bad) + ' / ' + n + ' passed' + (bad ? ', ' + bad + ' FAILED' : ''));
 process.exitCode = bad ? 1 : 0;

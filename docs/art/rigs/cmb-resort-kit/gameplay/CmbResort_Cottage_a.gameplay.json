@@ -118,6 +118,7 @@
  "map": null,
  "boards": [],
  "fronts": [],
+ "era": "rustic",
  "light": {
   "emitters": [
    "win",

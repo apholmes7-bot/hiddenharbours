@@ -76,9 +76,10 @@
     roofC(C, [e1 + oh, n0 - oh, zo], [e1 + oh, n1 + oh, zo], [er, n1 + oh, zr], [er, n0 - oh, zr], mat); return zr; }
   const win11 = (C, Wf, h, o) => sash(C, Wf, h, Object.assign({ lites: [1, 1] }, o || {}));          // one over one: a meeting rail, no cross
   /* a door lantern on a wall frame at u, the Shore Lane door's (shoreLaneLib doorX) */
-  function lantern(C, M, u, z) { fbox(C, M, u - 0.03, u + 0.03, z + 0.24, z + 0.3, 0, 0.14, 'iron', { tag: 'lantern.arm' });
+  /* a wall lantern by a door: incandescent, warm, on the old cottages; the lodge's are LED (the owner's round 7: lamps follow the building's era) */
+  function lantern(C, M, u, z, kind) { fbox(C, M, u - 0.03, u + 0.03, z + 0.24, z + 0.3, 0, 0.14, 'iron', { tag: 'lantern.arm' });
     fbox(C, M, u - 0.075, u + 0.075, z, z + 0.24, 0.05, 0.2, 'iron', { tag: 'lantern', em: 'glow:cream' }); fbox(C, M, u - 0.095, u + 0.095, z + 0.24, z + 0.29, 0.03, 0.22, 'iron', { tag: 'lantern.cap' });
-    const p = M(u, z + 0.1, 0.3); lamp(C, p[0], p[1], p[2], '#ffc774', 0.5, 4.2); kindLast(C, 'incandescent'); }
+    const p = M(u, z + 0.1, 0.3); lamp(C, p[0], p[1], p[2], '#ffc774', 0.5, 4.2); kindLast(C, kind || 'incandescent'); }
   function chimney(C, e, n, z0, z1) { box(C, e - 0.45, e + 0.45, n - 0.35, n + 0.35, z0, z1, 'brick', { tag: 'chimney', tex: TEX.brick, s: { mat: 'brick', tex: TEX.brick } });
     box(C, e - 0.52, e + 0.52, n - 0.42, n + 0.42, z1, z1 + 0.1, 'conc', { tag: 'chimney.cap' }); box(C, e - 0.12, e + 0.12, n - 0.12, n + 0.12, z1 + 0.1, z1 + 0.32, 'terra', { tag: 'chimney.pot' }); }
   /* the bathroom's soil stack and the kitchen's hood vent through a roof: what an exterior shows of the rooms the record lists */
@@ -139,7 +140,7 @@
     const gEnd = southWall(C, -cg, cg, n0, peak, { mat: 'shingleG', tex: TEX.shingle, z0: eave - HEAD, holes: AG, outline: [[0, eave - HEAD], [2 * cg, eave - HEAD], [cg, peak - HEAD]] });
     for (const h of AG) win11(C, gEnd, h);
     MP.lib.glassDoor ? MP.lib.glassDoor(C, front, DOOR, { leaves: 2 }) : doorX(C, front, DOOR, { french: true, mat: 'navy' });
-    lantern(C, front.M, 30.05, fz + 1.75); lantern(C, front.M, 33.95, fz + 1.75);
+    lantern(C, front.M, 30.05, fz + 1.75, 'LED'); lantern(C, front.M, 33.95, fz + 1.75, 'LED');
     for (const sg of [-1, 1]) sideWall(C, n0, n1, sg > 0 ? e1 : e0, eave, sg, { mat: 'shingleG', tex: TEX.shingle, z0: fz, outline: gableOutline(n1 - n0, fz, eave, (n1 - n0) / 2, eave + (n1 - n0) / 2 * p) });
     northWall(C, e0, e1, n1, eave, { mat: 'shingleG', tex: TEX.shingle, z0: fz });
     // trim stops a hand under the roof: the overhang falls away from the wall's head, and a board standing to the eave would poke through it
@@ -166,7 +167,7 @@
     rail(C, [-16, nv + 0.15], [e1, nv + 0.15], fz, { gaps: [[16 - 2.6, 16 + 2.6]] }); rail(C, [e1 - 0.15, nv + 0.15], [e1 - 0.15, n0], fz);
     roofQ(C, [e1 + 0.3, nv - 0.3, vz - 0.12], [e0 - 0.3, nv - 0.3, vz - 0.12], [e0 - 0.3, n0, vw], [e1 + 0.3, n0, vw], 'roofA', { tag: 'roof.verandah', tex: TEX.rib });
     box(C, e0 - 0.3, e1 + 0.3, nv - 0.36, nv - 0.28, vz - 0.3, vz - 0.1, 'trimW', { tag: 'trim.fascia' });
-    for (const e of [-10, -1.5, 1.5, 10, 22]) { box(C, e - 0.1, e + 0.1, -9.6, -9.4, vz - 0.12, vz + 0.1, 'cream', { tag: 'verandah.light', em: 'glow:cream' }); lamp(C, e, -9.5, vz - 0.1, '#ffd9a0', 0.5, 4.5); kindLast(C, 'incandescent'); }
+    for (const e of [-10, -1.5, 1.5, 10, 22]) { box(C, e - 0.1, e + 0.1, -9.6, -9.4, vz - 0.12, vz + 0.1, 'cream', { tag: 'verandah.light', em: 'glow:cream' }); lamp(C, e, -9.5, vz - 0.1, '#ffd9a0', 0.5, 4.5); kindLast(C, 'LED'); }
     // the steps and the entrance pediment over them, the name board on its frieze under two goosenecks
     for (let k = 0; k < 3; k++) box(C, -2.6, 2.6, nv - 0.4 * (k + 1), nv - 0.4 * k, 0, fz - 0.2 * k, 'deck', { tag: 'verandah.step', topTex: TEX.boardsE });
     for (const sg of [-1, 1]) box(C, sg * 2.6 - 0.08, sg * 2.6 + 0.08, nv - 1.2, nv, 0, fz + 0.1, 'trimW', { tag: 'verandah.cheek' });
