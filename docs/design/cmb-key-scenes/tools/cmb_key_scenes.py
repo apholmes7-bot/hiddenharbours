@@ -286,7 +286,7 @@ lot_row(a, 'lot.cmb_marina_office', 'building', 'marinaOffice', 'A', 'missing',
         extra={'holds': 'the office, a chandlery counter, washrooms and showers (the plan)', 'kitchen': 'staff microwave counter',
                'bathroom': 'toilets and showers', 'windows': 'marine: no cross frames'})
 sign_row(a, 'prop.cmb_marina_name_board', 'structure.cmb_marina_office', 'the front fascia, over the door', (196, -116.7), 3.4 + 3.2,
-         waiting='the marina’s name (none given)', name='the marina’s name board')
+         lettering='CUMBERLAND COVE MARINA', name='the marina’s name board')
 sign_row(a, 'prop.cmb_office_sign', 'structure.cmb_marina_office', 'beside the door', (192, -116.7), 3.4 + 2.3, lettering='OFFICE')
 sign_row(a, 'prop.cmb_chandlery_sign', 'structure.cmb_marina_office', 'over the shop window', (200.5, -116.7), 3.4 + 2.3, lettering='CHANDLERY')
 a.row('structure.cmb_marina_washrooms', 'building', 'washroomBlock', KIT['A'], (185.8, -120.5), 'A', 'missing', z=APRON_Z, dir_=4,
@@ -344,7 +344,7 @@ r.row('structure.cmb_resort_dining_front', 'setPiece', 'diningFront', KIT['B'], 
       host='structure.cmb_resort_lodge', anchor='the west wing, ground floor', dir_=4, name='the dining room and the bar’s front onto the terrace',
       size=[16, 0.6, 4], question='Q8')
 sign_row(r, 'prop.cmb_lodge_name_board', 'structure.cmb_resort_lodge', 'over the verandah steps', (225, -69.4), 6 + 4.2,
-         waiting='the resort’s name (none given)', group='B', name='the lodge’s name board')
+         lettering='THE CUMBERLAND INN', group='B', name='the lodge’s name board')
 sign_row(r, 'prop.cmb_dining_sign', 'structure.cmb_resort_lodge', 'over the dining room’s doors', (201, -69.6), 6 + 3.0,
          lettering='DINING ROOM', group='B')
 designs = ['a', 'b', 'c', 'a']
@@ -383,8 +383,8 @@ for k, (x, y, ux, uy) in enumerate(lampath):
           name='a resort path lamp: a low post with a lantern', size=[0.25, 0.25, 1.4])
     r.light(rid, (0, 0, 1.3), 4.0, intensity=0.55)
 r.row('prop.cmb_resort_gate_sign', 'setPiece', 'gateSign', KIT['B'], (238.5, 1.5), 'B', 'missing', dir_=0,
-      name='the resort’s sign at its gate on the road, on two posts with two lamps', size=[2.4, 0.4, 2.4],
-      waiting='the resort’s name (none given)', question='Q1')
+      name='the resort’s sign at its gate on the road, on two posts with two lamps', size=[3.5, 0.4, 2.4],
+      lettering='THE CUMBERLAND INN', question='Q1')
 r.light('prop.cmb_resort_gate_sign', (0, 0.3, 2.4), 3.0, intensity=0.6, preset='gooseneck')
 r.row('prop.cmb_resort_flagpole', 'setPiece', 'flagpole', KIT['A'], (190, -74), 'B', 'missing', z=6, dir_=4,
       name='a flagpole on the front lawn')   # the marina's flagpole picture (cmb-marina-kit), drawn new at the owner's word of 2026-12-05
@@ -398,11 +398,11 @@ lot_row(c, 'lot.cmb_clubhouse', 'building', 'clubhouse', 'C', 'missing',
         extra={'deck': 'east, over the 18th green', 'holds': 'the club room, the pro shop, the locker rooms', 'kitchen': 'a grill kitchen',
                'bathroom': 'locker rooms with toilets and showers'})
 sign_row(c, 'prop.cmb_club_name_board', 'structure.cmb_clubhouse', 'over the front door', (240, 52.8), 6 + 3.4,
-         waiting='the club’s name (none given)', group='C', name='the club’s name board')
+         lettering='CUMBERLAND LINKS', group='C', name='the club’s name board')
 sign_row(c, 'prop.cmb_pro_shop_sign', 'structure.cmb_clubhouse', 'over the pro shop’s door', (230, 52.8), 6 + 2.4,
          lettering='PRO SHOP', group='C')
 c.row('prop.cmb_club_gate_sign', 'setPiece', 'gateSign', KIT['C'], (226, 16), 'C', 'missing', dir_=4,
-      name='the club’s sign at its drive, on two posts with two lamps', size=[2.4, 0.4, 2.4], waiting='the club’s name (none given)', question='Q1')
+      name='the club’s sign at its drive, on two posts with two lamps', size=[2.74, 0.4, 2.4], lettering='CUMBERLAND LINKS', question='Q1')
 c.light('prop.cmb_club_gate_sign', (0, -0.3, 2.4), 3.0, intensity=0.6, preset='gooseneck')
 c.row('structure.cmb_cart_shed', 'building', 'cartShed', KIT['C'], (203, 60), 'C', 'missing', dir_=6, sort_y=57,
       name='the cart shed: an open-fronted shed for eight carts, its doors to the cart path', size=[12, 6],

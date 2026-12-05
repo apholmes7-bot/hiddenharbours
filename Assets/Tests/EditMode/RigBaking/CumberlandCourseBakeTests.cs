@@ -15,8 +15,8 @@ namespace HiddenHarbours.Tests.RigBaking
     /// the club's name board and the PRO SHOP board are drawn on the clubhouse, and each bunker points at its radius's sheet of
     /// eight lip pieces. Each picture is the pinned PNG with its pivot inside it, at 32 px a metre, point filtered and
     /// uncompressed. Each piece has its gameplay sidecar; the clubhouse has its night picture (<c>_glow</c>, window glass only)
-    /// and nothing else glows. Each sign board carries plain working words (PRO SHOP, a hole's number and par) or is blank,
-    /// waiting for the club's name. The golf carts are drawn at four facings. Each lip sheet's meta cuts its eight pieces. No
+    /// and nothing else glows. Each sign board carries plain working words (PRO SHOP, a hole's number and par) or the club's
+    /// name, CUMBERLAND LINKS. The golf carts are drawn at four facings. Each lip sheet's meta cuts its eight pieces. No
     /// silhouette edge carries a retired outline colour, and no pixel is half-transparent or a scattered dot.
     /// The pins are the plain tables under <c>cmb-course-kit/pins/</c>, written by the bake. File reads and one image decode
     /// per picture: no rig host. <c>cmb-course-kit/checks/check-kit.cjs</c> holds the same pins (and draws every picture
@@ -33,7 +33,7 @@ namespace HiddenHarbours.Tests.RigBaking
         static readonly Color32[] RetiredOutlines = { new Color32(0x1a, 0x1c, 0x22, 255), new Color32(0x10, 0x1d, 0x21, 255) };
 
         /// <summary>The words a board may carry: plain working words. The club has no name yet.</summary>
-        static bool WorkingWords(string w) => w == "PRO SHOP" || Regex.IsMatch(w, "^HOLE \\d+ PAR [345]$");
+        static bool WorkingWords(string w) => w == "PRO SHOP" || w == "CUMBERLAND LINKS" || Regex.IsMatch(w, "^HOLE \\d+ PAR [345]$");
 
         /// <summary>The rows drawn on the clubhouse rather than on a sprite of their own.</summary>
         static readonly string[] OnTheClubhouse = { "prop.cmb_club_name_board", "prop.cmb_pro_shop_sign" };
@@ -160,6 +160,7 @@ namespace HiddenHarbours.Tests.RigBaking
                 foreach (string key in new[] { "\"foot\"", "\"colliders\"", "\"decks\"", "\"sort\"", "\"walk\"", "\"layer\"", "\"sprite\"" })
                     Assert.That(text, Does.Contain(key), s.Sprite + " sidecar lacks " + key);
                 Assert.That(Regex.Matches(text, "\"castsShadows\": true").Count, Is.EqualTo(s.Lights), s.Sprite + ": every light casts shadows");
+                Assert.That(Regex.Matches(text, "\"lampKind\": \"(LED\",\\s*\"colour\": \"#f2f5ff|incandescent\",\\s*\"colour\": \"#ffc774)\"").Count, Is.EqualTo(s.Lights), s.Sprite + ": every lamp is a new LED fitting or an incandescent porch lamp, each in its kind's colour");
             }
         }
 
@@ -199,9 +200,9 @@ namespace HiddenHarbours.Tests.RigBaking
         }
 
         [Test]
-        public void SignBoards_CarryPlainWorkingWords_OrStandBlank_WaitingForAName()
+        public void SignBoards_CarryPlainWorkingWords_OrTheGivenName()
         {
-            int boards = 0, blank = 0;
+            int boards = 0, named = 0;
             foreach (var s in Pins())
             {
                 string side = Sidecar(s.Sprite);
@@ -211,11 +212,11 @@ namespace HiddenHarbours.Tests.RigBaking
                     bool lettered = m.Groups[1].Value != "null", waiting = m.Groups[3].Value != "null";
                     Assert.That(lettered ^ waiting, s.Sprite + ": a board is lettered or waits for a name, not both or neither");
                     if (lettered) Assert.That(WorkingWords(m.Groups[2].Value), s.Sprite + ": \"" + m.Groups[2].Value + "\" is not a plain working word");
-                    else blank++;
+                    if (m.Groups[2].Value == "CUMBERLAND LINKS") named++;
                 }
             }
             Assert.That(boards, Is.EqualTo(9), "the clubhouse's name board and PRO SHOP board, the gate sign's two faces, five hole boards");
-            Assert.That(blank, Is.EqualTo(3), "the clubhouse's name board and both faces of the gate sign stand blank until the owner names the club");
+            Assert.That(named, Is.EqualTo(3), "the clubhouse's name board and both faces of the gate sign carry the name the owner gave");
         }
 
         [Test]

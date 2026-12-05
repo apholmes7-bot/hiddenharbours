@@ -313,9 +313,9 @@
    ],
    "face": "S",
    "seen": true,
-   "words": null,
-   "waitingFor": "the resort’s name",
-   "lettering": "none: the board is drawn blank; the name goes on as a layer of its own over these corners once the owner gives it",
+   "words": "THE CUMBERLAND INN",
+   "waitingFor": null,
+   "lettering": "painted on the board in this sprite, one art pixel a pixel",
    "cornersM": [
     [
      -2.25,
@@ -475,6 +475,7 @@
      977.6,
      590.667
     ],
+    "lampKind": "incandescent",
     "colour": "#ffc774",
     "intensity": 0.5,
     "reachM": 4.2,
@@ -491,6 +492,7 @@
      1102.4,
      590.667
     ],
+    "lampKind": "incandescent",
     "colour": "#ffc774",
     "intensity": 0.5,
     "reachM": 4.2,
@@ -507,7 +509,8 @@
      720,
      585.198
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "incandescent",
+    "colour": "#ffc774",
     "intensity": 0.5,
     "reachM": 4.5,
     "when": "night",
@@ -523,7 +526,8 @@
      992,
      585.198
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "incandescent",
+    "colour": "#ffc774",
     "intensity": 0.5,
     "reachM": 4.5,
     "when": "night",
@@ -539,7 +543,8 @@
      1088,
      585.198
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "incandescent",
+    "colour": "#ffc774",
     "intensity": 0.5,
     "reachM": 4.5,
     "when": "night",
@@ -555,7 +560,8 @@
      1360,
      585.198
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "incandescent",
+    "colour": "#ffc774",
     "intensity": 0.5,
     "reachM": 4.5,
     "when": "night",
@@ -571,7 +577,8 @@
      1744,
      585.198
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "incandescent",
+    "colour": "#ffc774",
     "intensity": 0.5,
     "reachM": 4.5,
     "when": "night",
@@ -587,7 +594,8 @@
      999.68,
      594.328
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.55,
     "reachM": 3.2,
     "when": "night",
@@ -603,7 +611,8 @@
      1080.32,
      594.328
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.55,
     "reachM": 3.2,
     "when": "night",
@@ -619,7 +628,8 @@
      248.704,
      625.497
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.55,
     "reachM": 3.2,
     "when": "night",
@@ -635,7 +645,8 @@
      295.296,
      625.497
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.55,
     "reachM": 3.2,
     "when": "night",

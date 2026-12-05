@@ -22,15 +22,15 @@
    },
    {
     "path": "cmb-marina-kit/cmbMarinaPieces.js",
-    "sha256Lf": "acb5b774886a900d46bcce92b76197667943dcd3f8403fa9223342650ab19245"
+    "sha256Lf": "3d1578ae56b257e6ef881cff5861c83ae496e66bdd10112186dc1337ee6e5886"
    },
    {
     "path": "cmb-resort-kit/cmbResortPieces.js",
-    "sha256Lf": "82075d6a5d826c3dfb6f14d59ab24e4db1328b98674fd2fec8a7955d9a6fddad"
+    "sha256Lf": "abee14fce23694571e860ac64a484fdffbfb637a01b4408445e586c9056e7f1b"
    },
    {
     "path": "cmb-course-kit/cmbCoursePieces.js",
-    "sha256Lf": "84caae0e4e87bb7d52717cd2a16cb5172ff0e4c45d350dad1ee28eee7a1022a0"
+    "sha256Lf": "1b881854ea2a8cc2c67918a51a0d5b292e799cf86af105fe21b826d659641e93"
    }
   ],
   "revisions": {
@@ -61,7 +61,7 @@
   {
    "id": "keyscene.cmb_clubhouse",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_cmb_clubhouse.asset",
-   "sha256Lf": "2fe4ebdfd0abb6d8a283f1a1fe338f975cf89843e0138926c2345aaad9974459",
+   "sha256Lf": "c5a08a9a64d7aed9e5a50ff87e36125c640589fd8b29a218a22ade053b99af90",
    "placed": false,
    "rows": 21
   },
@@ -332,17 +332,17 @@
    "kind": "cmbGateSign",
    "dir": 4,
    "file": "CmbCourse_GateSign.png",
-   "w": 82,
+   "w": 90,
    "h": 78,
    "pivotPx": [
-    41,
+    45,
     68
    ],
    "glow": null,
    "sidecar": "gameplay/CmbCourse_GateSign.gameplay.json",
    "rows": 1,
    "spare": false,
-   "opaque": 4232
+   "opaque": 4724
   },
   {
    "name": "CmbCourse_GolfCart_d0",
@@ -1327,8 +1327,8 @@
    "sprite": "CmbCourse_Clubhouse",
    "what": "board",
    "part": "name",
-   "words": null,
-   "waitingFor": "the club’s name"
+   "words": "CUMBERLAND LINKS",
+   "waitingFor": null
   },
   {
    "id": "prop.cmb_pro_shop_sign",
@@ -1875,7 +1875,7 @@
   "CmbCourse_Clubhouse.png": {
    "w": 1108,
    "h": 478,
-   "sha256": "fe7eaebbc198c2cd9a1373e3eb177e5adf1368cbb22b3e8dd735f0ef5a498b2c"
+   "sha256": "dc1ab5def9a32bad09772565a3b95ab79f39d7d9aaddec441a5a7eb8e307492a"
   },
   "CmbCourse_Clubhouse_glow.png": {
    "w": 1108,
@@ -1898,9 +1898,9 @@
    "sha256": "b37b37fa1a270645d32a41b70086b2e6ac663dce85aa0f632702660a96b10784"
   },
   "CmbCourse_GateSign.png": {
-   "w": 82,
+   "w": 90,
    "h": 78,
-   "sha256": "c1ca0a04ca0f8eeeeeb0d20c3e0cbab3c5939220b784c7237d9cc41a2f0da018"
+   "sha256": "760b3a6eb7a825fa1060e413547bfac13f4e4d74043593c656916e37d16b3e74"
   },
   "CmbCourse_GolfCart_d0.png": {
    "w": 40,
@@ -2009,11 +2009,11 @@
   "CmbCourse_Bench_d4.gameplay.json": "fca1a8dcb6b3ac43b11d1383d9b9c16e69bee58a2e65ec22b7da8a35b7c7d054",
   "CmbCourse_Bench_d6.gameplay.json": "b968e5a8c27d67bd28e4a77aad75e5e603734634ba9f96a6f5bc4ffb6f36f9cc",
   "CmbCourse_CartShed.gameplay.json": "18911ec54088c1edeff5cb35fa03dca99a0d1029eb0a88b71710a571a230c830",
-  "CmbCourse_Clubhouse.gameplay.json": "609c589a3fc52027fdf0bb014f98e9779a8fac7e37fa08032a4ad8b628e0a696",
-  "CmbCourse_DriveLamp.gameplay.json": "15fbca282a8da4328a6d61b60b0aacd9ca1db4cfa937821bc05809f32a620f71",
+  "CmbCourse_Clubhouse.gameplay.json": "d8817ee2568ac3ffcd26eb61463d6593b79d3275331fdf32219c1b4a0f48c10d",
+  "CmbCourse_DriveLamp.gameplay.json": "dee1cddf282839d12493e16ff2547e577cfbde847183dec46f05e6f59b1fa9d2",
   "CmbCourse_Footbridge.gameplay.json": "4e66ba5daad47892005a19cd3fc9aa9ce4c09b795f8183f1aa01b0ea47eaccfc",
   "CmbCourse_Footbridge_cart.gameplay.json": "ebc84205f4fc407f57ea4d097745f3c50fed7d9fdc31199a4cdfd0f7356d6f12",
-  "CmbCourse_GateSign.gameplay.json": "0e61c6bc27fc635586fb4300d066eb8080ff38b35366033c12f2c03438ba6207",
+  "CmbCourse_GateSign.gameplay.json": "8afacad3285e3f93523352c0664e5f68e982e254d6a96e9c659dd19092ef865e",
   "CmbCourse_GolfCart_d0.gameplay.json": "22a51704e1c0bd73b342bfe63383c6a540553d351f2c723355fffbbbe48737a6",
   "CmbCourse_GolfCart_d2.gameplay.json": "7d683ad9a52caa0e61db68fb7a9e081bc3275e7ef36adfe42df29714ded6a0ff",
   "CmbCourse_GolfCart_d4.gameplay.json": "e3b562abeb86ce6973c7b289dd5e75ecb341c1c8eb1258907121d48ee718fd11",

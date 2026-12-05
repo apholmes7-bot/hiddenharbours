@@ -48,7 +48,7 @@ stands on are its `decks`.
 | `CmbCourse_GolfCart_d0` / `_d2` / `_d4` / `_d6` | 0 / 1 / 3 / 2 | 1.2 x 2.4 x 1.8 | 40 x 81 / 78 x 70 / 40 x 85 / 78 x 70 | 20, 61 / 40, 57 / 20, 65 / 38, 57 | 0 / 2 / 4 / 6 | -1.2 | the cart | - |
 | `CmbCourse_BagRack` | 1 | 2.4 x 0.6 x 1.1 | 78 x 36 | 39, 30 | 4 | -0.3 | the rack | - |
 | `CmbCourse_DriveLamp` | 2 | 0.28 x 0.28 x 3.2 | 10 x 83 | 5, 79 | 4 | -0.13 | the post | - |
-| `CmbCourse_GateSign` | 1 | 2.4 x 0.4 x 2.58 | 82 x 78 | 41, 68 | 4 | -0.45 | the sign, its posts and bed | - |
+| `CmbCourse_GateSign` | 1 | 2.74 x 0.4 x 2.58 | 90 x 78 | 45, 68 | 4 | -0.45 | the sign, its posts and bed | - |
 | `CmbCourse_TeeMarkers_d2` / `_d4` | 3 / 2 | 3.2 x 0.2 x 0.19 | 8 x 72 / 106 x 10 | 4, 38 / 53, 7 | 2 / 4 | -0.08 | none | - |
 | `CmbCourse_BallWasher_d0` .. `_d6` | 1, 1, 1, 2 | 0.6 x 0.3 x 1.17 | 19 x 34, 9 x 40, 19 x 33, 9 x 34 | 10, 30 / 4, 33 / 9, 30 / 5, 30 | 0 2 4 6 | -0.11 | the washer and bin | - |
 | `CmbCourse_Bench_d0` .. `_d6` | 2, 2, 1, 2 | 1.6 x 0.6 x 0.85 | 54 x 28, 20 x 55, 54 x 34, 20 x 55 | 27, 23 / 10, 38 / 27, 28 / 10, 38 | 0 2 4 6 | -0.28 | the bench | - |
@@ -101,8 +101,13 @@ stands on are its `decks`.
 - The turf is the ground paint's lawn as it comes out of the bake's light: a lip's crown lands on 64 84 48 against the lawn
   texture's 65 84 48, so the lip shows no band.
 - The night picture (`_glow`) is the clubhouse's window and door glass only, warm in three flat steps.
-- Boards carry plain working words (PRO SHOP, HOLE n PAR p) or stand blank. The clubhouse's name board and both faces of
-  the gate sign are blank: their sidecars give the corners and say each waits for the club's name.
+- Boards carry plain working words (PRO SHOP, HOLE n PAR p) or the club's name as the owner gave it on 2026-12-05. The
+  clubhouse's name board reads CUMBERLAND LINKS on one line; the gate sign reads CUMBERLAND / LINKS on both faces, widened
+  to 2.74 m to fit (the resort's sign widens the same way for its own words). Every board's corners are in its sidecar.
+- Every lamp names its kind and that kind's colour (`lampKind`, `colour`, from `cmb-marina-kit/lib/lampKinds.cjs`), after
+  the owner's rulings of 2026-12-05: the clubhouse's door lanterns and porch lamp are incandescent, warm (`#ffc774`); the
+  drive lamps and the signs' goosenecks are new LED fittings, cool white (`#f2f5ff`). The boards are painted, lit from
+  outside, so none has a glow picture of its own.
 
 ## What existed and is reused
 
