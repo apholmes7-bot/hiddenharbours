@@ -194,5 +194,6 @@
  "notes": "Chain-link 1.9 m high with three strands of barbed wire, a 9 m run of three panels. Repeat it round the yard; the gate is its own piece.",
  "bake": {
   "facings": "all"
- }
+ },
+ "era": "mid"
 }

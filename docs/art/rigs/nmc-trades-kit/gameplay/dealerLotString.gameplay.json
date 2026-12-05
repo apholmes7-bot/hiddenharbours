@@ -3,7 +3,7 @@
  "generatedBy": "nmc-trades-kit via NmcFishPlant 1.0.0",
  "key": "dealerLotString",
  "id": "prop.nmc_dealer_lot_string",
- "name": "A lot string (bulbs and pennants, one 9 m span)",
+ "name": "A lot string (a bulb string and pennants, one 9 m span)",
  "defType": "SetPieceDef",
  "scene": null,
  "units": "metres, the piece’s own frame: +x right, +y the show face, +z up from its ground point (the pivot)",
@@ -13,8 +13,8 @@
    4.506
   ],
   "y": [
-   -0.07,
-   0.07
+   -0.018,
+   0.018
   ],
   "z": [
    0,
@@ -96,10 +96,10 @@
   },
   {
    "dir": 2,
-   "w": 12,
+   "w": 9,
    "h": 221,
    "pivot": [
-    6,
+    4,
     246
    ]
   },
@@ -132,10 +132,10 @@
   },
   {
    "dir": 6,
-   "w": 12,
+   "w": 9,
    "h": 221,
    "pivot": [
-    6,
+    4,
     246
    ]
   },
@@ -162,18 +162,37 @@
     0
    ]
   ],
-  "note": "its ends are two lot lamp poles’ feet; the bulbs glow with o.lit but are decoration, not lights",
+  "strings": [
+   {
+    "id": "string.dealer_lot_bulbs",
+    "from": [
+     -4.5,
+     0,
+     6.1
+    ],
+    "to": [
+     4.5,
+     0,
+     6.1
+    ],
+    "sagMetres": 0.85,
+    "bulbs": 11,
+    "colours": [
+     "#ffcf8a"
+    ],
+    "kind": "incandescent",
+    "on": "night",
+    "note": "clear bulbs, as car lots strung them; the colour list repeats along the string"
+   }
+  ],
+  "note": "its ends are two lot lamp poles’ feet; the bulbs are the game’s, drawn along anchors.strings",
   "px": {}
  },
  "options": {},
- "light": {
-  "emitters": [
-   "lamp"
-  ],
-  "when": "o.lit, from the game’s lamp rule (dusk to dawn; the plant while it works)"
- },
- "notes": "The string of bulbs and the line of pennants for one 9 m span between two lot lamp poles. Pivot: the span’s middle on the ground. Overhead, so walk none; the bulbs glow with o.lit (decoration: the flood heads are the lights).",
+ "light": null,
+ "notes": "The bulb string’s wire and the line of pennants for one 9 m span between two lot lamp poles. Pivot: the span’s middle on the ground. Overhead, so walk none. The bulbs are not drawn: the game draws them and their light from anchors.strings.",
  "bake": {
   "facings": "all"
- }
+ },
+ "era": "contemporary"
 }

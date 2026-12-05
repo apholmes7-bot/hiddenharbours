@@ -191,5 +191,6 @@
  "notes": "A fan rower, 2.5 m long (1 x 3 tiles, its Def).",
  "bake": {
   "facings": "all"
- }
+ },
+ "era": "contemporary"
 }

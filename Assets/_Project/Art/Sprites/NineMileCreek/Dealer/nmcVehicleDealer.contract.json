@@ -1,9 +1,10 @@
 {
  "schema": "hidden-harbours/nmc-trades-contract@1",
  "kit": "nmc-trades-kit/nmcVehicleDealer.js",
- "kitVersion": "1.1.0",
- "partsVersion": "1.1.0",
- "lightPassVersion": "1.0.0",
+ "kitVersion": "1.2.0",
+ "partsVersion": "1.2.0",
+ "lightPassVersion": "1.1.0",
+ "era": "contemporary",
  "importSizeCap": 4096,
  "facings": 8,
  "pixelsPerMetre": 32,
@@ -65,112 +66,153 @@
      "rigDir": 0,
      "heading": -1,
      "cropX": 4,
-     "cropY": 4,
+     "cropY": 3,
      "pivotX": 74,
-     "pivotY": 182,
+     "pivotY": 156,
      "nativeW": 156,
-     "nativeH": 194,
+     "nativeH": 168,
      "nativePivotX": 78,
-     "nativePivotY": 186,
-     "opaque": 12058
+     "nativePivotY": 159,
+     "opaque": 11840
     },
     {
      "cell": 1,
      "rigDir": 7,
      "heading": -1,
-     "cropX": 4,
+     "cropX": 3,
      "cropY": 3,
      "pivotX": 58,
-     "pivotY": 193,
-     "nativeW": 124,
-     "nativeH": 228,
-     "nativePivotX": 62,
-     "nativePivotY": 196,
-     "opaque": 9888
+     "pivotY": 188,
+     "nativeW": 123,
+     "nativeH": 224,
+     "nativePivotX": 61,
+     "nativePivotY": 191,
+     "opaque": 9561
     },
     {
      "cell": 2,
      "rigDir": 6,
      "heading": -1,
-     "cropX": 3,
+     "cropX": 4,
      "cropY": 3,
-     "pivotX": 41,
+     "pivotX": 10,
      "pivotY": 199,
-     "nativeW": 89,
+     "nativeW": 29,
      "nativeH": 244,
-     "nativePivotX": 44,
+     "nativePivotX": 14,
      "nativePivotY": 202,
-     "opaque": 4236
+     "opaque": 3642
     },
     {
      "cell": 3,
      "rigDir": 5,
      "heading": -1,
-     "cropX": 4,
+     "cropX": 3,
      "cropY": 3,
      "pivotX": 58,
-     "pivotY": 193,
-     "nativeW": 124,
-     "nativeH": 228,
-     "nativePivotX": 62,
-     "nativePivotY": 196,
-     "opaque": 9887
+     "pivotY": 188,
+     "nativeW": 123,
+     "nativeH": 224,
+     "nativePivotX": 61,
+     "nativePivotY": 191,
+     "opaque": 9561
     },
     {
      "cell": 4,
      "rigDir": 4,
      "heading": -1,
      "cropX": 4,
-     "cropY": 4,
+     "cropY": 3,
      "pivotX": 74,
-     "pivotY": 182,
+     "pivotY": 156,
      "nativeW": 156,
-     "nativeH": 194,
+     "nativeH": 168,
      "nativePivotX": 78,
-     "nativePivotY": 186,
-     "opaque": 12058
+     "nativePivotY": 159,
+     "opaque": 11840
     },
     {
      "cell": 5,
      "rigDir": 3,
      "heading": -1,
-     "cropX": 4,
+     "cropX": 3,
      "cropY": 3,
      "pivotX": 58,
-     "pivotY": 193,
-     "nativeW": 124,
-     "nativeH": 228,
-     "nativePivotX": 62,
-     "nativePivotY": 196,
-     "opaque": 9888
+     "pivotY": 188,
+     "nativeW": 123,
+     "nativeH": 224,
+     "nativePivotX": 61,
+     "nativePivotY": 191,
+     "opaque": 9561
     },
     {
      "cell": 6,
      "rigDir": 2,
      "heading": -1,
-     "cropX": 3,
+     "cropX": 4,
      "cropY": 3,
-     "pivotX": 41,
+     "pivotX": 10,
      "pivotY": 199,
-     "nativeW": 89,
+     "nativeW": 29,
      "nativeH": 244,
-     "nativePivotX": 44,
+     "nativePivotX": 14,
      "nativePivotY": 202,
-     "opaque": 4236
+     "opaque": 3642
     },
     {
      "cell": 7,
      "rigDir": 1,
      "heading": -1,
-     "cropX": 4,
+     "cropX": 3,
      "cropY": 3,
      "pivotX": 58,
-     "pivotY": 193,
-     "nativeW": 124,
-     "nativeH": 228,
-     "nativePivotX": 62,
-     "nativePivotY": 196,
-     "opaque": 9887
+     "pivotY": 188,
+     "nativeW": 123,
+     "nativeH": 224,
+     "nativePivotX": 61,
+     "nativePivotY": 191,
+     "opaque": 9561
+    }
+   ],
+   "glowSheet": "SetPiece_dealerPoleSign_glow",
+   "litSigns": [
+    {
+     "glowSheet": "SetPiece_dealerPoleSign_glow",
+     "id": "sign.nmc_dealer_pole",
+     "type": "backlit box",
+     "faces": [
+      "words.nmc_vehicle_dealer_pole",
+      "words.nmc_vehicle_dealer_pole_back"
+     ],
+     "glowColours": [
+      "#fffbea"
+     ],
+     "castLight": {
+      "colour": "#e2f4e0",
+      "radiusMetres": 6,
+      "strength": 0.6
+     },
+     "on": "night",
+     "note": "blank until the business is named; the game letters the faces dark over the glow"
+    },
+    {
+     "glowSheet": "SetPiece_dealerPoleSign_glow",
+     "id": "sign.nmc_dealer_reader",
+     "type": "backlit reader board",
+     "faces": [
+      "words.nmc_vehicle_dealer_reader",
+      "words.nmc_vehicle_dealer_reader_back"
+     ],
+     "glowColours": [
+      "#fffbea"
+     ],
+     "castLight": {
+      "colour": "#e2f4e0",
+      "radiusMetres": 4,
+      "strength": 0.4
+     },
+     "on": "night",
+     "note": "changeable black letters, the game’s to set"
     }
    ]
   },
@@ -330,7 +372,7 @@
      "nativeH": 63,
      "nativePivotX": 148,
      "nativePivotY": 154,
-     "opaque": 2200
+     "opaque": 1964
     },
     {
      "cell": 1,
@@ -344,21 +386,21 @@
      "nativeH": 168,
      "nativePivotX": 106,
      "nativePivotY": 219,
-     "opaque": 1798
+     "opaque": 1483
     },
     {
      "cell": 2,
      "rigDir": 6,
      "heading": -1,
-     "cropX": 4,
+     "cropX": 3,
      "cropY": 4,
-     "pivotX": 2,
+     "pivotX": 1,
      "pivotY": 242,
-     "nativeW": 12,
+     "nativeW": 9,
      "nativeH": 221,
-     "nativePivotX": 6,
+     "nativePivotX": 4,
      "nativePivotY": 246,
-     "opaque": 514
+     "opaque": 372
     },
     {
      "cell": 3,
@@ -372,7 +414,7 @@
      "nativeH": 168,
      "nativePivotX": 106,
      "nativePivotY": 219,
-     "opaque": 1798
+     "opaque": 1483
     },
     {
      "cell": 4,
@@ -386,7 +428,7 @@
      "nativeH": 63,
      "nativePivotX": 148,
      "nativePivotY": 154,
-     "opaque": 2200
+     "opaque": 1964
     },
     {
      "cell": 5,
@@ -400,21 +442,21 @@
      "nativeH": 168,
      "nativePivotX": 106,
      "nativePivotY": 219,
-     "opaque": 1798
+     "opaque": 1483
     },
     {
      "cell": 6,
      "rigDir": 2,
      "heading": -1,
-     "cropX": 4,
+     "cropX": 3,
      "cropY": 4,
-     "pivotX": 2,
+     "pivotX": 1,
      "pivotY": 242,
-     "nativeW": 12,
+     "nativeW": 9,
      "nativeH": 221,
-     "nativePivotX": 6,
+     "nativePivotX": 4,
      "nativePivotY": 246,
-     "opaque": 514
+     "opaque": 372
     },
     {
      "cell": 7,
@@ -428,7 +470,7 @@
      "nativeH": 168,
      "nativePivotX": 106,
      "nativePivotY": 219,
-     "opaque": 1798
+     "opaque": 1483
     }
    ]
   },

@@ -216,7 +216,9 @@
      7.13,
      2.47
     ],
-    "kind": "wall pack over the office door",
+    "fitting": "wall pack over the office door",
+    "kind": "high-pressure sodium",
+    "colour": "#ff9d4a",
     "castsShadows": true,
     "atPx": [
      532.8,
@@ -230,7 +232,9 @@
      7.72,
      5.58
     ],
-    "kind": "gooseneck over the wall sign",
+    "fitting": "gooseneck over the wall sign",
+    "kind": "high-pressure sodium",
+    "colour": "#ff9d4a",
     "castsShadows": true,
     "atPx": [
      230.4,
@@ -244,7 +248,9 @@
      7.72,
      5.58
     ],
-    "kind": "gooseneck over the wall sign",
+    "fitting": "gooseneck over the wall sign",
+    "kind": "high-pressure sodium",
+    "colour": "#ff9d4a",
     "castsShadows": true,
     "atPx": [
      329.6,
@@ -258,7 +264,9 @@
      7.72,
      5.58
     ],
-    "kind": "gooseneck over the wall sign",
+    "fitting": "gooseneck over the wall sign",
+    "kind": "high-pressure sodium",
+    "colour": "#ff9d4a",
     "castsShadows": true,
     "atPx": [
      428.8,
@@ -445,5 +453,6 @@
    "width": 4.3999999999999995,
    "kind": "roll-up door, 4.4 m clear"
   }
- ]
+ ],
+ "era": "mid"
 }

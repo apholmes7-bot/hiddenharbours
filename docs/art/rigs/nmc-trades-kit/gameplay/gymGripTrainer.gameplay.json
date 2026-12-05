@@ -192,5 +192,6 @@
  "notes": "A pegboard of grip balls, a shelf of hand grippers and a wrist roller. 1 x 1 tile (its Def). Back to a wall.",
  "bake": {
   "facings": "all"
- }
+ },
+ "era": "contemporary"
 }

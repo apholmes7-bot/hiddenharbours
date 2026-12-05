@@ -2,8 +2,9 @@
  "schema": "nmc-building-art@1",
  "building": "NmcIndustrialShed",
  "id": "structure.nmc_industrial_shed",
- "kit": "nmc-trades-kit/nmcIndustrialYard.js 1.1.0",
- "lightPass": "nmc-trades-kit/tradeLight.js 1.0.0",
+ "era": "mid",
+ "kit": "nmc-trades-kit/nmcIndustrialYard.js 1.2.0",
+ "lightPass": "nmc-trades-kit/tradeLight.js 1.1.0",
  "bakeSky": {
   "time": 14,
   "cloud": 0.1,
@@ -72,7 +73,9 @@
      ],
      "heightM": 2.47,
      "castsShadows": true,
-     "kind": "wall pack over the office door"
+     "fitting": "wall pack over the office door",
+     "kind": "high-pressure sodium",
+     "colour": "#ff9d4a"
     },
     {
      "id": "light.industrial_sign_w",
@@ -82,7 +85,9 @@
      ],
      "heightM": 5.58,
      "castsShadows": true,
-     "kind": "gooseneck over the wall sign"
+     "fitting": "gooseneck over the wall sign",
+     "kind": "high-pressure sodium",
+     "colour": "#ff9d4a"
     },
     {
      "id": "light.industrial_sign_c",
@@ -92,7 +97,9 @@
      ],
      "heightM": 5.58,
      "castsShadows": true,
-     "kind": "gooseneck over the wall sign"
+     "fitting": "gooseneck over the wall sign",
+     "kind": "high-pressure sodium",
+     "colour": "#ff9d4a"
     },
     {
      "id": "light.industrial_sign_e",
@@ -102,7 +109,9 @@
      ],
      "heightM": 5.58,
      "castsShadows": true,
-     "kind": "gooseneck over the wall sign"
+     "fitting": "gooseneck over the wall sign",
+     "kind": "high-pressure sodium",
+     "colour": "#ff9d4a"
     }
    ]
   },

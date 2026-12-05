@@ -190,5 +190,6 @@
  "notes": "A plate tree: three sizes of iron plate, two a peg each side.",
  "bake": {
   "facings": "all"
- }
+ },
+ "era": "contemporary"
 }

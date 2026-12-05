@@ -208,5 +208,6 @@
  "notes": "The sales desk in the showroom (or the sales office): the seller behind it at -y, two buyers’ chairs in front. The terminal’s screen glows with o.lit.",
  "bake": {
   "facings": "all"
- }
+ },
+ "era": "contemporary"
 }

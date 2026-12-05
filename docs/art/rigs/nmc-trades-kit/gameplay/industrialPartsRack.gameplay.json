@@ -192,5 +192,6 @@
  "notes": "Steel shelving, 2.4 m long, 2.3 m tall, four loaded levels. o.seed changes what stands on the shelves (deterministic); the bake shows seed 1.",
  "bake": {
   "facings": "all"
- }
+ },
+ "era": "mid"
 }

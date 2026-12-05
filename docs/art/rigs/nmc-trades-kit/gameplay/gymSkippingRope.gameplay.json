@@ -192,5 +192,6 @@
  "notes": "A skipping rope on a wall hook over a square of rubber flooring to skip on. 1 x 1 tile (its Def).",
  "bake": {
   "facings": "all"
- }
+ },
+ "era": "contemporary"
 }

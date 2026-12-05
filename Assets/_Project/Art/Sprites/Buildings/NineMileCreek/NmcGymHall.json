@@ -2,8 +2,9 @@
  "schema": "nmc-building-art@1",
  "building": "NmcGymHall",
  "id": "structure.nmc_gym_hall",
- "kit": "nmc-trades-kit/nmcGym.js 1.1.0",
- "lightPass": "nmc-trades-kit/tradeLight.js 1.0.0",
+ "era": "contemporary",
+ "kit": "nmc-trades-kit/nmcGym.js 1.2.0",
+ "lightPass": "nmc-trades-kit/tradeLight.js 1.1.0",
  "bakeSky": {
   "time": 14,
   "cloud": 0.1,
@@ -72,7 +73,9 @@
      ],
      "heightM": 3.76,
      "castsShadows": true,
-     "kind": "gooseneck over the wall sign and the door"
+     "fitting": "gooseneck over the wall sign and the door",
+     "kind": "LED",
+     "colour": "#f0f3f7"
     },
     {
      "id": "light.gym_sign_e",
@@ -82,7 +85,9 @@
      ],
      "heightM": 3.76,
      "castsShadows": true,
-     "kind": "gooseneck over the wall sign and the door"
+     "fitting": "gooseneck over the wall sign and the door",
+     "kind": "LED",
+     "colour": "#f0f3f7"
     }
    ]
   },

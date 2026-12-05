@@ -13,12 +13,12 @@
    2.32
   ],
   "y": [
-   -1.277,
-   1.277
+   -0.331,
+   0.331
   ],
   "z": [
    0,
-   6.546
+   6.25
   ]
  },
  "layer": "raised",
@@ -124,73 +124,73 @@
   {
    "dir": 0,
    "w": 156,
-   "h": 194,
+   "h": 168,
    "pivot": [
     78,
-    186
+    159
    ]
   },
   {
    "dir": 1,
-   "w": 124,
-   "h": 228,
+   "w": 123,
+   "h": 224,
    "pivot": [
-    62,
-    196
+    61,
+    191
    ]
   },
   {
    "dir": 2,
-   "w": 89,
+   "w": 29,
    "h": 244,
    "pivot": [
-    44,
+    14,
     202
    ]
   },
   {
    "dir": 3,
-   "w": 124,
-   "h": 228,
+   "w": 123,
+   "h": 224,
    "pivot": [
-    62,
-    196
+    61,
+    191
    ]
   },
   {
    "dir": 4,
    "w": 156,
-   "h": 194,
+   "h": 168,
    "pivot": [
     78,
-    186
+    159
    ]
   },
   {
    "dir": 5,
-   "w": 124,
-   "h": 228,
+   "w": 123,
+   "h": 224,
    "pivot": [
-    62,
-    196
+    61,
+    191
    ]
   },
   {
    "dir": 6,
-   "w": 89,
+   "w": 29,
    "h": 244,
    "pivot": [
-    44,
+    14,
     202
    ]
   },
   {
    "dir": 7,
-   "w": 124,
-   "h": 228,
+   "w": 123,
+   "h": 224,
    "pivot": [
-    62,
-    196
+    61,
+    191
    ]
   }
  ],
@@ -203,66 +203,9 @@
   "top": [
    0,
    0,
-   6.6
+   6.2
   ],
-  "lights": [
-   {
-    "id": "light.dealer_pole_front_e",
-    "at": [
-     -1.2,
-     1.12,
-     6.2
-    ],
-    "kind": "gooseneck over the pole sign",
-    "castsShadows": true,
-    "atPx": [
-     116.4,
-     57.1
-    ]
-   },
-   {
-    "id": "light.dealer_pole_front_w",
-    "at": [
-     1.2,
-     1.12,
-     6.2
-    ],
-    "kind": "gooseneck over the pole sign",
-    "castsShadows": true,
-    "atPx": [
-     39.6,
-     57.1
-    ]
-   },
-   {
-    "id": "light.dealer_pole_back_e",
-    "at": [
-     -1.2,
-     -1.12,
-     6.2
-    ],
-    "kind": "gooseneck over the pole sign",
-    "castsShadows": true,
-    "atPx": [
-     116.4,
-     11
-    ]
-   },
-   {
-    "id": "light.dealer_pole_back_w",
-    "at": [
-     1.2,
-     -1.12,
-     6.2
-    ],
-    "kind": "gooseneck over the pole sign",
-    "castsShadows": true,
-    "atPx": [
-     39.6,
-     11
-    ]
-   }
-  ],
+  "lights": [],
   "words": [
    {
     "id": "words.nmc_vehicle_dealer_pole",
@@ -289,23 +232,23 @@
       4.78
      ]
     ],
-    "note": "the pole sign’s road face",
+    "note": "the pole sign’s road face (backlit)",
     "cornersPx": [
      [
       12.4,
-      48.9
+      21.9
      ],
      [
       143.6,
-      48.9
+      21.9
      ],
      [
       143.6,
-      75.6
+      48.6
      ],
      [
       12.4,
-      75.6
+      48.6
      ]
     ]
    },
@@ -334,23 +277,23 @@
       5.87
      ]
     ],
-    "note": "the pole sign’s other face",
+    "note": "the pole sign’s other face (backlit)",
     "cornersPx": [
      [
       143.6,
-      62
+      35
      ],
      [
       12.4,
-      62
+      35
      ],
      [
       12.4,
-      35.3
+      8.3
      ],
      [
       143.6,
-      35.3
+      8.3
      ]
     ]
    },
@@ -379,23 +322,23 @@
       3.55
      ]
     ],
-    "note": "the reader board: changeable letters, the game’s to set",
+    "note": "the reader board: changeable letters, the game’s to set (backlit)",
     "cornersPx": [
      [
       20.4,
-      89.9
+      62.9
      ],
      [
       135.6,
-      89.9
+      62.9
      ],
      [
       135.6,
-      103.4
+      76.4
      ],
      [
       20.4,
-      103.4
+      76.4
      ]
     ]
    },
@@ -424,47 +367,81 @@
       4.1
      ]
     ],
-    "note": "the reader board, other face",
+    "note": "the reader board, other face (backlit)",
     "cornersPx": [
      [
       135.6,
-      94.5
+      67.5
      ],
      [
       20.4,
-      94.5
+      67.5
      ],
      [
       20.4,
-      81.1
+      54.1
      ],
      [
       135.6,
-      81.1
+      54.1
      ]
     ]
+   }
+  ],
+  "litSigns": [
+   {
+    "id": "sign.nmc_dealer_pole",
+    "type": "backlit box",
+    "faces": [
+     "words.nmc_vehicle_dealer_pole",
+     "words.nmc_vehicle_dealer_pole_back"
+    ],
+    "glowColours": [
+     "#fffbea"
+    ],
+    "castLight": {
+     "colour": "#e2f4e0",
+     "radiusMetres": 6,
+     "strength": 0.6
+    },
+    "on": "night",
+    "note": "blank until the business is named; the game letters the faces dark over the glow"
+   },
+   {
+    "id": "sign.nmc_dealer_reader",
+    "type": "backlit reader board",
+    "faces": [
+     "words.nmc_vehicle_dealer_reader",
+     "words.nmc_vehicle_dealer_reader_back"
+    ],
+    "glowColours": [
+     "#fffbea"
+    ],
+    "castLight": {
+     "colour": "#e2f4e0",
+     "radiusMetres": 4,
+     "strength": 0.4
+    },
+    "on": "night",
+    "note": "changeable black letters, the game’s to set"
    }
   ],
   "px": {
    "base": [
     78,
-    186
+    159
    ],
    "top": [
     78,
-    24.2
+    7
    ]
   }
  },
  "options": {},
- "light": {
-  "emitters": [
-   "lamp"
-  ],
-  "when": "o.lit, from the game’s lamp rule (dusk to dawn; the plant while it works)"
- },
- "notes": "At the road-facing entrance, its road face (+y) toward the approach. Four gooseneck lamps; each is a SceneLight that casts shadows.",
+ "light": null,
+ "notes": "At the road-facing entrance, its road face (+y) toward the approach. A backlit box sign and reader board: by day white plastic faces, at night the glow sheet (same cells and pivots) over them, with the cast light in anchors.litSigns. No lamps of its own.",
  "bake": {
   "facings": "all"
- }
+ },
+ "era": "contemporary"
 }

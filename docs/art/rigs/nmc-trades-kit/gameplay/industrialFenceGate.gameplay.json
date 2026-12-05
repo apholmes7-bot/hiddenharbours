@@ -216,5 +216,6 @@
  "notes": "A double gate, 6 m clear, for the trucks; o.open swings both leaves out (+y). Shut shows the drop rod and the padlock.",
  "bake": {
   "facings": "all"
- }
+ },
+ "era": "mid"
 }

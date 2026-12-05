@@ -191,5 +191,6 @@
  "notes": "A power rack on a timber platform, safeties at 0.6 m, a loaded bar on the hooks, a pull-up bar across the front. 2 x 2 tiles (its Def).",
  "bake": {
   "facings": "all"
- }
+ },
+ "era": "contemporary"
 }

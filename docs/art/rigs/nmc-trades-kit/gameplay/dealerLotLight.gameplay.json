@@ -181,7 +181,9 @@
      0.95,
      6.38
     ],
-    "kind": "flood head over the lot",
+    "fitting": "flood head over the lot",
+    "kind": "metal halide",
+    "colour": "#e4ecff",
     "castsShadows": true,
     "atPx": [
      12,
@@ -195,7 +197,9 @@
      -0.95,
      6.38
     ],
-    "kind": "flood head over the lot",
+    "fitting": "flood head over the lot",
+    "kind": "metal halide",
+    "colour": "#e4ecff",
     "castsShadows": true,
     "atPx": [
      12,
@@ -228,5 +232,6 @@
  "notes": "A 6.6 m lot lamp pole on a concrete base, a flood head each way. Stand poles 9 m apart along the aisle or the road edge, the heads across the lot; hang a string between each pair. Both heads are SceneLights that cast shadows.",
  "bake": {
   "facings": "all"
- }
+ },
+ "era": "contemporary"
 }

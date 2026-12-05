@@ -191,5 +191,6 @@
  "notes": "The bench press: bench, uprights and a loaded bar on the hooks. Footprint 1 x 2 tiles (its Def), the bar overhangs.",
  "bake": {
   "facings": "all"
- }
+ },
+ "era": "contemporary"
 }

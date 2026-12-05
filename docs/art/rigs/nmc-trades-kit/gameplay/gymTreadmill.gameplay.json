@@ -196,5 +196,6 @@
  "notes": "A treadmill, 1 x 2 tiles (its Def). The console glows with o.lit.",
  "bake": {
   "facings": "all"
- }
+ },
+ "era": "contemporary"
 }

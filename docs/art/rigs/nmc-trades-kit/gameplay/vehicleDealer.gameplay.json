@@ -206,7 +206,9 @@
      5.63,
      3.47
     ],
-    "kind": "wall pack over the handover bay door",
+    "fitting": "wall pack over the handover bay door",
+    "kind": "metal halide",
+    "colour": "#e4ecff",
     "castsShadows": true,
     "atPx": [
      455,
@@ -220,7 +222,9 @@
      6.6499999999999995,
      4.85
     ],
-    "kind": "gooseneck over the name board",
+    "fitting": "gooseneck over the name board",
+    "kind": "metal halide",
+    "colour": "#e4ecff",
     "castsShadows": true,
     "atPx": [
      99.8,
@@ -234,7 +238,9 @@
      6.6499999999999995,
      4.85
     ],
-    "kind": "gooseneck over the name board",
+    "fitting": "gooseneck over the name board",
+    "kind": "metal halide",
+    "colour": "#e4ecff",
     "castsShadows": true,
     "atPx": [
      199,
@@ -248,7 +254,9 @@
      6.6499999999999995,
      4.85
     ],
-    "kind": "gooseneck over the name board",
+    "fitting": "gooseneck over the name board",
+    "kind": "metal halide",
+    "colour": "#e4ecff",
     "castsShadows": true,
     "atPx": [
      298.2,
@@ -416,5 +424,6 @@
    "width": 3.5999999999999996,
    "kind": "overhead door, drive-through for a handover"
   }
- ]
+ ],
+ "era": "contemporary"
 }
