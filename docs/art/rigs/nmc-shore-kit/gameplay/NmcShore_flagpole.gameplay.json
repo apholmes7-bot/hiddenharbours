@@ -1,0 +1,92 @@
+{
+ "schema": "hidden-harbours/nmc-shore-piece@1",
+ "generatedBy": "nmc-shore-kit/bake.cjs, NmcShorePieces 0.1 (the shore kit, 12-04)",
+ "key": "NmcShore_flagpole",
+ "piece": "flagpole",
+ "kit": "NmcShoreEstates (south-shore/nmcShoreEstates.js), flagpole",
+ "name": "A flagpole",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.nmc_south_shore"
+ ],
+ "ids": [
+  "prop.nmc_south_shore_3_flag"
+ ],
+ "units": "metres, the piece’s own frame: +e east (right), +n north (away from the camera), +z up from its ground point (the pivot); the show face is south",
+ "sprite": {
+  "file": "NmcShore_flagpole.png",
+  "w": 58,
+  "h": 196,
+  "pivotPx": [
+   5,
+   193
+  ],
+  "pivotUnity": [
+   0.086207,
+   0.015306
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "night": null
+ },
+ "bounds": {
+  "e": [
+   -0.111,
+   1.628
+  ],
+  "n": [
+   -0.14,
+   0.111
+  ],
+  "z": [
+   0,
+   7.72
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -0.5,
+     -0.5
+    ],
+    [
+     2.2,
+     -0.5
+    ],
+    [
+     2.2,
+     0.5
+    ],
+    [
+     -0.5,
+     0.5
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -0.5,
+  "pivotYOffsetUnits": -0.321,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "stations": [],
+ "options": {
+  "h": 7.5
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "faces": "S (dir 4)"
+}

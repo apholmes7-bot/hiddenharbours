@@ -6,6 +6,7 @@ using HiddenHarbours.App.Editor;
 using HiddenHarbours.Boats;
 using HiddenHarbours.Core;
 using HiddenHarbours.Fishing;
+using HiddenHarbours.World;
 
 namespace HiddenHarbours.Tests.EditMode
 {
@@ -41,13 +42,66 @@ namespace HiddenHarbours.Tests.EditMode
             return null;
         }
 
-        /// <summary>The ground a Def's region is tested on. One region today; a new region adds its ground here.</summary>
-        private static ITidalTerrain GroundOf(NpcPotDayDef def)
+        /// <summary>The ground and the tide a Def's region is tested on: the live ground's elevation, the
+        /// spring low and spring high water, and (for a painted region) the deepest bed its map can hold.</summary>
+        private readonly struct RegionWater
         {
-            Assert.That(def.RegionSceneName, Is.EqualTo("NineMileCreek"),
-                        $"{def.Id}: no test ground is wired for region '{def.RegionSceneName}' yet");
-            return NineMileCreekLiveGround.Plan;
+            public readonly ITidalTerrain Ground;
+            public readonly float SpringLow;
+            public readonly float SpringHigh;
+            /// <summary>The painted map's lowest elevation, or NaN where the ground is not clamped by a map.</summary>
+            public readonly float Floor;
+
+            public RegionWater(ITidalTerrain ground, float springLow, float springHigh, float floor)
+            {
+                Ground = ground; SpringLow = springLow; SpringHigh = springHigh; Floor = floor;
+            }
         }
+
+        /// <summary>The painted field as a ground, without a scene object (the live terrain samples the same field).</summary>
+        private sealed class PaintedGround : ITidalTerrain
+        {
+            private readonly PaintedHeightField _field;
+            public PaintedGround(PaintedHeightField field) { _field = field; }
+            public float ElevationAt(Vector2 worldPos) => _field.ElevationAt(worldPos);
+        }
+
+        private const string StPetersSeabedPath = "Assets/_Project/Data/Terrain/StPetersSeabed.asset";
+
+        /// <summary>The water a Def's region is tested on. A new region adds its ground here.</summary>
+        private static RegionWater WaterOf(NpcPotDayDef def)
+        {
+            switch (def.RegionSceneName)
+            {
+                case "NineMileCreek":
+                    return new RegionWater(NineMileCreekLiveGround.Plan,
+                        NineMileCreekMainland.SpringLowWater, NineMileCreekMainland.SpringHighWater, float.NaN);
+                case "StPeters":
+                {
+                    var map = AssetDatabase.LoadAssetAtPath<PaintedHeightMap>(StPetersSeabedPath);
+                    Assert.IsNotNull(map, $"{StPetersSeabedPath} is the island's live seabed");
+                    Assert.IsNotNull(map.Field, $"{StPetersSeabedPath} does not decode");
+                    return new RegionWater(new PaintedGround(map.Field),
+                        StPetersBuilder.TideMean - StPetersBuilder.TideAmplitude,
+                        StPetersBuilder.TideMean + StPetersBuilder.TideAmplitude, map.MinElevation);
+                }
+                default:
+                    Assert.Fail($"{def.Id}: no test ground is wired for region '{def.RegionSceneName}' yet");
+                    return default;
+            }
+        }
+
+        /// <summary>The least water her pot must have at spring low. The trap's own minimum, except in a region
+        /// whose painted seabed cannot hold that much anywhere (St Peters floors at -4 m, so 1.8 m at spring
+        /// low): there the pot must lie on the deepest bed the map has, and the shortfall is the map's.</summary>
+        private static float LeastSoakAtSpringLow(NpcPotDayDef def, RegionWater water)
+        {
+            float wanted = def.Trap.MinSoakDepthMeters;
+            if (float.IsNaN(water.Floor)) return wanted;
+            return Mathf.Min(wanted, water.SpringLow - water.Floor - FloorToleranceMeters);
+        }
+
+        private const float FloorToleranceMeters = 0.05f;
 
         [Test]
         public void Days_Exist_WithStableIds_AnOwner_AndAPot()
@@ -104,7 +158,8 @@ namespace HiddenHarbours.Tests.EditMode
         {
             foreach (var def in LoadAll())
             {
-                ITidalTerrain ground = GroundOf(def);
+                RegionWater water = WaterOf(def);
+                ITidalTerrain ground = water.Ground;
                 BoatOwnerDef owner = OwnerOf(def);
                 Assert.IsNotNull(owner, def.Id);
                 Assert.IsNotNull(owner.Boat, $"{def.Id}: her owner has no hull");
@@ -112,20 +167,20 @@ namespace HiddenHarbours.Tests.EditMode
                             $"{def.Id}: the day's draught is shallower than her hull Def's");
 
                 float least = float.MaxValue;
-                float deepestKeelAllowed = NineMileCreekMainland.SpringLowWater - def.DraughtMeters - def.KeelClearanceMeters;
+                float deepestKeelAllowed = water.SpringLow - def.DraughtMeters - def.KeelClearanceMeters;
                 foreach (int seed in Seeds)
                 {
                     for (int day = 0; day < DaysProbed; day++)
                     {
                         NpcPotDay d = NpcPotDay.Build(def, seed, day, GameConfig.DefaultSecondsPerDay);
-                        for (double t = d.DepartSeconds; t <= d.ReturnSeconds; t += TrackStepClockSeconds)
+                        for (double t = d.ActiveFromSeconds; t <= d.ActiveUntilSeconds; t += TrackStepClockSeconds)
                         {
                             NpcPotBoatPose pose = d.PoseAt(t);
                             float bed = ground.ElevationAt(pose.Position);
-                            least = Mathf.Min(least, NineMileCreekMainland.SpringLowWater - bed);
+                            least = Mathf.Min(least, water.SpringLow - bed);
                             Assert.That(bed, Is.LessThanOrEqualTo(deepestKeelAllowed),
                                         $"{def.Id} seed {seed} day {day}: at {pose.Position} ({pose.Stage}) the bed is {bed:0.00} m; " +
-                                        $"she draws {def.DraughtMeters} m and spring low is {NineMileCreekMainland.SpringLowWater:0.00} m");
+                                        $"she draws {def.DraughtMeters} m and spring low is {water.SpringLow:0.00} m");
                         }
                     }
                 }
@@ -138,7 +193,8 @@ namespace HiddenHarbours.Tests.EditMode
         {
             foreach (var def in LoadAll())
             {
-                ITidalTerrain ground = GroundOf(def);
+                RegionWater water = WaterOf(def);
+                ITidalTerrain ground = water.Ground;
                 foreach (int seed in Seeds)
                 {
                     for (int day = -1; day < DaysProbed; day++)
@@ -147,10 +203,10 @@ namespace HiddenHarbours.Tests.EditMode
                         {
                             Vector2 pot = NpcPotDay.PotPosition(def, seed, day, i);
                             float bed = ground.ElevationAt(pot);
-                            float low = NineMileCreekMainland.SpringLowWater - bed;
-                            float high = NineMileCreekMainland.SpringHighWater - bed;
+                            float low = water.SpringLow - bed;
+                            float high = water.SpringHigh - bed;
                             string where = $"{def.Id} seed {seed} day {day} pot {i} at {pot} (bed {bed:0.00} m)";
-                            Assert.That(low, Is.GreaterThanOrEqualTo(def.Trap.MinSoakDepthMeters), $"{where}: too shoal at spring low");
+                            Assert.That(low, Is.GreaterThanOrEqualTo(LeastSoakAtSpringLow(def, water)), $"{where}: too shoal at spring low");
                             Assert.That(high, Is.LessThanOrEqualTo(def.Trap.MaxSoakDepthMeters), $"{where}: too deep at spring high");
                             Assert.That(PotRopeMath.IsDrowned(def.RopeLengthMeters, high), Is.False,
                                         $"{where}: {high:0.00} m of water drowns a {def.RopeLengthMeters} m rope");

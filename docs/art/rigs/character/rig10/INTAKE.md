@@ -52,8 +52,12 @@ Contact sheets of every idle, every facing and every frame for seven builds (the
 skipper, Nan, the deckboss, the hand and the boy) are in `docs/art/rigs/previews/idle/`, at 1x and
 4x, with `measures.json`. `render-idle-sheets.cjs` there writes them.
 
-The LF sha256s are now: rig `fb3698b34c32d380451b909078b9dfcc14a9077de9278c877a4b7da5ce38662f`,
-pose library `655c0c879be28fb26aa05d0f6f789564a23bab449f5af8cd6b50b4a53dfe74a2`, checks
+The idle edit alone gave rig `fb3698b34c32d380451b909078b9dfcc14a9077de9278c877a4b7da5ce38662f` and pose
+library `655c0c879be28fb26aa05d0f6f789564a23bab449f5af8cd6b50b4a53dfe74a2`, re-baked in the editor at
+`302feda`. Main's angler clips (#1649: `showCatch`, `stowCatch`, `landBeside`, `walkCarry`) were then merged in
+beside the idles, and the buckets carry's label now reads `BUCKETS` (a label, not an id: the carry's id is
+still `buckets`). The LF sha256s are now: rig `e23fd32c5af2568dc9b2c2e1b399df7487597098e2ba151b38d958779959b856`,
+pose library `2317bd0a653d8c0db9e48c87e32ea59ff3acb7530b9ce2994a244e754947eac5`, checks
 `1bd2d39e5e1ef324fe70d8a04dc54529570a97926c4c3880c66e29b0cbcb3e74`. `tools/check.cjs --write`
 regenerated the builds, sidecars, presets, options, shading, golden report, manifest and sums. The
 pins moved in the row-stroke and seated-helm contracts and in the nine hull walks `hull-walk.mjs`
@@ -61,10 +65,11 @@ writes. The four other walks (the expedition yacht, the two sport fishers, the y
 not written by `hull-walk.mjs`: only their character rig pin moved, as the last rig edit moved it,
 and their pose pin is still the 10.3 drop's, as it was. Only hash lines changed in the walks.
 
-Not done here, because it needs the Unity editor: the skins are not re-baked, so the committed
-skins, the builder contract, fit and ramps still name the old rig and pose hashes until a person
-re-bakes them. The three new clips are not yet baked into `MeshStates` (the baker's idle-fidget
-list names the first three) and have no `IdleFidgetDef`.
+Not done here, because it needs the Unity editor: the committed skins, the builder contract, fit
+and ramps are main's, baked from main's rig and poses, so they name main's hashes until a person
+re-bakes them from the merged rig. The seated-helm contract's walk pins were moved with the walks.
+The three new clips are not yet baked into `MeshStates` (the baker's idle-fidget list names the
+first three) and have no `IdleFidgetDef`.
 
 ## 10.3 dig blade (2026-11-20): the shovel reaches the ground
 
@@ -89,7 +94,7 @@ out on frames 2 and 3 at 0.001 m above the ground, inside `GameConfig.HeldShovel
 `HeldShovelMeshTests.TheDig_TheBladeMeetsTheGround_AtTheDigsLowPoint` now runs.
 
 The pose library's LF sha256 is now
-`6a8499d7ff9457762dd54e74792508cf2887af16ad2b297c2ff15094fd052269`. `tools/check.cjs --write`
+`2317bd0a653d8c0db9e48c87e32ea59ff3acb7530b9ce2994a244e754947eac5`. `tools/check.cjs --write`
 regenerated the builds, sidecars, options, golden report, manifest and sums. The pin moved in the
 row-stroke and seated-helm contracts, in the nine hull walks `hull-walk.mjs` writes, and in the
 ten re-baked skins. The dory's walk (`doryIsoRig.dory_iso.walk.json`) was re-pinned after main's
@@ -149,7 +154,7 @@ Phase A ported the game's bake to 10.3 and re-baked nothing. Phase B (below) re-
 | Drop | `C:/hh-drops/character-rig-kit-v10.3.zip`, 10,584,809 bytes, sha256 `85c3f19df1c4c0ac8ebcefab6b8bc3edc4549e96bdb3b6a3ae694eff62cb356d` |
 | Kit folder in the zip | `export/HH-character-kit-10-3-2026-10-03/`, 320 files |
 | On arrival | `SHA256SUMS.txt` lists 319 files: 319 ok, 0 differ, 0 missing, nothing unlisted but itself |
-| Rig | `Art/characterIsoRig10.js`, rev 10.3, pass 10, global `CharacterIso10`, sha256 (LF) `35f9151cd2e2f6a89442e78a2d58813698610a6e8763c1cc12eef8caff2792c8` |
+| Rig | `Art/characterIsoRig10.js`, rev 10.3, pass 10, global `CharacterIso10`, sha256 (LF) `e23fd32c5af2568dc9b2c2e1b399df7487597098e2ba151b38d958779959b856` |
 | Pose library | `Art/characterIsoRig10.poses.js`, sha256 (LF) `a28e5d92638d3cf1b26bbc49f887b23221acd3a9590bc36fd8b842ac6127c92d` |
 | Checks | `Art/characterIsoRig10.checks.js`, sha256 (LF) `49bd0b635c783e5f3678cd765ce3650682e1fba97b0ddb2cc025371c8c63f3e1` |
 | Frozen 10.2 | `Art/characterIsoRig10_2.js` (sha256 `fdc4bd9e20147bd59b4ccf649fcb32b755dd4964c7a451b204e7e5fc5c900d52`) and `Art/characterIsoRig10_2.poses.js` (`456f8afa09b31e7369586d86576caaa1d00b0bb3382ee91258fb09d73e560ec9`) define `CharacterIso10_2`, for the review pages only. Each is 10.2's file as #918 landed it, with one comment line added and its global renamed. The game loads neither |

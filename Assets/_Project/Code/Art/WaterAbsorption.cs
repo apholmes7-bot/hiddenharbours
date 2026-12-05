@@ -191,5 +191,22 @@ namespace HiddenHarbours.Art
                 Mathf.Lerp(waterRgb.y, seabedRgb.y, Mathf.Clamp01(transmission.y) * w),
                 Mathf.Lerp(waterRgb.z, seabedRgb.z, Mathf.Clamp01(transmission.z) * w));
         }
+
+        /// <summary>
+        /// The twin of the water shader's <c>FloorFadeWeight</c>: the bed's weight in the composite. With
+        /// <paramref name="oneTone"/> below 0.5 it is each channel's own banded transmission, clamped, exactly as
+        /// <see cref="Composite"/> reads it. Otherwise it is the least of the three for every channel: already one
+        /// of the column's flat steps, never more of the bed in any channel, and one value for all three so the
+        /// bed dims toward the water's colour without a hue split. <paramref name="tint"/> keeps that share of the
+        /// per-channel weights. Change one, change BOTH in the same PR.
+        /// </summary>
+        public static Vector3 FloorFadeWeight(Vector3 bandedTransmission, float oneTone, float tint)
+        {
+            var t = new Vector3(Mathf.Clamp01(bandedTransmission.x), Mathf.Clamp01(bandedTransmission.y),
+                                Mathf.Clamp01(bandedTransmission.z));
+            if (oneTone < 0.5f) return t;
+            float one = Mathf.Min(t.x, Mathf.Min(t.y, t.z));
+            return Vector3.Lerp(new Vector3(one, one, one), t, Mathf.Clamp01(tint));
+        }
     }
 }

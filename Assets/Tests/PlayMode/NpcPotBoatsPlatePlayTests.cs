@@ -27,9 +27,17 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTearDown]
         public IEnumerator TearDown()
         {
-            NpcPotBoats.AutoBind = _autoBindWas;
+            // Let go of every day the real scene bound before the scene goes, so the shared presenter is left
+            // as found for the test after this one (it would refuse to bind a day still bound here).
+            NpcPotBoats.AutoBind = false;
+            NpcPotBoats boats = NpcPotBoats.Instance;
+            NpcPotDayLibrary library = Resources.Load<NpcPotDayLibrary>(NpcPotDayLibrary.ResourcesPath);
+            if (boats != null && library != null)
+                foreach (NpcPotDayDef d in library.Days)
+                    if (d != null) boats.Unbind(d.Id);
             if (_stage != null) yield return _stage.TearDown();
             _stage = null;
+            NpcPotBoats.AutoBind = _autoBindWas;
         }
 
         [UnityTest, Timeout(600000)]

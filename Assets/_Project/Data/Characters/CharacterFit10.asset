@@ -15,7 +15,7 @@ MonoBehaviour:
   Spec:
     SchemaVersion: 1
     Id: fit.character_v10
-    SourceRigSha256: fb3698b34c32d380451b909078b9dfcc14a9077de9278c877a4b7da5ce38662f
+    SourceRigSha256: d4137d83d4679ce231f4362513b86d44b4beebedc75556538e6330e4f62887c8
     SkeletonId: skeleton.character_v10
     BoneIds:
     - root

@@ -1,0 +1,17 @@
+'use strict';
+/* bake.cjs: the campground's sprites (keyscene.nmc_campground): the campers, tents, tarps and pads, the camp chairs and coolers,
+   the pool and the court (nmcCampKit.js here), the three aluminium trailers (camper-iso-kit) and the set pieces kit's comfort
+   station, fire rings, picnic tables, site posts, site lights and benches.   node docs/art/rigs/campground/bake.cjs [outDir]
+   A scratch outDir gets pictures and a manifest only (no .meta, no sidecars). The engine is north-creek-bake/sceneBake.cjs. */
+const path = require('path'), L = require('../north-creek-bake/bakeLib.cjs'), SB = require('../north-creek-bake/sceneBake.cjs');
+const CFG = {
+  scene: 'keyscene.nmc_campground', prefix: 'NmcCamp', manifest: 'NmcCampground.sprites.json', generatedBy: 'campground/bake.cjs',
+  record: path.join(L.ROOT, 'Assets/_Project/Data/KeyScenes/KeyScene_nmc_campground.asset'),
+  out: path.join(L.ROOT, 'Assets/_Project/Art/Sprites/NineMileCreek/Campground'), gameplay: path.join(__dirname, 'gameplay'),
+  files: ['north-creek-bake/shoreLaneLib.js', 'campground/nmcCampKit.js', 'camper-iso-kit/camperIsoRig.js'],
+  storesFamilies: ['NmcCampKit'], notBakedHere: {},
+  note: 'The campground’s pieces as sprites, baked by node from the rig sources. Nothing here is placed in the scene.',
+  gameplayOf: (ctx, p, o) => ctx.NmcCampKit.gameplay(p.piece, o),
+};
+if (require.main === module) { const out = process.argv[2]; SB.bake(out ? Object.assign({}, CFG, { out: path.resolve(out) }) : CFG, { noMetas: !!out }); }
+module.exports = { CFG };

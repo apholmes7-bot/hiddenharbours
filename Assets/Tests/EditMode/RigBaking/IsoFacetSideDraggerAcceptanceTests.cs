@@ -375,7 +375,7 @@ namespace HiddenHarbours.Tests.RigBaking
             try
             {
                 var renderer = go.AddComponent<IsoFacetHullRenderer>();
-                renderer.Configure(IsoFacetHullPresentationService.ToSetup(def));
+                renderer.Configure(IsoFacetHullPresentationService.ToRigToneSetup(def));   // the truth is her rig-baked sheet, so her rig's own tones
                 renderer.HeadingDirUnits = HullMeshMath.HeadingToDirUnits(headingDeg, 0f, azimuthCcw);
                 renderer.ApplyPose();
                 SetLayerRecursive(go.transform, ProbeLayer);

@@ -26,9 +26,10 @@ MonoBehaviour:
     DeepMaxSeconds: 6
     SurfaceMinSeconds: 3
     SurfaceMaxSeconds: 5
-    LandSeconds: 3
+    LandSeconds: 7.2
     EmptyRetrieveSeconds: 3
     LandLiftSeconds: 1
+    LandClipKey: landBeside
     CastReachM: 7
     CastBearingDegrees: 0
     CastBearingJitterDegrees: 25
@@ -36,9 +37,28 @@ MonoBehaviour:
     TensionMin01: 0.35
     TensionMax01: 0.8
     FightWaveHz: 0.45
+    LandAsideM: 0.7
     LongCastReachM: 12
     MinBobberDepthM: 0.2
     WaterRecheckSeconds: 5
+    ShowCatch:
+      Enabled: 1
+      TurnDegrees: 180
+      TurnSteps: 4
+      TurnSeconds: 1.2
+      StepPivot01: 0.45
+      WalkStepsPerCycle: 2
+      TurnClipKey: walkCarry
+      ClipKey: showCatch
+      RaiseSeconds: 0.5
+      RaiseFromScrub01: 0
+      RaiseScrub01: 0.654
+      ShowSeconds: 1.6
+      LiftScrub01: 0.99
+      LiftSeconds: 0.45
+      StowClipKey: stowCatch
+      StowSeconds: 1
+      StowScrub01: 0.99
   Look:
     Line:
       MaxSagM: 0.55
@@ -62,16 +82,16 @@ MonoBehaviour:
     FallbackJumpPeriodSeconds: 4.5
     WaterElementOrder: 49
     SplashFrames:
-    - {fileID: -1164736854261958497, guid: 14b020d426052fa8ed59edf86df76859, type: 3}
-    - {fileID: 732158073382240692, guid: 14b020d426052fa8ed59edf86df76859, type: 3}
-    - {fileID: -1929976222771213117, guid: 14b020d426052fa8ed59edf86df76859, type: 3}
-    - {fileID: 7502845539170666822, guid: 14b020d426052fa8ed59edf86df76859, type: 3}
-    - {fileID: 437714781892716645, guid: 14b020d426052fa8ed59edf86df76859, type: 3}
-    - {fileID: -1280746555800692511, guid: 14b020d426052fa8ed59edf86df76859, type: 3}
-    - {fileID: 8958423535173121114, guid: 14b020d426052fa8ed59edf86df76859, type: 3}
-    - {fileID: -4411448151709350727, guid: 14b020d426052fa8ed59edf86df76859, type: 3}
+    - {fileID: -1164736854261958497, guid: 569f17ce59944248bb2f75698d06ccc8, type: 3}
+    - {fileID: 732158073382240692, guid: 569f17ce59944248bb2f75698d06ccc8, type: 3}
+    - {fileID: -1929976222771213117, guid: 569f17ce59944248bb2f75698d06ccc8, type: 3}
+    - {fileID: 7502845539170666822, guid: 569f17ce59944248bb2f75698d06ccc8, type: 3}
+    - {fileID: 437714781892716645, guid: 569f17ce59944248bb2f75698d06ccc8, type: 3}
+    - {fileID: -1280746555800692511, guid: 569f17ce59944248bb2f75698d06ccc8, type: 3}
+    - {fileID: 8958423535173121114, guid: 569f17ce59944248bb2f75698d06ccc8, type: 3}
+    - {fileID: -4411448151709350727, guid: 569f17ce59944248bb2f75698d06ccc8, type: 3}
     SplashFps: 14
-    FishDrawScale: 2
+    FishDrawScale: 1
     Approach:
       Seconds: 5
       FadeInSeconds: 0.6
@@ -94,5 +114,19 @@ MonoBehaviour:
       BedShadowColor: {r: 0.05, g: 0.08, b: 0.1, a: 0.45}
       BedShadowOffsetPerM: {x: 0.12, y: -0.18}
       BedShadowMaxDepthM: 2.5
+    CastLeaveAt01: 0.3
+    CastArcHeightM: 0.8
+    CastSettleSeconds: 0.6
+    LandTakeSeconds: 0.6
+    LandHookDropM: 0.3
+    LandBreakOutM: 2
+    LandUnderTipAt01: 0.5
+    LandSwingDegrees: 10
+    LandSwingHz: 1.5
+    LandUnhookSeconds: 0.5
+    LandUnhookTailM: 0.35
+    ShowGripFromMouthM: 0.12
+    LiftHeadClearanceM: 0.1
+    CarryDeckClearanceM: 0.25
   CatchSpotId: spot.st_peters.wharf_head
   MaxSeaState01: 0.6

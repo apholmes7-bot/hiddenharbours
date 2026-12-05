@@ -38,6 +38,17 @@ namespace HiddenHarbours.Tests.Art.EditMode
         // The one other stencil user the guard at the end lets past, by this path alone; the test after it says why.
         const string FigureTargetShaderPath = "Assets/_Project/Art/Shaders/HiddenHarboursFigurePixelTarget.shader";
         const string FigureTargetCodePath = "Assets/_Project/Code/Art/IsoFacetFigureTarget.cs";
+        // The lamp pool's roof mask: the lit sprite marks one bit, the pool tests it. Let past by these paths alone,
+        // because the shades own the low seven bits and the mask the top one; the test after the guard proves both.
+        const string PoolMaskWriterPath = "Assets/_Project/Art/Shaders/HiddenHarboursLitSprite.shader";
+        const string PoolMaskReaderPath = "Assets/_Project/Art/Shaders/HiddenHarboursLampPool.shader";
+        const int ShadeStencilMask = 127, PoolMaskBit = 128;
+        static readonly string[] ShadeShaderPaths =
+        {
+            "Assets/_Project/Art/Shaders/HiddenHarboursSpriteShadow.shader",
+            "Assets/_Project/Art/Shaders/HiddenHarboursHullSunShadow.shader",
+            "Assets/_Project/Art/Shaders/HiddenHarboursPlantShadow.shader",
+        };
 
         readonly List<Object> _spawned = new List<Object>();
 
@@ -623,6 +634,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 // PlantFieldSunShadowTests.Material_UsesTheSameShadeStencilAndBlend pins its material state to SpriteShadowShade.
                 if (path.Replace('\\', '/') == "Assets/_Project/Art/Shaders/HiddenHarboursPlantShadow.shader") continue;
                 if (path.Replace('\\', '/') == FigureTargetShaderPath) continue;   // its own depth-stencil: the next test
+                // The roof mask's top bit, disjoint from the shades' low seven: TheRoofMask_IsTheTopBit_TheShadesNeverTouchIt.
+                if (path.Replace('\\', '/') == PoolMaskWriterPath || path.Replace('\\', '/') == PoolMaskReaderPath) continue;
                 if (Regex.IsMatch(File.ReadAllText(path), @"(?m)^\s*Stencil\s*$|(?m)^\s*Stencil\s*\{"))
                     offenders.Add(path);
             }
@@ -630,6 +643,80 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 "Another shader has started using the stencil buffer. The sun shadows claim it per frame to " +
                 "stop two shadows darkening the ground twice; a second consumer means whichever draws first " +
                 "silently suppresses the other. Give one of them a different bit and say which is which.");
+        }
+
+        /// <summary>
+        /// Why the guard above may let the lamp pool's roof mask share the camera's stencil: the two never touch
+        /// the same bit, so "first shadow wins" holds on a marked roof and the mask survives a shadow on it.
+        /// <list type="number">
+        /// <item>every sun shade (sprite, hull, plant) reads and writes the low seven bits only, and every shade
+        /// material's reference fits inside them;</item>
+        /// <item>the lit sprite writes only its <c>_PoolMaskStencil</c> bit (write mask = the bit, always replace);</item>
+        /// <item>the pool only reads its bit (read mask = the bit, keep), so it writes nothing;</item>
+        /// <item>every material on either shader sets that bit to 0 (marks nothing) or the top bit.</item>
+        /// </list>
+        /// </summary>
+        [Test]
+        public void TheRoofMask_IsTheTopBit_TheShadesNeverTouchIt()
+        {
+            foreach (string path in ShadeShaderPaths)
+                foreach (string block in StencilBlocks(path))
+                {
+                    // A block that always passes and keeps (the hull's caster pass) touches no bit at all.
+                    if (block.Contains("Comp Always") && block.Contains("Pass Keep") && !block.Contains("Fail") && !block.Contains("ZFail")) continue;
+                    StringAssert.Contains("ReadMask " + ShadeStencilMask, block, path + " reads only the shade's bits");
+                    StringAssert.Contains("WriteMask " + ShadeStencilMask, block, path + " writes only the shade's bits");
+                }
+            Assert.AreEqual(0, ShadeStencilMask & PoolMaskBit, "the shade's bits and the mask's bit are disjoint");
+
+            string writer = StencilBlock(PoolMaskWriterPath);
+            StringAssert.Contains("WriteMask [_PoolMaskStencil]", writer);
+            StringAssert.Contains("Pass Replace", writer);
+            StringAssert.DoesNotContain("ReadMask", writer);
+            string reader = StencilBlock(PoolMaskReaderPath);
+            StringAssert.Contains("ReadMask [_PoolMaskStencil]", reader);
+            StringAssert.Contains("Pass Keep", reader);
+            StringAssert.DoesNotContain("WriteMask", reader);
+
+            var writerShader = AssetDatabase.LoadAssetAtPath<Shader>(PoolMaskWriterPath);
+            var readerShader = AssetDatabase.LoadAssetAtPath<Shader>(PoolMaskReaderPath);
+            var shades = new HashSet<Shader>();
+            foreach (string path in ShadeShaderPaths) shades.Add(AssetDatabase.LoadAssetAtPath<Shader>(path));
+            int checkedMaterials = 0;
+            foreach (string guid in AssetDatabase.FindAssets("t:Material", new[] { "Assets/_Project" }))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
+                if (mat == null || mat.shader == null) continue;
+                if (mat.shader == writerShader || mat.shader == readerShader)
+                {
+                    int bit = mat.GetInt("_PoolMaskStencil");
+                    Assert.IsTrue(bit == 0 || bit == PoolMaskBit, path + " marks bit " + bit + ", not 0 or the top bit");
+                    checkedMaterials++;
+                }
+                else if (shades.Contains(mat.shader) && mat.HasProperty("_StencilRef"))
+                    Assert.AreEqual(0, Mathf.RoundToInt(mat.GetFloat("_StencilRef")) & ~ShadeStencilMask,
+                        path + "'s shade reference reaches the mask's bit");
+            }
+            Assert.Greater(checkedMaterials, 0, "the pool and the lit sprites were found");
+        }
+
+        /// <summary>The text of each of a shader's stencil blocks, whitespace folded.</summary>
+        static List<string> StencilBlocks(string path)
+        {
+            var blocks = new List<string>();
+            foreach (Match m in Regex.Matches(File.ReadAllText(path), @"(?m)^[ \t]*Stencil\s*\{([^}]*)\}"))
+                blocks.Add(Regex.Replace(m.Groups[1].Value, @"\s+", " ").Trim());
+            Assert.IsNotEmpty(blocks, path + " has a stencil block");
+            return blocks;
+        }
+
+        /// <summary>The text of a shader's one stencil block.</summary>
+        static string StencilBlock(string path)
+        {
+            List<string> blocks = StencilBlocks(path);
+            Assert.AreEqual(1, blocks.Count, path + " has exactly one stencil block");
+            return blocks[0];
         }
 
         /// <summary>
