@@ -18,7 +18,7 @@
    },
    {
     "path": "rice-point-kit/rptHarbour.js",
-    "sha256Lf": "9a20f55a77ef2e95dd5815c61ea9eca6a5a45d1ba2de45607afa697638fc3f0c"
+    "sha256Lf": "66a3591d1700c53d6a75db2fb4117a6e119f1bc9021919d2462c633a74680595"
    },
    {
     "path": "rice-point-kit/rptRoad.js",
@@ -31,7 +31,7 @@
   },
   "revisions": {
    "NmcStores": "1.1 (10-06: the side docks)",
-   "RptHarbour": "1.1 (Rice Point group A, 12-05)",
+   "RptHarbour": "1.2 (Rice Point group A, 12-05: lamp kinds)",
    "RptRoad": "1.1 (Rice Point group D, 12-05: the wharf house boarded today, the bunkhouse at stage 2)"
   }
  },
@@ -429,11 +429,11 @@
   }
  },
  "sidecars": {
-  "RptRoad_strandHouse.gameplay.json": "b478476d56794c7ded3e7d844b9fef8b7579030718dc3b6d5ed4bbba2d346496",
-  "RptRoad_coveHouse.gameplay.json": "2056d4b9cad88e32a48bb1a894e2d9cde898d43c79f95a89ba66c52a5e9a4721",
-  "RptRoad_brookHouse.gameplay.json": "80790bc1d0ce0b28431063c9840acb516451fb9b50d1ec7e9ff22e4b8e3f5276",
-  "RptRoad_marshCottage.gameplay.json": "6476621d6d830960e612b417aae5bbcfda3ce6bcc8023bf3bbd74ec0e7a044aa",
+  "RptRoad_strandHouse.gameplay.json": "e541b64881438141a9d92c91a76878fbac414a4f283b786321e733dc7bcf9410",
+  "RptRoad_coveHouse.gameplay.json": "1f6eb7b58f660c0a12b1e9fcd60d9364f534585444f9f95e8918ae64834c4b1e",
+  "RptRoad_brookHouse.gameplay.json": "c1bcca045bed182a9a82ddc1c0e8758d9726b3793b07db45cd608bbb654cfb70",
+  "RptRoad_marshCottage.gameplay.json": "bdf7305c9f00f752d0d04550f9eeb543c872cc9424d77a0758a86bc0895334c1",
   "RptRoad_wharfHouse.gameplay.json": "29678227fcf574b555654066072de8a23311758b1a15590f7cf6ca0c0c410ee8",
-  "RptRoad_wharfHouse_bunkhouse.gameplay.json": "f19cf03c14ba3310a7f952d508a59183f958381201f530cde0f5032a3054d327"
+  "RptRoad_wharfHouse_bunkhouse.gameplay.json": "33df03ff4710c1866142e88642751ff70df4e53cda1aa4d7d606e82aa6d0e2ed"
  }
 }
