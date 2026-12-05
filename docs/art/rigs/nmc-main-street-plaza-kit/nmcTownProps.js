@@ -199,11 +199,22 @@
     for (let b = 0; b < n; b++) { const e = (b - (n - 1) / 2) * 1.5; box(C, e - 0.6, e + 0.6, -0.6, 0.6, 0, 0.4, 'cedarN', { tag: 'beds.box', tex: TEX.boardsE, ef: { mat: 'cedarN', tex: TEX.boardsE }, top: 'cedarN' }); flat(C, e - 0.54, e + 0.54, -0.54, 0.54, 0.41, 'soil', { tag: 'beds.soil', tex: TEX.bark });
       for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) { const k = hsh(i + b * 3, j, sd + 23), x = e - 0.36 + i * 0.36, y = -0.36 + j * 0.36; if (k < 0.15) continue; cyl(C, x, y, 0.12, 0.41, 0.55 + 0.25 * k, 6, 'leaf', { tag: 'beds.plant', top: k > 0.8 ? 'red' : k > 0.65 ? 'yel' : 'leaf' }); } }
     C.dims = { w: n * 1.5, d: 1.2, h: 0.8, floor: 0 }; });
-  /* a picket fence from its west end along e (u 0..len, the piece centred on its middle); o.gate [u0, u1] left open; roses along it */
-  def('picketFence', 'A picket fence', [-3.5, 3.5, -0.2, 0.2], function (C) { const o = C.s.o, L = o.len || 7, g = o.gate;
-    rail(C, [-L / 2, 0], [L / 2, 0], 0, { mat: 'trimW', h: 0.95, gaps: g ? [g] : [] }); if (g) for (const u of g) box(C, -L / 2 + u - 0.06, -L / 2 + u + 0.06, -0.06, 0.06, 0, 1.2, 'trimW', { tag: 'picket.gatePost', top: 'trimW' });
-    if (o.roses) for (let u = 0.6; u < L - 0.3; u += 1.15) { if (g && u > g[0] - 0.4 && u < g[1] + 0.4) continue; const k = hsh(Math.round(u * 10), 3, 29); shrub(C, -L / 2 + u, 0.32, 0, 0.3 + 0.08 * k, 'leaf', k > 0.5 ? 'rose' : 'pink'); }
-    C.dims = { w: L, d: 0.3, h: 1.2, floor: 0 }; });
+  /* The same fence as the Nine Mile Creek picket builder already on main (nmc-shore-kit/nmcShorePieces.js, picketFence): the numbers below are its numbers,
+     so a row drawn here and a row drawn there are one fence. Posts every PICKET.bay with caps, two rails, pointed pickets PICKET.pitch apart,
+     an arched gate with a latch, roses behind. */
+  const PICKET = { h: 0.95, bay: 2.4, pitch: 0.16, post: 0.1, postN: 0.06, half: 0.04, rails: [0.25, 0.72], railH: 0.08, arch: 0.16, roseStep: 2.9 };
+  def('picketFence', 'A picket fence', [-3.5, 3.5, -0.2, 1], function (C) { const o = C.s.o, len = o.len || 7, e0 = -len / 2, gate = o.gate || null, m = 'trimW', P = PICKET, h = P.h, fl = Math.floor;
+    const runs = gate ? [[0, gate[0]], [gate[1], len]] : [[0, len]];
+    for (const [s0, s1] of runs) { if (s1 - s0 < 0.1) continue; const np = Math.max(1, Math.round((s1 - s0) / P.bay));
+      for (let k = 0; k <= np; k++) { const e = e0 + s0 + (s1 - s0) * k / np; box(C, e - P.post / 2, e + P.post / 2, P.postN - P.post / 2, P.postN + P.post / 2, 0, h + 0.1, m, { tag: 'fence.post' }); box(C, e - 0.07, e + 0.07, -0.01, 0.13, h + 0.1, h + 0.15, m, { tag: 'fence.postCap', b: 1 }); }
+      for (const z of P.rails) box(C, e0 + s0, e0 + s1, 0.02, 0.06, z, z + P.railH, m, { tag: 'fence.rail' });
+      const n = Math.max(1, Math.round((s1 - s0) / P.pitch)); for (let k = 0; k < n; k++) { const e = e0 + s0 + (s1 - s0) * (k + 0.5) / n; box(C, e - P.half, e + P.half, 0, 0.02, 0.08, h - 0.06, m, { tag: 'fence.picket', noTop: true });
+        F(C, [[e - P.half, 0, h - 0.06], [e + P.half, 0, h - 0.06], [e, 0, h + 0.02]], m, { tag: 'fence.picket' }); } }
+    if (gate) { const g0 = e0 + gate[0], g1 = e0 + gate[1], n = Math.max(2, Math.round((g1 - g0) / P.pitch)); for (const z of P.rails) box(C, g0 + 0.04, g1 - 0.04, -0.06, -0.02, z, z + P.railH, m, { tag: 'fence.gate' });
+      for (let k = 0; k < n; k++) { const e = g0 + 0.04 + (g1 - g0 - 0.08) * (k + 0.5) / n, t = (k + 0.5) / n, zt = h + P.arch * Math.sin(Math.PI * t); box(C, e - P.half, e + P.half, -0.08, -0.06, 0.1, zt, m, { tag: 'fence.gate' }); }
+      box(C, g1 - 0.14, g1 - 0.08, -0.1, -0.08, 0.7, 0.76, 'iron', { tag: 'fence.latch' }); }
+    if (o.roses) for (const [s0, s1] of runs) for (let s = s0 + 1.1; s < s1 - 0.6; s += P.roseStep) { const e = e0 + s + (hsh(fl(s * 3), 2, 411) - 0.5) * 0.6, r = 0.42 + 0.14 * hsh(fl(s * 5), 3, 412); shrub(C, e, 0.5, 0, r, 'leaf', hsh(fl(s), 7, 413) > 0.45 ? 'pink' : 'red'); }
+    C.dims = { w: len, d: 0.9, h: 1.1, floor: 0 }; });
   def('birdbath', 'A birdbath', [-0.35, 0.35, -0.35, 0.35], function (C) { cyl(C, 0, 0, 0.22, 0, 0.08, 8, 'stoneL', { tag: 'bath.foot', top: 'stoneL' }); cyl(C, 0, 0, 0.08, 0.08, 0.72, 7, 'stoneL', { tag: 'bath.stem' });
     cyl(C, 0, 0, 0.34, 0.72, 0.82, 10, 'stoneL', { tag: 'bath.bowl', top: 'stoneL' }); cyl(C, 0, 0, 0.27, 0.82, 0.825, 10, 'water', { tag: 'bath.water', top: 'water' }); C.dims = { w: 0.7, d: 0.7, h: 0.83, floor: 0 }; });
   def('pottingBench', 'A potting bench', [-0.8, 0.8, -0.35, 0.35], function (C) { for (const [x, y] of [[-0.7, -0.28], [0.7, -0.28]]) box(C, x - 0.04, x + 0.04, y - 0.04, y + 0.04, 0, 0.88, 'cedarN', { tag: 'potting.leg' });

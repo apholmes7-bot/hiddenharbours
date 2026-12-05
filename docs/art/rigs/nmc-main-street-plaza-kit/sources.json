@@ -40,7 +40,7 @@
   },
   {
    "path": "docs/art/rigs/nmc-main-street-plaza-kit/nmcTownProps.js",
-   "sha256Lf": "cd61b80bb4d191094b6c569f8da04c6a3d4ba2e334634bc7701a83c35ca2a5f5"
+   "sha256Lf": "f94e8b96873a923fb556bb4e8b96cddb61b3b2bc00bb2fce31b9893466709bd7"
   }
  ],
  "records": [
@@ -174,11 +174,11 @@
   "planterBench_0d9234.png": "28d1a63eec7f9edfe8a83abcd9df5914b7af6b59799aa10d51ee74c5d8d7f664",
   "gardenBed_00ce2e.png": "27f3d6c1a929df388632e0d258ad2c03b61b3f475ef6530250be42dc309f1240",
   "dockBench_814525.png": "a374b7d34b7996dc84e22e35c12e4e512794116d1b1756c9f14ff84d01085b1b",
-  "picketFence_94af3b.png": "52f0f42c0e56171eb6842b5c00e2e0d08d9f2f774845b5a6fd4910b184028a52",
+  "picketFence_94af3b.png": "1d064ecc1da3873afb1507c6ff07408cad810c4978da5d8909dadf60e6fb46fc",
   "mailbox_23254b.png": "607ebdec7462cfe36a95265a00080fb301cf051eababffef272cde49ff8fe8d9",
   "gardenBed_b8e731.png": "2a0e0ea598becc386c76dba123e9d73ee3a8a7aeda49d2ceeaac63833119cfe5",
   "birdbath_383990.png": "5997e1f5a9bbab9829e869b1d3fd6faa3052b721b1747d9788ad3223727f3c23",
-  "picketFence_973f94.png": "e8164a946f6d5e057792473a26343f11f610082aa4ec1b3ea3f9b6d86fe525ab",
+  "picketFence_973f94.png": "d8f3e1eae7127048a2636811166df362fece29abce3a46eb0cd4d89c475c1379",
   "mailbox_f520c5.png": "2f49a7fe09c2bdd97ea2c479c11e1042959810a279f09fc3243f092dc0d5bac1",
   "gardenBed_03432d.png": "64f76a9e7b16ef3390d588462b825bee9d37c7d5ab5b3b52243f39ee60281c8d",
   "hedge_fdea51.png": "048784dbc136154f7e2468e7230e7f348029b5445bc4f407168bd2777a3d5d0e",

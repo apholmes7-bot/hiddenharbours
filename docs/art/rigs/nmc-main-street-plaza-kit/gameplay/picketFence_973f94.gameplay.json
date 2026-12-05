@@ -26,21 +26,21 @@
  "ppu": 32,
  "sprite": {
   "file": "picketFence_973f94.png",
-  "w": 241,
-  "h": 46,
+  "w": 243,
+  "h": 44,
   "pivotPx": [
-   120,
-   37
+   121,
+   36
   ],
   "pivotUnity": [
    0.498,
-   0.196
+   0.182
   ],
   "inkPx": [
    7,
    6,
-   232,
-   37
+   234,
+   35
   ]
  },
  "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
@@ -48,9 +48,9 @@
   0,
   0
  ],
- "dotsFlattened": 402,
+ "dotsFlattened": 475,
  "from": "the model’s dims, turned to the row’s facing",
- "height": 1.2,
+ "height": 1.1,
  "walk": "solid",
  "colliders": [
   {
