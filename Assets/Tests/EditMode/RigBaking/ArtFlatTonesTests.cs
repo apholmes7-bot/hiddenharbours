@@ -194,6 +194,44 @@ namespace HiddenHarbours.Tests.RigBaking
                 Assert.That(flatChk, Is.LessThan(oldChk), $"{rig} {opts}: {flatChk} checker cells flat against {oldChk}");
         }
 
+        // ---- 4. birds: seagullIsoRig.js, cormorantIsoRig.js --------------------------------------------------------
+
+        /// <summary>The herring gull and the cormorant (one painter): every facet on its nearer ramp step, small
+        /// plumage patches take the tone that walls them, so fewer lone pixels and no more checker cells than the old
+        /// arm, summed over the eight facings; coverage is the old arm's at every pixel; and the {outline:true} A/B
+        /// ring is a tone step, never the near-black keyline the old arm draws. The cormorant has no catalog entry
+        /// (no game side yet), so its rig file is run as it stands.</summary>
+        [TestCase("SeagullIso", "docs/art/rigs/seagullIsoRig.js", "{anim:'stand',frame:0}")]
+        [TestCase("SeagullIso", "docs/art/rigs/seagullIsoRig.js", "{anim:'fly',frame:2}")]
+        [TestCase("SeagullIso", "docs/art/rigs/seagullIsoRig.js", "{anim:'perch',frame:1}")]
+        [TestCase("CormorantIso", "docs/art/rigs/cormorantIsoRig.js", "{anim:'stand',frame:0}")]
+        [TestCase("CormorantIso", "docs/art/rigs/cormorantIsoRig.js", "{anim:'dry',frame:1}")]
+        [TestCase("CormorantIso", "docs/art/rigs/cormorantIsoRig.js", "{anim:'float',frame:0}")]
+        public void BirdRig_DrawsFlatByDefault_AndKeepsTheOldPictureAsTheAB(string rig, string rigPath, string opts)
+        {
+            using IRigScriptHost host = RigScriptHostFactory.Create();
+            host.Execute(System.IO.File.ReadAllText(System.IO.Path.Combine(RigCatalog.RepoRoot, rigPath)));
+            Assert.That(host.EvaluateNumber($"{rig}.FLAT_TONES.on?1:0"), Is.EqualTo(1), "flat tones are the default");
+            int w = (int)host.EvaluateNumber($"{rig}.W"), h = (int)host.EvaluateNumber($"{rig}.H");
+            int flatIso = 0, oldIso = 0, flatChk = 0, oldChk = 0, oldKey = 0;
+            for (int dir = 0; dir < 8; dir++)
+            {
+                byte[] flat = host.EvaluateBytes($"{rig}.render({dir},{opts})");
+                byte[] old = host.EvaluateBytes($"{rig}.render({dir},Object.assign({opts},{{flat:false}}))");
+                string what = $"{rig} {opts} dir {dir}";
+                flatIso += Isolated(flat, w, h); oldIso += Isolated(old, w, h);
+                flatChk += Checkerboards(flat, w, h); oldChk += Checkerboards(old, w, h);
+                for (int i = 3; i < flat.Length; i += 4)
+                    Assert.That(flat[i], Is.EqualTo(old[i]), $"{what}: flat tones never move coverage");
+                byte[] ringed = host.EvaluateBytes($"{rig}.render({dir},Object.assign({opts},{{outline:true}}))");
+                oldKey += Keyline(host.EvaluateBytes($"{rig}.render({dir},Object.assign({opts},{{outline:true,flat:false}}))"), 0x10, 0x1a, 0x19);
+                Assert.That(Keyline(ringed, 0x10, 0x1a, 0x19), Is.EqualTo(0), $"{what}: an asked-for ring is a tone step, not the keyline");
+            }
+            Assert.That(oldKey, Is.GreaterThan(0), $"{rig} {opts}: the A/B arm still keylines when asked");
+            Assert.That(flatIso, Is.LessThan(oldIso), $"{rig} {opts}: {flatIso} lone pixels flat against {oldIso}");
+            Assert.That(flatChk, Is.LessThanOrEqualTo(oldChk), $"{rig} {opts}: {flatChk} checker cells flat against {oldChk}");
+        }
+
         // ---- shared measures --------------------------------------------------------------------------------------
 
         static int Keyline(byte[] rgba, int r, int g, int b)
