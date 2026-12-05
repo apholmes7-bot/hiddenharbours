@@ -1,5 +1,6 @@
 /* NINE MILE CREEK, THE LOOK RULES PASS (rulings of 12-05): the store's sign takes four gooseneck lamps over it (GOOSE); every sign
-   letter is one art pixel per font pixel (LETTER); the pylon's price board is blank; a board whose words are not drawn records its
+   letter is one art pixel per font pixel (LETTER); the station's name, CREEK SERVICE, is on its three name boards (NAME); the pylon's
+   price board is blank; a board whose words are not drawn records its
    corners (board, FuelStop.boards) and every lamp its place (FuelStop.lamps); and the lit picture carries no dots (flat, SPECK).
    Bounds, cells, pivots and stations are as they were. The part 2C header follows. */
 /* NINE MILE CREEK, KEY SCENES PART 2C (hh-nmc-key-scenes/fuel-stop/, 2026-09-30): the wharf return's copy with one change, call 7 as
@@ -40,7 +41,8 @@
    FuelStop.relight(fr, sky, {need})  -> RGBA; FuelStop.levels(need); castShadow; view; stations(kind, o); footprint(kind) */
 (function (root) {
   'use strict';
-  const BRAND = { store: '', canopy: '', pylon: '', words: { store: 'words.nmc_station_store', canopy: 'words.nmc_station_canopy', pylon: 'words.nmc_station_pylon' } };   // the name is open: blank boards
+  const NAME = 'CREEK SERVICE';   // the station's name, ruled 12-05
+  const BRAND = { store: NAME, canopy: NAME, pylon: NAME, words: { store: 'words.nmc_station_store', canopy: 'words.nmc_station_canopy', pylon: 'words.nmc_station_pylon' } };   // the name is open: blank boards
   const S = 32, DEG = Math.PI / 180, ELEV = 40, CE40 = Math.cos(40 * DEG);
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
   const md = (a, m) => a - Math.floor(a / m) * m;
@@ -118,7 +120,7 @@
   G('>', ['01000', '00100', '00010', '00001', '00010', '00100', '01000']); G(' ', ['00000', '00000', '00000', '00000', '00000', '00000', '00000']);
   /* text on a face whose uv is (e along it, z up it): +1 on a letter pixel, -1 between. uC the text's centre, v0 its foot. */
   function textTex(str, uC, v0, scale) {
-    const cw = scale / S, ch = scale / (S * CE40), n = str.length, us = uC - (n * 6 - 1) * cw / 2;
+    const cw = scale / S, ch = scale / (S * CE40), n = str.length, us = Math.round((uC - (n * 6 - 1) * cw / 2) / cw) * cw;   // the word starts on a whole pixel, so no column falls on a pixel's edge
     return (u, v) => { const c = Math.floor((u - us) / cw), r = 6 - Math.floor((v - v0) / ch); if (c < 0 || r < 0 || r > 6 || c >= n * 6) return -1;
       const k = (c / 6) | 0, cc = c - k * 6; if (cc === 5) return -1; const g = FONT[str[k]]; return g && ((g[r] >> (4 - cc)) & 1) ? 1 : -1; }; }
   const textW = (str, scale) => (str.length * 6 - 1) * scale / S, textH = (scale) => 7 * scale / (S * CE40);
@@ -284,7 +286,7 @@
       box(C, -4.75, 4.75, nS, -hl + 0.1, sz0, sz1, 'sign', { tag: 'show.sign', s: { mat: 'sign', b: -1 }, top: 'trim' });
       if (l1) plate(C, -4.5, 4.5, nS - 0.005, z1, z1 + textH(sc), 'signR', { tag: 'show.sign', em: 'neon:red', tex: textTex(l1, 0, z1, sc) });
       plate(C, -4.5, 4.5, nS - 0.005, z2, z2 + textH(sc), 'sign', { tag: 'show.sign', em: 'neon:teal', tex: textTex(l2, 0, z2, sc) });
-      board(C, BRAND.words.store, -4.5, 4.5, nS - 0.005, z1, sz1 - 0.12);
+      if (!l1) board(C, BRAND.words.store, -4.5, 4.5, nS - 0.005, z1, sz1 - 0.12);
       for (const z of [sz0 + 0.08, sz1 - 0.08]) tube(C, -4.62, 4.62, nS - 0.005, z, 'red', { d: 0.03 });
       for (const e of [-4.62, 4.62]) box(C, e - 0.03, e + 0.03, nS - 0.035, nS - 0.005, sz0 + 0.08, sz1 - 0.08, 'tube', { tag: 'neon.tube', em: 'neon:red', b: 1, noN: true });
       // gooseneck lamps over the sign: an arm off the board's top, out over its face, a green shade lit beneath. Seen from
@@ -394,7 +396,7 @@
     box(C, -8.17, -7.83, -2.72, -2.38, 0.18, 1.46, 'ivory', { tag: 'pump.kero' }); box(C, -8.2, -7.8, -2.75, -2.35, 1.46, 1.6, 'signR', { tag: 'pump.kero', em: 'neon:amber', b: 1 });
     stick(C, [-7.82, -2.55, 1.2], [-7.6, -2.55, 0.9], 0.04, 'dark', { tag: 'pump.nozzle' }); stick(C, [-7.83, -2.55, 1.4], [-7.52, -2.55, 0.5], 0.03, 'rubber', { tag: 'pump.hose' });
     C.st.push({ id: 'nozzle.kero', verb: 'fuel', grade: 'kero', at: [-7.6, -2.55, 0.9], stand: [-7.0, -2.55], lpm: 30, reach: 3.2 });
-    deck(C, -hw, hw, -hl, hl, z0, z1, 'red', BRAND.canopy); board(C, BRAND.words.canopy, -hw, hw, -hl - 0.01, z0 + 0.12, z1 - 0.12);
+    deck(C, -hw, hw, -hl, hl, z0, z1, 'red', BRAND.canopy); if (!BRAND.canopy) board(C, BRAND.words.canopy, -hw, hw, -hl - 0.01, z0 + 0.12, z1 - 0.12);
     for (const e of [-10.6, -5.7, -2.3, 2.3, 5.7, 10.6]) for (const n of [-2.0, 1.8]) lamp(C, e, n, z0 - 0.1, '#e8efff', 0.8, 5.8);
     C.clear = z0;
   };
@@ -423,7 +425,7 @@
     box(C, -hw, hw, n0, n1, 3.4, 7.6, 'sign', { tag: 'pylon.cabinet', s: { mat: 'sign', b: -1 }, top: 'trim' });
     box(C, -hw - 0.05, hw + 0.05, n0 - 0.05, n1 + 0.05, 7.52, 7.62, 'band', { tag: 'pylon.cap' });
     const zb = 6.52; if (BRAND.pylon) plate(C, -hw + 0.12, hw - 0.12, n0 - 0.01, 6.38, 7.44, 'signR', { tag: 'pylon.brand', em: 'neon:red', tex: textTex(BRAND.pylon, 0, zb, LETTER) });
-    board(C, BRAND.words.pylon, -hw + 0.12, hw - 0.12, n0 - 0.01, 6.38, 7.44);
+    if (!BRAND.pylon) board(C, BRAND.words.pylon, -hw + 0.12, hw - 0.12, n0 - 0.01, 6.38, 7.44);
     // the price board is blank: no price is drawn until the board reads the station's own (PRICE is kept for the old rig's readers)
     board(C, 'pylon.price', -hw + 0.1, hw - 0.1, n0 - 0.01, 4.4, 6.25);
     const z = 3.56, w1 = textW('OPEN', LETTER), w2 = textW('24/7', LETTER), g = 0.375, e0 = -(w1 + g + w2) / 2;
@@ -524,7 +526,9 @@
     // the signs: recolour every neon, LED and glow emitter from its own ramp at its level; a halo round every lit letter
     const gb = fr.gb, W = fr.W, H = fr.H, N = W * H, core = new Uint8Array(N), ck = new Uint8Array(N), CK = Object.keys(NEONRGB);
     for (let i = 0; i < N; i++) { if (!gb.a[i]) continue; const e = gb.em[i]; if (!e) continue; const q = m.EK[e]; if (!q) continue;
-      const R = NEONRGB[q.col] || NEONRGB.white, lv = q.type === 'neon' ? L.neon : q.type === 'led' ? L.led : q.col === 'cool' ? L.cool : L.glow; if (lv < 0.04) continue; const a = i * 4, sb = gb.sb[i];
+      const R = NEONRGB[q.col] || NEONRGB.white, lv = q.type === 'neon' ? L.neon : q.type === 'led' ? L.led : q.col === 'cool' ? L.cool : L.glow; const a = i * 4, sb = gb.sb[i];
+      // an unlit letter keeps one tone whatever shadow crosses it, so a word is never broken by a shadow's edge
+      if (lv < 0.04) { if (q.type !== 'glow' && sb >= 1) { const M = fr.MA[gb.mi[i]], c = M.ramp[clamp(M.base + 1, 0, M.ramp.length - 1)]; px[a] = c[0]; px[a + 1] = c[1]; px[a + 2] = c[2]; } continue; }
       if (q.type === 'glow') { const c = R[clamp(1 + Math.round(lv * 2.6) + sb, 0, 5)]; px[a] = c[0]; px[a + 1] = c[1]; px[a + 2] = c[2]; continue; }
       if (sb >= 1) { const c = R[lv > 0.62 ? 5 : lv > 0.3 ? 4 : 3]; px[a] = c[0]; px[a + 1] = c[1]; px[a + 2] = c[2]; core[i] = 1; ck[i] = CK.indexOf(q.col); }
       else { const c = R[0], t = 0.5 * lv; px[a] = px[a] + (c[0] - px[a]) * t; px[a + 1] = px[a + 1] + (c[1] - px[a + 1]) * t; px[a + 2] = px[a + 2] + (c[2] - px[a + 2]) * t; } }

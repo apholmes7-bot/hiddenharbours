@@ -40,7 +40,9 @@ No new stock, fee or price is introduced here.
 
 - The store's sign takes four gooseneck lamps over it (`GOOSE`).
 - Every sign letter is one art pixel per font pixel (`LETTER`); no word is scaled.
-- The pylon's price board is blank. Name boards stay blank.
+- The station's name, CREEK SERVICE (`NAME`, ruled 12-05), is on the store's sign, the canopy fascia and the pylon.
+  The pylon's price board is blank.
+- A word starts on a whole pixel, and an unlit letter keeps one tone whatever shadow crosses it.
 - The lit picture carries no dots (`flat`): a patch of `SPECK` pixels or fewer alone in its colour, or a fragment of
   `FRAGMENT` or fewer that is nowhere two pixels thick, is folded into its surroundings. Sign letters and lit glass are
   left as drawn. Ragged runs along a shadow's edge that join a larger patch are the shared lighting file's and remain.
@@ -65,4 +67,4 @@ node docs/art/rigs/fuel-stop/checks/contact-sheet.cjs [before-ref]
 
 writes `review/fuel-stop.contact.png` (every placed kind at facing 4, as the rig stood at `before-ref`, default
 `main`, and as it stands, each on mid grey and on asphalt) and `review/fuel-stop.close.png` (the changed parts at
-three times size). Still open: the station's name (three blank boards).
+three times size). 

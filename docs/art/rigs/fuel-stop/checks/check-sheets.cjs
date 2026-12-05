@@ -9,7 +9,7 @@ for (const p of today.pieces) {
   assert.deepEqual(sidecar.gameplay, p.gameplay);
   assert.deepEqual(sidecar.lamps, JSON.parse(JSON.stringify(ctx.FuelStop.lamps(p.key, {}))), p.key + ' lamps');
   assert.deepEqual(sidecar.blankBoards, JSON.parse(JSON.stringify(ctx.FuelStop.boards(p.key, {}))), p.key + ' blank boards');
-  assert.equal(sidecar.derivedFromRigSha256, 'ec0044366827716fc21f1a99944c3ec353f3eab19947a6efd70fe2b509493747');
+  assert.equal(sidecar.derivedFromRigSha256, '90ffa71a51211344a44863bd0ddd4ee8d11d50e4065f4c598d5d5153b3338119');
 }
 const zlib = require('node:zlib');
 function decode(png) {

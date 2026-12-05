@@ -154,20 +154,21 @@ namespace HiddenHarbours.Tests.RigBaking
         }
 
         [Test]
-        public void TheStoresSign_CarriesItsGooseneckLamps_AndNoNameOrPriceWasAdded()
+        public void TheStoresSign_CarriesItsGooseneckLamps_TheRuledName_AndNoPrice()
         {
             string rig = File.ReadAllText(FuelStopRig);
             Assert.That(rig, Does.Contain("const GOOSE = { at: ["), "the store sign's gooseneck lamps");
             Assert.That(rig, Does.Contain("tag: 'show.lamp'"), "the lamps are drawn on the store's show face");
-            Assert.That(rig, Does.Contain("const BRAND = { store: '', canopy: '', pylon: '',"), "the name boards stay blank");
+            Assert.That(rig, Does.Contain("const NAME = 'CREEK SERVICE';"), "the station's ruled name");
+            Assert.That(rig, Does.Contain("const BRAND = { store: NAME, canopy: NAME, pylon: NAME,"), "the name is on the three name boards");
             Assert.That(File.ReadAllText(FuelStopRecord), Does.Contain("Id: station.nmc_store"));
             Assert.That(rig, Does.Contain("const LETTER = 1;"), "sign letters are one art pixel per font pixel");
             Assert.That(rig, Does.Not.Contain("['REG', PRICE.reg]"), "the price board is blank");
             object store = Json(FuelStopSidecars + "store.gameplay.json"), pylon = Json(FuelStopSidecars + "pylon.gameplay.json");
             Assert.That(Items(store, "lamps"), Has.Count.GreaterThanOrEqualTo(4), "the store's sidecar records its sign lamps");
-            Assert.That(Items(store, "blankBoards").Select(b => Str(b, "id")), Has.Member("words.nmc_station_store"));
+            Assert.That(Items(store, "blankBoards"), Is.Empty, "the store's name board is no longer blank");
             Assert.That(Items(pylon, "blankBoards").Select(b => Str(b, "id")),
-                Is.EquivalentTo(new[] { "words.nmc_station_pylon", "pylon.price" }), "the pylon's two blank boards and their corners");
+                Is.EquivalentTo(new[] { "pylon.price" }), "the pylon's price board stays blank, its corners recorded");
         }
 
         [Test]
