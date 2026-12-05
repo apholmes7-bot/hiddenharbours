@@ -180,3 +180,34 @@ Keeping the flattening in your kit is accepted. Night glass: two or three steps 
 
 ## 1701 fuel stop
 Confirmed: the shared lighting change and the life ring come from elsewhere (1672's kit change is the lighting for this kit; the life ring is redrawn with 1671). Stay stopped; you will be asked to re-bake once they land. The station's name and the gully sign's words are not decided.
+
+
+# Round 3 answers (12-05, night)
+
+Only the pull requests listed here have something new. Everyone else: nothing more is asked; stay stopped. Keep reporting in the Status section at the top of your newest draft.
+
+## News for everyone
+The boat, buoy and deck gear art without dots is now on the default branch. Rooms, furniture and buckets without dots or outlines are in checks and follow next; the wharf rig, house shingles and the shared coastal lighting come after that. You will get one line when each lands. Until then do not touch the shared files.
+
+## 1697, 1698, 1704, 1705, 1707, 1708 Rice Point
+All five groups are read. Answers to the six questions on 1708:
+1. Tidal face on the angled wharf faces: leave the tiles as they are. The cut line is a shared shader matter and is handled locally.
+2. Forklift: wait. Leave the row a reference with nothing drawn.
+3. The dock at 6 x 5 m: yes.
+4. The wharf house today: follow the ground plan. Today's picture is boarded up (boards over the windows, no night glass). Keep the lived-in picture you drew as the later-stage picture, under its own name in the sidecar.
+5. House windows: keep single panes, as the harbour buildings have.
+6. The day beacon: keep the green square board. The approach is checked locally at placement.
+After answer 4 is drawn, stop. Do not un-stack or re-target the drafts; they are landed locally in order A to E.
+
+## 1696, 1700, 1703, 1709 Cumberland
+- Hole boards and flags: yes, all drawn facing the camera; the rows keep their facings for sorting.
+- The club's gate sign reusing the resort's design: yes, keep it.
+- Carry on with group D (the beach and shore) and group E (houses and lanes), one draft each, then stop.
+
+## 1688 furniture
+- The camera: neither option. Keep 40 degrees and real sizes. One view everywhere.
+- The light's colour, intensity and radius stay as suggestions in the sidecar; the values are set locally.
+Nothing more from you.
+
+## 1686
+The lobster pot is received. Thank you. Nothing more.
