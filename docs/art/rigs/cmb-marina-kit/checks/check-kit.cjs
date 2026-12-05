@@ -84,5 +84,9 @@ row(!missing.length, 'group-a', LIST.length + ' items of the handoff’s Group A
 { const LKc = require('../lib/lampKinds.cjs'), GP = path.join(__dirname, '..', 'gameplay'), lamps = [];
   for (const f of fs.readdirSync(GP).filter(f => f.endsWith('.gameplay.json'))) { const sc = JSON.parse(fs.readFileSync(path.join(GP, f), 'utf8')); for (const l of ((sc.light || {}).lights || [])) lamps.push(l); }
   row(lamps.length > 0 && lamps.every(l => l.lampKind === 'LED' && l.colour === LKc.KINDS.LED), 'lamp-kinds', lamps.length + ' lamps, each an LED fitting in its cool white (' + LKc.KINDS.LED + ')'); }
+// the water side's lit fixtures (the same rulings): the pedestal's dome, the dock light, the lamp post's lantern and the gate's lamp each name
+// their lamp in the water manifest, LED in its colour, lit by the game and not painted; no other water part names a lamp
+{ const LKc = require('../lib/lampKinds.cjs'), lit = water.parts.filter(p => p.lamp), want = ['dock_light', 'gate', 'lamp_post', 'pedestal'];
+  row(JSON.stringify(lit.map(p => p.key).sort()) === JSON.stringify(want) && lit.every(p => p.lamp.lampKind === 'LED' && p.lamp.colour === LKc.KINDS.LED && p.lamp.painted === false), 'water-lamp-kinds', lit.length + ' water fixtures with a lamp (' + lit.map(p => p.key).join(', ') + '), each LED (' + LKc.KINDS.LED + '), lit by the game'); }
 console.log('RESULT  ' + (n - bad) + ' / ' + n + ' passed' + (bad ? ', ' + bad + ' FAILED' : ''));
 process.exitCode = bad ? 1 : 0;

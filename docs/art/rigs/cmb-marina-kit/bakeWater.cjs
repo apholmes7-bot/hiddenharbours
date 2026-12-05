@@ -17,13 +17,14 @@
    station is the marina kit's fixture, drawn on a carrier float and cut out of it by the rig's own per-pixel part buffer.
    Night. A part with window glass also gets <file>_glow.png: those pixels only, as they glow after dark, the same size and cells as
    its day sheet. Lamps, bulbs and lanterns are not painted into it (the owner's rule of 2026-12-05): the game lights each lamp, and
-   each lamp's place is in the manifest.
+   each lamp's place is in the manifest. A fixture with a lamp says which part of it is the lamp, and its kind and colour
+   (`lamp`: the marina's fittings are new, so LED, after the owner's rulings of 2026-12-05).
 
    Writes (the default outDir is Assets/_Project/Art/Sprites/Cumberland/MarinaWater; with another outDir no meta is written):
      CmbWater_<part>_<page>.png (+ _glow) . cmbMarinaWater.today.json (every part, frame, rect, pivot, sha256 and its rows)  */
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
 const META = require('./lib/meta.cjs'), host = require('../nmc-shore-kit/lib/host.cjs'), KS = require('../nmc-shore-kit/lib/keyScene.cjs');
-const DS = require('./lib/despeckle.cjs');
+const DS = require('./lib/despeckle.cjs'), LK = require('./lib/lampKinds.cjs');
 const KIT = __dirname, RIGS = path.resolve(KIT, '..'), ROOT = path.resolve(RIGS, '../../..');
 const ART = 'Assets/_Project/Art/Sprites/Cumberland/MarinaWater', DATA = 'Assets/_Project/Data/KeyScenes';
 const SCENES = ['keyscene.cmb_marina', 'keyscene.cmb_marina_ashore'];
@@ -67,11 +68,11 @@ const PARTS = [
 ];
 /* the marina kit's fixtures, each on a carrier float and cut out of it by part */
 const FIXTURES = [
-  { key: 'pedestal', label: 'a power and water pedestal: two 32 A outlets, two taps, a light dome', pieces: ['utilityPedestal'], item: { kind: 'pedestal2', id: 'pedestal0' } },
-  { key: 'dock_light', label: 'a bollard light on the float’s edge', pieces: [], item: { kind: 'dockLight' } },
-  { key: 'lamp_post', label: 'a marina lamp: a 4 m post, its lantern lit dusk to dawn (the records ask 3.5 m; the kit’s post is 4 m)', pieces: ['marinaLamp'], item: { kind: 'lampPost' } },
+  { key: 'pedestal', label: 'a power and water pedestal: two 32 A outlets, two taps, a light dome', pieces: ['utilityPedestal'], item: { kind: 'pedestal2', id: 'pedestal0' }, lamp: { what: 'the light dome on its head', kind: 'LED' } },
+  { key: 'dock_light', label: 'a bollard light on the float’s edge', pieces: [], item: { kind: 'dockLight' }, lamp: { what: 'the lens under its cap', kind: 'LED' } },
+  { key: 'lamp_post', label: 'a marina lamp: a 4 m post, its lantern lit dusk to dawn (the records ask 3.5 m; the kit’s post is 4 m)', pieces: ['marinaLamp'], item: { kind: 'lampPost' }, lamp: { what: 'the lantern at the post’s head', kind: 'LED' } },
   { key: 'dock_box', label: 'a dock box: a white locker with a lid', pieces: ['dockBox'], item: { kind: 'dockBox' } },
-  { key: 'gate', label: 'the security gate at a gangway’s head: card reader, self-closing leaf, fence panels, wings', pieces: ['gangwayGate'], item: { kind: 'gate', id: 'gate' } },
+  { key: 'gate', label: 'the security gate at a gangway’s head: card reader, self-closing leaf, fence panels, wings', pieces: ['gangwayGate'], item: { kind: 'gate', id: 'gate' }, lamp: { what: 'the lamp on the gate post’s head', kind: 'LED' } },
   { key: 'pump_out', label: 'the sewage pump-out', pieces: ['pumpOut'], item: { kind: 'pumpOut' } },
   { key: 'waste', label: 'the waste station: a bin screen, general and recycling bins, a bottle bank', pieces: ['binScreen'],
     items: [{ kind: 'binScreen', x: 0, y: 0.9, rot: 0, w: 4.8 }, { kind: 'binGeneral', x: -1.8, y: -0.25, rot: 0 }, { kind: 'binGeneral', x: -1.1, y: -0.25, rot: 0 },
@@ -165,7 +166,7 @@ function bake(outDir, opts) { opts = opts || {}; const real = !!opts.real, ctx =
       pivot: d.floating ? 'the module origin on the mean waterline (z 0); its deck is freeboard above it' : 'the module origin on its deck (world z = elevation)' }, cells, 0); }
   for (const fx of FIXTURES) { const d = defineFixture(ctx, fx), keep = fixtureKeep(ctx, d), cells = frames(ctx, d.modelKey, keep);
     record(fx.key, fx.label, { pieces: fx.pieces, fixture: fx.item ? fx.item.kind : fx.items.map(i => i.kind), source: 'nmc-marina-kit/marinaRig.js (MarinaGeo.BUILD)', standsOn: 'a deck or the apron (its pivot is its foot)',
-      pivot: 'the fixture’s foot on the deck it stands on' }, cells, FREEBOARD); }
+      pivot: 'the fixture’s foot on the deck it stands on', ...(fx.lamp ? { lamp: Object.assign({ what: fx.lamp.what }, LK.kindOf({ kind: fx.lamp.kind, p: fx.key, c: null }), { when: 'night', painted: false }) } : {}) }, cells, FREEBOARD); }
   { const cells = []; const poses = [];
     for (let step = 0; step < STEPS; step++) { const g = defineGangway(ctx, step), c = frames(ctx, g.modelKey); poses.push({ step, drop: g.drop, tide: g.tide, landZ: r3(APRON - g.drop) }); for (const q of c) { q.frame = step * FACINGS + q.frame; cells.push(q); } }
     // one part per tide step, as Nine Mile Creek's gangway poses
