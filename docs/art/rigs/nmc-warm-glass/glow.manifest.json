@@ -2,12 +2,10 @@
  "schema": "hidden-harbours/nmc-warm-glass-manifest@1",
  "rule": "README.md, \"The warm-glass rule\"",
  "ramp": {
-  "deep": "#5c3a1a",
   "shade": "#93602b",
   "edge": "#c88b3d",
   "mid": "#e6b35a",
-  "centre": "#f6d68b",
-  "hot": "#fff0c2"
+  "centre": "#f6d68b"
  },
  "ppu": 32,
  "nightSky": {
@@ -19,7 +17,8 @@
   "cloud": 0.1,
   "wind": 0.3
  },
- "shownOver": "the day picture, from dusk to dawn, on the same pivot (alpha 0 or 255; only the pixels the lights change)",
+ "shownOver": "the day picture, from dusk to dawn, on the same pivot (alpha 0 or 255; warm window glass only: no lamp, no sign light, no light pool)",
+ "lamps": "each building’s <day name>_lamps.json: the lamps the night picture does not paint, for the game to light",
  "buildings": [
   {
    "name": "NmcFishPlant_exterior",
@@ -55,6 +54,8 @@
      ]
     }
    ],
+   "lampsFile": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcFishPlant_exterior_lamps.json",
+   "lamps": 7,
    "cells": [
     {
      "cell": 0,
@@ -67,6 +68,7 @@
      ],
      "panes": 49,
      "windows": 21,
+     "lampsShowing": 2,
      "steps": {
       "3 steps": 39,
       "dim 3 steps": 10
@@ -84,8 +86,8 @@
    ],
    "panesSeen": 49,
    "windowsSeen": 21,
-   "litPixels": 90284,
-   "glowSha256Pixels": "ccf2a45f48592fc62fd53a0c84180eb85be53b5864472a1c7c41f4282614e13b",
+   "litPixels": 90260,
+   "glowSha256Pixels": "791d43a19b5ee7e6567198d91c2ea65e3e8f2466835e4d1301cc6a794abcf5f1",
    "daySha256Pixels": "32737402074e5dbb72574ca73c5db9d9ca97a820334029869f151c22f3bb7a67"
   },
   {
@@ -122,6 +124,8 @@
      ]
     }
    ],
+   "lampsFile": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcCommunityHall_exterior_lamps.json",
+   "lamps": 1,
    "cells": [
     {
      "cell": 0,
@@ -134,6 +138,7 @@
      ],
      "panes": 12,
      "windows": 3,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 12
      },
@@ -310,6 +315,8 @@
      ]
     }
    ],
+   "lampsFile": "Assets/_Project/Art/Sprites/NineMileCreek/SetPieces/SetPiece_officeTrailer_lamps.json",
+   "lamps": 7,
    "cells": [
     {
      "cell": 0,
@@ -322,6 +329,7 @@
      ],
      "panes": 3,
      "windows": 3,
+     "lampsShowing": 4,
      "steps": {
       "3 steps": 3
      },
@@ -343,6 +351,7 @@
      ],
      "panes": 4,
      "windows": 4,
+     "lampsShowing": 4,
      "steps": {
       "3 steps": 4
      },
@@ -364,6 +373,7 @@
      ],
      "panes": 1,
      "windows": 1,
+     "lampsShowing": 6,
      "steps": {
       "3 steps": 1
      },
@@ -383,12 +393,12 @@
      ],
      "panes": 5,
      "windows": 4,
+     "lampsShowing": 5,
      "steps": {
       "3 steps": 5
      },
      "treatments": {
-      "blind 1/4": 1,
-      "curtain left": 1,
+      "blind 1/4": 2,
       "plain": 2
      },
      "unframedLeftUnlit": []
@@ -404,12 +414,12 @@
      ],
      "panes": 4,
      "windows": 3,
+     "lampsShowing": 7,
      "steps": {
       "3 steps": 4
      },
      "treatments": {
-      "blind 1/4": 1,
-      "curtain left": 1,
+      "blind 1/4": 2,
       "plain": 1
      },
      "unframedLeftUnlit": []
@@ -425,12 +435,13 @@
      ],
      "panes": 5,
      "windows": 4,
+     "lampsShowing": 5,
      "steps": {
       "3 steps": 5
      },
      "treatments": {
-      "blind 1/4": 1,
-      "curtain left": 2,
+      "blind 1/4": 2,
+      "curtain left": 1,
       "plain": 1
      },
      "unframedLeftUnlit": []
@@ -446,6 +457,7 @@
      ],
      "panes": 1,
      "windows": 1,
+     "lampsShowing": 5,
      "steps": {
       "3 steps": 1
      },
@@ -465,6 +477,7 @@
      ],
      "panes": 4,
      "windows": 4,
+     "lampsShowing": 4,
      "steps": {
       "3 steps": 4
      },
@@ -479,9 +492,9 @@
    ],
    "panesSeen": 27,
    "windowsSeen": 24,
-   "litPixels": 9565,
-   "glowSha256Pixels": "e12490d0956e64383750dea7981574905409bdbf6e54b80d0372a7abefb010e4",
-   "daySha256Pixels": "32cdb7cac9551b923ae7921d49e2e95af3fd62e17add617ab57105fbae596dbd"
+   "litPixels": 9247,
+   "glowSha256Pixels": "a3443e6aa695723e76055b86aa993b05a9bb79a6a80602034d9bc1e5151367d2",
+   "daySha256Pixels": "e968c0fa175178626f2e0289d2b8adfca3f34e6dd182c448dfc33ac617507b9b"
   },
   {
    "name": "SetPiece_restaurant",
@@ -643,6 +656,8 @@
      ]
     }
    ],
+   "lampsFile": "Assets/_Project/Art/Sprites/NineMileCreek/SetPieces/SetPiece_restaurant_lamps.json",
+   "lamps": 49,
    "cells": [
     {
      "cell": 0,
@@ -655,6 +670,7 @@
      ],
      "panes": 7,
      "windows": 4,
+     "lampsShowing": 45,
      "steps": {
       "3 steps": 7
      },
@@ -675,6 +691,7 @@
      ],
      "panes": 8,
      "windows": 6,
+     "lampsShowing": 47,
      "steps": {
       "1 step": 1,
       "3 steps": 7
@@ -698,6 +715,7 @@
      ],
      "panes": 2,
      "windows": 2,
+     "lampsShowing": 45,
      "steps": {
       "3 steps": 2
      },
@@ -718,6 +736,7 @@
      ],
      "panes": 15,
      "windows": 7,
+     "lampsShowing": 47,
      "steps": {
       "3 steps": 15
      },
@@ -739,6 +758,7 @@
      ],
      "panes": 13,
      "windows": 5,
+     "lampsShowing": 47,
      "steps": {
       "3 steps": 13
      },
@@ -760,6 +780,7 @@
      ],
      "panes": 13,
      "windows": 5,
+     "lampsShowing": 44,
      "steps": {
       "3 steps": 13
      },
@@ -781,6 +802,7 @@
      ],
      "panes": 0,
      "windows": 0,
+     "lampsShowing": 42,
      "steps": {},
      "treatments": {},
      "unframedLeftUnlit": []
@@ -796,6 +818,7 @@
      ],
      "panes": 6,
      "windows": 4,
+     "lampsShowing": 46,
      "steps": {
       "1 step": 1,
       "3 steps": 5
@@ -809,8 +832,8 @@
    ],
    "panesSeen": 64,
    "windowsSeen": 33,
-   "litPixels": 47497,
-   "glowSha256Pixels": "cb14ae5b3c6e62f2162cd88efe14b7fa9caca958d85601a488916dbb6869bcea",
+   "litPixels": 43735,
+   "glowSha256Pixels": "9ecc47b07d104e8b73de536cd522753c8039d5c3598755a2a2e359d4ab7a9708",
    "daySha256Pixels": "add81422cb8eb27fa906da58b7026581f68a9702c59307a3624ea720a682e9a4"
   },
   {
@@ -839,11 +862,11 @@
      ],
      "pivotUnity": [
       0.48979592,
-      0.5413534
+      0.42105263
      ],
      "pivotPx": [
       144,
-      122
+      154
      ]
     },
     {
@@ -857,11 +880,11 @@
      ],
      "pivotUnity": [
       0.4931973,
-      0.42105263
+      0.38721806
      ],
      "pivotPx": [
       439,
-      154
+      163
      ]
     },
     {
@@ -973,6 +996,8 @@
      ]
     }
    ],
+   "lampsFile": "Assets/_Project/Art/Sprites/NineMileCreek/SetPieces/SetPiece_fishMarket_lamps.json",
+   "lamps": 3,
    "cells": [
     {
      "cell": 0,
@@ -985,6 +1010,7 @@
      ],
      "panes": 0,
      "windows": 0,
+     "lampsShowing": 0,
      "steps": {},
      "treatments": {},
      "unframedLeftUnlit": []
@@ -1000,6 +1026,7 @@
      ],
      "panes": 0,
      "windows": 0,
+     "lampsShowing": 1,
      "steps": {},
      "treatments": {},
      "unframedLeftUnlit": []
@@ -1015,6 +1042,7 @@
      ],
      "panes": 0,
      "windows": 0,
+     "lampsShowing": 0,
      "steps": {},
      "treatments": {},
      "unframedLeftUnlit": []
@@ -1028,12 +1056,14 @@
       294,
       266
      ],
-     "panes": 1,
-     "windows": 1,
+     "panes": 2,
+     "windows": 2,
+     "lampsShowing": 1,
      "steps": {
-      "3 steps": 1
+      "3 steps": 2
      },
      "treatments": {
+      "curtain right": 1,
       "plain": 1
      },
      "unframedLeftUnlit": []
@@ -1047,12 +1077,15 @@
       294,
       266
      ],
-     "panes": 1,
-     "windows": 1,
+     "panes": 2,
+     "windows": 2,
+     "lampsShowing": 1,
      "steps": {
-      "1 step": 1
+      "1 step": 1,
+      "3 steps": 1
      },
      "treatments": {
+      "curtain right": 1,
       "plain": 1
      },
      "unframedLeftUnlit": []
@@ -1066,13 +1099,15 @@
       294,
       266
      ],
-     "panes": 1,
-     "windows": 1,
+     "panes": 2,
+     "windows": 2,
+     "lampsShowing": 2,
      "steps": {
-      "3 steps": 1
+      "3 steps": 2
      },
      "treatments": {
-      "blind 3/5": 1
+      "blind 3/5": 1,
+      "curtain right": 1
      },
      "unframedLeftUnlit": []
     },
@@ -1087,6 +1122,7 @@
      ],
      "panes": 0,
      "windows": 0,
+     "lampsShowing": 0,
      "steps": {},
      "treatments": {},
      "unframedLeftUnlit": []
@@ -1102,16 +1138,17 @@
      ],
      "panes": 0,
      "windows": 0,
+     "lampsShowing": 2,
      "steps": {},
      "treatments": {},
      "unframedLeftUnlit": []
     }
    ],
-   "panesSeen": 3,
-   "windowsSeen": 3,
-   "litPixels": 360,
-   "glowSha256Pixels": "f4d4dddf566dd1c79ad22176a99df8f132ab72d998878ba35a83f9cb78124cd4",
-   "daySha256Pixels": "0678a6a031d72e1cb949adf3f7f5f17ae3ac8312fb0dd04d314fb97c63470d3c"
+   "panesSeen": 6,
+   "windowsSeen": 6,
+   "litPixels": 944,
+   "glowSha256Pixels": "dc72977f6c2401a77ebbad475a5339dad9b2c453f7f17f57be9d91e5acdbf8f9",
+   "daySha256Pixels": "68f8e11a0f0cd540f8e1264774a613c6ae3171b0095e134b093d37b5564a47fb"
   },
   {
    "name": "NmcWharf_shed_leo",
@@ -1273,6 +1310,8 @@
      ]
     }
    ],
+   "lampsFile": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_leo_lamps.json",
+   "lamps": 1,
    "cells": [
     {
      "cell": 0,
@@ -1285,6 +1324,7 @@
      ],
      "panes": 8,
      "windows": 2,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 8
      },
@@ -1305,6 +1345,7 @@
      ],
      "panes": 20,
      "windows": 5,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 20
      },
@@ -1327,6 +1368,7 @@
      ],
      "panes": 12,
      "windows": 3,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 12
      },
@@ -1348,6 +1390,7 @@
      ],
      "panes": 12,
      "windows": 3,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 12
      },
@@ -1369,6 +1412,7 @@
      ],
      "panes": 0,
      "windows": 0,
+     "lampsShowing": 1,
      "steps": {},
      "treatments": {},
      "unframedLeftUnlit": []
@@ -1384,6 +1428,7 @@
      ],
      "panes": 12,
      "windows": 3,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 12
      },
@@ -1405,6 +1450,7 @@
      ],
      "panes": 12,
      "windows": 3,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 12
      },
@@ -1426,6 +1472,7 @@
      ],
      "panes": 20,
      "windows": 5,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 20
      },
@@ -1440,8 +1487,8 @@
    ],
    "panesSeen": 96,
    "windowsSeen": 24,
-   "litPixels": 10624,
-   "glowSha256Pixels": "1f0256f4c12d19936cbe4465dcf7142444f6fe12c8d06b1ca2b3d624bebbabfd",
+   "litPixels": 10610,
+   "glowSha256Pixels": "5e2789afd65fbc5580b2616b8b0411dbae761a08395156da54a9c6fe63e1e735",
    "daySha256Pixels": "0482c046a78d8d8261c6c919bfe529eed4b4c080cd680e185c65b6aa333efec7"
   },
   {
@@ -1604,6 +1651,8 @@
      ]
     }
    ],
+   "lampsFile": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_marie_lamps.json",
+   "lamps": 2,
    "cells": [
     {
      "cell": 0,
@@ -1616,6 +1665,7 @@
      ],
      "panes": 12,
      "windows": 3,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 12
      },
@@ -1637,6 +1687,7 @@
      ],
      "panes": 20,
      "windows": 5,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 20
      },
@@ -1659,6 +1710,7 @@
      ],
      "panes": 8,
      "windows": 2,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 8
      },
@@ -1679,6 +1731,7 @@
      ],
      "panes": 12,
      "windows": 3,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 12
      },
@@ -1699,6 +1752,7 @@
      ],
      "panes": 4,
      "windows": 1,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 4
      },
@@ -1718,6 +1772,7 @@
      ],
      "panes": 12,
      "windows": 3,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 12
      },
@@ -1739,6 +1794,7 @@
      ],
      "panes": 8,
      "windows": 2,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 8
      },
@@ -1759,6 +1815,7 @@
      ],
      "panes": 20,
      "windows": 5,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 20
      },
@@ -1773,8 +1830,8 @@
    ],
    "panesSeen": 96,
    "windowsSeen": 24,
-   "litPixels": 9624,
-   "glowSha256Pixels": "2bc461831a4a70f703c7f01428c8f8e2d33ac4cb3d24e9e22c62ef3514a6bf25",
+   "litPixels": 9616,
+   "glowSha256Pixels": "c3042e7a7068787e88f3146558fb4bd9ccf401e45f9a77f55b24a297c0438b1a",
    "daySha256Pixels": "ab37951c02fc844dba6d18b59c12e00f1ed2c0d2aa381a5da910de684d2ad8ec"
   },
   {
@@ -1937,6 +1994,8 @@
      ]
     }
    ],
+   "lampsFile": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_yvette_lamps.json",
+   "lamps": 2,
    "cells": [
     {
      "cell": 0,
@@ -1949,6 +2008,7 @@
      ],
      "panes": 12,
      "windows": 3,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 12
      },
@@ -1969,6 +2029,7 @@
      ],
      "panes": 20,
      "windows": 5,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 20
      },
@@ -1989,6 +2050,7 @@
      ],
      "panes": 8,
      "windows": 2,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 8
      },
@@ -2008,6 +2070,7 @@
      ],
      "panes": 12,
      "windows": 3,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 12
      },
@@ -2027,6 +2090,7 @@
      ],
      "panes": 4,
      "windows": 1,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 4
      },
@@ -2046,6 +2110,7 @@
      ],
      "panes": 12,
      "windows": 3,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 12
      },
@@ -2066,6 +2131,7 @@
      ],
      "panes": 8,
      "windows": 2,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 8
      },
@@ -2086,6 +2152,7 @@
      ],
      "panes": 20,
      "windows": 5,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 20
      },
@@ -2099,8 +2166,8 @@
    ],
    "panesSeen": 96,
    "windowsSeen": 24,
-   "litPixels": 9432,
-   "glowSha256Pixels": "fdbcd963319cf789b711fdbbf727c35ce027fc40ea6e2b9742f1e3b3b7b195cc",
+   "litPixels": 9418,
+   "glowSha256Pixels": "01b5bab75205acf27d94c695c093e4cfb33976f0b389efb7882b920e193611dd",
    "daySha256Pixels": "3d98b828adcd2dcde74ae1c6ca3bdb41d9c25c8c2d7e2f3cc5614f370c2340d8"
   },
   {
@@ -2263,6 +2330,8 @@
      ]
     }
    ],
+   "lampsFile": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_ross_lamps.json",
+   "lamps": 2,
    "cells": [
     {
      "cell": 0,
@@ -2275,6 +2344,7 @@
      ],
      "panes": 12,
      "windows": 3,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 12
      },
@@ -2296,6 +2366,7 @@
      ],
      "panes": 20,
      "windows": 5,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 20
      },
@@ -2318,6 +2389,7 @@
      ],
      "panes": 8,
      "windows": 2,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 8
      },
@@ -2338,6 +2410,7 @@
      ],
      "panes": 12,
      "windows": 3,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 12
      },
@@ -2359,6 +2432,7 @@
      ],
      "panes": 4,
      "windows": 1,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 4
      },
@@ -2378,6 +2452,7 @@
      ],
      "panes": 12,
      "windows": 3,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 12
      },
@@ -2399,6 +2474,7 @@
      ],
      "panes": 8,
      "windows": 2,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 8
      },
@@ -2419,6 +2495,7 @@
      ],
      "panes": 20,
      "windows": 5,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 20
      },
@@ -2433,8 +2510,8 @@
    ],
    "panesSeen": 96,
    "windowsSeen": 24,
-   "litPixels": 9560,
-   "glowSha256Pixels": "43b6a1b7d350a42783a146f10a085b0d0028f8c1329e5fa037b817c80dc2f969",
+   "litPixels": 9546,
+   "glowSha256Pixels": "46df999feb9c02234fb0296d85783ea287ab33a448f1411a2fe0fa2095d157af",
    "daySha256Pixels": "bd70ac36cec50319ba12b750d50b2f3a862e9c88fd68ad9ec9d3ff8d403cf4aa"
   },
   {
@@ -2597,6 +2674,8 @@
      ]
     }
    ],
+   "lampsFile": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_hughie_lamps.json",
+   "lamps": 2,
    "cells": [
     {
      "cell": 0,
@@ -2609,6 +2688,7 @@
      ],
      "panes": 12,
      "windows": 3,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 12
      },
@@ -2629,6 +2709,7 @@
      ],
      "panes": 20,
      "windows": 5,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 20
      },
@@ -2651,6 +2732,7 @@
      ],
      "panes": 8,
      "windows": 2,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 8
      },
@@ -2671,6 +2753,7 @@
      ],
      "panes": 12,
      "windows": 3,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 12
      },
@@ -2692,6 +2775,7 @@
      ],
      "panes": 4,
      "windows": 1,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 4
      },
@@ -2711,6 +2795,7 @@
      ],
      "panes": 12,
      "windows": 3,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 12
      },
@@ -2731,6 +2816,7 @@
      ],
      "panes": 8,
      "windows": 2,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 8
      },
@@ -2751,6 +2837,7 @@
      ],
      "panes": 20,
      "windows": 5,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 20
      },
@@ -2764,8 +2851,8 @@
    ],
    "panesSeen": 96,
    "windowsSeen": 24,
-   "litPixels": 9390,
-   "glowSha256Pixels": "df12261bb64db950bc4778ea8ae17f92b160e404b70770f1e5bfbb2ee4e1a6ec",
+   "litPixels": 9378,
+   "glowSha256Pixels": "a233e24afe4dbec26c4e3c55e499f9de1b0c8e63abc72d55173e70abe5c675f6",
    "daySha256Pixels": "82ed290bf3ba19fb6cf34e98a2aa3c69a0c99120d8620881599bed1c7acb7b13"
   },
   {
@@ -2928,6 +3015,8 @@
      ]
     }
    ],
+   "lampsFile": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_celeste_lamps.json",
+   "lamps": 2,
    "cells": [
     {
      "cell": 0,
@@ -2940,6 +3029,7 @@
      ],
      "panes": 12,
      "windows": 3,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 12
      },
@@ -2960,6 +3050,7 @@
      ],
      "panes": 20,
      "windows": 5,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 20
      },
@@ -2981,6 +3072,7 @@
      ],
      "panes": 8,
      "windows": 2,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 8
      },
@@ -3001,6 +3093,7 @@
      ],
      "panes": 14,
      "windows": 4,
+     "lampsShowing": 1,
      "steps": {
       "1 step": 2,
       "3 steps": 12
@@ -3022,6 +3115,7 @@
      ],
      "panes": 4,
      "windows": 1,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 4
      },
@@ -3041,6 +3135,7 @@
      ],
      "panes": 14,
      "windows": 4,
+     "lampsShowing": 1,
      "steps": {
       "1 step": 2,
       "3 steps": 12
@@ -3062,6 +3157,7 @@
      ],
      "panes": 8,
      "windows": 2,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 8
      },
@@ -3082,6 +3178,7 @@
      ],
      "panes": 20,
      "windows": 5,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 20
      },
@@ -3095,8 +3192,8 @@
    ],
    "panesSeen": 100,
    "windowsSeen": 26,
-   "litPixels": 9538,
-   "glowSha256Pixels": "087f9b3452e775807acb2e000157ffeb018a57c443dacc1af4ea7658ccb89755",
+   "litPixels": 9524,
+   "glowSha256Pixels": "feb665ac2ce22e39e370809b44e59fc689d7184e2df6df0d6950c80aeedd15aa",
    "daySha256Pixels": "36b28a71cc2b5d67268df3c697c208cd0ee091cbbaaa5b92b43ca884a124a237"
   },
   {
@@ -3259,6 +3356,8 @@
      ]
     }
    ],
+   "lampsFile": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_alma_lamps.json",
+   "lamps": 2,
    "cells": [
     {
      "cell": 0,
@@ -3271,6 +3370,7 @@
      ],
      "panes": 12,
      "windows": 3,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 12
      },
@@ -3292,6 +3392,7 @@
      ],
      "panes": 20,
      "windows": 5,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 20
      },
@@ -3314,6 +3415,7 @@
      ],
      "panes": 8,
      "windows": 2,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 8
      },
@@ -3333,6 +3435,7 @@
      ],
      "panes": 12,
      "windows": 3,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 12
      },
@@ -3353,6 +3456,7 @@
      ],
      "panes": 4,
      "windows": 1,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 4
      },
@@ -3372,6 +3476,7 @@
      ],
      "panes": 12,
      "windows": 3,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 12
      },
@@ -3393,6 +3498,7 @@
      ],
      "panes": 8,
      "windows": 2,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 8
      },
@@ -3413,6 +3519,7 @@
      ],
      "panes": 20,
      "windows": 5,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 20
      },
@@ -3427,8 +3534,8 @@
    ],
    "panesSeen": 96,
    "windowsSeen": 24,
-   "litPixels": 9422,
-   "glowSha256Pixels": "1a3850cbd8903e67e276a62dc744d21db5ab010b1c97566a5ccbf83e46fd4061",
+   "litPixels": 9408,
+   "glowSha256Pixels": "ca1d970cfe0c4cf8f82a13b8e31f3a1ef70e7c61c22640d628ce0b172213f2d2",
    "daySha256Pixels": "66b9765c52768f1f69e1a21664b2476d849c38bb82d570094163adf4438f1f68"
   },
   {
@@ -3591,6 +3698,8 @@
      ]
     }
    ],
+   "lampsFile": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_dan_lamps.json",
+   "lamps": 2,
    "cells": [
     {
      "cell": 0,
@@ -3603,6 +3712,7 @@
      ],
      "panes": 12,
      "windows": 3,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 12
      },
@@ -3623,6 +3733,7 @@
      ],
      "panes": 20,
      "windows": 5,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 20
      },
@@ -3644,6 +3755,7 @@
      ],
      "panes": 8,
      "windows": 2,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 8
      },
@@ -3664,6 +3776,7 @@
      ],
      "panes": 13,
      "windows": 4,
+     "lampsShowing": 1,
      "steps": {
       "1 step": 1,
       "3 steps": 12
@@ -3685,6 +3798,7 @@
      ],
      "panes": 4,
      "windows": 1,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 4
      },
@@ -3704,6 +3818,7 @@
      ],
      "panes": 13,
      "windows": 4,
+     "lampsShowing": 1,
      "steps": {
       "1 step": 1,
       "3 steps": 12
@@ -3724,6 +3839,7 @@
      ],
      "panes": 8,
      "windows": 2,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 8
      },
@@ -3743,6 +3859,7 @@
      ],
      "panes": 20,
      "windows": 5,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 20
      },
@@ -3755,8 +3872,8 @@
    ],
    "panesSeen": 98,
    "windowsSeen": 26,
-   "litPixels": 9587,
-   "glowSha256Pixels": "92384953a4599581403d880601b492b0e08ecabc6611a80c285eb362d89d0959",
+   "litPixels": 9577,
+   "glowSha256Pixels": "4a37d01bbef125b583c929ff70a616660f2c47b5aeb01db60b72f7aed352d715",
    "daySha256Pixels": "69c731e844b11f8cac7762f385fa818f4e1cefff391824cdf097b6b42d5d273a"
   },
   {
@@ -3919,6 +4036,8 @@
      ]
     }
    ],
+   "lampsFile": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_bait_shed_lamps.json",
+   "lamps": 1,
    "cells": [
     {
      "cell": 0,
@@ -3931,6 +4050,7 @@
      ],
      "panes": 8,
      "windows": 2,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 8
      },
@@ -3951,6 +4071,7 @@
      ],
      "panes": 20,
      "windows": 5,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 20
      },
@@ -3972,6 +4093,7 @@
      ],
      "panes": 12,
      "windows": 3,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 12
      },
@@ -3992,6 +4114,7 @@
      ],
      "panes": 12,
      "windows": 3,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 12
      },
@@ -4012,6 +4135,7 @@
      ],
      "panes": 0,
      "windows": 0,
+     "lampsShowing": 0,
      "steps": {},
      "treatments": {},
      "unframedLeftUnlit": []
@@ -4027,6 +4151,7 @@
      ],
      "panes": 12,
      "windows": 3,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 12
      },
@@ -4048,6 +4173,7 @@
      ],
      "panes": 12,
      "windows": 3,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 12
      },
@@ -4069,6 +4195,7 @@
      ],
      "panes": 20,
      "windows": 5,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 20
      },
@@ -4083,8 +4210,8 @@
    ],
    "panesSeen": 96,
    "windowsSeen": 24,
-   "litPixels": 10298,
-   "glowSha256Pixels": "31813d46c29950c1e263e51369f59ce63bce048d0645943e1a8c008d236293c8",
+   "litPixels": 10294,
+   "glowSha256Pixels": "886e0fae2b44d6c0f9de346526a4069b6386ee8122ddebf556d72477e83a4638",
    "daySha256Pixels": "f6912c2113d0f72084d3516cf781060380c6de370e1916cbdb31e9755905d80c"
   },
   {
@@ -4247,6 +4374,8 @@
      ]
     }
    ],
+   "lampsFile": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_trap_store_lamps.json",
+   "lamps": 1,
    "cells": [
     {
      "cell": 0,
@@ -4259,6 +4388,7 @@
      ],
      "panes": 8,
      "windows": 2,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 8
      },
@@ -4278,6 +4408,7 @@
      ],
      "panes": 20,
      "windows": 5,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 20
      },
@@ -4299,6 +4430,7 @@
      ],
      "panes": 12,
      "windows": 3,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 12
      },
@@ -4320,6 +4452,7 @@
      ],
      "panes": 12,
      "windows": 3,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 12
      },
@@ -4341,6 +4474,7 @@
      ],
      "panes": 0,
      "windows": 0,
+     "lampsShowing": 1,
      "steps": {},
      "treatments": {},
      "unframedLeftUnlit": []
@@ -4356,6 +4490,7 @@
      ],
      "panes": 12,
      "windows": 3,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 12
      },
@@ -4377,6 +4512,7 @@
      ],
      "panes": 12,
      "windows": 3,
+     "lampsShowing": 1,
      "steps": {
       "3 steps": 12
      },
@@ -4398,6 +4534,7 @@
      ],
      "panes": 20,
      "windows": 5,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 20
      },
@@ -4411,8 +4548,8 @@
    ],
    "panesSeen": 96,
    "windowsSeen": 24,
-   "litPixels": 10446,
-   "glowSha256Pixels": "9dafcb816a7a88174c1340bf6a858b9c560a70b5b54edd7263976d63b9d174df",
+   "litPixels": 10430,
+   "glowSha256Pixels": "9ee58ba782373aae44a3b148f5b7b66560ba4a8475721c09349c7b87cabc485c",
    "daySha256Pixels": "31c4dc753130d1f79d9180dff4178f2fc087ec61ac0dba3aa17b72c6501b80d2"
   },
   {
@@ -4575,6 +4712,8 @@
      ]
     }
    ],
+   "lampsFile": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_cold_store_lamps.json",
+   "lamps": 4,
    "cells": [
     {
      "cell": 0,
@@ -4587,6 +4726,7 @@
      ],
      "panes": 20,
      "windows": 4,
+     "lampsShowing": 0,
      "steps": {
       "1 step": 2,
       "3 steps": 18
@@ -4608,6 +4748,7 @@
      ],
      "panes": 78,
      "windows": 9,
+     "lampsShowing": 0,
      "steps": {
       "1 step": 30,
       "2 steps": 24,
@@ -4633,6 +4774,7 @@
      ],
      "panes": 48,
      "windows": 7,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 48
      },
@@ -4655,6 +4797,7 @@
      ],
      "panes": 61,
      "windows": 8,
+     "lampsShowing": 0,
      "steps": {
       "1 step": 30,
       "2 steps": 13,
@@ -4679,6 +4822,7 @@
      ],
      "panes": 3,
      "windows": 3,
+     "lampsShowing": 1,
      "steps": {
       "1 step": 2,
       "3 steps": 1
@@ -4700,6 +4844,7 @@
      ],
      "panes": 115,
      "windows": 14,
+     "lampsShowing": 0,
      "steps": {
       "1 step": 30,
       "2 steps": 39,
@@ -4725,6 +4870,7 @@
      ],
      "panes": 103,
      "windows": 13,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 103
      },
@@ -4747,6 +4893,7 @@
      ],
      "panes": 132,
      "windows": 15,
+     "lampsShowing": 0,
      "steps": {
       "1 step": 30,
       "2 steps": 50,
@@ -4764,8 +4911,8 @@
    ],
    "panesSeen": 560,
    "windowsSeen": 73,
-   "litPixels": 22765,
-   "glowSha256Pixels": "fea884f15b1a709cc4c24bcc6ec4c6ca62c031c4d7ff60d95873175f145d8ac9",
+   "litPixels": 22756,
+   "glowSha256Pixels": "6656c2886d426310efd911d0a4a07af46fa8585ac337667d62515530f82aadda",
    "daySha256Pixels": "296dc187d7782c4a9cad087ad57b5a62d89690ed3d119385021bd7957e07468c"
   },
   {
@@ -4928,6 +5075,8 @@
      ]
     }
    ],
+   "lampsFile": "Assets/_Project/Art/Sprites/NineMileCreek/Yard/SetPiece_shed_lamps.json",
+   "lamps": 0,
    "cells": [
     {
      "cell": 0,
@@ -4940,6 +5089,7 @@
      ],
      "panes": 2,
      "windows": 0,
+     "lampsShowing": 0,
      "steps": {
       "dim 3 steps": 2
      },
@@ -4957,6 +5107,7 @@
      ],
      "panes": 3,
      "windows": 1,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 1,
       "dim 3 steps": 2
@@ -5005,6 +5156,7 @@
      ],
      "panes": 3,
      "windows": 1,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 1,
       "dim 3 steps": 2
@@ -5053,6 +5205,7 @@
      ],
      "panes": 4,
      "windows": 2,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 2,
       "dim 3 steps": 2
@@ -5092,6 +5245,7 @@
      ],
      "panes": 2,
      "windows": 0,
+     "lampsShowing": 0,
      "steps": {
       "dim 3 steps": 2
      },
@@ -5109,6 +5263,7 @@
      ],
      "panes": 3,
      "windows": 1,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 1,
       "dim 3 steps": 2
@@ -5157,6 +5312,7 @@
      ],
      "panes": 3,
      "windows": 1,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 1,
       "dim 3 steps": 2
@@ -5205,6 +5361,7 @@
      ],
      "panes": 3,
      "windows": 1,
+     "lampsShowing": 0,
      "steps": {
       "3 steps": 1,
       "dim 3 steps": 2

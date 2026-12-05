@@ -1,0 +1,268 @@
+{
+ "schema": "hidden-harbours/nmc-lamps@1",
+ "piece": "NmcWharf_shed_ross",
+ "label": "structure.nmc_shed_ross",
+ "day": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_ross.png",
+ "glow": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_ross_glow.png",
+ "ppu": 32,
+ "note": "The lamps of this piece. Its night picture (the _glow overlay) paints warm window glass and nothing else; the game lights each lamp listed here.",
+ "frame": "metres in the piece’s own model frame: the origin is the piece’s ground point, which is each cell’s sprite pivot (the bake checks that the origin projects onto every pivot); x and y run across the ground along the kit’s model axes and turn with the piece; height is metres above the ground. atPx is the lamp’s centre in picture pixels (top-left origin) in that cell; fromPivotPx is atPx minus the sprite pivot (x right, y down; 32 px per metre on screen); shows is false where the building hides the lamp in that facing.",
+ "lamps": [
+  {
+   "id": "lamp.0",
+   "emitter": "lamp:door",
+   "metres": [
+    0,
+    3.95
+   ],
+   "height": 3.52,
+   "sizeMetres": [
+    0.14,
+    0.1,
+    0.06
+   ],
+   "cells": [
+    {
+     "cell": 0,
+     "rigDir": 0,
+     "sprite": "Village_structure.nmc_shed_ross_d0",
+     "atPx": [
+      177,
+      97.5
+     ],
+     "fromPivotPx": [
+      0,
+      -167.5
+     ],
+     "shows": false
+    },
+    {
+     "cell": 1,
+     "rigDir": 7,
+     "sprite": "Village_structure.nmc_shed_ross_d1",
+     "atPx": [
+      620.4,
+      121.3
+     ],
+     "fromPivotPx": [
+      89.4,
+      -143.7
+     ],
+     "shows": false
+    },
+    {
+     "cell": 2,
+     "rigDir": 6,
+     "sprite": "Village_structure.nmc_shed_ross_d2",
+     "atPx": [
+      1011.4,
+      178.7
+     ],
+     "fromPivotPx": [
+      126.4,
+      -86.3
+     ],
+     "shows": true
+    },
+    {
+     "cell": 3,
+     "rigDir": 5,
+     "sprite": "Village_structure.nmc_shed_ross_d3",
+     "atPx": [
+      1328.4,
+      236.2
+     ],
+     "fromPivotPx": [
+      89.4,
+      -28.8
+     ],
+     "shows": true
+    },
+    {
+     "cell": 4,
+     "rigDir": 4,
+     "sprite": "Village_structure.nmc_shed_ross_d4",
+     "atPx": [
+      1593,
+      260
+     ],
+     "fromPivotPx": [
+      0,
+      -5
+     ],
+     "shows": true
+    },
+    {
+     "cell": 5,
+     "rigDir": 3,
+     "sprite": "Village_structure.nmc_shed_ross_d5",
+     "atPx": [
+      1857.6,
+      236.2
+     ],
+     "fromPivotPx": [
+      -89.4,
+      -28.8
+     ],
+     "shows": true
+    },
+    {
+     "cell": 6,
+     "rigDir": 2,
+     "sprite": "Village_structure.nmc_shed_ross_d6",
+     "atPx": [
+      2174.6,
+      178.7
+     ],
+     "fromPivotPx": [
+      -126.4,
+      -86.3
+     ],
+     "shows": true
+    },
+    {
+     "cell": 7,
+     "rigDir": 1,
+     "sprite": "Village_structure.nmc_shed_ross_d7",
+     "atPx": [
+      2565.6,
+      121.3
+     ],
+     "fromPivotPx": [
+      -89.4,
+      -143.7
+     ],
+     "shows": false
+    }
+   ]
+  },
+  {
+   "id": "lamp.1",
+   "emitter": "fire:stove",
+   "metres": [
+    1.68,
+    -3.07
+   ],
+   "height": 0.75,
+   "sizeMetres": [
+    0,
+    0.22,
+    0.22
+   ],
+   "cells": [
+    {
+     "cell": 0,
+     "rigDir": 0,
+     "sprite": "Village_structure.nmc_shed_ross_d0",
+     "atPx": [
+      230.9,
+      309.8
+     ],
+     "fromPivotPx": [
+      53.9,
+      44.8
+     ],
+     "shows": false
+    },
+    {
+     "cell": 1,
+     "rigDir": 7,
+     "sprite": "Village_structure.nmc_shed_ross_d1",
+     "atPx": [
+      499.6,
+      315.8
+     ],
+     "fromPivotPx": [
+      -31.4,
+      50.8
+     ],
+     "shows": false
+    },
+    {
+     "cell": 2,
+     "rigDir": 6,
+     "sprite": "Village_structure.nmc_shed_ross_d2",
+     "atPx": [
+      786.8,
+      281.3
+     ],
+     "fromPivotPx": [
+      -98.2,
+      16.3
+     ],
+     "shows": false
+    },
+    {
+     "cell": 3,
+     "rigDir": 5,
+     "sprite": "Village_structure.nmc_shed_ross_d3",
+     "atPx": [
+      1131.4,
+      226.5
+     ],
+     "fromPivotPx": [
+      -107.6,
+      -38.5
+     ],
+     "shows": false
+    },
+    {
+     "cell": 4,
+     "rigDir": 4,
+     "sprite": "Village_structure.nmc_shed_ross_d4",
+     "atPx": [
+      1539.1,
+      183.5
+     ],
+     "fromPivotPx": [
+      -53.9,
+      -81.5
+     ],
+     "shows": false
+    },
+    {
+     "cell": 5,
+     "rigDir": 3,
+     "sprite": "Village_structure.nmc_shed_ross_d5",
+     "atPx": [
+      1978.4,
+      177.5
+     ],
+     "fromPivotPx": [
+      31.4,
+      -87.5
+     ],
+     "shows": false
+    },
+    {
+     "cell": 6,
+     "rigDir": 2,
+     "sprite": "Village_structure.nmc_shed_ross_d6",
+     "atPx": [
+      2399.2,
+      212
+     ],
+     "fromPivotPx": [
+      98.2,
+      -53
+     ],
+     "shows": false
+    },
+    {
+     "cell": 7,
+     "rigDir": 1,
+     "sprite": "Village_structure.nmc_shed_ross_d7",
+     "atPx": [
+      2762.6,
+      266.8
+     ],
+     "fromPivotPx": [
+      107.6,
+      1.8
+     ],
+     "shows": false
+    }
+   ]
+  }
+ ]
+}

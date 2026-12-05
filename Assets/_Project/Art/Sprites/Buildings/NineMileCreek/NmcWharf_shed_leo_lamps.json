@@ -1,0 +1,140 @@
+{
+ "schema": "hidden-harbours/nmc-lamps@1",
+ "piece": "NmcWharf_shed_leo",
+ "label": "structure.nmc_shed_leo",
+ "day": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_leo.png",
+ "glow": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_leo_glow.png",
+ "ppu": 32,
+ "note": "The lamps of this piece. Its night picture (the _glow overlay) paints warm window glass and nothing else; the game lights each lamp listed here.",
+ "frame": "metres in the piece’s own model frame: the origin is the piece’s ground point, which is each cell’s sprite pivot (the bake checks that the origin projects onto every pivot); x and y run across the ground along the kit’s model axes and turn with the piece; height is metres above the ground. atPx is the lamp’s centre in picture pixels (top-left origin) in that cell; fromPivotPx is atPx minus the sprite pivot (x right, y down; 32 px per metre on screen); shows is false where the building hides the lamp in that facing.",
+ "lamps": [
+  {
+   "id": "lamp.0",
+   "emitter": "lamp:door",
+   "metres": [
+    0,
+    5.85
+   ],
+   "height": 3.57,
+   "sizeMetres": [
+    0.14,
+    0.1,
+    0.06
+   ],
+   "cells": [
+    {
+     "cell": 0,
+     "rigDir": 0,
+     "sprite": "Village_structure.nmc_shed_leo_d0",
+     "atPx": [
+      228,
+      136.2
+     ],
+     "fromPivotPx": [
+      0,
+      -207.8
+     ],
+     "shows": false
+    },
+    {
+     "cell": 1,
+     "rigDir": 7,
+     "sprite": "Village_structure.nmc_shed_leo_d1",
+     "atPx": [
+      816.4,
+      171.4
+     ],
+     "fromPivotPx": [
+      132.4,
+      -172.6
+     ],
+     "shows": false
+    },
+    {
+     "cell": 2,
+     "rigDir": 6,
+     "sprite": "Village_structure.nmc_shed_leo_d2",
+     "atPx": [
+      1327.2,
+      256.5
+     ],
+     "fromPivotPx": [
+      187.2,
+      -87.5
+     ],
+     "shows": true
+    },
+    {
+     "cell": 3,
+     "rigDir": 5,
+     "sprite": "Village_structure.nmc_shed_leo_d3",
+     "atPx": [
+      1728.4,
+      341.6
+     ],
+     "fromPivotPx": [
+      132.4,
+      -2.4
+     ],
+     "shows": true
+    },
+    {
+     "cell": 4,
+     "rigDir": 4,
+     "sprite": "Village_structure.nmc_shed_leo_d4",
+     "atPx": [
+      2052,
+      376.8
+     ],
+     "fromPivotPx": [
+      0,
+      32.8
+     ],
+     "shows": true
+    },
+    {
+     "cell": 5,
+     "rigDir": 3,
+     "sprite": "Village_structure.nmc_shed_leo_d5",
+     "atPx": [
+      2375.6,
+      341.6
+     ],
+     "fromPivotPx": [
+      -132.4,
+      -2.4
+     ],
+     "shows": true
+    },
+    {
+     "cell": 6,
+     "rigDir": 2,
+     "sprite": "Village_structure.nmc_shed_leo_d6",
+     "atPx": [
+      2776.8,
+      256.5
+     ],
+     "fromPivotPx": [
+      -187.2,
+      -87.5
+     ],
+     "shows": true
+    },
+    {
+     "cell": 7,
+     "rigDir": 1,
+     "sprite": "Village_structure.nmc_shed_leo_d7",
+     "atPx": [
+      3287.6,
+      171.4
+     ],
+     "fromPivotPx": [
+      -132.4,
+      -172.6
+     ],
+     "shows": false
+    }
+   ]
+  }
+ ]
+}
