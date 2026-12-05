@@ -45,6 +45,13 @@ references it (rule 4). Shared contracts live in Core (`Core/Vehicles/`).
   Engine branch so an owner who has tuned a boat recognises every field.
 - Id family **`vehicle.*`** (`vehicle.dually_3500`), append-only once shipped.
 - `RigMeshExtractor` / `RigMeshBuilder` / `RigMeshData` are reused **as-is**.
+- *Addendum (2026-12):* `VehiclePaintSchemeDef` (Core, `vehiclepaint.*`, one per file under
+  `Data/Vehicles/PaintSchemes/`) is a model's paint job: the rig's own paint/trim/weather choice plus a
+  ramp table baked from the rig by `VehiclePaintSchemeBaker`, index-compatible with the body and every
+  fitting. `VehicleDef.PaintSchemes` lists a model's schemes; a `ParkedVehicle` wears a named one or a
+  pick from `(worldSeed, stable key)` (`VehiclePaintPick`), never saved. The repaint is a ramp-table swap
+  at install time: one mesh per model, no extra draw calls. Every vehicle mesh and fitting draws in flat
+  stepped tones (`FlatTones`).
 
 ### 3. `HullPropMeshDef` is reused for wheels, not duplicated
 
