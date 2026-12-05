@@ -4,19 +4,15 @@
    Faces are flat polygons with a flat tone each (or a tone chosen per pixel from the face's own plan point, for laid
    patterns); a depth buffer keeps the nearest face. No light maps, no textures, no anti-aliasing, alpha 0 or 255.
 
-   LEAN. A standing run that goes north and south is seen end on by this camera, so its picture collapses to a pole.
-   The yard pieces that stand (hedge, picket fence, gate) are drawn with a small lean: every metre of height also steps
-   `lean` pixels west on the screen. That shows the run's EAST face beside its top. An east-west run drawn with the same
-   lean is unchanged along its length (each row of its south face just slides west as a whole), so the two directions of
-   one family share one projection and meet without a seam. Ground pieces have no height and no lean. */
+   NO LEAN. Everything stands upright, as main's north-south fences and walls do: a point's column is 32 e whatever its
+   height, so a run that goes north and south is seen end on and shows its top (and its south face only where it ends). */
 const PPM = 32, ELEV = 40 * Math.PI / 180, DEPTH = PPM * Math.sin(ELEV), LIFT = PPM * Math.cos(ELEV);
 
-function canvas(lean, z0) {
+function canvas() {
   const px = new Map();   // key "x,y" -> { d, c:[r,g,b] }
-  const L = lean || 0, Z0 = z0 || 0;   // z0: the height that stands straight over the ground point (the lean's hinge)
-  const proj = (p) => [PPM * p[0] - L * (p[2] - Z0), -DEPTH * p[1] - LIFT * p[2]];
-  const depth = (p) => p[0] * L / PPM - p[1] * LIFT / DEPTH + p[2];      // larger = nearer the camera
-  const view = [L / PPM, -LIFT / DEPTH, 1];
+  const proj = (p) => [PPM * p[0], -DEPTH * p[1] - LIFT * p[2]];
+  const depth = (p) => -p[1] * LIFT / DEPTH + p[2];      // larger = nearer the camera
+  const view = [0, -LIFT / DEPTH, 1];
   /* a flat polygon (3D points, any winding). col: [r,g,b] or fn(point3) -> [r,g,b] | null (null leaves the pixel). o.bias
      nudges depth so coplanar decals win; o.twoSided draws a back face too. Returns how many pixels it wrote. */
   function face(P, col, o) {
@@ -73,7 +69,7 @@ function canvas(lean, z0) {
     for (const [k, v] of px) { const [x, y] = k.split(',').map(Number); if (x < x0 || y < y0 || x >= x0 + w || y >= y0 + h) continue; const i = ((y - y0) * w + (x - x0)) * 4; rgba[i] = v.c[0]; rgba[i + 1] = v.c[1]; rgba[i + 2] = v.c[2]; rgba[i + 3] = 255; }
     return { w, h, rgba, px: -x0, py: -y0 };     // px, py: the ground point inside the picture, in pixels from its top-left corner
   }
-  return { face, box, ground, picture, proj, depth, px, lean: L };
+  return { face, box, ground, picture, proj, depth, px };
 }
 
 /* frames for laid ground pieces, so neighbours butt: e and n extents in plan metres about the ground point.

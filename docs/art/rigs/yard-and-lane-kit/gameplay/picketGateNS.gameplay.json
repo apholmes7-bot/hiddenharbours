@@ -10,14 +10,14 @@
  "ppu": 32,
  "sprite": {
   "file": "YardLane_picketGateNS.png",
-  "w": 11,
+  "w": 6,
   "h": 39,
   "pivotPx": [
-   4,
+   2,
    33
   ],
   "pivotUnity": [
-   0.36363636,
+   0.33333333,
    0.15384615
   ]
  },
@@ -26,7 +26,7 @@
   "north": 0.92,
   "up": 1.11
  },
- "anchor": "the leaf’s middle on the fence line, at the ground (the picture leans its top west 10 px a metre of height, hinged at 0.5 m, so the rails stand over this point)",
+ "anchor": "the leaf’s middle on the fence line, at the ground (stands upright, seen end on: a strip a few pixels wide)",
  "note": null,
  "opens": null,
  "units": "plan metres from the ground point: +e east, +n north (a north metre is 0.6428 world units, ADR 0042)",

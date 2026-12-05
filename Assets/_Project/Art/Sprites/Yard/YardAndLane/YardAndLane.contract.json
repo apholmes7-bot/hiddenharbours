@@ -4,7 +4,7 @@
  "kitDef": "proppiecekit.yard_and_lane",
  "ppu": 32,
  "view": "3/4 top-down, 40 degrees: 32 px a metre east, 20.5692 px a metre north, 24.5134 px a metre up",
- "lean": "north-south standing pieces lean their top west 10 px a metre of height (hinged at the ground for hedges, at 0.5 m for fences) so their east face and top show; east-west pieces, posts and post boxes stand upright",
+ "lean": "none: every standing piece stands upright (0 px a metre of height sideways), as main’s north-south fences and walls do; a north-south run is seen end on and shows its top, and its south face where it ends",
  "pieces": [
   {
    "piece": "flagPathEW",
@@ -572,10 +572,10 @@
    "file": "YardLane_picketNS.png",
    "def": "proppiece.yard_picket_fence",
    "layer": "raised",
-   "w": 10,
-   "h": 40,
+   "w": 4,
+   "h": 39,
    "pivotPx": [
-    5,
+    2,
     32
    ],
    "sizeMetres": [
@@ -606,10 +606,10 @@
    "file": "YardLane_picketPostBayNS.png",
    "def": "proppiece.yard_picket_fence_post_bay",
    "layer": "raised",
-   "w": 10,
-   "h": 40,
+   "w": 5,
+   "h": 39,
    "pivotPx": [
-    5,
+    2,
     32
    ],
    "sizeMetres": [
@@ -657,10 +657,10 @@
    "file": "YardLane_picketGateNS.png",
    "def": "proppiece.yard_picket_gate",
    "layer": "raised",
-   "w": 11,
+   "w": 6,
    "h": 39,
    "pivotPx": [
-    4,
+    2,
     33
    ],
    "sizeMetres": [
@@ -691,10 +691,10 @@
    "file": "YardLane_hedgeNS.png",
    "def": "proppiece.yard_privet_hedge",
    "layer": "raised",
-   "w": 41,
-   "h": 56,
+   "w": 28,
+   "h": 49,
    "pivotPx": [
-    27,
+    14,
     48
    ],
    "sizeMetres": [
@@ -708,10 +708,10 @@
    "file": "YardLane_hedgeCornerNE.png",
    "def": "proppiece.yard_privet_hedge_corner_ne",
    "layer": "raised",
-   "w": 41,
+   "w": 28,
    "h": 65,
    "pivotPx": [
-    27,
+    14,
     48
    ],
    "sizeMetres": [
@@ -725,10 +725,10 @@
    "file": "YardLane_hedgeCornerSE.png",
    "def": "proppiece.yard_privet_hedge_corner_se",
    "layer": "raised",
-   "w": 41,
-   "h": 64,
+   "w": 28,
+   "h": 56,
    "pivotPx": [
-    27,
+    14,
     55
    ],
    "sizeMetres": [
@@ -742,10 +742,10 @@
    "file": "YardLane_hedgeCornerSW.png",
    "def": "proppiece.yard_privet_hedge_corner_sw",
    "layer": "raised",
-   "w": 41,
-   "h": 64,
+   "w": 28,
+   "h": 56,
    "pivotPx": [
-    27,
+    14,
     55
    ],
    "sizeMetres": [
@@ -759,10 +759,10 @@
    "file": "YardLane_hedgeCornerNW.png",
    "def": "proppiece.yard_privet_hedge_corner_nw",
    "layer": "raised",
-   "w": 41,
+   "w": 28,
    "h": 65,
    "pivotPx": [
-    27,
+    14,
     48
    ],
    "sizeMetres": [
@@ -776,10 +776,10 @@
    "file": "YardLane_hedgeEndS.png",
    "def": "proppiece.yard_privet_hedge_end_s",
    "layer": "raised",
-   "w": 41,
+   "w": 28,
    "h": 39,
    "pivotPx": [
-    28,
+    14,
     38
    ],
    "sizeMetres": [
@@ -810,10 +810,10 @@
    "file": "YardLane_hedgeLowNS.png",
    "def": "proppiece.yard_box_hedge",
    "layer": "raised",
-   "w": 32,
-   "h": 45,
+   "w": 22,
+   "h": 37,
    "pivotPx": [
-    21,
+    11,
     36
    ],
    "sizeMetres": [
@@ -827,10 +827,10 @@
    "file": "YardLane_hedgeLowCornerNE.png",
    "def": "proppiece.yard_box_hedge_corner_ne",
    "layer": "raised",
-   "w": 32,
+   "w": 22,
    "h": 53,
    "pivotPx": [
-    21,
+    11,
     36
    ],
    "sizeMetres": [
@@ -844,10 +844,10 @@
    "file": "YardLane_hedgeLowCornerSE.png",
    "def": "proppiece.yard_box_hedge_corner_se",
    "layer": "raised",
-   "w": 32,
-   "h": 51,
+   "w": 22,
+   "h": 43,
    "pivotPx": [
-    21,
+    11,
     42
    ],
    "sizeMetres": [
@@ -861,10 +861,10 @@
    "file": "YardLane_hedgeLowCornerSW.png",
    "def": "proppiece.yard_box_hedge_corner_sw",
    "layer": "raised",
-   "w": 32,
-   "h": 51,
+   "w": 22,
+   "h": 43,
    "pivotPx": [
-    21,
+    11,
     42
    ],
    "sizeMetres": [
@@ -878,10 +878,10 @@
    "file": "YardLane_hedgeLowCornerNW.png",
    "def": "proppiece.yard_box_hedge_corner_nw",
    "layer": "raised",
-   "w": 32,
+   "w": 22,
    "h": 53,
    "pivotPx": [
-    21,
+    11,
     36
    ],
    "sizeMetres": [
@@ -895,10 +895,10 @@
    "file": "YardLane_hedgeLowEndS.png",
    "def": "proppiece.yard_box_hedge_end_s",
    "layer": "raised",
-   "w": 32,
+   "w": 22,
    "h": 26,
    "pivotPx": [
-    21,
+    11,
     25
    ],
    "sizeMetres": [

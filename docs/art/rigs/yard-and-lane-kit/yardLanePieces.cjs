@@ -16,8 +16,8 @@
 
    East-west pieces stand upright, drawn exactly as the Shore Lane rows (picket fence, privet hedge) and the town rows (box
    hedge) are, so a run can turn from one of those rows into these pieces: same heights, same build, same tones (read off
-   their pictures; see README). North-south pieces lean (LEAN below). Faces are flat; the only texture is flat cells of one
-   tone up or down, each a block several pixels across. */
+   their pictures; see README). North-south pieces stand upright too (no sideways lean, see UPRIGHT below). Faces are
+   flat; the only texture is flat cells of one tone up or down, each a block several pixels across. */
 const R = require('./lib/raster.cjs');
 const { hex, hsh, DEPTH, PPM, canvas, floorFrame } = R;
 
@@ -48,15 +48,16 @@ const T = {
   drift: { face: hex('#787b74'), top: hex('#abaa9f'), shade: hex('#656863') }, flag: { face: hex('#b02b2c'), top: hex('#c9403d') },
 };
 
-/* ---- THE SHARED LEAN ------------------------------------------------------------------------------------------------------
-   One value for every north-south standing piece, fence and hedge alike, offered to every kit whose north-south pieces must
-   meet these: the top leans WEST 10 px for every metre of height,   x = 32 e - 10 (z - hinge),   so the run's east face
-   shows beside its top. East-west pieces do not lean: they stand upright, as the Shore Lane and town rows do. The hinge is
-   the height that stands straight over the ground point: the ground for a hedge, 0.5 m (the rails' mid height) for a fence,
-   so a north-south fence's rails land on its upright posts. Posts and mailboxes always stand upright. */
-const LEAN = { px: 10, hinge: { hedge: 0, fence: 0.5 } };
+/* ---- UPRIGHT: NO SIDEWAYS LEAN ---------------------------------------------------------------------------------------------
+   Every standing piece, east-west and north-south alike, stands upright: a point's column is 32 e at any height (slope 0 px a
+   metre), as main's existing north-south fence and wall pieces stand (the St Peters picket panel and gate at 90 degrees, the
+   yard kit's picket panel turned north-south, the St Peters garden fence run: each is a straight upright strip). Seen end on
+   by the 40 degree camera, a north-south run shows its top, with its south face only where the run ends; a north-south
+   picket fence is a strip a few pixels wide, as main's are. checks/check-kit.cjs measures main's pieces and holds these to
+   the same slope. */
+const UPRIGHT = { slopePxPerMetre: 0 };
 
-const mod = (a, m) => ((a % m) + m) % m, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const mod = (a, m) => ((a % m) + m) % m;
 
 // ---- a cleanup every picture gets: a pixel with no neighbour of its own tone takes its neighbours' tone (the no-noise rule) -----
 function settle(pic) {
@@ -227,64 +228,64 @@ LANE.gravelPadEW = () => laneModule(floorFrame(-2.5, 2.5, -1.5, 1.5), (e, n) => 
 // (the tip) in the shaded tone, every 1/6 m (the Shore Lane run spaces them 0.16 m; a 1 m bay needs a whole number); rails 0.08 m deep at 0.25 and
 // 0.72 m behind them; posts 0.1 m square to 1.05 m under a 0.14 m cap to 1.10 m (rim and top as baked), a post every
 // second bay (the Shore Lane run puts one every 2.0 to 2.7 m). Pickets, rails and posts take the one face tone, as there.
-// The EW bay stands upright; the NS bay and the NS gate lean (LEAN, hinged at 0.5 m) so their pickets show their lit east
-// faces over a shaded backing, and their rails land on the upright posts.
+// These are the numbers of main's Nine Mile Creek picket builder (docs/art/rigs/nmc-shore-kit/nmcShorePieces.js,
+// picketFence), whose bake is the Shore Lane row; checks/check-kit.cjs reads that file and holds PK and the gate to it.
+// Every piece stands upright. A north-south bay is seen end on, so it is a strip, as main's north-south picket pieces are:
+// the pickets' faces 2 px wide (the picket's own width, 1/16 m, turned across the run) and beside them, west, the rails'
+// lit tops 2 px wide; a post stands in it exactly as in an east-west run.
 // =========================================================================================================================
-const PK = { h: 0.95, pitch: 1 / 6, rails: [0.25, 0.72], rail: 0.08, pw: 1 / 16, tip: [0.90, 0.94],
+const PK = { h: 0.95, pitch: 1 / 6, rails: [0.25, 0.72], rail: 0.08, pw: 1 / 16, foot: 0.08, tip: [0.90, 0.94],
   post: { hw: 0.05, n0: 0.01, n1: 0.11, top: 1.05 }, cap: { hw: 0.07, n0: -0.01, n1: 0.13, top: 1.10 },
+  gate: { arch: 0.16, foot: 0.1, latch: [0.08, 0.14, 0.7, 0.76] },   // the gate's pickets stand from 0.1 m and rise 0.16 m in an arch; the latch g1-0.14..g1-0.08, 0.70..0.76 m
   nudge: 1 / 64 };   // a post stands half a pixel east of its point, so it is 3 px wide under a 5 px cap, as the Shore Lane posts are
-/* an upright box on any canvas: its points are moved east by the canvas's lean so the lean takes them back */
-function ubox(C, e0, e1, n0, n1, z0, z1, cols, hinge) {
-  const L = C.lean / PPM, s = (z) => L * (z - (hinge || 0)), Pz = (e, n, z) => [e + s(z), n, z];
-  if (cols.top) C.face([Pz(e0, n0, z1), Pz(e1, n0, z1), Pz(e1, n1, z1), Pz(e0, n1, z1)], cols.top, { normal: [0, 0, 1], bias: cols.bias || 0 });
-  if (cols.s) C.face([Pz(e0, n0, z0), Pz(e1, n0, z0), Pz(e1, n0, z1), Pz(e0, n0, z1)], cols.s, { normal: [0, -1, 0], bias: cols.bias || 0 });
-}
 /* a post: its cap's top is the light cap tone inside a rim of the cap edge tone along its north, west and east sides */
-function picketPost(C, e, n, hinge) {
+function picketPost(C, e, n) {
   const P = PK.post, Q = PK.cap, x = e + PK.nudge;
-  ubox(C, x - P.hw, x + P.hw, n + P.n0, n + P.n1, 0, P.top, { s: T.pkFace }, hinge);
-  ubox(C, x - Q.hw, x + Q.hw, n + Q.n0, n + Q.n1, P.top, Q.top, { s: T.pkFace, top: T.pkTop }, hinge);
-  ubox(C, x - Q.hw + 1 / PPM, x + Q.hw - 1 / PPM, n + Q.n0, n + Q.n1 - 1 / DEPTH, Q.top, Q.top, { top: T.pkCap, bias: 0.001 }, hinge);
+  C.box(x - P.hw, x + P.hw, n + P.n0, n + P.n1, 0, P.top, { s: T.pkFace });
+  C.box(x - Q.hw, x + Q.hw, n + Q.n0, n + Q.n1, P.top, Q.top, { s: T.pkFace, top: T.pkTop });
+  C.box(x - Q.hw + 1 / PPM, x + Q.hw - 1 / PPM, n + Q.n0, n + Q.n1 - 1 / DEPTH, Q.top, Q.top, { top: T.pkCap }, { bias: 0.001 });
 }
+/* a north-south strip: the pickets' faces (e 0..1/16, columns 0 and 1) and the rails' tops (e -1/16..0, columns -2 and -1) */
+const NS_PICKET = [0, PK.pw], NS_RAIL = [-PK.pw, 0];
 function picketRun(C, run, s0, s1, o) {
-  o = o || {}; const A = (s, c) => run === 'ew' ? [s, c] : [c, s];
-  const bx = (a0, a1, c0, c1, z0, z1, cols) => { const p = A(a0, c0), q = A(a1, c1); C.box(Math.min(p[0], q[0]), Math.max(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[1], q[1]), z0, z1, cols); };
-  // the rails behind the pickets: north of an EW fence, west of a NS one (the camera side is south / east)
-  const ext = o.ext || 0;
-  for (const z of PK.rails) if (run === 'ew') bx(s0 - ext, s1 + ext, 0.02, 0.06, z, z + PK.rail, { top: T.pkFace, s: T.pkFace });
-  else bx(s0 - ext, s1 + ext, -0.06, -0.02, z, z + PK.rail, { top: T.pkFace, e: T.pkRail });
-  // a NS bay is seen almost along its run, so its pickets close up: the gaps show a shaded backing
-  if (run === 'ns') C.face([[-0.01, s0 - ext, 0.08], [-0.01, s1 + ext, 0.08], [-0.01, s1 + ext, PK.h - 0.06], [-0.01, s0 - ext, PK.h - 0.06]], T.pkRail, { normal: [1, 0, 0], bias: -0.01 });
-  const n = Math.round((s1 - s0) / PK.pitch);
-  for (let k = 0; k < n; k++) { const s = s0 + (k + 0.5) * (s1 - s0) / n;
-    // a picket 2 px wide, its top row (the tip) in the shaded tone: the Shore Lane pickets exactly
-    const p0 = s - PK.pw / 2, p1 = s + PK.pw / 2;
-    if (run === 'ew') { bx(p0, p1, 0, 0.02, 0.08, PK.tip[0], { s: T.pkFace }); bx(p0, p1, 0, 0.02, PK.tip[0], PK.tip[1], { s: T.pkRail }); }
-    // seen along its run, a north-south picket shows its lit east face, 0.08 m deep, to the same height
-    else bx(s - 0.04, s + 0.04, 0, 0.02, 0.08, PK.tip[1], { e: T.pkLit, s: T.pkRail }); }
-  if (o.post) picketPost(C, 0, 0, run === 'ns' ? LEAN.hinge.fence : 0);
+  o = o || {}; const ext = o.ext || 0, n = Math.round((s1 - s0) / PK.pitch);
+  if (run === 'ew') {
+    // the rails behind the pickets (north of them); a picket 2 px wide, its top row (the tip) in the shaded tone
+    for (const z of PK.rails) C.box(s0 - ext, s1 + ext, 0.02, 0.06, z, z + PK.rail, { top: T.pkFace, s: T.pkFace });
+    for (let k = 0; k < n; k++) { const s = s0 + (k + 0.5) * (s1 - s0) / n, p0 = s - PK.pw / 2, p1 = s + PK.pw / 2;
+      C.box(p0, p1, 0, 0.02, PK.foot, PK.tip[0], { s: T.pkFace }); C.box(p0, p1, 0, 0.02, PK.tip[0], PK.tip[1], { s: T.pkRail }); }
+  } else {
+    // seen end on: each rail's top is a lit strip the length of the bay; each picket shows its south face and its top
+    for (const z of PK.rails) C.box(NS_RAIL[0], NS_RAIL[1], s0 - ext, s1 + ext, z, z + PK.rail, { top: T.pkLit });
+    for (let k = 0; k < n; k++) { const s = s0 + (k + 0.5) * (s1 - s0) / n;
+      C.box(NS_PICKET[0], NS_PICKET[1], s - 0.04, s + 0.04, PK.foot, PK.tip[1], { s: T.pkFace, top: T.pkFace }); }
+  }
+  if (o.post) picketPost(C, 0, 0);
 }
 function gateLeaf(C, run) {
-  // the Shore Lane gate in a 1 m opening between post centres: two rails on the camera side, six pickets in front of them
-  // with flat tops rising in an arch to 0.16 m above the fence, a latch
-  const A = (s, c) => run === 'ew' ? [s, c] : [c, s], sg = run === 'ew' ? -1 : 1;   // the camera side: south (-n) or east (+e)
-  const bx = (a0, a1, c0, c1, z0, z1, cols) => { const p = A(a0, sg * c0), q = A(a1, sg * c1); C.box(Math.min(p[0], q[0]), Math.max(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[1], q[1]), z0, z1, cols); };
-  const face = run === 'ew' ? (c) => ({ s: c, top: c }) : (c) => ({ e: c, top: c }), lit = run === 'ew' ? T.pkFace : T.pkLit;
-  const g0 = -0.5, g1 = 0.5, n = Math.max(2, Math.round((g1 - g0) / 0.16));
-  for (const z of PK.rails) bx(g0 + 0.04, g1 - 0.04, 0.02, 0.06, z, z + PK.rail, run === 'ew' ? { s: T.pkFace, top: T.pkFace } : { e: T.pkRail, top: T.pkFace });
-  for (let k = 0; k < n; k++) { const e = g0 + 0.04 + (g1 - g0 - 0.08) * (k + 0.5) / n, t = (k + 0.5) / n, zt = PK.h + 0.16 * Math.sin(Math.PI * t);
-    bx(e - 0.04, e + 0.04, 0.06, 0.08, 0.1, zt, face(lit)); }
-  bx(g1 - 0.14, g1 - 0.08, 0.08, 0.1, 0.7, 0.76, face(T.iron));
+  // the Shore Lane gate in a 1 m opening between post centres: two rails, six pickets with flat tops rising in an arch to
+  // 0.16 m above the fence, a latch. East-west: the rails and pickets on the camera side (south). North-south, end on: the
+  // strip of a north-south bay, the latch beside it
+  const g0 = -0.5, g1 = 0.5, n = Math.max(2, Math.round((g1 - g0) / 0.16)), [l0, l1, lz0, lz1] = PK.gate.latch;
+  const zt = (k) => PK.h + PK.gate.arch * Math.sin(Math.PI * (k + 0.5) / n), at = (k) => g0 + 0.04 + (g1 - g0 - 0.08) * (k + 0.5) / n;
+  if (run === 'ew') {
+    for (const z of PK.rails) C.box(g0 + 0.04, g1 - 0.04, -0.06, -0.02, z, z + PK.rail, { s: T.pkFace, top: T.pkFace });
+    for (let k = 0; k < n; k++) C.box(at(k) - 0.04, at(k) + 0.04, -0.08, -0.06, PK.gate.foot, zt(k), { s: T.pkFace, top: T.pkFace });
+    C.box(g1 - l1, g1 - l0, -0.1, -0.08, lz0, lz1, { s: T.iron, top: T.iron });
+  } else {
+    for (const z of PK.rails) C.box(NS_RAIL[0], NS_RAIL[1], g0 + 0.04, g1 - 0.04, z, z + PK.rail, { top: T.pkLit });
+    for (let k = 0; k < n; k++) C.box(NS_PICKET[0], NS_PICKET[1], at(k) - 0.04, at(k) + 0.04, PK.gate.foot, zt(k), { s: T.pkFace, top: T.pkFace });
+    C.box(NS_PICKET[1], NS_PICKET[1] + PK.pw, g1 - l1, g1 - l0, lz0, lz1, { s: T.iron, top: T.iron });
+  }
 }
 const PICKET = {};
-const fenceCanvas = () => canvas(LEAN.px, LEAN.hinge.fence);
-PICKET.picketEW = () => { const C = canvas(0); picketRun(C, 'ew', -0.5, 0.5, { ext: 0.02 }); return trimX(settle(C.picture()), -16, 32); };
-PICKET.picketNS = () => { const C = fenceCanvas(); picketRun(C, 'ns', -0.5, 0.5, { ext: 0.03 }); return settle(C.picture()); };
-PICKET.picketPostBayEW = () => { const C = canvas(0); picketRun(C, 'ew', -0.5, 0.5, { ext: 0.02, post: true }); return trimX(settle(C.picture()), -16, 32); };
-PICKET.picketPostBayNS = () => { const C = fenceCanvas(); picketRun(C, 'ns', -0.5, 0.5, { ext: 0.03, post: true }); return settle(C.picture()); };
-PICKET.picketPost = () => { const C = canvas(0); picketPost(C, 0, 0); return settle(C.picture()); };
-PICKET.picketGateEW = () => { const C = canvas(0); gateLeaf(C, 'ew'); return settle(C.picture()); };
-PICKET.picketGateNS = () => { const C = fenceCanvas(); gateLeaf(C, 'ns'); return settle(C.picture()); };
+PICKET.picketEW = () => { const C = canvas(); picketRun(C, 'ew', -0.5, 0.5, { ext: 0.02 }); return trimX(settle(C.picture()), -16, 32); };
+PICKET.picketNS = () => { const C = canvas(); picketRun(C, 'ns', -0.5, 0.5, { ext: 0.03 }); return settle(C.picture()); };
+PICKET.picketPostBayEW = () => { const C = canvas(); picketRun(C, 'ew', -0.5, 0.5, { ext: 0.02, post: true }); return trimX(settle(C.picture()), -16, 32); };
+PICKET.picketPostBayNS = () => { const C = canvas(); picketRun(C, 'ns', -0.5, 0.5, { ext: 0.03, post: true }); return settle(C.picture()); };
+PICKET.picketPost = () => { const C = canvas(); picketPost(C, 0, 0); return settle(C.picture()); };
+PICKET.picketGateEW = () => { const C = canvas(); gateLeaf(C, 'ew'); return settle(C.picture()); };
+PICKET.picketGateNS = () => { const C = canvas(); gateLeaf(C, 'ns'); return settle(C.picture()); };
 /* an EW bay is cut to exactly its 32 px so bays laid every metre butt */
 function trimX(p, x0, w) { const out = new Uint8ClampedArray(w * p.h * 4); for (let y = 0; y < p.h; y++) for (let x = 0; x < w; x++) { const sx = x + x0 + p.px; if (sx < 0 || sx >= p.w) continue; for (let c = 0; c < 4; c++) out[(y * w + x) * 4 + c] = p.rgba[(y * p.w + sx) * 4 + c]; }
   return { w, h: p.h, rgba: out, px: -x0, py: p.py }; }
@@ -297,19 +298,19 @@ function trimX(p, x0, w) { const out = new Uint8ClampedArray(w * p.h * 4); for (
 // a quarter on the box, as the town hedge has them since its flat-tone bake, with 18% of cells a step down and 10% a step
 // up), and a few cells take the tone one step down or up. The cells are
 // measured from the run's vertex and repeat every metre, so bays, corners and the bays that cross at a corner agree.
-// An east-west bay stands upright. A north-south bay leans (LEAN, hinged at the ground). A CORNER turns one into the
-// other: it draws the north-south metre next to the vertex (fully leaned) and the corner square, whose lean runs down to
-// none where it meets the upright east-west row, so the run turns without a seam. A corner stands where that metre's bay
-// would: half a metre north or south of the vertex. An end (EndS) is a north-south run's south face; the other ends show
-// nothing a bay does not draw.
+// Every piece stands upright. An east-west bay shows its top and south face; a north-south bay, seen end on, shows its top
+// (with the privet's ledge strip down each side). A CORNER draws the corner square and the north-south metre next to the
+// vertex, and carries the row's top on to the edge of the corner square, so the row's first bay laid over it draws the same
+// pixels and the run turns without a seam. A corner stands where that metre's bay would: half a metre north or south of
+// the vertex. An end (EndS) is a north-south run's south face; the other ends show nothing a bay does not draw.
 // =========================================================================================================================
 const HG = {
   hedge: { h: 1.5, d: 0.9, pal: T.privet, seed: 1, ledge: [0.38, 0.45, 1.36],
     layers: [{ a: 0.35, z0: 0, z1: 0.12, side: 'mulch' }, { a: 0.45, z0: 0.12, z1: 1.36, side: 'tex' }, { a: 0.38, z0: 1.36, z1: 1.5, top: true, side: 'plain' }],
-    cell: { top: [1 / 3, 1 / 6], s: [1 / 3, 0.2], e: [1 / 3, 0.62] }, p: { top: [0.24, 0], s: [0.18, 0.12], e: [0.18, 0.12] } },
+    cell: { top: [1 / 3, 1 / 6], s: [1 / 3, 0.2] }, p: { top: [0.24, 0], s: [0.18, 0.12] } },
   hedgeLow: { h: 1.0, d: 0.7, pal: T.box, seed: 2, ledge: null,
     layers: [{ a: 0.35, z0: 0, z1: 1.0, top: true, side: 'tex' }],
-    cell: { top: [1 / 4, 1 / 4], s: [1 / 4, 1 / 4], e: [1 / 4, 0.5] }, p: { top: [0.18, 0.1], s: [0.18, 0.1], e: [0.18, 0.1] } },
+    cell: { top: [1 / 4, 1 / 4], s: [1 / 4, 1 / 4] }, p: { top: [0.18, 0.1], s: [0.18, 0.1] } },
 };
 const FACE_SEED = { top: 1, s: 2, e: 3 };
 /* the tone of a face's cell: u along the run from the vertex (repeats every metre), v the other way (plan metres north on a
@@ -322,9 +323,9 @@ function cellTone(G, face, u, v) {
 }
 /* a layer's face colours, from points given in plan metres from the vertex */
 function layerCols(G, Ly) {
-  // an east face's cells are cut along screen rows (n + z x LIFT / DEPTH), so on a leaned face they are upright rectangles
-  const side = (face) => Ly.side === 'tex' ? (p) => cellTone(G, face, face === 's' ? p[0] : p[1] + p[2] * R.LIFT / DEPTH, p[2]) : Ly.side === 'plain' ? G.pal[face][1] : G.pal.mulch;
-  return { top: Ly.top ? (p) => cellTone(G, 'top', p[0], p[1]) : null, s: side('s'), e: side('e') };
+  // upright and seen from the south, a hedge shows only tops and south faces (an east or west face has no width)
+  const s = Ly.side === 'tex' ? (p) => cellTone(G, 's', p[0], p[2]) : Ly.side === 'plain' ? G.pal.s[1] : G.pal.mulch;
+  return { top: Ly.top ? (p) => cellTone(G, 'top', p[0], p[1]) : null, s };
 }
 /* every hedge picture: texture cells at least 2 px each way, no patch under 3 px, no speck */
 function cleanHedge(pic, G) {
@@ -358,14 +359,12 @@ function clipN(P, g0, g1) {
     if (ka) out.push(a); if (ka !== kb) { const t = (at - a[1]) / (b[1] - a[1]); out.push([a[0] + (b[0] - a[0]) * t, at, a[2] + (b[2] - a[2]) * t]); } } return out; };
   return cut(cut(P, (p) => p[1] >= g0 - 1e-9, g0), (p) => p[1] <= g1 + 1e-9, g1);
 }
-/* a hedge drawn with its own lean per point: shear(n) is the share of the full lean at plan n from the vertex (1 in a
-   north-south run, 0 in an east-west row). Points are given from the vertex; the picture's ground point is (ge, g) from it.
-   A face is cut into strips 1/20 m deep so each strip is flat on the screen. */
-function hedgeDraw(shear, ge, g) {
-  const C = canvas(0), L = LEAN.px / PPM, z0 = LEAN.hinge.hedge;
+/* a hedge drawn from plan points given from the vertex; the picture's ground point is (ge, g) from it. A face is cut into
+   strips 1/20 m deep (each drawn flat), the cut the bays have always been drawn with. */
+function hedgeDraw(ge, g) {
+  const C = canvas();
   const gq = Math.round(g * DEPTH) / DEPTH;   // a ground point g north of the vertex lands a whole number of rows from it
-  const W = (p) => [p[0] - shear(p[1]) * L * (p[2] - z0) - ge, p[1] - gq, p[2]];                     // vertex -> leaned picture frame
-  const V = (p) => { const n = p[1] + gq; return [p[0] + ge + shear(n) * L * (p[2] - z0), n, p[2]]; };   // back again
+  const W = (p) => [p[0] - ge, p[1] - gq, p[2]], V = (p) => [p[0] + ge, p[1] + gq, p[2]];   // vertex -> picture frame, and back
   function face(P, col, o) {
     const ns = P.map(p => p[1]), n0 = Math.min(...ns), n1 = Math.max(...ns), cf = typeof col === 'function' ? (pt) => col(V(pt)) : col;
     if (n1 - n0 < 1e-9) { C.face(P.map(W), cf, o); return; }
@@ -374,50 +373,50 @@ function hedgeDraw(shear, ge, g) {
   }
   return { C, face };
 }
-/* a hedge piece from plan pieces: tops (polygons in e, n at the layer's top), south faces (n, e0..e1), east faces (e, n0..n1),
-   ledge strips (polygons at the ledge height), and the outer west triangle of a north-arm corner */
-function hedgePiece(kind, shear, ge, g, parts) {
-  const G = HG[kind], D = hedgeDraw(shear, ge, g);
+/* a hedge piece from plan pieces: tops (polygons in e, n at the layer's top), south faces (n, e0..e1), ledge strips (the
+   shelf under the privet's clipped top where it is seen from the south: the delivered row's dark band) and shelf strips
+   (the same shelf beside the clipped top on a north-south run, a lit flat surface: the top's base tone, so the side of a
+   run never reads as a dark outline). Seen end on, an east or west face has no width, so none is drawn. */
+function hedgePiece(kind, ge, g, parts) {
+  const G = HG[kind], D = hedgeDraw(ge, g);
   G.layers.forEach((Ly, li) => { const c = layerCols(G, Ly), P = parts(Ly.a, li);
     for (const poly of (Ly.top ? P.tops || [] : [])) D.face(poly.map(([e, n]) => [e, n, Ly.z1]), c.top);
-    for (const [n, e0, e1] of P.south || []) D.face([[e0, n, Ly.z0], [e1, n, Ly.z0], [e1, n, Ly.z1], [e0, n, Ly.z1]], c.s);
-    // on the east side the body's face runs down to the ground over the mulch foot: set back as it is on the south, the
-    // foot's leaned face would leave a gap, and flush it would draw a dark line down the run's edge
-    const PE = Ly.side === 'mulch' ? parts(G.layers[1].a, li) : P, ce = Ly.side === 'mulch' ? layerCols(G, G.layers[1]).e : c.e;
-    for (const [e, n0, n1] of PE.east || []) D.face([[e, n0, Ly.z0], [e, n1, Ly.z0], [e, n1, Ly.z1], [e, n0, Ly.z1]], ce);
-    for (const [e, n0, n1] of P.west || []) D.face([[e, n0, Ly.z0], [e, n1, Ly.z0], [e, n1, Ly.z1], [e, n0, Ly.z1]], c.s); });
-  if (G.ledge) { const [ai, ao, z] = G.ledge; for (const poly of parts(ao, -1, ai).ledge || []) D.face(poly.map(([e, n]) => [e, n, z]), G.pal.ledge); }
+    for (const [n, e0, e1] of P.south || []) D.face([[e0, n, Ly.z0], [e1, n, Ly.z0], [e1, n, Ly.z1], [e0, n, Ly.z1]], c.s); });
+  if (G.ledge) { const [ai, ao, z] = G.ledge, L = parts(ao, -1, ai);
+    for (const poly of L.ledge || []) D.face(poly.map(([e, n]) => [e, n, z]), G.pal.ledge);
+    for (const poly of L.shelf || []) D.face(poly.map(([e, n]) => [e, n, z]), G.pal.top[1]); }
   return cleanHedge(D.C.picture(), G);
 }
-const HEDGE = {}, EXT = 0.025, SEAM = 1 / 64;   // SEAM: half a pixel more top where a corner in front meets the row behind it
+const HEDGE = {}, EXT = 0.025;
 for (const kind of Object.keys(HG)) {
-  const G = HG[kind], hd = G.d / 2;
+  const G = HG[kind], hd = G.d / 2, M = 1 + EXT, isTop = (li) => !!(G.layers[li] && G.layers[li].top);
   // bays: an east-west bay's ground point is half a metre east of the vertex west of it, a north-south bay's half a metre north
-  HEDGE[kind + 'EW'] = () => hedgePiece(kind, () => 0, 0.5, 0, (a, li, ai) => ({ tops: [[[0, -a], [1, -a], [1, a], [0, a]]], south: [[-a, 0, 1]],
+  HEDGE[kind + 'EW'] = () => hedgePiece(kind, 0.5, 0, (a, li, ai) => ({ tops: [[[0, -a], [1, -a], [1, a], [0, a]]], south: [[-a, 0, 1]],
     ledge: [[[0, -a], [1, -a], [1, -ai], [0, -ai]]] }));
-  HEDGE[kind + 'NS'] = () => hedgePiece(kind, () => 1, 0, 0.5, (a, li, ai) => ({ tops: [[[-a, -EXT], [a, -EXT], [a, 1 + EXT], [-a, 1 + EXT]]], east: [[a, -EXT, 1 + EXT]],
-    ledge: [[[ai, -EXT], [a, -EXT], [a, 1 + EXT], [ai, 1 + EXT]]] }));
+  // seen end on: the top, and the privet's shelf down both sides
+  HEDGE[kind + 'NS'] = () => hedgePiece(kind, 0, 0.5, (a, li, ai) => ({ tops: [[[-a, -EXT], [a, -EXT], [a, M], [-a, M]]],
+    shelf: [[[ai, -EXT], [a, -EXT], [a, M], [ai, M]], [[-a, -EXT], [-ai, -EXT], [-ai, M], [-a, M]]] }));
   /* corners, named like the path and lane junctions by the ways the hedge leaves the vertex (CornerNE: runs north and east).
-     A north-arm corner leans fully from the vertex north and not at all at the row's south face (n = -hd); a south-arm
-     corner leans fully up to the row's south face and not at all at its north face (n = +hd). Where the corner meets the
-     upright row, its edge follows a diagonal in plan (e = n + hd and its mirrors) whose leaned picture is the row's own
-     straight end, within a pixel, at every height: that is how the lean of 10 px a metre and the hedges' depths agree. */
-  const north = (n) => clamp((n + hd) / hd, 0, 1), south = (n) => clamp((hd - n) / (2 * hd), 0, 1), M = 1 + EXT;
-  HEDGE[kind + 'CornerNE'] = () => hedgePiece(kind, north, 0, 0.5, (a, li, ai) => ({
-    tops: [[[-a, -a], [hd - a, -a], [a, a - hd], [a, M], [-a, M]]], south: [[-a, -a, hd - a]], east: [[a, 0, M]], west: [[-a, -a, 0]],
-    ledge: [[[-ai, -a], [0, -a], [hd - ai, -ai], [-ai, -ai]], [[-a, -a], [-ai, -a], [-ai, 0], [-a, 0]], [[ai, 0], [a, 0], [a, M], [ai, M]]] }));
-  HEDGE[kind + 'CornerNW'] = () => hedgePiece(kind, north, 0, 0.5, (a, li, ai) => ({
-    tops: [[[a - hd, -a], [a, -a], [a, M], [-a, M], [-a, a - hd]]], south: [[-a, a - hd, a]], east: [[a, -a, M]],
-    ledge: [[[0, -a], [a, -a], [a, -ai], [ai - hd, -ai]], [[ai, -ai], [a, -a], [a, M], [ai, M]]] }));
-  HEDGE[kind + 'CornerSE'] = () => hedgePiece(kind, south, 0, -0.5, (a, li, ai) => ({
-    tops: [[[-a, -M], [a, -M], [a, -hd], [a + SEAM, hd - 2 * a], [(hd - a) / 2 + SEAM, a], [-a, a]]], east: [[a, -M, Math.max(-a, hd - 2 * a)]],
-    ledge: [[[ai, -M], [a, -M], [a, hd - 2 * ai], [ai, hd - 2 * ai]]] }));
-  HEDGE[kind + 'CornerSW'] = () => hedgePiece(kind, south, 0, -0.5, (a, li, ai) => ({
-    tops: [[[-a, -M], [a, -M], [a, a], [-(hd - a) / 2, a], [-a, hd - 2 * a]]], east: [[a, -M, a]],
-    ledge: [[[ai, -M], [a, -M], [a, a], [ai, ai]]] }));
+     A corner draws the corner square, the arm's first metre and the row's top carried on to the square's edge (hd from the
+     vertex), where the row's first bay, laid from the vertex, draws the same pixels over it. North-arm corners show the
+     square's south face; south-arm corners show, of the row's faces, only the clipped top's face beside the arm (the rest
+     of the row's face there is inside the arm). The privet's dark ledge runs along the row's south side, as in the row;
+     beside the arm the shelf is lit, as on a north-south bay. */
+  HEDGE[kind + 'CornerNE'] = () => hedgePiece(kind, 0, 0.5, (a, li, ai) => ({
+    tops: [[[-a, -a], [hd, -a], [hd, a], [a, a], [a, M], [-a, M]]], south: [[-a, -a, hd]],
+    ledge: [[[-a, -a], [hd, -a], [hd, -ai], [-a, -ai]]], shelf: [[[-a, -ai], [-ai, -ai], [-ai, M], [-a, M]], [[ai, ai], [a, ai], [a, M], [ai, M]]] }));
+  HEDGE[kind + 'CornerNW'] = () => hedgePiece(kind, 0, 0.5, (a, li, ai) => ({
+    tops: [[[-hd, -a], [a, -a], [a, M], [-a, M], [-a, a], [-hd, a]]], south: [[-a, -hd, a]],
+    ledge: [[[-hd, -a], [a, -a], [a, -ai], [-hd, -ai]]], shelf: [[[ai, -ai], [a, -ai], [a, M], [ai, M]], [[-a, ai], [-ai, ai], [-ai, M], [-a, M]]] }));
+  HEDGE[kind + 'CornerSE'] = () => hedgePiece(kind, 0, -0.5, (a, li, ai) => ({
+    tops: [[[-a, -M], [a, -M], [a, -a], [hd, -a], [hd, a], [-a, a]]], south: isTop(li) && a < hd ? [[-a, a, hd]] : [],
+    ledge: [[[ai, -a], [hd, -a], [hd, -ai], [ai, -ai]]], shelf: [[[-a, -M], [-ai, -M], [-ai, a], [-a, a]], [[ai, -M], [a, -M], [a, -a], [ai, -a]]] }));
+  HEDGE[kind + 'CornerSW'] = () => hedgePiece(kind, 0, -0.5, (a, li, ai) => ({
+    tops: [[[-a, -M], [a, -M], [a, a], [-hd, a], [-hd, -a], [-a, -a]]], south: isTop(li) && a < hd ? [[-a, -hd, -a]] : [],
+    ledge: [[[-ai, -a], [-hd, -a], [-hd, -ai], [-ai, -ai]]], shelf: [[[ai, -M], [a, -M], [a, a], [ai, a]], [[-ai, -M], [-a, -M], [-a, -a], [-ai, -a]]] }));
   for (const c of ['CornerNE', 'CornerNW', 'CornerSE', 'CornerSW']) HEDGE[kind + c].arms = c.slice(6);
   // a north-south run's south end: each layer's south face, set in as far as the layer's sides are, and the ledge between
-  HEDGE[kind + 'EndS'] = () => hedgePiece(kind, () => 1, 0, 0, (a, li, ai) => ({ south: [[hd - a, -a, a]], ledge: [[[-a, 0], [a, 0], [ai, a - ai], [-ai, a - ai]]] }));
+  HEDGE[kind + 'EndS'] = () => hedgePiece(kind, 0, 0, (a, li, ai) => ({ south: [[hd - a, -a, a]], ledge: [[[-a, 0], [a, 0], [ai, a - ai], [-ai, a - ai]]] }));
 }
 
 // =========================================================================================================================
@@ -453,4 +452,4 @@ for (const [side, dir] of [['East', 1], ['West', -1]]) {
     return settle(C.picture()); };
 }
 
-module.exports = { T, LEAN, FP, LN, PK, HG, FLAG, LANE, PICKET, HEDGE, MAIL, settle, thicken };
+module.exports = { T, UPRIGHT, FP, LN, PK, HG, FLAG, LANE, PICKET, HEDGE, MAIL, settle, thicken };

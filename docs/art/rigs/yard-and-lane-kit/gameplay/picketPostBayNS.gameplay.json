@@ -10,15 +10,15 @@
  "ppu": 32,
  "sprite": {
   "file": "YardLane_picketPostBayNS.png",
-  "w": 10,
-  "h": 40,
+  "w": 5,
+  "h": 39,
   "pivotPx": [
-   5,
+   2,
    32
   ],
   "pivotUnity": [
-   0.5,
-   0.2
+   0.4,
+   0.17948718
   ]
  },
  "sizeMetres": {
@@ -26,7 +26,7 @@
   "north": 1,
   "up": 1.1
  },
- "anchor": "the bay’s middle on the fence line, at the ground, where its post stands (the pickets lean as the north-south bay; the post stands upright)",
+ "anchor": "the bay’s middle on the fence line, at the ground, where its post stands (upright, seen end on)",
  "note": null,
  "opens": null,
  "units": "plan metres from the ground point: +e east, +n north (a north metre is 0.6428 world units, ADR 0042)",

@@ -118,10 +118,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 41
-        height: 56
+        width: 28
+        height: 49
       alignment: 9
-      pivot: {x: 0.65853659, y: 0.14285714}
+      pivot: {x: 0.5, y: 0.02040816}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []

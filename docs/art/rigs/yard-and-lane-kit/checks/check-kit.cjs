@@ -104,23 +104,63 @@ for (const r of rows) {
   ok(pv && Math.abs(+pv[1] - fresh.px / w) < 1e-6 && Math.abs(+pv[2] - (1 - fresh.py / h)) < 1e-6, rel + '.meta: the pivot is not the ground point');
 }
 
-/* ---- the shared lean, and the joins with the delivered east-west rows ---- */
-section('lean and joins');
+/* ---- upright like main's north-south pieces, main's picket builder, and the joins with the delivered east-west rows ---- */
+section('slope, builder and joins');
 const pic = new Map();   // name -> the picture as baked, its ground point from its meta
 for (const r of rows) { const src = OTHER ? path.join(OTHER, r.sprite) : abs(r.sprite); if (!fs.existsSync(src) || !fs.existsSync(src + '.meta')) continue;
   const im = PNG.read(src), pv = fs.readFileSync(src + '.meta', 'utf8').match(/^      pivot: \{x: ([-\d.]+), y: ([-\d.]+)\}$/m); if (!pv) continue;
   pic.set(r.name, Object.assign(im, { px: Math.round(+pv[1] * im.w), py: Math.round((1 - +pv[2]) * im.h) })); }
 const toneAt = (p, x, y) => { const X = x + p.px, Y = y + p.py; return (X < 0 || Y < 0 || X >= p.w || Y >= p.h || !p.rgba[(Y * p.w + X) * 4 + 3]) ? null : hex(p.rgba, (Y * p.w + X) * 4); };
-const { LEAN, HG, PK, T } = Pc;
-ok(LEAN.px === 10 && LEAN.hinge.hedge === 0 && LEAN.hinge.fence === 0.5, 'the shared lean is not 10 px a metre of height, hinged at the ground (hedges) and at 0.5 m (fences)');
-// every north-south standing bay spans the columns the shared lean gives its westmost and eastmost points (e, z)
-const LEANS = [['hedgeNS', [-HG.hedge.layers[2].a, HG.hedge.h], [HG.hedge.layers[1].a, 0], LEAN.hinge.hedge],
-  ['hedgeLowNS', [-HG.hedgeLow.layers[0].a, HG.hedgeLow.h], [HG.hedgeLow.layers[0].a, 0], LEAN.hinge.hedge],
-  ['picketNS', [-0.06, PK.rails[1] + PK.rail], [0.02, 0.08], LEAN.hinge.fence]];
-for (const [name, wp, ep, hinge] of LEANS) { const p = pic.get(name); if (!ok(p, name + ': no picture for the lean check')) continue; let x0 = Infinity, x1 = -Infinity;
+const { UPRIGHT, HG, PK, T } = Pc;
+/* main's existing north-south fence pieces (round 10, answer 5: match their slope pixel for pixel). Each is measured: the
+   least-squares slope of its left and right edges, in px per row. They stand upright (0), so these pieces must too. */
+const MAIN_NS = [['Assets/_Project/Art/Sprites/StPeters/LightPieces/PicketPanel_fresh/PicketPanel_fresh_a90.png'],
+  ['Assets/_Project/Art/Sprites/StPeters/LightPieces/PicketGate/PicketGate_a90.png'],
+  ['Assets/_Project/Art/Sprites/StPeters/LightPieces/Runs/structure_stp_ne_garden_fence_00.png'],
+  ['Assets/_Project/Art/Sprites/Yard/Yard_picketPanel.png', 160, 240], ['Assets/_Project/Art/Sprites/Yard/Yard_picketPanel.png', 480, 560]];
+function edgeSlopes(im, X0, X1) { const L = [], Rr = [];
+  for (let y = 0; y < im.h; y++) { let l = -1, r = -1; for (let x = X0; x < X1; x++) if (im.rgba[(y * im.w + x) * 4 + 3]) { if (l < 0) l = x; r = x; } if (l >= 0) { L.push([y, l]); Rr.push([y, r]); } }
+  const fit = (pts) => { const n = pts.length, my = pts.reduce((s, p) => s + p[0], 0) / n, mx = pts.reduce((s, p) => s + p[1], 0) / n; let a = 0, b = 0; for (const [y, x] of pts) { a += (y - my) * (x - mx); b += (y - my) ** 2; } return b ? a / b : 0; };
+  return [fit(L), fit(Rr)]; }
+let mainSlope = 0;
+for (const [rel, x0, x1] of MAIN_NS) { const f = abs(rel), head = fs.existsSync(f) ? fs.readFileSync(f).subarray(0, 8) : null;
+  if (!ok(head && head[1] === 0x50 && head[2] === 0x4e, `${rel}: main's north-south piece is missing or an LFS pointer (git lfs pull --include="${rel}")`)) continue;
+  const im = PNG.read(f), [sl, sr] = edgeSlopes(im, x0 || 0, x1 || im.w); mainSlope = Math.max(mainSlope, Math.abs(sl), Math.abs(sr));
+  ok(Math.abs(sl) < 0.01 && Math.abs(sr) < 0.01, `${rel}${x0 !== undefined ? ' [' + x0 + '..' + x1 + ']' : ''}: main's north-south piece leans ${sl.toFixed(3)} / ${sr.toFixed(3)} px a row`); }
+ok(UPRIGHT.slopePxPerMetre === 0 && Math.round(mainSlope * R.LIFT) === UPRIGHT.slopePxPerMetre, `the kit's slope (${UPRIGHT.slopePxPerMetre} px a metre) is not main's (${(mainSlope * R.LIFT).toFixed(2)} px a metre)`);
+// every north-south standing piece spans exactly the columns 32 e gives its westmost and eastmost points: upright, no lean
+const capE = [-PK.cap.hw + PK.nudge, PK.cap.hw + PK.nudge];
+const SPANS = [['hedgeNS', -HG.hedge.layers[1].a, HG.hedge.layers[1].a], ['hedgeLowNS', -HG.hedgeLow.layers[0].a, HG.hedgeLow.layers[0].a],
+  ['picketNS', -PK.pw, PK.pw], ['picketPostBayNS', capE[0], capE[1]], ['picketGateNS', -PK.pw, 2 * PK.pw]];
+for (const [name, ew, ee] of SPANS) { const p = pic.get(name); if (!ok(p, name + ': no picture for the slope check')) continue; let x0 = Infinity, x1 = -Infinity;
   for (let y = -p.py; y < p.h - p.py; y++) for (let x = -p.px; x < p.w - p.px; x++) if (toneAt(p, x, y)) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); }
-  const X = ([e, z]) => 32 * e - LEAN.px * (z - hinge), w0 = Math.ceil(X(wp) - 0.5), w1 = Math.floor(X(ep) - 0.5);
-  ok(x0 === w0 && x1 === w1, `${name}: spans columns ${x0}..${x1}; the shared lean (10 px a metre) puts it at ${w0}..${w1}`); }
+  const w0 = Math.ceil(32 * ew - 0.5), w1 = Math.floor(32 * ee - 0.5);
+  ok(x0 === w0 && x1 === w1, `${name}: spans columns ${x0}..${x1}; standing upright it spans ${w0}..${w1}`);
+  // and each column it fills runs top to bottom without a sideways step: a lean would start a column lower than its neighbour's
+  if (name === 'picketNS') { const runs = []; for (let x = w0; x <= w1; x++) { let a = null, b = null; for (let y = -p.py; y < p.h - p.py; y++) if (toneAt(p, x, y)) { if (a === null) a = y; b = y; } runs.push([a, b]); }
+    ok(runs[0][0] === runs[1][0] && runs[0][1] === runs[1][1] && runs[2][0] === runs[3][0] && runs[2][1] === runs[3][1], `picketNS: its rail and picket columns do not stand straight (${JSON.stringify(runs)})`); } }
+/* main's Nine Mile Creek picket builder (round 10, answer 4): docs/art/rigs/nmc-shore-kit/nmcShorePieces.js, picketFence. Its
+   numbers are read from the file and the kit's picket must carry them; the picket's 2 px width and shaded tip row are held
+   below against the builder's own bake (the Shore Lane row). */
+{ const rel = 'docs/art/rigs/nmc-shore-kit/nmcShorePieces.js', src = fs.existsSync(abs(rel)) ? read(rel) : '';
+  const body = (src.match(/B\.picketFence = function[\s\S]*?\n\s*\n/) || [''])[0], num = (re) => { const m = body.match(re); return m ? +m[1] : NaN; };
+  if (ok(body, `${rel}: main's picket builder (B.picketFence) not found`)) {
+    const B = { h: num(/h = ([\d.]+);/), postEvery: num(/\/ ([\d.]+)\)\);\s*for \(let k = 0; k <= np/), postN: num(/post\(C, e, ([\d.]+), [\d.]+, 0, h \+/), postSize: num(/post\(C, e, [\d.]+, ([\d.]+), 0, h \+/),
+      postTop: num(/post\(C, e, [\d.]+, [\d.]+, 0, h \+ ([\d.]+)/), capHw: num(/box\(C, e - ([\d.]+), e \+ [\d.]+, -[\d.]+, [\d.]+, h \+ [\d.]+, h \+ [\d.]+, m, \{ tag: 'fence\.postCap'/),
+      capN0: -num(/box\(C, e - [\d.]+, e \+ [\d.]+, -([\d.]+), [\d.]+, h \+ [\d.]+, h \+ [\d.]+, m, \{ tag: 'fence\.postCap'/), capN1: num(/box\(C, e - [\d.]+, e \+ [\d.]+, -[\d.]+, ([\d.]+), h \+ [\d.]+, h \+ [\d.]+, m, \{ tag: 'fence\.postCap'/),
+      capTop: num(/h \+ [\d.]+, h \+ ([\d.]+), m, \{ tag: 'fence\.postCap'/), rails: (body.match(/for \(const z of \[([\d., ]+)\]\) box\(C, e0/) || [, ''])[1].split(',').map(Number),
+      rail: num(/0\.02, 0\.06, z, z \+ ([\d.]+), m, \{ tag: 'fence\.rail'/), pitch: num(/Math\.round\(\(s1 - s0\) \/ ([\d.]+)\)\); for \(let k = 0; k < n/), pickBottom: num(/0, 0\.02, ([\d.]+), h - [\d.]+, m, \{ tag: 'fence\.picket'/), gateFoot: num(/-0\.08, -0\.06, ([\d.]+), zt, m, \{ tag: 'fence\.gate'/),
+      arch: num(/zt = h \+ ([\d.]+) \* Math\.sin/), latch: (body.match(/box\(C, g1 - ([\d.]+), g1 - ([\d.]+), -[\d.]+, -[\d.]+, ([\d.]+), ([\d.]+), 'iron'/) || []).slice(1).map(Number) };
+    const near = (a, b) => Math.abs(a - b) < 1e-9;
+    ok(near(PK.h, B.h), `PK.h ${PK.h} is not the builder's fence height ${B.h}`);
+    ok(PK.rails.length === B.rails.length && PK.rails.every((z, i) => near(z, B.rails[i])) && near(PK.rail, B.rail), `the rails ${PK.rails}/${PK.rail} are not the builder's ${B.rails}/${B.rail}`);
+    ok(near(PK.post.hw * 2, B.postSize) && near((PK.post.n0 + PK.post.n1) / 2, B.postN) && near(PK.post.top, B.h + B.postTop), `the post is not the builder's (${B.postSize} m square at n ${B.postN}, to h + ${B.postTop})`);
+    ok(near(PK.cap.hw, B.capHw) && near(PK.cap.n0, B.capN0) && near(PK.cap.n1, B.capN1) && near(PK.cap.top, B.h + B.capTop), `the post cap is not the builder's (${B.capHw}, ${B.capN0}..${B.capN1}, to h + ${B.capTop})`);
+    ok(near(PK.pitch, 1 / Math.round(1 / B.pitch)), `a 1 m bay's picket pitch ${PK.pitch} is not the builder's for 1 m (1 / round(1 / ${B.pitch}))`);
+    ok(near(4 / Math.round(4 / B.postEvery), 2), `a post every second bay (2 m) is not a spacing the builder gives (every ${B.postEvery} m, rounded per run)`);
+    ok(near(PK.foot, B.pickBottom) && near(PK.gate.foot, B.gateFoot), `the pickets start at ${PK.foot} m (gate ${PK.gate.foot} m), not the builder's ${B.pickBottom} m (gate ${B.gateFoot} m)`);
+    ok(near(PK.gate.arch, B.arch) && B.latch.length === 4 && near(PK.gate.latch[0], B.latch[1]) && near(PK.gate.latch[1], B.latch[0]) && near(PK.gate.latch[2], B.latch[2]) && near(PK.gate.latch[3], B.latch[3]),
+      `the gate's arch ${PK.gate.arch} and latch ${PK.gate.latch} are not the builder's ${B.arch} and ${B.latch}`); } }
 /* the delivered rows, measured on their sprites (rows from the ground point; PR 1675 Shore Lane privet and picket, PR 1674 town
    box hedge). Bands: T top, S face, L the ledge under a clipped top, M the mulch foot. */
 const ROW = { hedgeEW: { from: -45, bands: 'T16 S3 L2 S30 M1', face: -29 }, hedgeLowEW: { from: -32, bands: 'T15 S24', face: -17 } };
@@ -145,16 +185,16 @@ for (const [name, R0] of Object.entries(ROW)) { const p = pic.get(name), kind = 
     for (const x of [-1, 0, 1]) { if (at2(x, -31) || at2(x, -30) !== Tt || at2(x, -29) !== Cc || at2(x, -28) !== Cc) bad++; for (let y = -27; y <= -1; y++) if (at2(x, y) !== F) { bad++; break; } }
     if (name === 'picketPost') for (const x of [-3, 3]) for (let y = -32; y <= 0; y++) if (at2(x, y)) { bad++; break; }
     ok(bad === 0, `${name}: ${bad} columns differ from the delivered post and cap`); } }
-/* a corner beside the row's bay and the first north-south bay past it, laid as a run lays them (a north-arm corner stands
-   behind the row, a south-arm one in front): no gap near the join, and beside a north-arm corner the join column keeps the
-   row's face bands */
+/* a corner beside the row's bay and the first two north-south bays past it, laid as a run lays them (a north-arm corner
+   stands behind the row, a south-arm one in front; upright, a south arm's top two metres out from the vertex is what stands
+   in front of the row's foot): no gap near the join, and beside a north-arm corner the join column keeps the row's face bands */
 function laid(parts) { const m = new Map(); const y = (n) => -Math.round(n * R.DEPTH);
   for (const [name, e, n] of parts.slice().sort((a, b) => y(a[2]) - y(b[2]))) { const p = pic.get(name); if (!p) return null;
     for (let Y = 0; Y < p.h; Y++) for (let X = 0; X < p.w; X++) { const i = (Y * p.w + X) * 4; if (p.rgba[i + 3]) m.set((X - p.px + Math.round(e * 32)) + ',' + (Y - p.py + y(n)), hex(p.rgba, i)); } }
   return (x, yy) => m.get(x + ',' + yy) || null; }
 for (const kind of ['hedge', 'hedgeLow']) { const R0 = ROW[kind + 'EW'], want = expand(R0.bands), y1 = R0.from + want.length - 1;
   for (const [c, rowE, n, seam] of [['CornerNE', 0.5, 0.5, -1], ['CornerNW', -0.5, 0.5, 0], ['CornerSE', 0.5, -0.5, null], ['CornerSW', -0.5, -0.5, null]]) {
-    const get = laid([[kind + 'EW', rowE, 0], [kind + c, 0, n], [kind + 'NS', 0, 3 * n]]); if (!ok(get, `${kind}${c}: no picture for the join check`)) continue;
+    const get = laid([[kind + 'EW', rowE, 0], [kind + c, 0, n], [kind + 'NS', 0, 3 * n], [kind + 'NS', 0, 5 * n]]); if (!ok(get, `${kind}${c}: no picture for the join check`)) continue;
     let holes = 0; for (let x = -2; x <= 1; x++) for (let y = R0.from; y <= y1; y++) if (!get(x, y)) holes++;
     ok(holes === 0, `${kind}${c}: ${holes} clear pixels at the join with the row`);
     if (seam !== null) ok(column(get, kind, seam, R0.face, y1) === want.slice(R0.face - R0.from), `${kind}${c}: the join column does not keep the row's bands below its top`); } }

@@ -127,7 +127,7 @@ const sidecar = (r) => { const p = pics.get(r.name), f = footprint(r);
 for (const r of rows) putText(`docs/art/rigs/yard-and-lane-kit/gameplay/${r.name}.gameplay.json`, JSON.stringify(sidecar(r), null, 1) + '\n');
 const contractRel = `${SPRITE_DIR}/YardAndLane.contract.json`;
 putText(contractRel, JSON.stringify({ schema: 'hidden-harbours/yard-and-lane-contract@1', kit: KIT_NAME, kitDef: KIT_ID, ppu: 32, view: '3/4 top-down, 40 degrees: 32 px a metre east, ' + r4(R.DEPTH) + ' px a metre north, ' + r4(R.LIFT) + ' px a metre up',
-  lean: 'north-south standing pieces lean their top west 10 px a metre of height (hinged at the ground for hedges, at 0.5 m for fences) so their east face and top show; east-west pieces, posts and post boxes stand upright',
+  lean: 'none: every standing piece stands upright (0 px a metre of height sideways), as main\u2019s north-south fences and walls do; a north-south run is seen end on and shows its top, and its south face where it ends',
   pieces: rows.map(r => { const p = pics.get(r.name); return { piece: r.name, file: path.basename(r.sprite), def: r.def.id, layer: r.layer, w: p.w, h: p.h, pivotPx: [p.px, p.py], sizeMetres: [r.size.e, r.size.n, r.size.h] }; }) }, null, 1) + '\n');
 putText(contractRel + '.meta', M.textMeta(M.readOr(abs(contractRel + '.meta')), contractRel));
 

@@ -9,18 +9,22 @@ at night (no `_glow`).
 
 The east-west standing pieces are the delivered east-west rows, drawn again exactly (same rows, heights, tones, post and
 cap), so a run can turn from one of those rows into this kit's north-south run without a seam: the privet hedge and the
-picket fence of the Shore Lane kit (PR 1675) and the box hedge of the town props (PR 1674). Every north-south standing
-piece leans by one shared value, offered to those kits for their own north-south pieces: **10 px west per metre of height**
-(below).
+picket fence of the Shore Lane kit (PR 1675) and the box hedge of the town props (PR 1674). The picket is the one main's
+Nine Mile Creek picket builder makes (`docs/art/rigs/nmc-shore-kit/nmcShorePieces.js`, `picketFence`), whose bake is the
+Shore Lane row. Every piece stands upright, north-south ones too, as main's north-south fence and wall pieces do (below).
 
-## The shared lean
+## Upright, as main's north-south pieces
 
-`x = 32 e - 10 (z - hinge)` on the screen, for every north-south standing piece, fence and hedge alike (`LEAN` in
-`yardLanePieces.cjs`). The hinge is the height that stands straight over the ground point: the ground for a hedge, 0.5 m
-(the rails' mid height) for a fence, so a north-south fence's rails land on its upright posts. East-west pieces stand
-upright, as the delivered rows do; posts and post boxes always stand upright. Seen from the south a north-south run is
-end-on (a pole in true projection); the lean shows its top and its lit east face. A kit that adopts the value draws its
-north-south pieces with it and they meet these.
+No piece leans sideways (`UPRIGHT` in `yardLanePieces.cjs`, 0 px a metre of height): a point's column is `32 e` whatever its
+height. That is what main's existing north-south fence pieces do, measured on their sprites (the least-squares slope of
+each picture's left and right edges, px a row): St Peters
+`Assets/_Project/Art/Sprites/StPeters/LightPieces/PicketPanel_fresh/PicketPanel_fresh_a90.png` (6 x 74 px, 0.000),
+`.../PicketGate/PicketGate_a90.png` (6 x 64, 0.000), `.../Runs/structure_stp_ne_garden_fence_00.png` (24 x 338, -0.001), and
+the 90 and 270 degree views of `Assets/_Project/Art/Sprites/Yard/Yard_picketPanel.png` (0.000); the North Creek stone wall
+pieces' ends stand upright too. Seen from the south a north-south run is end on: a picket run is a strip a few pixels wide
+(the pickets' faces 2 px and, west of them, the rails' lit tops 2 px, as main's north-south picket strips are 2 to 4 px in
+two tones), with its posts standing in it exactly as in an east-west run; a hedge shows its top (the privet with its shelf
+in the top's base tone down each side), and its south face only where it ends (`EndS`).
 
 
 ## Run it
@@ -93,11 +97,11 @@ metre north is 32 sin 40 = 20.57 px and a metre up is 32 cos 40 = 24.51 px.
 - Texture is flat cells: tops and faces are cut into rectangles in plan metres (privet: top 1/3 x 1/6 m, south face
   1/3 x 0.2 m, as the Shore Lane hedge has them; box: 1/4 x 1/4 m, as the town hedge has them since its flat-tone
   bake, 18% a step down and 10% a step up) and some cells take the tone one
-  step down or up. On an east face the cells are cut along screen rows, so on the leaned face they are upright rectangles,
-  not diagonal stripes. Cells are measured from the run's vertex and repeat every metre, so bays and corners agree. Every
+  step down or up. Cells are measured from the run's vertex and repeat every metre, so bays and corners agree. Every
   cell pixel inside a picture sits in a 2 x 2 of its tone, and no patch is under 3 px.
-- On the east side the body's face runs down to the ground over the mulch foot (set back as on the south, the leaned foot
-  would leave a gap; flush, it would draw a dark line down the run's edge).
+- A north-south bay, upright and end on, is its top (privet 28 px wide, box 22 px): the privet's clipped top with the shelf
+  beside it in the top's base tone, so the side of a run never reads as a dark outline. The dark ledge shows only where the
+  shelf is seen from the south, along an east-west row, as in the delivered row.
 
 ## Look checks
 
@@ -105,9 +109,13 @@ Every picture goes through one cleanup: a pixel with no neighbour (left, right, 
 most of its neighbours have. `checks/check-kit.cjs` fails on any such pixel; on a hedge patch under 3 px or a hedge cell
 pixel outside a 2 x 2 of its tone; on a stone or track pixel outside a 2 x 2; on gravel whose stones cover under 6 or over
 12 percent or form a cluster over 8 px; on a gravel edge pixel (beside the grass) in any tone but the plain gravel; on the
-retired verge, worn and lip tones; on a flagstone tone change between touching pixels (a lip); on a north-south bay whose
-columns are not where the shared lean puts them; on an east-west hedge, picket bay or post that does not draw the delivered
-row's bands (measured on their sprites); and on a gap, or a changed face band, where a corner meets the row.
+retired verge, worn and lip tones; on a flagstone tone change between touching pixels (a lip); on a slope other than
+main's: it measures main's north-south fence pictures named above (they must stand upright; an LFS pointer fails with the
+`git lfs pull` to run) and holds `UPRIGHT` to them, and on a north-south bay, post bay or gate whose columns are not the ones
+`32 e` gives it; on a picket whose numbers are not main's builder's (it reads `nmcShorePieces.js` and holds the height,
+rails, post, cap, picket pitch and foot, post spacing, gate arch and latch to it); on an east-west hedge, picket bay or post
+that does not draw the delivered row's bands (measured on their sprites); and on a gap, or a changed face band, where a
+corner meets the row (the row, the corner and the first two north-south bays laid as a run lays them).
 `--pictures-from <dir>` runs those look rules on the pictures of another tree (for example an older bake).
 
 ## Joins with the delivered rows
@@ -123,16 +131,19 @@ caps did not change. Main carries PR 1675's first bake of the Shore Lane rows (b
 sizes, pivots, bands, posts and rails, so the joins meet it too, but its cells still carry the first bake's speckle until
 PR 1675 lands. PR 1674's rows are not on main.
 
-- A **hedge corner** turns the upright row into the leaning run: it draws the corner square and the arm's first metre,
-  leaning fully along the arm and not at all where it meets the row. Where it meets the row its edge follows a diagonal in
-  plan whose leaned picture is the row's own straight end, so the row's bands carry on into it. A north-arm corner
+- A **hedge corner** turns the row into the north-south run, all of it upright: it draws the corner square and the arm's
+  first metre, and carries the row's top on to the square's edge, where the row's first bay, laid from the vertex, draws the
+  same pixels over it, so the row's bands carry on into it. A north-arm corner shows the square's south face; a south-arm
+  corner shows, of the row's faces, only the clipped top's face beside the arm (the rest is behind the arm). A north-arm corner
   (`CornerNE`, `CornerNW`) stands half a metre north of the vertex, behind the row; a south-arm corner (`CornerSE`,
   `CornerSW`) half a metre south, in front of it. The north-south bays start 1 m from the vertex.
 - A **picket run** turns at a post: the corner post is the delivered post (3 px under a 5 px cap, the cap's light top inside
-  its rim), and the north-south bays' rails, hinged at 0.5 m, land on it. The east-west bay is the delivered bay: pickets
+  its rim), and the north-south strips stand in line with it, upright. The east-west bay is the delivered bay: pickets
   2 px wide every 1/6 m with the tip row in the shaded tone at row -23, the face to row -3, rails at rows -21 to -19 and
   -9 to -8. A post stands every second bay (the post bay, the run's alternate), 2 m apart along a straight run; the
-  delivered row's posts are 1.5 to 2.7 m apart.
+  delivered row's posts are 1.5 to 2.7 m apart. Height 0.95 m, rails 0.08 m at 0.25 and 0.72 m, pickets from 0.08 m every
+  1/round(1/0.16) m, posts 0.1 m square to 1.05 m under a cap 0.14 m to 1.10 m, the gate's arch 0.16 m and its latch are
+  the builder's numbers.
 
 ## Junction names
 
@@ -191,31 +202,31 @@ stops, as the delivered rows do).
 | Piece | Size e x n x h (m) | Picture (px) | Ground point (px from top left) | Anchor | Def id |
 |---|---|---|---|---|---|
 | picketEW | 1 x 0.08 x 0.94 | 32 x 24 | 16, 23 | the bay’s middle on the fence line, at the ground (stands upright) | proppiece.yard_picket_fence [EW] |
-| picketNS | 0.08 x 1 x 0.94 | 10 x 40 | 5, 32 | the bay’s middle on the fence line, at the ground (the picture leans its top west 10 px a metre of height, hinged at 0.5 m, so the rails stand over this point) | proppiece.yard_picket_fence [NS] |
+| picketNS | 0.08 x 1 x 0.94 | 4 x 39 | 2, 32 | the bay’s middle on the fence line, at the ground (stands upright, seen end on: a strip a few pixels wide) | proppiece.yard_picket_fence [NS] |
 | picketPostBayEW | 1 x 0.14 x 1.1 | 32 x 31 | 16, 30 | the bay’s middle on the fence line, at the ground, where its post stands (upright) | proppiece.yard_picket_fence_post_bay [EW] |
-| picketPostBayNS | 0.14 x 1 x 1.1 | 10 x 40 | 5, 32 | the bay’s middle on the fence line, at the ground, where its post stands (the pickets lean as the north-south bay; the post stands upright) | proppiece.yard_picket_fence_post_bay [NS] |
+| picketPostBayNS | 0.14 x 1 x 1.1 | 5 x 39 | 2, 32 | the bay’s middle on the fence line, at the ground, where its post stands (upright, seen end on) | proppiece.yard_picket_fence_post_bay [NS] |
 | picketPost (every corner, end and gate post of the fence) | 0.14 x 0.14 x 1.1 | 5 x 31 | 2, 30 | the post’s foot | proppiece.yard_picket_post |
 | picketGateEW | 0.92 x 0.08 x 1.11 | 30 x 27 | 15, 26 | the leaf’s middle on the fence line, at the ground (1 m between the two posts’ centres) | proppiece.yard_picket_gate [EW] |
-| picketGateNS | 0.08 x 0.92 x 1.11 | 11 x 39 | 4, 33 | the leaf’s middle on the fence line, at the ground (the picture leans its top west 10 px a metre of height, hinged at 0.5 m, so the rails stand over this point) | proppiece.yard_picket_gate [NS] |
+| picketGateNS | 0.08 x 0.92 x 1.11 | 6 x 39 | 2, 33 | the leaf’s middle on the fence line, at the ground (stands upright, seen end on: a strip a few pixels wide) | proppiece.yard_picket_gate [NS] |
 
 ### Hedges
 
 | Piece | Size e x n x h (m) | Picture (px) | Ground point (px from top left) | Anchor | Def id |
 |---|---|---|---|---|---|
 | hedgeEW | 1 x 0.9 x 1.5 | 32 x 52 | 16, 45 | the bay’s middle on the hedge line, at the ground (stands upright) | proppiece.yard_privet_hedge [EW] |
-| hedgeNS | 0.9 x 1 x 1.5 | 41 x 56 | 27, 48 | the bay’s middle on the hedge line, at the ground (its top leans west 10 px a metre of height, hinged at the ground; east face showing) | proppiece.yard_privet_hedge [NS] |
-| hedgeCornerNE (runs north and east (a yard’s south-west corner); it draws the corner and the arm’s first metre, so the north-south run starts 1 m from the vertex) | 0.9 x 1.45 x 1.5 | 41 x 65 | 27, 48 | half a metre north of the corner’s vertex (where the two hedge lines cross), at the ground: where the northern arm’s first bay would stand | proppiece.yard_privet_hedge_corner_ne |
-| hedgeCornerSE (runs south and east (a yard’s north-west corner); it draws the corner and the arm’s first metre, so the north-south run starts 1 m from the vertex) | 0.9 x 1.45 x 1.5 | 41 x 64 | 27, 55 | half a metre south of the corner’s vertex (where the two hedge lines cross), at the ground: where the southern arm’s first bay would stand | proppiece.yard_privet_hedge_corner_se |
-| hedgeCornerSW (runs south and west (a yard’s north-east corner); it draws the corner and the arm’s first metre, so the north-south run starts 1 m from the vertex) | 0.9 x 1.45 x 1.5 | 41 x 64 | 27, 55 | half a metre south of the corner’s vertex (where the two hedge lines cross), at the ground: where the southern arm’s first bay would stand | proppiece.yard_privet_hedge_corner_sw |
-| hedgeCornerNW (runs north and west (a yard’s south-east corner); it draws the corner and the arm’s first metre, so the north-south run starts 1 m from the vertex) | 0.9 x 1.45 x 1.5 | 41 x 65 | 27, 48 | half a metre north of the corner’s vertex (where the two hedge lines cross), at the ground: where the northern arm’s first bay would stand | proppiece.yard_privet_hedge_corner_nw |
-| hedgeEndS (a north-south hedge’s south end (its south face)) | 0.9 x 0 x 1.5 | 41 x 39 | 28, 38 | the end of the hedge line, at the ground | proppiece.yard_privet_hedge_end_s |
+| hedgeNS | 0.9 x 1 x 1.5 | 28 x 49 | 14, 48 | the bay’s middle on the hedge line, at the ground (upright, seen end on: its top shows) | proppiece.yard_privet_hedge [NS] |
+| hedgeCornerNE (runs north and east (a yard’s south-west corner); it draws the corner and the arm’s first metre, so the north-south run starts 1 m from the vertex) | 0.9 x 1.45 x 1.5 | 28 x 65 | 14, 48 | half a metre north of the corner’s vertex (where the two hedge lines cross), at the ground: where the northern arm’s first bay would stand | proppiece.yard_privet_hedge_corner_ne |
+| hedgeCornerSE (runs south and east (a yard’s north-west corner); it draws the corner and the arm’s first metre, so the north-south run starts 1 m from the vertex) | 0.9 x 1.45 x 1.5 | 28 x 56 | 14, 55 | half a metre south of the corner’s vertex (where the two hedge lines cross), at the ground: where the southern arm’s first bay would stand | proppiece.yard_privet_hedge_corner_se |
+| hedgeCornerSW (runs south and west (a yard’s north-east corner); it draws the corner and the arm’s first metre, so the north-south run starts 1 m from the vertex) | 0.9 x 1.45 x 1.5 | 28 x 56 | 14, 55 | half a metre south of the corner’s vertex (where the two hedge lines cross), at the ground: where the southern arm’s first bay would stand | proppiece.yard_privet_hedge_corner_sw |
+| hedgeCornerNW (runs north and west (a yard’s south-east corner); it draws the corner and the arm’s first metre, so the north-south run starts 1 m from the vertex) | 0.9 x 1.45 x 1.5 | 28 x 65 | 14, 48 | half a metre north of the corner’s vertex (where the two hedge lines cross), at the ground: where the northern arm’s first bay would stand | proppiece.yard_privet_hedge_corner_nw |
+| hedgeEndS (a north-south hedge’s south end (its south face)) | 0.9 x 0 x 1.5 | 28 x 39 | 14, 38 | the end of the hedge line, at the ground | proppiece.yard_privet_hedge_end_s |
 | hedgeLowEW | 1 x 0.7 x 1 | 32 x 39 | 16, 32 | the bay’s middle on the hedge line, at the ground (stands upright) | proppiece.yard_box_hedge [EW] |
-| hedgeLowNS | 0.7 x 1 x 1 | 32 x 45 | 21, 36 | the bay’s middle on the hedge line, at the ground (its top leans west 10 px a metre of height, hinged at the ground; east face showing) | proppiece.yard_box_hedge [NS] |
-| hedgeLowCornerNE (runs north and east (a yard’s south-west corner); it draws the corner and the arm’s first metre, so the north-south run starts 1 m from the vertex) | 0.7 x 1.35 x 1 | 32 x 53 | 21, 36 | half a metre north of the corner’s vertex (where the two hedge lines cross), at the ground: where the northern arm’s first bay would stand | proppiece.yard_box_hedge_corner_ne |
-| hedgeLowCornerSE (runs south and east (a yard’s north-west corner); it draws the corner and the arm’s first metre, so the north-south run starts 1 m from the vertex) | 0.7 x 1.35 x 1 | 32 x 51 | 21, 42 | half a metre south of the corner’s vertex (where the two hedge lines cross), at the ground: where the southern arm’s first bay would stand | proppiece.yard_box_hedge_corner_se |
-| hedgeLowCornerSW (runs south and west (a yard’s north-east corner); it draws the corner and the arm’s first metre, so the north-south run starts 1 m from the vertex) | 0.7 x 1.35 x 1 | 32 x 51 | 21, 42 | half a metre south of the corner’s vertex (where the two hedge lines cross), at the ground: where the southern arm’s first bay would stand | proppiece.yard_box_hedge_corner_sw |
-| hedgeLowCornerNW (runs north and west (a yard’s south-east corner); it draws the corner and the arm’s first metre, so the north-south run starts 1 m from the vertex) | 0.7 x 1.35 x 1 | 32 x 53 | 21, 36 | half a metre north of the corner’s vertex (where the two hedge lines cross), at the ground: where the northern arm’s first bay would stand | proppiece.yard_box_hedge_corner_nw |
-| hedgeLowEndS (a north-south hedge’s south end (its south face)) | 0.7 x 0 x 1 | 32 x 26 | 21, 25 | the end of the hedge line, at the ground | proppiece.yard_box_hedge_end_s |
+| hedgeLowNS | 0.7 x 1 x 1 | 22 x 37 | 11, 36 | the bay’s middle on the hedge line, at the ground (upright, seen end on: its top shows) | proppiece.yard_box_hedge [NS] |
+| hedgeLowCornerNE (runs north and east (a yard’s south-west corner); it draws the corner and the arm’s first metre, so the north-south run starts 1 m from the vertex) | 0.7 x 1.35 x 1 | 22 x 53 | 11, 36 | half a metre north of the corner’s vertex (where the two hedge lines cross), at the ground: where the northern arm’s first bay would stand | proppiece.yard_box_hedge_corner_ne |
+| hedgeLowCornerSE (runs south and east (a yard’s north-west corner); it draws the corner and the arm’s first metre, so the north-south run starts 1 m from the vertex) | 0.7 x 1.35 x 1 | 22 x 43 | 11, 42 | half a metre south of the corner’s vertex (where the two hedge lines cross), at the ground: where the southern arm’s first bay would stand | proppiece.yard_box_hedge_corner_se |
+| hedgeLowCornerSW (runs south and west (a yard’s north-east corner); it draws the corner and the arm’s first metre, so the north-south run starts 1 m from the vertex) | 0.7 x 1.35 x 1 | 22 x 43 | 11, 42 | half a metre south of the corner’s vertex (where the two hedge lines cross), at the ground: where the southern arm’s first bay would stand | proppiece.yard_box_hedge_corner_sw |
+| hedgeLowCornerNW (runs north and west (a yard’s south-east corner); it draws the corner and the arm’s first metre, so the north-south run starts 1 m from the vertex) | 0.7 x 1.35 x 1 | 22 x 53 | 11, 36 | half a metre north of the corner’s vertex (where the two hedge lines cross), at the ground: where the northern arm’s first bay would stand | proppiece.yard_box_hedge_corner_nw |
+| hedgeLowEndS (a north-south hedge’s south end (its south face)) | 0.7 x 0 x 1 | 22 x 26 | 11, 25 | the end of the hedge line, at the ground | proppiece.yard_box_hedge_end_s |
 
 ### Mailboxes for a north-south lane
 
@@ -239,7 +250,7 @@ mailbox posts 0.12 m square; the gate and the floor pieces block nothing.
 - The run tool counts the alternate bay over the whole layout, so a post bay can fall next to a corner or end post (posts
   half a metre apart on a short side). Lay such a side by hand where it shows.
 - The run tool flips the north-south picture in x for a run falling slightly west of north (its direction index), which
-  mirrors the lean on that run.
+  puts a north-south picket's lit rail strip east of its pickets on that run.
 - A corner is drawn for a ground point a whole number of rows (10) from its vertex; the true offset is 10.28 rows, so where
   the engine rounds the other way the corner's rows sit one row off the row's.
 
@@ -250,13 +261,13 @@ mailbox posts 0.12 m square; the gate and the floor pieces block nothing.
   `proppiece.plank_end` in `Assets/_Project/Data/Regions/StPetersLightPieces/`. A plank walk is a floor piece, so it reads
   the same either way and its north-south picture is already right.
 - **East-west picket fence:** St Peters `PicketPanel_fresh|weathered|broken/`, `PicketCorner.png`, `PicketEnd.png`,
-  `PicketGate/` (same folder; their a90 north-south picture is true projection, which is the pole this kit replaces), and the
+  `PicketGate/` (same folder; their a90 north-south picture stands upright, as this kit's north-south pieces do), and the
   white picket fence of the shore lane kit (PR 1675, `docs/art/rigs/nmc-shore-kit/`). This kit's east-west bay and post
   draw that fence's rows exactly (above).
 - **East-west hedges:** the privet hedge of the shore lane kit and the clipped box hedge of the main street kit (both open
   PRs); this kit's privet and box ramps match them. Older yard art: `Assets/_Project/Art/Sprites/Yard/Yard_hedgeRun.png`,
   `Yard_hedgeCorner.png`, `Yard_picketPanel.png`, `Yard_picketGate.png`, `Yard_fenceCorner.png` (turning sheets of eight
-  views; their north-south view is true projection). The North Creek bake's two east-west hedge rows
+  views; their north-south view stands upright). The North Creek bake's two east-west hedge rows
   (`Assets/_Project/Art/Sprites/NineMileCreek/NorthCreek/NmcCreek_hedge_d4_83d5b908.png`, `_dedd8aef.png`).
 - **Mailboxes side-on (box running east-west):** the North Creek bake's black, cedar and white boxes on a post
   (`Assets/_Project/Art/Sprites/NineMileCreek/NorthCreek/NmcCreek_mailbox_d4_6736676b.png`, `_1847bcc8.png`,

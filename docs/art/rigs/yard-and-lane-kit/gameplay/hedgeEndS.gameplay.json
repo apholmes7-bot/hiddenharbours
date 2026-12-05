@@ -10,14 +10,14 @@
  "ppu": 32,
  "sprite": {
   "file": "YardLane_hedgeEndS.png",
-  "w": 41,
+  "w": 28,
   "h": 39,
   "pivotPx": [
-   28,
+   14,
    38
   ],
   "pivotUnity": [
-   0.68292683,
+   0.5,
    0.02564103
   ]
  },
