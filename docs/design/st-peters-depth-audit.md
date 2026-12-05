@@ -60,7 +60,8 @@ week**:
    to the mainland for better prices and choice, but never has to.
 
 **What would fix it, in order** (section 10):
-1. **Mussels and oysters first** (about a day), then gas on the store shelf and a buyer for every catch.
+1. **Mussels and oysters, being built now** (four beds on the south-west ledge), then saving what is picked, the
+   carry rules for island containers (§10.1), gas on the store shelf and a buyer for every catch.
 2. **Build the homestead.** The owner ruled that the player's home is the next big piece after the deckhand
    work: the camper and then a house you can furnish, the kitchen garden (next milestone), hens, a shed that
    becomes a workshop, and the flake yard for salting fish.
@@ -105,7 +106,7 @@ the next milestone.
 |---|---|---|---|
 | 06:00 wake | Wake in Ginny's upstairs room; eat; cook at a stove (7 recipes) | built | `World/InteriorBed.cs` (2 in scene), `Core/Food/RecipeRunner.cs`, `Player/CookingStationFixture.cs`, `Data/Resources/Recipes` (7), `Food` (11) |
 | Low water (twice a day, moves ~50 min a day) | Dig clams on the bared flats with a shovel ("two squirting holes") | built | `Fishing/ClamDig.cs`, `ClamDigger.cs`; 76 clam objects in the scene |
-| Low water | Pick mussels and oysters by hand | **code, not connected** | `Fishing/PickingBedSession.cs`, `Data/PickingBeds/StPeters*.asset` (2). The rule is tested, but nothing hosts it, no beds are placed and pick counts are not saved (coordinator check 2026-12-05). Backlog M3-16a ("NOW", owner 2026-11-13) |
+| Low water | Pick mussels and oysters by hand | **code, not connected** | `Fishing/PickingBedSession.cs`, `Data/PickingBeds/StPeters*.asset` (2). **Being built now (Round 9, 2026-12-05):** four beds on the south-west ledge by the west trail, bare at low water; pick counts kept for the play session only for now. Backlog M3-16a ("NOW", owner 2026-11-13) |
 | Store hours 07–19 | Buy a rod, shovel, bucket, rake, tongs, bait, clam and cod licences, bread, oatcakes, beans, soap, ice | built | `Data/Shops/StPetersGeneral.asset`, 21 catalog rows for `seller.leblancs`; `Economy/GearShop.cs`, `BaitShop.cs`, `SupplyShop.cs` (5), `LicenseVendor.cs` (2) |
 | Any time | Sell the catch you carry at the store counter (the island's low price, 0.6) | built | `Economy/FishBuyer.cs`, `WharfSellPoint.cs`, `Market.cs`; `MarketId.StPetersStore` |
 | Any tide | Fish from the wharf head with a rod (5 species); jig | built | `Fishing/FishingController.cs`, `JigWork.cs`; `Data/Fish/StPetersWharfHead` |
@@ -196,7 +197,7 @@ weather**, and spring lows show the best of it.
 
 | Gap | Pillar | Priority | Milestone | Role | Size | Art |
 |---|---|---|---|---|---|---|
-| Wire mussel and oyster picking (already backlog M3-16a "NOW"): host the tested rule, place the beds, save pick counts. **First to be done; about a day** (coordinator check 2026-12-05) | P1, P2 | must | M2 in practice (backlog id M3-16a) | gameplay-systems + world-content | S | beds show with the existing seaweed art for now; picking bed states later |
+| Wire mussel and oyster picking (already backlog M3-16a "NOW"): **being built now** (four beds on the south-west ledge by the west trail, bare at low water, kept for the play session only). Follow-up: save pick counts so a bed stays picked across a sleep | P1, P2 | must | M2 in practice (backlog id M3-16a) | gameplay-systems + world-content | S | beds show with the existing seaweed art for now; picking bed states later |
 | Shore forage by season: berries (wild strawberry, blueberry, huckleberry, raspberry, partridgeberry, cranberry), dulse and Irish moss, fiddleheads, rose hips, chanterelles — SPD-07 | P1, P3 | must | M2 | gameplay-systems + world-content | M | picked/unpicked states for the 3 berry plants already drawn; new: fiddlehead, dulse, rose hip, mushroom |
 | Beachcombing after storms and on spring lows: sea glass, floats, bottles (some with a note), rope, driftwood, wreck pieces — SPD-16 | P1, P5 | should | M2 | gameplay-systems + world-content | M | ~20 small find icons, a wrack-line overlay |
 | Seasonal and time-of-day fish for St Peters: smelt in the Lock, gaspereau in the spring run, mackerel schools in High Summer, night-biting eels and hake, rain-favoured trout in a brook | P1 | should | M2 | world-content + economy-sim | S per species | fish sprites (see `fish-sprites-owed.md`) |
@@ -534,7 +535,7 @@ Nothing here needs the offshore or freight tiers.
 
 | Item | What exists | What is missing | Corrected size | When |
 |---|---|---|---|---|
-| Mussels and oysters (M3-16a) | the rule, tested | nothing hosts it; no beds placed; pick counts not saved | **S (about a day)** | **first**; beds show with the existing seaweed art for now |
+| Mussels and oysters (M3-16a) | **being built now:** four beds on the south-west ledge, bare at low water | pick counts are kept for the play session only, not saved | S | now; a save follow-up after; beds show with the existing seaweed art for now |
 | Benches (SPD-01) | sitting for one seat type | a sitting pose; the other seat types | M | waits for the pose |
 | Special orders | the order book, 6 lines | a counter page and pick-up; 3 of the 6 lines retire under the bait ruling (#1573) | M | after #1573 |
 | Clothes rack (in SPD-12) | rack data | a try-on page, a rack picture, worn garment art | M (plus art) | with the clothing work (CW-04) |
@@ -543,7 +544,7 @@ Nothing here needs the offshore or freight tiers.
 
 | Wave | What | Why in this place | Items |
 |---|---|---|---|
-| **1. The one close item, and island supply** | mussels and oysters; gas on the store shelf; a buyer for every catch; berry forage | the only half-built piece that is near done; supply gaps block the "never have to leave" test | M3-16a, SPD-13, SPD-07 |
+| **1. Shore picking, carrying, and island supply** | mussels and oysters (being built now), then saving pick counts; the carry rules for island containers (§10.1), now that a tool and a bucket go together; gas on the store shelf; a buyer for every catch; berry forage | picking is under way; full buckets, sacks and crates need their carry rules before more catch types and the homestead add more containers; supply gaps block the "never have to leave" test | M3-16a, SPD-29, SPD-13, SPD-07 |
 | **2. The homestead** (after the deckhand work, by ruling) | camper, saltbox interior, room model, decorating, the catalogue (with mainland orders, ruled yes), the kitchen garden (next milestone), hens, the flake, the shed | the owner's next big piece; the long game needs a home to grow | SPD-08, -09, -10, -11, -12, -06, -17, -14, -15 |
 | **3. The people** | days for the 7 Def-only islanders and the keeper; dialogue depth; personal stories | P3 is the canon's heart; the outfits are already coming | SPD-04, -05, -19, -20 |
 | **4. The year** | event system, island days and Lantern Night (names to choose), rainy days, winter verbs, the notice board, mail | gives every season its reason | SPD-23, -24, -26, -27, -02, -03 |
@@ -552,6 +553,48 @@ Nothing here needs the offshore or freight tiers.
 | **later (M3)** | cannery restart, home extension, own lot, mussel lease, island staff | needs M3 systems | M3-16, M3-27–30 |
 
 ---
+
+### 10.1 Which island containers should be liftable and two-handed (suggestion)
+
+**Since Round 9 (2026-12-05)** the player can carry a tool in one hand and a bucket in the other. "Needs both
+hands" exists as data (`Player/CarryMath.cs` `NeedsBothHands`, `HandSlots.CanTake(..., needsBothHands)`), but no
+container uses it yet; today every container is taken with `needsBothHands: false`
+(`Player/CarryHands.cs:489`). The suggestion below follows one plain rule:
+
+- **One hand:** it has a single handle or bail, and full it weighs about 12 kg or less.
+- **Two hands:** it has no single handle, it is wider than the body, or full it weighs more than about 12 kg. The
+  player walks more slowly with it and can't hold a tool at the same time.
+- **Not liftable:** full it weighs more than about 40 kg. It is rolled, pushed, or moved by cart, quad or tractor.
+
+The 12 kg and 40 kg thresholds are placeholders. They should be owner-tunable in `GameConfig` (rule 6), not coded.
+Masses come from the carrier Defs in `Data/Resources/IslandSupply/Carriers/` where one exists. Others are
+estimates **[to measure]**.
+
+| Container | Exists? | Full mass (about) | Suggestion | Why |
+|---|---|---|---|---|
+| Clam bucket (`HandPail` carrier, 8 kg rated; the in-game word is **bucket**) | yes | 8–9 kg | **liftable, one hand** | a bail handle; leaves the shovel hand free (the Round 9 pairing) |
+| Shellfish basket (oysters) | yes (catalog) | ~8 kg | **liftable, one hand** | a handle; pairs with the tongs |
+| Mussel sack | yes (catalog) | 10 kg half, ~20 kg full | **liftable; one hand up to half full, two hands when full** | the first container whose rule depends on its fill. If a fill-based rule is too much, make it **two hands** |
+| Shopping bag | yes | ≤ 8 kg | **liftable, one hand** | as today |
+| Rucksack | yes | ≤ 15 kg | **worn, frees both hands** | on the back, not in a hand |
+| Jerry can, 20 L gas | yes (`JerryCan20`, ~17 kg full) | 17 kg | **liftable, one hand, slower walk** | a real can has one handle and is carried one-handed. It stays an exception to the 12 kg rule, so name it in data |
+| Jerry can, 25 L | yes (`jerry_s25_*`) | ~21 kg | **liftable, two hands** | over the line |
+| Fish tote or catch box (deck catch) | coming (#1686 deck catch) | 20–30 kg | **liftable, two hands** | no single handle; the wharf-to-store carry |
+| Lobster crate | coming (#1686) | 25–35 kg | **liftable, two hands** | a slatted crate gripped at both ends |
+| Lobster pot (trap), empty | yes (traps) | 15–25 kg dry, more wet | **liftable, two hands, one at a time** | bulky; makes stacking pots on the wharf a real chore (P4: later a hand or a cart does it) |
+| Ice chest / cooler with catch | in store as a shelf; as a carry it is new | 20–30 kg | **liftable, two hands** | handle at each end |
+| Grocery box (island supply) | yes (supply good) | 10–15 kg | **liftable, two hands** | a cardboard box has no handle |
+| Bag of salt, flour or potatoes (20 kg) | new | 20 kg | **liftable, two hands** | for the flake, the kitchen and the garden |
+| Buoy and coil of line | partly (buoy marks) | 2–5 kg | **liftable, one hand** | gear for the shed and the boat |
+| Watering can / garden bucket | new | 8–10 kg | **liftable, one hand** | the kitchen garden (next milestone) |
+| Egg basket | new | ~2 kg | **liftable, one hand** | hens (SPD-17) |
+| Armful of firewood | new | ~12 kg | **liftable, two hands** | winter stove |
+| Bait or salt barrel | prop (`prop.stp_bait_salt`) | 60–100 kg | **not liftable** (rolled, or by hand cart) | too heavy |
+| Drum, 205 L diesel | yes (`Drum205`, ~190 kg) | 190 kg | **not liftable**: rolled a short way, or moved by cart, quad or tractor | the island fuel shed (ruled yes) |
+| Hand cart / garden wagon | yes (70–80 kg loads) | — | **pushed with both hands**; not lifted | the step up from carrying (P2, P4) |
+
+**Proposed:** SPD-29 (§11) sets these as data. It changes no code beyond reading the flag the containers already
+pass.
 
 ## 11. Proposed backlog items (ready to copy into `backlog/backlog.md`)
 
@@ -588,6 +631,7 @@ Nothing here needs the offshore or freight tiers.
 | SPD-26 | Things to do on a rainy day | world-content + gameplay-systems | Eileen's evening class (Knowledge entries), rain-only finds and bites, tavern by day | Rain changes at least 5 activities | P1, P3 | M2 | M |
 | SPD-27 | The Lock on St Peters | gameplay-systems + world-content | Sea ice in the harbour, ice fishing site (M2-47), pond ice harvest | Ice from season + weather, never saved; island ice fishing playable | P1, P4, P5 | M2 | L |
 | SPD-28 | Deeper island berth for a Cape Islander | gameplay-systems + world-content | Ruled yes, later and earned (2026-12-05): a restoration goal on Rose's list, not a starting feature; a float or dredged berth so a T2 hull can live at St Peters | Berth survey passes for the T2 draught at lowest water | P2 | M2 | M |
+| SPD-29 | Carry rules for island containers | gameplay-systems | Mark each island container one-hand, two-hand or not liftable (§10.1), with the thresholds in `GameConfig`; hand containers pass their own `needsBothHands` instead of `false` | A full mussel sack, crate, tote, pot, cooler or grocery box takes both hands and refuses a held tool with "That one needs both hands."; a bucket and a shovel still go together; drums and barrels can't be lifted; thresholds are tunable, not literals | P4, P5 | M2 | S |
 
 ---
 
