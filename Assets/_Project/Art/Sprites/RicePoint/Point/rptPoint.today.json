@@ -166,7 +166,7 @@
    "sidecar": "gameplay/RptPoint_poolRim_2.gameplay.json",
    "rows": 1,
    "places": 1,
-   "opaque": 3500
+   "opaque": 3503
   },
   {
    "name": "RptPoint_poolRim_3",
@@ -183,7 +183,7 @@
    "sidecar": "gameplay/RptPoint_poolRim_3.gameplay.json",
    "rows": 1,
    "places": 1,
-   "opaque": 4021
+   "opaque": 4024
   },
   {
    "name": "RptPoint_poolRim_4",
@@ -200,7 +200,7 @@
    "sidecar": "gameplay/RptPoint_poolRim_4.gameplay.json",
    "rows": 1,
    "places": 1,
-   "opaque": 3886
+   "opaque": 3887
   },
   {
    "name": "RptPoint_poolRim_5",
@@ -440,17 +440,17 @@
   "RptPoint_poolRim_2.png": {
    "w": 165,
    "h": 78,
-   "sha256": "d17805b5384ef38193e976d348e5301d224926fbc5708973d4518255871783d4"
+   "sha256": "297a508d0de93a8bf37fdd846c366481a07dbf3882c7cc4407f6059478cc5da5"
   },
   "RptPoint_poolRim_3.png": {
    "w": 167,
    "h": 105,
-   "sha256": "22353a696629f725c34e856de776d2b0243a91c2c7292fd81a3513f550eb0a6d"
+   "sha256": "2e28ab9ff4978f3a3e9b328d9e5117d686412de8bde0268e3eff252acc23800f"
   },
   "RptPoint_poolRim_4.png": {
    "w": 159,
    "h": 86,
-   "sha256": "f7ffe347a2955c5222cfd68b97bcf137d0e8e86a1347d13c71f0eee0d24d0764"
+   "sha256": "87f26707a2f1d3d31e983485943637ca893b3c247becbbd11fad693a313c63e5"
   },
   "RptPoint_poolRim_5.png": {
    "w": 140,
