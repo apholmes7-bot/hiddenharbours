@@ -107,6 +107,10 @@ Shader "HiddenHarbours/LitSprite"
         _EmitGateSoftness ("Glow gate softness", Range(0.01, 1)) = 0.3
         // With no day and night cycle running (EditMode, a bare art scene) the glow shows at this.
         _EmitGateNoCycle ("Glow with no cycle running", Range(0, 1)) = 0
+        // The stencil bit a BUILDING marks where it draws, so the lamp pools (a light on the GROUND) skip its
+        // walls and roof. 0 = marks nothing, which is every material that does not set it: the default draws
+        // exactly as before. The pool material reads the same bit (LampPool.mat).
+        [HideInInspector] _PoolMaskStencil ("Pool mask stencil bit (0 = none)", Int) = 0
     }
 
     SubShader
@@ -119,6 +123,9 @@ Shader "HiddenHarbours/LitSprite"
         Pass
         {
             Tags { "LightMode" = "Universal2D" }
+            // A building marks its drawn pixels (the alpha clip keeps the empty cell out) so a ground pool
+            // cannot paint its roof. WriteMask is the bit itself, so a material that leaves it 0 writes nothing.
+            Stencil { Ref [_PoolMaskStencil] WriteMask [_PoolMaskStencil] Comp Always Pass Replace }
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag

@@ -159,6 +159,36 @@ namespace HiddenHarbours.Art
 
         static int Round(float v) => Mathf.FloorToInt(v + 0.5f);
 
+        /// <summary>The most ledges a face takes (the shader's loop bound).</summary>
+        public const int MaxLedges = 4;
+        const float SaltLedgeLen = 60f, SaltLedgeOn = 61f, SaltLedgeWander = 62f, SaltLedgeJog = 63f, SaltLedgeSide = 64f;
+        /// <summary>The share of a ledge's runs that jog a row up or down (the shader's twin carries the same).</summary>
+        public const float LedgeJogShare = 0.3f;
+
+        /// <summary>
+        /// What a ledge gives the texel at face depth <paramref name="faceT"/> (0 brow, 1 foot) in ground texel column
+        /// <paramref name="column"/>, where one texel row of world y is <paramref name="rowT"/> of the face's depth:
+        /// x the band step (+1 on a ledge's lit top, -1 in the shade under its lip, else 0) and y the shade tiers down
+        /// (1 in that shade). Ledge k of n sits at depth k / (n + 1), moved by its run's wander and jog.
+        /// </summary>
+        public static Vector2Int LedgeTier(in CliffLedge l, float faceT, float rowT, int column)
+        {
+            if (!l.On || rowT <= 0f) return Vector2Int.zero;
+            for (int k = 1; k <= l.Count; k++)
+            {
+                int len = l.RunMin + Mathf.FloorToInt(Hash(k, 7f, SaltLedgeLen) * (l.RunMax - l.RunMin + 1));
+                int phase = Mathf.FloorToInt(Hash(k, 8f, SaltLedgeLen) * len);
+                int run = Mathf.FloorToInt((column + phase) / (float)len);
+                if (Hash(run, k, SaltLedgeOn) >= l.Share) continue;
+                float at = k / (l.Count + 1f) + (Hash(run, k, SaltLedgeWander) - 0.5f) * 2f * l.Jitter;
+                int jog = Hash(run, k, SaltLedgeJog) < LedgeJogShare ? (Hash(run, k, SaltLedgeSide) < 0.5f ? -1 : 1) : 0;
+                int row = Mathf.FloorToInt((faceT - at) / rowT) + jog;
+                if (row >= 0 && row < l.LitRows) return new Vector2Int(1, 0);
+                if (row >= l.LitRows && row < l.LitRows + l.ShadeRows) return new Vector2Int(-1, l.ShadeTiers);
+            }
+            return Vector2Int.zero;
+        }
+
         /// <summary>
         /// Whether ground texel (x, y) lies in the shaded side of its buttress (1) or not (0). The face is cut into
         /// buttresses <see cref="CliffHeight.ButtressPitchTexels"/> wide across the screen; each has a shaded strip of
@@ -181,6 +211,56 @@ namespace HiddenHarbours.Art
             int jr = Round((Hash(cell, bed, SaltJogRight) - 0.5f) * 2f * jog);
             return x >= a + jl && x < a + w + jr ? 1 : 0;
         }
+    }
+
+    /// <summary>
+    /// Broken ledges down a wall's face (owner 11 27: the rough cliffs must keep their verticality, a near-vertical wall
+    /// with broken ledges, not a slope; level lines read stronger to him than upright ones). <see cref="Count"/> ledges
+    /// cross the face at even shares of its depth, each one a few rows lit (the ledge's top, seen from above) over a
+    /// few rows of shade (the face under its lip). A ledge runs along the wall in runs of world x that break off,
+    /// wander a little up or down and now and then jog a row, so no ledge is a ruled line. Rows are whole texels of
+    /// world y, so a ledge steps on the ground's grid. Pure; the shader twin is CliffLedgeTier.
+    /// </summary>
+    public readonly struct CliffLedge
+    {
+        /// <summary>How many ledges cross the face; 0 = none.</summary>
+        public readonly int Count;
+        /// <summary>How far a run's ledge wanders up or down, as a share of the face.</summary>
+        public readonly float Jitter;
+        /// <summary>The share of runs drawn.</summary>
+        public readonly float Share;
+        /// <summary>A run's length along the wall, ground texels, min and max.</summary>
+        public readonly int RunMin, RunMax;
+        /// <summary>Rows of lit top, and rows of shade under the lip.</summary>
+        public readonly int LitRows, ShadeRows;
+        /// <summary>Shade tiers down under a ledge's lip (1 or 2).</summary>
+        public readonly int ShadeTiers;
+
+        public CliffLedge(int count, float jitter, float share, Vector2Int runTexels, int litRows, int shadeRows,
+                          int shadeTiers = 1)
+        {
+            ShadeTiers = Mathf.Clamp(shadeTiers, 1, 2);
+            Count = Mathf.Clamp(count, 0, CliffHeightMath.MaxLedges);
+            Jitter = Mathf.Clamp(jitter, 0f, 0.5f);
+            Share = Mathf.Clamp01(share);
+            RunMin = Mathf.Max(1, Mathf.Min(runTexels.x, runTexels.y));
+            RunMax = Mathf.Max(RunMin, Mathf.Max(runTexels.x, runTexels.y));
+            LitRows = Mathf.Max(0, litRows);
+            ShadeRows = Mathf.Max(0, shadeRows);
+        }
+
+        public bool On => Count > 0 && Share > 0f && LitRows + ShadeRows > 0;
+
+        public static CliffLedge From(CliffFaceMixDef mix) => mix == null
+            ? default
+            : new CliffLedge(mix.LedgeTierCount, mix.LedgeTierJitter, mix.LedgeTierShare, mix.LedgeTierRunTexels,
+                             mix.LedgeTierLitRows, mix.LedgeTierShadeRows, mix.LedgeTierShadeTiers);
+
+        /// <summary>The shader's _Ledge: count, jitter, share, and w the shade tiers where on (only where
+        /// <paramref name="on"/>), 0 where off.</summary>
+        public Vector4 ShaderA(bool on) => new Vector4(Count, Jitter, Share, on && On ? ShadeTiers : 0f);
+        /// <summary>The shader's _LedgeB: run min, run max, lit rows, shade rows.</summary>
+        public Vector4 ShaderB => new Vector4(RunMin, RunMax, LitRows, ShadeRows);
     }
 
     /// <summary>

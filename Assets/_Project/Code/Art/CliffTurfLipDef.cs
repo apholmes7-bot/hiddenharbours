@@ -94,6 +94,19 @@ namespace HiddenHarbours.Art
         [Min(0)] public int RockToeShade = 2;
         [Tooltip("The riser's rock, darkest first: joint and toe line, foot, middle, top, a joint's lit edge (the cliff palette's sandstone).")]
         public string[] Rock = { "#2d2828", "#59382d", "#7c513a", "#955a3d", "#ad7856" };
+        [Tooltip("Share of the riser's upright joints that are drawn, 0 to 1 (owner 11 27: height comes from level beds " +
+                 "and stacking, not upright rules). 1 = all of them, as before.")]
+        [Range(0f, 1f)] public float RockJointShare = 1f;
+        [Tooltip("Rows between the riser's level beds, min and max: each bed is a broken ledge, a lit top over a row of " +
+                 "shade under its lip, and the courses between them stand proud or sit back. 0 0 = no beds, as before.")]
+        public Vector2Int RockBedGap = Vector2Int.zero;
+        [Tooltip("Length of a run of ledge along the strip, min and max: a bed is drawn in runs that break off and jog a " +
+                 "row; a course's blocks are twice this long.")]
+        public Vector2Int RockLedgeRun = new Vector2Int(8, 28);
+        [Tooltip("Share of a bed's runs drawn as a ledge, 0 to 1.")]
+        [Range(0f, 1f)] public float RockLedgeShare = 0.7f;
+        [Tooltip("Share of a course's blocks that sit back, drawn one tone down, 0 to 1.")]
+        [Range(0f, 1f)] public float RockTierBackShare = 0.45f;
 
         [Header("The terrace (a ledge wall's lip, owner 11 27: stepped cliffs keep their flat grass ledge)")]
         [Tooltip("Rows of flat turf painted under the riser (or under the soil where there is none), min and max: the " +
@@ -151,6 +164,8 @@ namespace HiddenHarbours.Art
             A("grass", Grass); A("soil", Soil); S("straw", Straw); S("stone", Stone); S("shadeColour", ShadeColour);
             sb.Append("\"shadeAlpha\":[").Append(ShadeAlpha.x).Append(',').Append(ShadeAlpha.y).Append("],");
             R("riser", RockRiser); R("jointGap", RockJointGap); I("toeShade", RockToeShade); A("rock", Rock);
+            F("jointShare", RockJointShare); R("bedGap", RockBedGap); R("ledgeRun", RockLedgeRun);
+            F("ledgeShare", RockLedgeShare); F("tierBackShare", RockTierBackShare);
             R("terrace", TerraceRows); I("terraceShade", TerraceShade);
             sb.Length--;
             return sb.Append('}').ToString();

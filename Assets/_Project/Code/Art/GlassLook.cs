@@ -163,6 +163,20 @@ namespace HiddenHarbours.Art
             RowPixels = 2f, Breakup = 0.42f, Wobble = 0.35f, Speed = 0f, HeightShare = 1f,
         };
 
+        [Header("Floodlights (tall poles over a yard, a lot, a court)")]
+        [Tooltip("The flood head's glass. Kept apart from the shore lens because a flood is near-white and far " +
+                 "brighter: with the shore lens's core whiten its glow read as a white disc twice the head's size.")]
+        [SerializeField] private Lens _floodLens = new Lens
+        {
+            CoreFraction = 0.35f, RimPixels = 1f, Whiten = 0f, ColouredWhiten = 0f,
+            RimLevel = 0.6f, Tail = 0.2f, TailScale = 0.14f, Bands = 3,
+            HotFraction = 0.4f, BodyLevel = 0.8f, BodyWhiten = 0f, RimFade = 0.5f,
+        };
+        [Tooltip("A flood's bloom radius as a share of the radius its fitting would give any other lamp " +
+                 "(LightPresets.BloomForFitting, which is the fitting's whole width). 0.5 = the glow is the " +
+                 "head's own size and no larger. 1 = the old look.")]
+        [Range(0.1f, 1f)] [SerializeField] private float _floodBloomShare = 0.5f;
+
         [Header("Lit windows (boat cabins and houses)")]
         [SerializeField] private PaneLook _panes = new PaneLook
         {
@@ -196,6 +210,14 @@ namespace HiddenHarbours.Art
         public Streak NavStreak => _navStreak;
         public Lens ShoreLens => _shoreLens;
         public Streak ShoreStreak => _shoreStreak;
+        public Lens FloodLens => _floodLens;
+        /// <summary>A flood's bloom radius as a share of its fitting's radius (1 = the old look).</summary>
+        public float FloodBloomShare { get => _floodBloomShare; set => _floodBloomShare = Mathf.Clamp(value, 0.1f, 1f); }
+
+        /// <summary>The share of its usual bloom radius a lamp of <paramref name="kind"/> wears: the flood
+        /// share for a floodlight while this look is on, else 1.</summary>
+        public float BloomShare(LightPresets.Kind kind) =>
+            _enabled && kind == LightPresets.Kind.Floodlight ? Mathf.Clamp(_floodBloomShare, 0.1f, 1f) : 1f;
         public PaneLook Panes => _panes;
         public bool WindowSpillIsPool => _windowSpillIsPool;
         /// <summary>The worn headlamp's lens glow radius, metres (its own number, not the preset's bloom).</summary>
@@ -273,6 +295,14 @@ namespace HiddenHarbours.Art
                     return;
                 case LightPresets.Kind.WindowGlow:
                     if (_windowSpillIsPool) light.DrawsBloom = false;
+                    return;
+                case LightPresets.Kind.Floodlight:
+                    // The head's own glass, no core whiten, and a glow no wider than the head. The preset
+                    // stamp just wrote the archetype bloom, so this scales a fresh value, never a scaled one.
+                    light.SetGlass(_floodLens, coloured: false, _pixelsPerMetre);
+                    light.SetStreak(_shoreStreak, _pixelsPerMetre);
+                    light.SetWorldSort(_sortInWorld);
+                    light.Range *= BloomShare(kind);
                     return;
                 default:
                     light.SetGlass(_shoreLens, coloured: false, _pixelsPerMetre);

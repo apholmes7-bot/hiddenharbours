@@ -17,7 +17,7 @@ namespace HiddenHarbours.App.Editor
         static string F(float value) => value == 0f ? "0" : value.ToString("G9", CultureInfo.InvariantCulture);
         static string Plain(string value) => value;
         static string Header(int kind, long id, string type) => "--- !u!" + kind + " &" + Id(id) + "\n" + type + ":";
-        static string Vec2Yaml(Vector2 value) => "{x: " + F(value.x) + ", y: " + F(value.y) + "}";
+        internal static string Vec2Yaml(Vector2 value) => "{x: " + F(value.x) + ", y: " + F(value.y) + "}";
         static string Vec3Yaml(float x, float y, float z) => "{x: " + F(x) + ", y: " + F(y) + ", z: " + F(z) + "}";
         static string SetField(string text, string key, string value)
         {
@@ -28,7 +28,7 @@ namespace HiddenHarbours.App.Editor
         const string Unlinked = "  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n" +
                                 "  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}";
 
-        static string GameObjectYaml(long id, string name, IList<long> components)
+        internal static string GameObjectYaml(long id, string name, IList<long> components)
         {
             var lines = new List<string> { Header(GameObjectClass, id, "GameObject"), Unlinked, "  serializedVersion: 6", "  m_Component:" };
             foreach (long c in components) lines.Add($"  - component: {{fileID: {Id(c)}}}");
@@ -42,7 +42,7 @@ namespace HiddenHarbours.App.Editor
             return string.Join("\n", lines);
         }
 
-        static string TransformYaml(long id, long go, Vector2 at, IList<long> children, long father)
+        internal static string TransformYaml(long id, long go, Vector2 at, IList<long> children, long father)
         {
             var lines = new List<string>
             {
@@ -61,7 +61,7 @@ namespace HiddenHarbours.App.Editor
             return string.Join("\n", lines);
         }
 
-        static string SpriteRendererYaml(long id, long go, ObjRef material, SpriteRef sprite, int order) => string.Join("\n",
+        internal static string SpriteRendererYaml(long id, long go, ObjRef material, SpriteRef sprite, int order) => string.Join("\n",
             $"--- !u!{Int(SpriteRendererClass)} &{Id(id)}", "SpriteRenderer:", "  serializedVersion: 3", Unlinked,
             $"  m_GameObject: {{fileID: {Id(go)}}}",
             "  m_Enabled: 1", "  m_CastShadows: 0", "  m_ReceiveShadows: 0", "  m_DynamicOccludee: 1", "  m_StaticShadowCaster: 0",
@@ -79,7 +79,7 @@ namespace HiddenHarbours.App.Editor
             "  m_AdaptiveModeThreshold: 0.5", "  m_SpriteTileMode: 0", "  m_WasSpriteAssigned: 1", "  m_SpriteSortPoint: 0",
             "  m_BlendShapeWeights: []");
 
-        static string MonoBehaviourYaml(long id, long go, ScriptRef script, IEnumerable<string> fields)
+        internal static string MonoBehaviourYaml(long id, long go, ScriptRef script, IEnumerable<string> fields)
         {
             if (string.IsNullOrEmpty(script.Script.Guid) || string.IsNullOrEmpty(script.ClassIdentifier))
                 throw new Refusal($"{KeyScenesStep}: a component with no script.");
@@ -97,7 +97,7 @@ namespace HiddenHarbours.App.Editor
             return string.Join("\n", lines);
         }
 
-        static string PolygonColliderYaml(long id, long go, IList<Vector2[]> walls)
+        internal static string PolygonColliderYaml(long id, long go, IList<Vector2[]> walls)
         {
             var lines = new List<string>
             {

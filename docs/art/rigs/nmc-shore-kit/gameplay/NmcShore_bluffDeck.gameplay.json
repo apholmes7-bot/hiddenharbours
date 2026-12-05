@@ -1,0 +1,117 @@
+{
+ "schema": "hidden-harbours/nmc-shore-piece@1",
+ "generatedBy": "nmc-shore-kit/bake.cjs, NmcShorePieces 0.1 (the shore kit, 12-04)",
+ "key": "NmcShore_bluffDeck",
+ "piece": "bluffDeck",
+ "kit": "NmcShoreEstates.bluffDeck",
+ "name": "estate 1’s lookout deck at the bluff’s lip and its stair down the face to the beach",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.nmc_south_shore"
+ ],
+ "ids": [
+  "structure.nmc_south_shore_bluff_deck_1",
+  "structure.nmc_south_shore_bluff_deck_2",
+  "structure.nmc_south_shore_bluff_deck_3"
+ ],
+ "units": "metres, the piece’s own frame: +e east (right), +n north (away from the camera), +z up from its ground point (the pivot); the show face is south",
+ "sprite": {
+  "file": "NmcShore_bluffDeck.png",
+  "w": 88,
+  "h": 285,
+  "pivotPx": [
+   44,
+   50
+  ],
+  "pivotUnity": [
+   0.5,
+   0.824561
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "night": null
+ },
+ "bounds": {
+  "e": [
+   -1.35,
+   1.35
+  ],
+  "n": [
+   -6.907,
+   1.05
+  ],
+  "z": [
+   -3.792,
+   1.13
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "layer": "raised",
+ "walk": "on",
+ "mount": "ground",
+ "colliders": [],
+ "sort": {
+  "southEdgeM": -6.907,
+  "pivotYOffsetUnits": -4.44,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "stations": [
+  {
+   "id": "bluffStair0",
+   "verb": "descend",
+   "at": [
+    0,
+    -6.88,
+    -3.75
+   ],
+   "stand": [
+    0,
+    -7.48
+   ],
+   "px": [
+    44,
+    283.441
+   ]
+  }
+ ],
+ "options": {
+  "w": 2.6,
+  "d": 2,
+  "z": 0.12,
+  "rail": "white",
+  "stairs": [
+   {
+    "side": "S",
+    "at": 0,
+    "w": 1.2,
+    "zFoot": -3.75
+   }
+  ],
+  "furn": [
+   {
+    "k": "bench",
+    "e": 0,
+    "n": 0.55,
+    "f": "S",
+    "m": "wood"
+   }
+  ],
+  "g": {
+   "e0": -6,
+   "n0": -12,
+   "s": 1,
+   "w": 13,
+   "h": 18,
+   "note": "the ground round it from its floor, 1 m grid, sampled from the laid ground (the scene computes it)"
+  }
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "faces": "S: its stair down to the beach"
+}
