@@ -572,9 +572,10 @@ namespace HiddenHarbours.Core
         /// </summary>
         public List<RelationshipPairDto> RelationshipPairs = new();
 
-        // ---- save v30: what he carries, and what he set down on a deck -------------------------------
-        // ONE bump carrying exactly these two lists. Where a thing is (in which hand, on which deck spot)
-        // and what is in it is something the player did, which cannot be recomputed. Rows in SaveRowsV30.cs.
+        // ---- save v30: what he carries, what he set down on a deck, and the picking beds -------------
+        // ONE bump carrying exactly these three lists. Where a thing is (in which hand, on which deck spot),
+        // what is in it, and which shellfish he picked when are things the player did, which cannot be
+        // recomputed. Rows in SaveRowsV30.cs and SavePickingBedRows.cs.
 
         /// <summary>
         /// <b>What is in each player's hands</b>, one row per occupied hand (a two-handed thing is one row for
@@ -592,6 +593,15 @@ namespace HiddenHarbours.Core
         /// (<see cref="CarriedItemRows"/>). Older saves start with none.
         /// </summary>
         public List<DeckItemDto> DeckItems = new();
+
+        /// <summary>
+        /// <b>Each shore picking bed's outstanding picks</b>, one row per bed with picks still regrowing, once
+        /// per world (not per player): the bed id, its region, the pick times still regrowing and the last pick
+        /// time. A bed with no row is full. The stock at any time is recomputed from these and the clock. Written
+        /// on each pick and just before a save, taken back by each bed on its first ask after a load. Added in
+        /// v30 (<see cref="PickingBedRows"/>). Older saves start with none: every bed is full.
+        /// </summary>
+        public List<PickingBedRow> PickingBeds = new();
     }
 
     /// <summary>

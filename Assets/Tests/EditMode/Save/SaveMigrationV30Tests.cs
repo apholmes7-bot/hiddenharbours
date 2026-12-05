@@ -46,6 +46,8 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsNotNull(save.DeckItems);
             Assert.AreEqual(0, save.HeldItems.Count, "nothing is invented in his hands");
             Assert.AreEqual(0, save.DeckItems.Count, "nothing is invented on a deck");
+            Assert.IsNotNull(save.PickingBeds);
+            Assert.AreEqual(0, save.PickingBeds.Count, "every picking bed is full");
             Assert.AreEqual(0, CarriedItemRows.Held(save, SavePlayerKeys.Local).Count);
         }
 
@@ -85,6 +87,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsNotNull(save.RelationshipPairs, "the v29 step still ran");
             Assert.AreEqual(0, save.HeldItems.Count);
             Assert.AreEqual(0, save.DeckItems.Count);
+            Assert.AreEqual(0, save.PickingBeds.Count);
         }
 
         [Test]
@@ -95,9 +98,11 @@ namespace HiddenHarbours.Tests.EditMode
                 SchemaVersion = SaveMigration.CurrentVersion,
                 HeldItems = null,
                 DeckItems = null,
+                PickingBeds = null,
             });
             Assert.IsNotNull(save.HeldItems);
             Assert.IsNotNull(save.DeckItems);
+            Assert.IsNotNull(save.PickingBeds);
         }
 
         [Test]
@@ -107,6 +112,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(30, save.SchemaVersion);
             Assert.AreEqual(0, save.HeldItems.Count);
             Assert.AreEqual(0, save.DeckItems.Count);
+            Assert.AreEqual(0, save.PickingBeds.Count);
         }
 
         // ---- 2. a v30 save ------------------------------------------------------------------------------
