@@ -158,6 +158,7 @@ namespace HiddenHarbours.Tests.RigBaking
                     Assert.That(text, Does.Contain(key), s.Sprite + " sidecar lacks " + key);
                 Assert.That(Regex.Matches(text, "\"castsShadows\": true").Count, Is.EqualTo(s.Lights), s.Sprite + ": every light casts shadows");
                 Assert.That(Regex.Matches(text, "\"lampKind\": \"incandescent\",\\s*\"colour\": \"#ffc774\"").Count, Is.EqualTo(s.Lights), s.Sprite + ": every lamp here is an incandescent gooseneck, warm");
+                if (s.Lights > 0 || s.Building) Assert.That(text, Does.Contain("\"era\": \"rustic\""), s.Sprite + ": the canteen and the huts are old, rustic (the owner's round 7)");
             }
         }
 

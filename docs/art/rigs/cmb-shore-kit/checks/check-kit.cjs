@@ -95,5 +95,11 @@ row(!missing.length && can.boards[0].words === 'CANTEEN', 'group-d', LIST.length
 { const LKc = require('../../cmb-marina-kit/lib/lampKinds.cjs'), lamps = [];
   for (const f of fs.readdirSync(path.join(KIT, 'gameplay')).filter(f => f.endsWith('.gameplay.json'))) { const sc = JSON.parse(fs.readFileSync(path.join(KIT, 'gameplay', f), 'utf8')); for (const l of ((sc.light || {}).lights || [])) lamps.push([f, l]); }
   row(lamps.length === 2 && lamps.every(([f, l]) => /Canteen/.test(f) && l.lampKind === 'incandescent' && l.colour === LKc.KINDS.incandescent), 'lamp-kinds', lamps.length + ' lamps, the canteen’s goosenecks, incandescent (' + LKc.KINDS.incandescent + ')'); }
+// eras (round 7): the canteen and the change huts are old, rustic; no other sidecar names an era
+{ const wrong = [], got = [];
+  for (const f of fs.readdirSync(path.join(KIT, 'gameplay')).filter(f => f.endsWith('.gameplay.json'))) { const sc = JSON.parse(fs.readFileSync(path.join(KIT, 'gameplay', f), 'utf8'));
+    const needs = sc.building || ((sc.light || {}).lights || []).length || (sc.boards || []).length;
+    if (needs ? sc.era !== 'rustic' : sc.era !== undefined) wrong.push(f); else if (needs) got.push(f.replace(/^CmbShore_|\.gameplay\.json$/g, '')); }
+  row(!wrong.length && got.includes('Canteen') && got.length === 3, 'eras', got.length + ' buildings rustic: ' + got.join(', ') + (wrong.length ? '; wrong: ' + wrong.join(', ') : '')); }
 console.log('RESULT  ' + (n - bad) + ' / ' + n + ' passed' + (bad ? ', ' + bad + ' FAILED' : ''));
 process.exitCode = bad ? 1 : 0;
