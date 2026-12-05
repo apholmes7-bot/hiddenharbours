@@ -1330,6 +1330,30 @@ namespace HiddenHarbours.Tools.RigBaking
             Hinged("Hood", "{hood:1}", VehicleFitmentSide.Centre,
                    VehicleHingeAxis.Lateral, new Vector3(0f, 1.34f, 1.02f), 50f));
 
+        // =============================================================================================
+        //  THE SUV — the third ordinary car, `docs/art/rigs/suv-kit/suvIsoRig.js`, a sibling of the
+        //  sedan's rig on the same contract. Every number is the rig's own literal: G.frontWX 0.76,
+        //  G.axF 1.40, G.axR -1.30, G.wheelR 0.36. Four doors hinged on their FORWARD edge at
+        //  x ±G.hwSide (0.90), y G.doorF[1] 0.94 and G.doorR[1] -0.04, swinging `sx*64°`. The rear
+        //  gate is side-hinged on the curb side (x G.hwGate 0.74, y G.tailY -2.06) and swings +90°,
+        //  carrying the glass and the spare; the hood turns positively about the cowl
+        //  (y G.cowlY+0.02 = 0.98, z G.hoodZc 1.08) through 50°.
+        // =============================================================================================
+        static readonly Axis[] SuvAxes = WithDoors(
+            BuildRoadAxes(0.76f, 1.40f, 0.76f, 0.36f, -1.30f),
+            Hinged("DoorFL", "{dFL:1}", VehicleFitmentSide.Left,
+                   VehicleHingeAxis.Vertical, new Vector3(-0.90f, 0.94f, 0f), -64f),
+            Hinged("DoorFR", "{dFR:1}", VehicleFitmentSide.Right,
+                   VehicleHingeAxis.Vertical, new Vector3(0.90f, 0.94f, 0f), 64f),
+            Hinged("DoorRL", "{dRL:1}", VehicleFitmentSide.Left,
+                   VehicleHingeAxis.Vertical, new Vector3(-0.90f, -0.04f, 0f), -64f),
+            Hinged("DoorRR", "{dRR:1}", VehicleFitmentSide.Right,
+                   VehicleHingeAxis.Vertical, new Vector3(0.90f, -0.04f, 0f), 64f),
+            Hinged("RearGate", "{gate:1}", VehicleFitmentSide.Right,
+                   VehicleHingeAxis.Vertical, new Vector3(0.74f, -2.06f, 0f), 90f),
+            Hinged("Hood", "{hood:1}", VehicleFitmentSide.Centre,
+                   VehicleHingeAxis.Lateral, new Vector3(0f, 0.98f, 1.08f), 50f));
+
         /// <summary>
         /// One saddle body's chassis, in the ATV rig's own words — one expression set with the body
         /// substituted, because all three really do share a vocabulary.
@@ -2157,6 +2181,39 @@ namespace HiddenHarbours.Tools.RigBaking
                 vehicleDefPath: "Assets/_Project/Data/Vehicles/FamilyVan.asset",
                 vehicleId: "vehicle.family_van",
                 label: "Family Van"),
+
+            // The third car: a boxy 1990s four-door SUV. See SuvAxes for the rig's numbers.
+            new Vehicle(
+                "suv4door",
+                "docs/art/rigs/suv-kit/suvIsoRig.js",
+                SidecarFolder + "/suvIsoRig.suv4door.gameplay.json",
+                "SuvIso",
+                meshAssetPath: "Assets/_Project/Data/Vehicles/Meshes/Suv4DoorVehicleMesh.asset",
+                meshId: "vehiclemesh.suv_4door",
+                faceBuilderName: "build",
+                extraction: new RigHullExtraction
+                {
+                    FaceExpression = "build(SuvIso.resolve({}))",
+                    ExtraSymbols = new[] { "build" },
+                },
+                axes: SuvAxes,
+                chassisSource: new VehicleChassisSource
+                {
+                    Wheelbase   = "SuvIso.G.axF - SuvIso.G.axR",     // 2.70
+                    FrontTrack  = "SuvIso.G.frontWX * 2",            // 1.52
+                    WheelRadius = "SuvIso.G.wheelR",                 // 0.36
+                    FrontAxleY  = "SuvIso.G.axF",                    // 1.40
+                    RearAxleY   = "SuvIso.G.axR",                    // -1.30
+                    MaxInnerDeg = "SuvIso.steer.maxInnerDeg",        // 32.8
+                    MaxOuterDeg = "SuvIso.steer.maxOuterDeg",        // 25.31 (Ackermann)
+                    TravelFront = "SuvIso.travel.F",                 // 0.07
+                    TravelRear  = "SuvIso.travel.R",                 // 0.08
+                },
+                azimuthAftAnchor: "tailCentre", azimuthForeAnchor: "hoodLatch",
+                bodyMustNotMove: new[] { "{roll:0.25}", "{steer:1}" },
+                vehicleDefPath: "Assets/_Project/Data/Vehicles/Suv4Door.asset",
+                vehicleId: "vehicle.suv_4door",
+                label: "SUV"),
         };
 
         /// <summary>
@@ -2216,6 +2273,8 @@ namespace HiddenHarbours.Tools.RigBaking
             "sedan4door",
             // The family van, baked on intake (2026-12-05).
             "familyVan",
+            // The SUV, baked on intake (2026-12-05).
+            "suv4door",
         };
 
         /// <summary>
