@@ -306,5 +306,51 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(InteractPriority.Portable, CarryRung.Loose(null, bucket));
             Assert.AreEqual(InteractPriority.Portable, CarryRung.Loose(hands, null));
         }
+        // ---- both hands full: the player chooses which to set down (the choice list) -----------------
+
+        private static InteractChoiceList BuildList(CarryHands hands)
+        {
+            var list = new InteractChoiceList();
+            list.Build(Interactables.Active, ActorAt(hands), InteractResolver.DefaultFacingArcDegrees,
+                       InteractPriority.Fixture, InteractChoiceList.HardCap);
+            return list;
+        }
+
+        [Test]
+        public void Both_hands_full_the_list_offers_each_held_thing_to_set_down_and_sets_down_the_one_picked()
+        {
+            CarryHands hands = Hands();
+            CarriableTool shovel = Tool(ToolDef.ShovelId, new Vector2(0.1f, 0f));
+            CarriableBucket bucket = Bucket(new Vector2(0.2f, 0f));
+            Assert.AreEqual(CarryRefusal.None, hands.TryPickUp(shovel));
+            Assert.AreEqual(CarryRefusal.None, hands.TryPickUp(bucket));
+
+            InteractChoiceList list = BuildList(hands);
+            Assert.IsTrue(list.IsChoice, "two held things: a choice, not the ladder's pick");
+            Assert.AreEqual(2, list.Count);
+            var labels = new HashSet<string> { list[0].Label, list[1].Label };
+            Assert.IsTrue(labels.Contains("Set the bucket down"), string.Join(" | ", labels));
+            Assert.IsTrue(labels.Contains(shovel.VerbLabel), string.Join(" | ", labels));
+
+            // Pick the row that is NOT the default thing's own: the other one goes down, the default stays.
+            int otherRow = list[0].Action == 1 ? 0 : 1;
+            InteractChoice pick = list[otherRow];
+            Assert.AreEqual(1, pick.Action);
+            ICarriable stays = (ICarriable)pick.Candidate;
+            ICarriable goes = ReferenceEquals(stays, shovel) ? bucket : shovel;
+            Assert.IsTrue(InteractVerb.Perform(pick.Candidate, pick.Action, ActorAt(hands)));
+            Assert.AreEqual(CarryHandSide.None, hands.Slots.SideOf(goes), "the one picked is set down");
+            Assert.AreNotEqual(CarryHandSide.None, hands.Slots.SideOf(stays), "the other stays in its hand");
+        }
+
+        [Test]
+        public void One_thing_held_offers_one_action()
+        {
+            CarryHands hands = Hands();
+            CarriableTool shovel = Tool(ToolDef.ShovelId, new Vector2(0.1f, 0f));
+            Assert.AreEqual(CarryRefusal.None, hands.TryPickUp(shovel));
+            Assert.AreEqual(1, shovel.ActionCount);
+            Assert.IsFalse(BuildList(hands).IsChoice);
+        }
     }
 }

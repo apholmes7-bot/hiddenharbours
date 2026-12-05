@@ -128,6 +128,79 @@ namespace HiddenHarbours.Core
     }
 
     /// <summary>
+    /// <b>Which of two held things to set down</b>, as two rows of the existing choice list: with both hands
+    /// full, the held thing the press lands on also offers the OTHER held thing's own press, so the player
+    /// picks instead of the ladder picking for them. Each row runs that thing's own Interact, so the words
+    /// and the act cannot drift from what a single press on it would do. Allocation-free (read on the
+    /// per-frame list build).
+    /// </summary>
+    public static class HeldPair
+    {
+        /// <summary>The other thing in the hands, when <paramref name="self"/> is held in one hand, the
+        /// other hand holds something else whose press is also "set it down"
+        /// (<see cref="InteractPriority.Held"/>); else null.</summary>
+        public static IInteractable OtherSetDown(ICarrier hands, ICarriable self)
+        {
+            if (self == null || hands is not IHandsCarrier two || two.Slots == null) return null;
+            HandSlots slots = two.Slots;
+            if (slots.UsedHands < 2 || slots.SpansBoth) return null;
+            CarryHandSide side = slots.SideOf(self);
+            if (side == CarryHandSide.None) return null;
+            ICarriable other = side == CarryHandSide.Right ? slots.Left : slots.Right;
+            if (other == null || ReferenceEquals(other, self)) return null;
+            if (other is Object o && o == null) return null;
+            return other is IInteractable press && press.Priority == InteractPriority.Held ? press : null;
+        }
+
+        /// <summary>Two actions (this one's set-down, then the other's) when there is a pair to choose
+        /// from, else one. <paramref name="selfPriority"/> is the caller's own rung: only a held thing
+        /// whose press is a set-down offers the pair.</summary>
+        public static int ActionCount(ICarrier hands, ICarriable self, int selfPriority)
+            => selfPriority == InteractPriority.Held && OtherSetDown(hands, self) != null ? 2 : 1;
+    }
+
+    /// <summary>
+    /// <b>The modes in which whatever is in the hands is put out of the picture</b> rather than drawn:
+    /// his hands are on a wheel, the looms, a ladder's rungs, a steering wheel, or he is sat or lying
+    /// down, and a held thing hung from a wrist that is somewhere else floats or cuts through him. Which
+    /// modes stow is DATA (<see cref="GameConfig.CarriedStowModes"/>), so the owner can turn any one back
+    /// on without code. The hands themselves are never touched: what was in the left hand is in the left
+    /// hand again the frame the mode ends.
+    /// </summary>
+    [System.Flags]
+    public enum CarryStowModes
+    {
+        None = 0,
+        /// <summary>At a wheel or tiller (the helm stance).</summary>
+        Helm = 1 << 0,
+        /// <summary>At the oars (the oars stance).</summary>
+        Oars = 1 << 1,
+        /// <summary>On a ladder (the ladder clip).</summary>
+        Ladder = 1 << 2,
+        /// <summary>Seated on, in or under a fixture (a seat, a bath, a shower).</summary>
+        Seated = 1 << 3,
+        /// <summary>In a bed or bunk (the sleep beat).</summary>
+        Bunk = 1 << 4,
+        /// <summary>At the wheel of a vehicle.</summary>
+        Driving = 1 << 5,
+        /// <summary>Swimming or treading water.</summary>
+        Swim = 1 << 6,
+    }
+
+    /// <summary>The stow rule as pure maths: allocation-free, so the carrier can read it every frame.</summary>
+    public static class CarryStow
+    {
+        /// <summary>The modes that stow on the shipped config: every mode but <see cref="CarryStowModes.Swim"/>,
+        /// which keeps its own older switch.</summary>
+        public const CarryStowModes DefaultModes = CarryStowModes.Helm | CarryStowModes.Oars | CarryStowModes.Ladder
+                                                  | CarryStowModes.Seated | CarryStowModes.Bunk
+                                                  | CarryStowModes.Driving;
+
+        /// <summary>True when any mode he is in right now is one the config stows in.</summary>
+        public static bool Stows(CarryStowModes enabled, CarryStowModes now) => (enabled & now) != 0;
+    }
+
+    /// <summary>
     /// <b>A carrier with TWO hands</b> — the optional half of <see cref="ICarrier"/>, published so a lane
     /// that only has the read contract can still ask about the second hand.
     ///
