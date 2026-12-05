@@ -4,7 +4,9 @@ The band's missing instruments, and the ones it showed as stand-ins (a flat box,
 word doing the job of a picture), drawn as pixel art at the band's own scale. Also refined: the existing
 pieces that were weak or dated beside the rest (the tach, fuel and switch crops with printed numerals and
 words, the gear letter, the flush compass card with 1 px numerals, the text-heavy radar and sounder
-faces, and the tiller that leans by rotating a raster).
+faces, and the tillers that lean by rotating a raster). The wheel, the lever, the wind dial, the dory
+outboard tiller and the band's end caps are redrawn in the same hand: no keyline, a night form, no digits,
+and every moving part drawn at each angle as frames.
 
 This is **source art plus data, not a Unity integration**. No scene, prefab or C# file was changed.
 The local team brings the sheets in by following [`IMPORT-LIST.md`](IMPORT-LIST.md).
@@ -23,16 +25,25 @@ You need Python 3.10+, Pillow and numpy. The first command writes `sheets/` and 
 writes `contact/`. Both are byte-identical from run to run: nothing is random, and every irregular shape
 (a rocky bottom, a crack) comes from a fixed seed.
 
-`reference/` holds renders of the existing finished rigs (wheel, lever, flush compass, wind dial,
-tiller), made by `reference/render_reference.cjs` (Node + Playwright) from `docs/art/rigs/ui`. They are
-committed so `contact.py` runs on Python alone. Re-run the Node script only when one of those rigs
-changes.
+`reference/` holds renders of the existing rigs (wheel, lever, flush compass, wind dial, tiller), made by
+`reference/render_reference.cjs` (Node + Playwright) from `docs/art/rigs/ui`. They are committed so
+`contact.py` runs on Python alone, and they are used only for the before-and-after sheet. Re-run the Node
+script only when one of those rigs changes.
+
+```bash
+python -I docs/art/helm-instruments/lookcheck.py
+```
+
+`lookcheck.py` counts single-pixel dots and dark outlines in every sheet (`--list` prints where). Dots
+must stay at 0. The outline count is a guide, not a gate: most of its hits are the face showing between
+two marks on a dark dial or screen, which is not a keyline.
 
 | Path | What it is |
 |---|---|
 | `helmpx.py` | The pixel library: closed palette, the rigs' primitives (rowInset rounded rects, scanline circles, the rigs' `thickLine`), a shading step keyed from the fixed light, and the pictograms. |
 | `make_helm_instruments.py` | Draws every piece and writes its sheets and its JSON. |
 | `contact.py` | Composes the pieces and lays out the per-class contact sheets. It only reads the sheets and JSON. |
+| `lookcheck.py` | Counts dots and dark outlines per sheet. |
 | `sheets/` | The PNGs to import. |
 | `pieces/<piece>.json` | One entity per file, with the id `helm_piece.<name>`: sizes, cells, frames, offsets, drive and hit boxes. |
 | `contact/` | Contact sheets at 1x and 4x, one per boat class, plus state and comparison sheets. |
@@ -50,12 +61,21 @@ changes.
   night backlight, the LCD greys, phosphor, and the flush compass's gelcoat. A few new period ramps sit
   inside it: the colour-sounder echo scale, chart paper, and tank red.
 - **No words and no written read-outs.** Every read is a needle, a card, a lamp, a bar, a position or a
-  picture. Pictograms are ISO-style panel symbols. No digit or letter appears anywhere.
+  picture. Pictograms are ISO-style panel symbols. No digit or letter appears anywhere: not on the
+  Loran, not as a depth, not on the wind dial.
+- **No dark outlines.** Shapes are told apart by tone, never by a near-black keyline around them. A
+  bezel steps from its lit side to its shaded side; a needle is a light or coloured stroke; a housing's
+  rim is the panel tone, one step darker than the face, not the plate's near-black rim.
+- **No dots.** Texture is carried by flat shapes two pixels or larger: knurls are radial strokes, a rocky
+  bottom is blocks, a dashed line has dashes of two or more. Every piece's frames go through a despeckle
+  pass before they are written, so no lone pixel survives, and `lookcheck.py` confirms it.
 - **Light from the upper left, fixed** (the rigs' key, -0.60, -0.72). A part drawn at a new angle keeps
   its highlight where the light is.
-- **Housings are the band's own.** `HelmBandPlateRender.Blank` is inset 4/8, radius 6, rim 2, with the
-  band plate colours, and is transparent outside. Widths come from the band's set (24, 64, 88, 112, 120).
-  Every band piece is 144 tall.
+- **Housings are the band's own shape.** `HelmBandPlateRender.Blank`'s inset 4/8, radius 6 and rim 2,
+  transparent outside, with the rim in the panel tone (the ruling above) instead of the plate's near-black.
+  Widths come from the band's set (16, 24, 64, 88, 96, 112, 120, 256). Every band piece is 144 tall.
+- **Face-on.** The band is a dashboard seen from the helm, so every instrument is drawn face-on, as the
+  band's existing pieces are. The world's three-quarter view does not apply to it.
 - **Night** is the fleet idiom: amber backlight for gauges and LCDs, a red bulb for the compass and the
   chart lamp, and amber phosphor for the radar. The colour sounder is emissive, so it looks the same
   day and night.
@@ -91,8 +111,8 @@ changes.
 | `helm_piece.plotter` | 120×144 | Early-1990s monochrome LCD plotter | symbol stamps; the host draws the chart |
 | `helm_piece.paper_chart` | 112×144 | A paper chart in a vinyl case, with pencil and dividers | static (the four states) |
 | `helm_piece.radar` | 112×144 | Round CRT under a rubber daylight hood, head-up PPI | sweep, 48 frames; echo stamps; range knob |
-| `helm_piece.compass` | 112×144 | Black-card compass, wordless (skiffs, runabouts, sloops) | card, 72 frames at 5° |
-| `helm_piece.compass_white` | 112×144 | The flush Ritchie-style white card, wordless (pilothouse hulls) | card, 72 frames at 5° |
+| `helm_piece.compass` | 112×144 | Black-card compass, wordless: **wheelhouses** (Novi, Cape, sport fishers, draggers, ships) | card, 72 frames at 5° |
+| `helm_piece.compass_white` | 112×144 | Ritchie-style white card, wordless: **open boats** (skiffs, RIBs, runabouts, sloops) | card, 72 frames at 5° |
 | `helm_piece.autopilot` | 112×144 | Course knob, mode lamp, auto/standby lever, rudder-angle meter | knob 36, needle 15, lever 2, lamp 2 |
 | `helm_piece.vhf` | 112×144 | Twelve-channel crystal VHF: channel knob, transmit and receive lamps, mic on a hook | knob 12, mic 2, lamps |
 | `helm_piece.hauler` | 88×144 | Pot hauler valve lever, pressure gauge, pump lamp | lever 3, needle 21 |
@@ -101,6 +121,11 @@ changes.
 | `helm_piece.telegraph` | 88×144 | Engine order telegraph: handle on seven detents, order and answer windows | handle 7, lamps 7 |
 | `helm_piece.portable_tank` | 112×144 card | Six-gallon outboard tank, with a gauge in the cap and a primer bulb | needle, 9 frames |
 | `helm_piece.punt_tiller` | 336×244 card | The heavier punt tiller, drawn at nine leans × three throttle steps | arm frames (no raster rotation) |
+| `helm_piece.dory_tiller` | 336×244 card | The dory outboard's small tiller, redrawn the same way: nine leans × three throttle steps, arrows on the gear rocker instead of F and R | arm frames (no raster rotation) |
+| `helm_piece.wheel` | 256×144 | The destroyer wheel's top half, redrawn with WheelRig's geometry and light, no keyline, a night row | spokes 24 frames at 1.875° (eight spokes repeat every 45°) + the gold king spoke, 192 stamps |
+| `helm_piece.lever` | 96×144 | The binnacle lever through the drive window, chrome or graphite, the throw re-centred | lever 25 frames, full astern to full ahead |
+| `helm_piece.wind` | 112×144 | Wind dial without digits: red port half, green starboard half, bright close-hauled sectors, hull in the middle | needle, 72 frames at 5° |
+| `helm_piece.cap` | 16×144 | The band's end cap, with the panel-tone rim | static |
 
 ## The wordless reads I chose
 
@@ -125,24 +150,43 @@ changes.
     chain heard.
 
   The keys carry pictograms: previous, next, save here, nudge less or more, clear. This maps straight
-  onto `LoranReading`, `LoranSteer` and `LoranWaypointStore`. It does mean the logbook's "two numbers"
-  never appear on screen (see the PR's open questions).
+  onto `LoranReading`, `LoranSteer` and `LoranWaypointStore`. The logbook's "two numbers" never appear on
+  screen: the no-digits ruling keeps it that way.
 - **Plotter: a picture screen.** Coast, contour, route and the own-boat dart are drawn by the host from
   `NavChartSource` in four LCD tones. The range is a row of pips along the bottom, not a scale number.
   The keys carry pictograms: zoom in, zoom out, mark, cursor.
 - **Radar:** the range is the range knob's pointer (six detents), never a number.
 - **Compass:** the heading is the card under the red lubber line. A filled red arrowhead marks north, and
-  long heavy ticks mark the cardinals.
+  long heavy ticks mark the cardinals. The white card goes on open boats, the black card in wheelhouses.
+- **Wind dial:** the needle points where the wind comes from, off the bow. The red half is wind on the
+  port side, the green half starboard, and the two bright sectors are close-hauled (25° to 50°).
+- **Clock:** none is drawn in this set. If one is added, it has ticks only, no numerals.
 
 ## What the contact sheets show
 
-- `contact/class_<n>_<name>_1x.png` and `_4x*.png`: each boat class's whole helm. The existing finished
-  pieces are drawn in place from the reference renders: the wheel's top half, the lever through its
-  window, the wind dial and the tiller. Where a class needs more than the band holds (1280 px and
-  `MaxPieces = 11`), its extra pieces sit on an **overhead row above it, which is a proposal**. Real
-  wheelhouses hang the radar, the radio and the switch panel from the deckhead. The band has no such row
-  today. `contact/classes.json` lists each class's dash and overhead pieces with their widths.
-- `contact/pieces_states_*.png`: every piece in its four states.
+- `contact/class_<n>_<name>_1x.png` and `_4x*.png`: each boat class's band, day over night, with the
+  redrawn wheel, lever and wind dial in their places. Every band fits the band as it is: at most 1280 px
+  and `MaxPieces = 11`, caps included, in one row. There is no overhead row. Where a hull would carry
+  more than fits, the band keeps the instruments the game already drives, and the class note says what
+  was left out; any 112 px piece can take another's place. `contact/classes.json` lists each class's
+  band, its width and its note.
+
+| Class | Band (left to right) | Width | Left out for want of room |
+|---|---|---|---|
+| Dory (oars) | none | 0 | — |
+| Outboard tiller boats | dory tiller or punt tiller card, gear lamps, portable tank | cards | — |
+| Console skiffs and RIBs | cap, switches, tach, sounder, wheel, compass_white, fuel, lever (graphite) + gear, cap | 944 | — |
+| Twin skiffs and RIBs | cap, switches, tach_twin, sounder, wheel, compass_white, fuel, twin_levers, cap | 920 | — |
+| Runabouts | cap, switches, tach, temp_oil, sounder, wheel, compass_white, speed, fuel, lever + gear, cap | 1096 | autopilot (ruled out) |
+| Novi lobster boats | cap, switches, tach, sounder, radar, wheel, compass, hauler, fuel, lever + gear, cap | 1144 | Loran (ruled out); temp_oil, vhf, autopilot |
+| Cape Islander | cap, switches, tach, sounder, loran, wheel, compass, radar, fuel, lever + gear, cap | 1176 | plotter (ruled out); hauler, temp_oil, vhf, autopilot |
+| Sport fishers | cap, switches, tach_twin, sounder, radar, wheel, compass, plotter, tanks, twin_levers, cap | 1128 | temp_oil, vhf, autopilot |
+| Draggers | cap, tach, sounder, radar, paper_chart, wheel, compass, winch, fuel, lever + gear, cap | 1168 | switches, warn_lamps, temp_oil, vhf, autopilot |
+| Ships | cap, warn_lamps, sounder, radar, vhf, wheel, compass, plotter, autopilot, telegraph, cap | 1120 | temp_oil, tanks |
+| Sloops | cap, switches, sounder, speed, wind_speed, wind, wheel, compass_white, autopilot, vhf, cap | 1136 | the auxiliary engine's gauges |
+
+- `contact/pieces_states_*.png`: every band piece in its four states. `contact/tiller_states_*.png`: the
+  two tiller cards in theirs.
 - `contact/sounder_bottoms_4x.png`: rock, sand and mud at three depths.
-- `contact/beside_existing_4x.png`: the finished wind dial, flush compass and lever next to the new
-  gauges and compasses, for the pixel size, outline and bezel match.
+- `contact/beside_existing_4x.png`: the existing wheel, lever, wind dial, flush compass and tiller renders
+  over their redraws, for the pixel size and bezel match.

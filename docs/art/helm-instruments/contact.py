@@ -3,12 +3,12 @@
     python -I docs/art/helm-instruments/contact.py
 
 Writes contact/:
-    pieces_states_1x.png / _4x.png     every piece composed in its four states (day, night, off, broken)
-    class_<n>_<name>_1x.png / _4x.png  each boat class's whole helm, day row over night row, the existing
-                                       finished pieces (wheel, lever, compass, tiller, wind dial) beside
-                                       the new ones
-    sounder_bottoms_4x.png             the three bottom types side by side at three depths
-    beside_existing_4x.png             new pieces next to the finished rig renders, for the match check
+    pieces_states_<n>_1x.png / _4x.png  every band piece composed in its four states (day, night, off, broken)
+    tiller_states_1x.png / _4x.png      the dory and punt tiller cards in their four states
+    class_<n>_<name>_1x.png / _4x.png   each boat class's band, day row over night row, with the redrawn
+                                        wheel, lever and wind dial in their places
+    sounder_bottoms_4x.png              the three bottom types side by side at three depths
+    beside_existing_4x.png              the existing rig renders over their redraws, for the match check
 
 Composition here is ONLY for looking: it reads each piece's JSON and stacks body, parts and overlay the
 way the JSON says, with demo values. Every pixel is copied, never scaled except by whole-number
@@ -144,9 +144,21 @@ def demo(key):
              'off': [('handle', 3, None)], 'broken': [('handle', 6, None)]}
     elif key == 'portable_tank':
         D = {'day': [('needle', 6, None)], 'off': [('needle', 6, None)], 'broken': [('needle', 0, None)]}
-    elif key == 'punt_tiller':
+    elif key in ('punt_tiller', 'dory_tiller'):
         D = {'day': [('arm_half', 2, None)], 'night': [('arm_full', 4, None)], 'off': [('arm_idle', 4, None)],
              'broken': [('arm_broken', 6, None)]}
+    elif key == 'wheel':
+        p = piece(key)
+        king = next(x for x in p['parts'] if x['name'] == 'king')
+        j = 8                                   # 15 degrees of helm on
+        lst = [('spokes', j % 24, None), ('king', j, tuple(king['at_each'][j]))]
+        D = {'day': lst, 'off': lst, 'broken': lst}
+    elif key == 'lever':
+        D = {'day': [('lever_chrome', 18, None)], 'night': [('lever_chrome', 12, None)],
+             'off': [('lever_chrome', 12, None)], 'broken': [('lever_chrome', 12, None)]}
+    elif key == 'wind':
+        D = {'day': [('needle', 44, None)], 'night': [('needle', 29, None)], 'off': [('needle', 36, None)],
+             'broken': []}
     else:
         D = {'day': []}
     D.setdefault('night', D['day'])
@@ -215,66 +227,69 @@ def existing(kind, night):
     raise KeyError(kind)
 
 
-def gear_into_drive(night, frame_i):
-    """The drive piece with the new gear lamps in its 24 px column (in place of the letter)."""
-    d = existing('drive', night)
-    g = compose('gear', 'night' if night else 'day',
-                {'day': [('lit', frame_i, (5, [31, 62, 93][frame_i]))], 'night': [('lit', frame_i, (5, [31, 62, 93][frame_i]))]})
-    d.alpha_composite(g, (96, 0))
-    return d
-
-
 # ---------------------------------------------------------------------------------------------
 # the classes: what each one's whole helm holds, left to right (centre = wheel or tiller)
 # ---------------------------------------------------------------------------------------------
 CAP = ('cap', 16)
-# (key, title, dash row, overhead row, note). The dash row is the band as it is today (at most 1280 px and
-# HelmBandGeometry.MaxPieces = 11 pieces, caps included). The overhead row is a PROPOSAL: real wheelhouses hang
-# the radar, the radio and the switch panel from the deckhead; the band has no such row yet (a ui-ux decision).
+# (key, title, band, note). Each band is the band as it is: at most 1280 px and HelmBandGeometry.MaxPieces
+# = 11 pieces, caps included, with no second row (the owner's ruling of 12-05: cut to fit the band). Where a
+# hull would carry more than fits, the band keeps the instruments the game already drives and the note says
+# what was left out; any 112 px piece can stand in for another. Compass: the white card on open boats, the
+# black card in wheelhouses (the same ruling). '*wheel', '*drive' and '*wind' are the redrawn rigs; '*drive'
+# is the lever's 96 px window plus the gear lamps' 24 px column ('*drive_g' with the graphite arm).
 CLASSES = [
-    ('1_dory', 'Dory (oars)', [], [], 'nothing on purpose: a rowed boat has no helm instruments'),
+    ('1_dory', 'Dory (oars)', [], 'nothing on purpose: a rowed boat has no helm instruments'),
     ('2_outboard_tiller', 'Outboard tiller boats (dory outboard, punt, punt upgraded)',
-     ['*tiller', 'gear', 'portable_tank'], [], 'no band: these hulls steer by the tiller card. The tiller leans with '
-     'the helm, the gear lamps stand beside it, the portable tank sits on the boards with its cap gauge'),
+     ['*tiller_dory', '*tiller_punt', 'gear', 'portable_tank'],
+     'no band: these hulls steer by the tiller card, now drawn at each lean. The dory outboard carries the small '
+     'tiller, the punt and punt upgraded the heavier one; the gear lamps stand beside it and the portable tank sits on '
+     'the boards with its cap gauge'),
     ('3_console_skiff', 'Outboard console skiffs and RIBs (console, sport, mk2, tender, Zodiac FRC)',
-     [CAP, 'switches', 'tach', 'sounder', '*wheel', 'compass', 'fuel', '*drive', CAP], [],
-     'the skiff band with every text plate replaced: rockers with symbols, the tach without numerals, the colour '
-     'sounder, gear lamps in place of the gear letter. No autopilot: these hulls carry outboards'),
+     [CAP, 'switches', 'tach', 'sounder', '*wheel', 'compass_white', 'fuel', '*drive_g', CAP],
+     'open boat, white card. No autopilot: these hulls carry outboards'),
     ('3b_twin_skiff', 'Twin-outboard skiffs and RIBs (sport twin, Zodiac Hurricane)',
-     [CAP, 'switches', 'tach_twin', 'sounder', '*wheel', 'compass', 'fuel', 'twin_levers', CAP], [],
-     'tach_twin and the twin levers in place of the single tach and lever'),
+     [CAP, 'switches', 'tach_twin', 'sounder', '*wheel', 'compass_white', 'fuel', 'twin_levers', CAP],
+     'open boat, white card; tach_twin and the twin levers in place of the single tach and lever'),
     ('4_runabout', 'Sterndrive and jet runabouts (bowrider, go-fast, express cruiser)',
-     [CAP, 'switches', 'tach', 'temp_oil', 'speed', '*wheel', 'compass', 'fuel', 'autopilot', '*drive', CAP], [],
-     'inboard engines: temperature and oil, a speed log, the autopilot option (no outboard)'),
+     [CAP, 'switches', 'tach', 'temp_oil', 'sounder', '*wheel', 'compass_white', 'speed', 'fuel', '*drive', CAP],
+     'open boat, white card; inboard engines: temperature and oil, a speed log. No autopilot (ruled out)'),
     ('5_novi', 'Novi lobster boats (19 hulls)',
-     [CAP, 'switches', 'tach', 'temp_oil', 'sounder', '*wheel', 'compass_white', 'hauler', 'fuel', '*drive', CAP],
-     ['radar', 'vhf', 'autopilot'],
-     'the pilothouse: diesel gauges, the colour sounder (rock against mud is the whole game for lobster and crab), '
-     'the hauler control; radar, radio and the autopilot option overhead'),
+     [CAP, 'switches', 'tach', 'sounder', 'radar', '*wheel', 'compass', 'hauler', 'fuel', '*drive', CAP],
+     'wheelhouse, black card: the pilot band\'s own set with the hauler where the plotter housing was. No Loran '
+     '(ruled out). Left out for want of room: temp_oil, vhf, autopilot'),
     ('6_cape', 'Cape Islander (1982 wheelhouse: the Loran hull)',
-     [CAP, 'tach', 'temp_oil', 'sounder', 'loran', '*wheel', 'compass_white', 'hauler', 'fuel', '*drive', CAP],
-     ['switches', 'radar', 'plotter', 'vhf', 'autopilot'],
-     'the Loran beside the sounder; the switch panel, radar, plotter, radio and autopilot overhead'),
-    ('7_sportfisher', 'Sport fishers and motor yacht 84 (twin diesels, flybridge)',
-     [CAP, 'switches', 'tach_twin', 'temp_oil', 'sounder', '*wheel', 'compass', 'plotter', 'tanks', 'twin_levers', CAP],
-     ['radar', 'autopilot', 'vhf'], 'twin diesels and split tanks'),
+     [CAP, 'switches', 'tach', 'sounder', 'loran', '*wheel', 'compass', 'radar', 'fuel', '*drive', CAP],
+     'wheelhouse, black card; the Loran beside the sounder. No plotter (ruled out). Left out for want of room: '
+     'hauler (no hauler model yet; it can take the radar\'s place), temp_oil, vhf, autopilot'),
+    ('7_sportfisher', 'Sport fishers and motor yacht 84 (twin diesels)',
+     [CAP, 'switches', 'tach_twin', 'sounder', 'radar', '*wheel', 'compass', 'plotter', 'tanks', 'twin_levers', CAP],
+     'wheelhouse (the lower helm), black card; twin diesels and split tanks. Left out: temp_oil, vhf, autopilot'),
     ('8_dragger', 'Draggers and stern trawlers (wheelhouse)',
-     [CAP, 'switches', 'warn_lamps', 'tach', 'temp_oil', 'sounder', '*wheel', 'compass_white', 'winch', '*drive', CAP],
-     ['radar', 'paper_chart', 'autopilot', 'vhf'], 'the winch control for the warps; the chart on the overhead shelf'),
+     [CAP, 'tach', 'sounder', 'radar', 'paper_chart', '*wheel', 'compass', 'winch', 'fuel', '*drive', CAP],
+     'wheelhouse, black card; the winch control for the warps and the paper chart. Left out: switches, warn_lamps, '
+     'temp_oil, vhf, autopilot'),
     ('9_ship', 'Ships (coastal packet, tanker, expedition yacht 120: the bridge)',
-     [CAP, 'warn_lamps', 'temp_oil', 'sounder', 'radar', '*wheel', 'compass_white', 'plotter', 'autopilot', 'telegraph', CAP],
-     ['vhf', 'tanks'], 'the engine order telegraph in place of a lever'),
+     [CAP, 'warn_lamps', 'sounder', 'radar', 'vhf', '*wheel', 'compass', 'plotter', 'autopilot', 'telegraph', CAP],
+     'bridge, black card; the engine order telegraph in place of a lever. Left out: temp_oil, tanks'),
     ('10_sloop', 'Sloops (sloop 30, sloop 88)',
-     [CAP, 'switches', 'sounder', 'speed', 'wind_speed', '*wind', '*wheel', 'compass', 'autopilot', 'vhf', CAP], [],
-     'sail: the wind dial (existing), wind speed and the speed log lead; the auxiliary engine is not drawn here'),
+     [CAP, 'switches', 'sounder', 'speed', 'wind_speed', '*wind', '*wheel', 'compass_white', 'autopilot', 'vhf', CAP],
+     'open cockpit, white card; sail: the redrawn wind dial, wind speed and the speed log lead; the auxiliary engine '
+     'is not drawn here'),
 ]
 
 
 def cap_cell(night):
-    c = Canvas(16, H)
-    c.rrect(4, 8, 8, H - 16, 3, PLATE['rim_night' if night else 'rim_day'])
-    c.rrect(5, 9, 6, H - 18, 2, PLATE['face_night' if night else 'face_day'])
-    return c.image()
+    return compose('cap', 'night' if night else 'day')
+
+
+def new_drive(night, finish='chrome'):
+    """The drive piece: the redrawn lever through its 96 px window, the gear lamps in the 24 px column."""
+    st = 'night' if night else 'day'
+    gi = 0 if not night else 1
+    d = Image.new('RGBA', (120, H), (0, 0, 0, 0))
+    d.alpha_composite(compose('lever', st, {st: [(f'lever_{finish}', 18 if not night else 12, None)]}), (0, 0))
+    d.alpha_composite(compose('gear', st, {st: [('lit', gi, (5, [31, 62, 93][gi]))]}), (96, 0))
+    return d
 
 
 def band_cells(items, night):
@@ -285,12 +300,13 @@ def band_cells(items, night):
             cells.append(('cap', cap_cell(night)))
         elif it.startswith('*'):
             kind = it[1:]
-            if kind == 'drive':
-                cells.append(('existing: lever (gear lamps new)', gear_into_drive(night, 0 if not night else 1)))
-            elif kind == 'tiller':
-                cells.append(('new: punt tiller', compose('punt_tiller', st)))
+            if kind in ('drive', 'drive_g'):
+                cells.append(('redrawn: lever, new gear lamps', new_drive(night, 'graphite' if kind == 'drive_g'
+                                                                          else 'chrome')))
+            elif kind.startswith('tiller_'):
+                cells.append(('redrawn: tiller', compose(kind[7:] + '_tiller', st)))
             else:
-                cells.append(('existing: ' + kind, existing(kind, night)))
+                cells.append(('redrawn: ' + kind, compose(kind, st)))
         else:
             cells.append(('new: ' + it, compose(it, st)))
     return cells
@@ -308,41 +324,31 @@ def band_row(items, night):
     return row, w
 
 
-def class_sheet(key, dash, over):
-    """Overhead row (if any) above the dash row, day block over night block."""
+def class_sheet(key, dash):
+    """The band row, day block over night block. Returns the sheet and the band's width."""
     if not dash:
         out = Image.new('RGBA', (320, 2 * H + 4), (0, 0, 0, 255))
         out.alpha_composite(panel(320, H, False), (0, 0))
         out.alpha_composite(panel(320, H, True), (0, H + 4))
-        return out, 0, 0
+        return out, 0
     banded = isinstance(dash[0], tuple)
-    blocks = []
-    w_dash = w_over = 0
+    rows = []
+    w_dash = 0
     for night in (False, True):
-        rows = []
-        if over:
-            r, w_over = band_row(over, night)
-            rows.append(r)
         r, w_dash = band_row(dash, night)
         rows.append(r)
-        blocks.append(rows)
-    W = (max(w_dash, w_over, 1280) + 8) if banded else w_dash
-    Hh = sum(r.height for rows in blocks for r in rows) + 4 * (sum(len(r) for r in blocks) - 1) + 4
-    out = Image.new('RGBA', (W, Hh), (0, 0, 0, 255))
-    y = 0
-    for bi, rows in enumerate(blocks):
-        for r in rows:
-            out.alpha_composite(r, (0, y))
-            y += r.height + 4
-        if bi == 0:
-            if banded:      # the band's 1280 span as a 1 px guide in the gap between day and night
-                for x in range(0, 1280):
-                    out.putpixel((x, y - 2), (90, 100, 110, 255))
-            y += 4
+    W = (max(w_dash, 1280) + 8) if banded else w_dash
+    out = Image.new('RGBA', (W, sum(r.height for r in rows) + 8), (0, 0, 0, 255))
+    out.alpha_composite(rows[0], (0, 0))
+    y = rows[0].height + 4
+    if banded:              # the band's 1280 span as a 1 px guide in the gap between day and night
+        for x in range(0, 1280):
+            out.putpixel((x, y - 2), (90, 100, 110, 255))
+    out.alpha_composite(rows[1], (0, y + 4))
     if banded and w_dash > 1280:
         for yy in range(out.height):
             out.putpixel((1280, yy), (224, 85, 74, 255))
-    return out, w_dash, w_over
+    return out, w_dash
 
 
 def states_sheet(keys):
@@ -390,37 +396,44 @@ def sounder_bottoms():
 
 
 def beside_existing():
-    """Left: existing finished rig renders. Right: the new pieces they sit beside."""
-    lefts = [existing('wind', False), existing('compass_ritchie', False), existing('drive', False)]
-    rights = [compose('tach', 'day'), compose('compass_white', 'day'), compose('compass', 'day'),
-              compose('twin_levers', 'day'),
-              compose('fuel', 'day'), compose('autopilot', 'day')]
+    """Top: the existing rig renders (reference/). Bottom: each one redrawn in the band pieces' hand, with a
+    new gauge beside them for the bezel and pixel match."""
+    tops = [existing('wheel', False), existing('drive', False), existing('wind', False),
+            existing('compass_ritchie', False), existing('tiller', False)]
+    bots = [compose('wheel', 'day'), new_drive(False), compose('wind', 'day'), compose('compass_white', 'day'),
+            compose('dory_tiller', 'day', {'day': [('arm_half', 4, None)]}).crop((108, 0, 228, 244))]
+    hh = max(im.height for im in tops + bots)
     tiles = []
-    for im in lefts + rights:
-        if im is None:
-            continue
-        bg = panel(im.width, H, False)
-        bg.alpha_composite(im.crop((0, 0, im.width, H)))
+    for im in tops + bots:
+        bg = panel(im.width, hh, False)
+        bg.alpha_composite(im, (0, hh - im.height) if im.height > H else (0, 0))
         tiles.append(bg)
-    return grid(tiles, len(tiles))
+    row_w = [sum(t.width + 4 for t in tiles[:5]), sum(t.width + 4 for t in tiles[5:])]
+    out = Image.new('RGBA', (max(row_w), 2 * hh + 4), (0, 0, 0, 255))
+    for r, ts in enumerate((tiles[:5], tiles[5:])):
+        x = 0
+        for t in ts:
+            out.alpha_composite(t, (x, r * (hh + 4)))
+            x += t.width + 4
+    return out
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
     keys = sorted(f[:-5] for f in os.listdir(os.path.join(HERE, 'pieces')) if f.endswith('.json'))
-    band_keys = [k for k in keys if piece(k)['size'][1] == H and k not in ('gear',)]
+    band_keys = [k for k in keys if piece(k)['size'][1] == H and k not in ('gear', 'cap')]
     halves = [band_keys[:len(band_keys) // 2], band_keys[len(band_keys) // 2:]]
     for n, ks in enumerate(halves):
         s = states_sheet(ks)
         s.save(os.path.join(OUT, f'pieces_states_{n + 1}_1x.png'), optimize=True)
         x4(s).save(os.path.join(OUT, f'pieces_states_{n + 1}_4x.png'), optimize=True)
-    s = states_sheet(['punt_tiller'])
-    s.save(os.path.join(OUT, 'punt_tiller_states_1x.png'), optimize=True)
-    x4(s).save(os.path.join(OUT, 'punt_tiller_states_4x.png'), optimize=True)
+    s = states_sheet(['dory_tiller', 'punt_tiller'])
+    s.save(os.path.join(OUT, 'tiller_states_1x.png'), optimize=True)
+    x4(s).save(os.path.join(OUT, 'tiller_states_4x.png'), optimize=True)
     widths = {}
-    for key, title, dash, over, note in CLASSES:
-        sheet, wd, wo = class_sheet(key, dash, over)
-        widths[key] = (wd, wo)
+    for key, title, dash, note in CLASSES:
+        sheet, wd = class_sheet(key, dash)
+        widths[key] = wd
         sheet.save(os.path.join(OUT, f'class_{key}_1x.png'), optimize=True)
         if sheet.width > 700:          # 4x in two halves so a sheet stays viewable
             mid = sheet.width // 2
@@ -433,15 +446,13 @@ def main():
     x4(beside_existing()).save(os.path.join(OUT, 'beside_existing_4x.png'), optimize=True)
     with open(os.path.join(OUT, 'classes.json'), 'w', newline='\n') as f:
         json.dump([{'class': k, 'title': t,
-                    'dash': [i if isinstance(i, str) else 'cap' for i in d],
-                    'overhead_proposal': list(o),
-                    'dash_width': widths[k][0], 'dash_pieces': len(d),
-                    'fits_band': widths[k][0] <= 1280 and len(d) <= 11,
-                    'overhead_width': widths[k][1], 'note': n}
-                   for k, t, d, o, n in CLASSES], f, indent=2)
+                    'band': [i if isinstance(i, str) else 'cap' for i in d],
+                    'band_width': widths[k], 'band_pieces': len(d),
+                    'fits_band': widths[k] <= 1280 and len(d) <= 11, 'note': n}
+                   for k, t, d, n in CLASSES], f, indent=2)
         f.write('\n')
-    for k, t, d, o, n in CLASSES:
-        print(f'{k:20s} dash {widths[k][0]:5d} ({len(d)} pieces)  overhead {widths[k][1]:4d}')
+    for k, t, d, n in CLASSES:
+        print(f'{k:20s} band {widths[k]:5d} ({len(d)} pieces)  fits {widths[k] <= 1280 and len(d) <= 11}')
 
 
 if __name__ == '__main__':

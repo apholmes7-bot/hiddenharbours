@@ -12,11 +12,14 @@ JSON beside the art, or turn it into a Def (see §4).
 | Piece | Folder | Sheets (slice by the cell size, no offset, no padding) |
 |---|---|---|
 | `autopilot` | `Assets/_Project/Art/UI/Helm/Instruments/Autopilot/` | `autopilot_body.png`, `autopilot_overlay.png`: cell 112×144, 4 across<br>`autopilot_course_knob.png`: cell 47×47, 36 frames, day and night rows<br>`autopilot_rudder_needle.png`: cell 84×32, 15 frames, day and night rows<br>`autopilot_mode_lever.png`: cell 14×32, 2 frames<br>`autopilot_mode_lamp.png`: cell 17×17, 2 frames |
+| `cap` | `Assets/_Project/Art/UI/Helm/Instruments/Cap/` | `cap_body.png`, `cap_overlay.png`: cell 16×144, 4 across |
 | `compass` | `Assets/_Project/Art/UI/Helm/Instruments/Compass/` | `compass_body.png`, `compass_overlay.png`: cell 112×144, 4 across<br>`compass_card.png`: cell 65×65, 72 frames (31 across, 3 lines per state), day and night rows<br>`compass_card_unlit.png`: cell 65×65, 72 frames (31 across, 3 lines per state) |
 | `compass_white` | `Assets/_Project/Art/UI/Helm/Instruments/CompassWhite/` | `compass_white_body.png`, `compass_white_overlay.png`: cell 112×144, 4 across<br>`compass_white_card.png`: cell 65×65, 72 frames (31 across, 3 lines per state), day and night rows<br>`compass_white_card_unlit.png`: cell 65×65, 72 frames (31 across, 3 lines per state) |
+| `dory_tiller` | `Assets/_Project/Art/UI/Helm/Instruments/DoryTiller/` | `dory_tiller_body.png`, `dory_tiller_overlay.png`: cell 336×244, 4 across<br>`dory_tiller_arm_idle.png`: cell 336×244, 9 frames (6 across, 2 lines per state), day and night rows<br>`dory_tiller_arm_half.png`: cell 336×244, 9 frames (6 across, 2 lines per state), day and night rows<br>`dory_tiller_arm_full.png`: cell 336×244, 9 frames (6 across, 2 lines per state), day and night rows<br>`dory_tiller_arm_broken.png`: cell 336×244, 9 frames (6 across, 2 lines per state) |
 | `fuel` | `Assets/_Project/Art/UI/Helm/Instruments/Fuel/` | `fuel_body.png`, `fuel_overlay.png`: cell 88×144, 4 across<br>`fuel_needle.png`: cell 55×55, 25 frames, day and night rows<br>`fuel_lamp.png`: cell 17×17, 1 frame |
 | `gear` | `Assets/_Project/Art/UI/Helm/Instruments/Gear/` | `gear_body.png`, `gear_overlay.png`: cell 24×144, 4 across<br>`gear_lit.png`: cell 14×20, 3 frames |
 | `hauler` | `Assets/_Project/Art/UI/Helm/Instruments/Hauler/` | `hauler_body.png`, `hauler_overlay.png`: cell 88×144, 4 across<br>`hauler_lever.png`: cell 20×96, 3 frames, day and night rows<br>`hauler_needle.png`: cell 27×27, 21 frames, day and night rows<br>`hauler_pto_lamp.png`: cell 17×17, 1 frame |
+| `lever` | `Assets/_Project/Art/UI/Helm/Instruments/Lever/` | `lever_body.png`, `lever_overlay.png`: cell 96×144, 4 across<br>`lever_lever_chrome.png`: cell 96×144, 25 frames (21 across, 2 lines per state), day and night rows<br>`lever_lever_graphite.png`: cell 96×144, 25 frames (21 across, 2 lines per state), day and night rows |
 | `loran` | `Assets/_Project/Art/UI/Helm/Instruments/Loran/` | `loran_body.png`, `loran_overlay.png`: cell 120×144, 4 across<br>`loran_steer_bar.png`: cell 98×14, 12 frames<br>`loran_closing_bar.png`: cell 72×7, 9 frames<br>`loran_memory_pip.png`: cell 5×7, 2 frames<br>`loran_fix_lamp.png`: cell 17×17, 2 frames<br>`loran_power_lamp.png`: cell 9×9, 1 frame |
 | `paper_chart` | `Assets/_Project/Art/UI/Helm/Instruments/PaperChart/` | `paper_chart_body.png`, `paper_chart_overlay.png`: cell 112×144, 4 across |
 | `plotter` | `Assets/_Project/Art/UI/Helm/Instruments/Plotter/` | `plotter_body.png`, `plotter_overlay.png`: cell 120×144, 4 across<br>`plotter_own_boat.png`: cell 9×9, 16 frames, day and night rows<br>`plotter_marks.png`: cell 9×9, 3 frames, day and night rows<br>`plotter_range_pips.png`: cell 88×4, 7 frames, day and night rows<br>`plotter_sample_chart.png`: cell 96×80, 1 frame, day and night rows |
@@ -34,7 +37,9 @@ JSON beside the art, or turn it into a Def (see §4).
 | `twin_levers` | `Assets/_Project/Art/UI/Helm/Instruments/TwinLevers/` | `twin_levers_body.png`, `twin_levers_overlay.png`: cell 120×144, 4 across<br>`twin_levers_lever_port.png`: cell 40×112, 9 frames, day and night rows<br>`twin_levers_lever_stbd.png`: cell 40×112, 9 frames, day and night rows<br>`twin_levers_gear_lamp.png`: cell 10×12, 3 frames |
 | `vhf` | `Assets/_Project/Art/UI/Helm/Instruments/Vhf/` | `vhf_body.png`, `vhf_overlay.png`: cell 112×144, 4 across<br>`vhf_channel_knob.png`: cell 31×31, 12 frames, day and night rows<br>`vhf_mic.png`: cell 20×38, 2 frames, day and night rows<br>`vhf_lamps.png`: cell 7×7, 3 frames |
 | `warn_lamps` | `Assets/_Project/Art/UI/Helm/Instruments/WarnLamps/` | `warn_lamps_body.png`, `warn_lamps_overlay.png`: cell 64×144, 4 across<br>`warn_lamps_lit.png`: cell 19×19, 6 frames |
+| `wheel` | `Assets/_Project/Art/UI/Helm/Instruments/Wheel/` | `wheel_body.png`, `wheel_overlay.png`: cell 256×144, 4 across<br>`wheel_spokes.png`: cell 256×144, 24 frames (8 across, 3 lines per state), day and night rows<br>`wheel_king.png`: cell 32×32, 192 frames (64 across, 3 lines per state), day and night rows |
 | `winch` | `Assets/_Project/Art/UI/Helm/Instruments/Winch/` | `winch_body.png`, `winch_overlay.png`: cell 112×144, 4 across<br>`winch_lever_port.png`: cell 20×96, 3 frames, day and night rows<br>`winch_lever_stbd.png`: cell 20×96, 3 frames, day and night rows<br>`winch_needle.png`: cell 27×27, 21 frames, day and night rows<br>`winch_pto_lamp.png`: cell 17×17, 1 frame |
+| `wind` | `Assets/_Project/Art/UI/Helm/Instruments/Wind/` | `wind_body.png`, `wind_overlay.png`: cell 112×144, 4 across<br>`wind_needle.png`: cell 67×67, 72 frames (30 across, 3 lines per state), day and night rows |
 | `wind_speed` | `Assets/_Project/Art/UI/Helm/Instruments/WindSpeed/` | `wind_speed_body.png`, `wind_speed_overlay.png`: cell 88×144, 4 across<br>`wind_speed_needle.png`: cell 59×59, 41 frames (34 across, 2 lines per state), day and night rows |
 
 ## 2. Import settings
@@ -48,8 +53,8 @@ them import as colour art. Check that each one has those settings, then per shee
   offset 0, padding 0. Keep the slices in grid order; the JSON's frame index counts left to right, then
   down (`frame_at` in each JSON). A day-and-night sheet has its night frames on the lines below the day
   frames.
-- **Max Size: leave it at 2048.** Every sheet is at most 2048 wide (2016 is the widest, the punt tiller)
-  and 976 tall. Long strips wrap onto further lines so they stay under the editor's default. Do not let
+- **Max Size: leave it at 2048.** Every sheet is at most 2048 wide (the wheel's two strips are exactly
+  2048) and 976 tall. Long strips wrap onto further lines so they stay under the editor's default. Do not let
   any sheet be resampled: one resampled sheet brings back the mixels this pass removes.
 - **Read/Write:** off, unless the host chooses to blit frames into the band's `DrawSurface` (§3b). Then it
   needs to be on, for `GetPixels32`.
@@ -78,7 +83,7 @@ Either way, nothing is rotated at run time: the frames are the drawing at each a
 
 | `InstrumentStatus` | What to draw |
 |---|---|
-| `NotFitted` | no piece: the band's blank cap |
+| `NotFitted` | no piece: the band's blank (the `cap` piece's tone, or leave the gap) |
 | `Off` | the `off` cell, and no lit overlays |
 | `Unavailable` | the `day` or `night` cell with no reading: needles at rest, an empty screen |
 | `Ready` | the `day` or `night` cell, by the panel lights |
@@ -103,12 +108,18 @@ This pass changed none of these:
 | `tach`, `fuel` | the tach and fuel crops (numerals, E/F/FUEL) | swap the crop for the piece; fuel already has a live source (`TryReadFuel`); RPM is faked from throttle today |
 | `gear` | `HelmBandPlateRender.GearLetter` (F, N, R) | draw the lit lamp in the drive piece's 24 px column |
 | `sounder`, `radar`, `plotter` | the `SounderPlate`, `RadarPlate` and `GpsPlate` word plates | swap each plate for its piece; the sounder reads `KeelDepthReading.Bottom` and depth; the plotter host keeps drawing the chart from `NavChartSource` in the piece's four tones |
-| `compass`, `compass_white` | the band compass piece, which draws no compass today | heading → card frame; flush hulls use `compass_white` |
-| `loran` | nothing (owed by `loran-navigation.md` §7) | the Loran instrument host and its keypad; only `helm.cape_islander` has the slot |
-| `autopilot` | nothing (the slice-2 status seam exists, nothing is drawn) | lamp and lever from the autopilot state; the course knob from the set heading |
+| `compass`, `compass_white` | the band compass piece, which draws no compass today, and the flush Ritchie card | heading → card frame. **The white card on open boats** (skiffs, RIBs, runabouts, sloops), **the black card in wheelhouses** (Novi, Cape, sport fishers, draggers, ships) |
+| `loran` | nothing (owed by `loran-navigation.md` §7) | the Loran instrument host and its keypad; only `helm.cape_islander` has the slot (not the Novi boats) |
+| `autopilot` | nothing (the slice-2 status seam exists, nothing is drawn) | lamp and lever from the autopilot state; the course knob from the set heading. Not on outboard skiffs or runabouts |
 | `temp_oil`, `warn_lamps`, `tanks`, `speed`, `wind_speed`, `vhf`, `hauler`, `winch`, `twin_levers`, `telegraph` | nothing | new piece kinds. Temperature, oil, charge, bilge, split tanks, radio, hauler and winch have no model yet: the JSON `source_note` says what to hold them at until one lands |
 | `portable_tank` | nothing (missing on the tiller hulls) | a card beside the tiller card, at the band's scale |
 | `punt_tiller` | the punt's borrowed dory tiller, and the rotated-raster lean | a 336×244 card placed by its pivot (168, 214), frame chosen from lean and throttle; HelmOverlayHost stops rotating it |
+| `dory_tiller` | `TillerRig`'s 120×244 card on the dory outboard, and its rotated-raster lean | the same as `punt_tiller`: a 336×244 card whose pivot (168, 214) sits where the old card's (60, 214) did; frame from lean and throttle, no rotation |
+| `wheel` | `WheelRig`'s per-repaint draw in the band's 256 px wheel cell | spokes frame `round(deg / 1.875) % 24`, then the king spoke stamp `round(deg / 1.875) % 192` at its `at_each` offset; the night row by the panel lights. The grab hit box is unchanged |
+| `lever` | `LeverRig`'s redraw in the drive piece's 96 px window | frame `round((drive + 1) / 2 * 24)`; chrome or graphite by hull (graphite on the console skiffs); `grip_at_frame` gives the grip centre for the hit box. The throw is re-centred, so full astern no longer collapses into a blob at the bottom |
+| `wind` | the wind dial piece of `WindRig`, whose drum digits break the no-text rule | needle frame `round((awa + 180) / 5) % 72` from `HelmWind.TryRead` |
+| `cap` | the band's end caps, which use the plate's near-black rim | draw it at each end of the band |
 
-The overhead row that the contact sheets show for the pilothouse, wheelhouse and bridge classes is a
-**layout proposal**. The band is one row of at most 1280 px and 11 pieces today.
+Every band in `contact/classes.json` fits the band as it is: one row, at most 1280 px and 11 pieces,
+caps included. There is no overhead row. The README's class table lists what each class carries and
+what was left out for want of room.

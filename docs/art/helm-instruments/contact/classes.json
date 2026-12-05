@@ -2,159 +2,136 @@
   {
     "class": "1_dory",
     "title": "Dory (oars)",
-    "dash": [],
-    "overhead_proposal": [],
-    "dash_width": 0,
-    "dash_pieces": 0,
+    "band": [],
+    "band_width": 0,
+    "band_pieces": 0,
     "fits_band": true,
-    "overhead_width": 0,
     "note": "nothing on purpose: a rowed boat has no helm instruments"
   },
   {
     "class": "2_outboard_tiller",
     "title": "Outboard tiller boats (dory outboard, punt, punt upgraded)",
-    "dash": [
-      "*tiller",
+    "band": [
+      "*tiller_dory",
+      "*tiller_punt",
       "gear",
       "portable_tank"
     ],
-    "overhead_proposal": [],
-    "dash_width": 472,
-    "dash_pieces": 3,
+    "band_width": 808,
+    "band_pieces": 4,
     "fits_band": true,
-    "overhead_width": 0,
-    "note": "no band: these hulls steer by the tiller card. The tiller leans with the helm, the gear lamps stand beside it, the portable tank sits on the boards with its cap gauge"
+    "note": "no band: these hulls steer by the tiller card, now drawn at each lean. The dory outboard carries the small tiller, the punt and punt upgraded the heavier one; the gear lamps stand beside it and the portable tank sits on the boards with its cap gauge"
   },
   {
     "class": "3_console_skiff",
     "title": "Outboard console skiffs and RIBs (console, sport, mk2, tender, Zodiac FRC)",
-    "dash": [
+    "band": [
       "cap",
       "switches",
       "tach",
       "sounder",
       "*wheel",
-      "compass",
+      "compass_white",
       "fuel",
-      "*drive",
+      "*drive_g",
       "cap"
     ],
-    "overhead_proposal": [],
-    "dash_width": 944,
-    "dash_pieces": 9,
+    "band_width": 944,
+    "band_pieces": 9,
     "fits_band": true,
-    "overhead_width": 0,
-    "note": "the skiff band with every text plate replaced: rockers with symbols, the tach without numerals, the colour sounder, gear lamps in place of the gear letter. No autopilot: these hulls carry outboards"
+    "note": "open boat, white card. No autopilot: these hulls carry outboards"
   },
   {
     "class": "3b_twin_skiff",
     "title": "Twin-outboard skiffs and RIBs (sport twin, Zodiac Hurricane)",
-    "dash": [
+    "band": [
       "cap",
       "switches",
       "tach_twin",
       "sounder",
       "*wheel",
-      "compass",
+      "compass_white",
       "fuel",
       "twin_levers",
       "cap"
     ],
-    "overhead_proposal": [],
-    "dash_width": 920,
-    "dash_pieces": 9,
+    "band_width": 920,
+    "band_pieces": 9,
     "fits_band": true,
-    "overhead_width": 0,
-    "note": "tach_twin and the twin levers in place of the single tach and lever"
+    "note": "open boat, white card; tach_twin and the twin levers in place of the single tach and lever"
   },
   {
     "class": "4_runabout",
     "title": "Sterndrive and jet runabouts (bowrider, go-fast, express cruiser)",
-    "dash": [
+    "band": [
       "cap",
       "switches",
       "tach",
       "temp_oil",
-      "speed",
+      "sounder",
       "*wheel",
-      "compass",
+      "compass_white",
+      "speed",
       "fuel",
-      "autopilot",
       "*drive",
       "cap"
     ],
-    "overhead_proposal": [],
-    "dash_width": 1096,
-    "dash_pieces": 11,
+    "band_width": 1096,
+    "band_pieces": 11,
     "fits_band": true,
-    "overhead_width": 0,
-    "note": "inboard engines: temperature and oil, a speed log, the autopilot option (no outboard)"
+    "note": "open boat, white card; inboard engines: temperature and oil, a speed log. No autopilot (ruled out)"
   },
   {
     "class": "5_novi",
     "title": "Novi lobster boats (19 hulls)",
-    "dash": [
+    "band": [
       "cap",
       "switches",
       "tach",
-      "temp_oil",
       "sounder",
+      "radar",
       "*wheel",
-      "compass_white",
+      "compass",
       "hauler",
       "fuel",
       "*drive",
       "cap"
     ],
-    "overhead_proposal": [
-      "radar",
-      "vhf",
-      "autopilot"
-    ],
-    "dash_width": 1096,
-    "dash_pieces": 11,
+    "band_width": 1144,
+    "band_pieces": 11,
     "fits_band": true,
-    "overhead_width": 336,
-    "note": "the pilothouse: diesel gauges, the colour sounder (rock against mud is the whole game for lobster and crab), the hauler control; radar, radio and the autopilot option overhead"
+    "note": "wheelhouse, black card: the pilot band's own set with the hauler where the plotter housing was. No Loran (ruled out). Left out for want of room: temp_oil, vhf, autopilot"
   },
   {
     "class": "6_cape",
     "title": "Cape Islander (1982 wheelhouse: the Loran hull)",
-    "dash": [
+    "band": [
       "cap",
+      "switches",
       "tach",
-      "temp_oil",
       "sounder",
       "loran",
       "*wheel",
-      "compass_white",
-      "hauler",
+      "compass",
+      "radar",
       "fuel",
       "*drive",
       "cap"
     ],
-    "overhead_proposal": [
-      "switches",
-      "radar",
-      "plotter",
-      "vhf",
-      "autopilot"
-    ],
-    "dash_width": 1104,
-    "dash_pieces": 11,
+    "band_width": 1176,
+    "band_pieces": 11,
     "fits_band": true,
-    "overhead_width": 568,
-    "note": "the Loran beside the sounder; the switch panel, radar, plotter, radio and autopilot overhead"
+    "note": "wheelhouse, black card; the Loran beside the sounder. No plotter (ruled out). Left out for want of room: hauler (no hauler model yet; it can take the radar's place), temp_oil, vhf, autopilot"
   },
   {
     "class": "7_sportfisher",
-    "title": "Sport fishers and motor yacht 84 (twin diesels, flybridge)",
-    "dash": [
+    "title": "Sport fishers and motor yacht 84 (twin diesels)",
+    "band": [
       "cap",
       "switches",
       "tach_twin",
-      "temp_oil",
       "sounder",
+      "radar",
       "*wheel",
       "compass",
       "plotter",
@@ -162,75 +139,57 @@
       "twin_levers",
       "cap"
     ],
-    "overhead_proposal": [
-      "radar",
-      "autopilot",
-      "vhf"
-    ],
-    "dash_width": 1080,
-    "dash_pieces": 11,
+    "band_width": 1128,
+    "band_pieces": 11,
     "fits_band": true,
-    "overhead_width": 336,
-    "note": "twin diesels and split tanks"
+    "note": "wheelhouse (the lower helm), black card; twin diesels and split tanks. Left out: temp_oil, vhf, autopilot"
   },
   {
     "class": "8_dragger",
     "title": "Draggers and stern trawlers (wheelhouse)",
-    "dash": [
+    "band": [
       "cap",
-      "switches",
-      "warn_lamps",
       "tach",
-      "temp_oil",
       "sounder",
+      "radar",
+      "paper_chart",
       "*wheel",
-      "compass_white",
+      "compass",
       "winch",
+      "fuel",
       "*drive",
       "cap"
     ],
-    "overhead_proposal": [
-      "radar",
-      "paper_chart",
-      "autopilot",
-      "vhf"
-    ],
-    "dash_width": 1096,
-    "dash_pieces": 11,
+    "band_width": 1168,
+    "band_pieces": 11,
     "fits_band": true,
-    "overhead_width": 448,
-    "note": "the winch control for the warps; the chart on the overhead shelf"
+    "note": "wheelhouse, black card; the winch control for the warps and the paper chart. Left out: switches, warn_lamps, temp_oil, vhf, autopilot"
   },
   {
     "class": "9_ship",
     "title": "Ships (coastal packet, tanker, expedition yacht 120: the bridge)",
-    "dash": [
+    "band": [
       "cap",
       "warn_lamps",
-      "temp_oil",
       "sounder",
       "radar",
+      "vhf",
       "*wheel",
-      "compass_white",
+      "compass",
       "plotter",
       "autopilot",
       "telegraph",
       "cap"
     ],
-    "overhead_proposal": [
-      "vhf",
-      "tanks"
-    ],
-    "dash_width": 1072,
-    "dash_pieces": 11,
+    "band_width": 1120,
+    "band_pieces": 11,
     "fits_band": true,
-    "overhead_width": 176,
-    "note": "the engine order telegraph in place of a lever"
+    "note": "bridge, black card; the engine order telegraph in place of a lever. Left out: temp_oil, tanks"
   },
   {
     "class": "10_sloop",
     "title": "Sloops (sloop 30, sloop 88)",
-    "dash": [
+    "band": [
       "cap",
       "switches",
       "sounder",
@@ -238,16 +197,14 @@
       "wind_speed",
       "*wind",
       "*wheel",
-      "compass",
+      "compass_white",
       "autopilot",
       "vhf",
       "cap"
     ],
-    "overhead_proposal": [],
-    "dash_width": 1136,
-    "dash_pieces": 11,
+    "band_width": 1136,
+    "band_pieces": 11,
     "fits_band": true,
-    "overhead_width": 0,
-    "note": "sail: the wind dial (existing), wind speed and the speed log lead; the auxiliary engine is not drawn here"
+    "note": "open cockpit, white card; sail: the redrawn wind dial, wind speed and the speed log lead; the auxiliary engine is not drawn here"
   }
 ]
