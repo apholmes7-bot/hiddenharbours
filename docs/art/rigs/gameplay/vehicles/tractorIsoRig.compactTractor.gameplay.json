@@ -3,7 +3,7 @@
   "exportSymbol": "TractorIso",
   "variant": "compactTractor",
   "schema": "hidden-harbours-gameplay/compactTractor/v1",
-  "derivedFromRigSha256": "9c3d4ef77589fb965aede7974caa21d6d4f3d56ae4e80190463a21243faefeaf",
+  "derivedFromRigSha256": "b695b27d55a3913ee0de8b69c48794d0f734a33aebcd625bcc57ec95e843812d",
   "kind": "road_vehicle",
   "label": "Compact Tractor",
   "generated": "measured on Node from the rig's own G, build() and anchors(); every number traces to a literal named under provenance",
@@ -29,7 +29,7 @@
     "wheelbase_m": 1.8,
     "wheels": 4,
     "collider_bbox": {
-      "x": [-0.78, 0.78],
+      "x": [-0.81, 0.81],
       "y": [-1.5, 1.53],
       "z": [0, 2.02],
       "_note": "Node bounds at rest with forks=0: x over the rear hubs, y drawbar end to the fork mount uprights, z ground to the roll bar. The forks are NOT in this box; their own box is FORKS.bbox_lowered."
@@ -107,10 +107,10 @@
     "night_swap": "headlamp lenses paint head by day and glow at night; the mesh carries the day pass"
   },
   "INTERACT": [
-    { "id": "drive", "action": "enter_drive", "at": "driver_seat", "anchor": "step", "reach_point": [-1.29, 0, 0], "visible_facings": ["NE", "E", "SE"] }
+    { "id": "drive", "action": "enter_drive", "at": "driver_seat", "anchor": "step", "reach_point": [-1.32, 0, 0], "visible_facings": ["NE", "E", "SE"] }
   ],
   "_interact_notes": {
-    "reach_point": "a ground-level standing spot beside the step: x is the measured half-width over the hubs (0.78) plus 0.51 m, the fleet's door offset; y is the step's centre. Not validated against terrain."
+    "reach_point": "a ground-level standing spot beside the step: x is the measured half-width over the hubs (0.81) plus 0.51 m, the fleet's door offset; y is the step's centre. Not validated against terrain."
   },
   "_excluded": {
     "cab": "there is none; the driver is in the open and is drawn on the seat.",

@@ -267,7 +267,9 @@
     const P=(x,deg,r)=>[x, yc+r*Math.cos(deg*DEG), zc+r*Math.sin(deg*DEG)];
     const x0=Math.min(sx*f.x0,sx*f.x1), x1=Math.max(sx*f.x0,sx*f.x1);
     for(let i=0;i<f.seg;i++){
-      const aa=f.a0+(f.a1-f.a0)*i/f.seg, ab=f.a0+(f.a1-f.a0)*(i+1)/f.seg;
+      // each segment runs 0.6 deg past its neighbours (not at the arc's ends), so the band and the lip
+      // OVERLAP at every joint rather than share an edge the raster can crack along
+      const ov=0.6, aa=f.a0+(f.a1-f.a0)*i/f.seg-(i>0?ov:0), ab=f.a0+(f.a1-f.a0)*(i+1)/f.seg+(i<f.seg-1?ov:0);
       // the top band, wound outward (away from the axle)
       quad(out, P(x0,ab,f.r),P(x1,ab,f.r),P(x1,aa,f.r),P(x0,aa,f.r), 'paint', sx>0?0.20:0.05);
       // its underside, inset 2 cm, so nothing reads through the band from below
@@ -347,9 +349,10 @@
         quad(out, P(x0,t1,r0),P(x0,t0,r0),P(x0,t0,r1),P(x0,t1,r1), 'rubber', -0.3);          // -x end
       }
     }
-    // cream rim, a centre disc and the hub with six studs; all of it turns with roll
-    const xf=xc+sxOut*(w/2-0.02);
-    tube(out,[xc+sxOut*(w/2-0.06),yc,r],[xf,yc,r], 0.35, 16, 'trim', 0.25, true, ph);
+    // cream rim, a centre disc and the hub with six studs; all of it turns with roll. The rim face stands
+    // 6 mm PROUD of the carcass's side (as the front rims do), or the tyre's end cap hides it
+    const xf=xc+sxOut*(w/2+0.006);
+    tube(out,[xc+sxOut*(w/2-0.04),yc,r],[xf,yc,r], 0.35, 16, 'trim', 0.25, true, ph);
     tube(out,[xf,yc,r],[xf+sxOut*0.012,yc,r], 0.16, 12, 'trim', 0.35, true, ph);
     tube(out,[xf,yc,r],[xf+sxOut*0.05,yc,r], 0.07, 10, 'iron', 0.1, true, ph);
     for(let k=0;k<6;k++){ const th=ph+k*Math.PI/3, py=yc+Math.cos(th)*0.11, pz=r+Math.sin(th)*0.11;
