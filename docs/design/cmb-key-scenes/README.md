@@ -144,7 +144,7 @@ tones, the same three-quarter view) before a row uses it; Group A does that chec
 | Mailboxes, hedges, stone walls, picket fences, gate piers | `Art/Sprites/NineMileCreek/Shore`, `Art/Sprites/Yard` |
 | Dock cart, flagpole | `Art/Sprites/Wharf/Decor` (the flagpole has speckle: Group A draws it new) |
 | Street lamps, a beacon | `Art/Sprites/Utility` |
-| Sandstone ledges | `docs/art/rigs/rock-px-kit` |
+| Sandstone ledges | `docs/art/rigs/rock-px-kit` (its sandstone sheets have scattered single pixels: Group D draws the point's ledges new) |
 | Roads and lanes | `docs/art/rigs/road-path-kit-v4` (the kit Nine Mile Creek's roads use) |
 
 Not found anywhere: a golf cart, a flag in its cup, tee markers, a ball washer, a lifeguard chair. Those are drawn new.
@@ -269,6 +269,26 @@ The clubhouse's and the course's pictures are baked: [`docs/art/rigs/cmb-course-
 The rough and the fairway are left to the ground paint, so there are no edge pieces. The clubhouse has its night picture,
 glass only. The name board and both faces of the gate sign carry the club's name, CUMBERLAND LINKS, given on 2026-12-05. The
 records stay unplaced.
+
+## 7d. Group D, the beach and the point: drawn (2026-12-05)
+
+The north beach's pictures and the marina point's rock are baked: [`docs/art/rigs/cmb-shore-kit/`](../../art/rigs/cmb-shore-kit/README.md).
+- **The canteen**, 6 × 4 m, white clapboard under a gable roof. Its front has the serving hatch with a sliding window, a
+  counter, two shutters folded back, and the CANTEEN board over the hatch with two goosenecks.
+- **The change huts**, 4 × 3 m each. One has two cubicles and a toilet. The other has two cubicles and a cold shower
+  outside, with a duckboard. Each door has a frosted light over it.
+- The canteen and the huts face east in the records (facing 6). This camera never shows an east wall, so they are drawn
+  facing the camera, each square on its record's footprint, and the rows keep facing 6.
+- **The stairs down the bank** follow the bank's own profile from the plan's height texture: a boardwalk, a flight, a
+  landing, then a flight to the sand.
+- **On the sand:** the lifeguard chair, beach umbrellas and towels (each in two colourways), the snow fence on the crest,
+  and the swimming line, roped float to float.
+- **The point:** three shapes of red sandstone ledge, drawn new because the shore rock kit's sheets have scattered pixels,
+  and the three 20 m runs of the red bank's rough face (question 6).
+
+The north beach's grassed bank is left to the ground paint. The canteen and the huts have night pictures, glass only. The
+point's bank rows stand where the plan's ground has no south-facing bank (the point is a ridge running south), so placing
+them waits on the regrade question 6 names. The records stay unplaced.
 
 ## 8. Not this lane's
 

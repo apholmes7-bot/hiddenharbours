@@ -3967,7 +3967,7 @@ MonoBehaviour:
   - Id: rock.cmb_point_ledge_1
     Kind: rock
     Owner: CMB3
-    Kit: 'shore rock kit (docs/art/rigs/rock-px-kit), sandstone'
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: ledge
     State: 
     At: {x: 293.74, y: -133.87}
@@ -3993,17 +3993,15 @@ MonoBehaviour:
     - Key: cmb.artGroup
       Value: '"D"'
     - Key: cmb.status
-      Value: '"reuse"'
+      Value: '"missing"'
     - Key: cmb.source
       Value: '"coast.cmb_marina_point (plan.json coast.sections)"'
-    - Key: cmb.reuse
-      Value: '"rock-px-kit sandstone ledges (look-rule check owed)"'
     - Key: cmb.ownerScene
       Value: '"keyscene.cmb_marina"'
   - Id: rock.cmb_point_ledge_2
     Kind: rock
     Owner: CMB3
-    Kit: 'shore rock kit (docs/art/rigs/rock-px-kit), sandstone'
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: ledge
     State: 
     At: {x: 305.7, y: -138.27}
@@ -4029,17 +4027,15 @@ MonoBehaviour:
     - Key: cmb.artGroup
       Value: '"D"'
     - Key: cmb.status
-      Value: '"reuse"'
+      Value: '"missing"'
     - Key: cmb.source
       Value: '"coast.cmb_marina_point (plan.json coast.sections)"'
-    - Key: cmb.reuse
-      Value: '"rock-px-kit sandstone ledges (look-rule check owed)"'
     - Key: cmb.ownerScene
       Value: '"keyscene.cmb_marina"'
   - Id: rock.cmb_point_ledge_3
     Kind: rock
     Owner: CMB3
-    Kit: 'shore rock kit (docs/art/rigs/rock-px-kit), sandstone'
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: ledge
     State: 
     At: {x: 318.23, y: -141}
@@ -4065,17 +4061,15 @@ MonoBehaviour:
     - Key: cmb.artGroup
       Value: '"D"'
     - Key: cmb.status
-      Value: '"reuse"'
+      Value: '"missing"'
     - Key: cmb.source
       Value: '"coast.cmb_marina_point (plan.json coast.sections)"'
-    - Key: cmb.reuse
-      Value: '"rock-px-kit sandstone ledges (look-rule check owed)"'
     - Key: cmb.ownerScene
       Value: '"keyscene.cmb_marina"'
   - Id: rock.cmb_point_ledge_4
     Kind: rock
     Owner: CMB3
-    Kit: 'shore rock kit (docs/art/rigs/rock-px-kit), sandstone'
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: ledge
     State: 
     At: {x: 331.07, y: -141}
@@ -4101,17 +4095,15 @@ MonoBehaviour:
     - Key: cmb.artGroup
       Value: '"D"'
     - Key: cmb.status
-      Value: '"reuse"'
+      Value: '"missing"'
     - Key: cmb.source
       Value: '"coast.cmb_marina_point (plan.json coast.sections)"'
-    - Key: cmb.reuse
-      Value: '"rock-px-kit sandstone ledges (look-rule check owed)"'
     - Key: cmb.ownerScene
       Value: '"keyscene.cmb_marina"'
   - Id: rock.cmb_point_ledge_5
     Kind: rock
     Owner: CMB3
-    Kit: 'shore rock kit (docs/art/rigs/rock-px-kit), sandstone'
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: ledge
     State: 
     At: {x: 343.73, y: -139.34}
@@ -4137,17 +4129,15 @@ MonoBehaviour:
     - Key: cmb.artGroup
       Value: '"D"'
     - Key: cmb.status
-      Value: '"reuse"'
+      Value: '"missing"'
     - Key: cmb.source
       Value: '"coast.cmb_marina_point (plan.json coast.sections)"'
-    - Key: cmb.reuse
-      Value: '"rock-px-kit sandstone ledges (look-rule check owed)"'
     - Key: cmb.ownerScene
       Value: '"keyscene.cmb_marina"'
   - Id: structure.cmb_point_bank_1
     Kind: setPiece
     Owner: CMB1
-    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: bankFace
     State: 
     At: {x: 300, y: -131}
@@ -4185,7 +4175,7 @@ MonoBehaviour:
   - Id: structure.cmb_point_bank_2
     Kind: setPiece
     Owner: CMB1
-    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: bankFace
     State: 
     At: {x: 322, y: -134}
@@ -4223,7 +4213,7 @@ MonoBehaviour:
   - Id: structure.cmb_point_bank_3
     Kind: setPiece
     Owner: CMB1
-    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: bankFace
     State: 
     At: {x: 344, y: -131}

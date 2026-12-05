@@ -50,7 +50,7 @@
   {
    "id": "keyscene.cmb_marina",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_cmb_marina.asset",
-   "sha256Lf": "ba88a7468c3a6d52b2da9412d42c77311563e1fa90989f97d306f50cc6d01bd0",
+   "sha256Lf": "4c9c9399f83af43590bb4a42205826987cc963bfad7253a0efd2dc004894ada6",
    "placed": false,
    "rows": 112
   },
@@ -1225,56 +1225,56 @@
    "scene": "keyscene.cmb_marina",
    "piece": "ledge",
    "group": "D",
-   "drawnBy": "reused: rock-px-kit sandstone ledges (look-rule check owed)"
+   "drawnBy": "CmbShore (docs/art/rigs/cmb-shore-kit, Group D)"
   },
   {
    "id": "rock.cmb_point_ledge_2",
    "scene": "keyscene.cmb_marina",
    "piece": "ledge",
    "group": "D",
-   "drawnBy": "reused: rock-px-kit sandstone ledges (look-rule check owed)"
+   "drawnBy": "CmbShore (docs/art/rigs/cmb-shore-kit, Group D)"
   },
   {
    "id": "rock.cmb_point_ledge_3",
    "scene": "keyscene.cmb_marina",
    "piece": "ledge",
    "group": "D",
-   "drawnBy": "reused: rock-px-kit sandstone ledges (look-rule check owed)"
+   "drawnBy": "CmbShore (docs/art/rigs/cmb-shore-kit, Group D)"
   },
   {
    "id": "rock.cmb_point_ledge_4",
    "scene": "keyscene.cmb_marina",
    "piece": "ledge",
    "group": "D",
-   "drawnBy": "reused: rock-px-kit sandstone ledges (look-rule check owed)"
+   "drawnBy": "CmbShore (docs/art/rigs/cmb-shore-kit, Group D)"
   },
   {
    "id": "rock.cmb_point_ledge_5",
    "scene": "keyscene.cmb_marina",
    "piece": "ledge",
    "group": "D",
-   "drawnBy": "reused: rock-px-kit sandstone ledges (look-rule check owed)"
+   "drawnBy": "CmbShore (docs/art/rigs/cmb-shore-kit, Group D)"
   },
   {
    "id": "structure.cmb_point_bank_1",
    "scene": "keyscene.cmb_marina",
    "piece": "bankFace",
    "group": "D",
-   "drawnBy": "CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)"
+   "drawnBy": "CmbShore (docs/art/rigs/cmb-shore-kit, Group D)"
   },
   {
    "id": "structure.cmb_point_bank_2",
    "scene": "keyscene.cmb_marina",
    "piece": "bankFace",
    "group": "D",
-   "drawnBy": "CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)"
+   "drawnBy": "CmbShore (docs/art/rigs/cmb-shore-kit, Group D)"
   },
   {
    "id": "structure.cmb_point_bank_3",
    "scene": "keyscene.cmb_marina",
    "piece": "bankFace",
    "group": "D",
-   "drawnBy": "CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)"
+   "drawnBy": "CmbShore (docs/art/rigs/cmb-shore-kit, Group D)"
   },
   {
    "id": "boat.cmb_hauled_1",
