@@ -4,6 +4,7 @@
      node docs/art/rigs/nmc-trades-kit/contact-sheet.cjs [outDir]      default outDir: docs/art/proofs/nmc-trades
    Writes, per kit (dealer, industrial, gym):
      <kit>-1x.png   every sprite at 1x: the reference buildings, the kit's building (exterior, cutaway), every piece's whole sheet
+     (a lit sign's glow sheet beside its day sheet, and the vehicle reference pictures, which do not ship as sprites)
      <kit>-4x.png   the same buildings and each piece's dir-3 cell (three-quarter; a one-cell piece its dir 4), 4x nearest-neighbour (one sprite pixel = 4 x 4 screen pixels)
    No night sheet: the night picture is warm window glass only, made by the shared warm-glass pass, and every lamp is the
    game's own SceneLight, listed with its position in each sidecar. Painting lamp glow here would show what does not ship.
@@ -75,8 +76,11 @@ function kitTiles(kit, four) {
   for (const b of kit.buildings) for (const kind of ['exterior', 'cutaway']) bt.push({ img: readPng(path.join(BLD, b.name + '_' + kind + '.png')), label: b.name + ' ' + kind });
   const contract = JSON.parse(fs.readFileSync(path.join(SPR, kit.folder, kit.contract), 'utf8')), pt = [];
   for (const p of contract.pieces) { const sheet = readPng(path.join(SPR, kit.folder, p.sheet + '.png')), label = p.id.replace(/^(prop|structure)\.nmc_/, '') + (p.variant ? ' ' + p.variant : '');
-    if (!four) pt.push({ img: sheet, label: label + ' (' + p.cells + ' CELLS)' });
+    const glow = p.glowSheet ? readPng(path.join(SPR, kit.folder, p.glowSheet + '.png')) : null;
+    if (!four) { pt.push({ img: sheet, label: label + ' (' + p.cells + ' CELLS)' }); if (glow) pt.push({ img: glow, label: label + ' GLOW SHEET (SAME CELLS)' }); }
     else { const f = p.frames.find(q => q.rigDir === 3) || p.frames[0], i = f.cell, col = i % p.cols, row = Math.floor(i / p.cols); pt.push({ img: trim(sub(sheet, col * p.cellW, row * p.cellH, p.cellW, p.cellH)), label: label + (p.cells > 1 ? ' DIR 3' : ' DIR 4') }); } }
+  for (const e of kit.references || []) { const n = e[0] + (e[1] ? '_' + e[1] : ''), f = path.join(ROOT, 'docs/art/proofs/nmc-trades/vehicles', n + '.png');
+    if (fs.existsSync(f)) pt.push({ img: readPng(f), label: n.replace(/^industrial/, '') + ' REFERENCE ONLY: SIDE, FRONT, 3/4' }); }
   return { bt, pt };
 }
 

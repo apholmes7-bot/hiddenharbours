@@ -26,8 +26,9 @@ const KITS = [
     pieces: [['dealerLot'], ['dealerPoleSign'], ['dealerLotLight'], ['dealerLotString'], ['dealerSalesDesk'], ['dealerKeyBoard'], ['dealerBrochureRack']] },
   { global: 'NmcIndustrialYard', file: 'nmcIndustrialYard.js', folder: 'IndustrialYard', contract: 'nmcIndustrialYard.contract.json',
     buildings: [{ key: 'industrialShed', name: 'NmcIndustrialShed', door: 'door' }],
-    pieces: [['industrialLift'], ['industrialPartsRack'], ['industrialTyreStack'], ['industrialFuelTank'], ['industrialFenceRun'], ['industrialFenceGate'],
-      ['industrialForklift'], ['industrialTractor'], ['industrialLoaderTractor', 'bucket', { tool: 'bucket' }], ['industrialLoaderTractor', 'forks', { tool: 'forks' }]] },
+    pieces: [['industrialLift'], ['industrialPartsRack'], ['industrialTyreStack'], ['industrialFuelTank'], ['industrialFenceRun'], ['industrialFenceGate']],
+    // vehicles are reference pictures and dimensions only (the 12-05 vehicle ruling): never written into Assets/
+    references: [['industrialForklift'], ['industrialTractor'], ['industrialLoaderTractor', 'bucket', { tool: 'bucket' }], ['industrialLoaderTractor', 'forks', { tool: 'forks' }]] },
   { global: 'NmcGym', file: 'nmcGym.js', folder: 'Gym', contract: 'nmcGym.contract.json',
     buildings: [{ key: 'gymHall', name: 'NmcGymHall', door: 'door' }],
     pieces: [['gymDumbbellRack'], ['gymBarbell'], ['gymPlateTree'], ['gymBench'], ['gymBenchPress'], ['gymSquatRack'], ['gymRowingMachine'], ['gymExerciseBike'],
@@ -115,13 +116,46 @@ function bakePiece(ctx, kit, entry, outDir, metas) {
   const file = path.join(outDir, sheet + '.png'); fs.writeFileSync(file, png(sheetW, sheetH, rgba));
   if (metas) fs.writeFileSync(file + '.meta', spriteMeta(readOr(file + '.meta'), sprites));
   console.log('WROTE ' + path.relative(ROOT, file) + ' ' + sheetW + 'x' + sheetH + ' (' + cols + 'x' + rows + ' of ' + cellW + 'x' + cellH + ')');
+  // a lit sign's GLOW SHEET: the same size, cells, rects and pivots as the day sheet, transparent except the sign's glowing
+  // faces in one flat bright colour each (no halo, no falloff: the game adds bloom and the cast light)
+  const lit = (NF.anchors(key, cells[0].rigDir, opts || {}).litSigns) || [];
+  if (lit.length) {
+    const g = new Uint8ClampedArray(sheetW * sheetH * 4), col = new Map();
+    for (const L of lit) for (const t of L.faces) col.set(t, L.glowColours[0].match(/[0-9a-f]{2}/gi).map(h => parseInt(h, 16)));
+    frames.forEach((f, i) => { const fr = f.r.frame, gb = fr.gb, T = fr.mdl.TAGS, F = fr.mdl.faces, nat = new Uint8ClampedArray(f.r.w * f.r.h * 4);
+      for (let j = 0; j < f.r.w * f.r.h; j++) { if (!gb.a[j]) continue; const c = col.get(T[F[gb.fid[j]].ti]); if (!c) continue; nat[j * 4] = c[0]; nat[j * 4 + 1] = c[1]; nat[j * 4 + 2] = c[2]; nat[j * 4 + 3] = 255; }
+      blit(g, sheetW, nat, f.r.w, f.k.x, f.k.y, f.k.w, f.k.h, (i % cols) * cellW, Math.floor(i / cols) * cellH); });
+    const gname = sheet + '_glow', gfile = path.join(outDir, gname + '.png'); fs.writeFileSync(gfile, png(sheetW, sheetH, g));
+    if (metas) fs.writeFileSync(gfile + '.meta', spriteMeta(readOr(gfile + '.meta'), sprites.map(q => Object.assign({}, q, { name: q.name.replace(sheet, gname) }))));
+    out.glowSheet = gname; out.litSigns = lit.map(L => Object.assign({ glowSheet: gname }, L));
+    console.log('WROTE ' + path.relative(ROOT, gfile) + ' (glow: ' + lit.map(L => L.id).join(', ') + ')');
+  }
   return out;
+}
+
+// ---- a vehicle REFERENCE: a side, a front and a three-quarter picture (cropped, 1x) and its dimensions file. Not a sprite.
+function bakeReference(ctx, kit, entry, picDir, dataDir) {
+  const NF = ctx.NmcFishPlant, [key, variant, opts] = entry, P = NF.PIECES[key], R = P.reference, sky = ctx.WeatherSky.at(SKY), name = key + (variant ? '_' + variant : '');
+  if (!R) throw new Error(key + ': a reference entry needs a reference block');
+  const views = [['side', 2], ['front', 4], ['three-quarter', 3]].map(([v, d]) => { const r = ctx.NmcTradeLight.render(NF, key, d, Object.assign({ sky, lit: 0 }, opts || {})), k = crop(r);
+    const img = new Uint8ClampedArray(k.w * k.h * 4); blit(img, k.w, r.rgba, r.w, k.x, k.y, k.w, k.h, 0, 0); return { v, d, w: k.w, h: k.h, img }; });
+  const gap = 8, W = views.reduce((a, q) => a + q.w, 0) + gap * 2, H = Math.max(...views.map(q => q.h)), rgba = new Uint8ClampedArray(W * H * 4); let x = 0;
+  for (const q of views) { blit(rgba, W, q.img, q.w, 0, 0, q.w, q.h, x, H - q.h); x += q.w + gap; }
+  const pic = path.join(picDir, name + '.png'); fs.writeFileSync(pic, png(W, H, rgba));
+  const g = NF.gameplay(key, opts), b = g.bounds, r2 = (v) => +v.toFixed(2);
+  const data = Object.assign({ schema: 'hidden-harbours/vehicle-reference@1', id: R.id + (variant ? '_' + variant : ''), kit: 'nmc-trades-kit/' + kit.file, source: key, variant: variant || null,
+    note: 'reference only: the game\u2019s vehicle is a mesh from the vehicle rigs (the 12-05 vehicle ruling); these are the sizes and looks to build it to',
+    lengthM: r2(b.y[1] - b.y[0]), widthM: r2(b.x[1] - b.x[0]), heightM: r2(b.z[1]) }, R, { id: R.id + (variant ? '_' + variant : '') },
+    { picture: path.relative(ROOT, pic).split(path.sep).join('/'), views: views.map(q => ({ view: q.v, rigDir: q.d })), parkedFrame: 'metres from the 48 x 36 m yard envelope\u2019s centre, +y toward the road (south)' });
+  const df = path.join(dataDir, name + '.vehicle.json'); fs.writeFileSync(df, JSON.stringify(data, null, 1) + '\n');
+  console.log('WROTE ' + path.relative(ROOT, pic) + ' and ' + path.relative(ROOT, df));
+  return data;
 }
 
 function bakeBuilding(ctx, b, outDir, metas) {
   const NF = ctx.NmcFishPlant, sky = ctx.WeatherSky.at(SKY), P = NF.PIECES[b.key], fp = NF.footprint(b.key)[0], SE = Math.sin(40 * Math.PI / 180);
   const ys = fp.map(p => p[1]), depth = Math.max(...ys) - Math.min(...ys), xs = fp.map(p => p[0]), width = Math.max(...xs) - Math.min(...xs);
-  const side = { schema: 'nmc-building-art@1', building: b.name, id: P.id, kit: 'nmc-trades-kit/' + b.kitFile + ' ' + b.kitVersion, lightPass: 'nmc-trades-kit/tradeLight.js ' + ctx.NmcTradeLight.VERSION, bakeSky: SKY, ppu: NF.PPU, dir: 4,
+  const side = { schema: 'nmc-building-art@1', building: b.name, id: P.id, era: b.era, kit: 'nmc-trades-kit/' + b.kitFile + ' ' + b.kitVersion, lightPass: 'nmc-trades-kit/tradeLight.js ' + ctx.NmcTradeLight.VERSION, bakeSky: SKY, ppu: NF.PPU, dir: 4,
     footprintMetres: { acrossScreen: width, deep: depth }, frame: 'local x = -(screen right), local y = toward the camera at dir 4; 1 m of local y draws sin 40 = ' + r3(SE) + ' units down the screen',
     sortPivotYOffsetUnits: r3(-Math.max(...ys) * SE), sortNote: 'YSortSprite.SortPivotYOffset on the Shell: the front wall’s foot, as the greybox shells sort', sprites: {} };
   for (const [kind, opts] of [['exterior', {}], ['cutaway', { cutaway: true }]]) {
@@ -130,7 +164,7 @@ function bakeBuilding(ctx, b, outDir, metas) {
     const pvx = r.px / r.w, pvy = (r.h - r.py) / r.h, a = NF.anchors(b.key, 4, opts);
     side.sprites[kind] = { file: name + '.png', sprite: name, w: r.w, h: r.h, pivotPx: [r.px, r.py], pivotUnity: [r3(pvx), r3(pvy)], worldUnits: [r3(r.w / NF.PPU), r3(r.h / NF.PPU)],
       doorPx: a.px && a.px[b.door], words: (a.words || []).map(w => ({ id: w.id, cornersPx: w.cornersPx })),
-      lightsPx: (a.lights || []).map(l => ({ id: l.id, atPx: l.atPx, heightM: r3(l.at[2]), castsShadows: l.castsShadows !== false, kind: l.kind })) };
+      lightsPx: (a.lights || []).map(l => ({ id: l.id, atPx: l.atPx, heightM: r3(l.at[2]), castsShadows: l.castsShadows !== false, fitting: l.fitting, kind: l.kind, colour: l.colour })) };
     if (metas) fs.writeFileSync(file + '.meta', spriteMeta(readOr(file + '.meta'), [{ name, x: 0, y: 0, w: r.w, h: r.h, pvx, pvy }]));
     console.log('WROTE ' + path.relative(ROOT, file) + ' ' + r.w + 'x' + r.h + ' pivot ' + r.px + ',' + r.py);
   }
@@ -140,7 +174,7 @@ function bakeBuilding(ctx, b, outDir, metas) {
   return side;
 }
 
-function gameplay(ctx, key, opts) { const g = ctx.NmcFishPlant.gameplay(key, opts); g.generatedBy = 'nmc-trades-kit via NmcFishPlant ' + ctx.NmcFishPlant.VERSION; return g; }
+function gameplay(ctx, key, opts, era) { const g = ctx.NmcFishPlant.gameplay(key, opts); g.generatedBy = 'nmc-trades-kit via NmcFishPlant ' + ctx.NmcFishPlant.VERSION; if (era) g.era = era; return g; }
 
 if (require.main === module) {
   const scratch = process.argv[2] ? path.resolve(process.argv[2]) : null, metas = !scratch, ctx = load(), t0 = Date.now();
@@ -150,17 +184,19 @@ if (require.main === module) {
     const gdir = scratch ? path.join(scratch, 'gameplay') : path.join(HERE, 'gameplay');
     for (const d of [bdir, pdir, gdir]) fs.mkdirSync(d, { recursive: true });
     if (metas && !fs.existsSync(pdir + '.meta')) fs.writeFileSync(pdir + '.meta', folderMeta());
-    for (const b of kit.buildings) { bakeBuilding(ctx, Object.assign({ kitFile: kit.file, kitVersion: K.VERSION }, b), bdir, metas);
-      fs.writeFileSync(path.join(gdir, b.key + '.gameplay.json'), JSON.stringify(gameplay(ctx, b.key), null, 1) + '\n'); }
+    for (const b of kit.buildings) { bakeBuilding(ctx, Object.assign({ kitFile: kit.file, kitVersion: K.VERSION, era: K.ERA }, b), bdir, metas);
+      fs.writeFileSync(path.join(gdir, b.key + '.gameplay.json'), JSON.stringify(gameplay(ctx, b.key, undefined, K.ERA), null, 1) + '\n'); }
     const contract = { schema: 'hidden-harbours/nmc-trades-contract@1', kit: 'nmc-trades-kit/' + kit.file, kitVersion: K.VERSION, partsVersion: ctx.NmcTradeParts.VERSION, lightPassVersion: ctx.NmcTradeLight.VERSION,
-      importSizeCap: CAP, facings: 8, pixelsPerMetre: 32, elevationDeg: 40, skyJson: JSON.stringify(SKY), bakedLit: 0, outline: false,
+      era: K.ERA, importSizeCap: CAP, facings: 8, pixelsPerMetre: 32, elevationDeg: 40, skyJson: JSON.stringify(SKY), bakedLit: 0, outline: false,
       cellOrder: 'cell i depicts rig dir (8 - i) % 8 (counter-clockwise), as nmcSetPieces.contract.json; a one-cell sheet is rig dir 4',
       pivotNote: 'pivotX/pivotY in cell pixels from the cell’s TOP-left; Unity wants (pivotX/cellW, (cellH - pivotY)/cellH)', pieces: [] };
     for (const e of kit.pieces) { contract.pieces.push(bakePiece(ctx, kit, e, pdir, metas));
-      const gk = e[0] + (e[1] ? '_' + e[1] : ''); fs.writeFileSync(path.join(gdir, gk + '.gameplay.json'), JSON.stringify(gameplay(ctx, e[0], e[2]), null, 1) + '\n'); }
+      const gk = e[0] + (e[1] ? '_' + e[1] : ''); fs.writeFileSync(path.join(gdir, gk + '.gameplay.json'), JSON.stringify(gameplay(ctx, e[0], e[2], K.ERA), null, 1) + '\n'); }
+    if (kit.references) { const vdir = scratch ? path.join(scratch, 'vehicles') : path.join(HERE, 'vehicles'), rdir = scratch ? path.join(scratch, 'vehicles') : path.join(ROOT, 'docs/art/proofs/nmc-trades/vehicles');
+      for (const d of [vdir, rdir]) fs.mkdirSync(d, { recursive: true }); for (const e of kit.references) bakeReference(ctx, kit, e, rdir, vdir); }
     const cf = path.join(pdir, kit.contract); fs.writeFileSync(cf, JSON.stringify(contract, null, 1) + '\n');
     if (metas) fs.writeFileSync(cf + '.meta', textMeta(readOr(cf + '.meta')));
   }
   console.log('DONE in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s' + (metas ? '' : ' (no metas: a scratch out dir)'));
 }
-module.exports = { load, png, crop, KITS, SKY, bakePiece, bakeBuilding };
+module.exports = { load, png, crop, KITS, SKY, bakePiece, bakeBuilding, bakeReference };
