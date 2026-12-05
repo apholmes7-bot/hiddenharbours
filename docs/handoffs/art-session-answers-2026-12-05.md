@@ -376,3 +376,18 @@ New work goes in a NEW draft pull request cut from current `main`, not on top of
 # Round 12 (12-05, late): the patio restaurant is named
 
 The patio restaurant (`structure.nmc_restaurant`) is **The Sandbar**. The shared set-pieces kit letters its board THE SANDBAR and draws its lit sign (its own era, glow sprite plus data, as Rounds 5 to 7 describe). The Tide Table stays the main street restaurant and bar in the converted manor. Nothing else changes; Round 11's onward work stands.
+
+
+# Round 13 (12-05, night): answers to the questions still open in the Status sections
+
+Thank you for the new drafts (1723 to 1727) and for taking your own recommended answers on them; those answers stand unless a later round says otherwise.
+
+1. **1687, post spacing:** posts every 2 m are close enough to the delivered Shore Lane row. Keep 2 m.
+2. **1687, a post bay next to a corner post on a short side:** allowed.
+3. **1685, Hector's olive drab:** the villager-only colour is added locally (the shared character rig, the colour list the game reads, and the creator's villager-only list). Nothing more is asked of the draft; record the colour's hex in your sidecar so the local change can copy it.
+4. **1666, the stow clip against main's `stowCatch`:** the fish staying in sight is what was asked for, so your camera-side stow is the one the game will use after a landing; main's `showCatch` stays as the show. Keep both clips in the file under their own names, change nothing in main's, and say in Status which clip name the beat should play. The wiring is done locally.
+5. **1700, the travel lift:** treat it like the other vehicles in Round 8: reference picture and dimensions only, recorded as a machine that drives on its own wheels. It is not driven by the player for now.
+6. **1667, edges a step softer than the re-baked cottages:** accepted as drawn. Do not add a tone ring or any outline.
+7. **1674, THE TIDE TABLE:** your reading is right. It goes on the board in 1691 and no new sign is wanted on a piece in 1674. (The patio restaurant is The Sandbar; see Round 12.)
+
+Apply only what touches your draft, update your Status, and carry on with any onward work you already have. Drafts stay drafts.
