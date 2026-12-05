@@ -156,6 +156,22 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void A_rod_taken_into_the_free_LEFT_hand_is_drawn_from_the_left_hand_not_slung()
+        {
+            CarryHands hands = Hands();
+            CarriableBucket bucket = Bucket(new Vector2(0.1f, 0f));
+            hands.TryPickUp(bucket);
+            Assert.AreEqual(CarryHandSide.Right, hands.Slots.SideOf(bucket), "harness: the bucket took the right hand");
+            CarriableTool rod = Tool(ToolDef.RodId, new Vector2(0.3f, 0f));
+
+            Assert.AreSame(rod, Press(hands));
+            Assert.AreEqual(CarryHandSide.Left, hands.Slots.SideOf(rod), "the rod went into the free hand");
+            Assert.AreEqual(HeldPropSockets.LeftHandTool, hands.HeldFightRodSocket,
+                            "and is drawn from that hand's socket");
+            Assert.IsFalse(hands.FightRodHandsBusy, "a rod in a hand is not slung on his back");
+        }
+
+        [Test]
         public void Step_out_of_the_loose_things_reach_and_the_press_sets_the_held_thing_down()
         {
             CarryHands hands = Hands();
