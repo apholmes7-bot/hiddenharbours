@@ -14,7 +14,7 @@ one piece, one id, one gameplay sidecar.
 
 | Path | What it is |
 |---|---|
-| `docs/art/rigs/nmc-fish-plant-kit/nmcFishPlant.js` | The plant kit, now **1.1.0** (was 1.0.0). Additions only: gooseneck lamps on the south board (3) and on the east gable board (2), rubber dock seals on the intake bays, leveller pits in the cut, dock levellers on the apron (`plantDock` option `levellers`, default on), flat light in the kit's own render (the shared light's `flatLight`, for this kit's pieces only), then despeckle (one- and two-pixel specks, and one-pixel teeth off an edge, which read as a dotted line). The sign frames are light painted trim and the goosenecks galvanised: no dark border round a board (owner ruling 12-05). Also a guard so a piece option named `lights` is never read as the lamp list. No id, export or anchor was removed or renamed. |
+| `docs/art/rigs/nmc-fish-plant-kit/nmcFishPlant.js` | The plant kit, now **1.1.0** (was 1.0.0). Additions only: gooseneck lamps on the south board (3) and on the east gable board (2), a small backlit box sign on the public door's porch roof with its glow (round 10), rubber dock seals on the intake bays, leveller pits in the cut, dock levellers on the apron (`plantDock` option `levellers`, default on), flat light in the kit's own render (the shared light's `flatLight`, for this kit's pieces only), then despeckle (one- and two-pixel specks, and one-pixel teeth off an edge, which read as a dotted line). The sign frames are light painted trim and the goosenecks galvanised: no dark border round a board (owner ruling 12-05). Also a guard so a piece option named `lights` is never read as the lamp list. No id, export or anchor was removed or renamed. |
 | `docs/art/rigs/nmc-fish-plant-kit/nmcFishPlantFitOut.js` | **New** companion kit (`NmcFishPlantFitOut` 1.0.0). It has 14 pieces, drawn through the plant kit's rasteriser, camera and ramps. Loaded after the plant kit, it installs itself. |
 | `docs/art/rigs/nmc-fish-plant-kit/gameplay/*.gameplay.json` | One sidecar a piece: the plant's 8 (re-pinned to the 1.1.0 rig) and the fit-out's 14 (new; they also carry the fit-out kit's hash). |
 | `docs/art/rigs/nmc-fish-plant-kit/sources.json` | Load order and LF hashes, now including the fit-out kit. |
@@ -22,13 +22,15 @@ one piece, one id, one gameplay sidecar.
 | `docs/art/rigs/nmc-fish-plant-kit/checks/write-sidecars.cjs` | Writes all 22 sidecars and `sources.json`. |
 | `docs/art/rigs/nmc-fish-plant-kit/checks/write-today.cjs` | **New.** Writes the bake options file for the editor's set-piece baker (below). |
 | `docs/art/rigs/nmc-fish-plant-kit/checks/render-fitout-review.cjs` | **New.** Writes review boards to `Evidence~/nmc-fish-plant-fitout`: the cutaway with every piece on its block, the pieces at 1x and 4x. Never commit the output. |
-| `docs/art/rigs/nmc-buildings-bake/bake.cjs` | The building bake. The plant's sprites come out of the kit's render lit flat and despeckled, with the lamp kinds, colours and era, and the sidecar records how many pixels that changed. The community hall's bake is byte-identical. |
+| `docs/art/rigs/nmc-buildings-bake/bake.cjs` | The building bake. The plant's sprites come out of the kit's render lit flat and despeckled, with the lamp kinds, colours and era, plus the lit sign's glow sprite and data, and the sidecar records how many pixels that changed. The community hall's bake is byte-identical. |
 | `Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcFishPlant_exterior.png`, `_cutaway.png` | Re-baked at 1.1.0. Same size, pivot, GUID and sprite id as before. |
-| `Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcFishPlant.json` | The building sidecar: adds the five sign-lamp anchors and the despeckle counts. |
+| `Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcFishPlant_exterior_signglow.png` (+ `.meta`) | **New.** The lit sign's glow sprite: same size, rect and pivot as the exterior, transparent except the backlit box's face and letters (section 1e). |
+| `Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcFishPlant.json` | The building sidecar: adds the five sign-lamp anchors, the despeckle counts, and the lit sign's data and glow sprite (`sprites.exterior.signs`, `signGlow`). |
 | `Assets/_Project/Art/Sprites/NineMileCreek/FishPlant/nmcFishPlant.today.json` (+ folder and file `.meta`) | **New.** The set pieces' bake options: 21 pieces and 3 variants. No sheet is baked yet. |
 
 All PNGs are Git LFS (`*.png` in `.gitattributes`). Import settings: PPU 32, point filter, no compression, no mipmaps.
-This change adds no new building sprite; the two re-baked ones keep their `.meta` files.
+This change adds one new building sprite, the lit sign's glow (`NmcFishPlant_exterior_signglow`, with a fresh `.meta`).
+The two re-baked ones keep their `.meta` files.
 
 ## 1. The building
 
@@ -48,6 +50,8 @@ What 1.1.0 changes in these pictures:
 - **The south board** (`words.nmc_fish_plant`) carries three gooseneck lamps on its top rail. They arch up off the frame
   and look down at the board, which is lettered NORTH SHORE PACKERS (see 1d).
 - **The east gable board** carries two gooseneck lamps. They are edge-on at dir 4.
+- **A small backlit box** stands on the front edge of the public door's porch roof, under the painted board. It reads
+  NORTH SHORE / PACKERS in red on its cream face. It is the plant's one lit sign (section 1e).
 - **The intake bays** have rubber dock seals. The cut shows each intake bay's leveller pit.
 - **The whole plant lights flat.** The kit's own pieces (plant and fit-out) turn on the shared light's flat mode
   (`flatLight`): each face takes one smoothed sun and sky tone, so a wall reads as flat stepped bands like its
@@ -84,7 +88,8 @@ props come from `SceneLight`s, through `LampShadowSystem`. Every lamp's position
   every other lamp is high-pressure sodium (orange, `#ff9330`). The two set pieces carry theirs too: the gate lamp
   (`light.gate`) and the yard light (`light.yard`) are both high-pressure sodium, era mid. The words entries carry the
   same era (`anchors.words[].era`, `sprites.exterior.words[].era`).
-- The south sign is a painted board under its goosenecks, not a lit sign, so it has no glow sprite.
+- The south board is a painted board under its goosenecks, not lit, so it has no glow. The plant's lit sign is the small
+  backlit box on the porch roof (section 1e).
 
 | Anchor | Kind | Drawn (x, y) | Ground (x, y) | Height | Preset | Lamp | Colour |
 |---|---|---|---|---|---|---|---|
@@ -108,6 +113,8 @@ The business is **North Shore Packers** (owner ruling 12-05):
 - `words.nmc_fish_plant`, the south board, is lettered NORTH SHORE PACKERS in the exterior picture. It uses the fuel stop
   rig's 5 x 7 sign font, one font pixel to one screen pixel, 113 x 7 px, navy on the board's one flat tone. The lettering
   goes in after the pixel pass and only where the board's own face shows, so the gooseneck lamps stay in front of it.
+- `words.nmc_fish_plant_box`, the backlit box on the porch roof, is lettered on two lines, NORTH SHORE / PACKERS, in the
+  same font (65 x 16 px), red `#894130` on the box's cream face. Its sidecar entry carries `lines` and `sign`.
 - `words.nmc_fish_plant_gable`, the east gable board, carries the name in data. It is edge-on at dir 4, so the picture
   cannot letter it.
 - `words.nmc_fish_plant_notice`, the delivery hours board by the door, stays blank for the game.
@@ -115,6 +122,29 @@ The business is **North Shore Packers** (owner ruling 12-05):
 
 Their text and corners in pixels are in the sidecar (`sprites.exterior.words`); where the letters sit is in
 `sprites.exterior.lettered`.
+
+### 1e. The lit sign: a small backlit box (owner ruling 12-05, round 10)
+
+The plant is mid era (a 1950s to 1970s fish plant), so it gets one modest lit sign and no neon: a small backlit box with
+fluorescent tubes behind a cream plastic face, 2.3 x 0.76 m, on the front edge of the public door's porch roof. By day it
+is drawn in the exterior like any board. At night the game shows its glow sprite and casts its light.
+
+- **Glow sprite:** `NmcFishPlant_exterior_signglow.png`, 1653 x 788, pivot (785, 471): the same size, rect and pivot as
+  `NmcFishPlant_exterior`. It is transparent except the box's face, 1,332 px: the face in `#fff6e0` and the letters in
+  `#e0402e`, both flat. There is no halo, no falloff and no light on the wall or the frame. The game adds the bloom and
+  the cast light.
+- **Import:** like the exterior (PPU 32, point filter, no compression, no mipmaps). Put it on a sprite renderer under
+  `Shell` at (0, 0, 0), sorted just above the shell sprite, and show it while the sign is lit. The glow material and the
+  on/off hook are the game's; nothing is wired here.
+- **Data:** in the building sidecar (`NmcFishPlant.json`, `sprites.exterior.signs`, and `signGlow` for the sprite) and in
+  the gameplay sidecar (`fishPlant.gameplay.json`, `anchors.signs`).
+
+| Sign | Kind | Era | Glow colours | Cast light | Radius | Strength | Lit | Drawn (x, y) | Ground (x, y) | Height |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `sign.nmc_fish_plant_box` | backlit box (fluorescent tubes) | mid | `#fff6e0` face, `#e0402e` letters | `#fff0d8` | 2.0 m | 0.45 | night (dusk to dawn) | 20.00, -7.37 | 20.00, -9.79 | 3.16 |
+
+Drawn, ground and height follow the lamp table (1c): units from the plant root at dir 4. Put the sign's cast light at the
+drawn point.
 
 ## 2. The set pieces
 
@@ -225,18 +255,20 @@ The staff room's kitchen fixtures come from the existing `Fixtures` set.
 
 Ran, in Node only. These are picture and data checks, not game tests:
 
-- **The kit's intake check passes (242 checks).** Command: `node docs/art/rigs/nmc-fish-plant-kit/checks/check-kit.cjs`.
+- **The kit's intake check passes (244 checks).** Command: `node docs/art/rigs/nmc-fish-plant-kit/checks/check-kit.cjs`.
   - Every plant and fit-out piece draws at its facings, renders byte-identically twice, and fits a sheet under 4096.
   - No piece draws a keyline by default, and every fit-out material is a plant kit ramp.
   - Every sidecar is the kit's own output.
   - The brief's footprint, rooms, doors, openings, truck stops and gate check as before.
+  - The lit sign: one sign, mid era, a backlit box with its data complete. Its glow covers only the box's face, in its
+    two flat colours, and the cutaway has none.
 - **`write-today.cjs` checks every baked facing's render against its gameplay cell**, the same comparison the editor's
   baker makes (`cellOk`).
 - **The community hall's exterior and cutaway re-bake byte-identical** to the committed files.
 
 Not run, because there is no editor here:
 
-- Unity import of the new PNG and metas
+- Unity import of the new PNGs and metas, including the glow sprite and how the game shows it
 - the C# kit entry, the editor bake, the slicer and the Def builder
 - any EditMode or PlayMode test, the content validator, and CI
 - a look in game by day or night: sorting against the player, the lamp lights at night, the warm-glass sprite on the

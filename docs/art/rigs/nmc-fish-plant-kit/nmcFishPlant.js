@@ -29,7 +29,8 @@
    The interior working pieces are the companion kit's (nmcFishPlantFitOut.js), drawn through this one. The owner's pixel law (no mixels,
    flat stepped tones, no dither) is in render: every piece of this kit carries pixelPass 'despeckle' (see despeckle), so any
    host that bakes through render gets it. relight reads o.lights as the lamp list only when it is an array (the gate's and
-   the yard light's option lights: true is not lamps). */
+   the yard light's option lights: true is not lamps). The plant's lit sign (round 10) is a small backlit box on the porch
+   roof: render returns its glow (face and letters in flat bright colour, transparent elsewhere) and anchors().signs its data. */
 (function (root) {
   'use strict';
   const VERSION = '1.1.0', PPU = 32, D2R = Math.PI / 180, SE = Math.sin(40 * D2R), CE = Math.cos(40 * D2R);
@@ -134,9 +135,19 @@
   function lampS(out, x, y, z, tag) { box(out, x - 0.16, x + 0.16, y, y + 0.24, z, z + 0.1, 'iron', tag + '.hood'); box(out, x - 0.1, x + 0.1, y + 0.04, y + 0.2, z - 0.12, z, 'lampW', tag + '.lens', { em: 'lamp' }); }
   // ---- THE NAME (owner ruling 12-05, round 4): the business is North Shore Packers. The south board and the east gable board
   // carry it; the notice board (delivery hours) and the gate board stay blank for the game. o.text overrides, '' blanks.
-  const WORDS = { 'words.nmc_fish_plant': 'NORTH SHORE PACKERS', 'words.nmc_fish_plant_gable': 'NORTH SHORE PACKERS' };
-  // ---- ERA AND LAMP KINDS (owner rulings 12-05, rounds 5 to 7): a 1950s to 1970s fish plant is 'mid' era, so its sign is
-  // a painted board and its lamps are sodium or fluorescent (no metal halide, no LED). Every lamp anchor carries its kind, a
+  const WORDS = { 'words.nmc_fish_plant': 'NORTH SHORE PACKERS', 'words.nmc_fish_plant_gable': 'NORTH SHORE PACKERS', 'words.nmc_fish_plant_box': 'NORTH SHORE PACKERS' };
+  // ---- THE LIT SIGN (owner ruling 12-05, round 10): the plant's own lit sign, mid era, so one small backlit box and no neon.
+  // It stands on the front edge of the public door's porch roof, under the painted board, and reads NORTH SHORE / PACKERS
+  // in the sign font, red on the cream plastic face. By day it is drawn like any board; at night the game shows its glow
+  // sprite (the face and letters in flat bright colour, nothing round them: the game adds the bloom and the cast light).
+  // Tubes behind the face are fluorescent, the plant's own kind; the cast light is the face's warm white.
+  const SIGNS = { 'sign.nmc_fish_plant_box': { words: 'words.nmc_fish_plant_box', kind: 'backlit box', ink: '#894130',
+    glow: { field: '#fff6e0', ink: '#e0402e' }, cast: { colour: '#fff0d8', radiusM: 2.0, strength: 0.45 }, tubes: 'fluorescent', when: 'night' } };
+  // two lines from one name: split at the space that keeps the longer line shortest (NORTH SHORE / PACKERS)
+  const twoLines = (t) => { const w = String(t).trim().split(/\s+/); if (w.length < 2) return [w.join(' ')]; let best = null;
+    for (let k = 1; k < w.length; k++) { const l = [w.slice(0, k).join(' '), w.slice(k).join(' ')], m = Math.max(l[0].length, l[1].length); if (!best || m < best.m) best = { l, m }; } return best.l; };
+  // ---- ERA AND LAMP KINDS (owner rulings 12-05, rounds 5 to 7): a 1950s to 1970s fish plant is 'mid' era, so its name is
+  // a painted board plus one small backlit box (round 10), and its lamps are sodium or fluorescent (no metal halide, no LED). Every lamp anchor carries its kind, a
   // hex colour for the game's light and the era, and every board its era; no lamp light is painted. Fluorescent tubes
   // under the dock canopy; high-pressure sodium for the door wall lamps, the gable flood, the gooseneck sign lamps, the
   // gate lamp and the yard light.
@@ -251,7 +262,7 @@
     pivotBrief: [-24, 0], bake: { facings: [4], note: 'one facing: the plant never turns, and eight would not fit a 4096 sheet' },
     build(o) {
       const out = [], { X0, X1, Y0, YM, Y1, ZE, ZR, YC, ZL, ZLT, BASE, CUT } = PL, cut = !!o.cutaway, open = o.doors === 'open';
-      const top = (z) => cut ? Math.min(z, CUT) : z, words = [], signLamps = [];
+      const top = (z) => cut ? Math.min(z, CUT) : z, words = [], signLamps = [], signs = [];
       // ---- the slab and the block upstand
       box(out, X0 - 0.06, X1 + 0.06, Y0 - 0.06, Y1 + 0.06, -0.3, 0.1, 'conc', 'foundation', { noTop: true });
       // ---- the main shed's walls: north, the clerestory strip over the lean-to, the two gables
@@ -283,6 +294,14 @@
       if (!cut) {
         // the public door's little porch roof, the lettering board over it (blank), the notice board beside it (blank)
         box(out, UX(-2.9), UX(-5.1), yS, yS + 1.25, 2.66, 2.74, 'red', 'porch.roof'); for (const u of [-3.0, -5.0]) stick(out, [UX(u), yS + 0.04, 2.0], [UX(u), yS + 1.15, 2.66], 0.06, 'iron', 'porch.bracket');
+        // 1.1.0 (round 10): the lit sign, a small backlit box standing on the porch roof's front edge: a light painted frame
+        // (no dark border) round a cream plastic face, the name on two lines (letter: one font pixel a pixel)
+        { const SG = SIGNS['sign.nmc_fish_plant_box'], yB = yS + 1.235, BX = [[UX(-5.15), yB, 2.78], [UX(-2.85), yB, 2.78], [UX(-2.85), yB, 3.54], [UX(-5.15), yB, 3.54]];
+          box(out, UX(-2.8), UX(-5.2), yS + 1.13, yS + 1.23, 2.74, 3.58, 'trim', 'signbox.frame'); F(out, BX.slice(), 'lampW', 0.5, SG.words);
+          const bt = o.text != null ? String(o.text) : WORDS[SG.words];
+          words.push({ id: SG.words, text: bt, lines: bt ? twoLines(bt) : [], ink: SG.ink, glow: SG.glow, sign: 'sign.nmc_fish_plant_box', corners: BX.slice().reverse(), note: 'the backlit box on the porch roof over the public door; lettered in the picture on two lines, and drawn again lit in the glow sprite' });
+          signs.push({ id: 'sign.nmc_fish_plant_box', kind: SG.kind, words: SG.words, at: [UX(-4), yB, 3.16], size: [2.3, 0.76], era: ERA, tubes: SG.tubes,
+            colours: [SG.glow.field, SG.glow.ink], cast: Object.assign({}, SG.cast), when: SG.when, note: 'lit from dusk to dawn; the glow sprite is the building bake’s NmcFishPlant_exterior_signglow (same size, rect and pivot as the exterior)' }); }
         const ySg = yS + 0.56, FC = [[UX(-7.6), ySg + 0.07, 3.36], [UX(-0.6), ySg + 0.07, 3.36], [UX(-0.6), ySg + 0.07, 3.96], [UX(-7.6), ySg + 0.07, 3.96]];
         box(out, UX(-0.5), UX(-7.7), ySg, ySg + 0.06, 3.28, 4.04, 'trim', 'sign.frame'); F(out, FC.slice(), 'board', 0.25, 'words.nmc_fish_plant');
         for (const u of [-7.2, -4.1, -1.0]) { stick(out, [UX(u), ySg - 0.02, 3.2], [UX(u), ySg - 0.02, 4.0], 0.06, 'iron', 'sign.post'); stick(out, [UX(u), ySg - 0.02, 3.9], [UX(u), ySg - 0.9, 3.42], 0.05, 'iron', 'sign.stay'); }
@@ -419,8 +438,8 @@
           { id: 'light.service_door', at: [UX(-43), Y1 + 0.12, 2.52], kind: 'door lamp' }, { id: 'light.intake1', at: [X0 - 0.15, 0, 3.86], kind: 'dock lamp, under the canopy' },
           { id: 'light.intake2', at: [X0 - 0.15, -8, 3.86], kind: 'dock lamp, under the canopy' }, { id: 'light.outbound', at: [X0 - 0.15, -12, 3.86], kind: 'dock lamp, under the canopy' },
           { id: 'light.gable_flood', at: [X0 - 0.15, YC, 7.03], kind: 'court floodlight at the east peak' }, ...signLamps],
-        words, note: 'truckStop is the rear bumper (brief u 0.5), truckAxle the rear axle (u 2.5); the truck’s nose points east, local -x' };
-      if (cut) A.lights = [];
+        words, signs, note: 'truckStop is the rear bumper (brief u 0.5), truckAxle the rear axle (u 2.5); the truck’s nose points east, local -x' };
+      if (cut) { A.lights = []; A.signs = []; }
       return { faces: out, mats: allMats(out), anchors: A };
     },
     notes: 'Stand it at dir 4 with its pivot on the building’s centre, world (-265, -40): the show face is the south wall. The windows, the roof lights and the lamps glow with o.lit (the lamp rule: dusk to dawn, and while the plant works). The doors on the south wall are drawn shut; a walk-in interior is a later pass (ADR 0036) and o.cutaway is its floor plan, not its art.',
@@ -593,31 +612,40 @@
   // only where its own face shows (the frame's face tags: a lamp or arm in front stays in front), and only where the board
   // faces the camera square (its corners project to an upright rectangle), the board's face goes to one flat tone (its most
   // common colour: a painted board) and the text is set in FONT, one font pixel to one screen pixel, centred, in the
-  // darkest navy step but one. A board that is edge-on or at a diagonal is not lettered: the rule is one art pixel per
+  // darkest navy step but one (or the board's own ink). A board that is edge-on or at a diagonal is not lettered: the rule is one art pixel per
   // letter pixel, never a sheared or grown font. Returns what it lettered.
-  function letter(fr, rgba, o) { const out = [], ws = (fr.built.b.anchors && fr.built.b.anchors.words) || [], T = fr.mdl && fr.mdl.TI, gb = fr.gb, W = fr.W, H = fr.H;
+  function letter(fr, rgba, o, glow) { const out = [], ws = (fr.built.b.anchors && fr.built.b.anchors.words) || [], T = fr.mdl && fr.mdl.TI, gb = fr.gb, W = fr.W, H = fr.H;
     if (!T || o.letter === false) return out;
-    const ink = RAMPS.navy[1], iv = [parseInt(ink.slice(1, 3), 16), parseInt(ink.slice(3, 5), 16), parseInt(ink.slice(5, 7), 16)];
+    const rgb = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
     for (const w of ws) { const text = String(w.text || '').toUpperCase(); if (!text || T[w.id] == null || !w.corners) continue;
+      // 1.1.0 (round 10): a board may carry its text on lines (each centred, 2 px apart), its own ink, and a glow (the lit sign)
+      const lines = (Array.isArray(w.lines) && w.lines.length ? w.lines : [text]).map(l => String(l).toUpperCase()), ink = w.ink || RAMPS.navy[1], iv = rgb(ink);
       const ti = T[w.id], C = fr.cell, P = w.corners.map(p => { const q = projRaw(p, C.C); return [C.px + q[0], C.py + q[1]]; });
       const x0 = Math.min(...P.map(p => p[0])), x1 = Math.max(...P.map(p => p[0])), y0 = Math.min(...P.map(p => p[1])), y1 = Math.max(...P.map(p => p[1]));
       const upright = P.every(p => (Math.abs(p[0] - x0) < 0.6 || Math.abs(p[0] - x1) < 0.6) && (Math.abs(p[1] - y0) < 0.6 || Math.abs(p[1] - y1) < 0.6));
-      const tw = text.length * 6 - 1; if (!upright || x1 - x0 < tw + 4 || y1 - y0 < 9 || [...text].some(c => !FONT[c])) continue;
+      const tw = Math.max(...lines.map(l => l.length * 6 - 1)), th = lines.length * 9 - 2;
+      if (!upright || x1 - x0 < tw + 4 || y1 - y0 < th + 2 || lines.some(l => [...l].some(c => !FONT[c]))) continue;
       const on = new Uint8Array(W * H), count = new Map(); let n = 0;
       for (let i = 0; i < W * H; i++) if (gb.a[i] && gb.tg[i] === ti && rgba[i * 4 + 3]) { on[i] = 1; n++; const k = (rgba[i * 4] << 16) | (rgba[i * 4 + 1] << 8) | rgba[i * 4 + 2]; count.set(k, (count.get(k) || 0) + 1); }
       if (!n) continue;
       let field = 0, best = -1; for (const [k, m] of count) if (m > best || (m === best && k < field)) { field = k; best = m; }
       for (let i = 0; i < W * H; i++) if (on[i]) { rgba[i * 4] = (field >> 16) & 255; rgba[i * 4 + 1] = (field >> 8) & 255; rgba[i * 4 + 2] = field & 255; }
-      const lx = Math.round((x0 + x1) / 2 - tw / 2), ly = Math.round((y0 + y1) / 2 - 3.5); let inked = 0;
-      for (let k = 0; k < text.length; k++) { const g = FONT[text[k]]; for (let r = 0; r < 7; r++) for (let c = 0; c < 5; c++) { if (!((g[r] >> (4 - c)) & 1)) continue;
-        const x = lx + k * 6 + c, y = ly + r; if (x < 0 || y < 0 || x >= W || y >= H) continue; const i = y * W + x; if (!on[i]) continue;
-        rgba[i * 4] = iv[0]; rgba[i * 4 + 1] = iv[1]; rgba[i * 4 + 2] = iv[2]; inked++; } }
-      out.push({ id: w.id, text, at: [lx, ly], w: tw, h: 7, ink, field: '#' + field.toString(16).padStart(6, '0'), boardPx: n, inkPx: inked }); }
+      const lit = w.glow && glow ? { f: rgb(w.glow.field), k: rgb(w.glow.ink) } : null, inkAt = lit ? new Uint8Array(W * H) : null;
+      const ly = Math.round((y0 + y1) / 2 - th / 2); let inked = 0, lx0 = 1e9;
+      lines.forEach((line, li) => { const lw = line.length * 6 - 1, lx = Math.round((x0 + x1) / 2 - lw / 2); lx0 = Math.min(lx0, lx);
+        for (let k = 0; k < line.length; k++) { const g = FONT[line[k]]; for (let r = 0; r < 7; r++) for (let c = 0; c < 5; c++) { if (!((g[r] >> (4 - c)) & 1)) continue;
+          const x = lx + k * 6 + c, y = ly + li * 9 + r; if (x < 0 || y < 0 || x >= W || y >= H) continue; const i = y * W + x; if (!on[i]) continue;
+          rgba[i * 4] = iv[0]; rgba[i * 4 + 1] = iv[1]; rgba[i * 4 + 2] = iv[2]; inked++; if (inkAt) inkAt[i] = 1; } } });
+      let glowPx = 0;
+      if (lit) { if (!glow.rgba) glow.rgba = new Uint8ClampedArray(W * H * 4);
+        for (let i = 0; i < W * H; i++) if (on[i]) { const c = inkAt[i] ? lit.k : lit.f; glow.rgba[i * 4] = c[0]; glow.rgba[i * 4 + 1] = c[1]; glow.rgba[i * 4 + 2] = c[2]; glow.rgba[i * 4 + 3] = 255; glowPx++; } }
+      out.push({ id: w.id, text, ...(lines.length > 1 ? { lines } : {}), at: [lx0, ly], w: tw, h: th, ink, field: '#' + field.toString(16).padStart(6, '0'), boardPx: n, inkPx: inked,
+        ...(lit ? { glow: { sign: w.sign, field: w.glow.field, ink: w.glow.ink, px: glowPx } } : {}) }); }
     return out; }
   function render(key, dir, o) { o = o || {}; const fr = frame(key, dir, o), P = PIECES[key]; let rgba = relight(fr, o.sky || skyOf(o), o), despeckled = 0;
     if (o.despeckle === true || (o.despeckle == null && P && P.pixelPass === 'despeckle')) { const d = despeckle(rgba, fr.W, fr.H); rgba = d.rgba; despeckled = d.changed; }
-    const lettered = letter(fr, rgba, o);
-    return { w: fr.W, h: fr.H, px: fr.cell.px, py: fr.cell.py, rgba, frame: fr, despeckled, lettered }; }
+    const glow = { rgba: null }, lettered = letter(fr, rgba, o, glow);
+    return { w: fr.W, h: fr.H, px: fr.cell.px, py: fr.cell.py, rgba, frame: fr, despeckled, lettered, glow: glow.rgba }; }
   function castShadow(fr, sky) { return LT().castShadow(fr, sky, { z: 0 }); }
   function view(fr, ch, sky) { return LT().view(fr, ch, sky); }
   const NAMES = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
@@ -627,6 +655,7 @@
     const a = JSON.parse(JSON.stringify(B0.b.anchors || {})); a.px = {}; for (const k of Object.keys(a)) { const v = a[k]; if (Array.isArray(v) && v.length === 3 && typeof v[0] === 'number') a.px[k] = toPx(v); }
     if (a.words) for (const w of a.words) { if (w.corners) w.cornersPx = w.corners.map(toPx); }
     if (a.lights) for (const l of a.lights) l.atPx = toPx(l.at);
+    if (a.signs) for (const g of a.signs) g.atPx = toPx(g.at);
     return a; }
   function footprint(key, o) { const fp = PIECES[key].footprints, list = typeof fp === 'function' ? fp(spec(key, o)) : fp || []; return list.map(q => q.map(p => p.slice())); }
   // where a piece's anchors land at site A: it stands at dir 4 on its pivotBrief, so local (x, y) is brief (pu - x, pv - y)
@@ -634,6 +663,7 @@
     const one = (p) => ({ local: p.map(r), brief: [r(pu - p[0]), r(pv - p[1])], world: [r(SITE.origin[0] + pu - p[0]), r(SITE.origin[1] + pv - p[1])], z: r(p[2]) }), A = B0.b.anchors || {}, at = {};
     for (const k of Object.keys(A)) { const v = A[k]; if (Array.isArray(v) && v.length === 3 && typeof v[0] === 'number') at[k] = one(v); }
     for (const l of A.lights || []) at[l.id] = one(l.at);
+    for (const g of A.signs || []) at[g.id] = one(g.at);
     return { site: SITE.name, frame: SITE.frame, dir: 4, pivot: { brief: P.pivotBrief.slice(), world: [SITE.origin[0] + pu, SITE.origin[1] + pv] },
       rule: 'brief u = pivot u - local x, brief v = pivot v - local y; world x = u - 241, world y = v - 40', anchors: at,
       colliders: footprint(key, o).map(pts => pts.map(p => [r(SITE.origin[0] + pu - p[0]), r(SITE.origin[1] + pv - p[1])])) }; }
@@ -650,7 +680,7 @@
       ...(P.bake ? { bake: P.bake } : {}), ...(site ? { site } : {}), ...(P.extra ? P.extra(s) : {}) };
   }
   for (const k of Object.keys(PIECES)) PIECES[k].pixelPass = 'despeckle';   // 1.1.0: this kit's own pieces (see despeckle)
-  const API = { VERSION, PPU, RAMPS, TEX, PIECES, KEYS: Object.keys(PIECES), SITE, ZONES, OPENINGS, DOORS, PL, roofZ, spec, built, basis, projRaw, cellOf, frame, relight, render, despeckle, letter, WORDS, FONT, ERA, LAMP, LAMP_OF, castShadow, view, facings, anchors, footprint, siteOf, gameplay, skyOf, NAMES,
+  const API = { VERSION, PPU, RAMPS, TEX, PIECES, KEYS: Object.keys(PIECES), SITE, ZONES, OPENINGS, DOORS, PL, roofZ, spec, built, basis, projRaw, cellOf, frame, relight, render, despeckle, letter, WORDS, FONT, ERA, LAMP, LAMP_OF, SIGNS, twoLines, castShadow, view, facings, anchors, footprint, siteOf, gameplay, skyOf, NAMES,
     helpers: { F, FT, FTz, box, boxT, stick, cyl, panelX, panelY, flat, mats, allMats } };
   root.NmcFishPlant = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;

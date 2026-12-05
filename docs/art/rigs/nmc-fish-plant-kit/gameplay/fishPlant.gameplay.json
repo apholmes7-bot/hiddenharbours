@@ -1,7 +1,7 @@
 {
  "schema": "hidden-harbours/nmc-set-piece@1",
  "generatedBy": "NmcFishPlant 1.1.0",
- "derivedFromRigSha256": "efa683d334c15058037a4d3ee66760e64caa7cc7ba4663b4be05e7685258245a",
+ "derivedFromRigSha256": "040818ddc06f1a1913f41afeafdbab31d77acb2dab1aa51b27b755514a441cf8",
  "key": "fishPlant",
  "id": "structure.nmc_fish_plant",
  "name": "The fish plant",
@@ -440,6 +440,62 @@
   ],
   "words": [
    {
+    "id": "words.nmc_fish_plant_box",
+    "text": "NORTH SHORE PACKERS",
+    "lines": [
+     "NORTH SHORE",
+     "PACKERS"
+    ],
+    "ink": "#894130",
+    "glow": {
+     "field": "#fff6e0",
+     "ink": "#e0402e"
+    },
+    "sign": "sign.nmc_fish_plant_box",
+    "corners": [
+     [
+      -18.85,
+      15.235,
+      3.54
+     ],
+     [
+      -21.15,
+      15.235,
+      3.54
+     ],
+     [
+      -21.15,
+      15.235,
+      2.78
+     ],
+     [
+      -18.85,
+      15.235,
+      2.78
+     ]
+    ],
+    "note": "the backlit box on the porch roof over the public door; lettered in the picture on two lines, and drawn again lit in the glow sprite",
+    "era": "mid",
+    "cornersPx": [
+     [
+      1388.2,
+      697.6
+     ],
+     [
+      1461.8,
+      697.6
+     ],
+     [
+      1461.8,
+      716.2
+     ],
+     [
+      1388.2,
+      716.2
+     ]
+    ]
+   },
+   {
     "id": "words.nmc_fish_plant",
     "text": "NORTH SHORE PACKERS",
     "corners": [
@@ -575,6 +631,39 @@
       1555.2,
       330.2
      ]
+    ]
+   }
+  ],
+  "signs": [
+   {
+    "id": "sign.nmc_fish_plant_box",
+    "kind": "backlit box",
+    "words": "words.nmc_fish_plant_box",
+    "at": [
+     -20,
+     15.235,
+     3.16
+    ],
+    "size": [
+     2.3,
+     0.76
+    ],
+    "era": "mid",
+    "tubes": "fluorescent",
+    "colours": [
+     "#fff6e0",
+     "#e0402e"
+    ],
+    "cast": {
+     "colour": "#fff0d8",
+     "radiusM": 2,
+     "strength": 0.45
+    },
+    "when": "night",
+    "note": "lit from dusk to dawn; the glow sprite is the building bake’s NmcFishPlant_exterior_signglow (same size, rect and pivot as the exterior)",
+    "atPx": [
+     1425,
+     706.9
     ]
    }
   ],
@@ -1090,6 +1179,22 @@
      -39.1
     ],
     "z": 7.2
+   },
+   "sign.nmc_fish_plant_box": {
+    "local": [
+     -20,
+     15.235,
+     3.16
+    ],
+    "brief": [
+     -4,
+     -15.235
+    ],
+    "world": [
+     -245,
+     -55.235
+    ],
+    "z": 3.16
    }
   },
   "colliders": [

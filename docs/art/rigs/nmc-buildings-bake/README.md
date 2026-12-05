@@ -26,6 +26,7 @@ Output, in `Assets/_Project/Art/Sprites/Buildings/NineMileCreek/`:
 |---|---|---|---|
 | `NmcFishPlant_exterior` | 1653 x 788 | 785, 471 | the fish plant's `Shell` |
 | `NmcFishPlant_cutaway` | 1549 x 619 | 773, 319 | the fish plant's `Interior` |
+| `NmcFishPlant_exterior_signglow` | 1653 x 788 | 785, 471 | over the fish plant's `Shell`, at night: the lit sign's glow (face and letters only, flat colour; data in the sidecar's `sprites.exterior.signs`) |
 | `NmcCommunityHall_exterior` | 463 x 581 | 250, 386 | the hall's `Shell` |
 | `NmcCommunityHall_cutaway` | 447 x 423 | 250, 228 | the hall's `Interior` |
 

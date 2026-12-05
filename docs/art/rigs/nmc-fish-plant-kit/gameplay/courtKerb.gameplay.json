@@ -1,7 +1,7 @@
 {
  "schema": "hidden-harbours/nmc-set-piece@1",
  "generatedBy": "NmcFishPlant 1.1.0",
- "derivedFromRigSha256": "efa683d334c15058037a4d3ee66760e64caa7cc7ba4663b4be05e7685258245a",
+ "derivedFromRigSha256": "040818ddc06f1a1913f41afeafdbab31d77acb2dab1aa51b27b755514a441cf8",
  "key": "courtKerb",
  "id": "prop.nmc_plant_kerb",
  "name": "Court kerb",
