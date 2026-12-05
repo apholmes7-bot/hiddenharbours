@@ -34,18 +34,42 @@ lights, doors, words and panes, in metres from the pivot (+x east, +y north, as 
 | Cream clipper trailer (replacement) | `camper.nmc_camp_a24` | 281 x 127 | 8.78 x 3.97 | 161, 105 | the body's centre on the ground |
 
 Night follows the owner's rule: a `_glow` picture (same size and pivot) holds window glass only, the lit panes in three flat
-warm steps (two where a pane is too small), transparent elsewhere; show it over the day picture from dusk. No lamp head, lens,
-sign lighting or light pool is painted in any picture. The tennis court has no glass and the bare clipper trailer's lit panes
-are all under its awning in this facing, so those two have no `_glow`. Every lamp (goosenecks, wall lanterns, the court's
-floodlights, the trailers' porch lights) is recorded in the sidecar's `lights`: its id (`lamp_n`), kind, position in metres from
-the pivot, height, its pixel on the picture, its colour and reach, and for a floodlight the point it throws to. The data rows
-carry the same lamps as anchors `lamp_n`, so the game lights each one.
+warm steps (two where a pane is too small), transparent elsewhere; show it over the day picture from dusk. No lamp head, lens or
+light pool is painted in any picture; the one lit sign is in its own picture (below). The tennis court has no glass and the bare clipper trailer's lit panes are all under its
+awning in this facing, so those two have no `_glow`. Every lamp (goosenecks, wall lanterns, the court's floodlights, the
+trailers' porch lights) is recorded in the sidecar's `lights`: its id (`lamp_n`), its fixture, its kind of light and that
+kind's colour as `hex`, position in metres from the pivot, height, its pixel on the picture, its reach, and for a floodlight the
+point it throws to. The data rows carry the same lamps as anchors `lamp_n`, so the game lights each one.
+
+Lamp kinds (round 6 of 12-05), mixed the way a real town does:
+
+| Piece | Lamps | Kind | Hex |
+|---|---|---|---|
+| Restaurant and bar | two wall lanterns at the door, two goosenecks over THE TIDE TABLE | incandescent (an old building on the old street) | `#ffc774`, `#ffd9a0` |
+| Cannery lofts | two bronze portal lanterns, two goosenecks over CANNERY | incandescent (the same) | `#ffc774`, `#ffd9a0` |
+| Walk-up | three wall lanterns (the door, the stair) | incandescent (porch lights on flats) | `#ffc774` |
+| Coastal terrace | a wall lantern at each of the four doors | incandescent (porches) | `#ffc774` |
+| Comfort station | a wall lantern over each door | fluorescent (compact fluorescents in a park washroom's lanterns) | `#e2f5df` |
+| Tennis court | four floodlights | metal halide (sports floods) | `#e4edff` |
+| The three trailers | a porch light at the door | incandescent (porches) | `#ffcf86` |
+
+No piece carries string or patio lights, so there is no string to record.
+
+Lit signs (round 5 of 12-05): the restaurant's BAR is a warm orange neon sign on its old board, in its old place and letters.
+By day its letters are the unlit tube, `#b8622e`. `NmcMissing_restaurantBar_sign.png` (the day picture's size and pivot) holds
+the tubes alone in the full tube colour, `#ff7a1a`, flat: no halo, no falloff, no light on the wall. Show it over the day picture
+while the sign is lit; the game adds the bloom and casts the light. The sidecar's `litSigns` entry `sign_1` carries its picture,
+colours, cast-light colour `#ff9a50`, radius 2.5 m, strength 0.35 and when it is lit (opening hours); the data row anchors
+`sign_1` and lists `sign` as an emitter. Orange is a colour no other main street business uses (their OPEN signs are red, the
+grocery green, the lumber store cream, the fuel stop red, cyan and blue). A neon sign lights itself, so BAR's two goosenecks
+are gone.
 
 Signs: letters are one art pixel per pixel, in faces drawn at their own size (`lib/fonts.cjs`: NmcStores' 5 x 7 for the door
-plates, 7 x 11 for BAR, 11 x 19 for CANNERY), never a smaller face grown. The restaurant's name is not decided, so its name board
-is blank: its corners are in the sidecar's `words` (metres and pixels) and on the data row as the words anchor
-`words.nmc_restaurant_bar`, for the game to letter from the strings table. CANNERY is painted on a raised name panel on the
-parapet, with two goosenecks over it (recorded like every lamp).
+plates, 7 x 11 for THE TIDE TABLE and BAR, 11 x 19 for CANNERY), never a smaller face grown. The restaurant's name, THE TIDE
+TABLE (decided 12-05), is painted on its name board in BAR's style under its two goosenecks; the board keeps its corners in the
+sidecar's `words` (metres and pixels) and on the data row as the words anchor `words.nmc_restaurant_bar`. CANNERY is painted on
+a raised name panel on the parapet, with two goosenecks over it (recorded like every lamp). Every painted word stays painted;
+only BAR is lit.
 
 The five replacements keep the size, pivot and id of the pictures they replace (open PR #1673's `NmcCamp_comfortStation_d4_4f53cda1.png`,
 `NmcCamp_tennisCourt_d4_4f53cda1.png`, `NmcCamp_CamperIso_d6_6bc915c2.png`, `NmcCamp_CamperIso_d6_2843d0ac.png`,
@@ -73,14 +97,14 @@ The five replacements keep the size, pivot and id of the pictures they replace (
 `bake.cjs` writes a `SetPieceDef` (`Assets/_Project/Data/SetPieces/SetPiece_nmc_<key>.asset`) and its identity fixture
 (`Assets/Tests/EditMode/Fixtures/DefIdentityAdditions/<guid>.json`) for the six `structure.*` pieces: one frame, rig dir 4 (the
 only facing the records use), the sprite referenced by its meta's GUID and internal id, colliders from the footprint blocks, door
-and lamp anchors, the restaurant's blank name board as a words anchor, the lamp rule, and the sidecar as `GameplayJson`. The record types the restaurant and the plaza blocks as buildings
+and lamp anchors, the restaurant's name board as a words anchor, BAR's lit sign as the anchor `sign_1` and the `sign` emitter, the lamp rule, and the sidecar as `GameplayJson`. The record types the restaurant and the plaza blocks as buildings
 (`BuildingDef`, a rig preset with no asset class), so their art rows are set pieces. The three trailers' ids are `camper.*`, which
 `SetPieceDef`'s identity policy does not take and no vehicle Def holds, so they get no data row; their sidecars and the manifest
 carry everything a row would.
 
 ## Files written
 
-- `Assets/_Project/Art/Sprites/NineMileCreek/MissingBuildings/NmcMissing_<key>.png`, `..._glow.png`, their metas, the folder meta,
+- `Assets/_Project/Art/Sprites/NineMileCreek/MissingBuildings/NmcMissing_<key>.png`, `..._glow.png`, `..._sign.png` (a lit sign), their metas, the folder meta,
   and `NmcMissingBuildings.sprites.json` (every picture, size, pivot and pixels' sha256)
 - `gameplay/<key>.gameplay.json`, `sources.json` (the sha256 of every script loaded and every picture's pixels)
 - the six set piece rows and fixtures above; `review/contact-sheet.png`
