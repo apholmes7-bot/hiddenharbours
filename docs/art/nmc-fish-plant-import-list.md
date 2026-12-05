@@ -1,6 +1,6 @@
 # Nine Mile Creek fish plant: art import list
 
-This is for the team with the editor. It covers the plant's exterior, cutaway and night picture, and the set pieces still
+This is for the team with the editor. It covers the plant's exterior, cutaway and lamp anchors, and the set pieces still
 drawn as greybox: the court and dock pieces and the interior working pieces. This change delivers the source art (the
 rigs), what Node can bake from it, and this list. **Nothing here has been imported, sliced, wired or seen in the game.**
 It was made without Unity, without a GPU and without a C# toolchain. No EditMode or PlayMode test, content validation,
@@ -22,14 +22,13 @@ one piece, one id, one gameplay sidecar.
 | `docs/art/rigs/nmc-fish-plant-kit/checks/write-sidecars.cjs` | Writes all 23 sidecars and `sources.json`. |
 | `docs/art/rigs/nmc-fish-plant-kit/checks/write-today.cjs` | **New.** Writes the bake options file for the editor's set-piece baker (below). |
 | `docs/art/rigs/nmc-fish-plant-kit/checks/render-fitout-review.cjs` | **New.** Writes review boards to `Evidence~/nmc-fish-plant-fitout`: the cutaway with every piece on its block, the pieces at 1x and 4x. Never commit the output. |
-| `docs/art/rigs/nmc-buildings-bake/bake.cjs`, `pixel-pass.cjs` (new) | The building bake. It now also writes the plant's night picture, with lamp shadows, from `pixel-pass.cjs`. The community hall's bake is byte-identical. |
+| `docs/art/rigs/nmc-buildings-bake/bake.cjs` | The building bake. The plant's sprites come out of the kit's render despeckled, and the sidecar records how many pixels that changed. The community hall's bake is byte-identical. |
 | `Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcFishPlant_exterior.png`, `_cutaway.png` | Re-baked at 1.1.0. Same size, pivot, GUID and sprite id as before. |
-| `Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcFishPlant_exterior_night.png` (+ `.meta`) | **New.** The night picture, on the exterior's rect and pivot. |
-| `Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcFishPlant.json` | The building sidecar: adds `exteriorNight`, the five sign-lamp anchors and the despeckle counts. |
+| `Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcFishPlant.json` | The building sidecar: adds the five sign-lamp anchors and the despeckle counts. |
 | `Assets/_Project/Art/Sprites/NineMileCreek/FishPlant/nmcFishPlant.today.json` (+ folder and file `.meta`) | **New.** The set pieces' bake options: 21 pieces and 3 variants. No sheet is baked yet. |
 
 All PNGs are Git LFS (`*.png` in `.gitattributes`). Import settings: PPU 32, point filter, no compression, no mipmaps.
-The night sprite's `.meta` is written that way.
+This change adds no new building sprite; the two re-baked ones keep their `.meta` files.
 
 ## 1. The building
 
@@ -53,31 +52,23 @@ What 1.1.0 changes in these pictures:
 - **The whole plant is despeckled.** Lone pixels and pairs a band off their ring are repainted (18,522 on the exterior,
   16,858 on the cutaway). This applies the owner's no-dither ruling. Silhouettes are never touched.
 
-### 1b. The night picture (new)
+### 1b. Night: window glass only
 
-`NmcFishPlant_exterior_night`: 1653 x 788, pivot (785, 471), the same rect as the exterior.
+There is no night picture in this change. The owner's ruling (12-05): a night picture carries warm window glass in two or
+three flat steps and nothing else. Lamps, sign lighting and light pools on the ground are not painted; the game lights
+each lamp. The plant's window glass at night comes from the shared warm-glass pass, a separate change that adds
+`NmcFishPlant_exterior_glow`. An earlier version of this change baked its own night picture; it duplicated that pass and
+painted lamp pools, so it was removed.
 
-- **What it holds.** Window glass, the roof lights at half, every lamp lens, and each surface the plant's own 12 lamps
-  reach. A surface is lit only where its lamp can see it: a shadow ray is cast from each pixel to each lamp. So the sign
-  board shades the wall under it, and the door canopy and its stays shade the door.
-- **Elsewhere it is transparent.** Pixels a lamp lifts by less than one band are left to the dark. Without that, the pool
-  edges would draw a grey ring that the game's near-black night does not have.
-- **The sky it was lit under.** The kit's 22:30 sky, with the moon and sky light at 0.25. At full ambient every pool
-  carries a ring of moonlight.
-
-Wire it like StoreFront's night pictures:
-
-1. Add a child `Night` SpriteRenderer at the plant root.
-   - Sprite: `NmcFishPlant_exterior_night`. Position (0, 0, 0). Colour white.
-   - `sortingOrder` 32765 (`StoreFrontDef.NightSortingOrder`), above `DayNightController`'s overlay at 32760.
-2. Show it dusk to dawn, on the same rule StoreFront uses (`WatchFaceState.NightAt(clock.HourOfDay)`).
-3. **Hide it while the player is inside.** `BuildingInterior` only does `_shell.enabled = !inside` on the shell
-   renderer. The night renderer needs the same treatment, or it will draw over the cutaway at night.
+The plant's windows did not move in 1.1.0 (the additions are lamps, seals and levellers), so the glow sprite should still
+sit on the re-baked exterior. **Check it does,** at night, once both changes are in.
 
 ### 1c. The lamps (in-game light and shadows)
 
-The baked picture lights the plant's own walls. The game's light pools and the shadows of people, trucks and props come
-from `SceneLight`s, through `LampShadowSystem`.
+No lamp light is painted into the art. Each lamp's light, its pool on the ground and the shadows of people, trucks and
+props come from `SceneLight`s, through `LampShadowSystem`. Every lamp's position is recorded in the gameplay sidecar
+(`fishPlant.gameplay.json`, `anchors.lights`: local metres and the drawn pixel) and in the building sidecar
+(`NmcFishPlant.json`, `sprites.exterior.lightsPx`).
 
 - Put one light at each anchor below, as a child of the plant root.
 - Positions are in units from the root, computed from the kit's anchors at dir 4. **Drawn** is where the lamp head
@@ -98,10 +89,6 @@ from `SceneLight`s, through `LampShadowSystem`.
 | `light.sign_3` | gooseneck, south board | 22.70, -6.57 | 22.70, -9.70 | 4.08 | Lightpost (small) |
 | `light.gable_sign_1` | gooseneck, east gable board | 24.56, 8.53 | 24.56, 3.28 | 6.86 | Lightpost (small) |
 | `light.gable_sign_2` | gooseneck, east gable board | 24.56, 5.83 | 24.56, 0.58 | 6.86 | Lightpost (small) |
-
-The baked pools and a `SceneLight`'s additive glow will add up on the wall right under a lamp. StoreFront has the same
-stack: a sign baked lit, plus lamp lights. **Look at it at night.** If it is too hot, shrink those lights' radius before
-touching the bake.
 
 ### 1d. The words
 
@@ -238,5 +225,5 @@ Not run, because there is no editor here:
 - Unity import of the new PNG and metas
 - the C# kit entry, the editor bake, the slicer and the Def builder
 - any EditMode or PlayMode test, the content validator, and CI
-- a look in game by day or night: sorting against the player, the night sprite's gate, the `SceneLight` pools stacked on
-  the baked ones, `SpriteShadow` on the new shell
+- a look in game by day or night: sorting against the player, the lamp lights at night, the warm-glass sprite on the
+  re-baked exterior, `SpriteShadow` on the new shell
