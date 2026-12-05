@@ -423,3 +423,8 @@ docs/art/rigs/small-shed-kit/smallShedRig.lot_shed.gameplay.json    text eol=lf 
 docs/art/rigs/sedan-kit/**/*.js                        text eol=lf
 docs/art/rigs/sedan-kit/**/*.md                        text eol=lf
 docs/art/rigs/gameplay/vehicles/sedanIsoRig.sedan4door.gameplay.json text eol=lf
+
+# Family van kit: keep the rig and its sidecar LF so the pinned hash holds; any PNG keeps LFS.
+docs/art/rigs/family-van-kit/**/*.js                   text eol=lf
+docs/art/rigs/family-van-kit/**/*.md                   text eol=lf
+docs/art/rigs/gameplay/vehicles/familyVanIsoRig.familyVan.gameplay.json text eol=lf
