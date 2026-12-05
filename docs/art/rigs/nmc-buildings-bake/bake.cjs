@@ -87,8 +87,8 @@ function bake(ctx, b, outDir, writeMetas) {
     fs.writeFileSync(file, png(r.w, r.h, r.rgba));
     const pvx = r.px / r.w, pvy = (r.h - r.py) / r.h, a = NF.anchors(b.key, 4, opts);
     side.sprites[kind] = { file: name + '.png', sprite: name, w: r.w, h: r.h, pivotPx: [r.px, r.py], pivotUnity: [r3(pvx), r3(pvy)],
-      worldUnits: [r3(r.w / NF.PPU), r3(r.h / NF.PPU)], doorPx: a.px && a.px[b.door.localKey], words: (a.words || []).map(w => ({ id: w.id, text: w.text, cornersPx: w.cornersPx })), ...(r.lettered && r.lettered.length ? { lettered: r.lettered } : {}),
-      lightsPx: (a.lights || []).map(l => ({ id: l.id, atPx: l.atPx, ...(l.lamp ? { lamp: l.lamp, colour: l.colour } : {}) })), ...(r.despeckled ? { pixelPass: 'despeckle (the kit’s own render): ' + r.despeckled + ' px' } : {}) };
+      worldUnits: [r3(r.w / NF.PPU), r3(r.h / NF.PPU)], doorPx: a.px && a.px[b.door.localKey], words: (a.words || []).map(w => ({ id: w.id, text: w.text, cornersPx: w.cornersPx, ...(w.era ? { era: w.era } : {}) })), ...(r.lettered && r.lettered.length ? { lettered: r.lettered } : {}),
+      lightsPx: (a.lights || []).map(l => ({ id: l.id, atPx: l.atPx, ...(l.lamp ? { lamp: l.lamp, colour: l.colour, era: l.era } : {}) })), ...(r.despeckled ? { pixelPass: 'despeckle (the kit’s own render): ' + r.despeckled + ' px' } : {}) };
     if (writeMetas) fs.writeFileSync(file + '.meta', spriteMeta(readOr(file + '.meta'), name, r.w, r.h, pvx, pvy));
     console.log('WROTE ' + name + '.png ' + r.w + 'x' + r.h + ' pivot ' + r.px + ',' + r.py);
   }

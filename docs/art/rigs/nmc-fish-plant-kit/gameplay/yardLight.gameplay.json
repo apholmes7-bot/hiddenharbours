@@ -1,7 +1,7 @@
 {
  "schema": "hidden-harbours/nmc-set-piece@1",
  "generatedBy": "NmcFishPlant 1.1.0",
- "derivedFromRigSha256": "2f2acb3701c041b91612313af9b385ed3f5aea90f111428f8588c4e65e77ccea",
+ "derivedFromRigSha256": "efa683d334c15058037a4d3ee66760e64caa7cc7ba4663b4be05e7685258245a",
  "key": "yardLight",
  "id": "prop.nmc_plant_yard_light",
  "name": "Yard light",
@@ -188,8 +188,9 @@
      7.04
     ],
     "kind": "yard light on its pole",
-    "lamp": "metal halide",
-    "colour": "#e6eeff",
+    "lamp": "high-pressure sodium",
+    "colour": "#ff9330",
+    "era": "mid",
     "atPx": [
      13,
      48.9

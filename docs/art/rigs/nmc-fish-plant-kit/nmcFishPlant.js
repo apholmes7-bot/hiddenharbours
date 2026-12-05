@@ -135,14 +135,16 @@
   // ---- THE NAME (owner ruling 12-05, round 4): the business is North Shore Packers. The south board and the east gable board
   // carry it; the notice board (delivery hours) and the gate board stay blank for the game. o.text overrides, '' blanks.
   const WORDS = { 'words.nmc_fish_plant': 'NORTH SHORE PACKERS', 'words.nmc_fish_plant_gable': 'NORTH SHORE PACKERS' };
-  // ---- LAMP KINDS (owner rulings 12-05, rounds 5 and 6): every lamp anchor carries its kind and a hex colour for the game's
-  // light; no lamp light is painted. Metal halide where the plant works at night (its doors, dock and floods, the yard light),
-  // incandescent for the public door's porch lamp and the gooseneck sign lamps, sodium for the old lamp on the gate post.
-  const LAMP = { 'metal halide': '#e6eeff', incandescent: '#ffc27a', 'high-pressure sodium': '#ff9330' };
-  const LAMP_OF = { 'light.public_door': 'incandescent', 'light.staff_door': 'metal halide', 'light.service_door': 'metal halide',
-    'light.intake1': 'metal halide', 'light.intake2': 'metal halide', 'light.outbound': 'metal halide', 'light.gable_flood': 'metal halide',
-    'light.sign_1': 'incandescent', 'light.sign_2': 'incandescent', 'light.sign_3': 'incandescent', 'light.gable_sign_1': 'incandescent',
-    'light.gable_sign_2': 'incandescent', 'light.gate': 'high-pressure sodium', 'light.yard': 'metal halide' };
+  // ---- ERA AND LAMP KINDS (owner rulings 12-05, rounds 5 to 7): a 1950s to 1970s fish plant is 'mid' era, so its sign is
+  // a painted board and its lamps are sodium or fluorescent (no metal halide, no LED). Every lamp anchor carries its kind, a
+  // hex colour for the game's light and the era, and every board its era; no lamp light is painted. Fluorescent tubes
+  // under the dock canopy; high-pressure sodium for the door wall lamps, the gable flood, the gooseneck sign lamps, the
+  // gate lamp and the yard light.
+  const ERA = 'mid', LAMP = { 'high-pressure sodium': '#ff9330', fluorescent: '#e4f5e1' };
+  const LAMP_OF = { 'light.public_door': 'high-pressure sodium', 'light.staff_door': 'high-pressure sodium', 'light.service_door': 'high-pressure sodium',
+    'light.intake1': 'fluorescent', 'light.intake2': 'fluorescent', 'light.outbound': 'fluorescent', 'light.gable_flood': 'high-pressure sodium',
+    'light.sign_1': 'high-pressure sodium', 'light.sign_2': 'high-pressure sodium', 'light.sign_3': 'high-pressure sodium',
+    'light.gable_sign_1': 'high-pressure sodium', 'light.gable_sign_2': 'high-pressure sodium', 'light.gate': 'high-pressure sodium', 'light.yard': 'high-pressure sodium' };
   // ---- the 5 x 7 sign font, the fuel stop rig's (fuel-stop/fuelStopRig.js FONT), one font pixel to one screen pixel --------
   const FONT = {}, G = (c, rows) => { FONT[c] = rows.map(r => parseInt(r, 2)); };
   G('A', ['01110', '10001', '10001', '11111', '10001', '10001', '10001']); G('B', ['11110', '10001', '10001', '11110', '10001', '10001', '11110']);
@@ -530,14 +532,19 @@
   function geomKey(key, o) { const s = spec(key, o), g = {}; for (const k of Object.keys(PIECES[key].defaults)) g[k] = s[k]; return key + '|' + JSON.stringify(g); }
   function built(key, o) { const gk = geomKey(key, o); let B = MODELS.get(gk); if (B) return B;
     const s = spec(key, o), b = PIECES[key].build(s), mdl = LT().model(b.faces, b.mats, { aoRes: 12, sunRes: 24 });
-    if (b.anchors && Array.isArray(b.anchors.lights)) for (const l of b.anchors.lights) if (LAMP_OF[l.id]) { l.lamp = LAMP_OF[l.id]; l.colour = LAMP[l.lamp]; }
+    if (PIECES[key].pixelPass === 'despeckle' && b.anchors && Array.isArray(b.anchors.lights)) for (const l of b.anchors.lights) if (LAMP_OF[l.id]) { l.lamp = LAMP_OF[l.id]; l.colour = LAMP[l.lamp]; l.era = ERA; }
+    if (PIECES[key].pixelPass === 'despeckle' && b.anchors && Array.isArray(b.anchors.words)) for (const w of b.anchors.words) w.era = ERA;
     B = { key, s, b, mdl }; MODELS.set(gk, B); if (MODELS.size > 32) MODELS.delete(MODELS.keys().next().value); return B; }
   function basis(dir) { const a = ((dir | 0) % 8) * Math.PI / 4; return { ct: Math.cos(a), st: Math.sin(a), se: SE, ce: CE, S: PPU }; }
   function projRaw(p, B) { const xr = p[0] * B.ct - p[1] * B.st, yr = p[0] * B.st + p[1] * B.ct; return [xr * B.S, -(yr * B.se + p[2] * B.ce) * B.S, yr * B.ce - p[2] * B.se]; }
   function cellOf(B0, dir) { const B = basis(dir); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
     for (const f of B0.b.faces) for (const p of f.v) { const q = projRaw(p, B); if (q[0] < x0) x0 = q[0]; if (q[0] > x1) x1 = q[0]; if (q[1] < y0) y0 = q[1]; if (q[1] > y1) y1 = q[1]; }
     const pad = 3, ox = Math.ceil(-x0) + pad, oy = Math.ceil(-y0) + pad; return { w: Math.ceil(x1 - x0) + 2 * pad + 1, h: Math.ceil(y1 - y0) + 2 * pad + 1, px: ox, py: oy, C: Object.assign({}, B, { ox, oy }) }; }
-  function frame(key, dir, o) { const B0 = built(key, o), c = cellOf(B0, dir), fr = LT().frame(B0.mdl, c.C, c.w, c.h); fr.cell = c; fr.piece = key; fr.dir = dir | 0; fr.built = B0; if (!fr.C) fr.C = c.C; return fr; }
+  function frame(key, dir, o) { const B0 = built(key, o), c = cellOf(B0, dir), fr = LT().frame(B0.mdl, c.C, c.w, c.h); fr.cell = c;
+    // 12-05 (round 9): this kit's own pieces light flat through the shared light (CoastalPass flatLight: per-face smoothed sun
+    // and sky, specks and edge bumps cleaned), like the flat-tone neighbours on main; o.flat false keeps the old light. A kit
+    // installed into this one (the community hall) is untouched.
+    fr.flatLight = o && o.flat != null ? !!o.flat : !!(PIECES[key] && PIECES[key].pixelPass === 'despeckle'); fr.piece = key; fr.dir = dir | 0; fr.built = B0; if (!fr.C) fr.C = c.C; return fr; }
   function skyOf(o) { return LT().skyOf(o || {}); }
   // o.lights is the lamp list only when it is an array: a piece option of that name (the gate's lights: true) is not lamps
   // and must not reach the light (1.1.0: the editor's baker passes a piece's options straight into render)
@@ -643,7 +650,7 @@
       ...(P.bake ? { bake: P.bake } : {}), ...(site ? { site } : {}), ...(P.extra ? P.extra(s) : {}) };
   }
   for (const k of Object.keys(PIECES)) PIECES[k].pixelPass = 'despeckle';   // 1.1.0: this kit's own pieces (see despeckle)
-  const API = { VERSION, PPU, RAMPS, TEX, PIECES, KEYS: Object.keys(PIECES), SITE, ZONES, OPENINGS, DOORS, PL, roofZ, spec, built, basis, projRaw, cellOf, frame, relight, render, despeckle, letter, WORDS, FONT, LAMP, LAMP_OF, castShadow, view, facings, anchors, footprint, siteOf, gameplay, skyOf, NAMES,
+  const API = { VERSION, PPU, RAMPS, TEX, PIECES, KEYS: Object.keys(PIECES), SITE, ZONES, OPENINGS, DOORS, PL, roofZ, spec, built, basis, projRaw, cellOf, frame, relight, render, despeckle, letter, WORDS, FONT, ERA, LAMP, LAMP_OF, castShadow, view, facings, anchors, footprint, siteOf, gameplay, skyOf, NAMES,
     helpers: { F, FT, FTz, box, boxT, stick, cyl, panelX, panelY, flat, mats, allMats } };
   root.NmcFishPlant = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;

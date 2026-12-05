@@ -63,7 +63,8 @@
        1309.8,
        689.6
       ]
-     ]
+     ],
+     "era": "mid"
     },
     {
      "id": "words.nmc_fish_plant_notice",
@@ -85,7 +86,8 @@
        1492.2,
        730.6
       ]
-     ]
+     ],
+     "era": "mid"
     },
     {
      "id": "words.nmc_fish_plant_gable",
@@ -107,7 +109,8 @@
        1555.2,
        330.2
       ]
-     ]
+     ],
+     "era": "mid"
     }
    ],
    "lettered": [
@@ -133,8 +136,9 @@
       1425,
       702.1
      ],
-     "lamp": "incandescent",
-     "colour": "#ffc27a"
+     "lamp": "high-pressure sodium",
+     "colour": "#ff9330",
+     "era": "mid"
     },
     {
      "id": "light.staff_door",
@@ -142,8 +146,9 @@
       497,
       702.1
      ],
-     "lamp": "metal halide",
-     "colour": "#e6eeff"
+     "lamp": "high-pressure sodium",
+     "colour": "#ff9330",
+     "era": "mid"
     },
     {
      "id": "light.service_door",
@@ -151,8 +156,9 @@
       177,
       699.7
      ],
-     "lamp": "metal halide",
-     "colour": "#e6eeff"
+     "lamp": "high-pressure sodium",
+     "colour": "#ff9330",
+     "era": "mid"
     },
     {
      "id": "light.intake1",
@@ -160,8 +166,9 @@
       1557.8,
       376.4
      ],
-     "lamp": "metal halide",
-     "colour": "#e6eeff"
+     "lamp": "fluorescent",
+     "colour": "#e4f5e1",
+     "era": "mid"
     },
     {
      "id": "light.intake2",
@@ -169,8 +176,9 @@
       1557.8,
       211.8
      ],
-     "lamp": "metal halide",
-     "colour": "#e6eeff"
+     "lamp": "fluorescent",
+     "colour": "#e4f5e1",
+     "era": "mid"
     },
     {
      "id": "light.outbound",
@@ -178,8 +186,9 @@
       1557.8,
       129.5
      ],
-     "lamp": "metal halide",
-     "colour": "#e6eeff"
+     "lamp": "fluorescent",
+     "colour": "#e4f5e1",
+     "era": "mid"
     },
     {
      "id": "light.gable_flood",
@@ -187,8 +196,9 @@
       1557.8,
       237
      ],
-     "lamp": "metal halide",
-     "colour": "#e6eeff"
+     "lamp": "high-pressure sodium",
+     "colour": "#ff9330",
+     "era": "mid"
     },
     {
      "id": "light.sign_1",
@@ -196,8 +206,9 @@
       1332.2,
       670
      ],
-     "lamp": "incandescent",
-     "colour": "#ffc27a"
+     "lamp": "high-pressure sodium",
+     "colour": "#ff9330",
+     "era": "mid"
     },
     {
      "id": "light.sign_2",
@@ -205,8 +216,9 @@
       1421.8,
       670
      ],
-     "lamp": "incandescent",
-     "colour": "#ffc27a"
+     "lamp": "high-pressure sodium",
+     "colour": "#ff9330",
+     "era": "mid"
     },
     {
      "id": "light.sign_3",
@@ -214,8 +226,9 @@
       1511.4,
       670
      ],
-     "lamp": "incandescent",
-     "colour": "#ffc27a"
+     "lamp": "high-pressure sodium",
+     "colour": "#ff9330",
+     "era": "mid"
     },
     {
      "id": "light.gable_sign_1",
@@ -223,8 +236,9 @@
       1566.1,
       189.6
      ],
-     "lamp": "incandescent",
-     "colour": "#ffc27a"
+     "lamp": "high-pressure sodium",
+     "colour": "#ff9330",
+     "era": "mid"
     },
     {
      "id": "light.gable_sign_2",
@@ -232,11 +246,12 @@
       1566.1,
       276
      ],
-     "lamp": "incandescent",
-     "colour": "#ffc27a"
+     "lamp": "high-pressure sodium",
+     "colour": "#ff9330",
+     "era": "mid"
     }
    ],
-   "pixelPass": "despeckle (the kit’s own render): 5800 px"
+   "pixelPass": "despeckle (the kit’s own render): 359 px"
   },
   "cutaway": {
    "file": "NmcFishPlant_cutaway.png",
@@ -261,7 +276,7 @@
    ],
    "words": [],
    "lightsPx": [],
-   "pixelPass": "despeckle (the kit’s own render): 4745 px"
+   "pixelPass": "despeckle (the kit’s own render): 85 px"
   }
  },
  "door": {

@@ -1,7 +1,7 @@
 {
  "schema": "hidden-harbours/nmc-set-piece@1",
  "generatedBy": "NmcFishPlant 1.1.0",
- "derivedFromRigSha256": "2f2acb3701c041b91612313af9b385ed3f5aea90f111428f8588c4e65e77ccea",
+ "derivedFromRigSha256": "efa683d334c15058037a4d3ee66760e64caa7cc7ba4663b4be05e7685258245a",
  "key": "plantGate",
  "id": "structure.nmc_fish_plant_gate",
  "name": "The plant gate",
@@ -324,6 +324,7 @@
     "kind": "gate lamp on the north post",
     "lamp": "high-pressure sodium",
     "colour": "#ff9330",
+    "era": "mid",
     "atPx": [
      196,
      25.8
@@ -357,6 +358,7 @@
      ]
     ],
     "note": "the gate board, toward Route 91; the game’s to letter, blank in pictures",
+    "era": "mid",
     "cornersPx": [
      [
       198.9,

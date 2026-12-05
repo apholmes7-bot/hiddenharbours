@@ -17,11 +17,11 @@
    },
    {
     "path": "../nmc-set-pieces-kit/lib/coastalPass.js",
-    "sha256Lf": "041b0bc32040c10a1bafc57da1d3f19e76047285c2b802861cff67caca5b166d"
+    "sha256Lf": "bc6066038cfe002900f2a813dee4592a3ade32f8a13c5eeeb0f27132b53584da"
    },
    {
     "path": "nmcFishPlant.js",
-    "sha256Lf": "2f2acb3701c041b91612313af9b385ed3f5aea90f111428f8588c4e65e77ccea"
+    "sha256Lf": "efa683d334c15058037a4d3ee66760e64caa7cc7ba4663b4be05e7685258245a"
    },
    {
     "path": "nmcFishPlantFitOut.js",
@@ -929,6 +929,7 @@
        "kind": "gate lamp on the north post",
        "lamp": "high-pressure sodium",
        "colour": "#ff9330",
+       "era": "mid",
        "atPx": [
         196,
         25.8
@@ -962,6 +963,7 @@
         ]
        ],
        "note": "the gate board, toward Route 91; the game’s to letter, blank in pictures",
+       "era": "mid",
        "cornersPx": [
         [
          198.9,
@@ -1567,6 +1569,7 @@
          "kind": "gate lamp on the north post",
          "lamp": "high-pressure sodium",
          "colour": "#ff9330",
+         "era": "mid",
          "atPx": [
           13,
           25.8
@@ -1600,6 +1603,7 @@
           ]
          ],
          "note": "the gate board, toward Route 91; the game’s to letter, blank in pictures",
+         "era": "mid",
          "cornersPx": [
           [
            15.9,
@@ -2901,8 +2905,9 @@
         7.04
        ],
        "kind": "yard light on its pole",
-       "lamp": "metal halide",
-       "colour": "#e6eeff",
+       "lamp": "high-pressure sodium",
+       "colour": "#ff9330",
+       "era": "mid",
        "atPx": [
         13,
         48.9

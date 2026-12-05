@@ -14,7 +14,7 @@ one piece, one id, one gameplay sidecar.
 
 | Path | What it is |
 |---|---|
-| `docs/art/rigs/nmc-fish-plant-kit/nmcFishPlant.js` | The plant kit, now **1.1.0** (was 1.0.0). Additions only: gooseneck lamps on the south board (3) and on the east gable board (2), rubber dock seals on the intake bays, leveller pits in the cut, dock levellers on the apron (`plantDock` option `levellers`, default on), and despeckle in the kit's own render (one- and two-pixel specks, and one-pixel teeth off an edge, which read as a dotted line). The sign frames are light painted trim and the goosenecks galvanised: no dark border round a board (owner ruling 12-05). Also a guard so a piece option named `lights` is never read as the lamp list. No id, export or anchor was removed or renamed. |
+| `docs/art/rigs/nmc-fish-plant-kit/nmcFishPlant.js` | The plant kit, now **1.1.0** (was 1.0.0). Additions only: gooseneck lamps on the south board (3) and on the east gable board (2), rubber dock seals on the intake bays, leveller pits in the cut, dock levellers on the apron (`plantDock` option `levellers`, default on), flat light in the kit's own render (the shared light's `flatLight`, for this kit's pieces only), then despeckle (one- and two-pixel specks, and one-pixel teeth off an edge, which read as a dotted line). The sign frames are light painted trim and the goosenecks galvanised: no dark border round a board (owner ruling 12-05). Also a guard so a piece option named `lights` is never read as the lamp list. No id, export or anchor was removed or renamed. |
 | `docs/art/rigs/nmc-fish-plant-kit/nmcFishPlantFitOut.js` | **New** companion kit (`NmcFishPlantFitOut` 1.0.0). It has 14 pieces, drawn through the plant kit's rasteriser, camera and ramps. Loaded after the plant kit, it installs itself. |
 | `docs/art/rigs/nmc-fish-plant-kit/gameplay/*.gameplay.json` | One sidecar a piece: the plant's 8 (re-pinned to the 1.1.0 rig) and the fit-out's 14 (new; they also carry the fit-out kit's hash). |
 | `docs/art/rigs/nmc-fish-plant-kit/sources.json` | Load order and LF hashes, now including the fit-out kit. |
@@ -22,7 +22,7 @@ one piece, one id, one gameplay sidecar.
 | `docs/art/rigs/nmc-fish-plant-kit/checks/write-sidecars.cjs` | Writes all 22 sidecars and `sources.json`. |
 | `docs/art/rigs/nmc-fish-plant-kit/checks/write-today.cjs` | **New.** Writes the bake options file for the editor's set-piece baker (below). |
 | `docs/art/rigs/nmc-fish-plant-kit/checks/render-fitout-review.cjs` | **New.** Writes review boards to `Evidence~/nmc-fish-plant-fitout`: the cutaway with every piece on its block, the pieces at 1x and 4x. Never commit the output. |
-| `docs/art/rigs/nmc-buildings-bake/bake.cjs` | The building bake. The plant's sprites come out of the kit's render despeckled, and the sidecar records how many pixels that changed. The community hall's bake is byte-identical. |
+| `docs/art/rigs/nmc-buildings-bake/bake.cjs` | The building bake. The plant's sprites come out of the kit's render lit flat and despeckled, with the lamp kinds, colours and era, and the sidecar records how many pixels that changed. The community hall's bake is byte-identical. |
 | `Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcFishPlant_exterior.png`, `_cutaway.png` | Re-baked at 1.1.0. Same size, pivot, GUID and sprite id as before. |
 | `Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcFishPlant.json` | The building sidecar: adds the five sign-lamp anchors and the despeckle counts. |
 | `Assets/_Project/Art/Sprites/NineMileCreek/FishPlant/nmcFishPlant.today.json` (+ folder and file `.meta`) | **New.** The set pieces' bake options: 21 pieces and 3 variants. No sheet is baked yet. |
@@ -46,11 +46,15 @@ Follow `docs/art/rigs/nmc-buildings-bake/README.md` ("Mapping onto PR 1276's she
 What 1.1.0 changes in these pictures:
 
 - **The south board** (`words.nmc_fish_plant`) carries three gooseneck lamps on its top rail. They arch up off the frame
-  and look down at the board, which still bakes blank.
+  and look down at the board, which is lettered NORTH SHORE PACKERS (see 1d).
 - **The east gable board** carries two gooseneck lamps. They are edge-on at dir 4.
 - **The intake bays** have rubber dock seals. The cut shows each intake bay's leveller pit.
-- **The whole plant is despeckled.** Lone pixels and pairs a band off their ring are repainted (18,522 on the exterior,
-  16,858 on the cutaway). This applies the owner's no-dither ruling. Silhouettes are never touched.
+- **The whole plant lights flat.** The kit's own pieces (plant and fit-out) turn on the shared light's flat mode
+  (`flatLight`): each face takes one smoothed sun and sky tone, so a wall reads as flat stepped bands like its
+  neighbours on the wharf. Pieces from other kits are untouched; the kit passes `flat: false` to turn it off.
+- **The whole plant is despeckled.** After the flat light, lone pixels and pairs a band off their ring are repainted
+  (359 on the exterior, 85 on the cutaway). This applies the owner's no-dither ruling. Silhouettes are never touched.
+  The only single pixels left on the exterior are the diagonal strokes of the lettering; the cutaway has none.
 
 ### 1b. Night: window glass only
 
@@ -74,26 +78,28 @@ props come from `SceneLight`s, through `LampShadowSystem`. Every lamp's position
 - Positions are in units from the root, computed from the kit's anchors at dir 4. **Drawn** is where the lamp head
   draws. **Ground** is the point under it, where the pool belongs. Height is in metres.
 - The preset column is a suggestion from `LightPresets.Kind`. Tune the radius in the preset, not here.
-- **Lamp and colour** (owner rulings 12-05): each lamp's kind and the hex colour for its light, also in the sidecars
-  (`anchors.lights[].lamp`, `.colour`). Metal halide is blue-white (`#e6eeff`), incandescent warm (`#ffc27a`).
-  The two set pieces carry theirs too: the gate lamp (`light.gate`) is high-pressure sodium (`#ff9330`), the yard light
-  (`light.yard`) metal halide.
+- **Lamp, colour and era** (owner rulings 12-05): each lamp's kind and the hex colour for its light, also in the
+  sidecars (`anchors.lights[].lamp`, `.colour`, `.era`). The plant is a mid-century fish plant (`"era": "mid"`), so its
+  lamps are the two kinds of that time: the three dock lamps under the canopy are fluorescent (green-white, `#e4f5e1`),
+  every other lamp is high-pressure sodium (orange, `#ff9330`). The two set pieces carry theirs too: the gate lamp
+  (`light.gate`) and the yard light (`light.yard`) are both high-pressure sodium, era mid. The words entries carry the
+  same era (`anchors.words[].era`, `sprites.exterior.words[].era`).
 - The south sign is a painted board under its goosenecks, not a lit sign, so it has no glow sprite.
 
 | Anchor | Kind | Drawn (x, y) | Ground (x, y) | Height | Preset | Lamp | Colour |
 |---|---|---|---|---|---|---|---|
-| `light.public_door` | door lamp | 20.00, -7.22 | 20.00, -9.08 | 2.42 | HungLantern | incandescent | `#ffc27a` |
-| `light.staff_door` | door lamp | -9.00, -7.22 | -9.00, -9.08 | 2.42 | HungLantern | metal halide | `#e6eeff` |
-| `light.service_door` | door lamp | -19.00, -7.15 | -19.00, -9.08 | 2.52 | HungLantern | metal halide | `#e6eeff` |
-| `light.intake1` | dock lamp, under the canopy | 24.15, 2.96 | 24.15, 0.00 | 3.86 | Worklight | metal halide | `#e6eeff` |
-| `light.intake2` | dock lamp, under the canopy | 24.15, 8.10 | 24.15, 5.14 | 3.86 | Worklight | metal halide | `#e6eeff` |
-| `light.outbound` | dock lamp, under the canopy | 24.15, 10.67 | 24.15, 7.71 | 3.86 | Worklight | metal halide | `#e6eeff` |
-| `light.gable_flood` | court floodlight at the east peak | 24.15, 7.31 | 24.15, 1.93 | 7.03 | Floodlight | metal halide | `#e6eeff` |
-| `light.sign_1` | gooseneck, south board | 17.10, -6.22 | 17.10, -9.60 | 4.42 | Lightpost (small) | incandescent | `#ffc27a` |
-| `light.sign_2` | gooseneck, south board | 19.90, -6.22 | 19.90, -9.60 | 4.42 | Lightpost (small) | incandescent | `#ffc27a` |
-| `light.sign_3` | gooseneck, south board | 22.70, -6.22 | 22.70, -9.60 | 4.42 | Lightpost (small) | incandescent | `#ffc27a` |
-| `light.gable_sign_1` | gooseneck, east gable board | 24.41, 8.79 | 24.41, 3.28 | 7.20 | Lightpost (small) | incandescent | `#ffc27a` |
-| `light.gable_sign_2` | gooseneck, east gable board | 24.41, 6.09 | 24.41, 0.58 | 7.20 | Lightpost (small) | incandescent | `#ffc27a` |
+| `light.public_door` | door lamp | 20.00, -7.22 | 20.00, -9.08 | 2.42 | HungLantern | high-pressure sodium | `#ff9330` |
+| `light.staff_door` | door lamp | -9.00, -7.22 | -9.00, -9.08 | 2.42 | HungLantern | high-pressure sodium | `#ff9330` |
+| `light.service_door` | door lamp | -19.00, -7.15 | -19.00, -9.08 | 2.52 | HungLantern | high-pressure sodium | `#ff9330` |
+| `light.intake1` | dock lamp, under the canopy | 24.15, 2.96 | 24.15, 0.00 | 3.86 | Worklight | fluorescent | `#e4f5e1` |
+| `light.intake2` | dock lamp, under the canopy | 24.15, 8.10 | 24.15, 5.14 | 3.86 | Worklight | fluorescent | `#e4f5e1` |
+| `light.outbound` | dock lamp, under the canopy | 24.15, 10.67 | 24.15, 7.71 | 3.86 | Worklight | fluorescent | `#e4f5e1` |
+| `light.gable_flood` | court floodlight at the east peak | 24.15, 7.31 | 24.15, 1.93 | 7.03 | Floodlight | high-pressure sodium | `#ff9330` |
+| `light.sign_1` | gooseneck, south board | 17.10, -6.22 | 17.10, -9.60 | 4.42 | Lightpost (small) | high-pressure sodium | `#ff9330` |
+| `light.sign_2` | gooseneck, south board | 19.90, -6.22 | 19.90, -9.60 | 4.42 | Lightpost (small) | high-pressure sodium | `#ff9330` |
+| `light.sign_3` | gooseneck, south board | 22.70, -6.22 | 22.70, -9.60 | 4.42 | Lightpost (small) | high-pressure sodium | `#ff9330` |
+| `light.gable_sign_1` | gooseneck, east gable board | 24.41, 8.79 | 24.41, 3.28 | 7.20 | Lightpost (small) | high-pressure sodium | `#ff9330` |
+| `light.gable_sign_2` | gooseneck, east gable board | 24.41, 6.09 | 24.41, 0.58 | 7.20 | Lightpost (small) | high-pressure sodium | `#ff9330` |
 
 ### 1d. The words
 
@@ -147,8 +153,8 @@ Points to check when the kit entry goes in:
   know it yet. Retain it as JSON, or teach the builder lamp lists.
 - **Single-facing pieces.** `plantDock` and `plantGate` declare `bake.facings: [4]`. The baker bakes the kit's 8 facings
   for every piece. That is harmless (the check kit's plans all fit under 4096), but only dir 4 is meant to be placed.
-- **Despeckle.** The kit's `render` despeckles every plant and fit-out piece by default (`pixelPass: 'despeckle'`), so
-  the editor bake gets the same pixels as Node.
+- **Flat light and despeckle.** The kit's `render` lights every plant and fit-out piece flat and despeckles it by
+  default (`pixelPass: 'despeckle'`), so the editor bake gets the same pixels as Node.
 - **Regenerating the options file.** Re-run `node docs/art/rigs/nmc-fish-plant-kit/checks/write-today.cjs` after any rig
   edit. The baker refuses an options file whose script hashes do not match.
 

@@ -1,7 +1,7 @@
 {
  "schema": "hidden-harbours/nmc-set-piece@1",
  "generatedBy": "NmcFishPlant 1.1.0",
- "derivedFromRigSha256": "2f2acb3701c041b91612313af9b385ed3f5aea90f111428f8588c4e65e77ccea",
+ "derivedFromRigSha256": "efa683d334c15058037a4d3ee66760e64caa7cc7ba4663b4be05e7685258245a",
  "key": "fishPlant",
  "id": "structure.nmc_fish_plant",
  "name": "The fish plant",
@@ -253,8 +253,9 @@
      2.42
     ],
     "kind": "door lamp",
-    "lamp": "incandescent",
-    "colour": "#ffc27a",
+    "lamp": "high-pressure sodium",
+    "colour": "#ff9330",
+    "era": "mid",
     "atPx": [
      1425,
      702.1
@@ -268,8 +269,9 @@
      2.42
     ],
     "kind": "door lamp",
-    "lamp": "metal halide",
-    "colour": "#e6eeff",
+    "lamp": "high-pressure sodium",
+    "colour": "#ff9330",
+    "era": "mid",
     "atPx": [
      497,
      702.1
@@ -283,8 +285,9 @@
      2.52
     ],
     "kind": "door lamp",
-    "lamp": "metal halide",
-    "colour": "#e6eeff",
+    "lamp": "high-pressure sodium",
+    "colour": "#ff9330",
+    "era": "mid",
     "atPx": [
      177,
      699.7
@@ -298,8 +301,9 @@
      3.86
     ],
     "kind": "dock lamp, under the canopy",
-    "lamp": "metal halide",
-    "colour": "#e6eeff",
+    "lamp": "fluorescent",
+    "colour": "#e4f5e1",
+    "era": "mid",
     "atPx": [
      1557.8,
      376.4
@@ -313,8 +317,9 @@
      3.86
     ],
     "kind": "dock lamp, under the canopy",
-    "lamp": "metal halide",
-    "colour": "#e6eeff",
+    "lamp": "fluorescent",
+    "colour": "#e4f5e1",
+    "era": "mid",
     "atPx": [
      1557.8,
      211.8
@@ -328,8 +333,9 @@
      3.86
     ],
     "kind": "dock lamp, under the canopy",
-    "lamp": "metal halide",
-    "colour": "#e6eeff",
+    "lamp": "fluorescent",
+    "colour": "#e4f5e1",
+    "era": "mid",
     "atPx": [
      1557.8,
      129.5
@@ -343,8 +349,9 @@
      7.03
     ],
     "kind": "court floodlight at the east peak",
-    "lamp": "metal halide",
-    "colour": "#e6eeff",
+    "lamp": "high-pressure sodium",
+    "colour": "#ff9330",
+    "era": "mid",
     "atPx": [
      1557.8,
      237
@@ -358,8 +365,9 @@
      4.42
     ],
     "kind": "gooseneck sign lamp, looking down at the south board",
-    "lamp": "incandescent",
-    "colour": "#ffc27a",
+    "lamp": "high-pressure sodium",
+    "colour": "#ff9330",
+    "era": "mid",
     "atPx": [
      1332.2,
      670
@@ -373,8 +381,9 @@
      4.42
     ],
     "kind": "gooseneck sign lamp, looking down at the south board",
-    "lamp": "incandescent",
-    "colour": "#ffc27a",
+    "lamp": "high-pressure sodium",
+    "colour": "#ff9330",
+    "era": "mid",
     "atPx": [
      1421.8,
      670
@@ -388,8 +397,9 @@
      4.42
     ],
     "kind": "gooseneck sign lamp, looking down at the south board",
-    "lamp": "incandescent",
-    "colour": "#ffc27a",
+    "lamp": "high-pressure sodium",
+    "colour": "#ff9330",
+    "era": "mid",
     "atPx": [
      1511.4,
      670
@@ -403,8 +413,9 @@
      7.2
     ],
     "kind": "gooseneck sign lamp, looking down at the east gable board",
-    "lamp": "incandescent",
-    "colour": "#ffc27a",
+    "lamp": "high-pressure sodium",
+    "colour": "#ff9330",
+    "era": "mid",
     "atPx": [
      1566.1,
      189.6
@@ -418,8 +429,9 @@
      7.2
     ],
     "kind": "gooseneck sign lamp, looking down at the east gable board",
-    "lamp": "incandescent",
-    "colour": "#ffc27a",
+    "lamp": "high-pressure sodium",
+    "colour": "#ff9330",
+    "era": "mid",
     "atPx": [
      1566.1,
      276
@@ -453,6 +465,7 @@
      ]
     ],
     "note": "the board standing on the lean-to’s eave over the public door; lettered in the picture where it faces the camera (render: one font pixel a pixel)",
+    "era": "mid",
     "cornersPx": [
      [
       1309.8,
@@ -498,6 +511,7 @@
      ]
     ],
     "note": "the delivery hours board by the door; the game’s to letter",
+    "era": "mid",
     "cornersPx": [
      [
       1492.2,
@@ -543,6 +557,7 @@
      ]
     ],
     "note": "the board on the east gable, toward the gate and Route 91; edge-on at dir 4, so the building picture cannot letter it",
+    "era": "mid",
     "cornersPx": [
      [
       1555.2,
