@@ -149,6 +149,7 @@ namespace HiddenHarbours.Tests.RigBaking
                     Assert.That(text, Does.Contain(key), s.Sprite + " sidecar lacks " + key);
                 Assert.That(Regex.Matches(text, "\"castsShadows\": true").Count, Is.EqualTo(s.Lights), s.Sprite + ": every light casts shadows");
                 Assert.That(Regex.Matches(text, "\"lampKind\": \"LED\",\\s*\"colour\": \"#f2f5ff\"").Count, Is.EqualTo(s.Lights), s.Sprite + ": every lamp at the marina is a new LED fitting, cool white");
+                if (s.Building || s.Lights > 0) Assert.That(text, Does.Contain("\"era\": \"contemporary\""), s.Sprite + ": the marina is new, so its pieces are contemporary");
                 Assert.That(Regex.IsMatch(text, "\\bpails?\\b", RegexOptions.IgnoreCase), Is.False, s.Sprite + ": the word is bucket");
             }
         }
@@ -209,6 +210,7 @@ namespace HiddenHarbours.Tests.RigBaking
             string manifest = File.ReadAllText(WaterArt + "cmbMarinaWater.today.json");
             Assert.That(Regex.Matches(manifest, "\"lampKind\": \"LED\",\\s*\"colour\": \"#f2f5ff\"").Count, Is.EqualTo(4), "the four lit fixtures each name an LED lamp");
             Assert.That(Regex.Matches(manifest, "\"lampKind\"").Count, Is.EqualTo(4), "no other water part names a lamp");
+            Assert.That(Regex.Matches(manifest, "\"era\": \"contemporary\"").Count, Is.EqualTo(4), "each lit fixture is contemporary");
         }
 
         [Test]

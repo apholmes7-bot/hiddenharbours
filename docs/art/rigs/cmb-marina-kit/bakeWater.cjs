@@ -18,7 +18,7 @@
    Night. A part with window glass also gets <file>_glow.png: those pixels only, as they glow after dark, the same size and cells as
    its day sheet. Lamps, bulbs and lanterns are not painted into it (the owner's rule of 2026-12-05): the game lights each lamp, and
    each lamp's place is in the manifest. A fixture with a lamp says which part of it is the lamp, and its kind and colour
-   (`lamp`: the marina's fittings are new, so LED, after the owner's rulings of 2026-12-05).
+   (`lamp`: the marina's fittings are new, so LED, after the owner's rulings of 2026-12-05), and its era, contemporary (round 7).
 
    Writes (the default outDir is Assets/_Project/Art/Sprites/Cumberland/MarinaWater; with another outDir no meta is written):
      CmbWater_<part>_<page>.png (+ _glow) . cmbMarinaWater.today.json (every part, frame, rect, pivot, sha256 and its rows)  */
@@ -166,7 +166,7 @@ function bake(outDir, opts) { opts = opts || {}; const real = !!opts.real, ctx =
       pivot: d.floating ? 'the module origin on the mean waterline (z 0); its deck is freeboard above it' : 'the module origin on its deck (world z = elevation)' }, cells, 0); }
   for (const fx of FIXTURES) { const d = defineFixture(ctx, fx), keep = fixtureKeep(ctx, d), cells = frames(ctx, d.modelKey, keep);
     record(fx.key, fx.label, { pieces: fx.pieces, fixture: fx.item ? fx.item.kind : fx.items.map(i => i.kind), source: 'nmc-marina-kit/marinaRig.js (MarinaGeo.BUILD)', standsOn: 'a deck or the apron (its pivot is its foot)',
-      pivot: 'the fixture’s foot on the deck it stands on', ...(fx.lamp ? { lamp: Object.assign({ what: fx.lamp.what }, LK.kindOf({ kind: fx.lamp.kind, p: fx.key, c: null }), { when: 'night', painted: false }) } : {}) }, cells, FREEBOARD); }
+      pivot: 'the fixture’s foot on the deck it stands on', ...(fx.lamp ? { lamp: Object.assign({ what: fx.lamp.what }, LK.kindOf({ kind: fx.lamp.kind, p: fx.key, c: null }), { when: 'night', painted: false, era: LK.eraOf('contemporary', [LK.kindOf({ kind: fx.lamp.kind, p: fx.key, c: null })], fx.key) }) } : {}) }, cells, FREEBOARD); }
   { const cells = []; const poses = [];
     for (let step = 0; step < STEPS; step++) { const g = defineGangway(ctx, step), c = frames(ctx, g.modelKey); poses.push({ step, drop: g.drop, tide: g.tide, landZ: r3(APRON - g.drop) }); for (const q of c) { q.frame = step * FACINGS + q.frame; cells.push(q); } }
     // one part per tide step, as Nine Mile Creek's gangway poses

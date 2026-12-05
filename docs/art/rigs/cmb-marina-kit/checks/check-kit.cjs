@@ -88,5 +88,12 @@ row(!missing.length, 'group-a', LIST.length + ' items of the handoff’s Group A
 // their lamp in the water manifest, LED in its colour, lit by the game and not painted; no other water part names a lamp
 { const LKc = require('../lib/lampKinds.cjs'), lit = water.parts.filter(p => p.lamp), want = ['dock_light', 'gate', 'lamp_post', 'pedestal'];
   row(JSON.stringify(lit.map(p => p.key).sort()) === JSON.stringify(want) && lit.every(p => p.lamp.lampKind === 'LED' && p.lamp.colour === LKc.KINDS.LED && p.lamp.painted === false), 'water-lamp-kinds', lit.length + ' water fixtures with a lamp (' + lit.map(p => p.key).join(', ') + '), each LED (' + LKc.KINDS.LED + '), lit by the game'); }
+// eras (the owner's round 7): the marina is new, so every building, and every piece with a lamp or a board, says contemporary, and so
+// does each lit fixture on the water side; a contemporary piece's lamps are LED, metal halide or neon
+{ const GP = path.join(__dirname, '..', 'gameplay'), want = [], wrong = [];
+  for (const f of fs.readdirSync(GP).filter(f => f.endsWith('.gameplay.json'))) { const sc = JSON.parse(fs.readFileSync(path.join(GP, f), 'utf8')), ls = (sc.light || {}).lights || [];
+    if (sc.building || ls.length || (sc.boards || []).length) { want.push(f); if (sc.era !== 'contemporary') wrong.push(f); } else if (sc.era !== undefined) wrong.push(f); }
+  const wl = water.parts.filter(p => p.lamp), wOk = wl.length === 4 && wl.every(p => p.lamp.era === 'contemporary');
+  row(want.length > 0 && !wrong.length && wOk, 'eras', want.length + ' sidecars (the four buildings and the NO WAKE sign) and the ' + wl.length + ' lit water fixtures say contemporary' + (wrong.length ? '; wrong: ' + wrong.join(', ') : '')); }
 console.log('RESULT  ' + (n - bad) + ' / ' + n + ' passed' + (bad ? ', ' + bad + ' FAILED' : ''));
 process.exitCode = bad ? 1 : 0;

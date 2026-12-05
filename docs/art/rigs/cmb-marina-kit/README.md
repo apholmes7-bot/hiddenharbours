@@ -83,6 +83,10 @@ Sizes and pivots for every sprite and frame are in the two manifests and `pins/`
   boards are painted, lit from outside by their goosenecks, so none has a glow picture of its own.
 - The water side's lit fixtures name their lamp in the water manifest (`lamp`: which part is the lamp, `lampKind`, `colour`):
   the pedestal's light dome, the dock light's lens, the lamp post's lantern and the lamp on the gate post. All LED, lit by the game.
+- Every building, and every piece with a lamp or a board, records its era in its sidecar (`era`), after the owner's round 7: signs
+  and lamps follow the building's age and look. The marina is new, so every piece here is `contemporary`, and so is each lit water
+  fixture. The era table and its rule (rustic: painted boards and warm lamps; contemporary: LED, metal halide, neon or backlit boxes)
+  are in `lib/lampKinds.cjs`, which stops a bake whose lamps do not fit their piece's era.
 
 ## What these bakes do not do
 

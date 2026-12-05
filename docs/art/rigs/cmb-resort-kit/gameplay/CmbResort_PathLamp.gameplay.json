@@ -109,6 +109,7 @@
  "map": null,
  "boards": [],
  "fronts": [],
+ "era": "contemporary",
  "light": {
   "emitters": [
    "glow"
