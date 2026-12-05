@@ -14,7 +14,7 @@ namespace HiddenHarbours.Tests.RigBaking
     /// <c>bakeWater.cjs</c> (the water side, the wharf rig and marina kit at Cumberland's sizes). Every pinned row is a row
     /// of the two records, ids unchanged. Each picture is the pinned PNG with its pivot inside it, at 32 px a metre, point
     /// filtered and uncompressed. Each shore piece has its gameplay sidecar, and each building has its night picture
-    /// (<c>_glow</c>). Each sign board carries plain working words or is blank, waiting for a name. Each water sheet's meta
+    /// (<c>_glow</c>). Each sign board carries plain working words or the name the owner gave, or is blank, waiting for a name. Each water sheet's meta
     /// cuts its eight facings. No silhouette edge carries a retired outline colour.
     /// The pins are the plain tables under <c>cmb-marina-kit/pins/</c>, written by the two bakes. File reads and one image
     /// decode per picture: no rig host. <c>cmb-marina-kit/checks/check-kit.cjs</c> holds the same pins (and draws the shore
@@ -31,8 +31,8 @@ namespace HiddenHarbours.Tests.RigBaking
         /// <summary>The outline colours the look rules retired: the old rig keyline and the set-pieces kit's.</summary>
         static readonly Color32[] RetiredOutlines = { new Color32(0x1a, 0x1c, 0x22, 255), new Color32(0x10, 0x1d, 0x21, 255) };
 
-        /// <summary>The words a board may carry: plain working words. The marina, resort and course have no names yet.</summary>
-        static readonly HashSet<string> WorkingWords = new HashSet<string> { "FUEL", "OFFICE", "CHANDLERY", "WASHROOMS SHOWERS", "BOAT SHED", "NO WAKE" };
+        /// <summary>The words a board may carry: plain working words, and the marina's name as the owner gave it (2026-12-05).</summary>
+        static readonly HashSet<string> WorkingWords = new HashSet<string> { "FUEL", "OFFICE", "CHANDLERY", "WASHROOMS SHOWERS", "BOAT SHED", "NO WAKE", "CUMBERLAND COVE MARINA" };
 
         sealed class Pin
         {
@@ -148,6 +148,7 @@ namespace HiddenHarbours.Tests.RigBaking
                 foreach (string key in new[] { "\"foot\"", "\"colliders\"", "\"sort\"", "\"walk\"", "\"layer\"", "\"sprite\"" })
                     Assert.That(text, Does.Contain(key), s.Sprite + " sidecar lacks " + key);
                 Assert.That(Regex.Matches(text, "\"castsShadows\": true").Count, Is.EqualTo(s.Lights), s.Sprite + ": every light casts shadows");
+                Assert.That(Regex.Matches(text, "\"lampKind\": \"LED\",\\s*\"colour\": \"#f2f5ff\"").Count, Is.EqualTo(s.Lights), s.Sprite + ": every lamp at the marina is a new LED fitting, cool white");
                 Assert.That(Regex.IsMatch(text, "\\bpails?\\b", RegexOptions.IgnoreCase), Is.False, s.Sprite + ": the word is bucket");
             }
         }
@@ -181,9 +182,9 @@ namespace HiddenHarbours.Tests.RigBaking
         }
 
         [Test]
-        public void SignBoards_CarryPlainWorkingWords_OrStandBlank_WaitingForAName()
+        public void SignBoards_CarryPlainWorkingWords_OrTheGivenName()
         {
-            int boards = 0, blank = 0;
+            int boards = 0, named = 0;
             foreach (var s in Sprites())
             {
                 string side = File.ReadAllText(Kit + "gameplay/" + s.Sprite + ".gameplay.json");
@@ -193,11 +194,11 @@ namespace HiddenHarbours.Tests.RigBaking
                     bool lettered = m.Groups[1].Value != "null", waiting = m.Groups[3].Value != "null";
                     Assert.That(lettered ^ waiting, s.Sprite + ": a board is lettered or waits for a name, not both or neither");
                     if (lettered) Assert.That(WorkingWords.Contains(m.Groups[2].Value), s.Sprite + ": \"" + m.Groups[2].Value + "\" is not a plain working word");
-                    else blank++;
+                    if (m.Groups[2].Value == "CUMBERLAND COVE MARINA") named++;
                 }
             }
             Assert.That(boards, Is.GreaterThanOrEqualTo(7), "the six building boards and the NO WAKE sign");
-            Assert.That(blank, Is.GreaterThanOrEqualTo(1), "the marina's name board stands blank until the owner names it");
+            Assert.That(named, Is.EqualTo(1), "the marina's name board carries the name the owner gave");
         }
 
         [Test]

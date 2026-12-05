@@ -178,47 +178,47 @@
    "rows": [
     "prop.cmb_marina_name_board"
    ],
-   "words": null,
-   "waitingFor": "the marina’s name",
-   "lettering": "none: the board is drawn blank; the name goes on as a layer of its own over these corners once the owner gives it",
+   "words": "CUMBERLAND COVE MARINA",
+   "waitingFor": null,
+   "lettering": "painted on the board in this sprite",
    "cornersM": [
     [
      -1.55,
-     -2.96,
-     3.65
+     -3.38,
+     3.52
     ],
     [
      1.55,
-     -2.96,
-     3.65
+     -3.38,
+     3.52
     ],
     [
      1.55,
-     -2.96,
-     4.35
+     -3.38,
+     4.32
     ],
     [
      -1.55,
-     -2.96,
-     4.35
+     -3.38,
+     4.32
     ]
    ],
    "cornersPx": [
     [
      183.4,
-     192.411
+     204.237
     ],
     [
      282.6,
-     192.411
+     204.237
     ],
     [
      282.6,
-     175.251
+     184.626
     ],
     [
      183.4,
-     175.251
+     184.626
     ]
    ]
   },
@@ -331,14 +331,15 @@
    {
     "at": [
      -0.868,
-     -3.24,
-     4.71
+     -3.66,
+     4.68
     ],
     "px": [
      205.224,
-     172.186
+     181.56
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.55,
     "reachM": 3.2,
     "when": "night",
@@ -347,14 +348,15 @@
    {
     "at": [
      0.868,
-     -3.24,
-     4.71
+     -3.66,
+     4.68
     ],
     "px": [
      260.776,
-     172.186
+     181.56
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.55,
     "reachM": 3.2,
     "when": "night",
@@ -370,7 +372,8 @@
      121.96,
      204.947
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.45,
     "reachM": 2.6,
     "when": "night",
@@ -386,7 +389,8 @@
      158.44,
      204.947
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.45,
     "reachM": 2.6,
     "when": "night",
@@ -402,7 +406,8 @@
      208.04,
      204.947
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.45,
     "reachM": 2.6,
     "when": "night",
@@ -418,7 +423,8 @@
      257.96,
      204.947
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.45,
     "reachM": 2.6,
     "when": "night",
@@ -434,7 +440,8 @@
      233,
      239.936
     ],
-    "colour": "#ffd39a",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.4,
     "reachM": 3.5,
     "when": "night",

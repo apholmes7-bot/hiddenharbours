@@ -12,14 +12,14 @@
  "ids": [
   "prop.cmb_club_gate_sign"
  ],
- "reuses": "cmb-resort-kit (Group B): B.cmbGateSign, the resort’s gate sign, its boards waiting for the club’s name",
+ "reuses": "cmb-resort-kit (Group B): B.cmbGateSign, the resort’s gate sign, lettered CUMBERLAND / LINKS on both faces",
  "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
  "sprite": {
   "file": "CmbCourse_GateSign.png",
-  "w": 82,
+  "w": 90,
   "h": 78,
   "pivotPx": [
-   41,
+   45,
    68
   ],
   "pivotUnity": [
@@ -35,15 +35,15 @@
   "drawnAt": "the rows’ own facing"
  },
  "size": {
-  "w": 2.4,
+  "w": 2.74,
   "d": 0.4,
   "h": 2.58,
   "floor": 0
  },
  "bounds": {
   "e": [
-   -1.25,
-   1.25
+   -1.37,
+   1.37
   ],
   "n": [
    -0.45,
@@ -59,8 +59,8 @@
   0
  ],
  "footprint": [
-  -1.25,
-  1.25,
+  -1.37,
+  1.37,
   -0.45,
   0.35
  ],
@@ -74,19 +74,19 @@
    "what": "the club’s gate sign",
    "pts": [
     [
-     -1.25,
+     -1.37,
      -0.45
     ],
     [
-     1.25,
+     1.37,
      -0.45
     ],
     [
-     1.25,
+     1.37,
      0.35
     ],
     [
-     -1.25,
+     -1.37,
      0.35
     ]
    ]
@@ -100,7 +100,7 @@
  },
  "stations": [],
  "options": {
-  "waiting": "the club’s name"
+  "words": "CUMBERLAND|LINKS"
  },
  "boards": [
   {
@@ -108,46 +108,46 @@
    "rows": [],
    "face": "S",
    "seen": true,
-   "words": null,
-   "waitingFor": "the club’s name",
-   "lettering": "none: the board is drawn blank; the name goes on as a layer of its own over these corners once the owner gives it",
+   "words": "CUMBERLAND LINKS",
+   "waitingFor": null,
+   "lettering": "painted on the board in this sprite, one art pixel a pixel",
    "cornersM": [
     [
-     -0.95,
+     -1.07,
      -0.06,
      1.05
     ],
     [
-     0.95,
+     1.07,
      -0.06,
      1.05
     ],
     [
-     0.95,
+     1.07,
      -0.06,
      1.85
     ],
     [
-     -0.95,
+     -1.07,
      -0.06,
      1.85
     ]
    ],
    "cornersPx": [
     [
-     10.6,
+     10.76,
      43.495
     ],
     [
-     71.4,
+     79.24,
      43.495
     ],
     [
-     71.4,
+     79.24,
      23.884
     ],
     [
-     10.6,
+     10.76,
      23.884
     ]
    ]
@@ -157,46 +157,46 @@
    "rows": [],
    "face": "N",
    "seen": false,
-   "words": null,
-   "waitingFor": "the club’s name",
-   "lettering": "none: the board is drawn blank; the name goes on as a layer of its own over these corners once the owner gives it",
+   "words": "CUMBERLAND LINKS",
+   "waitingFor": null,
+   "lettering": "painted on the board in this sprite, one art pixel a pixel",
    "cornersM": [
     [
-     -0.95,
+     -1.07,
      0.06,
      1.85
     ],
     [
-     0.95,
+     1.07,
      0.06,
      1.85
     ],
     [
-     0.95,
+     1.07,
      0.06,
      1.05
     ],
     [
-     -0.95,
+     -1.07,
      0.06,
      1.05
     ]
    ],
    "cornersPx": [
     [
-     10.6,
+     10.76,
      21.416
     ],
     [
-     71.4,
+     79.24,
      21.416
     ],
     [
-     71.4,
+     79.24,
      41.027
     ],
     [
-     10.6,
+     10.76,
      41.027
     ]
    ]
@@ -210,15 +210,16 @@
   "lights": [
    {
     "at": [
-     -0.532,
+     -0.599,
      -0.34,
      2.21
     ],
     "px": [
-     23.976,
+     25.826,
      20.819
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.55,
     "reachM": 3.2,
     "when": "night",
@@ -226,15 +227,16 @@
    },
    {
     "at": [
-     0.532,
+     0.599,
      -0.34,
      2.21
     ],
     "px": [
-     58.024,
+     64.174,
      20.819
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.55,
     "reachM": 3.2,
     "when": "night",
@@ -242,15 +244,16 @@
    },
    {
     "at": [
-     -0.532,
+     -0.599,
      0.34,
      2.21
     ],
     "px": [
-     23.976,
+     25.826,
      6.832
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.55,
     "reachM": 3.2,
     "when": "night",
@@ -258,15 +261,16 @@
    },
    {
     "at": [
-     0.532,
+     0.599,
      0.34,
      2.21
     ],
     "px": [
-     58.024,
+     64.174,
      6.832
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.55,
     "reachM": 3.2,
     "when": "night",

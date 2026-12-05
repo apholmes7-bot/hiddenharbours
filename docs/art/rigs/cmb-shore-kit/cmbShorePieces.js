@@ -93,7 +93,7 @@
     for (const [a, b] of [[HATCH.u0 - 1.22, HATCH.u0 - 0.1], [HATCH.u1 + 0.1, HATCH.u1 + 1.22]]) {
       fbox(C, M, a, b, HATCH.z0 - 0.02, HATCH.z1 + 0.02, 0, 0.05, 'blue', { tag: 'shutter', tex: TEX.boardsN });
       fbox(C, M, a + 0.06, b - 0.06, (HATCH.z0 + HATCH.z1) / 2 - 0.04, (HATCH.z0 + HATCH.z1) / 2 + 0.04, 0.05, 0.065, 'blue', { tag: 'shutter.ledge' }); }
-    board(C, 'canteen', -0.95, 0.95, n0, fz + 2.06, fz + 2.48, { words: 'CANTEEN', mat: 'navy', ink: 'trimW', d: 0.05 });
+    board(C, 'canteen', -0.95, 0.95, n0, fz + 2.06, fz + 2.48, { words: 'CANTEEN', mat: 'navy', ink: 'trimW', d: 0.05, lampKind: 'incandescent' });   // an old seasonal shack's goosenecks
     // the ends and the back: a small window in the west end, the staff door in the back
     const WW = { u0: 1.4, u1: 2.4, z0: fz + 1.1, z1: fz + 1.9 }, west = sideWall(C, n0, n1, e0, eave, -1, { z0: fz, holes: [WW], outline: gableOutline(n1 - n0, fz, eave, (n1 - n0) / 2, eave + (n1 - n0) / 2 * p) });
     marineWin(C, west, WW); sideWall(C, n0, n1, e1, eave, 1, { z0: fz, outline: gableOutline(n1 - n0, fz, eave, (n1 - n0) / 2, eave + (n1 - n0) / 2 * p) });

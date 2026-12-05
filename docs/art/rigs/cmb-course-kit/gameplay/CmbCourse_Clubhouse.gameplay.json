@@ -525,9 +525,9 @@
    ],
    "face": "S",
    "seen": true,
-   "words": null,
-   "waitingFor": "the club’s name",
-   "lettering": "none: the board is drawn blank; the name goes on as a layer of its own over these corners once the owner gives it",
+   "words": "CUMBERLAND LINKS",
+   "waitingFor": null,
+   "lettering": "painted on the board in this sprite, one art pixel a pixel",
    "cornersM": [
     [
      -2.3,
@@ -587,6 +587,7 @@
      207.4,
      387.364
     ],
+    "lampKind": "incandescent",
     "colour": "#ffc774",
     "intensity": 0.5,
     "reachM": 4.2,
@@ -603,6 +604,7 @@
      274.6,
      387.364
     ],
+    "lampKind": "incandescent",
     "colour": "#ffc774",
     "intensity": 0.5,
     "reachM": 4.2,
@@ -619,7 +621,8 @@
      212.328,
      358.526
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.55,
     "reachM": 3.2,
     "when": "night",
@@ -635,7 +638,8 @@
      269.672,
      358.526
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.55,
     "reachM": 3.2,
     "when": "night",
@@ -651,6 +655,7 @@
      858.6,
      225.896
     ],
+    "lampKind": "incandescent",
     "colour": "#ffc774",
     "intensity": 0.5,
     "reachM": 4.2,
@@ -667,6 +672,7 @@
      858.6,
      166.245
     ],
+    "lampKind": "incandescent",
     "colour": "#ffc774",
     "intensity": 0.5,
     "reachM": 4.2,
@@ -683,7 +689,8 @@
      519.784,
      376.799
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.55,
     "reachM": 3.2,
     "when": "night",
@@ -699,7 +706,8 @@
      602.216,
      376.799
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.55,
     "reachM": 3.2,
     "when": "night",
@@ -715,7 +723,8 @@
      561,
      367.753
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "incandescent",
+    "colour": "#ffc774",
     "intensity": 0.5,
     "reachM": 4.5,
     "when": "night",

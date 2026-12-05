@@ -13,7 +13,7 @@ let n = 0, bad = 0; const row = (ok, id, msg) => { n++; if (!ok) bad++; console.
 const tsv = (f) => fs.readFileSync(path.join(KIT, 'pins', f), 'utf8').trim().split('\n').slice(1).map(l => l.split('\t'));
 const shaFile = (f) => H.sha(fs.readFileSync(f)), shaLf = (f) => H.sha(H.lf(f)), today = JSON.parse(fs.readFileSync(path.join(ART, 'cmbResort.today.json'), 'utf8'));
 const side = (name) => JSON.parse(fs.readFileSync(path.join(KIT, 'gameplay', name + '.gameplay.json'), 'utf8'));
-const WORDS = new Set(['DINING ROOM']);   // plain working words: no names
+const WORDS = new Set(['DINING ROOM', 'THE CUMBERLAND INN']);   // plain working words, and the resort's name as the owner gave it (2026-12-05)
 
 // 1. sources: the scripts the bake reads and the record are the files on disk
 row(today.kit.scripts.every(s => shaLf(path.join(RIGS, s.path)) === s.sha256Lf) && today.kit.scripts.length === BK.SCRIPTS.length, 'scripts', 'the manifest’s ' + today.kit.scripts.length + ' script hashes are the files on disk');
@@ -51,13 +51,13 @@ for (const md of mods) { const file = path.join(ART, md.name + '.png'), m = meta
     && oneTexel(m) && /spriteMode: 2\n/.test(m) && md.w <= 4096 && md.h <= 4096;
   row(ok, 'module ' + md.name, md.frames.length + ' facings (' + want.join(' ') + '), ' + md.w + 'x' + md.h + ': drawn again, the committed bytes, a sprite a facing'); }
 
-// 5. the boards and the front: on the lodge (and the gate sign), plain working words or blank and waiting for a name
+// 5. the boards and the front: on the lodge (and the gate sign), plain working words or the resort's name
 const boards = done.flatMap(q => (side(q.sp.name).boards || []).map(b => Object.assign({ sprite: q.sp.name }, b)));
 row(boards.length === 4 && boards.every(b => (b.words && WORDS.has(b.words) && !b.waitingFor) || (!b.words && b.waitingFor)) && boards.every(b => b.cornersPx && b.cornersPx.length === 4), 'board-words', boards.map(b => b.sprite.replace('CmbResort_', '') + ' ' + (b.words || '[blank: ' + b.waitingFor + ']')).join(' | '));
 const lodge = side('CmbResort_Lodge');
 row(today.onLodge.every(o => (o.what === 'board' ? lodge.boards : lodge.fronts).some(q => q.id === o.part && q.rows.includes(o.id))), 'on-lodge', today.onLodge.map(o => o.id.replace(/^\w+\.cmb_/, '') + ' as the lodge’s ' + o.part).join(', '));
 const gate = side('CmbResort_GateSign');
-row(gate.boards.length === 2 && gate.boards.every(b => !b.words && b.waitingFor) && gate.boards.filter(b => b.seen).length === 1 && gate.light.lights.length === 4, 'gate-sign', 'blank on both faces, the face seen at its facing marked, a gooseneck pair a face');
+row(gate.boards.length === 2 && gate.boards.every(b => b.words === 'THE CUMBERLAND INN' && !b.waitingFor) && gate.boards.filter(b => b.seen).length === 1 && gate.light.lights.length === 4 && gate.size.w === 3.49, 'gate-sign', 'THE CUMBERLAND / INN on both faces, the back read from the north, the face seen at its facing marked, a gooseneck pair a face, the sign 3.49 m wide to fit its words');
 
 // 6. the boardwalk: twelve lengths, joint to joint from the plan's (193, -62) to (126, -126); each length's deck ends where the next begins
 const walks = done.filter(q => q.sp.kind === 'cmbWalk').map(q => q.sp).sort((a, b) => a.name < b.name ? -1 : 1), toMap = (sp) => { const th = sp.dir * Math.PI / 4, ct = Math.cos(th), st = Math.sin(th); return (p) => [-(ct * p[0] - st * p[1]), -(st * p[0] + ct * p[1])]; };
@@ -87,5 +87,12 @@ const missing = LIST.filter(([, ks]) => !ks.every(k => names.has(k))).map(([l]) 
 const front = lodge.fronts.some(q => q.id === 'diningFront') && lodge.boards.some(b => b.words === 'DINING ROOM'), nights = done.filter(q => q.sp.building).every(q => q.f.night);
 row(!missing.length && front && nights, 'group-b', LIST.length + ' items of the handoff’s Group B list each have their pictures; the dining room and bar front is drawn on the lodge; every building has its night picture' + (missing.length ? '; missing: ' + missing.join(', ') : ''));
 
+// 9. lamp kinds (the owner's rulings of 2026-12-05, rounds 5 and 6): every lamp names its kind and that kind's colour. The cottages' porch
+//    lamps, the door lanterns and the verandah's lights are incandescent; the path lamps and the signs' goosenecks are new LED fittings.
+{ const LKc = require('../../cmb-marina-kit/lib/lampKinds.cjs'), byKind = {}; let ok = true;
+  for (const q of done) for (const l of ((side(q.sp.name).light || {}).lights || [])) { ok = ok && LKc.KINDS[l.lampKind] === l.colour; (byKind[l.lampKind] = byKind[l.lampKind] || new Set()).add(q.sp.name.replace('CmbResort_', '')); }
+  const names = Object.keys(byKind).sort();
+  ok = ok && names.join() === 'LED,incandescent' && byKind.LED.has('PathLamp') && byKind.LED.has('GateSign') && !byKind.incandescent.has('PathLamp') && byKind.incandescent.has('Cottage_b');
+  row(ok, 'lamp-kinds', names.map(k => k + ' (' + LKc.KINDS[k] + '): ' + [...byKind[k]].join(', ')).join('; ')); }
 console.log('RESULT  ' + (n - bad) + ' / ' + n + ' passed' + (bad ? ', ' + bad + ' FAILED' : ''));
 process.exitCode = bad ? 1 : 0;
