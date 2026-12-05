@@ -1,6 +1,6 @@
 {
   "schema": "hidden-harbours/tavern-furniture-piece@1",
-  "generatedBy": "TavernFurniture 1.0.0",
+  "generatedBy": "TavernFurniture 1.1.0",
   "key": "woodBox",
   "id": "prop.tavern_wood_box",
   "name": "Wood box",
@@ -88,6 +88,10 @@
       0.65,
       0
     ]
+  },
+  "view": {
+    "elevationDeg": 40,
+    "camera": "NmcStores camBasis at ELEV 40, the camera of the Nine Mile Creek street buildings: a top shows depth x sin 40 x 32 px, a front height x cos 40 x 32 px"
   },
   "light": null,
   "facings": [

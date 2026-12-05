@@ -1,6 +1,6 @@
 {
   "schema": "hidden-harbours/tavern-furniture-piece@1",
-  "generatedBy": "TavernFurniture 1.0.0",
+  "generatedBy": "TavernFurniture 1.1.0",
   "key": "pictureLighthouse",
   "id": "prop.tavern_picture_lighthouse",
   "name": "Picture: a lighthouse on the rocks",
@@ -10,11 +10,11 @@
   "units": "metres. Plan: e east, n north, z up, the show face south at dir 4. Piece frame (bounds, colliders, points): (-e, -n, z), +x right, +y the show face, +z up.",
   "size": {
     "w": 0.313,
-    "d": 0.03,
+    "d": 0.06,
     "h": 1.78,
     "px": {
       "w": 10,
-      "d": 1
+      "d": 2
     },
     "note": "A piece is its metres x 32 pixels across at dir 4 (32 px/m, scale 1)."
   },
@@ -24,7 +24,7 @@
       0.15625
     ],
     "n": [
-      -0.03,
+      -0.06,
       0
     ]
   },
@@ -35,10 +35,10 @@
     ],
     "y": [
       0.004,
-      0.032
+      0.055
     ],
     "z": [
-      1.326,
+      1.31,
       1.784
     ]
   },
@@ -64,6 +64,10 @@
       0,
       1.795
     ]
+  },
+  "view": {
+    "elevationDeg": 40,
+    "camera": "NmcStores camBasis at ELEV 40, the camera of the Nine Mile Creek street buildings: a top shows depth x sin 40 x 32 px, a front height x cos 40 x 32 px"
   },
   "light": null,
   "facings": [
@@ -120,7 +124,7 @@
     {
       "dir": 0,
       "w": 24,
-      "h": 26,
+      "h": 27,
       "pivot": [
         11,
         7
@@ -128,7 +132,7 @@
     },
     {
       "dir": 7,
-      "w": 22,
+      "w": 23,
       "h": 31,
       "pivot": [
         10,
@@ -137,8 +141,8 @@
     },
     {
       "dir": 6,
-      "w": 15,
-      "h": 32,
+      "w": 16,
+      "h": 33,
       "pivot": [
         6,
         9
@@ -146,7 +150,7 @@
     },
     {
       "dir": 5,
-      "w": 22,
+      "w": 23,
       "h": 31,
       "pivot": [
         10,
@@ -156,7 +160,7 @@
     {
       "dir": 4,
       "w": 24,
-      "h": 26,
+      "h": 27,
       "pivot": [
         11,
         6
@@ -164,7 +168,7 @@
     },
     {
       "dir": 3,
-      "w": 22,
+      "w": 23,
       "h": 31,
       "pivot": [
         11,
@@ -173,8 +177,8 @@
     },
     {
       "dir": 2,
-      "w": 15,
-      "h": 32,
+      "w": 16,
+      "h": 33,
       "pivot": [
         8,
         9
@@ -182,7 +186,7 @@
     },
     {
       "dir": 1,
-      "w": 22,
+      "w": 23,
       "h": 31,
       "pivot": [
         11,
@@ -225,11 +229,11 @@
         "frame": 2,
         "dir": 6,
         "pivot": [
-          6,
+          5,
           4
         ],
         "crop": [
-          0,
+          1,
           5
         ]
       },
@@ -261,11 +265,11 @@
         "frame": 5,
         "dir": 3,
         "pivot": [
-          6,
+          7,
           4
         ],
         "crop": [
-          5,
+          4,
           4
         ]
       },
@@ -285,11 +289,11 @@
         "frame": 7,
         "dir": 1,
         "pivot": [
-          6,
+          7,
           4
         ],
         "crop": [
-          5,
+          4,
           5
         ]
       }

@@ -1,6 +1,6 @@
 {
   "schema": "hidden-harbours/tavern-furniture-piece@1",
-  "generatedBy": "TavernFurniture 1.0.0",
+  "generatedBy": "TavernFurniture 1.1.0",
   "key": "coatStand",
   "id": "prop.tavern_coat_stand",
   "name": "Coat stand with an oilskin",
@@ -88,6 +88,10 @@
       0,
       1.74
     ]
+  },
+  "view": {
+    "elevationDeg": 40,
+    "camera": "NmcStores camBasis at ELEV 40, the camera of the Nine Mile Creek street buildings: a top shows depth x sin 40 x 32 px, a front height x cos 40 x 32 px"
   },
   "light": null,
   "facings": [

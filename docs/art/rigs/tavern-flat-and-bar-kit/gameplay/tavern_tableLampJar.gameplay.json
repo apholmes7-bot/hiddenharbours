@@ -1,6 +1,6 @@
 {
   "schema": "hidden-harbours/tavern-furniture-piece@1",
-  "generatedBy": "TavernFurniture 1.0.0",
+  "generatedBy": "TavernFurniture 1.1.0",
   "key": "tableLampJar",
   "id": "prop.tavern_table_lamp_jar",
   "name": "Table lamp, blue ginger jar",
@@ -65,25 +65,127 @@
       0.33
     ]
   },
+  "view": {
+    "elevationDeg": 40,
+    "camera": "NmcStores camBasis at ELEV 40, the camera of the Nine Mile Creek street buildings: a top shows depth x sin 40 x 32 px, a front height x cos 40 x 32 px"
+  },
   "light": {
-    "emitters": [
-      "glow"
-    ],
+    "by": "the game",
     "when": "switched on",
-    "glow": "SetPiece_tavern_tableLampJar_glow.png",
-    "lamps": [
+    "note": "The lamp is drawn unlit and the game lights it at this point; nothing lit is painted into any picture.",
+    "points": [
       {
+        "name": "light",
         "at": [
           0,
           0,
           0.33
         ],
+        "height": 0.33,
         "colour": "#ffd9a0",
         "intensity": 0.6,
-        "radius": 0.9
+        "radius": 0.9,
+        "pixels": [
+          {
+            "frame": 0,
+            "dir": 0,
+            "px": [
+              6,
+              5.91
+            ],
+            "pixel": [
+              6,
+              5
+            ]
+          },
+          {
+            "frame": 1,
+            "dir": 7,
+            "px": [
+              6,
+              5.91
+            ],
+            "pixel": [
+              6,
+              5
+            ]
+          },
+          {
+            "frame": 2,
+            "dir": 6,
+            "px": [
+              6,
+              5.91
+            ],
+            "pixel": [
+              6,
+              5
+            ]
+          },
+          {
+            "frame": 3,
+            "dir": 5,
+            "px": [
+              6,
+              5.91
+            ],
+            "pixel": [
+              6,
+              5
+            ]
+          },
+          {
+            "frame": 4,
+            "dir": 4,
+            "px": [
+              6,
+              5.91
+            ],
+            "pixel": [
+              6,
+              5
+            ]
+          },
+          {
+            "frame": 5,
+            "dir": 3,
+            "px": [
+              6,
+              5.91
+            ],
+            "pixel": [
+              6,
+              5
+            ]
+          },
+          {
+            "frame": 6,
+            "dir": 2,
+            "px": [
+              6,
+              5.91
+            ],
+            "pixel": [
+              6,
+              5
+            ]
+          },
+          {
+            "frame": 7,
+            "dir": 1,
+            "px": [
+              6,
+              5.91
+            ],
+            "pixel": [
+              6,
+              5
+            ]
+          }
+        ]
       }
     ],
-    "shade": "warm stepped: edge, middle and centre tones of the shade, the open top brightest"
+    "pixelNote": "px: the light point in the frame's cell, pixels from the cell's top-left (the pivot plus SetPieceDef.ScreenOffsetPx); pixel: the pixel it falls in"
   },
   "facings": [
     {
@@ -314,5 +416,5 @@
       }
     ]
   },
-  "notes": "A blue glazed ginger-jar lamp with an empire shade. Its anchor is the base: stand it on the furniture top."
+  "notes": "A blue glazed ginger-jar lamp with an empire shade, drawn unlit (the game lights it at its light point, 0.33 m above the base). Its anchor is the base: stand it on the furniture top."
 }

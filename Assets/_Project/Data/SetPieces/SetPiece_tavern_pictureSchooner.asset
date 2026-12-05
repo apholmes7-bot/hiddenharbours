@@ -20,51 +20,51 @@ MonoBehaviour:
   Layer: raised
   Walk: behind
   Mount: wall
-  BoundsMin: {x: -0.25, y: 0.004, z: 1.332}
-  BoundsMax: {x: 0.25, y: 0.032, z: 1.754}
+  BoundsMin: {x: -0.25, y: 0.004, z: 1.336}
+  BoundsMax: {x: 0.25, y: 0.055, z: 1.759}
   Frames:
   - Sprite: {fileID: -44607038, guid: a82908a59bdd07ecc664ce136e47cba9, type: 3}
     RigDir: 0
     ShowFaces: 'N'
     BearingDeg: 0
     CameraSees: its back
-    NativeSize: {x: 30, y: 25}
-    NativePivot: {x: 14, y: 7}
-    Crop: {x: 5, y: 1}
+    NativeSize: {x: 30, y: 26}
+    NativePivot: {x: 14, y: 8}
+    Crop: {x: 5, y: 2}
     Pivot: {x: 9, y: 6}
   - Sprite: {fileID: -632150577, guid: a82908a59bdd07ecc664ce136e47cba9, type: 3}
     RigDir: 7
     ShowFaces: NE
     BearingDeg: 45
     CameraSees: its back, at a diagonal
-    NativeSize: {x: 26, y: 32}
+    NativeSize: {x: 27, y: 33}
     NativePivot: {x: 12, y: 11}
-    Crop: {x: 3, y: 5}
-    Pivot: {x: 9, y: 6}
+    Crop: {x: 4, y: 5}
+    Pivot: {x: 8, y: 6}
   - Sprite: {fileID: 739593214, guid: a82908a59bdd07ecc664ce136e47cba9, type: 3}
     RigDir: 6
     ShowFaces: E
     BearingDeg: 90
     CameraSees: its side (the show face to the east)
-    NativeSize: {x: 15, y: 35}
+    NativeSize: {x: 16, y: 35}
     NativePivot: {x: 6, y: 12}
-    Crop: {x: -3, y: 6}
-    Pivot: {x: 9, y: 6}
+    Crop: {x: -2, y: 6}
+    Pivot: {x: 8, y: 6}
   - Sprite: {fileID: 856825934, guid: a82908a59bdd07ecc664ce136e47cba9, type: 3}
     RigDir: 5
     ShowFaces: SE
     BearingDeg: 135
     CameraSees: the show face, at a diagonal
-    NativeSize: {x: 26, y: 33}
+    NativeSize: {x: 27, y: 33}
     NativePivot: {x: 12, y: 10}
-    Crop: {x: 3, y: 5}
-    Pivot: {x: 9, y: 5}
+    Crop: {x: 4, y: 5}
+    Pivot: {x: 8, y: 5}
   - Sprite: {fileID: -956855209, guid: a82908a59bdd07ecc664ce136e47cba9, type: 3}
     RigDir: 4
     ShowFaces: S
     BearingDeg: 180
     CameraSees: the show face
-    NativeSize: {x: 30, y: 25}
+    NativeSize: {x: 30, y: 26}
     NativePivot: {x: 14, y: 6}
     Crop: {x: 5, y: 0}
     Pivot: {x: 9, y: 6}
@@ -73,7 +73,7 @@ MonoBehaviour:
     ShowFaces: SW
     BearingDeg: 225
     CameraSees: the show face, at a diagonal
-    NativeSize: {x: 26, y: 33}
+    NativeSize: {x: 27, y: 33}
     NativePivot: {x: 13, y: 10}
     Crop: {x: 4, y: 5}
     Pivot: {x: 9, y: 5}
@@ -82,7 +82,7 @@ MonoBehaviour:
     ShowFaces: W
     BearingDeg: 270
     CameraSees: its side (the show face to the west)
-    NativeSize: {x: 15, y: 35}
+    NativeSize: {x: 16, y: 35}
     NativePivot: {x: 8, y: 12}
     Crop: {x: -1, y: 6}
     Pivot: {x: 9, y: 6}
@@ -91,7 +91,7 @@ MonoBehaviour:
     ShowFaces: NW
     BearingDeg: 315
     CameraSees: its back, at a diagonal
-    NativeSize: {x: 26, y: 32}
+    NativeSize: {x: 27, y: 33}
     NativePivot: {x: 13, y: 11}
     Crop: {x: 4, y: 5}
     Pivot: {x: 9, y: 6}
@@ -118,7 +118,7 @@ MonoBehaviour:
     BakedAtDeg: 0
     RigDir: 0
     Headings: []
-  GameplayJson: '{"schema":"hidden-harbours/tavern-furniture-piece@1","generatedBy":"TavernFurniture 1.0.0","key":"pictureSchooner","id":"prop.tavern_picture_schooner","name":"Picture: a schooner","defType":"SetPieceDef","scene":"","group":"flat","units":"metres. Plan: e east, n north, z up, the show face south at dir 4. Piece frame (bounds, colliders, points): (-e, -n, z), +x right, +y the show face, +z up.","size":{"w":0.5,"d":0.03,"h":1.75,"px":{"w":16,"d":1},"note":"A piece is its metres x 32 pixels across at dir 4 (32 px/m, scale 1)."},"foot":{"e":[-0.25,0.25],"n":[-0.03,0]},"bounds":{"x":[-0.25,0.25],"y":[0.004,0.032],"z":[1.332,1.754]},"layer":"raised","walk":"behind","mount":"wall","wall":"north","hang":1.75,"hangZ":1.754,"anchor":{"kind":"hanging point","z":1.754,"note":"The pivot is the hook on the wall, 1.754 m above the floor point at the wall''s foot (the design height 1.75 m, snapped to a whole pixel). The wall plane is the piece''s back."},"sort":{"layer":"raised","rule":"with the wall it hangs on: behind every figure in the room, over the wall''s own tiles"},"colliders":[],"points":{"hang":[0,0,1.754]},"light":null,"facings":[{"dir":0,"showFaces":"N","bearingDeg":0,"cameraSees":"its back"},{"dir":7,"showFaces":"NE","bearingDeg":45,"cameraSees":"its back, at a diagonal"},{"dir":6,"showFaces":"E","bearingDeg":90,"cameraSees":"its side (the show face to the east)"},{"dir":5,"showFaces":"SE","bearingDeg":135,"cameraSees":"the show face, at a diagonal"},{"dir":4,"showFaces":"S","bearingDeg":180,"cameraSees":"the show face"},{"dir":3,"showFaces":"SW","bearingDeg":225,"cameraSees":"the show face, at a diagonal"},{"dir":2,"showFaces":"W","bearingDeg":270,"cameraSees":"its side (the show face to the west)"},{"dir":1,"showFaces":"NW","bearingDeg":315,"cameraSees":"its back, at a diagonal"}],"cells":[{"dir":0,"w":30,"h":25,"pivot":[14,7]},{"dir":7,"w":26,"h":32,"pivot":[12,11]},{"dir":6,"w":15,"h":35,"pivot":[6,12]},{"dir":5,"w":26,"h":33,"pivot":[12,10]},{"dir":4,"w":30,"h":25,"pivot":[14,6]},{"dir":3,"w":26,"h":33,"pivot":[13,10]},{"dir":2,"w":15,"h":35,"pivot":[8,12]},{"dir":1,"w":26,"h":32,"pivot":[13,11]}],"sheet":{"file":"SetPiece_tavern_pictureSchooner.png","cell":[18,22],"frames":[{"frame":0,"dir":0,"pivot":[9,6],"crop":[5,1]},{"frame":1,"dir":7,"pivot":[9,6],"crop":[3,5]},{"frame":2,"dir":6,"pivot":[9,6],"crop":[-3,6]},{"frame":3,"dir":5,"pivot":[9,5],"crop":[3,5]},{"frame":4,"dir":4,"pivot":[9,6],"crop":[5,0]},{"frame":5,"dir":3,"pivot":[9,5],"crop":[4,5]},{"frame":6,"dir":2,"pivot":[9,6],"crop":[-1,6]},{"frame":7,"dir":1,"pivot":[9,6],"crop":[4,5]}]},"notes":"A gilt-framed painting of a two-masted schooner under sail, 0.50 x 0.41 m. Hangs from its top centre at 1.75 m."}'
+  GameplayJson: '{"schema":"hidden-harbours/tavern-furniture-piece@1","generatedBy":"TavernFurniture 1.1.0","key":"pictureSchooner","id":"prop.tavern_picture_schooner","name":"Picture: a schooner","defType":"SetPieceDef","scene":"","group":"flat","units":"metres. Plan: e east, n north, z up, the show face south at dir 4. Piece frame (bounds, colliders, points): (-e, -n, z), +x right, +y the show face, +z up.","size":{"w":0.5,"d":0.06,"h":1.75,"px":{"w":16,"d":2},"note":"A piece is its metres x 32 pixels across at dir 4 (32 px/m, scale 1)."},"foot":{"e":[-0.25,0.25],"n":[-0.06,0]},"bounds":{"x":[-0.25,0.25],"y":[0.004,0.055],"z":[1.336,1.759]},"layer":"raised","walk":"behind","mount":"wall","wall":"north","hang":1.75,"hangZ":1.754,"anchor":{"kind":"hanging point","z":1.754,"note":"The pivot is the hook on the wall, 1.754 m above the floor point at the wall''s foot (the design height 1.75 m, snapped to a whole pixel). The wall plane is the piece''s back."},"sort":{"layer":"raised","rule":"with the wall it hangs on: behind every figure in the room, over the wall''s own tiles"},"colliders":[],"points":{"hang":[0,0,1.754]},"view":{"elevationDeg":40,"camera":"NmcStores camBasis at ELEV 40, the camera of the Nine Mile Creek street buildings: a top shows depth x sin 40 x 32 px, a front height x cos 40 x 32 px"},"light":null,"facings":[{"dir":0,"showFaces":"N","bearingDeg":0,"cameraSees":"its back"},{"dir":7,"showFaces":"NE","bearingDeg":45,"cameraSees":"its back, at a diagonal"},{"dir":6,"showFaces":"E","bearingDeg":90,"cameraSees":"its side (the show face to the east)"},{"dir":5,"showFaces":"SE","bearingDeg":135,"cameraSees":"the show face, at a diagonal"},{"dir":4,"showFaces":"S","bearingDeg":180,"cameraSees":"the show face"},{"dir":3,"showFaces":"SW","bearingDeg":225,"cameraSees":"the show face, at a diagonal"},{"dir":2,"showFaces":"W","bearingDeg":270,"cameraSees":"its side (the show face to the west)"},{"dir":1,"showFaces":"NW","bearingDeg":315,"cameraSees":"its back, at a diagonal"}],"cells":[{"dir":0,"w":30,"h":26,"pivot":[14,8]},{"dir":7,"w":27,"h":33,"pivot":[12,11]},{"dir":6,"w":16,"h":35,"pivot":[6,12]},{"dir":5,"w":27,"h":33,"pivot":[12,10]},{"dir":4,"w":30,"h":26,"pivot":[14,6]},{"dir":3,"w":27,"h":33,"pivot":[13,10]},{"dir":2,"w":16,"h":35,"pivot":[8,12]},{"dir":1,"w":27,"h":33,"pivot":[13,11]}],"sheet":{"file":"SetPiece_tavern_pictureSchooner.png","cell":[18,22],"frames":[{"frame":0,"dir":0,"pivot":[9,6],"crop":[5,2]},{"frame":1,"dir":7,"pivot":[8,6],"crop":[4,5]},{"frame":2,"dir":6,"pivot":[8,6],"crop":[-2,6]},{"frame":3,"dir":5,"pivot":[8,5],"crop":[4,5]},{"frame":4,"dir":4,"pivot":[9,6],"crop":[5,0]},{"frame":5,"dir":3,"pivot":[9,5],"crop":[4,5]},{"frame":6,"dir":2,"pivot":[9,6],"crop":[-1,6]},{"frame":7,"dir":1,"pivot":[9,6],"crop":[4,5]}]},"notes":"A gilt-framed painting of a two-masted schooner under sail, 0.50 x 0.41 m. Hangs from its top centre at 1.75 m."}'
   State: 
   Variants: []
   HasVendor: 0

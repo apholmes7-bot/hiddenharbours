@@ -1,6 +1,6 @@
 {
   "schema": "hidden-harbours/tavern-furniture-piece@1",
-  "generatedBy": "TavernFurniture 1.0.0",
+  "generatedBy": "TavernFurniture 1.1.0",
   "key": "chalkboard",
   "id": "prop.tavern_chalkboard",
   "name": "Menu chalkboard",
@@ -10,11 +10,11 @@
   "units": "metres. Plan: e east, n north, z up, the show face south at dir 4. Piece frame (bounds, colliders, points): (-e, -n, z), +x right, +y the show face, +z up.",
   "size": {
     "w": 1.75,
-    "d": 0.04,
+    "d": 0.05,
     "h": 2.38,
     "px": {
       "w": 56,
-      "d": 1
+      "d": 2
     },
     "note": "A piece is its metres x 32 pixels across at dir 4 (32 px/m, scale 1)."
   },
@@ -24,7 +24,7 @@
       0.875
     ],
     "n": [
-      -0.04,
+      -0.05,
       0
     ]
   },
@@ -35,7 +35,7 @@
     ],
     "y": [
       0,
-      0.042
+      0.051
     ],
     "z": [
       0.89,
@@ -69,6 +69,10 @@
       0.9,
       0
     ]
+  },
+  "view": {
+    "elevationDeg": 40,
+    "camera": "NmcStores camBasis at ELEV 40, the camera of the Nine Mile Creek street buildings: a top shows depth x sin 40 x 32 px, a front height x cos 40 x 32 px"
   },
   "light": null,
   "facings": [
@@ -230,11 +234,11 @@
         "frame": 2,
         "dir": 6,
         "pivot": [
-          29,
+          28,
           19
         ],
         "crop": [
-          -22,
+          -21,
           6
         ]
       },
@@ -243,11 +247,11 @@
         "dir": 5,
         "pivot": [
           28,
-          19
+          18
         ],
         "crop": [
           -2,
-          1
+          2
         ]
       },
       {
@@ -267,11 +271,11 @@
         "dir": 3,
         "pivot": [
           29,
-          19
+          18
         ],
         "crop": [
           -2,
-          1
+          2
         ]
       },
       {

@@ -1,6 +1,6 @@
 {
   "schema": "hidden-harbours/tavern-furniture-piece@1",
-  "generatedBy": "TavernFurniture 1.0.0",
+  "generatedBy": "TavernFurniture 1.1.0",
   "key": "pictureHarbour",
   "id": "prop.tavern_picture_harbour",
   "name": "Picture: the harbour and its light",
@@ -10,11 +10,11 @@
   "units": "metres. Plan: e east, n north, z up, the show face south at dir 4. Piece frame (bounds, colliders, points): (-e, -n, z), +x right, +y the show face, +z up.",
   "size": {
     "w": 0.625,
-    "d": 0.03,
+    "d": 0.06,
     "h": 1.76,
     "px": {
       "w": 20,
-      "d": 1
+      "d": 2
     },
     "note": "A piece is its metres x 32 pixels across at dir 4 (32 px/m, scale 1)."
   },
@@ -24,7 +24,7 @@
       0.3125
     ],
     "n": [
-      -0.03,
+      -0.06,
       0
     ]
   },
@@ -35,10 +35,10 @@
     ],
     "y": [
       0.004,
-      0.032
+      0.055
     ],
     "z": [
-      1.332,
+      1.346,
       1.764
     ]
   },
@@ -64,6 +64,10 @@
       0,
       1.754
     ]
+  },
+  "view": {
+    "elevationDeg": 40,
+    "camera": "NmcStores camBasis at ELEV 40, the camera of the Nine Mile Creek street buildings: a top shows depth x sin 40 x 32 px, a front height x cos 40 x 32 px"
   },
   "light": null,
   "facings": [
@@ -120,16 +124,16 @@
     {
       "dir": 0,
       "w": 34,
-      "h": 25,
+      "h": 26,
       "pivot": [
         16,
-        7
+        8
       ]
     },
     {
       "dir": 7,
-      "w": 29,
-      "h": 34,
+      "w": 30,
+      "h": 35,
       "pivot": [
         13,
         12
@@ -137,7 +141,7 @@
     },
     {
       "dir": 6,
-      "w": 15,
+      "w": 16,
       "h": 38,
       "pivot": [
         6,
@@ -146,7 +150,7 @@
     },
     {
       "dir": 5,
-      "w": 29,
+      "w": 30,
       "h": 35,
       "pivot": [
         13,
@@ -164,16 +168,16 @@
     },
     {
       "dir": 3,
-      "w": 29,
+      "w": 30,
       "h": 35,
       "pivot": [
-        14,
+        15,
         11
       ]
     },
     {
       "dir": 2,
-      "w": 15,
+      "w": 16,
       "h": 38,
       "pivot": [
         8,
@@ -182,10 +186,10 @@
     },
     {
       "dir": 1,
-      "w": 29,
-      "h": 34,
+      "w": 30,
+      "h": 35,
       "pivot": [
-        14,
+        15,
         12
       ]
     }
@@ -206,7 +210,7 @@
         ],
         "crop": [
           5,
-          -1
+          0
         ]
       },
       {
@@ -225,11 +229,11 @@
         "frame": 2,
         "dir": 6,
         "pivot": [
-          11,
+          10,
           8
         ],
         "crop": [
-          -5,
+          -4,
           5
         ]
       },
@@ -265,7 +269,7 @@
           7
         ],
         "crop": [
-          3,
+          4,
           4
         ]
       },
@@ -289,7 +293,7 @@
           8
         ],
         "crop": [
-          3,
+          4,
           4
         ]
       }
