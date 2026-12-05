@@ -13,9 +13,9 @@ stepped tones, no keyline, no dither, no texture.
 
 The owner's settled rules (art session answers, 2026-12-05), and the check that holds each one:
 
-1. **No dots.** No single pixel carries texture: no lone pixel, no inside pixel that shares its colour with none of its
-   eight neighbours, no dither (`noise`). The look pass clears them (`lib/look.cjs`, steps 4 and 5). A sign's painted
-   letters are the one exception, below.
+1. **No dots.** No single pixel carries texture: no lone pixel, no pixel (inside the picture or on its edge) that shares
+   its colour with none of its eight neighbours, no dither (`noise`). The look pass clears them (`lib/look.cjs`, steps 4
+   and 5). A sign's painted letters are the one exception, below.
 2. **No dark outline** (`keylines`: no keyline colour, no dark ring).
 3. **One view, square to the grid.** Every piece is drawn by `NmcStores.render`, which frames it with `camBasis(dir)` at
    `ELEV = 40`: the camera of the Nine Mile Creek street buildings, and `ElevationDeg: 40` in every Def (`view`).

@@ -9,9 +9,9 @@
      alpha       every pixel is alpha 0 or 255
      keylines    no opaque pixel in the retired outline colours #1a1c22 / #101d21, and no dark ring: on no frame are most
                  silhouette pixels much darker than the pixel inside them
-     noise       settled rule 1, no dots: no lone pixel (four opaque neighbours of one other colour), no inside pixel that shares
-                 its colour with none of its eight neighbours, no dither (a 3 x 2 checkerboard of two tones). A sign's painted
-                 letters are measured by 'letters' instead (rule 6: a 3 x 5 A or B has a one-pixel hole)
+     noise       settled rule 1, no dots: no lone pixel (four opaque neighbours of one other colour), no pixel, inside or on
+                 the edge, sharing its colour with none of its eight neighbours, no dither (a 3 x 2 checkerboard of two tones).
+                 A sign's painted letters are measured by 'letters' instead (rule 6: a 3 x 5 A or B has a one-pixel hole)
      gradients   no run of four pixels stepping one way through four tones each a hair apart (a ramp, not a band)
      lamps       settled rule 5, lamps lit by the game: no _glow sheet and no lit-shade colour in any picture; each lamp's Def has
                  HasLight, the 'light' emitter and a 'light' anchor at its sidecar point, and the sidecar's pixel for every frame is
@@ -89,7 +89,7 @@ const t0 = Date.now(), { out, pictures, pieces, ctx } = B.build(), TF = ctx.Tave
       const f = sil ? dark / sil : 0; if (f > worstRing) { worstRing = f; worstRingAt = `${name} frame ${k}`; } if (f > 0.5) badR.push(`${name} frame ${k} ${(100 * f).toFixed(0)}%`); } }
   report('alpha', !badA.length, badA.length ? badA.join('; ') : `${pictures.size} pictures, alpha 0 or 255 only`);
   report('keylines', !badK.length && !badR.length, [...badK, ...badR].slice(0, 6).join('; ') || `no #1a1c22 / #101d21; no ring (worst: ${(100 * worstRing).toFixed(0)}% of a silhouette much darker than inside, ${worstRingAt}; a keyline would be ~100%)`);
-  report('noise', !badN.length, badN.length ? badN.slice(0, 6).join('; ') : `no lone pixel, no dot (an inside pixel alone in its colour), no dither, in any picture (the chalkboard's letters aside, rule 6: ${letterDots} one-pixel counters and ${letterChk} alternating strokes kept)`);
+  report('noise', !badN.length, badN.length ? badN.slice(0, 6).join('; ') : `no lone pixel, no dot (a pixel, inside or on the edge, alone in its colour), no dither, in any picture (the chalkboard's letters aside, rule 6: ${letterDots} one-pixel counters and ${letterChk} alternating strokes kept)`);
   report('gradients', !badG.length, badG.length ? badG.slice(0, 6).join('; ') : 'no four-pixel ramp of near tones in any picture: tones step in bands'); }
 
 // ---- lamps -----------------------------------------------------------------------------------------------------------------------
