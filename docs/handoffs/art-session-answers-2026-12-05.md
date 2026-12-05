@@ -278,3 +278,34 @@ Ruling, after seeing the first test in the game. It narrows Rounds 5 and 6:
 - Decide per building from its own age and look, and record the era in the sidecar (`"era": "rustic" | "mid" | "contemporary"`) next to the sign and lamp data.
 
 If you already gave a rustic building a neon or backlit sign under Round 5 or 6, change it back to a painted board with a warm lamp recorded as data. Update your Status section, then stop.
+
+
+# Round 8 (12-05): vehicles, and answers for the St Peters depth audit
+
+## Every art draft that drew a vehicle (1669, 1674, 1689, 1701, 1704, 1708, 1709, 1711, the campground)
+Decided: vehicles in the game are all the same kind of asset as the working trucks: a mesh from the vehicle rigs, driveable by the player and by villagers. So:
+- **The car, pickup, van, wagon, golf cart, tractor and forklift pictures in your draft are reference only. They will not ship as sprites.** Do not draw more facings or more variants of them.
+- What helps instead, as data beside the pictures you already have (a small JSON or a table in your Status section): for each vehicle its real length, width, height and wheelbase in metres, wheel diameter, body style, model era, one or two paint schemes as hex colours, and where it is parked in your scene (position and facing). One clean side, front and three-quarter reference picture each is enough.
+- Tractors and forklifts are gameplay vehicles and are built locally (a driveable tractor first, then forks and a pallet, then the wharf forklift). Rice Point: this replaces the earlier answer that the forklift waits; you still draw nothing for it, give the dimensions and where it stands.
+- The golf cart is ridden on an open bench seat. Campers: Ginny's camper is a home and never moves; small trailers may become towable later, so give hitch height and length.
+Then update your Status section and stop.
+
+## 1715 St Peters depth audit: the eight questions are answered
+1. Yes: the island store may order goods sold in Nine Mile Creek only, delivered days later on the supply run and dearer than buying there. The mainland stays the fast, cheap route.
+2. Yes, later and earned: a deeper berth for a Cape Islander is an island restoration goal, not a starting feature.
+3. Yes to four island gatherings and a weekly evening at The Dory & Lantern. The names are not decided: keep placeholders and add a short list of three candidates for each.
+4. Hens first. A dog as a companion later. No larger animals yet.
+5. Yes: diesel by drum to an island fuel shed, limited and dearer, restocked by the supply boat.
+6. Yes: a list kept by Rose at the post office is how island buildings get restored; the cannery is the big later one.
+7. Courtship: decided later. Do not plan it.
+8. Yes: the kitchen garden comes in the next milestone.
+Also decided: the player's home is the next big piece after the deckhand work.
+
+A local check of the six "half-built" items found none is cheap to connect; please correct the document:
+- Mussels and oysters: the rule exists and is tested, but nothing hosts it, no beds are placed and pick counts are not saved. About a day. First to be done; beds show with the existing seaweed art for now.
+- Benches: sitting works only for one seat type, and there is no sitting pose. They wait for the pose.
+- Special orders: no counter page and no pick-up; three of the six lines retire under the bait ruling (1573). After 1573.
+- Clothes rack: needs a try-on page, a rack picture and worn garment art.
+- Notice board: a prop only; no requests system behind it.
+- Farm plots: a villager's fixed rotation only; no player verbs, no saved crops. A new system with a save change.
+Update the document and its order of work with these, then stop. The draft stays a draft.
