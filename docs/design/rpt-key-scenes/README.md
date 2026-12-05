@@ -41,7 +41,7 @@ Files:
 
 | what | today | the real thing |
 |------|-------|----------------|
-| The wharf (approach and head cribs) | crib faces graded into the height raster only | crib art from the shared crib kit (open question 5) |
+| The wharf (approach and head cribs) | crib faces graded into the height raster only | its deck, crib faces and fender run, drawn in group A as tiles along the face (`docs/art/rigs/rice-point-kit`) |
 | The wreck's paint | `Paint` is empty, so the hull shows its plain scheme | a wrecked scheme exists already: `SternTrawlerIso_Wrecked.asset` (open question 7) |
 | The ground | starter substrate paint, no road surfaces, no faces, no scatter | RPT road and coast-face steps |
 
@@ -103,9 +103,14 @@ manifest and the named placement step. Each row also carries `rpt.uv` (its wharf
 `rpt.sizeM`, `rpt.note`, `rpt.reference` (where an existing piece is), `rpt.group` and
 `rpt.groundZ` in its Options. Every building and piece drawn for Rice Point stands square to the
 grid, its front to the south (`Dir` 4), as the Nine Mile Creek buildings do: the owner's ruling of
-12-05. Only the wharf deck, the crib face and the fender run follow the wharf's 28 degree face, as
-tiling pieces drawn along it. A row may still turn its piece with `rpt.rotDeg` (counterclockwise
-degrees); none does.
+12-05. Only the wharf deck, the crib faces and the fender run follow the wharf's 28 degree face, as
+tiling pieces drawn along it. Each of those is a run row: `run` in the plan names the frame axis it
+runs on, its two ends, its tile count and, for a face, which way it looks (`E` out along u, `S` along
+-v); the row stands at the run's middle and turns its piece with `rpt.rotDeg` (counterclockwise
+degrees: -27.9 along u, 62.1 along v). The writer works out each tile's place and deck height and,
+for a face, the bed at the tile's two ends (the seabed 0.75 m out, in 0.2 m steps, never deeper than
+0.4 m under the spring low), and writes them into the record as `rpt.run` and `rpt.tiles`, with the
+region's neap and spring high water for the face's bands.
 
 A record's `.meta` and identity file are written once, with a fresh GUID, and never rewritten.
 Sign words stay in the plan (`sign`) and in each piece's sidecar, never in a record: a record's boards
@@ -115,9 +120,7 @@ carry words-table ids, and St Peters' tests forbid sign text in the key-scene fo
 
 | piece | rows | where it is |
 |-------|------|-------------|
-| crib (approach, head) | `crib.rpt_*` | `docs/art/rigs/wharf-rig-kit-v2` (wharfRig2); NMC baked its cribs through `nmc-marina-kit/checks/bake-water-side.cjs` |
 | wharf ladder | `ladder.rpt_*` | `wharf-fender-kit`, `prop.wharf_ladder_nmc` (`SetPiece_wharfLadderNmc`): drawn for a +3.4 deck and the 0 +/- 2.2 tide |
-| fender string | (a fender run, not a row) | `wharf-fender-kit`, `prop.wharf_fender_string_nmc`: same deck and tide; open question 4 |
 | lamp pole | `prop.rpt_wharf_lamp_*`, `prop.rpt_landing_lamp` | `fuel-stop` (`SetPiece_lampPole`), as on the NMC wharf |
 | totes, fish boxes, trawl doors, net pile, net racks, net reel, pallets, scale, wood stack, bench | many | `Art/Sprites/Wharf/Decor` (kit `wharfDecor`) |
 | diesel pump | `prop.rpt_fuel_bowser` | `fuel-storage-kit`, `pump_sSingle_diesel` |
@@ -148,6 +151,9 @@ NMC shore kit does it.
 | A | netLoft | `structure.rpt_net_loft` | 8 x 14 x 8.5 | two storeys, loading door and beam |
 | A | weighShed | `structure.rpt_weigh_shed` | 3.6 x 4.4 x 4.3 | over the platform scale; board WEIGH SCALE |
 | A | derrick | `prop.rpt_head_derrick` | 9.75 x 3.45 x 7.2 | a 1970s steel stiff-leg derrick, red oxide, its boom out over the berth |
+| A | deck (tiles) | `crib.rpt_head`, `crib.rpt_approach` | 17 tiles of 2.24 m each | the head's deck (12 m wide, +3.4) and the approach deck (8 m wide, +4.0 to +3.4), planks laid across |
+| A | cribFace (tiles) | `crib.rpt_face`, `crib.rpt_end`, `crib.rpt_approach_side` | 17, 5 and 17 tiles | cap log over the stacked logs, banded by tide: crib, barnacle, rockweed; down to the bed |
+| A | fender | `fender.rpt_face` | 0.34 x 0.32 x 6.2, 8 of them | a creosoted pile on every second joint of the face, clear of both ladders |
 | A | wireReel | 2 | 1.4 x 1.1 x 1.4 | trawl warp on a timber drum |
 | B | truckDock | `structure.rpt_truck_dock` | 6 x 7 x 1.2 | loading platform at truck-bed height |
 | B | timeClockShed | `structure.rpt_time_clock` | 1.8 x 1.5 x 2.6 | the crew's punch clock |
@@ -178,59 +184,67 @@ From the coordinator's answers file (`docs/handoffs/art-session-answers-2026-12-
   mark on the point: yes (question 11). Ledge pools: yes (question 10). Trucks: reuse the existing ones
   (question 14). Crane: a 1970s derrick (question 13).
 
+Round 2 (same file, "Round 2 answers"): start groups B to E now, one draft each; draw the wharf
+deck, crib face and fender run here in group A, as tiling pieces along the 28 degree face; keep the
+dot fix in the kit; the trade words stand (HARBOUR OFFICE, ICE, GEAR STORE, NET LOFT, WEIGH SCALE);
+the derrick 5 m further south and the office moved 3.4 m are accepted; do not use the trap-yard pad.
+
 What changed in the plan for them: the group A rows face 4 and carry no turn; the derrick is a group A
 row drawn by the Rice Point kit; the ice chute's place is the ice house's chute anchor, 3.5 m east of
 its centre; the gear store moved 0.75 m, the harbour office 3.4 m and the weigh shed 3.2 m along the
 wharf frame to keep their squared footprints on the head and the yard (the office still 1 m off the
 turning circle), and the derrick 5 m south along the face to clear the ice house's front. The office
-bench, the landing forklift and the platform scale moved with them. The questions below that the
-rulings do not answer are still open.
+bench, the landing forklift and the platform scale moved with them. For round 2 the two crib rows
+became the deck's run rows (`crib.rpt_head`, `crib.rpt_approach`, now drawn by the Rice Point kit),
+and four run rows were added: `crib.rpt_face`, `crib.rpt_end`, `crib.rpt_approach_side` and
+`fender.rpt_face`. The questions below that the rulings do not answer are still open.
 
 ## 7. Open questions
 
 Answer by number. Group A carries on while these are read; the other groups wait on the ones that
 touch them.
 
-1. **Today's wharf.** The ground package's stage 0 has the wharf unused: the store boarded, the power
+1. **Today's wharf.** (Answered 12-05: a working wharf today.) The ground package's stage 0 has the wharf unused: the store boarded, the power
    dead, the head shed half roofless, two bollards rotted. The 2026-11-12 ruling has trawlers working
    the face today, with a day trip and a truck run to the NMC plant. This plan draws a working wharf
    today. Confirm. Is the package's "as found" look retired, or kept as an older board?
-2. **Where the works stand.** The yard is 24 x 30 m around an 18 m turning circle, too small for the
+2. **Where the works stand.** (Answered 12-05 in part: do not use the trap-yard pad.) The yard is 24 x 30 m around an 18 m turning circle, too small for the
    works. Proposed: the ice house on the head (u 22..29, v -10..-3, its chute over the trawler's berth and clear of the gear store's sign), the truck dock and landing on the yard's west
    side, the weigh shed by the approach root, the net loft on the shed pad. The shed pad is the
    package's stage-3 cold store site, and the trap yard is its stage-2 bait shed site. Keep those free
    for growth, or use them now?
-3. **Sign words.** Proposed: HARBOUR OFFICE, ICE, GEAR STORE, NET LOFT, WEIGH SCALE (trade words, not names; at one art pixel a letter they now fit, the weigh shed's on its square front), baked into the
+3. **Sign words.** (Answered 12-05: the trade words stand.) Proposed: HARBOUR OFFICE, ICE, GEAR STORE, NET LOFT, WEIGH SCALE (trade words, not names; at one art pixel a letter they now fit, the weigh shed's on its square front), baked into the
    picture. Should any board carry a name (a co-op, a buyer, the place)? Should a Rice Point words
    table be made, as St Peters has?
-4. **Fenders.** The NMC fender string fits Rice Point's deck (+3.4) and tide exactly. But a fender run
+4. **Fenders.** (Answered 12-05: drawn here, as a run along the face.) The NMC fender string fits Rice Point's deck (+3.4) and tide exactly. But a fender run
    (`WharfFenderRunDef`) describes only a face lying east-west (one lip y, a list of x), and Rice
    Point's face runs 28 degrees off the grid. Who extends the fender run, or should a Rice Point
    string be drawn at the face's angle?
-5. **The cribs.** The shared crib kit makes whole modules, and NMC's were baked by the water-side
+5. **The cribs.** (Answered 12-05: drawn here, as tiles along the face.) The shared crib kit makes whole modules, and NMC's were baked by the water-side
    step. Bake Rice Point's approach and head in Group A, or leave them to a water-side step?
 6. **Off-grid pieces.** Pieces drawn here are square to the wharf frame. Referenced eight-facing
    pieces (ladders, crane, pump) can only take the nearest facing, about 17 degrees off the face. Is
    that acceptable, or should those be redrawn at the frame angle?
-7. **The wreck's paint.** `SternTrawlerIso_Wrecked.asset` exists, but the WreckDef's Paint is empty and
+7. **The wreck's paint.** (Answered 12-05: rust and damaged paint, by the wreck lane.) `SternTrawlerIso_Wrecked.asset` exists, but the WreckDef's Paint is empty and
    the design note says the rig has no paint axis. Should the wreck lane set it?
 8. **The wharf house.** Is it lived in today, or the crew bunkhouse (the package's stage 2)? It is
    drawn as a lived two-storey clapboard house unless told otherwise.
 9. **Scenes not carried.** The strand crossing, the gut, the back shore with its camp, and the farm
    are not in this plan. Should any of them be added?
-10. **The ledge pools.** They lie about 130 m from the cove marsh, so they are in the point scene,
+10. **The ledge pools.** (Answered 12-05: yes.) They lie about 130 m from the cove marsh, so they are in the point scene,
     not the package's cove scene. Acceptable?
-11. **A mark on the point.** Neither the package nor the design note puts a light or day mark on the
+11. **A mark on the point.** (Answered 12-05: a day mark, yes.) Neither the package nor the design note puts a light or day mark on the
     point, so none is planned. Should there be one?
 12. **Lamps at night.** The referenced lamp pole has no night picture; the lighting code lights the
     ground around it. Should its lit head get a night overlay?
-13. **The crane's period.** Is the NMC wharf crane right for a 1980s-90s wharf, or should a
+13. **The crane's period.** (Answered 12-05: a 1970s derrick, drawn.) Is the NMC wharf crane right for a 1980s-90s wharf, or should a
     stiff-leg derrick be drawn?
-14. **Trucks.** The dually and the forklift have no sprites yet; Group B bakes them. A 53-foot reefer
+14. **Trucks.** (Answered 12-05: reuse the existing ones.) The dually and the forklift have no sprites yet; Group B bakes them. A 53-foot reefer
     cannot turn in the 18 m circle, so none is planned. Acceptable?
 
 ## 8. Not run
 
 No Unity editor, GPU or C# compiler was available. No test was run, in EditMode or PlayMode. The
-records have not been imported. What was checked: the writer's own rules, and a second run of the
-writer that changed no file.
+records have not been imported. What was checked: the writer's own rules (a run row stands at its
+run's middle, on a frame axis, with a whole number of tiles), and a second run of the writer that
+changed no file.

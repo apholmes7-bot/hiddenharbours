@@ -1,6 +1,6 @@
 {
  "schema": "hidden-harbours/rpt-piece@1",
- "generatedBy": "rice-point-kit/bake.cjs, RptHarbour 1.0 (Rice Point group A, 12-04)",
+ "generatedBy": "rice-point-kit/bake.cjs, RptHarbour 1.1 (Rice Point group A, 12-05)",
  "key": "RptHarbour_iceHouse",
  "piece": "iceHouse",
  "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",

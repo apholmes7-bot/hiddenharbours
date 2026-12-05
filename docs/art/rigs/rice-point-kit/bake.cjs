@@ -15,8 +15,11 @@
                                       other kits draw
      gameplay/<Sprite>.gameplay.json  the sidecar (beside this script): bounds, colliders, foot, sort, walk, mount, anchors,
                                       the sign, lights (each casts shadows)
-   Rows that draw the same picture (same piece, same options) share one sprite. A row may still turn its piece with rpt.rotDeg
-   (counterclockwise degrees); no group A row does.
+   Rows that draw the same picture (same piece, same options) share one sprite. Every building and prop stands square to the grid.
+   The wharf deck, crib faces and fender run are tiling pieces: each of their rows is a run (rpt.run) whose tiles the record lists
+   (rpt.tiles: place, deck height and, for a face, the bed); the row turns its piece onto the wharf's 28 degree face with
+   rpt.rotDeg (counterclockwise degrees), and tiles that draw the same picture share one sprite. A tile gets no edge step (its
+   ends join the next tile's) and its sidecar lists every place it is laid.
    A .meta beside each PNG is written once (fresh GUID) and on a re-bake only its rect and pivot change. Default outDir is
    Assets/_Project/Art/Sprites/RicePoint/Harbour; with another outDir no meta, sidecar or pin is written. */
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
@@ -30,22 +33,41 @@ const EDGE_STEP = 0.86;                                                  // a si
 const NIGHT_LIT = /^win:/;                                               // the night picture: window glass, nothing else
 const r3 = (v) => +(+v).toFixed(3), family = (kit) => /^[A-Za-z0-9]+/.exec(kit)[0];
 /* how a walker meets each piece: solid (blocked by its colliders: K.colliders, else K.foot), over (overhead: no collider) */
-const WALK = { iceChute: 'over' }, LAYER = { iceChute: 'overhead' };
+const WALK = { iceChute: 'over', deck: 'surface', cribFace: 'none', fender: 'none' }, LAYER = { iceChute: 'overhead', deck: 'deck', cribFace: 'face', fender: 'face' };
 
 // ---- the rows, and the pictures they need ------------------------------------------------------------------------------------------------
 function plan() {
   const scenes = SCENES.map(id => { const file = recordPath(id), rec = KS.read(path.join(H.ROOT, file)); if (rec.id !== id) throw new Error(file + ' is ' + rec.id); return { id, file, rec, sha256Lf: H.sha(H.lf(path.join(H.ROOT, file))) }; });
   const sprites = [], byKey = new Map(), count = {}, rows = [], notBaked = [];
+  const spriteFor = (r, scene, rot, options, run) => { const key = r.piece + '|' + rot + '|' + JSON.stringify(options); let sp = byKey.get(key);
+    if (!sp) { sp = { piece: r.piece, kit: r.kit, dir: DIR, rot, options, ids: [], scenes: [], first: r, rows: [], tile: !!run, run: run ? r.id : null, places: 0 };
+      if (!run) { count[r.piece] = (count[r.piece] || 0) + 1; sp.n = count[r.piece]; } byKey.set(key, sp); sprites.push(sp); }
+    if (!sp.ids.includes(r.id)) { sp.ids.push(r.id); sp.rows.push(r); } if (!sp.scenes.includes(scene)) sp.scenes.push(scene); sp.places++; return sp; };
   for (const s of scenes) for (const r of s.rec.rows) { if (family(r.kit) !== LIB) continue;
     const options = {}; for (const k of Object.keys(r.options)) if (!k.startsWith('rpt.')) options[k] = r.options[k];
-    const rot = r.options['rpt.rotDeg'] != null ? +r.options['rpt.rotDeg'] : 0, key = r.piece + '|' + rot + '|' + JSON.stringify(options); let sp = byKey.get(key);
-    if (!sp) { count[r.piece] = (count[r.piece] || 0) + 1; sp = { piece: r.piece, kit: r.kit, dir: DIR, rot, options, n: count[r.piece], ids: [], scenes: [], first: r, rows: [] }; byKey.set(key, sp); sprites.push(sp); }
-    sp.ids.push(r.id); sp.rows.push(r); if (!sp.scenes.includes(s.id)) sp.scenes.push(s.id); rows.push({ row: r, scene: s.id, sp }); }
+    const rot = r.options['rpt.rotDeg'] != null ? +r.options['rpt.rotDeg'] : 0;
+    if (r.options['rpt.run'] == null) { rows.push({ row: r, scene: s.id, sp: spriteFor(r, s.id, rot, options, null), tiles: null }); continue; }
+    const js = (v) => typeof v === 'string' ? JSON.parse(v) : v, run = js(r.options['rpt.run']), list = js(r.options['rpt.tiles']);
+    const tiles = list.map((t, k) => ({ k, at: [t[0], t[1]], z: t[2], bed: t.slice(3), lip: lip(run, rot, t), sp: spriteFor(r, s.id, rot, Object.assign({}, options, tileOptions(run, t)), run) }));
+    rows.push({ row: r, scene: s.id, sp: null, run, tiles }); }
   const baked = new Set(rows.map(q => q.scene));
   for (const s of scenes) if (baked.has(s.id)) for (const r of s.rec.rows) if (family(r.kit) !== LIB) notBaked.push({ id: r.id, scene: s.id, kit: r.kit, piece: r.piece, group: r.options['rpt.group'] || '', drawnBy: r.options['rpt.reference'] || r.options['rpt.note'] || r.kit });
-  for (const sp of sprites) sp.name = PREFIX + sp.piece + (count[sp.piece] > 1 ? '_' + sp.n : '');
+  // a building or prop is named for its piece (numbered where rows draw it differently); a tile for its piece and its run's row
+  for (const sp of sprites) if (!sp.tile) sp.name = PREFIX + sp.piece + (count[sp.piece] > 1 ? '_' + sp.n : '');
+  const perRun = new Map(); for (const sp of sprites) if (sp.tile) perRun.set(sp.run, (perRun.get(sp.run) || []).concat([sp]));
+  for (const [id, l] of perRun) l.forEach((sp, i) => { sp.name = PREFIX + sp.piece + '_' + runTag(id) + (l.length > 1 ? '_' + (i + 1) : ''); });
   return { scenes, sprites, rows, notBaked };
 }
+/* a tile's drawing options from its run and its record entry [x, y, z, (bed...)]: a deck's length, sides and slope; a face's length,
+   slope, absolute deck height, bed at both ends and tide bands; a joint piece's (a fender's) deck height, bed and bands */
+const tileOptions = (run, t) => !run.face ? { L: run.L, w: run.w, slope: run.slope } : run.at === 'joints' ? { zTop: t[2], bed: t[3], bands: run.bands } : { L: run.L, slope: run.slope, zTop: t[2], bed: [t[3], t[4]], bands: run.bands };
+/* a face tile's lip (the deck edge it hangs from: its two ends, region metres and height) for the game's tidal face; a joint piece's one point */
+function lip(run, rot, t) { if (!run.face) return null; if (run.at === 'joints') return [[t[0], t[1], t[2]]];
+  const a = rot * Math.PI / 180, h = run.L / 2, dx = Math.cos(a) * h, dy = Math.sin(a) * h, dz = run.slope * h;
+  return [[r3(t[0] - dx), r3(t[1] - dy), r3(t[2] - dz)], [r3(t[0] + dx), r3(t[1] + dy), r3(t[2] + dz)]]; }
+const runTag = (id) => id.replace(/^[a-z]+\.rpt_/, '').replace(/_([a-z0-9])/g, (m, c) => c.toUpperCase());
+/* every picture laid in the scenes: a row, or each tile of a run row */
+const placements = (P) => P.rows.flatMap(q => q.tiles ? q.tiles.map(t => ({ row: q.row, scene: q.scene, sp: t.sp, at: t.at, z: t.z, tile: t })) : [{ row: q.row, scene: q.scene, sp: q.sp, at: q.row.at, z: q.row.z, tile: null }]);
 
 // ---- one picture ---------------------------------------------------------------------------------------------------------------------
 function draw(ctx, sp) {
@@ -54,7 +76,7 @@ function draw(ctx, sp) {
   const fr = NS.frame(sp.piece, DIR, o), day = NS.relight(fr, sky, { lit: 0 }), night = NS.relight(fr, CPL.NIGHT_SKY, { need: 1 }), m = fr.mdl, g = fr.gb;
   const N = fr.W * fr.H, lit = new Uint8Array(N);
   for (let i = 0; i < N; i++) if (g.a[i] && NIGHT_LIT.test(m.EM[g.em[i]] || '')) lit[i] = 1;
-  return { w: fr.W, h: fr.H, px: fr.C.ox, py: fr.C.oy, a: g.a, day, night, lit, EM: m.EM, emAt: g.em, mi: g.mi, tg: g.tg, TAGS: m.TAGS, lamps: m.lamps || [], model: m, st: m.st || [], door: m.door || null };
+  return { w: fr.W, h: fr.H, px: fr.C.ox, py: fr.C.oy, a: g.a, day, night, lit, EM: m.EM, emAt: g.em, mi: g.mi, tg: g.tg, TAGS: m.TAGS, lamps: m.lamps || [], model: m, st: m.st || [], door: m.door || null, tile: !!sp.tile };
 }
 /* no dots (look rule 1): texture is carried by flat shapes, never by scattered pixels. The lighting pass reads its sun shadow and
    its sky visibility pixel by pixel and the edge step flips along a sloped edge, so they leave single pixels and short dashes on
@@ -88,7 +110,8 @@ function finish(d) {
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const i = y * w + x, a = i * 4, b = ((y - y0) * W + (x - x0)) * 4;
     if (d.lit[i]) { night[b] = d.night[a]; night[b + 1] = d.night[a + 1]; night[b + 2] = d.night[a + 2]; night[b + 3] = 255; lit++; } if (!al[i]) continue; opaque++;
     // the edge step: only where the form is thick enough to carry it (three pixels in from the open side), so a rail or a post keeps its tone
-    const open = (dx, dy) => !A(x + dx, y + dy) && A(x - dx, y - dy) && A(x - 2 * dx, y - 2 * dy), k = open(1, 0) || open(-1, 0) || open(0, 1) || open(0, -1) ? EDGE_STEP : 1; if (k !== 1) stepped++;
+    // a tile has none: its ends meet the next tile's, and a stepped seam would show at every join
+    const open = (dx, dy) => !A(x + dx, y + dy) && A(x - dx, y - dy) && A(x - 2 * dx, y - 2 * dy), k = !d.tile && (open(1, 0) || open(-1, 0) || open(0, 1) || open(0, -1)) ? EDGE_STEP : 1; if (k !== 1) stepped++;
     day[b] = Math.round(d.day[a] * k); day[b + 1] = Math.round(d.day[a + 1] * k); day[b + 2] = Math.round(d.day[a + 2] * k); day[b + 3] = 255; }
   const src = (i) => ((i / W | 0) + y0) * w + (i % W) + x0, signOf = (i) => (/^sign\.(letter|board)$/.exec(d.TAGS[d.tg[src(i)]] || '') || [])[1], sign = (i) => !!signOf(i), mat = (i) => d.tg[src(i)];
   const cleared = despeckle(day, W, Hh, (i) => day[i * 4 + 3] === 255, mat, sign) + (lit ? despeckle(night, W, Hh, (i) => night[i * 4 + 3] === 255, mat, () => false) : 0);
@@ -118,15 +141,15 @@ function sidecar(ctx, sp, d, f, P) {
   const south = pts.length ? Math.min(...pts.map(p => p[1])) : bb.n[0];
   const lights = d.lamps.map(l => ({ at: [r3(-l.p[0]), r3(-l.p[1]), r3(l.p[2])], px: toPx(f, -l.p[0], -l.p[1], l.p[2]), colour: l.c, intensity: r3(l.I), reachM: r3(l.r), when: 'night', castsShadows: true }));
   const anchors = {}; for (const [k, a] of Object.entries(K.anchors || {})) { const [e, n] = turnPt(sp.rot, a[0], a[1]); anchors[k] = { at: [e, n, r3(a[2])], px: toPx(f, e, n, a[2]) }; }
-  const square = !sp.rot;
+  const square = !sp.rot, tile = sp.tile ? tileBlock(sp, f, P) : null;
   let mount = sp.first.standsOn || 'ground';
-  if (K.mount) { const host = P.rows.find(q => q.sp.piece === K.mount.host && q.scene === sp.scenes[0]); mount = { on: 'mount', host: K.mount.host, hostRow: host ? host.row.id : null, anchor: K.mount.anchor, anchorZ: host ? r3(sp.first.z - host.row.z) : null,
+  if (K.mount) { const host = P.rows.find(q => q.sp && q.sp.piece === K.mount.host && q.scene === sp.scenes[0]); mount = { on: 'mount', host: K.mount.host, hostRow: host ? host.row.id : null, anchor: K.mount.anchor, anchorZ: host ? r3(sp.first.z - host.row.z) : null,
     note: 'drawn about its anchor: the pivot is the hinge on the host’s wall; place it at the host row’s ground point plus the host’s anchor' }; }
   const side = { schema: 'hidden-harbours/rpt-piece@1', generatedBy: 'rice-point-kit/bake.cjs, RptHarbour ' + ctx.RptHarbour.revision, key: sp.name, piece: sp.piece, kit: sp.kit, name: K.label,
     defType: K.sign ? 'BuildingDef' : 'SetPieceDef', scenes: sp.scenes, ids: sp.ids,
-    units: 'metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. ' + (square ? 'The piece stands square to the grid: the camera sees its roof and its south front.' : 'The piece is turned ' + sp.rot + ' degrees counterclockwise off the grid.'),
+    units: 'metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. ' + (square ? 'The piece stands square to the grid: the camera sees its roof and its south front.' : sp.tile ? 'A tile of a run along the wharf’s face: drawn in the run’s own frame and turned ' + sp.rot + ' degrees counterclockwise onto the face, its pivot the deck edge at the tile’s middle (a deck tile: the deck’s centre line).' : 'The piece is turned ' + sp.rot + ' degrees counterclockwise off the grid.'),
     sprite: { file: sp.name + '.png', w: f.w, h: f.h, pivotPx: [f.px, f.py], pivotUnity: [+(f.px / f.w).toFixed(6), +((f.h - f.py) / f.h).toFixed(6)], ppu: PPU, dir: sp.dir, turnDeg: sp.rot, night: f.night ? sp.name + '_night.png' : null },
-    sizeM: { e: K.size[0], n: K.size[1], h: K.size[2] },
+    sizeM: K.size ? { e: K.size[0], n: K.size[1], h: K.size[2] } : { e: r3(bb.e[1] - bb.e[0]), n: r3(bb.n[1] - bb.n[0]), h: r3(bb.z[1] - bb.z[0]) },
     bounds: bb, foot: [0, 0], footM: K.foot, layer: LAYER[sp.piece] || 'raised', walk: col.walk, mount, colliders: col.colliders,
     sort: { southEdgeM: r3(south), pivotYOffsetUnits: r3(south * SE), southBoundary: chain,
       note: 'YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. ' + (square ? 'The piece is square to the grid, so one sort line holds along its whole front. ' : 'The piece is turned off the grid, so one sort line is only right at its southmost corner: along its sides the true line is southBoundary (west to east, metres). ') + (K.mount ? 'A mount sorts with its host, just in front of it.' : 'A row that carries its own SortY in the record overrides this (see the manifest).') },
@@ -136,7 +159,19 @@ function sidecar(ctx, sp, d, f, P) {
     options: sp.options,
     light: { emitters: [...new Set(d.EM.filter(Boolean).map(n => n.split(':')[0]))], when: lights.length || f.night ? 'dusk to dawn (the game’s lamp rule)' : 'none', lights },
     residence: null };
+  if (tile) side.tile = tile;
   return side; }
+/* a tile sprite's own block: its run, how it joins, every place it is laid, and for a face how the game's tidal face meets it */
+function tileBlock(sp, f, P) { const K = sp.options, places = []; let errPx = 0;
+  for (const q of P.rows) if (q.tiles) for (const t of q.tiles) if (t.sp === sp) { places.push({ row: q.row.id, tile: t.k, at: t.at, z: t.z, lip: t.lip });
+    if (t.lip && t.lip.length === 2) errPx = Math.max(errPx, Math.abs(((t.lip[1][1] - t.lip[0][1]) * SE + (t.lip[1][2] - t.lip[0][2]) * CE) * PPU / 2)); }
+  const face = LAYER[sp.piece] === 'face';
+  return { run: sp.run, role: face ? (K.L ? 'a face tile: hangs from the deck edge down to the bed' : 'a joint piece on the face') : 'a deck tile: the walking surface', lengthM: K.L || null, overlapM: K.L ? 0.04 : null,
+    joins: K.L ? 'each tile reaches 0.04 m past its two ends into its neighbours and repeats its texture exactly once, so a run reads as one piece; no edge step' : null,
+    bands: K.bands ? { neapHigh: K.bands[0], springHigh: K.bands[1], note: 'absolute heights: rockweed under the neap high, barnacle to the spring high, grey crib above' } : null,
+    tide: face ? { cut: 'the game hides what the sea covers with its tidal face (TidalFaceWaterline), the lip being this tile’s deck edge: places[].lip, region metres and height', flatCutErrorPx: r3(errPx),
+      note: 'the tidal face cuts on a flat line; this face runs off the grid, so a flat cut is right at the tile’s middle and off by up to flatCutErrorPx at its ends, unless the cut takes the lip’s slope' } : null,
+    places }; }
 
 // ---- metas (a single sprite, PPU 32, point, no compression: the Nine Mile Creek buildings' import, as nmc-shore-kit/bake.cjs) -------------
 const hex = (n) => crypto.randomBytes(n).toString('hex'), int64 = () => crypto.randomBytes(8).readBigInt64LE().toString();
@@ -168,7 +203,7 @@ function drawAll(ctx, P, log) { return P.sprites.map(sp => { const d = draw(ctx,
 function bake(outDir, opts) { opts = opts || {}; const real = !!opts.real, ctx = H.load(), P = plan(), t0 = Date.now(), files = {}, sidecars = {}, gdir = path.join(H.KIT, 'gameplay');
   fs.mkdirSync(outDir, { recursive: true }); if (real) { fs.mkdirSync(gdir, { recursive: true }); fs.mkdirSync(path.join(H.KIT, 'pins'), { recursive: true }); for (const f of fs.readdirSync(gdir)) if (f.startsWith(PREFIX) && f.endsWith('.gameplay.json')) fs.unlinkSync(path.join(gdir, f)); }
   const put = (name, w, h, rgba, pvx, pvy) => { const file = path.join(outDir, name + '.png'), bytes = H.png(w, h, rgba); fs.writeFileSync(file, bytes); files[name + '.png'] = { w, h, sha256: H.sha(bytes) }; if (real) fs.writeFileSync(file + '.meta', spriteMeta(readOr(file + '.meta'), name, w, h, pvx, pvy)); };
-  const done = drawAll(ctx, P, (sp, f) => console.log('BAKED ' + sp.name + ' ' + f.w + 'x' + f.h + ' pivot ' + f.px + ',' + f.py + (f.night ? ' +night (' + f.lit + ' px)' : '') + '  x' + sp.ids.length));
+  const done = drawAll(ctx, P, (sp, f) => console.log('BAKED ' + sp.name + ' ' + f.w + 'x' + f.h + ' pivot ' + f.px + ',' + f.py + (f.night ? ' +night (' + f.lit + ' px)' : '') + '  x' + sp.places));
   for (const { sp, d, f } of done) { const pvx = f.px / f.w, pvy = (f.h - f.py) / f.h; put(sp.name, f.w, f.h, f.day, pvx, pvy); if (f.night) put(sp.name + '_night', f.w, f.h, f.night, pvx, pvy);
     const sc = sidecar(ctx, sp, d, f, P), text = JSON.stringify(sc, null, 1) + '\n'; sp.lightCount = sc.light.lights.length; sp.sort = sc.sort; sidecars[sp.name + '.gameplay.json'] = H.sha(Buffer.from(text, 'utf8')); if (real) fs.writeFileSync(path.join(gdir, sp.name + '.gameplay.json'), text); sp.f = f; }
   const today = { schema: 'hidden-harbours/rpt-harbour-today@1',
@@ -179,21 +214,23 @@ function bake(outDir, opts) { opts = opts || {}; const real = !!opts.real, ctx =
       night: 'window glass only, in two or three warm steps; lamps, sign lighting and light pools are left to the game, which lights each lamp in a sidecar’s light.lights' },
     scenes: P.scenes.filter(s => P.rows.some(q => q.scene === s.id)).map(s => ({ id: s.id, file: s.file, sha256Lf: s.sha256Lf, placed: s.rec.placed, rows: s.rec.rows.length })),
     recordsRead: P.scenes.map(s => ({ id: s.id, file: s.file, sha256Lf: s.sha256Lf })),
-    sprites: P.sprites.map(sp => ({ name: sp.name, piece: sp.piece, kit: sp.kit, file: sp.name + '.png', w: sp.f.w, h: sp.f.h, pivotPx: [sp.f.px, sp.f.py], night: sp.f.night ? sp.name + '_night.png' : null, sidecar: 'gameplay/' + sp.name + '.gameplay.json', rows: sp.ids.length, opaque: sp.f.opaque })),
-    rows: P.rows.map(({ row, scene, sp }) => ({ id: row.id, scene, sprite: sp.name, at: row.at, z: row.z, dir: row.dir, turnDeg: sp.rot, standsOn: row.standsOn || 'ground', sortY: row.hasSortY ? row.sortY : null,
-      sortPivotYOffsetUnits: row.hasSortY ? r3((row.sortY - row.at[1]) * SE) : sp.sort.pivotYOffsetUnits, nightLit: !!sp.f.night })),
+    sprites: P.sprites.map(sp => ({ name: sp.name, piece: sp.piece, kit: sp.kit, file: sp.name + '.png', w: sp.f.w, h: sp.f.h, pivotPx: [sp.f.px, sp.f.py], night: sp.f.night ? sp.name + '_night.png' : null, sidecar: 'gameplay/' + sp.name + '.gameplay.json', rows: sp.ids.length, places: sp.places, opaque: sp.f.opaque })),
+    rows: P.rows.map(({ row, scene, sp, run, tiles }) => tiles ? { id: row.id, scene, sprite: null, at: row.at, z: row.z, dir: row.dir, turnDeg: tiles[0].sp.rot, standsOn: row.standsOn || 'ground', layer: LAYER[row.piece],
+      run, tiles: tiles.map(t => ({ k: t.k, sprite: t.sp.name, at: t.at, z: t.z, lip: t.lip })), nightLit: false } : { id: row.id, scene, sprite: sp.name, at: row.at, z: row.z, dir: row.dir, turnDeg: sp.rot, standsOn: row.standsOn || 'ground', sortY: row.hasSortY ? row.sortY : null,
+      sortPivotYOffsetUnits: row.hasSortY ? r3((row.sortY - row.at[1]) * SE) : sp.sort.pivotYOffsetUnits, nightLit: !!sp.f.night }),
     notBakedHere: P.notBaked, files, sidecars };
   const tf = path.join(outDir, 'rptHarbour.today.json'); fs.writeFileSync(tf, JSON.stringify(today, null, 1) + '\n');
   // the pins, as plain tables beside this script: what a test reads without a JSON parser
   if (real) { const sh = (n) => (files[n] || {}).sha256 || '-';
     fs.writeFileSync(path.join(H.KIT, 'pins', 'sprites.tsv'), ['sprite\tpiece\tw\th\tpivotX\tpivotY\tpngSha256\tnightSha256\tsidecarSha256\tlights\trows'].concat(P.sprites.map(sp => [sp.name, sp.piece, sp.f.w, sp.f.h, sp.f.px, sp.f.py, sh(sp.name + '.png'), sh(sp.name + '_night.png'), sidecars[sp.name + '.gameplay.json'], sp.lightCount, sp.ids.length].join('\t'))).join('\n') + '\n');
-    fs.writeFileSync(path.join(H.KIT, 'pins', 'rows.tsv'), ['id\tscene\tsprite'].concat(P.rows.map(({ row, scene, sp }) => [row.id, scene, sp.name].join('\t')), P.notBaked.map(r => [r.id, r.scene, '-'].join('\t'))).join('\n') + '\n');
+    fs.writeFileSync(path.join(H.KIT, 'pins', 'rows.tsv'), ['id\tscene\tsprite'].concat(P.rows.map(({ row, scene, sp, tiles }) => [row.id, scene, tiles ? 'tiles:' + tiles.length : sp.name].join('\t')), P.notBaked.map(r => [r.id, r.scene, '-'].join('\t'))).join('\n') + '\n');
+    fs.writeFileSync(path.join(H.KIT, 'pins', 'tiles.tsv'), ['id\ttile\tsprite\tx\ty\tz'].concat(P.rows.filter(q => q.tiles).flatMap(q => q.tiles.map(t => [q.row.id, t.k, t.sp.name, t.at[0], t.at[1], t.z].join('\t')))).join('\n') + '\n');
     fs.writeFileSync(path.join(H.KIT, 'pins', 'scripts.tsv'), ['path\tsha256Lf'].concat(H.scriptHashes().map(s => s.path + '\t' + s.sha256Lf), ['nmc-shore-kit/lib/keyScene.cjs\t' + today.kit.recordReader.sha256Lf], P.scenes.map(s => s.file + '\t' + s.sha256Lf)).join('\n') + '\n'); }
   if (real) { fs.writeFileSync(tf + '.meta', textMeta(readOr(tf + '.meta'))); const parent = path.dirname(outDir); fs.writeFileSync(parent + '.meta', folderMeta(readOr(parent + '.meta'))); fs.writeFileSync(outDir + '.meta', folderMeta(readOr(outDir + '.meta')));
     for (const f of fs.readdirSync(outDir)) if (f.endsWith('.png') && !files[f]) { fs.unlinkSync(path.join(outDir, f)); if (fs.existsSync(path.join(outDir, f + '.meta'))) fs.unlinkSync(path.join(outDir, f + '.meta')); console.log('REMOVED ' + f + ' (no row draws it)'); } }
-  console.log('DONE ' + P.sprites.length + ' sprites for ' + P.rows.length + ' rows (' + P.notBaked.length + ' rows of the same scenes drawn elsewhere) in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s' + (real ? '' : ' (a scratch out dir: no metas, no sidecars)'));
+  console.log('DONE ' + P.sprites.length + ' sprites for ' + P.rows.length + ' rows, ' + placements(P).length + ' places (' + P.notBaked.length + ' rows of the same scenes drawn elsewhere) in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s' + (real ? '' : ' (a scratch out dir: no metas, no sidecars)'));
   return today;
 }
 
 if (require.main === module) { const arg = process.argv[2]; bake(path.resolve(arg || path.join(H.ROOT, ART)), { real: !arg }); }
-module.exports = { ART, DATA, SCENES, BAKE_SKY, PPU, EDGE_STEP, MIN_SHAPE, OLD_KEYLINES, PREFIX, plan, draw, finish, drawAll, sidecar, colliders, southChain, turnPt, bake, recordPath, toPx };
+module.exports = { ART, DATA, SCENES, BAKE_SKY, PPU, EDGE_STEP, MIN_SHAPE, OLD_KEYLINES, PREFIX, LAYER, plan, placements, draw, finish, drawAll, sidecar, colliders, southChain, turnPt, bake, recordPath, toPx };

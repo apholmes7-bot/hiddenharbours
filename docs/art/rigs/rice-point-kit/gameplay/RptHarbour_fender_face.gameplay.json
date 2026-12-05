@@ -1,0 +1,232 @@
+{
+ "schema": "hidden-harbours/rpt-piece@1",
+ "generatedBy": "rice-point-kit/bake.cjs, RptHarbour 1.1 (Rice Point group A, 12-05)",
+ "key": "RptHarbour_fender_face",
+ "piece": "fender",
+ "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+ "name": "A fender pile, one of the run along the face",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.rpt_wharf"
+ ],
+ "ids": [
+  "fender.rpt_face"
+ ],
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. A tile of a run along the wharf’s face: drawn in the run’s own frame and turned 62.1 degrees counterclockwise onto the face, its pivot the deck edge at the tile’s middle (a deck tile: the deck’s centre line).",
+ "sprite": {
+  "file": "RptHarbour_fender_face.png",
+  "w": 17,
+  "h": 163,
+  "pivotPx": [
+   0,
+   8
+  ],
+  "pivotUnity": [
+   0,
+   0.95092
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "turnDeg": 62.1,
+  "night": null
+ },
+ "sizeM": {
+  "e": 0.442,
+  "n": 0.45,
+  "h": 6.2
+ },
+ "bounds": {
+  "e": [
+   0.044,
+   0.486
+  ],
+  "n": [
+   -0.365,
+   0.085
+  ],
+  "z": [
+   -6,
+   0.2
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footM": null,
+ "layer": "face",
+ "walk": "none",
+ "mount": "deck",
+ "colliders": [],
+ "sort": {
+  "southEdgeM": -0.365,
+  "pivotYOffsetUnits": -0.235,
+  "southBoundary": [],
+  "note": "YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. The piece is turned off the grid, so one sort line is only right at its southmost corner: along its sides the true line is southBoundary (west to east, metres). A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "anchors": {},
+ "stations": [],
+ "door": null,
+ "sign": null,
+ "options": {
+  "zTop": 3.4,
+  "bed": -2.6,
+  "bands": [
+   0.99,
+   2.2
+  ]
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "residence": null,
+ "tile": {
+  "run": "fender.rpt_face",
+  "role": "a joint piece on the face",
+  "lengthM": null,
+  "overlapM": null,
+  "joins": null,
+  "bands": {
+   "neapHigh": 0.99,
+   "springHigh": 2.2,
+   "note": "absolute heights: rockweed under the neap high, barnacle to the spring high, grey crib above"
+  },
+  "tide": {
+   "cut": "the game hides what the sea covers with its tidal face (TidalFaceWaterline), the lip being this tile’s deck edge: places[].lip, region metres and height",
+   "flatCutErrorPx": 0,
+   "note": "the tidal face cuts on a flat line; this face runs off the grid, so a flat cut is right at the tile’s middle and off by up to flatCutErrorPx at its ends, unless the cut takes the lip’s slope"
+  },
+  "places": [
+   {
+    "row": "fender.rpt_face",
+    "tile": 0,
+    "at": [
+     -62.292,
+     -121.5
+    ],
+    "z": 3.4,
+    "lip": [
+     [
+      -62.292,
+      -121.5,
+      3.4
+     ]
+    ]
+   },
+   {
+    "row": "fender.rpt_face",
+    "tile": 1,
+    "at": [
+     -60.2,
+     -117.549
+    ],
+    "z": 3.4,
+    "lip": [
+     [
+      -60.2,
+      -117.549,
+      3.4
+     ]
+    ]
+   },
+   {
+    "row": "fender.rpt_face",
+    "tile": 2,
+    "at": [
+     -58.108,
+     -113.598
+    ],
+    "z": 3.4,
+    "lip": [
+     [
+      -58.108,
+      -113.598,
+      3.4
+     ]
+    ]
+   },
+   {
+    "row": "fender.rpt_face",
+    "tile": 3,
+    "at": [
+     -56.017,
+     -109.647
+    ],
+    "z": 3.4,
+    "lip": [
+     [
+      -56.017,
+      -109.647,
+      3.4
+     ]
+    ]
+   },
+   {
+    "row": "fender.rpt_face",
+    "tile": 4,
+    "at": [
+     -53.925,
+     -105.696
+    ],
+    "z": 3.4,
+    "lip": [
+     [
+      -53.925,
+      -105.696,
+      3.4
+     ]
+    ]
+   },
+   {
+    "row": "fender.rpt_face",
+    "tile": 5,
+    "at": [
+     -51.833,
+     -101.745
+    ],
+    "z": 3.4,
+    "lip": [
+     [
+      -51.833,
+      -101.745,
+      3.4
+     ]
+    ]
+   },
+   {
+    "row": "fender.rpt_face",
+    "tile": 6,
+    "at": [
+     -49.741,
+     -97.794
+    ],
+    "z": 3.4,
+    "lip": [
+     [
+      -49.741,
+      -97.794,
+      3.4
+     ]
+    ]
+   },
+   {
+    "row": "fender.rpt_face",
+    "tile": 7,
+    "at": [
+     -47.649,
+     -93.843
+    ],
+    "z": 3.4,
+    "lip": [
+     [
+      -47.649,
+      -93.843,
+      3.4
+     ]
+    ]
+   }
+  ]
+ }
+}

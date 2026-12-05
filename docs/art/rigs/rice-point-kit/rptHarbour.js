@@ -7,7 +7,8 @@
    one front, as the Nine Mile Creek buildings do; only the wharf deck, crib face and fender run follow the wharf's 28 degree
    face). +e east, +n north, z up from the piece's ground point (the key-scene row's place), the front to -n, where the fixed
    camera (orthographic, 40 degrees, looking north, 32 px = 1 m) sees it with the roof. The door and the word board of every
-   building are on that front. turn() and o.rot remain for a piece a row turns on purpose; no group A row does.
+   building are on that front. The deck, crib face and fender are tiling pieces: drawn in their run's own frame and turned onto
+   the wharf by the row's rpt.rotDeg through turn() and o.rot (see "the wharf's tiling pieces" below).
 
    The look: no keyline, no dither, flat stepped tones (each material a ramp of six; a face is one step, its texture moves
    whole boards or courses one step). Windows are single panes with no cross frame (marine windows). Lit by night a pane
@@ -17,6 +18,7 @@
    each lamp from the piece's lamp list.
 
    Pieces:  bollard . wireReel . gearStore . iceHouse . iceChute . harbourOffice . netLoft . weighShed . derrick
+   Tiles:   deck . cribFace . fender
    Every piece's size, foot, anchor and walk outline are in KINDS below and in its gameplay sidecar. */
 (function (root) {
   'use strict';
@@ -289,6 +291,69 @@
     stick(C, [tip[0], 0, tip[2] - 0.1], [tip[0], 0, 3.2], 0.03, 'rptIron', { tag: 'derrick.fall' }); box(C, tip[0] - 0.1, tip[0] + 0.1, -0.1, 0.1, 2.9, 3.2, 'rptIron', { tag: 'derrick.hook' });
     box(C, -0.6, 0.6, 1.1, 1.9, 0, 0.9, 'rptGreen', { tag: 'derrick.winch', top: 'rptGreen' }); drumE(C, -0.5, 0.5, 0.92, 0.55, 0.18, 10, 'rptIron', { tag: 'derrick.drum' });
     end(C, mk); };
+  // ---- the wharf's tiling pieces: deck, crib face and fender ------------------------------------------------------------------------------
+  /* These follow the wharf's 28 degree face (the owner's ruling of 12-05) and nothing else does. Each is drawn in its run's own frame:
+     +e along the run, the face (if any) in the plane n = 0 looking to -n, z up from the tile's ground point (the deck edge at the
+     tile's centre). The row turns it onto the wharf with rpt.rotDeg (-27.9: +e along the wharf's u, out from the shore; 62.1: +e
+     along its v, up the face). A run is the same tile repeated end to end: L = the run's length / its tile count, each tile
+     reaching TILE.ov past its ends so neighbours overlap, and every texture repeats exactly once per tile, so the joins do not
+     show. A face is banded by absolute height (o.bands: the region's neap and spring high water): rockweed under the neap high,
+     barnacle to the spring high, grey crib above. It is drawn down to its bed (o.bed, at the tile's two ends: the record writer
+     reads it off the seabed, never deeper than a little under the spring low), and the game's tidal face hides what the sea
+     covers. o.zTop is the tile's absolute deck height, so the bands and the log courses line up from tile to tile. */
+  const TILE = { ov: 0.04, planks: 8, cap: 0.3, capOut: 0.14, weedCells: 6, pile: 0.3 };
+  Object.assign(NS.RAMP, {
+    rptDeck: ['#47433c', '#57524a', '#68625a', '#7a746a', '#8c857b', '#9d968b'],     // deck plank, salt-grey
+    rptCrib: ['#36332f', '#433f3a', '#514c46', '#5f5952', '#6d675f', '#7b746b'],     // crib logs above the tide
+    rptBarn: ['#5c5f5a', '#6f726c', '#83867f', '#979a92', '#aaada4', '#bbbdb4'],     // the barnacle band
+    rptWeed: ['#2b2713', '#363119', '#423c1f', '#4e4826', '#5b542d', '#686034'],     // rockweed
+  });
+  Object.assign(TEX, {
+    /* u in planks (TILE.planks a tile), v in metres along the plank: no seam lines, the planks told apart by tone. Every other
+       plank is the mid tone; between them each plank length (3.6 m, the butt joints staggered irregularly) is a step lighter or
+       darker, so two planks side by side never share a tone */
+    rptDeckT: (u, v) => { const j = ((fl(u) % 8) + 8) % 8; if (j & 1) return 0; return hsh(j, fl((v + [0, 1.8, 0.9, 2.7, 0.45, 2.25, 1.35, 3.15][j]) / 3.6), 67) < 0.5 ? 1 : -1; },
+    /* u in metres from the tile's centre, v the absolute height: a log course every 0.3 m, its seam dark and its crown a step light;
+       a tie log's end grain at the centre of every other course */
+    rptCribT: (u, v) => { const c = md(v, 0.3); if (c < 0.09) return -1; if (Math.abs(u) < 0.15 && (fl(v / 0.3) & 1) === 0) return 1; return c > 0.21 ? 1 : 0; },
+    /* u in cells (TILE.weedCells a tile), v the absolute height: the log seams under hanging clumps a step lighter */
+    rptWeedT: (u, v) => { if (md(v, 0.3) < 0.09) return -1; return hsh(((fl(u) % 6) + 6) % 6, fl(v / 0.3), 61) < 0.3 ? 1 : 0; },
+    /* the barnacle band: the log seams only, 2 px */
+    rptBarnT: (u, v) => md(v, 0.3) < 0.09 ? -1 : 0,
+  });
+  /* the part of a polygon in (e, z) where the linear f is >= 0 (one Sutherland-Hodgman pass) */
+  const clipBy = (pts, f) => { if (!pts) return null; const out = []; for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length], fa = f(a), fb = f(b);
+    if (fa >= 0) out.push(a); if ((fa >= 0) !== (fb >= 0)) { const t = fa / (fa - fb); out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); } } return out.length >= 3 ? out : null; };
+  /* a polygon in the face plane (e, z) at n, its uv from (e, z) */
+  const faceF = (C, pts, n, mat, tex, uvOf, tag) => F(C, pts.map(([e, z]) => [e, n, z]), mat, { tag, tex, uv: pts.map(([e, z]) => uvOf(e, z)) });
+
+  /* deck: one tile of the deck, TILE.planks planks laid across the run (seams across +e), o.w the deck's two sides in n, o.slope
+     the deck's rise per metre along the run (the approach ramps from the yard down to the head) */
+  B.deck = function (C) { const mk = begin(C), o = C.s.o, L = +o.L, h = L / 2 + TILE.ov, w = o.w.map(Number), s = +(o.slope || 0), k = TILE.planks / L;
+    F(C, [[-h, w[0], -s * h], [h, w[0], s * h], [h, w[1], s * h], [-h, w[1], -s * h]], 'rptDeck', { tag: 'deck.plank', tex: 'rptDeckT', uv: [[-h * k, w[0]], [h * k, w[0]], [h * k, w[1]], [-h * k, w[1]]] });
+    end(C, mk); };
+
+  /* cribFace: one tile of a crib face under the deck edge: the cap log along the top, proud of the face, then the stacked logs down
+     to the bed in their tide bands */
+  B.cribFace = function (C) { const mk = begin(C), o = C.s.o, L = +o.L, h = L / 2 + TILE.ov, s = +(o.slope || 0), zt = +o.zTop, b0 = +o.bed[0] - zt, b1 = +o.bed[1] - zt;
+    const top = (e) => s * e, bot = (e) => b0 + (b1 - b0) * (e + L / 2) / L, capZ = (e) => top(e) - TILE.cap, above = (q) => q[1] - bot(q[0]);
+    const bands = (o.bands || []).map(b => +b - zt).sort((a, b) => a - b), cuts = [-1e9].concat(bands.slice(0, 2), [1e9]);
+    const looks = [['rptWeed', 'rptWeedT', 'crib.weed', (e, z) => [(e + L / 2) * TILE.weedCells / L, z + zt]], ['rptBarn', 'rptBarnT', 'crib.barnacle', (e, z) => [e, z + zt]], ['rptCrib', 'rptCribT', 'crib.log', (e, z) => [e, z + zt]]].slice(3 - (cuts.length - 1));
+    const face = clipBy([[-h, -60], [h, -60], [h, capZ(h)], [-h, capZ(-h)]], above);
+    for (let k = 0; k + 1 < cuts.length; k++) { const p = clipBy(clipBy(face, (q) => q[1] - cuts[k]), (q) => cuts[k + 1] - q[1]); if (p) faceF(C, p, 0, looks[k][0], looks[k][1], looks[k][3], looks[k][2]); }
+    const cap = clipBy([[-h, capZ(-h)], [h, capZ(h)], [h, top(h)], [-h, top(-h)]], above);
+    if (cap) { faceF(C, cap, -TILE.capOut, 'rptCreo', null, (e, z) => [e, z], 'crib.cap');
+      F(C, [[-h, -TILE.capOut, top(-h)], [h, -TILE.capOut, top(h)], [h, 0, top(h)], [-h, 0, top(-h)]], 'rptCreo', { tag: 'crib.capTop', b: 1 }); }
+    end(C, mk); };
+
+  /* fender: a creosoted fender pile standing proud of the face's cap log, from just over the deck down to the bed (o.bed, one
+     height), rockweed on it under the neap high (the lower of o.bands), an iron cap */
+  B.fender = function (C) { const mk = begin(C), o = C.s.o, zt = +o.zTop, zb = +o.bed - zt, nh = o.bands ? Math.min(...o.bands.map(Number)) - zt : zb, n1 = -TILE.capOut, n0 = n1 - TILE.pile, zt1 = 0.15;
+    if (nh > zb) box(C, -0.15, 0.15, n0, n1, zb, Math.min(nh, zt1), 'rptWeed', { tag: 'fender.weed', noTop: true, noN: true });
+    box(C, -0.15, 0.15, n0, n1, Math.max(zb, nh), zt1, 'rptCreo', { tag: 'fender.pile', top: 'rptCreo', noN: true });
+    box(C, -0.17, 0.17, n0 - 0.02, n1, zt1, zt1 + 0.05, 'rptIron', { tag: 'fender.cap', top: 'rptIron', topB: 1, noN: true });
+    end(C, mk); };
+
   /* a strip along a line from a to b (plan metres), half-width hw: a sill's walk outline */
   const strip = (a, b, hw) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), nx = -dy / L * hw, ny = dx / L * hw;
     return [[a[0] + nx, a[1] + ny], [b[0] + nx, b[1] + ny], [b[0] - nx, b[1] - ny], [a[0] - nx, a[1] - ny]].map(p => p.map(r3)); };
@@ -307,7 +372,10 @@
     derrick: { label: 'The derrick (1970s, stiff-leg)', size: [9.75, 3.45, 7.2], foot: [-0.35, 0.35, -0.35, 0.35],
       colliders: [[-0.35, 0.35, -0.35, 0.35], strip([-0.25, 0.25], [-3.08, 3.08], 0.25), strip([0.25, 0.25], [3.08, 3.08], 0.25), [-0.6, 0.6, 1.1, 1.9]] },
     weighShed: { label: 'The weigh shed', size: [3.6, 4.4, 4.3], foot: [-1.8, 1.8, -2.2, 2.2], sign: 'WEIGH SCALE' },
+    deck: { label: 'The wharf deck, a tile of its run', foot: null, tile: 'deck' },
+    cribFace: { label: 'The crib face, a tile of its run', foot: null, tile: 'face' },
+    fender: { label: 'A fender pile, one of the run along the face', foot: null, tile: 'face' },
   };
   for (const k in KINDS) NS.KINDS[k] = { label: KINDS[k].label, foot: KINDS[k].foot || [0, 0, 0, 0] };
-  root.RptHarbour = { revision: '1.0 (Rice Point group A, 12-04)', kinds: Object.keys(KINDS), KINDS, lib: { turn, roof, pane, door, wordBoard, goose, drumE, walls, hole } };
+  root.RptHarbour = { revision: '1.1 (Rice Point group A, 12-05)', kinds: Object.keys(KINDS), KINDS, TILE, lib: { turn, roof, pane, door, wordBoard, goose, drumE, walls, hole, clipBy } };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

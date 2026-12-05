@@ -1,0 +1,130 @@
+{
+ "schema": "hidden-harbours/rpt-piece@1",
+ "generatedBy": "rice-point-kit/bake.cjs, RptHarbour 1.1 (Rice Point group A, 12-05)",
+ "key": "RptHarbour_cribFace_approachSide_11",
+ "piece": "cribFace",
+ "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+ "name": "The crib face, a tile of its run",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.rpt_wharf"
+ ],
+ "ids": [
+  "crib.rpt_approach_side"
+ ],
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. A tile of a run along the wharf’s face: drawn in the run’s own frame and turned -27.9 degrees counterclockwise onto the face, its pivot the deck edge at the tile’s middle (a deck tile: the deck’s centre line).",
+ "sprite": {
+  "file": "RptHarbour_cribFace_approachSide_11.png",
+  "w": 70,
+  "h": 129,
+  "pivotPx": [
+   36,
+   13
+  ],
+  "pivotUnity": [
+   0.514286,
+   0.899225
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "turnDeg": -27.9,
+  "night": null
+ },
+ "sizeM": {
+  "e": 2.112,
+  "n": 1.207,
+  "h": 4.251
+ },
+ "bounds": {
+  "e": [
+   -1.089,
+   1.023
+  ],
+  "n": [
+   -0.665,
+   0.542
+  ],
+  "z": [
+   -4.233,
+   0.018
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footM": null,
+ "layer": "face",
+ "walk": "none",
+ "mount": "deck",
+ "colliders": [],
+ "sort": {
+  "southEdgeM": -0.665,
+  "pivotYOffsetUnits": -0.427,
+  "southBoundary": [],
+  "note": "YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. The piece is turned off the grid, so one sort line is only right at its southmost corner: along its sides the true line is southBoundary (west to east, metres). A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "anchors": {},
+ "stations": [],
+ "door": null,
+ "sign": null,
+ "options": {
+  "L": 2.235294,
+  "slope": -0.015789,
+  "zTop": 3.629,
+  "bed": [
+   -0.4,
+   -0.6
+  ],
+  "bands": [
+   0.99,
+   2.2
+  ]
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "residence": null,
+ "tile": {
+  "run": "crib.rpt_approach_side",
+  "role": "a face tile: hangs from the deck edge down to the bed",
+  "lengthM": 2.235294,
+  "overlapM": 0.04,
+  "joins": "each tile reaches 0.04 m past its two ends into its neighbours and repeats its texture exactly once, so a run reads as one piece; no edge step",
+  "bands": {
+   "neapHigh": 0.99,
+   "springHigh": 2.2,
+   "note": "absolute heights: rockweed under the neap high, barnacle to the spring high, grey crib above"
+  },
+  "tide": {
+   "cut": "the game hides what the sea covers with its tidal face (TidalFaceWaterline), the lip being this tile’s deck edge: places[].lip, region metres and height",
+   "flatCutErrorPx": 11.199,
+   "note": "the tidal face cuts on a flat line; this face runs off the grid, so a flat cut is right at the tile’s middle and off by up to flatCutErrorPx at its ends, unless the cut takes the lip’s slope"
+  },
+  "places": [
+   {
+    "row": "crib.rpt_approach_side",
+    "tile": 10,
+    "at": [
+     -77.537,
+     -93.595
+    ],
+    "z": 3.629,
+    "lip": [
+     [
+      -78.525,
+      -93.072,
+      3.647
+     ],
+     [
+      -76.549,
+      -94.118,
+      3.611
+     ]
+    ]
+   }
+  ]
+ }
+}

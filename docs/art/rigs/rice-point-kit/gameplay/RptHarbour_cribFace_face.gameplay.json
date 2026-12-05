@@ -1,0 +1,466 @@
+{
+ "schema": "hidden-harbours/rpt-piece@1",
+ "generatedBy": "rice-point-kit/bake.cjs, RptHarbour 1.1 (Rice Point group A, 12-05)",
+ "key": "RptHarbour_cribFace_face",
+ "piece": "cribFace",
+ "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+ "name": "The crib face, a tile of its run",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.rpt_wharf"
+ ],
+ "ids": [
+  "crib.rpt_face"
+ ],
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. A tile of a run along the wharf’s face: drawn in the run’s own frame and turned 62.1 degrees counterclockwise onto the face, its pivot the deck edge at the tile’s middle (a deck tile: the deck’s centre line).",
+ "sprite": {
+  "file": "RptHarbour_cribFace_face.png",
+  "w": 40,
+  "h": 190,
+  "pivotPx": [
+   18,
+   22
+  ],
+  "pivotUnity": [
+   0.45,
+   0.884211
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "turnDeg": 62.1,
+  "night": null
+ },
+ "sizeM": {
+  "e": 1.207,
+  "n": 2.112,
+  "h": 6
+ },
+ "bounds": {
+  "e": [
+   -0.542,
+   0.665
+  ],
+  "n": [
+   -1.089,
+   1.023
+  ],
+  "z": [
+   -6,
+   0
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footM": null,
+ "layer": "face",
+ "walk": "none",
+ "mount": "deck",
+ "colliders": [],
+ "sort": {
+  "southEdgeM": -1.089,
+  "pivotYOffsetUnits": -0.7,
+  "southBoundary": [],
+  "note": "YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. The piece is turned off the grid, so one sort line is only right at its southmost corner: along its sides the true line is southBoundary (west to east, metres). A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "anchors": {},
+ "stations": [],
+ "door": null,
+ "sign": null,
+ "options": {
+  "L": 2.235294,
+  "slope": 0,
+  "zTop": 3.4,
+  "bed": [
+   -2.6,
+   -2.6
+  ],
+  "bands": [
+   0.99,
+   2.2
+  ]
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "residence": null,
+ "tile": {
+  "run": "crib.rpt_face",
+  "role": "a face tile: hangs from the deck edge down to the bed",
+  "lengthM": 2.235294,
+  "overlapM": 0.04,
+  "joins": "each tile reaches 0.04 m past its two ends into its neighbours and repeats its texture exactly once, so a run reads as one piece; no edge step",
+  "bands": {
+   "neapHigh": 0.99,
+   "springHigh": 2.2,
+   "note": "absolute heights: rockweed under the neap high, barnacle to the spring high, grey crib above"
+  },
+  "tide": {
+   "cut": "the game hides what the sea covers with its tidal face (TidalFaceWaterline), the lip being this tile’s deck edge: places[].lip, region metres and height",
+   "flatCutErrorPx": 20.322,
+   "note": "the tidal face cuts on a flat line; this face runs off the grid, so a flat cut is right at the tile’s middle and off by up to flatCutErrorPx at its ends, unless the cut takes the lip’s slope"
+  },
+  "places": [
+   {
+    "row": "crib.rpt_face",
+    "tile": 0,
+    "at": [
+     -63.861,
+     -124.464
+    ],
+    "z": 3.4,
+    "lip": [
+     [
+      -64.384,
+      -125.452,
+      3.4
+     ],
+     [
+      -63.338,
+      -123.476,
+      3.4
+     ]
+    ]
+   },
+   {
+    "row": "crib.rpt_face",
+    "tile": 1,
+    "at": [
+     -62.815,
+     -122.488
+    ],
+    "z": 3.4,
+    "lip": [
+     [
+      -63.338,
+      -123.476,
+      3.4
+     ],
+     [
+      -62.292,
+      -121.5,
+      3.4
+     ]
+    ]
+   },
+   {
+    "row": "crib.rpt_face",
+    "tile": 2,
+    "at": [
+     -61.769,
+     -120.513
+    ],
+    "z": 3.4,
+    "lip": [
+     [
+      -62.292,
+      -121.501,
+      3.4
+     ],
+     [
+      -61.246,
+      -119.525,
+      3.4
+     ]
+    ]
+   },
+   {
+    "row": "crib.rpt_face",
+    "tile": 3,
+    "at": [
+     -60.723,
+     -118.537
+    ],
+    "z": 3.4,
+    "lip": [
+     [
+      -61.246,
+      -119.525,
+      3.4
+     ],
+     [
+      -60.2,
+      -117.549,
+      3.4
+     ]
+    ]
+   },
+   {
+    "row": "crib.rpt_face",
+    "tile": 4,
+    "at": [
+     -59.677,
+     -116.562
+    ],
+    "z": 3.4,
+    "lip": [
+     [
+      -60.2,
+      -117.55,
+      3.4
+     ],
+     [
+      -59.154,
+      -115.574,
+      3.4
+     ]
+    ]
+   },
+   {
+    "row": "crib.rpt_face",
+    "tile": 5,
+    "at": [
+     -58.631,
+     -114.586
+    ],
+    "z": 3.4,
+    "lip": [
+     [
+      -59.154,
+      -115.574,
+      3.4
+     ],
+     [
+      -58.108,
+      -113.598,
+      3.4
+     ]
+    ]
+   },
+   {
+    "row": "crib.rpt_face",
+    "tile": 6,
+    "at": [
+     -57.585,
+     -112.611
+    ],
+    "z": 3.4,
+    "lip": [
+     [
+      -58.108,
+      -113.599,
+      3.4
+     ],
+     [
+      -57.062,
+      -111.623,
+      3.4
+     ]
+    ]
+   },
+   {
+    "row": "crib.rpt_face",
+    "tile": 7,
+    "at": [
+     -56.54,
+     -110.635
+    ],
+    "z": 3.4,
+    "lip": [
+     [
+      -57.063,
+      -111.623,
+      3.4
+     ],
+     [
+      -56.017,
+      -109.647,
+      3.4
+     ]
+    ]
+   },
+   {
+    "row": "crib.rpt_face",
+    "tile": 8,
+    "at": [
+     -55.494,
+     -108.659
+    ],
+    "z": 3.4,
+    "lip": [
+     [
+      -56.017,
+      -109.647,
+      3.4
+     ],
+     [
+      -54.971,
+      -107.671,
+      3.4
+     ]
+    ]
+   },
+   {
+    "row": "crib.rpt_face",
+    "tile": 9,
+    "at": [
+     -54.448,
+     -106.684
+    ],
+    "z": 3.4,
+    "lip": [
+     [
+      -54.971,
+      -107.672,
+      3.4
+     ],
+     [
+      -53.925,
+      -105.696,
+      3.4
+     ]
+    ]
+   },
+   {
+    "row": "crib.rpt_face",
+    "tile": 10,
+    "at": [
+     -53.402,
+     -104.708
+    ],
+    "z": 3.4,
+    "lip": [
+     [
+      -53.925,
+      -105.696,
+      3.4
+     ],
+     [
+      -52.879,
+      -103.72,
+      3.4
+     ]
+    ]
+   },
+   {
+    "row": "crib.rpt_face",
+    "tile": 11,
+    "at": [
+     -52.356,
+     -102.733
+    ],
+    "z": 3.4,
+    "lip": [
+     [
+      -52.879,
+      -103.721,
+      3.4
+     ],
+     [
+      -51.833,
+      -101.745,
+      3.4
+     ]
+    ]
+   },
+   {
+    "row": "crib.rpt_face",
+    "tile": 12,
+    "at": [
+     -51.31,
+     -100.757
+    ],
+    "z": 3.4,
+    "lip": [
+     [
+      -51.833,
+      -101.745,
+      3.4
+     ],
+     [
+      -50.787,
+      -99.769,
+      3.4
+     ]
+    ]
+   },
+   {
+    "row": "crib.rpt_face",
+    "tile": 13,
+    "at": [
+     -50.264,
+     -98.782
+    ],
+    "z": 3.4,
+    "lip": [
+     [
+      -50.787,
+      -99.77,
+      3.4
+     ],
+     [
+      -49.741,
+      -97.794,
+      3.4
+     ]
+    ]
+   },
+   {
+    "row": "crib.rpt_face",
+    "tile": 14,
+    "at": [
+     -49.218,
+     -96.806
+    ],
+    "z": 3.4,
+    "lip": [
+     [
+      -49.741,
+      -97.794,
+      3.4
+     ],
+     [
+      -48.695,
+      -95.818,
+      3.4
+     ]
+    ]
+   },
+   {
+    "row": "crib.rpt_face",
+    "tile": 15,
+    "at": [
+     -48.172,
+     -94.831
+    ],
+    "z": 3.4,
+    "lip": [
+     [
+      -48.695,
+      -95.819,
+      3.4
+     ],
+     [
+      -47.649,
+      -93.843,
+      3.4
+     ]
+    ]
+   },
+   {
+    "row": "crib.rpt_face",
+    "tile": 16,
+    "at": [
+     -47.127,
+     -92.855
+    ],
+    "z": 3.4,
+    "lip": [
+     [
+      -47.65,
+      -93.843,
+      3.4
+     ],
+     [
+      -46.604,
+      -91.867,
+      3.4
+     ]
+    ]
+   }
+  ]
+ }
+}

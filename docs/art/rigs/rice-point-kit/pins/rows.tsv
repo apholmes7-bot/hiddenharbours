@@ -1,4 +1,10 @@
 id	scene	sprite
+crib.rpt_head	keyscene.rpt_wharf	tiles:17
+crib.rpt_approach	keyscene.rpt_wharf	tiles:17
+crib.rpt_face	keyscene.rpt_wharf	tiles:17
+crib.rpt_end	keyscene.rpt_wharf	tiles:5
+crib.rpt_approach_side	keyscene.rpt_wharf	tiles:17
+fender.rpt_face	keyscene.rpt_wharf	tiles:8
 prop.rpt_bollard_face_1	keyscene.rpt_wharf	RptHarbour_bollard
 prop.rpt_bollard_face_2	keyscene.rpt_wharf	RptHarbour_bollard
 prop.rpt_bollard_face_3	keyscene.rpt_wharf	RptHarbour_bollard
@@ -15,8 +21,6 @@ structure.rpt_net_loft	keyscene.rpt_harbour_works	RptHarbour_netLoft
 structure.rpt_weigh_shed	keyscene.rpt_harbour_works	RptHarbour_weighShed
 prop.rpt_wire_reel_1	keyscene.rpt_harbour_works	RptHarbour_wireReel
 prop.rpt_wire_reel_2	keyscene.rpt_harbour_works	RptHarbour_wireReel
-crib.rpt_head	keyscene.rpt_wharf	-
-crib.rpt_approach	keyscene.rpt_wharf	-
 ladder.rpt_face_north	keyscene.rpt_wharf	-
 ladder.rpt_face_south	keyscene.rpt_wharf	-
 ladder.rpt_end	keyscene.rpt_wharf	-

@@ -1,0 +1,214 @@
+{
+ "schema": "hidden-harbours/rpt-piece@1",
+ "generatedBy": "rice-point-kit/bake.cjs, RptHarbour 1.1 (Rice Point group A, 12-05)",
+ "key": "RptHarbour_cribFace_end",
+ "piece": "cribFace",
+ "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+ "name": "The crib face, a tile of its run",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.rpt_wharf"
+ ],
+ "ids": [
+  "crib.rpt_end"
+ ],
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. A tile of a run along the wharf’s face: drawn in the run’s own frame and turned -27.9 degrees counterclockwise onto the face, its pivot the deck edge at the tile’s middle (a deck tile: the deck’s centre line).",
+ "sprite": {
+  "file": "RptHarbour_cribFace_end.png",
+  "w": 74,
+  "h": 173,
+  "pivotPx": [
+   38,
+   13
+  ],
+  "pivotUnity": [
+   0.513514,
+   0.924855
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "turnDeg": -27.9,
+  "night": null
+ },
+ "sizeM": {
+  "e": 2.257,
+  "n": 1.284,
+  "h": 6
+ },
+ "bounds": {
+  "e": [
+   -1.161,
+   1.096
+  ],
+  "n": [
+   -0.704,
+   0.58
+  ],
+  "z": [
+   -6,
+   0
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footM": null,
+ "layer": "face",
+ "walk": "none",
+ "mount": "deck",
+ "colliders": [],
+ "sort": {
+  "southEdgeM": -0.704,
+  "pivotYOffsetUnits": -0.453,
+  "southBoundary": [],
+  "note": "YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. The piece is turned off the grid, so one sort line is only right at its southmost corner: along its sides the true line is southBoundary (west to east, metres). A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "anchors": {},
+ "stations": [],
+ "door": null,
+ "sign": null,
+ "options": {
+  "L": 2.4,
+  "slope": 0,
+  "zTop": 3.4,
+  "bed": [
+   -2.6,
+   -2.6
+  ],
+  "bands": [
+   0.99,
+   2.2
+  ]
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "residence": null,
+ "tile": {
+  "run": "crib.rpt_end",
+  "role": "a face tile: hangs from the deck edge down to the bed",
+  "lengthM": 2.4,
+  "overlapM": 0.04,
+  "joins": "each tile reaches 0.04 m past its two ends into its neighbours and repeats its texture exactly once, so a run reads as one piece; no edge step",
+  "bands": {
+   "neapHigh": 0.99,
+   "springHigh": 2.2,
+   "note": "absolute heights: rockweed under the neap high, barnacle to the spring high, grey crib above"
+  },
+  "tide": {
+   "cut": "the game hides what the sea covers with its tidal face (TidalFaceWaterline), the lip being this tile’s deck edge: places[].lip, region metres and height",
+   "flatCutErrorPx": 11.56,
+   "note": "the tidal face cuts on a flat line; this face runs off the grid, so a flat cut is right at the tile’s middle and off by up to flatCutErrorPx at its ends, unless the cut takes the lip’s slope"
+  },
+  "places": [
+   {
+    "row": "crib.rpt_end",
+    "tile": 0,
+    "at": [
+     -73.929,
+     -120.398
+    ],
+    "z": 3.4,
+    "lip": [
+     [
+      -74.99,
+      -119.836,
+      3.4
+     ],
+     [
+      -72.868,
+      -120.96,
+      3.4
+     ]
+    ]
+   },
+   {
+    "row": "crib.rpt_end",
+    "tile": 1,
+    "at": [
+     -71.808,
+     -121.521
+    ],
+    "z": 3.4,
+    "lip": [
+     [
+      -72.869,
+      -120.959,
+      3.4
+     ],
+     [
+      -70.747,
+      -122.083,
+      3.4
+     ]
+    ]
+   },
+   {
+    "row": "crib.rpt_end",
+    "tile": 2,
+    "at": [
+     -69.687,
+     -122.644
+    ],
+    "z": 3.4,
+    "lip": [
+     [
+      -70.748,
+      -122.082,
+      3.4
+     ],
+     [
+      -68.626,
+      -123.206,
+      3.4
+     ]
+    ]
+   },
+   {
+    "row": "crib.rpt_end",
+    "tile": 3,
+    "at": [
+     -67.565,
+     -123.767
+    ],
+    "z": 3.4,
+    "lip": [
+     [
+      -68.626,
+      -123.205,
+      3.4
+     ],
+     [
+      -66.504,
+      -124.329,
+      3.4
+     ]
+    ]
+   },
+   {
+    "row": "crib.rpt_end",
+    "tile": 4,
+    "at": [
+     -65.444,
+     -124.89
+    ],
+    "z": 3.4,
+    "lip": [
+     [
+      -66.505,
+      -124.328,
+      3.4
+     ],
+     [
+      -64.383,
+      -125.452,
+      3.4
+     ]
+    ]
+   }
+  ]
+ }
+}

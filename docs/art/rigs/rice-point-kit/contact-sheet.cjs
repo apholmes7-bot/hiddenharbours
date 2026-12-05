@@ -35,7 +35,10 @@ function nmcLamps() { const s = JSON.parse(fs.readFileSync(path.join(H.RIGS, 'nm
 function run() { fs.mkdirSync(OUT, { recursive: true }); const ctx = H.load(), P = BK.plan(), FONT = ctx.NmcStores.FONT, done = BK.drawAll(ctx, P);
   const rd = (f) => H.unpng(fs.readFileSync(path.join(H.ROOT, f))), nd = rd(NMC + '.png'), nn = rd(NMC + '_night.png');
   const nmc = { name: 'NmcShore_saltbox (existing, Nine Mile Creek)', short: 'nmc_saltbox', w: nd.w, h: nd.h, day: nd.rgba, night: nn.rgba, lamps: nmcLamps() };
-  const pieces = done.map(({ sp, d, f }) => { const side = BK.sidecar(ctx, sp, d, f, P); return { name: sp.name + '  ' + f.w + 'x' + f.h + ' px', short: sp.piece, w: f.w, h: f.h, day: f.day, night: f.night, lamps: side.light.lights.map(l => l.px), building: !!side.sign }; });
+  // a run's tiles: the sheets show each run's first tile, and of the approach's south side (every tile its own depth) the deepest
+  const deepest = done.filter(q => /_approachSide_/.test(q.sp.name)).reduce((a, q) => !a || q.f.h > a.f.h ? q : a, null);
+  const shown = done.filter(q => !q.sp.tile || q === deepest || (!/_approachSide_/.test(q.sp.name) && !/_\d+$/.test(q.sp.name)) || /_1$/.test(q.sp.name) && !/_approachSide_/.test(q.sp.name));
+  const pieces = shown.map(({ sp, d, f }) => { const side = BK.sidecar(ctx, sp, d, f, P); return { name: sp.name + '  ' + f.w + 'x' + f.h + ' px' + (sp.tile ? '  (a tile, laid ' + sp.places + 'x)' : ''), short: sp.tile ? sp.name.slice(BK.PREFIX.length).replace(/_\d+$/, '') : sp.piece, w: f.w, h: f.h, day: f.day, night: f.night, lamps: side.light.lights.map(l => l.px), building: !!side.sign }; });
   const all = [nmc].concat(pieces);
   // ---- 1x: one band per way, every piece bottom-aligned along it -------------------------------------------------------------------------
   const pad = 14, top = 22, tallest = Math.max(...all.map(q => q.h)), band = top + tallest + 20, W = all.reduce((s, q) => s + Math.max(q.w, 60) + pad, pad), cv1 = canvas(W, band * 4, GREY);
@@ -50,15 +53,16 @@ function run() { fs.mkdirSync(OUT, { recursive: true }); const ctx = H.load(), P
     text(cv, FONT, q.name + (win[2] < q.w || win[3] < q.h ? '  (4x: the part with the word board, x ' + win[0] + '..' + (win[0] + win[2]) + ' y ' + win[1] + '..' + (win[1] + win[3]) + ')' : '  (4x, whole)'), g, 6, INK);
     WAYS.forEach(([label, bg, night], i) => { const X = g + (i % 2) * (cw + g), Y = 20 + g + (i >> 1) * (ch + lab + g); rect(cv, X, Y, X + cw, Y + ch, night ? bg.map((v, j) => v * NIGHT[j]) : bg); paint(cv, q, X, Y, night, k, win); text(cv, FONT, label, X, Y + ch + 4, INK); });
     save('rpt_harbour_4x_' + q.short + '.png', cv); }
-  // ---- the layout: every group A row at its record place ---------------------------------------------------------------------------------------
-  const bySp = new Map(done.map(q => [q.sp, q])); let e0 = 1e9, e1 = -1e9, v0 = 1e9, v1 = -1e9; const zb = Math.min(...P.rows.map(r => r.row.z));
-  const put = P.rows.map(r => { const q = bySp.get(r.sp), s = BK.sidecar(ctx, r.sp, q.d, q.f, P), sx = r.row.at[0] * PPU, sy = -(r.row.at[1] * SE + (r.row.z - zb) * CE) * PPU;
+  // ---- the layout: every group A row (each tile of a run) at its record place: the deck, then the faces, then the rest by sort line ------------
+  const bySp = new Map(done.map(q => [q.sp, q])), PL = BK.placements(P), sides = new Map(done.map(q => [q.sp, BK.sidecar(ctx, q.sp, q.d, q.f, P)])), RANK = { deck: 0, face: 1 };
+  let e0 = 1e9, e1 = -1e9, v0 = 1e9, v1 = -1e9; const zb = Math.min(...PL.map(r => r.z));
+  const put = PL.map(r => { const q = bySp.get(r.sp), s = sides.get(r.sp), sx = r.at[0] * PPU, sy = -(r.at[1] * SE + (r.z - zb) * CE) * PPU;
     e0 = Math.min(e0, sx - q.f.px); e1 = Math.max(e1, sx - q.f.px + q.f.w); v0 = Math.min(v0, sy - q.f.py); v1 = Math.max(v1, sy - q.f.py + q.f.h);
-    return { r, q, sx, sy, sort: r.row.at[1] + (s.mount && s.mount.on === 'mount' ? -3.6 : s.sort.southEdgeM) }; });
-  put.sort((a, b) => b.sort - a.sort); const m = 24, SW = Math.ceil(e1 - e0) + 2 * m, SH = Math.ceil(v1 - v0) + 2 * m, ox = m - e0, oy = m - v0;
+    return { r, q, sx, sy, rank: RANK[s.layer] != null ? RANK[s.layer] : 2, sort: r.at[1] + (s.mount && s.mount.on === 'mount' ? -3.6 : s.sort.southEdgeM) }; });
+  put.sort((a, b) => a.rank - b.rank || b.sort - a.sort); const m = 24, SW = Math.ceil(e1 - e0) + 2 * m, SH = Math.ceil(v1 - v0) + 2 * m, ox = m - e0, oy = m - v0;
   for (const night of [false, true]) { const cv = canvas(SW, SH, night ? GREY.map((v, i) => v * NIGHT[i]) : GREY);
     for (const p of put) paint(cv, p.q.f, Math.round(p.sx + ox) - p.q.f.px, Math.round(p.sy + oy) - p.q.f.py, night, 1);
-    text(cv, FONT, 'keyscene.rpt_wharf + keyscene.rpt_harbour_works, group A rows only, at their record places (' + (night ? 'night' : 'day') + ', 1x, flat mid-grey ground)', 8, 8, INK, PAPER);
+    text(cv, FONT, 'keyscene.rpt_wharf + keyscene.rpt_harbour_works, group A rows only (every tile of the deck, faces and fenders), at their record places (' + (night ? 'night' : 'day') + ', 1x, flat mid-grey ground, no water)', 8, 8, INK, PAPER);
     save('rpt_harbour_layout_' + (night ? 'night' : 'day') + '.png', cv); }
 }
 if (require.main === module) run();

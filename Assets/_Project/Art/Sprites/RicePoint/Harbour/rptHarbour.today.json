@@ -18,7 +18,7 @@
    },
    {
     "path": "rice-point-kit/rptHarbour.js",
-    "sha256Lf": "18e846a9c99b22d3fa0537e25c9633dd6a42ca8d0663171399b21735e04e0730"
+    "sha256Lf": "9a20f55a77ef2e95dd5815c61ea9eca6a5a45d1ba2de45607afa697638fc3f0c"
    }
   ],
   "recordReader": {
@@ -27,7 +27,7 @@
   },
   "revisions": {
    "NmcStores": "1.1 (10-06: the side docks)",
-   "RptHarbour": "1.0 (Rice Point group A, 12-04)"
+   "RptHarbour": "1.1 (Rice Point group A, 12-05)"
   }
  },
  "bake": {
@@ -43,6 +43,8 @@
   "dir": 4,
   "facings": 1,
   "turnDeg": [
+   62.1,
+   -27.9,
    0
   ],
   "importSizeCap": 4096,
@@ -52,14 +54,14 @@
   {
    "id": "keyscene.rpt_wharf",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_wharf.asset",
-   "sha256Lf": "781651a4a267cc677637df0a897bda32b9834bbd1553fc101304144d0a7798d3",
+   "sha256Lf": "c9e5d35b45badfadad5c8950c929eec29538a5281de0d5e52e18f0f83dfdf268",
    "placed": false,
-   "rows": 31
+   "rows": 35
   },
   {
    "id": "keyscene.rpt_harbour_works",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_harbour_works.asset",
-   "sha256Lf": "3d7caeabbb9b790ae2d751f45331358a2856a8aae79321bd65351b123ecd054c",
+   "sha256Lf": "0405d9f274b71510c6fef5d06bfed158c351ffb5899e00789f6a3b8e619288fd",
    "placed": false,
    "rows": 12
   }
@@ -68,40 +70,414 @@
   {
    "id": "keyscene.rpt_wharf",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_wharf.asset",
-   "sha256Lf": "781651a4a267cc677637df0a897bda32b9834bbd1553fc101304144d0a7798d3"
+   "sha256Lf": "c9e5d35b45badfadad5c8950c929eec29538a5281de0d5e52e18f0f83dfdf268"
   },
   {
    "id": "keyscene.rpt_harbour_works",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_harbour_works.asset",
-   "sha256Lf": "3d7caeabbb9b790ae2d751f45331358a2856a8aae79321bd65351b123ecd054c"
+   "sha256Lf": "0405d9f274b71510c6fef5d06bfed158c351ffb5899e00789f6a3b8e619288fd"
   },
   {
    "id": "keyscene.rpt_fish_landing",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_fish_landing.asset",
-   "sha256Lf": "34c5d4db57578fd393509d5756c65a9dd2477d868285fc7b2223f1dc218cb90e"
+   "sha256Lf": "78eb9b97fc5766d62afe136a21732c3f7b18e942777e0e829a8389da57ffbe38"
   },
   {
    "id": "keyscene.rpt_beached_trawler",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_beached_trawler.asset",
-   "sha256Lf": "9df4c5195f440f2169b70ac4e85a1aafea220effb93a962c17d447db76d32fe1"
+   "sha256Lf": "c9f46d71d094409091b72eeddf2d848b067afc84afd307057796238c9fe001c3"
   },
   {
    "id": "keyscene.rpt_cove_marsh",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_cove_marsh.asset",
-   "sha256Lf": "ffab4e680ca074988cbaa8954ea0adede68e1a188e322c949e754114047751d6"
+   "sha256Lf": "d3cc4afcfd6b245c9670ede6875514653271178ca6a1a384b3c5683b63adfb10"
   },
   {
    "id": "keyscene.rpt_road_in",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_road_in.asset",
-   "sha256Lf": "f88a7f2e299013d676c29aff57e66d1b067593978bcb4ce29dbd54365c292175"
+   "sha256Lf": "91af1d6c2bf4f37e5b04944592cbaa4e3e3f688224d7472b24f19ba0914b8951"
   },
   {
    "id": "keyscene.rpt_point_ledges",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_point_ledges.asset",
-   "sha256Lf": "531b4a61635b28fa1bf251962f9fb38b9d8ddce7348b18afb8cd5504738a78a2"
+   "sha256Lf": "87fba140683687ef10f0248b16990b2088172c8af1b9c22f213bc756fbbc01e8"
   }
  ],
  "sprites": [
+  {
+   "name": "RptHarbour_deck_head",
+   "piece": "deck",
+   "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+   "file": "RptHarbour_deck_head.png",
+   "w": 376,
+   "h": 160,
+   "pivotPx": [
+    188,
+    80
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptHarbour_deck_head.gameplay.json",
+   "rows": 1,
+   "places": 17,
+   "opaque": 18360
+  },
+  {
+   "name": "RptHarbour_deck_approach",
+   "piece": "deck",
+   "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+   "file": "RptHarbour_deck_approach.png",
+   "w": 186,
+   "h": 170,
+   "pivotPx": [
+    93,
+    85
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptHarbour_deck_approach.gameplay.json",
+   "rows": 1,
+   "places": 17,
+   "opaque": 12344
+  },
+  {
+   "name": "RptHarbour_cribFace_face",
+   "piece": "cribFace",
+   "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+   "file": "RptHarbour_cribFace_face.png",
+   "w": 40,
+   "h": 190,
+   "pivotPx": [
+    18,
+    22
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptHarbour_cribFace_face.gameplay.json",
+   "rows": 1,
+   "places": 17,
+   "opaque": 5032
+  },
+  {
+   "name": "RptHarbour_cribFace_end",
+   "piece": "cribFace",
+   "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+   "file": "RptHarbour_cribFace_end.png",
+   "w": 74,
+   "h": 173,
+   "pivotPx": [
+    38,
+    13
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptHarbour_cribFace_end.gameplay.json",
+   "rows": 1,
+   "places": 5,
+   "opaque": 10310
+  },
+  {
+   "name": "RptHarbour_cribFace_approachSide_1",
+   "piece": "cribFace",
+   "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+   "file": "RptHarbour_cribFace_approachSide_1.png",
+   "w": 70,
+   "h": 49,
+   "pivotPx": [
+    36,
+    13
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptHarbour_cribFace_approachSide_1.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 871
+  },
+  {
+   "name": "RptHarbour_cribFace_approachSide_2",
+   "piece": "cribFace",
+   "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+   "file": "RptHarbour_cribFace_approachSide_2.png",
+   "w": 70,
+   "h": 58,
+   "pivotPx": [
+    36,
+    13
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptHarbour_cribFace_approachSide_2.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 1857
+  },
+  {
+   "name": "RptHarbour_cribFace_approachSide_3",
+   "piece": "cribFace",
+   "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+   "file": "RptHarbour_cribFace_approachSide_3.png",
+   "w": 70,
+   "h": 67,
+   "pivotPx": [
+    36,
+    13
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptHarbour_cribFace_approachSide_3.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 2448
+  },
+  {
+   "name": "RptHarbour_cribFace_approachSide_4",
+   "piece": "cribFace",
+   "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+   "file": "RptHarbour_cribFace_approachSide_4.png",
+   "w": 70,
+   "h": 76,
+   "pivotPx": [
+    36,
+    13
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptHarbour_cribFace_approachSide_4.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 3042
+  },
+  {
+   "name": "RptHarbour_cribFace_approachSide_5",
+   "piece": "cribFace",
+   "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+   "file": "RptHarbour_cribFace_approachSide_5.png",
+   "w": 70,
+   "h": 85,
+   "pivotPx": [
+    36,
+    13
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptHarbour_cribFace_approachSide_5.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 3636
+  },
+  {
+   "name": "RptHarbour_cribFace_approachSide_6",
+   "piece": "cribFace",
+   "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+   "file": "RptHarbour_cribFace_approachSide_6.png",
+   "w": 70,
+   "h": 94,
+   "pivotPx": [
+    36,
+    13
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptHarbour_cribFace_approachSide_6.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 4230
+  },
+  {
+   "name": "RptHarbour_cribFace_approachSide_7",
+   "piece": "cribFace",
+   "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+   "file": "RptHarbour_cribFace_approachSide_7.png",
+   "w": 70,
+   "h": 103,
+   "pivotPx": [
+    36,
+    13
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptHarbour_cribFace_approachSide_7.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 4818
+  },
+  {
+   "name": "RptHarbour_cribFace_approachSide_8",
+   "piece": "cribFace",
+   "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+   "file": "RptHarbour_cribFace_approachSide_8.png",
+   "w": 70,
+   "h": 117,
+   "pivotPx": [
+    36,
+    13
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptHarbour_cribFace_approachSide_8.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 5564
+  },
+  {
+   "name": "RptHarbour_cribFace_approachSide_9",
+   "piece": "cribFace",
+   "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+   "file": "RptHarbour_cribFace_approachSide_9.png",
+   "w": 70,
+   "h": 121,
+   "pivotPx": [
+    36,
+    13
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptHarbour_cribFace_approachSide_9.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 6156
+  },
+  {
+   "name": "RptHarbour_cribFace_approachSide_10",
+   "piece": "cribFace",
+   "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+   "file": "RptHarbour_cribFace_approachSide_10.png",
+   "w": 70,
+   "h": 125,
+   "pivotPx": [
+    36,
+    13
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptHarbour_cribFace_approachSide_10.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 6423
+  },
+  {
+   "name": "RptHarbour_cribFace_approachSide_11",
+   "piece": "cribFace",
+   "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+   "file": "RptHarbour_cribFace_approachSide_11.png",
+   "w": 70,
+   "h": 129,
+   "pivotPx": [
+    36,
+    13
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptHarbour_cribFace_approachSide_11.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 6689
+  },
+  {
+   "name": "RptHarbour_cribFace_approachSide_12",
+   "piece": "cribFace",
+   "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+   "file": "RptHarbour_cribFace_approachSide_12.png",
+   "w": 70,
+   "h": 128,
+   "pivotPx": [
+    36,
+    13
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptHarbour_cribFace_approachSide_12.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 6795
+  },
+  {
+   "name": "RptHarbour_cribFace_approachSide_13",
+   "piece": "cribFace",
+   "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+   "file": "RptHarbour_cribFace_approachSide_13.png",
+   "w": 70,
+   "h": 132,
+   "pivotPx": [
+    36,
+    13
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptHarbour_cribFace_approachSide_13.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 6900
+  },
+  {
+   "name": "RptHarbour_cribFace_approachSide_14",
+   "piece": "cribFace",
+   "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+   "file": "RptHarbour_cribFace_approachSide_14.png",
+   "w": 70,
+   "h": 141,
+   "pivotPx": [
+    36,
+    13
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptHarbour_cribFace_approachSide_14.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 7332
+  },
+  {
+   "name": "RptHarbour_cribFace_approachSide_15",
+   "piece": "cribFace",
+   "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+   "file": "RptHarbour_cribFace_approachSide_15.png",
+   "w": 70,
+   "h": 150,
+   "pivotPx": [
+    36,
+    13
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptHarbour_cribFace_approachSide_15.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 7923
+  },
+  {
+   "name": "RptHarbour_cribFace_approachSide_16",
+   "piece": "cribFace",
+   "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+   "file": "RptHarbour_cribFace_approachSide_16.png",
+   "w": 70,
+   "h": 169,
+   "pivotPx": [
+    36,
+    13
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptHarbour_cribFace_approachSide_16.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 8833
+  },
+  {
+   "name": "RptHarbour_cribFace_approachSide_17",
+   "piece": "cribFace",
+   "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+   "file": "RptHarbour_cribFace_approachSide_17.png",
+   "w": 70,
+   "h": 153,
+   "pivotPx": [
+    36,
+    13
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptHarbour_cribFace_approachSide_17.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 8939
+  },
+  {
+   "name": "RptHarbour_fender_face",
+   "piece": "fender",
+   "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+   "file": "RptHarbour_fender_face.png",
+   "w": 17,
+   "h": 163,
+   "pivotPx": [
+    0,
+    8
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptHarbour_fender_face.gameplay.json",
+   "rows": 1,
+   "places": 8,
+   "opaque": 2046
+  },
   {
    "name": "RptHarbour_bollard",
    "piece": "bollard",
@@ -116,6 +492,7 @@
    "night": null,
    "sidecar": "gameplay/RptHarbour_bollard.gameplay.json",
    "rows": 7,
+   "places": 7,
    "opaque": 248
   },
   {
@@ -132,6 +509,7 @@
    "night": null,
    "sidecar": "gameplay/RptHarbour_derrick.gameplay.json",
    "rows": 1,
+   "places": 1,
    "opaque": 9101
   },
   {
@@ -148,6 +526,7 @@
    "night": "RptHarbour_gearStore_night.png",
    "sidecar": "gameplay/RptHarbour_gearStore.gameplay.json",
    "rows": 1,
+   "places": 1,
    "opaque": 40751
   },
   {
@@ -164,6 +543,7 @@
    "night": "RptHarbour_iceHouse_night.png",
    "sidecar": "gameplay/RptHarbour_iceHouse.gameplay.json",
    "rows": 1,
+   "places": 1,
    "opaque": 75349
   },
   {
@@ -180,6 +560,7 @@
    "night": null,
    "sidecar": "gameplay/RptHarbour_iceChute.gameplay.json",
    "rows": 1,
+   "places": 1,
    "opaque": 4366
   },
   {
@@ -196,6 +577,7 @@
    "night": "RptHarbour_harbourOffice_night.png",
    "sidecar": "gameplay/RptHarbour_harbourOffice.gameplay.json",
    "rows": 1,
+   "places": 1,
    "opaque": 107075
   },
   {
@@ -212,6 +594,7 @@
    "night": "RptHarbour_netLoft_night.png",
    "sidecar": "gameplay/RptHarbour_netLoft.gameplay.json",
    "rows": 1,
+   "places": 1,
    "opaque": 128137
   },
   {
@@ -228,6 +611,7 @@
    "night": "RptHarbour_weighShed_night.png",
    "sidecar": "gameplay/RptHarbour_weighShed.gameplay.json",
    "rows": 1,
+   "places": 1,
    "opaque": 23723
   },
   {
@@ -244,10 +628,1504 @@
    "night": null,
    "sidecar": "gameplay/RptHarbour_wireReel.gameplay.json",
    "rows": 2,
+   "places": 2,
    "opaque": 1376
   }
  ],
  "rows": [
+  {
+   "id": "crib.rpt_head",
+   "scene": "keyscene.rpt_wharf",
+   "sprite": null,
+   "at": [
+    -60.796,
+    -105.852
+   ],
+   "z": 3.4,
+   "dir": 5,
+   "turnDeg": 62.1,
+   "standsOn": "deck",
+   "layer": "deck",
+   "run": {
+    "along": "v",
+    "from": -26,
+    "to": 12,
+    "tiles": 17,
+    "L": 2.235294,
+    "slope": 0,
+    "face": null,
+    "at": "centres",
+    "every": 1,
+    "bands": [
+     0.99,
+     2.2
+    ],
+    "tile": "x, y, z",
+    "w": [
+     -6,
+     6
+    ]
+   },
+   "tiles": [
+    {
+     "k": 0,
+     "sprite": "RptHarbour_deck_head",
+     "at": [
+      -69.164,
+      -121.656
+     ],
+     "z": 3.4,
+     "lip": null
+    },
+    {
+     "k": 1,
+     "sprite": "RptHarbour_deck_head",
+     "at": [
+      -68.118,
+      -119.681
+     ],
+     "z": 3.4,
+     "lip": null
+    },
+    {
+     "k": 2,
+     "sprite": "RptHarbour_deck_head",
+     "at": [
+      -67.072,
+      -117.705
+     ],
+     "z": 3.4,
+     "lip": null
+    },
+    {
+     "k": 3,
+     "sprite": "RptHarbour_deck_head",
+     "at": [
+      -66.026,
+      -115.73
+     ],
+     "z": 3.4,
+     "lip": null
+    },
+    {
+     "k": 4,
+     "sprite": "RptHarbour_deck_head",
+     "at": [
+      -64.98,
+      -113.754
+     ],
+     "z": 3.4,
+     "lip": null
+    },
+    {
+     "k": 5,
+     "sprite": "RptHarbour_deck_head",
+     "at": [
+      -63.934,
+      -111.779
+     ],
+     "z": 3.4,
+     "lip": null
+    },
+    {
+     "k": 6,
+     "sprite": "RptHarbour_deck_head",
+     "at": [
+      -62.888,
+      -109.803
+     ],
+     "z": 3.4,
+     "lip": null
+    },
+    {
+     "k": 7,
+     "sprite": "RptHarbour_deck_head",
+     "at": [
+      -61.842,
+      -107.828
+     ],
+     "z": 3.4,
+     "lip": null
+    },
+    {
+     "k": 8,
+     "sprite": "RptHarbour_deck_head",
+     "at": [
+      -60.796,
+      -105.852
+     ],
+     "z": 3.4,
+     "lip": null
+    },
+    {
+     "k": 9,
+     "sprite": "RptHarbour_deck_head",
+     "at": [
+      -59.751,
+      -103.876
+     ],
+     "z": 3.4,
+     "lip": null
+    },
+    {
+     "k": 10,
+     "sprite": "RptHarbour_deck_head",
+     "at": [
+      -58.705,
+      -101.901
+     ],
+     "z": 3.4,
+     "lip": null
+    },
+    {
+     "k": 11,
+     "sprite": "RptHarbour_deck_head",
+     "at": [
+      -57.659,
+      -99.925
+     ],
+     "z": 3.4,
+     "lip": null
+    },
+    {
+     "k": 12,
+     "sprite": "RptHarbour_deck_head",
+     "at": [
+      -56.613,
+      -97.95
+     ],
+     "z": 3.4,
+     "lip": null
+    },
+    {
+     "k": 13,
+     "sprite": "RptHarbour_deck_head",
+     "at": [
+      -55.567,
+      -95.974
+     ],
+     "z": 3.4,
+     "lip": null
+    },
+    {
+     "k": 14,
+     "sprite": "RptHarbour_deck_head",
+     "at": [
+      -54.521,
+      -93.999
+     ],
+     "z": 3.4,
+     "lip": null
+    },
+    {
+     "k": 15,
+     "sprite": "RptHarbour_deck_head",
+     "at": [
+      -53.475,
+      -92.023
+     ],
+     "z": 3.4,
+     "lip": null
+    },
+    {
+     "k": 16,
+     "sprite": "RptHarbour_deck_head",
+     "at": [
+      -52.429,
+      -90.048
+     ],
+     "z": 3.4,
+     "lip": null
+    }
+   ],
+   "nightLit": false
+  },
+  {
+   "id": "crib.rpt_approach",
+   "scene": "keyscene.rpt_wharf",
+   "sprite": null,
+   "at": [
+    -79.616,
+    -87.968
+   ],
+   "z": 3.7,
+   "dir": 7,
+   "turnDeg": -27.9,
+   "standsOn": "deck",
+   "layer": "deck",
+   "run": {
+    "along": "u",
+    "from": -18,
+    "to": 20,
+    "tiles": 17,
+    "L": 2.235294,
+    "slope": -0.015789,
+    "face": null,
+    "at": "centres",
+    "every": 1,
+    "bands": [
+     0.99,
+     2.2
+    ],
+    "tile": "x, y, z",
+    "w": [
+     -4,
+     4
+    ]
+   },
+   "tiles": [
+    {
+     "k": 0,
+     "sprite": "RptHarbour_deck_approach",
+     "at": [
+      -95.421,
+      -79.601
+     ],
+     "z": 3.982,
+     "lip": null
+    },
+    {
+     "k": 1,
+     "sprite": "RptHarbour_deck_approach",
+     "at": [
+      -93.445,
+      -80.647
+     ],
+     "z": 3.947,
+     "lip": null
+    },
+    {
+     "k": 2,
+     "sprite": "RptHarbour_deck_approach",
+     "at": [
+      -91.47,
+      -81.693
+     ],
+     "z": 3.912,
+     "lip": null
+    },
+    {
+     "k": 3,
+     "sprite": "RptHarbour_deck_approach",
+     "at": [
+      -89.494,
+      -82.738
+     ],
+     "z": 3.876,
+     "lip": null
+    },
+    {
+     "k": 4,
+     "sprite": "RptHarbour_deck_approach",
+     "at": [
+      -87.518,
+      -83.784
+     ],
+     "z": 3.841,
+     "lip": null
+    },
+    {
+     "k": 5,
+     "sprite": "RptHarbour_deck_approach",
+     "at": [
+      -85.543,
+      -84.83
+     ],
+     "z": 3.806,
+     "lip": null
+    },
+    {
+     "k": 6,
+     "sprite": "RptHarbour_deck_approach",
+     "at": [
+      -83.567,
+      -85.876
+     ],
+     "z": 3.771,
+     "lip": null
+    },
+    {
+     "k": 7,
+     "sprite": "RptHarbour_deck_approach",
+     "at": [
+      -81.592,
+      -86.922
+     ],
+     "z": 3.735,
+     "lip": null
+    },
+    {
+     "k": 8,
+     "sprite": "RptHarbour_deck_approach",
+     "at": [
+      -79.616,
+      -87.968
+     ],
+     "z": 3.7,
+     "lip": null
+    },
+    {
+     "k": 9,
+     "sprite": "RptHarbour_deck_approach",
+     "at": [
+      -77.641,
+      -89.014
+     ],
+     "z": 3.665,
+     "lip": null
+    },
+    {
+     "k": 10,
+     "sprite": "RptHarbour_deck_approach",
+     "at": [
+      -75.665,
+      -90.06
+     ],
+     "z": 3.629,
+     "lip": null
+    },
+    {
+     "k": 11,
+     "sprite": "RptHarbour_deck_approach",
+     "at": [
+      -73.69,
+      -91.106
+     ],
+     "z": 3.594,
+     "lip": null
+    },
+    {
+     "k": 12,
+     "sprite": "RptHarbour_deck_approach",
+     "at": [
+      -71.714,
+      -92.151
+     ],
+     "z": 3.559,
+     "lip": null
+    },
+    {
+     "k": 13,
+     "sprite": "RptHarbour_deck_approach",
+     "at": [
+      -69.738,
+      -93.197
+     ],
+     "z": 3.524,
+     "lip": null
+    },
+    {
+     "k": 14,
+     "sprite": "RptHarbour_deck_approach",
+     "at": [
+      -67.763,
+      -94.243
+     ],
+     "z": 3.488,
+     "lip": null
+    },
+    {
+     "k": 15,
+     "sprite": "RptHarbour_deck_approach",
+     "at": [
+      -65.787,
+      -95.289
+     ],
+     "z": 3.453,
+     "lip": null
+    },
+    {
+     "k": 16,
+     "sprite": "RptHarbour_deck_approach",
+     "at": [
+      -63.812,
+      -96.335
+     ],
+     "z": 3.418,
+     "lip": null
+    }
+   ],
+   "nightLit": false
+  },
+  {
+   "id": "crib.rpt_face",
+   "scene": "keyscene.rpt_wharf",
+   "sprite": null,
+   "at": [
+    -55.494,
+    -108.659
+   ],
+   "z": 3.4,
+   "dir": 5,
+   "turnDeg": 62.1,
+   "standsOn": "deck",
+   "layer": "face",
+   "run": {
+    "along": "v",
+    "from": -26,
+    "to": 12,
+    "tiles": 17,
+    "L": 2.235294,
+    "slope": 0,
+    "face": "E",
+    "at": "centres",
+    "every": 1,
+    "bands": [
+     0.99,
+     2.2
+    ],
+    "tile": "x, y, z, bed at -L/2, bed at +L/2"
+   },
+   "tiles": [
+    {
+     "k": 0,
+     "sprite": "RptHarbour_cribFace_face",
+     "at": [
+      -63.861,
+      -124.464
+     ],
+     "z": 3.4,
+     "lip": [
+      [
+       -64.384,
+       -125.452,
+       3.4
+      ],
+      [
+       -63.338,
+       -123.476,
+       3.4
+      ]
+     ]
+    },
+    {
+     "k": 1,
+     "sprite": "RptHarbour_cribFace_face",
+     "at": [
+      -62.815,
+      -122.488
+     ],
+     "z": 3.4,
+     "lip": [
+      [
+       -63.338,
+       -123.476,
+       3.4
+      ],
+      [
+       -62.292,
+       -121.5,
+       3.4
+      ]
+     ]
+    },
+    {
+     "k": 2,
+     "sprite": "RptHarbour_cribFace_face",
+     "at": [
+      -61.769,
+      -120.513
+     ],
+     "z": 3.4,
+     "lip": [
+      [
+       -62.292,
+       -121.501,
+       3.4
+      ],
+      [
+       -61.246,
+       -119.525,
+       3.4
+      ]
+     ]
+    },
+    {
+     "k": 3,
+     "sprite": "RptHarbour_cribFace_face",
+     "at": [
+      -60.723,
+      -118.537
+     ],
+     "z": 3.4,
+     "lip": [
+      [
+       -61.246,
+       -119.525,
+       3.4
+      ],
+      [
+       -60.2,
+       -117.549,
+       3.4
+      ]
+     ]
+    },
+    {
+     "k": 4,
+     "sprite": "RptHarbour_cribFace_face",
+     "at": [
+      -59.677,
+      -116.562
+     ],
+     "z": 3.4,
+     "lip": [
+      [
+       -60.2,
+       -117.55,
+       3.4
+      ],
+      [
+       -59.154,
+       -115.574,
+       3.4
+      ]
+     ]
+    },
+    {
+     "k": 5,
+     "sprite": "RptHarbour_cribFace_face",
+     "at": [
+      -58.631,
+      -114.586
+     ],
+     "z": 3.4,
+     "lip": [
+      [
+       -59.154,
+       -115.574,
+       3.4
+      ],
+      [
+       -58.108,
+       -113.598,
+       3.4
+      ]
+     ]
+    },
+    {
+     "k": 6,
+     "sprite": "RptHarbour_cribFace_face",
+     "at": [
+      -57.585,
+      -112.611
+     ],
+     "z": 3.4,
+     "lip": [
+      [
+       -58.108,
+       -113.599,
+       3.4
+      ],
+      [
+       -57.062,
+       -111.623,
+       3.4
+      ]
+     ]
+    },
+    {
+     "k": 7,
+     "sprite": "RptHarbour_cribFace_face",
+     "at": [
+      -56.54,
+      -110.635
+     ],
+     "z": 3.4,
+     "lip": [
+      [
+       -57.063,
+       -111.623,
+       3.4
+      ],
+      [
+       -56.017,
+       -109.647,
+       3.4
+      ]
+     ]
+    },
+    {
+     "k": 8,
+     "sprite": "RptHarbour_cribFace_face",
+     "at": [
+      -55.494,
+      -108.659
+     ],
+     "z": 3.4,
+     "lip": [
+      [
+       -56.017,
+       -109.647,
+       3.4
+      ],
+      [
+       -54.971,
+       -107.671,
+       3.4
+      ]
+     ]
+    },
+    {
+     "k": 9,
+     "sprite": "RptHarbour_cribFace_face",
+     "at": [
+      -54.448,
+      -106.684
+     ],
+     "z": 3.4,
+     "lip": [
+      [
+       -54.971,
+       -107.672,
+       3.4
+      ],
+      [
+       -53.925,
+       -105.696,
+       3.4
+      ]
+     ]
+    },
+    {
+     "k": 10,
+     "sprite": "RptHarbour_cribFace_face",
+     "at": [
+      -53.402,
+      -104.708
+     ],
+     "z": 3.4,
+     "lip": [
+      [
+       -53.925,
+       -105.696,
+       3.4
+      ],
+      [
+       -52.879,
+       -103.72,
+       3.4
+      ]
+     ]
+    },
+    {
+     "k": 11,
+     "sprite": "RptHarbour_cribFace_face",
+     "at": [
+      -52.356,
+      -102.733
+     ],
+     "z": 3.4,
+     "lip": [
+      [
+       -52.879,
+       -103.721,
+       3.4
+      ],
+      [
+       -51.833,
+       -101.745,
+       3.4
+      ]
+     ]
+    },
+    {
+     "k": 12,
+     "sprite": "RptHarbour_cribFace_face",
+     "at": [
+      -51.31,
+      -100.757
+     ],
+     "z": 3.4,
+     "lip": [
+      [
+       -51.833,
+       -101.745,
+       3.4
+      ],
+      [
+       -50.787,
+       -99.769,
+       3.4
+      ]
+     ]
+    },
+    {
+     "k": 13,
+     "sprite": "RptHarbour_cribFace_face",
+     "at": [
+      -50.264,
+      -98.782
+     ],
+     "z": 3.4,
+     "lip": [
+      [
+       -50.787,
+       -99.77,
+       3.4
+      ],
+      [
+       -49.741,
+       -97.794,
+       3.4
+      ]
+     ]
+    },
+    {
+     "k": 14,
+     "sprite": "RptHarbour_cribFace_face",
+     "at": [
+      -49.218,
+      -96.806
+     ],
+     "z": 3.4,
+     "lip": [
+      [
+       -49.741,
+       -97.794,
+       3.4
+      ],
+      [
+       -48.695,
+       -95.818,
+       3.4
+      ]
+     ]
+    },
+    {
+     "k": 15,
+     "sprite": "RptHarbour_cribFace_face",
+     "at": [
+      -48.172,
+      -94.831
+     ],
+     "z": 3.4,
+     "lip": [
+      [
+       -48.695,
+       -95.819,
+       3.4
+      ],
+      [
+       -47.649,
+       -93.843,
+       3.4
+      ]
+     ]
+    },
+    {
+     "k": 16,
+     "sprite": "RptHarbour_cribFace_face",
+     "at": [
+      -47.127,
+      -92.855
+     ],
+     "z": 3.4,
+     "lip": [
+      [
+       -47.65,
+       -93.843,
+       3.4
+      ],
+      [
+       -46.604,
+       -91.867,
+       3.4
+      ]
+     ]
+    }
+   ],
+   "nightLit": false
+  },
+  {
+   "id": "crib.rpt_end",
+   "scene": "keyscene.rpt_wharf",
+   "sprite": null,
+   "at": [
+    -69.687,
+    -122.644
+   ],
+   "z": 3.4,
+   "dir": 3,
+   "turnDeg": -27.9,
+   "standsOn": "deck",
+   "layer": "face",
+   "run": {
+    "along": "u",
+    "from": 20,
+    "to": 32,
+    "tiles": 5,
+    "L": 2.4,
+    "slope": 0,
+    "face": "S",
+    "at": "centres",
+    "every": 1,
+    "bands": [
+     0.99,
+     2.2
+    ],
+    "tile": "x, y, z, bed at -L/2, bed at +L/2"
+   },
+   "tiles": [
+    {
+     "k": 0,
+     "sprite": "RptHarbour_cribFace_end",
+     "at": [
+      -73.929,
+      -120.398
+     ],
+     "z": 3.4,
+     "lip": [
+      [
+       -74.99,
+       -119.836,
+       3.4
+      ],
+      [
+       -72.868,
+       -120.96,
+       3.4
+      ]
+     ]
+    },
+    {
+     "k": 1,
+     "sprite": "RptHarbour_cribFace_end",
+     "at": [
+      -71.808,
+      -121.521
+     ],
+     "z": 3.4,
+     "lip": [
+      [
+       -72.869,
+       -120.959,
+       3.4
+      ],
+      [
+       -70.747,
+       -122.083,
+       3.4
+      ]
+     ]
+    },
+    {
+     "k": 2,
+     "sprite": "RptHarbour_cribFace_end",
+     "at": [
+      -69.687,
+      -122.644
+     ],
+     "z": 3.4,
+     "lip": [
+      [
+       -70.748,
+       -122.082,
+       3.4
+      ],
+      [
+       -68.626,
+       -123.206,
+       3.4
+      ]
+     ]
+    },
+    {
+     "k": 3,
+     "sprite": "RptHarbour_cribFace_end",
+     "at": [
+      -67.565,
+      -123.767
+     ],
+     "z": 3.4,
+     "lip": [
+      [
+       -68.626,
+       -123.205,
+       3.4
+      ],
+      [
+       -66.504,
+       -124.329,
+       3.4
+      ]
+     ]
+    },
+    {
+     "k": 4,
+     "sprite": "RptHarbour_cribFace_end",
+     "at": [
+      -65.444,
+      -124.89
+     ],
+     "z": 3.4,
+     "lip": [
+      [
+       -66.505,
+       -124.328,
+       3.4
+      ],
+      [
+       -64.383,
+       -125.452,
+       3.4
+      ]
+     ]
+    }
+   ],
+   "nightLit": false
+  },
+  {
+   "id": "crib.rpt_approach_side",
+   "scene": "keyscene.rpt_wharf",
+   "sprite": null,
+   "at": [
+    -81.488,
+    -91.503
+   ],
+   "z": 3.7,
+   "dir": 3,
+   "turnDeg": -27.9,
+   "standsOn": "deck",
+   "layer": "face",
+   "run": {
+    "along": "u",
+    "from": -18,
+    "to": 20,
+    "tiles": 17,
+    "L": 2.235294,
+    "slope": -0.015789,
+    "face": "S",
+    "at": "centres",
+    "every": 1,
+    "bands": [
+     0.99,
+     2.2
+    ],
+    "tile": "x, y, z, bed at -L/2, bed at +L/2"
+   },
+   "tiles": [
+    {
+     "k": 0,
+     "sprite": "RptHarbour_cribFace_approachSide_1",
+     "at": [
+      -97.292,
+      -83.136
+     ],
+     "z": 3.982,
+     "lip": [
+      [
+       -98.28,
+       -82.613,
+       4
+      ],
+      [
+       -96.304,
+       -83.659,
+       3.964
+      ]
+     ]
+    },
+    {
+     "k": 1,
+     "sprite": "RptHarbour_cribFace_approachSide_2",
+     "at": [
+      -95.317,
+      -84.182
+     ],
+     "z": 3.947,
+     "lip": [
+      [
+       -96.305,
+       -83.659,
+       3.965
+      ],
+      [
+       -94.329,
+       -84.705,
+       3.929
+      ]
+     ]
+    },
+    {
+     "k": 2,
+     "sprite": "RptHarbour_cribFace_approachSide_3",
+     "at": [
+      -93.341,
+      -85.228
+     ],
+     "z": 3.912,
+     "lip": [
+      [
+       -94.329,
+       -84.705,
+       3.93
+      ],
+      [
+       -92.353,
+       -85.751,
+       3.894
+      ]
+     ]
+    },
+    {
+     "k": 3,
+     "sprite": "RptHarbour_cribFace_approachSide_4",
+     "at": [
+      -91.366,
+      -86.274
+     ],
+     "z": 3.876,
+     "lip": [
+      [
+       -92.354,
+       -85.751,
+       3.894
+      ],
+      [
+       -90.378,
+       -86.797,
+       3.858
+      ]
+     ]
+    },
+    {
+     "k": 4,
+     "sprite": "RptHarbour_cribFace_approachSide_5",
+     "at": [
+      -89.39,
+      -87.32
+     ],
+     "z": 3.841,
+     "lip": [
+      [
+       -90.378,
+       -86.797,
+       3.859
+      ],
+      [
+       -88.402,
+       -87.843,
+       3.823
+      ]
+     ]
+    },
+    {
+     "k": 5,
+     "sprite": "RptHarbour_cribFace_approachSide_6",
+     "at": [
+      -87.414,
+      -88.365
+     ],
+     "z": 3.806,
+     "lip": [
+      [
+       -88.402,
+       -87.842,
+       3.824
+      ],
+      [
+       -86.426,
+       -88.888,
+       3.788
+      ]
+     ]
+    },
+    {
+     "k": 6,
+     "sprite": "RptHarbour_cribFace_approachSide_7",
+     "at": [
+      -85.439,
+      -89.411
+     ],
+     "z": 3.771,
+     "lip": [
+      [
+       -86.427,
+       -88.888,
+       3.789
+      ],
+      [
+       -84.451,
+       -89.934,
+       3.753
+      ]
+     ]
+    },
+    {
+     "k": 7,
+     "sprite": "RptHarbour_cribFace_approachSide_8",
+     "at": [
+      -83.463,
+      -90.457
+     ],
+     "z": 3.735,
+     "lip": [
+      [
+       -84.451,
+       -89.934,
+       3.753
+      ],
+      [
+       -82.475,
+       -90.98,
+       3.717
+      ]
+     ]
+    },
+    {
+     "k": 8,
+     "sprite": "RptHarbour_cribFace_approachSide_9",
+     "at": [
+      -81.488,
+      -91.503
+     ],
+     "z": 3.7,
+     "lip": [
+      [
+       -82.476,
+       -90.98,
+       3.718
+      ],
+      [
+       -80.5,
+       -92.026,
+       3.682
+      ]
+     ]
+    },
+    {
+     "k": 9,
+     "sprite": "RptHarbour_cribFace_approachSide_10",
+     "at": [
+      -79.512,
+      -92.549
+     ],
+     "z": 3.665,
+     "lip": [
+      [
+       -80.5,
+       -92.026,
+       3.683
+      ],
+      [
+       -78.524,
+       -93.072,
+       3.647
+      ]
+     ]
+    },
+    {
+     "k": 10,
+     "sprite": "RptHarbour_cribFace_approachSide_11",
+     "at": [
+      -77.537,
+      -93.595
+     ],
+     "z": 3.629,
+     "lip": [
+      [
+       -78.525,
+       -93.072,
+       3.647
+      ],
+      [
+       -76.549,
+       -94.118,
+       3.611
+      ]
+     ]
+    },
+    {
+     "k": 11,
+     "sprite": "RptHarbour_cribFace_approachSide_12",
+     "at": [
+      -75.561,
+      -94.641
+     ],
+     "z": 3.594,
+     "lip": [
+      [
+       -76.549,
+       -94.118,
+       3.612
+      ],
+      [
+       -74.573,
+       -95.164,
+       3.576
+      ]
+     ]
+    },
+    {
+     "k": 12,
+     "sprite": "RptHarbour_cribFace_approachSide_13",
+     "at": [
+      -73.586,
+      -95.687
+     ],
+     "z": 3.559,
+     "lip": [
+      [
+       -74.574,
+       -95.164,
+       3.577
+      ],
+      [
+       -72.598,
+       -96.21,
+       3.541
+      ]
+     ]
+    },
+    {
+     "k": 13,
+     "sprite": "RptHarbour_cribFace_approachSide_14",
+     "at": [
+      -71.61,
+      -96.733
+     ],
+     "z": 3.524,
+     "lip": [
+      [
+       -72.598,
+       -96.21,
+       3.542
+      ],
+      [
+       -70.622,
+       -97.256,
+       3.506
+      ]
+     ]
+    },
+    {
+     "k": 14,
+     "sprite": "RptHarbour_cribFace_approachSide_15",
+     "at": [
+      -69.634,
+      -97.778
+     ],
+     "z": 3.488,
+     "lip": [
+      [
+       -70.622,
+       -97.255,
+       3.506
+      ],
+      [
+       -68.646,
+       -98.301,
+       3.47
+      ]
+     ]
+    },
+    {
+     "k": 15,
+     "sprite": "RptHarbour_cribFace_approachSide_16",
+     "at": [
+      -67.659,
+      -98.824
+     ],
+     "z": 3.453,
+     "lip": [
+      [
+       -68.647,
+       -98.301,
+       3.471
+      ],
+      [
+       -66.671,
+       -99.347,
+       3.435
+      ]
+     ]
+    },
+    {
+     "k": 16,
+     "sprite": "RptHarbour_cribFace_approachSide_17",
+     "at": [
+      -65.683,
+      -99.87
+     ],
+     "z": 3.418,
+     "lip": [
+      [
+       -66.671,
+       -99.347,
+       3.436
+      ],
+      [
+       -64.695,
+       -100.393,
+       3.4
+      ]
+     ]
+    }
+   ],
+   "nightLit": false
+  },
+  {
+   "id": "fender.rpt_face",
+   "scene": "keyscene.rpt_wharf",
+   "sprite": null,
+   "at": [
+    -55.494,
+    -108.659
+   ],
+   "z": 3.4,
+   "dir": 5,
+   "turnDeg": 62.1,
+   "standsOn": "deck",
+   "layer": "face",
+   "run": {
+    "along": "v",
+    "from": -26,
+    "to": 12,
+    "tiles": 17,
+    "L": 2.235294,
+    "slope": 0,
+    "face": "E",
+    "at": "joints",
+    "every": 2,
+    "bands": [
+     0.99,
+     2.2
+    ],
+    "tile": "x, y, z, bed"
+   },
+   "tiles": [
+    {
+     "k": 0,
+     "sprite": "RptHarbour_fender_face",
+     "at": [
+      -62.292,
+      -121.5
+     ],
+     "z": 3.4,
+     "lip": [
+      [
+       -62.292,
+       -121.5,
+       3.4
+      ]
+     ]
+    },
+    {
+     "k": 1,
+     "sprite": "RptHarbour_fender_face",
+     "at": [
+      -60.2,
+      -117.549
+     ],
+     "z": 3.4,
+     "lip": [
+      [
+       -60.2,
+       -117.549,
+       3.4
+      ]
+     ]
+    },
+    {
+     "k": 2,
+     "sprite": "RptHarbour_fender_face",
+     "at": [
+      -58.108,
+      -113.598
+     ],
+     "z": 3.4,
+     "lip": [
+      [
+       -58.108,
+       -113.598,
+       3.4
+      ]
+     ]
+    },
+    {
+     "k": 3,
+     "sprite": "RptHarbour_fender_face",
+     "at": [
+      -56.017,
+      -109.647
+     ],
+     "z": 3.4,
+     "lip": [
+      [
+       -56.017,
+       -109.647,
+       3.4
+      ]
+     ]
+    },
+    {
+     "k": 4,
+     "sprite": "RptHarbour_fender_face",
+     "at": [
+      -53.925,
+      -105.696
+     ],
+     "z": 3.4,
+     "lip": [
+      [
+       -53.925,
+       -105.696,
+       3.4
+      ]
+     ]
+    },
+    {
+     "k": 5,
+     "sprite": "RptHarbour_fender_face",
+     "at": [
+      -51.833,
+      -101.745
+     ],
+     "z": 3.4,
+     "lip": [
+      [
+       -51.833,
+       -101.745,
+       3.4
+      ]
+     ]
+    },
+    {
+     "k": 6,
+     "sprite": "RptHarbour_fender_face",
+     "at": [
+      -49.741,
+      -97.794
+     ],
+     "z": 3.4,
+     "lip": [
+      [
+       -49.741,
+       -97.794,
+       3.4
+      ]
+     ]
+    },
+    {
+     "k": 7,
+     "sprite": "RptHarbour_fender_face",
+     "at": [
+      -47.649,
+      -93.843
+     ],
+     "z": 3.4,
+     "lip": [
+      [
+       -47.649,
+       -93.843,
+       3.4
+      ]
+     ]
+    }
+   ],
+   "nightLit": false
+  },
   {
    "id": "prop.rpt_bollard_face_1",
    "scene": "keyscene.rpt_wharf",
@@ -507,22 +2385,6 @@
  ],
  "notBakedHere": [
   {
-   "id": "crib.rpt_head",
-   "scene": "keyscene.rpt_wharf",
-   "kit": "wharfRig2 (docs/art/rigs/wharf-rig-kit-v2)",
-   "piece": "crib",
-   "group": "ref",
-   "drawnBy": "the shared crib family, baked for NMC by nmc-marina-kit/checks/bake-water-side.cjs; Rice Point needs its own layout bake (12 x 38 head, deck +3.4, bed to -7)"
-  },
-  {
-   "id": "crib.rpt_approach",
-   "scene": "keyscene.rpt_wharf",
-   "kit": "wharfRig2 (docs/art/rigs/wharf-rig-kit-v2)",
-   "piece": "crib",
-   "group": "ref",
-   "drawnBy": "as crib.rpt_head"
-  },
-  {
    "id": "ladder.rpt_face_north",
    "scene": "keyscene.rpt_wharf",
    "kit": "wharf-fender-kit",
@@ -724,6 +2586,116 @@
   }
  ],
  "files": {
+  "RptHarbour_deck_head.png": {
+   "w": 376,
+   "h": 160,
+   "sha256": "66b6a8e2915b242d705576a31483d0c92c93476d4d56f1be730988c54736cdc0"
+  },
+  "RptHarbour_deck_approach.png": {
+   "w": 186,
+   "h": 170,
+   "sha256": "cb293dd636682017d0814d5ed0f10dde88359b78b605e97cc1a08b60add16ecb"
+  },
+  "RptHarbour_cribFace_face.png": {
+   "w": 40,
+   "h": 190,
+   "sha256": "e01cad9f10685891c78fe831809a0460dfb5172c0592c74fdceb079cb5e58b32"
+  },
+  "RptHarbour_cribFace_end.png": {
+   "w": 74,
+   "h": 173,
+   "sha256": "cf87ef3fdf4189e059eb3333a39b76a87a99abb7b7e0d0a2abba227e5112ce94"
+  },
+  "RptHarbour_cribFace_approachSide_1.png": {
+   "w": 70,
+   "h": 49,
+   "sha256": "5dfe05c4f4934615f18f2dbab08363f2f7481c8311bf4ec6d9eb7cef9eba2179"
+  },
+  "RptHarbour_cribFace_approachSide_2.png": {
+   "w": 70,
+   "h": 58,
+   "sha256": "a3cfc242e7b65c40c6d2903ecb32a2f72ccd43f89fa90129711bed8357217490"
+  },
+  "RptHarbour_cribFace_approachSide_3.png": {
+   "w": 70,
+   "h": 67,
+   "sha256": "ccc092edd12779342b488759c46f4776dbdccfe1889e8c5a8dcbe61be86cd493"
+  },
+  "RptHarbour_cribFace_approachSide_4.png": {
+   "w": 70,
+   "h": 76,
+   "sha256": "7f93f848f1f527d8fdc033c6fe1293099eb6c8a57b5ef938b30f287f7f18ccfa"
+  },
+  "RptHarbour_cribFace_approachSide_5.png": {
+   "w": 70,
+   "h": 85,
+   "sha256": "feab7fef994410fc59512bbe746d2501c7ff97d443892fd72ab13dd2202484e1"
+  },
+  "RptHarbour_cribFace_approachSide_6.png": {
+   "w": 70,
+   "h": 94,
+   "sha256": "6b69c85c829349ed582c7db4aa87849e7f4402a2a3452e202eb7746b976e2094"
+  },
+  "RptHarbour_cribFace_approachSide_7.png": {
+   "w": 70,
+   "h": 103,
+   "sha256": "094afa9509f3e5b2beb53a5c968d9ff692feec7f1b30b7e58136b07194d7ba52"
+  },
+  "RptHarbour_cribFace_approachSide_8.png": {
+   "w": 70,
+   "h": 117,
+   "sha256": "95bc0afd1aea6af1ba2e28aebb6ef37a743ccd316aa141f488503ff0065ceb18"
+  },
+  "RptHarbour_cribFace_approachSide_9.png": {
+   "w": 70,
+   "h": 121,
+   "sha256": "639940c4caa11925757aa4f5bd777ef7ed5a70a2d244f2be3dbdf39884a6d46e"
+  },
+  "RptHarbour_cribFace_approachSide_10.png": {
+   "w": 70,
+   "h": 125,
+   "sha256": "04479b69087ce8316caebbd8735586b74aa11d755077ee8fd38e3ae0228cf959"
+  },
+  "RptHarbour_cribFace_approachSide_11.png": {
+   "w": 70,
+   "h": 129,
+   "sha256": "fe311ef3cf765450f3be857e9256c8d0f84685d7dfde89142de25db5e46548c8"
+  },
+  "RptHarbour_cribFace_approachSide_12.png": {
+   "w": 70,
+   "h": 128,
+   "sha256": "e78d28813b2695b37bcab6ef3cda89dd9b0e194e095e20962eafa707f17449c4"
+  },
+  "RptHarbour_cribFace_approachSide_13.png": {
+   "w": 70,
+   "h": 132,
+   "sha256": "b0e5617e61084b44dec0a5cdc265eb2959c9d34053babe8ac344e5bd7d56035c"
+  },
+  "RptHarbour_cribFace_approachSide_14.png": {
+   "w": 70,
+   "h": 141,
+   "sha256": "3e08f2dd968922dd9ed90949902f735414794054cefe9fde4d4984b59a1c74b6"
+  },
+  "RptHarbour_cribFace_approachSide_15.png": {
+   "w": 70,
+   "h": 150,
+   "sha256": "1ca054833d4bb8ace8094fc6b6bafe2ec2f7f965f11b2021e26bda65b242c0e3"
+  },
+  "RptHarbour_cribFace_approachSide_16.png": {
+   "w": 70,
+   "h": 169,
+   "sha256": "bc8b867ad61c5349712b6eec18640dcab813ff612c0028ce7a0729b516ace385"
+  },
+  "RptHarbour_cribFace_approachSide_17.png": {
+   "w": 70,
+   "h": 153,
+   "sha256": "bb8d9b7be7e179422bc6209c8c562072e34d6552d4792e50caaa98de3518e890"
+  },
+  "RptHarbour_fender_face.png": {
+   "w": 17,
+   "h": 163,
+   "sha256": "d9c47fdcf37a0d7f30141d61f455569015fe84dccf1bc2223f59de6ecf354ae9"
+  },
   "RptHarbour_bollard.png": {
    "w": 14,
    "h": 25,
@@ -796,14 +2768,36 @@
   }
  },
  "sidecars": {
-  "RptHarbour_bollard.gameplay.json": "a7e7c9e686326013187bec06e30800b6922aef967af36ac17f97ea0b9f833a50",
-  "RptHarbour_derrick.gameplay.json": "110b94e3f5d66773dc5573a88cacbdff58945859b565d0f2fd9bcbc5dce3cc02",
-  "RptHarbour_gearStore.gameplay.json": "9353eaab5c5097ecb8481fb6b5b159e1edda88fe32101a6056474e2e8d8c9db8",
-  "RptHarbour_iceHouse.gameplay.json": "17d37f821116e51cb4e7dad076c06681f06eb633beb347b08c513b48d053b24f",
-  "RptHarbour_iceChute.gameplay.json": "7eefa3e84a5b4b599af2d76524648d80f958eff7b0a1912ea8379130b32079e2",
-  "RptHarbour_harbourOffice.gameplay.json": "7d88b774d0707a9f18018ad0cc5734a23883fd428b118b70e5b062244f0f08c1",
-  "RptHarbour_netLoft.gameplay.json": "01611f47293d36b8b91a92d22319283ad511f184ca3e4e47decf13e33dd061e3",
-  "RptHarbour_weighShed.gameplay.json": "2f0378c9861044a019bf077abe8e90c630a5712a684ccf1cc0b840a2c01bc53e",
-  "RptHarbour_wireReel.gameplay.json": "1b676a33bce1963bc98e92a304a6f0c3a000466e33f9aa76aa235dd3daf80f79"
+  "RptHarbour_deck_head.gameplay.json": "b0572fa1e3b31594cc00b68bd8d6d72428e190368e0a61a0d3aec9bb0edf9434",
+  "RptHarbour_deck_approach.gameplay.json": "83a7d0e8ca564ca158aa0e2f3c3a3bde562c9fd78b912d99e65e1a58b31d55b0",
+  "RptHarbour_cribFace_face.gameplay.json": "4a626bb8dc3baee4ee8bd306b71a60abbc0396c7d9ab701c55db16bc83eb1472",
+  "RptHarbour_cribFace_end.gameplay.json": "f228716c33539ad8d8e243cf0da10ec02fefff31ea930fc421a584b81464ad9c",
+  "RptHarbour_cribFace_approachSide_1.gameplay.json": "0c801f04c7ae661253006dc96693eb177f286ca3f7d85bac1583101b8819ee38",
+  "RptHarbour_cribFace_approachSide_2.gameplay.json": "752bfa43689df548c79de90ddd739c4746560955bd2e7aea26379ce6ab8e7d3b",
+  "RptHarbour_cribFace_approachSide_3.gameplay.json": "18e2e89a3436b498753fd4ed2c48dd92fed49e0524b43c3c92f88acc90159922",
+  "RptHarbour_cribFace_approachSide_4.gameplay.json": "16324832d53f1de4f8c00e5bb1a5aee108d068f2979330751ae4688287e8bfa5",
+  "RptHarbour_cribFace_approachSide_5.gameplay.json": "da85fdc3c11b4567db84b857bbc254154ded6e5069663918c1150e160f59d239",
+  "RptHarbour_cribFace_approachSide_6.gameplay.json": "afbbd4d96ba87f307d774ed8f2d6380976a6785ed894bca13d9c06b9599865c0",
+  "RptHarbour_cribFace_approachSide_7.gameplay.json": "3b286782d30e5322620821a371caa9ee275fc12b702dd050b353e029948274b5",
+  "RptHarbour_cribFace_approachSide_8.gameplay.json": "1782a166f0c396b46112382fd982a00ac1538246bb1f2e291ae9a8440f6d62d7",
+  "RptHarbour_cribFace_approachSide_9.gameplay.json": "b3a90faf4039912514e4a1acfd17dbbac3324f5445c5e42c9ec52eac51904b7a",
+  "RptHarbour_cribFace_approachSide_10.gameplay.json": "06c4851512680955e5333acc4b3fdc8588219296bec0e719e86f470836377503",
+  "RptHarbour_cribFace_approachSide_11.gameplay.json": "38b3a5782eed0f065d8bbd026b5c97a4a6464806e8ac93e4ffc34fa39b14fc3f",
+  "RptHarbour_cribFace_approachSide_12.gameplay.json": "4f920a36927fda27380c49759fe95a69bb3ad099f4e52a692b8d4ad87e1cb7ce",
+  "RptHarbour_cribFace_approachSide_13.gameplay.json": "6b783e4093156a9e200cb8c405cf71f5ded060866aeb4dc50da61ea918bd770a",
+  "RptHarbour_cribFace_approachSide_14.gameplay.json": "db60fc4284e94f57c28fc1a99255b2218eb5ed0dd217ad4abcab9c9bd06ab0d0",
+  "RptHarbour_cribFace_approachSide_15.gameplay.json": "e995fbe49708f4d0689ba550f701233b6d4ae86b874de56a56472ed874af7154",
+  "RptHarbour_cribFace_approachSide_16.gameplay.json": "045f18094ba11faa2b2d852f9c44fe814d60f02c1beff5df39bb3cd45235f5ec",
+  "RptHarbour_cribFace_approachSide_17.gameplay.json": "94f6b2dec71261d7cd4445e16f1202218959fde109419de51c318ab6d6575eb7",
+  "RptHarbour_fender_face.gameplay.json": "dd85227c432c339cee02c3e27e0471306e33ddacfee40b19d30e2bf3f09cac8f",
+  "RptHarbour_bollard.gameplay.json": "ccec66c21b74ffd9a46b63c61014eff93c134f356b949d268ef265101ac8379a",
+  "RptHarbour_derrick.gameplay.json": "b6ac54e4b1a58b2427a32313c16a05cb9f11da862b30de228cc2382772073265",
+  "RptHarbour_gearStore.gameplay.json": "05bff87155f4c4f030d084105f1182c514381e568bbc0cd77d67ce46914cc157",
+  "RptHarbour_iceHouse.gameplay.json": "492ad9559d53241f069b4593140301362547a781bb3b1753c0be96d13c6458e3",
+  "RptHarbour_iceChute.gameplay.json": "f6efe0174566299f90867926cb57b9febce7e450ebb8184bbeba089cd2232b26",
+  "RptHarbour_harbourOffice.gameplay.json": "c8c6a085a0355a7c849e1d4c4841f22b92f403bdd9fef7e5636ea5247019d402",
+  "RptHarbour_netLoft.gameplay.json": "0ba5285776f7a1cde04ef4e1ae7f030aa86171588df25debf3642774350dcb81",
+  "RptHarbour_weighShed.gameplay.json": "39a8d03aaf5687a110c2ebe995b81cb790efe09aa6e65a05e25a6c2de10047db",
+  "RptHarbour_wireReel.gameplay.json": "c64c631e96d73c055d75ea6af5cfb3760bd63e65b8f7bb487ff0bfd0a15f7823"
  }
 }
