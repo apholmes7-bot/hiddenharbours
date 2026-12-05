@@ -49,8 +49,10 @@ or a shared rig library changes, bake again; the check names what moved.
   (`WARM_GLASS`) and nothing else, the same size and pivot as the day sprite. Each pane is brighter in its
   upper part, and every third pane is a step dimmer, so a house shows two or three steps. No lamp or fire light is
   painted: no halo, no pool; the game lights those. The lantern post, gate piers and fire ring keep a small picture of
-  their lantern glass or flame in the same three steps (`GLOW_KEPT` in `bake.cjs`) only because the placed scene hangs a
-  glow child on them; empty that list and run the placing step to drop them.
+  their lantern glass or flame in the same three steps, and the garden cape, garden shed and saltbox keep their door
+  lantern's glass (`GLOW_KEPT` in `bake.cjs`). That is only because the placing step works out each glow child's position
+  from the lit pixels of the night picture, so the placed scene needs them unchanged; empty that list and run the placing
+  step in the same change to drop them.
 - Every lamp is recorded in its sidecar (`light.lights`: position, pixel anchor, reach, `castsShadows: true`,
   `lampType` and a hex `colour`). Lamps here are warm incandescent lanterns; a fire's light is typed `fire`.
   There is no lit sign in these two scenes.
