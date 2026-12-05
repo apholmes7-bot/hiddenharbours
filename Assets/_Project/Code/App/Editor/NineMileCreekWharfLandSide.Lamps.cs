@@ -131,7 +131,7 @@ namespace HiddenHarbours.App.Editor
 
         static string ColorYaml(Color c) => "{r: " + F(c.r) + ", g: " + F(c.g) + ", b: " + F(c.b) + ", a: " + F(c.a) + "}";
 
-        static string[] LightFields(LightPresets.Config look, float bloomRadius, bool drawsBloom, bool castsShadows, float lampHeight,
+        internal static string[] LightFields(LightPresets.Config look, float bloomRadius, bool drawsBloom, bool castsShadows, float lampHeight,
             float bloomLift, float reach, float intensityScale) => new[]
         {
             "  _shape: " + Int((int)look.Shape), "  _coneHalfAngle: 30",

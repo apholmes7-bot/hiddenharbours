@@ -87,6 +87,28 @@ namespace HiddenHarbours.Fishing
         public static bool MustRelease(string speciesId, IReadOnlyList<LicenseDef> handed = null)
             => MustRelease(speciesId, handed, LiveCatalog(), GameServices.Licenses);
 
+        /// <summary>
+        /// The trap haul's rule: <see cref="MustRelease(string, IReadOnlyList{LicenseDef}, IReadOnlyList{LicenseDef},
+        /// ILicenseService)"/>, except that a catch hauled in <paramref name="regionId"/> under a standing
+        /// arrangement with that licence's holder is kept, as the holder's catch (owner ruling 2026-12-04:
+        /// the old fisher's pots, his licence, his catch). Outside the arrangement's water, or before it stands,
+        /// it goes back exactly as before. Pure over the passed facts.
+        /// </summary>
+        public static bool MustRelease(string speciesId, string regionId, IReadOnlyList<LicenseDef> handed,
+                                       IReadOnlyList<LicenseDef> catalog, ILicenseService wallet, SaveData save,
+                                       IReadOnlyList<UnderLicenceArrangementDef> arrangements)
+        {
+            if (!MustRelease(speciesId, handed, catalog, wallet)) return false;
+            string required = RequiredLicenceFor(speciesId, handed, catalog);
+            return !UnderLicence.KeepsCatch(speciesId, required, regionId, save, arrangements);
+        }
+
+        /// <summary>The trap haul's rule against the live catalog, the installed wallet, the session save and
+        /// the shipped arrangements, for a catch hauled in <paramref name="regionId"/> (where the pot was set).</summary>
+        public static bool MustReleaseHauled(string speciesId, string regionId)
+            => MustRelease(speciesId, regionId, null, LiveCatalog(), GameServices.Licenses,
+                           GameServices.Save?.Current, UnderLicence.All());
+
         /// <summary>The licence that would let him keep <paramref name="speciesId"/>: the handed list's
         /// first, else the catalog's, else null.</summary>
         public static string RequiredLicenceFor(string speciesId, IReadOnlyList<LicenseDef> handed,

@@ -12,11 +12,11 @@
    },
    {
     "path": "lib/coastalPass.js",
-    "sha256Lf": "041b0bc32040c10a1bafc57da1d3f19e76047285c2b802861cff67caca5b166d"
+    "sha256Lf": "bc6066038cfe002900f2a813dee4592a3ade32f8a13c5eeeb0f27132b53584da"
    },
    {
     "path": "nmcSetPieces.js",
-    "sha256Lf": "356da68c519d95383cacb5f6b7c173291af7524381b62ab93403fddd48c9203c"
+    "sha256Lf": "2d37de4367be353afbb8fc98fe79fa4dcb757477fef073aac031a03e015cf3a9"
    }
   ]
  },
@@ -2264,10 +2264,10 @@
      {
       "dir": 0,
       "w": 262,
-      "h": 189,
+      "h": 221,
       "pivot": [
        147,
-       125
+       158
       ]
      },
      {
@@ -2327,10 +2327,10 @@
      {
       "dir": 7,
       "w": 301,
-      "h": 252,
+      "h": 261,
       "pivot": [
        148,
-       158
+       166
       ]
      }
     ],
@@ -2357,42 +2357,42 @@
        "corners": [
         [
          -2.55,
-         2.644,
-         2.3
+         3.044,
+         2.558076923076923
         ],
         [
          0.35,
-         2.644,
-         2.3
+         3.044,
+         2.558076923076923
         ],
         [
          0.35,
-         2.644,
-         2.62
+         3.044,
+         3.058076923076923
         ],
         [
          -2.55,
-         2.644,
-         2.62
+         3.044,
+         3.058076923076923
         ]
        ],
-       "note": "the name board over the awning",
+       "note": "the name board on the eave over the awning, under two gooseneck lamps",
        "cornersPx": [
         [
          195.6,
-         123
+         124.9
         ],
         [
          102.8,
-         123
+         124.9
         ],
         [
          102.8,
-         115.2
+         112.6
         ],
         [
          195.6,
-         115.2
+         112.6
         ]
        ]
       },
@@ -2474,7 +2474,7 @@
      ],
      "when": "o.lit, from the game’s lamp rule (dusk to dawn; the office while open)"
     },
-    "notes": "Stand it with local +Y to the yard (dir 4), beside the harbourmaster’s office. The window, the door lamp glow with o.lit while it is open."
+    "notes": "Stand it with local +Y to the yard (dir 4), beside the harbourmaster’s office. The window, the door lamp and the two sign lamps glow with o.lit while it is open."
    },
    "variants": []
   },

@@ -185,24 +185,52 @@
       tex?[[0,0],[xe-xs,0],[xe-xs,ye-ys],[0,ye-ys]]:null, tex||null, false)); }
 
   // ---- textures ----
-  function grainTex(p){ p=p||0.3; return (u,v)=>{ const f=((v%p)+p)%p; if(f<0.03) return -2;
+  /* ---- 12-05 ruling: no dots, no outlines. The live look's textures in flat stepped tones (s.flat, the default) -----------
+     Every mark a texture makes is at least two screen pixels across (32 px/m; a wall rises at 24.5 px/m, a run seen at
+     45 degrees at 22.6 px/m): a joint or course line is a block, a plank, slat run or stone keeps its tone as a whole, and a
+     weave or mesh finer than two pixels takes its mean tone instead of a scatter. Ground textures (gravel, soil, leaf
+     litter) sample cells no smaller than FLAT_TEX.cell. What projection still breaks up is cleaned on the frame (despeckle,
+     FLAT_TEX.speck). The factories read FLATNOW when called, which yModel sets only around its own build; the classic look
+     and {flat:false} draw the old textures byte for byte. Tunables here. */
+  const FLAT_TEX={
+    line:0.08, minPitch:0.2,          // m: a groove; a pattern whose pitch is under minPitch draws its mean tone instead
+    cell:0.25,                        // m: the smallest cell a ground texture tones on its own
+    stone:{ course:0.30, width:0.42, joint:0.085 }, wicker:{ course:0.17 },
+    speck:4,                          // px: a patch of one texture tone smaller than this on its face takes the tone around it
+  };
+  let FLATNOW=false;
+  const fmd=(x,p)=>((x%p)+p)%p, fcell=(x)=>Math.floor(x/FLAT_TEX.cell)|0;
+  const FLATF={
+    grain:(p)=>{ const L=Math.min(FLAT_TEX.line,p*0.35); return (u,v)=>{ if(fmd(v,p)<L) return -2; return hash2(Math.floor(v/p)|0,1)<0.5?0:-1; }; },
+    plank:(p)=>{ const L=Math.min(FLAT_TEX.line,p*0.35); return (u,v)=>{ if(fmd(u,p)<L) return -2; return hash2(Math.floor(u/p)|0,1)<0.42?-1:0; }; },
+    slat:(p)=> p<FLAT_TEX.minPitch ? (u,v)=>-1 : (u,v)=>fmd(u,p)<Math.min(FLAT_TEX.line,p*0.35)?-2:-1,
+    mesh:(c)=> c<FLAT_TEX.minPitch ? (u,v)=>-1 : (u,v)=>(fmd(u,c)<FLAT_TEX.line||fmd(v,c)<FLAT_TEX.line)?1:-3,
+    gravel:()=>(u,v)=>hash2(fcell(u),fcell(v))<0.3?-1:0,
+    stone:()=>{ const Q=FLAT_TEX.stone; return (u,v)=>{ const row=Math.floor(v/Q.course), off=(row&1)?Q.width*0.47:0, cu=Math.floor((u+off)/Q.width);
+      if(fmd(u+off,Q.width)<Q.joint||fmd(v,Q.course)<Q.joint) return -3; const h=hash2(cu,row); return h<0.3?-1:(h>0.74?1:0); }; },
+    soil:()=>(u,v)=>hash2(fcell(u),fcell(v))<0.28?-1:0,
+    leaf:()=>(u,v)=>{ const h=hash2(fcell(u),fcell(v)); return h<0.3?-1:(h>0.82?1:0); },
+    canvas:()=>(u,v)=>0, knit:()=>(u,v)=>0,
+    wicker:()=>{ const c=FLAT_TEX.wicker.course; return (u,v)=>fmd(v,c)<FLAT_TEX.line?-1:0; },
+  };
+  function grainTex(p){ p=p||0.3; if(FLATNOW) return FLATF.grain(p); return (u,v)=>{ const f=((v%p)+p)%p; if(f<0.03) return -2;
     return hash2(Math.floor(v/p)|0, Math.floor(u*3)|0)<0.5?0:-1; }; }
-  function plankTex(p){ p=p||0.22; return (u,v)=>{ const f=((u%p)+p)%p; if(f<0.026) return -2;
+  function plankTex(p){ p=p||0.22; if(FLATNOW) return FLATF.plank(p); return (u,v)=>{ const f=((u%p)+p)%p; if(f<0.026) return -2;
     return hash2(Math.floor(u/p)|0, Math.floor(v*2.4)|0)<0.42?-1:0; }; }
-  function slatTex(p){ p=p||0.085; return (u,v)=>{ const f=((u%p)+p)%p; return f<p*0.22?-2:(f>p*0.8?0:-1); }; }
-  function meshTex(c){ c=c||0.062; return (u,v)=>{ const fu=((u%c)+c)%c, fv=((v%c)+c)%c;
+  function slatTex(p){ p=p||0.085; if(FLATNOW) return FLATF.slat(p); return (u,v)=>{ const f=((u%p)+p)%p; return f<p*0.22?-2:(f>p*0.8?0:-1); }; }
+  function meshTex(c){ c=c||0.062; if(FLATNOW) return FLATF.mesh(c); return (u,v)=>{ const fu=((u%c)+c)%c, fv=((v%c)+c)%c;
     return (fu<0.019||fv<0.019)?1:-3; }; }
-  function gravelTex(){ return (u,v)=>{ const h=hash2(Math.floor(u*13)|0, Math.floor(v*13)|0); return h<0.3?-1:(h>0.86?1:0); }; }
-  function stoneTex(){ return (u,v)=>{ // dry-laid fieldstone: irregular blocks with dark joints
+  function gravelTex(){ if(FLATNOW) return FLATF.gravel(); return (u,v)=>{ const h=hash2(Math.floor(u*13)|0, Math.floor(v*13)|0); return h<0.3?-1:(h>0.86?1:0); }; }
+  function stoneTex(){ if(FLATNOW) return FLATF.stone(); return (u,v)=>{ // dry-laid fieldstone: irregular blocks with dark joints
     const row=Math.floor(v/0.24), off=(row&1)?0.16:0, cu=Math.floor((u+off)/0.34);
     const fu=(((u+off)%0.34)+0.34)%0.34, fv=((v%0.24)+0.24)%0.24;
     if(fu<0.035||fv<0.032) return -3;
     const h=hash2(cu,row); return h<0.3?-1:(h>0.74?1:0); }; }
-  function soilTex(){ return (u,v)=>{ const h=hash2(Math.floor(u*9)|0, Math.floor(v*9)|0); return h<0.28?-1:(h>0.9?1:0); }; }
-  function leafTex(){ return (u,v)=>{ const h=hash2(Math.floor(u*17)|0, Math.floor(v*17)|0);
+  function soilTex(){ if(FLATNOW) return FLATF.soil(); return (u,v)=>{ const h=hash2(Math.floor(u*9)|0, Math.floor(v*9)|0); return h<0.28?-1:(h>0.9?1:0); }; }
+  function leafTex(){ if(FLATNOW) return FLATF.leaf(); return (u,v)=>{ const h=hash2(Math.floor(u*17)|0, Math.floor(v*17)|0);
     return h<0.3?-1:(h>0.82?1:0); }; }
-  function canvasTex(){ return (u,v)=>{ const h=hash2(Math.floor(u*24)|0, Math.floor(v*24)|0); return h<0.24?-1:(h>0.9?1:0); }; }
-  function knitTex(){ const c=0.05; return (u,v)=>{ const fu=((u%c)+c)%c; return fu<c*0.3?-1:0; }; }
+  function canvasTex(){ if(FLATNOW) return FLATF.canvas(); return (u,v)=>{ const h=hash2(Math.floor(u*24)|0, Math.floor(v*24)|0); return h<0.24?-1:(h>0.9?1:0); }; }
+  function knitTex(){ if(FLATNOW) return FLATF.knit(); const c=0.05; return (u,v)=>{ const fu=((u%c)+c)%c; return fu<c*0.3?-1:0; }; }
 
   // ================= SHARED SUB-ASSEMBLIES =================
   // A round or square post, optionally out of plumb. `lean` is in radians at the base.
@@ -1266,7 +1294,7 @@
       box(out, w/2-0.24,w/2-0.06, -0.06,0.1, tz+0.038,tz+0.16, 'tin', 0.3, null, false); }     // the honour box
     weeds(out, -w/2,w/2, -d/2,d/2, un*0.8, 751, 'weed', true);
   }
-  function wickerish(){ const c=0.055; return (u,v)=>{ const fv=((v%c)+c)%c;
+  function wickerish(){ if(FLATNOW) return FLATF.wicker(); const c=0.055; return (u,v)=>{ const fv=((v%c)+c)%c;
     return fv<c*0.3?-2:(hash2(Math.floor(u*22)|0, Math.floor(v/c)|0)<0.45?-1:0); }; }
 
   const T=true;
@@ -1664,17 +1692,38 @@
   function yModel(name, opts){ const CP=root.CoastalPass; if(!CP||!CP.light) return null;
     const o={}; for(const k of Object.keys(opts).sort()) if(!YSKIP[k]&&typeof opts[k]!=='function') o[k]=opts[k];
     const key=name+'|'+JSON.stringify(o); let m=YMODELS.get(key); if(m) return m;
-    const s=resolve(name,Object.assign({},opts,{night:false})), MATS=makeMats(s), out=[]; (PROPS[name]||PROPS.picketPanel).build(out, s, {plants:[], external:false});
-    m=CP.light.model(out,MATS); if(YMODELS.size>160) YMODELS.delete(YMODELS.keys().next().value); YMODELS.set(key,m); return m; }
+    const s=resolve(name,Object.assign({},opts,{night:false})), MATS=makeMats(s), out=[]; s.flat=opts.flat!==false;   // 12-05: flat textures + flat light; {flat:false} draws the old picture
+    FLATNOW=s.flat; try{ (PROPS[name]||PROPS.picketPanel).build(out, s, {plants:[], external:false}); } finally { FLATNOW=false; }
+    m=CP.light.model(out,MATS); m.flat=s.flat; if(YMODELS.size>160) YMODELS.delete(YMODELS.keys().next().value); YMODELS.set(key,m); return m; }
   function frame(name, dir, opts, fo){ opts=opts||{}; const m=yModel(name,opts); if(!m) return null; const B=camBasis({dir,elev:opts.elev});
-    return root.CoastalPass.light.frame(m,{ct:B.ct,st:B.stt,se:B.se,ce:B.ce,S,ox:cx,oy:groundY},W,H,fo); }
+    const fr=root.CoastalPass.light.frame(m,{ct:B.ct,st:B.stt,se:B.se,ce:B.ce,S,ox:cx,oy:groundY},W,H,fo);
+    if(m.flat) despeckle(fr);                                         // 12-05: no texture fleck survives projection
+    fr.flatLight=!!m.flat;                                            // 12-05: and CoastalPass.light lights it in flat steps (FLAT_LIGHT)
+    return fr; }
+  /* the frame's texture tones after projection: a patch of one tone on one textured face smaller than FLAT_TEX.speck px
+     takes the tone most of its neighbours on that face share. Silhouettes, faces, emitters and untextured faces are never
+     touched (the house rig's rule, the same pass). */
+  function despeckle(fr){
+    const gb=fr.gb, W=fr.W, H=fr.H, N=W*H, faces=fr.mdl.faces, seen=new Int32Array(N).fill(-1), stack=[], comp=[], MAXS=FLAT_TEX.speck;
+    for(let i=0;i<N;i++){ if(!gb.a[i]||seen[i]>=0) continue; const fid=gb.fid[i]; if(fid<0||!faces[fid].tex||gb.em[i]) { seen[i]=i; continue; }
+      const sb=gb.sb[i]; comp.length=0; stack.length=0; stack.push(i); seen[i]=i;
+      while(stack.length){ const j=stack.pop(); comp.push(j); if(comp.length>=MAXS) break; const x=j%W, y=(j-x)/W;
+        for(const k of [x>0?j-1:-1, x<W-1?j+1:-1, y>0?j-W:-1, y<H-1?j+W:-1]){ if(k<0||seen[k]===i||!gb.a[k]||gb.fid[k]!==fid||gb.sb[k]!==sb) continue; seen[k]=i; stack.push(k); } }
+      if(comp.length>=MAXS||stack.length) { for(const j of stack) seen[j]=i; continue; }
+      const votes=new Map();
+      for(const j of comp){ const x=j%W, y=(j-x)/W;
+        for(const k of [x>0?j-1:-1, x<W-1?j+1:-1, y>0?j-W:-1, y<H-1?j+W:-1]){ if(k<0||!gb.a[k]||gb.fid[k]!==fid||gb.sb[k]===sb) continue; votes.set(gb.sb[k],(votes.get(gb.sb[k])||0)+1); } }
+      let best=sb, bn=0; for(const [s,n] of votes) if(n>bn||(n===bn&&s>best)){ best=s; bn=n; }
+      for(const j of comp) gb.sb[j]=best; }
+    return fr;
+  }
   function renderLive(name, dir, opts){ opts=opts||{}; const CPL=root.CoastalPass.light, fr=frame(name,dir,opts); return CPL.relight(fr, CPL.skyOf(opts), {outline:!!opts.outline}); }
   function footprintM(name, opts){ return footprint(name, opts); }
 
   root.YardIso = { W, H, PX, pivot:{x:cx,y:groundY}, defaultElev:DEFAULT_ELEV, frame, renderLive,
     order:['N','NE','E','SE','S','SW','W','NW'],
     BODY, WOOD, PLANK, POLE, IRON, GALV, TIN, CONCRETE, STONE, SLATEF, CLAY, GRAVEL, SHELL, SOIL, MULCH,
-    TURF, ROPE, CANVAS, SNOWR, FOL, BLOOM, KEY,
+    TURF, ROPE, CANVAS, SNOWR, FOL, BLOOM, KEY, FLAT_TEX,
     PHASES, PHASE_KEYS, LEAFING, SNOW_BY_PHASE, PROPS, CATS, CAT_LABEL,
     list, byCat, footprint, height, mounts, anchors, render, project, resolve, plantsAvailable };
 })(typeof globalThis!=='undefined'?globalThis:window);

@@ -51,7 +51,7 @@ namespace HiddenHarbours.Tests.RigBaking
             ("gameplay/siteLights.gameplay.json", "29afcb1a5fc5c72ae591b7fba6457334813e9967b3417dbac3ffb6a776e81dcd"),
             ("gameplay/sitePost.gameplay.json", "54c5dc635ab345cddec3c03f2c3be877c00021bffab0139f7046c9d32bfe8a41"),
             ("gameplay/wallStairs.gameplay.json", "b787b19bb5a05a6f60a9895ea8c164ed21675bc50176b6e74ad3245b02ec3bbe"),
-            ("nmcSetPieces.js", "356da68c519d95383cacb5f6b7c173291af7524381b62ab93403fddd48c9203c"),
+            ("nmcSetPieces.js", "2d37de4367be353afbb8fc98fe79fa4dcb757477fef073aac031a03e015cf3a9"),
         };
         // Historical stamps are pinned independently of the kit output. No other bytes may differ.
         static readonly Dictionary<string, string> Historical = new Dictionary<string, string>
@@ -107,7 +107,13 @@ namespace HiddenHarbours.Tests.RigBaking
         public void TheKitIsTheDeliveredFilesAndOnlyItsTwoLibrariesAndTwoChecks()
         {
             foreach (var pin in Delivered) Assert.That(HashLf(Kit + pin.File), Is.EqualTo(pin.Hash), pin.File);
-            var extras = new[] { "lib/weatherSky.js", "lib/coastalPass.js", "checks/check-kit.cjs", "checks/write-today.cjs" };
+            var extras = new[]
+            {
+                "lib/weatherSky.js", "lib/coastalPass.js", "checks/check-kit.cjs", "checks/write-today.cjs",
+                // the node bake, its PNG reader and the review sheets it draws for the wharf and the landing
+                "checks/png.cjs", "checks/bake-sheets.cjs", "checks/contact-sheet.cjs", "review/README.md",
+                "review/wharf-set-pieces.png", "review/wharf-neighbours.png", "review/landing-set-pieces.png",
+            };
             string prefix = Path.GetFullPath(Abs(Kit));
             var files = Directory.GetFiles(prefix, "*", SearchOption.AllDirectories)
                 .Select(f => Path.GetFullPath(f).Substring(prefix.Length).TrimStart('\\', '/').Replace('\\', '/'));

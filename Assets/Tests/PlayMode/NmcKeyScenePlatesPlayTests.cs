@@ -49,6 +49,19 @@ namespace HiddenHarbours.Tests.PlayMode
             for (var e = Shoot("midday", MiddayHour); e.MoveNext();) yield return e.Current;
         }
 
+        /// <summary>Dusk: halfway from the shared sunset to full night, when the lamps have come on and the sky still holds
+        /// light.</summary>
+        [UnityTest, Timeout(1200000)]
+        public IEnumerator TheKeyScenes_AtDusk_ThePlates()
+        {
+            // FIRST statement, before any yield (see WharfNightStage.RequireAGraphicsDevice).
+            WharfNightStage.RequireAGraphicsDevice();
+            DaylightHours sky = DaylightHours.Shared;
+            double dusk = sky != null ? (sky.SunsetHour + sky.NightHour) / 2.0
+                : (DaylightHours.DefaultSunsetHour + DaylightHours.DefaultNightHour) / 2.0;
+            for (var e = Shoot("dusk", dusk); e.MoveNext();) yield return e.Current;
+        }
+
         [UnityTest, Timeout(1200000)]
         public IEnumerator TheKeyScenes_AtNight_ThePlates()
         {

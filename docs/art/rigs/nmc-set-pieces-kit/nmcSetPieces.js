@@ -196,7 +196,7 @@
       box(out, dx + dw - 0.1, dx + dw - 0.04, yD + 0.01, yD + 0.05, zF + 0.95, zF + 1.0, 'chrome', 'door.handle');
       box(out, dx - 0.09, dx + 0.09, yD, yD + 0.1, zF + 2.02, zF + 2.14, 'alum', 'porch.light'); box(out, dx - 0.07, dx + 0.07, yD + 0.02, yD + 0.12, zF + 1.96, zF + 2.03, 'lampW', 'porch.lens', { em: 'lamp' });
       const sx0 = -1.95, sx1 = -0.55, sz0 = 1.92, sz1 = 2.44;
-      box(out, sx0 - 0.03, sx1 + 0.03, yD, yD + 0.03, sz0 - 0.03, sz1 + 0.03, 'wood', 'sign.board', { noBack: false });
+      box(out, sx0 - 0.03, sx1 + 0.03, yD, yD + 0.03, sz0 - 0.03, sz1 + 0.03, 'wood', 'sign.board', { noBack: false }); for (const x of [sx0 + 0.3, sx1 - 0.3]) { stick(out, [x, yD, sz1 + 0.06], [x, yD + 0.3, sz1 + 0.26], 0.03, 'iron', 'sign.lamp'); box(out, x - 0.09, x + 0.09, yD + 0.24, yD + 0.38, sz1 + 0.16, sz1 + 0.27, 'iron', 'sign.lamp'); box(out, x - 0.07, x + 0.07, yD + 0.26, yD + 0.36, sz1 + 0.13, sz1 + 0.16, 'lampW', 'sign.lens', { em: 'lamp' }); }   // two gooseneck lamps over the sign
       F(out, [[sx1, yD + 0.034, sz0], [sx0, yD + 0.034, sz0], [sx0, yD + 0.034, sz1], [sx1, yD + 0.034, sz1]], 'board', 0.25, HM ? 'words.nmc_harbourmaster' : 'words.wharf_office');
       // ---- the roof: an air conditioner, a vent, the clearance lights (amber, forward)
       box(out, -0.45, 0.45, -0.42, 0.42, zT + 0.04, zT + 0.4, 'siding', 'roof.ac'); FT(out, [[0.45, 0.42, zT + 0.08], [-0.45, 0.42, zT + 0.08], [-0.45, 0.42, zT + 0.34], [0.45, 0.42, zT + 0.34]], 'alum', 0.25, 'roof.ac.grille', 'louvre');
@@ -480,7 +480,7 @@
 
   /* THE FISH MARKET (structure.nmc_fish_market) — beside the harbourmaster's office: a one-room shed of silvered cedar shakes
      under a ribbed metal roof, 6.4 x 5.2 m, its long side to the yard: a wide sliding window over a steel counter under a blue
-     awning, the door, the name board over the awning, a chalk board by the door (the day's prices, bound by the game), a chest
+     awning, the door, the name board on the eave under two gooseneck lamps, a chalk board by the door (the day's prices, bound by the game), a chest
      of ice at the west end, a hose on its reel, a lamp over the door. */
   PIECES.fishMarket = {
     id: 'structure.nmc_fish_market', name: 'The fish market', defType: 'SetPieceDef', scene: 'keyscene.nmc_wharf',
@@ -497,9 +497,9 @@
       box(out, wx0 - 0.15, wx1 + 0.15, yF, yF + 0.48, wz0 - 0.08, wz0 - 0.02, 'chrome', 'counter'); for (const x of [wx0 + 0.2, wx1 - 0.2]) stick(out, [x, yF + 0.03, 0.55], [x, yF + 0.44, wz0 - 0.08], 0.03, 'galv', 'counter.bracket');
       F(out, [[wx1 + 0.3, yF, 2.28], [wx0 - 0.3, yF, 2.28], [wx0 - 0.3, yF + 0.95, 1.98], [wx1 + 0.3, yF + 0.95, 1.98]].reverse(), 'canvasB', 0.15, 'awning');
       panelY(out, yF + 0.95, 1, wx0 - 0.3, wx1 + 0.3, 1.84, 1.98, 'canvasB', 0.05, 'awning.valance');
-      const sx0 = -2.55, sx1 = 0.35, sz0 = 2.3, sz1 = 2.62; box(out, sx0 - 0.04, sx1 + 0.04, yF, yF + 0.04, sz0 - 0.04, sz1 + 0.04, 'wood', 'sign.board');
-      F(out, [[sx1, yF + 0.044, sz0], [sx0, yF + 0.044, sz0], [sx0, yF + 0.044, sz1], [sx1, yF + 0.044, sz1]], 'board', 0.25, 'words.nmc_fish_market');
-      panelY(out, yF + 0.01, 1, 1.05, 2.05, 0, 2.1, 'trim', 0.1, 'door.frame'); panelY(out, yF + 0.02, 1, 1.13, 1.97, 0.02, 2.03, 'navy', 0.2, 'door.leaf'); box(out, 1.84, 1.9, yF + 0.02, yF + 0.07, 0.95, 1.05, 'chrome', 'door.handle');
+      const sx0 = -2.55, sx1 = 0.35, sz0 = G.ez + 0.06, sz1 = G.ez + 0.56, yN = Y1 + 0.4; box(out, sx0 - 0.04, sx1 + 0.04, yN, yN + 0.04, sz0 - 0.04, sz1 + 0.04, 'wood', 'sign.board');   // on the eave: under it the roof hid the name
+      F(out, [[sx1, yN + 0.044, sz0], [sx0, yN + 0.044, sz0], [sx0, yN + 0.044, sz1], [sx1, yN + 0.044, sz1]], 'board', 0.25, 'words.nmc_fish_market'); for (const x of [sx0 + 0.6, sx1 - 0.6]) { stick(out, [x, yN, sz1 + 0.04], [x, yN + 0.4, sz1 + 0.28], 0.03, 'iron', 'sign.lamp'); box(out, x - 0.1, x + 0.1, yN + 0.34, yN + 0.5, sz1 + 0.17, sz1 + 0.29, 'iron', 'sign.lamp'); box(out, x - 0.08, x + 0.08, yN + 0.36, yN + 0.48, sz1 + 0.14, sz1 + 0.17, 'lampW', 'sign.lens', { em: 'lamp' }); }
+      panelY(out, yF + 0.01, 1, 1.05, 2.05, 0, 2.1, 'trim', 0.1, 'door.frame'); panelY(out, yF + 0.02, 1, 1.13, 1.97, 0.02, 2.03, 'navy', 0.2, 'door.leaf'); panelY(out, yF + 0.026, 1, 1.3, 1.8, 1.2, 1.85, 'glass', 0.3, 'door.window', null, 'win'); box(out, 1.84, 1.9, yF + 0.02, yF + 0.07, 0.95, 1.05, 'chrome', 'door.handle');
       box(out, 1.45, 1.65, yF, yF + 0.12, 2.2, 2.32, 'iron', 'door.lamp'); box(out, 1.47, 1.63, yF + 0.04, yF + 0.16, 2.12, 2.2, 'lampW', 'door.lens', { em: 'lamp' });
       const W = [];
       if (o.board) { const bx = 2.65, by = Y1 + 0.75, bh = 0.95, sp = 0.28;
@@ -512,9 +512,9 @@
       for (let k = 0; k < 2; k++) box(out, 2.35, 3.05, 1.55 - 0.02, 2.05, k * 0.36, k * 0.36 + 0.34, 'tote', 'totes');
       return { faces: out, mats: mats(['shake', 'trim', 'galv', 'glass', 'chrome', 'canvasB', 'wood', 'board', 'navy', 'iron', 'lampW', 'chalk', 'siding', 'hose', 'tote', 'conc']),
         anchors: { counter: [-1.1, Y1 + 0.85, 0], door: [1.55, Y1 + 0.7, 0], iceChest: [-3.9, -0.3, 0.96],
-          words: [{ id: 'words.nmc_fish_market', text: o.text, corners: [[sx0, yF + 0.044, sz0], [sx1, yF + 0.044, sz0], [sx1, yF + 0.044, sz1], [sx0, yF + 0.044, sz1]], note: 'the name board over the awning' }].concat(W) } };
+          words: [{ id: 'words.nmc_fish_market', text: o.text, corners: [[sx0, yN + 0.044, sz0], [sx1, yN + 0.044, sz0], [sx1, yN + 0.044, sz1], [sx0, yN + 0.044, sz1]], note: 'the name board on the eave over the awning, under two gooseneck lamps' }].concat(W) } };
     },
-    notes: 'Stand it with local +Y to the yard (dir 4), beside the harbourmaster\u2019s office. The window, the door lamp glow with o.lit while it is open.',
+    notes: 'Stand it with local +Y to the yard (dir 4), beside the harbourmaster\u2019s office. The window, the door lamp and the two sign lamps glow with o.lit while it is open.',
   };
 
   /* THE CRANE'S LANDING PAD (prop.nmc_crane_pad) — a 2.4 m square painted yellow on the apron deck, hatched at its corners: where
@@ -921,10 +921,10 @@
       box(out, -0.05, 0.05, -0.07, -0.05, h - 0.9, h - 0.75, 'yellow', 'reflector'); return { faces: out, mats: mats(['ptwood', 'flagR', 'lineW', 'yellow']), anchors: { top: [0, 0, h] } }; },
     notes: 'Stand them on the crossing\u2019s line (path.nmc_bar_walk), one every 12 m.' };
 
-  /* A LIFE RING POST (prop.nmc_life_ring) — a post with an orange life ring and its line in a box. */
+  /* A LIFE RING POST (prop.nmc_life_ring) — a post with an orange life ring (a hole, four white bands) on its red line box. */
   PIECES.lifeRingPost = { id: 'prop.nmc_life_ring', name: 'Life ring post', defType: 'SetPieceDef', scene: 'keyscene.nmc_landing', layer: 'raised', walk: 'solid', mount: 'ground', footprints: [],
     defaults: {}, build() { const out = []; box(out, -0.07, 0.07, -0.07, 0.07, 0, 1.7, 'ptwood', 'post'); box(out, -0.45, 0.45, 0.07, 0.2, 0.95, 1.65, 'flagR', 'box');
-      cylY(out, 0, 0.2, 0.28, 1.28, 0.32, 14, 'orange', 'ring'); return { faces: out, mats: mats(['ptwood', 'flagR', 'orange']), anchors: { take: [0, 0.8, 0] } }; }, notes: 'Face (local +Y) to the path.' };
+      for (let k = 0; k < 16; k++) { const a0 = k / 16 * 2 * Math.PI, a1 = (k + 1) / 16 * 2 * Math.PI, m = k % 4 === 0 ? 'lineW' : 'orange', P = (r, a, y) => [r * Math.cos(a), y, 1.28 + r * Math.sin(a)]; F(out, [P(0.32, a1, 0.28), P(0.32, a0, 0.28), P(0.17, a0, 0.28), P(0.17, a1, 0.28)], m, Math.sin(a0 + 0.2) > 0 ? 0.15 : -0.05, 'ring'); F(out, [P(0.32, a0, 0.2), P(0.32, a1, 0.2), P(0.32, a1, 0.28), P(0.32, a0, 0.28)], m, Math.sin(a0 + 0.2) > 0 ? 0.05 : -0.2, 'ring'); F(out, [P(0.17, a1, 0.2), P(0.17, a0, 0.2), P(0.17, a0, 0.28), P(0.17, a1, 0.28)], m, -0.25, 'ring'); } return { faces: out, mats: mats(['ptwood', 'flagR', 'orange', 'lineW']), anchors: { take: [0, 0.8, 0] } }; }, notes: 'Face (local +Y) to the path.' };
 
   /* THE COMFORT STATION (structure.nmc_camp_comfort) — Loop A's washrooms: an 8 x 6 m building in cedar shakes, a gable roof, two
      doors under a porch (words.nmc_comfort_men / _women, blank), louvred vents, a gooseneck lamp over each door's board on the porch beam, a fountain. */

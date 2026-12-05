@@ -152,7 +152,13 @@ namespace HiddenHarbours.Art
 
         // At work (ADR 0053 §10): the tool of this frame's work, and the driver that holds it in her hand.
         private HeldPropMeshDef _workProp;
+        private bool _workInBeat;   // this frame's tool is a beat's (its clip may step him round with no tool track)
         private FigureHeldPropMesh _heldProp;
+
+        // In a beat, a change of clip blends from the pose last drawn (GameConfig.FigureBeatClipBlendSeconds).
+        private string _beatPosedKey;          // the beat clip drawn last frame, null when the last frame was no beat
+        private double _beatPosedSeconds;      // when it was drawn
+        private double _beatBlendStartSeconds = double.NegativeInfinity;
 
         private Refusal _refusal = Refusal.NotPosedYet;
         private string _refusalKey;
@@ -345,6 +351,7 @@ namespace HiddenHarbours.Art
         public void PoseFigure(ICharacterFigureStand stand, bool aboard)
         {
             _workProp = null;
+            _workInBeat = false;
             PoseStand(stand, aboard);
             SettleHeldProp();
             // Her shadow and foliage outline take the shape the mesh is drawn in (the player's rule).
@@ -543,6 +550,7 @@ namespace HiddenHarbours.Art
             double beatStart = 0d;
             float beatScrub = float.NaN;
             bool inBeat = !driven && TryBeat(stand, skin, config, out stateKey, out beatStart, out beatScrub);
+            _workInBeat = inBeat;
             bool working = inBeat || (!driven && TryWork(stand, skin, config, out stateKey));
             if (driven)
             {
@@ -641,6 +649,7 @@ namespace HiddenHarbours.Art
                 stateKey = fidgetKey;
                 frame = fidgetFrame;
             }
+            BlendBeatClipChange(inBeat, stateKey, now, config, ref life);
             if (!_ashoreFigure.SetPose(stateKey, frame, life))
             {
                 _refusalKey = stateKey;
@@ -695,6 +704,38 @@ namespace HiddenHarbours.Art
         }
 
         /// <summary>
+        /// Inside a beat, a change of clip (a fisher's landing pose into his walking step as he turns to show
+        /// his catch, and back) blends from the pose drawn last frame into the new clip over
+        /// <see cref="GameConfig.FigureBeatClipBlendSeconds"/>, smoothstepped, so his arms move instead of
+        /// jumping. Only from a beat clip drawn on the frame just before (within the blend's length): a figure
+        /// walked into view mid-beat, or a seek, cuts straight to the clip. Outside a beat nothing changes.
+        /// </summary>
+        private void BlendBeatClipChange(bool inBeat, string stateKey, double now, GameConfig config,
+                                         ref IsoCharacterFigureRenderer.Life life)
+        {
+            float seconds = config != null ? config.FigureBeatClipBlendSeconds : 0f;
+            if (!inBeat || !(seconds > 0f))
+            {
+                _beatPosedKey = null;
+                _beatBlendStartSeconds = double.NegativeInfinity;
+                return;
+            }
+            bool followsLast = _beatPosedKey != null && now >= _beatPosedSeconds && now - _beatPosedSeconds <= seconds;
+            if (followsLast && !string.Equals(stateKey, _beatPosedKey, StringComparison.Ordinal)
+                && _ashoreFigure.CaptureBlendSource())
+                _beatBlendStartSeconds = now;
+            else if (!followsLast) _beatBlendStartSeconds = double.NegativeInfinity;
+            _beatPosedKey = stateKey;
+            _beatPosedSeconds = now;
+            double into = now - _beatBlendStartSeconds;
+            if (into >= 0d && into < seconds)
+            {
+                life.Blend = true;
+                life.BlendWeight = Mathf.SmoothStep(0f, 1f, (float)(into / seconds));
+            }
+        }
+
+        /// <summary>
         /// The ONE gate for a clip done with (or without) a tool: a well-formed clip in
         /// <see cref="CharacterSkinDef.MeshStates"/>, and, for a tool, the hand-tool switch on and a prop her
         /// figure can hold on the right hand's tool socket. Takes the prop for this frame when it passes.
@@ -739,6 +780,8 @@ namespace HiddenHarbours.Art
             }
             GameConfig config = GameServices.Config;
             float width = config != null ? config.HeldPropLineWidthPx : GameConfig.DefaultHeldPropLineWidthPx;
+            // Inside a beat a clip with no tool track (stepping round on the walk) keeps the tool's last aim.
+            _heldProp.KeepAimOnToollessClip = _workInBeat;
             _heldProp.TryDraw(config != null && config.MeshHandToolInHand, _workProp, HeldPropSockets.RightHandTool,
                               _ashoreFigure, width);
         }

@@ -52,6 +52,14 @@ namespace HiddenHarbours.Tests.Economy
                     AssertVillagerGivenMendingSupply(offer);
                     continue;
                 }
+                // A limited-class licence is issued and passed between fishers; no counter sells it.
+                if (offer is LicenseDef limited && limited.NotSoldOverCounter)
+                {
+                    Assert.That(offer.Catalog.Listed, Is.False, offer.ListingId + " is limited class");
+                    Assert.That(offer.Catalog.Sellers ?? new string[0], Is.Empty,
+                        offer.ListingId + " is limited class and names no seller");
+                    continue;
+                }
                 Assert.That(offer.Catalog.Sellers, Is.Not.Null.And.Not.Empty, offer.ListingId + " names no seller");
                 string item = offer is VehicleOffer vehicle ? vehicle.VehicleId :
                     offer is PotOffer pot ? pot.TrapDefId : offer.ListingId;
@@ -102,7 +110,8 @@ namespace HiddenHarbours.Tests.Economy
         {
             var sellers = Resources.LoadAll<SellerDef>(SellerDirectory.ResourceFolder).ToDictionary(s => s.Id);
             var offers = Offers();
-            Assert.That(offers.Length, Is.EqualTo(71), "including the four unlisted mending supplies and starting headlamp");
+            Assert.That(offers.Length, Is.EqualTo(73),
+                "including the four unlisted mending supplies, the starting headlamp and the two limited-class licences");
             var expected = new Dictionary<string, int>
             {
                 { "seller.hectors_barrel", 1 },

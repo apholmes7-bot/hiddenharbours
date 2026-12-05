@@ -15,11 +15,11 @@
    },
    {
     "path": "docs/art/rigs/nmc-set-pieces-kit/lib/coastalPass.js",
-    "sha256Lf": "041b0bc32040c10a1bafc57da1d3f19e76047285c2b802861cff67caca5b166d"
+    "sha256Lf": "bc6066038cfe002900f2a813dee4592a3ade32f8a13c5eeeb0f27132b53584da"
    },
    {
     "path": "docs/art/rigs/nmc-set-pieces-kit/nmcSetPieces.js",
-    "sha256Lf": "356da68c519d95383cacb5f6b7c173291af7524381b62ab93403fddd48c9203c"
+    "sha256Lf": "2d37de4367be353afbb8fc98fe79fa4dcb757477fef073aac031a03e015cf3a9"
    },
    {
     "path": "docs/art/rigs/plaza-stores/nmcStores.js",
