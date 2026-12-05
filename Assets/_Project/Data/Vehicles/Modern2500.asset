@@ -16,6 +16,11 @@ MonoBehaviour:
   DisplayName: Modern 2500
   KindToken: road_vehicle
   Mesh: {fileID: 11400000, guid: 7585b82b7fd84fa4faf2d6d6788775a0, type: 2}
+  PaintSchemes:
+  - {fileID: 11400000, guid: a8d4c1a795c841bb9a265d836123f2d8, type: 2}
+  - {fileID: 11400000, guid: 730b8759ed0140a4a89780aee9938771, type: 2}
+  - {fileID: 11400000, guid: 839f3965156b450bbe34b191a54ad4e5, type: 2}
+  - {fileID: 11400000, guid: e1e5f26ae61640d39f926b8febe0f5d2, type: 2}
   MassKg: 3000
   MaxSpeedMetersPerSecond: 12
   MaxReverseSpeedMetersPerSecond: 4.2

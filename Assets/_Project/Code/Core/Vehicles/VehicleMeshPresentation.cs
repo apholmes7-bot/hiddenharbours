@@ -37,6 +37,22 @@ namespace HiddenHarbours.Core
         /// </summary>
         IHullPropRenderer AttachWheel(GameObject host, HullPropMeshDef def, string slot);
 
+        /// <summary>
+        /// <see cref="Install(GameObject, VehicleMeshDef)"/> in another paint: <paramref name="scheme"/>'s ramp
+        /// table stands in for the def's. <b>Null is the contract</b>: the def's own ramps, byte for byte.
+        ///
+        /// <para>Additive and non-breaking, like <see cref="SetWaterlineClamp"/>: a default interface method
+        /// that ignores the paint, so every existing implementer and test double compiles unchanged and a
+        /// service that cannot repaint draws her in her own colours.</para>
+        /// </summary>
+        IHullMeshRenderer Install(GameObject host, VehicleMeshDef def, VehiclePaintSchemeDef scheme)
+            => Install(host, def);
+
+        /// <summary><see cref="AttachWheel(GameObject, HullPropMeshDef, string)"/> in the same paint as her body
+        /// (a door or hood is body paint). Null, or a default implementation, keeps the fitting's own ramps.</summary>
+        IHullPropRenderer AttachWheel(GameObject host, HullPropMeshDef def, string slot, VehiclePaintSchemeDef scheme)
+            => AttachWheel(host, def, slot);
+
         /// <summary>Remove a previously installed vehicle renderer (and its wheels) from
         /// <paramref name="host"/>. Safe when none is present.</summary>
         void Remove(GameObject host);

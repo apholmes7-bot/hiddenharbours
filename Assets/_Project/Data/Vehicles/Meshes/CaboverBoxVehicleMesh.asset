@@ -485,6 +485,7 @@ MonoBehaviour:
     - unfolded
     - grounded
     ParentSlot: 
+  FlatTones: 1
 --- !u!43 &1053521243481987760
 Mesh:
   m_ObjectHideFlags: 0

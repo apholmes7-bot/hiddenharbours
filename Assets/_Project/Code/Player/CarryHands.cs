@@ -196,16 +196,36 @@ namespace HiddenHarbours.Player
                && string.Equals(slung.DefId, _fightRodToolId, System.StringComparison.Ordinal) ? slung.Tool : null;
 
         /// <summary>
-        /// True while he has the fight's rod but his hands are busy with something else: the other hand
-        /// holds something too, or the rod is slung for a catch. Read from the hands every call, never
-        /// latched; the rod is then drawn on his back (<see cref="ToolDef.StowOnBack"/>). Allocation-free.
+        /// True while he has the fight's rod but it is not in a hand: it is slung for a catch. Read from
+        /// the hands every call, never latched; the rod is then drawn on his back
+        /// (<see cref="ToolDef.StowOnBack"/>). Allocation-free.
+        ///
+        /// <para>A rod sharing the pair with a bucket is NOT busy (owner playtest 2026-12-05: "player
+        /// animation should grab the correct item with the free hand, same goes for rods"). It used to
+        /// count as busy and ride his back while the bucket hung from the other hand; now it is drawn in
+        /// the hand it is actually in (<see cref="HeldFightRodSocket"/>).</para>
         /// </summary>
-        public bool FightRodHandsBusy
+        public bool FightRodHandsBusy => SlungFightRod != null;
+
+        /// <summary>
+        /// The tool socket of the hand the fight's rod is IN while the other hand holds something too, or
+        /// null: carried alone, the rod keeps the Def's own nearer-hand art rule
+        /// (<see cref="ToolDef.CarryInNearerHand"/>), since the other hand is free and nothing can meet it
+        /// there. Sharing the pair, the rod must stay in its own hand, or it would cross into the bucket's.
+        /// </summary>
+        public string HeldFightRodSocket
         {
             get
             {
-                if (SlungFightRod != null) return true;
-                return HeldFightRod != null && _slots.UsedHands >= 2;
+                if (_slots.UsedHands < 2 || _slots.SpansBoth) return null;
+                ICarriable rod = null;
+                if (_slots.Right is CarriableTool right && right != null
+                    && string.Equals(right.DefId, _fightRodToolId, System.StringComparison.Ordinal)) rod = right;
+                else if (_slots.Left is CarriableTool left && left != null
+                         && string.Equals(left.DefId, _fightRodToolId, System.StringComparison.Ordinal)) rod = left;
+                if (rod == null) return null;
+                return _slots.SideOf(rod) == CarryHandSide.Left ? HeldPropSockets.LeftHandTool
+                                                                : HeldPropSockets.RightHandTool;
             }
         }
 
@@ -486,12 +506,15 @@ namespace HiddenHarbours.Player
             // kept: standing over a bulk tank with your hands full, "Your hands are full." is the useful
             // sentence — it names the thing you can do something about. Telling you the ten-thousand-litre
             // tank is too heavy is true, unhelpful, and you knew.
-            HandSlotRefusal verdict = _slots.CanTake(HandSlots.LoadOf(container), needsBothHands: false);
+            // How many hands it takes is the thing's own data (IHandsNeeded: a tote, a fish box), never
+            // assumed: a two-handed load takes the pair or nothing, and never moves what is held.
+            bool bothHands = HandSlots.NeedsBothHands(container);
+            HandSlotRefusal verdict = _slots.CanTake(HandSlots.LoadOf(container), bothHands);
             if (verdict != HandSlotRefusal.None) return CarryMath.From(verdict);
             if (!container.IsCarriable) return CarryRefusal.NotCarriable;
 
             HandSlotRefusal refusal =
-                _slots.TryTake(container, needsBothHands: false, PreferredHand(container),
+                _slots.TryTake(container, bothHands, PreferredHand(container),
                                out CarryHandSide side);
             if (refusal != HandSlotRefusal.None) return CarryMath.From(refusal);
 
@@ -625,7 +648,9 @@ namespace HiddenHarbours.Player
             CarryHandSide side = MeshHand(CarryHandSide.None, hand, carried);
             string carriedSocket = side == CarryHandSide.Left ? HeldPropSockets.LeftHandTool : HeldPropSockets.RightHandTool;
             float width = config != null ? config.HeldPropLineWidthPx : GameConfig.DefaultHeldPropLineWidthPx;
-            HeldRodMesh.Use use = _slots.UsedHands >= 2 ? HeldRodMesh.Use.HandsBusy : HeldRodMesh.Use.Free;
+            // In a hand is in a hand: a tool sharing the pair with a bucket is drawn in ITS hand (the
+            // socket above), never slung on his back as though both hands were taken (owner 2026-12-05).
+            HeldRodMesh.Use use = HeldRodMesh.Use.Free;
             if (!_toolMesh.TryDraw(on, tool.Tool, LiveFigure(), width, use, Time.deltaTime, carriedSocket)) return;
             tool.SetDrawnElsewhere(true);
             _toolMeshPosed = true;

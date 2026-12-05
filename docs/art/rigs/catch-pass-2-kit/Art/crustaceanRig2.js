@@ -60,6 +60,13 @@
   const GAIN = 3.0, BIAS = 2.7, EDGE = 0.12;
   const LN = (()=>{ const v=[-0.42,0.72,0.52]; const m=Math.hypot(...v); return v.map(c=>c/m); })();
   const BAYER = [[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]].map(r=>r.map(v=>(v+0.5)/16));
+  // FLAT STEPPED TONES (owner ruling 2026-12-05: no dots of any kind), the fish rig's mechanism (fishIsoRig2.js
+  // FLAT_TONES). Every facet lands on its NEARER ramp step (the ordered dither never fires), a shell pixel unlike all
+  // four of its neighbours takes the tone they share (the legs, eyes and antennae, which are drawn lines, and the wet
+  // glint are never touched), the plate's speckle and mottle are marks markW px across, the claw teeth two pixels, the
+  // sand cuts the burrowing crab on one clean line instead of a dithered edge, the depth tint under the water lands in
+  // waterStep steps and the spoil tint is even. Tunables here; {flat:false} renders exactly as before.
+  const FLAT_TONES = { on:true, despecklePasses:2, markW:2, waterStep:0.14 };
   const hex2rgb=(h)=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
   const rgb2hex=(r,g,b)=>'#'+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
   const light=(hex,f)=>{ const [r,g,b]=hex2rgb(hex); return rgb2hex(r+(255-r)*f, g+(255-g)*f, b+(255-b)*f); };
@@ -324,6 +331,7 @@
     const B=K.camBasis({dir:o.dir||0, elev:o.elev}), M=MATS[pk];
     const RINDEX={}; for (const m in M) M[m].ramp.forEach((c,i)=>{ RINDEX[c]={r:M[m].ramp,i}; });
     const plate=!!cell; cell=cell||CELL;                                      // a plate's cell (pass E), or the world's
+    const ft = o.flat!=null ? !!o.flat : FLAT_TONES.on;
     const W=cell.W, H=cell.H, ks=plate?(o.scale||1):1;
     const cxp=plate?cell.cx:o.held?HPIV[kind].x:PX, cyp=plate?cell.cy:o.held?HPIV[kind].y:PY, sh=o.held?geo.grip:[0,0,0];
     const pv=(p)=>K.proj(p[0]-sh[0],p[1]-sh[1],p[2]-sh[2],B,cxp,cyp);
@@ -343,7 +351,7 @@
           if (w0<-0.001||w1<-0.001||w2<-0.001) continue;
           const d=w0*a.d+w1*b.d+w2*c.d, deff=d-(f.db||0), i=y*W+x;
           if (deff<zbuf[i]){ zbuf[i]=deff; dep[i]=d; zw[i]=w0*a.zr+w1*b.zr+w2*c.zr+sh[2];
-            const base=Math.floor(fidx), idx=base+((fidx-base)>BAYER[x&3][y&3]?1:0)+(MM.off||0);
+            const base=Math.floor(fidx), idx=(ft ? Math.round(fidx) : base+((fidx-base)>BAYER[x&3][y&3]?1:0))+(MM.off||0);
             col[i]=MM.ramp[Math.max(0,Math.min(4,idx))]; shv[i]=fidx; mt[i]=f.mat; }
         }
       }
@@ -361,9 +369,10 @@
     }
     // the glint (catch review pass B): the carapace's most lit pixel, and the crab's most lit claw
     // pixel (the lobster's claws carry their own), lighten halfway to white: a wet shell at any heading
+    const glint=new Set();
     for (const m of kind==='crab'?['CARA','CLAW']:['CARA']){ let best=-1;
       for (let i=0;i<W*H;i++) if (mt[i]===m && (best<0 || shv[i]>shv[best])) best=i;
-      if (best>=0) col[best]=light(PAL[pk][m].hi,0.5); }
+      if (best>=0){ col[best]=light(PAL[pk][m].hi,0.5); glint.add(best); } }
     const out=col.slice();
     for (let y=0;y<H;y++) for (let x=0;x<W;x++){
       const i=y*W+x; if (!col[i]) continue;
@@ -373,24 +382,36 @@
         if (Math.abs(dep[i]-dep[j])>EDGE*ks){ const far=dep[i]>dep[j]?i:j, e=RINDEX[col[far]]; if (e && e.i>0) out[far]=e.r[Math.max(0,e.i-2)]; }
       }
     }
+    // flat: a shell pixel unlike all four of its neighbours takes their commonest tone (a diagonal twin makes it a line);
+    // run on the facets, and again after the plate's marks; never on a drawn line (mt null) or the glint
+    const despeckle=()=>{ for (let pass=0; pass<FLAT_TONES.despecklePasses; pass++){ let changed=0;
+      for (let y=1;y<H-1;y++) for (let x=1;x<W-1;x++){ const i=y*W+x, cc=out[i]; if (!cc || !mt[i] || glint.has(i)) continue;
+        const js=[i-W,i+W,i-1,i+1]; if (js.some(j=>!out[j]||out[j]===cc)) continue;
+        if ([i-W-1,i-W+1,i+W-1,i+W+1].some(j=>out[j]===cc)) continue;
+        let best=js[0], bn=0; for (const j of js){ let n=0; for (const k of js) if (out[k]===out[j]) n++; if (n>bn){ bn=n; best=j; } }
+        out[i]=out[best]; changed++; }
+      if (!changed) break; } };
+    if (ft) despeckle();
     const outline = o.outline===true || (o.outline==null && KEYLINE_DEFAULT);
     if (outline) for (let y=0;y<H;y++) for (let x=0;x<W;x++){
       const i=y*W+x; if (out[i]) continue;
       for (const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx=x+dx, ny=y+dy; if (nx<0||nx>=W||ny<0||ny>=H) continue;
         const j=ny*W+nx; if (col[j]){ out[i]=KEY; zw[i]=zw[j]; break; } }
     }
-    if (plate && cell.post) cell.post({ kind, pk, M, RINDEX, out, col, mt, shv, dep, W, H, geo, pv, ks });
+    if (plate && cell.post){ cell.post({ kind, pk, M, RINDEX, out, col, mt, shv, dep, W, H, geo, pv, ks, ft, glint }); if (ft) despeckle(); }
     const spoil=Math.max(0,Math.min(1,o.spoil||0));
     const sandZ = o.sandZ!=null ? o.sandZ : (o.pose==='burrow' ? 0 : null);
     const waterZ = o.waterZ===undefined ? null : o.waterZ;
     const rgba=new Uint8ClampedArray(W*H*4);
     for (let y=0;y<H;y++) for (let x=0;x<W;x++){
       const i=y*W+x, c=out[i]; if (!c){ rgba[i*4+3]=0; continue; }
-      if (sandZ!=null){ const dz=sandZ-zw[i]; if (dz>0.006 || (dz>-0.004 && BAYER[x&3][y&3]<0.5)){ rgba[i*4+3]=0; continue; } }
+      if (sandZ!=null){ const dz=sandZ-zw[i];                                 // flat: one clean line, the dithered band's middle
+        if (ft ? dz>0.001 : (dz>0.006 || (dz>-0.004 && BAYER[x&3][y&3]<0.5))){ rgba[i*4+3]=0; continue; } }
       let [rr,gg,bb]=hex2rgb(c), a=255;
-      if (spoil>0 && c!==KEY){ const m=spoil*(0.40+(BAYER[x&3][y&3]<spoil*0.55?0.28:0));
+      if (spoil>0 && c!==KEY){ const m=spoil*(0.40+(ft ? spoil*0.55*0.28 : (BAYER[x&3][y&3]<spoil*0.55?0.28:0)));   // flat: the dither's mean
         rr=rr*(1-m)+SPRGB[0]*m; gg=gg*(1-m)+SPRGB[1]*m; bb=bb*(1-m)+SPRGB[2]*m; }
-      if (waterZ!=null && zw[i]<waterZ-0.004){ const dz=waterZ-zw[i], m=Math.min(0.72,0.30+dz*0.9);
+      if (waterZ!=null && zw[i]<waterZ-0.004){ const dz=waterZ-zw[i], m0=Math.min(0.72,0.30+dz*0.9), WS=FLAT_TONES.waterStep;
+        const m=ft ? Math.min(0.72, 0.30+Math.round((m0-0.30)/WS)*WS) : m0;   // flat: the depth tint in steps
         rr=rr*(1-m)+WRGB[0]*m; gg=gg*(1-m)+WRGB[1]*m; bb=bb*(1-m)+WRGB[2]*m; a=dz>0.35?115:160; }
       rgba[i*4]=Math.round(rr); rgba[i*4+1]=Math.round(gg); rgba[i*4+2]=Math.round(bb); rgba[i*4+3]=a;
     }
@@ -439,9 +460,11 @@
         if (inside) fn(y*W+x); } };
     const on=(m)=>(i)=>mt[i]===m;
     // the shell: the live lobster mottled in blotches, the rock crab closely speckled
+    // (flat: the crab's speckles are markW x markW blocks and the lobster's blotches are whole, no pixel cut out of them)
+    const mw=Math.max(2, FLAT_TONES.markW|0);
     for (let y=0;y<H;y++) for (let x=0;x<W;x++){ const i=y*W+x;
-      if (kind==='crab'){ if (mt[i]!=='CARA') continue; const h=hsh(x,y,11); if (h<0.07) own(i,-2); else if (h<0.25) own(i,-1); }
-      else if ((mt[i]==='CARA'||mt[i]==='CLAW') && hsh(x>>1,y>>1,7)<0.13 && hsh(x,y,9)<0.75) own(i,-1); }
+      if (kind==='crab'){ if (mt[i]!=='CARA') continue; const h=q.ft ? hsh((x/mw)|0,(y/mw)|0,11) : hsh(x,y,11); if (h<0.07) own(i,-2); else if (h<0.25) own(i,-1); }
+      else if ((mt[i]==='CARA'||mt[i]==='CLAW') && hsh(x>>1,y>>1,7)<0.13 && (q.ft || hsh(x,y,9)<0.75)) own(i,-1); }
     if (kind==='lobster'){
       path(mk.groove, (i)=>{ if (on('CARA')(i)) own(i,-2); });                       // the cervical groove
       for (const r of mk.joints) path(r, (i)=>{ if (on('CARA')(i)) own(i,-2); });      // the tail's joints
@@ -460,17 +483,17 @@
       path(g.gape, (i)=>{ if (on('CLAW')(i)) out[i]=M.CLAW.ramp[0]; });
       if (!g.teeth) continue;
       const a=S2(g.gape[0]), b=S2(g.gape[1]), len=Math.hypot(b[0]-a[0],b[1]-a[1])||1, ux=(b[0]-a[0])/len, uy=(b[1]-a[1])/len;
-      const step=g.teeth==='blunt'?4:2, size=g.teeth==='blunt'?2:1;
+      const step=g.teeth==='blunt'?4:(q.ft?3:2), size=g.teeth==='blunt'||q.ft?2:1;   // flat: the fine teeth two pixels, spaced to stay apart
       for (let t=step/2, k=0; t<len-1; t+=step, k++){ const sd=k%2?1:-1, x=Math.floor(a[0]+ux*t-uy*sd*1.5), y=Math.floor(a[1]+uy*t+ux*sd*1.5);
         for (let dy=0;dy<size;dy++) for (let dx=0;dx<size;dx++){ const i=at(x+dx,y+dy); if (i>=0 && on('CLAW')(i)) out[i]=M.CREAM.ramp[3]; } }
     }
     let best=-1; for (let i=0;i<W*H;i++) if (mt[i]==='CARA' && (best<0 || shv[i]>shv[best])) best=i;   // the wet glint, a plus
     if (best>=0){ const gl=light(PAL[pk].CARA.hi,0.5), x=best%W, y=(best/W)|0;
-      for (const [dx,dy] of [[0,0],[1,0],[-1,0],[0,1],[0,-1]]){ const i=at(x+dx,y+dy); if (i>=0 && mt[i]==='CARA') out[i]=gl; } }
+      for (const [dx,dy] of [[0,0],[1,0],[-1,0],[0,1],[0,-1]]){ const i=at(x+dx,y+dy); if (i>=0 && mt[i]==='CARA'){ out[i]=gl; q.glint.add(i); } } }
   }
-  function renderPlate(kind, scale){
+  function renderPlate(kind, scale, opts){
     if (KINDS.indexOf(kind)<0) return null;
-    const s=scale||1, o=Object.assign({ pose:'walk', frame:0, held:false, scale:s }, PLATE_VIEW[kind]);
+    const s=scale||1, o=Object.assign({ pose:'walk', frame:0, held:false, scale:s }, PLATE_VIEW[kind], opts && opts.flat!=null ? { flat:!!opts.flat } : {});
     FINE={ st:3, nr:3 };
     let geo; try { geo=(kind==='lobster'?lobster:crab)('walk', 0, s, { sway:0, plate:true }); } finally { FINE=null; }
     const B=K.camBasis({ dir:o.dir, elev:o.elev });                         // centred by its facets and plots
@@ -481,6 +504,6 @@
     const cell={ W:PW, H:PH, cx:Math.round(PW/2-(x0+x1)/2), cy:Math.round(PH/2-(y0+y1)/2), brush:2, post:plateMarks };
     return _paint(kind, geo, o, cell);
   }
-  root.Crustacean2 = { W, H, pivot:{x:PX,y:PY}, hpivot:HPIV, KINDS, POSES, MOTION, SIZES, KEYLINE_DEFAULT, KEY, WATER,
+  root.Crustacean2 = { W, H, pivot:{x:PX,y:PY}, hpivot:HPIV, KINDS, POSES, MOTION, SIZES, KEYLINE_DEFAULT, FLAT_TONES, KEY, WATER,
     defaultElev:DEFAULT_ELEV, render, hold, project, PW, PH, PLATE_VIEW, MARKS, renderPlate };
 })(typeof globalThis!=='undefined'?globalThis:window);

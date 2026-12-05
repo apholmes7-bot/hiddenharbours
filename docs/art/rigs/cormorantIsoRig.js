@@ -128,6 +128,14 @@
   const GAIN = 3.0, BIAS = 2.7, EDGE = 0.12;
   const LN = (()=>{ const v=[-0.42,0.72,0.52]; const m=Math.hypot(...v); return v.map(c=>c/m); })();
   const BAYER = [[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]].map(r=>r.map(v=>(v+0.5)/16));
+  // FLAT STEPPED TONES (owner ruling 2026-12-05: no dots of any kind, no dark outlines), the prop and catch rigs'
+  // mechanism: every facet lands on its NEARER ramp step (the ordered dither never fires), a patch of fewer than minPatch
+  // plumage pixels of one tone takes the plumage tone that walls it most, when other tones wall it on every side but the
+  // open air and at least minWall of them are plumage (a diagonal twin makes it a line, so it stays; the eyes and the legs,
+  // which are drawn marks, and the bare parts' tones are never touched or spread), the depth tint under
+  // the water lands in waterStep steps, and an {outline:true} ring is one ramp step darker than the surface it borders,
+  // never the near-black keyline. Tunables here; {flat:false} renders exactly as before.
+  const FLAT_TONES = { on:true, despecklePasses:2, minPatch:4, minWall:2, waterStep:0.14, rimStep:1 };
   const hex2rgb=(h)=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
   const rgb2hex=(r,g,b)=>'#'+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
   const light=(hex,f)=>{ const [r,g,b]=hex2rgb(hex); return rgb2hex(r+(255-r)*f, g+(255-g)*f, b+(255-b)*f); };
@@ -171,6 +179,7 @@
     for (const k of ['pitch','roll','z','hy','hp','na','nb','nk','tail','ta','legs']) if (opts[k]!=null) r[k]=opts[k];
     r.anim=anim; r.scale=opts.scale||1;
     r.outline = opts.outline===true || (opts.outline==null && KEYLINE_DEFAULT);
+    r.flat = opts.flat!=null ? !!opts.flat : FLAT_TONES.on;
     r.waterZ = opts.waterZ!==undefined ? opts.waterZ : (p.waterZ!==undefined ? p.waterZ : null);
     return r;
   }
@@ -287,7 +296,7 @@
   function _paint(r, o){
     const B=camBasis(o), {F,eyes}=facesOf(r);
     const zbuf=new Float32Array(W*H).fill(Infinity), col=new Array(W*H).fill(null);
-    const dep=new Float32Array(W*H), zw=new Float32Array(W*H);
+    const dep=new Float32Array(W*H), zw=new Float32Array(W*H), drawn=new Uint8Array(W*H);
     for (const f of F){
       const rv=f.v.map(([x,y,z])=>projVert(x,y,z,B));
       let n=normal(rv[0],rv[1],rv[2]), mat=f.mat;
@@ -304,7 +313,7 @@
         for (let t=0;t<=n;t++){ const u=t/n, x=Math.round(a.sx+(b.sx-a.sx)*u-0.5), y=Math.round(a.sy+(b.sy-a.sy)*u-0.5);
           if (x<0||x>=W||y<0||y>=H) continue; const i=y*W+x, d=a.d+(b.d-a.d)*u, deff=d-(f.db||0)-0.01;
           if (deff<zbuf[i]){ zbuf[i]=deff; dep[i]=d; zw[i]=a.zr+(b.zr-a.zr)*u;
-            const base=Math.floor(fidx), idx=base+((fidx-base)>BAYER[x&3][y&3]?1:0)+M.off; col[i]=M.ramp[Math.max(0,Math.min(4,idx))]; } } }
+            const base=Math.floor(fidx), idx=(r.flat ? Math.round(fidx) : base+((fidx-base)>BAYER[x&3][y&3]?1:0))+M.off; col[i]=M.ramp[Math.max(0,Math.min(4,idx))]; } } }
       function fillTri(a,b,c){
         const minX=Math.max(0,Math.floor(Math.min(a.sx,b.sx,c.sx))), maxX=Math.min(W-1,Math.ceil(Math.max(a.sx,b.sx,c.sx)));
         const minY=Math.max(0,Math.floor(Math.min(a.sy,b.sy,c.sy))), maxY=Math.min(H-1,Math.ceil(Math.max(a.sy,b.sy,c.sy)));
@@ -317,7 +326,7 @@
           const d=w0*a.d+w1*b.d+w2*c.d, deff=d-(f.db||0), i=y*W+x;
           if (deff<zbuf[i]){
             zbuf[i]=deff; dep[i]=d; zw[i]=w0*a.zr+w1*b.zr+w2*c.zr; filled++;
-            const base=Math.floor(fidx), idx=base+((fidx-base)>BAYER[x&3][y&3]?1:0)+M.off;
+            const base=Math.floor(fidx), idx=(r.flat ? Math.round(fidx) : base+((fidx-base)>BAYER[x&3][y&3]?1:0))+M.off;
             col[i]=M.ramp[Math.max(0,Math.min(4,idx))];
           }
         }
@@ -330,13 +339,13 @@
       function line(a,b){ const n=Math.max(1,Math.ceil(Math.hypot(b.sx-a.sx,b.sy-a.sy)));
         for (let t=0;t<=n;t++){ const u=t/n, x=Math.round(a.sx+(b.sx-a.sx)*u-0.5), y=Math.round(a.sy+(b.sy-a.sy)*u-0.5);
           if (x<0||x>=W||y<0||y>=H) continue; const i=y*W+x, d=a.d+(b.d-a.d)*u;
-          if (d-0.02<zbuf[i]){ zbuf[i]=d; dep[i]=d; zw[i]=a.zr+(b.zr-a.zr)*u; col[i]=MATS.leg.ramp[2]; } } }
+          if (d-0.02<zbuf[i]){ zbuf[i]=d; dep[i]=d; zw[i]=a.zr+(b.zr-a.zr)*u; col[i]=MATS.leg.ramp[2]; drawn[i]=1; } } }
     }
     const eyeC=MATS.eye.ramp[1];
     for (const e of eyes){
       const v=projVert(e[0],e[1],e[2],B), x=Math.round(v.sx-0.5), y=Math.round(v.sy-0.5);
       if (x<0||x>=W||y<0||y>=H) continue;
-      const i=y*W+x; if (v.d-0.03<zbuf[i] && col[i]){ col[i]=eyeC; dep[i]=v.d; }
+      const i=y*W+x; if (v.d-0.03<zbuf[i] && col[i]){ col[i]=eyeC; dep[i]=v.d; drawn[i]=1; }
     }
     const out=col.slice();
     for (let y=0;y<H;y++) for (let x=0;x<W;x++){
@@ -347,11 +356,13 @@
         if (Math.abs(dep[i]-dep[j])>EDGE){ const far=dep[i]>dep[j]?i:j, e=RINDEX[col[far]]; if (e && e.i>0) out[far]=e.r[Math.max(0,e.i-2)]; }
       }
     }
+    if (r.flat) flatDespeckle(out, drawn);
     if (r.outline) for (let y=0;y<H;y++) for (let x=0;x<W;x++){
       const i=y*W+x; if (out[i]) continue;
       for (const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
         const nx=x+dx, ny=y+dy; if (nx<0||nx>=W||ny<0||ny>=H) continue;
-        const j=ny*W+nx; if (col[j]){ out[i]=KEY; zw[i]=zw[j]; break; }
+        const j=ny*W+nx; if (col[j]){ const e=r.flat && RINDEX[out[j]];
+          out[i]=r.flat ? (e ? e.r[Math.max(0,e.i-FLAT_TONES.rimStep)] : out[j]) : KEY; zw[i]=zw[j]; break; }
       }
     }
     const rgba=new Uint8ClampedArray(W*H*4);
@@ -359,7 +370,8 @@
       const i=y*W+x, c=out[i]; if (!c){ rgba[i*4+3]=0; continue; }
       let [rr,gg,bb]=hex2rgb(c), a=255;
       if (r.waterZ!=null && zw[i]<r.waterZ-0.004){
-        const dz=r.waterZ-zw[i], mix=Math.min(0.72, 0.30+dz*0.9);
+        const dz=r.waterZ-zw[i], m0=Math.min(0.72, 0.30+dz*0.9), WS=FLAT_TONES.waterStep;
+        const mix=r.flat ? Math.min(0.72, 0.30+Math.round((m0-0.30)/WS)*WS) : m0;   // flat: the depth tint in steps
         rr=rr*(1-mix)+WRGB[0]*mix; gg=gg*(1-mix)+WRGB[1]*mix; bb=bb*(1-mix)+WRGB[2]*mix;
         a = dz>0.35 ? 115 : 160;
       }
@@ -368,6 +380,28 @@
     return rgba;
   }
 
+  const FEATURE = new Set(['gular','bill','leg','eye'].flatMap(m=>MATS[m].ramp));   // the bare parts: never a speck, never a wall's vote
+  function flatDespeckle(out, keep){
+    const N4=[[0,-1],[0,1],[-1,0],[1,0]], N8=[[-1,-1],[1,-1],[-1,1],[1,1]], at=(x,y)=>(x<0||x>=W||y<0||y>=H) ? -1 : y*W+x;
+    for (let pass=0; pass<FLAT_TONES.despecklePasses; pass++){ let changed=0; const seen=new Uint8Array(W*H);
+      for (let i0=0;i0<W*H;i0++){ const c=out[i0]; if (!c || seen[i0] || keep[i0] || FEATURE.has(c)) continue;
+        const patch=[i0]; seen[i0]=1;
+        for (let k=0;k<patch.length && patch.length<FLAT_TONES.minPatch;k++){ const x=patch[k]%W, y=(patch[k]/W)|0;
+          for (const [dx,dy] of N4){ const j=at(x+dx,y+dy); if (j>=0 && !seen[j] && !keep[j] && out[j]===c){ seen[j]=1; patch.push(j); } } }
+        if (patch.length>=FLAT_TONES.minPatch) continue;
+        const inP=new Set(patch), wall=[]; let walled=true, line=false;
+        for (const i of patch){ const x=i%W, y=(i/W)|0;
+          for (const [dx,dy] of N4){ const j=at(x+dx,y+dy); if (inP.has(j)) continue;
+            if (j<0 || !out[j]) continue; if (keep[j] || out[j]===c){ walled=false; break; } if (!FEATURE.has(out[j])) wall.push(out[j]); }
+          if (!walled) break;
+          for (const [dx,dy] of N8){ const j=at(x+dx,y+dy); if (j>=0 && !inP.has(j) && out[j]===c) line=true; } }
+        if (!walled || line || wall.length<FLAT_TONES.minWall) continue;
+        const cnt=new Map(); let best=wall[0], bn=0;
+        for (const w of wall){ const n=(cnt.get(w)||0)+1; cnt.set(w,n); if (n>bn){ bn=n; best=w; } }
+        for (const i of patch) out[i]=best; changed++; }
+      if (!changed) break; }
+    return out;
+  }
   function render(dir, opts){ return _paint(resolve(opts), Object.assign({},opts,{dir})); }
   function project(dir, p, elev){ const v=projVert(p[0],p[1],p[2],camBasis({dir, elev})); return { dx:v.sx-cx, dy:v.sy-cy }; }
   // screen offsets (px from the pivot) of the bill tip, head, wingtips, tail, feet for the resolved pose
@@ -431,6 +465,6 @@
     };
   }
 
-  root.CormorantIso = { W, H, pivot:{x:cx,y:cy}, KEY, WATER, KEYLINE_DEFAULT, BODY, ANIMS, AORDER, MOTION, POSE, GROUP, UNDER, MATS,
+  root.CormorantIso = { W, H, pivot:{x:cx,y:cy}, KEY, WATER, KEYLINE_DEFAULT, FLAT_TONES, BODY, ANIMS, AORDER, MOTION, POSE, GROUP, UNDER, MATS,
     defaultElev:DEFAULT_ELEV, resolve, render, anchors, project, sheetOrder, dirOf, gameplayGeometry };
 })(typeof globalThis!=='undefined'?globalThis:window);

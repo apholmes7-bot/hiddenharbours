@@ -317,5 +317,16 @@ namespace HiddenHarbours.Player
             CarryRefusal.NeedsBothHands => "That one needs both hands.",
             _ => null,
         };
+
+        /// <summary>
+        /// The line for a set-down. When the hands were FULL beside something loose
+        /// (<see cref="CarryRung.HandsFullBesideLooseThing"/>), the press set a held thing down instead of
+        /// picking the loose one up, and the line says so plainly rather than leaving the player to wonder
+        /// why the other thing stayed on the ground. Built on the press, never per frame.
+        /// </summary>
+        public static string SetDownLine(string what, bool handsWereFull)
+            => handsWereFull
+                ? $"Your hands are full, so you set the {what} down."
+                : $"You set the {what} down.";
     }
 }

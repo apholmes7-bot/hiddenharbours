@@ -500,3 +500,4 @@ MonoBehaviour:
   BucketTierId: tote
   BucketFill: brim
   BucketCatch: shell
+  FlatTones: 1

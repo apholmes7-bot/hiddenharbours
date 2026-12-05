@@ -108,8 +108,15 @@
   const PLATE_RINGS=[0.30,0.41,0.50,0.58,0.655,0.72,0.78,0.835,0.885,0.93,0.965], PLATE_CHECKS=[0.58,0.835];   // pass E
   const MARKS={ clam:['the growth lines close, crowding to the margin, two checks darker', 'the siphon out of the gape, ringed, dark at its tip', 'the beak fore of centre'] };
   const BAYER=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]].map(r=>r.map(v=>(v+0.5)/16));   // isoSolid.js'
-  function renderPlate(kind, scale){
+  // FLAT STEPPED TONES (owner ruling 2026-12-05: no dots of any kind): the plate's shell and siphon land on their NEARER
+  // ramp step (the ordered dither never fires) and a heap's odd darkened pixel is not drawn (the heap's shells, each
+  // one to three pixels, are the animals, not a texture). Items, handfuls and beds draw as before. {flat:false} on
+  // renderPlate / heap's o, or FLAT_TONES.on=false, renders exactly as before.
+  const FLAT_TONES={ on:true };
+  const flatOf=(o)=>o && o.flat!=null ? !!o.flat : FLAT_TONES.on;
+  function renderPlate(kind, scale, opts){
     if (kind!=='clam') return null;
+    const ft=flatOf(opts);
     const k=32*(scale||1), Z=SIZES.clam, sp=PLATE_SIPHON, AFT=0.28, BEAK=-0.1;
     const rx=Z.len/2*k, ry=Z.wid/2*k, cx=PW/2-sp.out*k/2, cy=PH/2;
     const RINGS=[]; for (const R of PLATE_RINGS) if (!RINGS.length || (R-RINGS[RINGS.length-1])*2*ry>=3) RINGS.push(R);
@@ -121,7 +128,7 @@
     for (let y=0;y<PH;y++) for (let x=0;x<PW;x++){ const px=x+0.5, py=y+0.5, i=y*PW+x;
       if (!inShell(px,py)) continue; shell[i]=1; tg[i]=gauge(px,py);
       const [u,v]=nv(px,py), pos=2.2-1.6*(0.55*u+0.75*v)-(u*u+v*v), b=Math.floor(pos);
-      lo[i]=Math.max(1,Math.min(3,b)); kk[i]=Math.max(1,Math.min(4,b+((pos-b)>BAYER[x&3][y&3]?1:0))); }
+      lo[i]=Math.max(1,Math.min(3,b)); kk[i]=Math.max(1,Math.min(4,ft ? Math.round(pos) : b+((pos-b)>BAYER[x&3][y&3]?1:0))); }
     // a growth line: the first pixel at or past a ring with a neighbour inside it, a step under its tone
     for (let y=0;y<PH;y++) for (let x=0;x<PW;x++){ const i=y*PW+x; if (!shell[i]) continue;
       for (const R of RINGS){ if (tg[i]<R) continue;
@@ -132,7 +139,7 @@
       const f=Math.max(0,(px-xe)/(xb-xe)), r=(sp.base+(sp.tip-sp.base)*f)/2*k, w=(py-cy)/r;
       if (Math.abs(w)>1) continue;
       const pos=1.5-1.1*w, b=Math.floor(pos);
-      let kv=Math.max(0,Math.min(2,b+((pos-b)>BAYER[x&3][y&3]?1:0)));
+      let kv=Math.max(0,Math.min(2,ft ? Math.round(pos) : b+((pos-b)>BAYER[x&3][y&3]?1:0)));
       if ((px>xe && Math.floor((px-xe)/(sp.ring*k))!==Math.floor((px-1-xe)/(sp.ring*k))) || px+Math.max(1,(xb-xe)/20)>xb) kv=Math.max(0,kv-1);
       kk[i]=kv; }
     const out=new Uint8ClampedArray(N*4);
@@ -188,7 +195,7 @@
   function spurt(hole, t){ const l=((t+hole.phase)%hole.period); if (l>hole.dur) return null; const u=l/hole.dur; return { rise:Math.sin(Math.PI*u), u }; }
   // heaped shells clipped to mask(x,y) (px, cell coords); dome(x,y) -> -1..1 lifts/darkens a step
   function heap(kind, w, h, seed, mask, o){
-    o=o||{}; kind=KINDS.indexOf(kind)>=0?kind:'mussel';
+    o=o||{}; kind=KINDS.indexOf(kind)>=0?kind:'mussel'; const ft=flatOf(o);
     const b=new Buf(w,h), rng=mulberry((seed||9)*1299709), per=TINY[kind]?1.5:0.6, n=Math.round(w*h*per);
     for (let i=0;i<n;i++){ const x=rng()*w, y=rng()*h; if (mask && !mask(x,y)) continue; place(b, kind, x, y, Math.floor(rng()*4)); }
     for (let y=0;y<h;y++) for (let x=0;x<w;x++){ const j=y*w+x;
@@ -196,10 +203,10 @@
       if (b.k[j]<0){ if (mask){ b.k[j]=1; b.kind[j]=kind; } else continue; }
       let k=b.k[j]; const dl=o.dome?o.dome(x,y):0;
       if (k<4) k=Math.max(0,Math.min(3, k+(dl>0.35?1 : dl<-0.35?-1 : 0)));
-      if (k<4 && rng()<0.07) k=0;
+      if (k<4 && rng()<0.07 && !ft) k=0;                             // flat: the draw is still made, so the rest is as before
       b.k[j]=k; }
     return toRGBA(b);
   }
-  root.Shellfish2 = { KINDS, SIZES, PAL, TINY, IW, IH, ipivot:{x:4,y:6}, hpivot:{x:4,y:4}, VARIANTS,
+  root.Shellfish2 = { KINDS, SIZES, PAL, TINY, IW, IH, ipivot:{x:4,y:6}, hpivot:{x:4,y:4}, VARIANTS, FLAT_TONES,
     renderItem, renderHandful, bed, holes, spurt, heap, mulberry, PW, PH, PLATE_SIPHON, MARKS, renderPlate };
 })(typeof globalThis!=='undefined'?globalThis:window);
