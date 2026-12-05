@@ -1,0 +1,325 @@
+{
+ "schema": "nmc-building-art@1",
+ "building": "NmcHouse_HipBungalow",
+ "kit": "nmc-wholesale-homes-kit (base 1.0.0, wholesalers 1.0.0, shop goods 1.0.0, houses 1.0.0) through nmc-fish-plant-kit 1.0.0",
+ "piece": "saleHouseBungalow",
+ "id": "structure.nmc_sale_house_bungalow",
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "nightSky": {
+  "time": 22.5,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "shadowMaps": {
+  "aoRes": 96,
+  "sunRes": 128
+ },
+ "ppu": 32,
+ "dir": 4,
+ "centreWorld": null,
+ "footprintMetres": {
+  "eastWest": 11.5,
+  "northSouth": 7.5
+ },
+ "seller": null,
+ "home": null,
+ "structure": "structure.nmc_sale_house_bungalow",
+ "shell": null,
+ "frame": "local x = -(world east offset), local y = -(world north offset); 1 m north draws sin 40 = 0.643 units up the screen",
+ "sortPivotYOffsetUnits": -2.41,
+ "sortNote": "YSortSprite.SortPivotYOffset on the Shell: the front (south) wall’s foot, as the greybox shell sorts",
+ "sprites": {
+  "exterior": {
+   "file": "NmcHouse_HipBungalow_exterior.png",
+   "sprite": "NmcHouse_HipBungalow_exterior",
+   "w": 422,
+   "h": 343,
+   "pivotPx": [
+    197,
+    232
+   ],
+   "pivotUnity": [
+    0.467,
+    0.324
+   ],
+   "worldUnits": [
+    13.188,
+    10.719
+   ],
+   "doorPx": [
+    193.8,
+    350.3
+   ],
+   "words": [],
+   "lightsPx": [
+    {
+     "id": "lamp.door",
+     "atPx": [
+      216.2,
+      256.4
+     ]
+    }
+   ]
+  },
+  "night": {
+   "file": "NmcHouse_HipBungalow_night.png",
+   "sprite": "NmcHouse_HipBungalow_night",
+   "w": 422,
+   "h": 343,
+   "pivotPx": [
+    197,
+    232
+   ],
+   "pivotUnity": [
+    0.467,
+    0.324
+   ],
+   "worldUnits": [
+    13.188,
+    10.719
+   ],
+   "litPixels": 4547,
+   "panes": 6,
+   "steps": {
+    "edge": 830,
+    "mid": 1680,
+    "centre": 2037
+   },
+   "warmRamp": [
+    {
+     "step": "edge",
+     "hex": "#c88b3d"
+    },
+    {
+     "step": "mid",
+     "hex": "#e6b35a"
+    },
+    {
+     "step": "centre",
+     "hex": "#f6d68b"
+    }
+   ],
+   "note": "warm window glass only, in two or three flat steps: over the exterior from sunset to sunrise while the place is open or lived in. No lamp, sign light or light pool is painted: the game lights each lamp in lamps[]"
+  },
+  "cutawayBare": {
+   "file": "NmcHouse_HipBungalow_cutawayBare.png",
+   "sprite": "NmcHouse_HipBungalow_cutawayBare",
+   "w": 376,
+   "h": 200,
+   "pivotPx": [
+    188,
+    119
+   ],
+   "pivotUnity": [
+    0.5,
+    0.405
+   ],
+   "note": "floors and cut walls only: use it instead of the cutaway when the rooms are furnished with fixture sprites (RoomFixturePlan)"
+  },
+  "cutaway": {
+   "file": "NmcHouse_HipBungalow_cutaway.png",
+   "sprite": "NmcHouse_HipBungalow_cutaway",
+   "w": 376,
+   "h": 215,
+   "pivotPx": [
+    188,
+    134
+   ],
+   "pivotUnity": [
+    0.5,
+    0.377
+   ],
+   "worldUnits": [
+    11.75,
+    6.719
+   ],
+   "doorPx": [
+    184.8,
+    252.3
+   ]
+  }
+ },
+ "lettering": [],
+ "cleaned": {
+  "exterior": {
+   "specks": 0,
+   "smallPieces": 610,
+   "lonePixels": 0
+  },
+  "cutawayBare": {
+   "specks": 0,
+   "smallPieces": 100,
+   "lonePixels": 0
+  },
+  "cutaway": {
+   "specks": 0,
+   "smallPieces": 104,
+   "lonePixels": 0
+  }
+ },
+ "era": "mid",
+ "eraNote": "a 1950s-60s hip-roof bungalow with a TV aerial: a house, so no sign; its porch lamp is incandescent, as a house of that age has",
+ "litSigns": [],
+ "lamps": [
+  {
+   "id": "lamp.door",
+   "kind": "incandescent",
+   "colour": "#ffd59a",
+   "fixture": "porch lamp",
+   "localMetres": [
+    -0.6,
+    3.89,
+    2.27
+   ],
+   "px": [
+    216.2,
+    256.4
+   ],
+   "light": {
+    "from": [
+     -0.6,
+     4.05,
+     2.05
+    ],
+    "colour": "#ffd59a",
+    "intensity": 1,
+    "radiusMetres": 1.8
+   }
+  }
+ ],
+ "rooms": [
+  {
+   "id": "living",
+   "kind": "living",
+   "name": "Living room",
+   "local": {
+    "x": [
+     0.8,
+     5.75
+    ],
+    "y": [
+     -0.6,
+     3.75
+    ]
+   }
+  },
+  {
+   "id": "hall",
+   "kind": "hall",
+   "name": "Hall",
+   "local": {
+    "x": [
+     -0.6,
+     0.8
+    ],
+    "y": [
+     -0.6,
+     3.75
+    ]
+   }
+  },
+  {
+   "id": "bedroom1",
+   "kind": "bedroom",
+   "name": "Bedroom",
+   "local": {
+    "x": [
+     -3.4,
+     -0.6
+    ],
+    "y": [
+     -0.6,
+     3.75
+    ]
+   }
+  },
+  {
+   "id": "bedroom2",
+   "kind": "bedroom",
+   "name": "Small bedroom",
+   "local": {
+    "x": [
+     -5.75,
+     -3.4
+    ],
+    "y": [
+     -0.6,
+     3.75
+    ]
+   }
+  },
+  {
+   "id": "kitchen",
+   "kind": "kitchen",
+   "name": "Kitchen",
+   "local": {
+    "x": [
+     0.8,
+     5.75
+    ],
+    "y": [
+     -3.75,
+     -0.6
+    ]
+   }
+  },
+  {
+   "id": "bath",
+   "kind": "bath",
+   "name": "Bathroom",
+   "local": {
+    "x": [
+     -1.8,
+     0.8
+    ],
+    "y": [
+     -3.75,
+     -0.6
+    ]
+   }
+  },
+  {
+   "id": "utility",
+   "kind": "utility",
+   "name": "Utility room",
+   "local": {
+    "x": [
+     -5.75,
+     -1.8
+    ],
+    "y": [
+     -3.75,
+     -0.6
+    ]
+   }
+  }
+ ],
+ "door": {
+  "wall": "S",
+  "note": "placed by the key scene: the door anchor is local, see anchors"
+ },
+ "anchors": {
+  "door": [
+   0.1,
+   5.75,
+   0
+  ],
+  "threshold": [
+   0.1,
+   3.75,
+   0.45
+  ],
+  "laneDoor": null,
+  "backDoor": [
+   -3,
+   -4.75,
+   0
+  ],
+  "loading": null,
+  "note": "plan e east, n north; local X = -e, Y = -n; the pivot is the body's plan centre at ground level"
+ }
+}

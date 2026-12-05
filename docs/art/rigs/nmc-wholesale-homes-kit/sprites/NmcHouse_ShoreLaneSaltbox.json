@@ -1,0 +1,325 @@
+{
+ "schema": "nmc-building-art@1",
+ "building": "NmcHouse_ShoreLaneSaltbox",
+ "kit": "nmc-wholesale-homes-kit (base 1.0.0, wholesalers 1.0.0, shop goods 1.0.0, houses 1.0.0) through nmc-fish-plant-kit 1.0.0",
+ "piece": "saleHouseSaltbox",
+ "id": "structure.nmc_shore_lane_6",
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "nightSky": {
+  "time": 22.5,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "shadowMaps": {
+  "aoRes": 96,
+  "sunRes": 128
+ },
+ "ppu": 32,
+ "dir": 4,
+ "centreWorld": null,
+ "footprintMetres": {
+  "eastWest": 7.2,
+  "northSouth": 10
+ },
+ "seller": null,
+ "home": "home.nmc_shore_lane_saltbox",
+ "structure": "structure.nmc_shore_lane_6",
+ "shell": null,
+ "frame": "local x = -(world east offset), local y = -(world north offset); 1 m north draws sin 40 = 0.643 units up the screen",
+ "sortPivotYOffsetUnits": -3.214,
+ "sortNote": "YSortSprite.SortPivotYOffset on the Shell: the front (south) wall’s foot, as the greybox shell sorts",
+ "sprites": {
+  "exterior": {
+   "file": "NmcHouse_ShoreLaneSaltbox_exterior.png",
+   "sprite": "NmcHouse_ShoreLaneSaltbox_exterior",
+   "w": 371,
+   "h": 494,
+   "pivotPx": [
+    242,
+    317
+   ],
+   "pivotUnity": [
+    0.652,
+    0.358
+   ],
+   "worldUnits": [
+    11.594,
+    15.438
+   ],
+   "doorPx": [
+    230.8,
+    485.7
+   ],
+   "words": [],
+   "lightsPx": [
+    {
+     "id": "lamp.deck",
+     "atPx": [
+      256.4,
+      365.9
+     ]
+    }
+   ]
+  },
+  "night": {
+   "file": "NmcHouse_ShoreLaneSaltbox_night.png",
+   "sprite": "NmcHouse_ShoreLaneSaltbox_night",
+   "w": 371,
+   "h": 494,
+   "pivotPx": [
+    242,
+    317
+   ],
+   "pivotUnity": [
+    0.652,
+    0.358
+   ],
+   "worldUnits": [
+    11.594,
+    15.438
+   ],
+   "litPixels": 5139,
+   "panes": 10,
+   "steps": {
+    "edge": 947,
+    "mid": 1718,
+    "centre": 2474
+   },
+   "warmRamp": [
+    {
+     "step": "edge",
+     "hex": "#c88b3d"
+    },
+    {
+     "step": "mid",
+     "hex": "#e6b35a"
+    },
+    {
+     "step": "centre",
+     "hex": "#f6d68b"
+    }
+   ],
+   "note": "warm window glass only, in two or three flat steps: over the exterior from sunset to sunrise while the place is open or lived in. No lamp, sign light or light pool is painted: the game lights each lamp in lamps[]"
+  },
+  "cutawayBare": {
+   "file": "NmcHouse_ShoreLaneSaltbox_cutawayBare.png",
+   "sprite": "NmcHouse_ShoreLaneSaltbox_cutawayBare",
+   "w": 353,
+   "h": 252,
+   "pivotPx": [
+    234,
+    146
+   ],
+   "pivotUnity": [
+    0.663,
+    0.421
+   ],
+   "note": "floors and cut walls only: use it instead of the cutaway when the rooms are furnished with fixture sprites (RoomFixturePlan)"
+  },
+  "cutaway": {
+   "file": "NmcHouse_ShoreLaneSaltbox_cutaway.png",
+   "sprite": "NmcHouse_ShoreLaneSaltbox_cutaway",
+   "w": 353,
+   "h": 262,
+   "pivotPx": [
+    234,
+    155
+   ],
+   "pivotUnity": [
+    0.663,
+    0.408
+   ],
+   "worldUnits": [
+    11.031,
+    8.188
+   ],
+   "doorPx": [
+    222.8,
+    323.7
+   ]
+  }
+ },
+ "lettering": [],
+ "cleaned": {
+  "exterior": {
+   "specks": 382,
+   "smallPieces": 1029,
+   "lonePixels": 0
+  },
+  "cutawayBare": {
+   "specks": 0,
+   "smallPieces": 364,
+   "lonePixels": 0
+  },
+  "cutaway": {
+   "specks": 1,
+   "smallPieces": 370,
+   "lonePixels": 0
+  }
+ },
+ "era": "rustic",
+ "eraNote": "an old shingled fisherman’s saltbox: one warm porch lamp by the deck door",
+ "litSigns": [],
+ "lamps": [
+  {
+   "id": "lamp.deck",
+   "kind": "incandescent",
+   "colour": "#ffd59a",
+   "fixture": "porch lamp",
+   "localMetres": [
+    -0.45,
+    5.14,
+    2.32
+   ],
+   "px": [
+    256.4,
+    365.9
+   ],
+   "light": {
+    "from": [
+     -0.45,
+     5.3,
+     2.1
+    ],
+    "colour": "#ffd59a",
+    "intensity": 1,
+    "radiusMetres": 1.8
+   }
+  }
+ ],
+ "rooms": [
+  {
+   "id": "living",
+   "kind": "living",
+   "name": "Living room",
+   "local": {
+    "x": [
+     -0.6,
+     3.6
+    ],
+    "y": [
+     0.8,
+     5
+    ]
+   }
+  },
+  {
+   "id": "kitchen",
+   "kind": "kitchen",
+   "name": "Kitchen",
+   "local": {
+    "x": [
+     -3.6,
+     -0.6
+    ],
+    "y": [
+     -0.6,
+     5
+    ]
+   }
+  },
+  {
+   "id": "bedroom",
+   "kind": "bedroom",
+   "name": "Bedroom",
+   "local": {
+    "x": [
+     0.6,
+     3.6
+    ],
+    "y": [
+     -2.6,
+     0.8
+    ]
+   }
+  },
+  {
+   "id": "stair",
+   "kind": "stair",
+   "name": "Stair",
+   "local": {
+    "x": [
+     -0.6,
+     0.6
+    ],
+    "y": [
+     -2.6,
+     0.8
+    ]
+   }
+  },
+  {
+   "id": "bath",
+   "kind": "bath",
+   "name": "Bathroom",
+   "local": {
+    "x": [
+     -3.6,
+     -0.6
+    ],
+    "y": [
+     -2.6,
+     -0.6
+    ]
+   }
+  },
+  {
+   "id": "mudroom",
+   "kind": "mudroom",
+   "name": "Mudroom",
+   "local": {
+    "x": [
+     -3.6,
+     3.6
+    ],
+    "y": [
+     -5,
+     -2.6
+    ]
+   }
+  },
+  {
+   "id": "gearShed",
+   "kind": "shed",
+   "name": "Gear shed",
+   "local": {
+    "x": [
+     3.6,
+     7.2
+    ],
+    "y": [
+     -1.2,
+     4
+    ]
+   }
+  }
+ ],
+ "door": {
+  "wall": "S (deck); N (lane)",
+  "note": "placed by the key scene: the door anchor is local, see anchors"
+ },
+ "anchors": {
+  "door": [
+   0.35,
+   8.2,
+   0
+  ],
+  "threshold": [
+   0.35,
+   5,
+   0.5
+  ],
+  "laneDoor": [
+   0,
+   -6,
+   0
+  ],
+  "backDoor": null,
+  "loading": null,
+  "note": "plan e east, n north; local X = -e, Y = -n; the pivot is the body's plan centre at ground level. The lane door is on the north wall (hidden at dir 4); the deck door faces the camera."
+ }
+}
