@@ -118,8 +118,13 @@ routines will ask about; "playable now" means the game already has the loop, for
 
 - **Playable now:** nothing new on screen. The rules, the roles and the per-hull records exist and are
   tested; nothing in a scene asks them yet.
-- **Contract only:** `GameServices.Crew` (the roster) works in memory, but nothing puts the player on it
-  and nothing registers a voyage catalog at runtime, so today it answers "unknown hull" for every boat.
+- **Contract only:** `GameServices.Crew` (the roster) works in memory. Since deckhand slice S2 the Boats
+  module registers a live voyage catalog (`BoatVoyageRegistration`, from
+  `Data/Resources/Boats/BoatVoyageLibrary.asset`): the player's fleet hulls and every moored boat join it as
+  they wake, so the roster knows those hulls and a boat owner's id names a hull. A hull the game has not met
+  is still "unknown hull". `GameServices.CrewAboard` signs the player on to a skipper's boat as
+  `role.deckhand` (the role and the share terms are in `Data/Resources/Crew/HandShare.asset`); nothing in a
+  scene calls it yet, and nothing is saved.
 
 ## Next slices
 

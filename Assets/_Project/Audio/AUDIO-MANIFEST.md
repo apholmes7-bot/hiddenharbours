@@ -39,7 +39,7 @@ The bus plays the clip set's **`Songs`** in order: each song plays through once,
 **`SongGapSeconds`** of silence (a tunable on the set, rule 6; 4 s on `AudioClipSet.asset`), then the
 next, wrapping after the last. No shuffle. `MusicCycle` decides and the director plays, on unscaled time,
 so a pause never stretches the gap; a song counts as ended only once it has been heard playing. The bus
-still ducks under cues, and `_catchSting` / `_homeWarmth` keep their held slots on the SFX bus.
+still ducks under cues. `_catchSting` (filled, A major) and `_homeWarmth` (still held) play on the SFX bus.
 
 The public set ships **no songs**, so a fresh clone, CI and every lane box hear the bus silent, exactly as
 before it was wired. Songs arrive with the private sound pack, which imports them as **streaming Vorbis**
@@ -90,7 +90,7 @@ idles when moored and revs underway.
 | `_outboardEngine` | `Ambient/outboard_engine.wav` | yes | Ambience | looping outboard-engine bed — **aboard an engine boat (the punt and up)**; pitch + volume rise with speed over ground | **real** — LICENSES.md row 3 |
 | `_windTell`   | `Ambient/wind_tell.wav`     | yes | Ambience | **the SACRED rising-wind tell** — loudness driven by wind strength, audible *before* trouble (P1) | **real** — LICENSES.md row 4 |
 | `_foghorn`   | `SFX/foghorn.wav` | no | Ambience | one distant horn on each 90-second **game-clock** boundary while `EnvironmentSample.Visibility < 0.35` (0 = thick fog); no wall-time or RNG | **real** — LICENSES.md row 23 |
-| `_catchSting` | — | no  | SFX | bright sting on `FishCaught` | `ProceduralAudio.CatchSting` — **slot held**: musical, waits for the score (foley guide §9) |
+| `_catchSting` | `SFX/catch_sting.wav` | no  | SFX | warm plucked strum on `FishCaught` ("a catch entered a hold"): at sea that is the landing frame, with `_landingHit` and `_landedFlourish`; on foot the fish lands in the hand and the sting waits until it goes into the bucket; a clam on the pail path, and every trap/pot haul. Played at `CatchStingGain` (0.7) of the bus, at most once per `CatchStingMinGapSeconds` (0.25 s) so a haul gets one sting | **real** — LICENSES.md row 24 (original, the owner's pick of five) |
 | `_homeWarmth` | — | no  | SFX | "made it home" warmth on `CatchSold` / coming ashore | `ProceduralAudio.HomeWarmth` — **slot held**, as above |
 | `_landingHit` | `SFX/landing_hit.wav` | no  | SFX | **the landing frame** — `JuiceMomentCue(Landing)`, the frame the fish leaves the water (with the hit-stop and the splash; juice charter §4.1/§4.5) | **real** — LICENSES.md row 18. A low thump under `_landedFlourish`, which fires on the same frame: two registers, one hit |
 | `_saleChime`  | `SFX/sale_chime.wav`  | no  | SFX | **the sale's reward beat** on `CatchSold` (with the coins flying in the notebook; §4.2) | **real** — LICENSES.md row 19. Coins changing hands: **foley**, not a musical sting, so it does not pre-empt the score's key the way `_catchSting` would |

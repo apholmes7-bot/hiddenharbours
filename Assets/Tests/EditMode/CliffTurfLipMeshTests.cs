@@ -111,5 +111,88 @@ namespace HiddenHarbours.Tests
                     "a cut strip keeps its texel size: v stops where the metres stop");
             }
         }
+        static CliffWallSample[] SlantWall(int n, Vector2 step, Vector2 toeOffset, float drop)
+        {
+            var s = new CliffWallSample[n];
+            for (int i = 0; i < n; i++)
+            {
+                Vector2 brow = new Vector2(0.37f, 0.11f) + step * i;
+                s[i] = new CliffWallSample(brow, brow + toeOffset, drop);
+            }
+            return s;
+        }
+
+        static void AssertOnTheTexelGrid(CliffWallMeshData m, string what)
+        {
+            Assert.Greater(m.Verts.Length, 0, what + ": nothing drawn");
+            Assert.AreEqual(m.Verts.Length / 4 * 6, m.Tris.Length, what + ": quads");
+            foreach (Vector3 v in m.Verts)
+            {
+                Assert.AreEqual(Mathf.Round(v.x * 32f), v.x * 32f, 1e-3f, what + ": a corner off the texel grid in x");
+                Assert.AreEqual(Mathf.Round(v.y * 32f), v.y * 32f, 1e-3f, what + ": a corner off the texel grid in y");
+            }
+        }
+
+        [Test]
+        public void OnAWallLaidOnTheScreenGrid_TheLipStandsInColumns_ItsTexelsNeverSheared()
+        {
+            var strip = new Vector2Int(2048, 96);
+            const int lineRow = 10;
+            float inland = lineRow / 32f, face = (strip.y - lineRow) / 32f;
+            // A brow slanting up the screen at a third, its face drawn down: the old lip sheared every texel.
+            CliffWallColumns slant = CliffWallSurface.Unsliced(SlantWall(24, new Vector2(0.5f, 0.17f), new Vector2(0f, -4f), 6f));
+            CliffWallMeshData m = CliffWallSurface.TurfLipMesh(slant, StripS, inland, face, 0f, 12f, (u, t) => 0f, 1f,
+                                                               Vector3.zero, columned: true, stripTexels: strip, lineRow: lineRow);
+            AssertOnTheTexelGrid(m, "down the screen");
+            int columns = 0;
+            for (int q = 0; q < m.Verts.Length; q += 4)
+            {
+                Assert.AreEqual(m.Verts[q].y, m.Verts[q + 1].y, 1e-6f, "a quad's top is level: no shear");
+                Assert.AreEqual(m.Verts[q].x, m.Verts[q + 3].x, 1e-6f, "a quad's side is upright: no shear");
+                float wide = (m.Verts[q + 1].x - m.Verts[q].x) * 32f, tall = (m.Verts[q].y - m.Verts[q + 3].y) * 32f;
+                Assert.AreEqual(strip.y, tall, 1e-3f, "a quad hangs the whole strip where the face is tall enough");
+                Assert.AreEqual(wide / strip.x, m.Uvs[q + 1].x - m.Uvs[q].x, 1e-5f, "a strip texel is a ground texel across");
+                Assert.AreEqual(1f, m.Uvs[q].y); Assert.AreEqual(0f, m.Uvs[q + 3].y, 1e-6f);
+                columns += Mathf.RoundToInt(wide);
+            }
+            Assert.AreEqual(Mathf.RoundToInt(23 * 0.5f * 32f), columns, 1, "every texel column along the brow once");
+
+            // A wall whose face is drawn sideways keeps the strip along its brow: turned a quarter round, its level
+            // soil and rock would stand as upright stripes.
+            CliffWallColumns east = CliffWallSurface.Unsliced(SlantWall(24, new Vector2(0.13f, -0.5f), new Vector2(3.5f, 0f), 0.5f));
+            CliffWallMeshData e = CliffWallSurface.TurfLipMesh(east, StripS, inland, face, 0f, 12f, (u, t) => 0f, 1f,
+                                                               Vector3.zero, columned: true, stripTexels: strip, lineRow: lineRow);
+            Assert.AreEqual(24 * 2, e.Verts.Length, "a wall drawn sideways keeps the rigid strip");
+            Assert.IsTrue(CliffWallSurface.ColumnsSuit(new[] { Vector2.down, Vector2.down, Vector2.right }, 0.5f));
+            Assert.IsFalse(CliffWallSurface.ColumnsSuit(new[] { Vector2.right, Vector2.right, Vector2.right, Vector2.down }, 0.5f));
+        }
+
+        [Test]
+        public void ColumnsOnAShortFace_CutTheStrip_AndOffTheScreenGridTheLipIsLaidAsItWas()
+        {
+            var strip = new Vector2Int(2048, 96);
+            const int lineRow = 10;
+            float inland = lineRow / 32f, face = (strip.y - lineRow) / 32f;
+            CliffWallColumns columns = CliffWallSurface.Unsliced(Wall(8, 0.5f));
+            CliffWallMeshData m = CliffWallSurface.TurfLipMesh(columns, StripS, inland, face, 0f, 12f, (u, t) => 0f, 1f,
+                                                               Vector3.zero, columned: true, stripTexels: strip, lineRow: lineRow);
+            AssertOnTheTexelGrid(m, "short face");
+            for (int q = 0; q < m.Verts.Length; q += 4)
+            {
+                float tall = (m.Verts[q].y - m.Verts[q + 3].y) * 32f;
+                Assert.Less(tall, strip.y - 8, "the face is short: the strip must be too");
+                Assert.AreEqual(tall / strip.y, 1f - m.Uvs[q + 3].y, 1e-5f, "a cut strip keeps its texel size");
+            }
+            CliffWallMeshData rigid = CliffWallSurface.TurfLipMesh(columns, StripS, inland, face, 0f, 12f, (u, t) => 0f, 1f, Vector3.zero);
+            Assert.AreEqual(8 * 2, rigid.Verts.Length, "unasked, the lip is the rigid strip it always was");
+        }
+
+        [Test]
+        public void StPeters_LaysItsScreenGridWallLipsInColumns()
+        {
+            CliffFaceMixDef mix = CliffFaceMixDef.ForScene("StPeters");
+            Assert.IsNotNull(mix);
+            Assert.IsTrue(mix.ColumnTurfLips, "a wall on the screen grid hangs its lip in columns (no mixels)");
+        }
     }
 }

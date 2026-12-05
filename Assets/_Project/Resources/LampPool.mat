@@ -24,7 +24,9 @@ Material:
     serializedVersion: 3
     m_TexEnvs: []
     m_Ints: []
-    m_Floats: []
+    m_Floats:
+    - _PoolMaskComp: 6
+    - _PoolMaskStencil: 128
     m_Colors:
     - _PoolColor: {r: 1, g: 0.88, b: 0.62, a: 1}
     - _PoolLamp: {r: 0, g: 0, b: 2.5, a: 3.6}

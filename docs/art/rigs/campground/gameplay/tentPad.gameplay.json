@@ -1,0 +1,609 @@
+{
+ "schema": "hidden-harbours/nmc-key-scene-piece@1",
+ "generatedBy": "campground/bake.cjs",
+ "kind": "tentPad",
+ "scene": "keyscene.nmc_campground",
+ "units": "plan metres about the piece’s origin, e east, n north, z up, in its own unturned frame (dir 4, the show face south)",
+ "variants": [
+  {
+   "sprite": "NmcCamp_tentPad_d4_c4e38e12",
+   "dir": 4,
+   "options": {
+    "w": 5,
+    "d": 4,
+    "g": [
+     -0.08,
+     -0.08,
+     -0.08,
+     -0.08
+    ]
+   },
+   "foot": [
+    -2.5,
+    2.5,
+    -2,
+    2
+   ],
+   "walk": "over",
+   "collider": null,
+   "sortN": 2,
+   "lights": [],
+   "anchors": {
+    "tent": [
+     0,
+     0,
+     0
+    ]
+   },
+   "ground": {
+    "order": "SW, SE, NE, NW",
+    "below": [
+     -0.08,
+     -0.08,
+     -0.08,
+     -0.08
+    ]
+   }
+  },
+  {
+   "sprite": "NmcCamp_tentPad_d4_7941d5cd",
+   "dir": 4,
+   "options": {
+    "w": 4,
+    "d": 4,
+    "g": [
+     -0.08,
+     -0.08,
+     -0.08,
+     -0.08
+    ]
+   },
+   "foot": [
+    -2,
+    2,
+    -2,
+    2
+   ],
+   "walk": "over",
+   "collider": null,
+   "sortN": 2,
+   "lights": [],
+   "anchors": {
+    "tent": [
+     0,
+     0,
+     0
+    ]
+   },
+   "ground": {
+    "order": "SW, SE, NE, NW",
+    "below": [
+     -0.08,
+     -0.08,
+     -0.08,
+     -0.08
+    ]
+   }
+  },
+  {
+   "sprite": "NmcCamp_tentPad_d4_c4aa698c",
+   "dir": 4,
+   "options": {
+    "w": 3.5,
+    "d": 4,
+    "g": [
+     -0.08,
+     -0.08,
+     -0.08,
+     -0.08
+    ]
+   },
+   "foot": [
+    -1.75,
+    1.75,
+    -2,
+    2
+   ],
+   "walk": "over",
+   "collider": null,
+   "sortN": 2,
+   "lights": [],
+   "anchors": {
+    "tent": [
+     0,
+     0,
+     0
+    ]
+   },
+   "ground": {
+    "order": "SW, SE, NE, NW",
+    "below": [
+     -0.08,
+     -0.08,
+     -0.08,
+     -0.08
+    ]
+   }
+  },
+  {
+   "sprite": "NmcCamp_tentPad_d4_610c15d6",
+   "dir": 4,
+   "options": {
+    "w": 3.5,
+    "d": 3.5,
+    "g": [
+     -0.08,
+     -0.08,
+     -0.08,
+     -0.08
+    ]
+   },
+   "foot": [
+    -1.75,
+    1.75,
+    -1.75,
+    1.75
+   ],
+   "walk": "over",
+   "collider": null,
+   "sortN": 1.75,
+   "lights": [],
+   "anchors": {
+    "tent": [
+     0,
+     0,
+     0
+    ]
+   },
+   "ground": {
+    "order": "SW, SE, NE, NW",
+    "below": [
+     -0.08,
+     -0.08,
+     -0.08,
+     -0.08
+    ]
+   }
+  },
+  {
+   "sprite": "NmcCamp_tentPad_d4_3c2ed301",
+   "dir": 4,
+   "options": {
+    "w": 3.5,
+    "d": 4,
+    "g": [
+     -0.18,
+     -0.18,
+     -0.08,
+     -0.08
+    ]
+   },
+   "foot": [
+    -1.75,
+    1.75,
+    -2,
+    2
+   ],
+   "walk": "over",
+   "collider": null,
+   "sortN": 2,
+   "lights": [],
+   "anchors": {
+    "tent": [
+     0,
+     0,
+     0
+    ]
+   },
+   "ground": {
+    "order": "SW, SE, NE, NW",
+    "below": [
+     -0.18,
+     -0.18,
+     -0.08,
+     -0.08
+    ]
+   }
+  },
+  {
+   "sprite": "NmcCamp_tentPad_d4_08440634",
+   "dir": 4,
+   "options": {
+    "w": 4,
+    "d": 4,
+    "g": [
+     -0.33,
+     -0.34,
+     -0.09,
+     -0.08
+    ]
+   },
+   "foot": [
+    -2,
+    2,
+    -2,
+    2
+   ],
+   "walk": "over",
+   "collider": null,
+   "sortN": 2,
+   "lights": [],
+   "anchors": {
+    "tent": [
+     0,
+     0,
+     0
+    ]
+   },
+   "ground": {
+    "order": "SW, SE, NE, NW",
+    "below": [
+     -0.33,
+     -0.34,
+     -0.09,
+     -0.08
+    ]
+   }
+  },
+  {
+   "sprite": "NmcCamp_tentPad_d4_dbf3d1f3",
+   "dir": 4,
+   "options": {
+    "w": 5,
+    "d": 4,
+    "g": [
+     -0.42,
+     -0.45,
+     -0.11,
+     -0.08
+    ]
+   },
+   "foot": [
+    -2.5,
+    2.5,
+    -2,
+    2
+   ],
+   "walk": "over",
+   "collider": null,
+   "sortN": 2,
+   "lights": [],
+   "anchors": {
+    "tent": [
+     0,
+     0,
+     0
+    ]
+   },
+   "ground": {
+    "order": "SW, SE, NE, NW",
+    "below": [
+     -0.42,
+     -0.45,
+     -0.11,
+     -0.08
+    ]
+   }
+  },
+  {
+   "sprite": "NmcCamp_tentPad_d4_4b95131c",
+   "dir": 4,
+   "options": {
+    "w": 4,
+    "d": 4,
+    "g": [
+     -0.35,
+     -0.37,
+     -0.11,
+     -0.08
+    ]
+   },
+   "foot": [
+    -2,
+    2,
+    -2,
+    2
+   ],
+   "walk": "over",
+   "collider": null,
+   "sortN": 2,
+   "lights": [],
+   "anchors": {
+    "tent": [
+     0,
+     0,
+     0
+    ]
+   },
+   "ground": {
+    "order": "SW, SE, NE, NW",
+    "below": [
+     -0.35,
+     -0.37,
+     -0.11,
+     -0.08
+    ]
+   }
+  },
+  {
+   "sprite": "NmcCamp_tentPad_d4_5a3a409f",
+   "dir": 4,
+   "options": {
+    "w": 3.5,
+    "d": 3.5,
+    "g": [
+     -0.38,
+     -0.43,
+     -0.12,
+     -0.08
+    ]
+   },
+   "foot": [
+    -1.75,
+    1.75,
+    -1.75,
+    1.75
+   ],
+   "walk": "over",
+   "collider": null,
+   "sortN": 1.75,
+   "lights": [],
+   "anchors": {
+    "tent": [
+     0,
+     0,
+     0
+    ]
+   },
+   "ground": {
+    "order": "SW, SE, NE, NW",
+    "below": [
+     -0.38,
+     -0.43,
+     -0.12,
+     -0.08
+    ]
+   }
+  },
+  {
+   "sprite": "NmcCamp_tentPad_d4_1516b341",
+   "dir": 4,
+   "options": {
+    "w": 3.5,
+    "d": 4,
+    "g": [
+     -0.26,
+     -0.28,
+     -0.09,
+     -0.08
+    ]
+   },
+   "foot": [
+    -1.75,
+    1.75,
+    -2,
+    2
+   ],
+   "walk": "over",
+   "collider": null,
+   "sortN": 2,
+   "lights": [],
+   "anchors": {
+    "tent": [
+     0,
+     0,
+     0
+    ]
+   },
+   "ground": {
+    "order": "SW, SE, NE, NW",
+    "below": [
+     -0.26,
+     -0.28,
+     -0.09,
+     -0.08
+    ]
+   }
+  },
+  {
+   "sprite": "NmcCamp_tentPad_d4_34a0c8fe",
+   "dir": 4,
+   "options": {
+    "w": 4,
+    "d": 4,
+    "g": [
+     -0.08,
+     -0.09,
+     -0.25,
+     -0.08
+    ]
+   },
+   "foot": [
+    -2,
+    2,
+    -2,
+    2
+   ],
+   "walk": "over",
+   "collider": null,
+   "sortN": 2,
+   "lights": [],
+   "anchors": {
+    "tent": [
+     0,
+     0,
+     0
+    ]
+   },
+   "ground": {
+    "order": "SW, SE, NE, NW",
+    "below": [
+     -0.08,
+     -0.09,
+     -0.25,
+     -0.08
+    ]
+   }
+  },
+  {
+   "sprite": "NmcCamp_tentPad_d4_1e6bb3a8",
+   "dir": 4,
+   "options": {
+    "w": 5,
+    "d": 4,
+    "g": [
+     -0.08,
+     -1.05,
+     -1.65,
+     -0.3
+    ]
+   },
+   "foot": [
+    -2.5,
+    2.5,
+    -2,
+    2
+   ],
+   "walk": "over",
+   "collider": null,
+   "sortN": 2,
+   "lights": [],
+   "anchors": {
+    "tent": [
+     0,
+     0,
+     0
+    ]
+   },
+   "ground": {
+    "order": "SW, SE, NE, NW",
+    "below": [
+     -0.08,
+     -1.05,
+     -1.65,
+     -0.3
+    ]
+   }
+  },
+  {
+   "sprite": "NmcCamp_tentPad_d4_b7334238",
+   "dir": 4,
+   "options": {
+    "w": 3.5,
+    "d": 4,
+    "g": [
+     -0.08,
+     -0.82,
+     -0.81,
+     -0.09
+    ]
+   },
+   "foot": [
+    -1.75,
+    1.75,
+    -2,
+    2
+   ],
+   "walk": "over",
+   "collider": null,
+   "sortN": 2,
+   "lights": [],
+   "anchors": {
+    "tent": [
+     0,
+     0,
+     0
+    ]
+   },
+   "ground": {
+    "order": "SW, SE, NE, NW",
+    "below": [
+     -0.08,
+     -0.82,
+     -0.81,
+     -0.09
+    ]
+   }
+  },
+  {
+   "sprite": "NmcCamp_tentPad_d4_39316741",
+   "dir": 4,
+   "options": {
+    "w": 4,
+    "d": 4,
+    "g": [
+     -0.32,
+     -1.28,
+     -0.61,
+     -0.08
+    ]
+   },
+   "foot": [
+    -2,
+    2,
+    -2,
+    2
+   ],
+   "walk": "over",
+   "collider": null,
+   "sortN": 2,
+   "lights": [],
+   "anchors": {
+    "tent": [
+     0,
+     0,
+     0
+    ]
+   },
+   "ground": {
+    "order": "SW, SE, NE, NW",
+    "below": [
+     -0.32,
+     -1.28,
+     -0.61,
+     -0.08
+    ]
+   }
+  },
+  {
+   "sprite": "NmcCamp_tentPad_d4_e16de066",
+   "dir": 4,
+   "options": {
+    "w": 4,
+    "d": 4,
+    "g": [
+     -0.08,
+     -1.2,
+     -1.17,
+     -0.71
+    ]
+   },
+   "foot": [
+    -2,
+    2,
+    -2,
+    2
+   ],
+   "walk": "over",
+   "collider": null,
+   "sortN": 2,
+   "lights": [],
+   "anchors": {
+    "tent": [
+     0,
+     0,
+     0
+    ]
+   },
+   "ground": {
+    "order": "SW, SE, NE, NW",
+    "below": [
+     -0.08,
+     -1.2,
+     -1.17,
+     -0.71
+    ]
+   }
+  }
+ ]
+}

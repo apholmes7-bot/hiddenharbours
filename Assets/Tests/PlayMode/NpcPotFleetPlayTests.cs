@@ -69,7 +69,7 @@ namespace HiddenHarbours.Tests.PlayMode
         readonly List<MooredBoat> _hulls = new();
         SetClock _clock;
         NpcPotBoats _boats;
-        bool _autoBindWas;
+        bool _autoBindWas, _registryWasEmpty;
 
         [SetUp]
         public void SetUp()
@@ -92,7 +92,7 @@ namespace HiddenHarbours.Tests.PlayMode
             foreach (string guid in AssetDatabase.FindAssets("t:NpcPotDayDef", new[] { DataRoot }))
             {
                 var def = AssetDatabase.LoadAssetAtPath<NpcPotDayDef>(AssetDatabase.GUIDToAssetPath(guid));
-                if (def == null) continue;
+                if (def == null || def.RegionSceneName != "NineMileCreek") continue;   // the creek fleet; the island boat has her own
                 Assert.IsTrue(owners.TryGetValue(def.OwnerId, out BoatOwnerDef owner), def.OwnerId);
                 var go = new GameObject($"Moored_{owner.Id}");
                 go.SetActive(false);
@@ -104,6 +104,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 _defs.Add(def);
                 _hulls.Add(hull);
             }
+            _registryWasEmpty = FishSpeciesRegistry.Count == 0;   // put back as found: a real-scene test after this does not re-register
             foreach (string guid in AssetDatabase.FindAssets("t:FishSpeciesDef", new[] { "Assets/_Project/Data/Fish" }))
             {
                 var fish = AssetDatabase.LoadAssetAtPath<FishSpeciesDef>(AssetDatabase.GUIDToAssetPath(guid));
@@ -114,6 +115,8 @@ namespace HiddenHarbours.Tests.PlayMode
 #endif
 
             _boats = NpcPotBoats.Instance;
+            // A real-scene plate before this one may have left its days bound on the shared presenter.
+            if (_boats != null) foreach (NpcPotDayDef def in _defs) if (_boats.IsBound(def.Id)) _boats.Unbind(def.Id);
             if (_boats == null)
             {
                 var host = new GameObject("[NpcPotBoats] (test)");
@@ -136,7 +139,7 @@ namespace HiddenHarbours.Tests.PlayMode
             _defs.Clear();
             _hulls.Clear();
             NpcPotBoats.AutoBind = _autoBindWas;
-            FishSpeciesRegistry.Reset();
+            if (_registryWasEmpty) FishSpeciesRegistry.Reset();
             GameServices.Reset();
         }
 

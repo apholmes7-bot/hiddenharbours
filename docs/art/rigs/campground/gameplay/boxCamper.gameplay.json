@@ -1,0 +1,321 @@
+{
+ "schema": "hidden-harbours/nmc-key-scene-piece@1",
+ "generatedBy": "campground/bake.cjs",
+ "kind": "boxCamper",
+ "scene": "keyscene.nmc_campground",
+ "units": "plan metres about the piece’s origin, e east, n north, z up, in its own unturned frame (dir 4, the show face south)",
+ "variants": [
+  {
+   "sprite": "NmcCamp_boxCamper_d4_fbfac3b9",
+   "dir": 4,
+   "options": {
+    "body": "classic",
+    "paint": "avocado",
+    "mat": "canvasT"
+   },
+   "foot": [
+    -4.22,
+    5.49,
+    -3.5,
+    1.2
+   ],
+   "walk": "solid",
+   "collider": {
+    "shape": "box",
+    "box": [
+     -4.1,
+     4.1,
+     -1.2,
+     1.2
+    ]
+   },
+   "sortN": -1.2,
+   "lights": [
+    {
+     "at": [
+      -1.05,
+      -1.67,
+      2.6
+     ],
+     "colour": "#ffcf86",
+     "reachM": 3.2,
+     "intensity": 0.55,
+     "when": "dusk",
+     "castsShadows": true
+    }
+   ],
+   "anchors": {
+    "door": [
+     -1.05,
+     -1.2,
+     0.55
+    ],
+    "hitch": [
+     5.35,
+     0,
+     0.49
+    ]
+   }
+  },
+  {
+   "sprite": "NmcCamp_boxCamper_d4_b8500090",
+   "dir": 4,
+   "options": {
+    "body": "short",
+    "paint": "teal",
+    "mat": "flyR"
+   },
+   "foot": [
+    -3.22,
+    4.49,
+    -3.5,
+    1.2
+   ],
+   "walk": "solid",
+   "collider": {
+    "shape": "box",
+    "box": [
+     -3.1,
+     3.1,
+     -1.2,
+     1.2
+    ]
+   },
+   "sortN": -1.2,
+   "lights": [
+    {
+     "at": [
+      -0.55,
+      -1.67,
+      2.6
+     ],
+     "colour": "#ffcf86",
+     "reachM": 3.2,
+     "intensity": 0.55,
+     "when": "dusk",
+     "castsShadows": true
+    }
+   ],
+   "anchors": {
+    "door": [
+     -0.55,
+     -1.2,
+     0.55
+    ],
+    "hitch": [
+     4.35,
+     0,
+     0.49
+    ]
+   }
+  },
+  {
+   "sprite": "NmcCamp_boxCamper_d4_0d38b101",
+   "dir": 4,
+   "options": {
+    "body": "long",
+    "paint": "burgundy",
+    "mat": "canvasT"
+   },
+   "foot": [
+    -4.82,
+    6.09,
+    -3.5,
+    1.2
+   ],
+   "walk": "solid",
+   "collider": {
+    "shape": "box",
+    "box": [
+     -4.7,
+     4.7,
+     -1.2,
+     1.2
+    ]
+   },
+   "sortN": -1.2,
+   "lights": [
+    {
+     "at": [
+      -1.35,
+      -1.67,
+      2.6
+     ],
+     "colour": "#ffcf86",
+     "reachM": 3.2,
+     "intensity": 0.55,
+     "when": "dusk",
+     "castsShadows": true
+    }
+   ],
+   "anchors": {
+    "door": [
+     -1.35,
+     -1.2,
+     0.55
+    ],
+    "hitch": [
+     5.95,
+     0,
+     0.49
+    ]
+   }
+  },
+  {
+   "sprite": "NmcCamp_boxCamper_d0_9d1949f0",
+   "dir": 0,
+   "options": {
+    "body": "short",
+    "paint": "sky",
+    "mat": "flyGr"
+   },
+   "foot": [
+    -3.22,
+    4.49,
+    -3.5,
+    1.2
+   ],
+   "walk": "solid",
+   "collider": {
+    "shape": "box",
+    "box": [
+     -3.1,
+     3.1,
+     -1.2,
+     1.2
+    ]
+   },
+   "sortN": -1.2,
+   "lights": [
+    {
+     "at": [
+      -0.55,
+      -1.67,
+      2.6
+     ],
+     "colour": "#ffcf86",
+     "reachM": 3.2,
+     "intensity": 0.55,
+     "when": "dusk",
+     "castsShadows": true
+    }
+   ],
+   "anchors": {
+    "door": [
+     -0.55,
+     -1.2,
+     0.55
+    ],
+    "hitch": [
+     4.35,
+     0,
+     0.49
+    ]
+   }
+  },
+  {
+   "sprite": "NmcCamp_boxCamper_d0_1e444e7d",
+   "dir": 0,
+   "options": {
+    "body": "classic",
+    "paint": "butter",
+    "mat": "canvasB"
+   },
+   "foot": [
+    -4.22,
+    5.49,
+    -3.5,
+    1.2
+   ],
+   "walk": "solid",
+   "collider": {
+    "shape": "box",
+    "box": [
+     -4.1,
+     4.1,
+     -1.2,
+     1.2
+    ]
+   },
+   "sortN": -1.2,
+   "lights": [
+    {
+     "at": [
+      -1.05,
+      -1.67,
+      2.6
+     ],
+     "colour": "#ffcf86",
+     "reachM": 3.2,
+     "intensity": 0.55,
+     "when": "dusk",
+     "castsShadows": true
+    }
+   ],
+   "anchors": {
+    "door": [
+     -1.05,
+     -1.2,
+     0.55
+    ],
+    "hitch": [
+     5.35,
+     0,
+     0.49
+    ]
+   }
+  },
+  {
+   "sprite": "NmcCamp_boxCamper_d0_936b638e",
+   "dir": 0,
+   "options": {
+    "body": "vnose",
+    "paint": "mint",
+    "mat": "canvasG"
+   },
+   "foot": [
+    -3.62,
+    5.74,
+    -3.5,
+    1.2
+   ],
+   "walk": "solid",
+   "collider": {
+    "shape": "box",
+    "box": [
+     -3.5,
+     4.35,
+     -1.2,
+     1.2
+    ]
+   },
+   "sortN": -1.2,
+   "lights": [
+    {
+     "at": [
+      -0.75,
+      -1.67,
+      2.6
+     ],
+     "colour": "#ffcf86",
+     "reachM": 3.2,
+     "intensity": 0.55,
+     "when": "dusk",
+     "castsShadows": true
+    }
+   ],
+   "anchors": {
+    "door": [
+     -0.75,
+     -1.2,
+     0.55
+    ],
+    "hitch": [
+     5.6,
+     0,
+     0.49
+    ]
+   }
+  }
+ ]
+}

@@ -95,6 +95,31 @@ namespace HiddenHarbours.Player
             => inline != null ? inline : library != null ? library.CatchArt : null;
 
         /// <summary>
+        /// A catch in a hand, drawn at the game's own pixel size: the shared table's held sheet for the
+        /// species' drawn kind, at the facing a carrier drawn at <paramref name="carrierHeadingDegrees"/> shows
+        /// it (<see cref="CarryMath.BakedFacingIndex"/>), still frame. Null when the table or the kind has no
+        /// held art, so a caller draws nothing rather than a rescaled icon. For carriers outside Player (the
+        /// NPC boats' deck hands), which may not name the art table's types.
+        /// </summary>
+        public static Sprite HeldCatchSprite(string speciesId, float weightKg, float carrierHeadingDegrees)
+        {
+            CatchItemLibrary art = Shared != null ? Shared.CatchArt : null;
+            if (art == null || string.IsNullOrEmpty(speciesId)) return null;
+            string kind = art.SizedKindFor(speciesId, weightKg);
+            int facings = art.HeldFacingsFor(kind);
+            return facings > 0 ? art.HeldSprite(kind, CarryMath.BakedFacingIndex(carrierHeadingDegrees, facings), 0) : null;
+        }
+
+        /// <summary>A catch laid down (a tote's lay variant), at the game's own pixel size, or null when the
+        /// table has none for the species' drawn kind.</summary>
+        public static Sprite LaidCatchSprite(string speciesId, float weightKg, int variant)
+        {
+            CatchItemLibrary art = Shared != null ? Shared.CatchArt : null;
+            if (art == null || string.IsNullOrEmpty(speciesId)) return null;
+            return art.SpriteFor(art.SizedKindFor(speciesId, weightKg), variant);
+        }
+
+        /// <summary>
         /// The rung the fight draws a hooked fish at: the ladder's nearest rung to the weight the catch
         /// art table says it is DRAWN at (<see cref="CatchItemLibrary.ReadableWeightKg(string, float)"/>),
         /// so a fish too small to read is shown on the line with the same drawing the hands and the tote

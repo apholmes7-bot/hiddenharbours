@@ -124,8 +124,48 @@ function rebakeGangways(){
  fs.writeFileSync(file,JSON.stringify(today,null,1).replace(/[\u007f-\uffff]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'))+'\n');
  console.log('DONE',parts.filter(p=>p.gangway).length+' gangway poses');
 }
+// Picture-only rebake of every committed sheet, the float motion layers included (split-float-motion.cjs's
+// face selection: decks ride in the body, fixed faces in front of or behind the projected centre). Every
+// rect, pivot, cell size and page size stays exactly as committed; a pixel outside its rect stops the bake.
+// check:true writes nothing and returns the parts whose pixels differ from the committed sheets.
+function rebakePictures(opts){
+ opts=opts||{};
+ const file=path.join(OUT,'nmcWaterSide.today.json'),today=JSON.parse(fs.readFileSync(file,'utf8')),pages=new Map(),differ=[];
+ // The gangway poses go first, in the baker's order: rebakeGangways drew them in a process that had drawn
+ // nothing else, and the rig's shared face context carries over from one model to the next.
+ const work=parts.filter(p=>p.gangway).map(p=>today.parts.find(q=>q.key===p.key)).concat(today.parts.filter(q=>!parts.some(p=>p.gangway&&p.key===q.key)));
+ for(const q of work){
+  const layer=q.motionLayer,base=layer&&layer!=='body'?q.key.replace(/_(back|front)$/,''):q.key,source=parts.find(p=>p.key===base);
+  if(!source)throw new Error(q.key+' has no source part');
+  for(const s of q.sheets)if(!pages.has(s.file))pages.set(s.file,{sheet:s,rgba:Buffer.alloc(s.width*s.height*4)});
+  for(const f of q.frames){
+   W.clearCache();
+   const o=Object.assign({dir:f.dir,ppu:32,tide:0,shelter:0,wind:{w:0,gust:0,dir:1}},opts.flat==null?{}:{flat:opts.flat});
+   if(layer){const model=W.model(source.modelKey,o),cam=W.cam(f.dir,32);
+    if(layer==='body')model.static=[];
+    else{model.static=model.static.filter(face=>{const c=face.v.reduce((a,p)=>[a[0]+p[0]/face.v.length,a[1]+p[1]/face.v.length,0],[0,0,0]);return (W.proj(c,cam)[1]>=0)===(layer==='front');});
+     model.moving=[];model.groups={};model.gangs=[];}}
+   const fr=W.frame(source.modelKey,o),rgba=Buffer.from(W.view(fr,'lit',SKY,{outline:false}));
+   const page=pages.get(f.file),[left,bottom,cw,ch]=f.rect,top=page.sheet.height-bottom-ch;
+   for(let y=0;y<fr.h;y++)for(let x=0;x<fr.w;x++){const i=(y*fr.w+x)*4;if(!rgba[i+3])continue;
+    const dx=x-fr.px+f.pivot[0],dy=y-fr.py+f.pivot[1];
+    if(dx<0||dy<0||dx>=cw||dy>=ch)throw new Error(q.key+' frame '+f.frame+' leaves its committed rect');
+    rgba.copy(page.rgba,((top+dy)*page.sheet.width+left+dx)*4,i,i+4);}
+   W.clearCache();if(global.gc)global.gc();
+  }
+ }
+ for(const [name,page] of pages){const h=sha(page.rgba);if(h!==page.sheet.rgbaSha256)differ.push(name);
+  if(!opts.check){fs.writeFileSync(path.join(OUT,name),png(page.sheet.width,page.sheet.height,page.rgba));page.sheet.rgbaSha256=h;}}
+ if(!opts.check){
+  today.sources=SCRIPTS.map(f=>({file:f,sha256Lf:sha(Buffer.from(fs.readFileSync(path.join(KIT,f),'utf8').replace(/\r\n/g,'\n')))}));
+  fs.writeFileSync(file,JSON.stringify(today,null,1).replace(/[\u007f-\uffff]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'))+'\n');
+ }
+ console.log(opts.check?'CHECKED':'DONE',pages.size+' sheets',differ.length+' differ');
+ return {pages,differ};
+}
 if(require.main===module){
- if(process.argv.includes('--gangways-only'))rebakeGangways();
+ if(process.argv.includes('--pictures-only'))rebakePictures({check:process.argv.includes('--check'),flat:process.argv.includes('--no-flat')?false:undefined});
+ else if(process.argv.includes('--gangways-only'))rebakeGangways();
  else write(process.argv.includes('--plan-only'),process.argv.includes('--metadata-only'));
 }
-module.exports={write,rebakeGangways,parts,pieces,OUT,KIT,ROOT,SCRIPTS,C,png,sha};
+module.exports={write,rebakeGangways,rebakePictures,parts,pieces,OUT,KIT,ROOT,SCRIPTS,C,png,sha};

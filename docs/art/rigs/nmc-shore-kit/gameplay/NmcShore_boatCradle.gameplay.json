@@ -1,0 +1,111 @@
+{
+ "schema": "hidden-harbours/nmc-shore-piece@1",
+ "generatedBy": "nmc-shore-kit/bake.cjs, NmcShorePieces 0.1 (the shore kit, 12-04)",
+ "key": "NmcShore_boatCradle",
+ "piece": "boatCradle",
+ "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), boatCradle",
+ "name": "his next boat on her stands: a 5.2 m cedar strip skiff, half painted",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.nmc_south_shore"
+ ],
+ "ids": [
+  "prop.nmc_south_shore_6_boat"
+ ],
+ "units": "metres, the piece’s own frame: +e east (right), +n north (away from the camera), +z up from its ground point (the pivot); the show face is south",
+ "sprite": {
+  "file": "NmcShore_boatCradle.png",
+  "w": 168,
+  "h": 80,
+  "pivotPx": [
+   84,
+   48
+  ],
+  "pivotUnity": [
+   0.5,
+   0.4
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "night": null
+ },
+ "bounds": {
+  "e": [
+   -2.6,
+   2.6
+  ],
+  "n": [
+   -1.525,
+   0.85
+  ],
+  "z": [
+   -0.006,
+   1.36
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -2.7,
+     -1.5
+    ],
+    [
+     2.7,
+     -1.5
+    ],
+    [
+     2.7,
+     0.9
+    ],
+    [
+     -2.7,
+     0.9
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -1.5,
+  "pivotYOffsetUnits": -0.964,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "stations": [
+  {
+   "id": "boat",
+   "verb": "work",
+   "at": [
+    0,
+    -0.8,
+    0.9
+   ],
+   "stand": [
+    0,
+    -1.9
+   ],
+   "px": [
+    84,
+    42.393
+   ]
+  }
+ ],
+ "options": {
+  "len": 5.2,
+  "m": "red"
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "faces": "S (dir 4)"
+}

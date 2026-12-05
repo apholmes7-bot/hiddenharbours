@@ -32,6 +32,10 @@ namespace HiddenHarbours.Art
         [Min(.001f)] public float TurfMinimumSlope = 1f;
         [Tooltip("A connected brow run shorter than this is dropped: a strip on a scrap of brow draws a cut-off half disc of bank face on the grass.")]
         [Min(0f)] public float BrowMinimumRunMetres = 4f;
+        [Tooltip("The bank face's own floor on that: a connected run of the scarp strip shorter than this is dropped as well (the larger of the two counts). A strip about four metres wide on a run under about twice that draws a brown half disc of bank face on the open grass. 0 = the brow minimum alone.")]
+        [Min(0f)] public float ScarpMinimumRunMetres = 0f;
+        /// <summary>The shortest connected run kept for the turf strip (kind 0) or the bank face (kind 1).</summary>
+        public float MinimumRunMetres(bool turf) => turf ? BrowMinimumRunMetres : Mathf.Max(BrowMinimumRunMetres, ScarpMinimumRunMetres);
         [Tooltip("Off where the region's cliff walls draw their own turf lip: the strip's dark underside lies landward of the brow, and on open meadow above a wall it reads as a smudge.")]
         public bool TurfOnWallBrows = true;
         [Header("Seeded strip variation, in world metres")]

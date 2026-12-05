@@ -199,8 +199,9 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.AreEqual("region.nine_mile_creek",Field(data,"RegionId").Scalar);
                 // Two scenes are placed in the region scene: the wharf, and (NMC H9) the fuel stop, whose
                 // placement step marks its own asset placed when its rows are written under CreekFuel.
-                // The other ten still wait, and stay "0" until their own placement step lands.
-                bool placed = suffixes[i] == "wharf" || suffixes[i] == "fuel_stop";
+                // The other ten wait, and stay "0" until the key-scene pieces step (21) places them, when the
+                // record names the rows that step stood up.
+                bool placed = suffixes[i] == "wharf" || suffixes[i] == "fuel_stop" || (Field(data,"PlacementIds").Items?.Count ?? 0) > 0;
                 Assert.AreEqual(placed ? "1" : "0", Field(data,"Placed").Scalar, suffixes[i]);
                 StringAssert.Contains("HH-nmc-key-scenes-one-scene-reissue-3-2026-10-07", Field(data,"Source").Scalar);
                 var pieces = Field(data,"Pieces").Items;

@@ -1,0 +1,243 @@
+{
+ "schema": "hidden-harbours/nmc-shore-piece@1",
+ "generatedBy": "nmc-shore-kit/bake.cjs, NmcShorePieces 0.1 (the shore kit, 12-04)",
+ "key": "NmcShore_stoneWall_2",
+ "piece": "stoneWall",
+ "kit": "NmcShoreEstates.stoneWall",
+ "name": "a dry-stone wall along Route 91 (11.1 m, granite)",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.nmc_south_shore"
+ ],
+ "ids": [
+  "prop.nmc_south_shore_1_wall_e"
+ ],
+ "units": "metres, the piece’s own frame: +e east (right), +n north (away from the camera), +z up from its ground point (the pivot); the show face is south",
+ "sprite": {
+  "file": "NmcShore_stoneWall_2.png",
+  "w": 363,
+  "h": 102,
+  "pivotPx": [
+   182,
+   55
+  ],
+  "pivotUnity": [
+   0.501377,
+   0.460784
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "night": null
+ },
+ "bounds": {
+  "e": [
+   -5.657,
+   5.624
+  ],
+  "n": [
+   -2.019,
+   1.704
+  ],
+  "z": [
+   -0.2,
+   0.861
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -5.443,
+     -2.019
+    ],
+    [
+     -3.443,
+     -1.259
+    ],
+    [
+     -3.657,
+     -0.699
+    ],
+    [
+     -5.657,
+     -1.459
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -3.466,
+     -1.267
+    ],
+    [
+     -1.466,
+     -0.683
+    ],
+    [
+     -1.634,
+     -0.107
+    ],
+    [
+     -3.634,
+     -0.691
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -1.476,
+     -0.686
+    ],
+    [
+     0.524,
+     -0.176
+    ],
+    [
+     0.376,
+     0.406
+    ],
+    [
+     -1.624,
+     -0.104
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     0.524,
+     -0.176
+    ],
+    [
+     2.524,
+     0.333
+    ],
+    [
+     2.376,
+     0.915
+    ],
+    [
+     0.376,
+     0.406
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     2.524,
+     0.333
+    ],
+    [
+     4.524,
+     0.842
+    ],
+    [
+     4.376,
+     1.424
+    ],
+    [
+     2.376,
+     0.915
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     4.524,
+     0.842
+    ],
+    [
+     5.624,
+     1.122
+    ],
+    [
+     5.476,
+     1.704
+    ],
+    [
+     4.376,
+     1.424
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -2.019,
+  "pivotYOffsetUnits": -1.298,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "stations": [],
+ "options": {
+  "pts": [
+   [
+    -5.55,
+    -1.739
+   ],
+   [
+    -3.55,
+    -0.979
+   ],
+   [
+    -1.55,
+    -0.395
+   ],
+   [
+    0.45,
+    0.115
+   ],
+   [
+    2.45,
+    0.624
+   ],
+   [
+    4.45,
+    1.133
+   ],
+   [
+    5.55,
+    1.413
+   ]
+  ],
+  "h": 0.75,
+  "t": 0.6,
+  "mat": "stoneG",
+  "tex": "granite",
+  "g": {
+   "e0": -10,
+   "n0": -6,
+   "s": 1,
+   "w": 21,
+   "h": 13,
+   "note": "the ground round it from its floor, 1 m grid, sampled from the laid ground (the scene computes it)"
+  }
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "faces": "along the road"
+}
