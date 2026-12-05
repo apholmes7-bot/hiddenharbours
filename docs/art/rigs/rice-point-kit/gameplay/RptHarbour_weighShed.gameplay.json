@@ -1,6 +1,6 @@
 {
  "schema": "hidden-harbours/rpt-piece@1",
- "generatedBy": "rice-point-kit/bake.cjs, RptHarbour 1.2 (Rice Point group A, 12-05: lamp kinds)",
+ "generatedBy": "rice-point-kit/bake.cjs, RptHarbour 1.3 (Rice Point group A, 12-05: lamp kinds, rustic era)",
  "key": "RptHarbour_weighShed",
  "piece": "weighShed",
  "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
@@ -115,6 +115,7 @@
    183.762
   ]
  },
+ "era": "rustic",
  "sign": {
   "words": "WEIGH SCALE",
   "on": "its south front, the one the camera sees: a painted board, its letters one art pixel per pixel and no border, under gooseneck lamps that the game lights (light.lights)",
@@ -137,8 +138,8 @@
      76.6,
      118.912
     ],
-    "kind": "high-pressure sodium",
-    "colour": "#ffad5a",
+    "kind": "incandescent",
+    "colour": "#ffd9a0",
     "intensity": 0.55,
     "reachM": 2.6,
     "when": "night",

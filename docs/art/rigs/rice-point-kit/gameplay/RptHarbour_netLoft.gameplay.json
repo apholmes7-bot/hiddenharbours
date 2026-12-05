@@ -1,6 +1,6 @@
 {
  "schema": "hidden-harbours/rpt-piece@1",
- "generatedBy": "rice-point-kit/bake.cjs, RptHarbour 1.2 (Rice Point group A, 12-05: lamp kinds)",
+ "generatedBy": "rice-point-kit/bake.cjs, RptHarbour 1.3 (Rice Point group A, 12-05: lamp kinds, rustic era)",
  "key": "RptHarbour_netLoft",
  "piece": "netLoft",
  "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
@@ -115,6 +115,7 @@
    498.856
   ]
  },
+ "era": "rustic",
  "sign": {
   "words": "NET LOFT",
   "on": "its south front, the one the camera sees: a painted board, its letters one art pixel per pixel and no border, under gooseneck lamps that the game lights (light.lights)",
