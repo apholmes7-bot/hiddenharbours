@@ -1,0 +1,223 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01b51978faec4dbb8e54e23107a97ef5, type: 3}
+  m_Name: SetPiece_lobsterPot
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SetPieceDef
+  Id: prop.lobster_pot
+  DisplayName: 'Lobster pot'
+  RigKey: lobster_pot
+  SceneId: 
+  BakedOptionsJson: '{"state":"empty"}'
+  Layer: raised
+  Walk: solid
+  Mount: ground
+  BoundsMin: {x: -0.45, y: -0.275, z: 0}
+  BoundsMax: {x: 0.45, y: 0.275, z: 0.4}
+  Frames:
+  - Sprite: {fileID: 1833977885084546433, guid: 6fd24419736f1d83853ebc322d5c97b7, type: 3}
+    RigDir: 0
+    ShowFaces: N
+    BearingDeg: 0
+    CameraSees: its back
+    NativeSize: {x: 96, y: 96}
+    NativePivot: {x: 48, y: 66}
+    Crop: {x: 34, y: 54}
+    Pivot: {x: 14, y: 12}
+  - Sprite: {fileID: -7806661778390145315, guid: 4c55bd42168c18c168de60b9bfbcc95d, type: 3}
+    RigDir: 7
+    ShowFaces: NE
+    BearingDeg: 45
+    CameraSees: its back
+    NativeSize: {x: 96, y: 96}
+    NativePivot: {x: 48, y: 66}
+    Crop: {x: 32, y: 51}
+    Pivot: {x: 16, y: 15}
+  - Sprite: {fileID: 4587924267789772195, guid: 31cf4a7b06411aafd52ed83bfda9d947, type: 3}
+    RigDir: 6
+    ShowFaces: E
+    BearingDeg: 90
+    CameraSees: the show face, edge-on or at a diagonal
+    NativeSize: {x: 96, y: 96}
+    NativePivot: {x: 48, y: 66}
+    Crop: {x: 39, y: 47}
+    Pivot: {x: 9, y: 19}
+  - Sprite: {fileID: -4143228303406627439, guid: 4394e8ec8d715ad95386b2834eaa2a6f, type: 3}
+    RigDir: 5
+    ShowFaces: SE
+    BearingDeg: 135
+    CameraSees: the show face
+    NativeSize: {x: 96, y: 96}
+    NativePivot: {x: 48, y: 66}
+    Crop: {x: 32, y: 51}
+    Pivot: {x: 16, y: 15}
+  - Sprite: {fileID: 2488452158917666582, guid: 956e99200ce4bb8165215768120f67e3, type: 3}
+    RigDir: 4
+    ShowFaces: S
+    BearingDeg: 180
+    CameraSees: the show face
+    NativeSize: {x: 96, y: 96}
+    NativePivot: {x: 48, y: 66}
+    Crop: {x: 34, y: 54}
+    Pivot: {x: 14, y: 12}
+  - Sprite: {fileID: 5316635923291821562, guid: 2799fcc7121a31d319475e08eae89aea, type: 3}
+    RigDir: 3
+    ShowFaces: SW
+    BearingDeg: 225
+    CameraSees: the show face
+    NativeSize: {x: 96, y: 96}
+    NativePivot: {x: 48, y: 66}
+    Crop: {x: 32, y: 51}
+    Pivot: {x: 16, y: 15}
+  - Sprite: {fileID: 324791786793753044, guid: 042ab89c3f18aa42532a8d574a0fd1c8, type: 3}
+    RigDir: 2
+    ShowFaces: W
+    BearingDeg: 270
+    CameraSees: the show face, edge-on or at a diagonal
+    NativeSize: {x: 96, y: 96}
+    NativePivot: {x: 48, y: 66}
+    Crop: {x: 39, y: 47}
+    Pivot: {x: 9, y: 19}
+  - Sprite: {fileID: -3641396010114414713, guid: f45068177b6f7c02a87aa2667df4fba6, type: 3}
+    RigDir: 1
+    ShowFaces: NW
+    BearingDeg: 315
+    CameraSees: its back
+    NativeSize: {x: 96, y: 96}
+    NativePivot: {x: 48, y: 66}
+    Crop: {x: 32, y: 51}
+    Pivot: {x: 16, y: 15}
+  CellSize: {x: 32, y: 28}
+  PixelsPerMetre: 32
+  ElevationDeg: 40
+  BakedLit: 0
+  Colliders:
+  - Type: polygon
+    Blocks: walk
+    Points:
+    - {x: 0.45, y: 0.275}
+    - {x: -0.45, y: 0.275}
+    - {x: -0.45, y: -0.275}
+    - {x: 0.45, y: -0.275}
+  Anchors:
+  - Name: top
+    Position: {x: 0, y: 0, z: 0.4}
+  Path: []
+  TideMarks: []
+  Words: []
+  HasLight: 0
+  Light:
+    Emitters: []
+    When: 
+  IsAnimated: 0
+  Animated:
+    Part: 
+    Input: 
+    Steps: 0
+    BakedAtDeg: 0
+    RigDir: 0
+    Headings: []
+  GameplayJson: '{"schema":"hidden-harbours/deck-catch-piece@1","key":"lobster_pot","id":"prop.lobster_pot","state":"empty","dims":{"length":0.9,"width":0.55,"height":0.4},"top":0.4,"anchor":"the ground under the middle of the pot (PotWorldPos, the deck-loop TrapIso pivot)","footprint":[[0.45,0.275],[-0.45,0.275],[-0.45,-0.275],[0.45,-0.275]],"sortLine":"y-sort at the pivot (its ground point)","lights":null}'
+  State: empty
+  Variants:
+  - Name: state=catch
+    BakedOptionsJson: '{"state":"catch"}'
+    GameplayJson: '{"schema":"hidden-harbours/deck-catch-piece@1","key":"lobster_pot","id":"prop.lobster_pot","state":"catch","dims":{"length":0.9,"width":0.55,"height":0.4},"top":0.4,"anchor":"the ground under the middle of the pot (PotWorldPos, the deck-loop TrapIso pivot)","footprint":[[0.45,0.275],[-0.45,0.275],[-0.45,-0.275],[0.45,-0.275]],"sortLine":"y-sort at the pivot (its ground point)","lights":null}'
+    BoundsMin: {x: -0.45, y: -0.275, z: 0}
+    BoundsMax: {x: 0.45, y: 0.275, z: 0.4}
+    Frames:
+    - Sprite: {fileID: -5563809236143705041, guid: aeb545db189ebda96c2295a1a718e27d, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: its back
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 34, y: 54}
+      Pivot: {x: 14, y: 12}
+    - Sprite: {fileID: -3868922142053150761, guid: ac03a54ed2a0b7cb0465bc962fcd1cf1, type: 3}
+      RigDir: 7
+      ShowFaces: NE
+      BearingDeg: 45
+      CameraSees: its back
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 32, y: 51}
+      Pivot: {x: 16, y: 15}
+    - Sprite: {fileID: -3241550688252095286, guid: a93b52ce08cfc2dcaf9803db1a1311de, type: 3}
+      RigDir: 6
+      ShowFaces: E
+      BearingDeg: 90
+      CameraSees: the show face, edge-on or at a diagonal
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 39, y: 47}
+      Pivot: {x: 9, y: 19}
+    - Sprite: {fileID: 1028857787290698885, guid: 69ec69acdbf134ca779625e9a1e9a6db, type: 3}
+      RigDir: 5
+      ShowFaces: SE
+      BearingDeg: 135
+      CameraSees: the show face
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 32, y: 51}
+      Pivot: {x: 16, y: 15}
+    - Sprite: {fileID: -1726081111028972486, guid: b9ae085e204f9405ef411c4f9e92bb54, type: 3}
+      RigDir: 4
+      ShowFaces: S
+      BearingDeg: 180
+      CameraSees: the show face
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 34, y: 54}
+      Pivot: {x: 14, y: 12}
+    - Sprite: {fileID: -2085095770069401796, guid: 0b908388ec855ad1ea92c67239f9b493, type: 3}
+      RigDir: 3
+      ShowFaces: SW
+      BearingDeg: 225
+      CameraSees: the show face
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 32, y: 51}
+      Pivot: {x: 16, y: 15}
+    - Sprite: {fileID: -1119845481186565958, guid: 99f228100122ed1e53198d24a89e028c, type: 3}
+      RigDir: 2
+      ShowFaces: W
+      BearingDeg: 270
+      CameraSees: the show face, edge-on or at a diagonal
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 39, y: 47}
+      Pivot: {x: 9, y: 19}
+    - Sprite: {fileID: -556280424252469952, guid: 6a463b735bb5a3e4bb272ec7e00ee491, type: 3}
+      RigDir: 1
+      ShowFaces: NW
+      BearingDeg: 315
+      CameraSees: its back
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 32, y: 51}
+      Pivot: {x: 16, y: 15}
+    Anchors:
+    - Name: top
+      Position: {x: 0, y: 0, z: 0.4}
+    Colliders:
+    - Type: polygon
+      Blocks: walk
+      Points:
+      - {x: 0.45, y: 0.275}
+      - {x: -0.45, y: 0.275}
+      - {x: -0.45, y: -0.275}
+      - {x: 0.45, y: -0.275}
+  HasVendor: 0
+  Vendor:
+    Seller: 
+    At: {x: 0, y: 0, z: 0}

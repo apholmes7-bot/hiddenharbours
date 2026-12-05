@@ -1,0 +1,583 @@
+{
+  "schema": "hidden-harbours/deck-catch-piece@1",
+  "generatedBy": "deck-catch-kit bake.cjs",
+  "key": "lobster_pot",
+  "name": "Lobster pot",
+  "what": "traditional wooden lath lobster pot, half-round bow-top, 0.9 x 0.55 x 0.40 m: empty, and with two lobsters inside",
+  "kind": "setpiece",
+  "ppu": 32,
+  "scale": 1,
+  "elevationDeg": 40,
+  "anchor": "the ground under the middle of the pot (PotWorldPos, the deck-loop TrapIso pivot)",
+  "lights": null,
+  "night": "none: nothing on it carries a light",
+  "sortLine": "y-sort at the pivot (its ground point)",
+  "pictures": [
+    {
+      "name": "LobsterPot_Empty_N",
+      "file": "DeckGear/LobsterPot/LobsterPot_Empty_N.png",
+      "heading": "N",
+      "state": "empty",
+      "dir": 0,
+      "w": 28,
+      "h": 18,
+      "pivotPx": [
+        14,
+        12
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3333
+      ],
+      "metres": [
+        0.875,
+        0.5625
+      ],
+      "guid": "6fd24419736f1d83853ebc322d5c97b7",
+      "fileID": "1833977885084546433"
+    },
+    {
+      "name": "LobsterPot_Empty_NW",
+      "file": "DeckGear/LobsterPot/LobsterPot_Empty_NW.png",
+      "heading": "NW",
+      "state": "empty",
+      "dir": 1,
+      "w": 32,
+      "h": 23,
+      "pivotPx": [
+        16,
+        15
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3478
+      ],
+      "metres": [
+        1,
+        0.7188
+      ],
+      "guid": "f45068177b6f7c02a87aa2667df4fba6",
+      "fileID": "-3641396010114414713"
+    },
+    {
+      "name": "LobsterPot_Empty_W",
+      "file": "DeckGear/LobsterPot/LobsterPot_Empty_W.png",
+      "heading": "W",
+      "state": "empty",
+      "dir": 2,
+      "w": 18,
+      "h": 28,
+      "pivotPx": [
+        9,
+        19
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3214
+      ],
+      "metres": [
+        0.5625,
+        0.875
+      ],
+      "guid": "042ab89c3f18aa42532a8d574a0fd1c8",
+      "fileID": "324791786793753044"
+    },
+    {
+      "name": "LobsterPot_Empty_SW",
+      "file": "DeckGear/LobsterPot/LobsterPot_Empty_SW.png",
+      "heading": "SW",
+      "state": "empty",
+      "dir": 3,
+      "w": 32,
+      "h": 23,
+      "pivotPx": [
+        16,
+        15
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3478
+      ],
+      "metres": [
+        1,
+        0.7188
+      ],
+      "guid": "2799fcc7121a31d319475e08eae89aea",
+      "fileID": "5316635923291821562"
+    },
+    {
+      "name": "LobsterPot_Empty_S",
+      "file": "DeckGear/LobsterPot/LobsterPot_Empty_S.png",
+      "heading": "S",
+      "state": "empty",
+      "dir": 4,
+      "w": 28,
+      "h": 18,
+      "pivotPx": [
+        14,
+        12
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3333
+      ],
+      "metres": [
+        0.875,
+        0.5625
+      ],
+      "guid": "956e99200ce4bb8165215768120f67e3",
+      "fileID": "2488452158917666582"
+    },
+    {
+      "name": "LobsterPot_Empty_SE",
+      "file": "DeckGear/LobsterPot/LobsterPot_Empty_SE.png",
+      "heading": "SE",
+      "state": "empty",
+      "dir": 5,
+      "w": 32,
+      "h": 23,
+      "pivotPx": [
+        16,
+        15
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3478
+      ],
+      "metres": [
+        1,
+        0.7188
+      ],
+      "guid": "4394e8ec8d715ad95386b2834eaa2a6f",
+      "fileID": "-4143228303406627439"
+    },
+    {
+      "name": "LobsterPot_Empty_E",
+      "file": "DeckGear/LobsterPot/LobsterPot_Empty_E.png",
+      "heading": "E",
+      "state": "empty",
+      "dir": 6,
+      "w": 18,
+      "h": 28,
+      "pivotPx": [
+        9,
+        19
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3214
+      ],
+      "metres": [
+        0.5625,
+        0.875
+      ],
+      "guid": "31cf4a7b06411aafd52ed83bfda9d947",
+      "fileID": "4587924267789772195"
+    },
+    {
+      "name": "LobsterPot_Empty_NE",
+      "file": "DeckGear/LobsterPot/LobsterPot_Empty_NE.png",
+      "heading": "NE",
+      "state": "empty",
+      "dir": 7,
+      "w": 32,
+      "h": 23,
+      "pivotPx": [
+        16,
+        15
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3478
+      ],
+      "metres": [
+        1,
+        0.7188
+      ],
+      "guid": "4c55bd42168c18c168de60b9bfbcc95d",
+      "fileID": "-7806661778390145315"
+    },
+    {
+      "name": "LobsterPot_Catch_N",
+      "file": "DeckGear/LobsterPot/LobsterPot_Catch_N.png",
+      "heading": "N",
+      "state": "catch",
+      "dir": 0,
+      "w": 28,
+      "h": 18,
+      "pivotPx": [
+        14,
+        12
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3333
+      ],
+      "metres": [
+        0.875,
+        0.5625
+      ],
+      "guid": "aeb545db189ebda96c2295a1a718e27d",
+      "fileID": "-5563809236143705041"
+    },
+    {
+      "name": "LobsterPot_Catch_NW",
+      "file": "DeckGear/LobsterPot/LobsterPot_Catch_NW.png",
+      "heading": "NW",
+      "state": "catch",
+      "dir": 1,
+      "w": 32,
+      "h": 23,
+      "pivotPx": [
+        16,
+        15
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3478
+      ],
+      "metres": [
+        1,
+        0.7188
+      ],
+      "guid": "6a463b735bb5a3e4bb272ec7e00ee491",
+      "fileID": "-556280424252469952"
+    },
+    {
+      "name": "LobsterPot_Catch_W",
+      "file": "DeckGear/LobsterPot/LobsterPot_Catch_W.png",
+      "heading": "W",
+      "state": "catch",
+      "dir": 2,
+      "w": 18,
+      "h": 28,
+      "pivotPx": [
+        9,
+        19
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3214
+      ],
+      "metres": [
+        0.5625,
+        0.875
+      ],
+      "guid": "99f228100122ed1e53198d24a89e028c",
+      "fileID": "-1119845481186565958"
+    },
+    {
+      "name": "LobsterPot_Catch_SW",
+      "file": "DeckGear/LobsterPot/LobsterPot_Catch_SW.png",
+      "heading": "SW",
+      "state": "catch",
+      "dir": 3,
+      "w": 32,
+      "h": 23,
+      "pivotPx": [
+        16,
+        15
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3478
+      ],
+      "metres": [
+        1,
+        0.7188
+      ],
+      "guid": "0b908388ec855ad1ea92c67239f9b493",
+      "fileID": "-2085095770069401796"
+    },
+    {
+      "name": "LobsterPot_Catch_S",
+      "file": "DeckGear/LobsterPot/LobsterPot_Catch_S.png",
+      "heading": "S",
+      "state": "catch",
+      "dir": 4,
+      "w": 28,
+      "h": 18,
+      "pivotPx": [
+        14,
+        12
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3333
+      ],
+      "metres": [
+        0.875,
+        0.5625
+      ],
+      "guid": "b9ae085e204f9405ef411c4f9e92bb54",
+      "fileID": "-1726081111028972486"
+    },
+    {
+      "name": "LobsterPot_Catch_SE",
+      "file": "DeckGear/LobsterPot/LobsterPot_Catch_SE.png",
+      "heading": "SE",
+      "state": "catch",
+      "dir": 5,
+      "w": 32,
+      "h": 23,
+      "pivotPx": [
+        16,
+        15
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3478
+      ],
+      "metres": [
+        1,
+        0.7188
+      ],
+      "guid": "69ec69acdbf134ca779625e9a1e9a6db",
+      "fileID": "1028857787290698885"
+    },
+    {
+      "name": "LobsterPot_Catch_E",
+      "file": "DeckGear/LobsterPot/LobsterPot_Catch_E.png",
+      "heading": "E",
+      "state": "catch",
+      "dir": 6,
+      "w": 18,
+      "h": 28,
+      "pivotPx": [
+        9,
+        19
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3214
+      ],
+      "metres": [
+        0.5625,
+        0.875
+      ],
+      "guid": "a93b52ce08cfc2dcaf9803db1a1311de",
+      "fileID": "-3241550688252095286"
+    },
+    {
+      "name": "LobsterPot_Catch_NE",
+      "file": "DeckGear/LobsterPot/LobsterPot_Catch_NE.png",
+      "heading": "NE",
+      "state": "catch",
+      "dir": 7,
+      "w": 32,
+      "h": 23,
+      "pivotPx": [
+        16,
+        15
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3478
+      ],
+      "metres": [
+        1,
+        0.7188
+      ],
+      "guid": "ac03a54ed2a0b7cb0465bc962fcd1cf1",
+      "fileID": "-3868922142053150761"
+    }
+  ],
+  "id": "prop.lobster_pot",
+  "dims": {
+    "length": 0.9,
+    "width": 0.55,
+    "height": 0.4
+  },
+  "top": 0.4,
+  "states": [
+    "empty",
+    "catch"
+  ],
+  "replaces": {
+    "sprite": "Assets/_Project/Art/Fishing/PotWood.png (+ PotWoodWet.png)",
+    "rig": "docs/art/rigs/potRig.js (wood)",
+    "heldBy": "Assets/_Project/Data/Traps/LobsterTrap.asset TrapSprite / TrapSpriteWet (TrapDef), drawn by PotDeckWorkController.RefreshPotSprite",
+    "oldSizePivot": "44 x 36 px cell, single sprite, pivot (22,32) = the front runner’s foot, body 32 px (1.0 m) wide, front-on, 1 px keyline",
+    "swapIn": "TrapSprite -> LobsterPot_Empty_S, TrapSpriteWet (the pot while it holds animals) -> LobsterPot_Catch_S; pivot is the ground under the middle, so the art sits about 0.18 m further up the deck than the old front-foot pivot put it"
+  },
+  "view": "straight-on facings (rig dir 0, 2, 4, 6): the 40 degree view; diagonal facings: depth stepped 2:1 (0.5 px per px) for even steps, heights at cos 40",
+  "footprint": "polygon, metres from the pivot, per rig dir (blocks walk)",
+  "footprints": [
+    {
+      "dir": 0,
+      "showFaces": "N",
+      "points": [
+        [
+          0.45,
+          0.275
+        ],
+        [
+          -0.45,
+          0.275
+        ],
+        [
+          -0.45,
+          -0.275
+        ],
+        [
+          0.45,
+          -0.275
+        ]
+      ]
+    },
+    {
+      "dir": 1,
+      "showFaces": "NW",
+      "points": [
+        [
+          0.1237,
+          0.5127
+        ],
+        [
+          -0.5127,
+          -0.1237
+        ],
+        [
+          -0.1237,
+          -0.5127
+        ],
+        [
+          0.5127,
+          0.1237
+        ]
+      ]
+    },
+    {
+      "dir": 2,
+      "showFaces": "W",
+      "points": [
+        [
+          -0.275,
+          0.45
+        ],
+        [
+          -0.275,
+          -0.45
+        ],
+        [
+          0.275,
+          -0.45
+        ],
+        [
+          0.275,
+          0.45
+        ]
+      ]
+    },
+    {
+      "dir": 3,
+      "showFaces": "SW",
+      "points": [
+        [
+          -0.5127,
+          0.1237
+        ],
+        [
+          0.1237,
+          -0.5127
+        ],
+        [
+          0.5127,
+          -0.1237
+        ],
+        [
+          -0.1237,
+          0.5127
+        ]
+      ]
+    },
+    {
+      "dir": 4,
+      "showFaces": "S",
+      "points": [
+        [
+          -0.45,
+          -0.275
+        ],
+        [
+          0.45,
+          -0.275
+        ],
+        [
+          0.45,
+          0.275
+        ],
+        [
+          -0.45,
+          0.275
+        ]
+      ]
+    },
+    {
+      "dir": 5,
+      "showFaces": "SE",
+      "points": [
+        [
+          -0.1237,
+          -0.5127
+        ],
+        [
+          0.5127,
+          0.1237
+        ],
+        [
+          0.1237,
+          0.5127
+        ],
+        [
+          -0.5127,
+          -0.1237
+        ]
+      ]
+    },
+    {
+      "dir": 6,
+      "showFaces": "E",
+      "points": [
+        [
+          0.275,
+          -0.45
+        ],
+        [
+          0.275,
+          0.45
+        ],
+        [
+          -0.275,
+          0.45
+        ],
+        [
+          -0.275,
+          -0.45
+        ]
+      ]
+    },
+    {
+      "dir": 7,
+      "showFaces": "NE",
+      "points": [
+        [
+          0.5127,
+          -0.1237
+        ],
+        [
+          -0.1237,
+          0.5127
+        ],
+        [
+          -0.5127,
+          0.1237
+        ],
+        [
+          0.1237,
+          -0.5127
+        ]
+      ]
+    }
+  ]
+}

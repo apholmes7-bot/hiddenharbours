@@ -1,0 +1,60 @@
+{
+  "schema": "hidden-harbours/deck-catch-piece@1",
+  "generatedBy": "deck-catch-kit bake.cjs",
+  "key": "lobster_held",
+  "name": "Lobster held in the player’s hand",
+  "what": "live lobster held up in the player’s right hand",
+  "kind": "held",
+  "ppu": 32,
+  "scale": 1,
+  "elevationDeg": 40,
+  "anchor": "the grip: the middle of the hand across the lobster’s back (pins to the character rig’s hand anchor)",
+  "lights": null,
+  "night": "none: nothing on it carries a light",
+  "sortLine": "the carrier’s: draw it with the hand that holds it",
+  "pictures": [
+    {
+      "name": "LobsterHeld_L",
+      "file": "DeckGear/DeckCatch/LobsterHeld_L.png",
+      "heading": "L",
+      "w": 10,
+      "h": 8,
+      "pivotPx": [
+        5,
+        2
+      ],
+      "pivotUnity": [
+        0.5,
+        0.75
+      ],
+      "metres": [
+        0.3125,
+        0.25
+      ],
+      "guid": "9a7a40ebf19334fb2b0d0e3ff062fe0c",
+      "fileID": "5104075030664174443"
+    },
+    {
+      "name": "LobsterHeld_R",
+      "file": "DeckGear/DeckCatch/LobsterHeld_R.png",
+      "heading": "R",
+      "w": 10,
+      "h": 8,
+      "pivotPx": [
+        5,
+        2
+      ],
+      "pivotUnity": [
+        0.5,
+        0.75
+      ],
+      "metres": [
+        0.3125,
+        0.25
+      ],
+      "guid": "58422d3611cf19f8e7dc54a8066826ae",
+      "fileID": "7631083436665606008"
+    }
+  ],
+  "bodyMetres": 0.32
+}
