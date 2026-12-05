@@ -1,0 +1,106 @@
+{
+ "schema": "hidden-harbours/cmb-resort-piece@1",
+ "generatedBy": "cmb-resort-kit/bake.cjs, CmbResortPieces 1.0 (2026-12-05: Group B)",
+ "key": "CmbResort_Croquet",
+ "piece": "croquetSet",
+ "kind": "cmbCroquet",
+ "name": "Croquet on the lawn",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.cmb_resort"
+ ],
+ "ids": [
+  "prop.cmb_croquet_set"
+ ],
+ "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
+ "sprite": {
+  "file": "CmbResort_Croquet.png",
+  "w": 377,
+  "h": 154,
+  "pivotPx": [
+   163,
+   71
+  ],
+  "pivotUnity": [
+   0.432361,
+   0.538961
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 14,
+  "d": 8,
+  "h": 0.9,
+  "floor": 0
+ },
+ "bounds": {
+  "e": [
+   -5.075,
+   6.642
+  ],
+  "n": [
+   -3.962,
+   3.012
+  ],
+  "z": [
+   0,
+   0.901
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footprint": [
+  -7,
+  7,
+  -4,
+  4
+ ],
+ "layer": "ground",
+ "walk": "deck",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the mallet stand",
+   "pts": [
+    [
+     5.95,
+     -3.98
+    ],
+    [
+     6.65,
+     -3.98
+    ],
+    [
+     6.65,
+     -3.5
+    ],
+    [
+     5.95,
+     -3.5
+    ]
+   ]
+  }
+ ],
+ "decks": [],
+ "sort": {
+  "southEdgeM": -4,
+  "pivotYOffsetUnits": -2.571,
+  "note": "A deck on the ground: it sorts under anything standing on or beside it (layer ground)."
+ },
+ "stations": [],
+ "options": {},
+ "map": null,
+ "boards": [],
+ "fronts": [],
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}
