@@ -78,14 +78,16 @@ namespace HiddenHarbours.Tests.RigBaking
         [Test]
         public void EveryCommittedHullAndFitting_DrawsFlat()
         {
-            var dithered = AssetDatabase.FindAssets("t:HullMeshDef")
+            // Boats only: road vehicles and wheels share HullMeshDef but are not under this ruling.
+            string[] boats = { "Assets/_Project/Data/Boats" };
+            var dithered = AssetDatabase.FindAssets("t:HullMeshDef", boats)
                 .Select(AssetDatabase.GUIDToAssetPath)
                 .Where(p => !AssetDatabase.LoadAssetAtPath<HullMeshDef>(p).FlatTones)
-                .Concat(AssetDatabase.FindAssets("t:HullPropMeshDef")
+                .Concat(AssetDatabase.FindAssets("t:HullPropMeshDef", boats)
                     .Select(AssetDatabase.GUIDToAssetPath)
                     .Where(p => !AssetDatabase.LoadAssetAtPath<HullPropMeshDef>(p).FlatTones))
                 .ToArray();
-            Assert.That(AssetDatabase.FindAssets("t:HullMeshDef").Length, Is.GreaterThan(0));
+            Assert.That(AssetDatabase.FindAssets("t:HullMeshDef", boats).Length, Is.GreaterThan(0));
             Assert.That(dithered, Is.Empty,
                 "every boat and every fitting draws in flat stepped tones (owner ruling 2026-12-04); " +
                 "a new hull def must set FlatTones");
