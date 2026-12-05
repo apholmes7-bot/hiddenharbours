@@ -80,6 +80,11 @@ namespace HiddenHarbours.Player
                  "storage rule of its own. Append-only int values.")]
         public StowageClass Stowage = StowageClass.General;
 
+        [Tooltip("How many hands it takes to carry this (Core.IHandsNeeded). 1 = one hand: it goes into " +
+                 "whichever hand is free and shares the pair with a bucket or a catch. 2 = both hands: it " +
+                 "can only be lifted when both are free. Every shipped tool is 1.")]
+        [Min(1)] public int HandsNeeded = 1;
+
         [Tooltip("Which of the character rig's HAND-PROP rows holds this tool — 'rodTrail' for the rod; " +
                  "Core.CarryPropKeys names all seven. EMPTY is legal and is the honest answer for the " +
                  "SHOVEL: the rig bakes no spade row, so the carrier keeps its own single offset for it. " +

@@ -131,7 +131,7 @@ namespace HiddenHarbours.Player
 
         /// <summary>Held outranks loose (see the class remarks) — the two rungs that close the loop with
         /// no mode flag anywhere.</summary>
-        public int Priority => IsCarried ? InteractPriority.Held : InteractPriority.Portable;
+        public int Priority => IsCarried ? InteractPriority.Held : CarryRung.Loose(GameServices.Hands, this);
 
         /// <summary>On your own two feet only.
         ///
@@ -195,6 +195,7 @@ namespace HiddenHarbours.Player
             }
 
             bool wasCarried = IsCarried;
+            bool handsFull = wasCarried && CarryRung.HandsFullBesideLooseThing(_hands, actor);
             CarryRefusal refusal = wasCarried ? _hands.TryPlace(this) : _hands.TryPickUp(this);
 
             if (refusal != CarryRefusal.None)
@@ -204,7 +205,8 @@ namespace HiddenHarbours.Player
             }
 
             string what = Container != null ? Container.DisplayName : "it";
-            EventBus.Publish(new DevNotice(wasCarried ? $"You set the {what} down." : $"You pick up the {what}."));
+            EventBus.Publish(new DevNotice(wasCarried ? CarryMath.SetDownLine(what, handsFull)
+                                                      : $"You pick up the {what}."));
         }
 
         // ---- registration -------------------------------------------------------------------------

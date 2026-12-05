@@ -486,12 +486,15 @@ namespace HiddenHarbours.Player
             // kept: standing over a bulk tank with your hands full, "Your hands are full." is the useful
             // sentence — it names the thing you can do something about. Telling you the ten-thousand-litre
             // tank is too heavy is true, unhelpful, and you knew.
-            HandSlotRefusal verdict = _slots.CanTake(HandSlots.LoadOf(container), needsBothHands: false);
+            // How many hands it takes is the thing's own data (IHandsNeeded: a tote, a fish box), never
+            // assumed: a two-handed load takes the pair or nothing, and never moves what is held.
+            bool bothHands = HandSlots.NeedsBothHands(container);
+            HandSlotRefusal verdict = _slots.CanTake(HandSlots.LoadOf(container), bothHands);
             if (verdict != HandSlotRefusal.None) return CarryMath.From(verdict);
             if (!container.IsCarriable) return CarryRefusal.NotCarriable;
 
             HandSlotRefusal refusal =
-                _slots.TryTake(container, needsBothHands: false, PreferredHand(container),
+                _slots.TryTake(container, bothHands, PreferredHand(container),
                                out CarryHandSide side);
             if (refusal != HandSlotRefusal.None) return CarryMath.From(refusal);
 

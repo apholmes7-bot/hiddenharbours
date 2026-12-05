@@ -48,7 +48,7 @@ namespace HiddenHarbours.Player
     [DisallowMultipleComponent]
     [AddComponentMenu("Hidden Harbours/Carriable Tool")]
     public sealed class CarriableTool : MonoBehaviour, IInteractable, ICarriable, ICarryAnchored, IRodFishingEquipment,
-                                        IRodPartsEquipment
+                                        IRodPartsEquipment, IHandsNeeded
     {
         [Header("What it is (content is data — rule 2)")]
         [Tooltip("The tool this object IS. Null makes the object inert rather than universally " +
@@ -98,6 +98,10 @@ namespace HiddenHarbours.Player
         /// <summary>Every tool is light enough to lift — that is what makes it a tool rather than a
         /// fixture. A missing Def is NOT carriable: an unbuilt object should be inert.</summary>
         public bool IsCarriable => _tool != null;
+
+        /// <summary>How many hands it takes — the Def's <see cref="ToolDef.HandsNeeded"/>, one when there
+        /// is no Def.</summary>
+        public int HandsNeeded => _tool != null ? _tool.HandsNeeded : 1;
 
         // ---- ICarryAnchored -------------------------------------------------------------------------
 
@@ -192,7 +196,7 @@ namespace HiddenHarbours.Player
         /// <summary>Held outranks loose — the two rungs that close the pick-up/put-down loop with no mode
         /// flag. ⚠️ It does NOT outrank a work-site the held tool operates; see the class remarks on the
         /// inversion and <see cref="InteractPriority.ToolTarget"/>.</summary>
-        public int Priority => IsCarried ? InteractPriority.Held : InteractPriority.Portable;
+        public int Priority => IsCarried ? InteractPriority.Held : CarryRung.Loose(GameServices.Hands, this);
 
         /// <summary>On your own two feet. A tool set down on a deck would have to RIDE that hull (the
         /// deck-occupant seam's twelve measured slots, not a re-parent), so the deck is not offered:
@@ -257,6 +261,9 @@ namespace HiddenHarbours.Player
             }
 
             bool wasCarried = IsCarried;
+            // Asked BEFORE the set-down empties a hand: a full pair beside something loose is the case the
+            // line has to explain.
+            bool handsFull = wasCarried && CarryRung.HandsFullBesideLooseThing(_hands, actor);
             CarryRefusal refusal = wasCarried ? _hands.TryPlace(this) : _hands.TryPickUp(this);
 
             if (refusal != CarryRefusal.None)
@@ -266,7 +273,8 @@ namespace HiddenHarbours.Player
             }
 
             string what = _tool != null && !string.IsNullOrEmpty(_tool.DisplayName) ? _tool.DisplayName : "it";
-            EventBus.Publish(new DevNotice(wasCarried ? $"You set the {what} down." : $"You pick up the {what}."));
+            EventBus.Publish(new DevNotice(wasCarried ? CarryMath.SetDownLine(what, handsFull)
+                                                      : $"You pick up the {what}."));
         }
 
         // ---- registration ---------------------------------------------------------------------------
