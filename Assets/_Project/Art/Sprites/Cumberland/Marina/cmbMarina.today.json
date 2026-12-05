@@ -22,7 +22,7 @@
    },
    {
     "path": "cmb-marina-kit/cmbMarinaPieces.js",
-    "sha256Lf": "acb5b774886a900d46bcce92b76197667943dcd3f8403fa9223342650ab19245"
+    "sha256Lf": "3d1578ae56b257e6ef881cff5861c83ae496e66bdd10112186dc1337ee6e5886"
    }
   ],
   "revisions": {
@@ -57,7 +57,7 @@
   {
    "id": "keyscene.cmb_marina_ashore",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_cmb_marina_ashore.asset",
-   "sha256Lf": "614a7f016db9aecd6bac2734391ea43359bbbaf8cd20f204adecf5f42ed6f899",
+   "sha256Lf": "89a042fb3b8244a0ae27be2d5dae0c2daff28c59e67f22a29b49e3b3a990257c",
    "placed": false,
    "rows": 30
   }
@@ -507,8 +507,8 @@
    "drawnOn": "structure.cmb_marina_office",
    "sprite": "CmbMarina_Office",
    "board": "name",
-   "words": null,
-   "waitingFor": "the marina’s name"
+   "words": "CUMBERLAND COVE MARINA",
+   "waitingFor": null
   },
   {
    "id": "prop.cmb_office_sign",
@@ -1416,7 +1416,7 @@
   "CmbMarina_Office.png": {
    "w": 466,
    "h": 327,
-   "sha256": "734e3d9def232d43ba216510e7d35ce9998c3c51391210bf25560de15066ea64"
+   "sha256": "03a115bebb2617c97ff00f93967e26b5da37742713ce65be453f62bf18954f98"
   },
   "CmbMarina_Office_glow.png": {
    "w": 466,
@@ -1467,12 +1467,12 @@
  "sidecars": {
   "CmbMarina_FuelPump_gas.gameplay.json": "c23f5d4aa6f502a7946684f3882b34ca4c648d9c67ca161c62578bbd41b69af2",
   "CmbMarina_FuelPump_diesel.gameplay.json": "ff6ea749aa5503d0db382dc2d2a873727ca401771eff8c85bc8891b636430821",
-  "CmbMarina_FuelLocker.gameplay.json": "2141e11673b1f94d5149b6dc982812cdc3ec980b06a727186ceb841f8d4c278b",
+  "CmbMarina_FuelLocker.gameplay.json": "630a72fe75ef4925c6b9e3296fb6d5528fc6938268fac1508dc1cb4dfa5f5557",
   "CmbMarina_DockCart.gameplay.json": "f65afabb443cd409e867995c6419521afea9154f6553abad51d2e17f835d7ad3",
   "CmbMarina_PostSign.gameplay.json": "f8be7d05160cbf5816382a3c71f4253901868c0436476bc98fbfa196ca2e0abe",
-  "CmbMarina_Office.gameplay.json": "a66258df3378483f32f8f0fcf2a43a720fd704fa1163cfeb6655cc679ad8888e",
-  "CmbMarina_Washrooms.gameplay.json": "45851a4c0cdd1f6701b97d7b0b714f6b348f0c8b747e9eb3a531648a9d4ef3b7",
-  "CmbMarina_BoatShed.gameplay.json": "1bc12bce7fcd71fb88fd350efcb4a17cc3e68424555f6528cbf712637ba42ef6",
+  "CmbMarina_Office.gameplay.json": "59420f30eea70b1eae2114b579f78520504cc6c3d98cfe6b0e651ea9ab4c7d07",
+  "CmbMarina_Washrooms.gameplay.json": "83ec142c0d381b3719b0091e6ecb5bf2e3126a7f6a5b23af9af8c8763a47a2c9",
+  "CmbMarina_BoatShed.gameplay.json": "44b5b3a4c503d57c8b7ab052385ba6637c55a78f4c8d93bfc69cd61a9eccc5e9",
   "CmbMarina_Cradle.gameplay.json": "5c6725796fc2234bffbfedd0d628c71834593de69aac7d9800994a15903ed041",
   "CmbMarina_JackStands.gameplay.json": "b6a308ad5c03de00891dae303fd8ab239484a64894c0ecb69d1ff9d86a4612cd",
   "CmbMarina_TravelLift.gameplay.json": "8eb866138353a278bded1ad29c0cef96c588d98492d4f7d4125b980074b23d61",

@@ -198,7 +198,7 @@ prop.cmb_resort_path_lamp_09	keyscene.cmb_resort	setPiece	B	missing	CmbResort (d
 prop.cmb_resort_path_lamp_10	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	329.92	-76.1	6.0	ground	4	[0.25, 0.25, 1.4]		
 prop.cmb_resort_path_lamp_11	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	319.91	-92.95	5.87	ground	4	[0.25, 0.25, 1.4]		
 prop.cmb_resort_path_lamp_12	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	306.46	-103.2	5.13	ground	4	[0.25, 0.25, 1.4]		
-prop.cmb_resort_gate_sign	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	238.5	1.5	6.0	ground	0	[2.4, 0.4, 2.4]		Q1
+prop.cmb_resort_gate_sign	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	238.5	1.5	6.0	ground	0	[3.5, 0.4, 2.4]		Q1
 prop.cmb_resort_flagpole	keyscene.cmb_resort	setPiece	B	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	190	-74	6	ground	4	""		
 structure.cmb_clubhouse	keyscene.cmb_clubhouse	building	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C)	240	62	6	ground	4	[34, 18]		
 prop.cmb_club_name_board	keyscene.cmb_clubhouse	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C)	240	52.8	9.4	mount	4	""		

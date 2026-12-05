@@ -15,10 +15,10 @@
  "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
  "sprite": {
   "file": "CmbResort_GateSign.png",
-  "w": 82,
+  "w": 114,
   "h": 76,
   "pivotPx": [
-   41,
+   57,
    68
   ],
   "pivotUnity": [
@@ -30,15 +30,15 @@
   "glow": null
  },
  "size": {
-  "w": 2.4,
+  "w": 3.49,
   "d": 0.4,
   "h": 2.58,
   "floor": 0
  },
  "bounds": {
   "e": [
-   -1.25,
-   1.25
+   -1.745,
+   1.745
   ],
   "n": [
    -0.45,
@@ -54,8 +54,8 @@
   0
  ],
  "footprint": [
-  -1.25,
-  1.25,
+  -1.745,
+  1.745,
   -0.45,
   0.35
  ],
@@ -69,19 +69,19 @@
    "what": "the resort’s gate sign",
    "pts": [
     [
-     -1.25,
+     -1.745,
      -0.45
     ],
     [
-     1.25,
+     1.745,
      -0.45
     ],
     [
-     1.25,
+     1.745,
      0.35
     ],
     [
-     -1.25,
+     -1.745,
      0.35
     ]
    ]
@@ -102,46 +102,46 @@
    "rows": [],
    "face": "S",
    "seen": false,
-   "words": null,
-   "waitingFor": "the resort’s name",
-   "lettering": "none: the board is drawn blank; the name goes on as a layer of its own over these corners once the owner gives it",
+   "words": "THE CUMBERLAND INN",
+   "waitingFor": null,
+   "lettering": "painted on the board in this sprite, one art pixel a pixel",
    "cornersM": [
     [
-     -0.95,
+     -1.445,
      -0.06,
      1.05
     ],
     [
-     0.95,
+     1.445,
      -0.06,
      1.05
     ],
     [
-     0.95,
+     1.445,
      -0.06,
      1.85
     ],
     [
-     -0.95,
+     -1.445,
      -0.06,
      1.85
     ]
    ],
    "cornersPx": [
     [
-     71.4,
+     103.24,
      41.027
     ],
     [
-     10.6,
+     10.76,
      41.027
     ],
     [
-     10.6,
+     10.76,
      21.416
     ],
     [
-     71.4,
+     103.24,
      21.416
     ]
    ]
@@ -151,46 +151,46 @@
    "rows": [],
    "face": "N",
    "seen": true,
-   "words": null,
-   "waitingFor": "the resort’s name",
-   "lettering": "none: the board is drawn blank; the name goes on as a layer of its own over these corners once the owner gives it",
+   "words": "THE CUMBERLAND INN",
+   "waitingFor": null,
+   "lettering": "painted on the board in this sprite, one art pixel a pixel",
    "cornersM": [
     [
-     -0.95,
+     -1.445,
      0.06,
      1.85
     ],
     [
-     0.95,
+     1.445,
      0.06,
      1.85
     ],
     [
-     0.95,
+     1.445,
      0.06,
      1.05
     ],
     [
-     -0.95,
+     -1.445,
      0.06,
      1.05
     ]
    ],
    "cornersPx": [
     [
-     71.4,
+     103.24,
      23.884
     ],
     [
-     10.6,
+     10.76,
      23.884
     ],
     [
-     10.6,
+     10.76,
      43.495
     ],
     [
-     71.4,
+     103.24,
      43.495
     ]
    ]
@@ -205,15 +205,16 @@
   "lights": [
    {
     "at": [
-     -0.532,
+     -0.809,
      -0.34,
      2.21
     ],
     "px": [
-     58.024,
+     82.894,
      6.832
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.55,
     "reachM": 3.2,
     "when": "night",
@@ -221,15 +222,16 @@
    },
    {
     "at": [
-     0.532,
+     0.809,
      -0.34,
      2.21
     ],
     "px": [
-     23.976,
+     31.106,
      6.832
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.55,
     "reachM": 3.2,
     "when": "night",
@@ -237,15 +239,16 @@
    },
    {
     "at": [
-     -0.532,
+     -0.809,
      0.34,
      2.21
     ],
     "px": [
-     58.024,
+     82.894,
      20.819
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.55,
     "reachM": 3.2,
     "when": "night",
@@ -253,15 +256,16 @@
    },
    {
     "at": [
-     0.532,
+     0.809,
      0.34,
      2.21
     ],
     "px": [
-     23.976,
+     31.106,
      20.819
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.55,
     "reachM": 3.2,
     "when": "night",

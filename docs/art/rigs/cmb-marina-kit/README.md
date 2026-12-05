@@ -74,9 +74,13 @@ Sizes and pivots for every sprite and frame are in the two manifests and `pins/`
   - The game lights the goosenecks after dark; each is a light in the sidecar.
   - Letters are the 5 x 7 font at one art pixel a pixel, never grown, snapped so each stroke is one pixel.
   - Boards carry plain working words (FUEL, OFFICE, CHANDLERY, WASHROOMS / SHOWERS, BOAT SHED, NO WAKE).
-  - The marina's name board is drawn blank. Its sidecar gives its corners and says it waits for the marina's name; the
-    name goes on as a layer of its own.
+  - The marina's name board carries the name the owner gave on 2026-12-05, CUMBERLAND COVE / MARINA, on two lines: one
+    line is 131 px, wider than the gable. Two lines need the board a little taller than the gable shows between its
+    rakes, so it stands proud on the gable's fascia, 0.42 m out, in front of the rakes. Its sidecar still gives its corners.
 - Every light in a sidecar says `castsShadows: true`, with a pixel anchor, a height and a reach.
+- Every light names its kind and that kind's colour (`lampKind`, `colour`), from `lib/lampKinds.cjs`, after the owner's
+  rulings of 2026-12-05. The marina's fittings are new, so every lamp here is an LED, cool white (`#f2f5ff`). The
+  boards are painted, lit from outside by their goosenecks, so none has a glow picture of its own.
 
 ## What these bakes do not do
 

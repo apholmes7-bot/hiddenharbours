@@ -128,8 +128,8 @@ MonoBehaviour:
       Value: '"B"'
     - Key: cmb.status
       Value: '"missing"'
-    - Key: cmb.signWaiting
-      Value: '"the resort’s name (none given)"'
+    - Key: cmb.lettering
+      Value: '"THE CUMBERLAND INN"'
     - Key: cmb.lamps
       Value: '"two goosenecks over the board, lit dusk to dawn"'
     - Key: cmb.ownerScene
@@ -2137,9 +2137,9 @@ MonoBehaviour:
     - Key: cmb.status
       Value: '"missing"'
     - Key: cmb.size
-      Value: '[2.4, 0.4, 2.4]'
-    - Key: cmb.signWaiting
-      Value: '"the resort’s name (none given)"'
+      Value: '[3.5, 0.4, 2.4]'
+    - Key: cmb.lettering
+      Value: '"THE CUMBERLAND INN"'
     - Key: cmb.question
       Value: '"Q1"'
     - Key: cmb.ownerScene

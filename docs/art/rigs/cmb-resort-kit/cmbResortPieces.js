@@ -7,14 +7,15 @@
    lodge with a long verandah, painted cottages, white trim, dark roofs; tidier and richer than the harbours, the same palette.
 
    Signs. Every board sits on its building (or on its own posts) under two gooseneck lamps lit dusk to dawn. A board with plain working
-   words carries them painted on (DINING ROOM); a board waiting for the resort's name is drawn blank and its corners published (C.boards).
+   words carries them painted on (DINING ROOM), and so does a board with the resort's name, THE CUMBERLAND INN, given by the owner on
+   2026-12-05; every board's corners are published (C.boards). The boards are painted, lit from outside by their goosenecks.
    Windows. The lodge and the cottages are houses, not marine buildings: one-over-one sashes, one meeting rail, no cross frame, no muntins;
    the dining room's picture windows are single panes. Every pane glows warm after dark (the night picture).
 
    Kinds:
      cmbLodge          the lodge, 64 x 22 m: three storeys of grey shingle on a fieldstone footing, a long gable roof with six dormers, a
                        cross gable over the entrance, two chimneys; the verandah along the front under a shed roof, its entrance pediment
-                       with the name board (blank, waiting); the dining room and bar enclosing the verandah's west 16 m with picture
+                       with the name board (THE CUMBERLAND INN); the dining room and bar enclosing the verandah's west 16 m with picture
                        windows, two glazed double doors and the DINING ROOM board
      cmbCottage        a guest cottage on a 9 x 7 m lot { design: 'a' | 'b' | 'c', turned } : a, a storey-and-a-half cape with a shed
                        dormer; b, a gable-front cottage with a screened porch; c, an L with a deck and a sliding door. turned: design a
@@ -36,7 +37,7 @@
   'use strict';
   const NS = root.NmcStores, SL = root.NmcShoreLane, MP = root.CmbMarinaPieces;
   if (!NS || !SL || !MP) throw new Error('cmbResortPieces.js: load nmcStores.js, shoreLaneLib.js and cmbMarinaPieces.js first');
-  const { TEX, F, box, flat, stick, cyl, fbox, lamp } = NS.lib, { wallX, sash, doorX, roofQ, rail, rtable, chairD } = SL.lib, { marineWin, board } = MP.lib;
+  const { TEX, F, box, flat, stick, cyl, fbox, lamp } = NS.lib, { wallX, sash, doorX, roofQ, rail, rtable, chairD } = SL.lib, { marineWin, board, kindLast, pxLetters } = MP.lib;
   const B = NS.B, K = NS.KINDS;
   const add = (a, b) => [a[0] + b[0], a[1] + b[1]], sc = (a, k) => [a[0] * k, a[1] * k], dot = (a, b) => a[0] * b[0] + a[1] * b[1];
   const unit = (a) => { const m = Math.hypot(a[0], a[1]) || 1; return [a[0] / m, a[1] / m]; }, left = (d) => [-d[1], d[0]];
@@ -79,7 +80,7 @@
   /* a door lantern on a wall frame at u, the Shore Lane door's (shoreLaneLib doorX) */
   function lantern(C, M, u, z) { fbox(C, M, u - 0.03, u + 0.03, z + 0.24, z + 0.3, 0, 0.14, 'iron', { tag: 'lantern.arm' });
     fbox(C, M, u - 0.075, u + 0.075, z, z + 0.24, 0.05, 0.2, 'iron', { tag: 'lantern', em: 'glow:cream' }); fbox(C, M, u - 0.095, u + 0.095, z + 0.24, z + 0.29, 0.03, 0.22, 'iron', { tag: 'lantern.cap' });
-    const p = M(u, z + 0.1, 0.3); lamp(C, p[0], p[1], p[2], '#ffc774', 0.5, 4.2); }
+    const p = M(u, z + 0.1, 0.3); lamp(C, p[0], p[1], p[2], '#ffc774', 0.5, 4.2); kindLast(C, 'incandescent'); }
   function chimney(C, e, n, z0, z1) { box(C, e - 0.45, e + 0.45, n - 0.35, n + 0.35, z0, z1, 'brick', { tag: 'chimney', tex: TEX.brick, s: { mat: 'brick', tex: TEX.brick } });
     box(C, e - 0.52, e + 0.52, n - 0.42, n + 0.42, z1, z1 + 0.1, 'conc', { tag: 'chimney.cap' }); box(C, e - 0.12, e + 0.12, n - 0.12, n + 0.12, z1 + 0.1, z1 + 0.32, 'terra', { tag: 'chimney.pot' }); }
   /* the bathroom's soil stack and the kitchen's hood vent through a roof: what an exterior shows of the rooms the record lists */
@@ -167,14 +168,14 @@
     rail(C, [-16, nv + 0.15], [e1, nv + 0.15], fz, { gaps: [[16 - 2.6, 16 + 2.6]] }); rail(C, [e1 - 0.15, nv + 0.15], [e1 - 0.15, n0], fz);
     roofQ(C, [e1 + 0.3, nv - 0.3, vz - 0.12], [e0 - 0.3, nv - 0.3, vz - 0.12], [e0 - 0.3, n0, vw], [e1 + 0.3, n0, vw], 'roofA', { tag: 'roof.verandah', tex: TEX.rib });
     box(C, e0 - 0.3, e1 + 0.3, nv - 0.36, nv - 0.28, vz - 0.3, vz - 0.1, 'trimW', { tag: 'trim.fascia' });
-    for (const e of [-10, -1.5, 1.5, 10, 22]) { box(C, e - 0.1, e + 0.1, -9.6, -9.4, vz - 0.12, vz + 0.1, 'cream', { tag: 'verandah.light', em: 'glow:cream' }); lamp(C, e, -9.5, vz - 0.1, '#ffd9a0', 0.5, 4.5); }
+    for (const e of [-10, -1.5, 1.5, 10, 22]) { box(C, e - 0.1, e + 0.1, -9.6, -9.4, vz - 0.12, vz + 0.1, 'cream', { tag: 'verandah.light', em: 'glow:cream' }); lamp(C, e, -9.5, vz - 0.1, '#ffd9a0', 0.5, 4.5); kindLast(C, 'incandescent'); }
     // the steps and the entrance pediment over them, the name board on its frieze under two goosenecks
     for (let k = 0; k < 3; k++) box(C, -2.6, 2.6, nv - 0.4 * (k + 1), nv - 0.4 * k, 0, fz - 0.2 * k, 'deck', { tag: 'verandah.step', topTex: TEX.boardsE });
     for (const sg of [-1, 1]) box(C, sg * 2.6 - 0.08, sg * 2.6 + 0.08, nv - 1.2, nv, 0, fz + 0.1, 'trimW', { tag: 'verandah.cheek' });
     const pf = 3.3, pz = vz - 0.15, pt = pz + 1.25, pp = pt + 1.45;
     southWall(C, -pf, pf, nv - 0.32, pp, { mat: 'trimW', tex: TEX.clap, z0: pz, outline: [[0, pz], [2 * pf, pz], [2 * pf, pt - HEAD], [pf, pp - HEAD], [0, pt - HEAD]] });
     gableNC(C, -pf, pf, nv - 0.45, n0 + 0.2, pt, (pp - pt) / pf, 0.18, 'roofA');
-    board(C, 'name', -2.25, 2.25, nv - 0.32, pz + 0.18, pt - 0.12, { waiting: 'the resort’s name', mat: 'fence', ink: 'trimW' });
+    board(C, 'name', -2.25, 2.25, nv - 0.32, pz + 0.18, pt - 0.12, { words: 'THE CUMBERLAND INN', mat: 'fence', ink: 'trimW' });   // the owner's name, 2026-12-05
     // the dining room and bar: the verandah closed in along e -32..-16, picture windows, two glazed double doors, the DINING ROOM board
     const DW = [{ u0: 0.5, u1: 3.5, z0: fz + 0.4, z1: fz + 2.4 }, { u0: 6.8, u1: 9.2, z0: fz + 0.4, z1: fz + 1.95 }, { u0: 12.5, u1: 15.5, z0: fz + 0.4, z1: fz + 2.4 }], DD = [{ u0: 4.3, u1: 6.1, z0: fz, z1: fz + 2.3 }, { u0: 9.9, u1: 11.7, z0: fz, z1: fz + 2.3 }];
     const dTop = vRoof(nv - 0.1) - 0.02, dfront = southWall(C, e0, -16, nv, dTop, { mat: 'shingleG', tex: TEX.shingle, z0: fz, holes: DW.concat(DD) });
@@ -245,7 +246,7 @@
     box(C, -0.55, 0.55, np + 0.03, np + 0.06, fz + 0.02, sz - 0.05, 'slateB', { tag: 'porch.screenDoor' });
     for (const [a, b, c, dd] of [[-0.55, -0.48, fz, sz - 0.05], [0.48, 0.55, fz, sz - 0.05], [-0.55, 0.55, fz + 0.95, fz + 1.02], [-0.55, 0.55, sz - 0.12, sz - 0.05], [-0.55, 0.55, fz + 0.02, fz + 0.1]]) box(C, a, b, np, np + 0.03, c, dd, 'trimW', { tag: 'porch.doorFrame' });
     box(C, -0.75, 0.75, np - 0.35, np, 0, fz * 0.66, 'deck', { tag: 'porch.step', topTex: TEX.boardsE }); box(C, -0.75, 0.75, np - 0.7, np - 0.35, 0, fz * 0.33, 'deck', { tag: 'porch.step', topTex: TEX.boardsE });
-    box(C, -0.15, 0.15, np + 0.2, np + 0.5, sz - 0.25, sz - 0.02, 'cream', { tag: 'porch.light', em: 'glow:cream' }); lamp(C, 0, np + 0.35, sz - 0.2, '#ffd9a0', 0.5, 4);
+    box(C, -0.15, 0.15, np + 0.2, np + 0.5, sz - 0.25, sz - 0.02, 'cream', { tag: 'porch.light', em: 'glow:cream' }); lamp(C, 0, np + 0.35, sz - 0.2, '#ffd9a0', 0.5, 4); kindLast(C, 'incandescent');
     // the main gable runs out over the porch; its front gable carries the loft's window
     gableNC(C, e0, e1, np, n1, eave, p, 0.3, 'roofA');
     const gf = southWall(C, e0, e1, np, zr, { mat: wall, tex: tx, z0: eave, outline: [[0, eave], [6.4, eave], [3.2, zr - HEAD]], holes: [{ u0: 2.75, u1: 3.65, z0: eave + 0.35, z1: eave + 1.5 }] });
@@ -341,23 +342,30 @@
     box(C, -0.12, 0.12, -0.12, 0.12, 1.3, 1.34, 'iron', { tag: 'lamp.cap' }); roofQ(C, [0.12, -0.12, 1.34], [-0.12, -0.12, 1.34], [0, 0, 1.43], [0, 0, 1.43], 'iron', { tag: 'lamp.cap' });
     roofQ(C, [-0.12, 0.12, 1.34], [0.12, 0.12, 1.34], [0, 0, 1.43], [0, 0, 1.43], 'iron', { tag: 'lamp.cap' }); roofQ(C, [0.12, 0.12, 1.34], [0.12, -0.12, 1.34], [0, 0, 1.43], [0, 0, 1.43], 'iron', { tag: 'lamp.cap' });
     roofQ(C, [-0.12, -0.12, 1.34], [-0.12, 0.12, 1.34], [0, 0, 1.43], [0, 0, 1.43], 'iron', { tag: 'lamp.cap' });
-    lamp(C, 0, 0, 1.2, '#ffd9a0', 0.55, 5); C.dims = { w: 0.25, d: 0.25, h: 1.43, floor: 0 }; };
+    lamp(C, 0, 0, 1.2, '#ffd9a0', 0.55, 5); kindLast(C, 'LED'); C.dims = { w: 0.25, d: 0.25, h: 1.43, floor: 0 }; };
   K.cmbPathLamp = { label: 'A resort path lamp', foot: [-0.1, 0.1, -0.1, 0.1] };
-  /* the resort's gate sign: a board between two white posts under a capped rail, blank on both faces (waiting for the resort's name),
-     two goosenecks over each face from the rail, a fieldstone flower bed at its foot */
-  B.cmbGateSign = function (C) { const pe = 1.1, z0 = 1.05, z1 = 1.85, zr = z1 + 0.2, wait = (C.s.o && C.s.o.waiting) || 'the resort’s name';   // { waiting }: whose name
+  /* the resort's gate sign: a board between two white posts under a capped rail, its words on both faces (THE CUMBERLAND / INN, the name the
+     owner gave on 2026-12-05; the club's sign passes its own), two goosenecks over each face from the rail, a fieldstone flower bed at its
+     foot. The board fits its widest line with 0.15 m each side and is never narrower than 1.9 m; the posts stand 0.15 m beyond it and the
+     bed 0.15 m beyond them, so a longer name widens the whole sign (gateHalf, which the bakes read for its foot). */
+  const gateBoardW = (words) => Math.max(1.9, Math.round((Math.max(...String(words).split('|').map(l => 6 * l.length - 1)) / 32 + 0.3) * 100) / 100);
+  const GATE_WORDS = 'THE CUMBERLAND|INN', gateHalf = (words) => gateBoardW(words || GATE_WORDS) / 2 + 0.3;
+  B.cmbGateSign = function (C) { const o = C.s.o || {}, words = o.words || GATE_WORDS, hb = gateBoardW(words) / 2, pe = hb + 0.15, hw = pe + 0.15, z0 = 1.05, z1 = 1.85, zr = z1 + 0.2, k = pe / 1.1;
     for (const sg of [-1, 1]) { box(C, sg * pe - 0.08, sg * pe + 0.08, -0.08, 0.08, 0, 2.4, 'trimW', { tag: 'post' }); box(C, sg * pe - 0.11, sg * pe + 0.11, -0.11, 0.11, 2.4, 2.46, 'trimW', { tag: 'post.cap' });
       cyl(C, sg * pe, 0, 0.06, 2.46, 2.58, 6, 'trimW', { tag: 'post.finial', top: 'trimW' }); }
     box(C, -pe, pe, -0.08, 0.08, zr - 0.06, zr + 0.16, 'trimW', { tag: 'sign.rail' });
-    const nB = C.out.length, lB = C.lamps.length, bq = C.boards ? C.boards.length : 0;
-    board(C, 'name', -0.95, 0.95, 0, z0, z1, { waiting: wait, mat: 'fence' });
+    const bq = C.boards ? C.boards.length : 0;
+    board(C, 'name', -hb, hb, 0, z0, z1, { words, mat: 'fence' });
     const b0 = C.boards[bq], nA = C.out.length, lA = C.lamps.length;
-    board(C, 'nameBack', -0.95, 0.95, 0, z0, z1, { waiting: wait, mat: 'fence' }); mirrorN(C, nA, lA);
-    const b1 = C.boards[C.boards.length - 1]; b1.faceN = -b1.faceN; b1.corners = b1.corners.map(c => [c[0], -c[1], c[2]]).reverse(); b1.face = 'N'; b0.face = 'S';
-    box(C, -1.25, 1.25, -0.45, 0.35, 0, 0.16, 'conc', { tag: 'bed.edge', noTop: true, s: { mat: 'conc', tex: TEX.fieldstone }, nf: { mat: 'conc', tex: TEX.fieldstone } }); flat(C, -1.2, 1.2, -0.4, 0.3, 0.15, 'soil', { tag: 'bed.soil' });
-    [[-0.8, -0.2, 'pink'], [-0.35, -0.25, 'yel'], [0.35, -0.25, 'red'], [0.8, -0.2, 'pink']].forEach(([e, n, b]) => { cyl(C, e, n, 0.13, 0.15, 0.32, 6, 'leaf', { tag: 'bed.plant', top: b, topB: 1 }); });
-    C.dims = { w: 2.4, d: 0.4, h: 2.58, floor: 0 }; void nB; void lB; };
-  K.cmbGateSign = { label: 'The resort’s gate sign', foot: [-1.25, 1.25, -0.45, 0.35] };
+    // the back: a blank board mirrored to the north face, then its words laid on that face so they read from the north
+    board(C, 'nameBack', -hb, hb, 0, z0, z1, { mat: 'fence' }); mirrorN(C, nA, lA);
+    const lines = String(words).split('|'), lh = 7 / (32 * CCE), gap = 0.07;
+    lines.forEach((ln, i) => { const zc = (z0 + z1) / 2 + ((lines.length - 1) / 2 - i) * (lh + gap) - lh / 2; pxLetters(C, ln, 0, 0.06, zc, 1, 'trimW', { face: 'N', d: 0.015, tag: 'sign.letter' }); });
+    const b1 = C.boards[C.boards.length - 1]; b1.words = lines.join(' '); b1.waiting = null; b1.faceN = -b1.faceN; b1.corners = b1.corners.map(c => [c[0], -c[1], c[2]]).reverse(); b1.face = 'N'; b0.face = 'S';
+    box(C, -hw, hw, -0.45, 0.35, 0, 0.16, 'conc', { tag: 'bed.edge', noTop: true, s: { mat: 'conc', tex: TEX.fieldstone }, nf: { mat: 'conc', tex: TEX.fieldstone } }); flat(C, -hw + 0.05, hw - 0.05, -0.4, 0.3, 0.15, 'soil', { tag: 'bed.soil' });
+    [[-0.8, -0.2, 'pink'], [-0.35, -0.25, 'yel'], [0.35, -0.25, 'red'], [0.8, -0.2, 'pink']].forEach(([e, n, b]) => { cyl(C, e * k, n, 0.13, 0.15, 0.32, 6, 'leaf', { tag: 'bed.plant', top: b, topB: 1 }); });
+    C.dims = { w: Math.round(2 * hw * 100) / 100, d: 0.4, h: 2.58, floor: 0 }; };
+  K.cmbGateSign = { label: 'The resort’s gate sign', foot: [-1.25, 1.25, -0.45, 0.35] };   // the foot of a 1.9 m board; the bakes widen it by gateHalf
 
   /* ================================================================================================================================
      THE WALKS ======================================================================================================================= */
@@ -403,5 +411,5 @@
   K.cmbBankSteps = { label: 'The marina steps', foot: [-1.5, 1.5, -12, 12] };
 
   root.CmbResortPieces = { revision: '1.0 (2026-12-05: Group B)', kinds: ['cmbLodge', 'cmbCottage', 'cmbTerraceTable', 'cmbUmbrella', 'cmbLounger', 'cmbPlanter', 'cmbCroquet', 'cmbPathLamp', 'cmbGateSign', 'cmbWalk', 'cmbWalkModule', 'cmbBankSteps'],
-    lib: { strip, cutCorners, mirrorE, mirrorN, HEAD, southWall, sideWall, northWall, gableOutline, roofC, gableEC, gableNC, win11, lantern, chimney, ventStack, hoodVent, shrub } };
+    lib: { strip, cutCorners, mirrorE, mirrorN, HEAD, southWall, sideWall, northWall, gableOutline, roofC, gableEC, gableNC, win11, lantern, chimney, ventStack, hoodVent, shrub, gateHalf } };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
