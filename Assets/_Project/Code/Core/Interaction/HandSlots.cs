@@ -128,6 +128,38 @@ namespace HiddenHarbours.Core
     }
 
     /// <summary>
+    /// <b>Which of two held things to set down</b>, as two rows of the existing choice list: with both hands
+    /// full, the held thing the press lands on also offers the OTHER held thing's own press, so the player
+    /// picks instead of the ladder picking for them. Each row runs that thing's own Interact, so the words
+    /// and the act cannot drift from what a single press on it would do. Allocation-free (read on the
+    /// per-frame list build).
+    /// </summary>
+    public static class HeldPair
+    {
+        /// <summary>The other thing in the hands, when <paramref name="self"/> is held in one hand, the
+        /// other hand holds something else whose press is also "set it down"
+        /// (<see cref="InteractPriority.Held"/>); else null.</summary>
+        public static IInteractable OtherSetDown(ICarrier hands, ICarriable self)
+        {
+            if (self == null || hands is not IHandsCarrier two || two.Slots == null) return null;
+            HandSlots slots = two.Slots;
+            if (slots.UsedHands < 2 || slots.SpansBoth) return null;
+            CarryHandSide side = slots.SideOf(self);
+            if (side == CarryHandSide.None) return null;
+            ICarriable other = side == CarryHandSide.Right ? slots.Left : slots.Right;
+            if (other == null || ReferenceEquals(other, self)) return null;
+            if (other is Object o && o == null) return null;
+            return other is IInteractable press && press.Priority == InteractPriority.Held ? press : null;
+        }
+
+        /// <summary>Two actions (this one's set-down, then the other's) when there is a pair to choose
+        /// from, else one. <paramref name="selfPriority"/> is the caller's own rung: only a held thing
+        /// whose press is a set-down offers the pair.</summary>
+        public static int ActionCount(ICarrier hands, ICarriable self, int selfPriority)
+            => selfPriority == InteractPriority.Held && OtherSetDown(hands, self) != null ? 2 : 1;
+    }
+
+    /// <summary>
     /// <b>The modes in which whatever is in the hands is put out of the picture</b> rather than drawn:
     /// his hands are on a wheel, the looms, a ladder's rungs, a steering wheel, or he is sat or lying
     /// down, and a held thing hung from a wrist that is somewhere else floats or cuts through him. Which

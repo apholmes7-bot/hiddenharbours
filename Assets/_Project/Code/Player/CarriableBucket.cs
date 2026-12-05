@@ -38,7 +38,7 @@ namespace HiddenHarbours.Player
     [DisallowMultipleComponent]
     [AddComponentMenu("Hidden Harbours/Carriable Bucket")]
     public sealed class CarriableBucket : MonoBehaviour,
-                                          IInteractable, ICarriable, ICarryAnchored, IHandLoad, IHold, IHandsNeeded
+                                          IInteractable, ICarriable, ICarryAnchored, IHandLoad, IHold, IHandsNeeded, IMultiActionInteractable
     {
         [Header("What it holds (rule 6 — a tunable, not a literal)")]
         [Tooltip("How many catch units the pail takes. 20 is the design's clam pail, matched to the belt " +
@@ -322,6 +322,32 @@ namespace HiddenHarbours.Player
             return CarriedItem.Held(_hands, HandLoad.Catch) as CarriableCatch;
         }
 
+        // ---- which of two held things to set down (the choice list) -------------------------------
+
+        /// <summary>Two rows with both hands full (this one's set-down, then the other held thing's), else
+        /// one. Read on the per-frame list build: allocation-free.</summary>
+        public int ActionCount
+        {
+            get { ResolveHands(); return HeldPair.ActionCount(_hands, this, Priority); }
+        }
+
+        /// <inheritdoc/>
+        public string ActionLabel(int index)
+        {
+            ResolveHands();
+            return index == 1 && HeldPair.OtherSetDown(_hands, this) is IInteractable other ? other.VerbLabel : VerbLabel;
+        }
+
+        /// <inheritdoc/>
+        public bool ActionAvailable(int index) => true;
+
+        /// <summary>Row 0 is this thing's own press; row 1 is the other held thing's own press.</summary>
+        public void Interact(in InteractActor actor, int index)
+        {
+            ResolveHands();
+            if (index == 1 && HeldPair.OtherSetDown(_hands, this) is IInteractable other) other.Interact(actor);
+            else Interact(actor);
+        }
         // ---- registration -------------------------------------------------------------------------------
 
         private void OnEnable() => Interactables.Register(this);
