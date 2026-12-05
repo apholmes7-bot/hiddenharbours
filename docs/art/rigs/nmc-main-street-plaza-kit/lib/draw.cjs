@@ -22,7 +22,7 @@ function wordMask(fr) { const gb = fr.gb, m = fr.mdl, N = fr.W * fr.H, out = new
         a hinge) has no such neighbour and stays.
    Lettering is left as drawn. Returns how many pixels changed. */
 const FRAG = 5, HAIR = 8, PLAIN = 14, PASSES = 8;
-function flatten(im, keep, fr) { const { w, h, rgba } = im, N = w * h, gb = fr ? fr.gb : null; let total = 0;
+function flatten(im, keep, fr, held) { const { w, h, rgba } = im, N = w * h, gb = fr ? fr.gb : null; let total = 0;
   const col = (i) => rgba[i * 4 + 3] ? (rgba[i * 4] << 16 | rgba[i * 4 + 1] << 8 | rgba[i * 4 + 2]) : -1, surf = (i) => gb.mi[i] * 65536 + gb.tg[i];
   const put = (i, c) => { const a = i * 4; if (c < 0) { rgba[a] = rgba[a + 1] = rgba[a + 2] = rgba[a + 3] = 0; } else { rgba[a] = c >> 16; rgba[a + 1] = (c >> 8) & 255; rgba[a + 2] = c & 255; } };
   const N4 = [[0, 1], [-1, 0], [1, 0], [0, -1]];
@@ -35,7 +35,7 @@ function flatten(im, keep, fr) { const { w, h, rgba } = im, N = w * h, gb = fr ?
     for (const [i, c] of fix) put(i, c);
     let merged = 0;
     if (gb) { const seen = new Uint8Array(N);
-      for (let s0 = 0; s0 < N; s0++) { if (seen[s0]) continue; const c = col(s0); if (c < 0 || (keep && keep[s0])) { seen[s0] = 1; continue; }
+      for (let s0 = 0; s0 < N; s0++) { if (seen[s0]) continue; const c = col(s0); if (c < 0 || (keep && keep[s0]) || (held && held[s0])) { seen[s0] = 1; continue; }
         const comp = [s0], sf = surf(s0), face = fr.mdl.faces[gb.fid[s0]], lim = face && face.tex ? FRAG : PLAIN; seen[s0] = 1; let x0 = w, x1 = -1, y0 = h, y1 = -1, big = false;
         for (let q = 0; q < comp.length; q++) { const i = comp[q], x = i % w, y = (i / w) | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
           for (const [dx, dy] of N4) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= w || Y >= h) continue; const j = Y * w + X; if (seen[j] || col(j) !== c || (keep && keep[j])) continue; seen[j] = 1; comp.push(j); }
@@ -67,7 +67,32 @@ function render(ctx, v, o) { o = o || {}; const sky = ctx.WeatherSky.at(DAY), op
   if (v.route !== 'stores') throw new Error(v.name + ': this bake draws only the stores builder’s kinds');
   const R = ctx.NmcStores.render(v.kind, v.dir, opts), im = { w: R.w, h: R.h, px: R.px, py: R.py, rgba: R.rgba };
   if (o.night) { const g = glassOverlay(R.fr); im.rgba = g.rgba; im.panes = g.panes; return im; }
-  if (o.raw) { im.dots = 0; return im; } const keep = wordMask(R.fr); im.dots = flatten(im, keep, R.fr); im.dotsLeft = dots(im, keep); return im; }
+  if (o.raw) { im.dots = 0; return im; } const keep = wordMask(R.fr); im.dots = flatten(im, keep, R.fr); im.trim = oneTone(im, keep, R.fr);
+  /* the two passes feed each other (a face made one tone can leave a dot beside it), so they run until both hold; once a face is one tone the fragment rule leaves it alone */
+  for (let k = 0; k < 6 && (dots(im, keep) || trimTones(im, keep, R.fr) > 1); k++) { oneTone(im, keep, R.fr); im.dots += flatten(im, keep, R.fr, trimMask(im, keep, R.fr)); }
+  im.dotsLeft = dots(im, keep); im.trimTones = trimTones(im, keep, R.fr); return im; }
+/* Trim holds one tone per face (ruled 12-05, round 2). A coping, a sill, an awning and the plain stone and painted bands of a front
+   (courses, lintels, cornice caps, fascias, canopies, plinths, sign panels, blank boards) have no texture, so every second tone on one of their faces is the light pass's
+   mottling. Each such face takes the tone most of it already has. Returns { faces, pixels } changed. */
+const TRIM = /(coping|sill|lintel|course|plaque|cornice\.cap|shop\.cornice|shop\.fascia|^awning$|valance|show\.band|show\.canopy|show\.panel|dock\.canopy|pierCap|show\.barge|wall\.plinth|^words\.)/;
+/* the pixels of trim faces: solid, not lettering, not lit glass, and touching another pixel of their own face (a pixel cut off
+   from its face is a dot, and the dot rule has it) */
+function trimMask(im, keep, fr) { const gb = fr.gb, m = fr.mdl, w = im.w, h = im.h, N = w * h, rgba = im.rgba, isTrim = m.TAGS.map(t => TRIM.test(t || '')), out = new Uint8Array(N);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; if (!gb.a[i] || !rgba[i * 4 + 3] || (keep && keep[i]) || !isTrim[gb.tg[i]] || gb.em[i]) continue; const f = m.faces[gb.fid[i]]; if (!f || (f.tex && !f.tex.plain)) continue;
+    let joined = false; for (let dy = -1; dy <= 1 && !joined; dy++) for (let dx = -1; dx <= 1; dx++) { if (!dx && !dy) continue; const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= w || Y >= h) continue; const j = Y * w + X; if (gb.a[j] && gb.fid[j] === gb.fid[i]) { joined = true; break; } }
+    if (joined) out[i] = 1; } return out; }
+function oneTone(im, keep, fr) { const gb = fr.gb, N = im.w * im.h, rgba = im.rgba, T = trimMask(im, keep, fr), by = new Map();
+  for (let i = 0; i < N; i++) { if (!T[i]) continue;
+    let q = by.get(gb.fid[i]); if (!q) by.set(gb.fid[i], q = { px: [], n: new Map() }); const c = rgba[i * 4] << 16 | rgba[i * 4 + 1] << 8 | rgba[i * 4 + 2]; q.px.push(i); q.n.set(c, (q.n.get(c) || 0) + 1); }
+  let faces = 0, pixels = 0;
+  for (const q of by.values()) { if (q.n.size < 2) continue; let best = 0, bn = 0; for (const [c, n] of q.n) if (n > bn) { bn = n; best = c; } faces++;
+    for (const i of q.px) { const a = i * 4, c = rgba[a] << 16 | rgba[a + 1] << 8 | rgba[a + 2]; if (c === best) continue; rgba[a] = best >> 16; rgba[a + 1] = (best >> 8) & 255; rgba[a + 2] = best & 255; pixels++; } }
+  return { faces, pixels }; }
+/* how many tones each trim face carries at most, for the check: 1 when the rule holds */
+function trimTones(im, keep, fr) { const gb = fr.gb, N = im.w * im.h, rgba = im.rgba, T = trimMask(im, keep, fr), by = new Map(); let worst = 0;
+  for (let i = 0; i < N; i++) { if (!T[i]) continue;
+    let q = by.get(gb.fid[i]); if (!q) by.set(gb.fid[i], q = new Set()); q.add(rgba[i * 4] << 16 | rgba[i * 4 + 1] << 8 | rgba[i * 4 + 2]); if (q.size > worst) worst = q.size; }
+  return worst; }
 /* how many solid pixels, lettering aside, have no pixel of their own colour on any of their eight sides */
 function dots(im, keep) { const { w, h, rgba } = im, col = (i) => rgba[i * 4 + 3] ? (rgba[i * 4] << 16 | rgba[i * 4 + 1] << 8 | rgba[i * 4 + 2]) : -1; let n = 0;
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x, c = col(i); if (c < 0 || (keep && keep[i])) continue; let alone = true;
@@ -106,4 +131,4 @@ function edgePixels(im, each) { const { w, h, rgba } = im; for (let y = 0; y < h
   if (x === 0 || y === 0 || x === w - 1 || y === h - 1 || !rgba[i - 1] || !rgba[i + 7] || !rgba[i - w * 4 + 3] || !rgba[i + w * 4 + 3]) each(rgba[i], rgba[i + 1], rgba[i + 2], x, y); } }
 function ink(im) { let x0 = im.w, x1 = -1, y0 = im.h, y1 = -1, n = 0, part = 0; for (let y = 0; y < im.h; y++) for (let x = 0; x < im.w; x++) { const a = im.rgba[(y * im.w + x) * 4 + 3]; if (!a) continue; n++; if (a !== 255) part++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   return { n, part, x0, x1, y0, y1 }; }
-module.exports = { render, facts, model, turn, sha, edgePixels, ink, dots, flatten, wordMask, glassOverlay, GLASS, SE40, r3 };
+module.exports = { render, facts, model, turn, sha, edgePixels, ink, dots, oneTone, trimTones, flatten, wordMask, glassOverlay, GLASS, SE40, r3 };

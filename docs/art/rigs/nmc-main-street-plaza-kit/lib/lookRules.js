@@ -122,6 +122,7 @@
     bark: blobs(0.25, 0.2, 0.92, 107),
     pavers: (u, v) => { const row = fl(v / 0.3125), uu = u + (row & 1) * 0.3125; return md(v, 0.3125) < LINE ? -1 : (hsh(fl(uu / 0.625), row, 109) < 0.18 ? 1 : 0); },
   };
+  FLAT.stucco.plain = true; // a face that carries it has no drawn texture: the bake holds it to one tone
   function flatTones() { const T = L.TEX; for (const k in FLAT) T[k] = FLAT[k]; return Object.keys(FLAT); }
   root.NmcLookRules = { revision: '1.0 (12-05: one-pixel lettering, flat tones)', glyph, strokeOf, textTex, textW, textH, letters, flatTones, FLAT, LINE };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

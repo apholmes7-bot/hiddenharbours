@@ -82,7 +82,10 @@ Beside this file:
 - A yard fence that runs north to south (dir 2) is seen end on. It shows its rail's top going away and its first
   post's face, about six pixels wide. A hedge shows its top and its near end.
 - The flat-tone pass cannot tell a drawn one-pixel detail from a dot, so a part that came out as one lone pixel is
-  gone. Stone copings and sills still carry the light pass's two-tone patches, in pieces larger than the pass removes.
+  gone.
+- Copings, sills, awnings and the plain bands, fascias, canopies, plinths, sign panels and blank boards of a front
+  hold one tone per face (`oneTone` in `lib/draw.cjs`; the check fails on a second tone). A shadow that falls across
+  one of those faces is therefore not drawn on it. Brick walls and paving keep their shadows and their patches.
 - The delivered kits and the shared light pass still draw the old way for any other bake. The fixes here are applied
   on top of them at load, so nothing another open change pins had to move.
 - The Shore Lane builders here were written from how the kits call them. Railings, umbrellas, chairs, shingles and clapboard may

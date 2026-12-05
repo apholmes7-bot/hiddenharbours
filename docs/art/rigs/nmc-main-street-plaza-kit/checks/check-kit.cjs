@@ -25,7 +25,7 @@ for (const sc of pl.scenes) { const today = JSON.parse(H.lf(path.join(DIR, sc.ke
 
 const names = [...pl.variants.keys()], files = fs.readdirSync(DIR).filter(f => f.endsWith('.png'));
 { const want = new Set(Object.keys(src.pictures)), stale = files.filter(f => !want.has(f)), gone = [...want].filter(f => !files.includes(f)); row(!stale.length && !gone.length, 'pictures: the folder holds exactly the pinned ' + want.size, 'stale ' + stale.join(' ') + ' missing ' + gone.join(' ')); }
-const fail = { redraw: [], pin: [], alpha: [], outline: [], bounds: [], side: [], meta: [], night: [], lfs: [], dots: [], glass: [], lamps: [] };
+const fail = { redraw: [], pin: [], alpha: [], outline: [], bounds: [], side: [], meta: [], night: [], lfs: [], dots: [], glass: [], lamps: [], trim: [] };
 const GLASS = Object.values(D.GLASS);
 for (const v of pl.variants.values()) { const f = path.join(DIR, v.name + '.png'); if (!fs.existsSync(f)) { fail.pin.push(v.name); continue; }
   const raw = fs.readFileSync(f); if (raw.subarray(0, 7).toString('latin1') === 'version') { fail.lfs.push(v.name); continue; }
@@ -39,6 +39,7 @@ for (const v of pl.variants.values()) { const f = path.join(DIR, v.name + '.png'
   const meta = fs.existsSync(f + '.meta') ? H.lf(f + '.meta') : '';
   if (!new RegExp('name: ' + v.name + '\\n      rect:\\n        serializedVersion: 2\\n        x: 0\\n        y: 0\\n        width: ' + im.w + '\\n        height: ' + im.h + '\\n').test(meta) || !/spritePixelsToUnits: 32\n/.test(meta) || !/filterMode: 0\n/.test(meta)) fail.meta.push(v.name);
   if (live.dotsLeft) fail.dots.push(v.name + ' x' + live.dotsLeft);
+  if (live.trimTones > 1) fail.trim.push(v.name + ' x' + live.trimTones);
   const nf = path.join(DIR, v.name + '_night.png'), wins = side ? side.windows : 0;
   if (!wins) { if (fs.existsSync(nf)) fail.night.push(v.name + ' (no window, yet a night picture)'); }
   else if (!fs.existsSync(nf)) fail.night.push(v.name);
@@ -56,6 +57,7 @@ row(!fail.bounds.length, 'pictures: each has ink and its pivot inside it', fail.
 row(!fail.side.length, 'sidecars: one per variant, agreeing with its picture and its rows', fail.side.join(' '));
 row(!fail.meta.length, 'metas: one sprite the picture’s size, 32 px to the unit, point filter', fail.meta.join(' '));
 row(!fail.dots.length, 'flat tones: no dot (a pixel with none of its own colour beside it) outside lettering', fail.dots.join(' '));
+row(!fail.trim.length, 'flat tones: every coping, sill, awning and plain band holds one tone per face', fail.trim.join(' '));
 row(!fail.night.length, 'night: every piece with windows has a night picture of the day picture’s size, as drawn today; no other piece has one', fail.night.join(' '));
 row(!fail.glass.length, 'night: a night picture holds warm glass in its flat steps and nothing else (no lamp, no sign light, no pool)', fail.glass.join(' '));
 row(!fail.lamps.length, 'lamps: every lamp of a model is listed in its sidecar, for the game to light', fail.lamps.join(' '));
