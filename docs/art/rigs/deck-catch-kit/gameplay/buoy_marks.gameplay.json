@@ -304,10 +304,15 @@
       "source": "deck-loop kit"
     },
     "SideDragger": {
-      "pri": "#9c4a3c",
-      "sec": "#e0b13a",
-      "top": "#2a3b52",
-      "source": "deck-loop kit"
+      "pri": "#3a6ea5",
+      "sec": "#d8c8a0",
+      "top": "#1d2226",
+      "source": "deck-loop kit, recoloured (owner ruling 12-05)",
+      "was": {
+        "pri": "#9c4a3c",
+        "sec": "#e0b13a",
+        "top": "#2a3b52"
+      }
     },
     "SternTrawler": {
       "pri": "#4a5a66",
@@ -391,7 +396,7 @@
       "harbour": "Nine Mile Creek",
       "lobster": true,
       "scheme": "SideDragger",
-      "old": "BuoyScheme SideDragger; no pot day yet"
+      "old": "BuoyScheme SideDragger (rust / yellow / navy: the player’s colours swapped); no pot day yet"
     },
     {
       "id": "owner.landry_monique",

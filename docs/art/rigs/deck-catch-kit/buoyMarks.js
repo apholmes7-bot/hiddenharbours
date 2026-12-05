@@ -5,7 +5,8 @@
    float's two coats (pot-float-kit/potFloatRig.js, PotFloatPaint): body = pri, band = sec.
 
    KEPT, NOT REPAINTED. The eight schemes the deck-loop kit registers (and BoatOwnerContentTests holds one owner each) are
-   carried over verbatim; so is the player's own default (GameConfig PlayerPotFloatColour / PlayerPotFloatBandColour). Only the
+   carried over verbatim, but for SideDragger, recoloured by the owner's ruling of 12-05 (it was the player's two colours
+   the other way round); so is the player's own default (GameConfig PlayerPotFloatColour / PlayerPotFloatBandColour). Only the
    fishers who have no mark of their own get a new one: Monique Landry at St Peters (whose boat-owner row in the open St Peters
    pot-boat work borrows Leo Arsenault's LobsterBoat scheme, and whose float body there is the player's yellow), Basil Samson
    (St Peters licence #2, no gear yet) and Armand Chiasson (the arrival skipper, whose row borrows Marie Gallant's CapeIslander).
@@ -27,7 +28,9 @@
     Punt:          { pri: '#2ba39a', sec: '#eef0ea', top: '#e0b13a', source: 'deck-loop kit' },
     CapeIslander:  { pri: '#7fa08c', sec: '#2a3b52', top: '#eef0ea', source: 'deck-loop kit' },
     LobsterBoat:   { pri: '#b5403a', sec: '#eef0ea', top: '#1d2226', source: 'deck-loop kit' },
-    SideDragger:   { pri: '#9c4a3c', sec: '#e0b13a', top: '#2a3b52', source: 'deck-loop kit' },
+    // SideDragger recoloured by the owner's ruling of 12-05: the deck-loop kit's rust / yellow / navy was the player's two colours
+    // the other way round. Now blue / cream / black, distinct from every scheme and the player's (the deck-loop kit still holds the old colours)
+    SideDragger:   { pri: '#3a6ea5', sec: '#d8c8a0', top: '#1d2226', source: 'deck-loop kit, recoloured (owner ruling 12-05)', was: { pri: '#9c4a3c', sec: '#e0b13a', top: '#2a3b52' } },
     SternTrawler:  { pri: '#4a5a66', sec: '#e0862e', top: '#eef0ea', source: 'deck-loop kit' },
     CoastalPacket: { pri: '#9c2f24', sec: '#4e7d52', top: '#e0d8c4', source: 'deck-loop kit' },
     Tanker:        { pri: '#8a8f94', sec: '#9c2f24', top: '#1d2226', source: 'deck-loop kit' },
@@ -51,7 +54,7 @@
     { id: 'owner.macdonald_ross', name: 'Ross MacDonald', harbour: 'Nine Mile Creek', lobster: true, scheme: 'SternTrawler',
       old: 'BuoyScheme SternTrawler; no pot day yet' },
     { id: 'owner.campbell_hughie', name: 'Hughie Campbell', harbour: 'Nine Mile Creek', lobster: true, scheme: 'SideDragger',
-      old: 'BuoyScheme SideDragger; no pot day yet' },
+      old: 'BuoyScheme SideDragger (rust / yellow / navy: the player\u2019s colours swapped); no pot day yet' },
     { id: 'owner.landry_monique', name: 'Monique Landry', harbour: 'St Peters', lobster: true, scheme: 'StPetersRose',
       old: 'none on main; the open St Peters pot-boat work gives her BuoyScheme LobsterBoat (Leo Arsenault’s) and a float body (0.95, 0.72, 0.12), the player’s yellow' },
     { id: 'npc.basil_samson', name: 'Basil Samson', harbour: 'St Peters', lobster: true, scheme: 'SamsonLime',
