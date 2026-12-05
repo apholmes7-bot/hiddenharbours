@@ -35,7 +35,8 @@ namespace HiddenHarbours.Player
     [DisallowMultipleComponent]
     [RequireComponent(typeof(FuelLevelPresenter))]
     [AddComponentMenu("Hidden Harbours/Carriable Fuel Container")]
-    public sealed class CarriableFuelContainer : MonoBehaviour, IInteractable, ICarriable, IMultiActionInteractable
+    public sealed class CarriableFuelContainer : MonoBehaviour, IInteractable, ICarriable, IMultiActionInteractable,
+                                                 IDeckSetDownItem
     {
         [Tooltip("Stable id — the art highlight matches on it, and it is the resolver's LAST tie-break. " +
                  "⚠️ Must be unique among live registrants: two cans sharing an id make the resolver's " +
@@ -124,7 +125,7 @@ namespace HiddenHarbours.Player
         /// than at her feet. Reporting the truth keeps <see cref="WorldPosition"/> meaning one thing for
         /// every candidate (it is what the art highlight will draw at); <see cref="HeldReachMeters"/> is
         /// what stops that honesty costing anything.</summary>
-        public Vector2 WorldPosition => transform.position;
+        public Vector2 WorldPosition => DeckSetDownItems.WorldPosition(_deck, this, transform);
 
         /// <inheritdoc/>
         public float ReachMeters => IsCarried ? HeldReachMeters : _reachMeters;
@@ -133,13 +134,9 @@ namespace HiddenHarbours.Player
         /// no mode flag anywhere.</summary>
         public int Priority => IsCarried ? InteractPriority.Held : LooseRung();
 
-        /// <summary>On your own two feet only.
-        ///
-        /// <para><b>Deck carrying is out of scope on purpose.</b> A can set down on a deck has to RIDE that
-        /// hull — rock, heave and all — which is the deck-occupant seam's twelve measured slots, not a
-        /// re-parent. So the deck is not offered: board while carrying and you keep hold of it (which is
-        /// what a person does), and you set it down when you step ashore.</para></summary>
-        public InteractContext Contexts => InteractContext.OnFoot;
+        /// <summary>On your own two feet and on a boat's deck: set down aboard, the can rides the hull at its
+        /// deck spot (<see cref="IDeckSetDown"/>) and is picked up again from the deck or the wharf beside her.</summary>
+        public InteractContext Contexts => InteractContext.OnFoot | InteractContext.OnDeck;
 
         /// <inheritdoc/>
         public bool RequiresFacing => _requiresFacing;
@@ -196,7 +193,7 @@ namespace HiddenHarbours.Player
 
             bool wasCarried = IsCarried;
             bool handsFull = wasCarried && CarryRung.HandsFullBesideLooseThing(_hands, actor);
-            CarryRefusal refusal = wasCarried ? _hands.TryPlace(this) : _hands.TryPickUp(this);
+            CarryRefusal refusal = wasCarried ? _hands.TryPlace(this, actor.Context == InteractContext.OnDeck) : _hands.TryPickUp(this);
 
             if (refusal != CarryRefusal.None)
             {
@@ -293,6 +290,7 @@ namespace HiddenHarbours.Player
             // hands in the game; a carrier that is not CarryHands would leave this null and IsCarried
             // false, which is the correct answer to "am I in the fisher's hands" when it is not.
             _hands = carrier as CarryHands;
+            _deck = null;
             if (_ySort == null) _ySort = GetComponent<YSortSprite>();
             if (_ySort != null) _ySort.enabled = false;
         }
@@ -303,6 +301,7 @@ namespace HiddenHarbours.Player
         /// static, which is that component's documented one-shot re-sort.</summary>
         public void OnPlaced()
         {
+            _deck = null;
             if (_ySort == null) _ySort = GetComponent<YSortSprite>();
             if (_ySort != null) _ySort.enabled = true;
             SetDrawnElsewhere(false);   // a can on the ground is drawn: nothing else is hiding it
@@ -329,6 +328,38 @@ namespace HiddenHarbours.Player
         public bool DrawnElsewhere => _renderer != null && _renderer.forceRenderingOff;
 
         private SpriteShadow _shadow;
+
+        // ---- set down on a boat's deck (IDeckSetDownItem) -------------------------------------------
+
+        private IDeckSetDown _deck;   // the deck it stands on, or null
+
+        /// <summary>True while this can stands on a boat's deck.</summary>
+        public bool OnDeck => DeckSetDownItems.Live(_deck) != null;
+
+        /// <inheritdoc/>
+        public SpriteRenderer DeckRenderer
+        {
+            get
+            {
+                if (_renderer == null) _renderer = GetComponent<SpriteRenderer>();
+                return _renderer;
+            }
+        }
+
+        /// <summary>The deck holds it now: its Y-sort stands down (the deck writes the order), it is drawn as
+        /// its sprite, and its sun shadow goes quiet (that shadow is cast for level ground, not a rocking deck).</summary>
+        public void OnSetDownOnDeck(IDeckSetDown deck)
+        {
+            _deck = deck;
+            if (_ySort == null) _ySort = GetComponent<YSortSprite>();
+            if (_ySort != null) _ySort.enabled = false;
+            SetDrawnElsewhere(false);
+            if (_shadow != null) _shadow.Quiet = true;
+        }
+
+        /// <summary>The can's baked facing for the heading the deck states (the hull's plus its bearing).</summary>
+        public void ShowDeckHeading(float compassDegrees)
+            => ShowFacing(CarryMath.BakedFacingIndex(compassDegrees, BakedFacings));
 
         /// <summary>
         /// Give this instance its stable id — for a spawner, which is the only thing that knows how many
