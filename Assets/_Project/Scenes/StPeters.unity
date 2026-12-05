@@ -178165,6 +178165,55 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Boats::HiddenHarbours.Boats.MooredBoat
   _owner: {fileID: 11400000, guid: 8a83616f58834b7893e557238988ad7f, type: 2}
   _headingDegrees: 90
+--- !u!1 &771979072
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 103250484}
+  - component: {fileID: 1878814352}
+  m_Layer: 0
+  m_Name: StPetersPickingBeds
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &103250484
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 771979072}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1878814352
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 771979072}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f450bd6cffbd478981492478352c8bd8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Fishing::HiddenHarbours.Fishing.PickingBedHost
+  _beds:
+  - {fileID: 11400000, guid: 934916f6e3234b16a116928e2c3aea11, type: 2}
+  - {fileID: 11400000, guid: 4cb6f5a10eff453b906ac16d758756dd, type: 2}
+  - {fileID: 11400000, guid: 473244611f5940479d334a37db76ebbc, type: 2}
+  - {fileID: 11400000, guid: d4f3456f02284064bc78b0a7af86594d, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -178234,3 +178283,4 @@ SceneRoots:
   - {fileID: 1946273810}
   - {fileID: 1449665083}
   - {fileID: 688398618}
+  - {fileID: 103250484}
