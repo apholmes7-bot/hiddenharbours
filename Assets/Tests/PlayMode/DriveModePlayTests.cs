@@ -492,6 +492,14 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return EnterDriveForwardAndLeave("Assets/_Project/Data/Vehicles/FamilyVan.asset", "family van");
         }
 
+        /// <summary>The SUV through her SHIPPED assets, exactly as the sedan and the family van: in at her
+        /// real driver's door, forward along her nose under a held throttle, stopped, and out again.</summary>
+        [UnityTest]
+        public IEnumerator TheShippedSuvIsEnteredDrivenForwardAndLeft()
+        {
+            yield return EnterDriveForwardAndLeave("Assets/_Project/Data/Vehicles/Suv4Door.asset", "SUV");
+        }
+
         /// <summary>
         /// One shipped road car, end to end: parked as a builder parks a truck, the player at her real
         /// driver's door, the one interact verb takes the wheel, a held throttle drives her forward along
