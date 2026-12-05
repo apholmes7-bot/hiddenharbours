@@ -9,7 +9,8 @@
               shed's kit has no lit panes at all, so its BEFORE is dark glass)
      AFTER    the same night with every emitter off, and the _glow overlay over it: warm window glass and nothing else
      LAMPS    AFTER again with the lamp record marked (review marks only, not in any picture): a cyan ring where the game lights a
-              lamp that shows in this facing, a magenta ring where the building hides it
+              lamp that shows in this facing, a magenta ring where the building hides it; a string light is a dotted line between
+              rings at its two ends (cyan where any of its bulbs shows)
    Under them, a close-up strip at 3x (the only enlarged pictures on the sheet, marked 3X): BEFORE and AFTER of a few panes that
    show each case of the rule (three steps, two steps, one step, a dim roof light, a curtain, parted curtains, a blind).
    Labels are drawn in a 3x5 review font at 2x; they are not part of any sprite. */
@@ -51,10 +52,14 @@ for (const b of BL.list()) {
   const marked = after.slice(), ring = (cx, cy, col) => { for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const r = Math.max(Math.abs(dx), Math.abs(dy)); if (r !== 3 && r !== 4) continue;
     const X = Math.floor(cx) + dx, Y = Math.floor(cy) + dy; if (X < 0 || Y < 0 || X >= W || Y >= m.h) continue; const d = (Y * W + X) * 4; marked[d] = col[0]; marked[d + 1] = col[1]; marked[d + 2] = col[2]; marked[d + 3] = 255; } };
   for (const L of m.cells[0].lamps) ring(L.atPx[0], L.atPx[1], L.visible ? CYAN : MAGENTA);
+  const dot = (X, Y, col) => { if (X < 0 || Y < 0 || X >= W || Y >= m.h) return; const d = (Y * W + X) * 4; marked[d] = col[0]; marked[d + 1] = col[1]; marked[d + 2] = col[2]; marked[d + 3] = 255; };
+  for (const S of m.cells[0].strings || []) { const col = S.visible ? CYAN : MAGENTA, [p, q] = S.atPx, n = Math.ceil(Math.max(Math.abs(q[0] - p[0]), Math.abs(q[1] - p[1])));
+    for (let k = 0; k <= n; k += 3) { const t = n ? k / n : 0; dot(Math.floor(p[0] + (q[0] - p[0]) * t), Math.floor(p[1] + (q[1] - p[1]) * t), col); }
+    ring(p[0], p[1], col); ring(q[0], q[1], col); }
   let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1; for (let y = c.y; y < c.y + c.ch; y++) for (let x = c.x; x < c.x + c.cw; x++) if (m.day[(y * W + x) * 4 + 3]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
   x0 = Math.max(c.x, x0 - 4); y0 = Math.max(c.y, y0 - 4); x1 = Math.min(c.x + c.cw - 1, x1 + 4); y1 = Math.min(c.y + c.ch - 1, y1 + 4);
-  const w = x1 - x0 + 1, h = y1 - y0 + 1, nl = m.cells[0].lamps.length;
-  tiles.push({ name: b.name + (b.route === 'plant' ? '' : ' (CELL ' + c.cell + ', DIR ' + c.dir + ')') + ' - ' + nl + ' LAMP' + (nl === 1 ? '' : 'S'), W, x0, y0, w, h, pics: [m.day, m.before, after, marked], tw: Math.max(NP * w + (NP - 1) * GAP, textW(b.name + ' (CELL 0, DIR 0) - 00 LAMPS')), th: 2 * h + 3 * GAP + 18 });
+  const w = x1 - x0 + 1, h = y1 - y0 + 1, nl = m.cells[0].lamps.length, ns = (m.cells[0].strings || []).length;
+  tiles.push({ name: b.name + (b.route === 'plant' ? '' : ' (CELL ' + c.cell + ', DIR ' + c.dir + ')') + ' - ' + nl + ' LAMP' + (nl === 1 ? '' : 'S') + (ns ? ', ' + ns + ' STRING' + (ns === 1 ? '' : 'S') : ''), W, x0, y0, w, h, pics: [m.day, m.before, after, marked], tw: Math.max(NP * w + (NP - 1) * GAP, textW(b.name + ' (CELL 0, DIR 0) - 00 LAMPS, 0 STRINGS')), th: 2 * h + 3 * GAP + 18 });
   // close-up candidates: the windows of the show cell, in picture pixels
   for (const v of c.windows) picks.push({ b: b.name, treat: v.treat, steps: Math.max(...c.panes.filter(p => v.panes.includes(p.i)).map(p => p.steps)), box: v.box.map((q, k) => q + c.off[k % 2]), W, before: m.before, after, level: 1 });
   for (const p of c.panes.filter(p => p.level === 2)) picks.push({ b: b.name, treat: 'dim roof light', steps: p.steps, box: p.box.map((q, k) => q + c.off[k % 2]), W, before: m.before, after, level: 2 });
@@ -74,7 +79,7 @@ const K = 3, slot = (c) => Math.max(2 * c.w * K + GAP, textW(c.label)) + 3 * GAP
 const cw = Math.min(MAXW, close.reduce((a, c) => a + slot(c), GAP)); let cx = GAP, nrow = 1; for (const c of close) { if (cx + slot(c) > MAXW) { cx = GAP; nrow++; } cx += slot(c); } const chh = nrow * rowH + 20;
 const sheetW = Math.max(...rows.map(r => r.w), Math.min(cw, MAXW)), sheetH = 40 + rows.reduce((a, r) => a + r.h + GAP * 2, 0) + chh + 40;
 const img = canvas(sheetW, sheetH, PAPER);
-text(img, GAP, 10, 'NINE MILE CREEK WARM GLASS - DAY, BEFORE (FLAT PANES, PAINTED LAMPS), AFTER (WARM GLASS ONLY), LAMP RECORD (CYAN: SHOWS, MAGENTA: HIDDEN) - 1X ON MID-GREY AND MID-GREEN', INK);
+text(img, GAP, 10, 'NINE MILE CREEK WARM GLASS - DAY, BEFORE (FLAT PANES, PAINTED LAMPS), AFTER (WARM GLASS ONLY), LAMP RECORD (CYAN: SHOWS, MAGENTA: HIDDEN; STRING LIGHT: DOTTED LINE BETWEEN ITS END RINGS) - 1X ON MID-GREY AND MID-GREEN', INK);
 let y = 40;
 for (const r of rows) { for (const t of r.tiles) { text(img, t.x, y, t.name, INK);
     for (const [gi, ground] of [[0, GREY], [1, GREEN]]) { const gy = y + 18 + gi * (t.h + GAP); fill(img, t.x - 4, gy - 4, NP * t.w + (NP - 1) * GAP + 8, t.h + 8, ground);

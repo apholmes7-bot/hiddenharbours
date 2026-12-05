@@ -36,6 +36,17 @@ const PANE = ['shade', 'edge', 'mid', 'centre'].map(k => WG.RAMP[k]), STEP = { [
       for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const X = x + dx, Y = y + dy, j = Y * W + X; if ((dx || dy) && X >= 0 && Y >= 0 && X < W && Y < H && g.rgba[j * 4 + 3] && g.rgba.slice(j * 4, j * 4 + 3).join() === c) same = true; }
       if (!same) specks++; } }
   row(specks === 0, 'rule.noSpeck', n + ' skewed panes (' + [...treats].sort().join(', ') + '): ' + specks + ' pixels alone in their tone'); }
+{ // string lights: two sagging strings meeting at a pole become two strings (the pole bulb the end of both); lamps that are not
+  // bulbs, or not evenly spaced, or of another emitter, stay lamps
+  const L = [], add = (x, y, z, emitter, size) => L.push({ key: [x, y, z].join(','), emitter, model: [x, y, z], size, atPx: [x * 10, y * 10], visible: true, px: 1 }), B = [0.09, 0.09, 0.08];
+  for (let k = 0; k <= 8; k++) add(+(k * 0.75).toFixed(2), 5, +(3.5 - 0.3 * Math.sin(Math.PI * k / 8)).toFixed(2), 'lamp', B);   // 9 bulbs along x
+  for (let k = 1; k <= 5; k++) add(6, +(5 - k * 1.2).toFixed(2), +(3.5 - 0.3 * Math.sin(Math.PI * k / 5)).toFixed(2), 'lamp', B); // 5 more along y from the pole
+  add(-3, 0, 2.9, 'lamp', [0.06, 0.1, 0.06]); add(-3, 0.7, 2.9, 'lamp', [0.06, 0.1, 0.06]); add(-3, 0.9, 2.9, 'lamp', [0.06, 0.1, 0.06]); add(-3, 1.6, 2.9, 'lamp', [0.06, 0.1, 0.06]); // uneven
+  add(10, 0, 3, 'lamp', [0.2, 0.16, 0.12]); add(11, 0, 3, 'lamp', [0.2, 0.16, 0.12]); add(12, 0, 3, 'lamp', [0.2, 0.16, 0.12]);   // evenly spaced, but not bulbs
+  add(20, 0, 3, 'lamp:a', B); add(21, 0, 3, 'lamp:b', B); add(22, 0, 3, 'lamp:a', B);                                         // mixed emitters
+  const S = WG.stringsOf(L), got = S.strings.map(t => t.bulbs + '@' + t.ends.map(e => e[0] + ',' + e[1]).join('-')).join(' ');
+  row(S.strings.length === 2 && got === '9@0,5-6,5 6@6,-1-6,5' && S.lamps.length === 10 && S.strings.every(t => t.sag > 0.25 && t.atPx.length === 2), 'rule.strings',
+    'string lights become strings (two ends, a bulb count, a sag): ' + got + '; ' + S.lamps.length + ' lamps left as lamps (uneven, not bulbs, mixed emitters)'); }
 { // picture mode finds the panes the tags find, on a re-rendered hall (no frame given)
   const BL = require('../lib/buildings.cjs'), b = BL.list().find(x => x.name === 'NmcCommunityHall_exterior'), c = BL.cellsOf(b, 1, 1)[0], r = BL.renderCell(b, c);
   const p = WG.fromPictures(b.name, { w: r.w, h: r.h, rgba: r.day }, { w: r.w, h: r.h, rgba: r.night });
@@ -92,6 +103,29 @@ for (const e of man.buildings) {
         if (Math.abs(c.atPx[0] - sp.pivotPx[0] - c.fromPivotPx[0]) > 0.11 || Math.abs(c.atPx[1] - sp.pivotPx[1] - c.fromPivotPx[1]) > 0.11) lbad.push(a.id + ' pivot offset ' + c.cell);
         const X = Math.floor(c.atPx[0]), Y = Math.floor(c.atPx[1]); if (c.shows && !dp[(Y * W + X) * 4 + 3]) lbad.push(a.id + ' on a transparent day pixel in cell ' + c.cell); } } }
   row(lbad.length === 0, e.name + '.lamps', lbad.length ? lbad.slice(0, 4).join('; ') : (L.lamps.length + ' lamps recorded in ' + path.basename(lf) + ' (metres, height, a pixel position and pivot offset per cell), none painted'));
+  // string lights: each a string (two end points in metres with a height, a bulb count, both ends' pixels per cell), none left
+  // as single bulbs; no fire recorded
+  const sbad = [], ST = (L && L.strings) || [];
+  if (L && (!Array.isArray(L.strings) || ST.length !== e.strings)) sbad.push('strings missing or count');
+  for (const t of ST) { const ok = t.ends.length === 2 && t.ends.every(q => q.metres.length === 2 && q.metres.every(Number.isFinite) && Number.isFinite(q.height) && q.height > 0);
+    if (!ok) { sbad.push(t.id + ' ends'); continue; }
+    if (!(Number.isInteger(t.bulbs) && t.bulbs >= WG.STRING_MIN)) sbad.push(t.id + ' bulbs');
+    const span = Math.hypot(t.ends[1].metres[0] - t.ends[0].metres[0], t.ends[1].metres[1] - t.ends[0].metres[1]); if (Math.abs(span / (t.bulbs - 1) - t.spacingMetres) > 0.011) sbad.push(t.id + ' spacing');
+    if (!(t.sagMetres >= 0) || !t.cells.length) sbad.push(t.id + ' sag or cells');
+    for (const c of t.cells) { const cell = e.cells.find(q => q.cell === c.cell), sp = e.sprites.find(q => q.day === c.sprite);
+      if (!cell || !sp || c.atPx.length !== 2 || c.fromPivotPx.length !== 2) { sbad.push(t.id + ' cell ' + c.cell); continue; } const [cx, cy, cw, ch] = cell.rectPx;
+      c.atPx.forEach((p, k) => { if (!(p[0] >= cx && p[0] < cx + cw && p[1] >= cy && p[1] < cy + ch)) sbad.push(t.id + ' end ' + k + ' outside cell ' + c.cell);
+        if (Math.abs(p[0] - sp.pivotPx[0] - c.fromPivotPx[k][0]) > 0.11 || Math.abs(p[1] - sp.pivotPx[1] - c.fromPivotPx[k][1]) > 0.11) sbad.push(t.id + ' end ' + k + ' pivot offset ' + c.cell); }); } }
+  row(sbad.length === 0, e.name + '.strings', sbad.length ? sbad.slice(0, 4).join('; ') : ST.length + ' string lights recorded as strings (' + ST.reduce((n, t) => n + t.bulbs, 0) + ' bulbs): two end points (metres, height, both ends’ pixels and pivot offsets per cell) and a bulb count each');
+  const fires = L ? L.lamps.concat(ST).filter(a => /^fire(:|$)/.test(a.emitter)).length : 0;
+  row(!!L && fires === 0, e.name + '.noFire', fires ? fires + ' fire entries recorded (a fire is not a lamp)' : 'no fire (stove) entry in the lamp record');
+  // any three single lamps of one emitter and one bulb size, the middle one halfway between the other two, would be a string
+  // left as bulbs: none may be
+  let loose = 0; const LL = L ? L.lamps : [];
+  for (let i = 0; i < LL.length; i++) for (let j = 0; j < LL.length; j++) { if (i === j) continue; const a = LL[i], b = LL[j]; if (a.emitter !== b.emitter || a.sizeMetres.join() !== b.sizeMetres.join() || Math.max(...a.sizeMetres) > WG.STRING_BULB) continue;
+    const half = Math.hypot(b.metres[0] - a.metres[0], b.metres[1] - a.metres[1]) / 2; if (!half || half > WG.STRING_GAP) continue; const mid = [(a.metres[0] + b.metres[0]) / 2, (a.metres[1] + b.metres[1]) / 2];
+    if (LL.some((c, k) => k !== i && k !== j && c.emitter === a.emitter && c.sizeMetres.join() === a.sizeMetres.join() && Math.hypot(c.metres[0] - mid[0], c.metres[1] - mid[1]) <= WG.STRING_TOL * half)) loose++; }
+  row(!!L && loose === 0, e.name + '.noLooseBulbs', loose ? loose / 2 + ' runs of three single lamps that are a string light recorded bulb by bulb' : 'no string light recorded bulb by bulb (no three like bulbs evenly in a row among the single lamps)');
   const lm = M.readOr(lf + '.meta'); row(!!lm && /^TextScriptImporter:/m.test(lm) && /^guid: [0-9a-f]{32}$/m.test(lm), e.name + '.lampsMeta', 'the lamp record has its own text-asset .meta');
   // the meta: the importer lock, and the day picture's sprites one for one
   const gm = M.readOr(glowF + '.meta'), dm = M.readOr(dayF + '.meta'), gs = gm ? M.sheetSprites(gm) : [], ds = M.sheetSprites(dm);

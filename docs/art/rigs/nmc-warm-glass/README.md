@@ -7,7 +7,8 @@ Nine Mile Creek building on `main` that has window glass.
 **A night picture is warm window glass in two or three flat steps, and nothing else.** No lamp head or lens, no sign
 lighting, no pool of light on a wall or the ground: the game lights the lamps. So every lamp of a piece is recorded instead,
 in a `<day name>_lamps.json` beside its day picture (where it is in metres, how high, and where it lands in pixels in every
-cell), and the overlay never paints it.
+cell), and the overlay never paints it. A string of lights is recorded as one string: its two end points and its bulb
+count.
 
 Node 18+, built-ins only. No Unity, no browser. Run from the repository root:
 
@@ -42,8 +43,9 @@ const WG = require('../nmc-warm-glass/warmGlass.cjs');
 const glow = WG.glowOf('grocery_8f3fde', nightRender);     // a light pass render { w, h, rgba, frame } (NmcStores: { ..., fr })
 const glow = WG.fromPictures('grocery_8f3fde', day, night, { isPane }); // or two pictures { w, h, rgba } of one size, no tags
 const glow = WG.fromMask('SetPiece_shed', w, h, mask, keys); // or a pane mask you already have (0 none, 1 window, 2 roof light)
-// glow = { w, h, rgba, labels, panes, windows, unframed, lamps }: write glow.rgba as <day name>_glow.png beside the day
-// picture (warm window glass only), and glow.lamps into the piece's <day name>_lamps.json (the game lights them)
+// glow = { w, h, rgba, labels, panes, windows, unframed, lamps, strings }: write glow.rgba as <day name>_glow.png beside the
+// day picture (warm window glass only), and glow.lamps and glow.strings into the piece's <day name>_lamps.json (the game
+// lights them)
 ```
 
 The one call a pull request with its own night pictures needs is the first line (or the second, with no tags):
@@ -55,7 +57,9 @@ roof light) and keys each window by its glass face id (`gb.fid`), so one window 
 Every other emitter (`lamp`, `lamp:<anything>`, a sign light) is a lamp: never painted, and returned in `glow.lamps`, one
 entry per lamp (its emitter faces grouped where their boxes touch), with its centre in the model's metres and height and its
 centre in picture pixels in this render (`model`, `atPx`, `visible`, `px`), keyed by its model position so a lamp is the same
-lamp from every facing. `bake.cjs` (`lampRecord`) shows how this kit turns those into a `_lamps.json`.
+lamp from every facing. Bulbs that make a string light come back in `glow.strings` instead, one entry per string (rule 10).
+A fire (`fire:<anything>`, or a face the kit marks as fire, such as a wharf shed's stove) is neither glass nor a lamp: it
+is not painted and not recorded. `bake.cjs` (`lampRecord`) shows how this kit turns those into a `_lamps.json`.
 `fromPictures` needs no tags: a pane pixel is opaque in both pictures and lit at night (R >= 170, R >= G >= B, R - B >= 60). It
 cannot tell a lamp lens from a pane, so it paints every lit run as a pane unless `o.isPane(box, px)` keeps some out; the runs
 it keeps out come back in `glow.lamps` (picture pixels only: `atPx`, `box`, `px`; it knows no metres). A night picture with
@@ -158,14 +162,19 @@ lists it. (The loose glass found here has 18 % to 100 % of its surround transpar
 **10. Lamps are recorded, never painted.** A lamp head or lens, a lantern, a sign lamp, a string-light bulb, and the light
 any of them throws, are not in a night picture: the overlay is glass only, and the building under it is the unlit night (the
 light pass with every emitter off). Each lamp goes into the piece's `<day name>_lamps.json` instead, so the game can light
-it:
+it, and each string light as one string:
 
 ```
 { "schema": "hidden-harbours/nmc-lamps@1", "piece", "label", "day", "glow", "ppu": 32, "note", "frame",
   "lamps": [ { "id": "lamp.0", "emitter": "lamp:door", "metres": [x, y], "height": z, "sizeMetres": [dx, dy, dz],
                "kitLight": "light.staff_door",             // the fish plant and hall only: the kit's own light id, where it has one
                "cells": [ { "cell": 4, "rigDir": 4, "sprite": "<day sprite name>", "atPx": [px, py],
-                            "fromPivotPx": [dx, dy], "shows": true }, ... ] }, ... ] }
+                            "fromPivotPx": [dx, dy], "shows": true }, ... ] }, ... ],
+  "strings": [ { "id": "string.0", "emitter": "lamp", "bulbs": 27, "spacingMetres": 0.75, "sagMetres": 0.35,
+                 "bulbSizeMetres": [dx, dy, dz],
+                 "ends": [ { "metres": [x, y], "height": z }, { "metres": [x, y], "height": z } ],
+                 "cells": [ { "cell": 4, "rigDir": 4, "sprite": "<day sprite name>", "atPx": [[px, py], [px, py]],
+                              "fromPivotPx": [[dx, dy], [dx, dy]], "shows": true }, ... ] }, ... ] }
 ```
 
 - `metres` and `height`: the lamp's centre in the piece's own model frame, whose origin is the piece's ground point. That
@@ -177,9 +186,17 @@ it:
   skip it there.
 - One lamp is the emitter faces of the kit's model whose boxes touch; it is matched across the eight facings by its model
   position, so `lamp.3` is the same lamp in every cell. The ids are in model order (x, then y, then height).
-- Every emitter that is not glass is recorded, with the kit's own emitter name: 88 in all, 81 lamps (`lamp`,
-  `lamp:door`, `lamp:front`, `lamp:bay0..2`) and 7 stove fires inside the wharf sheds (`fire:stove`, which never show
-  from outside: `shows` is false in every cell).
+- **A string light** is at least **3** lamps of one emitter and one size, none over **0.12 m** on a side (a bulb), evenly
+  spaced at most **2 m** apart along one straight line in plan, each within **1/10** of the spacing of its place on the
+  line. It is recorded once, as its two end bulbs (`ends`, each with `metres` and `height`, and both ends' `atPx` and
+  `fromPivotPx` in every cell) and its bulb count (`bulbs`). The bulbs hang evenly from one end to the other; the string
+  sags, so its middle hangs `sagMetres` below the straight line between the ends (`spacingMetres` is the plan distance
+  between bulbs). `shows` is true in a cell where any of its bulbs shows. The first end is the one with the lower x (then
+  y). Where two strings meet at a pole, the bulb there is the end of both: the kit hangs one bulb from each string at the
+  pole, so the counts add up to the kit's bulbs. None of a string's bulbs is also in `lamps`.
+- Every other emitter that is not glass is a lamp, recorded with the kit's own emitter name (`lamp`, `lamp:door`,
+  `lamp:front`, `lamp:bay0..2`): 35 lamps and 3 string lights (48 bulbs, all on the restaurant's patio) in all.
+- A fire is not recorded (the stoves inside the wharf sheds, `fire:stove`, which never show from outside).
 
 ## The overlays (all new files, beside their day pictures)
 
@@ -196,16 +213,16 @@ its own GUID), so the game can read it as a `TextAsset`.
 | `Buildings/NineMileCreek/NmcFishPlant_exterior_glow.png` | the fish plant | 1653 x 788 | 51.656 x 24.625 | 1 | 785, 471 (the building's centre on the ground) | 49 | 39 three-step windows, 10 dim three-step roof lights | 7 |
 | `Buildings/NineMileCreek/NmcCommunityHall_exterior_glow.png` | the community hall | 463 x 581 | 14.469 x 18.156 | 1 | 250, 386 (the building's centre on the ground) | 12 | 12 three-step | 1 |
 | `NineMileCreek/SetPieces/SetPiece_officeTrailer_glow.png` | the harbourmaster's office | 2544 x 271 | 79.5 x 8.469 | 8 | per cell, the day sheet's (cell 4: 1407, 99) | 27 | 27 three-step | 7 |
-| `NineMileCreek/SetPieces/SetPiece_restaurant_glow.png` | the restaurant | 3532 x 1330 | 110.375 x 41.563 | 8 | per cell (cell 4: 373, 880) | 64 | 62 three-step, 2 one-step | 49 (string-light bulbs) |
+| `NineMileCreek/SetPieces/SetPiece_restaurant_glow.png` | the restaurant | 3532 x 1330 | 110.375 x 41.563 | 8 | per cell (cell 4: 373, 880) | 64 | 62 three-step, 2 one-step | 3 + 3 string lights (48 bulbs) |
 | `NineMileCreek/SetPieces/SetPiece_fishMarket_glow.png` | the fish market | 2352 x 266 | 73.5 x 8.313 | 8 | per cell (cell 4: 1287, 122) | 6 | 5 three-step, 1 one-step | 3 |
 | `Buildings/NineMileCreek/NmcWharf_shed_leo_glow.png` | Leo's shed | 3648 x 489 | 114 x 15.281 | 8 | per cell (cell 4: 2052, 344) | 96 | 96 three-step | 1 |
-| `Buildings/NineMileCreek/NmcWharf_shed_marie_glow.png` | Marie's shed | 2512 x 362 | 78.5 x 11.313 | 8 | per cell (cell 4: 1413, 261) | 96 | 96 three-step | 1 + 1 stove fire |
-| `Buildings/NineMileCreek/NmcWharf_shed_yvette_glow.png` | Yvette's shed | 2896 x 381 | 90.5 x 11.906 | 8 | per cell (cell 4: 1629, 265) | 96 | 96 three-step | 1 + 1 stove fire |
-| `Buildings/NineMileCreek/NmcWharf_shed_ross_glow.png` | Ross's shed | 2832 x 379 | 88.5 x 11.844 | 8 | per cell (cell 4: 1593, 265) | 96 | 96 three-step | 1 + 1 stove fire |
-| `Buildings/NineMileCreek/NmcWharf_shed_hughie_glow.png` | Hughie's shed | 2640 x 343 | 82.5 x 10.719 | 8 | per cell (cell 4: 1485, 237) | 96 | 96 three-step | 1 + 1 stove fire |
-| `Buildings/NineMileCreek/NmcWharf_shed_celeste_glow.png` | Celeste's shed | 2464 x 320 | 77 x 10 | 8 | per cell (cell 4: 1386, 221) | 100 | 96 three-step, 4 one-step | 1 + 1 stove fire |
-| `Buildings/NineMileCreek/NmcWharf_shed_alma_glow.png` | Alma's shed | 2512 x 322 | 78.5 x 10.063 | 8 | per cell (cell 4: 1413, 221) | 96 | 96 three-step | 1 + 1 stove fire |
-| `Buildings/NineMileCreek/NmcWharf_shed_dan_glow.png` | Dan's shed | 2320 x 297 | 72.5 x 9.281 | 8 | per cell (cell 4: 1305, 204) | 98 | 96 three-step, 2 one-step | 1 + 1 stove fire |
+| `Buildings/NineMileCreek/NmcWharf_shed_marie_glow.png` | Marie's shed | 2512 x 362 | 78.5 x 11.313 | 8 | per cell (cell 4: 1413, 261) | 96 | 96 three-step | 1 |
+| `Buildings/NineMileCreek/NmcWharf_shed_yvette_glow.png` | Yvette's shed | 2896 x 381 | 90.5 x 11.906 | 8 | per cell (cell 4: 1629, 265) | 96 | 96 three-step | 1 |
+| `Buildings/NineMileCreek/NmcWharf_shed_ross_glow.png` | Ross's shed | 2832 x 379 | 88.5 x 11.844 | 8 | per cell (cell 4: 1593, 265) | 96 | 96 three-step | 1 |
+| `Buildings/NineMileCreek/NmcWharf_shed_hughie_glow.png` | Hughie's shed | 2640 x 343 | 82.5 x 10.719 | 8 | per cell (cell 4: 1485, 237) | 96 | 96 three-step | 1 |
+| `Buildings/NineMileCreek/NmcWharf_shed_celeste_glow.png` | Celeste's shed | 2464 x 320 | 77 x 10 | 8 | per cell (cell 4: 1386, 221) | 100 | 96 three-step, 4 one-step | 1 |
+| `Buildings/NineMileCreek/NmcWharf_shed_alma_glow.png` | Alma's shed | 2512 x 322 | 78.5 x 10.063 | 8 | per cell (cell 4: 1413, 221) | 96 | 96 three-step | 1 |
+| `Buildings/NineMileCreek/NmcWharf_shed_dan_glow.png` | Dan's shed | 2320 x 297 | 72.5 x 9.281 | 8 | per cell (cell 4: 1305, 204) | 98 | 96 three-step, 2 one-step | 1 |
 | `Buildings/NineMileCreek/NmcWharf_bait_shed_glow.png` | the bait shed | 3072 x 413 | 96 x 12.906 | 8 | per cell (cell 4: 1728, 292) | 96 | 96 three-step | 1 |
 | `Buildings/NineMileCreek/NmcWharf_trap_store_glow.png` | the trap store | 3536 x 474 | 110.5 x 14.813 | 8 | per cell (cell 4: 1989, 334) | 96 | 96 three-step | 1 |
 | `Buildings/NineMileCreek/NmcWharf_cold_store_glow.png` | the cold store | 3570 x 1258 | 111.563 x 39.313 | 8 | per cell (cell 4: 3213, 399) | 560 | 310 three-step, 126 two-step, 124 one-step | 4 |
@@ -254,8 +271,8 @@ once with every emitter off (the unlit night the overlay sits on, shown as AFTER
 - **The chandlery** has windows in the set pieces kit (`structure.nmc_chandlery`) but no picture on `main`; when it is baked,
   its bake can call `WG.glowOf('SetPiece_chandlery', nightRender)`.
 - **Lamps and the light they throw** are not in these overlays at all (rule 10): the game lights them from `_lamps.json`.
-- **The restaurant's string lights** are recorded bulb by bulb (49 lamps), because each bulb is its own emitter face in the
-  kit. A game light per bulb may be more than it wants; grouping them into strings is a choice for whoever wires the lamps.
+- **String lights from two pictures alone** (`fromPictures`): with no metres, a string cannot be told from its bulbs, so
+  picture mode returns only pixel runs in `glow.lamps`. Use `glowOf` on a light pass render to get `glow.strings`.
 
 ### A defect found in a day picture on main
 
@@ -269,7 +286,7 @@ kit, which this kit may not edit.
 Not changed here, and nothing is pushed to their branches: each waits for its own session to update, and then needs one
 line in its own bake, `const glow = WG.glowOf(name, nightRender)` (or, with no emitter tags,
 `WG.fromPictures(name, day, night, { isPane })`); it writes `glow.rgba` as `<day name>_glow.png` (glass only) and
-`glow.lamps` into the piece's `<day name>_lamps.json`. Some of their night pictures (north creek, the campground, the south
+`glow.lamps` and `glow.strings` into the piece's `<day name>_lamps.json`. Some of their night pictures (north creek, the campground, the south
 shore) have since reached `main` through another merge; they are still those sessions' pictures to re-bake.
 
 - **#1674** (main street + plaza, `_night` pictures with windows): `grocery_8f3fde`, `lumber_31621d`, `lumberShed_937213`,
@@ -305,7 +322,9 @@ shore) have since reached `main` through another merge; they are still those ses
 
 The rule: the four glass tones are the light pass's `WARM[1..4]`; the band table; synthetic panes of 1 to 20 px give 1, 2
 and 3 steps as the table says; skewed panes (as a side wall draws them) under every treatment come out with no speck; the
-same id and position give the same pixels and another id hashes apart; picture mode finds the same panes as the tags. Per
+same id and position give the same pixels and another id hashes apart; made-up lamps group into the right string lights
+(two strings meeting at a pole) and leave uneven rows, lamps too big for bulbs and mixed emitters as lamps; picture mode
+finds the same panes as the tags. Per
 overlay, from its pixels: size equal to the day picture; the day picture's pixels unchanged; alpha 0 or 255 only; **glass
 only** (every lit pixel one of the four glass tones: no lamp lens, sign light or light pool, no gradient); no keyline
 colour; every lit pixel on an opaque day pixel; no lit run with more than 3 glass steps plus the curtain/blind tone; each
@@ -313,6 +332,9 @@ step meets only the next; no 2x2 checkerboard; **no speck** (in every run of 3 p
 neighbours in its own tone); the `.meta` lock (PPU 32, point, uncompressed, no mips) and its sprites equal to the day
 sprites' rects and pivots; its own GUID. Per lamp record: schema, piece and count; finite metres and a height above
 ground; every cell's pixel position inside that cell, its pivot offset equal to `atPx` minus the sprite pivot, and a lamp
-that shows sitting on an opaque day pixel; its text-asset `.meta`. `sources.json` pins every script and record.
+that shows sitting on an opaque day pixel; every string light held as a string (two ends with metres and a height, a bulb
+count of 3 or more, a spacing that agrees with the ends, both ends' pixels inside each cell with their pivot offsets); **no
+fire entry**; **no string light left as single bulbs** (no three single lamps of one emitter and one bulb size with one
+halfway between the other two); its text-asset `.meta`. `sources.json` pins every script and record.
 `--rebake` re-renders all seventeen and requires the committed overlays and lamp records byte for byte (the lamp record
 refuses to be written unless the model's origin lands on the sprite pivot in every cell).
