@@ -252,7 +252,7 @@
         anchors: { role: o.role, counter: HM ? [2.8, yD + 0.8, 0] : null, vendor: HM ? { seller: 'seller.nmc_harbourmaster', at: [2.8, 0.3, 1.5], sells: 'the cod licence (LicenseVendor on this counter; the game\u2019s LicenseDef)' } : null,
           flag: HM && o.flag ? [X0 + 0.22, hy + 0.95, 3.3] : null, dropBox: HM ? [0.05, yB + 0.95, 1.2] : null,
           words: HMW.concat([{ id: HM ? 'words.nmc_harbourmaster' : 'words.wharf_office', text: o.text, corners: [[sx0, yD + 0.034, sz0], [sx1, yD + 0.034, sz0], [sx1, yD + 0.034, sz1], [sx0, yD + 0.034, sz1]], note: 'the office\u2019s sign, lettered by the game' }]),
-          door: [dx, yB + 0.62, 0], interact: [dx + 0.2, yB + 0.9, 0], porchLight: [dx, yD + 0.1, zF + 1.99], hitch: [-5.62, 0, zF - 0.1] } };
+          door: [dx, yB + 0.62, 0], interact: [dx + 0.2, yB + 0.9, 0], porchLight: [dx, yD + 0.1, zF + 1.99], hitch: [-5.62, 0, zF - 0.1], signLampW: [sx0 + 0.3, yD + 0.31, sz1 + 0.13], signLampE: [sx1 - 0.3, yD + 0.31, sz1 + 0.13], lamps: [{ id: 'lamp.office_porch', anchor: 'porchLight', kind: 'incandescent', colour: '#ffc58a' }, { id: 'lamp.office_sign_w', anchor: 'signLampW', kind: 'incandescent', colour: '#ffc58a' }, { id: 'lamp.office_sign_e', anchor: 'signLampE', kind: 'incandescent', colour: '#ffc58a' }] } };
     },
     notes: 'Stand it with its curb side (the door) to the yard. The hitch is the game\u2019s if it is ever towed: anchors().hitch. The porch light and the windows glow with o.lit while the office is open after dark.',
   };
@@ -369,7 +369,7 @@
       const zd = 0.7 + H * 0.55, yd = t + (b - t) * 0.45 + 0.06;
       box(out, -0.52, 0.52, yd, yd + 0.04, zd - 0.52, zd + 0.52, 'trim', 'daymark.border'); panelY(out, yd + 0.042, 1, -0.44, 0.44, zd - 0.44, zd + 0.44, day, 0.2, 'daymark');
       for (let z = 0.95; z < zt - 0.1; z += 0.3) stick(out, [-0.16, -b * 0.8 + (z / zt) * 0.3, z], [0.16, -b * 0.8 + (z / zt) * 0.3, z], 0.025, 'galv', 'ladder');
-      return { faces: out, mats: mats(['conc', 'galv', 'iron', 'trim', day, lamp]), anchors: { lamp: [0, 0, zt + 0.34], colour: red ? 'red' : 'green', note: 'flashes are the game\u2019s: the lens emits with o.lit' } };
+      return { faces: out, mats: mats(['conc', 'galv', 'iron', 'trim', day, lamp]), anchors: { lamp: [0, 0, zt + 0.34], colour: red ? 'red' : 'green', lamps: [{ id: red ? 'lamp.harbour_light_red' : 'lamp.harbour_light_green', anchor: 'lamp', kind: 'navigation', colour: red ? '#ff3b30' : '#2fe07a' }], note: 'flashes are the game\u2019s: the lens emits with o.lit' } };
     },
     notes: 'Stand on the head block of a breakwater arm, the daymark to the approach. Red on the east (starboard entering), green on the west.',
   };
@@ -511,7 +511,7 @@
       cylX(out, X1 + 0.02, X1 + 0.2, -0.8, 1.1, 0.3, 10, 'iron', 'hose.reel'); cylX(out, X1 + 0.06, X1 + 0.16, -0.8, 1.1, 0.26, 10, 'hose', 'hose');
       for (let k = 0; k < 2; k++) box(out, 2.35, 3.05, 1.55 - 0.02, 2.05, k * 0.36, k * 0.36 + 0.34, 'tote', 'totes');
       return { faces: out, mats: mats(['shake', 'trim', 'galv', 'glass', 'chrome', 'canvasB', 'wood', 'board', 'navy', 'iron', 'lampW', 'chalk', 'siding', 'hose', 'tote', 'conc']),
-        anchors: { counter: [-1.1, Y1 + 0.85, 0], door: [1.55, Y1 + 0.7, 0], iceChest: [-3.9, -0.3, 0.96],
+        anchors: { signLampW: [sx0 + 0.6, yN + 0.42, sz1 + 0.14], signLampE: [sx1 - 0.6, yN + 0.42, sz1 + 0.14], lamps: [{ id: 'lamp.fish_market_sign_w', anchor: 'signLampW', kind: 'incandescent', colour: '#ffc58a' }, { id: 'lamp.fish_market_sign_e', anchor: 'signLampE', kind: 'incandescent', colour: '#ffc58a' }], counter: [-1.1, Y1 + 0.85, 0], door: [1.55, Y1 + 0.7, 0], iceChest: [-3.9, -0.3, 0.96],
           words: [{ id: 'words.nmc_fish_market', text: o.text, corners: [[sx0, yN + 0.044, sz0], [sx1, yN + 0.044, sz0], [sx1, yN + 0.044, sz1], [sx0, yN + 0.044, sz1]], note: 'the name board on the eave over the awning, under two gooseneck lamps' }].concat(W) } };
     },
     notes: 'Stand it with local +Y to the yard (dir 4), beside the harbourmaster\u2019s office. The window, the door lamp and the two sign lamps glow with o.lit while it is open.',

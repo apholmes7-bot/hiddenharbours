@@ -51,7 +51,7 @@ namespace HiddenHarbours.Tests.RigBaking
             ("gameplay/siteLights.gameplay.json", "29afcb1a5fc5c72ae591b7fba6457334813e9967b3417dbac3ffb6a776e81dcd"),
             ("gameplay/sitePost.gameplay.json", "54c5dc635ab345cddec3c03f2c3be877c00021bffab0139f7046c9d32bfe8a41"),
             ("gameplay/wallStairs.gameplay.json", "b787b19bb5a05a6f60a9895ea8c164ed21675bc50176b6e74ad3245b02ec3bbe"),
-            ("nmcSetPieces.js", "2ad211c01fc1fac414edcb55bf03ceac7ba0f0e2389122c088f4ae6354ad4eb1"),
+            ("nmcSetPieces.js", "68977b297d49c35c8adceb526a902830f33a2d65d15f555f9b7bcb97905d8ba7"),
         };
         // Historical stamps are pinned independently of the kit output. No other bytes may differ.
         static readonly Dictionary<string, string> Historical = new Dictionary<string, string>
