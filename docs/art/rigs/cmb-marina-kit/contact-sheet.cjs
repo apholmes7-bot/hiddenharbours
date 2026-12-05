@@ -5,16 +5,18 @@
    (Shore/NmcShore_gardenCape, its day and night pictures), and writes four sheets, each in four bands: day on mid-grey, day on
    mid-green, night on mid-grey, night on mid-green:
      groupA_ashore_1x.png   every shore sprite (Marina/), labelled, 1x
-     groupA_ashore_4x.png   each sign on its building (cropped by the sidecar's board corners) and the small pieces, 4x nearest-neighbour
+     groupA_ashore_4x.png   every piece at 4x nearest-neighbour: the small pieces whole, each building by its signs (the sidecar's board
+                            corners) and its door
      groupA_water_1x.png    every water part (MarinaWater/) at facing 4, the gangway at high, half and low water, labelled, 1x
-     groupA_water_4x.png    the fixtures, a float's deck at its joint and the gangway's head, 4x nearest-neighbour
+     groupA_water_4x.png    every part at 4x nearest-neighbour: the fixtures whole, each module by a window at its deck edge, the
+                            gangway's head at half and low water
    Night: the day picture darkened by the Nine Mile Creek contact sheets' night tint (nmc-shore-kit/contact-sheet.cjs), the night
    picture (_glow here, _night at Nine Mile Creek) drawn over it. The grounds are flat tones, not the game's terrain. */
 const fs = require('fs'), path = require('path'), zlib = require('zlib'), H = require('../nmc-shore-kit/lib/host.cjs'), BK = require('./bake.cjs');
 const KIT = __dirname, ROOT = path.resolve(KIT, '../../../..'), OUT = path.resolve(process.argv[2] || path.join(KIT, 'review'));
 const SHORE = path.join(ROOT, 'Assets/_Project/Art/Sprites/Cumberland/Marina'), WATER = path.join(ROOT, 'Assets/_Project/Art/Sprites/Cumberland/MarinaWater');
 const NMC = path.join(ROOT, 'Assets/_Project/Art/Sprites/NineMileCreek/Shore'), NMC_HOUSE = 'NmcShore_gardenCape';
-const GREY = [128, 128, 128], GREEN = [104, 128, 84], NIGHT = [0.3, 0.36, 0.5], INK = [24, 26, 30], PAPER = [236, 236, 228];
+const CE = Math.cos(40 * Math.PI / 180), GREY = [128, 128, 128], GREEN = [104, 128, 84], NIGHT = [0.3, 0.36, 0.5], INK = [24, 26, 30], PAPER = [236, 236, 228];
 const BANDS = [['DAY ON MID-GREY', GREY, false], ['DAY ON MID-GREEN', GREEN, false], ['NIGHT ON MID-GREY', GREY, true], ['NIGHT ON MID-GREEN', GREEN, true]];
 
 /* any 8-bit RGBA PNG, every row filter (the bakes write filter 0; other writers do not) */
@@ -65,8 +67,11 @@ function run() { fs.mkdirSync(OUT, { recursive: true }); const FONT = BK.load().
   const signs = []; for (const n of names) { const g = JSON.parse(fs.readFileSync(path.join(KIT, 'gameplay', n + '.gameplay.json'), 'utf8')), it = shore.find(s => s.label === n.replace('CmbMarina_', ''));
     for (const b of g.boards || []) { if (!b.cornersPx) continue; const xs = b.cornersPx.map(p => p[0]), ys = b.cornersPx.map(p => p[1]), x0 = Math.min(...xs) - 8, y0 = Math.min(...ys) - 24;
       signs.push(crop(it, x0, y0, Math.max(...xs) + 8 - x0, Math.max(...ys) + 8 - y0, it.label + ' ' + (b.words || ('blank: ' + b.waitingFor)))); } }
+  // every piece at 4x: a small piece whole; a building (whole it would make the sheet ~20,000 px tall) by its signs above and its door here
+  const doors = names.map(n => ({ n, g: JSON.parse(fs.readFileSync(path.join(KIT, 'gameplay', n + '.gameplay.json'), 'utf8')) })).filter(q => q.g.building && q.g.building.door && q.g.building.door.px)
+    .map(({ n, g }) => { const it = shore.find(s => s.label === n.replace('CmbMarina_', '')), [dx, dy] = g.building.door.px; return crop(it, dx - 70, dy - 84, 140, 96, it.label + ' door'); });
   const small = shore.filter(s => s.w <= 120 && s.h <= 170), nmcFront = crop(nmc, nmc.w / 2 - 70, nmc.h - 110, 140, 104, nmc.label + ' front');
-  save('groupA_ashore_4x.png', sheet(FONT, [nmcFront, ...signs, ...small].map(s => scale(s, 4)), 2800, 2));
+  save('groupA_ashore_4x.png', sheet(FONT, [nmcFront, ...signs, ...doors, ...small].map(s => scale(s, 4)), 2800, 2));
   // ---- the water side, facing 4 ----------------------------------------------------------------------------------------------------------------
   const man = JSON.parse(fs.readFileSync(path.join(WATER, 'cmbMarinaWater.today.json'), 'utf8')), sheets = new Map(), page = (f) => sheets.get(f) || sheets.set(f, item(f, readPng(path.join(WATER, f)), opt(path.join(WATER, f.replace(/\.png$/, '_glow.png'))))).get(f);
   const cell = (part) => { const fr = part.frames.find(q => q.dir === 4), pg = page(fr.file), [l, uy, w, h] = fr.rect; return Object.assign(crop(pg, l, pg.h - uy - h, w, h, part.key), { pivot: fr.pivot }); };
@@ -75,7 +80,13 @@ function run() { fs.mkdirSync(OUT, { recursive: true }); const FONT = BK.load().
   const fix = water.filter(c => c.w <= 160 && c.h <= 140), fl = water.find(c => c.label === 'float_walk'), gw = water.find(c => c.label === 'gangway_16_s4');
   // the float is 10.02 m long: its ends stand 160 px each side of its pivot
   const joint = crop(fl, fl.pivot[0] + 160 - 110, fl.pivot[1] - 70, 140, 100, 'float_walk deck, its east end'), head = crop(gw, gw.pivot[0] - 70, gw.pivot[1] - 70, 140, 110, 'gangway_16_s4 head');
-  save('groupA_water_4x.png', sheet(FONT, [nmcFront, joint, head, ...fix].map(s => scale(s, 4)), 2800, 2)); }
+  // every other module at 4x by a window at its deck's edge (the deck stands its elevation, or its freeboard, above the pivot); whole they
+  // would make the sheet ~25,000 px tall
+  const deckZ = (key) => { const p = man.parts.find(q => q.key === key); return (p.elevation || 0) + (p.floating ? p.freeboard || 0 : 0); };
+  const edges = water.filter(c => c.w > 160 || c.h > 140).filter(c => !/^gangway_16_s/.test(c.label) && c.label !== 'float_walk')
+    .map(c => { const cy = c.pivot[1] - deckZ(c.label) * CE * 32; return crop(c, c.pivot[0] - 70, cy - 40, 140, 100, c.label + ' deck edge'); });
+  const lowHead = crop(water.find(c => c.label === 'gangway_16_s8'), gw.pivot[0] - 70, gw.pivot[1] - 70, 140, 110, 'gangway_16_s8 head');
+  save('groupA_water_4x.png', sheet(FONT, [nmcFront, joint, head, lowHead, ...edges, ...fix].map(s => scale(s, 4)), 2800, 2)); }
 
 if (require.main === module) run();
 module.exports = { readPng, run };
