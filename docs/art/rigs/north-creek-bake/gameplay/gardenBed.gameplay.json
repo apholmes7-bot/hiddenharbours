@@ -1,0 +1,114 @@
+{
+ "schema": "hidden-harbours/nmc-key-scene-piece@1",
+ "generatedBy": "north-creek-bake/bake.cjs",
+ "kind": "gardenBed",
+ "scene": "keyscene.nmc_north_creek",
+ "units": "plan metres about the piece’s origin, e east, n north, z up, in its own unturned frame (dir 4, the show face south)",
+ "variants": [
+  {
+   "sprite": "NmcCreek_gardenBed_d4_af2d3bfd",
+   "dir": 4,
+   "options": {
+    "w": 3.2,
+    "d": 1.4,
+    "mix": "perennial"
+   },
+   "kind": "gardenBed",
+   "foot": [
+    -1.6,
+    1.6,
+    -0.7,
+    0.7
+   ],
+   "walk": "none",
+   "collider": null,
+   "sortN": -0.7,
+   "lights": [],
+   "anchors": {}
+  },
+  {
+   "sprite": "NmcCreek_gardenBed_d4_71f625ab",
+   "dir": 4,
+   "options": {
+    "w": 1.8,
+    "d": 3,
+    "mix": "hydrangea"
+   },
+   "kind": "gardenBed",
+   "foot": [
+    -0.9,
+    0.9,
+    -1.5,
+    1.5
+   ],
+   "walk": "none",
+   "collider": null,
+   "sortN": -1.5,
+   "lights": [],
+   "anchors": {}
+  },
+  {
+   "sprite": "NmcCreek_gardenBed_d4_dc054035",
+   "dir": 4,
+   "options": {
+    "w": 2,
+    "d": 1.3,
+    "mix": "boxwood"
+   },
+   "kind": "gardenBed",
+   "foot": [
+    -1,
+    1,
+    -0.65,
+    0.65
+   ],
+   "walk": "none",
+   "collider": null,
+   "sortN": -0.65,
+   "lights": [],
+   "anchors": {}
+  },
+  {
+   "sprite": "NmcCreek_gardenBed_d4_f1ddc90e",
+   "dir": 4,
+   "options": {
+    "w": 3.6,
+    "d": 1.2,
+    "mix": "rose"
+   },
+   "kind": "gardenBed",
+   "foot": [
+    -1.8,
+    1.8,
+    -0.6,
+    0.6
+   ],
+   "walk": "none",
+   "collider": null,
+   "sortN": -0.6,
+   "lights": [],
+   "anchors": {}
+  },
+  {
+   "sprite": "NmcCreek_gardenBed_d4_2e7a9e3f",
+   "dir": 4,
+   "options": {
+    "w": 2.6,
+    "d": 1.2,
+    "mix": "perennial"
+   },
+   "kind": "gardenBed",
+   "foot": [
+    -1.3,
+    1.3,
+    -0.6,
+    0.6
+   ],
+   "walk": "none",
+   "collider": null,
+   "sortN": -0.6,
+   "lights": [],
+   "anchors": {}
+  }
+ ]
+}

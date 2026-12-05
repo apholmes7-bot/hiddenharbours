@@ -72,7 +72,9 @@ MonoBehaviour:
   CrateRowLength: 4
   CrateShownCapacity: 16
   ReturnOverTheSideMeters: 0.9
+  StowAsCrates: 1
   CatchDrawScale: 0.4
+  HandHeightMeters: 0.9
   CatchSortingOrder: 30
   LandingRoute:
   - {x: 101, y: 89.2}

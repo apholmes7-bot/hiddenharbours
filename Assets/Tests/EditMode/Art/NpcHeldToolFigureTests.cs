@@ -199,6 +199,30 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.AreEqual(FigureHeldPropMesh.Refusal.NoMountBone, driver.LastRefusal);
         }
 
+        [Test]
+        public void InABeat_AClipThatAimsNoTool_KeepsTheToolsLastAim_UntilTheToolIsPutDown()
+        {
+            HeldPropMeshDef shovel = Load<HeldPropMeshDef>(ShovelMeshPath);
+            IsoCharacterFigureRenderer figure = Figure(GinnyPath);
+            FigureHeldPropMesh driver = Driver();
+            driver.KeepAimOnToollessClip = true;
+
+            Assert.IsTrue(figure.SetPose(DigState, 0));
+            Assert.IsTrue(driver.TryDraw(true, shovel, HeldPropSockets.RightHandTool, figure, LineWidthPx));
+            Quaternion held = driver.Renderer.transform.localRotation;
+
+            Assert.IsTrue(figure.SetPose(IdleState, 0));
+            Assert.IsTrue(driver.TryDraw(true, shovel, HeldPropSockets.RightHandTool, figure, LineWidthPx),
+                          "stepping round in a beat, the tool left his hand");
+            Assert.Less(Quaternion.Angle(held, driver.Renderer.transform.localRotation), 1e-3f,
+                        "the tool's aim moved on a clip that aims none");
+
+            driver.Hide();
+            Assert.IsFalse(driver.TryDraw(true, shovel, HeldPropSockets.RightHandTool, figure, LineWidthPx),
+                           "a put-down tool came back on a clip that aims none");
+            Assert.AreEqual(FigureHeldPropMesh.Refusal.ClipAimsNoTool, driver.LastRefusal);
+        }
+
         // ================================================================ the villager's figure at work
 
         [Test]

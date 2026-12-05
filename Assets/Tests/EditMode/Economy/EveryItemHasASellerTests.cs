@@ -82,6 +82,10 @@ namespace HiddenHarbours.Tests.Economy
             ["stowage.camper_*"] = "built into the camper: comes with the camper's deed, never sold on its own",
             ["stowage.shed_*"] = "built into the small shed on the camper lot: comes with the camper's deed, never sold on its own",
 
+            // ---- Limited-class licences: issued and passed between fishers, never sold over a counter --
+            ["license.lobster"] = "limited class (LicenseDef.NotSoldOverCounter): no counter sells it; needs: the fisheries registry and licence transfer",
+            ["license.rock_crab"] = "limited class (LicenseDef.NotSoldOverCounter): no counter sells it; needs: the fisheries registry and licence transfer",
+
             // ---- Regional lobster builds with no yard in their region yet ----------------------------
             ["boat.lobster_inshore_open_fundy"] = "needs shop: a Bay of Fundy boatyard",
             ["boat.lobster_inshore_hardtop_fundy"] = "needs shop: a Bay of Fundy boatyard",

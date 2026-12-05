@@ -31,5 +31,16 @@ MonoBehaviour:
     Hints:
     - NpcId: npc.marguerite_leblanc
       Line: 'Rose MacIsaac. The red house on the square. Her Alec fished forty years. She''s on the green of an evening.'
+      Hours:
+      - StationId: station.st_peters.green_a
+        FromHour: 18
+        ToHour: 21.5
     - NpcId: npc.eileen_doiron
-      Line: 'Ask Rose, at the red saltbox. Mornings she''s at her door, evenings on the green by the fire.'
+      Line: 'Ask Rose, at the red saltbox. First thing she''s on her step with her tea, and evenings on the green by the fire.'
+      Hours:
+      - StationId: station.st_peters.saltbox_dooryard
+        FromHour: 7
+        ToHour: 8.5
+      - StationId: station.st_peters.green_a
+        FromHour: 18
+        ToHour: 21.5

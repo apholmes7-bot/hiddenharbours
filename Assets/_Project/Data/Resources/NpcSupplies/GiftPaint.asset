@@ -30,3 +30,14 @@ MonoBehaviour:
   - 'That bag won''t take another thing. Empty it and come back.'
   BagElsewhereLines:
   - 'Where''s your bag got to? Fetch it and I''ll fill it.'
+  GiverRoutine: {fileID: 11400000, guid: 497cc5f800f42d0f6eb50c1d496a6076, type: 2}
+  HomeStationIds:
+  - station.st_peters.light_tower_door
+  - station.st_peters.light_yard
+  - station.st_peters.light_keepers_house
+  CallAtStationIds:
+  - station.st_peters.light_tower_door
+  - station.st_peters.light_yard
+  AwayLines:
+  - 'I have something for you, but it is back at the light.'
+  - 'Come out to the station {when}. If it is late, knock at the house.'
