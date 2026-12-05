@@ -1,6 +1,6 @@
 {
  "schema": "hidden-harbours/nmc-missing-building@1",
- "generatedBy": "NmcMissingBuildings 1.3 (12-05: signs and lamps by era)",
+ "generatedBy": "NmcMissingBuildings 1.4 (12-05: the trailers as towable data)",
  "key": "camperA10",
  "id": "camper.nmc_camp_a10",
  "name": "A bare aluminium clipper trailer",
@@ -102,6 +102,53 @@
  },
  "era": "mid",
  "eraWhy": "a vintage aluminium clipper trailer of the 1950s and 1960s",
+ "trailer": {
+  "lengthM": {
+   "body": 7.16,
+   "overall": 8.52,
+   "note": "overall = the body and the A-frame tongue to the coupler\u2019s tip; the record names it \"a 26 ft clipper (bare polished aluminium)\""
+  },
+  "widthM": 2.2,
+  "heightM": 3,
+  "hitch": {
+   "heightM": 0.42,
+   "tongueM": 1.36,
+   "note": "the coupler\u2019s middle above level ground; the tongue from the body\u2019s nose to the coupler\u2019s tip"
+  },
+  "axles": 1,
+  "wheelDiameterM": 0.68,
+  "bodyStyle": "a riveted aluminium travel trailer with rounded nose and tail: a clipper, the long model",
+  "modelEra": "1950s to 1960s",
+  "paint": {
+   "body": "#848e94",
+   "stripe": "#b0b6b9",
+   "windowFrames": "#b0b6b9",
+   "awning": [
+    "#9a9073",
+    "#4c7760"
+   ],
+   "chassis": "#575d63",
+   "tyres": "#45494d",
+   "note": "each the lit tone of its ramp; the stripe is the bright aluminium belt; the window frames are aluminium (at 32 px a metre the panes sit straight in the skin)"
+  },
+  "stands": {
+   "scene": "keyscene.nmc_campground",
+   "pitch": "pitch.nmc_camp_a10",
+   "at": [
+    8.25,
+    -80.98
+   ],
+   "z": 6,
+   "rowDir": 6,
+   "facing": "its hitch east, its door and awning south (to the camera)",
+   "proposed": false,
+   "frame": "region metres: x east, y north; z above mean sea level",
+   "source": "Assets/_Project/Data/KeyScenes/KeyScene_nmc_campground.asset, row camper.nmc_camp_a10"
+  },
+  "moves": "towable_later",
+  "movesWhy": "not Ginny\u2019s camper (hers stands on her back lot in St Peters and never moves); a small trailer that may become towable later",
+  "household": "a retired fisherman from St Peters in his polished clipper"
+ },
  "lights": [
   {
    "id": "lamp_1",

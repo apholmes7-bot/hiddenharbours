@@ -416,9 +416,14 @@
     clipper: { L: 7.16, hw: 1.10, belt: 1.36, top: 2.80, bot: 0.47, noseRun: 1.10, tailRun: 0.88, noseDrop: 0.28, tailDrop: 0.21, floor: 0.70, axle: -0.62, tongue: 1.36, awnOut: 1.5,
       door: [-0.28, 0.44, 2.42], win: [['S', -2.86, -1.62, 1.62, 2.26], ['S', 1.06, 2.42, 1.62, 2.26], ['N', -0.52, 1.62, 1.62, 2.26], ['N', -2.86, -1.74, 1.62, 2.26]], vents: 3, ac: true },
   };
+  /* the chassis both variants share (round 8 of 12-05: the trailers may become towable, so the hitch and wheels are data): one axle, wheels
+     0.34 m in radius, the coupler 0.36 to 0.48 m above the ground with the tongue's tip at its middle (the hitch height, 0.42 m) */
+  const CHASSIS = { axles: 1, wheelR: 0.34, hitchZ: 0.42, coupler: [0.36, 0.48] };
+  /* the paint each trailer's skin takes (o.paint: teal, cream, or null for bare polished aluminium); the belt is bright aluminium */
+  const camperSkin = (o) => o.paint === 'teal' ? 'mbTeal' : o.paint === 'cream' ? 'mbCreamT' : 'mbSkin';
   function camperDims(o) { const V = CV[o.variant] || CV.clipper; return V; }
   def('camper', 'An aluminium trailer', [-3.6, 5.0, -2.8, 1.2], function (C) {
-    const o = C.s.o, V = camperDims(o), skin = o.paint === 'teal' ? 'mbTeal' : o.paint === 'cream' ? 'mbCreamT' : 'mbSkin', L2 = V.L / 2;
+    const o = C.s.o, V = camperDims(o), skin = camperSkin(o), L2 = V.L / 2;
     // the loft: stations along e, each a super-ellipse ring; the ends roll off in plan and drop at the crown, then close in a dome
     const NR = 22, xs = []; const NS0 = Math.max(18, Math.round(V.L / 0.24)); for (let i = 0; i <= NS0; i++) xs.push(-L2 + V.L * (0.5 - 0.5 * Math.cos(Math.PI * i / NS0)));
     const prof = (x) => { let t = 0, drop = 0; if (x > L2 - V.noseRun) { t = (x - (L2 - V.noseRun)) / V.noseRun; drop = V.noseDrop; } else if (x < -L2 + V.tailRun) { t = (-L2 + V.tailRun - x) / V.tailRun; drop = V.tailDrop; }
@@ -444,11 +449,11 @@
     { const e = V.door[1] + 0.18, n = -prof(e).w - 0.02; box(C, e - 0.06, e + 0.06, n - 0.08, n, 2.0, 2.14, 'mbLensW', { tag: 'lamp.lens', em: 'glow:amber' }); lamp(C, e, n - 0.3, 2.07, '#ffcf86', 0.28, 2.0); C.goose.push({ fixture: 'porch light', kind: 'incandescent', sign: null, at: [e, n - 0.04, 2.07], col: '#ffcf86', I: 0.28, r: 2.0 }); }
     // the chassis: frame rails, the A-frame tongue, the coupler, the jack, two propane bottles; the wheels; corner jacks; the tail lights
     for (const s of [-1, 1]) box(C, -L2 + 0.25, L2 - 0.15, s * (V.hw - 0.32) - 0.05, s * (V.hw - 0.32) + 0.05, V.bot - 0.14, V.bot - 0.02, 'mbChassis', { tag: 'chassis.rail' });
-    const tip = L2 + V.tongue; for (const s of [-1, 1]) stick(C, [L2 - 0.3, s * (V.hw - 0.32), V.bot - 0.08], [tip - 0.2, 0, 0.42], 0.08, 'mbChassis', { tag: 'chassis.tongue' });
-    box(C, tip - 0.3, tip - 0.02, -0.07, 0.07, 0.36, 0.48, 'mbChassis', { tag: 'chassis.coupler' }); box(C, tip - 0.55, tip - 0.47, -0.04, 0.04, 0.0, 0.62, 'mbGalv', { tag: 'chassis.jack' }); box(C, tip - 0.6, tip - 0.42, -0.09, 0.09, 0, 0.04, 'mbGalv', { tag: 'chassis.jack' });
+    const tip = L2 + V.tongue; for (const s of [-1, 1]) stick(C, [L2 - 0.3, s * (V.hw - 0.32), V.bot - 0.08], [tip - 0.2, 0, CHASSIS.hitchZ], 0.08, 'mbChassis', { tag: 'chassis.tongue' });
+    box(C, tip - 0.3, tip - 0.02, -0.07, 0.07, CHASSIS.coupler[0], CHASSIS.coupler[1], 'mbChassis', { tag: 'chassis.coupler' }); box(C, tip - 0.55, tip - 0.47, -0.04, 0.04, 0.0, 0.62, 'mbGalv', { tag: 'chassis.jack' }); box(C, tip - 0.6, tip - 0.42, -0.09, 0.09, 0, 0.04, 'mbGalv', { tag: 'chassis.jack' });
     for (const s of [-1, 1]) cyl(C, L2 + 0.36, s * 0.17, 0.15, 0.45, 0.98, 10, 'mbBottle', { tag: 'chassis.bottle', top: 'mbBottle' });
     box(C, L2 + 0.62, L2 + 0.86, -0.18, 0.18, 0.45, 0.72, 'mbChassis', { tag: 'chassis.battery' });
-    const wheel = (e, n0, n1) => { const k = 10, r = 0.34, zc = 0.34, P = []; for (let i = 0; i < k; i++) { const a = (i + 0.5) / k * 2 * Math.PI; P.push([e + Math.cos(a) * r, zc + Math.sin(a) * r]); }
+    const wheel = (e, n0, n1) => { const k = 10, r = CHASSIS.wheelR, zc = CHASSIS.wheelR, P = []; for (let i = 0; i < k; i++) { const a = (i + 0.5) / k * 2 * Math.PI; P.push([e + Math.cos(a) * r, zc + Math.sin(a) * r]); }
       Q(C, P.map(p => [p[0], n0, p[1]]), 'mbTyre', { tag: 'wheel.tyre' }); Q(C, P.map(p => [e + (p[0] - e) * 0.55, n0 - 0.01, zc + (p[1] - zc) * 0.55]), 'mbAlu', { tag: 'wheel.hub' });
       for (let i = 0; i < k; i++) { const a = P[i], b = P[(i + 1) % k]; Q(C, [[a[0], n0, a[1]], [b[0], n0, b[1]], [b[0], n1, b[1]], [a[0], n1, a[1]]], 'mbTyre', { tag: 'wheel.tread' }); } };
     wheel(V.axle, -V.hw + 0.12, -V.hw + 0.34); wheel(V.axle, V.hw - 0.12, V.hw - 0.34);
@@ -470,5 +475,5 @@
     C.st.push({ id: 'door.camper', verb: 'enter', at: [(V.door[0] + V.door[1]) / 2, -V.hw, V.floor], stand: [(V.door[0] + V.door[1]) / 2, -V.hw - 0.7] });
   });
 
-  root.NmcMissingBuildings = { revision: '1.3 (12-05: signs and lamps by era)', LIGHT, LIGHT_KINDS, PRE, KINDS: Object.keys(K).filter(k => k.startsWith(PRE)), camperDims, RAMPS };
+  root.NmcMissingBuildings = { revision: '1.4 (12-05: the trailers as towable data)', LIGHT, LIGHT_KINDS, CHASSIS, camperSkin, PRE, KINDS: Object.keys(K).filter(k => k.startsWith(PRE)), camperDims, RAMPS };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -32,7 +32,11 @@
        no sign entry and no _sign picture at all;
    and round 7 of 12-05 (era): every piece records its era (rustic, mid or contemporary, as pieces.cjs judges it) and why; a rustic
      building has no lit sign and no LED, metal halide or neon lamp; a mid one at most one modest lit sign (neon or a backlit box)
-     and no LED or metal halide lamp.
+     and no LED or metal halide lamp;
+   and round 8 of 12-05 (campers): every trailer's sidecar has the full set of towable data (body and overall length, width,
+     height, hitch height, tongue, axles, wheel diameter, body style, model era, paint for body, stripe and window frames, where it
+     stands and its facing, and moves: never or towable_later); its sizes are the rig's own, and a trailer not marked proposed
+     stands where its row in the campground record puts it.
      the re-bake writes the same bytes; the pinned kit files are the ones sources.json names; no file of this folder uses the
    word the handoff retires for a bucket. */
 const fs = require('fs'), path = require('path'), cp = require('child_process');
@@ -117,6 +121,17 @@ for (const p of P) {
     const kinds = side.lights.map(l => l.kind);
     ok(ERAS.includes(side.era) && side.era === p.era && typeof side.eraWhy === 'string' && side.eraWhy.length > 0, p.key + ': its era is recorded (' + side.era + ': ' + side.eraWhy + ')');
     if (side.era === 'rustic') ok(!LS.length && !SM.length && !kinds.some(k => ['LED', 'metal halide', 'neon'].includes(k)), p.key + ': a rustic building has no lit sign and no LED, metal halide or neon lamp (' + LS.length + ' lit signs; ' + kinds.join(', ') + ')');
+    if (p.kind === 'camper') { // round 8: a trailer carries the full set of towable data, and stands where its campground row says
+      const t = side.trailer || {}, num = (v) => typeof v === 'number' && v > 0, L = t.lengthM || {}, h = t.hitch || {}, pa = t.paint || {}, st = t.stands || {}, V = ctx().NmcMissingBuildings.camperDims(p.opts);
+      ok(num(L.body) && num(L.overall) && L.overall > L.body && num(t.widthM) && num(t.heightM) && num(h.heightM) && num(h.tongueM) && Number.isInteger(t.axles) && t.axles >= 1 && num(t.wheelDiameterM)
+        && typeof t.bodyStyle === 'string' && t.bodyStyle.length > 0 && typeof t.modelEra === 'string' && t.modelEra.length > 0 && ['body', 'stripe', 'windowFrames'].every(k => HEX.test(pa[k] || ''))
+        && Array.isArray(st.at) && st.at.length === 2 && st.at.every(v => typeof v === 'number') && typeof st.facing === 'string' && st.facing.length > 0 && (st.proposed === false || st.proposed === 'proposed')
+        && ['never', 'towable_later'].includes(t.moves),
+        p.key + ': the trailer has the full set: lengths (body, overall), width, height, hitch height, tongue, axles, wheel diameter, body style, model era, paint (body, stripe, window frames), where it stands and facing, moves');
+      ok(Math.abs(L.body - V.L) < 1e-3 && Math.abs(L.overall - V.L - V.tongue) < 1e-3 && Math.abs(h.tongueM - V.tongue) < 1e-3 && Math.abs(t.widthM - 2 * V.hw) < 1e-3, p.key + ': the trailer’s sizes are the rig’s own');
+      if (st.proposed === false) { const ks = fs.readFileSync(path.join(ROOT, 'Assets/_Project/Data/KeyScenes/KeyScene_nmc_campground.asset'), 'utf8'), i = ks.indexOf('  - Id: ' + p.id + '\n'), row = i < 0 ? '' : ks.slice(i, ks.indexOf('\n  - Id: ', i + 5));
+        const at = /\n    At: \{x: ([-\d.]+), y: ([-\d.]+)\}/.exec(row), z = /\n    Z: ([-\d.]+)/.exec(row), dir = /\n    Dir: (\d+)/.exec(row);
+        ok(at && +at[1] === st.at[0] && +at[2] === st.at[1] && z && +z[1] === st.z && dir && +dir[1] === st.rowDir, p.key + ': the trailer stands where its campground row puts it (' + (at ? at[1] + ', ' + at[2] : 'no row') + ')'); } }
     if (side.era === 'mid') ok(LS.length <= 1 && LS.every(q => SIGN_KINDS.includes(q.kind)) && !kinds.some(k => ['LED', 'metal halide'].includes(k)), p.key + ': a mid building has at most one modest lit sign and no LED or metal halide lamp (' + kinds.join(', ') + ')');
     for (const f of fs.readdirSync(folder).filter(f => f.startsWith(p.file + '_sign') && /\.png(\.meta)?$/.test(f))) ok(LS.some(q => f === q.sprite || f === q.sprite + '.meta'), p.key + ': no _sign file left behind (' + f + ')');
     LS.forEach((q, k) => { const ms = litM[k] || { neon: {} }, sm = SM[k] || {}, w = side.words.find(x => x.lit === q.id);

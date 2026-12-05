@@ -49,5 +49,15 @@ const ERA = {
   camperA10: ['mid', 'a vintage aluminium clipper trailer of the 1950s and 1960s'],
   camperA24: ['mid', 'a vintage aluminium clipper trailer of the 1950s and 1960s'],
 };
+/* the trailers as towable data (round 8 of 12-05: small trailers may become towable later, Ginny's camper is a home and never moves).
+   Where each stands is its row in Assets/_Project/Data/KeyScenes/KeyScene_nmc_campground.asset
+   (region metres: x east, y north; z above mean sea level; dir as the row has it). None of the three is Ginny's: hers stands on her
+   back lot in St Peters (docs/design/st-peters-village-plan.md), so each is towable_later. */
+const TRAILER = {
+  camperA6: { pitch: 'pitch.nmc_camp_a6', at: [-1.38, -36], z: 6, dir: 6, facing: 'its hitch east, its door and awning south (to the camera)', recordName: 'a 16 ft bantam (teal paint)', household: 'two sisters and their kids; the kids sleep in the tent', bodyStyle: 'a riveted aluminium travel trailer with rounded nose and tail: a bantam, the short model', modelEra: '1950s to 1960s' },
+  camperA10: { pitch: 'pitch.nmc_camp_a10', at: [8.25, -80.98], z: 6, dir: 6, facing: 'its hitch east, its door and awning south (to the camera)', recordName: 'a 26 ft clipper (bare polished aluminium)', household: 'a retired fisherman from St Peters in his polished clipper', bodyStyle: 'a riveted aluminium travel trailer with rounded nose and tail: a clipper, the long model', modelEra: '1950s to 1960s' },
+  camperA24: { pitch: 'pitch.nmc_camp_a24', at: [-19.02, -36.38], z: 6, dir: 2, facing: 'its hitch west, its door and awning north (its road side to the camera)', recordName: 'a 26 ft clipper (cream paint)', household: 'a painter from Baddeck in a cream clipper', bodyStyle: 'a riveted aluminium travel trailer with rounded nose and tail: a clipper, the long model', modelEra: '1950s to 1960s' },
+};
+for (const p of P) { if (p.kind === 'camper') { if (!TRAILER[p.key]) throw new Error('pieces.cjs: no trailer data for ' + p.key); p.trailer = Object.assign({ source: 'Assets/_Project/Data/KeyScenes/KeyScene_nmc_campground.asset', moves: 'towable_later' }, TRAILER[p.key]); } }
 for (const p of P) { p.file = 'NmcMissing_' + p.key; if (!ERA[p.key]) throw new Error('pieces.cjs: no era for ' + p.key); [p.era, p.eraWhy] = ERA[p.key]; }
 module.exports = { P, COURSES, SPRITES };

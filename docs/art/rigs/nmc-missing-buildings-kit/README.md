@@ -68,6 +68,21 @@ TABLE (decided 12-05), is painted on its name board in BAR's style under its two
 sidecar's `words` (metres and pixels) and on the data row as the words anchor `words.nmc_restaurant_bar`. CANNERY is painted on
 a raised name panel on the parapet, with two goosenecks over it (recorded like every lamp). Every word is painted; none is lit.
 
+Trailers (round 8 of 12-05): the three trailers stay sprites (campers are not on the reference-only list), and each sidecar's
+`trailer` block carries them as towable data. It records:
+- body and overall length, width, height, hitch height and tongue, axles and wheel diameter (the rig's own numbers);
+- body style and model era;
+- paint as hex (body, aluminium stripe, window frames, awning, chassis, tyres);
+- where it stands: its row in `Assets/_Project/Data/KeyScenes/KeyScene_nmc_campground.asset`, with its pitch, position, height and
+  facing;
+- `moves`: none of the three is Ginny's camper (hers is on her back lot in St Peters), so each is `towable_later`.
+
+| Trailer | Body / overall (m) | Width x height (m) | Hitch (m) | Axles, wheel (m) | Body paint | Stands (campground row) | Moves |
+|---|---|---|---|---|---|---|---|
+| a6, teal bantam | 4.34 / 5.52 | 1.98 x 2.68 | 0.42 high, tongue 1.18 | 1, 0.68 | `#367d78` | (-1.38, -36), hitch east, door south | towable_later |
+| a10, bare clipper | 7.16 / 8.52 | 2.20 x 3.00 | 0.42 high, tongue 1.36 | 1, 0.68 | `#848e94` | (8.25, -80.98), hitch east, door south | towable_later |
+| a24, cream clipper | 7.16 / 8.52 | 2.20 x 3.00 | 0.42 high, tongue 1.36 | 1, 0.68 | `#d9be80` | (-19.02, -36.38), hitch west, door north | towable_later |
+
 The five replacements keep the size, pivot and id of the pictures they replace (open PR #1673's `NmcCamp_comfortStation_d4_4f53cda1.png`,
 `NmcCamp_tennisCourt_d4_4f53cda1.png`, `NmcCamp_CamperIso_d6_6bc915c2.png`, `NmcCamp_CamperIso_d6_2843d0ac.png`,
 `NmcCamp_CamperIso_d2_0d892f39.png`), so a scene that places those can take these instead.

@@ -27,6 +27,18 @@ const asciiJson = (o, sp) => JSON.stringify(o, null, sp).replace(/[\u007f-￿]/g
 const yq = (s) => "'" + String(s).replace(/'/g, "''") + "'";
 const v3 = (a) => '{x: ' + r3(a[0]) + ', y: ' + r3(a[1]) + ', z: ' + r3(a[2]) + '}', v2 = (a) => '{x: ' + r3(a[0]) + ', y: ' + r3(a[1]) + '}';
 
+/* a trailer as towable data (round 8 of 12-05): its sizes from the rig's own numbers, the paint as the lit tone (step 3) of each ramp,
+   where it stands from its row in the campground record, and whether it moves */
+function trailerData(p, R) { const NMB = ctx().NmcMissingBuildings, V = NMB.camperDims(p.opts), CH = NMB.CHASSIS, RA = NMB.RAMPS, t = p.trailer, d = R.model.dims, lit = (m) => RA[m][3];
+  return { lengthM: { body: r3(V.L), overall: r3(V.L + V.tongue), note: 'overall = the body and the A-frame tongue to the coupler\u2019s tip; the record names it ' + JSON.stringify(t.recordName) },
+    widthM: r3(2 * V.hw), heightM: r3(d.h), hitch: { heightM: CH.hitchZ, tongueM: V.tongue, note: 'the coupler\u2019s middle above level ground; the tongue from the body\u2019s nose to the coupler\u2019s tip' },
+    axles: CH.axles, wheelDiameterM: r3(2 * CH.wheelR), bodyStyle: t.bodyStyle, modelEra: t.modelEra,
+    paint: { body: lit(NMB.camperSkin(p.opts)), stripe: lit('mbAlu'), windowFrames: lit('mbAlu'), awning: p.opts.awning ? [lit('mbCanvas'), lit('mbCanvasS')] : null, chassis: lit('mbChassis'), tyres: lit('mbTyre'),
+      note: 'each the lit tone of its ramp; the stripe is the bright aluminium belt; the window frames are aluminium (at 32 px a metre the panes sit straight in the skin)' },
+    stands: { scene: p.scene, pitch: t.pitch, at: t.at, z: t.z, rowDir: t.dir, facing: t.facing, proposed: false, frame: 'region metres: x east, y north; z above mean sea level', source: t.source + ', row ' + p.id },
+    moves: t.moves, movesWhy: 'not Ginny\u2019s camper (hers stands on her back lot in St Peters and never moves); a small trailer that may become towable later',
+    household: t.household }; }
+
 const lit_ = (m) => m.signs.filter(s => s.neon); // the lit signs, in the model's order (sign_1, sign_2, ...)
 
 function sidecar(p, R, files) {
@@ -50,6 +62,7 @@ function sidecar(p, R, files) {
     blocks: m.blocks.map(b => b.map(pt)),
     sortLine: { y: r3(front), px: Math.round(cv.py - front * SE * PPU), note: 'a figure north of this line (above it on screen) is drawn behind the piece' },
     era: p.era, eraWhy: p.eraWhy, // round 7: the building's era (rustic | mid | contemporary); its signs and lamps follow it
+    ...(p.trailer ? { trailer: trailerData(p, R) } : {}),
     lights: m.lamps.map((l, k) => ({ id: 'lamp_' + (k + 1), fixture: l.fixture, kind: l.kind, hex: l.col, at: pt(l.at).slice(0, 2), heightM: r3(l.at[2]), px: pix(l.at),
       over: l.sign != null ? (m.signs[l.sign].blank ? 'the name board (blank)' : m.signs[l.sign].text) : null, aim: l.aim ? pt(l.aim) : null,
       light: { colour: l.col, radiusM: l.r, intensity: l.I }, when: 'dusk to dawn', drawn: 'unlit in the day picture and absent from the _glow: the game lights it here' })),
