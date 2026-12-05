@@ -22,14 +22,14 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 172de48fcf6b492fbd40bca29eddbaa4, type: 2}
   - {fileID: 11400000, guid: 31292b760f394e889d6d0995a9ee853e, type: 2}
   MassKg: 1500
-  MaxSpeedMetersPerSecond: 6.2
+  MaxSpeedMetersPerSecond: 6.0234375
   MaxReverseSpeedMetersPerSecond: 2.4
   AccelerationMetersPerSecondSquared: 2.2
   BrakingMetersPerSecondSquared: 5
   CoastDecelerationMetersPerSecondSquared: 1.8
   SteerRateFullLocksPerSecond: 2.4
   SteerReturnFullLocksPerSecond: 3.2
-  SteerFalloffHalfSpeedMetersPerSecond: 4.05
+  SteerFalloffHalfSpeedMetersPerSecond: 4.046875
   SteerFalloffStartMetersPerSecond: 4
   TowingSpeedFraction: 0.6
   TowingAccelerationFraction: 0.4
