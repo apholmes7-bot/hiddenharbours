@@ -21,15 +21,15 @@ MonoBehaviour:
   - {r: 0.2509804, g: 0.9098039, b: 1, a: 1}
   - {r: 1, g: 0.1882353, b: 0.32941177, a: 1}
   CastColour: {r: 0.2509804, g: 0.9098039, b: 1, a: 1}
-  RadiusMetres: 2.2
-  Strength: 0.6
-  CastOffset: {x: 0, y: -0.3}
-  CastHeightMetres: 3
+  RadiusMetres: 1
+  Strength: 1
+  CastOffset: {x: 0, y: -0.8}
+  CastHeightMetres: 1.1
   Schedule: 2
   OpenHour: 7
   CloseHour: 0
   GlowMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   WallFacing: {x: 0, y: -1}
-  WallBackMetres: 0.3
+  WallBackMetres: 0.6
   GlowSortingOrder: 32767
   Why: The demonstration lit sign for the night colour slice. The store front's name board drawn as neon, cyan letters in a red tube frame, cast cyan, lit at night from opening until midnight. Not yet hung on the store; the store front still shows its lamp-lit board until the owner picks a style for it.

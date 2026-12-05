@@ -138,7 +138,9 @@ namespace HiddenHarbours.Art
             LampMounts.Current.ApplyTo(_light, gameObject.name, _preset);
             // The kind of lamp it is sets its colour (Lamp Palette): the type this placement names, else the type
             // a palette rule gives its place. Neither = the preset's colour, exactly as before.
-            LampPalette.Current.ApplyTo(_light, _lampType);
+            // The rules apply in play only (as SceneLight's own enable does): an edit-mode re-stamp (OnValidate on
+            // load) must not write a rule's colour into the scene. A type this placement names applies always.
+            LampPalette.Current.ApplyTo(_light, _lampType, Application.isPlaying);
         }
 
 #if UNITY_EDITOR

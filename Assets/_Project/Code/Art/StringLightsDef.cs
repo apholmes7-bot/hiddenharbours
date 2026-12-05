@@ -26,19 +26,31 @@ namespace HiddenHarbours.Art
         [Min(1)] public int Bulbs = 10;
         [Tooltip("The colours the bulbs take, repeated in order along the string.")]
         public Color[] Colours = { new Color(1f, 0.25f, 0.25f, 1f), new Color(0.3f, 1f, 0.4f, 1f), new Color(0.3f, 0.5f, 1f, 1f), new Color(1f, 0.82f, 0.25f, 1f) };
-        [Tooltip("How big one bulb is drawn, in art pixels (square).")]
+        [Tooltip("How wide one bulb is drawn, in art pixels (native size, never scaled).")]
         [Min(1)] public int BulbPixels = 2;
-        [Tooltip("The material the bulbs are drawn with. An UNLIT sprite material keeps each bulb its own colour " +
-                 "whatever light falls on it. Empty = the renderer's default.")]
+        [Tooltip("How tall one bulb is drawn, in art pixels. It hangs from the wire, its top row just under it.")]
+        [Min(1)] public int BulbHeightPixels = 2;
+        [Tooltip("The material the bulbs and the wire are drawn with. An UNLIT sprite material keeps each bulb its " +
+                 "own colour whatever light falls on it. Empty = the renderer's default.")]
         public Material BulbMaterial;
+
+        [Tooltip("The wire the bulbs hang on: one art pixel wide, one flat dark tone (no dots, no dither). " +
+                 "Alpha 0 = no wire.")]
+        public Color WireColour = new Color(0.11f, 0.09f, 0.08f, 1f);
+        [Tooltip("Draw order of the wire: the bulbs' order; its depth (StringLights.WireDepthOffset) puts it after " +
+                 "the ground pools, so a pool never lifts its dark tone, and behind the bulbs.")]
+        public int WireSortingOrder = SceneLight.MaxSortingOrder;
 
         public LitSignScheduleKind Schedule = LitSignScheduleKind.Night;
         [Range(0f, 24f)] public float OpenHour = 17f;
         [Range(0f, 24f)] public float CloseHour = 1f;
 
-        [Tooltip("The one light the whole string casts on the ground under its middle: its strength (0 = none). " +
-                 "Its colour is the bulbs' average; its reach is the palette's incandescent default unless set.")]
-        [Min(0f)] public float CastStrength = 0.4f;
+        [Tooltip("The one soft light the whole string casts on the ground under its middle: its strength (0 = none). " +
+                 "One pool per string, not one per bulb: the ground-pool budget is a handful of lamps near the " +
+                 "camera, and a dozen bulb pools would take every slot from the real lamps.")]
+        [Min(0f)] public float CastStrength = 0.3f;
+        [Tooltip("The colour of the string's one pool: a soft warm white. Alpha 0 = the bulbs' average colour.")]
+        public Color CastColour = new Color(1f, 0.88f, 0.68f, 1f);
         [Tooltip("The cast light's reach, metres. 0 = the palette's incandescent default.")]
         [Min(0f)] public float CastReachMetres;
 
@@ -62,6 +74,62 @@ namespace HiddenHarbours.Art
             Vector3 p = BulbAt(i);
             return new Vector2(p.x, p.y + p.z * IsoGround.HeightScale);
         }
+
+        /// <summary>Where along the wire (0..1) bulb <paramref name="i"/> hangs. Pure.</summary>
+        public float BulbT(int i) => Bulbs <= 1 ? 0.5f : i / (float)(Bulbs - 1);
+
+        /// <summary>The wire at <paramref name="t"/> (0..1) on the screen plane, in whole art pixels from the
+        /// pivot: the straight line between the ends, drooped by the sag parabola, height lifted by the ground's
+        /// height scale. Pure.</summary>
+        public Vector2Int WirePixelAt(float t)
+        {
+            Vector3 p = Vector3.Lerp(From, To, t);
+            p.z -= SagMetres * 4f * t * (1f - t);
+            const float ppm = RoadFloorMaps.PixelsPerMetre;
+            return new Vector2Int(Mathf.RoundToInt(p.x * ppm), Mathf.RoundToInt((p.y + p.z * IsoGround.HeightScale) * ppm));
+        }
+
+        /// <summary>
+        /// The wire, as the art pixels it covers (from the pivot, screen plane): one pixel wide and unbroken, end
+        /// to end, the same pixels every time (pure; built once by <see cref="StringLights"/> when it wakes).
+        /// </summary>
+        public Vector2Int[] WirePixels()
+        {
+            Vector2Int a = WirePixelAt(0f), b = WirePixelAt(1f);
+            int steps = Mathf.Max(1, Mathf.Max(Mathf.Abs(b.x - a.x), Mathf.Abs(b.y - a.y)));
+            var list = new System.Collections.Generic.List<Vector2Int>(steps + 8);
+            Vector2Int prev = a;
+            list.Add(a);
+            for (int k = 1; k <= steps; k++)
+            {
+                Vector2Int p = WirePixelAt(k / (float)steps);
+                if (p == prev) continue;
+                // Close a vertical gap where the droop is steeper than one pixel a step, so the wire never breaks.
+                int dir = Math.Sign(p.y - prev.y);
+                for (int y = prev.y + dir; dir != 0 && y != p.y; y += dir)
+                {
+                    var fill = new Vector2Int(prev.x, y);
+                    if (!list.Contains(fill)) list.Add(fill);
+                }
+                if (!list.Contains(p)) list.Add(p);
+                prev = p;
+            }
+            return list.ToArray();
+        }
+
+        /// <summary>Bulb <paramref name="i"/> as whole art pixels from the pivot (screen plane): <see cref="BulbPixels"/>
+        /// wide and <see cref="BulbHeightPixels"/> tall, centred on the wire under its hanging point, its top row
+        /// just below the wire. Pure.</summary>
+        public RectInt BulbRect(int i)
+        {
+            Vector2Int at = WirePixelAt(BulbT(i));
+            int w = Mathf.Max(1, BulbPixels), h = Mathf.Max(1, BulbHeightPixels);
+            return new RectInt(at.x - w / 2, at.y - h, w, h);
+        }
+
+        /// <summary>The colour of the string's one pool: <see cref="CastColour"/>, else the bulbs' average.</summary>
+        public Color ResolvedCastColour() =>
+            CastColour.a > 0f ? new Color(CastColour.r, CastColour.g, CastColour.b, 1f) : AverageColour();
 
         /// <summary>Bulb <paramref name="i"/>'s colour: the list repeated in order. White with no list.</summary>
         public Color BulbColour(int i) =>

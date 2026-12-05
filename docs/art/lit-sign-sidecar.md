@@ -53,4 +53,14 @@ Read by `LitSignSidecar` (`Assets/_Project/Code/Art/LitSignSidecar.cs`). Each si
 | `type` (lamps) | `sodium`, `metalHalide`, `led`, `fluorescent`, `incandescent`, `neon`, `navigation`. |
 | `fromM`, `toM` (string lights) | End points in metres: x, y on the ground, z height. `sagM` is the droop at the middle. Bulbs repeat `colours` in order. |
 
+A string of bulbs is drawn by the game at native pixel size: a one-pixel wire in one flat dark tone between the two
+ends, and each bulb a 2x2 block of art pixels hanging just under it. The string casts ONE soft warm-white pool under
+its middle (the ground pools are a small budget near the camera; a pool per bulb would take the real lamps' slots).
+Bulb size, wire tone, pool colour and pool strength are fields on the string's record with those defaults; the
+sidecar does not need to name them.
+
+A neon sign's cast light is meant as a small wash in the sign's colour on the wall and ground just below it, within
+about a metre: a short reach, a low hang, an offset below the board, and wall-mounted so none of it falls back onto
+the letters.
+
 An unknown word is refused with the record's id, never guessed.

@@ -39,7 +39,11 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 Assert.That(p.Kinds.Count(k => k.Type == t), Is.EqualTo(1), t + " has one row");
                 Assert.That(p.TryKind(t, out LampPalette.Kind k), Is.True);
                 Assert.That(k.Colour.a, Is.EqualTo(1f), t + " colour opaque");
-                Assert.That(Mathf.Max(k.Colour.r, k.Colour.g, k.Colour.b), Is.EqualTo(1f).Within(1e-4f), t + " colour full-bright in its peak channel");
+                float peak = Mathf.Max(k.Colour.r, k.Colour.g, k.Colour.b);
+                if (t == LampType.Neon || t == LampType.Navigation)
+                    Assert.That(peak, Is.EqualTo(1f).Within(1e-4f), t + " colour full-bright in its peak channel");
+                else
+                    Assert.That(peak, Is.InRange(0.8f, 1f), t + " a lamp is bright, at most a little under full in its peak channel");
                 Assert.That(k.DefaultReachMetres, Is.GreaterThan(0f), t + " reach");
                 Assert.That(k.DefaultStrength, Is.GreaterThan(0f), t + " strength");
             }
@@ -58,6 +62,94 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.That(mh.Colour.b > mh.Colour.g && mh.Colour.g > mh.Colour.r, Is.True, "halide is blue-white");
             Assert.That(fl.Colour.g > fl.Colour.b && fl.Colour.g > fl.Colour.r, Is.True, "fluorescent is green-white");
             Assert.That(inc.Colour.b, Is.LessThan(mh.Colour.b), "incandescent is warmer than halide");
+        }
+
+        static float Saturation(Color c)
+        {
+            float max = Mathf.Max(c.r, c.g, c.b), min = Mathf.Min(c.r, c.g, c.b);
+            return max > 0f ? (max - min) / max : 0f;
+        }
+
+        [Test]
+        public void TheLampKinds_ReadWarmToCool_AndOnlyTheSaturatedOnesAreNeonAndSignals()
+        {
+            LampPalette p = Shipped();
+            LampType[] warmToCool = { LampType.HighPressureSodium, LampType.Incandescent, LampType.Fluorescent, LampType.Led, LampType.MetalHalide };
+            float last = -1f;
+            foreach (LampType t in warmToCool)
+            {
+                Assert.That(p.TryKind(t, out var k), Is.True, t.ToString());
+                float coolness = k.Colour.b / k.Colour.r;
+                Assert.That(coolness, Is.GreaterThan(last), t + " is cooler than the kind before it (sodium, incandescent, fluorescent, LED, halide)");
+                last = coolness;
+            }
+            p.TryKind(LampType.HighPressureSodium, out var hps);
+            p.TryKind(LampType.Incandescent, out var inc);
+            p.TryKind(LampType.Fluorescent, out var fl);
+            p.TryKind(LampType.Led, out var led);
+            p.TryKind(LampType.MetalHalide, out var mh);
+            p.TryKind(LampType.Neon, out var neon);
+            Assert.That(Saturation(hps.Colour), Is.GreaterThanOrEqualTo(0.6f), "sodium is a deep orange");
+            Assert.That(Saturation(inc.Colour), Is.InRange(0.2f, 0.65f), "incandescent is a warm yellow, not an amber gel");
+            Assert.That(Saturation(fl.Colour), Is.LessThanOrEqualTo(0.15f), "fluorescent is a PALE green-white, not a green flood");
+            Assert.That(Saturation(led.Colour), Is.LessThanOrEqualTo(0.05f), "LED is a neutral white");
+            Assert.That(Saturation(mh.Colour), Is.InRange(0.08f, 0.3f), "halide is a blue-white, cooler than LED but no blue gel");
+            Assert.That(Saturation(neon.Colour), Is.GreaterThanOrEqualTo(0.6f), "neon is the saturated one");
+            Assert.That(fl.Colour.g, Is.EqualTo(Mathf.Max(fl.Colour.r, fl.Colour.g, fl.Colour.b)), "fluorescent leans green");
+            Assert.That(Mathf.Max(fl.Colour.r, fl.Colour.g, fl.Colour.b), Is.LessThan(Mathf.Max(led.Colour.r, led.Colour.g, led.Colour.b)),
+                "fluorescent burns a little under the floods, never brighter than the lamp it replaced reads");
+        }
+
+        [Test]
+        public void ALampsHead_FollowsItsKind_TheMomentThePaletteRecoloursIt_AndAnUntypedOneIsLeftAlone()
+        {
+            var go = new GameObject("lamp_test_head");
+            var lantern = new GameObject("lanternPost_test");
+            try
+            {
+                LampPalette p = Shipped();
+                var light = go.AddComponent<SceneLight>();
+                light.Color = new Color(1f, 0.496f, 0f, 1f);   // the amber the creek's lamps were authored in
+                light.PushLookNow();
+                Assert.That(light.DrawnColour, Is.EqualTo(light.Color));
+                p.ApplyTo(light, LampType.Fluorescent);
+                p.TryKind(LampType.Fluorescent, out var fl);
+                Assert.That(light.Color, Is.EqualTo(fl.Colour), "the pool's colour");
+                Assert.That(light.DrawnColour, Is.EqualTo(fl.Colour),
+                    "the glass and the bloom take the kind's colour at once, not the old amber until a later tick");
+
+                var oil = lantern.AddComponent<SceneLight>();
+                var amber = new Color(1f, 0.6f, 0.2f, 1f);
+                oil.Color = amber;
+                oil.PushLookNow();
+                Assert.That(p.ApplyTo(oil, LampType.Unset), Is.EqualTo(LampType.Unset));
+                Assert.That(oil.DrawnColour, Is.EqualTo(amber), "an oil lantern (no kind, no rule) keeps its own head");
+            }
+            finally { Object.DestroyImmediate(go); Object.DestroyImmediate(lantern); }
+        }
+
+        [Test]
+        public void TheRules_ApplyOnlyWhenAsked_SoAnEditModeRestampWritesNoRuleColourIntoAScene()
+        {
+            var parent = new GameObject("structure.test_comfort");
+            var go = new GameObject("lamp_0");
+            go.transform.SetParent(parent.transform, false);
+            LampPalette p = LampPalette.Create(
+                new[] { new LampPalette.Kind { Type = LampType.Led, Colour = new Color(0.98f, 0.98f, 1f, 1f), DefaultReachMetres = 5f, DefaultStrength = 1f } },
+                null,
+                new[] { new LampPalette.Rule { IdPrefix = "lamp_", Type = LampType.Led, Why = "test" } });
+            try
+            {
+                var light = go.AddComponent<SceneLight>();
+                var authored = new Color(1f, 0.496f, 0f, 1f);
+                light.Color = authored;
+                Assert.That(p.ApplyTo(light, LampType.Unset, useRules: false), Is.EqualTo(LampType.Unset));
+                Assert.That(light.Color, Is.EqualTo(authored), "no rule without asking");
+                Assert.That(p.ApplyTo(light, LampType.Led, useRules: false), Is.EqualTo(LampType.Led), "a named type still applies");
+                light.Color = authored;
+                Assert.That(p.ApplyTo(light, LampType.Unset), Is.EqualTo(LampType.Led), "in play the rule applies");
+            }
+            finally { Object.DestroyImmediate(parent); Object.DestroyImmediate(p); }
         }
 
         [Test]
@@ -177,6 +269,10 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.That(LitSignSchedule.GlowDepthOffset, Is.GreaterThan(SceneLight.DefaultCameraDepthOffset),
                 "farther than the lamps' glows, which still add over it");
             Assert.That(ScriptableObject.CreateInstance<LitSignDef>().GlowSortingOrder, Is.EqualTo(SceneLight.MaxSortingOrder));
+            Assert.That(StringLights.WireDepthOffset, Is.LessThan(LampPoolSystem.PoolDepthOffset),
+                "a string's wire draws after the pools, so no pool lifts its dark tone");
+            Assert.That(StringLights.WireDepthOffset, Is.GreaterThan(LitSignSchedule.GlowDepthOffset),
+                "and behind the bulbs, which hang in front of it");
         }
 
         // ---- the demonstration sign ----------------------------------------------------------------------------
@@ -306,6 +402,91 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 Assert.Throws<FormatException>(() => def.Fill(new LitSignSidecar.StringOfLights { id = "patio" }));
             }
             finally { Object.DestroyImmediate(def); }
+        }
+
+        static StringLightsDef PatioString(float sag)
+        {
+            var def = ScriptableObject.CreateInstance<StringLightsDef>();
+            def.From = new Vector3(0f, 0f, 2.4f);
+            def.To = new Vector3(6f, 0f, 2.4f);
+            def.SagMetres = sag;
+            def.Bulbs = 12;
+            return def;
+        }
+
+        [Test]
+        public void AStringsWire_IsOnePixelUnbroken_TheSameEveryTime_AndSagsByItsData()
+        {
+            StringLightsDef flat = PatioString(0f), patio = PatioString(0.3f), deep = PatioString(0.6f);
+            try
+            {
+                Vector2Int[] a = patio.WirePixels(), b = patio.WirePixels();
+                Assert.That(a, Is.EqualTo(b), "pure: the same pixels every time");
+                Assert.That(a.Select(p => p.x).Min(), Is.EqualTo(0));
+                Assert.That(a.Select(p => p.x).Max(), Is.EqualTo(6 * 32), "end to end at 32 pixels a metre");
+                for (int i = 1; i < a.Length; i++)
+                {
+                    Vector2Int d = a[i] - a[i - 1];
+                    Assert.That(Mathf.Abs(d.x) <= 1 && Mathf.Abs(d.y) <= 1, Is.True, $"unbroken at {a[i - 1]} -> {a[i]}");
+                }
+                Assert.That(a.Distinct().Count(), Is.EqualTo(a.Length), "no pixel drawn twice");
+                for (int x = 0; x <= 192; x++)
+                    Assert.That(a.Count(p => p.x == x), Is.InRange(1, 3), "one pixel wide (a step may stack two or three)");
+
+                int endY = Mathf.RoundToInt(2.4f * HiddenHarbours.Core.IsoGround.HeightScale * 32f);
+                Assert.That(flat.WirePixels().All(p => p.y == endY), Is.True, "no sag, a level wire");
+                int dropPatio = endY - a.Min(p => p.y), dropDeep = endY - deep.WirePixels().Min(p => p.y);
+                Assert.That(dropPatio, Is.EqualTo(Mathf.RoundToInt(0.3f * HiddenHarbours.Core.IsoGround.HeightScale * 32f)).Within(1),
+                    "droops by its sag (a height, lifted by the ground's height scale)");
+                Assert.That(dropDeep, Is.GreaterThan(dropPatio), "more sag in the data, more droop on screen");
+            }
+            finally { Object.DestroyImmediate(flat); Object.DestroyImmediate(patio); Object.DestroyImmediate(deep); }
+        }
+
+        [Test]
+        public void AStringsBulbs_AreWholePixelBlocksHangingJustUnderTheWire_SizedByData()
+        {
+            StringLightsDef def = PatioString(0.3f);
+            try
+            {
+                Assert.That(def.BulbPixels, Is.EqualTo(2), "default bulb two art pixels wide");
+                Assert.That(def.BulbHeightPixels, Is.EqualTo(2), "and two tall");
+                var wire = new System.Collections.Generic.HashSet<Vector2Int>(def.WirePixels());
+                for (int i = 0; i < def.Bulbs; i++)
+                {
+                    RectInt r = def.BulbRect(i);
+                    Assert.That(r, Is.EqualTo(def.BulbRect(i)), "pure");
+                    Assert.That(r.width, Is.EqualTo(2));
+                    Assert.That(r.height, Is.EqualTo(2));
+                    Vector2Int hang = def.WirePixelAt(def.BulbT(i));
+                    Assert.That(wire.Contains(hang), Is.True, $"bulb {i} hangs from a pixel of the wire");
+                    Assert.That(r.yMax, Is.EqualTo(hang.y), $"bulb {i}'s top row is just under the wire");
+                    Assert.That(hang.x, Is.InRange(r.xMin, r.xMax - 1), $"bulb {i} is centred under its hanging point");
+                }
+                def.BulbHeightPixels = 3;
+                Assert.That(def.BulbRect(5).height, Is.EqualTo(3), "a 2x3 bulb by data");
+
+                Assert.That(def.WireColour.a, Is.EqualTo(1f));
+                Assert.That(Mathf.Max(def.WireColour.r, def.WireColour.g, def.WireColour.b), Is.LessThan(0.2f), "the wire is a dark tone");
+                Assert.That(def.CastStrength, Is.InRange(0.05f, 0.4f), "one soft pool, low strength");
+                Color pool = def.ResolvedCastColour();
+                Assert.That(pool.r >= pool.g && pool.g >= pool.b && pool.b > 0.5f, Is.True, $"a soft warm white, {pool}");
+                def.CastColour = new Color(0f, 0f, 0f, 0f);
+                Assert.That(def.ResolvedCastColour(), Is.EqualTo(def.AverageColour()), "alpha 0 = the bulbs' average");
+            }
+            finally { Object.DestroyImmediate(def); }
+        }
+
+        [Test]
+        public void TheDemoSign_CastsASmallClearlyColouredWashBesideIt()
+        {
+            var def = AssetDatabase.LoadAssetAtPath<LitSignDef>(DemoSignPath);
+            LampPalette p = Shipped();
+            Assert.That(def.ResolvedRadius(p), Is.InRange(0.6f, 1.5f), "within about a metre of the sign");
+            Assert.That(def.ResolvedStrength(p), Is.GreaterThanOrEqualTo(1f), "strong enough to read as the sign's colour");
+            Assert.That(Saturation(def.ResolvedCastColour(p)), Is.GreaterThanOrEqualTo(0.6f), "clearly coloured");
+            Assert.That(def.CastOffset.y, Is.LessThan(0f), "below the board, so it washes the wall and the ground, not a halo round the letters");
+            Assert.That(def.WallFacing.sqrMagnitude, Is.GreaterThan(0f), "wall-mounted: nothing falls back onto the letters");
         }
 
         [Test]

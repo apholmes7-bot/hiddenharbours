@@ -154,18 +154,26 @@ namespace HiddenHarbours.Art
 
         /// <summary>
         /// Recolour <paramref name="light"/> by its type: the one its record names, else the one its place matches.
-        /// Only the colour changes. Unset and unmatched = untouched. Returns the type applied. Called on enable.
+        /// Only the colour changes, and it changes the WHOLE lamp: its pool on the ground, its own glass and its
+        /// bloom (pushed at once, not at the next throttled tick, so the head never keeps the old colour over a
+        /// pool of the new one). Unset and unmatched = untouched. Returns the type applied. Called on enable.
+        /// <paramref name="useRules"/> false = only a type the light's own record names (an edit-mode re-stamp,
+        /// which must not write a rule's colour into a scene).
         /// </summary>
-        public LampType ApplyTo(SceneLight light, LampType declared)
+        public LampType ApplyTo(SceneLight light, LampType declared, bool useRules = true)
         {
             if (light == null) return LampType.Unset;
             LampType type = declared;
-            if (type == LampType.Unset && _rules != null && _rules.Length > 0)
+            if (type == LampType.Unset && useRules && _rules != null && _rules.Length > 0)
             {
                 Transform t = light.transform;
                 type = TypeFor(light.gameObject.scene.name, t.parent != null ? t.parent.name : null, t.name);
             }
-            if (TryKind(type, out Kind kind)) light.Color = kind.Colour;
+            if (TryKind(type, out Kind kind))
+            {
+                light.Color = kind.Colour;
+                light.PushLookNow();
+            }
             else type = LampType.Unset;
             return type;
         }

@@ -33,7 +33,8 @@ namespace HiddenHarbours.Tests.PlayMode
         const int MaxSettleFrames = 600, MaxFrameOnFrames = 400;
         static readonly string[] Targets = { "NmcWharfLamps", "NmcKeyScene_nmc_campground" };
 
-        GameObject _core, _anchor, _sign;
+        GameObject _core, _anchor, _sign, _kindsRow;
+        Vector2? _campground;
         Camera _cam;
         RenderTexture _rt;
         bool _loaded;
@@ -73,12 +74,14 @@ namespace HiddenHarbours.Tests.PlayMode
             foreach (string target in Targets)
             {
                 if (!TryFrame(target, out Vector2 at)) { log.AppendLine(target + ": not found"); continue; }
+                if (target == "NmcKeyScene_nmc_campground") _campground = at;
                 for (var e = FrameOn(at); e.MoveNext();) yield return e.Current;
                 string label = target.Replace("NmcKeyScene_nmc_", "");
 
                 // BEFORE: no palette, the sign a plain board.
                 SetPalette(LampPalette.Empty());
                 PlaceSign(at, signDef, lit: false);
+                LampPoolSystem.Instance?.PublishFrame(_cam, true);
                 yield return null;
                 Save(label + "-before");
 
@@ -86,13 +89,65 @@ namespace HiddenHarbours.Tests.PlayMode
                 LampPalette.Current = null;
                 SetPalette(LampPalette.Current);
                 PlaceSign(at, signDef, lit: true);
+                // The sign's and the string's pools are new lamps: choose the pools again (the engine is paused, so
+                // the system's own reselect would never run).
+                LampPoolSystem.Instance?.PublishFrame(_cam, true);
                 yield return null;
                 Save(label + "-after");
                 foreach (SceneLight l in _authored.Keys.Where(l => l != null && l.Color != _authored[l]))
                     log.AppendLine($"{target}: {(l.transform.parent != null ? l.transform.parent.name : "-")}/{l.name} " +
                                    $"{_authored[l]} -> {l.Color}");
             }
+            // The five lamp kinds side by side: the same fitting, the same reach, on the same grass, only the kind
+            // differs. South-east of the campground's framed lamp, on open ground.
+            if (_campground.HasValue)
+            {
+                if (_sign != null) { Object.DestroyImmediate(_sign); _sign = null; }
+                Vector2 row = _campground.Value + KindsRowOffset;
+                for (var e = FrameOn(row); e.MoveNext();) yield return e.Current;
+                LampPalette.Current = null;
+                SetPalette(LampPalette.Current);
+                if (PlaceKindsRow(row, log))
+                {
+                    LampPoolSystem.Instance?.PublishFrame(_cam, true);
+                    for (int i = 0; i < 3; i++) yield return null;
+                    Save("lamp-kinds-side-by-side");
+                }
+            }
             File.WriteAllText(Path.Combine(_dir, "plates.txt"), log.ToString());
+        }
+
+        static readonly Vector2 KindsRowOffset = new Vector2(6.6f, -10f);
+        const float KindsSpacingMetres = 2.5f, KindsReachMetres = 1.4f;
+        static readonly LampType[] KindsInRow =
+            { LampType.HighPressureSodium, LampType.Incandescent, LampType.Fluorescent, LampType.Led, LampType.MetalHalide };
+
+        /// <summary>Five copies of the comfort station's own lamp in a row, one per kind (warm to cool, left to right).</summary>
+        bool PlaceKindsRow(Vector2 centre, System.Text.StringBuilder log)
+        {
+            SceneLight source = _authored.Keys.FirstOrDefault(l => l != null && l.name == "lamp_0" && l.transform.parent != null
+                && l.transform.parent.name == "structure.nmc_camp_comfort_a");
+            if (source == null) { log.AppendLine("kinds row: no comfort station lamp to copy"); return false; }
+            var sourcePre = source.GetComponent<PreconfiguredLight>();
+            _kindsRow = new GameObject("night colour lamp kinds (test)");
+            for (int i = 0; i < KindsInRow.Length; i++)
+            {
+                var go = new GameObject("kind_" + KindsInRow[i]);
+                go.transform.SetParent(_kindsRow.transform, false);
+                go.transform.position = new Vector3(centre.x + (i - 2) * KindsSpacingMetres, centre.y, 0f);
+                var light = go.AddComponent<SceneLight>();
+                JsonUtility.FromJsonOverwrite(JsonUtility.ToJson(source), light);
+                if (sourcePre != null)
+                {
+                    var pre = go.AddComponent<PreconfiguredLight>();
+                    JsonUtility.FromJsonOverwrite(JsonUtility.ToJson(sourcePre), pre);
+                    pre.ReachOverrideMetres = KindsReachMetres;
+                    pre.LampType = KindsInRow[i];
+                }
+                else { light.ReachMetres = KindsReachMetres; LampPalette.Current.ApplyTo(light, KindsInRow[i]); }
+                log.AppendLine($"kinds row: {KindsInRow[i]} {light.Color} drawn {light.DrawnColour}");
+            }
+            return true;
         }
 
         /// <summary>Put <paramref name="palette"/> in force and re-stamp every lamp from its authored colour.</summary>
@@ -106,6 +161,9 @@ namespace HiddenHarbours.Tests.PlayMode
                 var pre = kv.Key.GetComponent<PreconfiguredLight>();
                 if (pre != null) pre.LampType = pre.LampType;   // re-stamps the preset, then the palette
                 else palette.ApplyTo(kv.Key, LampType.Unset);
+                // The head (glass and bloom) shows the colour now: the engine is paused for the plate, so the
+                // lamp's own throttled tick would never run.
+                kv.Key.PushLookNow();
             }
             LampPoolSystem.Instance?.PublishFrame(_cam, true);
         }
@@ -131,7 +189,7 @@ namespace HiddenHarbours.Tests.PlayMode
             // A string of coloured bulbs beside it, from the sidecar's own example shape.
             var strand = new GameObject("night colour demo string lights (test)");
             strand.transform.SetParent(_sign.transform, false);
-            strand.transform.localPosition = new Vector3(4f, -2.5f, 0f);
+            strand.transform.localPosition = new Vector3(2.5f, -2.5f, 0f);
             var lights = ScriptableObject.CreateInstance<StringLightsDef>();
             lights.Fill(new LitSignSidecar.StringOfLights
             {
@@ -206,6 +264,7 @@ namespace HiddenHarbours.Tests.PlayMode
             if (_cam != null) { _cam.targetTexture = null; _cam.ResetAspect(); }
             if (_rt != null) { _rt.Release(); Object.DestroyImmediate(_rt); _rt = null; }
             if (_sign != null) Object.Destroy(_sign);
+            if (_kindsRow != null) Object.Destroy(_kindsRow);
             if (_anchor != null) Object.Destroy(_anchor);
             if (_core != null) Object.Destroy(_core);
             yield return null;

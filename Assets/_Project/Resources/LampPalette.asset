@@ -14,23 +14,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.LampPalette
   _kinds:
   - Type: 1
-    Colour: {r: 1, g: 0.58, b: 0.2, a: 1}
+    Colour: {r: 1, g: 0.52, b: 0.16, a: 1}
     DefaultReachMetres: 4.5
     DefaultStrength: 1.1
   - Type: 2
-    Colour: {r: 0.78, g: 0.88, b: 1, a: 1}
+    Colour: {r: 0.74, g: 0.86, b: 1, a: 1}
     DefaultReachMetres: 7
     DefaultStrength: 1.3
   - Type: 3
-    Colour: {r: 0.93, g: 0.96, b: 1, a: 1}
+    Colour: {r: 0.98, g: 0.98, b: 1, a: 1}
     DefaultReachMetres: 5
     DefaultStrength: 1.2
   - Type: 4
-    Colour: {r: 0.8, g: 1, b: 0.84, a: 1}
+    Colour: {r: 0.76, g: 0.82, b: 0.73, a: 1}
     DefaultReachMetres: 3.5
     DefaultStrength: 0.9
   - Type: 5
-    Colour: {r: 1, g: 0.64, b: 0.3, a: 1}
+    Colour: {r: 1, g: 0.74, b: 0.42, a: 1}
     DefaultReachMetres: 3
     DefaultStrength: 0.9
   - Type: 6
