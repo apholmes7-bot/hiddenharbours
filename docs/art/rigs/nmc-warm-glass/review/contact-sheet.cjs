@@ -2,19 +2,22 @@
 /* contact-sheet.cjs: the warm-glass review sheet. Node 18+, built-ins only.
      node docs/art/rigs/nmc-warm-glass/review/contact-sheet.cjs [outFile]
    Default outFile: review/warm-glass-contact-sheet.png in this folder. Every building's busiest face (the cell with the most panes in
-   glow.manifest.json, the dir 4 cell on a tie; the picture itself for a single-picture building), at 1x, never resampled, three
+   glow.manifest.json, the dir 4 cell on a tie; the picture itself for a single-picture building), at 1x, never resampled, four
    times on a mid-grey ground and again on a mid-green ground:
      DAY      the day picture as committed on main
-     BEFORE   the night as the light pass draws a lit pane today: every pane one flat pale block (the shipyard shed's kit has no
-              lit panes at all, so its BEFORE is dark glass)
-     AFTER    the same night with the _glow overlay over it: the warm-glass panes, curtains and blinds, the lamp lenses
-   Under them, a close-up strip at 4x (the only enlarged pictures on the sheet, marked 4X): BEFORE and AFTER of a few panes that
+     BEFORE   the night as the light pass draws it today: every pane one flat pale block, lamp lenses painted in (the shipyard
+              shed's kit has no lit panes at all, so its BEFORE is dark glass)
+     AFTER    the same night with every emitter off, and the _glow overlay over it: warm window glass and nothing else
+     LAMPS    AFTER again with the lamp record marked (review marks only, not in any picture): a cyan ring where the game lights a
+              lamp that shows in this facing, a magenta ring where the building hides it
+   Under them, a close-up strip at 3x (the only enlarged pictures on the sheet, marked 3X): BEFORE and AFTER of a few panes that
    show each case of the rule (three steps, two steps, one step, a dim roof light, a curtain, parted curtains, a blind).
    Labels are drawn in a 3x5 review font at 2x; they are not part of any sprite. */
 const fs = require('fs'), path = require('path');
 const BL = require('../lib/buildings.cjs'), { png } = require('../lib/png.cjs');
 const OUT = path.resolve(process.argv[2] || path.join(__dirname, 'warm-glass-contact-sheet.png'));
 const MANIFEST = JSON.parse(fs.readFileSync(path.join(BL.KIT, 'glow.manifest.json'), 'utf8'));
+const CYAN = [0, 230, 230], MAGENTA = [230, 0, 200], NP = 4;
 const GREY = [128, 128, 128], GREEN = [92, 128, 72], PAPER = [40, 42, 46], INK = [232, 232, 226], GAP = 10, MAXW = 5000;
 
 // ---- a 3x5 review font (labels only)
@@ -43,11 +46,15 @@ for (const b of BL.list()) {
   const m = (b.route === 'plant' || !best) ? BL.make(b, { only: 'show' }) : BL.make(b, { only: 'cell', cell: best.cell });
   if (!m.cells.length || !m.cells[0].panes.length) continue; const c = m.cells[0], W = m.w;
   if (m.dayMismatch) throw new Error(b.name + ': the day re-render does not match main');
-  const after = m.before.slice(); for (let i = 0; i < W * m.h; i++) if (m.glow[i * 4 + 3]) for (let k = 0; k < 4; k++) after[i * 4 + k] = m.glow[i * 4 + k];
+  const after = m.dark.slice(); for (let i = 0; i < W * m.h; i++) if (m.glow[i * 4 + 3]) for (let k = 0; k < 4; k++) after[i * 4 + k] = m.glow[i * 4 + k];
+  // the lamp panel: rings of radius 3 around each recorded lamp of this cell
+  const marked = after.slice(), ring = (cx, cy, col) => { for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const r = Math.max(Math.abs(dx), Math.abs(dy)); if (r !== 3 && r !== 4) continue;
+    const X = Math.floor(cx) + dx, Y = Math.floor(cy) + dy; if (X < 0 || Y < 0 || X >= W || Y >= m.h) continue; const d = (Y * W + X) * 4; marked[d] = col[0]; marked[d + 1] = col[1]; marked[d + 2] = col[2]; marked[d + 3] = 255; } };
+  for (const L of m.cells[0].lamps) ring(L.atPx[0], L.atPx[1], L.visible ? CYAN : MAGENTA);
   let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1; for (let y = c.y; y < c.y + c.ch; y++) for (let x = c.x; x < c.x + c.cw; x++) if (m.day[(y * W + x) * 4 + 3]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
   x0 = Math.max(c.x, x0 - 4); y0 = Math.max(c.y, y0 - 4); x1 = Math.min(c.x + c.cw - 1, x1 + 4); y1 = Math.min(c.y + c.ch - 1, y1 + 4);
-  const w = x1 - x0 + 1, h = y1 - y0 + 1;
-  tiles.push({ name: b.name + (b.route === 'plant' ? '' : ' (CELL ' + c.cell + ', DIR ' + c.dir + ')'), W, x0, y0, w, h, pics: [m.day, m.before, after], tw: Math.max(3 * w + 2 * GAP, textW(b.name + ' (CELL 0, DIR 0)')), th: 2 * h + 3 * GAP + 18 });
+  const w = x1 - x0 + 1, h = y1 - y0 + 1, nl = m.cells[0].lamps.length;
+  tiles.push({ name: b.name + (b.route === 'plant' ? '' : ' (CELL ' + c.cell + ', DIR ' + c.dir + ')') + ' - ' + nl + ' LAMP' + (nl === 1 ? '' : 'S'), W, x0, y0, w, h, pics: [m.day, m.before, after, marked], tw: Math.max(NP * w + (NP - 1) * GAP, textW(b.name + ' (CELL 0, DIR 0) - 00 LAMPS')), th: 2 * h + 3 * GAP + 18 });
   // close-up candidates: the windows of the show cell, in picture pixels
   for (const v of c.windows) picks.push({ b: b.name, treat: v.treat, steps: Math.max(...c.panes.filter(p => v.panes.includes(p.i)).map(p => p.steps)), box: v.box.map((q, k) => q + c.off[k % 2]), W, before: m.before, after, level: 1 });
   for (const p of c.panes.filter(p => p.level === 2)) picks.push({ b: b.name, treat: 'dim roof light', steps: p.steps, box: p.box.map((q, k) => q + c.off[k % 2]), W, before: m.before, after, level: 2 });
@@ -63,17 +70,17 @@ const close = [], used = new Set(), fits = (p) => p.box[2] - p.box[0] <= 57 && p
 for (const [label, f] of want) { const all = picks.filter(f); const p = all.find(q => fits(q) && !used.has(q.b)) || all.find(fits) || all[0]; if (!p) continue; used.add(p.b);
   let [x0, y0, x1, y1] = p.box; x0 -= 3; y0 -= 3; x1 = Math.min(x1 + 3, x0 + 63); y1 = Math.min(y1 + 3, y0 + 47);
   close.push({ label: label + ': ' + p.b, x0, y0, w: x1 - x0 + 1, h: y1 - y0 + 1, p }); }
-const K = 4, slot = (c) => Math.max(2 * c.w * K + GAP, textW(c.label)) + 3 * GAP, rowH = Math.max(...close.map(c => c.h)) * K + 44;
+const K = 3, slot = (c) => Math.max(2 * c.w * K + GAP, textW(c.label)) + 3 * GAP, rowH = Math.max(...close.map(c => c.h)) * K + 44;
 const cw = Math.min(MAXW, close.reduce((a, c) => a + slot(c), GAP)); let cx = GAP, nrow = 1; for (const c of close) { if (cx + slot(c) > MAXW) { cx = GAP; nrow++; } cx += slot(c); } const chh = nrow * rowH + 20;
 const sheetW = Math.max(...rows.map(r => r.w), Math.min(cw, MAXW)), sheetH = 40 + rows.reduce((a, r) => a + r.h + GAP * 2, 0) + chh + 40;
 const img = canvas(sheetW, sheetH, PAPER);
-text(img, GAP, 10, 'NINE MILE CREEK WARM GLASS - DAY, BEFORE (FLAT PANES), AFTER (WARM GLASS OVERLAY) - 1X ON MID-GREY AND MID-GREEN', INK);
+text(img, GAP, 10, 'NINE MILE CREEK WARM GLASS - DAY, BEFORE (FLAT PANES, PAINTED LAMPS), AFTER (WARM GLASS ONLY), LAMP RECORD (CYAN: SHOWS, MAGENTA: HIDDEN) - 1X ON MID-GREY AND MID-GREEN', INK);
 let y = 40;
 for (const r of rows) { for (const t of r.tiles) { text(img, t.x, y, t.name, INK);
-    for (const [gi, ground] of [[0, GREY], [1, GREEN]]) { const gy = y + 18 + gi * (t.h + GAP); fill(img, t.x - 4, gy - 4, 3 * t.w + 2 * GAP + 8, t.h + 8, ground);
+    for (const [gi, ground] of [[0, GREY], [1, GREEN]]) { const gy = y + 18 + gi * (t.h + GAP); fill(img, t.x - 4, gy - 4, NP * t.w + (NP - 1) * GAP + 8, t.h + 8, ground);
       t.pics.forEach((pic, k) => paste(img, t.x + k * (t.w + GAP), gy, pic, t.W, t.x0, t.y0, t.w, t.h, 1)); } }
   y += r.h + GAP * 2; }
-text(img, GAP, y, 'CLOSE-UP 4X: BEFORE / AFTER', INK); y += 20; let x = GAP;
+text(img, GAP, y, 'CLOSE-UP 3X: BEFORE / AFTER', INK); y += 20; let x = GAP;
 for (const c of close) { if (x + slot(c) > sheetW) { x = GAP; y += rowH; } text(img, x, y, c.label, INK); fill(img, x - 4, y + 16, 2 * c.w * K + GAP + 8, c.h * K + 8, GREY);
   paste(img, x, y + 20, c.p.before, c.p.W, c.x0, c.y0, c.w, c.h, K); paste(img, x + c.w * K + GAP, y + 20, c.p.after, c.p.W, c.x0, c.y0, c.w, c.h, K);
   x += slot(c); }

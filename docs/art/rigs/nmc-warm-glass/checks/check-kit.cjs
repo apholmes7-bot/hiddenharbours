@@ -2,7 +2,8 @@
 /* check-kit.cjs: the warm-glass kit's checks. Node 18+, built-ins only. No Unity.
      node docs/art/rigs/nmc-warm-glass/checks/check-kit.cjs [--rebake]
    Reads every committed _glow picture, its .meta, the day picture beside it and its .meta, and proves the look rules and the
-   warm-glass rule from the PIXELS (not from the bake's own bookkeeping). --rebake also re-renders every building through its
+   warm-glass rule from the PIXELS (not from the bake's own bookkeeping): window glass only (no lamp, sign light or light pool),
+   two or three flat steps, no speck, and every lamp recorded in the piece's _lamps.json instead of painted. --rebake also re-renders every building through its
    kit and requires the committed overlay byte for byte (about two minutes). One PASS or FAIL line per check, then RESULT. */
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), vm = require('vm');
 const KIT = path.resolve(__dirname, '..'), ROOT = path.resolve(KIT, '../../../..');
@@ -17,7 +18,7 @@ const PANE = ['shade', 'edge', 'mid', 'centre'].map(k => WG.RAMP[k]), STEP = { [
 // ---- the rule itself
 { const ctx = vm.createContext({}); vm.runInContext(fs.readFileSync(path.join(KIT, '../nmc-set-pieces-kit/lib/coastalPass.js'), 'utf8'), ctx);
   const warm = ctx.CoastalPass.light.WARM.map(c => hex(c[0], c[1], c[2]));
-  row(JSON.stringify(warm) === JSON.stringify(WG.HEXES), 'rule.ramp', 'the six ramp hexes are the light pass’s WARM ramp: ' + WG.HEXES.join(' ')); }
+  row(JSON.stringify(warm.slice(WG.WARM_FROM, WG.WARM_FROM + 4)) === JSON.stringify(WG.HEXES), 'rule.ramp', 'the four glass tones are the light pass’s WARM[1..4]: ' + WG.HEXES.join(' ') + ' (its lamp tones ' + warm[0] + ' ' + warm[5] + ' are never written)'); }
 { const table = [1, 2, 3, 4, 5, 6, 8, 12, 24, 40].map(t => [t, WG.bandsFor(t)]);
   const ok = table.every(([t, b]) => (t <= 2 ? b.steps === 1 : t <= 4 ? b.steps === 2 : b.steps === 3) && b.edge + b.mid > 0);
   row(ok, 'rule.bands', table.map(([t, b]) => t + 'px:' + b.steps + (b.steps === 3 ? '(' + b.edge + '/' + b.mid + '/' + b.centre + ')' : '')).join(' ')); }
@@ -27,6 +28,14 @@ const PANE = ['shade', 'edge', 'mid', 'centre'].map(k => WG.RAMP[k]), STEP = { [
   const a = WG.paint('test', W, H, mk(20, 30)), b = WG.paint('test', W, H, mk(20, 30)), c = WG.paint('other', W, H, mk(20, 30));
   row(got.join(' ') === '1x1:1 2x9:1 3x9:2 4x12:2 5x14:3 8x20:3 20x30:3', 'rule.steps', got.join(' '));
   row(shaPx(a.rgba) === shaPx(b.rgba) && a.windows[0].hash === b.windows[0].hash && a.windows[0].hash !== c.windows[0].hash, 'rule.deterministic', 'same id and position, same pixels (' + a.windows[0].treat + '); another id hashes apart (' + c.windows[0].treat + ')'); }
+{ // specks: skewed panes (as a side wall draws them) under every treatment come out with no pixel alone in its tone
+  const W = 48, H = 40, mk = (w, h, k) => { const m = new Uint8Array(W * H); for (let y = 4; y < 4 + h; y++) for (let x = 4; x < 4 + w; x++) m[y * W + x + Math.floor((y - 4) / k)] = 1; return m; };
+  let specks = 0, n = 0; const treats = new Set();
+  for (const [w, h, k] of [[6, 14, 2], [9, 20, 2], [12, 18, 3], [16, 24, 1], [7, 9, 1], [20, 30, 4]]) for (let t = 0; t < 24; t++) { const g = WG.paint('speck' + t, W, H, mk(w, h, k)); n++; g.windows.forEach(v => treats.add(v.treat.split(' ')[0]));
+    for (let q = 0; q < W * H; q++) { if (!g.rgba[q * 4 + 3]) continue; const x = q % W, y = (q - x) / W, c = g.rgba.slice(q * 4, q * 4 + 3).join(); let same = false;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const X = x + dx, Y = y + dy, j = Y * W + X; if ((dx || dy) && X >= 0 && Y >= 0 && X < W && Y < H && g.rgba[j * 4 + 3] && g.rgba.slice(j * 4, j * 4 + 3).join() === c) same = true; }
+      if (!same) specks++; } }
+  row(specks === 0, 'rule.noSpeck', n + ' skewed panes (' + [...treats].sort().join(', ') + '): ' + specks + ' pixels alone in their tone'); }
 { // picture mode finds the panes the tags find, on a re-rendered hall (no frame given)
   const BL = require('../lib/buildings.cjs'), b = BL.list().find(x => x.name === 'NmcCommunityHall_exterior'), c = BL.cellsOf(b, 1, 1)[0], r = BL.renderCell(b, c);
   const p = WG.fromPictures(b.name, { w: r.w, h: r.h, rgba: r.day }, { w: r.w, h: r.h, rgba: r.night });
@@ -47,14 +56,14 @@ for (const e of man.buildings) {
   for (let i = 0; i < N; i++) { const a = px[i * 4 + 3]; if (a !== 0 && a !== 255) alpha++; if (!a) continue; lit++; const c = hex(px[i * 4], px[i * 4 + 1], px[i * 4 + 2]);
     if (!RAMP.has(c)) { off++; foreign.add(c); } if (KEYLINES.has(c)) key++; if (!dp[i * 4 + 3]) out++; }
   row(alpha === 0, e.name + '.alpha', 'alpha 0 or 255 only (' + lit + ' lit pixels)');
-  row(off === 0, e.name + '.ramp', off ? off + ' pixels off the ramp: ' + [...foreign].slice(0, 5).join(' ') : 'every lit pixel is one of the six ramp hexes (no gradient)');
+  row(off === 0, e.name + '.glassOnly', off ? off + ' pixels that are not glass tones: ' + [...foreign].slice(0, 5).join(' ') : 'every lit pixel is one of the four glass tones: no lamp lens, sign light or light pool, no gradient');
   row(key === 0, e.name + '.keyline', 'no pixel in the retired outline colours');
   row(out === 0, e.name + '.onDay', out ? out + ' lit pixels where the day picture is transparent' : 'every lit pixel sits on an opaque day pixel');
   // panes, from the pixels: 4-connected runs of pane tones
-  const lab = new Int32Array(N).fill(-1), stack = new Int32Array(N); let panes = 0, tooMany = 0, jumps = 0; const stepsHist = {};
+  const lab = new Int32Array(N).fill(-1), stack = new Int32Array(N), runPx = []; let panes = 0, tooMany = 0, jumps = 0; const stepsHist = {};
   const isPane = (i) => px[i * 4 + 3] && STEP[hex(px[i * 4], px[i * 4 + 1], px[i * 4 + 2])] != null;
-  for (let s = 0; s < N; s++) { if (lab[s] >= 0 || !isPane(s)) continue; let sp = 0; stack[sp++] = s; lab[s] = panes; const tones = new Set();
-    while (sp) { const q = stack[--sp], x = q % W, c = hex(px[q * 4], px[q * 4 + 1], px[q * 4 + 2]); tones.add(c);
+  for (let s = 0; s < N; s++) { if (lab[s] >= 0 || !isPane(s)) continue; let sp = 0; stack[sp++] = s; lab[s] = panes; const tones = new Set(); runPx[panes] = 0;
+    while (sp) { const q = stack[--sp], x = q % W, c = hex(px[q * 4], px[q * 4 + 1], px[q * 4 + 2]); tones.add(c); runPx[panes]++;
       for (const j of [x > 0 ? q - 1 : -1, x < W - 1 ? q + 1 : -1, q - W, q + W]) { if (j < 0 || j >= N || lab[j] >= 0 || !isPane(j)) continue;
         const cj = hex(px[j * 4], px[j * 4 + 1], px[j * 4 + 2]); if (c !== WG.RAMP.shade && cj !== WG.RAMP.shade && Math.abs(STEP[c] - STEP[cj]) > 1) jumps++; lab[j] = panes; stack[sp++] = j; } }
     const glass = [...tones].filter(t => t !== WG.RAMP.shade).length; stepsHist[glass] = (stepsHist[glass] || 0) + 1; if (glass > 3 || tones.size > 4) tooMany++; panes++; }
@@ -64,10 +73,26 @@ for (const e of man.buildings) {
   let checker = 0, lone = 0;
   for (let y = 0; y < H - 1; y++) for (let x = 0; x < W - 1; x++) { const i = y * W + x, a = [i, i + 1, i + W, i + W + 1]; if (!a.every(k => px[k * 4 + 3])) continue; const c = a.map(k => hex(px[k * 4], px[k * 4 + 1], px[k * 4 + 2]));
     if (c[0] === c[3] && c[1] === c[2] && c[0] !== c[1]) checker++; }
-  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x; if (!px[i * 4 + 3]) continue; const nb = [i - 1, i + 1, i - W, i + W]; if (!nb.every(k => px[k * 4 + 3])) continue;
-    const c = nb.map(k => hex(px[k * 4], px[k * 4 + 1], px[k * 4 + 2])); if (c.every(v => v === c[0]) && c[0] !== hex(px[i * 4], px[i * 4 + 1], px[i * 4 + 2])) lone++; }
+  // rule 1: no speck. In a lit run of 3 px or more, every pixel has one of its 8 neighbours in the run in its own tone (a run of
+  // 1-2 px is one tone; a diagonal line of one tone is a line, not a speck)
+  for (let i = 0; i < N; i++) { if (!px[i * 4 + 3] || lab[i] < 0 || runPx[lab[i]] < 3) continue; const x = i % W, y = (i - x) / W, c = hex(px[i * 4], px[i * 4 + 1], px[i * 4 + 2]); let same = false;
+    for (let dy = -1; dy <= 1 && !same; dy++) for (let dx = -1; dx <= 1; dx++) { const X = x + dx, Y = y + dy, j = Y * W + X; if ((dx || dy) && X >= 0 && Y >= 0 && X < W && Y < H && lab[j] === lab[i] && hex(px[j * 4], px[j * 4 + 1], px[j * 4 + 2]) === c) { same = true; break; } }
+    if (!same) lone++; }
   row(checker === 0, e.name + '.noDither', 'no 2x2 checkerboard of two tones');
-  row(lone === 0, e.name + '.noNoise', lone ? lone + ' lone pixels' : 'no lone pixel inside a run of one other tone');
+  row(lone === 0, e.name + '.noSpeck', lone ? lone + ' pixels alone in their tone' : 'no speck: in every run of 3 px or more each pixel touches its own tone (8 neighbours)');
+  // the lamp record: every lamp of the piece, in metres and in pixels, none painted
+  const lf = path.join(ROOT, e.lampsFile || ''), L = e.lampsFile && fs.existsSync(lf) ? JSON.parse(fs.readFileSync(lf, 'utf8')) : null; let lbad = [];
+  if (!L) lbad.push('no lamp record'); else {
+    if (L.schema !== 'hidden-harbours/nmc-lamps@1' || L.piece !== e.name || L.lamps.length !== e.lamps) lbad.push('header or count');
+    for (const a of L.lamps) { if (!(a.metres.length === 2 && a.metres.every(Number.isFinite) && Number.isFinite(a.height) && a.height > 0)) lbad.push(a.id + ' position');
+      if (!a.cells.length) lbad.push(a.id + ' no cell');
+      for (const c of a.cells) { const cell = e.cells.find(q => q.cell === c.cell), sp = e.sprites.find(q => q.day === c.sprite);
+        if (!cell || !sp) { lbad.push(a.id + ' cell ' + c.cell); continue; } const [cx, cy, cw, ch] = cell.rectPx;
+        if (!(c.atPx[0] >= cx && c.atPx[0] < cx + cw && c.atPx[1] >= cy && c.atPx[1] < cy + ch)) lbad.push(a.id + ' outside cell ' + c.cell);
+        if (Math.abs(c.atPx[0] - sp.pivotPx[0] - c.fromPivotPx[0]) > 0.11 || Math.abs(c.atPx[1] - sp.pivotPx[1] - c.fromPivotPx[1]) > 0.11) lbad.push(a.id + ' pivot offset ' + c.cell);
+        const X = Math.floor(c.atPx[0]), Y = Math.floor(c.atPx[1]); if (c.shows && !dp[(Y * W + X) * 4 + 3]) lbad.push(a.id + ' on a transparent day pixel in cell ' + c.cell); } } }
+  row(lbad.length === 0, e.name + '.lamps', lbad.length ? lbad.slice(0, 4).join('; ') : (L.lamps.length + ' lamps recorded in ' + path.basename(lf) + ' (metres, height, a pixel position and pivot offset per cell), none painted'));
+  const lm = M.readOr(lf + '.meta'); row(!!lm && /^TextScriptImporter:/m.test(lm) && /^guid: [0-9a-f]{32}$/m.test(lm), e.name + '.lampsMeta', 'the lamp record has its own text-asset .meta');
   // the meta: the importer lock, and the day picture's sprites one for one
   const gm = M.readOr(glowF + '.meta'), dm = M.readOr(dayF + '.meta'), gs = gm ? M.sheetSprites(gm) : [], ds = M.sheetSprites(dm);
   const lock = gm && /spritePixelsToUnits: 32\n/.test(gm) && /filterMode: 0\n/.test(gm) && /enableMipMap: 0\n/.test(gm) && /spriteMode: 2\n/.test(gm) && !/textureCompression: [1-9]/.test(gm) && /textureType: 8\n/.test(gm);
@@ -77,12 +102,14 @@ for (const e of man.buildings) {
   row(gm && gm.match(/^guid: (\w+)/m)[1] !== dm.match(/^guid: (\w+)/m)[1], e.name + '.metaGuid', 'its own GUID');
 }
 // the day pictures' metas and pixels were not touched; every overlay is a new file beside its day picture
-{ const glows = man.buildings.map(e => e.glow); row(new Set(glows).size === glows.length && glows.every(f => /_glow\.png$/.test(f)), 'kit.newFiles', glows.length + ' new <day name>_glow.png pictures, one per building'); }
+{ const glows = man.buildings.map(e => e.glow), lamps = man.buildings.map(e => e.lampsFile);
+  row(new Set(glows).size === glows.length && glows.every(f => /_glow\.png$/.test(f)) && lamps.every(f => /_lamps\.json$/.test(f)), 'kit.newFiles', glows.length + ' new <day name>_glow.png pictures and ' + lamps.length + ' <day name>_lamps.json records, one per building'); }
 
 if (process.argv.includes('--rebake')) {
-  const BL = require('../lib/buildings.cjs');
+  const BL = require('../lib/buildings.cjs'), BK = require('../bake.cjs');
   for (const e of man.buildings) { const b = BL.list().find(x => x.name === e.name), m = BL.make(b), g = unpng(fs.readFileSync(path.join(ROOT, e.glow)));
-    row(m.dayMismatch === 0 && shaPx(m.glow) === shaPx(g.rgba), e.name + '.rebake', 'the kit’s day re-render is byte-identical to main and the overlay re-bakes byte for byte'); }
+    const rec = JSON.stringify(BK.lampRecord(m, BK.daySprites(b, m.h)), null, 1) + '\n', on = fs.readFileSync(path.join(ROOT, e.lampsFile), 'utf8').replace(/\r\n/g, '\n');
+    row(m.dayMismatch === 0 && shaPx(m.glow) === shaPx(g.rgba) && rec === on, e.name + '.rebake', 'the kit’s day re-render is byte-identical to main, and the overlay and the lamp record re-bake byte for byte'); }
 }
 console.log('RESULT ' + (bad ? 'FAIL' : 'PASS') + ' (' + (n - bad) + '/' + n + ')');
 process.exitCode = bad ? 1 : 0;
