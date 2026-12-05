@@ -309,3 +309,17 @@ A local check of the six "half-built" items found none is cheap to connect; plea
 - Notice board: a prop only; no requests system behind it.
 - Farm plots: a villager's fixed rotation only; no player verbs, no saved crops. A new system with a save change.
 Update the document and its order of work with these, then stop. The draft stays a draft.
+
+
+# Round 9 (12-05): main is green with the flat-tone art; bring your draft up to date
+
+`main` is at d92b2fa975 and its checks are green. Since you branched it gained flat stepped tones (no dots, no outlines) on boats, rooms, furniture, buckets, buildings, shops, the shipyard, yard props and fish, a deeper island seabed, and three-quarter-view deck crates.
+
+Every art draft:
+1. Merge `main` into your branch (do not rebase, do not force-push). If a file you did not author conflicts, take main's version. If one of your own pictures conflicts with a re-baked one on main, keep yours only if it already has flat tones with no dots and no outlines; otherwise take main's.
+2. Re-bake or re-export your previews against the updated main so your pictures sit beside the flat-tone neighbours, and look at a 4x crop of each before you update the pull request: no dotted dither, no outline, one three-quarter view, buildings square to the grid, no painted light.
+3. Lit signs, lamp kinds and strings of bulbs: the game side is in review now (lamp colour by kind, a glow sprite plus data per sign, strings as two end points with a colour list, and a sign's era: rustic, mid or contemporary). Keep supplying the data exactly as Rounds 5 to 7 describe; do not paint glow or pools.
+4. Vehicles stay as Round 8 says: reference pictures and dimensions only.
+5. In your Status section say: merged main at which commit, what you re-baked, anything that conflicted, and any picture that still shows dots or outlines. Then stop. Drafts stay drafts.
+
+1715 (the island depth audit): two things changed since your document. Mussel and oyster picking is being built now (four beds on the south-west ledge by the west trail, bare at low water, kept for the play session only for now). The player can now carry a tool in one hand and a bucket in the other; "needs both hands" exists as data but no container uses it yet, so suggest which island containers should be liftable and two-handed. Update the order of work, then stop.
