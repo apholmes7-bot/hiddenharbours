@@ -71,7 +71,11 @@ function plan() {
 
 // ---- one picture -----------------------------------------------------------------------------------------------------------------------
 function draw(ctx, sp) { const NS = ctx.NmcStores, CPL = ctx.CoastalPass.light, sky = ctx.WeatherSky.at(BAKE_SKY);
-  const fr = NS.frame(sp.kind, sp.dir, sp.options), day = NS.relight(fr, sky, { lit: 0 }), night = NS.relight(fr, CPL.NIGHT_SKY, { need: 1 }), m = fr.mdl;
+  // flat stepped tones (the owner's ruling of 2026-12-05, as main's buildings draw since #1713): the shared pass lights the frame flat when it
+  // asks, so a shadow is a solid shape with a stepped edge, sky light is even across a face, and dots, checker fields and specks join their
+  // surround. The signs keep the plain light (keepSigns): the cleanup would take a letter's one-pixel strokes for specks
+  const fr = NS.frame(sp.kind, sp.dir, sp.options), m = fr.mdl, plain = NS.relight(fr, sky, { lit: 0 }); fr.flatLight = true;
+  const day = NS.relight(fr, sky, { lit: 0 }), night = NS.relight(fr, CPL.NIGHT_SKY, { need: 1 }); keepSigns(fr, m, day, plain);
   // lit after dark: the window and door glass, and nothing else (the owner's rule of 2026-12-05). Lamps, bulbs, displays and the signs under
   // their goosenecks are not painted into the night picture: the game lights each lamp, from the lights the sidecar lists
   const N = fr.W * fr.H, lit = new Uint8Array(N);
@@ -79,6 +83,12 @@ function draw(ctx, sp) { const NS = ctx.NmcStores, CPL = ctx.CoastalPass.light, 
   paneSteps(fr, m, day, night);
   const C = assembleInfo(ctx, sp);
   return { w: fr.W, h: fr.H, px: fr.C.ox, py: fr.C.oy, a: fr.gb.a, day, night, lit, EM: m.EM, lamps: m.lamps || [], model: m, st: m.st || [], dims: m.dims || null, door: m.door || null, boards: C.boards || [] }; }
+/* the signs keep the plain light: where a shadow edge splits a letter, the flat cleanup takes the letter's one-pixel strokes for specks and
+   joins them to the board. So every pixel of a board, its border and trim, and every letter (on a board or painted on a wall) is copied
+   back from the same frame lit without the cleanup: the lettering stays one art pixel per letter pixel, as drawn before */
+const SIGN_TAGS = /^(sign\.(board|border|trim)|[a-z]+\.letter)$/;
+function keepSigns(fr, m, day, plain) { const N = fr.W * fr.H, keep = m.TAGS.map(t => SIGN_TAGS.test(String(t)));
+  for (let i = 0; i < N; i++) if (fr.gb.a[i] && keep[m.faces[fr.gb.fid[i]].ti]) for (let c = 0; c < 4; c++) day[i * 4 + c] = plain[i * 4 + c]; }
 /* lit panes in three flat steps: the rig lights a pane as one flat warm tone; here its lower third steps one tone down (the room's floor
    falls away from the lamp) and its glint (the day picture's highlight) one tone up, so each pane reads as warm glass, not a flat card */
 function paneSteps(fr, m, day, night) { const W = fr.W, N = W * fr.H, span = new Map();
@@ -170,4 +180,4 @@ function bake(outDir, opts) { opts = opts || {}; const real = !!opts.real, ctx =
   return today; }
 
 if (require.main === module) { const arg = process.argv[2]; bake(path.resolve(arg || path.join(ROOT, ART)), { real: !arg }); }
-module.exports = { ART, SCENES, BAKE_SKY, SUN_RES, PPU, EDGE_STEP, OLD_KEYLINES, PIECES, BOARDS, load, plan, draw, finish, drawAll, sidecar, bake, toPx };
+module.exports = { SIGN_TAGS, keepSigns, ART, SCENES, BAKE_SKY, SUN_RES, PPU, EDGE_STEP, OLD_KEYLINES, PIECES, BOARDS, load, plan, draw, finish, drawAll, sidecar, bake, toPx };
