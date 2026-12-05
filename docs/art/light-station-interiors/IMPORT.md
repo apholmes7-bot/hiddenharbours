@@ -84,7 +84,8 @@ re-import.
     one. This applies to the painted boards, the beadboard dado and the ceiling boards.
   - Since the default branch's flat-tone re-bake (merged here at d92b2fa975), the existing room and
     furniture sheets are flat too. Where the keyline was, they draw a ring one ramp step darker than the
-    surface it borders. These sheets draw no ring, so their edges are a step softer beside them.
+    surface it borders. These sheets draw no ring, so their edges are a step softer beside them; the
+    owner accepted that as drawn.
 
 ## 3. Importing the sheets
 
@@ -428,8 +429,8 @@ the existing upper sheets at 1x and 4x.
 
 1. **No tone ring.** The re-baked cottages (default branch, d92b2fa975) are flat like these, but they draw
    a 1 px ring one tone step darker round every shape where the keyline used to be. These sheets have no
-   ring, so their edges read a step softer next to them. Adding the same ring is a small change to the
-   script if it is wanted.
+   ring, so their edges read a step softer next to them. The owner accepted this as drawn (2026-12-05):
+   no tone ring and no outline are to be added.
 2. **Some reused pieces still have the old outline.** On the default branch the bed, chair, table,
    dresser and sea chest are re-baked flat. The cook stove and the kitchen and bathroom fixtures are not
    yet; the coordinator says they are being re-baked locally.
