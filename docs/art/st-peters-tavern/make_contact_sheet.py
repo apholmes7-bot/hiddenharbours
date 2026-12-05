@@ -9,13 +9,12 @@ Row 1, day: LeBlanc's store, door-facing cell, dressed with its own store front 
            Data/Resources/StoreFronts/StPetersGeneralStoreFront.asset | the tavern, door-facing cell, dressed with the
            name board, the store's two gooseneck lamps and the bench at the offsets in out/TavernFront.json.
 Row 2, night: the same two, as a PREVIEW only: albedo multiplied by a flat cool night tint, each _emit texel lit to a
-           flat warm window colour by its level. LeBlanc's has its committed night board; the tavern's board is tinted
-           with its glow sprite (TavernFront_SignGlow) laid over it, as StoreFront shows a NightSprite. It is not the
-           game's night shader (no bloom, no lamp light, no grade); it shows where the lit-window overlay and the
-           glow fall. On the tavern, small cyan crosses mark the light points the game lights (the two board lamps
-           and the lantern post); they are markers, not art.
-Row 3: the board, its glow sprite on its own, the wall lamp with its light points marked, and the existing table and
-       chair for scale.
+           flat warm window colour by its level. LeBlanc's has its committed night board; the tavern's is only tinted,
+           as it has no night picture (a rustic painted board: the game's warm lamps light it). It is not the game's
+           night shader (no lamp light, no grade); it shows where the lit-window overlay falls. On the tavern, small
+           cyan crosses mark the light points the game lights (the two board lamps and the lantern post); they are
+           markers, not art.
+Row 3: the board, the wall lamp with its light points marked, and the existing table and chair for scale.
 Row 4: the new interior pieces: bar counter, back shelf, stool, bar stool, round table; and the outside bench, eight
        facings each.
 Labels are drawn without anti-aliasing.
@@ -132,9 +131,7 @@ def main():
     s_day_sp = {"sign": load(os.path.join(SF, "StoreFront_Sign.png")), "lampL": lampL, "lampR": lampR}
     s_ngt_sp = {"sign": load(os.path.join(SF, "StoreFront_SignNight.png")), "lampL": tint(lampL), "lampR": tint(lampR)}
     t_day_sp = {"sign": load(os.path.join(OUT, "TavernFront_Sign.png")), "lampL": lampL, "lampR": lampR, "bench": bench_piv}
-    t_sign_glow = load(os.path.join(OUT, "TavernFront_SignGlow.png"))
-    t_sign_night = tint(t_day_sp["sign"]); t_sign_night.alpha_composite(t_sign_glow)
-    t_ngt_sp = {"sign": t_sign_night, "lampL": tint(lampL), "lampR": tint(lampR), "bench": (tint(bench_front), bmeta["pivotX"], bmeta["pivotY"])}
+    t_ngt_sp = {"sign": tint(t_day_sp["sign"]), "lampL": tint(lampL), "lampR": tint(lampR), "bench": (tint(bench_front), bmeta["pivotX"], bmeta["pivotY"])}
 
     sp, tp = (store["pivotX"], store["pivotY"]), (tav["pivotX"], tav["pivotY"])
     s_day = dress(s_alb, sp, STORE_FRONT, s_day_sp)
@@ -161,7 +158,7 @@ def main():
     font = ImageFont.load_default()
     pad, lab = 8, 12
     wl, wl_marked = lamp_marked()
-    row3 = [("name board", load(os.path.join(OUT, "TavernFront_Sign.png"))), ("its glow sprite", t_sign_glow),
+    row3 = [("name board", load(os.path.join(OUT, "TavernFront_Sign.png"))),
             ("wall lamp", wl), ("light points (markers)", wl_marked),
             ("existing table", load(os.path.join(PROPS, "InteriorProp_table.png"))), ("existing chair", load(os.path.join(PROPS, "InteriorProp_chair.png")))]
     row4 = [(n, load(os.path.join(OUT, f))) for n, f in (("bar counter", "InteriorProp_barCounter.png"), ("back shelf", "InteriorProp_backShelf.png"),

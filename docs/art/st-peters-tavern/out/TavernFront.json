@@ -4,6 +4,10 @@
   "ShopId": null,
   "OpensHour": 12,
   "ClosesHour": 24,
+  "era": "rustic",
+  "eraNote": "an old St Peters building: a painted board lit by warm lamps; no neon, backlit box, LED or metal halide (owner's round 7 ruling)",
+  "litSigns": [],
+  "litSignsNote": "none: the board is painted, not lit from within; its two lamps are in lamps.signLamps",
   "board": {
     "sprite": "TavernFront_Sign.png",
     "w": 113,
@@ -11,29 +15,6 @@
     "text": "THE DORY & LANTERN",
     "pivot": "bottom centre (0.5, 0)"
   },
-  "litSigns": [
-    {
-      "id": "sign.st_peters_tavern",
-      "piece": "front.sign",
-      "kind": "painted board lit by its two gooseneck lamps",
-      "glowSprite": "TavernFront_SignGlow.png",
-      "w": 113,
-      "h": 13,
-      "pivot": "bottom centre (0.5, 0), as the board",
-      "colours": [
-        "#ece2c6",
-        "#d4c6a4"
-      ],
-      "castLight": {
-        "colour": "#ffd694",
-        "radiusMetres": 1.0,
-        "strength": 0.3,
-        "note": "small: the board only throws back its lamps' light; the lamps are the real light"
-      },
-      "on": "night",
-      "onNote": "night, as the store's board (sunset to sunrise, StoreFront.ApplyNight); 'hours' would put it out at the 24:00 close"
-    }
-  ],
   "pieces": [
     {
       "Id": "front.sign",
@@ -46,8 +27,8 @@
       "OnlyWhileOpen": 0,
       "HideWhileInside": 1,
       "Glows": 0,
-      "NightSprite": "TavernFront_SignGlow.png (this folder)",
-      "note": "NightSprite is the board's glow sprite: StoreFront shows it over the board from sunset to sunrise"
+      "NightSprite": null,
+      "note": "no night picture and no glow sprite: a rustic painted board, lit after dark by the two lamps over it"
     },
     {
       "Id": "front.sign_lamp_left",
@@ -122,7 +103,8 @@
           -1.6098,
           0.9535
         ],
-        "type": "incandescent shop lamp (gooseneck)",
+        "kind": "incandescent",
+        "type": "gooseneck shop lamp",
         "colour": "#ffd694"
       },
       {
@@ -131,10 +113,13 @@
           1.6098,
           0.9535
         ],
-        "type": "incandescent shop lamp (gooseneck)",
+        "kind": "incandescent",
+        "type": "gooseneck shop lamp",
         "colour": "#ffd694"
       }
     ],
-    "lanternPost": "Village_stPetersTavern.json anchors[].lamp, its type and colour in lampLight (hung oil lantern, #ff7e00)"
+    "lanternPost": "Village_stPetersTavern.json anchors[].lamp, its kind and colour in lampLight (flame: a hung oil lantern, #ff7e00)",
+    "stringLights": [],
+    "stringLightsNote": "none: this kit has no patio; a string the team adds is two end points, a bulb count and a colour list"
   }
 }

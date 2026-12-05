@@ -52,7 +52,9 @@
       "y": 2.0
     }
   ],
-  "type": "oil lamp, flame",
+  "era": "rustic",
+  "kind": "flame",
+  "type": "brass oil lamp",
   "colour": "#ff7e00",
   "glow": {
     "color": [

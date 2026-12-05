@@ -233,12 +233,14 @@ const normalByte = (n) => clampedByte((n * 0.5 + 0.5) * 255);
 // The owner's rule (12-05): the night picture carries warm window glass only; the game lights each lamp itself. So
 // the tavern's emit drops source 5 and the sidecar records where the lamp is in each cell instead.
 const LAMP_SOURCE = 5;
-// Round 5 (12-05): every lamp carries its type and colour in the data; the art never paints the light. The lantern
-// post's lamp is a hung oil-flame lantern, recorded as the general store's doorstep lantern is
+// Rounds 5 to 7 (12-05): every lamp carries its kind and colour in the data, the art never paints the light, and
+// signs and lamps follow the building's era (the tavern is rustic). The lantern post's lamp is a hung oil-flame
+// lantern, recorded as the general store's doorstep lantern is
 // (Data/Regions/StPetersVillage/light.st_peters.doorstep_lantern_general_store.asset): the HungLantern preset, whose
 // colour is LightPresets' 1800 K flame, #ff7e00, with the same reach.
+const ERA = 'rustic';
 const LANTERN_LIGHT = {
-  type: 'hung lantern, oil flame, on the post by the door', colour: '#ff7e00', preset: 'HungLantern', reachMetres: 3.4,
+  kind: 'flame', type: 'hung oil lantern on the post by the door', colour: '#ff7e00', preset: 'HungLantern', reachMetres: 3.4,
   litBy: 'dusk to closing', note: "as the general store's doorstep lantern (LightPostDef light.st_peters.doorstep_lantern_general_store)",
 };
 function encodeEmit(level, source) {
@@ -437,7 +439,7 @@ function buildingSidecar(r, sheetName) {
   if (r.lamps) {
     const n = r.lamps.reduce((t, l) => t + (l ? l.texels : 0), 0);
     L.push(`  "lampNote": "the lantern post's lamp (emit source 5) is NOT in _emit: the game lights it. lamp = the centre of its glass in cell px from the cell's TOP-LEFT, box = its texel bounds",`,
-      `  "lampTexelsLeftOut": ${n},`, `  "lampLight": ${JSON.stringify(LANTERN_LIGHT)},`);
+      `  "lampTexelsLeftOut": ${n},`, `  "era": "${ERA}",`, `  "lampLight": ${JSON.stringify(LANTERN_LIGHT)},`);
   }
   L.push(`  "smallShapeNote": "same-colour shapes under ${MIN_SHAPE} texels merged into their neighbours after the rig (bake_tavern.mjs mergeSmallShapes); alpha unchanged",`,
     `  "rigSinglePixelTexels": ${r.rigSingle},`, `  "smallShapeTexelsMerged": ${r.merged.changed},`, `  "singlePixelTexels": ${r.single}`, '}');
