@@ -190,6 +190,48 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsTrue(Hidden(bucket), "the oars are still ticked");
         }
 
+        // ---- swimming (the pail and the catch join the tools) ------------------------------------------
+
+        [Test]
+        public void Swimming_stows_the_pail_and_the_catch_under_the_tools_switch()
+        {
+            Assert.IsTrue(CarryHands.StowsLoads(_config, CarryStowModes.Swim), "the shipped swim switch is on");
+            _config.SwimStowsCarriedTools = false;
+            Assert.IsFalse(CarryHands.StowsLoads(_config, CarryStowModes.Swim), "off keeps them drawn, as the tools");
+            Assert.IsTrue(CarryHands.StowsLoads(_config, CarryStowModes.Swim | CarryStowModes.Oars),
+                          "a stowing mode still stows");
+            Assert.IsFalse(CarryHands.StowsLoads(_config, CarryStowModes.None));
+            Assert.IsFalse(CarryHands.StowsLoads(null, CarryStowModes.Swim));
+        }
+
+        [Test]
+        public void A_swimmer_has_no_bucket_hung_from_his_wrist_and_gets_it_back_in_the_same_hand_ashore()
+        {
+            (CarryHands hands, IsoCharacterSprite _) = Fisher();
+            var walk = hands.gameObject.AddComponent<PlayerWalkController>();
+            System.Reflection.FieldInfo state = typeof(PlayerWalkController).GetField(
+                "_waterState", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            Assert.IsNotNull(state, "harness: the walker's water band field");
+            CarriableTool shovel = Shovel(new Vector2(0.1f, 0f));
+            CarriableBucket bucket = Bucket(new Vector2(0.2f, 0f));
+            Assert.AreEqual(CarryRefusal.None, hands.TryPickUp(shovel));
+            Assert.AreEqual(CarryRefusal.None, hands.TryPickUp(bucket));
+            CarryHandSide bucketHand = hands.Slots.SideOf(bucket);
+
+            state.SetValue(walk, OnFootWaterState.Swim);
+            Assert.AreEqual(CarryStowModes.Swim, hands.StowModesNow);
+            Assert.IsFalse(hands.HeldItemsStowed, "swim keeps its own switch, not the mode list");
+            Assert.IsTrue(hands.LoadsStowed);
+            hands.ApplyCarriedPose();
+            Assert.IsTrue(Hidden(bucket), "the bucket is not drawn on a swimmer");
+            Assert.IsTrue(Hidden(shovel), "nor the shovel, as before");
+
+            state.SetValue(walk, OnFootWaterState.Wade);
+            hands.ApplyCarriedPose();
+            Assert.IsFalse(Hidden(bucket), "wading keeps it in his hand");
+            Assert.AreEqual(bucketHand, hands.Slots.SideOf(bucket), "the same hand");
+        }
+
         [Test]
         public void A_bucket_set_down_after_a_stow_is_drawn_on_the_ground()
         {

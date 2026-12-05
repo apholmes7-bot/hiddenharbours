@@ -848,9 +848,19 @@ namespace HiddenHarbours.Player
 
         /// <summary>
         /// True while a pail and a held catch are out of the picture: whenever
-        /// <see cref="HeldItemsStowed"/> is. Tools are governed by <see cref="ToolsStowed"/>.
+        /// <see cref="HeldItemsStowed"/> is, and while he swims under the same switch that stows his tools
+        /// (<see cref="GameConfig.SwimStowsCarriedTools"/>): neither mesh has a waterline cut, so a pail
+        /// hung from a swimming wrist stood out of the sea whole. Tools are governed by
+        /// <see cref="ToolsStowed"/>. The hands keep both, so each is back in its hand ashore.
         /// </summary>
-        public bool LoadsStowed => HeldItemsStowed;
+        public bool LoadsStowed => StowsLoads(GameServices.Config, StowModesNow);
+
+        /// <summary>The pail-and-catch stow rule on its own: a mode the config stows in, or swimming with
+        /// the swim switch on.</summary>
+        public static bool StowsLoads(GameConfig config, CarryStowModes now)
+            => config != null
+               && (CarryStow.Stows(config.CarriedStowModes, now)
+                   || (config.SwimStowsCarriedTools && (now & CarryStowModes.Swim) != 0));
 
         /// <summary>A pail or a catch put out of the picture while the hands are stowed. Its slot is untouched
         /// and its own pose path draws it again the first frame the stow ends.</summary>

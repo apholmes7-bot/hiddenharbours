@@ -1763,8 +1763,9 @@ namespace HiddenHarbours.Core
                  "in for a place with no tide.")]
         [Min(0f)] public float FigureDeckStandingMaxMetres = 8f;
 
-        [Tooltip("ON: while the player swims or treads water the tools he carries (the rod) are stowed: " +
-                 "neither the rod mesh on the figure nor the carried sprite is drawn, and they are drawn " +
+        [Tooltip("ON: while the player swims or treads water everything he carries is stowed (the rod " +
+                 "rides his back, a bucket and a held catch are not drawn): " +
+                 "neither the mesh on the figure nor the carried sprite is drawn, and they are drawn " +
                  "again the moment he finds his footing. The rod mesh has no waterline cut, so held on the " +
                  "swim pose it stood out of the water at full strength. Wading keeps them in his hands.")]
         public bool SwimStowsCarriedTools = true;
