@@ -148,6 +148,7 @@ namespace HiddenHarbours.Tests.RigBaking
                 foreach (string key in new[] { "\"foot\"", "\"colliders\"", "\"sort\"", "\"walk\"", "\"layer\"", "\"sprite\"" })
                     Assert.That(text, Does.Contain(key), s.Sprite + " sidecar lacks " + key);
                 Assert.That(Regex.Matches(text, "\"castsShadows\": true").Count, Is.EqualTo(s.Lights), s.Sprite + ": every light casts shadows");
+                Assert.That(Regex.Matches(text, "\"lampKind\": \"LED\",\\s*\"colour\": \"#f2f5ff\"").Count, Is.EqualTo(s.Lights), s.Sprite + ": every lamp at the marina is a new LED fitting, cool white");
                 Assert.That(Regex.IsMatch(text, "\\bpails?\\b", RegexOptions.IgnoreCase), Is.False, s.Sprite + ": the word is bucket");
             }
         }

@@ -79,5 +79,10 @@ const LIST = [['floats that tile both ways', ['float_walk', 'float_walk_end']], 
 const missing = LIST.filter(([, ks]) => !ks.every(k => shoreNames.has(k) || parts.has(k))).map(([l]) => l);
 row(!missing.length, 'group-a', LIST.length + ' items of the handoff’s Group A list each have their pictures' + (missing.length ? '; missing: ' + missing.join(', ') : ''));
 
+// 9. lamp kinds (the owner's rulings of 2026-12-05, rounds 5 and 6): every lamp names its kind and its kind's colour; the marina's fittings are
+//    new, so every lamp here is LED. No lamp is painted; the game casts the light.
+{ const LKc = require('../lib/lampKinds.cjs'), GP = path.join(__dirname, '..', 'gameplay'), lamps = [];
+  for (const f of fs.readdirSync(GP).filter(f => f.endsWith('.gameplay.json'))) { const sc = JSON.parse(fs.readFileSync(path.join(GP, f), 'utf8')); for (const l of ((sc.light || {}).lights || [])) lamps.push(l); }
+  row(lamps.length > 0 && lamps.every(l => l.lampKind === 'LED' && l.colour === LKc.KINDS.LED), 'lamp-kinds', lamps.length + ' lamps, each an LED fitting in its cool white (' + LKc.KINDS.LED + ')'); }
 console.log('RESULT  ' + (n - bad) + ' / ' + n + ' passed' + (bad ? ', ' + bad + ' FAILED' : ''));
 process.exitCode = bad ? 1 : 0;

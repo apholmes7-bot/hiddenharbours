@@ -201,7 +201,8 @@
      34.976,
      21.542
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.55,
     "reachM": 3.2,
     "when": "night",
@@ -217,7 +218,8 @@
      69.024,
      21.542
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.55,
     "reachM": 3.2,
     "when": "night",

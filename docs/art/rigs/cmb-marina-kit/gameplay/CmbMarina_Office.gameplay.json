@@ -338,7 +338,8 @@
      205.224,
      181.56
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.55,
     "reachM": 3.2,
     "when": "night",
@@ -354,7 +355,8 @@
      260.776,
      181.56
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.55,
     "reachM": 3.2,
     "when": "night",
@@ -370,7 +372,8 @@
      121.96,
      204.947
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.45,
     "reachM": 2.6,
     "when": "night",
@@ -386,7 +389,8 @@
      158.44,
      204.947
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.45,
     "reachM": 2.6,
     "when": "night",
@@ -402,7 +406,8 @@
      208.04,
      204.947
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.45,
     "reachM": 2.6,
     "when": "night",
@@ -418,7 +423,8 @@
      257.96,
      204.947
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.45,
     "reachM": 2.6,
     "when": "night",
@@ -434,7 +440,8 @@
      233,
      239.936
     ],
-    "colour": "#ffd39a",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.4,
     "reachM": 3.5,
     "when": "night",

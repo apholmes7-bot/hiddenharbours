@@ -78,6 +78,9 @@ Sizes and pivots for every sprite and frame are in the two manifests and `pins/`
     line is 131 px, wider than the gable. Two lines need the board a little taller than the gable shows between its
     rakes, so it stands proud on the gable's fascia, 0.42 m out, in front of the rakes. Its sidecar still gives its corners.
 - Every light in a sidecar says `castsShadows: true`, with a pixel anchor, a height and a reach.
+- Every light names its kind and that kind's colour (`lampKind`, `colour`), from `lib/lampKinds.cjs`, after the owner's
+  rulings of 2026-12-05. The marina's fittings are new, so every lamp here is an LED, cool white (`#f2f5ff`). The
+  boards are painted, lit from outside by their goosenecks, so none has a glow picture of its own.
 
 ## What these bakes do not do
 

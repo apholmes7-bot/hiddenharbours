@@ -22,7 +22,7 @@
    },
    {
     "path": "cmb-marina-kit/cmbMarinaPieces.js",
-    "sha256Lf": "bdb0626671d7ca25d468b87d1e86512e679ca40360ce19a26e597e37530aa66b"
+    "sha256Lf": "e939da92b242e23408b96bcc3432b5cb52df03c14edf1b8bb5011e30e3bc6c1a"
    }
   ],
   "revisions": {
@@ -1467,12 +1467,12 @@
  "sidecars": {
   "CmbMarina_FuelPump_gas.gameplay.json": "c23f5d4aa6f502a7946684f3882b34ca4c648d9c67ca161c62578bbd41b69af2",
   "CmbMarina_FuelPump_diesel.gameplay.json": "ff6ea749aa5503d0db382dc2d2a873727ca401771eff8c85bc8891b636430821",
-  "CmbMarina_FuelLocker.gameplay.json": "2141e11673b1f94d5149b6dc982812cdc3ec980b06a727186ceb841f8d4c278b",
+  "CmbMarina_FuelLocker.gameplay.json": "630a72fe75ef4925c6b9e3296fb6d5528fc6938268fac1508dc1cb4dfa5f5557",
   "CmbMarina_DockCart.gameplay.json": "f65afabb443cd409e867995c6419521afea9154f6553abad51d2e17f835d7ad3",
   "CmbMarina_PostSign.gameplay.json": "f8be7d05160cbf5816382a3c71f4253901868c0436476bc98fbfa196ca2e0abe",
-  "CmbMarina_Office.gameplay.json": "895d438283cff00593aa33699e73e745151242612b4b3348866968c7256efcf1",
-  "CmbMarina_Washrooms.gameplay.json": "45851a4c0cdd1f6701b97d7b0b714f6b348f0c8b747e9eb3a531648a9d4ef3b7",
-  "CmbMarina_BoatShed.gameplay.json": "1bc12bce7fcd71fb88fd350efcb4a17cc3e68424555f6528cbf712637ba42ef6",
+  "CmbMarina_Office.gameplay.json": "59420f30eea70b1eae2114b579f78520504cc6c3d98cfe6b0e651ea9ab4c7d07",
+  "CmbMarina_Washrooms.gameplay.json": "83ec142c0d381b3719b0091e6ecb5bf2e3126a7f6a5b23af9af8c8763a47a2c9",
+  "CmbMarina_BoatShed.gameplay.json": "44b5b3a4c503d57c8b7ab052385ba6637c55a78f4c8d93bfc69cd61a9eccc5e9",
   "CmbMarina_Cradle.gameplay.json": "5c6725796fc2234bffbfedd0d628c71834593de69aac7d9800994a15903ed041",
   "CmbMarina_JackStands.gameplay.json": "b6a308ad5c03de00891dae303fd8ab239484a64894c0ecb69d1ff9d86a4612cd",
   "CmbMarina_TravelLift.gameplay.json": "8eb866138353a278bded1ad29c0cef96c588d98492d4f7d4125b980074b23d61",
