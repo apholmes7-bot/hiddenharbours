@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!43 &-8639403883902807213
+--- !u!43 &-5870247318589699952
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -193,7 +193,7 @@ MonoBehaviour:
   Id: vehicleprop.family_van_wheel_rl
   SourceRigPath: docs/art/rigs/family-van-kit/familyVanIsoRig.js
   SourceFaceBuilder: build(FamilyVanIso.resolve({}))
-  Mesh: {fileID: -8639403883902807213}
+  Mesh: {fileID: -5870247318589699952}
   FixedMesh: {fileID: 0}
   Ramps:
   - Colors:

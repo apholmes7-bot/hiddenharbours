@@ -280,11 +280,13 @@
     wallX(out, 0.80, G.cowlY, yN-0.05, 0.44, G.hoodZn, 'shade', -0.8, -1);
     wallX(out,-0.80, G.cowlY, yN-0.05, 0.44, G.hoodZn, 'shade', -0.8, +1);
     wallY(out, yN-0.06, -0.80, 0.80, 0.44, 0.82, 'shade', -0.8, -1);
-    wallY(out, G.cowlY+0.02, -0.80, 0.80, 0.44, G.hoodZc, 'shade', -0.8, +1);
+    wallY(out, G.cowlY+0.02, -0.80, 0.80, 0.44, G.hoodZc-0.12, 'paint', 0.30, +1);   // the bulkhead, painted like the cowl and kept under the hood's rear edge, so a seam pixel reads as body colour
     boxAt(out, -0.44,0.30, 1.50, 2.02, 0.46, 0.80, 'iron', -0.3);              // transverse engine
     boxAt(out, -0.72,-0.50, 1.92, 2.16, 0.52, 0.72, 'plastic', -0.2);          // battery
-    // cowl panel between the hood hinge and the windshield, in body colour: a dark strip this thin breaks into dots
-    slab(out, [[-0.84,G.wsBase.y-0.04],[0.84,G.wsBase.y-0.04],[0.84,G.cowlY+0.02],[-0.84,G.cowlY+0.02]], G.hoodZc-0.005, 'paint', 0.30);
+    // cowl panel between the hood hinge and the windshield, in body colour: a dark strip this thin breaks into dots.
+    // It runs on 6 cm under the hood's rear edge and sits 2 cm below it: a shared edge there left pixel cracks that
+    // showed the engine bay through as dots along the windshield seam from the rear corners.
+    slab(out, [[-0.84,G.wsBase.y-0.04],[0.84,G.wsBase.y-0.04],[0.84,G.cowlY+0.08],[-0.84,G.cowlY+0.08]], G.hoodZc-0.02, 'paint', 0.30);
   }
 
   function buildHood(out,s){
@@ -294,8 +296,10 @@
       quad(T, [0,y0,zc+0.02],[G.hwHood,y0,zc],[G.hwHood,y1,zn],[0,y1,zn+0.02], 'paint', 0.34);
       quad(T, [-G.hwHood,y0,zc],[0,y0,zc+0.02],[0,y1,zn+0.02],[-G.hwHood,y1,zn], 'paint', 0.34);
       wallY(T, y1, -G.hwHood, G.hwHood, zn-0.04, zn, 'paint', 0.0, +1);
-      quad(T, [G.hwHood,y0,zc-0.01],[0,y0,zc+0.01],[0,y1,zn+0.01],[G.hwHood,y1,zn-0.01], 'leaf', -0.9);
-      quad(T, [0,y0,zc+0.01],[-G.hwHood,y0,zc-0.01],[-G.hwHood,y1,zn-0.01],[0,y1,zn+0.01], 'leaf', -0.9);
+      // the underside starts clear of the rear edge and sits 4 cm down, so nothing of it reaches the windshield seam
+      const yu=y0+0.08, zu=zc-0.04-(zc-zn)*0.08/(y1-y0);
+      quad(T, [G.hwHood-0.04,yu,zu-0.02],[0,yu,zu],[0,y1-0.04,zn-0.03],[G.hwHood-0.04,y1-0.04,zn-0.05], 'leaf', -0.9);
+      quad(T, [0,yu,zu],[-G.hwHood+0.04,yu,zu-0.02],[-G.hwHood+0.04,y1-0.04,zn-0.05],[0,y1-0.04,zn-0.03], 'leaf', -0.9);
     }, (p)=>rotX(p, G.cowlY+0.02, G.hoodZc, ca, sa));
   }
 
@@ -349,14 +353,14 @@
     }
     wallY(out, yT, -hg, hg, 0.46, G.gateFoot.z, 'paint', -0.30, -1);              // sill under the gate
     // interior liners & floor (what an open door, the slider or the liftgate reveals)
-    wallX(out, 0.82, -2.20, G.cowlY-0.04, G.floorZ, G.beltZ, 'shade', -0.9, -1);
-    wallX(out,-0.82, -2.20, G.cowlY-0.04, G.floorZ, G.beltZ, 'shade', -0.9, +1);
+    wallX(out, 0.82, -2.20, G.cowlY-0.14, G.floorZ, G.beltZ, 'shade', -0.9, -1);   // stops short of the windshield's base corners
+    wallX(out,-0.82, -2.20, G.cowlY-0.14, G.floorZ, G.beltZ, 'shade', -0.9, +1);
     slab(out, [[-0.84,-2.24],[0.84,-2.24],[0.84,G.cowlY-0.04],[-0.84,G.cowlY-0.04]], G.floorZ, 'shade', -0.6);
     wallY(out, -2.22, -0.84, 0.84, G.floorZ, G.gateFoot.z, 'shade', -0.9, +1);
   }
 
   function buildInterior(out,s){
-    boxAt(out, -0.80,0.80, 0.96, 1.22, 0.80, 1.02, 'dash', -0.4);               // dash, kept under the glass
+    boxAt(out, -0.74,0.74, 0.90, 1.16, 0.80, 0.96, 'dash', -0.4);               // dash, kept well under the glass and the cowl
     tube(out, [-0.38,0.98,0.98],[-0.38,0.92,1.04], 0.17, 10, 'dash', -0.2);      // wheel, left-hand drive
     for(const sx of [-1,1]){
       boxAt(out, sx*0.14, sx*0.68, 0.18, 0.62, 0.40, 0.58, 'cloth', -0.45);      // front buckets

@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: vehicleprop.family_van_wheel_fr
   SourceRigPath: docs/art/rigs/family-van-kit/familyVanIsoRig.js
   SourceFaceBuilder: build(FamilyVanIso.resolve({}))
-  Mesh: {fileID: 6044453485047397786}
+  Mesh: {fileID: 1098387854651833171}
   FixedMesh: {fileID: 0}
   Ramps:
   - Colors:
@@ -292,7 +292,7 @@ MonoBehaviour:
   SteerAxisLocal: {x: 0, y: 0, z: 0}
   MaxTiltDegrees: 0
   LateralMountsMeters: []
---- !u!43 &6044453485047397786
+--- !u!43 &1098387854651833171
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

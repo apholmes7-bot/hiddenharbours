@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!43 &-1353988420639666072
+--- !u!43 &-7052220927058843002
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -193,7 +193,7 @@ MonoBehaviour:
   Id: vehicleprop.family_van_slide_door
   SourceRigPath: docs/art/rigs/family-van-kit/familyVanIsoRig.js
   SourceFaceBuilder: build(FamilyVanIso.resolve({}))
-  Mesh: {fileID: -1353988420639666072}
+  Mesh: {fileID: -7052220927058843002}
   FixedMesh: {fileID: 0}
   Ramps:
   - Colors:

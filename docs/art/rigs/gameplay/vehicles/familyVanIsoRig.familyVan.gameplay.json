@@ -3,7 +3,7 @@
   "exportSymbol": "FamilyVanIso",
   "variant": "familyVan",
   "schema": "hidden-harbours-gameplay/familyVan/v1",
-  "derivedFromRigSha256": "3225e2d75660344b7fd5d2d96a44ba25012e20556d22d135172dda95a31fcec7",
+  "derivedFromRigSha256": "1e0627e628158b9bb527dd774cd11b712ff8952a3fae6a9696265ad8c17d2ce2",
   "kind": "road_vehicle",
   "label": "Family Van",
   "generated": "measured on Node from the rig's own G, build() and anchors(); every number traces to a literal named under provenance",
