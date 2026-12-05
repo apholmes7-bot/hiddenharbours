@@ -1,0 +1,441 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c5d4ebc05de4cf6957872faaf3cb719, type: 3}
+  m_Name: KeyScene_cmb_fork
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.KeySceneDef
+  Id: keyscene.cmb_fork
+  DisplayName: The fork and the store
+  RegionId: region.cumberland
+  Source: 'Assets/_Project/Data/Terrain/CumberlandGround/plan.json, sha256 26e65c680ea99c24dab713eb3654bd85820077a4787988b0d8473deb1bab3db1; Assets/_Project/Data/Terrain/CumberlandGround/CumberlandSeabed_HeightTex_plan.png, sha256 649a864b7b55a6449f66a91db9194aaafbd4a883a5e1b9dd6f65181e9dd06718; written by docs/design/cmb-key-scenes/tools/cmb_key_scenes.py'
+  Placed: 0
+  Pieces:
+  - Id: road.cmb_fork_y
+    Kind: setPiece
+    Owner: CMB2
+    Kit: 'road path kit v4 (docs/art/rigs/road-path-kit-v4), ground paint'
+    Piece: roadY
+    State: 
+    At: {x: -200.3, y: -110}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 0
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the Y: the road to Rocky Point bearing off north-east from Route 91"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[24, 24]'
+    - Key: cmb.source
+      Value: '"junction.cmb_fork (plan.json junctions)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_fork"'
+  - Id: structure.cmb_store
+    Kind: building
+    Owner: CMB3
+    Kit: none
+    Piece: generalStore
+    State: 
+    At: {x: -180, y: -122}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 1
+    SortY: -130
+    Layer: raised
+    Walk: solid
+    Collider: 'the footprint [[-185, -130], [-175, -130], [-175, -114], [-185, -114]]'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the store: a general store and gas bar, its porch to Route 91"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[16, 10]'
+    - Key: cmb.source
+      Value: '"lot.cmb_store (plan.json lots)"'
+    - Key: cmb.question
+      Value: '"Q13"'
+    - Key: cmb.holds
+      Value: '"a general store and gas bar, its porch to Route 91"'
+    - Key: cmb.kitchen
+      Value: '"a deli counter"'
+    - Key: cmb.bathroom
+      Value: '"a customer washroom"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_fork"'
+  - Id: prop.cmb_store_pump_1
+    Kind: setPiece
+    Owner: CMB3
+    Kit: GasStation iso (docs/art/rigs/gas-station-rig)
+    Piece: gasPump
+    State: 
+    At: {x: -193, y: -119}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a gas pump on the forecourt island"'
+    - Key: cmb.artGroup
+      Value: '"other"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.reuse
+      Value: '"Art/Sprites/GasStation/Iso or NineMileCreek/FuelStop pumps (look-rule check owed)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_fork"'
+  - Id: prop.cmb_store_pump_2
+    Kind: setPiece
+    Owner: CMB3
+    Kit: GasStation iso (docs/art/rigs/gas-station-rig)
+    Piece: gasPump
+    State: 
+    At: {x: -193, y: -125}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a gas pump on the forecourt island"'
+    - Key: cmb.artGroup
+      Value: '"other"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.reuse
+      Value: '"Art/Sprites/GasStation/Iso or NineMileCreek/FuelStop pumps (look-rule check owed)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_fork"'
+  - Id: prop.cmb_fork_sign
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: roadSign
+    State: 
+    At: {x: -195, y: -101}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the direction board at the fork, on two posts"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.8, 0.2, 2.2]'
+    - Key: cmb.signWaiting
+      Value: '"the place names on it (owner to confirm)"'
+    - Key: cmb.question
+      Value: '"Q1"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_fork"'
+  - Id: prop.cmb_fork_stop_sign
+    Kind: setPiece
+    Owner: CMB3
+    Kit: NineMileCreek FuelStop stopSign
+    Piece: stopSign
+    State: 
+    At: {x: -196, y: -104}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 3
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a stop sign where the road to Rocky Point meets Route 91"'
+    - Key: cmb.artGroup
+      Value: '"other"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.reuse
+      Value: '"Art/Sprites/NineMileCreek/FuelStop/SetPiece_stopSign.png"'
+    - Key: cmb.lettering
+      Value: '"STOP"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_fork"'
+  - Id: prop.cmb_fork_lamp_1
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: streetLamp
+    State: 
+    At: {x: -205.5, y: -112}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a street lamp at the fork"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.reuse
+      Value: '"candidate: Art/Sprites/Utility/streetLamp.png (look-rule check owed)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_fork"'
+  - Id: prop.cmb_fork_lamp_2
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: streetLamp
+    State: 
+    At: {x: -193, y: -129}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a street lamp at the fork"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.reuse
+      Value: '"candidate: Art/Sprites/Utility/streetLamp.png (look-rule check owed)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_fork"'
+  - Id: prop.cmb_south_farm_mailbox
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: mailbox
+    State: 
+    At: {x: -203, y: -147.5}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the south farm’s mailbox at its lane"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.reuse
+      Value: '"candidate: NineMileCreek/Shore mailbox"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_fork"'
+  - Id: prop.cmb_south_farm_gate
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: farmGate
+    State: 
+    At: {x: -212, y: -150}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a five-bar farm gate across the lane, open"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[3.5, 0.2, 1.3]'
+    - Key: cmb.states
+      Value: '"open, shut"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_fork"'
+  - Id: road.cmb_south_farm_lane
+    Kind: setPiece
+    Owner: CMB2
+    Kit: 'road path kit v4 (docs/art/rigs/road-path-kit-v4), ground paint'
+    Piece: lane
+    State: 
+    At: {x: -228, y: -150}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the south farm lane: gravel, 3.5 m"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[3.5, 58]'
+    - Key: cmb.source
+      Value: '"lane.cmb_south_farm_lane (plan.json lanes)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_fork"'
+  Lights:
+  - PieceId: prop.cmb_fork_lamp_1
+    Preset: 
+    Pool: 1
+    ReachMetres: 12
+    At: {x: 0, y: -1.2, z: 7.5}
+    Colour: '#ffcf86'
+    Intensity: 0.9
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_fork_lamp_2
+    Preset: 
+    Pool: 1
+    ReachMetres: 12
+    At: {x: 0, y: -1.2, z: 7.5}
+    Colour: '#ffcf86'
+    Intensity: 0.9
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  RetiredIds: []
+  PlacementIds: []
