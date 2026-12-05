@@ -24,6 +24,8 @@ namespace HiddenHarbours.Tests.EditMode
         private const int DaysProbed = 6;
         private const double TrackStepClockSeconds = 0.25;
 
+        /// <summary>The creek's fleet: the island's own boat works other water and is held by her own tests.</summary>
+        private const string CreekScene = "NineMileCreek";
         private const int FleetSize = 3;
         /// <summary>Two hulls' centres never come closer than this: a boat's length, so they pass abeam and never overlap.</summary>
         private const float HullGapMeters = 12f;
@@ -50,7 +52,7 @@ namespace HiddenHarbours.Tests.EditMode
             foreach (string guid in AssetDatabase.FindAssets($"t:{nameof(NpcPotDayDef)}", new[] { DataRoot }))
             {
                 var def = AssetDatabase.LoadAssetAtPath<NpcPotDayDef>(AssetDatabase.GUIDToAssetPath(guid));
-                if (def != null) _defs.Add(def);
+                if (def != null && def.RegionSceneName == CreekScene) _defs.Add(def);
             }
             _defs.Sort((a, b) => string.CompareOrdinal(a.Id, b.Id));
             foreach (string guid in AssetDatabase.FindAssets($"t:{nameof(FishSpeciesDef)}", new[] { FishFolder }))

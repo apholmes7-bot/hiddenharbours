@@ -1,0 +1,669 @@
+{
+ "schema": "hidden-harbours/nmc-shore-piece@1",
+ "generatedBy": "nmc-shore-kit/bake.cjs, NmcShorePieces 0.1 (the shore kit, 12-04)",
+ "key": "NmcShore_estateHouse_4",
+ "piece": "estateHouse",
+ "kit": "NmcShoreEstates.estateHouse",
+ "name": "estate 4, the cupola Cape (35 x 10 m; photo 1)",
+ "defType": "BuildingDef",
+ "scenes": [
+  "keyscene.nmc_south_shore"
+ ],
+ "ids": [
+  "structure.nmc_south_shore_house_4"
+ ],
+ "units": "metres, the piece’s own frame: +e east (right), +n north (away from the camera), +z up from its ground point (the pivot); the show face is south",
+ "sprite": {
+  "file": "NmcShore_estateHouse_4.png",
+  "w": 1182,
+  "h": 504,
+  "pivotPx": [
+   495,
+   270
+  ],
+  "pivotUnity": [
+   0.418782,
+   0.464286
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "night": "NmcShore_estateHouse_4_night.png"
+ },
+ "bounds": {
+  "e": [
+   -15.435,
+   21.435
+  ],
+  "n": [
+   -10.693,
+   4.935
+  ],
+  "z": [
+   -0.68,
+   10.828
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -7,
+     -4.5
+    ],
+    [
+     7,
+     -4.5
+    ],
+    [
+     7,
+     4.5
+    ],
+    [
+     -7,
+     4.5
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -15,
+     -6.5
+    ],
+    [
+     -7,
+     -6.5
+    ],
+    [
+     -7,
+     3.5
+    ],
+    [
+     -15,
+     3.5
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     7,
+     -3.2
+    ],
+    [
+     10,
+     -3.2
+    ],
+    [
+     10,
+     3.5
+    ],
+    [
+     7,
+     3.5
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     10,
+     -3.5
+    ],
+    [
+     16.5,
+     -3.5
+    ],
+    [
+     16.5,
+     4
+    ],
+    [
+     10,
+     4
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     16.5,
+     -4.5
+    ],
+    [
+     21,
+     -4.5
+    ],
+    [
+     21,
+     3
+    ],
+    [
+     16.5,
+     3
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -6.5,
+  "pivotYOffsetUnits": -4.178,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "stations": [
+  {
+   "id": "frontDoor",
+   "verb": "enter",
+   "at": [
+    0,
+    -4.5,
+    0
+   ],
+   "stand": [
+    0,
+    -5.7
+   ],
+   "px": [
+    495,
+    362.561
+   ]
+  }
+ ],
+ "options": {
+  "found": {
+   "mat": "stoneW",
+   "tex": "fieldstone"
+  },
+  "frame": "trimW",
+  "lites": [
+   3,
+   2
+  ],
+  "shutters": "green",
+  "boxes": "trimW",
+  "door": "trimW",
+  "patioZ": -0.3,
+  "parts": [
+   {
+    "id": "body",
+    "e0": -7,
+    "e1": 7,
+    "n0": -4.5,
+    "n1": 4.5,
+    "H": 3.3,
+    "up": 2.75,
+    "roof": {
+     "t": "gable",
+     "r": "e",
+     "p": 1.05,
+     "ov": 0.35,
+     "mat": "roofR",
+     "tex": "shake"
+    },
+    "side": {
+     "mat": "shingleH",
+     "tex": "shingle"
+    },
+    "skip": [
+     "W",
+     "E"
+    ],
+    "S": {
+     "g": "w:1.4 w:3.6 D:7.0 w:10.4 w:12.6"
+    },
+    "E": {
+     "a": "F:4.5"
+    },
+    "N": {
+     "g": "w:1.6 w:4.0 D:7.0 w:10.0 w:12.4"
+    }
+   },
+   {
+    "id": "west",
+    "e0": -15,
+    "e1": -7,
+    "n0": -6.5,
+    "n1": 3.5,
+    "H": 3,
+    "up": 2.75,
+    "roof": {
+     "t": "gable",
+     "r": "n",
+     "p": 1.15,
+     "ov": 0.35,
+     "mat": "roofS"
+    },
+    "side": {
+     "mat": "shingleH",
+     "tex": "shingle"
+    },
+    "skip": [
+     "E"
+    ],
+    "S": {
+     "g": "w:1.5 P:4.0 w:6.5",
+     "u": "w:4.0"
+    },
+    "W": {
+     "g": "w:2.5 w:5.0 w:7.5"
+    },
+    "N": {
+     "g": "w:2.0 w:6.0"
+    }
+   },
+   {
+    "id": "link",
+    "e0": 7,
+    "e1": 10,
+    "n0": -3.2,
+    "n1": 3.5,
+    "H": 2.95,
+    "roof": {
+     "t": "flat",
+     "ov": 0.05,
+     "mat": "roofS",
+     "fascia": "trimW"
+    },
+    "side": {
+     "mat": "shingleH",
+     "tex": "shingle"
+    },
+    "skip": [
+     "W",
+     "E"
+    ],
+    "S": {
+     "g": "F:1.5"
+    },
+    "N": {
+     "g": "w:1.5"
+    }
+   },
+   {
+    "id": "east",
+    "e0": 10,
+    "e1": 16.5,
+    "n0": -3.5,
+    "n1": 4,
+    "H": 2.9,
+    "up": 2.75,
+    "roof": {
+     "t": "gable",
+     "r": "e",
+     "p": 0.95,
+     "ov": 0.35,
+     "mat": "roofS"
+    },
+    "side": {
+     "mat": "shingleH",
+     "tex": "shingle"
+    },
+    "skip": [
+     "E"
+    ],
+    "S": {
+     "g": "w:1.4 w:3.25 w:5.1"
+    },
+    "W": {
+     "a": "v:3.75"
+    },
+    "N": {
+     "g": "w:2.0 D:4.2"
+    }
+   },
+   {
+    "id": "end",
+    "e0": 16.5,
+    "e1": 21,
+    "n0": -4.5,
+    "n1": 3,
+    "H": 2.9,
+    "up": 2.75,
+    "roof": {
+     "t": "gable",
+     "r": "n",
+     "p": 1.1,
+     "ov": 0.35,
+     "mat": "roofS"
+    },
+    "side": {
+     "mat": "shingleH",
+     "tex": "shingle"
+    },
+    "skip": [
+     "W"
+    ],
+    "S": {
+     "g": "W:2.25",
+     "u": "v:2.25"
+    },
+    "E": {
+     "g": "w:2.0 w:5.5"
+    },
+    "N": {
+     "g": "w:2.25"
+    }
+   }
+  ],
+  "dormers": [
+   {
+    "e": -4,
+    "w": 1.5
+   },
+   {
+    "e": 0,
+    "w": 1.5
+   },
+   {
+    "e": 4,
+    "w": 1.5
+   },
+   {
+    "part": "east",
+    "e": 13.25,
+    "w": 1.3
+   }
+  ],
+  "cupolas": [
+   {
+    "e": -11,
+    "n": -2.2,
+    "z": 7.6,
+    "w": 1.3,
+    "h": 1.1,
+    "mat": "trimW",
+    "roofMat": "roofS"
+   }
+  ],
+  "balconies": [
+   {
+    "e0": 7.05,
+    "e1": 9.95,
+    "n0": -3.15,
+    "n1": 3.4,
+    "z": 3.27,
+    "rail": "chip",
+    "sides": [
+     "S"
+    ],
+    "deck": "deck",
+    "fascia": "trimW"
+   }
+  ],
+  "chimneys": [
+   {
+    "e0": -5.1,
+    "e1": -4.1,
+    "n0": -0.4,
+    "n1": 0.6,
+    "z0": 5,
+    "z1": 8.6,
+    "mat": "stoneW",
+    "tex": "fieldstone"
+   },
+   {
+    "e0": 4.1,
+    "e1": 5.1,
+    "n0": -0.4,
+    "n1": 0.6,
+    "z0": 5,
+    "z1": 8.6,
+    "mat": "stoneW",
+    "tex": "fieldstone"
+   }
+  ],
+  "porches": [
+   {
+    "side": "S",
+    "e0": -1.5,
+    "e1": 1.5,
+    "n0": -6.2,
+    "n1": -4.5,
+    "z": -0.1,
+    "roof": {
+     "t": "gable",
+     "z0": 2.8,
+     "p": 0.8,
+     "mat": "roofS"
+    },
+    "cols": {
+     "n": 4,
+     "t": "round"
+    },
+    "steps": [
+     {
+      "at": 0,
+      "w": 1.6,
+      "mat": "stoneW",
+      "tex": "fieldstone"
+     }
+    ],
+    "floor": "stoneW",
+    "floorTex": "flag"
+   }
+  ],
+  "patios": [
+   {
+    "e0": -14.4,
+    "e1": -8,
+    "n0": -10.4,
+    "n1": -6.5,
+    "z": -0.38,
+    "mat": "stone",
+    "tex": "flag",
+    "edge": "stoneW"
+   }
+  ],
+  "furn": [
+   {
+    "k": "sofa",
+    "e": -11,
+    "n": -7.4,
+    "z": -0.38,
+    "f": "S",
+    "w": 2.2,
+    "m": "navy"
+   },
+   {
+    "k": "adk",
+    "e": -13.4,
+    "n": -8.8,
+    "z": -0.38,
+    "f": "E",
+    "m": "trimW"
+   },
+   {
+    "k": "adk",
+    "e": -8.7,
+    "n": -8.8,
+    "z": -0.38,
+    "f": "W",
+    "m": "trimW"
+   },
+   {
+    "k": "rtable",
+    "e": -11,
+    "n": -8.6,
+    "z": -0.38,
+    "r": 0.45,
+    "h": 0.42,
+    "m": "wood"
+   },
+   {
+    "k": "umb",
+    "e": -11,
+    "n": -9.4,
+    "z": -0.38,
+    "r": 1.4,
+    "h": 2.3,
+    "m": "trimW",
+    "m2": "trimW"
+   },
+   {
+    "k": "shrub",
+    "e": -5.6,
+    "n": -5.15,
+    "z": "g",
+    "r": 0.5,
+    "m": "boxw"
+   },
+   {
+    "k": "shrub",
+    "e": -3,
+    "n": -5.15,
+    "z": "g",
+    "r": 0.5,
+    "m": "boxw"
+   },
+   {
+    "k": "shrub",
+    "e": 3,
+    "n": -5.15,
+    "z": "g",
+    "r": 0.5,
+    "m": "boxw"
+   },
+   {
+    "k": "shrub",
+    "e": 5.6,
+    "n": -5.15,
+    "z": "g",
+    "r": 0.5,
+    "m": "boxw"
+   },
+   {
+    "k": "shrub",
+    "e": 11.2,
+    "n": -4.1,
+    "z": "g",
+    "r": 0.45,
+    "m": "leaf",
+    "bloom": "hydB"
+   },
+   {
+    "k": "shrub",
+    "e": 13.4,
+    "n": -4.1,
+    "z": "g",
+    "r": 0.45,
+    "m": "leaf",
+    "bloom": "hydB"
+   },
+   {
+    "k": "shrub",
+    "e": 15.6,
+    "n": -4.1,
+    "z": "g",
+    "r": 0.45,
+    "m": "leaf",
+    "bloom": "hydB"
+   }
+  ],
+  "entry": {
+   "e": 0,
+   "n": -4.5,
+   "facing": "S"
+  },
+  "g": {
+   "e0": -20,
+   "n0": -17,
+   "s": 1,
+   "w": 47,
+   "h": 28,
+   "note": "the ground round it from its floor, 1 m grid, sampled from the laid ground (the scene computes it)"
+  }
+ },
+ "light": {
+  "emitters": [
+   "win",
+   "glow"
+  ],
+  "when": "dusk to dawn (the game’s lamp rule)",
+  "lights": [
+   {
+    "at": [
+     0.825,
+     -4.8,
+     1.82
+    ],
+    "px": [
+     521.4,
+     324.118
+    ],
+    "colour": "#ffc774",
+    "intensity": 0.5,
+    "reachM": 4.2,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     -0.825,
+     4.8,
+     1.82
+    ],
+    "px": [
+     468.6,
+     126.653
+    ],
+    "colour": "#ffc774",
+    "intensity": 0.5,
+    "reachM": 4.2,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     11.475,
+     4.3,
+     1.82
+    ],
+    "px": [
+     862.2,
+     136.938
+    ],
+    "colour": "#ffc774",
+    "intensity": 0.5,
+    "reachM": 4.2,
+    "when": "night",
+    "castsShadows": true
+   }
+  ]
+ },
+ "residence": {
+  "door": {
+   "at": [
+    0,
+    -4.5,
+    0
+   ],
+   "facing": "S",
+   "px": [
+    495,
+    362.561
+   ]
+  },
+  "glowingWindows": 38,
+  "household": "two architects from Halifax who keep the house full of friends every",
+  "interior": null,
+  "interiorNote": "The record lists no rooms for this house. When its interior is drawn it needs a kitchen and a bathroom."
+ },
+ "faces": "S: its front to Route 91, the sea and the camera (dir 4)"
+}

@@ -46,9 +46,12 @@ namespace HiddenHarbours.Tests.Art.EditMode
         private const string BedSample = "half4bed=SAMPLE_TEXTURE2D_LOD(_SeabedTex,sampler_SeabedTex,bedUV,0);";
         private const string BedColumn = "float3bedT=AbsorptionTransmission(absSigma,max(depthC,0.0));";
         internal const string BedBand = "bedT=AbsorptionBand(bedT,_AbsorptionBands);";
-        internal const string BedLerp = "col.rgb=lerp(col.rgb,bed.rgb,saturate(bedT)*saturate(bed.a)*bedIn);";
+        internal const string BedLerp = "col.rgb=lerp(col.rgb,bed.rgb,FloorFadeWeight(bedT)*saturate(bed.a)*bedIn);";
+        // 2026-12-02 (the shore finish) the gate gains the run-up wash's term: inside the wash band under
+        // _WashFloorPainted the bed stays the painted bake (twin ShallowsFloorMath.ReadsFloor); 0 = the gate as before.
         internal const string FloorGate =
-            "[branch]if(_ShallowsFloor>0.5&&_DetailLoaded>0.5&&bedIn>0.0&&max(bedT.r,max(bedT.g,bedT.b))>0.0)";
+            "[branch]if(_ShallowsFloor>0.5&&_DetailLoaded>0.5&&bedIn>0.0&&max(bedT.r,max(bedT.g,bedT.b))>0.0" +
+            "&&washBand*_WashFloorPainted<0.5)";
         internal const string FloorCall =
             "bed=ShallowsFloorBed(bed,worldXY,waveSlope,max(depthC,0.0),elevation+depth,floorDx,floorDy);";
         // W4-4c's gate and call for the props under the water, after the floor's (this PR's water frag

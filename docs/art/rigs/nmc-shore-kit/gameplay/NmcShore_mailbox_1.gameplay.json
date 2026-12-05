@@ -1,0 +1,110 @@
+{
+ "schema": "hidden-harbours/nmc-shore-piece@1",
+ "generatedBy": "nmc-shore-kit/bake.cjs, NmcShorePieces 0.1 (the shore kit, 12-04)",
+ "key": "NmcShore_mailbox_1",
+ "piece": "mailbox",
+ "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), mailbox",
+ "name": "A mailbox",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.nmc_south_shore"
+ ],
+ "ids": [
+  "prop.nmc_south_shore_1_mailbox"
+ ],
+ "units": "metres, the piece’s own frame: +e east (right), +n north (away from the camera), +z up from its ground point (the pivot); the show face is south",
+ "sprite": {
+  "file": "NmcShore_mailbox_1.png",
+  "w": 26,
+  "h": 48,
+  "pivotPx": [
+   13,
+   41
+  ],
+  "pivotUnity": [
+   0.5,
+   0.145833
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "night": null
+ },
+ "bounds": {
+  "e": [
+   -0.36,
+   0.36
+  ],
+  "n": [
+   -0.34,
+   0.34
+  ],
+  "z": [
+   0,
+   1.35
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -0.36,
+     -0.34
+    ],
+    [
+     0.36,
+     -0.34
+    ],
+    [
+     0.36,
+     0.34
+    ],
+    [
+     -0.36,
+     0.34
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -0.34,
+  "pivotYOffsetUnits": -0.219,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "stations": [
+  {
+   "id": "mail",
+   "verb": "collect",
+   "at": [
+    0,
+    -0.3,
+    1
+   ],
+   "stand": [
+    0,
+    -0.9
+   ],
+   "px": [
+    13,
+    22.657
+   ]
+  }
+ ],
+ "options": {
+  "style": "stone"
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "faces": "S (dir 4)"
+}

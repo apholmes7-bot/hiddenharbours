@@ -76,7 +76,7 @@ another purchase of an already-held ID is refused without charging. There is no 
 | Rod | `FishingController.OnLanded` | cod on Handline; no currently licensed Jig species |
 | Hand digging | `ClamDig` at dig completion | the three shellfish on ClamFork |
 | Immediate trap haul | `PlacedTrap.TryHaul` | no shipped Trap species has a licence yet; synthetic gate cases already test release |
-| Pot deck sorting / haul | `DeckPot` marks unlicensed animals returned; `PotDeckWorkController` emits the release | same missing lobster/crab class data; existing tests cover unlicensed sorting |
+| Pot deck sorting / haul | `DeckPot` marks unlicensed animals returned; `PotDeckWorkController` emits the release | lobster and rock crab are gated (2026-12-04); a haul in St Peters water under Basil's standing arrangement keeps lobster as his catch (`UnlicensedCatch.MustReleaseHauled`) |
 | Other authored gear | `FishSpeciesDef.AllowedGear`, plus crew/voyage work tags | cod also names Longline; Net and Dredge species currently lack mappings |
 
 The last row is a **data validation**, not proof of a playable longline, net or dredge landing flow.
@@ -110,7 +110,7 @@ not a claim that all fourteen are obtainable in the first seven days.
 | Mackerel, rainbow smelt, winter flounder | ordinary rod-fish coverage under “every catch” | **Missing mappings:** class grouping, price and island listings are unspecified |
 | Atlantic herring | coverage under “every catch”; its authored method is Net | **Missing mapping:** ordinary class grouping is unspecified; method data alone is not a shipped net loop |
 | Atlantic surf clam, northern quahog | coverage under “every catch”; authored ClamFork method | **Missing mappings:** the existing shore licence lists only three species; widening it or adding a class has not been decided |
-| Lobster, rock crab | limited class, never offered at a counter; release until authorized | **Missing L0a class Defs:** neither `license.lobster` nor `license.rock_crab` exists, so they currently bypass licence release |
+| Lobster, rock crab | limited class, never offered at a counter; release until authorized | **Built 2026-12-04:** `license.lobster` lists lobster and `license.rock_crab` lists rock crab; both release without the licence, except lobster under Basil's arrangement in St Peters water, which is his catch: never sold or given, handed back to him for pay (`limited-licences-and-crewing.md` 5.1) |
 
 Outside the island roster, **Atlantic tomcod, cunner, haddock and pollock** also have no mappings;
 ordinary class grouping is undecided. **Sea scallop** has no mapping and deliberately has no

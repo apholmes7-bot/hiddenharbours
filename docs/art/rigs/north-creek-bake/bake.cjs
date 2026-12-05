@@ -1,0 +1,24 @@
+'use strict';
+/* bake.cjs: the north creek's sprites (keyscene.nmc_north_creek): its seven houses and the garage, the yard props, the docks,
+   their stairs and gangways.   node docs/art/rigs/north-creek-bake/bake.cjs [outDir]
+   A scratch outDir gets pictures and a manifest only (no .meta, no sidecars). See sceneBake.cjs for what is written. */
+const path = require('path'), L = require('./bakeLib.cjs'), SB = require('./sceneBake.cjs');
+const r3 = (v) => +(+v).toFixed(3);
+/* a house's gameplay, from the same options its picture is drawn from: one box a part, the door on its lane side */
+function houseGameplay(ctx, p, o) { const parts = typeof o.parts === 'string' ? JSON.parse(o.parts) : (o.parts || []), entry = typeof o.entry === 'string' ? JSON.parse(o.entry) : o.entry;
+  const boxes = parts.map(q => [q.e0, q.e1, q.n0, q.n1]), foot = [Math.min(...boxes.map(b => b[0])), Math.max(...boxes.map(b => b[1])), Math.min(...boxes.map(b => b[2])), Math.max(...boxes.map(b => b[3]))];
+  return { foot: foot.map(r3), walk: 'solid', collider: { shape: 'boxes', boxes: boxes.map(b => b.map(r3)) }, sortN: r3(foot[2]), lights: [], anchors: entry ? { door: [entry.e, entry.n, 0], doorFaces: entry.facing } : {},
+    residence: { door: !!entry, windows: 'every sash and pane is glass with its own light (the _glow sprite)', interior: 'none drawn: the kit has no section of these houses' } }; }
+const CFG = {
+  scene: 'keyscene.nmc_north_creek', prefix: 'NmcCreek', manifest: 'NmcNorthCreek.sprites.json', generatedBy: 'north-creek-bake/bake.cjs',
+  record: path.join(L.ROOT, 'Assets/_Project/Data/KeyScenes/KeyScene_nmc_north_creek.asset'),
+  out: path.join(L.ROOT, 'Assets/_Project/Art/Sprites/NineMileCreek/NorthCreek'), gameplay: path.join(__dirname, 'gameplay'),
+  files: ['north-creek-bake/shoreLaneLib.js', 'north-creek/nmcCreekHouses.js', 'north-creek-bake/nmcCreekProps.js'],
+  storesFamilies: ['NmcCreekHouses', 'NmcShoreLane'],
+  notBakedHere: { DoryIso: 'the dory is the fleet’s mesh hull (Data/Boats/HullMeshes/DoryIsoHullMesh.asset), moored by the fleet step, not a sprite',
+    VehicleIso: 'Art/vehicleIsoRig.js is not in the repository; the trucks in the game are the road fleet’s prefabs' },
+  note: 'The north creek’s pieces as sprites, baked by node from the rig sources. Nothing here is placed in the scene.',
+  gameplayOf: (ctx, p, o) => p.piece === 'creekHouse' ? houseGameplay(ctx, p, o) : ctx.NmcCreekProps.gameplay(p.piece, o),
+};
+if (require.main === module) { const out = process.argv[2]; SB.bake(out ? Object.assign({}, CFG, { out: path.resolve(out) }) : CFG, { noMetas: !!out }); }
+module.exports = { CFG, houseGameplay };

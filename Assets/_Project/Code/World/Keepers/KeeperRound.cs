@@ -111,6 +111,36 @@ namespace HiddenHarbours.World
 
         void Update() => Stand();
 
+        /// <summary>True while the keeper has come to the door for a knock and is standing on the step.</summary>
+        public bool IsAnswering { get; private set; }
+
+        // Until when (the clock's seconds) the keeper stands at the door after a knock, and where. Not saved: a
+        // knock is a moment, and a reload finds them back where the clock says.
+        private double _answerUntil = double.NegativeInfinity;
+        private int _answerStop = -1;
+
+        /// <summary>
+        /// A knock while they are indoors: they come to <paramref name="stationId"/> (a place on their post) and
+        /// stay there to be talked to for <paramref name="gameMinutes"/>, longer while a conversation is in hand.
+        /// False when there is no clock, they are not indoors, or the post has no such place.
+        /// </summary>
+        public bool AnswerDoor(string stationId, float gameMinutes)
+        {
+            IGameClock clock = GameServices.Clock;
+            if (clock == null || !IsIndoors) return false;
+            int stop = -1;
+            RoutineStationEntry[] stops = Stops;
+            for (int i = 0; i < stops.Length; i++)
+                if (string.Equals(stops[i].Id, stationId, System.StringComparison.Ordinal)) stop = i;
+            if (stop < 0) return false;
+            _answerStop = stop;
+            _answerUntil = clock.TotalSeconds + gameMinutes * GameServices.SecondsPerDay / (RoutineSchedule.HoursPerDay * MinutesPerHour);
+            Stand();
+            return true;
+        }
+
+        const float MinutesPerHour = 60f;
+
         /// <summary>Put the keeper where the clock says. Public so a test can ask without waiting a frame.</summary>
         public void Stand()
         {
@@ -119,6 +149,18 @@ namespace HiddenHarbours.World
             float secondsPerHour = GameServices.SecondsPerDay / RoutineSchedule.HoursPerDay;
             if (!KeeperDay.TryPose(_routine.Entries, _stops, clock.HourOfDay, secondsPerHour,
                     _routine.WalkSpeedMetresPerSecond, out KeeperDay.Pose pose)) return;
+
+            // Answering a knock: on the step while the routine has them indoors and the while has not run out
+            // (or he is still being talked to). Morning, or the while over, and they are back on their day.
+            IsAnswering = false;
+            if (_answerStop >= 0 && pose.Hidden && _answerStop < Stops.Length &&
+                (clock.TotalSeconds < _answerUntil || InteractionGate.IsBlocked))
+            {
+                RoutineStationEntry step = Stops[_answerStop];
+                pose = new KeeperDay.Pose(step.Position, step.StandHeadingDegrees, false, false);
+                IsAnswering = true;
+            }
+            else _answerStop = -1;
 
             Vector3 at = transform.position;
             if (at.x != pose.At.x || at.y != pose.At.y) transform.position = new Vector3(pose.At.x, pose.At.y, at.z);

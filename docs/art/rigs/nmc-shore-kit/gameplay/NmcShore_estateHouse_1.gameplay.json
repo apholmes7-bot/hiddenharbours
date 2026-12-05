@@ -1,0 +1,685 @@
+{
+ "schema": "hidden-harbours/nmc-shore-piece@1",
+ "generatedBy": "nmc-shore-kit/bake.cjs, NmcShorePieces 0.1 (the shore kit, 12-04)",
+ "key": "NmcShore_estateHouse_1",
+ "piece": "estateHouse",
+ "kit": "NmcShoreEstates.estateHouse",
+ "name": "estate 1, the tower house (21 x 10.5 m; photo 4)",
+ "defType": "BuildingDef",
+ "scenes": [
+  "keyscene.nmc_south_shore"
+ ],
+ "ids": [
+  "structure.nmc_south_shore_house_1"
+ ],
+ "units": "metres, the piece’s own frame: +e east (right), +n north (away from the camera), +z up from its ground point (the pivot); the show face is south",
+ "sprite": {
+  "file": "NmcShore_estateHouse_1.png",
+  "w": 882,
+  "h": 532,
+  "pivotPx": [
+   441,
+   291
+  ],
+  "pivotUnity": [
+   0.5,
+   0.453008
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "night": "NmcShore_estateHouse_1_night.png"
+ },
+ "bounds": {
+  "e": [
+   -13.74,
+   13.74
+  ],
+  "n": [
+   -10.88,
+   6.58
+  ],
+  "z": [
+   -0.68,
+   9.95
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -8,
+     -4
+    ],
+    [
+     6,
+     -4
+    ],
+    [
+     6,
+     4.5
+    ],
+    [
+     -8,
+     4.5
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     6,
+     -6
+    ],
+    [
+     13,
+     -6
+    ],
+    [
+     13,
+     4.5
+    ],
+    [
+     6,
+     4.5
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -13.4,
+     -5.6
+    ],
+    [
+     -7.4,
+     -5.6
+    ],
+    [
+     -7.4,
+     0.4
+    ],
+    [
+     -13.4,
+     0.4
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     8.1,
+     -7.25
+    ],
+    [
+     10.9,
+     -7.25
+    ],
+    [
+     10.9,
+     -6
+    ],
+    [
+     8.1,
+     -6
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     8.6,
+     -6.95
+    ],
+    [
+     10.4,
+     -6.95
+    ],
+    [
+     10.4,
+     -6
+    ],
+    [
+     8.6,
+     -6
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -7.25,
+  "pivotYOffsetUnits": -4.66,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "stations": [
+  {
+   "id": "frontDoor",
+   "verb": "enter",
+   "at": [
+    0,
+    4.5,
+    0
+   ],
+   "stand": [
+    0,
+    5.7
+   ],
+   "px": [
+    441,
+    198.439
+   ]
+  }
+ ],
+ "options": {
+  "found": {
+   "mat": "stoneG",
+   "tex": "granite"
+  },
+  "frame": "trimT",
+  "trim": "trimT",
+  "lites": [
+   2,
+   3
+  ],
+  "door": "cedarN",
+  "patioZ": -0.36,
+  "parts": [
+   {
+    "id": "body",
+    "e0": -8,
+    "e1": 6,
+    "n0": -4,
+    "n1": 4.5,
+    "H": 3.1,
+    "up": 2.75,
+    "roof": {
+     "t": "gable",
+     "r": "e",
+     "p": 0.95,
+     "ov": 0.55,
+     "mat": "roofC",
+     "tex": "shake",
+     "fascia": "trimT"
+    },
+    "side": {
+     "mat": "shingleG",
+     "tex": "shingle"
+    },
+    "skip": [
+     "E"
+    ],
+    "S": {
+     "g": "F:1.6 W:4.1 F:7.0 W:9.9 F:12.4"
+    },
+    "W": {
+     "g": "w:6.8"
+    },
+    "N": {
+     "g": "w:1.6 w:3.8 D:7.0 w:10.2 w:12.4"
+    }
+   },
+   {
+    "id": "wing",
+    "e0": 6,
+    "e1": 13,
+    "n0": -6,
+    "n1": 4.5,
+    "H": 3.1,
+    "up": 2.75,
+    "roof": {
+     "t": "gable",
+     "r": "n",
+     "p": 1.25,
+     "ov": 0.5,
+     "mat": "roofC",
+     "tex": "shake",
+     "fascia": "trimT"
+    },
+    "side": {
+     "mat": "shingleG",
+     "tex": "shingle"
+    },
+    "skip": [
+     "W"
+    ],
+    "S": {
+     "g": "T:1.25 T:5.75",
+     "a": "v:1.75 v:5.25"
+    },
+    "E": {
+     "g": "w:2.2 w:5.2 w:8.4"
+    },
+    "N": {
+     "g": "g:1.9 g:5.1"
+    }
+   }
+  ],
+  "dormers": [
+   {
+    "e": -3.2,
+    "w": 1.4
+   },
+   {
+    "e": 2.4,
+    "w": 1.4
+   }
+  ],
+  "towers": [
+   {
+    "e": -10.4,
+    "n": -2.6,
+    "R": 3,
+    "z0": 0,
+    "H": 5.7,
+    "up": 2.9,
+    "band": 2.85,
+    "side": {
+     "mat": "shingleG",
+     "tex": "shingle"
+    },
+    "trim": "trimT",
+    "faces": {
+     "S": {
+      "g": "F:1.15",
+      "u": "w:1.15"
+     },
+     "SE": {
+      "g": "w:1.15",
+      "u": "w:1.15"
+     },
+     "SW": {
+      "g": "w:1.15",
+      "u": "w:1.15"
+     },
+     "W": {
+      "g": "w:1.15",
+      "u": "w:1.15"
+     }
+    },
+    "roof": {
+     "ov": 0.5,
+     "kr": 0.6,
+     "kh": 0.62,
+     "ah": 3.3,
+     "mat": "roofC",
+     "tex": "shake",
+     "fascia": "trimT"
+    },
+    "finial": "copper"
+   }
+  ],
+  "chimneys": [
+   {
+    "e0": 8.1,
+    "e1": 10.9,
+    "n0": -7.25,
+    "n1": -6,
+    "ground": true,
+    "z1": 2.5,
+    "mat": "stoneG",
+    "tex": "granite",
+    "capMat": "stoneG"
+   },
+   {
+    "e0": 8.6,
+    "e1": 10.4,
+    "n0": -6.95,
+    "n1": -6,
+    "ground": true,
+    "z1": 8.6,
+    "mat": "stoneG",
+    "tex": "granite",
+    "capMat": "stoneG"
+   },
+   {
+    "e0": -4.5,
+    "e1": -3.6,
+    "n0": 0.6,
+    "n1": 1.5,
+    "z0": 5,
+    "z1": 8,
+    "mat": "stoneG",
+    "tex": "granite",
+    "capMat": "stoneG"
+   }
+  ],
+  "hearths": [
+   {
+    "e": 9.5,
+    "n": -7.25,
+    "w": 1.05,
+    "h": 0.95,
+    "z": -0.36,
+    "wood": [
+     12.2,
+     -7.6
+    ]
+   }
+  ],
+  "porches": [
+   {
+    "side": "S",
+    "e0": -6.4,
+    "e1": 6,
+    "n0": -7,
+    "n1": -4,
+    "z": -0.04,
+    "roof": {
+     "t": "shed",
+     "z0": 2.65,
+     "z1": 3.05,
+     "ov": 0.35,
+     "mat": "roofC",
+     "tex": "shake",
+     "fascia": "trimT"
+    },
+    "cols": {
+     "n": 9,
+     "t": "round",
+     "mat": "trimT"
+    },
+    "floor": "stoneG",
+    "floorTex": "flag",
+    "skirt": "stoneG",
+    "skirtTex": "granite"
+   },
+   {
+    "side": "N",
+    "e0": -1.4,
+    "e1": 1.4,
+    "n0": 4.5,
+    "n1": 6.2,
+    "z": -0.04,
+    "roof": {
+     "t": "gable",
+     "z0": 2.7,
+     "p": 0.9,
+     "mat": "roofC",
+     "tex": "shake",
+     "fascia": "trimT"
+    },
+    "cols": {
+     "n": 2,
+     "t": "round",
+     "mat": "trimT"
+    },
+    "steps": [
+     {
+      "at": 0,
+      "w": 1.6,
+      "mat": "stoneG",
+      "tex": "granite"
+     }
+    ]
+   }
+  ],
+  "patios": [
+   {
+    "e0": -13.6,
+    "e1": 13.6,
+    "n0": -10.6,
+    "n1": -7,
+    "z": -0.36,
+    "mat": "stoneG",
+    "tex": "flag",
+    "edge": "stoneG",
+    "edgeTex": "granite",
+    "sides": [
+     "W",
+     "E"
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "top": [
+     0,
+     -10.6,
+     -0.36
+    ],
+    "dir": [
+     0,
+     -1
+    ],
+    "w": 3.2,
+    "mat": "stoneG",
+    "tex": "granite",
+    "topTex": "flag"
+   }
+  ],
+  "furn": [
+   {
+    "k": "table",
+    "e": -8.6,
+    "n": -8.9,
+    "z": -0.36,
+    "w": 2.2,
+    "d": 0.95,
+    "m": "wood"
+   },
+   {
+    "k": "chair",
+    "e": -9.121052631578948,
+    "n": -8.18,
+    "z": -0.36,
+    "f": "S",
+    "m": "trimT"
+   },
+   {
+    "k": "chair",
+    "e": -9.121052631578948,
+    "n": -9.620000000000001,
+    "z": -0.36,
+    "f": "N",
+    "m": "trimT"
+   },
+   {
+    "k": "chair",
+    "e": -8.078947368421051,
+    "n": -8.18,
+    "z": -0.36,
+    "f": "S",
+    "m": "trimT"
+   },
+   {
+    "k": "chair",
+    "e": -8.078947368421051,
+    "n": -9.620000000000001,
+    "z": -0.36,
+    "f": "N",
+    "m": "trimT"
+   },
+   {
+    "k": "umb",
+    "e": -8.6,
+    "n": -8.9,
+    "z": -0.36,
+    "r": 1.5,
+    "h": 2.4,
+    "m": "canvasW",
+    "m2": "canvasW"
+   },
+   {
+    "k": "sofa",
+    "e": 9.5,
+    "n": -9.7,
+    "z": -0.36,
+    "f": "N",
+    "w": 2.2,
+    "m": "cushion"
+   },
+   {
+    "k": "adk",
+    "e": 7.6,
+    "n": -8.6,
+    "z": -0.36,
+    "f": "E",
+    "m": "trimT"
+   },
+   {
+    "k": "adk",
+    "e": 11.4,
+    "n": -8.6,
+    "z": -0.36,
+    "f": "W",
+    "m": "trimT"
+   },
+   {
+    "k": "rtable",
+    "e": 9.5,
+    "n": -8.55,
+    "z": -0.36,
+    "r": 0.38,
+    "h": 0.42,
+    "m": "wood"
+   },
+   {
+    "k": "adk",
+    "e": -3,
+    "n": -5.6,
+    "z": -0.04,
+    "f": "S",
+    "m": "trimT"
+   },
+   {
+    "k": "adk",
+    "e": 3,
+    "n": -5.6,
+    "z": -0.04,
+    "f": "S",
+    "m": "trimT"
+   }
+  ],
+  "xfurn": [
+   {
+    "k": "planter",
+    "e": -12.9,
+    "n": -10.15,
+    "z": -0.36,
+    "s": 1
+   },
+   {
+    "k": "planter",
+    "e": -5.2,
+    "n": -10.15,
+    "z": -0.36,
+    "s": 1
+   },
+   {
+    "k": "planter",
+    "e": -2.1,
+    "n": -10.15,
+    "z": -0.36,
+    "s": 1
+   },
+   {
+    "k": "planter",
+    "e": 2.1,
+    "n": -10.15,
+    "z": -0.36,
+    "s": 1
+   },
+   {
+    "k": "planter",
+    "e": 5.2,
+    "n": -10.15,
+    "z": -0.36,
+    "s": 1
+   },
+   {
+    "k": "planter",
+    "e": 13,
+    "n": -10.15,
+    "z": -0.36,
+    "s": 1
+   },
+   {
+    "k": "planter",
+    "e": -6,
+    "n": -6.6,
+    "z": -0.04,
+    "s": 0.85
+   },
+   {
+    "k": "planter",
+    "e": 5.6,
+    "n": -6.6,
+    "z": -0.04,
+    "s": 0.85
+   }
+  ],
+  "entry": {
+   "e": 0,
+   "n": 4.5,
+   "facing": "N"
+  },
+  "g": {
+   "e0": -19,
+   "n0": -20,
+   "s": 1,
+   "w": 39,
+   "h": 33,
+   "note": "the ground round it from its floor, 1 m grid, sampled from the laid ground (the scene computes it)"
+  }
+ },
+ "light": {
+  "emitters": [
+   "win",
+   "glow"
+  ],
+  "when": "dusk to dawn (the game’s lamp rule)",
+  "lights": [
+   {
+    "at": [
+     -1.825,
+     4.8,
+     1.82
+    ],
+    "px": [
+     382.6,
+     147.653
+    ],
+    "colour": "#ffc774",
+    "intensity": 0.5,
+    "reachM": 4.2,
+    "when": "night",
+    "castsShadows": true
+   }
+  ]
+ },
+ "residence": {
+  "door": {
+   "at": [
+    0,
+    4.5,
+    0
+   ],
+   "facing": "N",
+   "px": [
+    441,
+    198.439
+   ]
+  },
+  "glowingWindows": 36,
+  "household": "a retired judge from Halifax and her husband, who sails",
+  "interior": null,
+  "interiorNote": "The record lists no rooms for this house. When its interior is drawn it needs a kitchen and a bathroom."
+ },
+ "faces": "N: its door to its court and Route 91; its sea side, terrace and lawn to the camera (dir 4)"
+}
