@@ -17,7 +17,7 @@ Node 18 or later, built-ins only. No network, no Unity.
 ```
 node docs/art/rigs/villager-outfits-kit/bake.cjs                    # data, audit, sheets, sources.json, in that order
 node docs/art/rigs/villager-outfits-kit/checks/check-outfits.cjs    # the gate: PASS/FAIL per check, exit 1 on any FAIL
-node docs/art/rigs/villager-outfits-kit/checks/check-outfits.cjs --strict   # also fails on the two owner decisions
+node docs/art/rigs/villager-outfits-kit/checks/check-outfits.cjs --strict   # also fails on any owner decision left open (none now)
 ```
 
 Each step also runs alone (`data.cjs`, `audit.cjs`, `review/contact-sheet.cjs`), and each takes `--check` to write nothing
@@ -25,11 +25,11 @@ and fail if its outputs are out of date. To change an outfit: edit `outfits.json
 
 | File | What it is |
 |---|---|
-| `outfits.json` | The design: 38 characters (key, name, where, role, where the look is read from, status, body, outfit, signature item, why). The only hand-written input. |
-| `lib/rig.cjs` | Loads rig 10.3 (`docs/art/rigs/character/rig10/Art/characterIsoRig10.js` + `.poses.js`) into a V8 context and refuses any other version (sha256 `35f9151c...`, the hash `CharacterContract10` pins). |
+| `outfits.json` | The design: 37 characters (key, name, where, role, where the look is read from, status, body, outfit, signature item, why), the owner's colour rulings, and the people not dressed. The only hand-written input. |
+| `lib/rig.cjs` | Loads rig 10.3 (`docs/art/rigs/character/rig10/Art/characterIsoRig10.js` + `.poses.js`) into a V8 context and refuses any other version (sha256 `d4137d83...`, the hash `CharacterContract10` pins). |
 | `lib/repo.cjs` | Reads the NPCs, builds, visuals, boat owners, the creator (`CharacterBuilder10`, `CharacterContract10`, the wardrobe), `CharacterOutfits.cs` and `CharacterBuildsBuilder.cs`. Read-only. |
 | `lib/colour.cjs` | The near rule's one number: mean CIE76 delta E over two ramps' aligned steps. |
-| `lib/cast.cjs` | Every character before and after, as full rig builds, with structure and shown colours; the match, creator-reach and watch-list rules. |
+| `lib/cast.cjs` | Every character before and after, as full rig builds, with structure and shown colours; the match, creator-reach, watch-list and colour-ruling rules. |
 | `lib/ids.cjs` | Stable names and GUIDs (md5 of a fixed string per key): a re-run always writes the same files. |
 | `lib/png.cjs`, `lib/font.cjs` | A deterministic PNG writer/reader and a 5 x 7 label font. |
 | `data.cjs` | Writes the `CharacterBuildDef` assets, their identity fixtures and the `NpcDef.Build` rewires. |
@@ -53,7 +53,14 @@ and fail if its outputs are out of date. To change an outfit: edit `outfits.json
   same structure, whatever the colours: only a different cut takes a character out of reach.
 
 Result: **before**, 32 matching pairs (all exact) and 33 of the 36 drawn characters within the creator's reach.
-**After**, no matching pair, and only Aunt Ginny and Hector Bernard within reach, both kept for the owner to decide.
+**After**, no matching pair, and no character within the creator's reach: Aunt Ginny and Hector Bernard included
+(owner, 2026-12-05). The count still takes all 8 bodies of the committed creator; the owner is removing the four women's
+bodies (`ginny`, `nan`, `packer`, `cutter`) locally, which only widens the margin.
+
+**The owner's colour rulings** (outfits.json `rulings`): Yvette Doiron's bibs and Ione Merrow's cardigan must not read as
+the creator's Oilskins. Each colour they show is more than 15 from the Oilskins colour on the same axis (the starter
+outfit Oilskins: outfit `oil`, shirt `navy`; the skipper's sou'wester: hat `oil`): Yvette wine 71.1, red 77.4, navy 94.9;
+Ione orange 40.6, white 60.9.
 
 ## Every character and its pieces
 
@@ -63,9 +70,9 @@ was needed**, so `docs/art/rigs/villager-outfits-kit/` holds no art source.
 
 | # | Character | Where | Status | Body | Pieces | Colours | Signature item | Data |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Aunt Ginny | St Peters | kept | ginny | overalls, hood | outfit rust, shirt moss, hat navy | the navy hood | kept |
+| 1 | Aunt Ginny | St Peters | changed | ginny | pinafore, hood | outfit rust, shirt moss, hat navy | the navy hood, over a rust pinafore | `char_build.aunt_ginny` |
 | 2 | Basil Samson | St Peters | kept | basil | sweater + trousers, captain | outfit char, shirt cream, hat navy | the navy captain's cap | kept |
-| 3 | Hector Bernard | Nine Mile Creek | kept | skipper | oilskins, souwester | outfit oil, shirt navy, hat oil | the yellow sou'wester | kept |
+| 3 | Hector Bernard | Nine Mile Creek | changed | skipper | oilskins, flatcap | outfit oil, shirt navy, hat navy | a navy flat cap on the yellow oilskins | `char_build.hector_bernard` |
 | 4 | Sam Landry | St Peters | kept | boy | sweater + trousers, watchcap | outfit navy, shirt red, hat navy | the navy toque | kept |
 | 5 | Lucie Landry | St Peters | kept | girl | workshirt + trousers, no hat | outfit moss, shirt cream | the bare head and the moss work shirt | kept |
 | 6 | Rose MacIsaac | St Peters | changed | cutter | pinafore, no hat | outfit wine, shirt cream | a wine pinafore over a cream blouse | `char_build.rose_macisaac` |
@@ -85,22 +92,21 @@ was needed**, so `docs/art/rigs/villager-outfits-kit/` holds no art source.
 | 20 | Claudette Boudreau | Nine Mile Creek | changed | packer | vest + skirt, no hat | outfit moss, shirt white | a moss-green quilted vest and skirt | `char_build.claudette_boudreau` |
 | 21 | Lionel Cormier | Nine Mile Creek | changed | fisher | coveralls, ballcap | outfit slate, hat rust, hair brown | a rust ball cap on slate coveralls | `char_build.lionel_cormier` |
 | 22 | Bernadette Pitre | Nine Mile Creek | changed | cutter | longsleeve + trousers, bucket | outfit denim, shirt ochre, hat navy | a navy bucket hat | `char_build.bernadette_pitre` |
-| 23 | Retired fisher (selling his licence) | Nine Mile Creek | new | skipper | cardigan + trousers, flatcap | outfit moss, shirt cream, hat navy | a moss cardigan and a navy flat cap, ashore for good | `char_build.nmc_retired_fisher` |
-| 24 | Leo Arsenault | Nine Mile Creek | new | skipper | oilskins, ballcap | outfit navy, shirt red, hat rust | navy oilskins and a rust ball cap | `char_build.leo_arsenault` |
-| 25 | Yvette Doiron | Nine Mile Creek | new | cutter | overalls, watchcap | outfit oil, shirt red, hat navy | yellow fishing bibs and a navy toque | `char_build.yvette_doiron` |
-| 26 | Marie Gallant | Nine Mile Creek | new | packer | oilskins, bucket | outfit teal, shirt white, hat char | a charcoal bucket rain hat on teal oilskins | `char_build.marie_gallant` |
-| 27 | Celeste Bernard | Nine Mile Creek | changed | packer | lifevest + shorts, sunhat | outfit khaki, shirt white, hat straw, trim red | a red life vest and a straw sun hat | `char_build.celeste_bernard` |
-| 28 | Alma Boudreau | Nine Mile Creek | changed | nan | sweater + longskirt, kerchief | outfit char, shirt red, hat navy | a red knit jumper | `char_build.alma_boudreau` |
-| 29 | Ross MacDonald | Nine Mile Creek | changed | hand | hoodie + trousers, ballcap | outfit black, shirt moss, hat oil | a yellow ball cap | `char_build.ross_macdonald` |
-| 30 | Dan Peters | Nine Mile Creek | changed | fisher | tee + cropped, bucket | outfit slate, shirt ochre, hat oat, hair black | an oat bucket hat and rolled trouser cuffs | `char_build.dan_peters` |
-| 31 | Mara Fenwick | Heron View golf | proposal | hand | sweater + trousers, no hat | outfit cream, shirt moss, hair grey | a moss pullover | proposal only |
-| 32 | Tobin Rell | Heron View golf | proposal | hand | tee + trousers, no hat | outfit slate, shirt red, hair black | a rust polo | proposal only |
-| 33 | Elsi Brindle | Heron View golf | proposal | cutter | cardigan + trousers, no hat | outfit denim, shirt cream, hair ginger | a blue cardigan | proposal only |
-| 34 | Orrin Vale | Heron View golf | proposal | skipper | sweater + trousers, ballcap | outfit navy, shirt navy, hat oat, hair grey | an ochre cap | proposal only |
-| 35 | Nella Tarn | Heron View golf | proposal | ginny | peacoat + trousers, no hat | outfit plum, shirt cream, hair black | a plum jacket | proposal only |
-| 36 | Vey Corren | Heron View golf | proposal | hand | tee + trousers, no hat | outfit char, shirt moss, hair black | a green polo | proposal only |
-| 37 | Ione Merrow | Heron View golf | proposal | nan | cardigan + trousers, no hat | outfit oil, shirt white, hair white | an amber cardigan | proposal only |
-| 38 | Pell Wickett | Heron View golf | proposal | hand | sweater + trousers, ballcap | outfit cream, shirt cream, hat navy, hair sand | a blue cap | proposal only |
+| 23 | Leo Arsenault | Nine Mile Creek | new | skipper | oilskins, ballcap | outfit navy, shirt red, hat rust | navy oilskins and a rust ball cap | `char_build.leo_arsenault` |
+| 24 | Yvette Doiron | Nine Mile Creek | new | cutter | overalls, watchcap | outfit wine, shirt red, hat navy | wine fishing bibs and a navy toque | `char_build.yvette_doiron` |
+| 25 | Marie Gallant | Nine Mile Creek | new | packer | oilskins, bucket | outfit teal, shirt white, hat char | a charcoal bucket rain hat on teal oilskins | `char_build.marie_gallant` |
+| 26 | Celeste Bernard | Nine Mile Creek | changed | packer | lifevest + shorts, sunhat | outfit khaki, shirt white, hat straw, trim red | a red life vest and a straw sun hat | `char_build.celeste_bernard` |
+| 27 | Alma Boudreau | Nine Mile Creek | changed | nan | sweater + longskirt, kerchief | outfit char, shirt red, hat navy | a red knit jumper | `char_build.alma_boudreau` |
+| 28 | Ross MacDonald | Nine Mile Creek | changed | hand | hoodie + trousers, ballcap | outfit black, shirt moss, hat oil | a yellow ball cap | `char_build.ross_macdonald` |
+| 29 | Dan Peters | Nine Mile Creek | changed | fisher | tee + cropped, bucket | outfit slate, shirt ochre, hat oat, hair black | an oat bucket hat and rolled trouser cuffs | `char_build.dan_peters` |
+| 30 | Mara Fenwick | Heron View golf | proposal | hand | sweater + trousers, no hat | outfit cream, shirt moss, hair grey | a moss pullover | proposal only |
+| 31 | Tobin Rell | Heron View golf | proposal | hand | tee + trousers, no hat | outfit slate, shirt red, hair black | a rust polo | proposal only |
+| 32 | Elsi Brindle | Heron View golf | proposal | cutter | cardigan + trousers, no hat | outfit denim, shirt cream, hair ginger | a blue cardigan | proposal only |
+| 33 | Orrin Vale | Heron View golf | proposal | skipper | sweater + trousers, ballcap | outfit navy, shirt navy, hat oat, hair grey | an ochre cap | proposal only |
+| 34 | Nella Tarn | Heron View golf | proposal | ginny | peacoat + trousers, no hat | outfit plum, shirt cream, hair black | a plum jacket | proposal only |
+| 35 | Vey Corren | Heron View golf | proposal | hand | tee + trousers, no hat | outfit char, shirt moss, hair black | a green polo | proposal only |
+| 36 | Ione Merrow | Heron View golf | proposal | nan | cardigan + trousers, no hat | outfit orange, shirt white, hair white | an amber cardigan | proposal only |
+| 37 | Pell Wickett | Heron View golf | proposal | hand | sweater + trousers, ballcap | outfit cream, shirt cream, hat navy, hair sand | a blue cap | proposal only |
 
 The golf visitors' proposals follow the approved look sentences in `docs/design/heron-view-golf.md`; their builds are not
 changed here (see Owed 6).
@@ -115,7 +121,7 @@ false); no silhouette pixel is a keyline colour (#1a1c22, #101d21). The review s
 
 ## The data
 
-- **25 `CharacterBuildDef` assets** in `Assets/_Project/Data/Characters/VillagerBuilds/` (one per changed or new
+- **26 `CharacterBuildDef` assets** in `Assets/_Project/Data/Characters/VillagerBuilds/` (one per changed or new
   character, id `char_build.<key>`, a stable GUID), each with its identity fixture in
   `Assets/Tests/EditMode/Fixtures/DefIdentityAdditions/`. Not in `Data/Characters/Builds`: that folder is the creator's
   catalog (and `HeronViewCatalogTests` pins it at 19).
@@ -130,9 +136,9 @@ false); no silhouette pixel is a keyline colour (#1a1c22, #101d21). The review s
 
 ## What already existed
 
-- Rig 10.3 draws every garment, bottom, hat and colour used here (pinafore, longskirt, waders, oilskins, lifevest,
+- Rig 10.3 draws every garment, bottom, hat and colour used here (pinafore, overalls, skirt, longskirt, waders, oilskins, lifevest,
   coveralls, breton, greatcoat, cardigan, peacoat, vest, longsleeve, hoodie, tee, cropped, shorts, sweater, workshirt;
-  kerchief, beret, watchcap, ballcap, flatcap, sunhat, bowler, bucket, souwester, hood, captain).
+  kerchief, beret, watchcap, ballcap, flatcap, sunhat, bowler, bucket, hood, captain).
 - The way to bake a new cut: Basil's outfit A (`CharacterOutfits.All` + `CharacterOutfitsBuilder`, menu
   `Hidden Harbours > Art > Import (after a new drop) > Build Character Outfits (skin + build)`).
 - `CharacterBuildDef`, `CharacterRamps10`, the identity ledger and its additions folder, `CharacterBuildsBuilder` (its
@@ -147,21 +153,27 @@ false); no silhouette pixel is a keyline colour (#1a1c22, #101d21). The review s
    outfit (same asset, same id).
 2. **Tests that pin today's counts.** Adding outfit presets touches `HeronViewCatalogTests` (19 builds) and the core-preset
    checks; their owners raise the counts.
-3. **NPC rows.** Hubert Gaudet (`npc.hubert_gaudet`) and the retired Nine Mile Creek fisher (name owed) have no `NpcDef`;
-   their builds are ready (`char_build.hubert_gaudet`, `char_build.nmc_retired_fisher`).
-4. **Builder-owned NPCs.** Rose MacIsaac, Marguerite LeBlanc, Eileen Doiron, Junior Poirier, Wendell Arsenault and Claudette
-   Boudreau: `CharacterBuildsBuilder.CastMapping` owns their `Build`, so the mapping (code) points them at their builds.
+3. **NPC rows.** Hubert Gaudet (`npc.hubert_gaudet`) has no `NpcDef`; his build is ready (`char_build.hubert_gaudet`).
+   The retired Nine Mile Creek fisher who sells his licence has no name yet, so his row is left out (owner, 2026-12-05):
+   outfit, build and `NpcDef` follow once he is named.
+4. **Builder-owned NPCs.** Aunt Ginny, Hector Bernard, Rose MacIsaac, Marguerite LeBlanc, Eileen Doiron, Junior Poirier,
+   Wendell Arsenault and Claudette Boudreau: `CharacterBuildsBuilder.CastMapping` owns their `Build`, so the mapping (code)
+   points them at their builds. For Hector, `BasilOutfitTests.HectorsFigure_KeepsTheSkippersOilskins` pins
+   `char_build.skipper` and its owner updates it at the same time (existing tests are not edited here).
 5. **Skippers on deck.** Leo Arsenault, Yvette Doiron, Marie Gallant, Celeste Bernard, Alma Boudreau, Ross MacDonald and
    Dan Peters: `BoatOwnerDef.Skipper` takes a visual, so each is pointed at its outfit's visual after the bake.
 6. **Golf visitors.** The eight proposals are a golf-lane change (`HeronViewGolferColours` needs a core preset).
-7. **Owner decisions.** Aunt Ginny and Hector Bernard wear creator bodies (`ginny`, `skipper`). Keep both, or mark those
-   bodies cast-only in the creator, or give them a signature change. The creator also offers four women's bodies while the
-   player is male.
+7. **The creator's women's bodies** are being removed locally by the owner; nothing here depends on it.
 
 ## Known limits
 
 - At 32 px/m some cuts differ by little more than a collar and a hem: work shirt, tee and sweater in the same colours read
   close (Pell Wickett's cream pullover and cap against the creator's deckhand body; Basil Samson and Pell share a cream
   sweater under different hats, listed on the audit's watch list).
+- Hector Bernard keeps the approved yellow oilskins (`oil`) and navy collar, the creator's Oilskins colours, on the cut the
+  creator's skipper wears; only the hat (navy flat cap for the sou'wester) takes him out of reach. The colour ruling was
+  made for Yvette and Ione only; if Hector should leave the Oilskins colours too, it is a one-line change.
+- The rig draws each material's darkest shading step and the boot sole on the silhouette's edge (at most 11% of any
+  figure's edge); that is tone, not a ring, and the check fails a figure at 25%.
 - The rig has no teal or plum shirt ramp, and a jacket's legs take the jacket's colour, so two golf sentences are drawn
   with the nearest ramp (Vey: moss for teal; Nella: plum legs under the plum jacket).

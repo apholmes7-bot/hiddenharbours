@@ -42,7 +42,8 @@ function build(S) {
   L.push('', 'Not offered: ' + S.creator.refused.map((r) => '`' + r.id + '` (cast-only: ' + r.castOnly + ')').join(', ') + '.', '',
     '| Colour field | Every option the creator offers |', '|---|---|');
   for (const f of S.creator.colourFields) L.push('| ' + f.name + ' | ' + f.options.join(', ') + ' |');
-  L.push('', 'Starter outfits (wardrobe, on the fisher body): ' + S.creator.starters.map((s) => s.label + ' (' + s.outfit + ' / ' + s.shirt + ')').join(', ') + '.', '');
+  L.push('', 'Starter outfits (wardrobe, on the fisher body): ' + S.creator.starters.map((s) => s.label + ' (' + s.outfit + ' / ' + s.shirt + ')').join(', ') + '.', '',
+    '**The women\'s bodies.** The owner is removing the creator\'s four women\'s bodies (`ginny`, `nan`, `packer`, `cutter`) locally; that is not this change. This audit reads the committed `CharacterBuilder10` and still counts all ' + S.bodies.length + ' bodies as offered, the stricter reading: every outfit below is outside the reach of all ' + S.bodies.length + '.', '');
   /* before */
   L.push('## Before: every character as the repository dresses them today', '', '| # | Character | Where | Drawn from | Body | Structure | Colours | Matches | Creator can make it |', '|---|---|---|---|---|---|---|---|---|');
   for (const p of people) { const i = idx.get(p.key);
@@ -66,7 +67,10 @@ function build(S) {
     L.push('| ' + i + ' | ' + p.name + ' | ' + p.status + (p.ownerDecision ? ' (owner decision)' : '') + ' | ' + p.base + ' | ' + struct(p.after) + ' | ' + colours(p.after) + hair + ' | ' + p.signature + ' | ' + d + ' |'); }
   const creatorAfter = people.filter((p) => hitsAfter.get(p.key).length);
   L.push('', '**After: ' + after.length + ' matching pairs between characters. Within the creator\'s reach: ' + (creatorAfter.length ? creatorAfter.map((p) => '#' + idx.get(p.key) + ' ' + p.name + ' (' + hitsAfter.get(p.key).map(recipe).join('; ') + ')').join(', ') : 'none') + '.**', '');
-  for (const p of creatorAfter) L.push('- **' + p.name + '**: ' + (p.ownerDecision || 'NOT RESOLVED'));
+  for (const p of creatorAfter) L.push('- **' + p.name + '**: NOT RESOLVED');
+  const ruled = CAST.rulings(S);
+  if (ruled.length) { L.push('', 'The owner\'s colour rulings:', '');
+    for (const r of ruled) L.push('- #' + idx.get(r.p.key) + ' ' + r.p.name + ' (' + r.ruling.id + '): ' + Object.entries(r.distances).map(([a, d]) => AX_LABEL[a] + ' ' + r.p.after.build[a] + ' vs ' + r.ref[a] + ' delta E ' + d).join(', ') + (r.near ? ' **NEAR**' : ', none near') + '. ' + r.ruling.why); }
   if (watch.length) { L.push('', 'Watch list (not a match by the rule: the same garment and main colour, but a different hat or bottom; listed so the owner can judge by eye):', '');
     for (const w of watch) L.push('- #' + idx.get(w.a.key) + ' ' + w.a.name + ' (' + struct(w.a.after) + ') and #' + idx.get(w.b.key) + ' ' + w.b.name + ' (' + struct(w.b.after) + '): ' + AX_LABEL[w.axis] + ' ' + w.a.after.build[w.axis] + ' / ' + w.b.after.build[w.axis] + ', delta E ' + w.d); }
   L.push('', '## Why each outfit', '');
@@ -76,12 +80,13 @@ function build(S) {
   L.push('', '## Owed (editor and other lanes)', '',
     '1. **The cut (one editor bake).** Paste `docs/art/rigs/villager-outfits-kit/owed/CharacterOutfits.entries.cs.txt` into `CharacterOutfits.All`, add each key to `CharacterBuildsBuilder.Presets`, run `Hidden Harbours > Art > Import (after a new drop) > Build Character Outfits (skin + build)`, then move each `VillagerBuilds/<Name>Build.asset`\'s `Preset` and `Visual` to the outfit\'s own key and visual (same asset, same id). Until then each build wears its body as baked, which is exactly what that character wears today: nothing regresses.',
     '2. **The tests that pin today\'s counts.** `HeronViewCatalogTests` pins `Data/Characters/Builds` at 19 builds, which is why these builds live in `Data/Characters/VillagerBuilds`. Moving them in, or adding outfit presets, needs that test\'s owner to raise the count.',
-    '3. **NPC rows.** Hubert Gaudet (`npc.hubert_gaudet`, Build `char_build.hubert_gaudet`) and the retired Nine Mile Creek fisher (name owed; Build `char_build.nmc_retired_fisher`) have no NpcDef yet.',
+    '3. **NPC rows.** Hubert Gaudet (`npc.hubert_gaudet`, Build `char_build.hubert_gaudet`) has no NpcDef yet. The retired Nine Mile Creek fisher who sells his licence has no name yet, so his row is left out (owner, 2026-12-05); his outfit, build and NpcDef follow once he is named.',
     '4. **Builder-owned NPCs.** ' + data.rows.filter((r) => r.owed.some((o) => /CastMapping/.test(o))).map((r) => r.name).join(', ') + ': `CharacterBuildsBuilder.CastMapping` owns their `NpcDef.Build`, so the mapping (code) must point them at their own builds; a hand edit would be overwritten by the next run.',
     '5. **Skippers on deck.** ' + data.rows.filter((r) => r.owed.some((o) => /Skipper is/.test(o))).map((r) => r.name).join(', ') + ': `BoatOwnerDef.Skipper` takes a visual, not a build, so each owner is pointed at its outfit\'s visual after the bake (or the def grows a build field).',
     '6. **Golf visitors.** The eight proposals follow the approved look sentences. Their builds feed `HeronViewGolferColours`, which needs a core preset (`TryLook`), so moving them to outfits is a golf-lane change.',
     '7. **Runtime colour.** Ordinary NPCs do not apply a build\'s colour keys at runtime (only golfers do); once the outfits are baked the colours are in the art and nothing more is needed.',
-    '8. **Owner decisions.** ' + people.filter((p) => p.ownerDecision).map((p) => p.name).join(' and ') + ' (see above). Note: the creator offers the four women\'s bodies too, while the look rules say the player is male; if the creator stopped offering them, Aunt Ginny\'s clash would go.', '');
+    '8. **A test that pins Hector\'s old build.** `BasilOutfitTests.HectorsFigure_KeepsTheSkippersOilskins` asserts `HectorBernard.Build` is `char_build.skipper` (skin `charskin.skipper`). When `CastMapping` moves him to `char_build.hector_bernard` and the bake gives him his own skin, that test\'s owner updates it; existing tests are not edited here.',
+    '9. **The creator\'s women\'s bodies** are being removed locally by the owner (see the creator section); nothing here depends on it.', '');
   /* owed C# entries */
   const O = ['// Generated by docs/art/rigs/villager-outfits-kit/audit.cjs from outfits.json. Paste into CharacterOutfits.All', '// (Assets/_Project/Code/Tools/Editor/RigBaking/CharacterOutfits.cs) and add each key to CharacterBuildsBuilder.Presets,', '// then run the editor menu "Build Character Outfits (skin + build)". Only the fields that differ from the base preset are listed.', ''];
   for (const p of people) { if (p.status === 'kept') continue;

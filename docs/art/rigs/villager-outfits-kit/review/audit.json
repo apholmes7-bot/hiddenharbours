@@ -1,7 +1,7 @@
 {
  "schema": "villager-outfit-audit@1",
  "nearDeltaE": 15,
- "rigSha256": "35f9151cd2e2f6a89442e78a2d58813698610a6e8763c1cc12eef8caff2792c8",
+ "rigSha256": "d4137d83d4679ce231f4362513b86d44b4beebedc75556538e6330e4f62887c8",
  "creator": {
   "bodies": [
    {
@@ -137,7 +137,7 @@
    "n": 1,
    "key": "aunt_ginny",
    "name": "Aunt Ginny",
-   "status": "kept",
+   "status": "changed",
    "base": "ginny",
    "before": {
     "structure": {
@@ -164,7 +164,7 @@
    },
    "after": {
     "structure": {
-     "garment": "overalls",
+     "garment": "pinafore",
      "bottom": "-",
      "hat": "hood"
     },
@@ -175,18 +175,17 @@
     },
     "hair": null,
     "matches": [],
-    "creator": [
-     {
-      "body": "char_build.ginny",
-      "recipe": {
-       "outfit": "rust",
-       "shirt": "moss",
-       "hatCol": "navy"
-      }
-     }
-    ]
+    "creator": []
    },
-   "build": null
+   "build": {
+    "id": "char_build.aunt_ginny",
+    "guid": "a4731ae8db9dd728453a8ad8b78deb31",
+    "asset": "Assets/_Project/Data/Characters/VillagerBuilds/AuntGinnyBuild.asset",
+    "wired": null,
+    "owed": [
+     "CharacterBuildsBuilder.CastMapping owns AuntGinny.Build: map it to this build"
+    ]
+   }
   },
   {
    "n": 2,
@@ -229,7 +228,7 @@
    "n": 3,
    "key": "hector_bernard",
    "name": "Hector Bernard",
-   "status": "kept",
+   "status": "changed",
    "base": "skipper",
    "before": {
     "structure": {
@@ -244,7 +243,7 @@
     },
     "matches": [
      15,
-     24
+     23
     ],
     "creator": [
      {
@@ -261,27 +260,26 @@
     "structure": {
      "garment": "oilskins",
      "bottom": "-",
-     "hat": "souwester"
+     "hat": "flatcap"
     },
     "colours": {
      "outfit": "oil",
      "shirt": "navy",
-     "hatCol": "oil"
+     "hatCol": "navy"
     },
     "hair": null,
     "matches": [],
-    "creator": [
-     {
-      "body": "char_build.skipper",
-      "recipe": {
-       "outfit": "oil",
-       "shirt": "navy",
-       "hatCol": "oil"
-      }
-     }
-    ]
+    "creator": []
    },
-   "build": null
+   "build": {
+    "id": "char_build.hector_bernard",
+    "guid": "8e375d38f8cbf0450e858771d743d7b5",
+    "asset": "Assets/_Project/Data/Characters/VillagerBuilds/HectorBernardBuild.asset",
+    "wired": null,
+    "owed": [
+     "CharacterBuildsBuilder.CastMapping owns HectorBernard.Build: map it to this build"
+    ]
+   }
   },
   {
    "n": 4,
@@ -375,7 +373,7 @@
     "matches": [
      10,
      22,
-     25
+     24
     ],
     "creator": [
      {
@@ -434,7 +432,7 @@
      12,
      17,
      20,
-     27
+     26
     ],
     "creator": [
      {
@@ -492,7 +490,7 @@
      "hatCol": "rust"
     },
     "matches": [
-     28
+     27
     ],
     "creator": [
      {
@@ -549,7 +547,7 @@
     },
     "matches": [
      13,
-     29
+     28
     ],
     "creator": [
      {
@@ -607,7 +605,7 @@
     "matches": [
      6,
      22,
-     25
+     24
     ],
     "creator": [
      {
@@ -662,7 +660,7 @@
     "matches": [
      16,
      21,
-     30
+     29
     ],
     "creator": [
      {
@@ -727,7 +725,7 @@
      7,
      17,
      20,
-     27
+     26
     ],
     "creator": [
      {
@@ -782,7 +780,7 @@
     },
     "matches": [
      9,
-     29
+     28
     ],
     "creator": [
      {
@@ -838,7 +836,7 @@
     },
     "matches": [
      19,
-     26
+     25
     ],
     "creator": [
      {
@@ -894,7 +892,7 @@
     },
     "matches": [
      3,
-     24
+     23
     ],
     "creator": [
      {
@@ -949,7 +947,7 @@
     "matches": [
      11,
      21,
-     30
+     29
     ],
     "creator": [
      {
@@ -1014,7 +1012,7 @@
      7,
      12,
      20,
-     27
+     26
     ],
     "creator": [
      {
@@ -1103,7 +1101,7 @@
     },
     "matches": [
      14,
-     26
+     25
     ],
     "creator": [
      {
@@ -1163,7 +1161,7 @@
      7,
      12,
      17,
-     27
+     26
     ],
     "creator": [
      {
@@ -1220,7 +1218,7 @@
     "matches": [
      11,
      16,
-     30
+     29
     ],
     "creator": [
      {
@@ -1281,7 +1279,7 @@
     "matches": [
      6,
      10,
-     25
+     24
     ],
     "creator": [
      {
@@ -1319,38 +1317,6 @@
   },
   {
    "n": 23,
-   "key": "nmc_retired_fisher",
-   "name": "Retired fisher (selling his licence)",
-   "status": "new",
-   "base": "skipper",
-   "before": null,
-   "after": {
-    "structure": {
-     "garment": "cardigan",
-     "bottom": "trousers",
-     "hat": "flatcap"
-    },
-    "colours": {
-     "outfit": "moss",
-     "shirt": "cream",
-     "hatCol": "navy"
-    },
-    "hair": null,
-    "matches": [],
-    "creator": []
-   },
-   "build": {
-    "id": "char_build.nmc_retired_fisher",
-    "guid": "38d2e8f5689181f1d0c6fa2063ee47da",
-    "asset": "Assets/_Project/Data/Characters/VillagerBuilds/NmcRetiredFisherBuild.asset",
-    "wired": null,
-    "owed": [
-     "no NpcDef yet: add the NPC row with Build = char_build.nmc_retired_fisher"
-    ]
-   }
-  },
-  {
-   "n": 24,
    "key": "leo_arsenault",
    "name": "Leo Arsenault",
    "status": "new",
@@ -1407,7 +1373,7 @@
    }
   },
   {
-   "n": 25,
+   "n": 24,
    "key": "yvette_doiron",
    "name": "Yvette Doiron",
    "status": "new",
@@ -1446,7 +1412,7 @@
      "hat": "watchcap"
     },
     "colours": {
-     "outfit": "oil",
+     "outfit": "wine",
      "shirt": "red",
      "hatCol": "navy"
     },
@@ -1465,7 +1431,7 @@
    }
   },
   {
-   "n": 26,
+   "n": 25,
    "key": "marie_gallant",
    "name": "Marie Gallant",
    "status": "new",
@@ -1522,7 +1488,7 @@
    }
   },
   {
-   "n": 27,
+   "n": 26,
    "key": "celeste_bernard",
    "name": "Celeste Bernard",
    "status": "changed",
@@ -1584,7 +1550,7 @@
    }
   },
   {
-   "n": 28,
+   "n": 27,
    "key": "alma_boudreau",
    "name": "Alma Boudreau",
    "status": "changed",
@@ -1640,7 +1606,7 @@
    }
   },
   {
-   "n": 29,
+   "n": 28,
    "key": "ross_macdonald",
    "name": "Ross MacDonald",
    "status": "changed",
@@ -1697,7 +1663,7 @@
    }
   },
   {
-   "n": 30,
+   "n": 29,
    "key": "dan_peters",
    "name": "Dan Peters",
    "status": "changed",
@@ -1760,7 +1726,7 @@
    }
   },
   {
-   "n": 31,
+   "n": 30,
    "key": "mara_fenwick",
    "name": "Mara Fenwick",
    "status": "proposal",
@@ -1805,7 +1771,7 @@
    "build": null
   },
   {
-   "n": 32,
+   "n": 31,
    "key": "tobin_rell",
    "name": "Tobin Rell",
    "status": "proposal",
@@ -1850,7 +1816,7 @@
    "build": null
   },
   {
-   "n": 33,
+   "n": 32,
    "key": "elsi_brindle",
    "name": "Elsi Brindle",
    "status": "proposal",
@@ -1895,7 +1861,7 @@
    "build": null
   },
   {
-   "n": 34,
+   "n": 33,
    "key": "orrin_vale",
    "name": "Orrin Vale",
    "status": "proposal",
@@ -1941,7 +1907,7 @@
    "build": null
   },
   {
-   "n": 35,
+   "n": 34,
    "key": "nella_tarn",
    "name": "Nella Tarn",
    "status": "proposal",
@@ -1986,7 +1952,7 @@
    "build": null
   },
   {
-   "n": 36,
+   "n": 35,
    "key": "vey_corren",
    "name": "Vey Corren",
    "status": "proposal",
@@ -2031,7 +1997,7 @@
    "build": null
   },
   {
-   "n": 37,
+   "n": 36,
    "key": "ione_merrow",
    "name": "Ione Merrow",
    "status": "proposal",
@@ -2066,7 +2032,7 @@
      "hat": "none"
     },
     "colours": {
-     "outfit": "oil",
+     "outfit": "orange",
      "shirt": "white"
     },
     "hair": "white",
@@ -2076,7 +2042,7 @@
    "build": null
   },
   {
-   "n": 38,
+   "n": 37,
    "key": "pell_wickett",
    "name": "Pell Wickett",
    "status": "proposal",

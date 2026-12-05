@@ -2,18 +2,25 @@
  "schema": "villager-outfits@1",
  "note": "Every non-player character's outfit, one row each. An outfit is a body (base: one of the rig's baked presets, who the person is) plus clothes: garment, bottom (only for a garment that takes one), hat, and the colour keys of the rig's ramps. 'outfit' is the garment's main colour (overalls, oilskins, coats, cardigans, vests, and the trousers under a top), 'shirt' the top or jumper, 'hatCol' the hat, 'apronCol' the trim (apron, breton stripes, life vest, greatcoat scarf). Every value is one of rig 10.3's own options, so every piece and colour here is already drawn by the rig: no new garment art. status: kept = the owner's look stays as it is; changed = a new outfit for an existing character; new = a character with no NPC asset yet; proposal = drawn from the character's approved look sentence, not applied to data (another lane owns the build).",
  "nearDeltaE": 15,
+ "rulings": [
+  { "id": "not_the_creators_oilskins", "starter": "outfit.oilskins", "body": "skipper", "who": ["yvette_doiron", "ione_merrow"], "why": "Owner, 2026-12-05: Yvette's bibs and Ione's cardigan must not read as the creator's Oilskins. Every colour they show must be more than nearDeltaE from the Oilskins colour on the same axis: the starter outfit Oilskins (outfit and shirt) and the skipper body's sou'wester (hat)." }
+ ],
  "characters": [
-  { "key": "aunt_ginny", "name": "Aunt Ginny", "where": "St Peters", "role": "the player's aunt", "source": { "npc": "AuntGinny" }, "was": "char_build.ginny", "status": "kept", "base": "ginny",
-    "outfit": "current", "signature": "the navy hood", "ownerDecision": "The creator offers her own body (char_build.ginny) to the player, so the player can wear exactly what she wears. Her look is the preset named for her; the creator stays as it is. Owner to choose: keep both, or mark the ginny body cast-only in the creator, or give her a signature change." },
+  { "key": "aunt_ginny", "name": "Aunt Ginny", "where": "St Peters", "role": "the player's aunt", "source": { "npc": "AuntGinny" }, "was": "char_build.ginny", "status": "changed", "base": "ginny",
+    "outfit": { "garment": "pinafore", "hat": "hood", "outfit": "rust", "shirt": "moss", "hatCol": "navy" }, "signature": "the navy hood, over a rust pinafore",
+    "why": "Owner, 2026-12-05: a look the creator cannot make. The creator offered her own body (overalls and hood, char_build.ginny). She keeps everything approved but the cut: the rust, the moss shirt and the navy hood stay, and the bib overalls become a rust pinafore, a cut no creator body has." },
   { "key": "basil", "name": "Basil Samson", "where": "St Peters", "role": "the old fisher on the wharf", "source": { "npc": "BasilSamson" }, "was": "char_build.basil", "status": "kept", "base": "basil",
-    "outfit": "current", "signature": "the navy captain's cap", "why": "Owner, 2026-11-25: outfit A, a cream knit jumper, charcoal trousers and a navy peaked cap." },
-  { "key": "hector_bernard", "name": "Hector Bernard", "where": "Nine Mile Creek", "role": "the old boat-yard man", "source": { "npc": "HectorBernard" }, "was": "char_build.skipper", "status": "kept", "base": "skipper",
-    "outfit": "current", "signature": "the yellow sou'wester", "ownerDecision": "Owner, 2026-11-25: Hector keeps the skipper's oilskins (BasilOutfitTests pins it). The creator offers the same skipper body to the player. Owner to choose: keep both, or mark the skipper body cast-only in the creator." },
+    "outfit": "current", "signature": "the navy captain's cap",
+    "why": "Owner, 2026-11-25: outfit A, a cream knit jumper, charcoal trousers and a navy peaked cap." },
+  { "key": "hector_bernard", "name": "Hector Bernard", "where": "Nine Mile Creek", "role": "the old boat-yard man", "source": { "npc": "HectorBernard" }, "was": "char_build.skipper", "status": "changed", "base": "skipper",
+    "outfit": { "garment": "oilskins", "hat": "flatcap", "outfit": "oil", "shirt": "navy", "hatCol": "navy" }, "signature": "a navy flat cap on the yellow oilskins",
+    "why": "Owner, 2026-12-05: a look the creator cannot make. The creator offered the same skipper body (oilskins and sou'wester). He keeps the yellow oilskins and navy collar approved on 2026-11-25; the sou'wester, the creator's skipper hat, becomes a navy flat cap, the boat-yard man's hat." },
   { "key": "sam_landry", "name": "Sam Landry", "where": "St Peters", "role": "Monique and Paul's boy", "source": { "npc": "SamLandry" }, "was": "char_build.boy", "status": "kept", "base": "boy",
-    "outfit": "current", "signature": "the navy toque", "why": "The child bodies are cast-only, so the creator never offers them, and nobody else wears his." },
+    "outfit": "current", "signature": "the navy toque",
+    "why": "The child bodies are cast-only, so the creator never offers them, and nobody else wears his." },
   { "key": "lucie_landry", "name": "Lucie Landry", "where": "St Peters", "role": "Monique and Paul's girl", "source": { "npc": "LucieLandry" }, "was": "char_build.girl", "status": "kept", "base": "girl",
-    "outfit": "current", "signature": "the bare head and the moss work shirt", "why": "Cast-only child body; unique already." },
-
+    "outfit": "current", "signature": "the bare head and the moss work shirt",
+    "why": "Cast-only child body; unique already." },
   { "key": "rose_macisaac", "name": "Rose MacIsaac", "where": "St Peters", "role": "the young neighbour at the post office counter", "source": { "npc": "RoseMacIsaac" }, "was": "char_build.cutter", "status": "changed", "base": "cutter",
     "outfit": { "garment": "pinafore", "hat": "none", "outfit": "wine", "shirt": "cream" }, "signature": "a wine pinafore over a cream blouse",
     "why": "Wore the cutter's apron exactly as the creator offers it; a counter clerk now, in a pinafore." },
@@ -53,7 +60,6 @@
   { "key": "hubert_gaudet", "name": "Hubert Gaudet", "where": "St Peters (The Dory & Lantern)", "role": "tavern keeper", "source": { "new": "no NPC asset yet" }, "status": "new", "base": "deckboss",
     "outfit": { "garment": "apron", "bottom": "trousers", "hat": "bowler", "outfit": "khaki", "shirt": "white", "apronCol": "black", "hatCol": "black" }, "signature": "a black bowler and a long black bar apron",
     "why": "New this week; not in the repository. The build is written now; the NpcDef row is owed." },
-
   { "key": "wendell_arsenault", "name": "Wendell Arsenault", "where": "Nine Mile Creek", "role": "the fish buyer at his truck", "source": { "npc": "WendellArsenault" }, "was": "char_build.deckboss", "status": "changed", "base": "deckboss",
     "outfit": { "garment": "peacoat", "bottom": "trousers", "hat": "flatcap", "outfit": "char", "shirt": "white", "hatCol": "rust" }, "signature": "a rust flat cap with a charcoal pea jacket",
     "why": "Keeps the flat cap and the dry, never-wet buyer's read; the pea jacket replaces the creator's deck boss vest." },
@@ -66,15 +72,12 @@
   { "key": "bernadette_pitre", "name": "Bernadette Pitre", "where": "Nine Mile Creek", "role": "the fishing-gear wholesaler", "source": { "npc": "BernadettePitre" }, "was": "char_build.cutter", "status": "changed", "base": "cutter",
     "outfit": { "garment": "longsleeve", "bottom": "trousers", "hat": "bucket", "outfit": "denim", "shirt": "ochre", "hatCol": "navy" }, "signature": "a navy bucket hat",
     "why": "Was the cutter body exactly (shared with Rose, Monique and Yvette's figure)." },
-  { "key": "nmc_retired_fisher", "name": "Retired fisher (selling his licence)", "where": "Nine Mile Creek", "role": "the retired fisher who sells his lobster licence", "source": { "new": "no NPC asset and no name in the repository yet" }, "status": "new", "base": "skipper",
-    "outfit": { "garment": "cardigan", "bottom": "trousers", "hat": "flatcap", "outfit": "moss", "shirt": "cream", "hatCol": "navy" }, "signature": "a moss cardigan and a navy flat cap, ashore for good",
-    "why": "New this week; not in the repository (limited-licences-and-crewing.md names Basil as the old fisher who will NOT sell). The build is written now; the NpcDef row and his name are owed." },
   { "key": "leo_arsenault", "name": "Leo Arsenault", "where": "Nine Mile Creek", "role": "lobster skipper, standard hardtop", "source": { "owner": "ArsenaultLeo" }, "status": "new", "base": "skipper",
     "outfit": { "garment": "oilskins", "hat": "ballcap", "outfit": "navy", "shirt": "red", "hatCol": "rust" }, "signature": "navy oilskins and a rust ball cap",
     "why": "His figure is the skipper body exactly (SkipperIso), the same as Hector's." },
   { "key": "yvette_doiron", "name": "Yvette Doiron", "where": "Nine Mile Creek", "role": "lobster skipper, standard open boat", "source": { "owner": "DoironYvette" }, "status": "new", "base": "cutter",
-    "outfit": { "garment": "overalls", "hat": "watchcap", "outfit": "oil", "shirt": "red", "hatCol": "navy" }, "signature": "yellow fishing bibs and a navy toque",
-    "why": "Her figure is the cutter body exactly (CutterIso)." },
+    "outfit": { "garment": "overalls", "hat": "watchcap", "outfit": "wine", "shirt": "red", "hatCol": "navy" }, "signature": "wine fishing bibs and a navy toque",
+    "why": "Her figure is the cutter body exactly (CutterIso). Owner, 2026-12-05: her yellow bibs read as the creator's Oilskins, so the bibs are wine, far from every creator Oilskins colour." },
   { "key": "marie_gallant", "name": "Marie Gallant", "where": "Nine Mile Creek", "role": "Cape Islander skipper, lobster and bluefin", "source": { "owner": "GallantMarie" }, "status": "new", "base": "packer",
     "outfit": { "garment": "oilskins", "hat": "bucket", "outfit": "teal", "shirt": "white", "hatCol": "char" }, "signature": "a charcoal bucket rain hat on teal oilskins",
     "why": "Her figure was the deck boss (a man's body with mutton chops, DeckBossIso). Her outfit is drawn on a woman's body (packer)." },
@@ -90,7 +93,6 @@
   { "key": "dan_peters", "name": "Dan Peters", "where": "Nine Mile Creek", "role": "a punt, the poorest boat on the wall", "source": { "owner": "PetersDan" }, "status": "changed", "base": "fisher",
     "outfit": { "garment": "tee", "bottom": "cropped", "hat": "bucket", "outfit": "slate", "shirt": "ochre", "hatCol": "oat", "hair": "black" }, "signature": "an oat bucket hat and rolled trouser cuffs",
     "why": "His figure is the player's own body in the player's own overalls (FisherIso). Black hair takes him off the player's blond." },
-
   { "key": "mara_fenwick", "name": "Mara Fenwick", "where": "Heron View golf", "role": "golf visitor", "source": { "npc": "MaraFenwick" }, "was": "char_build.mara_fenwick", "status": "proposal", "base": "hand",
     "outfit": { "garment": "sweater", "bottom": "trousers", "hat": "none", "outfit": "cream", "shirt": "moss", "hair": "grey" }, "signature": "a moss pullover (approved: short silver hair, moss pullover, cream slacks)",
     "why": "Today the deckhand body recoloured: a work shirt and a fixed cap the approved sentence never asked for." },
@@ -110,8 +112,8 @@
     "outfit": { "garment": "tee", "bottom": "trousers", "hat": "none", "outfit": "char", "shirt": "moss", "hair": "black" }, "signature": "a green polo (approved: close cropped hair, teal polo, charcoal slacks)",
     "why": "Today the deckhand body recoloured. Rig limit: there is no teal shirt ramp; moss is the nearest." },
   { "key": "ione_merrow", "name": "Ione Merrow", "where": "Heron View golf", "role": "golf visitor", "source": { "npc": "IoneMerrow" }, "was": "char_build.ione_merrow", "status": "proposal", "base": "nan",
-    "outfit": { "garment": "cardigan", "bottom": "trousers", "hat": "none", "outfit": "oil", "shirt": "white", "hair": "white" }, "signature": "an amber cardigan (approved: white curls, amber cardigan, brown slacks)",
-    "why": "Today the nan's skirt, shawl and kerchief recoloured: the creator's nan body." },
+    "outfit": { "garment": "cardigan", "bottom": "trousers", "hat": "none", "outfit": "orange", "shirt": "white", "hair": "white" }, "signature": "an amber cardigan (approved: white curls, amber cardigan, brown slacks)",
+    "why": "Today the nan's skirt, shawl and kerchief recoloured: the creator's nan body. Owner, 2026-12-05: the oil-yellow cardigan read as the creator's Oilskins, so the amber is the orange ramp, far from every creator Oilskins colour. Rig limit: the slacks take the cardigan's colour." },
   { "key": "pell_wickett", "name": "Pell Wickett", "where": "Heron View golf", "role": "golf visitor", "source": { "npc": "PellWickett" }, "was": "char_build.pell_wickett", "status": "proposal", "base": "hand",
     "outfit": { "garment": "sweater", "bottom": "trousers", "hat": "ballcap", "outfit": "cream", "shirt": "cream", "hatCol": "navy", "hair": "sand" }, "signature": "a blue cap (approved: sandy hair, blue cap, cream pullover)",
     "why": "Today the deckhand body recoloured." }
@@ -120,6 +122,7 @@
   { "who": "Harbourmaster (npc.nmc_harbourmaster)", "why": "a counter voice with no figure (NineMileCreekWharfLandSide: 'the role has no figure')" },
   { "who": "Yard hand (npc.nmc_yard)", "why": "a counter voice with no figure" },
   { "who": "Hughie Campbell (owner.campbell_hughie)", "why": "Skipper is empty: nobody aboard (ashore)" },
-  { "who": "Ned's Letter (npc.ned_letter), Wrecked trawler (npc.rpt_wreck)", "why": "things, not people (Kind 1)" }
+  { "who": "Ned's Letter (npc.ned_letter), Wrecked trawler (npc.rpt_wreck)", "why": "things, not people (Kind 1)" },
+  { "who": "The retired Nine Mile Creek fisher who sells his licence", "why": "no name yet (owner, 2026-12-05): his row is left out until he is named; his outfit and build follow then" }
  ]
 }

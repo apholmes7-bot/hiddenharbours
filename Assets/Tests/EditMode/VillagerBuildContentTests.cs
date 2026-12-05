@@ -42,8 +42,8 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void TheVillagerFolder_HoldsTheirBuilds()
         {
-            // Append-only: 25 outfits landed with the audit; more may follow, none may go.
-            Assert.That(In(VillagerFolder).Length, Is.GreaterThanOrEqualTo(25),
+            // Append-only: 26 outfits landed with the audit; more may follow, none may go.
+            Assert.That(In(VillagerFolder).Length, Is.GreaterThanOrEqualTo(26),
                 $"{VillagerFolder} lost builds. Ids are append-only; re-run the kit's bake.cjs.");
         }
 

@@ -2,6 +2,12 @@
 // (Assets/_Project/Code/Tools/Editor/RigBaking/CharacterOutfits.cs) and add each key to CharacterBuildsBuilder.Presets,
 // then run the editor menu "Build Character Outfits (skin + build)". Only the fields that differ from the base preset are listed.
 
+// #1 Aunt Ginny (changed)
+new Outfit(CharacterRigKit.Rig10, "aunt_ginny", "AuntGinny", "ginny", "Ginny", "Aunt Ginny",
+           ("garment", "pinafore")),
+// #3 Hector Bernard (changed)
+new Outfit(CharacterRigKit.Rig10, "hector_bernard", "HectorBernard", "skipper", "Skipper", "Hector Bernard",
+           ("hat", "flatcap"), ("hatCol", "navy")),
 // #6 Rose MacIsaac (changed)
 new Outfit(CharacterRigKit.Rig10, "rose_macisaac", "RoseMacIsaac", "cutter", "Cutter", "Rose MacIsaac",
            ("garment", "pinafore"), ("outfit", "wine"), ("shirt", "cream")),
@@ -53,51 +59,48 @@ new Outfit(CharacterRigKit.Rig10, "lionel_cormier", "LionelCormier", "fisher", "
 // #22 Bernadette Pitre (changed)
 new Outfit(CharacterRigKit.Rig10, "bernadette_pitre", "BernadettePitre", "cutter", "Cutter", "Bernadette Pitre",
            ("garment", "longsleeve"), ("hat", "bucket"), ("outfit", "denim"), ("hatCol", "navy")),
-// #23 Retired fisher (selling his licence) (new)
-new Outfit(CharacterRigKit.Rig10, "nmc_retired_fisher", "NmcRetiredFisher", "skipper", "Skipper", "Retired fisher (selling his licence)",
-           ("garment", "cardigan"), ("hat", "flatcap"), ("outfit", "moss"), ("shirt", "cream"), ("hatCol", "navy")),
-// #24 Leo Arsenault (new)
+// #23 Leo Arsenault (new)
 new Outfit(CharacterRigKit.Rig10, "leo_arsenault", "LeoArsenault", "skipper", "Skipper", "Leo Arsenault",
            ("hat", "ballcap"), ("outfit", "navy"), ("shirt", "red"), ("hatCol", "rust")),
-// #25 Yvette Doiron (new)
+// #24 Yvette Doiron (new)
 new Outfit(CharacterRigKit.Rig10, "yvette_doiron", "YvetteDoiron", "cutter", "Cutter", "Yvette Doiron",
-           ("garment", "overalls"), ("hat", "watchcap"), ("outfit", "oil"), ("shirt", "red"), ("hatCol", "navy")),
-// #26 Marie Gallant (new)
+           ("garment", "overalls"), ("hat", "watchcap"), ("outfit", "wine"), ("shirt", "red"), ("hatCol", "navy")),
+// #25 Marie Gallant (new)
 new Outfit(CharacterRigKit.Rig10, "marie_gallant", "MarieGallant", "packer", "Packer", "Marie Gallant",
            ("garment", "oilskins"), ("hat", "bucket"), ("outfit", "teal"), ("hatCol", "char")),
-// #27 Celeste Bernard (changed)
+// #26 Celeste Bernard (changed)
 new Outfit(CharacterRigKit.Rig10, "celeste_bernard", "CelesteBernard", "packer", "Packer", "Celeste Bernard",
            ("garment", "lifevest"), ("bottom", "shorts"), ("hat", "sunhat"), ("outfit", "khaki"), ("apronCol", "red"), ("hatCol", "straw")),
-// #28 Alma Boudreau (changed)
+// #27 Alma Boudreau (changed)
 new Outfit(CharacterRigKit.Rig10, "alma_boudreau", "AlmaBoudreau", "nan", "Nan", "Alma Boudreau",
            ("garment", "sweater"), ("bottom", "longskirt"), ("outfit", "char"), ("shirt", "red"), ("hatCol", "navy")),
-// #29 Ross MacDonald (changed)
+// #28 Ross MacDonald (changed)
 new Outfit(CharacterRigKit.Rig10, "ross_macdonald", "RossMacDonald", "hand", "Hand", "Ross MacDonald",
            ("garment", "hoodie"), ("outfit", "black"), ("shirt", "moss"), ("hatCol", "oil")),
-// #30 Dan Peters (changed)
+// #29 Dan Peters (changed)
 new Outfit(CharacterRigKit.Rig10, "dan_peters", "DanPeters", "fisher", "Fisher", "Dan Peters",
            ("garment", "tee"), ("bottom", "cropped"), ("hat", "bucket"), ("outfit", "slate"), ("shirt", "ochre"), ("hatCol", "oat"), ("hair", "black")),
-// #31 Mara Fenwick (proposal): golf lane, see owed item 6
+// #30 Mara Fenwick (proposal): golf lane, see owed item 6
 new Outfit(CharacterRigKit.Rig10, "mara_fenwick", "MaraFenwick", "hand", "Hand", "Mara Fenwick",
            ("garment", "sweater"), ("hat", "none"), ("outfit", "cream"), ("shirt", "moss"), ("hair", "grey")),
-// #32 Tobin Rell (proposal): golf lane, see owed item 6
+// #31 Tobin Rell (proposal): golf lane, see owed item 6
 new Outfit(CharacterRigKit.Rig10, "tobin_rell", "TobinRell", "hand", "Hand", "Tobin Rell",
            ("garment", "tee"), ("hat", "none"), ("shirt", "red"), ("hair", "black")),
-// #33 Elsi Brindle (proposal): golf lane, see owed item 6
+// #32 Elsi Brindle (proposal): golf lane, see owed item 6
 new Outfit(CharacterRigKit.Rig10, "elsi_brindle", "ElsiBrindle", "cutter", "Cutter", "Elsi Brindle",
            ("garment", "cardigan"), ("outfit", "denim"), ("shirt", "cream"), ("hair", "ginger")),
-// #34 Orrin Vale (proposal): golf lane, see owed item 6
+// #33 Orrin Vale (proposal): golf lane, see owed item 6
 new Outfit(CharacterRigKit.Rig10, "orrin_vale", "OrrinVale", "skipper", "Skipper", "Orrin Vale",
            ("garment", "sweater"), ("hat", "ballcap"), ("outfit", "navy"), ("hatCol", "oat"), ("hair", "grey")),
-// #35 Nella Tarn (proposal): golf lane, see owed item 6
+// #34 Nella Tarn (proposal): golf lane, see owed item 6
 new Outfit(CharacterRigKit.Rig10, "nella_tarn", "NellaTarn", "ginny", "Ginny", "Nella Tarn",
            ("garment", "peacoat"), ("hat", "none"), ("outfit", "plum"), ("shirt", "cream"), ("hair", "black")),
-// #36 Vey Corren (proposal): golf lane, see owed item 6
+// #35 Vey Corren (proposal): golf lane, see owed item 6
 new Outfit(CharacterRigKit.Rig10, "vey_corren", "VeyCorren", "hand", "Hand", "Vey Corren",
            ("garment", "tee"), ("hat", "none"), ("outfit", "char"), ("shirt", "moss"), ("hair", "black")),
-// #37 Ione Merrow (proposal): golf lane, see owed item 6
+// #36 Ione Merrow (proposal): golf lane, see owed item 6
 new Outfit(CharacterRigKit.Rig10, "ione_merrow", "IoneMerrow", "nan", "Nan", "Ione Merrow",
-           ("garment", "cardigan"), ("bottom", "trousers"), ("hat", "none"), ("outfit", "oil"), ("shirt", "white")),
-// #38 Pell Wickett (proposal): golf lane, see owed item 6
+           ("garment", "cardigan"), ("bottom", "trousers"), ("hat", "none"), ("outfit", "orange"), ("shirt", "white")),
+// #37 Pell Wickett (proposal): golf lane, see owed item 6
 new Outfit(CharacterRigKit.Rig10, "pell_wickett", "PellWickett", "hand", "Hand", "Pell Wickett",
            ("garment", "sweater"), ("outfit", "cream"), ("shirt", "cream"), ("hair", "sand")),

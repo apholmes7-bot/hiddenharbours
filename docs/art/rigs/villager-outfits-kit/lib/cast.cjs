@@ -106,4 +106,23 @@ function watch(C, people) {
   return out;
 }
 
-module.exports = { KIT, DESIGN, GARMENT_AXES, load, pairs, creatorHits, watch, compare, structKey, structureOf };
+/* The owner's colour rulings (outfits.json "rulings"): each named character's shown colours, against a creator outfit's
+   colours on the same axis: the starter outfit's outfit and shirt keys, and the named body's hat key. A ruled character
+   is near when ANY of its shown colours is within nearDeltaE of the creator's colour on that axis. */
+function rulings(S) {
+  const out = [];
+  for (const r of DESIGN.rulings || []) {
+    const starter = S.creator.starters.find((s) => s.id === r.starter), body = S.bodies.find((b) => b.body.preset === r.body);
+    if (!starter) throw new Error('cast.cjs: ruling ' + r.id + ' names starter ' + r.starter + ', which the wardrobe does not hold');
+    if (!body) throw new Error('cast.cjs: ruling ' + r.id + ' names body ' + r.body + ', which the creator does not offer');
+    const ref = { outfit: starter.outfit, shirt: starter.shirt, hatCol: body.build.hatCol };
+    for (const key of r.who) {
+      const p = S.people.find((x) => x.key === key); if (!p) throw new Error('cast.cjs: ruling ' + r.id + ' names ' + key + ', who is not in outfits.json');
+      const d = {}; for (const ax of p.after.axes) if (ref[ax]) d[ax] = +COL.rampDistance(S.C, ax, p.after.build[ax], ref[ax]).toFixed(1);
+      out.push({ ruling: r, p, ref, distances: d, near: Object.values(d).some((v) => v <= DESIGN.nearDeltaE) });
+    }
+  }
+  return out;
+}
+
+module.exports = { KIT, DESIGN, GARMENT_AXES, load, pairs, creatorHits, watch, compare, structKey, structureOf, rulings };
