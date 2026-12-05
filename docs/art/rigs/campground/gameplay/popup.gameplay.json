@@ -12,6 +12,7 @@
     "canvas": "canvasT",
     "stripe": "burg"
    },
+   "era": "mid",
    "foot": [
     -3.15,
     4.39,
@@ -36,6 +37,7 @@
       -1.47,
       1.9
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reachM": 3.2,
      "intensity": 0.55,
@@ -63,6 +65,7 @@
     "canvas": "canvasG",
     "stripe": "tealS"
    },
+   "era": "mid",
    "foot": [
     -3.15,
     4.39,
@@ -87,6 +90,7 @@
       -1.47,
       1.9
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reachM": 3.2,
      "intensity": 0.55,

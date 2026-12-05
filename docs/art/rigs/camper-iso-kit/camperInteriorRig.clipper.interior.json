@@ -4,7 +4,7 @@
   "rig": "camperInteriorRig.js",
   "variant": "clipper",
   "derivedFromRigSha256": "134582a6ab8eb48d5a95dc841342c7f2fb9af5b0ae8959fe994f8910a64f64db",
-  "shellRigSha256": "b7a48e2fe0a9755deaf4f1c658a18a089b8254a0223a7c60d5cd53b53e8e7549",
+  "shellRigSha256": "d30f546b7836cfcaacfaa3da310077f72101c8c45538baf8996d394057f5c483",
   "shell_rig": "camperIsoRig.js",
   "shell_sidecar": "docs/art/rigs/gameplay/dwellings/camperIsoRig.clipper.gameplay.json",
   "generatedBy": "CamperInterior.sidecar({variant:\"clipper\"}) via node tools/rig-recipes/camper-interior.mjs (--check fails on drift)",

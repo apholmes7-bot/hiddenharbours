@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: b07fd28de014c3962b1b9ece8d6a1469
+guid: 987e04eb335be8491035073119f6f867
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5114304984875793413
-    second: NmcCamp_siteLights_d0_d3f1d5a8_glow
+      213: -4569165205347100005
+    second: NmcCamp_CamperIso_d6_6bc915c2_glow
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,23 +113,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: NmcCamp_siteLights_d0_d3f1d5a8_glow
+      name: NmcCamp_CamperIso_d6_6bc915c2_glow
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 167
-        height: 59
+        width: 185
+        height: 122
       alignment: 9
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.405405, y: 0.385246}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a475b0a7d0fb0a596c5bf09110206e2f
-      internalID: 7173097649499897004
+      spriteID: e63dc90e5c311837a34e2f2efe54c5b9
+      internalID: 4199835528354554279
       vertices: []
       indices: 
       edges: []
@@ -138,7 +138,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: ae652f4ab976d1160a8aa3a693467bf9
+    spriteID: 474d07ba3d1d502b1dab0532725bd160
     internalID: 0
     vertices: []
     indices: 
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      NmcCamp_siteLights_d0_d3f1d5a8_glow: 7173097649499897004
+      NmcCamp_CamperIso_d6_6bc915c2_glow: 4199835528354554279
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
