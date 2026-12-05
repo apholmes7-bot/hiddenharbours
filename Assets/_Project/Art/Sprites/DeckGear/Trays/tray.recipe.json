@@ -7,7 +7,7 @@
     "key": "fishTray2",
     "global": "FishTray2",
     "source": "docs/art/rigs/deck-loop-kit/Art/trayIsoRig.js",
-    "sha256": "259786ec00d5c7b53e4f37f307ac3e1af68af16617a7c090d2b9b7f1c9517c25",
+    "sha256": "e2821a67302254d3935728a892753f2bb00b8b98782c40215d18dbaa8ca5e352",
     "convention": "Clockwise",
     "prerequisites": [
       {
@@ -62,5 +62,5 @@
     "sheetW": 224,
     "sheetH": 21
   },
-  "sheetSha256": "bf62c810f1b5905a2be0f49947c243fce1e82e2c1735bf84f58a1b57ab446cb8"
+  "sheetSha256": "76269b73c3ee09487e34502825c399aac5fd66b0ba6c2ff883165be58509bfa4"
 }
