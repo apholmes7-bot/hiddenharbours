@@ -26,11 +26,11 @@
    },
    {
     "path": "cmb-resort-kit/cmbResortPieces.js",
-    "sha256Lf": "abee14fce23694571e860ac64a484fdffbfb637a01b4408445e586c9056e7f1b"
+    "sha256Lf": "60b1f7a443655dc5c61e7f0de9f87bccdbd31bec19a359113ec377cdb4f84c1d"
    },
    {
     "path": "cmb-course-kit/cmbCoursePieces.js",
-    "sha256Lf": "1b881854ea2a8cc2c67918a51a0d5b292e799cf86af105fe21b826d659641e93"
+    "sha256Lf": "0412d4c6c3303bcddf18b2f248abb699cd4240ffe24919c8905984ed5c153c0a"
    }
   ],
   "revisions": {
@@ -2009,11 +2009,11 @@
   "CmbCourse_Bench_d4.gameplay.json": "fca1a8dcb6b3ac43b11d1383d9b9c16e69bee58a2e65ec22b7da8a35b7c7d054",
   "CmbCourse_Bench_d6.gameplay.json": "b968e5a8c27d67bd28e4a77aad75e5e603734634ba9f96a6f5bc4ffb6f36f9cc",
   "CmbCourse_CartShed.gameplay.json": "18911ec54088c1edeff5cb35fa03dca99a0d1029eb0a88b71710a571a230c830",
-  "CmbCourse_Clubhouse.gameplay.json": "d8817ee2568ac3ffcd26eb61463d6593b79d3275331fdf32219c1b4a0f48c10d",
-  "CmbCourse_DriveLamp.gameplay.json": "dee1cddf282839d12493e16ff2547e577cfbde847183dec46f05e6f59b1fa9d2",
+  "CmbCourse_Clubhouse.gameplay.json": "16ed8d72776d777209cc06efac981de61a148343ca2bf9fe5f36db567c20a910",
+  "CmbCourse_DriveLamp.gameplay.json": "c4846d9cc3052f66982e683ba49dc5930451402e844424f195e30b561eb6dc17",
   "CmbCourse_Footbridge.gameplay.json": "4e66ba5daad47892005a19cd3fc9aa9ce4c09b795f8183f1aa01b0ea47eaccfc",
   "CmbCourse_Footbridge_cart.gameplay.json": "ebc84205f4fc407f57ea4d097745f3c50fed7d9fdc31199a4cdfd0f7356d6f12",
-  "CmbCourse_GateSign.gameplay.json": "8afacad3285e3f93523352c0664e5f68e982e254d6a96e9c659dd19092ef865e",
+  "CmbCourse_GateSign.gameplay.json": "923889dcbf43e84d3723a6a02c3689d9cd22176c18ac0a38ddd5a45e07f722d5",
   "CmbCourse_GolfCart_d0.gameplay.json": "22a51704e1c0bd73b342bfe63383c6a540553d351f2c723355fffbbbe48737a6",
   "CmbCourse_GolfCart_d2.gameplay.json": "7d683ad9a52caa0e61db68fb7a9e081bc3275e7ef36adfe42df29714ded6a0ff",
   "CmbCourse_GolfCart_d4.gameplay.json": "e3b562abeb86ce6973c7b289dd5e75ecb341c1c8eb1258907121d48ee718fd11",
@@ -2023,11 +2023,11 @@
   "CmbCourse_GreenFlag_2.gameplay.json": "41525ce60839347b443c8ed417c7078773317f29ba3f96fe03fd772415077015",
   "CmbCourse_GreenFlag_3.gameplay.json": "36526f8eafe0a6f0f5149d0c0dc820ddb934ee200221303817c3271373663309",
   "CmbCourse_GreenFlag_4.gameplay.json": "5ed72395a5f37a07bfce0f410d30ad37950cd29dd9a8e77cb05297d5ba21639b",
-  "CmbCourse_HoleSign_1.gameplay.json": "430ab3abc862ceda2bf301aa457df62e62c90a496bf5d8436f3f299c22cf2341",
-  "CmbCourse_HoleSign_2.gameplay.json": "a88e9d11aa99706aa7c746becbb97ea42d87ff2720118905718cdb43726dbf8f",
-  "CmbCourse_HoleSign_3.gameplay.json": "166d72ca345bafe3ff9b92a7411aa2983f80bb621e0d794ca184ac359519f552",
-  "CmbCourse_HoleSign_4.gameplay.json": "b817db7a7c575906826d1fde4a5d4c36be88a258c612a458eba83267a9d47fa0",
-  "CmbCourse_HoleSign_5.gameplay.json": "aa360d72b3933d02a82e9944366106df84d0a6e98f8fdeef8881f22f25f09d7d",
+  "CmbCourse_HoleSign_1.gameplay.json": "9fdfd5e7cb3cfe43f9a4c7c157d50483c18d12012e2e43ab9bee0ab896f34f00",
+  "CmbCourse_HoleSign_2.gameplay.json": "15dd274ad9ef19ca17580ebf4ec89ef16edf982de9d12ccae22a162a38fcc74d",
+  "CmbCourse_HoleSign_3.gameplay.json": "048889ea0444b1eff8732001bcce9c900db496deabc4c6434898d73ee09dfd9f",
+  "CmbCourse_HoleSign_4.gameplay.json": "7607fc7c866b3f8e241d1e83ffdb4b71d0ed93db8770c5d2c327b44abb78a536",
+  "CmbCourse_HoleSign_5.gameplay.json": "f0cf1077f227d615c80da0063672bf02e0d578f9574db6428a9ea7f6c9291a53",
   "CmbCourse_TeeMarkers_d2.gameplay.json": "8b856b67eafd34a49d131b68b6d097c3a00c3404825535d309fe683850e0e9d8",
   "CmbCourse_TeeMarkers_d4.gameplay.json": "6197d03e2c9a8d120499b8c7e3398f9dd00a417cff511259e11a629e12ffb32a"
  }
