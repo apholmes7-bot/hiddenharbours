@@ -223,7 +223,10 @@ The marina's pictures are baked: [`docs/art/rigs/cmb-marina-kit/`](../../art/rig
   the NO WAKE sign, the cradle and the jack stands.
 
 The big pieces follow this page's recommended answers to questions 3, 4, 5 and 7, which the owner confirmed on 2026-12-05.
-The bar float (question 9) is wanted, with its bar and stage, in a later group.
+The bar float (question 9) is wanted, with its bar and stage, in a later group. It is drawn in round 11:
+[`docs/art/rigs/cmb-bar-float-kit/`](../../art/rigs/cmb-bar-float-kit/README.md), the marina kit's venue family set out at the plan's
+10 × 18 m float, the bar across its north end and the stage across its south end facing north, in three parts (deck, bar, stage)
+that meet exactly. Its three rows keep their ids and stay unplaced.
 
 **The owner's rulings of 2026-12-05**, now in the kit:
 - The night pictures carry window glass only. Signs and lamps are lit by the game.
