@@ -1,0 +1,175 @@
+{
+ "schema": "hidden-harbours/cmb-marina-piece@1",
+ "generatedBy": "cmb-marina-kit/bake.cjs, CmbMarinaPieces 1.1 (2026-12-05: Group A, the owner’s rulings: window glass only at night, letters one pixel a pixel, the travel lift and the flagpole redrawn)",
+ "key": "CmbMarina_PostSign",
+ "piece": "postSign",
+ "kind": "cmbPostSign",
+ "name": "A sign on two posts",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.cmb_marina"
+ ],
+ "ids": [
+  "prop.cmb_no_wake_sign"
+ ],
+ "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
+ "sprite": {
+  "file": "CmbMarina_PostSign.png",
+  "w": 46,
+  "h": 58,
+  "pivotPx": [
+   23,
+   57
+  ],
+  "pivotUnity": [
+   0.5,
+   0.017241
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 1.4,
+  "d": 0.2,
+  "h": 2.2,
+  "floor": 0
+ },
+ "bounds": {
+  "e": [
+   -0.7,
+   0.7
+  ],
+  "n": [
+   -0.038,
+   0.1
+  ],
+  "z": [
+   0,
+   2.2
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footprint": [
+  -0.55,
+  0.55,
+  0,
+  0.12
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -0.55,
+     0.02
+    ],
+    [
+     -0.45,
+     0.02
+    ],
+    [
+     -0.45,
+     0.1
+    ],
+    [
+     -0.55,
+     0.1
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     0.45,
+     0.02
+    ],
+    [
+     0.55,
+     0.02
+    ],
+    [
+     0.55,
+     0.1
+    ],
+    [
+     0.45,
+     0.1
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": 0.02,
+  "pivotYOffsetUnits": 0.013,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge, in the piece’s own frame before its facing. A row with its own SortY in the record overrides this."
+ },
+ "stations": [],
+ "options": {
+  "words": "NO WAKE"
+ },
+ "boards": [
+  {
+   "id": "words",
+   "rows": [],
+   "words": "NO WAKE",
+   "waitingFor": null,
+   "lettering": "painted on the board in this sprite",
+   "cornersM": [
+    [
+     -0.7,
+     -0.03,
+     1.45
+    ],
+    [
+     0.7,
+     -0.03,
+     1.45
+    ],
+    [
+     0.7,
+     -0.03,
+     2.15
+    ],
+    [
+     -0.7,
+     -0.03,
+     2.15
+    ]
+   ],
+   "cornersPx": [
+    [
+     0.6,
+     22.073
+    ],
+    [
+     45.4,
+     22.073
+    ],
+    [
+     45.4,
+     4.913
+    ],
+    [
+     0.6,
+     4.913
+    ]
+   ]
+  }
+ ],
+ "era": "contemporary",
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

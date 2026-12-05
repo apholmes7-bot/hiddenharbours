@@ -207,5 +207,71 @@ Owner questions for the next paste, recommendation first:
 1. Keep positive catches with CMB4, as ruled; Phase B should exercise the cast and document its
    no-eligible-species result until those eligibility changes land.
 2. Review the Lawn/Grass course treatment in the first plates before requesting additional paint materials.
-3. Leave the marina, resort and course unnamed until the owner supplies their names to the Art desk.
+3. Leave the marina, resort and course unnamed until the owner supplies their names to the Art desk. (Supplied 2026-12-05:
+   Cumberland Cove Marina, The Cumberland Inn, Cumberland Links.)
    None of these questions blocks Phase A.
+
+## Art step 1: key-scene records (2026-12-04)
+
+Nine key-scene records now hold Cumberland's places as data, every row unplaced: the marina, the marina ashore,
+the resort, the clubhouse, the course, the north beach, the village, the fork and Route 91. The inventory, the
+plan, the map sketch and the owner's questions are in [`cmb-key-scenes/README.md`](cmb-key-scenes/README.md).
+No scene, ground or test gate changed; placement remains a later, named step.
+
+## Art Group A: the marina (2026-12-04)
+
+The marina's two key scenes now have their pictures, baked by [`docs/art/rigs/cmb-marina-kit/`](../art/rigs/cmb-marina-kit/README.md):
+- the water side re-baked from the wharf rig and marina kit;
+- the shore side's three buildings with their signs and night pictures, plus the fuel, yard and dock props.
+
+The records stay unplaced, and no scene, save code or test gate changed. The big pieces follow the step 1 recommendations
+(questions 3, 4, 5 and 7 in [`cmb-key-scenes/README.md`](cmb-key-scenes/README.md)). The bar float waits on question 9.
+
+The owner answered on 2026-12-05. Questions 3, 4, 5 and 7 stand as recommended, and the bar float is wanted in a later group.
+Group A was then re-baked under the settled look rules:
+- the night pictures carry window glass only, and the game lights every lamp and sign;
+- letters are one art pixel a pixel;
+- the travel lift and the flagpole are drawn new, without speckle;
+- no picture has a scattered single pixel.
+
+## Art Group B: the resort (2026-12-05)
+
+The resort's key scene now has its pictures, baked by [`docs/art/rigs/cmb-resort-kit/`](../art/rigs/cmb-resort-kit/README.md):
+- the lodge with its verandah and its dining room and bar front, and three cottage designs on the four lots;
+- the terrace and lawn furniture, the boardwalk in lengths and tiling modules, the steps down to the marina, the path lamps
+  and the gate sign.
+
+Every building has its night picture, glass only. The resort's name board and gate sign read THE CUMBERLAND INN (named 2026-12-05). The record stays
+unplaced, and no scene, save code or test gate changed.
+
+## Art Group C: the course (2026-12-05)
+
+The clubhouse's and the course's key scenes now have their pictures, baked by [`docs/art/rigs/cmb-course-kit/`](../art/rigs/cmb-course-kit/README.md):
+- the clubhouse with its pro shop, porch and deck, and the cart shed;
+- the golf carts at four facings, and the tee, green and bunker pieces;
+- the hole boards, the benches, the drive lamps, the two bridges over the brook, and the club's gate sign.
+
+The rough and the fairway stay ground paint. The clubhouse has its night picture, glass only. The club's name board and
+gate sign read CUMBERLAND LINKS (named 2026-12-05). The records stay unplaced, and no scene, save code or test gate changed.
+
+## Art Group D: the beach and the point (2026-12-05)
+
+The north beach's key scene and the marina point's rock now have their pictures, baked by [`docs/art/rigs/cmb-shore-kit/`](../art/rigs/cmb-shore-kit/README.md):
+- the canteen with its CANTEEN board, and two change huts, all facing the camera;
+- the stairs down the bank, laid on the bank's own profile;
+- the lifeguard chair, umbrellas and towels, the snow fence, and the swimming line;
+- the point's red sandstone ledges, and three runs of its rough bank face.
+
+The north beach's grassed bank stays ground paint. The canteen and the huts have night pictures, glass only. The records
+stay unplaced, and no scene, save code or test gate changed.
+
+## Art Group E: the houses and the lanes (2026-12-05)
+
+The village's, Route 91's and the fork's key scenes now have their pictures, baked by [`docs/art/rigs/cmb-houses-kit/`](../art/rigs/cmb-houses-kit/README.md):
+- seven houses, each different in footprint, colour and roof line, and their garages, all with night pictures;
+- a sedan and a station wagon of the late 1980s in two paints at four facings, also parked at the marina;
+- street lamps, the fork's direction board, the farm gate, mailboxes, picket fence and gate, stone wall and hedgerows;
+- road, lane and drive pieces that tile both ways, with bends, a tee, an end, a lane mouth and the fork's Y.
+
+The roads are not laid along the plan's lines yet. The direction board stays blank. The records stay unplaced, and no
+scene, save code or test gate changed.

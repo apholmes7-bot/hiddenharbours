@@ -1,0 +1,351 @@
+fileFormatVersion: 2
+guid: af94988d946c2653969ff79bab3adeb9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8563975624233429169
+    second: CmbResort_WalkSteps_d0
+  - first:
+      213: 3484243954284927533
+    second: CmbResort_WalkSteps_d1
+  - first:
+      213: 2751022503479880559
+    second: CmbResort_WalkSteps_d2
+  - first:
+      213: 3340597485015313591
+    second: CmbResort_WalkSteps_d3
+  - first:
+      213: 5069967698556348853
+    second: CmbResort_WalkSteps_d4
+  - first:
+      213: 6604950460825203192
+    second: CmbResort_WalkSteps_d5
+  - first:
+      213: -7588037585402538519
+    second: CmbResort_WalkSteps_d6
+  - first:
+      213: 6296055747729946408
+    second: CmbResort_WalkSteps_d7
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: CmbResort_WalkSteps_d0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 38
+        width: 60
+        height: 36
+      alignment: 9
+      pivot: {x: 0.5, y: 0.611111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4aebb26023415670d7c6efc20fd256e
+      internalID: -8563975624233429169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CmbResort_WalkSteps_d1
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 25
+        width: 88
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a70bc8c25290e6a042e9e65d406494fa
+      internalID: 3484243954284927533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CmbResort_WalkSteps_d2
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 18
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35698d09def0a225aa282ef2684324c6
+      internalID: 2751022503479880559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CmbResort_WalkSteps_d3
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 0
+        width: 88
+        height: 74
+      alignment: 9
+      pivot: {x: 0.5, y: 0.554054}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 923c3b50d74ae9edc7d6b38e7a029517
+      internalID: 3340597485015313591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CmbResort_WalkSteps_d4
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 14
+        width: 60
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.566667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0ffa6d6cf1052a8488a009217e61f5e
+      internalID: 5069967698556348853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CmbResort_WalkSteps_d5
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 0
+        width: 88
+        height: 74
+      alignment: 9
+      pivot: {x: 0.5, y: 0.554054}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb99af7b967430bb94ea75db80159396
+      internalID: 6604950460825203192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CmbResort_WalkSteps_d6
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 18
+        width: 66
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f0783715214f7282f4f2f4d05defdc5
+      internalID: -7588037585402538519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CmbResort_WalkSteps_d7
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 25
+        width: 88
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bbb75a6ba38e9356c692dd8532b4770
+      internalID: 6296055747729946408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ff99e713fe1ef56c4ba99e6777381cfa
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      CmbResort_WalkSteps_d0: -8563975624233429169
+      CmbResort_WalkSteps_d1: 3484243954284927533
+      CmbResort_WalkSteps_d2: 2751022503479880559
+      CmbResort_WalkSteps_d3: 3340597485015313591
+      CmbResort_WalkSteps_d4: 5069967698556348853
+      CmbResort_WalkSteps_d5: 6604950460825203192
+      CmbResort_WalkSteps_d6: -7588037585402538519
+      CmbResort_WalkSteps_d7: 6296055747729946408
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

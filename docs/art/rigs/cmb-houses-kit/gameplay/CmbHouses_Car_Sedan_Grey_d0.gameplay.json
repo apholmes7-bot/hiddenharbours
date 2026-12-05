@@ -1,0 +1,107 @@
+{
+ "schema": "hidden-harbours/cmb-houses-piece@1",
+ "generatedBy": "cmb-houses-kit/bake.cjs, CmbHousesPieces 1.0 (2026-12-05: Group E)",
+ "key": "CmbHouses_Car_Sedan_Grey_d0",
+ "piece": "parkedCar",
+ "kind": "cmbCar",
+ "name": "A parked car",
+ "defType": "SetPieceDef",
+ "scenes": [],
+ "ids": [],
+ "kitPiece": true,
+ "reuses": null,
+ "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
+ "sprite": {
+  "file": "CmbHouses_Car_Sedan_Grey_d0.png",
+  "w": 58,
+  "h": 111,
+  "pivotPx": [
+   29,
+   67
+  ],
+  "pivotUnity": [
+   0.5,
+   0.396396
+  ],
+  "ppu": 32,
+  "dir": 0,
+  "glow": null,
+  "rowFacings": [],
+  "drawnAt": "a kit piece: no row places it yet"
+ },
+ "size": {
+  "w": 1.72,
+  "d": 4.65,
+  "h": 1.36,
+  "floor": 0
+ },
+ "bounds": {
+  "e": [
+   -0.88,
+   0.88
+  ],
+  "n": [
+   -2.385,
+   2.385
+  ],
+  "z": [
+   0,
+   1.36
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footprint": [
+  -0.9,
+  0.9,
+  -2.45,
+  2.45
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the car",
+   "pts": [
+    [
+     -0.88,
+     -2.385
+    ],
+    [
+     0.88,
+     -2.385
+    ],
+    [
+     0.88,
+     2.385
+    ],
+    [
+     -0.88,
+     2.385
+    ]
+   ]
+  }
+ ],
+ "decks": [],
+ "sort": {
+  "southEdgeM": -2.385,
+  "pivotYOffsetUnits": -1.533,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge, in the piece’s own frame before its facing. A row with its own SortY in the record overrides this."
+ },
+ "stations": [],
+ "options": {
+  "body": "sedan",
+  "paint": "carS"
+ },
+ "boards": [],
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

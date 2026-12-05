@@ -1,0 +1,1170 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c5d4ebc05de4cf6957872faaf3cb719, type: 3}
+  m_Name: KeyScene_cmb_marina_ashore
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.KeySceneDef
+  Id: keyscene.cmb_marina_ashore
+  DisplayName: 'The marina ashore: the office and chandlery, the washrooms, the boat shed and the hard'
+  RegionId: region.cumberland
+  Source: 'Assets/_Project/Data/Terrain/CumberlandGround/plan.json, sha256 26e65c680ea99c24dab713eb3654bd85820077a4787988b0d8473deb1bab3db1; Assets/_Project/Data/Terrain/CumberlandGround/CumberlandSeabed_HeightTex_plan.png, sha256 649a864b7b55a6449f66a91db9194aaafbd4a883a5e1b9dd6f65181e9dd06718; written by docs/design/cmb-key-scenes/tools/cmb_key_scenes.py'
+  Placed: 0
+  Pieces:
+  - Id: structure.cmb_marina_office
+    Kind: building
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: marinaOffice
+    State: 
+    At: {x: 196, y: -112}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -116.5
+    Layer: raised
+    Walk: solid
+    Collider: 'the footprint [[189, -116.5], [203, -116.5], [203, -107.5], [189, -107.5]]'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the marina office: the harbourmaster''s office, showers and a chandlery"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[14, 9]'
+    - Key: cmb.source
+      Value: '"lot.cmb_marina_office (plan.json lots)"'
+    - Key: cmb.holds
+      Value: '"the office, a chandlery counter, washrooms and showers (the plan)"'
+    - Key: cmb.kitchen
+      Value: '"staff microwave counter"'
+    - Key: cmb.bathroom
+      Value: '"toilets and showers"'
+    - Key: cmb.windows
+      Value: '"marine: no cross frames"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina_ashore"'
+  - Id: prop.cmb_marina_name_board
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: signBoard
+    State: 
+    At: {x: 196, y: -116.7}
+    Z: 6.6
+    StandsOn: mount
+    MountHost: structure.cmb_marina_office
+    MountAnchor: 'the front fascia, over the door'
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: 'none: on the wall'
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the marina’s name board with two gooseneck lamps"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.lettering
+      Value: '"CUMBERLAND COVE MARINA"'
+    - Key: cmb.lamps
+      Value: '"two goosenecks over the board, lit dusk to dawn"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina_ashore"'
+  - Id: prop.cmb_office_sign
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: signBoard
+    State: 
+    At: {x: 192, y: -116.7}
+    Z: 5.7
+    StandsOn: mount
+    MountHost: structure.cmb_marina_office
+    MountAnchor: beside the door
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: 'none: on the wall'
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a sign board with two gooseneck lamps"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.lettering
+      Value: '"OFFICE"'
+    - Key: cmb.lamps
+      Value: '"two goosenecks over the board, lit dusk to dawn"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina_ashore"'
+  - Id: prop.cmb_chandlery_sign
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: signBoard
+    State: 
+    At: {x: 200.5, y: -116.7}
+    Z: 5.7
+    StandsOn: mount
+    MountHost: structure.cmb_marina_office
+    MountAnchor: over the shop window
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: 'none: on the wall'
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a sign board with two gooseneck lamps"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.lettering
+      Value: '"CHANDLERY"'
+    - Key: cmb.lamps
+      Value: '"two goosenecks over the board, lit dusk to dawn"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina_ashore"'
+  - Id: structure.cmb_marina_washrooms
+    Kind: building
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: washroomBlock
+    State: 
+    At: {x: 185.8, y: -120.5}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -123
+    Layer: raised
+    Walk: solid
+    Collider: 'the footprint [[182.8, -123], [188.8, -123], [188.8, -118], [182.8, -118]]'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the washrooms and showers: a small block of its own by the jetty’s root"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[6, 5]'
+    - Key: cmb.question
+      Value: '"Q5"'
+    - Key: cmb.bathroom
+      Value: '"men’s and women’s washrooms with showers"'
+    - Key: cmb.windows
+      Value: '"high frosted lights, no cross frames"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina_ashore"'
+  - Id: prop.cmb_washrooms_sign
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: signBoard
+    State: 
+    At: {x: 185.8, y: -123.1}
+    Z: 5.6
+    StandsOn: mount
+    MountHost: structure.cmb_marina_washrooms
+    MountAnchor: its south face
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: 'none: on the wall'
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a sign board with two gooseneck lamps"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.lettering
+      Value: '"WASHROOMS  SHOWERS"'
+    - Key: cmb.lamps
+      Value: '"two goosenecks over the board, lit dusk to dawn"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina_ashore"'
+  - Id: structure.cmb_marina_shed
+    Kind: building
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: boatShed
+    State: 
+    At: {x: 248, y: -112}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -119
+    Layer: raised
+    Walk: solid
+    Collider: 'the footprint [[236, -119], [260, -119], [260, -105], [236, -105]]'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the marina shed: a boat shed and workshop, its doors to the apron"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[24, 14]'
+    - Key: cmb.source
+      Value: '"lot.cmb_marina_shed (plan.json lots)"'
+    - Key: cmb.holds
+      Value: '"a boat shed and workshop, its big doors to the apron"'
+    - Key: cmb.windows
+      Value: '"a clerestory of marine lights, no cross frames"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina_ashore"'
+  - Id: prop.cmb_shed_sign
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: signBoard
+    State: 
+    At: {x: 248, y: -119.1}
+    Z: 9.6
+    StandsOn: mount
+    MountHost: structure.cmb_marina_shed
+    MountAnchor: over the big doors
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: 'none: on the wall'
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a sign board with two gooseneck lamps"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.lettering
+      Value: '"BOAT SHED"'
+    - Key: cmb.lamps
+      Value: '"two goosenecks over the board, lit dusk to dawn"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina_ashore"'
+  - Id: prop.cmb_boat_cradle_1
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: boatCradle
+    State: 
+    At: {x: 266, y: -114}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a steel boat cradle for a hull of 8 to 11 m"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[2.6, 7, 1.6]'
+    - Key: cmb.source
+      Value: '"yard.cmb_marina_hard (plan.json marina.ashore)"'
+    - Key: cmb.reuse
+      Value: '"candidates: Shipyard/Iso cradle, NineMileCreek/Shore boatCradle (look-rule check owed)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina_ashore"'
+  - Id: prop.cmb_boat_cradle_2
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: boatCradle
+    State: 
+    At: {x: 272, y: -114}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a steel boat cradle for a hull of 8 to 11 m"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[2.6, 7, 1.6]'
+    - Key: cmb.source
+      Value: '"yard.cmb_marina_hard (plan.json marina.ashore)"'
+    - Key: cmb.reuse
+      Value: '"candidates: Shipyard/Iso cradle, NineMileCreek/Shore boatCradle (look-rule check owed)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina_ashore"'
+  - Id: prop.cmb_boat_cradle_3
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: boatCradle
+    State: 
+    At: {x: 278, y: -114}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a steel boat cradle for a hull of 8 to 11 m"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[2.6, 7, 1.6]'
+    - Key: cmb.source
+      Value: '"yard.cmb_marina_hard (plan.json marina.ashore)"'
+    - Key: cmb.reuse
+      Value: '"candidates: Shipyard/Iso cradle, NineMileCreek/Shore boatCradle (look-rule check owed)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina_ashore"'
+  - Id: prop.cmb_jack_stands_1
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: jackStands
+    State: 
+    At: {x: 282.5, y: -109}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a set of four jack stands and keel blocks"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[2.2, 5, 1.2]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina_ashore"'
+  - Id: prop.cmb_jack_stands_2
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: jackStands
+    State: 
+    At: {x: 282.5, y: -118}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a set of four jack stands and keel blocks"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[2.2, 5, 1.2]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina_ashore"'
+  - Id: prop.cmb_travel_lift
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: travelLift
+    State: 
+    At: {x: 273, y: -121}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - travel_lift
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a travel lift over a lift well cut in the bulkhead"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[7, 9, 9]'
+    - Key: cmb.question
+      Value: '"Q7"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina_ashore"'
+  - Id: boat.cmb_hauled_1
+    Kind: boat
+    Owner: boats lane
+    Kit: NineMileCreek Yard hulls on the hard (Art/Sprites/NineMileCreek/Yard hardA/B/C)
+    Piece: hullOnStands
+    State: 
+    At: {x: 266, y: -114}
+    Z: 5
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a hull hauled out on its cradle"'
+    - Key: cmb.artGroup
+      Value: '"other"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.reuse
+      Value: '"Art/Sprites/NineMileCreek/Yard hardA, hardB, hardC"'
+    - Key: cmb.question
+      Value: '"Q7"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina_ashore"'
+  - Id: boat.cmb_hauled_2
+    Kind: boat
+    Owner: boats lane
+    Kit: NineMileCreek Yard hulls on the hard (Art/Sprites/NineMileCreek/Yard hardA/B/C)
+    Piece: hullOnStands
+    State: 
+    At: {x: 272, y: -114}
+    Z: 5
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a hull hauled out on its cradle"'
+    - Key: cmb.artGroup
+      Value: '"other"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.reuse
+      Value: '"Art/Sprites/NineMileCreek/Yard hardA, hardB, hardC"'
+    - Key: cmb.question
+      Value: '"Q7"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina_ashore"'
+  - Id: boat.cmb_hauled_3
+    Kind: boat
+    Owner: boats lane
+    Kit: NineMileCreek Yard hulls on the hard (Art/Sprites/NineMileCreek/Yard hardA/B/C)
+    Piece: hullOnStands
+    State: 
+    At: {x: 278, y: -114}
+    Z: 5
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a hull hauled out on its cradle"'
+    - Key: cmb.artGroup
+      Value: '"other"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.reuse
+      Value: '"Art/Sprites/NineMileCreek/Yard hardA, hardB, hardC"'
+    - Key: cmb.question
+      Value: '"Q7"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina_ashore"'
+  - Id: prop.cmb_car_park_lamp_1
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: marinaLamp
+    State: 
+    At: {x: 206.5, y: -114}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a car park lamp, the marina’s post"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.3, 0.3, 4.5]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina_ashore"'
+  - Id: prop.cmb_car_park_lamp_2
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: marinaLamp
+    State: 
+    At: {x: 232.5, y: -114}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a car park lamp, the marina’s post"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.3, 0.3, 4.5]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina_ashore"'
+  - Id: vehicle.cmb_marina_car_1
+    Kind: vehicle
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
+    Piece: parkedCar
+    State: 
+    At: {x: 210, y: -110}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 0
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a parked car, late 1980s"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.question
+      Value: '"Q12"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina_ashore"'
+  - Id: vehicle.cmb_marina_car_2
+    Kind: vehicle
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
+    Piece: parkedCar
+    State: 
+    At: {x: 216, y: -110}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 0
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a parked car, late 1980s"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.question
+      Value: '"Q12"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina_ashore"'
+  - Id: vehicle.cmb_marina_car_3
+    Kind: vehicle
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
+    Piece: parkedCar
+    State: 
+    At: {x: 222, y: -118}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a parked car, late 1980s"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.question
+      Value: '"Q12"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina_ashore"'
+  - Id: vehicle.cmb_marina_car_4
+    Kind: vehicle
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
+    Piece: parkedCar
+    State: 
+    At: {x: 228, y: -118}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a parked car, late 1980s"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.question
+      Value: '"Q12"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina_ashore"'
+  - Id: prop.cmb_picnic_table_1
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: picnicTable
+    State: 
+    At: {x: 240, y: -123}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a picnic table on the promenade"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.reuse
+      Value: '"Art/Sprites/NineMileCreek/FuelStop/SetPiece_picnic.png or Wharf/Decor picnicTable"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina_ashore"'
+  - Id: prop.cmb_picnic_table_2
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: picnicTable
+    State: 
+    At: {x: 256, y: -123}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a picnic table on the promenade"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.reuse
+      Value: '"Art/Sprites/NineMileCreek/FuelStop/SetPiece_picnic.png or Wharf/Decor picnicTable"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina_ashore"'
+  - Id: prop.cmb_bench_1
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: bench
+    State: 
+    At: {x: 195, y: -124.2}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a bench facing the basin"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.reuse
+      Value: '"Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_bench.png"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina_ashore"'
+  - Id: prop.cmb_bench_2
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: bench
+    State: 
+    At: {x: 213, y: -124.2}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a bench facing the basin"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.reuse
+      Value: '"Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_bench.png"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina_ashore"'
+  - Id: prop.cmb_flagpole
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: flagpole
+    State: 
+    At: {x: 204, y: -118}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a flagpole by the office"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina_ashore"'
+  - Id: prop.cmb_bin_screen
+    Kind: setPiece
+    Owner: CMB3
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: binScreen
+    State: 
+    At: {x: 204.5, y: -106}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the bin screen: general, recycling, a bottle bank"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo waste station (marinaRig.js)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina_ashore"'
+  - Id: prop.cmb_waste_oil_tank
+    Kind: setPiece
+    Owner: CMB3
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: oilTank
+    State: 
+    At: {x: 285, y: -107.5}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the bunded waste-oil tank on the hard"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo waste station (marinaRig.js)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina_ashore"'
+  Lights:
+  - PieceId: prop.cmb_marina_name_board
+    Preset: gooseneck
+    Pool: 1
+    ReachMetres: 3
+    At: {x: 0, y: -0.3, z: 0.4}
+    Colour: '#ffcf86'
+    Intensity: 0.6
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_office_sign
+    Preset: gooseneck
+    Pool: 1
+    ReachMetres: 3
+    At: {x: 0, y: -0.3, z: 0.4}
+    Colour: '#ffcf86'
+    Intensity: 0.6
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_chandlery_sign
+    Preset: gooseneck
+    Pool: 1
+    ReachMetres: 3
+    At: {x: 0, y: -0.3, z: 0.4}
+    Colour: '#ffcf86'
+    Intensity: 0.6
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_washrooms_sign
+    Preset: gooseneck
+    Pool: 1
+    ReachMetres: 3
+    At: {x: 0, y: -0.3, z: 0.4}
+    Colour: '#ffcf86'
+    Intensity: 0.6
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_shed_sign
+    Preset: gooseneck
+    Pool: 1
+    ReachMetres: 3
+    At: {x: 0, y: -0.3, z: 0.4}
+    Colour: '#ffcf86'
+    Intensity: 0.6
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_car_park_lamp_1
+    Preset: 
+    Pool: 1
+    ReachMetres: 9
+    At: {x: 0, y: 0, z: 4.3}
+    Colour: '#ffcf86'
+    Intensity: 0.9
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_car_park_lamp_2
+    Preset: 
+    Pool: 1
+    ReachMetres: 9
+    At: {x: 0, y: 0, z: 4.3}
+    Colour: '#ffcf86'
+    Intensity: 0.9
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  RetiredIds: []
+  PlacementIds: []

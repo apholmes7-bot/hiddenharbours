@@ -1,0 +1,129 @@
+{
+ "schema": "hidden-harbours/cmb-course-piece@1",
+ "generatedBy": "cmb-course-kit/bake.cjs, CmbCoursePieces 1.0 (2026-12-05: Group C)",
+ "key": "CmbCourse_Bench_d2",
+ "piece": "bench",
+ "kind": "cmbBench",
+ "name": "A course bench",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.cmb_clubhouse",
+  "keyscene.cmb_course"
+ ],
+ "ids": [
+  "prop.cmb_tee_bench_1",
+  "prop.cmb_pond_bench_2"
+ ],
+ "reuses": null,
+ "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
+ "sprite": {
+  "file": "CmbCourse_Bench_d2.png",
+  "w": 20,
+  "h": 55,
+  "pivotPx": [
+   10,
+   38
+  ],
+  "pivotUnity": [
+   0.5,
+   0.309091
+  ],
+  "ppu": 32,
+  "dir": 2,
+  "glow": null,
+  "rowFacings": [
+   2
+  ],
+  "drawnAt": "the rows’ own facing"
+ },
+ "size": {
+  "w": 1.6,
+  "d": 0.6,
+  "h": 0.85,
+  "floor": 0
+ },
+ "bounds": {
+  "e": [
+   -0.8,
+   0.8
+  ],
+  "n": [
+   -0.28,
+   0.294
+  ],
+  "z": [
+   0,
+   0.85
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footprint": [
+  -0.8,
+  0.8,
+  -0.28,
+  0.28
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "a course bench",
+   "pts": [
+    [
+     -0.8,
+     -0.28
+    ],
+    [
+     0.8,
+     -0.28
+    ],
+    [
+     0.8,
+     0.28
+    ],
+    [
+     -0.8,
+     0.28
+    ]
+   ]
+  }
+ ],
+ "decks": [],
+ "sort": {
+  "southEdgeM": -0.28,
+  "pivotYOffsetUnits": -0.18,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge, in the piece’s own frame before its facing. A row with its own SortY in the record overrides this."
+ },
+ "stations": [
+  {
+   "id": "seat",
+   "verb": "sit",
+   "at": [
+    0,
+    -0.06,
+    0.48
+   ],
+   "stand": [
+    0,
+    -0.7
+   ],
+   "px": [
+    8.08,
+    26.234
+   ]
+  }
+ ],
+ "options": {},
+ "boards": [],
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}
