@@ -332,6 +332,12 @@ no wall around them, standing in the air beside the shed in several cells, two o
 runs across the eight cells). Rule 9 leaves them unlit; they are listed per cell in `glow.manifest.json` (`unframedLeftUnlit`). The fix belongs in the shipyard
 kit, which this kit may not edit.
 
+The same sheet was not re-baked by main's flat-tone pass (that pass re-baked the wharf sheds here, and the other shipyard's
+sheets under `Shipyard/Iso`), so it still has its old scattered rust dots. The shipyard rig itself now draws flat by
+default, so the bake renders this sheet `{ flat: false }`, as committed, unless its record names `bake.flat`. The glass
+and the silhouette do not depend on it. If the sheet is re-baked flat without the record saying so, the registration
+check stops the bake. The loose glass is still there after that pass: its geometry did not change.
+
 ## Open pull requests whose night pictures need this pass
 
 Not changed here, and nothing is pushed to their branches: each waits for its own session to update, and then needs one

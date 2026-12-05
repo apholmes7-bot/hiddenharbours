@@ -92,8 +92,13 @@ function renderCell(b, c) {
     const day = WB.relight(fr, CPL.skyOf(opts), { outline: !!opts.outline }), n = WB.relight(fr, NIGHT, { emit: () => 1, lights: [] }), dark = WB.relight(fr, NIGHT, { emit: () => 0, lights: [] });
     return { w: fr.W, h: fr.H, ox: fr.x0, oy: fr.y0, day, night: n, dark, originPx: [fr.C.ox, fr.C.oy], glow: WG.glowOf(b.name, { w: fr.W, h: fr.H, rgba: n, frame: fr }, { lights: b.lights, era: b.era }) }; }
   if (b.route === 'shipyard') { const T = json(SY_TODAY), W = ctx.WharfRig2, Y = ctx.NmcShipyard, p = Y.parts[b.key];
-    const fr = W.frame(p.modelKey, { dir: c.dir, ppu: Y.PPU, season: 'summer', stage: 'weathered', tide: 0 }), day = W.view(fr, 'lit', WS.at(T.bake.sky), { outline: !!T.bake.outline });
-    const n = W.view(fr, 'lit', NIGHT, {}), MI = fr.mdl.MI, gi = Array.isArray(MI) ? MI.indexOf(b.glass) : MI[b.glass], N = fr.w * fr.h, mask = new Uint8Array(N), keys = new Int32Array(N).fill(-1);
+    // flat tones: main's shipyard rig now draws flat by default, but the yard sheets on main were baked before that ruling and
+    // their record names no flat option; the re-render draws them as committed (bake.flat, else the old picture). The glass
+    // and its frame do not depend on it (the cleanup never moves the silhouette), and the registration check below catches a
+    // sheet re-baked flat without the record saying so.
+    const flat = T.bake.flat != null ? !!T.bake.flat : false;
+    const fr = W.frame(p.modelKey, { dir: c.dir, ppu: Y.PPU, season: 'summer', stage: 'weathered', tide: 0, flat }), day = W.view(fr, 'lit', WS.at(T.bake.sky), { outline: !!T.bake.outline, flat });
+    const n = W.view(fr, 'lit', NIGHT, { flat }), MI = fr.mdl.MI, gi = Array.isArray(MI) ? MI.indexOf(b.glass) : MI[b.glass], N = fr.w * fr.h, mask = new Uint8Array(N), keys = new Int32Array(N).fill(-1);
     // glass the day picture shows (the frame holds parts the kit's view leaves out); glass facing up (a roof light) is dim glass
     for (let i = 0; i < N; i++) if (fr.gb.a[i] && day[i * 4 + 3] && fr.gb.mi[i] === gi) { mask[i] = fr.gb.nz[i] > ROOF_NZ ? 2 : 1; keys[i] = fr.gb.fid[i]; }
     const out = { w: fr.w, h: fr.h, ox: 0, oy: 0, day, night: n, dark: n, originPx: null, glow: WG.fromMask(b.name, fr.w, fr.h, mask, keys, { rgba: day }) }; W.clearCache(); return out; }
