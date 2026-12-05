@@ -10,7 +10,7 @@
    },
    {
     "path": "nmc-set-pieces-kit/lib/coastalPass.js",
-    "sha256Lf": "041b0bc32040c10a1bafc57da1d3f19e76047285c2b802861cff67caca5b166d"
+    "sha256Lf": "bc6066038cfe002900f2a813dee4592a3ade32f8a13c5eeeb0f27132b53584da"
    },
    {
     "path": "plaza-stores/nmcStores.js",
@@ -2882,102 +2882,102 @@
   "CmbHouses_Car_Sedan_Grey_d0.png": {
    "w": 58,
    "h": 111,
-   "sha256": "2f3de4a0a28847b326e287c4115ff400d64e5341a57852d8d7570ae1aa5b6c2e"
+   "sha256": "5ce748730382da4e91c6a553bd69687b9a123cd60814b1d234cc6d4e40971899"
   },
   "CmbHouses_Car_Sedan_Grey_d2.png": {
    "w": 154,
    "h": 68,
-   "sha256": "90eb613f14c77c6b558360ed66555b53c16fae6a334bb952a38cd5d6a0f2cd40"
+   "sha256": "8abf1577c47e7fcc42a0ee79ee612a7efc0fd9c92805a912ad487aeafa1efb53"
   },
   "CmbHouses_Car_Sedan_Grey_d4.png": {
    "w": 58,
    "h": 114,
-   "sha256": "f0f1670856bec95e8044c032a1f389d3f8329ea61083e0a8ec81893f9a748ba0"
+   "sha256": "e9a66614fa41189a0e2dfcf3793ccd0cb2db1fd0b0f4a898519572d6c9e4792c"
   },
   "CmbHouses_Car_Sedan_Grey_d6.png": {
    "w": 154,
    "h": 68,
-   "sha256": "b299e80dfb3f033bebdefc90b89547fe75493eaea1c2ff2748a51063f60c92ae"
+   "sha256": "139f6bbe90e8ad4b151f53fdf4000fbb76c1cad7f8b100474e78a74fcfc9426d"
   },
   "CmbHouses_Car_Sedan_Red_d0.png": {
    "w": 58,
    "h": 111,
-   "sha256": "4a0a35a182ebd738acd7bece290c08b9bb3576f76a75b612d1d2e52d78ff3ed3"
+   "sha256": "74935f06cd04c0cd82e6aa28176c457855412f23bf92694e62880e587f271315"
   },
   "CmbHouses_Car_Sedan_Red_d2.png": {
    "w": 154,
    "h": 68,
-   "sha256": "85074eadad26873008c2623228307a0b4e94aa532da74de748db78db8bcd8ec5"
+   "sha256": "9cb2e185a8b2e99d069e604d8cbd9418ed31983126a8e4d61df46da03c20579d"
   },
   "CmbHouses_Car_Sedan_Red_d4.png": {
    "w": 58,
    "h": 114,
-   "sha256": "d1530c6f2306aaecd6a0de719a9dc62957a75466f117c795fa37c0c5d2c42604"
+   "sha256": "9c3144bc8d30948463c0875f9e0d51b65d91355cf17e2295cfcdcd01e50afdaa"
   },
   "CmbHouses_Car_Sedan_Red_d6.png": {
    "w": 154,
    "h": 68,
-   "sha256": "aebb25b10039387e7172049dafb217567d2dc377b7743cb92e848065e95899b6"
+   "sha256": "f36110aafc512c4ec83ceabcdd006a22a58866646b1c98bee74e5de1665249aa"
   },
   "CmbHouses_Car_Wagon_Blue_d0.png": {
    "w": 58,
    "h": 113,
-   "sha256": "87bbf1a74410247b70c397e802838c40647235ccd904182373c72ad83058a71a"
+   "sha256": "ff0a0ae1475168ffd45558bce4bda9b56959bc498a45ea2fe92bcffdcd75ed22"
   },
   "CmbHouses_Car_Wagon_Blue_d2.png": {
    "w": 158,
    "h": 68,
-   "sha256": "207a0ffd4068b6e72131a10eddd5cb884f021c3f23b87e95d5162733735e32a2"
+   "sha256": "4d3dab247620c127061420748198f1ac06b0f5aa3fa702d8e817b509e9d59a91"
   },
   "CmbHouses_Car_Wagon_Blue_d4.png": {
    "w": 58,
    "h": 126,
-   "sha256": "72c9ba7ec91b3a9708a7bb97ad1dbd4297d7e32ce2b2d99680675fe9ad1c8b84"
+   "sha256": "fac0fc8ac64e2c6562fbf79bbe5b7604fa53d48cfe0c27d65c1707fe3ecffd47"
   },
   "CmbHouses_Car_Wagon_Blue_d6.png": {
    "w": 158,
    "h": 68,
-   "sha256": "be55960f719bd3f8b99ca29145b7e6871dbcef1538d2b49ee36476b839eac621"
+   "sha256": "d9c71e44d2076e8ca58ce08bc9737f7cb46ebd365169ad489dbb37b6400c3eae"
   },
   "CmbHouses_Car_Wagon_White_d0.png": {
    "w": 58,
    "h": 113,
-   "sha256": "f8bac3f7873de1dd88e465b90b32163c048853a99c5778f9d36de52da07f3eac"
+   "sha256": "9556edbc39a137d32e75875f06670791b4434538284b9f32e7c68a3865f92887"
   },
   "CmbHouses_Car_Wagon_White_d2.png": {
    "w": 158,
    "h": 68,
-   "sha256": "c3dc25deca1541c0e43179de47362dcb34ab9cd46cf160bb901234a3789432ca"
+   "sha256": "85f5a77986c0745786e359d66da65ef605417dc4fae75e56db21812d93063c5c"
   },
   "CmbHouses_Car_Wagon_White_d4.png": {
    "w": 58,
    "h": 126,
-   "sha256": "3599491edc195dbb598ce2279c94008964f51740e48e40652b6aecf2c00143dc"
+   "sha256": "05aff9a9f5c7dec90c1dd9b9733f590c07584c1f2f2564f2ab07cd02777974af"
   },
   "CmbHouses_Car_Wagon_White_d6.png": {
    "w": 158,
    "h": 68,
-   "sha256": "5027dfac625c940a664c3e69879ac7b975314bdc8e3eb6c3a26c1eb522b8bad7"
+   "sha256": "15079423bce534c05ca385ed64509591470278db754e4a72ef7eecb773b004e9"
   },
   "CmbHouses_FarmGate_Open_d4.png": {
    "w": 120,
    "h": 102,
-   "sha256": "dcf0e63878f9ecf82353708f8824add3f4817df7ff4184dc4158093ba3e9295b"
+   "sha256": "ff632432237f7e46ade0a4327b0dc5547b06234278b9ea26b0a9e0168f3c203f"
   },
   "CmbHouses_FarmGate_Open_d6.png": {
    "w": 108,
    "h": 115,
-   "sha256": "b9828d69c4b97107f2e8c623dfdc4298eed5fa64f4190a042be05cbe897fd18c"
+   "sha256": "3ff4c13ec4e5670b497eda25d6515e0971a593cd4ff8c443ea7056a2e71e4b0b"
   },
   "CmbHouses_FarmGate_Shut_d4.png": {
    "w": 120,
    "h": 43,
-   "sha256": "f61020897238a26bf1150be70057f1bc092c77cb190c5563162d2e49f777fa4e"
+   "sha256": "1eb67a8aed6b7ddd2547ebc1307080a7774394977fa7291948b6216b32c4c287"
   },
   "CmbHouses_FarmGate_Shut_d6.png": {
    "w": 8,
    "h": 115,
-   "sha256": "8845bf3ef389be4cac49bb98c07dfa488b7d722ca27d9877ffd9809c83344090"
+   "sha256": "a19e321ac7ce099c920af92943f87ace1b525b03dcefbc422a58701014662e4d"
   },
   "CmbHouses_ForkSign.png": {
    "w": 62,
@@ -2987,7 +2987,7 @@
   "CmbHouses_Garage_1.png": {
    "w": 186,
    "h": 262,
-   "sha256": "3780ae4351653ccd32dcbc2476ea4b72441719f5e5599c937c2776da501393c8"
+   "sha256": "27a133661c35dd9be183a5e2819c03ac265e466e59717372aebb200820db5560"
   },
   "CmbHouses_Garage_1_glow.png": {
    "w": 186,
@@ -2997,7 +2997,7 @@
   "CmbHouses_Garage_2.png": {
    "w": 186,
    "h": 262,
-   "sha256": "375d58467f8fe8d663867a8e76f5628da7535de03ef1b619f59eba66652e003b"
+   "sha256": "40381db2ef582ab80a3d31fece2e60887103768b7bbcb4c2f213f7ff44d79bcf"
   },
   "CmbHouses_Garage_2_glow.png": {
    "w": 186,
@@ -3007,7 +3007,7 @@
   "CmbHouses_Garage_3.png": {
    "w": 186,
    "h": 262,
-   "sha256": "f4e1c473323f293a681bbfe3ac8f81b852e203b10ac53a4822ba4d9cfc052182"
+   "sha256": "89f80ca75de204d0aa396afdc7f02ac2b2da710d428f6da6eea1894e9cc6639e"
   },
   "CmbHouses_Garage_3_glow.png": {
    "w": 186,
@@ -3017,7 +3017,7 @@
   "CmbHouses_Garage_4.png": {
    "w": 186,
    "h": 262,
-   "sha256": "7a4d2281691f9b6eb84325c59b17da6c5e04b5914af46a710743e62ca261bfbe"
+   "sha256": "a1ac06fbd163af5338cacda982c57006ae1caa9cbf82c681982363aaef99498b"
   },
   "CmbHouses_Garage_4_glow.png": {
    "w": 186,
@@ -3027,7 +3027,7 @@
   "CmbHouses_Garage_5.png": {
    "w": 186,
    "h": 262,
-   "sha256": "c1fc470eb935d8ed02ff28510c0d5ded04bd3342fc39c1ebdf8e4a147e946c2f"
+   "sha256": "1eecfe62f4ae39055bffe27626781ec2d3937f25660410d92593e668b804f7b6"
   },
   "CmbHouses_Garage_5_glow.png": {
    "w": 186,
@@ -3037,7 +3037,7 @@
   "CmbHouses_Garage_6.png": {
    "w": 250,
    "h": 178,
-   "sha256": "38207d88f81496d48f8a2ca9334e56695e98a2e08ca7a78f51410cd41c1c7394"
+   "sha256": "7eebb2f0200c3f7deafb92c1cc258c61977dab992ccbf07dd0799a8353e9bd78"
   },
   "CmbHouses_Garage_6_glow.png": {
    "w": 250,
@@ -3047,7 +3047,7 @@
   "CmbHouses_Garage_7.png": {
    "w": 250,
    "h": 178,
-   "sha256": "2f540475d1668fbe2b8c122a65c80905745404ed80c8c0914c8e5d073df6f542"
+   "sha256": "80d8fa79a5d2f937171dd50cfcd88b23a3c7ac3a10915864bb5edb2b106cf5a6"
   },
   "CmbHouses_Garage_7_glow.png": {
    "w": 250,
@@ -3057,62 +3057,62 @@
   "CmbHouses_Hedgerow_End_d2.png": {
    "w": 66,
    "h": 171,
-   "sha256": "5532a8916656308e42845a8e2b38900d5af716cc201f4d0b209c597f672da7c2"
+   "sha256": "6f14dacaa92b943d5c0123aac96a4e1f038213d77567d74dc6f5da291fb98456"
   },
   "CmbHouses_Hedgerow_End_d4.png": {
    "w": 194,
    "h": 87,
-   "sha256": "a7097d24163a94296a2e63c5b7a73c8e028b8124efacaee1e5c48cd613187845"
+   "sha256": "6136e9d7fbc862f521d568bfa92cf180ec8a45c84ea2969cde17b7853ef43c17"
   },
   "CmbHouses_Hedgerow_Run_d2.png": {
    "w": 66,
    "h": 166,
-   "sha256": "b508bf6c464eed7da52f49e668dc995566f9f8d742d4ad216379ea453d1e8652"
+   "sha256": "7e2a2f5925d87aa7ab57d82ca470f93541d68c91cb5fad60a2cf4aa9796e1009"
   },
   "CmbHouses_Hedgerow_Run_d4.png": {
    "w": 194,
    "h": 87,
-   "sha256": "d9faa44472b161b6c9b1e5e41168dcebd93dabd6bdafa303740cc1aacd129495"
+   "sha256": "9b17d47693efa17d5891754351873162fb71e9cc01d559548b3bab14ecdcb35b"
   },
   "CmbHouses_Hedgerow_W1_1.png": {
    "w": 122,
    "h": 338,
-   "sha256": "35a593b692ebed49358631c68db525aea78c676eb3dd6f52bdd4d01751152c08"
+   "sha256": "1c203b6c9fd9b3dc8d43870e20bd79463a367f3431c311684498ed9c4b5dbc7d"
   },
   "CmbHouses_Hedgerow_W1_2.png": {
    "w": 142,
    "h": 465,
-   "sha256": "fa80b00a754cd9f4a523d06f324be62ea36074de26279f311b5274b59408f040"
+   "sha256": "c64934a08bcb8aa3a1e8b4d3af47a43078f15dfcb311eac3c724771b745a15e9"
   },
   "CmbHouses_Hedgerow_W1_3.png": {
    "w": 150,
    "h": 461,
-   "sha256": "26aa9b79e25a20deee48be2ad13143d5341eb4bca17983ce5aaa5b7c88cb49cc"
+   "sha256": "322820d9e0740fb30a93facdaa6d2aee3c5069038346e4d897656f359aafa5e4"
   },
   "CmbHouses_Hedgerow_W1_4.png": {
    "w": 120,
    "h": 365,
-   "sha256": "20bd7989159683fec93f2ea8725d122fd27ab237182e6eeddd9c57d8c00548b0"
+   "sha256": "041344af12e9dda3fe8fe04fc8f477d7096df1a59739613f1049041a748d2a92"
   },
   "CmbHouses_Hedgerow_W2_1.png": {
    "w": 92,
    "h": 247,
-   "sha256": "9d54aa74c8cbb99d080959c1ad7b277bbf65801a3ef9d7d0ff3d6d7b08132d05"
+   "sha256": "426f8470f2be1baa94078d73904755844220d3dd9878dadc1c89c0dd53b738e6"
   },
   "CmbHouses_Hedgerow_W2_2.png": {
    "w": 108,
    "h": 460,
-   "sha256": "73a3fe3f6e5d64d415d11abe024ff6fdcb27beac978f65867584f6ecc6f81dfb"
+   "sha256": "767cd90c32b536be714ffc0b783f87ed3732170ce5a67ce378dcfdd574026a06"
   },
   "CmbHouses_Hedgerow_W2_3.png": {
    "w": 74,
    "h": 162,
-   "sha256": "02e3ad012d5de677667af3e5d83b5bdd0356ff622a8efdf981d55dcf182ddc51"
+   "sha256": "8b747c650a9e97f020001029da3ebc19e04c985caa7b9252e975648760c32a9a"
   },
   "CmbHouses_House_1.png": {
    "w": 362,
    "h": 402,
-   "sha256": "dd1c08d7be769ae507070294ab9c903b7bc7ce44330dc7da15d84a694204173b"
+   "sha256": "e61b6aa3b5f1e2849e292de59dd104693257d0386863d5d8a45a8b2fd2c83218"
   },
   "CmbHouses_House_1_glow.png": {
    "w": 362,
@@ -3122,7 +3122,7 @@
   "CmbHouses_House_2.png": {
    "w": 435,
    "h": 378,
-   "sha256": "7ef23014c46f3851f4d7d14fbe590ad419f4e3572f5ed05bdee0fd43e1e2aa48"
+   "sha256": "55580465f47c81e7ee34f61f6722da9896e07be4e115c64318288b5e124ab877"
   },
   "CmbHouses_House_2_glow.png": {
    "w": 435,
@@ -3132,7 +3132,7 @@
   "CmbHouses_House_3.png": {
    "w": 466,
    "h": 317,
-   "sha256": "48f513aa3c873066a059d9928aa61d70f7e79c2bc9c163bc9bc4318a6079a7b2"
+   "sha256": "9a1ea55175c6fd64ce50d6534ba13e718b0bbd7a89d68d58abe3431c04f6fd35"
   },
   "CmbHouses_House_3_glow.png": {
    "w": 466,
@@ -3142,7 +3142,7 @@
   "CmbHouses_House_4.png": {
    "w": 356,
    "h": 420,
-   "sha256": "aad6710b5b3b9c47f406ff09b09d3636df2644d4a334116b2d70810e4744b3e1"
+   "sha256": "7e2f37792e8dccff613d3d93c5ccb9e10734a818a5a32d07e2cda7a1be796dea"
   },
   "CmbHouses_House_4_glow.png": {
    "w": 356,
@@ -3152,7 +3152,7 @@
   "CmbHouses_House_5.png": {
    "w": 380,
    "h": 387,
-   "sha256": "1e3de950e6898ad4d83c2cab48dd06b9534ea4937b0cfe0f0b4446ff1be209c7"
+   "sha256": "a06538d759b65b75ed5c364f4a30930acb650f0f02160cde647ad5f8f46e6a02"
   },
   "CmbHouses_House_5_glow.png": {
    "w": 380,
@@ -3162,7 +3162,7 @@
   "CmbHouses_House_6.png": {
    "w": 427,
    "h": 356,
-   "sha256": "be9e59314c958a4c67ec352d136fb5cd65939360423b5ad384390a3a294a169b"
+   "sha256": "7b12df8b4eb21e0a0e80cb6de34bda751f25d07d11711318bc843288443f8c65"
   },
   "CmbHouses_House_6_glow.png": {
    "w": 427,
@@ -3172,7 +3172,7 @@
   "CmbHouses_House_7.png": {
    "w": 435,
    "h": 404,
-   "sha256": "cbd58a0679820d90d1a46bfefdda020f134a4e0ab912ea748e294474bcd6a3c8"
+   "sha256": "439b5acaeaecd0724ea1e875ed3cfe4d8d5e4e58b52f9df2c2ce82a08b9d52e5"
   },
   "CmbHouses_House_7_glow.png": {
    "w": 435,
@@ -3182,12 +3182,12 @@
   "CmbHouses_Mailbox_d0.png": {
    "w": 10,
    "h": 41,
-   "sha256": "8585d14bb78ff34ccfd0e208cf59c9e9bce9d8beccfeaeed13391922f1b8bcef"
+   "sha256": "443c057e287b33605c588fbf0332cb4f4a344d70c8ce82817034d548a71e97d5"
   },
   "CmbHouses_Mailbox_d2.png": {
    "w": 18,
    "h": 36,
-   "sha256": "2784b8840f5cb7b29072be956a22a8308334b030005eeb0698a94f1f457342a8"
+   "sha256": "a4f3fddb35d07e6d41a6d73f6ac5e34db4dda26e35ae884da9f42d00012c6f84"
   },
   "CmbHouses_Mailbox_d4.png": {
    "w": 10,
@@ -3197,32 +3197,32 @@
   "CmbHouses_Mailbox_d6.png": {
    "w": 18,
    "h": 40,
-   "sha256": "070d3afd59beba37bc548d974aab2e8f161556a5438e80a58db645c097080254"
+   "sha256": "3be1156c422a0a7b32590a721ac5f060ebda477c46e9ebdded45cf71411c590f"
   },
   "CmbHouses_PicketFence_d0.png": {
    "w": 198,
    "h": 31,
-   "sha256": "48f9a6a2e530dc9868a3643fa2675117c6d6a36013851676e1ab1823ef255d8a"
+   "sha256": "e5d9077a8310512349380c935bc33f8dc13e73e7a8f7eb5cfd27aa19c2a40c9b"
   },
   "CmbHouses_PicketFence_d2.png": {
    "w": 6,
    "h": 155,
-   "sha256": "e46d97fa2ab9ce104dd5ad47594e864c7a6d25a423966ecede204d94d46f7835"
+   "sha256": "9c072f9a77fd909fa83c8a03fd72b21af1ae4233efe8cac984b81ccecaf90605"
   },
   "CmbHouses_PicketFence_d4.png": {
    "w": 198,
    "h": 32,
-   "sha256": "44b9aa32bec842920e2c13949a2773c8dc83fb9ffef96c08c735061464ac71c7"
+   "sha256": "47569fdf2bd1ac687801564eff8274f40bb160113a34dcb7658939b25ea33bdb"
   },
   "CmbHouses_PicketGate_d2.png": {
    "w": 9,
    "h": 93,
-   "sha256": "587c8a3ee3fd61a7f0b85cbd198847c4a23badff46d0bec072ee7ac8b073168c"
+   "sha256": "d27e8d7410fcdc3898a9eca0b0b1f6020dc69b117bbca6e97a27d51216044cca"
   },
   "CmbHouses_PicketGate_d4.png": {
    "w": 102,
    "h": 32,
-   "sha256": "c8c5545f44f49e57201e714050741e560d2465c2792cab9dc1b3d7e4335ab998"
+   "sha256": "c2dff4be25fe33434af98bf59f5d72907eec2e71a4811ed6bf5f22127f4c3f9d"
   },
   "CmbHouses_Road_Asphalt_Bend_d0.png": {
    "w": 226,
@@ -3442,17 +3442,17 @@
   "CmbHouses_StoneWall_d0.png": {
    "w": 194,
    "h": 39,
-   "sha256": "a46197cf5fc8a7de22b2b26968085ec27140ab426219dd607160ca56791cc111"
+   "sha256": "0547a0e44606d58e01997d812692709552ebe824a23386b8c567cd72dba75d00"
   },
   "CmbHouses_StoneWall_d2.png": {
    "w": 16,
    "h": 154,
-   "sha256": "1cb8ac196193c205e7ba3783e3687af98b61ae76f1d7ab170d57c2f5ea504093"
+   "sha256": "72c6fda2bb6b4478f07c2718479ff34676f8479a97b104ec8d523710bf945de7"
   },
   "CmbHouses_StoneWall_d4.png": {
    "w": 194,
    "h": 39,
-   "sha256": "754b13866ec80812d5356c65d15d13c05538260c22e1465672a6b9c8fda4b238"
+   "sha256": "986e355506aeb72d20fcb249ee0f7399b6f51ceed3852d5628889630e4d9c71e"
   },
   "CmbHouses_StreetLamp_d0.png": {
    "w": 14,
@@ -3462,17 +3462,17 @@
   "CmbHouses_StreetLamp_d2.png": {
    "w": 80,
    "h": 189,
-   "sha256": "eab59c3c1862175c477aa22f186fb60007caa6baf143baf1fb4c6e36b34c355c"
+   "sha256": "3961ccf123174be338334873183be0fe13e43701385cd7af67580250ea8a5f2e"
   },
   "CmbHouses_StreetLamp_d4.png": {
    "w": 14,
    "h": 189,
-   "sha256": "81bdd322c49e9e8a5195c68734bb58604bd14971947acb895d6ce92a43d481ba"
+   "sha256": "1f6429f1cb1b83b3214c0f57efcf00e310142bf651babd0c1932364a8ee2f4a0"
   },
   "CmbHouses_StreetLamp_d6.png": {
    "w": 80,
    "h": 189,
-   "sha256": "433f033e47f73b784b4a845440204feaf7074aa6e6bfe7337d267c5f3fe0fd5b"
+   "sha256": "eeb5645019b1a1ea095270f6964f892711fa82c2dd42a3291bbbf5740d1aac47"
   }
  },
  "sidecars": {
