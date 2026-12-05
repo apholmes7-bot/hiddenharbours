@@ -109,12 +109,12 @@
 
   // ---- sizes, feet and households (metres about the ground point, square to the grid) ---------------------------------------------
   const KINDS = {
-    pointHouse: { label: 'The point house', size: [10, 8, 7.5], foot: [-5, 5, -4, 4], building: true,
+    pointHouse: { label: 'The point house', size: [10, 8, 7.5], foot: [-5, 5, -4, 4], building: true, era: 'rustic',   // an older storey-and-a-half (round 7)
       residence: { windows: 5, kitchen: true, bathroom: true, note: 'For sale (home.rice_point_point_house) and empty until bought: the game shows its night picture once someone lives there.',
         rooms: 'the front hall and stair in the centre bay; the parlour to the west; the kitchen to the east at the back, its door to the lane (north) and its window over the ledges; the bathroom off the kitchen (a small window on the east side); three bedrooms in the half storey, one under the centre gable' } },
     dayMark: { label: 'The day beacon on the point (port hand)', size: [1.5, 1.55, 4.96], foot: [-0.35, 0.35, -0.35, 0.35] },
     poolRim: { label: 'Rockweed and barnacles round a ledge pool', foot: null, walk: 'none', layer: 'ground' },
   };
   for (const k in KINDS) NS.KINDS[k] = { label: KINDS[k].label, foot: KINDS[k].foot || [0, 0, 0, 0] };
-  root.RptPoint = { revision: '1.0 (Rice Point group E, 12-05)', kinds: Object.keys(KINDS), KINDS, RIM };
+  root.RptPoint = { revision: '1.1 (Rice Point group E, 12-05: rustic era)', kinds: Object.keys(KINDS), KINDS, RIM };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

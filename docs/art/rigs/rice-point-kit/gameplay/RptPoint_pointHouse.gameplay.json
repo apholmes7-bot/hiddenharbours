@@ -1,6 +1,6 @@
 {
  "schema": "hidden-harbours/rpt-piece@1",
- "generatedBy": "rice-point-kit/bake.cjs, RptPoint 1.0 (Rice Point group E, 12-05)",
+ "generatedBy": "rice-point-kit/bake.cjs, RptPoint 1.1 (Rice Point group E, 12-05: rustic era)",
  "key": "RptPoint_pointHouse",
  "piece": "pointHouse",
  "kit": "RptPoint (rice-point-kit)",
@@ -115,6 +115,7 @@
    263.02
   ]
  },
+ "era": "rustic",
  "sign": null,
  "options": {},
  "light": {
