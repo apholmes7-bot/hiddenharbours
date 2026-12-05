@@ -101,7 +101,7 @@ function record(scene, plan, F, G, srcLine) {
   put('  m_Script: {fileID: 11500000, guid: ' + SCRIPT_GUID + ', type: 3}'); put('  m_Name: ' + name); put('  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.KeySceneDef');
   put('  Id: ' + scene.id); put('  DisplayName: ' + scalar(scene.name)); put('  RegionId: ' + REGION); put('  Source: ' + scalar(srcLine + ', scene ' + scene.id)); put('  Placed: 0'); put('  Pieces:');
   for (const row of scene.rows) { const xy = place(row, F), g = G.z(xy[0], xy[1]), stands = row.standsOn || 'ground';
-    const z = stands === 'deck' ? deckAt(row, F, g) : stands === 'mount' ? row.anchorZ : stands === 'water' ? 0 : g;
+    const z = stands === 'deck' ? deckAt(row, F, g) : stands === 'mount' ? row.anchorZ : stands === 'water' ? 0 : row.z != null ? row.z : g;   // a ground row may give its own height (a pool's rim round water cut below its point)
     if (z == null || !isFinite(z)) throw new Error(row.id + ': no height (a mount row needs anchorZ)');
     const opts = Object.assign({}, row.options || {}); if (row.uv) opts['rpt.uv'] = row.uv; if (row.size) opts['rpt.sizeM'] = row.size; if (row.note) opts['rpt.note'] = row.note;
     if (row.ref) opts['rpt.reference'] = row.ref; opts['rpt.group'] = row.group; opts['rpt.groundZ'] = r3(g);

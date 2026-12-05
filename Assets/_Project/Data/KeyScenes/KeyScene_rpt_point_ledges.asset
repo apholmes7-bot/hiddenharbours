@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: keyscene.rpt_point_ledges
   DisplayName: the point at spring low
   RegionId: region.rice_point
-  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 29723 bytes, sha256 6f2f4d29be9187767e1028a6be58aa239473ab8d568f7a12f3892577a485887e, scene keyscene.rpt_point_ledges
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 33378 bytes, sha256 688b6ca18fd4afa1516878f4b719aff3c2a41c265215563c55091fadf0315c16, scene keyscene.rpt_point_ledges
   Placed: 0
   Pieces:
   - Id: structure.rpt_point_house
@@ -50,6 +50,218 @@ MonoBehaviour:
       Value: E
     - Key: rpt.groundZ
       Value: 4.9
+  - Id: aid.rpt_point_day_mark
+    Kind: navMark
+    Owner: 
+    Kit: RptPoint (rice-point-kit)
+    Piece: dayMark
+    State: 
+    At: {x: -179, y: -81}
+    Z: 4.412
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.sizeM
+      Value: '[1.5,1.55,5]'
+    - Key: rpt.note
+      Value: 'a port-hand day beacon on the bank top at the point''s tip: a green square board with a white border on a creosoted post, to the south, the approach by the gut (red right returning); no light, no number'
+    - Key: rpt.group
+      Value: E
+    - Key: rpt.groundZ
+      Value: 4.412
+  - Id: prop.rpt_pool_rim_1
+    Kind: setPiece
+    Owner: 
+    Kit: RptPoint (rice-point-kit)
+    Piece: poolRim
+    State: 
+    At: {x: -122.97, y: -140.53}
+    Z: -0.531
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: '{"below":-0.531,"note":"the pool''s rim, bared below it (ground plan, water.pools)"}'
+    Words: []
+    Options:
+    - Key: pool
+      Value: pool.rpt_ledge_1
+    - Key: outline
+      Value: '[[-2.53,0.73],[-2.03,1.33],[-0.83,1.43],[0.37,1.23],[1.47,0.73],[2.07,0.03],[2.37,-0.67],[2.07,-1.37],[0.97,-1.57],[-0.33,-1.17],[-1.33,-0.67],[-2.23,0.03]]'
+    - Key: rpt.sizeM
+      Value: '[6.2,3.8,0.01]'
+    - Key: rpt.note
+      Value: 'rockweed and barnacles round the pool on ledge 1 (its water is the ground''s still texture): flat on the ledge at the rim''s height'
+    - Key: rpt.group
+      Value: E
+    - Key: rpt.groundZ
+      Value: -0.93
+  - Id: prop.rpt_pool_rim_2
+    Kind: setPiece
+    Owner: 
+    Kit: RptPoint (rice-point-kit)
+    Piece: poolRim
+    State: 
+    At: {x: -108.76, y: -141.69}
+    Z: -0.596
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: '{"below":-0.596,"note":"the pool''s rim, bared below it (ground plan, water.pools)"}'
+    Words: []
+    Options:
+    - Key: pool
+      Value: pool.rpt_ledge_2
+    - Key: outline
+      Value: '[[-2.04,-0.81],[-1.94,-0.21],[-1.14,0.39],[-0.34,0.79],[0.56,1.19],[1.56,1.19],[1.96,0.79],[1.76,0.19],[1.26,-0.41],[0.36,-0.91],[-0.54,-1.11],[-1.44,-1.11]]'
+    - Key: rpt.sizeM
+      Value: '[5.1,3.7,0.01]'
+    - Key: rpt.note
+      Value: 'rockweed and barnacles round the pool on ledge 2 (its water is the ground''s still texture): flat on the ledge at the rim''s height'
+    - Key: rpt.group
+      Value: E
+    - Key: rpt.groundZ
+      Value: -0.926
+  - Id: prop.rpt_pool_rim_3
+    Kind: setPiece
+    Owner: 
+    Kit: RptPoint (rice-point-kit)
+    Piece: poolRim
+    State: 
+    At: {x: -142.18, y: -133.04}
+    Z: -0.567
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: '{"below":-0.567,"note":"the pool''s rim, bared below it (ground plan, water.pools)"}'
+    Words: []
+    Options:
+    - Key: pool
+      Value: pool.rpt_ledge_3
+    - Key: outline
+      Value: '[[-1.62,1.54],[-0.92,1.64],[-0.12,1.54],[0.78,0.94],[1.58,0.04],[1.98,-0.96],[1.78,-1.66],[0.98,-1.76],[0.08,-1.36],[-0.82,-0.86],[-1.72,0.04],[-2.12,1.04]]'
+    - Key: rpt.sizeM
+      Value: '[5.2,5,0.01]'
+    - Key: rpt.note
+      Value: 'rockweed and barnacles round the pool on ledge 3 (its water is the ground''s still texture): flat on the ledge at the rim''s height'
+    - Key: rpt.group
+      Value: E
+    - Key: rpt.groundZ
+      Value: -0.957
+  - Id: prop.rpt_pool_rim_4
+    Kind: setPiece
+    Owner: 
+    Kit: RptPoint (rice-point-kit)
+    Piece: poolRim
+    State: 
+    At: {x: -161.42, y: -119.73}
+    Z: -0.62
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: '{"below":-0.62,"note":"the pool''s rim, bared below it (ground plan, water.pools)"}'
+    Words: []
+    Options:
+    - Key: pool
+      Value: pool.rpt_ledge_4
+    - Key: outline
+      Value: '[[-1.68,1.23],[-1.18,1.53],[-0.28,1.43],[0.72,0.93],[1.52,0.13],[1.72,-0.67],[1.52,-1.17],[1.12,-1.47],[0.32,-1.57],[-0.68,-0.97],[-1.38,-0.17],[-1.68,0.53]]'
+    - Key: rpt.sizeM
+      Value: '[4.9,4.1,0.01]'
+    - Key: rpt.note
+      Value: 'rockweed and barnacles round the pool on ledge 4 (its water is the ground''s still texture): flat on the ledge at the rim''s height'
+    - Key: rpt.group
+      Value: E
+    - Key: rpt.groundZ
+      Value: -0.969
+  - Id: prop.rpt_pool_rim_5
+    Kind: setPiece
+    Owner: 
+    Kit: RptPoint (rice-point-kit)
+    Piece: poolRim
+    State: 
+    At: {x: -179.59, y: -109.15}
+    Z: -0.61
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: '{"below":-0.61,"note":"the pool''s rim, bared below it (ground plan, water.pools)"}'
+    Words: []
+    Options:
+    - Key: pool
+      Value: pool.rpt_ledge_5
+    - Key: outline
+      Value: '[[-1.51,0.65],[-1.21,0.95],[-0.51,1.05],[0.39,0.85],[1.19,0.35],[1.69,-0.25],[1.59,-0.75],[1.09,-0.95],[0.49,-0.95],[-0.41,-0.85],[-1.31,-0.35],[-1.61,0.25]]'
+    - Key: rpt.sizeM
+      Value: '[4.3,3.6,0.01]'
+    - Key: rpt.note
+      Value: 'rockweed and barnacles round the pool on ledge 5 (its water is the ground''s still texture): flat on the ledge at the rim''s height'
+    - Key: rpt.group
+      Value: E
+    - Key: rpt.groundZ
+      Value: -0.948
   - Id: prop.rpt_point_house_clothesline
     Kind: setPiece
     Owner: 

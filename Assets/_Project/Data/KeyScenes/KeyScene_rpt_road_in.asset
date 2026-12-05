@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: keyscene.rpt_road_in
   DisplayName: the road in
   RegionId: region.rice_point
-  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 29723 bytes, sha256 6f2f4d29be9187767e1028a6be58aa239473ab8d568f7a12f3892577a485887e, scene keyscene.rpt_road_in
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 33378 bytes, sha256 688b6ca18fd4afa1516878f4b719aff3c2a41c265215563c55091fadf0315c16, scene keyscene.rpt_road_in
   Placed: 0
   Pieces:
   - Id: structure.rpt_strand_house

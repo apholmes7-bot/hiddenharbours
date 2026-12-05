@@ -1,0 +1,130 @@
+{
+ "schema": "hidden-harbours/rpt-piece@1",
+ "generatedBy": "rice-point-kit/bake.cjs, RptPoint 1.0 (Rice Point group E, 12-05)",
+ "key": "RptPoint_poolRim_2",
+ "piece": "poolRim",
+ "kit": "RptPoint (rice-point-kit)",
+ "name": "Rockweed and barnacles round a ledge pool",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.rpt_point_ledges"
+ ],
+ "ids": [
+  "prop.rpt_pool_rim_2"
+ ],
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece stands square to the grid: the camera sees its roof and its south front.",
+ "sprite": {
+  "file": "RptPoint_poolRim_2.png",
+  "w": 165,
+  "h": 78,
+  "pivotPx": [
+   82,
+   41
+  ],
+  "pivotUnity": [
+   0.49697,
+   0.474359
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "turnDeg": 0,
+  "night": null
+ },
+ "sizeM": {
+  "e": 5.1,
+  "n": 3.73,
+  "h": 0.002
+ },
+ "bounds": {
+  "e": [
+   -2.529,
+   2.571
+  ],
+  "n": [
+   -1.786,
+   1.944
+  ],
+  "z": [
+   0.008,
+   0.01
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footM": null,
+ "layer": "ground",
+ "walk": "none",
+ "mount": "ground",
+ "colliders": [],
+ "sort": {
+  "southEdgeM": -1.786,
+  "pivotYOffsetUnits": -1.148,
+  "southBoundary": [],
+  "note": "YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. The piece is square to the grid, so one sort line holds along its whole front. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "anchors": {},
+ "stations": [],
+ "door": null,
+ "sign": null,
+ "options": {
+  "pool": "pool.rpt_ledge_2",
+  "outline": [
+   [
+    -2.04,
+    -0.81
+   ],
+   [
+    -1.94,
+    -0.21
+   ],
+   [
+    -1.14,
+    0.39
+   ],
+   [
+    -0.34,
+    0.79
+   ],
+   [
+    0.56,
+    1.19
+   ],
+   [
+    1.56,
+    1.19
+   ],
+   [
+    1.96,
+    0.79
+   ],
+   [
+    1.76,
+    0.19
+   ],
+   [
+    1.26,
+    -0.41
+   ],
+   [
+    0.36,
+    -0.91
+   ],
+   [
+    -0.54,
+    -1.11
+   ],
+   [
+    -1.44,
+    -1.11
+   ]
+  ]
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "residence": null
+}
