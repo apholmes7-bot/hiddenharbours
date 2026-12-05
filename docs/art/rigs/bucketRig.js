@@ -218,8 +218,28 @@
     const m=Math.hypot(nx,ny,nz)||1; return [nx/m,ny/m,nz/m];
   }
   function shadeOf(n,se,ce){ return n[0]*LN[0] + (n[1]*se+n[2]*ce)*LN[1] + (-n[1]*ce+n[2]*se)*LN[2]; }
+  // FLAT STEPPED TONES (owner ruling 2026-12-05: no dots of any kind, no dark outlines on props). Every
+  // face lands on its NEARER ramp step (the ordered dither never fires), a face pixel that differs from
+  // all eight neighbours takes the tone its four neighbours share most, and the near-black keyline
+  // becomes a ring one ramp step darker than the surface it borders, so the silhouette, the cell and
+  // every crop keep their size. The procedural bail is a line and is left as drawn. {flat:false}
+  // renders exactly as before.
+  const FLAT_TONES = { on:true, despecklePasses:2, rimStep:1 };
+  function _flatRing(out, col, isBail){
+    const N4=[[0,-1],[0,1],[-1,0],[1,0]], N8=[[-1,-1],[1,-1],[-1,1],[1,1]], ring=[];
+    for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const i=y*W+x; if(out[i]) continue;
+      for(const [dx,dy] of N4){ const nx=x+dx, ny=y+dy; if(nx<0||nx>=W||ny<0||ny>=H) continue; const j=ny*W+nx;
+        if(col[j]&&out[j]){ const e=RINDEX[out[j]]; ring.push([i, e ? e.r[Math.max(0,e.i-FLAT_TONES.rimStep)] : out[j]]); break; } } }
+    for(const [i,c] of ring) out[i]=c;
+    for(let pass=0; pass<FLAT_TONES.despecklePasses; pass++){ let changed=0;
+      for(let y=1;y<H-1;y++) for(let x=1;x<W-1;x++){ const i=y*W+x, c=out[i]; if(!c||isBail[i]) continue;
+        const js=N4.map(([dx,dy])=>(y+dy)*W+(x+dx)); if(js.some(j=>!out[j]||out[j]===c)) continue;
+        if(N8.some(([dx,dy])=>out[(y+dy)*W+(x+dx)]===c)) continue;   // a stepped line, not a dot
+        let best=js[0], bn=0; for(const j of js){ let n=0; for(const k of js) if(out[k]===out[j]) n++; if(n>bn){ bn=n; best=j; } }
+        out[i]=out[best]; changed++; }
+      if(!changed) break; } }
   function _paint(faces, o, bail, bailRamp){
-    const B=camBasis(o);
+    const B=camBasis(o), ft=!!(o.flat!=null ? o.flat : FLAT_TONES.on), isBail=new Uint8Array(W*H);
     const zbuf=new Float32Array(W*H).fill(Infinity);
     const col=new Array(W*H).fill(null);
     const dep=new Float32Array(W*H);
@@ -248,14 +268,14 @@
           if(deff<zbuf[i]){
             zbuf[i]=deff; dep[i]=d;
             let base=Math.floor(fidx);
-            let idx=base+((fidx-base)>BAYER[x&3][y&3]?1:0)+M.off;
+            let idx=ft ? Math.round(fidx)+M.off : base+((fidx-base)>BAYER[x&3][y&3]?1:0)+M.off;
             col[i]=M.ramp[Math.max(0,Math.min(M.ramp.length-1,idx))];
           }
         }
       }
     }
     if(bail){   // procedural bail plot — unbroken at any swing angle
-      const plot=(x,y,c,d)=>{ if(x<0||x>=W||y<0||y>=H||!c) return; const i=y*W+x; if(d-0.03<zbuf[i]){ zbuf[i]=d-0.03; dep[i]=d; col[i]=c; } };
+      const plot=(x,y,c,d)=>{ if(x<0||x>=W||y<0||y>=H||!c) return; const i=y*W+x; if(d-0.03<zbuf[i]){ zbuf[i]=d-0.03; dep[i]=d; col[i]=c; isBail[i]=1; } };
       let px0=null, py0=null;
       for(let i=0;i<bail.length;i++){
         const u=i/(bail.length-1);
@@ -284,6 +304,7 @@
         }
       }
     }
+    if(ft){ _flatRing(out, col, isBail); return out; }
     for(let y=0;y<H;y++) for(let x=0;x<W;x++){   // external keyline
       const i=y*W+x; if(out[i]) continue;
       let touch=false;
