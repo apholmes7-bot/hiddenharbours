@@ -69,8 +69,7 @@ namespace HiddenHarbours.Fishing
 
         /// <summary>The region he is in. Before any region reports (EditMode, a bare scene) the bed's own
         /// region stands in, the fallback <see cref="GameServices.CurrentRegionId"/> asks consumers to use.</summary>
-        public string ActiveRegionId => string.IsNullOrEmpty(GameServices.CurrentRegionId)
-            ? (_bed != null ? _bed.RegionId : null) : GameServices.CurrentRegionId;
+        public string ActiveRegionId => ShoreCatchHandOver.ActiveRegionOr(_bed != null ? _bed.RegionId : null);
 
         /// <summary>A world position in the bed's own (region) frame: the host's local space.</summary>
         public Vector2 ToBedFrame(Vector2 world)
@@ -113,7 +112,8 @@ namespace HiddenHarbours.Fishing
             // Picking is steady work, not a heave: the gate's settings decide whether it can ever refuse.
             if (!EffortGate.TryBegin(EffortClass.Moderate)) return preview;
 
-            PickingBedCheck result = session.TryPick(ActiveRegionId, at, now, ResolveHands(), licences);
+            PickingBedCheck result = session.TryPick(ActiveRegionId, at, now,
+                HandsOrBucket(ShoreCatchHandOver.CarriedHold()), licences);
             // A release without a licence already said its own line (UnlicensedCatch.ReleaseAndSay).
             if (result.Kept)
                 Debug.Log($"[PickingBed] {_bed.Id}: picked one; {result.Remaining} left.");
@@ -123,13 +123,12 @@ namespace HiddenHarbours.Fishing
             return result;
         }
 
-        /// <summary>His hands if they are published; otherwise the bucket he carries, as the clam dig does.</summary>
-        private static ICatchHands ResolveHands()
+        /// <summary>His hands if they are published; otherwise the bucket he carries, as the clam dig does.
+        /// Both reads go through <see cref="ShoreCatchHandOver"/>, the one path the clam dig shares.</summary>
+        private static ICatchHands HandsOrBucket(IHold carriedBucket)
         {
-            ICatchHands hands = GameServices.CatchHands;
-            if (hands != null) return hands;
-            IHold bucket = GameServices.PlayerHold;
-            return bucket != null ? new HoldCatchHands(bucket) : null;
+            if (ShoreCatchHandOver.TryGetCatchHands(out ICatchHands hands)) return hands;
+            return carriedBucket != null ? new HoldCatchHands(carriedBucket) : null;
         }
 
         /// <summary>Is a hand free for a catch? No published hands reads true (the bucket fallback decides).</summary>
@@ -197,7 +196,8 @@ namespace HiddenHarbours.Fishing
             get
             {
                 if (_bed == null || !string.Equals(ActiveRegionId, _bed.RegionId, System.StringComparison.Ordinal)) return false;
-                if (!IsUncoveredNow() || !HasHandForCatch(GameServices.Hands)) return false;
+                ShoreCatchHandOver.TryGetCarrier(out ICarrier carrier);
+                if (!IsUncoveredNow() || !HasHandForCatch(carrier)) return false;
                 PickingBedSession session = Session;
                 return session != null && session.RemainingAt(NowSeconds()) > 0;
             }
