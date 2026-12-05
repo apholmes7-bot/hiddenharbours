@@ -64,13 +64,13 @@ Seven scenes. Where the ground package already named a scene, its id and box are
 
 | # | id | name | box (x0, x1, y0, y1) | rows | what it shows | groups |
 |---|----|------|----------------------|------|---------------|--------|
-| 1 | `keyscene.rpt_wharf` | the trawler wharf | -100, -36, -134, -72 | 31 | the head and approach, the day trawler at the face, the ice house and chute, the gear store, bollards, ladders, lamps, crane, totes, fuel pump | A, ref |
+| 1 | `keyscene.rpt_wharf` | the trawler wharf | -100, -36, -134, -72 | 35 | the head and approach, the day trawler at the face, the ice house and chute, the gear store, bollards, ladders, lamps, crane, totes, fuel pump | A, ref |
 | 2 | `keyscene.rpt_harbour_works` | the harbour works | -142, -88, -100, -50 | 12 | the harbour office (the old store reopened), the net loft and net yard, the weigh shed | A, ref |
 | 3 | `keyscene.rpt_fish_landing` | the fish landing | -128, -86, -96, -52 | 10 | the truck dock, the dually backed to it, the forklift, pallets, the time clock booth | B, ref |
 | 4 | `keyscene.rpt_beached_trawler` | the beached trawler | -150, -95, -140, -108 | 12 | the wreck (already placed by its Def) and what has come off it: plate, warp, a lifebuoy, rope, floats | C, ref, owned |
 | 5 | `keyscene.rpt_cove_marsh` | the cove head | -60, 30, -60, 15 | 13 | the salt marsh: cordgrass low, salt hay on the platform, black rush on the upper edge, cattail by the brook | ref |
 | 6 | `keyscene.rpt_road_in` | the road in | -100, 310, -70, 50 | 14 | the five houses along Route 91 with mailboxes and yards | D, ref |
-| 7 | `keyscene.rpt_point_ledges` | the point at spring low | -215, -95, -165, -60 | 11 | the point house, the bench on the bank top, the ledges bared | E, ref |
+| 7 | `keyscene.rpt_point_ledges` | the point at spring low | -215, -95, -165, -60 | 17 | the point house, the day beacon at the tip, the bench on the bank top, the ledges bared with weed round their pools | E, ref |
 
 Package scenes not carried as records: `keyscene.rpt_strand_crossing` (the strand house is in "the
 road in"), `keyscene.rpt_gut` (water and the trawler's run, not art pieces) and
@@ -97,7 +97,9 @@ records. Rules it enforces (each one stops the run):
 
 Heights are read, never typed: a ground row's Z comes off the height raster at its place; a deck row's
 off the wharf deck (+3.4 on the head, the approach ramping from the yard's +4.0); a mount row's from
-the anchor height in the plan. Every record is written with `Placed: 0`, `PlacementIds: []`,
+the anchor height in the plan. The one exception is a pool's rim (group E): its row stands at the
+middle of a pool cut below the rim, so it gives the rim height the ground plan measured (`z`), and
+`rpt.groundZ` still records the raster's height there. Every record is written with `Placed: 0`, `PlacementIds: []`,
 `HasFoot: 0`, `HasSortY: 0`: the foot, sort line, collider and placement come with each group's bake
 manifest and the named placement step. Each row also carries `rpt.uv` (its wharf-frame place),
 `rpt.sizeM`, `rpt.note`, `rpt.reference` (where an existing piece is), `rpt.group` and
@@ -166,7 +168,9 @@ NMC shore kit does it.
 | D | brookHouse | `structure.rpt_brook_house` | 7 x 10 x 7.5 | storey-and-a-half, grey shingles, its gable end and door to the south |
 | D | marshCottage | `structure.rpt_marsh_cottage` | 8 x 6 x 6 | fisherman's cottage, red ochre shingles, a dormer over the door |
 | D | wharfHouse | `structure.rpt_wharf_house` | 7 x 8 x 8.5 | two storeys, pale yellow clapboard, its gable end and door to the south; boarded up today, with its lived-in picture kept for stage 2 (the bunkhouse) |
-| E | pointHouse | `structure.rpt_point_house` | 10 x 8 x 7.5 | a residence with a kitchen and a bathroom |
+| E | pointHouse | `structure.rpt_point_house` | 10 x 8 x 7.5 | storey-and-a-half, white clapboard, red trim, a centre gable over the door; a residence with a kitchen and a bathroom; for sale, empty until bought |
+| E | dayMark | `aid.rpt_point_day_mark` | 1.5 x 1.55 x 5 | a port-hand day beacon at the point's tip: a green square board with a white border on a braced post |
+| E | poolRim | `prop.rpt_pool_rim_1` to `_5` | 4.3 to 6.2 m across, flat | rockweed and barnacles round each ledge pool, drawn to its outline; shown while the tide is below its rim |
 
 The look rules hold for every piece: no outlines, 32 px a metre at scale 1, flat stepped tones,
 three-quarter top-down like the NMC buildings, signs with readable words on the building lit by
@@ -211,7 +215,9 @@ and became a second shape (`variant 2`), so both plates face south; the warp row
 loop as drawn (2.7 x 1.2 x 0.1, inside the 3 x 1.5 x 0.2 first planned). For group D the brook house and
 the wharf house were turned to their lots' footprints, square to the grid: 7 x 10 and 7 x 8, dir 4,
 each with its gable end and door to the south (they faced west and east); the cove house's height
-became 5.1 m (its stovepipe). The questions below that the
+became 5.1 m (its stovepipe). For group E the day beacon (`aid.rpt_point_day_mark`, on the bank top at the
+point's tip) and five pool rims (`prop.rpt_pool_rim_1` to `_5`, one at each pool of the ground plan's
+`water.pools`, each carrying its pool's outline and standing at its rim) were added. The questions below that the
 rulings do not answer are still open.
 
 ## 7. Open questions
@@ -248,9 +254,9 @@ touch them.
    Is it lived in today, or the crew bunkhouse (the package's stage 2)?
 9. **Scenes not carried.** The strand crossing, the gut, the back shore with its camp, and the farm
    are not in this plan. Should any of them be added?
-10. **The ledge pools.** (Answered 12-05: yes.) They lie about 130 m from the cove marsh, so they are in the point scene,
+10. **The ledge pools.** (Answered 12-05: yes. Drawn in group E as weed and barnacle rims round the ground plan's five pools.) They lie about 130 m from the cove marsh, so they are in the point scene,
     not the package's cove scene. Acceptable?
-11. **A mark on the point.** (Answered 12-05: a day mark, yes.) Neither the package nor the design note puts a light or day mark on the
+11. **A mark on the point.** (Answered 12-05: a day mark, yes. Drawn in group E: a port-hand day beacon.) Neither the package nor the design note puts a light or day mark on the
     point, so none is planned. Should there be one?
 12. **Lamps at night.** The referenced lamp pole has no night picture; the lighting code lights the
     ground around it. Should its lit head get a night overlay?

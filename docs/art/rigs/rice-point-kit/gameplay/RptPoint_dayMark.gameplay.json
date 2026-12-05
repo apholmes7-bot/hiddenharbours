@@ -1,0 +1,115 @@
+{
+ "schema": "hidden-harbours/rpt-piece@1",
+ "generatedBy": "rice-point-kit/bake.cjs, RptPoint 1.1 (Rice Point group E, 12-05: rustic era)",
+ "key": "RptPoint_dayMark",
+ "piece": "dayMark",
+ "kit": "RptPoint (rice-point-kit)",
+ "name": "The day beacon on the point (port hand)",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.rpt_point_ledges"
+ ],
+ "ids": [
+  "aid.rpt_point_day_mark"
+ ],
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece stands square to the grid: the camera sees its roof and its south front.",
+ "sprite": {
+  "file": "RptPoint_dayMark.png",
+  "w": 50,
+  "h": 135,
+  "pivotPx": [
+   25,
+   127
+  ],
+  "pivotUnity": [
+   0.5,
+   0.059259
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "turnDeg": 0,
+  "night": null
+ },
+ "sizeM": {
+  "e": 1.5,
+  "n": 1.55,
+  "h": 4.96
+ },
+ "bounds": {
+  "e": [
+   -0.75,
+   0.75
+  ],
+  "n": [
+   -0.35,
+   1.2
+  ],
+  "z": [
+   0,
+   4.96
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footM": [
+  -0.35,
+  0.35,
+  -0.35,
+  0.35
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -0.35,
+     -0.35
+    ],
+    [
+     0.35,
+     -0.35
+    ],
+    [
+     0.35,
+     0.35
+    ],
+    [
+     -0.35,
+     0.35
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -0.35,
+  "pivotYOffsetUnits": -0.225,
+  "southBoundary": [
+   [
+    -0.35,
+    -0.35
+   ],
+   [
+    0.35,
+    -0.35
+   ]
+  ],
+  "note": "YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. The piece is square to the grid, so one sort line holds along its whole front. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "anchors": {},
+ "stations": [],
+ "door": null,
+ "sign": null,
+ "options": {},
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "residence": null
+}

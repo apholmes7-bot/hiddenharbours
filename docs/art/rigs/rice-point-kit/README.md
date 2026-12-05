@@ -2,7 +2,7 @@
 
 One kit for Rice Point's five art groups, one library and one draft pull request each (`lib/groups.cjs`):
 A the wharf and the harbour works (`RptHarbour`), B the fish landing (`RptLanding`), C the shore by the
-wreck (`RptShore`), D the road in and its houses (`RptRoad`), and E as it lands. Every group after A draws on group A's parts (roof, window, door, walls, word board). The bake,
+wreck (`RptShore`), D the road in and its houses (`RptRoad`), and E the point (`RptPoint`). Every group after A draws on group A's parts (roof, window, door, walls, word board). The bake,
 the check and the sheets take `--group B` (default A); each group has its own sprite folder under
 `Assets/_Project/Art/Sprites/RicePoint/`, its own manifest, pins (`pins/<group>/`) and review sheets
 (`review/<group>/`). Group A's paths are the ones it was first baked to.
@@ -24,6 +24,7 @@ editor and no browser.
 | `rptLanding.js` | Group B: the truck dock and the time clock booth, on group A's parts. |
 | `rptShore.js` | Group C: the two torn hull plates, the loop of warp and the lifebuoy off the wreck; what runs below the sand is cut off at it. |
 | `rptRoad.js` | Group D: the five houses on the road in, each a residence drawn to its lot's footprint, square to the grid, its door on the south front. |
+| `rptPoint.js` | Group E: the point house, the day beacon on the point, and the weed and barnacle rims of the five ledge pools, each drawn to its pool's outline. |
 | `lib/groups.cjs` | The five groups: each one's library, script, sprite folder, manifest, pins, review folder and expected row count. |
 | `bake.cjs` | Reads the seven Rice Point records, lays each run row's tiles where its record lists them, draws one sprite per distinct piece (piece, turn, options) and, for a piece with later stages, each stage's picture under its own name, clears the lighting pass's dots, writes PNG, night overlay, `.meta`, sidecar, manifest and pin tables. |
 | `lib/host.cjs` | The node host for the rig scripts, and a PNG writer and reader. Records are read with `nmc-shore-kit/lib/keyScene.cjs`. |
@@ -217,6 +218,38 @@ name (the last row below), and no row places it.
   shadow two pixels; clapboard is a two-pixel lap shadow every quarter metre. No joint lines.
 - **Windows** are single panes like the harbour's, lit in three warm steps. No name boards: the
   houses' names are not decided. Each door has a lamp in the sidecar for the game to light.
+
+## Group E: the point
+
+The point house, the day beacon and the rims of the ledge pools (`rptPoint.js`), in
+`Assets/_Project/Art/Sprites/RicePoint/Point/`.
+
+| sprite | row | size m (e x n x high) | sprite px | pivot px | foot, walk | sort | night |
+|---|---|---|---|---|---|---|---|
+| RptPoint_pointHouse | structure.rpt_point_house | 10 x 8 x 7.5 | 342 x 295 | 171, 193 | foot [-5, 5, -4, 4]; door (0, -4); 1 lamp | south edge -4 m | glass, 5 windows |
+| RptPoint_dayMark | aid.rpt_point_day_mark | 1.5 x 1.55 x 4.96 | 50 x 135 | 25, 127 | foot [-0.35, 0.35, -0.35, 0.35] | south edge -0.35 m | none |
+| RptPoint_poolRim_1 | prop.rpt_pool_rim_1 | 6.16 x 3.78 x flat | 198 x 80 | 99, 38 | none (stepped over), ground layer | south edge -2.01 m | none |
+| RptPoint_poolRim_2 | prop.rpt_pool_rim_2 | 5.1 x 3.73 x flat | 165 x 78 | 82, 41 | none (stepped over), ground layer | south edge -1.79 m | none |
+| RptPoint_poolRim_3 | prop.rpt_pool_rim_3 | 5.18 x 5.04 x flat | 167 x 105 | 87, 55 | none (stepped over), ground layer | south edge -2.39 m | none |
+| RptPoint_poolRim_4 | prop.rpt_pool_rim_4 | 4.95 x 4.1 x flat | 159 x 86 | 79, 42 | none (stepped over), ground layer | south edge -2.13 m | none |
+| RptPoint_poolRim_5 | prop.rpt_pool_rim_5 | 4.29 x 3.63 x flat | 140 x 77 | 64, 40 | none (stepped over), ground layer | south edge -1.75 m | none |
+
+- **The point house** is a storey-and-a-half on the bank top, white clapboard with red trim, a steep
+  gable roof, and a centre gable over a bay 0.4 m proud of the front: the door in the bay, a bedroom
+  window in its gable, two windows either side, a chimney at the ridge's east end. It is the home for
+  sale (`home.rice_point_point_house`) and stands empty until it is bought, so its sidecar says the
+  night picture is for once someone lives there. Its kitchen and bathroom are on the back and side.
+- **The day beacon** is a port-hand mark: a green square board, 1.2 m, with a white border, on a
+  creosoted post on a concrete footing, braced behind, on the bank top at the point's tip
+  (-179, -81). Entering by the gut, the point lies to port (red right returning, as the Nine Mile
+  Creek breakwater lights have it). No light and no number board.
+- **The pool rims.** The five pools are already in the ground (`plan.json`, `water.pools`): still
+  water the ground's own texture draws. Each rim sprite is drawn to its pool's outline, which its row
+  carries (`pool`, `outline`): rockweed in clumps round the water's edge, darker where it is wet and
+  hanging a little over the water, thicker on the seaward side; pale barnacle patches on the higher
+  rock behind. Nothing else is drawn inside the outline. Each row stands at its pool's rim height
+  (its record's `Z`, not the ground at its middle, which is the pool's bed) and is shown only while the
+  tide is below the rim (`WhenTide`). They are stepped over and lie on the ground layer.
 
 ## Look rules the bake holds
 
