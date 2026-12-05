@@ -8,6 +8,10 @@
    not allow. So the fix lives here, uses only what CoastalPass.light exports, and changes nothing for any other kit. It is
    written to fold into the shared file as an option once that re-pin is done.
 
+   1.1.0 (2026-12-05): the shared file now has its own flat-light mode (FLAT_LIGHT, asked per frame). The fish plant kit
+   does not ask for it, so this pass sets fr.flatLight on every frame it renders; the shared clean-up runs inside relight
+   and this kit's clean-up runs after it. The gooseneck rule and the finer maps are still this kit's own.
+
    WHAT IT DOES, per render:
    1. Gooseneck lamps cast no sun or sky shadow. Faces tagged *.lamp.arm, *.lamp.shade, *.lamp.lens and *.lamp.plate are
       left out of the shadow maps, so the arms do not streak the sign boards under them. (In the game each lamp is a
@@ -22,7 +26,7 @@
    Tunables are in TUNE. Node or a browser, no dependencies beyond coastalPass.js and nmcFishPlant.js loaded first. */
 (function (root) {
   'use strict';
-  const VERSION = '1.0.0';
+  const VERSION = '1.1.0';
   const TUNE = { sunRes: 96, aoRes: 32, island: 4, teethPasses: 2, noCast: /(^|\.)lamp\.(arm|shade|lens|plate)$/ };
 
   const LT = () => { const c = root.CoastalPass; if (!c || !c.light) throw new Error('NmcTradeLight needs coastalPass.js loaded first'); return c.light; };
@@ -83,6 +87,7 @@
     const sky = o.sky || NF.skyOf(o), fr = NF.frame(key, dir, o), mdl = B0.mdl;
     const Lw = sky.sunW || L.REF_SKY.sunW, Ll = nrm(L.toLocal(fr.C, Lw)), k = sunKey(Ll);
     if (!mdl.sun.has(k)) { if (mdl.sun.size > 12) mdl.sun.delete(mdl.sun.keys().next().value); mdl.sun.set(k, L.occMap(mdl.castFaces, Ll, mdl.sunRes)); }
+    fr.flatLight = true;   // the shared flat-light mode (coastalPass FLAT_LIGHT), where the shared file has it
     const n0 = mdl.sun.size, rgba = NF.relight(fr, sky, o);
     if (mdl.sun.size !== n0) throw new Error('NmcTradeLight: the shared pass built its own sun map for ' + key + ' (cache key drift)');
     const cleaned = flatten(fr, rgba);
