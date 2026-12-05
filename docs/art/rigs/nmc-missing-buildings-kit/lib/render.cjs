@@ -3,14 +3,14 @@
    WeatherSky.at({ time: 14, cloud: 0.1, wind: 0.3 }); night WeatherSky.at({ time: 22.5, cloud: 0.05 }), its lights on (need 1) and
    off (need 0). Returns the day picture, the night with the lights off, the night with them on, the glow, all on one canvas, and
    what the model says about itself (its size, its signs, panes, lamps, doors, footprint blocks and bounds). */
-const H = require('./host.cjs'), L = require('./look.cjs'), { COURSES } = require('../pieces.cjs');
+const H = require('./host.cjs'), L = require('./look.cjs'), { faces } = require('./fonts.cjs'), { COURSES } = require('../pieces.cjs');
 let CTX = null; const ctx = () => CTX || (CTX = H.load());
 /* faces that take one tone each (flat trim and roofing, whose only variation is the light pass's coarse occlusion), by kind */
 const FLAT = /^(court\.line|fence\.(rail|post|gate)|light\.(pole|arm|head)|net\.|trim\.(frieze|cornice|band|fascia|corner)|coping|fascia|band|plinth|slab|sign\.edge|canopy|balcony\.slab|fin|roof\.(seam|ridge|verge|hip|cap|fascia|decking|cresting)|door\.(frame|canopy)|win\.(trim|sill|hood))/;
 const UNIFY = { camper: /^camper\.(skin|belt|door)|^awning|^winAwn/ };
 
 function pass(c, fr, rgba, p) { const r = { w: fr.W, h: fr.H, px: fr.C.ox, py: fr.C.oy, rgba: Uint8Array.from(rgba), fr };
-  L.flatten(r); L.unify(r, FLAT); if (UNIFY[p.kind]) L.unify(r, UNIFY[p.kind]); L.courses(r, COURSES[p.kind] || []); return r; }
+  L.flatten(r); L.open(r); L.unify(r, FLAT); if (UNIFY[p.kind]) L.unify(r, UNIFY[p.kind]); L.courses(r, COURSES[p.kind] || []); return r; }
 
 function renderPiece(p) {
   const c = ctx(), NS = c.NmcStores, WS = c.WeatherSky, kind = 'mb_' + p.kind;
@@ -22,9 +22,9 @@ function renderPiece(p) {
     const under = (sky, o) => pass(c, fu, NS.relight(fu, sky, o), p), MESH = '#cdd3d5', T = 0.3;
     L.meshTint(day, under(DAY, {}), 'fence.mesh', MESH, T); L.meshTint(off, under(NIGHT, { need: 0 }), 'fence.mesh', MESH, T); L.meshTint(on, under(NIGHT, { need: 1 }), 'fence.mesh', MESH, T); }
   const dayRef = { rgba: Uint8Array.from(day.rgba) }, signs = x.signs.map(s => Object.assign({}, s));
-  L.letters(day, signs, NS.FONT, 'day'); L.letters(off, signs, NS.FONT, 'off', dayRef); L.letters(on, signs, NS.FONT, 'lit', dayRef);
+  const F = faces(NS.FONT); L.letters(day, signs, F, 'day'); L.letters(off, signs, F, 'off', dayRef); L.letters(on, signs, F, 'lit', dayRef);
   L.warmGlass(on, x.wins);
-  const keep = signs.map(s => s.px); L.pools(on, off, keep); for (const im of [day, off, on]) L.despeckle(im, keep);
+  const keep = signs.filter(s => !s.blank).map(s => s.px); for (const im of [day, off, on]) for (let k = 0, did = 1; did && k < 4; k++) did = L.despeckle(im, keep) + L.speck(im, keep); // until neither finds a dot
   const g = L.glow(on, off), cv = L.canvasFor(day, p.target || null, 2);
   const out = { cv, day: L.fit(day, cv, p.key), off: L.fit(off, cv, p.key + ' night'), on: L.fit(on, cv, p.key + ' lit'), glow: Object.assign(L.fit(g, cv, p.key + ' glow'), { n: g.n }) };
   const dx = cv.px - fr.C.ox, dy = cv.py - fr.C.oy; for (const s of signs) s.px = [s.px[0] + dx, s.px[1] + dy, s.px[2], s.px[3]];

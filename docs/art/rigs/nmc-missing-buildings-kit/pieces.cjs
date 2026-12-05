@@ -9,7 +9,7 @@ const COURSES = {
   canneryLofts: [{ tag: /^(wall\.brick|pier|loggia\.back|bay\.infill)/, q: 'z', sp: R(4), k: 1.14, walls: true }],
   walkup: [{ tag: /^wall\.buff/, q: 'z', sp: R(4), k: 0.92, walls: true }],
   terrace: [{ tag: /^wall\.cedar/, q: 'e', sp: Cc(5), dir: 'left', k: 0.86, walls: true }, { tag: /^wall\.panel/, q: 'e', sp: 1.4, dir: 'left', k: 0.9, walls: true },
-    { tag: /^roof\.seam/, q: 'n', sp: 0.45, dir: 'both', k: 1.12, roofs: true }],
+    { tag: /^roof\.seam/, q: 'e', sp: Cc(14), dir: 'left', k: 1.12, roofs: true }],
   comfortStation: [{ tag: /^wall\.board/, q: 'e', sp: Cc(8), dir: 'left', k: 0.84, walls: true }, { tag: /^roof\.seam/, q: 'e', sp: Cc(12), dir: 'left', k: 1.14, roofs: true }],
   tennisCourt: [], camper: [],
 };

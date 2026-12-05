@@ -8,11 +8,20 @@
      lone pixel (four neighbours all one other colour), sign letters aside (the 5 x 7 font's own diagonals); every glow pixel sits on
      the day picture's silhouette and is opaque; every .meta at 32 px a metre, point filter, no compression, one sprite with its
      pivot at the manifest's; a replacement exactly the size and pivot of the picture it replaces; the warm-glass rule (each piece
-     with lit panes carries the warm centre, the darker warm edge, and a curtain or blind shape); every sign's words are inked;
+     with lit panes carries the warm centre, the middle step and the darker warm edge, and a curtain or blind shape); every sign's
+     words are inked;
+   and the owner's settled rules of 12-05:
+     no dots: no island of three pixels or fewer (eight-way) in a day picture, sign letters and the thin parts the look pass keeps
+       (lamp lenses, goosenecks, lanterns, fence, light poles, stairs, chassis, jacks, awning poles) aside, read off the g-buffer;
+     night: a _glow holds window glass only (every pixel a warm-glass tone); a piece with no lit glass in view has no _glow file;
+       every lamp is in the sidecar (id, kind, metres, height, pixel on the picture) and an anchor lamp_n on the data row;
+     signs: letters one art pixel per pixel, each word's box exactly its face's height (small 7, mid 11, tall 19), no scale;
+     names not decided: a blank board (no letters), its corners in the sidecar and a Words anchor on the data row.
      the re-bake writes the same bytes; the pinned kit files are the ones sources.json names; no file of this folder uses the
    word the handoff retires for a bucket. */
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const KIT = path.resolve(__dirname, '..'), H = require('../lib/host.cjs'), L = require('../lib/look.cjs'), { P, SPRITES } = require('../pieces.cjs');
+const { ctx } = require('../lib/render.cjs'), FACE_H = { small: 7, mid: 11, tall: 19 }, DEFS = 'Assets/_Project/Data/SetPieces';
 const ROOT = H.ROOT, folder = path.join(ROOT, SPRITES), QUICK = process.argv.includes('--quick');
 let fails = 0, passes = 0; const ok = (c, msg) => { if (c) passes++; else { fails++; console.log('FAIL ' + msg); } };
 const man = JSON.parse(fs.readFileSync(path.join(folder, 'NmcMissingBuildings.sprites.json'), 'utf8'));
@@ -33,13 +42,21 @@ for (const p of P) {
   ok(metaOk(meta, s.w, s.h), p.key + ': meta at 32 px a metre, point filter, no compression, one sprite rect');
   const pv = /      pivot: \{x: ([\d.e-]+), y: ([\d.e-]+)\}/.exec(meta); ok(pv && Math.abs(+pv[1] - s.pivotPx[0] / s.w) < 1e-6 && Math.abs(+pv[2] - (s.h - s.pivotPx[1]) / s.h) < 1e-6, p.key + ': meta pivot is the foot point');
   // the look rules on the day picture
-  const keep = side.words.map(w => w.letterPx), inKeep = (x, y) => keep.some(b => x >= b[0] && y >= b[1] && x < b[0] + b[2] && y < b[1] + b[3]);
+  const keep = side.words.filter(w => !w.blank).map(w => w.letterPx), inKeep = (x, y) => keep.some(b => x >= b[0] && y >= b[1] && x < b[0] + b[2] && y < b[1] + b[3]);
   const rules = (im, what, glow) => { const m = L.measure(im); ok(m.alpha === 0, what + ': alpha only 0 or 255 (' + m.alpha + ')'); ok(m.keyline === 0, what + ': no keyline colour on the silhouette (' + m.keyline + ')');
     if (!glow) ok(m.ringDarkShare < 0.05, what + ': no dark ring round the silhouette (' + (100 * m.ringDarkShare).toFixed(1) + '%)'); ok(m.checker === 0, what + ': no dithering (' + m.checker + ')');
     let lone = 0; const W = im.w, c = (i) => im.rgba[i * 4 + 3] ? (im.rgba[i * 4] << 16 | im.rgba[i * 4 + 1] << 8 | im.rgba[i * 4 + 2]) : -1;
     for (let y = 1; y < im.h - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x, v = c(i); if (v < 0 || inKeep(x, y)) continue; const a = c(i - 1); if (a >= 0 && a !== v && c(i + 1) === a && c(i - W) === a && c(i + W) === a) lone++; }
     ok(lone === 0, what + ': no lone pixel (' + lone + ')'); return m; };
   const md = rules(day, p.key + ' day');
+  { const fr = ctx().NmcStores.frame('mb_' + p.kind, p.dir, p.opts), dx = fr.C.ox - s.pivotPx[0], dy = fr.C.oy - s.pivotPx[1], W = day.w, N = W * day.h, seen = new Uint8Array(N);
+    const c = (i) => day.rgba[i * 4 + 3] ? (day.rgba[i * 4] << 16 | day.rgba[i * 4 + 1] << 8 | day.rgba[i * 4 + 2]) : -1, tag = (x, y) => { const X = x + dx, Y = y + dy; return X < 0 || Y < 0 || X >= fr.W || Y >= fr.H ? '' : fr.mdl.TAGS[fr.gb.tg[Y * fr.W + X]] || ''; };
+    let dots = 0; const at = [];
+    for (let s0 = 0; s0 < N; s0++) { if (seen[s0] || c(s0) < 0) continue; const v = c(s0), comp = [s0]; seen[s0] = 1;
+      for (let q = 0; q < comp.length; q++) { const i = comp[q], x = i % W, y = (i / W) | 0;
+        for (let ddy = -1; ddy <= 1; ddy++) for (let ddx = -1; ddx <= 1; ddx++) { const X = x + ddx, Y = y + ddy; if (X < 0 || Y < 0 || X >= W || Y >= day.h) continue; const j = Y * W + X; if (seen[j] || c(j) !== v) continue; seen[j] = 1; comp.push(j); } }
+      if (comp.length > 3) continue; if (comp.some(i => inKeep(i % W, (i / W) | 0) || L.TUNING.keepSliver.test(tag(i % W, (i / W) | 0)))) continue; dots++; if (at.length < 6) at.push((s0 % W) + ',' + ((s0 / W) | 0)); }
+    ok(dots === 0, p.key + ' day: no dots, no island of three pixels or fewer off a thin part (' + dots + (at.length ? ' at ' + at.join(' ') : '') + ')'); }
   // the glow
   if (s.glow) { const g = H.unpng(fs.readFileSync(path.join(folder, s.glow))), gm = fs.readFileSync(path.join(folder, s.glow + '.meta'), 'utf8');
     ok(g.w === day.w && g.h === day.h, p.key + ': glow the day picture’s size'); ok(metaOk(gm, s.w, s.h) && gm.includes('pivot: {x: ' + pv[1] + ', y: ' + pv[2] + '}'), p.key + ': glow meta at the same pivot');
@@ -47,14 +64,27 @@ for (const p of P) {
     for (let i = 0; i < g.w * g.h; i++) { const a = g.rgba[i * 4 + 3]; if (!a) continue; n++; if (a !== 255) semi++; if (!day.rgba[i * 4 + 3]) off++; cols.add(hex(g.rgba[i * 4], g.rgba[i * 4 + 1], g.rgba[i * 4 + 2])); }
     ok(semi === 0 && n === s.glowPixels, p.key + ': glow opaque, its pixel count the manifest’s'); ok(off === 0, p.key + ': glow only on the day picture’s silhouette (' + off + ' off it)');
     rules(g, p.key + ' glow', true);
+    const notGlass = [...cols].filter(h => !Object.values(L.WARM).includes(h)); ok(notGlass.length === 0, p.key + ': the glow is window glass only, every pixel a warm-glass tone (' + notGlass.slice(0, 4).join(' ') + ')');
     // the warm-glass rule wherever a lit pane is in view (a trailer's curb-side panes can sit wholly under its awning)
     const warm = Object.values(L.WARM).filter(h => cols.has(h)).length;
-    if (side.panes.lit && warm) { ok(cols.has(L.WARM.edge), p.key + ': lit panes step to a darker warm edge (never a flat pale block)');
+    // a pane deep enough for three steps (a glass pixel three or more from the pane's edge) shows all three
+    let deep = 0; for (let y = 3; y < g.h - 3 && !deep; y++) for (let x = 3; x < g.w - 3; x++) { let all = true; for (let d = -2; d <= 2 && all; d++) for (let e = -2; e <= 2; e++) if (!g.rgba[((y + d) * g.w + x + e) * 4 + 3]) { all = false; break; } if (all) { deep = 1; break; } }
+    if (side.panes.lit && warm) { ok(cols.has(L.WARM.edge) && (!deep || (cols.has(L.WARM.mid) && cols.has(L.WARM.core))), p.key + ': lit panes step in flat warm steps to a darker edge, three steps wherever a pane is big enough (never a flat pale block)');
       ok(cols.has(L.WARM.drape) || cols.has(L.WARM.blind) || cols.has(L.WARM.cafe), p.key + ': some lit panes carry a curtain or blind'); }
     else if (side.panes.lit) console.log('note: ' + p.key + ': no lit pane in view');
-  } else ok(!side.panes.lit && !side.lights.length, p.key + ': no glow only for a piece without lights');
+  } else { ok(!fs.existsSync(path.join(folder, p.file + '_glow.png')) && !fs.existsSync(path.join(folder, p.file + '_glow.png.meta')), p.key + ': no lit glass in view, so no _glow file left behind');
+    console.log('note: ' + p.key + ': no lit window glass in view, no _glow (' + side.panes.lit + ' lit panes, none in view)'); }
+  // lamps: recorded, never painted
+  for (const l of side.lights) ok(/^lamp_\d+$/.test(l.id) && typeof l.kind === 'string' && l.at.length === 2 && typeof l.heightM === 'number' && l.px.length === 2 && l.px[0] >= 0 && l.px[1] >= 0 && l.px[0] < s.w && l.px[1] < s.h,
+    p.key + ': lamp ' + l.id + ' recorded with its kind, metres, height and its pixel on the picture');
+  const asset = p.def ? fs.readFileSync(path.join(ROOT, DEFS, 'SetPiece_nmc_' + p.key + '.asset'), 'utf8') : null;
+  if (asset) for (const l of side.lights) ok(asset.includes('  - Name: ' + l.id + '\n'), p.key + ': the data row anchors ' + l.id);
   // words
-  for (const w of side.words) { const [x0, y0, ww, hh] = w.letterPx; let inked = 0; for (let y = y0; y < y0 + hh; y++) for (let x = x0; x < x0 + ww; x++) { if (x < 0 || y < 0 || x >= day.w || y >= day.h) continue; const i = (y * day.w + x) * 4; if (day.rgba[i + 3]) inked++; }
+  for (const w of side.words) { ok(!('scale' in w), p.key + ': no word is scaled');
+    if (w.blank) { ok(w.text === null && /^words\.[a-z0-9_]+$/.test(w.id) && w.board.length === 4 && w.boardPx.length === 4, p.key + ': the board ' + w.id + ' is blank, its corners recorded');
+      if (asset) ok(asset.includes('  - Id: ' + w.id + '\n    BodyId: \n    Corners:\n'), p.key + ': the data row carries ' + w.id + ' as a words anchor'); continue; }
+    ok(FACE_H[w.face] === w.letterPx[3] && w.onePixelPerPixel === true, p.key + ': ' + JSON.stringify(w.text) + ' in the ' + w.face + ' face at one art pixel per pixel (' + w.letterPx[3] + ' px high)');
+    const [x0, y0, ww, hh] = w.letterPx; let inked = 0; for (let y = y0; y < y0 + hh; y++) for (let x = x0; x < x0 + ww; x++) { if (x < 0 || y < 0 || x >= day.w || y >= day.h) continue; const i = (y * day.w + x) * 4; if (day.rgba[i + 3]) inked++; }
     ok(x0 >= 0 && y0 >= 0 && x0 + ww <= day.w && y0 + hh <= day.h && inked > ww * hh * 0.5, p.key + ': the words ' + JSON.stringify(w.text) + ' lie on the picture'); }
   console.log(p.key.padEnd(15), (s.w + ' x ' + s.h).padEnd(10), (s.w / 32).toFixed(2) + ' x ' + (s.h / 32).toFixed(2) + ' m', 'pivot', s.pivotPx.join(','), 'palette', md.palette, 'glow', s.glowPixels);
 }
@@ -63,8 +93,9 @@ const src = JSON.parse(fs.readFileSync(path.join(KIT, 'sources.json'), 'utf8'));
 for (const f of H.FILES) ok(src.scripts['docs/art/rigs/' + f] === H.shaText(path.join(H.RIGS, f)), f + ': loaded as sources.json names it');
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
 for (const f of walk(KIT).filter(f => /\.(c?js|json|md)$/.test(f))) ok(!new RegExp('\\bp' + 'ails?\\b', 'i').test(fs.readFileSync(f, 'utf8')), path.basename(f) + ': the word is bucket');
-try { const changed = cp.execFileSync('git', ['diff', '--name-only', 'origin/main', '--', 'docs/art/rigs'], { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(Boolean);
-  ok(changed.every(f => f.startsWith('docs/art/rigs/nmc-missing-buildings-kit/')), 'no rig file outside this folder differs from main: ' + changed.filter(f => !f.startsWith('docs/art/rigs/nmc-missing-buildings-kit/')).join(' ')); } catch (e) { console.log('note: git not available, the pinned-folder diff is not checked'); }
+try { const base = cp.execFileSync('git', ['merge-base', 'HEAD', 'origin/main'], { cwd: ROOT, encoding: 'utf8' }).trim();
+  const changed = cp.execFileSync('git', ['diff', '--name-only', base, '--', 'docs/art/rigs'], { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(Boolean);
+  ok(changed.every(f => f.startsWith('docs/art/rigs/nmc-missing-buildings-kit/')), 'no rig file outside this folder differs from where this branch left main: ' + changed.filter(f => !f.startsWith('docs/art/rigs/nmc-missing-buildings-kit/')).join(' ')); } catch (e) { console.log('note: git not available, the pinned-folder diff is not checked'); }
 if (!QUICK) { const r = cp.spawnSync(process.execPath, [path.join(KIT, 'bake.cjs'), '--check'], { encoding: 'utf8' }); const last = (r.stdout || '').trim().split('\n').pop();
   ok(r.status === 0, 'the re-bake writes the same bytes: ' + last); console.log(last); }
 console.log((fails ? 'FAIL' : 'PASS') + ': ' + passes + ' checks passed, ' + fails + ' failed');

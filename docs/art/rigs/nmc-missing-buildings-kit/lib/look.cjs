@@ -7,21 +7,27 @@
                Inside one face: a 3 x 3 vote over the face's own pixels on the same step, twice; then any island of at most
                BLOB pixels wholly inside one face takes the commonest colour round it; then a face of at most two pixels
                (a sliver the raster left) takes the colour round it, unless it is a lamp lens. (After #1672's look.cjs.)
+     open      inside one face, each tone keeps only the parts a disc of OPEN px fits in (and what that disc sweeps); the rest
+               takes the commonest such tone near it. The light pass's occlusion leaves ragged blotches and thin streaks on walls
+               and roofs; this leaves flat shapes with clean edges, none narrower than the disc. A face too narrow for the disc
+               is left as it is.
      unify     listed faces (the trailers' skin facets) take one tone each, and facets of one ring around the body take one
                tone together, so the lofted skin steps in clean bands and not in a patchwork the shadow map left.
      courses   joints, courses, battens and roofing seams laid on whole pixels by face tag: a pixel is a joint where a world
                coordinate (z, e or n) crosses a multiple of the spacing between it and the pixel above it (or to its left),
                on the same face. The joint is the face's own colour one flat step darker (or lighter). Nothing aliases.
-     letters   sign words painted with NmcStores' 5 x 7 font on the board's front face only, at exact pixels.
-     warmGlass every lit pane: a warm centre stepping to a darker warm edge against its frame and bars in flat steps, and the
-               pane's curtain, blind or cafe curtain as a flat darker warm shape.
-     pools     the light the lamps throw on walls, ground and boards (pixels the lamps change that are not lamps or panes): the
-               change is cut to POOL steps by how much it brightens; each step is opened (shrunk then grown by a disc of POOL.open
-               px, so streaks and fringes narrower than the disc go and nothing is lit that was not) and voted 3 x 3 for a clean
-               edge; each step is the lights-off colour plus one fixed warm lift. Flat stepped pools, no stipple.
+     letters   sign words painted on the board's front face only, at exact pixels, in a face drawn at its own size (fonts.cjs),
+               one art pixel per pixel; a board whose name is not decided stays blank and only its corners are kept.
+     warmGlass every lit pane: a warm centre stepping to a darker warm edge against its frame and bars in three flat steps, the
+               edge and middle steps widening with the pane (GLASS) so a big pane shows all three, and the pane's curtain, blind or
+               cafe curtain as a flat darker warm shape. It marks the glass it paints (r.glass).
      meshTint  the tennis fence's chain-link: where a mesh face is in front, the court under it (a second render without the
                mesh) tinted toward pale galvanised steel by a fixed amount. Flat in, flat out.
-     glow      the night picture with the lights on, kept only where it differs from the same night with the lights off.
+     speck     the last pass on every picture: any island of at most SPECK pixels of one colour (eight-way), on any face, takes the
+               commonest colour round it, so no dot is left on a roof, wall, stone or silhouette edge (sign words, lamp lenses
+               and the thin parts keepSliver names aside).
+     glow      window glass only: the warm glass of the lit panes, kept where it differs from the same night with the lights off.
+               No lamp, lens, sign lighting or light pool is painted; the sidecar records each lamp for the game to light.
      fit       the picture onto its canvas: a replacement's exact size and pivot, or the ink plus the pivot and a margin.
    Deterministic: the same render gives the same bytes. */
 const SE = Math.sin(40 * Math.PI / 180), CE = Math.cos(40 * Math.PI / 180), PPU = 32;
@@ -30,6 +36,13 @@ const pack = (r, g, b) => (r << 16) | (g << 8) | b;
 const TUNING = { blob: 5, votePasses: 2, sliver: 2, keepSliver: /^lamp\.lens|^goose|^lantern|^fence\.|^light\.|^net\.|^stair\.|^chassis|^jack|^awning\.(pole|arm|rail)/ };
 /* every lit pane's tones (flat): the warm-glass rule */
 const WARM = { core: '#ffd98e', mid: '#f3b862', edge: '#c88640', drape: '#99582c', blind: '#dd9a50', rail: '#84502a', cafe: '#b8723a', rod: '#6c4222' };
+/* the warm-glass steps by the pane's half-width R (its deepest pixel from frame or bar): the edge step is max(1, floor(R / edgeDiv))
+   pixels wide, the middle step max(1, floor(R / midDiv)); the centre is the rest. A pane of R >= 3 shows all three steps. */
+const GLASS = { edgeDiv: 4, midDiv: 3 };
+/* the last despeckle: islands of at most this many pixels (eight-way) go */
+const SPECK = 3;
+/* the in-face opening's disc radius in pixels: tone shapes narrower than 2 OPEN + 1 px go */
+const OPEN = 3;
 
 const colOf = (px, i) => px[i * 4 + 3] ? pack(px[i * 4], px[i * 4 + 1], px[i * 4 + 2]) : -1;
 const put = (px, i, c) => { px[i * 4] = c >> 16; px[i * 4 + 1] = (c >> 8) & 255; px[i * 4 + 2] = c & 255; px[i * 4 + 3] = 255; };
@@ -51,6 +64,28 @@ function flatten(r) {
     for (const j of [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, y > 0 ? i - W : -1, y < H - 1 ? i + W : -1]) { if (j < 0 || !px[j * 4 + 3] || gb.fid[j] === gb.fid[i]) continue; const c = colOf(px, j); votes.set(c, (votes.get(c) || 0) + 1); }
     let best = -1, bn = 0; for (const [c, n] of votes) if (n > bn) { best = c; bn = n; } if (bn >= 3 && best !== colOf(px, i)) { put(px, i, best); changed++; } }
   return changed; }
+/** Inside each face: tone shapes too narrow for a disc of OPEN px take the commonest nearby tone the disc fits in. */
+function open(r) {
+  const W = r.w, H = r.h, px = r.rgba, gb = r.fr.gb, N = W * H, R = OPEN, disc = [];
+  for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) if (dx * dx + dy * dy <= R * R + 1) disc.push([dx, dy]);
+  const src = new Int32Array(N); for (let i = 0; i < N; i++) src[i] = colOf(px, i);
+  const skip = new Uint8Array(N); for (let i = 0; i < N; i++) if (src[i] >= 0 && TUNING.keepSliver.test(tagAt(r.fr, i))) skip[i] = 1;
+  const core = new Uint8Array(N);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; if (src[i] < 0 || skip[i]) continue; let ok = true;
+    for (const [dx, dy] of disc) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= W || Y >= H) { ok = false; break; } const j = Y * W + X; if (gb.fid[j] !== gb.fid[i] || src[j] !== src[i]) { ok = false; break; } }
+    if (ok) core[i] = 1; }
+  // a face with no core pixel at all is too narrow for the disc: leave it
+  const hasCore = new Set(); for (let i = 0; i < N; i++) if (core[i]) hasCore.add(gb.fid[i]);
+  let n = 0; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; if (src[i] < 0 || skip[i] || !hasCore.has(gb.fid[i])) continue;
+    let covered = false; const votes = new Map();
+    for (const [dx, dy] of disc) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= W || Y >= H) continue; const j = Y * W + X; if (!core[j] || gb.fid[j] !== gb.fid[i]) continue;
+      if (src[j] === src[i]) { covered = true; break; } votes.set(src[j], (votes.get(src[j]) || 0) + 1); }
+    if (covered) continue;
+    if (!votes.size) for (let dy = -2 * R; dy <= 2 * R; dy++) for (let dx = -2 * R; dx <= 2 * R; dx++) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= W || Y >= H) continue; const j = Y * W + X;
+      if (core[j] && gb.fid[j] === gb.fid[i]) votes.set(src[j], (votes.get(src[j]) || 0) + 1); }
+    let best = -1, bn = 0; for (const [c, v] of votes) if (v > bn || (v === bn && c < best)) { best = c; bn = v; } if (best < 0) continue;
+    put(px, i, best); n++; }
+  return n; }
 /* islands of at most cap pixels of one colour, wholly inside one region (same(i, j)), take the commonest colour round them */
 function blobs(r, same, cap) {
   const W = r.w, H = r.h, px = r.rgba, N = W * H, stamp = new Int32Array(N); let changed = 0, mark = 0;
@@ -96,17 +131,23 @@ function despeckle(r, keep) {
 /* the spacing that puts a course every n screen pixels: on a south wall (by z) and along e */
 const rowsEvery = (n) => n / (CE * PPU), colsEvery = (n) => n / PPU;
 
-/** Sign words: signs from the model (C.signs), font = NmcStores.lib.FONT, mode 'day' | 'off' | 'lit'; ref = the day picture (for 'off'/'lit'). */
-function letters(r, signs, font, mode, dayRef) {
+/** Sign words: signs from the model (C.signs, each naming its face), faces = fonts.faces(FONT), mode 'day' | 'off' | 'lit'; dayRef =
+    the day picture (for 'off'/'lit'). Sets s.px = [x, y, w, h], the letters' box (a blank board: the board's own box). */
+function letters(r, signs, faces, mode, dayRef) {
   const W = r.w, H = r.h, px = r.rgba, gb = r.fr.gb; let n = 0;
-  for (const s of signs) { const sc = s.scale, tw = s.text.length * 6 * sc - sc, cx = r.px + s.eC * PPU, zc = (s.z0 + s.z1) / 2, cy = r.py - (s.n * SE + zc * CE) * PPU;
-    const x0 = Math.round(cx - tw / 2), y0 = Math.round(cy - 7 * sc / 2), ink = h2r(s.ink), inkLit = s.inkLit && s.lamps ? h2r(s.inkLit) : null; s.px = [x0, y0, tw, 7 * sc];
-    for (let k = 0; k < s.text.length; k++) { const g = font[s.text[k]]; if (!g) continue;
-      for (let rr = 0; rr < 7; rr++) for (let cc = 0; cc < 5; cc++) { if (!((g[rr] >> (4 - cc)) & 1)) continue;
-        for (let dy = 0; dy < sc; dy++) for (let dx = 0; dx < sc; dx++) { const X = x0 + (k * 6 + cc) * sc + dx, Y = y0 + rr * sc + dy; if (X < 0 || Y < 0 || X >= W || Y >= H) continue; const i = Y * W + X;
-          if (!px[i * 4 + 3] || tagAt(r.fr, i) !== s.tag || Math.abs(gb.nz[i]) > 0.3) continue; let c = ink;
-          if (mode !== 'day') { if (mode === 'lit' && inkLit) c = inkLit; else { const d = dayRef.rgba, a = i * 4; c = [0, 1, 2].map(q => Math.round(ink[q] * Math.min(1.2, px[a + q] / Math.max(1, d[a + q])))); } }
-          put(px, i, pack(c[0], c[1], c[2])); n++; } } } }
+  for (const s of signs) { const cx = r.px + s.eC * PPU, zc = (s.z0 + s.z1) / 2, cy = r.py - (s.n * SE + zc * CE) * PPU;
+    if (s.blank) { const x0 = Math.round(cx - s.w * PPU / 2), y1 = Math.round(r.py - (s.n * SE + s.z0 * CE) * PPU), y0 = Math.round(r.py - (s.n * SE + s.z1 * CE) * PPU);
+      s.px = [x0, y0, Math.round(s.w * PPU), y1 - y0]; continue; }
+    const f = faces[s.face]; if (!f) throw new Error('letters: no face ' + s.face);
+    const gl = [...s.text].map(ch => { const g = ch === ' ' ? [] : f.glyph(ch); if (!g) throw new Error('letters: the ' + s.face + ' face has no ' + JSON.stringify(ch)); return g; });
+    const wOf = (g) => g.length ? g[0].length : 3, tw = gl.reduce((t, g) => t + wOf(g), 0) + f.gap * (gl.length - 1);
+    const x0 = Math.round(cx - tw / 2), y0 = Math.round(cy - f.h / 2), ink = h2r(s.ink), inkLit = s.inkLit && s.lamps ? h2r(s.inkLit) : null; s.px = [x0, y0, tw, f.h];
+    let gx = x0; for (const g of gl) { for (let rr = 0; rr < g.length; rr++) for (let cc = 0; cc < g[rr].length; cc++) { if (g[rr][cc] !== '#') continue;
+        const X = gx + cc, Y = y0 + rr; if (X < 0 || Y < 0 || X >= W || Y >= H) continue; const i = Y * W + X;
+        if (!px[i * 4 + 3] || tagAt(r.fr, i) !== s.tag || Math.abs(gb.nz[i]) > 0.3) continue; let c = ink;
+        if (mode !== 'day') { if (mode === 'lit' && inkLit) c = inkLit; else { const d = dayRef.rgba, a = i * 4; c = [0, 1, 2].map(q => Math.round(ink[q] * Math.min(1.2, px[a + q] / Math.max(1, d[a + q])))); } }
+        put(px, i, pack(c[0], c[1], c[2])); n++; }
+      gx += wOf(g) + f.gap; } }
   return n; }
 
 /** The warm-glass rule on every lit pane of a night render. wins: C.wins ({ em, lit, blindZ, cafeZ, drape }). */
@@ -120,16 +161,17 @@ function warmGlass(r, wins) {
     for (const [dx, dy] of [[-1, 0], [-1, -1], [0, -1], [1, -1]]) { const X = x + dx, Y = y + dy, v = X < 0 || Y < 0 || X >= W ? 0 : (grp[Y * W + X] === grp[i] ? D[Y * W + X] : 0); if (v + 1 < m) m = v + 1; } D[i] = m; }
   for (let y = H - 1; y >= 0; y--) for (let x = W - 1; x >= 0; x--) { const i = y * W + x; if (!D[i]) continue; let m = D[i];
     for (const [dx, dy] of [[1, 0], [1, 1], [0, 1], [-1, 1]]) { const X = x + dx, Y = y + dy, v = X < 0 || X >= W || Y >= H ? 0 : (grp[Y * W + X] === grp[i] ? D[Y * W + X] : 0); if (v + 1 < m) m = v + 1; } D[i] = m; }
+  const deep = new Map(); for (let i = 0; i < N; i++) if (grp[i] >= 0 && D[i] > (deep.get(grp[i]) || 0)) deep.set(grp[i], D[i]);
   const kind = new Uint8Array(N); // 0 glass, 1 drape, 2 blind, 3 cafe
   for (let i = 0; i < N; i++) { if (grp[i] < 0) continue; const w = byEm.get(EM[grp[i]]), e = -gb.X[i], z = gb.Z[i];
     if (w.drape && e >= Math.min(w.drape[0], w.drape[1]) && e <= Math.max(w.drape[0], w.drape[1])) kind[i] = 1; else if (w.blindZ != null && z >= w.blindZ) kind[i] = 2; else if (w.cafeZ != null && z < w.cafeZ) kind[i] = 3; }
-  let n = 0; for (let i = 0; i < N; i++) { if (grp[i] < 0) continue; const k = kind[i], x = i % W, y = (i / W) | 0; let c;
+  const glass = new Uint8Array(N); let n = 0; for (let i = 0; i < N; i++) { if (grp[i] < 0) continue; const k = kind[i], x = i % W, y = (i / W) | 0; let c;
     if (k === 1) c = T.drape;
     else if (k === 2) { const b = y < H - 1 ? i + W : -1; c = b >= 0 && grp[b] === grp[i] && kind[b] !== 2 ? T.rail : T.blind; }
     else if (k === 3) { const a = y > 0 ? i - W : -1; c = a >= 0 && grp[a] === grp[i] && kind[a] !== 3 ? T.rod : T.cafe; }
-    else c = D[i] >= 3 ? T.core : D[i] === 2 ? T.mid : T.edge;
-    put(px, i, c); n++; }
-  return n; }
+    else { const R = deep.get(grp[i]), ew = Math.max(1, Math.floor(R / GLASS.edgeDiv)), mw = Math.max(1, Math.floor(R / GLASS.midDiv)); c = D[i] <= ew ? T.edge : D[i] <= ew + mw ? T.mid : T.core; }
+    put(px, i, c); glass[i] = 1; n++; }
+  r.glass = glass; return n; }
 
 /** The picture under (same canvas, rendered without the mesh), tinted toward col by t where a face tagged tag is in front. */
 function meshTint(r, under, tag, col, t) {
@@ -140,41 +182,27 @@ function meshTint(r, under, tag, col, t) {
     put(px, i, pack(...[0, 1, 2].map(k => Math.round(u[b + k] + (C[k] - u[b + k]) * t)))); n++; } return n; }
 
 /** The glow picture: the lit night where it differs from the unlit night, transparent elsewhere. */
-function glow(lit, off) { const N = lit.w * lit.h, o = new Uint8Array(N * 4); let n = 0;
-  for (let i = 0; i < N; i++) { const a = i * 4; if (!lit.rgba[a + 3]) continue; if (lit.rgba[a] === off.rgba[a] && lit.rgba[a + 1] === off.rgba[a + 1] && lit.rgba[a + 2] === off.rgba[a + 2]) continue;
+/** Window glass only: pixels warmGlass painted (lit.glass) that are still a warm-glass tone and differ from the lights-off night. */
+function glow(lit, off) { const N = lit.w * lit.h, o = new Uint8Array(N * 4), warm = new Set(Object.values(WARM).map(h => pack(...h2r(h)))); let n = 0;
+  for (let i = 0; i < N; i++) { const a = i * 4; if (!lit.rgba[a + 3] || !lit.glass || !lit.glass[i] || !warm.has(pack(lit.rgba[a], lit.rgba[a + 1], lit.rgba[a + 2]))) continue;
+    if (lit.rgba[a] === off.rgba[a] && lit.rgba[a + 1] === off.rgba[a + 1] && lit.rgba[a + 2] === off.rgba[a + 2]) continue;
     o[a] = lit.rgba[a]; o[a + 1] = lit.rgba[a + 1]; o[a + 2] = lit.rgba[a + 2]; o[a + 3] = 255; n++; } return { w: lit.w, h: lit.h, px: lit.px, py: lit.py, rgba: o, n }; }
 
-/* the lamp pools: brightening (luminance) at which a pixel joins step 1 and step 2, and the vote passes */
-const POOL = { cuts: [7, 26], open: 3, votes: 3 };
-/** Lamp pools on the lights-on night picture `lit`, against the lights-off one `off`; keep = boxes (the sign words) left alone. */
-function pools(lit, off, keep) {
-  const W = lit.w, H = lit.h, N = W * H, gb = lit.fr.gb, L = lit.rgba, O = off.rgba, warm = new Set(Object.values(WARM).map(h => pack(...h2r(h))));
+/** The last despeckle, across faces: islands of at most SPECK pixels of one colour (eight-way) take the commonest opaque colour round
+    them (the silhouette never moves). keep = boxes left alone (sign words); a pixel on a keepSliver tag or in the warm glass stays. */
+function speck(r, keep) {
+  const W = r.w, H = r.h, px = r.rgba, N = W * H, warm = new Set(Object.values(WARM).map(h => pack(...h2r(h)))); let n = 0;
   const inKeep = (x, y) => keep.some(b => x >= b[0] && y >= b[1] && x < b[0] + b[2] && y < b[1] + b[3]);
-  const lum = (a, i) => 0.299 * a[i] + 0.587 * a[i + 1] + 0.114 * a[i + 2];
-  let lv = new Int8Array(N).fill(-1);
-  for (let i = 0; i < N; i++) { const a = i * 4; if (!L[a + 3] || !O[a + 3] || gb.em[i] || warm.has(pack(L[a], L[a + 1], L[a + 2])) || inKeep(i % W, (i / W) | 0)) continue;
-    const d = lum(L, a) - lum(O, a); lv[i] = d >= POOL.cuts[1] ? 2 : d >= POOL.cuts[0] ? 1 : 0; }
-  // open each step: a pixel stays if every candidate pixel within the disc is on the step (pixels that are not candidates do not
-  // count), then the kept pixels grow back by the disc over the pixels that were on the step
-  const R = POOL.open, disc = []; for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) if (dx * dx + dy * dy <= R * R + 1) disc.push([dx, dy]);
-  for (const k of [1, 2]) { const on = (i) => lv[i] >= k, core = new Uint8Array(N), grown = new Uint8Array(N);
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; if (!on(i)) continue; let ok = true;
-      for (const [dx, dy] of disc) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= W || Y >= H) continue; const j = Y * W + X; if (lv[j] >= 0 && !on(j)) { ok = false; break; } }
-      if (ok) core[i] = 1; }
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; if (!core[i]) continue;
-      for (const [dx, dy] of disc) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= W || Y >= H) continue; const j = Y * W + X; if (on(j)) grown[j] = 1; } }
-    for (let i = 0; i < N; i++) if (on(i) && !grown[i]) lv[i] = k - 1; }
-  for (let p = 0; p < POOL.votes; p++) { const nx = Int8Array.from(lv);
-    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x; if (lv[i] < 0) continue; const c = [0, 0, 0];
-      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const v = lv[i + dy * W + dx]; if (v >= 0) c[v]++; }
-      let b = lv[i]; for (let k = 0; k < 3; k++) if (c[k] > c[b]) b = k; nx[i] = b; }
-    lv = nx; }
-  // one warm lift a step: the mean change over the step's pixels, rounded
-  const sum = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]];
-  for (let i = 0; i < N; i++) { const k = lv[i]; if (k <= 0) continue; const a = i * 4; for (let c = 0; c < 3; c++) sum[k][c] += L[a + c] - O[a + c]; sum[k][3]++; }
-  const lift = sum.map(t => t[3] ? [0, 1, 2].map(c => Math.round(t[c] / t[3])) : [0, 0, 0]); let n = 0;
-  for (let i = 0; i < N; i++) { const k = lv[i]; if (k < 0) continue; const a = i * 4;
-    for (let c = 0; c < 3; c++) L[a + c] = Math.max(0, Math.min(255, O[a + c] + lift[k][c])); n++; }
+  const nb = (i) => { const x = i % W, y = (i / W) | 0, o = []; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { if (!dx && !dy) continue; const X = x + dx, Y = y + dy; if (X >= 0 && Y >= 0 && X < W && Y < H) o.push(Y * W + X); } return o; };
+  // repeated until nothing changes (an island that took its colour from a neighbour that itself went can be left alone)
+  for (let pass = 0, did = 1; did && pass < 6; pass++) { const seen = new Uint8Array(N); did = 0;
+  for (let s0 = 0; s0 < N; s0++) { if (seen[s0] || !px[s0 * 4 + 3]) continue; const c = colOf(px, s0), comp = [s0]; seen[s0] = 1;
+    for (let q = 0; q < comp.length; q++) for (const j of nb(comp[q])) { if (seen[j] || colOf(px, j) !== c) continue; seen[j] = 1; comp.push(j); }
+    if (comp.length > SPECK || warm.has(c)) continue;
+    if (comp.some(i => inKeep(i % W, (i / W) | 0) || TUNING.keepSliver.test(tagAt(r.fr, i)))) continue;
+    const votes = new Map(); for (const i of comp) for (const j of nb(i)) { const cj = colOf(px, j); if (cj < 0 || cj === c) continue; votes.set(cj, (votes.get(cj) || 0) + 1); }
+    let best = -1, bn = 0; for (const [k, v] of votes) if (v > bn || (v === bn && k < best)) { best = k; bn = v; } if (best < 0) continue;
+    for (const i of comp) put(px, i, best); n += comp.length; did++; } }
   return n; }
 
 /** The ink box of a picture { x0, y0, x1, y1 } (inclusive). */
@@ -204,4 +232,4 @@ function measure(im) { const W = im.w, H = im.h, p = im.rgba, N = W * H, c = new
       if (a !== b && b >= 0 && c[i - 1] === b && c[i - W] === b && c[i + W] === b && c[i - W - 1] === a && c[i - W + 1] === a && c[i + W - 1] === a && c[i + W + 1] === a) checker++; } }
   return { alpha, keyline: key, lone, checker, ring, ringDark, ringDarkShare: ring ? ringDark / ring : 0, palette: pal.size }; }
 
-module.exports = { TUNING, WARM, SE, CE, PPU, h2r, flatten, blobs, unify, courses, rowsEvery, colsEvery, letters, warmGlass, despeckle, meshTint, pools, POOL, glow, ink, canvasFor, fit, measure };
+module.exports = { TUNING, WARM, SE, CE, PPU, h2r, flatten, open, OPEN, blobs, unify, courses, rowsEvery, colsEvery, letters, warmGlass, despeckle, meshTint, glow, speck, GLASS, SPECK, ink, canvasFor, fit, measure };
