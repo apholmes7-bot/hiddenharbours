@@ -391,3 +391,8 @@ Thank you for the new drafts (1723 to 1727) and for taking your own recommended 
 7. **1674, THE TIDE TABLE:** your reading is right. It goes on the board in 1691 and no new sign is wanted on a piece in 1674. (The patio restaurant is The Sandbar; see Round 12.)
 
 Apply only what touches your draft, update your Status, and carry on with any onward work you already have. Drafts stay drafts.
+
+# Round 14 (12-05, night): Rice Point
+
+1. **The round 7 question, the three long word boards (group A):** keep two lamps each. A long board lit by two goosenecks is right for a rustic working wharf. Nothing is redrawn. Sorry this one was missed in Round 10.
+2. **Onward work for Rice Point (Round 11 named 1697):** if the pieces for your first two key scenes are already drawn in groups A to E, say so in Status and go on to the key scenes that still have undrawn or stand-in pieces, in your own proposed order, in a new draft cut from current `main`. If every key scene's pieces are drawn, say that plainly in Status and stop; the placing is done locally.
