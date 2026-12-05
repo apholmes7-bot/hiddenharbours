@@ -86,7 +86,9 @@ namespace HiddenHarbours.Fishing
             public bool TryIsGiftable(string itemId, out bool giftable)
             {
                 FishSpeciesDef d = Get(itemId);
-                giftable = d != null && d.Giftable;
+                // A catch held under someone else's licence is his, not the player's to give (owner ruling
+                // 2026-12-04): it goes back to the holder through his hand-over row, never as a gift.
+                giftable = d != null && d.Giftable && !UnderLicence.IsHoldersCatch(itemId, GameServices.Licenses);
                 return d != null;
             }
 

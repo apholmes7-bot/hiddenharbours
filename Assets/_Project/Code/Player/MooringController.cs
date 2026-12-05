@@ -122,17 +122,26 @@ namespace HiddenHarbours.Player
         private void OnEnable()
         {
             _mode = ControlMode.OnFoot;
+            _carried = false;
             EventBus.Subscribe<ControlModeChanged>(OnControlModeChanged);
+            EventBus.Subscribe<CarriedAboardChanged>(OnCarriedAboardChanged);
         }
 
         private void OnDisable()
         {
             EventBus.Unsubscribe<ControlModeChanged>(OnControlModeChanged);
+            EventBus.Unsubscribe<CarriedAboardChanged>(OnCarriedAboardChanged);
             CastActionClaim.Reset();      // never leave the rod wedged off behind a torn-down rope
         }
 
         /// <summary>Public so tests can drive the mode gate through the same path the bus uses.</summary>
         public void OnControlModeChanged(ControlModeChanged e) => _mode = e.Mode;
+
+        private bool _carried;
+
+        /// <summary>True while somebody else's boat is carrying him (<see cref="CarriedAboardChanged"/>):
+        /// the rope stands down. Public so tests can drive it through the same path the bus uses.</summary>
+        public void OnCarriedAboardChanged(CarriedAboardChanged e) => _carried = e.Carried;
 
         /// <summary>Wire the controller in one call (region builders / tests; the direct-configure
         /// convention).</summary>
@@ -172,6 +181,17 @@ namespace HiddenHarbours.Player
         {
             RefreshNearCleat();
             SyncPhaseWithMooring();
+
+            // Carried on somebody else's deck (a hand on a skipper's boat): the mode reads OnDeck, but the
+            // cleats under his hand are hers and the line is his own boat's. Nothing to take up or work.
+            if (_carried)
+            {
+                _nearCleat = null;
+                if (_phase == MooringPhase.WindBack) { _phase = MooringPhase.Idle; ResetGesture(); }
+                CastActionClaim.IsClaimed = false;
+                _actionWasHeld = actionHeld;
+                return;
+            }
 
             // The rope claims the cast flick by PROXIMITY (see CastActionClaim): in reach of a workable
             // cleat, the flick throws a line rather than a handline. Race-free by construction.

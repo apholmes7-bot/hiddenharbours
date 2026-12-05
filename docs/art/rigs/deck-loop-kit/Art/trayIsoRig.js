@@ -21,6 +21,29 @@
      slots(dir,fill), opening(dir), nestStep(elev), stackStep(elev) }. */
 (function (root) {
   const K = root.IsoSolid;
+  // FLAT STEPPED TONES (owner ruling 2026-12-04: boats, buoys and what stands on their decks).
+  // The shared turntable (isoSolid.js, untouched) orders a 4x4 dither between two ramp steps
+  // wherever a face's tone falls between them. flatTones() lands each face's tone exactly ON its
+  // nearer step for the facing being drawn (a ramp bias, the lever `b` already is), so the dither
+  // never fires and every face is one flat colour. Same ramps, same number of steps. {flat:false}
+  // is the A/B and renders exactly as before.
+  const FLAT_TONES = true;
+  function flatTones(F, MATS, dir, elev, o){
+    if (!(o && o.flat != null ? o.flat : FLAT_TONES)) return F;
+    const B = K.camBasis({ dir, elev }), L = K.LN, first = MATS[Object.keys(MATS)[0]];
+    return F.map((f) => {
+      const M = MATS[f.mat] || first, s = (M.ramp.length - 1) / 4;   // the turntable's ramp scale
+      if (!(s > 0)) return f;                                          // a one-colour ramp has no step
+      const p = f.v.map(([x, y, z]) => K.proj(x, y, z, B, 0, 0));
+      const ux = p[1].xr - p[0].xr, uy = p[1].yr - p[0].yr, uz = p[1].zr - p[0].zr;
+      const vx = p[2].xr - p[0].xr, vy = p[2].yr - p[0].yr, vz = p[2].zr - p[0].zr;
+      let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+      const m = Math.hypot(nx, ny, nz) || 1; nx /= m; ny /= m; nz /= m;
+      const t = (nx * L[0] + (ny * B.se + nz * B.ce) * L[1] + (-ny * B.ce + nz * B.se) * L[2]) * K.GAIN
+              + K.BIAS + (f.b || 0);
+      return Object.assign({}, f, { b: (f.b || 0) + (Math.round(t * s) - t * s) / s });
+    });
+  }
   const W = 48, H = 44, cx = 24, cy = 34, S = 32;
   const KEY = '#0f1614';
   // ADR 0031 — the ring is retired; the silhouette is carried by the form's own dark side.
@@ -87,9 +110,10 @@
     opts=opts||{};
     if(!_F) _F=facesOf();
     const ramp=(COLOURS[opts.colour]||COLOURS.grey).ramp;
-    return K.paint(_F, { W,H,cx,cy, dir, elev:opts.elev, key:KEY,
+    const MATS={ WALL:{ramp,off:0}, INNER:{ramp,off:-1} };
+    return K.paint(flatTones(_F, MATS, dir, opts.elev, opts), { W,H,cx,cy, dir, elev:opts.elev, key:KEY,
       keyline: keylineOpt(opts),
-      MATS:{ WALL:{ramp,off:0}, INNER:{ramp,off:-1} } });
+      MATS });
   }
   const FILLZ={ empty:0, few:1, half:2, full:2, brim:3 };
   function slots(dir, fill, opts){
