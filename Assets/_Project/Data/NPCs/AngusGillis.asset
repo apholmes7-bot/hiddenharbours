@@ -17,7 +17,7 @@ MonoBehaviour:
   Kind: 0
   Dialogue: {fileID: 11400000, guid: 9e34538e677944eaaea1e89f7c86c210, type: 2}
   CompletionFlag: met_angus
-  Build: {fileID: 11400000, guid: 2b27ab4c0b694b5f806e0d25514ca44a, type: 2}
+  Build: {fileID: 11400000, guid: e4d2d52169a974e369df5a9a72f1e215, type: 2}
   Gifts:
     LovedItemIds:
     - fish.lobster

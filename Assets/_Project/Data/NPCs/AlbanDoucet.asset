@@ -18,7 +18,7 @@ MonoBehaviour:
   Dialogue: {fileID: 11400000, guid: de52e906790b0e44af8f9a52272e0714, type: 2}
   CompletionFlag: 
   Voice: {fileID: 0}
-  Build: {fileID: 11400000, guid: 2b27ab4c0b694b5f806e0d25514ca44a, type: 2}
+  Build: {fileID: 11400000, guid: e9947671edf61bb2afb6284eebb90dbd, type: 2}
   Gifts:
     LovedItemIds:
     - fish.atlantic_cod
