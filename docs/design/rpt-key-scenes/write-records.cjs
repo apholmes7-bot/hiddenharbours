@@ -11,7 +11,8 @@
    height raster at its place (bilinear, the way the water reads it), a deck row's off the wharf deck (+3.4 on the head; the
    approach ramps from the yard's +4.0 to +3.4), a mount row's from its host's anchor (given in the plan). With --check nothing
    is written: the script says which file would change and exits 1 if any would. A second run over an unchanged tree changes
-   no byte. A row's sign (the words on its board) is the art's and the words lane's: it stays in the plan and the piece's sidecar and is
+   no byte. A run row (row.run: the wharf deck, a crib face, the fenders) is one piece tiled along a line of the wharf frame; its
+   record row stands at the run's middle and carries every tile's place, height and bed (rpt.run, rpt.tiles). A row's sign (the words on its board) is the art's and the words lane's: it stays in the plan and the piece's sidecar and is
    never written into a record (a record's boards carry words-table ids, and Rice Point has no table yet). */
 const fs = require('fs'), path = require('path'), zlib = require('zlib'), crypto = require('crypto');
 const HERE = __dirname, ROOT = path.resolve(HERE, '../../..');
@@ -62,7 +63,7 @@ const optValue = (v) => typeof v === 'number' ? num(v) : typeof v === 'string' ?
 
 // ---- the wharf frame and a row's place ---------------------------------------------------------------------------------------------------
 function frame() { const p = JSON.parse(fs.readFileSync(path.join(GROUND, 'plan.json'), 'utf8')), f = p.wharf.frame;
-  return { root: f.root, u: f.u, v: f.v, deckZ: p.wharf.deck.z, yardZ: p.wharf.yard.z, approach: p.wharf.cribs.find(c => c.id === 'crib.rpt_approach'), id: p.id };
+  return { root: f.root, u: f.u, v: f.v, deckZ: p.wharf.deck.z, yardZ: p.wharf.yard.z, approach: p.wharf.cribs.find(c => c.id === 'crib.rpt_approach'), id: p.id, levels: p.tide.levels };
 }
 function place(row, F) {
   if (row.at) return row.at.slice();
@@ -72,6 +73,25 @@ function place(row, F) {
 /* the deck's height at a wharf-frame u: the head (u 20..32) at deckZ, the approach (u -18..20) ramping from the yard's z */
 function deckAt(row, F, ground) { if (row.z != null) return row.z; if (!row.uv) return ground; const u = row.uv[0];
   if (u >= 20) return F.deckZ; if (u <= -18) return F.yardZ; return F.yardZ + (F.deckZ - F.yardZ) * (u + 18) / 38; }
+
+/* a run row (row.run): one tiling piece repeated along a line of the wharf frame, the deck, a crib face or the fenders on it.
+   run: { along: 'u' | 'v' (the frame axis it runs on; the row's uv gives the other), from, to (that axis), tiles (how many),
+   face: 'E' (looks out along +u: the head's face) | 'S' (looks along -v: the head's end, the approach's south side) | none (a deck),
+   at: 'centres' (a tile in the middle of each length, the default) | 'joints' (on the joints between, every `every`th: the fenders),
+   w (a deck's two sides, across the run, in the piece's own n) }. Each tile's place and deck height are worked out here and
+   written into the record (rpt.tiles), so a placer reads them, never works them out again; so is a face's bed at the tile's two ends
+   (one bed at a joint): the seabed BED_OFF metres out from the face, in BED_STEP steps, never deeper than BED_UNDER under the spring
+   low (what the sea covers at every tide is the tidal face's to hide, so drawing deeper buys nothing) and never above the deck. */
+const BED_OFF = 0.75, BED_STEP = 0.2, BED_UNDER = 0.4, r6 = (v) => Math.round(v * 1e6) / 1e6;
+function runTiles(row, F, G) { const R = row.run, L = (R.to - R.from) / R.tiles, fixed = R.along === 'u' ? row.uv[1] : row.uv[0], uvAt = (t) => R.along === 'u' ? [t, fixed] : [fixed, t];
+  const out = R.face === 'E' ? [1, 0] : R.face === 'S' ? [0, -1] : null, floor = F.levels.spring_low - BED_UNDER, zAt = (t) => deckAt({ uv: uvAt(t) }, F, null);
+  const bed = (t) => { const uv = uvAt(t), p = place({ uv: [uv[0] + out[0] * BED_OFF, uv[1] + out[1] * BED_OFF] }, F); return r3(Math.min(zAt(t), Math.max(Math.round(G.z(p[0], p[1]) / BED_STEP) * BED_STEP, floor))); };
+  const ts = []; if (R.at === 'joints') { for (let j = R.every || 1; j < R.tiles; j += R.every || 1) ts.push(R.from + j * L); } else for (let k = 0; k < R.tiles; k++) ts.push(R.from + (k + 0.5) * L);
+  const tiles = ts.map(t => { const xy = place({ uv: uvAt(t) }, F), T = [r3(xy[0]), r3(xy[1]), r3(zAt(t))]; if (out) { if (R.at === 'joints') T.push(bed(t)); else T.push(bed(t - L / 2), bed(t + L / 2)); } return T; });
+  const spec = { along: R.along, from: R.from, to: R.to, tiles: R.tiles, L: r6(L), slope: R.along === 'u' ? r6((zAt(R.to) - zAt(R.from)) / (R.to - R.from)) : 0, face: R.face || null, at: R.at || 'centres', every: R.every || 1,
+    bands: [F.levels.neap_high, F.levels.spring_high], tile: out ? (R.at === 'joints' ? 'x, y, z, bed' : 'x, y, z, bed at -L/2, bed at +L/2') : 'x, y, z' };
+  if (R.w) spec.w = R.w; return { spec, tiles };
+}
 
 // ---- one record ----------------------------------------------------------------------------------------------------------------------
 function record(scene, plan, F, G, srcLine) {
@@ -85,6 +105,7 @@ function record(scene, plan, F, G, srcLine) {
     if (z == null || !isFinite(z)) throw new Error(row.id + ': no height (a mount row needs anchorZ)');
     const opts = Object.assign({}, row.options || {}); if (row.uv) opts['rpt.uv'] = row.uv; if (row.size) opts['rpt.sizeM'] = row.size; if (row.note) opts['rpt.note'] = row.note;
     if (row.ref) opts['rpt.reference'] = row.ref; opts['rpt.group'] = row.group; opts['rpt.groundZ'] = r3(g);
+    if (row.run) { const R = runTiles(row, F, G); opts['rpt.run'] = R.spec; opts['rpt.tiles'] = R.tiles; }
     put('  - Id: ' + row.id); put('    Kind: ' + row.kind); put('    Owner: ' + scalar(row.owner || '')); put('    Kit: ' + scalar(row.kit)); put('    Piece: ' + scalar(row.piece)); put('    State: ' + scalar(row.state || ''));
     put('    At: {x: ' + num(xy[0]) + ', y: ' + num(xy[1]) + '}'); put('    Z: ' + num(z)); put('    StandsOn: ' + stands); put('    MountHost: ' + scalar(row.host || '')); put('    MountAnchor: ' + scalar(row.anchor || ''));
     put('    HasFoot: 0'); put('    Foot: {x: 0, y: 0}'); put('    Dir: ' + (row.dir != null ? row.dir : 4)); put('    HasSortY: 0'); put('    SortY: 0'); put('    Layer: ' + scalar(row.layer || '')); put('    Walk: ' + scalar(row.walk || ''));
@@ -104,7 +125,10 @@ function validate(plan, F, G) {
       if (!r.kit || !r.piece) throw new Error(r.id + ': kit and piece'); if (!/^[A-E]$|^ref$|^owned$/.test(r.group || '')) throw new Error(r.id + ': group A..E, ref or owned');
       const xy = place(r, F); if (Math.abs(xy[0]) > half[0] || Math.abs(xy[1]) > half[1]) throw new Error(r.id + ' stands outside the region at ' + xy);
       if (r.host && !s.rows.some(q => q.id === r.host) && !plan.scenes.some(q => q.rows.some(x => x.id === r.host))) throw new Error(r.id + ': host ' + r.host + ' is no row');
-      if ((r.standsOn === 'mount') !== !!r.host) throw new Error(r.id + ': a mount row names its host, and only a mount row does'); } }
+      if ((r.standsOn === 'mount') !== !!r.host) throw new Error(r.id + ': a mount row names its host, and only a mount row does');
+      if (r.run) { const R = r.run; if (!r.uv || !/^[uv]$/.test(R.along) || !(R.to > R.from) || !(R.tiles >= 1 && Number.isInteger(R.tiles)) || (R.face != null && !/^[ES]$/.test(R.face)) || (R.at != null && !/^(centres|joints)$/.test(R.at)))
+        throw new Error(r.id + ': a run needs uv, along u or v, from < to, a whole number of tiles, face E or S or none, at centres or joints');
+        const c = R.along === 'u' ? r.uv[0] : r.uv[1]; if (Math.abs(c - (R.from + R.to) / 2) > 1e-6) throw new Error(r.id + ': a run row stands at the middle of its run'); } } }
   return seen;
 }
 

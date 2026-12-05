@@ -1,0 +1,185 @@
+{
+ "schema": "hidden-harbours/rpt-piece@1",
+ "generatedBy": "rice-point-kit/bake.cjs, RptHarbour 1.3 (Rice Point group A, 12-05: lamp kinds, rustic era)",
+ "key": "RptHarbour_harbourOffice",
+ "piece": "harbourOffice",
+ "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+ "name": "The harbour office",
+ "defType": "BuildingDef",
+ "scenes": [
+  "keyscene.rpt_harbour_works"
+ ],
+ "ids": [
+  "shed.rpt_store"
+ ],
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece stands square to the grid: the camera sees its roof and its south front.",
+ "sprite": {
+  "file": "RptHarbour_harbourOffice.png",
+  "w": 406,
+  "h": 315,
+  "pivotPx": [
+   203,
+   202
+  ],
+  "pivotUnity": [
+   0.5,
+   0.35873
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "turnDeg": 0,
+  "night": "RptHarbour_harbourOffice_night.png"
+ },
+ "sizeM": {
+  "e": 12,
+  "n": 8,
+  "h": 7.2
+ },
+ "bounds": {
+  "e": [
+   -6.3,
+   6.3
+  ],
+  "n": [
+   -5.45,
+   4.3
+  ],
+  "z": [
+   0,
+   7.2
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footM": [
+  -6,
+  6,
+  -4,
+  4
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -6,
+     -4
+    ],
+    [
+     6,
+     -4
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     -6,
+     4
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -4,
+  "pivotYOffsetUnits": -2.571,
+  "southBoundary": [
+   [
+    -6,
+    -4
+   ],
+   [
+    6,
+    -4
+   ]
+  ],
+  "note": "YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. The piece is square to the grid, so one sort line holds along its whole front. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "anchors": {},
+ "stations": [],
+ "door": {
+  "at": [
+   1.4,
+   -4,
+   0.3
+  ],
+  "facing": "S (the front the camera sees)",
+  "px": [
+   247.8,
+   276.923
+  ]
+ },
+ "era": "rustic",
+ "sign": {
+  "words": "HARBOUR OFFICE",
+  "on": "its south front, the one the camera sees: a painted board, its letters one art pixel per pixel and no border, under gooseneck lamps that the game lights (light.lights)",
+  "record": "the record’s Words stay empty: there is no Rice Point words table yet, so the words are painted into the picture"
+ },
+ "options": {},
+ "light": {
+  "emitters": [
+   "win"
+  ],
+  "when": "dusk to dawn (the game’s lamp rule)",
+  "lights": [
+   {
+    "at": [
+     0.323,
+     -4.42,
+     3.368
+    ],
+    "px": [
+     213.342,
+     210.366
+    ],
+    "kind": "incandescent",
+    "colour": "#ffd9a0",
+    "intensity": 0.55,
+    "reachM": 2.6,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     2.477,
+     -4.42,
+     3.368
+    ],
+    "px": [
+     282.258,
+     210.366
+    ],
+    "kind": "incandescent",
+    "colour": "#ffd9a0",
+    "intensity": 0.55,
+    "reachM": 2.6,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     0.55,
+     -4.3,
+     2.15
+    ],
+    "px": [
+     220.6,
+     237.744
+    ],
+    "kind": "incandescent",
+    "colour": "#ffd9a0",
+    "intensity": 0.4,
+    "reachM": 2.2,
+    "when": "night",
+    "castsShadows": true
+   }
+  ]
+ },
+ "residence": null
+}

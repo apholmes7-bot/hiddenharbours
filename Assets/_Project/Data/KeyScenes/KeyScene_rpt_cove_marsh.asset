@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: keyscene.rpt_cove_marsh
   DisplayName: the cove head
   RegionId: region.rice_point
-  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 26220 bytes, sha256 94e5ca4c31c4d3a935c2cfd20870f1ebf8a3f44c34f5f72caf63a2b9a3729c49, scene keyscene.rpt_cove_marsh
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 28751 bytes, sha256 0e5feb297c3297a7f21370e8f6a17c74638841d660235f551080b99bc096a247, scene keyscene.rpt_cove_marsh
   Placed: 0
   Pieces:
   - Id: plant.rpt_marsh_cordgrass_1

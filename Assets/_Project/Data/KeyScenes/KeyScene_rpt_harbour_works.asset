@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: keyscene.rpt_harbour_works
   DisplayName: the harbour works
   RegionId: region.rice_point
-  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 26220 bytes, sha256 94e5ca4c31c4d3a935c2cfd20870f1ebf8a3f44c34f5f72caf63a2b9a3729c49, scene keyscene.rpt_harbour_works
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 28751 bytes, sha256 0e5feb297c3297a7f21370e8f6a17c74638841d660235f551080b99bc096a247, scene keyscene.rpt_harbour_works
   Placed: 0
   Pieces:
   - Id: shed.rpt_store
@@ -24,14 +24,14 @@ MonoBehaviour:
     Kit: RptHarbour (rice-point-kit/rptHarbour.js)
     Piece: harbourOffice
     State: 
-    At: {x: -110.861, y: -85.004}
+    At: {x: -107.807, y: -83.51}
     Z: 4
     StandsOn: ground
     MountHost: 
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 7
+    Dir: 4
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -43,9 +43,9 @@ MonoBehaviour:
     Words: []
     Options:
     - Key: rpt.uv
-      Value: '[-28,-12]'
+      Value: '[-26,-9.25]'
     - Key: rpt.sizeM
-      Value: '[12,8,5.5]'
+      Value: '[12,8,7.2]'
     - Key: rpt.note
       Value: 'the old store reopened as the harbour office and store: shingled, a board sign over the door, two gooseneck lamps, single-pane windows lit at night'
     - Key: rpt.group
@@ -65,7 +65,7 @@ MonoBehaviour:
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 6
+    Dir: 4
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -92,14 +92,14 @@ MonoBehaviour:
     Kit: RptHarbour (rice-point-kit/rptHarbour.js)
     Piece: weighShed
     State: 
-    At: {x: -94.727, y: -71.199}
+    At: {x: -94.207, y: -68.08}
     Z: 4
     StandsOn: ground
     MountHost: 
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 6
+    Dir: 4
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -111,9 +111,9 @@ MonoBehaviour:
     Words: []
     Options:
     - Key: rpt.uv
-      Value: '[-20.2,7.75]'
+      Value: '[-21.2,10.75]'
     - Key: rpt.sizeM
-      Value: '[3.6,4.4,3.4]'
+      Value: '[3.6,4.4,4.3]'
     - Key: rpt.note
       Value: a small shed over the platform scale where the catch is weighed before the truck
     - Key: rpt.group
@@ -307,7 +307,7 @@ MonoBehaviour:
     - Key: rpt.uv
       Value: '[-49,6]'
     - Key: rpt.sizeM
-      Value: '[1.4,1,1.4]'
+      Value: '[1.4,1.1,1.4]'
     - Key: rpt.note
       Value: a timber drum of trawl warp on its side
     - Key: rpt.group
@@ -341,7 +341,7 @@ MonoBehaviour:
     - Key: rpt.uv
       Value: '[-47.5,8.5]'
     - Key: rpt.sizeM
-      Value: '[1.4,1,1.4]'
+      Value: '[1.4,1.1,1.4]'
     - Key: rpt.group
       Value: A
     - Key: rpt.groundZ
@@ -384,14 +384,14 @@ MonoBehaviour:
     Kit: wharfDecor
     Piece: bench
     State: 
-    At: {x: -105.08, y: -82.634}
+    At: {x: -110.608, y: -88.41}
     Z: 4
     StandsOn: ground
     MountHost: 
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 7
+    Dir: 4
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -403,7 +403,7 @@ MonoBehaviour:
     Words: []
     Options:
     - Key: rpt.uv
-      Value: '[-24,-7.2]'
+      Value: '[-26.183,-14.891]'
     - Key: rpt.reference
       Value: Art/Sprites/Wharf/Decor
     - Key: rpt.group

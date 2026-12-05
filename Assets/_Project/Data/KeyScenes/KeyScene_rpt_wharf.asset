@@ -15,14 +15,14 @@ MonoBehaviour:
   Id: keyscene.rpt_wharf
   DisplayName: the trawler wharf
   RegionId: region.rice_point
-  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 26220 bytes, sha256 94e5ca4c31c4d3a935c2cfd20870f1ebf8a3f44c34f5f72caf63a2b9a3729c49, scene keyscene.rpt_wharf
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 28751 bytes, sha256 0e5feb297c3297a7f21370e8f6a17c74638841d660235f551080b99bc096a247, scene keyscene.rpt_wharf
   Placed: 0
   Pieces:
   - Id: crib.rpt_head
     Kind: setPiece
     Owner: 
-    Kit: wharfRig2 (docs/art/rigs/wharf-rig-kit-v2)
-    Piece: crib
+    Kit: RptHarbour (rice-point-kit/rptHarbour.js)
+    Piece: deck
     State: 
     At: {x: -60.796, y: -105.852}
     Z: 3.4
@@ -42,23 +42,27 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: rpt.rotDeg
+      Value: 62.1
     - Key: rpt.uv
       Value: '[26,-7]'
     - Key: rpt.sizeM
-      Value: '[12,38,6.5]'
+      Value: '[12,38,0]'
     - Key: rpt.note
-      Value: 'the head crib, its deck +3.4; a whole wharfRig2 module, not tiles'
-    - Key: rpt.reference
-      Value: 'the shared crib family, baked for NMC by nmc-marina-kit/checks/bake-water-side.cjs; Rice Point needs its own layout bake (12 x 38 head, deck +3.4, bed to -7)'
+      Value: 'the head''s deck, +3.4: 17 tiles of 2.24 m up the face, the planks laid across; the crib under it shows as crib.rpt_face and crib.rpt_end'
     - Key: rpt.group
-      Value: ref
+      Value: A
     - Key: rpt.groundZ
       Value: 3.4
+    - Key: rpt.run
+      Value: '{"along":"v","from":-26,"to":12,"tiles":17,"L":2.235294,"slope":0,"face":null,"at":"centres","every":1,"bands":[0.99,2.2],"tile":"x, y, z","w":[-6,6]}'
+    - Key: rpt.tiles
+      Value: '[[-69.164,-121.656,3.4],[-68.118,-119.681,3.4],[-67.072,-117.705,3.4],[-66.026,-115.73,3.4],[-64.98,-113.754,3.4],[-63.934,-111.779,3.4],[-62.888,-109.803,3.4],[-61.842,-107.828,3.4],[-60.796,-105.852,3.4],[-59.751,-103.876,3.4],[-58.705,-101.901,3.4],[-57.659,-99.925,3.4],[-56.613,-97.95,3.4],[-55.567,-95.974,3.4],[-54.521,-93.999,3.4],[-53.475,-92.023,3.4],[-52.429,-90.048,3.4]]'
   - Id: crib.rpt_approach
     Kind: setPiece
     Owner: 
-    Kit: wharfRig2 (docs/art/rigs/wharf-rig-kit-v2)
-    Piece: crib
+    Kit: RptHarbour (rice-point-kit/rptHarbour.js)
+    Piece: deck
     State: 
     At: {x: -79.616, y: -87.968}
     Z: 3.7
@@ -78,18 +82,182 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: rpt.rotDeg
+      Value: -27.9
     - Key: rpt.uv
       Value: '[1,0]'
     - Key: rpt.sizeM
-      Value: '[8,38,5]'
+      Value: '[38,8,0]'
     - Key: rpt.note
-      Value: 'the approach crib, its deck ramping from the yard''s +4.0 to the head''s +3.4'
-    - Key: rpt.reference
-      Value: as crib.rpt_head
+      Value: 'the approach deck, ramping from the yard''s +4.0 to the head''s +3.4: 17 tiles of 2.24 m, the planks laid across'
     - Key: rpt.group
-      Value: ref
+      Value: A
     - Key: rpt.groundZ
       Value: 3.7
+    - Key: rpt.run
+      Value: '{"along":"u","from":-18,"to":20,"tiles":17,"L":2.235294,"slope":-0.015789,"face":null,"at":"centres","every":1,"bands":[0.99,2.2],"tile":"x, y, z","w":[-4,4]}'
+    - Key: rpt.tiles
+      Value: '[[-95.421,-79.601,3.982],[-93.445,-80.647,3.947],[-91.47,-81.693,3.912],[-89.494,-82.738,3.876],[-87.518,-83.784,3.841],[-85.543,-84.83,3.806],[-83.567,-85.876,3.771],[-81.592,-86.922,3.735],[-79.616,-87.968,3.7],[-77.641,-89.014,3.665],[-75.665,-90.06,3.629],[-73.69,-91.106,3.594],[-71.714,-92.151,3.559],[-69.738,-93.197,3.524],[-67.763,-94.243,3.488],[-65.787,-95.289,3.453],[-63.812,-96.335,3.418]]'
+  - Id: crib.rpt_face
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptHarbour.js)
+    Piece: cribFace
+    State: 
+    At: {x: -55.494, y: -108.659}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 5
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.rotDeg
+      Value: 62.1
+    - Key: rpt.uv
+      Value: '[32,-7]'
+    - Key: rpt.sizeM
+      Value: '[0.14,38,6]'
+    - Key: rpt.note
+      Value: 'the head''s face, where boats lie: the cap log over the stone-filled log crib, from the deck down to the bed, 17 tiles'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: -1.931
+    - Key: rpt.run
+      Value: '{"along":"v","from":-26,"to":12,"tiles":17,"L":2.235294,"slope":0,"face":"E","at":"centres","every":1,"bands":[0.99,2.2],"tile":"x, y, z, bed at -L/2, bed at +L/2"}'
+    - Key: rpt.tiles
+      Value: '[[-63.861,-124.464,3.4,-2.6,-2.6],[-62.815,-122.488,3.4,-2.6,-2.6],[-61.769,-120.513,3.4,-2.6,-2.6],[-60.723,-118.537,3.4,-2.6,-2.6],[-59.677,-116.562,3.4,-2.6,-2.6],[-58.631,-114.586,3.4,-2.6,-2.6],[-57.585,-112.611,3.4,-2.6,-2.6],[-56.54,-110.635,3.4,-2.6,-2.6],[-55.494,-108.659,3.4,-2.6,-2.6],[-54.448,-106.684,3.4,-2.6,-2.6],[-53.402,-104.708,3.4,-2.6,-2.6],[-52.356,-102.733,3.4,-2.6,-2.6],[-51.31,-100.757,3.4,-2.6,-2.6],[-50.264,-98.782,3.4,-2.6,-2.6],[-49.218,-96.806,3.4,-2.6,-2.6],[-48.172,-94.831,3.4,-2.6,-2.6],[-47.127,-92.855,3.4,-2.6,-2.6]]'
+  - Id: crib.rpt_end
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptHarbour.js)
+    Piece: cribFace
+    State: 
+    At: {x: -69.687, y: -122.644}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 3
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.rotDeg
+      Value: -27.9
+    - Key: rpt.uv
+      Value: '[26,-26]'
+    - Key: rpt.sizeM
+      Value: '[12,0.14,6]'
+    - Key: rpt.note
+      Value: 'the head''s south end, 5 tiles of 2.4 m'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: -2.428
+    - Key: rpt.run
+      Value: '{"along":"u","from":20,"to":32,"tiles":5,"L":2.4,"slope":0,"face":"S","at":"centres","every":1,"bands":[0.99,2.2],"tile":"x, y, z, bed at -L/2, bed at +L/2"}'
+    - Key: rpt.tiles
+      Value: '[[-73.929,-120.398,3.4,-2.6,-2.6],[-71.808,-121.521,3.4,-2.6,-2.6],[-69.687,-122.644,3.4,-2.6,-2.6],[-67.565,-123.767,3.4,-2.6,-2.6],[-65.444,-124.89,3.4,-2.6,-2.6]]'
+  - Id: crib.rpt_approach_side
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptHarbour.js)
+    Piece: cribFace
+    State: 
+    At: {x: -81.488, y: -91.503}
+    Z: 3.7
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 3
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.rotDeg
+      Value: -27.9
+    - Key: rpt.uv
+      Value: '[1,-4]'
+    - Key: rpt.sizeM
+      Value: '[38,0.14,6]'
+    - Key: rpt.note
+      Value: 'the approach''s south side, from the bank top down the beach, 17 tiles; its north side and the head''s inner side and north end face away from the camera'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 0.552
+    - Key: rpt.run
+      Value: '{"along":"u","from":-18,"to":20,"tiles":17,"L":2.235294,"slope":-0.015789,"face":"S","at":"centres","every":1,"bands":[0.99,2.2],"tile":"x, y, z, bed at -L/2, bed at +L/2"}'
+    - Key: rpt.tiles
+      Value: '[[-97.292,-83.136,3.982,4,3],[-95.317,-84.182,3.947,3,2.6],[-93.341,-85.228,3.912,2.6,2.2],[-91.366,-86.274,3.876,2.2,1.8],[-89.39,-87.32,3.841,1.8,1.4],[-87.414,-88.365,3.806,1.4,1],[-85.439,-89.411,3.771,1,0.6],[-83.463,-90.457,3.735,0.6,0],[-81.488,-91.503,3.7,0,-0.2],[-79.512,-92.549,3.665,-0.2,-0.4],[-77.537,-93.595,3.629,-0.4,-0.6],[-75.561,-94.641,3.594,-0.6,-0.6],[-73.586,-95.687,3.559,-0.6,-0.8],[-71.61,-96.733,3.524,-0.8,-1.2],[-69.634,-97.778,3.488,-1.2,-1.6],[-67.659,-98.824,3.453,-1.6,-2.4],[-65.683,-99.87,3.418,-2.4,-1.8]]'
+  - Id: fender.rpt_face
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptHarbour.js)
+    Piece: fender
+    State: 
+    At: {x: -55.494, y: -108.659}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 5
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.rotDeg
+      Value: 62.1
+    - Key: rpt.uv
+      Value: '[32,-7]'
+    - Key: rpt.sizeM
+      Value: '[0.34,0.32,6.2]'
+    - Key: rpt.note
+      Value: 'the fender run: a creosoted pile on every second joint of the face''s tiles, 8 in all, clear of the two ladders'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: -1.931
+    - Key: rpt.run
+      Value: '{"along":"v","from":-26,"to":12,"tiles":17,"L":2.235294,"slope":0,"face":"E","at":"joints","every":2,"bands":[0.99,2.2],"tile":"x, y, z, bed"}'
+    - Key: rpt.tiles
+      Value: '[[-62.292,-121.5,3.4,-2.6],[-60.2,-117.549,3.4,-2.6],[-58.108,-113.598,3.4,-2.6],[-56.017,-109.647,3.4,-2.6],[-53.925,-105.696,3.4,-2.6],[-51.833,-101.745,3.4,-2.6],[-49.741,-97.794,3.4,-2.6],[-47.649,-93.843,3.4,-2.6]]'
   - Id: prop.rpt_bollard_face_1
     Kind: setPiece
     Owner: 
@@ -553,17 +721,17 @@ MonoBehaviour:
   - Id: prop.rpt_head_derrick
     Kind: setPiece
     Owner: 
-    Kit: nmcSetPieces
-    Piece: wharfCrane
+    Kit: RptHarbour (rice-point-kit/rptHarbour.js)
+    Piece: derrick
     State: 
-    At: {x: -58.135, y: -110.656}
+    At: {x: -62.85, y: -117.211}
     Z: 3.4
     StandsOn: deck
     MountHost: 
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 5
+    Dir: 4
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -575,13 +743,13 @@ MonoBehaviour:
     Words: []
     Options:
     - Key: rpt.uv
-      Value: '[30.6,-10]'
+      Value: '[29.5,-18]'
+    - Key: rpt.sizeM
+      Value: '[9.75,3.45,7.2]'
     - Key: rpt.note
-      Value: lifts the catch out of the hold at the face
-    - Key: rpt.reference
-      Value: 'the NMC wharf crane (nmc-set-pieces-kit); its jib swings over the berth'
+      Value: 'a 1970s steel stiff-leg derrick in red oxide: its boom rises east over the berth and lifts the catch out of the hold at the face'
     - Key: rpt.group
-      Value: ref
+      Value: A
     - Key: rpt.groundZ
       Value: 3.4
   - Id: shed.rpt_head_shed
@@ -590,14 +758,14 @@ MonoBehaviour:
     Kit: RptHarbour (rice-point-kit/rptHarbour.js)
     Piece: gearStore
     State: 
-    At: {x: -53.544, y: -92.153}
+    At: {x: -53.895, y: -92.816}
     Z: 3.4
     StandsOn: deck
     MountHost: 
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 5
+    Dir: 4
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -609,9 +777,9 @@ MonoBehaviour:
     Words: []
     Options:
     - Key: rpt.uv
-      Value: '[26,8.5]'
+      Value: '[26,7.75]'
     - Key: rpt.sizeM
-      Value: '[6,5,4.2]'
+      Value: '[6,5,4.6]'
     - Key: rpt.note
       Value: 'the head shed rebuilt as the wharf''s gear store; a word sign on its face wall, two gooseneck lamps, single-pane windows'
     - Key: rpt.group
@@ -624,14 +792,14 @@ MonoBehaviour:
     Kit: RptHarbour (rice-point-kit/rptHarbour.js)
     Piece: iceHouse
     State: 
-    At: {x: -58.665, y: -100.757}
+    At: {x: -61.004, y: -105.176}
     Z: 3.4
     StandsOn: deck
     MountHost: 
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 5
+    Dir: 4
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -643,9 +811,9 @@ MonoBehaviour:
     Words: []
     Options:
     - Key: rpt.uv
-      Value: '[25.5,-1.5]'
+      Value: '[25.5,-6.5]'
     - Key: rpt.sizeM
-      Value: '[7,7,7.5]'
+      Value: '[7,7,8.1]'
     - Key: rpt.note
       Value: 'the ice house: a flake-ice plant over an insulated bin, its chute to the face; a word sign on the face wall'
     - Key: rpt.group
@@ -658,14 +826,14 @@ MonoBehaviour:
     Kit: RptHarbour (rice-point-kit/rptHarbour.js)
     Piece: iceChute
     State: 
-    At: {x: -55.572, y: -102.395}
+    At: {x: -57.504, y: -105.177}
     Z: 7.9
     StandsOn: mount
     MountHost: structure.rpt_ice_house
     MountAnchor: chute
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 5
+    Dir: 4
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -677,11 +845,11 @@ MonoBehaviour:
     Words: []
     Options:
     - Key: rpt.uv
-      Value: '[29,-1.5]'
+      Value: '[28.594,-4.863]'
     - Key: rpt.sizeM
-      Value: '[0.7,5,0.7]'
+      Value: '[6.8,0.6,2]'
     - Key: rpt.note
-      Value: 'a hinged steel chute from the ice house''s face wall, 4.5 m over the deck, out over the hold of a boat at the face'
+      Value: 'a hinged steel chute from the ice house''s east wall, 4.5 m over the deck, reaching 6.5 m out over the hold of a boat at the face (its place is the ice house''s chute anchor)'
     - Key: rpt.group
       Value: A
     - Key: rpt.groundZ

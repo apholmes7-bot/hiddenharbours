@@ -1,0 +1,172 @@
+# The Rice Point kit: group A, the wharf and the harbour works, baked
+
+The pictures for the Rice Point key-scene rows drawn by this kit's first library, `RptHarbour`
+(group A in `docs/design/rpt-key-scenes/`): the bollards and wire reels, the gear store, the ice
+house and its chute, the harbour office, the net loft, the weigh shed and the derrick, and the wharf
+itself: its deck, its crib faces and its fender run, tiled along its 28 degree face. They are drawn in node from
+the key scene records themselves (`Assets/_Project/Data/KeyScenes/KeyScene_rpt_*.asset`), through the
+same builder and rasteriser as the Nine Mile Creek buildings (`plaza-stores/nmcStores.js` on
+`nmc-set-pieces-kit/lib/coastalPass.js`), the same way `nmc-shore-kit/` bakes its two scenes. No
+editor and no browser.
+
+## What is here
+
+| Path | What |
+|---|---|
+| `rptHarbour.js` | The nine pieces, each square to the grid (its roof and its south front to the camera, as the Nine Mile Creek buildings), and the wharf's three tiling pieces (deck, crib face, fender), drawn in their run's own frame and turned onto its 28 degree face. Ramps, textures, the marine window, the plank door, the word board with its letters one pixel per pixel, the gooseneck lamps, the derrick. Sizes, feet, colliders, anchors and sign words in `KINDS`. |
+| `bake.cjs` | Reads the seven Rice Point records, lays each run row's tiles where its record lists them, draws one sprite per distinct piece (piece, turn, options), clears the lighting pass's dots, writes PNG, night overlay, `.meta`, sidecar, manifest and pin tables. |
+| `lib/host.cjs` | The node host for the rig scripts, and a PNG writer and reader. Records are read with `nmc-shore-kit/lib/keyScene.cjs`. |
+| `checks/check-kit.cjs` | Draws everything again and holds it against what is committed, and against the look rules. |
+| `contact-sheet.cjs` | Writes the review sheets under `review/`. |
+| `gameplay/*.gameplay.json` | One sidecar per sprite: bounds, foot, colliders, sort, walk, layer, mount, anchors, the door, the sign words, lights (each lamp's place, for the game to light). |
+| `pins/*.tsv` | The bake's pins as plain tables; `tiles.tsv` lists every tile of every run (row, tile, sprite, place, height). |
+| `review/` | Every piece at 1x four ways (day and night, on mid-green and mid-grey) beside a Nine Mile Creek house; each at 4x the same four ways (of a run, its first tile, and the approach side's deepest); the two scenes laid out by day and by night, every tile in place. |
+
+Sprites land in `Assets/_Project/Art/Sprites/RicePoint/Harbour/` with `rptHarbour.today.json`, the
+manifest (every row, its sprite, its place, its sort offset, every file's size and sha256, and the rows
+of the same scenes that other kits draw).
+
+## Bake, check, sheets
+
+    node docs/art/rigs/rice-point-kit/bake.cjs
+    node docs/art/rigs/rice-point-kit/checks/check-kit.cjs
+    node docs/art/rigs/rice-point-kit/contact-sheet.cjs
+
+A second bake over an unchanged tree changes no byte and keeps every `.meta` GUID. If a record, a kit
+script or a shared rig library changes, bake again; the check names what moved.
+
+## The pieces
+
+Every building and prop stands square to the grid (the owner's ruling of 12-05). Sizes, feet and walk
+outlines are region metres about the piece's ground point (the sprite's pivot): east, north, high.
+
+| sprite | rows | size m (e x n x high) | sprite px | pivot px | foot / anchor | walk outline (metres about the pivot) | sort | night |
+|---|---|---|---|---|---|---|---|---|
+| RptHarbour_bollard | 7 | 0.4 x 0.4 x 0.7 | 14 x 25 | 7, 21 | ground point; foot [-0.2, 0.2, -0.2, 0.2] | (-0.2, -0.2) (0.2, -0.2) (0.2, 0.2) (-0.2, 0.2) | south edge -0.2 m (pivot offset -0.129) | no |
+| RptHarbour_derrick | 1 | 9.75 x 3.45 x 7.2 | 314 x 191 | 100, 183 | ground point; foot [-0.35, 0.35, -0.35, 0.35] | (-0.35, -0.35) (0.35, -0.35) (0.35, 0.35) (-0.35, 0.35); (-0.427, 0.073) (-3.257, 2.903) (-2.903, 3.257) (-0.073, 0.427); (0.073, 0.427) (2.903, 3.257) (3.257, 2.903) (0.427, 0.073); (-0.6, 1.1) (0.6, 1.1) (0.6, 1.9) (-0.6, 1.9) | south edge -0.35 m (pivot offset -0.225) | no |
+| RptHarbour_gearStore | 1 | 6 x 5 x 4.6 | 210 x 231 | 105, 171 | ground point; foot [-3, 3, -2.5, 2.5] | (-3, -2.5) (3, -2.5) (3, 2.5) (-3, 2.5) | south edge -2.5 m (pivot offset -1.607) | glass; 2 lamps in the sidecar |
+| RptHarbour_iceHouse | 1 | 7 x 7 x 8.1 | 246 x 352 | 123, 264 | ground point; foot [-3.5, 3.5, -3.5, 3.5]; anchor chute at (3.5, 0, 4.5) | (-3.5, -3.5) (3.5, -3.5) (3.5, 3.5) (-3.5, 3.5) | south edge -3.5 m (pivot offset -2.25) | glass; 1 lamp in the sidecar |
+| RptHarbour_iceChute | 1 | 6.8 x 0.6 x 2 | 219 x 61 | 2, 10 | hangs from the ice house anchor `chute`, 4.5 m up its east wall; pivot = the hinge | none (overhead) | with its host, just in front | no |
+| RptHarbour_harbourOffice | 1 | 12 x 8 x 7.2 | 406 x 315 | 203, 202 | ground point; foot [-6, 6, -4, 4] | (-6, -4) (6, -4) (6, 4) (-6, 4) | south edge -4 m (pivot offset -2.571) | glass; 3 lamps in the sidecar |
+| RptHarbour_netLoft | 1 | 8 x 14 x 8.5 | 278 x 508 | 139, 361 | ground point; foot [-4, 4, -7, 7] | (-4, -7) (4, -7) (4, 7) (-4, 7) | south edge -7 m (pivot offset -4.5) | glass; 2 lamps in the sidecar |
+| RptHarbour_weighShed | 1 | 3.6 x 4.4 x 4.3 | 137 x 187 | 67, 139 | ground point; foot [-1.8, 1.8, -2.2, 2.2] | (-1.8, -2.2) (1.8, -2.2) (1.8, 2.2) (-1.8, 2.2) | south edge -2.2 m (pivot offset -1.414) | glass; 1 lamp in the sidecar |
+| RptHarbour_wireReel | 2 | 1.4 x 1.1 x 1.4 | 42 x 52 | 21, 40 | ground point; foot [-0.62, 0.62, -0.55, 0.55] | (-0.62, -0.55) (0.62, -0.55) (0.62, 0.55) (-0.62, 0.55) | south edge -0.55 m (pivot offset -0.354) | no |
+
+## The tiling pieces: the wharf's deck, crib faces and fender run
+
+The owner's ruling of 12-05 (round 2): the wharf deck, the crib face and the fender run follow the
+wharf's 28 degree face, as tiling pieces drawn here. Each is a run row in the plan (`run` in
+`rpt-key-scenes.json`); `write-records.cjs` works out every tile's place, deck height and, for a face,
+its bed at the tile's two ends, and writes them into the record (`rpt.run`, `rpt.tiles`), so a placer
+reads them and never works them out again.
+
+| run row | piece | along | tiles | what |
+|---|---|---|---|---|
+| `crib.rpt_head` | deck | v -26 to 12, at u 26 | 17 of 2.24 m | the head's deck, +3.4, planks laid across |
+| `crib.rpt_approach` | deck | u -18 to 20, at v 0 | 17 of 2.24 m | the approach deck, ramping from the yard's +4.0 to +3.4 |
+| `crib.rpt_face` | cribFace | v -26 to 12, at u 32 | 17 of 2.24 m | the head's face, where boats lie |
+| `crib.rpt_end` | cribFace | u 20 to 32, at v -26 | 5 of 2.4 m | the head's south end |
+| `crib.rpt_approach_side` | cribFace | u -18 to 20, at v -4 | 17 of 2.24 m | the approach's south side, from the bank top down the beach |
+| `fender.rpt_face` | fender | on the face's joints | 8 | a pile on every second joint, clear of both ladders |
+
+The head's inner side, its north end and the approach's north side look away from the camera and are
+hidden behind the deck, so they are not drawn.
+
+- **One tile, laid end to end.** A tile reaches 0.04 m past each end into its neighbours, and every
+  texture on it repeats exactly once per tile, so a run reads as one piece. A tile gets no edge step:
+  a stepped silhouette would print a dark seam at every join.
+- **Turned, not redrawn.** Each piece is drawn in its run's own frame (+e along the run, a face in the
+  plane n = 0 looking to -n) and turned by the row's `rpt.rotDeg`: -27.9 lays it along the wharf's u
+  (out from the shore), 62.1 along its v (up the face).
+- **The deck** is planks laid across the run, eight a tile, told apart by tone, not by seam lines.
+- **A crib face** hangs from the deck edge: a creosoted cap log proud of the face, then the stacked logs
+  in bands by absolute height, the region's tide levels from the ground plan: grey crib above the
+  spring high (+2.2), the barnacle band down to the neap high (+0.99), rockweed below. The log courses
+  sit at absolute heights too, so they line up from tile to tile on the approach's ramp.
+- **Down to the bed.** A face is drawn down to the seabed 0.75 m out from it (in 0.2 m steps), never
+  deeper than 0.4 m under the spring low: what the sea covers at every tide is the game's tidal face
+  to hide, so drawing deeper buys nothing. On the approach the bed rises up the beach, so each of its
+  17 tiles is its own sprite; the head's face and end are one sprite each.
+- **The tide.** Each face tile and fender lists its lip (the deck edge it hangs from: two ends, region
+  metres and height) in its sidecar and in the manifest, for the game's tidal face
+  (`TidalFaceWaterline`). That cut is a flat line. These faces run off the grid, so a flat cut is right
+  at a tile's middle and off at its ends by up to `tile.tide.flatCutErrorPx`: about 20 px on the head's
+  face, 11 px on the south faces. A question in the pull request.
+- **Layers.** Deck tiles are the walking surface (`layer: deck`, no collider: the ground is already
+  raised to the deck inside the crib outlines). Faces and fenders are `layer: face`, the tidal faces'
+  band, the fenders drawn over the face.
+
+| sprite | run row | laid | tile length m | high m | sprite px | pivot px | layer | flat cut error px |
+|---|---|---|---|---|---|---|---|---|
+| RptHarbour_deck_head | crib.rpt_head | 17 | 2.235 | 0 | 376 x 160 | 188, 80 | deck | - |
+| RptHarbour_deck_approach | crib.rpt_approach | 17 | 2.235 | 0.036 | 186 x 170 | 93, 85 | deck | - |
+| RptHarbour_cribFace_face | crib.rpt_face | 17 | 2.235 | 6 | 40 x 190 | 18, 22 | face | 20.3 |
+| RptHarbour_cribFace_end | crib.rpt_end | 5 | 2.4 | 6 | 74 x 173 | 38, 13 | face | 11.6 |
+| RptHarbour_cribFace_approachSide_1 to _17 | crib.rpt_approach_side | 1 each | 2.235 | 1.0 to 5.9 | 70 x 49 to 70 x 169 | 36, 13 | face | 11.2 |
+| RptHarbour_fender_face | fender.rpt_face | 8 | - | 6.2 | 17 x 163 | 0, 8 | face | - |
+
+## Look rules the bake holds
+
+- One view: every building shows its roof and one front, the south one, square to the grid like the
+  Nine Mile Creek buildings. Its door and its word board are on that front. No building is turned to
+  follow the wharf; only the wharf deck, the crib faces and the fender run follow its 28 degree face, as
+  tiles (above).
+- No keyline. A silhouette edge is the fill beside it one step darker (`EDGE_STEP`, only where the form
+  is at least three pixels thick), as the Nine Mile Creek bakes. ADR 0031.
+- One texel size: 32 px a metre, point filter, no compression, no half-transparent pixel, shown at
+  scale 1. The fixed 40 degree camera, facing 4.
+- Flat stepped tones from the kit's ramps, no dither, no gradient, and no dots: every patch of one colour
+  is at least four pixels (`MIN_SHAPE`), and a tone patch under 24 pixels (`MIN_TONE`) lying inside one
+  part is merged into that part's tone. The check fails any patch under four pixels outside a sign.
+- No pinholes or slits: where two faces fail to meet, a pixel or a one-pixel line of nothing would let
+  the ground show through. Before the edge step, any such gap inside a drawing (under four pixels, or one
+  pixel wide all along) takes the colour of the drawn pixels round it. Real openings, such as a truss
+  bay or the lifebuoy's middle, are wider and stay open. The dot pass never clears a patch that touches
+  drawn pixels. The check fails any gap left.
+- Sign letters are one art pixel per pixel (the shared 5 x 7 font on a 6 pixel pitch), drawn as flat
+  runs snapped to the pixel grid, with no border on the board. A word that does not fit gets a wider
+  board, never smaller or bigger pixels.
+- Windows are single panes with no cross frame. By night each pane shows three warm steps: the blind's
+  shadow across its head, the room, the lamp-lit middle.
+- The night overlay is the window glass and nothing else, the same size and pivot as the day picture.
+  The gooseneck lamps over each board are not painted lit: each lamp is in the sidecar's light list
+  (place, kind, colour, reach, `castsShadows: true`) for the game to light.
+- Lamps carry a kind and its colour (the ruling of 12-05, rounds 5 and 6), and each building its era
+  (round 7: `"era"` in the sidecar, beside its sign and lamp data). Every Rice Point building is
+  rustic, the old wharf's sheds and the older houses (the cove house, a 1960s bungalow, is `mid`),
+  so every lamp is incandescent (`#ffd9a0`, warm): the gooseneck lamps over the five boards, the
+  office's door lamp, and every house's door lamp. Sodium would be only for a lamp on a pole, and
+  there is none. No Rice Point sign is lit: the boards are painted and lit from outside, so there is
+  no glow picture and no sign glow data. There are no string lights.
+
+## What this bake does not do
+
+- It places nothing. Every record stays `Placed: 0`, and no scene file is touched.
+- The rows that name existing pieces (the ladders, lamp poles, deck clutter, the fuel bowser, the
+  standpipe, gulls) and the trawler are other kits' pictures: the manifest lists them under
+  `notBakedHere` with where each is.
+- One sort line per sprite, the foot of the south front: the buildings and props are square to the grid,
+  so it holds along the whole front. The tiles sort by layer (deck, face), not by a line. The derrick's legs run back from its mast, so the mast foot is its south edge.
+- No interiors. None of these is a residence.
+
+## Why some things are drawn the way they are
+
+- The dot pass is in this bake, not in the shared lighting file. The dots come from the shared pass
+  (`nmc-set-pieces-kit/lib/coastalPass.js` reads its sun shadow and its sky visibility pixel by pixel) and
+  from the edge step. Fixing them there would change every sheet that file feeds in other kits, so it is
+  left as an open question in the pull request.
+- The sign letters are flat runs, not the shared `letters()` boxes: those boxes put their edges on pixel
+  centres and show a top face, so every stroke came out two pixels wide and a row too tall.
+- The trim board under an east eave is left off: so close under the roof it printed a row of dark specks
+  on the roof through the sun's shadow map.
+- The ice chute is covered and held by a knee brace from below, not an open trough on a wire: the
+  trough's floor and the wire's shadow both came out as ragged patches. It reaches 6.5 m from the ice
+  house's east wall, so it still ends over the hold of a boat at the face now that the house is square.
+- The derrick's two stiff legs run to the north-west and the north-east, not west and north: from this
+  camera a leg straight north hides behind the mast.
+- The deck planks are told apart by tone, with no seam lines. A seam thin enough to read as a gap came
+  out one pixel on the head and three on the approach, because the two decks run at right angles to
+  each other on screen; tone needs no line at all. Every other plank is the mid tone and the planks
+  between are a step lighter or darker by length, so two planks side by side never share a tone.
+- The log seams on a face are 0.09 m, two pixels high whichever way the face runs: the face is vertical,
+  so its seams' height on screen does not depend on its turn.
