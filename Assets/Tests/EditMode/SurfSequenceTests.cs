@@ -26,7 +26,41 @@ namespace HiddenHarbours.Tests.EditMode
         const string WaterPath = "Assets/_Project/Art/Shaders/HiddenHarboursWater.shader";
         const string AdvectPath = "Assets/_Project/Art/Shaders/HiddenHarboursFoamBufferAdvect.shader";
         const string Dial = "_SurfFringeSequenceStrength";
-        const string BaseWaterHash = "27c5a9d2bedf6ea5dc6db9dbcf4e7937638d062f6d282cfc2822a096c2f070cb";
+        const string BaseWaterHash = "df9c5fa5603cfd6c52ba84d1ee72fd1dca38ecebcb9a1f4d429eb7cb546815b5";
+        // Re-approved at the shore steer's dry-land reach (fix/water-swell-steer-near-shore-only, the spring-low pale lines
+        // over the deepened St Peters shelf, under the owner's ruling of 12-04 to deepen the seabed): SwellDir and
+        // FoamDriftDir read ShoreSteerDir in place of ShoreDir, which keeps the shore direction only where dry land at
+        // _WaterLevel lies uphill within _ShorewardDryReach (full within _ShorewardDryFull; twin WaterSurface.ShoreDryDistance
+        // and ShoreDryKeep); reach 0 is ShoreDir bit-exact. Only the steer's direction moved: the breaker refraction, the beach
+        // swash and the shore helpers copied into the foam pass still read ShoreDir; no surf, bore or wash term moved, and the
+        // B1 blocks are byte-identical.
+        // Re-approved at the shore finish (fix/shore-wash-colour, the take-six look: a teal strip at the rock foot and a
+        // checker in the backwash): one hard wash band (washBand) gates the floor in the shallows off inside the run-up wash
+        // under _WashFloorPainted (the bed stays the painted bake; twin ShallowsFloorMath.ReadsFloor) and mutes the depth
+        // bands' Bayer window there under _DepthDitherWashMute (twin WhitecapSalienceMath.WashDitherWindow); both 0 are the
+        // older arithmetic bit-exact; no surf, bore, wash or foam term moved, and the B1 blocks are byte-identical.
+        // Re-approved at the arrival (fix/shore-wash-colour, the owner's look of 11-29: "then just appears quickly"): the bore's
+        // sheet is born where a front has got to, from _SurfSheetSweepFromMetres seaward of the waterline in at _SurfSheetSweepMps
+        // and up the sand at _SurfSheetSweepUpMps (SurfSheetSweepDelay, twin BreakerMath.SheetSweepDelaySeconds / BoreSheetSwept01),
+        // and the foam a crest leaves on the sand ages from that same arrival; every dial 0 is the older arithmetic, bit-exact,
+        // and the B1 blocks are byte-identical.
+        // Re-approved at the drain (fix/shore-wash-colour, the owner's look of 11-28: the shore foam "vanishes then just
+        // appears quickly, its like theres two foam bands"): the foam left on the sand steps down through flat tones
+        // (LeftFoamDrainStep under _WashLeftFoamDrainTones, spread in time by the churn through _WashLeftFoamBreakup, its top
+        // tone moved to the sheet's edge tone by _WashLeftFoamJoin), the crest before's foam keeps draining one period older
+        // (_WashLeftFoamCarry, its reach from the run-in two periods back), the wash's surf tones step on down the same
+        // ladder under the edge cut (ShoreToneDrain), and the bore's sheet builds over _SurfSheetBuildSeconds; every dial 0
+        // is the older arithmetic, and the B1 blocks are byte-identical.
+        // Re-approved at the flat-toned sea (fix/shore-wash-colour, second pass): the bed under the water fades as one banded value
+        // through FloorFadeWeight under _FloorFadeOneTone with _FloorFadeTint of the per-channel fade kept as a tint, the cloud
+        // reflection goes to _CloudTones flat tones through CloudToneFlat, and the drift lanes to _DriftLineTones flat tones through
+        // DriftLaneTone; 0, 0 and 0 are the older arithmetic bit-exact; no surf, bore, wash or foam term moved.
+        // Re-approved at the shore wash colour (fix/shore-wash-colour, the owner's look at the shoreline of 11-28, the orange and
+        // blue water at the edge): the barrel's hollow takes _SurfBarrelBodyShare of its colour from its own water at
+        // _SurfBarrelBodyDark of its brightness, the wake walk's mid stop keeps _WakeBodyLiftChroma of the lifted water's colour
+        // (BodyLiftChroma, twin WakeFoamAgeing.BodyLiftChroma), and inside the wash the surf's sheet, lip and barrel weights go to
+        // the shore's flat tones through WashSurfTone under _WashSurfTones; 0, 1 and 0 are the older arithmetic bit-exact; no bore,
+        // march, timing or gate term moved, and the B1 blocks are byte-identical.
         // Re-approved at the shared art-grid gradients (fix/water-on-the-art-grid): hhWorldDx and hhWorldDy move into the
         // caustic include so its vein reads take the same explicit gradients as the sea's; only that declaration moved.
         // Re-approved at the sea on the art grid (fix/water-on-the-art-grid, the no-mixels ruling of 11-26): the fragment
@@ -132,7 +166,8 @@ namespace HiddenHarbours.Tests.EditMode
             string deposit = Code(Read(AdvectPath));
             foreach (string expression in new[] {
                 "floatphase=SurfBoreClockPhaseDeg(breakLinePt,travelS,fs);",
-                "floatbore=SurfBorePulse01(phase,_BreakerBore.x)*birth;",
+                "floatpulsePhase=phase;",                                     // the arrival sweep reads the pulse later where the front has further to come; off = the bore phase itself
+                "floatbore=SurfBorePulse01(pulsePhase,_BreakerBore.x)*birth;",
                 "floatfront=breaking*alive*bore;",
                 "foam+=front*depositStrength*SURF_DEPOSIT_RATE*max(_HHSurfDeposit.z,0.0);" })
                 StringAssert.Contains(expression, deposit);
@@ -254,6 +289,15 @@ namespace HiddenHarbours.Tests.EditMode
                         Assert.That(Regex.Matches(yaml, line).Count, Is.EqualTo(1), files[i] + ": " + shoreKey);
                         yaml = Regex.Replace(yaml, line, "");
                     }
+                    // The shore steer's dry-land reach (fix/water-swell-steer-near-shore-only): the base Water.mat gains
+                    // _ShorewardDryFull 40 and _ShorewardDryReach 55 (the presets keep the shader's 0, the older steer).
+                    // Exactly those two values are authorized; they are stripped before the hash. ArtRenderingTests pins
+                    // what the steer does with them.
+                    foreach (string steerKey in new[] { "    - _ShorewardDryFull: 40\n", "    - _ShorewardDryReach: 55\n" })
+                    {
+                        Assert.That(Regex.Matches(yaml, Regex.Escape(steerKey)).Count, Is.EqualTo(1), files[i] + ": " + steerKey.Trim());
+                        yaml = yaml.Replace(steerKey, "");
+                    }
                 }
                 // The foam band's ground bound (fix/stp-shoreline-repeat, 11-26): every sea material gains
                 // _FoamBandMaxMetres 2.5 and _FoamBandSlopeFloor 0.02. Exactly those two values are authorized; they
@@ -286,6 +330,57 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.That(Regex.Matches(yaml, @"(?m)^    - _DepthBands: 5$").Count, Is.EqualTo(1), files[i] + ": depth bands");
                 Assert.That(Regex.Matches(yaml, @"(?m)^    - _DepthBandDitherWin: 0\.5$").Count, Is.EqualTo(1), files[i] + ": depth band dither");
                 yaml = yaml.Replace("    - _DepthBands: 5\n", "    - _DepthBands: 0\n").Replace("    - _DepthBandDitherWin: 0.5\n", "");
+                // The shore wash colour (fix/shore-wash-colour, the owner's look at the shoreline of 11-28): every sea material
+                // gains the barrel's own-water share _SurfBarrelBodyShare 1 at _SurfBarrelBodyDark 0.6, the wake walk's lift
+                // chroma _WakeBodyLiftChroma 0.5 and the wash's flat surf tones _WashSurfTones 1. Exactly those four values are
+                // authorized; they are stripped before the hash. ShoreRunUpWashTests and OneFoamLanguageTests pin what they hold.
+                foreach (string washKey in new[] { "    - _SurfBarrelBodyDark: 0.6\n", "    - _SurfBarrelBodyShare: 1\n",
+                             "    - _WakeBodyLiftChroma: 0.5\n", "    - _WashSurfTones: 1\n" })
+                {
+                    Assert.That(Regex.Matches(yaml, Regex.Escape(washKey)).Count, Is.EqualTo(1), files[i] + ": " + washKey.Trim());
+                    yaml = yaml.Replace(washKey, "");
+                }
+                // The flat-toned sea (fix/shore-wash-colour, second pass): every sea material gains the bed's one-value fade
+                // _FloorFadeOneTone 1 with _FloorFadeTint 0.15; the cloud reflection's flat tones _CloudTones and the drift
+                // lines' flat tones _DriftLineTones ship at 0 (the older look) with _DriftLineCut 0.5, _DriftLineEdgeCut 0.25 and
+                // _DriftLineEdgeTone 0.5 ready. Exactly those seven values are authorized; they are stripped before the hash.
+                // WaterFlatToneTests pins them.
+                foreach (string toneKey in new[] { "    - _CloudTones: 0\n", "    - _DriftLineCut: 0.5\n", "    - _DriftLineEdgeCut: 0.25\n",
+                             "    - _DriftLineEdgeTone: 0.5\n", "    - _DriftLineTones: 0\n", "    - _FloorFadeOneTone: 1\n",
+                             "    - _FloorFadeTint: 0.15\n" })
+                {
+                    Assert.That(Regex.Matches(yaml, Regex.Escape(toneKey)).Count, Is.EqualTo(1), files[i] + ": " + toneKey.Trim());
+                    yaml = yaml.Replace(toneKey, "");
+                }
+                // The drain (fix/shore-wash-colour, the owner's look of 11-28: the foam "vanishes then just appears quickly,
+                // its like theres two foam bands"): every sea material gains the left foam's drain through three flat tones
+                // _WashLeftFoamDrainTones 3 with _WashLeftFoamBreakup 1, the carry _WashLeftFoamCarry 1, the join
+                // _WashLeftFoamJoin 1 and the sheet's build _SurfSheetBuildSeconds 0.3, and _WashLeftFoamSeconds moves 2 -> 3.
+                // Exactly those values are authorized; the new keys are stripped and the seconds map back before the hash.
+                // WaterFlatToneTests pins them.
+                // The arrival (fix/shore-wash-colour, the owner's look of 11-29: "then just appears quickly"): the sheet sweeps in
+                // _SurfSheetSweepFromMetres 10 at _SurfSheetSweepMps 5 and up the sand at _SurfSheetSweepUpMps 1, and the foam pass
+                // lays the bore's residue by the same sweep from _SurfDepositSweepFromMetres 2. Exactly those values are authorized
+                // and stripped before the hash. WaterFlatToneTests pins them.
+                foreach (string drainKey in new[] { "    - _SurfSheetSweepFromMetres: 10\n", "    - _SurfSheetSweepMps: 5\n",
+                             "    - _SurfSheetSweepUpMps: 1\n", "    - _SurfDepositSweepFromMetres: 2\n",
+                             "    - _SurfSheetBuildSeconds: 0.3\n", "    - _WashLeftFoamBreakup: 1\n",
+                             "    - _WashLeftFoamCarry: 1\n", "    - _WashLeftFoamDrainTones: 3\n", "    - _WashLeftFoamJoin: 1\n" })
+                {
+                    Assert.That(Regex.Matches(yaml, Regex.Escape(drainKey)).Count, Is.EqualTo(1), files[i] + ": " + drainKey.Trim());
+                    yaml = yaml.Replace(drainKey, "");
+                }
+                Assert.That(Regex.Matches(yaml, @"(?m)^    - _WashLeftFoamSeconds: 3$").Count, Is.EqualTo(1), files[i] + ": left foam seconds");
+                yaml = yaml.Replace("    - _WashLeftFoamSeconds: 3\n", "    - _WashLeftFoamSeconds: 2\n");
+                // The shore finish (fix/shore-wash-colour, the take-six look): inside the run-up wash the bed stays the painted
+                // bake, _WashFloorPainted 1 (the teal strip at the rock foot was the floor in the shallows' wet rock), and the
+                // depth bands lose their Bayer window there, _DepthDitherWashMute 1 (the backwash checker). Exactly those two
+                // values are authorized and stripped before the hash. WaterShoreFinishTests pins them.
+                foreach (string finishKey in new[] { "    - _DepthDitherWashMute: 1\n", "    - _WashFloorPainted: 1\n" })
+                {
+                    Assert.That(Regex.Matches(yaml, Regex.Escape(finishKey)).Count, Is.EqualTo(1), files[i] + ": " + finishKey.Trim());
+                    yaml = yaml.Replace(finishKey, "");
+                }
                 Assert.That(Hash(yaml.Replace("    - " + Dial + ": 0\n", "")), Is.EqualTo(originalHashes[i]),
                     files[i] + ": only the new zero key is authorized");
             }
@@ -314,9 +409,14 @@ namespace HiddenHarbours.Tests.EditMode
             // The wash lip (fix/thin-edge-marbling, second pass) adds _ShoreWashLip: the leading line sits a share of the film inside the drawn edge, its width follows the one foam's lace, and it is drawn through the one sheet's tear, cover and colour walk, older on the backwash (BreakerMath.WashLipInsetMeters, WashLipDrawn, WashLipWidthMeters, WashLipAge01). The bore's break gate, march and births read the probe's own envelope (surfBoreEnv) where the two lee reads step by more than _BoreLeeFade.z (BreakerMath.BoreTakesHardRead), and only the wash reads the lee lattice's ramp. With the lip dials at 0 the line is bit-exact; no B1 block moved; the pinned sources include it.
             // The final pass (fix/thin-edge-marbling) reads the lip younger over full water where no bore runs up (_ShoreThinEdge.z, BreakerMath.WashLipOverWater01 and WashLipStillAge01; 0 bit-exact), and takes the surf probe's fetch reads only where the gate can open or a shore consumer of the envelope can be non-zero (surfEnvRead), the shore zone and the gate's depth worked out first; no B1 block moved; the pinned sources include it.
             MainSource(Read(WaterPath)); // Pins the edge, clip, sheet and both twins to approved main.
-            Assert.That(Hash(Read(AdvectPath)), Is.EqualTo("c44e6f51d9260d92c832e7c4e4d319fa848475710ba64aaad57a9bc9f5bc0dfa"));
+            Assert.That(Hash(Read(AdvectPath)),
+                // The arrival (fix/shore-wash-colour, 11-29) reads the deposit's pulse later where its front has further to come, by the sheet's
+                // sweep from _HHSurfDepositSweep (0 = as before, bit-exact), outside both twins; the pinned source includes it.
+                Is.EqualTo("354a3d77df445d3f4340cd9ec2b84410358236d0aa406095456aa6c1813efeb0"));
             Assert.That(Hash(Read("Assets/_Project/Code/Core/Environment/BreakerMath.cs")),
-                Is.EqualTo("b5be496cd26c821c89fa594e3fcd75b4593758d1c1b6036b4170d664fd4cdc45"));
+                // The drain (fix/shore-wash-colour, 11-28) adds BoreSheetBuilt01, the CPU twin of the shader's sheet build; BoreSheet01 unchanged; the pinned source includes it.
+                // The arrival (fix/shore-wash-colour, 11-29) adds SheetSweepDelaySeconds and BoreSheetSwept01, the CPU twins of the shader's sheet sweep; BoreSheet01 unchanged; the pinned source includes them.
+                Is.EqualTo("0d1500f5a96f176e7bf94db4462320ee17616adac69f673ff0258c95d3bedf16"));
             Assert.That(Hash(Read("Assets/_Project/Code/Art/WaterSurface.cs")),
             // Intro at sea PR 2 moves the wind-shape lookup to the hour clock; the pinned source includes it.
             // The shore-normal pulse adds SwellShoreKeep, the CPU twin of the shader's swell yield; the pinned source includes it.
@@ -333,7 +433,14 @@ namespace HiddenHarbours.Tests.EditMode
             // The weather walls (feat/st-peters-weather-walls) pass the sampled weather through LocalWeather.Shade in SampleSimTargets and the rain strength through LocalWeather.Rain in PushUniforms: two lines, no surf twin moved, BreakerMath and both shaders untouched. With no local weather set, Shade returns the sample it was given and Rain returns the strength it was given (StPetersWeatherWallsTests.WithNoLocalWeather_TheWaterSurfaceIsFedExactlyWhatTheSimGave), so every value the surface pushes, the bore's inputs included, is bit-exact; the pinned source includes it.
             // The weather walls, second pass: the surface now asks LocalWeather.ShadeSurface, which shades only for an effect that asked for the water surface as data (CampaignBarrierDef.StormShadesWaterSurface, on for the four St Peters walls, off by default and off for the storm authored before them), and it reads the sim again at once when LocalWeather.SurfaceEdition changes, so a shade that lifts is not drawn on from a kept sample. No surf twin moved, BreakerMath and both shaders untouched. With no local weather, or with the earlier storm standing at full strength, ShadeSurface returns the sample it was given, Rain the strength it was given, and the edition never moves (StPetersWeatherWallsTests.WithNoLocalWeather_TheWaterSurfaceIsFedExactlyWhatTheSimGave and WithTheEarlierStormStandingAtFull_TheWaterSurfaceIsStillFedExactlyWhatTheSimGave); the pinned source includes it.
                 // The foam band's ground bound (fix/stp-shoreline-repeat, 11-26) adds FoamBandDepth, the CPU twin of the shader's foamBandDepth; no surf twin moved; the pinned source includes it.
-                Is.EqualTo("120d4175f44cd7bf96d94890a64c5dd5f5adf3687b97b7e9c52c8db600e83bf2"));
+                // The shore wash colour (fix/shore-wash-colour) adds _WakeBodyLiftChroma to the mood floats and publishes 1 - it as
+                // SeaPaletteState.BodyLiftGrey, so the wake sprites' mid stop greys with the band's; no surf twin moved; the pinned source includes it.
+                // The drain (fix/shore-wash-colour, 11-28) adds ShoreToneHard01, ShoreToneDrain01, LeftFoamDrainStep01, LeftFoamTopAlpha,
+                // LeftFoamToned01 and LeftFoamCarried01, the CPU twins of the shader's tones, drain ladder and carry; no surf twin moved; the pinned source includes them.
+                // The arrival (fix/shore-wash-colour, 11-29) publishes the sheet's sweep speed, _SurfDepositSweepFromMetres, the slope floor and the ground scale for the foam pass (FoamInjectionRegistry.PublishSurfDepositSweep); no surf twin moved; the pinned source includes it.
+                // The shore steer's dry-land reach (fix/water-swell-steer-near-shore-only) adds ShoreDrySamples, ShoreDryDistance and
+                // ShoreDryKeep, the CPU twins of the shader's ShoreSteerDir march and fade; no surf twin moved; the pinned source includes them.
+                Is.EqualTo("be6f6a560cef83ddfb390b3c5cb8680a0cb740d9833a2a4be0347e7b5748e5b9"));
         }
 
         static void RequireGpu()

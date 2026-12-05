@@ -28,7 +28,7 @@
                     "nativeH": 158,
                     "nativePivotX": 187,
                     "nativePivotY": 129,
-                    "opaque": 33253
+                    "opaque": 33265
                 },
                 {
                     "cell": 1,
@@ -42,7 +42,7 @@
                     "nativeH": 266,
                     "nativePivotX": 135,
                     "nativePivotY": 185,
-                    "opaque": 30834
+                    "opaque": 30873
                 },
                 {
                     "cell": 2,
@@ -56,7 +56,7 @@
                     "nativeH": 270,
                     "nativePivotX": 43,
                     "nativePivotY": 182,
-                    "opaque": 21250
+                    "opaque": 21339
                 },
                 {
                     "cell": 3,
@@ -126,7 +126,7 @@
                     "nativeH": 240,
                     "nativePivotX": 160,
                     "nativePivotY": 155,
-                    "opaque": 31328
+                    "opaque": 31362
                 }
             ],
             "optionsJson": "{\"text\":\"HARBOURMASTER\",\"doorX\":1.05,\"stripe\":\"orange\",\"lights\":true,\"role\":\"harbourmaster\",\"flag\":true}",
@@ -765,28 +765,28 @@
                     "rigDir": 0,
                     "heading": -1,
                     "cropX": 3,
-                    "cropY": 3,
+                    "cropY": 4,
                     "pivotX": 144,
-                    "pivotY": 122,
+                    "pivotY": 154,
                     "nativeW": 262,
-                    "nativeH": 189,
+                    "nativeH": 221,
                     "nativePivotX": 147,
-                    "nativePivotY": 125,
-                    "opaque": 41413
+                    "nativePivotY": 158,
+                    "opaque": 42941
                 },
                 {
                     "cell": 1,
                     "rigDir": 7,
                     "heading": -1,
                     "cropX": 3,
-                    "cropY": 4,
+                    "cropY": 3,
                     "pivotX": 145,
-                    "pivotY": 154,
+                    "pivotY": 163,
                     "nativeW": 301,
-                    "nativeH": 252,
+                    "nativeH": 261,
                     "nativePivotX": 148,
-                    "nativePivotY": 158,
-                    "opaque": 46010
+                    "nativePivotY": 166,
+                    "opaque": 46997
                 },
                 {
                     "cell": 2,
@@ -800,7 +800,7 @@
                     "nativeH": 253,
                     "nativePivotX": 98,
                     "nativePivotY": 177,
-                    "opaque": 43179
+                    "opaque": 43244
                 },
                 {
                     "cell": 3,
@@ -856,7 +856,7 @@
                     "nativeH": 273,
                     "nativePivotX": 120,
                     "nativePivotY": 177,
-                    "opaque": 44446
+                    "opaque": 44482
                 },
                 {
                     "cell": 7,
@@ -870,7 +870,7 @@
                     "nativeH": 252,
                     "nativePivotX": 152,
                     "nativePivotY": 158,
-                    "opaque": 47347
+                    "opaque": 48327
                 }
             ],
             "optionsJson": "{\"text\":\"FISH MARKET\",\"board\":true}",
@@ -1007,7 +1007,7 @@
         }
     ],
     "kitVersion": "1.4.0",
-    "todaySha256Lf": "e366aa676776606c7b443ddac7680bc9afcaa2c53fbc8202c2c6b3b1efc57ad2",
+    "todaySha256Lf": "78660ea9e42342bb9e91bfb9a3b38d657ebb3113397c432c41659b5fa341a82a",
     "skyJson": "{\"time\":14,\"cloud\":0.1,\"wind\":0.3}",
     "bakedLit": 0.0,
     "outline": false,

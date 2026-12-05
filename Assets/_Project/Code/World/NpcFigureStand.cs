@@ -32,10 +32,17 @@ namespace HiddenHarbours.World
     /// and carries an <see cref="IsoCharacterSprite"/>. It asks for her figure once, in its own
     /// <c>Awake</c>. With no presentation service installed, or no skin on her art def, nothing is attached
     /// and her sprite draws exactly as before.</para>
+    ///
+    /// <para><b>He turns to show his catch.</b> Through the landing's show-catch beat
+    /// (<see cref="AnglerBeat.ShowCatchTurn01"/>) his facing is the timeline's
+    /// (<see cref="AnglerBeat.FacingDegrees"/>), held on his sprite after his routine has stated his station's
+    /// heading and before the sprite applies it (late, at an order before the sprite's own). His routine takes
+    /// the facing back the frame the beat is over.</para>
     /// </summary>
     [DisallowMultipleComponent]
+    [DefaultExecutionOrder(-1)]   // LateUpdate: after every Update (his routine's heading), before the sprite's (0)
     public sealed class NpcFigureStand : MonoBehaviour, ICharacterFigureWorkStand, ICharacterFigureBeatStand,
-                                         IAnglerStand, IAnglerApproach
+                                         IAnglerStand, IAnglerApproach, IAnglerShowCatch
     {
         private IsoCharacterSprite _character;
         private string _key;
@@ -147,6 +154,10 @@ namespace HiddenHarbours.World
         }
 
         /// <inheritdoc/>
+        public float ShowCatchFaceCamera01
+            => Sample() == AnglerStatus.InSession ? _beat.ShowCatchFaceCamera01 : 0f;
+
+        /// <inheritdoc/>
         public AnglerLook Look => _angling != null ? _angling.Look
                                 : _lastAngling != null ? _lastAngling.Look : default;
 
@@ -196,6 +207,14 @@ namespace HiddenHarbours.World
             if (plan == null || !(plan.DoingAt(_routine.Pose.BlockIndex) is NpcAnglingActivityDef)) return;
             IAnglerPresentationService service = AnglerPresentation.Service;
             if (service != null) _anglerAttached = service.Attach(gameObject, this) != null;
+        }
+
+        /// <summary>The show-catch turn: while the beat has him turned at all, his facing is the timeline's.</summary>
+        private void LateUpdate()
+        {
+            if (!_anglerAttached || _character == null) return;
+            if (Sample() == AnglerStatus.InSession && _beat.ShowCatchTurn01 > 0f)
+                _character.HoldHeading(Mathf.Repeat(_beat.FacingDegrees, 360f));
         }
 
         private void OnDisable()

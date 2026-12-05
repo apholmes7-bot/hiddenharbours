@@ -36,6 +36,17 @@ namespace HiddenHarbours.Core
         bool TryGetApproach(out string fishId, out float weightKg, out float secondsToBite);
     }
 
+    /// <summary>
+    /// <b>How far his held catch is turned to the camera</b>, read by pull beside <see cref="IAnglerStand"/>: the
+    /// show-catch beat's <see cref="ShowCatchPose.FaceCamera01"/> this frame (0..1; 0 when he is not showing a
+    /// catch). A function of the clock, never saved; a stand that does not implement it never turns the fish.
+    /// FLAG lead-architect: new Core pull contract.
+    /// </summary>
+    public interface IAnglerShowCatch
+    {
+        float ShowCatchFaceCamera01 { get; }
+    }
+
     /// <summary>Which of the swimming fish's baked anims a cell is drawn from.</summary>
     public enum SwimFishPose
     {
@@ -112,6 +123,61 @@ namespace HiddenHarbours.Core
 
         /// <summary>The fish coming to his bait: her path, timing and look (all zero = none drawn).</summary>
         public AnglerApproachLook Approach;
+
+        /// <summary>
+        /// The cast's flight: how far into the release (0..1 of the cast beat) the rod has swept forward and the
+        /// line leaves its tip, and how high its end lobs above the straight path to the landing spot at the top
+        /// of the flight (m). Then, after touchdown, the seconds over which the line falls from its flying
+        /// tightness to its waiting sag.
+        /// </summary>
+        public float CastLeaveAt01;
+        public float CastArcHeightM;
+        public float CastSettleSeconds;
+
+        /// <summary>
+        /// The landing, on the line and into his hand: she leaves the water hanging head-up from the line's end
+        /// and rises to hang <see cref="LandHookDropM"/> under the rod tip by <see cref="LandUnderTipAt01"/> of
+        /// <see cref="LandTakeSeconds"/>, then is swung in to his free hand, which takes her at
+        /// <see cref="LandTakeSeconds"/> into the landing (s): from that frame she is held. On the line she swings
+        /// <see cref="LandSwingDegrees"/> either way at <see cref="LandSwingHz"/>, dying away to hang still as
+        /// the hand takes her, so the handover is the same pose.
+        /// </summary>
+        public float LandTakeSeconds;
+        public float LandHookDropM;
+        /// <summary>
+        /// How near his feet the hooked fish is ever drawn on the water (m), measured along her bearing from him:
+        /// reeled in closer, she is drawn held this far out, so she breaks the surface for the lift out on the
+        /// water, clear of his figure, and is swung in on the line; the exit splash goes on the water there.
+        /// Presentation only (the fight is untouched); 0 draws her at her published point.
+        /// </summary>
+        public float LandBreakOutM;
+        public float LandUnderTipAt01;
+        public float LandSwingDegrees;
+        public float LandSwingHz;
+
+        /// <summary>
+        /// Once she is in his hand he slips the hook: over <see cref="LandUnhookSeconds"/> from the take the line's
+        /// end leaves her mouth for a short slack tail <see cref="LandUnhookTailM"/> (m) under the rod tip, so the
+        /// line droops from the tip instead of running across his body to the fish. 0 seconds keeps it in her mouth.
+        /// </summary>
+        public float LandUnhookSeconds;
+        public float LandUnhookTailM;
+
+        /// <summary>
+        /// At the show his fist closes this far down the fish from her mouth (m), under the jaw, so her head and eye
+        /// stand clear above his hand. Eased in with her turn to the camera, so at the take (no turn yet) the mouth is
+        /// still at the hand and the take is the same picture. 0 holds her by the mouth throughout.
+        /// </summary>
+        public float ShowGripFromMouthM;
+
+        /// <summary>
+        /// The clearances the landing's clips are authored to keep (m), which the plate holds them to: through the
+        /// lift the fish's picture stays at least <see cref="LiftHeadClearanceM"/> to the side of his head's, and
+        /// while he steps round with her, her lowest point stays at least <see cref="CarryDeckClearanceM"/> above
+        /// his feet.
+        /// </summary>
+        public float LiftHeadClearanceM;
+        public float CarryDeckClearanceM;
     }
 
     /// <summary>

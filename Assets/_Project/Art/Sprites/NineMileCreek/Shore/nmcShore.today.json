@@ -10,11 +10,11 @@
    },
    {
     "path": "nmc-set-pieces-kit/lib/coastalPass.js",
-    "sha256Lf": "041b0bc32040c10a1bafc57da1d3f19e76047285c2b802861cff67caca5b166d"
+    "sha256Lf": "bc6066038cfe002900f2a813dee4592a3ade32f8a13c5eeeb0f27132b53584da"
    },
    {
     "path": "nmc-set-pieces-kit/nmcSetPieces.js",
-    "sha256Lf": "9f64906237501c7bdf0bcf0aa402f9443d2e2299fd8c97da0b72f68f62f7d966"
+    "sha256Lf": "30e659b1a54a654d18a9006c2c311212b8c93a4b17c3501654770bc6d1af1c34"
    },
    {
     "path": "plaza-stores/nmcStores.js",
@@ -22,7 +22,7 @@
    },
    {
     "path": "nmc-shore-kit/lib/shoreLaneLib.js",
-    "sha256Lf": "3b3a8975d4b640bc609ff0b31919f5bbdd206096aa3aa1e15f61d4aa320a851b"
+    "sha256Lf": "439e3c535a6e169c0af496e28b982c3cd66c636b259c537ac6510a273715cba1"
    },
    {
     "path": "north-creek/nmcCreekHouses.js",
@@ -34,7 +34,7 @@
    },
    {
     "path": "nmc-shore-kit/nmcShorePieces.js",
-    "sha256Lf": "3eabfb91951f8a39bc8184ddd55e6b2e628eea4e6f74fcfde3c3abe2f98d1997"
+    "sha256Lf": "f9eae7fa2b27564053a6f808e6428de7840076a4a852e1797e751337dd023f42"
    }
   ],
   "shoreLaneLibrary": "stand-in (lib/shoreLaneLib.js): the delivered Shore Lane kit is not in the repo",
@@ -2962,7 +2962,7 @@
   "NmcShore_estateHouse_1.png": {
    "w": 882,
    "h": 532,
-   "sha256": "65131080b5154ee630374514c63fdbe558585699dab559ba3aed2a37779173df"
+   "sha256": "2f4209df9bab105afa5cca7dc49cccdb460cba3702be0356dc31540ae794772f"
   },
   "NmcShore_estateHouse_1_night.png": {
    "w": 882,
@@ -2972,7 +2972,7 @@
   "NmcShore_estateHouse_2.png": {
    "w": 977,
    "h": 479,
-   "sha256": "2877d3e26435015f6b65e761eea98dd97ac1455070cf4b36279d10ea851f2ac8"
+   "sha256": "4e1385bd79f954541aad60425e3959caba388bb0944152e3f21556c02534cbc8"
   },
   "NmcShore_estateHouse_2_night.png": {
    "w": 977,
@@ -2982,12 +2982,12 @@
   "NmcShore_estatePool_1.png": {
    "w": 547,
    "h": 232,
-   "sha256": "986420a4ebb0b4643992ff7a89b38d112ef712f664d6685ca36d76f7535b8536"
+   "sha256": "591d10bf400f67d2ab4d05dece48aaeeb93b020ade57a5b982b02c1f036d424c"
   },
   "NmcShore_estateHouse_3.png": {
    "w": 1123,
    "h": 745,
-   "sha256": "e34b796e35273320b0c7fafc231b7a8f4d52ecbe2ad0eb06c75eb8833b7e9c82"
+   "sha256": "bf15b30090e370faf366c42ba494832cb7d747319cc73068d6c5f397f0fb6794"
   },
   "NmcShore_estateHouse_3_night.png": {
    "w": 1123,
@@ -2997,7 +2997,7 @@
   "NmcShore_estateHouse_4.png": {
    "w": 1182,
    "h": 504,
-   "sha256": "994886d82e7860fb34343b885c3ed5949489681652f4f6e3ed77f6648cbe3553"
+   "sha256": "d79ea90de8d501d75b0d5cc693a9f63917dafe880c39c6e43c810d6fe3462d99"
   },
   "NmcShore_estateHouse_4_night.png": {
    "w": 1182,
@@ -3027,7 +3027,7 @@
   "NmcShore_estatePool_2.png": {
    "w": 476,
    "h": 210,
-   "sha256": "ffe27b674bb0894487421f2a969d3980f7a298624d4821dea05ef30d57670b62"
+   "sha256": "b28a71060d9d72ac6b0dc60a2ac3d0a464b8b43512d399b49eb39fb9b66584c8"
   },
   "NmcShore_bluffDeck.png": {
    "w": 88,
@@ -3142,7 +3142,7 @@
   "NmcShore_beachSet.png": {
    "w": 126,
    "h": 99,
-   "sha256": "b6c48ebac0bfe701d78a06f4952cb0e780f5638ff241762d5b333849c4de1a9d"
+   "sha256": "25f96e85eaa8c92645f687a456803eb11bc4b07d22062d0b23dcfc16c286e94b"
   },
   "NmcShore_lawnChairs_1.png": {
    "w": 104,
@@ -3152,7 +3152,7 @@
   "NmcShore_flagpole.png": {
    "w": 58,
    "h": 196,
-   "sha256": "35503beaf513c7d71c3c6e7cede47688ee5d2d5ce76008ac7079f595182026e2"
+   "sha256": "e6e1130740d084ec973eab4a4348bf266925f6a5144988f6064bd00f5e4879e4"
   },
   "NmcShore_canoe.png": {
    "w": 156,

@@ -50,6 +50,48 @@ namespace HiddenHarbours.World
         [Tooltip("Said when his bag is set down somewhere else. Nothing is given.")]
         [TextArea] public string[] BagElsewhereLines = new string[0];
 
+        [Header("At home, or away (owner 2026-12-03)")]
+        [Tooltip("The giver's day. Where it has them now says whether they are at home to hand it over, and " +
+                 "the hours they are told to come are read from it, so a changed routine changes the words. " +
+                 "Empty: they give wherever they are met.")]
+        public RoutineDef GiverRoutine;
+
+        [Tooltip("The routine stations that count as home: the supply is handed over only while the routine " +
+                 "has them at one of these (their own step, and indoors when they answer a knock).")]
+        public string[] HomeStationIds = new string[0];
+
+        [Tooltip("The home stations whose hours the away line names, a caller's hours (their step, not their " +
+                 "bed). Empty: all of HomeStationIds.")]
+        public string[] CallAtStationIds = new string[0];
+
+        [Tooltip("Said when asked away from home, in their own voice. " + GiverHours.WhenToken + " is replaced " +
+                 "by the hours their routine keeps them at home, so the line never gives an hour of its own. " +
+                 "Nothing is given.")]
+        [TextArea] public string[] AwayLines = new string[0];
+
+        /// <summary>The stations the away line names hours for.</summary>
+        public string[] CallAt => CallAtStationIds != null && CallAtStationIds.Length > 0 ? CallAtStationIds : HomeStationIds;
+
+        /// <summary>True when the giver is at home to hand it over at <paramref name="hour"/> on
+        /// <paramref name="weekday"/>: their routine has them at a home station. With no routine or no home
+        /// stations they give wherever they are met.</summary>
+        public bool IsHomeAt(Weekday weekday, float hour)
+        {
+            if (GiverRoutine == null || HomeStationIds == null || HomeStationIds.Length == 0) return true;
+            return GiverHours.IsAt(GiverHours.DayOf(GiverRoutine, weekday), hour, HomeStationIds);
+        }
+
+        /// <summary>The away line with the hours their routine keeps them at home on <paramref name="weekday"/>.</summary>
+        public string[] AwayLinesFor(Weekday weekday)
+        {
+            if (AwayLines == null) return null;
+            string when = GiverHours.Phrase(GiverHours.WindowsAt(GiverHours.DayOf(GiverRoutine, weekday), CallAt));
+            var said = new string[AwayLines.Length];
+            for (int i = 0; i < AwayLines.Length; i++)
+                said[i] = AwayLines[i] != null ? AwayLines[i].Replace(GiverHours.WhenToken, when) : null;
+            return said;
+        }
+
         /// <summary>True when the player already has this supply: he owns some of every item, or a job
         /// that used it is done. A null save reads as not received.</summary>
         public bool Received(SaveData data, IFlagStore flags)

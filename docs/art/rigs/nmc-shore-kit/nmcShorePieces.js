@@ -177,6 +177,12 @@
     C.dims = { w: r2(w + 0.3), d: r2(run + 1.25), h: r2(rise + 1.0) }; };
 
   /* three mailboxes on a plank, their doors to the lane (south); their numbers are words, left blank */
+  // the estates' flagpole, with one face a stripe: the delivered builder lays a second, reversed face on each stripe, and the two fight for every other pixel (a hatch across the flag)
+  B.flagpole = function (C) { const o = C.s.o, h = o.h || 7.5; cyl(C, 0, 0, 0.07, 0, h, 8, 'trimW', { tag: 'flag.pole' }); cyl(C, 0, 0, 0.12, h, h + 0.22, 8, 'brass', { tag: 'flag.ball' });
+    const fw = o.fw || 1.8, fh = o.fh || 0.9, zt = h - 0.1, droop = o.droop != null ? o.droop : 0.35, P = (u, v) => [0.08 + u * fw * (1 - droop * 0.4), -0.02 - u * 0.12, zt - v * fh - u * u * droop * 0.9];
+    for (const [u0, u1, m] of [[0, 0.25, 'flagR'], [0.25, 0.75, 'trimW'], [0.75, 1, 'flagR']]) F(C, [P(u0, 1), P(u1, 1), P(u1, 0), P(u0, 0)], m, { tag: 'flag.cloth', b: 1 });
+    const c = P(0.5, 0.5); F(C, [[c[0] - 0.09, c[1] - 0.012, c[2] - 0.1], [c[0] + 0.09, c[1] - 0.012, c[2] - 0.1], [c[0], c[1] - 0.012, c[2] + 0.14]], 'flagR', { tag: 'flag.leaf' });
+    C.dims = { w: 2.2, d: 0.5, h: h + 0.3, floor: 0 }; };
   B.mailboxes = function (C) { for (const e of [-0.8, 0.8]) post(C, e, 0, 0.11, 0, 1.0, 'drift', 'mail.post'); box(C, -1.0, 1.0, -0.14, 0.14, 1.0, 1.06, 'drift', { tag: 'mail.plank', topTex: TEX.boardsE });
     [['galv', -0.62], ['navy', 0], ['barn', 0.62]].forEach(([m, e], i) => { box(C, e - 0.11, e + 0.11, -0.25, 0.22, 1.06, 1.2, m, { tag: 'mail.box' }); hcylN(C, e, -0.25, 0.22, 1.2, 0.11, m, 'mail.box');
       F(C, [[e - 0.09, -0.255, 1.08], [e + 0.09, -0.255, 1.08], [e + 0.09, -0.255, 1.27], [e - 0.09, -0.255, 1.27]], m, { tag: 'mail.door', b: 1 });

@@ -141,7 +141,7 @@
   function umbrella(C, e, n, z, r, h, m, m2) { cyl(C, e, n, 0.03, z, z + h, 6, 'wood', { tag: 'umbrella.pole' }); const k = 8, zr = z + h - 0.5, zs = zr - 0.16, Q = [];
     for (let i = 0; i < k; i++) { const a = (i + 0.5) / k * 2 * Math.PI; Q.push([e + Math.cos(a) * r, n + Math.sin(a) * r]); }
     for (let i = 0; i < k; i++) { const a = Q[i], b = Q[(i + 1) % k], mm = i % 2 ? (m2 || m) : m; F(C, [[a[0], a[1], zr], [b[0], b[1], zr], [e, n, z + h - 0.04]], mm, { tag: 'umbrella.canopy' });
-      F(C, [[a[0], a[1], zs], [b[0], b[1], zs], [b[0], b[1], zr], [a[0], a[1], zr]], mm, { tag: 'umbrella.valance', b: -1 }); F(C, [[b[0], b[1], zr], [a[0], a[1], zr], [e, n, z + h - 0.04]], mm, { tag: 'umbrella.under', b: -2 }); } }
+      F(C, [[a[0], a[1], zs], [b[0], b[1], zs], [b[0], b[1], zr], [a[0], a[1], zr]], mm, { tag: 'umbrella.valance', b: -1 }); } }   // one face a panel: faces are two-sided, and a second one laid on the first fights it for every other pixel
   function plant(C, e, n, z, s, bloom) { s = s || 1; cyl(C, e, n, 0.2 * s, z, z + 0.32 * s, 8, 'terra', { tag: 'plant.pot', top: 'soil' }); cyl(C, e, n, 0.3 * s, z + 0.3 * s, z + 0.62 * s, 8, 'leaf', { tag: 'plant.leaf', top: 'leaf' }); cyl(C, e, n, 0.2 * s, z + 0.62 * s, z + 0.82 * s, 7, 'leaf', { tag: 'plant.leaf', top: bloom || 'leaf', topB: bloom ? 1 : 0 }); }
   /* a corner board at [e, n], out to the sides se, sn (each -1 or 1) */
   function corner(C, e, n, z0, z1, se, sn, m) { box(C, e - 0.075 + 0.04 * se, e + 0.075 + 0.04 * se, n - 0.075 + 0.04 * sn, n + 0.075 + 0.04 * sn, z0, z1, m || 'trimW', { tag: 'wall.corner' }); }

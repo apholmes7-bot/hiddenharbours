@@ -1,0 +1,47 @@
+{
+ "schema": "hidden-harbours/nmc-key-scene-piece@1",
+ "generatedBy": "north-creek-bake/bake.cjs",
+ "kind": "lampPost",
+ "scene": "keyscene.nmc_north_creek",
+ "units": "plan metres about the piece’s origin, e east, n north, z up, in its own unturned frame (dir 4, the show face south)",
+ "variants": [
+  {
+   "sprite": "NmcCreek_lampPost_d4_4f53cda1",
+   "dir": 4,
+   "options": {},
+   "kind": "lampPost",
+   "foot": [
+    -0.17,
+    0.17,
+    -0.17,
+    0.17
+   ],
+   "walk": "solid",
+   "collider": {
+    "shape": "box",
+    "box": [
+     -0.11,
+     0.11,
+     -0.11,
+     0.11
+    ]
+   },
+   "sortN": -0.11,
+   "lights": [
+    {
+     "at": [
+      0,
+      0,
+      2.3
+     ],
+     "colour": "#ffcf86",
+     "reachM": 5.5,
+     "intensity": 0.85,
+     "when": "dusk",
+     "castsShadows": true
+    }
+   ],
+   "anchors": {}
+  }
+ ]
+}

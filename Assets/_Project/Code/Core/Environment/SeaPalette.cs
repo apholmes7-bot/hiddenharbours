@@ -49,6 +49,10 @@ namespace HiddenHarbours.Core
         /// (<c>_WakeBodyWhiten</c>, mood-eased; W4-1, design 3A).</summary>
         public readonly float BodyWhiten;
 
+        /// <summary>How far that mid stop is greyed toward its own luma: 1 - <c>_WakeBodyLiftChroma</c>
+        /// (mood-eased). Stored as the grey share so <c>default</c> keeps the full colour, the look before it.</summary>
+        public readonly float BodyLiftGrey;
+
         /// <summary>The water itself: what the sea draws at a depth before any light layer — the place an
         /// aged wake SPRITE ends (W4-1, design 3A; the shader's band ends on the lit water above it, C2).
         /// <c>default</c> when the surface could not read it.</summary>
@@ -61,8 +65,15 @@ namespace HiddenHarbours.Core
         {
         }
 
+        /// <summary>The anchors, the two wake dials and the water body, at the full lift colour (grey 0).</summary>
         public SeaPaletteState(Color deep, Color mid, Color shallow, Color foam,
                                float bodyLift, float bodyWhiten, in SeaWaterBody water)
+            : this(deep, mid, shallow, foam, bodyLift, bodyWhiten, 0f, water)
+        {
+        }
+
+        public SeaPaletteState(Color deep, Color mid, Color shallow, Color foam,
+                               float bodyLift, float bodyWhiten, float bodyLiftGrey, in SeaWaterBody water)
         {
             Deep = deep;
             Mid = mid;
@@ -70,6 +81,7 @@ namespace HiddenHarbours.Core
             Foam = foam;
             BodyLift = bodyLift;
             BodyWhiten = bodyWhiten;
+            BodyLiftGrey = Mathf.Clamp01(bodyLiftGrey);
             Water = water;
         }
 

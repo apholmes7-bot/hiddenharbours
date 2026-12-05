@@ -55,14 +55,12 @@ namespace HiddenHarbours.Tests.EditMode
         private static readonly Dictionary<string, string> KnownStPetersCatchLicenceGaps =
             new Dictionary<string, string>
             {
-                { "fish.lobster", "The lobster pot has no authored licence mapping." },
                 { "fish.atlantic_herring", "Net-only region content has no licence mapping." },
                 { "fish.atlantic_surf_clam", "The shellfish licence does not list surf clams." },
                 { "fish.green_crab", "The crab pot has no authored licence mapping." },
                 { "fish.mackerel", "The summer rod catch has no licence mapping." },
                 { "fish.northern_quahog", "The shellfish licence does not list quahogs." },
                 { "fish.rainbow_smelt", "The seasonal rod species has no licence mapping." },
-                { "fish.rock_crab", "The crab pot has no authored licence mapping." },
                 { "fish.striped_bass", "The moving-water rod species has no licence mapping." },
                 { "fish.winter_flounder", "The seasonal rod species has no licence mapping." },
             };

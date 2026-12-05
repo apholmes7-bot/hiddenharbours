@@ -11,8 +11,9 @@ namespace HiddenHarbours.Core
     /// two hires on one boat → <see cref="WorkedTogether"/> (the crew system, M3); the cannery restored →
     /// <see cref="SharedEmployerRestored"/> for each pair of its hands (the cannery restart, M3-30); buying
     /// mostly from one merchant → <see cref="CustomGiven"/> (player to that merchant) plus
-    /// <see cref="CustomDiverted"/> (the favoured merchant and the one passed over). Slice 1 raises none of
-    /// them: nothing in the game records an event yet.</para>
+    /// <see cref="CustomDiverted"/> (the favoured merchant and the one passed over). Slice 1 raised none of
+    /// them. Raised in play today: the four gift kinds (gifting slice 1) and <see cref="Talked"/>
+    /// (relationships slice 2).</para>
     ///
     /// <para><b>Append-only, explicit values</b>: a config asset stores the number, never the name.</para>
     /// </summary>
@@ -53,6 +54,12 @@ namespace HiddenHarbours.Core
         /// <summary>The player gave a person something they dislike. As <see cref="GiftLoved"/>; its rule
         /// is negative.</summary>
         GiftDisliked = 8,
+
+        /// <summary>The player talked with a person (relationships slice 2, "daily chat", npcs-and-routines
+        /// §5.3). A is <see cref="RelationshipGraph.PlayerId"/>, B the person; <c>Units</c> = 1 per
+        /// conversation. Raised by the world layer each time a Talk begins; the rule's per-pair daily cap is
+        /// what makes it count once a day, so talking to her five times today is worth what once is.</summary>
+        Talked = 9,
     }
 
     /// <summary>

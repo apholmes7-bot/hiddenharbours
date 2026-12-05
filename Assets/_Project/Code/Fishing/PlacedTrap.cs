@@ -212,7 +212,7 @@ namespace HiddenHarbours.Fishing
             for (int i = 0; i < count; i++)
             {
                 string id = _haulScratch[i].SpeciesId;
-                if (!UnlicensedCatch.MustRelease(id)
+                if (!UnlicensedCatch.MustReleaseHauled(id, _regionId)
                     && !CatchReleaseRule.MustReleaseById(id, GameServices.FishConservation)) keepable++;
             }
 
@@ -233,7 +233,7 @@ namespace HiddenHarbours.Fishing
                 CatchItem catchItem = _haulScratch[i].WithFreshness(Freshness.Landed(now));
                 // No licence: back she goes, recorded nowhere. Asked before the protected rule, so an
                 // unlicensed protected animal is not documented either (the licence wins).
-                if (UnlicensedCatch.MustRelease(catchItem.SpeciesId))
+                if (UnlicensedCatch.MustReleaseHauled(catchItem.SpeciesId, _regionId))
                 {
                     UnlicensedCatch.Release(in catchItem);
                     if (unlicensedAt < 0) unlicensedAt = i;

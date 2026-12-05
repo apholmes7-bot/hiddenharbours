@@ -1,0 +1,73 @@
+{
+ "schema": "hidden-harbours/nmc-key-scene-piece@1",
+ "generatedBy": "campground/bake.cjs",
+ "kind": "ridgeTent",
+ "scene": "keyscene.nmc_campground",
+ "units": "plan metres about the piece’s origin, e east, n north, z up, in its own unturned frame (dir 4, the show face south)",
+ "variants": [
+  {
+   "sprite": "NmcCamp_ridgeTent_d4_9da0f024",
+   "dir": 4,
+   "options": {
+    "canvas": "canvasT"
+   },
+   "foot": [
+    -1.8,
+    1.8,
+    -2.7,
+    2.7
+   ],
+   "walk": "solid",
+   "collider": {
+    "shape": "box",
+    "box": [
+     -1.2,
+     1.2,
+     -1.5,
+     1.5
+    ]
+   },
+   "sortN": -1.5,
+   "lights": [],
+   "anchors": {
+    "door": [
+     0,
+     -1.5,
+     0
+    ]
+   }
+  },
+  {
+   "sprite": "NmcCamp_ridgeTent_d4_12f2183d",
+   "dir": 4,
+   "options": {
+    "canvas": "canvasG"
+   },
+   "foot": [
+    -1.8,
+    1.8,
+    -2.7,
+    2.7
+   ],
+   "walk": "solid",
+   "collider": {
+    "shape": "box",
+    "box": [
+     -1.2,
+     1.2,
+     -1.5,
+     1.5
+    ]
+   },
+   "sortN": -1.5,
+   "lights": [],
+   "anchors": {
+    "door": [
+     0,
+     -1.5,
+     0
+    ]
+   }
+  }
+ ]
+}
