@@ -1,0 +1,668 @@
+{
+ "schema": "hidden-harbours/cmb-resort-piece@1",
+ "generatedBy": "cmb-resort-kit/bake.cjs, CmbResortPieces 1.0 (2026-12-05: Group B)",
+ "key": "CmbResort_Lodge",
+ "piece": "resortLodge",
+ "kind": "cmbLodge",
+ "name": "The resort’s lodge",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.cmb_resort"
+ ],
+ "ids": [
+  "structure.cmb_resort_lodge"
+ ],
+ "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
+ "sprite": {
+  "file": "CmbResort_Lodge.png",
+  "w": 2081,
+  "h": 732,
+  "pivotPx": [
+   1040,
+   480
+  ],
+  "pivotUnity": [
+   0.49976,
+   0.344262
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": "CmbResort_Lodge_glow.png"
+ },
+ "size": {
+  "w": 64,
+  "d": 22,
+  "h": 17.64,
+  "floor": 0.6
+ },
+ "bounds": {
+  "e": [
+   -32.45,
+   32.45
+  ],
+  "n": [
+   -12.2,
+   11.45
+  ],
+  "z": [
+   0,
+   17.662
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footprint": [
+  -32.1,
+  32.1,
+  -12.2,
+  11.1
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the lodge",
+   "pts": [
+    [
+     -32.1,
+     -8.1
+    ],
+    [
+     32.1,
+     -8.1
+    ],
+    [
+     32.1,
+     11.1
+    ],
+    [
+     -32.1,
+     11.1
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the dining room and bar",
+   "pts": [
+    [
+     -32.1,
+     -11.1
+    ],
+    [
+     -15.9,
+     -11.1
+    ],
+    [
+     -15.9,
+     -8.1
+    ],
+    [
+     -32.1,
+     -8.1
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the verandah rail",
+   "pts": [
+    [
+     -15.9,
+     -10.95
+    ],
+    [
+     -2.6,
+     -10.95
+    ],
+    [
+     -2.6,
+     -10.75
+    ],
+    [
+     -15.9,
+     -10.75
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the verandah rail",
+   "pts": [
+    [
+     2.6,
+     -10.95
+    ],
+    [
+     32.1,
+     -10.95
+    ],
+    [
+     32.1,
+     -10.75
+    ],
+    [
+     2.6,
+     -10.75
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the verandah rail",
+   "pts": [
+    [
+     31.75,
+     -10.75
+    ],
+    [
+     32.1,
+     -10.75
+    ],
+    [
+     32.1,
+     -8.1
+    ],
+    [
+     31.75,
+     -8.1
+    ]
+   ]
+  }
+ ],
+ "decks": [
+  {
+   "id": "verandah",
+   "floor": 0.6,
+   "pts": [
+    [
+     -16,
+     -10.75
+    ],
+    [
+     32,
+     -10.75
+    ],
+    [
+     32,
+     -8.1
+    ],
+    [
+     -16,
+     -8.1
+    ]
+   ]
+  },
+  {
+   "id": "verandahSteps",
+   "floor": [
+    0,
+    0.6
+   ],
+   "pts": [
+    [
+     -2.6,
+     -12.2
+    ],
+    [
+     2.6,
+     -12.2
+    ],
+    [
+     2.6,
+     -11
+    ],
+    [
+     -2.6,
+     -11
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -11.1,
+  "pivotYOffsetUnits": -7.135,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge, in the piece’s own frame before its facing. A row with its own SortY in the record overrides this."
+ },
+ "stations": [
+  {
+   "id": "lodgeDoor",
+   "verb": "enter",
+   "at": [
+    0,
+    -8,
+    0.6
+   ],
+   "stand": [
+    0,
+    -9.5
+   ],
+   "px": [
+    1040,
+    629.846
+   ]
+  },
+  {
+   "id": "diningDoorWest",
+   "verb": "enter",
+   "at": [
+    -26.8,
+    -11,
+    0.6
+   ],
+   "stand": [
+    -26.8,
+    -12.6
+   ],
+   "px": [
+    182.4,
+    691.553
+   ]
+  },
+  {
+   "id": "diningDoorEast",
+   "verb": "enter",
+   "at": [
+    -21.2,
+    -11,
+    0.6
+   ],
+   "stand": [
+    -21.2,
+    -12.6
+   ],
+   "px": [
+    361.6,
+    691.553
+   ]
+  },
+  {
+   "id": "verandahSteps",
+   "verb": "climb",
+   "at": [
+    0,
+    -11,
+    0.6
+   ],
+   "stand": [
+    0,
+    -12.8
+   ],
+   "px": [
+    1040,
+    691.553
+   ]
+  }
+ ],
+ "options": {},
+ "map": null,
+ "boards": [
+  {
+   "id": "name",
+   "rows": [
+    "prop.cmb_lodge_name_board"
+   ],
+   "face": "S",
+   "seen": true,
+   "words": null,
+   "waitingFor": "the resort’s name",
+   "lettering": "none: the board is drawn blank; the name goes on as a layer of its own over these corners once the owner gives it",
+   "cornersM": [
+    [
+     -2.25,
+     -11.38,
+     3.81
+    ],
+    [
+     2.25,
+     -11.38,
+     3.81
+    ],
+    [
+     2.25,
+     -11.38,
+     4.76
+    ],
+    [
+     -2.25,
+     -11.38,
+     4.76
+    ]
+   ],
+   "cornersPx": [
+    [
+     968,
+     620.681
+    ],
+    [
+     1112,
+     620.681
+    ],
+    [
+     1112,
+     597.394
+    ],
+    [
+     968,
+     597.394
+    ]
+   ]
+  },
+  {
+   "id": "dining",
+   "rows": [
+    "prop.cmb_dining_sign"
+   ],
+   "face": "S",
+   "seen": true,
+   "words": "DINING ROOM",
+   "waitingFor": null,
+   "lettering": "painted on the board in this sprite, one art pixel a pixel",
+   "cornersM": [
+    [
+     -25.3,
+     -11.06,
+     2.7
+    ],
+    [
+     -22.7,
+     -11.06,
+     2.7
+    ],
+    [
+     -22.7,
+     -11.06,
+     3.22
+    ],
+    [
+     -25.3,
+     -11.06,
+     3.22
+    ]
+   ],
+   "cornersPx": [
+    [
+     230.4,
+     641.309
+    ],
+    [
+     313.6,
+     641.309
+    ],
+    [
+     313.6,
+     628.562
+    ],
+    [
+     230.4,
+     628.562
+    ]
+   ]
+  }
+ ],
+ "fronts": [
+  {
+   "id": "diningFront",
+   "rows": [
+    "structure.cmb_resort_dining_front"
+   ],
+   "what": "the dining room and bar’s front onto the terrace, drawn on the lodge",
+   "cornersM": [
+    [
+     -32,
+     -11,
+     0
+    ],
+    [
+     -16,
+     -11,
+     0
+    ],
+    [
+     -16,
+     -11,
+     3.78
+    ],
+    [
+     -32,
+     -11,
+     3.78
+    ]
+   ],
+   "cornersPx": [
+    [
+     16,
+     706.261
+    ],
+    [
+     528,
+     706.261
+    ],
+    [
+     528,
+     613.601
+    ],
+    [
+     16,
+     613.601
+    ]
+   ]
+  }
+ ],
+ "light": {
+  "emitters": [
+   "win",
+   "glow"
+  ],
+  "when": "dusk to dawn (the game’s lamp rule)",
+  "lights": [
+   {
+    "at": [
+     -1.95,
+     -8.3,
+     2.45
+    ],
+    "px": [
+     977.6,
+     590.667
+    ],
+    "colour": "#ffc774",
+    "intensity": 0.5,
+    "reachM": 4.2,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     1.95,
+     -8.3,
+     2.45
+    ],
+    "px": [
+     1102.4,
+     590.667
+    ],
+    "colour": "#ffc774",
+    "intensity": 0.5,
+    "reachM": 4.2,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     -10,
+     -9.5,
+     3.68
+    ],
+    "px": [
+     720,
+     585.198
+    ],
+    "colour": "#ffd9a0",
+    "intensity": 0.5,
+    "reachM": 4.5,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     -1.5,
+     -9.5,
+     3.68
+    ],
+    "px": [
+     992,
+     585.198
+    ],
+    "colour": "#ffd9a0",
+    "intensity": 0.5,
+    "reachM": 4.5,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     1.5,
+     -9.5,
+     3.68
+    ],
+    "px": [
+     1088,
+     585.198
+    ],
+    "colour": "#ffd9a0",
+    "intensity": 0.5,
+    "reachM": 4.5,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     10,
+     -9.5,
+     3.68
+    ],
+    "px": [
+     1360,
+     585.198
+    ],
+    "colour": "#ffd9a0",
+    "intensity": 0.5,
+    "reachM": 4.5,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     22,
+     -9.5,
+     3.68
+    ],
+    "px": [
+     1744,
+     585.198
+    ],
+    "colour": "#ffd9a0",
+    "intensity": 0.5,
+    "reachM": 4.5,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     -1.26,
+     -11.66,
+     5.12
+    ],
+    "px": [
+     999.68,
+     594.328
+    ],
+    "colour": "#ffd9a0",
+    "intensity": 0.55,
+    "reachM": 3.2,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     1.26,
+     -11.66,
+     5.12
+    ],
+    "px": [
+     1080.32,
+     594.328
+    ],
+    "colour": "#ffd9a0",
+    "intensity": 0.55,
+    "reachM": 3.2,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     -24.728,
+     -11.34,
+     3.58
+    ],
+    "px": [
+     248.704,
+     625.497
+    ],
+    "colour": "#ffd9a0",
+    "intensity": 0.55,
+    "reachM": 3.2,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     -23.272,
+     -11.34,
+     3.58
+    ],
+    "px": [
+     295.296,
+     625.497
+    ],
+    "colour": "#ffd9a0",
+    "intensity": 0.55,
+    "reachM": 3.2,
+    "when": "night",
+    "castsShadows": true
+   }
+  ]
+ },
+ "building": {
+  "door": {
+   "at": [
+    0,
+    -8,
+    0.6
+   ],
+   "facing": "S",
+   "px": [
+    1040,
+    629.846
+   ]
+  },
+  "glowingWindows": 67,
+  "storeys": 3,
+  "kitchen": "commercial kitchen",
+  "bathroom": "guest washrooms; a bath in every room",
+  "design": null,
+  "turned": false,
+  "windows": "houses: one-over-one sashes, no cross frame; the dining room’s picture windows and glazed doors one pane a leaf",
+  "interiorNote": "Exteriors only in this lane: the interior is not drawn."
+ }
+}

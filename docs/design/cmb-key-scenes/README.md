@@ -228,6 +228,23 @@ The bar float (question 9) is wanted, with its bar and stage, in a later group.
 If the owner answers otherwise, the records change and the kit bakes again; row ids stay. Every row stays unplaced.
 The marina's name board is drawn blank, its corners in the office's sidecar.
 
+## 7b. Group B, the resort: drawn (2026-12-05)
+
+The resort's pictures are baked: [`docs/art/rigs/cmb-resort-kit/`](../../art/rigs/cmb-resort-kit/README.md).
+- **The lodge**, 64 × 22 m, three storeys of shingle under a long gable roof, its verandah along the front, the dining
+  room and bar front enclosing the verandah's west end. The name board and the DINING ROOM board are drawn on it.
+- **The cottages:** three designs on the four lots (a cape, a gable-front with a screened porch, an L with a deck), the
+  fourth lot's a turned and repainted cape, as question 8 recommends.
+- **The terrace and lawn:** the table and chairs, the umbrella open and closed, the lounger, the planter, croquet. A lawn
+  terrace, not a pool.
+- **The walks:** the boardwalk's twelve lengths, cut to meet joint to joint, four modules that tile both ways, and the steps
+  down the bank to the marina.
+- **The path lamp and the gate sign.**
+
+Every building has its night picture (window glass only). The benches reuse Nine Mile Creek's bench, and the flagpole is
+the marina's. The lodge's name board and both faces of the gate sign are drawn blank, waiting for the resort's name. The
+record stays unplaced.
+
 ## 8. Not this lane's
 
 Boats and their rigs, the door to Nine Mile Creek, the marina's purchase, charters and the resort's business, golf

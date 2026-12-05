@@ -89,4 +89,4 @@ function run() { fs.mkdirSync(OUT, { recursive: true }); const FONT = BK.load().
   save('groupA_water_4x.png', sheet(FONT, [nmcFront, joint, head, lowHead, ...edges, ...fix].map(s => scale(s, 4)), 2800, 2)); }
 
 if (require.main === module) run();
-module.exports = { readPng, run };
+module.exports = { readPng, run, item, crop, scale, sheet, BANDS, NIGHT };

@@ -126,7 +126,7 @@ class Scene:
 
 # kits: the kit that draws each piece. A planned kit is named by the folder its group's change will add.
 KIT = {
-    'A': 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)', 'B': 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)',
+    'A': 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)', 'B': 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)',
     'C': 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)', 'D': 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)',
     'E': 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)',
     'marinaRig': 'MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)',

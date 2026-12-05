@@ -232,3 +232,13 @@ Group A was then re-baked under the settled look rules:
 - letters are one art pixel a pixel;
 - the travel lift and the flagpole are drawn new, without speckle;
 - no picture has a scattered single pixel.
+
+## Art Group B: the resort (2026-12-05)
+
+The resort's key scene now has its pictures, baked by [`docs/art/rigs/cmb-resort-kit/`](../art/rigs/cmb-resort-kit/README.md):
+- the lodge with its verandah and its dining room and bar front, and three cottage designs on the four lots;
+- the terrace and lawn furniture, the boardwalk in lengths and tiling modules, the steps down to the marina, the path lamps
+  and the gate sign.
+
+Every building has its night picture, glass only. The resort's name board and gate sign stay blank. The record stays
+unplaced, and no scene, save code or test gate changed.

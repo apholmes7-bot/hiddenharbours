@@ -1,0 +1,114 @@
+# The resort kit: Cumberland's resort, Group B, baked
+
+The pictures for the resort's key scene, `keyscene.cmb_resort` (59 rows), drawn in node from its record
+(`Assets/_Project/Data/KeyScenes/KeyScene_cmb_resort.asset`). There is no editor and no browser here, and no new pipeline:
+the builders run on the plaza-stores rasteriser (`plaza-stores/nmcStores.js`), as the marina's shore pieces do, with Shore
+Lane's walls, sashes, doors, rails and garden furniture and the marina kit's boards, gables and marine windows. The bake is
+the marina's shore bake (`cmb-marina-kit/bake.cjs`): its crop, its edge step, its despeckle, its night picture and its meta
+writer, read through `require`, not copied.
+
+## What is here
+
+| Path | What |
+|---|---|
+| `cmbResortPieces.js` | The new builders: the lodge, the cottages, the terrace table, the umbrella (open and closed), the lounger, the planter, the croquet lawn, the path lamp, the gate sign, the boardwalk (lengths and tiling modules) and the steps down the bank to the marina. |
+| `bake.cjs` | Reads the record and draws one sprite per distinct piece (piece, facing, options). It draws the name board, the dining sign and the dining room front onto the lodge. It writes PNG, `_glow`, `.meta`, sidecar, manifest and pin tables, and the four module sheets. |
+| `checks/check-kit.cjs` | Draws every picture and module sheet again and holds it against what is committed; holds the walk's joints, the boards' words and the look rules. |
+| `contact-sheet.cjs` | Writes the review sheets under `review/`. |
+| `gameplay/*.gameplay.json` | One sidecar per sprite: size, foot, colliders, decks, sort, walk, layer, stations, lights. Each board has its corners and words (or what it waits for). Each building has its door and glowing windows. |
+| `pins/*.tsv` | The bake's pins as plain tables, read by `CumberlandResortBakeTests`. |
+| `review/` | Contact sheets, 1x and 4x, day and night, on mid-grey and mid-green, beside Nine Mile Creek's garden cape; and the walk review (the twelve lengths, the steps and the lamps at their record points, the ground drawn flat). |
+
+The sprites land in `Assets/_Project/Art/Sprites/Cumberland/Resort/` with `cmbResort.today.json`. The manifest accounts for
+every row of the record: its sprite (or the lodge it is drawn on, or the art it reuses), every file's size and sha256.
+
+## Bake, check, sheets
+
+    node docs/art/rigs/cmb-resort-kit/bake.cjs              (about twenty seconds)
+    node docs/art/rigs/cmb-resort-kit/checks/check-kit.cjs
+    node docs/art/rigs/cmb-resort-kit/contact-sheet.cjs
+
+Give the bake a folder to bake into scratch: that writes no metas, sidecars or pins. A second bake over an unchanged tree
+changes no byte and keeps every `.meta` GUID. If the record, a kit script or a shared rig library changes, bake again; the
+check names what moved.
+
+## The pieces
+
+Everything is at 32 px a metre, in the camera's 40 degree three-quarter view. Sizes are width (east-west) by depth
+(north-south) by height, in metres, before the row's facing. The pivot is the record's ground point; the sort line is the
+foot of the piece's southmost solid edge (`sort.southEdgeM`, metres south of the pivot), which a row's own `SortY` overrides.
+The walk-blocking outline is each sidecar's `colliders`; the floors the player stands on are its `decks`.
+
+| Sprite | Rows | Size (m) | Picture (px) | Pivot (px) | Sort line | Blocks walking | Decks |
+|---|---|---|---|---|---|---|---|
+| `CmbResort_Lodge` | 1 (+3 drawn on it) | 64 x 22 x 17.6 | 2081 x 732 | 1040, 480 | -11.1 | the walls, the dining room and bar, the verandah rails (open at its steps) | verandah +0.6, its steps |
+| `CmbResort_Cottage_a` | 1 | 7.6 x 4.8 x 6.7 | 264 x 248 | 132, 188 | -1.65 | the cottage | - |
+| `CmbResort_Cottage_b` | 1 | 6.4 x 6.6 x 6.4 | 232 x 301 | 116, 217 | -3.25 | the house and its screened porch | porch +0.4 |
+| `CmbResort_Cottage_c` | 1 | 8 x 6 x 5.2 | 279 x 259 | 139, 185 | -2.85 | the cottage, its wing, the deck's rails | deck +0.35 |
+| `CmbResort_Cottage_aTurned` | 1 | 7.6 x 4.8 x 6.7 | 264 x 248 | 132, 188 | -1.65 | as cottage a, mirrored | - |
+| `CmbResort_TerraceTable` | 6 | 2.2 x 2.2 x 0.9 | 68 x 66 | 34, 44 | -1.05 | the table and chairs | - |
+| `CmbResort_Umbrella_open` / `_closed` | 6 (each) | 2.6 x 2.6 x 2.6 | 78 x 76 / 10 x 65 | 39, 75 / 5, 64 | -1.1 | none (it stands in its table) | - |
+| `CmbResort_Lounger` | 4 | 0.7 x 1.9 x 0.8 | 30 x 58 | 15, 38 | -0.98 | the lounger | - |
+| `CmbResort_Planter` | 4 | 1.2 x 0.6 x 0.8 | 44 x 32 | 22, 24 | -0.34 | the planter | - |
+| `CmbResort_Croquet` | 1 | 14 x 8 x 0.9 | 377 x 154 | 163, 71 | -4 (ground) | the mallet stand | - |
+| `CmbResort_PathLamp` | 12 | 0.25 x 0.25 x 1.4 | 10 x 39 | 5, 36 | -0.1 | the post | - |
+| `CmbResort_GateSign` | 1 | 2.4 x 0.4 x 2.6 | 82 x 76 | 41, 68 | -0.45 | the sign, its posts and bed | - |
+| `CmbResort_Walk_00` .. `_11` | 1 each | 1.8 x 8.04 x 0.2 | per length | per length | ground | none | walk +0.2 |
+| `CmbResort_BankSteps` | 1 | 1.8 x 24.4, +0.59 to -1.61 | 160 x 556 | 67, 283 | ground | none | two flights |
+
+- **The umbrella** stands in its table's middle and is drawn after it: its sort line is put at the table's south edge
+  (-1.1, a hand south of the table's -1.05), so it never sorts behind the table it stands in. Each umbrella row has its open
+  and its closed picture; the record's state picks one (`pins/rows.tsv`: `id` to the open one, `id#closed` to the closed one).
+- **The ground pieces** (the croquet lawn, the walks, the bank steps) are on the `ground` layer: the game draws the ground
+  flat, without height, so they sort under everything that stands on them.
+- **Lights** are in each sidecar, never painted: each cottage's door or porch lamp, the lodge's door lamps, verandah
+  lights and goosenecks, the path lamps' lanterns, the gate sign's four goosenecks. Each says `castsShadows: true`, with a pixel anchor, a height and a
+  reach.
+
+## The boardwalk
+
+The record lays the walk as twelve rows, each a length of 8.04 m centred on its row point. The bake cuts each length's ends
+to meet its neighbours: a joint lies halfway between two row points, and each end is mitred to the next length's direction,
+so the deck runs unbroken from (193, -62) by the lodge down to (126, -126) by the marina (the check holds every gap under
+2 cm). Each open end steps down once, 0.4 m long, to the lawn.
+
+For walks the record does not lay, four module sheets tile both ways at 32 px a metre: a 2 m straight (facings 4, 3, 2, 1:
+the other four repeat them), the 45 degree bend, three steps down a bank (0.17 m each) and the closed end with its step
+(facings 0 to 7 each). A module's pivot is its centre on the ground; its sprite names are `<sheet>_d<facing>`.
+
+## The steps down the bank
+
+The steps from the lodge's lawn to the marina's apron are one picture. They fall from +0.59 at the top landing to -1.61 at the
+foot, about the row point, the way Nine Mile Creek's beach stairs draw their own rise; the heights are the ground's at the top
+and the apron's (+3.40) at the foot, less the row's own height (5.01).
+
+## Look rules the bake holds
+
+- No keyline. The rasteriser's outline is off; a sprite's silhouette edge is the fill one step darker (`EDGE_STEP`, the Nine
+  Mile Creek rule).
+- One texel size: 32 px a metre, point filter, no mipmaps, uncompressed, no half-transparent pixel.
+- No scattered single pixel (the owner's rule 1 of 2026-12-05): a dot takes its neighbours' colour (`cmb-marina-kit/lib/despeckle.cjs`).
+- Buildings square to the grid; a box-like prop shows its top and near side.
+- The sun's shadow map is asked for at 64 texels a metre (`SUN_RES`). The lighting pass's default (24) is coarser than the pixel
+  and left rows of short dashes along the lodge's eaves and verandah roof. Only this bake asks for the finer map; the marina's
+  and Nine Mile Creek's bakes keep the default.
+- The night picture (`_glow`) carries the window and door glass only, warm in three flat steps. Lamps and the boards under
+  their goosenecks are not painted into it; the game lights them from the sidecars.
+- House windows: one-over-one sashes with one meeting rail, no cross frame; the dining room's picture windows are one pane.
+- Boards carry plain working words (DINING ROOM) or stand blank. The lodge's name board and both faces of the gate sign are
+  blank: their sidecars give the corners (metres and pixels) and say each waits for the resort's name. Letters are the 5 x 7
+  font at one art pixel a pixel.
+
+## What existed and is reused
+
+- The benches on the lawn (three rows) are Nine Mile Creek's bench, `Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_bench.png`.
+- The resort's flagpole is the marina's, `Cumberland/Marina/CmbMarina_Flagpole.png` (Group A).
+- Walls, sashes, doors, rails, the terrace table and its chairs come from Shore Lane's library (`nmc-shore-kit/lib/shoreLaneLib.js`);
+  the boards, the gables and the marine windows from the marina kit (`cmb-marina-kit/cmbMarinaPieces.js`); the rasteriser,
+  textures and lamps from plaza-stores.
+
+## What this bake does not do
+
+- It places nothing. The record stays unplaced, and no scene file is touched.
+- No interiors: exteriors only. No boats, no characters, no lighting code.
+- The resort's business, the golf course, the bar float and the door to Nine Mile Creek are other work.
