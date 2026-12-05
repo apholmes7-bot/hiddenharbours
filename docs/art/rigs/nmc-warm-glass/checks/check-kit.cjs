@@ -56,6 +56,15 @@ const PANE = ['shade', 'edge', 'mid', 'centre'].map(k => WG.RAMP[k]), STEP = { [
   const red = k('nav.red.lens', 'lamp').colour === WG.MARKER.red, guess = k('mystery', 'lamp').guessed === true && !k('porch.lens', 'lamp').guessed;
   row(!bad.length && red && guess && Object.values(WG.LAMP_KINDS).every(h => /^#[0-9a-f]{6}$/.test(h)), 'rule.lampKinds',
     bad.length ? 'wrong kinds: ' + bad.join(', ') : cases.length + ' fittings take their kinds (' + Object.keys(WG.LAMP_KINDS).join(', ') + '), each a hex; a red navigation lens is red; an unnamed fitting is flagged as guessed'); }
+{ // eras (round 7): the same fittings in a rustic, a mid and a contemporary building
+  const k = (fitting, emitter, lights, era) => WG.lampKind({ fitting, emitter }, lights, era).kind;
+  const got = [k('lamp.intake1.lens', 'lamp', 'work', 'mid'), k('lamp.public.lens', 'lamp', 'work', 'mid'), k('dock.lamp', 'lamp:bay0', 'old', 'rustic'), k('entry.lamp', 'lamp:front', 'old', 'rustic'),
+    k('street.pole.head', 'lamp', 'old', 'rustic'), k('neon.open', 'lamp', 'old', 'rustic'), k('neon.open', 'lamp', 'old', 'mid'), k('canopy.tube', 'lamp', 'old', 'rustic'), k('pole.flood', 'lamp', 'work', 'contemporary'), k('canopy.tube', 'lamp', 'new', 'contemporary')];
+  const want = ['sodium', 'fluorescent', 'incandescent', 'incandescent', 'sodium', 'incandescent', 'neon', 'incandescent', 'metal_halide', 'led'];
+  // and no era ever gets a refused kind, whatever the fitting or place
+  let refused = 0; for (const era of WG.ERAS) for (const f of ['pole.flood', 'dock.lamp', 'neon.open', 'canopy.tube', 'porch.lens', 'sign.lens', 'lights.bulb', 'mystery', 'clearance']) for (const l of ['old', 'work', 'new'])
+    if (!WG.ERA_KINDS[era].includes(k(f, 'lamp', l, era))) refused++;
+  row(JSON.stringify(got) === JSON.stringify(want) && refused === 0, 'rule.eras', 'fittings take the kinds their era allows (' + got.join(', ') + '); ' + refused + ' refused kinds over every era, fitting and place'); }
 { // picture mode finds the panes the tags find, on a re-rendered hall (no frame given)
   const BL = require('../lib/buildings.cjs'), b = BL.list().find(x => x.name === 'NmcCommunityHall_exterior'), c = BL.cellsOf(b, 1, 1)[0], r = BL.renderCell(b, c);
   const p = WG.fromPictures(b.name, { w: r.w, h: r.h, rgba: r.day }, { w: r.w, h: r.h, rgba: r.night });
@@ -134,6 +143,12 @@ for (const e of man.buildings) {
   for (const t of ST) { if (!KINDS.includes(t.kind)) kbad.push(t.id + ' kind ' + t.kind); if (!Array.isArray(t.colours) || !t.colours.length || !t.colours.every(c => HEX.test(c))) kbad.push(t.id + ' colours'); }
   const kt = {}; for (const a of (L ? L.lamps : [])) kt[a.kind] = (kt[a.kind] || 0) + 1;
   row(!!L && kbad.length === 0, e.name + '.lampKinds', kbad.length ? kbad.slice(0, 4).join('; ') : 'every lamp has a kind and a hex colour (' + (Object.entries(kt).map(([q, n]) => n + ' ' + q).join(', ') || 'no lamps') + ')' + (ST.length ? '; every string a colour list (' + ST.map(t => t.colours.join(' ')).join(' / ') + ')' : ''));
+  // the era (round 7): recorded, and no lamp or string of a kind it refuses
+  const era = L && L.era, eraBad = [];
+  if (!WG.ERAS.includes(era) || era !== e.era) eraBad.push('era ' + era); else for (const a of L.lamps.concat(ST)) {
+    if ((era === 'rustic' || era === 'mid') && (a.kind === 'metal_halide' || a.kind === 'led')) eraBad.push(a.id + ' ' + a.kind);
+    if (era === 'rustic' && (a.kind === 'neon' || a.kind === 'fluorescent')) eraBad.push(a.id + ' ' + a.kind); }
+  row(eraBad.length === 0, e.name + '.era', eraBad.length ? eraBad.slice(0, 4).join('; ') : 'era ' + era + ' recorded; no lamp of a kind it refuses (' + (era === 'contemporary' ? 'any kind' : era === 'mid' ? 'no metal halide or LED' : 'no metal halide, LED, neon or fluorescent') + ')');
   // any three single lamps of one emitter and one bulb size, the middle one halfway between the other two, would be a string
   // left as bulbs: none may be
   let loose = 0; const LL = L ? L.lamps : [];

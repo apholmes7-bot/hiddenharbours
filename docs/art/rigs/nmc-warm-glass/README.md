@@ -167,7 +167,7 @@ light pass with every emitter off). Each lamp goes into the piece's `<day name>_
 it, and each string light as one string:
 
 ```
-{ "schema": "hidden-harbours/nmc-lamps@1", "piece", "label", "day", "glow", "ppu": 32, "note", "frame",
+{ "schema": "hidden-harbours/nmc-lamps@1", "piece", "label", "day", "glow", "ppu": 32, "era": "rustic", "note", "frame",
   "lamps": [ { "id": "lamp.0", "emitter": "lamp:door", "fitting": "entry.lamp", "kind": "incandescent", "colour": "#ffbd6e",
                "kindFrom": "a door or porch lamp (entry.lamp)", "metres": [x, y], "height": z, "sizeMetres": [dx, dy, dz],
                "kitLight": "light.staff_door",             // the fish plant and hall only: the kit's own light id, where it has one
@@ -225,11 +225,29 @@ it, and each string light as one string:
   sign (`sign`, `name`, `board`: incandescent); otherwise incandescent, flagged `guessed`. Where work goes on at night
   (`lights: 'work'`: here the fish plant and the shipyard) every one of these but a marker or neon is metal halide; on a
   new build (`lights: 'new'`: none here) LED. A string's colours are all warm white (`#ffd08a`) unless a bake passes
-  `o.stringColours` (for example red, yellow, green, blue).
-- Here: 7 metal halide (the fish plant's floods and door lamps), 4 sodium (the cold store's front and three dock lamps),
-  20 incandescent (every door and porch lamp, and the lamps over the office's, restaurant's and fish market's painted
-  signs), 4 markers (the office trailer's amber clearance lamps); the restaurant's 3 strings are warm white. No lamp was
-  guessed.
+  `o.stringColours` (for example red, yellow, green, blue). Those are the rules with no era; every building here has one.
+- **Era.** Every lamp record has the building's `era` at its top level: `rustic`, `mid` or `contemporary`, passed to
+  the bake as `o.era` (`glowOf(fr, null, { lights, era })`). The era narrows the kinds (`WG.ERA_KINDS`):
+  - `rustic` (old and rustic buildings): a warm lamp (`incandescent`), or `sodium` only on a pole (a fitting tagged
+    `pole`, `mast` or `street`). Never neon, a backlit box, LED or metal halide; fluorescent neither. A neon fitting
+    gets a warm lamp instead; a flood or wall pack on the wall is a warm lamp.
+  - `mid` (a 1950s to 1970s diner, tavern or fish plant): floods and wall packs `sodium`; a tube or canopy, and a door
+    lamp where work goes on at night, `fluorescent`; other door, porch and sign lamps `incandescent`; at most one modest
+    neon word or a small backlit box. Never LED or metal halide.
+  - `contemporary`: any kind (floods metal halide, or LED on a new build; tubes fluorescent, or LED new; the rest LED).
+  - String lights may hang on a building of any era (warm bulbs). Markers keep their lens colour in every era.
+  `WG.lampKind(L, lights, era)` never returns a kind the era refuses: a last guard turns one into a warm lamp (rustic), or
+  sodium (mid), and a rustic sodium lamp off a pole into a warm lamp. An era not in the list stops the bake.
+- The eras here: the fish plant `mid` (the ruling's own example); the community hall `rustic`; the harbourmaster's
+  office trailer `mid` (a portable office of the 1960s and 70s; its four clearance lamps stay amber markers, which a
+  road trailer of any era carries); the restaurant `mid` (a waterfront restaurant with a patio, a diner of the 1960s);
+  the fish market `rustic` (an old buyer on the wharf); the eight wharf sheds (Leo's, Marie's, Yvette's, Ross's,
+  Hughie's, Celeste's, Alma's, Dan's), the bait shed, the trap store and the cold store `rustic`; the shipyard's boat shed `mid` (a corrugated steel work shed; it
+  has no lamps).
+- Here: 24 incandescent (every door and porch lamp on the rustic buildings, the cold store's front and three dock lamps
+  (on the wall, not a pole), and the lamps over the office's, restaurant's and fish market's painted signs), 4 sodium (the
+  fish plant's floods), 3 fluorescent (the fish plant's public, staff and service doors), 4 markers (the office trailer's
+  amber clearance lamps); no metal halide, LED or neon. The restaurant's 3 strings are warm white. No lamp was guessed.
 
 ## The overlays (all new files, beside their day pictures)
 
@@ -357,7 +375,9 @@ The rule: the four glass tones are the light pass's `WARM[1..4]`; the band table
 and 3 steps as the table says; skewed panes (as a side wall draws them) under every treatment come out with no speck; the
 same id and position give the same pixels and another id hashes apart; made-up lamps group into the right string lights
 (two strings meeting at a pole) and leave uneven rows, lamps too big for bulbs and mixed emitters as lamps; ten made-up
-fittings take their kinds, each kind a hex, a red navigation lens red and an unnamed fitting flagged as guessed; picture mode
+fittings take their kinds, each kind a hex, a red navigation lens red and an unnamed fitting flagged as guessed; the same
+fittings in a rustic, a mid and a contemporary building take the kinds their era allows, and no era, fitting or place ever
+gets a kind its era refuses; picture mode
 finds the same panes as the tags. Per
 overlay, from its pixels: size equal to the day picture; the day picture's pixels unchanged; alpha 0 or 255 only; **glass
 only** (every lit pixel one of the four glass tones: no lamp lens, sign light or light pool, no gradient); no keyline
@@ -370,6 +390,7 @@ that shows sitting on an opaque day pixel; every string light held as a string (
 count of 3 or more, a spacing that agrees with the ends, both ends' pixels inside each cell with their pivot offsets); **no
 fire entry**; **no string light left as single bulbs** (no three single lamps of one emitter and one bulb size with one
 halfway between the other two); **every lamp a kind from the list and a hex colour, every string a non-empty list of
-hex colours**; its text-asset `.meta`. `sources.json` pins every script and record.
+hex colours**; **an era from the list, the same as the manifest's, and no lamp or string of a kind it refuses** (no metal
+halide or LED on a rustic or mid building, no neon or fluorescent on a rustic one); its text-asset `.meta`. `sources.json` pins every script and record.
 `--rebake` re-renders all seventeen and requires the committed overlays and lamp records byte for byte (the lamp record
 refuses to be written unless the model's origin lands on the sprite pivot in every cell).
