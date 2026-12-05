@@ -518,23 +518,40 @@
   // but where a band edge crosses a grazing face (a curved tank, a lit edge, the sun map's own grain) it leaves lone pixels
   // and pairs a band off their neighbours, which read as dither. Every 4-connected run of one colour of one or two pixels
   // that is wholly inside the sprite (no transparent 4-neighbour: a silhouette is never eaten) is repainted in the colour that
-  // rings it most (a tie goes to the lower colour value). Deterministic; reads the input, returns a copy. Every piece of this
+  // rings it most (a tie goes to the lower colour value). First, one-pixel teeth off a band's edge (a dotted edge line) take
+  // the colour across them (see 1. below). Runs are counted whole (12-05: an early stop could split a long run and eat its
+  // ends). Deterministic; reads the input, returns a copy. Every piece of this
   // kit and of its fit-out kit carries pixelPass 'despeckle', so render applies it in any host (Node, the editor's baker);
   // o.despeckle true or false overrides it. A kit installed into this one (the community hall) is untouched.
   function despeckle(rgba, w, h) {
-    const N = w * h, src = new Int32Array(N), out = new Uint8ClampedArray(rgba), seen = new Uint8Array(N); let changed = 0;
+    const N = w * h, src = new Int32Array(N), out = new Uint8ClampedArray(rgba), comp = new Int32Array(N), seen = new Uint8Array(N); let changed = 0, teeth = 0;
     for (let i = 0; i < N; i++) src[i] = rgba[i * 4 + 3] ? (rgba[i * 4] << 16) | (rgba[i * 4 + 1] << 8) | rgba[i * 4 + 2] : -1;
+    const paint = (i, c) => { src[i] = c; out[i * 4] = (c >> 16) & 255; out[i * 4 + 1] = (c >> 8) & 255; out[i * 4 + 2] = c & 255; };
+    // 1. TEETH. A pixel whose two neighbours across it (left and right, then up and down) are one other colour, and that joins
+    // its own colour on one side only, where that colour runs as a band across it, is a one-pixel tooth off the band's edge:
+    // a thin face's edge falling on pixel centres alternates, and reads as a dotted line. It takes the colour across it.
+    // In place, in scan order, so an alternating edge settles on one colour. A one-pixel line is not a tooth (it joins its
+    // colour on both sides, or on one side where the line goes on one pixel wide), and nothing next to transparency moves.
+    for (let pass = 0; pass < 2; pass++) { const a = pass ? w : 1, b = pass ? 1 : w, n0 = pass ? h : w, m0 = pass ? w : h;
+      for (let m = 1; m < m0 - 1; m++) for (let n = 1; n < n0 - 1; n++) { const i = pass ? n * w + m : m * w + n, p = src[i], L = src[i - a];
+        if (p < 0 || L < 0 || L !== src[i + a] || L === p) continue;
+        const s0 = src[i - b] === p, s1 = src[i + b] === p; if (s0 === s1) continue;
+        const q = s0 ? i - b : i + b; if (src[q - a] !== p || src[q + a] !== p || src[i - b] < 0 || src[i + b] < 0) continue;
+        paint(i, L); teeth++; } }
+    // 2. SPECKS. Every 4-connected run of one colour of one or two pixels that is wholly inside the sprite (no transparent
+    // 4-neighbour: a silhouette is never eaten) is repainted in the colour that rings it most (a tie goes to the lower value).
     const nb = (i, k) => { const x = i % w, y = (i / w) | 0; return k === 0 ? (x > 0 ? i - 1 : -1) : k === 1 ? (x < w - 1 ? i + 1 : -1) : k === 2 ? (y > 0 ? i - w : -1) : (y < h - 1 ? i + w : -1); };
-    for (let i = 0; i < N; i++) { if (seen[i] || src[i] < 0) continue;
-      const c = src[i], comp = [i]; seen[i] = 1; let big = false;
-      for (let q = 0; q < comp.length && !big; q++) for (let k = 0; k < 4; k++) { const j = nb(comp[q], k); if (j >= 0 && !seen[j] && src[j] === c) { seen[j] = 1; comp.push(j); if (comp.length > 2) { big = true; break; } } }
-      if (big) continue;
+    const key = Int32Array.from(src);
+    for (let i = 0; i < N; i++) { if (seen[i] || key[i] < 0) continue;
+      const c = key[i]; let n = 0; comp[n++] = i; seen[i] = 1;
+      for (let q = 0; q < n; q++) for (let k = 0; k < 4; k++) { const j = nb(comp[q], k); if (j >= 0 && !seen[j] && key[j] === c) { seen[j] = 1; comp[n++] = j; } }
+      if (n > 2) continue;
       const ring = new Map(); let edge = false;
-      for (const p of comp) for (let k = 0; k < 4; k++) { const j = nb(p, k); if (j < 0 || src[j] < 0) { edge = true; break; } if (src[j] !== c) ring.set(src[j], (ring.get(src[j]) || 0) + 1); }
+      for (let t = 0; t < n && !edge; t++) for (let k = 0; k < 4; k++) { const j = nb(comp[t], k); if (j < 0 || key[j] < 0) { edge = true; break; } if (key[j] !== c) ring.set(key[j], (ring.get(key[j]) || 0) + 1); }
       if (edge || !ring.size) continue;
-      let best = -1, bn = -1; for (const [col, n] of ring) if (n > bn || (n === bn && col < best)) { best = col; bn = n; }
-      for (const p of comp) { out[p * 4] = (best >> 16) & 255; out[p * 4 + 1] = (best >> 8) & 255; out[p * 4 + 2] = best & 255; changed++; } }
-    return { rgba: out, changed };
+      let best = -1, bn = -1; for (const [col, m] of ring) if (m > bn || (m === bn && col < best)) { best = col; bn = m; }
+      for (let t = 0; t < n; t++) { paint(comp[t], best); changed++; } }
+    return { rgba: out, changed: changed + teeth, teeth, specks: changed };
   }
   function render(key, dir, o) { o = o || {}; const fr = frame(key, dir, o), P = PIECES[key]; let rgba = relight(fr, o.sky || skyOf(o), o), despeckled = 0;
     if (o.despeckle === true || (o.despeckle == null && P && P.pixelPass === 'despeckle')) { const d = despeckle(rgba, fr.W, fr.H); rgba = d.rgba; despeckled = d.changed; }

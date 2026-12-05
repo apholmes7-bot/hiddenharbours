@@ -193,7 +193,7 @@
      ]
     }
    ],
-   "pixelPass": "despeckle (the kit’s own render): 18510 px"
+   "pixelPass": "despeckle (the kit’s own render): 5855 px"
   },
   "cutaway": {
    "file": "NmcFishPlant_cutaway.png",
@@ -218,7 +218,7 @@
    ],
    "words": [],
    "lightsPx": [],
-   "pixelPass": "despeckle (the kit’s own render): 16858 px"
+   "pixelPass": "despeckle (the kit’s own render): 4745 px"
   }
  },
  "door": {
