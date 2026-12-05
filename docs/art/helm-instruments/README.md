@@ -115,7 +115,7 @@ two marks on a dark dial or screen, which is not a keyline.
 | `helm_piece.compass_white` | 112×144 | Ritchie-style white card, wordless: **open boats** (skiffs, RIBs, runabouts, sloops) | card, 72 frames at 5° |
 | `helm_piece.autopilot` | 112×144 | Course knob, mode lamp, auto/standby lever, rudder-angle meter | knob 36, needle 15, lever 2, lamp 2 |
 | `helm_piece.vhf` | 112×144 | Twelve-channel crystal VHF: channel knob, transmit and receive lamps, mic on a hook | knob 12, mic 2, lamps |
-| `helm_piece.hauler` | 88×144 | Pot hauler valve lever, pressure gauge, pump lamp | lever 3, needle 21 |
+| `helm_piece.hauler` | 88×144 | Pot hauler valve: a red-ball handle out of a cast block, swinging up (pay out) or down (haul) about its boss; pressure gauge, pump lamp | handle 9 frames (detents 0, 4, 8), needle 21 |
 | `helm_piece.winch` | 112×144 | Trawl winch: port and starboard valve levers, pressure gauge, pump lamp | levers 3 each, needle 21 |
 | `helm_piece.twin_levers` | 120×144 | Twin binnacle levers with a gear-lamp column each | levers 9 frames each (LeverRig's nine-step throw) |
 | `helm_piece.telegraph` | 88×144 | Engine order telegraph: handle on seven detents, order and answer windows | handle 7, lamps 7 |
@@ -179,7 +179,8 @@ two marks on a dark dial or screen, which is not a keyline.
 | Twin skiffs and RIBs | cap, switches, tach_twin, sounder, wheel, compass_white, fuel, twin_levers, cap | 920 | — |
 | Runabouts | cap, switches, tach, temp_oil, sounder, wheel, compass_white, speed, fuel, lever + gear, cap | 1096 | autopilot (ruled out) |
 | Novi lobster boats | cap, switches, tach, sounder, radar, wheel, compass, hauler, fuel, lever + gear, cap | 1144 | Loran (ruled out); temp_oil, vhf, autopilot |
-| Cape Islander | cap, switches, tach, sounder, loran, wheel, compass, radar, fuel, lever + gear, cap | 1176 | plotter (ruled out); hauler, temp_oil, vhf, autopilot |
+| Cape Islander | cap, switches, tach, sounder, loran, wheel, compass, radar, fuel, lever + gear, cap | 1176 | plotter (ruled out); temp_oil, vhf, autopilot. The radar holds the hauler's place until a hauler can be driven |
+| Cape Islander, once a hauler can be driven | cap, switches, tach, sounder, loran, wheel, compass, hauler, fuel, lever + gear, cap | 1152 | radar (ruled: the hauler takes its place); temp_oil, vhf, autopilot |
 | Sport fishers | cap, switches, tach_twin, sounder, radar, wheel, compass, plotter, tanks, twin_levers, cap | 1128 | temp_oil, vhf, autopilot |
 | Draggers | cap, tach, sounder, radar, paper_chart, wheel, compass, winch, fuel, lever + gear, cap | 1168 | switches, warn_lamps, temp_oil, vhf, autopilot |
 | Ships | cap, warn_lamps, sounder, radar, vhf, wheel, compass, plotter, autopilot, telegraph, cap | 1120 | temp_oil, tanks |

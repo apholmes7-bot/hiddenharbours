@@ -121,7 +121,28 @@
     "band_width": 1176,
     "band_pieces": 11,
     "fits_band": true,
-    "note": "wheelhouse, black card; the Loran beside the sounder. No plotter (ruled out). Left out for want of room: hauler (no hauler model yet; it can take the radar's place), temp_oil, vhf, autopilot"
+    "note": "wheelhouse, black card; the Loran beside the sounder. No plotter (ruled out). Left out for want of room: temp_oil, vhf, autopilot. Until a hauler can be driven the radar holds the hauler's place (see 6b)"
+  },
+  {
+    "class": "6b_cape_hauler",
+    "title": "Cape Islander, once a hauler can be driven",
+    "band": [
+      "cap",
+      "switches",
+      "tach",
+      "sounder",
+      "loran",
+      "*wheel",
+      "compass",
+      "hauler",
+      "fuel",
+      "*drive",
+      "cap"
+    ],
+    "band_width": 1152,
+    "band_pieces": 11,
+    "fits_band": true,
+    "note": "the owner's ruling of 12-05: the hauler in place of the radar once the game can drive a hauler. Left out: radar, temp_oil, vhf, autopilot"
   },
   {
     "class": "7_sportfisher",

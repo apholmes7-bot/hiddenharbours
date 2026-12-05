@@ -40,18 +40,18 @@
     {
       "name": "lever",
       "at": [
-        22,
-        24
+        18,
+        22
       ],
       "cell": [
-        20,
-        96
+        28,
+        104
       ],
-      "drive": "frame 0 = pulled (haul in), 1 = stop, 2 = pushed (reverse)",
+      "drive": "frame = round((drive + 1) / 2 * 8): 0 = handle down (haul), 4 = level (stop), 8 = handle up (pay out). The handle comes out of the valve toward the skipper and is drawn at each angle; the in-between frames are its travel from one detent to the next",
       "value": "hauler drive (-1/0/1)",
       "sheet": "sheets/hauler_lever.png",
-      "frames": 3,
-      "columns": 3,
+      "frames": 9,
+      "columns": 9,
       "lines_per_state": 1,
       "rows": [
         "day",
@@ -112,7 +112,8 @@
       "h": 104
     }
   },
-  "reads": "the lever's ball high = pushed (pay out), middle = stop, low = pulled (haul); the painted chevrons say which way is which; the gauge is the strain on the line",
-  "carried_by": "boats that haul pots: the Novi lobster boats and the Cape Islander",
+  "reads": "the handle's ball up = pay out, level over the boss = stop, down = haul; the chevrons say which way is which; the gauge is the strain on the line, the amber lamp the pump engaged",
+  "carried_by": "boats that haul pots: the Novi lobster boats, and the Cape Islander in place of its radar once a hauler can be driven (the owner's ruling of 12-05)",
+  "replaces": "the first pass's slot lever, which read as a slider",
   "source_note": "the haul itself is a deck station (fishing-methods.md); this is its helm-side control"
 }

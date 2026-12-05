@@ -1625,6 +1625,57 @@ def valve_lever(pos, night):
     return c
 
 
+# The pot hauler's valve handle, redrawn (round 2): the handle comes straight out of the valve block
+# toward the skipper and swings up (pay out) or down (haul) about its boss, so face-on its ball rides up
+# and down while the shaft shows foreshortened between boss and ball. Drawn at nine angles with the
+# lever's light, no keyline: up, the eye sees the shaft's shaded underside; down, its lit top.
+HV_W, HV_H = 28, 104         # the handle cell (the lever column), at (lx - 14, 22) in the piece
+HV_BX, HV_BY = 14, 50        # the boss in the cell (piece 32, 72)
+HV_L, HV_R, HV_SR = 44.0, 8.0, 3.0      # boss to ball centre, ball radius, shaft radius
+HV_SWING, HV_CAMD, HV_N = 32.0, 300.0, 9
+
+
+def handle_at(sig):
+    """Screen position of the ball centre and its perspective scale for drive sig (-1 haul .. +1 pay out)."""
+    e = math.radians(sig * HV_SWING)
+    k = HV_CAMD / (HV_CAMD - HV_L * math.cos(e))
+    return HV_BX, HV_BY - HV_L * math.sin(e) * k, k
+
+
+def handle_frame(sig, night):
+    c = Canvas(HV_W, HV_H)
+    bx, by, k = handle_at(sig)
+    # the shaft: three flat strips across its width, lit left, mid, shaded right; its tone steps with
+    # which face the eye sees (the lit top when the handle points down, the underside when up)
+    base = 2 if sig > 0.5 else 3 if sig > -0.5 else 4
+    if night:
+        base -= 1
+    tones = [CHR[base + 1], CHR[base], CHR[max(1, base - 1)]]     # never the near-black step: no keyline
+    y0, y1 = HV_BY, int(round(by))
+    if abs(y1 - y0) >= 2:
+        lo, hi = min(y0, y1), max(y0, y1)
+        for y in range(lo, hi + 1):
+            t = (y - y0) / (y1 - y0)
+            w = int(round(2 * HV_SR * (1 + (k - 1) * t)))
+            w = max(6, w - w % 3)
+            x0 = bx - w // 2
+            sw = w // 3
+            for i, col in enumerate(tones):
+                c.rect(x0 + i * sw, y, sw, 1, col)
+    c.shaded_disc(bx, int(round(by)), int(round(HV_R * k)), RED, convex=True, lo=0.2, hi=0.75 if night else 1.0)
+    return c
+
+
+def oil_leak(ov, x, y0, y1, pool_x0, pool_w):
+    """A hydraulic leak: a run two pixels wide down from a fitting, a sheen beside it, a pool. Dark amber,
+    never near-black, and no single pixel."""
+    ov.rect(x, y0, 2, y1 - y0, BRASS[0])
+    ov.rect(x - 2, y0 + 6, 2, (y1 - y0) // 3, BRASS[1])
+    ov.rect(x, y1 + 4, 2, 2, BRASS[0])
+    ov.rect(pool_x0, 128, pool_w, 2, BRASS[0])
+    ov.rect(pool_x0 + 2, 128, 4, 2, BRASS[1])
+
+
 def make_hauler(twin=False):
     key = 'winch' if twin else 'hauler'
     w = 112 if twin else 88
@@ -1637,12 +1688,24 @@ def make_hauler(twin=False):
         night = s == 'night'
         cv = p.body[s]
         housing(cv, night)
-        # the valve block (painted machinery grey) and its slots
-        for lx in levers:
-            case(cv, lx - 14, 20, 28, 106, 3, night, ramp=STEEL)
-            cv.rect(lx - 2, 32, 4, 80, RUBBER[1])
-            cv.rect(lx + 2, 32, 1, 80, STEEL[3] if not night else STEEL[2])   # the slot's lit far lip
-            icon(cv, 'up', lx, 26 + 1, CHR[4] if not night else AMB[6], centre=True)
+        if twin:
+            # the winch's valve blocks (painted machinery grey) and their slots
+            for lx in levers:
+                case(cv, lx - 14, 20, 28, 106, 3, night, ramp=STEEL)
+                cv.rect(lx - 2, 32, 4, 80, RUBBER[1])
+                cv.rect(lx + 2, 32, 1, 80, STEEL[3] if not night else STEEL[2])   # the slot's lit far lip
+                icon(cv, 'up', lx, 26 + 1, CHR[4] if not night else AMB[6], centre=True)
+                icon(cv, 'down', lx, 120, CHR[4] if not night else AMB[6], centre=True)
+        else:
+            # the hauler's valve: a cast block on the panel (its hoses run behind the panel), a rubber
+            # boot round the boss the handle swings on
+            lx = levers[0]
+            case(cv, lx - 13, 52, 26, 40, 3, night, ramp=STEEL)
+            for sx, sy in ((lx - 9, 56), (lx + 9, 56), (lx - 9, 88), (lx + 9, 88)):
+                screw(cv, sx, sy, 2, STEEL)
+            cv.shaded_disc(lx, 72, 9, RUBBER, convex=True, lo=0.25, hi=0.8 if not night else 0.6)
+            cv.shaded_disc(lx, 72, 5, STEEL, convex=True, lo=0.2, hi=0.9 if not night else 0.65)
+            icon(cv, 'up', lx, 27, CHR[4] if not night else AMB[6], centre=True)
             icon(cv, 'down', lx, 120, CHR[4] if not night else AMB[6], centre=True)
         if twin:
             cv.circle(26, 132, 2, RED[3])
@@ -1652,19 +1715,26 @@ def make_hauler(twin=False):
         icon(cv, 'oil', gx, 100, CHR[3] if not night else AMB[5], centre=True)
     g.glint(p.overlay['day'], False)
     ov = p.overlay['broken']
-    lx0 = levers[0]                          # a hydraulic leak: one wet run down the block, a drip, a puddle
-    ov.rect(lx0 + 7, 60, 1, 56, POP['oil'])
-    ov.rect(lx0 + 8, 64, 1, 22, POP['oil'])
-    ov.rect(lx0 + 6, 92, 1, 10, POP['oil'])
-    ov.rect(lx0 + 7, 120, 1, 2, POP['oil'])
-    ov.rect(lx0 + 1, 129, 13, 2, POP['oil'])
-    ov.rect(lx0 + 3, 128, 8, 1, POP['oil'])
+    lx0 = levers[0]                          # a hydraulic leak: one wet run down the block, a drip, a pool
+    if twin:
+        oil_leak(ov, lx0 + 7, 60, 116, lx0 + 1, 13)
+    else:
+        oil_leak(ov, lx0 + 7, 92, 118, lx0 + 1, 13)        # from under the block
     crack(ov, gx - 14, 30, gx + 12, 46, seed=3, shadow=GRAPH[2], branches=1)
     for i, lx in enumerate(levers):
-        name = 'lever' if not twin else ('lever_port' if i == 0 else 'lever_stbd')
-        p.part(name, [valve_lever(v, False) for v in (-1, 0, 1)], [valve_lever(v, True) for v in (-1, 0, 1)],
-               (lx - 10, VALVE_Y0), 'frame 0 = pulled (haul in), 1 = stop, 2 = pushed (reverse)',
-               'the brief\'s winch param (-1/0/1)' if twin else 'hauler drive (-1/0/1)')
+        if twin:
+            name = 'lever_port' if i == 0 else 'lever_stbd'
+            p.part(name, [valve_lever(v, False) for v in (-1, 0, 1)], [valve_lever(v, True) for v in (-1, 0, 1)],
+                   (lx - 10, VALVE_Y0), 'frame 0 = pulled (haul in), 1 = stop, 2 = pushed (reverse)',
+                   'the brief\'s winch param (-1/0/1)')
+        else:
+            name = 'lever'
+            sigs = [-1 + 2 * j / (HV_N - 1) for j in range(HV_N)]
+            p.part(name, [handle_frame(v, False) for v in sigs], [handle_frame(v, True) for v in sigs],
+                   (lx - HV_BX, 22), 'frame = round((drive + 1) / 2 * 8): 0 = handle down (haul), 4 = level (stop), '
+                   '8 = handle up (pay out). The handle comes out of the valve toward the skipper and is drawn at each '
+                   'angle; the in-between frames are its travel from one detent to the next',
+                   'hauler drive (-1/0/1)')
         p.hit(name, lx - 14, 22, 28, 104)
     s_, at = g.needle_cell()
     p.part('needle', [g.needle(k / (g.frames - 1), False) for k in range(g.frames)],
@@ -1672,10 +1742,15 @@ def make_hauler(twin=False):
            'frame strip: frame = round(load01 * 20)', 'hydraulic pressure (the load on the line)', pivot=[g.face_r, g.face_r])
     p.part('pto_lamp', [lamp_lit(8, 'amber', 'winch' if twin else 'hauler')], None, (gx - 8, 68),
            'overlay while the hydraulic pump is engaged', 'PTO engaged')
-    p.meta['reads'] = ('the lever\'s ball high = pushed (pay out), middle = stop, low = pulled (haul); the painted '
-                       'chevrons say which way is which; the gauge is the strain on the line')
+    p.meta['reads'] = (('the lever\'s ball high = pushed (pay out), middle = stop, low = pulled (haul); the painted '
+                        'chevrons say which way is which; the gauge is the strain on the line') if twin else
+                       ('the handle\'s ball up = pay out, level over the boss = stop, down = haul; the chevrons say '
+                        'which way is which; the gauge is the strain on the line, the amber lamp the pump engaged'))
     p.meta['carried_by'] = ('the draggers and stern trawlers (trawl warps)' if twin else
-                            'boats that haul pots: the Novi lobster boats and the Cape Islander')
+                            'boats that haul pots: the Novi lobster boats, and the Cape Islander in place of its radar '
+                            'once a hauler can be driven (the owner\'s ruling of 12-05)')
+    if not twin:
+        p.meta['replaces'] = 'the first pass\'s slot lever, which read as a slider'
     p.meta['source_note'] = 'the haul itself is a deck station (fishing-methods.md); this is its helm-side control'
     return p
 

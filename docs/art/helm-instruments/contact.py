@@ -128,9 +128,10 @@ def demo(key):
              'off': [('channel_knob', 9, None), ('mic', 0, None)], 'broken': [('channel_knob', 9, None), ('mic', 1, None)]}
     elif key in ('hauler', 'winch'):
         levers = ['lever'] if key == 'hauler' else ['lever_port', 'lever_stbd']
-        D = {'day': [(lv, 0, None) for lv in levers] + [('needle', 13, None), ('pto_lamp', 0, None)],
-             'off': [(lv, 1, None) for lv in levers] + [('needle', 0, None)],
-             'broken': [(lv, 2, None) for lv in levers] + [('needle', 20, None)]}
+        f = (0, 4, 8) if key == 'hauler' else (0, 1, 2)       # haul, stop, pay out
+        D = {'day': [(lv, f[0], None) for lv in levers] + [('needle', 13, None), ('pto_lamp', 0, None)],
+             'off': [(lv, f[1], None) for lv in levers] + [('needle', 0, None)],
+             'broken': [(lv, f[2], None) for lv in levers] + [('needle', 20, None)]}
     elif key == 'twin_levers':
         D = {'day': [('lever_port', 7, None), ('lever_stbd', 7, None), ('gear_lamp', 0, (41, 31)),
                      ('gear_lamp', 0, (95, 31))],
@@ -260,7 +261,11 @@ CLASSES = [
     ('6_cape', 'Cape Islander (1982 wheelhouse: the Loran hull)',
      [CAP, 'switches', 'tach', 'sounder', 'loran', '*wheel', 'compass', 'radar', 'fuel', '*drive', CAP],
      'wheelhouse, black card; the Loran beside the sounder. No plotter (ruled out). Left out for want of room: '
-     'hauler (no hauler model yet; it can take the radar\'s place), temp_oil, vhf, autopilot'),
+     'temp_oil, vhf, autopilot. Until a hauler can be driven the radar holds the hauler\'s place (see 6b)'),
+    ('6b_cape_hauler', 'Cape Islander, once a hauler can be driven',
+     [CAP, 'switches', 'tach', 'sounder', 'loran', '*wheel', 'compass', 'hauler', 'fuel', '*drive', CAP],
+     'the owner\'s ruling of 12-05: the hauler in place of the radar once the game can drive a hauler. Left out: '
+     'radar, temp_oil, vhf, autopilot'),
     ('7_sportfisher', 'Sport fishers and motor yacht 84 (twin diesels)',
      [CAP, 'switches', 'tach_twin', 'sounder', 'radar', '*wheel', 'compass', 'plotter', 'tanks', 'twin_levers', CAP],
      'wheelhouse (the lower helm), black card; twin diesels and split tanks. Left out: temp_oil, vhf, autopilot'),
