@@ -50,7 +50,7 @@
    },
    {
     "path": "cmb-houses-kit/cmbHousesPieces.js",
-    "sha256Lf": "a5365f18b691d6314c21cd645011864dd89616c411daefb6ad954d64eec84968"
+    "sha256Lf": "8794e13d22978868aa93d5794724b0866ac82344d9a7aecc21885e973c8b49a7"
    }
   ],
   "revisions": {
@@ -482,16 +482,16 @@
    "dir": 4,
    "file": "CmbHouses_ForkSign.png",
    "w": 62,
-   "h": 65,
+   "h": 58,
    "pivotPx": [
     31,
-    64
+    57
    ],
    "glow": null,
    "sidecar": "gameplay/CmbHouses_ForkSign.gameplay.json",
    "rows": 1,
    "kit": false,
-   "opaque": 1880
+   "opaque": 1800
   },
   {
    "name": "CmbHouses_Garage_1",
@@ -2981,8 +2981,8 @@
   },
   "CmbHouses_ForkSign.png": {
    "w": 62,
-   "h": 65,
-   "sha256": "cc094ff23737c71fa90db4dac75fd55e64af1d9fb2940bd2318ca5237c0685df"
+   "h": 58,
+   "sha256": "434121e2efcf7849e93fcd49501e6d5cea0062d215143da53ff208de7e47b474"
   },
   "CmbHouses_Garage_1.png": {
    "w": 186,
@@ -3496,7 +3496,7 @@
   "CmbHouses_FarmGate_Open_d6.gameplay.json": "15b9a48724cede24f098e6705a44353802a33ee3461ba10e50dd95640c9810e7",
   "CmbHouses_FarmGate_Shut_d4.gameplay.json": "0306c1d93241b02e15e319bb7a79a2b0651a960a546c326e85e4999187a70ebf",
   "CmbHouses_FarmGate_Shut_d6.gameplay.json": "d6206720267ca71125655b933fdec88fca3ff2cac100c9dbb904bc2a6a2ea76e",
-  "CmbHouses_ForkSign.gameplay.json": "4e72f4b0a8d28b5d8b8754729e7264147d63d36d1a60bc91a4c51bcde1434f1c",
+  "CmbHouses_ForkSign.gameplay.json": "692e48af14254e7491148ba5f4355f7aca18c95277204148af4bd713b837dfef",
   "CmbHouses_Garage_1.gameplay.json": "8cb591d0d1a3920942ad8103ebfd2f242a72b85b3b3dcebf067e4690e3661b13",
   "CmbHouses_Garage_2.gameplay.json": "04f7b608055e1c2a3251c31fd6b32a812d304c5ab3600fbaca3467aaf709f0f3",
   "CmbHouses_Garage_3.gameplay.json": "56fce4c3ab1fc28b837853e0432870ee5a9365e21cfa7ffe31e6e505c947ef5b",

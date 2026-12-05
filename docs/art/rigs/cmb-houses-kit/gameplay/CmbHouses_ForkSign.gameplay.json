@@ -18,14 +18,14 @@
  "sprite": {
   "file": "CmbHouses_ForkSign.png",
   "w": 62,
-  "h": 65,
+  "h": 58,
   "pivotPx": [
    31,
-   64
+   57
   ],
   "pivotUnity": [
    0.5,
-   0.015385
+   0.017241
   ],
   "ppu": 32,
   "dir": 4,
@@ -47,12 +47,12 @@
    0.93
   ],
   "n": [
-   -0.432,
+   -0.06,
    0.1
   ],
   "z": [
    0,
-   2.737
+   2.2
   ]
  },
  "foot": [
@@ -157,19 +157,19 @@
    "cornersPx": [
     [
      2.2,
-     25.111
+     18.111
     ],
     [
      59.8,
-     25.111
+     18.111
     ],
     [
      59.8,
-     12.854
+     5.854
     ],
     [
      2.2,
-     12.854
+     5.854
     ]
    ]
   },
@@ -205,93 +205,26 @@
    "cornersPx": [
     [
      2.2,
-     39.329
+     32.329
     ],
     [
      59.8,
-     39.329
+     32.329
     ],
     [
      59.8,
-     27.072
+     20.072
     ],
     [
      2.2,
-     27.072
+     20.072
     ]
    ]
   }
  ],
  "light": {
-  "emitters": [
-   "glow"
-  ],
-  "when": "dusk to dawn (the game’s lamp rule)",
-  "lights": [
-   {
-    "at": [
-     -0.504,
-     -0.34,
-     2.48
-    ],
-    "px": [
-     14.872,
-     10.2
-    ],
-    "colour": "#ffd9a0",
-    "intensity": 0.55,
-    "reachM": 3.2,
-    "when": "night",
-    "castsShadows": true
-   },
-   {
-    "at": [
-     0.504,
-     -0.34,
-     2.48
-    ],
-    "px": [
-     47.128,
-     10.2
-    ],
-    "colour": "#ffd9a0",
-    "intensity": 0.55,
-    "reachM": 3.2,
-    "when": "night",
-    "castsShadows": true
-   },
-   {
-    "at": [
-     -0.504,
-     -0.34,
-     1.9
-    ],
-    "px": [
-     14.872,
-     24.418
-    ],
-    "colour": "#ffd9a0",
-    "intensity": 0.55,
-    "reachM": 3.2,
-    "when": "night",
-    "castsShadows": true
-   },
-   {
-    "at": [
-     0.504,
-     -0.34,
-     1.9
-    ],
-    "px": [
-     47.128,
-     24.418
-    ],
-    "colour": "#ffd9a0",
-    "intensity": 0.55,
-    "reachM": 3.2,
-    "when": "night",
-    "castsShadows": true
-   }
-  ]
+  "emitters": [],
+  "when": "none",
+  "lights": []
  }
 }

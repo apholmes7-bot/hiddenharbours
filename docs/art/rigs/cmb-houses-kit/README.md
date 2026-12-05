@@ -67,7 +67,7 @@ and the floors the player stands on are its `decks`.
 | `CmbHouses_Car_Sedan_Red` / `_Grey`, `_d0` `_d2` `_d4` `_d6` | 5 in all | 1.76 x 4.77 x 1.36 | 58 x 111 (d0), 154 x 68 (d2, d6), 58 x 114 (d4) | 29, 67; 77, 50; 29, 70 | 0, 2, 4, 6 | -2.39 | the car | - |
 | `CmbHouses_Car_Wagon_Blue` / `_White`, `_d0` `_d2` `_d4` `_d6` | 4 in all | 1.76 x 4.87 x 1.36 | 58 x 113 (d0), 158 x 68 (d2, d6), 58 x 126 (d4) | 29, 68; 79, 50; 29, 81 | 0, 2, 4, 6 | -2.44 | the car | - |
 | `CmbHouses_StreetLamp_d0` / `_d2` / `_d4` / `_d6` | 0 / 1 / 5 / 1 | 0.4 x 2.45 x 7.4 | 14 x 227 / 80 x 189 / 14 x 189 / 80 x 189 | 7, 223 / 75, 185 / 7, 185 / 5, 185 | each | -0.15 | the pole | - |
-| `CmbHouses_ForkSign` | 1 | 1.86 x 0.53 x 2.74 | 62 x 65 | 31, 64 | 4 | 0 | each post | - |
+| `CmbHouses_ForkSign` | 1 | 1.86 x 0.16 x 2.2 | 62 x 58 | 31, 57 | 4 | 0 | each post | - |
 | `CmbHouses_FarmGate_Open_d6` (its row) / `_Shut_d6` | 1 / state | 3.7 x 3.33 x 1.5 open, 3.7 x 0.2 x 1.5 shut | 108 x 115 / 8 x 115 | 104, 76 / 4, 76 | 6 | -0.1 | a post and the gate | - |
 | `CmbHouses_FarmGate_Open_d4` / `_Shut_d4` | kit | as above | 120 x 102 / 120 x 43 | 60, 99 / 60, 40 | 4 | -0.1 | a post and the gate | - |
 | `CmbHouses_Mailbox_d0` / `_d2` / `_d4` / `_d6` | 3 / 1 / 2 / 2 | 0.24 x 0.5 x 1.38 | 10 x 41 / 18 x 36 / 10 x 39 / 18 x 40 | 5, 39 / 11, 34 / 5, 37 / 7, 38 | each | -0.06 | the post | - |
@@ -105,7 +105,7 @@ and the floors the player stands on are its `decks`.
 - **The street lamp** is a creosoted pole with a cobra head on an arm reaching out over the road: to the south, the show face,
   so a row turns it to its road. The village's lamps stand on the road's north side at facing 4. The fork's stand either side
   of Route 91 at facings 6 and 2. The light is in the sidecar, not painted lit.
-- **The fork's board** is two green boards, one over the other, on two posts, drawn blank. Each board's four corners are in
+- **The fork's board** is two green boards, one over the other, on two posts, drawn blank and unlit. Each board's four corners are in
   the sidecar, waiting for the place names (the key-scene plan's §6, signs waiting for a name).
 - **The farm gate** is a five-bar gate on two posts, shut across the lane or swung back to the north. Its row (open) points at
   the open picture, and the manifest names both states.

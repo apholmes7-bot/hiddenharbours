@@ -182,7 +182,8 @@
   B.cmbForkSign = function (C) { const w = 1.8, hw = w / 2, n = 0;
     for (const e of [-0.6, 0.6]) box(C, e - 0.05, e + 0.05, n, n + 0.1, 0, 2.2, 'galv', { tag: 'sign.post' });
     const waiting = 'the place names on it (owner to confirm)';
-    board(C, 'upper', -hw, hw, n, 1.62, 2.12, { waiting, mat: 'signG', d: 0.04 }); board(C, 'lower', -hw, hw, n, 1.04, 1.54, { waiting, mat: 'signG', d: 0.04 });
+    // no goosenecks: a road's direction board is not lit
+    board(C, 'upper', -hw, hw, n, 1.62, 2.12, { waiting, mat: 'signG', d: 0.04, goose: false }); board(C, 'lower', -hw, hw, n, 1.04, 1.54, { waiting, mat: 'signG', d: 0.04, goose: false });
     C.dims = { w, d: 0.2, h: 2.2, floor: 0 }; };
 
   /* a five-bar farm gate on two posts, 3.5 m: shut across the way along e, or open, swung back to the north from its west post */
