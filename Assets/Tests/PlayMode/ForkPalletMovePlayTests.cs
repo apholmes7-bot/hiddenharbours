@@ -41,7 +41,7 @@ namespace HiddenHarbours.Tests.PlayMode
         static readonly Vector2 ForkHeel = new Vector2(0f, 1.0f);
 
         static readonly Vector2 DockAt = new Vector2(0f, 6f);
-        static readonly Vector2 StoreAt = new Vector2(14f, 20f);
+        static readonly Vector2 StoreAt = new Vector2(15f, 22f);
         const string DockSpotId = "spot.fixture_dock";
         const string StoreSpotId = "spot.fixture_store";
         const float GroceriesUnits = 120f, PropaneUnits = 40f;
