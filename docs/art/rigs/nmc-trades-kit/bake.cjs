@@ -2,7 +2,8 @@
 /* bake.cjs: the sprites of the three Nine Mile Creek trades kits (the vehicle dealer, the industrial vehicle yard, the gym).
      node docs/art/rigs/nmc-trades-kit/bake.cjs            writes into Assets/ (PNGs, .meta files, sidecars, contracts)
      node docs/art/rigs/nmc-trades-kit/bake.cjs <outDir>   writes the PNGs and JSON into one scratch folder, no metas
-   Node 18+, built-ins only. No Unity, no browser. Renders through the fish plant kit's rasteriser and CoastalPass.light, under
+   Node 18+, built-ins only. No Unity, no browser. Renders through the fish plant kit's rasteriser and CoastalPass.light, with this
+   kit's own pass over it (tradeLight.js: no gooseneck shadows, finer shadow maps, a flat-tone clean-up), under
    the sky every Nine Mile Creek sheet uses (WeatherSky.at({ time: 14, cloud: 0.1, wind: 0.3 })), unlit (o.lit 0): night glow is
    the game's lamp rule plus the SceneLights listed in each sidecar.
 
@@ -35,7 +36,7 @@ const KITS = [
 
 function load(only) {
   const ctx = vm.createContext({ console });
-  const files = ['nmc-set-pieces-kit/lib/weatherSky.js', 'nmc-set-pieces-kit/lib/coastalPass.js', 'nmc-fish-plant-kit/nmcFishPlant.js', 'nmc-trades-kit/tradeParts.js'];
+  const files = ['nmc-set-pieces-kit/lib/weatherSky.js', 'nmc-set-pieces-kit/lib/coastalPass.js', 'nmc-fish-plant-kit/nmcFishPlant.js', 'nmc-trades-kit/tradeParts.js', 'nmc-trades-kit/tradeLight.js'];
   for (const k of KITS) if (!only || only.includes(k.global)) files.push('nmc-trades-kit/' + k.file);
   for (const f of files) vm.runInContext(fs.readFileSync(path.join(RIGS, f), 'utf8'), ctx, { filename: path.basename(f) });
   for (const k of KITS) if (ctx[k.global]) ctx[k.global].install(ctx.NmcFishPlant, ctx.NmcTradeParts);
@@ -101,7 +102,7 @@ function bakePiece(ctx, kit, entry, outDir, metas) {
   const NF = ctx.NmcFishPlant, [key, variant, opts] = entry, P = NF.PIECES[key], sky = ctx.WeatherSky.at(SKY);
   const dirs = Array.isArray(P.bake && P.bake.facings) ? P.bake.facings : [0, 1, 2, 3, 4, 5, 6, 7];
   const cells = dirs.length === 1 ? [{ cell: 0, rigDir: dirs[0] }] : [0, 1, 2, 3, 4, 5, 6, 7].map(i => ({ cell: i, rigDir: (8 - i) % 8 }));
-  const frames = cells.map(c => { const r = NF.render(key, c.rigDir, Object.assign({ sky, lit: 0 }, opts || {})), k = crop(r); return { c, r, k }; });
+  const frames = cells.map(c => { const r = ctx.NmcTradeLight.render(NF, key, c.rigDir, Object.assign({ sky, lit: 0 }, opts || {})), k = crop(r); return { c, r, k }; });
   const cellW = Math.max(...frames.map(f => f.k.w)), cellH = Math.max(...frames.map(f => f.k.h)), n = frames.length;
   let cols = n, rows = 1; while (cols * cellW > CAP && cols > 1) { cols = Math.ceil(cols / 2); rows = Math.ceil(n / cols); }
   const sheetW = cols * cellW, sheetH = rows * cellH, rgba = new Uint8ClampedArray(sheetW * sheetH * 4), sheet = 'SetPiece_' + key + (variant ? '_' + variant : '');
@@ -120,11 +121,11 @@ function bakePiece(ctx, kit, entry, outDir, metas) {
 function bakeBuilding(ctx, b, outDir, metas) {
   const NF = ctx.NmcFishPlant, sky = ctx.WeatherSky.at(SKY), P = NF.PIECES[b.key], fp = NF.footprint(b.key)[0], SE = Math.sin(40 * Math.PI / 180);
   const ys = fp.map(p => p[1]), depth = Math.max(...ys) - Math.min(...ys), xs = fp.map(p => p[0]), width = Math.max(...xs) - Math.min(...xs);
-  const side = { schema: 'nmc-building-art@1', building: b.name, id: P.id, kit: 'nmc-trades-kit/' + b.kitFile + ' ' + b.kitVersion, bakeSky: SKY, ppu: NF.PPU, dir: 4,
+  const side = { schema: 'nmc-building-art@1', building: b.name, id: P.id, kit: 'nmc-trades-kit/' + b.kitFile + ' ' + b.kitVersion, lightPass: 'nmc-trades-kit/tradeLight.js ' + ctx.NmcTradeLight.VERSION, bakeSky: SKY, ppu: NF.PPU, dir: 4,
     footprintMetres: { acrossScreen: width, deep: depth }, frame: 'local x = -(screen right), local y = toward the camera at dir 4; 1 m of local y draws sin 40 = ' + r3(SE) + ' units down the screen',
     sortPivotYOffsetUnits: r3(-Math.max(...ys) * SE), sortNote: 'YSortSprite.SortPivotYOffset on the Shell: the front wall’s foot, as the greybox shells sort', sprites: {} };
   for (const [kind, opts] of [['exterior', {}], ['cutaway', { cutaway: true }]]) {
-    const r = NF.render(b.key, 4, Object.assign({ sky, lit: 0 }, opts)), name = b.name + '_' + kind, file = path.join(outDir, name + '.png');
+    const r = ctx.NmcTradeLight.render(NF, b.key, 4, Object.assign({ sky, lit: 0 }, opts)), name = b.name + '_' + kind, file = path.join(outDir, name + '.png');
     fs.writeFileSync(file, png(r.w, r.h, r.rgba));
     const pvx = r.px / r.w, pvy = (r.h - r.py) / r.h, a = NF.anchors(b.key, 4, opts);
     side.sprites[kind] = { file: name + '.png', sprite: name, w: r.w, h: r.h, pivotPx: [r.px, r.py], pivotUnity: [r3(pvx), r3(pvy)], worldUnits: [r3(r.w / NF.PPU), r3(r.h / NF.PPU)],
@@ -151,7 +152,7 @@ if (require.main === module) {
     if (metas && !fs.existsSync(pdir + '.meta')) fs.writeFileSync(pdir + '.meta', folderMeta());
     for (const b of kit.buildings) { bakeBuilding(ctx, Object.assign({ kitFile: kit.file, kitVersion: K.VERSION }, b), bdir, metas);
       fs.writeFileSync(path.join(gdir, b.key + '.gameplay.json'), JSON.stringify(gameplay(ctx, b.key), null, 1) + '\n'); }
-    const contract = { schema: 'hidden-harbours/nmc-trades-contract@1', kit: 'nmc-trades-kit/' + kit.file, kitVersion: K.VERSION, partsVersion: ctx.NmcTradeParts.VERSION,
+    const contract = { schema: 'hidden-harbours/nmc-trades-contract@1', kit: 'nmc-trades-kit/' + kit.file, kitVersion: K.VERSION, partsVersion: ctx.NmcTradeParts.VERSION, lightPassVersion: ctx.NmcTradeLight.VERSION,
       importSizeCap: CAP, facings: 8, pixelsPerMetre: 32, elevationDeg: 40, skyJson: JSON.stringify(SKY), bakedLit: 0, outline: false,
       cellOrder: 'cell i depicts rig dir (8 - i) % 8 (counter-clockwise), as nmcSetPieces.contract.json; a one-cell sheet is rig dir 4',
       pivotNote: 'pivotX/pivotY in cell pixels from the cell’s TOP-left; Unity wants (pivotX/cellW, (cellH - pivotY)/cellH)', pieces: [] };
