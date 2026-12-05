@@ -1,6 +1,6 @@
 {
  "schema": "hidden-harbours/nmc-missing-building@1",
- "generatedBy": "NmcMissingBuildings 1.2 (12-05: BAR in neon, lamp kinds)",
+ "generatedBy": "NmcMissingBuildings 1.3 (12-05: signs and lamps by era)",
  "key": "tennisCourt",
  "id": "structure.nmc_camp_tennis",
  "name": "The tennis court",
@@ -193,6 +193,8 @@
   "px": 734,
   "note": "a figure north of this line (above it on screen) is drawn behind the piece"
  },
+ "era": "contemporary",
+ "eraWhy": "a modern acrylic court with galvanised fencing and sports floodlights",
  "lights": [
   {
    "id": "lamp_1",

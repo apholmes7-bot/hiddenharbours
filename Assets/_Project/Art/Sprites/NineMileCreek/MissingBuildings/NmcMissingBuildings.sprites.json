@@ -25,17 +25,10 @@
     0.00436
    ],
    "rowDir": 4,
-   "rgbaSha256": "a4c811366e3d78b4bc8289acc69b637c22e8ff55988886a0b2629ffd278fb2cf",
+   "rgbaSha256": "691d98bb20e2753bff5062d9a6544ee87d40ded6f07b3b29569c2a88b09e22b1",
    "glowPixels": 13133,
    "glowRgbaSha256": "84f6614971a54a92bf0c4488534131671953b03ea0788cdf854bcb3dcd86088e",
-   "signs": [
-    {
-     "file": "NmcMissing_restaurantBar_sign.png",
-     "id": "sign_1",
-     "pixels": 94,
-     "rgbaSha256": "d7d02149ba8c6097e9e95b4ca2d531623b0facda90067e8a733feae639140ea1"
-    }
-   ],
+   "signs": [],
    "replaces": null,
    "setPieceDef": "SetPiece_nmc_restaurantBar.asset"
   },

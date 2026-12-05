@@ -49,6 +49,7 @@ function sidecar(p, R, files) {
     bounds: { x: [r3(Math.min(sx * m.bounds[0], sx * m.bounds[1])), r3(Math.max(sx * m.bounds[0], sx * m.bounds[1]))], y: [r3(Math.min(sx * m.bounds[2], sx * m.bounds[3])), r3(Math.max(sx * m.bounds[2], sx * m.bounds[3]))], z: [m.bounds[4], m.bounds[5]] },
     blocks: m.blocks.map(b => b.map(pt)),
     sortLine: { y: r3(front), px: Math.round(cv.py - front * SE * PPU), note: 'a figure north of this line (above it on screen) is drawn behind the piece' },
+    era: p.era, eraWhy: p.eraWhy, // round 7: the building's era (rustic | mid | contemporary); its signs and lamps follow it
     lights: m.lamps.map((l, k) => ({ id: 'lamp_' + (k + 1), fixture: l.fixture, kind: l.kind, hex: l.col, at: pt(l.at).slice(0, 2), heightM: r3(l.at[2]), px: pix(l.at),
       over: l.sign != null ? (m.signs[l.sign].blank ? 'the name board (blank)' : m.signs[l.sign].text) : null, aim: l.aim ? pt(l.aim) : null,
       light: { colour: l.col, radiusM: l.r, intensity: l.I }, when: 'dusk to dawn', drawn: 'unlit in the day picture and absent from the _glow: the game lights it here' })),

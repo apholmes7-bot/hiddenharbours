@@ -1,6 +1,6 @@
 {
  "schema": "hidden-harbours/nmc-missing-building@1",
- "generatedBy": "NmcMissingBuildings 1.2 (12-05: BAR in neon, lamp kinds)",
+ "generatedBy": "NmcMissingBuildings 1.3 (12-05: signs and lamps by era)",
  "key": "restaurantBar",
  "id": "structure.nmc_restaurant_bar",
  "name": "The restaurant and bar",
@@ -152,6 +152,8 @@
   "px": 618,
   "note": "a figure north of this line (above it on screen) is drawn behind the piece"
  },
+ "era": "rustic",
+ "eraWhy": "a converted Second Empire manor: painted clapboard, a slate mansard with dormers, shutters, six-over-six windows",
  "lights": [
   {
    "id": "lamp_1",
@@ -248,83 +250,57 @@
    },
    "when": "dusk to dawn",
    "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
-  }
- ],
- "litSigns": [
+  },
   {
-   "id": "sign_1",
-   "text": "BAR",
-   "kind": "neon",
-   "sprite": "NmcMissing_restaurantBar_sign.png",
-   "colours": [
-    "#ff7a1a"
-   ],
-   "unlitColour": "#b8622e",
-   "castLight": {
-    "colour": "#ff9a50",
-    "radiusM": 2.5,
-    "strength": 0.35
-   },
-   "when": "opening hours",
+   "id": "lamp_5",
+   "fixture": "gooseneck",
+   "kind": "incandescent",
+   "hex": "#ffd9a0",
    "at": [
-    4.35,
-    3.1
+    3.8,
+    2.59
    ],
-   "heightM": 3.94,
+   "heightM": 4.885,
    "px": [
-    363,
-    525
+    346,
+    512
    ],
-   "tubePixels": 94,
-   "board": [
-    [
-     3.3,
-     3.1,
-     3.58
-    ],
-    [
-     5.4,
-     3.1,
-     3.58
-    ],
-    [
-     5.4,
-     3.1,
-     4.3
-    ],
-    [
-     3.3,
-     3.1,
-     4.3
-    ]
+   "over": "BAR",
+   "aim": null,
+   "light": {
+    "colour": "#ffd9a0",
+    "radiusM": 1.9,
+    "intensity": 0.26
+   },
+   "when": "dusk to dawn",
+   "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
+  },
+  {
+   "id": "lamp_6",
+   "fixture": "gooseneck",
+   "kind": "incandescent",
+   "hex": "#ffd9a0",
+   "at": [
+    4.9,
+    2.59
    ],
-   "boardPx": [
-    [
-     330,
-     533
-    ],
-    [
-     397,
-     533
-    ],
-    [
-     397,
-     516
-    ],
-    [
-     330,
-     516
-    ]
+   "heightM": 4.885,
+   "px": [
+    381,
+    512
    ],
-   "letterPx": [
-    351,
-    519,
-    25,
-    11
-   ],
-   "drawn": "by day the letters are the unlit tube (unlitColour); the _sign picture holds the tubes alone in full colour, flat: show it over the day picture while the sign is lit; the game adds the bloom and casts the light from sign_1"
+   "over": "BAR",
+   "aim": null,
+   "light": {
+    "colour": "#ffd9a0",
+    "radiusM": 1.9,
+    "intensity": 0.26
+   },
+   "when": "dusk to dawn",
+   "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
   }
  ],
+ "litSigns": [],
  "doors": [
   {
    "id": "door.restaurant",
@@ -411,12 +387,11 @@
   },
   {
    "text": "BAR",
-   "painted": false,
-   "lit": "sign_1",
-   "kind": "neon tube letters on a sign board",
+   "painted": true,
+   "kind": "a sign board",
    "face": "mid",
    "onePixelPerPixel": true,
-   "lamps": 0,
+   "lamps": 2,
    "board": [
     [
      3.3,

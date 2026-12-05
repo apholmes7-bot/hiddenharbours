@@ -1,6 +1,6 @@
 {
  "schema": "hidden-harbours/nmc-missing-building@1",
- "generatedBy": "NmcMissingBuildings 1.2 (12-05: BAR in neon, lamp kinds)",
+ "generatedBy": "NmcMissingBuildings 1.3 (12-05: signs and lamps by era)",
  "key": "canneryLofts",
  "id": "structure.nmc_plaza_cannery",
  "name": "The cannery loft block",
@@ -114,6 +114,8 @@
   "px": 697,
   "note": "a figure north of this line (above it on screen) is drawn behind the piece"
  },
+ "era": "rustic",
+ "eraWhy": "the old cannery works in reclaimed brick, its name painted on the parapet; the lofts keep the old shell",
  "lights": [
   {
    "id": "lamp_1",

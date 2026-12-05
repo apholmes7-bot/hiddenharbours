@@ -36,5 +36,18 @@ const P = [
   { key: 'camperA24', kind: 'camper', id: 'camper.nmc_camp_a24', name: 'A cream clipper trailer', scene: 'keyscene.nmc_campground', rowDir: 2, dir: 0, opts: { variant: 'clipper', paint: 'cream', awning: true, winAwn: false },
     row: { kit: 'CamperIso', defType: 'VehicleDef' }, def: false, replaces: { pr: 1673, file: 'NmcCamp_CamperIso_d2_0d892f39.png', why: 'CamperIso shades with an ordered dither' }, target: { w: 281, h: 127, px: 161, py: 105 } },
 ];
-for (const p of P) p.file = 'NmcMissing_' + p.key;
+/* each building's era (round 7 of 12-05), judged from its own age and look: rustic | mid | contemporary. Its signs and lamps follow it
+   (check-kit.cjs: no lit sign, LED or metal halide on a rustic building; no LED or metal halide on a mid one) */
+const ERA = {
+  restaurantBar: ['rustic', 'a converted Second Empire manor: painted clapboard, a slate mansard with dormers, shutters, six-over-six windows'],
+  canneryLofts: ['rustic', 'the old cannery works in reclaimed brick, its name painted on the parapet; the lofts keep the old shell'],
+  walkup: ['mid', 'a 1960s to 1970s walk-up: concrete-banded buff brick, aluminium sliders, a galvanised stair tower, window air conditioners'],
+  terrace: ['contemporary', 'a new coastal block in standing seam, cedar and glass'],
+  comfortStation: ['mid', 'a mid-century park washroom: board and batten under a standing-seam roof'],
+  tennisCourt: ['contemporary', 'a modern acrylic court with galvanised fencing and sports floodlights'],
+  camperA6: ['mid', 'a vintage aluminium bantam trailer of the 1950s and 1960s'],
+  camperA10: ['mid', 'a vintage aluminium clipper trailer of the 1950s and 1960s'],
+  camperA24: ['mid', 'a vintage aluminium clipper trailer of the 1950s and 1960s'],
+};
+for (const p of P) { p.file = 'NmcMissing_' + p.key; if (!ERA[p.key]) throw new Error('pieces.cjs: no era for ' + p.key); [p.era, p.eraWhy] = ERA[p.key]; }
 module.exports = { P, COURSES, SPRITES };

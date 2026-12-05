@@ -1,6 +1,6 @@
 {
  "schema": "hidden-harbours/nmc-missing-building@1",
- "generatedBy": "NmcMissingBuildings 1.2 (12-05: BAR in neon, lamp kinds)",
+ "generatedBy": "NmcMissingBuildings 1.3 (12-05: signs and lamps by era)",
  "key": "walkup",
  "id": "structure.nmc_plaza_walkup",
  "name": "The walk-up",
@@ -132,12 +132,14 @@
   "px": 563,
   "note": "a figure north of this line (above it on screen) is drawn behind the piece"
  },
+ "era": "mid",
+ "eraWhy": "a 1960s to 1970s walk-up: concrete-banded buff brick, aluminium sliders, a galvanised stair tower, window air conditioners",
  "lights": [
   {
    "id": "lamp_1",
    "fixture": "wall lantern",
-   "kind": "incandescent",
-   "hex": "#ffc774",
+   "kind": "fluorescent",
+   "hex": "#e2f5df",
    "at": [
     7.44,
     1.24
@@ -150,7 +152,7 @@
    "over": null,
    "aim": null,
    "light": {
-    "colour": "#ffc774",
+    "colour": "#e2f5df",
     "radiusM": 1.7,
     "intensity": 0.22
    },
@@ -160,8 +162,8 @@
   {
    "id": "lamp_2",
    "fixture": "wall lantern",
-   "kind": "incandescent",
-   "hex": "#ffc774",
+   "kind": "fluorescent",
+   "hex": "#e2f5df",
    "at": [
     9.74,
     1.24
@@ -174,7 +176,7 @@
    "over": null,
    "aim": null,
    "light": {
-    "colour": "#ffc774",
+    "colour": "#e2f5df",
     "radiusM": 1.7,
     "intensity": 0.22
    },
@@ -184,8 +186,8 @@
   {
    "id": "lamp_3",
    "fixture": "wall lantern",
-   "kind": "incandescent",
-   "hex": "#ffc774",
+   "kind": "fluorescent",
+   "hex": "#e2f5df",
    "at": [
     11.35,
     8.6
@@ -198,7 +200,7 @@
    "over": null,
    "aim": null,
    "light": {
-    "colour": "#ffc774",
+    "colour": "#e2f5df",
     "radiusM": 1.7,
     "intensity": 0.22
    },

@@ -1,6 +1,6 @@
 {
  "schema": "hidden-harbours/nmc-missing-building@1",
- "generatedBy": "NmcMissingBuildings 1.2 (12-05: BAR in neon, lamp kinds)",
+ "generatedBy": "NmcMissingBuildings 1.3 (12-05: signs and lamps by era)",
  "key": "camperA24",
  "id": "camper.nmc_camp_a24",
  "name": "A cream clipper trailer",
@@ -100,6 +100,8 @@
   "px": 128,
   "note": "a figure north of this line (above it on screen) is drawn behind the piece"
  },
+ "era": "mid",
+ "eraWhy": "a vintage aluminium clipper trailer of the 1950s and 1960s",
  "lights": [
   {
    "id": "lamp_1",

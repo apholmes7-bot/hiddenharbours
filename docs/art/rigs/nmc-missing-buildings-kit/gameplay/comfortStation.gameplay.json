@@ -1,6 +1,6 @@
 {
  "schema": "hidden-harbours/nmc-missing-building@1",
- "generatedBy": "NmcMissingBuildings 1.2 (12-05: BAR in neon, lamp kinds)",
+ "generatedBy": "NmcMissingBuildings 1.3 (12-05: signs and lamps by era)",
  "key": "comfortStation",
  "id": "structure.nmc_camp_comfort_a",
  "name": "The loop A comfort station",
@@ -103,6 +103,8 @@
   "px": 197,
   "note": "a figure north of this line (above it on screen) is drawn behind the piece"
  },
+ "era": "mid",
+ "eraWhy": "a mid-century park washroom: board and batten under a standing-seam roof",
  "lights": [
   {
    "id": "lamp_1",

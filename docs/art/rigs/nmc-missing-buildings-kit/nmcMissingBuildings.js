@@ -24,15 +24,13 @@
   const hsh = (a, b, s) => { let h = Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263) + Math.imul(s | 0, 1274126177) | 0; h ^= h >>> 13; h = Math.imul(h, 1103515245) | 0; h ^= h >>> 16; return (h >>> 0) / 4294967296; };
 
   /* ---- the kinds of lamp (round 6 of 12-05) and the colour each casts. Lamps are never painted: the sidecar carries the kind and colour,
-     the game casts the light. Mixed the way a real town does: the old buildings on the old street, the porches and the trailers are
-     incandescent; the campground's comfort station has compact fluorescents in its lanterns; the tennis court's floods are metal halide.
+     the game casts the light. Each building's lamps follow its era (round 7; the era of each piece is in pieces.cjs): the old buildings
+     (the restaurant, the cannery) keep warm incandescent lamps over painted boards; the mid-century walk-up and comfort station have
+     compact fluorescents in their lanterns; the new coastal terrace has LED; the tennis court's floods are metal halide; the vintage
+     trailers keep their small incandescent porch lamps.
      LIGHT_KINDS lists every kind the round allows; the check-kit holds each lamp to it. ------------------------------------------------- */
-  const LIGHT = { incandescent: '#ffc774', fluorescent: '#e2f5df', 'metal halide': '#e4edff' };
+  const LIGHT = { incandescent: '#ffc774', fluorescent: '#e2f5df', LED: '#f3f1ea', 'metal halide': '#e4edff' };
   const LIGHT_KINDS = ['high-pressure sodium', 'metal halide', 'LED', 'fluorescent', 'incandescent', 'neon', 'navigation light', 'marker light'];
-  /* the restaurant's BAR sign in neon (round 5 of 12-05): warm orange tube, a colour no other main street business uses (their OPEN signs
-     are red, the grocery green, the lumber store cream, the fuel stop red, cyan and blue). tube: the lit colour (the _sign picture);
-     unlit: the same tube dark, by day; cast: the light the game casts from it, r metres, strength I; when: opening hours */
-  const NEON_BAR = { kind: 'neon', tube: '#ff7a1a', unlit: '#b8622e', cast: '#ff9a50', r: 2.5, I: 0.35, when: 'opening hours' };
 
   // ---- ramps, dark to light (six steps; the light pass reads step 3 as the lit tone). Prefixed mb so no other kit's ramp is touched ----------
   const RAMPS = {
@@ -166,12 +164,10 @@
     door(C, 2.7, 3.7, NF, zP, 2.85, 'mbOxblood', { glass: true, glassFrom: 0.45, lit: true, transom: 0.45, id: 'door.bar' });
     steps(C, 0, NP, 2.4, zP, 3); steps(C, 3.2, NF, 1.4, zP, 3);
     for (const e of [-1.55, 1.55]) lantern(C, e, NP, 2.55);
-    // the signs; the restaurant's name (THE TIDE TABLE) was decided 12-05 and stays a painted board under its two goosenecks. BAR is
-    // neon (round 5 of 12-05): the same board, place and letters, the letters warm orange tube. A neon sign lights itself, so the two
-    // goosenecks that hung over BAR are gone; its light is the sign's own (NEON_BAR.cast, cast by the game)
-    const sR = sign(C, 'THE TIDE TABLE', 0, NP - 0.08, 3.58, 4.3, 4.3, { face: 'mid', words: 'words.nmc_restaurant_bar' });
-    sign(C, 'BAR', 4.35, NF - 0.08, 3.58, 4.3, 2.1, { face: 'mid', neon: NEON_BAR });
-    for (const e of [-1.6, 1.6]) goose(C, sR, e, NP - 0.08, 4.98);
+    // the signs and their goosenecks; the restaurant's name (THE TIDE TABLE) was decided 12-05. The building is old (rustic, round 7), so
+    // both are painted boards, each lit by two warm goosenecks; round 5's neon BAR went back to paint
+    const sR = sign(C, 'THE TIDE TABLE', 0, NP - 0.08, 3.58, 4.3, 4.3, { face: 'mid', words: 'words.nmc_restaurant_bar' }), sB = sign(C, 'BAR', 4.35, NF - 0.08, 3.58, 4.3, 2.1, { face: 'mid' });
+    for (const e of [-1.6, 1.6]) goose(C, sR, e, NP - 0.08, 4.98); for (const e of [3.8, 4.9]) goose(C, sB, e, NF - 0.08, 4.98);
     // the upper floor: windows with hoods and shutters
     const upper = [[-5.2, NF], [-3.5, NF], [3.2, NF], [5.3, NF], [-0.775, NP], [0.775, NP]];
     upper.forEach(([c, n], k) => { const w = n === NP ? 0.475 : 0.5, z0 = n === NP ? 5.0 : 5.15, zt = n === NP ? 7.1 : 7.05;
@@ -289,7 +285,7 @@
       if (f) windowIn(C, 6.6, 8.0, NF, z0, z1, { cols: 1, frame: 'mbAlu', lit: true, sillMat: 'mbConc', set: 0.12 }); }
     door(C, eE - 0.8, eE + 0.8, NF, zP + 0.3, 2.65, 'mbAlu', { glass: true, glassFrom: 0.04, leaves: 2, lit: true, frame: 'mbAlu', id: 'door.walkup' });
     box(C, eE - 1.4, eE + 1.4, NF - 1.1, NF, 2.95, 3.12, 'mbConc', { tag: 'canopy' }); box(C, eE - 1.1, eE + 1.1, NF - 0.9, NF, 0, zP + 0.3, 'mbConc', { tag: 'entry.landing' });
-    steps(C, eE, NF - 0.9, 2.2, zP + 0.3, 2, 'mbConc'); lantern(C, eE - 1.15, NF, 2.3, 'mbAlu'); lantern(C, eE + 1.15, NF, 2.3, 'mbAlu');
+    steps(C, eE, NF - 0.9, 2.2, zP + 0.3, 2, 'mbConc'); lantern(C, eE - 1.15, NF, 2.3, 'mbAlu', 'fluorescent'); lantern(C, eE + 1.15, NF, 2.3, 'mbAlu', 'fluorescent');
     box(C, 10.0, 10.9, NF - 0.12, NF, 1.0, 1.75, 'mbAlu', { tag: 'mailwall' }); for (let i = 0; i < 4; i++) box(C, 10.05 + i * 0.21, 10.2 + i * 0.21, NF - 0.13, NF - 0.12, 1.1, 1.65, 'mbSteel', { tag: 'mailwall.slot', b: 1 });
     // the stair tower on the east end: posts, two landings, the flights, mesh balustrades, a roof over the top landing
     const t0 = W2, t1 = 14.28, n0 = 8.2, n1 = 12.6, zl = [bands[1] + 0.3, bands[2] + 0.3];
@@ -299,7 +295,7 @@
     flight(t0 + 0.15, t0 + 1.4, n0 + 1.4, 0.05, n1 - 1.4, zl[0] - 0.15); flight(t1 - 1.4, t1 - 0.15, n1 - 1.4, zl[0], n0 + 1.4, zl[1] - 0.15);
     for (const z of [0.05, zl[0], zl[1]]) { box(C, t0 + 0.02, t1 - 0.02, n0 - 0.04, n0 + 0.04, z + 0.05, z + 1.05, 'mbGalv', { tag: 'stair.mesh', b: 1 }); box(C, t0, t1, n0 - 0.05, n0 + 0.05, z + 1.05, z + 1.12, 'mbGalv', { tag: 'stair.rail' }); }
     box(C, t1 - 0.04, t1 + 0.04, n0, n1, zl[0] + 0.05, zl[0] + 1.05, 'mbGalv', { tag: 'stair.mesh', b: 1 }); box(C, t1 - 0.04, t1 + 0.04, n0, n1, zl[1] + 0.05, zl[1] + 1.05, 'mbGalv', { tag: 'stair.mesh', b: 1 });
-    box(C, t0 - 0.1, t1 + 0.2, n0 - 0.2, n1 + 0.2, zF + 0.9, zF + 1.02, 'mbAlu', { tag: 'stair.roof' }); lantern(C, t0 + 0.05, n0 + 0.7, zl[1] + 2.0, 'mbAlu');
+    box(C, t0 - 0.1, t1 + 0.2, n0 - 0.2, n1 + 0.2, zF + 0.9, zF + 1.02, 'mbAlu', { tag: 'stair.roof' }); lantern(C, t0 + 0.05, n0 + 0.7, zl[1] + 2.0, 'mbAlu', 'fluorescent');
     // the roof: membrane, two dishes, vents
     box(C, -W2 + 0.1, W2 - 0.1, NF + 0.1, NB - 0.1, zF - 0.25, zF - 0.1, 'mbMembrane', { tag: 'roof.deck' });
     for (const [e, n] of [[-7.5, NF + 0.6], [5.0, NF + 0.6]]) { box(C, e - 0.05, e + 0.05, n - 0.05, n + 0.05, zF, zF + 0.6, 'mbGalv', { tag: 'dish.mast' }); box(C, e - 0.34, e + 0.34, n - 0.12, n - 0.04, zF + 0.4, zF + 1.0, 'mbTrimW', { tag: 'dish' }); }
@@ -325,7 +321,7 @@
       wall(C, { a: [e0, NF], b: [e1, NF], out: [0, -1], z0: 3.1, top: zE, eave: zE, gable: [3.5, zE + rise], holes: holes.filter(h => h.z0 >= 3.1), mat: 'mbCedar', revMat: 'mbTrimW', tag: 'wall.cedar', t: 0.3 });
       door(C, dE - 0.5, dE + 0.5, NF, zP, 2.45, paints[hI], { glass: false, frame: 'mbTrimW', id: 'door.house' + (hI + 1) });
       { const em = pane(C, { lit: !!ev[0], e0: dE - 0.3, e1: dE + 0.3, z0: 2.5, z1: 2.6 }); k++; }
-      box(C, dE - 0.75, dE + 0.75, NF - 0.75, NF, 2.72, 2.84, 'mbSeam', { tag: 'door.canopy' }); lantern(C, dE + 0.75, NF, 2.15, 'mbSeam');
+      box(C, dE - 0.75, dE + 0.75, NF - 0.75, NF, 2.72, 2.84, 'mbSeam', { tag: 'door.canopy' }); lantern(C, dE + 0.75, NF, 2.15, 'mbSeam', 'LED');
       steps(C, dE, NF, 1.3, zP, 1, 'mbConc');
       windowIn(C, c - 2.75, c + 0.15, NF, 0.9, 2.75, { cols: 2, frame: 'mbSeam', lit: !!ev[0], blindZ: hI === 3 ? 2.2 : null, drape: hI === 0 ? [c - 2.75, c - 2.0] : null, sillMat: 'mbConc', set: 0.12 }); k++;
       windowIn(C, c - 2.75, c + 2.75, NF, 3.4, 5.8, { cols: 4, frame: 'mbSeam', lit: !!ev[1], drape: ev[3] === 'L' ? [c - 2.75, c - 1.95] : ev[3] === 'R' ? [c + 1.95, c + 2.75] : null, blindZ: ev[3] === 'B' ? 5.1 : null, sill: false, set: 0.12 }); k++;
@@ -474,5 +470,5 @@
     C.st.push({ id: 'door.camper', verb: 'enter', at: [(V.door[0] + V.door[1]) / 2, -V.hw, V.floor], stand: [(V.door[0] + V.door[1]) / 2, -V.hw - 0.7] });
   });
 
-  root.NmcMissingBuildings = { revision: '1.2 (12-05: BAR in neon, lamp kinds)', LIGHT, LIGHT_KINDS, NEON_BAR, PRE, KINDS: Object.keys(K).filter(k => k.startsWith(PRE)), camperDims, RAMPS };
+  root.NmcMissingBuildings = { revision: '1.3 (12-05: signs and lamps by era)', LIGHT, LIGHT_KINDS, PRE, KINDS: Object.keys(K).filter(k => k.startsWith(PRE)), camperDims, RAMPS };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
