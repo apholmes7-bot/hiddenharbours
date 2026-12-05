@@ -412,7 +412,7 @@
     cyl(C, 0, 0, 0.17, 0.445, 0.48, 14, 'tvOak', { tag: 'stool.seat' });
     const P = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
     for (const [x, y] of P) stick(C, [x * 0.09, y * 0.09, 0.445], [x * 0.14, y * 0.14, 0], 0.04, 'tvOak', { tag: 'stool.leg' });
-    for (let k = 0; k < 4; k++) { const [x0, y0] = P[k], [x1, y1] = P[(k + 1) % 4]; stick(C, [x0 * 0.125, y0 * 0.125, 0.16], [x1 * 0.125, y1 * 0.125, 0.16], 0.025, 'tvOak', { tag: 'stool.stretcher', b: -1 }); }
+    for (let k = 0; k < 4; k++) { const [x0, y0] = P[k], [x1, y1] = P[(k + 1) % 4]; stick(C, [x0 * 0.125, y0 * 0.125, 0.16], [x1 * 0.125, y1 * 0.125, 0.16], 0.04, 'tvOak', { tag: 'stool.stretcher', b: -1 }); }
   });
   def('highTop', { pts: { tabletop: [0, 0, 1.06] }, name: 'High-top table', group: 'bar', mount: 'ground', wall: null, layer: 'raised', walk: 'solid', foot: [-0.33, 0.33, -0.33, 0.33], h: 1.06,
     notes: 'A square oak top at standing height on an iron column and cross foot, for two tall stools.' }, (C) => {
@@ -428,7 +428,7 @@
     cyl(C, 0, 0, 0.16, 0.7, 0.72, 12, 'tvWalnut', { tag: 'hstool.rim', noTop: true });
     const P = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
     for (const [x, y] of P) stick(C, [x * 0.1, y * 0.1, 0.7], [x * 0.15, y * 0.15, 0], 0.04, 'tvWalnut', { tag: 'hstool.leg' });
-    for (let k = 0; k < 4; k++) { const [x0, y0] = P[k], [x1, y1] = P[(k + 1) % 4]; stick(C, [x0 * 0.135, y0 * 0.135, 0.27], [x1 * 0.135, y1 * 0.135, 0.27], 0.025, 'tvBrass', { tag: 'hstool.rail' }); }
+    for (let k = 0; k < 4; k++) { const [x0, y0] = P[k], [x1, y1] = P[(k + 1) % 4]; stick(C, [x0 * 0.135, y0 * 0.135, 0.27], [x1 * 0.135, y1 * 0.135, 0.27], 0.04, 'tvBrass', { tag: 'hstool.rail' }); }
   });
   def('booth', { pts: { seatW: [-0.635, 0, 0.47], seatE: [0.635, 0, 0.47], tabletop: [0, 0.09, 0.76] }, name: 'Booth', group: 'bar', mount: 'ground', wall: 'north', layer: 'raised', walk: 'solid', foot: [-0.95, 0.95, -0.65, 0.65], h: 1.2,
     notes: 'A walnut booth for four: two high-backed benches with oxblood leather seats facing each other across a table. Its +n end (the table end) goes against the wall: the north wall at dir 4, the benches running north-south.' }, (C) => {

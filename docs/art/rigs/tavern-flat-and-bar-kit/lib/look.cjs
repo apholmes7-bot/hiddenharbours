@@ -14,8 +14,9 @@
      4. LONE     last, any pixel whose four neighbours are all opaque and all one other colour takes that colour (the check's
                  own definition of noise). Deliberate details are drawn two pixels or more, so this only ever eats speckle and
                  the one-pixel stair steps a diagonal facing makes of a seam.
-     5. DOTS     then any inside pixel that shares its colour with none of its eight neighbours (a knob, a bottle cap or a seam
-                 step left one pixel big by a diagonal facing) takes its neighbours' colour: no single pixel carries texture.
+     5. DOTS     then any pixel that shares its colour with none of its eight neighbours, inside the picture or on its edge (a
+                 knob, a bottle cap, a seam step left one pixel big by a diagonal facing, a thin rail broken into alternate
+                 tones) takes its neighbours' colour: no single pixel carries texture.
                  4 and 5 run in turn until neither changes a pixel (one can leave the other a pixel to clear).
    LETTERS (settled rule 6, one art pixel per pixel) are spared 4 and 5: a sign's painted letters (faces tagged TUNING.letterTags)
    keep their one-pixel counters, since the hole in a 3 x 5 A, B or R is one pixel by design, not texture.
@@ -72,30 +73,32 @@ function flatten(r) {
   return changed;
 }
 
-/* 5. DOTS (settled rule 1: no single pixel as texture): a pixel inside the picture (its four neighbours opaque) that shares its
-   colour with none of its eight neighbours takes the commonest colour of its four neighbours (ties: of its eight, then the
-   lowest value). Repeated until none is left: two dots side by side can each take the other's old colour. */
+/* 5. DOTS (settled rule 1: no single pixel as texture): a pixel that shares its colour with none of its eight neighbours, inside
+   or on the edge, takes the commonest colour of its opaque four neighbours (none: of its opaque eight; ties: by count among
+   the eight, then the lowest value). A pixel with no opaque neighbour at all is a shape, not a dot, and stays. The scan
+   writes in place, so of two alternating pixels the second already sees the first's new colour; repeated until none is left. */
+function neighbours(W, H, i) { const x = i % W, y = (i / W) | 0, n4 = [], d = [];
+  if (x > 0) n4.push(i - 1); if (x < W - 1) n4.push(i + 1); if (y > 0) n4.push(i - W); if (y < H - 1) n4.push(i + W);
+  if (x > 0 && y > 0) d.push(i - W - 1); if (x < W - 1 && y > 0) d.push(i - W + 1); if (x > 0 && y < H - 1) d.push(i + W - 1); if (x < W - 1 && y < H - 1) d.push(i + W + 1);
+  return [n4, n4.concat(d)]; }
 function undot(im, keep) { let total = 0; for (let pass = 0; pass < 6; pass++) { const n = undotPass(im, keep); total += n; if (!n) break; } return total; }
 function undotPass(im, keep) {
   const W = im.w, H = im.h, px = im.rgba, N = W * H, col = new Int32Array(N); let n = 0;
   for (let i = 0; i < N; i++) col[i] = px[i * 4 + 3] ? (px[i * 4] << 16 | px[i * 4 + 1] << 8 | px[i * 4 + 2]) : -1;
-  const src = col.slice();
-  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x, c = src[i]; if (c < 0) continue;
-    if (keep && keep[i]) continue;
-    const n4 = [i - 1, i + 1, i - W, i + W], n8 = n4.concat([i - W - 1, i - W + 1, i + W - 1, i + W + 1]);
-    if (n4.some((j) => src[j] < 0) || n8.some((j) => src[j] === c)) continue;
-    const v4 = new Map(), v8 = new Map(); for (const j of n4) v4.set(src[j], (v4.get(src[j]) || 0) + 1); for (const j of n8) if (src[j] >= 0) v8.set(src[j], (v8.get(src[j]) || 0) + 1);
-    let best = -1, b4 = -1, b8 = -1; for (const [k, m] of v4) { const m8 = v8.get(k) || 0; if (m > b4 || (m === b4 && (m8 > b8 || (m8 === b8 && k < best)))) { best = k; b4 = m; b8 = m8; } }
+  for (let i = 0; i < N; i++) { const c = col[i]; if (c < 0 || (keep && keep[i])) continue;
+    const [n4, n8] = neighbours(W, H, i); if (n8.some((j) => col[j] === c)) continue;
+    const o4 = n4.filter((j) => col[j] >= 0), o8 = n8.filter((j) => col[j] >= 0), pool = o4.length ? o4 : o8; if (!pool.length) continue;
+    const v = new Map(), v8 = new Map(); for (const j of pool) v.set(col[j], (v.get(col[j]) || 0) + 1); for (const j of o8) v8.set(col[j], (v8.get(col[j]) || 0) + 1);
+    let best = -1, b = -1, b8 = -1; for (const [k, m] of v) { const m8 = v8.get(k) || 0; if (m > b || (m === b && (m8 > b8 || (m8 === b8 && k < best)))) { best = k; b = m; b8 = m8; } }
     col[i] = best; px[i * 4] = best >> 16; px[i * 4 + 1] = (best >> 8) & 255; px[i * 4 + 2] = best & 255; n++; }
   return n;
 }
-/* how many dots a picture still has (the check's measure): inside pixels sharing their colour with none of their eight neighbours,
-   letters (keep) aside */
+/* how many dots a picture still has (the check's measure): pixels, inside or on the edge, with an opaque neighbour but no
+   neighbour of their own colour among their eight, letters (keep) aside */
 function dots(im, keep) {
-  const W = im.w, H = im.h, px = im.rgba; let n = 0; const same = (a, b) => px[a] === px[b] && px[a + 1] === px[b + 1] && px[a + 2] === px[b + 2];
-  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = (y * W + x) * 4; if (!px[i + 3] || (keep && keep[i / 4])) continue;
-    const n4 = [i - 4, i + 4, i - W * 4, i + W * 4], n8 = n4.concat([i - W * 4 - 4, i - W * 4 + 4, i + W * 4 - 4, i + W * 4 + 4]);
-    if (n4.some((j) => !px[j + 3])) continue; if (!n8.some((j) => px[j + 3] && same(i, j))) n++; }
+  const W = im.w, H = im.h, px = im.rgba; let n = 0; const same = (a, b) => px[a * 4] === px[b * 4] && px[a * 4 + 1] === px[b * 4 + 1] && px[a * 4 + 2] === px[b * 4 + 2];
+  for (let i = 0; i < W * H; i++) { if (!px[i * 4 + 3] || (keep && keep[i])) continue;
+    const o8 = neighbours(W, H, i)[1].filter((j) => px[j * 4 + 3]); if (o8.length && !o8.some((j) => same(i, j))) n++; }
   return n;
 }
 
