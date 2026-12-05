@@ -52,6 +52,12 @@ namespace HiddenHarbours.Core
                  "rig's ramps; it moves no face.")]
         [Range(0f, 1f)] public float RigWeather = 0.3f;
 
+        [Tooltip("Optional: the scheme's own body paint ramp (#rrggbb, dark to light, as long as the rig's BODY " +
+                 "ramps) for a colour the rig's BODY table does not hold. The baker lends it to the rig in place of " +
+                 "RigPaint for this one bake, so the rig's own shading, weathering and trim still decide the table. " +
+                 "Empty: RigPaint as the rig has it.")]
+        public string[] RigPaintRamp = Array.Empty<string>();
+
         [Header("The paint (baked from the rig — never typed by hand)")]
         [Tooltip("The full material table, same shape and order as VehicleMeshDef.Ramps.")]
         public HullMeshDef.Ramp[] Ramps = Array.Empty<HullMeshDef.Ramp>();
