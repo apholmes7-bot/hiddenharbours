@@ -32,7 +32,8 @@ row(JSON.stringify(pinRows) === JSON.stringify(wantRows), 'pin-rows', 'pins/rows
 
 // 3. each picture: drawn again, byte for byte the committed PNG and _glow; its pins, meta and sidecar
 const ctx = BK.load(), P = BK.plan(), done = BK.drawAll(ctx, P), pins = new Map(tsv('sprites.tsv').map(r => [r[0], r])), HP = ctx.CmbHousesPieces;
-row(pins.size === done.length && done.every(q => pins.has(q.sp.name)), 'pin-sprites', done.length + ' sprites (' + done.filter(q => q.sp.kit).length + ' kit pieces no row places yet), each in pins/sprites.tsv');
+const pinSame = (sp, r) => !!r && [sp.piece, sp.kind, sp.dir, sp.building ? 1 : 0, JSON.parse(fs.readFileSync(path.join(KIT, 'gameplay', sp.name + '.gameplay.json'), 'utf8')).light.lights.length, sp.ids.length, sp.kit ? 1 : 0].join('\t') === [r[1], r[2], r[3], r[11], r[12], r[13], r[14]].join('\t');
+row(pins.size === done.length && done.every(q => pinSame(q.sp, pins.get(q.sp.name))), 'pin-sprites', done.length + ' sprites (' + done.filter(q => q.sp.kit).length + ' kit pieces no row places yet), each in pins/sprites.tsv with its piece, kind, facing, building, lights, rows and kit mark');
 const meta = (f) => fs.readFileSync(f + '.meta', 'utf8');
 const oneTexel = (m) => /spritePixelsToUnits: 32\n/.test(m) && /filterMode: 0\n/.test(m) && /enableMipMap: 0\n/.test(m) && !/textureCompression: [1-9]/.test(m) && !/crunchedCompression: 1/.test(m);
 const pivotRe = (x, y) => new RegExp('pivot: \\{x: ' + String(+x).replace('.', '\\.') + ', y: ' + String(+y).replace('.', '\\.') + '\\}');
