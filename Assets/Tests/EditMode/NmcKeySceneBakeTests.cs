@@ -268,6 +268,19 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void TheKitsLightEndsWithItsFlatTonePassOnMapsAsFineAsTheArtGrid()
+        {
+            // Flat stepped tones: the stray-pixel fix lives in the kit's own light, not in a step after the bake.
+            string kit = File.ReadAllText(Abs("docs/art/rigs/nmc-set-pieces-kit/nmcSetPieces.js"));
+            var maps = System.Text.RegularExpressions.Regex.Match(kit, @"FLAT = \{ aoRes: (\d+), sunRes: (\d+),");
+            Assert.IsTrue(maps.Success, "the kit names its light map sizes in FLAT");
+            Assert.GreaterOrEqual(int.Parse(maps.Groups[1].Value), PixelsPerMetre, "sky map texels a metre");
+            Assert.GreaterOrEqual(int.Parse(maps.Groups[2].Value), PixelsPerMetre, "sun map texels a metre");
+            StringAssert.Contains("if (!o.outline && o.flat !== false) flat(fr, px);", kit, "the light ends with the flat pass");
+            Assert.IsFalse(File.Exists(Abs("docs/art/rigs/nmc-key-scenes-bake/look.cjs")), "no second look pass after the bake");
+        }
+
+        [Test]
         public void TheRecordsStayUnplacedUntilTheSceneStepRuns()
         {
             foreach (string folder in Folders)

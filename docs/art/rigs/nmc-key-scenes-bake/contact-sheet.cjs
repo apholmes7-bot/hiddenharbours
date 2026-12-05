@@ -1,16 +1,16 @@
 'use strict';
 /* contact-sheet.cjs: the review sheets of the key scene bake, so the look can be judged without Unity.
-     node docs/art/rigs/nmc-key-scenes-bake/contact-sheet.cjs [outDir]
+     node docs/art/rigs/nmc-key-scenes-bake/contact-sheet.cjs [git ref for "before"] [outDir]
    Node 18+, built-ins only. Per scene it writes, into review/ beside this file:
-     <suffix>_before_grey.png, <suffix>_before_ground.png   every kit piece where the record stands it, as the kit renders it
-     <suffix>_after_grey.png,  <suffix>_after_ground.png    the same board from the baked sprites (after the look pass)
+     <suffix>_before_grey.png, <suffix>_before_ground.png   every kit piece where the record stands it, as the kit drew it at the "before" ref
+     <suffix>_after_grey.png,  <suffix>_after_ground.png    the same board from the baked sprites
      <suffix>_detail.png                                    chosen crops at three times size: before on the left, after on the right
    A board is the kit's own picture plane: 32 px = 1 m, a metre north is sin 40 of that up the sheet, a metre of height
    cos 40. Pieces from other kits (the Falls' five rock blocks, the town dory) are not drawn. The boards are review
    pictures only; nothing in the game reads them. */
 const fs = require('fs'), path = require('path');
 const B = require('./bake.cjs');
-const OUT = path.resolve(process.argv[2] || path.join(__dirname, 'review'));
+const BEFORE = process.argv[2] || '9a0a5d8d', OUT = path.resolve(process.argv[3] || path.join(__dirname, 'review'));   // the kit before its flat-tone pass
 const S = B.PPU, SE = Math.sin(40 * Math.PI / 180), CE = Math.cos(40 * Math.PI / 180);
 const GREY = [128, 128, 128], GROUND = [104, 122, 78];           // mid-grey; the grass tone the fish plant's review boards use
 const MARGIN_M = { west: 22, east: 22, south: 16, north: 26 }, ZOOM = 3, GAP = 12;
@@ -25,7 +25,9 @@ function blit(c, r, x, y, k) { k = k || 1; x = Math.round(x) - r.px * k; y = Mat
 const crop = (r, x, y, w, h) => { w = Math.min(w, r.w - x); h = Math.min(h, r.h - y); const o = { w, h, px: 0, py: 0, rgba: new Uint8Array(w * h * 4) }; for (let j = 0; j < h; j++) o.rgba.set(r.rgba.subarray(((y + j) * r.w + x) * 4, ((y + j) * r.w + x + w) * 4), j * w * 4); return o; };
 const save = (name, c) => { fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(path.join(OUT, name), B.png(c.w, c.h, c.d)); console.log('WROTE ' + name + '  ' + c.w + 'x' + c.h); };
 
-const raw = B.load(), baked = B.load(), rawSky = raw.WeatherSky.at(B.SKY);     // two kits: the look pass re-courses a built model in place
+const { execFileSync } = require('child_process'), vm = require('vm');
+const raw = vm.createContext({ console }); for (const f of B.SCRIPTS) vm.runInContext(execFileSync('git', ['show', BEFORE + ':docs/art/rigs/nmc-set-pieces-kit/' + f], { cwd: B.ROOT, maxBuffer: 1 << 26 }).toString('utf8'), raw, { filename: f });
+const baked = B.load(), rawSky = raw.WeatherSky.at(B.SKY);
 for (const scene of B.SCENES) {
   const P = B.plan(scene), before = new Map(), after = new Map();
   for (const s of P.sprites) { const r = raw.NmcSetPieces.render(s.piece, s.dir, Object.assign({ sky: rawSky, lit: 0, outline: false }, s.opts));

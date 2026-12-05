@@ -19,7 +19,7 @@
    },
    {
     "path": "nmcSetPieces.js",
-    "sha256Lf": "9f64906237501c7bdf0bcf0aa402f9443d2e2299fd8c97da0b72f68f62f7d966"
+    "sha256Lf": "c98140b1c08a49e8d706cdd91a8111d653bc3f01a02da63b053fa932599b8db1"
    }
   ]
  },
@@ -32,17 +32,7 @@
   "lit": 0,
   "outline": false,
   "ppu": 32,
-  "elevationDeg": 40,
-  "look": {
-   "file": "docs/art/rigs/nmc-key-scenes-bake/look.cjs",
-   "sha256Lf": "106154f350267e4825b611e78a21f55d3bce07299ed2bb293372da883f1dce07",
-   "thinPx": 6,
-   "thinRadius": 2,
-   "smoothRadius": 3,
-   "blobPx": 4,
-   "texturedAgree": 3,
-   "passes": 3
-  }
+  "elevationDeg": 40
  },
  "folder": "Assets/_Project/Art/Sprites/NineMileCreek/KeyScenes/TheFalls",
  "sprites": [
@@ -58,9 +48,7 @@
    "h": 244,
    "pivotX": 169,
    "pivotY": 159,
-   "rgbaSha256": "8b0051d6d84a34c312733a4c2dd4816df3c84b86a51c7fdaca9241ac2b21b54e",
-   "kitRenderSha256": "ad14bc5bc34a1579100ada52513ac3c44274edf0696b52ab9f0314574a10799e",
-   "lookPixels": 307,
+   "rgbaSha256": "87002e46db645769a8610d55a052816ef1d2f27668516547a34c8037a0355b12",
    "usedBy": [
     "structure.nmc_the_falls_water"
    ]
@@ -77,9 +65,7 @@
    "h": 237,
    "pivotX": 123,
    "pivotY": 184,
-   "rgbaSha256": "00d99ef2693536a25101e125457123f8cb08ae8e71968ba2393835d5885b6d6f",
-   "kitRenderSha256": "43f565830708f362825aba606861316a8495b6967fbd4f270fd5016d6e69ef0f",
-   "lookPixels": 424,
+   "rgbaSha256": "442126f8eeb2e6979527268996bb77e3110ba2a9b1227b54cfdb837456f3ec10",
    "usedBy": [
     "structure.nmc_falls_deck"
    ]
@@ -96,9 +82,7 @@
    "h": 164,
    "pivotX": 49,
    "pivotY": 154,
-   "rgbaSha256": "c223bfbfe4e0e9be44380ff86173d69ec35988e14057de147f05c1bc87d2a7b5",
-   "kitRenderSha256": "a9fcea80d606a125d4fe94cf734f8e11fd90cb441a1def5f3aab06df61dd28a8",
-   "lookPixels": 143,
+   "rgbaSha256": "4ce444fc16c1e8f910fa76218918fec9cd93c9cbe91d812b5678a76404f608ed",
    "usedBy": [
     "structure.nmc_falls_deck_landing"
    ]
@@ -115,9 +99,7 @@
    "h": 27,
    "pivotX": 194,
    "pivotY": 26,
-   "rgbaSha256": "04c1be9b8406a63ac703e6745dbbd7a16c56ae2a98199e87b55a58bb94b54a9f",
-   "kitRenderSha256": "c5e42b17d2661e737f5b8c26b236bee57beeeb90d673e5252def3442ebb89fd2",
-   "lookPixels": 411,
+   "rgbaSha256": "96b6af4007559043ffd77583b01a4e5bc4df1f321f792739968a6ec264957106",
    "usedBy": [
     "prop.nmc_lookout_rail"
    ]
@@ -134,9 +116,7 @@
    "h": 22,
    "pivotX": 29,
    "pivotY": 17,
-   "rgbaSha256": "b76eb869d1f15d089da54193eff8873438cca3f9229793352de1112f5dfe598c",
-   "kitRenderSha256": "b4485380f96e2c39412c0bd15d54d4f1b8a96e55ea95a0c7226ab9c2ff49f37c",
-   "lookPixels": 41,
+   "rgbaSha256": "c12c1e1d4dea62df6b27a347ad41ec9cea495868abb19ff3672c5428c079cffe",
    "usedBy": [
     "prop.nmc_lookout_bench"
    ]
@@ -153,9 +133,7 @@
    "h": 54,
    "pivotX": 26,
    "pivotY": 53,
-   "rgbaSha256": "32cd5b5b51c6e00fea2eca07b1b3c5e5b38cd48e6936f7a2c09b27c7d135c2ef",
-   "kitRenderSha256": "f2ee0f1d57e66c9897cff7222c99aaf9782e8c337f3832c856d0c49e6b6f2249",
-   "lookPixels": 25,
+   "rgbaSha256": "1a212763b1748224a4eed3d948598e0844eec89a6074dac9291bbf9916dd4d03",
    "usedBy": [
     "prop.nmc_falls_sign"
    ]

@@ -4,7 +4,7 @@
    Re-bakes every sprite in memory and holds the committed PNG, meta and manifest to it. One PASS or FAIL line per check,
    then one RESULT line. */
 const fs = require('fs'), path = require('path');
-const B = require('../bake.cjs'), LOOK = require('../look.cjs');
+const B = require('../bake.cjs');
 let n = 0, bad = 0; const row = (ok, id, msg) => { n++; if (!ok) bad++; console.log((ok ? 'PASS' : 'FAIL') + '  ' + id + (msg ? '  ' + msg : '')); };
 const TODAY = 'Assets/_Project/Art/Sprites/NineMileCreek/SetPieces/nmcSetPieces.today.json';
 const hex = (r, i) => '#' + [0, 1, 2].map(q => r.rgba[i * 4 + q].toString(16).padStart(2, '0')).join('');
@@ -19,7 +19,7 @@ for (const scene of B.SCENES) {
   const P = B.plan(scene), tag = scene.suffix, dir = path.join(B.ROOT, B.ART, scene.folder), M = JSON.parse(fs.readFileSync(path.join(dir, scene.folder + '.bake.json'), 'utf8'));
   row(M.schema === B.SCHEMA && M.scene === 'keyscene.nmc_' + scene.suffix && M.scene === P.rec.id, tag + '.record', M.scene + ' from ' + M.record);
   row(M.recordSource === P.rec.source && /sha256 [0-9a-f]{64}$/.test(P.rec.source), tag + '.source', 'the manifest names the record’s own source line');
-  row(M.kit.scripts.every((s, i) => s.sha256Lf === today.kit.scripts[i].sha256Lf) && M.bake.look.sha256Lf === B.shaLf(path.join(__dirname, '../look.cjs')), tag + '.inputs', 'kit and look pass hashes are current');
+  row(M.kit.scripts.every((s, i) => s.sha256Lf === today.kit.scripts[i].sha256Lf), tag + '.inputs', 'the kit hashes are current');
   row(M.bake.outline === false && M.bake.lit === 0 && JSON.stringify(M.bake.sky) === JSON.stringify(today.bake.sky) && M.bake.ppu === SP.PPU, tag + '.sky', 'ringless, unlit, the sky every Nine Mile Creek sheet uses, ' + SP.PPU + ' px a metre');
   const ids = P.mine.map(p => p.id);
   row(JSON.stringify(M.placements.map(p => p.id)) === JSON.stringify(ids) && new Set(ids).size === ids.length, tag + '.ids', ids.length + ' kit pieces of the record, each placed once, in the record’s order');
@@ -32,7 +32,7 @@ for (const scene of B.SCENES) {
   const fails = { png: [], repeat: [], meta: [], alpha: [], keyline: [], specks: [], pivot: [], sidecar: [] };
   for (let k = 0; k < M.sprites.length; k++) { const s = M.sprites[k], p = P.sprites[k], b = B.bakeSprite(ctx, p.piece, p.dir, p.opts), f = B.readPng(fs.readFileSync(path.join(dir, s.file)));
     if (f.w !== s.w || f.h !== s.h || B.sha(Buffer.from(f.rgba)) !== s.rgbaSha256) fails.png.push(s.sprite);
-    if (b.w !== s.w || b.h !== s.h || b.px !== s.pivotX || b.py !== s.pivotY || B.sha(Buffer.from(b.rgba)) !== s.rgbaSha256 || B.sha(Buffer.from(b.native.rgba)) !== s.kitRenderSha256) fails.repeat.push(s.sprite);
+    if (b.w !== s.w || b.h !== s.h || b.px !== s.pivotX || b.py !== s.pivotY || B.sha(Buffer.from(b.rgba)) !== s.rgbaSha256) fails.repeat.push(s.sprite);
     const asset = M.folder + '/' + s.file, meta = fs.readFileSync(path.join(dir, s.file + '.meta'), 'utf8');
     if (meta !== B.spriteMeta(asset, s.sprite, s.w, s.h, s.pivotX / s.w, (s.h - s.pivotY) / s.h) || s.guid !== B.idHex(asset) || !meta.includes('guid: ' + s.guid + '\n')) fails.meta.push(s.sprite);
     let soft = 0, key = 0; for (let i = 0; i < f.w * f.h; i++) { const a = f.rgba[i * 4 + 3]; if (a !== 0 && a !== 255) soft++; if (a && B.KEYLINES.includes(hex(f, i))) key++; }
@@ -42,7 +42,7 @@ for (const scene of B.SCENES) {
     if (g.sprite !== s.sprite || g.id !== kit.id || g.walk !== kit.walk || g.layer !== kit.layer || JSON.stringify(g.colliders) !== JSON.stringify(kit.colliders) || !fs.existsSync(path.join(B.ROOT, g.sidecar))) fails.sidecar.push(s.sprite); }
   const say = (a, good) => a.length ? a.join(' ') : good;
   row(!fails.png.length, tag + '.png', say(fails.png, 'every PNG decodes at its manifest size and pixel hash'));
-  row(!fails.repeat.length, tag + '.repeats', say(fails.repeat, 'a fresh bake gives the same pixels, size and pivot; the kit render under it is the pinned one'));
+  row(!fails.repeat.length, tag + '.repeats', say(fails.repeat, 'a fresh bake gives the same pixels, size and pivot'));
   row(!fails.meta.length, tag + '.meta', say(fails.meta, 'every meta is the bake’s, with the manifest’s guid, rect and pivot'));
   row(!fails.alpha.length, tag + '.alpha', say(fails.alpha, 'alpha is 0 or 255: no soft edge'));
   row(!fails.keyline.length, tag + '.ringless', say(fails.keyline, 'no pixel of ' + B.KEYLINES.join(' or ') + ' anywhere, so none on a silhouette edge'));
@@ -64,6 +64,6 @@ for (const scene of B.SCENES) {
   const waterFaces = built.b.faces.filter(f => B.WATER_MATERIALS.includes(f.mat)).length, painter = typeof SP.PIECES.cascade.paint === 'function';
   row(waterFaces === 0 && painter, 'falls.rock_only', 'the baked model has no water face; the kit’s water painter (paint) is not called by the bake');
   row(/NmcSetPieces\.paint|\.paint\(/.test(fs.readFileSync(path.join(__dirname, '../bake.cjs'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')) === false, 'falls.no_painter', 'bake.cjs has no call to a painter'); }
-row(typeof LOOK.flatten === 'function' && Object.keys(LOOK.TUNING.courses).every(k => SP.PIECES[k]) && Object.keys(LOOK.TUNING.smooth).every(k => SP.PIECES[k]), 'look.pieces', 'the look pass names only pieces the kit has');
+row(typeof SP.flat === 'function' && Object.keys(SP.FLAT.listed).every(k => SP.PIECES[k]) && SP.FLAT.aoRes >= SP.PPU && SP.FLAT.sunRes >= SP.PPU, 'flat.kit', 'the flat-tone pass is the kit’s own; its light maps are as fine as the art grid (' + SP.FLAT.aoRes + ' and ' + SP.FLAT.sunRes + ' a metre)');
 console.log(bad ? 'RESULT: FAIL - ' + bad + ' of ' + n + ' checks failed' : 'RESULT: PASS - all ' + n + ' checks pass');
 process.exitCode = bad ? 1 : 0;

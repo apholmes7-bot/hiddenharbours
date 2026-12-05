@@ -4,18 +4,17 @@
    Node 18+, built-ins only. No Unity, no browser. For each scene in SCENES it reads the game's own record
    (Assets/_Project/Data/KeyScenes/KeyScene_nmc_<suffix>.asset), takes every piece whose Kit is NmcSetPieces, and renders
    it through the kit's own rasteriser at the record's facing and options, under the sky every Nine Mile Creek sheet uses
-   (14:00, cloud 0.1, wind 0.3), unlit, ringless. The render then takes the look pass (look.cjs) and is cropped to its
+   (14:00, cloud 0.1, wind 0.3), unlit, ringless. The kit's light ends with its own flat-tone pass, so the render is the sprite, cropped to its
    pixels. Pieces that share a kit piece, a facing and options share one sprite. It writes, per scene:
      <Folder>/<sprite>.png        one sprite, 32 px = 1 m; its pivot is the piece's ground point (the record's At)
      <Folder>/<sprite>.png.meta   written once, with ids derived from the path; a re-bake changes only rect and pivot
      <Folder>/<Folder>.bake.json  the manifest: every sprite (size, pivot, pixel hash, who uses it), every placement (id, sprite,
                                   where, height, sort line, lights), the kit's gameplay for each sprite, the pinned inputs
-   The kit is not edited and not copied: its three scripts are hashed into the manifest, and checks/check-bake.cjs holds
-   them to the hashes the wharf's own bake pins. The Falls' water is the game's: the cascade is baked as rock only
+   The kit is not copied: its three scripts are hashed into the manifest, and checks/check-bake.cjs holds them to the
+   hashes the wharf's own bake pins. The Falls' water is the game's: the cascade is baked as rock only
    (NmcSetPieces.render, never NmcSetPieces.paint), and the bake refuses a sprite that carries a water material. */
 const fs = require('fs'), path = require('path'), vm = require('vm'), zlib = require('zlib'), crypto = require('crypto');
 const HERE = __dirname, RIGS = path.resolve(HERE, '..'), ROOT = path.resolve(RIGS, '../../..'), KIT = path.join(RIGS, 'nmc-set-pieces-kit');
-const LOOK = require('./look.cjs');
 const SCRIPTS = ['lib/weatherSky.js', 'lib/coastalPass.js', 'nmcSetPieces.js'];
 const ART = 'Assets/_Project/Art/Sprites/NineMileCreek/KeyScenes', RECORDS = 'Assets/_Project/Data/KeyScenes';
 const SCENES = [{ suffix: 'town_bridge', folder: 'TownBridge' }, { suffix: 'the_falls', folder: 'TheFalls' }];
@@ -75,19 +74,21 @@ function readRecord(file) {
   rec.placed = +rec.placed; return rec;
 }
 
-// ---- one sprite: the kit's render, the look pass, the crop
+// ---- one sprite: the kit's render, cropped. specks counts the pixels left alone inside an untextured face (a check reads it)
 function bakeSprite(ctx, piece, dir, opts) {
   const SP = ctx.NmcSetPieces, sky = ctx.WeatherSky.at(SKY), o = Object.assign({ sky, lit: 0, outline: false }, opts);
-  const built = SP.built(piece, o), courses = LOOK.applyCourses(built), r = SP.render(piece, dir, o), raw = new Uint8ClampedArray(r.rgba);
+  const r = SP.render(piece, dir, o);
   const mdl = r.frame.mdl, gb = r.frame.gb, water = new Set(WATER_MATERIALS.map(k => mdl.MI[k]).filter(i => i != null));
   for (let i = 0; i < r.w * r.h; i++) if (gb.a[i] && water.has(gb.mi[i])) throw new Error(piece + ': the render carries a water material; the game draws the water');
-  const flattened = LOOK.flatten(r), specks = LOOK.specks(r);
+  const faces = mdl.faces, same = (i, j) => r.rgba[i * 4] === r.rgba[j * 4] && r.rgba[i * 4 + 1] === r.rgba[j * 4 + 1] && r.rgba[i * 4 + 2] === r.rgba[j * 4 + 2]; let specks = 0;
+  for (let y = 1; y < r.h - 1; y++) for (let x = 1; x < r.w - 1; x++) { const i = y * r.w + x; if (!r.rgba[i * 4 + 3] || faces[gb.fid[i]].tex) continue;
+    if ([i - 1, i + 1, i - r.w, i + r.w].every(j => r.rgba[j * 4 + 3] && gb.fid[j] === gb.fid[i] && !same(i, j))) specks++; }
   let x0 = r.w, y0 = r.h, x1 = -1, y1 = -1;
   for (let y = 0; y < r.h; y++) for (let x = 0; x < r.w; x++) if (r.rgba[(y * r.w + x) * 4 + 3]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   if (x1 < 0) throw new Error(piece + ': the render is empty');
   const w = x1 - x0 + 1, h = y1 - y0 + 1, rgba = new Uint8Array(w * h * 4);
   for (let y = 0; y < h; y++) rgba.set(r.rgba.subarray(((y + y0) * r.w + x0) * 4, ((y + y0) * r.w + x0 + w) * 4), y * w * 4);
-  return { w, h, px: r.px - x0, py: r.py - y0, rgba, native: { w: r.w, h: r.h, px: r.px, py: r.py, rgba: raw }, flattened, specks, courses };
+  return { w, h, px: r.px - x0, py: r.py - y0, rgba, native: { w: r.w, h: r.h, px: r.px, py: r.py }, specks };
 }
 
 // ---- metas. Ids come from the asset path, so a fresh clone that re-bakes writes the same file.
@@ -149,19 +150,18 @@ function bakeScene(ctx, scene, outRoot, log) {
   fs.mkdirSync(dir, { recursive: true });
   const manifest = { schema: SCHEMA, scene: P.rec.id, record: P.recordPath, recordSource: P.rec.source, recordPlaced: P.rec.placed,
     kit: { folder: 'docs/art/rigs/nmc-set-pieces-kit', global: 'NmcSetPieces', version: SP.VERSION, scripts: SCRIPTS.map(f => ({ path: f, sha256Lf: shaLf(path.join(KIT, f)) })) },
-    bake: { sky: SKY, lit: 0, outline: false, ppu: PPU, elevationDeg: 40, look: { file: 'docs/art/rigs/nmc-key-scenes-bake/look.cjs', sha256Lf: shaLf(path.join(HERE, 'look.cjs')),
-      thinPx: LOOK.TUNING.thinPx, thinRadius: LOOK.TUNING.thinRadius, smoothRadius: LOOK.TUNING.smoothRadius, blobPx: LOOK.TUNING.blobPx, texturedAgree: LOOK.TUNING.texturedAgree, passes: LOOK.TUNING.passes } },
+    bake: { sky: SKY, lit: 0, outline: false, ppu: PPU, elevationDeg: 40 },
     folder, sprites: [], placements: [], gameplay: [], otherKits: P.others.map(p => ({ id: p.id, kit: p.Kit, piece: p.Piece })) };
   for (const s of P.sprites) {
     const b = bakeSprite(ctx, s.piece, s.dir, s.opts), file = s.sprite + '.png', asset = folder + '/' + file, g = SP.gameplay(s.piece, s.opts);
     fs.writeFileSync(path.join(dir, file), png(b.w, b.h, b.rgba));
     fs.writeFileSync(path.join(dir, file + '.meta'), spriteMeta(asset, s.sprite, b.w, b.h, b.px / b.w, (b.h - b.py) / b.h));
     manifest.sprites.push({ sprite: s.sprite, file, guid: idHex(asset), spriteFileId: idInt(asset + '#sprite'), piece: s.piece, dir: s.dir, optionsJson: JSON.stringify(s.opts),
-      w: b.w, h: b.h, pivotX: b.px, pivotY: b.py, rgbaSha256: sha(Buffer.from(b.rgba)), kitRenderSha256: sha(Buffer.from(b.native.rgba)), lookPixels: b.flattened, usedBy: s.usedBy.map(p => p.id) });
+      w: b.w, h: b.h, pivotX: b.px, pivotY: b.py, rgbaSha256: sha(Buffer.from(b.rgba)), usedBy: s.usedBy.map(p => p.id) });
     manifest.gameplay.push({ sprite: s.sprite, piece: s.piece, sidecar: 'docs/art/rigs/nmc-set-pieces-kit/gameplay/' + s.piece + '.gameplay.json', ...lean(g), surfaces: surfaces(SP, s, g) });
     for (const p of s.usedBy) manifest.placements.push({ id: p.id, sprite: s.sprite, piece: p.Piece, atX: p.At[0], atY: p.At[1], z: p.Z, dir: p.Dir, hasSortY: p.HasSortY, sortY: p.SortY, layer: p.Layer, standsOn: p.StandsOn,
       walk: p.Walk, lightsJson: p.record['nmc.lights'] ? JSON.stringify(p.record['nmc.lights']) : '', emits: p.record['nmc.emits'] || '' });
-    if (log) log(P.rec.id + '  ' + file + '  ' + b.w + 'x' + b.h + '  pivot ' + b.px + ',' + b.py + '  look ' + b.flattened + ' px  used by ' + s.usedBy.length);
+    if (log) log(P.rec.id + '  ' + file + '  ' + b.w + 'x' + b.h + '  pivot ' + b.px + ',' + b.py + '  used by ' + s.usedBy.length);
   }
   manifest.placements.sort((a, b) => P.mine.findIndex(p => p.id === a.id) - P.mine.findIndex(p => p.id === b.id));
   const mf = scene.folder + '.bake.json';

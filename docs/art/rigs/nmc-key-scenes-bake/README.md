@@ -9,8 +9,7 @@ described below.
 
 | File | What it is |
 |---|---|
-| `bake.cjs` | Reads each scene's record, renders every set piece at the record's facing and options, runs the look pass, and writes the sprites, their `.meta` files and one manifest per scene. |
-| `look.cjs` | The look pass: removes lighting speckle inside a face so tones are flat and stepped. It never touches a silhouette or a boundary between two faces, and adds no colour. |
+| `bake.cjs` | Reads each scene's record, renders every set piece at the record's facing and options, and writes the sprites, their `.meta` files and one manifest per scene. |
 | `contact-sheet.cjs` | The review sheets in `review/`: each scene laid out as the record places it, before and after, on mid-grey and on a grass tone, plus close-ups at three times size. |
 | `checks/check-bake.cjs` | Re-bakes every sprite in memory and holds the committed PNGs, metas and manifests to it. |
 | `review/` | The committed review sheets. Nothing in the game reads them. |
@@ -42,22 +41,15 @@ Each folder's `<Folder>.bake.json` lists:
   (the 6.6 m roadway), two to walk (the sidewalks) and two that block (the parapets), all at +6 m. The bridge has no
   ground collider, because the boardwalks and small craft pass under it.
 - `otherKits`: the record's pieces that other kits draw (the town dory; the Falls' five rock blocks). Not baked here.
-- `kit` and `bake`: the hashes of the three kit scripts and of the look pass, the sky, and the look pass settings.
+- `kit` and `bake`: the hashes of the three kit scripts and the sky.
 
-## The look pass
+## Flat tones
 
-The kit lights each piece from occlusion maps that are coarser than the art's pixel grid, so its render carries
-single-pixel speckle inside faces that should be one tone, and a few textures finer than a pixel alias into stipple
-(the bridge's brick sidewalks). The kit is the art director's source and is pinned byte for byte by
-`NmcSetPiecesIntakeTests`, so the fix is made here, after the render:
-
-1. The bridge's sidewalk and parapet textures are swapped for courses that land on whole pixels.
-2. Faces at most 6 px wide (paint lines, kerbs), and the bridge faces under its railing, take the commonest colour of
-   their own pixels in a small window.
-3. Inside one untextured face, an island of at most 4 px wholly inside that face takes the colour round it. In a
-   textured face only a lone pixel is taken, and never a joint or a board gap.
-
-The settings are in `look.cjs` (`TUNING`). `review/*_detail.png` shows the difference.
+The flat-tone pass is the kit's own (`nmcSetPieces.js`, `flat`, settings in `FLAT`); this bake adds nothing after the
+kit's render. The kit's light maps are as fine as the art grid (32 and 64 a metre), the bridge's brick walks and
+granite parapets carry courses that land on whole pixels, and the light ends by clearing stray pixels inside a face.
+Because the kit changed, the wharf's six sheets and the landing's four were re-baked with
+`nmc-set-pieces-kit/checks/bake-sheets.cjs`. `review/*_detail.png` shows the kit before and after.
 
 ## The Falls' water
 
