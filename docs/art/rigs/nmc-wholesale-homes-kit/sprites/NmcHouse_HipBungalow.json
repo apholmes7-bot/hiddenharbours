@@ -15,8 +15,8 @@
   "wind": 0.3
  },
  "shadowMaps": {
-  "aoRes": 32,
-  "sunRes": 64
+  "aoRes": 96,
+  "sunRes": 128
  },
  "ppu": 32,
  "dir": 4,
@@ -82,8 +82,28 @@
     13.188,
     10.719
    ],
-   "litPixels": 7072,
-   "note": "windows lit and lamps on: over the exterior from sunset to sunrise while the place is open or lived in"
+   "litPixels": 4547,
+   "panes": 6,
+   "steps": {
+    "edge": 830,
+    "mid": 1680,
+    "centre": 2037
+   },
+   "warmRamp": [
+    {
+     "step": "edge",
+     "hex": "#c88b3d"
+    },
+    {
+     "step": "mid",
+     "hex": "#e6b35a"
+    },
+    {
+     "step": "centre",
+     "hex": "#f6d68b"
+    }
+   ],
+   "note": "warm window glass only, in two or three flat steps: over the exterior from sunset to sunrise while the place is open or lived in. No lamp, sign light or light pool is painted: the game lights each lamp in lamps[]"
   },
   "cutawayBare": {
    "file": "NmcHouse_HipBungalow_cutawayBare.png",
@@ -124,10 +144,48 @@
   }
  },
  "lettering": [],
- "specksCleaned": {
-  "exterior": 296,
-  "cutaway": 5
+ "cleaned": {
+  "exterior": {
+   "specks": 273,
+   "smallPieces": 2860,
+   "lonePixels": 94
+  },
+  "cutawayBare": {
+   "specks": 0,
+   "smallPieces": 197,
+   "lonePixels": 52
+  },
+  "cutaway": {
+   "specks": 0,
+   "smallPieces": 371,
+   "lonePixels": 78
+  }
  },
+ "lamps": [
+  {
+   "id": "lamp.door",
+   "kind": "porch lamp",
+   "localMetres": [
+    -0.6,
+    3.89,
+    2.27
+   ],
+   "px": [
+    216.2,
+    256.4
+   ],
+   "light": {
+    "from": [
+     -0.6,
+     4.05,
+     2.05
+    ],
+    "colour": "#ffd59a",
+    "intensity": 1,
+    "radiusMetres": 1.8
+   }
+  }
+ ],
  "rooms": [
   {
    "id": "living",

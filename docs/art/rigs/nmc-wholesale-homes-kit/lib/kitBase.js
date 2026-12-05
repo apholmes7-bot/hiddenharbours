@@ -142,13 +142,16 @@
       if (o.glass) southQuad(out, Y + 0.03, x0 + 0.14, x1 - 0.14, z0 + h * 0.48, z0 + h - 0.16, 'glass', 0.25, 'door.glass', { em: 'win' });
       boxX(out, x1 - 0.16, x1 - 0.1, Y + 0.02, Y + 0.06, z0 + 0.95, z0 + 1.02, 'galv', 'door.knob');
     }
-    // A SIGN BOARD on a south wall: a frame proud of the wall and the board on it, tagged 'words.<id>' so the bake can
-    // letter it and the night pass can light it. Returns its word record (corners in local metres).
-    function signS(out, words, id, text, Y, x0, x1, z0, z1, frame, face) {
-      boxX(out, x0 - 0.08, x1 + 0.08, Y, Y + 0.06, z0 - 0.08, z1 + 0.08, frame, 'sign.frame');
+    // A SIGN BOARD on a south wall: one plain board standing a little proud of the wall, in one material and with no
+    // border (the look rules: no dark outline, no dark sign border; the board reads against the wall by its own tone).
+    // Its front is tagged 'words.<id>' so the bake can letter it, one ramp step lighter than the board's edge; ink names
+    // the material the letters are painted in (the bake takes that material's darkest colour in the same render, so the
+    // letters stay in the picture's own palette), dark on a light board. Returns its word record (corners in local metres).
+    function signS(out, words, id, text, Y, x0, x1, z0, z1, face, ink) {
+      boxX(out, x0, x1, Y, Y + 0.06, z0, z1, face, 'sign.board');
       const C = [[x1, Y + 0.07, z0], [x0, Y + 0.07, z0], [x0, Y + 0.07, z1], [x1, Y + 0.07, z1]];
-      Fx(out, C.slice(), face, 0.25, 'words.' + id, { hint: HINT.S });
-      const w = { id: 'words.' + id, text: text || '', corners: [C[2], C[3], C[0], C[1]] };   // top-left, top-right, bottom-right, bottom-left as seen
+      Fx(out, C.slice(), face, 1, 'words.' + id, { hint: HINT.S });
+      const w = { id: 'words.' + id, text: text || '', ink: ink || null, corners: [C[2], C[3], C[0], C[1]] };   // top-left, top-right, bottom-right, bottom-left as seen
       words.push(w); return w;
     }
     // A GOOSENECK LAMP on a south wall over a sign: a wall plate, an arm out and over, a shade, and a lens that glows
@@ -177,10 +180,12 @@
       Fx(out, [[x0, ys, zs], [x1, ys, zs], [x1, yr, zr], [x0, yr, zr]], mat, 0.05, (tagP || 'roof') + '.south', { hint: [0, ys - yr, zr - zs], tex, uvMode: 'auto' });
       Fx(out, [[x0, yn, zn], [x1, yn, zn], [x1, yr, zr], [x0, yr, zr]], mat, -0.1, (tagP || 'roof') + '.north', { hint: [0, yn - yr, zr - zn], tex, uvMode: 'auto' });
     }
-    // a gable roof with its ridge north-south: the west slope (+x) from (xw, zw) to the ridge (xr, zr), the east slope to (xe, ze)
-    function roofNS(out, y0, y1, xw, zw, xr, zr, xe, ze, mat, tex, tagP) {
-      Fx(out, [[xw, y0, zw], [xw, y1, zw], [xr, y1, zr], [xr, y0, zr]], mat, -0.05, (tagP || 'roof') + '.west', { hint: [xw - xr, 0, zr - zw], tex, uvMode: 'auto' });
-      Fx(out, [[xe, y0, ze], [xe, y1, ze], [xr, y1, zr], [xr, y0, zr]], mat, 0.0, (tagP || 'roof') + '.east', { hint: [xe - xr, 0, zr - ze], tex, uvMode: 'auto' });
+    // a gable roof with its ridge north-south: the west slope (+x) from (xw, zw) to the ridge (xr, zr), the east slope to (xe, ze);
+    // bias (optional, ramp steps) darkens (< 0) or lightens the whole roof
+    function roofNS(out, y0, y1, xw, zw, xr, zr, xe, ze, mat, tex, tagP, bias) {
+      bias = bias || 0;
+      Fx(out, [[xw, y0, zw], [xw, y1, zw], [xr, y1, zr], [xr, y0, zr]], mat, -0.05 + bias, (tagP || 'roof') + '.west', { hint: [xw - xr, 0, zr - zw], tex, uvMode: 'auto' });
+      Fx(out, [[xe, y0, ze], [xe, y1, ze], [xr, y1, zr], [xr, y0, zr]], mat, 0.0 + bias, (tagP || 'roof') + '.east', { hint: [xe - xr, 0, zr - ze], tex, uvMode: 'auto' });
     }
     // a triangle or polygon on the plane y = Y facing south
     const southPoly = (out, Y, pts, mat, b, tag, tex) => Fx(out, pts.map(p => [p[0], Y, p[1]]), mat, b, tag, { hint: HINT.S, tex, uvMode: 'wall' });

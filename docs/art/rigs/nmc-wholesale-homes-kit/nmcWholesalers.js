@@ -87,7 +87,7 @@
             // a steel kick plate on the walk, and two bumper posts
             for (const x of [x0 - 0.35, x1 + 0.35]) cyl(out, x, Y1 + 0.35, 0, 0.9, 0.09, 0.09, 8, 'lineY', 'bollard'); }
           // ---- the sign between the storeys, lettered by the bake; two gooseneck lamps over it
-          signS(out, words, 'nmc_boat_gear_wholesaler', o.text, Y1 + 0.02, BG.sign.x0, BG.sign.x1, BG.sign.z0, BG.sign.z1, 'navy', 'siding');
+          signS(out, words, 'nmc_boat_gear_wholesaler', o.text, Y1 + 0.02, BG.sign.x0, BG.sign.x1, BG.sign.z0, BG.sign.z1, 'lineW', 'navy');
           for (const [k, x] of BG.lamps.entries()) lights.push(gooseneckS(out, x, Y1, BG.lampZ, BG.lampReach, BG.lampShade, 'lamp.sign' + k, 'railGreen', (BG.sign.z0 + BG.sign.z1) / 2));
           // ---- the upper storey: four plain windows (the office and the stock loft)
           for (const [k, x] of BG.upper.entries()) windowS(out, Y1, x - 0.5, x + 0.5, BG.upZ[0], BG.upZ[1], 'upper' + k, 'trim');
@@ -139,6 +139,7 @@
     // =================================================================================================================
     const FG = { X0: -9, X1: 9, Y0: -7, Y1: 7, ZF: 0.2, ZE: 6.0, PITCH: 18, OV: 0.35, OG: 0.35,
       door: { x: -2, w: 1.0, h: 2.15 }, roll: { x0: 2.0, x1: 6.4, h: 3.8 }, wins: [[-4.1, -5.5], [-6.5, -7.9]], winZ: [1.1, 2.35],
+      roofBias: -1,   // the galvanised roof one ramp step down from the plant's (owner, 12-05)
       sign: { x0: -3.7, x1: 3.7, z0: 4.62, z1: 5.32 }, lamps: [-2.65, 0, 2.65], lampZ: 6.08, lampReach: 0.55, lampShade: 5.82 };
     FG.ZR = FG.ZE + FG.X1 * Math.tan(FG.PITCH * Math.PI / 180);
     const FG_ZONES = [
@@ -195,7 +196,7 @@
               cyl(out, x, Y1 + 0.13, z - 0.2, z + 0.12, 0.12, 0.13, 8, m, 'buoy'); cyl(out, x, Y1 + 0.13, z + 0.12, z + 0.24, 0.13, 0.04, 8, m, 'buoy.top');
               stick(out, [x, Y1 + 0.13, z - 0.2], [x, Y1 + 0.13, z - 0.45], 0.035, 'wood', 'buoy.spindle'); } }
           // ---- the sign across the gable over the doors, lettered by the bake; three gooseneck lamps
-          signS(out, words, 'nmc_fishing_gear_wholesaler', o.text, Y1 + 0.02, FG.sign.x0, FG.sign.x1, FG.sign.z0, FG.sign.z1, 'cast', 'siding');
+          signS(out, words, 'nmc_fishing_gear_wholesaler', o.text, Y1 + 0.02, FG.sign.x0, FG.sign.x1, FG.sign.z0, FG.sign.z1, 'cream', 'red');
           for (const [k, x] of FG.lamps.entries()) lights.push(gooseneckS(out, x, Y1, FG.lampZ, FG.lampReach, FG.lampShade, 'lamp.sign' + k, 'railGreen', (FG.sign.z0 + FG.sign.z1) / 2));
           // ---- the loft door in the gable, the hoist beam over it, a louvred vent in the peak
           { const z0 = 6.55, z1 = 7.5;
@@ -207,8 +208,8 @@
             cyl(out, 0, Y1 + 0.99, z1 - 0.47, z1 - 0.35, 0.05, 0.05, 6, 'iron', 'hoist.hook');
             southQuad(out, Y1 + 0.02, -0.4, 0.4, 8.1, 8.42, 'trim', 0.1, 'vent', { tex: 'louvre' }); }
           // ---- the roof: galvanised corrugated sheet, ridge north-south; a ridge cap; a turbine ventilator; the fascia
-          roofNS(out, Y0 - OV, Y1 + OV, X1 + OG, ez, 0, ZR, X0 - OG, ez, 'galv', 'ribs', 'roof');
-          for (const s of [-1, 1]) Fx(out, [[0, Y0 - OV, ZR + 0.05], [0, Y1 + OV, ZR + 0.05], [s * 0.22, Y1 + OV, ZR + 0.05 - 0.22 * T], [s * 0.22, Y0 - OV, ZR + 0.05 - 0.22 * T]], 'galv', s > 0 ? 0.1 : -0.1, 'ridge.cap', { hint: [s * T, 0, 1] });   // a cap lying on the slopes, 5 cm proud
+          roofNS(out, Y0 - OV, Y1 + OV, X1 + OG, ez, 0, ZR, X0 - OG, ez, 'galv', 'ribs', 'roof', FG.roofBias);
+          for (const s of [-1, 1]) Fx(out, [[0, Y0 - OV, ZR + 0.05], [0, Y1 + OV, ZR + 0.05], [s * 0.22, Y1 + OV, ZR + 0.05 - 0.22 * T], [s * 0.22, Y0 - OV, ZR + 0.05 - 0.22 * T]], 'galv', (s > 0 ? 0.1 : -0.1) + FG.roofBias, 'ridge.cap', { hint: [s * T, 0, 1] });   // a cap lying on the slopes, 5 cm proud
           cyl(out, 0, -2.5, ZR, ZR + 0.42, 0.18, 0.18, 10, 'galv', 'vent.stack'); cyl(out, 0, -2.5, ZR + 0.42, ZR + 0.8, 0.3, 0.22, 12, 'galv', 'vent.turbine', false);
           for (const x of [X0 - OG, X1 + OG]) boxX(out, x - 0.06, x + 0.06, Y0 - OV, Y1 + OV, ez - 0.2, ez, 'trim', 'fascia');
           // a stovepipe for the staff room's heater (north-east)

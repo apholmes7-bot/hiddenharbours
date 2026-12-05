@@ -7,8 +7,8 @@
   "wind": 0.3
  },
  "shadowMaps": {
-  "aoRes": 32,
-  "sunRes": 64
+  "aoRes": 96,
+  "sunRes": 128
  },
  "ppu": 32,
  "dir": 4,
@@ -42,7 +42,11 @@
     2.66,
     0.62
    ],
-   "specksCleaned": 0,
+   "cleaned": {
+    "specks": 0,
+    "smallPieces": 0,
+    "lonePixels": 5
+   },
    "lettering": [],
    "note": "The trade counter, seller behind it (north), customer in front. o.len is the shell block's length: 2.6 (boat gear, block TradeCounter x 1.8..4.4) or 4.5 (fishing gear, block TradeCounter x 3.0..7.5); o.scale adds the platform scale for goods sold by weight."
   },
@@ -71,7 +75,11 @@
     4.56,
     0.62
    ],
-   "specksCleaned": 0,
+   "cleaned": {
+    "specks": 0,
+    "smallPieces": 0,
+    "lonePixels": 4
+   },
    "lettering": [],
    "note": "The trade counter, seller behind it (north), customer in front. o.len is the shell block's length: 2.6 (boat gear, block TradeCounter x 1.8..4.4) or 4.5 (fishing gear, block TradeCounter x 3.0..7.5); o.scale adds the platform scale for goods sold by weight."
   },
@@ -97,7 +105,11 @@
     3.2,
     0.5
    ],
-   "specksCleaned": 0,
+   "cleaned": {
+    "specks": 0,
+    "smallPieces": 0,
+    "lonePixels": 0
+   },
    "lettering": [],
    "note": "The glass case against the stock room wall (shell block ElectronicsCase, x -4.2..-1.0), the demo units on top, switched on: the Loran-C (left as seen) and the depth sounder (right). Their screens are lit in the picture; they are display, not the instruments on a helm."
   },
@@ -125,7 +137,11 @@
     1.8,
     0.45
    ],
-   "specksCleaned": 3,
+   "cleaned": {
+    "specks": 2,
+    "smallPieces": 9,
+    "lonePixels": 19
+   },
    "lettering": [],
    "note": "Shelving open to the camera, 1.8 m wide, four levels: retail boxes (sounders, Loran sets, VHF radios, compasses) in white card with coloured bands. o.stocked false is the bare shelf, the empty cover. At dir 4 a shelf against an east or west wall shows only its end: stand it against a north wall or partition, facing the door, for its goods to read."
   },
@@ -153,7 +169,11 @@
     1.8,
     0.45
    ],
-   "specksCleaned": 3,
+   "cleaned": {
+    "specks": 0,
+    "smallPieces": 0,
+    "lonePixels": 0
+   },
    "lettering": [],
    "note": "Shelving open to the camera, 1.8 m wide, four levels: retail boxes (sounders, Loran sets, VHF radios, compasses) in white card with coloured bands. o.stocked false is the bare shelf, the empty cover. At dir 4 a shelf against an east or west wall shows only its end: stand it against a north wall or partition, facing the door, for its goods to read."
   },
@@ -179,7 +199,11 @@
     1.7,
     0.7
    ],
-   "specksCleaned": 1,
+   "cleaned": {
+    "specks": 0,
+    "smallPieces": 0,
+    "lonePixels": 8
+   },
    "lettering": [],
    "note": "A floor display: three cable reels hung on a rack, faces to the camera (coax, red power cable, grey), and VHF whip antennas standing in a blue drum with a boxed antenna beside."
   },
@@ -205,7 +229,11 @@
     1.2,
     1.2
    ],
-   "specksCleaned": 0,
+   "cleaned": {
+    "specks": 0,
+    "smallPieces": 13,
+    "lonePixels": 27
+   },
    "lettering": [],
    "note": "Coils of rope, manila and polypropylene, strapped and stacked two high on a pallet (shell block RopeCoils, 1.2 x 1.2 m)."
   },
@@ -233,7 +261,11 @@
     1.8,
     0.45
    ],
-   "specksCleaned": 0,
+   "cleaned": {
+    "specks": 1,
+    "smallPieces": 0,
+    "lonePixels": 71
+   },
    "lettering": [],
    "note": "Wooden shelving of twine: spools standing in rows by colour (orange, white, green, blue, yellow, black), balls of manila twine on the top. o.stocked false is the bare shelf. Read note: as the electronics shelf, it wants a north-facing wall to read."
   },
@@ -261,7 +293,11 @@
     1.8,
     0.45
    ],
-   "specksCleaned": 5,
+   "cleaned": {
+    "specks": 0,
+    "smallPieces": 0,
+    "lonePixels": 0
+   },
    "lettering": [],
    "note": "Wooden shelving of twine: spools standing in rows by colour (orange, white, green, blue, yellow, black), balls of manila twine on the top. o.stocked false is the bare shelf. Read note: as the electronics shelf, it wants a north-facing wall to read."
   },
@@ -287,7 +323,11 @@
     2,
     2
    ],
-   "specksCleaned": 52,
+   "cleaned": {
+    "specks": 52,
+    "smallPieces": 204,
+    "lonePixels": 15
+   },
    "lettering": [],
    "note": "Stacked lobster pots in green vinyl-coated wire: one column four high, one three, a low stack of two behind (shell block PotStack, 2 x 2 m, 1.8 m high)."
   },
@@ -313,7 +353,11 @@
     2,
     0.9
    ],
-   "specksCleaned": 1,
+   "cleaned": {
+    "specks": 1,
+    "smallPieces": 0,
+    "lonePixels": 49
+   },
    "lettering": [],
    "note": "Two grey bulk bins heaped with floats: orange and red in one, yellow and white in the other, a price card on each."
   },
@@ -339,7 +383,11 @@
     1.6,
     1.4
    ],
-   "specksCleaned": 0,
+   "cleaned": {
+    "specks": 0,
+    "smallPieces": 50,
+    "lonePixels": 10
+   },
    "lettering": [],
    "note": "Bales of net on a pallet, compressed and strapped: green nylon and orange, two layers (shell block NetBales, 1.6 x 1.4 m, 1.2 m high)."
   },
@@ -365,7 +413,11 @@
     1.7,
     0.6
    ],
-   "specksCleaned": 0,
+   "cleaned": {
+    "specks": 0,
+    "smallPieces": 0,
+    "lonePixels": 0
+   },
    "lettering": [],
    "note": "Oilskins on a galvanised rail: jackets and bib pants in oilskin yellow and orange (one green), boots in pairs under. Open to the camera."
   },
@@ -391,7 +443,11 @@
     0.3,
     0.3
    ],
-   "specksCleaned": 0,
+   "cleaned": {
+    "specks": 0,
+    "smallPieces": 0,
+    "lonePixels": 0
+   },
    "lettering": [
     {
      "id": "words.for_sale",
@@ -407,7 +463,10 @@
       31
      ],
      "painted": 110,
-     "ink": "#8b2b2d"
+     "ink": "#8b2b2d",
+     "inkMaterial": "flagR",
+     "board": "#c2c5c1",
+     "contrast": 4.9
     }
    ],
    "note": "The sign at a house's gate while it is on the market: a white post and arm, a white board with a red foot band, \"FOR SALE\" lettered red by the bake in two lines. Take it away when the house is sold."
@@ -434,7 +493,11 @@
     2,
     1.2
    ],
-   "specksCleaned": 1,
+   "cleaned": {
+    "specks": 0,
+    "smallPieces": 38,
+    "lonePixels": 9
+   },
    "lettering": [],
    "note": "The residents moving out: a stack of cartons, a rolled rug on end, a floor lamp, a kitchen chair. Placed by the door of the house the day it comes on the market."
   }

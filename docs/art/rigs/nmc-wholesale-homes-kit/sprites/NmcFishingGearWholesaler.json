@@ -15,8 +15,8 @@
   "wind": 0.3
  },
  "shadowMaps": {
-  "aoRes": 32,
-  "sunRes": 64
+  "aoRes": 96,
+  "sunRes": 128
  },
  "ppu": 32,
  "dir": 4,
@@ -121,28 +121,28 @@
     19.063,
     17.375
    ],
-   "litPixels": 15475,
-   "note": "windows lit and lamps on: over the exterior from sunset to sunrise while the place is open or lived in"
-  },
-  "nightLamps": {
-   "file": "NmcFishingGearWholesaler_nightLamps.png",
-   "sprite": "NmcFishingGearWholesaler_nightLamps",
-   "w": 610,
-   "h": 556,
-   "pivotPx": [
-    305,
-    375
+   "litPixels": 3060,
+   "panes": 3,
+   "steps": {
+    "edge": 642,
+    "mid": 1264,
+    "centre": 1154
+   },
+   "warmRamp": [
+    {
+     "step": "edge",
+     "hex": "#c88b3d"
+    },
+    {
+     "step": "mid",
+     "hex": "#e6b35a"
+    },
+    {
+     "step": "centre",
+     "hex": "#f6d68b"
+    }
    ],
-   "pivotUnity": [
-    0.5,
-    0.326
-   ],
-   "worldUnits": [
-    19.063,
-    17.375
-   ],
-   "litPixels": 12415,
-   "note": "the sign and its lamps only, windows dark: the shop shut for the night"
+   "note": "warm window glass only, in two or three flat steps: over the exterior from sunset to sunrise while the place is open or lived in. No lamp, sign light or light pool is painted: the game lights each lamp in lamps[]"
   },
   "cutaway": {
    "file": "NmcFishingGearWholesaler_cutaway.png",
@@ -182,20 +182,117 @@
     407
    ],
    "painted": 316,
-   "ink": "#30373a"
+   "ink": "#3a292a",
+   "inkMaterial": "red",
+   "board": "#cab57d",
+   "contrast": 6.8
   }
  ],
- "specksCleaned": {
-  "exterior": 200,
-  "cutaway": 11
+ "cleaned": {
+  "exterior": {
+   "specks": 63,
+   "smallPieces": 30235,
+   "lonePixels": 630
+  },
+  "cutaway": {
+   "specks": 5,
+   "smallPieces": 595,
+   "lonePixels": 77
+  }
  },
+ "lamps": [
+  {
+   "id": "lamp.sign0",
+   "kind": "gooseneck lamp over the sign",
+   "localMetres": [
+    -2.65,
+    7.55,
+    5.79
+   ],
+   "px": [
+    389.8,
+    388.4
+   ],
+   "world": [
+    -298.35,
+    117.45
+   ],
+   "heightMetres": 5.79,
+   "light": {
+    "from": [
+     -2.65,
+     7.33,
+     4.97
+    ],
+    "colour": "#ffd59a",
+    "intensity": 1.3,
+    "radiusMetres": 1.7
+   }
+  },
+  {
+   "id": "lamp.sign1",
+   "kind": "gooseneck lamp over the sign",
+   "localMetres": [
+    0,
+    7.55,
+    5.79
+   ],
+   "px": [
+    305,
+    388.4
+   ],
+   "world": [
+    -301,
+    117.45
+   ],
+   "heightMetres": 5.79,
+   "light": {
+    "from": [
+     0,
+     7.33,
+     4.97
+    ],
+    "colour": "#ffd59a",
+    "intensity": 1.3,
+    "radiusMetres": 1.7
+   }
+  },
+  {
+   "id": "lamp.sign2",
+   "kind": "gooseneck lamp over the sign",
+   "localMetres": [
+    2.65,
+    7.55,
+    5.79
+   ],
+   "px": [
+    220.2,
+    388.4
+   ],
+   "world": [
+    -303.65,
+    117.45
+   ],
+   "heightMetres": 5.79,
+   "light": {
+    "from": [
+     2.65,
+     7.33,
+     4.97
+    ],
+    "colour": "#ffd59a",
+    "intensity": 1.3,
+    "radiusMetres": 1.7
+   }
+  }
+ ],
  "door": {
   "wall": "S",
   "world": [
    -299,
    118
   ],
-  "note": "the shell’s DoorWorld (NmcBuildingShells): the threshold; the art’s door lands on it"
+  "note": "the doorway in the south wall; the shell’s DoorWorld (NmcBuildingShells) stands just inside it, in line"
  },
  "anchors": {
   "door": [

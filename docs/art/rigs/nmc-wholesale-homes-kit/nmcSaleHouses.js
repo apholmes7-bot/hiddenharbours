@@ -193,9 +193,9 @@
         bx(out, -E, E, dn0, -N, ZF - 0.15, ZF, 'ptwood', 'deck', { topTex: 'plank' });
         for (const e of [-E + 0.05, -1.2, 1.2, E - 0.55]) bx(out, e, e + 0.1, dn0, dn0 + 0.1, 0, ZF - 0.15, 'ptwood', 'deck.post.low');
         for (const e of [-E, -1.25, 1.15]) bx(out, e, e + 0.1, dn0, dn0 + 0.1, ZF, ZF + 0.95, 'ptwood', 'deck.post');
-        bx(out, -E, 2.2, dn0, dn0 + 0.08, ZF + 0.88, ZF + 0.96, 'ptwood', 'deck.rail'); bx(out, -E, 2.2, dn0 + 0.02, dn0 + 0.06, ZF + 0.12, ZF + 0.18, 'ptwood', 'deck.rail.low');
+        bx(out, -E, 2.2, dn0 - 0.02, dn0 + 0.1, ZF + 0.86, ZF + 0.96, 'ptwood', 'deck.rail');   // a cap 2 px or more every way, so it never breaks into dots bx(out, -E, 2.2, dn0 + 0.02, dn0 + 0.06, ZF + 0.12, ZF + 0.18, 'ptwood', 'deck.rail.low');
         for (let e = -E + 0.3; e < 2.1; e += 0.3) bx(out, e, e + 0.04, dn0 + 0.02, dn0 + 0.06, ZF + 0.18, ZF + 0.88, 'ptwood', 'deck.baluster');
-        bx(out, -E, -E + 0.08, dn0, -N, ZF + 0.88, ZF + 0.96, 'ptwood', 'deck.rail');
+        bx(out, -E, -E + 0.1, dn0, -N, ZF + 0.86, ZF + 0.96, 'ptwood', 'deck.rail');
         for (let k = 0; k < 2; k++) bx(out, 2.3, E, dn0 - 0.3 * (k + 1), dn0 - 0.3 * k, 0, ZF - 0.17 * (k + 1), 'ptwood', 'deck.step', { topTex: 'plank' });
         // a chair on the deck, a pot of geraniums
         FX.chair(out, -2.2, -6.4, ZF, 's', 'railGreen'); cyl(out, 1.5, -5.3, ZF, ZF + 0.3, 0.16, 0.2, 8, 'brick', 'deck.planter'); cyl(out, 1.5, -5.3, ZF + 0.3, ZF + 0.42, 0.2, 0.14, 8, 'flagR', 'deck.geranium');
@@ -362,9 +362,12 @@
         bx(out, -RL, RL, -0.06, 0.06, ZR, ZR + 0.08, 'red', 'roof.ridge', { mats: { T: 'red' } });
         // the chimney at the kitchen, the TV aerial strapped to it
         const cE = -3.2, cN = 1.4; chimney(out, cE, cN, ZE + (N - cN) * T - 0.6, ZR + 0.8, 0.6);
-        stick(out, [cE + 0.33, cN, ZR - 0.3], [cE + 0.33, cN, ZR + 3.1], 0.05, 'galv', 'aerial.mast');
-        stick(out, [cE + 0.33, cN - 0.9, ZR + 2.8], [cE + 0.33, cN + 0.9, ZR + 2.8], 0.04, 'galv', 'aerial.boom');
-        for (let k = 0; k < 4; k++) { const n = cN - 0.7 + k * 0.45, w = 0.75 - k * 0.12; stick(out, [cE + 0.33 - w, n, ZR + 2.8], [cE + 0.33 + w, n, ZR + 2.8], 0.035, 'galv', 'aerial.element'); }
+        // every member at least two pixels thick (6.5 cm), so neither it nor its shadow on the roof breaks into dashes
+        stick(out, [cE + 0.33, cN, ZR - 0.3], [cE + 0.33, cN, ZR + 3.1], 0.07, 'galv', 'aerial.mast');
+        // the boom and the elements as square bars: flat faces, one tone each, where a thin round stick shades in dashes
+        { const ax = cE + 0.33, z = ZR + 2.8, h = 0.035;
+          bx(out, ax - h, ax + h, cN - 0.9, cN + 0.9, z - h, z + h, 'galv', 'aerial.boom');
+          for (let k = 0; k < 3; k++) { const n = cN - 0.6 + k * 0.6, w = 0.75 - k * 0.15; bx(out, ax - w, ax + w, n - h, n + h, z + h, z + 3 * h, 'galv', 'aerial.element'); } }
         // the oil tank on its stand at the east end, a milk box by the door
         bx(out, 5.9, 6.9, 1.6, 2.3, 0, 0.5, 'iron', 'oiltank.stand'); cyl(out, 6.4, 1.95, 0.5, 1.6, 0.42, 0.42, 10, 'railGreen', 'oiltank');
         bx(out, -1.15, -0.85, -N - 0.32, -N - 0.02, ZF, ZF + 0.32, 'galv', 'milkbox');
@@ -413,7 +416,7 @@
         const e0 = post + 0.16, e1 = post + 1.1, z0 = 0.84, z1 = 1.66;
         bx(out, e0, e1, -0.04, 0.0, z0, z1, 'lineW', 'sign.board.edge');
         const C = [P(e1, -0.045, z0), P(e0, -0.045, z0), P(e0, -0.045, z1), P(e1, -0.045, z1)];
-        Fx(out, C.slice(), 'lineW', 0.25, 'words.for_sale', { hint: HINT.S });
+        Fx(out, C.slice(), 'lineW', 1, 'words.for_sale', { hint: HINT.S });
         sQ(out, -0.05, e0, e1, z0, z0 + 0.12, 'flagR', 0.15, 'sign.band');
         words.push({ id: 'words.for_sale', text: o.text || 'FOR SALE', lines: 2, ink: 'flagR', corners: [C[2], C[3], C[0], C[1]], zFoot: z0 + 0.12 });
         return { faces: out, mats: K.M(out), anchors: { words, note: 'the post\'s foot is the pivot; the board hangs east of it' } };

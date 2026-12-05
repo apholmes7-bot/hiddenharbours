@@ -8,7 +8,7 @@ Needs Pillow. Writes:
     sheet_exteriors_1x.png   the hall, the plant (cropped), a wharf shed cell, then the five new exteriors, on one ground line
     sheet_exteriors_4x.png   the same detail crops at 4x: the hall's wall and windows against each new facade and sign
     sheet_night_1x.png       a night preview: each exterior darkened (a flat multiply, standing in for the game's night)
-                             with its night overlay drawn on top, as StoreFront draws a NightSprite
+                             with its night overlay (warm window glass only) drawn on top, as StoreFront draws a NightSprite
     sheet_cutaways_1x.png    the hall's and the plant's walk-in sprites beside the five new ones
     sheet_props_1x.png / sheet_props_4x.png   every shop fixture, the goods and their empty covers, the props
 """
@@ -107,8 +107,6 @@ def main():
     for n in NEW:
         day, p = building(n, 'exterior', SRC); ov, _ = building(n, 'night', SRC)
         nights.append((night_of(day, ov), p, n.replace('Nmc', '') + ' night'))
-        if os.path.exists(os.path.join(SRC, n + '_nightLamps.png')):
-            ol, _ = building(n, 'nightLamps', SRC); nights.append((night_of(day, ol), p, n.replace('Nmc', '') + ' shut'))
     row(nights).save(os.path.join(OUT, 'sheet_night_1x.png'))
 
     hc, hcp = building('NmcCommunityHall', 'cutaway', NMC); fc, fcp = building('NmcFishPlant', 'cutaway', NMC)
