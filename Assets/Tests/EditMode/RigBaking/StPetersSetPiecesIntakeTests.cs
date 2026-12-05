@@ -26,8 +26,10 @@ namespace HiddenHarbours.Tests.RigBaking
         internal const string Kit = "docs/art/rigs/st-peters-set-pieces-kit/";
         internal const string TodayPath = "Assets/_Project/Art/Sprites/StPeters/SetPieces/stPetersSetPieces.today.json";
         // Re-pinned on purpose 2026-12-05: only the lib/coastalPass.js source hash moved (the light pass learned
-        // flat steps for rigs that ask; the set pieces do not ask and bake the same pixels).
-        const string TodaySha256Lf = "4a5d117f3bf3ff1e36071d0949ec3736baa5492c852c90e2c0893320fbd762cf";
+        // flat steps for rigs that ask; the set pieces do not ask and bake the same pixels). Again 2026-12-05: the
+        // stPetersSetPieces.js source hash moved (flat brick, rib and board patterns, the frame despeckle and the
+        // ask for flat light); the sheets were re-baked pictures only, and the same pin moved in Delivered below.
+        const string TodaySha256Lf = "97770820166e10629b137e8b2da9f111ae687e4d23bdf3f5121b7c383abe3bec";
 
         /// <summary>The pieces, rig key to Def id, in the kit's KEYS order: the delivered eight, then the trolley
         /// line's loading stage and hand winch, added to the kit with the line's bedding (2026-11-25), then the net shed's
@@ -72,7 +74,7 @@ namespace HiddenHarbours.Tests.RigBaking
             ("harness.html", "a68769a55b2c4e6d8b372c44fc11257c391ae3184596a512ce28abcf9a240b90"),
             ("lib/coastalPass.js", "bc6066038cfe002900f2a813dee4592a3ade32f8a13c5eeeb0f27132b53584da"),
             ("lib/weatherSky.js", "38300697d5fe685b4800b2a5252aa3c9f0fbcb08bad40e80f6ce3aee1e9c7062"),
-            ("stPetersSetPieces.js", "e32c70461cecd62a61ae021ae2308bdf9579730e3d1dcf6bcf9d771135400c8f"),
+            ("stPetersSetPieces.js", "ca9fb65002309ce3f14efb59aac441edb856ceba3c6893a96d050709ad4a6a3d"),
         };
 
         // ---- helpers the set-piece tests share ------------------------------------------------------------

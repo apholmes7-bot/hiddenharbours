@@ -154,6 +154,41 @@ namespace HiddenHarbours.Tests.RigBaking
                 Assert.That(flat[i] > 0, Is.EqualTo(before[i] > 0), $"{preset} dir {dir}: flat tones never move the silhouette");
         }
 
+        /// <summary>The St Peters set pieces (boiler stack, trolley stage, net shed landing and the rest): brick, rib and
+        /// board patterns land as shapes of at least <c>FLAT_TEX.speck</c> px, the light is flat (no pixel unlike all
+        /// eight neighbours), and the silhouette is the <c>{flat:false}</c> arm's, which still speckles.</summary>
+        [TestCase("boilerStack", "{decay:'derelict',stackH:14}", 1, true)]
+        [TestCase("boilerStack", "{decay:'derelict',stackH:14}", 5, true)]
+        [TestCase("shedLanding", "{}", 0, false)]
+        [TestCase("trolleyStage", "{}", 3, false)]
+        public void StPetersSetPieces_DrawFlatByDefault_AndKeepTheOldPictureAsTheAB(string piece, string opts, int dir, bool textured)
+        {
+            using IRigScriptHost host = RigScriptHostFactory.Create();
+            StPetersSetPieceKit.Install(host);
+            string old = $"Object.assign({{}},{opts},{{flat:false}})";
+            Assert.That(host.EvaluateNumber("StPetersSetPieces.FLAT_TEX.speck"), Is.GreaterThanOrEqualTo(4), "a speck is anything under four pixels");
+            if (textured)
+            {
+                Assert.That(host.EvaluateNumber(SetPiecePatches(piece, dir, opts)), Is.EqualTo(0),
+                    $"{piece} dir {dir}: a texture patch under FLAT_TEX.speck px survives projection");
+                Assert.That(host.EvaluateNumber(SetPiecePatches(piece, dir, old)), Is.GreaterThan(100),
+                    $"{piece} dir {dir}: the A/B arm still draws its fine joints");
+            }
+            int w = (int)host.EvaluateNumber($"(globalThis.__sp=StPetersSetPieces.render('{piece}',{dir},{opts})).w");
+            int h = (int)host.EvaluateNumber("__sp.h");
+            byte[] flat = host.EvaluateBytes("__sp.rgba");
+            Assert.That((int)host.EvaluateNumber($"(globalThis.__so=StPetersSetPieces.render('{piece}',{dir},{old})).w"), Is.EqualTo(w), "the cell never changes size");
+            byte[] before = host.EvaluateBytes("__so.rgba");
+            Assert.That(before.Length, Is.EqualTo(flat.Length), "the cell never changes size");
+            Assert.That(Isolated(flat, w, h), Is.EqualTo(0), $"{piece} dir {dir}: no pixel unlike all eight of its neighbours");
+            Assert.That(Isolated(before, w, h), Is.GreaterThan(50), $"{piece} dir {dir}: the A/B arm still speckles");
+            for (int i = 3; i < flat.Length; i += 4)
+                Assert.That(flat[i] > 0, Is.EqualTo(before[i] > 0), $"{piece} dir {dir}: flat tones never move the silhouette");
+        }
+
+        static string SetPiecePatches(string piece, int dir, string opts) =>
+            SmallPatches(dir, opts, "StPetersSetPieces").Replace("StPetersSetPieces.frame(" + dir + ",", "StPetersSetPieces.frame('" + piece + "'," + dir + ",");
+
         /// <summary>Eight-connected patches of one colour under <paramref name="minShape"/> px with no transparent
         /// pixel beside them (the silhouette's own pixels are counted only when the whole patch is inside).</summary>
         static int SmallLitPatches(byte[] rgba, int w, int h, int minShape)
