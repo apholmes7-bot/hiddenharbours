@@ -100,7 +100,7 @@ namespace HiddenHarbours.Tests.RigBaking
         [TestCase("stock", "0.5", TestName = "sabotage_the_shelf_stock")]
         [TestCase("weather", "0.9", TestName = "sabotage_the_grime")]
         [TestCase("seed", "99", TestName = "sabotage_the_dressing_seed")]
-        [TestCase("size", "0.9", TestName = "sabotage_the_trade_size")]
+        [TestCase("night", "true", TestName = "sabotage_the_night_light")]
         public void Perturbing_a_solved_parameter_turns_the_oracle_red(string key, string value)
         {
             var e = Contract().Find(TheCounter.Key);
@@ -152,7 +152,25 @@ namespace HiddenHarbours.Tests.RigBaking
                 Is.False,
                 "the POSITIVE CONTROL: without it, 'counterTone red is a no-op' is indistinguishable " +
                 "from 'counterTone does nothing at all'.");
+
+            // The trade size only ever seeded the grime speckle on a standalone fixture, and the flat
+            // tones (the 12-05 ruling) turn the speckle off, so in the live look it is a no-op too. It
+            // was a sabotage case before the ruling; it is pinned here instead, with the old arm
+            // ({flat:false}) as its positive control, rather than dropped.
+            string bigger = Replace(e.optionsJs, "size", "0.9");
+            Assert.That(host.EvaluateBool(
+                    $"__sameBytes({RenderJs(e, e.optionsJs, 0)},{RenderJs(e, bigger, 0)})"),
+                Is.True,
+                "size moves a standalone fixture's flat picture again, so it can go back to being a " +
+                "sabotage case above.");
+            Assert.That(host.EvaluateBool(
+                    $"__sameBytes({RenderJs(e, OldArm(e.optionsJs), 0)},{RenderJs(e, OldArm(bigger), 0)})"),
+                Is.False,
+                "the POSITIVE CONTROL: size seeds the old arm's grime, so the no-op above is the flat " +
+                "tones' doing and not a size that does nothing at all.");
         }
+
+        static string OldArm(string optionsJs) => optionsJs.TrimEnd('}') + ",flat:false}";
 
         // ---- the two silent fall-throughs ------------------------------------------------------------
 
