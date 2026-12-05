@@ -24,7 +24,7 @@ every row of the record: its sprite (or the lodge it is drawn on, or the art it 
 
 ## Bake, check, sheets
 
-    node docs/art/rigs/cmb-resort-kit/bake.cjs              (about twenty seconds)
+    node docs/art/rigs/cmb-resort-kit/bake.cjs              (about half a minute)
     node docs/art/rigs/cmb-resort-kit/checks/check-kit.cjs
     node docs/art/rigs/cmb-resort-kit/contact-sheet.cjs
 
@@ -89,9 +89,18 @@ and the apron's (+3.40) at the foot, less the row's own height (5.01).
 - One texel size: 32 px a metre, point filter, no mipmaps, uncompressed, no half-transparent pixel.
 - No scattered single pixel (the owner's rule 1 of 2026-12-05): a dot takes its neighbours' colour (`cmb-marina-kit/lib/despeckle.cjs`).
 - Buildings square to the grid; a box-like prop shows its top and near side.
+- Roofs in flat courses: a level line every 6 px (`COURSE_PX`) along each slope's eave, no shingle pattern. A slope whose eave
+  runs up the picture (the cross gable's, the dormers', cottage b's gable-front roof) stands plain, in one flat tone, because its courses
+  would run up and down against the level ones. The two slopes of a gable meet in a clean line, with no ridge cap.
+- Flat steps only. The sky's share of the light is one value a face (`flatSky` in the bake), so a dormer or a gable throws no fan of
+  soft steps onto the roof beside it; only the sun's hard shadows and the steps between faces stay. On a roof face, a short dash or
+  speck the sun's map leaves takes its neighbours' tone (`cleanDashes`: `dashPass`, `speckPass`).
 - The sun's shadow map is asked for at 64 texels a metre (`SUN_RES`). The lighting pass's default (24) is coarser than the pixel
-  and left rows of short dashes along the lodge's eaves and verandah roof. Only this bake asks for the finer map; the marina's
-  and Nine Mile Creek's bakes keep the default.
+  and left rows of short dashes along the lodge's eaves and verandah roof. Only this bake and the marina's shore bake ask for the finer
+  map; Nine Mile Creek's bakes keep the default. The shared lighting pass is not changed: the bake wraps its calls in its own `load()`.
+- Walls stop a hand (`HEAD`, 0.1 m) under the roof, so no wall head pokes through a slope. The lodge's front wall and the cross
+  gable's end are two walls, each with a plain outline. There is no frieze board under the lodge's eave: the overhang hides the wall's
+  top 0.64 m from the camera, and the board threw a row of specks onto the lowest courses.
 - The night picture (`_glow`) carries the window and door glass only, warm in three flat steps. Lamps and the boards under
   their goosenecks are not painted into it; the game lights them from the sidecars.
 - House windows: one-over-one sashes with one meeting rail, no cross frame; the dining room's picture windows are one pane.

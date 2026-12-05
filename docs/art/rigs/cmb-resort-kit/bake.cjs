@@ -16,7 +16,10 @@
    Rows that draw the same picture share one sprite. The name board, the DINING ROOM board and the dining front are drawn on the lodge:
    their rows point at the lodge's sprite. Rows another picture covers (the benches, the flagpole) are listed, not baked.
    The sun's shadow map is asked for at 64 texels a metre (SUN_RES): the pass's default (24) is coarser than the pixel and leaves rows of
-   short dashes on the lodge's long roofs. The shared pass is not changed.
+   short dashes on the lodge's long roofs. Flat steps only (the owner's word of 2026-12-05): the sky's share of the light is one value
+   a face (flatSky), so a dormer throws no fan of soft steps onto the roof beside it, and on a roof face the short dashes and specks the
+   sun's map still leaves take their neighbours' tone (cleanDashes). Both are done on the frame the pass hands back, through this bake's
+   load(); the shared pass is not changed.
    A .meta is written once (fresh GUID) and on a re-bake only its rects and pivots change. The default outDir is
    Assets/_Project/Art/Sprites/Cumberland/Resort; with another outDir no meta, sidecar or pin is written. */
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
@@ -51,8 +54,57 @@ const ON_HOST = { 'prop.cmb_lodge_name_board': ['structure.cmb_resort_lodge', 'b
 /* the boardwalk's generic modules: the type, its facings (a straight is the same turned half round) */
 const MODULES = [{ type: 'straight', dirs: [4, 3, 2, 1] }, { type: 'bend', dirs: [0, 1, 2, 3, 4, 5, 6, 7] }, { type: 'steps', dirs: [0, 1, 2, 3, 4, 5, 6, 7] }, { type: 'end', dirs: [0, 1, 2, 3, 4, 5, 6, 7] }];
 
+/* the sky's share of the light, one flat value a face (the owner's word of 2026-12-05: flat steps only). The pass weighs nine sky
+   directions at every pixel, and where a dormer or a gable hides some of them from the roof beside it, the roof takes a fan of soft steps.
+   Each face takes the median of its own pixels instead: the steps between faces and the sun's hard shadows stay, the fans go. Done on the
+   frame the pass hands back, in this kit's load; the shared pass is not changed */
+function flatSky(fr) { const gb = fr.gb, sv = fr.sv, N = fr.W * fr.H, hist = new Map(), mid = new Map();
+  for (let i = 0; i < N; i++) if (gb.a[i]) { let h = hist.get(gb.fid[i]); if (!h) hist.set(gb.fid[i], h = new Uint32Array(256)); h[sv[i]]++; }
+  for (const [f, h] of hist) { let tot = 0, acc = 0, k = 0; for (const c of h) tot += c; for (; k < 255; k++) { acc += h[k]; if (acc * 2 >= tot) break; } mid.set(f, k); }
+  for (let i = 0; i < N; i++) if (gb.a[i]) sv[i] = mid.get(gb.fid[i]); return fr; }
 function load() { const ctx = vm.createContext({ console }); for (const f of SCRIPTS) vm.runInContext(fs.readFileSync(path.join(RIGS, f), 'utf8'), ctx, { filename: f });
-  const L = ctx.CoastalPass.light, model = L.model; L.model = (faces, M, o) => model(faces, M, Object.assign({}, o, { sunRes: SUN_RES })); return ctx; }
+  const L = ctx.CoastalPass.light, model = L.model, frame = L.frame; L.model = (faces, M, o) => model(faces, M, Object.assign({}, o, { sunRes: SUN_RES }));
+  L.frame = (mdl, C, W, H, o) => { const fr = frame(mdl, C, W, H, o); (ctx.frames = ctx.frames || []).push(fr); return fr.sv ? flatSky(fr) : fr; }; return ctx; }
+/* short dashes on a roof: where a shadow's edge runs along a row of pixels, the sun's map (finer than the pixel, still a grid) puts some
+   pixels of that row in the shadow and leaves their neighbours out: a row of short dashes, loose or hanging off a line (the ridge, a
+   course line, the shadow's own edge). On a roof face, a run of up to DASH pixels one pixel tall, its ends in one other tone of its own
+   face, takes that tone when the row below and the row above are both that tone, or one of them is and the other is a line of the run's
+   own tone running on past both its ends (a bump on a horizontal line; the end of an upright line is not one). A course line is a long
+   run and stays; a gap of as many pixels in such a line closes. The dot clean-up (finish) does the single pixels. Done on the frame, where
+   each pixel's face is known */
+const DASH = 3;
+function cleanDashes(d, fr) { let n = 0, k = 0; for (; k < 4; k++) { const m = dashPass(d, fr) + speckPass(d, fr); n += m; if (!m) break; } return n; }   // until nothing changes: a dash over a dash goes in the second pass
+/* and the specks the dash rule cannot see, on a roof face: a run one pixel tall of up to GAP pixels, the same tone on its row two pixels
+   past both its ends, takes that tone (a gap in a course line, a dash beside one); and a patch of one tone of up to SPECK pixels, no more
+   than three wide and two tall (a dot two pixels high), takes the tone most of the face's pixels around it have, when one tone has most */
+const SPECK = 4, GAP = 6;
+function speckPass(d, fr) { if (!fr || fr.W !== d.w || fr.H !== d.h) return 0; const { gb, mdl } = fr, W = d.w, N = W * d.h, px = d.day, seen = new Uint8Array(N); let n = 0;
+  const roof = (i) => gb.a[i] && /^roof/.test(mdl.TAGS[gb.tg[i]]), key = (i) => px[i * 4] << 16 | px[i * 4 + 1] << 8 | px[i * 4 + 2];
+  const near = (i) => { const x = i % W; return [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i >= W ? i - W : -1, i + W < N ? i + W : -1]; };
+  const paint = (comp, k) => { for (const i of comp) { px[i * 4] = k >> 16 & 255; px[i * 4 + 1] = k >> 8 & 255; px[i * 4 + 2] = k & 255; n++; } };
+  for (let i0 = 0; i0 < N; i0++) { if (seen[i0] || !roof(i0)) continue; const f = gb.fid[i0], c = key(i0), comp = [i0], st = [i0]; seen[i0] = 1;
+    while (st.length) for (const j of near(st.pop())) if (j >= 0 && !seen[j] && gb.a[j] && gb.fid[j] === f && key(j) === c) { seen[j] = 1; comp.push(j); st.push(j); }
+    if (comp.length > GAP) continue; const xs = comp.map(i => i % W), ys = comp.map(i => (i / W) | 0), xa = Math.min(...xs), xb = Math.max(...xs), ya = Math.min(...ys), yb = Math.max(...ys);
+    if (ya === yb) { const r = ya * W, at = (x) => x >= 0 && x < W && gb.a[r + x] && gb.fid[r + x] === f ? key(r + x) : -1, L = at(xa - 1);
+      if (L >= 0 && L === at(xb + 1) && L === at(xa - 2) && L === at(xb + 2)) { paint(comp, L); continue; } }
+    if (comp.length > SPECK || xb - xa > 2 || yb - ya > 1) continue;
+    const votes = new Map(), inC = new Set(comp); let tot = 0;
+    for (const i of comp) for (const j of near(i)) if (j >= 0 && !inC.has(j) && gb.a[j] && gb.fid[j] === f) { const k = key(j); votes.set(k, (votes.get(k) || 0) + 1); tot++; }
+    const ranked = [...votes].sort((a, b) => b[1] - a[1]);
+    if (ranked.length && ranked[0][1] * 2 > tot && (ranked.length < 2 || ranked[1][1] < ranked[0][1])) paint(comp, ranked[0][0]); }
+  return n; }
+function dashPass(d, fr) { if (!fr || fr.W !== d.w || fr.H !== d.h) return 0; const { gb, mdl } = fr, W = d.w, H = d.h, src = Uint8Array.from(d.day), px = d.day; let n = 0;
+  const roof = (i) => gb.a[i] && /^roof/.test(mdl.TAGS[gb.tg[i]]), same = (i, j) => src[i * 4] === src[j * 4] && src[i * 4 + 1] === src[j * 4 + 1] && src[i * 4 + 2] === src[j * 4 + 2] && src[i * 4 + 3] === src[j * 4 + 3];
+  for (let y = 2; y < H - 2; y++) for (let x = 3; x < W - 3;) { const i = y * W + x; if (!roof(i)) { x++; continue; } let e = x; while (e + 1 < W - 3 && roof(i + e + 1 - x) && gb.fid[i + e + 1 - x] === gb.fid[i] && same(i + e + 1 - x, i)) e++;
+    const len = e - x + 1, f = gb.fid[i], ref = i - 1, tone = (j) => gb.a[j] && gb.fid[j] === f && same(j, ref) && !same(j, i), mine = (j) => gb.a[j] && same(j, i);
+    const row = (o, test) => { for (let k = 0; k < len; k++) if (!test(i + o + k)) return false; return true; }, line = (o) => row(o, mine) && mine(i + o - 1) && mine(i + o - 2) && mine(i + o + len) && mine(i + o + len + 1);
+    if (len <= DASH && tone(i - 1) && tone(i + len)) { const up = row(-W, tone), dn = row(W, tone);
+      if ((up && dn) || (dn && line(-W)) || (up && line(W))) for (let k = 0; k < len; k++) { const j = (i + k) * 4; px[j] = src[ref * 4]; px[j + 1] = src[ref * 4 + 1]; px[j + 2] = src[ref * 4 + 2]; n++; } }
+    // and a gap of up to DASH pixels in a horizontal line of one tone, the run's own tone above and below it: the line runs on through it
+    if (len <= DASH && gb.a[i - 1] && gb.a[i + len] && gb.fid[i - 1] === f && gb.fid[i + len] === f && same(i - 1, i + len) && !same(i - 1, i) && same(i - 2, i - 1) && same(i + len + 1, i - 1)
+      && row(-W, mine) && row(W, mine)) for (let k = 0; k < len; k++) { const j = (i + k) * 4; px[j] = src[(i - 1) * 4]; px[j + 1] = src[(i - 1) * 4 + 1]; px[j + 2] = src[(i - 1) * 4 + 2]; n++; }
+    x = e + 1; }
+  return n; }
 
 /* ---- the boardwalk's lengths: each row runs joint to joint, a joint halfway between two rows' points, the first from its row's start and
    the last to its row's end (the plan's path.cmb_beach_walk, (193, -62) to (126, -126)); each end cut on the bisector with its
@@ -94,7 +146,7 @@ function extras(ctx, sp) { const NS = ctx.NmcStores, C = { s: NS.resolve(sp.kind
 function padToPivot(f) { const l = Math.max(0, -Math.floor(f.px)), t = Math.max(0, -Math.floor(f.py)), r = Math.max(0, Math.ceil(f.px) - f.w + 1), b = Math.max(0, Math.ceil(f.py) - f.h + 1);
   if (!l && !t && !r && !b) return f; const w = f.w + l + r, h = f.h + t + b, grow = (src) => { if (!src) return null; const o = new Uint8Array(w * h * 4); for (let y = 0; y < f.h; y++) o.set(src.subarray(y * f.w * 4, (y + 1) * f.w * 4), ((y + t) * w + l) * 4); return o; };
   return Object.assign({}, f, { w, h, px: f.px + l, py: f.py + t, day: grow(f.day), night: grow(f.night) }); }
-function picture(ctx, sp) { const d = MB.draw(ctx, sp), f = padToPivot(MB.finish(d)), x = extras(ctx, sp); return { d, f, boards: x.boards, fronts: x.fronts }; }
+function picture(ctx, sp) { ctx.frames = []; const d = MB.draw(ctx, sp), dashes = cleanDashes(d, ctx.frames.find(fr => fr.W === d.w && fr.H === d.h)), f = padToPivot(MB.finish(d)), x = extras(ctx, sp); f.dashes = dashes; return { d, f, boards: x.boards, fronts: x.fronts }; }
 
 /* how a walker meets the piece: buildings on their walls' outline (the lodge's verandah rail open at its steps, the third cottage's deck
    rail open at its steps), furniture on its foot; the walks and steps are decks, walked on, and block nothing */
@@ -175,7 +227,7 @@ function bake(outDir, opts) { opts = opts || {}; const real = !!opts.real, ctx =
   const today = { schema: 'hidden-harbours/cmb-resort-today@1',
     note: 'The new pieces of keyscene.cmb_resort as baked: one sprite per distinct picture, each row pointing at its sprite (an umbrella at one a state); the lodge’s boards and the dining front at the lodge. Written by bake.cjs; do not edit by hand.',
     kit: { folder: 'docs/art/rigs/cmb-resort-kit', scripts: SCRIPTS.map(f => ({ path: f, sha256Lf: sha(lf(path.join(RIGS, f))) })), revisions: { NmcStores: ctx.NmcStores.revision, CmbMarinaPieces: ctx.CmbMarinaPieces.revision, CmbResortPieces: ctx.CmbResortPieces.revision } },
-    bake: { sky: MB.BAKE_SKY, lit: 0, outline: false, edgeStep: MB.EDGE_STEP, sunRes: SUN_RES, ppu: PPU, facing: 'each row’s own Dir', night: '_glow', importSizeCap: 4096 },
+    bake: { sky: MB.BAKE_SKY, lit: 0, outline: false, edgeStep: MB.EDGE_STEP, sunRes: SUN_RES, skyShare: 'one flat value a face (flatSky)', ppu: PPU, facing: 'each row’s own Dir', night: '_glow', importSizeCap: 4096 },
     scene: { id: SCENE, file: RECORD, sha256Lf: P.scene.sha256Lf, placed: P.scene.rec.placed, rows: P.scene.rec.rows.length },
     sprites: P.sprites.map(sp => ({ name: sp.name, piece: sp.piece, kind: sp.kind, dir: sp.dir, file: sp.name + '.png', w: sp.f.w, h: sp.f.h, pivotPx: [sp.f.px, sp.f.py], glow: sp.f.night ? sp.name + '_glow.png' : null, sidecar: 'gameplay/' + sp.name + '.gameplay.json', rows: sp.ids.length, opaque: sp.f.opaque })),
     rows: P.rows.map(({ row, sps }) => { const day = sps.day || sps.open; return Object.assign({ id: row.id, sprite: day.name }, sps.open ? { byState: { open: sps.open.name, closed: sps.closed.name }, stateNote: String(row.options['cmb.states'] || '') } : {},
@@ -195,4 +247,4 @@ function bake(outDir, opts) { opts = opts || {}; const real = !!opts.real, ctx =
   return today; }
 
 if (require.main === module) { const arg = process.argv[2]; bake(path.resolve(arg || path.join(ROOT, ART)), { real: !arg }); }
-module.exports = { ART, SCENE, RECORD, SCRIPTS, SUN_RES, STEPS, PIECES, ON_HOST, MODULES, load, plan, walkPlan, frameOf, picture, drawAll, drawModules, colliders, decks, sidecar, bake };
+module.exports = { ART, SCENE, RECORD, SCRIPTS, SUN_RES, STEPS, PIECES, ON_HOST, MODULES, load, plan, walkPlan, frameOf, flatSky, cleanDashes, picture, drawAll, drawModules, colliders, decks, sidecar, bake };
