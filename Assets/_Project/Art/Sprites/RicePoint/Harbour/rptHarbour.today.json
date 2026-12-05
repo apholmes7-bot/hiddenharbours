@@ -544,7 +544,7 @@
    "sidecar": "gameplay/RptHarbour_iceHouse.gameplay.json",
    "rows": 1,
    "places": 1,
-   "opaque": 75349
+   "opaque": 75446
   },
   {
    "name": "RptHarbour_iceChute",
@@ -612,7 +612,7 @@
    "sidecar": "gameplay/RptHarbour_weighShed.gameplay.json",
    "rows": 1,
    "places": 1,
-   "opaque": 23723
+   "opaque": 23767
   },
   {
    "name": "RptHarbour_wireReel",
@@ -2704,7 +2704,7 @@
   "RptHarbour_derrick.png": {
    "w": 314,
    "h": 191,
-   "sha256": "62d8cb9692b93c66b632588a540999ee7ddd852a433e1384a197d1d8a3d1a79f"
+   "sha256": "92240b203ae248d089a80e178b62b46b2eb8cbf521b7bbba411b31ff446bf089"
   },
   "RptHarbour_gearStore.png": {
    "w": 210,
@@ -2719,7 +2719,7 @@
   "RptHarbour_iceHouse.png": {
    "w": 246,
    "h": 352,
-   "sha256": "6ec08c8deaaf0ed60a6f04ea2519b2e93535d1bb81c8405492f778295fc8bd6f"
+   "sha256": "7632413dce5b2791ad367f2716c67cee624c6ce4621b1d10d74c2ceb5065cf5b"
   },
   "RptHarbour_iceHouse_night.png": {
    "w": 246,
@@ -2754,7 +2754,7 @@
   "RptHarbour_weighShed.png": {
    "w": 137,
    "h": 187,
-   "sha256": "81b5f097e8edda9b81cdfca522c3c59a74b5ae6f32ed3c6b4625b649e9b5d7d7"
+   "sha256": "6fa85904c0a36dcc0cea452b226789c6faee6b98f01b0d8a78fe06378b241dba"
   },
   "RptHarbour_weighShed_night.png": {
    "w": 137,

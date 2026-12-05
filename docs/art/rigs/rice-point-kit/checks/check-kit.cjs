@@ -50,6 +50,13 @@ for (const { sp, d, f } of done) { const file = path.join(ART, sp.name + '.png')
     for (let s0 = 0; s0 < f.w * f.h; s0++) { if (P2[s0 * 4 + 3] !== 255 || lab[s0] >= 0) continue; const part = [s0]; lab[s0] = s0;
       for (let k = 0; k < part.length; k++) { const i = part[k], x = i % f.w, y = i / f.w | 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= f.w || Y >= f.h) continue; const j = Y * f.w + X; if (lab[j] < 0 && P2[j * 4 + 3] === 255 && col(j) === col(s0)) { lab[j] = s0; part.push(j); } } }
       if (part.length < BK.MIN_SHAPE && !part.every(i => sign.has(i))) dots.push(sp.name + nm + ' ' + (s0 % f.w) + ',' + (s0 / f.w | 0) + ' (' + part.length + ' px)'); } }
+  // no pinholes or slits: a transparent patch inside the drawing (the picture's edge does not reach it), under MIN_SHAPE pixels or
+  // one pixel wide all along, shows the ground through as a dot or a line
+  { const W = img.w, Hh = img.h, op = (x, y) => x >= 0 && y >= 0 && x < W && y < Hh && px[(y * W + x) * 4 + 3] === 255, seen = new Uint8Array(W * Hh), N4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    const flood = (start) => { const l = start.slice(); for (const s of l) seen[s] = 1; for (let k = 0; k < l.length; k++) { const x = l[k] % W, y = l[k] / W | 0; for (const [dx, dy] of N4) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= W || Y >= Hh) continue; const j = Y * W + X; if (!seen[j] && !op(X, Y)) { seen[j] = 1; l.push(j); } } } return l; };
+    const edge = []; for (let x = 0; x < W; x++) for (const y of [0, Hh - 1]) if (!op(x, y) && !seen[y * W + x]) edge.push(y * W + x); for (let y = 0; y < Hh; y++) for (const x of [0, W - 1]) if (!op(x, y) && !seen[y * W + x]) edge.push(y * W + x); flood([...new Set(edge)]);
+    for (let s = 0; s < W * Hh; s++) { if (seen[s] || op(s % W, s / W | 0)) continue; const c = flood([s]);
+      if (c.length < BK.MIN_SHAPE || c.every(i => { const x = i % W, y = i / W | 0; return (op(x - 1, y) && op(x + 1, y)) || (op(x, y - 1) && op(x, y + 1)); })) dots.push(sp.name + ' hole ' + (s % W) + ',' + (s / W | 0) + ' (' + c.length + ' px)'); } }
   // flat stepped tones: a material shows its ramp steps, so a picture's colours stay few
   const cols = new Set(); for (let i = 0; i < img.w * img.h; i++) if (px[i * 4 + 3]) cols.add(px[i * 4] << 16 | px[i * 4 + 1] << 8 | px[i * 4 + 2]); flatMax = Math.max(flatMax, cols.size);
   // the night overlay: the same size, only lit pixels, and for each window two or three warm steps
@@ -78,7 +85,7 @@ row(sideOk === done.length, 'sidecars', 'every sidecar is what the bake writes, 
 row(lightsOk === done.length, 'lights', 'every sidecar lists its model’s lamps, each with its kind (rounds 5 and 6) and a hex colour; every building with words has a lamp over them; every building and lit piece gives its era, and a rustic one only warm lamps (round 7)');
 row(keyPx === 0, 'no-keyline', keyPx + ' pixels in a retired outline colour');
 row(half === 0, 'hard-alpha', half + ' half-transparent pixels (every pixel is drawn or empty)');
-row(!dots.length, 'no-dots', dots.length + ' patches of one colour under ' + BK.MIN_SHAPE + ' pixels, day or night, outside the signs (look rule 1: no dots, texture in flat shapes)' + (dots.length ? ' (' + dots.slice(0, 12).join('; ') + (dots.length > 12 ? '; ...' : '') + ')' : ''));
+row(!dots.length, 'no-dots', dots.length + ' patches of one colour under ' + BK.MIN_SHAPE + ' pixels, day or night, outside the signs, and no pinhole or one-pixel slit of nothing inside a drawing (look rule 1: no dots, texture in flat shapes)' + (dots.length ? ' (' + dots.slice(0, 12).join('; ') + (dots.length > 12 ? '; ...' : '') + ')' : ''));
 row(checker === 0, 'no-dither', checker + ' touching checkerboard patches (a dithered fill); ' + lone.length + ' lone crossing' + (lone.length === 1 ? '' : 's') + (lone.length ? ' (' + lone.join('; ') + ')' : ''));
 row(flatMax <= 160, 'flat-tones', 'at most ' + flatMax + ' colours in one picture (flat ramp steps under one light, no gradients)');
 const ppu = done.every(q => q.sp.dir === 4) && today.bake.ppu === 32 && today.bake.outline === false;
