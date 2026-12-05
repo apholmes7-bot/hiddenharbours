@@ -1,6 +1,6 @@
 {
  "schema": "hidden-harbours/rpt-piece@1",
- "generatedBy": "rice-point-kit/bake.cjs, RptRoad 1.1 (Rice Point group D, 12-05: the wharf house boarded today, the bunkhouse at stage 2)",
+ "generatedBy": "rice-point-kit/bake.cjs, RptRoad 1.2 (Rice Point group D, 12-05: the wharf house boarded today, the bunkhouse at stage 2; house eras)",
  "key": "RptRoad_strandHouse",
  "piece": "strandHouse",
  "kit": "RptRoad (rice-point-kit)",
@@ -115,6 +115,7 @@
    286.246
   ]
  },
+ "era": "rustic",
  "sign": null,
  "options": {},
  "light": {

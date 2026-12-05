@@ -1,6 +1,6 @@
 {
  "schema": "hidden-harbours/rpt-piece@1",
- "generatedBy": "rice-point-kit/bake.cjs, RptLanding 1.0 (Rice Point group B, 12-05)",
+ "generatedBy": "rice-point-kit/bake.cjs, RptLanding 1.1 (Rice Point group B, 12-05: rustic era)",
  "key": "RptLanding_truckDock",
  "piece": "truckDock",
  "kit": "RptLanding (rice-point-kit)",

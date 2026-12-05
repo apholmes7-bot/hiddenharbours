@@ -18,11 +18,11 @@
    },
    {
     "path": "rice-point-kit/rptHarbour.js",
-    "sha256Lf": "66a3591d1700c53d6a75db2fb4117a6e119f1bc9021919d2462c633a74680595"
+    "sha256Lf": "fdca8260006d833fbcab987ea0b42723084e63f28e3c90b86d937ad6addbdd8d"
    },
    {
     "path": "rice-point-kit/rptRoad.js",
-    "sha256Lf": "54f519a06ea7e0c2dece67608575d9bf54771841bcd41d9e5be24374fe26db98"
+    "sha256Lf": "8f4d17d432f34f3d77a7b9bc26012a9b8739d13e0b630ce345a83222d438994a"
    }
   ],
   "recordReader": {
@@ -31,8 +31,8 @@
   },
   "revisions": {
    "NmcStores": "1.1 (10-06: the side docks)",
-   "RptHarbour": "1.2 (Rice Point group A, 12-05: lamp kinds)",
-   "RptRoad": "1.1 (Rice Point group D, 12-05: the wharf house boarded today, the bunkhouse at stage 2)"
+   "RptHarbour": "1.3 (Rice Point group A, 12-05: lamp kinds, rustic era)",
+   "RptRoad": "1.2 (Rice Point group D, 12-05: the wharf house boarded today, the bunkhouse at stage 2; house eras)"
   }
  },
  "bake": {
@@ -429,11 +429,11 @@
   }
  },
  "sidecars": {
-  "RptRoad_strandHouse.gameplay.json": "e541b64881438141a9d92c91a76878fbac414a4f283b786321e733dc7bcf9410",
-  "RptRoad_coveHouse.gameplay.json": "1f6eb7b58f660c0a12b1e9fcd60d9364f534585444f9f95e8918ae64834c4b1e",
-  "RptRoad_brookHouse.gameplay.json": "c1bcca045bed182a9a82ddc1c0e8758d9726b3793b07db45cd608bbb654cfb70",
-  "RptRoad_marshCottage.gameplay.json": "bdf7305c9f00f752d0d04550f9eeb543c872cc9424d77a0758a86bc0895334c1",
-  "RptRoad_wharfHouse.gameplay.json": "29678227fcf574b555654066072de8a23311758b1a15590f7cf6ca0c0c410ee8",
-  "RptRoad_wharfHouse_bunkhouse.gameplay.json": "33df03ff4710c1866142e88642751ff70df4e53cda1aa4d7d606e82aa6d0e2ed"
+  "RptRoad_strandHouse.gameplay.json": "f0bd142d3bf03e34b384f79642c1c01fe4faa1d14acf37056a65011a2961989c",
+  "RptRoad_coveHouse.gameplay.json": "2490a0532d6230c72d2d287a452dff4ce1f9c3f49a0e3876ad3833278b1008a9",
+  "RptRoad_brookHouse.gameplay.json": "b7c133319ee456b94be3dee02ff37f5e7d8f99a5b538405c11ddca9cd57924f7",
+  "RptRoad_marshCottage.gameplay.json": "2d11cd17568bd3fdacf78494c0eaf2729aa41b25370bf5abe6c0d134f69be6f7",
+  "RptRoad_wharfHouse.gameplay.json": "e9f6680aa570a362c271dcb12c92311de8cddcbdbc48947404991a318600feb4",
+  "RptRoad_wharfHouse_bunkhouse.gameplay.json": "eb431335af86c56c1caa66f6691a92c14ff0c0900c21b3e1dee4da84f8a92be9"
  }
 }

@@ -69,7 +69,8 @@ for (const { sp, d, f } of done) { const file = path.join(ART, sp.name + '.png')
   // the sidecar: as the bake writes it, its pins agree, colliders closed, lights the model's lamps
   const sf = path.join(H.KIT, 'gameplay', sp.name + '.gameplay.json'), text = JSON.stringify(BK.sidecar(ctx, sp, d, f, P), null, 1) + '\n', sc = JSON.parse(text);
   if (fs.existsSync(sf) && fs.readFileSync(sf, 'utf8') === text && today.sidecars[sp.name + '.gameplay.json'] === H.sha(Buffer.from(text, 'utf8')) && sc.colliders.every(c => c.pts.length >= 3)) sideOk++; else fails.push(sp.name + ': sidecar');
-  if (sc.light.lights.length === d.lamps.length && (!sc.sign || sc.light.lights.length >= 1) && sc.light.lights.every(l => BK.LAMP_KINDS.includes(l.kind) && /^#[0-9a-f]{6}$/.test(l.colour))) lightsOk++; else fails.push(sp.name + ': lights'); }
+  if (sc.light.lights.length === d.lamps.length && (!sc.sign || sc.light.lights.length >= 1) && sc.light.lights.every(l => BK.LAMP_KINDS.includes(l.kind) && /^#[0-9a-f]{6}$/.test(l.colour))
+    && (!(sc.defType === 'BuildingDef' || sc.light.lights.length) || ['rustic', 'mid', 'contemporary'].includes(sc.era)) && (sc.era !== 'rustic' || sc.light.lights.every(l => l.kind === 'incandescent' || l.kind === 'high-pressure sodium' && l.onPole))) lightsOk++; else fails.push(sp.name + ': lights'); }
 row(same === done.length, 'pngs', same + '/' + done.length + ' pictures drawn again are byte for byte the committed PNGs, and the manifest’s sha256');
 row(nightOk === done.length, 'night', 'every lit piece has a night overlay the same size as its day picture, only lit pixels, and nothing else has one');
 row(!unlit.length, 'night-glass', 'the night pictures carry window glass and nothing else: no lamp, sign or light pool' + (unlit.length ? ' (not so: ' + unlit.join(', ') + ')' : ''));
@@ -82,7 +83,7 @@ const staged = done.filter(q => q.sp.stageOf);
 if (staged.length) row(staged.every(({ sp, f }) => { const t = sp.stageOf.f, a = JSON.parse(fs.readFileSync(path.join(H.KIT, 'gameplay', sp.stageOf.name + '.gameplay.json'), 'utf8')), b = JSON.parse(fs.readFileSync(path.join(H.KIT, 'gameplay', sp.name + '.gameplay.json'), 'utf8'));
   return f.w === t.w && f.h === t.h && f.px === t.px && f.py === t.py && !today.rows.some(r => r.sprite === sp.name) && a.stages && a.stages.later.some(s => s.sprite === sp.name + '.png') && b.stage && b.stage.today.sprite === sp.stageOf.name + '.png'; }),
   'stages', staged.map(q => q.sp.name).join(', ') + ': a later stage\u2019s picture, the same size and pivot as today\u2019s, placed by no row, each sidecar naming the other');
-row(lightsOk === done.length, 'lights', 'every sidecar lists its model’s lamps, each with its kind (rounds 5 and 6) and a hex colour; every building with words has a lamp over them');
+row(lightsOk === done.length, 'lights', 'every sidecar lists its model’s lamps, each with its kind (rounds 5 and 6) and a hex colour; every building with words has a lamp over them; every building and lit piece gives its era, and a rustic one only warm lamps (round 7)');
 row(keyPx === 0, 'no-keyline', keyPx + ' pixels in a retired outline colour');
 row(half === 0, 'hard-alpha', half + ' half-transparent pixels (every pixel is drawn or empty)');
 row(!dots.length, 'no-dots', dots.length + ' patches of one colour under ' + BK.MIN_SHAPE + ' pixels, day or night, outside the signs (look rule 1: no dots, texture in flat shapes)' + (dots.length ? ' (' + dots.slice(0, 12).join('; ') + (dots.length > 12 ? '; ...' : '') + ')' : ''));

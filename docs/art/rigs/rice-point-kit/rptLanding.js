@@ -54,8 +54,8 @@
   // ---- sizes, feet and walk outlines (metres about the ground point, square to the grid) ----------------------------------------
   const KINDS = {
     truckDock: { label: 'The truck dock', size: [6.9, 5.15, 1.35], foot: [-3, 3, -2.5, 2.5], colliders: [[-3, 3, -2.5, 2.5]], anchors: { load: [0, 2.5, 1.2] } },
-    timeClockShed: { label: 'The time clock booth', size: [1.8, 1.5, 2.6], foot: [-0.9, 0.9, -0.75, 0.75], building: true },
+    timeClockShed: { label: 'The time clock booth', size: [1.8, 1.5, 2.6], foot: [-0.9, 0.9, -0.75, 0.75], building: true, era: 'rustic' },   // white board and batten (round 7)
   };
   for (const k in KINDS) NS.KINDS[k] = { label: KINDS[k].label, foot: KINDS[k].foot || [0, 0, 0, 0] };
-  root.RptLanding = { revision: '1.0 (Rice Point group B, 12-05)', kinds: Object.keys(KINDS), KINDS, DK };
+  root.RptLanding = { revision: '1.1 (Rice Point group B, 12-05: rustic era)', kinds: Object.keys(KINDS), KINDS, DK };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
