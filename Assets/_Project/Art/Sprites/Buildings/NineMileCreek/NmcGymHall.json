@@ -2,7 +2,8 @@
  "schema": "nmc-building-art@1",
  "building": "NmcGymHall",
  "id": "structure.nmc_gym_hall",
- "kit": "nmc-trades-kit/nmcGym.js 1.0.0",
+ "kit": "nmc-trades-kit/nmcGym.js 1.1.0",
+ "lightPass": "nmc-trades-kit/tradeLight.js 1.0.0",
  "bakeSky": {
   "time": 14,
   "cloud": 0.1,

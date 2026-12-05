@@ -5,8 +5,8 @@
    Writes, per kit (dealer, industrial, gym):
      <kit>-1x.png   every sprite at 1x: the reference buildings, the kit's building (exterior, cutaway), every piece's whole sheet
      <kit>-4x.png   the same buildings and each piece's dir-3 cell (three-quarter; a one-cell piece its dir 4), 4x nearest-neighbour (one sprite pixel = 4 x 4 screen pixels)
-   and night-1x.png: the three buildings and the dealer's lamps rendered with o.lit 1 and a warm point at every listed light, a
-   preview of where the glow falls (the game's SceneLights and their shadows are NOT this; they need the editor).
+   No night sheet: the night picture is warm window glass only, made by the shared warm-glass pass, and every lamp is the
+   game's own SceneLight, listed with its position in each sidecar. Painting lamp glow here would show what does not ship.
    Node 18+, built-ins only. Labels in a 5 x 7 bitmap font. */
 const fs = require('fs'), path = require('path'), zlib = require('zlib');
 const B = require('./bake.cjs');
@@ -80,21 +80,11 @@ function kitTiles(kit, four) {
   return { bt, pt };
 }
 
-function night(outDir) {
-  const ctx = B.load(), NF = ctx.NmcFishPlant, sky = ctx.WeatherSky.at({ time: 22, cloud: 0.1, wind: 0.3 }), tiles = [];
-  for (const [key, label] of [['vehicleDealer', 'NmcVehicleDealer'], ['industrialShed', 'NmcIndustrialShed'], ['gymHall', 'NmcGymHall'], ['dealerPoleSign', 'dealer_pole_sign'], ['dealerLotLight', 'dealer_lot_light']]) {
-    const a = NF.anchors(key, 4, {}), lights = (a.lights || []).map(l => ({ p: l.at, c: '#ffc774', I: 0.7, r: 4 })), r = NF.render(key, 4, { sky, lit: 1, lights });
-    tiles.push({ img: trim({ w: r.w, h: r.h, rgba: r.rgba }), label: label + ' NIGHT (' + lights.length + ' LAMPS)' }); }
-  const c = layout(tiles, 1, 2000, 'NIGHT PREVIEW, NOT THE GAME LIGHTS: LAMP GLOW ONLY, NO LAMP SHADOWS'); fs.writeFileSync(path.join(outDir, 'night-1x.png'), B.png(c.w, c.h, c.rgba));
-  console.log('WROTE ' + path.relative(ROOT, path.join(outDir, 'night-1x.png')) + ' ' + c.w + 'x' + c.h);
-}
-
 if (require.main === module) {
   const outDir = path.resolve(process.argv[2] || path.join(ROOT, 'docs/art/proofs/nmc-trades')); fs.mkdirSync(outDir, { recursive: true });
   const R = refs(), names = { NmcVehicleDealer: 'dealer', NmcIndustrialYard: 'industrial', NmcGym: 'gym' };
   for (const kit of B.KITS) for (const sc of [1, 4]) {
     const { bt, pt } = kitTiles(kit, sc === 4), c = layout(R.concat(bt, pt), sc, sc === 1 ? 2600 : 7200, kit.global + ' ' + sc + 'X NEAREST, BESIDE NMC BUILDINGS FROM THE REPO');
     const f = path.join(outDir, names[kit.global] + '-' + sc + 'x.png'); fs.writeFileSync(f, B.png(c.w, c.h, c.rgba)); console.log('WROTE ' + path.relative(ROOT, f) + ' ' + c.w + 'x' + c.h); }
-  night(outDir);
 }
 module.exports = { readPng, trim, sub, layout };

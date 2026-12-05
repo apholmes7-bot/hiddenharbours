@@ -1,8 +1,9 @@
 {
  "schema": "hidden-harbours/nmc-trades-contract@1",
  "kit": "nmc-trades-kit/nmcGym.js",
- "kitVersion": "1.0.0",
- "partsVersion": "1.0.0",
+ "kitVersion": "1.1.0",
+ "partsVersion": "1.1.0",
+ "lightPassVersion": "1.0.0",
  "importSizeCap": 4096,
  "facings": 8,
  "pixelsPerMetre": 32,
@@ -1323,14 +1324,14 @@
      "rigDir": 0,
      "heading": -1,
      "cropX": 3,
-     "cropY": 3,
+     "cropY": 4,
      "pivotX": 50,
-     "pivotY": 53,
+     "pivotY": 54,
      "nativeW": 107,
-     "nativeH": 62,
+     "nativeH": 63,
      "nativePivotX": 53,
-     "nativePivotY": 56,
-     "opaque": 5200
+     "nativePivotY": 58,
+     "opaque": 5300
     },
     {
      "cell": 1,
@@ -1339,12 +1340,12 @@
      "cropX": 3,
      "cropY": 4,
      "pivotX": 37,
-     "pivotY": 75,
+     "pivotY": 76,
      "nativeW": 80,
-     "nativeH": 107,
+     "nativeH": 108,
      "nativePivotX": 40,
-     "nativePivotY": 79,
-     "opaque": 3732
+     "nativePivotY": 80,
+     "opaque": 3963
     },
     {
      "cell": 2,
@@ -1354,11 +1355,11 @@
      "cropY": 4,
      "pivotX": 3,
      "pivotY": 85,
-     "nativeW": 11,
+     "nativeW": 12,
      "nativeH": 125,
      "nativePivotX": 6,
      "nativePivotY": 89,
-     "opaque": 366
+     "opaque": 468
     },
     {
      "cell": 3,
@@ -1372,7 +1373,7 @@
      "nativeH": 107,
      "nativePivotX": 40,
      "nativePivotY": 81,
-     "opaque": 3729
+     "opaque": 3960
     },
     {
      "cell": 4,
@@ -1386,7 +1387,7 @@
      "nativeH": 63,
      "nativePivotX": 53,
      "nativePivotY": 59,
-     "opaque": 5100
+     "opaque": 5200
     },
     {
      "cell": 5,
@@ -1400,21 +1401,21 @@
      "nativeH": 107,
      "nativePivotX": 39,
      "nativePivotY": 81,
-     "opaque": 3729
+     "opaque": 3960
     },
     {
      "cell": 6,
      "rigDir": 2,
      "heading": -1,
-     "cropX": 3,
+     "cropX": 4,
      "cropY": 4,
      "pivotX": 1,
      "pivotY": 85,
-     "nativeW": 11,
+     "nativeW": 12,
      "nativeH": 125,
-     "nativePivotX": 4,
+     "nativePivotX": 5,
      "nativePivotY": 89,
-     "opaque": 366
+     "opaque": 468
     },
     {
      "cell": 7,
@@ -1423,12 +1424,12 @@
      "cropX": 3,
      "cropY": 4,
      "pivotX": 36,
-     "pivotY": 75,
+     "pivotY": 76,
      "nativeW": 80,
-     "nativeH": 107,
+     "nativeH": 108,
      "nativePivotX": 39,
-     "nativePivotY": 79,
-     "opaque": 3732
+     "nativePivotY": 80,
+     "opaque": 3963
     }
    ]
   },
@@ -1968,14 +1969,14 @@
      "rigDir": 0,
      "heading": -1,
      "cropX": 4,
-     "cropY": 3,
+     "cropY": 4,
      "pivotX": 13,
      "pivotY": 48,
      "nativeW": 34,
      "nativeH": 43,
      "nativePivotX": 17,
-     "nativePivotY": 51,
-     "opaque": 642
+     "nativePivotY": 52,
+     "opaque": 664
     },
     {
      "cell": 1,
@@ -1984,12 +1985,12 @@
      "cropX": 4,
      "cropY": 4,
      "pivotX": 11,
-     "pivotY": 53,
+     "pivotY": 54,
      "nativeW": 32,
-     "nativeH": 49,
+     "nativeH": 50,
      "nativePivotX": 15,
-     "nativePivotY": 57,
-     "opaque": 555
+     "nativePivotY": 58,
+     "opaque": 585
     },
     {
      "cell": 2,
@@ -2003,7 +2004,7 @@
      "nativeH": 55,
      "nativePivotX": 6,
      "nativePivotY": 60,
-     "opaque": 309
+     "opaque": 341
     },
     {
      "cell": 3,
@@ -2017,7 +2018,7 @@
      "nativeH": 57,
      "nativePivotX": 15,
      "nativePivotY": 59,
-     "opaque": 675
+     "opaque": 687
     },
     {
      "cell": 4,
@@ -2045,7 +2046,7 @@
      "nativeH": 57,
      "nativePivotX": 17,
      "nativePivotY": 59,
-     "opaque": 675
+     "opaque": 687
     },
     {
      "cell": 6,
@@ -2059,7 +2060,7 @@
      "nativeH": 55,
      "nativePivotX": 13,
      "nativePivotY": 60,
-     "opaque": 309
+     "opaque": 341
     },
     {
      "cell": 7,
@@ -2068,12 +2069,12 @@
      "cropX": 4,
      "cropY": 4,
      "pivotX": 13,
-     "pivotY": 53,
+     "pivotY": 54,
      "nativeW": 32,
-     "nativeH": 49,
+     "nativeH": 50,
      "nativePivotX": 17,
-     "nativePivotY": 57,
-     "opaque": 555
+     "nativePivotY": 58,
+     "opaque": 585
     }
    ]
   },

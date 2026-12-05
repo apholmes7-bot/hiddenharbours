@@ -1,8 +1,9 @@
 {
  "schema": "hidden-harbours/nmc-trades-contract@1",
  "kit": "nmc-trades-kit/nmcIndustrialYard.js",
- "kitVersion": "1.0.0",
- "partsVersion": "1.0.0",
+ "kitVersion": "1.1.0",
+ "partsVersion": "1.1.0",
+ "lightPassVersion": "1.0.0",
  "importSizeCap": 4096,
  "facings": 8,
  "pixelsPerMetre": 32,

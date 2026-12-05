@@ -2,7 +2,8 @@
  "schema": "nmc-building-art@1",
  "building": "NmcVehicleDealer",
  "id": "structure.nmc_vehicle_dealer",
- "kit": "nmc-trades-kit/nmcVehicleDealer.js 1.0.0",
+ "kit": "nmc-trades-kit/nmcVehicleDealer.js 1.1.0",
+ "lightPass": "nmc-trades-kit/tradeLight.js 1.0.0",
  "bakeSky": {
   "time": 14,
   "cloud": 0.1,

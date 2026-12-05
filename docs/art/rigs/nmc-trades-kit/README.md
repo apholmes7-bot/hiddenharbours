@@ -3,7 +3,7 @@
 Source art for three Nine Mile Creek places that had none: the car and truck dealer, the industrial vehicle seller and
 repair yard, and the gym. Everything is generated from the JS sources in this folder, drawn through the fish plant kit
 (`../nmc-fish-plant-kit/nmcFishPlant.js`) and the shared light pass (`../nmc-set-pieces-kit/lib/coastalPass.js`), as
-the community hall kit is. Nothing is painted by hand and nothing here is placed in a scene: the editor pass that
+the community hall kit is, with this kit's own pass over the light (`tradeLight.js`, below). Nothing is painted by hand and nothing here is placed in a scene: the editor pass that
 imports and places it is listed at the end.
 
 | File | What it is |
@@ -12,6 +12,7 @@ imports and places it is listed at the end.
 | `nmcVehicleDealer.js` | `structure.nmc_vehicle_dealer` (showroom and handover bay) and 7 props. |
 | `nmcIndustrialYard.js` | `structure.nmc_industrial_shed` (steel shed, service pit, lift bay, office) and 10 props, including the forklift, the tractor, and the loader tractor in two variants. |
 | `nmcGym.js` | `structure.nmc_gym_hall` (block hall, training floor, changing room, showers) and 17 equipment props. |
+| `tradeLight.js` | This kit's pass over the shared light: gooseneck lamps cast no baked shadow, finer shadow maps, and a flat-tone clean-up that leaves no lone pixels. |
 | `bake.cjs` | Writes the PNGs, their `.meta` files, the building sidecars, the kit contracts and `gameplay/*.gameplay.json`. |
 | `contact-sheet.cjs` | Reads the baked PNGs back and writes proof sheets to `docs/art/proofs/nmc-trades/`. |
 
@@ -30,20 +31,31 @@ GUID and sprite id in the existing metas; only rects and pivots change.
 
 - **No mixels.** Every sprite is rendered at its native size: 32 px per metre, one sprite pixel per screen pixel at
   PPU 32. Nothing is scaled. The 4x proofs are nearest-neighbour blow-ups of the shipped PNGs.
-- **Flat stepped tones, no smooth ramps, no dither.** Every surface picks one of six flat tones from its ramp. There is
-  no ordered dither and no keyline. The interior furniture set and the fuel storage kit both use dither and a keyline,
+- **Flat stepped tones, no smooth ramps, no dither, no dots.** Every surface picks one of six flat tones from its ramp.
+  There is no ordered dither and no keyline. The shared light pass breaks shadow and shading edges into single pixels
+  (its sun map is 24 cells a metre and its sky maps 12, against 32 pixels a metre); `tradeLight.js` renders with a sun
+  map of 96 and sky maps of 32, then, within each face, gives any patch under 4 pixels and any one-pixel tooth the tone
+  around it, and last gives any pixel that no neighbour shares a tone with the tone around it. Every texture line is a
+  whole pixel wide and repeats on a whole number of pixels at dir 4, so mortar and seams never break up. The pegboard
+  is plain: no field of holes. The fix lives in this kit because the shared file is pinned (copies must match the
+  village-return copy, sidecars carry its hash, and a C# test pins it); it is written to fold into the shared file as an
+  option once that re-pin is approved.
+- **No dark outlines or borders.** No keyline. Sign boards sit in a frame one tone below the board (`boardRim`) or a
+  light trim, never a dark border. The interior furniture set and the fuel storage kit both use dither and a keyline,
   so their lockers, mirror, shower and fuel tank were redrawn here instead of reused.
 - **Three-quarter top-down.** Camera at 40 degrees, as every Nine Mile Creek sheet.
-- **Same palette and pixel scale.** Same ramps, same sky (`WeatherSky.at({ time: 14, cloud: 0.1, wind: 0.3 })`), same
-  light pass and the same shadow and AO resolutions as the fish plant and community hall bakes. The proofs put the
-  repo's community hall and cold store beside each kit.
+- **Same palette and pixel scale.** Same ramps, same sky (`WeatherSky.at({ time: 14, cloud: 0.1, wind: 0.3 })`) and
+  the same light pass as the fish plant and community hall bakes, with finer shadow maps (above). The proofs put the
+  repo's community hall and cold store beside each kit; those two still show the shared pass's speckle.
 - **Signs sit on the building, lit by goosenecks.** The dealer's name board sits on the mansard under three goosenecks.
   The shed's wall sign sits over the bay doors under three. The gym's sign sits over the double door under two. The
   pole sign has two goosenecks on each face. Every sign board is blank and tagged `words.<id>`, so the game letters it.
-- **Lights cast shadows.** In the bake, sun shadows come from the light pass. In the game, every lamp is listed with
-  `castsShadows: true` and its height, so each becomes a `SceneLight` with `CastsShadows` on and casters carry
-  `SpriteShadow` (docs/design/lighting-and-daynight.md section 5.2). The bake cannot show lamp shadows: the night proof
-  shows where each lamp's glow falls, nothing more.
+- **Lights cast shadows.** In the bake, sun shadows come from the light pass; the gooseneck arms, shades and lenses
+  cast none, so no streak crosses a sign board. In the game, every lamp is listed with `castsShadows: true` and its
+  position and height, so each becomes a `SceneLight` with `CastsShadows` on and casters carry `SpriteShadow`
+  (docs/design/lighting-and-daynight.md section 5.2).
+- **Night.** Nothing is baked lit and there is no night proof: the night picture is warm window glass only, from the
+  shared warm-glass pass, and lamps, sign light and light pools are the game's SceneLights, never painted.
 
 ## Import list
 
@@ -143,20 +155,20 @@ yard and `nmc_lot_*` to the plaza lot, so this kit uses `nmc_vehicle_dealer`, `n
   each) and the gate on the road side. The fuel tank sits in its bund at a yard corner, with the tyre stack and the
   machines (forklift, tractor, loader tractor) parked in the yard. The lift and parts racks go inside the shed: the lift
   in bay B, where the cutaway marks it.
-- **Gym:** the equipment fits either room. The seven `gym_equipment` Defs' greybox squares on
+- **Gym** (decided: its own hall): `structure.nmc_gym_hall` is the gym. The equipment goes on its training floor and
+  the lockers and shower stalls in its changing room, as the cutaway lays out. The seven `gym_equipment` Defs' greybox squares on
   `NmcCommunityHall.prefab` each have a matching piece sized to the Def's footprint: `squat_rack`, `bench_press`,
   `pull_up_bar`, `grip_trainer`, `treadmill`, `rowing_machine`, `skipping_rope`. The wall pieces (mirror, lockers,
   shower stalls, pull-up bar, grip board, skipping rope) stand with their back (-y) to a wall.
 
-**Open question for the owner:** docs/world/nmc-gym.md puts the gym in the community hall's back room, and the hall's
-art and greybox already carry it there. `structure.nmc_gym_hall` is the other option, a hall of its own. Nothing was
-moved. Choose one before placing.
+docs/world/nmc-gym.md still says the community hall's back room, and the hall's greybox squares are still there; moving
+them and updating that doc is placement work for the editor pass.
 
 ## What the editor pass still has to do (not done here: no scene, prefab or C# was touched)
 
 1. Let Unity import the PNGs. Check the settings above and that each sheet slices into its cells.
 2. Build one SetPieceDef per id. `SetPieceDefBuilder` builds Defs only for kits it is told about (`NmcSetPieceKit.cs`);
-   this kit's contract (`hidden-harbours/nmc-trades-contract@1`) needs a kit entry like it, or the Defs are made by hand.
+   this kit's contract (`hidden-harbours/nmc-trades-contract@1`) gets a new kit entry like it, written locally.
 3. Build prefabs: SpriteRenderer, `YSortSprite`, `SpriteShadow` where the table says yes, `SceneLight`s at the listed
    lamps, colliders from the gameplay files, and the words boards lettered.
-4. Place the dealer and the industrial yard in the Nine Mile Creek region scene, and the gym wherever the owner chooses.
+4. Place the dealer, the industrial yard and the gym hall in the Nine Mile Creek region scene.
