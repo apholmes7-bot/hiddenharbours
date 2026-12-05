@@ -141,64 +141,64 @@ prop.cmb_bench_2	keyscene.cmb_marina_ashore	setPiece	A	reuse	CmbMarina (docs/art
 prop.cmb_flagpole	keyscene.cmb_marina_ashore	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	204	-118	3.4	ground	4	""		
 prop.cmb_bin_screen	keyscene.cmb_marina_ashore	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	204.5	-106	3.4	ground	4	""	MarinaGeo waste station (marinaRig.js)	
 prop.cmb_waste_oil_tank	keyscene.cmb_marina_ashore	setPiece	A	reuse	MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)	285	-107.5	3.4	ground	4	""	MarinaGeo waste station (marinaRig.js)	
-structure.cmb_resort_lodge	keyscene.cmb_resort	building	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	225	-58	6	ground	4	[64, 22]		
-structure.cmb_resort_dining_front	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	201	-69.3	6	mount	4	[16, 0.6, 4]		Q8
-prop.cmb_lodge_name_board	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	225	-69.4	10.2	mount	4	""		
-prop.cmb_dining_sign	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	201	-69.6	9.0	mount	4	""		
-structure.cmb_resort_cottage_1	keyscene.cmb_resort	building	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	298	-98	5.1	ground	4	[9, 7]		Q8
-structure.cmb_resort_cottage_2	keyscene.cmb_resort	building	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	318	-84	5.95	ground	4	[9, 7]		Q8
-structure.cmb_resort_cottage_3	keyscene.cmb_resort	building	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	300	-68	6	ground	4	[9, 7]		Q8
-structure.cmb_resort_cottage_4	keyscene.cmb_resort	building	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	326	-54	6	ground	4	[9, 7]		Q8
-prop.cmb_terrace_table_1	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	200	-76	6	ground	4	[2.2, 2.2, 0.8]		
-prop.cmb_terrace_umbrella_1	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	200	-76	6	ground	4	[2.6, 2.6, 2.5]		
-prop.cmb_terrace_table_2	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	210	-76	6	ground	4	[2.2, 2.2, 0.8]		
-prop.cmb_terrace_umbrella_2	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	210	-76	6	ground	4	[2.6, 2.6, 2.5]		
-prop.cmb_terrace_table_3	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	220	-76	6	ground	4	[2.2, 2.2, 0.8]		
-prop.cmb_terrace_umbrella_3	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	220	-76	6	ground	4	[2.6, 2.6, 2.5]		
-prop.cmb_terrace_table_4	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	230	-76	6	ground	4	[2.2, 2.2, 0.8]		
-prop.cmb_terrace_umbrella_4	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	230	-76	6	ground	4	[2.6, 2.6, 2.5]		
-prop.cmb_terrace_table_5	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	240	-76	6	ground	4	[2.2, 2.2, 0.8]		
-prop.cmb_terrace_umbrella_5	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	240	-76	6	ground	4	[2.6, 2.6, 2.5]		
-prop.cmb_terrace_table_6	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	250	-76	6	ground	4	[2.2, 2.2, 0.8]		
-prop.cmb_terrace_umbrella_6	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	250	-76	6	ground	4	[2.6, 2.6, 2.5]		
-prop.cmb_lounger_1	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	204	-80.5	6	ground	4	[0.7, 1.9, 0.5]		
-prop.cmb_lounger_2	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	214	-80.5	6	ground	4	[0.7, 1.9, 0.5]		
-prop.cmb_lounger_3	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	236	-80.5	6	ground	4	[0.7, 1.9, 0.5]		
-prop.cmb_lounger_4	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	246	-80.5	6	ground	4	[0.7, 1.9, 0.5]		
-prop.cmb_planter_1	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	196	-70.6	6	ground	4	[1.2, 0.6, 0.6]		
-prop.cmb_planter_2	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	210	-70.6	6	ground	4	[1.2, 0.6, 0.6]		
-prop.cmb_planter_3	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	240	-70.6	6	ground	4	[1.2, 0.6, 0.6]		
-prop.cmb_planter_4	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	254	-70.6	6	ground	4	[1.2, 0.6, 0.6]		
-prop.cmb_lawn_bench_1	keyscene.cmb_resort	setPiece	B	reuse	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	206	-81.6	6	ground	4	""	Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_bench.png	
-prop.cmb_lawn_bench_2	keyscene.cmb_resort	setPiece	B	reuse	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	225	-81.6	6	ground	4	""	Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_bench.png	
-prop.cmb_lawn_bench_3	keyscene.cmb_resort	setPiece	B	reuse	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	244	-81.6	6	ground	4	""	Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_bench.png	
-prop.cmb_croquet_set	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	160	-55	6.0	ground	4	[14, 8, 0.4]		
-structure.cmb_boardwalk_00	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	189.12	-63.04	5.95	ground	2	[1.8, 8.04]		
-structure.cmb_boardwalk_01	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	181.35	-65.11	5.93	ground	2	[1.8, 8.04]		
-structure.cmb_boardwalk_02	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	174.4	-68.8	5.88	ground	3	[1.8, 8.04]		
-structure.cmb_boardwalk_03	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	168.05	-73.74	5.77	ground	3	[1.8, 8.04]		
-structure.cmb_boardwalk_04	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	161.71	-78.67	5.67	ground	3	[1.8, 8.04]		
-structure.cmb_boardwalk_05	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	155.85	-84.15	5.53	ground	3	[1.8, 8.04]		
-structure.cmb_boardwalk_06	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	150.17	-89.83	5.35	ground	3	[1.8, 8.04]		
-structure.cmb_boardwalk_07	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	144.48	-95.52	5.15	ground	3	[1.8, 8.04]		
-structure.cmb_boardwalk_08	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	139.29	-101.62	4.91	ground	3	[1.8, 8.04]		
-structure.cmb_boardwalk_09	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	134.46	-108.05	4.6	ground	3	[1.8, 8.04]		
-structure.cmb_boardwalk_10	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	129.81	-114.56	4.12	ground	4	[1.8, 8.04]		
-structure.cmb_boardwalk_11	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	127.27	-122.19	3.13	ground	4	[1.8, 8.04]		
-structure.cmb_marina_steps	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	223	-93	5.01	ground	4	[1.8, 24]		
-prop.cmb_resort_path_lamp_01	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	184.09	-66.03	5.93	ground	4	[0.25, 0.25, 1.4]		
-prop.cmb_resort_path_lamp_02	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	168.4	-75.49	5.73	ground	4	[0.25, 0.25, 1.4]		
-prop.cmb_resort_path_lamp_03	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	154.14	-88.12	5.39	ground	4	[0.25, 0.25, 1.4]		
-prop.cmb_resort_path_lamp_04	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	141.05	-101.94	4.85	ground	4	[0.25, 0.25, 1.4]		
-prop.cmb_resort_path_lamp_05	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	130.57	-117.36	3.67	ground	4	[0.25, 0.25, 1.4]		
-prop.cmb_resort_path_lamp_06	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	267.22	-74.15	5.8	ground	4	[0.25, 0.25, 1.4]		
-prop.cmb_resort_path_lamp_07	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	286.69	-75.55	5.81	ground	4	[0.25, 0.25, 1.4]		
-prop.cmb_resort_path_lamp_08	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	305.68	-71.14	6.0	ground	4	[0.25, 0.25, 1.4]		
-prop.cmb_resort_path_lamp_09	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	321.46	-59.68	6.0	ground	4	[0.25, 0.25, 1.4]		
-prop.cmb_resort_path_lamp_10	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	329.92	-76.1	6.0	ground	4	[0.25, 0.25, 1.4]		
-prop.cmb_resort_path_lamp_11	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	319.91	-92.95	5.87	ground	4	[0.25, 0.25, 1.4]		
-prop.cmb_resort_path_lamp_12	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	306.46	-103.2	5.13	ground	4	[0.25, 0.25, 1.4]		
-prop.cmb_resort_gate_sign	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)	238.5	1.5	6.0	ground	0	[2.4, 0.4, 2.4]		Q1
+structure.cmb_resort_lodge	keyscene.cmb_resort	building	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	225	-58	6	ground	4	[64, 22]		
+structure.cmb_resort_dining_front	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	201	-69.3	6	mount	4	[16, 0.6, 4]		Q8
+prop.cmb_lodge_name_board	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	225	-69.4	10.2	mount	4	""		
+prop.cmb_dining_sign	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	201	-69.6	9.0	mount	4	""		
+structure.cmb_resort_cottage_1	keyscene.cmb_resort	building	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	298	-98	5.1	ground	4	[9, 7]		Q8
+structure.cmb_resort_cottage_2	keyscene.cmb_resort	building	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	318	-84	5.95	ground	4	[9, 7]		Q8
+structure.cmb_resort_cottage_3	keyscene.cmb_resort	building	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	300	-68	6	ground	4	[9, 7]		Q8
+structure.cmb_resort_cottage_4	keyscene.cmb_resort	building	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	326	-54	6	ground	4	[9, 7]		Q8
+prop.cmb_terrace_table_1	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	200	-76	6	ground	4	[2.2, 2.2, 0.8]		
+prop.cmb_terrace_umbrella_1	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	200	-76	6	ground	4	[2.6, 2.6, 2.5]		
+prop.cmb_terrace_table_2	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	210	-76	6	ground	4	[2.2, 2.2, 0.8]		
+prop.cmb_terrace_umbrella_2	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	210	-76	6	ground	4	[2.6, 2.6, 2.5]		
+prop.cmb_terrace_table_3	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	220	-76	6	ground	4	[2.2, 2.2, 0.8]		
+prop.cmb_terrace_umbrella_3	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	220	-76	6	ground	4	[2.6, 2.6, 2.5]		
+prop.cmb_terrace_table_4	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	230	-76	6	ground	4	[2.2, 2.2, 0.8]		
+prop.cmb_terrace_umbrella_4	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	230	-76	6	ground	4	[2.6, 2.6, 2.5]		
+prop.cmb_terrace_table_5	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	240	-76	6	ground	4	[2.2, 2.2, 0.8]		
+prop.cmb_terrace_umbrella_5	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	240	-76	6	ground	4	[2.6, 2.6, 2.5]		
+prop.cmb_terrace_table_6	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	250	-76	6	ground	4	[2.2, 2.2, 0.8]		
+prop.cmb_terrace_umbrella_6	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	250	-76	6	ground	4	[2.6, 2.6, 2.5]		
+prop.cmb_lounger_1	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	204	-80.5	6	ground	4	[0.7, 1.9, 0.5]		
+prop.cmb_lounger_2	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	214	-80.5	6	ground	4	[0.7, 1.9, 0.5]		
+prop.cmb_lounger_3	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	236	-80.5	6	ground	4	[0.7, 1.9, 0.5]		
+prop.cmb_lounger_4	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	246	-80.5	6	ground	4	[0.7, 1.9, 0.5]		
+prop.cmb_planter_1	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	196	-70.6	6	ground	4	[1.2, 0.6, 0.6]		
+prop.cmb_planter_2	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	210	-70.6	6	ground	4	[1.2, 0.6, 0.6]		
+prop.cmb_planter_3	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	240	-70.6	6	ground	4	[1.2, 0.6, 0.6]		
+prop.cmb_planter_4	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	254	-70.6	6	ground	4	[1.2, 0.6, 0.6]		
+prop.cmb_lawn_bench_1	keyscene.cmb_resort	setPiece	B	reuse	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	206	-81.6	6	ground	4	""	Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_bench.png	
+prop.cmb_lawn_bench_2	keyscene.cmb_resort	setPiece	B	reuse	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	225	-81.6	6	ground	4	""	Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_bench.png	
+prop.cmb_lawn_bench_3	keyscene.cmb_resort	setPiece	B	reuse	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	244	-81.6	6	ground	4	""	Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_bench.png	
+prop.cmb_croquet_set	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	160	-55	6.0	ground	4	[14, 8, 0.4]		
+structure.cmb_boardwalk_00	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	189.12	-63.04	5.95	ground	2	[1.8, 8.04]		
+structure.cmb_boardwalk_01	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	181.35	-65.11	5.93	ground	2	[1.8, 8.04]		
+structure.cmb_boardwalk_02	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	174.4	-68.8	5.88	ground	3	[1.8, 8.04]		
+structure.cmb_boardwalk_03	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	168.05	-73.74	5.77	ground	3	[1.8, 8.04]		
+structure.cmb_boardwalk_04	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	161.71	-78.67	5.67	ground	3	[1.8, 8.04]		
+structure.cmb_boardwalk_05	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	155.85	-84.15	5.53	ground	3	[1.8, 8.04]		
+structure.cmb_boardwalk_06	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	150.17	-89.83	5.35	ground	3	[1.8, 8.04]		
+structure.cmb_boardwalk_07	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	144.48	-95.52	5.15	ground	3	[1.8, 8.04]		
+structure.cmb_boardwalk_08	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	139.29	-101.62	4.91	ground	3	[1.8, 8.04]		
+structure.cmb_boardwalk_09	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	134.46	-108.05	4.6	ground	3	[1.8, 8.04]		
+structure.cmb_boardwalk_10	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	129.81	-114.56	4.12	ground	4	[1.8, 8.04]		
+structure.cmb_boardwalk_11	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	127.27	-122.19	3.13	ground	4	[1.8, 8.04]		
+structure.cmb_marina_steps	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	223	-93	5.01	ground	4	[1.8, 24]		
+prop.cmb_resort_path_lamp_01	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	184.09	-66.03	5.93	ground	4	[0.25, 0.25, 1.4]		
+prop.cmb_resort_path_lamp_02	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	168.4	-75.49	5.73	ground	4	[0.25, 0.25, 1.4]		
+prop.cmb_resort_path_lamp_03	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	154.14	-88.12	5.39	ground	4	[0.25, 0.25, 1.4]		
+prop.cmb_resort_path_lamp_04	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	141.05	-101.94	4.85	ground	4	[0.25, 0.25, 1.4]		
+prop.cmb_resort_path_lamp_05	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	130.57	-117.36	3.67	ground	4	[0.25, 0.25, 1.4]		
+prop.cmb_resort_path_lamp_06	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	267.22	-74.15	5.8	ground	4	[0.25, 0.25, 1.4]		
+prop.cmb_resort_path_lamp_07	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	286.69	-75.55	5.81	ground	4	[0.25, 0.25, 1.4]		
+prop.cmb_resort_path_lamp_08	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	305.68	-71.14	6.0	ground	4	[0.25, 0.25, 1.4]		
+prop.cmb_resort_path_lamp_09	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	321.46	-59.68	6.0	ground	4	[0.25, 0.25, 1.4]		
+prop.cmb_resort_path_lamp_10	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	329.92	-76.1	6.0	ground	4	[0.25, 0.25, 1.4]		
+prop.cmb_resort_path_lamp_11	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	319.91	-92.95	5.87	ground	4	[0.25, 0.25, 1.4]		
+prop.cmb_resort_path_lamp_12	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	306.46	-103.2	5.13	ground	4	[0.25, 0.25, 1.4]		
+prop.cmb_resort_gate_sign	keyscene.cmb_resort	setPiece	B	missing	CmbResort (docs/art/rigs/cmb-resort-kit, Group B)	238.5	1.5	6.0	ground	0	[3.5, 0.4, 2.4]		Q1
 prop.cmb_resort_flagpole	keyscene.cmb_resort	setPiece	B	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	190	-74	6	ground	4	""		
 structure.cmb_clubhouse	keyscene.cmb_clubhouse	building	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	240	62	6	ground	4	[34, 18]		
 prop.cmb_club_name_board	keyscene.cmb_clubhouse	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)	240	52.8	9.4	mount	4	""		

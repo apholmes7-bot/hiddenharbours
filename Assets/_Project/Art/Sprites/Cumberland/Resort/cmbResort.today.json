@@ -1,0 +1,2079 @@
+{
+ "schema": "hidden-harbours/cmb-resort-today@1",
+ "note": "The new pieces of keyscene.cmb_resort as baked: one sprite per distinct picture, each row pointing at its sprite (an umbrella at one a state); the lodge’s boards and the dining front at the lodge. Written by bake.cjs; do not edit by hand.",
+ "kit": {
+  "folder": "docs/art/rigs/cmb-resort-kit",
+  "scripts": [
+   {
+    "path": "nmc-set-pieces-kit/lib/weatherSky.js",
+    "sha256Lf": "38300697d5fe685b4800b2a5252aa3c9f0fbcb08bad40e80f6ce3aee1e9c7062"
+   },
+   {
+    "path": "nmc-set-pieces-kit/lib/coastalPass.js",
+    "sha256Lf": "bc6066038cfe002900f2a813dee4592a3ade32f8a13c5eeeb0f27132b53584da"
+   },
+   {
+    "path": "plaza-stores/nmcStores.js",
+    "sha256Lf": "823ce694e88354c29183bf2f1ac613bc5cb17ac2066ad05ec074601f576452c8"
+   },
+   {
+    "path": "nmc-shore-kit/lib/shoreLaneLib.js",
+    "sha256Lf": "18a9423dec9b2858c7c2fce5193d5a89b76d3538539fe5ddbc5fd77c5d45c7a5"
+   },
+   {
+    "path": "cmb-marina-kit/cmbMarinaPieces.js",
+    "sha256Lf": "3d1578ae56b257e6ef881cff5861c83ae496e66bdd10112186dc1337ee6e5886"
+   },
+   {
+    "path": "cmb-resort-kit/cmbResortPieces.js",
+    "sha256Lf": "0ae25282ce85f21ea74b3563a724d2ba5dac76dc2213dd7a17a6a121738dad7a"
+   }
+  ],
+  "revisions": {
+   "NmcStores": "1.1 (10-06: the side docks)",
+   "CmbMarinaPieces": "1.1 (2026-12-05: Group A, the owner’s rulings: window glass only at night, letters one pixel a pixel, the travel lift and the flagpole redrawn)",
+   "CmbResortPieces": "1.0 (2026-12-05: Group B)"
+  }
+ },
+ "bake": {
+  "sky": {
+   "time": 14,
+   "cloud": 0.1,
+   "wind": 0.3
+  },
+  "lit": 0,
+  "outline": false,
+  "edgeStep": 0.86,
+  "sunRes": 64,
+  "skyShare": "one flat value a face (flatSky)",
+  "ppu": 32,
+  "facing": "each row’s own Dir",
+  "night": "_glow",
+  "importSizeCap": 4096
+ },
+ "scene": {
+  "id": "keyscene.cmb_resort",
+  "file": "Assets/_Project/Data/KeyScenes/KeyScene_cmb_resort.asset",
+  "sha256Lf": "95c09cf57e529a3ff98883c292c7289ce61c016dd5fe1a02eb44d61f3e52eab5",
+  "placed": false,
+  "rows": 59
+ },
+ "sprites": [
+  {
+   "name": "CmbResort_Lodge",
+   "piece": "resortLodge",
+   "kind": "cmbLodge",
+   "dir": 4,
+   "file": "CmbResort_Lodge.png",
+   "w": 2081,
+   "h": 732,
+   "pivotPx": [
+    1040,
+    480
+   ],
+   "glow": "CmbResort_Lodge_glow.png",
+   "sidecar": "gameplay/CmbResort_Lodge.gameplay.json",
+   "rows": 1,
+   "opaque": 1466952
+  },
+  {
+   "name": "CmbResort_Cottage_a",
+   "piece": "guestCottage",
+   "kind": "cmbCottage",
+   "dir": 4,
+   "file": "CmbResort_Cottage_a.png",
+   "w": 264,
+   "h": 248,
+   "pivotPx": [
+    132,
+    188
+   ],
+   "glow": "CmbResort_Cottage_a_glow.png",
+   "sidecar": "gameplay/CmbResort_Cottage_a.gameplay.json",
+   "rows": 1,
+   "opaque": 50575
+  },
+  {
+   "name": "CmbResort_Cottage_b",
+   "piece": "guestCottage",
+   "kind": "cmbCottage",
+   "dir": 4,
+   "file": "CmbResort_Cottage_b.png",
+   "w": 232,
+   "h": 301,
+   "pivotPx": [
+    116,
+    217
+   ],
+   "glow": "CmbResort_Cottage_b_glow.png",
+   "sidecar": "gameplay/CmbResort_Cottage_b.gameplay.json",
+   "rows": 1,
+   "opaque": 55590
+  },
+  {
+   "name": "CmbResort_Cottage_c",
+   "piece": "guestCottage",
+   "kind": "cmbCottage",
+   "dir": 4,
+   "file": "CmbResort_Cottage_c.png",
+   "w": 279,
+   "h": 259,
+   "pivotPx": [
+    139,
+    185
+   ],
+   "glow": "CmbResort_Cottage_c_glow.png",
+   "sidecar": "gameplay/CmbResort_Cottage_c.gameplay.json",
+   "rows": 1,
+   "opaque": 58032
+  },
+  {
+   "name": "CmbResort_Cottage_aTurned",
+   "piece": "guestCottage",
+   "kind": "cmbCottage",
+   "dir": 4,
+   "file": "CmbResort_Cottage_aTurned.png",
+   "w": 264,
+   "h": 248,
+   "pivotPx": [
+    132,
+    188
+   ],
+   "glow": "CmbResort_Cottage_aTurned_glow.png",
+   "sidecar": "gameplay/CmbResort_Cottage_aTurned.gameplay.json",
+   "rows": 1,
+   "opaque": 50575
+  },
+  {
+   "name": "CmbResort_TerraceTable",
+   "piece": "terraceTable",
+   "kind": "cmbTerraceTable",
+   "dir": 4,
+   "file": "CmbResort_TerraceTable.png",
+   "w": 68,
+   "h": 66,
+   "pivotPx": [
+    34,
+    44
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbResort_TerraceTable.gameplay.json",
+   "rows": 6,
+   "opaque": 1387
+  },
+  {
+   "name": "CmbResort_Umbrella_open",
+   "piece": "umbrella",
+   "kind": "cmbUmbrella",
+   "dir": 4,
+   "file": "CmbResort_Umbrella_open.png",
+   "w": 78,
+   "h": 76,
+   "pivotPx": [
+    39,
+    75
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbResort_Umbrella_open.gameplay.json",
+   "rows": 6,
+   "opaque": 3454
+  },
+  {
+   "name": "CmbResort_Umbrella_closed",
+   "piece": "umbrella",
+   "kind": "cmbUmbrella",
+   "dir": 4,
+   "file": "CmbResort_Umbrella_closed.png",
+   "w": 10,
+   "h": 65,
+   "pivotPx": [
+    5,
+    64
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbResort_Umbrella_closed.gameplay.json",
+   "rows": 6,
+   "opaque": 216
+  },
+  {
+   "name": "CmbResort_Lounger",
+   "piece": "lounger",
+   "kind": "cmbLounger",
+   "dir": 4,
+   "file": "CmbResort_Lounger.png",
+   "w": 30,
+   "h": 58,
+   "pivotPx": [
+    15,
+    38
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbResort_Lounger.gameplay.json",
+   "rows": 4,
+   "opaque": 1156
+  },
+  {
+   "name": "CmbResort_Planter",
+   "piece": "planter",
+   "kind": "cmbPlanter",
+   "dir": 4,
+   "file": "CmbResort_Planter.png",
+   "w": 44,
+   "h": 32,
+   "pivotPx": [
+    22,
+    24
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbResort_Planter.gameplay.json",
+   "rows": 4,
+   "opaque": 1049
+  },
+  {
+   "name": "CmbResort_Croquet",
+   "piece": "croquetSet",
+   "kind": "cmbCroquet",
+   "dir": 4,
+   "file": "CmbResort_Croquet.png",
+   "w": 377,
+   "h": 154,
+   "pivotPx": [
+    163,
+    71
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbResort_Croquet.gameplay.json",
+   "rows": 1,
+   "opaque": 293
+  },
+  {
+   "name": "CmbResort_Walk_00",
+   "piece": "boardwalk",
+   "kind": "cmbWalk",
+   "dir": 2,
+   "file": "CmbResort_Walk_00.png",
+   "w": 268,
+   "h": 83,
+   "pivotPx": [
+    135,
+    43
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbResort_Walk_00.gameplay.json",
+   "rows": 1,
+   "opaque": 10775
+  },
+  {
+   "name": "CmbResort_Walk_01",
+   "piece": "boardwalk",
+   "kind": "cmbWalk",
+   "dir": 2,
+   "file": "CmbResort_Walk_01.png",
+   "w": 261,
+   "h": 100,
+   "pivotPx": [
+    126,
+    45
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbResort_Walk_01.gameplay.json",
+   "rows": 1,
+   "opaque": 10660
+  },
+  {
+   "name": "CmbResort_Walk_02",
+   "piece": "boardwalk",
+   "kind": "cmbWalk",
+   "dir": 3,
+   "file": "CmbResort_Walk_02.png",
+   "w": 246,
+   "h": 127,
+   "pivotPx": [
+    120,
+    60
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbResort_Walk_02.gameplay.json",
+   "rows": 1,
+   "opaque": 10611
+  },
+  {
+   "name": "CmbResort_Walk_03",
+   "piece": "boardwalk",
+   "kind": "cmbWalk",
+   "dir": 3,
+   "file": "CmbResort_Walk_03.png",
+   "w": 241,
+   "h": 138,
+   "pivotPx": [
+    121,
+    72
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbResort_Walk_03.gameplay.json",
+   "rows": 1,
+   "opaque": 10746
+  },
+  {
+   "name": "CmbResort_Walk_04",
+   "piece": "boardwalk",
+   "kind": "cmbWalk",
+   "dir": 3,
+   "file": "CmbResort_Walk_04.png",
+   "w": 235,
+   "h": 142,
+   "pivotPx": [
+    114,
+    71
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbResort_Walk_04.gameplay.json",
+   "rows": 1,
+   "opaque": 10661
+  },
+  {
+   "name": "CmbResort_Walk_05",
+   "piece": "boardwalk",
+   "kind": "cmbWalk",
+   "dir": 3,
+   "file": "CmbResort_Walk_05.png",
+   "w": 226,
+   "h": 149,
+   "pivotPx": [
+    112,
+    76
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbResort_Walk_05.gameplay.json",
+   "rows": 1,
+   "opaque": 10630
+  },
+  {
+   "name": "CmbResort_Walk_06",
+   "piece": "boardwalk",
+   "kind": "cmbWalk",
+   "dir": 3,
+   "file": "CmbResort_Walk_06.png",
+   "w": 225,
+   "h": 150,
+   "pivotPx": [
+    113,
+    77
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbResort_Walk_06.gameplay.json",
+   "rows": 1,
+   "opaque": 10644
+  },
+  {
+   "name": "CmbResort_Walk_07",
+   "piece": "boardwalk",
+   "kind": "cmbWalk",
+   "dir": 3,
+   "file": "CmbResort_Walk_07.png",
+   "w": 219,
+   "h": 153,
+   "pivotPx": [
+    106,
+    77
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbResort_Walk_07.gameplay.json",
+   "rows": 1,
+   "opaque": 10589
+  },
+  {
+   "name": "CmbResort_Walk_08",
+   "piece": "boardwalk",
+   "kind": "cmbWalk",
+   "dir": 3,
+   "file": "CmbResort_Walk_08.png",
+   "w": 207,
+   "h": 159,
+   "pivotPx": [
+    101,
+    81
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbResort_Walk_08.gameplay.json",
+   "rows": 1,
+   "opaque": 10531
+  },
+  {
+   "name": "CmbResort_Walk_09",
+   "piece": "boardwalk",
+   "kind": "cmbWalk",
+   "dir": 3,
+   "file": "CmbResort_Walk_09.png",
+   "w": 201,
+   "h": 160,
+   "pivotPx": [
+    100,
+    83
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbResort_Walk_09.gameplay.json",
+   "rows": 1,
+   "opaque": 10502
+  },
+  {
+   "name": "CmbResort_Walk_10",
+   "piece": "boardwalk",
+   "kind": "cmbWalk",
+   "dir": 4,
+   "file": "CmbResort_Walk_10.png",
+   "w": 168,
+   "h": 168,
+   "pivotPx": [
+    68,
+    82
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbResort_Walk_10.gameplay.json",
+   "rows": 1,
+   "opaque": 10230
+  },
+  {
+   "name": "CmbResort_Walk_11",
+   "piece": "boardwalk",
+   "kind": "cmbWalk",
+   "dir": 4,
+   "file": "CmbResort_Walk_11.png",
+   "w": 137,
+   "h": 177,
+   "pivotPx": [
+    69,
+    92
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbResort_Walk_11.gameplay.json",
+   "rows": 1,
+   "opaque": 10201
+  },
+  {
+   "name": "CmbResort_BankSteps",
+   "piece": "bankSteps",
+   "kind": "cmbBankSteps",
+   "dir": 4,
+   "file": "CmbResort_BankSteps.png",
+   "w": 160,
+   "h": 556,
+   "pivotPx": [
+    67,
+    283
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbResort_BankSteps.gameplay.json",
+   "rows": 1,
+   "opaque": 38560
+  },
+  {
+   "name": "CmbResort_PathLamp",
+   "piece": "pathLamp",
+   "kind": "cmbPathLamp",
+   "dir": 4,
+   "file": "CmbResort_PathLamp.png",
+   "w": 10,
+   "h": 39,
+   "pivotPx": [
+    5,
+    36
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbResort_PathLamp.gameplay.json",
+   "rows": 12,
+   "opaque": 196
+  },
+  {
+   "name": "CmbResort_GateSign",
+   "piece": "gateSign",
+   "kind": "cmbGateSign",
+   "dir": 0,
+   "file": "CmbResort_GateSign.png",
+   "w": 114,
+   "h": 76,
+   "pivotPx": [
+    57,
+    68
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbResort_GateSign.gameplay.json",
+   "rows": 1,
+   "opaque": 6014
+  }
+ ],
+ "rows": [
+  {
+   "id": "structure.cmb_resort_lodge",
+   "sprite": "CmbResort_Lodge",
+   "at": [
+    225,
+    -58
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": -69
+  },
+  {
+   "id": "structure.cmb_resort_cottage_1",
+   "sprite": "CmbResort_Cottage_a",
+   "at": [
+    298,
+    -98
+   ],
+   "z": 5.1,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": -101.5
+  },
+  {
+   "id": "structure.cmb_resort_cottage_2",
+   "sprite": "CmbResort_Cottage_b",
+   "at": [
+    318,
+    -84
+   ],
+   "z": 5.95,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": -87.5
+  },
+  {
+   "id": "structure.cmb_resort_cottage_3",
+   "sprite": "CmbResort_Cottage_c",
+   "at": [
+    300,
+    -68
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": -71.5
+  },
+  {
+   "id": "structure.cmb_resort_cottage_4",
+   "sprite": "CmbResort_Cottage_aTurned",
+   "at": [
+    326,
+    -54
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": -57.5
+  },
+  {
+   "id": "prop.cmb_terrace_table_1",
+   "sprite": "CmbResort_TerraceTable",
+   "at": [
+    200,
+    -76
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_terrace_umbrella_1",
+   "sprite": "CmbResort_Umbrella_open",
+   "byState": {
+    "open": "CmbResort_Umbrella_open",
+    "closed": "CmbResort_Umbrella_closed"
+   },
+   "stateNote": "open by day, closed at dusk",
+   "at": [
+    200,
+    -76
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_terrace_table_2",
+   "sprite": "CmbResort_TerraceTable",
+   "at": [
+    210,
+    -76
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_terrace_umbrella_2",
+   "sprite": "CmbResort_Umbrella_open",
+   "byState": {
+    "open": "CmbResort_Umbrella_open",
+    "closed": "CmbResort_Umbrella_closed"
+   },
+   "stateNote": "open by day, closed at dusk",
+   "at": [
+    210,
+    -76
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_terrace_table_3",
+   "sprite": "CmbResort_TerraceTable",
+   "at": [
+    220,
+    -76
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_terrace_umbrella_3",
+   "sprite": "CmbResort_Umbrella_open",
+   "byState": {
+    "open": "CmbResort_Umbrella_open",
+    "closed": "CmbResort_Umbrella_closed"
+   },
+   "stateNote": "open by day, closed at dusk",
+   "at": [
+    220,
+    -76
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_terrace_table_4",
+   "sprite": "CmbResort_TerraceTable",
+   "at": [
+    230,
+    -76
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_terrace_umbrella_4",
+   "sprite": "CmbResort_Umbrella_open",
+   "byState": {
+    "open": "CmbResort_Umbrella_open",
+    "closed": "CmbResort_Umbrella_closed"
+   },
+   "stateNote": "open by day, closed at dusk",
+   "at": [
+    230,
+    -76
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_terrace_table_5",
+   "sprite": "CmbResort_TerraceTable",
+   "at": [
+    240,
+    -76
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_terrace_umbrella_5",
+   "sprite": "CmbResort_Umbrella_open",
+   "byState": {
+    "open": "CmbResort_Umbrella_open",
+    "closed": "CmbResort_Umbrella_closed"
+   },
+   "stateNote": "open by day, closed at dusk",
+   "at": [
+    240,
+    -76
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_terrace_table_6",
+   "sprite": "CmbResort_TerraceTable",
+   "at": [
+    250,
+    -76
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_terrace_umbrella_6",
+   "sprite": "CmbResort_Umbrella_open",
+   "byState": {
+    "open": "CmbResort_Umbrella_open",
+    "closed": "CmbResort_Umbrella_closed"
+   },
+   "stateNote": "open by day, closed at dusk",
+   "at": [
+    250,
+    -76
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_lounger_1",
+   "sprite": "CmbResort_Lounger",
+   "at": [
+    204,
+    -80.5
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_lounger_2",
+   "sprite": "CmbResort_Lounger",
+   "at": [
+    214,
+    -80.5
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_lounger_3",
+   "sprite": "CmbResort_Lounger",
+   "at": [
+    236,
+    -80.5
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_lounger_4",
+   "sprite": "CmbResort_Lounger",
+   "at": [
+    246,
+    -80.5
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_planter_1",
+   "sprite": "CmbResort_Planter",
+   "at": [
+    196,
+    -70.6
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_planter_2",
+   "sprite": "CmbResort_Planter",
+   "at": [
+    210,
+    -70.6
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_planter_3",
+   "sprite": "CmbResort_Planter",
+   "at": [
+    240,
+    -70.6
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_planter_4",
+   "sprite": "CmbResort_Planter",
+   "at": [
+    254,
+    -70.6
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_croquet_set",
+   "sprite": "CmbResort_Croquet",
+   "at": [
+    160,
+    -55
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "structure.cmb_boardwalk_00",
+   "sprite": "CmbResort_Walk_00",
+   "at": [
+    189.12,
+    -63.04
+   ],
+   "z": 5.95,
+   "dir": 2,
+   "standsOn": "ground",
+   "sortY": null,
+   "joints": {
+    "a": [
+     193.003,
+     -62.003
+    ],
+    "b": [
+     185.235,
+     -64.075
+    ]
+   }
+  },
+  {
+   "id": "structure.cmb_boardwalk_01",
+   "sprite": "CmbResort_Walk_01",
+   "at": [
+    181.35,
+    -65.11
+   ],
+   "z": 5.93,
+   "dir": 2,
+   "standsOn": "ground",
+   "sortY": null,
+   "joints": {
+    "a": [
+     185.235,
+     -64.075
+    ],
+    "b": [
+     177.875,
+     -66.955
+    ]
+   }
+  },
+  {
+   "id": "structure.cmb_boardwalk_02",
+   "sprite": "CmbResort_Walk_02",
+   "at": [
+    174.4,
+    -68.8
+   ],
+   "z": 5.88,
+   "dir": 3,
+   "standsOn": "ground",
+   "sortY": null,
+   "joints": {
+    "a": [
+     177.875,
+     -66.955
+    ],
+    "b": [
+     171.225,
+     -71.27
+    ]
+   }
+  },
+  {
+   "id": "structure.cmb_boardwalk_03",
+   "sprite": "CmbResort_Walk_03",
+   "at": [
+    168.05,
+    -73.74
+   ],
+   "z": 5.77,
+   "dir": 3,
+   "standsOn": "ground",
+   "sortY": null,
+   "joints": {
+    "a": [
+     171.225,
+     -71.27
+    ],
+    "b": [
+     164.88,
+     -76.205
+    ]
+   }
+  },
+  {
+   "id": "structure.cmb_boardwalk_04",
+   "sprite": "CmbResort_Walk_04",
+   "at": [
+    161.71,
+    -78.67
+   ],
+   "z": 5.67,
+   "dir": 3,
+   "standsOn": "ground",
+   "sortY": null,
+   "joints": {
+    "a": [
+     164.88,
+     -76.205
+    ],
+    "b": [
+     158.78,
+     -81.41
+    ]
+   }
+  },
+  {
+   "id": "structure.cmb_boardwalk_05",
+   "sprite": "CmbResort_Walk_05",
+   "at": [
+    155.85,
+    -84.15
+   ],
+   "z": 5.53,
+   "dir": 3,
+   "standsOn": "ground",
+   "sortY": null,
+   "joints": {
+    "a": [
+     158.78,
+     -81.41
+    ],
+    "b": [
+     153.01,
+     -86.99
+    ]
+   }
+  },
+  {
+   "id": "structure.cmb_boardwalk_06",
+   "sprite": "CmbResort_Walk_06",
+   "at": [
+    150.17,
+    -89.83
+   ],
+   "z": 5.35,
+   "dir": 3,
+   "standsOn": "ground",
+   "sortY": null,
+   "joints": {
+    "a": [
+     153.01,
+     -86.99
+    ],
+    "b": [
+     147.325,
+     -92.675
+    ]
+   }
+  },
+  {
+   "id": "structure.cmb_boardwalk_07",
+   "sprite": "CmbResort_Walk_07",
+   "at": [
+    144.48,
+    -95.52
+   ],
+   "z": 5.15,
+   "dir": 3,
+   "standsOn": "ground",
+   "sortY": null,
+   "joints": {
+    "a": [
+     147.325,
+     -92.675
+    ],
+    "b": [
+     141.885,
+     -98.57
+    ]
+   }
+  },
+  {
+   "id": "structure.cmb_boardwalk_08",
+   "sprite": "CmbResort_Walk_08",
+   "at": [
+    139.29,
+    -101.62
+   ],
+   "z": 4.91,
+   "dir": 3,
+   "standsOn": "ground",
+   "sortY": null,
+   "joints": {
+    "a": [
+     141.885,
+     -98.57
+    ],
+    "b": [
+     136.875,
+     -104.835
+    ]
+   }
+  },
+  {
+   "id": "structure.cmb_boardwalk_09",
+   "sprite": "CmbResort_Walk_09",
+   "at": [
+    134.46,
+    -108.05
+   ],
+   "z": 4.6,
+   "dir": 3,
+   "standsOn": "ground",
+   "sortY": null,
+   "joints": {
+    "a": [
+     136.875,
+     -104.835
+    ],
+    "b": [
+     132.135,
+     -111.305
+    ]
+   }
+  },
+  {
+   "id": "structure.cmb_boardwalk_10",
+   "sprite": "CmbResort_Walk_10",
+   "at": [
+    129.81,
+    -114.56
+   ],
+   "z": 4.12,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null,
+   "joints": {
+    "a": [
+     132.135,
+     -111.305
+    ],
+    "b": [
+     128.54,
+     -118.375
+    ]
+   }
+  },
+  {
+   "id": "structure.cmb_boardwalk_11",
+   "sprite": "CmbResort_Walk_11",
+   "at": [
+    127.27,
+    -122.19
+   ],
+   "z": 3.13,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null,
+   "joints": {
+    "a": [
+     128.54,
+     -118.375
+    ],
+    "b": [
+     126,
+     -126.005
+    ]
+   }
+  },
+  {
+   "id": "structure.cmb_marina_steps",
+   "sprite": "CmbResort_BankSteps",
+   "at": [
+    223,
+    -93
+   ],
+   "z": 5.01,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_resort_path_lamp_01",
+   "sprite": "CmbResort_PathLamp",
+   "at": [
+    184.09,
+    -66.03
+   ],
+   "z": 5.93,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_resort_path_lamp_02",
+   "sprite": "CmbResort_PathLamp",
+   "at": [
+    168.4,
+    -75.49
+   ],
+   "z": 5.73,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_resort_path_lamp_03",
+   "sprite": "CmbResort_PathLamp",
+   "at": [
+    154.14,
+    -88.12
+   ],
+   "z": 5.39,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_resort_path_lamp_04",
+   "sprite": "CmbResort_PathLamp",
+   "at": [
+    141.05,
+    -101.94
+   ],
+   "z": 4.85,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_resort_path_lamp_05",
+   "sprite": "CmbResort_PathLamp",
+   "at": [
+    130.57,
+    -117.36
+   ],
+   "z": 3.67,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_resort_path_lamp_06",
+   "sprite": "CmbResort_PathLamp",
+   "at": [
+    267.22,
+    -74.15
+   ],
+   "z": 5.8,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_resort_path_lamp_07",
+   "sprite": "CmbResort_PathLamp",
+   "at": [
+    286.69,
+    -75.55
+   ],
+   "z": 5.81,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_resort_path_lamp_08",
+   "sprite": "CmbResort_PathLamp",
+   "at": [
+    305.68,
+    -71.14
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_resort_path_lamp_09",
+   "sprite": "CmbResort_PathLamp",
+   "at": [
+    321.46,
+    -59.68
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_resort_path_lamp_10",
+   "sprite": "CmbResort_PathLamp",
+   "at": [
+    329.92,
+    -76.1
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_resort_path_lamp_11",
+   "sprite": "CmbResort_PathLamp",
+   "at": [
+    319.91,
+    -92.95
+   ],
+   "z": 5.87,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_resort_path_lamp_12",
+   "sprite": "CmbResort_PathLamp",
+   "at": [
+    306.46,
+    -103.2
+   ],
+   "z": 5.13,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_resort_gate_sign",
+   "sprite": "CmbResort_GateSign",
+   "at": [
+    238.5,
+    1.5
+   ],
+   "z": 6,
+   "dir": 0,
+   "standsOn": "ground",
+   "sortY": null
+  }
+ ],
+ "onLodge": [
+  {
+   "id": "structure.cmb_resort_dining_front",
+   "drawnOn": "structure.cmb_resort_lodge",
+   "sprite": "CmbResort_Lodge",
+   "what": "front",
+   "part": "diningFront",
+   "words": null,
+   "waitingFor": null
+  },
+  {
+   "id": "prop.cmb_lodge_name_board",
+   "drawnOn": "structure.cmb_resort_lodge",
+   "sprite": "CmbResort_Lodge",
+   "what": "board",
+   "part": "name",
+   "words": "THE CUMBERLAND INN",
+   "waitingFor": null
+  },
+  {
+   "id": "prop.cmb_dining_sign",
+   "drawnOn": "structure.cmb_resort_lodge",
+   "sprite": "CmbResort_Lodge",
+   "what": "board",
+   "part": "dining",
+   "words": "DINING ROOM",
+   "waitingFor": null
+  }
+ ],
+ "modules": [
+  {
+   "type": "straight",
+   "file": "CmbResort_WalkStraight.png",
+   "w": 308,
+   "h": 61,
+   "frames": [
+    {
+     "sprite": "CmbResort_WalkStraight_d4",
+     "dir": 4,
+     "rect": [
+      0,
+      0,
+      60,
+      49
+     ],
+     "pivotPx": [
+      30,
+      27
+     ],
+     "pivotUnity": [
+      0.5,
+      0.44898
+     ]
+    },
+    {
+     "sprite": "CmbResort_WalkStraight_d3",
+     "dir": 3,
+     "rect": [
+      62,
+      0,
+      88,
+      61
+     ],
+     "pivotPx": [
+      44,
+      33
+     ],
+     "pivotUnity": [
+      0.5,
+      0.459016
+     ]
+    },
+    {
+     "sprite": "CmbResort_WalkStraight_d2",
+     "dir": 2,
+     "rect": [
+      152,
+      0,
+      66,
+      44
+     ],
+     "pivotPx": [
+      33,
+      24
+     ],
+     "pivotUnity": [
+      0.5,
+      0.454545
+     ]
+    },
+    {
+     "sprite": "CmbResort_WalkStraight_d1",
+     "dir": 1,
+     "rect": [
+      220,
+      0,
+      88,
+      61
+     ],
+     "pivotPx": [
+      44,
+      33
+     ],
+     "pivotUnity": [
+      0.5,
+      0.459016
+     ]
+    }
+   ]
+  },
+  {
+   "type": "bend",
+   "file": "CmbResort_WalkBend.png",
+   "w": 422,
+   "h": 44,
+   "frames": [
+    {
+     "sprite": "CmbResort_WalkBend_d0",
+     "dir": 0,
+     "rect": [
+      0,
+      0,
+      60,
+      33
+     ],
+     "pivotPx": [
+      30,
+      6
+     ],
+     "pivotUnity": [
+      0.5,
+      0.818182
+     ]
+    },
+    {
+     "sprite": "CmbResort_WalkBend_d1",
+     "dir": 1,
+     "rect": [
+      62,
+      0,
+      42,
+      43
+     ],
+     "pivotPx": [
+      21,
+      18
+     ],
+     "pivotUnity": [
+      0.5,
+      0.581395
+     ]
+    },
+    {
+     "sprite": "CmbResort_WalkBend_d2",
+     "dir": 2,
+     "rect": [
+      106,
+      0,
+      43,
+      44
+     ],
+     "pivotPx": [
+      1,
+      24
+     ],
+     "pivotUnity": [
+      0.023256,
+      0.454545
+     ]
+    },
+    {
+     "sprite": "CmbResort_WalkBend_d3",
+     "dir": 3,
+     "rect": [
+      151,
+      0,
+      59,
+      33
+     ],
+     "pivotPx": [
+      21,
+      19
+     ],
+     "pivotUnity": [
+      0.355932,
+      0.424242
+     ]
+    },
+    {
+     "sprite": "CmbResort_WalkBend_d4",
+     "dir": 4,
+     "rect": [
+      212,
+      0,
+      60,
+      33
+     ],
+     "pivotPx": [
+      30,
+      32
+     ],
+     "pivotUnity": [
+      0.5,
+      0.030303
+     ]
+    },
+    {
+     "sprite": "CmbResort_WalkBend_d5",
+     "dir": 5,
+     "rect": [
+      274,
+      0,
+      42,
+      44
+     ],
+     "pivotPx": [
+      21,
+      30
+     ],
+     "pivotUnity": [
+      0.5,
+      0.318182
+     ]
+    },
+    {
+     "sprite": "CmbResort_WalkBend_d6",
+     "dir": 6,
+     "rect": [
+      318,
+      0,
+      43,
+      43
+     ],
+     "pivotPx": [
+      42,
+      24
+     ],
+     "pivotUnity": [
+      0.976744,
+      0.44186
+     ]
+    },
+    {
+     "sprite": "CmbResort_WalkBend_d7",
+     "dir": 7,
+     "rect": [
+      363,
+      0,
+      59,
+      33
+     ],
+     "pivotPx": [
+      38,
+      19
+     ],
+     "pivotUnity": [
+      0.644068,
+      0.424242
+     ]
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "file": "CmbResort_WalkSteps.png",
+   "w": 618,
+   "h": 74,
+   "frames": [
+    {
+     "sprite": "CmbResort_WalkSteps_d0",
+     "dir": 0,
+     "rect": [
+      0,
+      0,
+      60,
+      36
+     ],
+     "pivotPx": [
+      30,
+      14
+     ],
+     "pivotUnity": [
+      0.5,
+      0.611111
+     ]
+    },
+    {
+     "sprite": "CmbResort_WalkSteps_d1",
+     "dir": 1,
+     "rect": [
+      62,
+      0,
+      88,
+      49
+     ],
+     "pivotPx": [
+      44,
+      21
+     ],
+     "pivotUnity": [
+      0.5,
+      0.571429
+     ]
+    },
+    {
+     "sprite": "CmbResort_WalkSteps_d2",
+     "dir": 2,
+     "rect": [
+      152,
+      0,
+      66,
+      56
+     ],
+     "pivotPx": [
+      33,
+      24
+     ],
+     "pivotUnity": [
+      0.5,
+      0.571429
+     ]
+    },
+    {
+     "sprite": "CmbResort_WalkSteps_d3",
+     "dir": 3,
+     "rect": [
+      220,
+      0,
+      88,
+      74
+     ],
+     "pivotPx": [
+      44,
+      33
+     ],
+     "pivotUnity": [
+      0.5,
+      0.554054
+     ]
+    },
+    {
+     "sprite": "CmbResort_WalkSteps_d4",
+     "dir": 4,
+     "rect": [
+      310,
+      0,
+      60,
+      60
+     ],
+     "pivotPx": [
+      30,
+      26
+     ],
+     "pivotUnity": [
+      0.5,
+      0.566667
+     ]
+    },
+    {
+     "sprite": "CmbResort_WalkSteps_d5",
+     "dir": 5,
+     "rect": [
+      372,
+      0,
+      88,
+      74
+     ],
+     "pivotPx": [
+      44,
+      33
+     ],
+     "pivotUnity": [
+      0.5,
+      0.554054
+     ]
+    },
+    {
+     "sprite": "CmbResort_WalkSteps_d6",
+     "dir": 6,
+     "rect": [
+      462,
+      0,
+      66,
+      56
+     ],
+     "pivotPx": [
+      33,
+      24
+     ],
+     "pivotUnity": [
+      0.5,
+      0.571429
+     ]
+    },
+    {
+     "sprite": "CmbResort_WalkSteps_d7",
+     "dir": 7,
+     "rect": [
+      530,
+      0,
+      88,
+      49
+     ],
+     "pivotPx": [
+      44,
+      21
+     ],
+     "pivotUnity": [
+      0.5,
+      0.571429
+     ]
+    }
+   ]
+  },
+  {
+   "type": "end",
+   "file": "CmbResort_WalkEnd.png",
+   "w": 562,
+   "h": 57,
+   "frames": [
+    {
+     "sprite": "CmbResort_WalkEnd_d0",
+     "dir": 0,
+     "rect": [
+      0,
+      0,
+      60,
+      37
+     ],
+     "pivotPx": [
+      30,
+      20
+     ],
+     "pivotUnity": [
+      0.5,
+      0.459459
+     ]
+    },
+    {
+     "sprite": "CmbResort_WalkEnd_d1",
+     "dir": 1,
+     "rect": [
+      62,
+      0,
+      80,
+      54
+     ],
+     "pivotPx": [
+      40,
+      28
+     ],
+     "pivotUnity": [
+      0.5,
+      0.481481
+     ]
+    },
+    {
+     "sprite": "CmbResort_WalkEnd_d2",
+     "dir": 2,
+     "rect": [
+      144,
+      0,
+      54,
+      44
+     ],
+     "pivotPx": [
+      27,
+      24
+     ],
+     "pivotUnity": [
+      0.5,
+      0.454545
+     ]
+    },
+    {
+     "sprite": "CmbResort_WalkEnd_d3",
+     "dir": 3,
+     "rect": [
+      200,
+      0,
+      80,
+      57
+     ],
+     "pivotPx": [
+      40,
+      31
+     ],
+     "pivotUnity": [
+      0.5,
+      0.45614
+     ]
+    },
+    {
+     "sprite": "CmbResort_WalkEnd_d4",
+     "dir": 4,
+     "rect": [
+      282,
+      0,
+      60,
+      39
+     ],
+     "pivotPx": [
+      30,
+      22
+     ],
+     "pivotUnity": [
+      0.5,
+      0.435897
+     ]
+    },
+    {
+     "sprite": "CmbResort_WalkEnd_d5",
+     "dir": 5,
+     "rect": [
+      344,
+      0,
+      80,
+      57
+     ],
+     "pivotPx": [
+      40,
+      31
+     ],
+     "pivotUnity": [
+      0.5,
+      0.45614
+     ]
+    },
+    {
+     "sprite": "CmbResort_WalkEnd_d6",
+     "dir": 6,
+     "rect": [
+      426,
+      0,
+      54,
+      44
+     ],
+     "pivotPx": [
+      27,
+      24
+     ],
+     "pivotUnity": [
+      0.5,
+      0.454545
+     ]
+    },
+    {
+     "sprite": "CmbResort_WalkEnd_d7",
+     "dir": 7,
+     "rect": [
+      482,
+      0,
+      80,
+      54
+     ],
+     "pivotPx": [
+      40,
+      28
+     ],
+     "pivotUnity": [
+      0.5,
+      0.481481
+     ]
+    }
+   ]
+  }
+ ],
+ "notBakedHere": [
+  {
+   "id": "prop.cmb_lawn_bench_1",
+   "piece": "bench",
+   "group": "B",
+   "drawnBy": "reused: Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_bench.png"
+  },
+  {
+   "id": "prop.cmb_lawn_bench_2",
+   "piece": "bench",
+   "group": "B",
+   "drawnBy": "reused: Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_bench.png"
+  },
+  {
+   "id": "prop.cmb_lawn_bench_3",
+   "piece": "bench",
+   "group": "B",
+   "drawnBy": "reused: Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_bench.png"
+  },
+  {
+   "id": "prop.cmb_resort_flagpole",
+   "piece": "flagpole",
+   "group": "B",
+   "drawnBy": "cmb-marina-kit (Group A): CmbMarina_Flagpole"
+  }
+ ],
+ "files": {
+  "CmbResort_Lodge.png": {
+   "w": 2081,
+   "h": 732,
+   "sha256": "d4923908710044d10a5432affb42dfd8dd85123120f1405082fa599eb5510e2e"
+  },
+  "CmbResort_Lodge_glow.png": {
+   "w": 2081,
+   "h": 732,
+   "sha256": "5d133e3116faee571451ac89f843ab340fa8c1f421b25e384271a32a3211b82f"
+  },
+  "CmbResort_Cottage_a.png": {
+   "w": 264,
+   "h": 248,
+   "sha256": "f10087a92d5e8bc342f3cac980d64f35bf17901c0d0a6652182d909289b0f666"
+  },
+  "CmbResort_Cottage_a_glow.png": {
+   "w": 264,
+   "h": 248,
+   "sha256": "1512f817d090204f86d68f9d28db455f92124722edca4eac3f8e31aa89cfe98a"
+  },
+  "CmbResort_Cottage_b.png": {
+   "w": 232,
+   "h": 301,
+   "sha256": "b62918845a2a6acbdd140d62b24d4c883a569b41cffc19a62956640d818aeffd"
+  },
+  "CmbResort_Cottage_b_glow.png": {
+   "w": 232,
+   "h": 301,
+   "sha256": "983352d190d3a4183197dc9252b6ff7713b7791c001465ed677211cc0cdf27cc"
+  },
+  "CmbResort_Cottage_c.png": {
+   "w": 279,
+   "h": 259,
+   "sha256": "bb2b51d2784ea25a44c6ebfeb5b0e064c8dda99387e96a932d1f9827ec8572d6"
+  },
+  "CmbResort_Cottage_c_glow.png": {
+   "w": 279,
+   "h": 259,
+   "sha256": "1b42f6846cd9e503b94e747e4ff95987041b8f684be668b25aaa385eac14ecbc"
+  },
+  "CmbResort_Cottage_aTurned.png": {
+   "w": 264,
+   "h": 248,
+   "sha256": "6f581c302e8990f87711c6e5af7a25897ee7e494028c0555066b2f27c2a2e28a"
+  },
+  "CmbResort_Cottage_aTurned_glow.png": {
+   "w": 264,
+   "h": 248,
+   "sha256": "9621d334f72019dd347be9035f617b2c5b0f4d1ab6ffe2a8ce2a523bb8ba38dc"
+  },
+  "CmbResort_TerraceTable.png": {
+   "w": 68,
+   "h": 66,
+   "sha256": "251da0a33e8d426e15fd163cadd09dc61b4e592f56f6ff025774aee4eeafe1b6"
+  },
+  "CmbResort_Umbrella_open.png": {
+   "w": 78,
+   "h": 76,
+   "sha256": "c840c297065fd62135939ae9dc9f1b635c170943393943c6a632b8108fab9b83"
+  },
+  "CmbResort_Umbrella_closed.png": {
+   "w": 10,
+   "h": 65,
+   "sha256": "77c1335eff0bff20daa55c35c1b3b491410e22d46aa590dad5297e5526ff8d76"
+  },
+  "CmbResort_Lounger.png": {
+   "w": 30,
+   "h": 58,
+   "sha256": "d5b46983e2a1aff43d6f125db1ede551fb6847d9e2eb0cc134fe7f1246f73272"
+  },
+  "CmbResort_Planter.png": {
+   "w": 44,
+   "h": 32,
+   "sha256": "5526006938e7e25c6b4def2b845a3dc0ddcedb2bc9455a300b2cbd7f89644b13"
+  },
+  "CmbResort_Croquet.png": {
+   "w": 377,
+   "h": 154,
+   "sha256": "b14cdcb36b3018044a3b083b41c2829cabee71041e4d053191d69d26da1f141e"
+  },
+  "CmbResort_Walk_00.png": {
+   "w": 268,
+   "h": 83,
+   "sha256": "d90e75676520a4af7ebde54bb6f6455e2fa8bfca19e8f5bdd574a40efdf6a71f"
+  },
+  "CmbResort_Walk_01.png": {
+   "w": 261,
+   "h": 100,
+   "sha256": "6be961b7d9d786dac9262d833256626945177d0081a6722dd2f35589c8a45288"
+  },
+  "CmbResort_Walk_02.png": {
+   "w": 246,
+   "h": 127,
+   "sha256": "495b902263c4c304e6f385ad7a7e0f0de4b6a1e6f81cba77f969f6503605409f"
+  },
+  "CmbResort_Walk_03.png": {
+   "w": 241,
+   "h": 138,
+   "sha256": "c425732a064894e6777d270d4d687c5047813e172ef453be82fb53b73ade8eb5"
+  },
+  "CmbResort_Walk_04.png": {
+   "w": 235,
+   "h": 142,
+   "sha256": "778cedb743d1494fec5d8c65e301955199d910a5b176782bf19d58c83621f233"
+  },
+  "CmbResort_Walk_05.png": {
+   "w": 226,
+   "h": 149,
+   "sha256": "7303b9848b36fa024e9f7878883cfdb72ebc022a7bf2d1e02908968018374619"
+  },
+  "CmbResort_Walk_06.png": {
+   "w": 225,
+   "h": 150,
+   "sha256": "6000be3227271bf0d89aad51793318d9866570836a938a28e057cd819485f5ae"
+  },
+  "CmbResort_Walk_07.png": {
+   "w": 219,
+   "h": 153,
+   "sha256": "b37f54ea92eb5d7cd7ed0531f9c067314a3a2b0c507707795fdda1c7a1b70b04"
+  },
+  "CmbResort_Walk_08.png": {
+   "w": 207,
+   "h": 159,
+   "sha256": "b88e1696aaf957ae656b184e8147c9f44dcb1bb41d48481cbad8e3d275664895"
+  },
+  "CmbResort_Walk_09.png": {
+   "w": 201,
+   "h": 160,
+   "sha256": "75e1d9bd72173021f13366fbb6c0d6c30fca2817831f57fc61e1f66c9d5f492a"
+  },
+  "CmbResort_Walk_10.png": {
+   "w": 168,
+   "h": 168,
+   "sha256": "4acfbecdeb2a7438908a113693209b9de8c0badc7c3e1495440a11316aebefdb"
+  },
+  "CmbResort_Walk_11.png": {
+   "w": 137,
+   "h": 177,
+   "sha256": "a45cd494dae38ddc54e7a0d4496d35b7d5d7b6dd62df38bbdbc6c125045fa011"
+  },
+  "CmbResort_BankSteps.png": {
+   "w": 160,
+   "h": 556,
+   "sha256": "c024d49575d5c32b62c9f03d7f90c17c0dd83fd65f17f6edf3db9ee2048c00ed"
+  },
+  "CmbResort_PathLamp.png": {
+   "w": 10,
+   "h": 39,
+   "sha256": "22e99238a5be6e6dfc6e555044c0ac8499bab71a601d6d411e052594e882e134"
+  },
+  "CmbResort_GateSign.png": {
+   "w": 114,
+   "h": 76,
+   "sha256": "2cee4b1f3808837c20a1b786dd2c11f281ba318ea0a3fcd52fc7e94414febe79"
+  },
+  "CmbResort_WalkStraight.png": {
+   "w": 308,
+   "h": 61,
+   "sha256": "6553a6e591aea451acbaa0a9427721bac3ddb0dbd41a7b58d14ed279c1f4c5a8"
+  },
+  "CmbResort_WalkBend.png": {
+   "w": 422,
+   "h": 44,
+   "sha256": "e0f0bf7bfab59ad49739051ee7270609938579b64ca4f91edba71633e1b9548a"
+  },
+  "CmbResort_WalkSteps.png": {
+   "w": 618,
+   "h": 74,
+   "sha256": "475079a43412fc52535e1ca68518b7e6c2f6323e896acdb43f38fa3b218e841e"
+  },
+  "CmbResort_WalkEnd.png": {
+   "w": 562,
+   "h": 57,
+   "sha256": "377a493156cfb2a2aa80bb3b69197f4f043049a0706ca58860a25061ee6b933b"
+  }
+ },
+ "sidecars": {
+  "CmbResort_Lodge.gameplay.json": "ca22c956672aefa4984901d94d05c50461f3b3248121a402b9482b59f1c23f95",
+  "CmbResort_Cottage_a.gameplay.json": "e1cb0b3dddd0614bb565fe4fd7fa81cec031e74a5a37867ba7eeaebfb491c4f7",
+  "CmbResort_Cottage_b.gameplay.json": "9e922124efb2dddcb02497c7249324740742cd6540251903a136c469fa9b74f1",
+  "CmbResort_Cottage_c.gameplay.json": "227bb3fca1593984ad4d62961f08e674f42ec1aae085cc150b468d720d88f36c",
+  "CmbResort_Cottage_aTurned.gameplay.json": "13cf87a4c10a4f6db3779fe9a9f51f81fbe0f8f89e975bb171fbf5629d128733",
+  "CmbResort_TerraceTable.gameplay.json": "e6935308f04a5145bd206d2c49117de79b9c65c559eb72b0aff34612ceca5b8b",
+  "CmbResort_Umbrella_open.gameplay.json": "7351070f9b9e2afedbdb0853047b5df0ab8ddd13cc6036114b60a18521041f34",
+  "CmbResort_Umbrella_closed.gameplay.json": "123162e8a83d9c73ed24c1dfc74bb573ca2f912e5564daac4e0136c02b0d0e65",
+  "CmbResort_Lounger.gameplay.json": "bd1732ebb4ae1126b20dbec476416f3ec486dd465a8a7280db27dc7850949ba9",
+  "CmbResort_Planter.gameplay.json": "2b20acd535fc80b1d7b69b232edd4ee5c2fa3896fe7c2cb8e43118f7ca1786a9",
+  "CmbResort_Croquet.gameplay.json": "d7f4983cbccd3a9f75edd4ba92e21d76755aca0d9f80d528fa20ca87c3d8cac0",
+  "CmbResort_Walk_00.gameplay.json": "a202620b5ad1156556af789dd832b7a1122a43b01339a94bfbe16ce4baf873e6",
+  "CmbResort_Walk_01.gameplay.json": "be0ead801a91feef98a280c247d71ac3bf3a8c78ca8e407e52e80563cceaf4e1",
+  "CmbResort_Walk_02.gameplay.json": "81b38d9b13961e8ad9ad65b780e37adc246e71bd59b69ec867cda66e72e22d62",
+  "CmbResort_Walk_03.gameplay.json": "779be885349188e11ede51df9313dd08fc0fcbf79a38f784040eb0fb63ee2364",
+  "CmbResort_Walk_04.gameplay.json": "39cb57b8d9897a54865699c6f12f2fdf43f9fd426f4d31190fb3a9b0821ad5e4",
+  "CmbResort_Walk_05.gameplay.json": "c45d71a5c668b6483be60ebd8c510a362da4cfc7e6cdfa3d4ff571eef92be085",
+  "CmbResort_Walk_06.gameplay.json": "4d580aa34d3d24bad5d9bebeac74cddfe5181db7abb51c02c741f9f7256fbb10",
+  "CmbResort_Walk_07.gameplay.json": "730aad4560e94dd17c4db604650d38dcad3ff54f5a0301f9aecced2bd4ca3064",
+  "CmbResort_Walk_08.gameplay.json": "fe936cb5311911bf414509a7c4e8057ec7f36a6a7ac8a23834f38b4367df72f7",
+  "CmbResort_Walk_09.gameplay.json": "20a87fcf36a3fd220fc725066bf390a0d9b5fe2814307baf534f30ddcce3c393",
+  "CmbResort_Walk_10.gameplay.json": "4f4262aad45ebe1c8123000b9680ed8375a76cf82cf90cbed4db0a310ee2e238",
+  "CmbResort_Walk_11.gameplay.json": "9670b5a5b829c1c43a5176fe7a0858f9e0786339745dc74df79de23d3f6b801d",
+  "CmbResort_BankSteps.gameplay.json": "aa2cc02c6f9923b76e5c19876f99a1a2bacc494487ec2ca47055f48e5fb82900",
+  "CmbResort_PathLamp.gameplay.json": "380c983cb57f16c6add18eadaab38dbc16f4cbf05d83e7e1f46f7284530185a6",
+  "CmbResort_GateSign.gameplay.json": "c902c033f389476ac76997dd5e7e83b4a7ec8db0c0d6605b810fa2bc05769af9"
+ }
+}

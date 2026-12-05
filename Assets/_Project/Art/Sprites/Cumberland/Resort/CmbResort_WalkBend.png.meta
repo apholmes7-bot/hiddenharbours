@@ -1,0 +1,351 @@
+fileFormatVersion: 2
+guid: 36faad1175ed0ef6f3af21f9872d8942
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -922593137241151227
+    second: CmbResort_WalkBend_d0
+  - first:
+      213: 197709378227215833
+    second: CmbResort_WalkBend_d1
+  - first:
+      213: -5469701312377526717
+    second: CmbResort_WalkBend_d2
+  - first:
+      213: -6897843450671530358
+    second: CmbResort_WalkBend_d3
+  - first:
+      213: 6825712550750967978
+    second: CmbResort_WalkBend_d4
+  - first:
+      213: 720318605265674298
+    second: CmbResort_WalkBend_d5
+  - first:
+      213: -5682946955662259155
+    second: CmbResort_WalkBend_d6
+  - first:
+      213: 940364035619359933
+    second: CmbResort_WalkBend_d7
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: CmbResort_WalkBend_d0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 11
+        width: 60
+        height: 33
+      alignment: 9
+      pivot: {x: 0.5, y: 0.818182}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1c5345b299c52c0451d35f1b3b0c688
+      internalID: -922593137241151227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CmbResort_WalkBend_d1
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 1
+        width: 42
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5, y: 0.581395}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87472d59a5fa73e9aab57be0fc756f09
+      internalID: 197709378227215833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CmbResort_WalkBend_d2
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 0
+        width: 43
+        height: 44
+      alignment: 9
+      pivot: {x: 0.023256, y: 0.454545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b2a01126c0d356f058df23f050dc202
+      internalID: -5469701312377526717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CmbResort_WalkBend_d3
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 11
+        width: 59
+        height: 33
+      alignment: 9
+      pivot: {x: 0.355932, y: 0.424242}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c07c5ca9409d9da4f98f06ae1ea4ad5d
+      internalID: -6897843450671530358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CmbResort_WalkBend_d4
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 11
+        width: 60
+        height: 33
+      alignment: 9
+      pivot: {x: 0.5, y: 0.030303}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7028cccc558065626b5db15b9cc79cd
+      internalID: 6825712550750967978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CmbResort_WalkBend_d5
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 0
+        width: 42
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5, y: 0.318182}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4e5e33a121ce3fd0c0a1055ce42c05e
+      internalID: 720318605265674298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CmbResort_WalkBend_d6
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 1
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.976744, y: 0.44186}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c2cc23045bea53dc9bc45e8127f06fd
+      internalID: -5682946955662259155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CmbResort_WalkBend_d7
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 11
+        width: 59
+        height: 33
+      alignment: 9
+      pivot: {x: 0.644068, y: 0.424242}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99123655f9f3e96ca56e92664e6c5d4a
+      internalID: 940364035619359933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 733617aa411a3c654c562643d1beb4e4
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      CmbResort_WalkBend_d0: -922593137241151227
+      CmbResort_WalkBend_d1: 197709378227215833
+      CmbResort_WalkBend_d2: -5469701312377526717
+      CmbResort_WalkBend_d3: -6897843450671530358
+      CmbResort_WalkBend_d4: 6825712550750967978
+      CmbResort_WalkBend_d5: 720318605265674298
+      CmbResort_WalkBend_d6: -5682946955662259155
+      CmbResort_WalkBend_d7: 940364035619359933
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

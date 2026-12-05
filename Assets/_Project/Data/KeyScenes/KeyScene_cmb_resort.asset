@@ -21,7 +21,7 @@ MonoBehaviour:
   - Id: structure.cmb_resort_lodge
     Kind: building
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: resortLodge
     State: 
     At: {x: 225, y: -58}
@@ -65,7 +65,7 @@ MonoBehaviour:
   - Id: structure.cmb_resort_dining_front
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: diningFront
     State: 
     At: {x: 201, y: -69.3}
@@ -101,7 +101,7 @@ MonoBehaviour:
   - Id: prop.cmb_lodge_name_board
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: signBoard
     State: 
     At: {x: 225, y: -69.4}
@@ -128,8 +128,8 @@ MonoBehaviour:
       Value: '"B"'
     - Key: cmb.status
       Value: '"missing"'
-    - Key: cmb.signWaiting
-      Value: '"the resort’s name (none given)"'
+    - Key: cmb.lettering
+      Value: '"THE CUMBERLAND INN"'
     - Key: cmb.lamps
       Value: '"two goosenecks over the board, lit dusk to dawn"'
     - Key: cmb.ownerScene
@@ -137,7 +137,7 @@ MonoBehaviour:
   - Id: prop.cmb_dining_sign
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: signBoard
     State: 
     At: {x: 201, y: -69.6}
@@ -173,7 +173,7 @@ MonoBehaviour:
   - Id: structure.cmb_resort_cottage_1
     Kind: building
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: guestCottage
     State: 
     At: {x: 298, y: -98}
@@ -217,7 +217,7 @@ MonoBehaviour:
   - Id: structure.cmb_resort_cottage_2
     Kind: building
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: guestCottage
     State: 
     At: {x: 318, y: -84}
@@ -261,7 +261,7 @@ MonoBehaviour:
   - Id: structure.cmb_resort_cottage_3
     Kind: building
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: guestCottage
     State: 
     At: {x: 300, y: -68}
@@ -305,7 +305,7 @@ MonoBehaviour:
   - Id: structure.cmb_resort_cottage_4
     Kind: building
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: guestCottage
     State: 
     At: {x: 326, y: -54}
@@ -349,7 +349,7 @@ MonoBehaviour:
   - Id: prop.cmb_terrace_table_1
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: terraceTable
     State: 
     At: {x: 200, y: -76}
@@ -383,7 +383,7 @@ MonoBehaviour:
   - Id: prop.cmb_terrace_umbrella_1
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: umbrella
     State: 
     At: {x: 200, y: -76}
@@ -419,7 +419,7 @@ MonoBehaviour:
   - Id: prop.cmb_terrace_table_2
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: terraceTable
     State: 
     At: {x: 210, y: -76}
@@ -453,7 +453,7 @@ MonoBehaviour:
   - Id: prop.cmb_terrace_umbrella_2
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: umbrella
     State: 
     At: {x: 210, y: -76}
@@ -489,7 +489,7 @@ MonoBehaviour:
   - Id: prop.cmb_terrace_table_3
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: terraceTable
     State: 
     At: {x: 220, y: -76}
@@ -523,7 +523,7 @@ MonoBehaviour:
   - Id: prop.cmb_terrace_umbrella_3
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: umbrella
     State: 
     At: {x: 220, y: -76}
@@ -559,7 +559,7 @@ MonoBehaviour:
   - Id: prop.cmb_terrace_table_4
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: terraceTable
     State: 
     At: {x: 230, y: -76}
@@ -593,7 +593,7 @@ MonoBehaviour:
   - Id: prop.cmb_terrace_umbrella_4
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: umbrella
     State: 
     At: {x: 230, y: -76}
@@ -629,7 +629,7 @@ MonoBehaviour:
   - Id: prop.cmb_terrace_table_5
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: terraceTable
     State: 
     At: {x: 240, y: -76}
@@ -663,7 +663,7 @@ MonoBehaviour:
   - Id: prop.cmb_terrace_umbrella_5
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: umbrella
     State: 
     At: {x: 240, y: -76}
@@ -699,7 +699,7 @@ MonoBehaviour:
   - Id: prop.cmb_terrace_table_6
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: terraceTable
     State: 
     At: {x: 250, y: -76}
@@ -733,7 +733,7 @@ MonoBehaviour:
   - Id: prop.cmb_terrace_umbrella_6
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: umbrella
     State: 
     At: {x: 250, y: -76}
@@ -769,7 +769,7 @@ MonoBehaviour:
   - Id: prop.cmb_lounger_1
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: lounger
     State: 
     At: {x: 204, y: -80.5}
@@ -803,7 +803,7 @@ MonoBehaviour:
   - Id: prop.cmb_lounger_2
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: lounger
     State: 
     At: {x: 214, y: -80.5}
@@ -837,7 +837,7 @@ MonoBehaviour:
   - Id: prop.cmb_lounger_3
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: lounger
     State: 
     At: {x: 236, y: -80.5}
@@ -871,7 +871,7 @@ MonoBehaviour:
   - Id: prop.cmb_lounger_4
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: lounger
     State: 
     At: {x: 246, y: -80.5}
@@ -905,7 +905,7 @@ MonoBehaviour:
   - Id: prop.cmb_planter_1
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: planter
     State: 
     At: {x: 196, y: -70.6}
@@ -939,7 +939,7 @@ MonoBehaviour:
   - Id: prop.cmb_planter_2
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: planter
     State: 
     At: {x: 210, y: -70.6}
@@ -973,7 +973,7 @@ MonoBehaviour:
   - Id: prop.cmb_planter_3
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: planter
     State: 
     At: {x: 240, y: -70.6}
@@ -1007,7 +1007,7 @@ MonoBehaviour:
   - Id: prop.cmb_planter_4
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: planter
     State: 
     At: {x: 254, y: -70.6}
@@ -1041,7 +1041,7 @@ MonoBehaviour:
   - Id: prop.cmb_lawn_bench_1
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: bench
     State: 
     At: {x: 206, y: -81.6}
@@ -1075,7 +1075,7 @@ MonoBehaviour:
   - Id: prop.cmb_lawn_bench_2
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: bench
     State: 
     At: {x: 225, y: -81.6}
@@ -1109,7 +1109,7 @@ MonoBehaviour:
   - Id: prop.cmb_lawn_bench_3
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: bench
     State: 
     At: {x: 244, y: -81.6}
@@ -1143,7 +1143,7 @@ MonoBehaviour:
   - Id: prop.cmb_croquet_set
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: croquetSet
     State: 
     At: {x: 160, y: -55}
@@ -1179,7 +1179,7 @@ MonoBehaviour:
   - Id: structure.cmb_boardwalk_00
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: boardwalk
     State: 
     At: {x: 189.12, y: -63.04}
@@ -1219,7 +1219,7 @@ MonoBehaviour:
   - Id: structure.cmb_boardwalk_01
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: boardwalk
     State: 
     At: {x: 181.35, y: -65.11}
@@ -1259,7 +1259,7 @@ MonoBehaviour:
   - Id: structure.cmb_boardwalk_02
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: boardwalk
     State: 
     At: {x: 174.4, y: -68.8}
@@ -1299,7 +1299,7 @@ MonoBehaviour:
   - Id: structure.cmb_boardwalk_03
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: boardwalk
     State: 
     At: {x: 168.05, y: -73.74}
@@ -1339,7 +1339,7 @@ MonoBehaviour:
   - Id: structure.cmb_boardwalk_04
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: boardwalk
     State: 
     At: {x: 161.71, y: -78.67}
@@ -1379,7 +1379,7 @@ MonoBehaviour:
   - Id: structure.cmb_boardwalk_05
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: boardwalk
     State: 
     At: {x: 155.85, y: -84.15}
@@ -1419,7 +1419,7 @@ MonoBehaviour:
   - Id: structure.cmb_boardwalk_06
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: boardwalk
     State: 
     At: {x: 150.17, y: -89.83}
@@ -1459,7 +1459,7 @@ MonoBehaviour:
   - Id: structure.cmb_boardwalk_07
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: boardwalk
     State: 
     At: {x: 144.48, y: -95.52}
@@ -1499,7 +1499,7 @@ MonoBehaviour:
   - Id: structure.cmb_boardwalk_08
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: boardwalk
     State: 
     At: {x: 139.29, y: -101.62}
@@ -1539,7 +1539,7 @@ MonoBehaviour:
   - Id: structure.cmb_boardwalk_09
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: boardwalk
     State: 
     At: {x: 134.46, y: -108.05}
@@ -1579,7 +1579,7 @@ MonoBehaviour:
   - Id: structure.cmb_boardwalk_10
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: boardwalk
     State: 
     At: {x: 129.81, y: -114.56}
@@ -1619,7 +1619,7 @@ MonoBehaviour:
   - Id: structure.cmb_boardwalk_11
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: boardwalk
     State: 
     At: {x: 127.27, y: -122.19}
@@ -1659,7 +1659,7 @@ MonoBehaviour:
   - Id: structure.cmb_marina_steps
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: bankSteps
     State: 
     At: {x: 223, y: -93}
@@ -1701,7 +1701,7 @@ MonoBehaviour:
   - Id: prop.cmb_resort_path_lamp_01
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: pathLamp
     State: 
     At: {x: 184.09, y: -66.03}
@@ -1735,7 +1735,7 @@ MonoBehaviour:
   - Id: prop.cmb_resort_path_lamp_02
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: pathLamp
     State: 
     At: {x: 168.4, y: -75.49}
@@ -1769,7 +1769,7 @@ MonoBehaviour:
   - Id: prop.cmb_resort_path_lamp_03
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: pathLamp
     State: 
     At: {x: 154.14, y: -88.12}
@@ -1803,7 +1803,7 @@ MonoBehaviour:
   - Id: prop.cmb_resort_path_lamp_04
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: pathLamp
     State: 
     At: {x: 141.05, y: -101.94}
@@ -1837,7 +1837,7 @@ MonoBehaviour:
   - Id: prop.cmb_resort_path_lamp_05
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: pathLamp
     State: 
     At: {x: 130.57, y: -117.36}
@@ -1871,7 +1871,7 @@ MonoBehaviour:
   - Id: prop.cmb_resort_path_lamp_06
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: pathLamp
     State: 
     At: {x: 267.22, y: -74.15}
@@ -1905,7 +1905,7 @@ MonoBehaviour:
   - Id: prop.cmb_resort_path_lamp_07
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: pathLamp
     State: 
     At: {x: 286.69, y: -75.55}
@@ -1939,7 +1939,7 @@ MonoBehaviour:
   - Id: prop.cmb_resort_path_lamp_08
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: pathLamp
     State: 
     At: {x: 305.68, y: -71.14}
@@ -1973,7 +1973,7 @@ MonoBehaviour:
   - Id: prop.cmb_resort_path_lamp_09
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: pathLamp
     State: 
     At: {x: 321.46, y: -59.68}
@@ -2007,7 +2007,7 @@ MonoBehaviour:
   - Id: prop.cmb_resort_path_lamp_10
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: pathLamp
     State: 
     At: {x: 329.92, y: -76.1}
@@ -2041,7 +2041,7 @@ MonoBehaviour:
   - Id: prop.cmb_resort_path_lamp_11
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: pathLamp
     State: 
     At: {x: 319.91, y: -92.95}
@@ -2075,7 +2075,7 @@ MonoBehaviour:
   - Id: prop.cmb_resort_path_lamp_12
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: pathLamp
     State: 
     At: {x: 306.46, y: -103.2}
@@ -2109,7 +2109,7 @@ MonoBehaviour:
   - Id: prop.cmb_resort_gate_sign
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B, planned)'
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
     Piece: gateSign
     State: 
     At: {x: 238.5, y: 1.5}
@@ -2137,9 +2137,9 @@ MonoBehaviour:
     - Key: cmb.status
       Value: '"missing"'
     - Key: cmb.size
-      Value: '[2.4, 0.4, 2.4]'
-    - Key: cmb.signWaiting
-      Value: '"the resort’s name (none given)"'
+      Value: '[3.5, 0.4, 2.4]'
+    - Key: cmb.lettering
+      Value: '"THE CUMBERLAND INN"'
     - Key: cmb.question
       Value: '"Q1"'
     - Key: cmb.ownerScene
