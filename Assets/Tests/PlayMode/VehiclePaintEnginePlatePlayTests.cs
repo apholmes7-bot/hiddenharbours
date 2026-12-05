@@ -250,6 +250,17 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return FourSchemesBesideTheSedanAndADually("Assets/_Project/Data/Vehicles/Suv4Door.asset", "suv");
         }
 
+        /// <summary>
+        /// The compact tractor by day, laid out as the SUV's plate: her four schemes in a row, then a Dually,
+        /// a sedan and the tractor in her first scheme for scale. Plates are <c>tractor_day_native.png</c> /
+        /// <c>tractor_day_4x.png</c> and <c>tractor_schemes.txt</c>.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator CompactTractorsInTheirFourSchemes_BesideASedanAndADually_ByDay()
+        {
+            yield return FourSchemesBesideTheSedanAndADually("Assets/_Project/Data/Vehicles/CompactTractor.asset", "tractor");
+        }
+
         IEnumerator FourSchemesBesideTheSedanAndADually(string defPath, string prefix)
         {
             string dir = System.Environment.GetEnvironmentVariable(EnvDir);

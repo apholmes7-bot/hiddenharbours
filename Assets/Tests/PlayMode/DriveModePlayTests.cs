@@ -500,6 +500,19 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return EnterDriveForwardAndLeave("Assets/_Project/Data/Vehicles/Suv4Door.asset", "SUV");
         }
 
+        /// <summary>The compact tractor through her SHIPPED assets: an open station, so the way in is her
+        /// step and her seat is out in the open (the driver is shown, not hidden behind glass). In at the
+        /// step, forward along her nose under a held throttle, stopped, and off again.</summary>
+        [UnityTest]
+        public IEnumerator TheShippedCompactTractorIsMountedDrivenForwardAndLeft()
+        {
+            var shipped = UnityEditor.AssetDatabase.LoadAssetAtPath<VehicleDef>("Assets/_Project/Data/Vehicles/CompactTractor.asset");
+            Assert.IsNotNull(shipped, "the shipped compact tractor def is missing from Data/Vehicles.");
+            Assert.IsTrue(shipped.Mesh != null && shipped.Mesh.ShowsDriver,
+                "the compact tractor's station is open: her mesh must publish a driver seat so the driver is drawn.");
+            yield return EnterDriveForwardAndLeave("Assets/_Project/Data/Vehicles/CompactTractor.asset", "compact tractor");
+        }
+
         /// <summary>
         /// One shipped road car, end to end: parked as a builder parks a truck, the player at her real
         /// driver's door, the one interact verb takes the wheel, a held throttle drives her forward along
