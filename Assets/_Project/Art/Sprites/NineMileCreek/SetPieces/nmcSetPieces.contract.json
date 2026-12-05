@@ -744,7 +744,7 @@
                     "opaque": 273838
                 }
             ],
-            "optionsJson": "{\"text\":\"RESTAURANT\",\"paint\":\"butter\",\"lights\":true,\"deck\":true,\"patio\":5.4}",
+            "optionsJson": "{\"text\":\"THE SANDBAR\",\"paint\":\"butter\",\"lights\":true,\"deck\":true,\"patio\":5.4}",
             "variants": []
         },
         {
@@ -1007,7 +1007,7 @@
         }
     ],
     "kitVersion": "1.4.0",
-    "todaySha256Lf": "7c55cbb1e5989e66cfb83bd48a48120d1f270bd2c558e8e1e62c2fa0e20609b2",
+    "todaySha256Lf": "4ca6f6d67a319e60d3e5416b410e51b4c44fbabc733522953a46e4e6105ee9ff",
     "skyJson": "{\"time\":14,\"cloud\":0.1,\"wind\":0.3}",
     "bakedLit": 0.0,
     "outline": false,

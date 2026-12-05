@@ -410,7 +410,7 @@
     id: 'structure.nmc_restaurant', name: 'The restaurant', defType: 'SetPieceDef', scene: 'keyscene.nmc_wharf',
     layer: 'raised', walk: 'solid', mount: 'ground',
     footprints: [[[-8, -4.5], [8, -4.5], [8, 4.5], [-8, 4.5]], [[-8, 4.5], [11.6, 4.5], [11.6, 14.0], [-8, 14.0]], [[8, -3.2], [11.6, -3.2], [11.6, 4.5], [8, 4.5]]],
-    defaults: { text: 'RESTAURANT', paint: 'butter', lights: true, deck: true, patio: 5.4 },
+    defaults: { text: 'THE SANDBAR', paint: 'butter', lights: true, deck: true, patio: 5.4 },
     build(o) {
       const out = [], X0 = -8, X1 = 8, Y0 = -4.5, Y1 = 4.5, ZW = 3.4, wall = o.paint === 'red' ? 'red' : 'butter';
       box(out, X0 - 0.05, X1 + 0.05, Y0 - 0.05, Y1 + 0.05, -0.3, 0.02, 'conc', 'foundation', { noTop: true });
