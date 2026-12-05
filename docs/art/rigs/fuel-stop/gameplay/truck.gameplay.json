@@ -234,6 +234,7 @@
   },
   "notes": "Footprint bounds are not walk blockers: canopy lanes and store doors must remain open. Collision and light placement are verified in the scene phase."
  },
+ "era": "contemporary",
  "lamps": [
   {
    "at": [

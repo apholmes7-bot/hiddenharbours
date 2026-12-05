@@ -8,6 +8,8 @@ const scripts = ['docs/art/rigs/nmc-set-pieces-kit/lib/weatherSky.js',
 const ctx = vm.createContext({console});
 for (const file of scripts) vm.runInContext(fs.readFileSync(path.join(ROOT, file), 'utf8'), ctx, {filename: file});
 const NM = ctx.FuelStopGameplay;
+// the station's era, which its signs and lamps follow (rustic, mid or contemporary): a contemporary stop, so neon and LED stand
+const ERA = 'contemporary';
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 function writeToday(target) {
   const pieces = NM.KEYS.map(key => ({key, id: NM.PIECES[key].id, scene: NM.PIECES[key].scene,
@@ -24,7 +26,7 @@ function writeToday(target) {
   fs.mkdirSync(sidecars, {recursive: true});
   const derivedFromRigSha256 = sha(Buffer.from(fs.readFileSync(path.join(KIT, 'fuelStopRig.js'), 'utf8').replaceAll('\r\n', '\n')));
   for (const p of pieces) fs.writeFileSync(path.join(sidecars, p.key + '.gameplay.json'),
-    JSON.stringify({derivedFromRigSha256, gameplay: p.gameplay,
+    JSON.stringify({derivedFromRigSha256, gameplay: p.gameplay, era: ERA,
       lamps: ctx.FuelStop.lamps(p.key, {}), blankBoards: ctx.FuelStop.boards(p.key, {}),
       litSigns: ctx.FuelStop.signs(p.key, {})}, null, 1) + '\n');
   return today;
@@ -34,4 +36,4 @@ if (require.main === module) {
   if (!target) throw new Error('Pass the output today.json path');
   console.log('WROTE ' + writeToday(path.resolve(target)).pieces.length + ' pieces');
 }
-module.exports = {writeToday, NM, ctx, ROOT, scripts};
+module.exports = {writeToday, ERA, NM, ctx, ROOT, scripts};

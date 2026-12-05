@@ -77,6 +77,8 @@ the data.
 - Every lamp in a sidecar carries its kind and colour (`LAMP`): the store's door and sign lamps are incandescent, the
   canopy and semi lane under-lights LED, the store's ceiling fluorescent, the lot light sodium.
 
+- Every sidecar records the station's `era` (`contemporary`, set in `write-today.cjs`), which its neon and LED follow.
+
 `check-sheets.cjs --pixels` holds every glow sheet to the rig, pixel for pixel.
 
 ## Review sheets

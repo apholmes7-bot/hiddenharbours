@@ -238,11 +238,14 @@ namespace HiddenHarbours.Tests.RigBaking
         public void EveryLamp_CarriesItsKindAndColour_TheCanopyLightsAreLed_AndLitSignLettersAreTube()
         {
             foreach (string file in Directory.GetFiles(FuelStopSidecars, "*.gameplay.json"))
+            {
+                Assert.That(Str(Json(file), "era"), Is.EqualTo("contemporary"), file + ": the station is contemporary, so its neon and LED stand");
                 foreach (object lamp in Items(Json(file), "lamps"))
                 {
                     Assert.That(LampKinds, Does.Contain(Str(lamp, "kind")), file + ": a lamp's kind");
                     Hex(Str(lamp, "colour"));
                 }
+            }
             var canopy = Items(Json(FuelStopSidecars + "canopy.gameplay.json"), "lamps");
             Assert.That(canopy, Is.Not.Empty, "the canopy's under-lights are recorded as lamps");
             Assert.That(canopy.Select(l => Str(l, "kind")).Distinct(), Is.EqualTo(new[] { "led" }), "the canopy's under-lights are LED");
