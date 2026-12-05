@@ -64,8 +64,10 @@ The walk-blocking outline is each sidecar's `colliders`; the floors the player s
 - **Lights** are in each sidecar, never painted: each cottage's door or porch lamp, the lodge's door lamps, verandah
   lights and goosenecks, the path lamps' lanterns, the gate sign's four goosenecks. Each says `castsShadows: true`, with a pixel anchor, a height and a
   reach, and names its kind and that kind's colour (`lampKind`, `colour`, from `cmb-marina-kit/lib/lampKinds.cjs`), after the owner's
-  rulings of 2026-12-05: the cottages' porch lamps, the door lanterns and the verandah's lights are incandescent, warm (`#ffc774`);
-  the path lamps and the signs' goosenecks are new LED fittings, cool white (`#f2f5ff`). The boards are painted, lit from outside by
+  rulings of 2026-12-05. Lamps follow the building's era (round 7), recorded in the sidecar as `era`: the guest cottages are old
+  island summer cottages, `rustic`, so their porch and door lamps are incandescent, warm (`#ffc774`); the lodge is the resort's newer
+  main building, `contemporary`, and so are its gate sign and the path lamps, so every lamp on them is LED, cool white (`#f2f5ff`):
+  the lodge's door lanterns and verandah lights, the path lamps and the signs' goosenecks. The boards are painted, lit from outside by
   their goosenecks, so none has a glow picture of its own.
 
 ## The boardwalk

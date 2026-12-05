@@ -77,12 +77,12 @@
     marineWin(C, front, SHOP); for (const h of CLUB) marineWin(C, front, h); for (const h of LOCK) marineWin(C, front, h, { glass: 'frost' });
     glassDoor(C, front, SDOOR, { leaves: 1, mat: 'fence' }); glassDoor(C, front, MAIN, { leaves: 2, mat: 'fence' });
     box(C, -11.2, -8.8, n0 - 0.8, n0, 0, fz, 'conc', { tag: 'shop.landing' }); box(C, -10.6, -9.4, n0 - 1.1, n0 - 0.8, 0, fz * 0.5, 'conc', { tag: 'shop.step' });
-    lantern(C, front.M, U(-11.05), fz + 1.6); lantern(C, front.M, U(-8.95), fz + 1.6);
+    lantern(C, front.M, U(-11.05), fz + 1.6, 'LED'); lantern(C, front.M, U(-8.95), fz + 1.6, 'LED');
     board(C, 'proShop', -11.6, -8.4, n0, fz + 2.12, fz + 2.55, { words: 'PRO SHOP', mat: 'fence', ink: 'trimW' });
     // the ends and the back: the club room's glass doors onto the deck, a window each side; the pro shop's west window; the kitchen door
     const DECKDOOR = { u0: 8, u1: 10, z0: fz, z1: fz + 2.3 }, EW = [{ u0: 3, u1: 5, z0: fz + 0.5, z1: fz + 2.4 }, { u0: 13, u1: 15, z0: fz + 0.5, z1: fz + 2.4 }];
     const east = sideWall(C, n0, n1, e1, eave, 1, { z0: fz, holes: [DECKDOOR].concat(EW) });
-    glassDoor(C, east, DECKDOOR, { leaves: 2, mat: 'fence' }); for (const h of EW) marineWin(C, east, h); lantern(C, east.M, 7.55, fz + 1.6); lantern(C, east.M, 10.45, fz + 1.6);
+    glassDoor(C, east, DECKDOOR, { leaves: 2, mat: 'fence' }); for (const h of EW) marineWin(C, east, h); lantern(C, east.M, 7.55, fz + 1.6, 'LED'); lantern(C, east.M, 10.45, fz + 1.6, 'LED');
     const WW = { u0: 10, u1: 12.4, z0: fz + 0.55, z1: fz + 2.1 }, west = sideWall(C, n0, n1, e0, eave, -1, { z0: fz, holes: [WW] }); marineWin(C, west, WW);
     northWall(C, e0, e1, n1, eave, { z0: fz });
     for (const e of [e0, e1]) for (const n of [n0, n1]) box(C, e - 0.1, e + 0.1, n - 0.1, n + 0.1, fz, eave - 0.1, 'trimW', { tag: 'trim.corner' });
@@ -96,7 +96,7 @@
     southWall(C, -pe, pe, pn, pk, { mat: 'trimW', tex: TEX.clap, z0: fr1, outline: [[0, fr1], [2 * pe, fr1], [pe, pk - HEAD]] });
     gableNC(C, -pe, pe, pn, n0 + (pk - eave) / p + 0.4, fr1, pp, 0.2, 'roofA');
     board(C, 'name', -2.3, 2.3, pn - 0.12, fr0 + 0.07, fr1 - 0.07, { words: 'CUMBERLAND LINKS', mat: 'fence', d: 0.04 });
-    lamp(C, 0, pn + 1.1, fr0 - 0.1, '#ffd9a0', 0.5, 4.5); kindLast(C, 'incandescent');   // the porch lamp
+    lamp(C, 0, pn + 1.1, fr0 - 0.1, '#ffd9a0', 0.5, 4.5); kindLast(C, 'LED');   // the porch lamp: the clubhouse is contemporary, so LED (round 7)
     // the deck over the 18th green: boards on a lattice skirt, a rail open at the east steps, two tables
     const d0 = e1, d1 = 16, dn0 = -6, dn1 = 6, dz = fz;
     box(C, d0, d1, dn0, dn1, 0, dz, 'deck', { tag: 'deck', topTex: TEX.boardsE, s: { mat: 'trimW', tex: TEX.grille }, noW: true });

@@ -103,7 +103,13 @@ row(!missing.length && shop && nights, 'group-c', LIST.length + ' items of the h
 { const LKc = require('../../cmb-marina-kit/lib/lampKinds.cjs'), byKind = {}; let ok = true;
   for (const q of done) for (const l of ((side(q.sp.name).light || {}).lights || [])) { ok = ok && LKc.KINDS[l.lampKind] === l.colour; (byKind[l.lampKind] = byKind[l.lampKind] || new Set()).add(q.sp.name.replace('CmbCourse_', '')); }
   const names = Object.keys(byKind).sort();
-  ok = ok && names.join() === 'LED,incandescent' && byKind.LED.has('DriveLamp') && byKind.LED.has('GateSign') && !byKind.incandescent.has('DriveLamp') && byKind.incandescent.has('Clubhouse');
+  ok = ok && names.join() === 'LED' && byKind.LED.has('DriveLamp') && byKind.LED.has('GateSign') && byKind.LED.has('Clubhouse');   // round 7: the club is contemporary, every lamp LED
   row(ok, 'lamp-kinds', names.map(k => k + ' (' + LKc.KINDS[k] + '): ' + [...byKind[k]].join(', ')).join('; ')); }
+// eras (round 7): the clubhouse, and every piece with a lamp or a board (the gate sign, the drive lamps, the hole boards), say
+// contemporary; no other sidecar names one
+{ const wrong = [], got = [];
+  for (const q of done) { const sc = side(q.sp.name), needs = q.sp.building || ((sc.light || {}).lights || []).length || (sc.boards || []).length;
+    if (needs ? sc.era !== 'contemporary' : sc.era !== undefined) wrong.push(q.sp.name); else if (needs) got.push(q.sp.name.replace('CmbCourse_', '')); }
+  row(!wrong.length && got.includes('Clubhouse'), 'eras', got.length + ' sidecars contemporary: ' + got.join(', ') + (wrong.length ? '; wrong: ' + wrong.join(', ') : '')); }
 console.log('RESULT  ' + (n - bad) + ' / ' + n + ' passed' + (bad ? ', ' + bad + ' FAILED' : ''));
 process.exitCode = bad ? 1 : 0;

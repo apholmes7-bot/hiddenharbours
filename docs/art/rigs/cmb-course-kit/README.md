@@ -105,9 +105,10 @@ stands on are its `decks`.
   clubhouse's name board reads CUMBERLAND LINKS on one line; the gate sign reads CUMBERLAND / LINKS on both faces, widened
   to 2.74 m to fit (the resort's sign widens the same way for its own words). Every board's corners are in its sidecar.
 - Every lamp names its kind and that kind's colour (`lampKind`, `colour`, from `cmb-marina-kit/lib/lampKinds.cjs`), after
-  the owner's rulings of 2026-12-05: the clubhouse's door lanterns and porch lamp are incandescent, warm (`#ffc774`); the
-  drive lamps and the signs' goosenecks are new LED fittings, cool white (`#f2f5ff`). The boards are painted, lit from
-  outside, so none has a glow picture of its own.
+  the owner's rulings of 2026-12-05. Lamps follow the building's era (round 7), recorded in the sidecar as `era`: the links and
+  its clubhouse are new, so the clubhouse, the gate sign, the drive lamps and the hole boards are `contemporary`, and every lamp
+  is LED, cool white (`#f2f5ff`): the clubhouse's door lanterns and porch lamp, the drive lamps and the signs' goosenecks. The
+  boards are painted, lit from outside, so none has a glow picture of its own.
 
 ## What existed and is reused
 

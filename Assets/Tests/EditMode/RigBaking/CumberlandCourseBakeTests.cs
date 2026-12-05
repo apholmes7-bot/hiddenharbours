@@ -160,7 +160,9 @@ namespace HiddenHarbours.Tests.RigBaking
                 foreach (string key in new[] { "\"foot\"", "\"colliders\"", "\"decks\"", "\"sort\"", "\"walk\"", "\"layer\"", "\"sprite\"" })
                     Assert.That(text, Does.Contain(key), s.Sprite + " sidecar lacks " + key);
                 Assert.That(Regex.Matches(text, "\"castsShadows\": true").Count, Is.EqualTo(s.Lights), s.Sprite + ": every light casts shadows");
-                Assert.That(Regex.Matches(text, "\"lampKind\": \"(LED\",\\s*\"colour\": \"#f2f5ff|incandescent\",\\s*\"colour\": \"#ffc774)\"").Count, Is.EqualTo(s.Lights), s.Sprite + ": every lamp is a new LED fitting or an incandescent porch lamp, each in its kind's colour");
+                // the owner's round 7: the club is new, contemporary, so every lamp on it is LED and its era is recorded
+                Assert.That(Regex.Matches(text, "\"lampKind\": \"LED\",\\s*\"colour\": \"#f2f5ff\"").Count, Is.EqualTo(s.Lights), s.Sprite + ": every lamp is an LED fitting, cool white");
+                if (s.Lights > 0 || s.Building) Assert.That(text, Does.Contain("\"era\": \"contemporary\""), s.Sprite + ": its era is recorded");
             }
         }
 

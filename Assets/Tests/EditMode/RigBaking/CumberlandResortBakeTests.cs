@@ -157,7 +157,11 @@ namespace HiddenHarbours.Tests.RigBaking
                 foreach (string key in new[] { "\"foot\"", "\"colliders\"", "\"decks\"", "\"sort\"", "\"walk\"", "\"layer\"", "\"sprite\"" })
                     Assert.That(text, Does.Contain(key), s.Sprite + " sidecar lacks " + key);
                 Assert.That(Regex.Matches(text, "\"castsShadows\": true").Count, Is.EqualTo(s.Lights), s.Sprite + ": every light casts shadows");
-                Assert.That(Regex.Matches(text, "\"lampKind\": \"(LED\",\\s*\"colour\": \"#f2f5ff|incandescent\",\\s*\"colour\": \"#ffc774)\"").Count, Is.EqualTo(s.Lights), s.Sprite + ": every lamp is a new LED fitting or an incandescent porch lamp, each in its kind's colour");
+                // the owner's round 7: the cottages are rustic, warm incandescent lamps; the lodge, its gate sign and the path lamps contemporary, LED
+                bool rustic = s.Sprite.Contains("Cottage_");
+                string kind = rustic ? "\"lampKind\": \"incandescent\",\\s*\"colour\": \"#ffc774\"" : "\"lampKind\": \"LED\",\\s*\"colour\": \"#f2f5ff\"";
+                Assert.That(Regex.Matches(text, kind).Count, Is.EqualTo(s.Lights), s.Sprite + ": every lamp fits the building's era, in its kind's colour");
+                if (s.Lights > 0 || s.Building) Assert.That(text, Does.Contain("\"era\": \"" + (rustic ? "rustic" : "contemporary") + "\""), s.Sprite + ": its era is recorded");
             }
         }
 

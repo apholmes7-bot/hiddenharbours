@@ -102,6 +102,7 @@
  "stations": [],
  "options": {},
  "boards": [],
+ "era": "contemporary",
  "light": {
   "emitters": [
    "glow"
