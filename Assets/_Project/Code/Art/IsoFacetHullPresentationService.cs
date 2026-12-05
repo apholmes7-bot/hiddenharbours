@@ -393,7 +393,7 @@ namespace HiddenHarbours.Art
             {
                 ramps[m] = def.Ramps[m].Colors;
                 offsets[m] = def.Ramps[m].Offset;
-                dither[m] = def.Ramps[m].DitherWeight;
+                dither[m] = def.FlatTones ? IsoFacetRampMeta.FlatWeight : def.Ramps[m].DitherWeight;
             }
 
             return new IsoFacetPropSetup
@@ -444,6 +444,18 @@ namespace HiddenHarbours.Art
         /// one-argument call, which is the A/B contract <c>HullPaintSchemeApplicationTests</c> pins.</para>
         /// </summary>
         public static IsoFacetHullSetup ToSetup(HullMeshDef def, HullPaintSchemeDef scheme = null)
+            => ToSetup(def, scheme, def.FlatTones);
+
+        /// <summary>
+        /// The def as its RIG drew it: every ramp keeps its own dither weight whatever
+        /// <see cref="HullMeshDef.FlatTones"/> says. Only for comparisons whose truth is a sheet the
+        /// rig baked (the mesh-vs-sheet acceptance fixtures) — the game always goes through
+        /// <see cref="ToSetup(HullMeshDef, HullPaintSchemeDef)"/>.
+        /// </summary>
+        public static IsoFacetHullSetup ToRigToneSetup(HullMeshDef def, HullPaintSchemeDef scheme = null)
+            => ToSetup(def, scheme, flatTones: false);
+
+        static IsoFacetHullSetup ToSetup(HullMeshDef def, HullPaintSchemeDef scheme, bool flatTones)
         {
             var table = scheme != null && scheme.IsUsableFor(def) ? scheme.Ramps : def.Ramps;
 
@@ -454,7 +466,8 @@ namespace HiddenHarbours.Art
             {
                 ramps[m] = table[m].Colors;
                 offsets[m] = table[m].Offset;
-                dither[m] = table[m].DitherWeight;
+                // Flat tones are a fact of the HULL, so they hold under any paint scheme too.
+                dither[m] = flatTones ? IsoFacetRampMeta.FlatWeight : table[m].DitherWeight;
             }
 
             // THE INTERIOR PALETTE IS NOT REPAINTED BY AN EXTERIOR SCHEME. A paint scheme is a
@@ -469,7 +482,7 @@ namespace HiddenHarbours.Art
             {
                 interiorRamps[m] = interiorTable[m].Colors;
                 interiorOffsets[m] = interiorTable[m].Offset;
-                interiorDither[m] = interiorTable[m].DitherWeight;
+                interiorDither[m] = flatTones ? IsoFacetRampMeta.FlatWeight : interiorTable[m].DitherWeight;
             }
 
             return new IsoFacetHullSetup

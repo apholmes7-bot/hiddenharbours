@@ -178,9 +178,14 @@ Shader "HiddenHarbours/SpriteShadow"
         ZTest LEqual
 
         // ONE SHADE PER PIXEL. See the header: the first shadow to reach a pixel claims it.
+        // The shade owns the low seven bits only (127). The top bit (128) is the lamp pool's roof mask
+        // (LitSprite _PoolMaskStencil): the shade neither reads it, so a marked roof still takes exactly one
+        // shadow, nor clears it, so a shadow on a roof never lets a ground pool paint that roof.
         Stencil
         {
             Ref [_StencilRef]
+            ReadMask 127
+            WriteMask 127
             Comp [_StencilComp]
             Pass [_StencilPass]
         }

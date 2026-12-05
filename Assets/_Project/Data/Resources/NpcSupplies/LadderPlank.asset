@@ -31,5 +31,25 @@ MonoBehaviour:
     Hints:
     - NpcId: npc.junior_poirier
       Line: 'The cottage on the brow above the Whelps. Cliff walk, off the slip road. Early morning and afternoons they''re on the doorstep; late morning and evening they''re out at the bench.'
+      Hours:
+      - StationId: station.st_peters.whelps_cottage_door
+        FromHour: 7
+        ToHour: 10
+      - StationId: station.st_peters.whelps_cottage_door
+        FromHour: 13
+        ToHour: 17
+      - StationId: station.st_peters.whelps_lookout_bench
+        FromHour: 10
+        ToHour: 13
+      - StationId: station.st_peters.whelps_lookout_bench
+        FromHour: 17
+        ToHour: 20
     - NpcId: npc.rose_macisaac
       Line: 'Over the Whelps, on the brow, there''s a cottage. Take the cliff walk from the slip road. Catch them at the door after one, or before ten.'
+      Hours:
+      - StationId: station.st_peters.whelps_cottage_door
+        FromHour: 13
+        ToHour: 17
+      - StationId: station.st_peters.whelps_cottage_door
+        FromHour: 7
+        ToHour: 10

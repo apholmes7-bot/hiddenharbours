@@ -30,6 +30,23 @@ MonoBehaviour:
   - Flag: st_peters.dory_clue.paint.3
     Hints:
     - NpcId: npc.aunt_ginny
-      Line: 'The keeper at the north-east light. Up past the cannery and onto the Head. By day the keeper''s out in the yard.'
+      Line: 'The keeper at the north-east light. Up past the cannery and onto the Head. Mornings and afternoons he''s at the tower door.'
+      Hours:
+      - StationId: station.st_peters.light_tower_door
+        FromHour: 6
+        ToHour: 12
+      - StationId: station.st_peters.light_tower_door
+        FromHour: 14
+        ToHour: 17
     - NpcId: npc.junior_poirier
       Line: 'Past the cannery there''s a rise onto the Head. The keeper''s at the tower door from six, out in the yard over midday, and indoors after nine.'
+      Hours:
+      - StationId: station.st_peters.light_tower_door
+        FromHour: 6
+        ToHour: 12
+      - StationId: station.st_peters.light_yard
+        FromHour: 12
+        ToHour: 14
+      - StationId: station.st_peters.light_keepers_house
+        FromHour: 21
+        ToHour: 6

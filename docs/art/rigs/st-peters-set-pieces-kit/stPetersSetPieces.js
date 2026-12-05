@@ -62,6 +62,34 @@
     ribs: (u) => ((u / 0.16) % 1 + 1) % 1 < 0.45 ? 0 : -1,
     boards: (u, v) => ((v / 0.2) % 1 + 1) % 1 < 0.16 ? -1 : 0,
   };
+  /* 12-05 ruling: no dots, no outlines. The same patterns in flat stepped tones (the default): every mark at least two
+     screen pixels across at the steepest foreshortening a face gets, so a mortar course runs unbroken, a joint is a block
+     and a rib is a band; what projection still breaks up the frame's despeckle cleans (FLAT_TEX.speck). The frames ask
+     the coastal light for its flat steps. {flat:false} draws the old picture byte for byte. */
+  const FLAT_TEX = { line: 0.07, joint: 0.10, brick: { course: 0.3, width: 0.46 }, ribs: { pitch: 0.32, lit: 0.5 }, boards: { lap: 0.26 }, speck: 4 };
+  const md1 = (a, m) => a - Math.floor(a / m) * m;
+  const TEXF = {
+    brick: (u, v) => { const Q = FLAT_TEX.brick, c = Math.floor(v / Q.course); if (md1(v, Q.course) < FLAT_TEX.line) return -1; return md1(u + (c & 1) * Q.width * 0.5, Q.width) < FLAT_TEX.joint ? -1 : 0; },
+    ribs: (u) => md1(u, FLAT_TEX.ribs.pitch) < FLAT_TEX.ribs.pitch * FLAT_TEX.ribs.lit ? 0 : -1,
+    boards: (u, v) => md1(v, FLAT_TEX.boards.lap) < FLAT_TEX.line ? -1 : 0,
+  };
+  const FLATOF = new Map(Object.keys(TEX).map(k => [TEX[k], TEXF[k]]));
+  const isFlat = (o) => !(o && o.flat === false);
+  /* a patch of one texture tone on one textured face smaller than FLAT_TEX.speck px takes the tone most of its neighbours
+     on that face share; silhouettes, emitters and untextured faces are never touched (the house rig's pass) */
+  function despeckle(fr) {
+    const gb = fr.gb, W = fr.W, H = fr.H, N = W * H, faces = fr.mdl.faces, seen = new Int32Array(N).fill(-1), stack = [], comp = [], MAXS = FLAT_TEX.speck;
+    for (let i = 0; i < N; i++) { if (!gb.a[i] || seen[i] >= 0) continue; const fid = gb.fid[i]; if (fid < 0 || !faces[fid].tex || gb.em[i]) { seen[i] = i; continue; }
+      const sb = gb.sb[i]; comp.length = 0; stack.length = 0; stack.push(i); seen[i] = i;
+      while (stack.length) { const j = stack.pop(); comp.push(j); if (comp.length >= MAXS) break; const x = j % W, y = (j - x) / W;
+        for (const k of [x > 0 ? j - 1 : -1, x < W - 1 ? j + 1 : -1, y > 0 ? j - W : -1, y < H - 1 ? j + W : -1]) { if (k < 0 || seen[k] === i || !gb.a[k] || gb.fid[k] !== fid || gb.sb[k] !== sb) continue; seen[k] = i; stack.push(k); } }
+      if (comp.length >= MAXS || stack.length) { for (const j of stack) seen[j] = i; continue; }
+      const votes = new Map();
+      for (const j of comp) { const x = j % W, y = (j - x) / W;
+        for (const k of [x > 0 ? j - 1 : -1, x < W - 1 ? j + 1 : -1, y > 0 ? j - W : -1, y < H - 1 ? j + W : -1]) { if (k < 0 || !gb.a[k] || gb.fid[k] !== fid || gb.sb[k] === sb) continue; votes.set(gb.sb[k], (votes.get(gb.sb[k]) || 0) + 1); } }
+      let best = sb, bn = 0; for (const [s, n] of votes) if (n > bn || (n === bn && s > best)) { best = s; bn = n; }
+      for (const j of comp) gb.sb[j] = best; }
+    return fr; }
   // uv for a quad: u along the first edge, v along the last; tex by name
   function tq(v, name) { const A = v[0], B = v[1], D = v[v.length - 1], du = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], dv = [D[0] - A[0], D[1] - A[1], D[2] - A[2]], Lu = Math.hypot(du[0], du[1], du[2]) || 1, Lv = Math.hypot(dv[0], dv[1], dv[2]) || 1;
     const uv = v.map(p => { const q = [p[0] - A[0], p[1] - A[1], p[2] - A[2]]; return [(q[0] * du[0] + q[1] * du[1] + q[2] * du[2]) / Lu, (q[0] * dv[0] + q[1] * dv[1] + q[2] * dv[2]) / Lv]; }); return { uv, tex: TEX[name] }; }
@@ -578,8 +606,9 @@
   function spec(key, o) { const P = PIECES[key]; if (!P) throw new Error('StPetersSetPieces: no piece "' + key + '"'); return Object.assign({}, P.defaults, o || {}); }
   function geomKey(key, o) { const s = spec(key, o), g = {}; for (const k of Object.keys(PIECES[key].defaults)) g[k] = s[k]; return key + '|' + JSON.stringify(g); }
   function mirrorY(v) { if (Array.isArray(v)) { if (v.length === 3 && v.every(q => typeof q === 'number')) return [v[0], -v[1], v[2]]; return v.map(mirrorY); } if (v && typeof v === 'object') { const o = {}; for (const k of Object.keys(v)) o[k] = mirrorY(v[k]); return o; } return v; }
-  function built(key, o) { const gk = geomKey(key, o); let B = MODELS.get(gk); if (B) return B;
+  function built(key, o) { const fl = isFlat(o), gk = geomKey(key, o) + (fl ? '' : '|old'); let B = MODELS.get(gk); if (B) return B;
     const s = spec(key, o), b = PIECES[key].build(s);
+    if (fl) for (const f of b.faces) if (f.tex && FLATOF.has(f.tex)) f.tex = FLATOF.get(f.tex);   // 12-05: every pattern in its flat form
     if (PIECES[key].front === '-y') { for (const f of b.faces) f.v = f.v.map(p => [p[0], -p[1], p[2]]); b.anchors = mirrorY(b.anchors || {}); }
     const mdl = LT().model(b.faces, b.mats, { aoRes: 12, sunRes: 24 });
     B = { key, s, b, mdl }; MODELS.set(gk, B); if (MODELS.size > 64) MODELS.delete(MODELS.keys().next().value); return B; }
@@ -588,7 +617,9 @@
   function cellOf(B0, dir) { const B = basis(dir); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
     for (const f of B0.b.faces) for (const p of f.v) { const q = projRaw(p, B); if (q[0] < x0) x0 = q[0]; if (q[0] > x1) x1 = q[0]; if (q[1] < y0) y0 = q[1]; if (q[1] > y1) y1 = q[1]; }
     const pad = 3, ox = Math.ceil(-x0) + pad, oy = Math.ceil(-y0) + pad; return { w: Math.ceil(x1 - x0) + 2 * pad + 1, h: Math.ceil(y1 - y0) + 2 * pad + 1, px: ox, py: oy, C: Object.assign({}, B, { ox, oy }) }; }
-  function frame(key, dir, o) { const B0 = built(key, o), c = cellOf(B0, dir), fr = LT().frame(B0.mdl, c.C, c.w, c.h); fr.cell = c; fr.piece = key; fr.dir = dir | 0; fr.built = B0; return fr; }
+  function frame(key, dir, o) { const B0 = built(key, o), c = cellOf(B0, dir), fr = LT().frame(B0.mdl, c.C, c.w, c.h); fr.cell = c; fr.piece = key; fr.dir = dir | 0; fr.built = B0;
+    if (isFlat(o)) despeckle(fr); fr.flatLight = isFlat(o);              // 12-05: no texture fleck survives projection; the light lights it in flat steps
+    return fr; }
   function skyOf(o) { return LT().skyOf(o || {}); }
   /* o: the sky (o.sky, or o.time/cloud/rain/fog/snow with WeatherSky), o.lights [{p model m, c, I, r}], o.lit 0..1 for the
      emitters (windows, the lantern), o.outline for the keyline A/B */
@@ -625,7 +656,7 @@
       notes: P.notes,
     };
   }
-  const API = { VERSION, PPU, RAMPS, TUNABLES, PIECES, KEYS: Object.keys(PIECES), spec, built, basis, projRaw, cellOf, frame, relight, render, castShadow, view, facings, dirFacing, anchors, gameplay, smoke, skyOf, NAMES };
+  const API = { VERSION, PPU, RAMPS, TUNABLES, FLAT_TEX, PIECES, KEYS: Object.keys(PIECES), spec, built, basis, projRaw, cellOf, frame, relight, render, castShadow, view, facings, dirFacing, anchors, gameplay, smoke, skyOf, NAMES };
   root.StPetersSetPieces = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -24,11 +24,21 @@ namespace HiddenHarbours.Art
         /// <summary>The facing under which a wall is laid on the screen grid.</summary>
         public float PlanarUnder => Run.x > 0f ? Run.x : Facing.x;
 
+        /// <summary>The facing bounds the push turns from along the column (at or under x) to along the outward
+        /// normal (at or over y) over (<see cref="CliffJagMath.PushVector"/>). (0, 0) = always the outward normal.</summary>
+        public readonly Vector2 ColumnPush;
+
+        /// <summary>The least facing a column slide is worked out at (<see cref="CliffJagMath.PushVector"/>).</summary>
+        public readonly float ColumnPushLeast;
+
         public CliffJag(float browMetres, float footMetres, Vector3 cellMetres, Vector3 weights, float minBiteMetres, int seed,
-                        Vector2 facing = default, Vector4 run = default)
+                        Vector2 facing = default, Vector4 run = default, Vector2 columnPush = default,
+                        float columnPushLeast = 1f)
         {
             Facing = facing;
             Run = run;
+            ColumnPush = columnPush;
+            ColumnPushLeast = Mathf.Clamp(columnPushLeast, 0.01f, 1f);
             BrowMetres = Mathf.Max(0f, browMetres);
             FootMetres = Mathf.Max(0f, footMetres);
             CellMetres = cellMetres;
@@ -44,7 +54,8 @@ namespace HiddenHarbours.Art
             : new CliffJag(mix.BrowJagMetres, mix.FootJagMetres, mix.JagCellMetres, mix.JagWeights, mix.MinBiteMetres, mix.Seed,
                            mix.RoughnessByFacing,
                            new Vector4(mix.ScreenGridUnderFacing, mix.FacingRunWindowMetres, mix.FacingCornerReachMetres,
-                                       mix.FacingCornerDegrees));
+                                       mix.FacingCornerDegrees),
+                           mix.ColumnPushFacing, mix.ColumnPushLeastFacing);
     }
 
     /// <summary>A run of cliff chunks as <see cref="CliffJagMath.PlanarInRun"/> reads it: who joins whom, how long
@@ -203,6 +214,81 @@ namespace HiddenHarbours.Art
             if (full <= 0f) return 0f;
             float alignment = Mathf.Abs(Vector2.Dot(outwardPlan, drawnDown));
             return alignment >= full ? 0f : Mathf.Sqrt(Mathf.Max(0f, 1f - alignment * alignment));
+        }
+
+        /// <summary>
+        /// ⭐ The drawn displacement for an outward push of <paramref name="metres"/> at a station (owner 11 27: rough
+        /// AND vertical, no face folds over itself). A push along the outward normal moves a point ACROSS its column;
+        /// on a steep east or west wall the columns run nearly along the brow, a hand's breadth apart across, so a jag
+        /// step swings one column over the next and the face folds. Slid instead down its OWN column by the push over
+        /// the column's facing (the cosine of column against normal), a point lands on the same line out from the brow
+        /// the push would have put it on: the outline keeps the jag at full depth, and since every point stays on its
+        /// own column no two columns can cross. The two are blended by the facing over
+        /// <see cref="CliffJag.ColumnPush"/>, so a south wall (column and normal one way) is pushed as it always was.
+        /// Under <see cref="CliffJag.ColumnPushLeast"/> the slide is held there and the outline takes less. Pure.
+        /// </summary>
+        public static Vector2 PushVector(in CliffJag jag, Vector2 outwardPlan, Vector2 drawnDown, float metres)
+        {
+            Vector2 plain = outwardPlan * metres;
+            float share = ColumnShare(in jag, outwardPlan, drawnDown);
+            if (share <= 0f || metres == 0f) return plain;
+            float facing = Vector2.Dot(outwardPlan, drawnDown);
+            float least = jag.ColumnPushLeast;
+            float worked = Mathf.Abs(facing) < least ? (facing < 0f ? -least : least) : facing;
+            return Vector2.Lerp(plain, drawnDown * (metres / worked), share);
+        }
+
+        /// <summary>How much of a push is laid down the column (<see cref="PushVector"/>), 0 to 1: all of it at or under
+        /// the lower bound of <see cref="CliffJag.ColumnPush"/>, none at or over the upper, a smooth step between.
+        /// 0 with no bounds set. Pure.</summary>
+        public static float ColumnShare(in CliffJag jag, Vector2 outwardPlan, Vector2 drawnDown)
+        {
+            float all = jag.ColumnPush.x, none = jag.ColumnPush.y;
+            if (none <= 0f) return 0f;
+            float facing = Mathf.Abs(Vector2.Dot(outwardPlan, drawnDown));
+            if (none <= all) return facing < none ? 1f : 0f;
+            return 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(all, none, facing));
+        }
+
+        /// <summary>How finely a column is laid down its face where the roughness slides it (<see cref="ColumnFloor"/>):
+        /// a fixed grid of depths, so every band of a station, and every strip on it, is laid on the same points.</summary>
+        public const int ColumnFloorSteps = 128;
+
+        /// <summary>
+        /// A column laid in order down its face (<see cref="KeepDown"/>): its laid point (<paramref name="laidAt"/>, at a
+        /// depth t, 0 the brow and 1 the foot) at each grid depth k / <see cref="ColumnFloorSteps"/>, each one that lies
+        /// above where the column already reached moved down <paramref name="drawnDown"/> to it. The jag is snapped to
+        /// whole texels down the face, so a slide can drop a step between two rows; held on a grid that every row is
+        /// read from, no row can climb back over the one above it, wherever the rows fall. Pure.
+        /// </summary>
+        public static Vector2[] ColumnFloor(System.Func<float, Vector2> laidAt, Vector2 brow, Vector2 drawnDown)
+        {
+            var laid = new Vector2[ColumnFloorSteps + 1];
+            float reached = float.MinValue;
+            for (int k = 0; k <= ColumnFloorSteps; k++)
+            {
+                Vector2 p = laidAt((float)k / ColumnFloorSteps);
+                float at = Vector2.Dot(p - brow, drawnDown);
+                // Held: the very point the column reached, so held rows are one point and wind no way at all.
+                if (k > 0 && at <= reached) p = laid[k - 1];
+                else reached = at;
+                laid[k] = p;
+            }
+            return laid;
+        }
+
+        /// <summary>
+        /// The point at depth <paramref name="t"/> of a column laid in order (<see cref="ColumnFloor"/>): the straight
+        /// mix of the two grid points either side of it, so the rows of every band follow one another down the column
+        /// and two bands meeting at one depth meet on one point. Exact at the brow and the foot. No floor (a wall pushed
+        /// along its outward normal) = <paramref name="point"/>, the point as laid. Pure.
+        /// </summary>
+        public static Vector2 KeepDown(Vector2 point, float t, Vector2[] floor)
+        {
+            if (floor == null) return point;
+            float x = Mathf.Clamp01(t) * ColumnFloorSteps;
+            int k = Mathf.Min(Mathf.FloorToInt(x), ColumnFloorSteps - 1);
+            return Vector2.LerpUnclamped(floor[k], floor[k + 1], x - k);
         }
 
         /// <summary>
