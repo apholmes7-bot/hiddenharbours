@@ -1,0 +1,324 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01b51978faec4dbb8e54e23107a97ef5, type: 3}
+  m_Name: SetPiece_carryLobsterCrate
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SetPieceDef
+  Id: prop.carry_lobster_crate
+  DisplayName: 'Lobster crate'
+  RigKey: carryLobsterCrate
+  SceneId: 
+  BakedOptionsJson: '{"state":"empty"}'
+  Layer: raised
+  Walk: solid
+  Mount: ground
+  BoundsMin: {x: -0.45, y: -0.3, z: 0}
+  BoundsMax: {x: 0.45, y: 0.3, z: 0.35}
+  Frames:
+  - Sprite: {fileID: -8540088071274633811, guid: 967a0f401a62d8128156a13aed0b838a, type: 3}
+    RigDir: 0
+    ShowFaces: N
+    BearingDeg: 0
+    CameraSees: its back
+    NativeSize: {x: 96, y: 96}
+    NativePivot: {x: 48, y: 66}
+    Crop: {x: 34, y: 51}
+    Pivot: {x: 14, y: 15}
+  - Sprite: {fileID: -25756862874613680, guid: 6d020a33143a877cf20512b402157a9d, type: 3}
+    RigDir: 7
+    ShowFaces: NE
+    BearingDeg: 45
+    CameraSees: its back
+    NativeSize: {x: 96, y: 96}
+    NativePivot: {x: 48, y: 66}
+    Crop: {x: 31, y: 49}
+    Pivot: {x: 17, y: 17}
+  - Sprite: {fileID: -5547911705090503281, guid: 3bd78ccda5ddb15e4441d8756d2698fa, type: 3}
+    RigDir: 6
+    ShowFaces: E
+    BearingDeg: 90
+    CameraSees: the show face, edge-on or at a diagonal
+    NativeSize: {x: 96, y: 96}
+    NativePivot: {x: 48, y: 66}
+    Crop: {x: 38, y: 48}
+    Pivot: {x: 10, y: 18}
+  - Sprite: {fileID: 7128090566555679294, guid: 0d6b45e1c8ede6deb4158fd82cc91186, type: 3}
+    RigDir: 5
+    ShowFaces: SE
+    BearingDeg: 135
+    CameraSees: the show face
+    NativeSize: {x: 96, y: 96}
+    NativePivot: {x: 48, y: 66}
+    Crop: {x: 31, y: 49}
+    Pivot: {x: 17, y: 17}
+  - Sprite: {fileID: 4559819905161258224, guid: 4f121a25e2a9249b049887dbcc820620, type: 3}
+    RigDir: 4
+    ShowFaces: S
+    BearingDeg: 180
+    CameraSees: the show face
+    NativeSize: {x: 96, y: 96}
+    NativePivot: {x: 48, y: 66}
+    Crop: {x: 34, y: 51}
+    Pivot: {x: 14, y: 15}
+  - Sprite: {fileID: -8964275095080718041, guid: 66bef05bc2341588e55e0c812c9f6394, type: 3}
+    RigDir: 3
+    ShowFaces: SW
+    BearingDeg: 225
+    CameraSees: the show face
+    NativeSize: {x: 96, y: 96}
+    NativePivot: {x: 48, y: 66}
+    Crop: {x: 31, y: 49}
+    Pivot: {x: 17, y: 17}
+  - Sprite: {fileID: -3080729733143905180, guid: 1cb9d13e06e2d9747a69bbf42509c645, type: 3}
+    RigDir: 2
+    ShowFaces: W
+    BearingDeg: 270
+    CameraSees: the show face, edge-on or at a diagonal
+    NativeSize: {x: 96, y: 96}
+    NativePivot: {x: 48, y: 66}
+    Crop: {x: 38, y: 48}
+    Pivot: {x: 10, y: 18}
+  - Sprite: {fileID: 2876997982659352413, guid: d68fbc618c230abcf109c6dae09b4601, type: 3}
+    RigDir: 1
+    ShowFaces: NW
+    BearingDeg: 315
+    CameraSees: its back
+    NativeSize: {x: 96, y: 96}
+    NativePivot: {x: 48, y: 66}
+    Crop: {x: 31, y: 49}
+    Pivot: {x: 17, y: 17}
+  CellSize: {x: 34, y: 27}
+  PixelsPerMetre: 32
+  ElevationDeg: 40
+  BakedLit: 0
+  Colliders:
+  - Type: polygon
+    Blocks: walk
+    Points:
+    - {x: 0.45, y: 0.3}
+    - {x: -0.45, y: 0.3}
+    - {x: -0.45, y: -0.3}
+    - {x: 0.45, y: -0.3}
+  Anchors:
+  - Name: gripL
+    Position: {x: 0.45, y: 0, z: 0.25}
+  - Name: gripR
+    Position: {x: -0.45, y: 0, z: 0.25}
+  - Name: top
+    Position: {x: 0, y: 0, z: 0.35}
+  Path: []
+  TideMarks: []
+  Words: []
+  HasLight: 0
+  Light:
+    Emitters: []
+    When: 
+  IsAnimated: 0
+  Animated:
+    Part: 
+    Input: 
+    Steps: 0
+    BakedAtDeg: 0
+    RigDir: 0
+    Headings: []
+  GameplayJson: '{"schema":"hidden-harbours/carry-shellfish-piece@1","key":"carryLobsterCrate","id":"prop.carry_lobster_crate","state":"empty","dims":{"length":0.9,"width":0.6,"height":0.35},"top":0.35,"anchor":"the ground under the middle of the container (on a deck: the deck point under it)","footprint":[[0.45,0.3],[-0.45,0.3],[-0.45,-0.3],[0.45,-0.3]],"sortLine":"y-sort at the pivot (its ground point)","carry":{"handsNeeded":2,"stance":"tray","emptyKg":9,"fullKg":45,"partFill":0.5,"fill":0,"weightKg":9,"holds":"about 36 kg of live lobster","grips":{"gripL":[0.45,0,0.25],"gripR":[-0.45,0,0.25]},"gripsAre":"metres from the pivot (+x along the length, +y the show face, +z up): the middle of each end\u2019s hand hold. gripL and gripR are the carrier\u2019s left and right hand standing at the +y long side, facing the container (toward -y)"},"standsOn":["ground","deck"],"onDeck":"the same picture: nothing under it changes how it looks (no shadow is painted); its pivot goes on the deck point","lights":null}'
+  State: empty
+  Variants:
+  - Name: state=part
+    BakedOptionsJson: '{"state":"part"}'
+    GameplayJson: '{"schema":"hidden-harbours/carry-shellfish-piece@1","key":"carryLobsterCrate","id":"prop.carry_lobster_crate","state":"part","dims":{"length":0.9,"width":0.6,"height":0.35},"top":0.35,"anchor":"the ground under the middle of the container (on a deck: the deck point under it)","footprint":[[0.45,0.3],[-0.45,0.3],[-0.45,-0.3],[0.45,-0.3]],"sortLine":"y-sort at the pivot (its ground point)","carry":{"handsNeeded":2,"stance":"tray","emptyKg":9,"fullKg":45,"partFill":0.5,"fill":0.5,"weightKg":27,"holds":"about 36 kg of live lobster","grips":{"gripL":[0.45,0,0.25],"gripR":[-0.45,0,0.25]},"gripsAre":"metres from the pivot (+x along the length, +y the show face, +z up): the middle of each end\u2019s hand hold. gripL and gripR are the carrier\u2019s left and right hand standing at the +y long side, facing the container (toward -y)"},"standsOn":["ground","deck"],"onDeck":"the same picture: nothing under it changes how it looks (no shadow is painted); its pivot goes on the deck point","lights":null}'
+    BoundsMin: {x: -0.45, y: -0.3, z: 0}
+    BoundsMax: {x: 0.45, y: 0.3, z: 0.35}
+    Frames:
+    - Sprite: {fileID: 9181496892147241088, guid: bd280a35e68f0bd49236a82f343752cc, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: its back
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 34, y: 51}
+      Pivot: {x: 14, y: 15}
+    - Sprite: {fileID: -4870179272460159612, guid: a77c972a61ecb2c9f170e9f037985bde, type: 3}
+      RigDir: 7
+      ShowFaces: NE
+      BearingDeg: 45
+      CameraSees: its back
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 31, y: 49}
+      Pivot: {x: 17, y: 17}
+    - Sprite: {fileID: -6238925836385163342, guid: 31bf2b99448b8c36b3201bc2a490bf99, type: 3}
+      RigDir: 6
+      ShowFaces: E
+      BearingDeg: 90
+      CameraSees: the show face, edge-on or at a diagonal
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 38, y: 48}
+      Pivot: {x: 10, y: 18}
+    - Sprite: {fileID: -1026754252208112378, guid: 3e6013558fdc8c17f05335c196a810f2, type: 3}
+      RigDir: 5
+      ShowFaces: SE
+      BearingDeg: 135
+      CameraSees: the show face
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 31, y: 49}
+      Pivot: {x: 17, y: 17}
+    - Sprite: {fileID: -5581590753255487583, guid: 57f86c6610794f6c50446b338428198a, type: 3}
+      RigDir: 4
+      ShowFaces: S
+      BearingDeg: 180
+      CameraSees: the show face
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 34, y: 51}
+      Pivot: {x: 14, y: 15}
+    - Sprite: {fileID: -5894201144514202249, guid: 0502e51af4345c650ae270b19d01b4e6, type: 3}
+      RigDir: 3
+      ShowFaces: SW
+      BearingDeg: 225
+      CameraSees: the show face
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 31, y: 49}
+      Pivot: {x: 17, y: 17}
+    - Sprite: {fileID: 4237568155878243798, guid: dc93c973565025a12d4e429dbec6ccac, type: 3}
+      RigDir: 2
+      ShowFaces: W
+      BearingDeg: 270
+      CameraSees: the show face, edge-on or at a diagonal
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 38, y: 48}
+      Pivot: {x: 10, y: 18}
+    - Sprite: {fileID: -3130524368741181097, guid: db27544825d465613176fa74219b87f8, type: 3}
+      RigDir: 1
+      ShowFaces: NW
+      BearingDeg: 315
+      CameraSees: its back
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 31, y: 49}
+      Pivot: {x: 17, y: 17}
+    Anchors:
+    - Name: gripL
+      Position: {x: 0.45, y: 0, z: 0.25}
+    - Name: gripR
+      Position: {x: -0.45, y: 0, z: 0.25}
+    - Name: top
+      Position: {x: 0, y: 0, z: 0.35}
+    Colliders:
+    - Type: polygon
+      Blocks: walk
+      Points:
+      - {x: 0.45, y: 0.3}
+      - {x: -0.45, y: 0.3}
+      - {x: -0.45, y: -0.3}
+      - {x: 0.45, y: -0.3}
+  - Name: state=full
+    BakedOptionsJson: '{"state":"full"}'
+    GameplayJson: '{"schema":"hidden-harbours/carry-shellfish-piece@1","key":"carryLobsterCrate","id":"prop.carry_lobster_crate","state":"full","dims":{"length":0.9,"width":0.6,"height":0.35},"top":0.35,"anchor":"the ground under the middle of the container (on a deck: the deck point under it)","footprint":[[0.45,0.3],[-0.45,0.3],[-0.45,-0.3],[0.45,-0.3]],"sortLine":"y-sort at the pivot (its ground point)","carry":{"handsNeeded":2,"stance":"tray","emptyKg":9,"fullKg":45,"partFill":0.5,"fill":1,"weightKg":45,"holds":"about 36 kg of live lobster","grips":{"gripL":[0.45,0,0.25],"gripR":[-0.45,0,0.25]},"gripsAre":"metres from the pivot (+x along the length, +y the show face, +z up): the middle of each end\u2019s hand hold. gripL and gripR are the carrier\u2019s left and right hand standing at the +y long side, facing the container (toward -y)"},"standsOn":["ground","deck"],"onDeck":"the same picture: nothing under it changes how it looks (no shadow is painted); its pivot goes on the deck point","lights":null}'
+    BoundsMin: {x: -0.45, y: -0.3, z: 0}
+    BoundsMax: {x: 0.45, y: 0.3, z: 0.35}
+    Frames:
+    - Sprite: {fileID: -2668054611993819048, guid: 4834012ffa010c75e8ebe8f7d191c910, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: its back
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 34, y: 51}
+      Pivot: {x: 14, y: 15}
+    - Sprite: {fileID: 8295972255134275656, guid: b3ecc80905486c31f43dc1f21a5f122a, type: 3}
+      RigDir: 7
+      ShowFaces: NE
+      BearingDeg: 45
+      CameraSees: its back
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 31, y: 49}
+      Pivot: {x: 17, y: 17}
+    - Sprite: {fileID: 90400866742154908, guid: af0e31a2436a2ea9ac69213b12a2461f, type: 3}
+      RigDir: 6
+      ShowFaces: E
+      BearingDeg: 90
+      CameraSees: the show face, edge-on or at a diagonal
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 38, y: 48}
+      Pivot: {x: 10, y: 18}
+    - Sprite: {fileID: 3739195669686449798, guid: 7b167f392c08ba74c157d5162aefd300, type: 3}
+      RigDir: 5
+      ShowFaces: SE
+      BearingDeg: 135
+      CameraSees: the show face
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 31, y: 49}
+      Pivot: {x: 17, y: 17}
+    - Sprite: {fileID: -2158707329842953581, guid: b09d1e26e8f502fcec2f036c86a04dd5, type: 3}
+      RigDir: 4
+      ShowFaces: S
+      BearingDeg: 180
+      CameraSees: the show face
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 34, y: 51}
+      Pivot: {x: 14, y: 15}
+    - Sprite: {fileID: 6074523535706416926, guid: 070f18e61d57a93988ad1bda26e86519, type: 3}
+      RigDir: 3
+      ShowFaces: SW
+      BearingDeg: 225
+      CameraSees: the show face
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 31, y: 49}
+      Pivot: {x: 17, y: 17}
+    - Sprite: {fileID: -2609240167706080083, guid: d52f65670c2adce51a7f68c37f3db612, type: 3}
+      RigDir: 2
+      ShowFaces: W
+      BearingDeg: 270
+      CameraSees: the show face, edge-on or at a diagonal
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 38, y: 48}
+      Pivot: {x: 10, y: 18}
+    - Sprite: {fileID: 4681993303842268414, guid: 21bfa67c51c000cf6d59ec66a7a876f8, type: 3}
+      RigDir: 1
+      ShowFaces: NW
+      BearingDeg: 315
+      CameraSees: its back
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 31, y: 49}
+      Pivot: {x: 17, y: 17}
+    Anchors:
+    - Name: gripL
+      Position: {x: 0.45, y: 0, z: 0.25}
+    - Name: gripR
+      Position: {x: -0.45, y: 0, z: 0.25}
+    - Name: top
+      Position: {x: 0, y: 0, z: 0.35}
+    Colliders:
+    - Type: polygon
+      Blocks: walk
+      Points:
+      - {x: 0.45, y: 0.3}
+      - {x: -0.45, y: 0.3}
+      - {x: -0.45, y: -0.3}
+      - {x: 0.45, y: -0.3}
+  HasVendor: 0
+  Vendor:
+    Seller: 
+    At: {x: 0, y: 0, z: 0}
