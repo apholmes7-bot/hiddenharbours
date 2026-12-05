@@ -18,11 +18,11 @@
    },
    {
     "path": "rice-point-kit/rptHarbour.js",
-    "sha256Lf": "66a3591d1700c53d6a75db2fb4117a6e119f1bc9021919d2462c633a74680595"
+    "sha256Lf": "fdca8260006d833fbcab987ea0b42723084e63f28e3c90b86d937ad6addbdd8d"
    },
    {
     "path": "rice-point-kit/rptLanding.js",
-    "sha256Lf": "d1222d04ab2c0008d27592778a315686e10793e8526ab9c5c4fd0a4bf9cbd511"
+    "sha256Lf": "be3e51a5fc35fb5313168f926b9bb8d31ebc92ec405914923228569953bf6e70"
    }
   ],
   "recordReader": {
@@ -31,8 +31,8 @@
   },
   "revisions": {
    "NmcStores": "1.1 (10-06: the side docks)",
-   "RptHarbour": "1.2 (Rice Point group A, 12-05: lamp kinds)",
-   "RptLanding": "1.0 (Rice Point group B, 12-05)"
+   "RptHarbour": "1.3 (Rice Point group A, 12-05: lamp kinds, rustic era)",
+   "RptLanding": "1.1 (Rice Point group B, 12-05: rustic era)"
   }
  },
  "bake": {
@@ -253,7 +253,7 @@
   }
  },
  "sidecars": {
-  "RptLanding_truckDock.gameplay.json": "c392e63424e88023adf2ef93be390fdf66d8538a5ae9b4753389af8a484d2c55",
-  "RptLanding_timeClockShed.gameplay.json": "19042fe5a2a1e12ea0283a85b9c16f013141bac97f449aa653c9387be384201c"
+  "RptLanding_truckDock.gameplay.json": "1277669bc922f7637faa152099cff64abbd6bf6625e22604e8dd917583fb2e44",
+  "RptLanding_timeClockShed.gameplay.json": "fb5c13ed21a25eca07b792ba10c7f686c8c041419e1871eaf358a091c54b22fb"
  }
 }
