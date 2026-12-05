@@ -61,6 +61,7 @@ function list() {
 const dayFile = (b) => path.join(ROOT, b.folder, b.name + '.png');
 const glowName = (b) => b.name + '_glow';
 const glowFile = (b) => path.join(ROOT, b.folder, glowName(b) + '.png');
+const lampsFile = (b) => path.join(ROOT, b.folder, b.name + '_lamps.json');
 
 /* the cells of a building's picture: [{ cell, dir, x, y, cw, ch, cropX, cropY, pivotPx, variant }] in picture pixels */
 function cellsOf(b, dayW, dayH) {
@@ -75,24 +76,25 @@ function cellsOf(b, dayW, dayH) {
 
 /* one cell, natively. night = the kit's own lit picture under the night sky (lit 1; the fish plant's roof lights at its
    own half; the wharf rig's windows forced on, since its lamp rule darkens a shed nobody is in): the BEFORE of the review.
-    { w, h, ox, oy, day, night, glow } where (ox, oy) is where the native frame's (0, 0) lands in the cell's
+   dark = the same night with every emitter off (the base the overlay is shown on in the review; the game lights the lamps).
+    { w, h, ox, oy, day, night, dark, glow } where (ox, oy) is where the native frame's (0, 0) lands in the cell's
    uncropped native canvas (the crop then cuts cropX, cropY from that canvas) */
 function renderCell(b, c) {
   const ctx = context(b.route), WS = ctx.WeatherSky, DAY = WS.at(DAY_SKY), NIGHT = WS.at(NIGHT_SKY), CPL = ctx.CoastalPass && ctx.CoastalPass.light;
-  if (b.route === 'plant') { const NF = ctx.NmcFishPlant, R = NF.render(b.key, c.dir, Object.assign({ sky: DAY, lit: 0 }, b.opts)), n = NF.relight(R.frame, NIGHT, { lit: 1 });
-    return { w: R.w, h: R.h, ox: 0, oy: 0, day: R.rgba, night: n, glow: WG.glowOf(b.name, { w: R.w, h: R.h, rgba: n, frame: R.frame }) }; }
+  if (b.route === 'plant') { const NF = ctx.NmcFishPlant, R = NF.render(b.key, c.dir, Object.assign({ sky: DAY, lit: 0 }, b.opts)), n = NF.relight(R.frame, NIGHT, { lit: 1 }), dark = NF.relight(R.frame, NIGHT, { lit: 0 });
+    return { w: R.w, h: R.h, ox: 0, oy: 0, day: R.rgba, night: n, dark, originPx: [R.frame.C.ox, R.frame.C.oy], glow: WG.glowOf(b.name, { w: R.w, h: R.h, rgba: n, frame: R.frame }) }; }
   if (b.route === 'setPiece') { const T = json(SP_TODAY), P = T.pieces.find(p => p.key === b.key), V = c.variant >= 0 ? P.variants[c.variant] : P;
-    const R = ctx.NmcSetPieces.render(b.key, c.dir, Object.assign({ sky: WS.at(T.bake.sky), lit: T.bake.lit, outline: T.bake.outline }, V.options)), n = ctx.NmcSetPieces.relight(R.frame, NIGHT, { lit: 1 });
-    return { w: R.w, h: R.h, ox: 0, oy: 0, day: R.rgba, night: n, glow: WG.glowOf(b.name, { w: R.w, h: R.h, rgba: n, frame: R.frame }) }; }
+    const R = ctx.NmcSetPieces.render(b.key, c.dir, Object.assign({ sky: WS.at(T.bake.sky), lit: T.bake.lit, outline: T.bake.outline }, V.options)), n = ctx.NmcSetPieces.relight(R.frame, NIGHT, { lit: 1 }), dark = ctx.NmcSetPieces.relight(R.frame, NIGHT, { lit: 0 });
+    return { w: R.w, h: R.h, ox: 0, oy: 0, day: R.rgba, night: n, dark, originPx: [R.frame.C.ox, R.frame.C.oy], glow: WG.glowOf(b.name, { w: R.w, h: R.h, rgba: n, frame: R.frame }) }; }
   if (b.route === 'wharf') { const WB = ctx.WharfBuilding2, opts = vm.runInContext(b.record.optionsJs, ctx), fr = WB.frame(c.dir, opts);
-    const day = WB.relight(fr, CPL.skyOf(opts), { outline: !!opts.outline }), n = WB.relight(fr, NIGHT, { emit: () => 1, lights: [] });
-    return { w: fr.W, h: fr.H, ox: fr.x0, oy: fr.y0, day, night: n, glow: WG.glowOf(b.name, { w: fr.W, h: fr.H, rgba: n, frame: fr }) }; }
+    const day = WB.relight(fr, CPL.skyOf(opts), { outline: !!opts.outline }), n = WB.relight(fr, NIGHT, { emit: () => 1, lights: [] }), dark = WB.relight(fr, NIGHT, { emit: () => 0, lights: [] });
+    return { w: fr.W, h: fr.H, ox: fr.x0, oy: fr.y0, day, night: n, dark, originPx: [fr.C.ox, fr.C.oy], glow: WG.glowOf(b.name, { w: fr.W, h: fr.H, rgba: n, frame: fr }) }; }
   if (b.route === 'shipyard') { const T = json(SY_TODAY), W = ctx.WharfRig2, Y = ctx.NmcShipyard, p = Y.parts[b.key];
     const fr = W.frame(p.modelKey, { dir: c.dir, ppu: Y.PPU, season: 'summer', stage: 'weathered', tide: 0 }), day = W.view(fr, 'lit', WS.at(T.bake.sky), { outline: !!T.bake.outline });
     const n = W.view(fr, 'lit', NIGHT, {}), MI = fr.mdl.MI, gi = Array.isArray(MI) ? MI.indexOf(b.glass) : MI[b.glass], N = fr.w * fr.h, mask = new Uint8Array(N), keys = new Int32Array(N).fill(-1);
     // glass the day picture shows (the frame holds parts the kit's view leaves out); glass facing up (a roof light) is dim glass
     for (let i = 0; i < N; i++) if (fr.gb.a[i] && day[i * 4 + 3] && fr.gb.mi[i] === gi) { mask[i] = fr.gb.nz[i] > ROOF_NZ ? 2 : 1; keys[i] = fr.gb.fid[i]; }
-    const out = { w: fr.w, h: fr.h, ox: 0, oy: 0, day, night: n, glow: WG.fromMask(b.name, fr.w, fr.h, mask, keys, { rgba: day }) }; W.clearCache(); return out; }
+    const out = { w: fr.w, h: fr.h, ox: 0, oy: 0, day, night: n, dark: n, originPx: null, glow: WG.fromMask(b.name, fr.w, fr.h, mask, keys, { rgba: day }) }; W.clearCache(); return out; }
   throw new Error('unknown route ' + b.route);
 }
 /* copy a native cell's crop into a picture-sized buffer at the cell's place (the sheet slicers' BlitCropped, top-left rows) */
@@ -103,26 +105,29 @@ function blit(dst, W, H, c, src, sw, sh, ox, oy) {
 }
 
 /* the whole building: its committed day picture, the re-rendered day (checked), the night as the light pass draws it today
-   (before), the _glow overlay (after) and the panes. o.only = 'show' renders only the show-face cell (dir 4), o.only = 'cell' only cell o.cell (the review). */
+   (before), the same night unlit (dark), the _glow overlay (after), the panes and the lamps (picture px). o.only = 'show' renders only the show-face cell (dir 4), o.only = 'cell' only cell o.cell (the review). */
 function make(b, o) {
   o = o || {}; const dayPic = unpng(fs.readFileSync(dayFile(b))), W = dayPic.w, H = dayPic.h, N = W * H;
-  const reDay = new Uint8Array(N * 4), before = new Uint8Array(N * 4), glow = new Uint8Array(N * 4), cells = [];
+  const reDay = new Uint8Array(N * 4), before = new Uint8Array(N * 4), dark = new Uint8Array(N * 4), glow = new Uint8Array(N * 4), cells = [];
   for (const c of cellsOf(b, W, H)) {
     if (o.only === 'show' && c.dir !== SHOW_DIR) continue; if (o.only === 'show' && cells.length) continue; if (o.only === 'cell' && c.cell !== o.cell) continue;
     const r = renderCell(b, c);
     if (b.route === 'plant') c.pivotPx = null;
-    blit(reDay, W, H, c, r.day, r.w, r.h, r.ox, r.oy); blit(before, W, H, c, r.night, r.w, r.h, r.ox, r.oy); blit(glow, W, H, c, r.glow.rgba, r.w, r.h, r.ox, r.oy);
+    blit(reDay, W, H, c, r.day, r.w, r.h, r.ox, r.oy); blit(before, W, H, c, r.night, r.w, r.h, r.ox, r.oy); blit(dark, W, H, c, r.dark, r.w, r.h, r.ox, r.oy); blit(glow, W, H, c, r.glow.rgba, r.w, r.h, r.ox, r.oy);
     // what of the overlay landed inside the cell (a pane cut by the crop still counts)
     const seen = new Set(); for (let y = 0; y < c.ch; y++) for (let x = 0; x < c.cw; x++) { const sx = c.cropX + x - r.ox, sy = c.cropY + y - r.oy; if (sx < 0 || sy < 0 || sx >= r.w || sy >= r.h) continue; const l = r.glow.labels[sy * r.w + sx]; if (l >= 0) seen.add(l); }
     const panes = r.glow.panes.filter(p => seen.has(p.i)), wins = r.glow.windows.filter(v => v.panes.some(i => seen.has(i)));
-    cells.push(Object.assign({}, c, { nativeW: r.w, nativeH: r.h, panes, windows: wins, unframed: r.glow.unframed, off: [c.x - c.cropX + r.ox, c.y - c.cropY + r.oy] }));
+    const off = [c.x - c.cropX + r.ox, c.y - c.cropY + r.oy], r1 = (v) => Math.round(v * 10) / 10;
+    // the lamps of the cell's model (never painted): each one's centre projected into the picture, and whether it shows
+    const lamps = (r.glow.lamps || []).map(L => ({ key: L.key, emitter: L.emitter, model: L.model, size: L.size, atPx: [r1(L.atPx[0] + off[0]), r1(L.atPx[1] + off[1])], visible: L.visible, px: L.px }));
+    cells.push(Object.assign({}, c, { nativeW: r.w, nativeH: r.h, panes, windows: wins, unframed: r.glow.unframed, lamps, off, originPx: r.originPx ? [r1(r.originPx[0] + off[0]), r1(r.originPx[1] + off[1])] : null }));
   }
   // the registration check: the re-rendered day picture equals the committed one in every rendered cell
   let diff = 0; for (const c of cells) for (let y = 0; y < c.ch; y++) for (let x = 0; x < c.cw; x++) { const d = ((c.y + y) * W + c.x + x) * 4; for (let k = 0; k < 4; k++) if (reDay[d + k] !== dayPic.rgba[d + k]) { diff++; break; } }
   let lit = 0; for (let i = 3; i < glow.length; i += 4) if (glow[i]) lit++;
-  return { b, w: W, h: H, day: dayPic.rgba, before, glow, cells, dayMismatch: diff, litPixels: lit };
+  return { b, w: W, h: H, day: dayPic.rgba, before, dark, glow, cells, dayMismatch: diff, litPixels: lit };
 }
 /* the scripts this kit loads, with their LF sha256 (for sources.json) */
 function scriptPins() { const all = new Set(); for (const r of Object.keys(SCRIPTS)) for (const f of scriptsOf(r)) all.add(f);
   return [...all].sort().map(f => ({ path: 'docs/art/rigs/' + f, sha256Lf: shaLf(path.join(RIGS, f)) })); }
-module.exports = { KIT, RIGS, ROOT, SPR, DAY_SKY, NIGHT_SKY, SHOW_DIR, list, cellsOf, make, dayFile, glowFile, glowName, scriptPins, shaLf, context, renderCell };
+module.exports = { KIT, RIGS, ROOT, SPR, DAY_SKY, NIGHT_SKY, SHOW_DIR, list, cellsOf, make, dayFile, glowFile, lampsFile, glowName, scriptPins, shaLf, context, renderCell };
