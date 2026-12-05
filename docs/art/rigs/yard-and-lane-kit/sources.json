@@ -8,7 +8,7 @@
   },
   {
    "path": "docs/art/rigs/yard-and-lane-kit/yardLanePieces.cjs",
-   "sha256Lf": "321a2b3145bfc53e938dd31ff2f7854d338b8be0647591e011e9eed92df6ecd2"
+   "sha256Lf": "338d6dabb6e4afb06c9bb41fabbba8141a3fa36250b38b0d850143d31f0db2aa"
   },
   {
    "path": "docs/art/rigs/yard-and-lane-kit/lib/catalogue.cjs",
@@ -312,43 +312,43 @@
    "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_hedgeLowEW.png",
    "w": 32,
    "h": 39,
-   "sha256Rgba": "28c3ce450dfde6f6bec8420d7ad0b007da284c53784d8c2c7a2591c2b4c2fb39"
+   "sha256Rgba": "bf61e1d496e3ec3defc575338f65eccc8ec1f08385a4b207c7e339e6928d3713"
   },
   {
    "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_hedgeLowNS.png",
    "w": 32,
    "h": 45,
-   "sha256Rgba": "aee6b9f60490b2e690ca1ee14aa71a518b9f137da78a5a5716911f4745b63f57"
+   "sha256Rgba": "fc8a3cd7fff8d42856c4be6ef5bfa72e42238aed3bf5fd7d6ff926461a29ff7d"
   },
   {
    "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_hedgeLowCornerNE.png",
    "w": 32,
    "h": 53,
-   "sha256Rgba": "fb5a0d86bb83717f284f09ee285f0bc6d9ee8536aa885fc8b529038198cffcab"
+   "sha256Rgba": "fc88b4fdee3a193326ae2e728d43803aacbe909b40d757540d56621fc1994f59"
   },
   {
    "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_hedgeLowCornerSE.png",
    "w": 32,
    "h": 51,
-   "sha256Rgba": "31ec244a31c98a374423f6e95ee59a4c4f97e6aee7c9df378a24c05ed1e5c74e"
+   "sha256Rgba": "276a34361a6dad95ead93ea783cd8aea2b8b57a8825b8fcf5e862adb2618d883"
   },
   {
    "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_hedgeLowCornerSW.png",
    "w": 32,
    "h": 51,
-   "sha256Rgba": "6896ba4917be8296d94e9f2a2854579cebd9e25da40b3df2f1f9bde34d3b1c8d"
+   "sha256Rgba": "85b6ad43c68b5a24f719381fe352353363fc36a84900e31c86a0ead18ebbbaf4"
   },
   {
    "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_hedgeLowCornerNW.png",
    "w": 32,
    "h": 53,
-   "sha256Rgba": "4ee29a9db1f293d858e9c98fbcc66d41586b5dc6775fd3f5e05b8dc3f42b6b80"
+   "sha256Rgba": "b946463199aa4bb20ecda7ef3b66fd6fd278ab85cd77335c02b39623a1956fd8"
   },
   {
    "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_hedgeLowEndS.png",
    "w": 32,
    "h": 26,
-   "sha256Rgba": "0fba8786807a52568096531faf9296e28c5e3052373a6960d02e53fcac0cf601"
+   "sha256Rgba": "e3d6eff5a75fdeb61deaead5b71a9d01cb70746940b9951e1e447fd618ae1039"
   },
   {
    "path": "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_mailboxEastWhite.png",

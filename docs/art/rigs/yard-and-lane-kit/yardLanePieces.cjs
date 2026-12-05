@@ -293,8 +293,9 @@ function trimX(p, x0, w) { const out = new Uint8ClampedArray(w * p.h * 4); for (
 // HEDGES, built as the delivered rows are. The privet (Shore Lane hedge): a mulch foot 0.7 m deep to 0.12 m, the hedge body
 // 0.9 m deep from 0.12 to 1.36 m, a clipped top 0.76 m deep from 1.36 to 1.5 m, so a dark ledge shows under the top. The
 // box (town props hedge): one block 0.7 m deep, 1.0 m high. Texture is flat CELLS: the faces and tops are cut into
-// rectangles in plan metres (a third of a metre by 0.2 m on a privet face, as the Shore Lane hedge has them; an eighth by
-// an eighth on the box, as the town hedge has them), and a few cells take the tone one step down or up. The cells are
+// rectangles in plan metres (a third of a metre by 0.2 m on a privet face, as the Shore Lane hedge has them; a quarter by
+// a quarter on the box, as the town hedge has them since its flat-tone bake, with 18% of cells a step down and 10% a step
+// up), and a few cells take the tone one step down or up. The cells are
 // measured from the run's vertex and repeat every metre, so bays, corners and the bays that cross at a corner agree.
 // An east-west bay stands upright. A north-south bay leans (LEAN, hinged at the ground). A CORNER turns one into the
 // other: it draws the north-south metre next to the vertex (fully leaned) and the corner square, whose lean runs down to
@@ -308,7 +309,7 @@ const HG = {
     cell: { top: [1 / 3, 1 / 6], s: [1 / 3, 0.2], e: [1 / 3, 0.62] }, p: { top: [0.24, 0], s: [0.18, 0.12], e: [0.18, 0.12] } },
   hedgeLow: { h: 1.0, d: 0.7, pal: T.box, seed: 2, ledge: null,
     layers: [{ a: 0.35, z0: 0, z1: 1.0, top: true, side: 'tex' }],
-    cell: { top: [1 / 8, 1 / 8], s: [1 / 8, 1 / 8], e: [1 / 8, 0.3] }, p: { top: [0.14, 0.1], s: [0.14, 0.1], e: [0.14, 0.1] } },
+    cell: { top: [1 / 4, 1 / 4], s: [1 / 4, 1 / 4], e: [1 / 4, 0.5] }, p: { top: [0.18, 0.1], s: [0.18, 0.1], e: [0.18, 0.1] } },
 };
 const FACE_SEED = { top: 1, s: 2, e: 3 };
 /* the tone of a face's cell: u along the run from the vertex (repeats every metre), v the other way (plan metres north on a

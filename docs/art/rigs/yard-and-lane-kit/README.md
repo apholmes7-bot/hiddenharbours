@@ -91,7 +91,8 @@ metre north is 32 sin 40 = 20.57 px and a metre up is 32 cos 40 = 24.51 px.
   row's rows, heights and tones.
 - **Box** (the town hedge): one block 0.7 m deep, 1.0 m high: the top on rows -32 to -18, the face -17 to 6, as delivered.
 - Texture is flat cells: tops and faces are cut into rectangles in plan metres (privet: top 1/3 x 1/6 m, south face
-  1/3 x 0.2 m, as the Shore Lane hedge has them; box: 1/8 x 1/8 m, as the town hedge) and some cells take the tone one
+  1/3 x 0.2 m, as the Shore Lane hedge has them; box: 1/4 x 1/4 m, as the town hedge has them since its flat-tone
+  bake, 18% a step down and 10% a step up) and some cells take the tone one
   step down or up. On an east face the cells are cut along screen rows, so on the leaned face they are upright rectangles,
   not diagonal stripes. Cells are measured from the run's vertex and repeat every metre, so bays and corners agree. Every
   cell pixel inside a picture sits in a 2 x 2 of its tone, and no patch is under 3 px.
@@ -115,6 +116,12 @@ The test layout's JOINS (made with `--refs`) lay the delivered east-west rows fr
 this kit: a privet ring and a box ring 4 m across with the delivered row on the south and north sides and this kit's four
 corners and north-south bays on the others, and the Shore Lane picket row between two of its posts with this kit's fence
 leaving one post north and the other south.
+
+The rows are measured on the drafts' flat-tone bakes (PR 1675 at `4dce1fdf0`, PR 1674 at `8eedaf8d3`). Since those bakes the
+box hedge's cells are a quarter metre square, and this kit's box cells follow; heights, tones, pivots, post spacing and
+caps did not change. Main carries PR 1675's first bake of the Shore Lane rows (brought in by PR 1681): the same picture
+sizes, pivots, bands, posts and rails, so the joins meet it too, but its cells still carry the first bake's speckle until
+PR 1675 lands. PR 1674's rows are not on main.
 
 - A **hedge corner** turns the upright row into the leaning run: it draws the corner square and the arm's first metre,
   leaning fully along the arm and not at all where it meets the row. Where it meets the row its edge follows a diagonal in
@@ -248,7 +255,13 @@ mailbox posts 0.12 m square; the gate and the floor pieces block nothing.
   draw that fence's rows exactly (above).
 - **East-west hedges:** the privet hedge of the shore lane kit and the clipped box hedge of the main street kit (both open
   PRs); this kit's privet and box ramps match them. Older yard art: `Assets/_Project/Art/Sprites/Yard/Yard_hedgeRun.png`,
-  `Yard_hedgeCorner.png`, `Yard_picketPanel.png`, `Yard_picketGate.png`, `Yard_fenceCorner.png`.
+  `Yard_hedgeCorner.png`, `Yard_picketPanel.png`, `Yard_picketGate.png`, `Yard_fenceCorner.png` (turning sheets of eight
+  views; their north-south view is true projection). The North Creek bake's two east-west hedge rows
+  (`Assets/_Project/Art/Sprites/NineMileCreek/NorthCreek/NmcCreek_hedge_d4_83d5b908.png`, `_dedd8aef.png`).
+- **Mailboxes side-on (box running east-west):** the North Creek bake's black, cedar and white boxes on a post
+  (`Assets/_Project/Art/Sprites/NineMileCreek/NorthCreek/NmcCreek_mailbox_d4_6736676b.png`, `_1847bcc8.png`,
+  `_160dedad.png`), placed in the Nine Mile Creek scene. They are the same piece as this kit's single boxes, without the
+  door end drawn.
 - **Mailboxes facing south (toward an east-west road):** the main street kit's `mailbox` prop (white, black, cedar and
   stone; open PR, `docs/art/rigs/nmc-main-street-plaza-kit/`) and the shore lane kit's three-box plank (open PR). This kit
   draws only what was missing: the same boxes turned to a north-south lane, doors east or west.
