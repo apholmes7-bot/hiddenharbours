@@ -52,15 +52,17 @@
       "y": 2.0
     }
   ],
+  "type": "oil lamp, flame",
+  "colour": "#ff7e00",
   "glow": {
     "color": [
       1,
-      0.84,
-      0.58,
+      0.4941,
+      0,
       1
     ],
     "rangeMetres": 1.25,
     "intensity": 1,
-    "note": "the store-front lamps' values, a starting point"
+    "note": "colour = the flame (#ff7e00, LightPresets' 1800 K Lantern / HungLantern); range and intensity are the store lamps', a starting point"
   }
 }

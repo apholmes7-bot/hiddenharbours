@@ -33,6 +33,7 @@
   "emitTexels": 29083,
   "lampNote": "the lantern post's lamp (emit source 5) is NOT in _emit: the game lights it. lamp = the centre of its glass in cell px from the cell's TOP-LEFT, box = its texel bounds",
   "lampTexelsLeftOut": 175,
+  "lampLight": {"type":"hung lantern, oil flame, on the post by the door","colour":"#ff7e00","preset":"HungLantern","reachMetres":3.4,"litBy":"dusk to closing","note":"as the general store's doorstep lantern (LightPostDef light.st_peters.doorstep_lantern_general_store)"},
   "smallShapeNote": "same-colour shapes under 3 texels merged into their neighbours after the rig (bake_tavern.mjs mergeSmallShapes); alpha unchanged",
   "rigSinglePixelTexels": 37964,
   "smallShapeTexelsMerged": 62344,

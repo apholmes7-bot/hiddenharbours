@@ -14,7 +14,8 @@ here touches a scene, prefab, Def asset or C#.
 | `Village_stPetersTavern_normal.png` | 1696x918, RGBA | L2 normals |
 | `Village_stPetersTavern.json` | | sidecar: pivot (212,325), anchors (door, ridge, chimney, stovepipe, **lantern-post lamp**) per cell, footprint 7.44 x 9.52 m, the rig options |
 | `TavernFront_Sign.png` | 113x13 | the name board, **THE DORY & LANTERN**, fixed to the wall above the door hood |
-| `TavernFront.json` | | the front's data: every piece's offset, the two board lamps and their light points, hours, no shop id |
+| `TavernFront_SignGlow.png` | 113x13 | the board's **glow sprite**: clear but for the cream letters and marks, flat, same rect and pivot |
+| `TavernFront.json` | | the front's data: every piece's offset, the lit sign's data, the two board lamps with their light points, type and colour, hours, no shop id |
 | `TavernFront_Bench.png` (+ `.json`) | 480x60, 8x1 cells of 60x60 | the outside bench (the wharf bench, re-baked clean) |
 | `InteriorProp_barCounter.png` | 592x70, 8x1 cells of 74x70 | bar counter, walnut with a butcher-block top, 2.2 x 0.62 m, 0.9 m high |
 | `InteriorProp_backShelf.png` | 384x75, 8x1 cells of 48x75 | back-bar shelf, walnut, 1.46 m wide, 1.7 m high |
@@ -29,7 +30,8 @@ here touches a scene, prefab, Def asset or C#.
 
 The owner's rulings of 12-05: no dark outline on anything; flat tones with no dots of any kind (texture carried by flat
 shapes two pixels or larger, never single pixels); the night picture carries warm window glass only, and the game lights
-every lamp; sign letters one art pixel per pixel.
+every lamp; sign letters one art pixel per pixel. Round 5 (12-05): lit signs glow in the game at night in their own
+colours, from a flat glow sprite; every lamp carries its type and colour in the data.
 
 - **No outline.** The prop rig always draws a 1 px near-black keyline (`#1a1c22`); the clean bake drops it (and the
   dark line the rig draws along every depth step). The wall lamp is redrawn without one; glass, brass and iron part by
@@ -38,9 +40,22 @@ every lamp; sign letters one art pixel per pixel.
   `make_tavern_pieces.py` check that and refuse to write a sheet that fails it.
 - **Night.** `_emit` holds window glass in two flat levels (18 and 25 of 31) and nothing else. The lantern post's lamp
   (emit source 5, 175 texels across the five facings that show it) is **left out**, and its position is recorded per
-  cell in `Village_stPetersTavern.json` (`anchors[].lamp`). The board has no night picture. The two gooseneck lamps over
-  it are lit by the game (`Glows: 1`), and their light points are in `TavernFront.json`. The wall lamp is drawn unlit,
-  with its flame point per cell in `InteriorProp_wallLamp.json`.
+  cell in `Village_stPetersTavern.json` (`anchors[].lamp`). The two gooseneck lamps over the board are lit by the game
+  (`Glows: 1`), and their light points are in `TavernFront.json`. The wall lamp is drawn unlit, with its flame point
+  per cell in `InteriorProp_wallLamp.json`.
+- **The board's glow.** The board is a painted board lit by its two gooseneck lamps, so what glows is the pale paint
+  they light: the cream letters and the two painted marks. `TavernFront_SignGlow.png` is the board with everything
+  else made clear (272 texels, `#ece2c6` and `#d4c6a4`, flat). It has no halo, no falloff, and no light on the red
+  field, the frame or the wall; the game adds the bloom and the cast light. Its data is `litSigns` in
+  `TavernFront.json`: id `sign.st_peters_tavern`, its colours, a small cast light (`#ffd694`, 1 m, strength 0.3), and
+  on at night.
+- **Lamp colour by type**, in each lamp's data entry; no light is painted:
+
+  | Lamp | Type | Colour | Where it is recorded |
+  |---|---|---|---|
+  | two over the board | incandescent shop lamp (gooseneck) | `#ffd694`, the store's lamps | `TavernFront.json` `lamps.signLamps` |
+  | lantern post by the door | hung lantern, oil flame | `#ff7e00` (the `HungLantern` preset's 1800 K), reach 3.4 m, dusk to closing, as the general store's doorstep lantern | `Village_stPetersTavern.json` `lampLight` |
+  | wall lamp, taproom | oil lamp, flame | `#ff7e00` | `InteriorProp_wallLamp.json` `type`, `colour`, `glow` |
 - **Letters.** THE DORY & LANTERN in the 7-row sign-painter's hand of LeBlanc's board, one art pixel per pixel. The board
   was widened to fit the name (113 px, 3.53 m); no glyph was scaled.
 
@@ -72,7 +87,7 @@ every lamp; sign letters one art pixel per pixel.
      and at 0; `roofPatches: 0` takes it to 37,462), so lowering the roof weathering cannot remove it. The merge
      re-tones 62,344 texels and leaves none.
   4. *The lantern post's lamp* is left out of `_emit` (see Night above). The general store in the proof keeps its own.
-- **Hand-drawn**: only the board and the wall lamp, by `make_tavern_pieces.py`, in colours that already exist in the
+- **Hand-drawn**: only the board (and its glow sprite, cut from it) and the wall lamp, by `make_tavern_pieces.py`, in colours that already exist in the
   repo (listed in its header). It also writes `TavernFront.json` and `InteriorProp_wallLamp.json`.
 
 ```bash
@@ -129,7 +144,9 @@ stand), which belong to a shop. **No wall lamp and no bar-height stool existed**
      nothing yet.
    - `OpensHour: 12`, `ClosesHour: 24`. `IsOpenAt` is "from the opening hour up to, not including, the closing
      hour", so `ClosesHour: 0` would never open.
-   - `front.sign`: `TavernFront_Sign`, Offset **(0, 0.5625)**, **no NightSprite**, `HideWhileInside: 1`, `OnlyWhileOpen: 0`.
+   - `front.sign`: `TavernFront_Sign`, Offset **(0, 0.5625)**, **NightSprite `TavernFront_SignGlow`** (StoreFront shows
+     it over the board from sunset to sunrise), `HideWhileInside: 1`, `OnlyWhileOpen: 0`. The glow wants an unlit or
+     additive material so the night grade does not darken it; how the game blooms it is the lighting owner's call.
    - `front.sign_lamp_left`: `StoreFront_LampLeft`, Offset **(-1.71875, 0.9375)**, `Glows: 1`, GlowOffset (0.109, 0.016),
      GlowColor (1, 0.84, 0.58), range 1.25 m, intensity 1, `HideWhileInside: 1`.
    - `front.sign_lamp_right`: `StoreFront_LampRight`, Offset **(1.71875, 0.9375)**, `Glows: 1`, GlowOffset (-0.109, 0.016),
@@ -139,13 +156,14 @@ stand), which belong to a shop. **No wall lamp and no bar-height stool existed**
      post), `HideWhileInside: 0`, `OnlyWhileOpen: 0`.
    - Sorting orders by the village's Y-sort rule as the store's are (sign under its lamps).
    - The lantern post's lamp is part of the building, not the store front: light it at `anchors[].lamp` of the facing
-     shown (cells 5-7 hide it behind the house).
+     shown (cells 5-7 hide it behind the house), with a `LightPostDef` like the general store's doorstep lantern
+     (`HungLantern`, reach 3.4, its `lampLight` entry).
 
    These offsets were measured on the door-facing cell (cell 2). The board's bottom sits on row 307: 18 px over the
    building's ground point, in the clear shingle band between the gutter (row 282) and the hood's ridge, clear of the
    window heads (row 332). The lamps hang 1.5 px in from the board's ends with their feet one row over its top.
-4. **Sprites for the front.** `TavernFront_Sign`: Sprite (Single), 32 px per unit, Point, no mipmaps, pivot bottom
-   centre (0.5, 0), like `StoreFront_Sign.png`. `TavernFront_Bench`: Sprite (Multiple), 8x1 cells of 60x60, pivot
+4. **Sprites for the front.** `TavernFront_Sign` and `TavernFront_SignGlow`: Sprite (Single), 32 px per unit, Point,
+   no mipmaps, pivot bottom centre (0.5, 0), like `StoreFront_Sign.png`. `TavernFront_Bench`: Sprite (Multiple), 8x1 cells of 60x60, pivot
    (30,42) px from the top-left = (0.5, 0.3), like `Wharf/Decor/bench.png`.
 5. **Interior props.** Copy the `InteriorProp_*.png` into `Assets/_Project/Art/Sprites/Interiors/Props/` with
    `InteriorProp_table.png`'s import settings (Sprite Multiple, 32 px per unit, Point, no mipmaps, max 2048). Slice
@@ -163,12 +181,11 @@ This container has no Unity, no GPU and no C# toolchain, so the game and its tes
 is claimed. Nothing here was seen in-engine. Unverified:
 
 - how the sheets look under the game's lighting, night grade and lamp glow. The night half of the contact sheet is a
-  flat preview: albedo times a cool tint, emit levels lit warm, cyan crosses where the game would light a lamp. It is
-  not the shader.
+  flat preview: albedo times a cool tint, emit levels lit warm, the board's glow sprite laid over its tinted board, cyan
+  crosses where the game would light a lamp. It is not the shader.
 - whether the village's L2 light path reads the new `_mask` / `_normal` / `_emit` exactly as it reads the store's (they are
   packed by the same law, ported and byte-proven on the store);
-- whether the village lights a building's lantern post from somewhere other than its `_emit` source 5. If it reads
-  only `_emit`, the tavern's lantern will be dark until the game lights it at the recorded point;
+- how the board's glow sprite reads with the game's bloom and night grade, and which material it needs;
 - the store-front offsets and sorting orders in the scene;
 - whether interiors can light a wall lamp at a point (the lamp is drawn unlit and carries no lit sheet now);
 - the slicing and pivots in the importer (they follow the sidecars; `tools/rig-recipes/check-slices.mjs` can hold

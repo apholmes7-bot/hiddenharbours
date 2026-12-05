@@ -11,6 +11,29 @@
     "text": "THE DORY & LANTERN",
     "pivot": "bottom centre (0.5, 0)"
   },
+  "litSigns": [
+    {
+      "id": "sign.st_peters_tavern",
+      "piece": "front.sign",
+      "kind": "painted board lit by its two gooseneck lamps",
+      "glowSprite": "TavernFront_SignGlow.png",
+      "w": 113,
+      "h": 13,
+      "pivot": "bottom centre (0.5, 0), as the board",
+      "colours": [
+        "#ece2c6",
+        "#d4c6a4"
+      ],
+      "castLight": {
+        "colour": "#ffd694",
+        "radiusMetres": 1.0,
+        "strength": 0.3,
+        "note": "small: the board only throws back its lamps' light; the lamps are the real light"
+      },
+      "on": "night",
+      "onNote": "night, as the store's board (sunset to sunrise, StoreFront.ApplyNight); 'hours' would put it out at the 24:00 close"
+    }
+  ],
   "pieces": [
     {
       "Id": "front.sign",
@@ -23,8 +46,8 @@
       "OnlyWhileOpen": 0,
       "HideWhileInside": 1,
       "Glows": 0,
-      "NightSprite": null,
-      "note": "no night picture: the two lamps light the board after dark"
+      "NightSprite": "TavernFront_SignGlow.png (this folder)",
+      "note": "NightSprite is the board's glow sprite: StoreFront shows it over the board from sunset to sunrise"
     },
     {
       "Id": "front.sign_lamp_left",
@@ -98,16 +121,20 @@
         "metres": [
           -1.6098,
           0.9535
-        ]
+        ],
+        "type": "incandescent shop lamp (gooseneck)",
+        "colour": "#ffd694"
       },
       {
         "piece": "front.sign_lamp_right",
         "metres": [
           1.6098,
           0.9535
-        ]
+        ],
+        "type": "incandescent shop lamp (gooseneck)",
+        "colour": "#ffd694"
       }
     ],
-    "lanternPost": "Village_stPetersTavern.json anchors[].lamp"
+    "lanternPost": "Village_stPetersTavern.json anchors[].lamp, its type and colour in lampLight (hung oil lantern, #ff7e00)"
   }
 }

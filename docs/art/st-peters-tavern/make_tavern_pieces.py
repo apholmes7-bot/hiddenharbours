@@ -5,9 +5,13 @@ texel shares its colour with at least one of its four neighbours (the script ref
     python make_tavern_pieces.py [out_dir]        # default: ./out beside this script
 
 TavernFront_Sign        the name board, THE DORY & LANTERN, fixed to the wall above the door hood; hidden while inside.
-                        It has no night picture: after dark the game's lamps light it (owner's rule, 12-05).
-TavernFront.json        the front's pieces and where they go: the board, the two gooseneck lamps over its ends, the
-                        bench; each lamp's light point; opening hours. Data for the StoreFrontDef the team creates.
+TavernFront_SignGlow    the board's glow sprite (owner's round 5 ruling, 12-05: lit signs glow in the game at night in
+                        their own colours). Same size, rect and pivot as the board; clear everywhere but the cream
+                        letters and the painted marks, which the two gooseneck lamps light, in their own flat colours.
+                        No halo, no falloff, no light on the board or the wall: the game adds the bloom and the light.
+TavernFront.json        the front's pieces and where they go: the board and its glow sprite, the two gooseneck lamps
+                        over its ends, the bench; each lamp's light point, type and colour; the lit sign's data;
+                        opening hours. Data for the StoreFrontDef the team creates.
 InteriorProp_wallLamp   a brass wall lamp on an iron bracket, eight facings in one row (cell i = +45 deg * i, the
                         interior props' turntable); its pivot is the floor point under the wall plate. Drawn unlit:
                         the game lights it at the point InteriorProp_wallLamp.json records for each cell.
@@ -169,21 +173,38 @@ BENCH_OFFSET = (2.3125, -2.59)   # on the ground in front of the foundation, und
 # From StPetersGeneralStoreFront.asset: each lamp's light sits at the bulb on the end of its gooseneck.
 LAMP_GLOW = {"left": (0.109, 0.016), "right": (-0.109, 0.016)}
 GLOW = {"GlowColor": [1, 0.84, 0.58, 1], "GlowRangeMetres": 1.25, "GlowIntensity": 1}
+# Lamp colour by type (round 5): the board's goosenecks are electric shop lamps, the same warm as the store's
+# (GlowColor above); the wall lamp is an oil flame, LightPresets' 1800 K flame colour (Lantern / HungLantern).
+SHOP_LAMP = {"type": "incandescent shop lamp (gooseneck)", "colour": "#ffd694"}
+FLAME = {"type": "oil lamp, flame", "colour": "#ff7e00"}
+GLOW_KEYS = ("c", "C")           # what glows on the board: the cream letters and the painted marks
+
+
+def sign_glow(board):
+    """The board's glow sprite: the board with every texel but the lamp-lit cream paint made clear."""
+    keep = {P[k] for k in GLOW_KEYS}
+    img = canvas(board.width, board.height)
+    src, dst = board.load(), img.load()
+    for y in range(board.height):
+        for x in range(board.width):
+            if src[x, y][3] and src[x, y][:3] in keep:
+                dst[x, y] = src[x, y]
+    return img
 
 
 def front_json(lamp_sheet_meta):
     lamps = []
     pieces = [
         {"Id": "front.sign", "Sprite": "TavernFront_Sign.png (this folder)", "Offset": [0, SIGN_OFFSET_Y], "SortingOrder": 1061,
-         "OnlyWhileOpen": 0, "HideWhileInside": 1, "Glows": 0, "NightSprite": None,
-         "note": "no night picture: the two lamps light the board after dark"},
+         "OnlyWhileOpen": 0, "HideWhileInside": 1, "Glows": 0, "NightSprite": "TavernFront_SignGlow.png (this folder)",
+         "note": "NightSprite is the board's glow sprite: StoreFront shows it over the board from sunset to sunrise"},
     ]
     for side, sgn, sprite in (("left", -1, "StoreFront_LampLeft.png"), ("right", 1, "StoreFront_LampRight.png")):
         off = [round(sgn * LAMP_OFFSET_X, 4), LAMP_OFFSET_Y]
         g = LAMP_GLOW[side]
         pieces.append({"Id": f"front.sign_lamp_{side}", "Sprite": f"{sprite} (existing, Sprites/Buildings/Shops/StoreFront)", "Offset": off,
                        "SortingOrder": 1062, "OnlyWhileOpen": 0, "HideWhileInside": 1, "Glows": 1, "GlowOffset": list(g), **GLOW, "NightSprite": None})
-        lamps.append({"piece": f"front.sign_lamp_{side}", "metres": [round(off[0] + g[0], 4), round(off[1] + g[1], 4)]})
+        lamps.append({"piece": f"front.sign_lamp_{side}", "metres": [round(off[0] + g[0], 4), round(off[1] + g[1], 4)], **SHOP_LAMP})
     pieces.append({"Id": "front.bench", "Sprite": "TavernFront_Bench.png cell 0 (this folder)", "Offset": list(BENCH_OFFSET), "SortingOrder": 1080,
                    "OnlyWhileOpen": 0, "HideWhileInside": 0, "Glows": 0, "NightSprite": None})
     return {
@@ -192,12 +213,21 @@ def front_json(lamp_sheet_meta):
                 "No ShopId: the tavern sells nothing yet.",
         "Id": "storefront.st_peters_tavern", "ShopId": None, "OpensHour": 12, "ClosesHour": 24,
         "board": {"sprite": "TavernFront_Sign.png", "w": BOARD_W, "h": BOARD_H, "text": NAME, "pivot": "bottom centre (0.5, 0)"},
+        "litSigns": [{
+            "id": "sign.st_peters_tavern", "piece": "front.sign", "kind": "painted board lit by its two gooseneck lamps",
+            "glowSprite": "TavernFront_SignGlow.png", "w": BOARD_W, "h": BOARD_H, "pivot": "bottom centre (0.5, 0), as the board",
+            "colours": ["#%02x%02x%02x" % P[k] for k in GLOW_KEYS],
+            "castLight": {"colour": SHOP_LAMP["colour"], "radiusMetres": 1.0, "strength": 0.3,
+                          "note": "small: the board only throws back its lamps' light; the lamps are the real light"},
+            "on": "night",
+            "onNote": "night, as the store's board (sunset to sunrise, StoreFront.ApplyNight); 'hours' would put it out at the 24:00 close",
+        }],
         "pieces": pieces,
         "lamps": {
             "note": "Every light on the front, for the game to light: nothing is painted lit. metres = from the building's ground point; "
                     "the lantern post's lamp is per facing in Village_stPetersTavern.json (anchors[].lamp, cell px).",
             "signLamps": lamps,
-            "lanternPost": "Village_stPetersTavern.json anchors[].lamp",
+            "lanternPost": "Village_stPetersTavern.json anchors[].lamp, its type and colour in lampLight (hung oil lantern, #ff7e00)",
         },
     }
 
@@ -355,7 +385,9 @@ def wall_lamp():
                 "Pivot = the floor point under the wall plate; Unity wants (pivotX/cellW, (cellH-pivotY)/cellH) = (0.5, 0).",
         "sheet": "InteriorProp_wallLamp.png", "ppu": PPU, "facings": 8, "cols": 8, "rows": 1, "cellW": CELL_W, "cellH": LAMP_H + LAMP_LIFT,
         "pivotX": CELL_W / 2, "pivotY": LAMP_H + LAMP_LIFT, "fontHeightMetres": 1.6, "light": lights,
-        "glow": {"color": GLOW["GlowColor"], "rangeMetres": 1.25, "intensity": 1, "note": "the store-front lamps' values, a starting point"},
+        **FLAME,
+        "glow": {"color": [1, round(126 / 255, 4), 0, 1], "rangeMetres": 1.25, "intensity": 1,
+                 "note": "colour = the flame (#ff7e00, LightPresets' 1800 K Lantern / HungLantern); range and intensity are the store lamps', a starting point"},
     }
     return sheet, meta
 
@@ -376,10 +408,14 @@ def main(out):
     os.makedirs(out, exist_ok=True)
     board = sign()
     lamp, lamp_meta = wall_lamp()
+    glow = sign_glow(board)
     check("TavernFront_Sign", board)
+    check("TavernFront_SignGlow", glow)
     check("InteriorProp_wallLamp", lamp, CELL_W)
     board.save(os.path.join(out, "TavernFront_Sign.png"))
     print("TavernFront_Sign", board.size, NAME)
+    glow.save(os.path.join(out, "TavernFront_SignGlow.png"))
+    print("TavernFront_SignGlow", glow.size, glow.getchannel('A').histogram()[255], "glowing texels")
     lamp.save(os.path.join(out, "InteriorProp_wallLamp.png"))
     print("InteriorProp_wallLamp", lamp.size)
     for name, data in (("TavernFront.json", front_json(lamp_meta)), ("InteriorProp_wallLamp.json", lamp_meta)):
