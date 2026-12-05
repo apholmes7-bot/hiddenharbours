@@ -64,6 +64,70 @@ namespace HiddenHarbours.Core
     }
 
     /// <summary>
+    /// A carriable that says how many hands it takes to lift — DATA on its Def or prefab (a tote, a fish
+    /// box, a big crate), never a type test or an id list. Optional, like <see cref="IHandLoad"/>: a
+    /// carriable that does not implement it takes one hand, which is the right answer for a shovel, a rod,
+    /// a bucket and a jerry can.
+    /// </summary>
+    public interface IHandsNeeded
+    {
+        /// <summary>1 for a one-handed thing; 2 or more means it is lifted with BOTH hands and only when
+        /// both are free. Values under 1 read as 1.</summary>
+        int HandsNeeded { get; }
+    }
+
+    /// <summary>
+    /// <b>Which rung a LOOSE carriable stands on</b>, decided from the hands it would go into — the one
+    /// place <see cref="InteractPriority.Takeable"/> is handed out, so every carriable (tool, bucket, fuel
+    /// can) reads the same rule and none can claim it unconditionally. Allocation-free: it is read on the
+    /// offer path every frame a candidate is near (rule 7).
+    /// </summary>
+    public static class CarryRung
+    {
+        /// <summary>
+        /// The priority a carriable that is NOT in the hands should report.
+        /// <see cref="InteractPriority.Takeable"/> when a hand is already busy AND either the free hand
+        /// would take it or it needs both hands (so the refusal is spoken); <see cref="InteractPriority.Portable"/>
+        /// otherwise: empty hands (nothing to outrank), both hands full, or a second of a kind already
+        /// held, where E keeps its old meaning of setting the held thing down.
+        /// </summary>
+        public static int Loose(ICarrier hands, ICarriable thing)
+        {
+            if (thing == null || !thing.IsCarriable) return InteractPriority.Portable;
+            if (hands is not IHandsCarrier two || two.Slots == null) return InteractPriority.Portable;
+            HandSlots slots = two.Slots;
+            if (slots.IsEmpty || slots.SideOf(thing) != CarryHandSide.None) return InteractPriority.Portable;
+
+            HandSlotRefusal verdict = slots.CanTake(HandSlots.LoadOf(thing), HandSlots.NeedsBothHands(thing));
+            return verdict == HandSlotRefusal.None || verdict == HandSlotRefusal.NeedsBothHands
+                ? InteractPriority.Takeable
+                : InteractPriority.Portable;
+        }
+
+        /// <summary>
+        /// True when both hands are committed and a loose carriable other than what is held is in the
+        /// actor's reach — the case where a press sets a held thing down because the hands are FULL, and
+        /// the line should say so. Walked on the PRESS only, never per frame, and only carriables are
+        /// asked the resolver's filters (a door's availability read is not touched).
+        /// </summary>
+        public static bool HandsFullBesideLooseThing(ICarrier hands, in InteractActor actor)
+        {
+            if (hands is not IHandsCarrier two || two.Slots == null || two.Slots.UsedHands < 2) return false;
+            HandSlots slots = two.Slots;
+            System.Collections.Generic.IReadOnlyList<IInteractable> all = Interactables.Active;
+            float cos = InteractArc.CosHalfArc(InteractResolver.DefaultFacingArcDegrees);
+            for (int i = 0; i < all.Count; i++)
+            {
+                if (all[i] is not ICarriable loose || !loose.IsCarriable) continue;
+                if (loose is Object o && o == null) continue;
+                if (slots.SideOf(loose) != CarryHandSide.None) continue;
+                if (InteractResolver.Qualifies(all[i], actor, actor.Facing, cos, out _)) return true;
+            }
+            return false;
+        }
+    }
+
+    /// <summary>
     /// <b>A carrier with TWO hands</b> — the optional half of <see cref="ICarrier"/>, published so a lane
     /// that only has the read contract can still ask about the second hand.
     ///
@@ -161,6 +225,13 @@ namespace HiddenHarbours.Core
             if (c is IHold) return HandLoad.Container;
             return HandLoad.Tool;
         }
+
+        /// <summary>
+        /// True when this carriable is lifted with BOTH hands — its own <see cref="IHandsNeeded"/> data
+        /// says two or more. Anything that says nothing takes one hand.
+        /// </summary>
+        public static bool NeedsBothHands(ICarriable carriable)
+            => Launder(carriable) is IHandsNeeded needed && needed.HandsNeeded >= 2;
 
         /// <summary>What the game SAYS when a hand is refused — one sentence, the player's language, no
         /// HUD. Beside the enum so a test can assert every refusal has something to say.</summary>
