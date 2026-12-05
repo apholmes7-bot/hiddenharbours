@@ -187,8 +187,8 @@ namespace HiddenHarbours.Fishing
         [Tooltip("How far over the side a returned animal is dropped, metres from the rail.")]
         [Min(0f)] public float ReturnOverTheSideMeters = 0.9f;
 
-        [Tooltip("Draw the stowed catch as her crates standing on the sole (LandingCrateSprite, at the game's own pixel " +
-                 "size) instead of each animal laid in its crate (the catch art's lay sprite, also at the game's own size).")]
+        [Tooltip("Draw the stowed catch as her crates standing on the sole (DeckCrateFacings, else LandingCrateSprite, at " +
+                 "the game's own pixel size) instead of each animal laid in its crate (the catch art's lay sprite, also at the game's own size).")]
         public bool StowAsCrates;
 
         [Tooltip("NO LONGER READ: nothing on her deck is drawn rescaled (one pixel size on screen). The animal in her " +
@@ -233,6 +233,12 @@ namespace HiddenHarbours.Fishing
 
         [Tooltip("The crate she carries and puts down at the counter.")]
         public Sprite LandingCrateSprite;
+
+        [Tooltip("Her crates as they stand on her deck, one picture per drawn facing of the hull, clockwise from her bow " +
+                 "pointing north (element 0) in even steps: the deck-crate rig's sheet. Each crate is drawn at the facing " +
+                 "nearest her drawn heading, so it sits square to her hull in the same three-quarter view. Empty = the " +
+                 "crates on deck use LandingCrateSprite at every heading.")]
+        public Sprite[] DeckCrateFacings = Array.Empty<Sprite>();
 
         [Tooltip("Where the crate is drawn in her hands ashore, metres from her feet.")]
         public Vector2 CrateCarryOffsetMeters = new Vector2(0f, 0.3f);
