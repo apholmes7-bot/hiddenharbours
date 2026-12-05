@@ -1,0 +1,41 @@
+{
+ "schema": "hidden-harbours/nmc-key-scene-piece@1",
+ "generatedBy": "north-creek-bake/bake.cjs",
+ "kind": "swingSet",
+ "scene": "keyscene.nmc_north_creek",
+ "units": "plan metres about the piece’s origin, e east, n north, z up, in its own unturned frame (dir 4, the show face south)",
+ "variants": [
+  {
+   "sprite": "NmcCreek_swingSet_d4_4f53cda1",
+   "dir": 4,
+   "options": {},
+   "kind": "swingSet",
+   "foot": [
+    -1.66,
+    1.66,
+    -1.1,
+    1.1
+   ],
+   "walk": "none",
+   "collider": null,
+   "sortN": 0,
+   "lights": [],
+   "anchors": {
+    "seats": [
+     [
+      -0.672,
+      0,
+      0.5,
+      "S"
+     ],
+     [
+      0.672,
+      -0.22,
+      0.54,
+      "S"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -139,7 +139,12 @@ namespace HiddenHarbours.Boats
             _headingDegrees = headingDegrees;
         }
 
-        private void OnEnable() => Present();
+        private void OnEnable()
+        {
+            // Deckhand slice S2: the crew roster can now name her hull by her owner's id.
+            BoatVoyageRegistration.RegisterOwner(_owner);
+            Present();
+        }
 
         private void OnDisable()
         {

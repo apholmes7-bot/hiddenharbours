@@ -1,0 +1,36 @@
+{
+ "schema": "hidden-harbours/nmc-key-scene-piece@1",
+ "generatedBy": "north-creek-bake/bake.cjs",
+ "kind": "canoe",
+ "scene": "keyscene.nmc_north_creek",
+ "units": "plan metres about the piece’s origin, e east, n north, z up, in its own unturned frame (dir 4, the show face south)",
+ "variants": [
+  {
+   "sprite": "NmcCreek_canoe_d4_9309454e",
+   "dir": 4,
+   "options": {
+    "m": "red"
+   },
+   "kind": "canoe",
+   "foot": [
+    -2.4,
+    2.4,
+    -0.45,
+    0.45
+   ],
+   "walk": "solid",
+   "collider": {
+    "shape": "box",
+    "box": [
+     -2.4,
+     2.4,
+     -0.45,
+     0.45
+    ]
+   },
+   "sortN": -0.45,
+   "lights": [],
+   "anchors": {}
+  }
+ ]
+}
