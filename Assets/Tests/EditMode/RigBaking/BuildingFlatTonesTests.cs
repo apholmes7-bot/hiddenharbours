@@ -327,6 +327,25 @@ namespace HiddenHarbours.Tests.RigBaking
             Assert.That(flatIso * 2, Is.LessThan(oldIso), $"{species} {state}: {flatIso} lone pixels flat against {oldIso} in the old arm");
         }
 
+        /// <summary>The shop fixtures (<c>ShopInterior.renderItem</c>, the ShopFixture_* sheets): the room rig's flat
+        /// tones, so no dither, no grime speckle, no pixel unlike all eight neighbours and no near-black keyline (the
+        /// ring is a tone step, so the silhouette is the <c>{flat:false}</c> arm's, which still dithers and keylines).</summary>
+        [TestCase("counter", 1, "{type:'generalStore',size:0.35,stock:0.95,weather:0.3,seed:7,elev:40}")]
+        [TestCase("stockShelf", 3, "{type:'generalStore',size:0.35,weather:0.3,seed:7}")]
+        [TestCase("displayCase", 5, "{type:'fishMarket',size:0.4,weather:0.3}")]
+        [TestCase("booth", 2, "{type:'restaurant',size:0.5,weather:0.3}")]
+        public void ShopFixtures_DrawFlatByDefault_AndKeepTheDitherAsTheAB(string fixture, int dir, string opts)
+        {
+            using IRigScriptHost host = RigScriptHostFactory.Create();
+            RigCatalog.InstallModule(host, RigCatalog.Get("shopInterior"));
+            int w = (int)host.EvaluateNumber("ShopInterior.W"), h = (int)host.EvaluateNumber("ShopInterior.H");
+            Assert.That(host.EvaluateNumber("ShopInterior._i.FLAT_TONES.on?1:0"), Is.EqualTo(1), "flat tones are the default");
+            byte[] flat = host.EvaluateBytes($"ShopInterior.renderItem('{fixture}',{dir},{opts})");
+            byte[] dither = host.EvaluateBytes($"ShopInterior.renderItem('{fixture}',{dir},Object.assign({{}},{opts},{{flat:false}}))");
+            Assert.That(dither.Length, Is.EqualTo(flat.Length), "the cell never changes size");
+            AssertFlat(flat, dither, w, h, $"{fixture} dir {dir}");
+        }
+
         static string YardPatches(string piece, int dir, string opts) =>
             SmallPatches(dir, opts, "YardIso").Replace("YardIso.frame(" + dir + ",", "YardIso.frame('" + piece + "'," + dir + ",");
 

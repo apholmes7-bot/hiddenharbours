@@ -1413,8 +1413,8 @@
   // that differs from all four neighbours takes the tone its neighbours share, and the near-black
   // keyline becomes a ring one ramp step darker than the surface it borders, so the silhouette, the
   // cell and every crop stay the same size. paint/post draw flat only when handed ft, so a caller
-  // that does not ask (render, renderItem, the shop fixtures) draws exactly as before; shopBuildingRig
-  // asks with flatOf(opts), and {flat:false} renders exactly as before.
+  // that does not ask (render, renderLayers) draws exactly as before; shopBuildingRig and renderItem
+  // (the shop fixture sheets) ask with flatOf(opts), and {flat:false} renders exactly as before.
   const FLAT_TONES = { on:true, despecklePasses:2, rimStep:1, texHeadroom:1, texMin:0.45 };
   function flatOf(opts){ return !!(opts && opts.flat!=null ? opts.flat : FLAT_TONES.on); }
   function texStep(base, td, textured, n){
@@ -1557,7 +1557,9 @@
     placeItem(out, name, { stock:b.stock, wares:b.wares, cloth:(b.type==='restaurant'),
       rnd: mulberry32(3301 + b.seed*97) }, 0, 0, (opts.rot|0)||0);
     CUR_LAYER='base';
-    return toRGBA(post(paint(out, B, MATS), b));
+    // flat stepped tones, no dark outline (FLAT_TONES; {flat:false} draws the old picture byte for byte)
+    const ft=flatOf(opts);
+    return toRGBA(post(paint(out, B, MATS, ft), b, false, ft));
   }
   function renderLayers(dir, opts){
     opts=(typeof opts==='number')?{elev:opts}:(opts||{});
