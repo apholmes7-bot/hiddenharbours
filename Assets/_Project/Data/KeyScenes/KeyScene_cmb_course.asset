@@ -21,7 +21,7 @@ MonoBehaviour:
   - Id: prop.cmb_tee_markers_2
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: teeMarkers
     State: 
     At: {x: -125, y: 118}
@@ -57,7 +57,7 @@ MonoBehaviour:
   - Id: prop.cmb_ball_washer_2
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: ballWasher
     State: 
     At: {x: -130.48, y: 118.49}
@@ -91,7 +91,7 @@ MonoBehaviour:
   - Id: prop.cmb_tee_bench_2
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: bench
     State: 
     At: {x: -130.7, y: 116}
@@ -125,7 +125,7 @@ MonoBehaviour:
   - Id: prop.cmb_hole_sign_2
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: holeSign
     State: 
     At: {x: -119.52, y: 117.51}
@@ -161,7 +161,7 @@ MonoBehaviour:
   - Id: prop.cmb_green_flag_2
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: greenFlag
     State: 
     At: {x: -112, y: 262}
@@ -199,7 +199,7 @@ MonoBehaviour:
   - Id: prop.cmb_tee_markers_3
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: teeMarkers
     State: 
     At: {x: -85, y: 262}
@@ -235,7 +235,7 @@ MonoBehaviour:
   - Id: prop.cmb_ball_washer_3
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: ballWasher
     State: 
     At: {x: -84.47, y: 267.47}
@@ -269,7 +269,7 @@ MonoBehaviour:
   - Id: prop.cmb_tee_bench_3
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: bench
     State: 
     At: {x: -86.96, y: 267.71}
@@ -303,7 +303,7 @@ MonoBehaviour:
   - Id: prop.cmb_hole_sign_3
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: holeSign
     State: 
     At: {x: -85.53, y: 256.53}
@@ -339,7 +339,7 @@ MonoBehaviour:
   - Id: prop.cmb_green_flag_3
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: greenFlag
     State: 
     At: {x: 330, y: 252}
@@ -377,7 +377,7 @@ MonoBehaviour:
   - Id: prop.cmb_tee_markers_4
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: teeMarkers
     State: 
     At: {x: 352, y: 236}
@@ -413,7 +413,7 @@ MonoBehaviour:
   - Id: prop.cmb_ball_washer_4
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: ballWasher
     State: 
     At: {x: 357.45, y: 235.27}
@@ -447,7 +447,7 @@ MonoBehaviour:
   - Id: prop.cmb_tee_bench_4
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: bench
     State: 
     At: {x: 357.78, y: 237.74}
@@ -481,7 +481,7 @@ MonoBehaviour:
   - Id: prop.cmb_hole_sign_4
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: holeSign
     State: 
     At: {x: 346.55, y: 236.73}
@@ -517,7 +517,7 @@ MonoBehaviour:
   - Id: prop.cmb_green_flag_4
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: greenFlag
     State: 
     At: {x: 338, y: 132}
@@ -555,7 +555,7 @@ MonoBehaviour:
   - Id: prop.cmb_tee_markers_5
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: teeMarkers
     State: 
     At: {x: 362, y: 106}
@@ -591,7 +591,7 @@ MonoBehaviour:
   - Id: prop.cmb_ball_washer_5
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: ballWasher
     State: 
     At: {x: 361.62, y: 111.49}
@@ -625,7 +625,7 @@ MonoBehaviour:
   - Id: prop.cmb_tee_bench_5
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: bench
     State: 
     At: {x: 359.13, y: 111.31}
@@ -659,7 +659,7 @@ MonoBehaviour:
   - Id: prop.cmb_hole_sign_5
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: holeSign
     State: 
     At: {x: 362.38, y: 100.51}
@@ -695,7 +695,7 @@ MonoBehaviour:
   - Id: prop.cmb_green_flag_1
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: greenFlag
     State: 
     At: {x: -95, y: 102}
@@ -733,7 +733,7 @@ MonoBehaviour:
   - Id: prop.cmb_bunker_edge_1
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: bunkerEdge
     State: 
     At: {x: -80, y: 92}
@@ -771,7 +771,7 @@ MonoBehaviour:
   - Id: prop.cmb_bunker_edge_2
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: bunkerEdge
     State: 
     At: {x: -104, y: 114}
@@ -809,7 +809,7 @@ MonoBehaviour:
   - Id: prop.cmb_bunker_edge_3
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: bunkerEdge
     State: 
     At: {x: 60, y: 114}
@@ -847,7 +847,7 @@ MonoBehaviour:
   - Id: prop.cmb_bunker_edge_4
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: bunkerEdge
     State: 
     At: {x: -96, y: 270}
@@ -885,7 +885,7 @@ MonoBehaviour:
   - Id: prop.cmb_bunker_edge_5
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: bunkerEdge
     State: 
     At: {x: 318, y: 262}
@@ -923,7 +923,7 @@ MonoBehaviour:
   - Id: prop.cmb_bunker_edge_6
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: bunkerEdge
     State: 
     At: {x: 346, y: 248}
@@ -961,7 +961,7 @@ MonoBehaviour:
   - Id: prop.cmb_bunker_edge_7
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: bunkerEdge
     State: 
     At: {x: 326, y: 118}
@@ -999,7 +999,7 @@ MonoBehaviour:
   - Id: structure.cmb_cart_bridge
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: footbridge
     State: 
     At: {x: 45.42, y: 133.49}
@@ -1039,7 +1039,7 @@ MonoBehaviour:
   - Id: structure.cmb_fairway_footbridge
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: footbridge
     State: 
     At: {x: 44, y: 106}
@@ -1079,7 +1079,7 @@ MonoBehaviour:
   - Id: prop.cmb_pond_bench_1
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: bench
     State: 
     At: {x: -96, y: 228}
@@ -1113,7 +1113,7 @@ MonoBehaviour:
   - Id: prop.cmb_pond_bench_2
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: bench
     State: 
     At: {x: 340, y: 158}

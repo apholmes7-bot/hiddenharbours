@@ -78,13 +78,14 @@ function load() { const ctx = vm.createContext({ console }); for (const f of SCR
    run and stays; a gap of as many pixels in such a line closes. The dot clean-up (finish) does the single pixels. Done on the frame, where
    each pixel's face is known */
 const DASH = 3;
-function cleanDashes(d, fr) { let n = 0, k = 0; for (; k < 4; k++) { const m = dashPass(d, fr) + speckPass(d, fr); n += m; if (!m) break; } return n; }   // until nothing changes: a dash over a dash goes in the second pass
+const ROOF = /^roof/;   // the faces cleaned: a kit may pass its own test (the course's bridge rails), the resort's are its roofs
+function cleanDashes(d, fr, faces) { let n = 0, k = 0; for (; k < 4; k++) { const m = dashPass(d, fr, faces) + speckPass(d, fr, faces); n += m; if (!m) break; } return n; }   // until nothing changes: a dash over a dash goes in the second pass
 /* and the specks the dash rule cannot see, on a roof face: a run one pixel tall of up to GAP pixels, the same tone on its row two pixels
    past both its ends, takes that tone (a gap in a course line, a dash beside one); and a patch of one tone of up to SPECK pixels, no more
    than three wide and two tall (a dot two pixels high), takes the tone most of the face's pixels around it have, when one tone has most */
 const SPECK = 4, GAP = 6;
-function speckPass(d, fr) { if (!fr || fr.W !== d.w || fr.H !== d.h) return 0; const { gb, mdl } = fr, W = d.w, N = W * d.h, px = d.day, seen = new Uint8Array(N); let n = 0;
-  const roof = (i) => gb.a[i] && /^roof/.test(mdl.TAGS[gb.tg[i]]), key = (i) => px[i * 4] << 16 | px[i * 4 + 1] << 8 | px[i * 4 + 2];
+function speckPass(d, fr, faces) { if (!fr || fr.W !== d.w || fr.H !== d.h) return 0; const { gb, mdl } = fr, W = d.w, N = W * d.h, px = d.day, seen = new Uint8Array(N), T = faces || ROOF; let n = 0;
+  const roof = (i) => gb.a[i] && T.test(mdl.TAGS[gb.tg[i]]), key = (i) => px[i * 4] << 16 | px[i * 4 + 1] << 8 | px[i * 4 + 2];
   const near = (i) => { const x = i % W; return [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i >= W ? i - W : -1, i + W < N ? i + W : -1]; };
   const paint = (comp, k) => { for (const i of comp) { px[i * 4] = k >> 16 & 255; px[i * 4 + 1] = k >> 8 & 255; px[i * 4 + 2] = k & 255; n++; } };
   for (let i0 = 0; i0 < N; i0++) { if (seen[i0] || !roof(i0)) continue; const f = gb.fid[i0], c = key(i0), comp = [i0], st = [i0]; seen[i0] = 1;
@@ -98,8 +99,8 @@ function speckPass(d, fr) { if (!fr || fr.W !== d.w || fr.H !== d.h) return 0; c
     const ranked = [...votes].sort((a, b) => b[1] - a[1]);
     if (ranked.length && ranked[0][1] * 2 > tot && (ranked.length < 2 || ranked[1][1] < ranked[0][1])) paint(comp, ranked[0][0]); }
   return n; }
-function dashPass(d, fr) { if (!fr || fr.W !== d.w || fr.H !== d.h) return 0; const { gb, mdl } = fr, W = d.w, H = d.h, src = Uint8Array.from(d.day), px = d.day; let n = 0;
-  const roof = (i) => gb.a[i] && /^roof/.test(mdl.TAGS[gb.tg[i]]), same = (i, j) => src[i * 4] === src[j * 4] && src[i * 4 + 1] === src[j * 4 + 1] && src[i * 4 + 2] === src[j * 4 + 2] && src[i * 4 + 3] === src[j * 4 + 3];
+function dashPass(d, fr, faces) { if (!fr || fr.W !== d.w || fr.H !== d.h) return 0; const { gb, mdl } = fr, W = d.w, H = d.h, src = Uint8Array.from(d.day), px = d.day, T = faces || ROOF; let n = 0;
+  const roof = (i) => gb.a[i] && T.test(mdl.TAGS[gb.tg[i]]), same = (i, j) => src[i * 4] === src[j * 4] && src[i * 4 + 1] === src[j * 4 + 1] && src[i * 4 + 2] === src[j * 4 + 2] && src[i * 4 + 3] === src[j * 4 + 3];
   for (let y = 2; y < H - 2; y++) for (let x = 3; x < W - 3;) { const i = y * W + x; if (!roof(i)) { x++; continue; } let e = x; while (e + 1 < W - 3 && roof(i + e + 1 - x) && gb.fid[i + e + 1 - x] === gb.fid[i] && same(i + e + 1 - x, i)) e++;
     const len = e - x + 1, f = gb.fid[i], ref = i - 1, tone = (j) => gb.a[j] && gb.fid[j] === f && same(j, ref) && !same(j, i), mine = (j) => gb.a[j] && same(j, i);
     const row = (o, test) => { for (let k = 0; k < len; k++) if (!test(i + o + k)) return false; return true; }, line = (o) => row(o, mine) && mine(i + o - 1) && mine(i + o - 2) && mine(i + o + len) && mine(i + o + len + 1);
@@ -253,4 +254,4 @@ function bake(outDir, opts) { opts = opts || {}; const real = !!opts.real, ctx =
   return today; }
 
 if (require.main === module) { const arg = process.argv[2]; bake(path.resolve(arg || path.join(ROOT, ART)), { real: !arg }); }
-module.exports = { ART, SCENE, RECORD, SCRIPTS, SUN_RES, STEPS, PIECES, ON_HOST, MODULES, load, plan, walkPlan, frameOf, flatSky, cleanDashes, picture, drawAll, drawModules, colliders, decks, sidecar, bake };
+module.exports = { ART, SCENE, RECORD, SCRIPTS, SUN_RES, STEPS, PIECES, ON_HOST, MODULES, load, plan, walkPlan, frameOf, flatSky, cleanDashes, padToPivot, extras, boundsOf, picture, drawAll, drawModules, colliders, decks, sidecar, bake };

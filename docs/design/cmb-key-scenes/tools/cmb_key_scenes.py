@@ -127,7 +127,7 @@ class Scene:
 # kits: the kit that draws each piece. A planned kit is named by the folder its group's change will add.
 KIT = {
     'A': 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)', 'B': 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)',
-    'C': 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)', 'D': 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)',
+    'C': 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)', 'D': 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)',
     'E': 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)',
     'marinaRig': 'MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)',
     'shoreRock': 'shore rock kit (docs/art/rigs/rock-px-kit), sandstone',
@@ -399,11 +399,11 @@ lot_row(c, 'lot.cmb_clubhouse', 'building', 'clubhouse', 'C', 'missing',
         extra={'deck': 'east, over the 18th green', 'holds': 'the club room, the pro shop, the locker rooms', 'kitchen': 'a grill kitchen',
                'bathroom': 'locker rooms with toilets and showers'})
 sign_row(c, 'prop.cmb_club_name_board', 'structure.cmb_clubhouse', 'over the front door', (240, 52.8), 6 + 3.4,
-         waiting='the club’s name (none given)', group='C', name='the club’s name board')
+         lettering='CUMBERLAND LINKS', group='C', name='the club’s name board')
 sign_row(c, 'prop.cmb_pro_shop_sign', 'structure.cmb_clubhouse', 'over the pro shop’s door', (230, 52.8), 6 + 2.4,
          lettering='PRO SHOP', group='C')
 c.row('prop.cmb_club_gate_sign', 'setPiece', 'gateSign', KIT['C'], (226, 16), 'C', 'missing', dir_=4,
-      name='the club’s sign at its drive, on two posts with two lamps', size=[2.4, 0.4, 2.4], waiting='the club’s name (none given)', question='Q1')
+      name='the club’s sign at its drive, on two posts with two lamps', size=[2.74, 0.4, 2.4], lettering='CUMBERLAND LINKS', question='Q1')
 c.light('prop.cmb_club_gate_sign', (0, -0.3, 2.4), 3.0, intensity=0.6, preset='gooseneck')
 c.row('structure.cmb_cart_shed', 'building', 'cartShed', KIT['C'], (203, 60), 'C', 'missing', dir_=6, sort_y=57,
       name='the cart shed: an open-fronted shed for eight carts, its doors to the cart path', size=[12, 6],

@@ -156,8 +156,6 @@ layer. These wait for the owner:
 
 | Row | Where | Waiting for |
 |---|---|---|
-| `prop.cmb_club_name_board` | over the clubhouse door | the club's name |
-| `prop.cmb_club_gate_sign` | the club's drive | the club's name |
 | `prop.cmb_fork_sign` | the direction board at the fork | the place names on it |
 
 Boards with plain working words: OFFICE, CHANDLERY, WASHROOMS SHOWERS, BOAT SHED, FUEL, NO WAKE, DINING ROOM,
@@ -170,12 +168,14 @@ Names the owner has given (2026-12-05), lettered in the records (`cmb.lettering`
 | `prop.cmb_marina_name_board` | the marina office's gable | CUMBERLAND COVE MARINA |
 | `prop.cmb_lodge_name_board` | over the lodge's verandah steps | THE CUMBERLAND INN |
 | `prop.cmb_resort_gate_sign` | the resort's gate on the road (widened to 3.5 m for the name) | THE CUMBERLAND INN |
+| `prop.cmb_club_name_board` | over the clubhouse door | CUMBERLAND LINKS |
+| `prop.cmb_club_gate_sign` | the club's drive (widened to 2.74 m for the name) | CUMBERLAND LINKS |
 
 ## 7. Open questions (recommendation first)
 
 1. **Names.** Leave the marina, the resort and the club unnamed and their boards blank, as ruled. The golf club's
    working name in code and docs is not on any board. Is it the club's name, or only a working label?
-   *Answered 2026-12-05:* the marina is CUMBERLAND COVE MARINA, the resort THE CUMBERLAND INN (§6).
+   *Answered 2026-12-05:* the marina is CUMBERLAND COVE MARINA, the resort THE CUMBERLAND INN, the club CUMBERLAND LINKS (§6).
 2. **The houses' size.** The plan's seven house lots are all 10 × 8 m (storey-and-a-half, bungalow, two-storey); the
    handoff asks for houses larger than the working harbours', each different. Recommend: keep each lot's place, grow
    the footprints to 12 to 16 m with wings and a garage, and regrade the pads in CMB2. Or keep 10 × 8 and vary only
@@ -251,6 +251,24 @@ The resort's pictures are baked: [`docs/art/rigs/cmb-resort-kit/`](../../art/rig
 Every building has its night picture (window glass only). The benches reuse Nine Mile Creek's bench, and the flagpole is
 the marina's. The lodge's name board and both faces of the gate sign carry the resort's name, THE CUMBERLAND INN, given on 2026-12-05. The
 record stays unplaced.
+
+## 7c. Group C, the course: drawn (2026-12-05)
+
+The clubhouse's and the course's pictures are baked: [`docs/art/rigs/cmb-course-kit/`](../../art/rigs/cmb-course-kit/README.md).
+- **The clubhouse**, 26 × 16 m, one storey of white clapboard under a hip roof. Along its front: the pro shop under its
+  PRO SHOP board, the locker rooms, the front doors under a gabled porch that carries the name board, and the club room.
+  Its deck, 7 × 12 m, runs east over the 18th green.
+- **The cart shed**, 12 × 6 m at (203, 60), open to the cart path, as question 11 recommends.
+- **The carts** at four facings, the bag rack, and the drive lamps.
+- **On the course:** tee markers, ball washers, benches at four facings, the hole boards (HOLE n, PAR p), the flags, and
+  the two timber bridges over the brook, square to their ways.
+- **The bunkers:** a turf lip round each bowl, as question 11 recommends. One sheet for each bowl radius (5, 6 and 7 m)
+  holds eight pieces that close into the ring.
+- **The club's gate sign** reuses the resort's sign.
+
+The rough and the fairway are left to the ground paint, so there are no edge pieces. The clubhouse has its night picture,
+glass only. The name board and both faces of the gate sign carry the club's name, CUMBERLAND LINKS, given on 2026-12-05. The
+records stay unplaced.
 
 ## 8. Not this lane's
 

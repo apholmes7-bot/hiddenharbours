@@ -1,0 +1,351 @@
+fileFormatVersion: 2
+guid: 53c6f1a8c7740d3da52a83d63444a3b8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5441924488190724484
+    second: CmbCourse_BunkerLip_r5_o0
+  - first:
+      213: 6155082131867269854
+    second: CmbCourse_BunkerLip_r5_o1
+  - first:
+      213: 2258131477762175149
+    second: CmbCourse_BunkerLip_r5_o2
+  - first:
+      213: -765310797152379663
+    second: CmbCourse_BunkerLip_r5_o3
+  - first:
+      213: -2541175568212179945
+    second: CmbCourse_BunkerLip_r5_o4
+  - first:
+      213: 29839552393836452
+    second: CmbCourse_BunkerLip_r5_o5
+  - first:
+      213: 1241817222587446542
+    second: CmbCourse_BunkerLip_r5_o6
+  - first:
+      213: -2407318377190784251
+    second: CmbCourse_BunkerLip_r5_o7
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: CmbCourse_BunkerLip_r5_o0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 37
+        width: 195
+        height: 89
+      alignment: 9
+      pivot: {x: 0, y: 0.011236}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eec5c5bbeb439818c5839ae59555ce74
+      internalID: -5441924488190724484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CmbCourse_BunkerLip_r5_o1
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 0
+        width: 138
+        height: 126
+      alignment: 9
+      pivot: {x: 0, y: 0.007937}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8735c62de28734beab0cbd69466e11df
+      internalID: 6155082131867269854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CmbCourse_BunkerLip_r5_o2
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 0
+        width: 139
+        height: 126
+      alignment: 9
+      pivot: {x: 0.992806, y: 0.007937}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08d79aad5f4261258846f77b2d8f365f
+      internalID: 2258131477762175149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CmbCourse_BunkerLip_r5_o3
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 37
+        width: 196
+        height: 89
+      alignment: 9
+      pivot: {x: 0.994898, y: 0.011236}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7486014848da4bacebbe2120543bb6dc
+      internalID: -765310797152379663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CmbCourse_BunkerLip_r5_o4
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 38
+        width: 196
+        height: 88
+      alignment: 9
+      pivot: {x: 0.994898, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fba8e10daee6e4a14c8e1d2d7de0e0e0
+      internalID: -2541175568212179945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CmbCourse_BunkerLip_r5_o5
+      rect:
+        serializedVersion: 2
+        x: 874
+        y: 1
+        width: 139
+        height: 125
+      alignment: 9
+      pivot: {x: 0.992806, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e9e921ffa7a95471ee8e5f5112a3d16
+      internalID: 29839552393836452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CmbCourse_BunkerLip_r5_o6
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 1
+        width: 138
+        height: 125
+      alignment: 9
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff255251c8e25f9fbac44eb893b5aba8
+      internalID: 1241817222587446542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CmbCourse_BunkerLip_r5_o7
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 38
+        width: 195
+        height: 88
+      alignment: 9
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8dda73411e6ad0d1ddb7bd23ffb96f1
+      internalID: -2407318377190784251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fd1ffed3974f62cdb5387facad0b742d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      CmbCourse_BunkerLip_r5_o0: -5441924488190724484
+      CmbCourse_BunkerLip_r5_o1: 6155082131867269854
+      CmbCourse_BunkerLip_r5_o2: 2258131477762175149
+      CmbCourse_BunkerLip_r5_o3: -765310797152379663
+      CmbCourse_BunkerLip_r5_o4: -2541175568212179945
+      CmbCourse_BunkerLip_r5_o5: 29839552393836452
+      CmbCourse_BunkerLip_r5_o6: 1241817222587446542
+      CmbCourse_BunkerLip_r5_o7: -2407318377190784251
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
