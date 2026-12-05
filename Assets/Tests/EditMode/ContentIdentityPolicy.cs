@@ -126,6 +126,7 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.Core.UnderLicenceArrangementDef", new[] { "arrangement" } },
             { "HiddenHarbours.Core.UndersideDef", new[] { "underside" } },
             { "HiddenHarbours.Core.VehicleMeshDef", new[] { "vehiclemesh" } },
+            { "HiddenHarbours.Core.VehiclePaintSchemeDef", new[] { "vehiclepaint" } },
             { "HiddenHarbours.Core.WashStationDef", new[] { "washstation" } },
             { "HiddenHarbours.Core.WashroomDef", new[] { "washroom" } },
             { "HiddenHarbours.Core.WatchDef", new[] { "watch" } },
