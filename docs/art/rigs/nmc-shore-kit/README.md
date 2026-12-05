@@ -11,7 +11,7 @@ No editor and no browser: the same route as `nmc-buildings-bake/`.
 |---|---|
 | `bake.cjs` | Reads the two records, draws one sprite per distinct piece (piece, facing, options), writes PNG, night overlay, `.meta`, sidecar, manifest and pin tables. |
 | `nmcShorePieces.js` | The pieces the records name that no kit in the repo draws: the saltbox, summer cottage, garden cape and shed, beach stairs, lantern post, mailboxes, fences, hedges, beds, racks, trailer, canoe and the rest. |
-| `lib/shoreLaneLib.js` | **A stand-in.** The delivered creek houses and shore estates rigs draw through a Shore Lane library (`NmcShoreLane.lib`) that never came into the repo. This file supplies the calls they make (walls, sashes, doors, roofs, rails, deck furniture) so they load. It declares `standIn: true`. |
+| `lib/shoreLaneLib.js` | The Shore Lane library the delivered creek houses and shore estates rigs draw through (`NmcShoreLane.lib`): walls, sashes, doors, roofs, rails, deck furniture. Written here as a stand-in and since ruled the final source; it still declares `standIn: true`. |
 | `lib/host.cjs`, `lib/keyScene.cjs` | The node host for the rig scripts, and the reader for a key scene record. |
 | `checks/check-kit.cjs` | Draws everything again and holds it against what is committed. |
 | `contact-sheet.cjs` | Writes the review sheets under `review/`. |
@@ -34,19 +34,25 @@ or a shared rig library changes, bake again; the check names what moved.
 ## Look rules the bake holds
 
 - No keyline. The rasteriser's outline is off; a silhouette edge is the fill beside it one step darker
-  (`EDGE_STEP` in `bake.cjs`, applied only where the form is at least three pixels thick). ADR 0031.
+  (`EDGE_STEP`), and only on a form five pixels or thicker (`EDGE_MIN_PX`), so a rail, a picket or a post
+  keeps its own tone. ADR 0031.
+- Flat tones, no dots. Textures are whole boards, courses, stones and leaf masses a step lighter or darker;
+  no joint lines, no speckle. The joint-line textures of the delivered rigs are replaced by name for this
+  bake in `nmcShorePieces.js` (their files stay as delivered). After drawing, any patch of one tone under
+  `SHAPE_MIN_PX` pixels inside a form, and any one-pixel-thin run under `LINE_MIN_PX`, takes the tone beside
+  it (`flatten` in `bake.cjs`).
 - One texel size: 32 px a metre, point filter, no half-transparent pixel.
-- Flat stepped tones from the rig ramps; three-quarter top-down, the kit's 40 degree camera, facing 4.
-- A house has a door, sashes that glow, and a night overlay (the lit parts only, same size and pivot as the
-  day sprite, the way a store front's night sprite works).
-- Every light in a sidecar says `castsShadows: true` with a pixel anchor, a height and a reach, for the scene
-  step to hang a shadow-casting 2D light on.
+- Three-quarter top-down, the kit's 40 degree camera, so every box shows its top and its near side.
+- Night: a building with windows has a night picture that holds its window glass in three flat warm steps
+  (`WARM_GLASS`) and nothing else, the same size and pivot as the day sprite. No lamp, lantern or fire glow
+  is painted; the game lights those.
+- Every lamp is recorded in its sidecar (`light.lights`: position, pixel anchor, reach, `castsShadows: true`).
 - The word is bucket.
 
 ## What this bake does not do
 
-- It places nothing. Both records stay `Placed: 0`, and no scene file is touched. The placing step reads
-  `nmcShore.today.json`: each row's sprite, `at`, `z` and `sortY`.
+- It places nothing and touches no scene file. The placing step (done locally) reads `nmcShore.today.json`:
+  each row's sprite, `at`, `z` and `sortY`.
 - Five rows are other rigs' pictures (the dory, the parked truck, cars and van). The manifest lists them
   under `notBakedHere`.
 - One facing per piece, as the records ask (each row names one `Dir`). No eight-way set.
@@ -54,10 +60,10 @@ or a shared rig library changes, bake again; the check names what moved.
   bath; the sidecar repeats it. The six estate houses carry no room list yet.
 - Houses stand on flat ground. The records give each house a `grade` but not the delivered lot heights, so
   foundations meet a level lot.
-- The fire ring is the set-pieces kit's own builder, drawn unchanged, with its lit state as the night overlay.
+- The fire ring rows are to use the shared campground picture (`useShared` on the sprite in the manifest).
+  This bake's own copy stays on disk only so the placed scene keeps a picture until the placing step is run again.
 
-## When the delivered Shore Lane kit arrives
+## The stand-in is the source
 
-Put its library in its own folder, swap it for `lib/shoreLaneLib.js` in `lib/host.cjs`' script list, drop
-from `nmcShorePieces.js` whichever pieces the delivered kit draws, and bake again. Row ids, sprite names and
-`.meta` GUIDs stay; pixels and hashes move.
+Ruled 12-05: no other Shore Lane kit is coming. `lib/shoreLaneLib.js` and `nmcShorePieces.js` are the final
+source for these pieces. Houses stand on level lots; estate houses have no interiors for now.

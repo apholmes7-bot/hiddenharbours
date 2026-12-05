@@ -31,11 +31,23 @@
   });
   Object.assign(TEX, {
     trapWire: (u, v) => (md(u, 0.11) < 0.03 || md(v, 0.11) < 0.03) ? 0 : -2,
-    bark: (u, v) => { const i = fl(u / 0.07); if (md(u, 0.07) < 0.012) return -1; const h = hsh(i, fl(v / 0.5), 401); return h < 0.3 ? -1 : h > 0.82 ? 1 : 0; },
-    privetT: (u, v) => { const h = hsh(fl(u / 0.09), fl(v / 0.09), 402); return h < 0.22 ? -1 : h > 0.8 ? 1 : 0; },
+    bark: (u, v) => { const h = hsh(fl(u / 0.14), fl(v / 0.5), 401); return h < 0.3 ? -1 : h > 0.8 ? 1 : 0; },
+    privetT: (u, v) => { const j = fl(v / 0.2), h = hsh(fl((u + (j & 1) * 0.17) / 0.34), j, 402); return h < 0.2 ? -1 : h > 0.86 ? 1 : 0; },   // leaf masses, not leaves
+    // the delivered rigs' joint-line and speckle textures, redrawn for this bake as flat shapes (their files stay as delivered; these replace the entries by name)
+    granite: (u, v) => { const j = fl(v / 0.3), uo = u + hsh(j, 8, 207) * 0.7, w = 0.32 + 0.5 * hsh(fl(uo / 0.5), j, 208), h = hsh(fl(uo / w), j, 209); return h < 0.32 ? -1 : h > 0.72 ? 1 : 0; },
+    vboard: (u) => { const h = hsh(fl(u / 0.15), 7, 101); return h < 0.32 ? -1 : h > 0.8 ? 1 : 0; },
+    ledge: (u, v) => { const j = fl(v / 0.11), uo = u + hsh(j, 4, 103) * 0.9, w = 0.35 + 0.55 * hsh(fl(uo / 0.6), j, 104), h = hsh(fl(uo / w), j, 106); return h < 0.32 ? -1 : h > 0.75 ? 1 : 0; },
+    slabs: (u, v) => { const h = hsh(fl(u / 0.6), fl(v / 0.6), 108); return h < 0.3 ? -1 : h > 0.8 ? 1 : 0; },
+    screen: () => -1,
+    membrane: () => 0,
+    stucco: () => 0,
+    boards: (u) => { const h = hsh(fl(u / 0.21), 3, 11); return h < 0.3 ? -1 : 0; },
+    rib: (u) => md(u, 0.3) < 0.15 ? 0 : -1,
+    endgrain: (u, v) => { const c = 0.14, i = fl(u / c), k = hsh(i, fl((v + (i & 1) * 0.07) / c), 29); return k < 0.3 ? -1 : k > 0.75 ? 1 : 0; },
+    mulchT: (u, v) => { const j = fl(v / 0.22), h = hsh(fl((u + (j & 1) * 0.2) / 0.4), j, 404); return h < 0.22 ? -1 : 0; },
     stripeT: (u, v) => md(u, 0.24) < 0.12 ? 1 : 0,
     slatsV: (u, v) => md(u, 0.1) < 0.05 ? 0 : -3,
-    soilRows: (u, v) => { const m = md(u, 0.3); return m < 0.05 ? -1 : hsh(fl(u / 0.3), fl(v / 0.2), 403) > 0.7 ? 1 : 0; },
+    soilRows: (u, v) => md(u, 0.3) < 0.1 ? -1 : 0,
   });
 
   // ---- shapes --------------------------------------------------------------------------------------------------------------------------
@@ -236,7 +248,7 @@
   /* the compost bin: slatted boards on four posts, open to the top, its lid leant against it */
   B.compost = function (C) { const m = 'drift'; for (const e of [-0.55, 0.55]) for (const n of [-0.5, 0.5]) post(C, e, n, 0.09, 0, 1.0, m, 'compost.post');
     for (let k = 0; k < 5; k++) { const z = 0.08 + k * 0.18; box(C, -0.55, 0.55, -0.52, -0.49, z, z + 0.13, m, { tag: 'compost.slat' }); box(C, -0.55, 0.55, 0.49, 0.52, z, z + 0.13, m, { tag: 'compost.slat' }); box(C, -0.57, -0.54, -0.5, 0.5, z, z + 0.13, m, { tag: 'compost.slat' }); box(C, 0.54, 0.57, -0.5, 0.5, z, z + 0.13, m, { tag: 'compost.slat' }); }
-    box(C, -0.5, 0.5, -0.46, 0.46, 0.05, 0.78, 'soil', { tag: 'compost.heap', top: 'mulch', topTex: TEX.stucco }); cyl(C, 0.15, 0.1, 0.2, 0.78, 0.86, 7, 'leaf', { tag: 'compost.greens', top: 'leaf' });
+    box(C, -0.5, 0.5, -0.46, 0.46, 0.05, 0.78, 'soil', { tag: 'compost.heap', top: 'mulch', topTex: TEX.mulchT }); cyl(C, 0.15, 0.1, 0.2, 0.78, 0.86, 7, 'leaf', { tag: 'compost.greens', top: 'leaf' });
     stick(C, [-0.2, -0.1, 0.8], [-0.34, -0.3, 1.4], 0.04, 'wood', { tag: 'compost.fork' }); F(C, [[0.62, -0.5, 0], [0.62, 0.45, 0], [0.82, 0.45, 0.9], [0.82, -0.5, 0.9]], m, { tag: 'compost.lid', tex: TEX.boardsN, uv: [[0, 0], [0.95, 0], [0.95, 0.9], [0, 0.9]] });
     C.dims = { w: 1.2, d: 1.1, h: 1.4 }; };
 
@@ -301,7 +313,7 @@
      THE CREEK'S PROPS ================================================================================================================ */
   /* a planted bed: mulch in a stone edge, o.mix 'hydrangea' or mixed shrubs */
   B.gardenBed = function (C) { const o = C.s.o, w = o.w || 1.8, d = o.d || 1.2, hw = w / 2, hd = d / 2, hy = o.mix === 'hydrangea';
-    box(C, -hw, hw, -hd, hd, 0, 0.1, 'stoneW', { tag: 'bed.edge', tex: TEX.fieldstone, top: 'mulch', topTex: TEX.stucco });
+    box(C, -hw, hw, -hd, hd, 0, 0.1, 'stoneW', { tag: 'bed.edge', tex: TEX.fieldstone, top: 'mulch', topTex: TEX.mulchT });
     const n = Math.max(2, Math.round(w / 0.8)); for (let k = 0; k < n; k++) { const e = -hw + w * (k + 0.5) / n, h = hsh(k, fl(w * 10), 441), r = Math.min(hd * 0.8, 0.34 + 0.12 * h); shrub(C, e, 0.05 * (h - 0.5), 0.1, r, 'leaf', hy ? (h > 0.5 ? 'hydB' : 'pink') : (h > 0.66 ? 'yel' : h > 0.33 ? 'pink' : null)); }
     for (let k = 0; k < n + 1; k++) { const e = -hw + 0.2 + (w - 0.4) * k / n; cyl(C, e, -hd + 0.2, 0.1, 0.1, 0.24, 6, 'leaf', { tag: 'bed.edging', top: k % 2 ? 'trimW' : 'leaf' }); }
     C.dims = { w: r2(w), d: r2(d), h: 1.0 }; };

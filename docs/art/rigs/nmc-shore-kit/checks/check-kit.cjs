@@ -23,7 +23,7 @@ row(JSON.stringify(tsv('rows.tsv').map(r => r[0]).sort()) === JSON.stringify(rec
 
 // 3. each picture: drawn again, byte for byte the committed PNG; its night overlay; its sidecar; the look rules
 const isKey = (p, i) => BK.OLD_KEYLINES.some(k => p[i] === k[0] && p[i + 1] === k[1] && p[i + 2] === k[2]);
-let same = 0, sideOk = 0, edge = 0, pivot = 0, nightOk = 0, metaOk = 0, keyPx = 0, loneEdge = 0; const fails = [];
+let same = 0, sideOk = 0, edge = 0, pivot = 0, nightOk = 0, metaOk = 0, keyPx = 0, flat = 0, lone = 0, glass = 0; const fails = [];
 for (const { sp, d, f } of done) { const file = path.join(ART, sp.name + '.png'), disk = fs.existsSync(file) ? fs.readFileSync(file) : null, fresh = H.png(f.w, f.h, f.day), pin = today.files[sp.name + '.png'];
   if (disk && fresh.equals(disk) && pin && pin.sha256 === H.sha(disk) && pin.w === f.w && pin.h === f.h) same++; else fails.push(sp.name + ': png');
   const img = disk ? H.unpng(disk) : { w: 0, h: 0, rgba: [] }, A = (x, y) => x >= 0 && y >= 0 && x < img.w && y < img.h && img.rgba[(y * img.w + x) * 4 + 3] > 0; let k = 0, half = 0;
@@ -33,10 +33,17 @@ for (const { sp, d, f } of done) { const file = path.join(ART, sp.name + '.png')
   const nf = path.join(ART, sp.name + '_night.png'); if (f.night ? (fs.existsSync(nf) && H.png(f.w, f.h, f.night).equals(fs.readFileSync(nf))) : !fs.existsSync(nf)) nightOk++; else fails.push(sp.name + ': night overlay');
   const sf = path.join(H.KIT, 'gameplay', sp.name + '.gameplay.json'), text = JSON.stringify(BK.sidecar(ctx, sp, d, f), null, 1) + '\n'; if (fs.existsSync(sf) && fs.readFileSync(sf, 'utf8').replace(/\r\n/g, '\n') === text && today.sidecars[sp.name + '.gameplay.json'] === H.sha(Buffer.from(text, 'utf8'))) sideOk++; else fails.push(sp.name + ': sidecar');
   const meta = fs.existsSync(file + '.meta') ? fs.readFileSync(file + '.meta', 'utf8') : ''; if (/spritePixelsToUnits: 32\n/.test(meta) && /filterMode: 0\n/.test(meta) && meta.includes('width: ' + f.w + '\n') && meta.includes('height: ' + f.h + '\n') && /^guid: [0-9a-f]{32}$/m.test(meta)) metaOk++; else fails.push(sp.name + ': meta');
-  void loneEdge; }
+  if (BK.flatten(Int32Array.from(f.tones), f.w, f.h, BK.SHAPE_MIN_PX, BK.LINE_MIN_PX) === 0) flat++; else fails.push(sp.name + ': speckle left');
+  for (let y = 1; y < img.h - 1; y++) for (let x = 1; x < img.w - 1; x++) { const i = (y * img.w + x) * 4; let all = 1; for (let dy = -1; dy <= 1 && all; dy++) for (let dx = -1; dx <= 1; dx++) if (!A(x + dx, y + dy)) { all = 0; break; } if (!all) continue;
+    const same = (j) => img.rgba[j] === img.rgba[i] && img.rgba[j + 1] === img.rgba[i + 1] && img.rgba[j + 2] === img.rgba[i + 2]; if (!same(i - 4) && !same(i + 4) && !same(i - img.w * 4) && !same(i + img.w * 4)) lone++; }
+  if (f.night) { let ok = 1; for (let b = 0; b < f.w * f.h; b++) { if (!f.night[b * 4 + 3]) continue; if (!f.day[b * 4 + 3] || !BK.WARM_GLASS.some(g => g[0] === f.night[b * 4] && g[1] === f.night[b * 4 + 1] && g[2] === f.night[b * 4 + 2])) { ok = 0; break; } } if (ok && d.EM.some(n => /^win/.test(n || ''))) glass++; else fails.push(sp.name + ': night picture is not window glass only'); } else glass++; }
 const N = done.length;
+const fr = today.sprites.find(s => s.piece === 'fireRing'); row(fr && fr.useShared === BK.SHARED_SPRITE.fireRing && !fr.night, 'fire-ring-shared', 'the fire ring rows name the shared picture to use; this bake paints no fire glow');
 row(same === N, 'png', same + '/' + N + ' sprites drawn again are byte for byte the committed PNGs and their pinned sha256');
-row(nightOk === N, 'night', nightOk + '/' + N + ' night overlays agree (present where a piece has lit parts, absent elsewhere, same size as the day sprite)');
+row(nightOk === N, 'night', nightOk + '/' + N + ' night pictures agree with a fresh draw (' + done.filter(q => q.f.night).length + ' pieces have one; the rest have none on disk)');
+row(glass === N, 'night-glass-only', 'a night picture holds window glass in the three flat warm steps and nothing else: no lamp, lantern or fire glow');
+row(flat === N, 'flat-tones', flat + '/' + N + ' sprites have no patch of one tone under ' + BK.SHAPE_MIN_PX + ' px and no thin run under ' + BK.LINE_MIN_PX + ' px inside a form (' + lone + ' interior pixels stand alone only because the silhouette step darkened the pixel beside them)');
+row(BK.EDGE_MIN_PX === 5 && today.bake.edgeMinPx === 5, 'edge-thick-forms', 'the silhouette step is used only on forms 5 px or thicker');
 row(sideOk === N, 'sidecars', sideOk + '/' + N + ' sidecars written again are the committed files and their pinned sha256');
 row(metaOk === N, 'metas', metaOk + '/' + N + ' metas: 32 px a metre, point filter, the rect the whole PNG (one texel size everywhere)');
 row(pivot === N, 'pivot', pivot + '/' + N + ' pivots inside their PNG');
@@ -45,10 +52,10 @@ const extra = fs.readdirSync(ART).filter(f => f.endsWith('.png') && !today.files
 
 // 4. the owner’s rules for houses and lamps
 const side = (name) => JSON.parse(fs.readFileSync(path.join(H.KIT, 'gameplay', name + '.gameplay.json'), 'utf8')), res = done.filter(q => BK.RESIDENCES.includes(q.sp.piece)).map(q => ({ q, s: side(q.sp.name) }));
-row(res.length === 9 && res.every(r => r.s.residence && r.s.residence.door && r.s.residence.glowingWindows >= 4 && r.q.f.night), 'residences', res.length + ' residences: each has a door, sashes that glow (' + res.map(r => r.s.residence.glowingWindows).join(', ') + ') and a night overlay');
+row(res.length === 9 && res.every(r => r.s.residence && r.s.residence.door && r.s.residence.glowingWindows >= 4 && r.q.f.night && r.q.f.lit > 0), 'residences', res.length + ' residences: each has a door, sashes that glow (' + res.map(r => r.s.residence.glowingWindows).join(', ') + ') and a night overlay');
 row(res.every(r => !r.s.residence.interior || (r.s.residence.interior.kitchen && r.s.residence.interior.bathroom)), 'kitchen-and-bathroom', res.filter(r => r.s.residence.interior).length + ' houses carry a room list in the record, each with a kitchen and a bathroom; ' + res.filter(r => !r.s.residence.interior).length + ' carry none yet');
 const lit = done.map(q => side(q.sp.name)).filter(s => s.light.lights.length); row(lit.length >= 10 && lit.every(s => s.light.lights.every(l => l.castsShadows === true && l.reachM > 0 && l.px.length === 2)), 'lights-cast-shadows', lit.length + ' sprites carry lights; every light casts shadows and has a reach and a pixel anchor');
-const lp = side('NmcShore_lampPost'); row(lp.light.lights.length === 1 && lp.sprite.night && lp.ids.length === 12 && lp.colliders.length === 1, 'lamp-post', 'the lantern post: one shadow-casting light at its lantern, a night overlay, a collider, 12 rows');
+const lp = side('NmcShore_lampPost'); row(lp.light.lights.length === 1 && lp.light.lights[0].px.length === 2 && !lp.sprite.night && lp.ids.length === 12 && lp.colliders.length === 1, 'lamp-post', 'the lantern post: one shadow-casting light recorded at its lantern, no painted glow, a collider, 12 rows');
 row(done.every(q => { const s = side(q.sp.name); return s.walk && s.layer && Array.isArray(s.colliders) && s.sort && typeof s.sort.pivotYOffsetUnits === 'number' && s.foot.length === 2; }), 'gameplay', 'every sidecar has walk, layer, colliders, foot and sort');
 const src = ['nmcShorePieces.js', 'lib/shoreLaneLib.js', 'bake.cjs', 'README.md'].map(f => fs.readFileSync(path.join(H.KIT, f), 'utf8')).join('\n') + fs.readdirSync(path.join(H.KIT, 'gameplay')).map(f => fs.readFileSync(path.join(H.KIT, 'gameplay', f), 'utf8')).join('\n');
 row(!/\bpails?\b/i.test(src) && /bucket/.test(src), 'bucket', 'the word is bucket, nowhere pail');

@@ -22,7 +22,7 @@
    },
    {
     "path": "nmc-shore-kit/lib/shoreLaneLib.js",
-    "sha256Lf": "18a9423dec9b2858c7c2fce5193d5a89b76d3538539fe5ddbc5fd77c5d45c7a5"
+    "sha256Lf": "3b3a8975d4b640bc609ff0b31919f5bbdd206096aa3aa1e15f61d4aa320a851b"
    },
    {
     "path": "north-creek/nmcCreekHouses.js",
@@ -34,7 +34,7 @@
    },
    {
     "path": "nmc-shore-kit/nmcShorePieces.js",
-    "sha256Lf": "f435cfd1cc15dede2c7fe93c2f84fea90e7aa85e9d1feeeeaf10faadb2694530"
+    "sha256Lf": "5efbe7189e6df74dbec32571e212c87b519474681c18adce7adf66ab0fbc4e8e"
    }
   ],
   "shoreLaneLibrary": "stand-in (lib/shoreLaneLib.js): the delivered Shore Lane kit is not in the repo",
@@ -56,6 +56,26 @@
   "lit": 0,
   "outline": false,
   "edgeStep": 0.86,
+  "edgeMinPx": 5,
+  "shapeMinPx": 6,
+  "lineMinPx": 12,
+  "nightGlass": [
+   [
+    214,
+    146,
+    66
+   ],
+   [
+    244,
+    184,
+    92
+   ],
+   [
+    255,
+    214,
+    128
+   ]
+  ],
   "ppu": 32,
   "dir": 4,
   "facings": 1,
@@ -92,7 +112,8 @@
    "night": "NmcShore_estateHouse_1_night.png",
    "sidecar": "gameplay/NmcShore_estateHouse_1.gameplay.json",
    "rows": 1,
-   "opaque": 367384
+   "opaque": 367384,
+   "useShared": null
   },
   {
    "name": "NmcShore_estateHouse_2",
@@ -108,7 +129,8 @@
    "night": "NmcShore_estateHouse_2_night.png",
    "sidecar": "gameplay/NmcShore_estateHouse_2.gameplay.json",
    "rows": 1,
-   "opaque": 386059
+   "opaque": 386059,
+   "useShared": null
   },
   {
    "name": "NmcShore_estatePool_1",
@@ -124,7 +146,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_estatePool_1.gameplay.json",
    "rows": 1,
-   "opaque": 99906
+   "opaque": 99906,
+   "useShared": null
   },
   {
    "name": "NmcShore_estateHouse_3",
@@ -140,7 +163,8 @@
    "night": "NmcShore_estateHouse_3_night.png",
    "sidecar": "gameplay/NmcShore_estateHouse_3.gameplay.json",
    "rows": 1,
-   "opaque": 562666
+   "opaque": 562666,
+   "useShared": null
   },
   {
    "name": "NmcShore_estateHouse_4",
@@ -156,7 +180,8 @@
    "night": "NmcShore_estateHouse_4_night.png",
    "sidecar": "gameplay/NmcShore_estateHouse_4.gameplay.json",
    "rows": 1,
-   "opaque": 381172
+   "opaque": 381172,
+   "useShared": null
   },
   {
    "name": "NmcShore_estateHouse_5",
@@ -172,7 +197,8 @@
    "night": "NmcShore_estateHouse_5_night.png",
    "sidecar": "gameplay/NmcShore_estateHouse_5.gameplay.json",
    "rows": 1,
-   "opaque": 230443
+   "opaque": 230443,
+   "useShared": null
   },
   {
    "name": "NmcShore_estateHouse_6",
@@ -188,7 +214,8 @@
    "night": "NmcShore_estateHouse_6_night.png",
    "sidecar": "gameplay/NmcShore_estateHouse_6.gameplay.json",
    "rows": 1,
-   "opaque": 245669
+   "opaque": 245669,
+   "useShared": null
   },
   {
    "name": "NmcShore_estatePool_2",
@@ -204,7 +231,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_estatePool_2.gameplay.json",
    "rows": 1,
-   "opaque": 82793
+   "opaque": 82793,
+   "useShared": null
   },
   {
    "name": "NmcShore_bluffDeck",
@@ -220,7 +248,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_bluffDeck.gameplay.json",
    "rows": 3,
-   "opaque": 11598
+   "opaque": 11598,
+   "useShared": null
   },
   {
    "name": "NmcShore_stoneWall_1",
@@ -236,7 +265,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_stoneWall_1.gameplay.json",
    "rows": 1,
-   "opaque": 37566
+   "opaque": 37566,
+   "useShared": null
   },
   {
    "name": "NmcShore_stoneWall_2",
@@ -252,7 +282,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_stoneWall_2.gameplay.json",
    "rows": 1,
-   "opaque": 13281
+   "opaque": 13281,
+   "useShared": null
   },
   {
    "name": "NmcShore_gatePiers_1",
@@ -265,10 +296,11 @@
     110,
     50
    ],
-   "night": "NmcShore_gatePiers_1_night.png",
+   "night": null,
    "sidecar": "gameplay/NmcShore_gatePiers_1.gameplay.json",
    "rows": 1,
-   "opaque": 1994
+   "opaque": 1994,
+   "useShared": null
   },
   {
    "name": "NmcShore_mailbox_1",
@@ -284,7 +316,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_mailbox_1.gameplay.json",
    "rows": 1,
-   "opaque": 984
+   "opaque": 984,
+   "useShared": null
   },
   {
    "name": "NmcShore_hedge_1",
@@ -300,7 +333,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_hedge_1.gameplay.json",
    "rows": 1,
-   "opaque": 31810
+   "opaque": 31810,
+   "useShared": null
   },
   {
    "name": "NmcShore_hedge_2",
@@ -316,7 +350,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_hedge_2.gameplay.json",
    "rows": 1,
-   "opaque": 28482
+   "opaque": 28482,
+   "useShared": null
   },
   {
    "name": "NmcShore_gatePiers_2",
@@ -329,10 +364,11 @@
     94,
     52
    ],
-   "night": "NmcShore_gatePiers_2_night.png",
+   "night": null,
    "sidecar": "gameplay/NmcShore_gatePiers_2.gameplay.json",
    "rows": 1,
-   "opaque": 2054
+   "opaque": 2054,
+   "useShared": null
   },
   {
    "name": "NmcShore_mailbox_2",
@@ -348,7 +384,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_mailbox_2.gameplay.json",
    "rows": 2,
-   "opaque": 204
+   "opaque": 204,
+   "useShared": null
   },
   {
    "name": "NmcShore_stoneWall_3",
@@ -364,7 +401,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_stoneWall_3.gameplay.json",
    "rows": 1,
-   "opaque": 30081
+   "opaque": 30081,
+   "useShared": null
   },
   {
    "name": "NmcShore_stoneWall_4",
@@ -380,7 +418,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_stoneWall_4.gameplay.json",
    "rows": 1,
-   "opaque": 13086
+   "opaque": 13086,
+   "useShared": null
   },
   {
    "name": "NmcShore_gatePiers_3",
@@ -393,10 +432,11 @@
     99,
     52
    ],
-   "night": "NmcShore_gatePiers_3_night.png",
+   "night": null,
    "sidecar": "gameplay/NmcShore_gatePiers_3.gameplay.json",
    "rows": 1,
-   "opaque": 2152
+   "opaque": 2152,
+   "useShared": null
   },
   {
    "name": "NmcShore_mailbox_3",
@@ -412,7 +452,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_mailbox_3.gameplay.json",
    "rows": 2,
-   "opaque": 204
+   "opaque": 204,
+   "useShared": null
   },
   {
    "name": "NmcShore_stoneWall_5",
@@ -428,7 +469,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_stoneWall_5.gameplay.json",
    "rows": 1,
-   "opaque": 24169
+   "opaque": 24169,
+   "useShared": null
   },
   {
    "name": "NmcShore_stoneWall_6",
@@ -444,7 +486,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_stoneWall_6.gameplay.json",
    "rows": 1,
-   "opaque": 19473
+   "opaque": 19473,
+   "useShared": null
   },
   {
    "name": "NmcShore_gatePiers_4",
@@ -457,10 +500,11 @@
     94,
     47
    ],
-   "night": "NmcShore_gatePiers_4_night.png",
+   "night": null,
    "sidecar": "gameplay/NmcShore_gatePiers_4.gameplay.json",
    "rows": 1,
-   "opaque": 1884
+   "opaque": 1884,
+   "useShared": null
   },
   {
    "name": "NmcShore_picketFence_1",
@@ -476,7 +520,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_picketFence_1.gameplay.json",
    "rows": 1,
-   "opaque": 18109
+   "opaque": 18109,
+   "useShared": null
   },
   {
    "name": "NmcShore_arbor",
@@ -492,7 +537,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_arbor.gameplay.json",
    "rows": 1,
-   "opaque": 1987
+   "opaque": 1987,
+   "useShared": null
   },
   {
    "name": "NmcShore_hedge_3",
@@ -508,7 +554,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_hedge_3.gameplay.json",
    "rows": 1,
-   "opaque": 55987
+   "opaque": 55987,
+   "useShared": null
   },
   {
    "name": "NmcShore_hedge_4",
@@ -524,7 +571,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_hedge_4.gameplay.json",
    "rows": 1,
-   "opaque": 4666
+   "opaque": 4666,
+   "useShared": null
   },
   {
    "name": "NmcShore_mailbox_4",
@@ -540,7 +588,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_mailbox_4.gameplay.json",
    "rows": 1,
-   "opaque": 204
+   "opaque": 204,
+   "useShared": null
   },
   {
    "name": "NmcShore_boatRack",
@@ -556,7 +605,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_boatRack.gameplay.json",
    "rows": 1,
-   "opaque": 4010
+   "opaque": 4010,
+   "useShared": null
   },
   {
    "name": "NmcShore_beachSet",
@@ -572,7 +622,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_beachSet.gameplay.json",
    "rows": 2,
-   "opaque": 5320
+   "opaque": 5320,
+   "useShared": null
   },
   {
    "name": "NmcShore_lawnChairs_1",
@@ -588,7 +639,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_lawnChairs_1.gameplay.json",
    "rows": 1,
-   "opaque": 3363
+   "opaque": 3363,
+   "useShared": null
   },
   {
    "name": "NmcShore_flagpole",
@@ -604,7 +656,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_flagpole.gameplay.json",
    "rows": 1,
-   "opaque": 1891
+   "opaque": 1891,
+   "useShared": null
   },
   {
    "name": "NmcShore_canoe",
@@ -620,7 +673,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_canoe.gameplay.json",
    "rows": 1,
-   "opaque": 2816
+   "opaque": 2816,
+   "useShared": null
   },
   {
    "name": "NmcShore_fireRing",
@@ -628,15 +682,16 @@
    "kit": "NmcSetPieces 1.4.0, fireRing",
    "file": "NmcShore_fireRing.png",
    "w": 48,
-   "h": 40,
+   "h": 35,
    "pivotPx": [
     23,
-    24
+    19
    ],
-   "night": "NmcShore_fireRing_night.png",
+   "night": null,
    "sidecar": "gameplay/NmcShore_fireRing.gameplay.json",
    "rows": 2,
-   "opaque": 1020
+   "opaque": 1020,
+   "useShared": "Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_fireRing_d0_a36bc7bf.png"
   },
   {
    "name": "NmcShore_driftLogs",
@@ -652,7 +707,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_driftLogs.gameplay.json",
    "rows": 2,
-   "opaque": 2958
+   "opaque": 2958,
+   "useShared": null
   },
   {
    "name": "NmcShore_bikeRack_1",
@@ -668,7 +724,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_bikeRack_1.gameplay.json",
    "rows": 1,
-   "opaque": 1726
+   "opaque": 1726,
+   "useShared": null
   },
   {
    "name": "NmcShore_outdoorShower",
@@ -684,7 +741,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_outdoorShower.gameplay.json",
    "rows": 1,
-   "opaque": 3406
+   "opaque": 3406,
+   "useShared": null
   },
   {
    "name": "NmcShore_boatCradle",
@@ -700,7 +758,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_boatCradle.gameplay.json",
    "rows": 1,
-   "opaque": 6317
+   "opaque": 6317,
+   "useShared": null
   },
   {
    "name": "NmcShore_lampPost",
@@ -713,10 +772,11 @@
     7,
     70
    ],
-   "night": "NmcShore_lampPost_night.png",
+   "night": null,
    "sidecar": "gameplay/NmcShore_lampPost.gameplay.json",
    "rows": 12,
-   "opaque": 310
+   "opaque": 310,
+   "useShared": null
   },
   {
    "name": "NmcShore_gardenBed_1",
@@ -732,7 +792,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_gardenBed_1.gameplay.json",
    "rows": 2,
-   "opaque": 1842
+   "opaque": 1842,
+   "useShared": null
   },
   {
    "name": "NmcShore_gardenBed_2",
@@ -748,7 +809,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_gardenBed_2.gameplay.json",
    "rows": 2,
-   "opaque": 2202
+   "opaque": 2202,
+   "useShared": null
   },
   {
    "name": "NmcShore_gardenBed_3",
@@ -764,7 +826,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_gardenBed_3.gameplay.json",
    "rows": 2,
-   "opaque": 2553
+   "opaque": 2553,
+   "useShared": null
   },
   {
    "name": "NmcShore_gardenBed_4",
@@ -780,7 +843,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_gardenBed_4.gameplay.json",
    "rows": 1,
-   "opaque": 2788
+   "opaque": 2788,
+   "useShared": null
   },
   {
    "name": "NmcShore_gardenBed_5",
@@ -796,7 +860,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_gardenBed_5.gameplay.json",
    "rows": 2,
-   "opaque": 2451
+   "opaque": 2451,
+   "useShared": null
   },
   {
    "name": "NmcShore_gardenBed_6",
@@ -812,7 +877,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_gardenBed_6.gameplay.json",
    "rows": 1,
-   "opaque": 2202
+   "opaque": 2202,
+   "useShared": null
   },
   {
    "name": "NmcShore_saltbox",
@@ -828,7 +894,8 @@
    "night": "NmcShore_saltbox_night.png",
    "sidecar": "gameplay/NmcShore_saltbox.gameplay.json",
    "rows": 1,
-   "opaque": 127560
+   "opaque": 127560,
+   "useShared": null
   },
   {
    "name": "NmcShore_beachStairs_1",
@@ -844,7 +911,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_beachStairs_1.gameplay.json",
    "rows": 1,
-   "opaque": 6122
+   "opaque": 6122,
+   "useShared": null
   },
   {
    "name": "NmcShore_summerCottage",
@@ -860,7 +928,8 @@
    "night": "NmcShore_summerCottage_night.png",
    "sidecar": "gameplay/NmcShore_summerCottage.gameplay.json",
    "rows": 1,
-   "opaque": 120308
+   "opaque": 120308,
+   "useShared": null
   },
   {
    "name": "NmcShore_beachStairs_2",
@@ -876,7 +945,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_beachStairs_2.gameplay.json",
    "rows": 1,
-   "opaque": 9398
+   "opaque": 9398,
+   "useShared": null
   },
   {
    "name": "NmcShore_gardenCape",
@@ -892,7 +962,8 @@
    "night": "NmcShore_gardenCape_night.png",
    "sidecar": "gameplay/NmcShore_gardenCape.gameplay.json",
    "rows": 1,
-   "opaque": 116710
+   "opaque": 116710,
+   "useShared": null
   },
   {
    "name": "NmcShore_beachStairs_3",
@@ -908,7 +979,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_beachStairs_3.gameplay.json",
    "rows": 1,
-   "opaque": 4568
+   "opaque": 4568,
+   "useShared": null
   },
   {
    "name": "NmcShore_trapStack",
@@ -924,7 +996,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_trapStack.gameplay.json",
    "rows": 1,
-   "opaque": 3051
+   "opaque": 3051,
+   "useShared": null
   },
   {
    "name": "NmcShore_fishTable",
@@ -940,7 +1013,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_fishTable.gameplay.json",
    "rows": 1,
-   "opaque": 2809
+   "opaque": 2809,
+   "useShared": null
   },
   {
    "name": "NmcShore_skiffTrailer",
@@ -956,7 +1030,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_skiffTrailer.gameplay.json",
    "rows": 1,
-   "opaque": 5771
+   "opaque": 5771,
+   "useShared": null
   },
   {
    "name": "NmcShore_clothesline_1",
@@ -972,7 +1047,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_clothesline_1.gameplay.json",
    "rows": 1,
-   "opaque": 3155
+   "opaque": 3155,
+   "useShared": null
   },
   {
    "name": "NmcShore_woodpile",
@@ -988,7 +1064,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_woodpile.gameplay.json",
    "rows": 1,
-   "opaque": 5276
+   "opaque": 5276,
+   "useShared": null
   },
   {
    "name": "NmcShore_kayakRack",
@@ -1004,7 +1081,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_kayakRack.gameplay.json",
    "rows": 1,
-   "opaque": 4438
+   "opaque": 4438,
+   "useShared": null
   },
   {
    "name": "NmcShore_raisedBeds_1",
@@ -1020,7 +1098,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_raisedBeds_1.gameplay.json",
    "rows": 1,
-   "opaque": 5122
+   "opaque": 5122,
+   "useShared": null
   },
   {
    "name": "NmcShore_raisedBeds_2",
@@ -1036,7 +1115,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_raisedBeds_2.gameplay.json",
    "rows": 1,
-   "opaque": 5223
+   "opaque": 5223,
+   "useShared": null
   },
   {
    "name": "NmcShore_picketFence_2",
@@ -1052,7 +1132,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_picketFence_2.gameplay.json",
    "rows": 1,
-   "opaque": 3940
+   "opaque": 3940,
+   "useShared": null
   },
   {
    "name": "NmcShore_gardenShed",
@@ -1068,7 +1149,8 @@
    "night": "NmcShore_gardenShed_night.png",
    "sidecar": "gameplay/NmcShore_gardenShed.gameplay.json",
    "rows": 1,
-   "opaque": 8753
+   "opaque": 8753,
+   "useShared": null
   },
   {
    "name": "NmcShore_pottingBench",
@@ -1084,7 +1166,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_pottingBench.gameplay.json",
    "rows": 1,
-   "opaque": 2337
+   "opaque": 2337,
+   "useShared": null
   },
   {
    "name": "NmcShore_compost",
@@ -1100,7 +1183,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_compost.gameplay.json",
    "rows": 1,
-   "opaque": 1712
+   "opaque": 1712,
+   "useShared": null
   },
   {
    "name": "NmcShore_birdbath",
@@ -1116,7 +1200,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_birdbath.gameplay.json",
    "rows": 1,
-   "opaque": 436
+   "opaque": 436,
+   "useShared": null
   },
   {
    "name": "NmcShore_clothesline_2",
@@ -1132,7 +1217,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_clothesline_2.gameplay.json",
    "rows": 1,
-   "opaque": 4019
+   "opaque": 4019,
+   "useShared": null
   },
   {
    "name": "NmcShore_mailboxes",
@@ -1148,7 +1234,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_mailboxes.gameplay.json",
    "rows": 1,
-   "opaque": 760
+   "opaque": 760,
+   "useShared": null
   },
   {
    "name": "NmcShore_binShelter",
@@ -1164,7 +1251,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_binShelter.gameplay.json",
    "rows": 3,
-   "opaque": 2650
+   "opaque": 2650,
+   "useShared": null
   },
   {
    "name": "NmcShore_sandFence_1",
@@ -1180,7 +1268,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_sandFence_1.gameplay.json",
    "rows": 1,
-   "opaque": 6119
+   "opaque": 6119,
+   "useShared": null
   },
   {
    "name": "NmcShore_sandFence_2",
@@ -1196,7 +1285,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_sandFence_2.gameplay.json",
    "rows": 1,
-   "opaque": 6446
+   "opaque": 6446,
+   "useShared": null
   },
   {
    "name": "NmcShore_sandFence_3",
@@ -1212,7 +1302,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_sandFence_3.gameplay.json",
    "rows": 1,
-   "opaque": 7890
+   "opaque": 7890,
+   "useShared": null
   },
   {
    "name": "NmcShore_sandFence_4",
@@ -1228,7 +1319,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_sandFence_4.gameplay.json",
    "rows": 1,
-   "opaque": 4208
+   "opaque": 4208,
+   "useShared": null
   },
   {
    "name": "NmcShore_bikeRack_2",
@@ -1244,7 +1336,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_bikeRack_2.gameplay.json",
    "rows": 1,
-   "opaque": 1317
+   "opaque": 1317,
+   "useShared": null
   },
   {
    "name": "NmcShore_lawnChairs_2",
@@ -1260,7 +1353,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_lawnChairs_2.gameplay.json",
    "rows": 1,
-   "opaque": 1776
+   "opaque": 1776,
+   "useShared": null
   },
   {
    "name": "NmcShore_gardenBed_7",
@@ -1276,7 +1370,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_gardenBed_7.gameplay.json",
    "rows": 1,
-   "opaque": 1643
+   "opaque": 1643,
+   "useShared": null
   },
   {
    "name": "NmcShore_gardenBed_8",
@@ -1292,7 +1387,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_gardenBed_8.gameplay.json",
    "rows": 1,
-   "opaque": 2133
+   "opaque": 2133,
+   "useShared": null
   },
   {
    "name": "NmcShore_gardenBed_9",
@@ -1308,7 +1404,8 @@
    "night": null,
    "sidecar": "gameplay/NmcShore_gardenBed_9.gameplay.json",
    "rows": 1,
-   "opaque": 1874
+   "opaque": 1874,
+   "useShared": null
   }
  ],
  "rows": [
@@ -1895,7 +1992,7 @@
    "standsOn": "ground",
    "sortY": null,
    "sortPivotYOffsetUnits": null,
-   "nightLit": true
+   "nightLit": false
   },
   {
    "id": "prop.nmc_south_shore_drift_logs",
@@ -2690,7 +2787,7 @@
    "standsOn": "ground",
    "sortY": null,
    "sortPivotYOffsetUnits": null,
-   "nightLit": true
+   "nightLit": false
   },
   {
    "id": "prop.nmc_shore_lane_drift_logs",
@@ -2864,467 +2961,437 @@
   "NmcShore_estateHouse_1.png": {
    "w": 882,
    "h": 532,
-   "sha256": "3ef4acccc3f7a0315f2be623e21c036f67d48127c39d3facd4d73841a71efa39"
+   "sha256": "0d7882bafb425e037663ee269ca7772fa42b30c8fa2dd0b2cb97d1050c20d3c1"
   },
   "NmcShore_estateHouse_1_night.png": {
    "w": 882,
    "h": 532,
-   "sha256": "0df2c0bb6031011eb73cfecfcc74ca66b41e1b0c1f2ecfe07da7bad2348d8bc2"
+   "sha256": "33d8f30cf3a4b29336c2f3787efce931daa4efedb3e1807f479f711b6e2a2479"
   },
   "NmcShore_estateHouse_2.png": {
    "w": 977,
    "h": 479,
-   "sha256": "03163e4fe22645cb228dc313528cef417527e98809d96c57f39a90f95cc951db"
+   "sha256": "b409a2afc0a03daf88dc58522534efe69f1e828a95e1164d524053381d7b8567"
   },
   "NmcShore_estateHouse_2_night.png": {
    "w": 977,
    "h": 479,
-   "sha256": "fe94d0598f44022792747440d111b4b92095e230af558deb381376b31bd201b9"
+   "sha256": "fd1f5eb2c1cf6a0a65c296956560c47a4a49e0e6550c89a41a975d2f0889a228"
   },
   "NmcShore_estatePool_1.png": {
    "w": 547,
    "h": 232,
-   "sha256": "d3d5efceb08d61c60768491e9478bbbe9388ce08afb59f58eec8226654f014df"
+   "sha256": "18d2bd0426367a2091caf39a90495da9e41487dfbd9dfbe090e46158928a5e93"
   },
   "NmcShore_estateHouse_3.png": {
    "w": 1123,
    "h": 745,
-   "sha256": "384d7aaafe34ee6d9e8de6c492b51be2a354959f22797004c000f0b1af738da2"
+   "sha256": "d4fad9322d04b4634ae8f0705261daf13f97e6cb4b4739f148c6afcddc2c0e7c"
   },
   "NmcShore_estateHouse_3_night.png": {
    "w": 1123,
    "h": 745,
-   "sha256": "bd0adaabe8afcc593ef8730b272c47b2d4ad46a2c712535a4a3f5f9150c2b573"
+   "sha256": "147b6c41938ec6fe53b8287ee4f07c77738a021396dabd6374e9b5242eefb90f"
   },
   "NmcShore_estateHouse_4.png": {
    "w": 1182,
    "h": 504,
-   "sha256": "60e7da8e0954b642d1fdb8f6f7f4da193138cfe89d9f427acc04caaeb9ec60ff"
+   "sha256": "36d97f7b8bbe4f2c065bfcb36fb36aed9b3b947f680730280e6ed12c49ce1163"
   },
   "NmcShore_estateHouse_4_night.png": {
    "w": 1182,
    "h": 504,
-   "sha256": "498c3200aa99c44d61b015c5310a2073c42f02690d2d9677aba9d9b4e999afb6"
+   "sha256": "acaafc3f34d0163ecdc1fbdcc37c5fb8997e4c2717f021d9e4ddd4e04a545ae2"
   },
   "NmcShore_estateHouse_5.png": {
    "w": 661,
    "h": 452,
-   "sha256": "09ed0250d8c73b22ac5772d2089d3fb44c44e4293a9c6d596a2d81ba8bfbd40e"
+   "sha256": "a783762ca674cbe59713ff8195f7e32aa8672859da59d9a74ecd1415bda19ec2"
   },
   "NmcShore_estateHouse_5_night.png": {
    "w": 661,
    "h": 452,
-   "sha256": "7f95b5156ffb921a41c25c4b24f0dd96126a0e9af2f8e825c1e096fc8aa1d1b7"
+   "sha256": "19228bcd575271b2fa970982a5a8f3b5c05f4ba74a14d8e6394a9b1c5247ccf5"
   },
   "NmcShore_estateHouse_6.png": {
    "w": 699,
    "h": 523,
-   "sha256": "e4cc7ae4c46ee19d1be5c523cab657d2af5c47845c88b9bb2ec6fa56271b804d"
+   "sha256": "73e95c2e94c89e3848002b9b2bb4912b0f137b2f78269880538361446306b551"
   },
   "NmcShore_estateHouse_6_night.png": {
    "w": 699,
    "h": 523,
-   "sha256": "b13a3679b5acb83747ceae99cd0912018e9612d85f492f502c34863f0ed4dfdf"
+   "sha256": "3689c6971b691022d07065a5d01e9876118691704c51ec9268a569af81f2a4ac"
   },
   "NmcShore_estatePool_2.png": {
    "w": 476,
    "h": 210,
-   "sha256": "c038abc801910f1f9d02aeef077205aedfd2c5d743b7dd4363d95aef37a375e6"
+   "sha256": "dae429c5261deeb36e527b7a4a51b7ef43dc9cd6f008a5886abfc6c6e388770a"
   },
   "NmcShore_bluffDeck.png": {
    "w": 88,
    "h": 285,
-   "sha256": "454e323d2bc642faf260b4ceb5daf720682ef3e9440e8493ea0d88657a5e710d"
+   "sha256": "bf6535b7dc451ffad8686926c9125471f2a82d98cd146641d429c371cb72920a"
   },
   "NmcShore_stoneWall_1.png": {
    "w": 1003,
    "h": 317,
-   "sha256": "8e9df09f77d1a2eb99e7cb6453cd2f37039424d3b47797c7ea3d440afb063b0a"
+   "sha256": "0fb84468364dd8c74395179d189063d554441e6924bd10a681a5138b7eb8474f"
   },
   "NmcShore_stoneWall_2.png": {
    "w": 363,
    "h": 102,
-   "sha256": "4b9b90b8845c2f35ac92b0ca341e5987d83883b892194e919fda0ba32967dcf7"
+   "sha256": "326d6a7e9461282deb93b1e943fcac206553bd9e9b01cf40d0270a1f77e8dd3a"
   },
   "NmcShore_gatePiers_1.png": {
    "w": 220,
    "h": 59,
-   "sha256": "55fcc1a42b2d1e2b3233a17b44b82ee2468e09730ed153449cd255c28f395b4a"
-  },
-  "NmcShore_gatePiers_1_night.png": {
-   "w": 220,
-   "h": 59,
-   "sha256": "c4189e2a82ce30b72962e90e15a481e85137942f86f67fc3ac568853c05df1be"
+   "sha256": "f1593900674705a485385215779a3bee50268b3fee0ea626c6dd58093ae8815e"
   },
   "NmcShore_mailbox_1.png": {
    "w": 26,
    "h": 48,
-   "sha256": "a0499808943f50435fc168c1e67830009548148e0986d0cc433f5d72c23814f6"
+   "sha256": "9545a2e49ab15108fb5c14275b8e5a2016e71090d4ccdd01a76129a6d08d61e3"
   },
   "NmcShore_hedge_1.png": {
    "w": 614,
    "h": 54,
-   "sha256": "48cf8ee9f869410c6e152b17537115195f54d7c09f1f1c1d2d809b9223677f6b"
+   "sha256": "5ab0ce240cbbeb11dad7218a048fb35c656c0403ba0791471c94ae5de0a53e04"
   },
   "NmcShore_hedge_2.png": {
    "w": 550,
    "h": 54,
-   "sha256": "ba0bc3aaf0a16a04b62ad5aa399eb9d07825a9340b02377936546045a0d39f8c"
+   "sha256": "292b3dce7655aa4b62b56e45c0572cc78a026e557e941bb27bafd0db9e0d3562"
   },
   "NmcShore_gatePiers_2.png": {
    "w": 188,
    "h": 61,
-   "sha256": "f39b52b9e57f91fc67da547544ebec7e9d835c273f4c6092e8777429c5984f52"
-  },
-  "NmcShore_gatePiers_2_night.png": {
-   "w": 188,
-   "h": 61,
-   "sha256": "0063ca2e8f409e47c9406a5726844f55fb3e5fe18051151cda81a295efdd06da"
+   "sha256": "014ba60c41119d7cce98158e761785c62d864b7d4b3675ada272486c10b5d164"
   },
   "NmcShore_mailbox_2.png": {
    "w": 10,
    "h": 39,
-   "sha256": "43e46534b3b9b07b7e1c3f8cb5585c4a6ea93c707856cd4b0d2a8e86d1941388"
+   "sha256": "95d1cb89be19664b07f448a4dba1203d63b84035fdf407cf2f0ffc46643d60f4"
   },
   "NmcShore_stoneWall_3.png": {
    "w": 819,
    "h": 67,
-   "sha256": "85ecd3a26d61d2a7c5a215d2f0588362d285e8d961e7f88c82bc64213cefbd13"
+   "sha256": "e60811ba315bd1b926962df013bc5a1e78a8226e0f0fc27a5f9b1799fdef7279"
   },
   "NmcShore_stoneWall_4.png": {
    "w": 358,
    "h": 95,
-   "sha256": "a90283c7e062f551b0092acfea99af819db6280f043db00b141949887759d775"
+   "sha256": "ddc3e75fb33613afd5e9bca9ced83b0fa764f915c425b564053fb47816690fea"
   },
   "NmcShore_gatePiers_3.png": {
    "w": 198,
    "h": 61,
-   "sha256": "261deded6aa487aeffcf5be2c9e2d56d2e39873053142d1a9d2b071be1ecb257"
-  },
-  "NmcShore_gatePiers_3_night.png": {
-   "w": 198,
-   "h": 61,
-   "sha256": "33249ce676f85aa5a8131ac43ddb5c9e1935e3bd7daf6e4b7e2ee2f114969cc2"
+   "sha256": "5ec316e52ac3af3dc55995c5dc716009a552c0b5e3e1f863c6820d1b78c16770"
   },
   "NmcShore_mailbox_3.png": {
    "w": 10,
    "h": 39,
-   "sha256": "43e46534b3b9b07b7e1c3f8cb5585c4a6ea93c707856cd4b0d2a8e86d1941388"
+   "sha256": "95d1cb89be19664b07f448a4dba1203d63b84035fdf407cf2f0ffc46643d60f4"
   },
   "NmcShore_stoneWall_5.png": {
    "w": 671,
    "h": 210,
-   "sha256": "a5946b49f5943d99c4a0f3cf4678b2fea3877d955ff35e757128ece3857d6bc9"
+   "sha256": "04754da9f16fdf072221300de87cefd34830a4df5a04899b1925d9cbf3c2eba1"
   },
   "NmcShore_stoneWall_6.png": {
    "w": 543,
    "h": 170,
-   "sha256": "30129dc268e8b0e522536a95379179ff58855f8d9f4caa9695ee1b430dc625a6"
+   "sha256": "9f17d7c903c44ace8894c68546f15e9c921e8a8faf55dd6247e52eb35e73814d"
   },
   "NmcShore_gatePiers_4.png": {
    "w": 188,
    "h": 56,
-   "sha256": "e77fa543cf929f806592d8205e744cebdbec9005c40eff248a93964e0432314a"
-  },
-  "NmcShore_gatePiers_4_night.png": {
-   "w": 188,
-   "h": 56,
-   "sha256": "c035f4622437a3942b8470120d3b871f4203e24b48bc23dbf102fd254fae11a6"
+   "sha256": "d2d6081e1cbae223edc921c1e607857a464d8d87bb055dfd9c6ef10f7a1ed062"
   },
   "NmcShore_picketFence_1.png": {
    "w": 916,
    "h": 40,
-   "sha256": "32a1f35a0280c6d7339f30738427306c40e38f132d50f918ac4eaafde8316623"
+   "sha256": "f0af6fc4940ca4e165b12f08f82ae8418a5d839097e3fc2e810d8267b76c7c96"
   },
   "NmcShore_arbor.png": {
    "w": 70,
    "h": 77,
-   "sha256": "48d14fa6c3af8f1f174047571483e8c176eaa1e291209c0957d1df5967e0ebc0"
+   "sha256": "a40f49f4de3c9b5a034a331957223a11d7323c780bffb583c55d1ae1fb060761"
   },
   "NmcShore_hedge_3.png": {
    "w": 1079,
    "h": 54,
-   "sha256": "db05078037244195cd651dde713197ec7994c9f5b3b5f16f5cf84227dea7dfac"
+   "sha256": "c648c325d0836c802986b602751d9b5e1be876f5ab935e427cbab75e473971a4"
   },
   "NmcShore_hedge_4.png": {
    "w": 92,
    "h": 54,
-   "sha256": "ecec7b278e63701d631ab11f56632a4d40f3e6163b2ea2eaf5befaa63b048544"
+   "sha256": "23ca13805f2c9ee25ff85f97161b722929a2c3b1d7de6f3f8ed630c21eb154cd"
   },
   "NmcShore_mailbox_4.png": {
    "w": 10,
    "h": 39,
-   "sha256": "43e46534b3b9b07b7e1c3f8cb5585c4a6ea93c707856cd4b0d2a8e86d1941388"
+   "sha256": "95d1cb89be19664b07f448a4dba1203d63b84035fdf407cf2f0ffc46643d60f4"
   },
   "NmcShore_boatRack.png": {
    "w": 128,
    "h": 43,
-   "sha256": "275f350f6db2d7666664d58defaeb0aecc201d1b96765e6f63866cdc0163aff7"
+   "sha256": "d136706489fd0bdecac4965f9f6cd50f79f6d70732e63730e40900d24920665a"
   },
   "NmcShore_beachSet.png": {
    "w": 126,
    "h": 99,
-   "sha256": "9b889267d8adc3587eccb8fba55808e9b427bee0ef8c3529a35869f1923a9685"
+   "sha256": "417c168a897cbc294a45da40e39b762238918b907ed3b0593a7447fac1aa8600"
   },
   "NmcShore_lawnChairs_1.png": {
    "w": 104,
    "h": 94,
-   "sha256": "86801772b5384873e422da1c5a692fe5bc683bdfb4e5868893815445651d9481"
+   "sha256": "3cf8110855fb85dc7ed4e3477cbff1068a42100c63b43519cfe93bad9a4cda1d"
   },
   "NmcShore_flagpole.png": {
    "w": 58,
    "h": 196,
-   "sha256": "3d3eae6e7e34071cf6ae9498ba31e966ce3bc4bdbda41484f31b4b29ac1550be"
+   "sha256": "35503beaf513c7d71c3c6e7cede47688ee5d2d5ce76008ac7079f595182026e2"
   },
   "NmcShore_canoe.png": {
    "w": 156,
    "h": 25,
-   "sha256": "42a4c287209852b20cde8c5052562f8899e0a94722d1f6758061aea49643270a"
+   "sha256": "a9f997cf095db81396786c9e4df52a77c89408319cd552d316aacbe6e717d050"
   },
   "NmcShore_fireRing.png": {
    "w": 48,
-   "h": 40,
-   "sha256": "adc950d3ac7883b327992e9671d6670916d03cfc338ffa8c443d544178825316"
-  },
-  "NmcShore_fireRing_night.png": {
-   "w": 48,
-   "h": 40,
-   "sha256": "a7a73a87c54a1247d54565b5e233f9874778981ffd2ec3a365387aeca61a2fb8"
+   "h": 35,
+   "sha256": "ab699b0626aaf569b39aea9de0a2b374cd9259a632701cfb0fa0082dd34fcbb3"
   },
   "NmcShore_driftLogs.png": {
    "w": 167,
    "h": 124,
-   "sha256": "4bc4842436595917f6a3a7c1338664ed101a66210f64068dd006216e6e200438"
+   "sha256": "0c5d16d65cff8e06db68f559ac0d2b9a3903ba34a1fae6abefbd10f77412c9e4"
   },
   "NmcShore_bikeRack_1.png": {
    "w": 58,
    "h": 66,
-   "sha256": "3cd83f7370e2f771ff774eca4b7f469d9d09004f0dfe247b6a86d6808c25d162"
+   "sha256": "f3a136773680f4c4ac7a8b9528cf56fe8dd1a1ed514b4880821c8dd5338765e1"
   },
   "NmcShore_outdoorShower.png": {
    "w": 50,
    "h": 76,
-   "sha256": "b14e9cb12aeecca0b54faf95c6dc657b29816363d6b7217cecdb8a2eb5a3f899"
+   "sha256": "d3708f9b2f993fb9afc7a1543e7c93f52bb96cbb27f27cdbbb9d4f603e3fe1f1"
   },
   "NmcShore_boatCradle.png": {
    "w": 168,
    "h": 80,
-   "sha256": "90d8355b25636785a96ae8722f92755f47b180a1a39635f7b90b36cd648eaa8e"
+   "sha256": "6fc8e15cd844d7a0f7a0d4234aa53579f5b1b0aa5e63173202a07220324e8fe3"
   },
   "NmcShore_lampPost.png": {
    "w": 14,
    "h": 73,
-   "sha256": "5c6f65ecf1d6020d99b00a671d878f495ea0f0d4db9d46b23f3573598d274b97"
-  },
-  "NmcShore_lampPost_night.png": {
-   "w": 14,
-   "h": 73,
-   "sha256": "19bea47fda050728d077518750f1b18ff38c79b967537b7adaebf714f59b3c18"
+   "sha256": "beb08f46bd688d614762218b9f54baa9fda66c5cdc8f90f7a0a3fffcb0530123"
   },
   "NmcShore_gardenBed_1.png": {
    "w": 60,
    "h": 38,
-   "sha256": "c07d48bdf5469b01bb1dac73649aa7e889e32be02cbf5a7f9dc5ba396fcdf61b"
+   "sha256": "eca6a7a9af7a79c93429adb94f9b82d8ad2b289bbf6e17f4e6234f33a87f3b0f"
   },
   "NmcShore_gardenBed_2.png": {
    "w": 78,
    "h": 34,
-   "sha256": "59ed7e22cbdfb9adecdcfd8155f331569b78e502bad36a9fb32262092e18e470"
+   "sha256": "9b9c2b4893d4fe589f0872274cab9475db3987e5391f5b0efd00d9368de3219d"
   },
   "NmcShore_gardenBed_3.png": {
    "w": 86,
    "h": 38,
-   "sha256": "f12b9f0178fff03117ebd57ecb193b8bf5dc754bd6008d84e140c3c23c316da4"
+   "sha256": "72eb8c6721addfd1aaec77eacf712bf922fba1da52fafb5c9732a5a94a532816"
   },
   "NmcShore_gardenBed_4.png": {
    "w": 92,
    "h": 38,
-   "sha256": "90075e1510035ff5afb6c644ac4d118b8b40da775bb8bf322221b41bc6a9f8a6"
+   "sha256": "ec3862f004d7f346ebe9da75ec3d4541ef42411e7fee216ef09ee1ee295a9cea"
   },
   "NmcShore_gardenBed_5.png": {
    "w": 86,
    "h": 37,
-   "sha256": "2a83383b01762eb6eadc82ecce0f72e7fe326c77ec8d2b27b2be14ed40cf82f2"
+   "sha256": "7be04f8d941ce41f32f078f5c05780f1525a1774be9f6c2f0effda613f84aaa4"
   },
   "NmcShore_gardenBed_6.png": {
    "w": 78,
    "h": 34,
-   "sha256": "c211323d8a48d059de6a69a7b3cacc41649545e68175fbe8c818c687f4cc7971"
+   "sha256": "abb459b3d29b6c679d4652078f8d2f9b08535b6bdc975af4b8fbbc6683e2a86f"
   },
   "NmcShore_saltbox.png": {
    "w": 460,
    "h": 351,
-   "sha256": "89c13d81e5eaaa908c0a02a0ccc51936262a3e725a0e6152a449d7e5b0a1b61a"
+   "sha256": "0122ebcfe9e6f21c7afb8143cf89feafc571762894d9d212033a9517e628c91e"
   },
   "NmcShore_saltbox_night.png": {
    "w": 460,
    "h": 351,
-   "sha256": "83c81506d7c932e50bac6c6f42176e88a18ebf0bd69a05ae9adc3bc231f68efa"
+   "sha256": "b7a9fc45e2d8202a3b619a63aecb88af4675b854d6ec9a55518b4f8672a7a1da"
   },
   "NmcShore_beachStairs_1.png": {
    "w": 46,
    "h": 153,
-   "sha256": "b20eed45c7e369cbfce126d7e8b593647f6e4beb325b9ebb71f6e2fd3e78d960"
+   "sha256": "2dced255a707d42ea28ef0053caf98282e4918375d2d069257902cf12fe952fd"
   },
   "NmcShore_summerCottage.png": {
    "w": 317,
    "h": 557,
-   "sha256": "dc347e83f19850ae6aa95b2e2a90403ad648ed5113bed6e19eb8ed0a2d7ecddf"
+   "sha256": "2f46b784357c712f844540d0694467d973f26499df9e75e36ec610cfbff1cdd6"
   },
   "NmcShore_summerCottage_night.png": {
    "w": 317,
    "h": 557,
-   "sha256": "86777e41339c21c6e0d2b54fdd7acf48da2b9293e135e71eb899486676111216"
+   "sha256": "0c5822d801aa03263ace95618ebc3401fb71367bed65557ad213fc5521dca333"
   },
   "NmcShore_beachStairs_2.png": {
    "w": 46,
    "h": 231,
-   "sha256": "332d0c90541e322b8a362932ec77daac64486b089540524129e883393dea4813"
+   "sha256": "ea139a08bc7a0662307a054845a8784c9065b31a203f15f220cf79bfefb47dec"
   },
   "NmcShore_gardenCape.png": {
    "w": 436,
    "h": 362,
-   "sha256": "23ff680f9432de304455f67d2eb535354b56d7aacc079ee42ff97a18cca1c921"
+   "sha256": "2c0204c5102d15522a8a45c3cd5f713892ba2eed80a0ca6596d4ea327dc45d78"
   },
   "NmcShore_gardenCape_night.png": {
    "w": 436,
    "h": 362,
-   "sha256": "c9b52bd835542275ecc8307d5e493835e7bf536f8c2e7c92d4a08b27c2442c39"
+   "sha256": "26c6f4bc107940a54e9d0f488e0d39195b512785c8743465e5db72f08147ac06"
   },
   "NmcShore_beachStairs_3.png": {
    "w": 46,
    "h": 116,
-   "sha256": "ccb32044d83072ffb7142b5e1da733caa020c93af1dc9cd0b26dbb6ec37f2a67"
+   "sha256": "8907c13b6cc163a4b6639e79b855d691ffabdb7130697f30c7f034cc1a7e429f"
   },
   "NmcShore_trapStack.png": {
    "w": 84,
    "h": 54,
-   "sha256": "6764d01d3cd4bdaec0d109dfa74c05fa1387d12a19753610808ddb4a28829ffa"
+   "sha256": "2335ecf7dc0d7608484cc46a5636c20383415224f36cbcd37b4a9fdbfcfa5408"
   },
   "NmcShore_fishTable.png": {
    "w": 75,
    "h": 51,
-   "sha256": "756de625d9a3e2a06dc9edfe852e8e5a8f59f14b9e8071b89f4541dba823e3ea"
+   "sha256": "e902a4f5aec00630c009f69c586e61181d90c28e2fd9f16dafeffba2d961ebc5"
   },
   "NmcShore_skiffTrailer.png": {
    "w": 72,
    "h": 148,
-   "sha256": "1188c109bbb8d9433dcaaa3faac415439d8b21e97d402a8887e5892558ccd66b"
+   "sha256": "98feee4f7206eb71443c9fde67d643549e72df0c9320c7a25c6539f2429026fd"
   },
   "NmcShore_clothesline_1.png": {
    "w": 120,
    "h": 86,
-   "sha256": "0ed14885a5b62ef717067819fadf100a7b401bb83095689a445dad42bcbb0f6f"
+   "sha256": "f72902222b0f9d0df3e9ed7724faa41222e3d5c85de3625b2cae5fbd2b1cb93c"
   },
   "NmcShore_woodpile.png": {
    "w": 132,
    "h": 66,
-   "sha256": "829f820a2874402547238b17868b11bd558f4535d7ee34595933e2d7ead4e97e"
+   "sha256": "3b405f09c5b86c07fcdb686779500b17a53d7e77dcaf844e8809e544b1e31dae"
   },
   "NmcShore_kayakRack.png": {
    "w": 124,
    "h": 62,
-   "sha256": "cdfd690418211b25e52673d254d9aea82fd1ef42b33d8d3d5f943fd534d9078e"
+   "sha256": "d98baeabf446ba05565390b8efb49b335ea7d6c99aad99a82a3136369c83a42d"
   },
   "NmcShore_raisedBeds_1.png": {
    "w": 162,
    "h": 59,
-   "sha256": "0d23c51639d28c91f5365b73f8c1bc8437fd877c044268ab4c7c3d70e7d271d4"
+   "sha256": "b10f203e15a1191afc01b31141610dab57ccbf9eed026d037ccf3ed095552b0a"
   },
   "NmcShore_raisedBeds_2.png": {
    "w": 162,
    "h": 59,
-   "sha256": "8cf2af0f2f08a448ebe90f5b07f17ae46a8d35be241a16c7c3ea8f2820633b78"
+   "sha256": "ca9645b0f3e0e130801275819a89dd81550c7d9effef6f7f61ac8ed658d097af"
   },
   "NmcShore_picketFence_2.png": {
    "w": 202,
    "h": 40,
-   "sha256": "e5cd43e66861a831480275bdd2336eaabeefd6de466605f0697a4fba8750fa54"
+   "sha256": "0fdb568da932da15b6eacfe1beca87b6109e7dd0e8e7756fa76f48ba1435c309"
   },
   "NmcShore_gardenShed.png": {
    "w": 96,
    "h": 103,
-   "sha256": "e4ccb30a8faaebf1862291f5b01c82ed9c09f308f0b58d8b74f61931b08c87bb"
+   "sha256": "9b013f6a5c351c1f98be39cfb16439f49e42739e58f998bf40f90e9475d46309"
   },
   "NmcShore_gardenShed_night.png": {
    "w": 96,
    "h": 103,
-   "sha256": "ac5594d258a0d24b36c105195930c749ea8f1391666c28d91c616994fac04c36"
+   "sha256": "8feb6f039e23c11d32c50c68c8616a0ba987a37a63007fa7c4a2af575cea6f09"
   },
   "NmcShore_pottingBench.png": {
    "w": 54,
    "h": 59,
-   "sha256": "72a1251404d9120d00d28f944210eddd29459a6d3ba49ec35f1316ad3cb6a250"
+   "sha256": "db8cbe3a1e2c30afabd406952bfc99bdb17a6a00cb0ed9018eafe0a9e1768991"
   },
   "NmcShore_compost.png": {
    "w": 47,
    "h": 49,
-   "sha256": "b2f5a6ba9096d309130f3218915f21c38643f31ec42bb829e3b861a1eadd17f5"
+   "sha256": "c1373ab6f70915e119a0b93a29cfc89c5d96e5625e13e09e2cc403feeab91c28"
   },
   "NmcShore_birdbath.png": {
    "w": 24,
    "h": 34,
-   "sha256": "e3a2e6d2372ba01e6e671421f593aa5979b0cc6c2277f480db87d6d3069ddc76"
+   "sha256": "be570c4eb20b463d8476c66c9613be315e6eb3f7adb8df17592bd8ea92465535"
   },
   "NmcShore_clothesline_2.png": {
    "w": 134,
    "h": 86,
-   "sha256": "4c65fc4781452ae525c527c0d8e098b08ff9abd3dabe4905b2d45adf29661781"
+   "sha256": "149c5e38c1e451309a1da9cc50bb9c70e6914fdf7894023054d3fc7a25f7789b"
   },
   "NmcShore_mailboxes.png": {
    "w": 66,
    "h": 40,
-   "sha256": "f0a35e285f130e0dadfa713c5d18053e2c683e883a587ce682cf977c9a62e959"
+   "sha256": "4fc86de990a0182c35593d853a8044134640a730e1e1dd7811b36758f90fefa8"
   },
   "NmcShore_binShelter.png": {
    "w": 62,
    "h": 52,
-   "sha256": "3e2976471331e522416412191cb739d6e9292ed50e1dc2a0ba151436adb8fde9"
+   "sha256": "93da71ec83a318ac6262f0ec27954a018266ac61368c95384cf0204657a27ead"
   },
   "NmcShore_sandFence_1.png": {
    "w": 552,
    "h": 35,
-   "sha256": "5b838ec4ab87ad150540272be99ac246478182c01e6ff1d31754a168a4ae8363"
+   "sha256": "b6d2409ed204d0d799d0308bc09097c316d7d599e890a05bef79fb8074c342c3"
   },
   "NmcShore_sandFence_2.png": {
    "w": 586,
    "h": 35,
-   "sha256": "1c2ed76e8df72a45d64d14a842df2007e57a63c4ec895519fb6ea28526b858a7"
+   "sha256": "fa4bda076e88fc8548764fde7356673a706c45d9cd0f5d7dbd59654d40149dfe"
   },
   "NmcShore_sandFence_3.png": {
    "w": 702,
    "h": 35,
-   "sha256": "5fbdeb4812106b088d3cb359c38c3b6d639ae9a886d45b12bf347446ee54f2f8"
+   "sha256": "0f43664e32ba03ac5624726306ab3a80dea5671358435e76a530e3b96598b566"
   },
   "NmcShore_sandFence_4.png": {
    "w": 372,
    "h": 34,
-   "sha256": "09e7311f7548c1bed182f0dd8793b9d92776ddad456eba35c8d3597363924b62"
+   "sha256": "6cc48506cbcb74663017541318c8e130228c69050578e84b29f02c9fe3f84e25"
   },
   "NmcShore_bikeRack_2.png": {
    "w": 58,
    "h": 53,
-   "sha256": "7360cea6f7d92add8e6c84a5e5d04755959b8874f407aaef7532a8fa0e21dd32"
+   "sha256": "3930ad7c8137eaf09456f71662520d9313077eac09b782ab324cc4113fe938ff"
   },
   "NmcShore_lawnChairs_2.png": {
    "w": 74,
    "h": 43,
-   "sha256": "e839e41db1d7a2160572a9ea8df15d2c4e1e1f92f6a50768fd3a26bc3f07e829"
+   "sha256": "b9b85595e579a0631ddc4d3c5b4b0a955a608ff61c4c1b7d58006633cc10d7cc"
   },
   "NmcShore_gardenBed_7.png": {
    "w": 60,
    "h": 34,
-   "sha256": "89bac68c158b0d17bfbf9faa0b621c1b2e0be5169f073e67568ed51678cf15de"
+   "sha256": "a86df4d58ec7f767b2059f44fb83d37967e3806f91a7effcd6d7350d5bf8b2f8"
   },
   "NmcShore_gardenBed_8.png": {
    "w": 86,
    "h": 31,
-   "sha256": "c818c4042edecdceaa8ff014b42a3dd9a860e1e1fa6b73986e87cda6d57a9af8"
+   "sha256": "270d4df055258dcaa598065e6bd1b4b2174b8c00a83fe3cc1121dcfec5812003"
   },
   "NmcShore_gardenBed_9.png": {
    "w": 72,
    "h": 31,
-   "sha256": "02df027a96132a8d2c017cdc75a1c821d2b61e182a41b42d4f0bf59af18fb98f"
+   "sha256": "80639941f2c9d2f563119b9385e95ec3330d435e22f4cb92b232267f5f315b54"
   }
  },
  "sidecars": {
@@ -3339,19 +3406,19 @@
   "NmcShore_bluffDeck.gameplay.json": "e2aa717e42a16aa8d4c7b7abb34da76d3141cce5c7aba5fc3c118bc28439218c",
   "NmcShore_stoneWall_1.gameplay.json": "a20087cd9a2163e36c7ed56bca3a68ff84ccf2decc9eb46f77e17dfb4aaf5948",
   "NmcShore_stoneWall_2.gameplay.json": "4742ce5ce49ff69cb6bf5119aff6eb64012594d05b1240beaaa72883fbc7553e",
-  "NmcShore_gatePiers_1.gameplay.json": "b004eb2ece41bd742bf2681103e9ea320eede05611a3cc5e4b72f18433fd4bb2",
+  "NmcShore_gatePiers_1.gameplay.json": "fbdf5db239376a518f6ea824e4880c11c53f618854163cfede582a14de3c99a4",
   "NmcShore_mailbox_1.gameplay.json": "e2d5e6bb4621a0c3508d85cd621cb636f0b3634d65a5bded7d7c740edd81875e",
   "NmcShore_hedge_1.gameplay.json": "592e09f969d9dfc31e08a2c0859eb1cbd6a5f5b02193e133e3138813628ca473",
   "NmcShore_hedge_2.gameplay.json": "f3355b018663f69dc67242c722f462288e8e815a9674cd338d4d21b0e73b9dfd",
-  "NmcShore_gatePiers_2.gameplay.json": "d6eacca0ea43a383329c35ad975953acbf5d85a7abc89bc7e562d99fad38f786",
+  "NmcShore_gatePiers_2.gameplay.json": "9e6959d304c46b4b3982e97da9d634be7c292026da3347ff41110dcb20fd979f",
   "NmcShore_mailbox_2.gameplay.json": "5ca04d496c51d7c0cc02379e0bbabe66b746644883a3495a1df97eb67566dec4",
   "NmcShore_stoneWall_3.gameplay.json": "e2cbc289071bd2f7f00b750277c82bad4881bd870b03fe9343313354b0bab134",
   "NmcShore_stoneWall_4.gameplay.json": "9ec6d5f985062b7f983c58cb3420d983c43a1e8793d915bd8d9ce222ac6218d8",
-  "NmcShore_gatePiers_3.gameplay.json": "64d1e451c3de25893c33fe1cd39bddbfa54c2053b1246129835ee6b73fb1ea76",
+  "NmcShore_gatePiers_3.gameplay.json": "aadb3cb4b577e92f48c8091fe74dd81f606e13d141feca2de9e428752b79437e",
   "NmcShore_mailbox_3.gameplay.json": "52bad7db8eca3152cd357ab8401a384b81711299501b7dfb9719249bd7a67796",
   "NmcShore_stoneWall_5.gameplay.json": "58f78ff8d8d9482b6dc67643b694cc352f92bb71bbc705a49298b5240f6b171c",
   "NmcShore_stoneWall_6.gameplay.json": "a4045b6b125423365e166ca08ada5d9410f990fbc7e61b64f6e8d21b0fe9293a",
-  "NmcShore_gatePiers_4.gameplay.json": "990df863d374be85dd8fa32c3cac15af58ac0f9fc525d2b455da1495df3e4c69",
+  "NmcShore_gatePiers_4.gameplay.json": "72fd26ea4814deb7fafee37623e3e7e3e2be73772d6ea88b8cd93ac5bfa4ece9",
   "NmcShore_picketFence_1.gameplay.json": "7c54eca4f264e996ba65cbaf6c1d4cc3315f6db832e3870d99523c91d42188f7",
   "NmcShore_arbor.gameplay.json": "c336a258f64e25d2d64f62d8cf56fa950ff7b218aa9bfc940a767131b2e790c5",
   "NmcShore_hedge_3.gameplay.json": "e273730270880253f45a9497eef74da1fd8f50c42d2c0b16762c3f144c1e4d15",
@@ -3362,12 +3429,12 @@
   "NmcShore_lawnChairs_1.gameplay.json": "73208a9585ff1941a2aecd70295fd809b6b45d4ffe7516c4f1de82dfc1640e60",
   "NmcShore_flagpole.gameplay.json": "aeecf95ed9b832b3e16c9806098a1bb8dbcb6b915683f065a1a53eceaaf7d0f1",
   "NmcShore_canoe.gameplay.json": "37e47f72bbb2abf41c8e8b8b50b7bdbbdd8c5434476f62e1b63bd4202f109331",
-  "NmcShore_fireRing.gameplay.json": "6e75b9439f83759edfeea995a18182f9ba7f78c349566e9eb14db8715a67f38b",
+  "NmcShore_fireRing.gameplay.json": "06c259688a8586daf66ba15aa029a3fde2f6adceb9dc391e5b8d4593f727091d",
   "NmcShore_driftLogs.gameplay.json": "cc6bc470fef076d17f2c2ed2d3854d22bcc4926ee3dfb19dada78a542ef34137",
   "NmcShore_bikeRack_1.gameplay.json": "91f27f1210778402adcf300573448adcf042c7156f58c37565550d05b001a32c",
   "NmcShore_outdoorShower.gameplay.json": "74f8fb8c26bc8d22678853aa8b69956a4f44d8f89852fb4e5847316419508804",
   "NmcShore_boatCradle.gameplay.json": "b3cd101081f36ed45678d99009a598b85f7b6bce5d61e1c2bfc2a2f1022834f5",
-  "NmcShore_lampPost.gameplay.json": "410e487c44229a3caf6e69b5ca5b06e17f67b0534dda8d0322c5fa9761b57148",
+  "NmcShore_lampPost.gameplay.json": "733ee949e8553ea8c2ee77472ea77981d5f9ab66fb2ab0a54cf1f4afeb912b0a",
   "NmcShore_gardenBed_1.gameplay.json": "e5373d46af8b6f084251f196cac650dd50334620cef8617b18d1099324c2e786",
   "NmcShore_gardenBed_2.gameplay.json": "9bdd02d47799f81b833767179fc76f8a0575309486693cd0fb9c3e41e3219ef9",
   "NmcShore_gardenBed_3.gameplay.json": "ef9bbd94b3bccbd16fb4cefb54c1193789cd500cfb028ab293c6e423dff05c2f",

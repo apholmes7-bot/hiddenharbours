@@ -39,7 +39,7 @@
   ],
   "ppu": 32,
   "dir": 4,
-  "night": "NmcShore_lampPost_night.png"
+  "night": null
  },
  "bounds": {
   "e": [
