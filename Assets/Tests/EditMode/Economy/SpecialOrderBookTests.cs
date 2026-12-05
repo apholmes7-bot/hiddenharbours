@@ -602,6 +602,61 @@ namespace HiddenHarbours.Tests.Economy
             Assert.That(loaded.Money, Is.EqualTo(982));
         }
 
+        [Test]
+        public void PaidOrderForALineRetiredAfterwards_LoadsStillOwedAndMarkedForRefund()
+        {
+            var bait = ScriptableObject.CreateInstance<BaitDef>();
+            var def = ScriptableObject.CreateInstance<SpecialOrderLineDef>();
+            try
+            {
+                bait.Id = Item;
+                bait.Price = 3;
+                def.Id = Line;
+                def.Bait = bait;
+                def.SellerId = Seller;
+                def.DeliveryDays = 2;
+                def.MaxOnOrder = 20;
+                var defs = new[] { def };
+                var save = SaveMigration.NewGame();
+                save.Money = 1000;
+                var placing = new SpecialOrderBook(save, SpecialOrderLineDef.OfferedLines(defs),
+                    new FixtureAccounts(new TestWallet(save)), _clock, Supply());
+                _books.Add(placing);
+                Assert.That(placing.Place(Player, Seller, Line, 2, out string orderId), Is.EqualTo(SpecialOrderRefusal.None));
+                Assert.That(save.Money, Is.EqualTo(994));
+
+                // The line is retired after the order was paid; the saved game is loaded against the new data.
+                var loaded = SaveSerialization.FromJson(SaveSerialization.ToJson(save));
+                def.Retired = true;
+                Assert.That(SpecialOrderLineDef.OfferedLines(defs), Is.Empty);
+                var loadedWallet = new TestWallet(loaded);
+                SpecialOrderBook restored = null;
+                Assert.DoesNotThrow(() => restored = new SpecialOrderBook(loaded, SpecialOrderLineDef.OfferedLines(defs),
+                    new FixtureAccounts(loadedWallet), _clock, Supply()));
+                _books.Add(restored);
+
+                var rows = restored.Capture(Player).Orders;
+                Assert.That(rows.Length, Is.EqualTo(1));
+                Assert.That(rows[0].OrderId, Is.EqualTo(orderId));
+                Assert.That(rows[0].RequiresRefund, Is.True);
+                Assert.That(rows[0].RefundReasonKey, Is.EqualTo("special_order.unknown_offer"));
+                Assert.That(rows[0].PaidPrice, Is.EqualTo(6));
+                Assert.That(restored.Collect(Player, orderId, _bait), Is.EqualTo(SpecialOrderRefusal.RefundRequired));
+                Assert.That(_bait, Is.Empty);
+                Assert.That(loaded.SpecialOrders.Count, Is.EqualTo(1), "The paid order stays in the save, owed.");
+                Assert.That(loaded.SpecialOrders[0].OrderId, Is.EqualTo(orderId));
+                Assert.That(loaded.Money, Is.EqualTo(994));
+                Assert.That(loadedWallet.Calls, Is.EqualTo(0));
+                Assert.That(restored.Place(Player, Seller, Line, 1, out _), Is.EqualTo(SpecialOrderRefusal.UnknownLine),
+                    "A retired line cannot be ordered again.");
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(def);
+                UnityEngine.Object.DestroyImmediate(bait);
+            }
+        }
+
         [TestCase("seller", "special_order.unknown_offer")]
         [TestCase("missing", "special_order.unknown_offer")]
         [TestCase("quantity", "special_order.invalid_lines")]

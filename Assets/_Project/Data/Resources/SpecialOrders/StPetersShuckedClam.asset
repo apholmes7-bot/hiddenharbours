@@ -17,3 +17,4 @@ MonoBehaviour:
   SellerId: seller.leblancs
   DeliveryDays: 2
   MaxOnOrder: 20
+  Retired: 1
