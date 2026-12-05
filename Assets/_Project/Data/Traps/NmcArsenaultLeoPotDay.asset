@@ -91,7 +91,16 @@ MonoBehaviour:
   CrateLiftSeconds: 3
   CrateSetDownSeconds: 3
   SaleSeconds: 20
-  LandingCrateSprite: {fileID: -1362058913294850930, guid: 02809910dce26bf4faaa583e3b9e74d4, type: 3}
+  LandingCrateSprite: {fileID: 5541683795426113281, guid: 06ee3fc52a0876640959e4e9015317d4, type: 3}
+  DeckCrateFacings:
+  - {fileID: 5541683795426113281, guid: 06ee3fc52a0876640959e4e9015317d4, type: 3}
+  - {fileID: 1230252849379261354, guid: 06ee3fc52a0876640959e4e9015317d4, type: 3}
+  - {fileID: 5589933571978132051, guid: 06ee3fc52a0876640959e4e9015317d4, type: 3}
+  - {fileID: 362659250498266450, guid: 06ee3fc52a0876640959e4e9015317d4, type: 3}
+  - {fileID: 6578920568735805101, guid: 06ee3fc52a0876640959e4e9015317d4, type: 3}
+  - {fileID: 9160085478911256876, guid: 06ee3fc52a0876640959e4e9015317d4, type: 3}
+  - {fileID: -4508951484400415427, guid: 06ee3fc52a0876640959e4e9015317d4, type: 3}
+  - {fileID: 3351591792137250174, guid: 06ee3fc52a0876640959e4e9015317d4, type: 3}
   CrateCarryOffsetMeters: {x: 0, y: 0.3}
   CounterCrateOffsetMeters: {x: 0, y: 0.5}
   CounterCrateSpacingMeters: 0.7

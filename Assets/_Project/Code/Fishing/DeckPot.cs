@@ -203,7 +203,7 @@ namespace HiddenHarbours.Fishing
                 // any deck work, and is recorded nowhere. Already Returned, so no grab, band or auto-resolve
                 // ever touches it (and an unlicensed protected animal is not documented: the licence wins).
                 // The controller says the one line for the haul (PotDeckWorkController.BringAboard).
-                a.Unlicensed = UnlicensedCatch.MustRelease(item.SpeciesId);
+                a.Unlicensed = UnlicensedCatch.MustReleaseHauled(item.SpeciesId, regionId);
                 if (a.Unlicensed)
                 {
                     a.Keeper = false;
