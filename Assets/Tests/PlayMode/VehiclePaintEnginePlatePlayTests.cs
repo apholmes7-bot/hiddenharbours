@@ -153,6 +153,81 @@ namespace HiddenHarbours.Tests.PlayMode
             Save(dir, "night_lamp", Capture(cam));
         }
 
+        /// <summary>
+        /// The first car by day: the sedan in each of her four schemes (named, so every colour shows), and a
+        /// second row of a Dually, a Harbour Blue sedan and a van at one heading for scale. Plates are
+        /// <c>sedan_day_native.png</c> / <c>sedan_day_4x.png</c> in the same folder.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator SedansInTheirFourSchemes_BesideADuallyAndAVan_ByDay()
+        {
+            string dir = System.Environment.GetEnvironmentVariable(EnvDir);
+            if (string.IsNullOrEmpty(dir))
+                Assert.Ignore($"SKIPPED, NOT VERIFIED: set {EnvDir} to an output folder to take the vehicle engine plates.");
+            WharfNightStage.RequireAGraphicsDevice();
+            Directory.CreateDirectory(dir);
+
+            _savedClock = GameServices.Clock;
+            _savedEnv = GameServices.Environment;
+            var clock = new FixedClock { Hour = 12f };
+            GameServices.Clock = clock;
+            GameServices.Environment = new SeedEnvironment();
+
+            _previous = SceneManager.GetActiveScene();
+            _fixture = SceneManager.CreateScene(FixtureScene);
+            SceneManager.SetActiveScene(_fixture);
+
+            var sedan = AssetDatabase.LoadAssetAtPath<VehicleDef>("Assets/_Project/Data/Vehicles/Sedan4Door.asset");
+            var dually = AssetDatabase.LoadAssetAtPath<VehicleDef>("Assets/_Project/Data/Vehicles/Dually3500.asset");
+            var van = AssetDatabase.LoadAssetAtPath<VehicleDef>("Assets/_Project/Data/Vehicles/HightopVan.asset");
+            Assert.That(sedan, Is.Not.Null);
+            Assert.That(dually, Is.Not.Null);
+            Assert.That(van, Is.Not.Null);
+            Assert.That(sedan.PaintSchemes, Has.Length.EqualTo(4), "the sedan ships four schemes");
+
+            Ground();
+            Camera cam = PlateCamera(new Vector3(0f, 0f, -10f));
+
+            var parked = new List<ParkedVehicle>();
+            for (int i = 0; i < 4; i++)
+                parked.Add(Park(sedan, new Vector2(-6f + i * 4f, 2.6f), DuallyHeading, sedan.PaintSchemes[i]));
+            parked.Add(Park(dually, new Vector2(-6.5f, -3.4f), 90f));
+            parked.Add(Park(sedan, new Vector2(0f, -3.4f), 90f, sedan.PaintSchemes[0]));
+            parked.Add(Park(van, new Vector2(6f, -3.4f), 90f));
+            for (int i = 0; i < 4; i++) yield return null;
+
+            foreach (var p in parked)
+            {
+                Assert.That(p.IsSkinned, Is.True, p.name + ": not skinned");
+                var body = p.GetComponentInChildren<IsoFacetHullRenderer>(true);
+                Assert.That(body, Is.Not.Null);
+                Assert.That(body.IsConfigured, Is.True);
+            }
+            for (int i = 0; i < 4; i++)
+                Assert.That(parked[i].Paint, Is.SameAs(sedan.PaintSchemes[i]), parked[i].name + ": wears her named scheme");
+            Assert.That(GameServices.HullKeylineFlood, Is.False, "the outline is retired: the keyline gate must be off");
+
+            File.WriteAllText(Path.Combine(dir, "sedan_schemes.txt"), string.Join("\n", parked.Select(p =>
+                $"{p.name} at ({p.transform.position.x:0.0},{p.transform.position.y:0.0}): {(p.Paint != null ? p.Paint.Id : "own ramps")}")) + "\n");
+
+            yield return Hour(clock, DayHour);
+            Save(dir, "day", Capture(cam), "sedan");
+        }
+
+        ParkedVehicle Park(VehicleDef def, Vector2 at, float headingDegrees, VehiclePaintSchemeDef paint)
+        {
+            var go = Spawn(new GameObject($"{def.name}@{at.x:0},{at.y:0}", typeof(Rigidbody2D)));
+            go.SetActive(false);
+            go.transform.position = at;
+            go.transform.rotation = Quaternion.Euler(0f, 0f, headingDegrees);
+            go.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
+            var p = go.AddComponent<ParkedVehicle>();
+            p.Configure(def, drivable: false);
+            p.ConfigurePaint(paint);
+            go.SetActive(true);
+            return p;
+        }
+
         ParkedVehicle Park(VehicleDef def, Vector2 at, float headingDegrees)
         {
             var go = Spawn(new GameObject($"{def.name}@{at.x:0},{at.y:0}", typeof(Rigidbody2D)));
@@ -232,15 +307,15 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         /// <summary>The native plate, and a 4x nearest-neighbour crop of its middle (every art pixel a 4x4 block).</summary>
-        static void Save(string dir, string name, Color32[] native)
+        static void Save(string dir, string name, Color32[] native, string prefix = "vehicles")
         {
-            Write(Path.Combine(dir, $"vehicles_{name}_native.png"), native, PlateW, PlateH);
+            Write(Path.Combine(dir, $"{prefix}_{name}_native.png"), native, PlateW, PlateH);
             int cw = PlateW / 2, ch = PlateH / 2, x0 = (PlateW - cw) / 2, y0 = (PlateH - ch) / 2;
             var big = new Color32[cw * Zoom * ch * Zoom];
             for (int y = 0; y < ch * Zoom; y++)
             for (int x = 0; x < cw * Zoom; x++)
                 big[y * cw * Zoom + x] = native[(y0 + y / Zoom) * PlateW + x0 + x / Zoom];
-            Write(Path.Combine(dir, $"vehicles_{name}_4x.png"), big, cw * Zoom, ch * Zoom);
+            Write(Path.Combine(dir, $"{prefix}_{name}_4x.png"), big, cw * Zoom, ch * Zoom);
         }
 
         static void Write(string path, Color32[] px, int w, int h)
