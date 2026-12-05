@@ -9,20 +9,30 @@
      alpha       every pixel is alpha 0 or 255
      keylines    no opaque pixel in the retired outline colours #1a1c22 / #101d21, and no dark ring: on no frame are most
                  silhouette pixels much darker than the pixel inside them
-     noise       no lone pixel (four opaque neighbours of one other colour), no dither (a 3 x 2 checkerboard of two tones)
+     noise       settled rule 1, no dots: no lone pixel (four opaque neighbours of one other colour), no inside pixel that shares
+                 its colour with none of its eight neighbours, no dither (a 3 x 2 checkerboard of two tones). A sign's painted
+                 letters are measured by 'letters' instead (rule 6: a 3 x 5 A or B has a one-pixel hole)
      gradients   no run of four pixels stepping one way through four tones each a hair apart (a ramp, not a band)
-     glow        each lamp's _glow sheet: same size and pivots as its day sheet, inside its silhouette, and the lit shade in
-                 three warm steps (edge, middle, centre) at dir 4
+     lamps       settled rule 5, lamps lit by the game: no _glow sheet and no lit-shade colour in any picture; each lamp's Def has
+                 HasLight, the 'light' emitter and a 'light' anchor at its sidecar point, and the sidecar's pixel for every frame is
+                 SetPieceDef.AnchorPixel recomputed from the Def (pivot + ScreenOffsetPx) and lands on the lamp's shade
+     boxes       settled rule 4: every floor-standing or table piece but the rug shows a top and a side in all eight frames
+                 (2 px or more of each); every wall piece shows its face and a sliver of top in frames 3 to 5 (the room's views)
+     view        the street buildings' camera: nmcStores ELEV 40 and nmcSetPieces sin/cos 40, no elev override, every tavern Def
+                 at ElevationDeg 40; each piece's dir-4 ink height is its model's projected height at 40 degrees (+-1.5 px), and
+                 the elevation that fits all 23 is 40 +- 1
+     letters     settled rule 6: the chalkboard's dir-4 frame holds TavernFurniture.chalkImage() one art pixel per screen pixel,
+                 each of its four marks (frame, slate, chalk, yellow chalk) one colour
      scale       at dir 4 a floor piece is its footprint width x 32 pixels across (within the overhang of a cornice or cap)
      ids         prop.tavern_<snake> ids, unique across Data, prefix allowed for SetPieceDef, fixture Guid/Id/Type match the Def
      words       the word is bucket: the other word for one is in no file of the kit and no file it writes */
 const fs = require('fs'), path = require('path');
-const B = require('../bake.cjs'), H = require('../lib/host.cjs'), D = require('../lib/draw.cjs'), { lonePixels } = require('../lib/look.cjs');
+const B = require('../bake.cjs'), H = require('../lib/host.cjs'), D = require('../lib/draw.cjs'), { lonePixels, dots } = require('../lib/look.cjs');
 const ROOT = B.ROOT, results = [];
 const report = (name, ok, detail) => { results.push(ok); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name.padEnd(10)} ${detail}`); };
 const lum = (p, i) => 0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2];
 
-const t0 = Date.now(), { out, pictures, pieces } = B.build();
+const t0 = Date.now(), { out, pictures, pieces, ctx } = B.build(), TF = ctx.TavernFurniture;
 
 // ---- bake parity --------------------------------------------------------------------------------------------------------------
 { const bad = [];
@@ -36,7 +46,7 @@ const t0 = Date.now(), { out, pictures, pieces } = B.build();
 
 // ---- metas ----------------------------------------------------------------------------------------------------------------------
 { const bad = []; let n = 0;
-  for (const q of pieces) for (const sheet of [q.sheet, q.glow].filter(Boolean)) { n++;
+  for (const q of pieces) for (const sheet of [q.sheet]) { n++;
     const t = fs.readFileSync(path.join(ROOT, B.SPR, sheet + '.meta'), 'utf8');
     const need = [/spritePixelsToUnits: 32\n/, /filterMode: 0\n/, /enableMipMap: 0\n/, /spriteMode: 2\n/];
     for (const r of need) if (!r.test(t)) bad.push(`${sheet} lacks ${r.source.replace('\\n', '')}`);
@@ -49,16 +59,19 @@ const t0 = Date.now(), { out, pictures, pieces } = B.build();
   report('metas', !bad.length, bad.length ? bad.slice(0, 6).join('; ') : `${n} sheet metas: 32 PPU, point, no mips, uncompressed, 8 rects whose pivots are the Defs' frame pivots`); }
 
 // ---- alpha, keylines, rings, noise, checkerboards, ramps -------------------------------------------------------------------------
-{ const badA = [], badK = [], badR = [], badN = [], badG = []; let worstRing = 0, worstRingAt = '';
+{ const badA = [], badK = [], badR = [], badN = [], badG = []; let worstRing = 0, worstRingAt = '', letterDots = 0, letterChk = 0;
   for (const [rel, im] of pictures) { const { w, h, rgba } = im, name = path.basename(rel);
     let a = 0, key = 0; for (let i = 0; i < w * h; i++) { const al = rgba[i * 4 + 3]; if (al !== 0 && al !== 255) a++;
       if (al) { const c = (rgba[i * 4] << 16) | (rgba[i * 4 + 1] << 8) | rgba[i * 4 + 2]; if (c === 0x1a1c22 || c === 0x101d21) key++; } }
     if (a) badA.push(`${name} ${a}`); if (key) badK.push(`${name} ${key} keyline pixels`);
-    const lone = lonePixels(im); if (lone) badN.push(`${name} ${lone} lone`);
+    const lone = lonePixels(im, im.letters); if (lone) badN.push(`${name} ${lone} lone`);
+    const dot = dots(im, im.letters); if (dot) badN.push(`${name} ${dot} dots`); letterDots += dots(im) - dot;
     // dither: a 3 x 2 (or 2 x 3) window alternating two tones both ways. A one-pixel diagonal line (1:1 or 2:1) never makes one.
     let chk = 0; const C = (x, y) => { const i = (y * w + x) * 4; return rgba[i + 3] ? (rgba[i] << 16) | (rgba[i + 1] << 8) | rgba[i + 2] : -1; };
     for (const [W3, H3] of [[3, 2], [2, 3]]) for (let y = 0; y + H3 <= h; y++) for (let x = 0; x + W3 <= w; x++) { const a = C(x, y), b = C(x + 1, y); if (a < 0 || b < 0 || a === b) continue;
-      let ok = true; for (let v = 0; v < H3 && ok; v++) for (let u = 0; u < W3; u++) if (C(x + u, y + v) !== ((u + v) % 2 ? b : a)) { ok = false; break; } if (ok) chk++; }
+      let ok = true; for (let v = 0; v < H3 && ok; v++) for (let u = 0; u < W3; u++) if (C(x + u, y + v) !== ((u + v) % 2 ? b : a)) { ok = false; break; }
+      if (!ok) continue; let lettered = false; for (let v = 0; v < H3; v++) for (let u = 0; u < W3; u++) if (im.letters[(y + v) * w + x + u]) lettered = true;
+      if (lettered) letterChk++; else chk++; }   // a 3 x 5 M, W or & alternates by design (rule 6), so lettering is measured by 'letters'
     if (chk) badN.push(`${name} ${chk} dither windows`);
     let ramps = 0; for (const [dx, dy] of [[1, 0], [0, 1]]) for (let y = 0; y + 3 * dy < h; y++) for (let x = 0; x + 3 * dx < w; x++) {
       const idx = [0, 1, 2, 3].map((k) => ((y + k * dy) * w + x + k * dx) * 4); if (idx.some((i) => !rgba[i + 3])) continue;
@@ -76,22 +89,67 @@ const t0 = Date.now(), { out, pictures, pieces } = B.build();
       const f = sil ? dark / sil : 0; if (f > worstRing) { worstRing = f; worstRingAt = `${name} frame ${k}`; } if (f > 0.5) badR.push(`${name} frame ${k} ${(100 * f).toFixed(0)}%`); } }
   report('alpha', !badA.length, badA.length ? badA.join('; ') : `${pictures.size} pictures, alpha 0 or 255 only`);
   report('keylines', !badK.length && !badR.length, [...badK, ...badR].slice(0, 6).join('; ') || `no #1a1c22 / #101d21; no ring (worst: ${(100 * worstRing).toFixed(0)}% of a silhouette much darker than inside, ${worstRingAt}; a keyline would be ~100%)`);
-  report('noise', !badN.length, badN.length ? badN.slice(0, 6).join('; ') : 'no lone pixel, no dither, in any picture');
+  report('noise', !badN.length, badN.length ? badN.slice(0, 6).join('; ') : `no lone pixel, no dot (an inside pixel alone in its colour), no dither, in any picture (the chalkboard's letters aside, rule 6: ${letterDots} one-pixel counters and ${letterChk} alternating strokes kept)`);
   report('gradients', !badG.length, badG.length ? badG.slice(0, 6).join('; ') : 'no four-pixel ramp of near tones in any picture: tones step in bands'); }
 
-// ---- glow -----------------------------------------------------------------------------------------------------------------------
-{ const bad = []; const hex = (c) => '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('');
-  for (const q of pieces.filter((p) => p.glow)) { const day = pictures.get(`${B.SPR}/${q.sheet}`), g = pictures.get(`${B.SPR}/${q.glow}`);
-    if (day.w !== g.w || day.h !== g.h) bad.push(q.key + ' size');
-    let out = 0; for (let i = 0; i < g.w * g.h; i++) if (g.rgba[i * 4 + 3] && !day.rgba[i * 4 + 3]) out++; if (out) bad.push(`${q.key} ${out} glow pixels outside the silhouette`);
-    const gm = fs.readFileSync(path.join(ROOT, B.SPR, q.glow + '.meta'), 'utf8').replace(/_glow_/g, '_').replace(/^guid: .*$/m, '').replace(/internalID: .*$/gm, '').replace(/spriteID: .*$/gm, '').replace(/^      SetPiece.*$/gm, '');
-    const dm = fs.readFileSync(path.join(ROOT, B.SPR, q.sheet + '.meta'), 'utf8').replace(/^guid: .*$/m, '').replace(/internalID: .*$/gm, '').replace(/spriteID: .*$/gm, '').replace(/^      SetPiece.*$/gm, '');
-    if (gm !== dm) bad.push(q.key + ' glow meta rects/pivots differ from the day meta');
-    const cw = q.cell[0], seen = new Set(); for (let y = 0; y < g.h; y++) for (let x = 4 * cw; x < 5 * cw; x++) { const i = (y * g.w + x) * 4; if (g.rgba[i + 3]) seen.add(hex([g.rgba[i], g.rgba[i + 1], g.rgba[i + 2]])); }
-    const steps = ['edge', 'mid', 'centre'].filter((s) => seen.has(hex(D.SHADE[s])));
-    const warm = ['edge', 'mid', 'centre'].every((s) => D.SHADE[s][0] > D.SHADE[s][1] && D.SHADE[s][1] > D.SHADE[s][2]);
-    if (steps.length !== 3 || !warm) bad.push(`${q.key} shade steps at dir 4: ${steps.join(',')}`); }
-  report('glow', !bad.length, bad.length ? bad.join('; ') : `${pieces.filter((p) => p.glow).length} lamps: glow same size/pivots as day, inside the silhouette, shade in 3 warm steps ${['edge', 'mid', 'centre'].map((s) => hex(D.SHADE[s])).join(' > ')}`); }
+// ---- lamps -----------------------------------------------------------------------------------------------------------------------
+{ const bad = [], rows = [], LIT = ['c8742f', 'f2a94c', 'ffdc8f', 'fff0c4'].map((h) => parseInt(h, 16));
+  for (const f of fs.readdirSync(path.join(ROOT, B.SPR))) if (/_glow/i.test(f)) bad.push('glow file ' + f);
+  for (const [rel, im] of pictures) { let n = 0; for (let i = 0; i < im.w * im.h; i++) if (im.rgba[i * 4 + 3] && LIT.includes((im.rgba[i * 4] << 16) | (im.rgba[i * 4 + 1] << 8) | im.rgba[i * 4 + 2])) n++; if (n) bad.push(`${path.basename(rel)} ${n} lit-shade pixels`); }
+  for (const q of pieces) { const P = TF.PIECES[q.key], def = fs.readFileSync(path.join(ROOT, q.def), 'utf8'), has = /^  HasLight: 1$/m.test(def);
+    if (!P.lamp) { if (has || q.light) bad.push(q.key + ' is no lamp but carries a light'); continue; }
+    if (!has || !/^    Emitters:\n    - light$/m.test(def)) bad.push(q.key + ' Def lacks HasLight / the light emitter');
+    const side = JSON.parse(fs.readFileSync(path.join(ROOT, B.KIT_REL, 'gameplay', `tavern_${q.key}.gameplay.json`), 'utf8')), L = side.light && side.light.points && side.light.points[0];
+    if (!L || side.light.by !== 'the game' || L.pixels.length !== 8) { bad.push(q.key + ' sidecar light point'); continue; }
+    const an = /^  - Name: light\n    Position: \{x: ([-\d.e]+), y: ([-\d.e]+), z: ([-\d.e]+)\}$/m.exec(def);
+    if (!an || [1, 2, 3].some((i) => Math.abs(+an[i] - L.at[i - 1]) > 1e-6) || L.height !== L.at[2]) bad.push(q.key + ' Def light anchor != sidecar point');
+    const elev = +/^  ElevationDeg: ([\d.]+)$/m.exec(def)[1], ppm = +/^  PixelsPerMetre: ([\d.]+)$/m.exec(def)[1], e = elev * Math.PI / 180;
+    const fr = [...def.slice(def.indexOf('\n  Frames:\n')).matchAll(/\n    RigDir: (\d+)\n(?:    .*\n)*?    Pivot: \{x: ([-\d.]+), y: ([-\d.]+)\}/g)];
+    if (fr.length !== 8) { bad.push(q.key + ' Def frames ' + fr.length); continue; }
+    const im = pictures.get(`${B.SPR}/${q.sheet}`), cw = q.cell[0], on = new Set();
+    fr.forEach((m, k) => { const dir = +m[1], a = dir * Math.PI / 4, ct = Math.cos(a), st = Math.sin(a), [x, y, z] = L.at;
+      const xr = x * ct - y * st, yr = x * st + y * ct, px = +m[2] + xr * ppm, py = +m[3] - (yr * Math.sin(e) + z * Math.cos(e)) * ppm, got = L.pixels[k];
+      if (got.dir !== dir || Math.abs(got.px[0] - px) > 0.006 || Math.abs(got.px[1] - py) > 0.006 || got.pixel[0] !== Math.floor(got.px[0]) || got.pixel[1] !== Math.floor(got.px[1])) bad.push(`${q.key} frame ${k} light ${got.px} != AnchorPixel ${px.toFixed(2)},${py.toFixed(2)}`);
+      const X = k * cw + got.pixel[0], Y = got.pixel[1]; if (!im.rgba[(Y * im.w + X) * 4 + 3]) bad.push(`${q.key} frame ${k} light pixel on no ink`);
+      const tag = q.p.frames[k].light.on; on.add(tag.split('.').slice(0, 2).join('.')); if (!tag.startsWith('lamp.shade')) bad.push(`${q.key} frame ${k} light lands on '${tag}'`); });
+    rows.push(`${q.key} at ${L.at.join(',')} (${L.at[2]} m) on ${[...on].join('/')}`); }
+  report('lamps', !bad.length && rows.length === 3, bad.length ? bad.slice(0, 6).join('; ') : `no glow sheet, no lit-shade colour; ${rows.length} lamps lit by the game, light point = Def anchor = AnchorPixel in all 8 frames: ${rows.join('; ')}`); }
+
+// ---- boxes ----------------------------------------------------------------------------------------------------------------------
+{ const bad = []; let low = null, wall = null;
+  for (const q of pieces) { const F = q.p.frames;
+    if (q.mount === 'wall') { for (const k of [3, 4, 5]) { const f = F[k]; if (f.top < 1 || f.side <= f.top) bad.push(`${q.key} frame ${k} face ${f.side} top ${f.top}`); if (!wall || f.top < wall[1]) wall = [`${q.key} frame ${k}`, f.top]; } continue; }
+    if (q.layer === 'floor') continue;
+    F.forEach((f, k) => { if (f.top < 2 || f.side < 2) bad.push(`${q.key} frame ${k} top ${f.top} side ${f.side}`); const m = Math.min(f.top, f.side); if (!low || m < low[1]) low = [`${q.key} frame ${k} (top ${f.top}, side ${f.side})`, m]; }); }
+  report('boxes', !bad.length, bad.length ? bad.slice(0, 6).join('; ') : `every standing and table piece shows a top and a side in all 8 frames (least: ${low[0]}); every wall piece shows its face and a top sliver in frames 3-5 (least top: ${wall[1]} px, ${wall[0]})`); }
+
+// ---- view -----------------------------------------------------------------------------------------------------------------------
+{ const bad = [], rows = [], RIGS = path.join(ROOT, 'docs/art/rigs');
+  if (!/\bELEV = 40\b/.test(fs.readFileSync(path.join(RIGS, 'plaza-stores/nmcStores.js'), 'utf8'))) bad.push('nmcStores ELEV is not 40');
+  if (!/SE = Math\.sin\(40 \* D2R\), CE = Math\.cos\(40 \* D2R\)/.test(fs.readFileSync(path.join(RIGS, 'nmc-set-pieces-kit/nmcSetPieces.js'), 'utf8'))) bad.push('nmcSetPieces is not at 40');
+  if ('elev' in D.OPTS || D.ELEV !== 40) bad.push('the kit overrides the elevation');
+  for (const q of pieces) if (!/^  ElevationDeg: 40$/m.test(fs.readFileSync(path.join(ROOT, q.def), 'utf8'))) bad.push(q.key + ' Def not at 40');
+  const span = (V, deg) => { const s = Math.sin(deg * Math.PI / 180), c = Math.cos(deg * Math.PI / 180); let a = 1e9, b = -1e9; for (const v of V) { const l = -v[1] * s + v[2] * c; if (l < a) a = l; if (l > b) b = l; } return (b - a) * D.S; };
+  const set = pieces.map((q) => { const im = pictures.get(`${B.SPR}/${q.sheet}`), cw = q.cell[0]; let y0 = 1e9, y1 = -1;
+    for (let y = 0; y < im.h; y++) for (let x = 4 * cw; x < 5 * cw; x++) if (im.rgba[(y * im.w + x) * 4 + 3]) { if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    const V = []; for (const f of q.p.mdl.faces) for (const v of f.v) V.push(v); return { key: q.key, V, ink: y1 - y0 + 1 }; });
+  let worst = 0; for (const r of set) { const d = r.ink - span(r.V, 40); if (Math.abs(d) > Math.abs(worst)) worst = d; if (Math.abs(d) > 1.5) bad.push(`${r.key} dir-4 ink ${r.ink} px, ${span(r.V, 40).toFixed(1)} at 40`); }
+  let best = 0, be = 1e18; for (let e = 30; e <= 55; e += 0.05) { let E = 0; for (const r of set) E += (span(r.V, e) - r.ink) ** 2; if (E < be) { be = E; best = e; } }
+  if (Math.abs(best - 40) > 1) bad.push(`the furniture fits ${best.toFixed(2)} degrees`);
+  for (const k of ['wardrobe', 'bookshelf', 'backBar', 'booth', 'diningTable']) { const r = set.find((x) => x.key === k); rows.push(`${k} ${r.ink}/${span(r.V, 40).toFixed(1)}`); }
+  report('view', !bad.length, bad.length ? bad.slice(0, 6).join('; ') : `the street buildings' camera (nmcStores ELEV 40, Defs at 40); dir-4 heights match 40 degrees within ${Math.abs(worst).toFixed(1)} px (${rows.join(', ')}), best fit over all ${set.length} pieces ${best.toFixed(2)} degrees`); }
+
+// ---- letters --------------------------------------------------------------------------------------------------------------------
+{ const bad = [], img = TF.chalkImage(), q = pieces.find((p) => p.key === 'chalkboard'), im = pictures.get(`${B.SPR}/${q.sheet}`), cw = q.cell[0];
+  const ih = img.length, iw = img[0].length, C = (x, y) => { const i = (y * im.w + 4 * cw + x) * 4; return im.rgba[i + 3] ? (im.rgba[i] << 16) | (im.rgba[i + 1] << 8) | im.rgba[i + 2] : -1; };
+  let hit = null;
+  for (let dy = 0; dy + ih <= im.h && !hit; dy++) for (let dx = 0; dx + iw <= cw && !hit; dx++) { const map = new Map(); let ok = true;
+    for (let y = 0; y < ih && ok; y++) for (let x = 0; x < iw; x++) { const c = C(dx + x, dy + y), ch = img[y][x]; if (c < 0) { ok = false; break; } if (!map.has(ch)) map.set(ch, c); else if (map.get(ch) !== c) { ok = false; break; } }
+    if (ok && new Set(map.values()).size === map.size) hit = { dx, dy, map }; }
+  const marks = (ch) => img.join('').split(ch).length - 1;
+  if (!hit) bad.push('the chalk image is not in the dir-4 frame one pixel per pixel');
+  if (!marks('k') || !marks('y')) bad.push('the chalk image has no letters');
+  report('letters', !bad.length, bad.length ? bad.join('; ') : `chalkboard frame 4 holds the ${iw} x ${ih} chalk image at (${hit.dx}, ${hit.dy}) one art pixel per pixel: ${marks('k') + marks('y')} letter pixels, ${[...hit.map].map(([k, c]) => k + ' #' + c.toString(16).padStart(6, '0')).join(', ')}`); }
 
 // ---- scale ----------------------------------------------------------------------------------------------------------------------
 { const bad = [], rows = [];
