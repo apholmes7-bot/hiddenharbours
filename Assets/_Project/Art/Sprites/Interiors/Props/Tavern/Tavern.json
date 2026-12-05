@@ -6,7 +6,7 @@
   "elevationDeg": 40,
   "facings": 8,
   "frameOrder": "frame k shows rig dir (8 - k) % 8 (clockwise); each frame keeps its own pivot",
-  "lamps": "drawn unlit; the game lights each lamp at its light point (piece metres; pixels per frame from the cell top-left)",
+  "lamps": "drawn unlit; the game lights each lamp at its light point (piece metres; pixels per frame from the cell top-left), with its kind and a suggested colour",
   "pieces": [
     {
       "key": "diningTable",
@@ -596,6 +596,8 @@
       "id": "prop.tavern_floor_lamp",
       "sheet": "SetPiece_tavern_floorLamp.png",
       "light": {
+        "kind": "incandescent",
+        "colour": "#ffd9a0",
         "at": [
           0,
           0,
@@ -689,6 +691,8 @@
       "id": "prop.tavern_table_lamp_brass",
       "sheet": "SetPiece_tavern_tableLampBrass.png",
       "light": {
+        "kind": "incandescent",
+        "colour": "#ffd9a0",
         "at": [
           0,
           0,
@@ -782,6 +786,8 @@
       "id": "prop.tavern_table_lamp_jar",
       "sheet": "SetPiece_tavern_tableLampJar.png",
       "light": {
+        "kind": "incandescent",
+        "colour": "#ffd9a0",
         "at": [
           0,
           0,

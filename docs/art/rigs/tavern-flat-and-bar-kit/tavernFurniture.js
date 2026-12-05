@@ -129,7 +129,7 @@
   /* meta: pts (named points for the game, plan metres [e, n, z]: where to sit, stand, set a lamp; the bake adds 'hang' for wall
      pieces and 'light' for lamps), name, group (flat|bar), mount (ground|wall|table), wall (the wall it backs onto at dir 4, or
      null), layer (raised|floor), walk (solid: its footprint blocks; on: walked over; behind: no footprint of its own, it hangs on
-     a wall or stands on furniture), foot [e0, e1, n0, n1] plan metres, h (metres), hang (wall pieces: hook height), lamp (the game lights it at its light point),
+     a wall or stands on furniture), foot [e0, e1, n0, n1] plan metres, h (metres), hang (wall pieces: hook height), lamp (the game lights it at its light point), lightKind (the lamp's kind, Round 6 of the owner's answers: these are incandescent),
      notes */
   function def(key, meta, build) {
     const kind = PRE + key; PIECES[key] = Object.assign({ key, kind, id: 'prop.tavern_' + key.replace(/[A-Z]/g, (m) => '_' + m.toLowerCase()) }, meta); ORDER.push(key);
@@ -297,7 +297,7 @@
   /* a lamp shade: a drum or empire shade of fabric, drawn unlit (no emitter). The game lights the lamp: lamp() records its
      light point, which the bake writes into the sidecar and the Def (the 'light' point), and nothing lit is painted. */
   function shade(C, r0, r1, z0, z1, k) { frustum(C, 0, 0, r0, r1, z0, z1, k, 'tvShade', { tag: 'lamp.shade', top: 'tvCloth', topB: 1 }); }
-  def('floorLamp', { pts: {}, name: 'Floor lamp', group: 'flat', mount: 'ground', wall: null, layer: 'raised', walk: 'solid', foot: [-0.22, 0.22, -0.22, 0.22], h: 1.56, lamp: true,
+  def('floorLamp', { pts: {}, name: 'Floor lamp', group: 'flat', mount: 'ground', wall: null, layer: 'raised', walk: 'solid', foot: [-0.22, 0.22, -0.22, 0.22], h: 1.56, lamp: true, lightKind: 'incandescent',
     notes: 'A brass standard lamp with a linen drum shade, drawn unlit. The game lights it at its light point, inside the shade at 1.36 m.' }, (C) => {
     cyl(C, 0, 0, 0.15, 0, 0.035, 12, 'tvBrass', { tag: 'lamp.base' }); cyl(C, 0, 0, 0.06, 0.035, 0.07, 10, 'tvBrass', { tag: 'lamp.base', b: 1 });
     stick(C, [0, 0, 0.07], [0, 0, 1.3], 0.032, 'tvBrass', { tag: 'lamp.stem' });
@@ -305,14 +305,14 @@
     cyl(C, 0, 0, 0.022, 1.53, 1.56, 6, 'tvBrass', { tag: 'lamp.finial' });
     lamp(C, 0, 0, 1.36, '#ffd9a0', 0.9, 1.6);
   });
-  def('tableLampBrass', { pts: {}, name: 'Table lamp, brass', group: 'flat', mount: 'table', wall: null, layer: 'raised', walk: 'behind', foot: [-0.14, 0.14, -0.14, 0.14], h: 0.5, lamp: true,
+  def('tableLampBrass', { pts: {}, name: 'Table lamp, brass', group: 'flat', mount: 'table', wall: null, layer: 'raised', walk: 'behind', foot: [-0.14, 0.14, -0.14, 0.14], h: 0.5, lamp: true, lightKind: 'incandescent',
     notes: 'A brass column lamp with a linen drum shade, for a table or the desk, drawn unlit (the game lights it at its light point, 0.38 m above the base). Its anchor is the base: stand it on the furniture top.' }, (C) => {
     cyl(C, 0, 0, 0.08, 0, 0.035, 10, 'tvBrass', { tag: 'lamp.base' }); cyl(C, 0, 0, 0.035, 0.035, 0.07, 8, 'tvBrass', { tag: 'lamp.base', b: 1 });
     stick(C, [0, 0, 0.07], [0, 0, 0.34], 0.04, 'tvBrass', { tag: 'lamp.stem' });
     shade(C, 0.14, 0.11, 0.31, 0.47, 12); cyl(C, 0, 0, 0.018, 0.47, 0.5, 6, 'tvBrass', { tag: 'lamp.finial' });
     lamp(C, 0, 0, 0.38, '#ffd9a0', 0.6, 0.9);
   });
-  def('tableLampJar', { pts: {}, name: 'Table lamp, blue ginger jar', group: 'flat', mount: 'table', wall: null, layer: 'raised', walk: 'behind', foot: [-0.17, 0.17, -0.17, 0.17], h: 0.46, lamp: true,
+  def('tableLampJar', { pts: {}, name: 'Table lamp, blue ginger jar', group: 'flat', mount: 'table', wall: null, layer: 'raised', walk: 'behind', foot: [-0.17, 0.17, -0.17, 0.17], h: 0.46, lamp: true, lightKind: 'incandescent',
     notes: 'A blue glazed ginger-jar lamp with an empire shade, drawn unlit (the game lights it at its light point, 0.33 m above the base). Its anchor is the base: stand it on the furniture top.' }, (C) => {
     cyl(C, 0, 0, 0.06, 0, 0.03, 10, 'tvJar', { tag: 'jar.foot', b: -1 }); frustum(C, 0, 0, 0.065, 0.1, 0.03, 0.09, 10, 'tvJar', { tag: 'jar.body' });
     cyl(C, 0, 0, 0.1, 0.09, 0.18, 10, 'tvJar', { tag: 'jar.body', noTop: true }); frustum(C, 0, 0, 0.1, 0.055, 0.18, 0.235, 10, 'tvJar', { tag: 'jar.shoulder', top: 'tvJar' });

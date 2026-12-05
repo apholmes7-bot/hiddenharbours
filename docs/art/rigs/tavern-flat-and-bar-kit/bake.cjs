@@ -64,8 +64,8 @@ function build() {
       layer: P.layer, walk: P.walk, mount: P.mount, wall: P.wall, hang: P.mount === 'wall' ? P.hang : null, hangZ: P.mount === 'wall' ? p.hangZ : null,
       anchor: anchorOf(P, p.hangZ), sort: sortOf(P), colliders, points: Object.fromEntries(anchors.map((a) => [a.name, a.at])),
       view: { elevationDeg: D.ELEV, camera: 'NmcStores camBasis at ELEV 40, the camera of the Nine Mile Creek street buildings: a top shows depth x sin 40 x 32 px, a front height x cos 40 x 32 px' },
-      light: lights.length ? { by: 'the game', when: 'switched on', note: 'The lamp is drawn unlit and the game lights it at this point; nothing lit is painted into any picture.',
-        points: lights.map((l) => ({ name: 'light', at: l.at, height: l.at[2], colour: l.colour, intensity: l.intensity, radius: l.radius,
+      light: lights.length ? { by: 'the game', when: 'switched on', note: 'The lamp is drawn unlit and the game lights it at this point; nothing lit is painted into any picture. kind is the lamp\'s kind (Round 6); colour, intensity and radius are suggestions, set locally.',
+        points: lights.map((l) => ({ name: 'light', kind: P.lightKind, at: l.at, height: l.at[2], colour: l.colour, intensity: l.intensity, radius: l.radius,
           pixels: p.frames.map((f) => ({ frame: f.frame, dir: f.dir, px: f.light.px, pixel: f.light.pixel })) })),
         pixelNote: 'px: the light point in the frame\'s cell, pixels from the cell\'s top-left (the pivot plus SetPieceDef.ScreenOffsetPx); pixel: the pixel it falls in' } : null,
       facings: p.frames.map((f) => ({ dir: f.dir, showFaces: f.showFaces, bearingDeg: f.bearingDeg, cameraSees: f.cameraSees })),
@@ -83,10 +83,10 @@ function build() {
     put(fixRel, JSON.stringify({ Type: DEF_TYPE, Guid: defGuid, Id: id }, null, 2) + '\n');
     put(fixRel + '.meta', U.fixtureMeta(U.guidFor(ROOT, fixRel)));
     pieces.push({ key, id, name: P.name, group: P.group, w, d, h: P.h, mount: P.mount, wall: P.wall, layer: P.layer, walk: P.walk, hang: P.hang || null, hangZ: P.mount === 'wall' ? p.hangZ : null,
-      sheet: `${stem}.png`, light: lights.length ? { at: lights[0].at, pixels: p.frames.map((f) => f.light.pixel) } : null, cell: [p.cellW, p.cellH], pivots: p.frames.map((f) => f.pivot), anchorKind: sidecar.anchor.kind, def: defRel, guid: defGuid, p });
+      sheet: `${stem}.png`, light: lights.length ? { kind: P.lightKind, colour: lights[0].colour, at: lights[0].at, pixels: p.frames.map((f) => f.light.pixel) } : null, cell: [p.cellW, p.cellH], pivots: p.frames.map((f) => f.pivot), anchorKind: sidecar.anchor.kind, def: defRel, guid: defGuid, p });
   }
   const manifest = { schema: 'hidden-harbours/tavern-furniture-sheets@1', generatedBy: 'TavernFurniture ' + TF.VERSION, kit: KIT_REL, pixelsPerMetre: 32, elevationDeg: 40, facings: 8,
-    frameOrder: 'frame k shows rig dir (8 - k) % 8 (clockwise); each frame keeps its own pivot', lamps: 'drawn unlit; the game lights each lamp at its light point (piece metres; pixels per frame from the cell top-left)',
+    frameOrder: 'frame k shows rig dir (8 - k) % 8 (clockwise); each frame keeps its own pivot', lamps: 'drawn unlit; the game lights each lamp at its light point (piece metres; pixels per frame from the cell top-left), with its kind and a suggested colour',
     pieces: pieces.map((q) => ({ key: q.key, id: q.id, sheet: q.sheet, light: q.light, cell: q.cell, pivots: q.pivots, size: { w: q.w, d: q.d, h: q.h }, mount: q.mount, wall: q.wall, hangZ: q.hangZ, anchor: q.anchorKind })) };
   put(`${SPR}/Tavern.json`, JSON.stringify(manifest, null, 2) + '\n');
   put(`${SPR}/Tavern.json.meta`, U.textMeta(U.guidFor(ROOT, `${SPR}/Tavern.json`)));
