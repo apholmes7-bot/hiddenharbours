@@ -104,7 +104,9 @@ and the floors the player stands on are its `decks`.
   1 and 2 and its second for 3 and 4.
 - **The street lamp** is a creosoted pole with a cobra head on an arm reaching out over the road: to the south, the show face,
   so a row turns it to its road. The village's lamps stand on the road's north side at facing 4. The fork's stand either side
-  of Route 91 at facings 6 and 2. The light is in the sidecar, not painted lit.
+  of Route 91 at facings 6 and 2. The light is in the sidecar, not painted lit. It is an older fitting, so its light is
+  high-pressure sodium, orange (`lampKind`, `colour` `#ff9a3c`, from `cmb-marina-kit/lib/lampKinds.cjs`, after the owner's rulings of
+  2026-12-05). The houses' and garages' door lamps are porch lights, incandescent, warm (`#ffc774`).
 - **The fork's board** is two green boards, one over the other, on two posts, drawn blank and unlit. Each board's four corners are in
   the sidecar, waiting for the place names (the key-scene plan's §6, signs waiting for a name).
 - **The farm gate** is a five-bar gate on two posts, shut across the lane or swung back to the north. Its row (open) points at

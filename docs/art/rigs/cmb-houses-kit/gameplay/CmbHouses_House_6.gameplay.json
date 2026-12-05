@@ -193,6 +193,7 @@
      104.2,
      204.757
     ],
+    "lampKind": "incandescent",
     "colour": "#ffc774",
     "intensity": 0.5,
     "reachM": 4.2,

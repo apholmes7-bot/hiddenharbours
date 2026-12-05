@@ -27,7 +27,7 @@
   'use strict';
   const NS = root.NmcStores, MP = root.CmbMarinaPieces, RP = root.CmbResortPieces, CH = root.NmcCreekHouses, SE = root.NmcShoreEstates, SP = root.NmcShorePieces, MS = root.NmcMainStreet;
   if (!NS || !MP || !RP || !CH || !SE || !SP || !MS) throw new Error('cmbHousesPieces.js: load nmcStores.js, shoreLaneLib.js, the Cumberland kits, nmcCreekHouses.js, nmcShoreEstates.js, nmcShorePieces.js and nmcMainStreet.js first');
-  const { TEX, F, box, stick, cyl, fbox, lamp } = NS.lib, { board } = MP.lib, { roofC } = RP.lib;
+  const { TEX, F, box, stick, cyl, fbox, lamp } = NS.lib, { board, kindLast } = MP.lib, { roofC } = RP.lib;
   const B = NS.B, K = NS.KINDS, r2 = (v) => Math.round(v * 100) / 100;
   Object.assign(NS.RAMP, {
     asphalt: ['#2c2e30', '#36393b', '#414447', '#4c5053', '#585c5f', '#65696c'],
@@ -170,12 +170,13 @@
 
   // ---- the street lamp, the fork's board, the farm gate ------------------------------------------------------------------------------
   /* a street lamp: a creosoted pole, an arm reaching out over the road in front of it (south, the show face: a row stands the lamp at the
-     road's side and turns it to the road), a cobra head with its lens under it; the light in the sidecar, not painted lit */
+     road's side and turns it to the road), a cobra head with its lens under it; the light in the sidecar, not painted lit. It is an older
+     village street lamp, so its kind is high-pressure sodium, orange (the owner's ruling of 2026-12-05, round 6) */
   B.cmbStreetLamp = function (C) { const h = 7.4, za = 6.7, reach = 1.7;
     cyl(C, 0, 0, 0.14, 0, h, 8, 'pole', { tag: 'lamp.pole' });
     stick(C, [0, -0.14, za], [0, -reach, za + 0.32], 0.06, 'cobra', { tag: 'lamp.arm' }); stick(C, [0, -0.14, za - 0.45], [0, -0.7, za + 0.08], 0.04, 'cobra', { tag: 'lamp.arm' });
     box(C, -0.2, 0.2, -reach - 0.62, -reach + 0.02, za + 0.2, za + 0.4, 'cobra', { tag: 'lamp.head' }); box(C, -0.15, 0.15, -reach - 0.56, -reach - 0.12, za + 0.14, za + 0.2, 'cream', { tag: 'lamp.lens' });
-    lamp(C, 0, -reach - 0.34, za + 0.14, '#ffd59a', 1.0, 9.5); C.light = [0, r2(-reach - 0.34), r2(za + 0.14)]; C.dims = { w: 0.4, d: 2.4, h: r2(h) }; };
+    lamp(C, 0, -reach - 0.34, za + 0.14, '#ffd59a', 1.0, 9.5); kindLast(C, 'high-pressure sodium'); C.light = [0, r2(-reach - 0.34), r2(za + 0.14)]; C.dims = { w: 0.4, d: 2.4, h: r2(h) }; };
 
   /* the direction board at the fork: two posts and two green boards, one over the other, blank until the place names are given; their
      corners in the sidecar */

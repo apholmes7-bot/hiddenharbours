@@ -110,6 +110,11 @@ row(hedges.length === 2 && hedgeOk, 'hedgerows', hedges.map(r => r.id.replace('p
 // 9. lamps, the board, the gate: lights in the sidecars, never painted; the fork's boards blank, their corners; the gate shut and open
 const lamps = done.filter(q => q.sp.kind === 'cmbStreetLamp');
 row(lamps.every(q => side(q.sp.name).light.lights.length === 1 && side(q.sp.name).light.lights[0].castsShadows && !q.f.night), 'lamps', lamps.length + ' street lamp pictures (facings ' + lamps.map(q => q.sp.dir).join(', ') + '), each its cobra head’s light in the sidecar, not painted lit');
+// lamp kinds (the owner's rulings of 2026-12-05, rounds 5 and 6): the village's street lamps are older fittings, high-pressure sodium,
+// orange; the houses' and garages' door lamps are porch lights, incandescent, warm; each light carries its kind's colour
+{ const LKc = require('../../cmb-marina-kit/lib/lampKinds.cjs'), all = done.flatMap(q => side(q.sp.name).light.lights.map(l => [q.sp, l]));
+  const want = (sp) => sp.kind === 'cmbStreetLamp' ? 'high-pressure sodium' : 'incandescent', bad = all.filter(([sp, l]) => l.lampKind !== want(sp) || l.colour !== LKc.KINDS[want(sp)]);
+  row(all.length > 0 && !bad.length, 'lamp-kinds', all.length + ' lamps: ' + all.filter(([sp]) => sp.kind === 'cmbStreetLamp').length + ' street lamps high-pressure sodium (' + LKc.KINDS['high-pressure sodium'] + '), the rest door lamps on the houses and garages, incandescent (' + LKc.KINDS.incandescent + ')' + (bad.length ? '; wrong: ' + [...new Set(bad.map(([sp]) => sp.name))].join(', ') : '')); }
 const fork = side('CmbHouses_ForkSign');
 row(fork.boards.length === 2 && fork.boards.every(b => b.words === null && /owner to confirm/.test(b.waitingFor) && b.cornersPx.length === 4 && b.seen), 'fork-boards', 'the fork’s two boards blank, waiting for ' + (fork.boards[0] || {}).waitingFor + ', their four corners each recorded');
 const gate = today.rows.find(r => r.id === 'prop.cmb_south_farm_gate');

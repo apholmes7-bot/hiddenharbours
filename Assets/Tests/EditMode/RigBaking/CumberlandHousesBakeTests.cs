@@ -152,6 +152,9 @@ namespace HiddenHarbours.Tests.RigBaking
                 foreach (string key in new[] { "\"foot\"", "\"colliders\"", "\"decks\"", "\"sort\"", "\"walk\"", "\"layer\"", "\"sprite\"" })
                     Assert.That(text, Does.Contain(key), s.Sprite + " sidecar lacks " + key);
                 Assert.That(Regex.Matches(text, "\"castsShadows\": true").Count, Is.EqualTo(s.Lights), s.Sprite + ": every light casts shadows");
+                // the street lamps are older fittings, high-pressure sodium; the houses' and garages' door lamps are incandescent porch lights
+                string kind = s.Sprite.Contains("StreetLamp") ? "\"lampKind\": \"high-pressure sodium\",\\s*\"colour\": \"#ff9a3c\"" : "\"lampKind\": \"incandescent\",\\s*\"colour\": \"#ffc774\"";
+                Assert.That(Regex.Matches(text, kind).Count, Is.EqualTo(s.Lights), s.Sprite + ": every lamp carries its kind and its kind's colour");
             }
         }
 

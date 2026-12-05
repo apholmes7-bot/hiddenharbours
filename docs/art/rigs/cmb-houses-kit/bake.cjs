@@ -24,7 +24,7 @@
    A .meta is written once (fresh GUID) and on a re-bake only its rects and pivots change. The default outDir is
    Assets/_Project/Art/Sprites/Cumberland/Houses; with another outDir no meta, sidecar or pin is written. */
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
-const MB = require('../cmb-marina-kit/bake.cjs'), RB = require('../cmb-resort-kit/bake.cjs'), CB = require('../cmb-course-kit/bake.cjs'), H = require('../nmc-shore-kit/lib/host.cjs'), KS = require('../nmc-shore-kit/lib/keyScene.cjs'), META = require('../cmb-marina-kit/lib/meta.cjs'), DS = require('../cmb-marina-kit/lib/despeckle.cjs');
+const LK = require('../cmb-marina-kit/lib/lampKinds.cjs'), MB = require('../cmb-marina-kit/bake.cjs'), RB = require('../cmb-resort-kit/bake.cjs'), CB = require('../cmb-course-kit/bake.cjs'), H = require('../nmc-shore-kit/lib/host.cjs'), KS = require('../nmc-shore-kit/lib/keyScene.cjs'), META = require('../cmb-marina-kit/lib/meta.cjs'), DS = require('../cmb-marina-kit/lib/despeckle.cjs');
 const KIT = __dirname, RIGS = path.resolve(KIT, '..'), ROOT = path.resolve(RIGS, '../../..');
 const ART = 'Assets/_Project/Art/Sprites/Cumberland/Houses', DATA = 'Assets/_Project/Data/KeyScenes/';
 const SCENES = ['village', 'route_91', 'fork', 'marina_ashore'].map(s => ({ id: 'keyscene.cmb_' + s, file: DATA + 'KeyScene_cmb_' + s + '.asset' }));
@@ -185,7 +185,7 @@ function sidecar(ctx, sp, pic) {
   const { d, f } = pic, first = sp.first, cols = colliders(ctx, sp), dk = decks(ctx, sp), bb = RB.boundsOf(d.model), K = ctx.NmcStores.KINDS[sp.kind], HP = ctx.CmbHousesPieces;
   const bodyCols = sp.kind === 'cmbHouse' ? cols.filter(c => /body/.test(c.what)) : cols, solid = bodyCols.flatMap(c => c.pts.map(p => p[1])), south = solid.length ? Math.min(...solid) : K.foot[2];
   const toPx = (e, n, z) => MB.toPx(f, sp.dir, e, n, z);
-  const lights = d.lamps.map(l => ({ at: [r3(-l.p[0]), r3(-l.p[1]), r3(l.p[2])], px: toPx(-l.p[0], -l.p[1], l.p[2]), colour: l.c, intensity: r3(l.I), reachM: r3(l.r), when: 'night', castsShadows: true }));
+  const lights = d.lamps.map(l => ({ at: [r3(-l.p[0]), r3(-l.p[1]), r3(l.p[2])], px: toPx(-l.p[0], -l.p[1], l.p[2]), ...LK.kindOf(l, 'incandescent'), intensity: r3(l.I), reachM: r3(l.r), when: 'night', castsShadows: true }));
   const stations = d.st.map(s => ({ id: s.id, verb: s.verb, at: (s.at || []).map(r3), stand: (s.stand || []).map(r3), px: s.at ? toPx(s.at[0], s.at[1], s.at[2]) : null }));
   const seen = (face) => (face === 'N' ? -1 : 1) * Math.cos(sp.dir * Math.PI / 4) < 0;
   const boards = pic.boards.map(b => ({ id: b.id, face: b.face || 'S', seen: seen(b.face || 'S'), words: b.words === undefined ? null : b.words, waitingFor: b.waiting === undefined ? null : b.waiting,

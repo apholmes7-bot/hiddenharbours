@@ -109,7 +109,8 @@
      7,
      13.367
     ],
-    "colour": "#ffd59a",
+    "lampKind": "high-pressure sodium",
+    "colour": "#ff9a3c",
     "intensity": 1,
     "reachM": 9.5,
     "when": "night",
