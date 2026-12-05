@@ -1,0 +1,13 @@
+id	scene	sprite
+prop.rpt_wreck_plate_1	keyscene.rpt_beached_trawler	RptShore_rustedPlate_1
+prop.rpt_wreck_plate_2	keyscene.rpt_beached_trawler	RptShore_rustedPlate_2
+prop.rpt_wreck_cable	keyscene.rpt_beached_trawler	RptShore_wireCable
+prop.rpt_wreck_lifebuoy	keyscene.rpt_beached_trawler	RptShore_lifebuoy
+wreck.rpt_stern_trawler	keyscene.rpt_beached_trawler	-
+prop.rpt_wreck_rope	keyscene.rpt_beached_trawler	-
+prop.rpt_wreck_float	keyscene.rpt_beached_trawler	-
+prop.rpt_wreck_driftwood	keyscene.rpt_beached_trawler	-
+rock.rpt_wreck_rock_1	keyscene.rpt_beached_trawler	-
+rock.rpt_wreck_rock_2	keyscene.rpt_beached_trawler	-
+rock.rpt_wreck_rock_3	keyscene.rpt_beached_trawler	-
+gull.rpt_wreck_gull	keyscene.rpt_beached_trawler	-

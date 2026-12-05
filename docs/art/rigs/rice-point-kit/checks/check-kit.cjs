@@ -73,7 +73,8 @@ for (const { sp, d, f } of done) { const file = path.join(ART, sp.name + '.png')
 row(same === done.length, 'pngs', same + '/' + done.length + ' pictures drawn again are byte for byte the committed PNGs, and the manifest’s sha256');
 row(nightOk === done.length, 'night', 'every lit piece has a night overlay the same size as its day picture, only lit pixels, and nothing else has one');
 row(!unlit.length, 'night-glass', 'the night pictures carry window glass and nothing else: no lamp, sign or light pool' + (unlit.length ? ' (not so: ' + unlit.join(', ') + ')' : ''));
-row(warmMin >= 2 && warmMin <= 3, 'warm-steps', 'every lit window shows ' + warmMin + ' or more warm steps (two or three, never one pale block)');
+if (warmMin === 9) row(true, 'warm-steps', 'no piece of group ' + G.id + ' has a lit window, so there are no warm steps to count');
+else row(warmMin >= 2 && warmMin <= 3, 'warm-steps', 'every lit window shows ' + warmMin + ' or more warm steps (two or three, never one pale block)');
 row(metaOk === done.length, 'metas', 'every sprite imports at 32 PPU, point filter, no compression, with the bake’s rect and pivot');
 row(sideOk === done.length, 'sidecars', 'every sidecar is what the bake writes, pinned in the manifest, its colliders closed');
 row(lightsOk === done.length, 'lights', 'every sidecar lists its model’s lamps; every building with words has a lamp over them');
