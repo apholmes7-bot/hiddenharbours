@@ -229,3 +229,21 @@ These names are now settled. Draw them on the signs that were left blank for the
 - 1701: the gully sign's words are still not decided; leave it blank.
 - Rice Point (1697 to 1708): no names change. If the round 3 answer about the wharf house (today's picture boarded up, the lived-in picture kept as the later-stage picture) is not drawn yet, draw it, then stop.
 - Cumberland: all five groups are received. After the three signs, stop.
+
+
+# Round 5 (12-05): lit signs glow in the game, and night light gets more colour
+
+New ruling, replacing part of the earlier night-picture rule: **signs that are lit (neon, backlit boards, OPEN signs) glow in the game at night, in their own colours.** Night lighting is also getting a wider palette. Lamps and light pools are still NOT painted into the art: the game casts the light. What the art supplies is the glowing thing itself and the data.
+
+## For every kit that has a lit sign or a lamp
+1. **Sign glow picture.** For each lit sign, bake a separate glow sprite beside the day sprite: same size, rect and pivot, transparent everywhere except the glowing tubes, letters and frame, in their full bright colours (the fuel stop preview's red frame, cyan COFFEE ICE BAIT, red and blue OPEN 24/7 are exactly right). No halo, no soft falloff, no light on the wall around it: flat colour only; the game adds the bloom and the cast light.
+2. **Sign data in the sidecar.** Per lit sign: an id, the glow sprite's name, its dominant colour(s) as hex, a suggested cast-light colour, radius in metres and strength, and whether it is always on, on at night, or follows opening hours.
+3. **Lit sign lettering.** Lit signs may use the large letters of your preview. "One art pixel per letter pixel" means letters are drawn at native pixel size with whole-pixel strokes, never an enlarged small font; it does not mean the words must be tiny. Painted (unlit) boards stay as they are.
+4. **Lamp colour by type**, in the sidecar entry you already write for each lamp: sodium street lamp (orange), mercury or fluorescent work light (cool blue-white or green-white), incandescent porch or shop lamp (warm), neon (its own colour), navigation or marker light (red, green or white). Give a hex colour; do not paint the light.
+5. Window night glass is unchanged: warm, two or three flat steps.
+
+## 1701 fuel stop
+Yes to the neon. Bring back the lit sign version as glow sprites per the rule above: the COFFEE ICE BAIT board, OPEN 24/7, and CREEK SERVICE on the store sign and canopy fascia (the name on all three boards is fine). Canopy under-lights are lamps (cool white), recorded as data. Then stop.
+
+## Everyone else
+If your kit has a lit sign (the tavern, The Tide Table, shop fronts, the marina and inn at Cumberland, the dealer, the gym) add its glow sprite and data. If it has only lamps, add the lamp type and colour to the data. If it has neither, nothing to do. Update your Status section, then stop.
