@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: keyscene.rpt_beached_trawler
   DisplayName: the beached trawler
   RegionId: region.rice_point
-  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 28751 bytes, sha256 0e5feb297c3297a7f21370e8f6a17c74638841d660235f551080b99bc096a247, scene keyscene.rpt_beached_trawler
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 29146 bytes, sha256 d31b7927b69b2393896afa2bc867eb301cc358bc8544f60fb08b303c982d790d, scene keyscene.rpt_beached_trawler
   Placed: 0
   Pieces:
   - Id: wreck.rpt_stern_trawler

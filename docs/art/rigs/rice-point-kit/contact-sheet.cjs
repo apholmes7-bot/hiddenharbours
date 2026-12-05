@@ -1,6 +1,6 @@
 'use strict';
-/* contact-sheet.cjs: review sheets for Rice Point's group A pieces, so the look can be judged without Unity.
-     node docs/art/rigs/rice-point-kit/contact-sheet.cjs [outDir]          (default: review/ beside this script)
+/* contact-sheet.cjs: review sheets for one Rice Point group's pieces (group A unless --group names another), so the look can be judged without Unity.
+     node docs/art/rigs/rice-point-kit/contact-sheet.cjs [--group A..E] [outDir]   (default: the group's review folder; group A's names below)
    Node 18+, built-ins only. Draws from the same code path as bake.cjs (nothing is read back from the baked PNGs), and puts an
    existing Nine Mile Creek building (NmcShore_saltbox, read from its committed PNG and night overlay) beside the pieces:
      rpt_harbour_1x.png          every piece at 1x, four bands: day on mid-green, day on mid-grey, night on mid-green, night on
@@ -11,7 +11,7 @@
      rpt_harbour_layout_day.png / _night.png  every group A row at its record place, sorted south-last, on mid-grey: the
                                  wharf and the harbour works as they will sit (the other kits' rows are not drawn) */
 const fs = require('fs'), path = require('path'), H = require('./lib/host.cjs'), BK = require('./bake.cjs');
-const OUT = path.resolve(process.argv[2] || path.join(H.KIT, 'review')), SE = Math.sin(40 * Math.PI / 180), CE = Math.cos(40 * Math.PI / 180), PPU = BK.PPU;
+const ARGS = require('./lib/groups.cjs').fromArgs(process.argv), G = BK.use(ARGS.G.id), OUT = path.resolve(ARGS.rest[0] || path.join(H.KIT, G.review)), SE = Math.sin(40 * Math.PI / 180), CE = Math.cos(40 * Math.PI / 180), PPU = BK.PPU;
 const GREEN = [104, 128, 84], GREY = [128, 128, 128], NIGHT = [0.3, 0.36, 0.5], INK = [24, 26, 30], PAPER = [236, 236, 228];
 const NMC = 'Assets/_Project/Art/Sprites/NineMileCreek/Shore/NmcShore_saltbox';
 
@@ -32,7 +32,7 @@ function paint(cv, q, x, y, night, k, win) { blit(cv, q.w, q.h, q.day, x, y, nig
 /* where the Nine Mile Creek house's 4x crop looks: its lamps, else its door, from its own sidecar */
 function nmcLamps() { const s = JSON.parse(fs.readFileSync(path.join(H.RIGS, 'nmc-shore-kit/gameplay/NmcShore_saltbox.gameplay.json'), 'utf8')), l = s.light.lights.map(q => q.px);
   return l.length ? l : s.residence && s.residence.door ? [s.residence.door.px] : []; }
-function run() { fs.mkdirSync(OUT, { recursive: true }); const ctx = H.load(), P = BK.plan(), FONT = ctx.NmcStores.FONT, done = BK.drawAll(ctx, P);
+function run() { fs.mkdirSync(OUT, { recursive: true }); const ctx = H.load(G), P = BK.plan(), FONT = ctx.NmcStores.FONT, done = BK.drawAll(ctx, P);
   const rd = (f) => H.unpng(fs.readFileSync(path.join(H.ROOT, f))), nd = rd(NMC + '.png'), nn = rd(NMC + '_night.png');
   const nmc = { name: 'NmcShore_saltbox (existing, Nine Mile Creek)', short: 'nmc_saltbox', w: nd.w, h: nd.h, day: nd.rgba, night: nn.rgba, lamps: nmcLamps() };
   // a run's tiles: the sheets show each run's first tile, and of the approach's south side (every tile its own depth) the deepest
@@ -44,7 +44,7 @@ function run() { fs.mkdirSync(OUT, { recursive: true }); const ctx = H.load(), P
   const pad = 14, top = 22, tallest = Math.max(...all.map(q => q.h)), band = top + tallest + 20, W = all.reduce((s, q) => s + Math.max(q.w, 60) + pad, pad), cv1 = canvas(W, band * 4, GREY);
   WAYS.forEach(([label, bg, night], b) => { const y0 = b * band; rect(cv1, 0, y0, W, y0 + band, night ? bg.map((v, i) => v * NIGHT[i]) : bg); text(cv1, FONT, label + ' (1x)', 8, y0 + 6, INK, PAPER); let x = pad;
     for (const q of all) { paint(cv1, q, x, y0 + top + tallest - q.h, night, 1); if (b === 0 || b === 2) text(cv1, FONT, q.short, x, y0 + top + tallest + 6, INK, PAPER); x += Math.max(q.w, 60) + pad; } });
-  save('rpt_harbour_1x.png', cv1);
+  save(G.sheet + '_1x.png', cv1);
   // ---- 4x: each piece four ways --------------------------------------------------------------------------------------------------------------
   for (const q of all) { let win = [0, 0, q.w, q.h];
     if ((q.building || q === nmc) && q.lamps.length) { const xs = q.lamps.map(p => p[0]), ys = q.lamps.map(p => p[1]), cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = Math.min(...ys) + 40, cw = Math.min(q.w, 230), ch = Math.min(q.h, 150);
@@ -52,7 +52,7 @@ function run() { fs.mkdirSync(OUT, { recursive: true }); const ctx = H.load(), P
     const k = 4, cw = win[2] * k, ch = win[3] * k, g = 10, lab = 16, cv = canvas(cw * 2 + g * 3, (ch + lab) * 2 + g * 3 + 14, PAPER);
     text(cv, FONT, q.name + (win[2] < q.w || win[3] < q.h ? '  (4x: the part with the word board, x ' + win[0] + '..' + (win[0] + win[2]) + ' y ' + win[1] + '..' + (win[1] + win[3]) + ')' : '  (4x, whole)'), g, 6, INK);
     WAYS.forEach(([label, bg, night], i) => { const X = g + (i % 2) * (cw + g), Y = 20 + g + (i >> 1) * (ch + lab + g); rect(cv, X, Y, X + cw, Y + ch, night ? bg.map((v, j) => v * NIGHT[j]) : bg); paint(cv, q, X, Y, night, k, win); text(cv, FONT, label, X, Y + ch + 4, INK); });
-    save('rpt_harbour_4x_' + q.short + '.png', cv); }
+    save(G.sheet + '_4x_' + q.short + '.png', cv); }
   // ---- the layout: every group A row (each tile of a run) at its record place: the deck, then the faces, then the rest by sort line ------------
   const bySp = new Map(done.map(q => [q.sp, q])), PL = BK.placements(P), sides = new Map(done.map(q => [q.sp, BK.sidecar(ctx, q.sp, q.d, q.f, P)])), RANK = { deck: 0, face: 1 };
   let e0 = 1e9, e1 = -1e9, v0 = 1e9, v1 = -1e9; const zb = Math.min(...PL.map(r => r.z));
@@ -62,8 +62,8 @@ function run() { fs.mkdirSync(OUT, { recursive: true }); const ctx = H.load(), P
   put.sort((a, b) => a.rank - b.rank || b.sort - a.sort); const m = 24, SW = Math.ceil(e1 - e0) + 2 * m, SH = Math.ceil(v1 - v0) + 2 * m, ox = m - e0, oy = m - v0;
   for (const night of [false, true]) { const cv = canvas(SW, SH, night ? GREY.map((v, i) => v * NIGHT[i]) : GREY);
     for (const p of put) paint(cv, p.q.f, Math.round(p.sx + ox) - p.q.f.px, Math.round(p.sy + oy) - p.q.f.py, night, 1);
-    text(cv, FONT, 'keyscene.rpt_wharf + keyscene.rpt_harbour_works, group A rows only (every tile of the deck, faces and fenders), at their record places (' + (night ? 'night' : 'day') + ', 1x, flat mid-grey ground, no water)', 8, 8, INK, PAPER);
-    save('rpt_harbour_layout_' + (night ? 'night' : 'day') + '.png', cv); }
+    text(cv, FONT, G.layout.join(' + ') + ', group ' + G.id + ' rows only' + (G.id === 'A' ? ' (every tile of the deck, faces and fenders)' : '') + ', at their record places (' + (night ? 'night' : 'day') + ', 1x, flat mid-grey ground' + (G.id === 'A' ? ', no water' : '') + ')', 8, 8, INK, PAPER);
+    save(G.sheet + '_layout_' + (night ? 'night' : 'day') + '.png', cv); }
 }
 if (require.main === module) run();
 module.exports = { run };

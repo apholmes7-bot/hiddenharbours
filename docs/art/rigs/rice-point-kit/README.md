@@ -1,4 +1,11 @@
-# The Rice Point kit: group A, the wharf and the harbour works, baked
+# The Rice Point kit: the wharf, the harbour works and the landing, baked
+
+One kit for Rice Point's five art groups, one library and one draft pull request each (`lib/groups.cjs`):
+A the wharf and the harbour works (`RptHarbour`), B the fish landing (`RptLanding`), and C to E as they
+land. Every group after A draws on group A's parts (roof, window, door, walls, word board). The bake,
+the check and the sheets take `--group B` (default A); each group has its own sprite folder under
+`Assets/_Project/Art/Sprites/RicePoint/`, its own manifest, pins (`pins/<group>/`) and review sheets
+(`review/<group>/`). Group A's paths are the ones it was first baked to.
 
 The pictures for the Rice Point key-scene rows drawn by this kit's first library, `RptHarbour`
 (group A in `docs/design/rpt-key-scenes/`): the bollards and wire reels, the gear store, the ice
@@ -28,9 +35,9 @@ of the same scenes that other kits draw).
 
 ## Bake, check, sheets
 
-    node docs/art/rigs/rice-point-kit/bake.cjs
-    node docs/art/rigs/rice-point-kit/checks/check-kit.cjs
-    node docs/art/rigs/rice-point-kit/contact-sheet.cjs
+    node docs/art/rigs/rice-point-kit/bake.cjs [--group A..E]
+    node docs/art/rigs/rice-point-kit/checks/check-kit.cjs [--group A..E]
+    node docs/art/rigs/rice-point-kit/contact-sheet.cjs [--group A..E]
 
 A second bake over an unchanged tree changes no byte and keeps every `.meta` GUID. If a record, a kit
 script or a shared rig library changes, bake again; the check names what moved.
@@ -104,6 +111,31 @@ hidden behind the deck, so they are not drawn.
 | RptHarbour_cribFace_end | crib.rpt_end | 5 | 2.4 | 6 | 74 x 173 | 38, 13 | face | 11.6 |
 | RptHarbour_cribFace_approachSide_1 to _17 | crib.rpt_approach_side | 1 each | 2.235 | 1.0 to 5.9 | 70 x 49 to 70 x 169 | 36, 13 | face | 11.2 |
 | RptHarbour_fender_face | fender.rpt_face | 8 | - | 6.2 | 17 x 163 | 0, 8 | face | - |
+
+## Group B: the fish landing
+
+The truck dock and the time clock booth (`rptLanding.js`), in `Assets/_Project/Art/Sprites/RicePoint/Landing/`.
+The trucks are not drawn: the owner's ruling of 12-05 reuses the existing ones. The dually is the
+game's own runtime vehicle (`vehicle.dually_3500`); no landing-sized forklift exists (the shipyard
+rig's is a boat-hauling machine with no sprite, and a forklift rig is proposed for M3), so both
+vehicle rows are references.
+
+| sprite | rows | size m (e x n x high) | sprite px | pivot px | foot | sort | night |
+|---|---|---|---|---|---|---|---|
+| RptLanding_truckDock | structure.rpt_truck_dock | 6.9 x 5.15 x 1.35 | 223 x 141 | 126, 86 | foot [-3, 3, -2.5, 2.5]; anchor `load` at (0, 2.5, 1.2); station `truckDock.steps` | south edge -2.5 m | none |
+| RptLanding_timeClockShed | structure.rpt_time_clock | 1.8 x 1.5 x 2.6 | 72 x 97 | 36, 73 | foot [-0.9, 0.9, -0.75, 0.75] | south edge -0.75 m | glass |
+
+- **The dock** is a 6 x 5 m timber platform at truck-bed height (1.2 m), square to the grid. The truck
+  backs to its north edge, where a rubbing strip runs along the top and two rubber bumpers hang on the
+  face (the face looks away from the camera; the strip shows from above). Creosoted posts stand proud
+  of the boards on its south front; two steps go up at its west end. Its deck uses group A's plank
+  texture.
+- **The landing was re-laid** for it. Laid in the wharf's frame, the dock fitted the yard's corner;
+  square, at 6 x 7 m, it hung off the yard or into the turning circle or the harbour office wherever it
+  stood. At 6 x 5 m it moved 2.7 m and stands 1.4 m off the office; the dually backs to its north edge
+  facing north, 2.3 m clear of the turning circle; the booth moved 0.6 m to stand beside the truck,
+  and the forklift, the pallets and the totes moved off the dock.
+- **The booth** has no word board: its words were not among the five the owner ruled on.
 
 ## Look rules the bake holds
 

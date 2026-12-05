@@ -1,6 +1,8 @@
 'use strict';
-/* bake.cjs: the gameplay sprites of Rice Point's wharf and harbour works (group A), from the key scene records.
-     node docs/art/rigs/rice-point-kit/bake.cjs [outDir]
+/* bake.cjs: the gameplay sprites of Rice Point's art groups, from the key scene records: group A (the wharf and the harbour
+   works) unless --group names another (B the fish landing, C the shore by the wreck, D the road in and its houses, E the point;
+   lib/groups.cjs gives each group's library, folders and manifest; what follows says group A's names).
+     node docs/art/rigs/rice-point-kit/bake.cjs [--group A..E] [outDir]
    Node 18+, built-ins only. No Unity, no browser. Reads the seven Rice Point KeySceneDef records, takes every row whose kit is
    this kit's library (RptHarbour), draws it at the record's own options through the Nine Mile Creek rasteriser (NmcStores on
    CoastalPass.light, the fixed 40 degree camera, 32 px = 1 m) under the bake sky every Nine Mile Creek sheet uses
@@ -24,7 +26,10 @@
    Assets/_Project/Art/Sprites/RicePoint/Harbour; with another outDir no meta, sidecar or pin is written. */
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const H = require('./lib/host.cjs'), KS = require('../nmc-shore-kit/lib/keyScene.cjs');
-const ART = 'Assets/_Project/Art/Sprites/RicePoint/Harbour', DATA = 'Assets/_Project/Data/KeyScenes', LIB = 'RptHarbour', PREFIX = 'RptHarbour_';
+const GR = require('./lib/groups.cjs'), DATA = 'Assets/_Project/Data/KeyScenes';
+/* the group being baked (lib/groups.cjs): group A unless use() names another; `node bake.cjs --group B` bakes group B */
+let G = GR.GROUPS.A, ART = G.art, LIB = G.lib, PREFIX = G.prefix;
+function use(id) { G = GR.GROUPS[id]; if (!G) throw new Error('no group ' + id); ART = G.art; LIB = G.lib; PREFIX = G.prefix; return G; }
 const SCENES = ['keyscene.rpt_wharf', 'keyscene.rpt_harbour_works', 'keyscene.rpt_fish_landing', 'keyscene.rpt_beached_trawler', 'keyscene.rpt_cove_marsh', 'keyscene.rpt_road_in', 'keyscene.rpt_point_ledges'];
 const recordPath = (id) => DATA + '/KeyScene_' + id.replace('keyscene.', '') + '.asset';
 const BAKE_SKY = { time: 14, cloud: 0.1, wind: 0.3 }, PPU = 32, SE = Math.sin(40 * Math.PI / 180), CE = Math.cos(40 * Math.PI / 180), DIR = 4;
@@ -72,7 +77,7 @@ const placements = (P) => P.rows.flatMap(q => q.tiles ? q.tiles.map(t => ({ row:
 // ---- one picture ---------------------------------------------------------------------------------------------------------------------
 function draw(ctx, sp) {
   const NS = ctx.NmcStores, CPL = ctx.CoastalPass.light, sky = ctx.WeatherSky.at(BAKE_SKY), o = Object.assign(JSON.parse(JSON.stringify(sp.options)), { rot: sp.rot });
-  if (!NS.B[sp.piece] || !ctx.RptHarbour.KINDS[sp.piece]) throw new Error('no builder for ' + sp.piece + ' (' + sp.kit + ')');
+  if (!NS.B[sp.piece] || !ctx[LIB].KINDS[sp.piece]) throw new Error('no builder for ' + sp.piece + ' (' + sp.kit + ')');
   const fr = NS.frame(sp.piece, DIR, o), day = NS.relight(fr, sky, { lit: 0 }), night = NS.relight(fr, CPL.NIGHT_SKY, { need: 1 }), m = fr.mdl, g = fr.gb;
   const N = fr.W * fr.H, lit = new Uint8Array(N);
   for (let i = 0; i < N; i++) if (g.a[i] && NIGHT_LIT.test(m.EM[g.em[i]] || '')) lit[i] = 1;
@@ -145,7 +150,7 @@ function finish(d) {
 /* the wharf frame's turn, counterclockwise degrees: (e, n) in the piece's own frame -> the region grid, as RptHarbour's turn() */
 const turnPt = (deg, e, n) => { const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return [r3(e * c - n * s), r3(e * s + n * c)]; };
 const rectPoly = (deg, e0, e1, n0, n1) => [[e0, n0], [e1, n0], [e1, n1], [e0, n1]].map(([e, n]) => turnPt(deg, e, n));
-function colliders(ctx, sp) { const K = ctx.RptHarbour.KINDS[sp.piece], walk = WALK[sp.piece] || 'solid', P = [];
+function colliders(ctx, sp) { const K = ctx[LIB].KINDS[sp.piece], walk = WALK[sp.piece] || 'solid', P = [];
   if (walk === 'solid') for (const c of K.colliders || (K.foot ? [K.foot] : [])) P.push({ type: 'polygon', blocks: 'walk', pts: Array.isArray(c[0]) ? c.map(([e, n]) => turnPt(sp.rot, e, n)) : rectPoly(sp.rot, ...c) });
   return { walk, colliders: P }; }
 /* the south side of a convex outline, west to east: the chain from its westmost to its eastmost corner through its southmost */
@@ -173,7 +178,7 @@ function eraOf(K, sp, d) { if (!(K.building || K.sign || d.lamps.length)) return
   if (K.era === 'rustic' && d.lamps.some(l => lampKind(l) !== 'incandescent' && !(lampKind(l) === 'high-pressure sodium' && l.onPole))) throw new Error(sp.piece + ' is rustic: warm lamps only'); return K.era; }
 
 function sidecar(ctx, sp, d, f, P) {
-  const K = ctx.RptHarbour.KINDS[sp.piece], col = colliders(ctx, sp), bb = bounds(d.model), pts = col.colliders.flatMap(c => c.pts), chain = southChain(col.colliders.length ? col.colliders[0].pts : []);
+  const K = ctx[LIB].KINDS[sp.piece], col = colliders(ctx, sp), bb = bounds(d.model), pts = col.colliders.flatMap(c => c.pts), chain = southChain(col.colliders.length ? col.colliders[0].pts : []);
   const south = pts.length ? Math.min(...pts.map(p => p[1])) : bb.n[0];
   const lights = d.lamps.map(l => ({ at: [r3(-l.p[0]), r3(-l.p[1]), r3(l.p[2])], px: toPx(f, -l.p[0], -l.p[1], l.p[2]), kind: lampKind(l), colour: l.c, intensity: r3(l.I), reachM: r3(l.r), when: 'night', castsShadows: true }));
   const anchors = {}; for (const [k, a] of Object.entries(K.anchors || {})) { const [e, n] = turnPt(sp.rot, a[0], a[1]); anchors[k] = { at: [e, n, r3(a[2])], px: toPx(f, e, n, a[2]) }; }
@@ -181,8 +186,8 @@ function sidecar(ctx, sp, d, f, P) {
   let mount = sp.first.standsOn || 'ground';
   if (K.mount) { const host = P.rows.find(q => q.sp && q.sp.piece === K.mount.host && q.scene === sp.scenes[0]); mount = { on: 'mount', host: K.mount.host, hostRow: host ? host.row.id : null, anchor: K.mount.anchor, anchorZ: host ? r3(sp.first.z - host.row.z) : null,
     note: 'drawn about its anchor: the pivot is the hinge on the host’s wall; place it at the host row’s ground point plus the host’s anchor' }; }
-  const side = { schema: 'hidden-harbours/rpt-piece@1', generatedBy: 'rice-point-kit/bake.cjs, RptHarbour ' + ctx.RptHarbour.revision, key: sp.name, piece: sp.piece, kit: sp.kit, name: K.label,
-    defType: K.sign ? 'BuildingDef' : 'SetPieceDef', scenes: sp.scenes, ids: sp.ids,
+  const side = { schema: 'hidden-harbours/rpt-piece@1', generatedBy: 'rice-point-kit/bake.cjs, ' + LIB + ' ' + ctx[LIB].revision, key: sp.name, piece: sp.piece, kit: sp.kit, name: K.label,
+    defType: K.sign || K.building ? 'BuildingDef' : 'SetPieceDef', scenes: sp.scenes, ids: sp.ids,
     units: 'metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. ' + (square ? 'The piece stands square to the grid: the camera sees its roof and its south front.' : sp.tile ? 'A tile of a run along the wharf’s face: drawn in the run’s own frame and turned ' + sp.rot + ' degrees counterclockwise onto the face, its pivot the deck edge at the tile’s middle (a deck tile: the deck’s centre line).' : 'The piece is turned ' + sp.rot + ' degrees counterclockwise off the grid.'),
     sprite: { file: sp.name + '.png', w: f.w, h: f.h, pivotPx: [f.px, f.py], pivotUnity: [+(f.px / f.w).toFixed(6), +((f.h - f.py) / f.h).toFixed(6)], ppu: PPU, dir: sp.dir, turnDeg: sp.rot, night: f.night ? sp.name + '_night.png' : null },
     sizeM: K.size ? { e: K.size[0], n: K.size[1], h: K.size[2] } : { e: r3(bb.e[1] - bb.e[0]), n: r3(bb.n[1] - bb.n[0]), h: r3(bb.z[1] - bb.z[0]) },
@@ -195,9 +200,13 @@ function sidecar(ctx, sp, d, f, P) {
     sign: K.sign ? { words: sp.options.sign || K.sign, on: 'its south front, the one the camera sees: a painted board, its letters one art pixel per pixel and no border, under gooseneck lamps that the game lights (light.lights)', record: 'the record’s Words stay empty: there is no Rice Point words table yet, so the words are painted into the picture' } : null,
     options: sp.options,
     light: { emitters: [...new Set(d.EM.filter(Boolean).map(n => n.split(':')[0]))], when: lights.length || f.night ? 'dusk to dawn (the game’s lamp rule)' : 'none', lights },
-    residence: null };
+    residence: K.residence ? residence(K, sp.piece, d, f) : null };
   if (tile) side.tile = tile;
   return side; }
+/* a residence (look rule: every one has a kitchen and a bathroom), as the Nine Mile Creek houses' sidecars give it */
+function residence(K, piece, d, f) { const R = K.residence;
+  return { door: d.door ? { at: [r3(d.door.e), r3(d.door.n), r3(d.door.z)], facing: d.door.facing, px: toPx(f, d.door.e, d.door.n, d.door.z) } : null, glowingWindows: R.windows, household: null,
+    interior: { source: 'the piece’s kit, ' + G.script + ' (KINDS.' + piece + '.residence); no interior is drawn: the exterior sprite only', rooms: R.rooms, kitchen: !!R.kitchen, bathroom: !!R.bathroom }, interiorNote: R.note || null }; }
 /* a tile sprite's own block: its run, how it joins, every place it is laid, and for a face how the game's tidal face meets it */
 function tileBlock(sp, f, P) { const K = sp.options, places = []; let errPx = 0;
   for (const q of P.rows) if (q.tiles) for (const t of q.tiles) if (t.sp === sp) { places.push({ row: q.row.id, tile: t.k, at: t.at, z: t.z, lip: t.lip });
@@ -237,16 +246,16 @@ const folderMeta = (old) => old || ['fileFormatVersion: 2', 'guid: ' + hex(16), 
 /* draws every picture: [{ sp, d (the frame), f (the finished pixels) }] */
 function drawAll(ctx, P, log) { return P.sprites.map(sp => { const d = draw(ctx, sp), f = finish(d); if (log) log(sp, f); return { sp, d, f }; }); }
 
-function bake(outDir, opts) { opts = opts || {}; const real = !!opts.real, ctx = H.load(), P = plan(), t0 = Date.now(), files = {}, sidecars = {}, gdir = path.join(H.KIT, 'gameplay');
-  fs.mkdirSync(outDir, { recursive: true }); if (real) { fs.mkdirSync(gdir, { recursive: true }); fs.mkdirSync(path.join(H.KIT, 'pins'), { recursive: true }); for (const f of fs.readdirSync(gdir)) if (f.startsWith(PREFIX) && f.endsWith('.gameplay.json')) fs.unlinkSync(path.join(gdir, f)); }
+function bake(outDir, opts) { opts = opts || {}; const real = !!opts.real, ctx = H.load(G), P = plan(), PINS = path.join(H.KIT, G.pins), t0 = Date.now(), files = {}, sidecars = {}, gdir = path.join(H.KIT, 'gameplay');
+  fs.mkdirSync(outDir, { recursive: true }); if (real) { fs.mkdirSync(gdir, { recursive: true }); fs.mkdirSync(PINS, { recursive: true }); for (const f of fs.readdirSync(gdir)) if (f.startsWith(PREFIX) && f.endsWith('.gameplay.json')) fs.unlinkSync(path.join(gdir, f)); }
   const put = (name, w, h, rgba, pvx, pvy) => { const file = path.join(outDir, name + '.png'), bytes = H.png(w, h, rgba); fs.writeFileSync(file, bytes); files[name + '.png'] = { w, h, sha256: H.sha(bytes) }; if (real) fs.writeFileSync(file + '.meta', spriteMeta(readOr(file + '.meta'), name, w, h, pvx, pvy)); };
   const done = drawAll(ctx, P, (sp, f) => console.log('BAKED ' + sp.name + ' ' + f.w + 'x' + f.h + ' pivot ' + f.px + ',' + f.py + (f.night ? ' +night (' + f.lit + ' px)' : '') + '  x' + sp.places));
   for (const { sp, d, f } of done) { const pvx = f.px / f.w, pvy = (f.h - f.py) / f.h; put(sp.name, f.w, f.h, f.day, pvx, pvy); if (f.night) put(sp.name + '_night', f.w, f.h, f.night, pvx, pvy);
     const sc = sidecar(ctx, sp, d, f, P), text = JSON.stringify(sc, null, 1) + '\n'; sp.lightCount = sc.light.lights.length; sp.sort = sc.sort; sidecars[sp.name + '.gameplay.json'] = H.sha(Buffer.from(text, 'utf8')); if (real) fs.writeFileSync(path.join(gdir, sp.name + '.gameplay.json'), text); sp.f = f; }
-  const today = { schema: 'hidden-harbours/rpt-harbour-today@1',
-    note: 'Every Rice Point key-scene row drawn by the RptHarbour library (group A: the wharf and the harbour works) as baked: one sprite per distinct picture, each row pointing at its sprite. Written by bake.cjs; do not edit by hand.',
-    kit: { folder: 'docs/art/rigs/rice-point-kit', scripts: H.scriptHashes(), recordReader: { path: 'nmc-shore-kit/lib/keyScene.cjs', sha256Lf: H.sha(H.lf(path.join(H.RIGS, 'nmc-shore-kit/lib/keyScene.cjs'))) },
-      revisions: { NmcStores: ctx.NmcStores.revision, RptHarbour: ctx.RptHarbour.revision } },
+  const today = { schema: G.schema,
+    note: 'Every Rice Point key-scene row drawn by the ' + LIB + ' library (group ' + G.id + ': ' + G.what + ') as baked: one sprite per distinct picture, each row pointing at its sprite. Written by bake.cjs; do not edit by hand.',
+    kit: { folder: 'docs/art/rigs/rice-point-kit', scripts: H.scriptHashes(G), recordReader: { path: 'nmc-shore-kit/lib/keyScene.cjs', sha256Lf: H.sha(H.lf(path.join(H.RIGS, 'nmc-shore-kit/lib/keyScene.cjs'))) },
+      revisions: Object.assign({ NmcStores: ctx.NmcStores.revision, RptHarbour: ctx.RptHarbour.revision }, { [LIB]: ctx[LIB].revision }) },
     bake: { sky: BAKE_SKY, lit: 0, outline: false, edgeStep: EDGE_STEP, ppu: PPU, dir: DIR, facings: 1, turnDeg: [...new Set(P.sprites.map(sp => sp.rot))], importSizeCap: 4096,
       night: 'window glass only, in two or three warm steps; lamps, sign lighting and light pools are left to the game, which lights each lamp in a sidecar’s light.lights' },
     scenes: P.scenes.filter(s => P.rows.some(q => q.scene === s.id)).map(s => ({ id: s.id, file: s.file, sha256Lf: s.sha256Lf, placed: s.rec.placed, rows: s.rec.rows.length })),
@@ -256,18 +265,18 @@ function bake(outDir, opts) { opts = opts || {}; const real = !!opts.real, ctx =
       run, tiles: tiles.map(t => ({ k: t.k, sprite: t.sp.name, at: t.at, z: t.z, lip: t.lip })), nightLit: false } : { id: row.id, scene, sprite: sp.name, at: row.at, z: row.z, dir: row.dir, turnDeg: sp.rot, standsOn: row.standsOn || 'ground', sortY: row.hasSortY ? row.sortY : null,
       sortPivotYOffsetUnits: row.hasSortY ? r3((row.sortY - row.at[1]) * SE) : sp.sort.pivotYOffsetUnits, nightLit: !!sp.f.night }),
     notBakedHere: P.notBaked, files, sidecars };
-  const tf = path.join(outDir, 'rptHarbour.today.json'); fs.writeFileSync(tf, JSON.stringify(today, null, 1) + '\n');
+  const tf = path.join(outDir, G.manifest); fs.writeFileSync(tf, JSON.stringify(today, null, 1) + '\n');
   // the pins, as plain tables beside this script: what a test reads without a JSON parser
   if (real) { const sh = (n) => (files[n] || {}).sha256 || '-';
-    fs.writeFileSync(path.join(H.KIT, 'pins', 'sprites.tsv'), ['sprite\tpiece\tw\th\tpivotX\tpivotY\tpngSha256\tnightSha256\tsidecarSha256\tlights\trows'].concat(P.sprites.map(sp => [sp.name, sp.piece, sp.f.w, sp.f.h, sp.f.px, sp.f.py, sh(sp.name + '.png'), sh(sp.name + '_night.png'), sidecars[sp.name + '.gameplay.json'], sp.lightCount, sp.ids.length].join('\t'))).join('\n') + '\n');
-    fs.writeFileSync(path.join(H.KIT, 'pins', 'rows.tsv'), ['id\tscene\tsprite'].concat(P.rows.map(({ row, scene, sp, tiles }) => [row.id, scene, tiles ? 'tiles:' + tiles.length : sp.name].join('\t')), P.notBaked.map(r => [r.id, r.scene, '-'].join('\t'))).join('\n') + '\n');
-    fs.writeFileSync(path.join(H.KIT, 'pins', 'tiles.tsv'), ['id\ttile\tsprite\tx\ty\tz'].concat(P.rows.filter(q => q.tiles).flatMap(q => q.tiles.map(t => [q.row.id, t.k, t.sp.name, t.at[0], t.at[1], t.z].join('\t')))).join('\n') + '\n');
-    fs.writeFileSync(path.join(H.KIT, 'pins', 'scripts.tsv'), ['path\tsha256Lf'].concat(H.scriptHashes().map(s => s.path + '\t' + s.sha256Lf), ['nmc-shore-kit/lib/keyScene.cjs\t' + today.kit.recordReader.sha256Lf], P.scenes.map(s => s.file + '\t' + s.sha256Lf)).join('\n') + '\n'); }
+    fs.writeFileSync(path.join(PINS, 'sprites.tsv'), ['sprite\tpiece\tw\th\tpivotX\tpivotY\tpngSha256\tnightSha256\tsidecarSha256\tlights\trows'].concat(P.sprites.map(sp => [sp.name, sp.piece, sp.f.w, sp.f.h, sp.f.px, sp.f.py, sh(sp.name + '.png'), sh(sp.name + '_night.png'), sidecars[sp.name + '.gameplay.json'], sp.lightCount, sp.ids.length].join('\t'))).join('\n') + '\n');
+    fs.writeFileSync(path.join(PINS, 'rows.tsv'), ['id\tscene\tsprite'].concat(P.rows.map(({ row, scene, sp, tiles }) => [row.id, scene, tiles ? 'tiles:' + tiles.length : sp.name].join('\t')), P.notBaked.map(r => [r.id, r.scene, '-'].join('\t'))).join('\n') + '\n');
+    if (P.rows.some(q => q.tiles)) fs.writeFileSync(path.join(PINS, 'tiles.tsv'), ['id\ttile\tsprite\tx\ty\tz'].concat(P.rows.filter(q => q.tiles).flatMap(q => q.tiles.map(t => [q.row.id, t.k, t.sp.name, t.at[0], t.at[1], t.z].join('\t')))).join('\n') + '\n');
+    fs.writeFileSync(path.join(PINS, 'scripts.tsv'), ['path\tsha256Lf'].concat(H.scriptHashes(G).map(s => s.path + '\t' + s.sha256Lf), ['nmc-shore-kit/lib/keyScene.cjs\t' + today.kit.recordReader.sha256Lf], P.scenes.map(s => s.file + '\t' + s.sha256Lf)).join('\n') + '\n'); }
   if (real) { fs.writeFileSync(tf + '.meta', textMeta(readOr(tf + '.meta'))); const parent = path.dirname(outDir); fs.writeFileSync(parent + '.meta', folderMeta(readOr(parent + '.meta'))); fs.writeFileSync(outDir + '.meta', folderMeta(readOr(outDir + '.meta')));
     for (const f of fs.readdirSync(outDir)) if (f.endsWith('.png') && !files[f]) { fs.unlinkSync(path.join(outDir, f)); if (fs.existsSync(path.join(outDir, f + '.meta'))) fs.unlinkSync(path.join(outDir, f + '.meta')); console.log('REMOVED ' + f + ' (no row draws it)'); } }
   console.log('DONE ' + P.sprites.length + ' sprites for ' + P.rows.length + ' rows, ' + placements(P).length + ' places (' + P.notBaked.length + ' rows of the same scenes drawn elsewhere) in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s' + (real ? '' : ' (a scratch out dir: no metas, no sidecars)'));
   return today;
 }
 
-if (require.main === module) { const arg = process.argv[2]; bake(path.resolve(arg || path.join(H.ROOT, ART)), { real: !arg }); }
-module.exports = { ART, DATA, SCENES, BAKE_SKY, PPU, EDGE_STEP, MIN_SHAPE, OLD_KEYLINES, PREFIX, LAYER, plan, placements, draw, finish, drawAll, sidecar, colliders, southChain, turnPt, bake, recordPath, toPx, LAMP_KINDS };
+if (require.main === module) { const a = GR.fromArgs(process.argv), arg = a.rest[0]; use(a.G.id); bake(path.resolve(arg || path.join(H.ROOT, ART)), { real: !arg }); }
+module.exports = { get ART() { return ART; }, get PREFIX() { return PREFIX; }, get G() { return G; }, use, DATA, SCENES, BAKE_SKY, PPU, EDGE_STEP, MIN_SHAPE, OLD_KEYLINES, LAYER, plan, placements, draw, finish, drawAll, sidecar, colliders, southChain, turnPt, bake, recordPath, toPx, LAMP_KINDS };

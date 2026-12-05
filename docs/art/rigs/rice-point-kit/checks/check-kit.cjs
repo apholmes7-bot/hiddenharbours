@@ -1,31 +1,33 @@
 'use strict';
-/* check-kit.cjs: the Rice Point group A kit and its bake. Node 18+, built-ins only (git for the LFS rule).
-     node docs/art/rigs/rice-point-kit/checks/check-kit.cjs
+/* check-kit.cjs: one Rice Point group's kit and its bake (group A unless --group names another). Node 18+, built-ins only (git for the LFS rule).
+     node docs/art/rigs/rice-point-kit/checks/check-kit.cjs [--group A..E]
    Draws every picture again (every tile of the deck, crib face and fender runs too) from the Rice Point key scene records and holds it against what is committed: the PNGs, the night
    overlays, the metas, the sidecars, the manifest and the pin tables; and holds the pictures to the look rules. One PASS or FAIL
    line per check, then one RESULT line. */
 const fs = require('fs'), path = require('path'), cp = require('child_process'), H = require('../lib/host.cjs'), BK = require('../bake.cjs');
 let n = 0, bad = 0; const row = (ok, id, msg) => { n++; if (!ok) bad++; console.log((ok ? 'PASS' : 'FAIL') + '  ' + id + (msg ? '  ' + msg : '')); };
-const ART = path.join(H.ROOT, BK.ART), today = JSON.parse(fs.readFileSync(path.join(ART, 'rptHarbour.today.json'), 'utf8')), ctx = H.load(), P = BK.plan(), done = BK.drawAll(ctx, P);
-const tsv = (f) => fs.readFileSync(path.join(H.KIT, 'pins', f), 'utf8').trim().split('\n').slice(1).map(l => l.split('\t'));
+const G = BK.use(require('../lib/groups.cjs').fromArgs(process.argv).G.id), LIBRX = new RegExp('^' + G.lib + '\\b');
+const ART = path.join(H.ROOT, BK.ART), today = JSON.parse(fs.readFileSync(path.join(ART, G.manifest), 'utf8')), ctx = H.load(G), P = BK.plan(), done = BK.drawAll(ctx, P);
+const tsv = (f) => fs.readFileSync(path.join(H.KIT, G.pins, f), 'utf8').trim().split('\n').slice(1).map(l => l.split('\t'));
+console.log('group ' + G.id + ': ' + G.what + ' (' + G.lib + ')');
 
 // 1. sources: the kit scripts and the records are the ones the bake read
-row(JSON.stringify(today.kit.scripts) === JSON.stringify(H.scriptHashes()), 'scripts', 'the manifest’s script hashes are the files on disk');
+row(JSON.stringify(today.kit.scripts) === JSON.stringify(H.scriptHashes(G)), 'scripts', 'the manifest’s script hashes are the files on disk');
 row(P.scenes.every(s => today.recordsRead.find(t => t.id === s.id && t.sha256Lf === s.sha256Lf)), 'records', 'the manifest’s record hashes are the seven KeySceneDef assets on disk');
 row(today.kit.recordReader.sha256Lf === H.sha(H.lf(path.join(H.RIGS, 'nmc-shore-kit/lib/keyScene.cjs'))), 'record-reader', 'the shared record reader is the one the bake used');
 
 // 2. rows: every RptHarbour row of every record is baked, and nothing else
-const mine = P.scenes.flatMap(s => s.rec.rows.filter(r => /^RptHarbour\b/.test(r.kit)).map(r => r.id)), baked = today.rows.map(r => r.id);
-row(mine.length === 22 && JSON.stringify(mine.slice().sort()) === JSON.stringify(baked.slice().sort()), 'rows', mine.length + ' RptHarbour rows: ' + today.rows.length + ' baked on ' + today.sprites.length + ' sprites (' + BK.placements(P).length + ' places, the runs tiled); ' + today.notBakedHere.length + ' rows of the same scenes drawn elsewhere');
-const mineRows = P.scenes.flatMap(s => s.rec.rows).filter(r => /^RptHarbour\b/.test(r.kit)), runRows = mineRows.filter(r => r.options['rpt.run'] != null), TURNS = [-27.9, 62.1];
-row(mineRows.every(r => r.options['rpt.group'] === 'A') && mineRows.filter(r => r.options['rpt.run'] == null).every(r => r.options['rpt.rotDeg'] == null && r.dir === 4) && P.sprites.every(sp => sp.tile || sp.rot === 0), 'square', 'every group A building and prop stands square to the grid, facing 4 (south, to the camera), unturned');
-row(runRows.length === 6 && runRows.every(r => TURNS.includes(+r.options['rpt.rotDeg'])) && P.sprites.filter(sp => sp.tile).every(sp => TURNS.includes(sp.rot) && ['deck', 'cribFace', 'fender'].includes(sp.piece)), 'runs-on-the-face', runRows.length + ' run rows (the deck, the crib faces, the fender run), each turned onto the wharf’s 28 degree face (rpt.rotDeg -27.9 along u, 62.1 along v), and only those');
-{ const js = (v) => typeof v === 'string' ? JSON.parse(v) : v, man = new Map(today.rows.map(r => [r.id, r])); let ok = true, n = 0, floor = 9;
+const mine = P.scenes.flatMap(s => s.rec.rows.filter(r => LIBRX.test(r.kit)).map(r => r.id)), baked = today.rows.map(r => r.id);
+row(mine.length === G.rows && JSON.stringify(mine.slice().sort()) === JSON.stringify(baked.slice().sort()), 'rows', mine.length + ' ' + G.lib + ' rows: ' + today.rows.length + ' baked on ' + today.sprites.length + ' sprites (' + BK.placements(P).length + ' places, the runs tiled); ' + today.notBakedHere.length + ' rows of the same scenes drawn elsewhere');
+const mineRows = P.scenes.flatMap(s => s.rec.rows).filter(r => LIBRX.test(r.kit)), runRows = mineRows.filter(r => r.options['rpt.run'] != null), TURNS = [-27.9, 62.1];
+row(mineRows.every(r => r.options['rpt.group'] === G.id) && mineRows.filter(r => r.options['rpt.run'] == null).every(r => r.options['rpt.rotDeg'] == null && r.dir === 4) && P.sprites.every(sp => sp.tile || sp.rot === 0), 'square', 'every group ' + G.id + ' building and prop stands square to the grid, facing 4 (south, to the camera), unturned');
+if (G.id === 'A') row(runRows.length === 6 && runRows.every(r => TURNS.includes(+r.options['rpt.rotDeg'])) && P.sprites.filter(sp => sp.tile).every(sp => TURNS.includes(sp.rot) && ['deck', 'cribFace', 'fender'].includes(sp.piece)), 'runs-on-the-face', runRows.length + ' run rows (the deck, the crib faces, the fender run), each turned onto the wharf’s 28 degree face (rpt.rotDeg -27.9 along u, 62.1 along v), and only those');
+if (G.id === 'A') { const js = (v) => typeof v === 'string' ? JSON.parse(v) : v, man = new Map(today.rows.map(r => [r.id, r])); let ok = true, n = 0, floor = 9;
   for (const r of runRows) { const list = js(r.options['rpt.tiles']), run = js(r.options['rpt.run']), m = man.get(r.id); if (!m || !m.tiles || m.tiles.length !== list.length) { ok = false; continue; }
     list.forEach((t, k) => { n++; const q = m.tiles[k]; if (q.at[0] !== t[0] || q.at[1] !== t[1] || q.z !== t[2] || !today.sprites.some(sp => sp.name === q.sprite)) ok = false; for (const b of t.slice(3)) { floor = Math.min(floor, b); if (b > t[2] + Math.abs(run.slope * run.L / 2) + 2e-3) ok = false; } });
     if (run.at !== 'joints' && list.length !== run.tiles) ok = false; }
   const tt = tsv('tiles.tsv'); row(ok && tt.length === n && floor >= -2.6 - 1e-9, 'tiles', n + ' tiles laid as their records list them (place, deck height, sprite; pins/tiles.tsv the same); every face’s bed under its deck and no deeper than ' + floor + ' (0.4 under the spring low)'); }
-row(new Set(baked).size === baked.length && baked.every(id => /^(structure|shed|prop|crib|fender)\.rpt_[a-z0-9_]+$/.test(id)), 'ids', 'every row id is unique and type.snake_case');
+row(new Set(baked).size === baked.length && baked.every(id => /^[a-z]+\.rpt_[a-z0-9_]+$/.test(id)), 'ids', 'every row id is unique and type.snake_case');
 row(JSON.stringify(tsv('rows.tsv').map(r => r[0]).sort()) === JSON.stringify(baked.concat(today.notBakedHere.map(r => r.id)).sort()) && tsv('sprites.tsv').length === today.sprites.length, 'pin-tables', 'pins/rows.tsv and pins/sprites.tsv list the same rows and sprites as the manifest');
 row(P.scenes.every(s => !s.rec.placed) && P.scenes.every(s => !/PlacementIds:\s*\n\s+- /.test(fs.readFileSync(path.join(H.ROOT, s.file), 'utf8'))), 'unplaced', 'every Rice Point record is still Placed: 0, with no row placed');
 row(P.scenes.every(s => /\n    Words: \[\]/.test(fs.readFileSync(path.join(H.ROOT, s.file), 'utf8')) && !/\n    Words:\s*\n\s+- /.test(fs.readFileSync(path.join(H.ROOT, s.file), 'utf8'))), 'words-empty', 'no record carries words: the sign words are painted into the pictures');

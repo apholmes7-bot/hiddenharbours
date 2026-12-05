@@ -155,9 +155,9 @@ NMC shore kit does it.
 | A | cribFace (tiles) | `crib.rpt_face`, `crib.rpt_end`, `crib.rpt_approach_side` | 17, 5 and 17 tiles | cap log over the stacked logs, banded by tide: crib, barnacle, rockweed; down to the bed |
 | A | fender | `fender.rpt_face` | 0.34 x 0.32 x 6.2, 8 of them | a creosoted pile on every second joint of the face, clear of both ladders |
 | A | wireReel | 2 | 1.4 x 1.1 x 1.4 | trawl warp on a timber drum |
-| B | truckDock | `structure.rpt_truck_dock` | 6 x 7 x 1.2 | loading platform at truck-bed height |
-| B | timeClockShed | `structure.rpt_time_clock` | 1.8 x 1.5 x 2.6 | the crew's punch clock |
-| B | dually, forklift | 2 | (rig sizes) | bakes of existing rigs |
+| B | truckDock | `structure.rpt_truck_dock` | 6 x 5 x 1.2 | loading platform at truck-bed height, square; the truck backs to its north edge |
+| B | timeClockShed | `structure.rpt_time_clock` | 1.8 x 1.5 x 2.6 | the crew's punch clock; door and window on its south front |
+| ref | dually, forklift | 2 | - | reused, not drawn (12-05): the dually is the runtime vehicle; no landing-sized forklift exists yet |
 | C | rustedPlate, wireCable, lifebuoy | 4 | see rows | off the wreck |
 | D | strandHouse, coveHouse, brookHouse, marshCottage, wharfHouse | 5 | see rows | each a residence with a kitchen and a bathroom |
 | E | pointHouse | `structure.rpt_point_house` | 10 x 8 x 7.5 | a residence with a kitchen and a bathroom |
@@ -197,7 +197,11 @@ turning circle), and the derrick 5 m south along the face to clear the ice house
 bench, the landing forklift and the platform scale moved with them. For round 2 the two crib rows
 became the deck's run rows (`crib.rpt_head`, `crib.rpt_approach`, now drawn by the Rice Point kit),
 and four run rows were added: `crib.rpt_face`, `crib.rpt_end`, `crib.rpt_approach_side` and
-`fender.rpt_face`. The questions below that the rulings do not answer are still open.
+`fender.rpt_face`. For group B the landing was re-laid square on the yard: the truck dock is 6 x 5 m
+(6 x 7 did not fit square beside the turning circle and the office) and moved 2.7 m; the dually backs
+to its north edge facing north; the booth moved 0.6 m; the forklift, pallets and totes moved off the
+dock; both vehicle rows became references. The questions below that the rulings do not answer are
+still open.
 
 ## 7. Open questions
 
