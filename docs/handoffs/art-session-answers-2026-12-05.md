@@ -400,3 +400,17 @@ Apply only what touches your draft, update your Status, and carry on with any on
 # Round 15 (12-05, night): 1666, the stow clips
 
 Yes: add the eight stow clips that start from `walkCarry` frame 0, as you recommend. They do the same camera-side stow and are the ones the beat plays; `landStow_<F>` stays for a landing with the beat off. Every frame-to-frame move must stay inside rig 10.3's per-frame limit of 0.575 m at all eight facings; report the worst value per facing. Name them so the wiring can pick one per facing, give each clip's length and the frame the fish leaves his hand, render and check the contact sheets, update Status, then stop. Still a draft.
+
+# Round 16 (12-05, night): more onward work, aimed at the island and Nine Mile Creek
+
+Thank you: the Round 11 drafts (1723 to 1727) are in, Rice Point and Cumberland report every key scene drawn, and 1666 has its go-ahead for the eight stow clips. Rice Point and Cumberland: nothing more for now; stay stopped. The work below goes to the sessions named, each in a NEW draft cut from current `main` (now bd4443ca9f). All earlier rules stand (flat stepped tones, no dots, no outlines, one three-quarter view, no painted light, real sizes, 4x crop checked, Status kept current, drafts stay drafts, take your own recommended answer to any question and record it).
+
+- **The character clips session (1662):** three new clips for the player on the shared character rig, all eight facings, each inside the rig's per-frame limit, with contact sheets:
+  1. Carrying one thing in BOTH hands in front of the body (stand, walk start, walk loop, set down, pick up), with a named hand anchor pair so a tray, tote or crate can ride it.
+  2. Picking shellfish off low rock: crouch, reach, pull, hand to the bucket held in the other hand, rise.
+  3. Sitting on a bench: sit down, a seated idle, stand up.
+- **The crates and gear session (1686 / 1724):** loads for a pallet fork, on the standard 48 by 40 inch pallet main's data calls `pallet.gma`: the bare pallet; a pallet of shrink-wrapped grocery cartons; a pallet of propane cylinders in a cage; a pallet of stacked fish totes; each full and half loaded, with real sizes and weights recorded and the two fork pockets left visibly clear.
+- **The light station rooms session (1667):** small things for the island's yards, as source art with an import list: a henhouse with a run and four hens (stand, peck, walk, a few frames each); a fuel shed with a hand pump and cans; a kitchen garden bed, 4 m by 3 m, in four stages (bare, seedlings, grown, ready to pick) for potatoes, carrots and cabbage.
+- **The Nine Mile Creek buildings session:** room art for the three houses that are for sale: for each, a kitchen, a bathroom, a bedroom and a main room, drawn the way main's cottage rooms are (reuse main's furniture where it exists; list what you had to add).
+- **The tavern session:** check your draft against what was decided for The Dory and Lantern: a larger room with a backroom, the keeper's apartment above, and an exterior that matches. Draw whatever of those is not drawn yet; if all are drawn, say so in Status and stop.
+- **Everyone else:** nothing new. Stay stopped.
