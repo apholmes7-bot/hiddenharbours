@@ -1,0 +1,36 @@
+{
+  "note": "The wharf bench (Sprites/Wharf/Decor/bench.png) re-baked from its committed recipe with the substitutions listed in \"clean\"; same rig, facings, crop, cell and pivot, same silhouette. Cell px from the cell TOP-LEFT; Unity wants (pivotX/cellW, (cellH-pivotY)/cellH).",
+  "sourceRecipe": "Assets/_Project/Art/Sprites/Wharf/Decor/bench.recipe.json",
+  "rig": "docs/art/rigs/iso-rig-pack/wharf-decor-iso/wharfDecorRig.js",
+  "rigSha256": "dba6ced6644e879e42cf2a3d6340ae76f90acf2cee0a0962cf4bbb0719a1b05a",
+  "piece": "bench",
+  "opts": {},
+  "clean": [
+    "flat tones: each texel takes the nearer ramp step, never a dither of the two",
+    "no dark line: the far side of a depth step keeps its own tone instead of going two steps darker",
+    "no weathering speckle",
+    "same-colour shapes under 3 texels merged into their neighbours"
+  ],
+  "facingDirs": [
+    0,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+  ],
+  "columns": 8,
+  "rows": 1,
+  "ppu": 32,
+  "cellW": 60,
+  "cellH": 60,
+  "pivotX": 30,
+  "pivotY": 42,
+  "sheetW": 480,
+  "sheetH": 60,
+  "texelsRetoned": 2182,
+  "smallShapeTexelsMerged": 944,
+  "singlePixelTexels": 0
+}

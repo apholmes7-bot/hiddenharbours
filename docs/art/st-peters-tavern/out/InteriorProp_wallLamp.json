@@ -1,0 +1,70 @@
+{
+  "note": "The wall lamp, drawn unlit: the game lights it. light = the flame point in cell px from the cell's TOP-LEFT. Pivot = the floor point under the wall plate; Unity wants (pivotX/cellW, (cellH-pivotY)/cellH) = (0.5, 0).",
+  "sheet": "InteriorProp_wallLamp.png",
+  "ppu": 32,
+  "facings": 8,
+  "cols": 8,
+  "rows": 1,
+  "cellW": 21,
+  "cellH": 53,
+  "pivotX": 10.5,
+  "pivotY": 53,
+  "fontHeightMetres": 1.6,
+  "light": [
+    {
+      "cell": 0,
+      "x": 10.5,
+      "y": 2.0
+    },
+    {
+      "cell": 1,
+      "x": 5.5,
+      "y": 2.0
+    },
+    {
+      "cell": 2,
+      "x": 3.5,
+      "y": 2.0
+    },
+    {
+      "cell": 3,
+      "x": 7.5,
+      "y": 2.0
+    },
+    {
+      "cell": 4,
+      "x": 10.5,
+      "y": 2.0
+    },
+    {
+      "cell": 5,
+      "x": 13.5,
+      "y": 2.0
+    },
+    {
+      "cell": 6,
+      "x": 17.5,
+      "y": 2.0
+    },
+    {
+      "cell": 7,
+      "x": 15.5,
+      "y": 2.0
+    }
+  ],
+  "era": "rustic",
+  "kind": "flame",
+  "type": "brass oil lamp",
+  "colour": "#ff7e00",
+  "glow": {
+    "color": [
+      1,
+      0.4941,
+      0,
+      1
+    ],
+    "rangeMetres": 1.25,
+    "intensity": 1,
+    "note": "colour = the flame (#ff7e00, LightPresets' 1800 K Lantern / HungLantern); range and intensity are the store lamps', a starting point"
+  }
+}
