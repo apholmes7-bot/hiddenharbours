@@ -2,7 +2,7 @@
  "schema": "hidden-harbours/nmc-town-piece@1",
  "key": "mailbox_f520c5",
  "piece": "mailbox",
- "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.0 (the record names NmcCreekHouses, whose props file was not delivered)",
+ "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.1 (12-05: the settled look rules) (the record names NmcCreekHouses, whose props file was not delivered)",
  "scenes": [
   "nmcPlaza"
  ],
@@ -43,6 +43,7 @@
   0,
   0
  ],
+ "dotsFlattened": 45,
  "from": "the model’s dims, turned to the row’s facing",
  "height": 1.4,
  "walk": "solid",

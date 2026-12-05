@@ -2,7 +2,7 @@
  "schema": "hidden-harbours/nmc-town-piece@1",
  "key": "canoe_7e36bc",
  "piece": "canoe",
- "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.0 (the record names NmcCreekHouses, whose props file was not delivered)",
+ "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.1 (12-05: the settled look rules) (the record names NmcCreekHouses, whose props file was not delivered)",
  "scenes": [
   "nmcMainStreet"
  ],
@@ -43,6 +43,7 @@
   0,
   0
  ],
+ "dotsFlattened": 61,
  "from": "the model’s dims, turned to the row’s facing",
  "height": 1,
  "walk": "solid",

@@ -17,6 +17,8 @@
   const NS = root.NmcStores, SL = root.NmcShoreLane, CH = root.NmcCreekHouses;
   if (!NS || !SL || !CH) throw new Error('nmcTownProps.js: load nmcStores.js, lib/shoreLaneLib.js and nmcCreekHouses.js first');
   const { md, hsh, TEX, F, box, plate, flat, stick, cyl, lamp, textTex, textH } = NS.lib, { rail, hcyl, roofQ, at, lbox } = SL.lib, { bench, shrub } = CH.lib;
+  const LR = root.NmcLookRules; // absent only for the review sheet's "before" pictures
+  if (LR) LR.flatTones(); // every kit has added its textures by now: the dotted ones are replaced before any model is built
   const B = NS.B, K = NS.KINDS, PRE = 'tp_';
   const def = (name, label, foot, fn) => { B[PRE + name] = fn; K[PRE + name] = { label, foot }; };
   const WARM = '#ffd9a0';
@@ -44,9 +46,15 @@
       F(C, [[s * 0.8, 0.14, h - 0.205], [s * 1.4, 0.14, h - 0.205], [s * 1.4, -0.14, h - 0.205], [s * 0.8, -0.14, h - 0.205]], 'cream', { tag: 'lot.lens', em: 'glow:cream' }); lamp(C, s * 1.1, 0, h - 0.4, '#ffe9c4', 0.9, 9); }
     C.dims = { w: heads >= 2 ? 2.9 : 1.5, d: 0.6, h, floor: 0 }; });
   /* a chain-link yard fence along e, centred; o.gate [u0, u1] (centred metres) the way in, left open between two taller posts */
-  def('fence', 'The yard’s fence', [-15, 15, -0.1, 0.1], function (C) { const o = C.s.o, L = o.len || 10, h = o.h || 1.8, g = o.gate;
-    rail(C, [-L / 2, 0], [L / 2, 0], 0, { mat: 'fence', h, gaps: g ? [[g[0] + L / 2, g[1] + L / 2]] : [] }); stick(C, [-L / 2, 0, h * 0.55], [g ? g[0] : L / 2, 0, h * 0.55], 0.03, 'fence', { tag: 'fence.mid' });
-    if (g) { stick(C, [g[1], 0, h * 0.55], [L / 2, 0, h * 0.55], 0.03, 'fence', { tag: 'fence.mid' }); for (const u of g) cyl(C, u, 0, 0.07, 0, h + 0.35, 6, 'fence', { tag: 'fence.gatePost', top: 'fence' }); }
+  /* a chain-link run: square posts with a rail along their heads, so the run shows a top and a near side whichever way it faces
+     (seen end on it is the rail's top going away and the first post's face), and the mesh between as two-pixel diagonals */
+  def('fence', 'The yard’s fence', [-15, 15, -0.1, 0.1], function (C) { const o = C.s.o, L = o.len || 10, h = o.h || 1.8, g = o.gate, pt = 0.09, rt = 0.07;
+    const runs = g ? [[-L / 2, g[0]], [g[1], L / 2]] : [[-L / 2, L / 2]];
+    for (const [a, b] of runs) { if (b - a < 0.2) continue; const np = Math.max(1, Math.round((b - a) / 2.5));
+      box(C, a, b, -0.015, 0.015, 0.06, h - 0.06, 'fence', { tag: 'fence.mesh', tex: TEX.mesh, noTop: true, noE: true, noW: true });
+      box(C, a, b, -rt, rt, h - 0.06, h + 0.04, 'fence', { tag: 'fence.rail', top: 'fence', topB: 1 });
+      for (let i = 0; i <= np; i++) { const e = a + (b - a) * i / np; box(C, e - pt, e + pt, -pt, pt, 0, h + 0.1, 'fence', { tag: 'fence.post', top: 'fence', topB: 1 }); } }
+    if (g) for (const u of g) box(C, u - 0.09, u + 0.09, -0.09, 0.09, 0, h + 0.35, 'fence', { tag: 'fence.gatePost', top: 'fence', topB: 1 });
     C.dims = { w: L, d: 0.2, h: h + (g ? 0.35 : 0), floor: 0 }; });
   def('cartCorral', 'Cart corral', [-1.3, 1.3, -2.6, 2.6], function (C) { const w = 2.4, d = 5.0;
     for (const e of [-w / 2, w / 2]) { for (const z of [0.45, 0.95]) stick(C, [e, -d / 2, z], [e, d / 2, z], 0.06, 'galv', { tag: 'corral.rail' }); for (const n of [-d / 2, 0, d / 2]) stick(C, [e, n, 0], [e, n, 1.0], 0.07, 'galv', { tag: 'corral.post' }); }
@@ -209,9 +217,19 @@
 
   // ---- goosenecks over the two stores' signs: each store's own builder, then the lamps on its front -------------------------------------------
   /* where each store's boards sit (plan metres, read from the delivered models' show.sign faces): [e, the wall's n, the board's head z] */
+  /* The stores' big words. The delivered builder grows a 5 x 7 font to 5, 3 and 2 px texels for them. Its letter boxes come out and
+     the same word goes back at the same place and size, drawn one art pixel per pixel (lib/lookRules.js). The words, sizes, colours
+     and the plates' foot height are the delivered builder's own. */
+  const STORE_WORDS = { grocery: [['GROCERY', 5, 'green', 0.12, 'neon:green', 0, 99]], lumber: [['LUMBER', 5, 'cream', 0.12, 'neon:cream', 0, 6.8], ['HARDWARE', 2, 'cream', 0.08, 'neon:cream', 6.8, 99]] };
+  const PLATE_WORDS = ['OPEN 7 DAYS', 'BAKERY  DELI'], PLATE_FOOT = 4.22, PLATE_SIZE = 3;
+  function redrawWords(C, kind) { if (!LR) return;
+    for (const [word, size, mat, d, em, zLo, zHi] of STORE_WORDS[kind] || []) { const zOf = (f) => Math.min(...f.v.map(p => p[2])), mine = (f) => f.tag === 'show.sign' && zOf(f) >= zLo && zOf(f) < zHi, old = C.out.filter(mine); if (!old.length) continue;
+      const n = Math.max(...old.flatMap(f => f.v.map(p => -p[1]))), z0 = Math.min(...old.map(zOf)); C.out = C.out.filter(f => !mine(f)); LR.letters(C, word, 0, n, z0, size, mat, { d, em, tag: 'show.sign' }); }
+    const plates = C.out.filter(f => f.tag === 'show.plate' && f.tex && f.uv).sort((a, b) => a.uv[0][0] - b.uv[0][0]);
+    plates.forEach((f, i) => { if (PLATE_WORDS[i]) f.tex = LR.textTex(PLATE_WORDS[i], (f.uv[0][0] + f.uv[1][0]) / 2, PLATE_FOOT, PLATE_SIZE); }); }
   const STORE_SIGNS = { grocery: [[-1.6, -13.12, 6.05], [1.6, -13.12, 6.05]], lumber: [[-1.4, -12.2, 7.72], [1.4, -12.2, 7.72]] };
   for (const kind of Object.keys(STORE_SIGNS)) { const own = B[kind]; if (!own || own.signLamps) continue;
-    B[kind] = function (C) { own(C); if (C.s.cut || C.s.o.signLamps === false) return; for (const [e, n, z] of STORE_SIGNS[kind]) goose(C, e, n, z + 0.3); }; B[kind].signLamps = true; }
+    B[kind] = function (C) { own(C); redrawWords(C, kind); if (C.s.cut || C.s.o.signLamps === false) return; for (const [e, n, z] of STORE_SIGNS[kind]) goose(C, e, n, z + 0.3); }; B[kind].signLamps = true; }
 
   /* a main-street block whose sign is a frieze board across its front (the post office): the same two goosenecks over the board.
      The board's place is the delivered builder's own: its head at the first floor's height less 0.13, on the front at n -0.12. */
@@ -219,5 +237,5 @@
       const w = o.w || 8, z = ((o.fl || [4.3])[0]) - 0.13, span = w - 0.8 - (o.cham || 0) - (o.chamW || 0), mid = ((o.chamW || 0) - (o.cham || 0)) / 2;
       for (const t of [-0.25, 0.25]) goose(C, mid + span * t, -0.12, z + 0.3); }; B.msBlock.signLamps = true; } }
 
-  root.NmcTownProps = { revision: '1.0', prefix: PRE, kinds: Object.keys(B).filter(k => k.startsWith(PRE)).map(k => k.slice(PRE.length)), storeSigns: STORE_SIGNS, goose };
+  root.NmcTownProps = { revision: '1.1 (12-05: the settled look rules)', prefix: PRE, kinds: Object.keys(B).filter(k => k.startsWith(PRE)).map(k => k.slice(PRE.length)), storeSigns: STORE_SIGNS, goose };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

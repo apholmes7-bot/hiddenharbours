@@ -105,17 +105,15 @@
    413,
    501
   ],
-  "night": "msBlock_3776fa_night.png"
+  "night": "msBlock_3776fa_night.png",
+  "nightPanes": 13
  },
  "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
  "foot": [
   0,
   0
  ],
- "nightSky": {
-  "time": 22.5,
-  "cloud": 0.05
- },
+ "dotsFlattened": 4855,
  "from": "the model’s dims, turned to the row’s facing",
  "height": 10.76,
  "walk": "solid",

@@ -2,7 +2,7 @@
  "schema": "hidden-harbours/nmc-town-piece@1",
  "key": "binShelter_77c690",
  "piece": "binShelter",
- "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.0 (the record names NmcShoreLane, whose props file was not delivered)",
+ "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.1 (12-05: the settled look rules) (the record names NmcShoreLane, whose props file was not delivered)",
  "scenes": [
   "nmcPlaza"
  ],
@@ -45,6 +45,7 @@
   0,
   0
  ],
+ "dotsFlattened": 189,
  "from": "the model’s dims, turned to the row’s facing",
  "height": 1.57,
  "walk": "solid",

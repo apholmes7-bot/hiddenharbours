@@ -2,7 +2,7 @@
  "schema": "hidden-harbours/nmc-town-piece@1",
  "key": "pylon_930735",
  "piece": "pylon",
- "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.0 (the record names NmcStores, whose props file was not delivered)",
+ "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.1 (12-05: the settled look rules) (the record names NmcStores, whose props file was not delivered)",
  "scenes": [
   "nmcPlaza"
  ],
@@ -34,18 +34,14 @@
    7,
    132,
    152
-  ],
-  "night": "pylon_930735_night.png"
+  ]
  },
  "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
  "foot": [
   0,
   0
  ],
- "nightSky": {
-  "time": 22.5,
-  "cloud": 0.05
- },
+ "dotsFlattened": 588,
  "from": "the model’s dims, turned to the row’s facing",
  "height": 5.9,
  "walk": "solid",

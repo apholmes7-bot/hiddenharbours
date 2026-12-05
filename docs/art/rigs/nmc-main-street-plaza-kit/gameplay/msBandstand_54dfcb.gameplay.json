@@ -34,18 +34,14 @@
    6,
    202,
    233
-  ],
-  "night": "msBandstand_54dfcb_night.png"
+  ]
  },
  "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
  "foot": [
   0,
   0
  ],
- "nightSky": {
-  "time": 22.5,
-  "cloud": 0.05
- },
+ "dotsFlattened": 2947,
  "from": "the model’s dims, turned to the row’s facing",
  "height": 5.8,
  "walk": "solid",

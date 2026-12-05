@@ -2,7 +2,7 @@
  "schema": "hidden-harbours/nmc-town-piece@1",
  "key": "pottingBench_82a4ff",
  "piece": "pottingBench",
- "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.0 (the record names NmcShoreLane, whose props file was not delivered)",
+ "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.1 (12-05: the settled look rules) (the record names NmcShoreLane, whose props file was not delivered)",
  "scenes": [
   "nmcPlaza"
  ],
@@ -41,6 +41,7 @@
   0,
   0
  ],
+ "dotsFlattened": 366,
  "from": "the model’s dims, turned to the row’s facing",
  "height": 1.66,
  "walk": "solid",

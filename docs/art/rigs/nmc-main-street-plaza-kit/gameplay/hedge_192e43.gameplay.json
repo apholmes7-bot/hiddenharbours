@@ -2,7 +2,7 @@
  "schema": "hidden-harbours/nmc-town-piece@1",
  "key": "hedge_192e43",
  "piece": "hedge",
- "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.0 (the record names NmcCreekHouses, whose props file was not delivered)",
+ "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.1 (12-05: the settled look rules) (the record names NmcCreekHouses, whose props file was not delivered)",
  "scenes": [
   "nmcPlaza"
  ],
@@ -45,6 +45,7 @@
   0,
   0
  ],
+ "dotsFlattened": 418,
  "from": "the model’s dims, turned to the row’s facing",
  "height": 1,
  "walk": "solid",

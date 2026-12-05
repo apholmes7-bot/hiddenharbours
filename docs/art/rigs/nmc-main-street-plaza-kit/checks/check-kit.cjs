@@ -25,7 +25,8 @@ for (const sc of pl.scenes) { const today = JSON.parse(H.lf(path.join(DIR, sc.ke
 
 const names = [...pl.variants.keys()], files = fs.readdirSync(DIR).filter(f => f.endsWith('.png'));
 { const want = new Set(Object.keys(src.pictures)), stale = files.filter(f => !want.has(f)), gone = [...want].filter(f => !files.includes(f)); row(!stale.length && !gone.length, 'pictures: the folder holds exactly the pinned ' + want.size, 'stale ' + stale.join(' ') + ' missing ' + gone.join(' ')); }
-const fail = { redraw: [], pin: [], alpha: [], outline: [], bounds: [], side: [], meta: [], night: [], lfs: [] };
+const fail = { redraw: [], pin: [], alpha: [], outline: [], bounds: [], side: [], meta: [], night: [], lfs: [], dots: [], glass: [], lamps: [] };
+const GLASS = Object.values(D.GLASS);
 for (const v of pl.variants.values()) { const f = path.join(DIR, v.name + '.png'); if (!fs.existsSync(f)) { fail.pin.push(v.name); continue; }
   const raw = fs.readFileSync(f); if (raw.subarray(0, 7).toString('latin1') === 'version') { fail.lfs.push(v.name); continue; }
   const im = H.unpng(raw), live = D.render(ctx, v), s = D.sha(im.rgba);
@@ -37,9 +38,15 @@ for (const v of pl.variants.values()) { const f = path.join(DIR, v.name + '.png'
   if (!k.n || live.px < 0 || live.px > im.w || live.py < 0 || live.py > im.h || k.x0 < 0 || k.y1 >= im.h) fail.bounds.push(v.name);
   const meta = fs.existsSync(f + '.meta') ? H.lf(f + '.meta') : '';
   if (!new RegExp('name: ' + v.name + '\\n      rect:\\n        serializedVersion: 2\\n        x: 0\\n        y: 0\\n        width: ' + im.w + '\\n        height: ' + im.h + '\\n').test(meta) || !/spritePixelsToUnits: 32\n/.test(meta) || !/filterMode: 0\n/.test(meta)) fail.meta.push(v.name);
-  if (side && side.lit) { const nf = path.join(DIR, v.name + '_night.png'); if (!fs.existsSync(nf)) { fail.night.push(v.name); continue; } const ni = H.unpng(fs.readFileSync(nf)), ns = D.sha(ni.rgba);
-    if (ni.w !== im.w || ni.h !== im.h || ns === s || ns !== src.pictures[v.name + '_night.png']) fail.night.push(v.name);
-    let nh = 0; D.edgePixels(ni, (r, g, b) => { for (const o of OUTLINE) if (r === o[0] && g === o[1] && b === o[2]) nh++; }); if (nh) fail.outline.push(v.name + '_night x' + nh); } }
+  if (live.dotsLeft) fail.dots.push(v.name + ' x' + live.dotsLeft);
+  const nf = path.join(DIR, v.name + '_night.png'), wins = side ? side.windows : 0;
+  if (!wins) { if (fs.existsSync(nf)) fail.night.push(v.name + ' (no window, yet a night picture)'); }
+  else if (!fs.existsSync(nf)) fail.night.push(v.name);
+  else { const ni = H.unpng(fs.readFileSync(nf)), ns = D.sha(ni.rgba), nl = D.render(ctx, v, { night: true });
+    if (ni.w !== im.w || ni.h !== im.h || ns !== src.pictures[v.name + '_night.png'] || D.sha(nl.rgba) !== ns) fail.night.push(v.name);
+    let other = 0, lit = 0; for (let q = 0; q < ni.rgba.length; q += 4) { if (!ni.rgba[q + 3]) continue; lit++; if (ni.rgba[q + 3] !== 255 || !GLASS.some(c => c[0] === ni.rgba[q] && c[1] === ni.rgba[q + 1] && c[2] === ni.rgba[q + 2])) other++; }
+    if (other || !lit) fail.glass.push(v.name + ' x' + other); }
+  if (side && D.model(ctx, v).lamps.length !== (side.lights || []).length) fail.lamps.push(v.name); }
 row(!fail.lfs.length, 'pictures: real PNG bytes, not LFS pointers (' + names.length + ' variants)', fail.lfs.join(' '));
 row(!fail.pin.length, 'pictures: each committed PNG holds the pinned pixels', fail.pin.join(' '));
 row(!fail.redraw.length, 'pictures: each day picture is what the rigs draw today', fail.redraw.join(' '));
@@ -48,7 +55,16 @@ row(!fail.outline.length, 'pictures: no silhouette pixel in the retired outline 
 row(!fail.bounds.length, 'pictures: each has ink and its pivot inside it', fail.bounds.join(' '));
 row(!fail.side.length, 'sidecars: one per variant, agreeing with its picture and its rows', fail.side.join(' '));
 row(!fail.meta.length, 'metas: one sprite the picture’s size, 32 px to the unit, point filter', fail.meta.join(' '));
-row(!fail.night.length, 'night: every piece that carries a light has a lit picture of the same size that differs from day', fail.night.join(' '));
+row(!fail.dots.length, 'flat tones: no dot (a pixel with none of its own colour beside it) outside lettering', fail.dots.join(' '));
+row(!fail.night.length, 'night: every piece with windows has a night picture of the day picture’s size, as drawn today; no other piece has one', fail.night.join(' '));
+row(!fail.glass.length, 'night: a night picture holds warm glass in its flat steps and nothing else (no lamp, no sign light, no pool)', fail.glass.join(' '));
+row(!fail.lamps.length, 'lamps: every lamp of a model is listed in its sidecar, for the game to light', fail.lamps.join(' '));
+{ const LR = ctx.NmcLookRules, grown = []; for (const ch of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789') for (const s of [2, 3, 5]) { const g = LR.glyph(ch, s), f = NS.FONT[ch]; let same = !!f;
+    for (let r = 0; same && r < 7 * s; r++) for (let c = 0; c < 5 * s; c++) if (g[r][c] !== ((f[Math.floor(r / s)] >> (4 - Math.floor(c / s))) & 1)) { same = false; break; } if (same) grown.push(ch + '@' + s); }
+  row(!grown.length && NS.lib.letters === LR.letters && NS.lib.textTex === LR.textTex, 'lettering: every large letter is drawn at its size, one art pixel per pixel, never the small font grown', grown.join(' '));
+  const big = []; for (const v of pl.variants.values()) { if (v.piece !== 'grocery' && v.piece !== 'lumber') continue; const C = D.model(ctx, v), tall = C.out.filter(f => f.tag === 'show.sign').some(f => { const xs = f.v.map(p => p[0]), zs = f.v.map(p => p[2]); return Math.max(...zs) - Math.min(...zs) > 1.5 / (32 * NS.lib.CE40) && Math.max(...xs) - Math.min(...xs) > 0; }); if (tall) big.push(v.name); }
+  row(!big.length, 'lettering: the two stores’ words are rebuilt from one-pixel rows (no grown letter box left)', big.join(' ')); }
+{ const dup = pl.scenes.flatMap(sc => sc.rows.filter(r => P.family(r.piece.kit) === 'NmcSetPieces' && r.variant).map(r => r.piece.id)); row(!dup.length, 'shared set pieces: none is baked a second time here', dup.join(' ')); }
 { const stale = fs.readdirSync(GP).filter(f => !pl.variants.has(f.replace('.gameplay.json', ''))); row(!stale.length, 'sidecars: none without a variant', stale.join(' ')); }
 
 // ---- the shop fronts: a door, a sign under goosenecks, windows that light

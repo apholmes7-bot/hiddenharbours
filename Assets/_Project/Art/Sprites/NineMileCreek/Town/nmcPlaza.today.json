@@ -686,7 +686,7 @@
    "standsOn": "ground",
    "recordSortY": 101.3,
    "sprite": "lumberShed_937213",
-   "night": "lumberShed_937213_night",
+   "night": null,
    "sortY": 102,
    "colliders": [
     {
@@ -1928,7 +1928,7 @@
    "standsOn": "mount",
    "recordSortY": 96.75,
    "sprite": "lotPole_a7f1e9",
-   "night": "lotPole_a7f1e9_night",
+   "night": null,
    "sortY": 96.45,
    "colliders": [
     {
@@ -1970,7 +1970,7 @@
    "standsOn": "mount",
    "recordSortY": 96.75,
    "sprite": "lotPole_a7f1e9",
-   "night": "lotPole_a7f1e9_night",
+   "night": null,
    "sortY": 96.45,
    "colliders": [
     {
@@ -2012,7 +2012,7 @@
    "standsOn": "mount",
    "recordSortY": 96.75,
    "sprite": "lotPole_a7f1e9",
-   "night": "lotPole_a7f1e9_night",
+   "night": null,
    "sortY": 96.45,
    "colliders": [
     {
@@ -2054,7 +2054,7 @@
    "standsOn": "mount",
    "recordSortY": 77.25,
    "sprite": "lotPole_a7f1e9",
-   "night": "lotPole_a7f1e9_night",
+   "night": null,
    "sortY": 76.95,
    "colliders": [
     {
@@ -2096,7 +2096,7 @@
    "standsOn": "mount",
    "recordSortY": 77.25,
    "sprite": "lotPole_a7f1e9",
-   "night": "lotPole_a7f1e9_night",
+   "night": null,
    "sortY": 76.95,
    "colliders": [
     {
@@ -2138,7 +2138,7 @@
    "standsOn": "mount",
    "recordSortY": 77.25,
    "sprite": "lotPole_a7f1e9",
-   "night": "lotPole_a7f1e9_night",
+   "night": null,
    "sortY": 76.95,
    "colliders": [
     {
@@ -2180,7 +2180,7 @@
    "standsOn": "mount",
    "recordSortY": 61.25,
    "sprite": "lotPole_a7ef72",
-   "night": "lotPole_a7ef72_night",
+   "night": null,
    "sortY": 60.95,
    "colliders": [
     {
@@ -2222,7 +2222,7 @@
    "standsOn": "mount",
    "recordSortY": 61.25,
    "sprite": "lotPole_a7ef72",
-   "night": "lotPole_a7ef72_night",
+   "night": null,
    "sortY": 60.95,
    "colliders": [
     {
@@ -2684,7 +2684,7 @@
    "standsOn": "ground",
    "recordSortY": 101,
    "sprite": "pylon_930735",
-   "night": "pylon_930735_night",
+   "night": null,
    "sortY": 100.8,
    "colliders": [
     {
@@ -3236,7 +3236,7 @@
    "standsOn": "mount",
    "recordSortY": 20.3,
    "sprite": "lampPost_53645b",
-   "night": "lampPost_53645b_night",
+   "night": null,
    "sortY": 20.125,
    "colliders": [
     {
@@ -3320,7 +3320,7 @@
    "standsOn": "mount",
    "recordSortY": 20.3,
    "sprite": "lampPost_53645b",
-   "night": "lampPost_53645b_night",
+   "night": null,
    "sortY": 20.125,
    "colliders": [
     {
@@ -3404,7 +3404,7 @@
    "standsOn": "mount",
    "recordSortY": 20.3,
    "sprite": "lampPost_53645b",
-   "night": "lampPost_53645b_night",
+   "night": null,
    "sortY": 20.125,
    "colliders": [
     {
@@ -3572,7 +3572,7 @@
    "standsOn": "mount",
    "recordSortY": 20.3,
    "sprite": "lampPost_53645b",
-   "night": "lampPost_53645b_night",
+   "night": null,
    "sortY": 20.125,
    "colliders": [
     {
@@ -3656,7 +3656,7 @@
    "standsOn": "mount",
    "recordSortY": 20.3,
    "sprite": "lampPost_53645b",
-   "night": "lampPost_53645b_night",
+   "night": null,
    "sortY": 20.125,
    "colliders": [
     {

@@ -668,7 +668,7 @@
    "standsOn": "ground",
    "recordSortY": 245,
    "sprite": "msPatio_f3fd95",
-   "night": "msPatio_f3fd95_night",
+   "night": null,
    "sortY": 245.5,
    "colliders": [
     {
@@ -754,7 +754,7 @@
    "standsOn": "ground",
    "recordSortY": 244.3,
    "sprite": "msFountain_1a1184",
-   "night": "msFountain_1a1184_night",
+   "night": null,
    "sortY": 244.2,
    "colliders": [
     {
@@ -880,7 +880,7 @@
    "standsOn": "ground",
    "recordSortY": 251.8,
    "sprite": "msBandstand_54dfcb",
-   "night": "msBandstand_54dfcb_night",
+   "night": null,
    "sortY": 253.3,
    "colliders": [
     {
@@ -963,34 +963,8 @@
    "dir": 4,
    "standsOn": "ground",
    "recordSortY": 249.7,
-   "sprite": "bench_03571e",
-   "night": null,
-   "sortY": 249.7,
-   "colliders": [
-    {
-     "type": "polygon",
-     "blocks": "walk",
-     "pts": [
-      [
-       -0.9,
-       -0.3
-      ],
-      [
-       0.9,
-       -0.3
-      ],
-      [
-       0.9,
-       0.3
-      ],
-      [
-       -0.9,
-       0.3
-      ]
-     ]
-    }
-   ],
-   "walk": "solid"
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_bench): one copy, not baked again here"
   },
   {
    "id": "prop.nmc_square_bench_2",
@@ -1005,34 +979,8 @@
    "dir": 4,
    "standsOn": "ground",
    "recordSortY": 248.2,
-   "sprite": "bench_03571e",
-   "night": null,
-   "sortY": 248.2,
-   "colliders": [
-    {
-     "type": "polygon",
-     "blocks": "walk",
-     "pts": [
-      [
-       -0.9,
-       -0.3
-      ],
-      [
-       0.9,
-       -0.3
-      ],
-      [
-       0.9,
-       0.3
-      ],
-      [
-       -0.9,
-       0.3
-      ]
-     ]
-    }
-   ],
-   "walk": "solid"
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_bench): one copy, not baked again here"
   },
   {
    "id": "prop.nmc_square_bench_3",
@@ -1047,34 +995,8 @@
    "dir": 4,
    "standsOn": "ground",
    "recordSortY": 248.2,
-   "sprite": "bench_03571e",
-   "night": null,
-   "sortY": 248.2,
-   "colliders": [
-    {
-     "type": "polygon",
-     "blocks": "walk",
-     "pts": [
-      [
-       -0.9,
-       -0.3
-      ],
-      [
-       0.9,
-       -0.3
-      ],
-      [
-       0.9,
-       0.3
-      ],
-      [
-       -0.9,
-       0.3
-      ]
-     ]
-    }
-   ],
-   "walk": "solid"
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_bench): one copy, not baked again here"
   },
   {
    "id": "prop.nmc_square_bench_4",
@@ -1089,34 +1011,8 @@
    "dir": 2,
    "standsOn": "ground",
    "recordSortY": 258.6,
-   "sprite": "bench_292f2a",
-   "night": null,
-   "sortY": 258.6,
-   "colliders": [
-    {
-     "type": "polygon",
-     "blocks": "walk",
-     "pts": [
-      [
-       -0.9,
-       -0.3
-      ],
-      [
-       0.9,
-       -0.3
-      ],
-      [
-       0.9,
-       0.3
-      ],
-      [
-       -0.9,
-       0.3
-      ]
-     ]
-    }
-   ],
-   "walk": "solid"
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_bench): one copy, not baked again here"
   },
   {
    "id": "prop.nmc_square_picnic_1",
@@ -1131,34 +1027,8 @@
    "dir": 4,
    "standsOn": "ground",
    "recordSortY": 257.6,
-   "sprite": "picnicTable_f76e3f",
-   "night": null,
-   "sortY": 257.6,
-   "colliders": [
-    {
-     "type": "polygon",
-     "blocks": "walk",
-     "pts": [
-      [
-       -0.9,
-       -0.8
-      ],
-      [
-       0.9,
-       -0.8
-      ],
-      [
-       0.9,
-       0.8
-      ],
-      [
-       -0.9,
-       0.8
-      ]
-     ]
-    }
-   ],
-   "walk": "solid"
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_picnicTable): one copy, not baked again here"
   },
   {
    "id": "prop.nmc_square_picnic_2",
@@ -1173,34 +1043,8 @@
    "dir": 4,
    "standsOn": "ground",
    "recordSortY": 258.4,
-   "sprite": "picnicTable_f76e3f",
-   "night": null,
-   "sortY": 258.4,
-   "colliders": [
-    {
-     "type": "polygon",
-     "blocks": "walk",
-     "pts": [
-      [
-       -0.9,
-       -0.8
-      ],
-      [
-       0.9,
-       -0.8
-      ],
-      [
-       0.9,
-       0.8
-      ],
-      [
-       -0.9,
-       0.8
-      ]
-     ]
-    }
-   ],
-   "walk": "solid"
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_picnicTable): one copy, not baked again here"
   },
   {
    "id": "prop.nmc_square_drink",
@@ -1509,34 +1353,8 @@
    "dir": 4,
    "standsOn": "ground",
    "recordSortY": 237.812,
-   "sprite": "boardwalkLamp_b04d1e",
-   "night": null,
-   "sortY": 237.812,
-   "colliders": [
-    {
-     "type": "polygon",
-     "blocks": "walk",
-     "pts": [
-      [
-       -0.2,
-       -0.2
-      ],
-      [
-       0.2,
-       -0.2
-      ],
-      [
-       0.2,
-       0.2
-      ],
-      [
-       -0.2,
-       0.2
-      ]
-     ]
-    }
-   ],
-   "walk": "solid"
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_boardwalkLamp): one copy, not baked again here"
   },
   {
    "id": "prop.nmc_water_street_lamp_2",
@@ -1551,34 +1369,8 @@
    "dir": 4,
    "standsOn": "ground",
    "recordSortY": 238.381,
-   "sprite": "boardwalkLamp_b04d1e",
-   "night": null,
-   "sortY": 238.381,
-   "colliders": [
-    {
-     "type": "polygon",
-     "blocks": "walk",
-     "pts": [
-      [
-       -0.2,
-       -0.2
-      ],
-      [
-       0.2,
-       -0.2
-      ],
-      [
-       0.2,
-       0.2
-      ],
-      [
-       -0.2,
-       0.2
-      ]
-     ]
-    }
-   ],
-   "walk": "solid"
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_boardwalkLamp): one copy, not baked again here"
   },
   {
    "id": "prop.nmc_water_street_lamp_3",
@@ -1593,34 +1385,8 @@
    "dir": 4,
    "standsOn": "ground",
    "recordSortY": 238.693,
-   "sprite": "boardwalkLamp_b04d1e",
-   "night": null,
-   "sortY": 238.693,
-   "colliders": [
-    {
-     "type": "polygon",
-     "blocks": "walk",
-     "pts": [
-      [
-       -0.2,
-       -0.2
-      ],
-      [
-       0.2,
-       -0.2
-      ],
-      [
-       0.2,
-       0.2
-      ],
-      [
-       -0.2,
-       0.2
-      ]
-     ]
-    }
-   ],
-   "walk": "solid"
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_boardwalkLamp): one copy, not baked again here"
   },
   {
    "id": "prop.nmc_water_street_lamp_4",
@@ -1635,34 +1401,8 @@
    "dir": 4,
    "standsOn": "ground",
    "recordSortY": 238.624,
-   "sprite": "boardwalkLamp_b04d1e",
-   "night": null,
-   "sortY": 238.624,
-   "colliders": [
-    {
-     "type": "polygon",
-     "blocks": "walk",
-     "pts": [
-      [
-       -0.2,
-       -0.2
-      ],
-      [
-       0.2,
-       -0.2
-      ],
-      [
-       0.2,
-       0.2
-      ],
-      [
-       -0.2,
-       0.2
-      ]
-     ]
-    }
-   ],
-   "walk": "solid"
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_boardwalkLamp): one copy, not baked again here"
   },
   {
    "id": "prop.nmc_water_street_lamp_5",
@@ -1677,34 +1417,8 @@
    "dir": 4,
    "standsOn": "ground",
    "recordSortY": 238.45,
-   "sprite": "boardwalkLamp_b04d1e",
-   "night": null,
-   "sortY": 238.45,
-   "colliders": [
-    {
-     "type": "polygon",
-     "blocks": "walk",
-     "pts": [
-      [
-       -0.2,
-       -0.2
-      ],
-      [
-       0.2,
-       -0.2
-      ],
-      [
-       0.2,
-       0.2
-      ],
-      [
-       -0.2,
-       0.2
-      ]
-     ]
-    }
-   ],
-   "walk": "solid"
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_boardwalkLamp): one copy, not baked again here"
   },
   {
    "id": "prop.nmc_water_street_lamp_6",
@@ -1719,34 +1433,8 @@
    "dir": 4,
    "standsOn": "ground",
    "recordSortY": 233.187,
-   "sprite": "boardwalkLamp_b04d1e",
-   "night": null,
-   "sortY": 233.187,
-   "colliders": [
-    {
-     "type": "polygon",
-     "blocks": "walk",
-     "pts": [
-      [
-       -0.2,
-       -0.2
-      ],
-      [
-       0.2,
-       -0.2
-      ],
-      [
-       0.2,
-       0.2
-      ],
-      [
-       -0.2,
-       0.2
-      ]
-     ]
-    }
-   ],
-   "walk": "solid"
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_boardwalkLamp): one copy, not baked again here"
   },
   {
    "id": "prop.nmc_water_street_lamp_7",
@@ -1761,34 +1449,8 @@
    "dir": 4,
    "standsOn": "ground",
    "recordSortY": 232.822,
-   "sprite": "boardwalkLamp_b04d1e",
-   "night": null,
-   "sortY": 232.822,
-   "colliders": [
-    {
-     "type": "polygon",
-     "blocks": "walk",
-     "pts": [
-      [
-       -0.2,
-       -0.2
-      ],
-      [
-       0.2,
-       -0.2
-      ],
-      [
-       0.2,
-       0.2
-      ],
-      [
-       -0.2,
-       0.2
-      ]
-     ]
-    }
-   ],
-   "walk": "solid"
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_boardwalkLamp): one copy, not baked again here"
   },
   {
    "id": "prop.nmc_route_91_town_lamp_1",
@@ -1803,34 +1465,8 @@
    "dir": 4,
    "standsOn": "ground",
    "recordSortY": 249.3,
-   "sprite": "boardwalkLamp_b04d1e",
-   "night": null,
-   "sortY": 249.3,
-   "colliders": [
-    {
-     "type": "polygon",
-     "blocks": "walk",
-     "pts": [
-      [
-       -0.2,
-       -0.2
-      ],
-      [
-       0.2,
-       -0.2
-      ],
-      [
-       0.2,
-       0.2
-      ],
-      [
-       -0.2,
-       0.2
-      ]
-     ]
-    }
-   ],
-   "walk": "solid"
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_boardwalkLamp): one copy, not baked again here"
   },
   {
    "id": "prop.nmc_route_91_town_lamp_2",
@@ -1845,34 +1481,8 @@
    "dir": 4,
    "standsOn": "ground",
    "recordSortY": 276.8,
-   "sprite": "boardwalkLamp_b04d1e",
-   "night": null,
-   "sortY": 276.8,
-   "colliders": [
-    {
-     "type": "polygon",
-     "blocks": "walk",
-     "pts": [
-      [
-       -0.2,
-       -0.2
-      ],
-      [
-       0.2,
-       -0.2
-      ],
-      [
-       0.2,
-       0.2
-      ],
-      [
-       -0.2,
-       0.2
-      ]
-     ]
-    }
-   ],
-   "walk": "solid"
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_boardwalkLamp): one copy, not baked again here"
   },
   {
    "id": "prop.nmc_main_street_lot_lamp_1",
@@ -1887,34 +1497,8 @@
    "dir": 4,
    "standsOn": "ground",
    "recordSortY": 274.7,
-   "sprite": "boardwalkLamp_b04d1e",
-   "night": null,
-   "sortY": 274.7,
-   "colliders": [
-    {
-     "type": "polygon",
-     "blocks": "walk",
-     "pts": [
-      [
-       -0.2,
-       -0.2
-      ],
-      [
-       0.2,
-       -0.2
-      ],
-      [
-       0.2,
-       0.2
-      ],
-      [
-       -0.2,
-       0.2
-      ]
-     ]
-    }
-   ],
-   "walk": "solid"
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_boardwalkLamp): one copy, not baked again here"
   },
   {
    "id": "prop.nmc_main_street_lot_lamp_2",
@@ -1929,34 +1513,8 @@
    "dir": 4,
    "standsOn": "ground",
    "recordSortY": 274.7,
-   "sprite": "boardwalkLamp_b04d1e",
-   "night": null,
-   "sortY": 274.7,
-   "colliders": [
-    {
-     "type": "polygon",
-     "blocks": "walk",
-     "pts": [
-      [
-       -0.2,
-       -0.2
-      ],
-      [
-       0.2,
-       -0.2
-      ],
-      [
-       0.2,
-       0.2
-      ],
-      [
-       -0.2,
-       0.2
-      ]
-     ]
-    }
-   ],
-   "walk": "solid"
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_boardwalkLamp): one copy, not baked again here"
   },
   {
    "id": "prop.nmc_main_street_lot_lamp_3",
@@ -1971,34 +1529,8 @@
    "dir": 4,
    "standsOn": "ground",
    "recordSortY": 261.3,
-   "sprite": "boardwalkLamp_b04d1e",
-   "night": null,
-   "sortY": 261.3,
-   "colliders": [
-    {
-     "type": "polygon",
-     "blocks": "walk",
-     "pts": [
-      [
-       -0.2,
-       -0.2
-      ],
-      [
-       0.2,
-       -0.2
-      ],
-      [
-       0.2,
-       0.2
-      ],
-      [
-       -0.2,
-       0.2
-      ]
-     ]
-    }
-   ],
-   "walk": "solid"
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_boardwalkLamp): one copy, not baked again here"
   },
   {
    "id": "prop.nmc_water_street_tree_1",
@@ -2089,34 +1621,8 @@
    "dir": 4,
    "standsOn": "ground",
    "recordSortY": 233.9,
-   "sprite": "bench_03571e",
-   "night": null,
-   "sortY": 233.9,
-   "colliders": [
-    {
-     "type": "polygon",
-     "blocks": "walk",
-     "pts": [
-      [
-       -0.9,
-       -0.3
-      ],
-      [
-       0.9,
-       -0.3
-      ],
-      [
-       0.9,
-       0.3
-      ],
-      [
-       -0.9,
-       0.3
-      ]
-     ]
-    }
-   ],
-   "walk": "solid"
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_bench): one copy, not baked again here"
   },
   {
    "id": "prop.nmc_main_street_bench_2",
@@ -2131,34 +1637,8 @@
    "dir": 4,
    "standsOn": "ground",
    "recordSortY": 233.4,
-   "sprite": "bench_03571e",
-   "night": null,
-   "sortY": 233.4,
-   "colliders": [
-    {
-     "type": "polygon",
-     "blocks": "walk",
-     "pts": [
-      [
-       -0.9,
-       -0.3
-      ],
-      [
-       0.9,
-       -0.3
-      ],
-      [
-       0.9,
-       0.3
-      ],
-      [
-       -0.9,
-       0.3
-      ]
-     ]
-    }
-   ],
-   "walk": "solid"
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_bench): one copy, not baked again here"
   },
   {
    "id": "prop.nmc_main_street_bins_w",
@@ -2300,7 +1780,7 @@
    "standsOn": "ground",
    "recordSortY": 256.2,
    "sprite": "msShelter_f4d12e",
-   "night": "msShelter_f4d12e_night",
+   "night": null,
    "sortY": 256,
    "colliders": [
     {
@@ -2510,7 +1990,7 @@
    "standsOn": "ground",
    "recordSortY": 274.3,
    "sprite": "msCharger_825f2f",
-   "night": "msCharger_825f2f_night",
+   "night": null,
    "sortY": 274.25,
    "colliders": [
     {
@@ -3397,34 +2877,8 @@
    "dir": 4,
    "standsOn": "ground",
    "recordSortY": 231.01,
-   "sprite": "boardwalkLamp_b04d1e",
-   "night": null,
-   "sortY": 231.01,
-   "colliders": [
-    {
-     "type": "polygon",
-     "blocks": "walk",
-     "pts": [
-      [
-       -0.2,
-       -0.2
-      ],
-      [
-       0.2,
-       -0.2
-      ],
-      [
-       0.2,
-       0.2
-      ],
-      [
-       -0.2,
-       0.2
-      ]
-     ]
-    }
-   ],
-   "walk": "solid"
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_boardwalkLamp): one copy, not baked again here"
   },
   {
    "id": "prop.nmc_water_street_east_lamp_2",
@@ -3439,34 +2893,8 @@
    "dir": 4,
    "standsOn": "ground",
    "recordSortY": 230.061,
-   "sprite": "boardwalkLamp_b04d1e",
-   "night": null,
-   "sortY": 230.061,
-   "colliders": [
-    {
-     "type": "polygon",
-     "blocks": "walk",
-     "pts": [
-      [
-       -0.2,
-       -0.2
-      ],
-      [
-       0.2,
-       -0.2
-      ],
-      [
-       0.2,
-       0.2
-      ],
-      [
-       -0.2,
-       0.2
-      ]
-     ]
-    }
-   ],
-   "walk": "solid"
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_boardwalkLamp): one copy, not baked again here"
   },
   {
    "id": "prop.nmc_water_street_east_lamp_3",
@@ -3481,34 +2909,8 @@
    "dir": 4,
    "standsOn": "ground",
    "recordSortY": 228.532,
-   "sprite": "boardwalkLamp_b04d1e",
-   "night": null,
-   "sortY": 228.532,
-   "colliders": [
-    {
-     "type": "polygon",
-     "blocks": "walk",
-     "pts": [
-      [
-       -0.2,
-       -0.2
-      ],
-      [
-       0.2,
-       -0.2
-      ],
-      [
-       0.2,
-       0.2
-      ],
-      [
-       -0.2,
-       0.2
-      ]
-     ]
-    }
-   ],
-   "walk": "solid"
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_boardwalkLamp): one copy, not baked again here"
   },
   {
    "id": "prop.nmc_east_court_bins",
@@ -3607,34 +3009,8 @@
    "dir": 4,
    "standsOn": "ground",
    "recordSortY": null,
-   "sprite": "chandlery_c6e8d9",
-   "night": null,
-   "sortY": null,
-   "colliders": [
-    {
-     "type": "polygon",
-     "blocks": "walk",
-     "pts": [
-      [
-       -4.5,
-       -3.5
-      ],
-      [
-       4.5,
-       -3.5
-      ],
-      [
-       4.5,
-       3.5
-      ],
-      [
-       -4.5,
-       3.5
-      ]
-     ]
-    }
-   ],
-   "walk": "solid"
+   "sprite": null,
+   "drawnBy": "the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_chandlery): one copy, not baked again here"
   },
   {
    "id": "vehicle.nmc_water_street_truck",

@@ -28,7 +28,8 @@ function withSignLamps(opts) { const o = JSON.parse(JSON.stringify(opts));
 const stable = (v) => Array.isArray(v) ? '[' + v.map(stable).join(',') + ']' : v && typeof v === 'object' ? '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + stable(v[k])).join(',') + '}' : JSON.stringify(v);
 function route(ctx, p) { const fam = family(p.kit), NS = ctx.NmcStores, SP = ctx.NmcSetPieces, TP = ctx.NmcTownProps;
   if (OTHER[fam]) return { route: 'other', why: OTHER[fam] };
-  if (fam === 'NmcSetPieces') return SP.PIECES[p.piece] ? { route: 'setPieces', kind: p.piece, source: 'nmc-set-pieces-kit/nmcSetPieces.js ' + SP.VERSION } : { route: 'missing', why: 'NmcSetPieces has no piece ' + p.piece };
+  /* the shared set pieces (bench, boardwalk lamp, picnic table, chandlery) keep the one copy the shared kit bakes: none is baked here */
+  if (fam === 'NmcSetPieces') return SP.PIECES[p.piece] ? { route: 'other', why: 'the shared set pieces kit (docs/art/rigs/nmc-set-pieces-kit, its own sheet SetPiece_' + p.piece + '): one copy, not baked again here' } : { route: 'missing', why: 'NmcSetPieces has no piece ' + p.piece };
   if (fam === 'NmcStores' && (p.piece === 'grocery' || p.piece === 'lumber')) return { route: 'stores', kind: p.piece, source: 'plaza-stores/nmcStores.js ' + NS.revision + ', sign lamps by nmcTownProps.js' };
   if (NATIVE_STORES[fam] && NS.B[p.piece]) return { route: 'stores', kind: p.piece, source: (fam === 'NmcMainStreet' ? 'main-street/nmcMainStreet.js ' + ctx.NmcMainStreet.revision : 'south-shore/nmcShoreEstates.js ' + ctx.NmcShoreEstates.revision) };
   if (NS.B[TP.prefix + p.piece]) return { route: 'stores', kind: TP.prefix + p.piece, source: 'nmc-main-street-plaza-kit/nmcTownProps.js ' + TP.revision + ' (the record names ' + fam + ', whose props file was not delivered)' };
@@ -36,7 +37,7 @@ function route(ctx, p) { const fam = family(p.kit), NS = ctx.NmcStores, SP = ctx
 /* -> { scenes: [{ ...scene, record, rows: [{ piece, route, variant }] }], variants: Map name -> { name, route, kind, piece, opts, optsBefore, dir, users: [ids] } } */
 function plan(ctx) { const variants = new Map(), scenes = [];
   for (const sc of SCENES) { const record = read(path.join(ROOT, sc.asset)), rows = [];
-    for (const p of record.pieces) { const r = route(ctx, p); if (r.route !== 'stores' && r.route !== 'setPieces') { rows.push({ piece: p, route: r }); continue; }
+    for (const p of record.pieces) { const r = route(ctx, p); if (r.route !== 'stores') { rows.push({ piece: p, route: r }); continue; }
       const before = rigOptions(p), opts = p.piece === 'msBlock' ? withSignLamps(before) : before, key = r.kind + '|' + stable(opts) + '|' + p.dir;
       const name = p.piece + '_' + crypto.createHash('sha1').update(key).digest('hex').slice(0, 6);
       let v = variants.get(name); if (!v) { v = { name, route: r.route, kind: r.kind, source: r.source, piece: p.piece, opts, optsBefore: before, dir: p.dir, users: [], scenes: new Set() }; variants.set(name, v); }

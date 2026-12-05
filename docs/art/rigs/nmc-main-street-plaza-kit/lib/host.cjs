@@ -4,7 +4,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm'), zlib = require('zlib'), crypto = require('crypto');
 const KIT = path.resolve(__dirname, '..'), RIGS = path.resolve(KIT, '..'), ROOT = path.resolve(RIGS, '../../..');
 /* load order matters: each file takes its builders from the ones before it */
-const FILES = ['nmc-set-pieces-kit/lib/weatherSky.js', 'nmc-set-pieces-kit/lib/coastalPass.js', 'nmc-set-pieces-kit/nmcSetPieces.js', 'plaza-stores/nmcStores.js',
+const FILES = ['nmc-set-pieces-kit/lib/weatherSky.js', 'nmc-set-pieces-kit/lib/coastalPass.js', 'nmc-set-pieces-kit/nmcSetPieces.js', 'plaza-stores/nmcStores.js', 'nmc-main-street-plaza-kit/lib/lookRules.js',
   'nmc-main-street-plaza-kit/lib/shoreLaneLib.js', 'north-creek/nmcCreekHouses.js', 'south-shore/nmcShoreEstates.js', 'main-street/nmcMainStreet.js',
   'nmc-main-street-plaza-kit/nmcTownProps.js'];
 const lf = (file) => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');

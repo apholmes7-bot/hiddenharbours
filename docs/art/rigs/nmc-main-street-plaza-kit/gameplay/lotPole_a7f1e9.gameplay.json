@@ -2,7 +2,7 @@
  "schema": "hidden-harbours/nmc-town-piece@1",
  "key": "lotPole_a7f1e9",
  "piece": "lotPole",
- "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.0 (the record names NmcStores, whose props file was not delivered)",
+ "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.1 (12-05: the settled look rules) (the record names NmcStores, whose props file was not delivered)",
  "scenes": [
   "nmcPlaza"
  ],
@@ -41,18 +41,14 @@
    7,
    98,
    197
-  ],
-  "night": "lotPole_a7f1e9_night.png"
+  ]
  },
  "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
  "foot": [
   0,
   0
  ],
- "nightSky": {
-  "time": 22.5,
-  "cloud": 0.05
- },
+ "dotsFlattened": 97,
  "from": "the model’s dims, turned to the row’s facing",
  "height": 7.5,
  "walk": "solid",

@@ -29,6 +29,15 @@ namespace HiddenHarbours.Tests.RigBaking
             {
                 "structure.nmc_restaurant_bar", "vehicle.nmc_bakery_van", "vehicle.nmc_lot_pickup", "vehicle.nmc_outfitter_van",
                 "vehicle.nmc_water_street_truck",
+                // the shared set pieces keep the shared kit's one copy (ruled 12-05): none is baked a second time here
+                "prop.nmc_square_bench_1", "prop.nmc_square_bench_2", "prop.nmc_square_bench_3", "prop.nmc_square_bench_4",
+                "prop.nmc_square_picnic_1", "prop.nmc_square_picnic_2", "prop.nmc_water_street_lamp_1", "prop.nmc_water_street_lamp_2",
+                "prop.nmc_water_street_lamp_3", "prop.nmc_water_street_lamp_4", "prop.nmc_water_street_lamp_5",
+                "prop.nmc_water_street_lamp_6", "prop.nmc_water_street_lamp_7", "prop.nmc_route_91_town_lamp_1",
+                "prop.nmc_route_91_town_lamp_2", "prop.nmc_main_street_lot_lamp_1", "prop.nmc_main_street_lot_lamp_2",
+                "prop.nmc_main_street_lot_lamp_3", "prop.nmc_main_street_bench_1", "prop.nmc_main_street_bench_2",
+                "prop.nmc_water_street_east_lamp_1", "prop.nmc_water_street_east_lamp_2", "prop.nmc_water_street_east_lamp_3",
+                "structure.nmc_chandlery",
             }),
             ("nmcPlaza", "keyscene.nmc_plaza", "Assets/_Project/Data/KeyScenes/KeyScene_nmc_plaza.asset", 122, new[]
             {
@@ -83,7 +92,7 @@ namespace HiddenHarbours.Tests.RigBaking
         {
             string text = Lf(Kit + "sources.json");
             var pins = Regex.Matches(text, "\"path\": \"([^\"]+)\",\\s*\"sha256Lf\": \"([0-9a-f]{64})\"");
-            Assert.That(pins.Count, Is.EqualTo(11), "nine scripts and the two records");
+            Assert.That(pins.Count, Is.EqualTo(12), "ten scripts and the two records");
             foreach (Match pin in pins)
                 Assert.That(Sha256Lf(pin.Groups[1].Value), Is.EqualTo(pin.Groups[2].Value), pin.Groups[1].Value + " changed without a re-bake");
         }
@@ -99,7 +108,7 @@ namespace HiddenHarbours.Tests.RigBaking
                 Assert.That(recordIds.Distinct().Count(), Is.EqualTo(recordIds.Length), scene.Id + " carries an id twice");
                 Assert.That(rows.Select(r => r.Id), Is.EqualTo(recordIds), scene.Id + ": the manifest's ids are the record's");
                 Assert.That(rows.Where(r => r.Sprite == null).Select(r => r.Id), Is.EquivalentTo(scene.DrawnElsewhere),
-                    scene.Id + ": only the road fleet's and the house kits' pieces are left to another route");
+                    scene.Id + ": only the road fleet's, the house kits' and the shared set pieces are left to another route");
             }
         }
 
@@ -138,10 +147,46 @@ namespace HiddenHarbours.Tests.RigBaking
         }
 
         [Test]
-        public void ALitPicturesNightIsItsDaysSize()
+        public void ANightPictureIsItsDaysSize()
         {
             foreach (string name in Pictures().Where(n => n.EndsWith("_night")))
                 Assert.That(PngSize(Sprites + name + ".png"), Is.EqualTo(PngSize(Sprites + name.Substring(0, name.Length - 6) + ".png")), name);
+        }
+
+        /// <summary>The warm-glass steps (edge, mid, centre) and the one-step-darker shade of a dim pane.</summary>
+        static readonly Color32[] Glass =
+        {
+            new Color32(0xc8, 0x8b, 0x3d, 255), new Color32(0xe6, 0xb3, 0x5a, 255), new Color32(0xf6, 0xd6, 0x8b, 255), new Color32(0x93, 0x60, 0x2b, 255),
+        };
+
+        /// <summary>
+        /// Ruled 12-05: the night picture carries warm window glass in flat steps and nothing else. No lamp, no sign
+        /// light and no pool on the ground is painted in; the game lights each lamp from the sidecar's list.
+        /// </summary>
+        [Test]
+        public void ANightPictureHoldsOnlyWarmGlass()
+        {
+            foreach (string name in Pictures().Where(n => n.EndsWith("_night")))
+            {
+                var tex = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+                try
+                {
+                    Assert.That(tex.LoadImage(File.ReadAllBytes(Sprites + name + ".png"), false), Is.True, name + " does not decode");
+                    int glass = 0, other = 0;
+                    foreach (Color32 c in tex.GetPixels32())
+                    {
+                        if (c.a == 0) continue;
+                        if (c.a == 255 && Glass.Any(g => g.r == c.r && g.g == c.g && g.b == c.b)) glass++;
+                        else other++;
+                    }
+                    Assert.That(glass, Is.GreaterThan(0), name + " lights no pane");
+                    Assert.That(other, Is.EqualTo(0), name + ": pixels that are not warm glass");
+                }
+                finally
+                {
+                    UnityEngine.Object.DestroyImmediate(tex);
+                }
+            }
         }
 
         [Test]

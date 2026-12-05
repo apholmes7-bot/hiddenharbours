@@ -2,7 +2,7 @@
  "schema": "hidden-harbours/nmc-town-piece@1",
  "key": "fence_36aa04",
  "piece": "fence",
- "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.0 (the record names NmcStores, whose props file was not delivered)",
+ "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.1 (12-05: the settled look rules) (the record names NmcStores, whose props file was not delivered)",
  "scenes": [
   "nmcPlaza"
  ],
@@ -21,21 +21,21 @@
  "ppu": 32,
  "sprite": {
   "file": "fence_36aa04.png",
-  "w": 17,
-  "h": 442,
+  "w": 20,
+  "h": 445,
   "pivotPx": [
-   8,
-   243
+   9,
+   245
   ],
   "pivotUnity": [
-   0.471,
-   0.45
+   0.45,
+   0.449
   ],
   "inkPx": [
-   7,
-   7,
-   8,
-   433
+   6,
+   6,
+   11,
+   436
   ]
  },
  "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 2)",
@@ -43,6 +43,7 @@
   0,
   0
  ],
+ "dotsFlattened": 719,
  "from": "the model’s dims, turned to the row’s facing",
  "height": 1.8,
  "walk": "solid",
