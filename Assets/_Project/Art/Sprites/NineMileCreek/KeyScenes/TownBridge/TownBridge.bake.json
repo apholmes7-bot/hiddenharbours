@@ -15,7 +15,7 @@
    },
    {
     "path": "lib/coastalPass.js",
-    "sha256Lf": "041b0bc32040c10a1bafc57da1d3f19e76047285c2b802861cff67caca5b166d"
+    "sha256Lf": "bc6066038cfe002900f2a813dee4592a3ade32f8a13c5eeeb0f27132b53584da"
    },
    {
     "path": "nmcSetPieces.js",
@@ -648,7 +648,10 @@
    "standsOn": "ground",
    "walk": "deck: the roadway drivable, the sidewalks walkable; the parapets block",
    "lightsJson": "[{\"at\":[-5.07,-7.2,10.08],\"reachM\":6.5,\"intensity\":0.85,\"colour\":\"#ffcf86\",\"when\":\"dusk\"},{\"at\":[-3.99,-7.2,10.08],\"reachM\":6.5,\"intensity\":0.85,\"colour\":\"#ffcf86\",\"when\":\"dusk\"},{\"at\":[3.99,-7.2,10.08],\"reachM\":6.5,\"intensity\":0.85,\"colour\":\"#ffcf86\",\"when\":\"dusk\"},{\"at\":[5.07,-7.2,10.08],\"reachM\":6.5,\"intensity\":0.85,\"colour\":\"#ffcf86\",\"when\":\"dusk\"},{\"at\":[-5.07,4.3,10.08],\"reachM\":6.5,\"intensity\":0.85,\"colour\":\"#ffcf86\",\"when\":\"dusk\"},{\"at\":[-3.99,4.3,10.08],\"reachM\":6.5,\"intensity\":0.85,\"colour\":\"#ffcf86\",\"when\":\"dusk\"},{\"at\":[3.99,4.3,10.08],\"reachM\":6.5,\"intensity\":0.85,\"colour\":\"#ffcf86\",\"when\":\"dusk\"},{\"at\":[5.07,4.3,10.08],\"reachM\":6.5,\"intensity\":0.85,\"colour\":\"#ffcf86\",\"when\":\"dusk\"},{\"at\":[-4.51,-17.5,8.16],\"reachM\":4,\"intensity\":0.7,\"colour\":\"#ffcf86\",\"when\":\"dusk\"},{\"at\":[4.51,-17.5,8.16],\"reachM\":4,\"intensity\":0.7,\"colour\":\"#ffcf86\",\"when\":\"dusk\"},{\"at\":[-4.51,17.5,8.16],\"reachM\":4,\"intensity\":0.7,\"colour\":\"#ffcf86\",\"when\":\"dusk\"},{\"at\":[4.51,17.5,8.16],\"reachM\":4,\"intensity\":0.7,\"colour\":\"#ffcf86\",\"when\":\"dusk\"}]",
-   "emits": "o.lit from the lamp rule (dusk to dawn)"
+   "emits": "o.lit from the lamp rule (dusk to dawn)",
+   "lampKind": "incandescent",
+   "lampColour": "#ffcf86",
+   "era": "rustic"
   },
   {
    "id": "structure.nmc_river_wall_00",
@@ -664,7 +667,10 @@
    "standsOn": "ground",
    "walk": "solid; its cap and railing block",
    "lightsJson": "",
-   "emits": ""
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
   },
   {
    "id": "structure.nmc_river_wall_01",
@@ -680,7 +686,10 @@
    "standsOn": "ground",
    "walk": "solid; its cap and railing block",
    "lightsJson": "",
-   "emits": ""
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
   },
   {
    "id": "structure.nmc_river_wall_02",
@@ -696,7 +705,10 @@
    "standsOn": "ground",
    "walk": "solid; its cap and railing block",
    "lightsJson": "",
-   "emits": ""
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
   },
   {
    "id": "structure.nmc_river_wall_03",
@@ -712,7 +724,10 @@
    "standsOn": "ground",
    "walk": "solid; its cap and railing block",
    "lightsJson": "",
-   "emits": ""
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
   },
   {
    "id": "structure.nmc_river_wall_04",
@@ -728,7 +743,10 @@
    "standsOn": "ground",
    "walk": "solid; its cap and railing block",
    "lightsJson": "",
-   "emits": ""
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
   },
   {
    "id": "structure.nmc_river_wall_05",
@@ -744,7 +762,10 @@
    "standsOn": "ground",
    "walk": "solid; its cap and railing block",
    "lightsJson": "",
-   "emits": ""
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
   },
   {
    "id": "structure.nmc_river_wall_06",
@@ -760,7 +781,10 @@
    "standsOn": "ground",
    "walk": "solid; its cap and railing block",
    "lightsJson": "",
-   "emits": ""
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
   },
   {
    "id": "structure.nmc_river_wall_07",
@@ -776,7 +800,10 @@
    "standsOn": "ground",
    "walk": "solid; its cap and railing block",
    "lightsJson": "",
-   "emits": ""
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
   },
   {
    "id": "structure.nmc_river_wall_08",
@@ -792,7 +819,10 @@
    "standsOn": "ground",
    "walk": "solid; its cap and railing block",
    "lightsJson": "",
-   "emits": ""
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
   },
   {
    "id": "structure.nmc_river_wall_09",
@@ -808,7 +838,10 @@
    "standsOn": "ground",
    "walk": "solid; its cap and railing block",
    "lightsJson": "",
-   "emits": ""
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
   },
   {
    "id": "structure.nmc_river_wall_10",
@@ -824,7 +857,10 @@
    "standsOn": "ground",
    "walk": "solid; its cap and railing block",
    "lightsJson": "",
-   "emits": ""
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
   },
   {
    "id": "structure.nmc_river_wall_11",
@@ -840,7 +876,10 @@
    "standsOn": "ground",
    "walk": "solid; its cap and railing block",
    "lightsJson": "",
-   "emits": ""
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
   },
   {
    "id": "structure.nmc_river_wall_12",
@@ -856,7 +895,10 @@
    "standsOn": "ground",
    "walk": "solid; its cap and railing block",
    "lightsJson": "",
-   "emits": ""
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
   },
   {
    "id": "structure.nmc_town_north_00",
@@ -872,7 +914,10 @@
    "standsOn": "ground",
    "walk": "deck; the rail blocks",
    "lightsJson": "",
-   "emits": ""
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
   },
   {
    "id": "structure.nmc_town_north_01",
@@ -888,7 +933,10 @@
    "standsOn": "ground",
    "walk": "deck; the rail blocks",
    "lightsJson": "",
-   "emits": ""
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
   },
   {
    "id": "structure.nmc_town_north_02",
@@ -904,7 +952,10 @@
    "standsOn": "ground",
    "walk": "deck; the rail blocks",
    "lightsJson": "",
-   "emits": ""
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
   },
   {
    "id": "structure.nmc_town_north_03",
@@ -920,7 +971,10 @@
    "standsOn": "ground",
    "walk": "deck; the rail blocks",
    "lightsJson": "",
-   "emits": ""
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
   },
   {
    "id": "structure.nmc_town_north_04",
@@ -936,7 +990,10 @@
    "standsOn": "ground",
    "walk": "deck; the rail blocks",
    "lightsJson": "",
-   "emits": ""
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
   },
   {
    "id": "structure.nmc_town_north_05",
@@ -952,7 +1009,10 @@
    "standsOn": "ground",
    "walk": "deck; the rail blocks",
    "lightsJson": "",
-   "emits": ""
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
   },
   {
    "id": "structure.nmc_town_south_00",
@@ -968,7 +1028,10 @@
    "standsOn": "ground",
    "walk": "deck; the rail blocks",
    "lightsJson": "",
-   "emits": ""
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
   },
   {
    "id": "structure.nmc_town_south_01",
@@ -984,7 +1047,10 @@
    "standsOn": "ground",
    "walk": "deck; the rail blocks",
    "lightsJson": "",
-   "emits": ""
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
   },
   {
    "id": "structure.nmc_town_south_02",
@@ -1000,7 +1066,10 @@
    "standsOn": "ground",
    "walk": "deck; the rail blocks",
    "lightsJson": "",
-   "emits": ""
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
   },
   {
    "id": "structure.nmc_town_south_03",
@@ -1016,7 +1085,10 @@
    "standsOn": "ground",
    "walk": "deck; the rail blocks",
    "lightsJson": "",
-   "emits": ""
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
   },
   {
    "id": "structure.nmc_town_south_04",
@@ -1032,7 +1104,10 @@
    "standsOn": "ground",
    "walk": "deck; the rail blocks",
    "lightsJson": "",
-   "emits": ""
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
   },
   {
    "id": "structure.nmc_town_north_spur_01",
@@ -1048,7 +1123,10 @@
    "standsOn": "ground",
    "walk": "deck; the rail blocks",
    "lightsJson": "",
-   "emits": ""
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
   },
   {
    "id": "structure.nmc_wall_stairs_01",
@@ -1064,7 +1142,10 @@
    "standsOn": "ground",
    "walk": "stairs",
    "lightsJson": "",
-   "emits": ""
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
   },
   {
    "id": "structure.nmc_town_north_spur_02",
@@ -1080,7 +1161,10 @@
    "standsOn": "ground",
    "walk": "deck; the rail blocks",
    "lightsJson": "",
-   "emits": ""
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
   },
   {
    "id": "structure.nmc_town_north_spur_03",
@@ -1096,7 +1180,10 @@
    "standsOn": "ground",
    "walk": "deck; the rail blocks",
    "lightsJson": "",
-   "emits": ""
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
   },
   {
    "id": "structure.nmc_wall_stairs_02",
@@ -1112,7 +1199,10 @@
    "standsOn": "ground",
    "walk": "stairs",
    "lightsJson": "",
-   "emits": ""
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
   },
   {
    "id": "structure.nmc_bank_stairs_01",
@@ -1128,7 +1218,10 @@
    "standsOn": "ground",
    "walk": "stairs",
    "lightsJson": "",
-   "emits": ""
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
   },
   {
    "id": "structure.nmc_bank_stairs_02",
@@ -1144,7 +1237,10 @@
    "standsOn": "ground",
    "walk": "stairs",
    "lightsJson": "",
-   "emits": ""
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
   },
   {
    "id": "structure.nmc_river_deck",
@@ -1160,7 +1256,10 @@
    "standsOn": "ground",
    "walk": "deck; the railing blocks; stairs at its west end",
    "lightsJson": "[{\"at\":[-6,-4.9,8.8],\"reachM\":4.2,\"intensity\":0.55,\"colour\":\"#ffbe6a\",\"when\":\"dusk\"},{\"at\":[-2,-4.9,8.8],\"reachM\":4.2,\"intensity\":0.55,\"colour\":\"#ffbe6a\",\"when\":\"dusk\"},{\"at\":[2,-4.9,8.8],\"reachM\":4.2,\"intensity\":0.55,\"colour\":\"#ffbe6a\",\"when\":\"dusk\"},{\"at\":[6,-4.9,8.8],\"reachM\":4.2,\"intensity\":0.55,\"colour\":\"#ffbe6a\",\"when\":\"dusk\"}]",
-   "emits": "o.lit from the lamp rule (dusk to dawn)"
+   "emits": "o.lit from the lamp rule (dusk to dawn)",
+   "lampKind": "incandescent",
+   "lampColour": "#ffbe6a",
+   "era": "rustic"
   },
   {
    "id": "prop.nmc_boardwalk_lamp_n_01",
@@ -1176,7 +1275,10 @@
    "standsOn": "ground",
    "walk": "solid",
    "lightsJson": "[{\"at\":[0,0,3.3],\"reachM\":5.5,\"intensity\":0.8,\"colour\":\"#ffcb7e\",\"when\":\"dusk\"}]",
-   "emits": "o.lit from the lamp rule (dusk to dawn)"
+   "emits": "o.lit from the lamp rule (dusk to dawn)",
+   "lampKind": "incandescent",
+   "lampColour": "#ffcb7e",
+   "era": "rustic"
   },
   {
    "id": "prop.nmc_boardwalk_lamp_n_02",
@@ -1192,7 +1294,10 @@
    "standsOn": "ground",
    "walk": "solid",
    "lightsJson": "[{\"at\":[0,0,3.3],\"reachM\":5.5,\"intensity\":0.8,\"colour\":\"#ffcb7e\",\"when\":\"dusk\"}]",
-   "emits": "o.lit from the lamp rule (dusk to dawn)"
+   "emits": "o.lit from the lamp rule (dusk to dawn)",
+   "lampKind": "incandescent",
+   "lampColour": "#ffcb7e",
+   "era": "rustic"
   },
   {
    "id": "prop.nmc_boardwalk_lamp_n_03",
@@ -1208,7 +1313,10 @@
    "standsOn": "ground",
    "walk": "solid",
    "lightsJson": "[{\"at\":[0,0,3.3],\"reachM\":5.5,\"intensity\":0.8,\"colour\":\"#ffcb7e\",\"when\":\"dusk\"}]",
-   "emits": "o.lit from the lamp rule (dusk to dawn)"
+   "emits": "o.lit from the lamp rule (dusk to dawn)",
+   "lampKind": "incandescent",
+   "lampColour": "#ffcb7e",
+   "era": "rustic"
   },
   {
    "id": "prop.nmc_boardwalk_lamp_n_04",
@@ -1224,7 +1332,10 @@
    "standsOn": "ground",
    "walk": "solid",
    "lightsJson": "[{\"at\":[0,0,3.3],\"reachM\":5.5,\"intensity\":0.8,\"colour\":\"#ffcb7e\",\"when\":\"dusk\"}]",
-   "emits": "o.lit from the lamp rule (dusk to dawn)"
+   "emits": "o.lit from the lamp rule (dusk to dawn)",
+   "lampKind": "incandescent",
+   "lampColour": "#ffcb7e",
+   "era": "rustic"
   },
   {
    "id": "prop.nmc_boardwalk_lamp_n_05",
@@ -1240,7 +1351,10 @@
    "standsOn": "ground",
    "walk": "solid",
    "lightsJson": "[{\"at\":[0,0,3.3],\"reachM\":5.5,\"intensity\":0.8,\"colour\":\"#ffcb7e\",\"when\":\"dusk\"}]",
-   "emits": "o.lit from the lamp rule (dusk to dawn)"
+   "emits": "o.lit from the lamp rule (dusk to dawn)",
+   "lampKind": "incandescent",
+   "lampColour": "#ffcb7e",
+   "era": "rustic"
   },
   {
    "id": "prop.nmc_boardwalk_lamp_n_06",
@@ -1256,7 +1370,10 @@
    "standsOn": "ground",
    "walk": "solid",
    "lightsJson": "[{\"at\":[0,0,3.3],\"reachM\":5.5,\"intensity\":0.8,\"colour\":\"#ffcb7e\",\"when\":\"dusk\"}]",
-   "emits": "o.lit from the lamp rule (dusk to dawn)"
+   "emits": "o.lit from the lamp rule (dusk to dawn)",
+   "lampKind": "incandescent",
+   "lampColour": "#ffcb7e",
+   "era": "rustic"
   },
   {
    "id": "prop.nmc_boardwalk_lamp_n_07",
@@ -1272,7 +1389,10 @@
    "standsOn": "ground",
    "walk": "solid",
    "lightsJson": "[{\"at\":[0,0,3.3],\"reachM\":5.5,\"intensity\":0.8,\"colour\":\"#ffcb7e\",\"when\":\"dusk\"}]",
-   "emits": "o.lit from the lamp rule (dusk to dawn)"
+   "emits": "o.lit from the lamp rule (dusk to dawn)",
+   "lampKind": "incandescent",
+   "lampColour": "#ffcb7e",
+   "era": "rustic"
   },
   {
    "id": "prop.nmc_boardwalk_lamp_n_08",
@@ -1288,7 +1408,10 @@
    "standsOn": "ground",
    "walk": "solid",
    "lightsJson": "[{\"at\":[0,0,3.3],\"reachM\":5.5,\"intensity\":0.8,\"colour\":\"#ffcb7e\",\"when\":\"dusk\"}]",
-   "emits": "o.lit from the lamp rule (dusk to dawn)"
+   "emits": "o.lit from the lamp rule (dusk to dawn)",
+   "lampKind": "incandescent",
+   "lampColour": "#ffcb7e",
+   "era": "rustic"
   },
   {
    "id": "prop.nmc_boardwalk_lamp_s_01",
@@ -1304,7 +1427,10 @@
    "standsOn": "ground",
    "walk": "solid",
    "lightsJson": "[{\"at\":[0,0,3.3],\"reachM\":5.5,\"intensity\":0.8,\"colour\":\"#ffcb7e\",\"when\":\"dusk\"}]",
-   "emits": "o.lit from the lamp rule (dusk to dawn)"
+   "emits": "o.lit from the lamp rule (dusk to dawn)",
+   "lampKind": "incandescent",
+   "lampColour": "#ffcb7e",
+   "era": "rustic"
   },
   {
    "id": "prop.nmc_boardwalk_lamp_s_02",
@@ -1320,7 +1446,10 @@
    "standsOn": "ground",
    "walk": "solid",
    "lightsJson": "[{\"at\":[0,0,3.3],\"reachM\":5.5,\"intensity\":0.8,\"colour\":\"#ffcb7e\",\"when\":\"dusk\"}]",
-   "emits": "o.lit from the lamp rule (dusk to dawn)"
+   "emits": "o.lit from the lamp rule (dusk to dawn)",
+   "lampKind": "incandescent",
+   "lampColour": "#ffcb7e",
+   "era": "rustic"
   },
   {
    "id": "prop.nmc_boardwalk_lamp_s_03",
@@ -1336,7 +1465,10 @@
    "standsOn": "ground",
    "walk": "solid",
    "lightsJson": "[{\"at\":[0,0,3.3],\"reachM\":5.5,\"intensity\":0.8,\"colour\":\"#ffcb7e\",\"when\":\"dusk\"}]",
-   "emits": "o.lit from the lamp rule (dusk to dawn)"
+   "emits": "o.lit from the lamp rule (dusk to dawn)",
+   "lampKind": "incandescent",
+   "lampColour": "#ffcb7e",
+   "era": "rustic"
   },
   {
    "id": "prop.nmc_boardwalk_lamp_s_04",
@@ -1352,7 +1484,10 @@
    "standsOn": "ground",
    "walk": "solid",
    "lightsJson": "[{\"at\":[0,0,3.3],\"reachM\":5.5,\"intensity\":0.8,\"colour\":\"#ffcb7e\",\"when\":\"dusk\"}]",
-   "emits": "o.lit from the lamp rule (dusk to dawn)"
+   "emits": "o.lit from the lamp rule (dusk to dawn)",
+   "lampKind": "incandescent",
+   "lampColour": "#ffcb7e",
+   "era": "rustic"
   },
   {
    "id": "prop.nmc_boardwalk_lamp_s_05",
@@ -1368,7 +1503,10 @@
    "standsOn": "ground",
    "walk": "solid",
    "lightsJson": "[{\"at\":[0,0,3.3],\"reachM\":5.5,\"intensity\":0.8,\"colour\":\"#ffcb7e\",\"when\":\"dusk\"}]",
-   "emits": "o.lit from the lamp rule (dusk to dawn)"
+   "emits": "o.lit from the lamp rule (dusk to dawn)",
+   "lampKind": "incandescent",
+   "lampColour": "#ffcb7e",
+   "era": "rustic"
   },
   {
    "id": "prop.nmc_boardwalk_lamp_s_06",
@@ -1384,7 +1522,10 @@
    "standsOn": "ground",
    "walk": "solid",
    "lightsJson": "[{\"at\":[0,0,3.3],\"reachM\":5.5,\"intensity\":0.8,\"colour\":\"#ffcb7e\",\"when\":\"dusk\"}]",
-   "emits": "o.lit from the lamp rule (dusk to dawn)"
+   "emits": "o.lit from the lamp rule (dusk to dawn)",
+   "lampKind": "incandescent",
+   "lampColour": "#ffcb7e",
+   "era": "rustic"
   },
   {
    "id": "prop.nmc_street_lamp_w_01",
@@ -1400,7 +1541,10 @@
    "standsOn": "ground",
    "walk": "solid",
    "lightsJson": "[{\"at\":[0,0,4.1],\"reachM\":5.5,\"intensity\":0.8,\"colour\":\"#ffcb7e\",\"when\":\"dusk\"}]",
-   "emits": "o.lit from the lamp rule (dusk to dawn)"
+   "emits": "o.lit from the lamp rule (dusk to dawn)",
+   "lampKind": "sodium",
+   "lampColour": "#ff9a3c",
+   "era": "mid"
   },
   {
    "id": "prop.nmc_street_lamp_w_02",
@@ -1416,7 +1560,10 @@
    "standsOn": "ground",
    "walk": "solid",
    "lightsJson": "[{\"at\":[0,0,4.1],\"reachM\":5.5,\"intensity\":0.8,\"colour\":\"#ffcb7e\",\"when\":\"dusk\"}]",
-   "emits": "o.lit from the lamp rule (dusk to dawn)"
+   "emits": "o.lit from the lamp rule (dusk to dawn)",
+   "lampKind": "sodium",
+   "lampColour": "#ff9a3c",
+   "era": "mid"
   },
   {
    "id": "prop.nmc_street_lamp_w_03",
@@ -1432,7 +1579,10 @@
    "standsOn": "ground",
    "walk": "solid",
    "lightsJson": "[{\"at\":[0,0,4.1],\"reachM\":5.5,\"intensity\":0.8,\"colour\":\"#ffcb7e\",\"when\":\"dusk\"}]",
-   "emits": "o.lit from the lamp rule (dusk to dawn)"
+   "emits": "o.lit from the lamp rule (dusk to dawn)",
+   "lampKind": "sodium",
+   "lampColour": "#ff9a3c",
+   "era": "mid"
   },
   {
    "id": "prop.nmc_street_lamp_w_04",
@@ -1448,7 +1598,10 @@
    "standsOn": "ground",
    "walk": "solid",
    "lightsJson": "[{\"at\":[0,0,4.1],\"reachM\":5.5,\"intensity\":0.8,\"colour\":\"#ffcb7e\",\"when\":\"dusk\"}]",
-   "emits": "o.lit from the lamp rule (dusk to dawn)"
+   "emits": "o.lit from the lamp rule (dusk to dawn)",
+   "lampKind": "sodium",
+   "lampColour": "#ff9a3c",
+   "era": "mid"
   },
   {
    "id": "prop.nmc_street_lamp_w_05",
@@ -1464,7 +1617,10 @@
    "standsOn": "ground",
    "walk": "solid",
    "lightsJson": "[{\"at\":[0,0,4.1],\"reachM\":5.5,\"intensity\":0.8,\"colour\":\"#ffcb7e\",\"when\":\"dusk\"}]",
-   "emits": "o.lit from the lamp rule (dusk to dawn)"
+   "emits": "o.lit from the lamp rule (dusk to dawn)",
+   "lampKind": "sodium",
+   "lampColour": "#ff9a3c",
+   "era": "mid"
   }
  ],
  "gameplay": [

@@ -21,6 +21,12 @@ const SCENES = [{ suffix: 'town_bridge', folder: 'TownBridge' }, { suffix: 'the_
 const SKY = { time: 14, cloud: 0.1, wind: 0.3 }, PPU = 32, KIT_FAMILY = 'NmcSetPieces';
 const SCHEMA = 'hidden-harbours/nmc-key-scene-bake@1';
 const WATER_MATERIALS = ['foam', 'waterLip'];          // the kit's picture-only water ramps: never in a gameplay sprite
+// lamp kind, cast colour and era for every placement that carries lights (the game lights each lamp; nothing is painted lit).
+// First match on the placement id wins. A null colour keeps the colour the scene record gives the lamp.
+const LAMPS = [
+  { match: /^prop\.nmc_street_lamp_/, kind: 'sodium', colour: '#ff9a3c', era: 'mid' },          // Water Street's pole lamps
+  { match: /./, kind: 'incandescent', colour: null, era: 'rustic' },                             // cast lanterns on the granite bridge, the boardwalks and the river deck
+];
 const KEYLINES = ['#1a1c22', '#101d21'];               // the retired outline colour and the kit's own keyline (ADR 0031)
 
 const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
@@ -145,6 +151,8 @@ function surfaces(SP, s, g) {
     strip('block', d.box[0], d.sidewalks[0][0]), strip('block', d.sidewalks[1][1], d.box[1])];
 }
 
+function lampOf(p) { const L = p.record['nmc.lights']; if (!L || !L.length) return { lampKind: '', lampColour: '', era: '' };
+  const r = LAMPS.find(q => q.match.test(p.id)); return { lampKind: r.kind, lampColour: r.colour || L[0].colour, era: r.era }; }
 function bakeScene(ctx, scene, outRoot, log) {
   const SP = ctx.NmcSetPieces, P = plan(scene), folder = ART + '/' + scene.folder, dir = path.join(outRoot, folder);
   fs.mkdirSync(dir, { recursive: true });
@@ -160,7 +168,7 @@ function bakeScene(ctx, scene, outRoot, log) {
       w: b.w, h: b.h, pivotX: b.px, pivotY: b.py, rgbaSha256: sha(Buffer.from(b.rgba)), usedBy: s.usedBy.map(p => p.id) });
     manifest.gameplay.push({ sprite: s.sprite, piece: s.piece, sidecar: 'docs/art/rigs/nmc-set-pieces-kit/gameplay/' + s.piece + '.gameplay.json', ...lean(g), surfaces: surfaces(SP, s, g) });
     for (const p of s.usedBy) manifest.placements.push({ id: p.id, sprite: s.sprite, piece: p.Piece, atX: p.At[0], atY: p.At[1], z: p.Z, dir: p.Dir, hasSortY: p.HasSortY, sortY: p.SortY, layer: p.Layer, standsOn: p.StandsOn,
-      walk: p.Walk, lightsJson: p.record['nmc.lights'] ? JSON.stringify(p.record['nmc.lights']) : '', emits: p.record['nmc.emits'] || '' });
+      walk: p.Walk, lightsJson: p.record['nmc.lights'] ? JSON.stringify(p.record['nmc.lights']) : '', emits: p.record['nmc.emits'] || '', ...lampOf(p) });
     if (log) log(P.rec.id + '  ' + file + '  ' + b.w + 'x' + b.h + '  pivot ' + b.px + ',' + b.py + '  used by ' + s.usedBy.length);
   }
   manifest.placements.sort((a, b) => P.mine.findIndex(p => p.id === a.id) - P.mine.findIndex(p => p.id === b.id));
@@ -177,4 +185,4 @@ if (require.main === module) {
   for (const scene of SCENES) { const m = bakeScene(ctx, scene, outRoot, console.log); console.log('WROTE ' + m.folder + ': ' + m.sprites.length + ' sprites for ' + m.placements.length + ' placements'); }
   console.log('DONE in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s');
 }
-module.exports = { ROOT, KIT, ART, RECORDS, SCENES, SCRIPTS, SKY, PPU, SCHEMA, KEYLINES, WATER_MATERIALS, load, plan, bakeSprite, bakeScene, readRecord, png, readPng, sha, shaLf, spriteMeta, idHex, idInt };
+module.exports = { LAMPS, ROOT, KIT, ART, RECORDS, SCENES, SCRIPTS, SKY, PPU, SCHEMA, KEYLINES, WATER_MATERIALS, load, plan, bakeSprite, bakeScene, readRecord, png, readPng, sha, shaLf, spriteMeta, idHex, idInt };

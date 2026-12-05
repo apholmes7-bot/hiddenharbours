@@ -45,6 +45,29 @@
      riserPath(type,size,dir,opts) }. */
 (function (root) {
   const K = root.IsoSolid;
+  // FLAT STEPPED TONES (owner ruling 2026-12-04: boats, buoys and what stands on their decks).
+  // The shared turntable (isoSolid.js, untouched) orders a 4x4 dither between two ramp steps
+  // wherever a face's tone falls between them. flatTones() lands each face's tone exactly ON its
+  // nearer step for the facing being drawn (a ramp bias, the lever `b` already is), so the dither
+  // never fires and every face is one flat colour. Same ramps, same number of steps. {flat:false}
+  // is the A/B and renders exactly as before.
+  const FLAT_TONES = true;
+  function flatTones(F, MATS, dir, elev, o){
+    if (!(o && o.flat != null ? o.flat : FLAT_TONES)) return F;
+    const B = K.camBasis({ dir, elev }), L = K.LN, first = MATS[Object.keys(MATS)[0]];
+    return F.map((f) => {
+      const M = MATS[f.mat] || first, s = (M.ramp.length - 1) / 4;   // the turntable's ramp scale
+      if (!(s > 0)) return f;                                          // a one-colour ramp has no step
+      const p = f.v.map(([x, y, z]) => K.proj(x, y, z, B, 0, 0));
+      const ux = p[1].xr - p[0].xr, uy = p[1].yr - p[0].yr, uz = p[1].zr - p[0].zr;
+      const vx = p[2].xr - p[0].xr, vy = p[2].yr - p[0].yr, vz = p[2].zr - p[0].zr;
+      let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+      const m = Math.hypot(nx, ny, nz) || 1; nx /= m; ny /= m; nz /= m;
+      const t = (nx * L[0] + (ny * B.se + nz * B.ce) * L[1] + (-ny * B.ce + nz * B.se) * L[2]) * K.GAIN
+              + K.BIAS + (f.b || 0);
+      return Object.assign({}, f, { b: (f.b || 0) + (Math.round(t * s) - t * s) / s });
+    });
+  }
   const S = 32, DEG = Math.PI/180, KEY = '#0f1614';
   const CE = Math.cos(40*DEG), SE = Math.sin(40*DEG);   // default camera elevation terms
   const G = 9.81, RHO = 1025;
@@ -611,7 +634,7 @@
       MATS['M_'+k] = { ramp: ramp(base) };
     }
 
-    return K.paint(F, { W:c.W, H:c.H, cx:c.cx, cy:c.cy - dy, dir, elev:opts.elev, key:KEY,
+    return K.paint(flatTones(F, MATS, dir, opts.elev, opts), { W:c.W, H:c.H, cx:c.cx, cy:c.cy - dy, dir, elev:opts.elev, key:KEY,
       keyline: opts.keyline!=null?opts.keyline:false, MATS });
   }
   function sheet(type, opts){ const o=[]; for(let d=0;d<8;d++) o.push(render(type,d,opts)); return o; }

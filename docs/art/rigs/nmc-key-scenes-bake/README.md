@@ -75,5 +75,5 @@ drive, walk and block strips. The steps still owed:
 
 - One sprite per run of wall or boardwalk means 40 textures. Pack them in a SpriteAtlas when they are placed.
 - The sprites are the daytime, unlit bake. The lamps' glow and their light pools come from the record's `lights`
-  (carried in each placement's `lightsJson`), which the placement step has to turn into lights that cast shadows.
+  (carried in each placement's `lightsJson`, with `lampKind`, `lampColour` and `era` beside it), which the placement step has to turn into lights that cast shadows.
 - The kit can also draw each piece's cast shadow on the ground (`NmcSetPieces.castShadow`); this bake does not write it.

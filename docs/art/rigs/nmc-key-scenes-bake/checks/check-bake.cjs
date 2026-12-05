@@ -27,6 +27,7 @@ for (const scene of B.SCENES) {
   row(JSON.stringify(M.otherKits.map(o => o.id)) === JSON.stringify(P.others.map(o => o.id)), tag + '.others', P.others.length + ' piece(s) of other kits listed, not baked here');
   row(JSON.stringify(M.sprites.map(s => s.sprite)) === JSON.stringify(P.sprites.map(s => s.sprite)) && new Set(M.sprites.map(s => s.guid)).size === M.sprites.length, tag + '.sprites', M.sprites.length + ' sprites, unique names and guids');
   row(M.placements.every(q => M.sprites.some(s => s.sprite === q.sprite && s.usedBy.includes(q.id))), tag + '.used', 'every placement names a sprite that names it back');
+  row(M.placements.every(q => q.lightsJson ? ['sodium', 'incandescent'].includes(q.lampKind) && /^#[0-9a-f]{6}$/.test(q.lampColour) && ['rustic', 'mid', 'contemporary'].includes(q.era) : !q.lampKind && !q.era), tag + '.lamps', M.placements.filter(q => q.lightsJson).length + ' lit placements carry a lamp kind, a cast colour and an era; nothing is painted lit');
   const files = fs.readdirSync(dir).sort(), want = M.sprites.flatMap(s => [s.file, s.file + '.meta']).concat([scene.folder + '.bake.json', scene.folder + '.bake.json.meta']).sort();
   row(JSON.stringify(files) === JSON.stringify(want), tag + '.files', 'the folder holds the manifest, the sprites and their metas, nothing else');
   const fails = { png: [], repeat: [], meta: [], alpha: [], keyline: [], specks: [], pivot: [], sidecar: [] };

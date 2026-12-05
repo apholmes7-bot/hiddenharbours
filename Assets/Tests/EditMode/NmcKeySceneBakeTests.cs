@@ -75,6 +75,10 @@ namespace HiddenHarbours.Tests.EditMode
             public float atY;
             public float z;
             public int dir;
+            public string lightsJson = "";
+            public string lampKind = "";
+            public string lampColour = "";
+            public string era = "";
         }
 
         [Serializable]
@@ -278,6 +282,26 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.GreaterOrEqual(int.Parse(maps.Groups[2].Value), PixelsPerMetre, "sun map texels a metre");
             StringAssert.Contains("if (!o.outline && o.flat !== false) flat(fr, px);", kit, "the light ends with the flat pass");
             Assert.IsFalse(File.Exists(Abs("docs/art/rigs/nmc-key-scenes-bake/look.cjs")), "no second look pass after the bake");
+        }
+
+        [Test]
+        public void EveryLitPlacementCarriesItsLampKindColourAndEra()
+        {
+            // The game lights each lamp; the art supplies the data and paints no light.
+            string[] kinds = { "sodium", "incandescent", "fluorescent", "mercury", "neon", "navigation" };
+            string[] eras = { "rustic", "mid", "contemporary" };
+            foreach (string folder in Folders)
+                foreach (PlacementRow p in Read(folder).placements)
+                {
+                    if (string.IsNullOrEmpty(p.lightsJson))
+                    {
+                        Assert.IsEmpty(p.lampKind, p.id + ": no lights, no lamp kind");
+                        continue;
+                    }
+                    CollectionAssert.Contains(kinds, p.lampKind, p.id + ": lamp kind");
+                    CollectionAssert.Contains(eras, p.era, p.id + ": era");
+                    Assert.IsTrue(System.Text.RegularExpressions.Regex.IsMatch(p.lampColour, "^#[0-9a-f]{6}$"), p.id + ": lamp colour is a hex colour");
+                }
         }
 
         [Test]

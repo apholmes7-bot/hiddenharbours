@@ -15,7 +15,7 @@
    },
    {
     "path": "lib/coastalPass.js",
-    "sha256Lf": "041b0bc32040c10a1bafc57da1d3f19e76047285c2b802861cff67caca5b166d"
+    "sha256Lf": "bc6066038cfe002900f2a813dee4592a3ade32f8a13c5eeeb0f27132b53584da"
    },
    {
     "path": "nmcSetPieces.js",
@@ -154,7 +154,10 @@
    "standsOn": "ground",
    "walk": "the blocks and shelves are rock, standable; the water is not walkable",
    "lightsJson": "",
-   "emits": ""
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
   },
   {
    "id": "structure.nmc_falls_deck",
@@ -170,7 +173,10 @@
    "standsOn": "ground",
    "walk": "deck; the railing blocks on three sides; open to its landing",
    "lightsJson": "",
-   "emits": ""
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
   },
   {
    "id": "structure.nmc_falls_deck_landing",
@@ -186,7 +192,10 @@
    "standsOn": "ground",
    "walk": "deck; the rail blocks",
    "lightsJson": "",
-   "emits": ""
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
   },
   {
    "id": "prop.nmc_lookout_rail",
@@ -202,7 +211,10 @@
    "standsOn": "ground",
    "walk": "solid",
    "lightsJson": "",
-   "emits": ""
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
   },
   {
    "id": "prop.nmc_lookout_bench",
@@ -218,7 +230,10 @@
    "standsOn": "ground",
    "walk": "solid; sit",
    "lightsJson": "",
-   "emits": ""
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
   },
   {
    "id": "prop.nmc_falls_sign",
@@ -234,7 +249,10 @@
    "standsOn": "ground",
    "walk": "solid",
    "lightsJson": "",
-   "emits": ""
+   "emits": "",
+   "lampKind": "",
+   "lampColour": "",
+   "era": ""
   }
  ],
  "gameplay": [
