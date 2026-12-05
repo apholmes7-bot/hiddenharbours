@@ -82,8 +82,9 @@ re-import.
     - Details that must show (knobs, louvres, the radio's knobs) are drawn 2 px or larger.
   - **Board-wall seams are half a tone step**: the colour halfway between a ramp step and the next darker
     one. This applies to the painted boards, the beadboard dado and the ceiling boards.
-  - The existing interior sheets keep their dither, speckle and keyline, so these read flatter and cleaner
-    beside them.
+  - Since the default branch's flat-tone re-bake (merged here at d92b2fa975), the existing room and
+    furniture sheets are flat too. Where the keyline was, they draw a ring one ramp step darker than the
+    surface it borders. These sheets draw no ring, so their edges are a step softer beside them.
 
 ## 3. Importing the sheets
 
@@ -425,13 +426,13 @@ Checked against the furniture set (`Assets/_Project/Art/Sprites/Interiors/Props`
 These are the known faults in the art as it stands, looked at side by side with `Interior_sageCottage` and
 the existing upper sheets at 1x and 4x.
 
-1. **Flatter and cleaner than the cottages.** There is no dither, speckle or outline (owner rules), so
-   big floors and walls are cleaner blocks of one tone than the stippled, outlined cottage sheets beside
-   them.
-2. **Reused pieces still have the outline.** The furniture and fixtures this list reuses (bed, chair,
-   table, dresser, sea chest, cook stove, kitchen and bathroom fixtures) are existing sheets with the
-   old near-black keyline. Next to the new outline-free pieces they will look heavier until they are
-   re-baked; that is outside this folder.
+1. **No tone ring.** The re-baked cottages (default branch, d92b2fa975) are flat like these, but they draw
+   a 1 px ring one tone step darker round every shape where the keyline used to be. These sheets have no
+   ring, so their edges read a step softer next to them. Adding the same ring is a small change to the
+   script if it is wanted.
+2. **Some reused pieces still have the old outline.** On the default branch the bed, chair, table,
+   dresser and sea chest are re-baked flat. The cook stove and the kitchen and bathroom fixtures are not
+   yet; the coordinator says they are being re-baked locally.
 3. **Board seams are faint now.** At half a tone step the 0.24 m seams read as faint lines at 1x, not
    stripes. The beadboard dado still shows a fine 3 px rhythm.
 4. **The rooms look empty bare.** That is the room-sheet contract (section 3). The sage cottage's painted-in
