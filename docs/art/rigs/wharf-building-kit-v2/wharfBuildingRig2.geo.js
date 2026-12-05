@@ -86,6 +86,54 @@
     corrugated: (u, v) => { const f = md(u, 0.24) / 0.24; return f < 0.14 ? -1 : f < 0.34 ? 0 : f < 0.56 ? 1 : 0; },
     rusted: (u, v) => { const f = md(u, 0.24) / 0.24; let b = f < 0.14 ? -1 : (f > 0.34 && f < 0.56) ? 1 : 0; if (md(v, 2.3) < 0.05) b -= 1; return b; },
   };
+  /* ---- 12-05 ruling: no dots, no outlines. The textures in flat stepped tones (s.flat, the default) -------------------------
+     Every mark a texture makes is at least two screen pixels across at the steepest foreshortening a face gets (32 px/m;
+     walls rise at 24.5 px/m, a run seen at 45 degrees at 22.6 px/m), so a course line runs unbroken and a joint is a block,
+     not a fleck. A shingle, board, block or stone keeps its own tone as a whole; nothing smaller than one carries a tone of
+     its own. What projection still breaks up the rig cleans on the frame (WharfBuilding2's despeckle, FLAT_TEX.speck).
+     Tunables here; {flat:false} draws the old textures byte for byte. */
+  const FLAT_TEX = {
+    roofLine: 0.07, wallLine: 0.085, line: 0.07, joint: 0.10,   // m: a course shadow on a roof / a wall, any other groove, a butt joint
+    shingle: { course: 0.30, width: 0.36, dark: 0.14 }, clapboard: { lap: 0.30 }, boardBatten: { pitch: 0.50, lit: 0.10, shadow: 0.10 },
+    corrugated: { pitch: 0.40, shadow: 0.10, lit: 0.10, litAt: 0.20 }, block: { course: 0.30, width: 0.60, dark: 0.12 }, conc: { cell: 0.6, dark: 0.15 },
+    rubble: { course: 0.28, width: 0.50, dark: 0.3 }, boards: { pitch: 0.30, dark: 0.22 }, planks: { course: 0.24, butt: 1.8, dark: 0.2 },
+    vboards: { pitch: 0.24, dark: 0.2 }, slats: { pitch: 0.18 }, grate: { pitch: 0.20 }, mesh: { pitch: 0.20 }, concFloor: { grid: 2.4, cell: 0.5, dark: 0.1 },
+    ice: { cell: 0.25 }, net: { pitch: 0.24 },
+    asphaltGrey: { course: 0.25, tab: 0.40, slot: 0.56, dark: 0.12 }, asphaltBrown: { course: 0.24, wMin: 0.24, wSpan: 0.22, dark: 0.2 },
+    metalSeam: { pitch: 0.45, shadow: 0.08, lit: 0.08 }, roofCorr: { pitch: 0.40, shadow: 0.10, lit: 0.10, litAt: 0.20 }, rustedLap: { pitch: 2.3, line: 0.10 },
+    weather: { cu: 0.9, cv: 0.7, lowU: 0.30, lowV: 0.20, lowH: 0.32 },   // the weathering flecks: big cells, and the splash band's cells no smaller than a mark
+    speck: 4,                                                     // px: a patch of one texture tone smaller than this on its face takes the tone around it
+  };
+  const FT = FLAT_TEX, row0 = (v, c) => Math.floor(v / c);
+  const corrF = (Q) => (u) => { const f = md(u, Q.pitch); return f < Q.shadow ? -1 : (f >= Q.litAt && f < Q.litAt + Q.lit) ? 1 : 0; };
+  const TEXF = {
+    shingle: (u, v) => { const Q = FT.shingle, row = row0(v, Q.course); if (md(v, Q.course) < FT.wallLine) return -1; const uu = u + (row & 1) * Q.width * 0.5; if (md(uu, Q.width) < FT.joint) return -1; return hsh(Math.floor(uu / Q.width), row, 7) < Q.dark ? -1 : 0; },
+    clapboard: (u, v) => md(v, FT.clapboard.lap) < FT.wallLine ? -1 : 0,
+    boardBatten: (u, v) => { const Q = FT.boardBatten, j = md(u, Q.pitch); return j < Q.lit ? 1 : j < Q.lit + Q.shadow ? -1 : 0; },
+    corrugated: corrF(FT.corrugated),
+    block: (u, v) => { const Q = FT.block, row = row0(v, Q.course), uu = u + (row & 1) * Q.width * 0.5; if (md(v, Q.course) < FT.line || md(uu, Q.width) < FT.joint) return -1; return hsh(Math.floor(uu / Q.width), row, 19) < Q.dark ? -1 : 0; },
+    conc: (u, v) => { const Q = FT.conc; if (md(v, Q.cell) < FT.line) return -1; return hsh(Math.floor(u / Q.cell), Math.floor(v / Q.cell), 23) < Q.dark ? -1 : 0; },
+    rubble: (u, v) => { const Q = FT.rubble, row = row0(v, Q.course), uu = u + (row & 1) * Q.width * 0.5; if (md(v, Q.course) < FT.line || md(uu, Q.width) < FT.joint) return -2; return hsh(Math.floor(uu / Q.width), row, 23) < Q.dark ? -1 : 0; },
+    boards: (u, v) => { const Q = FT.boards, i = Math.floor(u / Q.pitch); if (md(u, Q.pitch) < FT.line) return -1; return hsh(i, 3, 11) < Q.dark ? -1 : 0; },
+    planks: (u, v) => { const Q = FT.planks, i = row0(v, Q.course); if (md(v, Q.course) < FT.line) return -1; if (md(u + i * 0.9, Q.butt) < FT.joint) return -1; return hsh(i, 9, 17) < Q.dark ? -1 : 0; },
+    vboards: (u, v) => { const Q = FT.vboards; return md(u, Q.pitch) < FT.line ? -1 : (hsh(Math.floor(u / Q.pitch), 7, 29) < Q.dark ? -1 : 0); },
+    slats: (u, v) => md(v, FT.slats.pitch) < FT.line ? -1 : 0,
+    grate: (u, v) => (md(u, FT.grate.pitch) < FT.line || md(v, FT.grate.pitch) < FT.line) ? 0 : -1,
+    mesh: (u, v) => (md(u, FT.mesh.pitch) < FT.line || md(v, FT.mesh.pitch) < FT.line) ? 1 : -1,
+    concFloor: (u, v) => { const Q = FT.concFloor; if (md(u, Q.grid) < FT.line || md(v, Q.grid) < FT.line) return -1; return hsh(Math.floor(u / Q.cell), Math.floor(v / Q.cell), 31) < Q.dark ? -1 : 0; },
+    ice: (u, v) => { const c = FT.ice.cell, k = hsh(Math.floor(u / c), Math.floor(v / c), 37); return k < 0.3 ? -1 : k > 0.85 ? 1 : 0; },
+    net: (u, v) => { const P = FT.net.pitch; return (md(u + v, P) < FT.line || md(u - v, P) < FT.line) ? 1 : 0; },
+  };
+  const ROOFTEXF = {
+    asphaltGrey: (u, v) => { const Q = FT.asphaltGrey, row = row0(v, Q.course), f = md(v, Q.course); if (f < FT.roofLine) return -1; const uu = u + (row & 1) * Q.tab * 0.5; if (f < Q.course * Q.slot && md(uu, Q.tab) < FT.joint) return -1; return hsh(Math.floor(uu / Q.tab), row, 43) < Q.dark ? -1 : 0; },
+    asphaltBrown: (u, v) => { const Q = FT.asphaltBrown, row = row0(v, Q.course); if (md(v, Q.course) < FT.roofLine) return -1; let x = u + hsh(row, 1, 47) * 0.3, k = 0, w = 0;
+      for (;;) { w = Q.wMin + hsh(row, k, 49) * Q.wSpan; if (x < w) break; x -= w; k++; if (k > 400) break; } if (x < FT.joint) return -1; return hsh(row * 31 + k, 3, 51) < Q.dark ? -1 : 0; },
+    metalSeam: (u, v) => { const Q = FT.metalSeam, j = md(u, Q.pitch); return j < Q.shadow ? -1 : j < Q.shadow + Q.lit ? 1 : 0; },
+    corrugated: corrF(FT.roofCorr),
+    rusted: (u, v) => { let b = corrF(FT.roofCorr)(u); if (md(v, FT.rustedLap.pitch) < FT.rustedLap.line) b -= 1; return b; },
+  };
+  const FLATOF = new Map(); for (const k in TEX) FLATOF.set(TEX[k], TEXF[k]); for (const k in ROOFTEX) FLATOF.set(ROOFTEX[k], ROOFTEXF[k]);
+  const SIDTEXF = { shingle: TEXF.shingle, clapboard: TEXF.clapboard, boardBatten: TEXF.boardBatten, corrugated: TEXF.corrugated };
   const WSTYLE = { twoOverTwo: { cols: 2, rows: 2 }, sixOverSix: { cols: 3, rows: 4 }, oneOverOne: { cols: 1, rows: 2 }, industrial: { cols: 3, rows: 3, steel: true } };
 
   // ---- types and presets (pass 1's massing ranges; the fish plant's floor rises to the dock) ---------------------------
@@ -147,6 +195,7 @@
     const dhT = { doubleBarn: Math.min(s.wallH * 0.84, 2.8), slidingBarn: Math.min(s.wallH * 0.84, 2.8), plank: 2.15, rollUp: Math.min(s.wallH * 0.86, 3.4), personnel: 2.1 };
     s.dw = dwT[s.door]; s.dh = dhT[s.door]; if (s.loftKind === 'loft') s.dh = Math.min(s.dh, s.loftZ - s.fH - 0.25); s.dh = Math.max(2.0, s.dh);
     if (s.loft === 'door' && s.loftKind !== 'loft') s.loft = 'window';
+    s.flat = o.flat !== false;                                    // 12-05: flat textures (FLAT_TEX) and flat light; {flat:false} draws the old picture
     return s;
   }
 
@@ -435,7 +484,8 @@
         Hpx.push({ u0: hl - c - 0.36, u1: hl - c + 0.36, z0: zc, z1: zc + ch, walk: false, kind: 'win', room: 'ground', style: 'industrial' });
         Hnx.push({ u0: c + hl - 0.36, u1: c + hl + 0.36, z0: zc, z1: zc + ch, walk: false, kind: 'win', room: 'ground', style: 'industrial' }); } }
     // walls
-    const sid = SIDTEX[s.siding], wxTex = (u, v) => { let b = sid(u, v); if (s.weather > 0.05) { if (hsh(Math.floor(u / 0.9), Math.floor(v / 0.7), 91 + s.seed) < s.weather * 0.16) b -= 1; if (v < fz + 0.32 && hsh(Math.floor(u / 0.13), Math.floor(v / 0.1), 93) < s.weather * 0.55) b -= 1; } return b; };
+    const sid = SIDTEX[s.siding], wxTex = s.flat ? ((sf, Q) => (u, v) => { let b = sf(u, v); if (s.weather > 0.05) { if (hsh(Math.floor(u / Q.cu), Math.floor(v / Q.cv), 91 + s.seed) < s.weather * 0.16) b -= 1; if (v < fz + Q.lowH && hsh(Math.floor(u / Q.lowU), Math.floor(v / Q.lowV), 93) < s.weather * 0.55) b -= 1; } return b; })(SIDTEXF[s.siding], FT.weather)
+      : (u, v) => { let b = sid(u, v); if (s.weather > 0.05) { if (hsh(Math.floor(u / 0.9), Math.floor(v / 0.7), 91 + s.seed) < s.weather * 0.16) b -= 1; if (v < fz + 0.32 && hsh(Math.floor(u / 0.13), Math.floor(v / 0.1), 93) < s.weather * 0.55) b -= 1; } return b; };
     const peel = (!C.lc && !s.metalBody && s.siding !== 'shingle' && s.siding !== 'corrugated' && s.body !== 'greyShingle') ? clamp((1 - s.kept) * 0.36 * (0.3 + s.weather), 0, 0.3) : 0;
     const inTex = s.type === 'processing' ? TEX.block : TEX.boards, inMat = s.type === 'processing' ? 'insideP' : 'inside';
     const wO = (o) => Object.assign({ tex: wxTex, t, inTex, inMat, alt: peel > 0 ? 'bare' : null, altP: peel, z0: fz }, o);
@@ -666,9 +716,10 @@
 
   // ---- assembly -----------------------------------------------------------------------------------------------------------
   function assemble(o, dir, lc) { const s = resolve(o), C = { s, out: [], walls0: [], walls1: [], segs0: [], solids0: [], solids1: [], holes1: [], ladders: [], stairs: [], st: [], lamps: [], stacks: [], foot: [], dir: s.cut ? (dir | 0) : null, lc: !!lc, pseed: 0 };
-    build(C); C.foot.unshift({ id: 'building', x0: -s.hw - 0.05, x1: s.hw + 0.05, y0: -s.hl - 0.05, y1: s.hl + 0.05, walk: false });
+    build(C); if (s.flat) for (const f of C.out) if (f.tex && FLATOF.has(f.tex)) f.tex = FLATOF.get(f.tex);   // 12-05: every texture in its flat form
+    C.foot.unshift({ id: 'building', x0: -s.hw - 0.05, x1: s.hw + 0.05, y0: -s.hl - 0.05, y1: s.hl + 0.05, walk: false });
     return C; }
 
-  root.WharfBuildingGeo2 = { BODY, TRIM, PAINT, ROOFS, RAMP, WPROP, TEX, ROOFTEX, WSTYLE, TYPES, PRESETS, SHAPES, SIDINGS, DOORS, ROOF_KEYS, CUPOLAS, WINDOWS, PLINTHS,
+  root.WharfBuildingGeo2 = { BODY, TRIM, PAINT, ROOFS, RAMP, WPROP, TEX, ROOFTEX, FLAT_TEX, WSTYLE, TYPES, PRESETS, SHAPES, SIDINGS, DOORS, ROOF_KEYS, CUPOLAS, WINDOWS, PLINTHS,
     resolve, mats, assemble, gableTop, hsh, clamp, r3, mix };
 })(typeof globalThis !== 'undefined' ? globalThis : window);

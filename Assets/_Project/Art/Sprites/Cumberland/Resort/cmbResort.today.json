@@ -10,7 +10,7 @@
    },
    {
     "path": "nmc-set-pieces-kit/lib/coastalPass.js",
-    "sha256Lf": "041b0bc32040c10a1bafc57da1d3f19e76047285c2b802861cff67caca5b166d"
+    "sha256Lf": "bc6066038cfe002900f2a813dee4592a3ade32f8a13c5eeeb0f27132b53584da"
    },
    {
     "path": "plaza-stores/nmcStores.js",
@@ -1875,7 +1875,7 @@
   "CmbResort_Lodge.png": {
    "w": 2081,
    "h": 732,
-   "sha256": "a7a6fc849c68c2cc8c7aec25d4b87d8ac5467c901a8bae9fcb9d67c24ac6b55d"
+   "sha256": "d4923908710044d10a5432affb42dfd8dd85123120f1405082fa599eb5510e2e"
   },
   "CmbResort_Lodge_glow.png": {
    "w": 2081,
@@ -1885,7 +1885,7 @@
   "CmbResort_Cottage_a.png": {
    "w": 264,
    "h": 248,
-   "sha256": "4a32ddc04448c4454bcc20af7b63ad35eb8dd88a5e6838452c5653e3a698a514"
+   "sha256": "f10087a92d5e8bc342f3cac980d64f35bf17901c0d0a6652182d909289b0f666"
   },
   "CmbResort_Cottage_a_glow.png": {
    "w": 264,
@@ -1895,7 +1895,7 @@
   "CmbResort_Cottage_b.png": {
    "w": 232,
    "h": 301,
-   "sha256": "a66fff38915abb6184e27322f77630b10e3775b2bfe6c5c610bc2a882b580522"
+   "sha256": "b62918845a2a6acbdd140d62b24d4c883a569b41cffc19a62956640d818aeffd"
   },
   "CmbResort_Cottage_b_glow.png": {
    "w": 232,
@@ -1905,7 +1905,7 @@
   "CmbResort_Cottage_c.png": {
    "w": 279,
    "h": 259,
-   "sha256": "a7a37caa5bbfaddf40a4f09b21614d0ba15a5ec927701f865c4d7a40dd3ef54b"
+   "sha256": "bb2b51d2784ea25a44c6ebfeb5b0e064c8dda99387e96a932d1f9827ec8572d6"
   },
   "CmbResort_Cottage_c_glow.png": {
    "w": 279,
@@ -1915,7 +1915,7 @@
   "CmbResort_Cottage_aTurned.png": {
    "w": 264,
    "h": 248,
-   "sha256": "919cbba9e9fe3ff673b7195b4692ab0cd0b1c3bac586573b0565d41e241cfde6"
+   "sha256": "6f581c302e8990f87711c6e5af7a25897ee7e494028c0555066b2f27c2a2e28a"
   },
   "CmbResort_Cottage_aTurned_glow.png": {
    "w": 264,
@@ -1925,42 +1925,42 @@
   "CmbResort_TerraceTable.png": {
    "w": 68,
    "h": 66,
-   "sha256": "29f3cbbd46bd2026b7e2376dda553190027310c6bb277964c581311b8c964461"
+   "sha256": "251da0a33e8d426e15fd163cadd09dc61b4e592f56f6ff025774aee4eeafe1b6"
   },
   "CmbResort_Umbrella_open.png": {
    "w": 78,
    "h": 76,
-   "sha256": "bad5ad55e630e9d1a7b5e53df5fa0e0eb520bd2543b9179f1c8ac3ec649fa316"
+   "sha256": "c840c297065fd62135939ae9dc9f1b635c170943393943c6a632b8108fab9b83"
   },
   "CmbResort_Umbrella_closed.png": {
    "w": 10,
    "h": 65,
-   "sha256": "af27a4dd0da30bf1e7594dc9feea6bcbc95204e4f45be544bb801c3eeccd13d0"
+   "sha256": "77c1335eff0bff20daa55c35c1b3b491410e22d46aa590dad5297e5526ff8d76"
   },
   "CmbResort_Lounger.png": {
    "w": 30,
    "h": 58,
-   "sha256": "668641ed389538424b73187be79ca11795c3cf0c0680f4deaf9427fc6ed81165"
+   "sha256": "d5b46983e2a1aff43d6f125db1ede551fb6847d9e2eb0cc134fe7f1246f73272"
   },
   "CmbResort_Planter.png": {
    "w": 44,
    "h": 32,
-   "sha256": "eeb78f9f5aa0dba1cf8a7993d40b619b8d5f19c8c8face164814370586241493"
+   "sha256": "5526006938e7e25c6b4def2b845a3dc0ddcedb2bc9455a300b2cbd7f89644b13"
   },
   "CmbResort_Croquet.png": {
    "w": 377,
    "h": 154,
-   "sha256": "91011732cb46e2944df561bc5917ad305541c3fba6712522ba2d1cd7ee22d17c"
+   "sha256": "b14cdcb36b3018044a3b083b41c2829cabee71041e4d053191d69d26da1f141e"
   },
   "CmbResort_Walk_00.png": {
    "w": 268,
    "h": 83,
-   "sha256": "831a346d1d21644b186788234e5cd5ddd423fc2de24ea32c51f8df88d377f869"
+   "sha256": "d90e75676520a4af7ebde54bb6f6455e2fa8bfca19e8f5bdd574a40efdf6a71f"
   },
   "CmbResort_Walk_01.png": {
    "w": 261,
    "h": 100,
-   "sha256": "637bed1db792e5c5a27a81ae7825739bbc8eed7bb0201247e0b061692f82e3d3"
+   "sha256": "6be961b7d9d786dac9262d833256626945177d0081a6722dd2f35589c8a45288"
   },
   "CmbResort_Walk_02.png": {
    "w": 246,
@@ -1970,82 +1970,82 @@
   "CmbResort_Walk_03.png": {
    "w": 241,
    "h": 138,
-   "sha256": "958a2f9d4d935cc15cc352ff035a35dba45efa3c80bdd06a65e279adfd3874a8"
+   "sha256": "c425732a064894e6777d270d4d687c5047813e172ef453be82fb53b73ade8eb5"
   },
   "CmbResort_Walk_04.png": {
    "w": 235,
    "h": 142,
-   "sha256": "66e857f8657d08754db1481994233e4f866fabac65148dfdac872c002cb82c68"
+   "sha256": "778cedb743d1494fec5d8c65e301955199d910a5b176782bf19d58c83621f233"
   },
   "CmbResort_Walk_05.png": {
    "w": 226,
    "h": 149,
-   "sha256": "158f41555ab5cb38dbb69deee21de390fb1c04559b9b485fc129cf01d21c84f5"
+   "sha256": "7303b9848b36fa024e9f7878883cfdb72ebc022a7bf2d1e02908968018374619"
   },
   "CmbResort_Walk_06.png": {
    "w": 225,
    "h": 150,
-   "sha256": "2d84982af9a669fc3d8d1561445c48c5b5e516d629e463a7668a36ab3c3bf807"
+   "sha256": "6000be3227271bf0d89aad51793318d9866570836a938a28e057cd819485f5ae"
   },
   "CmbResort_Walk_07.png": {
    "w": 219,
    "h": 153,
-   "sha256": "abe4975ff1ad9f9c15745b5d6f818d322b3c2213e1729feede6576961111771e"
+   "sha256": "b37f54ea92eb5d7cd7ed0531f9c067314a3a2b0c507707795fdda1c7a1b70b04"
   },
   "CmbResort_Walk_08.png": {
    "w": 207,
    "h": 159,
-   "sha256": "c032a82370ec759683eeac632ed37a22499e15cbd1c1e600e1995aac383d8108"
+   "sha256": "b88e1696aaf957ae656b184e8147c9f44dcb1bb41d48481cbad8e3d275664895"
   },
   "CmbResort_Walk_09.png": {
    "w": 201,
    "h": 160,
-   "sha256": "2706ca4df21f95ef47f320fbd82f03e0f78876c65e41003054371be0a68d1b35"
+   "sha256": "75e1d9bd72173021f13366fbb6c0d6c30fca2817831f57fc61e1f66c9d5f492a"
   },
   "CmbResort_Walk_10.png": {
    "w": 168,
    "h": 168,
-   "sha256": "cadfd3b7c7a8e2edf8c79194f625cf6586620758772f88eb94211d1d76df5156"
+   "sha256": "4acfbecdeb2a7438908a113693209b9de8c0badc7c3e1495440a11316aebefdb"
   },
   "CmbResort_Walk_11.png": {
    "w": 137,
    "h": 177,
-   "sha256": "769144fed0eed6b6b05171b87bc42d6365dbebf98d6066f57925eed254b996c4"
+   "sha256": "a45cd494dae38ddc54e7a0d4496d35b7d5d7b6dd62df38bbdbc6c125045fa011"
   },
   "CmbResort_BankSteps.png": {
    "w": 160,
    "h": 556,
-   "sha256": "e63d05e4daf56f8be75d09b9966811f1bfd162880066b2adfdcbb1f0adcd7a90"
+   "sha256": "c024d49575d5c32b62c9f03d7f90c17c0dd83fd65f17f6edf3db9ee2048c00ed"
   },
   "CmbResort_PathLamp.png": {
    "w": 10,
    "h": 39,
-   "sha256": "d01f36027fb5ff78d4ba9199ebd9ec83bfcd566bfcadc70a4a2fe724b1a49ff3"
+   "sha256": "22e99238a5be6e6dfc6e555044c0ac8499bab71a601d6d411e052594e882e134"
   },
   "CmbResort_GateSign.png": {
    "w": 114,
    "h": 76,
-   "sha256": "1aa68e833ed791806a15320928cfa671bce0c2b952a5fbcf3fa8e456f2bb8ca0"
+   "sha256": "2cee4b1f3808837c20a1b786dd2c11f281ba318ea0a3fcd52fc7e94414febe79"
   },
   "CmbResort_WalkStraight.png": {
    "w": 308,
    "h": 61,
-   "sha256": "b57bd94b68c4f033f36b46400ab2c549fd06395b8c211342f61e9e55d4d87dc4"
+   "sha256": "6553a6e591aea451acbaa0a9427721bac3ddb0dbd41a7b58d14ed279c1f4c5a8"
   },
   "CmbResort_WalkBend.png": {
    "w": 422,
    "h": 44,
-   "sha256": "2d931a414f49373280ba51ffe48f343b2b7e89a4122a31b6d02dadaf0ab85044"
+   "sha256": "e0f0bf7bfab59ad49739051ee7270609938579b64ca4f91edba71633e1b9548a"
   },
   "CmbResort_WalkSteps.png": {
    "w": 618,
    "h": 74,
-   "sha256": "83f350f59e426e65a9ff32eea4818c0769af7585bb008567e7de87bd2564d12a"
+   "sha256": "475079a43412fc52535e1ca68518b7e6c2f6323e896acdb43f38fa3b218e841e"
   },
   "CmbResort_WalkEnd.png": {
    "w": 562,
    "h": 57,
-   "sha256": "c4c08d54ef9e80d0b904afa1395c6d3875071de44a5362abdaa43db450bb6457"
+   "sha256": "377a493156cfb2a2aa80bb3b69197f4f043049a0706ca58860a25061ee6b933b"
   }
  },
  "sidecars": {
