@@ -37,7 +37,7 @@
     poolW: ['#1b6f86', '#23869d', '#2e9db3', '#3db3c6', '#55c6d5', '#74d6e1'], poolDeep: ['#134f6d', '#196383', '#207898', '#2a8dab', '#37a1bc', '#4ab4ca'],
     poolTile: ['#3d6f86', '#4c849b', '#5d99af', '#71adc1', '#89c0d0', '#a4d1dd'], poolCope: ['#8b887c', '#a3a094', '#bab7ab', '#cfccc0', '#e0ddd2', '#eeebe2'],
     poolDeck: ['#77756c', '#8c8a80', '#a19f95', '#b5b3a9', '#c8c6bc', '#d9d7ce'], courtB: ['#234a70', '#2c5c88', '#376f9f', '#4582b4', '#5796c6', '#6daad5'],
-    courtG: ['#234f36', '#2c6143', '#377451', '#448760', '#539a71', '#66ad84'], courtBlack: ['#17191b', '#1e2123', '#26292c', '#2f3336', '#393d41', '#44494d'],
+    courtG: ['#234f36', '#2c6143', '#377451', '#448760', '#539a71', '#66ad84'], courtBlack: ['#17191b', '#1e2123', '#26292c', '#2f3336', '#393d41', '#44494d'], courtFence: ['#5d686b', '#6b7679', '#7a8588', '#8a9497', '#9aa3a6', '#aab2b5'],
     campRoofG: ['#22352e', '#2b443a', '#365347', '#426355', '#4f7464', '#5d8574'], campClap: ['#868a85', '#9fa39d', '#b8bcb5', '#ced1ca', '#dfe1da', '#edeee8'],
   };
   for (const k in RAMPS) if (!NS.RAMP[k]) NS.RAMP[k] = RAMPS[k];
@@ -166,9 +166,9 @@
       const Sf = s > 0 ? P(-iw) : [[b, -iw, zb], [a, -iw, zb], [a, -iw, zr], [b, -iw, ze]], Nf = s > 0 ? [[b, iw, zb], [a, iw, zb], [a, iw, zr], [b, iw, ze]] : [[a, iw, zb], [b, iw, zb], [b, iw, ze], [a, iw, zr]];
       F(C, Sf, cm, { tag: 'tent.bunk' }); F(C, Nf, cm, { tag: 'tent.bunk' }); const top = [[a, -iw, zr], [b, -iw, ze], [b, iw, ze], [a, iw, zr]]; F(C, s > 0 ? top : top.slice().reverse(), cm, { tag: 'tent.bunk', b: 1 });
       const end = [[b, -iw, zb], [b, iw, zb], [b, iw, ze], [b, -iw, ze]]; F(C, s > 0 ? end : end.slice().reverse(), cm, { tag: 'tent.bunk', tex: TEX.campSeam, uv: [[-iw, zb], [iw, zb], [iw, ze], [-iw, ze]] });
-      const em = 'win:' + (C.win++), ms = [[lo + 0.25, -iw - 0.012, zb + 0.14], [hi - 0.25, -iw - 0.012, zb + 0.14], [hi - 0.25, -iw - 0.012, zb + 0.5], [lo + 0.25, -iw - 0.012, zb + 0.5]]; F(C, ms, 'campMesh', { tag: 'tent.mesh', em }); F(C, ms.map(p => [p[0], -p[1], p[2]]).reverse(), 'campMesh', { tag: 'tent.mesh', em }); }
-    const S = face('S', QC), N = face('N', QC); for (const [a, b] of [[e0 + 0.3, D.eD - 0.6], [D.eD + 0.6, e1 - 0.3]]) { const em = 'win:' + (C.win++); F(C, [S(a, zBox + 0.22, 0.012), S(b, zBox + 0.22, 0.012), S(b, zt - 0.34, 0.012), S(a, zt - 0.34, 0.012)], 'campMesh', { tag: 'tent.mesh', em }); }
-    { const em = 'win:' + (C.win++); F(C, [N(e0 + 0.4, zBox + 0.22, 0.012), N(e1 - 0.4, zBox + 0.22, 0.012), N(e1 - 0.4, zt - 0.34, 0.012), N(e0 + 0.4, zt - 0.34, 0.012)], 'campMesh', { tag: 'tent.mesh', em }); }
+      const em = 'win:' + (C.win++), ms = [[lo + 0.25, -iw - 0.012, zb + 0.14], [hi - 0.25, -iw - 0.012, zb + 0.14], [hi - 0.25, -iw - 0.012, zb + 0.5], [lo + 0.25, -iw - 0.012, zb + 0.5]]; F(C, ms, 'campMesh', { tag: 'win.mesh', em }); F(C, ms.map(p => [p[0], -p[1], p[2]]).reverse(), 'campMesh', { tag: 'win.mesh', em }); }
+    const S = face('S', QC), N = face('N', QC); for (const [a, b] of [[e0 + 0.3, D.eD - 0.6], [D.eD + 0.6, e1 - 0.3]]) { const em = 'win:' + (C.win++); F(C, [S(a, zBox + 0.22, 0.012), S(b, zBox + 0.22, 0.012), S(b, zt - 0.34, 0.012), S(a, zt - 0.34, 0.012)], 'campMesh', { tag: 'win.mesh', em }); }
+    { const em = 'win:' + (C.win++); F(C, [N(e0 + 0.4, zBox + 0.22, 0.012), N(e1 - 0.4, zBox + 0.22, 0.012), N(e1 - 0.4, zt - 0.34, 0.012), N(e0 + 0.4, zt - 0.34, 0.012)], 'campMesh', { tag: 'win.mesh', em }); }
     // the door: a low panel in the box and a canvas half over it; the lamp on the roof's edge
     const M = face('S', Q); fbox(C, M, D.eD - 0.3, D.eD + 0.3, zf, zBox, 0, 0.03, 'campWhite', { tag: 'door.leaf' }); fbox(C, (u, z, off) => S(u, z, off), D.eD - 0.3, D.eD + 0.3, zBox, zt - 0.2, 0, 0.02, cm, { tag: 'door.leaf', b: -1 });
     box(C, D.eD - 0.32, D.eD + 0.32, -hw - 0.28, -hw, zf - 0.24, zf - 0.2, 'campAlu', { tag: 'door.step', topB: 1 }); porchLamp(C, (u, z, off) => [u, -hw - 0.04 - off, z], D.eD, D.zLamp + 0.24, 0.43);
@@ -283,7 +283,7 @@
     const N = face('N', H); fbox(C, N, -0.48, 0.48, 0, 2.05, 0, 0.04, 'campTeal', { tag: 'door.leaf' }); for (const u of [-3.4, 3.4]) win(C, N, u - 0.45, u + 0.45, 1.75, 2.2, 'campWhite');
     stick(C, [H.e1 + 0.5, nH + 0.1, deck], [H.e1 + 0.5, nH + 0.1, deck + 2.1], 0.06, 'steel', { tag: 'pool.shower' }); stick(C, [H.e1 + 0.5, nH + 0.1, deck + 2.1], [H.e1 + 0.5, nH - 0.25, deck + 2.05], 0.05, 'steel', { tag: 'pool.shower' }); };
 
-  // ---- the tennis court: a blue court in a green surround, its lines, its net, a black chain-link fence on posts and four lights ---------------
+  // ---- the tennis court: a blue court in a green surround, its lines, its net, a mid-grey chain-link fence on posts and four lights ---------------
   B.tennisCourt = (C) => { const D = DIM.tennisCourt(C.s.o), { hw, hd, cw, cl, sw, sl, fence } = D, ln = 0.06, zl = 0.035;
     box(C, -hw, hw, -hd, hd, -0.1, 0, 'courtG', { tag: 'court.surround' }); flat(C, -cw, cw, -cl, cl, 0.018, 'courtB', { tag: 'court.court' });
     const line = (a, b, c, d) => flat(C, a, b, c, d, zl, 'white', { tag: 'court.line', b: 2 });
@@ -292,10 +292,10 @@
     const ne = cw + 0.914; for (const e of [-ne, ne]) cyl(C, e, 0, 0.05, 0, 1.1, 6, 'courtBlack', { tag: 'net.post' }); stick(C, [-ne, 0, 1.04], [ne, 0, 1.04], 0.07, 'white', { tag: 'net.band' });
     for (const z of [0.2, 0.42, 0.64, 0.86]) stick(C, [-ne, 0, z], [ne, 0, z], 0.03, 'courtBlack', { tag: 'net.mesh' }); for (let e = -ne + 0.9; e < ne - 0.3; e += 0.9) stick(C, [e, 0, 0.08], [e, 0, 1.0], 0.03, 'courtBlack', { tag: 'net.mesh' }); stick(C, [0, 0, 0.02], [0, 0, 0.98], 0.05, 'white', { tag: 'net.strap' });
     // the fence: posts every three metres, a top, a middle and a bottom rail; the gate stands open in the east side
-    const run = (a, b) => { const ew = Math.abs(a[1] - b[1]) < 1e-6, L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(L / 3)); for (let k = 0; k <= n; k++) { const e = a[0] + (b[0] - a[0]) * k / n, nn = a[1] + (b[1] - a[1]) * k / n; cyl(C, e, nn, 0.04, 0, fence + 0.05, 6, 'courtBlack', { tag: 'fence.post' }); }
-      for (const z of [0.08, fence / 2, fence]) stick(C, [a[0], a[1], z], [b[0], b[1], z], 0.045, 'courtBlack', { tag: 'fence.rail' }); };
+    const run = (a, b) => { const ew = Math.abs(a[1] - b[1]) < 1e-6, L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(L / 3)); for (let k = 0; k <= n; k++) { const e = a[0] + (b[0] - a[0]) * k / n, nn = a[1] + (b[1] - a[1]) * k / n; cyl(C, e, nn, 0.04, 0, fence + 0.05, 6, 'courtFence', { tag: 'fence.post' }); }
+      for (const z of [0.08, fence / 2, fence]) stick(C, [a[0], a[1], z], [b[0], b[1], z], 0.045, 'courtFence', { tag: 'fence.rail' }); };
     run([-hw, -hd], [hw, -hd]); run([hw, hd], [-hw, hd]); run([-hw, hd], [-hw, -hd]); run([hw, -hd], [hw, D.gate.n0]); run([hw, D.gate.n1], [hw, hd]);
-    for (const z of [0.08, 1.0, 2.0]) stick(C, [hw, D.gate.n1, z], [hw + 1.15, D.gate.n1 + 0.3, z], 0.045, 'courtBlack', { tag: 'fence.gate' }); cyl(C, hw + 1.15, D.gate.n1 + 0.3, 0.04, 0, 2.05, 6, 'courtBlack', { tag: 'fence.gate' }); stick(C, [hw, D.gate.n0, 2.0], [hw, D.gate.n1, 2.0], 0.045, 'courtBlack', { tag: 'fence.gate' });
+    for (const z of [0.08, 1.0, 2.0]) stick(C, [hw, D.gate.n1, z], [hw + 1.15, D.gate.n1 + 0.3, z], 0.045, 'courtFence', { tag: 'fence.gate' }); cyl(C, hw + 1.15, D.gate.n1 + 0.3, 0.04, 0, 2.05, 6, 'courtFence', { tag: 'fence.gate' }); stick(C, [hw, D.gate.n0, 2.0], [hw, D.gate.n1, 2.0], 0.045, 'courtFence', { tag: 'fence.gate' });
     // the lights: a pole inside the fence, an arm over the court, a head turned down
     for (const p of D.poles) { const s = Math.sign(p.e), z = D.zLight; cyl(C, p.e, p.n, 0.07, 0, z + 0.3, 8, 'campAlu', { tag: 'light.pole' }); stick(C, [p.e, p.n, z + 0.25], [p.head, p.n, z + 0.25], 0.06, 'campAlu', { tag: 'light.arm' });
       box(C, Math.min(p.head, p.head - s * 0.5), Math.max(p.head, p.head - s * 0.5), p.n - 0.3, p.n + 0.3, z + 0.06, z + 0.22, 'campChar', { tag: 'light.head', bot: true }); F(C, [[p.head - s * 0.25 - 0.2, p.n - 0.31, z + 0.07], [p.head - s * 0.25 + 0.2, p.n - 0.31, z + 0.07], [p.head - s * 0.25 + 0.2, p.n - 0.31, z + 0.19], [p.head - s * 0.25 - 0.2, p.n - 0.31, z + 0.19]], 'glassHi', { tag: 'light.lens', em: 'win:lamp' });

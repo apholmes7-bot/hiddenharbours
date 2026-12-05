@@ -1,9 +1,9 @@
 fileFormatVersion: 2
-guid: 7ae3214977da98facfab68432d295a6b
+guid: 656e0b7e60658ed59243483f27e3252b
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 460696723704902580
+      213: -3812433102163013734
     second: NmcCamp_popup_d4_0b448652_glow
   externalObjects: {}
   serializedVersion: 13
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b73c66cfd4b45e12f5a21067a10c87a6
-      internalID: 5220334598858345740
+      spriteID: fb76817f67502de777a3b8150dfe6dcb
+      internalID: -3137149023207588324
       vertices: []
       indices: 
       edges: []
@@ -138,7 +138,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 2b44c4d4439b5f265dd14e5434c050d8
+    spriteID: 623ef6c3422925e44ad27d482ebe9284
     internalID: 0
     vertices: []
     indices: 
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      NmcCamp_popup_d4_0b448652_glow: 5220334598858345740
+      NmcCamp_popup_d4_0b448652_glow: -3137149023207588324
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

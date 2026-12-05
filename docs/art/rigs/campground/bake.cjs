@@ -10,7 +10,7 @@ const CFG = {
   out: path.join(L.ROOT, 'Assets/_Project/Art/Sprites/NineMileCreek/Campground'), gameplay: path.join(__dirname, 'gameplay'),
   files: ['north-creek-bake/shoreLaneLib.js', 'campground/nmcCampKit.js', 'camper-iso-kit/camperIsoRig.js'],
   storesFamilies: ['NmcCampKit'], notBakedHere: {},
-  note: 'The campground’s pieces as sprites, baked by node from the rig sources. Nothing here is placed in the scene.',
+  note: 'The campground’s pieces as sprites, baked by node from the rig sources. Flat tones, no outline; a glow sprite is lit window glass only and every lamp is a recorded position.',
   gameplayOf: (ctx, p, o) => ctx.NmcCampKit.gameplay(p.piece, o),
 };
 if (require.main === module) { const out = process.argv[2]; SB.bake(out ? Object.assign({}, CFG, { out: path.resolve(out) }) : CFG, { noMetas: !!out }); }
