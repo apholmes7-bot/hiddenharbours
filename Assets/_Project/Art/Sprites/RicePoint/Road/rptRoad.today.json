@@ -1,0 +1,404 @@
+{
+ "schema": "hidden-harbours/rpt-road-today@1",
+ "note": "Every Rice Point key-scene row drawn by the RptRoad library (group D: the road in and its houses) as baked: one sprite per distinct picture, each row pointing at its sprite. Written by bake.cjs; do not edit by hand.",
+ "kit": {
+  "folder": "docs/art/rigs/rice-point-kit",
+  "scripts": [
+   {
+    "path": "nmc-set-pieces-kit/lib/weatherSky.js",
+    "sha256Lf": "38300697d5fe685b4800b2a5252aa3c9f0fbcb08bad40e80f6ce3aee1e9c7062"
+   },
+   {
+    "path": "nmc-set-pieces-kit/lib/coastalPass.js",
+    "sha256Lf": "041b0bc32040c10a1bafc57da1d3f19e76047285c2b802861cff67caca5b166d"
+   },
+   {
+    "path": "plaza-stores/nmcStores.js",
+    "sha256Lf": "823ce694e88354c29183bf2f1ac613bc5cb17ac2066ad05ec074601f576452c8"
+   },
+   {
+    "path": "rice-point-kit/rptHarbour.js",
+    "sha256Lf": "9a20f55a77ef2e95dd5815c61ea9eca6a5a45d1ba2de45607afa697638fc3f0c"
+   },
+   {
+    "path": "rice-point-kit/rptRoad.js",
+    "sha256Lf": "ad5b467e5db77704889bd08b7bd58152cfdca77a5123b4b8d02f64c09f68ef95"
+   }
+  ],
+  "recordReader": {
+   "path": "nmc-shore-kit/lib/keyScene.cjs",
+   "sha256Lf": "0cf783e079305ab529bcacd76ce4bfad2f493804708a0ddccec37e52db38b512"
+  },
+  "revisions": {
+   "NmcStores": "1.1 (10-06: the side docks)",
+   "RptHarbour": "1.1 (Rice Point group A, 12-05)",
+   "RptRoad": "1.0 (Rice Point group D, 12-05)"
+  }
+ },
+ "bake": {
+  "sky": {
+   "time": 14,
+   "cloud": 0.1,
+   "wind": 0.3
+  },
+  "lit": 0,
+  "outline": false,
+  "edgeStep": 0.86,
+  "ppu": 32,
+  "dir": 4,
+  "facings": 1,
+  "turnDeg": [
+   0
+  ],
+  "importSizeCap": 4096,
+  "night": "window glass only, in two or three warm steps; lamps, sign lighting and light pools are left to the game, which lights each lamp in a sidecar’s light.lights"
+ },
+ "scenes": [
+  {
+   "id": "keyscene.rpt_road_in",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_road_in.asset",
+   "sha256Lf": "59c602a335863a5bdfe1fb18fa2d556f23e33fbded061e9b76cb9c6c5cc4b3c8",
+   "placed": false,
+   "rows": 14
+  }
+ ],
+ "recordsRead": [
+  {
+   "id": "keyscene.rpt_wharf",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_wharf.asset",
+   "sha256Lf": "134daebc44ac425bb0641b7861948692c8cf0ab988d0b87093060529355e126f"
+  },
+  {
+   "id": "keyscene.rpt_harbour_works",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_harbour_works.asset",
+   "sha256Lf": "377821e4a45cf6b708fc893f7cabec699958aaa04a637d78c88f043d7c811f32"
+  },
+  {
+   "id": "keyscene.rpt_fish_landing",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_fish_landing.asset",
+   "sha256Lf": "26abfd46adb4cd9b27613b5208730c9d170204e1650ee07e0be859ad39487dcf"
+  },
+  {
+   "id": "keyscene.rpt_beached_trawler",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_beached_trawler.asset",
+   "sha256Lf": "a0bba2d68e3194e16c5b3e50fe1a57290617f6a97eab78887d4222359382d0c1"
+  },
+  {
+   "id": "keyscene.rpt_cove_marsh",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_cove_marsh.asset",
+   "sha256Lf": "7d75a950e04e752ac7c66c1e53bb2b361629d410de4002427bd7a9156eb8be99"
+  },
+  {
+   "id": "keyscene.rpt_road_in",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_road_in.asset",
+   "sha256Lf": "59c602a335863a5bdfe1fb18fa2d556f23e33fbded061e9b76cb9c6c5cc4b3c8"
+  },
+  {
+   "id": "keyscene.rpt_point_ledges",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_point_ledges.asset",
+   "sha256Lf": "5db5c47df576dff5a5c4cea49d3112783efa70503d7a44e8b1eb7adf15e27b10"
+  }
+ ],
+ "sprites": [
+  {
+   "name": "RptRoad_strandHouse",
+   "piece": "strandHouse",
+   "kit": "RptRoad (rice-point-kit)",
+   "file": "RptRoad_strandHouse.png",
+   "w": 406,
+   "h": 311,
+   "pivotPx": [
+    203,
+    215
+   ],
+   "night": "RptRoad_strandHouse_night.png",
+   "sidecar": "gameplay/RptRoad_strandHouse.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 104526
+  },
+  {
+   "name": "RptRoad_coveHouse",
+   "piece": "coveHouse",
+   "kit": "RptRoad (rice-point-kit)",
+   "file": "RptRoad_coveHouse.png",
+   "w": 314,
+   "h": 241,
+   "pivotPx": [
+    157,
+    149
+   ],
+   "night": "RptRoad_coveHouse_night.png",
+   "sidecar": "gameplay/RptRoad_coveHouse.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 65928
+  },
+  {
+   "name": "RptRoad_brookHouse",
+   "piece": "brookHouse",
+   "kit": "RptRoad (rice-point-kit)",
+   "file": "RptRoad_brookHouse.png",
+   "w": 246,
+   "h": 396,
+   "pivotPx": [
+    123,
+    280
+   ],
+   "night": "RptRoad_brookHouse_night.png",
+   "sidecar": "gameplay/RptRoad_brookHouse.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 81452
+  },
+  {
+   "name": "RptRoad_marshCottage",
+   "piece": "marshCottage",
+   "kit": "RptRoad (rice-point-kit)",
+   "file": "RptRoad_marshCottage.png",
+   "w": 278,
+   "h": 231,
+   "pivotPx": [
+    139,
+    156
+   ],
+   "night": "RptRoad_marshCottage_night.png",
+   "sidecar": "gameplay/RptRoad_marshCottage.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 54317
+  },
+  {
+   "name": "RptRoad_wharfHouse",
+   "piece": "wharfHouse",
+   "kit": "RptRoad (rice-point-kit)",
+   "file": "RptRoad_wharfHouse.png",
+   "w": 246,
+   "h": 389,
+   "pivotPx": [
+    123,
+    287
+   ],
+   "night": "RptRoad_wharfHouse_night.png",
+   "sidecar": "gameplay/RptRoad_wharfHouse.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 80860
+  }
+ ],
+ "rows": [
+  {
+   "id": "structure.rpt_strand_house",
+   "scene": "keyscene.rpt_road_in",
+   "sprite": "RptRoad_strandHouse",
+   "at": [
+    300,
+    -62
+   ],
+   "z": 5.5,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -2.571,
+   "nightLit": true
+  },
+  {
+   "id": "structure.rpt_cove_house",
+   "scene": "keyscene.rpt_road_in",
+   "sprite": "RptRoad_coveHouse",
+   "at": [
+    140,
+    -44
+   ],
+   "z": 5.1,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -2.25,
+   "nightLit": true
+  },
+  {
+   "id": "structure.rpt_brook_house",
+   "scene": "keyscene.rpt_road_in",
+   "sprite": "RptRoad_brookHouse",
+   "at": [
+    78,
+    42
+   ],
+   "z": 6,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -3.214,
+   "nightLit": true
+  },
+  {
+   "id": "structure.rpt_marsh_cottage",
+   "scene": "keyscene.rpt_road_in",
+   "sprite": "RptRoad_marshCottage",
+   "at": [
+    -40,
+    -2
+   ],
+   "z": 4.6,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -1.928,
+   "nightLit": true
+  },
+  {
+   "id": "structure.rpt_wharf_house",
+   "scene": "keyscene.rpt_road_in",
+   "sprite": "RptRoad_wharfHouse",
+   "at": [
+    -92,
+    -57
+   ],
+   "z": 4.7,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -2.571,
+   "nightLit": true
+  }
+ ],
+ "notBakedHere": [
+  {
+   "id": "prop.rpt_strand_house_mailbox",
+   "scene": "keyscene.rpt_road_in",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), mailbox",
+   "piece": "mailbox",
+   "group": "ref",
+   "drawnBy": "the NMC mailbox"
+  },
+  {
+   "id": "prop.rpt_strand_house_fence",
+   "scene": "keyscene.rpt_road_in",
+   "kit": "NmcShoreLane (shore-lane/nmcShoreLaneProps.js), picketFence",
+   "piece": "picketFence",
+   "group": "ref",
+   "drawnBy": "the NMC shore lane picket fence"
+  },
+  {
+   "id": "prop.rpt_strand_house_clothesline",
+   "scene": "keyscene.rpt_road_in",
+   "kit": "NmcShoreLane (shore-lane/nmcShoreLaneProps.js), clothesline",
+   "piece": "clothesline",
+   "group": "ref",
+   "drawnBy": "the NMC shore lane clothesline"
+  },
+  {
+   "id": "prop.rpt_cove_house_mailbox",
+   "scene": "keyscene.rpt_road_in",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), mailbox",
+   "piece": "mailbox",
+   "group": "ref",
+   "drawnBy": "the NMC mailbox"
+  },
+  {
+   "id": "prop.rpt_cove_house_wood",
+   "scene": "keyscene.rpt_road_in",
+   "kit": "wharfDecor",
+   "piece": "woodStack",
+   "group": "ref",
+   "drawnBy": "Art/Sprites/Wharf/Decor"
+  },
+  {
+   "id": "prop.rpt_brook_house_mailbox",
+   "scene": "keyscene.rpt_road_in",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), mailbox",
+   "piece": "mailbox",
+   "group": "ref",
+   "drawnBy": "the NMC mailbox"
+  },
+  {
+   "id": "prop.rpt_brook_house_garden",
+   "scene": "keyscene.rpt_road_in",
+   "kit": "yardIso",
+   "piece": "vegRows",
+   "group": "ref",
+   "drawnBy": "the yard kit's vegetable rows"
+  },
+  {
+   "id": "prop.rpt_marsh_cottage_mailbox",
+   "scene": "keyscene.rpt_road_in",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), mailbox",
+   "piece": "mailbox",
+   "group": "ref",
+   "drawnBy": "the NMC mailbox"
+  },
+  {
+   "id": "prop.rpt_marsh_cottage_clothesline",
+   "scene": "keyscene.rpt_road_in",
+   "kit": "NmcShoreLane (shore-lane/nmcShoreLaneProps.js), clothesline",
+   "piece": "clothesline",
+   "group": "ref",
+   "drawnBy": "the NMC shore lane clothesline"
+  }
+ ],
+ "files": {
+  "RptRoad_strandHouse.png": {
+   "w": 406,
+   "h": 311,
+   "sha256": "2618ef401a485fca72a4b09efe6d349b16d5c0352af4eb128440df1224f3b14a"
+  },
+  "RptRoad_strandHouse_night.png": {
+   "w": 406,
+   "h": 311,
+   "sha256": "c110ee4579c14fd435be2d249a5113fb45489cdf280a8037bdea6180cdf4cb76"
+  },
+  "RptRoad_coveHouse.png": {
+   "w": 314,
+   "h": 241,
+   "sha256": "d15eaa1e8107aa2303e3ce82754ec9c4c72821ee0919b4276645c257db31a855"
+  },
+  "RptRoad_coveHouse_night.png": {
+   "w": 314,
+   "h": 241,
+   "sha256": "5fd2192ab5000394c261ec6ebd6a2b400f4477afbf6f25e995e5520d05d50044"
+  },
+  "RptRoad_brookHouse.png": {
+   "w": 246,
+   "h": 396,
+   "sha256": "988004780b23a4484b71af473980c89480e985db5a87ea6711d4dae54077755c"
+  },
+  "RptRoad_brookHouse_night.png": {
+   "w": 246,
+   "h": 396,
+   "sha256": "130eec7518deac2936899bd52f7575916846f3de9a20ae810f765f95c194781e"
+  },
+  "RptRoad_marshCottage.png": {
+   "w": 278,
+   "h": 231,
+   "sha256": "4b21767d725e7b38c87bcc52050688bc8d99bb39cdf3be03978052f6401f186b"
+  },
+  "RptRoad_marshCottage_night.png": {
+   "w": 278,
+   "h": 231,
+   "sha256": "38b70e9014a5dae45ce5e4b2cb96b1968ab02e1ae67067f289e918b6008afdb4"
+  },
+  "RptRoad_wharfHouse.png": {
+   "w": 246,
+   "h": 389,
+   "sha256": "6d2423c509c7cd86220a7d3978db17a2ac50297813900fe749b26a05b582face"
+  },
+  "RptRoad_wharfHouse_night.png": {
+   "w": 246,
+   "h": 389,
+   "sha256": "ee8ade67f8bbba97f689276f4cab343d41e26a37e72a3621cdc4d456f182637e"
+  }
+ },
+ "sidecars": {
+  "RptRoad_strandHouse.gameplay.json": "5398e0e7bcf1cf3e7eb0dc1d03c65d9cae1405e938caadabb96b1cc7955232f2",
+  "RptRoad_coveHouse.gameplay.json": "3424208fa091e2299be6db29115e1d37dc9a676f71fc601456ac6edb8da48381",
+  "RptRoad_brookHouse.gameplay.json": "5cf5f63561b240a824e9fc0f0b822e368c6a19a857c1cab3b830c521f864bcef",
+  "RptRoad_marshCottage.gameplay.json": "33a3b169eb5250f9a94262fe3b262a698842052616fa4c415b0ecbf0f0a5267b",
+  "RptRoad_wharfHouse.gameplay.json": "1af1e3923624dec00c91fd382456e0a1d33642334c30b9a372f155287c61b0db"
+ }
+}

@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: keyscene.rpt_road_in
   DisplayName: the road in
   RegionId: region.rice_point
-  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 29504 bytes, sha256 d1c32ed289755024af264bb10761bb0194d675c3406d2a6d1ebb038953e7e22f, scene keyscene.rpt_road_in
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 29723 bytes, sha256 6f2f4d29be9187767e1028a6be58aa239473ab8d568f7a12f3892577a485887e, scene keyscene.rpt_road_in
   Placed: 0
   Pieces:
   - Id: structure.rpt_strand_house
@@ -165,7 +165,7 @@ MonoBehaviour:
     Words: []
     Options:
     - Key: rpt.sizeM
-      Value: '[9,7,5]'
+      Value: '[9,7,5.1]'
     - Key: rpt.note
       Value: 'a small bungalow with a deck over the cove; a residence: kitchen and bathroom'
     - Key: rpt.group
@@ -245,7 +245,7 @@ MonoBehaviour:
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 2
+    Dir: 4
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -257,9 +257,9 @@ MonoBehaviour:
     Words: []
     Options:
     - Key: rpt.sizeM
-      Value: '[10,7,7.5]'
+      Value: '[7,10,7.5]'
     - Key: rpt.note
-      Value: 'a storey-and-a-half house, its door to the brook''s wood; a residence: kitchen and bathroom'
+      Value: 'a storey-and-a-half house, grey shingles, its gable end to the south (the lot is 7 wide and 10 deep): the door there, the kitchen''s back door to the brook''s wood (west); a residence: kitchen and bathroom'
     - Key: rpt.group
       Value: D
     - Key: rpt.groundZ
@@ -429,7 +429,7 @@ MonoBehaviour:
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 6
+    Dir: 4
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -441,9 +441,9 @@ MonoBehaviour:
     Words: []
     Options:
     - Key: rpt.sizeM
-      Value: '[8,7,8.5]'
+      Value: '[7,8,8.5]'
     - Key: rpt.note
-      Value: 'two storeys, clapboard: the old buyer''s house at the slip''s head, the crew''s bunkhouse once the wharf works (the package''s stage 2); a residence: kitchen and bathroom'
+      Value: 'two storeys, pale yellow clapboard, its gable end to the south (the lot is 7 wide and 8 deep), the door there, facing the yard: the old buyer''s house at the slip''s head, the crew''s bunkhouse once the wharf works (the package''s stage 2); a residence: kitchen and bathroom'
     - Key: rpt.group
       Value: D
     - Key: rpt.groundZ

@@ -1,0 +1,167 @@
+{
+ "schema": "hidden-harbours/rpt-piece@1",
+ "generatedBy": "rice-point-kit/bake.cjs, RptRoad 1.0 (Rice Point group D, 12-05)",
+ "key": "RptRoad_marshCottage",
+ "piece": "marshCottage",
+ "kit": "RptRoad (rice-point-kit)",
+ "name": "The marsh cottage",
+ "defType": "BuildingDef",
+ "scenes": [
+  "keyscene.rpt_road_in"
+ ],
+ "ids": [
+  "structure.rpt_marsh_cottage"
+ ],
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece stands square to the grid: the camera sees its roof and its south front.",
+ "sprite": {
+  "file": "RptRoad_marshCottage.png",
+  "w": 278,
+  "h": 231,
+  "pivotPx": [
+   139,
+   156
+  ],
+  "pivotUnity": [
+   0.5,
+   0.324675
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "turnDeg": 0,
+  "night": "RptRoad_marshCottage_night.png"
+ },
+ "sizeM": {
+  "e": 8,
+  "n": 6,
+  "h": 6
+ },
+ "bounds": {
+  "e": [
+   -4.3,
+   4.3
+  ],
+  "n": [
+   -3.6,
+   3.3
+  ],
+  "z": [
+   0,
+   6.01
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footM": [
+  -4,
+  4,
+  -3,
+  3
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -4,
+     -3
+    ],
+    [
+     4,
+     -3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     -4,
+     3
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -3,
+  "pivotYOffsetUnits": -1.928,
+  "southBoundary": [
+   [
+    -4,
+    -3
+   ],
+   [
+    4,
+    -3
+   ]
+  ],
+  "note": "YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. The piece is square to the grid, so one sort line holds along its whole front. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "anchors": {},
+ "stations": [],
+ "door": {
+  "at": [
+   0,
+   -3,
+   0.4
+  ],
+  "facing": "S (the front the camera sees)",
+  "px": [
+   139,
+   207.902
+  ]
+ },
+ "sign": null,
+ "options": {},
+ "light": {
+  "emitters": [
+   "win"
+  ],
+  "when": "dusk to dawn (the game’s lamp rule)",
+  "lights": [
+   {
+    "at": [
+     0.85,
+     -3.2,
+     2.45
+    ],
+    "px": [
+     166.2,
+     161.764
+    ],
+    "colour": "#ffd9a0",
+    "intensity": 0.45,
+    "reachM": 3.2,
+    "when": "night",
+    "castsShadows": true
+   }
+  ]
+ },
+ "residence": {
+  "door": {
+   "at": [
+    0,
+    -3,
+    0.4
+   ],
+   "facing": "S",
+   "px": [
+    139,
+    207.902
+   ]
+  },
+  "glowingWindows": 3,
+  "household": null,
+  "interior": {
+   "source": "the piece’s kit, rice-point-kit/rptRoad.js (KINDS.marshCottage.residence); no interior is drawn: the exterior sprite only",
+   "rooms": "one room across the front over the marsh (the stove at the west end); the kitchen at the back by the door to the road; a small bathroom beside it; a bedroom in the loft under the dormer",
+   "kitchen": true,
+   "bathroom": true
+  },
+  "interiorNote": null
+ }
+}
