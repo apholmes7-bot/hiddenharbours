@@ -48,7 +48,7 @@ namespace HiddenHarbours.Player
     [DisallowMultipleComponent]
     [AddComponentMenu("Hidden Harbours/Carriable Tool")]
     public sealed class CarriableTool : MonoBehaviour, IInteractable, ICarriable, ICarryAnchored, IRodFishingEquipment,
-                                        IRodPartsEquipment, IHandsNeeded, IMultiActionInteractable
+                                        IRodPartsEquipment, IHandsNeeded, IMultiActionInteractable, IDeckSetDownItem
     {
         [Header("What it is (content is data — rule 2)")]
         [Tooltip("The tool this object IS. Null makes the object inert rather than universally " +
@@ -145,6 +145,7 @@ namespace HiddenHarbours.Player
             // Narrowed for the press path's TryPickUp/TryPlace, which are the carrier's own verbs and not
             // on the read-only Core contract — the same arrangement, for the same reason, as the fuel can.
             _hands = carrier as CarryHands;
+            _deck = null;
             ResolveYSort();
             if (_ySort != null) _ySort.enabled = false;
             // In his hands = in no container: the save row goes on ANY lift, not only a rack's TryTake.
@@ -155,6 +156,7 @@ namespace HiddenHarbours.Player
         /// it for where it now stands.</summary>
         public void OnPlaced()
         {
+            _deck = null;
             ResolveYSort();
             if (_ySort != null) _ySort.enabled = true;
             SetDrawnElsewhere(false);   // a tool on the ground is drawn: nothing else is drawing it
@@ -182,13 +184,38 @@ namespace HiddenHarbours.Player
 
         private SpriteShadow _shadow;   // the hidden sprite's sun caster, if the installer gave it one
 
+        // ---- set down on a boat's deck (IDeckSetDownItem) -------------------------------------------
+
+        private IDeckSetDown _deck;   // the deck it stands on, or null
+
+        /// <summary>True while this tool stands on a boat's deck.</summary>
+        public bool OnDeck => DeckSetDownItems.Live(_deck) != null;
+
+        /// <inheritdoc/>
+        public SpriteRenderer DeckRenderer { get { ResolveRenderer(); return _renderer; } }
+
+        /// <summary>The deck holds it now: its Y-sort stands down (the deck writes the order), it is drawn as
+        /// its sprite, and its sun shadow goes quiet (that shadow is cast for level ground, not a rocking deck).</summary>
+        public void OnSetDownOnDeck(IDeckSetDown deck)
+        {
+            _deck = deck;
+            ResolveYSort();
+            if (_ySort != null) _ySort.enabled = false;
+            SetDrawnElsewhere(false);
+            if (_shadow != null) _shadow.Quiet = true;
+        }
+
+        /// <summary>A no-op while the tool art is non-directional (<see cref="BakedFacings"/> is 0).</summary>
+        public void ShowDeckHeading(float compassDegrees)
+            => ShowFacing(CarryMath.BakedFacingIndex(compassDegrees, BakedFacings));
+
         // ---- IInteractable --------------------------------------------------------------------------
 
         /// <inheritdoc/>
         public string Id => _resolvedId ??= ResolveId();
 
         /// <inheritdoc/>
-        public Vector2 WorldPosition => transform.position;
+        public Vector2 WorldPosition => DeckSetDownItems.WorldPosition(_deck, this, transform);
 
         /// <inheritdoc/>
         public float ReachMeters => IsCarried ? HeldReachMeters : _reachMeters;
@@ -198,10 +225,9 @@ namespace HiddenHarbours.Player
         /// inversion and <see cref="InteractPriority.ToolTarget"/>.</summary>
         public int Priority => IsCarried ? InteractPriority.Held : LooseRung();
 
-        /// <summary>On your own two feet. A tool set down on a deck would have to RIDE that hull (the
-        /// deck-occupant seam's twelve measured slots, not a re-parent), so the deck is not offered:
-        /// board while carrying and you keep hold of it, which is what a person does.</summary>
-        public InteractContext Contexts => InteractContext.OnFoot;
+        /// <summary>On your own two feet and on a boat's deck: set down aboard, the tool rides the hull at its
+        /// deck spot (<see cref="IDeckSetDown"/>) and is picked up again from the deck or the wharf beside her.</summary>
+        public InteractContext Contexts => InteractContext.OnFoot | InteractContext.OnDeck;
 
         /// <inheritdoc/>
         public bool RequiresFacing => false;
