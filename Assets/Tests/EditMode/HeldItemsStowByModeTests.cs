@@ -232,6 +232,62 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(bucketHand, hands.Slots.SideOf(bucket), "the same hand");
         }
 
+        // ---- the rod with a bucket stays in its hand -----------------------------------------------------
+
+        [Test]
+        public void A_carry_stance_of_a_free_gait_is_still_a_free_side_for_the_rod()
+        {
+            var rod = ScriptableObject.CreateInstance<ToolDef>();
+            _spawned.Add(rod);
+            rod.CarriedInHandClips = new[] { "idle", "walk", "run" };
+            Assert.IsTrue(rod.CarriesInHandOnCarryOf("walk_bucket"));
+            Assert.IsTrue(rod.CarriesInHandOnCarryOf("idle_buckets"));
+            Assert.IsFalse(rod.CarriesInHandOnCarryOf("walk"), "a bare gait is the plain rule's");
+            Assert.IsFalse(rod.CarriesInHandOnCarryOf("walker"));
+            Assert.IsFalse(rod.CarriesInHandOnCarryOf("walk_"));
+            Assert.IsFalse(rod.CarriesInHandOnCarryOf("swim"));
+            Assert.IsFalse(rod.CarriesInHandOnCarryOf("balance_x"));
+            Assert.IsFalse(rod.CarriesInHandOnCarryOf(null));
+        }
+
+        [Test]
+        public void A_rod_in_a_named_hand_is_stood_up_until_it_reads_and_keeps_its_pitch_where_it_already_does()
+        {
+            var rod = ScriptableObject.CreateInstance<ToolDef>();
+            _spawned.Add(rod);
+            rod.CarriedPitchDeg = 65f;
+            rod.CarriedMinScreenShare = 0.6f;
+            rod.CarriedPitchStepDeg = 5f;
+            var go = new GameObject("facet");
+            _spawned.Add(go);
+            // A steep view: the rig's up (+z) and its forward (+y) both reach the screen's y, forward the more.
+            go.transform.rotation = Quaternion.Euler(-30f, 0f, 0f);
+            Transform facet = go.transform;
+
+            float upShare = new Vector2(facet.TransformVector(Vector3.forward).x, facet.TransformVector(Vector3.forward).y).magnitude;
+            int stoodUp = 0;
+            for (int yaw = -180; yaw < 180; yaw += 15)
+            {
+                float pitch = HeldRodMesh.ReadablePitch(rod, facet, 0f, 0f, Vector3.up, yaw);
+                Assert.That(pitch, Is.InRange(65f, 90f), $"yaw {yaw}");
+                Vector3 d = facet.TransformVector(HeldPropPose.ToolDirection(pitch, yaw));
+                if (pitch < 90f)
+                    Assert.GreaterOrEqual(new Vector2(d.x, d.y).magnitude, 0.6f * upShare - 1e-4f, $"yaw {yaw} reads");
+                if (pitch > 65f) stoodUp++;
+                else
+                {
+                    Vector3 d0 = facet.TransformVector(HeldPropPose.ToolDirection(65f, yaw));
+                    Assert.GreaterOrEqual(new Vector2(d0.x, d0.y).magnitude, 0.6f * upShare - 1e-4f,
+                                          $"yaw {yaw}: the Def's pitch was kept because it reads");
+                }
+            }
+            Assert.Greater(stoodUp, 0, "some heading points the carried aim down the line of sight");
+
+            rod.CarriedMinScreenShare = 0f;
+            Assert.AreEqual(65f, HeldRodMesh.ReadablePitch(rod, facet, 0f, 0f, Vector3.up, 0f), "0 keeps the Def's pitch");
+            Assert.AreEqual(65f, HeldRodMesh.ReadablePitch(rod, null, 0f, 0f, Vector3.up, 0f), "no facet frame keeps the Def's pitch");
+        }
+
         [Test]
         public void A_bucket_set_down_after_a_stow_is_drawn_on_the_ground()
         {

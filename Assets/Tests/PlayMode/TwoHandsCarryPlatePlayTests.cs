@@ -44,6 +44,7 @@ namespace HiddenHarbours.Tests.PlayMode
         private static readonly (string name, float heading)[] Facings =
         {
             ("south", 180f), ("east", 90f), ("west", 270f), ("southeast", 135f), ("southwest", 225f),
+            ("north", 0f), ("northeast", 45f), ("northwest", 315f),
         };
 
         private readonly List<Object> _spawned = new List<Object>();
@@ -230,9 +231,26 @@ namespace HiddenHarbours.Tests.PlayMode
                 notes.Add($"{prefix}-{name}: slots L={f.Hands.Slots.Left?.DefId ?? "-"} R={f.Hands.Slots.Right?.DefId ?? "-"} " +
                           $"pail mesh {(f.Hands.PailMesh != null && f.Hands.PailMesh.Drawing)} " +
                           $"tool mesh {(f.Hands.ToolMesh != null && f.Hands.ToolMesh.Drawing)} " +
-                          $"rod socket {f.Hands.HeldFightRodSocket ?? "-"}");
+                          $"rod socket {f.Hands.HeldFightRodSocket ?? "-"}" + RodNote(f));
+                if (f.Hands.HeldFightRodSocket != null)
+                {
+                    HeldRodMesh rod = f.Go.GetComponent<RodFightPresenter>().MeshRod;
+                    Assert.IsNotNull(rod, $"{prefix}-{name}: no rod mesh");
+                    Assert.IsTrue(rod.Drawing, $"{prefix}-{name}: the rod is drawn");
+                    Assert.IsFalse(rod.Stowed, $"{prefix}-{name}: the rod is in his hand, not slung on his back");
+                }
                 Shoot(f.Go.transform.position, $"{prefix}-{name}");
             }
+        }
+
+        private static string RodNote(Fisher f)
+        {
+            HeldRodMesh rod = f.Go.GetComponent<RodFightPresenter>()?.MeshRod;
+            if (rod == null) return "";
+            DeckRiderMeshPresenter p = f.Go.GetComponent<DeckRiderMeshPresenter>();
+            Transform facet = p != null && p.AshoreFigure != null ? p.AshoreFigure.FacetTransform : null;
+            string frame = facet == null ? "" : $" facet up {facet.TransformVector(Vector3.forward)} fwd {facet.TransformVector(Vector3.up)}";
+            return $" rod drawn {rod.Drawing} stowed {rod.Stowed} carried {rod.Carried} pitch {rod.LastCarriedPitch} flipped {rod.PairYawFlipped} handOut {rod.LastHandOutX:F3} tip-feet {(rod.TipWorld - (Vector2)f.Go.transform.position)}{frame}";
         }
 
         [UnityTest]
