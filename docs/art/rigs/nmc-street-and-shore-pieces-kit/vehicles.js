@@ -1,12 +1,14 @@
 /* NINE MILE CREEK, STREET AND SHORE PIECES: PARKED VEHICLES (kinds on NmcStores' builder). Load after parts.js.
    Five bodies, each in two paints, parked: doors shut, no driver, no lamp lit. The nose points south (-n), so dir 4 shows the nose
    to the camera and the kit's dir d shows the nose toward compass d x 45 deg counterclockwise from north: dir 0 N, 2 W, 4 S, 6 E.
-   The origin is the vehicle's ground centre (the middle of its four tyre patches): the sprite's pivot.
+   The origin is the vehicle's ground centre (the middle of its four tyre patches): the picture's pivot.
+   These are reference pictures and data, not game sprites: the bake writes the pictures to reference/vehicles/ and every body's
+   numbers (sizes, wheelbase, wheels, style, era, paints, parked spot) to vehicles.data.json. Length x width x overall height:
      ssPickupCrew  a crew cab pickup, short box             5.30 x 2.00 x 1.90 m
-     ssPickupWork  a regular cab pickup, long box, a headache rack and a cross toolbox   5.30 x 2.00 x 1.88 m
-     ssVan         a cargo van, glass in the front doors and the rear doors              5.20 x 2.00 x 2.25 m
-     ssSedan       a four door sedan                       4.60 x 1.80 x 1.45 m
-     ssCrossover   a five door crossover with roof rails   4.60 x 1.84 x 1.66 m
+     ssPickupWork  a regular cab pickup, long box, a headache rack and a cross toolbox   5.30 x 2.00 x 1.94 m (roof 1.88, rack 1.94)
+     ssVan         a cargo van, glass in the front doors and the rear doors              5.20 x 2.00 x 2.20 m
+     ssSedan       a four door sedan                       4.60 x 1.80 x 1.44 m
+     ssCrossover   a five door crossover with roof rails   4.60 x 1.84 x 1.70 m (roof 1.64, rails 1.70)
    o.paint names the body ramp (ssRed ssSilver ssWhite ssForest ssNavy ssBlue ssTan ssCopper). Windows read dark by tone (ssGlass):
    no keyline anywhere. */
 (function (root) {
@@ -24,19 +26,24 @@
   const BODY = {
     ssPickupCrew: { L: 5.3, W: 2.0, sill: 0.5, belt: 1.1, tumble: 0.14, R: 0.39, arch: 0.47, axles: [-1.7, 1.76], c: 0.08, bumper: 'ssChrome',
       prof: [[-2.6, 1.0, 'hood'], [-1.32, 1.1, 'ws'], [-0.78, 1.9, 'roof'], [0.5, 1.9, null]], back: 'cab', spans: [[-0.2, 'glass'], [-0.12, 'paint'], [0.42, 'glass'], [0.5, 'paint']],
-      bed: { n0: 0.58, n1: 2.6, top: 1.12, floor: 0.78 }, label: 'A crew cab pickup, short box, parked' },
+      bed: { n0: 0.58, n1: 2.6, top: 1.12, floor: 0.78 }, label: 'A crew cab pickup, short box, parked',
+      style: 'full-size pickup, crew cab (four doors), short box', era: 'reads as late 1990s to 2000s: square cab, flat hood, chrome bumpers' },
     ssPickupWork: { L: 5.3, W: 2.0, sill: 0.52, belt: 1.1, tumble: 0.14, R: 0.39, arch: 0.47, axles: [-1.7, 1.7], c: 0.08, bumper: 'ssChrome',
       prof: [[-2.6, 1.0, 'hood'], [-1.32, 1.1, 'ws'], [-0.8, 1.88, 'roof'], [-0.22, 1.88, null]], back: 'cab', spans: [[-0.3, 'glass'], [-0.22, 'paint']],
-      bed: { n0: -0.14, n1: 2.6, top: 1.12, floor: 0.8, rack: true, toolbox: true }, label: 'A regular cab pickup, long box, rack and toolbox, parked' },
+      bed: { n0: -0.14, n1: 2.6, top: 1.12, floor: 0.8, rack: true, toolbox: true }, label: 'A regular cab pickup, long box, rack and toolbox, parked',
+      style: 'full-size pickup, regular cab (two doors), long box, headache rack, cross toolbox', era: 'reads as late 1990s to 2000s: square cab, flat hood, chrome bumpers' },
     ssVan: { L: 5.2, W: 2.0, sill: 0.45, belt: 1.15, tumble: 0.12, R: 0.37, arch: 0.45, axles: [-1.6, 1.7], c: 0.12, bumper: 'ssTrim',
       prof: [[-2.56, 1.0, 'hood'], [-1.7, 1.15, 'ws'], [-0.95, 2.2, 'roof'], [2.56, 2.2, null]], back: 'van', spans: [[-0.32, 'glass'], [2.56, 'paint']], rub: [0.74, 0.82],
-      label: 'A cargo van, parked' },
+      label: 'A cargo van, parked', style: 'full-size cargo van, high roof, glass only in the front doors and the rear doors',
+      era: 'reads as 2010s: short sloped hood, tall square box' },
     ssSedan: { L: 4.6, W: 1.8, sill: 0.3, belt: 0.95, tumble: 0.16, R: 0.32, arch: 0.38, axles: [-1.42, 1.4], c: 0.16, bumper: 'ssTrim',
       prof: [[-2.28, 0.8, 'hood'], [-0.95, 0.95, 'ws'], [-0.25, 1.44, 'roof'], [0.75, 1.44, 'rw'], [1.4, 0.98, 'deck'], [2.28, 0.95, null]], back: 'deck',
-      spans: [[0.12, 'glass'], [0.22, 'paint'], [1.02, 'glass'], [1.4, 'paint']], label: 'A four door sedan, parked' },
+      spans: [[0.12, 'glass'], [0.22, 'paint'], [1.02, 'glass'], [1.4, 'paint']], label: 'A four door sedan, parked',
+      style: 'mid-size four door sedan, three-box', era: 'reads as 2000s: raked windscreen, short deck, body-colour roof' },
     ssCrossover: { L: 4.6, W: 1.84, sill: 0.42, belt: 1.05, tumble: 0.13, R: 0.36, arch: 0.43, axles: [-1.38, 1.36], c: 0.15, bumper: 'ssTrim',
       prof: [[-2.28, 0.92, 'hood'], [-1.1, 1.05, 'ws'], [-0.4, 1.64, 'roof'], [1.92, 1.64, 'rw'], [2.22, 1.1, 'deck'], [2.28, 1.08, null]], back: 'deck',
-      spans: [[0.0, 'glass'], [0.1, 'paint'], [1.3, 'glass'], [1.42, 'paint'], [1.98, 'glass'], [2.22, 'paint']], rails: true, label: 'A five door crossover, parked' },
+      spans: [[0.0, 'glass'], [0.1, 'paint'], [1.3, 'glass'], [1.42, 'paint'], [1.98, 'glass'], [2.22, 'paint']], rails: true, label: 'A five door crossover, parked',
+      style: 'compact five door crossover, roof rails', era: 'reads as 2010s: short hood, tall glasshouse, roof rails' },
   };
 
   function build(C, S) {

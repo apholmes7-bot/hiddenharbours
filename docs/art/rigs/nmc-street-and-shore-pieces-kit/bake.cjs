@@ -3,18 +3,22 @@
    Node 18+, built-ins only. Byte for byte: the same scripts always write the same files.
      node docs/art/rigs/nmc-street-and-shore-pieces-kit/bake.cjs [outRoot]        (outRoot defaults to the repository)
    What it writes (paths from the repository root):
-     Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/{Vehicles,Boats,Bluff}/*.png + .meta         the sprites
+     Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/{Boats,Bluff}/*.png + .meta                  the sprites
      Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/StreetAndShore.bake.json + .meta             the gameplay manifest
      Assets/_Project/Data/SetPieces/SetPiece_nmc_<name>.asset + .meta                                       one SetPieceDef per piece
      Assets/Tests/EditMode/Fixtures/DefIdentityAdditions/<guid>.json + .meta                                each row's identity
+     docs/art/rigs/nmc-street-and-shore-pieces-kit/reference/vehicles/*.png                                the vehicle pictures
+     docs/art/rigs/nmc-street-and-shore-pieces-kit/vehicles.data.json                                      the vehicle data
      docs/art/rigs/nmc-street-and-shore-pieces-kit/sources.json                                            sha256 of scripts and pixels
-   Every piece (vehicles, boats, bluff) renders through NmcStores (14:00, cloud 0.1, wind 0.3, weather 0), takes the look pass
+   The vehicles are reference only: pictures and data for whoever builds the game's vehicles, with no sprite, meta, row or fixture
+   under Assets/. Boats and bluff are game pieces. Every piece (vehicles, boats, bluff) renders through NmcStores (14:00, cloud 0.1, wind 0.3, weather 0), takes the look pass
    (lib/look.cjs) and is cropped to its pixels; a moored boat loses its hull's pixels under the waterline. Nothing here is lit at
    night: no piece has a lamp or a lit pane, so no _glow picture is written. */
 const fs = require('fs'), path = require('path');
 const H = require('./lib/host.cjs'), LOOK = require('./lib/look.cjs'), M = require('./lib/meta.cjs');
 const KITREL = 'docs/art/rigs/nmc-street-and-shore-pieces-kit';
 const ART = 'Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore', DATA = 'Assets/_Project/Data/SetPieces', FIX = 'Assets/Tests/EditMode/Fixtures/DefIdentityAdditions';
+const REF = KITREL + '/reference/vehicles', VDATA = KITREL + '/vehicles.data.json';
 const SETPIECE_SCRIPT = '01b51978faec4dbb8e54e23107a97ef5', DEF_TYPE = 'HiddenHarbours.Art.SetPieceDef', SCHEMA = 'hidden-harbours/nmc-street-and-shore@1';
 const DAY = { time: 14, cloud: 0.1, wind: 0.3 }, NIGHT = { time: 22.5, cloud: 0.05 }, PPU = 32, ELEV = 40;
 const SCRIPTS = ['parts.js', 'vehicles.js', 'boats.js', 'bluff.js', 'bake.cjs', 'lib/host.cjs', 'lib/look.cjs', 'lib/meta.cjs'];
@@ -28,6 +32,24 @@ const LOOK_BY_GROUP = { Vehicles: { minor: 0.4 }, Boats: { minor: 0.4 }, Bluff: 
 const PAINT = { ssRed: 'red', ssSilver: 'silver', ssWhite: 'white', ssForest: 'green', ssBlue: 'blue', ssTan: 'tan', ssTeal: 'teal', ssCopper: 'copper' };
 const VEH = [['ssPickupCrew', 'pickup_crew', ['ssRed', 'ssSilver']], ['ssPickupWork', 'pickup_work', ['ssWhite', 'ssForest']], ['ssVan', 'van', ['ssWhite', 'ssBlue']],
   ['ssSedan', 'sedan', ['ssTan', 'ssTeal']], ['ssCrossover', 'crossover', ['ssCopper', 'ssSilver']]];
+/* where each body parks: the key scene row on main that already parks this kind of vehicle there (another kit's vehicle stands in it
+   today; the open scene drafts leave these rows as they are). at: the row's At, ground metres (x east, y north); z: its Z, metres
+   above datum; dir: its Dir, the kit's dir (0 N, then counterclockwise: 1 NW, 2 W ... 4 S ... 7 NE). A body with no such row gets a
+   spot of its own, marked proposed. checks/check-kit.cjs reads each row back from the key scene. */
+const PARKED = {
+  ssPickupCrew: { scene: 'keyscene.nmc_north_creek', row: 'vehicle.nmc_waterfront_7_truck', at: [2.8, 207.1], z: 5.27, dir: 4,
+    there: "VehicleIso, preset crewCall: lot 7's pickup, backed into the drive" },
+  ssPickupWork: { scene: 'keyscene.nmc_south_shore', row: 'vehicle.nmc_south_shore_6_truck', at: [-289, -100.3], z: 6, dir: 4,
+    there: "VehicleIso, preset workhorse: the boatbuilder's pickup up the drive" },
+  ssVan: { scene: 'keyscene.nmc_main_street', row: 'vehicle.nmc_bakery_van', at: [-195.6, 256.95], z: 6, dir: 4,
+    there: "VanIso, preset courier: the bakery's van behind the corner block" },
+  ssSedan: { scene: 'keyscene.nmc_main_street', row: 'vehicle.nmc_lot_car_s0', at: [-266.62, 259.25], z: 6, dir: 4,
+    there: 'NmcMainStreet msCar: a sedan, parked in the lot' },
+  ssCrossover: { scene: 'keyscene.nmc_main_street', row: 'vehicle.nmc_lot_car_s3', at: [-258.37, 259.25], z: 6, dir: 4,
+    there: 'NmcMainStreet msCar: a small SUV, parked in the lot' },
+};
+const COMPASS = ['N', 'NW', 'W', 'SW', 'S', 'SE', 'E', 'NE'], FACING = { 0: 'n', 2: 'w', 4: 's', 6: 'e' };
+const KEY = 3;   // the hex given for a ramp: its fourth step of six (dark to light), the colour the model is painted before the light pass
 const BOATS = [['ssBuffDory', 'buff_dory'], ['ssPunt', 'plank_skiff'], ['ssAluSkiff', 'alu_skiff'], ['ssWorkSkiff', 'work_skiff']];
 const HAUL = { keelUp: 'upside down on two trestles', skids: 'upright on two skids', trailer: 'on its trailer', blocks: 'on keel blocks and jack stands' };
 function plan(ctx) { const NS = ctx.NmcStores, SS = ctx.NmcStreetShore, P = [];
@@ -48,6 +70,28 @@ function plan(ctx) { const NS = ctx.NmcStores, SS = ctx.NmcStreetShore, P = [];
     layer: 'raised', walk: 'behind' });
   return P; }
 const spriteName = (p, f) => p.facings.length > 1 ? p.name + '_' + f : p.name;
+
+// ---- the vehicle data: one entry per body, from vehicles.js's own numbers -------------------------------------------------------
+function vehicleData(ctx, pics) { const RA = ctx.NmcStores.RAMP, V = ctx.NmcStreetShore.VEHICLES;
+  return { schema: SCHEMA + '/vehicles', kit: KITREL,
+    status: 'reference only: these bodies are not game sprites (no sprite, SetPieceDef row or identity under Assets/); the pictures and these numbers are for whoever builds the game\u2019s vehicles',
+    units: 'metres; colours sRGB hex',
+    frame: 'lengthM nose to tail bumper, widthM over the body (mirrors left out), heightM ground to the highest point (rack or rails included), roofM ground to the roof; axlesM from the body\u2019s middle, + toward the tail; wheelDiameterM over the tyre',
+    period: 'not ruled: era says what each drawing reads as, so one set stays consistent; the game\u2019s period is the owner\u2019s call',
+    paints: 'body, trim and glass: the fourth of each ramp\u2019s six steps (dark to light), the colour the model is painted; rampHex gives all six. trim is the bumpers (chrome on the pickups). The pictures carry the 14:00 light pass on top, so a sunlit roof reads about two steps lighter',
+    pictures: 'files in ' + REF + ', named <name>_<facing>.png: ' + PPU + ' px to the metre, ' + ELEV + ' degree camera, 14:00; facing n e s w is the compass point the nose points to; pivotPx is the ground centre',
+    parked: 'scene: the key scene id; row: its row id; atM: the row\u2019s At (ground metres, x east, y north); zM: its Z (metres above datum); dir: its Dir (the kit\u2019s, counterclockwise from N); proposed: false when the row is on main',
+    vehicles: VEH.map(([kind, base, paints]) => { const S = V[kind], d = ctx.NmcStores.dims(kind, { paint: paints[0] }), P = PARKED[kind];
+      return { kind, name: base, label: S.label, style: S.style, era: S.era, lengthM: S.L, widthM: S.W, heightM: r3(d.h), roofM: Math.max(...S.prof.map(q => q[1])),
+        wheelbaseM: r3(S.axles[1] - S.axles[0]), axlesM: { front: S.axles[0], rear: S.axles[1] }, wheelDiameterM: r3(2 * S.R),
+        paints: paints.map(paint => ({ paint: PAINT[paint], body: RA[paint][KEY], trim: RA[S.bumper][KEY], glass: RA.ssGlass[KEY], ramps: { body: paint, trim: S.bumper, glass: 'ssGlass' },
+          rampHex: { body: RA[paint], trim: RA[S.bumper], glass: RA.ssGlass }, pictures: pics['nmc_parked_' + base + '_' + PAINT[paint]] })),
+        parked: { scene: P.scene, row: P.row, atM: { x: P.at[0], y: P.at[1] }, zM: P.z, dir: P.dir, compass: COMPASS[P.dir], facing: FACING[P.dir], source: 'the key scene row on main',
+          proposed: false, standsThere: P.there } }; }) }; }
+// JSON with every array of plain values on one line, and every small flat object too (no string in an array holds a comma, and no
+// string holds a bracket or a brace, so neither join can split one)
+const tidy = (o) => JSON.stringify(o, null, 1).replace(/\[\s*([^\[\]{}]*?)\s*\]/g, (m, body) => '[' + body.split(/,\s*/).join(', ') + ']')
+  .replace(/\{\n([^{}]*?)\n\s*\}/g, (m, body) => { const one = '{ ' + body.split(/,\n\s*/).map(x => x.trim()).join(', ') + ' }'; return one.length <= 150 ? one : m; });
 
 // ---- one light-pass picture -----------------------------------------------------------------------------------------------------
 function shot(ctx, p, dir, night) {
@@ -99,9 +143,17 @@ function bake(outRoot, log) {
   for (const f of SCRIPTS) sources.scripts.push({ path: KITREL + '/' + f, sha256Lf: H.shaText(path.join(H.KIT, f)) });
   const manifest = { schema: SCHEMA, kit: KITREL, ppu: PPU, elevationDeg: ELEV, sky: DAY, look: { file: KITREL + '/lib/look.cjs', tuning: LOOK.TUNING, byGroup: LOOK_BY_GROUP },
     facings: 'n e s w: the compass point the nose, bow or show face points to; rigDir is the kit’s (counterclockwise from north), setPieceFrame SetPieceDef’s clockwise frame (8 - rigDir) % 8',
-    lights: 'none: no piece has a lamp or a lit pane (vehicles parked, lamps off), so no _glow picture', pieces: [] };
-  for (const folder of ['', '/Vehicles', '/Boats', '/Bluff']) put(ART + folder + '.meta', M.folderMeta(guid(ART + folder)));
+    lights: 'none: no piece has a lamp or a lit pane (vehicles parked, lamps off), so no _glow picture',
+    vehicles: 'reference only, not game pieces: ' + VDATA + ' and ' + REF, pieces: [] };
+  for (const folder of ['', '/Boats', '/Bluff']) put(ART + folder + '.meta', M.folderMeta(guid(ART + folder)));
+  const pics = {};
   for (const p of P) {
+    if (p.group === 'Vehicles') {   // reference only: the picture in the kit, no meta, no row, no fixture
+      for (const f of p.facings) { const s = shot(ctx, p, FACE[f], false), rel = REF + '/' + spriteName(p, f) + '.png', pngBuf = H.png(s.w, s.h, s.rgba);
+        put(rel, pngBuf); (pics[p.name] = pics[p.name] || []).push({ facing: f, file: spriteName(p, f) + '.png', w: s.w, h: s.h, pivotPx: [s.px, s.py] });
+        sources.outputs.push({ path: rel, rgbaSha256: H.sha(Buffer.from(s.rgba)), fileSha256: H.sha(pngBuf), lookPixels: s.look });
+        if (log) log(rel + '  ' + s.w + 'x' + s.h + '  pivot ' + s.px + ',' + s.py + '  look ' + s.look); }
+      continue; }
     const g = geometry(ctx, p), entry = { id: p.id, name: p.label, kind: p.kind, options: p.o, group: p.group, state: p.state || undefined, sizeM: g.sizeM, foot: p.foot,
       footprintM: g.footprintM, footprintFrame: 'plan metres [e0, e1, n0, n1] (e east, n north) with the piece facing south; turn it with the facing', sortPointM: g.sortM,
       boundsM: g.boundsM, anchorsM: g.anchorsM, lights: [], deck: g.deck, sprites: [] };
@@ -118,10 +170,11 @@ function bake(outRoot, log) {
     const frel = FIX + '/' + ag + '.json'; put(frel, JSON.stringify({ Type: DEF_TYPE, Guid: ag, Id: p.id }, null, 2) + '\n'); put(frel + '.meta', M.textMeta(guid(frel)));
   }
   const mrel = ART + '/StreetAndShore.bake.json'; put(mrel, JSON.stringify(manifest, null, 1) + '\n'); put(mrel + '.meta', M.textMeta(guid(mrel)));
+  put(VDATA, tidy(vehicleData(ctx, pics)) + '\n');
   put(KITREL + '/sources.json', JSON.stringify(sources, null, 1) + '\n');
   return { files, manifest, plan: P, ctx }; }
 
 function write(outRoot, files) { for (const [rel, buf] of files) { const f = path.join(outRoot, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, buf); } }
 if (require.main === module) { const outRoot = path.resolve(process.argv[2] || H.ROOT), t0 = Date.now(), B = bake(outRoot, console.log); write(outRoot, B.files);
-  console.log('WROTE ' + B.files.size + ' files (' + B.manifest.pieces.length + ' pieces) in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s'); }
-module.exports = { KITREL, ART, DATA, FIX, DAY, NIGHT, PPU, ELEV, FACE, SCRIPTS, plan, shot, geometry, bake, write, spriteName };
+  console.log('WROTE ' + B.files.size + ' files (' + B.manifest.pieces.length + ' game pieces, ' + B.plan.filter(p => p.group === 'Vehicles').length + ' reference vehicles) in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s'); }
+module.exports = { KITREL, ART, DATA, FIX, REF, VDATA, DAY, NIGHT, PPU, ELEV, FACE, SCRIPTS, PARKED, VEH, plan, shot, geometry, vehicleData, bake, write, spriteName };
