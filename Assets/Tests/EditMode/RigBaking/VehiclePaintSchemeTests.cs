@@ -112,7 +112,8 @@ namespace HiddenHarbours.Tests.RigBaking
             Assert.That(schemes, Is.Not.Empty, meshId);
             using var rig = new VehiclePaintSchemeBaker.RigPaintReader(VehiclePaintSchemeBaker.FleetFor(meshId));
             foreach (var s in schemes)
-                Assert.That(VehiclePaintSchemeBaker.SameTable(rig.ReadTable(s.RigPaint, s.RigTrim, s.RigWeather), s.Ramps),
+                Assert.That(VehiclePaintSchemeBaker.SameTable(
+                                rig.ReadTable(s.RigPaint, s.RigTrim, s.RigWeather, s.RigPaintRamp), s.Ramps),
                             Is.True, $"{s.Id}: re-bake it (VehiclePaintSchemeBaker)");
         }
 
@@ -122,6 +123,44 @@ namespace HiddenHarbours.Tests.RigBaking
             using var rig = new VehiclePaintSchemeBaker.RigPaintReader(VehiclePaintSchemeBaker.FleetFor("vehiclemesh.dually_3500"));
             Assert.Throws<System.InvalidOperationException>(() => rig.ReadTable("neonPink", null, null));
             Assert.Throws<System.InvalidOperationException>(() => rig.ReadTable("white", "chrome", null));
+            Assert.Throws<System.InvalidOperationException>(() => rig.ReadTable("red", null, null, new[] { "#112233" }),
+                                                             "a lent ramp must be as long as the rig's own");
+            Assert.Throws<System.InvalidOperationException>(
+                () => rig.ReadTable("red", null, null, new[] { "#1", "#2", "#3", "#4", "#5", "#6" }), "#rrggbb only");
+        }
+
+        /// <summary>The owner's colour calls, held as data: every "Shingle Grey" is a true COOL grey (blue at least
+        /// red, and barely saturated), every "Faded Red" a sun-faded brick (red leading, saturation well under the
+        /// rig's own red). Measured on the scheme's lent ramp, the body paint the rig shades from.</summary>
+        [Test]
+        public void ShingleGreyIsACoolGrey_AndFadedRedIsASunFadedBrick()
+        {
+            var all = VehiclePaintSchemeBaker.LoadAll();
+            var greys = all.Where(s => s.Label == "Shingle Grey").ToList();
+            var reds = all.Where(s => s.Label == "Faded Red").ToList();
+            Assert.That(greys, Is.Not.Empty);
+            Assert.That(reds, Is.Not.Empty);
+            foreach (var s in greys.Concat(reds))
+                Assert.That(s.RigPaintRamp, Has.Length.EqualTo(6), $"{s.Id}: carries its own body ramp");
+
+            foreach (var s in greys)
+                foreach (string hex in s.RigPaintRamp)
+                {
+                    Assert.That(ColorUtility.TryParseHtmlString(hex, out Color c), Is.True, hex);
+                    Color.RGBToHSV(c, out _, out float sat, out _);
+                    Assert.That(c.b, Is.GreaterThanOrEqualTo(c.r), $"{s.Id} {hex}: a cool grey leans blue, not warm");
+                    Assert.That(sat, Is.LessThan(0.15f), $"{s.Id} {hex}: a grey, not a colour");
+                }
+
+            foreach (var s in reds)
+                foreach (string hex in s.RigPaintRamp)
+                {
+                    Assert.That(ColorUtility.TryParseHtmlString(hex, out Color c), Is.True, hex);
+                    Color.RGBToHSV(c, out float hue, out float sat, out _);
+                    Assert.That(c.r, Is.GreaterThan(c.g).And.GreaterThan(c.b), $"{s.Id} {hex}: still a red");
+                    Assert.That(hue < 0.08f || hue > 0.95f, Is.True, $"{s.Id} {hex}: brick, not orange or pink");
+                    Assert.That(sat, Is.LessThan(0.55f), $"{s.Id} {hex}: sun-faded, not fresh paint");
+                }
         }
 
         // ---- the draw ------------------------------------------------------------------------------------------
@@ -255,8 +294,10 @@ namespace HiddenHarbours.Tests.RigBaking
         public void AParkedVehicle_IsDressedInHerPick_AndKeepsItWhenMoved()
         {
             var saved = VehicleMeshPresentation.Service;
+            var savedEnv = GameServices.Environment;
             var recorder = new RecordingPresentation();
             VehicleMeshPresentation.Service = recorder;
+            GameServices.Environment = new SeedEnv(4242);
             var go = new GameObject("paint-test-dually");
             try
             {
@@ -269,8 +310,8 @@ namespace HiddenHarbours.Tests.RigBaking
                 recorder.FittingPaints.Clear();
                 parked.Skin();
 
-                int seed = GameServices.Environment != null ? GameServices.Environment.WorldSeed : 0;
-                var expected = ParkedVehicle.ResolvePaint(dually, null, "", new Vector2(31.2f, -8.4f), seed);
+                Assert.That(parked.AwaitingWorldSeed, Is.False);
+                var expected = ParkedVehicle.ResolvePaint(dually, null, "", new Vector2(31.2f, -8.4f), 4242);
                 Assert.That(expected, Is.Not.Null);
                 Assert.That(parked.Paint, Is.SameAs(expected));
                 Assert.That(recorder.BodyPaints, Is.Not.Empty);
@@ -287,7 +328,90 @@ namespace HiddenHarbours.Tests.RigBaking
             {
                 Object.DestroyImmediate(go);
                 VehicleMeshPresentation.Service = saved;
+                GameServices.Environment = savedEnv;
             }
+        }
+
+        /// <summary>
+        /// Dressed before the world exists, she makes no pick and is drawn by nothing; when the seed arrives she
+        /// is picked once, from the REAL seed, and shown. She never wears a seed-0 guess first. A named scheme
+        /// needs no seed and is shown at once.
+        /// </summary>
+        [Test]
+        public void BeforeTheWorldExists_SheWaitsHidden_ThenIsPickedOnceFromTheRealSeed()
+        {
+            var saved = VehicleMeshPresentation.Service;
+            var savedEnv = GameServices.Environment;
+            var recorder = new RecordingPresentation();
+            VehicleMeshPresentation.Service = recorder;
+            GameServices.Environment = null;
+            var go = new GameObject("paint-test-early-dually");
+            try
+            {
+                var dually = AssetDatabase.LoadAssetAtPath<VehicleDef>(VehicleFolder + "/Dually3500.asset");
+                var at = new Vector2(12.3f, 4.5f);
+                go.transform.position = at;
+
+                // A seed whose pick differs from seed 0's, so a guess would be visible as the wrong colour.
+                var guess = ParkedVehicle.ResolvePaint(dually, null, "", at, 0);
+                int seed = Enumerable.Range(1, 64).First(s => ParkedVehicle.ResolvePaint(dually, null, "", at, s) != guess);
+                var real = ParkedVehicle.ResolvePaint(dually, null, "", at, seed);
+
+                // Her visual child exists with a renderer, so hiding is observable without the Art service.
+                var visual = new GameObject(VehicleSkinner.VisualChildName);
+                visual.transform.SetParent(go.transform, false);
+                var body = visual.AddComponent<MeshRenderer>();
+
+                var parked = go.AddComponent<ParkedVehicle>();
+                parked.Configure(dually, drivable: false);
+                recorder.BodyPaints.Clear();
+                recorder.FittingPaints.Clear();
+                parked.Skin();
+
+                Assert.That(ParkedVehicle.NeedsWorldSeed(dually, null), Is.True);
+                Assert.That(parked.AwaitingWorldSeed, Is.True, "no world: she must wait");
+                Assert.That(parked.Paint, Is.Null, "no pick before the seed exists");
+                Assert.That(recorder.BodyPaints.Concat(recorder.FittingPaints), Is.All.Null, "no scheme handed out early");
+                Assert.That(body.forceRenderingOff, Is.True, "dressed but drawn by nothing while she waits");
+
+                GameServices.Environment = new SeedEnv(seed);
+                recorder.BodyPaints.Clear();
+                recorder.FittingPaints.Clear();
+                parked.Skin();   // what her wait does when the seed arrives
+
+                Assert.That(parked.AwaitingWorldSeed, Is.False);
+                Assert.That(parked.Paint, Is.SameAs(real), "picked from the real seed");
+                Assert.That(parked.Paint, Is.Not.SameAs(guess));
+                Assert.That(recorder.BodyPaints, Is.All.SameAs(real));
+                Assert.That(recorder.FittingPaints, Is.All.SameAs(real));
+                Assert.That(body.forceRenderingOff, Is.False, "shown once she is picked");
+
+                // A named scheme needs no seed: shown at once even with no world.
+                GameServices.Environment = null;
+                var named = dually.PaintSchemes[dually.PaintSchemes.Length - 1];
+                parked.ConfigurePaint(named);
+                parked.Skin();
+                Assert.That(ParkedVehicle.NeedsWorldSeed(dually, named), Is.False);
+                Assert.That(parked.AwaitingWorldSeed, Is.False);
+                Assert.That(parked.Paint, Is.SameAs(named));
+                Assert.That(body.forceRenderingOff, Is.False);
+            }
+            finally
+            {
+                Object.DestroyImmediate(go);
+                VehicleMeshPresentation.Service = saved;
+                GameServices.Environment = savedEnv;
+            }
+        }
+
+        sealed class SeedEnv : IEnvironmentService
+        {
+            public SeedEnv(int seed) { WorldSeed = seed; }
+            public int WorldSeed { get; }
+            public TideProfile ActiveTideProfile { get; set; }
+            public EnvironmentSample Sample() => default;
+            public float TideHeightAt(double totalSeconds) => 0f;
+            public float WaterLevelAt(double totalSeconds) => 0f;
         }
 
         sealed class RecordingRenderer : IHullMeshRenderer

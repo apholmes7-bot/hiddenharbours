@@ -43,9 +43,23 @@ namespace HiddenHarbours.Vehicles
         private bool _paintResolved;
         private string _resolvedKey;
         private VehiclePaintSchemeDef _wornPaint;
+        private Coroutine _seedWait;
 
-        /// <summary>The paint scheme she is drawn in; null when she wears her mesh's own colours.</summary>
+        /// <summary>The paint scheme she is drawn in; null when she wears her mesh's own colours (or while
+        /// <see cref="AwaitingWorldSeed"/>).</summary>
         public VehiclePaintSchemeDef Paint => _wornPaint;
+
+        /// <summary>
+        /// True while her paint is a pick from the world seed and no world environment exists yet. She is
+        /// dressed (controller, door, renderers) but drawn by nothing until the seed arrives; then she is
+        /// picked once and shown. A vehicle never wears a seed-0 guess first and a real pick after.
+        /// </summary>
+        public bool AwaitingWorldSeed { get; private set; }
+
+        /// <summary>True when <paramref name="vehicle"/>'s paint is a pick from the world seed, i.e. no
+        /// scheme is named and her model has schemes to pick from.</summary>
+        public static bool NeedsWorldSeed(VehicleDef vehicle, VehiclePaintSchemeDef named)
+            => vehicle != null && named == null && vehicle.PaintSchemes != null && vehicle.PaintSchemes.Length > 0;
 
         /// <summary>Which vehicle stands here.</summary>
         public VehicleDef Vehicle => _vehicle;
@@ -146,16 +160,51 @@ namespace HiddenHarbours.Vehicles
                     : _paintKey;
                 _paintResolved = true;
             }
-            // The seed is read every dressing: no environment yet (EditMode, a bare fixture, a scene enabled
-            // before the bootstrap) reads as seed 0, which is still deterministic.
-            int seed = GameServices.Environment != null ? GameServices.Environment.WorldSeed : 0;
-            _wornPaint = ResolvePaint(_vehicle, _paint, _resolvedKey, transform.position, seed);
+            // No environment yet (a scene enabled before the bootstrap, a bare fixture): a pick would have to
+            // guess the seed and could change when the world arrives. So she is dressed but not drawn, and
+            // waits; a named scheme (or a model with none) needs no seed and is shown at once.
+            IEnvironmentService environment = GameServices.Environment;
+            AwaitingWorldSeed = environment == null && NeedsWorldSeed(_vehicle, _paint);
+            if (AwaitingWorldSeed)
+            {
+                _wornPaint = null;
+                _rig = VehicleSkinner.Apply(gameObject, _vehicle, Controller, null);
+                SetDrawn(false);
+                if (Application.isPlaying && _seedWait == null) _seedWait = StartCoroutine(WaitForWorldSeed());
+                return;
+            }
 
+            int seed = environment != null ? environment.WorldSeed : 0;   // unread unless a pick is made
+            _wornPaint = ResolvePaint(_vehicle, _paint, _resolvedKey, transform.position, seed);
             _rig = VehicleSkinner.Apply(gameObject, _vehicle, Controller, _wornPaint);
+            SetDrawn(true);
+        }
+
+        /// <summary>Re-dress her once the world seed exists (the play-time path; a test calls
+        /// <see cref="Skin"/> itself, since EditMode runs no coroutine).</summary>
+        private System.Collections.IEnumerator WaitForWorldSeed()
+        {
+            while (GameServices.Environment == null)
+            {
+                SetDrawn(false);   // a renderer her visual grows while she waits is hidden as well
+                yield return null;
+            }
+            _seedWait = null;
+            Skin();
+        }
+
+        /// <summary>Show or hide everything under her visual child. <c>forceRenderingOff</c>, not
+        /// <c>enabled</c>, so the shadow and lamp code that toggles <c>enabled</c> cannot un-hide her.</summary>
+        private void SetDrawn(bool drawn)
+        {
+            Transform visual = transform.Find(VehicleSkinner.VisualChildName);
+            if (visual == null) return;
+            foreach (var r in visual.GetComponentsInChildren<Renderer>(true)) r.forceRenderingOff = !drawn;
         }
 
         private void OnDisable()
         {
+            _seedWait = null;   // Unity stops a disabled behaviour's coroutines; OnEnable starts a fresh wait
             VehicleSkinner.Remove(gameObject);
             _rig = default;
         }

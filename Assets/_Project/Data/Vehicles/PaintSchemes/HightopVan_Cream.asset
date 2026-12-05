@@ -19,6 +19,7 @@ MonoBehaviour:
   RigPaint: cream
   RigTrim: 
   RigWeather: 0.38
+  RigPaintRamp: []
   Ramps:
   - Colors:
     - serializedVersion: 2
