@@ -23,7 +23,7 @@
    A .meta is written once (fresh GUID) and on a re-bake only its rects and pivots change. The default outDir is
    Assets/_Project/Art/Sprites/Cumberland/Course; with another outDir no meta, sidecar or pin is written. */
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
-const MB = require('../cmb-marina-kit/bake.cjs'), RB = require('../cmb-resort-kit/bake.cjs'), H = require('../nmc-shore-kit/lib/host.cjs'), KS = require('../nmc-shore-kit/lib/keyScene.cjs'), META = require('../cmb-marina-kit/lib/meta.cjs'), DS = require('../cmb-marina-kit/lib/despeckle.cjs');
+const MB = require('../cmb-marina-kit/bake.cjs'), RB = require('../cmb-resort-kit/bake.cjs'), H = require('../nmc-shore-kit/lib/host.cjs'), KS = require('../nmc-shore-kit/lib/keyScene.cjs'), META = require('../cmb-marina-kit/lib/meta.cjs'), DS = require('../cmb-marina-kit/lib/despeckle.cjs'), LK = require('../cmb-marina-kit/lib/lampKinds.cjs');
 const KIT = __dirname, RIGS = path.resolve(KIT, '..'), ROOT = path.resolve(RIGS, '../../..');
 const ART = 'Assets/_Project/Art/Sprites/Cumberland/Course', DATA = 'Assets/_Project/Data/KeyScenes/';
 const SCENES = [{ id: 'keyscene.cmb_clubhouse', file: DATA + 'KeyScene_cmb_clubhouse.asset' }, { id: 'keyscene.cmb_course', file: DATA + 'KeyScene_cmb_course.asset' }];
@@ -42,7 +42,7 @@ const CART = new Set(['structure.cmb_cart_bridge']);
    another's picture; dirs: facings drawn whether a row stands at them or not; lip: a bunker's lip, a sheet of eight pieces a radius */
 const PIECES = {
   clubhouse: { kind: 'cmbClubhouse', name: () => 'Clubhouse', building: true },
-  gateSign: { kind: 'cmbGateSign', opts: () => ({ waiting: 'the club’s name' }), name: () => 'GateSign', label: 'The club’s gate sign', reuse: 'cmb-resort-kit (Group B): B.cmbGateSign, the resort’s gate sign, its boards waiting for the club’s name' },
+  gateSign: { kind: 'cmbGateSign', opts: () => ({ words: 'CUMBERLAND|LINKS' }), name: () => 'GateSign', label: 'The club’s gate sign', reuse: 'cmb-resort-kit (Group B): B.cmbGateSign, the resort’s gate sign, lettered CUMBERLAND / LINKS on both faces' },
   cartShed: { kind: 'cmbCartShed', name: () => 'CartShed' },
   golfCart: { kind: 'cmbGolfCart', name: () => 'GolfCart', dirs: [0, 2, 4, 6] },
   bagRack: { kind: 'cmbBagRack', name: () => 'BagRack' },
@@ -96,6 +96,7 @@ function colliders(ctx, sp) { const K = ctx.NmcStores.KINDS[sp.kind], o = sp.opt
       for (const e of [-3, 0, 3]) add(rectPoly(e - 0.08, e + 0.08, -3, -2.84), 'a post'); break;
     case 'cmbFootbridge': { const hw = (o.w || 1.6) / 2, hp = (o.L || 7) / 2 - 0.6; for (const sg of [-1, 1]) add(rectPoly(sg * (hw + 0.04) - 0.06, sg * (hw + 0.04) + 0.06, -hp - 0.06, hp + 0.06), 'the rail'); break; }
     case 'cmbTeeMarkers': case 'cmbGreenFlag': break;
+    case 'cmbGateSign': { const hw = ctx.CmbResortPieces.lib.gateHalf(o && o.words); add(rectPoly(-hw, hw, -0.45, 0.35), (sp.label || K.label).toLowerCase()); break; }   // as wide as its words
     default: add(rectPoly(K.foot[0], K.foot[1], K.foot[2], K.foot[3]), (sp.label || K.label).toLowerCase());
   }
   return P; }
@@ -114,7 +115,7 @@ function sidecar(ctx, sp, pic, onHost) {
   const { d, f } = pic, first = sp.first, cols = colliders(ctx, sp), dk = decks(ctx, sp), bb = RB.boundsOf(d.model), K = ctx.NmcStores.KINDS[sp.kind];
   const solid = cols.flatMap(c => c.pts.map(p => p[1])), south = solid.length ? Math.min(...solid) : K.foot[2];
   const toPx = (e, n, z) => MB.toPx(f, sp.dir, e, n, z);
-  const lights = d.lamps.map(l => ({ at: [r3(-l.p[0]), r3(-l.p[1]), r3(l.p[2])], px: toPx(-l.p[0], -l.p[1], l.p[2]), colour: l.c, intensity: r3(l.I), reachM: r3(l.r), when: 'night', castsShadows: true }));
+  const lights = d.lamps.map(l => ({ at: [r3(-l.p[0]), r3(-l.p[1]), r3(l.p[2])], px: toPx(-l.p[0], -l.p[1], l.p[2]), ...LK.kindOf(l), intensity: r3(l.I), reachM: r3(l.r), when: 'night', castsShadows: true }));
   const stations = d.st.map(s => ({ id: s.id, verb: s.verb, at: (s.at || []).map(r3), stand: (s.stand || []).map(r3), px: s.at ? toPx(s.at[0], s.at[1], s.at[2]) : null }));
   const hosted = (what, id) => onHost.filter(o => o.what === what && o.id === id && sp.ids.includes(o.host)).map(o => o.row.id);
   const seen = (face) => (face === 'N' ? -1 : 1) * Math.cos(sp.dir * Math.PI / 4) < 0;
@@ -127,7 +128,7 @@ function sidecar(ctx, sp, pic, onHost) {
     units: 'metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing',
     sprite: { file: sp.name + '.png', w: f.w, h: f.h, pivotPx: [f.px, f.py], pivotUnity: [+(f.px / f.w).toFixed(6), +((f.h - f.py) / f.h).toFixed(6)], ppu: PPU, dir: sp.dir, glow: f.night ? sp.name + '_glow.png' : null,
       rowFacings: rowDirs, drawnAt: sp.spare ? 'a facing no row stands at yet (the carts are drawn at all four)' : rowDirs.length && rowDirs.some(r => r !== sp.dir) ? (PIECES[sp.piece].face != null ? 'facing the camera whatever the row’s facing, so its words read' : 'the same picture as the rows’ facing: the piece is the same turned half round') : 'the rows’ own facing' },
-    size: d.dims, bounds: bb, foot: [0, 0], footprint: K.foot, layer: 'raised', walk: sp.walk || (cols.length ? 'solid' : 'open'), mount: first.standsOn || 'ground', colliders: cols, decks: dk,
+    size: d.dims, bounds: bb, foot: [0, 0], footprint: sp.kind === 'cmbGateSign' ? [cols[0].pts[0][0], cols[0].pts[1][0], -0.45, 0.35] : K.foot, layer: 'raised', walk: sp.walk || (cols.length ? 'solid' : 'open'), mount: first.standsOn || 'ground', colliders: cols, decks: dk,
     sort: { southEdgeM: r3(south), pivotYOffsetUnits: r3(south * SE), note: 'YSortSprite.SortPivotYOffset: the foot of its southmost solid edge, in the piece’s own frame before its facing. A row with its own SortY in the record overrides this.' },
     stations, options: sp.options, boards,
     light: { emitters: [...new Set(d.EM.filter(Boolean).map(n => n.split(':')[0]))], when: lights.length || f.night ? 'dusk to dawn (the game’s lamp rule)' : 'none', lights } };

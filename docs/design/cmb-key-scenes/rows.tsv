@@ -203,7 +203,7 @@ prop.cmb_resort_flagpole	keyscene.cmb_resort	setPiece	B	missing	CmbMarina (docs/
 structure.cmb_clubhouse	keyscene.cmb_clubhouse	building	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C)	240	62	6	ground	4	[34, 18]		
 prop.cmb_club_name_board	keyscene.cmb_clubhouse	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C)	240	52.8	9.4	mount	4	""		
 prop.cmb_pro_shop_sign	keyscene.cmb_clubhouse	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C)	230	52.8	8.4	mount	4	""		
-prop.cmb_club_gate_sign	keyscene.cmb_clubhouse	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C)	226	16	6.0	ground	4	[2.4, 0.4, 2.4]		Q1
+prop.cmb_club_gate_sign	keyscene.cmb_clubhouse	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C)	226	16	6.0	ground	4	[2.74, 0.4, 2.4]		Q1
 structure.cmb_cart_shed	keyscene.cmb_clubhouse	building	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C)	203	60	6.0	ground	6	[12, 6]		Q11
 vehicle.cmb_golf_cart_1	keyscene.cmb_clubhouse	vehicle	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C)	211.5	55.5	6.0	ground	6	[1.2, 2.4, 1.8]		
 vehicle.cmb_golf_cart_2	keyscene.cmb_clubhouse	vehicle	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C)	211.5	58.5	6.0	ground	6	[1.2, 2.4, 1.8]		

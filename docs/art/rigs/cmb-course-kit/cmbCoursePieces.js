@@ -8,7 +8,7 @@
    courses are used, not copied). Kinds:
      cmbClubhouse      the clubhouse, 34 x 18 m: one storey of white clapboard under a hip roof; the pro shop at the west end with its
                        PRO SHOP board, the locker rooms, the club room at the east end; the front door under a gabled porch with the club's
-                       name board (blank: it waits for the club's name); a raised deck to the east, over the 18th green
+                       name board (CUMBERLAND LINKS, the name the owner gave on 2026-12-05); a raised deck to the east, over the 18th green
      cmbCartShed       the cart shed, 12 x 6 m: open along its south side for eight carts in four bays, clapboard back and ends, a metal roof
      cmbGolfCart       a parked golf cart, 1.2 x 2.4 x 1.8 m: a cream body, a bench seat, a white canopy on four posts, a bag at the back
      cmbBagRack        the bag rack by the clubhouse door, 2.4 x 0.6 x 1 m, three bags in it
@@ -27,7 +27,7 @@
   'use strict';
   const NS = root.NmcStores, SL = root.NmcShoreLane, MP = root.CmbMarinaPieces, RP = root.CmbResortPieces;
   if (!NS || !SL || !MP || !RP) throw new Error('cmbCoursePieces.js: load nmcStores.js, shoreLaneLib.js, cmbMarinaPieces.js and cmbResortPieces.js first');
-  const { TEX, F, P, box, flat, stick, cyl, fbox, lamp, letters, textW, S, CE40 } = NS.lib, { roofQ, rail } = SL.lib, { marineWin, board, glassDoor } = MP.lib;
+  const { TEX, F, P, box, flat, stick, cyl, fbox, lamp, letters, textW, S, CE40 } = NS.lib, { roofQ, rail } = SL.lib, { marineWin, board, glassDoor, kindLast } = MP.lib;
   const { HEAD, southWall, sideWall, northWall, gableOutline, roofC, gableEC, gableNC, lantern, chimney, ventStack, hoodVent, shrub } = RP.lib;
   const B = NS.B, K = NS.KINDS, SE = Math.sin(40 * Math.PI / 180), CE = CE40;
   /* the course's own tones: mown turf and bunker sand. The turf is the ground paint's lawn (Art/Terrain/Lawn, 65 84 48 on average) as
@@ -95,8 +95,8 @@
     box(C, -pe, pe, pn - 0.12, pn + 0.12, fr0, fr1, 'trimW', { tag: 'porch.frieze' });
     southWall(C, -pe, pe, pn, pk, { mat: 'trimW', tex: TEX.clap, z0: fr1, outline: [[0, fr1], [2 * pe, fr1], [pe, pk - HEAD]] });
     gableNC(C, -pe, pe, pn, n0 + (pk - eave) / p + 0.4, fr1, pp, 0.2, 'roofA');
-    board(C, 'name', -2.3, 2.3, pn - 0.12, fr0 + 0.07, fr1 - 0.07, { waiting: 'the club’s name', mat: 'fence', d: 0.04 });
-    lamp(C, 0, pn + 1.1, fr0 - 0.1, '#ffd9a0', 0.5, 4.5);
+    board(C, 'name', -2.3, 2.3, pn - 0.12, fr0 + 0.07, fr1 - 0.07, { words: 'CUMBERLAND LINKS', mat: 'fence', d: 0.04 });
+    lamp(C, 0, pn + 1.1, fr0 - 0.1, '#ffd9a0', 0.5, 4.5); kindLast(C, 'incandescent');   // the porch lamp
     // the deck over the 18th green: boards on a lattice skirt, a rail open at the east steps, two tables
     const d0 = e1, d1 = 16, dn0 = -6, dn1 = 6, dz = fz;
     box(C, d0, d1, dn0, dn1, 0, dz, 'deck', { tag: 'deck', topTex: TEX.boardsE, s: { mat: 'trimW', tex: TEX.grille }, noW: true });
@@ -192,7 +192,7 @@
     for (const sg of [-1, 1]) for (const sn of [-1, 1]) box(C, sg * 0.1 - 0.016, sg * 0.1 + 0.016, sn * 0.1 - 0.016, sn * 0.1 + 0.016, 2.77, 3.03, 'iron', { tag: 'lamp.frame' });
     box(C, -0.14, 0.14, -0.14, 0.14, 3.03, 3.08, 'iron', { tag: 'lamp.cap' });
     for (const [a, b] of [[[0.14, -0.14], [-0.14, -0.14]], [[-0.14, 0.14], [0.14, 0.14]], [[0.14, 0.14], [0.14, -0.14]], [[-0.14, -0.14], [-0.14, 0.14]]]) roofQ(C, [a[0], a[1], 3.08], [b[0], b[1], 3.08], [0, 0, 3.2], [0, 0, 3.2], 'iron', { tag: 'lamp.cap' });
-    lamp(C, 0, 0, 2.9, '#ffd9a0', 0.65, 8); C.dims = { w: 0.28, d: 0.28, h: 3.2, floor: 0 }; };
+    lamp(C, 0, 0, 2.9, '#ffd9a0', 0.65, 8); kindLast(C, 'LED'); C.dims = { w: 0.28, d: 0.28, h: 3.2, floor: 0 }; };
   K.cmbDriveLamp = { label: 'A drive lamp', foot: [-0.13, 0.13, -0.13, 0.13] };
 
   /* a timber bridge over the brook, its deck along n (the way it carries), its ends square to it: boards across on two stringers, a post at

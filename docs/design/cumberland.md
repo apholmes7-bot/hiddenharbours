@@ -207,7 +207,8 @@ Owner questions for the next paste, recommendation first:
 1. Keep positive catches with CMB4, as ruled; Phase B should exercise the cast and document its
    no-eligible-species result until those eligibility changes land.
 2. Review the Lawn/Grass course treatment in the first plates before requesting additional paint materials.
-3. Leave the marina, resort and course unnamed until the owner supplies their names to the Art desk.
+3. Leave the marina, resort and course unnamed until the owner supplies their names to the Art desk. (Supplied 2026-12-05:
+   Cumberland Cove Marina, The Cumberland Inn, Cumberland Links.)
    None of these questions blocks Phase A.
 
 ## Art step 1: key-scene records (2026-12-04)
@@ -240,7 +241,7 @@ The resort's key scene now has its pictures, baked by [`docs/art/rigs/cmb-resort
 - the terrace and lawn furniture, the boardwalk in lengths and tiling modules, the steps down to the marina, the path lamps
   and the gate sign.
 
-Every building has its night picture, glass only. The resort's name board and gate sign stay blank. The record stays
+Every building has its night picture, glass only. The resort's name board and gate sign read THE CUMBERLAND INN (named 2026-12-05). The record stays
 unplaced, and no scene, save code or test gate changed.
 
 ## Art Group C: the course (2026-12-05)
@@ -251,4 +252,4 @@ The clubhouse's and the course's key scenes now have their pictures, baked by [`
 - the hole boards, the benches, the drive lamps, the two bridges over the brook, and the club's gate sign.
 
 The rough and the fairway stay ground paint. The clubhouse has its night picture, glass only. The club's name board and
-gate sign stay blank. The records stay unplaced, and no scene, save code or test gate changed.
+gate sign read CUMBERLAND LINKS (named 2026-12-05). The records stay unplaced, and no scene, save code or test gate changed.

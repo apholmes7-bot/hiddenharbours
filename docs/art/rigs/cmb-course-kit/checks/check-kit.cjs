@@ -14,7 +14,7 @@ let n = 0, bad = 0; const row = (ok, id, msg) => { n++; if (!ok) bad++; console.
 const tsv = (f) => fs.readFileSync(path.join(KIT, 'pins', f), 'utf8').trim().split('\n').slice(1).map(l => l.split('\t'));
 const shaFile = (f) => H.sha(fs.readFileSync(f)), shaLf = (f) => H.sha(H.lf(f)), today = JSON.parse(fs.readFileSync(path.join(ART, 'cmbCourse.today.json'), 'utf8'));
 const side = (name) => JSON.parse(fs.readFileSync(path.join(KIT, 'gameplay', name + '.gameplay.json'), 'utf8'));
-const WORD = (w) => w === 'PRO SHOP' || /^HOLE \d+ PAR [345]$/.test(w);   // plain working words: no names
+const WORD = (w) => w === 'PRO SHOP' || w === 'CUMBERLAND LINKS' || /^HOLE \d+ PAR [345]$/.test(w);   // plain working words, and the club's name as the owner gave it (2026-12-05)
 
 // 1. sources: the scripts the bake reads and the two records are the files on disk
 row(today.kit.scripts.every(s => shaLf(path.join(RIGS, s.path)) === s.sha256Lf) && today.kit.scripts.length === BK.SCRIPTS.length, 'scripts', 'the manifest’s ' + today.kit.scripts.length + ' script hashes are the files on disk');
@@ -61,16 +61,16 @@ for (const L of lips) { const file = path.join(ART, L.name + '.png'), m = meta(f
   row(!twice && !wrong && covered === solid, 'lip-ring r' + L.r, 'the eight pieces at their pivot are the whole ring: ' + covered + ' of ' + solid + ' px, ' + twice + ' twice, ' + wrong + ' off the ring'); }
 row(JSON.stringify(lips.map(L => L.r)) === JSON.stringify([...new Set(today.rows.filter(r => r.radiusM).map(r => r.radiusM))].sort()) && today.rows.filter(r => r.radiusM).every(r => r.radiusM * 2 === +byId.get(r.id).options['cmb.size'][0]), 'lip-radii', 'a sheet for each bowl radius the records give (' + lips.map(L => L.r + ' m').join(', ') + '), each bunker at its own');
 
-// 5. the boards: plain working words, or blank and waiting for the club's name; the hole boards and flags as their records letter them
+// 5. the boards: plain working words, or the club's name; the hole boards and flags as their records letter them
 const boards = done.flatMap(q => (side(q.sp.name).boards || []).map(b => Object.assign({ sprite: q.sp.name }, b)));
-row(boards.length === 9 && boards.every(b => (b.words && WORD(b.words) && !b.waitingFor) || (!b.words && /the club’s name/.test(b.waitingFor || ''))) && boards.every(b => b.cornersPx && b.cornersPx.length === 4), 'board-words', boards.map(b => b.sprite.replace('CmbCourse_', '') + ' ' + (b.words || '[blank: ' + b.waitingFor + ']')).join(' | '));
+row(boards.length === 9 && boards.every(b => b.words && WORD(b.words) && !b.waitingFor) && boards.filter(b => b.words === 'CUMBERLAND LINKS').length === 3 && boards.every(b => b.cornersPx && b.cornersPx.length === 4), 'board-words', boards.map(b => b.sprite.replace('CmbCourse_', '') + ' ' + (b.words || '[blank: ' + b.waitingFor + ']')).join(' | '));
 const club = side('CmbCourse_Clubhouse');
 row(today.onClubhouse.length === 2 && today.onClubhouse.every(o => club.boards.some(q => q.id === o.part && q.rows.includes(o.id))) && club.boards.find(b => b.id === 'proShop').words === 'PRO SHOP' && club.light.lights.length >= 4, 'on-clubhouse', today.onClubhouse.map(o => o.id.replace(/^\w+\.cmb_/, '') + ' as the clubhouse’s ' + o.part).join(', ') + '; ' + club.light.lights.length + ' lights');
 const holes = done.filter(q => q.sp.kind === 'cmbHoleSign'), flags = done.filter(q => q.sp.kind === 'cmbGreenFlag');
 row(holes.length === 5 && holes.every(q => q.sp.ids.every(id => String(byId.get(id).options['cmb.lettering']).replace(/\s+/g, ' ') === side(q.sp.name).boards[0].words)), 'hole-boards', holes.map(q => side(q.sp.name).boards[0].words).join(', ') + ': each its record’s lettering');
 row(flags.length === 5 && flags.every(q => q.sp.ids.every(id => new RegExp('numbered ' + q.sp.options.n + '$').test(byId.get(id).options['cmb.cloth']))), 'flags', flags.map(q => q.sp.options.n).join(', ') + ': each its record’s number');
 const gate = side('CmbCourse_GateSign');
-row(gate.boards.length === 2 && gate.boards.every(b => !b.words && b.waitingFor === 'the club’s name') && gate.boards.filter(b => b.seen).length === 1 && gate.light.lights.length === 4, 'gate-sign', 'the resort’s gate sign, blank on both faces for the club’s name, the face seen at its facing marked, a gooseneck pair a face');
+row(gate.boards.length === 2 && gate.boards.every(b => b.words === 'CUMBERLAND LINKS' && !b.waitingFor) && gate.boards.filter(b => b.seen).length === 1 && gate.light.lights.length === 4 && gate.size.w === 2.74, 'gate-sign', 'the resort’s gate sign, CUMBERLAND / LINKS on both faces, 2.74 m wide for its words, for the club’s name, the face seen at its facing marked, a gooseneck pair a face');
 
 // 6. facings: the carts at all four, the tee markers' halves shared, the boards and flags facing the camera; the bridges square to their way
 const carts = done.filter(q => q.sp.kind === 'cmbGolfCart').map(q => q.sp.dir).sort();
@@ -98,5 +98,12 @@ const LIST = [['clubhouse and pro shop', ['CmbCourse_Clubhouse']], ['cart shed',
 const missing = LIST.filter(([, ks]) => !ks.every(k => names.has(k))).map(([l]) => l), shop = club.boards.some(b => b.words === 'PRO SHOP'), nights = done.filter(q => q.sp.building).every(q => q.f.night);
 row(!missing.length && shop && nights, 'group-c', LIST.length + ' items of the handoff’s Group C list each have their pictures (the rough and the fairway are the ground paint’s: no edge pieces); the pro shop is drawn on the clubhouse under its board; the clubhouse has its night picture' + (missing.length ? '; missing: ' + missing.join(', ') : ''));
 
+// 9. lamp kinds (the owner's rulings of 2026-12-05, rounds 5 and 6): every lamp names its kind and that kind's colour. The clubhouse's door
+//    lanterns and porch lamp are incandescent; the drive lamps and the signs' goosenecks are new LED fittings.
+{ const LKc = require('../../cmb-marina-kit/lib/lampKinds.cjs'), byKind = {}; let ok = true;
+  for (const q of done) for (const l of ((side(q.sp.name).light || {}).lights || [])) { ok = ok && LKc.KINDS[l.lampKind] === l.colour; (byKind[l.lampKind] = byKind[l.lampKind] || new Set()).add(q.sp.name.replace('CmbCourse_', '')); }
+  const names = Object.keys(byKind).sort();
+  ok = ok && names.join() === 'LED,incandescent' && byKind.LED.has('DriveLamp') && byKind.LED.has('GateSign') && !byKind.incandescent.has('DriveLamp') && byKind.incandescent.has('Clubhouse');
+  row(ok, 'lamp-kinds', names.map(k => k + ' (' + LKc.KINDS[k] + '): ' + [...byKind[k]].join(', ')).join('; ')); }
 console.log('RESULT  ' + (n - bad) + ' / ' + n + ' passed' + (bad ? ', ' + bad + ' FAILED' : ''));
 process.exitCode = bad ? 1 : 0;
