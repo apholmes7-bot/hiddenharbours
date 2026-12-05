@@ -33,9 +33,19 @@ lights, doors, words and panes, in metres from the pivot (+x east, +y north, as 
 | Bare clipper trailer (replacement) | `camper.nmc_camp_a10` | 281 x 139 | 8.78 x 4.34 | 120, 81 | the body's centre on the ground |
 | Cream clipper trailer (replacement) | `camper.nmc_camp_a24` | 281 x 127 | 8.78 x 3.97 | 161, 105 | the body's centre on the ground |
 
-Every piece has a `_glow` picture at the same size and pivot: only the pixels its lights change at night (lit panes in the
-warm-glass steps, lamp heads, the sign boards and words under their goosenecks, the light the lamps throw), transparent
-elsewhere. Show it over the day picture from dusk.
+Night follows the owner's rule: a `_glow` picture (same size and pivot) holds window glass only, the lit panes in three flat
+warm steps (two where a pane is too small), transparent elsewhere; show it over the day picture from dusk. No lamp head, lens,
+sign lighting or light pool is painted in any picture. The tennis court has no glass and the bare clipper trailer's lit panes
+are all under its awning in this facing, so those two have no `_glow`. Every lamp (goosenecks, wall lanterns, the court's
+floodlights, the trailers' porch lights) is recorded in the sidecar's `lights`: its id (`lamp_n`), kind, position in metres from
+the pivot, height, its pixel on the picture, its colour and reach, and for a floodlight the point it throws to. The data rows
+carry the same lamps as anchors `lamp_n`, so the game lights each one.
+
+Signs: letters are one art pixel per pixel, in faces drawn at their own size (`lib/fonts.cjs`: NmcStores' 5 x 7 for the door
+plates, 7 x 11 for BAR, 11 x 19 for CANNERY), never a smaller face grown. The restaurant's name is not decided, so its name board
+is blank: its corners are in the sidecar's `words` (metres and pixels) and on the data row as the words anchor
+`words.nmc_restaurant_bar`, for the game to letter from the strings table. CANNERY is painted on a raised name panel on the
+parapet, with two goosenecks over it (recorded like every lamp).
 
 The five replacements keep the size, pivot and id of the pictures they replace (open PR #1673's `NmcCamp_comfortStation_d4_4f53cda1.png`,
 `NmcCamp_tennisCourt_d4_4f53cda1.png`, `NmcCamp_CamperIso_d6_6bc915c2.png`, `NmcCamp_CamperIso_d6_2843d0ac.png`,
@@ -46,12 +56,14 @@ The five replacements keep the size, pivot and id of the pictures they replace (
 - `nmcMissingBuildings.js` builds each piece as plan-metre geometry on NmcStores' builder (`plaza-stores/nmcStores.js`), lit by
   the shared light pass (`nmc-set-pieces-kit/lib/coastalPass.js`). The four kit files load unmodified (`lib/host.cjs`); no texture of
   the light pass is used, so nothing aliases into stipple.
-- `lib/look.cjs` is the look pass on each render: flatten (the light pass's coarse occlusion speckle, inside a face only), one tone
-  per trim and roofing face, one tone per ring of a trailer's lofted skin, courses and seams laid on whole pixels by face tag
-  (clapboard, brick, cedar, battens, standing seams, slate), sign words in NmcStores' 5 x 7 font, the warm-glass rule on every lit
-  pane (a warm centre, a mid step, a darker warm edge against frame and bars; curtains, blinds and cafe curtains as flat darker warm
-  shapes), the light the lamps throw as two flat warm steps with a clean edge (no shadow-map fringe or streaks), the tennis
-  fence's chain-link as a flat pale tint over the court rendered without it, and a last despeckle.
+- `lib/look.cjs` is the look pass on each render: flatten (the light pass's coarse occlusion speckle, inside a face only), an
+  in-face opening (each tone keeps only shapes a 7 px disc fits in, so the light pass's ragged blotches and streaks on walls and
+  roofs become flat shapes with clean edges), one tone per trim and roofing face, one tone per ring of a trailer's lofted skin,
+  courses and seams laid on whole pixels by face tag (clapboard, brick, cedar, battens, standing seams, slate), sign words in the
+  faces of `lib/fonts.cjs`, the warm-glass rule on every lit pane (a warm centre, a middle step and a darker warm edge against
+  frame and bars, the steps widening with the pane; curtains, blinds and cafe curtains as flat darker warm shapes), the tennis
+  fence's chain-link as a flat pale tint over the court rendered without it, and a last despeckle that leaves no island of three
+  pixels or fewer on any face (sign letters and the thin parts it keeps, such as lamp lenses, fence and stairs, aside).
 - `lib/render.cjs` renders a piece by day (`WeatherSky.at({ time: 14, cloud: 0.1, wind: 0.3 })`) and by night
   (`WeatherSky.at({ time: 22.5, cloud: 0.05 })`, lights off and on), runs the look pass and fits the canvas.
 - `pieces.cjs` lists the pieces, their record rows, options, canvases and courses.
@@ -61,7 +73,7 @@ The five replacements keep the size, pivot and id of the pictures they replace (
 `bake.cjs` writes a `SetPieceDef` (`Assets/_Project/Data/SetPieces/SetPiece_nmc_<key>.asset`) and its identity fixture
 (`Assets/Tests/EditMode/Fixtures/DefIdentityAdditions/<guid>.json`) for the six `structure.*` pieces: one frame, rig dir 4 (the
 only facing the records use), the sprite referenced by its meta's GUID and internal id, colliders from the footprint blocks, door
-anchors, the lamp rule, and the sidecar as `GameplayJson`. The record types the restaurant and the plaza blocks as buildings
+and lamp anchors, the restaurant's blank name board as a words anchor, the lamp rule, and the sidecar as `GameplayJson`. The record types the restaurant and the plaza blocks as buildings
 (`BuildingDef`, a rig preset with no asset class), so their art rows are set pieces. The three trailers' ids are `camper.*`, which
 `SetPieceDef`'s identity policy does not take and no vehicle Def holds, so they get no data row; their sidecars and the manifest
 carry everything a row would.
