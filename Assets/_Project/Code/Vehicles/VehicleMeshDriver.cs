@@ -303,9 +303,13 @@ namespace HiddenHarbours.Vehicles
 
             float steer = _controller != null ? _controller.EffectiveSteer : 0f;
 
-            VehicleSteeringMath.AckermannDegrees(
-                steer, _def.MaxInnerSteerDegrees, _def.WheelbaseMeters, _def.FrontTrackMeters,
-                out float leftDegrees, out float rightDegrees);
+            // ⭐ WHICH AXLE STEERS is the def's (SteeredAxle): a front pair takes the Ackermann solve as
+            // it always did; a forklift's rear pair takes it negated, so for a left turn her rear wheels
+            // swing their leading edges right. The fittings that read these are whichever the bake
+            // made SteerAndRoll / SteerOnly, so the rear wheels are the steered ones on her.
+            VehicleSteeringMath.SteeredPairDegrees(
+                _def.SteeredAxle, steer, _def.MaxInnerSteerDegrees, _def.WheelbaseMeters,
+                _def.FrontTrackMeters, out float leftDegrees, out float rightDegrees);
 
             // ⚠️ NEGATED, and this is measured rather than chosen. The rig's +roll rotates a hub
             // vertex from +y toward +z, which carries the TOP of the wheel toward the tail — a wheel

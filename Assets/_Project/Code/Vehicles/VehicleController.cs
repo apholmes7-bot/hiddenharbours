@@ -320,8 +320,28 @@ namespace HiddenHarbours.Vehicles
 
             if (_rb == null && (_rb = GetComponent<Rigidbody2D>()) == null) return;
 
-            _rb.linearVelocity = (Vector2)transform.up * _speed;
-            _rb.angularVelocity = YawRateDegreesPerSecond;
+            float yaw = YawRateDegreesPerSecond;
+            _rb.linearVelocity = _vehicle.Mesh != null && _vehicle.Mesh.SteersAtTheRear
+                ? RearSteerBodyVelocity(_vehicle.Mesh, yaw)
+                : (Vector2)transform.up * _speed;
+            _rb.angularVelocity = yaw;
+        }
+
+        /// <summary>
+        /// ⭐ <b>A rear-steered machine pivots about her FRONT axle.</b> The bicycle model's no-slip point
+        /// is the fixed axle; on a front-steered machine the body is moved along her nose (unchanged), but
+        /// a forklift's fixed axle is the front one, ahead of her root. The body velocity is therefore the
+        /// velocity of her centre of mass as a point of a rigid body yawing about the front axle centre,
+        /// so that axle tracks her heading and the counterweight swings out of every turn. Pure state,
+        /// no randomness: the same inputs give the same path.
+        /// </summary>
+        private Vector2 RearSteerBodyVelocity(VehicleMeshDef mesh, float yawDegreesPerSecond)
+        {
+            Vector2 up = transform.up;
+            Vector2 root = _rb.position;
+            Vector2 frontAxle = root + up * mesh.FrontAxleY;
+            return VehicleSteeringMath.VelocityAboutFixedAxle(
+                up, _speed, yawDegreesPerSecond, _rb.worldCenterOfMass - frontAxle);
         }
 
         /// <summary>
