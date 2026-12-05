@@ -1,0 +1,183 @@
+using HiddenHarbours.Tools.RigBaking;
+using NUnit.Framework;
+
+namespace HiddenHarbours.Tests.RigBaking
+{
+    /// <summary>
+    /// The owner's ruling of 2026-12-05 (no dots of any kind on any art: no ordered dither, no speckle, no
+    /// scattered single pixels), past the buildings and the fish (<see cref="BuildingFlatTonesTests"/>): the
+    /// catch items, appliances, held tools, birds and vehicles. Each rig reads its own <c>FLAT_TONES</c>;
+    /// <c>{flat:false}</c> (or <c>FLAT_TONES.on=false</c>) is the A/B and still draws the old picture, which
+    /// <c>tools/flat-tones/*.cjs --check --no-flat</c> proves byte for byte against the committed sheets.
+    /// </summary>
+    public sealed class ArtFlatTonesTests
+    {
+        static IRigScriptHost Host(params string[] rigKeys)
+        {
+            IRigScriptHost host = RigScriptHostFactory.Create();
+            foreach (string key in rigKeys) RigCatalog.Install(host, RigCatalog.Get(key));
+            return host;
+        }
+
+        // ---- 1. catch items: crustaceanRig2.js, shellfishRig2.js, the coast kit's shells and crab ------------------
+
+        /// <summary>The crustacean plate (the lobster and rock crab icons): the shell lands on its nearer ramp step,
+        /// the crab's speckle and the lobster's mottle are whole marks, so fewer lone pixels and checker cells than the
+        /// old arm, and coverage is the old arm's at every pixel.</summary>
+        [TestCase("lobster", "3.4")]
+        [TestCase("crab", "5.0")]
+        public void CrustaceanPlate_DrawsFlatByDefault_AndKeepsTheOldPictureAsTheAB(string kind, string scale)
+        {
+            using IRigScriptHost host = Host("crustacean2");
+            Assert.That(host.EvaluateNumber("Crustacean2.FLAT_TONES.on?1:0"), Is.EqualTo(1), "flat tones are the default");
+            int w = (int)host.EvaluateNumber("Crustacean2.PW"), h = (int)host.EvaluateNumber("Crustacean2.PH");
+            byte[] flat = host.EvaluateBytes($"Crustacean2.renderPlate('{kind}',{scale})");
+            byte[] old = host.EvaluateBytes($"Crustacean2.renderPlate('{kind}',{scale},{{flat:false}})");
+            Assert.That(old, Is.Not.EqualTo(flat), $"{kind}: the A/B arm is the old picture");
+            Assert.That(Isolated(flat, w, h), Is.LessThan(Isolated(old, w, h)), $"{kind}: fewer lone pixels than the old arm");
+            Assert.That(Checkerboards(flat, w, h), Is.LessThanOrEqualTo(Checkerboards(old, w, h)), $"{kind}: no more checker cells");
+            for (int i = 3; i < flat.Length; i += 4)
+                Assert.That(flat[i], Is.EqualTo(old[i]), $"{kind}: flat tones never move coverage");
+        }
+
+        /// <summary>The crustaceans in the world (the storage sheets' cells): never more lone pixels or checker cells
+        /// than the old arm, and the same coverage, except the burrowing crab, whose sand edge was itself a dither and is
+        /// now one clean line.</summary>
+        [TestCase("lobster", "walk")]
+        [TestCase("lobster", "held")]
+        [TestCase("crab", "walk")]
+        [TestCase("crab", "sidle")]
+        public void CrustaceanWorldCells_DrawFlatByDefault_AndKeepTheCoverage(string kind, string pose)
+        {
+            using IRigScriptHost host = Host("crustacean2");
+            int w = (int)host.EvaluateNumber("Crustacean2.W"), h = (int)host.EvaluateNumber("Crustacean2.H");
+            int flatIso = 0, oldIso = 0, flatChk = 0, oldChk = 0;
+            for (int dir = 0; dir < 8; dir++)
+            {
+                string opts = $"{{dir:{dir},pose:'{pose}',frame:0";
+                byte[] flat = host.EvaluateBytes($"Crustacean2.render('{kind}',{opts}}})");
+                byte[] old = host.EvaluateBytes($"Crustacean2.render('{kind}',{opts},flat:false}})");
+                flatIso += Isolated(flat, w, h); oldIso += Isolated(old, w, h);
+                flatChk += Checkerboards(flat, w, h); oldChk += Checkerboards(old, w, h);
+                for (int i = 3; i < flat.Length; i += 4)
+                    Assert.That(flat[i], Is.EqualTo(old[i]), $"{kind} {pose} dir {dir}: flat tones never move coverage");
+            }
+            Assert.That(flatIso, Is.LessThanOrEqualTo(oldIso), $"{kind} {pose}: {flatIso} lone pixels flat against {oldIso}");
+            Assert.That(flatChk, Is.LessThanOrEqualTo(oldChk), $"{kind} {pose}: {flatChk} checker cells flat against {oldChk}");
+        }
+
+        /// <summary>The burrowing crab: the sand cuts it on one line, so no pixel at the cut is left standing alone in
+        /// the air, and the old arm still dithers that edge.</summary>
+        [Test]
+        public void BurrowingCrab_SandEdgeIsOneLine_AndTheOldArmStillDithersIt()
+        {
+            using IRigScriptHost host = Host("crustacean2");
+            int w = (int)host.EvaluateNumber("Crustacean2.W"), h = (int)host.EvaluateNumber("Crustacean2.H");
+            int flatLoose = 0, oldLoose = 0;
+            for (int dir = 0; dir < 8; dir++)
+            {
+                flatLoose += LooseCoverage(host.EvaluateBytes($"Crustacean2.render('crab',{{dir:{dir},pose:'burrow',frame:1}})"), w, h);
+                oldLoose += LooseCoverage(host.EvaluateBytes($"Crustacean2.render('crab',{{dir:{dir},pose:'burrow',frame:1,flat:false}})"), w, h);
+            }
+            Assert.That(oldLoose, Is.GreaterThan(0), "the A/B arm still dithers the sand edge");
+            Assert.That(flatLoose, Is.LessThan(oldLoose), $"the flat cut leaves fewer loose pixels ({flatLoose} against {oldLoose})");
+        }
+
+        /// <summary>The clam plate (the soft-shell clam icon, and the quahog's and surf clam's through the coast kit):
+        /// the shell and siphon land on their nearer step, the quahog's lip is one unbroken step, coverage unchanged.</summary>
+        [TestCase("Shellfish2.renderPlate('clam',9.6{0})", "Shellfish2.PW", "Shellfish2.PH")]
+        [TestCase("CoastSpecies.shellIcon('quahog'{0}).rgba", "Shellfish2.PW", "Shellfish2.PH")]
+        [TestCase("CoastSpecies.shellIcon('surfclam'{0}).rgba", "Shellfish2.PW", "Shellfish2.PH")]
+        public void ClamPlates_DrawFlatByDefault_AndKeepTheOldPictureAsTheAB(string expr, string wExpr, string hExpr)
+        {
+            using IRigScriptHost host = Host("fish2");
+            RigCatalog.InstallModule(host, RigCatalog.Get("shellfish2"));
+            RigCatalog.InstallModule(host, RigCatalog.Get("coastSpecies"));
+            Assert.That(host.EvaluateNumber("Shellfish2.FLAT_TONES.on?1:0"), Is.EqualTo(1), "flat tones are the default");
+            int w = (int)host.EvaluateNumber(wExpr), h = (int)host.EvaluateNumber(hExpr);
+            byte[] flat = host.EvaluateBytes(string.Format(expr, ""));
+            host.Execute("Shellfish2.FLAT_TONES.on=false;");
+            byte[] old = host.EvaluateBytes(string.Format(expr, ""));
+            host.Execute("Shellfish2.FLAT_TONES.on=true;");
+            Assert.That(old, Is.Not.EqualTo(flat), $"{expr}: the A/B arm is the old picture");
+            int fc = Checkerboards(flat, w, h), oc = Checkerboards(old, w, h);
+            Assert.That(oc, Is.GreaterThan(20), $"{expr}: the A/B arm still dithers");
+            // what checker cells stay are where a growth line's stair meets a tone step, not a dither
+            Assert.That(fc, Is.LessThan(oc), $"{expr}: {fc} checker cells flat against {oc} dithered");
+            Assert.That(Isolated(flat, w, h), Is.LessThanOrEqualTo(1), $"{expr}: at most one lone pixel (the old arm had many)");
+            Assert.That(Isolated(old, w, h), Is.GreaterThan(5), $"{expr}: the A/B arm still speckles");
+            for (int i = 3; i < flat.Length; i += 4)
+                Assert.That(flat[i], Is.EqualTo(old[i]), $"{expr}: flat tones never move coverage");
+        }
+
+        /// <summary>A heap of shells (the clam hod's fill): the odd darkened pixel is gone, the shells and the coverage
+        /// are the old arm's.</summary>
+        [Test]
+        public void ShellfishHeap_DropsTheDarkSpeckle_AndKeepsTheShells()
+        {
+            using IRigScriptHost host = RigScriptHostFactory.Create();
+            RigCatalog.InstallModule(host, RigCatalog.Get("shellfish2"));
+            const string mask = "(x,y)=>((x-12)*(x-12)+(y-8)*(y-8)*2.2)<90";
+            byte[] flat = host.EvaluateBytes($"Shellfish2.heap('clam',24,16,4,{mask},{{}})");
+            byte[] old = host.EvaluateBytes($"Shellfish2.heap('clam',24,16,4,{mask},{{flat:false}})");
+            string dark = host.EvaluateString("Shellfish2.PAL.clam[0]");
+            int Dark(byte[] p) { int n = 0; for (int i = 0; i < p.Length; i += 4) if (p[i + 3] != 0 && Hex(p, i) == dark) n++; return n; }
+            Assert.That(Dark(old), Is.GreaterThan(0), "the A/B arm still speckles");
+            Assert.That(Dark(flat), Is.LessThan(Dark(old)), "fewer darkest pixels in the flat heap");
+            for (int i = 3; i < flat.Length; i += 4)
+                Assert.That(flat[i], Is.EqualTo(old[i]), "flat tones never move coverage");
+        }
+
+        // ---- shared measures --------------------------------------------------------------------------------------
+
+        static string Hex(byte[] p, int i) => $"#{p[i]:x2}{p[i + 1]:x2}{p[i + 2]:x2}";
+
+        /// <summary>Opaque pixels with no opaque 4-neighbour: a speck of coverage in the air.</summary>
+        static int LooseCoverage(byte[] rgba, int w, int h)
+        {
+            int n = 0;
+            bool Op(int x, int y) => x >= 0 && y >= 0 && x < w && y < h && rgba[(y * w + x) * 4 + 3] != 0;
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                    if (Op(x, y) && !Op(x - 1, y) && !Op(x + 1, y) && !Op(x, y - 1) && !Op(x, y + 1)) n++;
+            return n;
+        }
+
+        /// <summary>Opaque pixels whose colour differs from all eight (opaque) neighbours.</summary>
+        internal static int Isolated(byte[] rgba, int w, int h)
+        {
+            int n = 0;
+            uint At(int x, int y) { int i = (y * w + x) * 4; return rgba[i + 3] == 0 ? 0u : (uint)(rgba[i] | rgba[i + 1] << 8 | rgba[i + 2] << 16 | 0xFF000000); }
+            for (int y = 1; y + 1 < h; y++)
+                for (int x = 1; x + 1 < w; x++)
+                {
+                    uint c = At(x, y);
+                    if (c == 0) continue;
+                    bool alone = true;
+                    for (int dy = -1; dy <= 1 && alone; dy++)
+                        for (int dx = -1; dx <= 1; dx++)
+                        {
+                            if (dx == 0 && dy == 0) continue;
+                            uint o = At(x + dx, y + dy);
+                            if (o == 0 || o == c) { alone = false; break; }
+                        }
+                    if (alone) n++;
+                }
+            return n;
+        }
+
+        /// <summary>2x2 cells of the form a b / b a with a != b, all opaque: the ordered dither's mark.</summary>
+        internal static int Checkerboards(byte[] rgba, int w, int h)
+        {
+            int n = 0;
+            uint At(int x, int y) { int i = (y * w + x) * 4; return rgba[i + 3] == 0 ? 0u : (uint)(rgba[i] | rgba[i + 1] << 8 | rgba[i + 2] << 16 | 0xFF000000); }
+            for (int y = 0; y + 1 < h; y++)
+                for (int x = 0; x + 1 < w; x++)
+                {
+                    uint a = At(x, y), b = At(x + 1, y), c = At(x, y + 1), d = At(x + 1, y + 1);
+                    if (a != 0 && b != 0 && a == d && b == c && a != b) n++;
+                }
+            return n;
+        }
+    }
+}

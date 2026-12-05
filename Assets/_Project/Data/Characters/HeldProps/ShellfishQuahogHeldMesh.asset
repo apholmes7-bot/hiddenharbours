@@ -16,7 +16,7 @@ MonoBehaviour:
   Family: shellfish
   Variant: quahog
   SourceRigPath: docs/art/rigs/catch-pass-2-kit/Art/crustaceanRig2.js
-  SourceRigSha256: e1eda988ec2cdc48cf716097a3abd9e612f91aab9761e2e5b794a5368c05c2de
+  SourceRigSha256: 3eb18a753b288e9d1e88217a0152b755b70e6f8257f656a7e27da85afd3de74e
   SourceFaceBuilder: held.faces('quahog')
   SourceMaterials: held.mats('quahog')
   SourcePose: 'handful: 3 shells at the handful spots, variant 0, thickness 0.5 x

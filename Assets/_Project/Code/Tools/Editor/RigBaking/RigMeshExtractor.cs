@@ -1372,7 +1372,7 @@ namespace HiddenHarbours.Tools.RigBaking
                 // Hosted by the crustacean rig because it is the one catch rig with a 3D light; the
                 // shellfish rig is a flat 2D stamper with no camera, gain or light of its own.
                 //   · lobster, crab — the rig's OWN builder at its OWN held pose, exactly the call its
-                //     render() makes for a held cell (crustaceanRig2.js:406: frame 0, scale 1, sway
+                //     render() makes for a held cell (crustaceanRig2.js:427: frame 0, scale 1, sway
                 //     -0.10, plus HELD_ROLL for the crab), the faces and plots moved so the grip the
                 //     builder returns is the origin (the bucket's pattern);
                 //   · green_crab — the crab, its ramps passed through the coast kit's OWN crabMap
