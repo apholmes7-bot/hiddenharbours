@@ -7,7 +7,9 @@
    Node 18+, built-ins only. No Unity, no browser. Everything is drawn through the fish plant kit's own rasteriser and
    light, exactly as nmc-buildings-bake does the fish plant and the community hall, under the bake sky every Nine Mile
    Creek sheet uses (WeatherSky.at({ time: 14, cloud: 0.1, wind: 0.3 })). Colour comes only from the kits' six-step
-   ramps: flat stepped tones, no dither, no keyline, one pixel size; a last pass leaves no lone pixel in any sprite.
+   ramps: flat stepped tones, no dither, no keyline, one pixel size. Every frame asks the shared light for its flat steps
+   (fr.flatLight; CoastalPass.light.FLAT_LIGHT, on main since 12-05), so a shadow is one solid shape; the kit's own clean
+   still runs after it, as it still finds pieces to merge, and a last pass leaves no lone pixel in any sprite.
 
    Per building:
      <Name>_exterior.png    the building, roof on, its wall sign lettered (the shell's sprite)
@@ -86,7 +88,9 @@ const RES = { ao: 96, sun: 128 };
 function frameHi(NF, LT, key, o) {
   const f0 = NF.frame(key, 4, o), m = f0.built.mdl;
   if (m.aoRes !== RES.ao || m.sunRes !== RES.sun) { m.aoRes = RES.ao; m.sunRes = RES.sun; m.ao = null; m.sun = new Map(); }
-  const fr = LT.frame(m, f0.cell.C, f0.cell.w, f0.cell.h); fr.cell = f0.cell; fr.piece = key; fr.dir = 4; fr.built = f0.built; if (!fr.C) fr.C = f0.cell.C; return fr;
+  const fr = LT.frame(m, f0.cell.C, f0.cell.w, f0.cell.h); fr.cell = f0.cell; fr.piece = key; fr.dir = 4; fr.built = f0.built; if (!fr.C) fr.C = f0.cell.C;
+  fr.flatLight = true;   // the shared light's flat steps (CoastalPass.light.FLAT_LIGHT, on main since 12-05): a shadow is one solid shape
+  return fr;
 }
 
 // a lone pixel inside one face whose four neighbours, all of that face, agree on another colour takes theirs: an
@@ -126,8 +130,13 @@ function mergeSmall(fr, rgba) {
   }
   return changed;
 }
-// clean a render: the speck clean, the small pieces inside a face, then no lone pixel anywhere
-function clean(fr, rgba) { return { specks: despeckle(fr, rgba), smallPieces: mergeSmall(fr, rgba), lonePixels: undot(fr.W, fr.H, rgba) }; }
+// clean a render: the speck clean, the small pieces inside a face, then no lone pixel anywhere. Each count is the
+// pixels that pass left a different colour (a pass may rewrite a pixel more than once on its way there)
+function clean(fr, rgba) {
+  const moved = (run) => { const was = Uint8ClampedArray.from(rgba); run(); let n = 0;
+    for (let i = 0; i < was.length; i += 4) if (was[i] !== rgba[i] || was[i + 1] !== rgba[i + 1] || was[i + 2] !== rgba[i + 2]) n++; return n; };
+  return { specks: moved(() => despeckle(fr, rgba)), smallPieces: moved(() => mergeSmall(fr, rgba)), lonePixels: moved(() => undot(fr.W, fr.H, rgba)) };
+}
 
 // no lone pixel anywhere (the look rules: flat tones carry no dots of any kind). A pixel none of whose eight neighbours
 // shares its colour takes the commonest colour among its opaque neighbours (the one nearest its own lightness on a tie);

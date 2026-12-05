@@ -45,7 +45,7 @@
    "cleaned": {
     "specks": 0,
     "smallPieces": 0,
-    "lonePixels": 5
+    "lonePixels": 0
    },
    "lettering": [],
    "note": "The trade counter, seller behind it (north), customer in front. o.len is the shell block's length: 2.6 (boat gear, block TradeCounter x 1.8..4.4) or 4.5 (fishing gear, block TradeCounter x 3.0..7.5); o.scale adds the platform scale for goods sold by weight."
@@ -78,7 +78,7 @@
    "cleaned": {
     "specks": 0,
     "smallPieces": 0,
-    "lonePixels": 4
+    "lonePixels": 1
    },
    "lettering": [],
    "note": "The trade counter, seller behind it (north), customer in front. o.len is the shell block's length: 2.6 (boat gear, block TradeCounter x 1.8..4.4) or 4.5 (fishing gear, block TradeCounter x 3.0..7.5); o.scale adds the platform scale for goods sold by weight."
@@ -138,9 +138,9 @@
     0.45
    ],
    "cleaned": {
-    "specks": 2,
-    "smallPieces": 9,
-    "lonePixels": 19
+    "specks": 0,
+    "smallPieces": 3,
+    "lonePixels": 0
    },
    "lettering": [],
    "note": "Shelving open to the camera, 1.8 m wide, four levels: retail boxes (sounders, Loran sets, VHF radios, compasses) in white card with coloured bands. o.stocked false is the bare shelf, the empty cover. At dir 4 a shelf against an east or west wall shows only its end: stand it against a north wall or partition, facing the door, for its goods to read."
@@ -202,7 +202,7 @@
    "cleaned": {
     "specks": 0,
     "smallPieces": 0,
-    "lonePixels": 8
+    "lonePixels": 0
    },
    "lettering": [],
    "note": "A floor display: three cable reels hung on a rack, faces to the camera (coax, red power cable, grey), and VHF whip antennas standing in a blue drum with a boxed antenna beside."
@@ -231,8 +231,8 @@
    ],
    "cleaned": {
     "specks": 0,
-    "smallPieces": 13,
-    "lonePixels": 27
+    "smallPieces": 0,
+    "lonePixels": 0
    },
    "lettering": [],
    "note": "Coils of rope, manila and polypropylene, strapped and stacked two high on a pallet (shell block RopeCoils, 1.2 x 1.2 m)."
@@ -262,9 +262,9 @@
     0.45
    ],
    "cleaned": {
-    "specks": 1,
+    "specks": 0,
     "smallPieces": 0,
-    "lonePixels": 71
+    "lonePixels": 0
    },
    "lettering": [],
    "note": "Wooden shelving of twine: spools standing in rows by colour (orange, white, green, blue, yellow, black), balls of manila twine on the top. o.stocked false is the bare shelf. Read note: as the electronics shelf, it wants a north-facing wall to read."
@@ -324,9 +324,9 @@
     2
    ],
    "cleaned": {
-    "specks": 52,
-    "smallPieces": 204,
-    "lonePixels": 15
+    "specks": 23,
+    "smallPieces": 127,
+    "lonePixels": 0
    },
    "lettering": [],
    "note": "Stacked lobster pots in green vinyl-coated wire: one column four high, one three, a low stack of two behind (shell block PotStack, 2 x 2 m, 1.8 m high)."
@@ -354,9 +354,9 @@
     0.9
    ],
    "cleaned": {
-    "specks": 1,
+    "specks": 0,
     "smallPieces": 0,
-    "lonePixels": 49
+    "lonePixels": 0
    },
    "lettering": [],
    "note": "Two grey bulk bins heaped with floats: orange and red in one, yellow and white in the other, a price card on each."
@@ -385,8 +385,8 @@
    ],
    "cleaned": {
     "specks": 0,
-    "smallPieces": 50,
-    "lonePixels": 10
+    "smallPieces": 5,
+    "lonePixels": 0
    },
    "lettering": [],
    "note": "Bales of net on a pallet, compressed and strapped: green nylon and orange, two layers (shell block NetBales, 1.6 x 1.4 m, 1.2 m high)."
@@ -495,8 +495,8 @@
    ],
    "cleaned": {
     "specks": 0,
-    "smallPieces": 38,
-    "lonePixels": 9
+    "smallPieces": 2,
+    "lonePixels": 0
    },
    "lettering": [],
    "note": "The residents moving out: a stack of cartons, a rolled rug on end, a floor lamp, a kitchen chair. Placed by the door of the house the day it comes on the market."

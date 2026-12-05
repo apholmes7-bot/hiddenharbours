@@ -63,7 +63,13 @@ The rooms, with their names and local rectangles, are in each house's sidecar (`
 - **Finer shadow lookups.** The occlusion map is 96 cells a metre and the sun map 128; the kit default is 12 and 24.
   The model is the kit's own, and only the shadow lookups are sampled finer. At coarser maps a gutter's occlusion
   breaks the roof above it into a dotted band, and small props get ragged sun specks.
-- **Cleaning, so no sprite carries a dot.** Three passes, each recorded per sprite in its sidecar (`cleaned`):
+- **Flat light.** Every frame asks the shared light pass for its flat steps (`fr.flatLight`, the `FLAT_LIGHT` mode of
+  `CoastalPass.light`, on main since 12-05): the sun and sky are averaged over a small window of each face, so a shadow
+  is one solid shape with a stepped edge, and the light's own clean-up takes out specks and checker cells.
+- **Cleaning, so no sprite carries a dot.** The kit's own clean runs after the flat light. It is kept because it still
+  changes pixels after it, most of them short dashes in the roof and wall textures (the fishing wholesaler's galvanised
+  roof, the saltbox's shakes and shingles). Three passes, each recorded per sprite in its sidecar (`cleaned`: the pixels
+  each pass changed):
   - the speck clean: a lone pixel inside one face whose four neighbours, all of that face, agree on another colour takes
     their colour;
   - small pieces: a piece of one to three pixels of one colour lying wholly inside one face takes the commonest colour

@@ -153,19 +153,19 @@
  "lettering": [],
  "cleaned": {
   "exterior": {
-   "specks": 30,
-   "smallPieces": 4336,
-   "lonePixels": 134
+   "specks": 0,
+   "smallPieces": 1515,
+   "lonePixels": 0
   },
   "cutawayBare": {
    "specks": 0,
-   "smallPieces": 169,
-   "lonePixels": 61
+   "smallPieces": 47,
+   "lonePixels": 0
   },
   "cutaway": {
-   "specks": 3,
-   "smallPieces": 332,
-   "lonePixels": 92
+   "specks": 0,
+   "smallPieces": 75,
+   "lonePixels": 0
   }
  },
  "era": "rustic",

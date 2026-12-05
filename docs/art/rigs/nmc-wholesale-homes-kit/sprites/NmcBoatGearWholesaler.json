@@ -188,14 +188,14 @@
  ],
  "cleaned": {
   "exterior": {
-   "specks": 12,
-   "smallPieces": 447,
-   "lonePixels": 88
+   "specks": 0,
+   "smallPieces": 18,
+   "lonePixels": 0
   },
   "cutaway": {
    "specks": 0,
-   "smallPieces": 166,
-   "lonePixels": 55
+   "smallPieces": 65,
+   "lonePixels": 0
   }
  },
  "era": "rustic",
