@@ -3,7 +3,10 @@
  "note": "Every non-player character's outfit, one row each. An outfit is a body (base: one of the rig's baked presets, who the person is) plus clothes: garment, bottom (only for a garment that takes one), hat, and the colour keys of the rig's ramps. 'outfit' is the garment's main colour (overalls, oilskins, coats, cardigans, vests, and the trousers under a top), 'shirt' the top or jumper, 'hatCol' the hat, 'apronCol' the trim (apron, breton stripes, life vest, greatcoat scarf). Every value is one of rig 10.3's own options, so every piece and colour here is already drawn by the rig: no new garment art. status: kept = the owner's look stays as it is; changed = a new outfit for an existing character; new = a character with no NPC asset yet; proposal = drawn from the character's approved look sentence, not applied to data (another lane owns the build).",
  "nearDeltaE": 15,
  "rulings": [
-  { "id": "not_the_creators_oilskins", "starter": "outfit.oilskins", "body": "skipper", "who": ["yvette_doiron", "ione_merrow"], "why": "Owner, 2026-12-05: Yvette's bibs and Ione's cardigan must not read as the creator's Oilskins. Every colour they show must be more than nearDeltaE from the Oilskins colour on the same axis: the starter outfit Oilskins (outfit and shirt) and the skipper body's sou'wester (hat)." }
+  { "id": "not_the_creators_oilskins", "starter": "outfit.oilskins", "body": "skipper", "who": ["yvette_doiron", "ione_merrow", "hector_bernard"], "why": "Owner, 2026-12-05: Yvette's bibs, Ione's cardigan and Hector's oilskins must not read as the creator's Oilskins. Every colour they show must be more than nearDeltaE from the Oilskins colour on the same axis: the starter outfit Oilskins (outfit and shirt) and the skipper body's sou'wester (hat)." }
+ ],
+ "castRamps": [
+  { "axis": "outfit", "key": "drab", "label": "olive drab", "ramp": ["#2d3400", "#3b450f", "#4b581c", "#5a6b2a", "#697f39"], "for": ["hector_bernard"], "why": "Owner, 2026-12-05: Hector's oilskins in a colour the creator does not offer. Every rig ramp is a creator option, so this is a new ramp the creator must never offer (cast-only). Brown tarred sits within delta E 15 of the creator's skin and hair ramps; this olive is the most muted one more than 20 from every ramp of every creator colour field." }
  ],
  "characters": [
   { "key": "aunt_ginny", "name": "Aunt Ginny", "where": "St Peters", "role": "the player's aunt", "source": { "npc": "AuntGinny" }, "was": "char_build.ginny", "status": "changed", "base": "ginny",
@@ -13,8 +16,8 @@
     "outfit": "current", "signature": "the navy captain's cap",
     "why": "Owner, 2026-11-25: outfit A, a cream knit jumper, charcoal trousers and a navy peaked cap." },
   { "key": "hector_bernard", "name": "Hector Bernard", "where": "Nine Mile Creek", "role": "the old boat-yard man", "source": { "npc": "HectorBernard" }, "was": "char_build.skipper", "status": "changed", "base": "skipper",
-    "outfit": { "garment": "oilskins", "hat": "flatcap", "outfit": "oil", "shirt": "navy", "hatCol": "navy" }, "signature": "a navy flat cap on the yellow oilskins",
-    "why": "Owner, 2026-12-05: a look the creator cannot make. The creator offered the same skipper body (oilskins and sou'wester). He keeps the yellow oilskins and navy collar approved on 2026-11-25; the sou'wester, the creator's skipper hat, becomes a navy flat cap, the boat-yard man's hat." },
+    "outfit": { "garment": "oilskins", "hat": "flatcap", "outfit": "drab", "shirt": "cream", "hatCol": "char" }, "signature": "olive drab oilskins with a cream collar and a charcoal flat cap",
+    "why": "Owner, 2026-12-05: a look the creator cannot make, in a colour the creator does not offer. The creator offered the same skipper body (yellow oilskins and sou'wester). His oilskins are olive drab, a cast-only ramp (castRamps) well clear of every creator palette; the collar is cream to suit, and the creator's skipper sou'wester gives way to a charcoal flat cap, the boat-yard man's hat." },
   { "key": "sam_landry", "name": "Sam Landry", "where": "St Peters", "role": "Monique and Paul's boy", "source": { "npc": "SamLandry" }, "was": "char_build.boy", "status": "kept", "base": "boy",
     "outfit": "current", "signature": "the navy toque",
     "why": "The child bodies are cast-only, so the creator never offers them, and nobody else wears his." },

@@ -32,4 +32,12 @@ function rampDistance(C, axis, a, b) {
   let s = 0; for (let i = 0; i < A.length; i++) s += deltaE(A[i], B[i]);
   return s / A.length;
 }
-module.exports = { NEAR_DELTA_E, hexRgb, deltaE, ramp, rampDistance };
+/* Two ramps of any lengths (skin and shirt ramps have six steps, the others five): the mean CIE76 delta E over the shorter
+   ramp's steps, at the alignment along the longer one that brings them closest. Used to hold a cast-only ramp clear of
+   EVERY creator palette, not only those of its own axis. */
+function rampDistanceAny(A, B) {
+  const [S, L] = A.length <= B.length ? [A, B] : [B, A]; let best = Infinity;
+  for (let o = 0; o + S.length <= L.length; o++) { let s = 0; for (let i = 0; i < S.length; i++) s += deltaE(S[i], L[i + o]); best = Math.min(best, s / S.length); }
+  return best;
+}
+module.exports = { NEAR_DELTA_E, hexRgb, deltaE, ramp, rampDistance, rampDistanceAny, AXIS_PALETTE };

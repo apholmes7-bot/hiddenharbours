@@ -10,18 +10,18 @@
   "inputs": {
     "docs/art/rigs/character/rig10/Art/characterIsoRig10.js": "d4137d83d4679ce231f4362513b86d44b4beebedc75556538e6330e4f62887c8",
     "docs/art/rigs/character/rig10/Art/characterIsoRig10.poses.js": "01efc3b7c4ee9c06054674ffff8b161b7674ae0cf92967e4784ab24099f0becb",
-    "docs/art/rigs/villager-outfits-kit/audit.cjs": "e4ad8505a69d2e839a632264d4a3d020996d2634e748ea45c2e10813d11a0939",
+    "docs/art/rigs/villager-outfits-kit/audit.cjs": "7c02a4370768a4eb7d6708a109644faa4aa28d573b7c2852c12b46601c1672fe",
     "docs/art/rigs/villager-outfits-kit/bake.cjs": "cad7e21aebcecef0d3f237144e5b7e54fddac3f095e32c2477340c87e1ad91bb",
-    "docs/art/rigs/villager-outfits-kit/checks/check-outfits.cjs": "12c7cea3dc103801cdc141913246d28ccbe587e6abca305d122e3b718e1113d7",
-    "docs/art/rigs/villager-outfits-kit/data.cjs": "813628b0a402c006444cc8fee8c27e604ddbb952f491dbc06b096c50e20efd71",
-    "docs/art/rigs/villager-outfits-kit/lib/cast.cjs": "4ecc3abcf576811d4baa68b8f409b52629c6a38d0646674e9e3ca4de4eadac23",
-    "docs/art/rigs/villager-outfits-kit/lib/colour.cjs": "dfa50db39ee798c131a26f94a025671bff89b35338ba65d6a12ef9ec0e2b5680",
+    "docs/art/rigs/villager-outfits-kit/checks/check-outfits.cjs": "0c692c47396387fa3dd7e546404aa4870a3747e8cf706dfbfcf5d3738710a4e1",
+    "docs/art/rigs/villager-outfits-kit/data.cjs": "c0dd68111d886dfdb2a7f3c2661d47d1cf9ea86ec765b8cfcf632d04e2114116",
+    "docs/art/rigs/villager-outfits-kit/lib/cast.cjs": "f8a208ad5c6493c34229b4ffec86db9c2427aa80909ed3feb17348fe0b3af030",
+    "docs/art/rigs/villager-outfits-kit/lib/colour.cjs": "1ca45bf2ff5b37489e4c917e06cfc1e98fd786f9f6314bf5c9df9c823d7b96fc",
     "docs/art/rigs/villager-outfits-kit/lib/font.cjs": "0ddc70b66137bedc88b5cad77ea2a1ca85728203a17557e661648ba684698dbf",
     "docs/art/rigs/villager-outfits-kit/lib/ids.cjs": "822c2a46f92213605ac6f68e1404afd2b985ac5c44d3543943cf87c60dedd217",
     "docs/art/rigs/villager-outfits-kit/lib/png.cjs": "ee0812c2a309ce8a222f4ed7dd1dcc5834b88979cce4513ebd3163d52434720e",
-    "docs/art/rigs/villager-outfits-kit/lib/repo.cjs": "c51421959fe83614a3b6864b3d77196911a762f8c1caf9753415f9d9c3f86d8f",
+    "docs/art/rigs/villager-outfits-kit/lib/repo.cjs": "0727ee404d5923d33cb799f4c2d41a10087976a2093767cdf724e0b919681463",
     "docs/art/rigs/villager-outfits-kit/lib/rig.cjs": "80bacc89bb1d4af9ee1e6f24fb682790682cbeac3e508fd1573114e338b5c958",
-    "docs/art/rigs/villager-outfits-kit/outfits.json": "868aeb26a6af022c004ed20a2baf54a174697ff64ec648223375f02011ce6ec8",
+    "docs/art/rigs/villager-outfits-kit/outfits.json": "4aad8fa8bb037641e74639c896191175c1716c83ed0cf072c37eb06a5609f3ed",
     "docs/art/rigs/villager-outfits-kit/review/contact-sheet.cjs": "f79351a6e27bd9414f47dbf0e25a23dbb8f09e840318babb270027d7491f10e8"
   },
   "outputs": {
@@ -98,7 +98,7 @@
     "Assets/_Project/Data/Characters/VillagerBuilds/DougieMacNeilBuild.asset.meta": "1fc85c33918ce833c07791e548eb1c97c7689c0d33b3c0f26c2cdb14aac1a974",
     "Assets/_Project/Data/Characters/VillagerBuilds/EileenDoironBuild.asset": "ad95a2d58da067b8abf7a49cc8e74eb33678044e6451007f24208cf012ae1160",
     "Assets/_Project/Data/Characters/VillagerBuilds/EileenDoironBuild.asset.meta": "e2287c1539e880a30dd2ca81e845a7f06f546cb8af5a33c2ed95b869c2bd34f7",
-    "Assets/_Project/Data/Characters/VillagerBuilds/HectorBernardBuild.asset": "ba09ffab187574395d8a1b298fa1089835a302f3beae5936a9b6c71755d6ceb0",
+    "Assets/_Project/Data/Characters/VillagerBuilds/HectorBernardBuild.asset": "c537205b02dcd2481e1b2a7ab60dc49bbee02095dc503b70a040d45703395f25",
     "Assets/_Project/Data/Characters/VillagerBuilds/HectorBernardBuild.asset.meta": "f350daed97e61ee7b34ba0db9b8f922e246f233fcaa8d3e926dc5e7cd9d35ff2",
     "Assets/_Project/Data/Characters/VillagerBuilds/HubertGaudetBuild.asset": "714f79096bfa180cef89e42c6a32f1117830eeb7d1adb84b897ca732411491fc",
     "Assets/_Project/Data/Characters/VillagerBuilds/HubertGaudetBuild.asset.meta": "7aba100413153eea23d2794c1ce1a6349a1ff5c8d7fe73769e98c9419d6b1b26",
@@ -140,10 +140,10 @@
     "Assets/_Project/Data/NPCs/PaulLandry.asset": "3dbacbbece2fcbd0a5f5d1aab413e967e5246a68dab7e923b7180f935914ee56",
     "Assets/_Project/Data/NPCs/ReneChiasson.asset": "f07ffc4c5ece124002011afc092d47a95e9b0bc30350901703bd45bbd53dd2d1",
     "Assets/_Project/Data/NPCs/TheresaGillis.asset": "3026057647cee80291d65a731a744541cac1607b5c3f736edb385ac945131698",
-    "docs/art/rigs/villager-outfits-kit/owed/CharacterOutfits.entries.cs.txt": "c736be8feee112bdee2c806fb5e7fa87585be98462dd9150f0629253f7e72b3a",
-    "docs/art/rigs/villager-outfits-kit/review/audit.json": "81859fb3469f1e9b4ba42c485394e236c461befa45c0f80a4080d638169974d1",
-    "docs/art/rigs/villager-outfits-kit/review/before-after.png": "1392d224a9e6d55d057fd697aaa824aff8590890b5d483c8e8507ec46a1e0090",
-    "docs/art/rigs/villager-outfits-kit/review/contact-sheet.png": "ae2590fabfca266d339438245b678dec623b2dd207bb947ac10e17a58c1bd0fb",
-    "docs/art/villager-outfit-audit.md": "bd74e0e4672ecb9cd8e46b746fb2ce91609830ebd0349c79b22d4d91526152be"
+    "docs/art/rigs/villager-outfits-kit/owed/CharacterOutfits.entries.cs.txt": "ee622ff74ac383210d8f1d1eeb87b44cea5b42b2926d100b50fd37ce3a684a35",
+    "docs/art/rigs/villager-outfits-kit/review/audit.json": "c7cdb4c0a3dcfa11ac5e0d97650f524281ec0b93555ac98c1ae38aea3d6ba7be",
+    "docs/art/rigs/villager-outfits-kit/review/before-after.png": "c81f7328f0ede2a807c44033756077b8596d45a9e5127cbcf948eac540ca9b46",
+    "docs/art/rigs/villager-outfits-kit/review/contact-sheet.png": "2043e2ad4f8759d3cf7c59df4f7f1eb48d23ae64b83c4d2bc1e888d7d2015d5b",
+    "docs/art/villager-outfit-audit.md": "6fd4b5dd885a8140e85112b712fccd593a540a6edf3f9a084e2c09bfa1e4f7b7"
   }
 }

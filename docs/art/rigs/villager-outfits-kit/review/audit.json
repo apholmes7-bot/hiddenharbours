@@ -263,9 +263,9 @@
      "hat": "flatcap"
     },
     "colours": {
-     "outfit": "oil",
-     "shirt": "navy",
-     "hatCol": "navy"
+     "outfit": "drab",
+     "shirt": "cream",
+     "hatCol": "char"
     },
     "hair": null,
     "matches": [],
@@ -277,6 +277,7 @@
     "asset": "Assets/_Project/Data/Characters/VillagerBuilds/HectorBernardBuild.asset",
     "wired": null,
     "owed": [
+     "cast-only ramp not in CharacterRamps10 yet (outfit drab): write it on this build once the rig, CharacterRamps10 and the contract's CastOnly carry it",
      "CharacterBuildsBuilder.CastMapping owns HectorBernard.Build: map it to this build"
     ]
    }
@@ -2421,6 +2422,43 @@
    "b": "pell_wickett",
    "axis": "shirt",
    "deltaE": 0
+  }
+ ],
+ "castRamps": [
+  {
+   "axis": "outfit",
+   "key": "drab",
+   "ramp": [
+    "#2d3400",
+    "#3b450f",
+    "#4b581c",
+    "#5a6b2a",
+    "#697f39"
+   ],
+   "for": [
+    "hector_bernard"
+   ],
+   "offeredByCreator": false,
+   "nearestCreator": [
+    {
+     "ramp": "skin.olive",
+     "d": 22.3
+    },
+    {
+     "ramp": "outfit.moss",
+     "d": 22.3
+    },
+    {
+     "ramp": "outfit.khaki",
+     "d": 23.3
+    }
+   ],
+   "nearestVillager": {
+    "who": "Lucie Landry",
+    "key": "moss",
+    "d": 22.3
+   },
+   "clear": true
   }
  ]
 }

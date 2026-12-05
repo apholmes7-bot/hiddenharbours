@@ -134,7 +134,7 @@ Starter outfits (wardrobe, on the fisher body): Harbour Teal (teal / white), Oil
 |---|---|---|---|---|---|---|---|
 | 1 | Aunt Ginny | changed | ginny | pinafore / hood | outfit rust, shirt moss, hat navy | the navy hood, over a rust pinafore | `char_build.aunt_ginny` new |
 | 2 | Basil Samson | kept | basil | sweater + trousers / captain | outfit char, shirt cream, hat navy | the navy captain's cap | `char_build.basil` unchanged |
-| 3 | Hector Bernard | changed | skipper | oilskins / flatcap | outfit oil, shirt navy, hat navy | a navy flat cap on the yellow oilskins | `char_build.hector_bernard` new |
+| 3 | Hector Bernard | changed | skipper | oilskins / flatcap | outfit drab, shirt cream, hat char | olive drab oilskins with a cream collar and a charcoal flat cap | `char_build.hector_bernard` new |
 | 4 | Sam Landry | kept | boy | sweater + trousers / watchcap | outfit navy, shirt red, hat navy | the navy toque | `char_build.boy` unchanged |
 | 5 | Lucie Landry | kept | girl | workshirt + trousers / no hat | outfit moss, shirt cream | the bare head and the moss work shirt | `char_build.girl` unchanged |
 | 6 | Rose MacIsaac | changed | cutter | pinafore / no hat | outfit wine, shirt cream | a wine pinafore over a cream blouse | `char_build.rose_macisaac` new |
@@ -175,8 +175,15 @@ Starter outfits (wardrobe, on the fisher body): Harbour Teal (teal / white), Oil
 
 The owner's colour rulings:
 
-- #24 Yvette Doiron (not_the_creators_oilskins): outfit wine vs oil delta E 71.1, shirt red vs navy delta E 77.4, hat navy vs oil delta E 94.9, none near. Owner, 2026-12-05: Yvette's bibs and Ione's cardigan must not read as the creator's Oilskins. Every colour they show must be more than nearDeltaE from the Oilskins colour on the same axis: the starter outfit Oilskins (outfit and shirt) and the skipper body's sou'wester (hat).
-- #36 Ione Merrow (not_the_creators_oilskins): outfit orange vs oil delta E 40.6, shirt white vs navy delta E 60.9, none near. Owner, 2026-12-05: Yvette's bibs and Ione's cardigan must not read as the creator's Oilskins. Every colour they show must be more than nearDeltaE from the Oilskins colour on the same axis: the starter outfit Oilskins (outfit and shirt) and the skipper body's sou'wester (hat).
+- #24 Yvette Doiron (not_the_creators_oilskins): outfit wine vs oil delta E 71.1, shirt red vs navy delta E 77.4, hat navy vs oil delta E 94.9, none near. Owner, 2026-12-05: Yvette's bibs, Ione's cardigan and Hector's oilskins must not read as the creator's Oilskins. Every colour they show must be more than nearDeltaE from the Oilskins colour on the same axis: the starter outfit Oilskins (outfit and shirt) and the skipper body's sou'wester (hat).
+- #36 Ione Merrow (not_the_creators_oilskins): outfit orange vs oil delta E 40.6, shirt white vs navy delta E 60.9, none near. Owner, 2026-12-05: Yvette's bibs, Ione's cardigan and Hector's oilskins must not read as the creator's Oilskins. Every colour they show must be more than nearDeltaE from the Oilskins colour on the same axis: the starter outfit Oilskins (outfit and shirt) and the skipper body's sou'wester (hat).
+- #3 Hector Bernard (not_the_creators_oilskins): outfit drab vs oil delta E 46.1, shirt cream vs navy delta E 71, hat char vs oil delta E 75.9, none near. Owner, 2026-12-05: Yvette's bibs, Ione's cardigan and Hector's oilskins must not read as the creator's Oilskins. Every colour they show must be more than nearDeltaE from the Oilskins colour on the same axis: the starter outfit Oilskins (outfit and shirt) and the skipper body's sou'wester (hat).
+
+Cast-only colours (a ramp the creator does not offer, so no player can wear it; each held more than delta E 15 from every option of every creator colour field, skin and hair included, and from every other villager on its axis):
+
+| Ramp | Steps, shadow to light | Worn by | Nearest creator palettes | Nearest villager |
+|---|---|---|---|---|
+| outfit `drab` (olive drab) | `#2d3400` `#3b450f` `#4b581c` `#5a6b2a` `#697f39` | #3 Hector Bernard | skin.olive 22.3, outfit.moss 22.3, outfit.khaki 23.3 | Lucie Landry (moss) 22.3 |
 
 Watch list (not a match by the rule: the same garment and main colour, but a different hat or bottom; listed so the owner can judge by eye):
 
@@ -186,7 +193,7 @@ Watch list (not a match by the rule: the same garment and main colour, but a dif
 
 - **#1 Aunt Ginny** (the player's aunt): Owner, 2026-12-05: a look the creator cannot make. The creator offered her own body (overalls and hood, char_build.ginny). She keeps everything approved but the cut: the rust, the moss shirt and the navy hood stay, and the bib overalls become a rust pinafore, a cut no creator body has.
 - **#2 Basil Samson** (the old fisher on the wharf): Owner, 2026-11-25: outfit A, a cream knit jumper, charcoal trousers and a navy peaked cap.
-- **#3 Hector Bernard** (the old boat-yard man): Owner, 2026-12-05: a look the creator cannot make. The creator offered the same skipper body (oilskins and sou'wester). He keeps the yellow oilskins and navy collar approved on 2026-11-25; the sou'wester, the creator's skipper hat, becomes a navy flat cap, the boat-yard man's hat.
+- **#3 Hector Bernard** (the old boat-yard man): Owner, 2026-12-05: a look the creator cannot make, in a colour the creator does not offer. The creator offered the same skipper body (yellow oilskins and sou'wester). His oilskins are olive drab, a cast-only ramp (castRamps) well clear of every creator palette; the collar is cream to suit, and the creator's skipper sou'wester gives way to a charcoal flat cap, the boat-yard man's hat.
 - **#4 Sam Landry** (Monique and Paul's boy): The child bodies are cast-only, so the creator never offers them, and nobody else wears his.
 - **#5 Lucie Landry** (Monique and Paul's girl): Cast-only child body; unique already.
 - **#6 Rose MacIsaac** (the young neighbour at the post office counter): Wore the cutter's apron exactly as the creator offers it; a counter clerk now, in a pinafore.
@@ -241,4 +248,5 @@ Watch list (not a match by the rule: the same garment and main colour, but a dif
 7. **Runtime colour.** Ordinary NPCs do not apply a build's colour keys at runtime (only golfers do); once the outfits are baked the colours are in the art and nothing more is needed.
 8. **A test that pins Hector's old build.** `BasilOutfitTests.HectorsFigure_KeepsTheSkippersOilskins` asserts `HectorBernard.Build` is `char_build.skipper` (skin `charskin.skipper`). When `CastMapping` moves him to `char_build.hector_bernard` and the bake gives him his own skin, that test's owner updates it; existing tests are not edited here.
 9. **The creator's women's bodies** are being removed locally by the owner (see the creator section); nothing here depends on it.
+10. **The cast-only outfit ramp `drab`** (olive drab, #2d3400 #3b450f #4b581c #5a6b2a #697f39). The kit draws it from `outfits.json` `castRamps`; the game does not carry it yet. Add it to the rig's `OUTFITS` (art-director lane, then re-pin the rig sha), to `CharacterRamps10`, and `("outfit", "drab")` to `CharacterBuilderContractBaker.CastOnly` so the creator refuses it. Then re-run `data.cjs`: it writes `Outfit: drab` on `HectorBernardBuild`. Until then it leaves the key off (a key with no ramp would fail content validation), so Hector Bernard wears the body's own outfit colour in the game until it ships.
 

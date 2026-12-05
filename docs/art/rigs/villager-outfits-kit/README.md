@@ -25,11 +25,11 @@ and fail if its outputs are out of date. To change an outfit: edit `outfits.json
 
 | File | What it is |
 |---|---|
-| `outfits.json` | The design: 37 characters (key, name, where, role, where the look is read from, status, body, outfit, signature item, why), the owner's colour rulings, and the people not dressed. The only hand-written input. |
+| `outfits.json` | The design: 37 characters (key, name, where, role, where the look is read from, status, body, outfit, signature item, why), the owner's colour rulings, the cast-only colour ramps, and the people not dressed. The only hand-written input. |
 | `lib/rig.cjs` | Loads rig 10.3 (`docs/art/rigs/character/rig10/Art/characterIsoRig10.js` + `.poses.js`) into a V8 context and refuses any other version (sha256 `d4137d83...`, the hash `CharacterContract10` pins). |
 | `lib/repo.cjs` | Reads the NPCs, builds, visuals, boat owners, the creator (`CharacterBuilder10`, `CharacterContract10`, the wardrobe), `CharacterOutfits.cs` and `CharacterBuildsBuilder.cs`. Read-only. |
-| `lib/colour.cjs` | The near rule's one number: mean CIE76 delta E over two ramps' aligned steps. |
-| `lib/cast.cjs` | Every character before and after, as full rig builds, with structure and shown colours; the match, creator-reach, watch-list and colour-ruling rules. |
+| `lib/colour.cjs` | The near rule's one number: mean CIE76 delta E over two ramps' aligned steps (and, for ramps of different lengths, at their closest alignment). |
+| `lib/cast.cjs` | Every character before and after, as full rig builds, with structure and shown colours; the match, creator-reach, watch-list, colour-ruling and cast-only-ramp rules; registers the cast-only ramps in the kit's in-memory rig. |
 | `lib/ids.cjs` | Stable names and GUIDs (md5 of a fixed string per key): a re-run always writes the same files. |
 | `lib/png.cjs`, `lib/font.cjs` | A deterministic PNG writer/reader and a 5 x 7 label font. |
 | `data.cjs` | Writes the `CharacterBuildDef` assets, their identity fixtures and the `NpcDef.Build` rewires. |
@@ -57,22 +57,31 @@ Result: **before**, 32 matching pairs (all exact) and 33 of the 36 drawn charact
 (owner, 2026-12-05). The count still takes all 8 bodies of the committed creator; the owner is removing the four women's
 bodies (`ginny`, `nan`, `packer`, `cutter`) locally, which only widens the margin.
 
-**The owner's colour rulings** (outfits.json `rulings`): Yvette Doiron's bibs and Ione Merrow's cardigan must not read as
-the creator's Oilskins. Each colour they show is more than 15 from the Oilskins colour on the same axis (the starter
-outfit Oilskins: outfit `oil`, shirt `navy`; the skipper's sou'wester: hat `oil`): Yvette wine 71.1, red 77.4, navy 94.9;
-Ione orange 40.6, white 60.9.
+**The owner's colour rulings** (outfits.json `rulings`): Yvette Doiron's bibs, Ione Merrow's cardigan and Hector
+Bernard's oilskins must not read as the creator's Oilskins. Each colour they show is more than 15 from the Oilskins colour
+on the same axis (the starter outfit Oilskins: outfit `oil`, shirt `navy`; the skipper's sou'wester: hat `oil`): Yvette
+wine 71.1, red 77.4, navy 94.9; Ione orange 40.6, white 60.9; Hector drab 46.1, cream 71.0, char 75.9.
+
+**Cast-only colours** (outfits.json `castRamps`): the creator offers every rig ramp, so Hector's oilskins are a new ramp
+the creator must never offer: outfit `drab`, olive drab, `#2d3400 #3b450f #4b581c #5a6b2a #697f39` (shadow to light). It
+is more than 15 from every option of every creator colour field, skin and hair included: the nearest are skin `olive`
+22.3, outfit `moss` 22.3 and outfit `khaki` 23.3; the nearest villager on the outfit axis is Lucie Landry (`moss`) at
+22.3. A brown tarred set was tried first and fell within 15 of the skin `deep` and hair `brown` ramps. The kit registers
+the ramp in its own in-memory copy of the rig (the rig file and its pinned sha are untouched); the game gets it with owed
+item 8.
 
 ## Every character and its pieces
 
 Body = the baked preset the build stands on today (sex, age, face, hair style). Pieces = garment (+ bottom), hat.
-Colours are rig ramp keys (`CharacterRamps10`). Every piece and colour is already drawn by rig 10.3: **no new garment art
-was needed**, so `docs/art/rigs/villager-outfits-kit/` holds no art source.
+Colours are rig ramp keys (`CharacterRamps10`), except Hector's cast-only `drab`. Every piece is already drawn by rig
+10.3: **no new garment art was needed**, so `docs/art/rigs/villager-outfits-kit/` holds no art source, only that one
+five-step colour ramp.
 
 | # | Character | Where | Status | Body | Pieces | Colours | Signature item | Data |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Aunt Ginny | St Peters | changed | ginny | pinafore, hood | outfit rust, shirt moss, hat navy | the navy hood, over a rust pinafore | `char_build.aunt_ginny` |
 | 2 | Basil Samson | St Peters | kept | basil | sweater + trousers, captain | outfit char, shirt cream, hat navy | the navy captain's cap | kept |
-| 3 | Hector Bernard | Nine Mile Creek | changed | skipper | oilskins, flatcap | outfit oil, shirt navy, hat navy | a navy flat cap on the yellow oilskins | `char_build.hector_bernard` |
+| 3 | Hector Bernard | Nine Mile Creek | changed | skipper | oilskins, flatcap | outfit drab, shirt cream, hat char | olive drab oilskins with a cream collar and a charcoal flat cap | `char_build.hector_bernard` |
 | 4 | Sam Landry | St Peters | kept | boy | sweater + trousers, watchcap | outfit navy, shirt red, hat navy | the navy toque | kept |
 | 5 | Lucie Landry | St Peters | kept | girl | workshirt + trousers, no hat | outfit moss, shirt cream | the bare head and the moss work shirt | kept |
 | 6 | Rose MacIsaac | St Peters | changed | cutter | pinafore, no hat | outfit wine, shirt cream | a wine pinafore over a cream blouse | `char_build.rose_macisaac` |
@@ -128,6 +137,7 @@ false); no silhouette pixel is a keyline colour (#1a1c22, #101d21). The review s
 - Each build names the character's **body** (`Preset` + `Visual`: a preset the editor already bakes, the same one the
   character stands on today) and the outfit's **colour keys**. The cut is baked art (ADR 0029), so the garment and hat
   are owed to one editor bake (Owed 1); after it, `Preset` and `Visual` move on the same asset and the id never changes.
+  `HectorBernardBuild` leaves `Outfit` empty until the cast-only `drab` ramp ships (Owed 8); its other keys are set.
 - **10 `NpcDef.Build` rewires** (Monique Landry, Angus Gillis, Theresa Gillis, Dougie MacNeil, Rene Chiasson, Paul Landry,
   Alban Doucet, Odile Marchand, Lionel Cormier, Bernadette Pitre). Each keeps its body and visual, so nothing on screen
   changes until the bake.
@@ -164,15 +174,17 @@ false); no silhouette pixel is a keyline colour (#1a1c22, #101d21). The review s
    Dan Peters: `BoatOwnerDef.Skipper` takes a visual, so each is pointed at its outfit's visual after the bake.
 6. **Golf visitors.** The eight proposals are a golf-lane change (`HeronViewGolferColours` needs a core preset).
 7. **The creator's women's bodies** are being removed locally by the owner; nothing here depends on it.
+8. **The cast-only ramp `drab`.** Add it to the rig's `OUTFITS` (art-director lane, then re-pin the rig sha), to
+   `CharacterRamps10`, and `("outfit", "drab")` to `CharacterBuilderContractBaker.CastOnly` so the creator refuses it.
+   Then re-run `data.cjs`, which writes `Outfit: drab` on `HectorBernardBuild`. Until then the build leaves the key off (a
+   key with no ramp fails content validation), and the owed `CharacterOutfits` entry for Hector needs the ramp first.
 
 ## Known limits
 
 - At 32 px/m some cuts differ by little more than a collar and a hem: work shirt, tee and sweater in the same colours read
   close (Pell Wickett's cream pullover and cap against the creator's deckhand body; Basil Samson and Pell share a cream
   sweater under different hats, listed on the audit's watch list).
-- Hector Bernard keeps the approved yellow oilskins (`oil`) and navy collar, the creator's Oilskins colours, on the cut the
-  creator's skipper wears; only the hat (navy flat cap for the sou'wester) takes him out of reach. The colour ruling was
-  made for Yvette and Ione only; if Hector should leave the Oilskins colours too, it is a one-line change.
+- Hector Bernard's oilskins are drawn in the kit's sheets but not yet in the game: `drab` ships with owed item 8.
 - The rig draws each material's darkest shading step and the boot sole on the silhouette's edge (at most 11% of any
   figure's edge); that is tone, not a ring, and the check fails a figure at 25%.
 - The rig has no teal or plum shirt ramp, and a jacket's legs take the jacket's colour, so two golf sentences are drawn

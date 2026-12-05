@@ -32,8 +32,25 @@ function compare(C, A, B) {
   return { near, exact, sameStructure: true, distances: d };
 }
 
+/* The kit's cast-only ramps (outfits.json "castRamps"): colours the rig does not ship yet and the creator must never offer.
+   They are added to THIS kit's in-memory copy of the rig only (its palette table and the field's options), so the rig can
+   paint them; the rig file is not touched, and the creator's offer is read from the contract, which does not list them.
+   Owed: the same ramp in the rig, CharacterRamps10 and CharacterBuilderContractBaker.CastOnly (see the audit). */
+const AXIS_TABLE = { outfit: 'OUTFITS', shirt: 'SHIRTS', hatCol: 'HATCOLS', apronCol: 'APRONS' };
+function registerCastRamps(C) {
+  for (const r of DESIGN.castRamps || []) {
+    const table = C.palettes[AXIS_TABLE[r.axis]];
+    if (!table) throw new Error('cast.cjs: cast ramp ' + r.key + ' names axis ' + r.axis + ', which has no ramp table');
+    if (table[r.key] && table[r.key].join() !== r.ramp.join()) throw new Error('cast.cjs: the rig already ships a different ' + r.axis + ' ramp "' + r.key + '"');
+    if (!r.ramp.every((h) => /^#[0-9a-f]{6}$/.test(h)) || r.ramp.length !== Object.values(table)[0].length) throw new Error('cast.cjs: cast ramp ' + r.key + ' must be ' + Object.values(table)[0].length + ' lowercase hex steps');
+    table[r.key] = r.ramp.slice();
+    if (C.OPTIONS[r.axis].indexOf(r.key) < 0) C.OPTIONS[r.axis].push(r.key);
+  }
+}
+
 function load() {
   const { C } = RIG.load();
+  registerCastRamps(C);
   const builds = REPO.builds(), visuals = REPO.visuals(), npcs = REPO.npcs(), owners = REPO.owners(), outfits = REPO.castOutfits();
   const creator = REPO.creator(builds), bb = REPO.buildsBuilder();
   const rigFor = (preset, colours) => {
@@ -125,4 +142,22 @@ function rulings(S) {
   return out;
 }
 
-module.exports = { KIT, DESIGN, GARMENT_AXES, load, pairs, creatorHits, watch, compare, structKey, structureOf, rulings };
+/* Each cast-only ramp, held against the creator's whole offer: whether the creator offers its key on its own field, the
+   nearest ramps among EVERY option of EVERY creator colour field (skin and hair included: a garment must not read as a
+   face or hair colour either), and the nearest other villager's shown colour on the same axis. */
+function castRampReport(S) {
+  return (DESIGN.castRamps || []).map((r) => {
+    const field = S.creator.colourFields.find((f) => f.name === r.axis), offered = !!(field && field.options.indexOf(r.key) >= 0);
+    const near = [];
+    for (const f of S.creator.colourFields) { const t = COL.AXIS_PALETTE[f.name] && S.C.palettes[COL.AXIS_PALETTE[f.name]]; if (!t) continue;
+      for (const o of f.options) if (Array.isArray(t[o])) near.push({ ramp: f.name + '.' + o, d: +COL.rampDistanceAny(r.ramp, t[o]).toFixed(1) }); }
+    near.sort((a, b) => a.d - b.d);
+    const villagers = [];
+    for (const p of S.people) { if (r.for.indexOf(p.key) >= 0 || p.after.axes.indexOf(r.axis) < 0) continue;
+      villagers.push({ who: p.name, key: p.after.build[r.axis], d: +COL.rampDistance(S.C, r.axis, r.key, p.after.build[r.axis]).toFixed(1) }); }
+    villagers.sort((a, b) => a.d - b.d);
+    return { ramp: r, offered, nearest: near.slice(0, 3), villager: villagers[0] || null, clear: !offered && near[0].d > DESIGN.nearDeltaE && (!villagers[0] || villagers[0].d > DESIGN.nearDeltaE) };
+  });
+}
+
+module.exports = { KIT, DESIGN, GARMENT_AXES, load, pairs, creatorHits, watch, compare, structKey, structureOf, rulings, castRampReport, AXIS_TABLE };

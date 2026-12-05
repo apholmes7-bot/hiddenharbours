@@ -8,7 +8,11 @@
                     women's bodies the owner is removing locally included), except a row outfits.json marks as an owner
                     decision; --strict fails on those too
      rulings        the owner's colour rulings (outfits.json "rulings"): no shown colour of a ruled character is within
-                    nearDeltaE of the creator outfit's colour on the same axis (Yvette Doiron, Ione Merrow: not the Oilskins)
+                    nearDeltaE of the creator outfit's colour on the same axis (Yvette Doiron, Ione Merrow, Hector Bernard: not
+                    the Oilskins)
+     cast ramps     each cast-only ramp (outfits.json "castRamps") is not offered by the creator, is more than nearDeltaE from
+                    EVERY option of EVERY creator colour field (skin and hair included) and from every other villager's colour
+                    on its axis, and is worn by the characters it is for
      data           every build/fixture/NpcDef file data.cjs owns is on disk byte for byte; ids are char_build.snake_case,
                     unique across every build in the project; Preset is one CharacterBuildsBuilder bakes; Visual is that
                     preset's visual; every colour key is a ramp CharacterRamps10 carries; a rewired NPC keeps its body; no
@@ -71,6 +75,17 @@ const S = CAST.load(), { C } = S;
 {
   const ruled = CAST.rulings(S), near = ruled.filter((r) => r.near);
   report(!near.length, 'owner colour rulings', ruled.map((r) => r.p.name + ' ' + Object.entries(r.distances).map(([a, d]) => a + ' ' + r.p.after.build[a] + '/' + r.ref[a] + ' ' + d).join(' ') + (r.near ? ' NEAR' : '')).join('; ') || 'none');
+}
+
+/* ---- cast-only ramps ---- */
+{
+  const rep = CAST.castRampReport(S), bad = rep.filter((x) => !x.clear);
+  report(!bad.length, 'cast-only ramps outside every creator palette', rep.map((x) => x.ramp.axis + '.' + x.ramp.key + (x.offered ? ' OFFERED BY THE CREATOR' : '') + ' nearest ' +
+    x.nearest.map((n) => n.ramp + ' ' + n.d).join(', ') + (x.villager ? '; nearest villager ' + x.villager.who + ' (' + x.villager.key + ') ' + x.villager.d : '') + (x.clear ? '' : ' NEAR')).join('; ') || 'none');
+  const worn = rep.filter((x) => x.ramp.for.some((k) => { const p = S.people.find((q) => q.key === k); return !p || p.after.build[x.ramp.axis] !== x.ramp.key; }));
+  report(!worn.length, 'cast-only ramps worn', worn.length ? worn.map((x) => x.ramp.key + ' is not worn by ' + x.ramp.for.join(', ')).join('; ') : rep.map((x) => x.ramp.key + ' by ' + x.ramp.for.join(', ')).join('; ') || 'none');
+  const pending = DATA.plan(S).rows.filter((r) => r.pending.length);
+  if (pending.length) info('owed ramps', pending.map((r) => r.name + ': ' + r.pending.join(', ') + ' left off ' + path.basename(r.asset) + ' until the rig, CharacterRamps10 and the contract\'s CastOnly carry it').join('; '));
 }
 
 /* ---- data ---- */

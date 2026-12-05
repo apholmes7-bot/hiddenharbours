@@ -106,4 +106,14 @@ function buildsBuilder() {
   return { presets, stems, mapped };
 }
 
-module.exports = { REPO, rd, exists, list, guidOf, field, refGuid, COLOUR_FIELDS, visuals, builds, npcs, owners, contract, creator, castOutfits, buildsBuilder };
+/* The ramp keys the game can resolve today, per axis (CharacterRamps10: Axes[].Ramps[].Key). */
+function rampKeys() {
+  const out = {}; let axis = null;
+  for (const line of rd('Assets/_Project/Data/Characters/CharacterRamps10.asset').split('\n')) {
+    const a = /^  - Axis: (\S+)/.exec(line); if (a) { axis = a[1]; out[axis] = new Set(); continue; }
+    const k = /^      Key: (\S+)/.exec(line); if (k && axis) out[axis].add(k[1]);
+  }
+  return out;
+}
+
+module.exports = { REPO, rd, exists, list, guidOf, field, refGuid, COLOUR_FIELDS, visuals, builds, npcs, owners, contract, creator, castOutfits, buildsBuilder, rampKeys };

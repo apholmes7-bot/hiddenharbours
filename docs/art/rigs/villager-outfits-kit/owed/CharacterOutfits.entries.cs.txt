@@ -5,9 +5,9 @@
 // #1 Aunt Ginny (changed)
 new Outfit(CharacterRigKit.Rig10, "aunt_ginny", "AuntGinny", "ginny", "Ginny", "Aunt Ginny",
            ("garment", "pinafore")),
-// #3 Hector Bernard (changed)
+// #3 Hector Bernard (changed): needs the cast-only ramp outfit drab in the rig first (see the audit's owed list)
 new Outfit(CharacterRigKit.Rig10, "hector_bernard", "HectorBernard", "skipper", "Skipper", "Hector Bernard",
-           ("hat", "flatcap"), ("hatCol", "navy")),
+           ("hat", "flatcap"), ("outfit", "drab"), ("shirt", "cream"), ("hatCol", "char")),
 // #6 Rose MacIsaac (changed)
 new Outfit(CharacterRigKit.Rig10, "rose_macisaac", "RoseMacIsaac", "cutter", "Cutter", "Rose MacIsaac",
            ("garment", "pinafore"), ("outfit", "wine"), ("shirt", "cream")),

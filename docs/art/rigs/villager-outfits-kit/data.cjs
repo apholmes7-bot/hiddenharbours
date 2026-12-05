@@ -38,18 +38,22 @@ const fixtureMeta = (guid) => 'fileFormatVersion: 2\nguid: ' + guid + '\nTextScr
 function plan(S) {
   S = S || CAST.load();
   const visualOfPreset = {}; for (const [g, v] of Object.entries(S.visuals)) if (v.preset) visualOfPreset[v.preset] = g;
-  const mapped = new Set(S.bb.mapped.map((m) => m.npcAsset));
+  const mapped = new Set(S.bb.mapped.map((m) => m.npcAsset)), ramps = REPO.rampKeys();
   const files = [{ rel: FOLDER + '.meta', text: folderMeta(FOLDER_GUID) }], rows = [], rewires = [];
   for (const p of S.people) {
     if (p.status !== 'changed' && p.status !== 'new') continue;
     if (S.bb.presets.indexOf(p.base) < 0) throw new Error(p.key + ': base "' + p.base + '" is not a preset the editor bakes');
     const vg = visualOfPreset[p.base]; if (!vg) throw new Error(p.key + ': no visual for "' + p.base + '"');
-    const colours = {}; for (const ax of p.after.axes) colours[ax] = p.after.build[ax];
+    const colours = {}, pending = []; for (const ax of p.after.axes) colours[ax] = p.after.build[ax];
     if (p.outfit.hair) colours.hair = p.outfit.hair;
+    /* a cast-only ramp the game's CharacterRamps10 does not carry yet is left off the asset (a key that resolves to no ramp
+       would fail content validation) and owed: it is written once the ramp ships */
+    for (const [ax, key] of Object.entries(colours)) if (!(ramps[ax] && ramps[ax].has(key))) { pending.push(ax + ' ' + key); delete colours[ax]; }
     const name = IDS.pascal(p.key) + 'Build', id = IDS.buildId(p.key), guid = IDS.buildGuid(p.key), rel = IDS.buildAsset(p.key);
     files.push({ rel, text: buildYaml(name, id, p.base, vg, colours) }, { rel: rel + '.meta', text: assetMeta(guid) },
       { rel: FIXTURES + '/' + guid + '.json', text: fixtureJson(guid, id) }, { rel: FIXTURES + '/' + guid + '.json.meta', text: fixtureMeta(IDS.fixtureMetaGuid(p.key)) });
-    const row = { key: p.key, name: p.name, id, guid, asset: rel, preset: p.base, colours, wired: null, owed: [] };
+    const row = { key: p.key, name: p.name, id, guid, asset: rel, preset: p.base, colours, pending, wired: null, owed: [] };
+    if (pending.length) row.owed.push('cast-only ramp not in CharacterRamps10 yet (' + pending.join(', ') + '): write it on this build once the rig, CharacterRamps10 and the contract\'s CastOnly carry it');
     if (p.now && p.now.kind === 'npc') {
       if (mapped.has(p.now.npc.asset)) row.owed.push('CharacterBuildsBuilder.CastMapping owns ' + p.now.npc.asset + '.Build: map it to this build');
       else { rewires.push({ npc: p.now.npc, guid }); row.wired = p.now.npc.path; }
