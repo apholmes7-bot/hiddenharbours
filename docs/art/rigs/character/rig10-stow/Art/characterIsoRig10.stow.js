@@ -32,6 +32,15 @@
    from land_<F> frame 11 exactly (meta.handoff names it). The other three (SE, S, SW) keep `land` as shipped. Rig 10.3's own
    `land` is not changed: it is a different clip.
 
+   FROM THE CARRY: carryStow_N, carryStow_NE, carryStow_E, carryStow_SE, carryStow_S, carryStow_SW, carryStow_W,
+   carryStow_NW (the owner's ruling of 12-05, round 15). Main's show-catch beat (ShowCatchBeat: step round on walkCarry,
+   show on showCatch, step back) ends, with the player's data, on walkCarry frame 0, the fish at his side, not on
+   `land`'s last frame. These eight are the same camera-side stow from that pose (TUNABLES.carry): frame 0 is walkCarry
+   f0 exactly, both feet step from its stride into hold's stance in the turn's out windows, one foot off the ground at a
+   time, and the rest is landStow_<F>'s path (a facing in TUNABLES.carry.facings has its own swing-out point). Frame 11
+   is hold f0 exactly. The beat plays carryStow_<F> at its stow, for the facing he stands at once back round, in place
+   of stowCatch; landStow_<F> stays for a landing with the beat off. Main's own clips are not changed.
+
    THE TURN. Animated, never a spin: the facing (the cell's dir) never changes. Where the bucket is behind or beside him
    (N, NE, W, NW) he turns toward it on his feet, the leading foot first and the other after it, each lifted off the ground
    while it moves and planted again (pins.contact), then turns back the same way, so frame 11 stands as `hold` stands.
@@ -41,7 +50,7 @@
 
    LOAD ORDER. characterIsoRig10.js, THEN this file, THEN characterIsoRig10.poses.js. The pose library is private to the
    rig once registered, so this file wraps CharacterIso10.definePoses: when the library registers, its POSES and POST
-   tables gain the thirteen clips (nothing in them is changed or removed). It adds the thirteen names to ANIMS and ANIM_MOUNT so
+   tables gain the twenty-one clips (nothing in them is changed or removed). It adds the twenty-one names to ANIMS and ANIM_MOUNT so
    clipDef, clipNames, clip, render and gameplay know them. Loaded after the poses it refuses (a thrown error) rather
    than half-install. Nothing else in rig 10.3 changes: every one of its own clips poses and renders byte for byte as
    before, with or without this file (the checker renders all of them both ways and compares).
@@ -49,8 +58,9 @@
    rig 10.3 alone, as its README says. This add-on's gates live in its own tools/check.cjs.
 
    EXPORTS (append-only): CharacterIso10.STOW = { VERSION, of, clips, facings, clipFor(facing), TUNABLES, bucketAt(facing,
-   build), plan(facing, build), cameraBearing(facing), frames, ms, showClips, showFacings, landFor(facing) }. landFor(F)
-   names the clip to play before landStow_<F>: land_<F> at N, NE, E, W and NW, `land` elsewhere. No number below is used anywhere but through TUNABLES. */
+   build), plan(facing, build, src), cameraBearing(facing), frames, ms, showClips, showFacings, landFor(facing), carryClips,
+   carryFor(facing) }. landFor(F) names the clip to play before landStow_<F>: land_<F> at N, NE, E, W and NW, `land`
+   elsewhere. carryFor(F) names the beat's stow at facing F; plan(F, build, 'carry') is its plan. No number below is used anywhere but through TUNABLES. */
 (function (root) {
   'use strict';
   const C = root.CharacterIso10;
@@ -58,10 +68,11 @@
   if (C.posesLoaded) throw new Error('characterIsoRig10.stow.js: load it BEFORE characterIsoRig10.poses.js (rig, then stow, then poses)');
   if (C.revision !== '10.3') throw new Error('characterIsoRig10.stow.js: written for rig 10.3, found ' + C.revision);
   if (C.STOW) return;
-  const VERSION = '1.2.0', OF = 'characterIsoRig10 10.3';
+  const VERSION = '1.3.0', OF = 'characterIsoRig10 10.3';
   const FACINGS = C.order.slice(), PREFIX = 'landStow_';
   const LAND = C.ANIMS.land, HOLD = C.ANIMS.hold, FRAMES = LAND.frames, MS = LAND.ms, END = FRAMES - 1;
   const clipFor = (f) => PREFIX + f, CLIPS = FACINGS.map(clipFor);
+  const CARRY_PREFIX = 'carryStow_', carryFor = (f) => CARRY_PREFIX + f, CARRY_CLIPS = FACINGS.map(carryFor);
 
   // ---- every number the clip is made from -------------------------------------------------------------------------
   // bearings are degrees clockwise from the figure's forward (+y), seen from above, in the figure frame at frame 0
@@ -70,6 +81,12 @@
       mouthClear_m: 0.10,                                  // the left palm over the rim on the frames it lets go (the fish hangs into the bucket)
       overClear_m: 0.24 },                                 // the palm over the rim on the frame before it goes in
     frames: { out: 2, over: 4, inBucket: 6, letGo: 7, rise: 9 },   // the left hand's keys; frame END is hold f0
+    // carryStow_<F>: the same stow, starting from the pose main's show-catch beat leaves him in once he is back round
+    // (the player's beat data, TurnSteps 4 over WalkStepsPerCycle 2, ends the step back on walkCarry frame 0). Both feet
+    // step from that stride into hold's stance in the turn's out windows (`steps.out`), one foot off the ground at a time.
+    // A facing in carry.facings replaces those keys of `facings` below for carryStow_<F> only (the hand starts lower and
+    // further back than at the end of the landing, so its path can need another swing-out point).
+    carry: { from: 'walkCarry', frame: 0, facings: { NE: { out: { deg: -134, r_m: 0.50, z_m: 0.98 } } } },
     steps: { out: [[1, 3], [2, 4]], back: [[8, 10], [9, 11]], lift_m: 0.05 },   // [leading foot, other foot] windows, frames
     body: [[0, 0], [3, 0.55], [END, 1]],                   // land f11 -> hold f0 for the trunk and the stance
     twist: { keys: [[0, 0], [1.5, 0.4], [4, 1], [7, 1], [10, 0.2], [END, 0]], pelvis: 0.35, spine: 0.35, chest: 0.30 },
@@ -122,15 +139,16 @@
   const SHOWN = FACINGS.filter((f) => TUNABLES.show.facings[f]), showFor = (f) => 'land_' + f, SHOW_CLIPS = SHOWN.map(showFor);
   const landFor = (f) => TUNABLES.show.facings[f] ? showFor(f) : 'land';
 
-  // ---- install: the thirteen names in the rig's tables now, the poses when the library registers ---------------------
-  for (const n of SHOW_CLIPS.concat(CLIPS)) { C.ANIMS[n] = { frames: FRAMES, ms: MS, oneShot: true }; C.ANIM_MOUNT[n] = C.ANIM_MOUNT.land; }
+  // ---- install: the twenty-one names in the rig's tables now, the poses when the library registers ------------------
+  if (!C.ANIMS[TUNABLES.carry.from]) throw new Error('characterIsoRig10.stow.js: rig 10.3 has no ' + TUNABLES.carry.from + ' (carryStow_<F> starts from it)');
+  for (const n of SHOW_CLIPS.concat(CLIPS, CARRY_CLIPS)) { C.ANIMS[n] = { frames: FRAMES, ms: MS, oneShot: true }; C.ANIM_MOUNT[n] = C.ANIM_MOUNT.land; }
   const PLANS = new Map();
-  let L = null, LANDPOSE = null, HOLDPOSE = null;
+  let L = null, LANDPOSE = null, HOLDPOSE = null, CARRYPOSE = null;
   const define = C.definePoses;
   C.definePoses = function (fn) {
     return define.call(C, function (lib) {
-      const out = fn(lib); L = lib; LANDPOSE = out.POSES.land; HOLDPOSE = out.POSES.hold;
-      if (!LANDPOSE || !HOLDPOSE) throw new Error('characterIsoRig10.stow.js: the pose library has no land or hold');
+      const out = fn(lib); L = lib; LANDPOSE = out.POSES.land; HOLDPOSE = out.POSES.hold; CARRYPOSE = out.POSES[TUNABLES.carry.from];
+      if (!LANDPOSE || !HOLDPOSE || !CARRYPOSE) throw new Error('characterIsoRig10.stow.js: the pose library has no land, hold or ' + TUNABLES.carry.from);
       out.POST = out.POST || {};
       for (const f of SHOWN) {
         const n = showFor(f);
@@ -141,6 +159,12 @@
         const n = clipFor(f);
         if (out.POSES[n] || out.POST[n]) throw new Error('characterIsoRig10.stow.js: the pose library already has ' + n);
         out.POSES[n] = (u, I, K) => pose(f, u, I, K);
+        out.POST[n] = (S, P, H) => post(f, S, P, H);
+      }
+      for (const f of FACINGS) {
+        const n = carryFor(f);
+        if (out.POSES[n] || out.POST[n]) throw new Error('characterIsoRig10.stow.js: the pose library already has ' + n);
+        out.POSES[n] = (u, I, K) => pose(f, u, I, K, 'carry');
         out.POST[n] = (S, P, H) => post(f, S, P, H);
       }
       return out;
@@ -159,16 +183,21 @@
 
   // ---- the plan: the two ends, the bucket, the waypoints, the crouch, per build and facing --------------------------
   function ctxAs(K, anim) { return Object.assign({}, K, { anim, mode: 'loop' }); }
-  function plan(f, K) {
-    const key = K.B.key + '|' + f; if (PLANS.has(key)) return PLANS.get(key);
-    const F = TUNABLES.facings[f], T = TUNABLES.bucket, k = K.k;
+  // src 'land': frame 0 is the landing's last frame (landStow_<F>); 'carry': walkCarry's frame (carryStow_<F>)
+  function plan(f, K, src) {
+    src = src || 'land';
+    const key = K.B.key + '|' + f + (src === 'land' ? '' : '|' + src); if (PLANS.has(key)) return PLANS.get(key);
+    const CF = TUNABLES.carry, F = src === 'carry' && CF.facings[f] ? Object.assign({}, TUNABLES.facings[f], CF.facings[f]) : TUNABLES.facings[f];
+    const T = TUNABLES.bucket, k = K.k;
     const I0 = L.baseIntent(K.D);
-    if (TUNABLES.show.facings[f]) { showPose(f, C.uOf('land', END), I0, ctxAs(K, showFor(f))); delete I0.pins.show; I0.meta = {}; }
+    if (src === 'carry') CARRYPOSE(C.uOf(CF.from, CF.frame), I0, ctxAs(K, CF.from));
+    else if (TUNABLES.show.facings[f]) { showPose(f, C.uOf('land', END), I0, ctxAs(K, showFor(f))); delete I0.pins.show; I0.meta = {}; }
     else LANDPOSE(C.uOf('land', END), I0, ctxAs(K, 'land'));
     const I1 = L.baseIntent(K.D); HOLDPOSE(C.uOf('hold', 0), I1, ctxAs(K, 'hold'));
-    const c = [(I0.legs.L.p[0] + I0.legs.R.p[0]) / 2, (I0.legs.L.p[1] + I0.legs.R.p[1]) / 2, 0];
+    const st = src === 'carry' ? I1 : I0;   // the stance the stow stands on: from the carry, the one he steps into
+    const c = [(st.legs.L.p[0] + st.legs.R.p[0]) / 2, (st.legs.L.p[1] + st.legs.R.p[1]) / 2, 0];
     const base = L.vadd(c, bear(F.bucketDeg, F.r_m * k.a, 0)), rimZ = T.h;
-    const P = { f, I0, I1, c, F, bucket: { base, rim: [base[0], base[1], rimZ], rB: T.rB, rT: T.rT, h: T.h, tier: T.tier },
+    const P = { f, src, I0, I1, c, F, bucket: { base, rim: [base[0], base[1], rimZ], rB: T.rB, rT: T.rT, h: T.h, tier: T.tier },
       P0: I0.arms.L.w.slice(), P1: L.vadd(c, bear(F.out.deg, F.out.r_m * k.a, L.zmOf(K.D, F.out.z_m))),
       P2: [base[0], base[1], rimZ + T.overClear_m], P3: [base[0], base[1], rimZ + T.mouthClear_m], q: 0, short_mm: 0 };
     PLANS.set(key, P);
@@ -182,14 +211,15 @@
     return P;
   }
   // the plan for a build by name, through the rig's own context (intentOf builds it exactly as a render does)
-  function planFor(f, build) { if (!L) throw new Error('characterIsoRig10.stow.js: load characterIsoRig10.poses.js'); const B = C.buildOf(build); return plan(f, C.intentOf(clipFor(f), 0, B, {}).K); }
+  function planFor(f, build, src) { if (!L) throw new Error('characterIsoRig10.stow.js: load characterIsoRig10.poses.js'); const B = C.buildOf(build);
+    return plan(f, C.intentOf(src === 'carry' ? carryFor(f) : clipFor(f), 0, B, {}).K, src); }
   const bucketAt = (f, build) => planFor(f, build).bucket;
 
   // ---- the feet: the leading foot on the side he turns to steps first, out and back ---------------------------------
+  const phOf = (t, a, b) => t <= a ? 0 : t >= b ? 1 : L.sm((t - a) / (b - a)), upOf = (t, a, b) => (t > a && t < b) ? Math.sin(Math.PI * (t - a) / (b - a)) : 0;
   function stepOf(t, win, psi) {
     if (!psi) return { ang: 0, lift: 0 };
-    const ph = (a, b) => t <= a ? 0 : t >= b ? 1 : L.sm((t - a) / (b - a)), up = (a, b) => (t > a && t < b) ? Math.sin(Math.PI * (t - a) / (b - a)) : 0;
-    return { ang: psi * (ph(win.out[0], win.out[1]) - ph(win.back[0], win.back[1])), lift: up(win.out[0], win.out[1]) + up(win.back[0], win.back[1]) };
+    return { ang: psi * (phOf(t, win.out[0], win.out[1]) - phOf(t, win.back[0], win.back[1])), lift: upOf(t, win.out[0], win.out[1]) + upOf(t, win.back[0], win.back[1]) };
   }
 
   // ---- the body at frame t (fractional frames allowed), crouch scale q, before the left hand --------------------------
@@ -197,11 +227,19 @@
     const F = P.F, T = TUNABLES, k = K.k, J = cp(P.I0);
     L.blendIntent(J, P.I1, L.keys(t, T.body));
     // the turn on the feet: the foot on the turning side leads out; the other foot leads back
-    const psi = F.turnDeg, leadL = psi < 0, S = T.steps, win = (lead) => lead ? { out: S.out[0], back: S.back[1] } : { out: S.out[1], back: S.back[0] };
+    // from the carry, each foot also steps from walkCarry's stride into hold's stance in its out window (the turning
+    // side's foot first; with no turn, the foot with further to go); its pitch changes only while it is off the ground
+    const psi = F.turnDeg, S = T.steps, carry = P.src === 'carry';
+    const far = (s) => L.vlen(L.vsub(P.I1.legs[s].p, P.I0.legs[s].p)), leadL = psi ? psi < 0 : carry && far('L') >= far('R');
+    const win = (lead) => lead ? { out: S.out[0], back: S.back[1] } : { out: S.out[1], back: S.back[0] };
     const sL = stepOf(t, win(leadL), psi), sR = stepOf(t, win(!leadL), psi), psiP = (sL.ang + sR.ang) / 2;
     for (const [s, st] of [['L', sL], ['R', sR]]) {
-      const g = J.legs[s], p = rotZ(g.p, P.c, st.ang); p[2] += S.lift_m * k.l * st.lift;
-      J.legs[s] = Object.assign({}, g, { p, yaw: (g.yaw || 0) + st.ang }); J.plant[s] = st.lift === 0;
+      const g = J.legs[s]; let base = g.p, yaw0 = g.yaw || 0, lift = st.lift, extra = {};
+      if (carry) { const w = win(s === 'L' ? leadL : !leadL).out, ph = phOf(t, w[0], w[1]), a = P.I0.legs[s], b = P.I1.legs[s];
+        base = L.vlerp(a.p, b.p, ph); yaw0 = L.lerp(a.yaw || 0, b.yaw || 0, ph); lift = Math.max(lift, upOf(t, w[0], w[1]));
+        if (a.pitch != null || b.pitch != null) extra = { pitch: L.lerp(a.pitch || 0, b.pitch || 0, ph) }; }
+      const p = rotZ(base, P.c, st.ang); p[2] += S.lift_m * k.l * lift;
+      J.legs[s] = Object.assign({}, g, extra, { p, yaw: yaw0 + st.ang }); J.plant[s] = lift === 0;
     }
     J.pelvis.p = rotZ(J.pelvis.p, P.c, psiP); J.pelvis.yaw += psiP;
     // the trunk's twist on top of the turn
@@ -251,9 +289,10 @@
       cameraBearingDeg: cameraBearing(f), twistDeg: +(s * F.twistDeg).toFixed(4), next: clipFor(f) } });
   }
 
-  function pose(f, u, I, K) {
-    const P = plan(f, K), T = TUNABLES, Fr = T.frames, t = Math.round(u * FRAMES * 1e6) / 1e6;
-    const handoff = { from: landFor(f), fromFrame: LAND.frames - 1, to: 'hold', toFrame: 0, exact: true };
+  function pose(f, u, I, K, src) {
+    const P = plan(f, K, src), T = TUNABLES, Fr = T.frames, t = Math.round(u * FRAMES * 1e6) / 1e6;
+    const handoff = P.src === 'carry' ? { from: T.carry.from, fromFrame: T.carry.frame, to: 'hold', toFrame: 0, exact: true }
+      : { from: landFor(f), fromFrame: LAND.frames - 1, to: 'hold', toFrame: 0, exact: true };
     if (t <= 0 || t >= END) {   // the two ends are the neighbours' own frames, copied whole
       copyAll(I, t <= 0 ? P.I0 : P.I1); I.meta.handoff = handoff; I.pins.stow = pinOf(P, t, { psiP: 0, tw: 0, cr: 0 }, t <= 0); return;
     }
@@ -286,7 +325,7 @@
 
   function pinOf(P, t, st, held) {
     const Fr = TUNABLES.frames, r4 = (v) => +v.toFixed(4), v4 = (p) => p.map(r4);
-    const phase = t <= 0 ? 'shown' : t < (P.F.out.frame || Fr.out) ? 'swing' : t < Fr.over ? 'carry' : t < Fr.inBucket ? 'lower' : t < Fr.letGo ? 'in' : t === Fr.letGo ? 'letGo' : t < END ? 'return' : 'hold';
+    const phase = t <= 0 ? (P.src === 'carry' ? 'carried' : 'shown') : t < (P.F.out.frame || Fr.out) ? 'swing' : t < Fr.over ? 'carry' : t < Fr.inBucket ? 'lower' : t < Fr.letGo ? 'in' : t === Fr.letGo ? 'letGo' : t < END ? 'return' : 'hold';
     return { facing: P.f, dir: FACINGS.indexOf(P.f), hand: 'L', socket: 'tool_L', held, phase, cameraBearingDeg: cameraBearing(P.f),
       bucket: { kind: 'bucket', tier: P.bucket.tier, base: v4(P.bucket.base), rim: v4(P.bucket.rim), rT: P.bucket.rT, rB: P.bucket.rB, h: P.bucket.h },
       letGo: { frame: Fr.letGo, palm: v4(P.P3) }, turnDeg: r4(st.psiP), twistDeg: r4(st.tw), crouch: r4(st.cr), crouchMax: r4(P.q), short_mm: P.short_mm };
@@ -302,5 +341,6 @@
 
   C.STOW = { VERSION, of: OF, clips: CLIPS.slice(), facings: FACINGS.slice(), clipFor, TUNABLES, cameraBearing, bucketAt,
     plan: planFor,
-    frames: FRAMES, ms: MS, showClips: SHOW_CLIPS.slice(), showFacings: SHOWN.slice(), landFor };
+    frames: FRAMES, ms: MS, showClips: SHOW_CLIPS.slice(), showFacings: SHOWN.slice(), landFor,
+    carryClips: CARRY_CLIPS.slice(), carryFor };
 })(typeof globalThis !== 'undefined' ? globalThis : window);
