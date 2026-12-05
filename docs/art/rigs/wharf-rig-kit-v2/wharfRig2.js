@@ -104,7 +104,7 @@
   const geoKey = (key, o) => key + '|' + JSON.stringify(Object.keys(o).sort().filter(k => !GEO_SKIP[k] && typeof o[k] !== 'function').map(k => [k, o[k]]));
   function model(key, o) {
     o = o || {}; const mk = geoKey(key, o); let mdl = MODELS.get(mk); if (mdl) return mdl;
-    const t0 = Date.now();
+    const t0 = Date.now(); G.FLAT_TEX.on = o.flat != null ? !!o.flat : FLAT_TONES.on;
     if (/^harbour:/.test(key)) { if (!root.WharfRig2Kit) throw new Error('wharfRig2: harbours need Art/wharfRig2.kit.js'); mdl = root.WharfRig2Kit.buildHarbour(key.slice(8), o); }
     else {
       const s = G.resolve(key, o), T = G.frame(s), faces = [];
@@ -195,7 +195,7 @@
     }
     const gb = cloneGB(R.base); raster(mdl, mov, C, R.W, R.H, R.ox, R.oy, gb, mdl.static.length);
     cull(gb, R.W, R.H);
-    fr = { mdl, s, key, dir, C, ppu, tide, fi, wind, sea, motion, poses, mov, gangs: gangInfo, w: R.W, h: R.H, px: R.ox, py: R.oy, gb, cell: [R.W, R.H], pivot: { x: R.ox, y: R.oy } };
+    fr = { mdl, s, key, dir, C, ppu, flat: o.flat, tide, fi, wind, sea, motion, poses, mov, gangs: gangInfo, w: R.W, h: R.H, px: R.ox, py: R.oy, gb, cell: [R.W, R.H], pivot: { x: R.ox, y: R.oy } };
     // static pixels keep the sky visibility and snow byte of the static raster (their occluders never move); movers are redone
     if (!R.sv0) { const f0 = { mdl, C, gb: R.base, w: R.W, h: R.H, poses: {}, tide: 0, wind, wash: -1e9 }; skyVis(f0); snowBytes(f0); R.sv0 = f0.sv; R.sn0 = f0.snow; }
     skyVis(fr, R.sv0); snowBytes(fr, R.sn0);
@@ -272,6 +272,54 @@
   const sunLit = (SM, x, y, z, b) => { b = b == null ? 0.05 : b; return litIn(SM.S, x, y, z, b) && (!SM.M || litIn(SM.M, x, y, z, b)); };
   const sunBias = (nl) => 0.03 + 0.032 * Math.min(4, Math.sqrt(Math.max(0, 1 - nl * nl)) / Math.max(nl, 0.05));
 
+  // ============================ FLAT TONES ===================================================================
+  /* Owner ruling 2026-12-05: no dots of any kind (no speckle, no scattered single pixels), texture carried by
+     flat shapes two pixels or larger. relight() lands as before, then: the random wet glint and the water-bounce
+     dapple pattern are off, and a cleanup walks the lit picture in place: a pixel unlike all four side
+     neighbours takes the tone they share most, unless it continues a diagonal line (one or two same-tone
+     corners); a pixel inside a checker field (three or four same-tone corners) is a dot too; a one-pixel bump
+     or notch on a straight tone edge joins the side it sticks into; a speck smaller than minShape pixels joins
+     what surrounds it. The silhouette never moves (a pixel next to
+     a transparent one is left alone). {flat:false} draws exactly the old picture. */
+  const FLAT_TONES = { on: true, passes: 3, checkerCorners: 3, bumps: true, minShape: 4, smoothR: 2, glint: false, dapplePattern: false };
+  function flatClean(out, a, W, H) {
+    const N = W * H, c = new Int32Array(N);
+    for (let i = 0; i < N; i++) c[i] = a[i] ? ((out[i * 4] << 16) | (out[i * 4 + 1] << 8) | out[i * 4 + 2]) + 1 : 0;
+    const n4 = [0, 0, 0, 0], d4 = [0, 0, 0, 0], FLANK = [[0, 1], [2, 3], [0, 2], [1, 3]], FAR = [[2, 3], [0, 1], [1, 3], [0, 2]];
+    for (let pass = 0; pass < FLAT_TONES.passes; pass++) {
+      let changed = 0;
+      for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+        const i = y * W + x, v = c[i]; if (!v) continue;
+        n4[0] = c[i - W]; n4[1] = c[i + W]; n4[2] = c[i - 1]; n4[3] = c[i + 1];
+        if (!n4[0] || !n4[1] || !n4[2] || !n4[3]) continue;
+        d4[0] = c[i - W - 1]; d4[1] = c[i - W + 1]; d4[2] = c[i + W - 1]; d4[3] = c[i + W + 1];
+        let same = 0, k = -1; for (let j = 0; j < 4; j++) if (n4[j] === v) { same++; k = j; }
+        let to = 0;
+        if (same === 0) {
+          let corners = 0; for (let j = 0; j < 4; j++) if (d4[j] === v) corners++;
+          if (corners === 0 || corners >= FLAT_TONES.checkerCorners) { let best = n4[0], bn = 0;
+            for (let j = 0; j < 4; j++) { let n = 0; for (let m = 0; m < 4; m++) if (n4[m] === n4[j]) n++; if (n > bn) { bn = n; best = n4[j]; } } to = best; }
+        } else if (same === 1 && FLAT_TONES.bumps) {
+          const others = [0, 1, 2, 3].filter(j => j !== k), o = n4[others[0]];
+          if (n4[others[1]] === o && n4[others[2]] === o && d4[FLANK[k][0]] === v && d4[FLANK[k][1]] === v && d4[FAR[k][0]] === o && d4[FAR[k][1]] === o) to = o;
+        }
+        if (to && to !== v) { c[i] = to; changed++; }
+      }
+      if (!changed) break;
+    }
+    // a speck of one or two pixels (eight-connected, so a diagonal line is one shape) joins its surround
+    if (FLAT_TONES.minShape > 1) { const seen = new Uint8Array(N), comp = [], cnt = new Map();
+      for (let s = 0; s < N; s++) { if (!c[s] || seen[s]) continue; const v = c[s]; comp.length = 0; comp.push(s); seen[s] = 1;
+        for (let h = 0; h < comp.length; h++) { const i = comp[h], x = i % W, y = (i - x) / W;
+          for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue; const j = ny * W + nx; if (!seen[j] && c[j] === v) { seen[j] = 1; comp.push(j); } } }
+        if (comp.length >= FLAT_TONES.minShape) continue;
+        cnt.clear(); let open = false;
+        for (const i of comp) { const x = i % W, y = (i - x) / W;
+          for (const [dx, dy] of [[0, -1], [0, 1], [-1, 0], [1, 0]]) { const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= W || ny >= H) { open = true; continue; } const q = c[ny * W + nx]; if (!q) open = true; else if (q !== v) cnt.set(q, (cnt.get(q) || 0) + 1); } }
+        if (open || !cnt.size) continue; let best = 0, bn = 0; for (const [q, n] of cnt) if (n > bn) { bn = n; best = q; } for (const i of comp) c[i] = best; } }
+    for (let i = 0; i < N; i++) if (c[i]) { const q = c[i] - 1; out[i * 4] = q >> 16 & 255; out[i * 4 + 1] = q >> 8 & 255; out[i * 4 + 2] = q & 255; }
+  }
+
   // ============================ RELIGHT ======================================================================
   function relight(fr, sky, o) {
     o = o || {}; sky = sky || REF_SKY;
@@ -281,7 +329,7 @@
     const SM = sunOn ? sunMaps(fr, sky) : null, Ll = SM ? SM.L : [0, 0, 1], gB = 0.13 * (sunI * Math.max(0, Lw[2]) + 0.35 * skyI) * (1 + 0.8 * snow), tide = fr.tide;
     const splash = tide + 0.06 + 0.12 * fr.wind.w, damp = tide + 0.40, snowK = Math.round(snow * 254), cover = snow > 0.02;
     let lx = Lv[0], ly = Lv[1]; const ll = Math.hypot(lx, ly); if (ll > 1e-3) { lx /= ll; ly /= ll; }
-    const backlit = sunOn && Lv[2] < -0.12 && sunI > 0.12, P0 = MA.length, fi = fr.fi;
+    const backlit = sunOn && Lv[2] < -0.12 && sunI > 0.12, P0 = MA.length, fi = fr.fi, ft = o.flat != null ? !!o.flat : fr.flat != null ? !!fr.flat : FLAT_TONES.on;
     const kc = h2r(sky.kc || '#ffffff'), ac = h2r(sky.ac || '#000000'), wc = h2r(sky.wash || '#ffffff'), fc = h2r(sky.fogC || '#c3cdce'), cache = new Map();
     const colour = (pid, bi, lit, fq, spc, wk) => {
       const key = ((((pid * 5 + bi) * 2 + lit) * 5 + fq) * 3 + spc) * 3 + wk; let c = cache.get(key); if (c) return c;
@@ -291,11 +339,20 @@
         for (let k = 0; k < 3; k++) { r[k] += (ac[k] - r[k]) * ta; r[k] += (kc[k] - r[k]) * tk; r[k] *= 1 - wd; if (sky.wa) r[k] += (wc[k] - r[k]) * sky.wa; if (fq) r[k] += (fc[k] - r[k]) * fq * 0.17; } }
       c = [clamp(Math.round(r[0]), 0, 255), clamp(Math.round(r[1]), 0, 255), clamp(Math.round(r[2]), 0, 255)]; cache.set(key, c); return c; };
     const E = new Float32Array(N), LT = new Uint8Array(N);
+    // flat tones: the sun test and the sky visibility are averaged over a small window of the same face, so a
+    // shadow is a shape (solid, with a stepped edge) instead of a scatter of map cells
+    let VS = null, SVs = null;
+    if (ft && FLAT_TONES.smoothR > 0) { const V = new Float32Array(N), S2 = new Float32Array(N), r = FLAT_TONES.smoothR; VS = new Uint8Array(N); SVs = new Float32Array(N);
+      for (let i = 0; i < N; i++) { if (!gb.a[i]) continue; const nx = gb.nx[i], ny = gb.ny[i], nz = gb.nz[i], nl = nx * Ll[0] + ny * Ll[1] + nz * Ll[2];
+        V[i] = SM && nl > 0 ? sunLit(SM, gb.X[i] + nx * 0.03, gb.Y[i] + ny * 0.03, gb.Z[i] + nz * 0.03, sunBias(nl)) : 0; S2[i] = fr.sv[i]; }
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; if (!gb.a[i]) continue; const id = gb.fid[i]; let n = 0, sv = 0, ss = 0;
+        for (let dy = -r; dy <= r; dy++) { const yy = y + dy; if (yy < 0 || yy >= H) continue; for (let dx = -r; dx <= r; dx++) { const xx = x + dx; if (xx < 0 || xx >= W) continue; const j = yy * W + xx; if (!gb.a[j] || gb.fid[j] !== id) continue; n++; sv += V[j]; ss += S2[j]; } }
+        VS[i] = sv * 2 >= n ? 1 : 0; SVs[i] = ss / n; } }
     for (let i = 0; i < N; i++) { if (!gb.a[i]) continue;
-      const nx = gb.nx[i], ny = gb.ny[i], nz = gb.nz[i], X = gb.X[i], Y = gb.Y[i], Z = gb.Z[i], sv = fr.sv[i] / 255, nl = nx * Ll[0] + ny * Ll[1] + nz * Ll[2];
-      const vis = SM && nl > 0 ? sunLit(SM, X + nx * 0.03, Y + ny * 0.03, Z + nz * 0.03, sunBias(nl)) : 0, sun = sunI * (nl > 0 ? Math.pow(nl, 1.25) : 0) * vis;
+      const nx = gb.nx[i], ny = gb.ny[i], nz = gb.nz[i], X = gb.X[i], Y = gb.Y[i], Z = gb.Z[i], sv = (SVs ? SVs[i] : fr.sv[i]) / 255, nl = nx * Ll[0] + ny * Ll[1] + nz * Ll[2];
+      const vis = SM && nl > 0 ? (VS ? VS[i] : sunLit(SM, X + nx * 0.03, Y + ny * 0.03, Z + nz * 0.03, sunBias(nl))) : 0, sun = sunI * (nl > 0 ? Math.pow(nl, 1.25) : 0) * vis;
       let cz = 0;                                            // water-bounce dapple: shaded faces a little above the water, sun up
-      if (sunOn && !vis && Z > tide && Z < tide + 1.6 && nz < 0.5 && sunI > 0.15) { const k = 1 - (Z - tide) / 1.6, pat = vn3(X * 3.1 + Math.cos(TAU * fi / LOOP) * 0.9, Y * 3.1 + Math.sin(TAU * fi / LOOP) * 0.9, Z * 1.3, 53); cz = (0.04 + (pat > 0.62 ? 0.16 : 0)) * sunI * k * Math.max(0, Lw[2]); }
+      if (sunOn && !vis && Z > tide && Z < tide + 1.6 && nz < 0.5 && sunI > 0.15) { const k = 1 - (Z - tide) / 1.6, pat = vn3(X * 3.1 + Math.cos(TAU * fi / LOOP) * 0.9, Y * 3.1 + Math.sin(TAU * fi / LOOP) * 0.9, Z * 1.3, 53); cz = (0.04 + (pat > 0.62 && (!ft || FLAT_TONES.dapplePattern) ? 0.16 : 0)) * sunI * k * Math.max(0, Lw[2]); }
       E[i] = (0.36 * skyI * (0.30 + 0.70 * sv) * (0.45 + 0.55 * Math.max(0, nz)) + sun + gB * (0.5 - 0.5 * nz) * (0.5 + 0.5 * sv) + cz) * expo; LT[i] = sun > 0.22 ? 1 : 0; }
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const i = y * W + x; if (!gb.a[i]) continue;
@@ -308,13 +365,14 @@
       if (crev && !unlit) bi -= 1;
       // wet: the tide's splash line and what it has just left, rain by porosity; lit wet tops glint
       if (!unlit) { const wt = Z < splash ? 0.9 : Z < damp ? 0.45 : 0, ww = Math.max(wt, wet), wp = ww * Math.max(m.por, wt ? 0.25 : 0);
-        wk = wp > 0.21 ? 2 : wp > 0.06 ? 1 : 0; if (ww > 0.3 && lit && nz > 0.5 && bi >= 3 && hsh(x, y, fi, 17) < ww * m.gloss * 0.35) spc = 2; }
+        wk = wp > 0.21 ? 2 : wp > 0.06 ? 1 : 0; if (ww > 0.3 && lit && nz > 0.5 && bi >= 3 && (!ft || FLAT_TONES.glint) && hsh(x, y, fi, 17) < ww * m.gloss * 0.35) spc = 2; }
       if (cover && fr.snow[i] <= snowK) { pid = P0; bi = 3 + db + (nz > 0.9 ? 1 : 0) - (fr.sv[i] < 115 ? 1 : 0); wk = 0; spc = 0; }
       if (backlit && pid !== P0 && nz > 0.25) { const edge = (x === 0 || !gb.a[i - 1]) || (x === W - 1 || !gb.a[i + 1]) || (y === 0 || !gb.a[i - W]);
         if (edge) { const sxn = gb.nx[i] * fr.C.ct - gb.ny[i] * fr.C.st; if (sxn * lx < -0.05 || y === 0 || !gb.a[i - W]) { spc = 1; bi = 4; } } }
       let fq = 0; if (fog > 0.01) { const hf = clamp((Z - tide) / 9, 0, 1); fq = Math.round(clamp(fog * (0.62 + 0.38 * (1 - hf)), 0, 1) * 4); }
       const c = colour(pid, clamp(bi, 0, 4), lit, fq, spc, wk), o4 = i * 4; out[o4] = c[0]; out[o4 + 1] = c[1]; out[o4 + 2] = c[2]; out[o4 + 3] = 255;
     }
+    if (ft) flatClean(out, gb.a, W, H);
     if (o.outline) outline(out, gb.a, W, H);
     if (o.clipBelowWater) for (let i = 0; i < N; i++) if (gb.a[i] && gb.Z[i] < tide) out[i * 4 + 3] = 0;
     return out;
@@ -391,6 +449,6 @@
   function clearCache() { MODELS.clear(); }
 
   root.WharfRig2 = { PPU, ELEV, CE, SE, KZ, PYM, LOOP, KEYLINE, SNOWR, REF_SKY, UNLIT_SKY, SEAS, SKYD, toView, dirOf, faceBand, vn3, hsh,
-    cam, proj, unproj, toLocal, toWorld, seaOf, seaMotion, poseOf, model, frame, relight, castShadow, shadeAt, contact, view, sheet, sheetSpec, rockFor, restOf, occMap, litIn, clearCache,
+    FLAT_TONES, cam, proj, unproj, toLocal, toWorld, seaOf, seaMotion, poseOf, model, frame, relight, castShadow, shadeAt, contact, view, sheet, sheetSpec, rockFor, restOf, occMap, litIn, clearCache,
     STAGES: G.STAGES, STAGE_KEYS: G.STAGE_KEYS, SEASONS: G.SEASONS, VARIANTS: G.VARIANTS, FAMILIES: G.FAMILIES, PRESETS: G.PRESETS, HULLS: G.HULLS, CLASSES: G.CLASSES, CHAR: G.CHAR, FIT: G.FIT };
 })(typeof globalThis !== 'undefined' ? globalThis : window);

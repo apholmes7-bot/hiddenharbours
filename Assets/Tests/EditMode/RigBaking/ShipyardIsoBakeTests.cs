@@ -232,10 +232,13 @@ namespace HiddenHarbours.Tests.RigBaking
 
             // One SITE and one PART: the two halves of this kit's key space, which take different
             // paths into bake() and would not both be covered by either alone.
+            // The near-black ring lives only in the old picture now: the flat-tones default (owner
+            // ruling 2026-12-05) draws a forced ring as a tone step, never the keyline colour. So the
+            // gate is pinned on the {flat:false} arm, which still draws exactly what it always did.
             foreach (string key in new[] { "smallYard", "cradle" })
             {
-                byte[] off = RenderRgba(key, "{}");
-                byte[] on = RenderRgba(key, "{outline:true}");
+                byte[] off = RenderRgba(key, "{flat:false}");
+                byte[] on = RenderRgba(key, "{outline:true,flat:false}");
 
                 Assert.AreEqual(off.Length, on.Length,
                     $"{key}: the two arms rendered different buffer sizes. This rig sizes its buffer " +

@@ -62,9 +62,17 @@ Material:
     m_Ints: []
     m_Floats:
     - _AbsorptionBands: 6
+    - _DepthDitherWashMute: 1
+    - _FloorFadeOneTone: 1
+    - _FloorFadeTint: 0.15
     - _ArtGridSnap: 1
     - _CapAgeStrength: 1
+    - _CloudTones: 0
     - _DepthBandDitherWin: 0.5
+    - _DriftLineCut: 0.5
+    - _DriftLineEdgeCut: 0.25
+    - _DriftLineEdgeTone: 0.5
+    - _DriftLineTones: 0
     - _MirrorForm: 1
     - _MirrorSheen: 0.3125
     - _MirrorTiltScale: 6
@@ -120,11 +128,14 @@ Material:
     - _SurfAgeStrength: 1
     - _SurfBandDither: 0.7
     - _SurfBands: 4
+    - _SurfBarrelBodyDark: 0.6
+    - _SurfBarrelBodyShare: 1
     - _SurfBarrelShade: 0.55
     - _SurfBeatStrength: 1
     - _SurfCrestBoost: 1.6
     - _SurfCrestWidth: 3
     - _SurfDepositStrength: 1
+    - _SurfDepositSweepFromMetres: 2
     - _SurfEvolveSpeed: 0.5
     - _SurfFringeSequenceStrength: 0
     - _SurfFrontSlope: 1
@@ -135,6 +146,10 @@ Material:
     - _SurfPocketBoost: 1.7
     - _SurfPocketWidth: 4
     - _SurfRunUpStrength: 1
+    - _SurfSheetBuildSeconds: 0.3
+    - _SurfSheetSweepFromMetres: 10
+    - _SurfSheetSweepMps: 5
+    - _SurfSheetSweepUpMps: 1
     - _SurfStrength: 1
     - _SurfSupersedeFringe: 1
     - _SurfSwellYield: 1
@@ -161,6 +176,7 @@ Material:
     - _UseSurfaceTex: 1
     - _UseWhitecapTex: 1
     - _WakeBodyLift: 2
+    - _WakeBodyLiftChroma: 0.5
     - _WakeBodyWhiten: 0.05
     - _WakeFoamAgeStrength: 1
     - _WakeFoamBands: 3
@@ -174,10 +190,15 @@ Material:
     - _WakeFoamThreshold: 0.12
     - _WakeFoamWhiteHold: 0.12
     - _WashAnatomyFade: 0.05
+    - _WashFloorPainted: 1
     - _WashGroundScale: 1.5
     - _WashLeeShare: 1
     - _WashLeftFoamOpacity: 0.6
-    - _WashLeftFoamSeconds: 2
+    - _WashLeftFoamBreakup: 1
+    - _WashLeftFoamCarry: 1
+    - _WashLeftFoamDrainTones: 3
+    - _WashLeftFoamJoin: 1
+    - _WashLeftFoamSeconds: 3
     - _WashLineOpacity: 0.85
     - _WashLineWidth: 0.1
     - _WashMaxCover: 0.6
@@ -189,6 +210,7 @@ Material:
     - _WashSurfLift: 0
     - _WashSurfReach: 10
     - _WashSurfSmooth: 1.5
+    - _WashSurfTones: 1
     - _WaterLevel: 0
     - _WhitecapTexScale: 0.0625
     - _WhitecapTexStrength: 0

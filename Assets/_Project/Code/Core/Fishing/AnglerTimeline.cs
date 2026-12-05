@@ -29,6 +29,11 @@ namespace HiddenHarbours.Core
         /// skin whose clips loop still reads them as single moves.</summary>
         public float LandLiftSeconds;
 
+        /// <summary>The clip the landing's lift is scrubbed on: empty for the shared landing (<c>land</c>, the
+        /// player's too), or a villager's own (the rig's <c>landBeside</c>: the rod swung out to his rod side so the
+        /// fish hangs outboard of his shoulder, the free hand reaching across to take it). Authored data.</summary>
+        public string LandClipKey;
+
         /// <summary>How far he casts (m), at what bearing off his station's heading (deg, clockwise), and how
         /// far a slot may turn it either way (deg).</summary>
         public float CastReachM, CastBearingDegrees, CastBearingJitterDegrees;
@@ -37,11 +42,22 @@ namespace HiddenHarbours.Core
         /// moves in (0..1), and the rate of her runs (Hz).</summary>
         public float RunSwingM, TensionMin01, TensionMax01, FightWaveHz;
 
+        /// <summary>How far to the side of his stand she comes in by the end of the fight (m, toward his rod
+        /// hand; 0 = straight in). Eased in over the fight, so at the wall she thrashes beside him, not hidden
+        /// behind his head and shoulders on screen.</summary>
+        public float LandAsideM;
+
         /// <summary>Water awareness (<see cref="AnglerWaterMath"/>): the longest cast he will make along the same
         /// bearing when his usual reach would land on dry ground at the tide (m; 0 = never longer than
         /// <see cref="CastReachM"/>), the least water the bobber must land in (m), and how often through a
         /// session the tide is re-read at the bobber, in game seconds (0 = never mid-session).</summary>
         public float LongCastReachM, MinBobberDepthM, WaterRecheckSeconds;
+
+        /// <summary>The show-catch beat of the landing (<see cref="ShowCatchBeat"/>): once the lift is over
+        /// (<see cref="LandLiftSeconds"/>) he steps round, raises the fish to the camera, holds it up, lowers it
+        /// and steps back, inside <see cref="LandSeconds"/>. Off (<see cref="ShowCatchScript.Enabled"/>), he holds
+        /// the fish where the lift left it. A player's beat a villager carries only for a showcase.</summary>
+        public ShowCatchScript ShowCatch;
 
         /// <summary>The longest a session can run, catch or none: the slot must hold it.</summary>
         public float LongestSessionSeconds => CastBackSeconds + CastSeconds + WaitMaxSeconds
@@ -54,7 +70,8 @@ namespace HiddenHarbours.Core
             why = null;
             if (CastBackSeconds < 0f || CastSeconds < 0f || WaitMinSeconds < 0f || BiteSeconds < 0f
                 || StrikeSeconds < 0f || DeepMinSeconds < 0f || SurfaceMinSeconds < 0f || LandSeconds < 0f
-                || EmptyRetrieveSeconds < 0f || CastReachM < 0f || RunSwingM < 0f || FightWaveHz < 0f)
+                || EmptyRetrieveSeconds < 0f || CastReachM < 0f || RunSwingM < 0f || FightWaveHz < 0f
+                || LandAsideM < 0f)
                 why = "a length, reach, swing or rate is negative";
             else if (LongCastReachM < 0f || MinBobberDepthM < 0f || WaterRecheckSeconds < 0f)
                 why = "a long-cast reach, bobber depth or re-check cadence is negative";
@@ -65,6 +82,10 @@ namespace HiddenHarbours.Core
                 why = "a max is below its min";
             else if (!(LandLiftSeconds > 0f) || LandLiftSeconds > LandSeconds)
                 why = "the landing's lift is not inside (0, LandSeconds]";
+            else if (!ShowCatch.IsValid(out string showWhy))
+                why = "the show-catch beat: " + showWhy;
+            else if (LandLiftSeconds + ShowCatch.SecondsNeeded > LandSeconds)
+                why = "the show-catch beat does not fit in the landing after the lift";
             else if (TensionMin01 < 0f || TensionMax01 > 1f || TensionMax01 < TensionMin01)
                 why = "the tension band is not inside 0..1";
             else if (!(SlotSeconds > 0f) || SlotSeconds < LongestSessionSeconds)
@@ -103,6 +124,18 @@ namespace HiddenHarbours.Core
         public string ApproachFishId;
         public float ApproachKg;
         public float SecondsToBite;
+
+        /// <summary>
+        /// The show-catch beat (<see cref="AnglerScript.ShowCatch"/>): how far round he is turned to show his
+        /// catch (0 = facing his station's heading, 1 = turned the whole way), and the compass heading he faces
+        /// with it (deg, 0 = North, clockwise). 0 and his station's heading outside the beat.
+        /// </summary>
+        public float ShowCatchTurn01;
+        public float FacingDegrees;
+
+        /// <summary>How far the held fish is rolled to face the camera (<see cref="ShowCatchPose.FaceCamera01"/>):
+        /// 0 outside the raise, show and lower.</summary>
+        public float ShowCatchFaceCamera01;
 
         /// <summary>True while a session is under way (any phase but Idle).</summary>
         public bool InSession => Phase != FishingPhase.Idle;
@@ -201,6 +234,7 @@ namespace HiddenHarbours.Core
             beat = default;
             beat.Scrub01 = float.NaN;
             beat.SecondsToBite = float.NaN;
+            beat.FacingDegrees = stationHeadingDegrees;
             if (!script.IsValid(out _)) return;
 
             long slot = SlotIndex(in script, worldSeed, keyHash, now);
@@ -287,6 +321,7 @@ namespace HiddenHarbours.Core
                     beat.Scrub01 = script.StrikeSeconds > 0f ? Mathf.Clamp01(inFight / script.StrikeSeconds) : 1f;
                     break;
                 case FishingPose.Land:
+                    if (!string.IsNullOrEmpty(script.LandClipKey)) beat.StateKey = script.LandClipKey;
                     beat.Scrub01 = Mathf.Clamp01(inPhase / script.LandLiftSeconds);
                     break;
             }
@@ -317,6 +352,11 @@ namespace HiddenHarbours.Core
                 offset = aim * (1f - p) + perp * (swing * (1f - p));
                 float pRate = span > 0f ? 1f / span : 0f;
                 run = -aim * pRate + perp * (swingRate * (1f - p) - swing * pRate);
+                // ...and in to the side of his rod hand, eased in, so at the wall she is beside him.
+                float facingRad = stationHeadingDegrees * Mathf.Deg2Rad;   // he faces his station through the fight
+                var rodSide = new Vector2(Mathf.Cos(facingRad), -Mathf.Sin(facingRad)) * script.LandAsideM;
+                offset += rodSide * (p * p * (3f - 2f * p));
+                run += rodSide * (6f * p * (1f - p) * pRate);
                 // Held off the bared ground, then at the deck's edge: she runs along each, never in over the mud
                 // or the planks.
                 HoldOff(in water.Waterline, ref offset, ref run);
@@ -326,9 +366,24 @@ namespace HiddenHarbours.Core
                 landing = p;
                 depth = phase == FishingPhase.FightDeep && deep > 0f ? 1f - Mathf.Clamp01(inFight / deep) : 0f;
             }
-            else if (phase == FishingPhase.Landed) landing = 1f;
+            else if (phase == FishingPhase.Landed)
+            {
+                landing = 1f;
+                // Showing the catch, once the lift has put it in his hand: the beat's clip and scrub, and his facing.
+                if (ShowCatchBeat.Evaluate(in script.ShowCatch, inPhase - script.LandLiftSeconds, out ShowCatchPose show))
+                {
+                    beat.StateKey = show.StateKey;
+                    beat.Scrub01 = show.Scrub01;
+                    beat.BeatStartSeconds = beat.PhaseStartSeconds + script.LandLiftSeconds;
+                    beat.ShowCatchTurn01 = show.Turn01;
+                    beat.ShowCatchFaceCamera01 = show.FaceCamera01;
+                    beat.FacingDegrees = stationHeadingDegrees + show.FacingOffsetDegrees;
+                }
+            }
 
-            float charge = phase == FishingPhase.WindBack ? progress : 0f;
+            // The rod's charge while he winds back; through the cast, how far into the release he is (the line's
+            // flight is drawn off it, from the rod tip to the aim, which stays the landing spot throughout).
+            float charge = phase == FishingPhase.WindBack || phase == FishingPhase.Cast ? progress : 0f;
             beat.State = new FishingState(phase, tension, landing, fishId, fishId, default, kg, depth, false, tension,
                                           offset.x, offset.y, charge, aim.x, aim.y, 0f, run.x, run.y, size);
         }

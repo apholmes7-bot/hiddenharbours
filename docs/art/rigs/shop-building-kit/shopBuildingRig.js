@@ -831,7 +831,9 @@
     need(); opts=(typeof opts==='number')?{elev:opts}:(opts||{});
     const S=view(opts), b=resolve(opts), B=I.camBasis({dir, elev:opts.elev});
     const M=mats(b), faces=build(b, B, itemsOf(b,opts), opts);
-    const rgba=I.toRGBA(I.post(I.paint(faces, B, M), b));
+    // flat stepped tones, no dark outline (the room rig's FLAT_TONES; {flat:false} draws the old picture)
+    const ft=I.flatOf?I.flatOf(opts):false;
+    const rgba=I.toRGBA(I.post(I.paint(faces, B, M, ft), b, false, ft));
     I.resetView();
     return { rgba, W:S.W, H:S.H, pivot:{x:S.cx,y:S.gy} };
   }
@@ -839,7 +841,8 @@
     need(); opts=(typeof opts==='number')?{elev:opts}:(opts||{});
     const S=view(opts), b=resolve(opts), B=I.camBasis({dir, elev:opts.elev});
     const M=mats(b), items=itemsOf(b,opts), faces=build(b, B, items, opts);
-    const bufs=I.paint(faces, B, M), cols=I.post(bufs, b, true), lb=bufs.lbuf, N=S.W*S.H;
+    const ft=I.flatOf?I.flatOf(opts):false;
+    const bufs=I.paint(faces, B, M, ft), cols=I.post(bufs, b, true, ft), lb=bufs.lbuf, N=S.W*S.H;
     const groups={};
     for(let i=0;i<N;i++){ const l=lb[i]; if(cols[i]==null||l==null) continue; (groups[l]||(groups[l]=[])).push(i); }
     const kindOf=(id)=> id.slice(0,2)==='fl'?'floor' : id.slice(0,2)==='xw'?'wall' : id.slice(0,2)==='pw'?'party'
@@ -850,7 +853,7 @@
       for(const i of groups[id]){ const c=cols[i]; if(!c) continue;
         const r=parseInt(c.slice(1,3),16), g=parseInt(c.slice(3,5),16), bl=parseInt(c.slice(5,7),16), j=i*4;
         rgba[j]=r; rgba[j+1]=g; rgba[j+2]=bl; rgba[j+3]=255; }
-      I.addKeyline(rgba);
+      if(!ft) I.addKeyline(rgba);
       const m=/^it(\d+)$/.exec(id);
       return { id, kind:kindOf(id), item: m?items[+m[1]]:null, rgba };
     });
