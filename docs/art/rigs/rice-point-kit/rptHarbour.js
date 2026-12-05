@@ -120,7 +120,7 @@
     // a painted panel on the wall: one flat face (a thin proud rim's top faces speckle the roof above through the sun's shadow map)
     F(C, [[e0, n - d, z0], [e1, n - d, z0], [e1, n - d, z1], [e0, n - d, z1]], o.board || 'rptBoard', { tag: 'sign.board' });
     for (let k = 0; k < lines.length; k++) pxText(C, lines[k], e, n - d - 0.02, z1 - pad * 0.8 - (k + 1) * lh - k * gap, o.ink || 'rptInk');
-    if (o.lamps !== false) for (const t of o.lampAt || [0.25, 0.75]) goose(C, e0 + w * t, n, z1 + 0.08, o.reach || 0.4);
+    if (o.lamps !== false) for (const t of o.lampAt || [0.25, 0.75]) goose(C, e0 + w * t, n, z1 + 0.08, o.reach || 0.4, o.lampKind);
     return { z1, w, e0, e1 }; }
   /* sign letters, one font pixel to one art pixel: each run of a glyph row is a flat face in the wall plane n, its edges snapped to the
      pixel grid of the square-on camera (x = ox + 32 e, y = oy - 32 (n sin 40 + z cos 40), ox and oy whole numbers), so a run covers
@@ -133,12 +133,17 @@
         const ea = e0 + (k * 6 + c) / S, eb = e0 + (k * 6 + c1) / S, z = zb + (6 - r) * ch; F(C, [[ea, n, z], [eb, n, z], [eb, n, z + ch], [ea, n, z + ch]], mat, { tag: 'sign.letter' }); c = c1; } } } }
   /* a gooseneck lamp: a bracket off the wall at n, up then out over the board, a shade and its lamp head. The game lights it (the
      lamp is in the piece's lamp list); nothing of it is painted into the night picture */
-  function goose(C, e, n, z, reach) { const p0 = [e, n - 0.02, z], p1 = [e, n - reach * 0.55, z + 0.42], q = [e, n - reach, z + 0.36];   // the head hangs just over the board's top edge
+  /* a lamp of a kind (the ruling of 12-05, rounds 5 and 6): its colour is its kind's, and the kind goes with it to the sidecar.
+     Rice Point's are old fittings on an old wharf: incandescent over the shop boards and at the doors, high-pressure sodium where
+     the wharf works at night (the ice house, which ices the boats before dawn, and the weigh shed). No light is painted. */
+  const LAMPS = { incandescent: '#ffd9a0', 'high-pressure sodium': '#ffad5a' };
+  function lampOf(C, kind, e, n, z, I, r) { if (!LAMPS[kind]) throw new Error('rptHarbour: no lamp kind ' + kind); lamp(C, e, n, z, LAMPS[kind], I, r); C.lamps[C.lamps.length - 1].kind = kind; }
+  function goose(C, e, n, z, reach, kind) { const p0 = [e, n - 0.02, z], p1 = [e, n - reach * 0.55, z + 0.42], q = [e, n - reach, z + 0.36];   // the head hangs just over the board's top edge
     box(C, e - 0.06, e + 0.06, n - 0.03, n, z - 0.08, z + 0.08, 'rptIron', { tag: 'sign.goose', noN: true });
     stick(C, p0, p1, 0.055, 'rptIron', { tag: 'sign.goose' }); stick(C, p1, [q[0], q[1], q[2] + 0.06], 0.055, 'rptIron', { tag: 'sign.goose' });
     cyl(C, q[0], q[1], 0.13, q[2] - 0.1, q[2] + 0.02, 7, 'rptGreen', { tag: 'sign.goose', top: 'rptGreen' });
     box(C, q[0] - 0.07, q[0] + 0.07, q[1] - 0.07, q[1] + 0.07, q[2] - 0.13, q[2] - 0.1, 'rptBoard', { tag: 'sign.lamp', noTop: true });
-    lamp(C, q[0], q[1], q[2] - 0.15, '#ffd9a0', 0.55, 2.6); }
+    lampOf(C, kind || 'incandescent', q[0], q[1], q[2] - 0.15, 0.55, 2.6); }
 
   /* a horizontal drum along e: rings of k sides from e0 to e1, radius r, its axis at (n, z) */
   function drumE(C, e0, e1, n, z, r, k, mat, o) { o = o || {}; const ring = (e) => { const R = []; for (let i = 0; i < k; i++) { const a = (i + 0.5) / k * 2 * Math.PI; R.push([e, n + Math.cos(a) * r, z + Math.sin(a) * r]); } return R; };
@@ -198,7 +203,7 @@
     fbox(C, W.S.M, 0.0, 7.0, 3.35, 3.45, 0.0, 0.06, 'rptGreen', { tag: 'wall.belt' });                      // the floor line of the machine room
     roof(C, -h, h, -h, h, eave, ridge, 'n', 'rptGalv', 'rptCorr', 0.3, { fascia: 'rptGreen' });
     cyl(C, 1.6, 1.2, 0.18, 6.7, 8.1, 8, 'rptGalv', { tag: 'ice.vent', top: 'rptIron' });                  // the plant's vent stack
-    wordBoard(C, o.sign || KINDS.iceHouse.sign, -1.6, -h - 0.02, 4.1, { lampAt: [0.5], board: 'rptGreen', ink: 'rptBoard', pad: 0.16 });   // a green board, cream letters: the white wall would swallow a cream one
+    wordBoard(C, o.sign || KINDS.iceHouse.sign, -1.6, -h - 0.02, 4.1, { lampAt: [0.5], lampKind: 'high-pressure sodium', board: 'rptGreen', ink: 'rptBoard', pad: 0.16 });   // a green board, cream letters: the white wall would swallow a cream one
     box(C, -3.3, -2.3, -h - 0.75, -h - 0.05, 0.0, 0.85, 'rptGalv', { tag: 'ice.condenser', tex: 'rptCorr', top: 'rptGalv' });   // the condenser by the door
     drumE(C, -3.2, -2.4, -h - 0.4, 0.55, 0.22, 8, 'rptIron', { tag: 'ice.condenser.fan', noCaps: false });
     C.door = { e: -1.4, n: -h, z: 0.05, facing: 'S' };
@@ -234,7 +239,7 @@
     box(C, -4.4, -3.7, 0.4, 1.1, 5.1, 7.2, 'rptOchre', { tag: 'office.chimney', top: 'rptIron' });                          // a brick chimney
     box(C, -4.5, -3.6, 0.3, 1.2, 7.05, 7.2, 'rptConc', { tag: 'office.chimney.cap', noTop: false });
     wordBoard(C, o.sign || KINDS.harbourOffice.sign, 1.4, -hd - 0.02, 2.6, { lampAt: [0.12, 0.88] });
-    lamp(C, 0.55, -hd - 0.3, 2.15, '#ffd9a0', 0.4, 2.2); box(C, 0.45, 0.65, -hd - 0.2, -hd - 0.02, 2.0, 2.3, 'rptBoard', { tag: 'office.doorlamp' });   // the door lamp
+    lampOf(C, 'incandescent', 0.55, -hd - 0.3, 2.15, 0.4, 2.2); box(C, 0.45, 0.65, -hd - 0.2, -hd - 0.02, 2.0, 2.3, 'rptBoard', { tag: 'office.doorlamp' });   // the door lamp
     C.door = { e: 1.4, n: -hd, z: fz, facing: 'S' };
     end(C, mk); };
 
@@ -269,7 +274,7 @@
     F(C, [W.E.M(0.7, 0.55, -0.04), W.E.M(3.7, 0.55, -0.04), W.E.M(3.7, 1.95, -0.04), W.E.M(0.7, 1.95, -0.04)], 'rptWhite', { tag: 'weigh.hatch', tex: 'rptPlank', uv: [[0.7, 0.55], [3.7, 0.55], [3.7, 1.95], [0.7, 1.95]] });
     fbox(C, W.E.M, 0.6, 3.8, 0.45, 0.55, -0.02, 0.35, 'rptWhite', { tag: 'weigh.shelf', b: 1 });
     roof(C, -hw, hw, -hd, hd, eave, ridge, 'e', 'rptGalv', 'rptCorr', 0.25, { fascia: 'rptWhite' });
-    wordBoard(C, o.sign || KINDS.weighShed.sign, 0.3, -hd - 0.02, 2.2, { lampAt: [0.5], reach: 0.34 });
+    wordBoard(C, o.sign || KINDS.weighShed.sign, 0.3, -hd - 0.02, 2.2, { lampAt: [0.5], reach: 0.34, lampKind: 'high-pressure sodium' });
     C.door = { e: -1.1, n: -hd, z: 0.02, facing: 'S' };
     end(C, mk); };
 
@@ -377,5 +382,5 @@
     fender: { label: 'A fender pile, one of the run along the face', foot: null, tile: 'face' },
   };
   for (const k in KINDS) NS.KINDS[k] = { label: KINDS[k].label, foot: KINDS[k].foot || [0, 0, 0, 0] };
-  root.RptHarbour = { revision: '1.1 (Rice Point group A, 12-05)', kinds: Object.keys(KINDS), KINDS, TILE, lib: { turn, roof, pane, door, wordBoard, goose, drumE, walls, hole, clipBy } };
+  root.RptHarbour = { revision: '1.2 (Rice Point group A, 12-05: lamp kinds)', kinds: Object.keys(KINDS), KINDS, TILE, LAMPS, lib: { turn, roof, pane, door, wordBoard, goose, lampOf, drumE, walls, hole, clipBy } };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

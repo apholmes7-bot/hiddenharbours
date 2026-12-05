@@ -18,7 +18,7 @@
    },
    {
     "path": "rice-point-kit/rptHarbour.js",
-    "sha256Lf": "9a20f55a77ef2e95dd5815c61ea9eca6a5a45d1ba2de45607afa697638fc3f0c"
+    "sha256Lf": "66a3591d1700c53d6a75db2fb4117a6e119f1bc9021919d2462c633a74680595"
    },
    {
     "path": "rice-point-kit/rptShore.js",
@@ -31,7 +31,7 @@
   },
   "revisions": {
    "NmcStores": "1.1 (10-06: the side docks)",
-   "RptHarbour": "1.1 (Rice Point group A, 12-05)",
+   "RptHarbour": "1.2 (Rice Point group A, 12-05: lamp kinds)",
    "RptShore": "1.0 (Rice Point group C, 12-05)"
   }
  },
