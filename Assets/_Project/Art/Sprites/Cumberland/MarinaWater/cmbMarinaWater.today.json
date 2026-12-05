@@ -52,7 +52,7 @@
   },
   {
    "file": "cmb-marina-kit/bakeWater.cjs",
-   "sha256Lf": "b3084f05fb6d08220277771d078d4d558e6149dc9aca1414ab25d8db108d3bed"
+   "sha256Lf": "3cce3b66257b205d04fc477652e6789bf24631da045d44d9b8cc5737ffdfe5c0"
   }
  ],
  "world": {
@@ -3724,7 +3724,8 @@
     "lampKind": "LED",
     "colour": "#f2f5ff",
     "when": "night",
-    "painted": false
+    "painted": false,
+    "era": "contemporary"
    },
    "cellSize": [
     23,
@@ -3988,7 +3989,8 @@
     "lampKind": "LED",
     "colour": "#f2f5ff",
     "when": "night",
-    "painted": false
+    "painted": false,
+    "era": "contemporary"
    },
    "cellSize": [
     7,
@@ -4254,7 +4256,8 @@
     "lampKind": "LED",
     "colour": "#f2f5ff",
     "when": "night",
-    "painted": false
+    "painted": false,
+    "era": "contemporary"
    },
    "cellSize": [
     15,
@@ -4779,7 +4782,8 @@
     "lampKind": "LED",
     "colour": "#f2f5ff",
     "when": "night",
-    "painted": false
+    "painted": false,
+    "era": "contemporary"
    },
    "cellSize": [
     108,
