@@ -1,0 +1,2034 @@
+{
+ "schema": "hidden-harbours/cmb-course-today@1",
+ "note": "The new pieces of keyscene.cmb_clubhouse and keyscene.cmb_course as baked: one sprite per distinct picture, each row pointing at its sprite; the club’s two boards at the clubhouse; each bunker at its radius’s sheet of eight lip pieces. Written by bake.cjs; do not edit by hand.",
+ "kit": {
+  "folder": "docs/art/rigs/cmb-course-kit",
+  "scripts": [
+   {
+    "path": "nmc-set-pieces-kit/lib/weatherSky.js",
+    "sha256Lf": "38300697d5fe685b4800b2a5252aa3c9f0fbcb08bad40e80f6ce3aee1e9c7062"
+   },
+   {
+    "path": "nmc-set-pieces-kit/lib/coastalPass.js",
+    "sha256Lf": "041b0bc32040c10a1bafc57da1d3f19e76047285c2b802861cff67caca5b166d"
+   },
+   {
+    "path": "plaza-stores/nmcStores.js",
+    "sha256Lf": "823ce694e88354c29183bf2f1ac613bc5cb17ac2066ad05ec074601f576452c8"
+   },
+   {
+    "path": "nmc-shore-kit/lib/shoreLaneLib.js",
+    "sha256Lf": "18a9423dec9b2858c7c2fce5193d5a89b76d3538539fe5ddbc5fd77c5d45c7a5"
+   },
+   {
+    "path": "cmb-marina-kit/cmbMarinaPieces.js",
+    "sha256Lf": "acb5b774886a900d46bcce92b76197667943dcd3f8403fa9223342650ab19245"
+   },
+   {
+    "path": "cmb-resort-kit/cmbResortPieces.js",
+    "sha256Lf": "82075d6a5d826c3dfb6f14d59ab24e4db1328b98674fd2fec8a7955d9a6fddad"
+   },
+   {
+    "path": "cmb-course-kit/cmbCoursePieces.js",
+    "sha256Lf": "84caae0e4e87bb7d52717cd2a16cb5172ff0e4c45d350dad1ee28eee7a1022a0"
+   }
+  ],
+  "revisions": {
+   "NmcStores": "1.1 (10-06: the side docks)",
+   "CmbMarinaPieces": "1.1 (2026-12-05: Group A, the owner’s rulings: window glass only at night, letters one pixel a pixel, the travel lift and the flagpole redrawn)",
+   "CmbResortPieces": "1.0 (2026-12-05: Group B)",
+   "CmbCoursePieces": "1.0 (2026-12-05: Group C)"
+  }
+ },
+ "bake": {
+  "sky": {
+   "time": 14,
+   "cloud": 0.1,
+   "wind": 0.3
+  },
+  "lit": 0,
+  "outline": false,
+  "edgeStep": 0.86,
+  "sunRes": 64,
+  "skyShare": "one flat value a face (flatSky)",
+  "dashFaces": "/^(roof|bridge\\.(rail|post|stringer|curb|cap)|rail\\.(top|bottom|post))/",
+  "ppu": 32,
+  "facing": "each row’s own Dir (but see sprites[].drawnAt)",
+  "night": "_glow",
+  "importSizeCap": 4096
+ },
+ "scenes": [
+  {
+   "id": "keyscene.cmb_clubhouse",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_cmb_clubhouse.asset",
+   "sha256Lf": "2fe4ebdfd0abb6d8a283f1a1fe338f975cf89843e0138926c2345aaad9974459",
+   "placed": false,
+   "rows": 21
+  },
+  {
+   "id": "keyscene.cmb_course",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_cmb_course.asset",
+   "sha256Lf": "358ef321a9e5f722ab0eb347d99fa2bbf67b2ee151f5d3e771ce5aad0494a21d",
+   "placed": false,
+   "rows": 31
+  }
+ ],
+ "sprites": [
+  {
+   "name": "CmbCourse_BagRack",
+   "piece": "bagRack",
+   "kind": "cmbBagRack",
+   "dir": 4,
+   "file": "CmbCourse_BagRack.png",
+   "w": 78,
+   "h": 36,
+   "pivotPx": [
+    39,
+    30
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbCourse_BagRack.gameplay.json",
+   "rows": 1,
+   "spare": false,
+   "opaque": 1787
+  },
+  {
+   "name": "CmbCourse_BallWasher_d0",
+   "piece": "ballWasher",
+   "kind": "cmbBallWasher",
+   "dir": 0,
+   "file": "CmbCourse_BallWasher_d0.png",
+   "w": 19,
+   "h": 34,
+   "pivotPx": [
+    10,
+    30
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbCourse_BallWasher_d0.gameplay.json",
+   "rows": 1,
+   "spare": false,
+   "opaque": 293
+  },
+  {
+   "name": "CmbCourse_BallWasher_d2",
+   "piece": "ballWasher",
+   "kind": "cmbBallWasher",
+   "dir": 2,
+   "file": "CmbCourse_BallWasher_d2.png",
+   "w": 9,
+   "h": 40,
+   "pivotPx": [
+    4,
+    33
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbCourse_BallWasher_d2.gameplay.json",
+   "rows": 1,
+   "spare": false,
+   "opaque": 225
+  },
+  {
+   "name": "CmbCourse_BallWasher_d4",
+   "piece": "ballWasher",
+   "kind": "cmbBallWasher",
+   "dir": 4,
+   "file": "CmbCourse_BallWasher_d4.png",
+   "w": 19,
+   "h": 33,
+   "pivotPx": [
+    9,
+    30
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbCourse_BallWasher_d4.gameplay.json",
+   "rows": 1,
+   "spare": false,
+   "opaque": 291
+  },
+  {
+   "name": "CmbCourse_BallWasher_d6",
+   "piece": "ballWasher",
+   "kind": "cmbBallWasher",
+   "dir": 6,
+   "file": "CmbCourse_BallWasher_d6.png",
+   "w": 9,
+   "h": 34,
+   "pivotPx": [
+    5,
+    30
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbCourse_BallWasher_d6.gameplay.json",
+   "rows": 2,
+   "spare": false,
+   "opaque": 192
+  },
+  {
+   "name": "CmbCourse_Bench_d0",
+   "piece": "bench",
+   "kind": "cmbBench",
+   "dir": 0,
+   "file": "CmbCourse_Bench_d0.png",
+   "w": 54,
+   "h": 28,
+   "pivotPx": [
+    27,
+    23
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbCourse_Bench_d0.gameplay.json",
+   "rows": 2,
+   "spare": false,
+   "opaque": 512
+  },
+  {
+   "name": "CmbCourse_Bench_d2",
+   "piece": "bench",
+   "kind": "cmbBench",
+   "dir": 2,
+   "file": "CmbCourse_Bench_d2.png",
+   "w": 20,
+   "h": 55,
+   "pivotPx": [
+    10,
+    38
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbCourse_Bench_d2.gameplay.json",
+   "rows": 2,
+   "spare": false,
+   "opaque": 568
+  },
+  {
+   "name": "CmbCourse_Bench_d4",
+   "piece": "bench",
+   "kind": "cmbBench",
+   "dir": 4,
+   "file": "CmbCourse_Bench_d4.png",
+   "w": 54,
+   "h": 34,
+   "pivotPx": [
+    27,
+    28
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbCourse_Bench_d4.gameplay.json",
+   "rows": 1,
+   "spare": false,
+   "opaque": 908
+  },
+  {
+   "name": "CmbCourse_Bench_d6",
+   "piece": "bench",
+   "kind": "cmbBench",
+   "dir": 6,
+   "file": "CmbCourse_Bench_d6.png",
+   "w": 20,
+   "h": 55,
+   "pivotPx": [
+    10,
+    38
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbCourse_Bench_d6.gameplay.json",
+   "rows": 2,
+   "spare": false,
+   "opaque": 568
+  },
+  {
+   "name": "CmbCourse_CartShed",
+   "piece": "cartShed",
+   "kind": "cmbCartShed",
+   "dir": 6,
+   "file": "CmbCourse_CartShed.png",
+   "w": 216,
+   "h": 353,
+   "pivotPx": [
+    108,
+    229
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbCourse_CartShed.gameplay.json",
+   "rows": 1,
+   "spare": false,
+   "opaque": 69916
+  },
+  {
+   "name": "CmbCourse_Clubhouse",
+   "piece": "clubhouse",
+   "kind": "cmbClubhouse",
+   "dir": 4,
+   "file": "CmbCourse_Clubhouse.png",
+   "w": 1108,
+   "h": 478,
+   "pivotPx": [
+    561,
+    250
+   ],
+   "glow": "CmbCourse_Clubhouse_glow.png",
+   "sidecar": "gameplay/CmbCourse_Clubhouse.gameplay.json",
+   "rows": 1,
+   "spare": false,
+   "opaque": 435492
+  },
+  {
+   "name": "CmbCourse_DriveLamp",
+   "piece": "pathLamp",
+   "kind": "cmbDriveLamp",
+   "dir": 4,
+   "file": "CmbCourse_DriveLamp.png",
+   "w": 10,
+   "h": 83,
+   "pivotPx": [
+    5,
+    79
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbCourse_DriveLamp.gameplay.json",
+   "rows": 2,
+   "spare": false,
+   "opaque": 432
+  },
+  {
+   "name": "CmbCourse_Footbridge",
+   "piece": "footbridge",
+   "kind": "cmbFootbridge",
+   "dir": 2,
+   "file": "CmbCourse_Footbridge.png",
+   "w": 226,
+   "h": 79,
+   "pivotPx": [
+    113,
+    54
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbCourse_Footbridge.gameplay.json",
+   "rows": 1,
+   "spare": false,
+   "opaque": 10746
+  },
+  {
+   "name": "CmbCourse_Footbridge_cart",
+   "piece": "footbridge",
+   "kind": "cmbFootbridge",
+   "dir": 2,
+   "file": "CmbCourse_Footbridge_cart.png",
+   "w": 226,
+   "h": 100,
+   "pivotPx": [
+    113,
+    64
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbCourse_Footbridge_cart.gameplay.json",
+   "rows": 1,
+   "spare": false,
+   "opaque": 15630
+  },
+  {
+   "name": "CmbCourse_GateSign",
+   "piece": "gateSign",
+   "kind": "cmbGateSign",
+   "dir": 4,
+   "file": "CmbCourse_GateSign.png",
+   "w": 82,
+   "h": 78,
+   "pivotPx": [
+    41,
+    68
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbCourse_GateSign.gameplay.json",
+   "rows": 1,
+   "spare": false,
+   "opaque": 4232
+  },
+  {
+   "name": "CmbCourse_GolfCart_d0",
+   "piece": "golfCart",
+   "kind": "cmbGolfCart",
+   "dir": 0,
+   "file": "CmbCourse_GolfCart_d0.png",
+   "w": 40,
+   "h": 81,
+   "pivotPx": [
+    20,
+    61
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbCourse_GolfCart_d0.gameplay.json",
+   "rows": 0,
+   "spare": true,
+   "opaque": 2958
+  },
+  {
+   "name": "CmbCourse_GolfCart_d2",
+   "piece": "golfCart",
+   "kind": "cmbGolfCart",
+   "dir": 2,
+   "file": "CmbCourse_GolfCart_d2.png",
+   "w": 78,
+   "h": 70,
+   "pivotPx": [
+    40,
+    57
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbCourse_GolfCart_d2.gameplay.json",
+   "rows": 1,
+   "spare": false,
+   "opaque": 4109
+  },
+  {
+   "name": "CmbCourse_GolfCart_d4",
+   "piece": "golfCart",
+   "kind": "cmbGolfCart",
+   "dir": 4,
+   "file": "CmbCourse_GolfCart_d4.png",
+   "w": 40,
+   "h": 85,
+   "pivotPx": [
+    20,
+    65
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbCourse_GolfCart_d4.gameplay.json",
+   "rows": 3,
+   "spare": false,
+   "opaque": 3108
+  },
+  {
+   "name": "CmbCourse_GolfCart_d6",
+   "piece": "golfCart",
+   "kind": "cmbGolfCart",
+   "dir": 6,
+   "file": "CmbCourse_GolfCart_d6.png",
+   "w": 78,
+   "h": 70,
+   "pivotPx": [
+    38,
+    57
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbCourse_GolfCart_d6.gameplay.json",
+   "rows": 2,
+   "spare": false,
+   "opaque": 4108
+  },
+  {
+   "name": "CmbCourse_GreenFlag_1",
+   "piece": "greenFlag",
+   "kind": "cmbGreenFlag",
+   "dir": 4,
+   "file": "CmbCourse_GreenFlag_1.png",
+   "w": 24,
+   "h": 60,
+   "pivotPx": [
+    3,
+    58
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbCourse_GreenFlag_1.gameplay.json",
+   "rows": 1,
+   "spare": false,
+   "opaque": 331
+  },
+  {
+   "name": "CmbCourse_GreenFlag_18",
+   "piece": "greenFlag",
+   "kind": "cmbGreenFlag",
+   "dir": 4,
+   "file": "CmbCourse_GreenFlag_18.png",
+   "w": 24,
+   "h": 60,
+   "pivotPx": [
+    3,
+    58
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbCourse_GreenFlag_18.gameplay.json",
+   "rows": 1,
+   "spare": false,
+   "opaque": 331
+  },
+  {
+   "name": "CmbCourse_GreenFlag_2",
+   "piece": "greenFlag",
+   "kind": "cmbGreenFlag",
+   "dir": 4,
+   "file": "CmbCourse_GreenFlag_2.png",
+   "w": 24,
+   "h": 60,
+   "pivotPx": [
+    3,
+    58
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbCourse_GreenFlag_2.gameplay.json",
+   "rows": 1,
+   "spare": false,
+   "opaque": 331
+  },
+  {
+   "name": "CmbCourse_GreenFlag_3",
+   "piece": "greenFlag",
+   "kind": "cmbGreenFlag",
+   "dir": 4,
+   "file": "CmbCourse_GreenFlag_3.png",
+   "w": 24,
+   "h": 60,
+   "pivotPx": [
+    3,
+    58
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbCourse_GreenFlag_3.gameplay.json",
+   "rows": 1,
+   "spare": false,
+   "opaque": 331
+  },
+  {
+   "name": "CmbCourse_GreenFlag_4",
+   "piece": "greenFlag",
+   "kind": "cmbGreenFlag",
+   "dir": 4,
+   "file": "CmbCourse_GreenFlag_4.png",
+   "w": 24,
+   "h": 60,
+   "pivotPx": [
+    3,
+    58
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbCourse_GreenFlag_4.gameplay.json",
+   "rows": 1,
+   "spare": false,
+   "opaque": 331
+  },
+  {
+   "name": "CmbCourse_HoleSign_1",
+   "piece": "holeSign",
+   "kind": "cmbHoleSign",
+   "dir": 4,
+   "file": "CmbCourse_HoleSign_1.png",
+   "w": 46,
+   "h": 36,
+   "pivotPx": [
+    23,
+    35
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbCourse_HoleSign_1.gameplay.json",
+   "rows": 1,
+   "spare": false,
+   "opaque": 1002
+  },
+  {
+   "name": "CmbCourse_HoleSign_2",
+   "piece": "holeSign",
+   "kind": "cmbHoleSign",
+   "dir": 4,
+   "file": "CmbCourse_HoleSign_2.png",
+   "w": 46,
+   "h": 36,
+   "pivotPx": [
+    23,
+    35
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbCourse_HoleSign_2.gameplay.json",
+   "rows": 1,
+   "spare": false,
+   "opaque": 1002
+  },
+  {
+   "name": "CmbCourse_HoleSign_3",
+   "piece": "holeSign",
+   "kind": "cmbHoleSign",
+   "dir": 4,
+   "file": "CmbCourse_HoleSign_3.png",
+   "w": 46,
+   "h": 36,
+   "pivotPx": [
+    23,
+    35
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbCourse_HoleSign_3.gameplay.json",
+   "rows": 1,
+   "spare": false,
+   "opaque": 1002
+  },
+  {
+   "name": "CmbCourse_HoleSign_4",
+   "piece": "holeSign",
+   "kind": "cmbHoleSign",
+   "dir": 4,
+   "file": "CmbCourse_HoleSign_4.png",
+   "w": 46,
+   "h": 36,
+   "pivotPx": [
+    23,
+    35
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbCourse_HoleSign_4.gameplay.json",
+   "rows": 1,
+   "spare": false,
+   "opaque": 1002
+  },
+  {
+   "name": "CmbCourse_HoleSign_5",
+   "piece": "holeSign",
+   "kind": "cmbHoleSign",
+   "dir": 4,
+   "file": "CmbCourse_HoleSign_5.png",
+   "w": 46,
+   "h": 36,
+   "pivotPx": [
+    23,
+    35
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbCourse_HoleSign_5.gameplay.json",
+   "rows": 1,
+   "spare": false,
+   "opaque": 1002
+  },
+  {
+   "name": "CmbCourse_TeeMarkers_d2",
+   "piece": "teeMarkers",
+   "kind": "cmbTeeMarkers",
+   "dir": 2,
+   "file": "CmbCourse_TeeMarkers_d2.png",
+   "w": 8,
+   "h": 72,
+   "pivotPx": [
+    4,
+    38
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbCourse_TeeMarkers_d2.gameplay.json",
+   "rows": 3,
+   "spare": false,
+   "opaque": 96
+  },
+  {
+   "name": "CmbCourse_TeeMarkers_d4",
+   "piece": "teeMarkers",
+   "kind": "cmbTeeMarkers",
+   "dir": 4,
+   "file": "CmbCourse_TeeMarkers_d4.png",
+   "w": 106,
+   "h": 10,
+   "pivotPx": [
+    53,
+    7
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbCourse_TeeMarkers_d4.gameplay.json",
+   "rows": 2,
+   "spare": false,
+   "opaque": 124
+  }
+ ],
+ "rows": [
+  {
+   "id": "structure.cmb_clubhouse",
+   "scene": "keyscene.cmb_clubhouse",
+   "sprite": "CmbCourse_Clubhouse",
+   "at": [
+    240,
+    62
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": 53
+  },
+  {
+   "id": "prop.cmb_club_gate_sign",
+   "scene": "keyscene.cmb_clubhouse",
+   "sprite": "CmbCourse_GateSign",
+   "at": [
+    226,
+    16
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "structure.cmb_cart_shed",
+   "scene": "keyscene.cmb_clubhouse",
+   "sprite": "CmbCourse_CartShed",
+   "at": [
+    203,
+    60
+   ],
+   "z": 6,
+   "dir": 6,
+   "standsOn": "ground",
+   "sortY": 57
+  },
+  {
+   "id": "vehicle.cmb_golf_cart_1",
+   "scene": "keyscene.cmb_clubhouse",
+   "sprite": "CmbCourse_GolfCart_d6",
+   "at": [
+    211.5,
+    55.5
+   ],
+   "z": 6,
+   "dir": 6,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "vehicle.cmb_golf_cart_2",
+   "scene": "keyscene.cmb_clubhouse",
+   "sprite": "CmbCourse_GolfCart_d6",
+   "at": [
+    211.5,
+    58.5
+   ],
+   "z": 6,
+   "dir": 6,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "vehicle.cmb_golf_cart_3",
+   "scene": "keyscene.cmb_clubhouse",
+   "sprite": "CmbCourse_GolfCart_d2",
+   "at": [
+    211.5,
+    61.5
+   ],
+   "z": 6,
+   "dir": 2,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "vehicle.cmb_golf_cart_4",
+   "scene": "keyscene.cmb_clubhouse",
+   "sprite": "CmbCourse_GolfCart_d4",
+   "at": [
+    211.5,
+    64.5
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "vehicle.cmb_golf_cart_5",
+   "scene": "keyscene.cmb_clubhouse",
+   "sprite": "CmbCourse_GolfCart_d4",
+   "at": [
+    236,
+    49
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "vehicle.cmb_golf_cart_6",
+   "scene": "keyscene.cmb_clubhouse",
+   "sprite": "CmbCourse_GolfCart_d4",
+   "at": [
+    244,
+    49
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_bag_rack",
+   "scene": "keyscene.cmb_clubhouse",
+   "sprite": "CmbCourse_BagRack",
+   "at": [
+    250,
+    50.5
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_tee_markers_1",
+   "scene": "keyscene.cmb_clubhouse",
+   "sprite": "CmbCourse_TeeMarkers_d2",
+   "at": [
+    205,
+    96
+   ],
+   "z": 6,
+   "dir": 2,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_ball_washer_1",
+   "scene": "keyscene.cmb_clubhouse",
+   "sprite": "CmbCourse_BallWasher_d2",
+   "at": [
+    204.36,
+    90.54
+   ],
+   "z": 6,
+   "dir": 2,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_tee_bench_1",
+   "scene": "keyscene.cmb_clubhouse",
+   "sprite": "CmbCourse_Bench_d2",
+   "at": [
+    206.84,
+    90.25
+   ],
+   "z": 6,
+   "dir": 2,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_hole_sign_1",
+   "scene": "keyscene.cmb_clubhouse",
+   "sprite": "CmbCourse_HoleSign_1",
+   "drawnAt": 4,
+   "at": [
+    205.64,
+    101.46
+   ],
+   "z": 6,
+   "dir": 2,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_green_flag_18",
+   "scene": "keyscene.cmb_clubhouse",
+   "sprite": "CmbCourse_GreenFlag_18",
+   "at": [
+    290,
+    95
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_bunker_edge_8",
+   "scene": "keyscene.cmb_clubhouse",
+   "sprite": "CmbCourse_BunkerLip_r6",
+   "pieces": "CmbCourse_BunkerLip_r6_o0 .. _o7, each laid at the row’s point (the bowl’s centre)",
+   "radiusM": 6,
+   "layer": "ground",
+   "at": [
+    278,
+    84
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_bunker_edge_9",
+   "scene": "keyscene.cmb_clubhouse",
+   "sprite": "CmbCourse_BunkerLip_r5",
+   "pieces": "CmbCourse_BunkerLip_r5_o0 .. _o7, each laid at the row’s point (the bowl’s centre)",
+   "radiusM": 5,
+   "layer": "ground",
+   "at": [
+    300,
+    106
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_club_drive_lamp_1",
+   "scene": "keyscene.cmb_clubhouse",
+   "sprite": "CmbCourse_DriveLamp",
+   "at": [
+    236,
+    30
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_club_drive_lamp_2",
+   "scene": "keyscene.cmb_clubhouse",
+   "sprite": "CmbCourse_DriveLamp",
+   "at": [
+    236,
+    44
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_tee_markers_2",
+   "scene": "keyscene.cmb_course",
+   "sprite": "CmbCourse_TeeMarkers_d4",
+   "drawnAt": 4,
+   "at": [
+    -125,
+    118
+   ],
+   "z": 6,
+   "dir": 0,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_ball_washer_2",
+   "scene": "keyscene.cmb_course",
+   "sprite": "CmbCourse_BallWasher_d0",
+   "at": [
+    -130.48,
+    118.49
+   ],
+   "z": 6,
+   "dir": 0,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_tee_bench_2",
+   "scene": "keyscene.cmb_course",
+   "sprite": "CmbCourse_Bench_d0",
+   "at": [
+    -130.7,
+    116
+   ],
+   "z": 6,
+   "dir": 0,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_hole_sign_2",
+   "scene": "keyscene.cmb_course",
+   "sprite": "CmbCourse_HoleSign_2",
+   "drawnAt": 4,
+   "at": [
+    -119.52,
+    117.51
+   ],
+   "z": 6,
+   "dir": 0,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_green_flag_2",
+   "scene": "keyscene.cmb_course",
+   "sprite": "CmbCourse_GreenFlag_2",
+   "at": [
+    -112,
+    262
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_tee_markers_3",
+   "scene": "keyscene.cmb_course",
+   "sprite": "CmbCourse_TeeMarkers_d2",
+   "drawnAt": 2,
+   "at": [
+    -85,
+    262
+   ],
+   "z": 6,
+   "dir": 6,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_ball_washer_3",
+   "scene": "keyscene.cmb_course",
+   "sprite": "CmbCourse_BallWasher_d6",
+   "at": [
+    -84.47,
+    267.47
+   ],
+   "z": 6,
+   "dir": 6,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_tee_bench_3",
+   "scene": "keyscene.cmb_course",
+   "sprite": "CmbCourse_Bench_d6",
+   "at": [
+    -86.96,
+    267.71
+   ],
+   "z": 6,
+   "dir": 6,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_hole_sign_3",
+   "scene": "keyscene.cmb_course",
+   "sprite": "CmbCourse_HoleSign_3",
+   "drawnAt": 4,
+   "at": [
+    -85.53,
+    256.53
+   ],
+   "z": 6,
+   "dir": 6,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_green_flag_3",
+   "scene": "keyscene.cmb_course",
+   "sprite": "CmbCourse_GreenFlag_3",
+   "at": [
+    330,
+    252
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_tee_markers_4",
+   "scene": "keyscene.cmb_course",
+   "sprite": "CmbCourse_TeeMarkers_d4",
+   "at": [
+    352,
+    236
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_ball_washer_4",
+   "scene": "keyscene.cmb_course",
+   "sprite": "CmbCourse_BallWasher_d4",
+   "at": [
+    357.45,
+    235.27
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_tee_bench_4",
+   "scene": "keyscene.cmb_course",
+   "sprite": "CmbCourse_Bench_d4",
+   "at": [
+    357.78,
+    237.74
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_hole_sign_4",
+   "scene": "keyscene.cmb_course",
+   "sprite": "CmbCourse_HoleSign_4",
+   "at": [
+    346.55,
+    236.73
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_green_flag_4",
+   "scene": "keyscene.cmb_course",
+   "sprite": "CmbCourse_GreenFlag_4",
+   "at": [
+    338,
+    132
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_tee_markers_5",
+   "scene": "keyscene.cmb_course",
+   "sprite": "CmbCourse_TeeMarkers_d2",
+   "drawnAt": 2,
+   "at": [
+    362,
+    106
+   ],
+   "z": 6,
+   "dir": 6,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_ball_washer_5",
+   "scene": "keyscene.cmb_course",
+   "sprite": "CmbCourse_BallWasher_d6",
+   "at": [
+    361.62,
+    111.49
+   ],
+   "z": 6,
+   "dir": 6,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_tee_bench_5",
+   "scene": "keyscene.cmb_course",
+   "sprite": "CmbCourse_Bench_d6",
+   "at": [
+    359.13,
+    111.31
+   ],
+   "z": 6,
+   "dir": 6,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_hole_sign_5",
+   "scene": "keyscene.cmb_course",
+   "sprite": "CmbCourse_HoleSign_5",
+   "drawnAt": 4,
+   "at": [
+    362.38,
+    100.51
+   ],
+   "z": 6,
+   "dir": 6,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_green_flag_1",
+   "scene": "keyscene.cmb_course",
+   "sprite": "CmbCourse_GreenFlag_1",
+   "at": [
+    -95,
+    102
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_bunker_edge_1",
+   "scene": "keyscene.cmb_course",
+   "sprite": "CmbCourse_BunkerLip_r6",
+   "pieces": "CmbCourse_BunkerLip_r6_o0 .. _o7, each laid at the row’s point (the bowl’s centre)",
+   "radiusM": 6,
+   "layer": "ground",
+   "at": [
+    -80,
+    92
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_bunker_edge_2",
+   "scene": "keyscene.cmb_course",
+   "sprite": "CmbCourse_BunkerLip_r5",
+   "pieces": "CmbCourse_BunkerLip_r5_o0 .. _o7, each laid at the row’s point (the bowl’s centre)",
+   "radiusM": 5,
+   "layer": "ground",
+   "at": [
+    -104,
+    114
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_bunker_edge_3",
+   "scene": "keyscene.cmb_course",
+   "sprite": "CmbCourse_BunkerLip_r7",
+   "pieces": "CmbCourse_BunkerLip_r7_o0 .. _o7, each laid at the row’s point (the bowl’s centre)",
+   "radiusM": 7,
+   "layer": "ground",
+   "at": [
+    60,
+    114
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_bunker_edge_4",
+   "scene": "keyscene.cmb_course",
+   "sprite": "CmbCourse_BunkerLip_r5",
+   "pieces": "CmbCourse_BunkerLip_r5_o0 .. _o7, each laid at the row’s point (the bowl’s centre)",
+   "radiusM": 5,
+   "layer": "ground",
+   "at": [
+    -96,
+    270
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_bunker_edge_5",
+   "scene": "keyscene.cmb_course",
+   "sprite": "CmbCourse_BunkerLip_r6",
+   "pieces": "CmbCourse_BunkerLip_r6_o0 .. _o7, each laid at the row’s point (the bowl’s centre)",
+   "radiusM": 6,
+   "layer": "ground",
+   "at": [
+    318,
+    262
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_bunker_edge_6",
+   "scene": "keyscene.cmb_course",
+   "sprite": "CmbCourse_BunkerLip_r5",
+   "pieces": "CmbCourse_BunkerLip_r5_o0 .. _o7, each laid at the row’s point (the bowl’s centre)",
+   "radiusM": 5,
+   "layer": "ground",
+   "at": [
+    346,
+    248
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_bunker_edge_7",
+   "scene": "keyscene.cmb_course",
+   "sprite": "CmbCourse_BunkerLip_r5",
+   "pieces": "CmbCourse_BunkerLip_r5_o0 .. _o7, each laid at the row’s point (the bowl’s centre)",
+   "radiusM": 5,
+   "layer": "ground",
+   "at": [
+    326,
+    118
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "structure.cmb_cart_bridge",
+   "scene": "keyscene.cmb_course",
+   "sprite": "CmbCourse_Footbridge_cart",
+   "at": [
+    45.42,
+    133.49
+   ],
+   "z": 4.26,
+   "dir": 2,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "structure.cmb_fairway_footbridge",
+   "scene": "keyscene.cmb_course",
+   "sprite": "CmbCourse_Footbridge",
+   "at": [
+    44,
+    106
+   ],
+   "z": 4.07,
+   "dir": 2,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_pond_bench_1",
+   "scene": "keyscene.cmb_course",
+   "sprite": "CmbCourse_Bench_d0",
+   "at": [
+    -96,
+    228
+   ],
+   "z": 4.44,
+   "dir": 0,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_pond_bench_2",
+   "scene": "keyscene.cmb_course",
+   "sprite": "CmbCourse_Bench_d2",
+   "at": [
+    340,
+    158
+   ],
+   "z": 5.58,
+   "dir": 2,
+   "standsOn": "ground",
+   "sortY": null
+  }
+ ],
+ "onClubhouse": [
+  {
+   "id": "prop.cmb_club_name_board",
+   "scene": "keyscene.cmb_clubhouse",
+   "drawnOn": "structure.cmb_clubhouse",
+   "sprite": "CmbCourse_Clubhouse",
+   "what": "board",
+   "part": "name",
+   "words": null,
+   "waitingFor": "the club’s name"
+  },
+  {
+   "id": "prop.cmb_pro_shop_sign",
+   "scene": "keyscene.cmb_clubhouse",
+   "drawnOn": "structure.cmb_clubhouse",
+   "sprite": "CmbCourse_Clubhouse",
+   "what": "board",
+   "part": "proShop",
+   "words": "PRO SHOP",
+   "waitingFor": null
+  }
+ ],
+ "bunkerLips": [
+  {
+   "radiusM": 5,
+   "file": "CmbCourse_BunkerLip_r5.png",
+   "w": 1350,
+   "h": 126,
+   "rows": [
+    "prop.cmb_bunker_edge_9",
+    "prop.cmb_bunker_edge_2",
+    "prop.cmb_bunker_edge_4",
+    "prop.cmb_bunker_edge_6",
+    "prop.cmb_bunker_edge_7"
+   ],
+   "layer": "ground",
+   "walk": "open: a lip 0.3 m high over the painted sand, walked over",
+   "frames": [
+    {
+     "sprite": "CmbCourse_BunkerLip_r5_o0",
+     "oct": 0,
+     "rect": [
+      0,
+      0,
+      195,
+      89
+     ],
+     "pivotPx": [
+      0,
+      88
+     ],
+     "pivotUnity": [
+      0,
+      0.011236
+     ]
+    },
+    {
+     "sprite": "CmbCourse_BunkerLip_r5_o1",
+     "oct": 1,
+     "rect": [
+      197,
+      0,
+      138,
+      126
+     ],
+     "pivotPx": [
+      0,
+      125
+     ],
+     "pivotUnity": [
+      0,
+      0.007937
+     ]
+    },
+    {
+     "sprite": "CmbCourse_BunkerLip_r5_o2",
+     "oct": 2,
+     "rect": [
+      337,
+      0,
+      139,
+      126
+     ],
+     "pivotPx": [
+      138,
+      125
+     ],
+     "pivotUnity": [
+      0.992806,
+      0.007937
+     ]
+    },
+    {
+     "sprite": "CmbCourse_BunkerLip_r5_o3",
+     "oct": 3,
+     "rect": [
+      478,
+      0,
+      196,
+      89
+     ],
+     "pivotPx": [
+      195,
+      88
+     ],
+     "pivotUnity": [
+      0.994898,
+      0.011236
+     ]
+    },
+    {
+     "sprite": "CmbCourse_BunkerLip_r5_o4",
+     "oct": 4,
+     "rect": [
+      676,
+      0,
+      196,
+      88
+     ],
+     "pivotPx": [
+      195,
+      0
+     ],
+     "pivotUnity": [
+      0.994898,
+      1
+     ]
+    },
+    {
+     "sprite": "CmbCourse_BunkerLip_r5_o5",
+     "oct": 5,
+     "rect": [
+      874,
+      0,
+      139,
+      125
+     ],
+     "pivotPx": [
+      138,
+      0
+     ],
+     "pivotUnity": [
+      0.992806,
+      1
+     ]
+    },
+    {
+     "sprite": "CmbCourse_BunkerLip_r5_o6",
+     "oct": 6,
+     "rect": [
+      1015,
+      0,
+      138,
+      125
+     ],
+     "pivotPx": [
+      0,
+      0
+     ],
+     "pivotUnity": [
+      0,
+      1
+     ]
+    },
+    {
+     "sprite": "CmbCourse_BunkerLip_r5_o7",
+     "oct": 7,
+     "rect": [
+      1155,
+      0,
+      195,
+      88
+     ],
+     "pivotPx": [
+      0,
+      0
+     ],
+     "pivotUnity": [
+      0,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "radiusM": 6,
+   "file": "CmbCourse_BunkerLip_r6.png",
+   "w": 1566,
+   "h": 147,
+   "rows": [
+    "prop.cmb_bunker_edge_8",
+    "prop.cmb_bunker_edge_1",
+    "prop.cmb_bunker_edge_5"
+   ],
+   "layer": "ground",
+   "walk": "open: a lip 0.3 m high over the painted sand, walked over",
+   "frames": [
+    {
+     "sprite": "CmbCourse_BunkerLip_r6_o0",
+     "oct": 0,
+     "rect": [
+      0,
+      0,
+      227,
+      104
+     ],
+     "pivotPx": [
+      0,
+      103
+     ],
+     "pivotUnity": [
+      0,
+      0.009615
+     ]
+    },
+    {
+     "sprite": "CmbCourse_BunkerLip_r6_o1",
+     "oct": 1,
+     "rect": [
+      229,
+      0,
+      160,
+      147
+     ],
+     "pivotPx": [
+      0,
+      146
+     ],
+     "pivotUnity": [
+      0,
+      0.006803
+     ]
+    },
+    {
+     "sprite": "CmbCourse_BunkerLip_r6_o2",
+     "oct": 2,
+     "rect": [
+      391,
+      0,
+      161,
+      147
+     ],
+     "pivotPx": [
+      160,
+      146
+     ],
+     "pivotUnity": [
+      0.993789,
+      0.006803
+     ]
+    },
+    {
+     "sprite": "CmbCourse_BunkerLip_r6_o3",
+     "oct": 3,
+     "rect": [
+      554,
+      0,
+      228,
+      104
+     ],
+     "pivotPx": [
+      227,
+      103
+     ],
+     "pivotUnity": [
+      0.995614,
+      0.009615
+     ]
+    },
+    {
+     "sprite": "CmbCourse_BunkerLip_r6_o4",
+     "oct": 4,
+     "rect": [
+      784,
+      0,
+      228,
+      103
+     ],
+     "pivotPx": [
+      227,
+      0
+     ],
+     "pivotUnity": [
+      0.995614,
+      1
+     ]
+    },
+    {
+     "sprite": "CmbCourse_BunkerLip_r6_o5",
+     "oct": 5,
+     "rect": [
+      1014,
+      0,
+      161,
+      146
+     ],
+     "pivotPx": [
+      160,
+      0
+     ],
+     "pivotUnity": [
+      0.993789,
+      1
+     ]
+    },
+    {
+     "sprite": "CmbCourse_BunkerLip_r6_o6",
+     "oct": 6,
+     "rect": [
+      1177,
+      0,
+      160,
+      146
+     ],
+     "pivotPx": [
+      0,
+      0
+     ],
+     "pivotUnity": [
+      0,
+      1
+     ]
+    },
+    {
+     "sprite": "CmbCourse_BunkerLip_r6_o7",
+     "oct": 7,
+     "rect": [
+      1339,
+      0,
+      227,
+      103
+     ],
+     "pivotPx": [
+      0,
+      0
+     ],
+     "pivotUnity": [
+      0,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "radiusM": 7,
+   "file": "CmbCourse_BunkerLip_r7.png",
+   "w": 1786,
+   "h": 168,
+   "rows": [
+    "prop.cmb_bunker_edge_3"
+   ],
+   "layer": "ground",
+   "walk": "open: a lip 0.3 m high over the painted sand, walked over",
+   "frames": [
+    {
+     "sprite": "CmbCourse_BunkerLip_r7_o0",
+     "oct": 0,
+     "rect": [
+      0,
+      0,
+      259,
+      119
+     ],
+     "pivotPx": [
+      0,
+      118
+     ],
+     "pivotUnity": [
+      0,
+      0.008403
+     ]
+    },
+    {
+     "sprite": "CmbCourse_BunkerLip_r7_o1",
+     "oct": 1,
+     "rect": [
+      261,
+      0,
+      183,
+      168
+     ],
+     "pivotPx": [
+      0,
+      167
+     ],
+     "pivotUnity": [
+      0,
+      0.005952
+     ]
+    },
+    {
+     "sprite": "CmbCourse_BunkerLip_r7_o2",
+     "oct": 2,
+     "rect": [
+      446,
+      0,
+      184,
+      168
+     ],
+     "pivotPx": [
+      183,
+      167
+     ],
+     "pivotUnity": [
+      0.994565,
+      0.005952
+     ]
+    },
+    {
+     "sprite": "CmbCourse_BunkerLip_r7_o3",
+     "oct": 3,
+     "rect": [
+      632,
+      0,
+      260,
+      119
+     ],
+     "pivotPx": [
+      259,
+      118
+     ],
+     "pivotUnity": [
+      0.996154,
+      0.008403
+     ]
+    },
+    {
+     "sprite": "CmbCourse_BunkerLip_r7_o4",
+     "oct": 4,
+     "rect": [
+      894,
+      0,
+      260,
+      118
+     ],
+     "pivotPx": [
+      259,
+      0
+     ],
+     "pivotUnity": [
+      0.996154,
+      1
+     ]
+    },
+    {
+     "sprite": "CmbCourse_BunkerLip_r7_o5",
+     "oct": 5,
+     "rect": [
+      1156,
+      0,
+      184,
+      167
+     ],
+     "pivotPx": [
+      183,
+      0
+     ],
+     "pivotUnity": [
+      0.994565,
+      1
+     ]
+    },
+    {
+     "sprite": "CmbCourse_BunkerLip_r7_o6",
+     "oct": 6,
+     "rect": [
+      1342,
+      0,
+      183,
+      167
+     ],
+     "pivotPx": [
+      0,
+      0
+     ],
+     "pivotUnity": [
+      0,
+      1
+     ]
+    },
+    {
+     "sprite": "CmbCourse_BunkerLip_r7_o7",
+     "oct": 7,
+     "rect": [
+      1527,
+      0,
+      259,
+      118
+     ],
+     "pivotPx": [
+      0,
+      0
+     ],
+     "pivotUnity": [
+      0,
+      1
+     ]
+    }
+   ]
+  }
+ ],
+ "notBakedHere": [],
+ "files": {
+  "CmbCourse_BagRack.png": {
+   "w": 78,
+   "h": 36,
+   "sha256": "17f32fb62093e2209a0fa56a1d5b86a5b2a364deb7a2d49ffc64a00323301d59"
+  },
+  "CmbCourse_BallWasher_d0.png": {
+   "w": 19,
+   "h": 34,
+   "sha256": "780995d41b734025e6117fa955bcbc60ae4e1c1988bd7dc1c7467f1c78845743"
+  },
+  "CmbCourse_BallWasher_d2.png": {
+   "w": 9,
+   "h": 40,
+   "sha256": "710df394abaa299f9e46b2da66559c2f44857b70609f2fab5fd8a7e882854d92"
+  },
+  "CmbCourse_BallWasher_d4.png": {
+   "w": 19,
+   "h": 33,
+   "sha256": "0f02601be44f8c738ab7760ddfe84b09f320d043789559b5d653aa731f1701d3"
+  },
+  "CmbCourse_BallWasher_d6.png": {
+   "w": 9,
+   "h": 34,
+   "sha256": "b55de5fa7bb7a76d0b4d97cf990a517ca7c7b9d7683887d5dff8f9914f52f009"
+  },
+  "CmbCourse_Bench_d0.png": {
+   "w": 54,
+   "h": 28,
+   "sha256": "e671ea4baba3bbc82a1e04a1b5e84518abdcff52dba0b42b1c2e4b9ba7da8f27"
+  },
+  "CmbCourse_Bench_d2.png": {
+   "w": 20,
+   "h": 55,
+   "sha256": "3af07164e6ef9c43f56d7fe1e0b330f0f3e6dce874464d2221419b8ab60c405c"
+  },
+  "CmbCourse_Bench_d4.png": {
+   "w": 54,
+   "h": 34,
+   "sha256": "7289a6239b45e0676ea9f4c7c3e29a8b07dda6b6d00e394bdfc307e3cc455306"
+  },
+  "CmbCourse_Bench_d6.png": {
+   "w": 20,
+   "h": 55,
+   "sha256": "0b3c22362db04d62623bd601467c71d3c9f2b7f35202fba625be452be9eec5de"
+  },
+  "CmbCourse_CartShed.png": {
+   "w": 216,
+   "h": 353,
+   "sha256": "2d6344e34528ccc7d253c707fb917e7ad29f6d45810cc92664a44fec9537867e"
+  },
+  "CmbCourse_Clubhouse.png": {
+   "w": 1108,
+   "h": 478,
+   "sha256": "fe7eaebbc198c2cd9a1373e3eb177e5adf1368cbb22b3e8dd735f0ef5a498b2c"
+  },
+  "CmbCourse_Clubhouse_glow.png": {
+   "w": 1108,
+   "h": 478,
+   "sha256": "9e05693e1b9da5b002d614f8e2acdc4d0ccd32b0ea5c716739fdd1ab01ebb8ba"
+  },
+  "CmbCourse_DriveLamp.png": {
+   "w": 10,
+   "h": 83,
+   "sha256": "b8d8725d53071105bd47e31e2938a57cea6b26ba65bbd767c2edaa7e82b0174b"
+  },
+  "CmbCourse_Footbridge.png": {
+   "w": 226,
+   "h": 79,
+   "sha256": "28aede5dcb1995ff19b23e2504ac1dbc69cea76427552e520949ff430e803a0a"
+  },
+  "CmbCourse_Footbridge_cart.png": {
+   "w": 226,
+   "h": 100,
+   "sha256": "b37b37fa1a270645d32a41b70086b2e6ac663dce85aa0f632702660a96b10784"
+  },
+  "CmbCourse_GateSign.png": {
+   "w": 82,
+   "h": 78,
+   "sha256": "c1ca0a04ca0f8eeeeeb0d20c3e0cbab3c5939220b784c7237d9cc41a2f0da018"
+  },
+  "CmbCourse_GolfCart_d0.png": {
+   "w": 40,
+   "h": 81,
+   "sha256": "faf7e1247d99a08da03b9d505f10ea7591354800afe97908c2789ae55943fd3a"
+  },
+  "CmbCourse_GolfCart_d2.png": {
+   "w": 78,
+   "h": 70,
+   "sha256": "f21285b2677066d51e9577386fd175b16efaa7b9325844c85f26f776a957b803"
+  },
+  "CmbCourse_GolfCart_d4.png": {
+   "w": 40,
+   "h": 85,
+   "sha256": "2db230111e75b0f413fe8ed1da23d400bcbc14b460320435453f82c86ae7a6a3"
+  },
+  "CmbCourse_GolfCart_d6.png": {
+   "w": 78,
+   "h": 70,
+   "sha256": "eb5fb09dcb3f848a990802c0e9b5171cfd26d06f4124696d5303b6bbd7dd5409"
+  },
+  "CmbCourse_GreenFlag_1.png": {
+   "w": 24,
+   "h": 60,
+   "sha256": "f36aee77c299d2ee2d0ead8f51293ce3e1b628117801b57fb7a244b98a4bb9b5"
+  },
+  "CmbCourse_GreenFlag_18.png": {
+   "w": 24,
+   "h": 60,
+   "sha256": "f98b79ee31634b5df747144919101ce78827d0504e391d32fe8cf11952297401"
+  },
+  "CmbCourse_GreenFlag_2.png": {
+   "w": 24,
+   "h": 60,
+   "sha256": "f57f7a7bd8bcce9c94f1fa8c8dc7dec7aaae2ee9931cfaf39dde63121fa721e7"
+  },
+  "CmbCourse_GreenFlag_3.png": {
+   "w": 24,
+   "h": 60,
+   "sha256": "be1564b9e59b13ce435562cf80b1a2e966fc0682ca7006afdbc6158e7addb46f"
+  },
+  "CmbCourse_GreenFlag_4.png": {
+   "w": 24,
+   "h": 60,
+   "sha256": "5b8e55487035a8c2b1fe4118f3417c7f14531761d5c38c953f3665e4ecd2ed8a"
+  },
+  "CmbCourse_HoleSign_1.png": {
+   "w": 46,
+   "h": 36,
+   "sha256": "14014961220954452c2e7a89166f5ed540c7578686a73dbb57855dc92654453a"
+  },
+  "CmbCourse_HoleSign_2.png": {
+   "w": 46,
+   "h": 36,
+   "sha256": "e6e4fafd226879eb0761ba40be533cb1bdf2d6dc0fb13acbb491217eccf3d498"
+  },
+  "CmbCourse_HoleSign_3.png": {
+   "w": 46,
+   "h": 36,
+   "sha256": "755ee9a4c8fb8d222a4ff0d5dfea42d837867abd261071dea0a0587134dd7f8f"
+  },
+  "CmbCourse_HoleSign_4.png": {
+   "w": 46,
+   "h": 36,
+   "sha256": "657d1bc8d783eea99ab7c90a7fc576ad4be01eab43d5c3eb2b4fa65e28ffbcbb"
+  },
+  "CmbCourse_HoleSign_5.png": {
+   "w": 46,
+   "h": 36,
+   "sha256": "ecd42adb305897f867af1c0cf2a228de8c010b54812e7fffae8564ec17cd7df4"
+  },
+  "CmbCourse_TeeMarkers_d2.png": {
+   "w": 8,
+   "h": 72,
+   "sha256": "0f6614c8937af7ca957b08c4c966cced8df32af9bd40f7811c07afeccf40e118"
+  },
+  "CmbCourse_TeeMarkers_d4.png": {
+   "w": 106,
+   "h": 10,
+   "sha256": "eda74875b4c21deca16573cc6a771ea2b3ef2afc10e5138718ce3b575348e3a1"
+  },
+  "CmbCourse_BunkerLip_r5.png": {
+   "w": 1350,
+   "h": 126,
+   "sha256": "b7e7a4ab57ed034d13273b13494dd0e6b8b681b70eb6e6c2e4ec43bd55013335"
+  },
+  "CmbCourse_BunkerLip_r6.png": {
+   "w": 1566,
+   "h": 147,
+   "sha256": "fe614cfc9dd0e2a8838ff66cbd07b761fa2e1e42721a30eb69ea955595601c87"
+  },
+  "CmbCourse_BunkerLip_r7.png": {
+   "w": 1786,
+   "h": 168,
+   "sha256": "35ae8a93e321f885d5191eaf3115d1ecb3086eb5aa5ed4cac6a5009f7aca47e6"
+  }
+ },
+ "sidecars": {
+  "CmbCourse_BagRack.gameplay.json": "5140e58fc736b2225a80d76e9ca239cfaa398f80111f6042cb985b982b0080d3",
+  "CmbCourse_BallWasher_d0.gameplay.json": "b50203e7149bce759484448ccdcbb780339673e21329d91b9629653eaf13e9be",
+  "CmbCourse_BallWasher_d2.gameplay.json": "fecdfd9bfb97072c320c534a9c12643e89ec1a72ad23a0327a046c996e68cfc6",
+  "CmbCourse_BallWasher_d4.gameplay.json": "dcd5ee689ee08936fbf92c513efc51135feaafd34c87b456a73ece34b1b6c1e2",
+  "CmbCourse_BallWasher_d6.gameplay.json": "a98f7534721a88b9a853d50a34c2397ef83d84fa1260b4d7efb24fcd884c2f54",
+  "CmbCourse_Bench_d0.gameplay.json": "75faec14f00b189e5821e82cbe859bb068866b06a10ba79a15805ecdef8edbb1",
+  "CmbCourse_Bench_d2.gameplay.json": "9bdd51dd4da1cd0dbfb21ef1a221470759e51d4d35b30da2388a80eb6a75f562",
+  "CmbCourse_Bench_d4.gameplay.json": "fca1a8dcb6b3ac43b11d1383d9b9c16e69bee58a2e65ec22b7da8a35b7c7d054",
+  "CmbCourse_Bench_d6.gameplay.json": "b968e5a8c27d67bd28e4a77aad75e5e603734634ba9f96a6f5bc4ffb6f36f9cc",
+  "CmbCourse_CartShed.gameplay.json": "18911ec54088c1edeff5cb35fa03dca99a0d1029eb0a88b71710a571a230c830",
+  "CmbCourse_Clubhouse.gameplay.json": "609c589a3fc52027fdf0bb014f98e9779a8fac7e37fa08032a4ad8b628e0a696",
+  "CmbCourse_DriveLamp.gameplay.json": "15fbca282a8da4328a6d61b60b0aacd9ca1db4cfa937821bc05809f32a620f71",
+  "CmbCourse_Footbridge.gameplay.json": "4e66ba5daad47892005a19cd3fc9aa9ce4c09b795f8183f1aa01b0ea47eaccfc",
+  "CmbCourse_Footbridge_cart.gameplay.json": "ebc84205f4fc407f57ea4d097745f3c50fed7d9fdc31199a4cdfd0f7356d6f12",
+  "CmbCourse_GateSign.gameplay.json": "0e61c6bc27fc635586fb4300d066eb8080ff38b35366033c12f2c03438ba6207",
+  "CmbCourse_GolfCart_d0.gameplay.json": "22a51704e1c0bd73b342bfe63383c6a540553d351f2c723355fffbbbe48737a6",
+  "CmbCourse_GolfCart_d2.gameplay.json": "7d683ad9a52caa0e61db68fb7a9e081bc3275e7ef36adfe42df29714ded6a0ff",
+  "CmbCourse_GolfCart_d4.gameplay.json": "e3b562abeb86ce6973c7b289dd5e75ecb341c1c8eb1258907121d48ee718fd11",
+  "CmbCourse_GolfCart_d6.gameplay.json": "891e6269b2d8608796ef8a616e55e3a25493f7de04687a21a99f5ec2e6f97c20",
+  "CmbCourse_GreenFlag_1.gameplay.json": "a629989e7598c4a2bea7281f2c8185b87d3be48d8e47169de72612bc907d77ab",
+  "CmbCourse_GreenFlag_18.gameplay.json": "74bd4fd321f17b7b2ef01c0b30f518e6cec8303c799b934f85d0ec6e754c5150",
+  "CmbCourse_GreenFlag_2.gameplay.json": "41525ce60839347b443c8ed417c7078773317f29ba3f96fe03fd772415077015",
+  "CmbCourse_GreenFlag_3.gameplay.json": "36526f8eafe0a6f0f5149d0c0dc820ddb934ee200221303817c3271373663309",
+  "CmbCourse_GreenFlag_4.gameplay.json": "5ed72395a5f37a07bfce0f410d30ad37950cd29dd9a8e77cb05297d5ba21639b",
+  "CmbCourse_HoleSign_1.gameplay.json": "430ab3abc862ceda2bf301aa457df62e62c90a496bf5d8436f3f299c22cf2341",
+  "CmbCourse_HoleSign_2.gameplay.json": "a88e9d11aa99706aa7c746becbb97ea42d87ff2720118905718cdb43726dbf8f",
+  "CmbCourse_HoleSign_3.gameplay.json": "166d72ca345bafe3ff9b92a7411aa2983f80bb621e0d794ca184ac359519f552",
+  "CmbCourse_HoleSign_4.gameplay.json": "b817db7a7c575906826d1fde4a5d4c36be88a258c612a458eba83267a9d47fa0",
+  "CmbCourse_HoleSign_5.gameplay.json": "aa360d72b3933d02a82e9944366106df84d0a6e98f8fdeef8881f22f25f09d7d",
+  "CmbCourse_TeeMarkers_d2.gameplay.json": "8b856b67eafd34a49d131b68b6d097c3a00c3404825535d309fe683850e0e9d8",
+  "CmbCourse_TeeMarkers_d4.gameplay.json": "6197d03e2c9a8d120499b8c7e3398f9dd00a417cff511259e11a629e12ffb32a"
+ }
+}

@@ -21,7 +21,7 @@ MonoBehaviour:
   - Id: structure.cmb_clubhouse
     Kind: building
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: clubhouse
     State: 
     At: {x: 240, y: 62}
@@ -65,7 +65,7 @@ MonoBehaviour:
   - Id: prop.cmb_club_name_board
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: signBoard
     State: 
     At: {x: 240, y: 52.8}
@@ -101,7 +101,7 @@ MonoBehaviour:
   - Id: prop.cmb_pro_shop_sign
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: signBoard
     State: 
     At: {x: 230, y: 52.8}
@@ -137,7 +137,7 @@ MonoBehaviour:
   - Id: prop.cmb_club_gate_sign
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: gateSign
     State: 
     At: {x: 226, y: 16}
@@ -175,7 +175,7 @@ MonoBehaviour:
   - Id: structure.cmb_cart_shed
     Kind: building
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: cartShed
     State: 
     At: {x: 203, y: 60}
@@ -211,7 +211,7 @@ MonoBehaviour:
   - Id: vehicle.cmb_golf_cart_1
     Kind: vehicle
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: golfCart
     State: 
     At: {x: 211.5, y: 55.5}
@@ -245,7 +245,7 @@ MonoBehaviour:
   - Id: vehicle.cmb_golf_cart_2
     Kind: vehicle
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: golfCart
     State: 
     At: {x: 211.5, y: 58.5}
@@ -279,7 +279,7 @@ MonoBehaviour:
   - Id: vehicle.cmb_golf_cart_3
     Kind: vehicle
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: golfCart
     State: 
     At: {x: 211.5, y: 61.5}
@@ -313,7 +313,7 @@ MonoBehaviour:
   - Id: vehicle.cmb_golf_cart_4
     Kind: vehicle
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: golfCart
     State: 
     At: {x: 211.5, y: 64.5}
@@ -347,7 +347,7 @@ MonoBehaviour:
   - Id: vehicle.cmb_golf_cart_5
     Kind: vehicle
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: golfCart
     State: 
     At: {x: 236, y: 49}
@@ -381,7 +381,7 @@ MonoBehaviour:
   - Id: vehicle.cmb_golf_cart_6
     Kind: vehicle
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: golfCart
     State: 
     At: {x: 244, y: 49}
@@ -415,7 +415,7 @@ MonoBehaviour:
   - Id: prop.cmb_bag_rack
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: bagRack
     State: 
     At: {x: 250, y: 50.5}
@@ -449,7 +449,7 @@ MonoBehaviour:
   - Id: prop.cmb_tee_markers_1
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: teeMarkers
     State: 
     At: {x: 205, y: 96}
@@ -485,7 +485,7 @@ MonoBehaviour:
   - Id: prop.cmb_ball_washer_1
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: ballWasher
     State: 
     At: {x: 204.36, y: 90.54}
@@ -519,7 +519,7 @@ MonoBehaviour:
   - Id: prop.cmb_tee_bench_1
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: bench
     State: 
     At: {x: 206.84, y: 90.25}
@@ -553,7 +553,7 @@ MonoBehaviour:
   - Id: prop.cmb_hole_sign_1
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: holeSign
     State: 
     At: {x: 205.64, y: 101.46}
@@ -589,7 +589,7 @@ MonoBehaviour:
   - Id: prop.cmb_green_flag_18
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: greenFlag
     State: 
     At: {x: 290, y: 95}
@@ -627,7 +627,7 @@ MonoBehaviour:
   - Id: prop.cmb_bunker_edge_8
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: bunkerEdge
     State: 
     At: {x: 278, y: 84}
@@ -665,7 +665,7 @@ MonoBehaviour:
   - Id: prop.cmb_bunker_edge_9
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: bunkerEdge
     State: 
     At: {x: 300, y: 106}
@@ -703,7 +703,7 @@ MonoBehaviour:
   - Id: prop.cmb_club_drive_lamp_1
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: pathLamp
     State: 
     At: {x: 236, y: 30}
@@ -737,7 +737,7 @@ MonoBehaviour:
   - Id: prop.cmb_club_drive_lamp_2
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
     Piece: pathLamp
     State: 
     At: {x: 236, y: 44}

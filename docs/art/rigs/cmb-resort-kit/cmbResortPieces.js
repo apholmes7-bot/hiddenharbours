@@ -53,9 +53,11 @@
      eave; no shingle-by-shingle mottle. The spacing is set from how the plane meets the camera at facing 4 (32 px a metre, 40 degrees),
      so a course line is one pixel wide and the courses evenly spaced wherever the plane lies; a plane seen edge-on stays plain */
   const COURSE_PX = 6, CSE = Math.sin(40 * Math.PI / 180), CCE = Math.cos(40 * Math.PI / 180), md = (a, m) => ((a % m) + m) % m;
-  const pj = (q) => [q[0] * 32, -(q[1] * CSE + q[2] * CCE) * 32];
-  function courses(a, b, d) { const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], lu = Math.hypot(...u) || 1, uh = u.map(x => x / lu), w = [d[0] - a[0], d[1] - a[1], d[2] - a[2]], k = w[0] * uh[0] + w[1] * uh[1] + w[2] * uh[2];
-    const vv = [w[0] - k * uh[0], w[1] - k * uh[1], w[2] - k * uh[2]], lv = Math.hypot(...vv) || 1, vh = vv.map(x => x / lv), U = pj(uh), V = pj(vh), r = Math.abs(U[0] * V[1] - U[1] * V[0]) / (Math.hypot(U[0], U[1]) || 1);
+  /* a point of the piece's frame through the camera at facing dir (nmcStores frame(): the model holds (-e, -n, z), turned dir x 45 degrees);
+     at facing 4 the frame's east is the picture's right and its north runs up the picture */
+  const pj = (q, dir) => { const th = (dir == null ? 4 : dir) * Math.PI / 4, ct = Math.cos(th), st = Math.sin(th), xr = -q[0] * ct + q[1] * st, yr = -q[0] * st - q[1] * ct; return [xr * 32, -(yr * CSE + q[2] * CCE) * 32]; };
+  function courses(a, b, d, dir) { const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], lu = Math.hypot(...u) || 1, uh = u.map(x => x / lu), w = [d[0] - a[0], d[1] - a[1], d[2] - a[2]], k = w[0] * uh[0] + w[1] * uh[1] + w[2] * uh[2];
+    const vv = [w[0] - k * uh[0], w[1] - k * uh[1], w[2] - k * uh[2]], lv = Math.hypot(...vv) || 1, vh = vv.map(x => x / lv), U = pj(uh, dir), V = pj(vh, dir), r = Math.abs(U[0] * V[1] - U[1] * V[0]) / (Math.hypot(U[0], U[1]) || 1);
     if (r < 1) return null; const sp = COURSE_PX / r, t = 1 / r; return (uu, v) => md(v - sp / 2, sp) < t ? -1 : 0; }
   /* a roof quad in courses: the courses run along its eave, the lowest level edge, whichever corner the quad starts from. A slope whose
      eave runs up the picture (the cross gable's, the dormers', a gable-front roof's) stands plain, one flat tone: its courses would run
@@ -64,7 +66,7 @@
     for (let i = 0; i < 4; i++) { const p = Q[i], q = Q[(i + 1) % 4]; if (Math.abs(p[2] - q[2]) < 1e-6 && Math.hypot(q[0] - p[0], q[1] - p[1]) > 1e-6 && p[2] < zl) { zl = p[2]; k = i; } }
     const p = Q[k], q = Q[(k + 1) % 4], far = Q[(k + 2) % 4], L = Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]) || 1, ua = [(q[0] - p[0]) / L, (q[1] - p[1]) / L, (q[2] - p[2]) / L];
     const uv = Q.map(r => { const w = [r[0] - p[0], r[1] - p[1], r[2] - p[2]], u = w[0] * ua[0] + w[1] * ua[1] + w[2] * ua[2]; return [u, Math.hypot(w[0] - u * ua[0], w[1] - u * ua[1], w[2] - u * ua[2])]; });
-    const E = pj(ua), tex = Math.abs(E[1]) > Math.abs(E[0]) ? null : courses(p, q, far); return F(C, Q, mat, { tag: o.tag || 'roof', tex, uv: tex ? uv : null }); }
+    const E = pj(ua, C.dir), tex = Math.abs(E[1]) > Math.abs(E[0]) ? null : courses(p, q, far, C.dir); return F(C, Q, mat, { tag: o.tag || 'roof', tex, uv: tex ? uv : null }); }
   /* the marina kit's two gables (cmbMarinaPieces.js gableE, gableN), in courses, the ridge without its cap */
   function gableEC(C, e0, e1, n0, n1, z, p, oh, mat) { const nr = (n0 + n1) / 2, zr = z + (nr - n0) * p, zo = z - oh * p;
     roofC(C, [e0 - oh, n0 - oh, zo], [e1 + oh, n0 - oh, zo], [e1 + oh, nr, zr], [e0 - oh, nr, zr], mat);
@@ -343,14 +345,14 @@
   K.cmbPathLamp = { label: 'A resort path lamp', foot: [-0.1, 0.1, -0.1, 0.1] };
   /* the resort's gate sign: a board between two white posts under a capped rail, blank on both faces (waiting for the resort's name),
      two goosenecks over each face from the rail, a fieldstone flower bed at its foot */
-  B.cmbGateSign = function (C) { const pe = 1.1, z0 = 1.05, z1 = 1.85, zr = z1 + 0.2;
+  B.cmbGateSign = function (C) { const pe = 1.1, z0 = 1.05, z1 = 1.85, zr = z1 + 0.2, wait = (C.s.o && C.s.o.waiting) || 'the resort’s name';   // { waiting }: whose name
     for (const sg of [-1, 1]) { box(C, sg * pe - 0.08, sg * pe + 0.08, -0.08, 0.08, 0, 2.4, 'trimW', { tag: 'post' }); box(C, sg * pe - 0.11, sg * pe + 0.11, -0.11, 0.11, 2.4, 2.46, 'trimW', { tag: 'post.cap' });
       cyl(C, sg * pe, 0, 0.06, 2.46, 2.58, 6, 'trimW', { tag: 'post.finial', top: 'trimW' }); }
     box(C, -pe, pe, -0.08, 0.08, zr - 0.06, zr + 0.16, 'trimW', { tag: 'sign.rail' });
     const nB = C.out.length, lB = C.lamps.length, bq = C.boards ? C.boards.length : 0;
-    board(C, 'name', -0.95, 0.95, 0, z0, z1, { waiting: 'the resort’s name', mat: 'fence' });
+    board(C, 'name', -0.95, 0.95, 0, z0, z1, { waiting: wait, mat: 'fence' });
     const b0 = C.boards[bq], nA = C.out.length, lA = C.lamps.length;
-    board(C, 'nameBack', -0.95, 0.95, 0, z0, z1, { waiting: 'the resort’s name', mat: 'fence' }); mirrorN(C, nA, lA);
+    board(C, 'nameBack', -0.95, 0.95, 0, z0, z1, { waiting: wait, mat: 'fence' }); mirrorN(C, nA, lA);
     const b1 = C.boards[C.boards.length - 1]; b1.faceN = -b1.faceN; b1.corners = b1.corners.map(c => [c[0], -c[1], c[2]]).reverse(); b1.face = 'N'; b0.face = 'S';
     box(C, -1.25, 1.25, -0.45, 0.35, 0, 0.16, 'conc', { tag: 'bed.edge', noTop: true, s: { mat: 'conc', tex: TEX.fieldstone }, nf: { mat: 'conc', tex: TEX.fieldstone } }); flat(C, -1.2, 1.2, -0.4, 0.3, 0.15, 'soil', { tag: 'bed.soil' });
     [[-0.8, -0.2, 'pink'], [-0.35, -0.25, 'yel'], [0.35, -0.25, 'red'], [0.8, -0.2, 'pink']].forEach(([e, n, b]) => { cyl(C, e, n, 0.13, 0.15, 0.32, 6, 'leaf', { tag: 'bed.plant', top: b, topB: 1 }); });
@@ -401,5 +403,5 @@
   K.cmbBankSteps = { label: 'The marina steps', foot: [-1.5, 1.5, -12, 12] };
 
   root.CmbResortPieces = { revision: '1.0 (2026-12-05: Group B)', kinds: ['cmbLodge', 'cmbCottage', 'cmbTerraceTable', 'cmbUmbrella', 'cmbLounger', 'cmbPlanter', 'cmbCroquet', 'cmbPathLamp', 'cmbGateSign', 'cmbWalk', 'cmbWalkModule', 'cmbBankSteps'],
-    lib: { strip, cutCorners, mirrorE, mirrorN } };
+    lib: { strip, cutCorners, mirrorE, mirrorN, HEAD, southWall, sideWall, northWall, gableOutline, roofC, gableEC, gableNC, win11, lantern, chimney, ventStack, hoodVent, shrub } };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

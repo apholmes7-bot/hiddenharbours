@@ -245,6 +245,24 @@ Every building has its night picture (window glass only). The benches reuse Nine
 the marina's. The lodge's name board and both faces of the gate sign are drawn blank, waiting for the resort's name. The
 record stays unplaced.
 
+## 7c. Group C, the course: drawn (2026-12-05)
+
+The clubhouse's and the course's pictures are baked: [`docs/art/rigs/cmb-course-kit/`](../../art/rigs/cmb-course-kit/README.md).
+- **The clubhouse**, 26 × 16 m, one storey of white clapboard under a hip roof. Along its front: the pro shop under its
+  PRO SHOP board, the locker rooms, the front doors under a gabled porch that carries the name board, and the club room.
+  Its deck, 7 × 12 m, runs east over the 18th green.
+- **The cart shed**, 12 × 6 m at (203, 60), open to the cart path, as question 11 recommends.
+- **The carts** at four facings, the bag rack, and the drive lamps.
+- **On the course:** tee markers, ball washers, benches at four facings, the hole boards (HOLE n, PAR p), the flags, and
+  the two timber bridges over the brook, square to their ways.
+- **The bunkers:** a turf lip round each bowl, as question 11 recommends. One sheet for each bowl radius (5, 6 and 7 m)
+  holds eight pieces that close into the ring.
+- **The club's gate sign** reuses the resort's sign.
+
+The rough and the fairway are left to the ground paint, so there are no edge pieces. The clubhouse has its night picture,
+glass only. The name board and both faces of the gate sign are drawn blank, waiting for the club's name (question 1). The
+records stay unplaced.
+
 ## 8. Not this lane's
 
 Boats and their rigs, the door to Nine Mile Creek, the marina's purchase, charters and the resort's business, golf

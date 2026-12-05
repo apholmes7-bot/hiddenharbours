@@ -242,3 +242,13 @@ The resort's key scene now has its pictures, baked by [`docs/art/rigs/cmb-resort
 
 Every building has its night picture, glass only. The resort's name board and gate sign stay blank. The record stays
 unplaced, and no scene, save code or test gate changed.
+
+## Art Group C: the course (2026-12-05)
+
+The clubhouse's and the course's key scenes now have their pictures, baked by [`docs/art/rigs/cmb-course-kit/`](../art/rigs/cmb-course-kit/README.md):
+- the clubhouse with its pro shop, porch and deck, and the cart shed;
+- the golf carts at four facings, and the tee, green and bunker pieces;
+- the hole boards, the benches, the drive lamps, the two bridges over the brook, and the club's gate sign.
+
+The rough and the fairway stay ground paint. The clubhouse has its night picture, glass only. The club's name board and
+gate sign stay blank. The records stay unplaced, and no scene, save code or test gate changed.
