@@ -63,7 +63,7 @@ Both are scene changes made by the named text-patch steps `20-fish-plant` and `2
 | Outhouses | Toilets | washrooms plan §4 | Missing | not authored | campground, falls, north creek, weather face |
 | Wharf shower | Rinse | washrooms plan §3 | Open PR 1273 | `Prefabs/Washrooms/WharfShower.prefab` (in that PR) | (90.2,108.2) |
 
-**Houses for sale, source art (not placed).** `docs/art/rigs/nmc-wholesale-homes-kit/` also draws two more modest houses that can be sold: a centre-gable storey-and-a-half (`structure.nmc_sale_house_centre_gable`) and a hip-roof bungalow (`structure.nmc_sale_house_bungalow`). Neither has a HomeDef. The two existing listings they could replace, `home.nmc_waterfront_house` and `home.nmc_south_shore_estate`, point at the creek's modern farmhouse and an estate with a pool. Whether to re-point those listings or add new ones is the owner's call (see the kit's `IMPORT-LIST.md` section 3).
+**Houses for sale, source art (not placed).** `docs/art/rigs/nmc-wholesale-homes-kit/` also draws two more modest houses that can be sold: a centre-gable storey-and-a-half (`structure.nmc_sale_house_centre_gable`) and a hip-roof bungalow (`structure.nmc_sale_house_bungalow`). Neither has a HomeDef. The two existing listings, `home.nmc_waterfront_house` and `home.nmc_south_shore_estate`, point at the creek's modern farmhouse and an estate with a pool. The owner ruled (12-05) that the two are added listings, not replacements; their prices and residents are not decided yet (see the kit's `IMPORT-LIST.md` section 3).
 
 ## Table B: key scenes
 

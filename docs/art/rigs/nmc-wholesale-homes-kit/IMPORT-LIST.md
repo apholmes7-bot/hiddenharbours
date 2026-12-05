@@ -1,7 +1,7 @@
 # Import list: Nine Mile Creek wholesalers, houses for sale, goods
 
-The source sprites are baked and checked in under `sprites/`. Nothing here is imported yet: no scene, prefab, C# or
-Def was edited.
+The source sprites are baked and checked in under `sprites/`. This branch edits no scene, prefab, C# or Def: import
+and wiring are done locally (owner, 12-05), from the sprites and the notes below.
 
 To import, run `node docs/art/rigs/nmc-wholesale-homes-kit/bake.cjs --assets` from the repository root. It writes each
 sprite below into its Assets folder with a `.meta` file:
@@ -23,12 +23,10 @@ Every pivot is in px from the sprite's top-left. Unity's pivot is `(x / w, (h - 
 | Sprite | Size (px) | Pivot | Goes on |
 |---|---|---|---|
 | `NmcBoatGearWholesaler_exterior` | 413 x 414 | 206, 305 | the boat gear prefab's `Shell` |
-| `NmcBoatGearWholesaler_night` | 413 x 414 | 206, 305 | a `Shell/Night` child, from sunset to sunrise while the shop is open (windows lit, sign lit) |
-| `NmcBoatGearWholesaler_nightLamps` | 413 x 414 | 206, 305 | the same child once the shop is shut (sign and lamps only) |
+| `NmcBoatGearWholesaler_night` | 413 x 414 | 206, 305 | a `Shell/Night` child, from sunset to sunrise while the shop is open (warm window glass only) |
 | `NmcBoatGearWholesaler_cutaway` | 394 x 252 | 197, 148 | the prefab's `Interior` |
 | `NmcFishingGearWholesaler_exterior` | 610 x 556 | 305, 375 | the fishing gear prefab's `Shell` |
-| `NmcFishingGearWholesaler_night` | 610 x 556 | 305, 375 | `Shell/Night` while the shop is open |
-| `NmcFishingGearWholesaler_nightLamps` | 610 x 556 | 305, 375 | `Shell/Night` once the shop is shut |
+| `NmcFishingGearWholesaler_night` | 610 x 556 | 305, 375 | `Shell/Night` while the shop is open (warm window glass only) |
 | `NmcFishingGearWholesaler_cutaway` | 586 x 377 | 293, 222 | the prefab's `Interior` |
 | `NmcHouse_ShoreLaneSaltbox_exterior` | 371 x 494 | 242, 317 | the saltbox's shell (`structure.nmc_shore_lane_6`) |
 | `NmcHouse_ShoreLaneSaltbox_night` | 371 x 494 | 242, 317 | its night child, only while the house is lived in |
@@ -48,7 +46,9 @@ Each building's sidecar (`<Name>.json`) holds:
 - `sortPivotYOffsetUnits`: the south wall's foot, as the greybox sorts. The values are boat gear -2.893, fishing
   gear -4.5, saltbox -3.214, centre gable -2.25 and bungalow -2.41;
 - the door in px and world;
-- the lit-pixel count of each night overlay;
+- each night overlay's lit glass (pixels, panes, steps and the three warm colours);
+- `lamps`: every lamp, for the game to light (id, kind, local metres, px, world position for the two shells, and the
+  light the bake checked it with);
 - the lettering (text, board rectangle, ink);
 - for the houses, the rooms with their local rectangles.
 
@@ -68,7 +68,9 @@ The prefabs are `Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcBoatGearWhol
    - A SpriteRenderer with `<Name>_night`, the same position, and a sorting order above the shell's.
    - Show it from sunset to sunrise, at the shared sky's hours (`WatchFaceState.NightAt`).
    - It is drawn above the night's darkness the way a lit pane is (the `StoreFrontPiece.NightSprite` convention).
-   - Swap to `<Name>_nightLamps` while the shop is shut, if the shop keeps hours at night.
+   - It holds warm window glass only. Hide it while the shop is shut.
+   - The gooseneck lamps are drawn in the day picture as hardware, unlit. Light each one in the game at its `lamps`
+     entry in the sidecar; no lamp light or sign light is painted into any sprite.
 3. **`Interior`**
    - Set the sprite to `<Name>_cutaway`, the colour to white, the position to (0, 0, 0) and the scale to (1, 1, 1).
    - Turn off the `Zone_*` tints.
@@ -100,8 +102,8 @@ piece's `o.text`.
 | House | Structure | HomeDef today | Note |
 |---|---|---|---|
 | Saltbox | `structure.nmc_shore_lane_6` | `home.nmc_shore_lane_saltbox` (5000) | A match. The key scene's spec is drawn as written. The lane door is on the north wall (hidden at dir 4); the deck door faces the camera. |
-| Centre gable | `structure.nmc_sale_house_centre_gable` (new id, no Def yet) | none | **Owner to choose.** The other two NMC listings point at a "modern farmhouse 13 x 9.5 m" (`home.nmc_waterfront_house`, 9000) and a south-shore estate with a pool (`home.nmc_south_shore_estate`, 18000). Neither is a modest period house. Either re-point those listings to these two houses (and re-price), or add two new listings. |
-| Bungalow | `structure.nmc_sale_house_bungalow` (new id, no Def yet) | none | as above |
+| Centre gable | `structure.nmc_sale_house_centre_gable` (new id, no Def yet) | none yet: an **added** listing | Owner, 12-05: an added listing, not a replacement for the waterfront house or the south-shore estate. Its price and its residents are not decided, so they are left out. |
+| Bungalow | `structure.nmc_sale_house_bungalow` (new id, no Def yet) | none yet: an **added** listing | as above |
 
 For each house:
 1. Make a shell prefab: its `Shell` gets the exterior, a `Shell/Night` child gets the night overlay, and its
@@ -110,7 +112,7 @@ For each house:
    lean-to (3.6 x 5.2 m, west end) and deck (7.2 x 2.8 m, south), and the centre gable's ell (3.5 x 4 m, east,
    set back 3 m).
 3. Show the night overlay only while the house is lived in. A house for sale is vacant, so its windows are dark and
-   its porch lamp is off.
+   its porch lamp is off. The porch lamp is in the sidecar's `lamps`, for the game to light while the house is lived in.
 4. **Furnished or bare.**
    - `_cutaway` has the furniture baked in.
    - If the rooms are to be furnished with the project's own fixture sprites (`RoomFixturePlan`, `Fixture_*.png`),
@@ -141,10 +143,21 @@ pivot sinks a piece under the 3/4 camera). All are lit as they stand indoors.
 | `NmcShop_NetBales` | 59 x 61 | 29, 43 | ShelfGoods | 1.6 x 1.4 | fishing gear `NetBales` |
 | `NmcShop_OilskinRack` | 66 x 54 | 33, 45 | ShelfGoods | 1.7 x 0.6 | the trade floor (no block today) |
 
-**Placement caution.** At dir 4 a shelf against an east or west wall shows only its end. The shelves are drawn open to
-the camera, and their goods read only when the shelf stands against a north wall or partition, facing the door. The
-shells put `WallShelfWest` (boat gear) and `WallShelfEast` (fishing gear) on side walls. Moving those slots is a
-layout call for `world-content` or `economy-sim`, not an art call.
+**Shelves to the back walls (owner, 12-05).** At dir 4 a shelf against an east or west wall shows only its end. The
+shelves are drawn open to the camera, so their goods read only against a north wall or partition, facing the door. The
+owner ruled that the shelves may move to the back walls. Suggested slots, in shell metres (x east, y north from the
+centre):
+- **Boat gear `WallShelfWest`** (now x -5.7..-5.2, y -3.6..0.9, on the west wall): against the shop side of
+  `BackWallWest`, at x -5.95..-4.25, y 0.5..1.0. This is the stretch of back wall west of the `ElectronicsCase`
+  (x -4.2..-1.0), which already stands there facing the door.
+- **Fishing gear `WallShelfEast`** (now x 8.2..8.7, y -6.4..-1.0, on the east wall): against the trade floor side of
+  `BackWallEast`, at x 7.15..8.95 and 5.35..7.15 (two 1.8 m units), y -1.15..-0.7. That is behind the counter, so the seller
+  hands the goods over the counter. Alternatively, put them against `BackWallWest` west of the doorway (x -1.0..1.3),
+  where customers reach them.
+- The gondolas (`ShelfGondola`, `TackleGondola`) run north to south. Turn them to run east to west so their long faces
+  meet the camera.
+
+These are suggestions; the layout is placed locally.
 
 Per slot (`docs/design/shop-at-the-shelf.md`): the stocked sprite is the goods, and the `Empty` sprite is the empty
 cover. Pieces with no empty variant (pots, bales, coils, bins, rack) are bulk stock that shrinks or vanishes rather
@@ -161,7 +174,7 @@ Both are in `NmcWholesaleHomesProps.json`, with every shop piece's id, options, 
 
 ## 6. What the art cannot do on its own (for other lanes)
 
-- **Residents.** All three NMC listings have `ResidentNpcIds: []` and `ResidentMove: 0`. Who lives there and when they
+- **Residents.** Not decided (owner, 12-05), so none are set. All three NMC listings have `ResidentNpcIds: []` and `ResidentMove: 0`. Who lives there and when they
   leave is world-content and economy-sim data. The art gives the move-out cartons, and a night overlay to switch off
   once the house is vacant.
 - **Defs.** The ids above are stable (`fixture.nmc_*`, `prop.nmc_*`, `structure.nmc_*`). Only `structure.nmc_shore_lane_6` exists in data today; the wholesalers are known by their seller ids, and the other structure ids are proposed here. SetPieceDef and BuildingDef
