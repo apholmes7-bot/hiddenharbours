@@ -176,16 +176,18 @@
     end(C, mk); };
 
   // ---- sizes, feet and households (metres about the ground point, square to the grid) ---------------------------------------------
+  // era (round 7): the Cape, the storey-and-a-half, the cottage and the old buyer's house are rustic; the cove house, a 1960s
+  // bungalow with a picture window, is mid. All keep a warm incandescent door lamp.
   const KINDS = {
-    strandHouse: { label: 'The strand house', size: [12, 8, 7.5], foot: [-6, 6, -4, 4], building: true,
+    strandHouse: { label: 'The strand house', size: [12, 8, 7.5], foot: [-6, 6, -4, 4], building: true, era: 'rustic',
       residence: { windows: 8, kitchen: true, bathroom: true, rooms: 'the porch (glassed, the way in); parlour and dining room to the front; the kitchen at the back by the back door (north), its window over the sink; the bathroom off the back hall (a small window on the east side); two bedrooms in the half storey under the dormers' } },
-    coveHouse: { label: 'The cove house', size: [9, 7, 5.1], foot: [-4.5, 4.5, -3.5, 3.5], building: true,
+    coveHouse: { label: 'The cove house', size: [9, 7, 5.1], foot: [-4.5, 4.5, -3.5, 3.5], building: true, era: 'mid',
       residence: { windows: 2, kitchen: true, bathroom: true, rooms: 'the living room behind the picture window (the woodstove); the kitchen at the back by the back door; the bathroom between the two bedrooms (a small window on the east side); the deck to the front' } },
-    brookHouse: { label: 'The brook house', size: [7, 10, 7.5], foot: [-3.5, 3.5, -5, 5], building: true,
+    brookHouse: { label: 'The brook house', size: [7, 10, 7.5], foot: [-3.5, 3.5, -5, 5], building: true, era: 'rustic',
       residence: { windows: 3, kitchen: true, bathroom: true, rooms: 'the front room and the stair at the south end; the kitchen behind, its window and back door to the brook wood (west); the bathroom at the north end; two bedrooms in the half storey, one under the gable window' } },
-    marshCottage: { label: 'The marsh cottage', size: [8, 6, 6], foot: [-4, 4, -3, 3], building: true,
+    marshCottage: { label: 'The marsh cottage', size: [8, 6, 6], foot: [-4, 4, -3, 3], building: true, era: 'rustic',
       residence: { windows: 3, kitchen: true, bathroom: true, rooms: 'one room across the front over the marsh (the stove at the west end); the kitchen at the back by the door to the road; a small bathroom beside it; a bedroom in the loft under the dormer' } },
-    wharfHouse: { label: 'The wharf house', size: [7, 8, 8.5], foot: [-3.5, 3.5, -4, 4], building: true,
+    wharfHouse: { label: 'The wharf house', size: [7, 8, 8.5], foot: [-3.5, 3.5, -4, 4], building: true, era: 'rustic',
       residence: { windows: 0, kitchen: true, bathroom: true, rooms: 'the front hall and the old buyer\'s office to the front; the kitchen at the back, its window to the slip; three bedrooms and the bathroom upstairs (its window on the east side); the attic under the gable window',
         note: 'Boarded up and empty today, as the ground plan has it (lot.rpt_wharf_house): boards over every window, no window glows and its door lamp is dark. It reopens as the crew\'s bunkhouse at the package\'s stage 2: that picture is stages.bunkhouse.' },
       /* a later stage's picture, drawn under its own name beside today's (bake.cjs): the same size and pivot, for the game to swap in */
@@ -194,5 +196,5 @@
         residence: { windows: 6, note: 'The crew\'s bunkhouse, lived in: its six front windows glow by night (its night picture) and its door lamp is lit.' } } } },
   };
   for (const k in KINDS) NS.KINDS[k] = { label: KINDS[k].label, foot: KINDS[k].foot || [0, 0, 0, 0] };
-  root.RptRoad = { revision: '1.1 (Rice Point group D, 12-05: the wharf house boarded today, the bunkhouse at stage 2)', kinds: Object.keys(KINDS), KINDS };
+  root.RptRoad = { revision: '1.2 (Rice Point group D, 12-05: the wharf house boarded today, the bunkhouse at stage 2; house eras)', kinds: Object.keys(KINDS), KINDS };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
