@@ -14,6 +14,8 @@ prop.cmb_boat_cradle_2	keyscene.cmb_marina_ashore	CmbMarina_Cradle
 prop.cmb_boat_cradle_3	keyscene.cmb_marina_ashore	CmbMarina_Cradle
 prop.cmb_jack_stands_1	keyscene.cmb_marina_ashore	CmbMarina_JackStands
 prop.cmb_jack_stands_2	keyscene.cmb_marina_ashore	CmbMarina_JackStands
+prop.cmb_travel_lift	keyscene.cmb_marina_ashore	CmbMarina_TravelLift
+prop.cmb_flagpole	keyscene.cmb_marina_ashore	CmbMarina_Flagpole
 prop.cmb_fuel_sign	keyscene.cmb_marina	CmbMarina_FuelLocker
 prop.cmb_marina_name_board	keyscene.cmb_marina_ashore	CmbMarina_Office
 prop.cmb_office_sign	keyscene.cmb_marina_ashore	CmbMarina_Office

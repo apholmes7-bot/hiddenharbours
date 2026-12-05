@@ -139,10 +139,10 @@ tones, the same three-quarter view) before a row uses it; Group A does that chec
 | Floats, fingers, gangways in tide steps, pedestals, the security gate, the pump-out, waste, the bar float's venue | `docs/art/rigs/nmc-marina-kit` on the wharf rig pass 2 (`docs/art/rigs/nmc-shipyard-kit/wharfRig2.*.js`); Nine Mile Creek's baked water side in `Art/Sprites/NineMileCreek/WaterSide` |
 | Life ring posts, benches | `Art/Sprites/NineMileCreek/Landing` |
 | Picnic tables, stop sign, store pumps | `Art/Sprites/NineMileCreek/FuelStop`, `Art/Sprites/GasStation/Iso` |
-| Cradles, keel blocks, a travel lift | `Art/Sprites/Shipyard/Iso`, `Art/Sprites/NineMileCreek/Shore/NmcShore_boatCradle.png` |
+| Cradles, keel blocks, a travel lift | `Art/Sprites/Shipyard/Iso`, `Art/Sprites/NineMileCreek/Shore/NmcShore_boatCradle.png` (the travel lift has speckle: Group A draws it new) |
 | Hulls on the hard | `Art/Sprites/NineMileCreek/Yard` (hardA, hardB, hardC) |
 | Mailboxes, hedges, stone walls, picket fences, gate piers | `Art/Sprites/NineMileCreek/Shore`, `Art/Sprites/Yard` |
-| Dock cart, flagpole | `Art/Sprites/Wharf/Decor` |
+| Dock cart, flagpole | `Art/Sprites/Wharf/Decor` (the flagpole has speckle: Group A draws it new) |
 | Street lamps, a beacon | `Art/Sprites/Utility` |
 | Sandstone ledges | `docs/art/rigs/rock-px-kit` |
 | Roads and lanes | `docs/art/rigs/road-path-kit-v4` (the kit Nine Mile Creek's roads use) |
@@ -216,7 +216,15 @@ The marina's pictures are baked: [`docs/art/rigs/cmb-marina-kit/`](../../art/rig
 - **Shore side:** the office and chandlery, the washroom block, the boat shed, the fuel locker and pumps, the dock cart,
   the NO WAKE sign, the cradle and the jack stands.
 
-The big pieces follow this page's recommended answers to questions 3, 4, 5 and 7. The bar float (question 9) waits.
+The big pieces follow this page's recommended answers to questions 3, 4, 5 and 7, which the owner confirmed on 2026-12-05.
+The bar float (question 9) is wanted, with its bar and stage, in a later group.
+
+**The owner's rulings of 2026-12-05**, now in the kit:
+- The night pictures carry window glass only. Signs and lamps are lit by the game.
+- Letters are one art pixel a pixel: BOAT SHED is no longer drawn at double size.
+- The travel lift and the flagpole are drawn new, without speckle. The records' three rows for them point at the kit.
+- No picture has a scattered single pixel.
+- "DSL" on the yellow pump stands. Names stay blank, and buildings stand square to the grid.
 If the owner answers otherwise, the records change and the kit bakes again; row ids stay. Every row stays unplaced.
 The marina's name board is drawn blank, its corners in the office's sidecar.
 

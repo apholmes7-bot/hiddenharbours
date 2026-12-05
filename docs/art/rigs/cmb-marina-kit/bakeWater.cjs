@@ -15,13 +15,15 @@
    Tiles. A float, finger, quay, pier, mound or ramp tile ends in a join where it meets the next tile, so a run of them reads as one
    piece; the 8 facings turn a run any way the plan's docks go. Fixtures. A pedestal, lamp, gate, dock box, pump-out or the waste
    station is the marina kit's fixture, drawn on a carrier float and cut out of it by the rig's own per-pixel part buffer.
-   Night. A part whose pixels are a glowing material (lamp glass, bulbs, windows) also gets <file>_glow.png: those pixels only, as
-   they glow after dark, the same size and cells as its day sheet.
+   Night. A part with window glass also gets <file>_glow.png: those pixels only, as they glow after dark, the same size and cells as
+   its day sheet. Lamps, bulbs and lanterns are not painted into it (the owner's rule of 2026-12-05): the game lights each lamp, and
+   each lamp's place is in the manifest.
 
    Writes (the default outDir is Assets/_Project/Art/Sprites/Cumberland/MarinaWater; with another outDir no meta is written):
      CmbWater_<part>_<page>.png (+ _glow) . cmbMarinaWater.today.json (every part, frame, rect, pivot, sha256 and its rows)  */
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
 const META = require('./lib/meta.cjs'), host = require('../nmc-shore-kit/lib/host.cjs'), KS = require('../nmc-shore-kit/lib/keyScene.cjs');
+const DS = require('./lib/despeckle.cjs');
 const KIT = __dirname, RIGS = path.resolve(KIT, '..'), ROOT = path.resolve(RIGS, '../../..');
 const ART = 'Assets/_Project/Art/Sprites/Cumberland/MarinaWater', DATA = 'Assets/_Project/Data/KeyScenes';
 const SCENES = ['keyscene.cmb_marina', 'keyscene.cmb_marina_ashore'];
@@ -96,10 +98,10 @@ function defineGangway(ctx, step) { const K = ctx.WharfRig2Kit, drop = r3((APRON
   return { modelKey: 'harbour:' + modelKey, drop, tide: r3(TIDE_RANGE / 2 - TIDE_RANGE * step / (STEPS - 1)) }; }
 
 /* ---- the frames ----------------------------------------------------------------------------------------------------------------- */
-/* the glowing materials (MarinaGeo.EMI: lamp glass, bulbs, windows): which pixels, and their colour after dark in three flat steps of
+/* the window glass among the glowing materials (MarinaGeo.EMI: of lamp, bulb and win, only win; the game lights the lamps): which pixels, and their colour after dark in three flat steps of
    the kit's own glow colour, the step chosen by how light the pixel is by day (the rig itself draws no night glow) */
 function glowOf(ctx, fr, day) { const keys = fr.mdl.matKeys || [], EMI = ctx.MarinaGeo.EMI, N = fr.w * fr.h, out = Buffer.alloc(N * 4); let n = 0;
-  for (let i = 0; i < N; i++) { if (!fr.gb.a[i] || !day[i * 4 + 3]) continue; const k = String(keys[fr.gb.mi[i]] || '').replace(/[:@|].*$/, ''), e = EMI[k]; if (!e) continue;
+  for (let i = 0; i < N; i++) { if (!fr.gb.a[i] || !day[i * 4 + 3]) continue; const k = String(keys[fr.gb.mi[i]] || '').replace(/[:@|].*$/, ''), e = k === 'win' ? EMI[k] : null; if (!e) continue;
     const hex = e.c || (e.cyc ? e.cyc[e.ph || 0] : '#ffd185'), c = [1, 3, 5].map(j => parseInt(hex.slice(j, j + 2), 16)), L = (day[i * 4] * 0.3 + day[i * 4 + 1] * 0.59 + day[i * 4 + 2] * 0.11) / 255;
     const k3 = L < 0.42 ? 0.7 : L < 0.62 ? 0.85 : 1; out[i * 4] = Math.round(c[0] * k3); out[i * 4 + 1] = Math.round(c[1] * k3); out[i * 4 + 2] = Math.round(c[2] * k3); out[i * 4 + 3] = 255; n++; }
   return { px: out, n }; }
@@ -107,6 +109,7 @@ function frames(ctx, modelKey, keep) { const W = ctx.WharfRig2, sky = ctx.Weathe
   for (let frame = 0; frame < FACINGS; frame++) { const dir = (FACINGS - frame) % FACINGS, o = { dir, ppu: PPU, tide: 0, shelter: 0, wind: { w: 0, gust: 0, dir: 1 } }, fr = W.frame(modelKey, o);
     const day = Buffer.from(W.view(fr, 'lit', sky, { outline: false })), N = fr.w * fr.h, mask = keep ? keep(fr) : null;
     if (mask) for (let i = 0; i < N; i++) if (!mask[i]) day[i * 4 + 3] = 0;
+    DS.despeckle(day, fr.w, fr.h);   // no scattered single pixels (the owner's rule 1), after the cut so a cut edge leaves none either
     const G = glowOf(ctx, fr, day), nightPx = G.px, anyGlow = G.n;
     let x0 = fr.w, y0 = fr.h, x1 = -1, y1 = -1; for (let y = 0; y < fr.h; y++) for (let x = 0; x < fr.w; x++) if (day[(y * fr.w + x) * 4 + 3]) { if (x < x0) x0 = x; if (y < y0) y0 = y; if (x > x1) x1 = x; if (y > y1) y1 = y; }
     if (x1 < 0) throw new Error(modelKey + ' draws nothing at dir ' + dir);
@@ -126,7 +129,10 @@ function pack(name, cells, pivotZ) { let cw = 0, ch = 0; const ext = [];
   for (let start = 0, page = 0; start < cells.length; start += per, page++) { const fs8 = cells.slice(start, start + per), cols = Math.min(maxCols, fs8.length), rows = Math.ceil(fs8.length / cols), w = cols * cw, h = rows * ch;
     const day = Buffer.alloc(w * h * 4), night = Buffer.alloc(w * h * 4), file = 'CmbWater_' + name + '_' + page; let lit = 0;
     fs8.forEach((c, j) => { const e = ext[start + j], left = (j % cols) * cw, top = Math.floor(j / cols) * ch;
-      for (let y = e.y0; y <= e.y1; y++) { const i = (y * c.w + e.x0) * 4, k = ((top + y - e.y0) * w + left) * 4; c.day.copy(day, k, i, i + (e.x1 - e.x0 + 1) * 4); if (c.night) { c.night.copy(night, k, i, i + (e.x1 - e.x0 + 1) * 4); } }
+      // the cell's own pixels only: where the pivot lies outside the drawing the cell reaches past the frame's edge, and a whole-row copy
+      // there would carry pixels over from the next row
+      for (let y = Math.max(0, e.y0); y <= Math.min(c.h - 1, e.y1); y++) { const xa = Math.max(0, e.x0), xb = Math.min(c.w - 1, e.x1); if (xb < xa) continue; const i = (y * c.w + xa) * 4, k = ((top + y - e.y0) * w + left + xa - e.x0) * 4;
+        c.day.copy(day, k, i, i + (xb - xa + 1) * 4); if (c.night) c.night.copy(night, k, i, i + (xb - xa + 1) * 4); }
       if (c.night) lit += c.glowPx;
       frm.push({ frame: c.frame, dir: c.dir, file: file + '.png', sprite: file + '_f' + c.frame, rect: [left, h - top - ch, cw, ch], native: [c.w, c.h], nativePivot: [c.px, c.py], crop: [e.x0, e.y0],
         pivot: [c.px - e.x0, r3(e.pyz - e.y0)], glow: !!c.night }); });
@@ -171,7 +177,7 @@ function bake(outDir, opts) { opts = opts || {}; const real = !!opts.real, ctx =
     note: 'Cumberland marina’s water side, re-baked from the wharf rig pass 2 and the marina kit (the scripts Nine Mile Creek’s water side was baked from) at Cumberland’s sizes. Written by bakeWater.cjs; do not edit by hand.',
     sources: SCRIPTS.map(f => ({ file: f, sha256Lf: sha(lf(path.join(RIGS, f))) })).concat([{ file: 'cmb-marina-kit/bakeWater.cjs', sha256Lf: sha(lf(__filename)) }]),
     world: { tideRange: TIDE_RANGE, apronZ: APRON, bedZ: BED, freeboard: FREEBOARD, breakwaterCrest: CREST, gangway: { length: GANGWAY, width: GANG_W, steps: STEPS, order: '0 high water to 8 low water' } },
-    bake: { sky: BAKE_SKY, outline: false, glow: 'the pixels of glowing materials (MarinaGeo.EMI: lamp, bulb, win) as lit at night, the same cells', frameToDir: 'dir = (8 - frame) % 8' },
+    bake: { sky: BAKE_SKY, outline: false, glow: 'window glass only (MarinaGeo.EMI win) as lit at night, the same cells; lamps and bulbs are lit by the game, not painted', frameToDir: 'dir = (8 - frame) % 8' },
     parts, rows, notBakedHere: rowsOf().filter(r => /MarinaGeo/.test(r.kit) && !partFor(r).length).map(r => ({ id: r.id, piece: r.piece, why: 'waits for Q9 (the bar float)' })), files };
   const tf = path.join(outDir, 'cmbMarinaWater.today.json'); fs.writeFileSync(tf, JSON.stringify(today, null, 1) + '\n');
   if (real) { fs.writeFileSync(tf + '.meta', META.textMeta(META.readOr(tf + '.meta'))); fs.writeFileSync(outDir + '.meta', META.folderMeta(META.readOr(outDir + '.meta')));

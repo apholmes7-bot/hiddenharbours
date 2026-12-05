@@ -1,6 +1,6 @@
 {
  "schema": "hidden-harbours/cmb-marina-piece@1",
- "generatedBy": "cmb-marina-kit/bake.cjs, CmbMarinaPieces 1.0 (2026-12-04: Group A)",
+ "generatedBy": "cmb-marina-kit/bake.cjs, CmbMarinaPieces 1.1 (2026-12-05: Group A, the owner’s rulings: window glass only at night, letters one pixel a pixel, the travel lift and the flagpole redrawn)",
  "key": "CmbMarina_Office",
  "piece": "marinaOffice",
  "kind": "cmbOffice",

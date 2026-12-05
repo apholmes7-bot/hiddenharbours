@@ -61,19 +61,21 @@ for (const [sheet, part, w, h, sha, gsha, sprites] of wp) { const file = path.jo
 row(wOk && wp.length === Object.keys(water.files).filter(f => !/_glow\.png$/.test(f)).length, 'water-sheets', wp.length + ' sheets: the committed bytes, 8 named sprites each in a multi-sprite meta, 32 px a metre, point filtered' + (wMsg.length ? '; bad: ' + wMsg.join(', ') : ''));
 row(water.parts.every(p => p.frames.length === 8 && p.frames.every(q => q.dir === (8 - q.frame) % 8)), 'water-facings', 'every part in 8 facings, dir = (8 - frame) % 8');
 
-// 6. the look a file can show: no retired keyline on a silhouette edge, no half-transparent pixel (every picture of both bakes)
-const look = (file) => { const { w, h, rgba } = CS.readPng(file); let key = 0, soft = 0; const A = (x, y) => x >= 0 && y >= 0 && x < w && y < h && rgba[(y * w + x) * 4 + 3] > 0;
+// 6. the look a file can show: no retired keyline on a silhouette edge, no half-transparent pixel, no scattered single pixel (a dot: none of
+//    its eight neighbours has its colour; the owner's rule 1 of 2026-12-05), in every picture of both bakes
+const DSP = require('../lib/despeckle.cjs');
+const look = (file) => { const { w, h, rgba } = CS.readPng(file); let key = 0, soft = 0; const dots = DSP.dots(rgba, w, h); const A = (x, y) => x >= 0 && y >= 0 && x < w && y < h && rgba[(y * w + x) * 4 + 3] > 0;
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (y * w + x) * 4, a = rgba[i + 3]; if (a !== 0 && a !== 255) soft++; if (!a || (A(x - 1, y) && A(x + 1, y) && A(x, y - 1) && A(x, y + 1))) continue;
-    if (BK.OLD_KEYLINES.some(k => rgba[i] === k[0] && rgba[i + 1] === k[1] && rgba[i + 2] === k[2])) key++; } return { key, soft }; };
-for (const dir of [ART, WART]) { let key = 0, soft = 0, count = 0; for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.png'))) { const r = look(path.join(dir, f)); key += r.key; soft += r.soft; count++; }
-  row(key === 0 && soft === 0, 'look ' + path.basename(dir), count + ' pictures: ' + key + ' keyline-coloured edge px, ' + soft + ' half-transparent px'); }
+    if (BK.OLD_KEYLINES.some(k => rgba[i] === k[0] && rgba[i + 1] === k[1] && rgba[i + 2] === k[2])) key++; } return { key, soft, dots }; };
+for (const dir of [ART, WART]) { let key = 0, soft = 0, dots = 0, count = 0; for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.png'))) { const r = look(path.join(dir, f)); key += r.key; soft += r.soft; dots += r.dots; count++; }
+  row(key === 0 && soft === 0 && dots === 0, 'look ' + path.basename(dir), count + ' pictures: ' + key + ' keyline-coloured edge px, ' + soft + ' half-transparent px, ' + dots + ' scattered single px'); }
 
 // 7. Group A as the handoff lists it: each piece has a picture
 const shoreNames = new Set(done.map(q => q.sp.name)), parts = new Set(water.parts.map(p => p.key));
 const LIST = [['floats that tile both ways', ['float_walk', 'float_walk_end']], ['fingers', ['finger_12', 'finger_8']], ['gangway at any tide', [0, 1, 2, 3, 4, 5, 6, 7, 8].map(s => 'gangway_16_s' + s)],
   ['fuel float with pumps', ['CmbMarina_FuelPump_gas', 'CmbMarina_FuelPump_diesel', 'CmbMarina_FuelLocker']], ['pump-out', ['pump_out']], ['power and water pedestals', ['pedestal']], ['dock boxes', ['dock_box']],
   ['dock carts', ['CmbMarina_DockCart']], ['breakwater rubble', ['breakwater_8', 'breakwater_head', 'jetty_rubble_8']], ['jetty deck', ['jetty_deck_8']], ['launch ramp surface', ['ramp_run']],
-  ['cradles', ['CmbMarina_Cradle', 'CmbMarina_JackStands']], ['marina lamps', ['lamp_post', 'dock_light']], ['three marina buildings with signs', ['CmbMarina_Office', 'CmbMarina_Washrooms', 'CmbMarina_BoatShed']]];
+  ['cradles', ['CmbMarina_Cradle', 'CmbMarina_JackStands']], ['the travel lift', ['CmbMarina_TravelLift']], ['the flagpole, redrawn', ['CmbMarina_Flagpole']], ['marina lamps', ['lamp_post', 'dock_light']], ['three marina buildings with signs', ['CmbMarina_Office', 'CmbMarina_Washrooms', 'CmbMarina_BoatShed']]];
 const missing = LIST.filter(([, ks]) => !ks.every(k => shoreNames.has(k) || parts.has(k))).map(([l]) => l);
 row(!missing.length, 'group-a', LIST.length + ' items of the handoff’s Group A list each have their pictures' + (missing.length ? '; missing: ' + missing.join(', ') : ''));
 

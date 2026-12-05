@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: f8dcbc68108896940e2cbf2d3fc51746
+guid: 86bcd4be63a9dbd7cd4b9286f3a48638
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5800764189523774527
-    second: CmbMarina_FuelPump_diesel_glow
+      213: 2035280632710029253
+    second: CmbMarina_Flagpole
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -126,23 +126,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: CmbMarina_FuelPump_diesel_glow
+      name: CmbMarina_Flagpole
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 33
-        height: 53
+        width: 65
+        height: 234
       alignment: 9
-      pivot: {x: 0.575758, y: 0.132075}
+      pivot: {x: 0.215385, y: 0.038462}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6e51297ae4af88129d4415b5355f1bc6
-      internalID: 5800764189523774527
+      spriteID: 2848dfd91348fe4f4df16e4ac36b8e27
+      internalID: 2035280632710029253
       vertices: []
       indices: 
       edges: []
@@ -151,7 +151,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: af02f919475e589664d27b458514e821
+    spriteID: 42ccc4416da4ba40adaaef14a51553a7
     internalID: 0
     vertices: []
     indices: 
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      CmbMarina_FuelPump_diesel_glow: 5800764189523774527
+      CmbMarina_Flagpole: 2035280632710029253
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

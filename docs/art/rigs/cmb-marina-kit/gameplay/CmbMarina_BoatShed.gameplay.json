@@ -1,6 +1,6 @@
 {
  "schema": "hidden-harbours/cmb-marina-piece@1",
- "generatedBy": "cmb-marina-kit/bake.cjs, CmbMarinaPieces 1.0 (2026-12-04: Group A)",
+ "generatedBy": "cmb-marina-kit/bake.cjs, CmbMarinaPieces 1.1 (2026-12-05: Group A, the owner’s rulings: window glass only at night, letters one pixel a pixel, the travel lift and the flagpole redrawn)",
  "key": "CmbMarina_BoatShed",
  "piece": "boatShed",
  "kind": "cmbBoatShed",
@@ -139,42 +139,42 @@
    "lettering": "painted on the board in this sprite",
    "cornersM": [
     [
-     -2.2,
+     -1.6,
      -7.08,
-     6.05
+     6.2
     ],
     [
-     2.2,
+     1.6,
      -7.08,
-     6.05
+     6.2
     ],
     [
-     2.2,
+     1.6,
      -7.08,
-     6.75
+     6.68
     ],
     [
-     -2.2,
+     -1.6,
      -7.08,
-     6.75
+     6.68
     ]
    ],
    "cornersPx": [
     [
-     328.6,
-     395.324
+     347.8,
+     391.647
     ],
     [
-     469.4,
-     395.324
+     450.2,
+     391.647
     ],
     [
-     469.4,
-     378.164
+     450.2,
+     379.88
     ],
     [
-     328.6,
-     378.164
+     347.8,
+     379.88
     ]
    ]
   }
@@ -220,13 +220,13 @@
    },
    {
     "at": [
-     -1.232,
+     -0.896,
      -7.36,
-     7.11
+     7.04
     ],
     "px": [
-     359.576,
-     375.099
+     370.328,
+     376.815
     ],
     "colour": "#ffd9a0",
     "intensity": 0.55,
@@ -236,13 +236,13 @@
    },
    {
     "at": [
-     1.232,
+     0.896,
      -7.36,
-     7.11
+     7.04
     ],
     "px": [
-     438.424,
-     375.099
+     427.672,
+     376.815
     ],
     "colour": "#ffd9a0",
     "intensity": 0.55,

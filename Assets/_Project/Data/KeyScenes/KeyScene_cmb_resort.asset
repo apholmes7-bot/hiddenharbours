@@ -2147,7 +2147,7 @@ MonoBehaviour:
   - Id: prop.cmb_resort_flagpole
     Kind: setPiece
     Owner: CMB3
-    Kit: Wharf/Decor flagpole
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
     Piece: flagpole
     State: 
     At: {x: 190, y: -74}
@@ -2173,9 +2173,7 @@ MonoBehaviour:
     - Key: cmb.artGroup
       Value: '"B"'
     - Key: cmb.status
-      Value: '"reuse"'
-    - Key: cmb.reuse
-      Value: '"Art/Sprites/Wharf/Decor/flagpole.png (look-rule check owed)"'
+      Value: '"missing"'
     - Key: cmb.ownerScene
       Value: '"keyscene.cmb_resort"'
   Lights:

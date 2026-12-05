@@ -52,7 +52,7 @@
   },
   {
    "file": "cmb-marina-kit/bakeWater.cjs",
-   "sha256Lf": "cc15bf1ab61dcbffa8c858970b5170548b71daaf2be41675f9091cdd22f5ed8f"
+   "sha256Lf": "a38440bbd1ac98535cf74d59b18d9293525504f053b0076fdcb28800de2065df"
   }
  ],
  "world": {
@@ -75,7 +75,7 @@
    "wind": 0.3
   },
   "outline": false,
-  "glow": "the pixels of glowing materials (MarinaGeo.EMI: lamp, bulb, win) as lit at night, the same cells",
+  "glow": "window glass only (MarinaGeo.EMI win) as lit at night, the same cells; lamps and bulbs are lit by the game, not painted",
   "frameToDir": "dir = (8 - frame) % 8"
  },
  "parts": [
@@ -385,7 +385,7 @@
      "file": "CmbWater_float_walk_0.png",
      "width": 2888,
      "height": 518,
-     "sha256": "19225aef33f1560bcf3493b43f10c71d657948eec5c3934cf58821ba05e6bee1",
+     "sha256": "36824a44c6681934609f1a30a79de200c1f000e6f090a1156284617cab7759cf",
      "glow": null,
      "glowSha256": null
     }
@@ -697,7 +697,7 @@
      "file": "CmbWater_float_walk_end_0.png",
      "width": 2896,
      "height": 518,
-     "sha256": "9cfdb63e52738b78ab8264abdb19bc67247419608920d6f5c0a9fa5691430d58",
+     "sha256": "fe602f8a3fd35a9017068e0d884db1d38a7b2e79980e4af16fab46d899ee78a3",
      "glow": null,
      "glowSha256": null
     }
@@ -999,7 +999,7 @@
      "file": "CmbWater_finger_12_0.png",
      "width": 3232,
      "height": 416,
-     "sha256": "a05cf02f0ee8574d41ded3782d3d6211590b61fada161cf0dc2233bc5b343c07",
+     "sha256": "3b8b6d17ad1dcce4873fa3933f7048a588f9d720b815070920b262d69273c9a6",
      "glow": null,
      "glowSha256": null
     }
@@ -1301,7 +1301,7 @@
      "file": "CmbWater_finger_8_0.png",
      "width": 2208,
      "height": 334,
-     "sha256": "78d3811f355a800175cd92f62380df1054d0a2b96d2504e50635e0ac55e49904",
+     "sha256": "c4070293290ffc36060ee0d59099f6260f68287e719cb361b08005b0b4f7788a",
      "glow": null,
      "glowSha256": null
     }
@@ -1602,7 +1602,7 @@
      "file": "CmbWater_pier_fixed_0.png",
      "width": 4024,
      "height": 560,
-     "sha256": "2b76eab24ad18e9c7457ff626aed319e5df22bda95d5a9cd7d755a95110cd4c8",
+     "sha256": "3b1f38e588d80fa07c01c77672a7bf4919bed28c93ec64e6544badd378c72373",
      "glow": null,
      "glowSha256": null
     }
@@ -1903,7 +1903,7 @@
      "file": "CmbWater_bulkhead_8_0.png",
      "width": 2192,
      "height": 412,
-     "sha256": "448781693075e0faa9cd503b64a28d17cbcba07a7e1e8d7f65fe0af86bbe79f4",
+     "sha256": "3c93a99ee8085ccf7c6abd59c182cc0a27f18ca922087641d55ebcfd560456ae",
      "glow": null,
      "glowSha256": null
     }
@@ -2204,7 +2204,7 @@
      "file": "CmbWater_bulkhead_4_0.png",
      "width": 1472,
      "height": 354,
-     "sha256": "ff8d619a0969933be3343016fb4020197c2b93b24e1161857cbfdf31ed17660c",
+     "sha256": "b3c344da94fe8fb7d300e756dc179409349fc91529803f17c1cfee961f1ba271",
      "glow": null,
      "glowSha256": null
     }
@@ -2504,7 +2504,7 @@
      "file": "CmbWater_breakwater_8_0.png",
      "width": 3056,
      "height": 401,
-     "sha256": "ee6040bc4dfdbd329c1b80c4bff0a698d00223be971ad99e3f905a925cd7a66e",
+     "sha256": "4748458f3358dac3244d73c6ceb43f1f8327cb0ebb464e27c08e853a74e4baa0",
      "glow": null,
      "glowSha256": null
     }
@@ -2804,7 +2804,7 @@
      "file": "CmbWater_breakwater_head_0.png",
      "width": 2912,
      "height": 396,
-     "sha256": "b18c1495e20f58aaab140086241794fd69e86e4b0f5300c460b6bf5d91055ce0",
+     "sha256": "611735ddae4fc2b35b12323b10546d9d64d4613ea9d8af3c5f107dea1737e396",
      "glow": null,
      "glowSha256": null
     }
@@ -3104,7 +3104,7 @@
      "file": "CmbWater_jetty_rubble_8_0.png",
      "width": 2536,
      "height": 368,
-     "sha256": "d524b1b6b66aa6d8d55e6598a93f318472cc48398fede69c7e7d68deb60f9cd9",
+     "sha256": "0f3dd695b02fb503bd81a50ea66c421b9d951745679c2076c0707488f879cc5b",
      "glow": null,
      "glowSha256": null
     }
@@ -3407,7 +3407,7 @@
      "file": "CmbWater_jetty_deck_8_0.png",
      "width": 1880,
      "height": 207,
-     "sha256": "ff56eaf9b0b5e4a1f2c4aab1d6869907682f5ed610a964b0a2bf8ddb88fc1bca",
+     "sha256": "48235dd998a1ce515f689eccc9d817288120a6ba170c242dc6e2a1c9c4277b6e",
      "glow": null,
      "glowSha256": null
     }
@@ -3703,7 +3703,7 @@
      "file": "CmbWater_ramp_run_0.png",
      "width": 3832,
      "height": 356,
-     "sha256": "1af2470d57cff8ca36d960716e735a60e91f24d1a78032de96875d1d96cec894",
+     "sha256": "c52deab8402235d4c2a489670048c24f7539ad1ad11088a6ef00bc306402dbe4",
      "glow": null,
      "glowSha256": null
     }
@@ -3809,7 +3809,7 @@
       0,
       31.743
      ],
-     "glow": true
+     "glow": false
     },
     {
      "frame": 3,
@@ -3838,7 +3838,7 @@
       2,
       26.743
      ],
-     "glow": true
+     "glow": false
     },
     {
      "frame": 4,
@@ -3867,7 +3867,7 @@
       11,
       24.743
      ],
-     "glow": true
+     "glow": false
     },
     {
      "frame": 5,
@@ -3896,7 +3896,7 @@
       22,
       30.743
      ],
-     "glow": true
+     "glow": false
     },
     {
      "frame": 6,
@@ -3925,7 +3925,7 @@
       20,
       37.743
      ],
-     "glow": true
+     "glow": false
     },
     {
      "frame": 7,
@@ -3962,9 +3962,9 @@
      "file": "CmbWater_pedestal_0.png",
      "width": 184,
      "height": 45,
-     "sha256": "a445199e0ff6a74c0b90298f4767154d772452851f7016062ece24da41b2a188",
+     "sha256": "1aac50896c78a0e377200099cc2be5aa252c7fe5ccd89c7b102477e6408d353a",
      "glow": "CmbWater_pedestal_0_glow.png",
-     "glowSha256": "4a9b4c9e035b756c5f155bcdecebf65f38928592f79feb6bdf5d9ce7282407ca"
+     "glowSha256": "15efad87be5a13b839182369c24ccac0a4b517c7111f4e9f5795e20b7638b995"
     }
    ]
   },
@@ -4008,7 +4008,7 @@
       3,
       26.743
      ],
-     "glow": true
+     "glow": false
     },
     {
      "frame": 1,
@@ -4037,7 +4037,7 @@
       1,
       25.743
      ],
-     "glow": true
+     "glow": false
     },
     {
      "frame": 2,
@@ -4066,7 +4066,7 @@
       0,
       24.743
      ],
-     "glow": true
+     "glow": false
     },
     {
      "frame": 3,
@@ -4095,7 +4095,7 @@
       1,
       22.743
      ],
-     "glow": true
+     "glow": false
     },
     {
      "frame": 4,
@@ -4124,7 +4124,7 @@
       3,
       22.743
      ],
-     "glow": true
+     "glow": false
     },
     {
      "frame": 5,
@@ -4153,7 +4153,7 @@
       5,
       22.743
      ],
-     "glow": true
+     "glow": false
     },
     {
      "frame": 6,
@@ -4182,7 +4182,7 @@
       6,
       24.743
      ],
-     "glow": true
+     "glow": false
     },
     {
      "frame": 7,
@@ -4211,7 +4211,7 @@
       5,
       25.743
      ],
-     "glow": true
+     "glow": false
     }
    ],
    "sheets": [
@@ -4219,9 +4219,9 @@
      "file": "CmbWater_dock_light_0.png",
      "width": 56,
      "height": 28,
-     "sha256": "5254e8dbc5f2fd9ab3b53c63702fde5cb871bf5cf28ab5a1b24de22797d15a0e",
-     "glow": "CmbWater_dock_light_0_glow.png",
-     "glowSha256": "96381bf57db91a5f232a0c56257613cf856b1f834c56958796854215346cfa1c"
+     "sha256": "52f703e3cff738370fb1b6d165ea79d88afd8a64a2c53dc73de90e5d3bf6b98d",
+     "glow": null,
+     "glowSha256": null
     }
    ]
   },
@@ -4267,7 +4267,7 @@
       5,
       107.743
      ],
-     "glow": true
+     "glow": false
     },
     {
      "frame": 1,
@@ -4296,7 +4296,7 @@
       3,
       107.743
      ],
-     "glow": true
+     "glow": false
     },
     {
      "frame": 2,
@@ -4325,7 +4325,7 @@
       0,
       104.743
      ],
-     "glow": true
+     "glow": false
     },
     {
      "frame": 3,
@@ -4354,7 +4354,7 @@
       4,
       102.743
      ],
-     "glow": true
+     "glow": false
     },
     {
      "frame": 4,
@@ -4383,7 +4383,7 @@
       5,
       101.743
      ],
-     "glow": true
+     "glow": false
     },
     {
      "frame": 5,
@@ -4412,7 +4412,7 @@
       11,
       102.743
      ],
-     "glow": true
+     "glow": false
     },
     {
      "frame": 6,
@@ -4441,7 +4441,7 @@
       10,
       104.743
      ],
-     "glow": true
+     "glow": false
     },
     {
      "frame": 7,
@@ -4470,7 +4470,7 @@
       10,
       107.743
      ],
-     "glow": true
+     "glow": false
     }
    ],
    "sheets": [
@@ -4478,9 +4478,9 @@
      "file": "CmbWater_lamp_post_0.png",
      "width": 120,
      "height": 109,
-     "sha256": "bd1a001ed1e5ba70658e71516b16b1d1588d406bfa598f53eb7fad9523308553",
-     "glow": "CmbWater_lamp_post_0_glow.png",
-     "glowSha256": "697b5a4dcc31efa346f80c5e596fbf70374e3c8a53e59cc5842abc67eb9295a2"
+     "sha256": "191fafffb41b3a969327aced65f88773c5ad246a27412102018f60bad13acd02",
+     "glow": null,
+     "glowSha256": null
     }
    ]
   },
@@ -4737,7 +4737,7 @@
      "file": "CmbWater_dock_box_0.png",
      "width": 304,
      "height": 45,
-     "sha256": "3a6ef50975d88eef3b970284056973ae26dd9173ebdd22080f163fa6e6b9870b",
+     "sha256": "b94311f3d127c30c67eb644fd6e346e706edd96a5eb2cad93b35065bdeb97c8a",
      "glow": null,
      "glowSha256": null
     }
@@ -4785,7 +4785,7 @@
       52,
       93.743
      ],
-     "glow": true
+     "glow": false
     },
     {
      "frame": 1,
@@ -4814,7 +4814,7 @@
       31,
       105.743
      ],
-     "glow": true
+     "glow": false
     },
     {
      "frame": 2,
@@ -4843,7 +4843,7 @@
       0,
       93.743
      ],
-     "glow": true
+     "glow": false
     },
     {
      "frame": 3,
@@ -4872,7 +4872,7 @@
       31,
       71.743
      ],
-     "glow": true
+     "glow": false
     },
     {
      "frame": 4,
@@ -4901,7 +4901,7 @@
       52,
       52.743
      ],
-     "glow": true
+     "glow": false
     },
     {
      "frame": 5,
@@ -4930,7 +4930,7 @@
       77,
       71.743
      ],
-     "glow": true
+     "glow": false
     },
     {
      "frame": 6,
@@ -4959,7 +4959,7 @@
       60,
       93.743
      ],
-     "glow": true
+     "glow": false
     },
     {
      "frame": 7,
@@ -4988,7 +4988,7 @@
       75,
       105.743
      ],
-     "glow": true
+     "glow": false
     }
    ],
    "sheets": [
@@ -4996,9 +4996,9 @@
      "file": "CmbWater_gate_0.png",
      "width": 864,
      "height": 127,
-     "sha256": "53cb14cfc246879693139bd9e78f5b1df67ebc81b89865674ae918d15aea43c1",
-     "glow": "CmbWater_gate_0_glow.png",
-     "glowSha256": "59dd550d3cd4c3a2beeb7bb9f4426723ae62119d7f8ca96537b64b5c852914e8"
+     "sha256": "30931e29471c7a6abddef169156a1b28666cd41603cd8e3c551059f58cb7c437",
+     "glow": null,
+     "glowSha256": null
     }
    ]
   },
@@ -5255,7 +5255,7 @@
      "file": "CmbWater_pump_out_0.png",
      "width": 240,
      "height": 45,
-     "sha256": "98f88a6ccc9755c1033f148e022026b25ae2096b1a9a6dd5714cd87fc9a49221",
+     "sha256": "e8978d08f434e510260072692b64bb529d6389b0caa033a73703db8cab640e21",
      "glow": null,
      "glowSha256": null
     }
@@ -5520,7 +5520,7 @@
      "file": "CmbWater_waste_0.png",
      "width": 1248,
      "height": 133,
-     "sha256": "5cc7bfc44b9bcaf7979a6a3ae0069d17cd7a507da445b8b8de03478599828386",
+     "sha256": "4b116d998897540682996f1bd5c95206b88e9049bee03e1dfe8c18447207e853",
      "glow": null,
      "glowSha256": null
     }
@@ -5779,7 +5779,7 @@
      "file": "CmbWater_oil_tank_0.png",
      "width": 328,
      "height": 49,
-     "sha256": "4971866c4a4067c7fa369076eb67c70c677c8b55a59dfac1e4e4942988b61ec7",
+     "sha256": "55370c5958e122c9ec86cbeaa24a43514c5b23572b677907a97791da72941095",
      "glow": null,
      "glowSha256": null
     }
@@ -6045,7 +6045,7 @@
      "file": "CmbWater_gangway_16_s0_0.png",
      "width": 3731,
      "height": 760,
-     "sha256": "145a24935a41fe35a73b905126657d3a74d326a4415916655dba4d3b0b9a98a8",
+     "sha256": "a9a7cc1f12831503383c50675582a47de3a8c5b9eab3ff02072763b4890a1298",
      "glow": null,
      "glowSha256": null
     }
@@ -6311,7 +6311,7 @@
      "file": "CmbWater_gangway_16_s1_0.png",
      "width": 3724,
      "height": 786,
-     "sha256": "6b0515cae9004184e87d73f6987c40e19acb61b5f874d986c008af70d5362031",
+     "sha256": "d20c8134e0710550e5a2fb14438eb27e896c11d88c8a6513e3ae724a9cb2eafe",
      "glow": null,
      "glowSha256": null
     }
@@ -6577,7 +6577,7 @@
      "file": "CmbWater_gangway_16_s2_0.png",
      "width": 3710,
      "height": 812,
-     "sha256": "b0b45ddf5ffe0c3dcc848caa663bba9009d0ee104a310c458e001846e57a106c",
+     "sha256": "729c5b1eddd90d4308a5e9d132f2aadff56c15aa8e2ee11f13dceb2e2b43b96e",
      "glow": null,
      "glowSha256": null
     }
@@ -6843,7 +6843,7 @@
      "file": "CmbWater_gangway_16_s3_0.png",
      "width": 3696,
      "height": 836,
-     "sha256": "c214809b017a64a2d1bd9765c15cc4c5355c286a58c6491eae6a695f0918cdb0",
+     "sha256": "efcc83d0309e0f57056ef22d96c195be4b29c7622563d8c1d41a5382ba8ed567",
      "glow": null,
      "glowSha256": null
     }
@@ -7109,7 +7109,7 @@
      "file": "CmbWater_gangway_16_s4_0.png",
      "width": 3675,
      "height": 858,
-     "sha256": "1cf601bcff34a6c69b2cfbc76846e98bafe6360ef67d99e12396ca342d08c371",
+     "sha256": "4bf3b1e14de9005b0f1aa176a39d1fc15457a2a5c93f89a3a6b23e3f3e7d7290",
      "glow": null,
      "glowSha256": null
     }
@@ -7375,7 +7375,7 @@
      "file": "CmbWater_gangway_16_s5_0.png",
      "width": 3647,
      "height": 880,
-     "sha256": "3e8f01f5c53f5ec4f21921fdffe442542781d766c3ef7baf8bd8e591b4888b9b",
+     "sha256": "7fe1f98267d9d55f50f543231164739f446c881285c40e1bc15877a4027104bd",
      "glow": null,
      "glowSha256": null
     }
@@ -7641,7 +7641,7 @@
      "file": "CmbWater_gangway_16_s6_0.png",
      "width": 3619,
      "height": 902,
-     "sha256": "96c44f368c7fe7d8b257a2375663ba47ab87ba436f6e7f71df2930fc3553bc2a",
+     "sha256": "79d4171547b46a3c6d763d455a03c3bd4493b095f73fe3a6a891b6a3d3e3547c",
      "glow": null,
      "glowSha256": null
     }
@@ -7907,7 +7907,7 @@
      "file": "CmbWater_gangway_16_s7_0.png",
      "width": 4096,
      "height": 461,
-     "sha256": "8371fd9fbdbb644d3924f111c2a7f2119ad5998c82017608eedf698cd37963a2",
+     "sha256": "5773f1e4a42d0d48e1adff495191428bb44a93d43fdaff8114d24686675542f3",
      "glow": null,
      "glowSha256": null
     }
@@ -8173,7 +8173,7 @@
      "file": "CmbWater_gangway_16_s8_0.png",
      "width": 4056,
      "height": 471,
-     "sha256": "a271ebedffc368d3abf5370c94a16d021f0038bc205859d8aad21f5c53714cbf",
+     "sha256": "0a44ec775d0b75d1f269f5daaa54b2b8289ad4f4a9680dd5bb910d48ecaa863b",
      "glow": null,
      "glowSha256": null
     }
@@ -9479,167 +9479,152 @@
   "CmbWater_float_walk_0.png": {
    "w": 2888,
    "h": 518,
-   "sha256": "19225aef33f1560bcf3493b43f10c71d657948eec5c3934cf58821ba05e6bee1"
+   "sha256": "36824a44c6681934609f1a30a79de200c1f000e6f090a1156284617cab7759cf"
   },
   "CmbWater_float_walk_end_0.png": {
    "w": 2896,
    "h": 518,
-   "sha256": "9cfdb63e52738b78ab8264abdb19bc67247419608920d6f5c0a9fa5691430d58"
+   "sha256": "fe602f8a3fd35a9017068e0d884db1d38a7b2e79980e4af16fab46d899ee78a3"
   },
   "CmbWater_finger_12_0.png": {
    "w": 3232,
    "h": 416,
-   "sha256": "a05cf02f0ee8574d41ded3782d3d6211590b61fada161cf0dc2233bc5b343c07"
+   "sha256": "3b8b6d17ad1dcce4873fa3933f7048a588f9d720b815070920b262d69273c9a6"
   },
   "CmbWater_finger_8_0.png": {
    "w": 2208,
    "h": 334,
-   "sha256": "78d3811f355a800175cd92f62380df1054d0a2b96d2504e50635e0ac55e49904"
+   "sha256": "c4070293290ffc36060ee0d59099f6260f68287e719cb361b08005b0b4f7788a"
   },
   "CmbWater_pier_fixed_0.png": {
    "w": 4024,
    "h": 560,
-   "sha256": "2b76eab24ad18e9c7457ff626aed319e5df22bda95d5a9cd7d755a95110cd4c8"
+   "sha256": "3b1f38e588d80fa07c01c77672a7bf4919bed28c93ec64e6544badd378c72373"
   },
   "CmbWater_bulkhead_8_0.png": {
    "w": 2192,
    "h": 412,
-   "sha256": "448781693075e0faa9cd503b64a28d17cbcba07a7e1e8d7f65fe0af86bbe79f4"
+   "sha256": "3c93a99ee8085ccf7c6abd59c182cc0a27f18ca922087641d55ebcfd560456ae"
   },
   "CmbWater_bulkhead_4_0.png": {
    "w": 1472,
    "h": 354,
-   "sha256": "ff8d619a0969933be3343016fb4020197c2b93b24e1161857cbfdf31ed17660c"
+   "sha256": "b3c344da94fe8fb7d300e756dc179409349fc91529803f17c1cfee961f1ba271"
   },
   "CmbWater_breakwater_8_0.png": {
    "w": 3056,
    "h": 401,
-   "sha256": "ee6040bc4dfdbd329c1b80c4bff0a698d00223be971ad99e3f905a925cd7a66e"
+   "sha256": "4748458f3358dac3244d73c6ceb43f1f8327cb0ebb464e27c08e853a74e4baa0"
   },
   "CmbWater_breakwater_head_0.png": {
    "w": 2912,
    "h": 396,
-   "sha256": "b18c1495e20f58aaab140086241794fd69e86e4b0f5300c460b6bf5d91055ce0"
+   "sha256": "611735ddae4fc2b35b12323b10546d9d64d4613ea9d8af3c5f107dea1737e396"
   },
   "CmbWater_jetty_rubble_8_0.png": {
    "w": 2536,
    "h": 368,
-   "sha256": "d524b1b6b66aa6d8d55e6598a93f318472cc48398fede69c7e7d68deb60f9cd9"
+   "sha256": "0f3dd695b02fb503bd81a50ea66c421b9d951745679c2076c0707488f879cc5b"
   },
   "CmbWater_jetty_deck_8_0.png": {
    "w": 1880,
    "h": 207,
-   "sha256": "ff56eaf9b0b5e4a1f2c4aab1d6869907682f5ed610a964b0a2bf8ddb88fc1bca"
+   "sha256": "48235dd998a1ce515f689eccc9d817288120a6ba170c242dc6e2a1c9c4277b6e"
   },
   "CmbWater_ramp_run_0.png": {
    "w": 3832,
    "h": 356,
-   "sha256": "1af2470d57cff8ca36d960716e735a60e91f24d1a78032de96875d1d96cec894"
+   "sha256": "c52deab8402235d4c2a489670048c24f7539ad1ad11088a6ef00bc306402dbe4"
   },
   "CmbWater_pedestal_0.png": {
    "w": 184,
    "h": 45,
-   "sha256": "a445199e0ff6a74c0b90298f4767154d772452851f7016062ece24da41b2a188"
+   "sha256": "1aac50896c78a0e377200099cc2be5aa252c7fe5ccd89c7b102477e6408d353a"
   },
   "CmbWater_pedestal_0_glow.png": {
    "w": 184,
    "h": 45,
-   "sha256": "4a9b4c9e035b756c5f155bcdecebf65f38928592f79feb6bdf5d9ce7282407ca"
+   "sha256": "15efad87be5a13b839182369c24ccac0a4b517c7111f4e9f5795e20b7638b995"
   },
   "CmbWater_dock_light_0.png": {
    "w": 56,
    "h": 28,
-   "sha256": "5254e8dbc5f2fd9ab3b53c63702fde5cb871bf5cf28ab5a1b24de22797d15a0e"
-  },
-  "CmbWater_dock_light_0_glow.png": {
-   "w": 56,
-   "h": 28,
-   "sha256": "96381bf57db91a5f232a0c56257613cf856b1f834c56958796854215346cfa1c"
+   "sha256": "52f703e3cff738370fb1b6d165ea79d88afd8a64a2c53dc73de90e5d3bf6b98d"
   },
   "CmbWater_lamp_post_0.png": {
    "w": 120,
    "h": 109,
-   "sha256": "bd1a001ed1e5ba70658e71516b16b1d1588d406bfa598f53eb7fad9523308553"
-  },
-  "CmbWater_lamp_post_0_glow.png": {
-   "w": 120,
-   "h": 109,
-   "sha256": "697b5a4dcc31efa346f80c5e596fbf70374e3c8a53e59cc5842abc67eb9295a2"
+   "sha256": "191fafffb41b3a969327aced65f88773c5ad246a27412102018f60bad13acd02"
   },
   "CmbWater_dock_box_0.png": {
    "w": 304,
    "h": 45,
-   "sha256": "3a6ef50975d88eef3b970284056973ae26dd9173ebdd22080f163fa6e6b9870b"
+   "sha256": "b94311f3d127c30c67eb644fd6e346e706edd96a5eb2cad93b35065bdeb97c8a"
   },
   "CmbWater_gate_0.png": {
    "w": 864,
    "h": 127,
-   "sha256": "53cb14cfc246879693139bd9e78f5b1df67ebc81b89865674ae918d15aea43c1"
-  },
-  "CmbWater_gate_0_glow.png": {
-   "w": 864,
-   "h": 127,
-   "sha256": "59dd550d3cd4c3a2beeb7bb9f4426723ae62119d7f8ca96537b64b5c852914e8"
+   "sha256": "30931e29471c7a6abddef169156a1b28666cd41603cd8e3c551059f58cb7c437"
   },
   "CmbWater_pump_out_0.png": {
    "w": 240,
    "h": 45,
-   "sha256": "98f88a6ccc9755c1033f148e022026b25ae2096b1a9a6dd5714cd87fc9a49221"
+   "sha256": "e8978d08f434e510260072692b64bb529d6389b0caa033a73703db8cab640e21"
   },
   "CmbWater_waste_0.png": {
    "w": 1248,
    "h": 133,
-   "sha256": "5cc7bfc44b9bcaf7979a6a3ae0069d17cd7a507da445b8b8de03478599828386"
+   "sha256": "4b116d998897540682996f1bd5c95206b88e9049bee03e1dfe8c18447207e853"
   },
   "CmbWater_oil_tank_0.png": {
    "w": 328,
    "h": 49,
-   "sha256": "4971866c4a4067c7fa369076eb67c70c677c8b55a59dfac1e4e4942988b61ec7"
+   "sha256": "55370c5958e122c9ec86cbeaa24a43514c5b23572b677907a97791da72941095"
   },
   "CmbWater_gangway_16_s0_0.png": {
    "w": 3731,
    "h": 760,
-   "sha256": "145a24935a41fe35a73b905126657d3a74d326a4415916655dba4d3b0b9a98a8"
+   "sha256": "a9a7cc1f12831503383c50675582a47de3a8c5b9eab3ff02072763b4890a1298"
   },
   "CmbWater_gangway_16_s1_0.png": {
    "w": 3724,
    "h": 786,
-   "sha256": "6b0515cae9004184e87d73f6987c40e19acb61b5f874d986c008af70d5362031"
+   "sha256": "d20c8134e0710550e5a2fb14438eb27e896c11d88c8a6513e3ae724a9cb2eafe"
   },
   "CmbWater_gangway_16_s2_0.png": {
    "w": 3710,
    "h": 812,
-   "sha256": "b0b45ddf5ffe0c3dcc848caa663bba9009d0ee104a310c458e001846e57a106c"
+   "sha256": "729c5b1eddd90d4308a5e9d132f2aadff56c15aa8e2ee11f13dceb2e2b43b96e"
   },
   "CmbWater_gangway_16_s3_0.png": {
    "w": 3696,
    "h": 836,
-   "sha256": "c214809b017a64a2d1bd9765c15cc4c5355c286a58c6491eae6a695f0918cdb0"
+   "sha256": "efcc83d0309e0f57056ef22d96c195be4b29c7622563d8c1d41a5382ba8ed567"
   },
   "CmbWater_gangway_16_s4_0.png": {
    "w": 3675,
    "h": 858,
-   "sha256": "1cf601bcff34a6c69b2cfbc76846e98bafe6360ef67d99e12396ca342d08c371"
+   "sha256": "4bf3b1e14de9005b0f1aa176a39d1fc15457a2a5c93f89a3a6b23e3f3e7d7290"
   },
   "CmbWater_gangway_16_s5_0.png": {
    "w": 3647,
    "h": 880,
-   "sha256": "3e8f01f5c53f5ec4f21921fdffe442542781d766c3ef7baf8bd8e591b4888b9b"
+   "sha256": "7fe1f98267d9d55f50f543231164739f446c881285c40e1bc15877a4027104bd"
   },
   "CmbWater_gangway_16_s6_0.png": {
    "w": 3619,
    "h": 902,
-   "sha256": "96c44f368c7fe7d8b257a2375663ba47ab87ba436f6e7f71df2930fc3553bc2a"
+   "sha256": "79d4171547b46a3c6d763d455a03c3bd4493b095f73fe3a6a891b6a3d3e3547c"
   },
   "CmbWater_gangway_16_s7_0.png": {
    "w": 4096,
    "h": 461,
-   "sha256": "8371fd9fbdbb644d3924f111c2a7f2119ad5998c82017608eedf698cd37963a2"
+   "sha256": "5773f1e4a42d0d48e1adff495191428bb44a93d43fdaff8114d24686675542f3"
   },
   "CmbWater_gangway_16_s8_0.png": {
    "w": 4056,
    "h": 471,
-   "sha256": "a271ebedffc368d3abf5370c94a16d021f0038bc205859d8aad21f5c53714cbf"
+   "sha256": "0a44ec775d0b75d1f269f5daaa54b2b8289ad4f4a9680dd5bb910d48ecaa863b"
   }
  }
 }

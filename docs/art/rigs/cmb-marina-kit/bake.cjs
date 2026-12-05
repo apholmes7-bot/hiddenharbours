@@ -7,8 +7,8 @@
    Nine Mile Creek sheet uses (WeatherSky.at({ time: 14, cloud: 0.1, wind: 0.3 })), the silhouette stepped one tone darker in place of an
    outline, and writes:
      <outDir>/<Sprite>.png         the piece, cropped, its pivot the record's ground point
-     <outDir>/<Sprite>_glow.png    only for a piece with lit parts: the window panes, lamp bulbs and displays as they glow after dark,
-                                   and each sign under its gooseneck pair as those lamps light it; nothing else, the same size and
+     <outDir>/<Sprite>_glow.png    only for a piece with windows: the window and door glass as it glows after dark, in three flat
+                                   steps, and nothing else (no lamps, no lit signs: the game lights each lamp); the same size and
                                    pivot (drawn over the day sprite)
      <outDir>/cmbMarina.today.json the manifest: script hashes, each record's hash, every row -> its sprite, its place, its sort line,
                                    each board's corners (the boards waiting for a name), every PNG's and sidecar's sha256
@@ -19,7 +19,7 @@
    A .meta is written once (fresh GUID) and on a re-bake only its rect and pivot change. The default outDir is
    Assets/_Project/Art/Sprites/Cumberland/Marina; with another outDir no meta, sidecar or pin is written. */
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
-const H = require('../nmc-shore-kit/lib/host.cjs'), KS = require('../nmc-shore-kit/lib/keyScene.cjs'), META = require('./lib/meta.cjs'), WATER = require('./bakeWater.cjs');
+const H = require('../nmc-shore-kit/lib/host.cjs'), KS = require('../nmc-shore-kit/lib/keyScene.cjs'), META = require('./lib/meta.cjs'), WATER = require('./bakeWater.cjs'), DS = require('./lib/despeckle.cjs');
 const KIT = __dirname, RIGS = path.resolve(KIT, '..'), ROOT = path.resolve(RIGS, '../../..');
 const ART = 'Assets/_Project/Art/Sprites/Cumberland/Marina', DATA = 'Assets/_Project/Data/KeyScenes';
 const SCENES = ['keyscene.cmb_marina', 'keyscene.cmb_marina_ashore'], recordPath = (id) => DATA + '/KeyScene_' + id.replace('keyscene.', '') + '.asset';
@@ -34,6 +34,7 @@ const PIECES = {
   fuelPump: { kind: 'cmbFuelPump', name: 'FuelPump', opts: (r) => ({ fuel: /diesel/.test(r.id) ? 'diesel' : 'gas' }) }, dockCart: { kind: 'cmbDockCart', name: 'DockCart' },
   postSign: { kind: 'cmbPostSign', name: 'PostSign', opts: (r) => ({ words: String(r.options['cmb.lettering'] || 'NO WAKE') }) },
   boatCradle: { kind: 'cmbCradle', name: 'Cradle' }, jackStands: { kind: 'cmbJackStands', name: 'JackStands' },
+  travelLift: { kind: 'cmbTravelLift', name: 'TravelLift' }, flagpole: { kind: 'cmbFlagpole', name: 'Flagpole' },
 };
 /* a sign board row -> the building row it is drawn on and the board's id there */
 const BOARDS = { 'prop.cmb_fuel_sign': ['structure.cmb_fuel_locker', 'fuel'], 'prop.cmb_marina_name_board': ['structure.cmb_marina_office', 'name'], 'prop.cmb_office_sign': ['structure.cmb_marina_office', 'office'],
@@ -64,10 +65,10 @@ function plan() {
 // ---- one picture -----------------------------------------------------------------------------------------------------------------------
 function draw(ctx, sp) { const NS = ctx.NmcStores, CPL = ctx.CoastalPass.light, sky = ctx.WeatherSky.at(BAKE_SKY);
   const fr = NS.frame(sp.kind, sp.dir, sp.options), day = NS.relight(fr, sky, { lit: 0 }), night = NS.relight(fr, CPL.NIGHT_SKY, { need: 1 }), m = fr.mdl;
-  // lit after dark: the panes, bulbs and displays (the NMC rule), and a sign's board, trim and letters where a gooseneck pair hangs over it,
-  // taken from the night pass, which already lights them from those lamps in a few flat steps
-  const N = fr.W * fr.H, lit = new Uint8Array(N), goose = m.TAGS.includes('sign.goose'), SIGN = /^sign\.(board|trim|letter)$/;
-  for (let i = 0; i < N; i++) if (fr.gb.a[i] && (/^(win|glow)/.test(m.EM[fr.gb.em[i]] || '') || (goose && SIGN.test(m.TAGS[fr.gb.tg[i]] || '')))) lit[i] = 1;
+  // lit after dark: the window and door glass, and nothing else (the owner's rule of 2026-12-05). Lamps, bulbs, displays and the signs under
+  // their goosenecks are not painted into the night picture: the game lights each lamp, from the lights the sidecar lists
+  const N = fr.W * fr.H, lit = new Uint8Array(N);
+  for (let i = 0; i < N; i++) if (fr.gb.a[i] && /^win/.test(m.EM[fr.gb.em[i]] || '')) lit[i] = 1;
   paneSteps(fr, m, day, night);
   const C = assembleInfo(ctx, sp);
   return { w: fr.W, h: fr.H, px: fr.C.ox, py: fr.C.oy, a: fr.gb.a, day, night, lit, EM: m.EM, lamps: m.lamps || [], model: m, st: m.st || [], dims: m.dims || null, door: m.door || null, boards: C.boards || [] }; }
@@ -80,7 +81,8 @@ function paneSteps(fr, m, day, night) { const W = fr.W, N = W * fr.H, span = new
     if (k !== 1) for (let c = 0; c < 3; c++) night[a + c] = Math.min(255, Math.round(night[a + c] * k)); } }
 /* the builder's own published extras (its boards) are not kept on the model: build once more to read them */
 function assembleInfo(ctx, sp) { const NS = ctx.NmcStores, s = NS.resolve(sp.kind, sp.options), C = { s, out: [], lamps: [], st: [], dir: sp.dir, floor: 0, indoor: null, win: 0 }; NS.B[sp.kind](C); return C; }
-/* crop to the drawn pixels, step the silhouette, cut the night overlay (nmc-shore-kit/bake.cjs finish(), unchanged) */
+/* crop to the drawn pixels, step the silhouette, cut the night overlay (nmc-shore-kit/bake.cjs finish()), then take out every scattered
+   single pixel (lib/despeckle.cjs) */
 function finish(d) {
   const { w, h } = d, al = d.a, on = (i) => al[i] || d.lit[i]; let x0 = w, x1 = -1, y0 = h, y1 = -1; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (on(y * w + x)) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   if (x1 < 0) throw new Error('nothing drawn'); x0 = Math.max(0, x0 - 1); y0 = Math.max(0, y0 - 1); x1 = Math.min(w - 1, x1 + 1); y1 = Math.min(h - 1, y1 + 1);
@@ -89,7 +91,9 @@ function finish(d) {
     if (d.lit[i]) { night[b] = d.night[a]; night[b + 1] = d.night[a + 1]; night[b + 2] = d.night[a + 2]; night[b + 3] = 255; lit++; } if (!al[i]) continue; opaque++;
     const open = (dx, dy) => !A(x + dx, y + dy) && A(x - dx, y - dy) && A(x - 2 * dx, y - 2 * dy), k = open(1, 0) || open(-1, 0) || open(0, 1) || open(0, -1) ? EDGE_STEP : 1; if (k !== 1) stepped++;
     day[b] = Math.round(d.day[a] * k); day[b + 1] = Math.round(d.day[a + 1] * k); day[b + 2] = Math.round(d.day[a + 2] * k); day[b + 3] = 255; }
-  return { w: W, h: Hh, px: d.px - x0, py: d.py - y0, day, night: lit ? night : null, lit, opaque, stepped };
+  // no scattered single pixels (the owner's rule 1): each dot takes its neighbours' colour, in the day picture and among the lit glass
+  const specks = DS.despeckle(day, W, Hh) + (lit ? DS.despeckle(night, W, Hh) : 0);
+  return { w: W, h: Hh, px: d.px - x0, py: d.py - y0, day, night: lit ? night : null, lit, opaque, stepped, specks };
 }
 const rectPoly = (e0, e1, n0, n1) => [[r3(e0), r3(n0)], [r3(e1), r3(n0)], [r3(e1), r3(n1)], [r3(e0), r3(n1)]];
 /* plan metres in the piece's own frame -> its sprite's pixels from the top-left, at the sprite's facing */

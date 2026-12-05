@@ -26,7 +26,7 @@ namespace HiddenHarbours.Tests.RigBaking
         const string Art = "Assets/_Project/Art/Sprites/Cumberland/Marina/";
         const string WaterArt = "Assets/_Project/Art/Sprites/Cumberland/MarinaWater/";
         const string Records = "Assets/_Project/Data/KeyScenes/";
-        const int PixelsPerUnit = 32, MarinaRows = 112, AshoreRows = 30, ShoreSprites = 10, Buildings = 4, FacingsPerPart = 8;
+        const int PixelsPerUnit = 32, MarinaRows = 112, AshoreRows = 30, ShoreSprites = 12, Buildings = 4, FacingsPerPart = 8;
 
         /// <summary>The outline colours the look rules retired: the old rig keyline and the set-pieces kit's.</summary>
         static readonly Color32[] RetiredOutlines = { new Color32(0x1a, 0x1c, 0x22, 255), new Color32(0x10, 0x1d, 0x21, 255) };
@@ -217,7 +217,7 @@ namespace HiddenHarbours.Tests.RigBaking
                 Assert.That(int.Parse(c[2]), Is.InRange(1, 4096), c[0] + " width under the import cap");
                 Assert.That(int.Parse(c[3]), Is.InRange(1, 4096), c[0] + " height under the import cap");
                 string glow = WaterArt + c[0].Replace(".png", "_glow.png");
-                Assert.That(File.Exists(glow), Is.EqualTo(c[5] != "-"), c[0] + " has a night sheet when a lamp is on it");
+                Assert.That(File.Exists(glow), Is.EqualTo(c[5] != "-"), c[0] + " has a night sheet only when window glass is on it");
 
                 byte[] png = Png(path);
                 if (png == null) continue;
@@ -235,7 +235,7 @@ namespace HiddenHarbours.Tests.RigBaking
         }
 
         [Test]
-        public void NoSilhouetteEdge_CarriesARetiredOutlineColour_AndNoPixelIsHalfTransparent()
+        public void NoSilhouetteEdge_CarriesARetiredOutlineColour_NoPixelIsHalfTransparent_OrAScatteredDot()
         {
             var files = Sprites().Select(s => Art + s.Sprite + ".png").Concat(Table("water.tsv").Select(c => WaterArt + c[0])).ToList();
             int read = 0;
@@ -251,18 +251,32 @@ namespace HiddenHarbours.Tests.RigBaking
                     int w = tex.width, h = tex.height;
                     Color32[] px = tex.GetPixels32();
                     Func<int, int, bool> solid = (x, y) => x >= 0 && y >= 0 && x < w && y < h && px[y * w + x].a > 0;
-                    int outlined = 0, soft = 0;
+                    int outlined = 0, soft = 0, dots = 0;
                     for (int y = 0; y < h; y++)
                         for (int x = 0; x < w; x++)
                         {
                             Color32 c = px[y * w + x];
                             if (c.a != 0 && c.a != 255) soft++;
+                            // a dot: an opaque pixel none of whose eight neighbours has its colour (the owner's flat-tone rule)
+                            if (c.a != 0)
+                            {
+                                bool same = false;
+                                for (int dy = -1; dy <= 1 && !same; dy++)
+                                    for (int dx = -1; dx <= 1 && !same; dx++)
+                                    {
+                                        if ((dx == 0 && dy == 0) || !solid(x + dx, y + dy)) continue;
+                                        Color32 n = px[(y + dy) * w + x + dx];
+                                        same = n.r == c.r && n.g == c.g && n.b == c.b;
+                                    }
+                                if (!same) dots++;
+                            }
                             if (c.a == 0 || (solid(x - 1, y) && solid(x + 1, y) && solid(x, y - 1) && solid(x, y + 1))) continue;
                             foreach (Color32 k in RetiredOutlines)
                                 if (c.r == k.r && c.g == k.g && c.b == k.b) outlined++;
                         }
                     Assert.That(outlined, Is.Zero, path + " has outline-coloured pixels on its silhouette edge");
                     Assert.That(soft, Is.Zero, path + " has half-transparent pixels");
+                    Assert.That(dots, Is.Zero, path + " has scattered single pixels");
                 }
                 finally { UnityEngine.Object.DestroyImmediate(tex); }
             }

@@ -306,9 +306,9 @@ for k, x in enumerate((266, 272, 278)):
 for k, y in enumerate((-109, -118)):
     a.row('prop.cmb_jack_stands_%d' % (k + 1), 'setPiece', 'jackStands', KIT['A'], (282.5, y), 'A', 'missing', z=APRON_Z, dir_=4,
           name='a set of four jack stands and keel blocks', size=[2.2, 5, 1.2])
-a.row('prop.cmb_travel_lift', 'setPiece', 'travelLift', 'Shipyard/Iso travelLift (docs/art/rigs/shipyard-iso-kit)', (273, -121), 'A',
-      'reuse', z=APRON_Z, dir_=4, variants=('travel_lift',), name='a travel lift over a lift well cut in the bulkhead',
-      size=[7, 9, 9], reuse='Art/Sprites/Shipyard/Iso/travelLift.png (look-rule check owed)', question='Q7')
+a.row('prop.cmb_travel_lift', 'setPiece', 'travelLift', KIT['A'], (273, -121), 'A',
+      'missing', z=APRON_Z, dir_=4, variants=('travel_lift',), name='a travel lift over a lift well cut in the bulkhead',
+      size=[7, 9, 9], question='Q7')   # drawn new (the owner, 2026-12-05): the yard's old picture was speckled
 for k in range(3):
     a.row('boat.cmb_hauled_%d' % (k + 1), 'boat', 'hullOnStands', 'NineMileCreek Yard hulls on the hard (Art/Sprites/NineMileCreek/Yard hardA/B/C)',
           (266 + 6 * k, -114), 'other', 'reuse', z=APRON_Z + 1.6, dir_=4, owner='boats lane', name='a hull hauled out on its cradle',
@@ -327,8 +327,8 @@ for k, x in enumerate((240, 256)):
 for k, x in enumerate((195, 213)):
     a.row('prop.cmb_bench_%d' % (k + 1), 'setPiece', 'bench', KIT['A'], (x, -124.2), 'A', 'reuse', z=APRON_Z, dir_=4,
           name='a bench facing the basin', reuse='Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_bench.png')
-a.row('prop.cmb_flagpole', 'setPiece', 'flagpole', 'Wharf/Decor flagpole', (204, -118), 'A', 'reuse', z=APRON_Z, dir_=4,
-      name='a flagpole by the office', reuse='Art/Sprites/Wharf/Decor/flagpole.png (look-rule check owed)')
+a.row('prop.cmb_flagpole', 'setPiece', 'flagpole', KIT['A'], (204, -118), 'A', 'missing', z=APRON_Z, dir_=4,
+      name='a flagpole by the office')   # drawn new (the owner, 2026-12-05): the wharf's old picture was speckled
 a.row('prop.cmb_bin_screen', 'setPiece', 'binScreen', KIT['marinaRig'], (204.5, -106), 'A', 'reuse', z=APRON_Z, dir_=4,
       name='the bin screen: general, recycling, a bottle bank', reuse='MarinaGeo waste station (marinaRig.js)')
 a.row('prop.cmb_waste_oil_tank', 'setPiece', 'oilTank', KIT['marinaRig'], (285, -107.5), 'A', 'reuse', z=APRON_Z, dir_=4,
@@ -387,8 +387,8 @@ r.row('prop.cmb_resort_gate_sign', 'setPiece', 'gateSign', KIT['B'], (238.5, 1.5
       name='the resort’s sign at its gate on the road, on two posts with two lamps', size=[2.4, 0.4, 2.4],
       waiting='the resort’s name (none given)', question='Q1')
 r.light('prop.cmb_resort_gate_sign', (0, 0.3, 2.4), 3.0, intensity=0.6, preset='gooseneck')
-r.row('prop.cmb_resort_flagpole', 'setPiece', 'flagpole', 'Wharf/Decor flagpole', (190, -74), 'B', 'reuse', z=6, dir_=4,
-      name='a flagpole on the front lawn', reuse='Art/Sprites/Wharf/Decor/flagpole.png (look-rule check owed)')
+r.row('prop.cmb_resort_flagpole', 'setPiece', 'flagpole', KIT['A'], (190, -74), 'B', 'missing', z=6, dir_=4,
+      name='a flagpole on the front lawn')   # the marina's flagpole picture (cmb-marina-kit), drawn new at the owner's word of 2026-12-05
 
 # ---- 4. the clubhouse ---------------------------------------------------------------------------------------------------------
 c = scene('clubhouse', 'The clubhouse, the 18th green and the 1st tee',

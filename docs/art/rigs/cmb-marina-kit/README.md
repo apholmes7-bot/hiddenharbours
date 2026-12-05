@@ -13,7 +13,7 @@ plaza-stores rasteriser for the pieces no kit draws.
 |---|---|
 | `bakeWater.cjs` | The water side. It defines each module on the wharf rig and marina kit at Cumberland's heights: the floats and fingers, the fixed pier, the bulkhead, the breakwater and jetty, the ramp, and the gangway in nine tide steps. It bakes them in 8 facings, cuts the fixtures out of a carrier float by their parts, and writes sheets, `_glow` sheets, multi-sprite metas, the manifest and `pins/water.tsv`. |
 | `bake.cjs` | The shore side. It reads the two records and draws one sprite per distinct piece (piece, facing, options). It draws the sign rows onto their buildings as boards, then writes PNG, `_glow`, `.meta`, sidecar, manifest and pin tables. |
-| `cmbMarinaPieces.js` | The new builders: the office and chandlery, the washroom block, the boat shed, the fuel locker, the two pumps, the dock cart, the NO WAKE sign, the cradle and the jack stands. Shared parts: the marine window (one pane, no cross frame), the glazed door, the board with its gooseneck pair, and letters snapped to the pixel grid. |
+| `cmbMarinaPieces.js` | The new builders: the office and chandlery, the washroom block, the boat shed, the fuel locker, the two pumps, the dock cart, the NO WAKE sign, the travel lift, the flagpole, the cradle and the jack stands. Shared parts: the marine window (one pane, no cross frame), the glazed door, the board with its gooseneck pair, and letters snapped to the pixel grid. |
 | `lib/meta.cjs` | Unity `.meta` writer: one sprite or a sheet of named sprites. On a re-bake it keeps the GUID and every sprite's ids. |
 | `checks/check-kit.cjs` | Draws the shore side again, reads the water sheets back, and holds both against what is committed. |
 | `contact-sheet.cjs` | Writes the review sheets under `review/`. |
@@ -58,11 +58,17 @@ Sizes and pivots for every sprite and frame are in the two manifests and `pins/`
   (`EDGE_STEP`, the Nine Mile Creek rule).
 - One texel size: 32 px a metre, point filter, no mipmaps, uncompressed, no half-transparent pixel.
 - Flat stepped tones from the rig ramps.
-- A lit pane is warm glass in three flat steps. The lower third is one tone down and the glint one up.
+- No scattered single pixel. A dot (an opaque pixel none of whose eight neighbours has its colour) takes its neighbours'
+  colour in both bakes (`lib/despeckle.cjs`). The dots come from the shared lighting pass (its sky-occlusion bands flicker on a
+  face) and from texture lines finer than a pixel; fixing them there would re-bake every Nine Mile Creek sheet, so it is a job of
+  its own.
+- The night picture (`_glow`) carries the window and door glass only, warm in three flat steps: the lower third one tone down,
+  the glint one up. Lamps, bulbs, displays and the boards under their goosenecks are not painted into it. The game lights
+  each lamp from the sidecar's lights (and the water manifest's).
 - Marine windows are one pane, with no cross frame; glazed doors are one pane a leaf.
 - Signs sit on the building: a board with two gooseneck lamps over it, the bulb showing below each shade.
-  - The night picture carries the board lit by those lamps, so the sign reads after dark.
-  - Letters are the 5 x 7 font, snapped so each stroke is one pixel.
+  - The game lights the goosenecks after dark; each is a light in the sidecar.
+  - Letters are the 5 x 7 font at one art pixel a pixel, never grown, snapped so each stroke is one pixel.
   - Boards carry plain working words (FUEL, OFFICE, CHANDLERY, WASHROOMS / SHOWERS, BOAT SHED, NO WAKE).
   - The marina's name board is drawn blank. Its sidecar gives its corners and says it waits for the marina's name; the
     name goes on as a layer of its own.
@@ -73,8 +79,9 @@ Sizes and pivots for every sprite and frame are in the two manifests and `pins/`
 - They place nothing. Both records stay unplaced, and no scene file is touched.
 - The bar float, its bar and its stage wait for the owner's answer to Q9. The water manifest lists them under
   `notBakedHere`.
-- Rows the records reuse from existing art (the yard's hulls on the hard, benches, picnic tables, the travel lift,
-  the flagpole, the nav mark) are listed under the shore manifest's `notBakedHere` with what they reuse. So are rows
+- Rows the records reuse from existing art (the yard's hulls on the hard, benches, picnic tables, the nav mark) are
+  listed under the shore manifest's `notBakedHere` with what they reuse. The travel lift and the flagpole were reused
+  pictures; both had speckle, so they are drawn new here (the owner's word of 2026-12-05). So are rows
   later groups draw.
 - No interiors: exteriors only. The office's sidecar repeats the record's room list.
 - No boats, no characters, no lighting code.

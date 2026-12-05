@@ -507,7 +507,7 @@ MonoBehaviour:
   - Id: prop.cmb_travel_lift
     Kind: setPiece
     Owner: CMB3
-    Kit: Shipyard/Iso travelLift (docs/art/rigs/shipyard-iso-kit)
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
     Piece: travelLift
     State: 
     At: {x: 273, y: -121}
@@ -533,11 +533,9 @@ MonoBehaviour:
     - Key: cmb.artGroup
       Value: '"A"'
     - Key: cmb.status
-      Value: '"reuse"'
+      Value: '"missing"'
     - Key: cmb.size
       Value: '[7, 9, 9]'
-    - Key: cmb.reuse
-      Value: '"Art/Sprites/Shipyard/Iso/travelLift.png (look-rule check owed)"'
     - Key: cmb.question
       Value: '"Q7"'
     - Key: cmb.ownerScene
@@ -1001,7 +999,7 @@ MonoBehaviour:
   - Id: prop.cmb_flagpole
     Kind: setPiece
     Owner: CMB3
-    Kit: Wharf/Decor flagpole
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
     Piece: flagpole
     State: 
     At: {x: 204, y: -118}
@@ -1027,9 +1025,7 @@ MonoBehaviour:
     - Key: cmb.artGroup
       Value: '"A"'
     - Key: cmb.status
-      Value: '"reuse"'
-    - Key: cmb.reuse
-      Value: '"Art/Sprites/Wharf/Decor/flagpole.png (look-rule check owed)"'
+      Value: '"missing"'
     - Key: cmb.ownerScene
       Value: '"keyscene.cmb_marina_ashore"'
   - Id: prop.cmb_bin_screen

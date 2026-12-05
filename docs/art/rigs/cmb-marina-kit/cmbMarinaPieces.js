@@ -7,7 +7,8 @@
    under the piece's centre, the show face south, drawn through the fixed camera (orthographic, 40 degrees, looking north, 32 px = 1 m).
    No dither, no keyline. North Atlantic, the 1980s and 1990s: white clapboard, dark shingle, navy trim; tidier than the working harbours.
 
-   Signs. Every board sits on its building (or on its posts) and every building's board has two gooseneck lamps over it, lit dusk to dawn.
+   Signs. Every board sits on its building (or on its posts) and every building's board has two gooseneck lamps over it, lit dusk to dawn
+   by the game (their lights are published; the night picture does not paint them).
    A board with plain working words carries them as painted letters; a board waiting for a name is drawn blank, and its corners are published
    (C.boards) so the name can go on as a layer of its own once the owner gives it. No name is invented here.
    Windows. Marine windows: one pane in its frame, no cross frame, no muntins. Each pane glows warm after dark (the night picture).
@@ -22,7 +23,12 @@
      cmbDockCart    a dock cart, 0.8 x 1.4 x 0.9 m: a deep tub on two wheels and a handle
      cmbPostSign    a sign on two posts { words }, 1.4 x 0.2 x 2.2 m: the NO WAKE board at the jetty's head
      cmbCradle      a steel boat cradle for a hull of 8 to 11 m, 2.6 x 7 x 1.6 m: runners, cross members, four screw pads, a keel bed
-     cmbJackStands  four jack stands and three stacks of keel blocks, 2.2 x 5 x 1.2 m                                                          */
+     cmbJackStands  four jack stands and three stacks of keel blocks, 2.2 x 5 x 1.2 m
+     cmbTravelLift  a marine travel lift, 7 x 9 x 9 m: two blue side frames on four bogies, slings, the engine housing
+     cmbFlagpole    a 9 m flagpole: a white tapered pole, a brass ball, a plain navy burgee (no badge, no name)
+
+   Night (the owner's rule of 2026-12-05): the night picture carries the window and door glass only. Every lamp here, the goosenecks
+   over the boards included, is a light the sidecar lists for the game to light; none is painted into a picture.               */
 (function (root) {
   'use strict';
   const NS = root.NmcStores, SL = root.NmcShoreLane;
@@ -200,7 +206,7 @@
     for (const e of [e0, e1]) box(C, e - 0.1, e + 0.1, n0 - 0.1, n0 + 0.1, 0, eave, 'trimW', { tag: 'trim.corner' });
     for (const sg of [-1, 1]) { const a = [sg * 12.4, n0 - 0.4, eave - 0.4 * p], b = [0, n0 - 0.4, peak + 0.05]; stick(C, a, b, 0.16, 'trimW', { tag: 'trim.rake' }); }
     gableN(C, e0, e1, n0, n1, eave, p, 0.4, 'roofA', TEX.rib);
-    board(C, 'boatShed', -2.2, 2.2, n0 - 0.02, 6.05, 6.75, { words: 'BOAT SHED', scale: 2 });
+    board(C, 'boatShed', -1.6, 1.6, n0 - 0.02, 6.2, 6.68, { words: 'BOAT SHED' });   // one art pixel a pixel (the owner's rule): the word at its own size, the board fitted to it
     for (const sg of [-1, 1]) box(C, sg * 7 - 0.4, sg * 7 + 0.4, 1, 1.8, peak - 3 * p - 0.1, peak - 3 * p + 0.8, 'galv', { tag: 'roof.vent' });
     C.dims = { w: 24, d: 14, h: +(peak + 0.2).toFixed(2), floor: 0 }; C.door = { e: 0, n: n0, z: 0, facing: 'S' };
     C.st.push({ id: 'shedDoor', verb: 'enter', at: [0, n0, 0], stand: [0, -8.5] }, { id: 'workshopDoor', verb: 'enter', at: [-8.9, n0, 0], stand: [-8.9, -8] }); };
@@ -296,6 +302,34 @@
     C.dims = { w: 2.2, d: 5, h: 1.2, floor: 0 }; };
   K.cmbJackStands = { label: 'Jack stands and keel blocks', foot: [-1.3, 1.3, -2.1, 2.1] };
 
-  root.CmbMarinaPieces = { revision: '1.0 (2026-12-04: Group A)', kinds: ['cmbOffice', 'cmbWashrooms', 'cmbBoatShed', 'cmbFuelLocker', 'cmbFuelPump', 'cmbDockCart', 'cmbPostSign', 'cmbCradle', 'cmbJackStands'],
-    lib: { marineWin, board, gableE, gableN } };
+  /* A MARINE TRAVEL LIFT, 7 x 9 x 9 m (the records' later variant, drawn now at the owner's word of 2026-12-05; the yard's old picture
+     was speckled): two side frames of blue box steel on four wheel bogies, a top beam along each side, one cross beam at the north end,
+     the south end open to straddle a hull; two sling straps on their winches hanging empty across the gap; the engine housing on the east
+     frame; yellow bumpers at each leg's foot. Flat tones only: no weathering pass, no rust spots. */
+  B.cmbTravelLift = function (C) { const fe = 2.9, ln = 3.9, zt = 8.2, zb = 8.9;
+    for (const sg of [-1, 1]) { const e = sg * fe;
+      for (const n of [-ln, ln]) { box(C, e - 0.22, e + 0.22, n - 0.22, n + 0.22, 1.0, zt, 'blue', { tag: 'lift.leg' }); box(C, e - 0.26, e + 0.26, n - 0.26, n + 0.26, 1.0, 1.55, 'yel', { tag: 'lift.bumper' });
+        box(C, e - 0.3, e + 0.3, n - 0.55, n + 0.55, 0.62, 1.0, 'blue', { tag: 'lift.bogie' }); hcyl(C, e - 0.22, e + 0.22, n, 0.5, 0.5, 12, 'rubber', { tag: 'lift.wheel' }); hcyl(C, e - 0.24, e + 0.24, n, 0.5, 0.2, 8, 'steel', { tag: 'lift.hub' }); }
+      box(C, e - 0.25, e + 0.25, -ln - 0.45, ln + 0.45, zt, zb, 'blue', { tag: 'lift.topBeam' }); box(C, e - 0.17, e + 0.17, -ln, ln, 1.25, 1.55, 'blue', { tag: 'lift.lowBeam' });
+      for (const n of [-1.9, 1.9]) { cyl(C, e - sg * 0.05, n, 0.22, zt - 0.5, zt, 8, 'steel', { tag: 'lift.winch' });
+        stick(C, [e - sg * 0.1, n, zt - 0.5], [sg * 1.9, n, 2.1], 0.14, 'navy', { tag: 'lift.sling' }); } }
+    for (const n of [-1.9, 1.9]) stick(C, [-1.9, n, 2.1], [1.9, n, 2.1], 0.14, 'navy', { tag: 'lift.sling' });
+    box(C, -fe - 0.25, fe + 0.25, ln - 0.25, ln + 0.3, zt, zb, 'blue', { tag: 'lift.crossBeam' });
+    box(C, fe + 0.05, fe + 0.6, -1.1, 1.3, 1.25, 2.6, 'enamel', { tag: 'lift.engine', s: { mat: 'enamel', tex: TEX.slats } }); box(C, fe + 0.02, fe + 0.63, -1.15, 1.35, 2.6, 2.7, 'blue', { tag: 'lift.engineLid' });
+    C.dims = { w: 7, d: 9, h: zb, floor: 0 }; C.st.push({ id: 'liftControls', verb: 'use', at: [fe + 0.6, 1.4, 1.4], stand: [fe + 1.1, 1.4] }); };
+  K.cmbTravelLift = { label: 'A marine travel lift', foot: [-3.25, 3.65, -4.5, 4.5] };
+
+  /* A FLAGPOLE, 9 m (redrawn at the owner's word of 2026-12-05; the wharf's old picture was speckled): a white pole tapering in three
+     lengths on a concrete pad, a brass ball, a cleat, and a plain navy burgee with a white stripe: no badge, no name. */
+  B.cmbFlagpole = function (C) { box(C, -0.4, 0.4, -0.4, 0.4, 0, 0.15, 'conc', { tag: 'flag.pad' });
+    [[0.15, 3.2, 0.075], [3.2, 6.2, 0.06], [6.2, 8.9, 0.045]].forEach(([z0, z1, r]) => cyl(C, 0, 0, r, z0, z1, 8, 'trimW', { tag: 'flag.pole', top: 'trimW' }));
+    cyl(C, 0, 0, 0.1, 8.9, 9.08, 8, 'brass', { tag: 'flag.ball', top: 'brass' }); box(C, 0.06, 0.12, -0.05, 0.05, 1.1, 1.3, 'iron', { tag: 'flag.cleat' });
+    const fz = 7.9, fh = 0.9, fl = 1.5, T = (pts, m) => { F(C, pts.map(p => [p[0], -0.01, p[1]]), m, { tag: 'flag.burgee' }); F(C, pts.slice().reverse().map(p => [p[0], 0.01, p[1]]), m, { tag: 'flag.burgee' }); };
+    T([[0.05, fz], [0.05 + fl, fz + fh / 2], [0.05, fz + fh]], 'navy'); T([[0.05, fz + fh * 0.4], [0.05 + fl * 0.92, fz + fh / 2 - 0.01], [0.05, fz + fh * 0.6]], 'trimW');
+    C.dims = { w: 0.8, d: 0.8, h: 9.08, floor: 0 }; };
+  K.cmbFlagpole = { label: 'A flagpole', foot: [-0.4, 0.4, -0.4, 0.4] };
+
+  root.CmbMarinaPieces = { revision: '1.1 (2026-12-05: Group A, the owner\u2019s rulings: window glass only at night, letters one pixel a pixel, the travel lift and the flagpole redrawn)',
+    kinds: ['cmbOffice', 'cmbWashrooms', 'cmbBoatShed', 'cmbFuelLocker', 'cmbFuelPump', 'cmbDockCart', 'cmbPostSign', 'cmbCradle', 'cmbJackStands', 'cmbTravelLift', 'cmbFlagpole'],
+    lib: { marineWin, board, gableE, gableN, glassDoor } };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
