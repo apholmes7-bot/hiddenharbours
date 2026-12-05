@@ -176,6 +176,11 @@
    ],
    "painted": 278,
    "ink": "#2a3d53",
+   "litSign": false,
+   "litBy": [
+    "lamp.sign0",
+    "lamp.sign1"
+   ],
    "inkMaterial": "navy",
    "board": "#c2c5c1",
    "contrast": 6.4
@@ -193,10 +198,13 @@
    "lonePixels": 55
   }
  },
+ "litSigns": [],
  "lamps": [
   {
    "id": "lamp.sign0",
-   "kind": "gooseneck lamp over the sign",
+   "kind": "incandescent",
+   "colour": "#ffd59a",
+   "fixture": "gooseneck lamp over the sign",
    "localMetres": [
     -2.05,
     5.05,
@@ -224,7 +232,9 @@
   },
   {
    "id": "lamp.sign1",
-   "kind": "gooseneck lamp over the sign",
+   "kind": "incandescent",
+   "colour": "#ffd59a",
+   "fixture": "gooseneck lamp over the sign",
    "localMetres": [
     2.05,
     5.05,

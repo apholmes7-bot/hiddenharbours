@@ -208,6 +208,9 @@ function warmGlass(fr, WARM) {
   return { rgba: out, lit, panes: panes.filter((px) => pane[px[0]]).length, steps };
 }
 
+// the light kinds a lamp may carry (answers rounds 5 and 6, 12-05)
+const LAMP_KINDS = ['high-pressure sodium', 'metal halide', 'LED', 'fluorescent', 'incandescent', 'neon', 'navigation'];
+
 // ---- what is baked
 const SE = Math.sin(40 * Math.PI / 180);
 const BUILDINGS = [
@@ -257,7 +260,7 @@ function bakeAll(outFor, metas) {
     // DAY: the exterior, cleaned, its board lettered in the darkest colour the render made for the word's ink material
     const fr = frameHi(NF, LT, b.key, Object.assign({ sky }, opts)), day = LT.relight(fr, sky, { lights: [], emit: () => 0 }); side.cleaned = { exterior: clean(fr, day) };
     for (const w of A.words || []) { const ink = inkFor(fr, day, w), board = inkOf(fr, day, [w.id]);
-      side.lettering.push(Object.assign({ sprite: 'exterior' }, letter(fr, day, w, ink), { inkMaterial: w.ink || null, board: '#' + board.map(v => v.toString(16).padStart(2, '0')).join(''), contrast: contrast(ink, board) })); }
+      side.lettering.push(Object.assign({ sprite: 'exterior' }, letter(fr, day, w, ink), { litSign: false, litBy: (A.lights || []).filter(l => /gooseneck/.test(l.fixture || '')).map(l => l.id), inkMaterial: w.ink || null, board: '#' + board.map(v => v.toString(16).padStart(2, '0')).join(''), contrast: contrast(ink, board) })); }
     const pvx = fr.cell.px / fr.W, pvy = (fr.H - fr.cell.py) / fr.H, spr = (kind, w, h, extra) => Object.assign({ file: b.name + '_' + kind + '.png', sprite: b.name + '_' + kind, w, h }, extra || {});
     const pivot = { pivotPx: [fr.cell.px, fr.cell.py], pivotUnity: [r3(pvx), r3(pvy)], worldUnits: [r3(fr.W / NF.PPU), r3(fr.H / NF.PPU)] };
     write(dir, b.name + '_exterior', fr.W, fr.H, day, pvx, pvy);
@@ -268,11 +271,15 @@ function bakeAll(outFor, metas) {
     side.sprites.night = spr('night', fr.W, fr.H, Object.assign({}, pivot, { litPixels: glow.lit, panes: glow.panes, steps: glow.steps,
       warmRamp: ['edge', 'mid', 'centre'].map((k, j) => ({ step: k, hex: '#' + LT.WARM[j + 2].map(v => Math.round(v).toString(16).padStart(2, '0')).join('') })),
       note: 'warm window glass only, in two or three flat steps: over the exterior from sunset to sunrise while the place is open or lived in. No lamp, sign light or light pool is painted: the game lights each lamp in lamps[]' }));
+    // no lit signs here (round 5): the wholesalers' boards are painted, lit from outside by their goosenecks, so they get no
+    // glow sprite; signs: [] says so to the import
+    side.litSigns = [];
     // the lamps, for the game to light: where each hangs (local metres, the sprite's px, world for the shells) and the light the
     // bake used to check them (colour, strength, reach, the point it shines from)
     side.lamps = (A.lights || []).map((l, k) => { const L = (A.lamps || [])[k] || null, at = l.at.map(r3);
       if (L && Math.abs(L.p[0] - l.at[0]) > 1e-6) throw new Error(b.name + ': lamp ' + l.id + ' and its light do not line up');
-      return Object.assign({ id: l.id, kind: l.kind || 'lamp', localMetres: at, px: l.atPx ? l.atPx.map(v => +v.toFixed(1)) : null },
+      if (!LAMP_KINDS.includes(l.kind) || !/^#[0-9a-f]{6}$/i.test(l.colour || '')) throw new Error(b.name + ': lamp ' + l.id + ' needs a light kind (' + LAMP_KINDS.join(', ') + ') and a hex colour');
+      return Object.assign({ id: l.id, kind: l.kind, colour: l.colour, fixture: l.fixture || null, localMetres: at, px: l.atPx ? l.atPx.map(v => +v.toFixed(1)) : null },
         b.centre ? { world: [r3(b.centre[0] - at[0]), r3(b.centre[1] - at[1])], heightMetres: at[2] } : {},
         L ? { light: { from: L.p.map(r3), colour: L.c, intensity: L.I, radiusMetres: L.r } } : {}); });
     // CUTAWAY: the walk-in, lit as a room (the sky's fill through the windows, no sun through a roof that is not there)

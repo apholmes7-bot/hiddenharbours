@@ -161,10 +161,13 @@
    "lonePixels": 113
   }
  },
+ "litSigns": [],
  "lamps": [
   {
    "id": "lamp.deck",
-   "kind": "porch lamp",
+   "kind": "incandescent",
+   "colour": "#ffd59a",
+   "fixture": "porch lamp",
    "localMetres": [
     -0.45,
     5.14,

@@ -168,10 +168,13 @@
    "lonePixels": 92
   }
  },
+ "litSigns": [],
  "lamps": [
   {
    "id": "lamp.door",
-   "kind": "porch lamp",
+   "kind": "incandescent",
+   "colour": "#ffd59a",
+   "fixture": "porch lamp",
    "localMetres": [
     -0.8,
     3.64,
@@ -194,7 +197,9 @@
   },
   {
    "id": "lamp.back",
-   "kind": "porch lamp",
+   "kind": "incandescent",
+   "colour": "#ffd59a",
+   "fixture": "porch lamp",
    "localMetres": [
     -7.75,
     0.64,

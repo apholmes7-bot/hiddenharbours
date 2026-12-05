@@ -143,7 +143,7 @@
       id, name, defType: 'BuildingDef', scene: null, layer: 'raised', walk: 'solid', mount: 'ground',
       footprints: [[[-size[0] / 2, -size[1] / 2], [size[0] / 2, -size[1] / 2], [size[0] / 2, size[1] / 2], [-size[0] / 2, size[1] / 2]]],
       defaults: { cutaway: false, furnished: true }, bake: { facings: [4], note: 'one facing: the house never turns' },
-      build(o) { const out = [], lights = [], A = {}; FURN.on = o.furnished !== false; build(out, !!o.cutaway, lights, A); FURN.on = true; A.lights = lights.map(l => ({ id: l.id, at: l.at, kind: 'porch lamp' })); A.lamps = lights.map(l => l.light); return { faces: out, mats: K.M(out), anchors: A }; },
+      build(o) { const out = [], lights = [], A = {}; FURN.on = o.furnished !== false; build(out, !!o.cutaway, lights, A); FURN.on = true; A.lights = lights.map(l => ({ id: l.id, at: l.at, kind: l.kind, fixture: l.fixture, colour: l.colour })); A.lamps = lights.map(l => l.light); return { faces: out, mats: K.M(out), anchors: A }; },
       notes, extra };
 
     // =================================================================================================================

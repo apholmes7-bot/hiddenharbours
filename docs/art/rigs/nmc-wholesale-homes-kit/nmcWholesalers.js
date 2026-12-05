@@ -125,7 +125,7 @@
           pallet(out, ...S(-5.0, -3.6, 1.8, 3.0), ZF); cartons(out, ...S(-4.95, -3.65, 1.85, 2.95), ZF + 0.14, 0.4, 3, 2);
         }
         const A = { door: [BG.door.x, Y1 + 1.2, 0], threshold: [BG.door.x, Y1, ZF], loading: [(BG.load.x0 + BG.load.x1) / 2, Y1 + 1.2, 0],
-          lights: cut ? [] : lights.map(l => ({ id: l.id, at: l.at, kind: 'gooseneck lamp over the sign' })), lamps: cut ? [] : lights.map(l => l.light), words: cut ? [] : words,
+          lights: cut ? [] : lights.map(l => ({ id: l.id, at: l.at, kind: l.kind, fixture: l.fixture, colour: l.colour })), lamps: cut ? [] : lights.map(l => l.light), words: cut ? [] : words,
           note: 'local X = -(shell x), local Y = -(shell y); the pivot is the shell centre, world (-148.4, 235.9)' };
         return { faces: out, mats: K.M(out), anchors: A };
       },
@@ -231,7 +231,7 @@
           pallet(out, ...S(-1.9, 0, 1.5, 3.5), ZF); coilStack(out, ...S(-1.85, -0.05, 1.55, 3.45), ZF + 0.14);
         }
         const A = { door: [FG.door.x, Y1 + 1.2, 0], threshold: [FG.door.x, Y1, ZF], loading: [(FG.roll.x0 + FG.roll.x1) / 2, Y1 + 1.6, 0],
-          lights: cut ? [] : lights.map(l => ({ id: l.id, at: l.at, kind: 'gooseneck lamp over the sign' })), lamps: cut ? [] : lights.map(l => l.light), words: cut ? [] : words,
+          lights: cut ? [] : lights.map(l => ({ id: l.id, at: l.at, kind: l.kind, fixture: l.fixture, colour: l.colour })), lamps: cut ? [] : lights.map(l => l.light), words: cut ? [] : words,
           note: 'local X = -(shell x), local Y = -(shell y); the pivot is the shell centre, world (-301, 125)' };
         return { faces: out, mats: K.M(out), anchors: A };
       },

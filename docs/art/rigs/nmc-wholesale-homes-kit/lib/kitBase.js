@@ -154,6 +154,13 @@
       const w = { id: 'words.' + id, text: text || '', ink: ink || null, corners: [C[2], C[3], C[0], C[1]] };   // top-left, top-right, bottom-right, bottom-left as seen
       words.push(w); return w;
     }
+    // The lamps this kit uses: the light kind (rounds 5 and 6, 12-05: high-pressure sodium, metal halide, LED, fluorescent,
+    // incandescent, neon, navigation) and the colour the game lights each in; the light itself is never painted. Both are
+    // incandescent, warm: an old shop's sign lamps and a house's porch lamp.
+    const LAMP_KINDS = {
+      shop: { kind: 'incandescent', fixture: 'gooseneck lamp over the sign', colour: '#ffd59a' },
+      porch: { kind: 'incandescent', fixture: 'porch lamp', colour: '#ffd59a' },
+    };
     // A GOOSENECK LAMP on a south wall over a sign: a wall plate, an arm out and over, a shade, and a lens that glows
     // (emitter 'lamp'). Returns the lamp's light (model metres) for the night pass. The relight's lamps shine every way,
     // so the light is set where the shade throws it, on the board (aimZ, the board's middle): the pool falls on the
@@ -165,14 +172,14 @@
       for (let k = 0; k + 1 < pts.length; k++) NF.helpers.stick(out, pts[k], pts[k + 1], 0.05, 'iron', tag + '.arm');
       NF.helpers.cyl(out, x, Y + reach, shadeZ, shadeZ + 0.13, 0.17, 0.05, 10, shade, tag + '.shade');
       boxX(out, x - 0.06, x + 0.06, Y + reach - 0.06, Y + reach + 0.06, shadeZ - 0.06, shadeZ + 0.01, 'lampW', tag + '.lens', { em: 'lamp' });
-      return { id: tag, at: [x, Y + reach, shadeZ - 0.03], light: aimZ == null ? { p: [x, Y + reach, shadeZ - 0.05], c: '#ffd59a', I: 1.25, r: 1.9 } : { p: [x, Y + reach * 0.6, aimZ], c: '#ffd59a', I: 1.3, r: 1.7 } };
+      return { id: tag, at: [x, Y + reach, shadeZ - 0.03], kind: LAMP_KINDS.shop.kind, fixture: LAMP_KINDS.shop.fixture, colour: LAMP_KINDS.shop.colour, light: aimZ == null ? { p: [x, Y + reach, shadeZ - 0.05], c: LAMP_KINDS.shop.colour, I: 1.25, r: 1.9 } : { p: [x, Y + reach * 0.6, aimZ], c: LAMP_KINDS.shop.colour, I: 1.3, r: 1.7 } };
     }
     // a small wall lamp by a door (a jelly jar under a hood); returns its light
     function porchLampS(out, x, Y, z, tag) {
       boxX(out, x - 0.08, x + 0.08, Y, Y + 0.05, z - 0.14, z + 0.14, 'iron', tag + '.plate');
       boxX(out, x - 0.1, x + 0.1, Y + 0.04, Y + 0.24, z + 0.06, z + 0.12, 'iron', tag + '.hood');
       boxX(out, x - 0.07, x + 0.07, Y + 0.07, Y + 0.21, z - 0.12, z + 0.06, 'lampW', tag + '.lens', { em: 'lamp' });
-      return { id: tag, at: [x, Y + 0.14, z - 0.03], light: { p: [x, Y + 0.3, z - 0.25], c: '#ffd59a', I: 1.0, r: 1.8 } };
+      return { id: tag, at: [x, Y + 0.14, z - 0.03], kind: LAMP_KINDS.porch.kind, fixture: LAMP_KINDS.porch.fixture, colour: LAMP_KINDS.porch.colour, light: { p: [x, Y + 0.3, z - 0.25], c: LAMP_KINDS.porch.colour, I: 1.0, r: 1.8 } };
     }
     // a gable roof with its ridge east-west: south slope from (ys, zs) to (yr, zr), north slope from (yr, zr) to (yn, zn),
     // x from x0 to x1 (the rakes); returns nothing

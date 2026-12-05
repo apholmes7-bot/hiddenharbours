@@ -47,8 +47,12 @@ Each building's sidecar (`<Name>.json`) holds:
   gear -4.5, saltbox -3.214, centre gable -2.25 and bungalow -2.41;
 - the door in px and world;
 - each night overlay's lit glass (pixels, panes, steps and the three warm colours);
-- `lamps`: every lamp, for the game to light (id, kind, local metres, px, world position for the two shells, and the
-  light the bake checked it with);
+- `lamps`: every lamp, for the game to light: id, light `kind` and `colour` (rounds 5 and 6: every lamp in this kit
+  is `incandescent`, warm `#ffd59a`), `fixture` (gooseneck lamp over the sign, or porch lamp), local metres, px, world
+  position for the two shells, and the light the bake checked it with;
+- `litSigns: []`: neither wholesaler has a lit sign. Their boards are painted and lit from outside by the goosenecks
+  (`lettering[].litSign: false`, `litBy`), so there is no glow sprite. This is the plain wholesaler sign of round 6;
+  the two boards differ in design and colour (white with navy letters, and cream with dark red-brown letters);
 - the lettering (text, board rectangle, ink);
 - for the houses, the rooms with their local rectangles.
 
@@ -70,7 +74,8 @@ The prefabs are `Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcBoatGearWhol
    - It is drawn above the night's darkness the way a lit pane is (the `StoreFrontPiece.NightSprite` convention).
    - It holds warm window glass only. Hide it while the shop is shut.
    - The gooseneck lamps are drawn in the day picture as hardware, unlit. Light each one in the game at its `lamps`
-     entry in the sidecar; no lamp light or sign light is painted into any sprite.
+     entry in the sidecar, in its `colour` (incandescent, warm); no lamp light or sign light is painted into any sprite.
+     The board is lit only by those lamps: it has no glow sprite.
 3. **`Interior`**
    - Set the sprite to `<Name>_cutaway`, the colour to white, the position to (0, 0, 0) and the scale to (1, 1, 1).
    - Turn off the `Zone_*` tints.

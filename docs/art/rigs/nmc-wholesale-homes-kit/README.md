@@ -80,6 +80,8 @@ The rooms, with their names and local rectangles, are in each house's sidecar (`
 - **Night overlays: warm glass only.** The night picture holds the window glass and nothing else: the pixels of the
   light pass's window emitter, painted in two or three flat steps of its warm ramp (`CoastalPass.light.WARM`) by
   distance from the pane's edge, as in the warm-glass rule of the night-windows draft. Lamps, sign light and light on
-  the ground are not painted. The game lights each lamp, and each building's sidecar records its lamps (`lamps`: local
-  metres, px, world position for the two shells, and the light the bake checked them with). The overlay is the same size
+  the ground are not painted. The game lights each lamp, and each building's sidecar records its lamps (`lamps`: the
+  light kind and colour, every one `incandescent`, warm, the fixture, local metres, px, world position for the two shells,
+  and the light the bake checked them with). There are no lit signs in this kit: the wholesaler boards are painted and
+  lit by their gooseneck lamps, so no glow sprite is baked (`litSigns: []`). The overlay is the same size
   and pivot as the exterior, as `StoreFrontPiece.NightSprite` asks.
