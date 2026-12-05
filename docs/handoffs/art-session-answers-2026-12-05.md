@@ -352,3 +352,22 @@ See answer 8: the plant's own sign is yours to draw, as North Shore Packers, mid
 The two editor items on 1671 (the landing's placement step and the notice board re-bake) and the skin re-bake on 1662 are local jobs and will be done locally. Nothing more is needed from you for them.
 
 Apply only what touches your kit, update your Status section, then stop. Drafts stay drafts.
+
+
+# Round 11 (12-05, late): one correction, and onward work for the drafts that have room
+
+Every draft reported Round 10 done. Thank you. Existing drafts stay as they are, as drafts.
+
+## Correction to Round 10, answer 8 (1691's question)
+The Tide Table is the main street restaurant and bar in the converted manor (`structure.nmc_restaurant_bar`), as Round 4 said and as 1691 lettered it. Round 10 named the wrong building. The patio restaurant (`structure.nmc_restaurant`) is not named yet: the shared set-pieces kit leaves its board blank with the corners recorded, the same as the marina boards.
+
+## Onward work
+New work goes in a NEW draft pull request cut from current `main`, not on top of your existing draft, so the existing draft stays reviewable. All earlier rules stand: flat stepped tones, no dots, no outlines, one three-quarter view, no painted light, real sizes, a 4x crop checked before you post, a Status section, drafts stay drafts. If a question comes up, take your own recommended answer, record it in Status, and keep going.
+
+- **1686 (crates and gear):** three containers the player lifts with both hands: a full fish tray, a tote of clams, a lobster crate. Each standing on the ground and on a deck (empty, part full, full), with real sizes and weights recorded, and the two grip points marked in data. Then the shellfish beds for the island's south-west ledge: a mussel bed and an oyster bed on bare rock at low water, each in three states (full, part picked, bare), as pieces about 2 m across that can sit side by side without a visible repeat.
+- **1664 (helm instruments):** hand tools that lie flat in eight directions: the clam shovel, a fishing rod, a bucket (empty and with clams) and a fuel can, each drawn lying on a deck or the ground at the eight compass bearings, same scale as the player. Record the pivot at the middle of each.
+- **1689 (vehicle reference):** reference pictures and dimensions only, as before, for four new bodies: a 1990s family minivan (sliding side door, rear liftgate), a boxy four-door sport utility of the same years, a small farm tractor with front pallet forks, and a warehouse forklift. For the tractor and forklift record the wheel radii per axle, which axle steers, the mast travel, the fork heel point and blade length, and where the driver sits. Add a standard 48 by 40 inch pallet with its fork pockets.
+- **1668 (fish plant):** finish the parts your Status lists as not done, in your existing draft.
+- **1697 (Rice Point):** go on to step two: draw the pieces for the first two key scenes in your proposed order, using your own recommended answers to your open questions, and say in Status which answers you took.
+- **1700 and the drafts stacked on it (Cumberland Cove):** draw the bar float with its bar and stage, which was held for a later group, then the next group in your own plan.
+- **Everyone else:** nothing new. Stay stopped.
