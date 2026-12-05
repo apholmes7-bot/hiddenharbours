@@ -2,13 +2,14 @@
 /* host.cjs: loads the Rice Point kit and what it draws through into one vm context, and a PNG writer/reader. Node built-ins only. */
 const fs = require('fs'), path = require('path'), vm = require('vm'), zlib = require('zlib'), crypto = require('crypto');
 const KIT = path.resolve(__dirname, '..'), RIGS = path.resolve(KIT, '..'), ROOT = path.resolve(RIGS, '../../..');
-const SCRIPTS = ['nmc-set-pieces-kit/lib/weatherSky.js', 'nmc-set-pieces-kit/lib/coastalPass.js', 'plaza-stores/nmcStores.js', 'rice-point-kit/rptHarbour.js'];
+const GR = require('./groups.cjs'), SCRIPTS = GR.scripts(GR.GROUPS.A);
 const lf = (file) => Buffer.from(fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n'), 'utf8');
 const sha = (bytes) => crypto.createHash('sha256').update(bytes).digest('hex');
-function load() { const ctx = vm.createContext({ console });
-  for (const f of SCRIPTS) vm.runInContext(fs.readFileSync(path.join(RIGS, f), 'utf8'), ctx, { filename: f });
+/* a group's scripts (lib/groups.cjs), group A's when none is named */
+function load(G) { const ctx = vm.createContext({ console });
+  for (const f of G ? GR.scripts(G) : SCRIPTS) vm.runInContext(fs.readFileSync(path.join(RIGS, f), 'utf8'), ctx, { filename: f });
   return ctx; }
-const scriptHashes = () => SCRIPTS.map(f => ({ path: f, sha256Lf: sha(lf(path.join(RIGS, f))) }));
+const scriptHashes = (G) => (G ? GR.scripts(G) : SCRIPTS).map(f => ({ path: f, sha256Lf: sha(lf(path.join(RIGS, f))) }));
 const crcT = (() => { const t = new Int32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c; } return t; })();
 const crc = (b) => { let c = -1; for (let i = 0; i < b.length; i++) c = crcT[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ -1) >>> 0; };
 const chunk = (type, data) => { const len = Buffer.alloc(4); len.writeUInt32BE(data.length); const td = Buffer.concat([Buffer.from(type), data]), c = Buffer.alloc(4); c.writeUInt32BE(crc(td)); return Buffer.concat([len, td, c]); };

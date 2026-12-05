@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: keyscene.rpt_fish_landing
   DisplayName: the fish landing
   RegionId: region.rice_point
-  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 28751 bytes, sha256 0e5feb297c3297a7f21370e8f6a17c74638841d660235f551080b99bc096a247, scene keyscene.rpt_fish_landing
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 29146 bytes, sha256 d31b7927b69b2393896afa2bc867eb301cc358bc8544f60fb08b303c982d790d, scene keyscene.rpt_fish_landing
   Placed: 0
   Pieces:
   - Id: structure.rpt_truck_dock
@@ -24,14 +24,14 @@ MonoBehaviour:
     Kit: RptLanding (rice-point-kit)
     Piece: truckDock
     State: 
-    At: {x: -120.817, y: -80.299}
+    At: {x: -118.252, y: -81}
     Z: 4
     StandsOn: ground
     MountHost: 
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 7
+    Dir: 4
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -43,11 +43,11 @@ MonoBehaviour:
     Words: []
     Options:
     - Key: rpt.uv
-      Value: '[-39,-12.5]'
+      Value: '[-36.405,-11.919]'
     - Key: rpt.sizeM
-      Value: '[6,7,1.2]'
+      Value: '[6,5,1.2]'
     - Key: rpt.note
-      Value: 'a timber loading platform at truck-bed height, rubbing strip and two steps; the reefer backs to it'
+      Value: 'a timber loading platform at truck-bed height, 6 x 5 m, square to the grid: the truck backs to its north edge (a rubbing strip and two bumpers there), two steps up at its west end'
     - Key: rpt.group
       Value: B
     - Key: rpt.groundZ
@@ -58,14 +58,14 @@ MonoBehaviour:
     Kit: RptLanding (rice-point-kit)
     Piece: timeClockShed
     State: 
-    At: {x: -119.486, y: -73.083}
+    At: {x: -115.101, y: -76.699}
     Z: 4
     StandsOn: ground
     MountHost: 
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 6
+    Dir: 4
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -77,11 +77,11 @@ MonoBehaviour:
     Words: []
     Options:
     - Key: rpt.uv
-      Value: '[-41.2,-5.5]'
+      Value: '[-35.633,-6.644]'
     - Key: rpt.sizeM
       Value: '[1.8,1.5,2.6]'
     - Key: rpt.note
-      Value: 'a booth for the crew''s punch clock, one window'
+      Value: 'a booth for the crew''s punch clock: its door and one window on its south front'
     - Key: rpt.group
       Value: B
     - Key: rpt.groundZ
@@ -92,14 +92,14 @@ MonoBehaviour:
     Kit: VehicleIso (Art/vehicleIsoRig.js), its dually3500
     Piece: VehicleIso
     State: 
-    At: {x: -117.074, y: -73.229}
+    At: {x: -118.251, y: -75.199}
     Z: 4
     StandsOn: ground
     MountHost: 
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 7
+    Dir: 0
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -111,13 +111,13 @@ MonoBehaviour:
     Words: []
     Options:
     - Key: rpt.uv
-      Value: '[-39,-4.5]'
+      Value: '[-39.119,-6.792]'
     - Key: rpt.note
-      Value: backed to the dock, nose to the turning circle
+      Value: 'backed to the truck dock''s north edge, facing north to pull out round the turning circle'
     - Key: rpt.reference
-      Value: 'vehicle.dually_3500 (owner ruling 2026-11-12: the truck run to the NMC plant); a mesh rig with no sprite yet, baked in group B'
+      Value: 'vehicle.dually_3500, the game''s own runtime vehicle (Data/Vehicles/Dually3500.asset), reused as it is (owner ruling 12-05: reuse the existing trucks)'
     - Key: rpt.group
-      Value: B
+      Value: ref
     - Key: rpt.groundZ
       Value: 4
   - Id: vehicle.rpt_landing_forklift
@@ -126,7 +126,7 @@ MonoBehaviour:
     Kit: shipyardRig2 (forklift)
     Piece: forklift
     State: 
-    At: {x: -116.301, y: -78}
+    At: {x: -112.952, y: -77.6}
     Z: 4
     StandsOn: ground
     MountHost: 
@@ -145,11 +145,11 @@ MonoBehaviour:
     Words: []
     Options:
     - Key: rpt.uv
-      Value: '[-36.085,-8.355]'
+      Value: '[-33.312,-6.434]'
     - Key: rpt.reference
-      Value: 'the shipyard rig''s forklift, a rig with no sprite yet, baked in group B'
+      Value: 'no landing-sized forklift exists: the shipyard rig''s (shipyardRig2) is a boat-hauling machine with no sprite, and a forklift rig is proposed for M3 (docs/art/rigs/charters/forklift.md); left as a reference (owner ruling 12-05: reuse the existing)'
     - Key: rpt.group
-      Value: B
+      Value: ref
     - Key: rpt.groundZ
       Value: 4
   - Id: prop.rpt_landing_pallet_1
@@ -158,7 +158,7 @@ MonoBehaviour:
     Kit: wharfDecor
     Piece: pallet
     State: 
-    At: {x: -118.451, y: -84.381}
+    At: {x: -118.301, y: -84.43}
     Z: 4
     StandsOn: ground
     MountHost: 
@@ -177,7 +177,7 @@ MonoBehaviour:
     Words: []
     Options:
     - Key: rpt.uv
-      Value: '[-35,-15]'
+      Value: '[-34.844,-14.973]'
     - Key: rpt.reference
       Value: Art/Sprites/Wharf/Decor
     - Key: rpt.group
@@ -190,7 +190,7 @@ MonoBehaviour:
     Kit: wharfDecor
     Piece: pallet
     State: 
-    At: {x: -117.516, y: -82.613}
+    At: {x: -116.671, y: -84.41}
     Z: 4
     StandsOn: ground
     MountHost: 
@@ -209,7 +209,7 @@ MonoBehaviour:
     Words: []
     Options:
     - Key: rpt.uv
-      Value: '[-35,-13]'
+      Value: '[-33.413,-14.193]'
     - Key: rpt.reference
       Value: Art/Sprites/Wharf/Decor
     - Key: rpt.group
@@ -222,7 +222,7 @@ MonoBehaviour:
     Kit: wharfDecor
     Piece: toteStack
     State: 
-    At: {x: -114.786, y: -80.663}
+    At: {x: -114.841, y: -84.51}
     Z: 4
     StandsOn: ground
     MountHost: 
@@ -241,7 +241,7 @@ MonoBehaviour:
     Words: []
     Options:
     - Key: rpt.uv
-      Value: '[-33.5,-10]'
+      Value: '[-31.749,-13.425]'
     - Key: rpt.reference
       Value: Art/Sprites/Wharf/Decor
     - Key: rpt.group

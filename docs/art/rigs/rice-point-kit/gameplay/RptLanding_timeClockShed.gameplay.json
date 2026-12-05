@@ -1,0 +1,128 @@
+{
+ "schema": "hidden-harbours/rpt-piece@1",
+ "generatedBy": "rice-point-kit/bake.cjs, RptLanding 1.0 (Rice Point group B, 12-05)",
+ "key": "RptLanding_timeClockShed",
+ "piece": "timeClockShed",
+ "kit": "RptLanding (rice-point-kit)",
+ "name": "The time clock booth",
+ "defType": "BuildingDef",
+ "scenes": [
+  "keyscene.rpt_fish_landing"
+ ],
+ "ids": [
+  "structure.rpt_time_clock"
+ ],
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece stands square to the grid: the camera sees its roof and its south front.",
+ "sprite": {
+  "file": "RptLanding_timeClockShed.png",
+  "w": 72,
+  "h": 97,
+  "pivotPx": [
+   36,
+   73
+  ],
+  "pivotUnity": [
+   0.5,
+   0.247423
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "turnDeg": 0,
+  "night": "RptLanding_timeClockShed_night.png"
+ },
+ "sizeM": {
+  "e": 1.8,
+  "n": 1.5,
+  "h": 2.6
+ },
+ "bounds": {
+  "e": [
+   -1.08,
+   1.08
+  ],
+  "n": [
+   -1.1,
+   0.93
+  ],
+  "z": [
+   0,
+   2.65
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footM": [
+  -0.9,
+  0.9,
+  -0.75,
+  0.75
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -0.9,
+     -0.75
+    ],
+    [
+     0.9,
+     -0.75
+    ],
+    [
+     0.9,
+     0.75
+    ],
+    [
+     -0.9,
+     0.75
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -0.75,
+  "pivotYOffsetUnits": -0.482,
+  "southBoundary": [
+   [
+    -0.9,
+    -0.75
+   ],
+   [
+    0.9,
+    -0.75
+   ]
+  ],
+  "note": "YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. The piece is square to the grid, so one sort line holds along its whole front. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "anchors": {},
+ "stations": [],
+ "door": {
+  "at": [
+   -0.4,
+   -0.75,
+   0.02
+  ],
+  "facing": "S (the front the camera sees)",
+  "px": [
+   23.2,
+   87.937
+  ]
+ },
+ "sign": null,
+ "options": {},
+ "light": {
+  "emitters": [
+   "win"
+  ],
+  "when": "dusk to dawn (the game’s lamp rule)",
+  "lights": []
+ },
+ "residence": null
+}
