@@ -500,3 +500,4 @@ MonoBehaviour:
   BucketTierId: pail
   BucketFill: full
   BucketCatch: shell
+  FlatTones: 1

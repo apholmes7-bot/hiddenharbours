@@ -162,7 +162,7 @@ namespace HiddenHarbours.Art
             {
                 ramps[m] = def.Ramps[m].Colors;
                 offsets[m] = def.Ramps[m].Offset;
-                dither[m] = def.Ramps[m].DitherWeight;
+                dither[m] = def.FlatTones ? VehicleMeshDef.FlatToneDitherWeight : def.Ramps[m].DitherWeight;
             }
 
             return new IsoFacetHullSetup

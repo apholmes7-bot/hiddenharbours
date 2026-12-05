@@ -139,6 +139,7 @@ MonoBehaviour:
   BucketTierId: 
   BucketFill: 
   BucketCatch: 
+  FlatTones: 1
 --- !u!43 &8053764725733327625
 Mesh:
   m_ObjectHideFlags: 0
