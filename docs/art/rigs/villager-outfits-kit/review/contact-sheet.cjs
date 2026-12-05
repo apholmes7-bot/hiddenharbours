@@ -71,7 +71,7 @@ function sheet(S) {
     let y = top + PAD;
     write(cv, 'EVERY CHARACTER AFTER THE CHANGE - FRONT VIEW, DAY - 32 PX/M, SCALE 1 - ON ' + g.name, PAD, y); y += LINE;
     write(cv, 'KEPT = APPROVED LOOK. CHANGED = WAS A MATCH. NEW = FIRST OUTFIT. GOLF = PROPOSAL, BUILD NOT CHANGED.', PAD, y, MUTED); y += LINE;
-    write(cv, 'AUNT GINNY (1) AND HECTOR (3) ARE KEPT FOR THE OWNER TO DECIDE: THE CREATOR OFFERS THEIR BODIES.', PAD, y, MUTED); y += LINE;
+    write(cv, 'NO TWO ALIKE, AND NONE IS ONE OF THE CREATOR\'S ' + S.bodies.length + ' BODIES BELOW (THE 4 WOMEN\'S BODIES COUNTED TOO).', PAD, y, MUTED); y += LINE;
     S.people.forEach((p, n) => {
       const x = PAD + (n % PER_ROW) * CELL_W, cy = y + Math.floor(n / PER_ROW) * CELL_H;
       blit(cv, p.after.render, CROP, x, cy);
