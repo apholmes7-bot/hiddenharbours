@@ -5,8 +5,8 @@
  "day": "Assets/_Project/Art/Sprites/NineMileCreek/SetPieces/SetPiece_officeTrailer.png",
  "glow": "Assets/_Project/Art/Sprites/NineMileCreek/SetPieces/SetPiece_officeTrailer_glow.png",
  "ppu": 32,
- "note": "The lamps of this piece. Its night picture (the _glow overlay) paints warm window glass and nothing else; the game lights each lamp listed here.",
- "frame": "metres in the piece’s own model frame: the origin is the piece’s ground point, which is each cell’s sprite pivot (the bake checks that the origin projects onto every pivot); x and y run across the ground along the kit’s model axes and turn with the piece; height is metres above the ground. atPx is the lamp’s centre in picture pixels (top-left origin) in that cell; fromPivotPx is atPx minus the sprite pivot (x right, y down; 32 px per metre on screen); shows is false where the building hides the lamp in that facing.",
+ "note": "The lamps and string lights of this piece. Its night picture (the _glow overlay) paints warm window glass and nothing else; the game lights each lamp and string listed here.",
+ "frame": "metres in the piece’s own model frame: the origin is the piece’s ground point, which is each cell’s sprite pivot (the bake checks that the origin projects onto every pivot); x and y run across the ground along the kit’s model axes and turn with the piece; height is metres above the ground. atPx is the lamp’s centre in picture pixels (top-left origin) in that cell; fromPivotPx is atPx minus the sprite pivot (x right, y down; 32 px per metre on screen); shows is false where the building hides the lamp in that facing. A string light is its two end bulbs (ends, each with metres and height, and atPx / fromPivotPx per cell for both) and its bulb count: the bulbs hang evenly from one end to the other, the middle sagMetres below the straight line between the ends; shows is true where any of its bulbs shows.",
  "lamps": [
   {
    "id": "lamp.0",
@@ -904,5 +904,6 @@
     }
    ]
   }
- ]
+ ],
+ "strings": []
 }

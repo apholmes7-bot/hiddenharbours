@@ -5,8 +5,8 @@
  "day": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_alma.png",
  "glow": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_alma_glow.png",
  "ppu": 32,
- "note": "The lamps of this piece. Its night picture (the _glow overlay) paints warm window glass and nothing else; the game lights each lamp listed here.",
- "frame": "metres in the piece’s own model frame: the origin is the piece’s ground point, which is each cell’s sprite pivot (the bake checks that the origin projects onto every pivot); x and y run across the ground along the kit’s model axes and turn with the piece; height is metres above the ground. atPx is the lamp’s centre in picture pixels (top-left origin) in that cell; fromPivotPx is atPx minus the sprite pivot (x right, y down; 32 px per metre on screen); shows is false where the building hides the lamp in that facing.",
+ "note": "The lamps and string lights of this piece. Its night picture (the _glow overlay) paints warm window glass and nothing else; the game lights each lamp and string listed here.",
+ "frame": "metres in the piece’s own model frame: the origin is the piece’s ground point, which is each cell’s sprite pivot (the bake checks that the origin projects onto every pivot); x and y run across the ground along the kit’s model axes and turn with the piece; height is metres above the ground. atPx is the lamp’s centre in picture pixels (top-left origin) in that cell; fromPivotPx is atPx minus the sprite pivot (x right, y down; 32 px per metre on screen); shows is false where the building hides the lamp in that facing. A string light is its two end bulbs (ends, each with metres and height, and atPx / fromPivotPx per cell for both) and its bulb count: the bulbs hang evenly from one end to the other, the middle sagMetres below the straight line between the ends; shows is true where any of its bulbs shows.",
  "lamps": [
   {
    "id": "lamp.0",
@@ -135,134 +135,7 @@
      "shows": false
     }
    ]
-  },
-  {
-   "id": "lamp.1",
-   "emitter": "fire:stove",
-   "metres": [
-    1.3,
-    -2.24
-   ],
-   "height": 0.75,
-   "sizeMetres": [
-    0,
-    0.22,
-    0.22
-   ],
-   "cells": [
-    {
-     "cell": 0,
-     "rigDir": 0,
-     "sprite": "Village_structure.nmc_shed_alma_d0",
-     "atPx": [
-      198.6,
-      248.8
-     ],
-     "fromPivotPx": [
-      41.6,
-      27.8
-     ],
-     "shows": false
-    },
-    {
-     "cell": 1,
-     "rigDir": 7,
-     "sprite": "Village_structure.nmc_shed_alma_d1",
-     "atPx": [
-      449.6,
-      254.2
-     ],
-     "fromPivotPx": [
-      -21.4,
-      33.2
-     ],
-     "shows": false
-    },
-    {
-     "cell": 2,
-     "rigDir": 6,
-     "sprite": "Village_structure.nmc_shed_alma_d2",
-     "atPx": [
-      713.2,
-      229.3
-     ],
-     "fromPivotPx": [
-      -71.8,
-      8.3
-     ],
-     "shows": false
-    },
-    {
-     "cell": 3,
-     "rigDir": 5,
-     "sprite": "Village_structure.nmc_shed_alma_d3",
-     "atPx": [
-      1018.8,
-      188.9
-     ],
-     "fromPivotPx": [
-      -80.2,
-      -32.1
-     ],
-     "shows": false
-    },
-    {
-     "cell": 4,
-     "rigDir": 4,
-     "sprite": "Village_structure.nmc_shed_alma_d4",
-     "atPx": [
-      1371.4,
-      156.4
-     ],
-     "fromPivotPx": [
-      -41.6,
-      -64.6
-     ],
-     "shows": false
-    },
-    {
-     "cell": 5,
-     "rigDir": 3,
-     "sprite": "Village_structure.nmc_shed_alma_d5",
-     "atPx": [
-      1748.4,
-      151.1
-     ],
-     "fromPivotPx": [
-      21.4,
-      -69.9
-     ],
-     "shows": false
-    },
-    {
-     "cell": 6,
-     "rigDir": 2,
-     "sprite": "Village_structure.nmc_shed_alma_d6",
-     "atPx": [
-      2112.8,
-      175.9
-     ],
-     "fromPivotPx": [
-      71.8,
-      -45.1
-     ],
-     "shows": false
-    },
-    {
-     "cell": 7,
-     "rigDir": 1,
-     "sprite": "Village_structure.nmc_shed_alma_d7",
-     "atPx": [
-      2435.2,
-      216.4
-     ],
-     "fromPivotPx": [
-      80.2,
-      -4.6
-     ],
-     "shows": false
-    }
-   ]
   }
- ]
+ ],
+ "strings": []
 }

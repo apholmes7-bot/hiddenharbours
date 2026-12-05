@@ -3,11 +3,11 @@
  "own": [
   {
    "path": "docs/art/rigs/nmc-warm-glass/warmGlass.cjs",
-   "sha256Lf": "6231f16542b47ebca9e6f82b5563d15802017b88ae7b891a97c9c889adc3bfe6"
+   "sha256Lf": "5f42b4862ec06e069c048192f178a315308787bd10490b3bfb51c62a7657309e"
   },
   {
    "path": "docs/art/rigs/nmc-warm-glass/bake.cjs",
-   "sha256Lf": "1b0773c5c3a6d3609d09c7b78869b639a5009518c4b4bea50575928956161572"
+   "sha256Lf": "3aa8fcf11398c38974c09394d6a7b1f4ddaa9ed9103be954770a7ced6ab28586"
   },
   {
    "path": "docs/art/rigs/nmc-warm-glass/lib/png.cjs",
@@ -19,7 +19,7 @@
   },
   {
    "path": "docs/art/rigs/nmc-warm-glass/lib/buildings.cjs",
-   "sha256Lf": "bb98733ee6000493988ea4cb5313c49b33cbc07beee8a3fd222c15a868ef8e30"
+   "sha256Lf": "915e8f50445f169c1350830ef4fba38c10f9a3f6f99b66a09bb1cb35d0f1aaee"
   }
  ],
  "kits": [
@@ -153,7 +153,7 @@
    "glow": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcFishPlant_exterior_glow.png",
    "glowSha256Pixels": "791d43a19b5ee7e6567198d91c2ea65e3e8f2466835e4d1301cc6a794abcf5f1",
    "lamps": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcFishPlant_exterior_lamps.json",
-   "lampsSha256Lf": "c8095e366a5121ea1806da9640cacc585cf1a4a8261acba2af0a1c9aa3a66bbc"
+   "lampsSha256Lf": "e04c3916699cb90eeb812c7c67d0d64a3d9f4e2ee916a22ac698e6a79b5cfdaa"
   },
   {
    "day": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcCommunityHall_exterior.png",
@@ -161,7 +161,7 @@
    "glow": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcCommunityHall_exterior_glow.png",
    "glowSha256Pixels": "eb38f6d30d2030222f805b2c376e5aa3588622b2785ebafd7f7bfdb0b0bcc5ad",
    "lamps": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcCommunityHall_exterior_lamps.json",
-   "lampsSha256Lf": "300122a3ad2f97a3f6836e6fd7361a3fcbc211157142f0021f4cf7e047474fd8"
+   "lampsSha256Lf": "9d8d958a33a1cd78a47c1177664c7e755c25e8c443cfa54040a2a4b3f8449013"
   },
   {
    "day": "Assets/_Project/Art/Sprites/NineMileCreek/SetPieces/SetPiece_officeTrailer.png",
@@ -169,7 +169,7 @@
    "glow": "Assets/_Project/Art/Sprites/NineMileCreek/SetPieces/SetPiece_officeTrailer_glow.png",
    "glowSha256Pixels": "a3443e6aa695723e76055b86aa993b05a9bb79a6a80602034d9bc1e5151367d2",
    "lamps": "Assets/_Project/Art/Sprites/NineMileCreek/SetPieces/SetPiece_officeTrailer_lamps.json",
-   "lampsSha256Lf": "8c896c7cd9ac418b7e9244e88b5b4de14902e82a2dc0f3cc1181c34fe6eba95a"
+   "lampsSha256Lf": "dc72896d7cb18497a7fbe39343533b601a212b72e23da13beefc90b0716f7265"
   },
   {
    "day": "Assets/_Project/Art/Sprites/NineMileCreek/SetPieces/SetPiece_restaurant.png",
@@ -177,7 +177,7 @@
    "glow": "Assets/_Project/Art/Sprites/NineMileCreek/SetPieces/SetPiece_restaurant_glow.png",
    "glowSha256Pixels": "9ecc47b07d104e8b73de536cd522753c8039d5c3598755a2a2e359d4ab7a9708",
    "lamps": "Assets/_Project/Art/Sprites/NineMileCreek/SetPieces/SetPiece_restaurant_lamps.json",
-   "lampsSha256Lf": "5100dbc1ef8c32a2fe3211926465a3cfe452d9284b235c35f6b3b870b2cea18d"
+   "lampsSha256Lf": "f7765d4fd255db7f321def37aadacb96a547b3017f24ab10b804e04553c9cf51"
   },
   {
    "day": "Assets/_Project/Art/Sprites/NineMileCreek/SetPieces/SetPiece_fishMarket.png",
@@ -185,7 +185,7 @@
    "glow": "Assets/_Project/Art/Sprites/NineMileCreek/SetPieces/SetPiece_fishMarket_glow.png",
    "glowSha256Pixels": "dc72977f6c2401a77ebbad475a5339dad9b2c453f7f17f57be9d91e5acdbf8f9",
    "lamps": "Assets/_Project/Art/Sprites/NineMileCreek/SetPieces/SetPiece_fishMarket_lamps.json",
-   "lampsSha256Lf": "d6369dae4f87549a06655cbe31f742686c41a0d2e2e7113cb9f8469127af7a12"
+   "lampsSha256Lf": "480d1a8f26826bfbad13ef8113610e50e42a8c3db41210ade85d84ffad31ebab"
   },
   {
    "day": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_leo.png",
@@ -193,7 +193,7 @@
    "glow": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_leo_glow.png",
    "glowSha256Pixels": "5e2789afd65fbc5580b2616b8b0411dbae761a08395156da54a9c6fe63e1e735",
    "lamps": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_leo_lamps.json",
-   "lampsSha256Lf": "29d8c8995a7c1175aa96d608b9e563c3757568f3f327aedc73eb1dc47bfb1fb9"
+   "lampsSha256Lf": "30ad6e7da909953275e9e647614104230abf2e39852faf5e217f9eb10b0c33db"
   },
   {
    "day": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_marie.png",
@@ -201,7 +201,7 @@
    "glow": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_marie_glow.png",
    "glowSha256Pixels": "c3042e7a7068787e88f3146558fb4bd9ccf401e45f9a77f55b24a297c0438b1a",
    "lamps": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_marie_lamps.json",
-   "lampsSha256Lf": "ea778028b62fd23f3ea9f2929f23a52a97d4df828d2c6c16c47fc950b738c761"
+   "lampsSha256Lf": "9e28cdd352f7f891e1595d913b4c6bf5cefbc12f2521cb7e664acfccaf455468"
   },
   {
    "day": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_yvette.png",
@@ -209,7 +209,7 @@
    "glow": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_yvette_glow.png",
    "glowSha256Pixels": "01b5bab75205acf27d94c695c093e4cfb33976f0b389efb7882b920e193611dd",
    "lamps": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_yvette_lamps.json",
-   "lampsSha256Lf": "42fc2081907396fd42d981a338bd0f6a975d76fd1f5acda29dbd858d562cd5ce"
+   "lampsSha256Lf": "112610e82cbbf0d25a470f82ec1b4a54ca9e9156f60f05ff2519c7a90686089d"
   },
   {
    "day": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_ross.png",
@@ -217,7 +217,7 @@
    "glow": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_ross_glow.png",
    "glowSha256Pixels": "46df999feb9c02234fb0296d85783ea287ab33a448f1411a2fe0fa2095d157af",
    "lamps": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_ross_lamps.json",
-   "lampsSha256Lf": "b5a88529bb8a1963f4824922c97a79fd830a9da31099a63bf6573a8427d42fe3"
+   "lampsSha256Lf": "84a1efe57c2415f5b77149e873e85bcc7a34f507633ba978a665da107e6833a2"
   },
   {
    "day": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_hughie.png",
@@ -225,7 +225,7 @@
    "glow": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_hughie_glow.png",
    "glowSha256Pixels": "a233e24afe4dbec26c4e3c55e499f9de1b0c8e63abc72d55173e70abe5c675f6",
    "lamps": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_hughie_lamps.json",
-   "lampsSha256Lf": "b95500ecf80e567871a98c7edc8196dbee9d919e12019bc59705bc5014fafd2d"
+   "lampsSha256Lf": "8fd5d0c02d66c58b4d6740743ab07ccf59220524a2a6e5cd374394bf95dcd87e"
   },
   {
    "day": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_celeste.png",
@@ -233,7 +233,7 @@
    "glow": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_celeste_glow.png",
    "glowSha256Pixels": "feb665ac2ce22e39e370809b44e59fc689d7184e2df6df0d6950c80aeedd15aa",
    "lamps": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_celeste_lamps.json",
-   "lampsSha256Lf": "dc4bad57a4467c84303bf88df252f126c52ea53435b1313691ad2cdfac003cb7"
+   "lampsSha256Lf": "dc205eb9db380477455db5a703799d40a321eda680868936780297148af11bd6"
   },
   {
    "day": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_alma.png",
@@ -241,7 +241,7 @@
    "glow": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_alma_glow.png",
    "glowSha256Pixels": "ca1d970cfe0c4cf8f82a13b8e31f3a1ef70e7c61c22640d628ce0b172213f2d2",
    "lamps": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_alma_lamps.json",
-   "lampsSha256Lf": "2a9499808005ff25abe15fd45e2f5774dd3b316a7f05a8324ec526001835d17f"
+   "lampsSha256Lf": "4f60cf0e77f31a1ffa9f1c7893b98d6eac88def61c2b2701d0007add423c700c"
   },
   {
    "day": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_dan.png",
@@ -249,7 +249,7 @@
    "glow": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_dan_glow.png",
    "glowSha256Pixels": "4a37d01bbef125b583c929ff70a616660f2c47b5aeb01db60b72f7aed352d715",
    "lamps": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_dan_lamps.json",
-   "lampsSha256Lf": "13bb73c76d7feeee7f15d5ca66b6ecc8669d5f3512e4e54e27f697dc7143aa18"
+   "lampsSha256Lf": "21e10416e34abcc189e5a416ae5da6234d0a9c07c3aca6751b7f1b629574f093"
   },
   {
    "day": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_bait_shed.png",
@@ -257,7 +257,7 @@
    "glow": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_bait_shed_glow.png",
    "glowSha256Pixels": "886e0fae2b44d6c0f9de346526a4069b6386ee8122ddebf556d72477e83a4638",
    "lamps": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_bait_shed_lamps.json",
-   "lampsSha256Lf": "0c234f1d633c9d58e4f7c4c44de8fef67795dcba6ae939d1feee63423596c8e1"
+   "lampsSha256Lf": "b4c75c44d758803ac7a6750e96531427541552d982735eebbb3434684ae20e4b"
   },
   {
    "day": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_trap_store.png",
@@ -265,7 +265,7 @@
    "glow": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_trap_store_glow.png",
    "glowSha256Pixels": "9ee58ba782373aae44a3b148f5b7b66560ba4a8475721c09349c7b87cabc485c",
    "lamps": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_trap_store_lamps.json",
-   "lampsSha256Lf": "214961458a2b9ab3ac2d2a2f9895f14d9fac49526138385998f65b13886fc95f"
+   "lampsSha256Lf": "e1dc45aeafe5a9c61485b7019f77f597dd45742f9ab1faa8e32b21381459a8e1"
   },
   {
    "day": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_cold_store.png",
@@ -273,7 +273,7 @@
    "glow": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_cold_store_glow.png",
    "glowSha256Pixels": "6656c2886d426310efd911d0a4a07af46fa8585ac337667d62515530f82aadda",
    "lamps": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_cold_store_lamps.json",
-   "lampsSha256Lf": "e40633a8e43e7b884cb97c50f23e4b15739977924fae91a0c272e871bf5cb31b"
+   "lampsSha256Lf": "1f4948a5c88798f8d10cbd232339da10c617de8232ad5355b90956f8af6170fe"
   },
   {
    "day": "Assets/_Project/Art/Sprites/NineMileCreek/Yard/SetPiece_shed.png",
@@ -281,7 +281,7 @@
    "glow": "Assets/_Project/Art/Sprites/NineMileCreek/Yard/SetPiece_shed_glow.png",
    "glowSha256Pixels": "d8af6acbcd4ccdae83e1bdb04f10c819639b6cb497691af07b43f43724c1a7ff",
    "lamps": "Assets/_Project/Art/Sprites/NineMileCreek/Yard/SetPiece_shed_lamps.json",
-   "lampsSha256Lf": "64e54f20deea88b714975597d09cfb7906a97cf2e6baf208d745577aff0c3ddd"
+   "lampsSha256Lf": "d8e802cec76638581cd8749950be40b443c8bf3d6aa680d9de15df8eee315fd1"
   }
  ]
 }
