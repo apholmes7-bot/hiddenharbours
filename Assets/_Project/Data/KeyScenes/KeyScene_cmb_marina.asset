@@ -1,0 +1,4593 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c5d4ebc05de4cf6957872faaf3cb719, type: 3}
+  m_Name: KeyScene_cmb_marina
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.KeySceneDef
+  Id: keyscene.cmb_marina
+  DisplayName: 'The marina: its basin, floats and slips, the bulkhead, the jetty, the breakwater and the ramp'
+  RegionId: region.cumberland
+  Source: 'Assets/_Project/Data/Terrain/CumberlandGround/plan.json, sha256 26e65c680ea99c24dab713eb3654bd85820077a4787988b0d8473deb1bab3db1; Assets/_Project/Data/Terrain/CumberlandGround/CumberlandSeabed_HeightTex_plan.png, sha256 649a864b7b55a6449f66a91db9194aaafbd4a883a5e1b9dd6f65181e9dd06718; written by docs/design/cmb-key-scenes/tools/cmb_key_scenes.py'
+  Placed: 0
+  Pieces:
+  - Id: structure.cmb_bulkhead_00
+    Kind: setPiece
+    Owner: CMB1
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: bulkheadFace
+    State: 
+    At: {x: 186, y: -126}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -126
+    Layer: raised
+    Walk: 'a wall: the apron’s edge, its cap walked over'
+    Collider: 'the face, a line along the run'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the bulkhead face, an 8 m run"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[8, 0.6, 9.4]'
+    - Key: cmb.source
+      Value: '"apron.cmb_marina (plan.json grading)"'
+    - Key: cmb.faceFrom
+      Value: '3.4'
+    - Key: cmb.faceTo
+      Value: '-6'
+    - Key: cmb.note
+      Value: '"vertical, timber-capped steel sheet piling; rough at its foot"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_bulkhead_01
+    Kind: setPiece
+    Owner: CMB1
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: bulkheadFace
+    State: 
+    At: {x: 194, y: -126}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -126
+    Layer: raised
+    Walk: 'a wall: the apron’s edge, its cap walked over'
+    Collider: 'the face, a line along the run'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the bulkhead face, an 8 m run"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[8, 0.6, 9.4]'
+    - Key: cmb.source
+      Value: '"apron.cmb_marina (plan.json grading)"'
+    - Key: cmb.faceFrom
+      Value: '3.4'
+    - Key: cmb.faceTo
+      Value: '-6'
+    - Key: cmb.note
+      Value: '"vertical, timber-capped steel sheet piling; rough at its foot"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_bulkhead_02
+    Kind: setPiece
+    Owner: CMB1
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: bulkheadFace
+    State: 
+    At: {x: 202, y: -126}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -126
+    Layer: raised
+    Walk: 'a wall: the apron’s edge, its cap walked over'
+    Collider: 'the face, a line along the run'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the bulkhead face, an 8 m run"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[8, 0.6, 9.4]'
+    - Key: cmb.source
+      Value: '"apron.cmb_marina (plan.json grading)"'
+    - Key: cmb.faceFrom
+      Value: '3.4'
+    - Key: cmb.faceTo
+      Value: '-6'
+    - Key: cmb.note
+      Value: '"vertical, timber-capped steel sheet piling; rough at its foot"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_bulkhead_03
+    Kind: setPiece
+    Owner: CMB1
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: bulkheadFace
+    State: 
+    At: {x: 210, y: -126}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -126
+    Layer: raised
+    Walk: 'a wall: the apron’s edge, its cap walked over'
+    Collider: 'the face, a line along the run'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the bulkhead face, an 8 m run"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[8, 0.6, 9.4]'
+    - Key: cmb.source
+      Value: '"apron.cmb_marina (plan.json grading)"'
+    - Key: cmb.faceFrom
+      Value: '3.4'
+    - Key: cmb.faceTo
+      Value: '-6'
+    - Key: cmb.note
+      Value: '"vertical, timber-capped steel sheet piling; rough at its foot"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_bulkhead_04
+    Kind: setPiece
+    Owner: CMB1
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: bulkheadFace
+    State: 
+    At: {x: 218, y: -126}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -126
+    Layer: raised
+    Walk: 'a wall: the apron’s edge, its cap walked over'
+    Collider: 'the face, a line along the run'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the bulkhead face, an 8 m run"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[8, 0.6, 9.4]'
+    - Key: cmb.source
+      Value: '"apron.cmb_marina (plan.json grading)"'
+    - Key: cmb.faceFrom
+      Value: '3.4'
+    - Key: cmb.faceTo
+      Value: '-6'
+    - Key: cmb.note
+      Value: '"vertical, timber-capped steel sheet piling; rough at its foot"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_bulkhead_05
+    Kind: setPiece
+    Owner: CMB1
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: bulkheadFace
+    State: 
+    At: {x: 226, y: -126}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -126
+    Layer: raised
+    Walk: 'a wall: the apron’s edge, its cap walked over'
+    Collider: 'the face, a line along the run'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the bulkhead face, an 8 m run"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[8, 0.6, 9.4]'
+    - Key: cmb.source
+      Value: '"apron.cmb_marina (plan.json grading)"'
+    - Key: cmb.faceFrom
+      Value: '3.4'
+    - Key: cmb.faceTo
+      Value: '-6'
+    - Key: cmb.note
+      Value: '"vertical, timber-capped steel sheet piling; rough at its foot"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_bulkhead_06
+    Kind: setPiece
+    Owner: CMB1
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: bulkheadFace
+    State: 
+    At: {x: 234, y: -126}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -126
+    Layer: raised
+    Walk: 'a wall: the apron’s edge, its cap walked over'
+    Collider: 'the face, a line along the run'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the bulkhead face, an 8 m run"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[8, 0.6, 9.4]'
+    - Key: cmb.source
+      Value: '"apron.cmb_marina (plan.json grading)"'
+    - Key: cmb.faceFrom
+      Value: '3.4'
+    - Key: cmb.faceTo
+      Value: '-6'
+    - Key: cmb.note
+      Value: '"vertical, timber-capped steel sheet piling; rough at its foot"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_bulkhead_07
+    Kind: setPiece
+    Owner: CMB1
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: bulkheadFace
+    State: 
+    At: {x: 242, y: -126}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -126
+    Layer: raised
+    Walk: 'a wall: the apron’s edge, its cap walked over'
+    Collider: 'the face, a line along the run'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the bulkhead face, an 8 m run"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[8, 0.6, 9.4]'
+    - Key: cmb.source
+      Value: '"apron.cmb_marina (plan.json grading)"'
+    - Key: cmb.faceFrom
+      Value: '3.4'
+    - Key: cmb.faceTo
+      Value: '-6'
+    - Key: cmb.note
+      Value: '"vertical, timber-capped steel sheet piling; rough at its foot"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_bulkhead_08
+    Kind: setPiece
+    Owner: CMB1
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: bulkheadFace
+    State: 
+    At: {x: 250, y: -126}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -126
+    Layer: raised
+    Walk: 'a wall: the apron’s edge, its cap walked over'
+    Collider: 'the face, a line along the run'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the bulkhead face, an 8 m run"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[8, 0.6, 9.4]'
+    - Key: cmb.source
+      Value: '"apron.cmb_marina (plan.json grading)"'
+    - Key: cmb.faceFrom
+      Value: '3.4'
+    - Key: cmb.faceTo
+      Value: '-6'
+    - Key: cmb.note
+      Value: '"vertical, timber-capped steel sheet piling; rough at its foot"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_bulkhead_09
+    Kind: setPiece
+    Owner: CMB1
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: bulkheadFace
+    State: 
+    At: {x: 258, y: -126}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -126
+    Layer: raised
+    Walk: 'a wall: the apron’s edge, its cap walked over'
+    Collider: 'the face, a line along the run'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the bulkhead face, an 8 m run"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[8, 0.6, 9.4]'
+    - Key: cmb.source
+      Value: '"apron.cmb_marina (plan.json grading)"'
+    - Key: cmb.faceFrom
+      Value: '3.4'
+    - Key: cmb.faceTo
+      Value: '-6'
+    - Key: cmb.note
+      Value: '"vertical, timber-capped steel sheet piling; rough at its foot"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_bulkhead_10
+    Kind: setPiece
+    Owner: CMB1
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: bulkheadFace
+    State: 
+    At: {x: 266, y: -126}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -126
+    Layer: raised
+    Walk: 'a wall: the apron’s edge, its cap walked over'
+    Collider: 'the face, a line along the run'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the bulkhead face, an 8 m run"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[8, 0.6, 9.4]'
+    - Key: cmb.source
+      Value: '"apron.cmb_marina (plan.json grading)"'
+    - Key: cmb.faceFrom
+      Value: '3.4'
+    - Key: cmb.faceTo
+      Value: '-6'
+    - Key: cmb.note
+      Value: '"vertical, timber-capped steel sheet piling; rough at its foot"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_bulkhead_11
+    Kind: setPiece
+    Owner: CMB1
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: bulkheadFace
+    State: 
+    At: {x: 274, y: -126}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -126
+    Layer: raised
+    Walk: 'a wall: the apron’s edge, its cap walked over'
+    Collider: 'the face, a line along the run'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the bulkhead face, an 8 m run"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[8, 0.6, 9.4]'
+    - Key: cmb.source
+      Value: '"apron.cmb_marina (plan.json grading)"'
+    - Key: cmb.faceFrom
+      Value: '3.4'
+    - Key: cmb.faceTo
+      Value: '-6'
+    - Key: cmb.note
+      Value: '"vertical, timber-capped steel sheet piling; rough at its foot"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_bulkhead_12
+    Kind: setPiece
+    Owner: CMB1
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: bulkheadFace
+    State: 
+    At: {x: 282, y: -126}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -126
+    Layer: raised
+    Walk: 'a wall: the apron’s edge, its cap walked over'
+    Collider: 'the face, a line along the run'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the bulkhead face, an 8 m run"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[8, 0.6, 9.4]'
+    - Key: cmb.source
+      Value: '"apron.cmb_marina (plan.json grading)"'
+    - Key: cmb.faceFrom
+      Value: '3.4'
+    - Key: cmb.faceTo
+      Value: '-6'
+    - Key: cmb.note
+      Value: '"vertical, timber-capped steel sheet piling; rough at its foot"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_bulkhead_return_w
+    Kind: setPiece
+    Owner: CMB1
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: bulkheadReturn
+    State: 
+    At: {x: 182, y: -124}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the bulkhead’s west return"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.6, 4, 9.4]'
+    - Key: cmb.source
+      Value: '"apron.cmb_marina (plan.json grading)"'
+    - Key: cmb.question
+      Value: '"Q6"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_bulkhead_return_e
+    Kind: setPiece
+    Owner: CMB1
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: bulkheadReturn
+    State: 
+    At: {x: 286, y: -124}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the bulkhead’s east return"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.6, 4, 9.4]'
+    - Key: cmb.source
+      Value: '"apron.cmb_marina (plan.json grading)"'
+    - Key: cmb.question
+      Value: '"Q6"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: dock.cmb_main_pier
+    Kind: setPiece
+    Owner: CMB4
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: fixedPier
+    State: 
+    At: {x: 225, y: -133.75}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: 'on: its deck at the apron’s height'
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the main pier, fixed on piles"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[3, 15.5]'
+    - Key: cmb.source
+      Value: '"dock.cmb_main_pier (plan.json marina.docks)"'
+    - Key: cmb.question
+      Value: '"Q3"'
+    - Key: cmb.planLength
+      Value: '32'
+    - Key: cmb.piles
+      Value: '"timber piles every 3 m, cross-braced"'
+    - Key: cmb.deck
+      Value: '"timber, 3 m wide, curbs and cleats"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_main_gangway
+    Kind: setPiece
+    Owner: CMB4
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: gangway
+    State: 
+    At: {x: 225, y: -149.5}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: 'stairs: its treads, between its rails'
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the gangway from the pier head down to the T-head"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.size
+      Value: '[1.2, 16]'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo gangway (nmc-marina-kit/marinaRig.js, marinaGangway.js), baked in tide steps as NineMileCreek/WaterSide *_gangway_s0..s8"'
+    - Key: cmb.question
+      Value: '"Q3"'
+    - Key: cmb.top
+      Value: '3.4'
+    - Key: cmb.bottomRidesTide
+      Value: '0.5'
+    - Key: cmb.tideSteps
+      Value: '9'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: dock.cmb_t_head
+    Kind: setPiece
+    Owner: CMB4
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: walkwayFloat
+    State: 
+    At: {x: 227, y: -158}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the T-head float, its outer face the visitors’ berth"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.size
+      Value: '[50, 3]'
+    - Key: cmb.source
+      Value: '"dock.cmb_t_head (plan.json marina.docks)"'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo float (composite hull) in 10 m modules"'
+    - Key: cmb.freeboard
+      Value: '0.5'
+    - Key: cmb.riding
+      Value: '"the tide, 0.5 m over it"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: dock.cmb_east_pier
+    Kind: setPiece
+    Owner: CMB4
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: walkwayFloat
+    State: 
+    At: {x: 252, y: -137}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the east pier float"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.size
+      Value: '[2.4, 22]'
+    - Key: cmb.source
+      Value: '"dock.cmb_east_pier (plan.json marina.docks)"'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo float (composite hull)"'
+    - Key: cmb.question
+      Value: '"Q3"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_east_gangway
+    Kind: setPiece
+    Owner: CMB4
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: gangway
+    State: 
+    At: {x: 252, y: -134}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: stairs
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the gangway from the bulkhead down to the east pier"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.size
+      Value: '[1.2, 16]'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo gangway, tide steps"'
+    - Key: cmb.question
+      Value: '"Q3"'
+    - Key: cmb.top
+      Value: '3.4'
+    - Key: cmb.bottomRidesTide
+      Value: '0.5'
+    - Key: cmb.tideSteps
+      Value: '9'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: dock.cmb_main_finger_1
+    Kind: setPiece
+    Owner: CMB4
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: fingerFloat
+    State: 
+    At: {x: 217.5, y: -128.5}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a finger float, 12 m"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.size
+      Value: '[12.0, 1]'
+    - Key: cmb.source
+      Value: '"dock.cmb_main_pier_fingers (plan.json marina.docks)"'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo finger"'
+    - Key: cmb.question
+      Value: '"Q3"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: dock.cmb_main_finger_2
+    Kind: setPiece
+    Owner: CMB4
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: fingerFloat
+    State: 
+    At: {x: 217.5, y: -135}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a finger float, 12 m"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.size
+      Value: '[12.0, 1]'
+    - Key: cmb.source
+      Value: '"dock.cmb_main_pier_fingers (plan.json marina.docks)"'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo finger"'
+    - Key: cmb.question
+      Value: '"Q3"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: dock.cmb_main_finger_3
+    Kind: setPiece
+    Owner: CMB4
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: fingerFloat
+    State: 
+    At: {x: 217.5, y: -141.5}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a finger float, 12 m"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.size
+      Value: '[12.0, 1]'
+    - Key: cmb.source
+      Value: '"dock.cmb_main_pier_fingers (plan.json marina.docks)"'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo finger"'
+    - Key: cmb.question
+      Value: '"Q3"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: dock.cmb_main_finger_4
+    Kind: setPiece
+    Owner: CMB4
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: fingerFloat
+    State: 
+    At: {x: 217.5, y: -148}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a finger float, 12 m"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.size
+      Value: '[12.0, 1]'
+    - Key: cmb.source
+      Value: '"dock.cmb_main_pier_fingers (plan.json marina.docks)"'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo finger"'
+    - Key: cmb.question
+      Value: '"Q3"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: dock.cmb_main_finger_5
+    Kind: setPiece
+    Owner: CMB4
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: fingerFloat
+    State: 
+    At: {x: 217.5, y: -154.5}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a finger float, 12 m"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.size
+      Value: '[12.0, 1]'
+    - Key: cmb.source
+      Value: '"dock.cmb_main_pier_fingers (plan.json marina.docks)"'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo finger"'
+    - Key: cmb.question
+      Value: '"Q3"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: dock.cmb_east_finger_1
+    Kind: setPiece
+    Owner: CMB4
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: fingerFloat
+    State: 
+    At: {x: 246.8, y: -128.5}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a finger float, 8 m"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.size
+      Value: '[8.0, 1]'
+    - Key: cmb.source
+      Value: '"dock.cmb_east_pier_fingers (plan.json marina.docks)"'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo finger"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: dock.cmb_east_finger_2
+    Kind: setPiece
+    Owner: CMB4
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: fingerFloat
+    State: 
+    At: {x: 246.8, y: -133}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a finger float, 8 m"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.size
+      Value: '[8.0, 1]'
+    - Key: cmb.source
+      Value: '"dock.cmb_east_pier_fingers (plan.json marina.docks)"'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo finger"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: dock.cmb_east_finger_3
+    Kind: setPiece
+    Owner: CMB4
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: fingerFloat
+    State: 
+    At: {x: 246.8, y: -137.5}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a finger float, 8 m"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.size
+      Value: '[8.0, 1]'
+    - Key: cmb.source
+      Value: '"dock.cmb_east_pier_fingers (plan.json marina.docks)"'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo finger"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: dock.cmb_east_finger_4
+    Kind: setPiece
+    Owner: CMB4
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: fingerFloat
+    State: 
+    At: {x: 246.8, y: -142}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a finger float, 8 m"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.size
+      Value: '[8.0, 1]'
+    - Key: cmb.source
+      Value: '"dock.cmb_east_pier_fingers (plan.json marina.docks)"'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo finger"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: dock.cmb_east_finger_5
+    Kind: setPiece
+    Owner: CMB4
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: fingerFloat
+    State: 
+    At: {x: 246.8, y: -146.5}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a finger float, 8 m"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.size
+      Value: '[8.0, 1]'
+    - Key: cmb.source
+      Value: '"dock.cmb_east_pier_fingers (plan.json marina.docks)"'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo finger"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: dock.cmb_bar_float
+    Kind: setPiece
+    Owner: CMB4
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: barFloat
+    State: 
+    At: {x: 258.4, y: -137}
+    Z: 0.6
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the bar float, the owner’s floating performance area"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.size
+      Value: '[10, 18]'
+    - Key: cmb.source
+      Value: '"dock.cmb_bar_float (plan.json marina.docks)"'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo venue family (marinaRig.js): bar, stage, festoons"'
+    - Key: cmb.question
+      Value: '"Q9"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_float_bar
+    Kind: building
+    Owner: CMB4
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: venueBar
+    State: 
+    At: {x: 258.4, y: -130.5}
+    Z: 0.6
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -132.5
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the bar: the bar at the float''s north end, its counter facing south over the deck to the stage"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.size
+      Value: '[8.0, 4.0]'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo venue family"'
+    - Key: cmb.question
+      Value: '"Q9"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_float_stage
+    Kind: setPiece
+    Owner: CMB4
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: venueStage
+    State: 
+    At: {x: 258.4, y: -143.25}
+    Z: 0.6
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 0
+    HasSortY: 1
+    SortY: -145.5
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the stage: the stage at the float''s south end, facing north over the deck to the bar and the apron beyond"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.size
+      Value: '[7.0, 4.5]'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo venue family"'
+    - Key: cmb.question
+      Value: '"Q9"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_fuel_pump_gas
+    Kind: setPiece
+    Owner: CMB4
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: fuelPump
+    State: 
+    At: {x: 238, y: -156.9}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 0
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the gasoline pump"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.7, 0.5, 1.6]'
+    - Key: cmb.source
+      Value: '"dock.cmb_t_head: the fuel pump and the pump-out on its north face"'
+    - Key: cmb.reuse
+      Value: '"candidates: GasStation dispenser_sDock, Utility fuelPump (look-rule check owed)"'
+    - Key: cmb.question
+      Value: '"Q4"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_fuel_pump_diesel
+    Kind: setPiece
+    Owner: CMB4
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: fuelPump
+    State: 
+    At: {x: 242, y: -156.9}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 0
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the diesel pump"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.7, 0.5, 1.6]'
+    - Key: cmb.source
+      Value: '"dock.cmb_t_head: the fuel pump and the pump-out on its north face"'
+    - Key: cmb.reuse
+      Value: '"candidates: GasStation dispenser_sDock, Utility fuelPump (look-rule check owed)"'
+    - Key: cmb.question
+      Value: '"Q4"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_pump_out
+    Kind: setPiece
+    Owner: CMB4
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: pumpOut
+    State: 
+    At: {x: 246.5, y: -156.9}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 0
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the sewage pump-out"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.7, 0.5, 1.6]'
+    - Key: cmb.source
+      Value: '"dock.cmb_t_head: the fuel pump and the pump-out on its north face"'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo pump-out (marinaRig.js)"'
+    - Key: cmb.question
+      Value: '"Q4"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_fuel_locker
+    Kind: setPiece
+    Owner: CMB4
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: fuelLocker
+    State: 
+    At: {x: 241, y: -157.9}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the fuel attendant’s locker: hose reels, spill kit, the FUEL board"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[2.2, 1.2, 2.1]'
+    - Key: cmb.question
+      Value: '"Q4"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_fuel_sign
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: signBoard
+    State: 
+    At: {x: 241, y: -158.55}
+    Z: 2.4
+    StandsOn: mount
+    MountHost: structure.cmb_fuel_locker
+    MountAnchor: its south face
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: 'none: on the wall'
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a sign board with two gooseneck lamps"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.lettering
+      Value: '"FUEL"'
+    - Key: cmb.lamps
+      Value: '"two goosenecks over the board, lit dusk to dawn"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_pedestal_01
+    Kind: setPiece
+    Owner: CMB4
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: utilityPedestal
+    State: 
+    At: {x: 223.9, y: -128.5}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a power and water pedestal: two outlets, two taps, a light dome"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.size
+      Value: '[0.35, 0.35, 1.1]'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo utility pedestal (marinaRig.js)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_pedestal_02
+    Kind: setPiece
+    Owner: CMB4
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: utilityPedestal
+    State: 
+    At: {x: 223.9, y: -135}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a power and water pedestal: two outlets, two taps, a light dome"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.size
+      Value: '[0.35, 0.35, 1.1]'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo utility pedestal (marinaRig.js)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_pedestal_03
+    Kind: setPiece
+    Owner: CMB4
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: utilityPedestal
+    State: 
+    At: {x: 223.9, y: -141.5}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a power and water pedestal: two outlets, two taps, a light dome"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.size
+      Value: '[0.35, 0.35, 1.1]'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo utility pedestal (marinaRig.js)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_pedestal_04
+    Kind: setPiece
+    Owner: CMB4
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: utilityPedestal
+    State: 
+    At: {x: 223.9, y: -148}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a power and water pedestal: two outlets, two taps, a light dome"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.size
+      Value: '[0.35, 0.35, 1.1]'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo utility pedestal (marinaRig.js)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_pedestal_05
+    Kind: setPiece
+    Owner: CMB4
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: utilityPedestal
+    State: 
+    At: {x: 223.9, y: -154.5}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a power and water pedestal: two outlets, two taps, a light dome"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.size
+      Value: '[0.35, 0.35, 1.1]'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo utility pedestal (marinaRig.js)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_pedestal_06
+    Kind: setPiece
+    Owner: CMB4
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: utilityPedestal
+    State: 
+    At: {x: 251.1, y: -128.5}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a power and water pedestal: two outlets, two taps, a light dome"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.size
+      Value: '[0.35, 0.35, 1.1]'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo utility pedestal (marinaRig.js)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_pedestal_07
+    Kind: setPiece
+    Owner: CMB4
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: utilityPedestal
+    State: 
+    At: {x: 251.1, y: -133}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a power and water pedestal: two outlets, two taps, a light dome"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.size
+      Value: '[0.35, 0.35, 1.1]'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo utility pedestal (marinaRig.js)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_pedestal_08
+    Kind: setPiece
+    Owner: CMB4
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: utilityPedestal
+    State: 
+    At: {x: 251.1, y: -137.5}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a power and water pedestal: two outlets, two taps, a light dome"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.size
+      Value: '[0.35, 0.35, 1.1]'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo utility pedestal (marinaRig.js)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_pedestal_09
+    Kind: setPiece
+    Owner: CMB4
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: utilityPedestal
+    State: 
+    At: {x: 251.1, y: -142}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a power and water pedestal: two outlets, two taps, a light dome"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.size
+      Value: '[0.35, 0.35, 1.1]'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo utility pedestal (marinaRig.js)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_pedestal_10
+    Kind: setPiece
+    Owner: CMB4
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: utilityPedestal
+    State: 
+    At: {x: 251.1, y: -146.5}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a power and water pedestal: two outlets, two taps, a light dome"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.size
+      Value: '[0.35, 0.35, 1.1]'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo utility pedestal (marinaRig.js)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_pedestal_11
+    Kind: setPiece
+    Owner: CMB4
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: utilityPedestal
+    State: 
+    At: {x: 210, y: -159.2}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a power and water pedestal: two outlets, two taps, a light dome"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.size
+      Value: '[0.35, 0.35, 1.1]'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo utility pedestal (marinaRig.js)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_pedestal_12
+    Kind: setPiece
+    Owner: CMB4
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: utilityPedestal
+    State: 
+    At: {x: 220, y: -159.2}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a power and water pedestal: two outlets, two taps, a light dome"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.size
+      Value: '[0.35, 0.35, 1.1]'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo utility pedestal (marinaRig.js)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_pedestal_13
+    Kind: setPiece
+    Owner: CMB4
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: utilityPedestal
+    State: 
+    At: {x: 230, y: -159.2}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a power and water pedestal: two outlets, two taps, a light dome"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.size
+      Value: '[0.35, 0.35, 1.1]'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo utility pedestal (marinaRig.js)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_pedestal_14
+    Kind: setPiece
+    Owner: CMB4
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: utilityPedestal
+    State: 
+    At: {x: 240, y: -159.2}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a power and water pedestal: two outlets, two taps, a light dome"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.size
+      Value: '[0.35, 0.35, 1.1]'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo utility pedestal (marinaRig.js)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_pedestal_15
+    Kind: setPiece
+    Owner: CMB4
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: utilityPedestal
+    State: 
+    At: {x: 226.2, y: -132}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a power and water pedestal: two outlets, two taps, a light dome"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.size
+      Value: '[0.35, 0.35, 1.1]'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo utility pedestal (marinaRig.js)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_pedestal_16
+    Kind: setPiece
+    Owner: CMB4
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: utilityPedestal
+    State: 
+    At: {x: 226.2, y: -140}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a power and water pedestal: two outlets, two taps, a light dome"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.size
+      Value: '[0.35, 0.35, 1.1]'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo utility pedestal (marinaRig.js)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_pedestal_17
+    Kind: setPiece
+    Owner: CMB4
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: utilityPedestal
+    State: 
+    At: {x: 263, y: -137}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a power and water pedestal: two outlets, two taps, a light dome"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.size
+      Value: '[0.35, 0.35, 1.1]'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo utility pedestal (marinaRig.js)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_dock_box_1
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: dockBox
+    State: 
+    At: {x: 224, y: -131.75}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a dock box: a white fibreglass locker with a lid"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.5, 0.7, 0.8]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_dock_box_2
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: dockBox
+    State: 
+    At: {x: 224, y: -138.25}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a dock box: a white fibreglass locker with a lid"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.5, 0.7, 0.8]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_dock_box_3
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: dockBox
+    State: 
+    At: {x: 251.2, y: -130.75}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a dock box: a white fibreglass locker with a lid"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.5, 0.7, 0.8]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_dock_box_4
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: dockBox
+    State: 
+    At: {x: 251.2, y: -139.75}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a dock box: a white fibreglass locker with a lid"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.5, 0.7, 0.8]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_dock_box_5
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: dockBox
+    State: 
+    At: {x: 215, y: -157.5}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a dock box: a white fibreglass locker with a lid"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.5, 0.7, 0.8]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_dock_box_6
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: dockBox
+    State: 
+    At: {x: 232, y: -157.5}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a dock box: a white fibreglass locker with a lid"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.5, 0.7, 0.8]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_dock_cart_1
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: dockCart
+    State: 
+    At: {x: 221, y: -124.4}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a dock cart: a deep tub on two wheels"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.8, 1.4, 0.9]'
+    - Key: cmb.reuse
+      Value: '"candidate: Wharf/Decor dockCart (look-rule check owed)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_dock_cart_2
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: dockCart
+    State: 
+    At: {x: 230, y: -124.4}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a dock cart: a deep tub on two wheels"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.8, 1.4, 0.9]'
+    - Key: cmb.reuse
+      Value: '"candidate: Wharf/Decor dockCart (look-rule check owed)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_dock_cart_3
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: dockCart
+    State: 
+    At: {x: 248, y: -124.4}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a dock cart: a deep tub on two wheels"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.8, 1.4, 0.9]'
+    - Key: cmb.reuse
+      Value: '"candidate: Wharf/Decor dockCart (look-rule check owed)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_life_ring_1
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'NmcSetPieces 1.4.0 (docs/art/rigs/nmc-set-pieces-kit/nmcSetPieces.js), lifeRingPost'
+    Piece: lifeRingPost
+    State: 
+    At: {x: 203, y: -159.2}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a life ring on its post"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.reuse
+      Value: '"Assets/_Project/Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_lifeRingPost.png"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_life_ring_2
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'NmcSetPieces 1.4.0 (docs/art/rigs/nmc-set-pieces-kit/nmcSetPieces.js), lifeRingPost'
+    Piece: lifeRingPost
+    State: 
+    At: {x: 251, y: -159.2}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a life ring on its post"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.reuse
+      Value: '"Assets/_Project/Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_lifeRingPost.png"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_life_ring_3
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'NmcSetPieces 1.4.0 (docs/art/rigs/nmc-set-pieces-kit/nmcSetPieces.js), lifeRingPost'
+    Piece: lifeRingPost
+    State: 
+    At: {x: 253.4, y: -147.6}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a life ring on its post"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.reuse
+      Value: '"Assets/_Project/Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_lifeRingPost.png"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_life_ring_4
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'NmcSetPieces 1.4.0 (docs/art/rigs/nmc-set-pieces-kit/nmcSetPieces.js), lifeRingPost'
+    Piece: lifeRingPost
+    State: 
+    At: {x: 205, y: -125}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a life ring on its post"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.reuse
+      Value: '"Assets/_Project/Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_lifeRingPost.png"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_life_ring_5
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'NmcSetPieces 1.4.0 (docs/art/rigs/nmc-set-pieces-kit/nmcSetPieces.js), lifeRingPost'
+    Piece: lifeRingPost
+    State: 
+    At: {x: 270, y: -125}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a life ring on its post"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.reuse
+      Value: '"Assets/_Project/Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_lifeRingPost.png"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_dock_lamp_01
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: marinaLamp
+    State: 
+    At: {x: 226.4, y: -134}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a marina lamp: a 3.5 m post, a hooded lantern"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.3, 0.3, 3.5]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_dock_lamp_02
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: marinaLamp
+    State: 
+    At: {x: 206, y: -156.9}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a marina lamp: a 3.5 m post, a hooded lantern"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.3, 0.3, 3.5]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_dock_lamp_03
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: marinaLamp
+    State: 
+    At: {x: 218, y: -156.9}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a marina lamp: a 3.5 m post, a hooded lantern"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.3, 0.3, 3.5]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_dock_lamp_04
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: marinaLamp
+    State: 
+    At: {x: 232, y: -156.9}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a marina lamp: a 3.5 m post, a hooded lantern"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.3, 0.3, 3.5]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_dock_lamp_05
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: marinaLamp
+    State: 
+    At: {x: 251.5, y: -156.9}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a marina lamp: a 3.5 m post, a hooded lantern"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.3, 0.3, 3.5]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_dock_lamp_06
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: marinaLamp
+    State: 
+    At: {x: 253.4, y: -131}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a marina lamp: a 3.5 m post, a hooded lantern"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.3, 0.3, 3.5]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_dock_lamp_07
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: marinaLamp
+    State: 
+    At: {x: 253.4, y: -144}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a marina lamp: a 3.5 m post, a hooded lantern"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.3, 0.3, 3.5]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_dock_lamp_08
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: marinaLamp
+    State: 
+    At: {x: 190, y: -125}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a marina lamp: a 3.5 m post, a hooded lantern"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.3, 0.3, 3.5]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_dock_lamp_09
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: marinaLamp
+    State: 
+    At: {x: 213, y: -125}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a marina lamp: a 3.5 m post, a hooded lantern"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.3, 0.3, 3.5]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_dock_lamp_10
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: marinaLamp
+    State: 
+    At: {x: 238, y: -125}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a marina lamp: a 3.5 m post, a hooded lantern"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.3, 0.3, 3.5]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_dock_lamp_11
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: marinaLamp
+    State: 
+    At: {x: 262, y: -125}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a marina lamp: a 3.5 m post, a hooded lantern"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.3, 0.3, 3.5]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_dock_lamp_12
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: marinaLamp
+    State: 
+    At: {x: 282, y: -125}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a marina lamp: a 3.5 m post, a hooded lantern"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.3, 0.3, 3.5]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_gate_main
+    Kind: setPiece
+    Owner: CMB4
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: gangwayGate
+    State: 
+    At: {x: 225, y: -141.2}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the gate at a gangway’s head"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.size
+      Value: '[1.4, 0.2, 2.1]'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo security gate (marinaRig.js)"'
+    - Key: cmb.question
+      Value: '"Q3"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_gate_east
+    Kind: setPiece
+    Owner: CMB4
+    Kit: MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)
+    Piece: gangwayGate
+    State: 
+    At: {x: 252, y: -126.4}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the gate at a gangway’s head"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.size
+      Value: '[1.4, 0.2, 2.1]'
+    - Key: cmb.reuse
+      Value: '"MarinaGeo security gate (marinaRig.js)"'
+    - Key: cmb.question
+      Value: '"Q3"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_breakwater_00
+    Kind: setPiece
+    Owner: CMB1
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: rubbleMound
+    State: 
+    At: {x: 292.63, y: -172.02}
+    Z: 3.6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 5
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: 'rough: walkable on its crest, blocked on its sides'
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the breakwater, a 7.9 m run of armour stone"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[7.85, 34.8]'
+    - Key: cmb.source
+      Value: '"ridge.cmb_breakwater (plan.json water.shapes)"'
+    - Key: cmb.crest
+      Value: '3.6'
+    - Key: cmb.run
+      Value: '[-0.857, -0.514]'
+    - Key: cmb.stone
+      Value: '"rough grey granite armour, 1 to 2 m blocks"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_breakwater_01
+    Kind: setPiece
+    Owner: CMB1
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: rubbleMound
+    State: 
+    At: {x: 285.9, y: -176.06}
+    Z: 3.6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 5
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: 'rough: walkable on its crest, blocked on its sides'
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the breakwater, a 7.9 m run of armour stone"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[7.85, 34.8]'
+    - Key: cmb.source
+      Value: '"ridge.cmb_breakwater (plan.json water.shapes)"'
+    - Key: cmb.crest
+      Value: '3.6'
+    - Key: cmb.run
+      Value: '[-0.857, -0.514]'
+    - Key: cmb.stone
+      Value: '"rough grey granite armour, 1 to 2 m blocks"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_breakwater_02
+    Kind: setPiece
+    Owner: CMB1
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: rubbleMound
+    State: 
+    At: {x: 279.17, y: -180.1}
+    Z: 3.6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 5
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: 'rough: walkable on its crest, blocked on its sides'
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the breakwater, a 7.9 m run of armour stone"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[7.85, 34.8]'
+    - Key: cmb.source
+      Value: '"ridge.cmb_breakwater (plan.json water.shapes)"'
+    - Key: cmb.crest
+      Value: '3.6'
+    - Key: cmb.run
+      Value: '[-0.857, -0.514]'
+    - Key: cmb.stone
+      Value: '"rough grey granite armour, 1 to 2 m blocks"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_breakwater_03
+    Kind: setPiece
+    Owner: CMB1
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: rubbleMound
+    State: 
+    At: {x: 271.97, y: -183.01}
+    Z: 3.6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: 'rough: walkable on its crest, blocked on its sides'
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the breakwater, a 7.9 m run of armour stone"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[7.85, 34.8]'
+    - Key: cmb.source
+      Value: '"ridge.cmb_breakwater (plan.json water.shapes)"'
+    - Key: cmb.crest
+      Value: '3.6'
+    - Key: cmb.run
+      Value: '[-0.97, -0.243]'
+    - Key: cmb.stone
+      Value: '"rough grey granite armour, 1 to 2 m blocks"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_breakwater_04
+    Kind: setPiece
+    Owner: CMB1
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: rubbleMound
+    State: 
+    At: {x: 264.35, y: -184.91}
+    Z: 3.6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: 'rough: walkable on its crest, blocked on its sides'
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the breakwater, a 7.9 m run of armour stone"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[7.85, 34.8]'
+    - Key: cmb.source
+      Value: '"ridge.cmb_breakwater (plan.json water.shapes)"'
+    - Key: cmb.crest
+      Value: '3.6'
+    - Key: cmb.run
+      Value: '[-0.97, -0.243]'
+    - Key: cmb.stone
+      Value: '"rough grey granite armour, 1 to 2 m blocks"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_breakwater_05
+    Kind: setPiece
+    Owner: CMB1
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: rubbleMound
+    State: 
+    At: {x: 256.73, y: -186.82}
+    Z: 3.6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: 'rough: walkable on its crest, blocked on its sides'
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the breakwater, a 7.9 m run of armour stone"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[7.85, 34.8]'
+    - Key: cmb.source
+      Value: '"ridge.cmb_breakwater (plan.json water.shapes)"'
+    - Key: cmb.crest
+      Value: '3.6'
+    - Key: cmb.run
+      Value: '[-0.97, -0.243]'
+    - Key: cmb.stone
+      Value: '"rough grey granite armour, 1 to 2 m blocks"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_breakwater_06
+    Kind: setPiece
+    Owner: CMB1
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: rubbleMound
+    State: 
+    At: {x: 249.03, y: -188.13}
+    Z: 3.6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: 'rough: walkable on its crest, blocked on its sides'
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the breakwater, a 7.9 m run of armour stone"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[7.85, 34.8]'
+    - Key: cmb.source
+      Value: '"ridge.cmb_breakwater (plan.json water.shapes)"'
+    - Key: cmb.crest
+      Value: '3.6'
+    - Key: cmb.run
+      Value: '[-0.999, -0.045]'
+    - Key: cmb.stone
+      Value: '"rough grey granite armour, 1 to 2 m blocks"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_breakwater_07
+    Kind: setPiece
+    Owner: CMB1
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: rubbleMound
+    State: 
+    At: {x: 241.19, y: -188.49}
+    Z: 3.6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: 'rough: walkable on its crest, blocked on its sides'
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the breakwater, a 7.9 m run of armour stone"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[7.85, 34.8]'
+    - Key: cmb.source
+      Value: '"ridge.cmb_breakwater (plan.json water.shapes)"'
+    - Key: cmb.crest
+      Value: '3.6'
+    - Key: cmb.run
+      Value: '[-0.999, -0.045]'
+    - Key: cmb.stone
+      Value: '"rough grey granite armour, 1 to 2 m blocks"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_breakwater_08
+    Kind: setPiece
+    Owner: CMB1
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: rubbleMound
+    State: 
+    At: {x: 233.35, y: -188.85}
+    Z: 3.6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: 'rough: walkable on its crest, blocked on its sides'
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the breakwater, a 7.9 m run of armour stone"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[7.85, 34.8]'
+    - Key: cmb.source
+      Value: '"ridge.cmb_breakwater (plan.json water.shapes)"'
+    - Key: cmb.crest
+      Value: '3.6'
+    - Key: cmb.run
+      Value: '[-0.999, -0.045]'
+    - Key: cmb.stone
+      Value: '"rough grey granite armour, 1 to 2 m blocks"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_breakwater_09
+    Kind: setPiece
+    Owner: CMB1
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: rubbleMound
+    State: 
+    At: {x: 225.58, y: -188.17}
+    Z: 3.6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: 'rough: walkable on its crest, blocked on its sides'
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the breakwater, a 7.9 m run of armour stone"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[7.85, 34.8]'
+    - Key: cmb.source
+      Value: '"ridge.cmb_breakwater (plan.json water.shapes)"'
+    - Key: cmb.crest
+      Value: '3.6'
+    - Key: cmb.run
+      Value: '[-0.983, 0.184]'
+    - Key: cmb.stone
+      Value: '"rough grey granite armour, 1 to 2 m blocks"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_breakwater_10
+    Kind: setPiece
+    Owner: CMB1
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: rubbleMound
+    State: 
+    At: {x: 217.86, y: -186.72}
+    Z: 3.6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: 'rough: walkable on its crest, blocked on its sides'
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the breakwater, a 7.9 m run of armour stone"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[7.85, 34.8]'
+    - Key: cmb.source
+      Value: '"ridge.cmb_breakwater (plan.json water.shapes)"'
+    - Key: cmb.crest
+      Value: '3.6'
+    - Key: cmb.run
+      Value: '[-0.983, 0.184]'
+    - Key: cmb.stone
+      Value: '"rough grey granite armour, 1 to 2 m blocks"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_breakwater_head
+    Kind: setPiece
+    Owner: CMB1
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: rubbleHead
+    State: 
+    At: {x: 214, y: -186}
+    Z: 3.6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the breakwater’s rounded head"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[8, 8]'
+    - Key: cmb.source
+      Value: '"ridge.cmb_breakwater"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: navmark.cmb_breakwater_light
+    Kind: navMark
+    Owner: nav marks
+    Kit: nav marks (Art/Sprites/Utility/beacon.png)
+    Piece: beacon
+    State: 
+    At: {x: 215, y: -186}
+    Z: 3.6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the breakwater head’s light"'
+    - Key: cmb.artGroup
+      Value: '"other"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.reuse
+      Value: '"Art/Sprites/Utility/beacon.png (look-rule check owed)"'
+    - Key: cmb.question
+      Value: '"Q10"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_jetty_rubble_0
+    Kind: setPiece
+    Owner: CMB1
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: rubbleMound
+    State: 
+    At: {x: 180.33, y: -126}
+    Z: 3.33
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the jetty’s rubble flanks, a 8.0 m run"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[8.03, 25.5]'
+    - Key: cmb.source
+      Value: '"ridge.cmb_jetty"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_jetty_deck_0
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: jettyDeck
+    State: 
+    At: {x: 180.33, y: -126}
+    Z: 3.33
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the jetty’s deck: timber on its crest, a rail on the basin side"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[2.4, 8.03]'
+    - Key: cmb.source
+      Value: '"ridge.cmb_jetty"'
+    - Key: cmb.run
+      Value: '[0.083, -0.997]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_jetty_rubble_1
+    Kind: setPiece
+    Owner: CMB1
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: rubbleMound
+    State: 
+    At: {x: 181, y: -134}
+    Z: 3.2
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the jetty’s rubble flanks, a 8.0 m run"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[8.03, 25.5]'
+    - Key: cmb.source
+      Value: '"ridge.cmb_jetty"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_jetty_deck_1
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: jettyDeck
+    State: 
+    At: {x: 181, y: -134}
+    Z: 3.2
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the jetty’s deck: timber on its crest, a rail on the basin side"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[2.4, 8.03]'
+    - Key: cmb.source
+      Value: '"ridge.cmb_jetty"'
+    - Key: cmb.run
+      Value: '[0.083, -0.997]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_jetty_rubble_2
+    Kind: setPiece
+    Owner: CMB1
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: rubbleMound
+    State: 
+    At: {x: 181.67, y: -142}
+    Z: 3.07
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the jetty’s rubble flanks, a 8.0 m run"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[8.03, 25.5]'
+    - Key: cmb.source
+      Value: '"ridge.cmb_jetty"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_jetty_deck_2
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: jettyDeck
+    State: 
+    At: {x: 181.67, y: -142}
+    Z: 3.07
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the jetty’s deck: timber on its crest, a rail on the basin side"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[2.4, 8.03]'
+    - Key: cmb.source
+      Value: '"ridge.cmb_jetty"'
+    - Key: cmb.run
+      Value: '[0.083, -0.997]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_no_wake_sign
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: postSign
+    State: 
+    At: {x: 182.4, y: -145}
+    Z: 3
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a sign on two posts at the jetty’s head, facing south over the mouth"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.4, 0.2, 2.2]'
+    - Key: cmb.lettering
+      Value: '"NO WAKE"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_launch_ramp
+    Kind: setPiece
+    Owner: CMB2
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: launchRamp
+    State: 
+    At: {x: 166, y: -136}
+    Z: 0.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the launch ramp: grooved concrete, 5 m wide, 1 in 7.9"'
+    - Key: cmb.artGroup
+      Value: '"A"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[5, 44]'
+    - Key: cmb.source
+      Value: '"slip.cmb_launch_ramp (plan.json grading)"'
+    - Key: cmb.from
+      Value: '[166, -114, 3.2]'
+    - Key: cmb.to
+      Value: '[166, -158, -2.4]'
+    - Key: cmb.pieces
+      Value: '"head, run (tiles north to south), toe"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: rock.cmb_point_ledge_1
+    Kind: rock
+    Owner: CMB3
+    Kit: 'shore rock kit (docs/art/rigs/rock-px-kit), sandstone'
+    Piece: ledge
+    State: 
+    At: {x: 293.74, y: -133.87}
+    Z: 2.28
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a sandstone ledge at the marina point’s foot"'
+    - Key: cmb.artGroup
+      Value: '"D"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.source
+      Value: '"coast.cmb_marina_point (plan.json coast.sections)"'
+    - Key: cmb.reuse
+      Value: '"rock-px-kit sandstone ledges (look-rule check owed)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: rock.cmb_point_ledge_2
+    Kind: rock
+    Owner: CMB3
+    Kit: 'shore rock kit (docs/art/rigs/rock-px-kit), sandstone'
+    Piece: ledge
+    State: 
+    At: {x: 305.7, y: -138.27}
+    Z: 4.64
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a sandstone ledge at the marina point’s foot"'
+    - Key: cmb.artGroup
+      Value: '"D"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.source
+      Value: '"coast.cmb_marina_point (plan.json coast.sections)"'
+    - Key: cmb.reuse
+      Value: '"rock-px-kit sandstone ledges (look-rule check owed)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: rock.cmb_point_ledge_3
+    Kind: rock
+    Owner: CMB3
+    Kit: 'shore rock kit (docs/art/rigs/rock-px-kit), sandstone'
+    Piece: ledge
+    State: 
+    At: {x: 318.23, y: -141}
+    Z: 5.21
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a sandstone ledge at the marina point’s foot"'
+    - Key: cmb.artGroup
+      Value: '"D"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.source
+      Value: '"coast.cmb_marina_point (plan.json coast.sections)"'
+    - Key: cmb.reuse
+      Value: '"rock-px-kit sandstone ledges (look-rule check owed)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: rock.cmb_point_ledge_4
+    Kind: rock
+    Owner: CMB3
+    Kit: 'shore rock kit (docs/art/rigs/rock-px-kit), sandstone'
+    Piece: ledge
+    State: 
+    At: {x: 331.07, y: -141}
+    Z: 4.61
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a sandstone ledge at the marina point’s foot"'
+    - Key: cmb.artGroup
+      Value: '"D"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.source
+      Value: '"coast.cmb_marina_point (plan.json coast.sections)"'
+    - Key: cmb.reuse
+      Value: '"rock-px-kit sandstone ledges (look-rule check owed)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: rock.cmb_point_ledge_5
+    Kind: rock
+    Owner: CMB3
+    Kit: 'shore rock kit (docs/art/rigs/rock-px-kit), sandstone'
+    Piece: ledge
+    State: 
+    At: {x: 343.73, y: -139.34}
+    Z: 0.83
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a sandstone ledge at the marina point’s foot"'
+    - Key: cmb.artGroup
+      Value: '"D"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.source
+      Value: '"coast.cmb_marina_point (plan.json coast.sections)"'
+    - Key: cmb.reuse
+      Value: '"rock-px-kit sandstone ledges (look-rule check owed)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_point_bank_1
+    Kind: setPiece
+    Owner: CMB1
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Piece: bankFace
+    State: 
+    At: {x: 300, y: -131}
+    Z: 4.1
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the point’s red bank, 3 m tall"'
+    - Key: cmb.artGroup
+      Value: '"D"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[20, 1, 3]'
+    - Key: cmb.source
+      Value: '"coast.cmb_marina_point"'
+    - Key: cmb.question
+      Value: '"Q6"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_point_bank_2
+    Kind: setPiece
+    Owner: CMB1
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Piece: bankFace
+    State: 
+    At: {x: 322, y: -134}
+    Z: 5.27
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the point’s red bank, 3 m tall"'
+    - Key: cmb.artGroup
+      Value: '"D"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[20, 1, 3]'
+    - Key: cmb.source
+      Value: '"coast.cmb_marina_point"'
+    - Key: cmb.question
+      Value: '"Q6"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: structure.cmb_point_bank_3
+    Kind: setPiece
+    Owner: CMB1
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Piece: bankFace
+    State: 
+    At: {x: 344, y: -131}
+    Z: 1.7
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the point’s red bank, 3 m tall"'
+    - Key: cmb.artGroup
+      Value: '"D"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[20, 1, 3]'
+    - Key: cmb.source
+      Value: '"coast.cmb_marina_point"'
+    - Key: cmb.question
+      Value: '"Q6"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  Lights:
+  - PieceId: prop.cmb_fuel_sign
+    Preset: gooseneck
+    Pool: 1
+    ReachMetres: 3
+    At: {x: 0, y: -0.3, z: 0.4}
+    Colour: '#ffcf86'
+    Intensity: 0.6
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_pedestal_01
+    Preset: pedestalDome
+    Pool: 1
+    ReachMetres: 1.6
+    At: {x: 0, y: 0, z: 1.1}
+    Colour: '#ffcf86'
+    Intensity: 0.35
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_pedestal_02
+    Preset: pedestalDome
+    Pool: 1
+    ReachMetres: 1.6
+    At: {x: 0, y: 0, z: 1.1}
+    Colour: '#ffcf86'
+    Intensity: 0.35
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_pedestal_03
+    Preset: pedestalDome
+    Pool: 1
+    ReachMetres: 1.6
+    At: {x: 0, y: 0, z: 1.1}
+    Colour: '#ffcf86'
+    Intensity: 0.35
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_pedestal_04
+    Preset: pedestalDome
+    Pool: 1
+    ReachMetres: 1.6
+    At: {x: 0, y: 0, z: 1.1}
+    Colour: '#ffcf86'
+    Intensity: 0.35
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_pedestal_05
+    Preset: pedestalDome
+    Pool: 1
+    ReachMetres: 1.6
+    At: {x: 0, y: 0, z: 1.1}
+    Colour: '#ffcf86'
+    Intensity: 0.35
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_pedestal_06
+    Preset: pedestalDome
+    Pool: 1
+    ReachMetres: 1.6
+    At: {x: 0, y: 0, z: 1.1}
+    Colour: '#ffcf86'
+    Intensity: 0.35
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_pedestal_07
+    Preset: pedestalDome
+    Pool: 1
+    ReachMetres: 1.6
+    At: {x: 0, y: 0, z: 1.1}
+    Colour: '#ffcf86'
+    Intensity: 0.35
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_pedestal_08
+    Preset: pedestalDome
+    Pool: 1
+    ReachMetres: 1.6
+    At: {x: 0, y: 0, z: 1.1}
+    Colour: '#ffcf86'
+    Intensity: 0.35
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_pedestal_09
+    Preset: pedestalDome
+    Pool: 1
+    ReachMetres: 1.6
+    At: {x: 0, y: 0, z: 1.1}
+    Colour: '#ffcf86'
+    Intensity: 0.35
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_pedestal_10
+    Preset: pedestalDome
+    Pool: 1
+    ReachMetres: 1.6
+    At: {x: 0, y: 0, z: 1.1}
+    Colour: '#ffcf86'
+    Intensity: 0.35
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_pedestal_11
+    Preset: pedestalDome
+    Pool: 1
+    ReachMetres: 1.6
+    At: {x: 0, y: 0, z: 1.1}
+    Colour: '#ffcf86'
+    Intensity: 0.35
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_pedestal_12
+    Preset: pedestalDome
+    Pool: 1
+    ReachMetres: 1.6
+    At: {x: 0, y: 0, z: 1.1}
+    Colour: '#ffcf86'
+    Intensity: 0.35
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_pedestal_13
+    Preset: pedestalDome
+    Pool: 1
+    ReachMetres: 1.6
+    At: {x: 0, y: 0, z: 1.1}
+    Colour: '#ffcf86'
+    Intensity: 0.35
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_pedestal_14
+    Preset: pedestalDome
+    Pool: 1
+    ReachMetres: 1.6
+    At: {x: 0, y: 0, z: 1.1}
+    Colour: '#ffcf86'
+    Intensity: 0.35
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_pedestal_15
+    Preset: pedestalDome
+    Pool: 1
+    ReachMetres: 1.6
+    At: {x: 0, y: 0, z: 1.1}
+    Colour: '#ffcf86'
+    Intensity: 0.35
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_pedestal_16
+    Preset: pedestalDome
+    Pool: 1
+    ReachMetres: 1.6
+    At: {x: 0, y: 0, z: 1.1}
+    Colour: '#ffcf86'
+    Intensity: 0.35
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_pedestal_17
+    Preset: pedestalDome
+    Pool: 1
+    ReachMetres: 1.6
+    At: {x: 0, y: 0, z: 1.1}
+    Colour: '#ffcf86'
+    Intensity: 0.35
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_dock_lamp_01
+    Preset: 
+    Pool: 1
+    ReachMetres: 7
+    At: {x: 0, y: 0, z: 3.3}
+    Colour: '#ffcf86'
+    Intensity: 0.85
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_dock_lamp_02
+    Preset: 
+    Pool: 1
+    ReachMetres: 7
+    At: {x: 0, y: 0, z: 3.3}
+    Colour: '#ffcf86'
+    Intensity: 0.85
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_dock_lamp_03
+    Preset: 
+    Pool: 1
+    ReachMetres: 7
+    At: {x: 0, y: 0, z: 3.3}
+    Colour: '#ffcf86'
+    Intensity: 0.85
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_dock_lamp_04
+    Preset: 
+    Pool: 1
+    ReachMetres: 7
+    At: {x: 0, y: 0, z: 3.3}
+    Colour: '#ffcf86'
+    Intensity: 0.85
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_dock_lamp_05
+    Preset: 
+    Pool: 1
+    ReachMetres: 7
+    At: {x: 0, y: 0, z: 3.3}
+    Colour: '#ffcf86'
+    Intensity: 0.85
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_dock_lamp_06
+    Preset: 
+    Pool: 1
+    ReachMetres: 7
+    At: {x: 0, y: 0, z: 3.3}
+    Colour: '#ffcf86'
+    Intensity: 0.85
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_dock_lamp_07
+    Preset: 
+    Pool: 1
+    ReachMetres: 7
+    At: {x: 0, y: 0, z: 3.3}
+    Colour: '#ffcf86'
+    Intensity: 0.85
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_dock_lamp_08
+    Preset: 
+    Pool: 1
+    ReachMetres: 7
+    At: {x: 0, y: 0, z: 3.3}
+    Colour: '#ffcf86'
+    Intensity: 0.85
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_dock_lamp_09
+    Preset: 
+    Pool: 1
+    ReachMetres: 7
+    At: {x: 0, y: 0, z: 3.3}
+    Colour: '#ffcf86'
+    Intensity: 0.85
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_dock_lamp_10
+    Preset: 
+    Pool: 1
+    ReachMetres: 7
+    At: {x: 0, y: 0, z: 3.3}
+    Colour: '#ffcf86'
+    Intensity: 0.85
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_dock_lamp_11
+    Preset: 
+    Pool: 1
+    ReachMetres: 7
+    At: {x: 0, y: 0, z: 3.3}
+    Colour: '#ffcf86'
+    Intensity: 0.85
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_dock_lamp_12
+    Preset: 
+    Pool: 1
+    ReachMetres: 7
+    At: {x: 0, y: 0, z: 3.3}
+    Colour: '#ffcf86'
+    Intensity: 0.85
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  RetiredIds: []
+  PlacementIds: []
