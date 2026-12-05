@@ -131,7 +131,7 @@ namespace HiddenHarbours.Player
 
         /// <summary>Held outranks loose (see the class remarks) — the two rungs that close the loop with
         /// no mode flag anywhere.</summary>
-        public int Priority => IsCarried ? InteractPriority.Held : InteractPriority.Portable;
+        public int Priority => IsCarried ? InteractPriority.Held : LooseRung();
 
         /// <summary>On your own two feet only.
         ///
@@ -195,6 +195,7 @@ namespace HiddenHarbours.Player
             }
 
             bool wasCarried = IsCarried;
+            bool handsFull = wasCarried && CarryRung.HandsFullBesideLooseThing(_hands, actor);
             CarryRefusal refusal = wasCarried ? _hands.TryPlace(this) : _hands.TryPickUp(this);
 
             if (refusal != CarryRefusal.None)
@@ -204,7 +205,8 @@ namespace HiddenHarbours.Player
             }
 
             string what = Container != null ? Container.DisplayName : "it";
-            EventBus.Publish(new DevNotice(wasCarried ? $"You set the {what} down." : $"You pick up the {what}."));
+            EventBus.Publish(new DevNotice(wasCarried ? CarryMath.SetDownLine(what, handsFull)
+                                                      : $"You pick up the {what}."));
         }
 
         // ---- registration -------------------------------------------------------------------------
@@ -302,6 +304,14 @@ namespace HiddenHarbours.Player
         /// MonoBehaviour's <c>OnEnable</c> does not fire there, so nothing publishes the relay and a test
         /// that builds hands with <c>AddComponent</c> would otherwise never be found.</para>
         /// </summary>
+        // The rung for a loose thing, from the hands this object resolves (the one-player census allows only
+        // ResolveHands to read the relay). Found once and cached: a live player is always there.
+        private int LooseRung()
+        {
+            ResolveHands();
+            return CarryRung.Loose(_hands, this);
+        }
+
         private void ResolveHands()
         {
             if (_hands != null) return;
