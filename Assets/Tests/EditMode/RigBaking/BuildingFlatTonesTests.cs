@@ -186,6 +186,39 @@ namespace HiddenHarbours.Tests.RigBaking
                 Assert.That(flat[i] > 0, Is.EqualTo(before[i] > 0), $"{piece} dir {dir}: flat tones never move the silhouette");
         }
 
+        /// <summary>The shopfront rig (the shop shells: general store, post office, restaurant, fish market and the rest):
+        /// siding, roof, plank, stone, brick and board textures land as shapes of at least <c>FLAT_TEX.speck</c> px on
+        /// their face, the light is flat (no pixel unlike all eight neighbours, no closed lit patch under
+        /// FLAT_LIGHT.minShape), and the silhouette is the <c>{flatTex:false}</c> arm's, which still speckles. The option
+        /// is flatTex because the rig's <c>flat</c> already means the flat above the shop. (A muntin closed in by glowing
+        /// panes is an emitter's neighbour, which the light pass never retones; the cases below hold none.)</summary>
+        [TestCase("harbourStore", 7)]
+        [TestCase("villagePost", 5)]
+        [TestCase("wharfDiner", 4)]
+        [TestCase("coopFishHouse", 6)]
+        [TestCase("theAnchorInn", 5)]
+        public void ShopfrontRig_DrawsFlatByDefault_AndKeepsTheOldPictureAsTheAB(string preset, int dir)
+        {
+            using IRigScriptHost host = Host("shopfront");
+            int w = (int)host.EvaluateNumber("Shopfront.W"), h = (int)host.EvaluateNumber("Shopfront.H");
+            int minShape = (int)host.EvaluateNumber("CoastalPass.light.FLAT_LIGHT.minShape");
+            string opts = $"Object.assign({{}},Shopfront.PRESETS['{preset}'])";
+            string old = $"Object.assign({{}},{opts},{{flatTex:false}})";
+            Assert.That(host.EvaluateNumber("Shopfront.FLAT_TEX.speck"), Is.GreaterThanOrEqualTo(4), "a speck is anything under four pixels");
+            Assert.That(host.EvaluateNumber(SmallPatches(dir, opts, "Shopfront")), Is.EqualTo(0),
+                $"{preset} dir {dir}: a texture patch under FLAT_TEX.speck px survives projection");
+            Assert.That(host.EvaluateNumber(SmallPatches(dir, old, "Shopfront")), Is.GreaterThan(100),
+                $"{preset} dir {dir}: the A/B arm still draws its fine joints");
+            byte[] flat = host.EvaluateBytes($"Shopfront.render({dir},{opts})");
+            byte[] before = host.EvaluateBytes($"Shopfront.render({dir},{old})");
+            Assert.That(before.Length, Is.EqualTo(flat.Length), "the cell never changes size");
+            Assert.That(Isolated(flat, w, h), Is.EqualTo(0), $"{preset} dir {dir}: no pixel unlike all eight of its neighbours");
+            Assert.That(Isolated(before, w, h), Is.GreaterThan(100), $"{preset} dir {dir}: the A/B arm still speckles");
+            Assert.That(SmallLitPatches(flat, w, h, minShape), Is.EqualTo(0), $"{preset} dir {dir}: a lit patch under FLAT_LIGHT.minShape px survives");
+            for (int i = 3; i < flat.Length; i += 4)
+                Assert.That(flat[i] > 0, Is.EqualTo(before[i] > 0), $"{preset} dir {dir}: flat tones never move the silhouette");
+        }
+
         static string SetPiecePatches(string piece, int dir, string opts) =>
             SmallPatches(dir, opts, "StPetersSetPieces").Replace("StPetersSetPieces.frame(" + dir + ",", "StPetersSetPieces.frame('" + piece + "'," + dir + ",");
 
