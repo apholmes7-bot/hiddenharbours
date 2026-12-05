@@ -1,0 +1,108 @@
+{
+ "schema": "hidden-harbours/nmc-key-scene-piece@1",
+ "generatedBy": "campground/bake.cjs",
+ "kind": "cabinTent",
+ "scene": "keyscene.nmc_campground",
+ "units": "plan metres about the piece’s origin, e east, n north, z up, in its own unturned frame (dir 4, the show face south)",
+ "variants": [
+  {
+   "sprite": "NmcCamp_cabinTent_d4_e5355e6c",
+   "dir": 4,
+   "options": {
+    "fly": "flyR",
+    "wall": "flyGr"
+   },
+   "foot": [
+    -2.2,
+    2.2,
+    -3.15,
+    1.9
+   ],
+   "walk": "solid",
+   "collider": {
+    "shape": "box",
+    "box": [
+     -1.8,
+     1.8,
+     -1.5,
+     1.5
+    ]
+   },
+   "sortN": -1.5,
+   "lights": [],
+   "anchors": {
+    "door": [
+     0,
+     -1.5,
+     0
+    ]
+   }
+  },
+  {
+   "sprite": "NmcCamp_cabinTent_d4_272247a2",
+   "dir": 4,
+   "options": {
+    "fly": "canvasG",
+    "wall": "canvasT"
+   },
+   "foot": [
+    -2.2,
+    2.2,
+    -3.15,
+    1.9
+   ],
+   "walk": "solid",
+   "collider": {
+    "shape": "box",
+    "box": [
+     -1.8,
+     1.8,
+     -1.5,
+     1.5
+    ]
+   },
+   "sortN": -1.5,
+   "lights": [],
+   "anchors": {
+    "door": [
+     0,
+     -1.5,
+     0
+    ]
+   }
+  },
+  {
+   "sprite": "NmcCamp_cabinTent_d4_ab317770",
+   "dir": 4,
+   "options": {
+    "fly": "canvasB",
+    "wall": "canvasT"
+   },
+   "foot": [
+    -2.2,
+    2.2,
+    -3.15,
+    1.9
+   ],
+   "walk": "solid",
+   "collider": {
+    "shape": "box",
+    "box": [
+     -1.8,
+     1.8,
+     -1.5,
+     1.5
+    ]
+   },
+   "sortN": -1.5,
+   "lights": [],
+   "anchors": {
+    "door": [
+     0,
+     -1.5,
+     0
+    ]
+   }
+  }
+ ]
+}

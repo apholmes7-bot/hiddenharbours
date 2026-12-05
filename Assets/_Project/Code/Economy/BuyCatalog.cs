@@ -334,6 +334,7 @@ namespace HiddenHarbours.Economy
             {
                 foreach (LicenseDef l in Each(stock.Licenses))
                 {
+                    if (l != null && l.NotSoldOverCounter) continue;   // limited class: no counter lists it, whatever its listing says
                     BuyQuote quote = arms.License.Quote(l, money, save, licenses);
                     bool recovery = quote.CanBuy && quote.Price < l.Price;
                     string note = recovery ? l.FeeRecoveryNote : "";

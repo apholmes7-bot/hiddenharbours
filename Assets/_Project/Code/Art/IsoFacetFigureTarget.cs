@@ -24,6 +24,10 @@ namespace HiddenHarbours.Art
     /// <para><b>The five passes</b>, recorded by the hull feature between the water and the facets,
     /// all under its "HH IsoFacet Hulls" sampler:</para>
     /// <list type="number">
+    ///   <item><b>Dry figures</b> — only while a dry figure is live (<see cref="DryFiguresLive"/>,
+    ///   <see cref="GameConfig.FigureDryIgnoresSeaDepth"/>): the figures the sea is not on draw first, writing
+    ///   stencil 1, so the depth copy that follows keeps off them and a lifted wave cannot hide a dry
+    ///   figure's boots.</item>
     ///   <item><b>Depth</b> — the water's hardware depth (the shared private z-buffer, written by the
     ///   water before any hull) read at the screen pixel under each texel's centre, so a figure below
     ///   the lifted sea is still hidden by it. Only while the displaced water draws.</item>
@@ -65,11 +69,19 @@ namespace HiddenHarbours.Art
         /// range, which no hull, deck or prop material uses.</summary>
         public const int FigureRenderQueue = 5000;
 
-        /// <summary>The figures, alone.</summary>
+        /// <summary>The queue a DRY figure's facet material sits at while the look is ON
+        /// (<see cref="CharacterFigureWaterline.IgnoresSeaDepth"/>): just under <see cref="FigureRenderQueue"/>,
+        /// which no hull, deck or prop material uses either. These draw before the sea's depth is copied in.</summary>
+        public const int DryFigureRenderQueue = FigureRenderQueue - 1;
+
+        /// <summary>The figures the sea may cut (wading, swimming, treading, the hulls' riders), alone.</summary>
         public static readonly RenderQueueRange FigureQueue = new RenderQueueRange(FigureRenderQueue, FigureRenderQueue);
 
+        /// <summary>The dry figures, alone.</summary>
+        public static readonly RenderQueueRange DryFigureQueue = new RenderQueueRange(DryFigureRenderQueue, DryFigureRenderQueue);
+
         /// <summary>Everything else: the full-size facet list's filter while the figures draw small.</summary>
-        public static readonly RenderQueueRange SceneQueue = new RenderQueueRange(0, FigureRenderQueue - 1);
+        public static readonly RenderQueueRange SceneQueue = new RenderQueueRange(0, DryFigureRenderQueue - 1);
 
         /// <summary>The depth-transfer and export shader (found by name, as the foam transport is).</summary>
         public const string ShaderName = "Hidden/HiddenHarbours/FigurePixelTarget";
@@ -90,6 +102,7 @@ namespace HiddenHarbours.Art
         private static readonly int s_ScreenParamsId = Shader.PropertyToID("_ScreenParams");
 
         private static int s_LiveFrame = -2;
+        private static int s_DryLiveFrame = -2;
         private static bool s_MapClean;
         private static Texture2D s_Clear;
 
@@ -99,22 +112,39 @@ namespace HiddenHarbours.Art
 
         /// <summary>Forget the last live frame, so <see cref="FiguresLive"/> reads false until a visible
         /// figure syncs again (tests start from it).</summary>
-        internal static void ResetLive() => s_LiveFrame = -2;
+        internal static void ResetLive() { s_LiveFrame = -2; s_DryLiveFrame = -2; }
+
+        /// <summary>True when a visible DRY figure synced this frame or the last while the look was ON: the
+        /// dry pass is recorded only then, so with no dry figure the passes are recorded exactly as before.</summary>
+        public static bool DryFiguresLive => Time.frameCount - s_DryLiveFrame <= 1;
 
         /// <summary>
         /// A figure's per-frame hand-in: ON moves its facet material to <see cref="FigureRenderQueue"/>
         /// and, when <paramref name="visible"/>, marks the frame live; OFF moves it back to the shader's
-        /// own queue (and leaves any other explicit queue alone). Allocation-free.
+        /// own queue (and leaves any other explicit queue alone). Allocation-free. The figure the sea
+        /// may cut; <see cref="Sync(Material, bool, bool)"/> says which.
         /// </summary>
-        public static void Sync(Material facetMaterial, bool visible)
+        public static void Sync(Material facetMaterial, bool visible) => Sync(facetMaterial, visible, false);
+
+        /// <summary>
+        /// <see cref="Sync(Material, bool)"/>, with <paramref name="seaDepthExempt"/> true for a figure the
+        /// sea's depth stays off (<see cref="CharacterFigureWaterline.IgnoresSeaDepth"/>): ON, that one sits at
+        /// <see cref="DryFigureRenderQueue"/> and marks the dry pass live too. Allocation-free.
+        /// </summary>
+        public static void Sync(Material facetMaterial, bool visible, bool seaDepthExempt)
         {
             if (facetMaterial == null) return;
             if (GameServices.FigurePixelTarget)
             {
-                if (facetMaterial.renderQueue != FigureRenderQueue) facetMaterial.renderQueue = FigureRenderQueue;
-                if (visible) s_LiveFrame = Time.frameCount;
+                int queue = seaDepthExempt ? DryFigureRenderQueue : FigureRenderQueue;
+                if (facetMaterial.renderQueue != queue) facetMaterial.renderQueue = queue;
+                if (visible)
+                {
+                    s_LiveFrame = Time.frameCount;
+                    if (seaDepthExempt) s_DryLiveFrame = Time.frameCount;
+                }
             }
-            else if (facetMaterial.renderQueue == FigureRenderQueue)
+            else if (facetMaterial.renderQueue == FigureRenderQueue || facetMaterial.renderQueue == DryFigureRenderQueue)
             {
                 facetMaterial.renderQueue = -1;
             }
@@ -215,6 +245,13 @@ namespace HiddenHarbours.Art
                 public TextureHandle SceneDepth;
             }
 
+            private sealed class DryData
+            {
+                public RendererListHandle Figures;
+                public Matrix4x4 View, LowProjection, CameraProjection;
+                public Vector4 LowParams, ScreenParams;
+            }
+
             private sealed class FacetData
             {
                 public RendererListHandle Figures, Context, Decks;
@@ -241,16 +278,20 @@ namespace HiddenHarbours.Art
             }
 
             /// <summary>
-            /// Record the five passes for this camera, or nothing. True only when they were recorded:
-            /// the caller then filters its own facet list to <see cref="SceneQueue"/> and hands
-            /// <paramref name="neighbours"/> to its own resolve. False leaves the caller's recording
-            /// exactly as it was before this class existed, with no neighbours.
+            /// <b>Would <see cref="Record"/> take the figures this frame?</b> The same gate it opens with, and no
+            /// side effect: the caller asks before its sea draws (<see cref="Record"/> must come after it),
+            /// to know whether the dry figures are its own to draw ahead of the sea
+            /// (<see cref="IsoFacetHullFeature"/>'s full-size dry pass). False here is false there too; true
+            /// here can still be false there only when the target's shader is missing, and then the caller's
+            /// full list draws every figure as it did before.
             /// </summary>
-            internal bool Record(RenderGraph graph, UniversalCameraData cameraData, UniversalRenderingData renderingData,
-                                 TextureHandle sceneDepth, bool sceneDepthLive, int screenWidth, int screenHeight,
-                                 Material sharedResolve, ProfilingSampler sampler, out Neighbours neighbours)
+            internal bool WillRecord(UniversalCameraData cameraData, int screenWidth, int screenHeight, Material sharedResolve)
+                => TryGate(cameraData, screenWidth, screenHeight, sharedResolve, out _);
+
+            private bool TryGate(UniversalCameraData cameraData, int screenWidth, int screenHeight, Material sharedResolve,
+                                 out FigurePixelPlan plan)
             {
-                neighbours = default;
+                plan = default;
                 if (!GameServices.FigurePixelTarget || !FiguresLive || sharedResolve == null || _shaderMissing)
                     return false;
                 Camera camera = cameraData.camera;
@@ -263,11 +304,26 @@ namespace HiddenHarbours.Art
                     (ppc.cropFrame != PixelPerfectCamera.CropFrame.None ||
                      ppc.gridSnapping == PixelPerfectCamera.GridSnapping.UpscaleRenderTexture))
                     return false;
+                return FigurePixelGrid.TryPlanCamera(screenWidth, screenHeight, cameraData.GetViewMatrix(),
+                                                     cameraData.GetProjectionMatrix(), out plan);
+            }
 
+            /// <summary>
+            /// Record the five passes for this camera, or nothing. True only when they were recorded:
+            /// the caller then filters its own facet list to <see cref="SceneQueue"/> and hands
+            /// <paramref name="neighbours"/> to its own resolve. False leaves the caller's recording
+            /// exactly as it was before this class existed, with no neighbours.
+            /// </summary>
+            internal bool Record(RenderGraph graph, UniversalCameraData cameraData, UniversalRenderingData renderingData,
+                                 TextureHandle sceneDepth, bool sceneDepthLive, int screenWidth, int screenHeight,
+                                 Material sharedResolve, ProfilingSampler sampler, out Neighbours neighbours)
+            {
+                neighbours = default;
+                if (!TryGate(cameraData, screenWidth, screenHeight, sharedResolve, out FigurePixelPlan plan))
+                    return false;
+                Camera camera = cameraData.camera;
                 Matrix4x4 view = cameraData.GetViewMatrix();
                 Matrix4x4 projection = cameraData.GetProjectionMatrix();
-                if (!FigurePixelGrid.TryPlanCamera(screenWidth, screenHeight, view, projection, out FigurePixelPlan plan))
-                    return false;
                 if (!EnsureMaterials(sharedResolve)) return false;
                 Publish(plan.PixelMap);
 
@@ -280,23 +336,7 @@ namespace HiddenHarbours.Art
                     msaaSamples = MSAASamples.None,
                 });
 
-                // ---- the water's depth, at each texel's sample ------------------------------------
-                if (sceneDepthLive && sceneDepth.IsValid())
-                {
-                    using var builder = graph.AddRasterRenderPass<DepthData>(
-                        "HH Figure Target Depth", out DepthData passData, sampler);
-                    passData.Material = _target;
-                    passData.SceneDepth = sceneDepth;
-                    builder.UseTexture(sceneDepth, AccessFlags.Read);
-                    builder.SetRenderAttachmentDepth(lowDepth, AccessFlags.Write);
-                    builder.SetRenderFunc(static (DepthData data, RasterGraphContext ctx) =>
-                    {
-                        data.Material.SetTexture(SceneDepthId, (RTHandle)data.SceneDepth);
-                        Blitter.BlitTexture(ctx.cmd, new Vector4(1f, 1f, 0f, 0f), data.Material, DepthPass);
-                    });
-                }
-
-                // ---- the figures, then their context, at one texel per art pixel -------------------
+                // ---- the figures' own targets ---------------------------------------------------------
                 TextureHandle facet = MakeColorTarget(graph, plan.Width, plan.Height, "_HHFigureFacetTex");
                 TextureHandle dark = MakeColorTarget(graph, plan.Width, plan.Height, "_HHFigureDarkTex");
                 TextureHandle key = MakeColorTarget(graph, plan.Width, plan.Height, "_HHFigureKeyTex");
@@ -310,6 +350,65 @@ namespace HiddenHarbours.Art
                     wrapMode = TextureWrapMode.Clamp,
                     msaaSamples = MSAASamples.None,
                 });
+                Matrix4x4 lowProjection = FigurePixelGrid.TargetProjection(projection, view, in plan);
+                var lowParams = new Vector4(plan.Width, plan.Height, 1f + 1f / plan.Width, 1f + 1f / plan.Height);
+                var screenParams = new Vector4(cameraWidth, cameraHeight, 1f + 1f / cameraWidth, 1f + 1f / cameraHeight);
+
+                // ---- the DRY figures first, before the sea's depth (GameConfig.FigureDryIgnoresSeaDepth) ----
+                // A figure the sea is not on, standing clear of the water, draws into the empty target and
+                // writes its stencil (1); the depth copy below then keeps off those texels, so a wave the
+                // displaced sea lifts at a wharf edge cannot eat his boots. Context still draws over him in
+                // the facets pass, depth-tested as before. With no dry figure live nothing is recorded here.
+                bool dryLive = DryFiguresLive;
+                if (dryLive)
+                {
+                    using var builder = graph.AddRasterRenderPass<DryData>(
+                        "HH Figure Target Dry Figures", out DryData passData, sampler);
+                    var sorting = new SortingSettings(camera) { criteria = SortingCriteria.None };
+                    var facets = new DrawingSettings(s_FacetTag, sorting) { perObjectData = PerObjectData.None };
+                    passData.Figures = StencilledList(graph, renderingData.cullResults, facets, DryFigureQueue,
+                                                      FigureStencil, 0xFF);
+                    passData.View = view;
+                    passData.LowProjection = lowProjection;
+                    passData.CameraProjection = projection;
+                    passData.LowParams = lowParams;
+                    passData.ScreenParams = screenParams;
+                    builder.UseRendererList(passData.Figures);
+                    builder.SetRenderAttachment(facet, 0);
+                    builder.SetRenderAttachment(dark, 1);
+                    builder.SetRenderAttachment(key, 2);
+                    builder.SetRenderAttachment(trueDepth, 3);
+                    builder.SetRenderAttachmentDepth(lowDepth, AccessFlags.ReadWrite);
+                    builder.AllowGlobalStateModification(true);
+                    builder.SetRenderFunc(static (DryData data, RasterGraphContext ctx) =>
+                    {
+                        ctx.cmd.SetViewProjectionMatrices(data.View, data.LowProjection);
+                        ctx.cmd.SetGlobalVector(s_ScreenParamsId, data.LowParams);
+                        ctx.cmd.DrawRendererList(data.Figures);
+                        ctx.cmd.SetViewProjectionMatrices(data.View, data.CameraProjection);
+                        ctx.cmd.SetGlobalVector(s_ScreenParamsId, data.ScreenParams);
+                    });
+                }
+
+                // ---- the water's depth, at each texel's sample ------------------------------------
+                // Stencil-tested (the shader's depth pass skips stencil 1): with no dry pass the stencil is
+                // clear everywhere and every texel is copied, exactly as before.
+                if (sceneDepthLive && sceneDepth.IsValid())
+                {
+                    using var builder = graph.AddRasterRenderPass<DepthData>(
+                        "HH Figure Target Depth", out DepthData passData, sampler);
+                    passData.Material = _target;
+                    passData.SceneDepth = sceneDepth;
+                    builder.UseTexture(sceneDepth, AccessFlags.Read);
+                    builder.SetRenderAttachmentDepth(lowDepth, dryLive ? AccessFlags.ReadWrite : AccessFlags.Write);
+                    builder.SetRenderFunc(static (DepthData data, RasterGraphContext ctx) =>
+                    {
+                        data.Material.SetTexture(SceneDepthId, (RTHandle)data.SceneDepth);
+                        Blitter.BlitTexture(ctx.cmd, new Vector4(1f, 1f, 0f, 0f), data.Material, DepthPass);
+                    });
+                }
+
+                // ---- the figures the sea may cut, then their context, at one texel per art pixel ----
                 using (var builder = graph.AddRasterRenderPass<FacetData>(
                            "HH Figure Target Facets", out FacetData passData, sampler))
                 {
@@ -323,10 +422,10 @@ namespace HiddenHarbours.Art
                     passData.Decks = StencilledList(graph, renderingData.cullResults, decks, SceneQueue,
                                                     ContextStencil, ContextStencil);
                     passData.View = view;
-                    passData.LowProjection = FigurePixelGrid.TargetProjection(projection, view, in plan);
+                    passData.LowProjection = lowProjection;
                     passData.CameraProjection = projection;
-                    passData.LowParams = new Vector4(plan.Width, plan.Height, 1f + 1f / plan.Width, 1f + 1f / plan.Height);
-                    passData.ScreenParams = new Vector4(cameraWidth, cameraHeight, 1f + 1f / cameraWidth, 1f + 1f / cameraHeight);
+                    passData.LowParams = lowParams;
+                    passData.ScreenParams = screenParams;
 
                     builder.UseRendererList(passData.Figures);
                     builder.UseRendererList(passData.Context);

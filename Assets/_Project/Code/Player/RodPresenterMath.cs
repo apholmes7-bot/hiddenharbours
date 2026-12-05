@@ -242,6 +242,90 @@ namespace HiddenHarbours.Player
             return Mathf.Max(0f, arcHeightM) * 4f * t * (1f - t);
         }
 
+        /// <summary>
+        /// <paramref name="world"/> rounded to the nearest point of an art grid of
+        /// <paramref name="pixelsPerUnit"/> pixels per metre (a sprite placed there puts its pixels on the
+        /// grid's); unchanged for a grid of 0 or less. Pure.
+        /// </summary>
+        public static Vector2 SnapToArtGrid(Vector2 world, float pixelsPerUnit)
+        {
+            if (!(pixelsPerUnit > 0f)) return world;
+            return new Vector2(Mathf.Round(world.x * pixelsPerUnit) / pixelsPerUnit,
+                               Mathf.Round(world.y * pixelsPerUnit) / pixelsPerUnit);
+        }
+
+        /// <summary>
+        /// How far along its flight a cast line's end is, 0..1, <paramref name="release01"/> into the release:
+        /// held at the rod tip until the rod has swept forward (<paramref name="leaveAt01"/>), then out to the
+        /// landing spot, arriving as the release ends. Never decreasing. Pure.
+        /// </summary>
+        public static float CastFlight01(float release01, float leaveAt01)
+        {
+            float p = Mathf.Clamp01(release01);
+            float leave = Mathf.Clamp01(leaveAt01);
+            if (leave >= 1f) return p >= 1f ? 1f : 0f;
+            return p <= leave ? 0f : (p - leave) / (1f - leave);
+        }
+
+        /// <summary>
+        /// Where a cast line's end is in its flight: from the rod <paramref name="tip"/> to the
+        /// <paramref name="landing"/> spot along the straight path, lobbed up by <see cref="ArcLift"/>, so it
+        /// leaves the tip at 0 and touches down on the landing spot at 1. Pure.
+        /// </summary>
+        public static Vector2 CastFlightPoint(Vector2 tip, Vector2 landing, float flight01, float arcHeightM)
+        {
+            float t = Mathf.Clamp01(flight01);
+            Vector2 p = Vector2.Lerp(tip, landing, t);
+            p.y += ArcLift(t, arcHeightM);
+            return p;
+        }
+
+        /// <summary>
+        /// <b>Where a landed fish's mouth is on the line</b>, <paramref name="secondsLanded"/> into the landing,
+        /// until the hand takes her at <paramref name="takeSeconds"/>: eased up out of the water from
+        /// <paramref name="waterPoint"/> to hang under the rod tip (<paramref name="underTip"/>) by
+        /// <paramref name="underTipAt01"/> of the take, then swung in to the <paramref name="hand"/>, reached
+        /// exactly at the take (and held there after it). An under-tip share outside (0, 1) skips the stop under
+        /// the tip. Pure.
+        /// </summary>
+        public static Vector2 LandOnLinePoint(Vector2 waterPoint, Vector2 underTip, Vector2 hand,
+                                              float secondsLanded, float takeSeconds, float underTipAt01)
+        {
+            if (!(takeSeconds > 0f)) return hand;
+            float u = Mathf.Clamp01(secondsLanded / takeSeconds);
+            if (!(underTipAt01 > 0f) || underTipAt01 >= 1f)
+                return Vector2.Lerp(waterPoint, hand, Mathf.SmoothStep(0f, 1f, u));
+            if (u < underTipAt01)
+                return Vector2.Lerp(waterPoint, underTip, Mathf.SmoothStep(0f, 1f, u / underTipAt01));
+            return Vector2.Lerp(underTip, hand, Mathf.SmoothStep(0f, 1f, (u - underTipAt01) / (1f - underTipAt01)));
+        }
+
+        /// <summary>
+        /// How far a landed fish on the line swings off hanging straight (deg, in the picture): either way by
+        /// <paramref name="swingDegrees"/> at <paramref name="swingHz"/>, dying away to 0 exactly as the hand
+        /// takes her (<paramref name="takeSeconds"/>), and 0 after. Pure.
+        /// </summary>
+        public static float LandSwingDegrees(float secondsLanded, float takeSeconds, float swingDegrees, float swingHz)
+        {
+            if (!(takeSeconds > 0f) || !(secondsLanded >= 0f) || secondsLanded >= takeSeconds) return 0f;
+            float fade = 1f - secondsLanded / takeSeconds;
+            return swingDegrees * Mathf.Sin(2f * Mathf.PI * swingHz * secondsLanded) * fade;
+        }
+
+        /// <summary>
+        /// Where the line ends once the fish is in his hand and he slips the hook: at her <paramref name="mouth"/>
+        /// at the take, eased over <paramref name="unhookSeconds"/> to a slack tail <paramref name="tailM"/> under the
+        /// rod <paramref name="tip"/>, and held there. <paramref name="secondsSinceTake"/> below 0, or no unhook time,
+        /// keeps it in her mouth. Pure.
+        /// </summary>
+        public static Vector2 UnhookedLineEnd(Vector2 mouth, Vector2 tip, float secondsSinceTake, float unhookSeconds,
+                                              float tailM)
+        {
+            if (!(unhookSeconds > 0f) || !(secondsSinceTake > 0f)) return mouth;
+            Vector2 tail = tip - new Vector2(0f, Mathf.Max(0f, tailM));
+            return Vector2.Lerp(mouth, tail, Mathf.SmoothStep(0f, 1f, secondsSinceTake / unhookSeconds));
+        }
+
         /// <summary>The deep fish's shadow offset from the line's entry point: a flattened circle (the
         /// ¾ iso view squashes y). Pure.</summary>
         public static Vector2 ShadowOffset(float thetaRad, float radiusM, float ySquash01)
@@ -328,6 +412,33 @@ namespace HiddenHarbours.Player
             => prev.Phase == FishingPhase.FightSurface
                 ? angler + new Vector2(prev.FishOffsetX, prev.FishOffsetY)
                 : lastFarEnd;
+
+        /// <summary>
+        /// As <see cref="ResultSplashAt(in FishingState, Vector2, Vector2)"/>, told where she was last DRAWN on the
+        /// water (<paramref name="waterExit"/>, her water point on the last surface frame, held out from his feet by
+        /// the look's break-out distance, when <paramref name="waterExitSet"/>): out of the surface fight the splash
+        /// goes there, on the water where the picture shows her break the surface for the lift, never at her mouth
+        /// (drawn above the water) and never close in under his hands. The caller spawns it once at that world point
+        /// and leaves it there.
+        /// </summary>
+        public static Vector2 ResultSplashAt(in FishingState prev, Vector2 angler, Vector2 lastFarEnd,
+                                             Vector2 waterExit, bool waterExitSet)
+            => prev.Phase == FishingPhase.FightSurface && waterExitSet
+                ? waterExit
+                : ResultSplashAt(in prev, angler, lastFarEnd);
+
+        /// <summary>
+        /// A fish's offset from the fisher's feet, held at least <paramref name="minOutM"/> out along its own
+        /// bearing: an offset already that far out, a distance of 0 or less, or an offset with no bearing (at his
+        /// feet) comes back as it was. Pure.
+        /// </summary>
+        public static Vector2 HeldOut(Vector2 offset, float minOutM)
+        {
+            const float noBearingM = 1e-4f;
+            float d = offset.magnitude;
+            if (!(minOutM > 0f) || !(d < minOutM) || d < noBearingM) return offset;
+            return offset * (minOutM / d);
+        }
 
         /// <summary>
         /// Where a landed fish's grip (her head, on the line) is <paramref name="secondsLanded"/> into the

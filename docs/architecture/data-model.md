@@ -433,6 +433,27 @@ plain serializable DTOs owned by `SaveService` (`architecture/tech-architecture.
 >
 > **Opening a v28 save in an older build loses the album**; everything else stays.
 
+> **Save schema v29 (relationships, owner 2026-12-04: "yes build relationships properly, save change is fine";
+> ADR 0067)**: `SaveData` gained ONE append-only list, `RelationshipPairs` (rows in Core/Save/SaveRowsV29.cs).
+> The `v28→v29` step gives it an empty list; nothing else moves.
+>
+> - `RelationshipPairs` (`RelationshipPairDto`: `A`, `B` person ids in ordinal order, `npc.*` or `player`;
+>   `Strength` int): one row per pair the web of ties holds, in ordinal pair order. The STAGE is never saved:
+>   it is worked out from the strength and the config's edges at every read, so a retune moves every save.
+>   Shared world state, not per player (the player stands under `RelationshipGraph.PlayerId` for the whole
+>   co-op crew), so no player key. Written by `RelationshipDays` after each midnight's apply; on load
+>   (`GameLoaded`) the web is rebuilt from the shipped `RelationshipTieDef` seeds and the saved rows are laid
+>   over them, so a pre-v29 save (no rows) loads everyone as seeded and a tie added by a later build starts as
+>   seeded in an older v29 save. Helper: `RelationshipSaveRows` (`Read`, `Write`). Repair: null rows, rows
+>   missing an id or naming one person twice dropped; each pair's ids put in ordinal order; the first row for
+>   a pair kept, repeats dropped; rows kept in pair order. A strength is never changed by the repair; the
+>   graph clamps it to the config's bounds when it restores (the load stays asset-free).
+> - **Not saved:** events recorded since the last midnight (today's talk and gifts). A game saved by sleeping
+>   crosses midnight before the wake writes, so it carries them; a quit in the middle of a day loses that
+>   day's movement (the gift-day rows of v24 still remember who had a gift today).
+>
+> **Opening a v29 save in an older build loses the standing** (everyone back to seeded); everything else stays.
+
 **Recomputed, never saved:** tide height, wind, weather, sea state, visibility (from
 `worldSeed + gameTime`), dormant NPC positions, authored geometry, **a boat's effective helm fit and
 its depth-sounder reading** (ADR 0030), **which end of a bed the pillow is on** (see below), and

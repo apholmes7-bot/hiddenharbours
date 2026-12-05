@@ -1,0 +1,198 @@
+{
+ "schema": "hidden-harbours/nmc-key-scene-piece@1",
+ "generatedBy": "campground/bake.cjs",
+ "kind": "poolArea",
+ "scene": "keyscene.nmc_campground",
+ "units": "plan metres about the piece’s origin, e east, n north, z up, in its own unturned frame (dir 4, the show face south)",
+ "variants": [
+  {
+   "sprite": "NmcCamp_poolArea_d4_4f53cda1",
+   "dir": 4,
+   "options": {},
+   "foot": [
+    -9,
+    9.9,
+    -6.4,
+    8.75
+   ],
+   "walk": "over",
+   "collider": {
+    "shape": "box",
+    "box": [
+     -5.5,
+     5.5,
+     3.8,
+     8.4
+    ]
+   },
+   "sortN": 3.8,
+   "lights": [
+    {
+     "at": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "colour": "#8fe0ff",
+     "reachM": 6.5,
+     "intensity": 0.55,
+     "when": "dusk",
+     "castsShadows": true
+    },
+    {
+     "at": [
+      -3.6,
+      3.7,
+      2.5
+     ],
+     "colour": "#ffc774",
+     "reachM": 3.5,
+     "intensity": 0.5,
+     "when": "dusk",
+     "castsShadows": true
+    },
+    {
+     "at": [
+      3.6,
+      3.7,
+      2.5
+     ],
+     "colour": "#ffc774",
+     "reachM": 3.5,
+     "intensity": 0.5,
+     "when": "dusk",
+     "castsShadows": true
+    },
+    {
+     "at": [
+      0,
+      3.44,
+      1.72
+     ],
+     "colour": "#ffcf86",
+     "reachM": 2.2,
+     "intensity": 0.6,
+     "when": "dusk",
+     "castsShadows": true
+    }
+   ],
+   "anchors": {
+    "door": [
+     -3.6,
+     3.8,
+     0.12
+    ],
+    "doors": [
+     {
+      "words": "words.nmc_pool_women",
+      "at": [
+       -3.6,
+       3.8,
+       0.12
+      ],
+      "plate": [
+       -3.6,
+       3.74,
+       1.76
+      ]
+     },
+     {
+      "words": "words.nmc_pool_men",
+      "at": [
+       3.6,
+       3.8,
+       0.12
+      ],
+      "plate": [
+       3.6,
+       3.74,
+       1.76
+      ]
+     }
+    ],
+    "sign": {
+     "words": "words.nmc_pool_sign",
+     "at": [
+      0,
+      3.75,
+      1.32
+     ],
+     "sizeM": [
+      2.6,
+      0.6
+     ],
+     "lamp": "gooseneck"
+    },
+    "gate": [
+     8.9,
+     -1.45,
+     0.12
+    ],
+    "ladder": [
+     4.9,
+     -1.6,
+     0.12
+    ]
+   },
+   "water": [
+    {
+     "shape": "box",
+     "box": [
+      -4.9,
+      4.9,
+      -4.6,
+      1.4
+     ],
+     "surface": -0.03
+    },
+    {
+     "shape": "disc",
+     "at": [
+      -7,
+      0.9
+     ],
+     "r": 1.55,
+     "surface": 0.18
+    }
+   ],
+   "solids": [
+    [
+     -9,
+     9,
+     -6.35,
+     -6.25
+    ],
+    [
+     -8.95,
+     -8.85,
+     -6.4,
+     3.8
+    ],
+    [
+     8.85,
+     8.95,
+     -6.4,
+     -2
+    ],
+    [
+     8.85,
+     8.95,
+     -0.9,
+     3.8
+    ],
+    [
+     -9,
+     -5.5,
+     3.75,
+     3.85
+    ],
+    [
+     5.5,
+     9,
+     3.75,
+     3.85
+    ]
+   ]
+  }
+ ]
+}

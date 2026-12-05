@@ -137,6 +137,50 @@ namespace HiddenHarbours.Tests.RigBaking
             Assert.Greater(risers, 0, "no lip paints a riser: a bank with no wall reads flat");
         }
 
+        /// <summary>Owner 11 27: height comes from stacking and level bedding, not upright rules. A riser with beds
+        /// paints long level runs of its lit ledge colour, and far more of them than it paints upright joint lines.</summary>
+        [Test]
+        public void ARiserWithBeds_PaintsLevelLedges_NotUprightRules()
+        {
+            int bedded = 0;
+            foreach (CliffTurfLipDef def in Lips())
+            {
+                if (def.RockRiser.y <= 0 || def.RockBedGap.y <= 0) continue;
+                bedded++;
+                Assert.Less(def.RockJointShare, 0.5f, $"{def.Id}: a bedded riser still rules most of its joints");
+                Assert.IsTrue(ColorUtility.TryParseHtmlString(def.Rock[4], out Color lit32));
+                Assert.IsTrue(ColorUtility.TryParseHtmlString(def.Rock[0], out Color dark32));
+                Color32 lit = lit32, dark = dark32;
+                using (IRigScriptHost host = CliffTurfLipBaker.CreateHost(def))
+                {
+                    byte[] rgba = CliffTurfLipBaker.Render(host, def, out int w, out int h);
+                    bool Is(int x, int y, Color32 c)
+                    {
+                        int i = (y * w + x) * 4;
+                        return rgba[i + 3] == 255 && rgba[i] == c.r && rgba[i + 1] == c.g && rgba[i + 2] == c.b;
+                    }
+                    int level = 0, upright = 0;
+                    for (int y = 0; y < h; y++)
+                        for (int x = 0, run = 0; x <= w; x++)
+                        {
+                            if (x < w && Is(x, y, lit)) { run++; continue; }
+                            if (run >= def.RockLedgeRun.x / 2) level += run;
+                            run = 0;
+                        }
+                    for (int x = 0; x < w; x++)
+                        for (int y = 0, run = 0; y <= h; y++)
+                        {
+                            if (y < h && Is(x, y, dark)) { run++; continue; }
+                            if (run >= 4) upright += run;
+                            run = 0;
+                        }
+                    Assert.Greater(level, w, $"{def.Id}: the beds paint too little level ledge");
+                    Assert.Greater(level, upright * 3, $"{def.Id}: upright joints outweigh the level beds ({upright} vs {level})");
+                }
+            }
+            Assert.Greater(bedded, 0, "no bank lip paints bedded courses: the light station's bank reads as a slope");
+        }
+
         /// <summary>Owner 11 27: the stepped walls lost the flat grass ledge between their tiers. A lip with a terrace
         /// paints a band of turf under its riser, whole across the strip.</summary>
         [Test]

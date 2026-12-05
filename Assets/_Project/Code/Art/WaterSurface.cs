@@ -377,6 +377,10 @@ namespace HiddenHarbours.Art
         private static readonly int IdWakeFoamStrength = Shader.PropertyToID("_WakeFoamStrength");
         private static readonly int IdFoamDriftWindVsCurrent = Shader.PropertyToID("_FoamDriftWindVsCurrent");
         private static readonly int IdSurfDepositStrength = Shader.PropertyToID("_SurfDepositStrength");
+        private static readonly int IdSurfSheetSweepMps = Shader.PropertyToID("_SurfSheetSweepMps");
+        private static readonly int IdSurfDepositSweepFrom = Shader.PropertyToID("_SurfDepositSweepFromMetres");
+        private static readonly int IdShoreSlopeFloorRead = Shader.PropertyToID("_ShoreSlopeFloor");
+        private static readonly int IdWashGroundScaleRead = Shader.PropertyToID("_WashGroundScale");
         private static readonly int IdOceanSwellScaleRead = Shader.PropertyToID("_OceanSwellScale");
         private static readonly int IdShoreSampleStep = Shader.PropertyToID("_ShoreSampleStep");
 
@@ -435,7 +439,7 @@ namespace HiddenHarbours.Art
             "_ReflectionSunSharp",
             // the wake's mid stop (W4-1, design 3A): how much brighter than its water churned water reads,
             // and how far it whitens toward the foam — a look per mood (a fog can hush it), never physics.
-            "_WakeBodyLift", "_WakeBodyWhiten",
+            "_WakeBodyLift", "_WakeBodyWhiten", "_WakeBodyLiftChroma",
         };
         private static readonly string[] MoodColorNames =
         {
@@ -896,6 +900,13 @@ namespace HiddenHarbours.Art
                 float drawnScale = live.HasProperty(IdOceanSwellScaleRead)
                     ? live.GetFloat(IdOceanSwellScaleRead) / DisplacedWaterSurface.WaveLegacyScaleRef : 1f;
                 FoamInjectionRegistry.PublishSurfDeposit(surfDeposit, drawnScale);
+                // …and the sweep the foam it lays arrives by: the sheet's speed, from the deposit's own start (shorter
+                // than the sheet's, so the residue is laid while the sheet still covers it).
+                FoamInjectionRegistry.PublishSurfDepositSweep(new Vector4(
+                    live.HasProperty(IdSurfSheetSweepMps) ? live.GetFloat(IdSurfSheetSweepMps) : 0f,
+                    live.HasProperty(IdSurfDepositSweepFrom) ? live.GetFloat(IdSurfDepositSweepFrom) : 0f,
+                    live.HasProperty(IdShoreSlopeFloorRead) ? live.GetFloat(IdShoreSlopeFloorRead) : 0f,
+                    live.HasProperty(IdWashGroundScaleRead) ? live.GetFloat(IdWashGroundScaleRead) : 0f));
             }
 
             // ⭐ THE WATERLINE, PUBLISHED (2026-08-06). Everything that is NOT water but MEETS the water
@@ -991,6 +1002,7 @@ namespace HiddenHarbours.Art
                 EffectivePaletteColor(mat, PaletteFoamId),
                 EffectiveFloat(mat, WakeBodyLiftId, 1f),
                 EffectiveFloat(mat, WakeBodyWhitenId, 0f),
+                1f - EffectiveFloat(mat, WakeBodyLiftChromaId, 1f),
                 WaterBody(mat)));
         }
 
@@ -1067,6 +1079,7 @@ namespace HiddenHarbours.Art
         // W4-1 (design 3A): the wake's two dials and the water body's inputs, resolved once.
         private static readonly int WakeBodyLiftId     = Shader.PropertyToID("_WakeBodyLift");
         private static readonly int WakeBodyWhitenId   = Shader.PropertyToID("_WakeBodyWhiten");
+        private static readonly int WakeBodyLiftChromaId = Shader.PropertyToID("_WakeBodyLiftChroma");
         private static readonly int DepthRampId        = Shader.PropertyToID("_DepthRamp");
         private static readonly int ShallowColorId     = Shader.PropertyToID("_ShallowColor");
         private static readonly int DeepColorId        = Shader.PropertyToID("_DeepColor");
@@ -2672,6 +2685,99 @@ namespace HiddenHarbours.Art
         /// </summary>
         public static float LeftFoamFade01(float secondsSinceCrest, float fadeSeconds)
             => fadeSeconds <= 0.001f ? 0f : Mathf.Exp(-Mathf.Max(secondsSinceCrest, 0f) / Mathf.Max(fadeSeconds, 1e-3f));
+
+        /// <summary>
+        /// The shore foam's hard tones — the shader's <c>ShoreToneHard</c>: a 0..1 cover to 1 at or over
+        /// <paramref name="cut"/>, the edge tone at or over <paramref name="edgeCut"/> (two tones), else 0.
+        /// <paramref name="tones"/> 0 returns the cover unchanged.
+        /// </summary>
+        public static float ShoreToneHard01(float v01, float tones, float cut, float edgeCut, float edgeTone)
+        {
+            if (tones < 0.5f) return v01;
+            if (v01 >= cut) return 1f;
+            return (tones >= 1.5f && v01 >= edgeCut) ? Mathf.Clamp01(edgeTone) : 0f;
+        }
+
+        /// <summary>
+        /// (owner, 2026-11-28: the foam "vanishes then just appears quickly") <b>The drain's tail</b> — the shader's
+        /// <c>ShoreToneDrain</c>: with the drain on (<paramref name="drainTones"/> &gt;= 0.5, two shore tones), a surf
+        /// layer in the wash under the edge cut steps on down the drain's ladder (the edge tone scaled by the drain
+        /// levels at the edge cut scaled by the drain cuts) instead of cutting to bare. Drain off = ShoreToneHard01.
+        /// </summary>
+        public static float ShoreToneDrain01(float v01, float tones, float cut, float edgeCut, float edgeTone,
+                                             float drainTones, Vector3 drainCuts, Vector3 drainLevels)
+        {
+            float h = ShoreToneHard01(v01, tones, cut, edgeCut, edgeTone);
+            if (drainTones < 0.5f || tones < 1.5f || h > 0f || v01 <= 1e-4f) return h;
+            float cx = Mathf.Max(drainCuts.x, 1e-4f);
+            float lx = Mathf.Max(drainLevels.x, 1e-4f);
+            if (drainTones >= 1.5f && v01 >= edgeCut * drainCuts.y / cx) return Mathf.Clamp01(edgeTone * drainLevels.y / lx);
+            if (drainTones >= 2.5f && v01 >= edgeCut * drainCuts.z / cx) return Mathf.Clamp01(edgeTone * drainLevels.z / lx);
+            return 0f;
+        }
+
+        /// <summary>
+        /// <b>The left foam's drain ladder</b> — the shader's <c>LeftFoamDrainStep</c>: a 0..1 cover to a fraction of
+        /// the left foam's top tone, stepping down through <paramref name="drainTones"/> flat tones at
+        /// <paramref name="drainCuts"/>. <paramref name="breakup"/> scales the cover by the churn (1 + b(2c - 1)) first,
+        /// so each cell crosses a cut at its own moment. Never a ramp: the result is one of the levels or 0.
+        /// </summary>
+        public static float LeftFoamDrainStep01(float v01, float churn01, float breakup, float drainTones,
+                                                Vector3 drainCuts, Vector3 drainLevels)
+        {
+            float vb = v01 * Mathf.Max(1f + breakup * (2f * churn01 - 1f), 0f);
+            if (vb <= 1e-4f) return 0f;
+            if (vb >= drainCuts.x) return Mathf.Clamp01(drainLevels.x);
+            if (drainTones >= 1.5f && vb >= drainCuts.y) return Mathf.Clamp01(drainLevels.y);
+            if (drainTones >= 2.5f && vb >= drainCuts.z) return Mathf.Clamp01(drainLevels.z);
+            return 0f;
+        }
+
+        /// <summary>The left foam's top tone (an alpha) — the shader's <c>leftTopA</c>: the wet film's tone of the
+        /// left foam's ceiling, moved by <paramref name="join01"/> to the sheet's edge tone (capped at the ceiling),
+        /// so the left foam and the sheet's edge read as one body.</summary>
+        public static float LeftFoamTopAlpha(float wetFilmTone, float edgeTone, float leftCeil, float join01)
+            => Mathf.Lerp(Mathf.Clamp01(wetFilmTone) * leftCeil, Mathf.Min(Mathf.Clamp01(edgeTone), leftCeil), Mathf.Clamp01(join01));
+
+        /// <summary>
+        /// <b>The left foam's drawn alpha</b> — the shader's <c>LeftFoamToned</c>: the churn against a threshold
+        /// lifted by its freshness, times its fade, the presence, the ceiling and the lee fade; then on the art grid
+        /// (<paramref name="shoreTones"/> &gt;= 0.5) one flat tone (drain off: the wet film's cut and tone of the
+        /// ceiling, as before) or the drain's ladder under <paramref name="leftTopA"/>.
+        /// </summary>
+        public static float LeftFoamToned01(float ageSeconds, float churn01, float presence, float leeFade,
+                                            float leftFoamSeconds, float leftFoamOpacity, float maxCover,
+                                            float threshold, float thresholdSoft, float shoreTones,
+                                            float wetFilmCut, float wetFilmTone, float leftTopA, float drainTones,
+                                            float breakup, Vector3 drainCuts, Vector3 drainLevels)
+        {
+            float fade = Mathf.Exp(-Mathf.Max(ageSeconds, 0f) / Mathf.Max(leftFoamSeconds, 1e-3f));
+            float thr = Mathf.Clamp01(threshold);
+            float soft = Mathf.Max(thresholdSoft, 1e-3f);
+            float x = Mathf.Clamp01(churn01 + fade * 0.75f);
+            float lo = thr - soft, hi = thr + soft;
+            float u = Mathf.Clamp01((x - lo) / (hi - lo));
+            float leftCeil = Mathf.Min(Mathf.Clamp01(leftFoamOpacity), Mathf.Clamp01(maxCover));
+            float a = u * u * (3f - 2f * u) * fade * presence * leftCeil;
+            a *= leeFade;
+            if (shoreTones >= 0.5f && leftCeil > 1e-4f)
+                a = drainTones < 0.5f ? (a / leftCeil >= wetFilmCut ? Mathf.Clamp01(wetFilmTone) : 0f) * leftCeil
+                                      : LeftFoamDrainStep01(a / leftCeil, churn01, breakup, drainTones, drainCuts, drainLevels) * leftTopA;
+            return a;
+        }
+
+        /// <summary>
+        /// <b>The carry</b> — the shader's left foam with <c>_WashLeftFoamCarry</c>: the drawn alpha is the larger of
+        /// the last crest's foam at <paramref name="ageSeconds"/> and the crest before's at one period older, scaled
+        /// by <paramref name="carry01"/>, so the older foam keeps draining under the new one instead of vanishing at
+        /// the wrap. <paramref name="toned"/> maps an age to the drawn alpha (LeftFoamToned01 with the rest fixed).
+        /// </summary>
+        public static float LeftFoamCarried01(float ageSeconds, float periodSeconds, float carry01, System.Func<float, float> toned)
+        {
+            float now = toned(ageSeconds);
+            if (carry01 <= 0.001f || periodSeconds <= 1e-4f) return now;
+            return Mathf.Max(now, Mathf.Clamp01(carry01) * toned(ageSeconds + periodSeconds));
+        }
 
         /// <summary>
         /// (the editor look of 2026-11-15) <b>The wash's leading line, measured on the ground</b> — the shader's
