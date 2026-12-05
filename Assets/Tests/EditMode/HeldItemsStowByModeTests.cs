@@ -232,6 +232,62 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(bucketHand, hands.Slots.SideOf(bucket), "the same hand");
         }
 
+        // ---- the fuel can stows like the bucket -------------------------------------------------------
+
+        private CarriableFuelContainer Can(Vector2 at)
+        {
+            var def = ScriptableObject.CreateInstance<HiddenHarbours.Art.FuelContainerDef>();
+            def.Id = "fuelstore.gas_jerry_s20";
+            def.DisplayName = "20 L Gas Can";
+            def.Carriable = true;
+            def.Facings = 8;
+            def.FillFractions = new[] { 0f, 0.25f, 0.5f, 0.75f, 1f };
+            _spawned.Add(def);
+            var go = new GameObject("FuelCan");
+            _spawned.Add(go);
+            go.transform.position = at;
+            go.AddComponent<HiddenHarbours.Art.FuelLevelPresenter>().Container = def;
+            var can = go.AddComponent<CarriableFuelContainer>();
+            can.RefreshRegistration();
+            return can;
+        }
+
+        [Test]
+        public void A_carried_fuel_can_hides_at_the_helm_and_while_swimming_and_comes_back_to_its_hand()
+        {
+            (CarryHands hands, IsoCharacterSprite body) = Fisher();
+            var walk = hands.gameObject.AddComponent<PlayerWalkController>();
+            System.Reflection.FieldInfo state = typeof(PlayerWalkController).GetField(
+                "_waterState", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            Assert.IsNotNull(state, "harness: the walker's water band field");
+            CarriableFuelContainer can = Can(new Vector2(0.2f, 0f));
+            Assert.AreEqual(CarryRefusal.None, hands.TryPickUp(can));
+            CarryHandSide side = hands.Slots.SideOf(can);
+
+            hands.ApplyCarriedPose();
+            Assert.IsFalse(Hidden(can), "on foot the can is drawn");
+
+            body.Stance = CharacterStance.Helm;
+            hands.ApplyCarriedPose();
+            Assert.IsTrue(Hidden(can), "at the helm the can is put away");
+            body.Stance = CharacterStance.Free;
+            hands.ApplyCarriedPose();
+            Assert.IsFalse(Hidden(can));
+
+            state.SetValue(walk, OnFootWaterState.Swim);
+            hands.ApplyCarriedPose();
+            Assert.IsTrue(Hidden(can), "a swimmer has no can hung from his wrist");
+            state.SetValue(walk, OnFootWaterState.Dry);
+            hands.ApplyCarriedPose();
+            Assert.IsFalse(Hidden(can));
+            Assert.AreEqual(side, hands.Slots.SideOf(can), "the same hand");
+
+            body.Stance = CharacterStance.Oars;
+            hands.ApplyCarriedPose();
+            can.OnPlaced();
+            Assert.IsFalse(Hidden(can), "set down, it is drawn on the ground");
+        }
+
         // ---- the rod with a bucket stays in its hand -----------------------------------------------------
 
         [Test]

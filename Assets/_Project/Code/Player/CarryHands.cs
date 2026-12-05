@@ -868,6 +868,7 @@ namespace HiddenHarbours.Player
         {
             if (carried is CarriableBucket bucket) bucket.SetDrawnElsewhere(true);
             else if (carried is CarriableCatch fish) fish.SetSpriteVisible(false);
+            else if (carried is CarriableFuelContainer can) can.SetDrawnElsewhere(true);
         }
 
         private void PoseEveryCarried()
@@ -908,11 +909,12 @@ namespace HiddenHarbours.Player
             if (carried == null || carried.Transform == null) return;
             StateDrawnByTheFight(carried);
             StateToolMesh(carried, hand);
-            if (_loadsStowed && (carried is CarriableBucket || carried is CarriableCatch))
+            if (_loadsStowed && (carried is CarriableBucket || carried is CarriableCatch || carried is CarriableFuelContainer))
             {
                 HoldOutOfPicture(carried);
                 return;
             }
+            if (carried is CarriableFuelContainer can) can.SetDrawnElsewhere(false);
 
             // Both paths are posed off the BODY AS DRAWN: the pin (or the fallback) is measured from her
             // feet in the picture, and aboard the picture is not at this root (DrawnBodyOffsetLocal). The
@@ -1105,6 +1107,8 @@ namespace HiddenHarbours.Player
             if (_slots.Left is CarriableTool left) left.SetDrawnElsewhere(false);
             if (_slots.Right is CarriableBucket rightPail) rightPail.SetDrawnElsewhere(false);
             if (_slots.Left is CarriableBucket leftPail) leftPail.SetDrawnElsewhere(false);
+            if (_slots.Right is CarriableFuelContainer rightCan) rightCan.SetDrawnElsewhere(false);
+            if (_slots.Left is CarriableFuelContainer leftCan) leftCan.SetDrawnElsewhere(false);
         }
 
         /// <summary>How far out of the body's sorting band this hand's item draws. The left hand takes one
