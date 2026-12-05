@@ -1,4 +1,4 @@
-/* NINE MILE CREEK VEHICLE DEALER KIT (globalThis.NmcVehicleDealer), 1.0.0, 2026-12-03.
+/* NINE MILE CREEK VEHICLE DEALER KIT (globalThis.NmcVehicleDealer), 1.1.0, 2026-12-05 (1.0.0 2026-12-03).
    The car and truck dealer the owner ruled on 2026-11-15 (a key scene: where vehicles are bought and owned), drawn as
    a small-town lot of the 1980s and 1990s: a brick-and-bronze-glass showroom under a brown standing-seam mansard, a
    handover bay beside it, a paved lot with painted bays, a twin-pole sign, a run of lot lamps with a string of bulbs
@@ -17,7 +17,7 @@
    CastsShadows on (lighting-and-daynight.md 5.2); the lenses glow with o.lit. */
 (function (root) {
   'use strict';
-  const VERSION = '1.0.0';
+  const VERSION = '1.1.0';
 
   function install(NF, TP) {
     if (!NF || !NF.helpers || !TP) throw new Error('NmcVehicleDealer.install needs NmcFishPlant and NmcTradeParts');
@@ -38,7 +38,7 @@
         const out = [], words = [], cut = !!o.cutaway, { X0, X1, Y0, Y1, XP, ZF, ZK, ZG, ZT, ZB, ZM, ZR, OUT, CUT } = SH;
         const top = (z) => cut ? Math.min(z, ZF + CUT) : z, D = SH.door, B = SH.bay, lights = [];
         // the slab, showing 0.15 m, and the walk along the showroom's front with the landing at the door
-        box(out, X0 - 0.05, X1 + 0.05, Y0 - 0.05, Y1 + 0.05, 0, ZF, 'conc', 'slab', { noTop: !cut });
+        box(out, X0 - 0.05, X1 + 0.05, Y0 - 0.05, Y1 + 0.05, 0, ZF, 'conc', 'slab');   // its top too: the 5 cm rim in front of the walls shows
         boxX(out, XP, X1 + 0.4, Y1, Y1 + 1.7, 0, 0.12, 'conc', 'walk', 'slab', 'slab');
 
         // ---- the handover bay (screen right): painted block walls, the overhead door
@@ -73,9 +73,10 @@
         { const n = 6, w = (Y1 - Y0) / n; pX(out, X1 + 0.01, 1, Y0, Y1, ZK, gz1, 'glass', 0.1, 'window.west', null, 'win');
           for (let k = 0; k <= n; k++) { const y = Y0 + k * w; box(out, X1, X1 + 0.1, y - 0.06, y + 0.06, ZK, gz1, 'bronze', 'window.west.mullion'); } }
         // the entry: two glass leaves in bronze frames, push bars, a transom (left open in the cutaway)
-        if (!cut) P.frameY(out, D.x0, D.x1, ZF, D.h, Y1, 0.1, 0.1, 'bronze', 'door.frame', false);
+        if (!cut) P.frameY(out, D.x0, D.x1, ZF, ZG - 0.1, Y1, 0.1, 0.1, 'bronze', 'door.frame', false);   // jambs run up past the transom to the band
         if (!cut) {
           const xm = (D.x0 + D.x1) / 2;
+          pY(out, Y1 + 0.1, 1, D.x0, D.x1, ZF, ZG, 'bronze', 0, 'door.leaves');   // the leaves' stiles and rails and the transom bar: the glass sits in front
           for (const [a, b] of [[D.x0, xm - 0.02], [xm + 0.02, D.x1]]) { pY(out, Y1 + 0.11, 1, a + 0.08, b - 0.08, ZF + 0.25, D.h - 0.08, 'glass', 0.25, 'door.glass', null, 'win'); box(out, a + 0.15, b - 0.15, Y1 + 0.1, Y1 + 0.16, 1.02, 1.08, 'chrome', 'door.bar'); }
           pY(out, Y1 + 0.11, 1, D.x0, D.x1, D.h + 0.1, ZG, 'glass', 0.25, 'door.transom', null, 'win');
           box(out, XP, X1, Y1, Y1 + 0.1, ZG, ZT, 'bronze', 'transom.band');
@@ -172,8 +173,8 @@
         board(out, words, 'nmc_vehicle_dealer_pole_back', -2.05, 2.05, -0.235, 4.78, 5.87, -1, 'trim', 'the pole sign’s other face');
         // the reader board (changeable letters: SALE, a price), both faces
         box(out, -1.95, 1.95, -0.12, 0.12, 3.45, 4.2, 'cast', 'reader');
-        board(out, words, 'nmc_vehicle_dealer_reader', -1.8, 1.8, 0.12, 3.55, 4.1, 1, 'cast', 'the reader board: changeable letters, the game’s to set');
-        board(out, words, 'nmc_vehicle_dealer_reader_back', -1.8, 1.8, -0.12, 3.55, 4.1, -1, 'cast', 'the reader board, other face');
+        board(out, words, 'nmc_vehicle_dealer_reader', -1.8, 1.8, 0.12, 3.55, 4.1, 1, 'boardRim', 'the reader board: changeable letters, the game’s to set');
+        board(out, words, 'nmc_vehicle_dealer_reader_back', -1.8, 1.8, -0.12, 3.55, 4.1, -1, 'boardRim', 'the reader board, other face');
         // gooseneck lamps on the cabinet's crown, two each way, arching over the faces
         for (const s of [1, -1]) for (const x of [-1.2, 1.2]) { const at = goose(out, x, 0.22 * s, 6.12, s, 0.9, 'sign.lamp'); lights.push({ id: 'light.dealer_pole_' + (s > 0 ? 'front_' : 'back_') + (x > 0 ? 'w' : 'e'), at, kind: 'gooseneck over the pole sign', castsShadows: true }); }
         return { faces: out, mats: P.mats(out), anchors: { base: [0, 0, 0], top: [0, 0, 6.6], lights, words } };

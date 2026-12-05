@@ -1,12 +1,11 @@
-/* NINE MILE CREEK GYM KIT (globalThis.NmcGym), 1.0.0, 2026-12-03.
+/* NINE MILE CREEK GYM KIT (globalThis.NmcGym), 1.1.0, 2026-12-05 (1.0.0 2026-12-03).
    The gym the owner asked for (2026-11-15: "add workout equipment and a gym to the NMC region"; this pass: a gym with
    equipment and a shower, where strength and cardio are trained): a plain one-storey hall of painted concrete block under a
    charcoal steel roof, its wall sign over the double door with two gooseneck lamps, a walk-in cutaway (the training floor, the
    changing room, the showers), and the equipment.
 
-   WHERE IT STANDS IS OPEN. docs/world/nmc-gym.md puts the gym in the community hall's back room, and the hall's greybox and
-   baked art already carry it. This kit gives the owner the other choice, a hall of its own, without moving anything: the
-   equipment pieces stand in either room. The seven gym_equipment Defs' greybox markers (squat rack, bench press, pull-up
+   WHERE IT STANDS: in its own hall, this one (the owner's answer, 2026-12-05). docs/world/nmc-gym.md still says the
+   community hall's back room, where the hall's greybox markers are; moving them is the editor pass's placement. The seven gym_equipment Defs' greybox markers (squat rack, bench press, pull-up
    bar, grip trainer, treadmill, rowing machine, skipping rope) each get a piece here, sized to their FootprintTiles; the
    owner's further list (free weights, barbell and plates, a bench, an exercise bike, a heavy bag, mats, a wall mirror,
    lockers, shower stalls) gets the rest.
@@ -15,7 +14,7 @@
    sign is a blank board, 'words.nmc_gym'. LIGHTS: the two goosenecks are SceneLights that cast shadows. */
 (function (root) {
   'use strict';
-  const VERSION = '1.0.0';
+  const VERSION = '1.1.0';
 
   function install(NF, TP) {
     if (!NF || !NF.helpers || !TP) throw new Error('NmcGym.install needs NmcFishPlant and NmcTradeParts');
@@ -31,7 +30,7 @@
       build(o) {
         const out = [], words = [], lights = [], cut = !!o.cutaway, { X0, X1, Y0, Y1, ZF, ZE, ZR, OV, CUT, XC, YS, SL } = GH, D = GH.door;
         const top = (z) => cut ? Math.min(z, ZF + CUT) : z;
-        box(out, X0 - 0.05, X1 + 0.05, Y0 - 0.05, Y1 + 0.05, -0.1, ZF, 'conc', 'foundation', { noTop: true });
+        box(out, X0 - 0.05, X1 + 0.05, Y0 - 0.05, Y1 + 0.05, -0.1, ZF, 'conc', 'foundation');   // its top too: the 5 cm rim in front of the walls shows
         const wall = (v, b, tag) => FX(out, v, 'conc', b, tag, 'block', null, true);
         const front = cut ? [[X0, D.x0 - 0.1], [D.x1 + 0.1, X1]] : [[X0, X1]];
         for (const [a, c] of front) wall([[c, Y1, ZF], [a, Y1, ZF], [a, Y1, top(ZE)], [c, Y1, top(ZE)]], 0.08, 'wall.front');
@@ -53,7 +52,7 @@
             P.frameY(out, x0, x1, 2.62, 3.5, Y1, 0.07, 0.06, 'navy', 'window.frame', true); pY(out, Y1 + 0.065, 1, x0, x1, 2.62, 3.5, 'glass', 0.25, 'window', null, 'win');
             box(out, x0 - 0.1, x1 + 0.1, Y1, Y1 + 0.12, 2.48, 2.55, 'conc', 'window.sill'); }
           // THE WALL SIGN over the door, and its two gooseneck lamps
-          const S = GH.sign; board(out, words, 'nmc_gym', S.x0, S.x1, Y1, S.z0, S.z1, 1, 'navy', 'the gym’s sign over the door; blank in pictures');
+          const S = GH.sign; board(out, words, 'nmc_gym', S.x0, S.x1, Y1, S.z0, S.z1, 1, 'boardRim', 'the gym’s sign over the door; blank in pictures');
           for (const [x, id] of [[S.x1 - 0.9, 'light.gym_sign_w'], [S.x0 + 0.9, 'light.gym_sign_e']]) { const at = goose(out, x, Y1, S.z1 + 0.1, 1, 0.62, 'sign.lamp'); lights.push({ id, at, kind: 'gooseneck over the wall sign and the door', castsShadows: true }); }
           // a bike rack and a bin by the stoop
           for (let k = 0; k < 3; k++) { const x = -3.0 - k * 0.6; stick(out, [x, Y1 + 0.6, 0], [x, Y1 + 0.6, 0.75], 0.05, 'galv', 'bikerack'); stick(out, [x, Y1 + 1.3, 0], [x, Y1 + 1.3, 0.75], 0.05, 'galv', 'bikerack'); stick(out, [x, Y1 + 0.6, 0.75], [x, Y1 + 1.3, 0.75], 0.05, 'galv', 'bikerack'); }
@@ -163,8 +162,9 @@
       boxX(out, -1.0, 0.8, -0.45, 0.45, 0, 0.04, 'canvasB', 'mat', null, 'strip');
       for (let k = 0; k < 4; k++) box(out, 0.95, 1.45, -0.45, 0.45, k * 0.05, k * 0.05 + 0.045, 'canvasB', 'mat.folded');
       return { use: [-0.1, 0, 0.04] }; }, 'Blue folding mats: one laid out for floor work, four folded on the stack.');
-    const gymWallMirror = piece('gymWallMirror', 'prop.nmc_gym_wall_mirror', 'A wall mirror (3 m)', [-1.55, 1.55, -0.08, 0.02], (out) => {
-      box(out, -1.55, 1.55, -0.08, -0.03, 0.32, 2.18, 'alum', 'frame'); pY(out, -0.025, 1, -1.5, 1.5, 0.37, 2.13, 'chrome', 0.1, 'mirror', 'mirror');
+    const gymWallMirror = piece('gymWallMirror', 'prop.nmc_gym_wall_mirror', 'A wall mirror (3 m)', [-1.55, 1.55, -0.08, 0.06], (out) => {
+      // the frame 12 cm deep, so its top shows two pixels at every facing; the glass sits on its face inside a 5 cm border
+      box(out, -1.55, 1.55, -0.08, 0.04, 0.32, 2.18, 'alum', 'frame'); pY(out, 0.045, 1, -1.5, 1.5, 0.37, 2.13, 'chrome', 0.1, 'mirror', 'mirror');
       box(out, -1.55, 1.55, -0.08, 0.02, 0.0, 0.1, 'cast', 'skirting');
       return { wall: '-y', note: 'hangs on the wall behind it (-y); its pivot is the wall’s foot' }; }, 'A 3 m gym mirror, bottom edge 0.35 m up, on an aluminium frame over a black skirting. Back to a wall.', null, 'floor, back to a wall (-y)');
     const gymLockers = piece('gymLockers', 'prop.nmc_gym_lockers', 'Changing-room lockers and bench', [-0.98, 0.98, -0.47, 0.8], (out) => {
@@ -202,8 +202,8 @@
       boxX(out, -0.3, 0.3, 0.1, 0.55, 0, 0.45, 'ptwood', 'step', 'boards');
       return { use: [0, 0.4, 0.45], wall: '-y', equipment: 'gym_equipment.pull_up_bar' }; }, 'A wall-mounted pull-up bar at 2.3 m and a step box under it. 1 x 1 tile (its Def). Back to a wall.', null, 'floor, back to a wall (-y)');
     const gymGripTrainer = piece('gymGripTrainer', 'prop.nmc_gym_grip_trainer', 'A grip board (gym_equipment.grip_trainer)', [-0.45, 0.45, -0.08, 0.3], (out) => {
-      box(out, -0.42, 0.42, -0.08, -0.03, 1.05, 1.95, 'wood', 'board');
-      for (const [x, z] of [[-0.25, 1.75], [0.25, 1.75], [-0.25, 1.45], [0.25, 1.45]]) { stick(out, [x, -0.03, z], [x, 0.1, z], 0.05, 'cast', 'peg'); cyl(out, x, 0.12, z - 0.06, z + 0.06, 0.06, 0.06, 8, 'cast', 'peg.ball'); }
+      box(out, -0.42, 0.42, -0.08, 0.02, 1.05, 1.95, 'wood', 'board');   // 10 cm deep: its top shows at every facing
+      for (const [x, z] of [[-0.25, 1.75], [0.25, 1.75], [-0.25, 1.45], [0.25, 1.45]]) { stick(out, [x, 0.02, z], [x, 0.1, z], 0.05, 'cast', 'peg'); cyl(out, x, 0.12, z - 0.06, z + 0.06, 0.06, 0.06, 8, 'cast', 'peg.ball'); }
       box(out, -0.42, 0.42, -0.08, 0.16, 1.0, 1.05, 'wood', 'shelf');
       for (let k = 0; k < 3; k++) { const x = -0.25 + k * 0.25; stick(out, [x - 0.04, 0.02, 1.06], [x - 0.04, 0.12, 1.14], 0.035, 'red', 'gripper'); stick(out, [x + 0.04, 0.02, 1.06], [x + 0.04, 0.12, 1.14], 0.035, 'red', 'gripper'); }
       stick(out, [0, 0.2, 0.95], [0, 0.2, 0.55], 0.02, 'rope', 'roller.rope'); stick(out, [-0.2, 0.2, 0.95], [0.2, 0.2, 0.95], 0.05, 'wood', 'roller'); wheelX(out, 0, 0.2, 0.5, 0.11, 0.04, 12, 'cast', 'chrome', 0.03, 'roller.plate');

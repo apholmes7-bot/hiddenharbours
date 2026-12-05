@@ -1,4 +1,4 @@
-/* NINE MILE CREEK INDUSTRIAL VEHICLE YARD KIT (globalThis.NmcIndustrialYard), 1.0.0, 2026-12-03.
+/* NINE MILE CREEK INDUSTRIAL VEHICLE YARD KIT (globalThis.NmcIndustrialYard), 1.1.0, 2026-12-05 (1.0.0 2026-12-03).
    The industrial vehicle seller and repair shop the owner ruled on 2026-11-15 (forklifts, tractors, a tractor with forks
    and a bucket): a tan steel shed with two roll-up doors and an office end, its service bay with a pit (in the cutaway)
    and a two-post lift, parts racks, tyre stacks, a diesel tank in its bund, a chain-link fence run and gate, and the
@@ -17,7 +17,7 @@
    is in anchors().lights; each is meant to be a SceneLight that casts shadows. */
 (function (root) {
   'use strict';
-  const VERSION = '1.0.0';
+  const VERSION = '1.1.0';
 
   function install(NF, TP) {
     if (!NF || !NF.helpers || !TP) throw new Error('NmcIndustrialYard.install needs NmcFishPlant and NmcTradeParts');
@@ -36,7 +36,7 @@
       build(o) {
         const out = [], words = [], lights = [], cut = !!o.cutaway, { X0, X1, Y0, Y1, ZF, ZW, ZE, ZR, OV, CUT, XO, SL } = SD;
         const top = (z) => cut ? Math.min(z, ZF + CUT) : z;
-        box(out, X0 - 0.05, X1 + 0.05, Y0 - 0.05, Y1 + 0.05, 0, ZF, 'conc', 'slab', { noTop: true });
+        box(out, X0 - 0.05, X1 + 0.05, Y0 - 0.05, Y1 + 0.05, 0, ZF, 'conc', 'slab', { noTop: cut });   // its top outside: the 5 cm rim in front of the walls shows (the cutaway's floors leave the pit open)
         // the apron in front of the two doors
         boxX(out, SD.doors[0].x0 - 0.6, SD.doors[1].x1 + 0.6, Y1, Y1 + 3.2, 0, 0.1, 'conc', 'apron', 'slab', 'slab');
         // ---- walls: tan corrugated steel over a brown wainscot, brown corner trim
@@ -76,7 +76,7 @@
             lights.push({ id: 'light.industrial_office_door', at: [(W.x0 + W.x1) / 2, Y1 + 0.13, 2.47], kind: 'wall pack over the office door', castsShadows: true });
             box(out, W.x0 - 0.1, W.x1 + 0.1, Y1, Y1 + 1.0, 0, 0.12, 'conc', 'door.office.stoop'); } }
         if (!cut) {
-          const S = SD.sign; board(out, words, 'nmc_industrial_yard', S.x0, S.x1, Y1, S.z0, S.z1, 1, 'brown', 'the shop’s wall sign over the doors; blank in pictures');
+          const S = SD.sign; board(out, words, 'nmc_industrial_yard', S.x0, S.x1, Y1, S.z0, S.z1, 1, 'boardRim', 'the shop’s wall sign over the doors; blank in pictures');
           for (const [x, id] of [[S.x1 - 1.0, 'light.industrial_sign_w'], [(S.x0 + S.x1) / 2, 'light.industrial_sign_c'], [S.x0 + 1.0, 'light.industrial_sign_e']]) {
             const at = goose(out, x, Y1, S.z1 + 0.12, 1, 0.72, 'sign.lamp'); lights.push({ id, at, kind: 'gooseneck over the wall sign', castsShadows: true }); }
           // ---- the roof: galvanised standing seam, a ridge cap, two turbine vents, a gutter and two downpipes on the front

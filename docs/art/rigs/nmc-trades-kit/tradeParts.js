@@ -1,4 +1,4 @@
-/* NINE MILE CREEK TRADES KIT: SHARED PARTS (globalThis.NmcTradeParts), 1.0.0, 2026-12-03.
+/* NINE MILE CREEK TRADES KIT: SHARED PARTS (globalThis.NmcTradeParts), 1.1.0, 2026-12-05 (1.0.0 2026-12-03).
    The colours, textures and small assemblies the three trades kits share: the vehicle dealer
    (nmcVehicleDealer.js), the industrial vehicle yard (nmcIndustrialYard.js) and the gym (nmcGym.js).
 
@@ -6,16 +6,18 @@
    face model drawn THROUGH the fish plant kit (nmc-fish-plant-kit/nmcFishPlant.js): the same camera (32 px = 1 m,
    40 deg, dir 4 shows local +Y), the same light (CoastalPass.light: banded flat tones, no dither, no keyline) and
    the same bake sky as every Nine Mile Creek sheet. Load order: weatherSky.js, coastalPass.js, nmcFishPlant.js,
-   this file, then the kits; each kit's install(NmcFishPlant, NmcTradeParts) registers its pieces.
+   this file, tradeLight.js, then the kits; each kit's install(NmcFishPlant, NmcTradeParts) registers its pieces, and the
+   bake renders each through NmcTradeLight.render.
 
    COLOUR: no new colour. Every ramp below is copied verbatim from the set pieces kit (nmcSetPieces.js 1.4.0) or,
-   for the four floors, the community hall kit (1.0.0). A ramp is six flat steps; the light picks one per pixel.
+   for the four floors, the community hall kit (1.0.0); boardRim is the board ramp's own colours one step down. A ramp is
+   six flat steps; the light picks one per pixel.
 
    THE FRAME (the plant kit's): local +Y is the show face (toward the camera at dir 4), +Z up, and at dir 4 local +X
    draws to the screen's LEFT. Every piece stands on its pivot, the projection of local (0, 0, 0). */
 (function (root) {
   'use strict';
-  const VERSION = '1.0.0';
+  const VERSION = '1.1.0';
   const fr1 = (x, p) => ((x / p) % 1 + 1) % 1;
   const hash2 = (a, b) => { let h = Math.imul(a + 7, 374761393) ^ Math.imul(b + 3, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); return (h ^ (h >>> 16)) >>> 0; };
 
@@ -43,6 +45,7 @@
     red: ['#3a1b19', '#53251f', '#6e3226', '#894130', '#a2553d', '#b96b51'],
     green: ['#132a1d', '#1b3a29', '#244c35', '#2f6043', '#3b7452', '#4b8963'],
     board: ['#55503e', '#6d674f', '#877f62', '#a09776', '#b9ae8c', '#cfc3a2'],
+    boardRim: ['#55503e', '#55503e', '#6d674f', '#877f62', '#a09776', '#b9ae8c'],   // a sign board's frame: the board's own tones one step down, never a dark border
     lampW: ['#5c5a4a', '#8e8a6c', '#bcb690', '#ddd7b0', '#f2edcf', '#fffbea'],
     roofAsph: ['#1e2124', '#2a2e31', '#373b3e', '#44494b', '#52575a', '#62676a'],
     shake: ['#3e3a33', '#524d44', '#686256', '#7e7768', '#948c7b', '#a9a08d'],
@@ -64,25 +67,30 @@
     maple: ['#4f3f27', '#6a5433', '#866b41', '#a08250', '#b89961', '#cdae74'],           // (hall)
   };
 
-  // ---- textures: (u, v) in metres on the face -> a band offset (0 or -1). Plant kit and hall kit patterns, verbatim
-  //      in behaviour, plus three this kit needs (bays of a plate-glass wall, a locker's louvres, a pegboard).
+  // ---- textures: (u, v) in metres on the face -> a band offset (0 or -1). Every line is a whole number of pixels wide and
+  //      every repeat a whole number of pixels long at the bake's own facing (dir 4, 32 px a metre): PU is one pixel across
+  //      the screen, PV one pixel up a wall (cos 40 of a pixel's metre), PF one pixel into a floor (sin 40). A line narrower
+  //      than a pixel lands on some rows and misses others, and that broken line is the speckle the look rules forbid. No
+  //      texture here is a field of dots: the pegboard is plain, its hooks and keys carry it.
+  const PU = 1 / 32, PV = 1 / (32 * Math.cos(40 * Math.PI / 180)), PF = 1 / (32 * Math.sin(40 * Math.PI / 180));
+  const line = (x, pitch, w) => fr1(x, pitch) < w / pitch;   // a w-wide line every pitch, both in metres
   const TEX = {
-    sheet: (u, v) => { const c = Math.floor(u / 0.9); if (fr1(u, 0.9) < 0.07) return -1; if (fr1(u, 0.3) < 0.1) return -1; return hash2(c, 11) % 17 === 0 ? -1 : 0; },
-    seam: (u, v) => { if (fr1(u, 0.6) < 0.09) return -1; const c = Math.floor(u / 0.6), h = hash2(c, 5) % 29; return h < 2 ? -1 : 0; },
-    block: (u, v) => { const row = Math.floor(v / 0.2); return fr1(v, 0.2) < 0.14 || fr1(u + (row & 1) * 0.2, 0.4) < 0.07 ? -1 : 0; },
-    slats: (u, v) => fr1(v, 0.1) < 0.3 ? -1 : 0,
-    slab: (u, v) => { if (fr1(u, 3) < 0.02 || fr1(v, 3) < 0.02) return -1; const h = hash2(Math.floor(u / 0.75), Math.floor(v / 0.75)) % 37; return h === 0 ? -1 : 0; },
-    louvre: (u, v) => fr1(v, 0.09) < 0.28 ? -1 : 0,
-    clap: (u, v) => fr1(v, 0.14) < 0.22 ? -1 : 0,
-    brick: (u, v) => { const row = Math.floor(v / 0.075); return fr1(v, 0.075) < 0.2 || fr1(u + (row & 1) * 0.1, 0.2) < 0.1 ? -1 : 0; },
-    tile: (u, v) => fr1(u, 0.3) < 0.06 || fr1(v, 0.3) < 0.06 ? -1 : 0,
-    chequer: (u, v) => (Math.floor(u / 0.3) + Math.floor(v / 0.3)) & 1 ? -1 : 0,
-    strip: (u) => fr1(u, 0.09) < 0.12 ? -1 : 0,
-    boards: (u, v) => fr1(v, 0.2) < 0.16 ? -1 : 0,
-    tread: (u, v) => fr1(u, 0.12) < 0.35 ? -1 : 0,
-    peg: (u, v) => fr1(u, 0.1) < 0.3 && fr1(v, 0.1) < 0.3 ? -1 : 0,
-    roll: (u, v) => fr1(v, 0.9) < 0.05 ? -1 : 0,
-    mirror: (u, v) => { const d = fr1(u + v * 0.6, 1.4); return d < 0.06 || (d > 0.12 && d < 0.15) ? 0 : -1; },
+    sheet: (u, v) => { const c = Math.floor(u / (27 * PU)); if (line(u, 27 * PU, 2 * PU)) return -1; if (line(u, 9 * PU, PU)) return -1; return hash2(c, 11) % 17 === 0 ? -1 : 0; },
+    seam: (u, v) => { if (line(u, 19 * PU, PU)) return -1; const c = Math.floor(u / (19 * PU)), h = hash2(c, 5) % 29; return h < 2 ? -1 : 0; },
+    block: (u, v) => { const row = Math.floor(v / (5 * PV)); return line(v, 5 * PV, PV) || line(u + (row & 1) * 6 * PU, 12 * PU, PU) ? -1 : 0; },
+    slats: (u, v) => line(v, 3 * PV, PV) ? -1 : 0,
+    slab: (u, v) => { if (line(u, 96 * PU, PU) || line(v, 62 * PF, PF)) return -1; const h = hash2(Math.floor(u / (24 * PU)), Math.floor(v / (16 * PF))) % 37; return h === 0 ? -1 : 0; },
+    louvre: (u, v) => line(v, 3 * PV, PV) ? -1 : 0,
+    clap: (u, v) => line(v, 4 * PV, PV) ? -1 : 0,
+    brick: (u, v) => { const row = Math.floor(v / (4 * PV)); return line(v, 4 * PV, PV) || line(u + (row & 1) * 4 * PU, 8 * PU, PU) ? -1 : 0; },
+    tile: (u, v) => line(u, 10 * PU, PU) || line(v, 6 * PF, PF) ? -1 : 0,
+    chequer: (u, v) => (Math.floor(u / (10 * PU)) + Math.floor(v / (6 * PF))) & 1 ? -1 : 0,
+    strip: (u) => line(u, 3 * PU, PU) ? -1 : 0,
+    boards: (u, v) => line(v, 5 * PV, PV) ? -1 : 0,
+    tread: (u, v) => line(u, 4 * PU, 2 * PU) ? -1 : 0,
+    peg: () => 0,
+    roll: (u, v) => line(v, 22 * PV, PV) ? -1 : 0,
+    mirror: (u, v) => { const d = fr1(u + v * 0.6, 1.4); return d < 0.07 || (d > 0.11 && d < 0.15) ? 0 : -1; },
   };
 
   // ---- uv on a quad: u along its first edge, v along its last, in metres (the plant kit's tq, verbatim in behaviour)
