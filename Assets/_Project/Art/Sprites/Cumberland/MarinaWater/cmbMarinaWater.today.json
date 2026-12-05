@@ -52,7 +52,7 @@
   },
   {
    "file": "cmb-marina-kit/bakeWater.cjs",
-   "sha256Lf": "a38440bbd1ac98535cf74d59b18d9293525504f053b0076fdcb28800de2065df"
+   "sha256Lf": "b3084f05fb6d08220277771d078d4d558e6149dc9aca1414ab25d8db108d3bed"
   }
  ],
  "world": {
@@ -3719,6 +3719,13 @@
    "source": "nmc-marina-kit/marinaRig.js (MarinaGeo.BUILD)",
    "standsOn": "a deck or the apron (its pivot is its foot)",
    "pivot": "the fixture’s foot on the deck it stands on",
+   "lamp": {
+    "what": "the light dome on its head",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
+    "when": "night",
+    "painted": false
+   },
    "cellSize": [
     23,
     45
@@ -3976,6 +3983,13 @@
    "source": "nmc-marina-kit/marinaRig.js (MarinaGeo.BUILD)",
    "standsOn": "a deck or the apron (its pivot is its foot)",
    "pivot": "the fixture’s foot on the deck it stands on",
+   "lamp": {
+    "what": "the lens under its cap",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
+    "when": "night",
+    "painted": false
+   },
    "cellSize": [
     7,
     28
@@ -4235,6 +4249,13 @@
    "source": "nmc-marina-kit/marinaRig.js (MarinaGeo.BUILD)",
    "standsOn": "a deck or the apron (its pivot is its foot)",
    "pivot": "the fixture’s foot on the deck it stands on",
+   "lamp": {
+    "what": "the lantern at the post’s head",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
+    "when": "night",
+    "painted": false
+   },
    "cellSize": [
     15,
     109
@@ -4753,6 +4774,13 @@
    "source": "nmc-marina-kit/marinaRig.js (MarinaGeo.BUILD)",
    "standsOn": "a deck or the apron (its pivot is its foot)",
    "pivot": "the fixture’s foot on the deck it stands on",
+   "lamp": {
+    "what": "the lamp on the gate post’s head",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
+    "when": "night",
+    "painted": false
+   },
    "cellSize": [
     108,
     127

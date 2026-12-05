@@ -81,6 +81,8 @@ Sizes and pivots for every sprite and frame are in the two manifests and `pins/`
 - Every light names its kind and that kind's colour (`lampKind`, `colour`), from `lib/lampKinds.cjs`, after the owner's
   rulings of 2026-12-05. The marina's fittings are new, so every lamp here is an LED, cool white (`#f2f5ff`). The
   boards are painted, lit from outside by their goosenecks, so none has a glow picture of its own.
+- The water side's lit fixtures name their lamp in the water manifest (`lamp`: which part is the lamp, `lampKind`, `colour`):
+  the pedestal's light dome, the dock light's lens, the lamp post's lantern and the lamp on the gate post. All LED, lit by the game.
 
 ## What these bakes do not do
 
