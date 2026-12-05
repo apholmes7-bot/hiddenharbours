@@ -108,6 +108,7 @@ namespace HiddenHarbours.Tests.RigBaking
         [TestCase("vehiclemesh.hightop_van")]
         [TestCase("vehiclemesh.sedan_4door")]
         [TestCase("vehiclemesh.family_van")]
+        [TestCase("vehiclemesh.suv_4door")]
         public void BakedTables_AreWhatTheRigResolvesNow(string meshId)
         {
             var schemes = VehiclePaintSchemeBaker.LoadAll().Where(s => s.VehicleMeshId == meshId).ToList();

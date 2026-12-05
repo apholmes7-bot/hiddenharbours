@@ -122,6 +122,13 @@ namespace HiddenHarbours.Tests.RigBaking
                        Axis = VehicleHingeAxis.Vertical, PinA = -0.90f, PinB = 1.05f, Sweep = -64f },
             new Door { Vehicle = "familyVan", Slot = "Liftgate", Probe = "{gate:1}", Faces = 7,
                        Axis = VehicleHingeAxis.Lateral, PinA = -2.16f, PinB = 1.66f, Sweep = -80f },
+
+            // The SUV: her driver's door and the side-hinged rear gate, which swings out to the
+            // curb side carrying the glass and the spare.
+            new Door { Vehicle = "suv4door", Slot = "DoorFL", Probe = "{dFL:1}", Faces = 45,
+                       Axis = VehicleHingeAxis.Vertical, PinA = -0.90f, PinB = 0.94f, Sweep = -64f },
+            new Door { Vehicle = "suv4door", Slot = "RearGate", Probe = "{gate:1}", Faces = 38,
+                       Axis = VehicleHingeAxis.Vertical, PinA = 0.74f, PinB = -2.06f, Sweep = 90f },
         };
 
         /// <summary>One barn leaf on the pin her sidecar publishes, in DOUBLE — the rig's own
