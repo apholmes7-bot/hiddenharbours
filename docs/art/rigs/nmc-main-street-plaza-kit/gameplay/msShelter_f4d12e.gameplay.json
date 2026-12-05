@@ -82,7 +82,9 @@
     0
    ],
    "z": 2.25,
-   "colour": "#f4f1e2",
+   "type": "fluorescent",
+   "colour": "#e9ffe6",
+   "rigColour": "#f4f1e2",
    "strength": 0.4,
    "radiusMetres": 3,
    "atPx": [
@@ -91,6 +93,7 @@
    ]
   }
  ],
+ "strings": [],
  "windows": 0,
  "emitters": [
   "glow"

@@ -55,7 +55,8 @@
    757
   ],
   "night": "grocery_8f3fde_night.png",
-  "nightPanes": 28
+  "nightPanes": 28,
+  "glow": "grocery_8f3fde_glow.png"
  },
  "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
  "foot": [
@@ -63,6 +64,97 @@
   0
  ],
  "dotsFlattened": 14412,
+ "signs": [
+  {
+   "id": "sign.1.backlit_plate",
+   "glowSprite": "grocery_8f3fde_glow",
+   "kind": "backlit plate",
+   "part": "show.plate",
+   "emitter": "neon:cream",
+   "colours": [
+    "#f0dcae"
+   ],
+   "rectPx": [
+    92,
+    555,
+    195,
+    21
+   ],
+   "castLight": {
+    "colour": "#f0dcae",
+    "radiusMetres": 5.156,
+    "strength": 0.5
+   },
+   "on": "night"
+  },
+  {
+   "id": "sign.2.backlit_plastic_box_sign",
+   "glowSprite": "grocery_8f3fde_glow",
+   "kind": "backlit plastic box sign",
+   "part": "show.sign",
+   "emitter": "backlit",
+   "colours": [
+    "#fbefd2",
+    "#2ed36e"
+   ],
+   "rectPx": [
+    375,
+    538,
+    256,
+    57
+   ],
+   "castLight": {
+    "colour": "#fbefd2",
+    "radiusMetres": 6.3,
+    "strength": 0.35
+   },
+   "on": "night"
+  },
+  {
+   "id": "sign.3.backlit_plate",
+   "glowSprite": "grocery_8f3fde_glow",
+   "kind": "backlit plate",
+   "part": "show.plate",
+   "emitter": "neon:cream",
+   "colours": [
+    "#f0dcae"
+   ],
+   "rectPx": [
+    710,
+    555,
+    105,
+    21
+   ],
+   "castLight": {
+    "colour": "#f0dcae",
+    "radiusMetres": 3.469,
+    "strength": 0.5
+   },
+   "on": "night"
+  },
+  {
+   "id": "sign.4.backlit_plate",
+   "glowSprite": "grocery_8f3fde_glow",
+   "kind": "backlit plate",
+   "part": "show.plate",
+   "emitter": "neon:cream",
+   "colours": [
+    "#f0dcae"
+   ],
+   "rectPx": [
+    854,
+    555,
+    66,
+    21
+   ],
+   "castLight": {
+    "colour": "#f0dcae",
+    "radiusMetres": 2.738,
+    "strength": 0.5
+   },
+   "on": "night"
+  }
+ ],
  "from": "the model’s dims, turned to the row’s facing",
  "height": 10.1,
  "walk": "solid",
@@ -254,7 +346,9 @@
     -1.9
    ],
    "z": 4.4,
-   "colour": "#fff4e2",
+   "type": "fluorescent",
+   "colour": "#e9ffe6",
+   "rigColour": "#fff4e2",
    "strength": 0.6,
    "radiusMetres": 4.4,
    "atPx": [
@@ -268,7 +362,9 @@
     -1.9
    ],
    "z": 4.4,
-   "colour": "#fff4e2",
+   "type": "fluorescent",
+   "colour": "#e9ffe6",
+   "rigColour": "#fff4e2",
    "strength": 0.6,
    "radiusMetres": 4.4,
    "atPx": [
@@ -282,7 +378,9 @@
     -13.6
    ],
    "z": 3,
-   "colour": "#fff4e2",
+   "type": "fluorescent",
+   "colour": "#e9ffe6",
+   "rigColour": "#fff4e2",
    "strength": 0.7,
    "radiusMetres": 3.6,
    "atPx": [
@@ -296,7 +394,9 @@
     -13.7
    ],
    "z": 6.15,
+   "type": "incandescent",
    "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
    "strength": 0.5,
    "radiusMetres": 3.2,
    "atPx": [
@@ -310,7 +410,9 @@
     -13.7
    ],
    "z": 6.15,
+   "type": "incandescent",
    "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
    "strength": 0.5,
    "radiusMetres": 3.2,
    "atPx": [
@@ -319,6 +421,7 @@
    ]
   }
  ],
+ "strings": [],
  "windows": 5,
  "emitters": [
   "glow",

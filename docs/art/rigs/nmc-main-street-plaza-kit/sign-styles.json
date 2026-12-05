@@ -1,0 +1,22 @@
+{
+ "note": "How each business's lit sign is made and coloured, so no two on a street share a design (ruled 12-05). Read by lib/draw.cjs. A lit shop word is found by the word on its board; the two stores by their piece. Tune here, then re-bake.",
+ "pieces": {
+  "grocery": { "show.sign": { "kind": "backlit plastic box sign", "box": "show.panel", "boxColour": "#fbefd2" }, "show.plate": { "kind": "backlit plate" } },
+  "lumber": { "show.sign": { "kind": "lit channel letters" } }
+ },
+ "words": {
+  "WINE & SPIRITS": { "kind": "neon word", "colour": "#ffa228" },
+  "PHARMACY": { "kind": "backlit letters", "colour": "#e4ecf7" }
+ },
+ "parts": { "cross": { "kind": "neon cross" }, "ev.screen": { "kind": "lit screen" }, "sign.letter": { "kind": "lit letters" } },
+ "strings": {
+  "msPatio": { "colours": ["#ff5a4d", "#ffd24a", "#4fd17a", "#5aa2ff"], "sagMetres": 0.25 },
+  "default": { "colours": ["#ffcf8a"], "sagMetres": 0 }
+ },
+ "lamps": {
+  "kinds": { "high-pressure sodium": "#ffb057", "metal halide": "#eaf4ff", "fluorescent": "#e9ffe6" },
+  "byPiece": { "lotPole": "metal halide", "lampPost": "high-pressure sodium", "msFountain": "LED" },
+  "workWhites": ["#fff4e2", "#fff1d8", "#f4f1e2"],
+  "workPieces": ["grocery", "lumber", "lumberShed", "msShelter", "yardOffice"]
+ }
+}

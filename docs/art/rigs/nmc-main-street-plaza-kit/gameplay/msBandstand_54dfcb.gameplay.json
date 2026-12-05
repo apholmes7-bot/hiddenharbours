@@ -92,68 +92,34 @@
    ]
   }
  ],
- "lights": [
+ "lights": [],
+ "strings": [
   {
-   "at": [
+   "id": "string.1",
+   "part": "band.bulb",
+   "from": [
     -0.995,
     -2.402
    ],
-   "z": 2.85,
-   "colour": "#ffcf8a",
-   "strength": 0.35,
-   "radiusMetres": 3.5,
-   "atPx": [
-    73,
-    132
-   ]
-  },
-  {
-   "at": [
-    2.402,
-    -0.995
-   ],
-   "z": 2.85,
-   "colour": "#ffcf8a",
-   "strength": 0.35,
-   "radiusMetres": 3.5,
-   "atPx": [
-    182,
-    103
-   ]
-  },
-  {
-   "at": [
+   "fromZ": 2.95,
+   "to": [
     0.995,
     2.402
    ],
-   "z": 2.85,
-   "colour": "#ffcf8a",
-   "strength": 0.35,
-   "radiusMetres": 3.5,
-   "atPx": [
-    137,
-    33
-   ]
-  },
-  {
-   "at": [
-    -2.402,
-    0.995
+   "toZ": 2.95,
+   "bulbs": 8,
+   "colours": [
+    "#ffcf8a"
    ],
-   "z": 2.85,
-   "colour": "#ffcf8a",
-   "strength": 0.35,
-   "radiusMetres": 3.5,
-   "atPx": [
-    28,
-    62
-   ]
+   "sagMetres": 0,
+   "kind": "incandescent",
+   "on": "night",
+   "ring": true,
+   "note": "the bulbs go round the eave: from and to are two opposite bulbs"
   }
  ],
  "windows": 0,
- "emitters": [
-  "glow"
- ],
- "lit": true,
+ "emitters": [],
+ "lit": false,
  "words": []
 }

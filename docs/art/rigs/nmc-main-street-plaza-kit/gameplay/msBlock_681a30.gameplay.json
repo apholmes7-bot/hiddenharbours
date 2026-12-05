@@ -150,7 +150,9 @@
     -0.56
    ],
    "z": 4.31,
+   "type": "incandescent",
    "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
    "strength": 0.5,
    "radiusMetres": 3,
    "atPx": [
@@ -164,7 +166,9 @@
     -0.56
    ],
    "z": 4.31,
+   "type": "incandescent",
    "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
    "strength": 0.5,
    "radiusMetres": 3,
    "atPx": [
@@ -173,6 +177,7 @@
    ]
   }
  ],
+ "strings": [],
  "windows": 4,
  "emitters": [
   "win"

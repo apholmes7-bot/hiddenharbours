@@ -25,7 +25,7 @@ for (const sc of pl.scenes) { const today = JSON.parse(H.lf(path.join(DIR, sc.ke
 
 const names = [...pl.variants.keys()], files = fs.readdirSync(DIR).filter(f => f.endsWith('.png'));
 { const want = new Set(Object.keys(src.pictures)), stale = files.filter(f => !want.has(f)), gone = [...want].filter(f => !files.includes(f)); row(!stale.length && !gone.length, 'pictures: the folder holds exactly the pinned ' + want.size, 'stale ' + stale.join(' ') + ' missing ' + gone.join(' ')); }
-const fail = { redraw: [], pin: [], alpha: [], outline: [], bounds: [], side: [], meta: [], night: [], lfs: [], dots: [], glass: [], lamps: [], trim: [] };
+const fail = { redraw: [], pin: [], alpha: [], outline: [], bounds: [], side: [], meta: [], night: [], lfs: [], dots: [], glass: [], lamps: [], trim: [], glow: [] };
 const GLASS = Object.values(D.GLASS);
 for (const v of pl.variants.values()) { const f = path.join(DIR, v.name + '.png'); if (!fs.existsSync(f)) { fail.pin.push(v.name); continue; }
   const raw = fs.readFileSync(f); if (raw.subarray(0, 7).toString('latin1') === 'version') { fail.lfs.push(v.name); continue; }
@@ -47,7 +47,13 @@ for (const v of pl.variants.values()) { const f = path.join(DIR, v.name + '.png'
     if (ni.w !== im.w || ni.h !== im.h || ns !== src.pictures[v.name + '_night.png'] || D.sha(nl.rgba) !== ns) fail.night.push(v.name);
     let other = 0, lit = 0; for (let q = 0; q < ni.rgba.length; q += 4) { if (!ni.rgba[q + 3]) continue; lit++; if (ni.rgba[q + 3] !== 255 || !GLASS.some(c => c[0] === ni.rgba[q] && c[1] === ni.rgba[q + 1] && c[2] === ni.rgba[q + 2])) other++; }
     if (other || !lit) fail.glass.push(v.name + ' x' + other); }
-  if (side && D.model(ctx, v).lamps.length !== (side.lights || []).length) fail.lamps.push(v.name); }
+  if (side && (D.model(ctx, v).lamps.length !== (side.lights || []).length || (side.lights || []).some(l => !l.type || !/^#[0-9a-f]{6}$/.test(l.colour)))) fail.lamps.push(v.name);
+  { const gl = D.render(ctx, v, { glow: true }), gf = path.join(DIR, v.name + '_glow.png'), want = gl.signs.length > 0;
+    if (want !== fs.existsSync(gf)) fail.glow.push(v.name + (want ? ' (no glow picture)' : ' (a glow picture, no lit sign)'));
+    else if (want) { const gi = H.unpng(fs.readFileSync(gf)), cols = new Set(gl.signs.flatMap(sg => sg.colours)); let other = 0;
+      for (let q = 0; q < gi.rgba.length; q += 4) { if (!gi.rgba[q + 3]) continue; const hx = '#' + [gi.rgba[q], gi.rgba[q + 1], gi.rgba[q + 2]].map(n => n.toString(16).padStart(2, '0')).join(''); if (gi.rgba[q + 3] !== 255 || !cols.has(hx)) other++; }
+      if (gi.w !== im.w || gi.h !== im.h || D.sha(gi.rgba) !== D.sha(gl.rgba) || D.sha(gi.rgba) !== src.pictures[v.name + '_glow.png'] || other) fail.glow.push(v.name);
+      const sd = side && side.signs || []; if (sd.length !== gl.signs.length || sd.some(sg => !sg.id || sg.glowSprite !== v.name + '_glow' || !sg.kind || !sg.colours.length || !sg.castLight || !sg.castLight.radiusMetres || !sg.on)) fail.glow.push(v.name + ' (sign data)'); } } }
 row(!fail.lfs.length, 'pictures: real PNG bytes, not LFS pointers (' + names.length + ' variants)', fail.lfs.join(' '));
 row(!fail.pin.length, 'pictures: each committed PNG holds the pinned pixels', fail.pin.join(' '));
 row(!fail.redraw.length, 'pictures: each day picture is what the rigs draw today', fail.redraw.join(' '));
@@ -60,7 +66,12 @@ row(!fail.dots.length, 'flat tones: no dot (a pixel with none of its own colour 
 row(!fail.trim.length, 'flat tones: every coping, sill, awning and plain band holds one tone per face', fail.trim.join(' '));
 row(!fail.night.length, 'night: every piece with windows has a night picture of the day picture’s size, as drawn today; no other piece has one', fail.night.join(' '));
 row(!fail.glass.length, 'night: a night picture holds warm glass in its flat steps and nothing else (no lamp, no sign light, no pool)', fail.glass.join(' '));
-row(!fail.lamps.length, 'lamps: every lamp of a model is listed in its sidecar, for the game to light', fail.lamps.join(' '));
+row(!fail.lamps.length, 'lamps: every lamp of a model is listed in its sidecar with its type and a colour, for the game to light', fail.lamps.join(' '));
+{ const bulbs = [], kinds = new Map(); for (const v of pl.variants.values()) { const C = D.model(ctx, v); if (C.out.some(f => f.tag && /\.bulb$/.test(f.tag))) bulbs.push(v.name);
+    const side = JSON.parse(H.lf(path.join(GP, v.name + '.gameplay.json'))); if ((C.strings || []).length !== (side.strings || []).length || (side.strings || []).some(q => q.bulbs < 2 || !q.colours.length)) bulbs.push(v.name + ' (string data)');
+    for (const sg of side.signs || []) { if (sg.kind === 'lit screen') continue; const k = sg.kind + '|' + sg.colours.join(','), who = v.piece + (v.piece === 'msBlock' ? ':' + v.name : ''); if (kinds.has(k) && kinds.get(k) !== who) bulbs.push(v.name + ' shares a sign design with ' + kinds.get(k)); kinds.set(k, who); } }
+  row(!bulbs.length, 'string lights: no bulb is painted, each string is in its sidecar; no two businesses share a lit sign’s design and colours', bulbs.join(' ')); }
+row(!fail.glow.length, 'lit signs: each has a glow picture of the day picture’s size in its own flat colours and nothing else, and its data in the sidecar; no other piece has one', fail.glow.join(' '));
 { const LR = ctx.NmcLookRules, grown = []; for (const ch of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789') for (const s of [2, 3, 5]) { const g = LR.glyph(ch, s), f = NS.FONT[ch]; let same = !!f;
     for (let r = 0; same && r < 7 * s; r++) for (let c = 0; c < 5 * s; c++) if (g[r][c] !== ((f[Math.floor(r / s)] >> (4 - Math.floor(c / s))) & 1)) { same = false; break; } if (same) grown.push(ch + '@' + s); }
   row(!grown.length && NS.lib.letters === LR.letters && NS.lib.textTex === LR.textTex, 'lettering: every large letter is drawn at its size, one art pixel per pixel, never the small font grown', grown.join(' '));

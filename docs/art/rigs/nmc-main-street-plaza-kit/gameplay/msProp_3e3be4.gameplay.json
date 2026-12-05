@@ -58,6 +58,7 @@
  },
  "stations": [],
  "lights": [],
+ "strings": [],
  "windows": 0,
  "emitters": [],
  "lit": false,

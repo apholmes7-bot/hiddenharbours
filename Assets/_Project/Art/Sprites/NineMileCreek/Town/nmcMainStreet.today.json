@@ -23,6 +23,7 @@
    "recordSortY": 238.71,
    "sprite": "msBlock_66b94d",
    "night": "msBlock_66b94d_night",
+   "glow": null,
    "sortY": 241.11,
    "colliders": [
     {
@@ -65,6 +66,7 @@
    "recordSortY": 239.38,
    "sprite": "msBlock_ede51f",
    "night": "msBlock_ede51f_night",
+   "glow": null,
    "sortY": 241.38,
    "colliders": [
     {
@@ -107,6 +109,7 @@
    "recordSortY": 240.11,
    "sprite": "msBlock_681a30",
    "night": "msBlock_681a30_night",
+   "glow": null,
    "sortY": 241.61,
    "colliders": [
     {
@@ -149,6 +152,7 @@
    "recordSortY": 239.95,
    "sprite": "msBlock_087cf2",
    "night": "msBlock_087cf2_night",
+   "glow": null,
    "sortY": 241.95,
    "colliders": [
     {
@@ -191,6 +195,7 @@
    "recordSortY": 238.58,
    "sprite": "msBlock_1b52f9",
    "night": "msBlock_1b52f9_night",
+   "glow": null,
    "sortY": 240.88,
    "colliders": [
     {
@@ -233,6 +238,7 @@
    "recordSortY": 268.5,
    "sprite": "msBlock_3776fa",
    "night": "msBlock_3776fa_night",
+   "glow": null,
    "sortY": 270.2,
    "colliders": [
     {
@@ -275,6 +281,7 @@
    "recordSortY": 268.7,
    "sprite": "msBlock_29a797",
    "night": "msBlock_29a797_night",
+   "glow": "msBlock_29a797_glow",
    "sortY": 270.2,
    "colliders": [
     {
@@ -317,6 +324,7 @@
    "recordSortY": 269,
    "sprite": "msBlock_20c0b6",
    "night": "msBlock_20c0b6_night",
+   "glow": "msBlock_20c0b6_glow",
    "sortY": 270.2,
    "colliders": [
     {
@@ -359,6 +367,7 @@
    "recordSortY": 266.7,
    "sprite": "msBlock_df0c7b",
    "night": "msBlock_df0c7b_night",
+   "glow": null,
    "sortY": 270.2,
    "colliders": [
     {
@@ -401,6 +410,7 @@
    "recordSortY": 268.3,
    "sprite": "msBlock_1471e2",
    "night": "msBlock_1471e2_night",
+   "glow": null,
    "sortY": 270.2,
    "colliders": [
     {
@@ -443,6 +453,7 @@
    "recordSortY": 231.34,
    "sprite": "msBlock_6c2360",
    "night": "msBlock_6c2360_night",
+   "glow": null,
    "sortY": 233.74,
    "colliders": [
     {
@@ -485,6 +496,7 @@
    "recordSortY": 230.16,
    "sprite": "msBlock_15b4bd",
    "night": "msBlock_15b4bd_night",
+   "glow": null,
    "sortY": 232.16,
    "colliders": [
     {
@@ -527,6 +539,7 @@
    "recordSortY": 227.9,
    "sprite": "msBlock_e596ca",
    "night": "msBlock_e596ca_night",
+   "glow": null,
    "sortY": 231.2,
    "colliders": [
     {
@@ -569,6 +582,7 @@
    "recordSortY": 227.9,
    "sprite": "msBlock_f5d9c2",
    "night": "msBlock_f5d9c2_night",
+   "glow": null,
    "sortY": 231,
    "colliders": [
     {
@@ -611,6 +625,7 @@
    "recordSortY": 257.4,
    "sprite": "msBlock_173970",
    "night": "msBlock_173970_night",
+   "glow": null,
    "sortY": 257.5,
    "colliders": [
     {
@@ -669,6 +684,7 @@
    "recordSortY": 245,
    "sprite": "msPatio_f3fd95",
    "night": null,
+   "glow": null,
    "sortY": 245.5,
    "colliders": [
     {
@@ -755,6 +771,7 @@
    "recordSortY": 244.3,
    "sprite": "msFountain_1a1184",
    "night": null,
+   "glow": null,
    "sortY": 244.2,
    "colliders": [
     {
@@ -797,6 +814,7 @@
    "recordSortY": 242.1,
    "sprite": "msTownSign_8735d6",
    "night": null,
+   "glow": null,
    "sortY": 242.5,
    "colliders": [
     {
@@ -839,6 +857,7 @@
    "recordSortY": 243.6,
    "sprite": "msKiosk_361af5",
    "night": null,
+   "glow": null,
    "sortY": 243.1,
    "colliders": [
     {
@@ -881,6 +900,7 @@
    "recordSortY": 251.8,
    "sprite": "msBandstand_54dfcb",
    "night": null,
+   "glow": null,
    "sortY": 253.3,
    "colliders": [
     {
@@ -923,6 +943,7 @@
    "recordSortY": 250.8,
    "sprite": "msPlay_01cc40",
    "night": null,
+   "glow": null,
    "sortY": 251,
    "colliders": [
     {
@@ -1061,6 +1082,7 @@
    "recordSortY": 249.9,
    "sprite": "msProp_296828",
    "night": null,
+   "glow": null,
    "sortY": 249.4,
    "colliders": [
     {
@@ -1103,6 +1125,7 @@
    "recordSortY": 250.6,
    "sprite": "msProp_913a53",
    "night": null,
+   "glow": null,
    "sortY": 250.1,
    "colliders": [
     {
@@ -1145,6 +1168,7 @@
    "recordSortY": 261,
    "sprite": "msProp_e3e7ec",
    "night": null,
+   "glow": null,
    "sortY": 260.5,
    "colliders": [
     {
@@ -1187,6 +1211,7 @@
    "recordSortY": 247,
    "sprite": "gardenBed_dab394",
    "night": null,
+   "glow": null,
    "sortY": 246.5,
    "colliders": [
     {
@@ -1229,6 +1254,7 @@
    "recordSortY": 247,
    "sprite": "gardenBed_ee0614",
    "night": null,
+   "glow": null,
    "sortY": 246.5,
    "colliders": [
     {
@@ -1271,6 +1297,7 @@
    "recordSortY": 251.4,
    "sprite": "gardenBed_652bff",
    "night": null,
+   "glow": null,
    "sortY": 250.95,
    "colliders": [
     {
@@ -1313,6 +1340,7 @@
    "recordSortY": 250,
    "sprite": "gardenBed_112011",
    "night": null,
+   "glow": null,
    "sortY": 249.6,
    "colliders": [
     {
@@ -1547,6 +1575,7 @@
    "recordSortY": 238.01,
    "sprite": "msProp_3e3be4",
    "night": null,
+   "glow": null,
    "sortY": 238.81,
    "colliders": [],
    "walk": "walkable"
@@ -1566,6 +1595,7 @@
    "recordSortY": 233.17,
    "sprite": "msProp_3e3be4",
    "night": null,
+   "glow": null,
    "sortY": 233.97,
    "colliders": [],
    "walk": "walkable"
@@ -1585,6 +1615,7 @@
    "recordSortY": 232.61,
    "sprite": "msProp_3e3be4",
    "night": null,
+   "glow": null,
    "sortY": 233.41,
    "colliders": [],
    "walk": "walkable"
@@ -1604,6 +1635,7 @@
    "recordSortY": 260.8,
    "sprite": "msProp_3e3be4",
    "night": null,
+   "glow": null,
    "sortY": 261.6,
    "colliders": [],
    "walk": "walkable"
@@ -1655,6 +1687,7 @@
    "recordSortY": 233.59,
    "sprite": "msProp_913a53",
    "night": null,
+   "glow": null,
    "sortY": 233.09,
    "colliders": [
     {
@@ -1697,6 +1730,7 @@
    "recordSortY": 238.6,
    "sprite": "msProp_913a53",
    "night": null,
+   "glow": null,
    "sortY": 238.1,
    "colliders": [
     {
@@ -1739,6 +1773,7 @@
    "recordSortY": 239.25,
    "sprite": "msProp_a74c5e",
    "night": null,
+   "glow": null,
    "sortY": 238.75,
    "colliders": [
     {
@@ -1781,6 +1816,7 @@
    "recordSortY": 256.2,
    "sprite": "msShelter_f4d12e",
    "night": null,
+   "glow": null,
    "sortY": 256,
    "colliders": [
     {
@@ -1823,6 +1859,7 @@
    "recordSortY": 247.6,
    "sprite": "msProp_f16c08",
    "night": null,
+   "glow": null,
    "sortY": 247.1,
    "colliders": [
     {
@@ -1865,6 +1902,7 @@
    "recordSortY": 251.4,
    "sprite": "msProp_aa654b",
    "night": null,
+   "glow": null,
    "sortY": 250.9,
    "colliders": [
     {
@@ -1907,6 +1945,7 @@
    "recordSortY": 244,
    "sprite": "canoe_7e36bc",
    "night": null,
+   "glow": null,
    "sortY": 243.55,
    "colliders": [
     {
@@ -1949,6 +1988,7 @@
    "recordSortY": 269.6,
    "sprite": "flagpole_5f8bfb",
    "night": null,
+   "glow": null,
    "sortY": 269.35,
    "colliders": [
     {
@@ -1991,6 +2031,7 @@
    "recordSortY": 274.3,
    "sprite": "msCharger_825f2f",
    "night": null,
+   "glow": "msCharger_825f2f_glow",
    "sortY": 274.25,
    "colliders": [
     {
@@ -2033,6 +2074,7 @@
    "recordSortY": 256.55,
    "sprite": "stallSign_fa9a05",
    "night": null,
+   "glow": null,
    "sortY": 256.5,
    "colliders": [
     {
@@ -2075,6 +2117,7 @@
    "recordSortY": 256.55,
    "sprite": "stallSign_fa9a05",
    "night": null,
+   "glow": null,
    "sortY": 256.5,
    "colliders": [
     {
@@ -2117,6 +2160,7 @@
    "recordSortY": 232.66,
    "sprite": "msCar_3a337f",
    "night": null,
+   "glow": null,
    "sortY": 232.721,
    "colliders": [
     {
@@ -2159,6 +2203,7 @@
    "recordSortY": 232.8,
    "sprite": "msCar_e2e5d1",
    "night": null,
+   "glow": null,
    "sortY": 232.702,
    "colliders": [
     {
@@ -2201,6 +2246,7 @@
    "recordSortY": 233.08,
    "sprite": "msCar_c6f63d",
    "night": null,
+   "glow": null,
    "sortY": 232.929,
    "colliders": [
     {
@@ -2243,6 +2289,7 @@
    "recordSortY": 233.22,
    "sprite": "msCar_9dda3c",
    "night": null,
+   "glow": null,
    "sortY": 233.281,
    "colliders": [
     {
@@ -2285,6 +2332,7 @@
    "recordSortY": 233.28,
    "sprite": "msCar_cec1a4",
    "night": null,
+   "glow": null,
    "sortY": 233.182,
    "colliders": [
     {
@@ -2327,6 +2375,7 @@
    "recordSortY": 233.07,
    "sprite": "msCar_9dda3c",
    "night": null,
+   "glow": null,
    "sortY": 233.131,
    "colliders": [
     {
@@ -2369,6 +2418,7 @@
    "recordSortY": 257.05,
    "sprite": "msCar_56e0b3",
    "night": null,
+   "glow": null,
    "sortY": 256.875,
    "colliders": [
     {
@@ -2411,6 +2461,7 @@
    "recordSortY": 257.05,
    "sprite": "msCar_6035e5",
    "night": null,
+   "glow": null,
    "sortY": 257.175,
    "colliders": [
     {
@@ -2453,6 +2504,7 @@
    "recordSortY": 257.05,
    "sprite": "msCar_44930b",
    "night": null,
+   "glow": null,
    "sortY": 256.95,
    "colliders": [
     {
@@ -2495,6 +2547,7 @@
    "recordSortY": 257.05,
    "sprite": "msCar_fc4079",
    "night": null,
+   "glow": null,
    "sortY": 256.875,
    "colliders": [
     {
@@ -2537,6 +2590,7 @@
    "recordSortY": 257.05,
    "sprite": "msCar_8da84d",
    "night": null,
+   "glow": null,
    "sortY": 257.175,
    "colliders": [
     {
@@ -2579,6 +2633,7 @@
    "recordSortY": 257.05,
    "sprite": "msCar_f93505",
    "night": null,
+   "glow": null,
    "sortY": 256.95,
    "colliders": [
     {
@@ -2621,6 +2676,7 @@
    "recordSortY": 257.05,
    "sprite": "msCar_56e0b3",
    "night": null,
+   "glow": null,
    "sortY": 256.875,
    "colliders": [
     {
@@ -2663,6 +2719,7 @@
    "recordSortY": 269.45,
    "sprite": "msCar_e4dfbd",
    "night": null,
+   "glow": null,
    "sortY": 269.35,
    "colliders": [
     {
@@ -2705,6 +2762,7 @@
    "recordSortY": 269.45,
    "sprite": "msCar_1316c8",
    "night": null,
+   "glow": null,
    "sortY": 269.275,
    "colliders": [
     {
@@ -2747,6 +2805,7 @@
    "recordSortY": 269.45,
    "sprite": "msCar_9425c6",
    "night": null,
+   "glow": null,
    "sortY": 269.575,
    "colliders": [
     {
@@ -2789,6 +2848,7 @@
    "recordSortY": 269.45,
    "sprite": "msCar_18ee94",
    "night": null,
+   "glow": null,
    "sortY": 269.35,
    "colliders": [
     {
@@ -2927,6 +2987,7 @@
    "recordSortY": 246,
    "sprite": "msProp_913a53",
    "night": null,
+   "glow": null,
    "sortY": 245.5,
    "colliders": [
     {
@@ -2969,6 +3030,7 @@
    "recordSortY": 230.66,
    "sprite": "msProp_a74c5e",
    "night": null,
+   "glow": null,
    "sortY": 230.16,
    "colliders": [
     {

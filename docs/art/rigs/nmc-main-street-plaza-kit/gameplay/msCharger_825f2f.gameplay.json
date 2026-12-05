@@ -37,7 +37,8 @@
    6,
    215,
    76
-  ]
+  ],
+  "glow": "msCharger_825f2f_glow.png"
  },
  "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
  "foot": [
@@ -45,6 +46,52 @@
   0
  ],
  "dotsFlattened": 359,
+ "signs": [
+  {
+   "id": "sign.1.lit_screen",
+   "glowSprite": "msCharger_825f2f_glow",
+   "kind": "lit screen",
+   "part": "ev.screen",
+   "emitter": "glow:green",
+   "colours": [
+    "#2ed36e"
+   ],
+   "rectPx": [
+    50,
+    31,
+    8,
+    6
+   ],
+   "castLight": {
+    "colour": "#2ed36e",
+    "radiusMetres": 2,
+    "strength": 0.35
+   },
+   "on": "always"
+  },
+  {
+   "id": "sign.2.lit_screen",
+   "glowSprite": "msCharger_825f2f_glow",
+   "kind": "lit screen",
+   "part": "ev.screen",
+   "emitter": "glow:green",
+   "colours": [
+    "#2ed36e"
+   ],
+   "rectPx": [
+    146,
+    31,
+    8,
+    6
+   ],
+   "castLight": {
+    "colour": "#2ed36e",
+    "radiusMetres": 2,
+    "strength": 0.35
+   },
+   "on": "always"
+  }
+ ],
  "from": "the model’s dims, turned to the row’s facing",
  "height": 2.3,
  "walk": "solid",
@@ -79,6 +126,7 @@
  },
  "stations": [],
  "lights": [],
+ "strings": [],
  "windows": 0,
  "emitters": [
   "glow"

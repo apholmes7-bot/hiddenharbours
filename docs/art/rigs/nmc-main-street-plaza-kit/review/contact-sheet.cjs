@@ -6,7 +6,7 @@
      <scene>-after.png    what the bake writes
      <scene>-before.png   the same models before the 12-05 look rules were applied: the small font grown to 2, 3 and 5 px texels,
                           the dotted textures, and no flat-tone pass
-     <scene>-night.png    a preview only: each day picture darkened, with its night picture (warm glass, nothing else) over it.
+     <scene>-night.png    a preview only: each day picture darkened, with its night picture (warm glass) and its glow picture (lit signs) over it.
                           The game does the darkening and lights each lamp; neither is baked.
    Node 18+, built-ins only. */
 const fs = require('fs'), path = require('path');
@@ -29,8 +29,9 @@ function main() { fs.mkdirSync(OUT, { recursive: true }); const ctx = H.load(), 
   for (const sc of pl.scenes) { const vs = [...pl.variants.values()].filter(v => v.scenes.has(sc.key)), after = [], before = [], night = [];
     for (const v of vs) { const a = draw(v, {}, 'a'), label = v.name.replace(/_/g, '-'); after.push(Object.assign({ label }, a));
       before.push(Object.assign({ label }, draw(v, { old: true, raw: true }, 'b')));
-      if (D.facts(ctx, v, a).windows > 0) { const g = draw(v, { night: true }, 'n'), rgba = new Uint8ClampedArray(a.rgba.length);
-        for (let i = 0; i < rgba.length; i += 4) { if (!a.rgba[i + 3]) continue; rgba[i + 3] = 255; if (g.rgba[i + 3]) { rgba[i] = g.rgba[i]; rgba[i + 1] = g.rgba[i + 1]; rgba[i + 2] = g.rgba[i + 2]; } else { rgba[i] = a.rgba[i] * DARK[0]; rgba[i + 1] = a.rgba[i + 1] * DARK[1]; rgba[i + 2] = a.rgba[i + 2] * DARK[2]; } }
+      const gl = draw(v, { glow: true }, 'g'), wins = D.facts(ctx, v, a).windows > 0;
+      if (wins || gl.signs.length) { const g = wins ? draw(v, { night: true }, 'n') : { rgba: new Uint8Array(a.rgba.length) }, rgba = new Uint8ClampedArray(a.rgba.length);
+        for (let i = 0; i < rgba.length; i += 4) { if (!a.rgba[i + 3]) continue; rgba[i + 3] = 255; if (gl.rgba[i + 3]) { rgba[i] = gl.rgba[i]; rgba[i + 1] = gl.rgba[i + 1]; rgba[i + 2] = gl.rgba[i + 2]; } else if (g.rgba[i + 3]) { rgba[i] = g.rgba[i]; rgba[i + 1] = g.rgba[i + 1]; rgba[i + 2] = g.rgba[i + 2]; } else { rgba[i] = a.rgba[i] * DARK[0]; rgba[i + 1] = a.rgba[i + 1] * DARK[1]; rgba[i + 2] = a.rgba[i + 2] * DARK[2]; } }
         night.push({ label, w: a.w, h: a.h, rgba }); } }
     for (const [name, cells, tones] of [['after', after, [GREY, GROUND[sc.key]]], ['before', before, [GREY, GROUND[sc.key]]], ['night', night, NIGHTBG]]) { const s = sheet(ctx, cells, tones), f = path.join(OUT, sc.key + '-' + name + '.png');
       fs.writeFileSync(f, H.png(s.w, s.h, s.rgba)); console.log('WROTE ' + path.basename(f) + ' ' + s.w + 'x' + s.h + ' (' + cells.length + ' pictures)'); } } }

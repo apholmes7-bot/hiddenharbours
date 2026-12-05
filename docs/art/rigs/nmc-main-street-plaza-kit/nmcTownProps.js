@@ -237,5 +237,18 @@
       const w = o.w || 8, z = ((o.fl || [4.3])[0]) - 0.13, span = w - 0.8 - (o.cham || 0) - (o.chamW || 0), mid = ((o.chamW || 0) - (o.cham || 0)) / 2;
       for (const t of [-0.25, 0.25]) goose(C, mid + span * t, -0.12, z + 0.3); }; B.msBlock.signLamps = true; } }
 
-  root.NmcTownProps = { revision: '1.1 (12-05: the settled look rules)', prefix: PRE, kinds: Object.keys(B).filter(k => k.startsWith(PRE)).map(k => k.slice(PRE.length)), storeSigns: STORE_SIGNS, goose };
+  /* String lights (ruled 12-05): the game draws the bulbs and their light, from two end points, a count and a colour list. So each
+     delivered builder's bulbs and their little lamps come out of its model here, and what they were is kept on C.strings. A run of
+     bulb boxes with nothing else between them is one string; its ends are its first and last bulbs. */
+  const BULB = /\.bulb$/, BOX_FACES = 5;
+  function takeBulbs(C) { if (!LR) return; const keep = [], runs = []; let run = null;
+    for (const f of C.out) { if (f.tag && BULB.test(f.tag)) { if (!run || run.part !== f.tag) runs.push(run = { part: f.tag, faces: [] }); run.faces.push(f); } else { keep.push(f); run = null; } }
+    if (!runs.length) return; C.out = keep; C.strings = C.strings || [];
+    for (const r of runs) { const pts = []; for (let i = 0; i + BOX_FACES <= r.faces.length; i += BOX_FACES) { const vs = r.faces.slice(i, i + BOX_FACES).flatMap(f => f.v), mid = (k) => (Math.min(...vs.map(p => p[k])) + Math.max(...vs.map(p => p[k]))) / 2; pts.push([mid(0), mid(1), mid(2)]); }
+      if (pts.length < 2) continue; const ring = r.part === 'band.bulb';
+      C.strings.push({ part: r.part, a: pts[0], b: ring ? pts[pts.length >> 1] : pts[pts.length - 1], bulbs: pts.length, ring });
+      C.lamps = C.lamps.filter(l => !pts.some(p => Math.hypot(l.p[0] - p[0], l.p[1] - p[1]) < 0.25 && Math.abs(l.p[2] - p[2]) < 0.4)); } }
+  for (const kind of ['msBlock', 'msPatio', 'msBandstand']) { const own = B[kind]; if (!own || own.noBulbs) continue; B[kind] = function (C) { own(C); takeBulbs(C); }; B[kind].noBulbs = true; B[kind].signLamps = own.signLamps; }
+
+  root.NmcTownProps = { revision: '1.2 (12-05: the settled look rules; string lights as data)', prefix: PRE, kinds: Object.keys(B).filter(k => k.startsWith(PRE)).map(k => k.slice(PRE.length)), storeSigns: STORE_SIGNS, goose };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

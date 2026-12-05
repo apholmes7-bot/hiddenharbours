@@ -82,7 +82,9 @@
     -1.3
    ],
    "z": 0.5,
+   "type": "LED",
    "colour": "#e8f4ff",
+   "rigColour": "#e8f4ff",
    "strength": 0.4,
    "radiusMetres": 2.5,
    "atPx": [
@@ -91,6 +93,7 @@
    ]
   }
  ],
+ "strings": [],
  "windows": 0,
  "emitters": [],
  "lit": true,

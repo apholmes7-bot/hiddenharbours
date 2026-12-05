@@ -5,6 +5,7 @@
    this kit draws it writes, into Assets/_Project/Art/Sprites/NineMileCreek/Town/ (or outDir, then without metas):
      <variant>.png          the piece by day, under the sky every Nine Mile Creek sheet uses; its pivot is its ground point
      <variant>_night.png    warm window glass in flat steps and nothing else, for a piece with windows; same size and pivot
+     <variant>_glow.png     a lit sign's glowing letters, tubes and screens in flat bright colour, nothing else; same size and pivot
      nmcMainStreet.today.json, nmcPlaza.today.json   each scene's rows: the sprite, the place, the facing, the blocks
    and, beside this file, gameplay/<variant>.gameplay.json (collider, foot, sort, walk, doors, lights) and sources.json
    (every source's sha256 at LF, every picture's sha256). A variant is a kind, its options and its facing: rows that share
@@ -25,11 +26,13 @@ function main() { fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(GP, { rec
     if (f.windows > 0) { const n = D.render(ctx, v, { night: true }); if (n.w !== im.w || n.h !== im.h || n.px !== im.px || n.py !== im.py) throw new Error(v.name + ': the night picture is not the day picture’s size');
       pictures[v.name + '_night.png'] = writeSprite(v.name + '_night', n); side.sprite.night = v.name + '_night.png'; side.sprite.nightPanes = n.panes; }
     side.dotsFlattened = im.dots;
+    { const g = D.render(ctx, v, { glow: true }); if (g.signs.length) { pictures[v.name + '_glow.png'] = writeSprite(v.name + '_glow', g); side.sprite.glow = v.name + '_glow.png';
+        side.signs = g.signs.map(sg => ({ id: sg.id, glowSprite: v.name + '_glow', kind: sg.kind, part: sg.part, emitter: sg.emitter, colours: sg.colours, rectPx: sg.rectPx, castLight: sg.castLight, on: sg.on })); } }
     Object.assign(side, f); fs.writeFileSync(path.join(GP, v.name + '.gameplay.json'), json(side)); sides[v.name] = side;
     console.log('WROTE ' + v.name + ' ' + im.w + 'x' + im.h + (f.windows > 0 ? ' +night' : '')); }
   for (const sc of pl.scenes) { const rows = sc.rows.map(({ piece: p, route: r, variant }) => { const row = { id: p.id, kind: p.kind, kit: p.kit, piece: p.piece, at: p.at, z: p.z, dir: p.dir, standsOn: p.standsOn, recordSortY: p.sortY };
       if (!variant) return Object.assign(row, { sprite: null, drawnBy: r.why }); const s = sides[variant];
-      return Object.assign(row, { sprite: variant, night: s.sprite.night ? variant + '_night' : null, sortY: s.sort ? D.r3(p.at[1] + s.sort.southEdgeMetres) : p.sortY, colliders: s.colliders || [], walk: s.walk }); });
+      return Object.assign(row, { sprite: variant, night: s.sprite.night ? variant + '_night' : null, glow: s.sprite.glow ? variant + '_glow' : null, sortY: s.sort ? D.r3(p.at[1] + s.sort.southEdgeMetres) : p.sortY, colliders: s.colliders || [], walk: s.walk }); });
     const today = { schema: 'hidden-harbours/nmc-town-today@1', scene: sc.id, record: sc.asset, recordSha256Lf: H.shaText(path.join(H.ROOT, sc.asset)), placedInRecord: sc.record.placed, spriteFolder: P.OUT_DIR, ppu: 32,
       note: 'One row per piece of the record, in its order. sprite is the picture under spriteFolder (pivot = the piece’s ground point, so the place is the position); null where another route draws the piece.', rows };
     const f = path.join(OUT, sc.key + '.today.json'); fs.writeFileSync(f, json(today)); if (METAS) fs.writeFileSync(f + '.meta', M.textMeta(M.readOr(f + '.meta'))); }

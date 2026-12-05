@@ -153,6 +153,44 @@ namespace HiddenHarbours.Tests.RigBaking
                 Assert.That(PngSize(Sprites + name + ".png"), Is.EqualTo(PngSize(Sprites + name.Substring(0, name.Length - 6) + ".png")), name);
         }
 
+        /// <summary>
+        /// Ruled 12-05: a lit sign glows in the game at night in its own colour. Its glow picture lies over the day
+        /// picture (same size), every pixel clear or solid, and the day picture's sidecar names it and its signs.
+        /// </summary>
+        [Test]
+        public void ALitSignsGlowPictureIsItsDaysSize_SolidOrClear_AndNamedInItsSidecar()
+        {
+            string[] glows = Directory.GetFiles(Sprites, "*_glow.png");
+            Assert.That(glows.Length, Is.GreaterThan(0), "no glow picture at all");
+            foreach (string file in glows)
+            {
+                string name = Path.GetFileNameWithoutExtension(file), day = name.Substring(0, name.Length - 5);
+                Assert.That(File.Exists(Sprites + day + ".png"), Is.True, name + " has no day picture");
+                Assert.That(PngSize(Sprites + name + ".png"), Is.EqualTo(PngSize(Sprites + day + ".png")), name);
+                string side = Lf(Kit + "gameplay/" + day + ".gameplay.json");
+                Assert.That(side, Does.Contain("\"glow\": \"" + name + ".png\""), day + "'s sidecar does not name its glow picture");
+                Assert.That(side, Does.Contain("\"glowSprite\": \"" + name + "\""), day + "'s sidecar lists no lit sign");
+                var tex = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+                try
+                {
+                    Assert.That(tex.LoadImage(File.ReadAllBytes(file), false), Is.True, name + " does not decode");
+                    int lit = 0, soft = 0;
+                    foreach (Color32 c in tex.GetPixels32())
+                    {
+                        if (c.a == 0) continue;
+                        if (c.a == 255) lit++;
+                        else soft++;
+                    }
+                    Assert.That(lit, Is.GreaterThan(0), name + " lights nothing");
+                    Assert.That(soft, Is.EqualTo(0), name + ": a glow picture has no soft edge or halo");
+                }
+                finally
+                {
+                    UnityEngine.Object.DestroyImmediate(tex);
+                }
+            }
+        }
+
         /// <summary>The warm-glass steps (edge, mid, centre) and the one-step-darker shade of a dim pane.</summary>
         static readonly Color32[] Glass =
         {

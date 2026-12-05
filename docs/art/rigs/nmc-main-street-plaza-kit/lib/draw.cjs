@@ -62,11 +62,42 @@ function glassOverlay(fr) { const gb = fr.gb, EM = fr.mdl.EM, W = fr.W, H = fr.H
     if (D <= 1) k = 2; else if (D === 2) k = d === 1 ? 2 : 3; else { const e = Math.max(1, Math.floor(D / 6)), m = Math.max(1, Math.floor(D / 3)); k = d <= e ? 1 : d <= e + m ? 2 : 3; }
     const c = steps[k - dim[i]], a = i * 4; out[a] = c[0]; out[a + 1] = c[1]; out[a + 2] = c[2]; out[a + 3] = 255; }
   return { rgba: out, panes }; }
+/* Lit signs (ruled 12-05, round 5): a sign that is lit glows in the game at night in its own colour. The glow picture holds the
+   glowing letters, tubes and screens themselves, each in one flat bright colour, and nothing else: no halo, no light on the wall.
+   A lit sign is a face that carries a neon, led or glow emitter on one of these parts. Lamp lenses, string bulbs and dock lights
+   are lamps, not signs: they are data only. */
+const STYLE = require('../sign-styles.json');
+const SIGN_PART = /^(sign\.letter|show\.sign|show\.plate|cross|ev\.screen)$/, SIGN_STEP = 3, SIGN_GAP = 24;
+/* when a sign is on, by what it is */
+const SIGN_WHEN = [[/^neon:red$/, 'sign.letter', 'opening hours'], [/./, 'ev.screen', 'always'], [/./, null, 'night']];
+/* the light a sign casts is the game's; these are suggestions from the sign's own width */
+const signCast = (wMetres, type) => ({ radiusMetres: r3(Math.max(2, Math.min(8, 1.5 + wMetres * 0.6))), strength: type === 'neon' ? 0.5 : 0.35 });
+const hex = (c) => '#' + c.map(v => v.toString(16).padStart(2, '0')).join(''), h2 = (s) => [parseInt(s.slice(1, 3), 16), parseInt(s.slice(3, 5), 16), parseInt(s.slice(5, 7), 16)];
+/* the one lit word of a block, if it has exactly one (its style is looked up by that word) */
+function litWord(v) { const ws = []; for (const k of ['bays', 'chamBays', 'chamWBays', 'east', 'west']) for (const by of (v.opts[k] || [])) if (by && by.s && by.s.lit && by.s.word) ws.push(by.s.word); return ws.length === 1 ? ws[0] : null; }
+function styleOf(v, part) { const P = (STYLE.pieces[v.piece] || {})[part]; if (P) return P; if (part === 'sign.letter') { const w = litWord(v); if (w && STYLE.words[w]) return STYLE.words[w]; } return STYLE.parts[part] || { kind: 'lit sign' }; }
+function signGlow(ctx, fr, v) { const gb = fr.gb, m = fr.mdl, W = fr.W, H = fr.H, N = W * H, NEON = ctx.NmcStores.NEON, out = new Uint8ClampedArray(N * 4), groups = new Map();
+  const boxOf = Object.values(STYLE.pieces[v.piece] || {}).find(q => q.box), boxTag = boxOf ? boxOf.box : null, boxPart = boxOf ? Object.keys(STYLE.pieces[v.piece]).find(k => STYLE.pieces[v.piece][k] === boxOf) : null;
+  const put = (i, c, key, part, emitter, type, kind) => { const a = i * 4; out[a] = c[0]; out[a + 1] = c[1]; out[a + 2] = c[2]; out[a + 3] = 255; let g = groups.get(key); if (!g) groups.set(key, g = { emitter, type, part, kind, colours: new Set(), px: [] }); g.colours.add(hex(c)); g.px.push(i); };
+  for (let i = 0; i < N; i++) { if (!gb.a[i]) continue; const tag = m.TAGS[gb.tg[i]] || '';
+    if (boxTag && tag === boxTag) { put(i, h2(boxOf.boxColour), 'box', boxPart, 'backlit', 'backlit', boxOf.kind); continue; } // the lit face of a box sign
+    if (!gb.em[i]) continue; const q = m.EK[gb.em[i]]; if (!q || !SIGN_PART.test(tag)) continue;
+    if (tag === 'show.plate' && gb.sb[i] < 1) continue; // a plate glows where its letters are, not its ground
+    const st = styleOf(v, tag), c = h2(st.colour || (NEON[q.col] || NEON.white)[SIGN_STEP]), isBox = boxPart === tag;
+    put(i, c, isBox ? 'box' : m.EM[gb.em[i]] + '|' + tag, tag, isBox ? 'backlit' : m.EM[gb.em[i]], isBox ? 'backlit' : q.type, st.kind); }
+  /* one sign is one run of lit pixels: split each group's pixels where a gap of SIGN_GAP opens across, then down */
+  const signs = []; const split = (px, key) => { const vals = [...new Set(px.map(key))].sort((a, b) => a - b), cuts = [[vals[0], vals[0]]]; for (const q of vals.slice(1)) { const c = cuts[cuts.length - 1]; if (q - c[1] > SIGN_GAP) cuts.push([q, q]); else c[1] = q; } return cuts.map(([a, b]) => px.filter(i => key(i) >= a && key(i) <= b)); };
+  for (const g of groups.values()) for (const col of split(g.px, i => i % W)) for (const part of split(col, i => (i / W) | 0)) { let x0 = W, x1 = 0, y0 = H, y1 = 0; const cols = new Map(); for (const i of part) { const x = i % W, y = (i / W) | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; const c = hex([out[i * 4], out[i * 4 + 1], out[i * 4 + 2]]); cols.set(c, (cols.get(c) || 0) + 1); }
+    const when = SIGN_WHEN.find(([e, p]) => e.test(g.emitter) && (!p || p === g.part))[2], cast = signCast((x1 - x0 + 1) / 32, g.type), ordered = [...cols.entries()].sort((a, b) => b[1] - a[1]).map(e => e[0]);
+    signs.push({ part: g.part, kind: g.kind, emitter: g.emitter, colours: ordered, rectPx: [x0, y0, x1 - x0 + 1, y1 - y0 + 1], castLight: Object.assign({ colour: ordered[0] }, cast), on: when }); }
+  signs.sort((a, b) => a.rectPx[0] - b.rectPx[0] || a.rectPx[1] - b.rectPx[1]); signs.forEach((sg, k) => { sg.id = 'sign.' + (k + 1) + '.' + sg.kind.replace(/[^a-z]+/gi, '_').toLowerCase(); });
+  return { rgba: out, signs }; }
 /* o.opts: another option set; o.raw: the picture as the rig draws it, before the dot pass; o.night: the warm-glass picture */
 function render(ctx, v, o) { o = o || {}; const sky = ctx.WeatherSky.at(DAY), opts = Object.assign({ sky }, o.opts || v.opts);
   if (v.route !== 'stores') throw new Error(v.name + ': this bake draws only the stores builder’s kinds');
   const R = ctx.NmcStores.render(v.kind, v.dir, opts), im = { w: R.w, h: R.h, px: R.px, py: R.py, rgba: R.rgba };
   if (o.night) { const g = glassOverlay(R.fr); im.rgba = g.rgba; im.panes = g.panes; return im; }
+  if (o.glow) { const g = signGlow(ctx, R.fr, v); im.rgba = g.rgba; im.signs = g.signs; return im; }
   if (o.raw) { im.dots = 0; return im; } const keep = wordMask(R.fr); im.dots = flatten(im, keep, R.fr); im.trim = oneTone(im, keep, R.fr);
   /* the two passes feed each other (a face made one tone can leave a dot beside it), so they run until both hold; once a face is one tone the fragment rule leaves it alone */
   for (let k = 0; k < 6 && (dots(im, keep) || trimTones(im, keep, R.fr) > 1); k++) { oneTone(im, keep, R.fr); im.dots += flatten(im, keep, R.fr, trimMask(im, keep, R.fr)); }
@@ -115,6 +146,16 @@ function blocks(v, C) { const d = C.dims || {}, o = v.opts, w = d.w || 1, dd = d
   return [rect(-w / 2, w / 2, -dd / 2, dd / 2)]; }
 /* the model behind a stores-route variant: its dims, stations, lamps and emitters */
 function model(ctx, v) { const NS = ctx.NmcStores, C = { s: NS.resolve(v.kind, v.opts), out: [], lamps: [], st: [], dir: v.dir, floor: 0, indoor: null, win: 0 }; NS.B[v.kind](C); return C; }
+/* Lamp kind and colour (ruled 12-05, rounds 5 and 6). The rig gives every lamp a warm white; the game wants each by what it is. The
+   table is sign-styles.json's: the plaza lot's masts are metal halide, the square's lamp posts high-pressure sodium, a store's
+   canopy, dock, shed and office lights and the bus shelter's fluorescent, the fountain's an LED. Goosenecks, porch lamps and the
+   rest are incandescent and keep the rig's warm colour. Nothing here is painted: it is data for the game's lights. */
+function lampType(v, l) { const L = STYLE.lamps, by = L.byPiece[v.piece]; if (by) return { type: by, colour: L.kinds[by] || l.c };
+  if (L.workPieces.includes(v.piece) && L.workWhites.includes(l.c)) return { type: 'fluorescent', colour: L.kinds.fluorescent };
+  return { type: 'incandescent', colour: l.c }; }
+/* string lights: two end points, a bulb count and the colours that repeat along the string. The game draws the bulbs and their light. */
+function stringsOf(v, C, T) { const st = STYLE.strings[v.piece] || STYLE.strings.default; return (C.strings || []).map((q, k) => { const a = T(-q.a[0], -q.a[1]), b = T(-q.b[0], -q.b[1]);
+  return Object.assign({ id: 'string.' + (k + 1), part: q.part, from: a, fromZ: r3(q.a[2]), to: b, toZ: r3(q.b[2]), bulbs: q.bulbs, colours: st.colours, sagMetres: q.ring ? 0 : st.sagMetres, kind: 'incandescent', on: 'night' }, q.ring ? { ring: true, note: 'the bulbs go round the eave: from and to are two opposite bulbs' } : {}); }); }
 function facts(ctx, v, im) { const T = turn(v.dir), S = 32;
   const toPx = (x, y, z) => [Math.round(im.px + x * S), Math.round(im.py - (y * SE40 + (z || 0) * Math.cos(40 * Math.PI / 180)) * S)];
   const C = model(ctx, v), polys = blocks(v, C).map(q => q.map(([e, n]) => T(e, n))), ys = polys.flat().map(p => p[1]), south = ys.length ? Math.min(...ys) : 0, h = (C.dims && C.dims.h) || 0;
@@ -123,7 +164,8 @@ function facts(ctx, v, im) { const T = turn(v.dir), S = 32;
     colliders: polys.map(pts => ({ type: 'polygon', blocks: 'walk', pts })),
     sort: { southEdgeMetres: r3(south), pivotToSouthEdgePx: Math.round(-south * SE40 * S), note: 'the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres' },
     stations: C.st.map(q => { const a = T(q.at[0], q.at[1]), s = q.stand ? T(q.stand[0], q.stand[1]) : null; return { id: q.id, verb: q.verb, at: a, stand: s, atPx: toPx(a[0], a[1], q.at[2] || 0) }; }),
-    lights: C.lamps.map(l => { const a = T(-l.p[0], -l.p[1]); return { at: a, z: r3(l.p[2]), colour: l.c, strength: l.I, radiusMetres: l.r, atPx: toPx(a[0], a[1], l.p[2]) }; }),
+    lights: C.lamps.map(l => { const a = T(-l.p[0], -l.p[1]); return { at: a, z: r3(l.p[2]), type: lampType(v, l).type, colour: lampType(v, l).colour, rigColour: l.c, strength: l.I, radiusMetres: l.r, atPx: toPx(a[0], a[1], l.p[2]) }; }),
+    strings: stringsOf(v, C, T),
     windows: wins, emitters: [...new Set([...ems].map(e => e.split(':')[0]))].sort(), lit: C.lamps.length > 0 || ems.size > 0,
     words: [...new Set(C.out.map(f => f.tag).filter(t => t && t.startsWith('words.')))].map(t => ({ id: t.slice(6), board: 'blank: no ruled wording' })) }; }
 /* true where an opaque pixel touches a clear one or the picture's edge */
@@ -131,4 +173,4 @@ function edgePixels(im, each) { const { w, h, rgba } = im; for (let y = 0; y < h
   if (x === 0 || y === 0 || x === w - 1 || y === h - 1 || !rgba[i - 1] || !rgba[i + 7] || !rgba[i - w * 4 + 3] || !rgba[i + w * 4 + 3]) each(rgba[i], rgba[i + 1], rgba[i + 2], x, y); } }
 function ink(im) { let x0 = im.w, x1 = -1, y0 = im.h, y1 = -1, n = 0, part = 0; for (let y = 0; y < im.h; y++) for (let x = 0; x < im.w; x++) { const a = im.rgba[(y * im.w + x) * 4 + 3]; if (!a) continue; n++; if (a !== 255) part++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   return { n, part, x0, x1, y0, y1 }; }
-module.exports = { render, facts, model, turn, sha, edgePixels, ink, dots, oneTone, trimTones, flatten, wordMask, glassOverlay, GLASS, SE40, r3 };
+module.exports = { signGlow, lampType, SIGN_PART, render, facts, model, turn, sha, edgePixels, ink, dots, oneTone, trimTones, flatten, wordMask, glassOverlay, GLASS, SE40, r3 };

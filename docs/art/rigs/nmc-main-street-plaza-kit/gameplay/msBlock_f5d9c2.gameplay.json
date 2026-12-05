@@ -138,7 +138,9 @@
     -1
    ],
    "z": 2.85,
+   "type": "incandescent",
    "colour": "#ffd39a",
+   "rigColour": "#ffd39a",
    "strength": 0.5,
    "radiusMetres": 4,
    "atPx": [
@@ -147,6 +149,7 @@
    ]
   }
  ],
+ "strings": [],
  "windows": 9,
  "emitters": [
   "dim",

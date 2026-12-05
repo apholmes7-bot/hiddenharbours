@@ -2,7 +2,7 @@
  "schema": "hidden-harbours/nmc-town-piece@1",
  "key": "fence_8c25ef",
  "piece": "fence",
- "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.1 (12-05: the settled look rules) (the record names NmcStores, whose props file was not delivered)",
+ "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.2 (12-05: the settled look rules; string lights as data) (the record names NmcStores, whose props file was not delivered)",
  "scenes": [
   "nmcPlaza"
  ],
@@ -78,6 +78,7 @@
  },
  "stations": [],
  "lights": [],
+ "strings": [],
  "windows": 0,
  "emitters": [],
  "lit": false,

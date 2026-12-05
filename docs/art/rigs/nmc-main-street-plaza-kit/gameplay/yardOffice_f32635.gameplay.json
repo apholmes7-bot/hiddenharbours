@@ -2,7 +2,7 @@
  "schema": "hidden-harbours/nmc-town-piece@1",
  "key": "yardOffice_f32635",
  "piece": "yardOffice",
- "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.1 (12-05: the settled look rules) (the record names NmcStores, whose props file was not delivered)",
+ "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.2 (12-05: the settled look rules; string lights as data) (the record names NmcStores, whose props file was not delivered)",
  "scenes": [
   "nmcPlaza"
  ],
@@ -101,7 +101,9 @@
     -2.22
    ],
    "z": 3.08,
+   "type": "incandescent",
    "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
    "strength": 0.5,
    "radiusMetres": 3.2,
    "atPx": [
@@ -115,7 +117,9 @@
     -2.22
    ],
    "z": 3.08,
+   "type": "incandescent",
    "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
    "strength": 0.5,
    "radiusMetres": 3.2,
    "atPx": [
@@ -129,7 +133,9 @@
     0
    ],
    "z": 2.2,
-   "colour": "#fff1d8",
+   "type": "fluorescent",
+   "colour": "#e9ffe6",
+   "rigColour": "#fff1d8",
    "strength": 0.3,
    "radiusMetres": 3,
    "atPx": [
@@ -138,6 +144,7 @@
    ]
   }
  ],
+ "strings": [],
  "windows": 2,
  "emitters": [
   "win"

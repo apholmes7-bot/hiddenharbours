@@ -45,6 +45,9 @@ In `Assets/_Project/Art/Sprites/NineMileCreek/Town/`:
 - `<piece>_<hash>_night.png`: for every piece with windows, its lit panes as warm glass in two or three flat steps
   and nothing else (every other pixel is clear). Same size and pivot as the day picture, so it lies straight over
   it. No lamp, sign light or pool of light is painted in: the game lights each lamp.
+- `<piece>_<hash>_glow.png`: for every piece with a lit sign, the glowing letters, box or screen in flat bright
+  colour and nothing else: no halo and no light on the wall. Same size and pivot as the day picture. The game adds
+  the bloom and the cast light.
 - `nmcMainStreet.today.json`, `nmcPlaza.today.json`: one row per piece of the record, in the record's order: id,
   sprite, place, facing, sort line, blocks. `sprite` is null for the rows another route draws (`drawnBy` says which).
 
@@ -54,6 +57,17 @@ Beside this file:
   on, doors (`stations`), lights, how many windows light, and any blank board (`words`).
 - `sources.json`: the sha256 (at LF) of every script the bake loads and of both records, and the sha256 of every
   picture's pixels.
+
+## Night data (in each sidecar)
+
+- `signs`: one entry per lit sign: id, glow sprite, kind, colours, a suggested cast light (colour, radius, strength)
+  and when it is on. The kinds and colours are in `sign-styles.json`, so no two businesses share a design: the
+  grocery's is a backlit box, the lumber store's lit channel letters, the wine shop's a neon word, the pharmacy's
+  backlit letters and a neon cross.
+- `strings`: one entry per string of lights: two end points, a bulb count, and the colours that repeat along it. No
+  bulb is in any picture; the delivered builders' bulbs are taken out of the models when they load.
+- `lights`: every lamp with its kind (high-pressure sodium, metal halide, fluorescent, LED, incandescent) and a
+  colour for that kind, beside the rig's own colour. No lamp's light is painted.
 
 ## Look rules, and how each is held
 

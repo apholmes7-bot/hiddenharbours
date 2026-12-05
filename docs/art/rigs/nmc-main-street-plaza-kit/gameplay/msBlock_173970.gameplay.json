@@ -167,6 +167,7 @@
  },
  "stations": [],
  "lights": [],
+ "strings": [],
  "windows": 24,
  "emitters": [
   "dim",

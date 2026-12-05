@@ -2,7 +2,7 @@
  "schema": "hidden-harbours/nmc-town-piece@1",
  "key": "pylon_930735",
  "piece": "pylon",
- "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.1 (12-05: the settled look rules) (the record names NmcStores, whose props file was not delivered)",
+ "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.2 (12-05: the settled look rules; string lights as data) (the record names NmcStores, whose props file was not delivered)",
  "scenes": [
   "nmcPlaza"
  ],
@@ -82,7 +82,9 @@
     -0.68
    ],
    "z": 5.55,
+   "type": "incandescent",
    "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
    "strength": 0.5,
    "radiusMetres": 3.2,
    "atPx": [
@@ -96,7 +98,9 @@
     -0.68
    ],
    "z": 5.55,
+   "type": "incandescent",
    "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
    "strength": 0.5,
    "radiusMetres": 3.2,
    "atPx": [
@@ -105,6 +109,7 @@
    ]
   }
  ],
+ "strings": [],
  "windows": 0,
  "emitters": [],
  "lit": true,

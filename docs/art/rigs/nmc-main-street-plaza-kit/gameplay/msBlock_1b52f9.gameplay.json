@@ -263,7 +263,7 @@
   0,
   0
  ],
- "dotsFlattened": 15630,
+ "dotsFlattened": 15625,
  "from": "the model’s dims, turned to the row’s facing",
  "height": 12.35,
  "walk": "solid",
@@ -385,7 +385,9 @@
     -0.56
    ],
    "z": 4.31,
+   "type": "incandescent",
    "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
    "strength": 0.5,
    "radiusMetres": 3,
    "atPx": [
@@ -399,7 +401,9 @@
     -0.56
    ],
    "z": 4.31,
+   "type": "incandescent",
    "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
    "strength": 0.5,
    "radiusMetres": 3,
    "atPx": [
@@ -413,7 +417,9 @@
     -0.56
    ],
    "z": 4.31,
+   "type": "incandescent",
    "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
    "strength": 0.5,
    "radiusMetres": 3,
    "atPx": [
@@ -427,7 +433,9 @@
     -0.56
    ],
    "z": 4.31,
+   "type": "incandescent",
    "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
    "strength": 0.5,
    "radiusMetres": 3,
    "atPx": [
@@ -441,7 +449,9 @@
     0.203
    ],
    "z": 4.31,
+   "type": "incandescent",
    "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
    "strength": 0.5,
    "radiusMetres": 3,
    "atPx": [
@@ -455,7 +465,9 @@
     1.402
    ],
    "z": 4.31,
+   "type": "incandescent",
    "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
    "strength": 0.5,
    "radiusMetres": 3,
    "atPx": [
@@ -469,7 +481,9 @@
     3.725
    ],
    "z": 4.31,
+   "type": "incandescent",
    "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
    "strength": 0.5,
    "radiusMetres": 3,
    "atPx": [
@@ -483,7 +497,9 @@
     6.375
    ],
    "z": 4.31,
+   "type": "incandescent",
    "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
    "strength": 0.5,
    "radiusMetres": 3,
    "atPx": [
@@ -497,7 +513,9 @@
     8.925
    ],
    "z": 4.31,
+   "type": "incandescent",
    "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
    "strength": 0.5,
    "radiusMetres": 3,
    "atPx": [
@@ -511,117 +529,43 @@
     11.375
    ],
    "z": 4.31,
+   "type": "incandescent",
    "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
    "strength": 0.5,
    "radiusMetres": 3,
    "atPx": [
     397,
     283
    ]
-  },
+  }
+ ],
+ "strings": [
   {
-   "at": [
+   "id": "string.1",
+   "part": "terrace.bulb",
+   "from": [
     -5,
-    12.5
+    12.55
    ],
-   "z": 13.65,
-   "colour": "#ffcf8a",
-   "strength": 0.25,
-   "radiusMetres": 2.2,
-   "atPx": [
-    37,
-    31
-   ]
-  },
-  {
-   "at": [
-    -3.8,
-    12.5
-   ],
-   "z": 13.65,
-   "colour": "#ffcf8a",
-   "strength": 0.25,
-   "radiusMetres": 2.2,
-   "atPx": [
-    75,
-    31
-   ]
-  },
-  {
-   "at": [
-    -2.6,
-    12.5
-   ],
-   "z": 13.65,
-   "colour": "#ffcf8a",
-   "strength": 0.25,
-   "radiusMetres": 2.2,
-   "atPx": [
-    114,
-    31
-   ]
-  },
-  {
-   "at": [
-    -1.4,
-    12.5
-   ],
-   "z": 13.65,
-   "colour": "#ffcf8a",
-   "strength": 0.25,
-   "radiusMetres": 2.2,
-   "atPx": [
-    152,
-    31
-   ]
-  },
-  {
-   "at": [
-    -0.2,
-    12.5
-   ],
-   "z": 13.65,
-   "colour": "#ffcf8a",
-   "strength": 0.25,
-   "radiusMetres": 2.2,
-   "atPx": [
-    191,
-    31
-   ]
-  },
-  {
-   "at": [
-    1,
-    12.5
-   ],
-   "z": 13.65,
-   "colour": "#ffcf8a",
-   "strength": 0.25,
-   "radiusMetres": 2.2,
-   "atPx": [
-    229,
-    31
-   ]
-  },
-  {
-   "at": [
+   "fromZ": 13.735,
+   "to": [
     2.2,
-    12.5
+    12.55
    ],
-   "z": 13.65,
-   "colour": "#ffcf8a",
-   "strength": 0.25,
-   "radiusMetres": 2.2,
-   "atPx": [
-    267,
-    31
-   ]
+   "toZ": 13.735,
+   "bulbs": 7,
+   "colours": [
+    "#ffcf8a"
+   ],
+   "sagMetres": 0,
+   "kind": "incandescent",
+   "on": "night"
   }
  ],
  "windows": 29,
  "emitters": [
   "dim",
-  "glow",
   "neon",
   "win"
  ],
