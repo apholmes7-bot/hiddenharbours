@@ -1,0 +1,127 @@
+{
+  "rig": "tractorIsoRig.js",
+  "exportSymbol": "TractorIso",
+  "variant": "compactTractor",
+  "schema": "hidden-harbours-gameplay/compactTractor/v1",
+  "derivedFromRigSha256": "9c3d4ef77589fb965aede7974caa21d6d4f3d56ae4e80190463a21243faefeaf",
+  "kind": "road_vehicle",
+  "label": "Compact Tractor",
+  "generated": "measured on Node from the rig's own G, build() and anchors(); every number traces to a literal named under provenance",
+  "status": "Integration candidate: baked, driveable, not placed in any region. The forks are modelled and slide as a fitting; nothing lifts with them yet.",
+  "frame": {
+    "units": "metres",
+    "scale_px_per_m": 32,
+    "origin": "ground beneath the centre of the wheelbase (z=0 is the ground)",
+    "axes": "+x curb/right side, +y nose, +z up",
+    "at_rest": "susF=susR=0, steer 0, forks shown (forks=1) and lowered (lift=0)",
+    "pivot_px": { "x": 128, "y": 146, "cell": [256, 224] }
+  },
+  "BODY": {
+    "key": "compactTractor",
+    "label": "Compact Tractor",
+    "kind": "compact utility tractor, 1980s-2000s, open operator station (no cab), two-post roll bar, swinging drawbar, front pallet-fork mount",
+    "loa_m": 3.03,
+    "loa_with_forks_m": 4.2,
+    "body_width_m": 1.5,
+    "width_over_hubs_m": 1.56,
+    "height_m": 2.02,
+    "hood_top_z": 1.1,
+    "wheelbase_m": 1.8,
+    "wheels": 4,
+    "collider_bbox": {
+      "x": [-0.78, 0.78],
+      "y": [-1.5, 1.53],
+      "z": [0, 2.02],
+      "_note": "Node bounds at rest with forks=0: x over the rear hubs, y drawbar end to the fork mount uprights, z ground to the roll bar. The forks are NOT in this box; their own box is FORKS.bbox_lowered."
+    },
+    "ground_clearance_m": { "drawbar": 0.34, "front_axle": 0.28, "transmission": 0.36, "step": 0.34 },
+    "travelF": 0.03,
+    "travelR": 0,
+    "provenance": "BODIES.compactTractor + G; widths over rearWheel() hubs; length G.drawbar.y[0] .. G.mountY[1]"
+  },
+  "OPERATOR": {
+    "_what": "an open station: the driver sits in the open and is drawn, there is no cab",
+    "seat": { "id": "driver_seat", "seat_ref": [0, -0.5, 1.0] },
+    "steering_wheel": { "centre": [0, -0.01, 1.265], "radius": 0.19 },
+    "platform": { "z": 0.62, "y": [-0.3, 0.22], "x_abs": [0.24, 0.66] },
+    "step": { "side": "street (-x)", "centre": [-0.65, 0, 0.37] },
+    "roll_bar": { "posts_x_abs": [0.38, 0.43], "y": [-0.98, -0.92], "z": [0.62, 2.02], "_note": "obstruction: nothing may be carried through it" }
+  },
+  "SEATS": [
+    { "id": "driver_seat", "kind": "pan seat", "role": "driver", "seat_ref": [0, -0.5, 1.0] }
+  ],
+  "SUSPENSION": {
+    "travel_m": { "front": 0.03, "rear": 0 },
+    "formula": "dz(y) = -susF*0.03*t; t=(y+0.85)/1.8 (the rear axle is rigid)",
+    "applies_to": "body, forks and anchors; never the wheel centres"
+  },
+  "WHEELS": {
+    "_per_axle": "Two radii: the rear (driven) axle and the front axle roll on different tyres. `roll` is revolutions of the REAR wheel; the front wheels turn roll * rear/front.",
+    "radius_m": { "front": 0.33, "rear": 0.56 },
+    "tire_width_m": { "front": 0.17, "rear": 0.3 },
+    "rear_carcass_radius_m": 0.52,
+    "rear_lug_height_m": 0.045,
+    "steer_max_degrees": 50,
+    "list": [
+      { "id": "FL", "centre": [-0.52, 0.95, 0.33], "radius": 0.33, "role": "steer" },
+      { "id": "FR", "centre": [0.52, 0.95, 0.33], "radius": 0.33, "role": "steer" },
+      { "id": "RL", "centre": [-0.6, -0.85, 0.56], "radius": 0.56, "role": "drive" },
+      { "id": "RR", "centre": [0.6, -0.85, 0.56], "radius": 0.56, "role": "drive" }
+    ]
+  },
+  "STEERING": {
+    "param": "steer",
+    "range": [-1, 1],
+    "max_inner_degrees": 50,
+    "max_outer_degrees": 35.21,
+    "sign": "+1 is full left lock",
+    "ackermann": true,
+    "steered_axle": "front"
+  },
+  "TOW": {
+    "_what": "a swinging drawbar with a vertical pin, chosen explicitly. Not a ball, not a semi kingpin or fifth wheel.",
+    "drawbar_pin": { "pos": [0, -1.44, 0.4], "pin_radius": 0.022 },
+    "three_point_linkage": "absent",
+    "front_loader": "absent; the front pallet forks hang on a fixed mount (FORKS)"
+  },
+  "FORKS": {
+    "_what": "front pallet forks: a frame (the short mast) with a carriage bar and two tines, ONE rigid group. Shown or hidden as a group; slides along one axis.",
+    "fitting_slot": "Forks",
+    "show_param": "forks",
+    "lift_param": "lift",
+    "lift_axis": { "name": "z_up", "vector": [0, 0, 1] },
+    "travel_m": 1.2,
+    "rest": "lowered: lift 0, the tine undersides 0.06 m off the ground",
+    "fork_heel": [0, 1.63, 0.1],
+    "fork_heel_note": "anchor `fork_heel`: the carriage heel, where the shank face meets the tine top, on the centreline, at lift 0. At lift t it is fork_heel + [0, 0, 1.2*t].",
+    "load_centre": [0, 2.13, 0.1],
+    "load_centre_m": 0.5,
+    "tines": { "x_centres": [-0.3, 0.3], "width": 0.1, "length": 1.07, "thickness": 0.04 },
+    "bbox_lowered": { "x": [-0.42, 0.42], "y": [1.53, 2.7], "z": [0.06, 1.0] },
+    "carrier": "carrier.tractor_forks",
+    "provenance": "G.forks; heel = [0, G.forks.shankY[1], G.forks.tineZ[1]]"
+  },
+  "LIGHTS": {
+    "headlights": [[-0.16, 1.368, 1.01], [0.16, 1.368, 1.01]],
+    "taillights": [[-0.67, -1.39, 0.94], [0.67, -1.39, 0.94]],
+    "night_swap": "headlamp lenses paint head by day and glow at night; the mesh carries the day pass"
+  },
+  "INTERACT": [
+    { "id": "drive", "action": "enter_drive", "at": "driver_seat", "anchor": "step", "reach_point": [-1.29, 0, 0], "visible_facings": ["NE", "E", "SE"] }
+  ],
+  "_interact_notes": {
+    "reach_point": "a ground-level standing spot beside the step: x is the measured half-width over the hubs (0.78) plus 0.51 m, the fleet's door offset; y is the step's centre. Not validated against terrain."
+  },
+  "_excluded": {
+    "cab": "there is none; the driver is in the open and is drawn on the seat.",
+    "lifting": "the forks slide as a pose and bake as a fitting; nothing picks up, carries or sets down a load yet.",
+    "bucket": "carrier.tractor_bucket is data only; no bucket is modelled.",
+    "trailer": "the drawbar pin is published; no trailer is coupled to it yet.",
+    "FLOAT": "a tractor does not float.",
+    "badges": "no badges, decals or lettering anywhere."
+  },
+  "_integration": {
+    "seat": "SEATS.driver_seat is the open seat the drive interaction happens at, so the driver is shown (the Otter's open-seat path, the seated drive pose).",
+    "forks": "the Forks fitting is a Slide on lift with no door group: it stays lowered until a lifting change drives it."
+  }
+}
