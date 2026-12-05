@@ -37,7 +37,8 @@ const OLD_KEYLINES = [[0x1a, 0x1c, 0x22], [0x10, 0x1d, 0x21]];           // the 
 const EDGE_STEP = 0.86;                                                  // a silhouette pixel is its own fill, one tone darker
 const NIGHT_LIT = /^win:/;                                               // the night picture: window glass, nothing else
 const r3 = (v) => +(+v).toFixed(3), family = (kit) => /^[A-Za-z0-9]+/.exec(kit)[0];
-/* how a walker meets each piece: solid (blocked by its colliders: K.colliders, else K.foot), over (overhead: no collider) */
+/* how a walker meets each piece: solid (blocked by its colliders: K.colliders, else K.foot), over (overhead: no collider), none (stepped
+   over: no collider); a kit may say it in KINDS (walk, layer) where these tables do not */
 const WALK = { iceChute: 'over', deck: 'surface', cribFace: 'none', fender: 'none' }, LAYER = { iceChute: 'overhead', deck: 'deck', cribFace: 'face', fender: 'face' };
 
 // ---- the rows, and the pictures they need ------------------------------------------------------------------------------------------------
@@ -150,7 +151,7 @@ function finish(d) {
 /* the wharf frame's turn, counterclockwise degrees: (e, n) in the piece's own frame -> the region grid, as RptHarbour's turn() */
 const turnPt = (deg, e, n) => { const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return [r3(e * c - n * s), r3(e * s + n * c)]; };
 const rectPoly = (deg, e0, e1, n0, n1) => [[e0, n0], [e1, n0], [e1, n1], [e0, n1]].map(([e, n]) => turnPt(deg, e, n));
-function colliders(ctx, sp) { const K = ctx[LIB].KINDS[sp.piece], walk = WALK[sp.piece] || 'solid', P = [];
+function colliders(ctx, sp) { const K = ctx[LIB].KINDS[sp.piece], walk = WALK[sp.piece] || K.walk || 'solid', P = [];
   if (walk === 'solid') for (const c of K.colliders || (K.foot ? [K.foot] : [])) P.push({ type: 'polygon', blocks: 'walk', pts: Array.isArray(c[0]) ? c.map(([e, n]) => turnPt(sp.rot, e, n)) : rectPoly(sp.rot, ...c) });
   return { walk, colliders: P }; }
 /* the south side of a convex outline, west to east: the chain from its westmost to its eastmost corner through its southmost */
@@ -191,7 +192,7 @@ function sidecar(ctx, sp, d, f, P) {
     units: 'metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. ' + (square ? 'The piece stands square to the grid: the camera sees its roof and its south front.' : sp.tile ? 'A tile of a run along the wharf’s face: drawn in the run’s own frame and turned ' + sp.rot + ' degrees counterclockwise onto the face, its pivot the deck edge at the tile’s middle (a deck tile: the deck’s centre line).' : 'The piece is turned ' + sp.rot + ' degrees counterclockwise off the grid.'),
     sprite: { file: sp.name + '.png', w: f.w, h: f.h, pivotPx: [f.px, f.py], pivotUnity: [+(f.px / f.w).toFixed(6), +((f.h - f.py) / f.h).toFixed(6)], ppu: PPU, dir: sp.dir, turnDeg: sp.rot, night: f.night ? sp.name + '_night.png' : null },
     sizeM: K.size ? { e: K.size[0], n: K.size[1], h: K.size[2] } : { e: r3(bb.e[1] - bb.e[0]), n: r3(bb.n[1] - bb.n[0]), h: r3(bb.z[1] - bb.z[0]) },
-    bounds: bb, foot: [0, 0], footM: K.foot, layer: LAYER[sp.piece] || 'raised', walk: col.walk, mount, colliders: col.colliders,
+    bounds: bb, foot: [0, 0], footM: K.foot, layer: LAYER[sp.piece] || K.layer || 'raised', walk: col.walk, mount, colliders: col.colliders,
     sort: { southEdgeM: r3(south), pivotYOffsetUnits: r3(south * SE), southBoundary: chain,
       note: 'YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. ' + (square ? 'The piece is square to the grid, so one sort line holds along its whole front. ' : 'The piece is turned off the grid, so one sort line is only right at its southmost corner: along its sides the true line is southBoundary (west to east, metres). ') + (K.mount ? 'A mount sorts with its host, just in front of it.' : 'A row that carries its own SortY in the record overrides this (see the manifest).') },
     anchors, stations: (d.st || []).map(s => ({ id: s.id, verb: s.verb, at: (s.at || []).map(r3), stand: (s.stand || []).map(r3) })),

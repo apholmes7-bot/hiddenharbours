@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: keyscene.rpt_beached_trawler
   DisplayName: the beached trawler
   RegionId: region.rice_point
-  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 29146 bytes, sha256 d31b7927b69b2393896afa2bc867eb301cc358bc8544f60fb08b303c982d790d, scene keyscene.rpt_beached_trawler
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 29504 bytes, sha256 d1c32ed289755024af264bb10761bb0194d675c3406d2a6d1ebb038953e7e22f, scene keyscene.rpt_beached_trawler
   Placed: 0
   Pieces:
   - Id: wreck.rpt_stern_trawler
@@ -72,10 +72,12 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: variant
+      Value: 1
     - Key: rpt.sizeM
       Value: '[1.6,1,0.1]'
     - Key: rpt.note
-      Value: a sheet of hull plate torn off, rust on old red paint
+      Value: 'a sheet of hull plate torn off, outer face up and bowed: dull red bottom paint in patches, rust over the rest and along the torn edges'
     - Key: rpt.group
       Value: C
     - Key: rpt.groundZ
@@ -93,7 +95,7 @@ MonoBehaviour:
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 2
+    Dir: 4
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -104,8 +106,12 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: variant
+      Value: 2
     - Key: rpt.sizeM
       Value: '[1.6,1,0.1]'
+    - Key: rpt.note
+      Value: 'a second sheet, bent near its north edge, which lifts; seen from the south like every piece (dir 4)'
     - Key: rpt.group
       Value: C
     - Key: rpt.groundZ
@@ -135,9 +141,9 @@ MonoBehaviour:
     Words: []
     Options:
     - Key: rpt.sizeM
-      Value: '[3,1.5,0.2]'
+      Value: '[2.7,1.2,0.1]'
     - Key: rpt.note
-      Value: a loop of rusted trawl warp half in the sand
+      Value: 'a loop of rusted trawl warp half in the sand: a turn and a quarter, diving under and coming up, both ends under'
     - Key: rpt.group
       Value: C
     - Key: rpt.groundZ
@@ -169,7 +175,7 @@ MonoBehaviour:
     - Key: rpt.sizeM
       Value: '[0.75,0.75,0.12]'
     - Key: rpt.note
-      Value: 'the trawler''s ring, faded, rope gone, the name worn off'
+      Value: 'the trawler''s ring, faded orange with four bands of worn tape, rope gone, the name worn off (no letters)'
     - Key: rpt.group
       Value: C
     - Key: rpt.groundZ

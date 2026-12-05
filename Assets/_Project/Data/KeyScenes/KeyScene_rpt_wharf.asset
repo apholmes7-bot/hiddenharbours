@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: keyscene.rpt_wharf
   DisplayName: the trawler wharf
   RegionId: region.rice_point
-  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 29146 bytes, sha256 d31b7927b69b2393896afa2bc867eb301cc358bc8544f60fb08b303c982d790d, scene keyscene.rpt_wharf
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 29504 bytes, sha256 d1c32ed289755024af264bb10761bb0194d675c3406d2a6d1ebb038953e7e22f, scene keyscene.rpt_wharf
   Placed: 0
   Pieces:
   - Id: crib.rpt_head

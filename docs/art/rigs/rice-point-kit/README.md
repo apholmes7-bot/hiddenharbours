@@ -1,8 +1,8 @@
 # The Rice Point kit: the wharf, the harbour works and the landing, baked
 
 One kit for Rice Point's five art groups, one library and one draft pull request each (`lib/groups.cjs`):
-A the wharf and the harbour works (`RptHarbour`), B the fish landing (`RptLanding`), and C to E as they
-land. Every group after A draws on group A's parts (roof, window, door, walls, word board). The bake,
+A the wharf and the harbour works (`RptHarbour`), B the fish landing (`RptLanding`), C the shore by the
+wreck (`RptShore`), and D and E as they land. Every group after A draws on group A's parts (roof, window, door, walls, word board). The bake,
 the check and the sheets take `--group B` (default A); each group has its own sprite folder under
 `Assets/_Project/Art/Sprites/RicePoint/`, its own manifest, pins (`pins/<group>/`) and review sheets
 (`review/<group>/`). Group A's paths are the ones it was first baked to.
@@ -21,6 +21,9 @@ editor and no browser.
 | Path | What |
 |---|---|
 | `rptHarbour.js` | The nine pieces, each square to the grid (its roof and its south front to the camera, as the Nine Mile Creek buildings), and the wharf's three tiling pieces (deck, crib face, fender), drawn in their run's own frame and turned onto its 28 degree face. Ramps, textures, the marine window, the plank door, the word board with its letters one pixel per pixel, the gooseneck lamps, the derrick. Sizes, feet, colliders, anchors and sign words in `KINDS`. |
+| `rptLanding.js` | Group B: the truck dock and the time clock booth, on group A's parts. |
+| `rptShore.js` | Group C: the two torn hull plates, the loop of warp and the lifebuoy off the wreck; what runs below the sand is cut off at it. |
+| `lib/groups.cjs` | The five groups: each one's library, script, sprite folder, manifest, pins, review folder and expected row count. |
 | `bake.cjs` | Reads the seven Rice Point records, lays each run row's tiles where its record lists them, draws one sprite per distinct piece (piece, turn, options), clears the lighting pass's dots, writes PNG, night overlay, `.meta`, sidecar, manifest and pin tables. |
 | `lib/host.cjs` | The node host for the rig scripts, and a PNG writer and reader. Records are read with `nmc-shore-kit/lib/keyScene.cjs`. |
 | `checks/check-kit.cjs` | Draws everything again and holds it against what is committed, and against the look rules. |
@@ -136,6 +139,38 @@ vehicle rows are references.
   facing north, 2.3 m clear of the turning circle; the booth moved 0.6 m to stand beside the truck,
   and the forklift, the pallets and the totes moved off the dock.
 - **The booth** has no word board: its words were not among the five the owner ruled on.
+
+## Group C: the shore by the wreck
+
+What the beached stern trawler has shed on the sand round it (`rptShore.js`), in
+`Assets/_Project/Art/Sprites/RicePoint/Shore/`. The wreck itself is not drawn here: its rust and
+damaged paint belong to the wreck lane (the owner's ruling of 12-05). The rope scrap, the net float,
+the driftwood, the rocks and the gull in the same scene are other kits' pieces and are referenced.
+
+| sprite | rows | size m (e x n x high) | sprite px | pivot px | walk, layer | sort | night |
+|---|---|---|---|---|---|---|---|
+| RptShore_rustedPlate_1 | prop.rpt_wreck_plate_1 (`variant 1`) | 1.6 x 1 x 0.1 | 54 x 23 | 27, 12 | none (stepped over), ground | south edge -0.5 m | none |
+| RptShore_rustedPlate_2 | prop.rpt_wreck_plate_2 (`variant 2`) | 1.6 x 1 x 0.1 | 54 x 25 | 27, 14 | none, ground | south edge -0.5 m | none |
+| RptShore_wireCable | prop.rpt_wreck_cable | 2.7 x 1.2 x 0.1 | 89 x 28 | 44, 16 | none, ground | south edge -0.55 m | none |
+| RptShore_lifebuoy | prop.rpt_wreck_lifebuoy | 0.75 x 0.75 x 0.12 | 26 x 20 | 13, 11 | none, ground | south edge -0.37 m | none |
+
+- **Lying on the sand.** All four lie flat, so a walker steps over them (`walk: none`, no collider)
+  and they draw on the ground layer, under figures. The kit names this in each piece's `KINDS`
+  (`walk`, `layer`); the bake reads it there when its own tables say nothing.
+- **The plates** are sheets of hull plate torn off the wreck, outer face up. The bottom paint stays in
+  big dull red patches; rust has taken the rest, in broad blotches, a channel across the plate and a
+  band along the torn edges. The torn edges are jagged in steps of two pixels or more; the straight
+  edges are the weld seams the plate parted at. Variant 1 is bowed across its width (the turn of the
+  bilge); variant 2 is bent near its north edge, which lifts. The second plate's row turned it
+  (dir 2); it now faces south like everything else and is a second shape instead.
+- **The warp** is a turn and a quarter of trawl warp gone to rust, diving under the sand and coming
+  up again; both ends are under. It is drawn 0.08 m thick (about two and a half pixels), thicker than
+  a real warp, so it keeps its tone at 1x instead of breaking into dots. What runs below the sand is
+  cut off at the sand, so it reads as going in.
+- **The lifebuoy** is faded orange with four bands of worn grey tape on its diagonals. The rope is
+  gone and the name has worn off, so it carries no letters. Its round section is drawn as three flat
+  steps: the crown all round, the outer side on the near half and the inner side of the hole on the
+  far half.
 
 ## Look rules the bake holds
 

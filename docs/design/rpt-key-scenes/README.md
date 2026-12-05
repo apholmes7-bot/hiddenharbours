@@ -158,7 +158,9 @@ NMC shore kit does it.
 | B | truckDock | `structure.rpt_truck_dock` | 6 x 5 x 1.2 | loading platform at truck-bed height, square; the truck backs to its north edge |
 | B | timeClockShed | `structure.rpt_time_clock` | 1.8 x 1.5 x 2.6 | the crew's punch clock; door and window on its south front |
 | ref | dually, forklift | 2 | - | reused, not drawn (12-05): the dually is the runtime vehicle; no landing-sized forklift exists yet |
-| C | rustedPlate, wireCable, lifebuoy | 4 | see rows | off the wreck |
+| C | rustedPlate | `prop.rpt_wreck_plate_1`, `prop.rpt_wreck_plate_2` | 1.6 x 1 x 0.1 | torn hull plate, outer face up: dull red bottom paint in patches, rust over the rest; two shapes (`variant 1`, `variant 2`) |
+| C | wireCable | `prop.rpt_wreck_cable` | 2.7 x 1.2 x 0.1 | a loop of rusted trawl warp diving in and out of the sand |
+| C | lifebuoy | `prop.rpt_wreck_lifebuoy` | 0.75 x 0.75 x 0.12 | faded orange, four bands of worn tape, no rope, no letters |
 | D | strandHouse, coveHouse, brookHouse, marshCottage, wharfHouse | 5 | see rows | each a residence with a kitchen and a bathroom |
 | E | pointHouse | `structure.rpt_point_house` | 10 x 8 x 7.5 | a residence with a kitchen and a bathroom |
 
@@ -200,8 +202,10 @@ and four run rows were added: `crib.rpt_face`, `crib.rpt_end`, `crib.rpt_approac
 `fender.rpt_face`. For group B the landing was re-laid square on the yard: the truck dock is 6 x 5 m
 (6 x 7 did not fit square beside the turning circle and the office) and moved 2.7 m; the dually backs
 to its north edge facing north; the booth moved 0.6 m; the forklift, pallets and totes moved off the
-dock; both vehicle rows became references. The questions below that the rulings do not answer are
-still open.
+dock; both vehicle rows became references. For group C the second plate's row lost its turn (dir 2)
+and became a second shape (`variant 2`), so both plates face south; the warp row's size became the
+loop as drawn (2.7 x 1.2 x 0.1, inside the 3 x 1.5 x 0.2 first planned). The questions below that the
+rulings do not answer are still open.
 
 ## 7. Open questions
 
