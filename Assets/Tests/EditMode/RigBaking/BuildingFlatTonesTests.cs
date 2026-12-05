@@ -346,6 +346,58 @@ namespace HiddenHarbours.Tests.RigBaking
             AssertFlat(flat, dither, w, h, $"{fixture} dir {dir}");
         }
 
+        /// <summary>The coast species (smelt, tomcod, cunner: coastSpeciesRig.js over the pass-2 fish rig): what the coast rig
+        /// paints itself follows the fish rig's flat tones, so the extra fins take the nearer step (no dither, rays two pixels
+        /// wide) and the mottling is whole blocks, never a crumb. A lone pixel only where an eye is drawn (at most six a
+        /// facing), fewer than the <c>{flat:false}</c> arm, and coverage is the old arm's at every pixel.</summary>
+        [TestCase("cunner", "rest", "deck", "1.41")]
+        [TestCase("cunner", "rest", "gill", "1.41")]
+        [TestCase("cunner", "anim", "thrash", "1.41")]
+        [TestCase("tomcod", "rest", "deck", "1.35")]
+        [TestCase("smelt", "anim", "swim", "1.3")]
+        public void CoastSpeciesRig_DrawsFlatByDefault_AndKeepsTheOldPictureAsTheAB(string species, string pose, string state, string scale)
+        {
+            using IRigScriptHost host = Host("fish2");
+            RigCatalog.InstallModule(host, RigCatalog.Get("coastSpecies"));
+            int w = (int)host.EvaluateNumber("FishIso2.W"), h = (int)host.EvaluateNumber("FishIso2.H");
+            Assert.That(host.EvaluateNumber("FishIso2.FLAT_TONES.on?1:0"), Is.EqualTo(1), "flat tones are the default");
+            int flatIso = 0, oldIso = 0, flatChk = 0, oldChk = 0;
+            for (int dir = 0; dir < 8; dir++)
+            {
+                string opts = $"{{species:'{species}',{pose}:'{state}',frame:0,scale:{scale}}}";
+                byte[] flat = host.EvaluateBytes($"FishIso2.render({dir},{opts})");
+                byte[] old = host.EvaluateBytes($"FishIso2.render({dir},Object.assign({opts},{{flat:false}}))");
+                Assert.That(old.Length, Is.EqualTo(flat.Length), "the cell never changes size");
+                int n = Isolated(flat, w, h);
+                Assert.That(n, Is.LessThanOrEqualTo(6), $"{species} {state} dir {dir}: only the eyes may stand alone");
+                flatIso += n; oldIso += Isolated(old, w, h);
+                flatChk += Checkerboards(flat, w, h); oldChk += Checkerboards(old, w, h);
+                for (int i = 3; i < flat.Length; i += 4)
+                    Assert.That(flat[i], Is.EqualTo(old[i]), $"{species} {state} dir {dir}: flat tones never move coverage");
+            }
+            Assert.That(flatIso, Is.LessThanOrEqualTo(oldIso), $"{species} {state}: {flatIso} lone pixels flat against {oldIso} in the old arm");
+            Assert.That(flatChk, Is.LessThanOrEqualTo(oldChk), $"{species} {state}: {flatChk} checker cells flat against {oldChk} in the old arm");
+        }
+
+        /// <summary>The coast species' icon cells (the catch card's picture): fewer lone pixels and checker cells than the
+        /// <c>{flat:false}</c> arm, and the same coverage.</summary>
+        [TestCase("smelt")]
+        [TestCase("tomcod")]
+        [TestCase("cunner")]
+        public void CoastSpeciesIconCells_DrawFlatByDefault_AndKeepTheOldPictureAsTheAB(string species)
+        {
+            using IRigScriptHost host = Host("fish2");
+            RigCatalog.InstallModule(host, RigCatalog.Get("coastSpecies"));
+            int w = (int)host.EvaluateNumber("FishIso2.W"), h = (int)host.EvaluateNumber("FishIso2.H");
+            byte[] flat = host.EvaluateBytes($"CoastSpecies.iconCell('{species}')");
+            byte[] old = host.EvaluateBytes($"CoastSpecies.iconCell('{species}',{{flat:false}})");
+            Assert.That(old, Is.Not.EqualTo(flat), $"{species}: the A/B arm is the old picture");
+            Assert.That(Isolated(flat, w, h), Is.LessThan(Isolated(old, w, h)), $"{species}: fewer lone pixels than the old arm");
+            Assert.That(Checkerboards(flat, w, h), Is.LessThanOrEqualTo(Checkerboards(old, w, h)), $"{species}: no more checker cells than the old arm");
+            for (int i = 3; i < flat.Length; i += 4)
+                Assert.That(flat[i], Is.EqualTo(old[i]), $"{species}: flat tones never move coverage");
+        }
+
         static string YardPatches(string piece, int dir, string opts) =>
             SmallPatches(dir, opts, "YardIso").Replace("YardIso.frame(" + dir + ",", "YardIso.frame('" + piece + "'," + dir + ",");
 

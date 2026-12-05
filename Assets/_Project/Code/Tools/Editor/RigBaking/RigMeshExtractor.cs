@@ -1376,8 +1376,8 @@ namespace HiddenHarbours.Tools.RigBaking
                 //     -0.10, plus HELD_ROLL for the crab), the faces and plots moved so the grip the
                 //     builder returns is the origin (the bucket's pattern);
                 //   · green_crab — the crab, its ramps passed through the coast kit's OWN crabMap
-                //     (coastSpeciesRig.js:262-264, widened in by RigMeshSymbols.AddOnWidenings), the same
-                //     exact-then-nearest rule its recolour() applies to the crab's pixels (:266-272). The
+                //     (coastSpeciesRig.js:278-280, widened in by RigMeshSymbols.AddOnWidenings), the same
+                //     exact-then-nearest rule its recolour() applies to the crab's pixels (:282-288). The
                 //     kit's yellow mottle and five teeth are pixel passes a mesh cannot carry;
                 //   · mussel, clam, scallop, oyster, periwinkle (Shellfish2.KINDS) and the coast kit's
                 //     SHELLS (quahog, surfclam) — THE HANDFUL the game hands over: one catch item is a
@@ -1576,7 +1576,7 @@ namespace HiddenHarbours.Tools.RigBaking
         /// reconstruction in ANOTHER rig that reads them off the kit's global at bake time.
         ///
         /// <para>Today: the coast species kit's <c>crabMap</c>, the hex-for-hex map it repaints the
-        /// rock crab's pixels green with (coastSpeciesRig.js:262-264). The crustacean rig's held
+        /// rock crab's pixels green with (coastSpeciesRig.js:278-280). The crustacean rig's held
         /// reconstruction applies the SAME map to the rock crab's material ramps, so the green crab
         /// mesh is the kit's own recolour, read rather than retyped. Plain widenings (the kit's own
         /// names), so they retire the day the kit exports them.</para>
