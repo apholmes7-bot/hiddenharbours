@@ -1,0 +1,447 @@
+{
+ "schema": "hidden-harbours/nmc-set-piece@1",
+ "generatedBy": "nmc-trades-kit via NmcFishPlant 1.0.0",
+ "key": "dealerPoleSign",
+ "id": "prop.nmc_dealer_pole_sign",
+ "name": "The dealer’s pole sign",
+ "defType": "SetPieceDef",
+ "scene": null,
+ "units": "metres, the piece’s own frame: +x right, +y the show face, +z up from its ground point (the pivot)",
+ "bounds": {
+  "x": [
+   -2.32,
+   2.32
+  ],
+  "y": [
+   -0.331,
+   0.331
+  ],
+  "z": [
+   0,
+   6.25
+  ]
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -1.75,
+     -0.2
+    ],
+    [
+     -1.45,
+     -0.2
+    ],
+    [
+     -1.45,
+     0.2
+    ],
+    [
+     -1.75,
+     0.2
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     1.45,
+     -0.2
+    ],
+    [
+     1.75,
+     -0.2
+    ],
+    [
+     1.75,
+     0.2
+    ],
+    [
+     1.45,
+     0.2
+    ]
+   ]
+  }
+ ],
+ "facings": [
+  {
+   "dir": 0,
+   "showFaces": "N",
+   "bearingDeg": 0,
+   "cameraSees": "its back"
+  },
+  {
+   "dir": 1,
+   "showFaces": "NW",
+   "bearingDeg": 315,
+   "cameraSees": "its back"
+  },
+  {
+   "dir": 2,
+   "showFaces": "W",
+   "bearingDeg": 270,
+   "cameraSees": "the show face, edge-on or at a diagonal"
+  },
+  {
+   "dir": 3,
+   "showFaces": "SW",
+   "bearingDeg": 225,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 4,
+   "showFaces": "S",
+   "bearingDeg": 180,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 5,
+   "showFaces": "SE",
+   "bearingDeg": 135,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 6,
+   "showFaces": "E",
+   "bearingDeg": 90,
+   "cameraSees": "the show face, edge-on or at a diagonal"
+  },
+  {
+   "dir": 7,
+   "showFaces": "NE",
+   "bearingDeg": 45,
+   "cameraSees": "its back"
+  }
+ ],
+ "cells": [
+  {
+   "dir": 0,
+   "w": 156,
+   "h": 168,
+   "pivot": [
+    78,
+    159
+   ]
+  },
+  {
+   "dir": 1,
+   "w": 123,
+   "h": 224,
+   "pivot": [
+    61,
+    191
+   ]
+  },
+  {
+   "dir": 2,
+   "w": 29,
+   "h": 244,
+   "pivot": [
+    14,
+    202
+   ]
+  },
+  {
+   "dir": 3,
+   "w": 123,
+   "h": 224,
+   "pivot": [
+    61,
+    191
+   ]
+  },
+  {
+   "dir": 4,
+   "w": 156,
+   "h": 168,
+   "pivot": [
+    78,
+    159
+   ]
+  },
+  {
+   "dir": 5,
+   "w": 123,
+   "h": 224,
+   "pivot": [
+    61,
+    191
+   ]
+  },
+  {
+   "dir": 6,
+   "w": 29,
+   "h": 244,
+   "pivot": [
+    14,
+    202
+   ]
+  },
+  {
+   "dir": 7,
+   "w": 123,
+   "h": 224,
+   "pivot": [
+    61,
+    191
+   ]
+  }
+ ],
+ "anchors": {
+  "base": [
+   0,
+   0,
+   0
+  ],
+  "top": [
+   0,
+   0,
+   6.2
+  ],
+  "lights": [],
+  "words": [
+   {
+    "id": "words.nmc_vehicle_dealer_pole",
+    "text": "",
+    "corners": [
+     [
+      2.05,
+      0.33099999999999996,
+      5.87
+     ],
+     [
+      -2.05,
+      0.33099999999999996,
+      5.87
+     ],
+     [
+      -2.05,
+      0.33099999999999996,
+      4.78
+     ],
+     [
+      2.05,
+      0.33099999999999996,
+      4.78
+     ]
+    ],
+    "note": "the pole sign’s road face (backlit)",
+    "cornersPx": [
+     [
+      12.4,
+      21.9
+     ],
+     [
+      143.6,
+      21.9
+     ],
+     [
+      143.6,
+      48.6
+     ],
+     [
+      12.4,
+      48.6
+     ]
+    ]
+   },
+   {
+    "id": "words.nmc_vehicle_dealer_pole_back",
+    "text": "",
+    "corners": [
+     [
+      -2.05,
+      -0.33099999999999996,
+      4.78
+     ],
+     [
+      2.05,
+      -0.33099999999999996,
+      4.78
+     ],
+     [
+      2.05,
+      -0.33099999999999996,
+      5.87
+     ],
+     [
+      -2.05,
+      -0.33099999999999996,
+      5.87
+     ]
+    ],
+    "note": "the pole sign’s other face (backlit)",
+    "cornersPx": [
+     [
+      143.6,
+      35
+     ],
+     [
+      12.4,
+      35
+     ],
+     [
+      12.4,
+      8.3
+     ],
+     [
+      143.6,
+      8.3
+     ]
+    ]
+   },
+   {
+    "id": "words.nmc_vehicle_dealer_reader",
+    "text": "",
+    "corners": [
+     [
+      1.8,
+      0.216,
+      4.1
+     ],
+     [
+      -1.8,
+      0.216,
+      4.1
+     ],
+     [
+      -1.8,
+      0.216,
+      3.55
+     ],
+     [
+      1.8,
+      0.216,
+      3.55
+     ]
+    ],
+    "note": "the reader board: changeable letters, the game’s to set (backlit)",
+    "cornersPx": [
+     [
+      20.4,
+      62.9
+     ],
+     [
+      135.6,
+      62.9
+     ],
+     [
+      135.6,
+      76.4
+     ],
+     [
+      20.4,
+      76.4
+     ]
+    ]
+   },
+   {
+    "id": "words.nmc_vehicle_dealer_reader_back",
+    "text": "",
+    "corners": [
+     [
+      -1.8,
+      -0.216,
+      3.55
+     ],
+     [
+      1.8,
+      -0.216,
+      3.55
+     ],
+     [
+      1.8,
+      -0.216,
+      4.1
+     ],
+     [
+      -1.8,
+      -0.216,
+      4.1
+     ]
+    ],
+    "note": "the reader board, other face (backlit)",
+    "cornersPx": [
+     [
+      135.6,
+      67.5
+     ],
+     [
+      20.4,
+      67.5
+     ],
+     [
+      20.4,
+      54.1
+     ],
+     [
+      135.6,
+      54.1
+     ]
+    ]
+   }
+  ],
+  "litSigns": [
+   {
+    "id": "sign.nmc_dealer_pole",
+    "type": "backlit box",
+    "faces": [
+     "words.nmc_vehicle_dealer_pole",
+     "words.nmc_vehicle_dealer_pole_back"
+    ],
+    "glowColours": [
+     "#fffbea"
+    ],
+    "castLight": {
+     "colour": "#e2f4e0",
+     "radiusMetres": 6,
+     "strength": 0.6
+    },
+    "on": "night",
+    "note": "blank until the business is named; the game letters the faces dark over the glow"
+   },
+   {
+    "id": "sign.nmc_dealer_reader",
+    "type": "backlit reader board",
+    "faces": [
+     "words.nmc_vehicle_dealer_reader",
+     "words.nmc_vehicle_dealer_reader_back"
+    ],
+    "glowColours": [
+     "#fffbea"
+    ],
+    "castLight": {
+     "colour": "#e2f4e0",
+     "radiusMetres": 4,
+     "strength": 0.4
+    },
+    "on": "night",
+    "note": "changeable black letters, the game’s to set"
+   }
+  ],
+  "px": {
+   "base": [
+    78,
+    159
+   ],
+   "top": [
+    78,
+    7
+   ]
+  }
+ },
+ "options": {},
+ "light": null,
+ "notes": "At the road-facing entrance, its road face (+y) toward the approach. A backlit box sign and reader board: by day white plastic faces, at night the glow sheet (same cells and pivots) over them, with the cast light in anchors.litSigns. No lamps of its own.",
+ "bake": {
+  "facings": "all"
+ },
+ "era": "contemporary"
+}

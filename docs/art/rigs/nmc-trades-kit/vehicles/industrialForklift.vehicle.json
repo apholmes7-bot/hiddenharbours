@@ -1,0 +1,49 @@
+{
+ "schema": "hidden-harbours/vehicle-reference@1",
+ "id": "vehicle.nmc_industrial_forklift",
+ "kit": "nmc-trades-kit/nmcIndustrialYard.js",
+ "source": "industrialForklift",
+ "variant": null,
+ "note": "front = the drive wheels under the mast; rear = the steer wheels",
+ "lengthM": 3.62,
+ "widthM": 1.26,
+ "heightM": 2.32,
+ "bodyStyle": "counterbalance forklift, LPG, solid tyres, overhead guard, 1.5 t class",
+ "era": "contemporary (1990s)",
+ "lengthWithoutForksM": 2.55,
+ "wheelbaseM": 1.58,
+ "wheelDiameterM": {
+  "front": 0.66,
+  "rear": 0.54
+ },
+ "paints": [
+  {
+   "name": "industrial yellow",
+   "body": "#ad8925",
+   "trim": "#31363a"
+  }
+ ],
+ "parked": {
+  "at": [
+   -14,
+   6
+  ],
+  "facing": "east (forks toward the shed door; rig dir 2)"
+ },
+ "picture": "docs/art/proofs/nmc-trades/vehicles/industrialForklift.png",
+ "views": [
+  {
+   "view": "side",
+   "rigDir": 2
+  },
+  {
+   "view": "front",
+   "rigDir": 4
+  },
+  {
+   "view": "three-quarter",
+   "rigDir": 3
+  }
+ ],
+ "parkedFrame": "metres from the 48 x 36 m yard envelope’s centre, +y toward the road (south)"
+}

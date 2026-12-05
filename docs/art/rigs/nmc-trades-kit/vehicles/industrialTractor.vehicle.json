@@ -1,0 +1,55 @@
+{
+ "schema": "hidden-harbours/vehicle-reference@1",
+ "id": "vehicle.nmc_industrial_tractor",
+ "kit": "nmc-trades-kit/nmcIndustrialYard.js",
+ "source": "industrialTractor",
+ "variant": null,
+ "note": "reference only: the game’s vehicle is a mesh from the vehicle rigs (the 12-05 vehicle ruling); these are the sizes and looks to build it to",
+ "lengthM": 3.18,
+ "widthM": 1.72,
+ "heightM": 2.34,
+ "bodyStyle": "compact utility tractor, open seat, two-post roll bar, rear fenders, drawbar",
+ "era": "mid (1970s to 1980s)",
+ "wheelbaseM": 1.8,
+ "wheelDiameterM": {
+  "front": 0.76,
+  "rear": 1.28
+ },
+ "paints": [
+  {
+   "name": "red",
+   "body": "#894130",
+   "trim": "#31363a",
+   "rims": "#adb0a7"
+  },
+  {
+   "name": "green",
+   "body": "#2f6043",
+   "trim": "#31363a",
+   "rims": "#c9a334"
+  }
+ ],
+ "parked": {
+  "at": [
+   -4,
+   9
+  ],
+  "facing": "south (nose toward the road; rig dir 4)"
+ },
+ "picture": "docs/art/proofs/nmc-trades/vehicles/industrialTractor.png",
+ "views": [
+  {
+   "view": "side",
+   "rigDir": 2
+  },
+  {
+   "view": "front",
+   "rigDir": 4
+  },
+  {
+   "view": "three-quarter",
+   "rigDir": 3
+  }
+ ],
+ "parkedFrame": "metres from the 48 x 36 m yard envelope’s centre, +y toward the road (south)"
+}
