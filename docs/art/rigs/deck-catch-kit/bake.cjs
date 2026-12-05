@@ -5,12 +5,13 @@
    Node 18+, built-ins only. Writes:
      Assets/_Project/Art/Sprites/DeckGear/DeckCatch/<Name>.png (+ .meta)   lobsters, crabs, crates; pivot = the ground point
      Assets/_Project/Art/Sprites/DeckGear/Buoys/Marks/BuoyMark_<Scheme>.png (+ .meta)
+     Assets/_Project/Art/Sprites/DeckGear/LobsterPot/LobsterPot_<Empty|Catch>_<face>.png (+ .meta)
      Assets/_Project/Art/Sprites/DeckGear/DeckCatch/deckCatchKit.contract.json (+ .meta)   every picture's size, pivot, metres
-     Assets/_Project/Data/SetPieces/SetPiece_lobsterCrate.asset, SetPiece_lobsterCrateStack.asset (+ .meta)
+     Assets/_Project/Data/SetPieces/SetPiece_lobsterCrate.asset, SetPiece_lobsterCrateStack.asset, SetPiece_lobsterPot.asset (+ .meta)
      Assets/Tests/EditMode/Fixtures/DefIdentityAdditions/<guid>.json (+ .meta)   one per new set-piece row
      docs/art/rigs/deck-catch-kit/gameplay/<piece>.gameplay.json, sources.json
    A meta that exists keeps its GUID and sprite ids; a new one takes ids derived from its path, so a bake from nothing is
-   deterministic too. Pictures in the two sprite folders that the plan no longer names are removed. */
+   deterministic too. Files in the kit's own sprite folders that the plan no longer names are removed. */
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const P = require('./lib/plan.cjs'), PNG = require('./lib/png.cjs'), M = require('./lib/meta.cjs');
 const ROOT = P.ROOT, abs = (rel) => path.join(ROOT, rel);
@@ -22,7 +23,7 @@ const shaText = (f) => crypto.createHash('sha256').update(P.lf(f)).digest('hex')
 const SETPIECE_SCRIPT = '01b51978faec4dbb8e54e23107a97ef5';   // SetPieceDef.cs.meta
 
 function folderMetas() {
-  for (const dir of [P.CATCH_DIR, P.MARKS_DIR]) { const f = abs(dir) + '.meta'; M.seedFor(dir); write(dir + '.meta', M.folderMeta(M.readOr(f))); }
+  for (const dir of P.DIRS) { const f = abs(dir) + '.meta'; M.seedFor(dir); write(dir + '.meta', M.folderMeta(M.readOr(f))); }
 }
 
 function bakePictures(plan) {
@@ -60,7 +61,9 @@ function sidecar(piece, baked, ctx) {
   if (piece.bodyMetres) side.bodyMetres = piece.bodyMetres;
   if (piece.kind === 'deck') side.footprint = 'none: deck catch does not block';
   if (piece.kind === 'setpiece') {
-    side.id = piece.id; side.dims = piece.dims; side.states = piece.states;
+    side.id = piece.id; side.dims = piece.dims; side.top = piece.top; side.states = piece.states;
+    if (piece.replaces) side.replaces = piece.replaces;
+    side.view = 'straight-on facings (rig dir 0, 2, 4, 6): the 40 degree view; diagonal facings: depth stepped 2:1 (0.5 px per px) for even steps, heights at cos 40';
     side.footprint = 'polygon, metres from the pivot, per rig dir (blocks walk)'; side.footprints = [0, 1, 2, 3, 4, 5, 6, 7].map((d) => ({ dir: d, showFaces: P.FACE[d], points: footprint(piece.dims, d) }));
   }
   if (piece.kind === 'buoy') {
@@ -91,8 +94,8 @@ function collidersYaml(piece, ind) {
   return [ind + '- Type: polygon', ind + '  Blocks: walk', ind + '  Points:', ...pts.map((p) => ind + '  - ' + v2(p))];
 }
 function setPieceAsset(piece, baked, ctx, sidecarObj) {
-  const D = piece.dims, top = piece.key === 'lobster_crate_stack' ? D.stackHeight : D.height;
-  const bounds = [[r4(-D.length / 2 - 0.025), r4(-D.width / 2), 0], [r4(D.length / 2 + 0.025), r4(D.width / 2), r4(top)]];   // the rope handles stand 2.5 cm proud of the end boards
+  const D = piece.dims, top = piece.top;
+  const bounds = [[r4(-D.length / 2), r4(-D.width / 2), 0], [r4(D.length / 2), r4(D.width / 2), r4(top)]];
   const main = piece.states[0], cell = [0, 0];
   for (const p of piece.pictures) { const im = baked.get(p.name).im; cell[0] = Math.max(cell[0], im.w); cell[1] = Math.max(cell[1], im.h); }
   // the row carries the gameplay facts only (the full per-picture table is in the sidecar and the contract)
@@ -130,7 +133,7 @@ function build() {
     write('docs/art/rigs/deck-catch-kit/gameplay/' + piece.key + '.gameplay.json', JSON.stringify(sides[piece.key], null, 2) + '\n');
   }
   const contract = { schema: 'hidden-harbours/deck-catch-kit-contract@1', generatedBy: 'docs/art/rigs/deck-catch-kit/bake.cjs', ppu: P.PPM, scale: 1, elevationDeg: 40,
-    alpha: 'binary', keyline: false, pivot: 'each picture’s pivot is its ground point (deck catch: the middle of its footprint; held: the grip; crate: the ground under its middle; buoy: under the keel)',
+    alpha: 'binary', keyline: false, pivot: 'each picture’s pivot is its ground point (deck catch: the middle of its footprint; held: the grip; crate and pot: the ground under the middle; buoy: under the keel)',
     files: 'relative to Assets/_Project/Art/Sprites/', pieces: plan.pieces.map((p) => sides[p.key]) };
   const cRel = P.CATCH_DIR + '/deckCatchKit.contract.json';
   write(cRel, JSON.stringify(contract, null, 2) + '\n'); M.seedFor(cRel); write(cRel + '.meta', M.textMeta(M.readOr(abs(cRel) + '.meta')));
@@ -155,8 +158,8 @@ function build() {
 function main() {
   const { out, plan, baked } = build();
   for (const [rel, data] of out) { fs.mkdirSync(path.dirname(abs(rel)), { recursive: true }); fs.writeFileSync(abs(rel), data); }
-  // a picture in the kit's two sprite folders that the plan no longer names is stale: remove it with its meta
-  for (const dir of [P.CATCH_DIR, P.MARKS_DIR]) for (const f of fs.readdirSync(abs(dir))) {
+  // a file in the kit's own sprite folders that the plan no longer names is stale: remove it
+  for (const dir of P.DIRS) for (const f of fs.readdirSync(abs(dir))) {
     if (!out.has(dir + '/' + f)) { fs.unlinkSync(path.join(abs(dir), f)); console.log('REMOVED stale ' + dir + '/' + f); }
   }
   console.log('BAKED ' + baked.size + ' pictures, ' + plan.pieces.length + ' sidecars, 1 contract, ' + plan.pieces.filter((p) => p.kind === 'setpiece').length + ' set-piece rows (' + out.size + ' files)');
