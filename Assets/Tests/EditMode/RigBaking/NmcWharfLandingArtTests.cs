@@ -212,5 +212,27 @@ namespace HiddenHarbours.Tests.RigBaking
             Assert.That(File.Exists(Abs(LandingSheets + "/SetPiece_nmc_" + SharedBench + ".png")), Is.True,
                 "the bench's sheet is baked and waiting");
         }
+
+        [Test]
+        public void TheRestaurantsLitSignShipsAGlowSheetCutLikeItsDaySheet()
+        {
+            var def = AssetDatabase.LoadAssetAtPath<SetPieceDef>(Defs + "/SetPiece_restaurant.asset");
+            Assert.That(def, Is.Not.Null);
+            // The record names the sign, its glow sheet, the building's era and each lamp; nothing of it is painted light.
+            Assert.That(def.GameplayJson, Does.Contain("\"era\":\"mid\""));
+            Assert.That(def.GameplayJson, Does.Contain("\"id\":\"sign.nmc_restaurant_open\",\"glowSprite\":\"SetPiece_restaurant_glow\""));
+            Assert.That(def.GameplayJson, Does.Contain("\"id\":\"lamp.restaurant_porch\""));
+            Assert.That(def.GameplayJson, Does.Contain("\"id\":\"string.restaurant_deck_3\""));
+            var day = AssetDatabase.LoadAllAssetsAtPath(WharfSheets + "/SetPiece_restaurant.png").OfType<Sprite>().OrderBy(s => s.name).ToArray();
+            var glow = AssetDatabase.LoadAllAssetsAtPath(WharfSheets + "/SetPiece_restaurant_glow.png").OfType<Sprite>().OrderBy(s => s.name).ToArray();
+            Assert.That(day.Length, Is.EqualTo(8));
+            Assert.That(glow.Length, Is.EqualTo(day.Length));
+            for (int i = 0; i < day.Length; i++)
+            {
+                Assert.That(glow[i].name, Is.EqualTo(day[i].name.Replace("SetPiece_restaurant_", "SetPiece_restaurant_glow_")));
+                Assert.That(glow[i].rect, Is.EqualTo(day[i].rect), glow[i].name);
+                Assert.That(glow[i].pivot, Is.EqualTo(day[i].pivot), glow[i].name);
+            }
+        }
     }
 }

@@ -252,7 +252,7 @@
         anchors: { role: o.role, counter: HM ? [2.8, yD + 0.8, 0] : null, vendor: HM ? { seller: 'seller.nmc_harbourmaster', at: [2.8, 0.3, 1.5], sells: 'the cod licence (LicenseVendor on this counter; the game\u2019s LicenseDef)' } : null,
           flag: HM && o.flag ? [X0 + 0.22, hy + 0.95, 3.3] : null, dropBox: HM ? [0.05, yB + 0.95, 1.2] : null,
           words: HMW.concat([{ id: HM ? 'words.nmc_harbourmaster' : 'words.wharf_office', text: o.text, corners: [[sx0, yD + 0.034, sz0], [sx1, yD + 0.034, sz0], [sx1, yD + 0.034, sz1], [sx0, yD + 0.034, sz1]], note: 'the office\u2019s sign, lettered by the game' }]),
-          door: [dx, yB + 0.62, 0], interact: [dx + 0.2, yB + 0.9, 0], porchLight: [dx, yD + 0.1, zF + 1.99], hitch: [-5.62, 0, zF - 0.1] } };
+          door: [dx, yB + 0.62, 0], interact: [dx + 0.2, yB + 0.9, 0], porchLight: [dx, yD + 0.1, zF + 1.99], hitch: [-5.62, 0, zF - 0.1], signLampW: [sx0 + 0.3, yD + 0.31, sz1 + 0.13], signLampE: [sx1 - 0.3, yD + 0.31, sz1 + 0.13], era: 'mid', lamps: [{ id: 'lamp.office_porch', anchor: 'porchLight', kind: 'incandescent', colour: '#ffc58a' }, { id: 'lamp.office_sign_w', anchor: 'signLampW', kind: 'incandescent', colour: '#ffc58a' }, { id: 'lamp.office_sign_e', anchor: 'signLampE', kind: 'incandescent', colour: '#ffc58a' }] } };
     },
     notes: 'Stand it with its curb side (the door) to the yard. The hitch is the game\u2019s if it is ever towed: anchors().hitch. The porch light and the windows glow with o.lit while the office is open after dark.',
   };
@@ -369,7 +369,7 @@
       const zd = 0.7 + H * 0.55, yd = t + (b - t) * 0.45 + 0.06;
       box(out, -0.52, 0.52, yd, yd + 0.04, zd - 0.52, zd + 0.52, 'trim', 'daymark.border'); panelY(out, yd + 0.042, 1, -0.44, 0.44, zd - 0.44, zd + 0.44, day, 0.2, 'daymark');
       for (let z = 0.95; z < zt - 0.1; z += 0.3) stick(out, [-0.16, -b * 0.8 + (z / zt) * 0.3, z], [0.16, -b * 0.8 + (z / zt) * 0.3, z], 0.025, 'galv', 'ladder');
-      return { faces: out, mats: mats(['conc', 'galv', 'iron', 'trim', day, lamp]), anchors: { lamp: [0, 0, zt + 0.34], colour: red ? 'red' : 'green', note: 'flashes are the game\u2019s: the lens emits with o.lit' } };
+      return { faces: out, mats: mats(['conc', 'galv', 'iron', 'trim', day, lamp]), anchors: { lamp: [0, 0, zt + 0.34], colour: red ? 'red' : 'green', lamps: [{ id: red ? 'lamp.harbour_light_red' : 'lamp.harbour_light_green', anchor: 'lamp', kind: 'navigation', colour: red ? '#ff3b30' : '#2fe07a' }], note: 'flashes are the game\u2019s: the lens emits with o.lit' } };
     },
     notes: 'Stand on the head block of a breakwater arm, the daymark to the approach. Red on the east (starboard entering), green on the west.',
   };
@@ -410,7 +410,7 @@
     id: 'structure.nmc_restaurant', name: 'The restaurant', defType: 'SetPieceDef', scene: 'keyscene.nmc_wharf',
     layer: 'raised', walk: 'solid', mount: 'ground',
     footprints: [[[-8, -4.5], [8, -4.5], [8, 4.5], [-8, 4.5]], [[-8, 4.5], [11.6, 4.5], [11.6, 14.0], [-8, 14.0]], [[8, -3.2], [11.6, -3.2], [11.6, 4.5], [8, 4.5]]],
-    defaults: { text: 'RESTAURANT', paint: 'butter', lights: true, deck: true, patio: 5.4 },
+    defaults: { text: 'THE SANDBAR', paint: 'butter', lights: true, deck: true, patio: 5.4 },
     build(o) {
       const out = [], X0 = -8, X1 = 8, Y0 = -4.5, Y1 = 4.5, ZW = 3.4, wall = o.paint === 'red' ? 'red' : 'butter';
       box(out, X0 - 0.05, X1 + 0.05, Y0 - 0.05, Y1 + 0.05, -0.3, 0.02, 'conc', 'foundation', { noTop: true });
@@ -432,7 +432,7 @@
       box(out, -3.6, -2.0, yS - 0.55, yS - 0.2, 0.42, 0.47, 'wood', 'bench'); for (const x of [-3.45, -2.15]) box(out, x - 0.04, x + 0.04, yS - 0.52, yS - 0.23, 0, 0.42, 'iron', 'bench.leg');
       // the name board stands on the eave over the door, lit by two gooseneck lamps
       const nx0 = -3.6, nx1 = 3.6, ny = Y0 - 0.45 - 0.05, nz0 = G.ez + 0.02, nz1 = G.ez + 0.72;
-      box(out, nx0 - 0.05, nx1 + 0.05, ny - 0.06, ny, nz0 - 0.05, nz1 + 0.05, 'trim', 'name.board');
+      box(out, nx0 - 0.05, nx1 + 0.05, ny - 0.06, ny, nz0 - 0.05, nz1 + 0.05, 'trim', 'name.board'); const NEON = ['1111 1111 1111 1001', '1001 1001 1000 1101', '1001 1001 1110 1101', '1001 1111 1000 1011', '1001 1000 1000 1011', '1111 1000 1111 1001'], npx = 1 / PPU, npz = npx / CE, neX = 1.12, neZ = 1.95; box(out, neX - 2 * npx, neX + 21 * npx, Y0 - 0.04, Y0, neZ - 8 * npz, neZ + 2 * npz, 'navy', 'sign.neon_back'); NEON.forEach((row, r) => { for (let c = 0; c < row.length; c++) if (row[c] === '1') panelY(out, Y0 - 0.045, -1, neX + c * npx, neX + (c + 1) * npx, neZ - (r + 1) * npz, neZ - r * npz, 'flagR', 0.3, 'sign.neon', null, 'neon'); });   // one modest neon word, one art pixel per letter pixel
       F(out, [[nx0, ny - 0.064, nz0], [nx1, ny - 0.064, nz0], [nx1, ny - 0.064, nz1], [nx0, ny - 0.064, nz1]], 'board', -0.05, 'words.nmc_restaurant');
       for (const x of [nx0 + 1.0, nx1 - 1.0]) { stick(out, [x, ny, nz1 + 0.05], [x, ny - 0.45, nz1 + 0.3], 0.03, 'iron', 'name.lamp'); box(out, x - 0.1, x + 0.1, ny - 0.55, ny - 0.4, nz1 + 0.18, nz1 + 0.3, 'iron', 'name.lamp'); box(out, x - 0.08, x + 0.08, ny - 0.53, ny - 0.42, nz1 + 0.15, nz1 + 0.18, 'lampW', 'name.lens', { em: 'lamp' }); }
       // the roof: the kitchen hood on the yard slope, the stovepipe
@@ -468,10 +468,10 @@
           for (let s = 0; s < 8; s++) { const a0 = (s / 8) * 2 * Math.PI, a1 = ((s + 1) / 8) * 2 * Math.PI; F(out, [[tx + R * Math.cos(a0), ty + R * Math.sin(a0), zr], [tx + R * Math.cos(a1), ty + R * Math.sin(a1), zr], [tx, ty, za]], s % 2 ? m : 'trim', 0.1 + 0.06 * Math.cos(a0 + 2.4), 'patio.umbrella'); } }
         if (o.lights) { const poles = [[X0 + 0.1, YR - 0.1], [11.5, YR - 0.1], [11.5, -3.1]]; for (const [x, y] of poles) stick(out, [x, y, DZ + 1.0], [x, y, DZ + 3.1], 0.05, 'ptwood', 'lights.pole');
           const span = (A, B, n) => { for (let k = 0; k <= n; k++) { const t = k / n, sag = 0.35 * Math.sin(Math.PI * t), x = A[0] + (B[0] - A[0]) * t, y = A[1] + (B[1] - A[1]) * t, z = DZ + 3.05 - sag;
-            box(out, x - 0.045, x + 0.045, y - 0.045, y + 0.045, z - 0.1, z - 0.02, 'amber', 'lights.bulb', { em: 'lamp' }); if (k) { const t2 = (k - 1) / n; stick(out, [A[0] + (B[0] - A[0]) * t2, A[1] + (B[1] - A[1]) * t2, DZ + 3.05 - 0.35 * Math.sin(Math.PI * t2)], [x, y, z], 0.012, 'iron', 'lights.wire'); } } };
+            if (k) {   /* the bulbs are the game's: anchors().strings */ const t2 = (k - 1) / n; stick(out, [A[0] + (B[0] - A[0]) * t2, A[1] + (B[1] - A[1]) * t2, DZ + 3.05 - 0.35 * Math.sin(Math.PI * t2)], [x, y, z], 0.012, 'iron', 'lights.wire'); } } };
           span(poles[0], poles[1], 26); span(poles[1], poles[2], 14); span([X1 - 0.1, -3.1, 0], poles[2], 5); } }
-      return { faces: out, mats: mats(['butter', 'red', 'roofAsph', 'trim', 'glass', 'green', 'canvasG', 'wood', 'ptwood', 'galv', 'iron', 'conc', 'chalk', 'board', 'propane', 'navy', 'amber', 'lampW']),
-        anchors: { door: [-0.45, Y0 - 1.6, 0], takeout: [3.45, Y0 - 0.9, 0], deckDoor: [7.2, Y1 + 0.6, 0.55], deckSteps: [9.3, -4.4, 0], deckZ: 0.55, patio: o.deck ? { box: [X0, 11.6, 8.6, 8.6 + (+o.patio || 0)], z: 0.55, tables: 8, seats: 32, umbrellas: 8, note: 'the rear patio over the water: the deck extended north' } : null,
+      return { faces: out, mats: mats(['butter', 'red', 'roofAsph', 'trim', 'glass', 'green', 'canvasG', 'wood', 'ptwood', 'galv', 'iron', 'conc', 'chalk', 'board', 'propane', 'navy', 'amber', 'lampW', 'flagR']),
+        anchors: { era: 'mid', porchLamp: [-0.45, Y0 - 0.13, 2.25], nameLampW: [nx0 + 1.0, ny - 0.475, nz1 + 0.15], nameLampE: [nx1 - 1.0, ny - 0.475, nz1 + 0.15], neonOpen: [neX + 9.5 * npx, Y0 - 0.045, neZ - 3 * npz], lamps: [{ id: 'lamp.restaurant_porch', anchor: 'porchLamp', kind: 'incandescent', colour: '#ffc58a' }, { id: 'lamp.restaurant_name_w', anchor: 'nameLampW', kind: 'incandescent', colour: '#ffc58a' }, { id: 'lamp.restaurant_name_e', anchor: 'nameLampE', kind: 'incandescent', colour: '#ffc58a' }], signs: [{ id: 'sign.nmc_restaurant_open', glowSprite: 'SetPiece_restaurant_glow', anchor: 'neonOpen', colours: ['#ff4a3a'], castColour: '#ff6a4a', radiusM: 2.5, strength: 0.6, on: 'hours' }], strings: o.deck && o.lights ? [[[X0 + 0.1, 8.5 + (+o.patio || 0)], [11.5, 8.5 + (+o.patio || 0)], 27], [[11.5, 8.5 + (+o.patio || 0)], [11.5, -3.1], 15], [[X1 - 0.1, -3.1], [11.5, -3.1], 6]].map((q, i) => ({ id: 'string.restaurant_deck_' + (i + 1), from: [q[0][0], q[0][1], 3.6], to: [q[1][0], q[1][1], 3.6], sagM: 0.35, bulbs: q[2], colours: ['#ffd9a0'] })) : [], door: [-0.45, Y0 - 1.6, 0], takeout: [3.45, Y0 - 0.9, 0], deckDoor: [7.2, Y1 + 0.6, 0.55], deckSteps: [9.3, -4.4, 0], deckZ: 0.55, patio: o.deck ? { box: [X0, 11.6, 8.6, 8.6 + (+o.patio || 0)], z: 0.55, tables: 8, seats: 32, umbrellas: 8, note: 'the rear patio over the water: the deck extended north' } : null,
           words: [{ id: 'words.nmc_restaurant', text: o.text, corners: [[nx0, ny - 0.064, nz0], [nx1, ny - 0.064, nz0], [nx1, ny - 0.064, nz1], [nx0, ny - 0.064, nz1]], note: 'the name board over the door; the owner names the place' },
             { id: 'words.nmc_restaurant_menu', text: 'CHOWDER \u00b7 FISH & CHIPS \u00b7 LOBSTER ROLLS', corners: [[mx0, yS - 0.044, mz0], [mx1, yS - 0.044, mz0], [mx1, yS - 0.044, mz1], [mx0, yS - 0.044, mz1]], note: 'the takeout\u2019s chalk menu; the game may bind it to the day\u2019s catch' }] } };
     },
@@ -511,7 +511,7 @@
       cylX(out, X1 + 0.02, X1 + 0.2, -0.8, 1.1, 0.3, 10, 'iron', 'hose.reel'); cylX(out, X1 + 0.06, X1 + 0.16, -0.8, 1.1, 0.26, 10, 'hose', 'hose');
       for (let k = 0; k < 2; k++) box(out, 2.35, 3.05, 1.55 - 0.02, 2.05, k * 0.36, k * 0.36 + 0.34, 'tote', 'totes');
       return { faces: out, mats: mats(['shake', 'trim', 'galv', 'glass', 'chrome', 'canvasB', 'wood', 'board', 'navy', 'iron', 'lampW', 'chalk', 'siding', 'hose', 'tote', 'conc']),
-        anchors: { counter: [-1.1, Y1 + 0.85, 0], door: [1.55, Y1 + 0.7, 0], iceChest: [-3.9, -0.3, 0.96],
+        anchors: { signLampW: [sx0 + 0.6, yN + 0.42, sz1 + 0.14], signLampE: [sx1 - 0.6, yN + 0.42, sz1 + 0.14], era: 'rustic', lamps: [{ id: 'lamp.fish_market_sign_w', anchor: 'signLampW', kind: 'incandescent', colour: '#ffc58a' }, { id: 'lamp.fish_market_sign_e', anchor: 'signLampE', kind: 'incandescent', colour: '#ffc58a' }], counter: [-1.1, Y1 + 0.85, 0], door: [1.55, Y1 + 0.7, 0], iceChest: [-3.9, -0.3, 0.96],
           words: [{ id: 'words.nmc_fish_market', text: o.text, corners: [[sx0, yN + 0.044, sz0], [sx1, yN + 0.044, sz0], [sx1, yN + 0.044, sz1], [sx0, yN + 0.044, sz1]], note: 'the name board on the eave over the awning, under two gooseneck lamps' }].concat(W) } };
     },
     notes: 'Stand it with local +Y to the yard (dir 4), beside the harbourmaster\u2019s office. The window, the door lamp and the two sign lamps glow with o.lit while it is open.',
@@ -908,7 +908,7 @@
       for (const x of [-hw, hw]) box(out, x - 0.08, x + 0.08, -0.08, 0.08, 0, z1 + 0.35, 'ptwood', 'post');
       box(out, -hw, hw, 0.02, 0.1, z0, z1, 'navy', 'board'); const P1 = [[-0.08, 0.104, z0 + 0.08], [-hw + 0.1, 0.104, z0 + 0.08], [-hw + 0.1, 0.104, z1 - 0.08], [-0.08, 0.104, z1 - 0.08]], P2 = [[hw - 0.1, 0.104, z0 + 0.08], [0.08, 0.104, z0 + 0.08], [0.08, 0.104, z1 - 0.08], [hw - 0.1, 0.104, z1 - 0.08]];
       F(out, P1, 'board', 0.2, 'words.nmc_crossing_notice'); F(out, P2, 'chalk', 0.2, 'words.nmc_crossing_tides');
-      F(out, [[hw + 0.25, 0.45, z1 + 0.2], [-hw - 0.25, 0.45, z1 + 0.2], [-hw - 0.25, -0.1, z1 + 0.5], [hw + 0.25, -0.1, z1 + 0.5]], 'roofAsph', 0.1, 'roof');
+      F(out, [[hw + 0.25, 0.45, z1 + 0.2], [-hw - 0.25, 0.45, z1 + 0.2], [-hw - 0.25, -0.1, z1 + 0.5], [hw + 0.25, -0.1, z1 + 0.5]], 'roofAsph', 0.1, 'roof'); panelY(out, 0.45, 1, -hw - 0.25, hw + 0.25, z1 + 0.1, z1 + 0.2, 'ptwood', -0.1, 'roof.fascia'); panelY(out, -0.1, -1, -hw - 0.25, hw + 0.25, z1 + 0.4, z1 + 0.5, 'ptwood', -0.2, 'roof.fascia'); for (const s of [-1, 1]) { const x = s * (hw + 0.25), q = [[x, 0.45, z1 + 0.1], [x, -0.1, z1 + 0.4], [x, -0.1, z1 + 0.5], [x, 0.45, z1 + 0.2]]; F(out, s > 0 ? q : q.reverse(), 'ptwood', s > 0 ? -0.05 : -0.25, 'roof.fascia'); } box(out, -hw, hw, 0.1, 0.32, z0 - 0.07, z0, 'ptwood', 'shelf'); box(out, -hw - 0.25, hw + 0.25, -0.32, -0.06, z1 + 0.44, z1 + 0.52, 'ptwood', 'roof.ridge');
       stick(out, [hw, 0, z1], [hw + 0.45, 0.1, z1], 0.04, 'cast', 'bell.bracket'); cyl(out, hw + 0.45, 0.1, z1 - 0.34, z1 - 0.05, 0.14, 0.07, 10, 'bronze', 'bell');
       return { faces: out, mats: mats(['ptwood', 'navy', 'board', 'chalk', 'roofAsph', 'cast', 'bronze']), anchors: { bell: [hw + 0.45, 0.1, z1 - 0.2], read: [0, 1.1, 0],
         words: [{ id: 'words.nmc_crossing_notice', text: '', note: 'the crossing\u2019s notice: cross on the ebb, return before the flood; blank in pictures' }, { id: 'words.nmc_crossing_tides', text: '', bind: 'tide.today', note: 'today\u2019s low and high waters from the game\u2019s tide table' }] } }; },
@@ -923,8 +923,8 @@
 
   /* A LIFE RING POST (prop.nmc_life_ring) — a post with an orange life ring (a hole, four white bands) on its red line box. */
   PIECES.lifeRingPost = { id: 'prop.nmc_life_ring', name: 'Life ring post', defType: 'SetPieceDef', scene: 'keyscene.nmc_landing', layer: 'raised', walk: 'solid', mount: 'ground', footprints: [],
-    defaults: {}, build() { const out = []; box(out, -0.07, 0.07, -0.07, 0.07, 0, 1.7, 'ptwood', 'post'); box(out, -0.45, 0.45, 0.07, 0.2, 0.95, 1.65, 'flagR', 'box');
-      for (let k = 0; k < 16; k++) { const a0 = k / 16 * 2 * Math.PI, a1 = (k + 1) / 16 * 2 * Math.PI, m = k % 4 === 0 ? 'lineW' : 'orange', P = (r, a, y) => [r * Math.cos(a), y, 1.28 + r * Math.sin(a)]; F(out, [P(0.32, a1, 0.28), P(0.32, a0, 0.28), P(0.17, a0, 0.28), P(0.17, a1, 0.28)], m, Math.sin(a0 + 0.2) > 0 ? 0.15 : -0.05, 'ring'); F(out, [P(0.32, a0, 0.2), P(0.32, a1, 0.2), P(0.32, a1, 0.28), P(0.32, a0, 0.28)], m, Math.sin(a0 + 0.2) > 0 ? 0.05 : -0.2, 'ring'); F(out, [P(0.17, a1, 0.2), P(0.17, a0, 0.2), P(0.17, a0, 0.28), P(0.17, a1, 0.28)], m, -0.25, 'ring'); } return { faces: out, mats: mats(['ptwood', 'flagR', 'orange', 'lineW']), anchors: { take: [0, 0.8, 0] } }; }, notes: 'Face (local +Y) to the path.' };
+    defaults: {}, build() { const out = []; box(out, -0.07, 0.07, -0.07, 0.07, 0, 1.7, 'ptwood', 'post'); box(out, -0.45, 0.45, 0.07, 0.36, 0.95, 1.62, 'flagR', 'box'); box(out, -0.48, 0.48, 0.04, 0.4, 1.62, 1.68, 'lineW', 'box.cap');
+      for (let k = 0; k < 16; k++) { const a0 = k / 16 * 2 * Math.PI, a1 = (k + 1) / 16 * 2 * Math.PI, m = k % 4 === 0 ? 'lineW' : 'orange', P = (r, a, y) => [r * Math.cos(a), y, 1.28 + r * Math.sin(a)]; F(out, [P(0.32, a1, 0.44), P(0.32, a0, 0.44), P(0.17, a0, 0.44), P(0.17, a1, 0.44)], m, Math.sin(a0 + 0.2) > 0 ? 0.15 : -0.05, 'ring'); F(out, [P(0.32, a0, 0.36), P(0.32, a1, 0.36), P(0.32, a1, 0.44), P(0.32, a0, 0.44)], m, Math.sin(a0 + 0.2) > 0 ? 0.05 : -0.2, 'ring'); F(out, [P(0.17, a1, 0.36), P(0.17, a0, 0.36), P(0.17, a0, 0.44), P(0.17, a1, 0.44)], m, -0.25, 'ring'); } return { faces: out, mats: mats(['ptwood', 'flagR', 'orange', 'lineW']), anchors: { take: [0, 0.8, 0] } }; }, notes: 'Face (local +Y) to the path.' };
 
   /* THE COMFORT STATION (structure.nmc_camp_comfort) — Loop A's washrooms: an 8 x 6 m building in cedar shakes, a gable roof, two
      doors under a porch (words.nmc_comfort_men / _women, blank), louvred vents, a lamp over each door, a drinking fountain, a bench. */
@@ -1054,7 +1054,7 @@
   function cellOf(B0, dir) { const B = basis(dir); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
     for (const f of B0.b.faces) for (const p of f.v) { const q = projRaw(p, B); if (q[0] < x0) x0 = q[0]; if (q[0] > x1) x1 = q[0]; if (q[1] < y0) y0 = q[1]; if (q[1] > y1) y1 = q[1]; }
     const pad = 3, ox = Math.ceil(-x0) + pad, oy = Math.ceil(-y0) + pad; return { w: Math.ceil(x1 - x0) + 2 * pad + 1, h: Math.ceil(y1 - y0) + 2 * pad + 1, px: ox, py: oy, C: Object.assign({}, B, { ox, oy }) }; }
-  function frame(key, dir, o) { const B0 = built(key, o), c = cellOf(B0, dir), fr = LT().frame(B0.mdl, c.C, c.w, c.h); fr.cell = c; fr.piece = key; fr.dir = dir | 0; fr.built = B0; if (!fr.C) fr.C = c.C; return fr; }
+  function frame(key, dir, o) { const B0 = built(key, o), c = cellOf(B0, dir), fr = LT().frame(B0.mdl, c.C, c.w, c.h); fr.cell = c; fr.piece = key; fr.dir = dir | 0; fr.built = B0; fr.flatLight = !(o && o.flat === false); if (!fr.C) fr.C = c.C; return fr; }   // flat stepped tones, no dots (12-05)
   function skyOf(o) { return LT().skyOf(o || {}); }
   function relight(fr, sky, o) { o = o || {}; const lit = o.lit != null ? +o.lit : 0; return LT().relight(fr, sky || skyOf(o), { outline: !!o.outline, lights: o.lights || [], emit: () => lit }); }
   function render(key, dir, o) { o = o || {}; const fr = frame(key, dir, o); return { w: fr.W, h: fr.H, px: fr.cell.px, py: fr.cell.py, rgba: relight(fr, o.sky || skyOf(o), o), frame: fr }; }
