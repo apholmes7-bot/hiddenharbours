@@ -541,6 +541,8 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `static|Art/HullMeshReflection.cs|PacketOrder.Instance` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
 - `static|Art/LampMounts.cs|LampMounts.Current` (1) -- SHARED -- Shared configuration, enum-size metadata or immutable empty rows; keep individual clothing state in the keyed wardrobe.
 - `static|Art/LampMounts.cs|LampMounts.s_Current` (1) -- SHARED -- Shared configuration, enum-size metadata or immutable empty rows; keep individual clothing state in the keyed wardrobe.
+- `static|Art/LampPalette.cs|LampPalette.Current` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
+- `static|Art/LampPalette.cs|LampPalette.s_Current` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
 - `static|Art/LampPoolSystem.cs|LampPoolSystem.Instance` (1) -- SHARED -- This owns rendering resources or effects for a set of world objects; retain shared resources and explicit object or region inputs.
 - `static|Art/LampPoolSystem.cs|LampPoolSystem.s_Instance` (1) -- SHARED -- This owns rendering resources or effects for a set of world objects; retain shared resources and explicit object or region inputs.
 - `static|Art/LampShadowSystem.cs|LampShadowSystem.Instance` (1) -- SHARED -- This owns rendering resources or effects for a set of world objects; retain shared resources and explicit object or region inputs.
