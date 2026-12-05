@@ -42,6 +42,7 @@
   0
  ],
  "dotsFlattened": 415,
+ "referenceOnly": "a vehicle: built as a driveable mesh, this picture does not ship (see vehicles.json)",
  "from": "the model’s dims, turned to the row’s facing",
  "height": 2.5,
  "walk": "solid",

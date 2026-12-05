@@ -71,6 +71,14 @@ Beside this file:
 - `lights`: every lamp with its kind (high-pressure sodium, metal halide, fluorescent, LED, incandescent, by the
   building's era) and a colour for that kind, beside the rig's own colour. No lamp's light is painted.
 
+## Vehicles
+
+Vehicles are built as driveable meshes, not sprites. The fifteen car pictures and the forklift's are reference only
+and are marked `referenceOnly` in their sidecars and manifest rows. `vehicles.json` (written by the bake from
+`vehicle-specs.json` and the records) gives, for each of the eighteen rows (seventeen cars and the forklift): length, width, height, wheelbase, wheel
+diameter, body style, model era, paint as hex, and where it is parked (place and facing). Length, width and height
+are the rig models' own; wheelbase, wheel diameter and era are suggestions.
+
 ## Look rules, and how each is held
 
 - No keyline: the light pass draws none unless asked, and nothing here asks. The check and the EditMode test fail on

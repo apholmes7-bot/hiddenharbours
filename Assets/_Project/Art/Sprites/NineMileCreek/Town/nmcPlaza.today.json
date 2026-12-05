@@ -896,6 +896,7 @@
    "sprite": "forklift_a498f4",
    "night": null,
    "glow": null,
+   "referenceOnly": true,
    "sortY": 105.1,
    "colliders": [
     {
