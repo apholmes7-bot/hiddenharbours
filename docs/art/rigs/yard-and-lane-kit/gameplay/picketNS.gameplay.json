@@ -10,10 +10,10 @@
  "ppu": 32,
  "sprite": {
   "file": "YardLane_picketNS.png",
-  "w": 12,
+  "w": 10,
   "h": 40,
   "pivotPx": [
-   6,
+   5,
    32
   ],
   "pivotUnity": [
@@ -24,9 +24,9 @@
  "sizeMetres": {
   "east": 0.08,
   "north": 1,
-  "up": 0.97
+  "up": 0.94
  },
- "anchor": "the bay’s middle on the fence line, at the ground (the picture leans; its rails’ mid height stands over this point)",
+ "anchor": "the bay’s middle on the fence line, at the ground (the picture leans its top west 10 px a metre of height, hinged at 0.5 m, so the rails stand over this point)",
  "note": null,
  "opens": null,
  "units": "plan metres from the ground point: +e east, +n north (a north metre is 0.6428 world units, ADR 0042)",

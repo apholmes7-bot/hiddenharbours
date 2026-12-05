@@ -19,8 +19,8 @@ MonoBehaviour:
   - {fileID: -970961301147453239, guid: 197c9ea5b6b3ebea1d5f37f370ae7dde, type: 3}
   - {fileID: -6588237750717053690, guid: 4e21155023c2110037ba6d592d5802c0, type: 3}
   DirectionStepDegrees: 90
-  PlanLengthMetres: 0.88
-  HeightMetres: 0.97
+  PlanLengthMetres: 1
+  HeightMetres: 1.11
   RunColliderThicknessMetres: 0
   Colliders: []
   CastsShadow: 0

@@ -23,8 +23,8 @@ MonoBehaviour:
   RunColliderThicknessMetres: 0
   Colliders:
   - Points:
-    - {x: -0.35, y: -0.225}
-    - {x: 0.35, y: -0.225}
-    - {x: 0.35, y: 0.225}
-    - {x: -0.35, y: 0.225}
+    - {x: -0.35, y: -0.3214}
+    - {x: 0.35, y: -0.3214}
+    - {x: 0.35, y: 0.5464}
+    - {x: -0.35, y: 0.5464}
   CastsShadow: 0

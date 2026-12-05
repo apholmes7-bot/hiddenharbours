@@ -33,10 +33,14 @@ function footprint(r) {
   if (/^picketGate/.test(n)) return { walk: 'open (a gate: a walker passes when it stands open)', blocks: [] };
   if (n === 'picketEW') return { walk: 'solid along the run', blocks: [[-0.5, -0.075, 0.5, 0.075]] };
   if (n === 'picketNS') return { walk: 'solid along the run', blocks: [[-0.075, -0.5, 0.075, 0.5]] };
-  if (n === 'picketPost') return { walk: 'solid', blocks: [[-0.08, -0.08, 0.08, 0.08]] };
+  if (n === 'picketPostBayEW') return { walk: 'solid along the run', blocks: [[-0.5, -0.075, 0.5, 0.075]] };
+  if (n === 'picketPostBayNS') return { walk: 'solid along the run', blocks: [[-0.075, -0.5, 0.075, 0.5]] };
+  if (n === 'picketPost') return { walk: 'solid', blocks: [[-0.07, -0.07, 0.07, 0.07]] };
   if (/^hedge(Low)?EW$/.test(n)) return { walk: 'solid along the run', blocks: [[-0.5, -r.size.n / 2, 0.5, r.size.n / 2]] };
   if (/^hedge(Low)?NS$/.test(n)) return { walk: 'solid along the run', blocks: [[-r.size.e / 2, -0.5, r.size.e / 2, 0.5]] };
-  if (/^hedge(Low)?Corner/.test(n)) { const h = r.size.e; return { walk: 'solid', blocks: [[-h, -h, h, h]] }; }
+  // a corner's ground point is half a metre up its north-south arm: the block is the corner square and that arm's metre
+  if (/^hedge(Low)?Corner/.test(n)) { const h = r.size.e / 2, north = n.slice(-2, -1) === 'N';
+    return { walk: 'solid', blocks: [north ? [-h, -0.5 - h, h, 0.5] : [-h, -0.5, h, 0.5 + h]] }; }
   if (/^hedge(Low)?End/.test(n)) return { walk: 'solid (the run it ends carries the block)', blocks: [] };
   if (/^mailboxes/.test(n)) return { walk: 'solid at the two posts', blocks: [[-0.06, -0.86, 0.06, -0.74], [-0.06, 0.74, 0.06, 0.86]] };
   if (/^mailbox/.test(n)) return { walk: 'solid at the post', blocks: [[-0.06, -0.06, 0.06, 0.06]] };
@@ -90,10 +94,11 @@ for (const r of rows.filter(r => !r.runDef)) {
 }
 /* the kit: the runs (picket with its posts and gate, the floor runs with a crossing at a turn), then every single piece */
 const ref = (g) => g ? `{fileID: 11400000, guid: ${g}, type: 2}` : '{fileID: 0}';
-const entry = (piece, o) => ['  - Piece: ' + piece, '    Main: ' + ref(o.main), '    Alternate: {fileID: 0}', '    AlternateEvery: 0', '    Corner: ' + ref(o.corner), '    End: ' + ref(o.end),
+const entry = (piece, o) => ['  - Piece: ' + piece, '    Main: ' + ref(o.main), '    Alternate: ' + ref(o.alt), '    AlternateEvery: ' + (o.alt ? o.every : 0), '    Corner: ' + ref(o.corner), '    End: ' + ref(o.end),
   '    Gate: ' + ref(o.gate), '    Bend: ' + ref(o.bend), '    CornerTurnDegrees: ' + (o.turn || 20), '    GateGapMaxMetres: 1.6', '    GateSwingDegrees: ' + (o.swing || 70)];
 const kitLines = ['  Id: ' + KIT_ID, '  Kit: ' + KIT_NAME, '  Pieces:',
-  ...entry('picket', { main: defOf.get('picket'), corner: defOf.get('picketPost'), end: defOf.get('picketPost'), gate: defOf.get('picketGate'), swing: 90 }),
+  // a post every second bay along the run (the post bay), and a post at every corner, end and either side of a gate
+  ...entry('picket', { main: defOf.get('picket'), alt: defOf.get('picketPostBay'), every: 2, corner: defOf.get('picketPost'), end: defOf.get('picketPost'), gate: defOf.get('picketGate'), swing: 90 }),
   ...entry('flagPath', { main: defOf.get('flagPath'), bend: defOf.get('flagPathCross') }),
   ...entry('lane', { main: defOf.get('lane'), bend: defOf.get('laneCross') }),
   ...entry('hedge', { main: defOf.get('hedge') }), ...entry('hedgeLow', { main: defOf.get('hedgeLow') }),
@@ -122,7 +127,7 @@ const sidecar = (r) => { const p = pics.get(r.name), f = footprint(r);
 for (const r of rows) putText(`docs/art/rigs/yard-and-lane-kit/gameplay/${r.name}.gameplay.json`, JSON.stringify(sidecar(r), null, 1) + '\n');
 const contractRel = `${SPRITE_DIR}/YardAndLane.contract.json`;
 putText(contractRel, JSON.stringify({ schema: 'hidden-harbours/yard-and-lane-contract@1', kit: KIT_NAME, kitDef: KIT_ID, ppu: 32, view: '3/4 top-down, 40 degrees: 32 px a metre east, ' + r4(R.DEPTH) + ' px a metre north, ' + r4(R.LIFT) + ' px a metre up',
-  lean: 'a north-south standing run leans its top west so its east face and top show (hedges 8 px a metre of height; pickets 12 px a metre, hinged at 0.5 m)',
+  lean: 'north-south standing pieces lean their top west 10 px a metre of height (hinged at the ground for hedges, at 0.5 m for fences) so their east face and top show; east-west pieces, posts and post boxes stand upright',
   pieces: rows.map(r => { const p = pics.get(r.name); return { piece: r.name, file: path.basename(r.sprite), def: r.def.id, layer: r.layer, w: p.w, h: p.h, pivotPx: [p.px, p.py], sizeMetres: [r.size.e, r.size.n, r.size.h] }; }) }, null, 1) + '\n');
 putText(contractRel + '.meta', M.textMeta(M.readOr(abs(contractRel + '.meta')), contractRel));
 

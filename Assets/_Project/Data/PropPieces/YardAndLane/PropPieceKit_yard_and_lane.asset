@@ -17,8 +17,8 @@ MonoBehaviour:
   Pieces:
   - Piece: picket
     Main: {fileID: 11400000, guid: 7c58b8db988f2d3dbe995b6014fbc9c3, type: 2}
-    Alternate: {fileID: 0}
-    AlternateEvery: 0
+    Alternate: {fileID: 11400000, guid: d533a296db697957efad9e7093ca8de8, type: 2}
+    AlternateEvery: 2
     Corner: {fileID: 11400000, guid: 99c8343ecb9ef7c7d0cb5b0d330cb5ea, type: 2}
     End: {fileID: 11400000, guid: 99c8343ecb9ef7c7d0cb5b0d330cb5ea, type: 2}
     Gate: {fileID: 11400000, guid: 15a2e148cce5daf47cd477ed36ef4972, type: 2}
@@ -444,17 +444,6 @@ MonoBehaviour:
     CornerTurnDegrees: 20
     GateGapMaxMetres: 1.6
     GateSwingDegrees: 70
-  - Piece: hedgeEndE
-    Main: {fileID: 11400000, guid: 396562ac3fce9102c55b43a70235505e, type: 2}
-    Alternate: {fileID: 0}
-    AlternateEvery: 0
-    Corner: {fileID: 0}
-    End: {fileID: 0}
-    Gate: {fileID: 0}
-    Bend: {fileID: 0}
-    CornerTurnDegrees: 20
-    GateGapMaxMetres: 1.6
-    GateSwingDegrees: 70
   - Piece: hedgeLowCornerNE
     Main: {fileID: 11400000, guid: f4b387529f55f1b1947f8540c49a93b9, type: 2}
     Alternate: {fileID: 0}
@@ -501,17 +490,6 @@ MonoBehaviour:
     GateSwingDegrees: 70
   - Piece: hedgeLowEndS
     Main: {fileID: 11400000, guid: 27b5b247d605a0b807f2cb02952ee888, type: 2}
-    Alternate: {fileID: 0}
-    AlternateEvery: 0
-    Corner: {fileID: 0}
-    End: {fileID: 0}
-    Gate: {fileID: 0}
-    Bend: {fileID: 0}
-    CornerTurnDegrees: 20
-    GateGapMaxMetres: 1.6
-    GateSwingDegrees: 70
-  - Piece: hedgeLowEndE
-    Main: {fileID: 11400000, guid: 46f17f88e4a18dd501c0f4182d221a17, type: 2}
     Alternate: {fileID: 0}
     AlternateEvery: 0
     Corner: {fileID: 0}

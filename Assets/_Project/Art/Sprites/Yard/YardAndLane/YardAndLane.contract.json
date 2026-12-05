@@ -4,7 +4,7 @@
  "kitDef": "proppiecekit.yard_and_lane",
  "ppu": 32,
  "view": "3/4 top-down, 40 degrees: 32 px a metre east, 20.5692 px a metre north, 24.5134 px a metre up",
- "lean": "a north-south standing run leans its top west so its east face and top show (hedges 8 px a metre of height; pickets 12 px a metre, hinged at 0.5 m)",
+ "lean": "north-south standing pieces lean their top west 10 px a metre of height (hinged at the ground for hedges, at 0.5 m for fences) so their east face and top show; east-west pieces, posts and post boxes stand upright",
  "pieces": [
   {
    "piece": "flagPathEW",
@@ -556,15 +556,15 @@
    "def": "proppiece.yard_picket_fence",
    "layer": "raised",
    "w": 32,
-   "h": 25,
+   "h": 24,
    "pivotPx": [
     16,
-    24
+    23
    ],
    "sizeMetres": [
     1,
     0.08,
-    0.97
+    0.94
    ]
   },
   {
@@ -572,16 +572,50 @@
    "file": "YardLane_picketNS.png",
    "def": "proppiece.yard_picket_fence",
    "layer": "raised",
-   "w": 12,
+   "w": 10,
    "h": 40,
    "pivotPx": [
-    6,
+    5,
     32
    ],
    "sizeMetres": [
     0.08,
     1,
-    0.97
+    0.94
+   ]
+  },
+  {
+   "piece": "picketPostBayEW",
+   "file": "YardLane_picketPostBayEW.png",
+   "def": "proppiece.yard_picket_fence_post_bay",
+   "layer": "raised",
+   "w": 32,
+   "h": 31,
+   "pivotPx": [
+    16,
+    30
+   ],
+   "sizeMetres": [
+    1,
+    0.14,
+    1.1
+   ]
+  },
+  {
+   "piece": "picketPostBayNS",
+   "file": "YardLane_picketPostBayNS.png",
+   "def": "proppiece.yard_picket_fence_post_bay",
+   "layer": "raised",
+   "w": 10,
+   "h": 40,
+   "pivotPx": [
+    5,
+    32
+   ],
+   "sizeMetres": [
+    0.14,
+    1,
+    1.1
    ]
   },
   {
@@ -589,15 +623,15 @@
    "file": "YardLane_picketPost.png",
    "def": "proppiece.yard_picket_post",
    "layer": "raised",
-   "w": 6,
-   "h": 30,
+   "w": 5,
+   "h": 31,
    "pivotPx": [
-    3,
-    29
+    2,
+    30
    ],
    "sizeMetres": [
-    0.16,
-    0.16,
+    0.14,
+    0.14,
     1.1
    ]
   },
@@ -606,16 +640,16 @@
    "file": "YardLane_picketGateEW.png",
    "def": "proppiece.yard_picket_gate",
    "layer": "raised",
-   "w": 28,
-   "h": 25,
+   "w": 30,
+   "h": 27,
    "pivotPx": [
-    14,
-    24
+    15,
+    26
    ],
    "sizeMetres": [
-    0.88,
+    0.92,
     0.08,
-    0.97
+    1.11
    ]
   },
   {
@@ -624,15 +658,15 @@
    "def": "proppiece.yard_picket_gate",
    "layer": "raised",
    "w": 11,
-   "h": 37,
+   "h": 39,
    "pivotPx": [
-    5,
-    30
+    4,
+    33
    ],
    "sizeMetres": [
     0.08,
-    0.88,
-    0.97
+    0.92,
+    1.11
    ]
   },
   {
@@ -640,11 +674,11 @@
    "file": "YardLane_hedgeEW.png",
    "def": "proppiece.yard_privet_hedge",
    "layer": "raised",
-   "w": 44,
-   "h": 55,
+   "w": 32,
+   "h": 52,
    "pivotPx": [
-    28,
-    46
+    16,
+    45
    ],
    "sizeMetres": [
     1,
@@ -657,10 +691,10 @@
    "file": "YardLane_hedgeNS.png",
    "def": "proppiece.yard_privet_hedge",
    "layer": "raised",
-   "w": 40,
+   "w": 41,
    "h": 56,
    "pivotPx": [
-    26,
+    27,
     48
    ],
    "sizeMetres": [
@@ -674,15 +708,15 @@
    "file": "YardLane_hedgeCornerNE.png",
    "def": "proppiece.yard_privet_hedge_corner_ne",
    "layer": "raised",
-   "w": 27,
-   "h": 46,
+   "w": 41,
+   "h": 65,
    "pivotPx": [
-    26,
-    37
+    27,
+    48
    ],
    "sizeMetres": [
-    0.45,
-    0.45,
+    0.9,
+    1.45,
     1.5
    ]
   },
@@ -691,15 +725,15 @@
    "file": "YardLane_hedgeCornerSE.png",
    "def": "proppiece.yard_privet_hedge_corner_se",
    "layer": "raised",
-   "w": 27,
-   "h": 47,
+   "w": 41,
+   "h": 64,
    "pivotPx": [
-    26,
-    46
+    27,
+    55
    ],
    "sizeMetres": [
-    0.45,
-    0.45,
+    0.9,
+    1.45,
     1.5
    ]
   },
@@ -708,15 +742,15 @@
    "file": "YardLane_hedgeCornerSW.png",
    "def": "proppiece.yard_privet_hedge_corner_sw",
    "layer": "raised",
-   "w": 26,
-   "h": 47,
+   "w": 41,
+   "h": 64,
    "pivotPx": [
-    12,
-    46
+    27,
+    55
    ],
    "sizeMetres": [
-    0.45,
-    0.45,
+    0.9,
+    1.45,
     1.5
    ]
   },
@@ -725,15 +759,15 @@
    "file": "YardLane_hedgeCornerNW.png",
    "def": "proppiece.yard_privet_hedge_corner_nw",
    "layer": "raised",
-   "w": 26,
-   "h": 46,
+   "w": 41,
+   "h": 65,
    "pivotPx": [
-    12,
-    37
+    27,
+    48
    ],
    "sizeMetres": [
-    0.45,
-    0.45,
+    0.9,
+    1.45,
     1.5
    ]
   },
@@ -742,32 +776,15 @@
    "file": "YardLane_hedgeEndS.png",
    "def": "proppiece.yard_privet_hedge_end_s",
    "layer": "raised",
-   "w": 40,
-   "h": 38,
+   "w": 41,
+   "h": 39,
    "pivotPx": [
-    26,
-    37
+    28,
+    38
    ],
    "sizeMetres": [
     0.9,
     0,
-    1.5
-   ]
-  },
-  {
-   "piece": "hedgeEndE",
-   "file": "YardLane_hedgeEndE.png",
-   "def": "proppiece.yard_privet_hedge_end_e",
-   "layer": "raised",
-   "w": 13,
-   "h": 52,
-   "pivotPx": [
-    12,
-    44
-   ],
-   "sizeMetres": [
-    0,
-    0.9,
     1.5
    ]
   },
@@ -776,10 +793,10 @@
    "file": "YardLane_hedgeLowEW.png",
    "def": "proppiece.yard_box_hedge",
    "layer": "raised",
-   "w": 40,
+   "w": 32,
    "h": 39,
    "pivotPx": [
-    24,
+    16,
     32
    ],
    "sizeMetres": [
@@ -793,11 +810,11 @@
    "file": "YardLane_hedgeLowNS.png",
    "def": "proppiece.yard_box_hedge",
    "layer": "raised",
-   "w": 30,
-   "h": 44,
+   "w": 32,
+   "h": 45,
    "pivotPx": [
-    19,
-    35
+    21,
+    36
    ],
    "sizeMetres": [
     0.7,
@@ -810,15 +827,15 @@
    "file": "YardLane_hedgeLowCornerNE.png",
    "def": "proppiece.yard_box_hedge_corner_ne",
    "layer": "raised",
-   "w": 20,
-   "h": 32,
+   "w": 32,
+   "h": 53,
    "pivotPx": [
-    19,
-    25
+    21,
+    36
    ],
    "sizeMetres": [
-    0.35,
-    0.35,
+    0.7,
+    1.35,
     1
    ]
   },
@@ -827,15 +844,15 @@
    "file": "YardLane_hedgeLowCornerSE.png",
    "def": "proppiece.yard_box_hedge_corner_se",
    "layer": "raised",
-   "w": 20,
-   "h": 33,
+   "w": 32,
+   "h": 51,
    "pivotPx": [
-    19,
-    32
+    21,
+    42
    ],
    "sizeMetres": [
-    0.35,
-    0.35,
+    0.7,
+    1.35,
     1
    ]
   },
@@ -844,15 +861,15 @@
    "file": "YardLane_hedgeLowCornerSW.png",
    "def": "proppiece.yard_box_hedge_corner_sw",
    "layer": "raised",
-   "w": 19,
-   "h": 33,
+   "w": 32,
+   "h": 51,
    "pivotPx": [
-    8,
-    32
+    21,
+    42
    ],
    "sizeMetres": [
-    0.35,
-    0.35,
+    0.7,
+    1.35,
     1
    ]
   },
@@ -861,15 +878,15 @@
    "file": "YardLane_hedgeLowCornerNW.png",
    "def": "proppiece.yard_box_hedge_corner_nw",
    "layer": "raised",
-   "w": 19,
-   "h": 32,
+   "w": 32,
+   "h": 53,
    "pivotPx": [
-    8,
-    25
+    21,
+    36
    ],
    "sizeMetres": [
-    0.35,
-    0.35,
+    0.7,
+    1.35,
     1
    ]
   },
@@ -878,32 +895,15 @@
    "file": "YardLane_hedgeLowEndS.png",
    "def": "proppiece.yard_box_hedge_end_s",
    "layer": "raised",
-   "w": 30,
+   "w": 32,
    "h": 26,
    "pivotPx": [
-    19,
+    21,
     25
    ],
    "sizeMetres": [
     0.7,
     0,
-    1
-   ]
-  },
-  {
-   "piece": "hedgeLowEndE",
-   "file": "YardLane_hedgeLowEndE.png",
-   "def": "proppiece.yard_box_hedge_end_e",
-   "layer": "raised",
-   "w": 9,
-   "h": 36,
-   "pivotPx": [
-    8,
-    30
-   ],
-   "sizeMetres": [
-    0,
-    0.7,
     1
    ]
   },

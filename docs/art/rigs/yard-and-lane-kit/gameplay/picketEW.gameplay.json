@@ -11,22 +11,22 @@
  "sprite": {
   "file": "YardLane_picketEW.png",
   "w": 32,
-  "h": 25,
+  "h": 24,
   "pivotPx": [
    16,
-   24
+   23
   ],
   "pivotUnity": [
    0.5,
-   0.04
+   0.04166667
   ]
  },
  "sizeMetres": {
   "east": 1,
   "north": 0.08,
-  "up": 0.97
+  "up": 0.94
  },
- "anchor": "the bay’s middle on the fence line, at the ground",
+ "anchor": "the bay’s middle on the fence line, at the ground (stands upright)",
  "note": null,
  "opens": null,
  "units": "plan metres from the ground point: +e east, +n north (a north metre is 0.6428 world units, ADR 0042)",

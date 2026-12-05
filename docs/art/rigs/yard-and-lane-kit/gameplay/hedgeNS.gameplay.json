@@ -10,14 +10,14 @@
  "ppu": 32,
  "sprite": {
   "file": "YardLane_hedgeNS.png",
-  "w": 40,
+  "w": 41,
   "h": 56,
   "pivotPx": [
-   26,
+   27,
    48
   ],
   "pivotUnity": [
-   0.65,
+   0.65853659,
    0.14285714
   ]
  },
@@ -26,7 +26,7 @@
   "north": 1,
   "up": 1.5
  },
- "anchor": "the bay’s middle on the hedge line, at the ground (top leaning west, east face showing)",
+ "anchor": "the bay’s middle on the hedge line, at the ground (its top leans west 10 px a metre of height, hinged at the ground; east face showing)",
  "note": null,
  "opens": null,
  "units": "plan metres from the ground point: +e east, +n north (a north metre is 0.6428 world units, ADR 0042)",

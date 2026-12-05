@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 6b98bacae6ef86987eb5a34ce0d516ba
+guid: fde70a98e5eff713834d14ccab75d658
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5628850128603302716
-    second: YardLane_hedgeEndE
+      213: 2158849127936660848
+    second: YardLane_picketPostBayNS
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,23 +113,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: YardLane_hedgeEndE
+      name: YardLane_picketPostBayNS
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 13
-        height: 52
+        width: 10
+        height: 40
       alignment: 9
-      pivot: {x: 0.92307692, y: 0.15384615}
+      pivot: {x: 0.5, y: 0.2}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 53cb571de670b275bbbc3d11de9585dd
-      internalID: -5628850128603302716
+      spriteID: 300d3bfe480dacf66ac3547f775c6304
+      internalID: 2158849127936660848
       vertices: []
       indices: 
       edges: []
@@ -138,7 +138,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 650a4cdea834954a9f310bc497f2629e
+    spriteID: 866308bd75f8c33a739e70452894a5ae
     internalID: 0
     vertices: []
     indices: 
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      YardLane_hedgeEndE: -5628850128603302716
+      YardLane_picketPostBayNS: 2158849127936660848
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

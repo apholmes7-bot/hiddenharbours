@@ -33,20 +33,23 @@ for (const k of ['BendNE', 'BendSE', 'BendSW', 'BendNW', 'TeeN', 'TeeE', 'TeeS',
 add('gravelPadNS', 'LANE', 'floor', { e: 3, n: 5, h: 0 }, 'the pad’s centre on the ground', 'Gravel parking pad', { note: '3 m across, 5 m north-south' });
 add('gravelPadEW', 'LANE', 'floor', { e: 5, n: 3, h: 0 }, 'the pad’s centre on the ground', 'Gravel parking pad', { note: '5 m east-west, 3 m across' });
 // ---- picket fence ----
-add('picketEW', 'PICKET', 'raised', { e: 1, n: 0.08, h: 0.97 }, 'the bay’s middle on the fence line, at the ground', 'White picket fence', { run: 'ew', runDef: 'picket', block: 0.15 });
-add('picketNS', 'PICKET', 'raised', { e: 0.08, n: 1, h: 0.97 }, 'the bay’s middle on the fence line, at the ground (the picture leans; its rails’ mid height stands over this point)', 'White picket fence', { run: 'ns', runDef: 'picket', block: 0.15 });
-add('picketPost', 'PICKET', 'raised', { e: 0.16, n: 0.16, h: 1.1 }, 'the post’s foot', 'White picket post', { note: 'every corner, end and gate post of the fence' , collide: 0.16 });
-add('picketGateEW', 'PICKET', 'raised', { e: 0.88, n: 0.08, h: 0.97 }, 'the leaf’s middle on the fence line, at the ground (1 m between the two posts’ centres)', 'White picket gate', { run: 'ew', runDef: 'picketGate' });
-add('picketGateNS', 'PICKET', 'raised', { e: 0.08, n: 0.88, h: 0.97 }, 'the leaf’s middle on the fence line, at the ground (the picture leans like the north-south bay)', 'White picket gate', { run: 'ns', runDef: 'picketGate' });
+const NSFENCE = ' (the picture leans its top west 10 px a metre of height, hinged at 0.5 m, so the rails stand over this point)';
+add('picketEW', 'PICKET', 'raised', { e: 1, n: 0.08, h: 0.94 }, 'the bay’s middle on the fence line, at the ground (stands upright)', 'White picket fence', { run: 'ew', runDef: 'picket', block: 0.15 });
+add('picketNS', 'PICKET', 'raised', { e: 0.08, n: 1, h: 0.94 }, 'the bay’s middle on the fence line, at the ground' + NSFENCE, 'White picket fence', { run: 'ns', runDef: 'picket', block: 0.15 });
+add('picketPostBayEW', 'PICKET', 'raised', { e: 1, n: 0.14, h: 1.1 }, 'the bay’s middle on the fence line, at the ground, where its post stands (upright)', 'White picket fence', { run: 'ew', runDef: 'picketPostBay', block: 0.15 });
+add('picketPostBayNS', 'PICKET', 'raised', { e: 0.14, n: 1, h: 1.1 }, 'the bay’s middle on the fence line, at the ground, where its post stands (the pickets lean as the north-south bay; the post stands upright)', 'White picket fence', { run: 'ns', runDef: 'picketPostBay', block: 0.15 });
+add('picketPost', 'PICKET', 'raised', { e: 0.14, n: 0.14, h: 1.1 }, 'the post’s foot', 'White picket post', { note: 'every corner, end and gate post of the fence', collide: 0.14 });
+add('picketGateEW', 'PICKET', 'raised', { e: 0.92, n: 0.08, h: 1.11 }, 'the leaf’s middle on the fence line, at the ground (1 m between the two posts’ centres)', 'White picket gate', { run: 'ew', runDef: 'picketGate' });
+add('picketGateNS', 'PICKET', 'raised', { e: 0.08, n: 0.92, h: 1.11 }, 'the leaf’s middle on the fence line, at the ground' + NSFENCE, 'White picket gate', { run: 'ns', runDef: 'picketGate' });
 // ---- hedges ----
 for (const [kind, label] of [['hedge', 'Privet hedge'], ['hedgeLow', 'Low box hedge']]) {
   const { h, d } = Pc.HG[kind];
-  add(kind + 'EW', 'HEDGE', 'raised', { e: 1, n: d, h }, 'the bay’s middle on the hedge line, at the ground (its top leans 8 px a metre of height west)', label, { run: 'ew', runDef: kind, block: d });
-  add(kind + 'NS', 'HEDGE', 'raised', { e: d, n: 1, h }, 'the bay’s middle on the hedge line, at the ground (top leaning west, east face showing)', label, { run: 'ns', runDef: kind, block: d });
-  for (const [c, words] of [['CornerNE', 'runs north and east (a yard’s south-west corner)'], ['CornerSE', 'runs south and east (a yard’s north-west corner)'], ['CornerSW', 'runs south and west (a yard’s north-east corner)'], ['CornerNW', 'runs north and west (a yard’s south-east corner)']])
-    add(kind + c, 'HEDGE', 'raised', { e: d / 2, n: d / 2, h }, 'the corner’s vertex (where the two hedge lines cross), at the ground', label + ' corner', { note: words });
+  add(kind + 'EW', 'HEDGE', 'raised', { e: 1, n: d, h }, 'the bay’s middle on the hedge line, at the ground (stands upright)', label, { run: 'ew', runDef: kind, block: d });
+  add(kind + 'NS', 'HEDGE', 'raised', { e: d, n: 1, h }, 'the bay’s middle on the hedge line, at the ground (its top leans west 10 px a metre of height, hinged at the ground; east face showing)', label, { run: 'ns', runDef: kind, block: d });
+  for (const [c, words] of [['CornerNE', 'runs north and east (a yard’s south-west corner)'], ['CornerSE', 'runs south and east (a yard’s north-west corner)'], ['CornerSW', 'runs south and west (a yard’s north-east corner)'], ['CornerNW', 'runs north and west (a yard’s south-east corner)']]) {
+    const way = c[6] === 'N' ? 'north' : 'south';
+    add(kind + c, 'HEDGE', 'raised', { e: d, n: 1 + d / 2, h }, 'half a metre ' + way + ' of the corner’s vertex (where the two hedge lines cross), at the ground: where the ' + way + 'ern arm’s first bay would stand', label + ' corner', { note: words + '; it draws the corner and the arm’s first metre, so the north-south run starts 1 m from the vertex' }); }
   add(kind + 'EndS', 'HEDGE', 'raised', { e: d, n: 0, h }, 'the end of the hedge line, at the ground', label + ' end', { note: 'a north-south hedge’s south end (its south face)' });
-  add(kind + 'EndE', 'HEDGE', 'raised', { e: 0, n: d, h }, 'the end of the hedge line, at the ground', label + ' end', { note: 'an east-west hedge’s east end (its east face)' });
 }
 // ---- mailboxes for a north-south lane ----
 for (const c of ['White', 'Black', 'Cedar']) for (const s of ['East', 'West'])
@@ -58,8 +61,9 @@ for (const s of ['East', 'West'])
 const RUNS = [
   { key: 'flagPath', ew: 'flagPathEW', ns: 'flagPathNS', plan: 1, layer: 'floor', display: 'Flagstone path', id: 'proppiece.yard_flagstone_path', block: 0 },
   { key: 'lane', ew: 'laneEW', ns: 'laneNS', plan: 3, layer: 'floor', display: 'Gravel lane', id: 'proppiece.yard_gravel_lane', block: 0 },
-  { key: 'picket', ew: 'picketEW', ns: 'picketNS', plan: 1, layer: 'raised', display: 'White picket fence', id: 'proppiece.yard_picket_fence', block: 0.15, height: 0.97 },
-  { key: 'picketGate', ew: 'picketGateEW', ns: 'picketGateNS', plan: 0.88, layer: 'raised', display: 'White picket gate', id: 'proppiece.yard_picket_gate', block: 0, height: 0.97 },
+  { key: 'picket', ew: 'picketEW', ns: 'picketNS', plan: 1, layer: 'raised', display: 'White picket fence', id: 'proppiece.yard_picket_fence', block: 0.15, height: 0.94 },
+  { key: 'picketPostBay', ew: 'picketPostBayEW', ns: 'picketPostBayNS', plan: 1, layer: 'raised', display: 'White picket fence', id: 'proppiece.yard_picket_fence_post_bay', block: 0.15, height: 1.1 },
+  { key: 'picketGate', ew: 'picketGateEW', ns: 'picketGateNS', plan: 1, layer: 'raised', display: 'White picket gate', id: 'proppiece.yard_picket_gate', block: 0, height: 1.11 },
   { key: 'hedge', ew: 'hedgeEW', ns: 'hedgeNS', plan: 1, layer: 'raised', display: 'Privet hedge', id: 'proppiece.yard_privet_hedge', block: 0.9, height: 1.5 },
   { key: 'hedgeLow', ew: 'hedgeLowEW', ns: 'hedgeLowNS', plan: 1, layer: 'raised', display: 'Low box hedge', id: 'proppiece.yard_box_hedge', block: 0.7, height: 1.0 },
 ];
