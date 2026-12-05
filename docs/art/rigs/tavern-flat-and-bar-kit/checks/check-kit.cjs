@@ -17,7 +17,9 @@
                  HasLight, the 'light' emitter and a 'light' anchor at its sidecar point, and the sidecar's pixel for every frame is
                  SetPieceDef.AnchorPixel recomputed from the Def (pivot + ScreenOffsetPx) and lands on the lamp's shade
      kinds       Round 6: every light, in every sidecar and in the manifest, has a kind from the owner's list (high-pressure
-                 sodium, metal halide, LED, fluorescent, incandescent, neon, navigation or marker lights) and a hex colour
+                 sodium, metal halide, LED, fluorescent, incandescent, neon, navigation or marker lights) and a hex colour.
+                 Round 7: and an era (rustic, mid or contemporary) its kind fits: rustic is incandescent or sodium, mid adds
+                 fluorescent and neon, only contemporary has LED or metal halide; navigation lights go with any era
      boxes       settled rule 4: every floor-standing or table piece but the rug shows a top and a side in all eight frames
                  (2 px or more of each); every wall piece shows its face and a sliver of top in frames 3 to 5 (the room's views)
      view        the street buildings' camera: nmcStores ELEV 40 and nmcSetPieces sin/cos 40, no elev override, every tavern Def
@@ -119,12 +121,14 @@ const t0 = Date.now(), { out, pictures, pieces, ctx } = B.build(), TF = ctx.Tave
 
 // ---- kinds ----------------------------------------------------------------------------------------------------------------------
 { const bad = [], rows = [], KINDS = ['high-pressure sodium', 'metal halide', 'LED', 'fluorescent', 'incandescent', 'neon', 'navigation or marker lights'];
+  const NAV = 'navigation or marker lights', FITS = { rustic: ['incandescent', 'high-pressure sodium', NAV], mid: ['incandescent', 'high-pressure sodium', 'fluorescent', 'neon', NAV], contemporary: KINDS };
+  const fits = (L) => (FITS[L.era] || []).includes(L.kind);
   const HEX = /^#[0-9a-f]{6}$/i, man = JSON.parse(fs.readFileSync(path.join(ROOT, B.SPR, 'Tavern.json'), 'utf8'));
   for (const f of fs.readdirSync(path.join(ROOT, B.KIT_REL, 'gameplay'))) { const side = JSON.parse(fs.readFileSync(path.join(ROOT, B.KIT_REL, 'gameplay', f), 'utf8'));
     if (TF.PIECES[side.key].lamp && !side.light) bad.push(side.key + ' is a lamp with no light');
-    for (const L of (side.light ? side.light.points : [])) { if (!KINDS.includes(L.kind)) bad.push(`${side.key} light kind '${L.kind}'`); if (!HEX.test(L.colour || '')) bad.push(`${side.key} light colour '${L.colour}'`); rows.push(`${side.key} ${L.kind} ${L.colour}`); } }
-  for (const q of man.pieces) if (q.light && (!KINDS.includes(q.light.kind) || !HEX.test(q.light.colour || ''))) bad.push(`manifest ${q.key} light ${q.light.kind} ${q.light.colour}`);
-  report('kinds', !bad.length && rows.length > 0, bad.length ? bad.slice(0, 6).join('; ') : `${rows.length} lights, each with a Round 6 kind and a hex, in the sidecars and the manifest: ${rows.join(', ')}`); }
+    for (const L of (side.light ? side.light.points : [])) { if (!KINDS.includes(L.kind)) bad.push(`${side.key} light kind '${L.kind}'`); if (!HEX.test(L.colour || '')) bad.push(`${side.key} light colour '${L.colour}'`); if (!fits(L)) bad.push(`${side.key} ${L.kind} does not fit era '${L.era}'`); rows.push(`${side.key} ${L.kind} ${L.era} ${L.colour}`); } }
+  for (const q of man.pieces) if (q.light && (!KINDS.includes(q.light.kind) || !HEX.test(q.light.colour || '') || !fits(q.light))) bad.push(`manifest ${q.key} light ${q.light.kind} ${q.light.era} ${q.light.colour}`);
+  report('kinds', !bad.length && rows.length > 0, bad.length ? bad.slice(0, 6).join('; ') : `${rows.length} lights, each with a Round 6 kind, a hex and a Round 7 era the kind fits, in the sidecars and the manifest: ${rows.join(', ')}`); }
 
 // ---- boxes ----------------------------------------------------------------------------------------------------------------------
 { const bad = []; let low = null, wall = null;

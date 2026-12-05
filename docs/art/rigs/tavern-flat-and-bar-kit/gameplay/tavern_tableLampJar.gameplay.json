@@ -72,11 +72,12 @@
   "light": {
     "by": "the game",
     "when": "switched on",
-    "note": "The lamp is drawn unlit and the game lights it at this point; nothing lit is painted into any picture. kind is the lamp's kind (Round 6); colour, intensity and radius are suggestions, set locally.",
+    "note": "The lamp is drawn unlit and the game lights it at this point; nothing lit is painted into any picture. kind is the lamp's kind (Round 6) and era the era it follows (Round 7); colour, intensity and radius are suggestions, set locally.",
     "points": [
       {
         "name": "light",
         "kind": "incandescent",
+        "era": "rustic",
         "at": [
           0,
           0,

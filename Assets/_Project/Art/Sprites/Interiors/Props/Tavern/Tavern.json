@@ -597,6 +597,7 @@
       "sheet": "SetPiece_tavern_floorLamp.png",
       "light": {
         "kind": "incandescent",
+        "era": "rustic",
         "colour": "#ffd9a0",
         "at": [
           0,
@@ -692,6 +693,7 @@
       "sheet": "SetPiece_tavern_tableLampBrass.png",
       "light": {
         "kind": "incandescent",
+        "era": "rustic",
         "colour": "#ffd9a0",
         "at": [
           0,
@@ -787,6 +789,7 @@
       "sheet": "SetPiece_tavern_tableLampJar.png",
       "light": {
         "kind": "incandescent",
+        "era": "rustic",
         "colour": "#ffd9a0",
         "at": [
           0,

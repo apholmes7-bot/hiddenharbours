@@ -21,7 +21,7 @@
     },
     {
       "file": "docs/art/rigs/tavern-flat-and-bar-kit/tavernFurniture.js",
-      "sha256": "d734925026b5e21ca35d293c40fa39de879de47b75d5d75dc434ae6d8b9821f7"
+      "sha256": "2c95565939c1f3b19af2eeaa8753ea90ed3d544accc544f5b63f534d8a14d99c"
     },
     {
       "file": "docs/art/rigs/tavern-flat-and-bar-kit/lib/host.cjs",
@@ -41,7 +41,7 @@
     },
     {
       "file": "docs/art/rigs/tavern-flat-and-bar-kit/bake.cjs",
-      "sha256": "72c7cf4138aade943f45e10d7c4032808bb5b44ac9ec833c47765e161e0ae75f"
+      "sha256": "6a3c5cab36b4951fde491534dc73f1a6f00191df8d2a7eae1dc08cb4c49eaa63"
     }
   ],
   "pictures": [

@@ -114,6 +114,9 @@
   const MENU = ['TODAY', 'CHOWDER', 'FISH & CHIPS', 'LOBSTER ROLL'];
   /* the chalkboard as pixel rows: a 2 px oak frame ('o') round a slate ('s') with the menu in chalk ('k'), TODAY in yellow chalk
      ('y') and underlined. One character, one art pixel: at dir 4 every row is one screen row and every column one screen column. */
+  /* the era its lamps and signs follow (Round 7 of the owner's answers: rustic, mid or contemporary): old flat and bar furniture
+     under incandescent lamps reads rustic. It follows the tavern building's era, which another pull request decides. */
+  const ERA = 'rustic';
   const CHALK = { wPx: 56, hPx: 36 };
   function chalkImage() { const { wPx, hPx } = CHALK, iw = wPx - 4, bg = 's', rows = [];
     const blank = () => rows.push(bg.repeat(iw));
@@ -443,5 +446,5 @@
     box(C, -0.05, 0.05, -0.01, 0.19, 0, 0.72, 'tvIron', { tag: 'booth.leg' }); box(C, -0.25, 0.25, -0.03, 0.21, 0, 0.04, 'tvIron', { tag: 'booth.foot' });
   });
 
-  root.TavernFurniture = { VERSION, PRE, PIECES, ORDER, RAMPS, FONT3, MENU, CHALK, chalkImage, textRows, textW3, kind: (key) => PRE + key, list: () => ORDER.slice() };
+  root.TavernFurniture = { VERSION, PRE, PIECES, ORDER, RAMPS, FONT3, MENU, ERA, CHALK, chalkImage, textRows, textW3, kind: (key) => PRE + key, list: () => ORDER.slice() };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
