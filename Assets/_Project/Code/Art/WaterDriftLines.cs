@@ -110,6 +110,19 @@ namespace HiddenHarbours.Art
             return Mathf.Max(divisor, MinGridDivisor) / (ppu * s);
         }
 
+        /// <summary>
+        /// Twin of the shader's <c>DriftLaneTone</c>: a lane (0..1) to flat tones by hard thresholds, no dither.
+        /// Tones below 0.5 return the lane unchanged; at or above <paramref name="cut"/> it is 1; with two tones,
+        /// at or above <paramref name="edgeCut"/> it is <paramref name="edgeTone"/>; else 0.
+        /// Change one, change BOTH in the same PR.
+        /// </summary>
+        public static float LaneTone(float lane01, float tones, float cut, float edgeCut, float edgeTone)
+        {
+            if (tones < 0.5f) return lane01;
+            if (lane01 >= cut) return 1f;
+            return (tones >= 1.5f && lane01 >= edgeCut) ? Mathf.Clamp01(edgeTone) : 0f;
+        }
+
         private static Vector2 Safe(Vector2 v, Vector2 fallback)
         {
             return v.sqrMagnitude > 1e-8f ? v.normalized : fallback;

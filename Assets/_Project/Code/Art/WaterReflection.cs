@@ -203,6 +203,18 @@ namespace HiddenHarbours.Art
                  * Mathf.Clamp01(visibility);
         }
 
+        /// <summary>
+        /// Twin of the shader's <c>CloudToneFlat</c>: the cloud cover (0..1) rounded to one of
+        /// <paramref name="tones"/> flat tones above clear by hard thresholds, no dither. Fewer than one tone
+        /// (after rounding) returns the cover unchanged. Change one, change BOTH in the same PR.
+        /// </summary>
+        public static float CloudToneFlat(float cover01, float tones)
+        {
+            float n = Mathf.Floor(tones + 0.5f);
+            if (n < 1f) return cover01;
+            return Mathf.Floor(Mathf.Clamp01(cover01) * n + 0.5f) / n;
+        }
+
         /// <summary>The sun elevation by which the golden-hour gate has fully risen (the shader's
         /// <c>SUN_GLITTER_RISE_END</c>): the glitter fades in just above the horizon.</summary>
         public const float SunGlitterRiseEnd = 0.02f;

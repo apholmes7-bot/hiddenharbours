@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9abafc5a9fd4404a5f6432f4a5d1ec4, type: 3}
+  m_Name: BasilLobsterArrangement
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.UnderLicenceArrangementDef
+  Id: arrangement.basil_lobster
+  HolderNpcId: npc.basil_samson
+  LicenceId: license.lobster
+  SpeciesIds:
+  - fish.lobster
+  RegionId: region.st_peters
+  MendedBoatId: boat.dory
+  PotsGivenFlag: st_peters.basil_lobster_pots_given
+  Pots:
+  - TrapDefId: trap.lobster
+    Count: 2
+  PlayerShareOfPrice: 0.6
+  PotsOptionId: option.basil_lobster_pots
+  PotsRowLabel: The dory's mended. Have you any work for her?
+  PotsGivenLines:
+  - Mended her yourself. Good. Now listen.
+  - I've a lobster licence I'll not sell, and I've not hauled a pot in years. Take these two and set them round the island. Island water only, mind.
+  - What comes up in them is mine, under my name. Bring it here and I'll pay you for it. Throw back the shorts and the berried ones.
+  HandOverOptionId: option.basil_lobster_hand_over
+  HandOverRowLabel: I've brought your lobster.
+  PaidLines:
+  - '{units} of mine, and good ones. There''s ₲{payout} for your trouble.'
+  NothingToHandLines:
+  - I see no lobster. Bring them in the bucket, and I'll pay you for every one.

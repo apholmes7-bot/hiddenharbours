@@ -1,0 +1,97 @@
+{
+ "schema": "hidden-harbours/nmc-shore-piece@1",
+ "generatedBy": "nmc-shore-kit/bake.cjs, NmcShorePieces 0.1 (the shore kit, 12-04)",
+ "key": "NmcShore_boatRack",
+ "piece": "boatRack",
+ "kit": "NmcShoreEstates (south-shore/nmcShoreEstates.js), boatRack",
+ "name": "A rack of kayaks and a paddleboard",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.nmc_south_shore"
+ ],
+ "ids": [
+  "prop.nmc_south_shore_2_kayaks"
+ ],
+ "units": "metres, the piece’s own frame: +e east (right), +n north (away from the camera), +z up from its ground point (the pivot); the show face is south",
+ "sprite": {
+  "file": "NmcShore_boatRack.png",
+  "w": 128,
+  "h": 43,
+  "pivotPx": [
+   64,
+   41
+  ],
+  "pivotUnity": [
+   0.5,
+   0.046512
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "night": null
+ },
+ "bounds": {
+  "e": [
+   -2,
+   2
+  ],
+  "n": [
+   -0.45,
+   0.05
+  ],
+  "z": [
+   0,
+   1.66
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -2.2,
+     -0.6
+    ],
+    [
+     2.2,
+     -0.6
+    ],
+    [
+     2.2,
+     0.2
+    ],
+    [
+     -2.2,
+     0.2
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -0.6,
+  "pivotYOffsetUnits": -0.386,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "stations": [],
+ "options": {
+  "items": [
+   "yel",
+   "red",
+   "skyB"
+  ],
+  "sup": true
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "faces": "S (dir 4)"
+}

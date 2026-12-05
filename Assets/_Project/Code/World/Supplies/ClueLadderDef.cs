@@ -11,6 +11,29 @@ namespace HiddenHarbours.World
 
         [Tooltip("What they say.")]
         [TextArea] public string Line;
+
+        [Tooltip("Where and when the line says the giver can be found, one row per claim. Fill it whenever " +
+                 "the line gives hours (\"mornings\", \"after one\"): ClueHoursTests holds each row to the " +
+                 "giver's routine, so a changed routine cannot leave a clue sending the player the wrong way.")]
+        public ClueWhereabouts[] Hours;
+    }
+
+    /// <summary>
+    /// One claim a clue line makes: the giver is at <see cref="StationId"/> from <see cref="FromHour"/> to
+    /// <see cref="ToHour"/> (game hours of the day; a window that runs past midnight has To below From).
+    /// Authoring data checked by a test; nothing reads it at runtime.
+    /// </summary>
+    [System.Serializable]
+    public struct ClueWhereabouts
+    {
+        [Tooltip("The routine station the line points at (station.region.snake_case).")]
+        public string StationId;
+
+        [Tooltip("When the line says they are there from, hour of the day.")]
+        [Range(0f, 24f)] public float FromHour;
+
+        [Tooltip("When the line says they are there until, hour of the day (below From: past midnight).")]
+        [Range(0f, 24f)] public float ToHour;
     }
 
     /// <summary>One rung: the flag that records it was heard, and who can say it.</summary>

@@ -2,8 +2,8 @@
  "schema": "hidden-harbours/character-options@2",
  "rig": "characterIsoRig10.js",
  "exportSymbol": "CharacterIso10",
- "derivedFromRigSha256": "35f9151cd2e2f6a89442e78a2d58813698610a6e8763c1cc12eef8caff2792c8",
- "posesDerivedFromRigSha256": "6a8499d7ff9457762dd54e74792508cf2887af16ad2b297c2ff15094fd052269",
+ "derivedFromRigSha256": "d4137d83d4679ce231f4362513b86d44b4beebedc75556538e6330e4f62887c8",
+ "posesDerivedFromRigSha256": "01efc3b7c4ee9c06054674ffff8b161b7674ae0cf92967e4784ab24099f0becb",
  "revision": "10.3",
  "authoring": "Generated from the rig's tables. Do not hand-edit.",
  "options": {

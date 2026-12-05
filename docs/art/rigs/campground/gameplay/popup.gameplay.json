@@ -1,0 +1,111 @@
+{
+ "schema": "hidden-harbours/nmc-key-scene-piece@1",
+ "generatedBy": "campground/bake.cjs",
+ "kind": "popup",
+ "scene": "keyscene.nmc_campground",
+ "units": "plan metres about the piece’s origin, e east, n north, z up, in its own unturned frame (dir 4, the show face south)",
+ "variants": [
+  {
+   "sprite": "NmcCamp_popup_d4_0b448652",
+   "dir": 4,
+   "options": {
+    "canvas": "canvasT",
+    "stripe": "burg"
+   },
+   "foot": [
+    -3.15,
+    4.39,
+    -2.94,
+    1.2
+   ],
+   "walk": "solid",
+   "collider": {
+    "shape": "box",
+    "box": [
+     -3.15,
+     3.15,
+     -1,
+     1
+    ]
+   },
+   "sortN": -1,
+   "lights": [
+    {
+     "at": [
+      0.17,
+      -1.47,
+      1.9
+     ],
+     "colour": "#ffcf86",
+     "reachM": 3.2,
+     "intensity": 0.55,
+     "when": "dusk",
+     "castsShadows": true
+    }
+   ],
+   "anchors": {
+    "door": [
+     0.17,
+     -1,
+     0.45
+    ],
+    "hitch": [
+     4.25,
+     0,
+     0.41
+    ]
+   }
+  },
+  {
+   "sprite": "NmcCamp_popup_d0_0f3948c0",
+   "dir": 0,
+   "options": {
+    "canvas": "canvasG",
+    "stripe": "tealS"
+   },
+   "foot": [
+    -3.15,
+    4.39,
+    -2.94,
+    1.2
+   ],
+   "walk": "solid",
+   "collider": {
+    "shape": "box",
+    "box": [
+     -3.15,
+     3.15,
+     -1,
+     1
+    ]
+   },
+   "sortN": -1,
+   "lights": [
+    {
+     "at": [
+      0.17,
+      -1.47,
+      1.9
+     ],
+     "colour": "#ffcf86",
+     "reachM": 3.2,
+     "intensity": 0.55,
+     "when": "dusk",
+     "castsShadows": true
+    }
+   ],
+   "anchors": {
+    "door": [
+     0.17,
+     -1,
+     0.45
+    ],
+    "hitch": [
+     4.25,
+     0,
+     0.41
+    ]
+   }
+  }
+ ]
+}

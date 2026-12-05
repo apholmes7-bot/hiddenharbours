@@ -558,6 +558,19 @@ namespace HiddenHarbours.Core
         /// (<see cref="PhotoAlbumRows"/>). Older saves start with an empty album.
         /// </summary>
         public List<PhotoRecordDto> Photos = new();
+
+        // ---- save v29: relationships (owner 2026-12-04: "yes build relationships properly, save change is
+        // fine") ------------------------------------------------------------------------------------------
+        // ONE bump carrying exactly this list. How people stand with the player and each other is shaped by
+        // what the player did, so it cannot be recomputed. Rows in SaveRowsV29.cs.
+
+        /// <summary>
+        /// <b>How every pair in the web of ties stands</b>, one row per pair in ordinal pair order: the two ids
+        /// and the hidden strength (<see cref="RelationshipPairDto"/>). Written by <see cref="RelationshipDays"/>
+        /// after each day's apply and laid over the shipped seeds on load. Added in v29
+        /// (<see cref="RelationshipSaveRows"/>). Older saves start with none: everyone stands as seeded.
+        /// </summary>
+        public List<RelationshipPairDto> RelationshipPairs = new();
     }
 
     /// <summary>

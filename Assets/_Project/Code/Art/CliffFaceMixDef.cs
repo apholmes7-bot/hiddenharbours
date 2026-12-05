@@ -99,6 +99,18 @@ namespace HiddenHarbours.Art
         [Tooltip("The narrowest bite a walker may enter, metres: narrower bites in the foot are filled in the collision " +
                  "(his foot is 0.7 m across), so nobody wedges in a notch.")]
         [Min(0f)] public float MinBiteMetres = 1f;
+        [Tooltip("Where the roughness is laid along each wall column instead of along the wall's outward normal (owner " +
+                 "11 27: rough AND vertical, and no face folds over itself). On a steep east or west wall the columns run " +
+                 "nearly along the brow on screen, so a push across them swings one column over the next and folds the " +
+                 "face. Slid down its own column by the push over the column's facing, a point lands on the same line " +
+                 "out from the brow, so the outline keeps the jag at full depth, but no column can cross another. " +
+                 "x = at or under this facing, all along the column; y = at or over it, all along the outward normal (a " +
+                 "south wall, as it always was); a smooth step between. (0, 0) = off; (1, 1) = every wall. A blend " +
+                 "still pushes part of the way across the column, so it can fold; every wall along its column cannot.")]
+        public Vector2 ColumnPushFacing = Vector2.zero;
+        [Tooltip("The least facing a column slide is worked out at: the slide is the push over the facing, so a column " +
+                 "almost square to its outward normal would slide without end. Under it the outline takes less of the jag.")]
+        [Range(0.01f, 1f)] public float ColumnPushLeastFacing = 0.2f;
         [Tooltip("How much of the roughness (the jag, and the rib warp's change of depth) a wall takes by how it faces " +
                  "the camera. The measure is how far a station's outward push runs along its drawn column: 1 on a south " +
                  "wall, near 0 on a steep east or west wall, where a push drags the rock sideways across a face that is " +
@@ -183,6 +195,17 @@ namespace HiddenHarbours.Art
                  "unrotated (owner 11 27: the bends did not read as pixel art). Off = they are laid down the column.")]
         public bool StepShearedWalls = false;
 
+        [Tooltip("A wall laid on the screen grid (facing across the screen, or stepped) hangs its turf lip in upright " +
+                 "columns of whole ground texels, each moved by whole texels to follow its brow, instead of the rigid strip " +
+                 "laid along the brow that sheared every texel wherever the brow slanted (owner 11 26: no mixels). " +
+                 "Off = the strip is laid along the brow as it was.")]
+        public bool ColumnTurfLips = false;
+
+        [Tooltip("The least share of a wall's stretches whose face is drawn more down the screen than across it for its " +
+                 "lip to be laid in columns. A wall drawn sideways keeps the strip laid along its brow: turned a quarter " +
+                 "round, the strip's level soil and rock would stand as upright stripes.")]
+        [Range(0f, 1f)] public float ColumnTurfLipDownShare = 0.5f;
+
         [Tooltip("A stepped wall's bed runs, in ground texels: a run holds its level at least x long, ends once the brow " +
                  "has drifted StepJogTexels from it, and never runs past y. x 0 = no runs: the bedding steps a texel " +
                  "wherever the brow does (owner 11 27, round three: long hand-pixelled steps, not a mosaic).")]
@@ -204,10 +227,34 @@ namespace HiddenHarbours.Art
         [Tooltip("Rows a tide mark is tall, in ground texels: wet dark basalt, level along the wall.")]
         [Min(0)] public int TideMarkTexels = 2;
 
+        [Header("Broken ledges down the face (owner 11 27: keep the verticality; count 0 = off)")]
+        [Tooltip("How many ledges cross a wall's face, at even shares of its depth (0 to 4). Each is a few rows lit over " +
+                 "a few rows of shade, so the face reads as a near-vertical wall broken by ledges, not a slope.")]
+        [Range(0, 4)] public int LedgeTierCount = 0;
+        [Tooltip("How far a run's ledge wanders up or down, as a share of the face's depth.")]
+        [Range(0f, 0.5f)] public float LedgeTierJitter = 0.04f;
+        [Tooltip("The share of a ledge's runs that are drawn, 0 to 1: the rest are gaps, so a ledge breaks off.")]
+        [Range(0f, 1f)] public float LedgeTierShare = 0.6f;
+        [Tooltip("A run's length along the wall, in ground texels, min and max.")]
+        public Vector2Int LedgeTierRunTexels = new Vector2Int(10, 40);
+        [Tooltip("Rows of a ledge's lit top, in ground texels (one band lighter).")]
+        [Min(0)] public int LedgeTierLitRows = 1;
+        [Tooltip("Rows of shade under a ledge's lip, in ground texels (one band darker, and LedgeTierShadeTiers tiers).")]
+        [Min(0)] public int LedgeTierShadeRows = 2;
+        [Tooltip("How many shade tiers down the shade under a ledge's lip is drawn (1 or 2).")]
+        [Range(1, 2)] public int LedgeTierShadeTiers = 1;
+
         [Header("The bank's own lip (owner 11 27: banks with no wall read tall)")]
         [Tooltip("The strip a bank with no cliff wall hangs, where it differs from the wall's (its own rock riser under the " +
                  "soil). None = the bank hangs the wall's TurfLip.")]
         public CliffTurfLipDef ShoreBrowTurfLip;
+        [Tooltip("The short strip a bank with no wall hangs where it faces across the screen or away from it (no face is " +
+                 "seen there, only the turf's edge: the fringe, the rolled sod and its shade), laid a quarter turn or a " +
+                 "mirror round so no texel is sheared (ShoreBrowLipMath.Facing). None = those banks hang no lip.")]
+        public CliffTurfLipDef ShoreBrowEdgeTurfLip;
+        [Tooltip("Whether the edge strip is also hung on the banks that face ACROSS the screen, laid a quarter turn round " +
+                 "(its blades then lie sideways, over the edge). Off = only the banks facing away hang it.")]
+        public bool ShoreBrowEdgeAcross = true;
         [Tooltip("The strip a wall NOT laid on the screen grid hangs (the stepped walls: a rock riser and a grass terrace " +
                  "between tiers). None = it hangs TurfLip like every wall.")]
         public CliffTurfLipDef ShearedTurfLip;
@@ -221,6 +268,35 @@ namespace HiddenHarbours.Art
         [Range(0f, 1f)] public float LedgeContrastKeep = 1f;
         [Tooltip("The brightness the spread is drawn in toward (linear luma, 0 to 1).")]
         [Range(0f, 1f)] public float LedgeCalmPivot = 0.12f;
+
+        [Header("Marine growth in the tidal band (owner 12 03: the foot reads apart from the face; facing (0, 0) = off)")]
+        [Tooltip("The compass bearings of a wall's outward face that carry growth, from x to y degrees (clockwise). " +
+                 "(0, 0) = off. The growth is fixed to elevation, so it sits where the tide works the rock and is " +
+                 "drawn under the water's own tint where the sea covers it.")]
+        public Vector2 GrowthFacingDegrees = Vector2.zero;
+        [Tooltip("Elevation (m above chart datum) at and below which the growth is at full cover: the foot of the band.")]
+        public float GrowthFootMetres = -2.2f;
+        [Tooltip("Top of the weed (lowest zone), m. Rockweed and green weed below it, mussel clusters above.")]
+        public float GrowthWeedTopMetres = -1f;
+        [Tooltip("Top of the mussel clusters, m. Barnacle speckle above it.")]
+        public float GrowthMusselTopMetres = 0.2f;
+        [Tooltip("Top of all growth, m: nothing grows above it (keep it at or under the rub band's top, high water).")]
+        public float GrowthTopMetres = 1f;
+        [Tooltip("Cover at the foot, 0 to 1: x weed, y mussels, z barnacles.")]
+        public Vector3 GrowthCover = new Vector3(0.8f, 0.75f, 0.4f);
+        [Tooltip("Share of the cover lost by the top of the band, 0 to 1 (denser low, thinner high).")]
+        [Range(0f, 1f)] public float GrowthThinning = 0.5f;
+        [Tooltip("Flat steps the thinning is drawn in (no smooth ramp).")]
+        [Range(1, 8)] public int GrowthSteps = 4;
+        [Tooltip("A weed tuft and a mussel cluster are this many ground texels a side, frayed at their edges.")]
+        [Range(1, 4)] public int GrowthClusterTexels = 2;
+        [Tooltip("The brightness of lit rock the growth colours are drawn at (linear luma): brighter rock draws them " +
+                 "brighter, shaded rock darker, so they keep the face's light steps.")]
+        [Range(0.05f, 1f)] public float GrowthReferenceLuma = 0.35f;
+        public Color GrowthWeedColour = new Color(0.36f, 0.37f, 0.15f, 1f);
+        public Color GrowthWeedGreenColour = new Color(0.22f, 0.33f, 0.17f, 1f);
+        public Color GrowthMusselColour = new Color(0.10f, 0.12f, 0.19f, 1f);
+        public Color GrowthBarnacleColour = new Color(0.74f, 0.73f, 0.67f, 1f);
 
         [TextArea] public string Why = "";
 

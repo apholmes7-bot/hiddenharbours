@@ -50,8 +50,6 @@ namespace HiddenHarbours.Tests.EditMode
         // Resolving one requires removing its exception and updating licence-counter-rules.md.
         private static readonly Dictionary<string, string> KnownLicenceGaps = new()
         {
-            { "fish.lobster", "L0a: the unlisted limited-fishery class licence has not been authored" },
-            { "fish.rock_crab", "L0a: the unlisted limited-fishery class licence has not been authored" },
             { "fish.green_crab", "the proposed cheap counter licence has no chosen class" },
             { "fish.striped_bass", "the proposed first-week counter licence has not been authored" },
             { "fish.mackerel", "ordinary rod-fish licence grouping is undecided" },
@@ -290,7 +288,10 @@ namespace HiddenHarbours.Tests.EditMode
             {
                 StringAssert.IsMatch("^license\\.[a-z][a-z0-9_]*$", l.Id);
                 Assert.IsTrue(ids.Add(l.Id), "duplicate licence " + l.Id);
-                Assert.IsNotEmpty(l.PermittedSpeciesIds, l.Id + " must name what it permits");
+                // A limited-class licence (never sold over a counter) may gate nothing until its gate is
+                // ruled; an ordinary counter licence that permits nothing is a fee for nothing.
+                if (l.SoldOverCounter)
+                    Assert.IsNotEmpty(l.PermittedSpeciesIds, l.Id + " must name what it permits");
                 foreach (string species in l.PermittedSpeciesIds)
                 {
                     Assert.IsFalse(string.IsNullOrEmpty(species), l.Id + " has an empty permission");
@@ -346,6 +347,8 @@ namespace HiddenHarbours.Tests.EditMode
             {
                 ClamId + "/ClamFork", MusselId + "/ClamFork", OysterId + "/ClamFork",
                 CodId + "/Handline", CodId + "/Longline",
+                // The limited class (owner ruling 2026-12-04): lobster and rock crab need their licences.
+                "fish.lobster/Trap", "fish.rock_crab/Trap",
             }, gatedMethods, "update the documented gate inventory when permissions change");
         }
 
@@ -363,6 +366,7 @@ namespace HiddenHarbours.Tests.EditMode
                 "cod is sold over the island counter and at Nine Mile Creek, nowhere else");
 
             var covered = new HashSet<string>();
+            var limited = new HashSet<string>();
             var missing = new HashSet<string>();
             var all = ShippedLicences();
             foreach (var fish in ShippedFish().Values)
@@ -374,16 +378,25 @@ namespace HiddenHarbours.Tests.EditMode
                     covered.Add(fish.Id);
                     continue;
                 }
+                // A limited-class licence is never offered over any counter: on the island that catch is
+                // kept only under the old fisher's arrangement (owner ruling 2026-12-04).
+                if (required != null && !Licence(required).SoldOverCounter)
+                {
+                    limited.Add(fish.Id);
+                    continue;
+                }
                 missing.Add(fish.Id);
                 Assert.IsNull(required, fish.Id + " acquired a gate but still has no island offer");
                 Assert.IsTrue(KnownLicenceGaps.TryGetValue(fish.Id, out string reason), fish.Id);
                 Assert.IsNotEmpty(reason, fish.Id);
             }
             CollectionAssert.AreEquivalent(new[] { ClamId, MusselId, OysterId, CodId }, covered);
+            CollectionAssert.AreEquivalent(new[] { "fish.lobster", "fish.rock_crab" }, limited,
+                "the limited class at St Peters is lobster and rock crab");
             Assert.AreEqual(CodLicenceId, CatchLicensePolicy.RequiredLicenseFor(CodId, all));
             CollectionAssert.AreEquivalent(new[]
             {
-                "fish.lobster", "fish.rock_crab", "fish.green_crab", "fish.striped_bass",
+                "fish.green_crab", "fish.striped_bass",
                 "fish.mackerel", "fish.atlantic_herring", "fish.rainbow_smelt", "fish.winter_flounder",
                 "fish.atlantic_surf_clam", "fish.northern_quahog",
             }, missing, "update the first-week exception table with any content resolution");

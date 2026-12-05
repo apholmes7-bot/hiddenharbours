@@ -1,0 +1,47 @@
+{
+ "schema": "hidden-harbours/nmc-key-scene-piece@1",
+ "generatedBy": "north-creek-bake/bake.cjs",
+ "kind": "dockBench",
+ "scene": "keyscene.nmc_north_creek",
+ "units": "plan metres about the piece’s origin, e east, n north, z up, in its own unturned frame (dir 4, the show face south)",
+ "variants": [
+  {
+   "sprite": "NmcCreek_dockBench_d4_8094dd2e",
+   "dir": 4,
+   "options": {
+    "m": "trimW"
+   },
+   "kind": "dockBench",
+   "foot": [
+    -0.75,
+    0.75,
+    -0.25,
+    0.25
+   ],
+   "walk": "solid",
+   "collider": {
+    "shape": "box",
+    "box": [
+     -0.75,
+     0.75,
+     -0.25,
+     0.25
+    ]
+   },
+   "sortN": -0.25,
+   "lights": [],
+   "anchors": {
+    "seat": [
+     0,
+     0.05,
+     0.44
+    ],
+    "stand": [
+     0,
+     -0.7,
+     0
+    ]
+   }
+  }
+ ]
+}

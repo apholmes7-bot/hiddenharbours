@@ -1,0 +1,97 @@
+{
+ "schema": "hidden-harbours/nmc-key-scene-piece@1",
+ "generatedBy": "north-creek-bake/bake.cjs",
+ "kind": "gangway",
+ "scene": "keyscene.nmc_north_creek",
+ "units": "plan metres about the piece’s origin, e east, n north, z up, in its own unturned frame (dir 4, the show face south)",
+ "variants": [
+  {
+   "sprite": "NmcCreek_gangway_d4_328b555f",
+   "dir": 4,
+   "options": {
+    "len": 1.5,
+    "w": 1.2,
+    "drop": 0.71
+   },
+   "kind": "gangway",
+   "foot": [
+    -0.6,
+    0.6,
+    -1.5,
+    0
+   ],
+   "walk": "over",
+   "collider": null,
+   "sortN": -1.5,
+   "lights": [],
+   "anchors": {
+    "top": [
+     0,
+     0,
+     0
+    ],
+    "foot": [
+     0,
+     -1.5,
+     -0.71
+    ],
+    "path": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      -1.5,
+      -0.71
+     ]
+    ]
+   }
+  },
+  {
+   "sprite": "NmcCreek_gangway_d4_c8453a05",
+   "dir": 4,
+   "options": {
+    "len": 2,
+    "w": 1.2,
+    "drop": 2.22
+   },
+   "kind": "gangway",
+   "foot": [
+    -0.6,
+    0.6,
+    -2,
+    0
+   ],
+   "walk": "over",
+   "collider": null,
+   "sortN": -2,
+   "lights": [],
+   "anchors": {
+    "top": [
+     0,
+     0,
+     0
+    ],
+    "foot": [
+     0,
+     -2,
+     -2.22
+    ],
+    "path": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      -2,
+      -2.22
+     ]
+    ]
+   }
+  }
+ ]
+}

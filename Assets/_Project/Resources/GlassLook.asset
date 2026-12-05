@@ -60,6 +60,20 @@ MonoBehaviour:
     Wobble: 0.35
     Speed: 0
     HeightShare: 1
+  _floodLens:
+    CoreFraction: 0.35
+    RimPixels: 1
+    Whiten: 0
+    ColouredWhiten: 0
+    RimLevel: 0.6
+    Tail: 0.2
+    TailScale: 0.14
+    Bands: 3
+    HotFraction: 0.4
+    BodyLevel: 0.8
+    BodyWhiten: 0
+    RimFade: 0.5
+  _floodBloomShare: 0.5
   _panes:
     HeadLevel: 0.62
     SillLevel: 1

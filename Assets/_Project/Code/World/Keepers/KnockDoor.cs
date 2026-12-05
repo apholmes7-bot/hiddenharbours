@@ -27,17 +27,25 @@ namespace HiddenHarbours.World
         public int Priority => InteractPriority.Fixture;
         public InteractContext Contexts => InteractContext.OnFoot;
         public bool RequiresFacing => false;
-        public bool IsAvailable => _def != null;
+        /// <summary>Nothing to knock on while the keeper is standing in the doorway: then he is the one to talk to.</summary>
+        public bool IsAvailable => _def != null && (_household == null || !_household.IsAnswering);
 
         /// <summary>The cue a knock raises now.</summary>
         public string CueNow => _def == null ? string.Empty : _def.CueFor(_household != null && _household.IsIndoors);
 
         public void Interact(in InteractActor actor) => Knock();
 
-        /// <summary>Knock once: raise the cue for whoever is (or is not) home.</summary>
+        /// <summary>Knock once: raise the cue for whoever is (or is not) home. A keeper who answers at night comes
+        /// to the door, and is then talked to like anyone met in the open.</summary>
         public void Knock()
         {
             if (_household != null) _household.Stand();
+            if (_def != null && _def.Answers && _household != null && _household.IsIndoors &&
+                _household.AnswerDoor(_def.AnswerStationId, _def.AnswerGameMinutes))
+            {
+                if (!string.IsNullOrEmpty(_def.AnsweredCueId)) EventBus.Publish(new InnerVoiceCue(_def.AnsweredCueId));
+                return;
+            }
             string cue = CueNow;
             if (!string.IsNullOrEmpty(cue)) EventBus.Publish(new InnerVoiceCue(cue));
         }

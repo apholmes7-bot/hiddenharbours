@@ -12,6 +12,75 @@ namespace HiddenHarbours.Player
         private static bool MeshPerformanceOn =>
             GameServices.Config != null && GameServices.Config.MeshFishingAndDig;
 
+        /// <summary>The landing's look: the wired Def, else the shipped one under Resources (null = the old look).</summary>
+        public PlayerRodLookDef RodLook =>
+            _rodLook != null ? _rodLook : _rodLookConfigured ? null : PlayerRodLookDef.Shipped;
+
+        private bool _rodLookConfigured;
+
+        /// <summary>Wire the landing's look directly (tests / a builder). Null here means NO look (the plain land
+        /// clip, no beat), not the Resources lookup an unwired component falls back to.</summary>
+        public void ConfigureRodLook(PlayerRodLookDef look)
+        {
+            _rodLook = look;
+            _rodLookConfigured = true;
+        }
+
+        /// <summary>True while the landed fish is in the picture: the Landed result, and the show-catch beat after
+        /// it while he stands. The rod presenter draws the fish on the line and in his hand while this holds.</summary>
+        public bool LandingRunning => _landingSeconds >= 0f && _pose == FishingPose.Land;
+
+        /// <summary>Seconds since the Landed result began (-1 when no landing is in the picture).</summary>
+        public float LandingSeconds => LandingRunning ? _landingSeconds : -1f;
+
+        /// <summary>The landing's pose this instant (the lift, the beat's stage, the fish's roll to the camera).</summary>
+        public PlayerLandingPose LandingPose =>
+            LandingRunning ? PlayerLandingBeat.Evaluate(RodLook, _landingSeconds) : default;
+
+        /// <summary>After the Landed result: does the beat still play? Only the mesh figure plays it (the sprite
+        /// sheets have no show-catch), only until it is done, and never once he walks.</summary>
+        private bool LandingDrawnOn()
+        {
+            PlayerLandingPose pose = PlayerLandingBeat.Evaluate(RodLook, _landingSeconds);
+            return PlayerLandingBeat.RunsOn(_phase, pose.Running, MeshPerformanceOn && SkinDrawsLandingBeat(),
+                                            !IsStationary);
+        }
+
+        /// <summary>Does his skin carry every clip the beat steps through (the lift, the turn, the show, the
+        /// stow)? A skin that lacks one hands back at the end of the result, as before the look.</summary>
+        private bool SkinDrawsLandingBeat()
+        {
+            PlayerRodLookDef look = RodLook;
+            if (look == null) return false;
+            ResolveIsoSkin();
+            CharacterSkinDef skin = _isoSkin != null && _isoSkin.Visual != null ? _isoSkin.Visual.Skin : null;
+            if (skin == null || !skin.IsUsable()) return false;
+            if (!Draws(skin, look.LandClipKey)) return false;
+            ShowCatchScript s = look.ShowCatch;
+            return !s.Enabled || ((string.IsNullOrEmpty(s.TurnClipKey) || Draws(skin, s.TurnClipKey)) &&
+                                  Draws(skin, s.ClipKey) && Draws(skin, s.StowClipKey));
+        }
+
+        private static bool Draws(CharacterSkinDef skin, string key) =>
+            !string.IsNullOrEmpty(key) && skin.DrawsAsMesh(key) && skin.TryGetClip(key, out _);
+
+        /// <summary>The landing's clip, frame and heading off his own, when the look draws one on this skin.</summary>
+        private bool TryLandingMeshPose(CharacterSkinDef skin, float baseHeading, out string key, out int frame,
+                                        out float heading)
+        {
+            key = null; frame = 0; heading = baseHeading;
+            if (!LandingRunning) return false;
+            PlayerRodLookDef look = RodLook;
+            PlayerLandingPose pose = PlayerLandingBeat.Evaluate(look, _landingSeconds);
+            if (string.IsNullOrEmpty(pose.StateKey) || !skin.DrawsAsMesh(pose.StateKey) ||
+                !skin.TryGetClip(pose.StateKey, out var clip) || !clip.KeysWellFormed(skin.BoneCount)) return false;
+            key = pose.StateKey;
+            frame = PlayerFishingAnimMath.ScrubFrame(pose.Scrub01, clip.FrameCount);
+            heading = baseHeading + PlayerLandingBeat.TurnToCameraOffset(baseHeading, pose.Turn01,
+                                                                        look.ShowCatch.TurnDegrees);
+            return true;
+        }
+
         /// <summary>The sprite performance remains live underneath the mesh, ready for any fallback.</summary>
         public bool HasBodyPerformance => isActiveAndEnabled &&
             (_active || (MeshPerformanceOn && _digElapsed >= 0f));
@@ -58,6 +127,13 @@ namespace HiddenHarbours.Player
                 if (_isoSkin.SuspensionCount != 1) return false;
                 key = PlayerFishingAnimMath.StateKeyFor(_pose);
                 heading = (_rowsAreCounterClockwise ? -1f : 1f) * _row * (360f / Directions);
+                // The landing on its own clips (the lift beside him, the turn, the show, the stow); a skin that
+                // lacks them keeps the plain land clip below.
+                if (TryLandingMeshPose(skin, heading, out string landKey, out int landFrame, out float landHeading))
+                {
+                    key = landKey; frame = landFrame; heading = landHeading;
+                    return true;
+                }
             }
             else
             {

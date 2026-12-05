@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c338cb510e6d4fb89919740b7b454afa, type: 3}
+  m_Name: CliffTurfLip_StPetersEdge
+  m_EditorClassIdentifier: 
+  Id: clifflip.st_peters_edge
+  PainterScriptPath: docs/art/rigs/px-cliff-styles/pxCliffTurfLip.js
+  OutputPath: Assets/_Project/Art/Terrain/CliffStyles/TurfLip/TurfLip_Edge.png
+  Strip: {fileID: 2800000, guid: aac1573b80fd4c77681e969b4d3f00bd, type: 3}
+  StripTexels: {x: 2048, y: 32}
+  LineRow: 8
+  Seed: 9131
+  Fringe: {x: 1, y: 4}
+  FringeShare: 0.55
+  Sod: {x: 2, y: 4}
+  TornShare: 0.06
+  Shade: {x: 3, y: 6}
+  ClumpGap: {x: 10, y: 30}
+  ClumpHalf: {x: 3, y: 7}
+  Hang: {x: 8, y: 14}
+  Short: {x: 2, y: 5}
+  Apron: {x: 0, y: 0}
+  StoneShare: 0
+  RootShare: 0
+  Root: {x: 0, y: 0}
+  SlumpGap: {x: 0, y: 0}
+  SlumpDrop: {x: 0, y: 0}
+  TuftGap: 0
+  Grass:
+  - '#253832'
+  - '#334333'
+  - '#445338'
+  - '#565f40'
+  - '#707959'
+  Soil:
+  - '#2a1c16'
+  - '#3d2a20'
+  - '#573b30'
+  - '#6c4c38'
+  - '#8b6a50'
+  Straw: '#9a8d58'
+  Stone: '#8a8478'
+  ShadeColour: '#160d0a'
+  ShadeAlpha: {x: 190, y: 110}
+  RockRiser: {x: 0, y: 0}
+  RockJointGap: {x: 7, y: 15}
+  RockToeShade: 2
+  Rock:
+  - '#2d2828'
+  - '#59382d'
+  - '#7c513a'
+  - '#955a3d'
+  - '#ad7856'
+  RockJointShare: 1
+  RockBedGap: {x: 0, y: 0}
+  RockLedgeRun: {x: 8, y: 28}
+  RockLedgeShare: 0.7
+  RockTierBackShare: 0.45
+  TerraceRows: {x: 0, y: 0}
+  TerraceShade: 3
+  RiserFadeMetres: 0
+  InlandShiftRows: 0
+  Why: 'Overnight round (owner 11 26, a real turf lip on the brow): a bank that faces
+    across the screen or away from it shows no face, only the edge of its turf. This
+    short strip is that edge, the fringe, the rolled sod and the shade it throws,
+    with no soil apron and no riser, laid a quarter turn or a mirror round on such
+    banks so no texel is sheared.'

@@ -90,7 +90,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
             string shader=System.IO.File.ReadAllText("Assets/_Project/Art/Shaders/HiddenHarboursHullSunShadow.shader");
             StringAssert.Contains("if(a<=0.5/255.0||!own)discard;",shader);
             StringAssert.Contains("if (a > 0.5/255.0 && own) discard;",shader);
-            StringAssert.Contains("Stencil { Ref [_StencilRef] Comp [_StencilComp] Pass [_StencilPass] }",shader);
+            StringAssert.Contains("Stencil { Ref [_StencilRef] ReadMask 127 WriteMask 127 Comp [_StencilComp] Pass [_StencilPass] }",shader);
         }
         [Test] public void WarmUpdates_AllocateZeroManagedBytes()
         {

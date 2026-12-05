@@ -308,7 +308,8 @@ namespace HiddenHarbours.Tests.EditMode
         private static SeaPaletteState LivePalette()
             => new SeaPaletteState(MatColor("_PaletteDeep"), MatColor("_PaletteMid"),
                                    MatColor("_PaletteShallow"), MatColor("_PaletteFoam"),
-                                   MatFloat("_WakeBodyLift"), MatFloat("_WakeBodyWhiten"), default);
+                                   MatFloat("_WakeBodyLift"), MatFloat("_WakeBodyWhiten"),
+                                   1f - MatFloat("_WakeBodyLiftChroma"), default);
 
         /// <summary>
         /// The water the surf band rides on (W4-1, design 3A: the walk ends ON its water). Water.mat's

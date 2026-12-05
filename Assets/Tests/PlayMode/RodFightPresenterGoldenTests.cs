@@ -451,6 +451,10 @@ namespace HiddenHarbours.Tests.PlayMode
             rod.Configure(rodStates, new[] { 0, 1, 7 }, null,
                           species ?? new[] { Species(Bass, 3.1f), Species(Cod, 5.59f) },
                           landMid, landRight, 4, Sheet("splash", 1, 7), Cell("ripple"));
+            // The recording pins the shared pieces as they draw with the fixture's own splash and lob: the rod's
+            // look (the angler's flight, the current splash, the landing; PlayerRodLookTests) is configured off.
+            rod.ConfigureRodLook(null);
+            anim.ConfigureRodLook(null);
         }
 
         FishSpeciesVisual Species(string id, float kg)

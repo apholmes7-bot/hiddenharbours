@@ -307,6 +307,13 @@ namespace HiddenHarbours.Art
             DrawnWaveScale = Mathf.Max(1e-4f, drawnWaveScale);
         }
 
+        /// <summary>The water's sheet sweep, mirrored for the deposit so the foam it lays arrives with the sheet:
+        /// x = metres per second (0 = off), y = metres seaward of the waterline it starts, z = the shore slope
+        /// floor, w = the ground frame's scale (m). Published by <c>WaterSurface</c> from the live material.</summary>
+        public static Vector4 SurfDepositSweep { get; private set; }
+
+        public static void PublishSurfDepositSweep(Vector4 sweep) => SurfDepositSweep = sweep;
+
         public static void PublishDriftVelocity(Vector2 metresPerSecond)
         {
             DriftVelocity = metresPerSecond;
@@ -687,6 +694,8 @@ namespace HiddenHarbours.Art
         public static readonly int AgeDecay = Shader.PropertyToID("_HHFoamAgeDecay");
         /// <summary>ADR 0040 rev 3: the bore's deposit — x = strength, y = the drawn wave scale, z = dt.</summary>
         public static readonly int SurfDeposit = Shader.PropertyToID("_HHSurfDeposit");
+        /// <summary>The deposit's arrival sweep — x = m/s, y = start metres, z = slope floor, w = ground scale.</summary>
+        public static readonly int SurfDepositSweep = Shader.PropertyToID("_HHSurfDepositSweep");
 
         /// <summary>PR 11b: per-slot dispersal track, nodes 0 and 1 — <c>xy</c> = the transom now,
         /// <c>zw</c> = one fifth of the reach astern (world m).</summary>

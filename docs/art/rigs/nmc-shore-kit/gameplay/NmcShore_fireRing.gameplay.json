@@ -1,0 +1,114 @@
+{
+ "schema": "hidden-harbours/nmc-shore-piece@1",
+ "generatedBy": "nmc-shore-kit/bake.cjs, NmcShorePieces 0.1 (the shore kit, 12-04)",
+ "key": "NmcShore_fireRing",
+ "piece": "fireRing",
+ "kit": "NmcSetPieces 1.4.0, fireRing",
+ "name": "the beach fire ring below the point estate (the kit’s fireRing), cold by day, lit on a summer night",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.nmc_south_shore",
+  "keyscene.nmc_shore_lane"
+ ],
+ "ids": [
+  "prop.nmc_south_shore_fire",
+  "prop.nmc_shore_lane_fire"
+ ],
+ "units": "metres, the piece’s own frame: +e east (right), +n north (away from the camera), +z up from its ground point (the pivot); the show face is south",
+ "sprite": {
+  "file": "NmcShore_fireRing.png",
+  "w": 48,
+  "h": 40,
+  "pivotPx": [
+   23,
+   24
+  ],
+  "pivotUnity": [
+   0.479167,
+   0.4
+  ],
+  "ppu": 32,
+  "dir": 0,
+  "night": "NmcShore_fireRing_night.png"
+ },
+ "bounds": {
+  "x": [
+   -0.703,
+   0.74
+  ],
+  "y": [
+   -0.711,
+   0.711
+  ],
+  "z": [
+   0,
+   0.32
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "layer": "floor",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -0.6,
+     -0.6
+    ],
+    [
+     0.6,
+     -0.6
+    ],
+    [
+     0.6,
+     0.6
+    ],
+    [
+     -0.6,
+     0.6
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -0.6,
+  "pivotYOffsetUnits": -0.386,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "stations": [],
+ "options": {
+  "lit": false
+ },
+ "light": {
+  "emitters": [
+   "lamp"
+  ],
+  "when": "dusk to dawn (the game’s lamp rule)",
+  "lights": [
+   {
+    "at": [
+     0,
+     0,
+     0.6
+    ],
+    "px": [
+     23,
+     9.292
+    ],
+    "colour": "#ffa04a",
+    "intensity": 0.95,
+    "reachM": 6.5,
+    "when": "night",
+    "castsShadows": true,
+    "pool": true
+   }
+  ]
+ },
+ "faces": "any"
+}

@@ -1,0 +1,58 @@
+'use strict';
+/* check-kit.cjs: the shore kit and its bake. Node 18+, built-ins only.
+     node docs/art/rigs/nmc-shore-kit/checks/check-kit.cjs
+   Draws every picture again from the two key scene records and holds it against what is committed: the PNGs, the night
+   overlays, the sidecars, the manifest and the pin tables. One PASS or FAIL line per check, then one RESULT line. */
+const fs = require('fs'), path = require('path'), H = require('../lib/host.cjs'), BK = require('../bake.cjs'), KS = require('../lib/keyScene.cjs');
+let n = 0, bad = 0; const row = (ok, id, msg) => { n++; if (!ok) bad++; console.log((ok ? 'PASS' : 'FAIL') + '  ' + id + (msg ? '  ' + msg : '')); };
+const ART = path.join(H.ROOT, BK.ART), today = JSON.parse(fs.readFileSync(path.join(ART, 'nmcShore.today.json'), 'utf8')), ctx = H.load(), P = BK.plan(), done = BK.drawAll(ctx, P);
+const tsv = (f) => fs.readFileSync(path.join(H.KIT, 'pins', f), 'utf8').trim().split('\n').slice(1).map(l => l.split('\t'));
+
+// 1. sources: the kit scripts and the two records are the ones the bake read
+row(JSON.stringify(today.kit.scripts) === JSON.stringify(H.scriptHashes()), 'scripts', 'the manifest’s script hashes are the files on disk');
+row(P.scenes.every(s => today.scenes.find(t => t.id === s.id && t.sha256Lf === s.sha256Lf)), 'records', 'the manifest’s record hashes are the two KeySceneDef assets on disk');
+const DELIVERED = { 'plaza-stores/nmcStores.js': '823ce694e88354c29183bf2f1ac613bc5cb17ac2066ad05ec074601f576452c8', 'north-creek/nmcCreekHouses.js': 'e77506ca97083142c1656a7a1b0aa59935e5bc2699a9871daff034b21644abc3', 'south-shore/nmcShoreEstates.js': 'e9c245ba748caa6d5e4bad97657f64bb816cb2cdd14d143f99071a46292dc384' };
+row(Object.keys(DELIVERED).every(f => H.sha(H.lf(path.join(H.RIGS, f))) === DELIVERED[f]), 'delivered-kits', 'the three delivered kit files this bake draws through are byte for byte as delivered');
+row(ctx.NmcShoreLane.standIn === true && fs.readdirSync(path.join(H.RIGS, 'south-shore')).length === 1 && fs.readdirSync(path.join(H.RIGS, 'north-creek')).length === 1, 'stand-in', 'Shore Lane’s library is the stand-in, kept out of the delivered kits’ folders');
+
+// 2. rows: every row of both records is baked here or named as another rig’s
+const recRows = P.scenes.flatMap(s => s.rec.rows.map(r => r.id)), mfRows = today.rows.map(r => r.id).concat(today.notBakedHere.map(r => r.id));
+row(recRows.length === 106 && JSON.stringify(recRows.slice().sort()) === JSON.stringify(mfRows.slice().sort()), 'rows', recRows.length + ' record rows: ' + today.rows.length + ' on ' + today.sprites.length + ' sprites, ' + today.notBakedHere.length + ' drawn by boat and vehicle rigs');
+row(new Set(recRows).size === recRows.length && recRows.every(id => /^(structure|prop|boat|vehicle)\.nmc_[a-z0-9_]+$/.test(id)), 'ids', 'every row id is unique and type.snake_case');
+row(JSON.stringify(tsv('rows.tsv').map(r => r[0]).sort()) === JSON.stringify(recRows.slice().sort()) && tsv('sprites.tsv').length === today.sprites.length, 'pin-tables', 'pins/rows.tsv and pins/sprites.tsv list the same rows and sprites');
+
+// 3. each picture: drawn again, byte for byte the committed PNG; its night overlay; its sidecar; the look rules
+const isKey = (p, i) => BK.OLD_KEYLINES.some(k => p[i] === k[0] && p[i + 1] === k[1] && p[i + 2] === k[2]);
+let same = 0, sideOk = 0, edge = 0, pivot = 0, nightOk = 0, metaOk = 0, keyPx = 0, loneEdge = 0; const fails = [];
+for (const { sp, d, f } of done) { const file = path.join(ART, sp.name + '.png'), disk = fs.existsSync(file) ? fs.readFileSync(file) : null, fresh = H.png(f.w, f.h, f.day), pin = today.files[sp.name + '.png'];
+  if (disk && fresh.equals(disk) && pin && pin.sha256 === H.sha(disk) && pin.w === f.w && pin.h === f.h) same++; else fails.push(sp.name + ': png');
+  const img = disk ? H.unpng(disk) : { w: 0, h: 0, rgba: [] }, A = (x, y) => x >= 0 && y >= 0 && x < img.w && y < img.h && img.rgba[(y * img.w + x) * 4 + 3] > 0; let k = 0, half = 0;
+  for (let y = 0; y < img.h; y++) for (let x = 0; x < img.w; x++) { const i = (y * img.w + x) * 4, a = img.rgba[i + 3]; if (a !== 0 && a !== 255) half++; if (!a) continue; if (!(A(x - 1, y) && A(x + 1, y) && A(x, y - 1) && A(x, y + 1)) && isKey(img.rgba, i)) k++; }
+  keyPx += k; if (!k && !half) edge++; else fails.push(sp.name + ': ' + k + ' outline-coloured edge pixels, ' + half + ' half-transparent');
+  if (f.px >= 0 && f.px < f.w && f.py >= 0 && f.py <= f.h) pivot++; else fails.push(sp.name + ': pivot outside');
+  const nf = path.join(ART, sp.name + '_night.png'); if (f.night ? (fs.existsSync(nf) && H.png(f.w, f.h, f.night).equals(fs.readFileSync(nf))) : !fs.existsSync(nf)) nightOk++; else fails.push(sp.name + ': night overlay');
+  const sf = path.join(H.KIT, 'gameplay', sp.name + '.gameplay.json'), text = JSON.stringify(BK.sidecar(ctx, sp, d, f), null, 1) + '\n'; if (fs.existsSync(sf) && fs.readFileSync(sf, 'utf8').replace(/\r\n/g, '\n') === text && today.sidecars[sp.name + '.gameplay.json'] === H.sha(Buffer.from(text, 'utf8'))) sideOk++; else fails.push(sp.name + ': sidecar');
+  const meta = fs.existsSync(file + '.meta') ? fs.readFileSync(file + '.meta', 'utf8') : ''; if (/spritePixelsToUnits: 32\n/.test(meta) && /filterMode: 0\n/.test(meta) && meta.includes('width: ' + f.w + '\n') && meta.includes('height: ' + f.h + '\n') && /^guid: [0-9a-f]{32}$/m.test(meta)) metaOk++; else fails.push(sp.name + ': meta');
+  void loneEdge; }
+const N = done.length;
+row(same === N, 'png', same + '/' + N + ' sprites drawn again are byte for byte the committed PNGs and their pinned sha256');
+row(nightOk === N, 'night', nightOk + '/' + N + ' night overlays agree (present where a piece has lit parts, absent elsewhere, same size as the day sprite)');
+row(sideOk === N, 'sidecars', sideOk + '/' + N + ' sidecars written again are the committed files and their pinned sha256');
+row(metaOk === N, 'metas', metaOk + '/' + N + ' metas: 32 px a metre, point filter, the rect the whole PNG (one texel size everywhere)');
+row(pivot === N, 'pivot', pivot + '/' + N + ' pivots inside their PNG');
+row(edge === N && keyPx === 0, 'no-keyline', edge + '/' + N + ' sprites carry no pixel of a retired outline colour (#1a1c22, #101d21) on a silhouette edge, and no half-transparent pixel');
+const extra = fs.readdirSync(ART).filter(f => f.endsWith('.png') && !today.files[f]); row(extra.length === 0 && Object.keys(today.files).every(f => fs.existsSync(path.join(ART, f))), 'folder', 'the art folder holds exactly the manifest’s PNGs');
+
+// 4. the owner’s rules for houses and lamps
+const side = (name) => JSON.parse(fs.readFileSync(path.join(H.KIT, 'gameplay', name + '.gameplay.json'), 'utf8')), res = done.filter(q => BK.RESIDENCES.includes(q.sp.piece)).map(q => ({ q, s: side(q.sp.name) }));
+row(res.length === 9 && res.every(r => r.s.residence && r.s.residence.door && r.s.residence.glowingWindows >= 4 && r.q.f.night), 'residences', res.length + ' residences: each has a door, sashes that glow (' + res.map(r => r.s.residence.glowingWindows).join(', ') + ') and a night overlay');
+row(res.every(r => !r.s.residence.interior || (r.s.residence.interior.kitchen && r.s.residence.interior.bathroom)), 'kitchen-and-bathroom', res.filter(r => r.s.residence.interior).length + ' houses carry a room list in the record, each with a kitchen and a bathroom; ' + res.filter(r => !r.s.residence.interior).length + ' carry none yet');
+const lit = done.map(q => side(q.sp.name)).filter(s => s.light.lights.length); row(lit.length >= 10 && lit.every(s => s.light.lights.every(l => l.castsShadows === true && l.reachM > 0 && l.px.length === 2)), 'lights-cast-shadows', lit.length + ' sprites carry lights; every light casts shadows and has a reach and a pixel anchor');
+const lp = side('NmcShore_lampPost'); row(lp.light.lights.length === 1 && lp.sprite.night && lp.ids.length === 12 && lp.colliders.length === 1, 'lamp-post', 'the lantern post: one shadow-casting light at its lantern, a night overlay, a collider, 12 rows');
+row(done.every(q => { const s = side(q.sp.name); return s.walk && s.layer && Array.isArray(s.colliders) && s.sort && typeof s.sort.pivotYOffsetUnits === 'number' && s.foot.length === 2; }), 'gameplay', 'every sidecar has walk, layer, colliders, foot and sort');
+const src = ['nmcShorePieces.js', 'lib/shoreLaneLib.js', 'bake.cjs', 'README.md'].map(f => fs.readFileSync(path.join(H.KIT, f), 'utf8')).join('\n') + fs.readdirSync(path.join(H.KIT, 'gameplay')).map(f => fs.readFileSync(path.join(H.KIT, 'gameplay', f), 'utf8')).join('\n');
+row(!/\bpails?\b/i.test(src) && /bucket/.test(src), 'bucket', 'the word is bucket, nowhere pail');
+row(!/outline:\s*true|outline:\s*1\b/.test(fs.readFileSync(path.join(H.KIT, 'bake.cjs'), 'utf8')) && today.bake.outline === false, 'outline-off', 'the bake asks for no outline');
+for (const f of fails.slice(0, 20)) console.log('  ' + f);
+console.log('RESULT ' + (bad ? 'FAIL' : 'PASS') + '  ' + (n - bad) + '/' + n + ' checks');
+process.exit(bad ? 1 : 0);
