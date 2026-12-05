@@ -323,3 +323,32 @@ Every art draft:
 5. In your Status section say: merged main at which commit, what you re-baked, anything that conflicted, and any picture that still shows dots or outlines. Then stop. Drafts stay drafts.
 
 1715 (the island depth audit): two things changed since your document. Mussel and oyster picking is being built now (four beds on the south-west ledge by the west trail, bare at low water, kept for the play session only for now). The player can now carry a tool in one hand and a bucket in the other; "needs both hands" exists as data but no container uses it yet, so suggest which island containers should be liftable and two-handed. Update the order of work, then stop.
+
+
+# Round 10 (12-05, evening): answers to the eleven questions listed on 1691, and to 1711
+
+Thank you: every draft reported Round 9 done. Main has since moved to e62ec8da84 (carrying a tool and a bucket together; flat tones and paint schemes on every vehicle). Nothing in it changes art sources, so no second merge is needed now.
+
+## The eleven questions (listed on 1691)
+1. **1691, gooseneck lamps over the CANNERY lettering:** keep them. The cannery is rustic, and a gooseneck with a warm incandescent lamp is right for it. Record them as incandescent.
+2. **1685, Hector Bernard's oilskins:** change them. Every villager's outfit is unique, including against what the character creator offers. Give him oilskins in a colour the creator does not offer (for example a faded olive or brown tarred set) and a collar to suit.
+3. **1686, crates:** the even two-to-one steps are fine, and the pivot is right (the ground under the middle).
+4. **1687, the picket fence:** the fence is the one main's existing Nine Mile Creek picket builder makes. Whichever of the two drawings matches it stands; the other kit redraws to it. If neither matches, both use the builder's output.
+5. **1687, the westward lean on north-south pieces:** do not introduce a lean of your own. Match what main's existing north-south fence and wall pieces do, pixel for pixel in slope; if main's pieces stand with no sideways lean, yours have none. Say in your Status which you found.
+6. **1690, amber marker lamps on the office trailer:** amber is right. Clearance markers are amber; treat amber as allowed for vehicle and trailer markers.
+7. **1691, the trailers' porch lamps:** keep incandescent.
+8. **Lit signs on buildings another kit draws:** each building's own kit draws its sign. The fish plant kit (1668) draws the North Shore Packers sign, mid era: one modest neon word or a small backlit box, plus glow sprite and data. The shared set-pieces kit draws the patio restaurant's (The Tide Table). The wharf kit keeps the cold store's painted board under a warm lamp.
+9. **1689, vehicle eras:** record them as drawn; nothing is redrawn. The pictures are reference only. For the locally built vehicles the working period is a mixed working-coast fleet, mostly 1980s to 2000s, with the first car a late-1980s to 1990s four-door sedan.
+10. **1691, the trailers' lengths:** keep the drawn 18 ft and 28 ft overall. Record both the body length and the overall length with the tongue.
+11. **Pieces main now also has:** main's piece is kept. The draft's duplicate is dropped when the draft lands, unless your Round 9 column says yours has something main's lacks; in that case name the difference in one line and it will be decided piece by piece at landing.
+
+## 1711 (Cumberland houses and lanes)
+Your four open questions (the houses' size, the roads at the plan's angles, the Y's size, the houses seen from behind): your recommended answers are accepted as you carried them. Leave the car rows and pictures where they are, as reference.
+
+## 1668 (fish plant)
+See answer 8: the plant's own sign is yours to draw, as North Shore Packers, mid era.
+
+## 1671 and 1662
+The two editor items on 1671 (the landing's placement step and the notice board re-bake) and the skin re-bake on 1662 are local jobs and will be done locally. Nothing more is needed from you for them.
+
+Apply only what touches your kit, update your Status section, then stop. Drafts stay drafts.
