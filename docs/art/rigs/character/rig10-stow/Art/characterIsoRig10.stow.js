@@ -22,6 +22,15 @@
      bucket   the steel bucket (bucketRig.js tier 1: base radius 0.115 m, rim radius 0.150 m, 0.28 m tall), standing on the
               ground in the figure's frame at pins.stow.bucket.base. The sidecar names it per facing.
 
+   LAND AT N, NE AND NW (the owner's rulings of 12-05). At those three facings `land`'s last frame holds the fish in front
+   of his chest with his back to the camera, so part of it is hidden before the stow starts. Three more clips, land_N,
+   land_NE and land_NW, are `land` itself (its pose function, called) through frame TUNABLES.show.from, then ease the
+   fish out to the camera's side over the frames after it: the left hand goes to TUNABLES.show.facings[F] (bearing,
+   radius, palm height), the trunk twists toward it, the head follows it, the feet do not move. By frame 11 the fish is
+   fully in sight (the checker gates it). Play land_<F> instead of `land` at those three facings; landStow_<F> then starts
+   from land_<F> frame 11 exactly (meta.handoff names it). The other five facings keep `land` as shipped. Rig 10.3's own
+   `land` is not changed: it is a different clip.
+
    THE TURN. Animated, never a spin: the facing (the cell's dir) never changes. Where the bucket is behind or beside him
    (N, NE, W, NW) he turns toward it on his feet, the leading foot first and the other after it, each lifted off the ground
    while it moves and planted again (pins.contact), then turns back the same way, so frame 11 stands as `hold` stands.
@@ -39,7 +48,8 @@
    rig 10.3 alone, as its README says. This add-on's gates live in its own tools/check.cjs.
 
    EXPORTS (append-only): CharacterIso10.STOW = { VERSION, of, clips, facings, clipFor(facing), TUNABLES, bucketAt(facing,
-   build), plan(facing, build), cameraBearing(facing) }. No number below is used anywhere but through TUNABLES. */
+   build), plan(facing, build), cameraBearing(facing), frames, ms, showClips, showFacings, landFor(facing) }. landFor(F)
+   names the clip to play before landStow_<F>: land_<F> at N, NE and NW, `land` elsewhere. No number below is used anywhere but through TUNABLES. */
 (function (root) {
   'use strict';
   const C = root.CharacterIso10;
@@ -47,7 +57,7 @@
   if (C.posesLoaded) throw new Error('characterIsoRig10.stow.js: load it BEFORE characterIsoRig10.poses.js (rig, then stow, then poses)');
   if (C.revision !== '10.3') throw new Error('characterIsoRig10.stow.js: written for rig 10.3, found ' + C.revision);
   if (C.STOW) return;
-  const VERSION = '1.0.0', OF = 'characterIsoRig10 10.3';
+  const VERSION = '1.1.0', OF = 'characterIsoRig10 10.3';
   const FACINGS = C.order.slice(), PREFIX = 'landStow_';
   const LAND = C.ANIMS.land, HOLD = C.ANIMS.hold, FRAMES = LAND.frames, MS = LAND.ms, END = FRAMES - 1;
   const clipFor = (f) => PREFIX + f, CLIPS = FACINGS.map(clipFor);
@@ -67,13 +77,27 @@
     head: { keys: [[0, 0], [1.5, 1], [8, 1], [10.5, 0]], yawShare: 0.55, neckShare: 0.30, yawMaxDeg: 40, neckMaxDeg: 25, lookDownDeg: 12 },
     rod: { pitch: [[3, 84], [8, 80]], grip: [[0, 0], [4, 0.5], [END, 1]], gripTurn: 0.8, gripDrop: 0.75 },
     leftEl: [-0.8, -0.6, -0.6],                            // the left elbow's hint, as rig 10.3's own butt hand
+    // land_<F> at the facings where land's last frame hides the fish: land as shipped through frame `from`, then the
+    // left hand eases to the facing's point by frame END (`ease`: the share of the way at each frame, a facing's own if it
+    // has one; spread so no frame moves a limb further than rig 10.3's travel gate allows on any build, children
+    // included), the trunk twists by twistDeg (shared as `twist`
+    // below), the head turns to the fish. Bearing, radius from the stance centre and palm height as in `facings`. `via`,
+    // if given, is a point the hand passes through first (at eased time `at`, Catmull-Rom through the three), so the fish
+    // swings out to the side before it goes round, instead of passing behind his head.
+    show: { from: 8, ease: [[8, 0], [9, 0.22], [10, 0.64], [11, 1]], headShare: 1,
+      facings: {
+        N:  { deg: -105, r_m: 0.42, z_m: 1.00, twistDeg: -30, via: { deg: -75, r_m: 0.45, z_m: 1.00, at: 0.45 },
+              ease: [[8, 0], [9, 0.259], [10, 0.741], [11, 1]] },
+        NE: { deg: -118, r_m: 0.44, z_m: 1.02, twistDeg: -28, via: { deg: -80, r_m: 0.42, z_m: 1.04, at: 0.35 } },
+        NW: { deg: -120, r_m: 0.40, z_m: 0.98, twistDeg: -25 },
+      } },
     faceUntil: 9,                                          // land's smile kept through this frame, then hold's face
     // per facing: where the bucket stands, how far he turns on his feet, how much the trunk twists, where the hand
     // swings the fish out to first (bearing, radius from the stance centre, palm height; out.frame, if given, is the frame
     // it is there instead of frames.out), all in frame 0's figure frame
     facings: {
       N:  { bucketDeg: -128, r_m: 0.42, turnDeg: -60, twistDeg: -40, out: { deg: -110, r_m: 0.42, z_m: 0.98 } },
-      NE: { bucketDeg: -165, r_m: 0.42, turnDeg: -90, twistDeg: -45, out: { deg: -120, r_m: 0.44, z_m: 0.98 } },
+      NE: { bucketDeg: -165, r_m: 0.42, turnDeg: -90, twistDeg: -45, out: { deg: -130, r_m: 0.48, z_m: 1.02 } },
       E:  { bucketDeg: 48, r_m: 0.40, turnDeg: 0, twistDeg: 34, out: { deg: 18, r_m: 0.42, z_m: 0.86 } },
       SE: { bucketDeg: 32, r_m: 0.40, turnDeg: 0, twistDeg: 22, out: { deg: 8, r_m: 0.40, z_m: 0.86 } },
       S:  { bucketDeg: -12, r_m: 0.42, turnDeg: 0, twistDeg: -10, out: { deg: -22, r_m: 0.40, z_m: 0.86 } },
@@ -92,8 +116,11 @@
   function rotZ(p, c, deg) { const a = deg * DEG, ca = Math.cos(a), sa = Math.sin(a), x = p[0] - c[0], y = p[1] - c[1];
     return [c[0] + x * ca + y * sa, c[1] - x * sa + y * ca, p[2]]; }
 
-  // ---- install: the eight names in the rig's tables now, the poses when the library registers ----------------------
-  for (const n of CLIPS) { C.ANIMS[n] = { frames: FRAMES, ms: MS, oneShot: true }; C.ANIM_MOUNT[n] = C.ANIM_MOUNT.land; }
+  const SHOWN = FACINGS.filter((f) => TUNABLES.show.facings[f]), showFor = (f) => 'land_' + f, SHOW_CLIPS = SHOWN.map(showFor);
+  const landFor = (f) => TUNABLES.show.facings[f] ? showFor(f) : 'land';
+
+  // ---- install: the eleven names in the rig's tables now, the poses when the library registers ---------------------
+  for (const n of SHOW_CLIPS.concat(CLIPS)) { C.ANIMS[n] = { frames: FRAMES, ms: MS, oneShot: true }; C.ANIM_MOUNT[n] = C.ANIM_MOUNT.land; }
   const PLANS = new Map();
   let L = null, LANDPOSE = null, HOLDPOSE = null;
   const define = C.definePoses;
@@ -102,6 +129,11 @@
       const out = fn(lib); L = lib; LANDPOSE = out.POSES.land; HOLDPOSE = out.POSES.hold;
       if (!LANDPOSE || !HOLDPOSE) throw new Error('characterIsoRig10.stow.js: the pose library has no land or hold');
       out.POST = out.POST || {};
+      for (const f of SHOWN) {
+        const n = showFor(f);
+        if (out.POSES[n] || out.POST[n]) throw new Error('characterIsoRig10.stow.js: the pose library already has ' + n);
+        out.POSES[n] = (u, I, K) => showPose(f, u, I, K);
+      }
       for (const f of FACINGS) {
         const n = clipFor(f);
         if (out.POSES[n] || out.POST[n]) throw new Error('characterIsoRig10.stow.js: the pose library already has ' + n);
@@ -127,7 +159,9 @@
   function plan(f, K) {
     const key = K.B.key + '|' + f; if (PLANS.has(key)) return PLANS.get(key);
     const F = TUNABLES.facings[f], T = TUNABLES.bucket, k = K.k;
-    const I0 = L.baseIntent(K.D); LANDPOSE(C.uOf('land', LAND.frames - 1), I0, ctxAs(K, 'land'));
+    const I0 = L.baseIntent(K.D);
+    if (TUNABLES.show.facings[f]) { showPose(f, C.uOf('land', END), I0, ctxAs(K, showFor(f))); delete I0.pins.show; I0.meta = {}; }
+    else LANDPOSE(C.uOf('land', END), I0, ctxAs(K, 'land'));
     const I1 = L.baseIntent(K.D); HOLDPOSE(C.uOf('hold', 0), I1, ctxAs(K, 'hold'));
     const c = [(I0.legs.L.p[0] + I0.legs.R.p[0]) / 2, (I0.legs.L.p[1] + I0.legs.R.p[1]) / 2, 0];
     const base = L.vadd(c, bear(F.bucketDeg, F.r_m * k.a, 0)), rimZ = T.h;
@@ -187,9 +221,36 @@
     return [0, 1, 2].map((a) => 0.5 * ((2 * p1[a]) + (-p0[a] + p2[a]) * s + (2 * p0[a] - 5 * p1[a] + 4 * p2[a] - p3[a]) * s2 + (-p0[a] + 3 * p1[a] - 3 * p2[a] + p3[a]) * s3));
   }
 
+  // ---- land_<F>: land as shipped, then the fish out to the camera's side by its last frame ---------------------------
+  // the share of the way at frame t: exact at each key, smoothstep between keys
+  function easeAt(t, keys) { if (t <= keys[0][0]) return keys[0][1]; for (let i = 1; i < keys.length; i++) if (t <= keys[i][0]) {
+      const a = keys[i - 1], b = keys[i]; return a[1] + (b[1] - a[1]) * L.sm((t - a[0]) / (b[0] - a[0])); }
+    return keys[keys.length - 1][1]; }
+  function showPose(f, u, I, K) {
+    const S = TUNABLES.show, F = S.facings[f], t = Math.round(u * FRAMES * 1e6) / 1e6;
+    LANDPOSE(u, I, Object.assign({}, K, { anim: 'land' }));
+    const s = t <= S.from ? 0 : easeAt(t, F.ease || S.ease);
+    if (s > 0) {
+      const tw = s * F.twistDeg, T = TUNABLES.twist;
+      I.pelvis.yaw += T.pelvis * tw; I.spine.yaw += T.spine * tw; I.chest.yaw += T.chest * tw;
+      const c = [(I.legs.L.p[0] + I.legs.R.p[0]) / 2, (I.legs.L.p[1] + I.legs.R.p[1]) / 2, 0];
+      const goal = L.vadd(c, bear(F.deg, F.r_m * K.k.a, L.zmOf(K.D, F.z_m)));
+      const p0 = I.arms.L.w, V = F.via, w = !V ? L.vlerp(p0, goal, s)
+        : catmull([p0, L.vadd(c, bear(V.deg, V.r_m * K.k.a, L.zmOf(K.D, V.z_m))), goal], [0, V.at, 1], s);
+      I.arms.L = Object.assign({}, I.arms.L, { w: inReach(I, K, 'L', w) });
+      const chestYaw = I.pelvis.yaw + I.spine.yaw + I.chest.yaw, hp = I.arms.L.w, pc = I.pelvis.p, H = TUNABLES.head;
+      const rel = wrap(Math.atan2(hp[0] - pc[0], hp[1] - pc[1]) / DEG - chestYaw), aim = s * S.headShare, clampD = (v, m) => Math.max(-m, Math.min(m, v));
+      I.neck.yaw += aim * clampD(H.neckShare * rel, H.neckMaxDeg); I.head.yaw += aim * clampD(H.yawShare * rel, H.yawMaxDeg);
+    }
+    I.meta = Object.assign({}, I.meta, { handoff: { from: 'reel', to: clipFor(f), toFrame: 0, exact: true, as: 'land', sameAsLandThroughFrame: S.from,
+      chain: 'reel -> ' + showFor(f) + ' -> ' + clipFor(f) + ' -> hold' } });
+    I.pins = Object.assign({}, I.pins, { show: { facing: f, dir: FACINGS.indexOf(f), hand: 'L', socket: 'tool_L', as: 'land', eased: +s.toFixed(4),
+      cameraBearingDeg: cameraBearing(f), twistDeg: +(s * F.twistDeg).toFixed(4), next: clipFor(f) } });
+  }
+
   function pose(f, u, I, K) {
     const P = plan(f, K), T = TUNABLES, Fr = T.frames, t = Math.round(u * FRAMES * 1e6) / 1e6;
-    const handoff = { from: 'land', fromFrame: LAND.frames - 1, to: 'hold', toFrame: 0, exact: true };
+    const handoff = { from: landFor(f), fromFrame: LAND.frames - 1, to: 'hold', toFrame: 0, exact: true };
     if (t <= 0 || t >= END) {   // the two ends are the neighbours' own frames, copied whole
       copyAll(I, t <= 0 ? P.I0 : P.I1); I.meta.handoff = handoff; I.pins.stow = pinOf(P, t, { psiP: 0, tw: 0, cr: 0 }, t <= 0); return;
     }
@@ -238,5 +299,5 @@
 
   C.STOW = { VERSION, of: OF, clips: CLIPS.slice(), facings: FACINGS.slice(), clipFor, TUNABLES, cameraBearing, bucketAt,
     plan: planFor,
-    frames: FRAMES, ms: MS };
+    frames: FRAMES, ms: MS, showClips: SHOW_CLIPS.slice(), showFacings: SHOWN.slice(), landFor };
 })(typeof globalThis !== 'undefined' ? globalThis : window);
