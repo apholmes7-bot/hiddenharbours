@@ -1,4 +1,4 @@
-/* NINE MILE CREEK GYM KIT (globalThis.NmcGym), 1.1.0, 2026-12-05 (1.0.0 2026-12-03).
+/* NINE MILE CREEK GYM KIT (globalThis.NmcGym), 1.2.0, 2026-12-05 (1.0.0 2026-12-03).
    The gym the owner asked for (2026-11-15: "add workout equipment and a gym to the NMC region"; this pass: a gym with
    equipment and a shower, where strength and cardio are trained): a plain one-storey hall of painted concrete block under a
    charcoal steel roof, its wall sign over the double door with two gooseneck lamps, a walk-in cutaway (the training floor, the
@@ -11,10 +11,12 @@
    lockers, shower stalls) gets the rest.
 
    Drawn THROUGH the fish plant kit with the shared parts (tradeParts.js), as nmcVehicleDealer.js. WORDS ARE DATA: the wall
-   sign is a blank board, 'words.nmc_gym'. LIGHTS: the two goosenecks are SceneLights that cast shadows. */
+   sign is a blank board, 'words.nmc_gym'. LIGHTS: the two goosenecks are SceneLights that cast shadows, LED (a newer
+   hall), kind and colour in anchors().lights. No lit sign: the wall sign is a painted board under its goosenecks, as the
+   owner's sign rule has it. ERA: contemporary (the 12-05 era ruling). */
 (function (root) {
   'use strict';
-  const VERSION = '1.1.0';
+  const VERSION = '1.2.0';
 
   function install(NF, TP) {
     if (!NF || !NF.helpers || !TP) throw new Error('NmcGym.install needs NmcFishPlant and NmcTradeParts');
@@ -53,7 +55,7 @@
             box(out, x0 - 0.1, x1 + 0.1, Y1, Y1 + 0.12, 2.48, 2.55, 'conc', 'window.sill'); }
           // THE WALL SIGN over the door, and its two gooseneck lamps
           const S = GH.sign; board(out, words, 'nmc_gym', S.x0, S.x1, Y1, S.z0, S.z1, 1, 'boardRim', 'the gym’s sign over the door; blank in pictures');
-          for (const [x, id] of [[S.x1 - 0.9, 'light.gym_sign_w'], [S.x0 + 0.9, 'light.gym_sign_e']]) { const at = goose(out, x, Y1, S.z1 + 0.1, 1, 0.62, 'sign.lamp'); lights.push({ id, at, kind: 'gooseneck over the wall sign and the door', castsShadows: true }); }
+          for (const [x, id] of [[S.x1 - 0.9, 'light.gym_sign_w'], [S.x0 + 0.9, 'light.gym_sign_e']]) { const at = goose(out, x, Y1, S.z1 + 0.1, 1, 0.62, 'sign.lamp'); lights.push(TP.lamp(id, at, 'gooseneck over the wall sign and the door', 'led')); }
           // a bike rack and a bin by the stoop
           for (let k = 0; k < 3; k++) { const x = -3.0 - k * 0.6; stick(out, [x, Y1 + 0.6, 0], [x, Y1 + 0.6, 0.75], 0.05, 'galv', 'bikerack'); stick(out, [x, Y1 + 1.3, 0], [x, Y1 + 1.3, 0.75], 0.05, 'galv', 'bikerack'); stick(out, [x, Y1 + 0.6, 0.75], [x, Y1 + 1.3, 0.75], 0.05, 'galv', 'bikerack'); }
           cyl(out, 2.1, Y1 + 0.7, 0, 0.78, 0.27, 0.29, 10, 'galv', 'bin'); cyl(out, 2.1, Y1 + 0.7, 0.78, 0.83, 0.31, 0.31, 10, 'galv', 'bin.lid');
@@ -219,7 +221,8 @@
     return Object.keys(pieces);
   }
 
-  const API = { VERSION, install };
+  const ERA = 'contemporary';   // a newer block hall: LED goosenecks over a painted board (the 12-05 era ruling)
+  const API = { VERSION, ERA, install };
   root.NmcGym = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

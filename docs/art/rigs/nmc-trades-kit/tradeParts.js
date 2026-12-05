@@ -1,4 +1,4 @@
-/* NINE MILE CREEK TRADES KIT: SHARED PARTS (globalThis.NmcTradeParts), 1.1.0, 2026-12-05 (1.0.0 2026-12-03).
+/* NINE MILE CREEK TRADES KIT: SHARED PARTS (globalThis.NmcTradeParts), 1.2.0, 2026-12-05 (1.0.0 2026-12-03).
    The colours, textures and small assemblies the three trades kits share: the vehicle dealer
    (nmcVehicleDealer.js), the industrial vehicle yard (nmcIndustrialYard.js) and the gym (nmcGym.js).
 
@@ -17,7 +17,7 @@
    draws to the screen's LEFT. Every piece stands on its pivot, the projection of local (0, 0, 0). */
 (function (root) {
   'use strict';
-  const VERSION = '1.1.0';
+  const VERSION = '1.2.0';
   const fr1 = (x, p) => ((x / p) % 1 + 1) % 1;
   const hash2 = (a, b) => { let h = Math.imul(a + 7, 374761393) ^ Math.imul(b + 3, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); return (h ^ (h >>> 16)) >>> 0; };
 
@@ -98,6 +98,20 @@
     const Lu = Math.hypot(du[0], du[1], du[2]) || 1, Lv = Math.hypot(dv[0], dv[1], dv[2]) || 1;
     return v.map(p => { const q = [p[0] - A[0], p[1] - A[1], p[2] - A[2]]; return [(q[0] * du[0] + q[1] * du[1] + q[2] * du[2]) / Lu, (q[0] * dv[0] + q[1] * dv[1] + q[2] * dv[2]) / Lv]; }); }
 
+  // ---- lamp kinds (the 12-05 rulings on night light): each lamp's sidecar entry carries its kind and a colour for the game's
+  //      light. Nothing here is painted: the game casts the light. ERAS: rustic, mid, contemporary (a building's age and look).
+  const LAMP_KINDS = {
+    sodium: { kind: 'high-pressure sodium', colour: '#ff9d4a' },
+    halide: { kind: 'metal halide', colour: '#e4ecff' },
+    led: { kind: 'LED', colour: '#f0f3f7' },
+    fluorescent: { kind: 'fluorescent', colour: '#e2f4e0' },
+    incandescent: { kind: 'incandescent', colour: '#ffcf8a' },
+  };
+  const ERAS = ['rustic', 'mid', 'contemporary'];
+  // a lamp's sidecar entry: where it is, what fitting it is, its kind and colour; every lamp is a SceneLight that casts shadows
+  function lamp(id, at, fitting, kind) { const K = LAMP_KINDS[kind]; if (!K) throw new Error('NmcTradeParts: no lamp kind "' + kind + '"');
+    return { id, at, fitting, kind: K.kind, colour: K.colour, castsShadows: true }; }
+
   function make(NF) {
     if (!NF || !NF.helpers) throw new Error('NmcTradeParts.make needs NmcFishPlant (load nmcFishPlant.js first)');
     const { F, box, stick, cyl } = NF.helpers;
@@ -147,11 +161,12 @@
       return [D[0], D[1], D[2] - 0.22];
     }
     // a sign board ON a wall facing +y*s: a frame proud of the wall and a blank board the game letters ('words.<id>')
-    function board(out, words, id, x0, x1, yW, z0, z1, s, frameMat, note) {
+    // faceMat: the board's own material ('board', a painted board, by default; 'lineW' for a backlit plastic face)
+    function board(out, words, id, x0, x1, yW, z0, z1, s, frameMat, note, faceMat) {
       const d = 0.09, yf = yW + s * d, ya = Math.min(yW, yf), yb = Math.max(yW, yf);
       box(out, x0 - 0.07, x1 + 0.07, ya, yb, z0 - 0.07, z1 + 0.07, frameMat || 'trim', id + '.frame');
       const yb2 = yW + s * (d + 0.006), NB = s > 0 ? [[x1, yb2, z0], [x0, yb2, z0], [x0, yb2, z1], [x1, yb2, z1]] : [[x0, yb2, z0], [x1, yb2, z0], [x1, yb2, z1], [x0, yb2, z1]];
-      F(out, NB.slice(), 'board', 0.25, 'words.' + id);
+      F(out, NB.slice(), faceMat || 'board', 0.25, 'words.' + id);
       words.push({ id: 'words.' + id, text: '', corners: s > 0 ? NB.slice().reverse() : NB.slice(), note: note || 'blank: the game letters it' });
     }
     // the same on a wall facing +x*s
@@ -186,7 +201,7 @@
     return { F, box, stick, cyl, FX, pY, pX, flat, boxX, wheelX, wheelY, goose, gooseX, board, boardX, frameY, sag, wire, chainY, pick, mats, hash2 };
   }
 
-  const API = { VERSION, RAMPS, TEX, make };
+  const API = { VERSION, RAMPS, TEX, LAMP_KINDS, ERAS, lamp, make };
   root.NmcTradeParts = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

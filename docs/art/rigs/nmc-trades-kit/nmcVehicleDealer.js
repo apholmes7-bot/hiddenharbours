@@ -1,8 +1,8 @@
-/* NINE MILE CREEK VEHICLE DEALER KIT (globalThis.NmcVehicleDealer), 1.1.0, 2026-12-05 (1.0.0 2026-12-03).
+/* NINE MILE CREEK VEHICLE DEALER KIT (globalThis.NmcVehicleDealer), 1.2.0, 2026-12-05 (1.0.0 2026-12-03).
    The car and truck dealer the owner ruled on 2026-11-15 (a key scene: where vehicles are bought and owned), drawn as
    a small-town lot of the 1980s and 1990s: a brick-and-bronze-glass showroom under a brown standing-seam mansard, a
-   handover bay beside it, a paved lot with painted bays, a twin-pole sign, a run of lot lamps with a string of bulbs
-   and pennants, and three showroom pieces (the sales desk, the key board, the brochure rack).
+   handover bay beside it, a paved lot with painted bays, a twin-pole backlit sign, a run of lot lamps with a bulb
+   string and pennants, and three showroom pieces (the sales desk, the key board, the brochure rack).
 
    Drawn THROUGH the fish plant kit with the shared parts (tradeParts.js): load weatherSky.js, coastalPass.js,
    nmcFishPlant.js, tradeParts.js, then this file, then NmcVehicleDealer.install(NmcFishPlant, NmcTradeParts).
@@ -13,11 +13,14 @@
 
    WORDS ARE DATA: the showroom's name board, the pole sign's two faces and its reader board are blank boards tagged
    'words.<id>'. The business has no name (the seller's keeper id is empty; do not infer a person from a shop name).
-   LIGHTS: every lamp is listed in anchors().lights with its height. Each is meant to be a SceneLight with
-   CastsShadows on (lighting-and-daynight.md 5.2); the lenses glow with o.lit. */
+   LIGHTS: every lamp is listed in anchors().lights with its height, its kind and a colour (metal halide: a working lot).
+   Each is meant to be a SceneLight with CastsShadows on (lighting-and-daynight.md 5.2). Nothing is painted lit.
+   The pole sign is the one lit sign, a backlit box: anchors().litSigns, and a glow sheet the bake writes beside its day
+   sheet. The lot string's bulbs are the game's: anchors().strings (two ends, a sag, a bulb count, a colour list).
+   ERA: contemporary (the 12-05 era ruling). */
 (function (root) {
   'use strict';
-  const VERSION = '1.1.0';
+  const VERSION = '1.2.0';
 
   function install(NF, TP) {
     if (!NF || !NF.helpers || !TP) throw new Error('NmcVehicleDealer.install needs NmcFishPlant and NmcTradeParts');
@@ -54,7 +57,7 @@
           // the bay's wall pack, under the soffit: a SceneLight that casts shadows
           box(out, -5.7, -5.3, Y1, Y1 + 0.26, B.h + 0.2, B.h + 0.32, 'cast', 'lamp.bay.hood');
           box(out, -5.64, -5.36, Y1 + 0.04, Y1 + 0.22, B.h + 0.08, B.h + 0.2, 'lampW', 'lamp.bay.lens', { em: 'lamp' });
-          lights.push({ id: 'light.dealer_bay', at: [-5.5, Y1 + 0.13, B.h + 0.12], kind: 'wall pack over the handover bay door', castsShadows: true });
+          lights.push(TP.lamp('light.dealer_bay', [-5.5, Y1 + 0.13, B.h + 0.12], 'wall pack over the handover bay door', 'halide'));
           // bollards either side of the bay door
           for (const x of [B.x0 - 0.45, B.x1 + 0.45]) { cyl(out, x, Y1 + 0.35, 0, 1.0, 0.11, 0.11, 8, 'lineY', 'bollard'); cyl(out, x, Y1 + 0.35, 1.0, 1.06, 0.11, 0.07, 8, 'lineY', 'bollard'); }
         }
@@ -104,7 +107,7 @@
           const S = SH.sign, ys = Y1 + OUT + 0.02;
           board(out, words, 'nmc_vehicle_dealer', S.x0, S.x1, ys, S.z0, S.z1, 1, 'trim', 'the showroom’s name board on the mansard; blank in pictures (the business has no name yet)');
           for (const [x, id] of [[S.x1 - 1.1, 'light.dealer_sign_w'], [(S.x0 + S.x1) / 2, 'light.dealer_sign_c'], [S.x0 + 1.1, 'light.dealer_sign_e']]) {
-            const at = goose(out, x, yo, ZM + 0.02, 1, 1.05, 'sign.lamp'); lights.push({ id, at, kind: 'gooseneck over the name board', castsShadows: true }); }
+            const at = goose(out, x, yo, ZM + 0.02, 1, 1.05, 'sign.lamp'); lights.push(TP.lamp(id, at, 'gooseneck over the name board', 'halide')); }
         }
 
         // ---- the cutaway: the showroom's vinyl tile, the sales office's carpet, the bay's slab, the cut tops
@@ -166,20 +169,25 @@
       build() {
         const out = [], words = [], lights = [];
         for (const x of [-1.6, 1.6]) { cyl(out, x, 0, 0, 0.3, 0.24, 0.24, 10, 'conc', 'footing'); cyl(out, x, 0, 0.3, 6.25, 0.1, 0.1, 10, 'trim', 'pole'); }
-        // the cabinet: white, a red band top and bottom (the lot's colours), blank faces both sides
+        // the cabinet: a backlit box, white plastic faces in a white cabinet with a red band top and bottom (the lot's colours).
+        // The faces are blank: the game letters them, and lights them at night (litSigns, and the glow sheet the bake writes).
         box(out, -2.3, 2.3, -0.22, 0.22, 4.52, 6.13, 'trim', 'cabinet', { noTop: true });
         for (const [z0, z1] of [[4.5, 4.7], [5.95, 6.15]]) box(out, -2.32, 2.32, -0.235, 0.235, z0, z1, 'flagR', 'cabinet.band');
-        board(out, words, 'nmc_vehicle_dealer_pole', -2.05, 2.05, 0.235, 4.78, 5.87, 1, 'trim', 'the pole sign’s road face');
-        board(out, words, 'nmc_vehicle_dealer_pole_back', -2.05, 2.05, -0.235, 4.78, 5.87, -1, 'trim', 'the pole sign’s other face');
-        // the reader board (changeable letters: SALE, a price), both faces
-        box(out, -1.95, 1.95, -0.12, 0.12, 3.45, 4.2, 'cast', 'reader');
-        board(out, words, 'nmc_vehicle_dealer_reader', -1.8, 1.8, 0.12, 3.55, 4.1, 1, 'boardRim', 'the reader board: changeable letters, the game’s to set');
-        board(out, words, 'nmc_vehicle_dealer_reader_back', -1.8, 1.8, -0.12, 3.55, 4.1, -1, 'boardRim', 'the reader board, other face');
-        // gooseneck lamps on the cabinet's crown, two each way, arching over the faces
-        for (const s of [1, -1]) for (const x of [-1.2, 1.2]) { const at = goose(out, x, 0.22 * s, 6.12, s, 0.9, 'sign.lamp'); lights.push({ id: 'light.dealer_pole_' + (s > 0 ? 'front_' : 'back_') + (x > 0 ? 'w' : 'e'), at, kind: 'gooseneck over the pole sign', castsShadows: true }); }
-        return { faces: out, mats: P.mats(out), anchors: { base: [0, 0, 0], top: [0, 0, 6.6], lights, words } };
+        board(out, words, 'nmc_vehicle_dealer_pole', -2.05, 2.05, 0.235, 4.78, 5.87, 1, 'trim', 'the pole sign’s road face (backlit)', 'lineW');
+        board(out, words, 'nmc_vehicle_dealer_pole_back', -2.05, 2.05, -0.235, 4.78, 5.87, -1, 'trim', 'the pole sign’s other face (backlit)', 'lineW');
+        // the reader board (changeable black letters on a backlit white panel: SALE, a price), both faces, in the cabinet's white
+        box(out, -1.95, 1.95, -0.12, 0.12, 3.45, 4.2, 'trim', 'reader');
+        board(out, words, 'nmc_vehicle_dealer_reader', -1.8, 1.8, 0.12, 3.55, 4.1, 1, 'trim', 'the reader board: changeable letters, the game’s to set (backlit)', 'lineW');
+        board(out, words, 'nmc_vehicle_dealer_reader_back', -1.8, 1.8, -0.12, 3.55, 4.1, -1, 'trim', 'the reader board, other face (backlit)', 'lineW');
+        const glow = '#fffbea', cast = TP.LAMP_KINDS.fluorescent.colour;   // a backlit box is tubes behind plastic: a white face, a green-white cast
+        const litSigns = [
+          { id: 'sign.nmc_dealer_pole', type: 'backlit box', faces: ['words.nmc_vehicle_dealer_pole', 'words.nmc_vehicle_dealer_pole_back'], glowColours: [glow],
+            castLight: { colour: cast, radiusMetres: 6, strength: 0.6 }, on: 'night', note: 'blank until the business is named; the game letters the faces dark over the glow' },
+          { id: 'sign.nmc_dealer_reader', type: 'backlit reader board', faces: ['words.nmc_vehicle_dealer_reader', 'words.nmc_vehicle_dealer_reader_back'], glowColours: [glow],
+            castLight: { colour: cast, radiusMetres: 4, strength: 0.4 }, on: 'night', note: 'changeable black letters, the game’s to set' }];
+        return { faces: out, mats: P.mats(out), anchors: { base: [0, 0, 0], top: [0, 0, 6.2], lights, words, litSigns } };
       },
-      notes: 'At the road-facing entrance, its road face (+y) toward the approach. Four gooseneck lamps; each is a SceneLight that casts shadows.',
+      notes: 'At the road-facing entrance, its road face (+y) toward the approach. A backlit box sign and reader board: by day white plastic faces, at night the glow sheet (same cells and pivots) over them, with the cast light in anchors.litSigns. No lamps of its own.',
     };
 
     // ---- the lot lamps, as two pieces so a lot of any length is built from them (and no sheet carries 18 m of empty air):
@@ -194,25 +202,27 @@
         cyl(out, 0, 0, 0, 0.5, 0.2, 0.2, 10, 'conc', 'base'); cyl(out, 0, 0, 0.5, ZT, 0.085, 0.07, 8, 'galv', 'pole');
         box(out, -0.06, 0.06, -0.9, 0.9, ZT - 0.12, ZT - 0.02, 'galv', 'arm');
         for (const s of [1, -1]) { const y = 0.95 * s; box(out, -0.26, 0.26, y - 0.2, y + 0.2, ZT - 0.2, ZT - 0.02, 'galv', 'flood.head'); box(out, -0.2, 0.2, y - 0.15, y + 0.15, ZT - 0.24, ZT - 0.2, 'lampW', 'flood.lens', { em: 'lamp' });
-          lights.push({ id: 'light.dealer_lot_' + (s > 0 ? 'f' : 'b'), at: [0, y, ZT - 0.22], kind: 'flood head over the lot', castsShadows: true }); }
+          lights.push(TP.lamp('light.dealer_lot_' + (s > 0 ? 'f' : 'b'), [0, y, ZT - 0.22], 'flood head over the lot', 'halide')); }
         for (const s of [1, -1]) for (const dz of [LAMP.HOOK_BULBS, LAMP.HOOK_PENNANTS]) box(out, s > 0 ? 0.07 : -0.13, s > 0 ? 0.13 : -0.07, -0.025, 0.025, ZT - dz - 0.03, ZT - dz + 0.03, 'cast', 'hook');
         return { faces: out, mats: P.mats(out), anchors: { lights, hooks: [[0, 0, ZT - LAMP.HOOK_BULBS], [0, 0, ZT - LAMP.HOOK_PENNANTS]], note: 'the strings (prop.nmc_dealer_lot_string) hang from the two hooks, one each way' } };
       },
       notes: 'A 6.6 m lot lamp pole on a concrete base, a flood head each way. Stand poles 9 m apart along the aisle or the road edge, the heads across the lot; hang a string between each pair. Both heads are SceneLights that cast shadows.',
     };
     const dealerLotString = {
-      id: 'prop.nmc_dealer_lot_string', name: 'A lot string (bulbs and pennants, one 9 m span)', defType: 'SetPieceDef', scene: null, layer: 'raised', walk: 'none', mount: 'ground',
+      id: 'prop.nmc_dealer_lot_string', name: 'A lot string (a bulb string and pennants, one 9 m span)', defType: 'SetPieceDef', scene: null, layer: 'raised', walk: 'none', mount: 'ground',
       footprints: [], defaults: {}, bake: { facings: 'all' },
       build() {
         const out = [], ZT = LAMP.ZT, H = LAMP.SPAN / 2, PEN = ['flagR', 'lineW', 'canvasB'];   // red, white, blue, as lots flew them
+        // the bulb string's wire only: the game draws the bulbs and their light along it (anchors.strings)
         const bul = sag([-H, 0, ZT - LAMP.HOOK_BULBS], [H, 0, ZT - LAMP.HOOK_BULBS], 0.85, 14); wire(out, bul, 0.035, 'cast', 'bulbs.wire');
-        for (let j = 1; j < 12; j++) { const t = j / 12, p = [-H + 2 * H * t, 0, ZT - LAMP.HOOK_BULBS - 4 * 0.85 * t * (1 - t)]; box(out, p[0] - 0.07, p[0] + 0.07, -0.07, 0.07, p[2] - 0.2, p[2] - 0.05, 'lampW', 'bulb', { em: 'lamp' }); }
+        const B = TP.LAMP_KINDS.incandescent, strings = [{ id: 'string.dealer_lot_bulbs', from: [-H, 0, ZT - LAMP.HOOK_BULBS], to: [H, 0, ZT - LAMP.HOOK_BULBS], sagMetres: 0.85,
+          bulbs: 11, colours: [B.colour], kind: B.kind, on: 'night', note: 'clear bulbs, as car lots strung them; the colour list repeats along the string' }];
         const pen = sag([-H, 0, ZT - LAMP.HOOK_PENNANTS], [H, 0, ZT - LAMP.HOOK_PENNANTS], 1.0, 22); wire(out, pen, 0.03, 'cast', 'pennant.line');
         for (let j = 0; j + 1 < pen.length; j++) { const a = pen[j], b = pen[j + 1], m = [(a[0] + b[0]) / 2, 0, (a[2] + b[2]) / 2 - 0.42];
           F(out, [[a[0] + 0.03, 0, a[2]], [b[0] - 0.03, 0, b[2]], m], PEN[j % 3], 0.1, 'pennant'); }
-        return { faces: out, mats: P.mats(out), anchors: { ends: [[-H, 0, 0], [H, 0, 0]], note: 'its ends are two lot lamp poles’ feet; the bulbs glow with o.lit but are decoration, not lights' } };
+        return { faces: out, mats: P.mats(out), anchors: { ends: [[-H, 0, 0], [H, 0, 0]], strings, note: 'its ends are two lot lamp poles’ feet; the bulbs are the game’s, drawn along anchors.strings' } };
       },
-      notes: 'The string of bulbs and the line of pennants for one 9 m span between two lot lamp poles. Pivot: the span’s middle on the ground. Overhead, so walk none; the bulbs glow with o.lit (decoration: the flood heads are the lights).',
+      notes: 'The bulb string’s wire and the line of pennants for one 9 m span between two lot lamp poles. Pivot: the span’s middle on the ground. Overhead, so walk none. The bulbs are not drawn: the game draws them and their light from anchors.strings.',
     };
 
     // ---- the showroom's furniture
@@ -284,7 +294,8 @@
     return Object.keys(pieces);
   }
 
-  const API = { VERSION, install };
+  const ERA = 'contemporary';   // a 1980s and 1990s car lot: halide floods and goosenecks, a backlit pole sign (the 12-05 era ruling)
+  const API = { VERSION, ERA, install };
   root.NmcVehicleDealer = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

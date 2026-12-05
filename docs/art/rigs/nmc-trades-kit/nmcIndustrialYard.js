@@ -1,4 +1,4 @@
-/* NINE MILE CREEK INDUSTRIAL VEHICLE YARD KIT (globalThis.NmcIndustrialYard), 1.1.0, 2026-12-05 (1.0.0 2026-12-03).
+/* NINE MILE CREEK INDUSTRIAL VEHICLE YARD KIT (globalThis.NmcIndustrialYard), 1.2.0, 2026-12-05 (1.0.0 2026-12-03).
    The industrial vehicle seller and repair shop the owner ruled on 2026-11-15 (forklifts, tractors, a tractor with forks
    and a bucket): a tan steel shed with two roll-up doors and an office end, its service bay with a pit (in the cutaway)
    and a two-post lift, parts racks, tyre stacks, a diesel tank in its bund, a chain-link fence run and gate, and the
@@ -8,16 +8,19 @@
    Drawn THROUGH the fish plant kit with the shared parts (tradeParts.js), as nmcVehicleDealer.js. Ids are
    'nmc_industrial_*', NOT 'nmc_yard_*': that prefix belongs to the boat yard (structure.nmc_yard_shed and its pieces).
 
-   THE MACHINES ARE DISPLAY PIECES, not drivable vehicles. Each is a static model in the yard's look so the lot reads as
-   what it sells. The drivable forklift and tractor are charters (docs/art/rigs/charters/forklift.md, tractor.md) with a
-   full export contract (wheels, steering, mast, tow) that is the art director's, and no tractor or forklift offer exists
-   in the catalog yet (docs/world/nmc-dealer-lot.md). The sizes here follow those charters' starting envelopes.
+   THE MACHINES ARE REFERENCE PICTURES ONLY (the 12-05 vehicle ruling): vehicles in the game are meshes from the vehicle
+   rigs, driveable, and tractors and forklifts are built locally. The bake does not ship them as sprites: it writes a
+   side, front and three-quarter reference picture of each to docs/art/proofs/nmc-trades/vehicles/ and a dimensions file
+   per machine (each piece's 'reference' block: length, width, height, wheelbase, wheels, body style, era, paints, where it
+   stands in the yard) to nmc-trades-kit/vehicles/. Sizes follow the charters' starting envelopes (charters/forklift.md,
+   tractor.md).
 
    WORDS ARE DATA: the shed's wall sign and the tank's plate are blank boards tagged 'words.<id>'. LIGHTS: every lamp
-   is in anchors().lights; each is meant to be a SceneLight that casts shadows. */
+   is in anchors().lights with its kind and a colour (high-pressure sodium); each is meant to be a SceneLight that casts
+   shadows. No lit sign: the wall sign is a painted board under goosenecks. ERA: mid (the 12-05 era ruling). */
 (function (root) {
   'use strict';
-  const VERSION = '1.1.0';
+  const VERSION = '1.2.0';
 
   function install(NF, TP) {
     if (!NF || !NF.helpers || !TP) throw new Error('NmcIndustrialYard.install needs NmcFishPlant and NmcTradeParts');
@@ -73,12 +76,12 @@
             box(out, W.x0 + 0.08, W.x0 + 0.16, Y1 + 0.09, Y1 + 0.14, 1.0, 1.06, 'chrome', 'door.office.knob');
             box(out, (W.x0 + W.x1) / 2 - 0.2, (W.x0 + W.x1) / 2 + 0.2, Y1, Y1 + 0.26, 2.55, 2.67, 'cast', 'lamp.office.hood');
             box(out, (W.x0 + W.x1) / 2 - 0.14, (W.x0 + W.x1) / 2 + 0.14, Y1 + 0.04, Y1 + 0.22, 2.43, 2.55, 'lampW', 'lamp.office.lens', { em: 'lamp' });
-            lights.push({ id: 'light.industrial_office_door', at: [(W.x0 + W.x1) / 2, Y1 + 0.13, 2.47], kind: 'wall pack over the office door', castsShadows: true });
+            lights.push(TP.lamp('light.industrial_office_door', [(W.x0 + W.x1) / 2, Y1 + 0.13, 2.47], 'wall pack over the office door', 'sodium'));
             box(out, W.x0 - 0.1, W.x1 + 0.1, Y1, Y1 + 1.0, 0, 0.12, 'conc', 'door.office.stoop'); } }
         if (!cut) {
           const S = SD.sign; board(out, words, 'nmc_industrial_yard', S.x0, S.x1, Y1, S.z0, S.z1, 1, 'boardRim', 'the shop’s wall sign over the doors; blank in pictures');
           for (const [x, id] of [[S.x1 - 1.0, 'light.industrial_sign_w'], [(S.x0 + S.x1) / 2, 'light.industrial_sign_c'], [S.x0 + 1.0, 'light.industrial_sign_e']]) {
-            const at = goose(out, x, Y1, S.z1 + 0.12, 1, 0.72, 'sign.lamp'); lights.push({ id, at, kind: 'gooseneck over the wall sign', castsShadows: true }); }
+            const at = goose(out, x, Y1, S.z1 + 0.12, 1, 0.72, 'sign.lamp'); lights.push(TP.lamp(id, at, 'gooseneck over the wall sign', 'sodium')); }
           // ---- the roof: galvanised standing seam, a ridge cap, two turbine vents, a gutter and two downpipes on the front
           const ez = ZE - OV * SL, xa = X0 - OV, xb = X1 + OV, ya = Y0 - OV, yb = Y1 + OV;
           const zc = ZR - 0.3 * SL;   // the ridge cap is the top 0.3 m of each slope, coplanar: no lip to throw a ragged shadow
@@ -273,7 +276,11 @@
         box(out, -0.45, -0.33, 0.8, 0.88, 2.0, 2.1, 'lampW', 'headlight'); box(out, 0.33, 0.45, 0.8, 0.88, 2.0, 2.1, 'lampW', 'headlight');
         return { faces: out, mats: P.mats(out), anchors: { seat: [0, -0.42, 1.12], forksTip: [0, 2.3, 0.06], note: 'display only: the drivable forklift is the art director’s charter (charters/forklift.md)' } };
       },
-      notes: 'A 1.5 t class counterbalance forklift on LPG, forks lowered, parked for sale. Not the drivable rig: no mast pose, no load frame.',
+      notes: 'A 1.5 t class counterbalance forklift on LPG, forks lowered, parked for sale. Reference picture only (the vehicle ruling): the game’s forklift is a mesh built locally.',
+      // the yard frame: metres from the 48 x 36 m yard's centre, +y toward the road (south), the shed on the back edge at y -11
+      reference: { id: 'vehicle.nmc_industrial_forklift', bodyStyle: 'counterbalance forklift, LPG, solid tyres, overhead guard, 1.5 t class', era: 'contemporary (1990s)',
+        lengthWithoutForksM: 2.55, wheelbaseM: 1.58, wheelDiameterM: { front: 0.66, rear: 0.54 }, note: 'front = the drive wheels under the mast; rear = the steer wheels',
+        paints: [{ name: 'industrial yellow', body: '#ad8925', trim: '#31363a' }], parked: { at: [-14, 6], facing: 'east (forks toward the shed door; rig dir 2)' } },
     };
 
     // a compact utility tractor (tractor.md envelope 3.2 x 1.6 x 2.3 m, wheelbase ~1.8 m). +y the nose. 'paint' is the hood colour.
@@ -298,7 +305,10 @@
       id: 'prop.nmc_industrial_tractor', name: 'A compact tractor (display)', defType: 'SetPieceDef', scene: null, layer: 'raised', walk: 'solid', mount: 'ground',
       footprints: [[[-0.82, -1.45], [0.82, -1.45], [0.82, 1.65], [-0.82, 1.65]]], defaults: {}, bake: { facings: 'all' },
       build() { const out = []; tractorBase(out, 'red'); return { faces: out, mats: P.mats(out), anchors: { seat: [0, -0.75, 1.1], hitch: [0, -1.4, 0.42], note: 'display only: the drivable shore tractor is a charter (charters/tractor.md)' } }; },
-      notes: 'A red compact utility tractor with a roll bar, open seat and drawbar, parked for sale.',
+      notes: 'A red compact utility tractor with a roll bar, open seat and drawbar, parked for sale. Reference picture only (the vehicle ruling): the game’s tractor is a driveable mesh built locally.',
+      reference: { id: 'vehicle.nmc_industrial_tractor', bodyStyle: 'compact utility tractor, open seat, two-post roll bar, rear fenders, drawbar', era: 'mid (1970s to 1980s)',
+        wheelbaseM: 1.8, wheelDiameterM: { front: 0.76, rear: 1.28 }, paints: [{ name: 'red', body: '#894130', trim: '#31363a', rims: '#adb0a7' }, { name: 'green', body: '#2f6043', trim: '#31363a', rims: '#c9a334' }],
+        parked: { at: [-4, 9], facing: 'south (nose toward the road; rig dir 4)' } },
     };
     const industrialLoaderTractor = {
       id: 'prop.nmc_industrial_loader_tractor', name: 'A loader tractor with a bucket or pallet forks (display)', defType: 'SetPieceDef', scene: null, layer: 'raised', walk: 'solid', mount: 'ground',
@@ -323,7 +333,10 @@
         }
         return { faces: out, mats: P.mats(out), anchors: { seat: [0, -0.75, 1.1], tool: o.tool, toolPoint: [0, o.tool === 'forks' ? 3.0 : 2.6, 0], note: 'display only; the carriers carrier.tractor_bucket and carrier.tractor_forks are data already (IslandSupply/Carriers)' } };
       },
-      notes: 'An orange loader tractor with its loader down: o.tool "bucket" or "forks" (two baked sheets). The charter’s note stands: a loader is its own machine contract, not a pose of the shore tractor.',
+      notes: 'An orange loader tractor with its loader down: o.tool "bucket" or "forks". Reference pictures only (the vehicle ruling): built locally after the driveable tractor (forks and a pallet next).',
+      reference: { id: 'vehicle.nmc_industrial_loader_tractor', bodyStyle: 'utility tractor with a front loader; tools: a 1.7 m bucket (carrier.tractor_bucket) or pallet forks (carrier.tractor_forks)', era: 'mid (1980s)',
+        wheelbaseM: 1.8, wheelDiameterM: { front: 0.76, rear: 1.28 }, tools: { bucket: 'length is with the bucket down', forks: 'length is with the tines down' },
+        paints: [{ name: 'orange', body: '#c16827', trim: '#31363a', rims: '#adb0a7' }], parked: { at: [6, 9], facing: 'south (loader toward the road; rig dir 4)' } },
     };
 
     const pieces = { industrialShed, industrialLift, industrialPartsRack, industrialTyreStack, industrialFuelTank, industrialFenceRun, industrialFenceGate, industrialForklift, industrialTractor, industrialLoaderTractor };
@@ -331,7 +344,8 @@
     return Object.keys(pieces);
   }
 
-  const API = { VERSION, install };
+  const ERA = 'mid';   // a steel shed of the 1970s and 1980s: sodium wall pack and goosenecks over a painted board (the 12-05 era ruling)
+  const API = { VERSION, ERA, install };
   root.NmcIndustrialYard = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
