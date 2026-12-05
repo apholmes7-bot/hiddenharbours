@@ -1,0 +1,160 @@
+{
+ "schema": "hidden-harbours/nmc-shore-piece@1",
+ "generatedBy": "nmc-shore-kit/bake.cjs, NmcShorePieces 0.1 (the shore kit, 12-04)",
+ "key": "NmcShore_gatePiers_3",
+ "piece": "gatePiers",
+ "kit": "NmcShoreEstates (south-shore/nmcShoreEstates.js), gatePiers",
+ "name": "Gate piers at a drive",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.nmc_south_shore"
+ ],
+ "ids": [
+  "prop.nmc_south_shore_3_piers"
+ ],
+ "units": "metres, the piece’s own frame: +e east (right), +n north (away from the camera), +z up from its ground point (the pivot); the show face is south",
+ "sprite": {
+  "file": "NmcShore_gatePiers_3.png",
+  "w": 198,
+  "h": 61,
+  "pivotPx": [
+   99,
+   52
+  ],
+  "pivotUnity": [
+   0.5,
+   0.147541
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "night": "NmcShore_gatePiers_3_night.png"
+ },
+ "bounds": {
+  "e": [
+   -3.06,
+   3.06
+  ],
+  "n": [
+   -0.335,
+   0.335
+  ],
+  "z": [
+   -0.1,
+   1.98
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -3,
+     -0.275
+    ],
+    [
+     -2.45,
+     -0.275
+    ],
+    [
+     -2.45,
+     0.275
+    ],
+    [
+     -3,
+     0.275
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     2.45,
+     -0.275
+    ],
+    [
+     3,
+     -0.275
+    ],
+    [
+     3,
+     0.275
+    ],
+    [
+     2.45,
+     0.275
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -0.275,
+  "pivotYOffsetUnits": -0.177,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "stations": [],
+ "options": {
+  "gap": 4.9,
+  "g": {
+   "e0": -7,
+   "n0": -5,
+   "s": 1,
+   "w": 15,
+   "h": 11,
+   "note": "the ground round it from its floor, 1 m grid, sampled from the laid ground (the scene computes it)"
+  },
+  "mat": "stoneW",
+  "tex": "fieldstone",
+  "cap": "stone"
+ },
+ "light": {
+  "emitters": [
+   "glow"
+  ],
+  "when": "dusk to dawn (the game’s lamp rule)",
+  "lights": [
+   {
+    "at": [
+     -2.725,
+     0,
+     1.8
+    ],
+    "px": [
+     11.8,
+     7.876
+    ],
+    "colour": "#ffc774",
+    "intensity": 0.5,
+    "reachM": 4.2,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     2.725,
+     0,
+     1.8
+    ],
+    "px": [
+     186.2,
+     7.876
+    ],
+    "colour": "#ffc774",
+    "intensity": 0.5,
+    "reachM": 4.2,
+    "when": "night",
+    "castsShadows": true
+   }
+  ]
+ },
+ "faces": "S (dir 4)"
+}

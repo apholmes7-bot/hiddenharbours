@@ -52,6 +52,7 @@ namespace HiddenHarbours.App
         private float _nextSlowTick;
         private Material _ropeMaterial;
         private ITidalTerrain _terrain;   // read on the slow tick
+        private NpcPotCrewRide _crew;     // a hand riding one of these boats (reads, never writes, a hull)
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Install()
@@ -67,6 +68,10 @@ namespace HiddenHarbours.App
             if (_instance != null && _instance != this) { Destroy(gameObject); return; }
             _instance = this;
             _library = Resources.Load<NpcPotDayLibrary>(NpcPotDayLibrary.ResourcesPath);
+            // A hand signed on to one of these boats rides her (NpcPotCrewRide). It reads the poses this
+            // presenter has already placed and never writes a hull, so the day stays the clock's.
+            _crew = GetComponent<NpcPotCrewRide>();
+            if (_crew == null) _crew = gameObject.AddComponent<NpcPotCrewRide>();
         }
 
         private void OnDestroy()
@@ -119,6 +124,32 @@ namespace HiddenHarbours.App
         public NpcPotLandingWalk LandingWalkOf(string defId) => Find(defId)?.Walk;
 
         /// <summary>
+        /// The bound boat at <paramref name="index"/> (0 to <see cref="BoundCount"/> - 1): her Def, her hull and
+        /// the pose this presenter last placed her at. False for a bad index, a hull whose scene went down, or a
+        /// boat not yet placed. A read of what <see cref="Tick"/> already computed; it allocates nothing.
+        /// </summary>
+        public bool TryGetBoatAt(int index, out NpcPotDayDef def, out MooredBoat hull, out NpcPotBoatPose pose)
+        {
+            def = null; hull = null; pose = default;
+            if (index < 0 || index >= _boats.Count) return false;
+            return Describe(_boats[index], out def, out hull, out pose);
+        }
+
+        /// <summary><see cref="TryGetBoatAt"/> by Def id.</summary>
+        public bool TryGetBoat(string defId, out NpcPotDayDef def, out MooredBoat hull, out NpcPotBoatPose pose)
+        {
+            def = null; hull = null; pose = default;
+            Boat boat = Find(defId);
+            return boat != null && Describe(boat, out def, out hull, out pose);
+        }
+
+        private static bool Describe(Boat boat, out NpcPotDayDef def, out MooredBoat hull, out NpcPotBoatPose pose)
+        {
+            def = boat.Def; hull = boat.Hull; pose = boat.Pose;
+            return boat.Placed && boat.Hull != null;
+        }
+
+        /// <summary>
         /// Binds <paramref name="hull"/> to <paramref name="def"/>'s day. The library path calls this for each Def
         /// whose region scene is loaded; a test calls it with its own hull. False (with the reason logged) when the
         /// Def cannot make a day or is already bound.
@@ -135,10 +166,11 @@ namespace HiddenHarbours.App
             }
 
             Vector2 lies = hull.transform.position;
-            if ((lies - def.BerthPosition).magnitude > BerthMismatchMeters)
+            Vector2 rests = NpcPotDay.RestPosition(def);
+            if ((lies - rests).magnitude > BerthMismatchMeters)
             {
-                Debug.LogWarning($"[NpcPotBoats] '{def.Id}': the scene moors her at {lies} but the day's berth is " +
-                                 $"{def.BerthPosition}. The day's berth is used; re-author the Def if the berth moved.");
+                Debug.LogWarning($"[NpcPotBoats] '{def.Id}': the scene moors her at {lies} but the day rests her at " +
+                                 $"{rests}. The day's is used; re-author the Def if her berth or mooring moved.");
             }
 
             var boat = new Boat
@@ -178,6 +210,17 @@ namespace HiddenHarbours.App
 
         private void Update() => Tick();
 
+        /// <summary>
+        /// Stands each deck's crates and the catch in hand where her hull is DRAWN this frame. Runs after the
+        /// hulls have posed themselves (the wave rider at âˆ’120, the mesh driver at âˆ’110), so the picture's origin,
+        /// roll, pitch and heave read are the ones on screen, not the frame before's.
+        /// </summary>
+        private void LateUpdate()
+        {
+            for (int b = 0; b < _boats.Count; b++)
+                if (_boats[b].Hull != null) _boats[b].Deck?.Place();
+        }
+
         /// <summary>One frame of every bound boat: hull, deck, landing and gear, from the clock. Update
         /// calls it; public so a frame can be timed on its own.</summary>
         public void Tick()
@@ -190,6 +233,7 @@ namespace HiddenHarbours.App
                 _nextSlowTick = Time.unscaledTime + SlowTickSeconds;
                 DropDeadBindings();
                 if (AutoBind) BindFromLibrary();
+                if (_crew != null) _crew.SyncOffers();   // a step-aboard offer per bound boat
             }
             if (_boats.Count == 0) return;
 
@@ -214,8 +258,12 @@ namespace HiddenHarbours.App
                 if (boat.Today == null || boat.Today.DayIndex != dayIndex || boat.Seed != seed
                     || boat.SecondsPerDay != secondsPerDay)
                 {
-                    boat.Today = NpcPotDay.Build(boat.Def, seed, dayIndex, secondsPerDay);
-                    boat.Yesterday = NpcPotDay.Build(boat.Def, seed, dayIndex - 1, secondsPerDay);
+                    // Her season is read off the calendar the clock keeps (a Def with no season fishes every day).
+                    GameConfig config = GameServices.Config;
+                    int daysPerSeason = config != null ? config.DaysPerSeason : GameConfig.DefaultDaysPerSeason;
+                    int startDayOfYear = config != null ? config.StartDayOfYear : GameConfig.DefaultDaysPerSeason;
+                    boat.Today = NpcPotDay.Build(boat.Def, seed, dayIndex, secondsPerDay, daysPerSeason, startDayOfYear);
+                    boat.Yesterday = NpcPotDay.Build(boat.Def, seed, dayIndex - 1, secondsPerDay, daysPerSeason, startDayOfYear);
                     boat.Catch = NpcPotDayCatch.Build(boat.Def, seed, boat.Today, boat.Yesterday, clock.Season,
                                                       env.WaterLevelAt, secondsPerDay);
                     boat.Landing = NpcPotLanding.Build(boat.Def, boat.Today, boat.Catch);
@@ -239,6 +287,8 @@ namespace HiddenHarbours.App
 
                 NpcPotBoatPose pose = boat.Today.PoseAt(now);
                 PlaceHull(boat, pose);
+                boat.Pose = pose;
+                boat.Placed = true;
                 boat.Deck.Tick(in pose, boat.Today, boat.Catch, now, boat.Landing);
                 boat.Walk.Tick(boat.Landing, now);
 
@@ -253,7 +303,8 @@ namespace HiddenHarbours.App
                             ? _terrain.ElevationAt(state.Seabed)
                             : boat.WaterLevel - boat.Def.Trap.MinSoakDepthMeters;
                     }
-                    if (!slowTick && !changed && state.Phase == NpcPotPhase.Soaking) continue;   // nothing moves it
+                    if (!slowTick && !changed && (state.Phase == NpcPotPhase.Soaking || state.Phase == NpcPotPhase.Ashore))
+                        continue;   // nothing moves it
                     DrawPot(boat, pot, i, state, pose, changed);
                 }
             }
@@ -296,9 +347,10 @@ namespace HiddenHarbours.App
 
         private static void PlaceHull(Boat boat, in NpcPotBoatPose pose)
         {
-            bool atBerth = pose.Stage == NpcPotBoatStage.AtBerth;
-            if (atBerth && boat.RestingAtBerth) return;   // moored: written once, then left alone
-            boat.RestingAtBerth = atBerth;
+            bool resting = pose.Resting;
+            if (resting && boat.Resting && boat.RestStage == pose.Stage) return;   // fast or on her mooring: written once, then left alone
+            boat.Resting = resting;
+            boat.RestStage = pose.Stage;
 
             boat.HullTransform.position = new Vector3(pose.Position.x, pose.Position.y, boat.Z);
             if (float.IsNaN(boat.LastHeading)
@@ -372,6 +424,12 @@ namespace HiddenHarbours.App
                     SetOrder(pot.PotRenderer, def.RopeSortingOrder);
                     break;
                 }
+
+                case NpcPotPhase.Ashore:   // her season is closed, or it is still aboard on setting day
+                    HideBuoy(pot);
+                    HideRope(pot);
+                    HidePot(pot);
+                    break;
 
                 case NpcPotPhase.Aboard:
                     HideBuoy(pot);
@@ -581,9 +639,11 @@ namespace HiddenHarbours.App
             if (boat.Hull == null) return;   // her scene went with her
             boat.Deck?.Dispose();
             NpcPotDayDef def = boat.Def;
-            boat.HullTransform.position = new Vector3(def.BerthPosition.x, def.BerthPosition.y, boat.Z);
-            boat.HullTransform.rotation = Quaternion.Euler(0f, 0f, -def.BerthHeadingDegrees);
-            if (boat.Skipper != null) boat.Skipper.HoldHeading(def.BerthHeadingDegrees);
+            Vector2 rests = NpcPotDay.RestPosition(def);
+            float heading = NpcPotDay.RestHeadingDegrees(def);
+            boat.HullTransform.position = new Vector3(rests.x, rests.y, boat.Z);
+            boat.HullTransform.rotation = Quaternion.Euler(0f, 0f, -heading);
+            if (boat.Skipper != null) boat.Skipper.HoldHeading(heading);
             if (boat.UnderWay) boat.Hull.SetWay(VesselWay.Moored);
         }
 
@@ -618,7 +678,10 @@ namespace HiddenHarbours.App
 
             public float WaterLevel, Stream;
             public float LastHeading;
-            public bool UnderWay, RestingAtBerth;
+            public bool UnderWay, Resting;
+            public NpcPotBoatStage RestStage;
+            public NpcPotBoatPose Pose;   // where PlaceHull last put her (read by a hand riding her)
+            public bool Placed;
         }
 
         private sealed class Pot

@@ -215,13 +215,74 @@ namespace HiddenHarbours.Tests.EditMode
         {
             string face = File.ReadAllText(Path.Combine(Application.dataPath, "_Project/Art/Shaders/HiddenHarboursCliffFace.shader"));
             foreach (string name in new[] { "_JointA", "_JointB", "_FaceRamp", "_Buttress", "_ButtressB", "float4 uv4", "float4 band",
-                                            "tier -= shift.y", "band += shift.x", "_Tide", "CliffTideMark", "shift.z > 0.5" })
+                                            "tier -= shift.y", "band += shift.x", "_Tide", "CliffTideMark", "shift.z > 0.5",
+                                            "float4 _Ledge;", "float4 _LedgeB;", "CliffLedgeTier(", "< 0.3" })
                 StringAssert.Contains(name, face);
-            foreach (string salt in new[] { "41.0", "42.0", "43.0", "44.0", "45.0", "46.0", "47.0", "48.0", "49.0" })
+            foreach (string salt in new[] { "41.0", "42.0", "43.0", "44.0", "45.0", "46.0", "47.0", "48.0", "49.0",
+                                            "60.0", "61.0", "62.0", "63.0", "64.0" })
                 StringAssert.Contains(salt, face, "a hash salt the twin uses is missing from the shader");
             string ground = File.ReadAllText(Path.Combine(Application.dataPath, "_Project/Art/Shaders/HiddenHarboursTerrainSplat.shader"));
             StringAssert.Contains("float4 _ShoreLedgeCalm", ground);
             StringAssert.Contains("TerrainLedgeCalm(col, w[5] + w[11] + w[12], _ShoreLedgeCalm)", ground);
+            Assert.AreEqual(0.3f, CliffHeightMath.LedgeJogShare, "the shader's twin carries the jog share as 0.3");
+            Assert.AreEqual(4, CliffHeightMath.MaxLedges, "the shader's loop runs to 4");
+        }
+
+        /// <summary>Owner 11 27: keep the verticality; a near-vertical wall with broken ledges, not a slope. Each
+        /// ledge is a lit row over shade rows, level along a run of columns, at its share of the face's depth, and
+        /// broken: some runs carry no ledge.</summary>
+        [Test]
+        public void ALedge_IsLitOverShade_LevelAlongItsRun_AndBroken()
+        {
+            var l = new CliffLedge(2, 0f, 0.6f, new Vector2Int(10, 40), 1, 2);
+            Assert.IsTrue(l.On);
+            Assert.IsFalse(new CliffLedge(0, 0f, 0.6f, new Vector2Int(10, 40), 1, 2).On, "no ledges is off");
+            const float rowT = 0.01f;
+            int lit = 0, shade = 0, bare = 0;
+            for (int col = 0; col < 400; col++)
+            {
+                // Down one column, the first non-zero texel below a ledge is lit and the next ones are shade.
+                Vector2Int prev = Vector2Int.zero;
+                bool any = false;
+                for (int r = 0; r < 100; r++)
+                {
+                    Vector2Int v = CliffHeightMath.LedgeTier(l, r * rowT + rowT * 0.5f, rowT, col);
+                    if (v.x == 1) { lit++; any = true; Assert.AreEqual(0, v.y); }
+                    if (v.x == -1)
+                    {
+                        shade++; any = true; Assert.AreEqual(1, v.y, "the shade under a lip is one tier down");
+                        Assert.AreNotEqual(Vector2Int.zero, prev, "shade with no lit top over it");
+                    }
+                    prev = v;
+                }
+                if (!any) bare++;
+            }
+            Assert.Greater(lit, 0); Assert.AreEqual(lit * 2, shade, "one lit row over two shade rows, ledge by ledge");
+            Assert.Greater(bare, 0, "every column carries a ledge: the ledges are ruled, not broken");
+            Assert.Less(bare, 400, "no column carries a ledge");
+            // Level: two neighbouring columns in one run draw the ledge on the same row more often than not.
+            int same = 0, pairs = 0;
+            for (int col = 0; col < 399; col++)
+                for (int r = 0; r < 100; r++)
+                {
+                    float t = r * rowT + rowT * 0.5f;
+                    if (CliffHeightMath.LedgeTier(l, t, rowT, col).x != 1) continue;
+                    pairs++;
+                    if (CliffHeightMath.LedgeTier(l, t, rowT, col + 1).x == 1) same++;
+                }
+            Assert.Greater(same, pairs * 0.8f, "a ledge does not run level along its run");
+            Assert.AreEqual(Vector2Int.zero, CliffHeightMath.LedgeTier(default, 0.5f, rowT, 3), "an unset ledge draws");
+        }
+
+        /// <summary>St Peters' mix keeps its verticality with broken ledges down its walls.</summary>
+        [Test]
+        public void StPeters_CutsBrokenLedgesDownItsWalls()
+        {
+            var mix = Resources.Load<CliffFaceMixDef>("CliffFaceMixes/CliffFaceMix_StPeters");
+            Assert.IsNotNull(mix);
+            CliffLedge l = CliffLedge.From(mix);
+            Assert.IsTrue(l.On, "St Peters' walls carry no broken ledges");
+            Assert.Less(l.Share, 1f, "the ledges are unbroken: ruled lines");
         }
     }
 

@@ -334,8 +334,10 @@ namespace HiddenHarbours.Tests.EditMode
             var mix = UnityEditor.AssetDatabase.LoadAssetAtPath<CliffFaceMixDef>(StPetersMix);
             Assert.IsNotNull(mix, StPetersMix);
             CliffJag bounded = CliffJag.From(mix);
+            // The column push (CliffJagMath.PushVector) is the same on both sides: this pins the facing bounds alone.
             var unbounded = new CliffJag(mix.BrowJagMetres, mix.FootJagMetres, mix.JagCellMetres, mix.JagWeights,
-                                         mix.MinBiteMetres, mix.Seed);
+                                         mix.MinBiteMetres, mix.Seed, default, default,
+                                         mix.ColumnPushFacing, mix.ColumnPushLeastFacing);
             Assert.Greater(bounded.Facing.y, 0f);
 
             // A south wall that wanders: its brow rises and falls and its run and drop change, as the real ones do.

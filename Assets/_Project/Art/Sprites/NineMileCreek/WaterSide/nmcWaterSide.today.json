@@ -11,11 +11,11 @@
   },
   {
    "file": "../nmc-set-pieces-kit/lib/coastalPass.js",
-   "sha256Lf": "041b0bc32040c10a1bafc57da1d3f19e76047285c2b802861cff67caca5b166d"
+   "sha256Lf": "bc6066038cfe002900f2a813dee4592a3ade32f8a13c5eeeb0f27132b53584da"
   },
   {
    "file": "../nmc-shipyard-kit/wharfRig2.geo.js",
-   "sha256Lf": "cc295e419ea54e83bb47035cbb668a7bacda2fed0cc420466bf219f00da4a9d1"
+   "sha256Lf": "988b98753567de584306bdf365fbe03697b61f3801415c82dc28e9f76d74502d"
   },
   {
    "file": "../nmc-shipyard-kit/wharfRig2.fam.js",
@@ -27,7 +27,7 @@
   },
   {
    "file": "../nmc-shipyard-kit/wharfRig2.js",
-   "sha256Lf": "c29219aeb9e3f36698a4a47715069343f3491922baafd5d410a2fc5fd032b4a6"
+   "sha256Lf": "5be726967a5ee645cad6b155935b85c86f44b11b24f7c58de87e20e94044862a"
   },
   {
    "file": "../nmc-shipyard-kit/wharfRig2.kit.js",
@@ -1965,7 +1965,7 @@
      "file": "WaterSide_west_apron_0.png",
      "width": 3648,
      "height": 1618,
-     "rgbaSha256": "8413d7308ec90ef5d4ada1c2321c4cc9af9a9a147e7a5542daa2ca0562db398c"
+     "rgbaSha256": "7c17fdd04a0a446e42171e2fbacd2b6f89fa922500beb0583efac64c9fb95f44"
     }
    ],
    "modelKey": "harbour:h5_west_apron",
@@ -2446,7 +2446,7 @@
      "file": "WaterSide_west_float_body_0.png",
      "width": 4045,
      "height": 1532,
-     "rgbaSha256": "ba721562803fcfe833497a3f1a65bd186cbdfbf45c08a658edfde54424330e88"
+     "rgbaSha256": "42c90563bdbe2a52d980a96889c92dde6ad436cba9988306cfc9e5ffe02f0168"
     }
    ],
    "modelKey": "harbour:h5_west_float",
@@ -2759,7 +2759,7 @@
      "file": "WaterSide_west_rampUpper_0.png",
      "width": 3894,
      "height": 986,
-     "rgbaSha256": "100d8fe666259316c1504040e4c1c5a2a1d3f4016bcf226207e9a9ed329542a3"
+     "rgbaSha256": "4d2aa836cf415534ae652266b11c32a74cd0feef83f5c6a46e0dfb207e0d5524"
     }
    ],
    "modelKey": "harbour:h5_west_rampUpper",
@@ -3071,7 +3071,7 @@
      "file": "WaterSide_west_rampLower_0.png",
      "width": 3894,
      "height": 986,
-     "rgbaSha256": "100d8fe666259316c1504040e4c1c5a2a1d3f4016bcf226207e9a9ed329542a3"
+     "rgbaSha256": "4d2aa836cf415534ae652266b11c32a74cd0feef83f5c6a46e0dfb207e0d5524"
     }
    ],
    "modelKey": "harbour:h5_west_rampLower",
@@ -3340,7 +3340,7 @@
      "file": "WaterSide_west_gangway_s0_0.png",
      "width": 3794,
      "height": 776,
-     "rgbaSha256": "53bcc9d7720a0cc2e9b2d1bd165c5a77173f11e4a0356d91299118e9533d7e9f"
+     "rgbaSha256": "2ab8d01ac97f4874eb4454dfb45afda3416df01ca8d066e28e1351d1bcb02d44"
     }
    ],
    "modelKey": "harbour:h5_west_gangway_s0",
@@ -3609,7 +3609,7 @@
      "file": "WaterSide_west_gangway_s1_0.png",
      "width": 3787,
      "height": 800,
-     "rgbaSha256": "4c43bcc89fe162186fb433a869f994958f034af7732882d8e7560f63b7f57682"
+     "rgbaSha256": "a30596bee73b3fddd3703a86e49bcfdd34ac96107e84d57256ed2d4170afea11"
     }
    ],
    "modelKey": "harbour:h5_west_gangway_s1",
@@ -3878,7 +3878,7 @@
      "file": "WaterSide_west_gangway_s2_0.png",
      "width": 3780,
      "height": 826,
-     "rgbaSha256": "13d5e5aa322df9b7255663a44ec8349b2b73626cdd2ec29ad817f92849d5ecd1"
+     "rgbaSha256": "84938b7e6376fb94e0245c8ab74055c1a144fb6f0b353a576ef2c58956938efc"
     }
    ],
    "modelKey": "harbour:h5_west_gangway_s2",
@@ -4147,7 +4147,7 @@
      "file": "WaterSide_west_gangway_s3_0.png",
      "width": 3759,
      "height": 850,
-     "rgbaSha256": "ab596ad48b8f307cca25cbe0baf5872efcded140a874fbefeb703079162ef82c"
+     "rgbaSha256": "54c1c184507d9ffe806a63a21d9ed5657da9094d63e291db5dc0e9415755abaa"
     }
    ],
    "modelKey": "harbour:h5_west_gangway_s3",
@@ -4416,7 +4416,7 @@
      "file": "WaterSide_west_gangway_s4_0.png",
      "width": 3738,
      "height": 872,
-     "rgbaSha256": "4c7e8cec6c55bd010366a7cd32e2ef86debb53ca29aab2abbb3b029ab9fafb42"
+     "rgbaSha256": "68ff221e44fa57b6e217efad2dc8995bd849ee77ba2ac22545680921db84d863"
     }
    ],
    "modelKey": "harbour:h5_west_gangway_s4",
@@ -4685,7 +4685,7 @@
      "file": "WaterSide_west_gangway_s5_0.png",
      "width": 3717,
      "height": 896,
-     "rgbaSha256": "5f8f579bad7a1959ebb39c0658a15bce350ba71dea482b43d2b8a793ada35cb1"
+     "rgbaSha256": "70c34c8ee370872c95b981190d13a6e8bbf33f0bf2078b37bb01292b9fc77050"
     }
    ],
    "modelKey": "harbour:h5_west_gangway_s5",
@@ -4954,7 +4954,7 @@
      "file": "WaterSide_west_gangway_s6_0.png",
      "width": 3689,
      "height": 916,
-     "rgbaSha256": "c3ac238882c286c4b31ccc3e3d5f794750359d7a3aa79cbacd038d0cc56360c9"
+     "rgbaSha256": "81865a75720ff7b7be05d942d054457c6b5764cf9b70c4437b5083f2237e53eb"
     }
    ],
    "modelKey": "harbour:h5_west_gangway_s6",
@@ -5223,7 +5223,7 @@
      "file": "WaterSide_west_gangway_s7_0.png",
      "width": 3654,
      "height": 938,
-     "rgbaSha256": "6f0b170b392d9712e507536370f112ebe5ea1d958047b58fc13de7f83bb3a311"
+     "rgbaSha256": "8c2ca61fdfe426812a21465793eefb05493cc546902f8f78a5e76908ebe6bb70"
     }
    ],
    "modelKey": "harbour:h5_west_gangway_s7",
@@ -5492,7 +5492,7 @@
      "file": "WaterSide_west_gangway_s8_0.png",
      "width": 3612,
      "height": 958,
-     "rgbaSha256": "ca40fb970047617fe744a11cd642e944a40b51aa2080d26534111cf80c915611"
+     "rgbaSha256": "4a41f41924e51fced69947d927b98304dab0dcb8ac0f0ed755fb782cdf9fa3d4"
     }
    ],
    "modelKey": "harbour:h5_west_gangway_s8",
@@ -6096,7 +6096,7 @@
      "file": "WaterSide_fleet_crib_0.png",
      "width": 3252,
      "height": 2763,
-     "rgbaSha256": "eaf4d917ed689a5cbaaa6c4ce2c589ed47a4a9fd90c59eb870077c765119c0d9"
+     "rgbaSha256": "72a6489d8e7026836c082d0049365c210eca19cf04933785118446a848168ce4"
     }
    ],
    "modelKey": "harbour:h5_fleet_crib",
@@ -6875,13 +6875,13 @@
      "file": "WaterSide_fleet_conc_0.png",
      "width": 3234,
      "height": 3798,
-     "rgbaSha256": "533f67b54e88e5781e71d853883672f6a15aca4f3eea470228fcd416df10a480"
+     "rgbaSha256": "a4ad5cd36c17d5cf24bd68503d652b7d6617e341836f421f8d3fa8625f4848a6"
     },
     {
      "file": "WaterSide_fleet_conc_1.png",
      "width": 3234,
      "height": 1266,
-     "rgbaSha256": "4fdd71232805d22c7af6bb97647646e7481157be9411e33318c8934312bb7549"
+     "rgbaSha256": "61e640c17db92c67fe05a5625cbb737eaac7946bde5c43beafbb884586041180"
     }
    ],
    "modelKey": "harbour:h5_fleet_conc",
@@ -7509,7 +7509,7 @@
      "file": "WaterSide_fleet_fingerA_body_0.png",
      "width": 3644,
      "height": 1658,
-     "rgbaSha256": "2930b45796cf20a1c0bb199f89975bf14ef01f0fbc3c31fc48794c9ec0bee7f3"
+     "rgbaSha256": "f3b53000d57211edb1e03440aec3e46bbae6dd3028d9118d641f387ea1a0640b"
     }
    ],
    "modelKey": "harbour:h5_fleet_fingerA",
@@ -8138,7 +8138,7 @@
      "file": "WaterSide_fleet_fingerB_body_0.png",
      "width": 3644,
      "height": 1662,
-     "rgbaSha256": "9630af13422ce34481cc8ec6b7d07519060d142220a759dd3d1ec304242043db"
+     "rgbaSha256": "e9f06c62a1fbeacd4209da9ea082fa1f7bdf481189abdef8330618de3bc6082d"
     }
    ],
    "modelKey": "harbour:h5_fleet_fingerB",
@@ -8408,7 +8408,7 @@
      "file": "WaterSide_fleet_gangway0_s0_0.png",
      "width": 3794,
      "height": 776,
-     "rgbaSha256": "53bcc9d7720a0cc2e9b2d1bd165c5a77173f11e4a0356d91299118e9533d7e9f"
+     "rgbaSha256": "2ab8d01ac97f4874eb4454dfb45afda3416df01ca8d066e28e1351d1bcb02d44"
     }
    ],
    "modelKey": "harbour:h5_fleet_gangway0_s0",
@@ -8677,7 +8677,7 @@
      "file": "WaterSide_fleet_gangway0_s1_0.png",
      "width": 3787,
      "height": 800,
-     "rgbaSha256": "4c43bcc89fe162186fb433a869f994958f034af7732882d8e7560f63b7f57682"
+     "rgbaSha256": "a30596bee73b3fddd3703a86e49bcfdd34ac96107e84d57256ed2d4170afea11"
     }
    ],
    "modelKey": "harbour:h5_fleet_gangway0_s1",
@@ -8946,7 +8946,7 @@
      "file": "WaterSide_fleet_gangway0_s2_0.png",
      "width": 3780,
      "height": 826,
-     "rgbaSha256": "13d5e5aa322df9b7255663a44ec8349b2b73626cdd2ec29ad817f92849d5ecd1"
+     "rgbaSha256": "84938b7e6376fb94e0245c8ab74055c1a144fb6f0b353a576ef2c58956938efc"
     }
    ],
    "modelKey": "harbour:h5_fleet_gangway0_s2",
@@ -9215,7 +9215,7 @@
      "file": "WaterSide_fleet_gangway0_s3_0.png",
      "width": 3759,
      "height": 850,
-     "rgbaSha256": "ab596ad48b8f307cca25cbe0baf5872efcded140a874fbefeb703079162ef82c"
+     "rgbaSha256": "54c1c184507d9ffe806a63a21d9ed5657da9094d63e291db5dc0e9415755abaa"
     }
    ],
    "modelKey": "harbour:h5_fleet_gangway0_s3",
@@ -9484,7 +9484,7 @@
      "file": "WaterSide_fleet_gangway0_s4_0.png",
      "width": 3738,
      "height": 872,
-     "rgbaSha256": "4c7e8cec6c55bd010366a7cd32e2ef86debb53ca29aab2abbb3b029ab9fafb42"
+     "rgbaSha256": "68ff221e44fa57b6e217efad2dc8995bd849ee77ba2ac22545680921db84d863"
     }
    ],
    "modelKey": "harbour:h5_fleet_gangway0_s4",
@@ -9753,7 +9753,7 @@
      "file": "WaterSide_fleet_gangway0_s5_0.png",
      "width": 3717,
      "height": 896,
-     "rgbaSha256": "5f8f579bad7a1959ebb39c0658a15bce350ba71dea482b43d2b8a793ada35cb1"
+     "rgbaSha256": "70c34c8ee370872c95b981190d13a6e8bbf33f0bf2078b37bb01292b9fc77050"
     }
    ],
    "modelKey": "harbour:h5_fleet_gangway0_s5",
@@ -10022,7 +10022,7 @@
      "file": "WaterSide_fleet_gangway0_s6_0.png",
      "width": 3689,
      "height": 916,
-     "rgbaSha256": "c3ac238882c286c4b31ccc3e3d5f794750359d7a3aa79cbacd038d0cc56360c9"
+     "rgbaSha256": "81865a75720ff7b7be05d942d054457c6b5764cf9b70c4437b5083f2237e53eb"
     }
    ],
    "modelKey": "harbour:h5_fleet_gangway0_s6",
@@ -10291,7 +10291,7 @@
      "file": "WaterSide_fleet_gangway0_s7_0.png",
      "width": 3654,
      "height": 938,
-     "rgbaSha256": "6f0b170b392d9712e507536370f112ebe5ea1d958047b58fc13de7f83bb3a311"
+     "rgbaSha256": "8c2ca61fdfe426812a21465793eefb05493cc546902f8f78a5e76908ebe6bb70"
     }
    ],
    "modelKey": "harbour:h5_fleet_gangway0_s7",
@@ -10560,7 +10560,7 @@
      "file": "WaterSide_fleet_gangway0_s8_0.png",
      "width": 3612,
      "height": 958,
-     "rgbaSha256": "ca40fb970047617fe744a11cd642e944a40b51aa2080d26534111cf80c915611"
+     "rgbaSha256": "4a41f41924e51fced69947d927b98304dab0dcb8ac0f0ed755fb782cdf9fa3d4"
     }
    ],
    "modelKey": "harbour:h5_fleet_gangway0_s8",
@@ -10829,7 +10829,7 @@
      "file": "WaterSide_fleet_gangway1_s0_0.png",
      "width": 3794,
      "height": 776,
-     "rgbaSha256": "53bcc9d7720a0cc2e9b2d1bd165c5a77173f11e4a0356d91299118e9533d7e9f"
+     "rgbaSha256": "2ab8d01ac97f4874eb4454dfb45afda3416df01ca8d066e28e1351d1bcb02d44"
     }
    ],
    "modelKey": "harbour:h5_fleet_gangway1_s0",
@@ -11098,7 +11098,7 @@
      "file": "WaterSide_fleet_gangway1_s1_0.png",
      "width": 3787,
      "height": 800,
-     "rgbaSha256": "4c43bcc89fe162186fb433a869f994958f034af7732882d8e7560f63b7f57682"
+     "rgbaSha256": "a30596bee73b3fddd3703a86e49bcfdd34ac96107e84d57256ed2d4170afea11"
     }
    ],
    "modelKey": "harbour:h5_fleet_gangway1_s1",
@@ -11367,7 +11367,7 @@
      "file": "WaterSide_fleet_gangway1_s2_0.png",
      "width": 3780,
      "height": 826,
-     "rgbaSha256": "13d5e5aa322df9b7255663a44ec8349b2b73626cdd2ec29ad817f92849d5ecd1"
+     "rgbaSha256": "84938b7e6376fb94e0245c8ab74055c1a144fb6f0b353a576ef2c58956938efc"
     }
    ],
    "modelKey": "harbour:h5_fleet_gangway1_s2",
@@ -11636,7 +11636,7 @@
      "file": "WaterSide_fleet_gangway1_s3_0.png",
      "width": 3759,
      "height": 850,
-     "rgbaSha256": "ab596ad48b8f307cca25cbe0baf5872efcded140a874fbefeb703079162ef82c"
+     "rgbaSha256": "54c1c184507d9ffe806a63a21d9ed5657da9094d63e291db5dc0e9415755abaa"
     }
    ],
    "modelKey": "harbour:h5_fleet_gangway1_s3",
@@ -11905,7 +11905,7 @@
      "file": "WaterSide_fleet_gangway1_s4_0.png",
      "width": 3738,
      "height": 872,
-     "rgbaSha256": "4c7e8cec6c55bd010366a7cd32e2ef86debb53ca29aab2abbb3b029ab9fafb42"
+     "rgbaSha256": "68ff221e44fa57b6e217efad2dc8995bd849ee77ba2ac22545680921db84d863"
     }
    ],
    "modelKey": "harbour:h5_fleet_gangway1_s4",
@@ -12174,7 +12174,7 @@
      "file": "WaterSide_fleet_gangway1_s5_0.png",
      "width": 3717,
      "height": 896,
-     "rgbaSha256": "5f8f579bad7a1959ebb39c0658a15bce350ba71dea482b43d2b8a793ada35cb1"
+     "rgbaSha256": "70c34c8ee370872c95b981190d13a6e8bbf33f0bf2078b37bb01292b9fc77050"
     }
    ],
    "modelKey": "harbour:h5_fleet_gangway1_s5",
@@ -12443,7 +12443,7 @@
      "file": "WaterSide_fleet_gangway1_s6_0.png",
      "width": 3689,
      "height": 916,
-     "rgbaSha256": "c3ac238882c286c4b31ccc3e3d5f794750359d7a3aa79cbacd038d0cc56360c9"
+     "rgbaSha256": "81865a75720ff7b7be05d942d054457c6b5764cf9b70c4437b5083f2237e53eb"
     }
    ],
    "modelKey": "harbour:h5_fleet_gangway1_s6",
@@ -12712,7 +12712,7 @@
      "file": "WaterSide_fleet_gangway1_s7_0.png",
      "width": 3654,
      "height": 938,
-     "rgbaSha256": "6f0b170b392d9712e507536370f112ebe5ea1d958047b58fc13de7f83bb3a311"
+     "rgbaSha256": "8c2ca61fdfe426812a21465793eefb05493cc546902f8f78a5e76908ebe6bb70"
     }
    ],
    "modelKey": "harbour:h5_fleet_gangway1_s7",
@@ -12981,7 +12981,7 @@
      "file": "WaterSide_fleet_gangway1_s8_0.png",
      "width": 3612,
      "height": 958,
-     "rgbaSha256": "ca40fb970047617fe744a11cd642e944a40b51aa2080d26534111cf80c915611"
+     "rgbaSha256": "4a41f41924e51fced69947d927b98304dab0dcb8ac0f0ed755fb782cdf9fa3d4"
     }
    ],
    "modelKey": "harbour:h5_fleet_gangway1_s8",
@@ -13467,7 +13467,7 @@
      "file": "WaterSide_east_east_0.png",
      "width": 3540,
      "height": 1420,
-     "rgbaSha256": "bdbba1aa0ae611baf244b2441ac6ca06ddf8476bd30518277f9fcbfaca0b26d2"
+     "rgbaSha256": "1ea23826fdb17d54ca3ee5b40fef8fe6502d9e992d52e6dd215c4cfe7e50dd95"
     }
    ],
    "modelKey": "harbour:h5_east_east",
@@ -14012,7 +14012,7 @@
      "file": "WaterSide_east_recFloat_body_0.png",
      "width": 3570,
      "height": 1386,
-     "rgbaSha256": "748abd3e19e43913cd6c0b82937f4960a370b9df0b85d5abfbc920259b0e6f88"
+     "rgbaSha256": "9a6ccd21a81837390da018e965bee02a300c35f55b4e1da3c9b869af2502223d"
     }
    ],
    "modelKey": "harbour:h5_east_recFloat",
@@ -14282,7 +14282,7 @@
      "file": "WaterSide_east_gangway_s0_0.png",
      "width": 3773,
      "height": 770,
-     "rgbaSha256": "da398ac3c5460608bca857a481967ccb9bfce7ac67e9c9bb9ec347675257e704"
+     "rgbaSha256": "ccc219a2bba5aeda3ec712ef8850b241bd1c7e9531474ecc87a7e013ac1d8f9d"
     }
    ],
    "modelKey": "harbour:h5_east_gangway_s0",
@@ -14551,7 +14551,7 @@
      "file": "WaterSide_east_gangway_s1_0.png",
      "width": 3766,
      "height": 796,
-     "rgbaSha256": "0178b0f306f81a69ced1ab0104f361b55385d2fd3abcedb07342266485a8c805"
+     "rgbaSha256": "482fbb2e7426d12a66a7642bda66fe76b6698d89f7d92c7c82d4a5ec6a68c278"
     }
    ],
    "modelKey": "harbour:h5_east_gangway_s1",
@@ -14820,7 +14820,7 @@
      "file": "WaterSide_east_gangway_s2_0.png",
      "width": 3759,
      "height": 820,
-     "rgbaSha256": "e5d12789cc041c0b2c1b3253c315ae5ad3d0aa13a953c8ae6fcc609929f4a4d4"
+     "rgbaSha256": "b62a6356594f9ea158173efb826e32c4f729c60deb2b95a34731a9608956f1d6"
     }
    ],
    "modelKey": "harbour:h5_east_gangway_s2",
@@ -15089,7 +15089,7 @@
      "file": "WaterSide_east_gangway_s3_0.png",
      "width": 3738,
      "height": 844,
-     "rgbaSha256": "e4d7279831b768a0983817d35e2cdbe8136d5815ec273820871b2922ddb6d160"
+     "rgbaSha256": "45736753f92550db1dc9b580ee17c25b65411b6bf624799abd868d764702a79e"
     }
    ],
    "modelKey": "harbour:h5_east_gangway_s3",
@@ -15358,7 +15358,7 @@
      "file": "WaterSide_east_gangway_s4_0.png",
      "width": 3717,
      "height": 868,
-     "rgbaSha256": "88a366c403e44ab16f543f431de1d2fd93ef47930eed8d048f126dcd2bd379f0"
+     "rgbaSha256": "202dc6ccebad093ad4773a838009112b1e7475d960e4b5c45732b0225d4ddd1b"
     }
    ],
    "modelKey": "harbour:h5_east_gangway_s4",
@@ -15627,7 +15627,7 @@
      "file": "WaterSide_east_gangway_s5_0.png",
      "width": 3696,
      "height": 890,
-     "rgbaSha256": "c9d230304ed4545c7ed4b2493c4a5d7e1419786cc8eea16cb4071479243bae49"
+     "rgbaSha256": "19ab89a9a3863f81fbf640f075b7e2cebc10a96fbc248d06ea89cc8fca3052d3"
     }
    ],
    "modelKey": "harbour:h5_east_gangway_s5",
@@ -15896,7 +15896,7 @@
      "file": "WaterSide_east_gangway_s6_0.png",
      "width": 3668,
      "height": 912,
-     "rgbaSha256": "7dabe294e26e9b35d8466be5a753f0253f0a203e8cfa360ec1151e6317143d9b"
+     "rgbaSha256": "3384725dcc9816b014c57675a1b48b4bc416e44556660313f585c6874b9dd562"
     }
    ],
    "modelKey": "harbour:h5_east_gangway_s6",
@@ -16165,7 +16165,7 @@
      "file": "WaterSide_east_gangway_s7_0.png",
      "width": 3633,
      "height": 932,
-     "rgbaSha256": "0f7160ad1ee08d0cc66bc1084f456db06ada193bf0654fcf9f9e512297afeb72"
+     "rgbaSha256": "bf261823bdf7490761cd48a0010ebf25a3e7e2d754b5402a7c2ff78b47871c1e"
     }
    ],
    "modelKey": "harbour:h5_east_gangway_s7",
@@ -16434,7 +16434,7 @@
      "file": "WaterSide_east_gangway_s8_0.png",
      "width": 3591,
      "height": 952,
-     "rgbaSha256": "e67b3178a7cbe493697627b78d7293b152fdd2fabc5de4719d78d9df9b90230f"
+     "rgbaSha256": "3b0abc4bd31c74dbfcbb1eb93806e5f2f84a5a22094a787978172c300f3deac1"
     }
    ],
    "modelKey": "harbour:h5_east_gangway_s8",
@@ -16751,7 +16751,7 @@
      "file": "WaterSide_arm_w_w0_0.png",
      "width": 3400,
      "height": 1486,
-     "rgbaSha256": "01f1305dc9c1e6f9ffa27e0ecb9c20aa2b68167f01534fd7b3cfedb06960f7e8"
+     "rgbaSha256": "7ce511b25562e75b5b333c351731d9ff48dfda12c28af6f9a4a922133d5966e4"
     }
    ],
    "modelKey": "harbour:h5_arm_w_w0",
@@ -17068,7 +17068,7 @@
      "file": "WaterSide_arm_w_w1_0.png",
      "width": 3384,
      "height": 1482,
-     "rgbaSha256": "9f2a4e3ca3c88f283ac54e806116485f39211907df63b3bcd66246b7d003e46d"
+     "rgbaSha256": "d6da040b9c9b128212062071845d8a268712c3ab4ccc5a3d935cf965c5681868"
     }
    ],
    "modelKey": "harbour:h5_arm_w_w1",
@@ -17385,7 +17385,7 @@
      "file": "WaterSide_arm_w_w2_0.png",
      "width": 3416,
      "height": 1482,
-     "rgbaSha256": "4006f3e2198c4e0a330131a18420885cab51547ea4259e194f565c9ea69de9c9"
+     "rgbaSha256": "3dee1d1a3b80a40c4485ec17dd63f2957719308c28681ed4a3c2939b12e31efb"
     }
    ],
    "modelKey": "harbour:h5_arm_w_w2",
@@ -17702,7 +17702,7 @@
      "file": "WaterSide_arm_e_e0_0.png",
      "width": 3231,
      "height": 2667,
-     "rgbaSha256": "9e13337d32c3179c586eb9ccc1e123e7cab313b13cde1568ddd41e89f5fe9c46"
+     "rgbaSha256": "7cc4972c4bb1c035340a7824159f115531b65f026aaa7f0c6cec777ac4c61b04"
     }
    ],
    "modelKey": "harbour:h5_arm_e_e0",
@@ -18019,7 +18019,7 @@
      "file": "WaterSide_arm_e_e1_0.png",
      "width": 3249,
      "height": 2658,
-     "rgbaSha256": "4fce328213e9646a53f08e1216ad027a2baaf34319a0bb1ee98a0ad4e6ce2c85"
+     "rgbaSha256": "c0119c6723e1ace4a48572aa976aa3c02547a7d90ffa30e2e1ed9d9ceb6f237b"
     }
    ],
    "modelKey": "harbour:h5_arm_e_e1",
@@ -18336,7 +18336,7 @@
      "file": "WaterSide_arm_e_e2_0.png",
      "width": 3996,
      "height": 1654,
-     "rgbaSha256": "d06ff097094090fd38410f8700bf58e5f65f94e03152559d4960e48fa2779e9a"
+     "rgbaSha256": "a57dd71ade39e7009042fd9610295b9d8e017719f4c6e70e306d1eefbbbf5d6d"
     }
    ],
    "modelKey": "harbour:h5_arm_e_e2",
@@ -18653,7 +18653,7 @@
      "file": "WaterSide_arm_e_e3_0.png",
      "width": 3964,
      "height": 1644,
-     "rgbaSha256": "a99f3e3fb84c4b4b23729539b3f0c589c4636136943464448d93bb1428c0d2bd"
+     "rgbaSha256": "dfa5746ce794a075990ed207c0fcb009babe6e353617188d60daa772a17cf31c"
     }
    ],
    "modelKey": "harbour:h5_arm_e_e3",
@@ -18939,7 +18939,7 @@
      "file": "WaterSide_west_float_back_0.png",
      "width": 4045,
      "height": 1532,
-     "rgbaSha256": "9f5005e3d9e87e6f8c710cddd6ce275aed6b3c13153e96ea9cba231843018c7d"
+     "rgbaSha256": "2b12f1df355f7bfe0cbaee50532477d44a2c8b220ab68d5106c6a39ccff914df"
     }
    ],
    "modelKey": "harbour:h5_west_float",
@@ -19226,7 +19226,7 @@
      "file": "WaterSide_west_float_front_0.png",
      "width": 4045,
      "height": 1532,
-     "rgbaSha256": "51c911cf64ebf0f6a2228b2bdf68f967b683a92fb8f61dce0086eb86c1d42913"
+     "rgbaSha256": "8b200b9c275ff8c6aebf13afdb06e9b19348d46f6f180dd2aef274dc81235a9c"
     }
    ],
    "modelKey": "harbour:h5_west_float",
@@ -19507,7 +19507,7 @@
      "file": "WaterSide_fleet_fingerA_back_0.png",
      "width": 3644,
      "height": 1658,
-     "rgbaSha256": "a7160ef5a8aa7dc8e7ea6f4aae5e8c73c7455c2e9563453a2a518eea4fab2677"
+     "rgbaSha256": "3f430fd16af60b611f4d195abf1214532621bed39d70435b9c2671580e828930"
     }
    ],
    "modelKey": "harbour:h5_fleet_fingerA",
@@ -19788,7 +19788,7 @@
      "file": "WaterSide_fleet_fingerA_front_0.png",
      "width": 3644,
      "height": 1658,
-     "rgbaSha256": "b8a835e0cfcaa070c959b77b25d6ba26d1b2ede189babef7f62a9181ec95a110"
+     "rgbaSha256": "87bd188132f3f7e11309e1a3008f81c8ea07948b2b1f7edb9d015303ea3e4c6f"
     }
    ],
    "modelKey": "harbour:h5_fleet_fingerA",
@@ -20069,7 +20069,7 @@
      "file": "WaterSide_fleet_fingerB_back_0.png",
      "width": 3644,
      "height": 1662,
-     "rgbaSha256": "88c99efe39a712528fc13be3e9577bbac0ed9de6d97290f4253bb9430691b648"
+     "rgbaSha256": "f00203f68e4cac4ddb0e9b477835c6e662afa8f28d44e5a5fe75d58c8c7088e9"
     }
    ],
    "modelKey": "harbour:h5_fleet_fingerB",
@@ -20350,7 +20350,7 @@
      "file": "WaterSide_fleet_fingerB_front_0.png",
      "width": 3644,
      "height": 1662,
-     "rgbaSha256": "b3f13d9c739d46685ba6adffe2e480156696f954e18cf275189582bbf80e6f22"
+     "rgbaSha256": "49a197aa64f6f034b095cef6359dba95be0ef0d4d97c8ac86a7f466b57263e35"
     }
    ],
    "modelKey": "harbour:h5_fleet_fingerB",
@@ -20701,7 +20701,7 @@
      "file": "WaterSide_east_recFloat_back_0.png",
      "width": 3570,
      "height": 1386,
-     "rgbaSha256": "4905380a9f9d37bf1e4f0ca98afd08a67a159f26e108ec17c20d582e224e509a"
+     "rgbaSha256": "a9b4de9fde267eb3a9d3951a21b4fab443bcb7e37ab213a20f770a82600a5070"
     }
    ],
    "modelKey": "harbour:h5_east_recFloat",
@@ -21052,7 +21052,7 @@
      "file": "WaterSide_east_recFloat_front_0.png",
      "width": 3570,
      "height": 1386,
-     "rgbaSha256": "1f8129fba495c118e211d69b857cae7936cb6fcc7554f1fc956e6effe7b1d703"
+     "rgbaSha256": "75c923c0551402fdf59ab412f1881549b8cc73397a982653431f26d279905a94"
     }
    ],
    "modelKey": "harbour:h5_east_recFloat",

@@ -12,11 +12,11 @@
    },
    {
     "path": "lib/coastalPass.js",
-    "sha256Lf": "041b0bc32040c10a1bafc57da1d3f19e76047285c2b802861cff67caca5b166d"
+    "sha256Lf": "bc6066038cfe002900f2a813dee4592a3ade32f8a13c5eeeb0f27132b53584da"
    },
    {
     "path": "nmcSetPieces.js",
-    "sha256Lf": "9f64906237501c7bdf0bcf0aa402f9443d2e2299fd8c97da0b72f68f62f7d966"
+    "sha256Lf": "30e659b1a54a654d18a9006c2c311212b8c93a4b17c3501654770bc6d1af1c34"
    }
   ]
  },

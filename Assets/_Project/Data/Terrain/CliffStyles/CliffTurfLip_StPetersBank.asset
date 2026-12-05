@@ -28,7 +28,7 @@ MonoBehaviour:
   ClumpHalf: {x: 4, y: 11}
   Hang: {x: 12, y: 34}
   Short: {x: 3, y: 8}
-  Apron: {x: 30, y: 54}
+  Apron: {x: 22, y: 38}
   StoneShare: 0.012
   RootShare: 0.06
   Root: {x: 5, y: 16}
@@ -51,15 +51,23 @@ MonoBehaviour:
   Stone: '#8a8478'
   ShadeColour: '#160d0a'
   ShadeAlpha: {x: 190, y: 110}
-  RockRiser: {x: 10, y: 14}
+  RockRiser: {x: 38, y: 50}
   RockJointGap: {x: 24, y: 56}
-  RockToeShade: 1
+  RockToeShade: 3
   Rock:
-  - '#3a2e29'
-  - '#6b5547'
-  - '#85695a'
-  - '#9e8069'
-  - '#b99a7e'
+  - '#2d2828'
+  - '#59382d'
+  - '#7c513a'
+  - '#955a3d'
+  - '#ad7856'
+  RockJointShare: 0.12
+  RockBedGap: {x: 9, y: 14}
+  RockLedgeRun: {x: 10, y: 34}
+  RockLedgeShare: 0.75
+  RockTierBackShare: 0.45
   RiserFadeMetres: 0.9
-  InlandShiftRows: 22
-  Why: 'Owner 11 27: the light station'
+  InlandShiftRows: 38
+  Why: 'Owner 11 27: the light station. Overnight round (owner 11 27, keep verticality near the lighthouse by
+    stacking): the soil apron stands on a riser about three times as tall, in the cliff''s own sandstone, cut
+    by level beds into stacked courses with broken lit ledges and only a few short joints, over a dark toe line
+    and its shade on the floor. The stack is set further inland so the floor keeps its width.'

@@ -17,7 +17,7 @@ MonoBehaviour:
   Seed: 9109
   KitSpringRangeM: 4
   SpringM: 2.2
-  HeightRange: {x: -4, y: 12}
+  HeightRange: {x: -13, y: 12}
   Ground: {fileID: 11400000, guid: af7df60532270c5408065de9455abaa7, type: 2}
   ShoreLine:
   - At: {x: -60.6, y: 20.4}

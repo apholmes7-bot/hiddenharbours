@@ -443,7 +443,7 @@
      "nativeH": 59,
      "nativePivotX": 6,
      "nativePivotY": 53,
-     "opaque": 380
+     "opaque": 383
     },
     {
      "cell": 3,
@@ -499,7 +499,7 @@
      "nativeH": 59,
      "nativePivotX": 12,
      "nativePivotY": 53,
-     "opaque": 380
+     "opaque": 383
     },
     {
      "cell": 7,
@@ -650,7 +650,7 @@
   }
  ],
  "kitVersion": "1.4.0",
- "todaySha256Lf": "4f0eef46b72e60c51e5b87261568af7b0c4d441e3437269475bb9a52b43c3daa",
+ "todaySha256Lf": "0d72b8921d80eeee265a6b8419240289aaf12ee868905f102b7dcb1931616275",
  "skyJson": "{\"time\":14,\"cloud\":0.1,\"wind\":0.3}",
  "bakedLit": 0,
  "outline": false,

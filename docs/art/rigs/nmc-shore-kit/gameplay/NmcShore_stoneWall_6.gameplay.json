@@ -1,0 +1,321 @@
+{
+ "schema": "hidden-harbours/nmc-shore-piece@1",
+ "generatedBy": "nmc-shore-kit/bake.cjs, NmcShorePieces 0.1 (the shore kit, 12-04)",
+ "key": "NmcShore_stoneWall_6",
+ "piece": "stoneWall",
+ "kit": "NmcShoreEstates.stoneWall",
+ "name": "a dry-stone wall along Route 91 (16.7 m, fieldstone)",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.nmc_south_shore"
+ ],
+ "ids": [
+  "prop.nmc_south_shore_4_wall_e"
+ ],
+ "units": "metres, the piece’s own frame: +e east (right), +n north (away from the camera), +z up from its ground point (the pivot); the show face is south",
+ "sprite": {
+  "file": "NmcShore_stoneWall_6.png",
+  "w": 543,
+  "h": 170,
+  "pivotPx": [
+   272,
+   84
+  ],
+  "pivotUnity": [
+   0.500921,
+   0.505882
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "night": null
+ },
+ "bounds": {
+  "e": [
+   -8.482,
+   8.424
+  ],
+  "n": [
+   -3.9,
+   3.15
+  ],
+  "z": [
+   -0.2,
+   0.821
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -8.218,
+     -3.9
+    ],
+    [
+     -6.218,
+     -2.923
+    ],
+    [
+     -6.482,
+     -2.383
+    ],
+    [
+     -8.482,
+     -3.36
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -6.218,
+     -2.923
+    ],
+    [
+     -4.218,
+     -1.945
+    ],
+    [
+     -4.482,
+     -1.405
+    ],
+    [
+     -6.482,
+     -2.383
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -4.241,
+     -1.954
+    ],
+    [
+     -2.241,
+     -1.172
+    ],
+    [
+     -2.459,
+     -0.614
+    ],
+    [
+     -4.459,
+     -1.396
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -2.243,
+     -1.173
+    ],
+    [
+     -0.243,
+     -0.413
+    ],
+    [
+     -0.457,
+     0.147
+    ],
+    [
+     -2.457,
+     -0.613
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -0.243,
+     -0.413
+    ],
+    [
+     1.757,
+     0.347
+    ],
+    [
+     1.543,
+     0.907
+    ],
+    [
+     -0.457,
+     0.147
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     1.757,
+     0.347
+    ],
+    [
+     3.757,
+     1.107
+    ],
+    [
+     3.543,
+     1.667
+    ],
+    [
+     1.543,
+     0.907
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     3.757,
+     1.107
+    ],
+    [
+     5.757,
+     1.867
+    ],
+    [
+     5.543,
+     2.427
+    ],
+    [
+     3.543,
+     1.667
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     5.727,
+     1.857
+    ],
+    [
+     7.727,
+     2.391
+    ],
+    [
+     7.573,
+     2.971
+    ],
+    [
+     5.573,
+     2.437
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     7.724,
+     2.39
+    ],
+    [
+     8.424,
+     2.568
+    ],
+    [
+     8.276,
+     3.15
+    ],
+    [
+     7.576,
+     2.972
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -3.9,
+  "pivotYOffsetUnits": -2.507,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "stations": [],
+ "options": {
+  "pts": [
+   [
+    -8.35,
+    -3.63
+   ],
+   [
+    -6.35,
+    -2.653
+   ],
+   [
+    -4.35,
+    -1.675
+   ],
+   [
+    -2.35,
+    -0.893
+   ],
+   [
+    -0.35,
+    -0.133
+   ],
+   [
+    1.65,
+    0.627
+   ],
+   [
+    3.65,
+    1.387
+   ],
+   [
+    5.65,
+    2.147
+   ],
+   [
+    7.65,
+    2.681
+   ],
+   [
+    8.35,
+    2.859
+   ]
+  ],
+  "h": 0.7,
+  "t": 0.6,
+  "mat": "stoneG",
+  "tex": "fieldstone",
+  "g": {
+   "e0": -13,
+   "n0": -8,
+   "s": 1,
+   "w": 27,
+   "h": 16,
+   "note": "the ground round it from its floor, 1 m grid, sampled from the laid ground (the scene computes it)"
+  }
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "faces": "along the road"
+}

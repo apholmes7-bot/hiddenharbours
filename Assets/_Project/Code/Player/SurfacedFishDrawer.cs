@@ -51,6 +51,20 @@ namespace HiddenHarbours.Player
         /// re-entry splashes sets 0.</summary>
         public float? ThrashChurnPeriodSecondsOverride { get; set; }
 
+        /// <summary>
+        /// How near the fisher's feet she is ever drawn on the water (m): reeled in closer than this, she is drawn
+        /// held this far out along her own bearing, so she breaks the surface for the lift out on the water and is
+        /// swung in on the line, and the exit splash lands clear of him. Set by the caller from its look (the
+        /// player's <c>PlayerRodLookDef.LandBreakOutM</c>, a villager's <c>AnglerLook.LandBreakOutM</c>);
+        /// 0, the default, draws her at her published point. Presentation only: the fight is not touched.
+        /// </summary>
+        public float MinOutM { get; set; }
+
+        /// <summary>Her drawn point on the water this frame: the published offset, held at least
+        /// <see cref="MinOutM"/> out (<see cref="RodPresenterMath.HeldOut"/>).</summary>
+        public Vector2 WaterPoint(Vector2 angler, in FishingState s)
+            => angler + RodPresenterMath.HeldOut(new Vector2(s.FishOffsetX, s.FishOffsetY), MinOutM);
+
         private SpriteRenderer _underSr;   // her rows under the waterline, tinted (made on the first cut)
         private long _churnBeat;           // the last churn period a splash was thrown for
 
@@ -256,7 +270,8 @@ namespace HiddenHarbours.Player
         }
 
         /// <summary>
-        /// Forget her motion: her last position becomes <paramref name="pos"/>, her drawn speed zero and her
+        /// Forget her motion: her last position becomes <paramref name="pos"/> (her published point: motion is
+        /// read off it, never off the held-out drawn one), her drawn speed zero and her
         /// travel none, so the next frame reads her speed from where she really is rather than from the
         /// origin or the last fight. For a pull-fed caller on surfacing and on any non-consecutive frame, so
         /// its picture does not depend on the frame history. The player's own path never calls it: its
@@ -296,15 +311,18 @@ namespace HiddenHarbours.Player
             splashAt = default;
             LastSplashIsChurn = false;
             DartHeldAtSurface = false;
-            Vector2 pos = angler + new Vector2(s.FishOffsetX, s.FishOffsetY);
+            // Her motion is read off her published point (the fight as played: reeled in hard she still darts
+            // at him); only where she is drawn is held out from his feet (MinOutM).
+            Vector2 published = angler + new Vector2(s.FishOffsetX, s.FishOffsetY);
+            Vector2 pos = WaterPoint(angler, in s);
 
             // Her speed picks dart vs thrash; her travel picks the row (held when she pauses), turned
             // across the line when she is coming straight down it so she shows her flank.
             if (dt > 1e-5f)
             {
-                float instant = (pos - _lastFishPos).magnitude / dt;
+                float instant = (published - _lastFishPos).magnitude / dt;
                 _fishSpeed = Mathf.Lerp(_fishSpeed, instant, speedSmoothing01);   // light smoothing, no state pop
-                Vector2 vel = pos - _lastFishPos;
+                Vector2 vel = published - _lastFishPos;
                 if (vel.sqrMagnitude > 1e-6f)
                 {
                     _lastFishHeading = vel;             // the way she is already going — a jump carries on it
@@ -316,7 +334,7 @@ namespace HiddenHarbours.Player
                         RodPresenterMath.HeadingDegrees(vel.x, vel.y), Directions, 0f, false);
                 }
             }
-            _lastFishPos = pos;
+            _lastFishPos = published;
 
             FishRungVisual sp = _rung;
             if (sp == null) { Hide(); return pos; }
@@ -479,7 +497,7 @@ namespace HiddenHarbours.Player
             {
                 _jumpSplashed = true;
                 splashDue = true;
-                splashAt = angler + new Vector2(s.FishOffsetX, s.FishOffsetY);
+                splashAt = WaterPoint(angler, in s);
             }
             return false;
         }

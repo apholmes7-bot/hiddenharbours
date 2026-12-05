@@ -142,7 +142,7 @@ namespace HiddenHarbours.Fishing
 
         /// <summary>True while the deck-work key is live — ON DECK and not under a modal dialogue.
         /// Public + input-free so the gate itself is EditMode-testable.</summary>
-        public bool GearKeysLive => _onDeck && !InteractionGate.IsBlocked;
+        public bool GearKeysLive => _onDeck && !_carried && !InteractionGate.IsBlocked;
 
         /// <summary>The current hold's verb (None when idle) — for tests/tooling.</summary>
         public DeckVerb CurrentVerb => _holdVerb;
@@ -237,7 +237,9 @@ namespace HiddenHarbours.Fishing
             // Deck work is a DECK action — the same Core-mediated gate every gear verb uses. Fresh
             // components start un-decked; every transition republishes the mode.
             _onDeck = false;
+            _carried = false;
             EventBus.Subscribe<ControlModeChanged>(OnControlModeChanged);
+            EventBus.Subscribe<CarriedAboardChanged>(OnCarriedAboardChanged);
             // The transient pot cannot survive a load or a region hop (the ADR 0020 greybox compromise) —
             // both edges square her away cozily instead of losing her silently.
             EventBus.Subscribe<GameLoaded>(OnGameLoaded);
@@ -247,6 +249,7 @@ namespace HiddenHarbours.Fishing
         private void OnDisable()
         {
             EventBus.Unsubscribe<ControlModeChanged>(OnControlModeChanged);
+            EventBus.Unsubscribe<CarriedAboardChanged>(OnCarriedAboardChanged);
             EventBus.Unsubscribe<GameLoaded>(OnGameLoaded);
             SceneManager.sceneLoaded -= OnSceneLoaded;
         }
@@ -257,6 +260,17 @@ namespace HiddenHarbours.Fishing
         {
             _onDeck = e.Mode == ControlMode.OnDeck;
             if (!_onDeck) CancelHold();
+        }
+
+        // On somebody else's deck (CarriedAboardChanged: a passage, a hand on a skipper's boat). The mode
+        // reads OnDeck there too, but a pot aboard THIS boat is not under his hands: the work stays paused.
+        private bool _carried;
+
+        /// <summary>Public so tests can drive the carried gate through the same path the bus uses.</summary>
+        public void OnCarriedAboardChanged(CarriedAboardChanged e)
+        {
+            _carried = e.Carried;
+            if (_carried) CancelHold();
         }
 
         /// <summary>Seed the deck gate for a controller spawned MID-MODE: the spawner (the haul

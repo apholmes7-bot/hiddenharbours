@@ -12,11 +12,11 @@
    },
    {
     "path": "lib/coastalPass.js",
-    "sha256Lf": "041b0bc32040c10a1bafc57da1d3f19e76047285c2b802861cff67caca5b166d"
+    "sha256Lf": "bc6066038cfe002900f2a813dee4592a3ade32f8a13c5eeeb0f27132b53584da"
    },
    {
     "path": "stPetersSetPieces.js",
-    "sha256Lf": "e32c70461cecd62a61ae021ae2308bdf9579730e3d1dcf6bcf9d771135400c8f"
+    "sha256Lf": "ca9fb65002309ce3f14efb59aac441edb856ceba3c6893a96d050709ad4a6a3d"
    }
   ]
  },

@@ -3,7 +3,7 @@
  "importSizeCap": 4096,
  "facings": 8,
  "kitVersion": "1.0.0",
- "todaySha256Lf": "ed8182d634441de86d5c1a04c3641c544155fe915e080f27b598aa99b5e5af96",
+ "todaySha256Lf": "2b1b3dce7d29a629bdd22c991a6cf863a575b055740e55d9fec3130bbe25cfc2",
  "skyJson": "{\"time\":14,\"cloud\":0.1,\"wind\":0.3}",
  "bakedLit": 0,
  "outline": false,
