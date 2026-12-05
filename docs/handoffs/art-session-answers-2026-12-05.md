@@ -211,3 +211,21 @@ Nothing more from you.
 
 ## 1686
 The lobster pot is received. Thank you. Nothing more.
+
+
+# Round 4 answers (12-05, morning): the names are decided
+
+These names are now settled. Draw them on the signs that were left blank for them, one art pixel per letter pixel, same lettering style as the signs already drawn. Change nothing else. Update your Status section, then stop.
+
+| Place | Name | Words on the sign |
+|---|---|---|
+| Nine Mile Creek main street restaurant (1674) | The Tide Table | THE TIDE TABLE |
+| Nine Mile Creek gas station (1701) | Creek Service | CREEK SERVICE (the price sign stays blank) |
+| Nine Mile Creek fish plant business (1668) | North Shore Packers | NORTH SHORE PACKERS |
+| Cumberland marina (1700) | Cumberland Cove Marina | CUMBERLAND COVE MARINA |
+| Cumberland resort (1703) | The Cumberland Inn | THE CUMBERLAND INN |
+| Cumberland golf club (1709) | Cumberland Links | CUMBERLAND LINKS |
+
+- 1701: the gully sign's words are still not decided; leave it blank.
+- Rice Point (1697 to 1708): no names change. If the round 3 answer about the wharf house (today's picture boarded up, the lived-in picture kept as the later-stage picture) is not drawn yet, draw it, then stop.
+- Cumberland: all five groups are received. After the three signs, stop.
