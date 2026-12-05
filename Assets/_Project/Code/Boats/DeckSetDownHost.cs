@@ -23,8 +23,11 @@ namespace HiddenHarbours.Boats
     /// before occlusion existed, never half-hidden.</para>
     ///
     /// <para><b>Parented to the boat</b>, so it crosses regions with her and is still there when the player
-    /// comes back aboard. <b>Not saved</b>: a thing set down aboard is session-local, as a thing set down
-    /// ashore is.</para>
+    /// comes back aboard. <b>Saved</b> (save v30, <see cref="SaveData.DeckItems"/>): each thing placed in a
+    /// region with an authored id is written under this deck's <see cref="DeckKey"/> with its deck spot, its
+    /// bearing and its contents, whenever something is set down or lifted and just before every save. On load
+    /// the thing is found by its id (<see cref="SavedCarriables"/>) and stood back on its spot, so it is not
+    /// also at its scene spot; one whose region is not loaded yet waits and is stood here once it loads.</para>
     ///
     /// <para>Written on the boat's physics root by <see cref="BoatHullSkinner"/> with the presenter host.
     /// Allocation-free per frame (rule 7); every distance is a <see cref="GameConfig"/> tunable (rule 6).</para>
@@ -55,6 +58,9 @@ namespace HiddenHarbours.Boats
         }
 
         private readonly List<Entry> _entries = new List<Entry>();
+        private readonly List<DeckItemDto> _waiting = new List<DeckItemDto>();   // saved, region not loaded yet
+        private bool _restored;          // restored from the save since the last load
+        private string _configuredKey;   // test seam
         private readonly List<Vector3> _spots = new List<Vector3>();   // reused for the rule's spacing read
         private MaterialPropertyBlock _block;
         private Material _occluderMaterial;
@@ -149,6 +155,7 @@ namespace HiddenHarbours.Boats
             _entries.Add(e);
             item.OnSetDownOnDeck(this);
             Draw();   // stood where she is drawn THIS frame
+            WriteRows(GameServices.Save?.Current);
             return DeckSetDownRefusal.None;
         }
 
@@ -162,6 +169,7 @@ namespace HiddenHarbours.Boats
             homeParent = e.HomeParent;
             Hand(e);
             _entries.RemoveAt(i);
+            WriteRows(GameServices.Save?.Current);
             return true;
         }
 
@@ -215,7 +223,12 @@ namespace HiddenHarbours.Boats
 
         // ---- drawing --------------------------------------------------------------------------------
 
-        private void LateUpdate() => Draw();
+        private void LateUpdate()
+        {
+            if (!_restored && ShellFlow.Phase == ShellPhase.Playing) RestoreFromSave(GameServices.Save?.Current);
+            else if (_waiting.Count > 0) KeepWaiting();
+            Draw();
+        }
 
         /// <summary>Place, sort and occlude everything on this deck for the frame. Public and input-free so
         /// a test can step it without a play-mode loop.</summary>
@@ -404,6 +417,8 @@ namespace HiddenHarbours.Boats
 
         private void OnDestroy()
         {
+            EventBus.Unsubscribe<GameLoaded>(OnGameLoaded);
+            EventBus.Unsubscribe<SaveSnapshotting>(OnSaveSnapshotting);
             for (int i = 0; i < _entries.Count; i++) Hand(_entries[i]);
             _entries.Clear();
             if (_occluderMaterial == null) return;
@@ -411,6 +426,164 @@ namespace HiddenHarbours.Boats
             else DestroyImmediate(_occluderMaterial);
             _occluderMaterial = null;
         }
+
+        // ---- the save (v30) -------------------------------------------------------------------------
+
+        private void Awake()
+        {
+            EventBus.Subscribe<GameLoaded>(OnGameLoaded);
+            EventBus.Subscribe<SaveSnapshotting>(OnSaveSnapshotting);
+        }
+
+        private void OnGameLoaded(GameLoaded _) => RestoreFromSave(GameServices.Save?.Current);
+
+        private void OnSaveSnapshotting(SaveSnapshotting _) => WriteRows(GameServices.Save?.Current);
+
+        /// <summary>
+        /// <b>Which deck this is, in the save.</b> The player's own boat (the root that wears his fleet's hulls)
+        /// is keyed by the hull she wears, the key her fuel and instruments already use; any other boat by her
+        /// scene and her place in it, which is stable for a boat placed in a region. Empty = not saveable.
+        /// </summary>
+        public string DeckKey
+        {
+            get
+            {
+                if (!string.IsNullOrEmpty(_configuredKey)) return _configuredKey;
+                if (GetComponent<OwnedFleet>() != null)
+                {
+                    var boat = GetComponent<BoatController>();
+                    return boat != null && boat.Hull != null ? boat.Hull.Id ?? "" : "";
+                }
+                return "scene:" + gameObject.scene.name + ":" + PathOf(transform);
+            }
+        }
+
+        /// <summary>State the deck key directly (tests, editor tooling).</summary>
+        public void ConfigureDeckKey(string key) => _configuredKey = key;
+
+        /// <summary>How many saved things are still waiting for their region to load. For tests.</summary>
+        public int WaitingRestores => _waiting.Count;
+
+        /// <summary>
+        /// Write what stands on this deck into <paramref name="save"/>, replacing this deck's rows: every thing
+        /// with an authored id (<see cref="ISavedCarriable"/>), its spot, bearing and contents, and every saved
+        /// thing still waiting for its region. Public so a test drives it without a save service.
+        /// </summary>
+        public void WriteRows(SaveData save)
+        {
+            if (save == null) return;
+            string key = DeckKey;
+            if (string.IsNullOrEmpty(key)) return;
+            var rows = new List<DeckItemDto>(_entries.Count + _waiting.Count);
+            for (int i = 0; i < _entries.Count; i++)
+            {
+                Entry e = _entries[i];
+                if (e.Transform == null || e.Item is not ISavedCarriable saved) continue;
+                string id = saved.SaveInstanceId;
+                if (string.IsNullOrEmpty(id) || string.IsNullOrEmpty(saved.DefId)) continue;
+                var row = new DeckItemDto
+                {
+                    KindId = saved.DefId, InstanceId = id,
+                    X = e.Spot.x, Y = e.Spot.y, Z = e.Spot.z, Bearing = e.Bearing,
+                };
+                saved.SaveContents(row.Catch, out row.Litres);
+                rows.Add(row);
+            }
+            for (int i = 0; i < _waiting.Count; i++) rows.Add(Copy(_waiting[i]));
+            CarriedItemRows.WriteDeck(save, key, rows);
+        }
+
+        /// <summary>
+        /// Stand back on this deck what <paramref name="save"/> says stood on it. A thing already here stays; a
+        /// thing that is in a hand or on another deck is let go (the load repair already gave a hand the win); a
+        /// thing not loaded yet waits. Public so a test drives it without a load.
+        /// </summary>
+        public void RestoreFromSave(SaveData save)
+        {
+            _restored = true;
+            _waiting.Clear();
+            if (save == null) return;
+            List<DeckItemDto> rows = CarriedItemRows.OnDeck(save, DeckKey);
+            for (int i = 0; i < rows.Count; i++)
+                if (!TryRestoreRow(rows[i])) _waiting.Add(Copy(rows[i]));
+        }
+
+        /// <summary>Try the waiting rows again (a region has loaded since). Public so a test settles it without a frame.</summary>
+        public void KeepWaiting()
+        {
+            for (int i = _waiting.Count - 1; i >= 0; i--)
+                if (TryRestoreRow(_waiting[i])) _waiting.RemoveAt(i);
+        }
+
+        /// <summary>True when the row is settled (stood here, or let go); false when it should wait.</summary>
+        private bool TryRestoreRow(DeckItemDto row)
+        {
+            if (!SavedCarriables.TryGet(row.InstanceId, out ISavedCarriable thing)) return false;
+            if (thing is not IDeckSetDownItem item || item.Transform == null) return true;
+            if (Holds(item) || thing.AwayFromItsSpot) return true;
+            thing.LoadContents(row.Catch, row.Litres);
+            Restore(item, new Vector3(row.X, row.Y, row.Z), row.Bearing, item.Transform.parent);
+            return true;
+        }
+
+        /// <summary>
+        /// Stand <paramref name="item"/> at a SAVED deck spot: <see cref="TryPlace"/> without the placement rule
+        /// (the spot was legal when it was chosen, and a load must not move it). The occupant position is still
+        /// claimed; with none left it draws un-occluded and the log says so, the overflow rule
+        /// <see cref="Draw"/> already keeps.
+        /// </summary>
+        public void Restore(IDeckSetDownItem item, Vector3 spotRigLocal, float bearingDegrees, Transform homeParent)
+        {
+            if (item == null || item.Transform == null || Holds(item)) return;
+            var e = new Entry
+            {
+                Item = item,
+                Transform = item.Transform,
+                Renderer = item.DeckRenderer,
+                HomeParent = homeParent,
+                Spot = spotRigLocal,
+                Bearing = bearingDegrees,
+            };
+            IDeckOccupantSlots slots = Slots(Presenter());
+            if (slots.Capacity > 0)
+            {
+                e.Slot = slots.Claim(e);
+                _heldSlots = slots;
+            }
+            e.Transform.SetParent(transform, worldPositionStays: true);
+            if (e.Renderer != null)
+            {
+                e.OriginalMaterial = e.Renderer.sharedMaterial;
+                Material occluder = EnsureOccluderMaterial();
+                if (occluder != null) e.Renderer.sharedMaterial = occluder;
+            }
+            _entries.Add(e);
+            item.OnSetDownOnDeck(this);
+            Draw();
+        }
+
+        /// <summary>The bearing a thing on this deck was set down at, off the bow. For tests and tooling.</summary>
+        public bool TryGetBearing(ICarriable thing, out float bearingDegrees)
+        {
+            int i = IndexOf(thing);
+            bearingDegrees = i >= 0 ? _entries[i].Bearing : 0f;
+            return i >= 0;
+        }
+
+        private static string PathOf(Transform t)
+        {
+            string path = t.name;
+            for (Transform p = t.parent; p != null; p = p.parent) path = p.name + "/" + path;
+            return path;
+        }
+
+        private static DeckItemDto Copy(DeckItemDto r) => new DeckItemDto
+        {
+            DeckKey = r.DeckKey, KindId = r.KindId, InstanceId = r.InstanceId,
+            X = r.X, Y = r.Y, Z = r.Z, Bearing = r.Bearing,
+            Catch = r.Catch != null ? new List<HeldCatchDto>(r.Catch) : new List<HeldCatchDto>(),
+            Litres = r.Litres,
+        };
 
         private void WarnOnce(string message)
         {

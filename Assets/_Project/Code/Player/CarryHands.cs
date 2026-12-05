@@ -37,10 +37,10 @@ namespace HiddenHarbours.Player
     /// <para><b>What is NOT here.</b> No key is read: the press arrives through <see cref="InteractVerb"/>
     /// (M2-39), which is the entire point of that seam — the dev key ledger is spent A–Z and a new feature
     /// registers a candidate rather than binding a letter. No fuel is consumed, nothing is refuelled and
-    /// nothing is priced; that is phase-gated. No save is written: see the class remarks on persistence
-    /// below.</para>
+    /// nothing is priced; that is phase-gated.</para>
     ///
-    /// <para><b>Persistence is deliberately absent.</b> A set-down container is SESSION-LOCAL — it exists
+    /// <para><b>What is in the hands is saved</b> (save v30, <c>CarryHands.Saved.cs</c>): each hand's thing
+    /// and its contents are back in the same hand after a load. <b>A thing set down ashore is not:</b> a set-down container is SESSION-LOCAL — it exists
     /// until the scene does. The world-placed wiring (the <c>PlacedTrap</c> / ADR 0020 precedent) belongs
     /// to the PR that actually stands containers on a wharf. Parenting is restored on set-down so a
     /// container put back down lands in the region it came from rather than leaking into the persistent
@@ -317,6 +317,7 @@ namespace HiddenHarbours.Player
             GameServices.CatchHands = this;
             GameServices.BagHands = this;
             SubscribeBagSignals();
+            SubscribeSaveSignals();
             RegisterFoodChoices();
         }
 
@@ -726,6 +727,7 @@ namespace HiddenHarbours.Player
 
         private void LateUpdate()
         {
+            KeepWaitingHeld();
             KeepBag();
             if (IsCarrying) ApplyCarriedPose();
             else
@@ -1173,6 +1175,7 @@ namespace HiddenHarbours.Player
         {
             UnregisterFoodChoices();
             UnsubscribeBagSignals();
+            UnsubscribeSaveSignals();
             _catchMesh?.Hide();
             _toolMesh?.Hide();
             _pailMesh?.Hide();
