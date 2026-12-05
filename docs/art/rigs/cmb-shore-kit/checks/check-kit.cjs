@@ -90,5 +90,10 @@ const LIST = [['change huts', ['CmbShore_ChangeHut_1', 'CmbShore_ChangeHut_2']],
 const missing = LIST.filter(([, ks]) => !ks.every(k => names.has(k))).map(([l]) => l);
 row(!missing.length && can.boards[0].words === 'CANTEEN', 'group-d', LIST.length + ' items of the handoff’s Group D list each have their pictures (the north beach’s grassed bank is the ground paint’s, as the key scenes recommend at Q6); the CANTEEN board is on the canteen' + (missing.length ? '; missing: ' + missing.join(', ') : ''));
 
+// lamp kinds (the owner's rulings of 2026-12-05, rounds 5 and 6): the canteen is an old seasonal shack, so its two goosenecks are
+// incandescent, warm, each in its kind's colour; no other piece here has a lamp, and none is painted
+{ const LKc = require('../../cmb-marina-kit/lib/lampKinds.cjs'), lamps = [];
+  for (const f of fs.readdirSync(path.join(KIT, 'gameplay')).filter(f => f.endsWith('.gameplay.json'))) { const sc = JSON.parse(fs.readFileSync(path.join(KIT, 'gameplay', f), 'utf8')); for (const l of ((sc.light || {}).lights || [])) lamps.push([f, l]); }
+  row(lamps.length === 2 && lamps.every(([f, l]) => /Canteen/.test(f) && l.lampKind === 'incandescent' && l.colour === LKc.KINDS.incandescent), 'lamp-kinds', lamps.length + ' lamps, the canteen’s goosenecks, incandescent (' + LKc.KINDS.incandescent + ')'); }
 console.log('RESULT  ' + (n - bad) + ' / ' + n + ' passed' + (bad ? ', ' + bad + ' FAILED' : ''));
 process.exitCode = bad ? 1 : 0;

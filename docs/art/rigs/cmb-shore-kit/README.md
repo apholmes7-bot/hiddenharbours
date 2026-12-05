@@ -87,7 +87,9 @@ canteen's does). The walk-blocking outline is each sidecar's `colliders`, and th
 - **The bank** is a rough, near-vertical face of sandstone beds, each front broken in and out, with joints. The beds shorten
   toward the ends, so the face falls away into the slope, and turf lips its top. Each run is 20 m long, 1 m deep and 3 m high,
   as its row's size gives it, with its own seed. The breaks come from a fixed hash, so every bake is the same.
-- **Lights** are in each sidecar, never painted: the two goosenecks over the canteen’s CANTEEN board. Each says `castsShadows: true`,
+- **Lights** are in each sidecar, never painted: the two goosenecks over the canteen’s CANTEEN board. They are
+  incandescent, warm (`lampKind`, `colour` `#ffc774`, from `cmb-marina-kit/lib/lampKinds.cjs`, after the owner's rulings of
+  2026-12-05): the canteen is an old seasonal shack. The board is painted, lit from outside, so it has no glow picture. Each says `castsShadows: true`,
   with a pixel anchor, a height and a reach. The huts' lights are window glass in the night picture.
 
 ## Look rules the bake holds

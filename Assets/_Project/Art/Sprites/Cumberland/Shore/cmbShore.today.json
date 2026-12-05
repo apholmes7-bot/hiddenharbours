@@ -22,19 +22,19 @@
    },
    {
     "path": "cmb-marina-kit/cmbMarinaPieces.js",
-    "sha256Lf": "acb5b774886a900d46bcce92b76197667943dcd3f8403fa9223342650ab19245"
+    "sha256Lf": "3d1578ae56b257e6ef881cff5861c83ae496e66bdd10112186dc1337ee6e5886"
    },
    {
     "path": "cmb-resort-kit/cmbResortPieces.js",
-    "sha256Lf": "82075d6a5d826c3dfb6f14d59ab24e4db1328b98674fd2fec8a7955d9a6fddad"
+    "sha256Lf": "abee14fce23694571e860ac64a484fdffbfb637a01b4408445e586c9056e7f1b"
    },
    {
     "path": "cmb-course-kit/cmbCoursePieces.js",
-    "sha256Lf": "84caae0e4e87bb7d52717cd2a16cb5172ff0e4c45d350dad1ee28eee7a1022a0"
+    "sha256Lf": "1b881854ea2a8cc2c67918a51a0d5b292e799cf86af105fe21b826d659641e93"
    },
    {
     "path": "cmb-shore-kit/cmbShorePieces.js",
-    "sha256Lf": "bf911169c004a90eddb9e29496bd6a422a8bff10dfd2a1dcb721b405d168623c"
+    "sha256Lf": "3764df5e0a23a356b07f7b0d3affe9314b6c0f0d3e4f94a690d1681459e92c51"
    }
   ],
   "revisions": {
@@ -988,7 +988,7 @@
   "CmbShore_BeachTowel_B.gameplay.json": "3a3879ea3deb01353ab9fcc499dc3f63bb2e3fbd91dde407a5946c9166120221",
   "CmbShore_BeachUmbrella_A.gameplay.json": "41305c0d2676fe5f23c3c37e7590837493b15ef6a7cf262d0f608a9457834b14",
   "CmbShore_BeachUmbrella_B.gameplay.json": "6401d85481a90f888524ace0f914421c52a7b63ae6ed7cbed92a1b5e58adc621",
-  "CmbShore_Canteen.gameplay.json": "e10ba79ae09adb8ab5b04a95a327c54e36b0209c3eac9c98262bb07e5027388d",
+  "CmbShore_Canteen.gameplay.json": "cabbcfc0bcfcd88798739c00e10e17e3a845e7c1156143de9ab31f96b5ec552f",
   "CmbShore_ChangeHut_1.gameplay.json": "0a3cce6f3cf38875a10bd6ef55b7063bf32c81622f39daf6579f9acef18a9e50",
   "CmbShore_ChangeHut_2.gameplay.json": "326819f976ca27ae82ec6a992022efd438ba745ff92ebd0df6153bb5c1d71d6d",
   "CmbShore_DuneFence.gameplay.json": "53c47ef005a7d0478594b73ae81a3c1636bd6c934e44c2d1f621177be0fc3d6a",
