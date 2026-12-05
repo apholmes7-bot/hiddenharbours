@@ -165,6 +165,7 @@
 
   // ---- siding textures: return an integer ramp delta (negative = darker seam) -------------
   function sidingTex(kind){
+    if(LIVE && CUR && CUR.flat) return flatSidingTex(kind);
     if(kind==='clapboard' || kind==='twotone'){
       const LAP=0.30;
       return (u,v)=>{ const f=((v% LAP)+LAP)%LAP; return f < 0.055 ? -2 : (f>LAP-0.04? 1 : 0); };
@@ -295,6 +296,7 @@
     if(b.live){ if(opts.windowBoxes) b.windowBoxes=true; if(opts.wallBench) b.wallBench=true; if(opts.stovepipe) b.stovepipe=true;   // return 3: a home lived in
       if(opts.roofPatches) b.roofPatches=Math.max(0,Math.min(6,opts.roofPatches|0)); if(opts.roofLadder) b.roofLadder=true;
       if(opts.upperWindows===false) b.upperWindows=false; }   // Ginny's enlarged cottage keeps the old one-row front (owner 2026-11-22)
+    b.flat = b.live && opts.flat!==false;                             // 12-05: flat textures (FLAT_TEX); {flat:false} draws the old ones
     return b;
   }
 
@@ -816,6 +818,64 @@
   function cedarTex(u,v){ const CO=0.22, row=Math.floor(v/CO), f=v-row*CO; let x=u+hash2(row,7)*0.3, k=0, w=0;
     for(;;){ w=0.12+hash2(row,k)*0.16; if(x<w) break; x-=w; k++; if(k>400) break; }
     if(f<0.04) return -2; if(x<0.025) return -1; const h=hash2(row*31+k,3); return h<0.22?-1:(h>0.9?1:0); }
+  /* ---- 12-05 ruling: no dots, no outlines. The live look's textures in flat stepped tones --------------------------
+     Every mark a texture makes is at least two screen pixels across at the steepest foreshortening the camera gives a
+     face (a run along an eave seen end-on: 32 px/m x sin 40 = 20.6 px/m), so a course shadow runs unbroken at every
+     facing and a joint is a block, not a fleck. A shingle, slate or tab keeps its own tone as a whole; nothing smaller
+     than one carries a tone of its own. What projection still breaks up is cleaned on the frame (despeckle below).
+     Tunables here; {flat:false} draws the old textures byte for byte. */
+  const FLAT_TEX={
+    roofLine:0.07,                                               // m along the slope: a roof course's shadow (>= 2 px across the slope at every facing)
+    wallLine:0.085,                                              // m of height: a wall course's shadow or lit lip (walls rise at 24.5 px/m)
+    joint:0.10,                                                  // m: a butt joint across a course
+    cedar:{ course:0.22, wMin:0.24, wSpan:0.22, dark:0.22, pale:0.90 },   // the roof patches keep HOME.COURSE
+    cedarNew:{ dark:0.10, pale:0.80 },
+    slate:{ course:0.30, width:0.40, dark:0.10, pale:0.975 },
+    asphalt:{ course:0.22, tab:0.40, slot:0.62, dark:0.08 },
+    seam:{ pitch:0.42, shadow:0.08, lit:0.08 },
+    clapboard:{ lap:0.30, shade:-1 },                            // one step, not two: the thicker line keeps the wall's old mean tone
+    shingle:{ course:0.34, width:0.30, shade:-1 },
+    fishscale:{ course:0.30, width:0.30 },
+    speck:4,                                                     // px: a patch of one texture tone smaller than this on its face takes the tone around it
+  };
+  const flatRow=(v,CO)=>{ const row=Math.floor(v/CO); return [row, v-row*CO]; };
+  function flatCedar(u,v,T,seed){ const Q=FLAT_TEX.cedar, CO=Q.course, [row,f]=flatRow(v,CO), rr=row+seed; let x=u+hash2(rr,7)*0.3, k=0, w=0;
+    for(;;){ w=Q.wMin+hash2(rr,k)*Q.wSpan; if(x<w) break; x-=w; k++; if(k>400) break; }
+    if(f<FLAT_TEX.roofLine) return -2; if(x<FLAT_TEX.joint) return -1; const h=hash2(rr*31+k,3); return h<T.dark?-1:(h>T.pale?1:0); }
+  const cedarTexFlat=(u,v)=>flatCedar(u,v,FLAT_TEX.cedar,0), cedarNewFlat=(u,v)=>flatCedar(u,v,FLAT_TEX.cedarNew,577);
+  function slateTexFlat(u,v){ const Q=FLAT_TEX.slate, [row,f]=flatRow(v,Q.course), uu=u+(row&1)*Q.width*0.5, col=Math.floor(uu/Q.width), su=uu-col*Q.width;
+    if(f<FLAT_TEX.roofLine) return -2; if(su<FLAT_TEX.joint) return -1; const h=hash2(row,col); return h<Q.dark?-1:(h>Q.pale?1:0); }
+  function seamTexFlat(u){ const Q=FLAT_TEX.seam, su=((u%Q.pitch)+Q.pitch)%Q.pitch; return su<Q.shadow?-2:(su<Q.shadow+Q.lit?1:0); }
+  function asphaltTexFlat(u,v){ const Q=FLAT_TEX.asphalt, [row,f]=flatRow(v,Q.course), uu=u+(row&1)*Q.tab*0.5, su=((uu%Q.tab)+Q.tab)%Q.tab;
+    if(f<FLAT_TEX.roofLine) return -2; if(su<FLAT_TEX.joint && f<Q.course*Q.slot) return -2; return hash2(row,Math.floor(uu/Q.tab))<Q.dark?-1:0; }
+  function flatSidingTex(kind){
+    if(kind==='clapboard'||kind==='twotone'){ const Q=FLAT_TEX.clapboard, LAP=Q.lap;
+      return (u,v)=>{ const f=((v%LAP)+LAP)%LAP; return f<FLAT_TEX.wallLine?Q.shade:0; }; }
+    if(kind==='shingle'){ const Q=FLAT_TEX.shingle;
+      return (u,v)=>{ const [row,f]=flatRow(v,Q.course), su=(((u+(row&1)*0.5*Q.width)%Q.width)+Q.width)%Q.width;
+        if(f<FLAT_TEX.wallLine) return Q.shade; if(f>Q.course-FLAT_TEX.wallLine) return 1; if(su<FLAT_TEX.joint) return -1; return 0; }; }
+    if(kind==='fishscale'){ const Q=FLAT_TEX.fishscale;
+      return (u,v)=>{ const [row,fv]=flatRow(v,Q.course), su=(((u+(row&1)*0.5*Q.width)%Q.width)+Q.width)%Q.width-Q.width/2;
+        const r=Math.hypot(su/(Q.width*0.52),(fv-Q.course*0.5)/(Q.course*0.6)); return r>0.86?-2:(fv>Q.course*0.70?-1:0); }; }
+    return null;
+  }
+  /* the frame's texture tones after projection: a patch of one tone on one textured face smaller than FLAT_TEX.speck px
+     (a joint cut to a sliver, a course line broken at a grazing slope) takes the tone most of its neighbours on that face
+     share. Silhouettes, faces, emitters and untextured faces are never touched. */
+  function despeckle(fr){
+    const gb=fr.gb, W=fr.W, H=fr.H, N=W*H, faces=fr.mdl.faces, seen=new Int32Array(N).fill(-1), stack=[], comp=[], MAXS=FLAT_TEX.speck;
+    for(let i=0;i<N;i++){ if(!gb.a[i]||seen[i]>=0) continue; const fid=gb.fid[i]; if(fid<0||!faces[fid].tex||gb.em[i]) { seen[i]=i; continue; }
+      const sb=gb.sb[i]; comp.length=0; stack.length=0; stack.push(i); seen[i]=i;
+      while(stack.length){ const j=stack.pop(); comp.push(j); if(comp.length>=MAXS) break; const x=j%W, y=(j-x)/W;
+        for(const k of [x>0?j-1:-1, x<W-1?j+1:-1, y>0?j-W:-1, y<H-1?j+W:-1]){ if(k<0||seen[k]===i||!gb.a[k]||gb.fid[k]!==fid||gb.sb[k]!==sb) continue; seen[k]=i; stack.push(k); } }
+      if(comp.length>=MAXS||stack.length) { for(const j of stack) seen[j]=i; continue; }   // big enough: leave it (the rest of it is visited from its own seed, harmlessly)
+      const votes=new Map();
+      for(const j of comp){ const x=j%W, y=(j-x)/W;
+        for(const k of [x>0?j-1:-1, x<W-1?j+1:-1, y>0?j-W:-1, y<H-1?j+W:-1]){ if(k<0||!gb.a[k]||gb.fid[k]!==fid||gb.sb[k]===sb) continue; votes.set(gb.sb[k],(votes.get(gb.sb[k])||0)+1); } }
+      let best=sb, bn=0; for(const [s,n] of votes) if(n>bn||(n===bn&&s>best)){ best=s; bn=n; }
+      for(const j of comp) gb.sb[j]=best; }
+    return fr;
+  }
   const LATTICE=(u,v)=>{ const P=0.3, a=((u+v)%P+P)%P, c=((u-v)%P+P)%P; return (a<0.08||c<0.08)?0:-2; };
   const sideLights=()=> (CUR && (CUR.era==='colonial'||CUR.era==='seaside'||CUR.era==='gothic')) ? 0.26 : 0;
   // eave return: the cornice turns the corner onto the gable for 0.6 m, tucked under the rake
@@ -948,7 +1008,7 @@
           const ya=Math.max(G.yA+0.05,py0+j0), yb=Math.min(G.yB-0.05,py1+j1), v0=r*CO, v1=Math.min(G.L-0.1,(r+1)*CO);
           if(yb-ya<0.12||v1<=v0) continue;
           out.push(F([G.P(ya,v0,0.012),G.P(yb,v0,0.012),G.P(yb,v1,0.012),G.P(ya,v1,0.012)],pm,0,0.03,
-            [[G.u(ya),v0],[G.u(yb),v0],[G.u(yb),v1],[G.u(ya),v1]],(u,v)=>cedarNew(u,v)*0.9)); } }
+            [[G.u(ya),v0],[G.u(yb),v0],[G.u(yb),v1],[G.u(ya),v1]],b.flat?cedarNewFlat:(u,v)=>cedarNew(u,v)*0.9)); } }
       tagFrom(out,t0,'show.roofPatches'); }
     if(b.stovepipe){ const t0=out.length, Q=HOME.pipe, xp=s*Q.x, yp=Q.y, vp=S.L*(1-Q.x/S.run), zr=b.eaveZ+(S.run-Q.x)*S.rise/S.run, top=b.ridgeZ+Q.above;
       out.push(F([S.P(yp-0.26,vp-0.30,0.016),S.P(yp+0.26,vp-0.30,0.016),S.P(yp+0.26,vp+0.34,0.016),S.P(yp-0.26,vp+0.34,0.016)],'galv',-0.3,0.04,null,null));   // flashing
@@ -974,7 +1034,8 @@
     const out=[];
     const sideDoor = layoutOf(b).door;                    // camera-first side entry (live only), or null
     const siTex = sidingTex(b.siding);
-    const roofTex = LIVE ? (/^metal/.test(b.roof)?seamTex:b.roof==='asphaltGrey'?asphaltTex:b.roof==='asphaltBrown'?cedarTex:slateTex) : b.roof==='metal'
+    const roofTex = LIVE&&b.flat ? (/^metal/.test(b.roof)?seamTexFlat:b.roof==='asphaltGrey'?asphaltTexFlat:b.roof==='asphaltBrown'?cedarTexFlat:slateTexFlat)
+      : LIVE ? (/^metal/.test(b.roof)?seamTex:b.roof==='asphaltGrey'?asphaltTex:b.roof==='asphaltBrown'?cedarTex:slateTex) : b.roof==='metal'
       ? (u,v)=>{ const seam=0.42; return (((u%seam)+seam)%seam)<0.05? -2 : 0; }
       : (u,v)=>{ const CO=0.34; const f=((v%CO)+CO)%CO; return f<0.05?-2:(f>CO-0.05?1:0); };
     const hw=b.Wd/2, y0=-b.Ln/2, y1=b.Ln/2;
@@ -1456,7 +1517,9 @@
     if(MODELS.size>32) MODELS.delete(MODELS.keys().next().value); MODELS.set(key,m); return m;
   }
   function frame(dir, opts, fo){ opts=opts||{}; const m=liveModel(opts); if(!m) return null; const B=camBasis({dir,elev:opts.elev});
-    const fr=root.CoastalPass.light.frame(m,{ct:B.ct,st:B.stt,se:B.se,ce:B.ce,S,ox:cx,oy:groundY},W,H,fo); fr.dir=dir; fr.b=m.b; fr.opts=opts; return fr; }
+    const fr=root.CoastalPass.light.frame(m,{ct:B.ct,st:B.stt,se:B.se,ce:B.ce,S,ox:cx,oy:groundY},W,H,fo); fr.dir=dir; fr.b=m.b; fr.opts=opts;
+    if(m.b.flat) despeckle(fr);                                         // 12-05: no texture fleck survives projection
+    return fr; }
   // every light the house gives at this hour: windows by room, the lantern(s), the door's lights; model metres + a ground pool
   function lampSet(m, st){
     const L=[], e=m.entrance, n=WALLN[e.facing];
@@ -1488,7 +1551,7 @@
 
   root.HouseIso = { W, H, PX, DIRS:8, pivot:{x:cx,y:groundY}, defaultElev:DEFAULT_ELEV,
     order:['N','NE','E','SE','S','SW','W','NW'],
-    SHAPES, SIDINGS, ROOFS, BODY, TRIM, ERAS, PRESETS, WINDOWS, KEY, ROOF_OPTIONS, PAINTS, CAST,
+    SHAPES, SIDINGS, ROOFS, BODY, TRIM, ERAS, PRESETS, WINDOWS, KEY, ROOF_OPTIONS, PAINTS, CAST, FLAT_TEX,
     render, anchors, project, entrance:entranceM,
     ENTRIES:['front','left','right'], SCHEDULES, CHAR:CHAR92, layout:(o)=>{ const b=resolve(o||{}), L=layoutOf(b); if(!b.mirror) return L; const d=L.door;
       return Object.assign({},L,{show:FLIPW[L.show], door:d?Object.assign({},d,{x:-d.x, facing:FLIPW[d.facing], plane:d.axis==='x'?-d.plane:d.plane, nrm:d.axis==='x'?-d.nrm:d.nrm}):null}); },

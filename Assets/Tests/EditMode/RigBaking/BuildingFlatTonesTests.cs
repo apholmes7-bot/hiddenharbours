@@ -66,6 +66,42 @@ namespace HiddenHarbours.Tests.RigBaking
                 Assert.That(flat[i] > 0, Is.EqualTo(old[i] > 0), $"{preset}: flat tones never move the silhouette");
         }
 
+        /// <summary>The house rig's live look (village houses, Ginny's cottage): every roof and wall texture is
+        /// drawn in shapes of at least <c>FLAT_TEX.speck</c> pixels on its face after projection, at any
+        /// weathering and facing, and the silhouette is the A/B arm's. The lit picture's light (sky visibility,
+        /// sun map) belongs to the coastal pass, so this reads the frame's texture tones directly.</summary>
+        [TestCase("{era:'plain',shape:'gable',siding:'clapboard',body:'sage',roof:'asphaltBrown',size:0.25,porch:'front',weather:0.55}", 1)]
+        [TestCase("{era:'gothic',shape:'gable',siding:'shingle',body:'teal',roof:'metalRed',size:0.3,crossGable:1,gableFull:true,weather:0.45}", 2)]
+        [TestCase("{era:'colonial',shape:'gable',siding:'clapboard',body:'white',roof:'asphaltGrey',size:0.15,weather:1}", 7)]
+        [TestCase("{era:'seaside',shape:'cape',siding:'shingle',body:'greyShingle',roof:'slate',weather:0}", 4)]
+        [TestCase("{era:'gothic',shape:'gable',siding:'fishscale',body:'cream',roof:'asphaltBrown',roofPatches:5,weather:0.9}", 5)]
+        public void HouseRig_TexturesCarryNoSpeck_AtAnyWeathering(string opts, int dir)
+        {
+            using IRigScriptHost host = Host("house");
+            string old = opts.Insert(opts.Length - 1, ",flat:false");
+            Assert.That(host.EvaluateNumber("HouseIso.FLAT_TEX.speck"), Is.GreaterThanOrEqualTo(4), "a speck is anything under four pixels");
+            Assert.That(host.EvaluateNumber(SmallPatches(dir, opts)), Is.EqualTo(0),
+                $"dir {dir}: a texture patch under FLAT_TEX.speck px survives projection");
+            Assert.That(host.EvaluateNumber(SmallPatches(dir, old)), Is.GreaterThan(100),
+                $"dir {dir}: the A/B arm still draws its fine joints");
+            byte[] flat = host.EvaluateBytes($"HouseIso.render({dir},{opts})");
+            byte[] before = host.EvaluateBytes($"HouseIso.render({dir},{old})");
+            Assert.That(before.Length, Is.EqualTo(flat.Length), "the cell never changes size");
+            for (int i = 3; i < flat.Length; i += 4)
+                Assert.That(flat[i] > 0, Is.EqualTo(before[i] > 0), $"dir {dir}: flat textures never move the silhouette");
+        }
+
+        /// <summary>Patches of one texture tone on one textured face, smaller than FLAT_TEX.speck and bordered by
+        /// another tone of the same face (a face too small to hold a patch is not counted).</summary>
+        static string SmallPatches(int dir, string opts) =>
+            "(function(){const fr=HouseIso.frame(" + dir + "," + opts + "),gb=fr.gb,W=fr.W,H=fr.H,F=fr.mdl.faces," +
+            "S=HouseIso.FLAT_TEX.speck,seen=new Uint8Array(W*H);let small=0;" +
+            "for(let i=0;i<W*H;i++){if(!gb.a[i]||seen[i])continue;const f=gb.fid[i];if(f<0||!F[f].tex||gb.em[i]){seen[i]=1;continue;}" +
+            "const s=gb.sb[i],st=[i];seen[i]=1;let n=0,edge=false;while(st.length){const j=st.pop();n++;const x=j%W,y=(j-x)/W;" +
+            "for(const k of [x>0?j-1:-1,x<W-1?j+1:-1,y>0?j-W:-1,y<H-1?j+W:-1]){if(k<0||!gb.a[k]||gb.fid[k]!==f)continue;" +
+            "if(gb.sb[k]!==s){edge=true;continue;}if(seen[k])continue;seen[k]=1;st.push(k);}}" +
+            "if(n<S&&edge)small++;}return small;})()";
+
         static void AssertFlat(byte[] flat, byte[] dither, int w, int h, string what)
         {
             // The dither's mark is the 2x2 checker; stepped geometry can make a few by itself, so the flat
