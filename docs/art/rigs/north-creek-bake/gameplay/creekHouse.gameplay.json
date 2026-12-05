@@ -1709,7 +1709,8 @@
     ]
    },
    "sortN": -5.8,
-   "lights": [
+   "lights": [],
+   "lanterns": [
     {
      "at": [
       0.825,
@@ -2979,7 +2980,8 @@
     ]
    },
    "sortN": -4.25,
-   "lights": [
+   "lights": [],
+   "lanterns": [
     {
      "at": [
       0.825,
@@ -4505,7 +4507,8 @@
     ]
    },
    "sortN": -6,
-   "lights": [
+   "lights": [],
+   "lanterns": [
     {
      "at": [
       0.825,
@@ -6210,7 +6213,8 @@
     ]
    },
    "sortN": -5.4,
-   "lights": [
+   "lights": [],
+   "lanterns": [
     {
      "at": [
       0.825,
@@ -7314,7 +7318,8 @@
     ]
    },
    "sortN": -4.75,
-   "lights": [
+   "lights": [],
+   "lanterns": [
     {
      "at": [
       -0.825,
@@ -8164,7 +8169,8 @@
     ]
    },
    "sortN": -4.5,
-   "lights": [
+   "lights": [],
+   "lanterns": [
     {
      "at": [
       -0.825,
@@ -9249,7 +9255,8 @@
     ]
    },
    "sortN": -4.75,
-   "lights": [
+   "lights": [],
+   "lanterns": [
     {
      "at": [
       -0.825,
@@ -9715,7 +9722,8 @@
     ]
    },
    "sortN": -3.5,
-   "lights": [
+   "lights": [],
+   "lanterns": [
     {
      "at": [
       3.12,

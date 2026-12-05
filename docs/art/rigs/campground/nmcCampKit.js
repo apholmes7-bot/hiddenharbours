@@ -17,7 +17,7 @@
   'use strict';
   const NS = root.NmcStores; if (!NS) throw new Error('nmcCampKit.js: load nmcStores.js first');
   const { md, hsh, TEX, F, box, flat, stick, cyl, fbox, lamp } = NS.lib, B = NS.B, K = NS.KINDS, fl = Math.floor, PI = Math.PI;
-  const WARM = '#ffcf86', COURT = '#ffb45e', POOLC = '#8fe0ff', DOORC = '#ffc774';      // incandescent, sodium on the court's poles, the pool's old sealed lamp as it shows through the water, incandescent
+  const WARM = '#ffcf86', COURT = '#f6f0dc', POOLC = '#8fe0ff', DOORC = '#ffc774';      // incandescent, the court's warm-white incandescent floods, the pool's old sealed lamp as it shows through the water, incandescent
   const PATIO = { colours: ['#ff5a4d', '#ffd24a', '#59c96b', '#4d9bff'], spacing: 0.45, drop: 0.12 };      // the pool house's string of coloured bulbs: its repeating colours, metres a bulb, how far under the eave it hangs
 
   // ---- ramps, dark to light; a name already in the table is left as it is -------------------------------------------------------------------
@@ -322,7 +322,7 @@
       anchors: { door: [D.doors[0], H.n0, D.deck], doors: D.doors.map((e, i) => ({ words: i ? 'words.nmc_pool_men' : 'words.nmc_pool_women', at: bx([e, H.n0, D.deck]), plate: bx([e, H.n0 - 0.055, D.deck + 1.64]) })), sign: { words: 'words.nmc_pool_sign', at: bx([0, H.n0 - 0.05, D.deck + 1.2]), sizeM: [2.6, 0.6], lamp: 'gooseneck' }, gate: bx([D.e1 - f, (D.gate.n0 + D.gate.n1) / 2, D.deck]), ladder: bx([P.e1, -1.6, D.deck]) },
       water: [{ shape: 'box', box: bx([P.e0, P.e1, P.n0, P.n1]), surface: r2(D.deck - 0.15) }, { shape: 'disc', at: [D.wade.e, D.wade.n], r: D.wade.r, surface: r2(D.deck + 0.06) }],
       solids: [[D.e0, D.e1, D.n0 + f - 0.05, D.n0 + f + 0.05], [D.e0 + f - 0.05, D.e0 + f + 0.05, D.n0, H.n0], [D.e1 - f - 0.05, D.e1 - f + 0.05, D.n0, D.gate.n0], [D.e1 - f - 0.05, D.e1 - f + 0.05, D.gate.n1, H.n0], [D.e0, H.e0, H.n0 - 0.05, H.n0 + 0.05], [H.e1, D.e1, H.n0 - 0.05, H.n0 + 0.05]].map(bx) }; }
-    else if (kind === 'tennisCourt') g = { foot: [-D.hw, D.hw + 1.2, -D.hd, D.hd], walk: 'over', collider: null, sortN: D.hd, lights: D.poles.map(p => light([p.pool, p.n, D.zLight], COURT, 9, 0.7, 'sodium')), anchors: { gate: bx([D.hw, 0, 0]), net: [0, 0, 1.04], poles: D.poles.map(p => bx([p.e, p.n, 0])) },
+    else if (kind === 'tennisCourt') g = { foot: [-D.hw, D.hw + 1.2, -D.hd, D.hd], walk: 'over', collider: null, sortN: D.hd, lights: D.poles.map(p => light([p.pool, p.n, D.zLight], COURT, 9, 0.7, 'incandescent')), anchors: { gate: bx([D.hw, 0, 0]), net: [0, 0, 1.04], poles: D.poles.map(p => bx([p.e, p.n, 0])) },
       solids: [[-D.hw, D.hw, -D.hd - 0.05, -D.hd + 0.05], [-D.hw, D.hw, D.hd - 0.05, D.hd + 0.05], [-D.hw - 0.05, -D.hw + 0.05, -D.hd, D.hd], [D.hw - 0.05, D.hw + 0.05, -D.hd, D.gate.n0], [D.hw - 0.05, D.hw + 0.05, D.gate.n1, D.hd], [-D.cw - 0.96, D.cw + 0.96, -0.05, 0.05]].concat(D.poles.map(p => [p.e - 0.07, p.e + 0.07, p.n - 0.07, p.n + 0.07])).map(bx) };
     g.foot = bx(g.foot); g.sortN = r2(g.sortN); for (const k in g.anchors) if (Array.isArray(g.anchors[k]) && typeof g.anchors[k][0] === 'number') g.anchors[k] = bx(g.anchors[k]); return g; }
   const LABEL = { boxCamper: 'A box camper', fifthWheel: 'A fifth-wheel', popup: 'A pop-up tent trailer', cabinTent: 'A family cabin tent', dome: 'A dome tent', ridgeTent: 'A canvas ridge tent', tarp: 'A dining fly', tentPad: 'A tent pad', campChairs: 'Camp chairs round the fire', cooler: 'A cooler', poolArea: 'The pool and its pool house', tennisCourt: 'The tennis court' };

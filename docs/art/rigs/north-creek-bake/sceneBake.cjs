@@ -32,7 +32,7 @@ const DRIVERS = {
     gameplay: (ctx, p, o) => { const g = ctx.NmcSetPieces.gameplay(p.piece, o), b = g.bounds; return { source: 'nmc-set-pieces-kit/gameplay/' + p.piece + '.gameplay.json (the kit’s own sidecar)', foot: [b.x[0], b.x[1], b.y[0], b.y[1]], walk: g.walk, layer: g.layer, colliders: g.colliders }; } },
   NmcStores: { files: [],
     render: (ctx, p, o, mode) => ctx.NmcStores.render(p.piece, p.dir, Object.assign({}, o, mode === 'day' ? { sky: DAY(ctx), need: 0 } : { sky: NIGHT(ctx), need: mode === 'on' ? 1 : 0 })),
-    glass: (ctx, p, o, r) => emMask(r.fr, WINDOW, GLAZING), lamps: (ctx, p, o, r, cfg) => (cfg.gameplayOf(ctx, p, o).lights || []).map(l => { const q = proj(r.fr.C, l.at); return { p: l.at.map(r3), x: q[0], y: q[1], kind: l.kind, colour: l.colour, reach: l.reachM }; }),
+    glass: (ctx, p, o, r) => emMask(r.fr, WINDOW, GLAZING), lamps: (ctx, p, o, r, cfg) => ((g) => (g.lights || []).concat(g.lanterns || []))(cfg.gameplayOf(ctx, p, o)).map(l => { const q = proj(r.fr.C, l.at); return { p: l.at.map(r3), x: q[0], y: q[1], kind: l.kind, colour: l.colour, reach: l.reachM }; }),
     strings: (ctx, p, o, r, cfg) => (cfg.gameplayOf(ctx, p, o).strings || []).map(t => { const a = proj(r.fr.C, t.from), b = proj(r.fr.C, t.to); return { id: t.id, from: t.from, to: t.to, a, b, bulbs: t.bulbs, colours: t.colours, kind: t.kind }; }),
     gameplay: (ctx, p, o, cfg) => cfg.gameplayOf(ctx, p, o) },
   CamperIso: { files: ['camper-iso-kit/camperIsoRig.js'], extra: ['camper-iso-kit/camperIsoRig.js'],

@@ -31,7 +31,7 @@
    },
    {
     "path": "docs/art/rigs/campground/nmcCampKit.js",
-    "sha256Lf": "34e40ef232ce28da5438049e47862606f5c5a7acda972bb6fa2881c02dcb773d"
+    "sha256Lf": "aa4d1a3510375b383a718ba3deedde85e8f35ec4be870bf0f64e749ef3679836"
    },
    {
     "path": "docs/art/rigs/camper-iso-kit/camperIsoRig.js",
@@ -3229,8 +3229,8 @@
       423.4,
       88.942
      ],
-     "kind": "sodium",
-     "colour": "#ffb45e",
+     "kind": "incandescent",
+     "colour": "#f6f0dc",
      "reach": 9
     },
     {
@@ -3243,8 +3243,8 @@
       106.6,
       88.942
      ],
-     "kind": "sodium",
-     "colour": "#ffb45e",
+     "kind": "incandescent",
+     "colour": "#f6f0dc",
      "reach": 9
     },
     {
@@ -3257,8 +3257,8 @@
       423.4,
       397.48
      ],
-     "kind": "sodium",
-     "colour": "#ffb45e",
+     "kind": "incandescent",
+     "colour": "#f6f0dc",
      "reach": 9
     },
     {
@@ -3271,8 +3271,8 @@
       106.6,
       397.48
      ],
-     "kind": "sodium",
-     "colour": "#ffb45e",
+     "kind": "incandescent",
+     "colour": "#f6f0dc",
      "reach": 9
     }
    ],
