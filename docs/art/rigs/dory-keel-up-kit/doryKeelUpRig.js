@@ -25,11 +25,18 @@
    THE LOOK (owner, standing): one pixel size on screen (32 px = 1 m, drawn at 1x and never scaled), flat stepped
    tones, no smooth ramps, NO DITHER: every material paints at dith 0 (a clean band edge at the half step), whatever
    the dory rig gives it for her own sheet. Ringless by default (ADR 0031): KEYLINE_DEFAULT = false; render(dir,
-   {outline:true}) is the A/B arm and draws the dory's KEY ring. Depth-edge darkening (the interior rule) is kept.
+   {outline:true}) is the A/B arm and draws the dory's KEY ring. Depth-edge darkening (the interior rule) is kept at
+   ONE tone step (TUNABLES.edge.steps), and nothing is near-black: no face tone and no edge step under TUNABLES.minLum
+   (the dory's darkest iron and inside-of-hull steps are lifted to the first step of their ramp over it). NO LONE PIXELS (the owner's rulings of 12-05: texture is never single pixels): after the faces and the edge
+   pass, a pixel with no neighbour of its own colour (8-neighbour) takes the colour most of its neighbours carry
+   (TUNABLES.despeckle), so band edges on her thin rail and strakes leave no dots, and a pixel with no painted neighbour
+   at all (a speck of a fitting standing alone in the air) is cleared. Colours stay on the ramps.
 
    THE GROUND. The shade under her (the grass in her own shadow, inside her rail's footprint) and a few tufts round the
-   crib feet and her ends are sprite-only dressing, drawn after the faces through the same depth test, one art pixel
-   per blade. opts.ground === false leaves both out (for a mesh path, or for a scene that dresses its own grass).
+   crib feet and her ends are sprite-only dressing, drawn after the faces through the same depth test. Each tuft is ONE
+   flat clump, one tone, at least 2 x 2 art pixels (TUNABLES.grass.clump_px), drawn whole or not at all (a clump the
+   hull would cut is left out, so no sliver of one survives). opts.ground === false leaves both out (for a mesh path,
+   or for a scene that dresses its own grass).
    Tuft places come from TUNABLES.grass.seed through an integer hash: the same every bake, no Math.random.
 
    CAMERA. The dory's: ADR-0006 turntable, 40 deg, 32 px = 1 m, upper-left key, the same camBasis/projVert. So the
@@ -46,7 +53,7 @@
    Load doryIsoRig.js first. Plain script, no build step; node: vm.runInThisContext in the same order. */
 (function (root) {
   'use strict';
-  const VERSION = '1.0.0';
+  const VERSION = '1.1.0';
   const DORY = root.DoryIso;
   if (!DORY || typeof DORY.faceList !== 'function' || !DORY.LN) throw new Error('doryKeelUpRig.js: load doryIsoRig.js (DoryIso) first');
   const ID = 'prop.stp_whelps_dory_keel_up', KEY_NAME = 'doryKeelUp', NAME = 'Upturned dory, mid-repair',
@@ -79,14 +86,17 @@
     ],
     grass: {
       seed: 0x5eed,
-      tuftsPerCribFoot: 3,     // round each sleeper's two ends
-      tuftsPerEnd: 4,          // round her stem head and her transom
-      tuftsAlongRail: 10,      // under each gunwale, between the cribs and the ends
-      blade_px: [2, 4],        // blade heights, art pixels
-      blades: [2, 4],          // blades per tuft
-      spread_m: 0.07,          // how far a tuft's blades stand apart, m
+      tuftsPerCribFoot: 1,     // by each sleeper's two ends
+      tuftsPerEnd: 2,          // by her stem head and her transom
+      tuftsAlongRail: 4,       // under each gunwale, between the cribs and the ends
+      clump_px: { w: [2, 3], h: [2, 3] },   // one flat clump per tuft, art pixels; never under 2 x 2
+      clumpIdx: 4,             // the clumps' one tone, a step of the grass ramp
       shadeIdx: 1,             // the shade under her, a fixed step of the grass ramp
     },
+    edge: { depth_m: 0.30, steps: 1 },   // depth-edge darkening: the farther side of a step over depth_m, this many ramp steps down
+    minLum: 40,                // nothing near-black: no tone of the prop, face or edge, under this luminance (0-255); a face
+                               // tone under it takes the first step of its ramp at or over it, an edge step under it is not taken
+    despeckle: { passes: 3 },  // lone-pixel clean-up passes (stops early once a pass changes nothing)
     pad_px: 2,                 // empty pixels round the model in the cell
   };
 
@@ -275,11 +285,9 @@
   function tufts() {
     if (TUFTS) return TUFTS;
     const G = TUNABLES.grass, out = []; let n = 0;
-    const add = (x, y) => { const k = n++, r = (j) => hash(k * 7 + j, G.seed);
-      const blades = G.blades[0] + Math.floor(r(0) * (G.blades[1] - G.blades[0] + 1)), list = [];
-      for (let b = 0; b < blades; b++) list.push({ dx: (r(1 + b) - 0.5) * 2 * G.spread_m, dy: (r(5 + b) - 0.5) * G.spread_m,
-        h: G.blade_px[0] + Math.floor(r(9 + b) * (G.blade_px[1] - G.blade_px[0] + 1)), tone: 2 + Math.floor(r(13 + b) * 3) });
-      out.push({ x, y, blades: list }); };
+    const add = (x, y) => { const k = n++, r = (j) => hash(k * 7 + j, G.seed), C = G.clump_px;
+      const w = C.w[0] + Math.floor(r(0) * (C.w[1] - C.w[0] + 1)), h = C.h[0] + Math.floor(r(1) * (C.h[1] - C.h[0] + 1));
+      out.push({ x, y, w, h, top: w > 2 ? (r(2) < 0.5 ? 0 : 1) : 0 }); };
     const Sl = TUNABLES.sleeper;
     for (const c of TUNABLES.cribs) { const cy = Math.cos(c.yawDeg * DEG), sy = Math.sin(c.yawDeg * DEG);
       for (const s of [-1, 1]) for (const e of [-1, 1]) for (let t = 0; t < G.tuftsPerCribFoot; t++) {
@@ -297,14 +305,19 @@
     TUFTS = out; return out;
   }
 
-  // ---- the painter: flat bands (no dither), z-buffered, depth-edge darkening, optional KEY ring ----------------------
+  // a clump's pixels relative to its foot pixel: the bottom row w wide, the rows above it w - 1 wide (never under 2)
+  function clumpPixels(t) { const px = [], up = Math.max(2, t.w - 1);
+    for (let k = 0; k < t.h; k++) { const wk = k === 0 ? t.w : up, x0 = k === 0 ? 0 : t.top; for (let i = 0; i < wk; i++) px.push([x0 + i, -k]); }
+    return px; }
+
+  // ---- the painter: flat bands (no dither), z-buffered, depth-edge darkening, lone-pixel clean-up, optional KEY ring --
   function cellExtents() {
     const pts = []; for (const f of faceList({})) for (const p of f.v) pts.push(p);
     let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
     const grow = (x, y) => { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; };
     for (let d = 0; d < DIRS; d++) { const B = camBasis(d);
       for (const p of pts) { const q = projRaw(p, B); grow(q.x, q.y); }
-      for (const t of tufts()) for (const bl of t.blades) { const q = projRaw([t.x + bl.dx, t.y + bl.dy, 0], B); grow(q.x - 1, q.y + 1); grow(q.x + 1, q.y - bl.h - 1); } }
+      for (const t of tufts()) { const q = projRaw([t.x, t.y, 0], B); grow(q.x - 1, q.y + 1); grow(q.x + t.w + 1, q.y - t.h - 1); } }
     const pad = TUNABLES.pad_px, half = Math.ceil(Math.max(-x0, x1)) + pad, up = Math.ceil(-y0) + pad, down = Math.ceil(y1) + pad;
     return { W: 2 * half, H: up + down, cx: half, cy: up };
   }
@@ -330,7 +343,8 @@
       const M = MAT[f.mat] || MAT.paint, ramp = M.ramp, rl = ramp.length - 1;
       const fidx = sh * GAIN * (M.gain || 1) + (M.bias != null ? M.bias : BIAS) + (f.b || 0);
       const base = Math.floor(fidx), idx0 = M.idx != null ? M.idx : base + (fidx - base > 0.5 ? 1 : 0) + (M.off || 0);   // the dory's half step
-      const c = ramp[idx0 < 0 ? 0 : idx0 > rl ? rl : idx0];
+      let ci = idx0 < 0 ? 0 : idx0 > rl ? rl : idx0; while (ci < rl && lum(ramp[ci]) < TUNABLES.minLum) ci++;
+      const c = ramp[ci];
       for (let t = 1; t + 1 < rv.length; t++) tri(rv[0], rv[t], rv[t + 1], c, f.db || 0);
     }
     function tri(a, b, c, colr, db) {
@@ -345,22 +359,46 @@
         if (d - db < zbuf[i]) { zbuf[i] = d - db; dep[i] = d; col[i] = colr; }
       }
     }
-    const out = col.slice();
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {   // depth-edge darkening: the farther side of a big step, two bands down
+    const out = col.slice(), E = TUNABLES.edge;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {   // depth-edge darkening: the farther side of a big step, one band down
       const i = y * W + x; if (!col[i]) continue;
       for (const [dx, dy] of [[1, 0], [0, 1]]) { const nx = x + dx, ny = y + dy; if (nx >= W || ny >= H) continue; const j = ny * W + nx; if (!col[j]) continue;
-        if (Math.abs(dep[i] - dep[j]) > 0.30) { const far = dep[i] > dep[j] ? i : j, e = RIDX[col[far]]; if (e && e.i > 0) out[far] = e.r[Math.max(0, e.i - 2)]; } }
+        if (Math.abs(dep[i] - dep[j]) > E.depth_m) { const far = dep[i] > dep[j] ? i : j, e = RIDX[col[far]];
+          if (e && e.i >= E.steps) { const c = e.r[e.i - E.steps]; if (lum(c) >= TUNABLES.minLum) out[far] = c; } } }
     }
-    if (tuftsOn) for (const t of tufts()) {        // the tufts, one art pixel per blade, through the depth test
-      for (const bl of t.blades) {
-        const q = projRaw([t.x + bl.dx, t.y + bl.dy, 0], B), x = Math.round(cx + q.x - 0.5), y0 = Math.round(cy + q.y - 0.5);
-        for (let k = 0; k < bl.h; k++) { const y = y0 - k; if (x < 0 || y < 0 || x >= W || y >= H) continue; const i = y * W + x;
-          if (q.d - 0.02 < zbuf[i]) { zbuf[i] = q.d - 0.02; out[i] = GRASS[Math.min(GRASS.length - 1, bl.tone + (k === bl.h - 1 ? 1 : 0) - (k === 0 ? 1 : 0))]; } }
-      }
+    if (tuftsOn) for (const t of tufts()) {        // the tufts: one flat clump each, drawn whole through the depth test or not at all
+      const q = projRaw([t.x, t.y, 0], B), x0 = Math.round(cx + q.x - 0.5), y0 = Math.round(cy + q.y - 0.5), d = q.d - 0.02, px = clumpPixels(t);
+      if (px.every(([u, v]) => { const x = x0 + u, y = y0 + v; return x >= 0 && y >= 0 && x < W && y < H && d < zbuf[y * W + x]; }))
+        for (const [u, v] of px) { const i = (y0 + v) * W + x0 + u; zbuf[i] = d; out[i] = GRASS[TUNABLES.grass.clumpIdx]; }
     }
+    if (opts.despeckle !== false) despeckle(out, W, H);   // {despeckle:false}: the checker's view of the edge pass alone
     const ring = opts.outline != null ? !!opts.outline : KEYLINE_DEFAULT;
     if (ring) { const filled = out.slice(); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; if (filled[i]) continue;
       for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy; if (nx >= 0 && nx < W && ny >= 0 && ny < H && filled[ny * W + nx]) { out[i] = KEY; break; } } } }
+    return out;
+  }
+  function lum(c) { return 0.2126 * parseInt(c.slice(1, 3), 16) + 0.7152 * parseInt(c.slice(3, 5), 16) + 0.0722 * parseInt(c.slice(5, 7), 16); }
+  // despeckle(out, W, H): a pixel with no 8-neighbour of its own colour takes the colour most of its 8 neighbours carry
+  // (ties: the 4-neighbours' count, then the first in N, E, S, W order), in place in raster order. Transparent pixels
+  // stay transparent and are never copied in; a painted pixel with no painted 8-neighbour is cleared. Runs after the edge pass and the tufts, before
+  // the optional ring. Repeats until a pass changes nothing (at most TUNABLES.despeckle.passes).
+  function despeckle(out, W, H) {
+    const N4 = [[0, -1], [1, 0], [0, 1], [-1, 0]], N8 = N4.concat([[1, -1], [1, 1], [-1, 1], [-1, -1]]);
+    for (let pass = 0; pass < TUNABLES.despeckle.passes; pass++) {
+      const src = out; let changed = 0;   // in place, in raster order: a pixel sees the ones already cleaned
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        const i = y * W + x, c = src[i]; if (!c) continue;
+        const count = {}, count4 = {}, order = []; let same = false;
+        for (let k = 0; k < 8; k++) { const nx = x + N8[k][0], ny = y + N8[k][1]; if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+          const q = src[ny * W + nx]; if (!q) continue; if (q === c) { same = true; break; }
+          if (!(q in count)) { count[q] = 0; count4[q] = 0; order.push(q); } count[q]++; if (k < 4) count4[q]++; }
+        if (same) continue;
+        if (!order.length) { out[i] = null; changed++; continue; }   // a speck with no painted neighbour: cleared
+        let best = order[0]; for (const q of order) if (count[q] > count[best] || (count[q] === count[best] && count4[q] > count4[best])) best = q;
+        out[i] = best; changed++;
+      }
+      if (!changed) break;
+    }
     return out;
   }
   function toRGBA(out) {

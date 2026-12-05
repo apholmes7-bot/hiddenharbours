@@ -14,6 +14,10 @@
      repair    each new plank shows in at least one dir, and every dir shows new wood.
      stable    two renders of every dir are byte-identical (no hidden randomness).
      cell      one cell for all eight dirs, nothing painted on its edge row or column.
+     edge      the depth-edge darkening takes exactly one ramp step (the edge pass alone, {despeckle:false}, against
+               the same render with no edge pass), and no tone of the prop is near-black (under TUNABLES.minLum).
+     lone      no pixel without a neighbour of its own colour (8-neighbour), with and without the ground dressing:
+               texture is never single pixels; the tufts are flat clumps of at least 2 x 2.
      sidecar   gameplay/prop.stp_whelps_dory_keel_up.gameplay.json is what gameplay() prints, rig hashes included. */
 'use strict';
 const vm = require('vm'), fs = require('fs'), path = require('path'), zlib = require('zlib'), crypto = require('crypto');
@@ -64,6 +68,25 @@ const hex = (a, i) => '#' + [a[i], a[i + 1], a[i + 2]].map((c) => c.toString(16)
   ok('cell', edge === 0, P.W + 'x' + P.H + ' pivot (' + P.pivot.x + ',' + P.pivot.y + '), ' + edge + ' px on the cell edge');
   let same = true; for (let d = 0; d < 8; d++) for (let i = 0; i < R[d].length; i++) if (R[d][i] !== R2[d][i]) { same = false; break; }
   ok('stable', same, 'eight dirs rendered twice');
+}
+// ---- edge and lone: one tone step, nothing near-black, no single pixels ---------------------------------------------
+{
+  const M = P.MATS, where = {}; for (const k of Object.keys(M)) M[k].ramp.forEach((c, i) => { (where[c.toLowerCase()] = where[c.toLowerCase()] || []).push([M[k].ramp, i]); });
+  const lum = (a, i) => 0.2126 * a[i] + 0.7152 * a[i + 1] + 0.0722 * a[i + 2], E = P.TUNABLES.edge, steps = E.steps;
+  let edged = 0, notOne = 0, dark = 0;
+  for (let d = 0; d < 8; d++) {
+    const A = P.render(d, { despeckle: false }); E.steps = 0; const B = P.render(d, { despeckle: false }); E.steps = steps;
+    for (let i = 0; i < A.length; i += 4) { if (!A[i + 3]) continue; const a = hex(A, i), b = hex(B, i); if (a === b) continue; edged++;
+      if (!(where[b] || []).some(([r, k]) => k >= steps && r[k - steps].toLowerCase() === a)) notOne++; }
+    for (const img of [R[d], P.render(d, { ground: false })]) for (let i = 0; i < img.length; i += 4) if (img[i + 3] && lum(img, i) < P.TUNABLES.minLum) dark++;
+  }
+  ok('edge', steps === 1 && notOne === 0 && dark === 0, edged + ' edge px over the eight dirs, ' + notOne + ' not exactly one step down; ' + dark + ' px under luminance ' + P.TUNABLES.minLum);
+  const N8 = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]], lone = (img) => { let n = 0;
+    for (let y = 0; y < P.H; y++) for (let x = 0; x < P.W; x++) { const i = (y * P.W + x) * 4; if (!img[i + 3]) continue; const c = hex(img, i);
+      if (!N8.some(([dx, dy]) => { const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= P.W || ny >= P.H) return false; const j = (ny * P.W + nx) * 4; return img[j + 3] && hex(img, j) === c; })) n++; }
+    return n; };
+  const lg = R.map(lone), lh = []; for (let d = 0; d < 8; d++) lh.push(lone(P.render(d, { ground: false })));
+  ok('lone', lg.every((n) => n === 0) && lh.every((n) => n === 0), 'lone px per dir ' + lg.join(' ') + ' (with the ground), ' + lh.join(' ') + ' (without)');
 }
 // ---- repair: each new plank painted alone (the others back in her own wood), counted at every dir --------------------
 {

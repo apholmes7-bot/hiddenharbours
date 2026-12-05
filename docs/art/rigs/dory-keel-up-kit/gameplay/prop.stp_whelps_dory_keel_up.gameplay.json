@@ -1,10 +1,10 @@
 {
-  "derivedFromRigSha256": "ffa852dae00c1c19dafa228a8fc70f6d0321e06b281e1c6f838705239a5d97d8",
+  "derivedFromRigSha256": "a760d969e3f28975f308941f3d34ec377ee09bcc28bcb280785f89f51cd72859",
   "sourceRigSha256": {
     "docs/art/rigs/doryIsoRig.js": "914d04d167813dc9c4b64bcd58f2eaad779adea441879a087167c51f2d5f2027"
   },
   "schema": "hidden-harbours/dory-keel-up@1",
-  "generatedBy": "DoryKeelUpIso 1.0.0",
+  "generatedBy": "DoryKeelUpIso 1.1.0",
   "key": "doryKeelUp",
   "id": "prop.stp_whelps_dory_keel_up",
   "name": "Upturned dory, mid-repair",
@@ -155,10 +155,10 @@
     ]
   },
   "cell": {
-    "w": 160,
-    "h": 116,
+    "w": 162,
+    "h": 114,
     "pivot": [
-      80,
+      81,
       63
     ],
     "px_per_m": 32,
@@ -230,35 +230,35 @@
   "anchors": {
     "dir": 4,
     "pivot": [
-      80,
+      81,
       63
     ],
     "cribs": [
       {
         "id": "aft",
         "top": [
-          80,
+          81,
           38.5
         ]
       },
       {
         "id": "fwd",
         "top": [
-          80,
+          81,
           67.7
         ]
       }
     ],
     "stemHead": [
-      81.4,
+      82.4,
       107.9
     ],
     "transom": [
-      78.4,
+      79.4,
       11.8
     ],
     "keelMid": [
-      80,
+      81,
       38.9
     ]
   },
@@ -334,19 +334,29 @@
     ],
     "grass": {
       "seed": 24301,
-      "tuftsPerCribFoot": 3,
-      "tuftsPerEnd": 4,
-      "tuftsAlongRail": 10,
-      "blade_px": [
-        2,
-        4
-      ],
-      "blades": [
-        2,
-        4
-      ],
-      "spread_m": 0.07,
+      "tuftsPerCribFoot": 1,
+      "tuftsPerEnd": 2,
+      "tuftsAlongRail": 4,
+      "clump_px": {
+        "w": [
+          2,
+          3
+        ],
+        "h": [
+          2,
+          3
+        ]
+      },
+      "clumpIdx": 4,
       "shadeIdx": 1
+    },
+    "edge": {
+      "depth_m": 0.3,
+      "steps": 1
+    },
+    "minLum": 40,
+    "despeckle": {
+      "passes": 3
     },
     "pad_px": 2
   },
