@@ -50,6 +50,9 @@ Each building's sidecar (`<Name>.json`) holds:
 - `lamps`: every lamp, for the game to light: id, light `kind` and `colour` (rounds 5 and 6: every lamp in this kit
   is `incandescent`, warm `#ffd59a`), `fixture` (gooseneck lamp over the sign, or porch lamp), local metres, px, world
   position for the two shells, and the light the bake checked it with;
+- `era` and `eraNote` (round 7: signs and lamps follow the building's era): both wholesalers, the saltbox and the
+  centre-gable house are `rustic`; the hip-roof bungalow is `mid` (a 1950s-60s house; a house, so no sign, and its porch
+  lamp is incandescent). The bake refuses a rustic building with a lit sign or a lamp that is not incandescent or sodium;
 - `litSigns: []`: neither wholesaler has a lit sign. Their boards are painted and lit from outside by the goosenecks
   (`lettering[].litSign: false`, `litBy`), so there is no glow sprite. This is the plain wholesaler sign of round 6;
   the two boards differ in design and colour (white with navy letters, and cream with dark red-brown letters);

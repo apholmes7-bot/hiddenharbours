@@ -215,12 +215,17 @@ const LAMP_KINDS = ['high-pressure sodium', 'metal halide', 'LED', 'fluorescent'
 const SE = Math.sin(40 * Math.PI / 180);
 const BUILDINGS = [
   { name: 'NmcBoatGearWholesaler', key: 'boatGearWholesaler', seller: 'seller.nmc_boat_gear_wholesaler', shell: 'NmcBuildingShells.BoatGearWholesaler (step 22)', centre: [-148.4, 235.9], widthEW: 12, depthNS: 9,
+    era: 'rustic', eraNote: 'an old board-and-batten waterfront shed: a painted board under warm incandescent goosenecks',
     door: { wall: 'S', world: [-148.4, 235.9 - 4.5] } },
   { name: 'NmcFishingGearWholesaler', key: 'fishingGearWholesaler', seller: 'seller.nmc_fishing_gear_wholesaler', shell: 'NmcBuildingShells.FishingGearWholesaler (step 23)', centre: [-301, 125], widthEW: 18, depthNS: 14,
+    era: 'rustic', eraNote: 'an old corrugated-iron gable warehouse by the lumber yard: a painted board under warm incandescent goosenecks',
     door: { wall: 'S', world: [-301 + 2, 125 - 7] } },
-  { name: 'NmcHouse_ShoreLaneSaltbox', key: 'saleHouseSaltbox', home: 'home.nmc_shore_lane_saltbox', structure: 'structure.nmc_shore_lane_6', centre: null, widthEW: 7.2, depthNS: 10, door: { wall: 'S (deck); N (lane)' } },
-  { name: 'NmcHouse_CentreGable', key: 'saleHouseGable', home: null, structure: 'structure.nmc_sale_house_centre_gable', centre: null, widthEW: 9, depthNS: 7, door: { wall: 'S' } },
-  { name: 'NmcHouse_HipBungalow', key: 'saleHouseBungalow', home: null, structure: 'structure.nmc_sale_house_bungalow', centre: null, widthEW: 11.5, depthNS: 7.5, door: { wall: 'S' } },
+  { name: 'NmcHouse_ShoreLaneSaltbox', key: 'saleHouseSaltbox', home: 'home.nmc_shore_lane_saltbox', structure: 'structure.nmc_shore_lane_6', centre: null, widthEW: 7.2, depthNS: 10, door: { wall: 'S (deck); N (lane)' },
+    era: 'rustic', eraNote: 'an old shingled fisherman\u2019s saltbox: one warm porch lamp by the deck door' },
+  { name: 'NmcHouse_CentreGable', key: 'saleHouseGable', home: null, structure: 'structure.nmc_sale_house_centre_gable', centre: null, widthEW: 9, depthNS: 7, door: { wall: 'S' },
+    era: 'rustic', eraNote: 'an older storey-and-a-half clapboard house: warm porch lamps at the front and back doors' },
+  { name: 'NmcHouse_HipBungalow', key: 'saleHouseBungalow', home: null, structure: 'structure.nmc_sale_house_bungalow', centre: null, widthEW: 11.5, depthNS: 7.5, door: { wall: 'S' },
+    era: 'mid', eraNote: 'a 1950s-60s hip-roof bungalow with a TV aerial: a house, so no sign; its porch lamp is incandescent, as a house of that age has' },
 ];
 // [sprite name, piece, options, group, light ('indoor' | 'day'), lettering ink tags]
 const PROPS = [
@@ -271,6 +276,9 @@ function bakeAll(outFor, metas) {
     side.sprites.night = spr('night', fr.W, fr.H, Object.assign({}, pivot, { litPixels: glow.lit, panes: glow.panes, steps: glow.steps,
       warmRamp: ['edge', 'mid', 'centre'].map((k, j) => ({ step: k, hex: '#' + LT.WARM[j + 2].map(v => Math.round(v).toString(16).padStart(2, '0')).join('') })),
       note: 'warm window glass only, in two or three flat steps: over the exterior from sunset to sunrise while the place is open or lived in. No lamp, sign light or light pool is painted: the game lights each lamp in lamps[]' }));
+    // the building's era (round 7): rustic, mid or contemporary, decided from its own age and look; the signs and lamps follow it
+    if (!['rustic', 'mid', 'contemporary'].includes(b.era)) throw new Error(b.name + ': no era');
+    side.era = b.era; side.eraNote = b.eraNote;
     // no lit signs here (round 5): the wholesalers' boards are painted, lit from outside by their goosenecks, so they get no
     // glow sprite; signs: [] says so to the import
     side.litSigns = [];
@@ -282,6 +290,9 @@ function bakeAll(outFor, metas) {
       return Object.assign({ id: l.id, kind: l.kind, colour: l.colour, fixture: l.fixture || null, localMetres: at, px: l.atPx ? l.atPx.map(v => +v.toFixed(1)) : null },
         b.centre ? { world: [r3(b.centre[0] - at[0]), r3(b.centre[1] - at[1])], heightMetres: at[2] } : {},
         L ? { light: { from: L.p.map(r3), colour: L.c, intensity: L.I, radiusMetres: L.r } } : {}); });
+    // round 7: a rustic building keeps old light (incandescent, or sodium on a pole) and no lit sign
+    if (b.era === 'rustic' && (side.litSigns.length || side.lamps.some(l => !['incandescent', 'high-pressure sodium'].includes(l.kind))))
+      throw new Error(b.name + ': a rustic building may carry only a painted board and incandescent or sodium lamps');
     // CUTAWAY: the walk-in, lit as a room (the sky's fill through the windows, no sun through a roof that is not there)
     if (b.key.startsWith('saleHouse')) {   // the bare walk-in: floors, cut walls, the stair; no furniture (for the project's own fixture sprites)
       const fb = frameHi(NF, LT, b.key, { sky, cutaway: true, furnished: false }), bare = LT.relight(fb, sky, { lights: [], emit: () => 0, indoor: INDOOR }); side.cleaned.cutawayBare = clean(fb, bare);

@@ -83,5 +83,7 @@ The rooms, with their names and local rectangles, are in each house's sidecar (`
   the ground are not painted. The game lights each lamp, and each building's sidecar records its lamps (`lamps`: the
   light kind and colour, every one `incandescent`, warm, the fixture, local metres, px, world position for the two shells,
   and the light the bake checked them with). There are no lit signs in this kit: the wholesaler boards are painted and
-  lit by their gooseneck lamps, so no glow sprite is baked (`litSigns: []`). The overlay is the same size
+  lit by their gooseneck lamps, so no glow sprite is baked (`litSigns: []`). Each sidecar records the building's era
+  (`era`: the wholesalers, the saltbox and the centre-gable house are rustic, the bungalow mid), and the bake refuses a
+  rustic building with a lit sign or with any lamp but incandescent or sodium. The overlay is the same size
   and pivot as the exterior, as `StoreFrontPiece.NightSprite` asks.
