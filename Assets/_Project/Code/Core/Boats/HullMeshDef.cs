@@ -214,6 +214,12 @@ namespace HiddenHarbours.Core
         [Tooltip("The rig's 4×4 ordered-dither thresholds, already (v+0.5)/16, row-major [x*4+y].")]
         public float[] Bayer16 = Array.Empty<float>();
 
+        [Tooltip("Flat stepped tones (owner ruling 2026-12-04, boats and buoys): every ramp of this hull " +
+                 "— exterior, interior and any paint scheme — snaps each pixel to the NEARER ramp step " +
+                 "instead of an ordered dither between two steps. Off keeps each ramp's own rig weight. " +
+                 "Ramp lengths and offsets are untouched, so the number of tone steps is unchanged.")]
+        public bool FlatTones;
+
         public Color32 Keyline = new Color32(0, 0, 0, 255);
 
         [Header("Cell (the rig's screen geometry)")]

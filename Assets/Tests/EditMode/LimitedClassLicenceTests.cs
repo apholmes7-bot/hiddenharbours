@@ -11,9 +11,8 @@ namespace HiddenHarbours.Tests.EditMode
 {
     /// <summary>
     /// The lobster and rock crab licences exist as data, and they are limited class: no store or licence
-    /// counter ever offers or sells one. They gate NO species yet: the player's catch behaves exactly as it
-    /// did before they existed, so the starter pots still keep lobster and rock crab. Whether and when the
-    /// gate bites is a later ruling, made by listing species on these assets.
+    /// counter ever offers or sells one. Each gates its one species (owner ruling 2026-12-04): without the licence lobster and rock crab go
+    /// back, green crab stays free, and the licence stays a real one a later holder keeps his catch with.
     /// </summary>
     public class LimitedClassLicenceTests
     {
@@ -73,9 +72,9 @@ namespace HiddenHarbours.Tests.EditMode
 
         // ---- the data ----------------------------------------------------------------------------
 
-        [TestCase(LobsterLicence, "LobsterLicense.asset")]
-        [TestCase(RockCrabLicence, "RockCrabLicense.asset")]
-        public void TheLicence_IsShippedData_LimitedClass_Unlisted_AndGatesNothingYet(string id, string file)
+        [TestCase(LobsterLicence, "LobsterLicense.asset", Lobster)]
+        [TestCase(RockCrabLicence, "RockCrabLicense.asset", RockCrab)]
+        public void TheLicence_IsShippedData_LimitedClass_Unlisted_AndGatesItsOneSpecies(string id, string file, string species)
         {
             var asset = AssetDatabase.LoadAssetAtPath<LicenseDef>(LicenceFolder + "/" + file);
             Assert.IsNotNull(asset, file + " is one asset under the catalog licences folder");
@@ -84,7 +83,8 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsTrue(asset.NotSoldOverCounter, "limited class: never sold over a counter");
             Assert.IsFalse(asset.SoldOverCounter);
             Assert.IsFalse(asset.Catalog.Listed, "no wares book lists it");
-            Assert.IsEmpty(asset.PermittedSpeciesIds ?? new string[0], "it gates no species yet");
+            CollectionAssert.AreEqual(new[] { species }, asset.PermittedSpeciesIds,
+                                      "owner ruling 2026-12-04: the limited class gates its species");
             Assert.IsFalse(string.IsNullOrWhiteSpace(asset.DisplayName));
         }
 
@@ -96,48 +96,51 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.IsTrue(l.SoldOverCounter, l.Id + " is an ordinary counter licence");
         }
 
-        // ---- the catch behaves exactly as before ------------------------------------------------
+        // ---- the catch gate ------------------------------------------------------------------------
 
-        [TestCase(Lobster)]
-        [TestCase(RockCrab)]
-        [TestCase(GreenCrab)]
-        public void NoShippedLicence_GatesLobsterOrCrab_SoNothingIsReleased(string species)
+        [TestCase(Lobster, LobsterLicence)]
+        [TestCase(RockCrab, RockCrabLicence)]
+        public void LobsterAndRockCrab_NeedTheirLimitedLicence_AndGoBackWithoutIt(string species, string licence)
         {
             IReadOnlyList<LicenseDef> live = CatalogSource.Licenses();
-            Assert.IsNull(CatchLicensePolicy.RequiredLicenseFor(species, live), species + " needs no licence yet");
-            Assert.IsTrue(CatchLicensePolicy.MayLand(species, live, new Licences()));
-            Assert.IsFalse(UnlicensedCatch.MustRelease(species, null, live, new Licences()),
-                           species + " is kept with an empty licence wallet");
-            Assert.IsFalse(UnlicensedCatch.MustRelease(species, null, live, null), "and with no wallet at all");
+            Assert.AreEqual(licence, CatchLicensePolicy.RequiredLicenseFor(species, live));
+            Assert.IsTrue(UnlicensedCatch.MustRelease(species, null, live, new Licences()),
+                          species + " goes back with an empty licence wallet");
+            Assert.IsTrue(UnlicensedCatch.MustRelease(species, null, live, null), "and with no wallet at all");
+
+            var held = new Licences();
+            held.Grant(licence);
+            Assert.IsFalse(UnlicensedCatch.MustRelease(species, null, live, held),
+                           "the licence stays real: whoever holds it keeps the catch");
         }
 
         [Test]
-        public void TheStarterPots_StillKeepLobsterAndRockCrab()
+        public void GreenCrab_StaysFree()
+        {
+            IReadOnlyList<LicenseDef> live = CatalogSource.Licenses();
+            Assert.IsNull(CatchLicensePolicy.RequiredLicenseFor(GreenCrab, live));
+            Assert.IsFalse(UnlicensedCatch.MustRelease(GreenCrab, null, live, new Licences()));
+        }
+
+        [Test]
+        public void TheStarterPots_AreTheCrabPotAlone_WhichKeepsGreenCrab_AndReturnsRockCrab()
         {
             var config = AssetDatabase.LoadAssetAtPath<GameConfig>(ConfigPath);
             Assert.IsNotNull(config, "the shipped GameConfig");
             var kit = config.StarterPotKit.Where(e => e.Count > 0).Select(e => e.TrapDefId).ToList();
-            CollectionAssert.Contains(kit, "trap.lobster", "the starter kit still hands lobster pots");
-            CollectionAssert.Contains(kit, "trap.crab", "and a crab pot");
+            CollectionAssert.AreEqual(new[] { "trap.crab" }, kit,
+                                      "lobster pots come from the old fisher once the dory is mended");
 
-            List<TrapDef> traps = Traps();
-            var caught = new HashSet<string>();
-            foreach (string trapId in kit)
-            {
-                TrapDef trap = traps.SingleOrDefault(t => t.Id == trapId);
-                Assert.IsNotNull(trap, trapId + " is an authored trap");
-                foreach (string fish in trap.AllowedCatchFishIds) caught.Add(fish);
-            }
-            CollectionAssert.IsSupersetOf(caught, new[] { Lobster, RockCrab }, "the starter pots catch both");
+            TrapDef crabPot = Traps().SingleOrDefault(t => t.Id == "trap.crab");
+            Assert.IsNotNull(crabPot, "an authored trap");
+            CollectionAssert.AreEquivalent(new[] { RockCrab, GreenCrab }, crabPot.AllowedCatchFishIds);
 
             UnlicensedCatch.UseCatalog(CatalogSource.Licenses());   // the live catalog, exactly as the haul reads it
-            var wallet = new Licences();                            // a new game holds no lobster or crab licence
-            foreach (string fish in caught)
-                if (fish == Lobster || fish == RockCrab || fish == GreenCrab)
-                    Assert.IsFalse(UnlicensedCatch.MustRelease(fish, null, UnlicensedCatch.LiveCatalog(wallet), wallet),
-                                   fish + " from a starter pot is kept, as on main");
+            var wallet = new Licences();                            // a new game holds no limited licence
+            IReadOnlyList<LicenseDef> live = UnlicensedCatch.LiveCatalog(wallet);
+            Assert.IsTrue(UnlicensedCatch.MustRelease(RockCrab, null, live, wallet), "rock crab goes back");
+            Assert.IsFalse(UnlicensedCatch.MustRelease(GreenCrab, null, live, wallet), "green crab is kept");
         }
-
         // ---- no counter sells it ----------------------------------------------------------------
 
         private LicenseVendor Vendor(string sellerId)

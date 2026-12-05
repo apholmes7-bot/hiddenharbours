@@ -467,6 +467,12 @@ namespace HiddenHarbours.World
                 ISaveService save = GameServices.Save;
                 text = SupplyRunTalk.WithTellerLines(npc.Id, text, save, _flagStore, out runFlag);
                 rows = SupplyRunTalk.WithRows(npc.Id, rows, save, _flagStore, () => GameServices.BagHands);
+                // A licence holder's arrangement (data in Resources/Arrangements) adds his pots row once the
+                // boat is mended, then his hand-over row. The catch is read from the container in the acting
+                // player's hands at the pick, as a counter sale reads it.
+                rows = UnderLicenceTalk.WithRows(npc.Id, rows, save,
+                                                 () => CarriedItem.Held(GameServices.Hands, HandLoad.Container) as IHold,
+                                                 () => SlipDoryStory.HostHere);
             }
 
             // A photo request she carries (data in Resources/PhotoRequests) adds her asking, a reminder

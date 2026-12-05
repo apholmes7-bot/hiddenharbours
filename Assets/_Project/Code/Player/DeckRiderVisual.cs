@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 using HiddenHarbours.Boats;
 using HiddenHarbours.Core;
 
@@ -240,6 +241,7 @@ namespace HiddenHarbours.Player
         private BoatController _boat;
         private IBoatHullPresenter _hull;
         private IHullTideRide _tide;
+        private SortingGroup _hullGroup;   // her root group (ADR 0059): what a carried rider sorts over
         private bool _boatResolved;
 
         private Vector3 _riderBaseLocalPosition;
@@ -824,6 +826,7 @@ namespace HiddenHarbours.Player
                 _riderRenderer.color = _bodyRenderer.color;
                 if (_bodyRenderer.enabled) _bodyRenderer.enabled = false;   // one figure, not two
             }
+            SortOnCarrierHull();
             // ONE FIGURE, NOT TWO — the same rule the body renderer is disabled under, one level
             // up. A mesh figure that has taken the draw holds the sprite off; with no override the
             // expression collapses to the enable that was always here.
@@ -954,6 +957,67 @@ namespace HiddenHarbours.Player
                 _occupiedHull = hull;
             }
             WriteOccluderId(occluderId, occluderTop);
+        }
+
+        /// <summary>
+        /// <b>A PASSENGER SORTS WITH THE HULL SHE STANDS ON.</b> On his own boat the switcher parents the
+        /// player to her physics root, so his figure is inside her <see cref="SortingGroup"/> and the whole
+        /// boat, with him aboard, sorts as one object (ADR 0059). A carrier does not parent him (the hull
+        /// may be a region's and he is the persistent core's), so the mirrored Y-sort would rank him
+        /// against her group as if he stood beside her, and anywhere forward of her waterline pivot her
+        /// whole picture drew over him: the hand who vanished on a skipper's deck.
+        ///
+        /// <para>So while carried he draws at least one yield rung over her group, the order her own rule
+        /// (<see cref="HullSorting"/>) leaves for "what stands on her". What should hide him is still her
+        /// geometry, per pixel, through the occupant slot and the occluding shader, exactly as on his own
+        /// deck. Never lower than his own Y-sort, so a frame that already drew him over her is unchanged.
+        /// A rider already inside her hierarchy, or a hull with no group, is left alone. Ints only.</para>
+        /// </summary>
+        private void SortOnCarrierHull()
+        {
+            if (!_carried || _hullGroup == null || _boatRoot == null) return;
+            if (_riderRenderer.transform.IsChildOf(_boatRoot)) return;
+            int layer = _hullGroup.sortingLayerID;
+            int own = _riderRenderer.sortingLayerID == layer ? _riderRenderer.sortingOrder : int.MinValue;
+            int order = CarriedSortingOrder(own, _hullGroup.sortingOrder);
+            if (_riderRenderer.sortingLayerID != layer) _riderRenderer.sortingLayerID = layer;
+            if (_riderRenderer.sortingOrder != order) _riderRenderer.sortingOrder = order;
+        }
+
+        /// <summary>The order a carried rider draws at over a hull whose group sorts at
+        /// <paramref name="hullGroupOrder"/>, given her own Y-sorted <paramref name="ownOrder"/> on the same
+        /// layer: never under the hull she stands on, never lower than her own sort. Pure.</summary>
+        public static int CarriedSortingOrder(int ownOrder, int hullGroupOrder)
+            => Mathf.Max(ownOrder, hullGroupOrder + SortingBands.HullYieldRungs);
+
+        /// <summary>Name of the child the rider draws into, as the persistent core's builder makes it.</summary>
+        public const string RiderChildName = "DeckRider";
+
+        /// <summary>
+        /// Give a player rig the deck rider the persistent core's player is built with, if it has none: a
+        /// disabled child sprite renderer named <see cref="RiderChildName"/> and this component wired to it,
+        /// the body renderer and the character presenter. For a stand-in rig (a region scene's editor-only
+        /// dev core) that would otherwise have no way to be drawn on a hull. Idempotent; a rig that already
+        /// has a wired rider is returned untouched. Null when there is no body renderer to mirror.
+        /// </summary>
+        public static DeckRiderVisual EnsureOn(GameObject player)
+        {
+            if (player == null) return null;
+            var wired = player.GetComponentInParent<DeckRiderVisual>();
+            if (wired != null && wired.HasRider) return wired;
+            var rider = player.GetComponent<DeckRiderVisual>();
+            var body = player.GetComponent<SpriteRenderer>();
+            if (body == null) return rider;
+
+            var child = new GameObject(RiderChildName);
+            child.transform.SetParent(player.transform, false);
+            var sr = child.AddComponent<SpriteRenderer>();
+            sr.sortingLayerID = body.sortingLayerID;
+            sr.sortingOrder = body.sortingOrder;   // re-mirrored every frame off the body
+            sr.enabled = false;
+            if (rider == null) rider = player.AddComponent<DeckRiderVisual>();
+            rider.Configure(sr, body, player.GetComponent<IsoCharacterSprite>());
+            return rider;
         }
 
         /// <summary>Tell whichever hull we last stood on that her deck is empty. Held as its own
@@ -1399,8 +1463,10 @@ namespace HiddenHarbours.Player
                 _boat = null;
                 _hull = null;
                 _tide = null;
+                _hullGroup = null;
                 return;
             }
+            _hullGroup = _boatRoot.GetComponent<SortingGroup>();
             _tide = _boatRoot.GetComponent<IHullTideRide>();
             _wave = _boatRoot.GetComponent<BoatWaveMotion>();
             _boat = _boatRoot.GetComponent<BoatController>();
