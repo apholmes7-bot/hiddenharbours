@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: vehicleprop.suv4door_door_rl
   SourceRigPath: docs/art/rigs/suv-kit/suvIsoRig.js
   SourceFaceBuilder: build(SuvIso.resolve({}))
-  Mesh: {fileID: 5343626167973563233}
+  Mesh: {fileID: 321960983198411381}
   FixedMesh: {fileID: 0}
   Ramps:
   - Colors:
@@ -292,7 +292,7 @@ MonoBehaviour:
   SteerAxisLocal: {x: 0, y: 0, z: 0}
   MaxTiltDegrees: 0
   LateralMountsMeters: []
---- !u!43 &5343626167973563233
+--- !u!43 &321960983198411381
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

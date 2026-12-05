@@ -3,7 +3,7 @@
   "exportSymbol": "SuvIso",
   "variant": "suv4door",
   "schema": "hidden-harbours-gameplay/suv4door/v1",
-  "derivedFromRigSha256": "5dc82059b093d504551951920ddc9e005b0dbde61c906727d260084feee293e2",
+  "derivedFromRigSha256": "acd07201ee82f8f187ebe3cdbf0a2cc030fd67fcfbab27a2e22748c3165f864e",
   "kind": "road_vehicle",
   "label": "SUV",
   "generated": "measured on Node from the rig's own G, build() and anchors(); every number traces to a literal named under provenance",
