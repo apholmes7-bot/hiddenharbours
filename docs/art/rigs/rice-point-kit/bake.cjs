@@ -98,17 +98,40 @@ function despeckle(rgba, W, Hh, on, mat, hard) { let changed = 0; const col = (i
     for (let s0 = 0; s0 < W * Hh; s0++) { if (!on(s0) || lab[s0] >= 0) continue; const c = col(s0), part = [s0]; lab[s0] = next;
       for (let k = 0; k < part.length; k++) { const i = part[k], x = i % W, y = i / W | 0; for (const [dx, dy] of N8) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= W || Y >= Hh) continue; const j = Y * W + X; if (lab[j] < 0 && on(j) && col(j) === c) { lab[j] = next; part.push(j); } } }
       next++; if (part.length >= MIN_TONE) continue;
-      const ring = new Set(); for (const i of part) { const x = i % W, y = i / W | 0; for (const [dx, dy] of N8) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= W || Y >= Hh) continue; const j = Y * W + X; if (on(j) && col(j) !== c) ring.add(j); } }
+      // touch: a drawn neighbour of the same colour outside the patch (a patch beside it recoloured to this colour earlier in the
+      // pass): the patch is not alone, so it is never cleared, only left to join that colour
+      const ring = new Set(); let touch = false; for (const i of part) { const x = i % W, y = i / W | 0; for (const [dx, dy] of N8) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= W || Y >= Hh) continue; const j = Y * W + X; if (!on(j)) continue; if (col(j) !== c) ring.add(j); else if (lab[j] !== next - 1) touch = true; } }
       const h = hard(s0), m = mat(s0), nb = [...ring], same = nb.filter(j => mat(j) === m), pool = same.length || h ? same : nb;
       if (part.length >= MIN_SHAPE && (!same.length || same.length * 2 < nb.length)) continue;
-      if (!nb.length) { if (!h) { for (const i of part) rgba[i * 4] = rgba[i * 4 + 1] = rgba[i * 4 + 2] = rgba[i * 4 + 3] = 0; n++; } continue; }
+      if (!nb.length) { if (!h && !touch) { for (const i of part) rgba[i * 4] = rgba[i * 4 + 1] = rgba[i * 4 + 2] = rgba[i * 4 + 3] = 0; n++; } continue; }
       if (!pool.length) continue; const cnt = new Map(); let best = col(pool[0]), bc = 0;
       for (const j of pool) { const k = col(j), v = (cnt.get(k) || 0) + 1; cnt.set(k, v); if (v > bc) { bc = v; best = k; } }
       for (const i of part) { rgba[i * 4] = best >> 16 & 255; rgba[i * 4 + 1] = best >> 8 & 255; rgba[i * 4 + 2] = best & 255; } n++; }
     changed += n; if (!n) break; }
   return changed; }
-/* crop to the drawn pixels, step the silhouette, cut the night overlay (nmc-shore-kit's finish), then clear the dots */
+/* pinholes and slits (look rule 1): where two faces fail to meet they leave a pixel, or a line one pixel wide, of nothing inside
+   the drawing, and the ground shows through it as a dot or a thin line. A transparent patch that the frame's edge does not reach
+   (four-connected), smaller than MIN_SHAPE or one pixel wide all along, takes the colour and part of the drawn pixels round it
+   (the commonest of its eight neighbours), before the edge step so no step outlines it. A real opening (a truss bay, a ring's
+   middle) is wider, and stays open. Returns the pixels filled. */
+const N4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+function fillGaps(d) { const { w, h } = d, al = d.a, seen = new Uint8Array(w * h), q = [], A = (x, y) => x >= 0 && y >= 0 && x < w && y < h && al[y * w + x] === 1; let filled = 0;
+  const flood = (start, mark, list) => { for (const s of start) { seen[s] = mark; list.push(s); } for (let k = 0; k < list.length; k++) { const i = list[k], x = i % w, y = i / w | 0;
+    for (const [dx, dy] of N4) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= w || Y >= h) continue; const j = Y * w + X; if (!al[j] && !seen[j]) { seen[j] = mark; list.push(j); } } } return list; };
+  const edge = []; for (let x = 0; x < w; x++) for (const y of [0, h - 1]) if (!al[y * w + x]) edge.push(y * w + x); for (let y = 0; y < h; y++) for (const x of [0, w - 1]) if (!al[y * w + x]) edge.push(y * w + x);
+  flood([...new Set(edge)], 1, q);
+  for (let s = 0; s < w * h; s++) { if (al[s] || seen[s]) continue; const comp = flood([s], 2, []);
+    const thin = comp.every(i => { const x = i % w, y = i / w | 0; return (A(x - 1, y) && A(x + 1, y)) || (A(x, y - 1) && A(x, y + 1)); }); if (comp.length >= MIN_SHAPE && !thin) continue;
+    const from = comp.map(i => { const x = i % w, y = i / w | 0, cnt = new Map(); let best = -1, bn = 0;
+      for (const [dx, dy] of N8) if (A(x + dx, y + dy)) { const j = (y + dy) * w + x + dx, c = d.day[j * 4] << 16 | d.day[j * 4 + 1] << 8 | d.day[j * 4 + 2], v = (cnt.get(c) || 0) + 1; cnt.set(c, v); if (v > bn) { bn = v; best = j; } }
+      return best; });
+    comp.forEach((i, k) => { const j = from[k]; if (j < 0) return; for (let c = 0; c < 4; c++) d.day[i * 4 + c] = d.day[j * 4 + c]; d.tg[i] = d.tg[j]; al[i] = 1; filled++; }); }
+  return filled; }
+
+/* crop to the drawn pixels, fill the pinholes and slits, step the silhouette, cut the night overlay (nmc-shore-kit's finish), then
+   clear the dots */
 function finish(d) {
+  fillGaps(d);
   const { w, h } = d, al = d.a, on = (i) => al[i] || d.lit[i]; let x0 = w, x1 = -1, y0 = h, y1 = -1; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (on(y * w + x)) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   if (x1 < 0) throw new Error('nothing drawn'); x0 = Math.max(0, x0 - 1); y0 = Math.max(0, y0 - 1); x1 = Math.min(w - 1, x1 + 1); y1 = Math.min(h - 1, y1 + 1);
   const W = x1 - x0 + 1, Hh = y1 - y0 + 1, day = new Uint8Array(W * Hh * 4), night = new Uint8Array(W * Hh * 4), A = (x, y) => x >= 0 && y >= 0 && x < w && y < h && al[y * w + x] === 1; let lit = 0, opaque = 0, stepped = 0;

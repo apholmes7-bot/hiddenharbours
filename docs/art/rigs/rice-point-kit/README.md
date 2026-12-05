@@ -150,6 +150,11 @@ vehicle rows are references.
 - Flat stepped tones from the kit's ramps, no dither, no gradient, and no dots: every patch of one colour
   is at least four pixels (`MIN_SHAPE`), and a tone patch under 24 pixels (`MIN_TONE`) lying inside one
   part is merged into that part's tone. The check fails any patch under four pixels outside a sign.
+- No pinholes or slits: where two faces fail to meet, a pixel or a one-pixel line of nothing would let
+  the ground show through. Before the edge step, any such gap inside a drawing (under four pixels, or one
+  pixel wide all along) takes the colour of the drawn pixels round it. Real openings, such as a truss
+  bay or the lifebuoy's middle, are wider and stay open. The dot pass never clears a patch that touches
+  drawn pixels. The check fails any gap left.
 - Sign letters are one art pixel per pixel (the shared 5 x 7 font on a 6 pixel pitch), drawn as flat
   runs snapped to the pixel grid, with no border on the board. A word that does not fit gets a wider
   board, never smaller or bigger pixels.
