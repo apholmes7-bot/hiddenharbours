@@ -1054,7 +1054,7 @@
   function cellOf(B0, dir) { const B = basis(dir); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
     for (const f of B0.b.faces) for (const p of f.v) { const q = projRaw(p, B); if (q[0] < x0) x0 = q[0]; if (q[0] > x1) x1 = q[0]; if (q[1] < y0) y0 = q[1]; if (q[1] > y1) y1 = q[1]; }
     const pad = 3, ox = Math.ceil(-x0) + pad, oy = Math.ceil(-y0) + pad; return { w: Math.ceil(x1 - x0) + 2 * pad + 1, h: Math.ceil(y1 - y0) + 2 * pad + 1, px: ox, py: oy, C: Object.assign({}, B, { ox, oy }) }; }
-  function frame(key, dir, o) { const B0 = built(key, o), c = cellOf(B0, dir), fr = LT().frame(B0.mdl, c.C, c.w, c.h); fr.cell = c; fr.piece = key; fr.dir = dir | 0; fr.built = B0; if (!fr.C) fr.C = c.C; return fr; }
+  function frame(key, dir, o) { const B0 = built(key, o), c = cellOf(B0, dir), fr = LT().frame(B0.mdl, c.C, c.w, c.h); fr.cell = c; fr.piece = key; fr.dir = dir | 0; fr.built = B0; fr.flatLight = !(o && o.flat === false); if (!fr.C) fr.C = c.C; return fr; }   // flat stepped tones, no dots (12-05)
   function skyOf(o) { return LT().skyOf(o || {}); }
   function relight(fr, sky, o) { o = o || {}; const lit = o.lit != null ? +o.lit : 0; return LT().relight(fr, sky || skyOf(o), { outline: !!o.outline, lights: o.lights || [], emit: () => lit }); }
   function render(key, dir, o) { o = o || {}; const fr = frame(key, dir, o); return { w: fr.W, h: fr.H, px: fr.cell.px, py: fr.cell.py, rgba: relight(fr, o.sky || skyOf(o), o), frame: fr }; }

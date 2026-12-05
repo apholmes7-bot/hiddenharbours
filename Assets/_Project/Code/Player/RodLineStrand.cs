@@ -49,15 +49,23 @@ namespace HiddenHarbours.Player
         /// <paramref name="slackEdgeSeconds"/> the seconds since the slack window opened;
         /// <paramref name="shudderSeconds"/> the seconds the shudder's phase is taken at. The order is
         /// written only when <paramref name="sorted"/> (the caller has a fisher to sort over).
+        /// <paramref name="castSettle01"/> below 1 draws a line just landed from a cast part-way from its
+        /// flying tightness to its own (0 = still as taut as in flight); 1, the default, changes nothing.
         /// </summary>
         public void Render(Vector2 tip, Vector2 far, in FishingState s, in RodLineLook look,
                            in FishFeelSettings feel, float fightLoad01, float slackEdgeSeconds,
-                           float shudderSeconds, bool sorted, int sortingOrder)
+                           float shudderSeconds, bool sorted, int sortingOrder, float castSettle01 = 1f)
         {
             if (_line == null) return;
 
             float taut = RodPresenterMath.TautFor(s.Phase, s.SlackWindowOpen, s.RodBend01,
                                                   s.Tension01, look.RestTaut, look.SinkTaut, look.FightTautFloor);
+            if (castSettle01 < 1f)
+            {
+                float flying = RodPresenterMath.TautFor(FishingPhase.Cast, false, 0f, 0f, look.RestTaut,
+                                                        look.SinkTaut, look.FightTautFloor);
+                taut = Mathf.Lerp(flying, taut, Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(castSettle01)));
+            }
             // HER WEIGHT ON THE LINE (GameConfig.FishFeel): a heavy fish keeps it tight, humming and a
             // touch brighter. Hooked fish only — a hand-gathered catch (Tending) is untouched.
             bool hooked = s.IsFightPhase && s.Phase != FishingPhase.Tending;

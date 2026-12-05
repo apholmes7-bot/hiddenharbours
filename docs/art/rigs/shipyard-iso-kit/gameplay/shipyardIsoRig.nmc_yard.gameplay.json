@@ -2,7 +2,7 @@
  "schema": "hiddenharbours.gameplay.sidecar/1",
  "rig": "shipyardIsoRig.js",
  "exportSymbol": "ShipyardIso",
- "derivedFromRigSha256": "7f857dc3fdfb44beb7ecb1dcc27a3ad98619a9f9a5caa3bd36989a3b3959a7d1",
+ "derivedFromRigSha256": "55b84166151b280a20048ae0149f6117e0afb6853d9cf8e6c10f39ae72c752fa",
  "derivedFromRigSha256Note": "SHA-256 of docs/art/rigs/shipyard-iso-kit/shipyardIsoRig.js EXACTLY as committed (LF endings — this one hashes exactly, unlike the eight legacy CRLF sidecars flagged in ../../gameplay/README.md). Hash mismatch = the yard was re-laid-out and every polygon below must be re-checked before anything trusts it.",
  "catalogueKey": "shipyard.nmc_yard",
  "site": "smallYard",

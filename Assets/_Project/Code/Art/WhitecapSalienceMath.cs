@@ -104,6 +104,15 @@ namespace HiddenHarbours.Art
         }
 
         /// <summary>
+        /// The water shader's depth-band dither window inside the run-up wash (<c>depthDitherWin</c>):
+        /// <paramref name="washMute"/> (<c>_DepthDitherWashMute</c>) takes its share of the window off where
+        /// <paramref name="inWashBand"/> is 1, so the thin backwash sheet steps by hard band edges. A mute of 0
+        /// (at or under 0.001) is the window unchanged, bit for bit. Change one, change BOTH in the same PR.
+        /// </summary>
+        public static float WashDitherWindow(float ditherWindow, float washMute, float inWashBand) =>
+            washMute > 0.001f ? ditherWindow * (1f - Mathf.Clamp01(washMute) * inWashBand) : ditherWindow;
+
+        /// <summary>
         /// The near-shore cap-salience fade (the twin of the shader's <c>capShoreFade</c>
         /// composition): the open-water caps die with the SEAM — the same
         /// <see cref="ShoreFadeMath.Fade01"/> curve over the same band the displaced vertex stage

@@ -178,6 +178,9 @@ namespace HiddenHarbours.Player
                  "labelled (the corrected rig — unlike the boat kits), so false. Per-artwork DATA, " +
                  "never assumed.")]
         [SerializeField] private bool _rowsAreCounterClockwise = false;
+        [Tooltip("The landing's look: the lift clip and the show-catch beat after it. Empty = loaded from " +
+                 "Resources/" + PlayerRodLookDef.ResourcesPath + "; absent there too = the plain land clip.")]
+        [SerializeField] private PlayerRodLookDef _rodLook;
 
         private SpriteRenderer _renderer;
         private HiddenHarbours.Core.IsoCharacterSprite _isoSkin;
@@ -204,6 +207,10 @@ namespace HiddenHarbours.Player
         private Vector3 _lastPos;         // in the parent's frame (the boat aboard, the world ashore)
         private Transform _lastParent;
         private float _speed;
+
+        // The landing in the picture: seconds since the Landed result began (-1 = none). It runs on after the
+        // result hands back to Idle while the show-catch beat plays (presentation only; nothing is saved).
+        private float _landingSeconds = -1f;
 
         // One-shot diagnostics: the old failure mode here was SILENT by design (null-safe greybox), and
         // the owner lost a session to it — a wired-but-dead sheet must say so, once, with the fix.
@@ -259,7 +266,12 @@ namespace HiddenHarbours.Player
         public void OnFishingStateChanged(FishingStateChanged e)
         {
             bool wasFight = IsFight(_phase);
+            FishingPhase was = _phase;
             _phase = e.State.Phase;
+            // The landing clock: starts with the Landed result, survives the hand-back to Idle (the beat plays
+            // on), dies with anything else (a new cast, a new bite: the rod is his again).
+            if (_phase == FishingPhase.Landed) { if (was != FishingPhase.Landed) _landingSeconds = 0f; }
+            else if (_phase != FishingPhase.Idle) _landingSeconds = -1f;
             if (IsFight(_phase) && !wasFight) _fightElapsed = 0f;   // the strike beat starts here
             // The big-one flag belongs to ONE hook: it arrives before the fight opens and dies when that
             // fight ends (landed, lost) or the rod goes idle, so the next fish starts ordinary.
@@ -305,6 +317,7 @@ namespace HiddenHarbours.Player
             _lastPos = pos;
             _poseElapsed += dt;
             if (IsFight(_phase)) _fightElapsed += dt;
+            if (_landingSeconds >= 0f) _landingSeconds += dt;
             Apply();
         }
 
@@ -335,6 +348,12 @@ namespace HiddenHarbours.Player
                 strikeSeconds += BigOneReactionMath.StrikeHoldSeconds(in feel);
             }
             FishingPose pose = PlayerFishingAnimMath.PoseFor(_phase, _fightElapsed, strikeSeconds, IsStationary);
+            // The landing plays on past the Landed result (the show-catch beat, then the stow) while he stands.
+            if (_landingSeconds >= 0f && _phase == FishingPhase.Idle)
+            {
+                if (LandingDrawnOn()) pose = FishingPose.Land;
+                else _landingSeconds = -1f;
+            }
 
             // A pose only counts if its sheet is actually wired — otherwise fall through to None so a
             // partial art drop degrades to the walk skin, never to a missing sprite. Loudly, once: the
@@ -461,6 +480,7 @@ namespace HiddenHarbours.Player
         /// <summary>Hand the renderer back to the walk skin (idempotent — safe on disable/repeats).</summary>
         private void EndPose()
         {
+            if (_phase != FishingPhase.Landed) _landingSeconds = -1f;
             _pose = FishingPose.None;
             _poseElapsed = 0f;
             _frame = 0;

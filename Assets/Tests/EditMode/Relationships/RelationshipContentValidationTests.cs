@@ -76,6 +76,10 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(-1, byKind[RelationshipEventKind.CustomDiverted].PointsPerUnit, "diverted custom cools");
             Assert.IsFalse(byKind[RelationshipEventKind.CustomDiverted].CanMakeRival);
             Assert.AreEqual(12, byKind[RelationshipEventKind.Introduced].CapPerPairPerDay);
+            // Relationships slice 2: talk warms by one a day at most, so Acquaintance (10) takes ten days.
+            Assert.AreEqual(1, byKind[RelationshipEventKind.Talked].PointsPerUnit, "talk warms");
+            Assert.AreEqual(1, byKind[RelationshipEventKind.Talked].CapPerPairPerDay, "once a day, however often");
+            Assert.IsFalse(byKind[RelationshipEventKind.Talked].CanMakeRival);
         }
 
         [Test]

@@ -159,6 +159,16 @@ namespace HiddenHarbours.App.Editor
         /// <summary>A still pool lays at its Def's surface, to half a millimetre (amendment 1 §5).</summary>
         public const double StillLevelTolerance = 0.0005;
 
+        /// <summary>
+        /// The derivation lays a still pool a whole number of R16 codes under its surface so it cannot spill; it never needs
+        /// more than this many. Half a millimetre was two codes when the map spanned 16 m; a deeper map has a coarser code.
+        /// </summary>
+        public const int StillLevelMostSteps = 2;
+
+        /// <summary>How far a still pool may lie off its surface: half a millimetre, or <see cref="StillLevelMostSteps"/> codes
+        /// and half a code more of rounding, whichever is the larger.</summary>
+        public static double StillLevelLimit(double step) => Math.Max(StillLevelTolerance, (StillLevelMostSteps + 0.5) * step);
+
         /// <summary>The Heath Brook's mouth (amendment 2 §4.2): its Def ends where its bed crosses mean tide, so the sea owns the
         /// mouth. Issue 3 places the last authored bed at mean tide: bilinear R16 ground may stand either side of it,
         /// within 1 cm. The ground must still fall under the mean within 2 m beyond it (read every 5 cm).</summary>
@@ -1255,17 +1265,18 @@ namespace HiddenHarbours.App.Editor
             var pools = x.Plan.StillPools ?? new PondDef[0];
             bool pass = pools.Length > 0;
             var parts = new List<string>();
+            double most = StillLevelLimit(x.Step);
             foreach (var p in pools)
             {
                 if (p == null) { pass = false; parts.Add("a missing pool"); continue; }
                 bool ok = StillHolds(x, k, p, out string what, out double laid);
                 double off = Math.Abs(laid - Num(p.Surface));
-                pass &= ok && off <= StillLevelTolerance;
+                pass &= ok && off <= most;
                 parts.Add(what + "; " + F(off) + " m off its surface");
                 Put(k, p.Id + ".off_surface_m", off);
             }
             k.Pass = pass;
-            k.Detail = string.Join("; ", parts) + " (at most " + F(StillLevelTolerance) + " m off)";
+            k.Detail = string.Join("; ", parts) + " (at most " + F(most) + " m off)";
             return k;
         }
 

@@ -46945,10 +46945,10 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -1.1575, y: -0.25068715}
-      - {x: 1.1575, y: -0.25068715}
-      - {x: 1.1575, y: 0.25068715}
-      - {x: -1.1575, y: 0.25068715}
+    - - {x: -0.7075, y: -0.25068715}
+      - {x: 0.7075, y: -0.25068715}
+      - {x: 0.7075, y: 0.25068715}
+      - {x: -0.7075, y: 0.25068715}
   m_UseDelaunayMesh: 1
 --- !u!114 &892253726
 MonoBehaviour:
@@ -61157,7 +61157,7 @@ MonoBehaviour:
   _material: {fileID: 2100000, guid: f8b02d3c5e60594ab17c4d9e0f21a3b5, type: 2}
   _sortingOrder: -21
   _heightTexture: {fileID: 2800000, guid: 4b7e2c9a1d6f4e3aa8c50f2b9d71e6c4, type: 3}
-  _heightMin: -4
+  _heightMin: -13
   _heightMax: 12
   _detailArray256: {fileID: 2729896900585281598, guid: 9eb63aa02acc68540b3b7a835b4d8d47, type: 3}
   _detailArray512: {fileID: 18700000, guid: 8c0da9ac9cc7ea640b61f54b9647b3ce, type: 2}
@@ -68778,10 +68778,10 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -1.1575, y: -0.25068712}
-      - {x: 1.1575, y: -0.25068712}
-      - {x: 1.1575, y: 0.25068712}
-      - {x: -1.1575, y: 0.25068712}
+    - - {x: -0.7075, y: -0.25068712}
+      - {x: 0.7075, y: -0.25068712}
+      - {x: 0.7075, y: 0.25068712}
+      - {x: -0.7075, y: 0.25068712}
   m_UseDelaunayMesh: 1
 --- !u!114 &1363380749
 MonoBehaviour:
@@ -92296,10 +92296,10 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -1.1575, y: -0.25068715}
-      - {x: 1.1575, y: -0.25068715}
-      - {x: 1.1575, y: 0.25068715}
-      - {x: -1.1575, y: 0.25068715}
+    - - {x: -0.7075, y: -0.25068715}
+      - {x: 0.7074999, y: -0.25068715}
+      - {x: 0.7074999, y: 0.25068715}
+      - {x: -0.7075, y: 0.25068715}
   m_UseDelaunayMesh: 1
 --- !u!114 &1790979340
 MonoBehaviour:
@@ -95200,7 +95200,7 @@ MonoBehaviour:
   _heightWorldCenter: {x: 0, y: 0}
   _heightWorldSize: {x: 760, y: 520}
   _heightResolution: 256
-  _heightMin: -4
+  _heightMin: -13
   _heightMax: 12
   _paintedHeightTex: {fileID: 2800000, guid: 4b7e2c9a1d6f4e3aa8c50f2b9d71e6c4, type: 3}
   _seabedTexture: {fileID: 2800000, guid: 4f2c5d2a7b42a5e4bbd474103eb31267, type: 3}
@@ -130114,7 +130114,7 @@ Transform:
   m_GameObject: {fileID: 980460790}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 175.52, y: 11.3993225, z: 0}
+  m_LocalPosition: {x: 175.52, y: 11.399427, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -130197,7 +130197,7 @@ MonoBehaviour:
   _orderPerUnit: 4
   _minOrder: 2
   _maxOrder: 2402
-  _pivotYOffset: 4.6006775
+  _pivotYOffset: 4.6005726
 --- !u!1 &1487199226
 GameObject:
   m_ObjectHideFlags: 0
@@ -130224,7 +130224,7 @@ Transform:
   m_GameObject: {fileID: 1487199226}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 174.38, y: 18.744284, z: 0}
+  m_LocalPosition: {x: 174.38, y: 18.744389, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -130271,7 +130271,7 @@ Transform:
   m_GameObject: {fileID: 1668486971}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 167.17, y: 27.118053, z: 0}
+  m_LocalPosition: {x: 167.17, y: 27.118158, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -132633,7 +132633,7 @@ Transform:
   m_GameObject: {fileID: 947043328}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 213, y: 6.0394754, z: 0}
+  m_LocalPosition: {x: 213, y: 6.0394926, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -164851,6 +164851,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 149331645}
+  - {fileID: 312436420}
   - {fileID: 1606031642}
   - {fileID: 481613419}
   - {fileID: 863561472}
@@ -165416,6 +165417,13 @@ MonoBehaviour:
     OutOfSight: 1
     LaneNodeName: 
     Why: 'indoors in the keeper''s house'
+  - Id: station.st_peters.light_keepers_house_step
+    Position: {x: 199.5, y: 56.05}
+    StandHeadingDegrees: 180
+    Interior: {fileID: 0}
+    OutOfSight: 0
+    LaneNodeName: 
+    Why: 'on the house step, answering a knock at night'
 --- !u!114 &1279079500
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -178033,6 +178041,130 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HiddenHarbours.Environment::HiddenHarbours.Environment.SealHaulout
   _haulout: {fileID: 11400000, guid: 42b9682c7dcffc748979f4aa02b27b24, type: 2}
+--- !u!1 &1670168329
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 312436420}
+  - component: {fileID: 948279850}
+  m_Layer: 0
+  m_Name: LightKeepersHouseDoor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &312436420
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1670168329}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 199.5, y: 56.7, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 527077028}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &948279850
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1670168329}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29a78f4b936c4a3798c0e41a9832a246, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.KnockDoor
+  _def: {fileID: 11400000, guid: fdcee25842fa42c9a27e1ba511f218e3, type: 2}
+  _household: {fileID: 1830772899}
+--- !u!1 &1716851934
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 688398618}
+  m_Layer: 0
+  m_Name: StPetersIslandBoats
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &688398618
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1716851934}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 109113200}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1524908723
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 109113200}
+  - component: {fileID: 1636344765}
+  m_Layer: 0
+  m_Name: Moored_owner.landry_monique
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &109113200
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1524908723}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 232, y: 4.4, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 688398618}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1636344765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1524908723}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d2f8a17c6b34e0fa91d3e7c48b25f61, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Boats::HiddenHarbours.Boats.MooredBoat
+  _owner: {fileID: 11400000, guid: 8a83616f58834b7893e557238988ad7f, type: 2}
+  _headingDegrees: 90
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -178101,3 +178233,4 @@ SceneRoots:
   - {fileID: 1464805096}
   - {fileID: 1946273810}
   - {fileID: 1449665083}
+  - {fileID: 688398618}

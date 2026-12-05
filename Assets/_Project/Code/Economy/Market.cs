@@ -11,8 +11,9 @@ namespace HiddenHarbours.Economy
     /// mackerel), so supply AND demand are isolated per category — glutting cod never moves mackerel's
     /// price. A category with no override falls back to the market's baseline demand (from
     /// <see cref="GameConfig"/> by <see cref="MarketId"/>: the cove vs Nine Mile Creek — a reason to
-    /// choose where to sell, VS-16). A fuller sim (NPC fleet landings, contracts) is M2 — see
-    /// design/economy-and-business.md §1.2–§1.4.
+    /// choose where to sell, VS-16). The NPC fleet's landings move the Nine Mile Creek market through
+    /// <see cref="FleetPriceFactor"/> (plan slice S7, recomputed per day, never saved); contracts are
+    /// later — see design/economy-and-business.md §1.2–§1.4.
     /// </summary>
     public class Market : MonoBehaviour
     {
@@ -39,6 +40,15 @@ namespace HiddenHarbours.Economy
 
         private readonly Dictionary<FishCategory, float> _supply = new();
         private bool _subscribed;
+
+        // The NPC fleet's price factor per category, recomputed once per day (plan slice S7). A cache of a
+        // pure function, never saved: dropping it only costs one recompute.
+        private readonly Dictionary<FishCategory, float> _fleetFactor = new();
+        private readonly List<NpcFleetLanding> _landingScratch = new();
+        private static readonly FishCategory[] AllCategories =
+            (FishCategory[])System.Enum.GetValues(typeof(FishCategory));
+        private int _fleetFactorDay = int.MinValue;
+        private INpcFleetLandings _fleetFactorSource;
 
         /// <summary>The market's BASELINE demand D (from GameConfig by <see cref="MarketId"/>; 1 if
         /// unconfigured). The default for any category without a per-category override.</summary>
@@ -114,7 +124,66 @@ namespace HiddenHarbours.Economy
         /// </summary>
         public int NextUnitPrice(FishCategory category, int baseValue, float elasticity)
             => SellPricing.UnitPrice(baseValue, elasticity, SupplyOf(category), DemandFor(category),
-                                     valueMultiplier01: 1f, priceLevel: SellService.SellerPriceLevel(this));
+                                     valueMultiplier01: 1f, priceLevel: SellService.SellerPriceLevel(this, category));
+
+        // ---- the NPC fleet's landings (plan slice S7) ------------------------------------------
+
+        private NpcLandingMarketSettings LandingSettings
+            => _config != null ? _config.NpcLandingMarket : GameServices.NpcLandingMarket;
+
+        /// <summary>
+        /// What the NPC fleet's recent landings do to <paramref name="category"/>'s price here today: a
+        /// multiplier on the price level, below 1 after a big landing day (never under
+        /// <c>1 - MaxPriceDip</c>). Only the Nine Mile Creek market feels the fleet; every other market, an
+        /// unconfigured clock or no publisher reads exactly 1, the old price.
+        /// </summary>
+        public float FleetPriceFactor(FishCategory category)
+        {
+            IGameClock clock = GameServices.Clock;
+            return clock != null ? FleetPriceFactorOn(category, clock.DayIndex) : 1f;
+        }
+
+        /// <summary><see cref="FleetPriceFactor"/> on an explicit day (0-based, the clock's DayIndex).
+        /// Recomputed from <see cref="GameServices.NpcFleetLandings"/> and cached for that day only.</summary>
+        public float FleetPriceFactorOn(FishCategory category, int dayIndex)
+        {
+            if (_marketId != MarketId.NineMileCreek) return 1f;
+            NpcLandingMarketSettings settings = LandingSettings;
+            if (!settings.Enabled) return 1f;
+
+            INpcFleetLandings source = GameServices.NpcFleetLandings;
+            if (dayIndex != _fleetFactorDay || !ReferenceEquals(source, _fleetFactorSource))
+            {
+                _fleetFactor.Clear();
+                _fleetFactorDay = dayIndex;
+                _fleetFactorSource = source;
+            }
+            if (_fleetFactor.TryGetValue(category, out float factor)) return factor;
+
+            factor = NpcLandingPressure.FactorOn(source, settings.NineMileCreekPort, category, dayIndex,
+                                                 DemandFor(category), in settings, _landingScratch);
+            _fleetFactor[category] = factor;
+            return factor;
+        }
+
+        /// <summary>Drop the cached fleet factors (a tuning change, a new publisher). The next read recomputes.</summary>
+        public void InvalidateFleetPrices()
+        {
+            _fleetFactor.Clear();
+            _fleetFactorDay = int.MinValue;
+            _fleetFactorSource = null;
+        }
+
+        /// <summary>The day tick: recompute today's fleet factors once, so no sale pays for the work.</summary>
+        private void RefreshFleetPrices()
+        {
+            InvalidateFleetPrices();
+            if (_marketId != MarketId.NineMileCreek || !LandingSettings.Enabled) return;
+            IGameClock clock = GameServices.Clock;
+            if (clock == null) return;
+            for (int i = 0; i < AllCategories.Length; i++)
+                FleetPriceFactorOn(AllCategories[i], clock.DayIndex);
+        }
 
         public void RegisterSale(FishCategory category, int count = 1)
             => _supply[category] = SupplyOf(category) + _supplyPerSale * count;
@@ -137,7 +206,11 @@ namespace HiddenHarbours.Economy
 
         /// <summary>Day-rollover handler — public so EditMode tests can drive the settle without the
         /// play-mode lifecycle (mirrors OwnedFleet.OnBoatPurchased).</summary>
-        public void OnDayStarted(DayStarted e) => SettleDaily();
+        public void OnDayStarted(DayStarted e)
+        {
+            SettleDaily();
+            RefreshFleetPrices();
+        }
 
         /// <summary>
         /// Clear a fraction of every category's glut once (the daily settle). Deterministic — driven by
@@ -162,12 +235,14 @@ namespace HiddenHarbours.Economy
             _config = config;
             _marketId = marketId;
             _supplyPerSale = Mathf.Max(0f, supplyPerSale);
+            InvalidateFleetPrices();
         }
 
         /// <summary>Set (or override) one category's demand D — for tests / authoring a buyer that values
         /// some catch over others. A demand ≤ 0 is clamped up to <see cref="MarketMath.MinDemand"/>.</summary>
         public void SetCategoryDemand(FishCategory category, float demand)
         {
+            InvalidateFleetPrices();   // the fleet factor weighs landings against demand
             var list = _categoryDemand != null
                 ? new List<CategoryDemand>(_categoryDemand)
                 : new List<CategoryDemand>();

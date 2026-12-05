@@ -37,6 +37,13 @@ namespace HiddenHarbours.App.Editor
         static readonly Vector2 LightTowerDoorFromTower = new Vector2(0.9f, -1.9f);
         static readonly Vector2 LightYardFromTower = new Vector2(-2.6f, -2.9f);
         static readonly Vector2 LightHouseDoorFromTower = new Vector2(-5.7f, -2.5f);
+        /// <summary>The house's front wall, west of the oil house, where a knock is answered; and the step in front
+        /// of it where the keeper stands to answer (owner 2026-12-03: the keepers answer a knock at night).</summary>
+        public const string LightHouseStepStation = "station.st_peters.light_keepers_house_step";
+        static readonly Vector2 LightHouseKnockFromTower = new Vector2(-7.0f, -2.1f);
+        static readonly Vector2 LightHouseStepFromTower = new Vector2(-7.0f, -2.75f);
+        public const string LightHouseDoorPath = KeepersFolder + "/KnockDoor_stp_ne_light_house.asset";
+        public const string LightHouseDoorName = "LightKeepersHouseDoor";
 
         // ---- the cottage above the Whelps ----
         public const string WhelpsKeySceneId = "keyscene.stp_whelps_lookout";
@@ -73,6 +80,9 @@ namespace HiddenHarbours.App.Editor
             public KeeperStop[] Stops;
             public bool HasCottage;
             public Vector2 CottageAt;
+            /// <summary>A knock door standing on its own (a house drawn by another step): where, and its Def.</summary>
+            public string HouseDoorDefPath;
+            public Vector2 HouseDoorAt;
         }
 
         /// <summary>The lamp over the cottage door: how high it hangs and how far it lights the step, metres.</summary>
@@ -139,7 +149,10 @@ namespace HiddenHarbours.App.Editor
                             HeadingDegrees = 90f, Why = "the yard between the house and the tower, looking to seaward" },
                         new KeeperStop { StationId = LightHouseStation, At = towerAt + LightHouseDoorFromTower,
                             HeadingDegrees = 180f, OutOfSight = true, Why = "indoors in the keeper's house" },
+                        new KeeperStop { StationId = LightHouseStepStation, At = towerAt + LightHouseStepFromTower,
+                            HeadingDegrees = 180f, Why = "on the house step, answering a knock at night" },
                     },
+                    HouseDoorDefPath = LightHouseDoorPath, HouseDoorAt = towerAt + LightHouseKnockFromTower,
                 },
                 new KeeperPost
                 {
@@ -310,6 +323,20 @@ namespace HiddenHarbours.App.Editor
                         "  _def: " + assets.Asset(WhelpsCottageDoorPath).Yaml, $"  _household: {{fileID: {Id(routine)}}}",
                     }), doorChild, "KnockDoor"));
                     rootChildren.Add(ct);
+                }
+
+                // ---- a door on a house another step draws, which can be knocked on: it asks this keeper ----
+                if (!string.IsNullOrEmpty(post.HouseDoorDefPath))
+                {
+                    string doorName = LightHouseDoorName;
+                    long hg = Next(doorName, "GameObject"), ht = Next(doorName, "Transform"), hk = Next(doorName, "KnockDoor");
+                    wanted.Add(Want(GameObjectYaml(hg, doorName, new[] { ht, hk }), doorName, "GameObject"));
+                    wanted.Add(Want(TransformYaml(ht, hg, post.HouseDoorAt, none, rootTr), doorName, "Transform"));
+                    wanted.Add(Want(MonoBehaviourYaml(hk, hg, assets.ScriptFor(typeof(KnockDoor)), new[]
+                    {
+                        "  _def: " + assets.Asset(post.HouseDoorDefPath).Yaml, $"  _household: {{fileID: {Id(routine)}}}",
+                    }), doorName, "KnockDoor"));
+                    rootChildren.Add(ht);
                 }
 
                 // ---- the keeper, built the way every islander is ----

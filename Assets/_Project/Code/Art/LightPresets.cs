@@ -469,8 +469,18 @@ namespace HiddenHarbours.Art
         {
             if (light == null) return;
             Apply(light, kind);
-            if (fittingWidthMetres > 0f) light.Range = BloomForFitting(fittingWidthMetres);
+            if (fittingWidthMetres > 0f) light.Range = BloomFor(kind, fittingWidthMetres);
         }
+
+        /// <summary>
+        /// <b>The bloom radius a lamp of <paramref name="kind"/> with a lit fitting this wide wears</b>:
+        /// <see cref="BloomForFitting"/> times the look's share for that kind. A floodlight's glow is its head
+        /// and no more (<see cref="GlassLook.FloodBloomShare"/>); every other kind keeps the whole radius.
+        /// Placement steps that write a light's bloom straight into a scene use this, so the one rule
+        /// reaches both them and <see cref="ApplyFitting"/>.
+        /// </summary>
+        public static float BloomFor(Kind kind, float fittingWidthMetres) =>
+            BloomForFitting(fittingWidthMetres) * GlassLook.Current.BloomShare(kind);
 
         /// <summary>
         /// Stamp a preset <see cref="Config"/> onto a <see cref="SceneLight"/> — the ONE place the preset→light
