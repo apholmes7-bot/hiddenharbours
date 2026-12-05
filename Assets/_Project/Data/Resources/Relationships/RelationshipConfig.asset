@@ -57,3 +57,7 @@ MonoBehaviour:
     PointsPerUnit: -3
     CapPerPairPerDay: 3
     CanMakeRival: 0
+  - Kind: 9
+    PointsPerUnit: 1
+    CapPerPairPerDay: 1
+    CanMakeRival: 0

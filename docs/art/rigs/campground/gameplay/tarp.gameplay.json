@@ -1,0 +1,195 @@
+{
+ "schema": "hidden-harbours/nmc-key-scene-piece@1",
+ "generatedBy": "campground/bake.cjs",
+ "kind": "tarp",
+ "scene": "keyscene.nmc_campground",
+ "units": "plan metres about the piece’s origin, e east, n north, z up, in its own unturned frame (dir 4, the show face south)",
+ "variants": [
+  {
+   "sprite": "NmcCamp_tarp_d4_00ebd14c",
+   "dir": 4,
+   "options": {
+    "fly": "canvasB"
+   },
+   "foot": [
+    -2.79,
+    2.79,
+    -2.52,
+    2.52
+   ],
+   "walk": "over",
+   "collider": null,
+   "sortN": -1.8,
+   "lights": [],
+   "anchors": {
+    "shelter": [
+     0,
+     0,
+     0
+    ]
+   },
+   "solids": [
+    [
+     -1.85,
+     -1.75,
+     -1.85,
+     -1.75
+    ],
+    [
+     1.75,
+     1.85,
+     -1.85,
+     -1.75
+    ],
+    [
+     1.75,
+     1.85,
+     1.75,
+     1.85
+    ],
+    [
+     -1.85,
+     -1.75,
+     1.75,
+     1.85
+    ],
+    [
+     -1.85,
+     -1.75,
+     -0.05,
+     0.05
+    ],
+    [
+     1.75,
+     1.85,
+     -0.05,
+     0.05
+    ]
+   ]
+  },
+  {
+   "sprite": "NmcCamp_tarp_d4_6d302aa6",
+   "dir": 4,
+   "options": {
+    "fly": "canvasG"
+   },
+   "foot": [
+    -2.79,
+    2.79,
+    -2.52,
+    2.52
+   ],
+   "walk": "over",
+   "collider": null,
+   "sortN": -1.8,
+   "lights": [],
+   "anchors": {
+    "shelter": [
+     0,
+     0,
+     0
+    ]
+   },
+   "solids": [
+    [
+     -1.85,
+     -1.75,
+     -1.85,
+     -1.75
+    ],
+    [
+     1.75,
+     1.85,
+     -1.85,
+     -1.75
+    ],
+    [
+     1.75,
+     1.85,
+     1.75,
+     1.85
+    ],
+    [
+     -1.85,
+     -1.75,
+     1.75,
+     1.85
+    ],
+    [
+     -1.85,
+     -1.75,
+     -0.05,
+     0.05
+    ],
+    [
+     1.75,
+     1.85,
+     -0.05,
+     0.05
+    ]
+   ]
+  },
+  {
+   "sprite": "NmcCamp_tarp_d4_965be23b",
+   "dir": 4,
+   "options": {
+    "fly": "flyGr"
+   },
+   "foot": [
+    -2.79,
+    2.79,
+    -2.52,
+    2.52
+   ],
+   "walk": "over",
+   "collider": null,
+   "sortN": -1.8,
+   "lights": [],
+   "anchors": {
+    "shelter": [
+     0,
+     0,
+     0
+    ]
+   },
+   "solids": [
+    [
+     -1.85,
+     -1.75,
+     -1.85,
+     -1.75
+    ],
+    [
+     1.75,
+     1.85,
+     -1.85,
+     -1.75
+    ],
+    [
+     1.75,
+     1.85,
+     1.75,
+     1.85
+    ],
+    [
+     -1.85,
+     -1.75,
+     1.75,
+     1.85
+    ],
+    [
+     -1.85,
+     -1.75,
+     -0.05,
+     0.05
+    ],
+    [
+     1.75,
+     1.85,
+     -0.05,
+     0.05
+    ]
+   ]
+  }
+ ]
+}

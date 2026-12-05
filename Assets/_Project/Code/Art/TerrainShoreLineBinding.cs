@@ -19,6 +19,9 @@ namespace HiddenHarbours.Art
         RenderTexture _wallFallback;
         /// <summary>The turf lip's runs on the banks that own no wall (<see cref="ShoreBrowLipMath.Runs"/>), or null.</summary>
         internal System.Collections.Generic.List<ShoreBrowLipMath.Column[]> BrowLipRuns { get; private set; }
+        /// <summary>The edge lip's runs on the banks that own no wall and face across the screen or away from it, by
+        /// facing (<see cref="ShoreBrowLipMath.Facing"/>), or null where the region hangs none.</summary>
+        internal System.Collections.Generic.Dictionary<ShoreBrowLipMath.Facing, System.Collections.Generic.List<ShoreBrowLipMath.Column[]>> BrowEdgeLipRuns { get; private set; }
         static readonly int Loaded = Shader.PropertyToID("_ShoreLoaded");
         static readonly int Fields = Shader.PropertyToID("_ShoreFields");
         static readonly int Grid = Shader.PropertyToID("_ShoreGrid");
@@ -70,6 +73,13 @@ namespace HiddenHarbours.Art
             System.Collections.Generic.List<ShoreBrowLipMath.Column[]> lipRuns = mix != null && mix.IsActive
                 ? ShoreBrowLipMath.Runs(data.Lines[0], p => grid.CoverAt(p).Turf, ShoreBrowLip.From(mix), CliffJag.From(mix))
                 : null;
+            var edgeRuns = mix != null && mix.IsActive && mix.ShoreBrowEdgeTurfLip != null
+                ? new System.Collections.Generic.Dictionary<ShoreBrowLipMath.Facing, System.Collections.Generic.List<ShoreBrowLipMath.Column[]>>()
+                : null;
+            if (edgeRuns != null)
+                foreach (ShoreBrowLipMath.Facing f in new[] { ShoreBrowLipMath.Facing.Up, ShoreBrowLipMath.Facing.Right, ShoreBrowLipMath.Facing.Left })
+                    if (f == ShoreBrowLipMath.Facing.Up || mix.ShoreBrowEdgeAcross)
+                        edgeRuns[f] = ShoreBrowLipMath.Runs(data.Lines[0], p => grid.CoverAt(p).Turf, ShoreBrowLip.From(mix), CliffJag.From(mix), f);
             if (data.Segments.Length > SystemInfo.maxTextureSize) throw new InvalidOperationException("Shore segment table exceeds texture limit.");
             var segments = new Texture2D(data.Segments.Length, 2, TextureFormat.RGBAFloat, false, true)
                 { name = "TransientShoreSegments", hideFlags = HideFlags.HideAndDontSave, filterMode = FilterMode.Point };
@@ -91,6 +101,7 @@ namespace HiddenHarbours.Art
                 indices.SetPixelData(data.IndexTexels,0);indices.Apply(false,true);
                 var binding = new TerrainShoreLineBinding(def, fields, strips, segments, worldMin, size, data.KindStarts, indices);
                 binding.BrowLipRuns = lipRuns;
+                binding.BrowEdgeLipRuns = edgeRuns;
                 binding._mix = mix;
                 binding._walls = new Texture2D(footprint.Width, footprint.Height, TextureFormat.R8, false, true)
                     { name = "TransientShoreWallFootprint", hideFlags = HideFlags.HideAndDontSave,

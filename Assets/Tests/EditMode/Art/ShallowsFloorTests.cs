@@ -70,8 +70,10 @@ namespace HiddenHarbours.Tests.Art.EditMode
 
         /// <summary>The binding needs no scene change: in each played region the sea feeds its shader the
         /// ground's own height texture over the ground's own rectangle and range, so
-        /// <c>TerrainSplatSurface.FindSharing</c> finds that ground. Bars: the scenes at b8710c59.</summary>
-        [TestCase("StPeters", "{x: 760, y: 520}", "-4", "12")]
+        /// <c>TerrainSplatSurface.FindSharing</c> finds that ground. Bars: the scenes at b8710c59, St Peters'
+        /// low bound since deepened from -4 to -13 (deeper seabed, owner 2026-12-04; the plan's HeightRange and
+        /// StPetersSeabed.asset's _minElevation moved with it).</summary>
+        [TestCase("StPeters", "{x: 760, y: 520}", "-13", "12")]
         [TestCase("NineMileCreek", "{x: 760, y: 560}", "-6", "6")]
         public void EachPlayedRegion_SeaAndGround_ShareOneHeightFrame(string region, string size, string low,
                                                                       string high)

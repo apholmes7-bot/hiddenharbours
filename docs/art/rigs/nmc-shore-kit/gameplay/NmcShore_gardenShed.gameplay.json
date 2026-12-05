@@ -1,0 +1,128 @@
+{
+ "schema": "hidden-harbours/nmc-shore-piece@1",
+ "generatedBy": "nmc-shore-kit/bake.cjs, NmcShorePieces 0.1 (the shore kit, 12-04)",
+ "key": "NmcShore_gardenShed",
+ "piece": "gardenShed",
+ "kit": "NmcShoreLane.gardenShed",
+ "name": "the garden shed (2.4 x 1.8 m)",
+ "defType": "BuildingDef",
+ "scenes": [
+  "keyscene.nmc_shore_lane"
+ ],
+ "ids": [
+  "prop.nmc_shore_lane_8_shed"
+ ],
+ "units": "metres, the piece’s own frame: +e east (right), +n north (away from the camera), +z up from its ground point (the pivot); the show face is south",
+ "sprite": {
+  "file": "NmcShore_gardenShed.png",
+  "w": 96,
+  "h": 103,
+  "pivotPx": [
+   48,
+   76
+  ],
+  "pivotUnity": [
+   0.5,
+   0.262136
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "night": "NmcShore_gardenShed_night.png"
+ },
+ "bounds": {
+  "e": [
+   -1.465,
+   1.465
+  ],
+  "n": [
+   -1.27,
+   1.185
+  ],
+  "z": [
+   -0.18,
+   3
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -1.2,
+     -0.9
+    ],
+    [
+     1.2,
+     -0.9
+    ],
+    [
+     1.2,
+     0.9
+    ],
+    [
+     -1.2,
+     0.9
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -0.9,
+  "pivotYOffsetUnits": -0.579,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "stations": [
+  {
+   "id": "shed",
+   "verb": "open",
+   "at": [
+    -0.45,
+    -0.9,
+    0.12
+   ],
+   "stand": [
+    -0.45,
+    -1.8
+   ],
+   "px": [
+    33.6,
+    91.571
+   ]
+  }
+ ],
+ "options": {},
+ "light": {
+  "emitters": [
+   "win",
+   "glow"
+  ],
+  "when": "dusk to dawn (the game’s lamp rule)",
+  "lights": [
+   {
+    "at": [
+     0.375,
+     -1.2,
+     1.94
+    ],
+    "px": [
+     60,
+     53.127
+    ],
+    "colour": "#ffc774",
+    "intensity": 0.5,
+    "reachM": 4.2,
+    "when": "night",
+    "castsShadows": true
+   }
+  ]
+ },
+ "faces": "S (dir 4): its door to the garden"
+}

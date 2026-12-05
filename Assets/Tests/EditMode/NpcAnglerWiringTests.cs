@@ -34,6 +34,7 @@ namespace HiddenHarbours.Tests.EditMode
         private const string ScenesFolder = "Assets/_Project/Scenes";
         private const string StPetersScenePath = "Assets/_Project/Scenes/StPeters.unity";
         private const string WharfRodPath = "Assets/_Project/Data/NPCs/Activities/WharfRodActivity.asset";
+        private const string AnglerSplashPath = "Assets/_Project/Art/Fishing/AnglerSplash.png";
         private const string WharfSpotId = "spot.st_peters.wharf_head";
 
         private static readonly Regex ActivityId = new Regex(@"^npc_activity\.[a-z0-9]+(_[a-z0-9]+)*$");
@@ -233,16 +234,22 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(p.Float("_splashFps"), look.SplashFps, "SplashFps");
             Assert.AreEqual(PlayersFishSpeedSmoothing(), look.FishSpeedSmoothing01, "FishSpeedSmoothing01");
 
-            List<string> want = p.SpriteList("_splashFrames");
+            // The one deliberate difference: the wharf angler's splash is its own sheet, drawn for the water as it is
+            // now (AnglerSplash.png), laid out cell for cell like the player's, so the flipbook, its rate and the
+            // churn's first ring frame all hold.
+            List<string> players = p.SpriteList("_splashFrames");
             Assert.IsNotNull(look.SplashFrames, "no splash frames");
-            var got = new List<string>();
-            foreach (Sprite s in look.SplashFrames)
+            Assert.AreEqual(players.Count, look.SplashFrames.Length, "the splash flipbook has the player's frame count");
+            string sheet = AssetDatabase.AssetPathToGUID(AnglerSplashPath);
+            Assert.IsFalse(string.IsNullOrEmpty(sheet), AnglerSplashPath);
+            for (int i = 0; i < look.SplashFrames.Length; i++)
             {
+                Sprite s = look.SplashFrames[i];
                 Assert.IsNotNull(s, "a splash frame is missing");
-                Assert.IsTrue(AssetDatabase.TryGetGUIDAndLocalFileIdentifier(s, out string guid, out long id));
-                got.Add($"{id}:{guid}");
+                Assert.IsTrue(AssetDatabase.TryGetGUIDAndLocalFileIdentifier(s, out string guid, out long _));
+                Assert.AreEqual(sheet, guid, $"splash frame {i} is not from {AnglerSplashPath}");
+                Assert.AreEqual($"AnglerSplash_{i}", s.name, "the splash frames run in sheet order");
             }
-            CollectionAssert.AreEqual(want, got, "the splash flipbook is not the player's");
         }
 
         // ================================================================ the content
