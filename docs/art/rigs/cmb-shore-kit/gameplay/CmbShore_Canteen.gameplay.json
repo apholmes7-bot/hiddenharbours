@@ -1,0 +1,276 @@
+{
+ "schema": "hidden-harbours/cmb-shore-piece@1",
+ "generatedBy": "cmb-shore-kit/bake.cjs, CmbShorePieces 1.0 (2026-12-05: Group D)",
+ "key": "CmbShore_Canteen",
+ "piece": "canteen",
+ "kind": "cmbCanteen",
+ "name": "The beach canteen",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.cmb_north_beach"
+ ],
+ "ids": [
+  "structure.cmb_beach_canteen"
+ ],
+ "reuses": null,
+ "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
+ "sprite": {
+  "file": "CmbShore_Canteen.png",
+  "w": 214,
+  "h": 195,
+  "pivotPx": [
+   107,
+   133
+  ],
+  "pivotUnity": [
+   0.5,
+   0.317949
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": "CmbShore_Canteen_glow.png",
+  "rowFacings": [
+   6
+  ],
+  "drawnAt": "facing the camera, not the rows’ facing: this camera never shows an east wall, and the front (the hatch, the board, the doors) would stand edge on; square on the record’s footprint"
+ },
+ "size": {
+  "w": 6,
+  "d": 4,
+  "h": 4.95,
+  "floor": 0.15
+ },
+ "bounds": {
+  "e": [
+   -3.3,
+   3.3
+  ],
+  "n": [
+   -3,
+   2.3
+  ],
+  "z": [
+   0,
+   4.43
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footprint": [
+  -3.05,
+  3.05,
+  -2.05,
+  2.05
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the beach canteen",
+   "pts": [
+    [
+     -3.05,
+     -2.05
+    ],
+    [
+     3.05,
+     -2.05
+    ],
+    [
+     3.05,
+     2.05
+    ],
+    [
+     -3.05,
+     2.05
+    ]
+   ]
+  }
+ ],
+ "decks": [
+  {
+   "id": "pad",
+   "floor": 0.03,
+   "pts": [
+    [
+     -2.6,
+     -3
+    ],
+    [
+     2.6,
+     -3
+    ],
+    [
+     2.6,
+     -2.05
+    ],
+    [
+     -2.6,
+     -2.05
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -2.05,
+  "pivotYOffsetUnits": -1.318,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge, in the piece’s own frame before its facing. A row with its own SortY in the record overrides this."
+ },
+ "stations": [
+  {
+   "id": "hatch",
+   "verb": "buy",
+   "at": [
+    0,
+    -2,
+    1.1
+   ],
+   "stand": [
+    0,
+    -2.75
+   ],
+   "px": [
+    107,
+    147.174
+   ]
+  },
+  {
+   "id": "staffDoor",
+   "verb": "enter",
+   "at": [
+    -1.05,
+    2,
+    0.15
+   ],
+   "stand": [
+    -1.05,
+    2.9
+   ],
+   "px": [
+    73.4,
+    88.185
+   ]
+  }
+ ],
+ "options": {},
+ "boards": [
+  {
+   "id": "canteen",
+   "rows": [
+    "prop.cmb_canteen_sign"
+   ],
+   "face": "S",
+   "seen": true,
+   "words": "CANTEEN",
+   "waitingFor": null,
+   "lettering": "painted on the board in this sprite, one art pixel a pixel",
+   "cornersM": [
+    [
+     -0.95,
+     -2.05,
+     2.21
+    ],
+    [
+     0.95,
+     -2.05,
+     2.21
+    ],
+    [
+     0.95,
+     -2.05,
+     2.63
+    ],
+    [
+     -0.95,
+     -2.05,
+     2.63
+    ]
+   ],
+   "cornersPx": [
+    [
+     76.6,
+     120.992
+    ],
+    [
+     137.4,
+     120.992
+    ],
+    [
+     137.4,
+     110.697
+    ],
+    [
+     76.6,
+     110.697
+    ]
+   ]
+  }
+ ],
+ "light": {
+  "emitters": [
+   "win",
+   "glow"
+  ],
+  "when": "dusk to dawn (the game’s lamp rule)",
+  "lights": [
+   {
+    "at": [
+     -0.532,
+     -2.34,
+     2.99
+    ],
+    "px": [
+     89.976,
+     107.837
+    ],
+    "colour": "#ffd9a0",
+    "intensity": 0.55,
+    "reachM": 3.2,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     0.532,
+     -2.34,
+     2.99
+    ],
+    "px": [
+     124.024,
+     107.837
+    ],
+    "colour": "#ffd9a0",
+    "intensity": 0.55,
+    "reachM": 3.2,
+    "when": "night",
+    "castsShadows": true
+   }
+  ]
+ },
+ "building": {
+  "door": {
+   "at": [
+    -1.05,
+    2,
+    0.15
+   ],
+   "facing": "N",
+   "px": [
+    73.4,
+    88.185
+   ]
+  },
+  "glowingWindows": 2,
+  "storeys": 1,
+  "kitchen": "a fryer and a grill behind the hatch",
+  "bathroom": "none: the change huts’ toilet",
+  "holds": null,
+  "windows": "the hatch’s sliding window, two panes; a window in the west end (edge on to the camera)",
+  "interiorNote": "Exteriors only in this lane: the interior is not drawn."
+ }
+}

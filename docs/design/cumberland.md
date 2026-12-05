@@ -252,3 +252,14 @@ The clubhouse's and the course's key scenes now have their pictures, baked by [`
 
 The rough and the fairway stay ground paint. The clubhouse has its night picture, glass only. The club's name board and
 gate sign stay blank. The records stay unplaced, and no scene, save code or test gate changed.
+
+## Art Group D: the beach and the point (2026-12-05)
+
+The north beach's key scene and the marina point's rock now have their pictures, baked by [`docs/art/rigs/cmb-shore-kit/`](../art/rigs/cmb-shore-kit/README.md):
+- the canteen with its CANTEEN board, and two change huts, all facing the camera;
+- the stairs down the bank, laid on the bank's own profile;
+- the lifeguard chair, umbrellas and towels, the snow fence, and the swimming line;
+- the point's red sandstone ledges, and three runs of its rough bank face.
+
+The north beach's grassed bank stays ground paint. The canteen and the huts have night pictures, glass only. The records
+stay unplaced, and no scene, save code or test gate changed.

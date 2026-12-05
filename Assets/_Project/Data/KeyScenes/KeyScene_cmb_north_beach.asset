@@ -21,7 +21,7 @@ MonoBehaviour:
   - Id: structure.cmb_beach_canteen
     Kind: building
     Owner: CMB3
-    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: canteen
     State: 
     At: {x: 31, y: -240}
@@ -59,7 +59,7 @@ MonoBehaviour:
   - Id: prop.cmb_canteen_sign
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: signBoard
     State: 
     At: {x: 34.1, y: -240}
@@ -95,7 +95,7 @@ MonoBehaviour:
   - Id: structure.cmb_change_hut_1
     Kind: building
     Owner: CMB3
-    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: changeHut
     State: 
     At: {x: 32, y: -251}
@@ -129,7 +129,7 @@ MonoBehaviour:
   - Id: structure.cmb_change_hut_2
     Kind: building
     Owner: CMB3
-    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: changeHut
     State: 
     At: {x: 32, y: -256}
@@ -163,7 +163,7 @@ MonoBehaviour:
   - Id: structure.cmb_beach_stairs
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: beachStairs
     State: 
     At: {x: 45.5, y: -246}
@@ -201,7 +201,7 @@ MonoBehaviour:
   - Id: prop.cmb_lifeguard_chair
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: lifeguardChair
     State: 
     At: {x: 51, y: -238}
@@ -237,7 +237,7 @@ MonoBehaviour:
   - Id: prop.cmb_beach_umbrella_1
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: beachUmbrella
     State: 
     At: {x: 51.5, y: -252}
@@ -272,7 +272,7 @@ MonoBehaviour:
   - Id: prop.cmb_beach_towel_1
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: beachTowel
     State: 
     At: {x: 52.1, y: -253.4}
@@ -307,7 +307,7 @@ MonoBehaviour:
   - Id: prop.cmb_beach_umbrella_2
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: beachUmbrella
     State: 
     At: {x: 52, y: -258}
@@ -342,7 +342,7 @@ MonoBehaviour:
   - Id: prop.cmb_beach_towel_2
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: beachTowel
     State: 
     At: {x: 52.6, y: -259.4}
@@ -377,7 +377,7 @@ MonoBehaviour:
   - Id: prop.cmb_beach_umbrella_3
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: beachUmbrella
     State: 
     At: {x: 51, y: -262}
@@ -412,7 +412,7 @@ MonoBehaviour:
   - Id: prop.cmb_beach_towel_3
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: beachTowel
     State: 
     At: {x: 51.6, y: -263.4}
@@ -447,7 +447,7 @@ MonoBehaviour:
   - Id: prop.cmb_beach_umbrella_4
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: beachUmbrella
     State: 
     At: {x: 51.5, y: -231}
@@ -482,7 +482,7 @@ MonoBehaviour:
   - Id: prop.cmb_beach_towel_4
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: beachTowel
     State: 
     At: {x: 52.1, y: -232.4}
@@ -517,7 +517,7 @@ MonoBehaviour:
   - Id: prop.cmb_dune_fence_1
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: duneFence
     State: 
     At: {x: 43.45, y: -266.68}
@@ -551,7 +551,7 @@ MonoBehaviour:
   - Id: prop.cmb_dune_fence_2
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: duneFence
     State: 
     At: {x: 42.34, y: -260.05}
@@ -585,7 +585,7 @@ MonoBehaviour:
   - Id: prop.cmb_dune_fence_3
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: duneFence
     State: 
     At: {x: 41.71, y: -253.36}
@@ -619,7 +619,7 @@ MonoBehaviour:
   - Id: prop.cmb_dune_fence_4
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: duneFence
     State: 
     At: {x: 42.57, y: -238.98}
@@ -653,7 +653,7 @@ MonoBehaviour:
   - Id: prop.cmb_dune_fence_5
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: duneFence
     State: 
     At: {x: 43.7, y: -232.93}
@@ -687,7 +687,7 @@ MonoBehaviour:
   - Id: prop.cmb_dune_fence_6
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: duneFence
     State: 
     At: {x: 44.83, y: -226.89}
@@ -721,7 +721,7 @@ MonoBehaviour:
   - Id: prop.cmb_dune_fence_7
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: duneFence
     State: 
     At: {x: 46.27, y: -220.91}
@@ -755,7 +755,7 @@ MonoBehaviour:
   - Id: prop.cmb_dune_fence_8
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: duneFence
     State: 
     At: {x: 47.76, y: -214.95}
@@ -789,7 +789,7 @@ MonoBehaviour:
   - Id: prop.cmb_dune_fence_9
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: duneFence
     State: 
     At: {x: 49.25, y: -208.98}
@@ -823,7 +823,7 @@ MonoBehaviour:
   - Id: prop.cmb_swim_buoy_1
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: swimBuoy
     State: 
     At: {x: 72, y: -266}
@@ -859,7 +859,7 @@ MonoBehaviour:
   - Id: prop.cmb_swim_buoy_2
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: swimBuoy
     State: 
     At: {x: 72, y: -258}
@@ -895,7 +895,7 @@ MonoBehaviour:
   - Id: prop.cmb_swim_buoy_3
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: swimBuoy
     State: 
     At: {x: 72, y: -250}
@@ -931,7 +931,7 @@ MonoBehaviour:
   - Id: prop.cmb_swim_buoy_4
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: swimBuoy
     State: 
     At: {x: 72, y: -242}
@@ -967,7 +967,7 @@ MonoBehaviour:
   - Id: prop.cmb_swim_buoy_5
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: swimBuoy
     State: 
     At: {x: 72, y: -234}
@@ -1003,7 +1003,7 @@ MonoBehaviour:
   - Id: prop.cmb_swim_buoy_6
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)'
+    Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: swimBuoy
     State: 
     At: {x: 72, y: -226}

@@ -127,10 +127,9 @@ class Scene:
 # kits: the kit that draws each piece. A planned kit is named by the folder its group's change will add.
 KIT = {
     'A': 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)', 'B': 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)',
-    'C': 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)', 'D': 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D, planned)',
+    'C': 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)', 'D': 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)',
     'E': 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)',
     'marinaRig': 'MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)',
-    'shoreRock': 'shore rock kit (docs/art/rigs/rock-px-kit), sandstone',
     'roads': 'road path kit v4 (docs/art/rigs/road-path-kit-v4), ground paint',
 }
 
@@ -271,8 +270,8 @@ m.row('structure.cmb_launch_ramp', 'setPiece', 'launchRamp', KIT['A'], (166, -13
       owner='CMB2', walk='on', layer='floor', name='the launch ramp: grooved concrete, 5 m wide, 1 in 7.9', size=[5, 44],
       source='slip.cmb_launch_ramp (plan.json grading)', extra={'from': [166, -114, 3.2], 'to': [166, -158, -2.4], 'pieces': 'head, run (tiles north to south), toe'})
 for k, (x, y, ux, uy) in enumerate(along([[288, -131], [300, -137], [318, -141], [336, -141], [350, -138]], 13)[0]):
-    m.row('rock.cmb_point_ledge_%d' % (k + 1), 'rock', 'ledge', KIT['shoreRock'], (x, y), 'D', 'reuse', dir_=4,
-          name='a sandstone ledge at the marina point’s foot', reuse='rock-px-kit sandstone ledges (look-rule check owed)',
+    m.row('rock.cmb_point_ledge_%d' % (k + 1), 'rock', 'ledge', KIT['D'], (x, y), 'D', 'missing', dir_=4,
+          name='a sandstone ledge at the marina point’s foot',
           source='coast.cmb_marina_point (plan.json coast.sections)')
 for k, (x, y) in enumerate([(300, -131), (322, -134), (344, -131)]):
     m.row('structure.cmb_point_bank_%d' % (k + 1), 'setPiece', 'bankFace', KIT['D'], (x, y), 'D', 'missing', dir_=4, owner='CMB1',
