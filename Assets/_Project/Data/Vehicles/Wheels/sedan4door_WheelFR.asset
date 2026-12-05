@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!43 &-2812044272000842553
+--- !u!43 &-9001993268227036949
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -193,7 +193,7 @@ MonoBehaviour:
   Id: vehicleprop.sedan4door_wheel_fr
   SourceRigPath: docs/art/rigs/sedan-kit/sedanIsoRig.js
   SourceFaceBuilder: build(SedanIso.resolve({}))
-  Mesh: {fileID: -2812044272000842553}
+  Mesh: {fileID: -9001993268227036949}
   FixedMesh: {fileID: 0}
   Ramps:
   - Colors:

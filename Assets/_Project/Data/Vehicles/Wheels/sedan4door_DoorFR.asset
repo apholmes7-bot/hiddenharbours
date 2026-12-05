@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: vehicleprop.sedan4door_door_fr
   SourceRigPath: docs/art/rigs/sedan-kit/sedanIsoRig.js
   SourceFaceBuilder: build(SedanIso.resolve({}))
-  Mesh: {fileID: 2876825970939802842}
+  Mesh: {fileID: 3490109305438994162}
   FixedMesh: {fileID: 0}
   Ramps:
   - Colors:
@@ -292,7 +292,7 @@ MonoBehaviour:
   SteerAxisLocal: {x: 0, y: 0, z: 0}
   MaxTiltDegrees: 0
   LateralMountsMeters: []
---- !u!43 &2876825970939802842
+--- !u!43 &3490109305438994162
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

@@ -225,11 +225,13 @@
     // bumpers: moulded dark plastic with a rubber rub strip (period, not chrome)
     boxAt(out, -0.86,0.86, G.bumpF[0], G.bumpF[1], 0.24, 0.46, 'plastic', 0.05);
     boxAt(out, -0.86,0.86, G.bumpR[0], G.bumpR[1], 0.24, 0.46, 'plastic', 0.05);
-    wallY(out, G.bumpF[1]+0.006, -0.84, 0.84, 0.32, 0.37, 'rubber', -0.2, +1);
-    wallY(out, G.bumpR[0]-0.006, -0.84, 0.84, 0.32, 0.37, 'rubber', -0.2, -1);
+    // the rub strip runs down to the bumper's bottom edge: a thin plastic band under it stepped
+    // against the rubber into a near-checker at 4x, so the lower edge is one flat tone
+    wallY(out, G.bumpF[1]+0.006, -0.84, 0.84, 0.24, 0.37, 'rubber', -0.2, +1);
+    wallY(out, G.bumpR[0]-0.006, -0.84, 0.84, 0.24, 0.37, 'rubber', -0.2, -1);
     for(const sx of [-1,1]){
-      wallX(out, sx*0.866, G.bumpF[0], G.bumpF[1]-0.02, 0.32, 0.37, 'rubber', -0.2, sx);
-      wallX(out, sx*0.866, G.bumpR[0]+0.02, G.bumpR[1], 0.32, 0.37, 'rubber', -0.2, sx);
+      wallX(out, sx*0.866, G.bumpF[0], G.bumpF[1]-0.02, 0.24, 0.37, 'rubber', -0.2, sx);
+      wallX(out, sx*0.866, G.bumpR[0]+0.02, G.bumpR[1], 0.24, 0.37, 'rubber', -0.2, sx);
     }
     tube(out,[-0.50,-2.06,0.20],[-0.50,-2.30,0.20],0.03,8,'iron',0.1);     // exhaust tip, street side
   }
