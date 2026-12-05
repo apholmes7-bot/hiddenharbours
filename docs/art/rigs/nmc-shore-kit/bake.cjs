@@ -26,6 +26,8 @@ const EDGE_MIN_PX = 5;                                                   // ...a
 const SHAPE_MIN_PX = 6;                                                  // flat tones: a patch of one tone smaller than this inside a form is speckle, and takes the tone beside it
 const LINE_MIN_PX = 12;                                                  // ...and so is a one-pixel-thin run shorter than this (the crumbs a shadow edge leaves); a muntin or a rail is longer
 const SHARED_SPRITE = { fireRing: 'Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_fireRing_d0_a36bc7bf.png' }; // ruled 12-05: these rows use the shared picture; this bake's copy stays only until the placing step is run again
+const NIGHT_DIM_EVERY = 3, NIGHT_SPLIT_MIN_PX = 4, NIGHT_UPPER_SHARE = 0.4;      // see the night glass in finish()
+const SUN_MAP_RES = 96;                                                  // sun shadow map texels a metre (the pass's own default leaves a ragged band where an upper eave shades a low roof)
 const WARM_GLASS = [[214, 146, 66], [244, 184, 92], [255, 214, 128]];    // the night picture: window glass in three flat warm steps, dim to bright, and nothing else
 const r3 = (v) => +(+v).toFixed(3), family = (kit) => /^[A-Za-z0-9]+/.exec(kit)[0];
 const EXTERNAL = { DoryIso: 'docs/art/rigs/doryIsoRig.js', VehicleIso: 'the road fleet (vehicleIsoRig)', VanIso: 'the road fleet (vanIsoRig)' };
@@ -59,7 +61,8 @@ function draw(ctx, sp) {
     return { w, h, px, py, a, day, night, lit, EM: L.frame.mdl.EM, lamps: [], model: null, st: [], dims: null, door: null, setPiece: SP.gameplay(sp.piece, o) }; }
   if (!NS.B[sp.piece]) throw new Error('no builder for ' + sp.piece + ' (' + sp.kit + ')');
   if (o.g && !o.g.z && !HOUSES.includes(sp.piece)) o.g.z = new Array(o.g.w * o.g.h).fill(0);     // a prop stands on level ground; a house keeps the creek recipe's fall
-  const fr = NS.frame(sp.piece, DIR, o), day = NS.relight(fr, sky, { lit: 0 }), night = NS.relight(fr, CPL.NIGHT_SKY, { need: 1 }), m = fr.mdl;
+  const fr = NS.frame(sp.piece, DIR, o); if (fr.mdl.sunRes !== SUN_MAP_RES) { fr.mdl.sunRes = SUN_MAP_RES; fr.mdl.sun.clear(); }
+  const day = NS.relight(fr, sky, { lit: 0 }), night = NS.relight(fr, CPL.NIGHT_SKY, { need: 1 }), m = fr.mdl;
   const N = fr.W * fr.H, lit = new Uint8Array(N); for (let i = 0; i < N; i++) if (fr.gb.a[i] && /^win/.test(m.EM[fr.gb.em[i]] || '')) lit[i] = 1;
   return { w: fr.W, h: fr.H, px: fr.C.ox, py: fr.C.oy, a: fr.gb.a, day, night, lit, EM: m.EM, lamps: m.lamps || [], model: m, st: m.st || [], dims: m.dims || null, door: m.door || null };
 }
@@ -83,14 +86,19 @@ function finish(d) {
   const W = x1 - x0 + 1, Hh = y1 - y0 + 1, N = W * Hh, col = new Int32Array(N).fill(-1), litM = new Uint8Array(N), lum = new Float32Array(N); let lit = 0, opaque = 0, stepped = 0, lo = 1e9, hi = -1;
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const i = y * w + x, a = i * 4, b = (y - y0) * W + (x - x0); if (!al[i]) continue; opaque++; col[b] = (d.day[a] << 16) | (d.day[a + 1] << 8) | d.day[a + 2];
     if (d.lit[i]) { litM[b] = 1; lit++; const L = 0.299 * d.night[a] + 0.587 * d.night[a + 1] + 0.114 * d.night[a + 2]; lum[b] = L; if (L < lo) lo = L; if (L > hi) hi = L; } }
-  const flattened = flatten(col, W, Hh, SHAPE_MIN_PX, LINE_MIN_PX);
+    const flattened = flatten(col, W, Hh, SHAPE_MIN_PX, LINE_MIN_PX);
   // the edge step: only where the form is thick enough to carry it (EDGE_MIN_PX in from the open side), so a rail, a picket or a post keeps its tone
   const A = (x, y) => x >= 0 && y >= 0 && x < W && y < Hh && col[y * W + x] >= 0, day = new Uint8Array(N * 4), night = new Uint8Array(N * 4);
   const open = (x, y, dx, dy) => { if (A(x + dx, y + dy)) return false; for (let k = 1; k < EDGE_MIN_PX; k++) if (!A(x - k * dx, y - k * dy)) return false; return true; };
   for (let y = 0; y < Hh; y++) for (let x = 0; x < W; x++) { const b = y * W + x, c = col[b]; if (c < 0) continue; const k = open(x, y, 1, 0) || open(x, y, -1, 0) || open(x, y, 0, 1) || open(x, y, 0, -1) ? EDGE_STEP : 1; if (k !== 1) stepped++;
     day[b * 4] = Math.round((c >> 16) * k); day[b * 4 + 1] = Math.round(((c >> 8) & 255) * k); day[b * 4 + 2] = Math.round((c & 255) * k); day[b * 4 + 3] = 255; }
-  if (lit) { const step = new Int32Array(N).fill(-1), n = WARM_GLASS.length; for (let b = 0; b < N; b++) if (litM[b]) step[b] = hi > lo ? Math.min(n - 1, Math.floor((lum[b] - lo) / (hi - lo) * n)) : n - 1;
-    flatten(step, W, Hh, SHAPE_MIN_PX, LINE_MIN_PX); for (let b = 0; b < N; b++) if (litM[b]) { const g = WARM_GLASS[step[b]]; night[b * 4] = g[0]; night[b * 4 + 1] = g[1]; night[b * 4 + 2] = g[2]; night[b * 4 + 3] = 255; } }
+  // the night glass: each pane (one connected patch of glass) is lit in flat steps: the upper part a step brighter than the lower, and every third pane a step dimmer (a lamp further back in the room)
+  if (lit) { const step = new Int32Array(N).fill(-1), seen = new Uint8Array(N), st = []; let pane = 0;
+    for (let s0 = 0; s0 < N; s0++) { if (!litM[s0] || seen[s0]) continue; const comp = []; let ty = Hh, by = -1; st.push(s0); seen[s0] = 1;
+      while (st.length) { const i = st.pop(); comp.push(i); const x = i % W, y = (i - x) / W; if (y < ty) ty = y; if (y > by) by = y; for (const j of [x + 1 < W ? i + 1 : -1, x > 0 ? i - 1 : -1, y + 1 < Hh ? i + W : -1, y > 0 ? i - W : -1]) if (j >= 0 && litM[j] && !seen[j]) { seen[j] = 1; st.push(j); } }
+      const dim = pane++ % NIGHT_DIM_EVERY === NIGHT_DIM_EVERY - 1 ? 1 : 0, hgt = by - ty + 1, split = hgt >= NIGHT_SPLIT_MIN_PX ? ty + Math.ceil(hgt * NIGHT_UPPER_SHARE) : by + 1;
+      for (const i of comp) step[i] = ((i - i % W) / W < split ? 2 : 1) - dim; }
+    for (let b = 0; b < N; b++) if (litM[b]) { const g = WARM_GLASS[step[b]]; night[b * 4] = g[0]; night[b * 4 + 1] = g[1]; night[b * 4 + 2] = g[2]; night[b * 4 + 3] = 255; } }
   return { w: W, h: Hh, px: d.px - x0, py: d.py - y0, day, night: lit ? night : null, lit, opaque, stepped, flattened, tones: col };
 }
 const rectPoly = (e0, e1, n0, n1) => [[r3(e0), r3(n0)], [r3(e1), r3(n0)], [r3(e1), r3(n1)], [r3(e0), r3(n1)]];
@@ -174,7 +182,7 @@ function bake(outDir, opts) { opts = opts || {}; const real = !!opts.real, ctx =
     note: 'Every piece of keyscene.nmc_south_shore and keyscene.nmc_shore_lane as baked: one sprite per distinct picture, each row pointing at its sprite. Written by bake.cjs; do not edit by hand.',
     kit: { folder: 'docs/art/rigs/nmc-shore-kit', scripts: H.scriptHashes(), shoreLaneLibrary: ctx.NmcShoreLane.standIn ? 'stand-in (lib/shoreLaneLib.js): the delivered Shore Lane kit is not in the repo' : 'delivered',
       revisions: { NmcStores: ctx.NmcStores.revision, NmcShoreLane: ctx.NmcShoreLane.revision, NmcCreekHouses: ctx.NmcCreekHouses.revision, NmcShoreEstates: ctx.NmcShoreEstates.revision, NmcShorePieces: ctx.NmcShorePieces.revision, NmcSetPieces: ctx.NmcSetPieces.VERSION } },
-    bake: { sky: BAKE_SKY, lit: 0, outline: false, edgeStep: EDGE_STEP, edgeMinPx: EDGE_MIN_PX, shapeMinPx: SHAPE_MIN_PX, lineMinPx: LINE_MIN_PX, nightGlass: WARM_GLASS, ppu: PPU, dir: DIR, facings: 1, importSizeCap: 4096 },
+    bake: { sky: BAKE_SKY, lit: 0, outline: false, edgeStep: EDGE_STEP, edgeMinPx: EDGE_MIN_PX, shapeMinPx: SHAPE_MIN_PX, sunMapRes: SUN_MAP_RES, lineMinPx: LINE_MIN_PX, nightGlass: WARM_GLASS, ppu: PPU, dir: DIR, facings: 1, importSizeCap: 4096 },
     scenes: P.scenes.map(s => ({ id: s.id, file: s.file, sha256Lf: s.sha256Lf, placed: s.rec.placed, rows: s.rec.rows.length })),
     sprites: P.sprites.map(sp => ({ name: sp.name, piece: sp.piece, kit: sp.kit, file: sp.name + '.png', w: sp.f.w, h: sp.f.h, pivotPx: [sp.f.px, sp.f.py], night: sp.f.night ? sp.name + '_night.png' : null, sidecar: 'gameplay/' + sp.name + '.gameplay.json', rows: sp.ids.length, opaque: sp.f.opaque, useShared: SHARED_SPRITE[sp.piece] || null })),
     rows: P.rows.map(({ row, scene, sp }) => ({ id: row.id, scene, sprite: sp.name, at: row.at, z: row.z, dir: row.dir, standsOn: row.standsOn || 'ground', sortY: row.hasSortY ? row.sortY : null,

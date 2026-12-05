@@ -41,10 +41,13 @@ or a shared rig library changes, bake again; the check names what moved.
   bake in `nmcShorePieces.js` (their files stay as delivered). After drawing, any patch of one tone under
   `SHAPE_MIN_PX` pixels inside a form, and any one-pixel-thin run under `LINE_MIN_PX`, takes the tone beside
   it (`flatten` in `bake.cjs`).
+- Roofs: the sun shadow map is drawn at `SUN_MAP_RES` texels a metre, so the shadow an upper eave casts on a
+  lower roof has a clean edge.
 - One texel size: 32 px a metre, point filter, no half-transparent pixel.
 - Three-quarter top-down, the kit's 40 degree camera, so every box shows its top and its near side.
 - Night: a building with windows has a night picture that holds its window glass in three flat warm steps
-  (`WARM_GLASS`) and nothing else, the same size and pivot as the day sprite. No lamp, lantern or fire glow
+  (`WARM_GLASS`) and nothing else, the same size and pivot as the day sprite. Each pane is brighter in its
+  upper part, and every third pane is a step dimmer, so a house shows two or three steps. No lamp, lantern or fire glow
   is painted; the game lights those.
 - Every lamp is recorded in its sidecar (`light.lights`: position, pixel anchor, reach, `castsShadows: true`).
 - The word is bucket.

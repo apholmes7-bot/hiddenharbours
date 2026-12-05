@@ -41,6 +41,8 @@ const N = done.length;
 const fr = today.sprites.find(s => s.piece === 'fireRing'); row(fr && fr.useShared === BK.SHARED_SPRITE.fireRing && !fr.night, 'fire-ring-shared', 'the fire ring rows name the shared picture to use; this bake paints no fire glow');
 row(same === N, 'png', same + '/' + N + ' sprites drawn again are byte for byte the committed PNGs and their pinned sha256');
 row(nightOk === N, 'night', nightOk + '/' + N + ' night pictures agree with a fresh draw (' + done.filter(q => q.f.night).length + ' pieces have one; the rest have none on disk)');
+const steps = done.filter(q => BK.RESIDENCES.includes(q.sp.piece)).map(q => { const s = new Set(); for (let b = 0; b < q.f.w * q.f.h; b++) if (q.f.night[b * 4 + 3]) s.add(q.f.night[b * 4] << 16 | q.f.night[b * 4 + 1] << 8 | q.f.night[b * 4 + 2]); return s.size; });
+row(steps.every(n => n === 2 || n === 3), 'night-glass-steps', 'each house\u2019s night glass is in two or three flat steps (' + steps.join(', ') + ')');
 row(glass === N, 'night-glass-only', 'a night picture holds window glass in the three flat warm steps and nothing else: no lamp, lantern or fire glow');
 row(flat === N, 'flat-tones', flat + '/' + N + ' sprites have no patch of one tone under ' + BK.SHAPE_MIN_PX + ' px and no thin run under ' + BK.LINE_MIN_PX + ' px inside a form (' + lone + ' interior pixels stand alone only because the silhouette step darkened the pixel beside them)');
 row(BK.EDGE_MIN_PX === 5 && today.bake.edgeMinPx === 5, 'edge-thick-forms', 'the silhouette step is used only on forms 5 px or thicker');

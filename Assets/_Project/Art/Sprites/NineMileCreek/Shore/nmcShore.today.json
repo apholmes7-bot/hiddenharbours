@@ -34,7 +34,7 @@
    },
    {
     "path": "nmc-shore-kit/nmcShorePieces.js",
-    "sha256Lf": "5efbe7189e6df74dbec32571e212c87b519474681c18adce7adf66ab0fbc4e8e"
+    "sha256Lf": "3eabfb91951f8a39bc8184ddd55e6b2e628eea4e6f74fcfde3c3abe2f98d1997"
    }
   ],
   "shoreLaneLibrary": "stand-in (lib/shoreLaneLib.js): the delivered Shore Lane kit is not in the repo",
@@ -58,6 +58,7 @@
   "edgeStep": 0.86,
   "edgeMinPx": 5,
   "shapeMinPx": 6,
+  "sunMapRes": 96,
   "lineMinPx": 12,
   "nightGlass": [
    [
@@ -2961,192 +2962,192 @@
   "NmcShore_estateHouse_1.png": {
    "w": 882,
    "h": 532,
-   "sha256": "0d7882bafb425e037663ee269ca7772fa42b30c8fa2dd0b2cb97d1050c20d3c1"
+   "sha256": "65131080b5154ee630374514c63fdbe558585699dab559ba3aed2a37779173df"
   },
   "NmcShore_estateHouse_1_night.png": {
    "w": 882,
    "h": 532,
-   "sha256": "33d8f30cf3a4b29336c2f3787efce931daa4efedb3e1807f479f711b6e2a2479"
+   "sha256": "bada7070aebeaae1934948b7800ffe05ecf9694c7893aa8b557a26ddcc3356c0"
   },
   "NmcShore_estateHouse_2.png": {
    "w": 977,
    "h": 479,
-   "sha256": "b409a2afc0a03daf88dc58522534efe69f1e828a95e1164d524053381d7b8567"
+   "sha256": "2877d3e26435015f6b65e761eea98dd97ac1455070cf4b36279d10ea851f2ac8"
   },
   "NmcShore_estateHouse_2_night.png": {
    "w": 977,
    "h": 479,
-   "sha256": "fd1f5eb2c1cf6a0a65c296956560c47a4a49e0e6550c89a41a975d2f0889a228"
+   "sha256": "83d2193e3d0d1c32f1e2e040ce3a11841f940fedd4c92b9c2afff47f5c9a893f"
   },
   "NmcShore_estatePool_1.png": {
    "w": 547,
    "h": 232,
-   "sha256": "18d2bd0426367a2091caf39a90495da9e41487dfbd9dfbe090e46158928a5e93"
+   "sha256": "986420a4ebb0b4643992ff7a89b38d112ef712f664d6685ca36d76f7535b8536"
   },
   "NmcShore_estateHouse_3.png": {
    "w": 1123,
    "h": 745,
-   "sha256": "d4fad9322d04b4634ae8f0705261daf13f97e6cb4b4739f148c6afcddc2c0e7c"
+   "sha256": "e34b796e35273320b0c7fafc231b7a8f4d52ecbe2ad0eb06c75eb8833b7e9c82"
   },
   "NmcShore_estateHouse_3_night.png": {
    "w": 1123,
    "h": 745,
-   "sha256": "147b6c41938ec6fe53b8287ee4f07c77738a021396dabd6374e9b5242eefb90f"
+   "sha256": "77c3ec4dec5fb8959301ae4ae14e85f3fba296e1dc6816e6d8f09f655665b4e2"
   },
   "NmcShore_estateHouse_4.png": {
    "w": 1182,
    "h": 504,
-   "sha256": "36d97f7b8bbe4f2c065bfcb36fb36aed9b3b947f680730280e6ed12c49ce1163"
+   "sha256": "994886d82e7860fb34343b885c3ed5949489681652f4f6e3ed77f6648cbe3553"
   },
   "NmcShore_estateHouse_4_night.png": {
    "w": 1182,
    "h": 504,
-   "sha256": "acaafc3f34d0163ecdc1fbdcc37c5fb8997e4c2717f021d9e4ddd4e04a545ae2"
+   "sha256": "1017172a7a1d79d6dac67b3c54505e533c4e51656d434ef051fe996961323012"
   },
   "NmcShore_estateHouse_5.png": {
    "w": 661,
    "h": 452,
-   "sha256": "a783762ca674cbe59713ff8195f7e32aa8672859da59d9a74ecd1415bda19ec2"
+   "sha256": "119de5e44dd024f95a028bc6818eca5130c8d644856d2e44b58d7d133fcffc8b"
   },
   "NmcShore_estateHouse_5_night.png": {
    "w": 661,
    "h": 452,
-   "sha256": "19228bcd575271b2fa970982a5a8f3b5c05f4ba74a14d8e6394a9b1c5247ccf5"
+   "sha256": "4933d2be17b427fc21b7721a6783b13ed13b4b06acadf3ab204892108a881f30"
   },
   "NmcShore_estateHouse_6.png": {
    "w": 699,
    "h": 523,
-   "sha256": "73e95c2e94c89e3848002b9b2bb4912b0f137b2f78269880538361446306b551"
+   "sha256": "aa6361b2f7edfaea411d1e11218eca73edc3dd6468aed9ed18de95ccc8249846"
   },
   "NmcShore_estateHouse_6_night.png": {
    "w": 699,
    "h": 523,
-   "sha256": "3689c6971b691022d07065a5d01e9876118691704c51ec9268a569af81f2a4ac"
+   "sha256": "395c99cb0416ff0f5e689528ea7e14a4a0b4ff9de567cc3b74d301858dd68bd5"
   },
   "NmcShore_estatePool_2.png": {
    "w": 476,
    "h": 210,
-   "sha256": "dae429c5261deeb36e527b7a4a51b7ef43dc9cd6f008a5886abfc6c6e388770a"
+   "sha256": "ffe27b674bb0894487421f2a969d3980f7a298624d4821dea05ef30d57670b62"
   },
   "NmcShore_bluffDeck.png": {
    "w": 88,
    "h": 285,
-   "sha256": "bf6535b7dc451ffad8686926c9125471f2a82d98cd146641d429c371cb72920a"
+   "sha256": "d012785cb246ca340402503ae663300c43cdd80fc9761bf8f8f9f600804be3cd"
   },
   "NmcShore_stoneWall_1.png": {
    "w": 1003,
    "h": 317,
-   "sha256": "0fb84468364dd8c74395179d189063d554441e6924bd10a681a5138b7eb8474f"
+   "sha256": "0ba07dc1d54579d5313e941056d96a02db0943395d7b5b4a7191846147a33609"
   },
   "NmcShore_stoneWall_2.png": {
    "w": 363,
    "h": 102,
-   "sha256": "326d6a7e9461282deb93b1e943fcac206553bd9e9b01cf40d0270a1f77e8dd3a"
+   "sha256": "68c3ac1e012afb2318a2a1e3afba1007978aec75948f794ed83918bdfd35ffd3"
   },
   "NmcShore_gatePiers_1.png": {
    "w": 220,
    "h": 59,
-   "sha256": "f1593900674705a485385215779a3bee50268b3fee0ea626c6dd58093ae8815e"
+   "sha256": "6849648ae59b9de4347855b81687b3c598fd240423ea959336ff981bd77d58c5"
   },
   "NmcShore_mailbox_1.png": {
    "w": 26,
    "h": 48,
-   "sha256": "9545a2e49ab15108fb5c14275b8e5a2016e71090d4ccdd01a76129a6d08d61e3"
+   "sha256": "541518b1dcac9658e69e779e26175874205f65e8397da2202a9f427dce458db5"
   },
   "NmcShore_hedge_1.png": {
    "w": 614,
    "h": 54,
-   "sha256": "5ab0ce240cbbeb11dad7218a048fb35c656c0403ba0791471c94ae5de0a53e04"
+   "sha256": "e0f9c437fc27bf1e485412210428db10e57727bf32af363a62b75b3278818365"
   },
   "NmcShore_hedge_2.png": {
    "w": 550,
    "h": 54,
-   "sha256": "292b3dce7655aa4b62b56e45c0572cc78a026e557e941bb27bafd0db9e0d3562"
+   "sha256": "4a1ed9db4f5e88fa34d53a07ede8e5eb994214ae829ab781368250642c471ed1"
   },
   "NmcShore_gatePiers_2.png": {
    "w": 188,
    "h": 61,
-   "sha256": "014ba60c41119d7cce98158e761785c62d864b7d4b3675ada272486c10b5d164"
+   "sha256": "b14cbc61e41494347ac3a008462ff5ef30d183e120c58fdac0bbd37389f12c15"
   },
   "NmcShore_mailbox_2.png": {
    "w": 10,
    "h": 39,
-   "sha256": "95d1cb89be19664b07f448a4dba1203d63b84035fdf407cf2f0ffc46643d60f4"
+   "sha256": "83683d5cb99b1770fc86fda1b0ebe0cc09c3a90521d0c18c4677ceba357b781c"
   },
   "NmcShore_stoneWall_3.png": {
    "w": 819,
    "h": 67,
-   "sha256": "e60811ba315bd1b926962df013bc5a1e78a8226e0f0fc27a5f9b1799fdef7279"
+   "sha256": "5a42a72200ab8c13a3d1eb2fa0ae0ff9c8ee9ec0cdc118ec6d180d8fe7b17dfb"
   },
   "NmcShore_stoneWall_4.png": {
    "w": 358,
    "h": 95,
-   "sha256": "ddc3e75fb33613afd5e9bca9ced83b0fa764f915c425b564053fb47816690fea"
+   "sha256": "f23244dfa53a5327f30c002ae39b479b5b1daf003da05bf8c88045c47e5025fe"
   },
   "NmcShore_gatePiers_3.png": {
    "w": 198,
    "h": 61,
-   "sha256": "5ec316e52ac3af3dc55995c5dc716009a552c0b5e3e1f863c6820d1b78c16770"
+   "sha256": "bfef6d0655bbe9c1bea2e00d33f6d9047faabea113972ecf701f6791ce68ce4d"
   },
   "NmcShore_mailbox_3.png": {
    "w": 10,
    "h": 39,
-   "sha256": "95d1cb89be19664b07f448a4dba1203d63b84035fdf407cf2f0ffc46643d60f4"
+   "sha256": "83683d5cb99b1770fc86fda1b0ebe0cc09c3a90521d0c18c4677ceba357b781c"
   },
   "NmcShore_stoneWall_5.png": {
    "w": 671,
    "h": 210,
-   "sha256": "04754da9f16fdf072221300de87cefd34830a4df5a04899b1925d9cbf3c2eba1"
+   "sha256": "30d5ad526ec5b5a3b1398408205bab003cd8da40d79afcea56cc6fce02da68e7"
   },
   "NmcShore_stoneWall_6.png": {
    "w": 543,
    "h": 170,
-   "sha256": "9f17d7c903c44ace8894c68546f15e9c921e8a8faf55dd6247e52eb35e73814d"
+   "sha256": "f01c28469cc6c4a322451c7a394fb7105d87a2860e69e6bca1167d6663c755d7"
   },
   "NmcShore_gatePiers_4.png": {
    "w": 188,
    "h": 56,
-   "sha256": "d2d6081e1cbae223edc921c1e607857a464d8d87bb055dfd9c6ef10f7a1ed062"
+   "sha256": "e218db12f0d41929ab5778383bdce53e36064a2f031555ca9dee2557c498ebdc"
   },
   "NmcShore_picketFence_1.png": {
    "w": 916,
    "h": 40,
-   "sha256": "f0af6fc4940ca4e165b12f08f82ae8418a5d839097e3fc2e810d8267b76c7c96"
+   "sha256": "09d3befec0c759b775a7a77448628d7c81f9d84daf536e939135d1616d3a4c3a"
   },
   "NmcShore_arbor.png": {
    "w": 70,
    "h": 77,
-   "sha256": "a40f49f4de3c9b5a034a331957223a11d7323c780bffb583c55d1ae1fb060761"
+   "sha256": "4d48d01f1fb547dfdada4f25b67fa3f7f94189bbf73e7b5253fcaf0d8161643e"
   },
   "NmcShore_hedge_3.png": {
    "w": 1079,
    "h": 54,
-   "sha256": "c648c325d0836c802986b602751d9b5e1be876f5ab935e427cbab75e473971a4"
+   "sha256": "e274ce18a34ece2ded8b6845d0395e3b97f42aa3fe257993e4d70325e8f1f3d8"
   },
   "NmcShore_hedge_4.png": {
    "w": 92,
    "h": 54,
-   "sha256": "23ca13805f2c9ee25ff85f97161b722929a2c3b1d7de6f3f8ed630c21eb154cd"
+   "sha256": "eafefc72cd9c2b29716d9be47036eb47ea80c86f0c1a12eb1e2d8a6dc4c078a2"
   },
   "NmcShore_mailbox_4.png": {
    "w": 10,
    "h": 39,
-   "sha256": "95d1cb89be19664b07f448a4dba1203d63b84035fdf407cf2f0ffc46643d60f4"
+   "sha256": "83683d5cb99b1770fc86fda1b0ebe0cc09c3a90521d0c18c4677ceba357b781c"
   },
   "NmcShore_boatRack.png": {
    "w": 128,
    "h": 43,
-   "sha256": "d136706489fd0bdecac4965f9f6cd50f79f6d70732e63730e40900d24920665a"
+   "sha256": "aa205e889918fd9971a80e0351f056bedfe0b1f877546ebdf92a7d487b46a07d"
   },
   "NmcShore_beachSet.png": {
    "w": 126,
    "h": 99,
-   "sha256": "417c168a897cbc294a45da40e39b762238918b907ed3b0593a7447fac1aa8600"
+   "sha256": "b6c48ebac0bfe701d78a06f4952cb0e780f5638ff241762d5b333849c4de1a9d"
   },
   "NmcShore_lawnChairs_1.png": {
    "w": 104,
    "h": 94,
-   "sha256": "3cf8110855fb85dc7ed4e3477cbff1068a42100c63b43519cfe93bad9a4cda1d"
+   "sha256": "c4f4a00a1365b644dcdd77b297789e17b2843ef5c3cdd28574c4de05c8ccc0a1"
   },
   "NmcShore_flagpole.png": {
    "w": 58,
@@ -3156,7 +3157,7 @@
   "NmcShore_canoe.png": {
    "w": 156,
    "h": 25,
-   "sha256": "a9f997cf095db81396786c9e4df52a77c89408319cd552d316aacbe6e717d050"
+   "sha256": "d33a2f7e80ffefe58f63e7fea3b51578d59dde0658410b19868137e275d37653"
   },
   "NmcShore_fireRing.png": {
    "w": 48,
@@ -3166,232 +3167,232 @@
   "NmcShore_driftLogs.png": {
    "w": 167,
    "h": 124,
-   "sha256": "0c5d16d65cff8e06db68f559ac0d2b9a3903ba34a1fae6abefbd10f77412c9e4"
+   "sha256": "e33c9e070191ba6440f81ed373e7196b1a5845030d9244c832ffb773e8b93f72"
   },
   "NmcShore_bikeRack_1.png": {
    "w": 58,
    "h": 66,
-   "sha256": "f3a136773680f4c4ac7a8b9528cf56fe8dd1a1ed514b4880821c8dd5338765e1"
+   "sha256": "d8bfeb561ecc78ff8aca7e2d80aefb2330ea40cdc8d312c13d0f2addd20a8630"
   },
   "NmcShore_outdoorShower.png": {
    "w": 50,
    "h": 76,
-   "sha256": "d3708f9b2f993fb9afc7a1543e7c93f52bb96cbb27f27cdbbb9d4f603e3fe1f1"
+   "sha256": "00bf8e0f1e78292cc6368af71fc62caa8141b31cef6ba4e830284cb772dd194d"
   },
   "NmcShore_boatCradle.png": {
    "w": 168,
    "h": 80,
-   "sha256": "6fc8e15cd844d7a0f7a0d4234aa53579f5b1b0aa5e63173202a07220324e8fe3"
+   "sha256": "0cba3e8c5aaddd0f6d6b3b01fae3e9c3cec2e1dcae742a313de0ab47a4ad2e2b"
   },
   "NmcShore_lampPost.png": {
    "w": 14,
    "h": 73,
-   "sha256": "beb08f46bd688d614762218b9f54baa9fda66c5cdc8f90f7a0a3fffcb0530123"
+   "sha256": "229d1c95d95f917d4a95cc862374d549d13b48207e945e9487a60097691bc61d"
   },
   "NmcShore_gardenBed_1.png": {
    "w": 60,
    "h": 38,
-   "sha256": "eca6a7a9af7a79c93429adb94f9b82d8ad2b289bbf6e17f4e6234f33a87f3b0f"
+   "sha256": "84e548c2b63a7701a5d9a12e1928c967a10c91f4ef57c45a588f337ebb37cfb9"
   },
   "NmcShore_gardenBed_2.png": {
    "w": 78,
    "h": 34,
-   "sha256": "9b9c2b4893d4fe589f0872274cab9475db3987e5391f5b0efd00d9368de3219d"
+   "sha256": "9b14571597cb63d205aa449e44dd6d302ec93d47dc6d9e002f740b64febd86f9"
   },
   "NmcShore_gardenBed_3.png": {
    "w": 86,
    "h": 38,
-   "sha256": "72eb8c6721addfd1aaec77eacf712bf922fba1da52fafb5c9732a5a94a532816"
+   "sha256": "c9eba5600945eebd1ac844f3defb5d7079e79f1ddf463e563f655e2e9b2b9833"
   },
   "NmcShore_gardenBed_4.png": {
    "w": 92,
    "h": 38,
-   "sha256": "ec3862f004d7f346ebe9da75ec3d4541ef42411e7fee216ef09ee1ee295a9cea"
+   "sha256": "6f10abb5f4d213d25ddffee285009f006fc4b7114812ab361c77715da728ae00"
   },
   "NmcShore_gardenBed_5.png": {
    "w": 86,
    "h": 37,
-   "sha256": "7be04f8d941ce41f32f078f5c05780f1525a1774be9f6c2f0effda613f84aaa4"
+   "sha256": "135e07afb8e417d37bcd37035964dc81b291daea0487ebcf7dafdbcaa2e6d76b"
   },
   "NmcShore_gardenBed_6.png": {
    "w": 78,
    "h": 34,
-   "sha256": "abb459b3d29b6c679d4652078f8d2f9b08535b6bdc975af4b8fbbc6683e2a86f"
+   "sha256": "94b076e956d60b652232793fb1be190f21ac4bd1ff7580a670aa291b8c83850d"
   },
   "NmcShore_saltbox.png": {
    "w": 460,
    "h": 351,
-   "sha256": "0122ebcfe9e6f21c7afb8143cf89feafc571762894d9d212033a9517e628c91e"
+   "sha256": "0ec69424801a5e3836fde24b2c1ec4dbd8d1dd52e7d166a973a20542d590f80a"
   },
   "NmcShore_saltbox_night.png": {
    "w": 460,
    "h": 351,
-   "sha256": "b7a9fc45e2d8202a3b619a63aecb88af4675b854d6ec9a55518b4f8672a7a1da"
+   "sha256": "01b550d2b68866e4f1c5bd981ae7c04fbc8bf3c49881896ae0b58e3c79862ec6"
   },
   "NmcShore_beachStairs_1.png": {
    "w": 46,
    "h": 153,
-   "sha256": "2dced255a707d42ea28ef0053caf98282e4918375d2d069257902cf12fe952fd"
+   "sha256": "3467eed4b296a6157a333bdc744329036483cc415402ec4ab18804d6c002b2b4"
   },
   "NmcShore_summerCottage.png": {
    "w": 317,
    "h": 557,
-   "sha256": "2f46b784357c712f844540d0694467d973f26499df9e75e36ec610cfbff1cdd6"
+   "sha256": "cc277cd64dbcb712d806e5aafda594c11b352847416884b1488a7dfd61080077"
   },
   "NmcShore_summerCottage_night.png": {
    "w": 317,
    "h": 557,
-   "sha256": "0c5822d801aa03263ace95618ebc3401fb71367bed65557ad213fc5521dca333"
+   "sha256": "8103ba8f32f952e2ffb91317aade4a7a8ba6157cbf92c019b03a6d323ebcf453"
   },
   "NmcShore_beachStairs_2.png": {
    "w": 46,
    "h": 231,
-   "sha256": "ea139a08bc7a0662307a054845a8784c9065b31a203f15f220cf79bfefb47dec"
+   "sha256": "969ccb6c2eecaa0ffa7774650753b483e348460d6d2d5968babb5e902e03b6d2"
   },
   "NmcShore_gardenCape.png": {
    "w": 436,
    "h": 362,
-   "sha256": "2c0204c5102d15522a8a45c3cd5f713892ba2eed80a0ca6596d4ea327dc45d78"
+   "sha256": "114df4b1efb278a8b79223f19739051521864ab6c94390b8acec27d3f75717b3"
   },
   "NmcShore_gardenCape_night.png": {
    "w": 436,
    "h": 362,
-   "sha256": "26c6f4bc107940a54e9d0f488e0d39195b512785c8743465e5db72f08147ac06"
+   "sha256": "b7026bdc32c488957a93d619a04ccfaa769409f5ec3a158b05a367df9cbbdc76"
   },
   "NmcShore_beachStairs_3.png": {
    "w": 46,
    "h": 116,
-   "sha256": "8907c13b6cc163a4b6639e79b855d691ffabdb7130697f30c7f034cc1a7e429f"
+   "sha256": "d5ca1f7eee9032c3da2e7f5b61801f1391e043f12b9a41d8d1fac8216a39119d"
   },
   "NmcShore_trapStack.png": {
    "w": 84,
    "h": 54,
-   "sha256": "2335ecf7dc0d7608484cc46a5636c20383415224f36cbcd37b4a9fdbfcfa5408"
+   "sha256": "133e11aea3f9ad5c93f4822754779658998a847c216fb4f81bbcfc079dba36b5"
   },
   "NmcShore_fishTable.png": {
    "w": 75,
    "h": 51,
-   "sha256": "e902a4f5aec00630c009f69c586e61181d90c28e2fd9f16dafeffba2d961ebc5"
+   "sha256": "004d93d658ac6da07a80c26f04e1b8e25e9e1432eecda8cab402e42754ea1a1d"
   },
   "NmcShore_skiffTrailer.png": {
    "w": 72,
    "h": 148,
-   "sha256": "98feee4f7206eb71443c9fde67d643549e72df0c9320c7a25c6539f2429026fd"
+   "sha256": "5ff4fe08e5e368e92af528fe10cdd53ad75e40ccf3b5f0343e4a01357fb4de66"
   },
   "NmcShore_clothesline_1.png": {
    "w": 120,
    "h": 86,
-   "sha256": "f72902222b0f9d0df3e9ed7724faa41222e3d5c85de3625b2cae5fbd2b1cb93c"
+   "sha256": "f8d662489eda35fc9af008a788b3b9a905aea435aeb6b58574044d33e1361c82"
   },
   "NmcShore_woodpile.png": {
    "w": 132,
    "h": 66,
-   "sha256": "3b405f09c5b86c07fcdb686779500b17a53d7e77dcaf844e8809e544b1e31dae"
+   "sha256": "2d0a0315783c6a29043d3b342d592d5e79148658c037f32f574a2477fbdaec74"
   },
   "NmcShore_kayakRack.png": {
    "w": 124,
    "h": 62,
-   "sha256": "d98baeabf446ba05565390b8efb49b335ea7d6c99aad99a82a3136369c83a42d"
+   "sha256": "58705b0fca4f1df5437915bb867e87815594981108a4b00223dca3084342e167"
   },
   "NmcShore_raisedBeds_1.png": {
    "w": 162,
    "h": 59,
-   "sha256": "b10f203e15a1191afc01b31141610dab57ccbf9eed026d037ccf3ed095552b0a"
+   "sha256": "f6f334330e889ebe1f516f27e5405205468957765e940eea9042cac843c04969"
   },
   "NmcShore_raisedBeds_2.png": {
    "w": 162,
    "h": 59,
-   "sha256": "ca9645b0f3e0e130801275819a89dd81550c7d9effef6f7f61ac8ed658d097af"
+   "sha256": "9ddf43e8ae0163a623e88fe58cda3bcf5eb38a0061505d22e4c318416a725847"
   },
   "NmcShore_picketFence_2.png": {
    "w": 202,
    "h": 40,
-   "sha256": "0fdb568da932da15b6eacfe1beca87b6109e7dd0e8e7756fa76f48ba1435c309"
+   "sha256": "29f5006161d47dfda07512b26960cb902962ee7a2664da2690119cab6643f27b"
   },
   "NmcShore_gardenShed.png": {
    "w": 96,
    "h": 103,
-   "sha256": "9b013f6a5c351c1f98be39cfb16439f49e42739e58f998bf40f90e9475d46309"
+   "sha256": "8048cf3c86a2a6f67b954599244698d5fae0c5a8be5a277916c693e2406d5848"
   },
   "NmcShore_gardenShed_night.png": {
    "w": 96,
    "h": 103,
-   "sha256": "8feb6f039e23c11d32c50c68c8616a0ba987a37a63007fa7c4a2af575cea6f09"
+   "sha256": "5e16a762905227365f4b369389f17c2f86b91d0b5a7f55963aabeae637c4f740"
   },
   "NmcShore_pottingBench.png": {
    "w": 54,
    "h": 59,
-   "sha256": "db8cbe3a1e2c30afabd406952bfc99bdb17a6a00cb0ed9018eafe0a9e1768991"
+   "sha256": "73f9114df9701c0b8bc94892da18020783bdecb4adc82be63c7e2811929a7b2a"
   },
   "NmcShore_compost.png": {
    "w": 47,
    "h": 49,
-   "sha256": "c1373ab6f70915e119a0b93a29cfc89c5d96e5625e13e09e2cc403feeab91c28"
+   "sha256": "e0caedee8b3d3fc9845f6b6c704f4ae4c6fabd3bcab76b110d51ed05f5111b5c"
   },
   "NmcShore_birdbath.png": {
    "w": 24,
    "h": 34,
-   "sha256": "be570c4eb20b463d8476c66c9613be315e6eb3f7adb8df17592bd8ea92465535"
+   "sha256": "be5d16d7431c43b19cc58ffbf5420354c702449f52281dfe7623bf2585cb5352"
   },
   "NmcShore_clothesline_2.png": {
    "w": 134,
    "h": 86,
-   "sha256": "149c5e38c1e451309a1da9cc50bb9c70e6914fdf7894023054d3fc7a25f7789b"
+   "sha256": "82eca2799c39fb39c70614a3646d57c93f3f85cf7e1951808eeddcd46f2bff40"
   },
   "NmcShore_mailboxes.png": {
    "w": 66,
    "h": 40,
-   "sha256": "4fc86de990a0182c35593d853a8044134640a730e1e1dd7811b36758f90fefa8"
+   "sha256": "9d566272425d51bb7c36209ef94033af2278fd0db136519107f7bca8491c2a89"
   },
   "NmcShore_binShelter.png": {
    "w": 62,
    "h": 52,
-   "sha256": "93da71ec83a318ac6262f0ec27954a018266ac61368c95384cf0204657a27ead"
+   "sha256": "671fa3395136a754b5b429746f89acf4a4439c831c74f5363af24b5cc9eb95dc"
   },
   "NmcShore_sandFence_1.png": {
    "w": 552,
    "h": 35,
-   "sha256": "b6d2409ed204d0d799d0308bc09097c316d7d599e890a05bef79fb8074c342c3"
+   "sha256": "fa6c8d2a637f4be213b4bb5ec594022194e386611a10365f7bce056bcd009293"
   },
   "NmcShore_sandFence_2.png": {
    "w": 586,
    "h": 35,
-   "sha256": "fa4bda076e88fc8548764fde7356673a706c45d9cd0f5d7dbd59654d40149dfe"
+   "sha256": "90b62ed90229e5b346e5975941ce841e14ea068f148a5e89c0a6ea652d86a24c"
   },
   "NmcShore_sandFence_3.png": {
    "w": 702,
    "h": 35,
-   "sha256": "0f43664e32ba03ac5624726306ab3a80dea5671358435e76a530e3b96598b566"
+   "sha256": "367b7b0777239d42cdb80449f89fc4db8177b24bea21b496ba2ca4f2fede6b09"
   },
   "NmcShore_sandFence_4.png": {
    "w": 372,
    "h": 34,
-   "sha256": "6cc48506cbcb74663017541318c8e130228c69050578e84b29f02c9fe3f84e25"
+   "sha256": "f0ebb735ab8bb93ba322ed2f47c056dda981be27df51116475171617efe071af"
   },
   "NmcShore_bikeRack_2.png": {
    "w": 58,
    "h": 53,
-   "sha256": "3930ad7c8137eaf09456f71662520d9313077eac09b782ab324cc4113fe938ff"
+   "sha256": "d905d144f0bf44c3e484d76e6d30874cc78b1809e5be882e263993f3419463ac"
   },
   "NmcShore_lawnChairs_2.png": {
    "w": 74,
    "h": 43,
-   "sha256": "b9b85595e579a0631ddc4d3c5b4b0a955a608ff61c4c1b7d58006633cc10d7cc"
+   "sha256": "80521e31e4c43f902a2f087ac535a513470fbbcdf5599735822b90215d5fc059"
   },
   "NmcShore_gardenBed_7.png": {
    "w": 60,
    "h": 34,
-   "sha256": "a86df4d58ec7f767b2059f44fb83d37967e3806f91a7effcd6d7350d5bf8b2f8"
+   "sha256": "b4119be70040164a1cba22835817d41a24550c484da296df6fde3216a56f1821"
   },
   "NmcShore_gardenBed_8.png": {
    "w": 86,
    "h": 31,
-   "sha256": "270d4df055258dcaa598065e6bd1b4b2174b8c00a83fe3cc1121dcfec5812003"
+   "sha256": "51a9c1c2e8f682e6c4f56601619de5f4e6166778f47ec7f966949bdd8595fc7b"
   },
   "NmcShore_gardenBed_9.png": {
    "w": 72,
    "h": 31,
-   "sha256": "80639941f2c9d2f563119b9385e95ec3330d435e22f4cb92b232267f5f315b54"
+   "sha256": "1f8f6b8a32a614589306fbd05ec3a582c02eb959a8286390274be194df1658cd"
   }
  },
  "sidecars": {

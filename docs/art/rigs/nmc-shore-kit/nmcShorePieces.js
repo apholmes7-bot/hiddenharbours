@@ -38,6 +38,12 @@
     vboard: (u) => { const h = hsh(fl(u / 0.15), 7, 101); return h < 0.32 ? -1 : h > 0.8 ? 1 : 0; },
     ledge: (u, v) => { const j = fl(v / 0.11), uo = u + hsh(j, 4, 103) * 0.9, w = 0.35 + 0.55 * hsh(fl(uo / 0.6), j, 104), h = hsh(fl(uo / w), j, 106); return h < 0.32 ? -1 : h > 0.75 ? 1 : 0; },
     slabs: (u, v) => { const h = hsh(fl(u / 0.6), fl(v / 0.6), 108); return h < 0.3 ? -1 : h > 0.8 ? 1 : 0; },
+    shake: (u, v) => { const r = fl(v / 0.19), uo = u + hsh(r, 3, 201) * 0.3, w = 0.16 + 0.14 * hsh(fl(uo / 0.26), r, 202), h = hsh(fl(uo / w), r, 204); return md(v, 0.19) < 0.03 ? -2 : h < 0.3 ? -1 : h > 0.78 ? 1 : 0; },   // the courses stay as whole lines; the joints between shakes go
+    paver: (u, v) => { const r = fl(v / 0.2), h = hsh(fl((u + (r & 1) * 0.2) / 0.4), r, 107); return h < 0.3 ? -1 : h > 0.8 ? 1 : 0; },
+    blockW: (u, v) => { const r = fl(v / 0.2), h = hsh(fl((u + (r & 1) * 0.225) / 0.45), r, 110); return h < 0.3 ? -1 : h > 0.8 ? 1 : 0; },
+    form: (u, v) => hsh(fl(u / 1.2), fl(v / 0.3), 109) < 0.25 ? -1 : 0,
+    bb: (u) => md(u, 0.41) < 0.1 ? 1 : 0,
+    seamR: (u) => md(u, 0.43) < 0.1 ? 1 : 0,
     screen: () => -1,
     membrane: () => 0,
     stucco: () => 0,
