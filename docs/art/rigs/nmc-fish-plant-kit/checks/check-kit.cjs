@@ -49,7 +49,7 @@ for (const key of NF.KEYS.concat(FO.KEYS)) {
   row(fs.existsSync(file) && W.lf(file) === JSON.stringify(W.sidecar(NF, key, rigSha, fitSha), null, 1) + '\n', key + '.sidecar', 'gameplay/' + key + '.gameplay.json is the kit’s output and carries the rig’s hash' + (W.isFitOut(NF, key) ? ' and the fit-out kit’s' : ''));
   const blocks = gp.mount === 'ground' && gp.walk === 'solid';
   row((!blocks || gp.colliders.length > 0) && gp.colliders.every(c => area(c.pts) > 0.01), key + '.collider', 'layer ' + gp.layer + ' · walk ' + gp.walk + ' · ' + gp.colliders.length + ' polygon(s)');
-  const Wd = gp.anchors.words || []; row(Wd.every(w => w.id && typeof w.text === 'string' && w.text === '' && w.corners && w.corners.length === 4 && B0.b.faces.some(f => f.tag === w.id)) && B0.b.faces.filter(f => /^words\./.test(f.tag || '')).every(f => Wd.some(w => w.id === f.tag)), key + '.words', Wd.length ? Wd.map(w => w.id).join(', ') + ' (all blank)' : 'no words');
+  const Wd = gp.anchors.words || []; row(Wd.every(w => w.id && typeof w.text === 'string' && w.text === (NF.WORDS[w.id] || '') && w.corners && w.corners.length === 4 && B0.b.faces.some(f => f.tag === w.id)) && B0.b.faces.filter(f => /^words\./.test(f.tag || '')).every(f => Wd.some(w => w.id === f.tag)), key + '.words', Wd.length ? Wd.map(w => w.id + (w.text ? ' "' + w.text + '"' : ' (blank)')).join(', ') : 'no words');
   const L = gp.anchors.lights || []; if (gp.light) { const a = NF.render(key, dirs[0], { sky: NIGHT, lit: 0 }), b = NF.render(key, dirs[0], { sky: NIGHT, lit: 1 });
     row(sha(a.rgba) !== sha(b.rgba) && L.length > 0 && L.every(l => l.id && l.at.length === 3 && l.atPx.length === 2), key + '.night', 'emitters ' + gp.light.emitters.join(', ') + ' respond to lit; ' + L.length + ' light anchor(s)'); }
   else row(L.length === 0, key + '.night', 'no emitters, no light anchors');
@@ -75,6 +75,9 @@ row(zc <= 1.21 && NF.OPENINGS.length === 6 && cut.b.faces.filter(f => /^floor\./
 // ---- the logic on main: the plant's Def carries no geometry; the kit names the same plant and region
 const def = fs.readFileSync(path.join(ROOT, 'Assets/_Project/Data/FishSupplyChain/NineMileCreekFishPlant.asset'), 'utf8'), defCs = fs.readFileSync(path.join(ROOT, 'Assets/_Project/Code/Economy/SupplyChain/FishPlantDef.cs'), 'utf8');
 row(new RegExp('^\\s*Id: ' + S.plantDef.replace('.', '\\.') + '\\s*$', 'm').test(def) && new RegExp('^\\s*RegionId: ' + S.region.replace('.', '\\.') + '\\s*$', 'm').test(def), 'logic.plant_def', S.plantDef + ' in ' + S.region);
+{ const ex = NF.render('fishPlant', 4, { sky: SKY, lit: 0, doors: 'closed' }), L0 = (ex.lettered || []).find(l => l.id === 'words.nmc_fish_plant'), cut = NF.render('fishPlant', 4, { sky: SKY, lit: 0, cutaway: true });
+  row(!!L0 && L0.text === 'NORTH SHORE PACKERS' && L0.h === 7 && L0.w === 19 * 6 - 1 && L0.inkPx > 200 && !(ex.lettered || []).some(l => l.id !== 'words.nmc_fish_plant') && !(cut.lettered || []).length, 'words.lettered',
+    L0 ? 'the south board reads ' + L0.text + ' at ' + L0.w + ' x ' + L0.h + ' px (one font pixel a pixel), ' + L0.inkPx + ' ink px on a ' + L0.field + ' field; the edge-on gable board and the cutaway are not lettered' : 'the south board is not lettered'); }
 row(!/Vector[23]|Bounds|Rect\b|Transform|Door|Dock/.test(defCs), 'logic.no_geometry', 'FishPlantDef holds no position, door or dock field: the brief is the only geometry to agree with');
 console.log(bad ? 'RESULT: FAIL - ' + bad + ' of ' + n + ' checks failed' : 'RESULT: PASS - all ' + n + ' checks pass');
 process.exitCode = bad ? 1 : 0;

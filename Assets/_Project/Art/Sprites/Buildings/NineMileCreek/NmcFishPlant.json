@@ -45,6 +45,7 @@
    "words": [
     {
      "id": "words.nmc_fish_plant",
+     "text": "NORTH SHORE PACKERS",
      "cornersPx": [
       [
        1309.8,
@@ -66,6 +67,7 @@
     },
     {
      "id": "words.nmc_fish_plant_notice",
+     "text": "",
      "cornersPx": [
       [
        1492.2,
@@ -87,6 +89,7 @@
     },
     {
      "id": "words.nmc_fish_plant_gable",
+     "text": "NORTH SHORE PACKERS",
      "cornersPx": [
       [
        1555.2,
@@ -105,6 +108,22 @@
        330.2
       ]
      ]
+    }
+   ],
+   "lettered": [
+    {
+     "id": "words.nmc_fish_plant",
+     "text": "NORTH SHORE PACKERS",
+     "at": [
+      1365,
+      679
+     ],
+     "w": 113,
+     "h": 7,
+     "ink": "#16253a",
+     "field": "#7f7c65",
+     "boardPx": 3360,
+     "inkPx": 274
     }
    ],
    "lightsPx": [
@@ -161,39 +180,39 @@
      "id": "light.sign_1",
      "atPx": [
       1332.2,
-      681.4
+      670
      ]
     },
     {
      "id": "light.sign_2",
      "atPx": [
       1421.8,
-      681.4
+      670
      ]
     },
     {
      "id": "light.sign_3",
      "atPx": [
       1511.4,
-      681.4
+      670
      ]
     },
     {
      "id": "light.gable_sign_1",
      "atPx": [
-      1570.9,
-      197.9
+      1566.1,
+      189.6
      ]
     },
     {
      "id": "light.gable_sign_2",
      "atPx": [
-      1570.9,
-      284.3
+      1566.1,
+      276
      ]
     }
    ],
-   "pixelPass": "despeckle (the kit’s own render): 5855 px"
+   "pixelPass": "despeckle (the kit’s own render): 5800 px"
   },
   "cutaway": {
    "file": "NmcFishPlant_cutaway.png",

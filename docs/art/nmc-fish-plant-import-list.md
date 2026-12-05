@@ -7,7 +7,7 @@ It was made without Unity, without a GPU and without a C# toolchain. No EditMode
 editor bake or slicer has run against it. The checks that did run are listed at the end.
 
 Rules this follows: one perspective (¾, camera dir 4, 32 px = 1 m), no mixels, flat stepped tones, no dither, no keyline.
-The palette is the set pieces kit's ramps. Signs bake blank, on the building, lit by gooseneck lamps. Content is data:
+The palette is the set pieces kit's ramps. The south sign is lettered with the business name; the other boards bake blank. Signs sit on the building, lit by gooseneck lamps. Content is data:
 one piece, one id, one gameplay sidecar.
 
 ## What changed
@@ -84,22 +84,26 @@ props come from `SceneLight`s, through `LampShadowSystem`. Every lamp's position
 | `light.intake2` | dock lamp, under the canopy | 24.15, 8.10 | 24.15, 5.14 | 3.86 | Worklight |
 | `light.outbound` | dock lamp, under the canopy | 24.15, 10.67 | 24.15, 7.71 | 3.86 | Worklight |
 | `light.gable_flood` | court floodlight at the east peak | 24.15, 7.31 | 24.15, 1.93 | 7.03 | Floodlight |
-| `light.sign_1` | gooseneck, south board | 17.10, -6.57 | 17.10, -9.70 | 4.08 | Lightpost (small) |
-| `light.sign_2` | gooseneck, south board | 19.90, -6.57 | 19.90, -9.70 | 4.08 | Lightpost (small) |
-| `light.sign_3` | gooseneck, south board | 22.70, -6.57 | 22.70, -9.70 | 4.08 | Lightpost (small) |
-| `light.gable_sign_1` | gooseneck, east gable board | 24.56, 8.53 | 24.56, 3.28 | 6.86 | Lightpost (small) |
-| `light.gable_sign_2` | gooseneck, east gable board | 24.56, 5.83 | 24.56, 0.58 | 6.86 | Lightpost (small) |
+| `light.sign_1` | gooseneck, south board | 17.10, -6.22 | 17.10, -9.60 | 4.42 | Lightpost (small) |
+| `light.sign_2` | gooseneck, south board | 19.90, -6.22 | 19.90, -9.60 | 4.42 | Lightpost (small) |
+| `light.sign_3` | gooseneck, south board | 22.70, -6.22 | 22.70, -9.60 | 4.42 | Lightpost (small) |
+| `light.gable_sign_1` | gooseneck, east gable board | 24.41, 8.79 | 24.41, 3.28 | 7.20 | Lightpost (small) |
+| `light.gable_sign_2` | gooseneck, east gable board | 24.41, 6.09 | 24.41, 0.58 | 7.20 | Lightpost (small) |
 
 ### 1d. The words
 
-The boards bake blank, and the business has no name yet:
+The business is **North Shore Packers** (owner ruling 12-05):
 
-- `words.nmc_fish_plant`: the south board.
-- `words.nmc_fish_plant_gable`: the east gable board.
-- `words.nmc_fish_plant_notice`: the delivery hours board by the door.
+- `words.nmc_fish_plant`, the south board, is lettered NORTH SHORE PACKERS in the exterior picture. It uses the fuel stop
+  rig's 5 x 7 sign font, one font pixel to one screen pixel, 113 x 7 px, navy on the board's one flat tone. The lettering
+  goes in after the pixel pass and only where the board's own face shows, so the gooseneck lamps stay in front of it.
+- `words.nmc_fish_plant_gable`, the east gable board, carries the name in data. It is edge-on at dir 4, so the picture
+  cannot letter it.
+- `words.nmc_fish_plant_notice`, the delivery hours board by the door, stays blank for the game.
+- `words.nmc_fish_plant_gate`, on the gate set piece, stays blank.
 
-Their corners in pixels are in the sidecar (`sprites.exterior.words`). The lettering goes through `WordsTableDef` when
-there is a name.
+Their text and corners in pixels are in the sidecar (`sprites.exterior.words`); where the letters sit is in
+`sprites.exterior.lettered`.
 
 ## 2. The set pieces
 
@@ -210,7 +214,7 @@ The staff room's kitchen fixtures come from the existing `Fixtures` set.
 
 Ran, in Node only. These are picture and data checks, not game tests:
 
-- **The kit's intake check passes (238 checks).** Command: `node docs/art/rigs/nmc-fish-plant-kit/checks/check-kit.cjs`.
+- **The kit's intake check passes (239 checks).** Command: `node docs/art/rigs/nmc-fish-plant-kit/checks/check-kit.cjs`.
   - Every plant and fit-out piece draws at its facings, renders byte-identically twice, and fits a sheet under 4096.
   - No piece draws a keyline by default, and every fit-out material is a plant kit ramp.
   - Every sidecar is the kit's own output.

@@ -1,7 +1,7 @@
 {
  "schema": "hidden-harbours/nmc-set-piece@1",
  "generatedBy": "NmcFishPlant 1.1.0",
- "derivedFromRigSha256": "f4afac808db24e170e58d9cb4c452ac364e77c0829a86c7f5a0c403f5ab70a39",
+ "derivedFromRigSha256": "97d929aa27b0dbf7b8f70fd35f209b6aebce09c13cfc418b2385fba08b7da745",
  "key": "fishPlant",
  "id": "structure.nmc_fish_plant",
  "name": "The fish plant",
@@ -15,7 +15,7 @@
   ],
   "y": [
    -14.5,
-   15.28
+   15.25
   ],
   "z": [
    0,
@@ -103,10 +103,10 @@
   {
    "dir": 0,
    "w": 1653,
-   "h": 725,
+   "h": 729,
    "pivot": [
     867,
-    425
+    428
    ]
   },
   {
@@ -166,10 +166,10 @@
   {
    "dir": 7,
    "w": 1814,
-   "h": 1231,
+   "h": 1235,
    "pivot": [
     931,
-    665
+    669
    ]
   }
  ],
@@ -340,72 +340,72 @@
     "id": "light.sign_1",
     "at": [
      -17.1,
-     15.09,
-     4.08
+     14.94,
+     4.42
     ],
     "kind": "gooseneck sign lamp, looking down at the south board",
     "atPx": [
      1332.2,
-     681.4
+     670
     ]
    },
    {
     "id": "light.sign_2",
     "at": [
      -19.9,
-     15.09,
-     4.08
+     14.94,
+     4.42
     ],
     "kind": "gooseneck sign lamp, looking down at the south board",
     "atPx": [
      1421.8,
-     681.4
+     670
     ]
    },
    {
     "id": "light.sign_3",
     "at": [
      -22.7,
-     15.09,
-     4.08
+     14.94,
+     4.42
     ],
     "kind": "gooseneck sign lamp, looking down at the south board",
     "atPx": [
      1511.4,
-     681.4
+     670
     ]
    },
    {
     "id": "light.gable_sign_1",
     "at": [
-     -24.56,
+     -24.41,
      -5.1,
-     6.86
+     7.2
     ],
     "kind": "gooseneck sign lamp, looking down at the east gable board",
     "atPx": [
-     1570.9,
-     197.9
+     1566.1,
+     189.6
     ]
    },
    {
     "id": "light.gable_sign_2",
     "at": [
-     -24.56,
+     -24.41,
      -0.9,
-     6.86
+     7.2
     ],
     "kind": "gooseneck sign lamp, looking down at the east gable board",
     "atPx": [
-     1570.9,
-     284.3
+     1566.1,
+     276
     ]
    }
   ],
   "words": [
    {
     "id": "words.nmc_fish_plant",
-    "text": "",
+    "text": "NORTH SHORE PACKERS",
     "corners": [
      [
       -16.4,
@@ -428,7 +428,7 @@
       3.36
      ]
     ],
-    "note": "the board standing on the lean-to’s eave over the public door; the business has no name yet, blank in pictures",
+    "note": "the board standing on the lean-to’s eave over the public door; lettered in the picture where it faces the camera (render: one font pixel a pixel)",
     "cornersPx": [
      [
       1309.8,
@@ -495,7 +495,7 @@
    },
    {
     "id": "words.nmc_fish_plant_gable",
-    "text": "",
+    "text": "NORTH SHORE PACKERS",
     "corners": [
      [
       -24.07,
@@ -518,7 +518,7 @@
       6.75
      ]
     ],
-    "note": "the board on the east gable, toward the gate and Route 91; blank in pictures",
+    "note": "the board on the east gable, toward the gate and Route 91; edge-on at dir 4, so the building picture cannot letter it",
     "cornersPx": [
      [
       1555.2,
@@ -600,7 +600,7 @@
   }
  },
  "options": {
-  "text": "",
+  "text": "NORTH SHORE PACKERS",
   "doors": "closed",
   "lights": true,
   "cutaway": false
@@ -975,82 +975,82 @@
    "light.sign_1": {
     "local": [
      -17.1,
-     15.09,
-     4.08
+     14.94,
+     4.42
     ],
     "brief": [
      -6.9,
-     -15.09
+     -14.94
     ],
     "world": [
      -247.9,
-     -55.09
+     -54.94
     ],
-    "z": 4.08
+    "z": 4.42
    },
    "light.sign_2": {
     "local": [
      -19.9,
-     15.09,
-     4.08
+     14.94,
+     4.42
     ],
     "brief": [
      -4.1,
-     -15.09
+     -14.94
     ],
     "world": [
      -245.1,
-     -55.09
+     -54.94
     ],
-    "z": 4.08
+    "z": 4.42
    },
    "light.sign_3": {
     "local": [
      -22.7,
-     15.09,
-     4.08
+     14.94,
+     4.42
     ],
     "brief": [
      -1.3,
-     -15.09
+     -14.94
     ],
     "world": [
      -242.3,
-     -55.09
+     -54.94
     ],
-    "z": 4.08
+    "z": 4.42
    },
    "light.gable_sign_1": {
     "local": [
-     -24.56,
+     -24.41,
      -5.1,
-     6.86
+     7.2
     ],
     "brief": [
-     0.56,
+     0.41,
      5.1
     ],
     "world": [
-     -240.44,
+     -240.59,
      -34.9
     ],
-    "z": 6.86
+    "z": 7.2
    },
    "light.gable_sign_2": {
     "local": [
-     -24.56,
+     -24.41,
      -0.9,
-     6.86
+     7.2
     ],
     "brief": [
-     0.56,
+     0.41,
      0.9
     ],
     "world": [
-     -240.44,
+     -240.59,
      -39.1
     ],
-    "z": 6.86
+    "z": 7.2
    }
   },
   "colliders": [
