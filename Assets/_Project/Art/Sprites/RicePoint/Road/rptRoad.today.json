@@ -22,7 +22,7 @@
    },
    {
     "path": "rice-point-kit/rptRoad.js",
-    "sha256Lf": "ad5b467e5db77704889bd08b7bd58152cfdca77a5123b4b8d02f64c09f68ef95"
+    "sha256Lf": "54f519a06ea7e0c2dece67608575d9bf54771841bcd41d9e5be24374fe26db98"
    }
   ],
   "recordReader": {
@@ -32,7 +32,7 @@
   "revisions": {
    "NmcStores": "1.1 (10-06: the side docks)",
    "RptHarbour": "1.1 (Rice Point group A, 12-05)",
-   "RptRoad": "1.0 (Rice Point group D, 12-05)"
+   "RptRoad": "1.1 (Rice Point group D, 12-05: the wharf house boarded today, the bunkhouse at stage 2)"
   }
  },
  "bake": {
@@ -179,11 +179,40 @@
     123,
     287
    ],
-   "night": "RptRoad_wharfHouse_night.png",
+   "night": null,
    "sidecar": "gameplay/RptRoad_wharfHouse.gameplay.json",
    "rows": 1,
    "places": 1,
-   "opaque": 80860
+   "opaque": 80860,
+   "stages": [
+    "RptRoad_wharfHouse_bunkhouse"
+   ]
+  },
+  {
+   "name": "RptRoad_wharfHouse_bunkhouse",
+   "piece": "wharfHouse",
+   "kit": "RptRoad (rice-point-kit)",
+   "file": "RptRoad_wharfHouse_bunkhouse.png",
+   "w": 246,
+   "h": 389,
+   "pivotPx": [
+    123,
+    287
+   ],
+   "night": "RptRoad_wharfHouse_bunkhouse_night.png",
+   "sidecar": "gameplay/RptRoad_wharfHouse_bunkhouse.gameplay.json",
+   "rows": 1,
+   "places": 0,
+   "opaque": 80860,
+   "stage": {
+    "of": "RptRoad_wharfHouse",
+    "key": "bunkhouse",
+    "stage": 2,
+    "when": "the ground package's stage 2: lot.rpt_wharf_house reopened as the crew's bunkhouse (plan.json, the lot's stage2)",
+    "sprite": "RptRoad_wharfHouse_bunkhouse.png",
+    "night": "RptRoad_wharfHouse_bunkhouse_night.png",
+    "sidecar": "gameplay/RptRoad_wharfHouse_bunkhouse.gameplay.json"
+   }
   }
  ],
  "rows": [
@@ -265,7 +294,7 @@
    "standsOn": "ground",
    "sortY": null,
    "sortPivotYOffsetUnits": -2.571,
-   "nightLit": true
+   "nightLit": false
   }
  ],
  "notBakedHere": [
@@ -386,19 +415,25 @@
   "RptRoad_wharfHouse.png": {
    "w": 246,
    "h": 389,
+   "sha256": "da8825f84a200eace0c31cf25fa4d3fa7e0cf6c43eb9438ebfb160e7ffbe0953"
+  },
+  "RptRoad_wharfHouse_bunkhouse.png": {
+   "w": 246,
+   "h": 389,
    "sha256": "6d2423c509c7cd86220a7d3978db17a2ac50297813900fe749b26a05b582face"
   },
-  "RptRoad_wharfHouse_night.png": {
+  "RptRoad_wharfHouse_bunkhouse_night.png": {
    "w": 246,
    "h": 389,
    "sha256": "ee8ade67f8bbba97f689276f4cab343d41e26a37e72a3621cdc4d456f182637e"
   }
  },
  "sidecars": {
-  "RptRoad_strandHouse.gameplay.json": "5398e0e7bcf1cf3e7eb0dc1d03c65d9cae1405e938caadabb96b1cc7955232f2",
-  "RptRoad_coveHouse.gameplay.json": "3424208fa091e2299be6db29115e1d37dc9a676f71fc601456ac6edb8da48381",
-  "RptRoad_brookHouse.gameplay.json": "5cf5f63561b240a824e9fc0f0b822e368c6a19a857c1cab3b830c521f864bcef",
-  "RptRoad_marshCottage.gameplay.json": "33a3b169eb5250f9a94262fe3b262a698842052616fa4c415b0ecbf0f0a5267b",
-  "RptRoad_wharfHouse.gameplay.json": "1af1e3923624dec00c91fd382456e0a1d33642334c30b9a372f155287c61b0db"
+  "RptRoad_strandHouse.gameplay.json": "b478476d56794c7ded3e7d844b9fef8b7579030718dc3b6d5ed4bbba2d346496",
+  "RptRoad_coveHouse.gameplay.json": "2056d4b9cad88e32a48bb1a894e2d9cde898d43c79f95a89ba66c52a5e9a4721",
+  "RptRoad_brookHouse.gameplay.json": "80790bc1d0ce0b28431063c9840acb516451fb9b50d1ec7e9ff22e4b8e3f5276",
+  "RptRoad_marshCottage.gameplay.json": "6476621d6d830960e612b417aae5bbcfda3ce6bcc8023bf3bbd74ec0e7a044aa",
+  "RptRoad_wharfHouse.gameplay.json": "29678227fcf574b555654066072de8a23311758b1a15590f7cf6ca0c0c410ee8",
+  "RptRoad_wharfHouse_bunkhouse.gameplay.json": "f19cf03c14ba3310a7f952d508a59183f958381201f530cde0f5032a3054d327"
  }
 }

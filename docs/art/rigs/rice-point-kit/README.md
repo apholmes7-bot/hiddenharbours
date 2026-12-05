@@ -26,7 +26,7 @@ editor and no browser.
 | `rptRoad.js` | Group D: the five houses on the road in, each a residence drawn to its lot's footprint, square to the grid, its door on the south front. |
 | `rptPoint.js` | Group E: the point house, the day beacon on the point, and the weed and barnacle rims of the five ledge pools, each drawn to its pool's outline. |
 | `lib/groups.cjs` | The five groups: each one's library, script, sprite folder, manifest, pins, review folder and expected row count. |
-| `bake.cjs` | Reads the seven Rice Point records, lays each run row's tiles where its record lists them, draws one sprite per distinct piece (piece, turn, options), clears the lighting pass's dots, writes PNG, night overlay, `.meta`, sidecar, manifest and pin tables. |
+| `bake.cjs` | Reads the seven Rice Point records, lays each run row's tiles where its record lists them, draws one sprite per distinct piece (piece, turn, options) and, for a piece with later stages, each stage's picture under its own name, clears the lighting pass's dots, writes PNG, night overlay, `.meta`, sidecar, manifest and pin tables. |
 | `lib/host.cjs` | The node host for the rig scripts, and a PNG writer and reader. Records are read with `nmc-shore-kit/lib/keyScene.cjs`. |
 | `checks/check-kit.cjs` | Draws everything again and holds it against what is committed, and against the look rules. |
 | `contact-sheet.cjs` | Writes the review sheets under `review/`. |
@@ -180,6 +180,8 @@ The five houses on the road in (`rptRoad.js`), in `Assets/_Project/Art/Sprites/R
 Each stands on its lot in the ground plan (`Assets/_Project/Data/Terrain/RicePointGround/plan.json`,
 `lots.houses`) and is drawn to that lot's footprint, square to the grid, its roof and its south
 front to the camera, its door on that front. Each is a residence with a kitchen and a bathroom.
+The wharf house is boarded up today; its lived-in picture is kept as a later stage's, under its own
+name (the last row below), and no row places it.
 
 | sprite | row | size m (e x n x high) | sprite px | pivot px | foot, door, lamps | sort | night |
 |---|---|---|---|---|---|---|---|
@@ -187,7 +189,8 @@ front to the camera, its door on that front. Each is a residence with a kitchen 
 | RptRoad_coveHouse | structure.rpt_cove_house | 9 x 7 x 5.1 | 314 x 241 | 157, 149 | foot [-4.5, 4.5, -3.5, 3.5]; door (-2.05, -1.5); 1 lamp | south edge -3.5 m | glass, 2 windows |
 | RptRoad_brookHouse | structure.rpt_brook_house | 7 x 10 x 7.5 | 246 x 396 | 123, 280 | foot [-3.5, 3.5, -5, 5]; door (-2.25, -5); 1 lamp | south edge -5 m | glass, 3 windows |
 | RptRoad_marshCottage | structure.rpt_marsh_cottage | 8 x 6 x 6 | 278 x 231 | 139, 156 | foot [-4, 4, -3, 3]; door (0, -3); 1 lamp | south edge -3 m | glass, 3 windows |
-| RptRoad_wharfHouse | structure.rpt_wharf_house | 7 x 8 x 8.5 | 246 x 389 | 123, 287 | foot [-3.5, 3.5, -4, 4]; door (-2.25, -4); 1 lamp | south edge -4 m | glass, 6 windows |
+| RptRoad_wharfHouse | structure.rpt_wharf_house | 7 x 8 x 8.5 | 246 x 389 | 123, 287 | foot [-3.5, 3.5, -4, 4]; door (-2.25, -4); its lamp dark, none listed | south edge -4 m | none: boarded up |
+| RptRoad_wharfHouse_bunkhouse | (stage 2 of structure.rpt_wharf_house; not placed) | 7 x 8 x 8.5 | 246 x 389 | 123, 287 | foot [-3.5, 3.5, -4, 4]; door (-2.25, -4); 1 lamp | south edge -4 m | glass, 6 windows |
 
 - **The strand house** is a storey-and-a-half Cape, white shingles and green trim: two dormers on
   the south slope, a central brick chimney, and a glassed porch across the middle of the front, the
@@ -201,8 +204,13 @@ front to the camera, its door on that front. Each is a residence with a kitchen 
   side; the wharf house's front faces the yard's north edge, 4.5 m off.
 - **The marsh cottage** is red ochre shingles with white trim, its back to the road and its front to
   the marsh, one small dormer over the door.
-- **The wharf house** is drawn lived in, as the key-scene notes have it; the ground plan calls it
-  boarded up today (an open question).
+- **The wharf house** is boarded up today, as the ground plan has it (the answer of 12-05, round 3):
+  weathered grey planks nailed across every window, proud of the frames, with dark glass in the gaps
+  between them; the door is shut and its lamp dark. It has no night picture and its sidecar lists no
+  lamp. The lived-in picture is the package's stage 2, the crew's bunkhouse:
+  `RptRoad_wharfHouse_bunkhouse` with its night picture and its own sidecar, the same size and pivot,
+  so the game swaps it in at that stage. Today's sidecar names it under `stages.later`; its sidecar
+  names today's under `stage.today`.
 - **Kitchens and bathrooms** are on the backs and sides, which the camera does not see, so they are
   listed (each sidecar's `residence.interior.rooms`), not drawn. The bathroom's plumbing vent shows
   through each roof.

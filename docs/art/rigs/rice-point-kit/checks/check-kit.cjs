@@ -7,7 +7,7 @@
 const fs = require('fs'), path = require('path'), cp = require('child_process'), H = require('../lib/host.cjs'), BK = require('../bake.cjs');
 let n = 0, bad = 0; const row = (ok, id, msg) => { n++; if (!ok) bad++; console.log((ok ? 'PASS' : 'FAIL') + '  ' + id + (msg ? '  ' + msg : '')); };
 const G = BK.use(require('../lib/groups.cjs').fromArgs(process.argv).G.id), LIBRX = new RegExp('^' + G.lib + '\\b');
-const ART = path.join(H.ROOT, BK.ART), today = JSON.parse(fs.readFileSync(path.join(ART, G.manifest), 'utf8')), ctx = H.load(G), P = BK.plan(), done = BK.drawAll(ctx, P);
+const ART = path.join(H.ROOT, BK.ART), today = JSON.parse(fs.readFileSync(path.join(ART, G.manifest), 'utf8')), ctx = H.load(G), P = BK.plan(ctx), done = BK.drawAll(ctx, P);
 const tsv = (f) => fs.readFileSync(path.join(H.KIT, G.pins, f), 'utf8').trim().split('\n').slice(1).map(l => l.split('\t'));
 console.log('group ' + G.id + ': ' + G.what + ' (' + G.lib + ')');
 
@@ -77,6 +77,11 @@ if (warmMin === 9) row(true, 'warm-steps', 'no piece of group ' + G.id + ' has a
 else row(warmMin >= 2 && warmMin <= 3, 'warm-steps', 'every lit window shows ' + warmMin + ' or more warm steps (two or three, never one pale block)');
 row(metaOk === done.length, 'metas', 'every sprite imports at 32 PPU, point filter, no compression, with the bake’s rect and pivot');
 row(sideOk === done.length, 'sidecars', 'every sidecar is what the bake writes, pinned in the manifest, its colliders closed');
+// a later stage's picture: the same size and pivot as today's, placed by no row, each sidecar naming the other (only where a piece has stages)
+const staged = done.filter(q => q.sp.stageOf);
+if (staged.length) row(staged.every(({ sp, f }) => { const t = sp.stageOf.f, a = JSON.parse(fs.readFileSync(path.join(H.KIT, 'gameplay', sp.stageOf.name + '.gameplay.json'), 'utf8')), b = JSON.parse(fs.readFileSync(path.join(H.KIT, 'gameplay', sp.name + '.gameplay.json'), 'utf8'));
+  return f.w === t.w && f.h === t.h && f.px === t.px && f.py === t.py && !today.rows.some(r => r.sprite === sp.name) && a.stages && a.stages.later.some(s => s.sprite === sp.name + '.png') && b.stage && b.stage.today.sprite === sp.stageOf.name + '.png'; }),
+  'stages', staged.map(q => q.sp.name).join(', ') + ': a later stage\u2019s picture, the same size and pivot as today\u2019s, placed by no row, each sidecar naming the other');
 row(lightsOk === done.length, 'lights', 'every sidecar lists its model’s lamps; every building with words has a lamp over them');
 row(keyPx === 0, 'no-keyline', keyPx + ' pixels in a retired outline colour');
 row(half === 0, 'hard-alpha', half + ' half-transparent pixels (every pixel is drawn or empty)');

@@ -1,6 +1,6 @@
 {
  "schema": "hidden-harbours/rpt-piece@1",
- "generatedBy": "rice-point-kit/bake.cjs, RptRoad 1.0 (Rice Point group D, 12-05)",
+ "generatedBy": "rice-point-kit/bake.cjs, RptRoad 1.1 (Rice Point group D, 12-05: the wharf house boarded today, the bunkhouse at stage 2)",
  "key": "RptRoad_wharfHouse",
  "piece": "wharfHouse",
  "kit": "RptRoad (rice-point-kit)",
@@ -28,7 +28,7 @@
   "ppu": 32,
   "dir": 4,
   "turnDeg": 0,
-  "night": "RptRoad_wharfHouse_night.png"
+  "night": null
  },
  "sizeM": {
   "e": 7,
@@ -118,28 +118,9 @@
  "sign": null,
  "options": {},
  "light": {
-  "emitters": [
-   "win"
-  ],
-  "when": "dusk to dawn (the game’s lamp rule)",
-  "lights": [
-   {
-    "at": [
-     -1.45,
-     -4.2,
-     2.55
-    ],
-    "px": [
-     76.6,
-     310.881
-    ],
-    "colour": "#ffd9a0",
-    "intensity": 0.45,
-    "reachM": 3.2,
-    "when": "night",
-    "castsShadows": true
-   }
-  ]
+  "emitters": [],
+  "when": "none",
+  "lights": []
  },
  "residence": {
   "door": {
@@ -154,7 +135,7 @@
     357.02
    ]
   },
-  "glowingWindows": 6,
+  "glowingWindows": 0,
   "household": null,
   "interior": {
    "source": "the piece’s kit, rice-point-kit/rptRoad.js (KINDS.wharfHouse.residence); no interior is drawn: the exterior sprite only",
@@ -162,6 +143,20 @@
    "kitchen": true,
    "bathroom": true
   },
-  "interiorNote": null
+  "interiorNote": "Boarded up and empty today, as the ground plan has it (lot.rpt_wharf_house): boards over every window, no window glows and its door lamp is dark. It reopens as the crew's bunkhouse at the package's stage 2: that picture is stages.bunkhouse."
+ },
+ "stages": {
+  "today": "this picture: the piece as it stands today, the one the rows place",
+  "later": [
+   {
+    "key": "bunkhouse",
+    "stage": 2,
+    "when": "the ground package's stage 2: lot.rpt_wharf_house reopened as the crew's bunkhouse (plan.json, the lot's stage2)",
+    "sprite": "RptRoad_wharfHouse_bunkhouse.png",
+    "night": "RptRoad_wharfHouse_bunkhouse_night.png",
+    "sidecar": "gameplay/RptRoad_wharfHouse_bunkhouse.gameplay.json"
+   }
+  ],
+  "note": "each later picture is the same size and pivot as this one, so the game swaps its sprite (and its night overlay and its sidecar’s lamps) in at that stage; nothing places it today"
  }
 }

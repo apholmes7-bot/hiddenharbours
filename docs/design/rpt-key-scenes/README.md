@@ -167,7 +167,7 @@ NMC shore kit does it.
 | D | coveHouse | `structure.rpt_cove_house` | 9 x 7 x 5.1 | small blue clapboard bungalow, a railed deck over the cove, a stovepipe |
 | D | brookHouse | `structure.rpt_brook_house` | 7 x 10 x 7.5 | storey-and-a-half, grey shingles, its gable end and door to the south |
 | D | marshCottage | `structure.rpt_marsh_cottage` | 8 x 6 x 6 | fisherman's cottage, red ochre shingles, a dormer over the door |
-| D | wharfHouse | `structure.rpt_wharf_house` | 7 x 8 x 8.5 | two storeys, pale yellow clapboard, its gable end and door to the south |
+| D | wharfHouse | `structure.rpt_wharf_house` | 7 x 8 x 8.5 | two storeys, pale yellow clapboard, its gable end and door to the south; boarded up today, with its lived-in picture kept for stage 2 (the bunkhouse) |
 | E | pointHouse | `structure.rpt_point_house` | 10 x 8 x 7.5 | storey-and-a-half, white clapboard, red trim, a centre gable over the door; a residence with a kitchen and a bathroom; for sale, empty until bought |
 | E | dayMark | `aid.rpt_point_day_mark` | 1.5 x 1.55 x 5 | a port-hand day beacon at the point's tip: a green square board with a white border on a braced post |
 | E | poolRim | `prop.rpt_pool_rim_1` to `_5` | 4.3 to 6.2 m across, flat | rockweed and barnacles round each ledge pool, drawn to its outline; shown while the tide is below its rim |
@@ -248,8 +248,10 @@ touch them.
    that acceptable, or should those be redrawn at the frame angle?
 7. **The wreck's paint.** (Answered 12-05: rust and damaged paint, by the wreck lane.) `SternTrawlerIso_Wrecked.asset` exists, but the WreckDef's Paint is empty and
    the design note says the rig has no paint axis. Should the wreck lane set it?
-8. **The wharf house.** Is it lived in today, or the crew bunkhouse (the package's stage 2)? It is
-   drawn as a lived two-storey clapboard house unless told otherwise.
+8. **The wharf house.** (Answered 12-05, round 3: follow the ground plan; drawn.) Today's picture is
+   boarded up, boards over the windows and no night glass; the lived-in picture is kept as the
+   package's stage 2, the crew's bunkhouse, under its own name (`RptRoad_wharfHouse_bunkhouse`).
+   Is it lived in today, or the crew bunkhouse (the package's stage 2)?
 9. **Scenes not carried.** The strand crossing, the gut, the back shore with its camp, and the farm
    are not in this plan. Should any of them be added?
 10. **The ledge pools.** (Answered 12-05: yes. Drawn in group E as weed and barnacle rims round the ground plan's five pools.) They lie about 130 m from the cove marsh, so they are in the point scene,
