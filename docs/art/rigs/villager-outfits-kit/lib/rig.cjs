@@ -1,5 +1,5 @@
 'use strict';
-/* rig.cjs: the live character rig (rig 10.3, the one the editor bakes every cast skin from), loaded read-only into its own
+/* rig.cjs: the live character rig (rig 10.3 as the contract pins it, the one the editor bakes every cast skin from), loaded read-only into its own
    vm context. Nothing here edits the rig: an outfit is a plain build object handed to the rig's own render(), the same way
    CharacterOutfits.Install hands one to the editor's script host. Node 18+, built-ins only. */
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
@@ -8,7 +8,7 @@ const REPO = path.resolve(__dirname, '..', '..', '..', '..', '..');
 const RIG_DIR = 'docs/art/rigs/character/rig10/Art';
 const RIG_FILES = [RIG_DIR + '/characterIsoRig10.js', RIG_DIR + '/characterIsoRig10.poses.js'];
 /* the sha256 the shipped contract (CharacterContract10.asset, SourceRigSha256) and every committed cast skin record */
-const LIVE_RIG_SHA256 = '35f9151cd2e2f6a89442e78a2d58813698610a6e8763c1cc12eef8caff2792c8';
+const LIVE_RIG_SHA256 = 'd4137d83d4679ce231f4362513b86d44b4beebedc75556538e6330e4f62887c8';
 
 const sha256 = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
 let cached = null;
