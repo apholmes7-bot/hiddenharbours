@@ -134,8 +134,9 @@
   /* a gooseneck lamp: a bracket off the wall at n, up then out over the board, a shade and its lamp head. The game lights it (the
      lamp is in the piece's lamp list); nothing of it is painted into the night picture */
   /* a lamp of a kind (the ruling of 12-05, rounds 5 and 6): its colour is its kind's, and the kind goes with it to the sidecar.
-     Rice Point's are old fittings on an old wharf: incandescent over the shop boards and at the doors, high-pressure sodium where
-     the wharf works at night (the ice house, which ices the boats before dawn, and the weigh shed). No light is painted. */
+     Every Rice Point building is rustic (round 7: the old wharf sheds and buyers, the older houses): a painted board lit by warm
+     lamps over it, so every lamp here is incandescent. Sodium is for a lamp on a pole, and Rice Point has none. No light is
+     painted. */
   const LAMPS = { incandescent: '#ffd9a0', 'high-pressure sodium': '#ffad5a' };
   function lampOf(C, kind, e, n, z, I, r) { if (!LAMPS[kind]) throw new Error('rptHarbour: no lamp kind ' + kind); lamp(C, e, n, z, LAMPS[kind], I, r); C.lamps[C.lamps.length - 1].kind = kind; }
   function goose(C, e, n, z, reach, kind) { const p0 = [e, n - 0.02, z], p1 = [e, n - reach * 0.55, z + 0.42], q = [e, n - reach, z + 0.36];   // the head hangs just over the board's top edge
@@ -203,7 +204,7 @@
     fbox(C, W.S.M, 0.0, 7.0, 3.35, 3.45, 0.0, 0.06, 'rptGreen', { tag: 'wall.belt' });                      // the floor line of the machine room
     roof(C, -h, h, -h, h, eave, ridge, 'n', 'rptGalv', 'rptCorr', 0.3, { fascia: 'rptGreen' });
     cyl(C, 1.6, 1.2, 0.18, 6.7, 8.1, 8, 'rptGalv', { tag: 'ice.vent', top: 'rptIron' });                  // the plant's vent stack
-    wordBoard(C, o.sign || KINDS.iceHouse.sign, -1.6, -h - 0.02, 4.1, { lampAt: [0.5], lampKind: 'high-pressure sodium', board: 'rptGreen', ink: 'rptBoard', pad: 0.16 });   // a green board, cream letters: the white wall would swallow a cream one
+    wordBoard(C, o.sign || KINDS.iceHouse.sign, -1.6, -h - 0.02, 4.1, { lampAt: [0.5], board: 'rptGreen', ink: 'rptBoard', pad: 0.16 });   // a green board, cream letters: the white wall would swallow a cream one
     box(C, -3.3, -2.3, -h - 0.75, -h - 0.05, 0.0, 0.85, 'rptGalv', { tag: 'ice.condenser', tex: 'rptCorr', top: 'rptGalv' });   // the condenser by the door
     drumE(C, -3.2, -2.4, -h - 0.4, 0.55, 0.22, 8, 'rptIron', { tag: 'ice.condenser.fan', noCaps: false });
     C.door = { e: -1.4, n: -h, z: 0.05, facing: 'S' };
@@ -274,7 +275,7 @@
     F(C, [W.E.M(0.7, 0.55, -0.04), W.E.M(3.7, 0.55, -0.04), W.E.M(3.7, 1.95, -0.04), W.E.M(0.7, 1.95, -0.04)], 'rptWhite', { tag: 'weigh.hatch', tex: 'rptPlank', uv: [[0.7, 0.55], [3.7, 0.55], [3.7, 1.95], [0.7, 1.95]] });
     fbox(C, W.E.M, 0.6, 3.8, 0.45, 0.55, -0.02, 0.35, 'rptWhite', { tag: 'weigh.shelf', b: 1 });
     roof(C, -hw, hw, -hd, hd, eave, ridge, 'e', 'rptGalv', 'rptCorr', 0.25, { fascia: 'rptWhite' });
-    wordBoard(C, o.sign || KINDS.weighShed.sign, 0.3, -hd - 0.02, 2.2, { lampAt: [0.5], reach: 0.34, lampKind: 'high-pressure sodium' });
+    wordBoard(C, o.sign || KINDS.weighShed.sign, 0.3, -hd - 0.02, 2.2, { lampAt: [0.5], reach: 0.34 });
     C.door = { e: -1.1, n: -hd, z: 0.02, facing: 'S' };
     end(C, mk); };
 
@@ -369,18 +370,18 @@
   const KINDS = {
     bollard: { label: 'Timber bollard', size: [0.4, 0.4, 0.7], foot: [-0.2, 0.2, -0.2, 0.2] },
     wireReel: { label: 'Wire reel', size: [1.4, 1.1, 1.4], foot: [-0.62, 0.62, -0.55, 0.55] },
-    gearStore: { label: 'The gear store', size: [6, 5, 4.6], foot: [-3, 3, -2.5, 2.5], sign: 'GEAR STORE' },
-    iceHouse: { label: 'The ice house', size: [7, 7, 8.1], foot: [-3.5, 3.5, -3.5, 3.5], anchors: { chute: [3.5, 0.0, 4.5] }, sign: 'ICE' },
+    gearStore: { label: 'The gear store', size: [6, 5, 4.6], foot: [-3, 3, -2.5, 2.5], sign: 'GEAR STORE', era: 'rustic' },
+    iceHouse: { label: 'The ice house', size: [7, 7, 8.1], foot: [-3.5, 3.5, -3.5, 3.5], anchors: { chute: [3.5, 0.0, 4.5] }, sign: 'ICE', era: 'rustic' },
     iceChute: { label: 'The ice chute', size: [6.8, 0.6, 2.0], foot: null, mount: { host: 'iceHouse', anchor: 'chute' } },
-    harbourOffice: { label: 'The harbour office', size: [12, 8, 7.2], foot: [-6, 6, -4, 4], sign: 'HARBOUR OFFICE' },
-    netLoft: { label: 'The net loft', size: [8, 14, 8.5], foot: [-4, 4, -7, 7], sign: 'NET LOFT' },
+    harbourOffice: { label: 'The harbour office', size: [12, 8, 7.2], foot: [-6, 6, -4, 4], sign: 'HARBOUR OFFICE', era: 'rustic' },
+    netLoft: { label: 'The net loft', size: [8, 14, 8.5], foot: [-4, 4, -7, 7], sign: 'NET LOFT', era: 'rustic' },
     derrick: { label: 'The derrick (1970s, stiff-leg)', size: [9.75, 3.45, 7.2], foot: [-0.35, 0.35, -0.35, 0.35],
       colliders: [[-0.35, 0.35, -0.35, 0.35], strip([-0.25, 0.25], [-3.08, 3.08], 0.25), strip([0.25, 0.25], [3.08, 3.08], 0.25), [-0.6, 0.6, 1.1, 1.9]] },
-    weighShed: { label: 'The weigh shed', size: [3.6, 4.4, 4.3], foot: [-1.8, 1.8, -2.2, 2.2], sign: 'WEIGH SCALE' },
+    weighShed: { label: 'The weigh shed', size: [3.6, 4.4, 4.3], foot: [-1.8, 1.8, -2.2, 2.2], sign: 'WEIGH SCALE', era: 'rustic' },
     deck: { label: 'The wharf deck, a tile of its run', foot: null, tile: 'deck' },
     cribFace: { label: 'The crib face, a tile of its run', foot: null, tile: 'face' },
     fender: { label: 'A fender pile, one of the run along the face', foot: null, tile: 'face' },
   };
   for (const k in KINDS) NS.KINDS[k] = { label: KINDS[k].label, foot: KINDS[k].foot || [0, 0, 0, 0] };
-  root.RptHarbour = { revision: '1.2 (Rice Point group A, 12-05: lamp kinds)', kinds: Object.keys(KINDS), KINDS, TILE, LAMPS, lib: { turn, roof, pane, door, wordBoard, goose, lampOf, drumE, walls, hole, clipBy } };
+  root.RptHarbour = { revision: '1.3 (Rice Point group A, 12-05: lamp kinds, rustic era)', kinds: Object.keys(KINDS), KINDS, TILE, LAMPS, lib: { turn, roof, pane, door, wordBoard, goose, lampOf, drumE, walls, hole, clipBy } };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
