@@ -54,8 +54,10 @@
      ]
     }
    ],
+   "era": "mid",
    "lampKinds": {
-    "metal_halide": 7
+    "fluorescent": 3,
+    "sodium": 4
    },
    "lampsFile": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcFishPlant_exterior_lamps.json",
    "lamps": 7,
@@ -129,6 +131,7 @@
      ]
     }
    ],
+   "era": "rustic",
    "lampKinds": {
     "incandescent": 1
    },
@@ -325,6 +328,7 @@
      ]
     }
    ],
+   "era": "mid",
    "lampKinds": {
     "incandescent": 3,
     "marker": 4
@@ -679,6 +683,7 @@
      ]
     }
    ],
+   "era": "mid",
    "lampKinds": {
     "incandescent": 3
    },
@@ -1031,6 +1036,7 @@
      ]
     }
    ],
+   "era": "rustic",
    "lampKinds": {
     "incandescent": 3
    },
@@ -1357,6 +1363,7 @@
      ]
     }
    ],
+   "era": "rustic",
    "lampKinds": {
     "incandescent": 1
    },
@@ -1710,6 +1717,7 @@
      ]
     }
    ],
+   "era": "rustic",
    "lampKinds": {
     "incandescent": 1
    },
@@ -2065,6 +2073,7 @@
      ]
     }
    ],
+   "era": "rustic",
    "lampKinds": {
     "incandescent": 1
    },
@@ -2413,6 +2422,7 @@
      ]
     }
    ],
+   "era": "rustic",
    "lampKinds": {
     "incandescent": 1
    },
@@ -2769,6 +2779,7 @@
      ]
     }
    ],
+   "era": "rustic",
    "lampKinds": {
     "incandescent": 1
    },
@@ -3122,6 +3133,7 @@
      ]
     }
    ],
+   "era": "rustic",
    "lampKinds": {
     "incandescent": 1
    },
@@ -3475,6 +3487,7 @@
      ]
     }
    ],
+   "era": "rustic",
    "lampKinds": {
     "incandescent": 1
    },
@@ -3829,6 +3842,7 @@
      ]
     }
    ],
+   "era": "rustic",
    "lampKinds": {
     "incandescent": 1
    },
@@ -4179,6 +4193,7 @@
      ]
     }
    ],
+   "era": "rustic",
    "lampKinds": {
     "incandescent": 1
    },
@@ -4529,6 +4544,7 @@
      ]
     }
    ],
+   "era": "rustic",
    "lampKinds": {
     "incandescent": 1
    },
@@ -4879,8 +4895,9 @@
      ]
     }
    ],
+   "era": "rustic",
    "lampKinds": {
-    "sodium": 4
+    "incandescent": 4
    },
    "lampsFile": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_cold_store_lamps.json",
    "lamps": 4,
@@ -5254,6 +5271,7 @@
      ]
     }
    ],
+   "era": "mid",
    "lampKinds": {},
    "lampsFile": "Assets/_Project/Art/Sprites/NineMileCreek/Yard/SetPiece_shed_lamps.json",
    "lamps": 0,
