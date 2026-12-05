@@ -39,9 +39,11 @@ week**:
 1. **You run out of new things to do on the island in about two weeks of game time.** About 15 activities work
    today (dig, fish, row, haul pots, crew on Monique's boat, sell, shop, mend the dory, cook, talk and give
    gifts, three quests, supply errands, photograph the seals, sleep, explore). Stardew's town and farm give a
-   player more than 40 on an ordinary day by the second season. Many of the missing ones are **half built**
-   here: the code or data exists but isn't connected to the game (mussel and oyster picking, special orders,
-   farm plots, the notice board, the clothing rack, sitting on benches).
+   player more than 40 on an ordinary day by the second season. Some of the missing ones are **half built**
+   here: a piece of code or data exists, but it isn't connected to the game (mussel and oyster picking, special
+   orders, farm plots, the notice board, the clothing rack, sitting on benches). **A local check by the
+   coordinator (2026-12-05) found none of the six is cheap to finish.** Only mussels and oysters are close
+   (about a day). The others need a pose, a page, art or a whole new system. See §10.
 2. **The home is the biggest hole.** You can sleep at Ginny's, buy a camper for ₲900 that does nothing yet, or
    buy the red saltbox for ₲6,000 that has no inside. There is no decorating, no garden you work yourself, no
    workshop, no shed and no animals. In Stardew the farm *is* the long game. Here the homestead has to carry
@@ -58,21 +60,24 @@ week**:
    to the mainland for better prices and choice, but never has to.
 
 **What would fix it, in order** (section 10):
-1. **Connect what is half-built** (mussels and oysters, special orders, the notice board, farm plots, sitting,
-   the clothes rack, gas on the store shelf, a buyer for every catch). Cheap, and it roughly doubles the
-   things to do.
-2. **Build the homestead:** the camper and then a house you can furnish, a garden you work, a shed that becomes
-   a workshop, hens, and the flake yard for salting fish.
-3. **Give the island a year:** one weekly island evening (at The Dory & Lantern), four seasonal gatherings,
+1. **Mussels and oysters first** (about a day), then gas on the store shelf and a buyer for every catch.
+2. **Build the homestead.** The owner ruled that the player's home is the next big piece after the deckhand
+   work: the camper and then a house you can furnish, the kitchen garden (next milestone), hens, a shed that
+   becomes a workshop, and the flake yard for salting fish.
+3. **Finish the other half-built pieces as their blockers clear:** benches wait for a sitting pose, special
+   orders wait for #1573, the clothes rack needs a try-on page and garment art, and the notice board needs a
+   requests system.
+4. **Give the island a year:** one weekly island evening (at The Dory & Lantern), four seasonal gatherings,
    personal stories for each islander, Rose's mail.
-4. **Give it long goals:** the "Mending List" of island buildings to put right (the wharf stage, the fog bell,
-   the hall, finally the cannery), bigger boats you can keep at the island, the lobster licence, and the
+5. **Give it long goals:** Rose's list of island buildings to put right (the wharf stage, the fog bell, the hall,
+   the deeper berth, finally the cannery), bigger boats you can keep at the island, the lobster licence, and the
    collections in the Notebook and photo album.
 
-**What I need from you** is in section 12. The biggest calls: (Q1) can things sold "in Nine Mile Creek only" be
-**ordered** from the island; (Q2) a deeper island berth so a Cape Islander can live at St Peters; (Q3) whether
-the island gets its own seasonal gatherings and what they are; (Q4) whether hens or a goat belong on an island
-homestead.
+**Your answers (2026-12-05)** are recorded in section 12. In short: the island store may order mainland goods
+(slower and dearer); a deeper berth is a later, earned restoration goal; four island gatherings and a weekly
+tavern evening, names still open (three candidates each in §3.7); hens first, a dog later, no larger animals
+yet; drum diesel at an island fuel shed; Rose's list restores buildings; courtship later; the kitchen garden in
+the next milestone.
 
 ---
 
@@ -100,7 +105,7 @@ homestead.
 |---|---|---|---|
 | 06:00 wake | Wake in Ginny's upstairs room; eat; cook at a stove (7 recipes) | built | `World/InteriorBed.cs` (2 in scene), `Core/Food/RecipeRunner.cs`, `Player/CookingStationFixture.cs`, `Data/Resources/Recipes` (7), `Food` (11) |
 | Low water (twice a day, moves ~50 min a day) | Dig clams on the bared flats with a shovel ("two squirting holes") | built | `Fishing/ClamDig.cs`, `ClamDigger.cs`; 76 clam objects in the scene |
-| Low water | Pick mussels and oysters by hand | **code, not connected** | `Fishing/PickingBedSession.cs`, `Data/PickingBeds/StPeters*.asset` (2); no caller. Backlog M3-16a ("NOW", owner 2026-11-13) |
+| Low water | Pick mussels and oysters by hand | **code, not connected** | `Fishing/PickingBedSession.cs`, `Data/PickingBeds/StPeters*.asset` (2). The rule is tested, but nothing hosts it, no beds are placed and pick counts are not saved (coordinator check 2026-12-05). Backlog M3-16a ("NOW", owner 2026-11-13) |
 | Store hours 07–19 | Buy a rod, shovel, bucket, rake, tongs, bait, clam and cod licences, bread, oatcakes, beans, soap, ice | built | `Data/Shops/StPetersGeneral.asset`, 21 catalog rows for `seller.leblancs`; `Economy/GearShop.cs`, `BaitShop.cs`, `SupplyShop.cs` (5), `LicenseVendor.cs` (2) |
 | Any time | Sell the catch you carry at the store counter (the island's low price, 0.6) | built | `Economy/FishBuyer.cs`, `WharfSellPoint.cs`, `Market.cs`; `MarketId.StPetersStore` |
 | Any tide | Fish from the wharf head with a rod (5 species); jig | built | `Fishing/FishingController.cs`, `JigWork.cs`; `Data/Fish/StPetersWharfHead` |
@@ -166,9 +171,9 @@ the store's catalogue. *Sea earns; land compounds* (`land-crafting-and-interiors
 | A room-by-room home model: kitchen, wash, bed, sitting room, mud room (gear and oilskins), workshop, cellar — SPD-10 | P2 | must | M2 | world-content + ui-ux | M | see §8 |
 | Furniture placement and decorating on the metric grid (M2-26) — SPD-11 | P2, P3 | must | M2 (M2-26) | gameplay-systems + ui-ux | L | settee, rugs, shelves, lamps, pictures, curtains, wardrobe, stove variants (`home-furniture-audit.md`) |
 | Furniture and home goods sold on the island: a catalogue at the store, delivered on the supply run — SPD-12 | P2, P3 | must | M2 | economy-sim | M | catalogue book prop; icons |
-| Farm verbs: dig, sow, water, weed, harvest on Ginny's plot, then a field of your own — SPD-06 | P2, P4 | must | M2 (kitchen garden; `land-crafting` §6 leaves M2/M3 open) | gameplay-systems + economy-sim | M | 4 crops × growth stages, tilled soil, seed packets |
+| Farm verbs: dig, sow, water, weed, harvest on Ginny's plot, then a field of your own. Today the plots run only a villager's fixed rotation, with no player verbs and no saved crops, so this is a new system with a save change — SPD-06 | P2, P4 | must | **next milestone (owner, 2026-12-05)** | gameplay-systems + economy-sim | L | 4 crops × growth stages, tilled soil, seed packets |
 | More crops by season (potatoes, turnips, cabbage, carrots exist; add peas, beans, kale, rhubarb, strawberries, onions, garlic) | P1, P2 | should | M2 | economy-sim | S each | growth stages |
-| Hens (eggs), later a goat or a sheep (wool) — SPD-17 | P2, P3, P4 | should (pending Q4) | M2 hens; goat M3 | gameplay-systems + economy-sim | M | coop, hen walk/peck, eggs, feed sack |
+| Hens (eggs) first; a dog as a companion later; **no larger animals yet** (owner, 2026-12-05) — SPD-17 | P2, P3, P4 | should | M2 hens; dog later | gameplay-systems + economy-sim | M | coop, hen walk/peck, eggs, feed sack; dog later |
 | The fish store / shed → workshop: mend pots, build buoys, tie gangions, paint your buoy colours — SPD-15 | P2, P4 | should | M2 | gameplay-systems | M | workbench, pot frame, buoy rack, paint pots |
 | The flake and the salt barrel: split, salt, dry cod on the island's flake yard (M2-22) — SPD-14 | P1, P2, P4 | must | M2 (M2-22) | economy-sim | M | flake with fish in 4 drying states, salt barrel, splitting table |
 | Woodpile and stove fuel in winter (warm house = comfort) | P1, P5 | could | M2 | gameplay-systems | S | woodpile states, axe, chopping block |
@@ -191,7 +196,7 @@ weather**, and spring lows show the best of it.
 
 | Gap | Pillar | Priority | Milestone | Role | Size | Art |
 |---|---|---|---|---|---|---|
-| Wire mussel and oyster picking (already backlog M3-16a "NOW") | P1, P2 | must | M2 in practice (backlog id M3-16a) | gameplay-systems + world-content | S–M | picking bed states (beds exist in terrain: Musselbed, Oysterreef) |
+| Wire mussel and oyster picking (already backlog M3-16a "NOW"): host the tested rule, place the beds, save pick counts. **First to be done; about a day** (coordinator check 2026-12-05) | P1, P2 | must | M2 in practice (backlog id M3-16a) | gameplay-systems + world-content | S | beds show with the existing seaweed art for now; picking bed states later |
 | Shore forage by season: berries (wild strawberry, blueberry, huckleberry, raspberry, partridgeberry, cranberry), dulse and Irish moss, fiddleheads, rose hips, chanterelles — SPD-07 | P1, P3 | must | M2 | gameplay-systems + world-content | M | picked/unpicked states for the 3 berry plants already drawn; new: fiddlehead, dulse, rose hip, mushroom |
 | Beachcombing after storms and on spring lows: sea glass, floats, bottles (some with a note), rope, driftwood, wreck pieces — SPD-16 | P1, P5 | should | M2 | gameplay-systems + world-content | M | ~20 small find icons, a wrack-line overlay |
 | Seasonal and time-of-day fish for St Peters: smelt in the Lock, gaspereau in the spring run, mackerel schools in High Summer, night-biting eels and hake, rain-favoured trout in a brook | P1 | should | M2 | world-content + economy-sim | S per species | fish sprites (see `fish-sprites-owed.md`) |
@@ -245,7 +250,7 @@ Stories come out at the wharf, the store, the tavern and the fire pit, never thr
 | More gift tastes (3–5 loved, liked, disliked per person; seasonal loves) | P3 | should | M2 | world-content | S | — |
 | NPCs react to what the player does (first lobster, a grounding, the cannery's restart) | P3, P5 | should | M2 | world-content | M | — |
 | The tavern flat via the keeper relationship (decided; build owed) | P2, P3 | must | M2 | world-content | M | flat and bar kit coming (#1688) |
-| Courtship / partner | P3 | could (open in `npcs-and-routines.md` §8) | M3 or later | world-content | L | — |
+| Courtship / partner | P3 | **not planned: to be decided later (owner, 2026-12-05)** | — | — | — | — |
 
 ### 3.5 Town progression (community projects the player helps restore)
 
@@ -267,11 +272,13 @@ with the player.
 | The square's hall or the school's roof | the weekly island evening moves indoors in winter | P3 | M2 | world-content | M | hall/school interior, roof states |
 | The light station's fog bell and paint | Alban's story; a foghorn you hear in fog (P1) | P1, P3 | M2 | world-content + audio | S | bell, paint states (light station interiors coming #1667) |
 | The footbridge and the bar markers | safer crossings; a faster bar walk | P1, P5 | M2 | world-content | S | (footbridge exists) |
-| The island berth deepened / a float added (pairs with Q2) | a Cape Islander can live at St Peters | P2 | M2 (M2-45 decking) | gameplay-systems | M | wharf tile kit (M2-46) |
-| A fuel shed with a hand pump (drums from the freight call) | island fuel for bigger boats | P2 | M2 | economy-sim | M | fuel shed, drum rack, hand pump |
+| The island berth deepened / a float added (owner: yes, **later and earned**, a restoration goal, not a starting feature) | a Cape Islander can live at St Peters | P2 | M2 late (M2-45 decking) | gameplay-systems | M | wharf tile kit (M2-46) |
+| A fuel shed with a hand pump (owner: yes, drum diesel, **limited and dearer**, restocked by the supply boat) | island fuel for bigger boats | P2 | M2 | economy-sim | M | fuel shed, drum rack, hand pump |
 | The cannery (M3-30): restart, employ the hands | the island's long arc; staff | P2, P3, P4 | **M3** | economy-sim + world-content | L | cannery interior, machinery |
 
-SPD-21 proposes the list itself (M2) with the first four items; the cannery stays M3.
+SPD-21 proposes the list itself (M2) with the first four items; the cannery stays M3. **Owner, 2026-12-05:
+yes, a list kept by Rose at the post office is how island buildings get restored; the cannery is the big later
+one.** The name "the Mending List" is a placeholder.
 
 ### 3.6 Collections (fish log, birds and photography, finds)
 
@@ -301,15 +308,17 @@ Father Tomas at NMC in the docs, with "where an event system lives" unresolved; 
 birthdays and weekly rhythms (the saloon on Fridays).
 
 **Equivalent here:** **island days**, small and local, tied to the work and the sea, each one a reason to be on
-the island on that date. Proposed as SPD-23 and SPD-24 (names are placeholders for the owner):
+the island on that date. Proposed as SPD-23 and SPD-24. **Owner, 2026-12-05: yes to four island gatherings and
+a weekly evening at The Dory & Lantern; the names are not decided.** The working names below are placeholders,
+each with three candidates for the owner to choose from (or replace):
 
-| Season | Island day (placeholder) | What happens | Pillar |
-|---|---|---|---|
-| Every week | **Lantern Night at The Dory & Lantern** (the island's evening) | music, a story told, a darts or cribbage table, the week's catch talked over | P3 |
-| Early Spring ("Breakup") | **Setting Day** (the lobster season opens: `LobsterStPeters` early spring day 15) | every island boat loads pots at dawn; the player helps or races to set; a supper after | P1, P2, P3 |
-| High Summer ("Open Water") | **The Dory Pull** | dory rowing races round the Whelps; a chowder on the square | P1, P3, P5 |
-| The Turn ("Fall Run") | **Flake Yard Supper** | the year's salt fish and garden brought in; a long table on the square; the Mending List's progress read out | P2, P3 |
-| Hard Winter ("Lock") | **The Light Walk** | lanterns carried to the light station on the longest night; Alban's tower open; skating on the pond | P1, P3 |
+| Season | Island day (placeholder) | Three name candidates | What happens | Pillar |
+|---|---|---|---|---|
+| Every week | **Lantern Night** at The Dory & Lantern | Lantern Night · Kitchen Party Night · Story Night | music, a story told, a darts or cribbage table, the week's catch talked over | P3 |
+| Early Spring ("Breakup") | **Setting Day** (the lobster season opens: `LobsterStPeters` early spring day 15) | Setting Day · Dumping Day · First Haul | every island boat loads pots at dawn; the player helps or races to set; a supper after | P1, P2, P3 |
+| High Summer ("Open Water") | **The Dory Pull** | The Dory Pull · Whelps Regatta · Open Water Day | dory rowing races round the Whelps; a chowder on the square | P1, P3, P5 |
+| The Turn ("Fall Run") | **Flake Yard Supper** | Flake Yard Supper · Fall Run Supper · Harvest Table | the year's salt fish and garden brought in; a long table on the square; the progress of Rose's list read out | P2, P3 |
+| Hard Winter ("Lock") | **The Light Walk** | The Light Walk · Long Night Lanterns · Keeper's Night | lanterns carried to the light station on the longest night; Alban's tower open; skating on the pond | P1, P3 |
 
 | Gap | Pillar | Priority | Milestone | Role | Size | Art |
 |---|---|---|---|---|---|---|
@@ -325,7 +334,7 @@ the island on that date. Proposed as SPD-23 and SPD-24 (names are placeholders f
 | **Evenings** | lanterns, fire pit roll | The Dory & Lantern (cards, darts, stories, a meal), evening fishing for night species, a hall night with music, star-watching from the light | P3 | must | M2 | world-content | M |
 | **Rainy days** — SPD-26 | nothing different | mend gear in the shed, cook, read at the school (Eileen's evening class teaches chart and knots → Knowledge entries), tavern by day, rain-only finds (worms for bait, mushrooms), fish that bite in rain | P1, P3 | must | M2 | world-content + gameplay-systems | M |
 | **Winter** — SPD-27 | nothing built | the Lock: ice fishing (M2-47), pond ice harvest, pot building for spring, the boat on the slip for painting, the Light Walk, storms watched from the light | P1, P4, P5 | must | M2 | gameplay-systems + world-content | L |
-| **Notice board** — SPD-02 | a prop | Marguerite and Rose pin requests: "a bucket of mussels by Thursday", "help Basil haul out", supply errands, a lost cat; rewards in coin and friendship | P3 | must | M2 | world-content + ui-ux | M |
+| **Notice board** — SPD-02 | a prop only; no requests system behind it (a new system) | Marguerite and Rose pin requests: "a bucket of mussels by Thursday", "help Basil haul out", supply errands, a lost cat; rewards in coin and friendship | P3 | must | M2 | world-content + ui-ux | M |
 | **Mail** — SPD-03 | one letter (Ned's) | Rose's post office: letters from islanders (thanks, recipes, invitations to island days), catalogue deliveries, the occasional letter from the mainland | P3 | should | M2 | world-content + ui-ux | M |
 | **Money sinks** | licences, rod, bait, food, dory, homes | decor and furniture; plot and field; hens; workshop tools; Mending List; the lobster licence (very dear, limited); bigger boats; fuel; boat upkeep; island days' contributions | P2 | should | M2 (M4-08 for end-game balance) | economy-sim | S each |
 
@@ -337,13 +346,13 @@ the island on that date. Proposed as SPD-23 and SPD-24 (names are placeholders f
 
 | | Year 1 | Year 2 | Year 3 and on |
 |---|---|---|---|
-| **Boat** | dory (mended), then a skiff ordered to the island | Cape Islander kept at the deepened island berth (Q2) | lobster boat with own licence; a second boat with a hired hand (M3) |
+| **Boat** | dory (mended), then a skiff ordered to the island | Cape Islander kept at the deepened island berth (later, earned) | lobster boat with own licence; a second boat with a hired hand (M3) |
 | **Licences** | clam, cod; lobster under the old fisher | crab (limited), more finfish | own lobster licence from Alphonse Doiron |
 | **Home** | Ginny's room → camper | red saltbox furnished; garden; hens | upgrades, field, workshop at full kit; home extension (M3) |
 | **Land** | Ginny's kitchen plot | homestead field | own lot (M3-28) |
 | **Making** | cooking | salt fish, smokehouse, pots in the shed | preserves; all recipes; island-sourced pots for a fleet |
-| **People** | meet everyone; Acquaintance | Friend: their stories; the tavern flat | Close: last stories; partner (if ruled) |
-| **Town** | Mending List: footbridge, fog bell | wharf stage, hall roof, fuel shed | the cannery restart (M3), employing the hands |
+| **People** | meet everyone; Acquaintance | Friend: their stories; the tavern flat | Close: last stories (courtship decided later, not planned) |
+| **Town** | Rose's list: footbridge, fog bell | wharf stage, hall roof, fuel shed | the cannery restart (M3), employing the hands |
 | **Collections** | first species, first birds | island CAUGHT list half full; finds | full island lists; island legends |
 | **Calendar** | first time at each island day | island days with new parts (the Dory Pull's second division) | the player hosts or sponsors an island day |
 
@@ -360,7 +369,7 @@ is the Stardew shape: routine you enjoy, with goals that change what the routine
 
 1. **The island gate** (built: Ginny's word, day 7+).
 2. **Licences:** clam → cod → crab (limited) → lobster (limited, dear).
-3. **Boat:** dory → skiff → Cape Islander (needs Q2's berth) → lobster boat.
+3. **Boat:** dory → skiff → Cape Islander (needs the deeper berth, a later restoration goal) → lobster boat.
 4. **Home:** room → camper → saltbox → upgrades (M3).
 5. **Friendship stages:** each opens a story, a recipe, the tavern flat.
 6. **Mending List:** each item opens a place, a price or a routine.
@@ -394,7 +403,7 @@ trap stacks and signs; the berry bushes.
 
 | Gap | Pillar | Priority | Milestone | Role | Size |
 |---|---|---|---|---|---|
-| Sit on every bench and chair (time passes, a line from whoever sits beside you) — SPD-01 | P3 | must | M2 | gameplay-systems | S |
+| Sit on every bench and chair (time passes, a line from whoever sits beside you). Sitting works for only one seat type today and there is **no sitting pose**: this waits for the pose — SPD-01 | P3 | must | M2 | gameplay-systems + art-director (pose) | M |
 | Knock-doors that answer (the keeper or Odile comes to the door at set hours) | P3 | should | M2 | world-content | S |
 | Read signs, the notice board, the crossing board (Words exist: 6 island sign texts) | P1, P3 | must | M2 | ui-ux | S |
 | Small verbs: pet the dog, ring the fog bell, light a lantern, hang washing, kick a float on the beach | P3 | could | M2 | gameplay-systems | S each |
@@ -413,19 +422,19 @@ trap stacks and signs; the berry bushes.
 | Sell lobster | yes, through the old fisher (0.6 share) | NMC wharf market | extra | later own-licence sale to an island buyer boat (planned) |
 | Sell crab | only through the general sale | NMC | gap | SPD-13: a buyer for every island catch |
 | Bait, small tackle | yes (capelin on the shelf; 6 more baits on file; #1573 adds 4) | NMC | extra | keep |
-| Pots / traps | **no** (Basil's 2 lent pots) | NMC yard ₲120 / ₲60 | **forced trip** | SPD-12: order through the store; SPD-15: build your own in the shed |
-| Boats beyond the dory | **no** | NMC yard | **forced trip** | Q1: order a skiff; delivered by the freight call; Q2 for a bigger berth |
-| Outboard | **no** (Hector, NMC) | NMC | **forced trip** | Q1: order through the store |
+| Pots / traps | **no** (Basil's 2 lent pots) | NMC yard ₲120 / ₲60 | **forced trip** | SPD-12: order through the store (ruled yes); SPD-15: build your own in the shed |
+| Boats beyond the dory | **no** | NMC yard | **forced trip** | order a skiff through the store (ruled yes); the deeper berth is a later, earned goal |
+| Outboard | **no** (Hector, NMC) | NMC | **forced trip** | order through the store (ruled yes) |
 | Repair | dory mend only | NMC yard | forced trip after the dory | SPD-18: island upkeep on the slip; big repairs stay NMC (extra) |
 | Fuel (gas) | **no** (gas good on file, shelf planned in living-economy slice 2) | NMC pumps, Route 91 | **forced trip** for any motor | SPD-13: jerry cans on the store shelf (planned); fuel shed later |
-| Fuel (diesel) | never, by ruling | NMC | forced for diesel boats | Q1: drums on the weekly freight call to the fuel shed |
+| Fuel (diesel) | never at the store | NMC | forced for diesel boats | ruled yes: drum diesel at an island fuel shed, limited and dearer, restocked by the supply boat |
 | Licences | clam, cod | NMC (cod) | met | crab and lobster per ruling (limited; Alphonse in NMC is a decided beat) |
 | Food | yes | — | met | garden, hens, forage add more |
 | Storage | yes (Ginny's) | — | met | camper, saltbox, cellar |
 | A bed | yes | — | met | — |
-| Clothing | data only (`StPetersGeneralRack`) | — | gap | SPD-12: place the rack |
+| Clothing | data only (`StPetersGeneralRack`) | — | gap | SPD-12: the rack needs a try-on page, a rack picture and worn garment art |
 | Furniture, home goods | **no** | nowhere today | gap | SPD-12: the catalogue |
-| Electronics, instruments | **no**, by ruling 2026-11-23 | NMC wholesaler | forced trip | Q1: order, or accept as an extra |
+| Electronics, instruments | **no**, by ruling 2026-11-23 | NMC wholesaler | forced trip | order through the store (ruled yes), slower and dearer |
 | Crew / staff | no | M3 everywhere | M3 | island hands from the cannery restart (M3) |
 | Banking / loans | no | nowhere | not needed | — |
 | People to see | yes (8 talk, 7 to come) | NMC cast | extra | — |
@@ -435,11 +444,10 @@ trap stacks and signs; the berry bushes.
 
 **The island passes for the first week and fails after it.** The hard pushes are **fuel, pots, boats, engines and
 furniture**. Two owner rulings make some of this deliberate ("boat hardware sold in Nine Mile Creek only";
-"the depth sounder moved off the island"). This audit does not overrule them. It asks (Q1) whether **ordering
-from the island** keeps the spirit of those rulings: the goods still *come from* Nine Mile Creek, on Junior's run
-or a weekly NPC freight call at high water (`st-peters-living-economy.md` decision Q6 already leans to a weekly
-freight call). The player waits days and pays a delivery cost, so a trip to the mainland is still the faster,
-cheaper choice: **a pull, not a push.**
+"the depth sounder moved off the island"). **The owner ruled on 2026-12-05 that the island store may order
+goods sold in Nine Mile Creek only, delivered days later on the supply run and dearer than buying there.** The
+goods still *come from* Nine Mile Creek, so the mainland stays the fast, cheap route: **a pull, not a push.**
+Diesel comes by drum to an island fuel shed, limited and dearer, restocked by the supply boat.
 
 ### 6.3 What the other regions offer (for balance)
 
@@ -518,13 +526,29 @@ Nothing here needs the offshore or freight tiers.
 
 ## 10. Proposed order of work
 
-| Wave | What | Why first | Items |
+> **Corrected 2026-12-05.** The first draft called the six half-built items cheap. A local check by the
+> coordinator found that none is. The corrected readings are below, and the waves now follow the owner's ruling
+> that **the player's home is the next big piece after the deckhand work**.
+
+**The six half-built items, as checked:**
+
+| Item | What exists | What is missing | Corrected size | When |
+|---|---|---|---|---|
+| Mussels and oysters (M3-16a) | the rule, tested | nothing hosts it; no beds placed; pick counts not saved | **S (about a day)** | **first**; beds show with the existing seaweed art for now |
+| Benches (SPD-01) | sitting for one seat type | a sitting pose; the other seat types | M | waits for the pose |
+| Special orders | the order book, 6 lines | a counter page and pick-up; 3 of the 6 lines retire under the bait ruling (#1573) | M | after #1573 |
+| Clothes rack (in SPD-12) | rack data | a try-on page, a rack picture, worn garment art | M (plus art) | with the clothing work (CW-04) |
+| Notice board (SPD-02) | a prop | a requests system | M (a new system) | wave 4 |
+| Farm plots (SPD-06) | a villager's fixed rotation | player verbs; saved crops | **L (a new system with a save change)** | next milestone, inside the homestead wave |
+
+| Wave | What | Why in this place | Items |
 |---|---|---|---|
-| **1. Connect what is half-built** | sit, notice board, mail stub, picking beds (M3-16a), special orders, gas on the shelf, crab buyer, clothes rack, farm verbs on Ginny's plot, berry forage | code or data already exists; each is small; roughly doubles the island's daily activities | SPD-01, -02, -06, -07, -12, -13, M3-16a |
-| **2. The people** | days for the 7 Def-only islanders and the keeper; dialogue depth; personal stories | P3 is the canon's heart and the island's real draw; the outfits are already coming | SPD-04, -05, -19, -20 |
-| **3. The homestead** | camper, saltbox interior, room model, decorating, the catalogue, the flake, the shed | the long game needs a home to grow | SPD-08, -09, -10, -11, -12, -14, -15 |
-| **4. The year** | event system, island days, Lantern Night, rainy days, winter verbs | gives every season its reason | SPD-03, -23, -24, -26, -27 |
-| **5. Long goals** | Mending List, island berth and fuel shed (Q1/Q2), boat upkeep, collections, secrets, hens | the years test | SPD-16, -17, -18, -21, -22, -25 |
+| **1. The one close item, and island supply** | mussels and oysters; gas on the store shelf; a buyer for every catch; berry forage | the only half-built piece that is near done; supply gaps block the "never have to leave" test | M3-16a, SPD-13, SPD-07 |
+| **2. The homestead** (after the deckhand work, by ruling) | camper, saltbox interior, room model, decorating, the catalogue (with mainland orders, ruled yes), the kitchen garden (next milestone), hens, the flake, the shed | the owner's next big piece; the long game needs a home to grow | SPD-08, -09, -10, -11, -12, -06, -17, -14, -15 |
+| **3. The people** | days for the 7 Def-only islanders and the keeper; dialogue depth; personal stories | P3 is the canon's heart; the outfits are already coming | SPD-04, -05, -19, -20 |
+| **4. The year** | event system, island days and Lantern Night (names to choose), rainy days, winter verbs, the notice board, mail | gives every season its reason | SPD-23, -24, -26, -27, -02, -03 |
+| **5. Long goals** | Rose's list (ruled yes), the fuel shed with drum diesel (ruled yes), the deeper berth (later, earned), boat upkeep, collections, secrets | the years test | SPD-21, -28, -18, -16, -22, -25 |
+| **as blockers clear** | benches (after the sitting pose), special orders (after #1573), clothes rack (after the try-on page and garment art) | each waits on another piece of work | SPD-01, special orders, SPD-12 rack |
 | **later (M3)** | cannery restart, home extension, own lot, mussel lease, island staff | needs M3 systems | M3-16, M3-27–30 |
 
 ---
@@ -536,55 +560,61 @@ Nothing here needs the offshore or freight tiers.
 
 | ID | Title | Owner | What | Acceptance | Pillar | MS | Size |
 |---|---|---|---|---|---|---|---|
-| SPD-01 | Sit on island benches and chairs | gameplay-systems | Add the existing `SitPoint` to every St Peters bench and chair prefab | Player can sit on all 11 benches and 13 chairs; time passes at the hourly rate while sitting; a seated NPC nearby may say a line | P3 | M2 | S |
-| SPD-02 | The square's notice board takes requests | world-content + ui-ux | Board shows 1–3 requests from islanders (bring X by day Y); data-driven `RequestDef`; reward coin + friendship | Requests are Defs; deterministic from seed + day; board readable on interact; completing one pays and records friendship; save holds open requests | P3 | M2 | M |
+| SPD-01 | Sit on island benches and chairs | gameplay-systems + art-director | Needs a sitting pose first; then extend `SitPoint` beyond its one seat type to every St Peters bench and chair | Player can sit on all 11 benches and 13 chairs with a sitting pose; time passes at the hourly rate while sitting; a seated NPC nearby may say a line | P3 | M2 (after the pose) | M |
+| SPD-02 | The square's notice board takes requests | world-content + ui-ux | A new requests system: the board shows 1–3 requests from islanders (bring X by day Y); data-driven `RequestDef`; reward coin + friendship | Requests are Defs; deterministic from seed + day; board readable on interact; completing one pays and records friendship; save holds open requests | P3 | M2 | M |
 | SPD-03 | Rose's mail | world-content + ui-ux | Letters delivered to the player's home mailbox: thanks, recipes, island-day invites, catalogue deliveries | `LetterDef` data; mailbox interact reads them; letters triggered by flags/friendship/date; save holds read state | P3 | M2 | M |
 | SPD-04 | Give every islander a day | world-content | Routines for Theresa, Angus, Dougie, Rene, Paul, Monique (shore), Lucie, Sam and the tavern keeper (village plan V2) | Each has a `RoutineDef` keyed to clock and weekday; all reach their stations on the lane tree; `StPetersInhabitantsTests` premise updated | P3 | M2 | M |
 | SPD-05 | Seasonal and weather dialogue for islanders | world-content | ~40 lines each by year 1 across season, weather, time and stage | Lines are data; selection is deterministic; content-validation passes | P3 | M2 | L |
-| SPD-06 | Work Ginny's kitchen plot | gameplay-systems + economy-sim | Place `GinnyKitchenPlot`; verbs: dig, sow, water, weed, harvest on `FarmService` | Crops grow by day tick; season limits respected; produce is a sellable/cookable item; saved | P2, P4 | M2 | M |
+| SPD-06 | Work Ginny's kitchen plot | gameplay-systems + economy-sim | A new system: today `FarmService` runs only a villager's fixed rotation. Place `GinnyKitchenPlot`; player verbs dig, sow, water, weed, harvest; crops saved (a save change, lead-architect sign-off) | Crops grow by day tick; season limits respected; produce is a sellable/cookable item; crops saved with a migration | P2, P4 | next milestone (owner, 2026-12-05) | L |
 | SPD-07 | Shore and barren forage by season | gameplay-systems + world-content | Harvest fields on the berry `Plants5` assets; new forage Defs (fiddleheads, dulse, rose hips, mushrooms) | Forage regrows on a deterministic schedule; season and tide gated; items sell and cook | P1, P3 | M2 | M |
 | SPD-08 | The camper is a home | world-content + economy-sim | Finish `camper-home-plan.md` slices 1–6 | Deed, storage, bed sets the respawn/save point; plan's own acceptance | P2 | M2 | M |
 | SPD-09 | Move into the red saltbox | world-content | Interior from the existing room sheet; Rose's move per the HomeDef | Buying it opens a furnished-basic interior; Rose's routine moves; saved | P2, P3 | M2 | M |
 | SPD-10 | A home is rooms | world-content + ui-ux | A room model (kitchen, wash, bed, sitting, mud room, workshop, cellar) that sets what a home can hold and its comfort | Room types are data; each home lists its rooms; comfort sums per room | P2 | M2 | M |
 | SPD-11 | Furnish and decorate (M2-26) | gameplay-systems + ui-ux | Place, turn and move furniture on the metric grid in a home you own | Placement saved; collisions honoured; comfort updates; no per-frame allocations | P2, P3 | M2 | L |
-| SPD-12 | The store's catalogue | economy-sim | Order furniture, clothing, pots and (if Q1) boat hardware from Marguerite; delivered on the supply run or the freight call | Catalogue rows are data; delivery day deterministic from the supply schedule; delivered goods appear at the store or home; the clothing rack placed | P2, P3 | M2 | M |
-| SPD-13 | A buyer and a supply for every island need | economy-sim | Crab buyer; jerry-can gas on the store shelf (living-economy slice 2); later the fuel shed with diesel drums | Every catch type has an island buyer; gas buyable at the store with stock that follows the back room | P2 | M2 | M |
+| SPD-12 | The store's catalogue | economy-sim (+ ui-ux, art-pipeline for the rack) | Order furniture, clothing, pots and mainland goods (boat hardware, the outboard, instruments) from Marguerite; delivered days later on the supply run, dearer than buying in Nine Mile Creek (ruled yes 2026-12-05). The clothes rack needs a try-on page, a rack picture and worn garment art | Catalogue rows are data; delivery day deterministic from the supply schedule; island price above the NMC price; delivered goods appear at the store or home | P2, P3 | M2 | M (rack: + art) |
+| SPD-13 | A buyer and a supply for every island need | economy-sim | Crab buyer; jerry-can gas on the store shelf (living-economy slice 2); later the fuel shed with drum diesel, limited and dearer, restocked by the supply boat (ruled yes 2026-12-05) | Every catch type has an island buyer; gas buyable at the store with stock that follows the back room; diesel stock limited and priced above NMC | P2 | M2 | M |
 | SPD-14 | Salt fish on the flake (M2-22, island first) | economy-sim | Split, salt, dry cod on the flake yard; weather affects drying | Drying is a pure function of time + weather; salt fish keeps and sells higher; rain sets it back | P1, P2, P4 | M2 | M |
 | SPD-15 | The shed becomes a workshop | gameplay-systems | Mend and build pots, buoys, gangions; paint your buoy colours | Recipes are data; built pots work as bought ones; winter is the natural season | P2, P4 | M2 | M |
 | SPD-16 | Beachcombing and finds | gameplay-systems + world-content | A wrack line after storms and on spring lows; ~20 finds; a Finds page; Eileen's shelf | Finds deterministic from seed + date + weather; page fills; giving a find to Eileen shows it on the shelf | P1, P3 | M2 | M |
-| SPD-17 | Hens on the homestead | gameplay-systems + economy-sim | A coop; feed; eggs daily | Pending Q4; hens are Defs; egg output deterministic; neglect lowers output, never kills | P2, P3 | M2 | M |
+| SPD-17 | Hens on the homestead | gameplay-systems + economy-sim | A coop; feed; eggs daily. Hens first; a dog as a companion later; no larger animals yet (owner, 2026-12-05) | Hens are Defs; egg output deterministic; neglect lowers output, never kills | P2, P3 | M2 | M |
 | SPD-18 | Boat upkeep on the slip | gameplay-systems | Scrape, paint, caulk; condition from groundings (with M2-01/03) | Condition is saved; upkeep restores it; poor condition raises leak risk gently | P1, P5 | M2 | M |
 | SPD-19 | Recipes learned from islanders | world-content | One recipe per islander at Friend | RecipeDefs gated by relationship stage; given in a line or a letter | P3 | M2 | S |
 | SPD-20 | Personal stories | world-content | Three short in-world scenes per islander at Acquaintance, Friend and Close | Stories are data; triggered by stage + place + time; no portraits; flags saved | P3 | M2 | L |
-| SPD-21 | The Mending List | world-content + economy-sim | Rose's list: footbridge, fog bell, wharf stage, hall roof, fuel shed | Each item asks coin + goods + a day's work; completing it changes the scene state and a routine; saved | P2, P3, P4 | M2 | L |
+| SPD-21 | Rose's list (placeholder name: the Mending List; ruled yes 2026-12-05) | world-content + economy-sim | Rose's list at the post office: footbridge, fog bell, wharf stage, hall roof, fuel shed, later the deeper berth; the cannery is the big later one (M3) | Each item asks coin + goods + a day's work; completing it changes the scene state and a routine; saved | P2, P3, P4 | M2 | L |
 | SPD-22 | Island CAUGHT list and milestones | ui-ux + world-content | Island species by season, size records, completion rewards | Notebook page from catch records; rewards are data | P1, P2 | M2 | S |
 | SPD-23 | An island-day event system | lead-architect + world-content | A dated event that overrides routines and dresses a place | Core contract; event dates from the calendar; routines yield; deterministic | P3 | M2 | M |
-| SPD-24 | Four island days and Lantern Night | world-content | Setting Day, the Dory Pull, Flake Yard Supper, the Light Walk (names pending), weekly evening at The Dory & Lantern | Each is an `EventDef`; each has one small activity; NPCs attend | P1, P3 | M2 | L |
+| SPD-24 | Four island days and Lantern Night | world-content | Four gatherings and a weekly evening at The Dory & Lantern (ruled yes 2026-12-05); placeholder names, with three candidates each in §3.7, for the owner to choose | Each is an `EventDef`; each has one small activity; NPCs attend | P1, P3 | M2 | L |
 | SPD-25 | Island secrets | world-content | Whelps sea cave at spring low, cannery cellar, a bottle-note chain, a wreck the storms uncover | Each gated by tide/season/weather; deterministic | P1, P5 | M2 | M |
 | SPD-26 | Things to do on a rainy day | world-content + gameplay-systems | Eileen's evening class (Knowledge entries), rain-only finds and bites, tavern by day | Rain changes at least 5 activities | P1, P3 | M2 | M |
 | SPD-27 | The Lock on St Peters | gameplay-systems + world-content | Sea ice in the harbour, ice fishing site (M2-47), pond ice harvest | Ice from season + weather, never saved; island ice fishing playable | P1, P4, P5 | M2 | L |
-| SPD-28 | Deeper island berth for a Cape Islander | gameplay-systems + world-content | Pending Q2: a float or dredged berth so a T2 hull can live at St Peters | Berth survey passes for the T2 draught at lowest water | P2 | M2 | M |
+| SPD-28 | Deeper island berth for a Cape Islander | gameplay-systems + world-content | Ruled yes, later and earned (2026-12-05): a restoration goal on Rose's list, not a starting feature; a float or dredged berth so a T2 hull can live at St Peters | Berth survey passes for the T2 draught at lowest water | P2 | M2 | M |
 
 ---
 
-## 12. Questions for the owner
+## 12. The owner's answers (2026-12-05)
 
-1. **Ordering from the island (Q1).** Boat hardware, the outboard, pots and instruments are sold in Nine Mile Creek
-   only. May the St Peters store **order** them, delivered days later on the supply run or a weekly freight boat,
-   at a higher price? *Lean: yes. It keeps NMC as the source and the better deal while the island stays enough.*
-2. **A bigger boat at home (Q2).** Should St Peters get a deeper berth or a float (a Mending List item) so a Cape
-   Islander can live at the island? *Lean: yes, as a mid-game item.*
-3. **Island days (Q3).** Do you want four island gatherings and a weekly tavern evening? What would you call them?
-   (The names in §3.7 are placeholders.) *Lean: yes, small and work-based.*
-4. **Animals (Q4).** Hens on an island homestead? A goat or sheep later? A dog that follows you? *Lean: hens in M2,
-   a dog as company, larger animals M3.*
-5. **Diesel on the island (Q5).** Gas comes in jerry cans. Should diesel ever come by drum to an island fuel shed
-   (so diesel boats need not leave)? *Lean: yes, via the freight call, at a premium.*
-6. **The Mending List (Q6).** Is a list kept by Rose the right way to restore island buildings, before the
-   cannery (M3)? *Lean: yes.*
-7. **Courtship (Q7).** Still open in `npcs-and-routines.md` §8. Not needed for the years test. *Lean: decide later (M3).*
-8. **Kitchen garden phase (Q8).** `land-crafting-and-interiors.md` leaves M2 vs M3 open. *Lean: M2, since the plots
-   and the farm tick already exist.*
+The eight questions of the first draft were answered on 2026-12-05 (relayed by the coordinator,
+`docs/handoffs/art-session-answers-2026-12-05.md` Round 8, on branch `docs/art-session-answers`). They are
+written into the sections above.
+
+| # | Question | Answer | Where it lands |
+|---|---|---|---|
+| 1 | May the island store order goods sold in Nine Mile Creek only? | **Yes.** Delivered days later on the supply run, dearer than buying there. The mainland stays the fast, cheap route. | §6, SPD-12 |
+| 2 | A deeper island berth for a Cape Islander? | **Yes, later and earned:** an island restoration goal, not a starting feature. | §3.5, SPD-28 |
+| 3 | Four island gatherings and a weekly tavern evening? | **Yes.** Names not decided: placeholders kept, three candidates each. | §3.7, SPD-24 |
+| 4 | Animals? | **Hens first. A dog as a companion later. No larger animals yet.** | §3.1, SPD-17 |
+| 5 | Diesel on the island? | **Yes:** by drum to an island fuel shed, limited and dearer, restocked by the supply boat. | §3.5, §6, SPD-13 |
+| 6 | Rose's list to restore buildings? | **Yes.** The cannery is the big later one. | §3.5, SPD-21 |
+| 7 | Courtship? | **Decided later. Do not plan it.** | §3.4 |
+| 8 | Kitchen garden phase? | **Yes, the next milestone.** | §3.1, SPD-06 |
+
+**Also decided:** the player's home is the next big piece after the deckhand work (the order of work in §10
+follows this).
+
+**Still open for the owner:**
+- the names of the four gatherings, the weekly evening and Rose's list (candidates in §3.7);
+- which milestone label "the next milestone" maps to in `docs/roadmap.md` for the kitchen garden (this document
+  tags the rest of the island work M2).
 
 ---
 
