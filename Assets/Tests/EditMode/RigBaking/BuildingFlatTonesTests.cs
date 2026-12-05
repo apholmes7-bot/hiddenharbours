@@ -298,6 +298,35 @@ namespace HiddenHarbours.Tests.RigBaking
                 Assert.That(flat[i] > 0, Is.EqualTo(old[i] > 0), $"{key} dir {dir}: flat tones never move the silhouette");
         }
 
+        /// <summary>The pass-2 fish (the Fish_* sheets): no ordered dither, the depth tint in steps, and a pixel unlike
+        /// all eight neighbours only where an eye is drawn (pupil and iris, both eyes when both show: at most six a facing), against the
+        /// <c>{flat:false}</c> arm's scatter. Alpha (the water's coverage) is the old arm's at every pixel.</summary>
+        [TestCase("cod", "anim", "swim", "1.2")]
+        [TestCase("flounder", "rest", "deck", "1.5")]
+        [TestCase("mackerel", "anim", "swim", "1.2")]
+        [TestCase("bass", "rest", "gill", "1.5")]
+        [TestCase("haddock", "rest", "deck", "1.3")]
+        public void FishRig_DrawsFlatByDefault_AndKeepsTheOldPictureAsTheAB(string species, string pose, string state, string scale)
+        {
+            using IRigScriptHost host = Host("fish2");
+            int w = (int)host.EvaluateNumber("FishIso2.W"), h = (int)host.EvaluateNumber("FishIso2.H");
+            Assert.That(host.EvaluateNumber("FishIso2.FLAT_TONES.on?1:0"), Is.EqualTo(1), "flat tones are the default");
+            int flatIso = 0, oldIso = 0;
+            for (int dir = 0; dir < 8; dir++)
+            {
+                string opts = $"{{species:'{species}',{pose}:'{state}',frame:0,scale:{scale}}}";
+                byte[] flat = host.EvaluateBytes($"FishIso2.render({dir},{opts})");
+                byte[] old = host.EvaluateBytes($"FishIso2.render({dir},Object.assign({opts},{{flat:false}}))");
+                Assert.That(old.Length, Is.EqualTo(flat.Length), "the cell never changes size");
+                int n = Isolated(flat, w, h);
+                Assert.That(n, Is.LessThanOrEqualTo(6), $"{species} {state} dir {dir}: only the eyes may stand alone");
+                flatIso += n; oldIso += Isolated(old, w, h);
+                for (int i = 3; i < flat.Length; i += 4)
+                    Assert.That(flat[i], Is.EqualTo(old[i]), $"{species} {state} dir {dir}: flat tones never move coverage");
+            }
+            Assert.That(flatIso * 2, Is.LessThan(oldIso), $"{species} {state}: {flatIso} lone pixels flat against {oldIso} in the old arm");
+        }
+
         static string YardPatches(string piece, int dir, string opts) =>
             SmallPatches(dir, opts, "YardIso").Replace("YardIso.frame(" + dir + ",", "YardIso.frame('" + piece + "'," + dir + ",");
 
