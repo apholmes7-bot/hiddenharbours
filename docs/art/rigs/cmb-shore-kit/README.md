@@ -63,7 +63,7 @@ canteen's does). The walk-blocking outline is each sidecar's `colliders`, and th
 - **The canteen and the change huts** face east to the beach in the record (facing 6). This camera never shows an east
   wall, so they are drawn facing the camera (facing 4), each square on its record footprint, and the rows keep facing 6; the
   manifest says `drawnAt`. The canteen is one storey of white clapboard under a gable roof. Its front has the serving hatch
-  (a sliding window of two panes, a counter on brackets, two blue shutters folded back) under the navy CANTEEN board, and a
+  (a sliding window of two panes, a counter on brackets, two blue shutters folded back) under the navy CANTEEN board and its two goosenecks, and a
   fryer's hood stands on the roof. Its staff door is in the back. Its stations are the hatch (buy) and the staff door. Hut 1
   has two cubicles and a toilet; hut 2 has two cubicles and a cold shower on its front's east end, over a duckboard. Each
   door has a frosted light over it.
@@ -87,7 +87,7 @@ canteen's does). The walk-blocking outline is each sidecar's `colliders`, and th
 - **The bank** is a rough, near-vertical face of sandstone beds, each front broken in and out, with joints. The beds shorten
   toward the ends, so the face falls away into the slope, and turf lips its top. Each run is 20 m long, 1 m deep and 3 m high,
   as its row's size gives it, with its own seed. The breaks come from a fixed hash, so every bake is the same.
-- **Lights** are in each sidecar, never painted: the canteen's two lamps over its hatch. Each says `castsShadows: true`,
+- **Lights** are in each sidecar, never painted: the two goosenecks over the canteen’s CANTEEN board. Each says `castsShadows: true`,
   with a pixel anchor, a height and a reach. The huts' lights are window glass in the night picture.
 
 ## Look rules the bake holds
