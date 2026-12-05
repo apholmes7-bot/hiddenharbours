@@ -133,6 +133,7 @@ Shader "Hidden/HiddenHarbours/FoamBufferAdvect"
             float4 _BreakerRefract;   // the bore clock's refraction (see the water shader's twin)
             float4 _HHSeaLevelWorld;      // x = the drawn sea level (m); WaterSurface publishes it
             float4 _HHSurfDeposit;        // x = strength, y = the drawn wave scale, z = dt (s), w = unused
+            float4 _HHSurfDepositSweep;   // the sheet's sweep: x = m/s (0 = off), y = metres seaward it starts, z = slope floor, w = ground scale (m)
             TEXTURE2D(_HHSeabedTex); SAMPLER(sampler_HHSeabedTex);
             float4 _HHSeabedRect;         // xy = world min (m), zw = world size (m)
             float4 _HHSeabedRange;        // x = min elevation, y = max, z = shore sample step (m), w = 1 when bound
@@ -897,7 +898,20 @@ Shader "Hidden/HiddenHarbours/FoamBufferAdvect"
                             float periodS = omega > 1e-6 ? 6.2831853 / omega : 0.0;
                             float phase = SurfBoreClockPhaseDeg(breakLinePt, travelS, fs);
                             float birth = SurfBoreBirth01(SurfBoreClockPoint(breakLinePt), travelS, phase, periodS, fs, fetchEnv, fetchFactors);
-                            float bore = SurfBorePulse01(phase, _BreakerBore.x) * birth;
+                            // THE FOAM ARRIVES (the water's sheet sweep, its twin): the bore's clock is one value over a
+                            // whole march cell, so its front marked a whole cell fresh in one frame and the residue
+                            // switched on over the band. The front is read that many seconds later where it has
+                            // further to come: from _HHSurfDepositSweep.y metres seaward of the waterline at .x m/s.
+                            // 0 = as before, bit for bit.
+                            float pulsePhase = phase;
+                            if (_HHSurfDepositSweep.x > 0.001 && periodS > 1e-4)
+                            {
+                                float3 sweepGround = GroundFrame(worldXY, _HHSurfDepositSweep.w);
+                                float sweepX = depth / max(max(sweepGround.z, saturate(_HHSurfDepositSweep.z)), 1e-3);
+                                float sweepDelay = max(_HHSurfDepositSweep.y - sweepX, 0.0) / _HHSurfDepositSweep.x;
+                                pulsePhase = phase + sweepDelay / periodS * 360.0;
+                            }
+                            float bore = SurfBorePulse01(pulsePhase, _BreakerBore.x) * birth;
                             // Twin: BreakerMath.SurfAt — Breaking01 * Whitewater01 * Bore01.
                             float front = breaking * alive * bore;
                             // THE SEA'S REACH: no bore reaches a cut-off pool (1 = unchanged, exactly).

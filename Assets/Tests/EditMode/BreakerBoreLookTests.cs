@@ -450,6 +450,8 @@ namespace HiddenHarbours.Tests.EditMode
                 "_SurfPlungeStrength", "_SurfLipThrow", "_SurfLipWidth", "_SurfBarrelShade", "_SurfPocketWidth",
                 "_SurfPocketBoost", "_SurfBeatStrength", "_SurfRunUpStrength", "_SurfFrontSlope",
                 "_SurfDepositStrength", "_SurfAgeStrength",
+                // The shore wash colour (fix/shore-wash-colour): the barrel's own-water share and its darkness.
+                "_SurfBarrelBodyShare", "_SurfBarrelBodyDark",
             };
             string[] colours = { "_SurfColor", "_SurfLipColor", "_SurfBarrelColor" };
             string[] files =

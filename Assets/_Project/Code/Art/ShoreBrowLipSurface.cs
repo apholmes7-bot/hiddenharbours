@@ -9,11 +9,14 @@ namespace HiddenHarbours.Art
     /// Draws a region's turf lip on its banks that have no cliff wall, from the runs
     /// <see cref="ShoreBrowLipMath.Runs"/> found at load. One generated child of the ground, one mesh, built once;
     /// nothing here runs per frame. It is the same strip a wall's lip draws (<see cref="CliffTurfLipDef"/>) on the
-    /// cliff face's own material, flagged a decal, so both lips take the same light.
+    /// cliff face's own material, flagged a decal, so both lips take the same light. The banks that face across the
+    /// screen or away from it hang the mix's edge strip (<see cref="CliffFaceMixDef.ShoreBrowEdgeTurfLip"/>) from a
+    /// child of their own, one mesh for all three facings.
     /// </summary>
     internal static class ShoreBrowLipSurface
     {
         public const string ChildName = "ShoreBrowTurfLip";
+        public const string EdgeChildName = "ShoreBrowEdgeTurfLip";
 
         static readonly int IdUnlit = Shader.PropertyToID("_Unlit");
         static readonly int IdPxDecal = Shader.PropertyToID("_PxDecal");
@@ -22,22 +25,44 @@ namespace HiddenHarbours.Art
         static readonly int IdVariantFaceOn = Shader.PropertyToID("_VariantFaceOn");
         static readonly int IdFaultB = Shader.PropertyToID("_FaultB");
 
-        /// <summary>The lip's child under <paramref name="parent"/>, or null where the region hangs none.</summary>
-        internal static GameObject Create(Transform parent, CliffFaceMixDef mix, IReadOnlyList<ShoreBrowLipMath.Column[]> runs)
+        /// <summary>The lip's child under <paramref name="parent"/>, or null where the region hangs none. The edge
+        /// lip, where there is one, is a child of it (or stands alone under the parent when the banks facing down the
+        /// screen hang none).</summary>
+        internal static GameObject Create(Transform parent, CliffFaceMixDef mix, IReadOnlyList<ShoreBrowLipMath.Column[]> runs,
+            IReadOnlyDictionary<ShoreBrowLipMath.Facing, List<ShoreBrowLipMath.Column[]>> edgeRuns = null)
         {
-            if (parent == null || mix == null || runs == null || runs.Count == 0) return null;
+            if (parent == null || mix == null || mix.ShoreBrowMaterial == null) return null;
             // A bank may hang its own strip (its rock riser under the soil, owner 11 27); else the wall's.
             CliffTurfLipDef lip = mix.ShoreBrowTurfLip != null ? mix.ShoreBrowTurfLip : mix.TurfLip;
-            if (lip == null || !lip.IsDrawable || mix.ShoreBrowMaterial == null) return null;
+            GameObject main = null;
+            if (lip != null && lip.IsDrawable && runs != null && runs.Count > 0)
+            {
+                var verts = new List<Vector3>();
+                var uvs = new List<Vector2>();
+                var tris = new List<int>();
+                ShoreBrowLipMath.Mesh(runs, lip.StripTexels, lip.MeshLineRow, parent.position, verts, uvs, tris);
+                main = Build(parent, ChildName, mix, lip, verts, uvs, tris);
+            }
 
-            var verts = new List<Vector3>();
-            var uvs = new List<Vector2>();
-            var tris = new List<int>();
-            Vector3 origin = parent.position;
-            ShoreBrowLipMath.Mesh(runs, lip.StripTexels, lip.MeshLineRow, origin, verts, uvs, tris);
+            CliffTurfLipDef edge = mix.ShoreBrowEdgeTurfLip;
+            if (edge != null && edge.IsDrawable && edgeRuns != null)
+            {
+                var verts = new List<Vector3>();
+                var uvs = new List<Vector2>();
+                var tris = new List<int>();
+                foreach (KeyValuePair<ShoreBrowLipMath.Facing, List<ShoreBrowLipMath.Column[]>> f in edgeRuns)
+                    ShoreBrowLipMath.Mesh(f.Value, edge.StripTexels, edge.MeshLineRow, parent.position, verts, uvs, tris, f.Key);
+                GameObject edgeGo = Build(main != null ? main.transform : parent, EdgeChildName, mix, edge, verts, uvs, tris);
+                if (main == null) main = edgeGo;
+            }
+            return main;
+        }
+
+        static GameObject Build(Transform parent, string name, CliffFaceMixDef mix, CliffTurfLipDef lip,
+                                List<Vector3> verts, List<Vector2> uvs, List<int> tris)
+        {
             if (verts.Count == 0) return null;
-
-            var mesh = new Mesh { name = "HH" + ChildName, hideFlags = HideFlags.HideAndDontSave };
+            var mesh = new Mesh { name = "HH" + name, hideFlags = HideFlags.HideAndDontSave };
             if (verts.Count > ushort.MaxValue) mesh.indexFormat = IndexFormat.UInt32;
             mesh.SetVertices(verts);
             mesh.SetUVs(0, uvs);
@@ -54,10 +79,13 @@ namespace HiddenHarbours.Art
             mesh.SetTriangles(tris, 0);
             mesh.RecalculateBounds();
 
-            var go = new GameObject(ChildName) { hideFlags = HideFlags.DontSave };
+            var go = new GameObject(name) { hideFlags = HideFlags.DontSave };
+            // The vertices are relative to the ground's position, in world metres: undo every scale above.
             go.transform.SetParent(parent, false);
+            go.transform.position = parent.position;
             Vector3 s = parent.lossyScale;
-            go.transform.localScale = new Vector3(s.x != 0f ? 1f / s.x : 1f, s.y != 0f ? 1f / s.y : 1f, 1f);
+            Vector3 l = go.transform.localScale;
+            go.transform.localScale = new Vector3(s.x != 0f ? l.x / s.x : l.x, s.y != 0f ? l.y / s.y : l.y, l.z);
             go.AddComponent<MeshFilter>().sharedMesh = mesh;
             var renderer = go.AddComponent<MeshRenderer>();
             renderer.sharedMaterial = mix.ShoreBrowMaterial;
@@ -85,10 +113,11 @@ namespace HiddenHarbours.Art
         internal static void Destroy(GameObject lip)
         {
             if (lip == null) return;
-            var filter = lip.GetComponent<MeshFilter>();
-            Mesh mesh = filter != null ? filter.sharedMesh : null;
-            if (Application.isPlaying) { Object.Destroy(lip); if (mesh != null) Object.Destroy(mesh); }
-            else { Object.DestroyImmediate(lip); if (mesh != null) Object.DestroyImmediate(mesh); }
+            var meshes = new List<Mesh>();
+            foreach (MeshFilter filter in lip.GetComponentsInChildren<MeshFilter>(true))
+                if (filter.sharedMesh != null) meshes.Add(filter.sharedMesh);
+            if (Application.isPlaying) { Object.Destroy(lip); foreach (Mesh m in meshes) Object.Destroy(m); }
+            else { Object.DestroyImmediate(lip); foreach (Mesh m in meshes) Object.DestroyImmediate(m); }
         }
     }
 }

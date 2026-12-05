@@ -7,7 +7,7 @@
     "key": "deckGear",
     "global": "DeckGear",
     "source": "docs/art/rigs/deck-loop-kit/Art/deckGearRig.js",
-    "sha256": "9d813796b07674f3468b0fc9e219e9a47e08d6ff8e03ac7645d8dc2c3c02a548",
+    "sha256": "b488c8da5fd6b6fca490aa3f3adb8a5abcbfe7dcbef558f204b9321b15b96209",
     "convention": "Clockwise",
     "prerequisites": [
       {
@@ -63,5 +63,5 @@
     "sheetW": 288,
     "sheetH": 46
   },
-  "sheetSha256": "c7fec9f7a881e120142fe98b811ba387e37bc3c1bb7709b6c0c035075d90bbd4"
+  "sheetSha256": "8307d7a9430234aeb74b7cc0c156c6cadff726a246ceb181cd3d4f60b1ea9632"
 }

@@ -160,9 +160,39 @@ namespace HiddenHarbours.Tests.Art.EditMode
             // A hollow in the water is not churn: it has no age to walk, and it is DARK because it is in
             // the lip's shadow, which is the whole reason a tube reads as a tube. Unifying it into the
             // foam palette would fill the barrel with foam.
+            // The shore wash colour (fix/shore-wash-colour, the owner's look of 11-28 at the blue band in the wash):
+            // the shadow colour is now the hollow's OWN WATER darkened, _SurfBarrelBodyShare of it, blended with the
+            // fixed _SurfBarrelColor; still a shadow, still never the foam walk. Share 0 is the fixed colour alone.
             string code = CodeOnly(Source());
-            StringAssert.Contains("col.rgb = lerp(col.rgb, _SurfBarrelColor.rgb, barrel * _SurfBarrelColor.a);", code,
+            StringAssert.Contains("float3 barrelTone = lerp(_SurfBarrelColor.rgb, col.rgb * saturate(_SurfBarrelBodyDark), saturate(_SurfBarrelBodyShare));", code,
+                "the barrel's shadow is its own water darkened, blended with the fixed shadow colour");
+            StringAssert.Contains("col.rgb = lerp(col.rgb, barrelTone, barrel * _SurfBarrelColor.a);", code,
                 "the barrel composites its own shadow colour, not a foam colour");
+            var tone = Regex.Match(code, @"float3\s+barrelTone\s*=\s*([^;]*);");
+            Assert.IsTrue(tone.Success);
+            StringAssert.DoesNotContain("FoamAgedColor", tone.Groups[1].Value, "the hollow has no age to walk");
+            StringAssert.DoesNotContain("_SurfColor", tone.Groups[1].Value, "the hollow is never a foam colour");
+        }
+
+        [Test]
+        public void TheBarrelsOwnWaterShare_ShipsOnEveryMaterial_AndDefaultsToTheFixedColour()
+        {
+            string src = Source();
+            foreach (var (key, shaderDefault) in new[] { ("_SurfBarrelBodyShare", 0f), ("_SurfBarrelBodyDark", 0.6f) })
+            {
+                var d = Regex.Match(src, Regex.Escape(key) + @"\s*\(\s*""[^""]*""\s*,[^=\n]*=\s*([0-9.eE+-]+)");
+                Assert.IsTrue(d.Success, key + " is not declared with a default");
+                Assert.AreEqual(shaderDefault, float.Parse(d.Groups[1].Value, CultureInfo.InvariantCulture), 1e-6f, key);
+            }
+            var nine = new List<string> { "Assets/_Project/Art/Materials/Water.mat" };
+            nine.AddRange(Directory.GetFiles("Assets/_Project/Art/Materials/WaterPresets", "Water_*.mat"));
+            Assert.AreEqual(9, nine.Count, "the live water and its eight presets");
+            foreach (string path in nine)
+            {
+                string yaml = File.ReadAllText(path);
+                Assert.AreEqual(1, Regex.Matches(yaml, @"(?m)^    - _SurfBarrelBodyShare: 1\r?$").Count, path + ": the hollow takes its own water");
+                Assert.AreEqual(1, Regex.Matches(yaml, @"(?m)^    - _SurfBarrelBodyDark: 0\.6\r?$").Count, path + ": at 0.6 of its brightness");
+            }
         }
 
         // =========================================================================================

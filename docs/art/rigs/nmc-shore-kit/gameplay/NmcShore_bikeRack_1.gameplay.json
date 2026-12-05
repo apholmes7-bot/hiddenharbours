@@ -1,0 +1,106 @@
+{
+ "schema": "hidden-harbours/nmc-shore-piece@1",
+ "generatedBy": "nmc-shore-kit/bake.cjs, NmcShorePieces 0.1 (the shore kit, 12-04)",
+ "key": "NmcShore_bikeRack_1",
+ "piece": "bikeRack",
+ "kit": "NmcShoreEstates (south-shore/nmcShoreEstates.js), bikeRack",
+ "name": "Bikes in their rack",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.nmc_south_shore"
+ ],
+ "ids": [
+  "prop.nmc_south_shore_4_bikes"
+ ],
+ "units": "metres, the piece’s own frame: +e east (right), +n north (away from the camera), +z up from its ground point (the pivot); the show face is south",
+ "sprite": {
+  "file": "NmcShore_bikeRack_1.png",
+  "w": 58,
+  "h": 66,
+  "pivotPx": [
+   29,
+   42
+  ],
+  "pivotUnity": [
+   0.5,
+   0.363636
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "night": null
+ },
+ "bounds": {
+  "e": [
+   -0.872,
+   0.872
+  ],
+  "n": [
+   -1.1,
+   1.1
+  ],
+  "z": [
+   -0.014,
+   1.04
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -1,
+     -1.4
+    ],
+    [
+     1,
+     -1.4
+    ],
+    [
+     1,
+     1.4
+    ],
+    [
+     -1,
+     1.4
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -1.4,
+  "pivotYOffsetUnits": -0.9,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "stations": [],
+ "options": {
+  "bikes": [
+   [
+    "mintB",
+    true
+   ],
+   [
+    "pinkB",
+    false
+   ],
+   [
+    "skyB",
+    false
+   ]
+  ],
+  "f": "E"
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "faces": "S (dir 4)"
+}

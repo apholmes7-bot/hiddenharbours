@@ -1,0 +1,151 @@
+{
+ "schema": "hidden-harbours/nmc-shore-piece@1",
+ "generatedBy": "nmc-shore-kit/bake.cjs, NmcShorePieces 0.1 (the shore kit, 12-04)",
+ "key": "NmcShore_beachStairs_1",
+ "piece": "beachStairs",
+ "kit": "NmcShoreLane.beachStairs",
+ "name": "lot 6’s beach stairs (3.5 m run, 1.59 m rise)",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.nmc_shore_lane"
+ ],
+ "ids": [
+  "structure.nmc_shore_lane_6_stairs"
+ ],
+ "units": "metres, the piece’s own frame: +e east (right), +n north (away from the camera), +z up from its ground point (the pivot); the show face is south",
+ "sprite": {
+  "file": "NmcShore_beachStairs_1.png",
+  "w": 46,
+  "h": 153,
+  "pivotPx": [
+   23,
+   137
+  ],
+  "pivotUnity": [
+   0.5,
+   0.104575
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "night": null
+ },
+ "bounds": {
+  "e": [
+   -0.7,
+   0.7
+  ],
+  "n": [
+   -0.7,
+   4.4
+  ],
+  "z": [
+   -0.25,
+   2.606
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "layer": "raised",
+ "walk": "stairs",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -0.65,
+     0
+    ],
+    [
+     -0.55,
+     0
+    ],
+    [
+     -0.55,
+     3.5
+    ],
+    [
+     -0.65,
+     3.5
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     0.55,
+     0
+    ],
+    [
+     0.65,
+     0
+    ],
+    [
+     0.65,
+     3.5
+    ],
+    [
+     0.55,
+     3.5
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": 0,
+  "pivotYOffsetUnits": 0,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "stations": [
+  {
+   "id": "foot",
+   "verb": "climb",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "stand": [
+    0,
+    -0.8
+   ],
+   "px": [
+    23,
+    137
+   ]
+  },
+  {
+   "id": "head",
+   "verb": "descend",
+   "at": [
+    0,
+    3.5,
+    1.59
+   ],
+   "stand": [
+    0,
+    4.1
+   ],
+   "px": [
+    23,
+    26.031
+   ]
+  }
+ ],
+ "options": {
+  "run": 3.5,
+  "rise": 1.59,
+  "w": 1.1
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "faces": "N: up from the beach to the deck"
+}

@@ -44,6 +44,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a19a1f99d1254dcf99bc1df973ba8012, type: 2}
   - {fileID: 11400000, guid: eead51789a8a4e418c12c337c7942162, type: 2}
   - {fileID: 11400000, guid: a074dc415eaf441784a59a2242b0766b, type: 2}
+  - {fileID: 11400000, guid: cc3aa34922a246b7980539c609d416a0, type: 2}
   KeptWalls:
   - 000
   - 001

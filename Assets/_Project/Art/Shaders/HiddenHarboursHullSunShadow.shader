@@ -20,7 +20,8 @@ Shader "HiddenHarbours/HullSunShadow"
         ZWrite Off
         ZTest Always
         Cull Off
-        Stencil { Ref [_StencilRef] Comp [_StencilComp] Pass [_StencilPass] }
+        // The shade's low seven bits only; 128 is the lamp pool's roof mask (see HiddenHarboursSpriteShadow).
+        Stencil { Ref [_StencilRef] ReadMask 127 WriteMask 127 Comp [_StencilComp] Pass [_StencilPass] }
         Pass
         {
             Tags { "LightMode"="Universal2D" }
