@@ -54,6 +54,9 @@
      ]
     }
    ],
+   "lampKinds": {
+    "metal_halide": 7
+   },
    "lampsFile": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcFishPlant_exterior_lamps.json",
    "lamps": 7,
    "strings": 0,
@@ -126,6 +129,9 @@
      ]
     }
    ],
+   "lampKinds": {
+    "incandescent": 1
+   },
    "lampsFile": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcCommunityHall_exterior_lamps.json",
    "lamps": 1,
    "strings": 0,
@@ -319,6 +325,10 @@
      ]
     }
    ],
+   "lampKinds": {
+    "incandescent": 3,
+    "marker": 4
+   },
    "lampsFile": "Assets/_Project/Art/Sprites/NineMileCreek/SetPieces/SetPiece_officeTrailer_lamps.json",
    "lamps": 7,
    "strings": 0,
@@ -669,6 +679,9 @@
      ]
     }
    ],
+   "lampKinds": {
+    "incandescent": 3
+   },
    "lampsFile": "Assets/_Project/Art/Sprites/NineMileCreek/SetPieces/SetPiece_restaurant_lamps.json",
    "lamps": 3,
    "strings": 3,
@@ -1018,6 +1031,9 @@
      ]
     }
    ],
+   "lampKinds": {
+    "incandescent": 3
+   },
    "lampsFile": "Assets/_Project/Art/Sprites/NineMileCreek/SetPieces/SetPiece_fishMarket_lamps.json",
    "lamps": 3,
    "strings": 0,
@@ -1341,6 +1357,9 @@
      ]
     }
    ],
+   "lampKinds": {
+    "incandescent": 1
+   },
    "lampsFile": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_leo_lamps.json",
    "lamps": 1,
    "strings": 0,
@@ -1691,6 +1710,9 @@
      ]
     }
    ],
+   "lampKinds": {
+    "incandescent": 1
+   },
    "lampsFile": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_marie_lamps.json",
    "lamps": 1,
    "strings": 0,
@@ -2043,6 +2065,9 @@
      ]
     }
    ],
+   "lampKinds": {
+    "incandescent": 1
+   },
    "lampsFile": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_yvette_lamps.json",
    "lamps": 1,
    "strings": 0,
@@ -2388,6 +2413,9 @@
      ]
     }
    ],
+   "lampKinds": {
+    "incandescent": 1
+   },
    "lampsFile": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_ross_lamps.json",
    "lamps": 1,
    "strings": 0,
@@ -2741,6 +2769,9 @@
      ]
     }
    ],
+   "lampKinds": {
+    "incandescent": 1
+   },
    "lampsFile": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_hughie_lamps.json",
    "lamps": 1,
    "strings": 0,
@@ -3091,6 +3122,9 @@
      ]
     }
    ],
+   "lampKinds": {
+    "incandescent": 1
+   },
    "lampsFile": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_celeste_lamps.json",
    "lamps": 1,
    "strings": 0,
@@ -3441,6 +3475,9 @@
      ]
     }
    ],
+   "lampKinds": {
+    "incandescent": 1
+   },
    "lampsFile": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_alma_lamps.json",
    "lamps": 1,
    "strings": 0,
@@ -3792,6 +3829,9 @@
      ]
     }
    ],
+   "lampKinds": {
+    "incandescent": 1
+   },
    "lampsFile": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_dan_lamps.json",
    "lamps": 1,
    "strings": 0,
@@ -4139,6 +4179,9 @@
      ]
     }
    ],
+   "lampKinds": {
+    "incandescent": 1
+   },
    "lampsFile": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_bait_shed_lamps.json",
    "lamps": 1,
    "strings": 0,
@@ -4486,6 +4529,9 @@
      ]
     }
    ],
+   "lampKinds": {
+    "incandescent": 1
+   },
    "lampsFile": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_trap_store_lamps.json",
    "lamps": 1,
    "strings": 0,
@@ -4833,6 +4879,9 @@
      ]
     }
    ],
+   "lampKinds": {
+    "sodium": 4
+   },
    "lampsFile": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_cold_store_lamps.json",
    "lamps": 4,
    "strings": 0,
@@ -5205,6 +5254,7 @@
      ]
     }
    ],
+   "lampKinds": {},
    "lampsFile": "Assets/_Project/Art/Sprites/NineMileCreek/Yard/SetPiece_shed_lamps.json",
    "lamps": 0,
    "strings": 0,

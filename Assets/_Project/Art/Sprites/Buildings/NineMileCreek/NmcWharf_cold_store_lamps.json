@@ -6,11 +6,15 @@
  "glow": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_cold_store_glow.png",
  "ppu": 32,
  "note": "The lamps and string lights of this piece. Its night picture (the _glow overlay) paints warm window glass and nothing else; the game lights each lamp and string listed here.",
- "frame": "metres in the piece’s own model frame: the origin is the piece’s ground point, which is each cell’s sprite pivot (the bake checks that the origin projects onto every pivot); x and y run across the ground along the kit’s model axes and turn with the piece; height is metres above the ground. atPx is the lamp’s centre in picture pixels (top-left origin) in that cell; fromPivotPx is atPx minus the sprite pivot (x right, y down; 32 px per metre on screen); shows is false where the building hides the lamp in that facing. A string light is its two end bulbs (ends, each with metres and height, and atPx / fromPivotPx per cell for both) and its bulb count: the bulbs hang evenly from one end to the other, the middle sagMetres below the straight line between the ends; shows is true where any of its bulbs shows.",
+ "frame": "metres in the piece’s own model frame: the origin is the piece’s ground point, which is each cell’s sprite pivot (the bake checks that the origin projects onto every pivot); x and y run across the ground along the kit’s model axes and turn with the piece; height is metres above the ground. atPx is the lamp’s centre in picture pixels (top-left origin) in that cell; fromPivotPx is atPx minus the sprite pivot (x right, y down; 32 px per metre on screen); shows is false where the building hides the lamp in that facing. A string light is its two end bulbs (ends, each with metres and height, and atPx / fromPivotPx per cell for both) and its bulb count: the bulbs hang evenly from one end to the other, the middle sagMetres below the straight line between the ends; shows is true where any of its bulbs shows. kind is the lamp’s kind (sodium, metal_halide, led, fluorescent, incandescent, neon, marker) and colour the hex of the light it casts; a string has colours, a list that repeats bulb by bulb along it. fitting is the kit’s own name for the fitting, kindFrom the rule that chose the kind. The art never paints the light.",
  "lamps": [
   {
    "id": "lamp.0",
    "emitter": "lamp:front",
+   "fitting": "entry.lamp",
+   "kind": "sodium",
+   "colour": "#ff9a3c",
+   "kindFrom": "a wall pack on the old waterfront (entry.lamp)",
    "metres": [
     -2.2,
     7.81
@@ -139,6 +143,10 @@
   {
    "id": "lamp.1",
    "emitter": "lamp:bay0",
+   "fitting": "dock.lamp",
+   "kind": "sodium",
+   "colour": "#ff9a3c",
+   "kindFrom": "a flood on the old waterfront (dock.lamp)",
    "metres": [
     4.88,
     -4.81
@@ -267,6 +275,10 @@
   {
    "id": "lamp.2",
    "emitter": "lamp:bay1",
+   "fitting": "dock.lamp",
+   "kind": "sodium",
+   "colour": "#ff9a3c",
+   "kindFrom": "a flood on the old waterfront (dock.lamp)",
    "metres": [
     4.88,
     0
@@ -395,6 +407,10 @@
   {
    "id": "lamp.3",
    "emitter": "lamp:bay2",
+   "fitting": "dock.lamp",
+   "kind": "sodium",
+   "colour": "#ff9a3c",
+   "kindFrom": "a flood on the old waterfront (dock.lamp)",
    "metres": [
     4.88,
     4.81
