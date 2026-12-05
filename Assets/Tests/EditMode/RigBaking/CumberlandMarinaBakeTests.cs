@@ -202,6 +202,16 @@ namespace HiddenHarbours.Tests.RigBaking
         }
 
         [Test]
+        public void WaterFixtureLamps_NameTheirKind_AsNewLedFittings()
+        {
+            // the pedestal's dome, the dock light's lens, the lamp post's lantern and the gate's lamp (the owner's rulings of 2026-12-05):
+            // the marina's fittings are new, so each is LED, cool white; the game lights them, none is painted
+            string manifest = File.ReadAllText(WaterArt + "cmbMarinaWater.today.json");
+            Assert.That(Regex.Matches(manifest, "\"lampKind\": \"LED\",\\s*\"colour\": \"#f2f5ff\"").Count, Is.EqualTo(4), "the four lit fixtures each name an LED lamp");
+            Assert.That(Regex.Matches(manifest, "\"lampKind\"").Count, Is.EqualTo(4), "no other water part names a lamp");
+        }
+
+        [Test]
         public void WaterSheets_AreThePinnedPngs_EachMetaCuttingItsEightFacings()
         {
             var sheets = Table("water.tsv");
