@@ -7,7 +7,7 @@
     "key": "yardIso",
     "global": "YardIso",
     "source": "docs/art/rigs/village-return/yard-landscaping-kit/yardIsoRig.js",
-    "sha256": "caa24a4edf22b1327f72608f68cd0bd1b746c132a21a4d7a7daf193fd46fcf0d",
+    "sha256": "d3c87dbc00d81c68a8e94fa2c43e29d65c4e554a3cd32820b03a185db4699675",
     "convention": "CounterClockwise",
     "prerequisites": [
       {
@@ -20,7 +20,7 @@
         "key": "coastalPass",
         "global": "CoastalPass",
         "source": "docs/art/rigs/village-return/houses-kit/Art/coastalPass.js",
-        "sha256": "041b0bc32040c10a1bafc57da1d3f19e76047285c2b802861cff67caca5b166d"
+        "sha256": "bc6066038cfe002900f2a813dee4592a3ade32f8a13c5eeeb0f27132b53584da"
       }
     ]
   },
@@ -81,5 +81,5 @@
     "sheetW": 640,
     "sheetH": 76
   },
-  "sheetSha256": "c9691209979d9ab7ecdce79c455500303d684cd3f84798fa681e520e7ee1db9a"
+  "sheetSha256": "ae79e811aebbd6016cceca5d8936afeca49f387bf866d996a4268638820394e4"
 }
