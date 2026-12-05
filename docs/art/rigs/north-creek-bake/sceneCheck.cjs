@@ -29,7 +29,7 @@ function check(cfg, o) { o = o || {}; let n = 0, bad = 0; const lines = [], row 
   row(committed.notBakedHere.every(q => q.why && q.why.length > 10), 'manifest.elsewhere_reasons', [...new Set(committed.notBakedHere.map(q => q.piece))].join(', ') || 'none');
   const names = new Set(committed.sprites.map(s => s.sprite));
   row(names.size === committed.sprites.length && committed.placements.every(p => names.has(p.sprite)), 'manifest.sprites_named', committed.sprites.length + ' sprites, each placement names one');
-  row(JSON.stringify(committed.sprites.map(s => [s.sprite, s.w, s.h, s.pivotPx, s.rgbaSha256, s.glow, s.glowRgbaSha256, s.lamps, s.ids])) === JSON.stringify(fresh.sprites.map(s => [s.sprite, s.w, s.h, s.pivotPx, s.rgbaSha256, s.glow, s.glowRgbaSha256, s.lamps, s.ids])),
+  row(JSON.stringify(committed.sprites.map(s => [s.sprite, s.w, s.h, s.pivotPx, s.rgbaSha256, s.glow, s.glowRgbaSha256, s.lamps, s.strings, s.ids])) === JSON.stringify(fresh.sprites.map(s => [s.sprite, s.w, s.h, s.pivotPx, s.rgbaSha256, s.glow, s.glowRgbaSha256, s.lamps, s.strings, s.ids])),
     'bake.consistent', 'a fresh render gives every committed sprite: name, size, pivot, pixels, glow, ids');
   const again = SB.bake(cfg, { write: false, quiet: true });
   row(JSON.stringify(again.sprites.map(s => s.rgbaSha256)) === JSON.stringify(R.sprites.map(s => s.rgbaSha256)), 'bake.repeats', 'two renders, the same pixels');
@@ -63,7 +63,9 @@ function check(cfg, o) { o = o || {}; let n = 0, bad = 0; const lines = [], row 
     if (s.px.glow) { const g = s.px.glow; for (let i = 0; i < g.length; i += 4) if (g[i + 3] && !STEPS.has(g[i] + ',' + g[i + 1] + ',' + g[i + 2])) glowOk = false; } }
   row(lone / opaque <= LONE_SHARE, 'look.flat_tones', 'lone pixels: ' + lone + ' of ' + opaque + ' (' + (lone / opaque * 100).toFixed(3) + '%; the limit ' + LONE_SHARE * 100 + '%); no dither, no speckle');
   row(glowOk, 'look.glow_glass_only', 'every glow pixel is window glass in one of ' + STEPS.size + ' warm flat steps; no lamp, sign light or pool of light is painted');
-  row(R.sprites.every(s => Array.isArray(s.lamps) && s.lamps.every(l => l.at.length === 3 && l.px.length === 2)), 'lights.lamps_recorded', R.sprites.reduce((n, s) => n + s.lamps.length, 0) + ' lamps, each a position on its sprite');
+  const HEX = /^#[0-9a-f]{6}$/i, lampOk = (l) => l.at.length === 3 && l.px.length === 2 && SB.LAMP_KINDS.includes(l.kind) && HEX.test(l.colour), strOk = (t) => t.from.length === 3 && t.to.length === 3 && t.fromPx.length === 2 && t.toPx.length === 2 && t.bulbs >= 2 && t.colours.length > 0 && t.colours.every(c => HEX.test(c)) && SB.LAMP_KINDS.includes(t.kind);
+  row(R.sprites.every(s => s.lamps.every(lampOk)), 'lights.lamps_recorded', R.sprites.reduce((n, s) => n + s.lamps.length, 0) + ' lamps, each a position on its sprite with a kind and a colour');
+  row(R.sprites.every(s => s.strings.every(strOk)), 'lights.strings_recorded', R.sprites.reduce((n, s) => n + s.strings.length, 0) + ' strings of bulbs, each two ends, a bulb count and a repeating colour list');
   const folder = fs.readdirSync(cfg.out).filter(f => !f.endsWith('.meta')), want = new Set(committed.sprites.flatMap(s => s.glow ? [s.file, s.glow] : [s.file]).concat([cfg.manifest]));
   row(folder.every(f => want.has(f)) && folder.length === want.size, 'files.no_strays', folder.length + ' files in the art folder, each one the manifest’s');
 

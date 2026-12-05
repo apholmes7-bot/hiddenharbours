@@ -31,7 +31,7 @@
    },
    {
     "path": "docs/art/rigs/campground/nmcCampKit.js",
-    "sha256Lf": "ddbf2884792bc77ea1ed54201ed6f66d359120732128160d076f578441903cc0"
+    "sha256Lf": "710337591bc69006381ab45b2a0c234780b4abc44e8544183f78e60d2eacb442"
    },
    {
     "path": "docs/art/rigs/camper-iso-kit/camperIsoRig.js",
@@ -53,7 +53,7 @@
   "camera": "orthographic, 40 degrees, looking north; 1 m north draws sin 40 = 0.643 units up the screen",
   "outline": false,
   "tones": "flat: no pixel stands alone",
-  "glow": "warm window glass in three flat steps and nothing else; lamps are positions (sprites[].lamps: at in the piece’s metres, px on the sprite from its top left), not paint",
+  "glow": "warm window glass in three flat steps and nothing else; lamps are positions (sprites[].lamps: at in the piece’s metres, px on the sprite from its top left, a kind and a colour), not paint; a string of bulbs is two ends, a bulb count and a repeating colour list (sprites[].strings), drawn by the game",
   "frame": "a sprite’s pivot is its piece’s origin on the ground; it stands at the record’s At, raised by Z through the game’s height source"
  },
  "folder": "Assets/_Project/Art/Sprites/NineMileCreek/Campground",
@@ -86,18 +86,20 @@
    "lamps": [
     {
      "at": [
-      1.05,
-      1.67,
+      -1.05,
+      -1.67,
       2.6
      ],
      "px": [
-      101.4,
-      69.616
+      168.6,
+      0.915
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reach": 3.2
     }
    ],
+   "strings": [],
    "ids": [
     "camper.nmc_camp_a5"
    ]
@@ -126,6 +128,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_table_a5",
     "prop.nmc_camp_table_a6",
@@ -182,10 +185,12 @@
       22.18,
       14.345
      ],
-     "colour": "#ffcf86",
-     "reach": 4
+     "kind": "fire",
+     "colour": "#ff9a4a",
+     "reach": 3.5
     }
    ],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_fire_a5",
     "prop.nmc_camp_fire_a6",
@@ -250,6 +255,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_chairs_a5",
     "prop.nmc_camp_chairs_a8"
@@ -277,6 +283,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_post_a5",
     "prop.nmc_camp_post_a6",
@@ -325,10 +332,12 @@
       96.76,
       35.642
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reach": 3.2
     }
    ],
+   "strings": [],
    "ids": [
     "camper.nmc_camp_a6"
    ]
@@ -363,6 +372,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_chairs_a6",
     "prop.nmc_camp_chairs_a9"
@@ -392,6 +402,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_tent_a6"
    ]
@@ -423,18 +434,20 @@
    "lamps": [
     {
      "at": [
-      -1.95,
-      1.72,
+      1.95,
+      -1.72,
       2.9
      ],
      "px": [
-      232.4,
-      76.29
+      107.6,
+      5.532
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reach": 3.2
     }
    ],
+   "strings": [],
    "ids": [
     "camper.nmc_camp_a7"
    ]
@@ -469,6 +482,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_chairs_a7"
    ]
@@ -497,6 +511,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_cooler_a7"
    ]
@@ -529,18 +544,20 @@
    "lamps": [
     {
      "at": [
-      0.55,
-      1.67,
+      -0.55,
+      -1.67,
       2.6
      ],
      "px": [
-      85.4,
-      69.616
+      120.6,
+      0.915
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reach": 3.2
     }
    ],
+   "strings": [],
    "ids": [
     "camper.nmc_camp_a8"
    ]
@@ -570,84 +587,36 @@
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
-   "lamps": [
+   "lamps": [],
+   "strings": [
     {
-     "at": [
+     "id": "string",
+     "from": [
       0.619,
       -0.03,
       2.163
      ],
-     "px": [
-      19.818,
-      6.591
-     ],
-     "colour": "#ffcf86",
-     "reach": 4
-    },
-    {
-     "at": [
+     "to": [
       4.578,
       -0.032,
       2.163
      ],
-     "px": [
+     "fromPx": [
+      19.818,
+      6.591
+     ],
+     "toPx": [
       146.5,
       6.643
      ],
-     "colour": "#ffcf86",
-     "reach": 4
-    },
-    {
-     "at": [
-      1.516,
-      -0.037,
-      2.07
+     "bulbs": 12,
+     "colours": [
+      "#ff5a4d",
+      "#ffd24a",
+      "#59c96b",
+      "#4d9bff"
      ],
-     "px": [
-      48.5,
-      9
-     ],
-     "colour": "#ffcf86",
-     "reach": 4
-    },
-    {
-     "at": [
-      3.672,
-      -0.037,
-      2.07
-     ],
-     "px": [
-      117.5,
-      9
-     ],
-     "colour": "#ffcf86",
-     "reach": 4
-    },
-    {
-     "at": [
-      2.422,
-      -0.029,
-      2.032
-     ],
-     "px": [
-      77.5,
-      9.786
-     ],
-     "colour": "#ffcf86",
-     "reach": 4
-    },
-    {
-     "at": [
-      3.047,
-      -0.029,
-      2.044
-     ],
-     "px": [
-      97.5,
-      9.5
-     ],
-     "colour": "#ffcf86",
-     "reach": 4
+     "kind": "incandescent"
     }
    ],
    "ids": [
@@ -682,18 +651,20 @@
    "lamps": [
     {
      "at": [
-      -0.17,
-      1.47,
-      2.14
+      0.17,
+      -1.47,
+      1.9
      ],
      "px": [
-      106.44,
-      55.778
+      95.56,
+      1.188
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reach": 3.2
     }
    ],
+   "strings": [],
    "ids": [
     "camper.nmc_camp_a9"
    ]
@@ -722,6 +693,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_tarp_a9",
     "prop.nmc_camp_tarp_b2",
@@ -766,10 +738,12 @@
       139.2,
       42.698
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reach": 3.2
     }
    ],
+   "strings": [],
    "ids": [
     "camper.nmc_camp_a10"
    ]
@@ -804,6 +778,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_chairs_a10"
    ]
@@ -836,18 +811,20 @@
    "lamps": [
     {
      "at": [
-      1.35,
-      1.67,
+      -1.35,
+      -1.67,
       2.6
      ],
      "px": [
-      110.8,
-      69.616
+      197.2,
+      0.915
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reach": 3.2
     }
    ],
+   "strings": [],
    "ids": [
     "camper.nmc_camp_a11"
    ]
@@ -882,6 +859,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_chairs_a11"
    ]
@@ -911,6 +889,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_tent_a19_cabin",
     "prop.nmc_camp_tent_b9"
@@ -940,6 +919,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_tent_a19_dome"
    ]
@@ -974,6 +954,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_chairs_a19",
     "prop.nmc_camp_chairs_a22",
@@ -1002,6 +983,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_post_a19",
     "prop.nmc_camp_post_a20",
@@ -1036,6 +1018,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_tarp_a19",
     "prop.nmc_camp_tarp_b5",
@@ -1070,18 +1053,20 @@
    "lamps": [
     {
      "at": [
-      0.55,
-      1.67,
+      -0.55,
+      -1.67,
       2.6
      ],
      "px": [
-      161.6,
-      22.915
+      126.4,
+      91.616
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reach": 3.2
     }
    ],
+   "strings": [],
    "ids": [
     "camper.nmc_camp_a20"
    ]
@@ -1116,6 +1101,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_chairs_a20",
     "prop.nmc_camp_chairs_a23"
@@ -1148,18 +1134,20 @@
    "lamps": [
     {
      "at": [
-      -1.95,
-      1.72,
+      1.95,
+      -1.72,
       2.9
      ],
      "px": [
-      104.6,
-      26.532
+      229.4,
+      97.29
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reach": 3.2
     }
    ],
+   "strings": [],
    "ids": [
     "camper.nmc_camp_a21"
    ]
@@ -1194,6 +1182,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_chairs_a21",
     "prop.nmc_camp_chairs_a24"
@@ -1227,18 +1216,20 @@
    "lamps": [
     {
      "at": [
-      1.05,
-      1.67,
+      -1.05,
+      -1.67,
       2.6
      ],
      "px": [
-      209.6,
-      22.915
+      142.4,
+      91.616
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reach": 3.2
     }
    ],
+   "strings": [],
    "ids": [
     "camper.nmc_camp_a22"
    ]
@@ -1267,6 +1258,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_cooler_a22",
     "prop.nmc_camp_cooler_b17"
@@ -1299,18 +1291,20 @@
    "lamps": [
     {
      "at": [
-      -0.17,
-      1.47,
-      2.14
+      0.17,
+      -1.47,
+      1.9
      ],
      "px": [
-      134.56,
-      16.305
+      145.44,
+      82.661
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reach": 3.2
     }
    ],
+   "strings": [],
    "ids": [
     "camper.nmc_camp_a23"
    ]
@@ -1353,10 +1347,12 @@
       141.8,
       25.148
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reach": 3.2
     }
    ],
+   "strings": [],
    "ids": [
     "camper.nmc_camp_a24"
    ]
@@ -1389,18 +1385,20 @@
    "lamps": [
     {
      "at": [
-      0.75,
-      1.67,
+      -0.75,
+      -1.67,
       2.6
      ],
      "px": [
-      208,
-      22.915
+      160,
+      91.616
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reach": 3.2
     }
    ],
+   "strings": [],
    "ids": [
     "camper.nmc_camp_a25"
    ]
@@ -1437,7 +1435,8 @@
       73,
       168
      ],
-     "colour": "#ffcf86",
+     "kind": "fluorescent",
+     "colour": "#e6f6dc",
      "reach": 4
     },
     {
@@ -1450,10 +1449,12 @@
       201,
       168
      ],
-     "colour": "#ffcf86",
+     "kind": "fluorescent",
+     "colour": "#e6f6dc",
      "reach": 4
     }
    ],
+   "strings": [],
    "ids": [
     "structure.nmc_camp_comfort_a"
    ]
@@ -1480,6 +1481,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_bank_bench",
     "prop.nmc_camp_court_bench"
@@ -1516,6 +1518,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_pad_b1",
     "prop.nmc_camp_pad_b5"
@@ -1546,6 +1549,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_tent_b1",
     "prop.nmc_camp_tent_b14"
@@ -1581,6 +1585,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_chairs_b1"
    ]
@@ -1616,6 +1621,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_pad_b2",
     "prop.nmc_camp_pad_b4"
@@ -1646,6 +1652,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_tent_b2"
    ]
@@ -1680,6 +1687,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_chairs_b2"
    ]
@@ -1715,6 +1723,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_pad_b3"
    ]
@@ -1743,6 +1752,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_tent_b3",
     "prop.nmc_camp_tent_b12",
@@ -1773,6 +1783,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_table_b3",
     "prop.nmc_camp_table_b4",
@@ -1820,6 +1831,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_chairs_b3"
    ]
@@ -1849,6 +1861,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_tent_b4"
    ]
@@ -1883,6 +1896,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_chairs_b4"
    ]
@@ -1912,6 +1926,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_tent_b5"
    ]
@@ -1946,6 +1961,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_chairs_b5"
    ]
@@ -1981,6 +1997,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_pad_b6"
    ]
@@ -2009,6 +2026,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_tent_b6"
    ]
@@ -2043,6 +2061,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_chairs_b6"
    ]
@@ -2078,6 +2097,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_pad_b7"
    ]
@@ -2106,6 +2126,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_tent_b7"
    ]
@@ -2140,6 +2161,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_chairs_b7"
    ]
@@ -2168,6 +2190,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_tent_b7_2"
    ]
@@ -2203,6 +2226,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_pad_b8"
    ]
@@ -2232,6 +2256,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_tent_b8"
    ]
@@ -2266,6 +2291,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_chairs_b8"
    ]
@@ -2294,6 +2320,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_tarp_b8"
    ]
@@ -2329,6 +2356,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_pad_b9"
    ]
@@ -2363,6 +2391,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_chairs_b9"
    ]
@@ -2398,6 +2427,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_pad_b10"
    ]
@@ -2427,6 +2457,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_tent_b10",
     "prop.nmc_camp_tent_b16"
@@ -2462,6 +2493,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_chairs_b10"
    ]
@@ -2490,6 +2522,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_tent_b10_2"
    ]
@@ -2525,6 +2558,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_pad_b11"
    ]
@@ -2553,6 +2587,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_tent_b11"
    ]
@@ -2587,6 +2622,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_chairs_b11"
    ]
@@ -2622,6 +2658,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_pad_b12"
    ]
@@ -2656,6 +2693,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_chairs_b12"
    ]
@@ -2691,6 +2729,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_pad_b13"
    ]
@@ -2720,6 +2759,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_tent_b13"
    ]
@@ -2754,6 +2794,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_chairs_b13"
    ]
@@ -2789,6 +2830,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_pad_b14"
    ]
@@ -2823,6 +2865,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_chairs_b14"
    ]
@@ -2858,6 +2901,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_pad_b15"
    ]
@@ -2892,6 +2936,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_chairs_b15"
    ]
@@ -2927,6 +2972,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_pad_b16"
    ]
@@ -2961,6 +3007,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_chairs_b16"
    ]
@@ -2996,6 +3043,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_pad_b17"
    ]
@@ -3025,6 +3073,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_tent_b17"
    ]
@@ -3059,6 +3108,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_camp_chairs_b17"
    ]
@@ -3087,28 +3137,16 @@
    "lamps": [
     {
      "at": [
-      4.95,
-      7.5,
-      6.6
-     ],
-     "px": [
-      106.6,
-      397.48
-     ],
-     "colour": "#f6f0dc",
-     "reach": 9
-    },
-    {
-     "at": [
       -4.95,
-      7.5,
+      -7.5,
       6.6
      ],
      "px": [
       423.4,
-      397.48
+      88.942
      ],
-     "colour": "#f6f0dc",
+     "kind": "metal halide",
+     "colour": "#dcebff",
      "reach": 9
     },
     {
@@ -3121,23 +3159,40 @@
       106.6,
       88.942
      ],
-     "colour": "#f6f0dc",
+     "kind": "metal halide",
+     "colour": "#dcebff",
      "reach": 9
     },
     {
      "at": [
       -4.95,
-      -7.5,
+      7.5,
       6.6
      ],
      "px": [
       423.4,
-      88.942
+      397.48
      ],
-     "colour": "#f6f0dc",
+     "kind": "metal halide",
+     "colour": "#dcebff",
+     "reach": 9
+    },
+    {
+     "at": [
+      4.95,
+      7.5,
+      6.6
+     ],
+     "px": [
+      106.6,
+      397.48
+     ],
+     "kind": "metal halide",
+     "colour": "#dcebff",
      "reach": 9
     }
    ],
+   "strings": [],
    "ids": [
     "structure.nmc_camp_tennis"
    ]
@@ -3167,54 +3222,89 @@
     {
      "at": [
       0,
-      1.6,
+      -1.6,
       0.3
      ],
      "px": [
       288,
-      267.557
+      201.735
      ],
+     "kind": "led",
      "colour": "#8fe0ff",
      "reach": 6.5
     },
     {
      "at": [
-      3.6,
-      -3.7,
+      -3.6,
+      3.7,
       2.5
      ],
      "px": [
-      172.8,
-      104.61
+      403.2,
+      256.822
      ],
+     "kind": "incandescent",
      "colour": "#ffc774",
      "reach": 3.5
     },
     {
      "at": [
-      -3.6,
-      -3.7,
+      3.6,
+      3.7,
       2.5
      ],
      "px": [
-      403.2,
-      104.61
+      172.8,
+      256.822
      ],
+     "kind": "incandescent",
      "colour": "#ffc774",
      "reach": 3.5
     },
     {
      "at": [
       0,
-      -3.44,
+      3.44,
       1.72
      ],
      "px": [
       288,
-      129.079
+      270.595
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reach": 2.2
+    }
+   ],
+   "strings": [
+    {
+     "id": "patio",
+     "from": [
+      -5.5,
+      3.3,
+      2.6
+     ],
+     "to": [
+      5.5,
+      3.3,
+      2.6
+     ],
+     "fromPx": [
+      464,
+      246.143
+     ],
+     "toPx": [
+      112,
+      246.143
+     ],
+     "bulbs": 25,
+     "colours": [
+      "#ff5a4d",
+      "#ffd24a",
+      "#59c96b",
+      "#4d9bff"
+     ],
+     "kind": "incandescent"
     }
    ],
    "ids": [

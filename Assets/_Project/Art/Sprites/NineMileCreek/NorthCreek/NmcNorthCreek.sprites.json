@@ -35,7 +35,7 @@
    },
    {
     "path": "docs/art/rigs/north-creek-bake/nmcCreekProps.js",
-    "sha256Lf": "cd0bf7ba21f3f273c5c1cacc30032ad11e57d546daec618fa448c2c0c34a947c"
+    "sha256Lf": "17550a5b2e962835745784fa6e412f769701dbff6563cbe772e2094822a83293"
    }
   ]
  },
@@ -53,7 +53,7 @@
   "camera": "orthographic, 40 degrees, looking north; 1 m north draws sin 40 = 0.643 units up the screen",
   "outline": false,
   "tones": "flat: no pixel stands alone",
-  "glow": "warm window glass in three flat steps and nothing else; lamps are positions (sprites[].lamps: at in the piece’s metres, px on the sprite from its top left), not paint",
+  "glow": "warm window glass in three flat steps and nothing else; lamps are positions (sprites[].lamps: at in the piece’s metres, px on the sprite from its top left, a kind and a colour), not paint; a string of bulbs is two ends, a bulb count and a repeating colour list (sprites[].strings), drawn by the game",
   "frame": "a sprite’s pivot is its piece’s origin on the ground; it stands at the record’s At, raised by Z through the game’s height source"
  },
  "folder": "Assets/_Project/Art/Sprites/NineMileCreek/NorthCreek",
@@ -1758,10 +1758,12 @@
       356.6,
       102.072
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reach": 3.4
     }
    ],
+   "strings": [],
    "ids": [
     "structure.nmc_waterfront_house_1"
    ]
@@ -3009,10 +3011,12 @@
       189.6,
       105.214
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reach": 3.4
     }
    ],
+   "strings": [],
    "ids": [
     "structure.nmc_waterfront_house_2"
    ]
@@ -4510,10 +4514,12 @@
       302.6,
       98.929
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reach": 3.4
     }
    ],
+   "strings": [],
    "ids": [
     "structure.nmc_waterfront_house_3"
    ]
@@ -6190,10 +6196,12 @@
       418.6,
       103.929
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reach": 3.4
     }
    ],
+   "strings": [],
    "ids": [
     "structure.nmc_waterfront_house_4"
    ]
@@ -7275,6 +7283,7 @@
       479.4,
       314.274
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reach": 3.4
     },
@@ -7288,10 +7297,12 @@
       52.2,
       134.019
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reach": 3.4
     }
    ],
+   "strings": [],
    "ids": [
     "structure.nmc_waterfront_house_5"
    ]
@@ -8112,10 +8123,12 @@
       230.4,
       245.131
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reach": 3.4
     }
    ],
+   "strings": [],
    "ids": [
     "structure.nmc_waterfront_house_6"
    ]
@@ -9178,6 +9191,7 @@
       230.4,
       284.274
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reach": 3.4
     },
@@ -9191,10 +9205,12 @@
       459.2,
       92.509
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reach": 3.4
     }
    ],
+   "strings": [],
    "ids": [
     "structure.nmc_waterfront_house_7"
    ]
@@ -9631,10 +9647,12 @@
       13.16,
       213.039
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reach": 3.4
     }
    ],
+   "strings": [],
    "ids": [
     "structure.nmc_waterfront_6_garage"
    ]
@@ -9677,6 +9695,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "structure.nmc_creek_dock_1"
    ]
@@ -9707,6 +9726,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "structure.nmc_creek_dock_1_steps"
    ]
@@ -9749,6 +9769,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "structure.nmc_creek_dock_2"
    ]
@@ -9791,6 +9812,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "structure.nmc_creek_dock_3"
    ]
@@ -9821,6 +9843,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "structure.nmc_creek_dock_3_gangway"
    ]
@@ -9851,6 +9874,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "structure.nmc_creek_dock_3_steps"
    ]
@@ -9893,6 +9917,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "structure.nmc_creek_dock_4"
    ]
@@ -9923,6 +9948,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "structure.nmc_creek_dock_4_gangway"
    ]
@@ -9953,6 +9979,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "structure.nmc_creek_dock_4_steps"
    ]
@@ -9995,6 +10022,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "structure.nmc_creek_dock_5"
    ]
@@ -10037,6 +10065,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "structure.nmc_creek_dock_6"
    ]
@@ -10079,6 +10108,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "structure.nmc_creek_dock_7"
    ]
@@ -10107,6 +10137,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_waterfront_2_canoe"
    ]
@@ -10133,6 +10164,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_waterfront_2_birdbath"
    ]
@@ -10161,6 +10193,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_waterfront_2_bench"
    ]
@@ -10187,6 +10220,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_waterfront_3_kayaks"
    ]
@@ -10213,6 +10247,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_waterfront_3_swings"
    ]
@@ -10239,6 +10274,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_waterfront_4_sups"
    ]
@@ -10269,6 +10305,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_waterfront_1_bed_w"
    ]
@@ -10299,6 +10336,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_waterfront_3_bed_e"
    ]
@@ -10329,6 +10367,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_waterfront_4_bed_w"
    ]
@@ -10359,6 +10398,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_waterfront_5_hedge_w"
    ]
@@ -10389,6 +10429,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_waterfront_5_hedge_e"
    ]
@@ -10425,10 +10466,12 @@
       7,
       9.619
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reach": 5.5
     }
    ],
+   "strings": [],
    "ids": [
     "prop.nmc_waterfront_5_lamp",
     "prop.nmc_waterfront_7_lamp"
@@ -10458,6 +10501,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_waterfront_5_mailbox",
     "prop.nmc_waterfront_3_mailbox",
@@ -10486,6 +10530,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_waterfront_5_hoop"
    ]
@@ -10516,6 +10561,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_waterfront_5_bed"
    ]
@@ -10544,6 +10590,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_waterfront_6_mailbox"
    ]
@@ -10573,6 +10620,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_waterfront_6_boat"
    ]
@@ -10603,6 +10651,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_waterfront_6_bed_w",
     "prop.nmc_waterfront_6_bed_e"
@@ -10632,6 +10681,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_waterfront_6_fence"
    ]
@@ -10660,6 +10710,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_waterfront_7_mailbox",
     "prop.nmc_waterfront_2_mailbox"
@@ -10704,10 +10755,12 @@
       61,
       48.35
      ],
+     "kind": "fire",
      "colour": "#ff9a4a",
      "reach": 3.2
     }
    ],
+   "strings": [],
    "ids": [
     "prop.nmc_waterfront_7_ring"
    ]
@@ -10736,6 +10789,7 @@
    "glowPixels": 0,
    "glowRgbaSha256": null,
    "lamps": [],
+   "strings": [],
    "ids": [
     "prop.nmc_waterfront_1_mailbox"
    ]

@@ -37,6 +37,7 @@
       -1.67,
       2.6
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reachM": 3.2,
      "intensity": 0.55,
@@ -89,6 +90,7 @@
       -1.67,
       2.6
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reachM": 3.2,
      "intensity": 0.55,
@@ -141,6 +143,7 @@
       -1.67,
       2.6
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reachM": 3.2,
      "intensity": 0.55,
@@ -193,6 +196,7 @@
       -1.67,
       2.6
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reachM": 3.2,
      "intensity": 0.55,
@@ -245,6 +249,7 @@
       -1.67,
       2.6
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reachM": 3.2,
      "intensity": 0.55,
@@ -297,6 +302,7 @@
       -1.67,
       2.6
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reachM": 3.2,
      "intensity": 0.55,

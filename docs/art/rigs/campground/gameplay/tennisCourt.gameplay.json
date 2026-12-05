@@ -25,7 +25,8 @@
       -7.5,
       6.6
      ],
-     "colour": "#f6f0dc",
+     "kind": "metal halide",
+     "colour": "#dcebff",
      "reachM": 9,
      "intensity": 0.7,
      "when": "dusk",
@@ -37,7 +38,8 @@
       -7.5,
       6.6
      ],
-     "colour": "#f6f0dc",
+     "kind": "metal halide",
+     "colour": "#dcebff",
      "reachM": 9,
      "intensity": 0.7,
      "when": "dusk",
@@ -49,7 +51,8 @@
       7.5,
       6.6
      ],
-     "colour": "#f6f0dc",
+     "kind": "metal halide",
+     "colour": "#dcebff",
      "reachM": 9,
      "intensity": 0.7,
      "when": "dusk",
@@ -61,7 +64,8 @@
       7.5,
       6.6
      ],
-     "colour": "#f6f0dc",
+     "kind": "metal halide",
+     "colour": "#dcebff",
      "reachM": 9,
      "intensity": 0.7,
      "when": "dusk",

@@ -1715,6 +1715,7 @@
       -4.62,
       1.75
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reachM": 3.4,
      "intensity": 0.75,
@@ -2983,6 +2984,7 @@
       -4.37,
       1.75
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reachM": 3.4,
      "intensity": 0.75,
@@ -4507,6 +4509,7 @@
       -4.87,
       1.75
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reachM": 3.4,
      "intensity": 0.75,
@@ -6210,6 +6213,7 @@
       -4.87,
       1.75
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reachM": 3.4,
      "intensity": 0.75,
@@ -7312,6 +7316,7 @@
       4.87,
       1.75
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reachM": 3.4,
      "intensity": 0.75,
@@ -7324,6 +7329,7 @@
       -4.37,
       1.35
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reachM": 3.4,
      "intensity": 0.75,
@@ -8159,6 +8165,7 @@
       4.62,
       1.75
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reachM": 3.4,
      "intensity": 0.75,
@@ -9242,6 +9249,7 @@
       4.87,
       1.75
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reachM": 3.4,
      "intensity": 0.75,
@@ -9254,6 +9262,7 @@
       -4.87,
       1.4
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reachM": 3.4,
      "intensity": 0.75,
@@ -9705,6 +9714,7 @@
       2.525,
       1.75
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reachM": 3.4,
      "intensity": 0.75,

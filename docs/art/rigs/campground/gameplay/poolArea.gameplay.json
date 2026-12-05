@@ -33,6 +33,7 @@
       -1.6,
       0.3
      ],
+     "kind": "led",
      "colour": "#8fe0ff",
      "reachM": 6.5,
      "intensity": 0.55,
@@ -45,6 +46,7 @@
       3.7,
       2.5
      ],
+     "kind": "incandescent",
      "colour": "#ffc774",
      "reachM": 3.5,
      "intensity": 0.5,
@@ -57,6 +59,7 @@
       3.7,
       2.5
      ],
+     "kind": "incandescent",
      "colour": "#ffc774",
      "reachM": 3.5,
      "intensity": 0.5,
@@ -69,11 +72,37 @@
       3.44,
       1.72
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reachM": 2.2,
      "intensity": 0.6,
      "when": "dusk",
      "castsShadows": true
+    }
+   ],
+   "strings": [
+    {
+     "id": "patio",
+     "from": [
+      -5.5,
+      3.3,
+      2.6
+     ],
+     "to": [
+      5.5,
+      3.3,
+      2.6
+     ],
+     "bulbs": 25,
+     "colours": [
+      "#ff5a4d",
+      "#ffd24a",
+      "#59c96b",
+      "#4d9bff"
+     ],
+     "kind": "incandescent",
+     "when": "dusk",
+     "drawnBy": "the game; no bulb or light is painted"
     }
    ],
    "anchors": {

@@ -24,15 +24,20 @@ const DRIVERS = {
   NmcSetPieces: { files: ['nmc-set-pieces-kit/nmcSetPieces.js'],
     opts: (p) => { const o = Object.assign({}, p.opts); delete o.words; return o; },          // words are bound in the game, blank in pictures
     render: (ctx, p, o, mode) => ctx.NmcSetPieces.render(p.piece, p.dir, Object.assign({ outline: false }, o, mode === 'day' ? { sky: DAY(ctx), lit: o.lit ? 1 : 0 } : { sky: NIGHT(ctx), lit: mode === 'on' ? 1 : 0 })),
-    glass: (ctx, p, o, r) => emMask(r.frame, WINDOW, GLAZING), lamps: (ctx, p, o, r) => emLamps(r.frame),
+    glass: (ctx, p, o, r) => emMask(r.frame, WINDOW, GLAZING),
+    lamps: (ctx, p, o, r, cfg) => { if ((cfg.stringKinds || {})[p.piece]) return []; const k = (cfg.lampKinds || {})[p.piece] || PORCH_LAMP; return emLamps(r.frame).map(l => Object.assign(l, { kind: k.kind, colour: k.colour, reach: k.reach })); },
+    /* a string of bulbs: its two ends are the outermost bulbs on the picture; the game draws the bulbs between them */
+    strings: (ctx, p, o, r, cfg) => { const k = (cfg.stringKinds || {})[p.piece]; if (!k) return []; const b = emLamps(r.frame).sort((u, v) => u.x - v.x || u.y - v.y); if (b.length < 2) return [];
+      const A = b[0], Z = b[b.length - 1]; return [{ id: 'string', from: A.p, to: Z.p, a: [A.x, A.y], b: [Z.x, Z.y], bulbs: k.bulbs, colours: k.colours, kind: k.kind }]; },
     gameplay: (ctx, p, o) => { const g = ctx.NmcSetPieces.gameplay(p.piece, o), b = g.bounds; return { source: 'nmc-set-pieces-kit/gameplay/' + p.piece + '.gameplay.json (the kit’s own sidecar)', foot: [b.x[0], b.x[1], b.y[0], b.y[1]], walk: g.walk, layer: g.layer, colliders: g.colliders }; } },
   NmcStores: { files: [],
     render: (ctx, p, o, mode) => ctx.NmcStores.render(p.piece, p.dir, Object.assign({}, o, mode === 'day' ? { sky: DAY(ctx), need: 0 } : { sky: NIGHT(ctx), need: mode === 'on' ? 1 : 0 })),
-    glass: (ctx, p, o, r) => emMask(r.fr, WINDOW, GLAZING), lamps: (ctx, p, o, r) => (r.fr.mdl.lamps || []).map(l => { const q = proj(r.fr.C, l.p); return { p: l.p.map(r3), x: q[0], y: q[1], colour: l.c, reach: l.r }; }),
+    glass: (ctx, p, o, r) => emMask(r.fr, WINDOW, GLAZING), lamps: (ctx, p, o, r, cfg) => (cfg.gameplayOf(ctx, p, o).lights || []).map(l => { const q = proj(r.fr.C, l.at); return { p: l.at.map(r3), x: q[0], y: q[1], kind: l.kind, colour: l.colour, reach: l.reachM }; }),
+    strings: (ctx, p, o, r, cfg) => (cfg.gameplayOf(ctx, p, o).strings || []).map(t => { const a = proj(r.fr.C, t.from), b = proj(r.fr.C, t.to); return { id: t.id, from: t.from, to: t.to, a, b, bulbs: t.bulbs, colours: t.colours, kind: t.kind }; }),
     gameplay: (ctx, p, o, cfg) => cfg.gameplayOf(ctx, p, o) },
   CamperIso: { files: ['camper-iso-kit/camperIsoRig.js'], extra: ['camper-iso-kit/camperIsoRig.js'],
     render: (ctx, p, o, mode) => { const C = ctx.CamperIso, r = C.render(p.dir, Object.assign({}, o, { night: false, outline: false, flat: true })); return { w: C.W, h: C.H, px: C.pivot.x, py: C.pivot.y, rgba: new Uint8Array(r.data || r) }; },
-    glass: (ctx, p, o) => ctx.CamperIso.glassMask(p.dir, o), lamps: (ctx, p, o) => ctx.CamperIso.lamps(p.dir, o).map(l => ({ p: l.p.map(r3), x: l.x, y: l.y, colour: PORCH_LAMP.colour, reach: PORCH_LAMP.reach })),
+    glass: (ctx, p, o) => ctx.CamperIso.glassMask(p.dir, o), lamps: (ctx, p, o) => ctx.CamperIso.lamps(p.dir, o).map(l => ({ p: l.p.map(r3), x: l.x, y: l.y, kind: PORCH_LAMP.kind, colour: PORCH_LAMP.colour, reach: PORCH_LAMP.reach })),
     gameplay: (ctx, p, o) => { const d = ctx.CamperIso.dims(o); return { source: 'docs/art/rigs/gameplay/dwellings/camperIsoRig.' + o.variant + '.gameplay.json (the kit’s own sidecar)', dims: d }; } },
 };
 const driverOf = (cfg, p) => { const f = family(p.kit); if (DRIVERS[f]) return f; if ((cfg.storesFamilies || []).includes(f)) return 'NmcStores'; return null; };
@@ -67,7 +72,7 @@ function flatten(rgba, w, h, only) { const key = (i) => rgba[i * 4 + 3] ? (rgba[
 /* NIGHT: the glow picture is warm window glass in three flat steps and nothing else. Lamps, sign light, fire and pools of light on the
    ground are not painted: each lamp's place is recorded on its sprite (lamps) and the game hangs a light there. */
 const WINDOW = (name) => /^win:/.test(name) && name !== 'win:lamp', LAMP = (name) => name === 'lamp' || name === 'win:lamp';
-const GLOW_STEPS = ['#c98a3c', '#eab65c', '#ffe3a0'].map(L.hexRgb), NIGHT_TINT = [0.36, 0.42, 0.62], PORCH_LAMP = { colour: '#ffcf86', reach: 3.2 }, LAMP_REACH = 4, LAMP_MERGE_M = 0.6;
+const GLOW_STEPS = ['#c98a3c', '#eab65c', '#ffe3a0'].map(L.hexRgb), NIGHT_TINT = [0.36, 0.42, 0.62], PORCH_LAMP = { kind: 'incandescent', colour: '#ffcf86', reach: 3.2 }, LAMP_REACH = 4, LAMP_MERGE_M = 0.6;
 const proj = (C, p) => [(p[0] * C.ct - p[1] * C.st) * C.S + C.ox, -((p[0] * C.st + p[1] * C.ct) * C.se + p[2] * C.ce) * C.S + C.oy];
 const GLAZING = /^(win|door|show)\./;      // the tags of window and door glass; a lantern's glass and a lit tent are not windows
 function emMask(fr, test, tagged) { const gb = fr.gb, EM = fr.mdl.EM, TG = fr.mdl.TAGS, N = fr.W * fr.H, m = new Uint8Array(N); for (let i = 0; i < N; i++) { const e = gb.em[i]; if (e && gb.a[i] && test(EM[e]) && (!tagged || tagged.test(TG[gb.tg[i]] || ''))) m[i] = 1; } return m; }
@@ -86,10 +91,11 @@ function glowOf(day, mask) { const w = day.w, h = day.h, g = new Uint8Array(w * 
 /* one job's pictures: the day sprite, the glow (lit window glass) or null, the lamps, and a night preview for the review sheet */
 function draw(ctx, cfg, job) { const D = DRIVERS[job.driver], p = job.sample, day = D.render(ctx, p, job.opts, 'day'); flatten(day.rgba, day.w, day.h); const c = crop(day);
   const mask = D.glass ? D.glass(ctx, p, job.opts, day) : null, G = mask ? glowOf(day, mask) : { n: 0 }, glow = G.n >= (cfg.minGlowPx || 4) ? cropTo({ w: day.w, h: day.h, rgba: G.g }, c) : null;
-  const lamps = (D.lamps ? D.lamps(ctx, p, job.opts, day) : []).map(l => ({ at: l.p, px: [r3(l.x - c.x0), r3(l.y - c.y0)], colour: l.colour, reach: l.reach }));
+  const lamps = (D.lamps ? D.lamps(ctx, p, job.opts, day, cfg) : []).map(l => ({ at: l.p, px: [r3(l.x - c.x0), r3(l.y - c.y0)], kind: l.kind, colour: l.colour, reach: l.reach }));
+  const strings = (D.strings ? D.strings(ctx, p, job.opts, day, cfg) : []).map(t => ({ id: t.id, from: t.from, to: t.to, fromPx: [r3(t.a[0] - c.x0), r3(t.a[1] - c.y0)], toPx: [r3(t.b[0] - c.x0), r3(t.b[1] - c.y0)], bulbs: t.bulbs, colours: t.colours, kind: t.kind }));
   const night = new Uint8Array(c.rgba.length); for (let i = 0; i < c.w * c.h; i++) { const k = i * 4; if (!c.rgba[k + 3]) continue; const lit = glow && glow[k + 3];
     for (let q = 0; q < 3; q++) night[k + q] = lit ? glow[k + q] : Math.round(c.rgba[k + q] * NIGHT_TINT[q]); night[k + 3] = 255; }
-  return { c, glow, lit: glow ? G.n : 0, lamps, night }; }
+  return { c, glow, lit: glow ? G.n : 0, lamps, strings, night }; }
 
 function bake(cfg, o) { o = o || {}; const ctx = L.load(cfg.files), P = plan(cfg), t0 = Date.now(), write = o.write !== false, metas = write && !o.noMetas;
   if (write) fs.mkdirSync(cfg.out, { recursive: true });
@@ -98,7 +104,7 @@ function bake(cfg, o) { o = o || {}; const ctx = L.load(cfg.files), P = plan(cfg
     const same = byPixels.get(job.piece + '|' + sha); if (same) { same.ids.push(...job.ids); byKey.set(job.key, same); continue; }            // two option sets, one picture
     const s = { sprite: job.sprite, file: job.sprite + '.png', kit: job.kit, piece: job.piece, dir: job.dir, options: job.opts, w: d.c.w, h: d.c.h, pivotPx: [d.c.px, d.c.py], pivot: [+(d.c.px / d.c.w).toFixed(6), +((d.c.h - d.c.py) / d.c.h).toFixed(6)],
       rgbaSha256: L.sha(Buffer.from(d.c.rgba.buffer, d.c.rgba.byteOffset, d.c.rgba.byteLength)), glow: d.glow ? job.sprite + '_glow.png' : null, glowPixels: d.glow ? d.lit : 0,
-      glowRgbaSha256: d.glow ? L.sha(Buffer.from(d.glow.buffer)) : null, lamps: d.lamps, ids: job.ids.slice() };
+      glowRgbaSha256: d.glow ? L.sha(Buffer.from(d.glow.buffer)) : null, lamps: d.lamps, strings: d.strings, ids: job.ids.slice() };
     Object.defineProperty(s, 'px', { value: d, enumerable: false }); sprites.push(s); byPixels.set(job.piece + '|' + sha, s); byKey.set(job.key, s);
     if (write) { const f = path.join(cfg.out, s.file); fs.writeFileSync(f, L.png(s.w, s.h, d.c.rgba)); if (metas) fs.writeFileSync(f + '.meta', L.spriteMeta(L.readOr(f + '.meta'), s.sprite, s.w, s.h, s.pivot[0], s.pivot[1]));
       if (d.glow) { const g = path.join(cfg.out, s.glow); fs.writeFileSync(g, L.png(s.w, s.h, d.glow)); if (metas) fs.writeFileSync(g + '.meta', L.spriteMeta(L.readOr(g + '.meta'), s.sprite + '_glow', s.w, s.h, s.pivot[0], s.pivot[1])); } }
@@ -108,7 +114,7 @@ function bake(cfg, o) { o = o || {}; const ctx = L.load(cfg.files), P = plan(cfg
   const manifest = { schema: 'hidden-harbours/nmc-key-scene-sprites@1', scene: cfg.scene, note: cfg.note,
     record: { file: path.relative(L.ROOT, cfg.record).replace(/\\/g, '/'), sha256Lf: L.shaLf(cfg.record), pieces: P.pieces.length },
     kit: { scripts: ctx.__files.map(f => ({ path: 'docs/art/rigs/' + f, sha256Lf: L.shaLf(path.join(L.RIGS, f)) })) },
-    bake: { sky: L.BAKE_SKY, nightSky: L.NIGHT_SKY, ppu: PPU, camera: 'orthographic, 40 degrees, looking north; 1 m north draws sin 40 = ' + r3(SE) + ' units up the screen', outline: false, tones: 'flat: no pixel stands alone', glow: 'warm window glass in three flat steps and nothing else; lamps are positions (sprites[].lamps: at in the piece’s metres, px on the sprite from its top left), not paint',
+    bake: { sky: L.BAKE_SKY, nightSky: L.NIGHT_SKY, ppu: PPU, camera: 'orthographic, 40 degrees, looking north; 1 m north draws sin 40 = ' + r3(SE) + ' units up the screen', outline: false, tones: 'flat: no pixel stands alone', glow: 'warm window glass in three flat steps and nothing else; lamps are positions (sprites[].lamps: at in the piece’s metres, px on the sprite from its top left, a kind and a colour), not paint; a string of bulbs is two ends, a bulb count and a repeating colour list (sprites[].strings), drawn by the game',
       frame: 'a sprite’s pivot is its piece’s origin on the ground; it stands at the record’s At, raised by Z through the game’s height source' },
     folder: path.relative(L.ROOT, cfg.out).replace(/\\/g, '/'), sprites, placements, notBakedHere: P.skipped };
   if (write) { const mf = path.join(cfg.out, cfg.manifest); fs.writeFileSync(mf, JSON.stringify(manifest, null, 1) + '\n'); if (metas) { fs.writeFileSync(mf + '.meta', L.textMeta(L.readOr(mf + '.meta'))); const fm = cfg.out.replace(/[\\/]$/, '') + '.meta'; fs.writeFileSync(fm, L.folderMeta(L.readOr(fm))); }
@@ -118,4 +124,5 @@ function bake(cfg, o) { o = o || {}; const ctx = L.load(cfg.files), P = plan(cfg
   if (!o.quiet) console.log((write ? 'WROTE ' : 'PLANNED ') + sprites.length + ' sprites (' + sprites.filter(s => s.glow).length + ' with a glow) for ' + placements.length + ' pieces, ' + P.skipped.length + ' rows from kits baked elsewhere, in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s');
   return { ctx, manifest, sprites, gameplay: gp, plan: P }; }
 
-module.exports = { plan, bake, draw, crop, flatten, GLOW_STEPS, DRIVERS, family, SE, PPU };
+const LAMP_KINDS = ['sodium', 'metal halide', 'led', 'fluorescent', 'incandescent', 'neon', 'marker', 'fire'];      // 'fire' is a flame, not a fitting
+module.exports = { plan, bake, draw, crop, flatten, GLOW_STEPS, LAMP_KINDS, DRIVERS, family, SE, PPU };

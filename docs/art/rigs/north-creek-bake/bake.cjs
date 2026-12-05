@@ -7,7 +7,7 @@ const r3 = (v) => +(+v).toFixed(3);
 /* a house's gameplay, from the same options its picture is drawn from: one box a part, the door on its lane side */
 function houseGameplay(ctx, p, o) { const parts = typeof o.parts === 'string' ? JSON.parse(o.parts) : (o.parts || []), entry = typeof o.entry === 'string' ? JSON.parse(o.entry) : o.entry;
   const boxes = parts.map(q => [q.e0, q.e1, q.n0, q.n1]), foot = [Math.min(...boxes.map(b => b[0])), Math.max(...boxes.map(b => b[1])), Math.min(...boxes.map(b => b[2])), Math.max(...boxes.map(b => b[3]))];
-  return { foot: foot.map(r3), walk: 'solid', collider: { shape: 'boxes', boxes: boxes.map(b => b.map(r3)) }, sortN: r3(foot[2]), lights: (ctx.NmcStores.frame(p.piece, p.dir, o).mdl.lamps || []).map(l => ({ at: l.p.map(r3), colour: l.c, reachM: l.r, intensity: l.I, when: 'dusk', castsShadows: true })), anchors: entry ? { door: [entry.e, entry.n, 0], doorFaces: entry.facing } : {},
+  return { foot: foot.map(r3), walk: 'solid', collider: { shape: 'boxes', boxes: boxes.map(b => b.map(r3)) }, sortN: r3(foot[2]), lights: (ctx.NmcStores.frame(p.piece, p.dir, o).mdl.lamps || []).map(l => ({ at: l.p.map(r3), kind: 'incandescent', colour: l.c, reachM: l.r, intensity: l.I, when: 'dusk', castsShadows: true })), anchors: entry ? { door: [entry.e, entry.n, 0], doorFaces: entry.facing } : {},
     residence: { door: !!entry, windows: 'every sash and pane is glass that lights warm after dark (the _glow sprite)', interior: 'none for now' } }; }
 const CFG = {
   scene: 'keyscene.nmc_north_creek', prefix: 'NmcCreek', manifest: 'NmcNorthCreek.sprites.json', generatedBy: 'north-creek-bake/bake.cjs',
