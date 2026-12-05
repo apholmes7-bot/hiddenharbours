@@ -352,6 +352,14 @@ namespace HiddenHarbours.Vehicles
                 float steerDegrees = left ? leftDegrees : rightDegrees;
                 float rollDegrees = left ? rollLeftDegrees : rollRightDegrees;
 
+                // ⭐ PER-AXLE RADII. The odometer is solved on the chassis radius (the driven axle);
+                // a wheel that publishes its own radius turns by the ratio, so a tractor's small
+                // fronts keep pace with her big rears on the same ground. A fitting baked before the
+                // field existed carries 0 and takes this branch never, so its pose is untouched.
+                if (f.RollRadiusMeters > 0f)
+                    rollDegrees = VehicleSteeringMath.FittingRollDegrees(
+                        rollDegrees, _def.WheelRadiusMeters, f.RollRadiusMeters);
+
                 wheel.LocalRotation = f.Motion switch
                 {
                     // Both rotations pass through the hub centre — the steer axis is vertical
