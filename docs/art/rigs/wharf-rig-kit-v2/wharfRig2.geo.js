@@ -97,16 +97,22 @@
   }
 
   // ============================ STRUCTURE TEXTURES (band offsets, −2 … +1) ====================================
+  /* Flat tones (owner ruling 2026-12-05: no dots; texture in flat shapes two pixels or larger). A texture
+     made while FLAT_TEX.on is set never samples finer than maxCells per metre (4 px shapes at 32 px/m) and
+     drops the cast deck's pin-prick pits. WharfRig2.model() sets it from {flat} before it builds, and the
+     flag is part of the model key, so {flat:false} still builds the old textures. */
+  const FLAT_TEX = { on: true, maxCells: 8, pits: false };
+  const fcell = (n, flat) => flat ? Math.min(n, FLAT_TEX.maxCells) : n;
   function plankTex(p) { p = p || 0.20; return (u, v) => { const f = ((u % p) + p) % p; if (f < 0.028) return -2; return hash2(Math.floor(u / p) | 0, Math.floor(v * 2.4) | 0) < 0.42 ? -1 : 0; }; }
   function grainTex(p) { p = p || 0.28; return (u, v) => { const f = ((v % p) + p) % p; if (f < 0.03) return -2; return hash2(Math.floor(v / p) | 0, Math.floor(u * 3) | 0) < 0.5 ? 0 : -1; }; }
-  function sawnTex() { return (u, v) => { const h = hash2(Math.floor(u * 7) | 0, Math.floor(v * 22) | 0); return h < 0.3 ? -1 : (h > 0.9 ? 1 : 0); }; }
+  function sawnTex() { const fl = FLAT_TEX.on, cu = fcell(7, fl), cv = fcell(22, fl); return (u, v) => { const h = hash2(Math.floor(u * cu) | 0, Math.floor(v * cv) | 0); return h < 0.3 ? -1 : (h > 0.9 ? 1 : 0); }; }
   function formTex(p) { p = p || 0.62; return (u, v) => { const f = ((v % p) + p) % p; if (f < 0.035) return -2; const g = ((u % 1.22) + 1.22) % 1.22; if (g < 0.03) return -1; return hash2(Math.floor(u * 5) | 0, Math.floor(v * 5) | 0) < 0.24 ? -1 : 0; }; }
   function ribTex(p) { p = p || 0.30; return (u) => { const f = ((u % p) + p) % p; return f < p * 0.30 ? -2 : (f > p * 0.72 ? 1 : 0); }; }
   function rockTex() { return (u, v) => { const h = hash2(Math.floor(u * 6) | 0, Math.floor(v * 6) | 0); return h < 0.26 ? -1 : (h > 0.84 ? 1 : 0); }; }
-  function crustTex() { return (u, v) => { const h = hash2(Math.floor(u * 26) | 0, Math.floor(v * 26) | 0); return h < 0.30 ? -2 : (h > 0.70 ? 1 : 0); }; }
-  function weedTex() { return (u, v) => { const h = hash2(Math.floor(u * 9) | 0, Math.floor(v * 17) | 0); return h < 0.34 ? -2 : (h > 0.8 ? 1 : 0); }; }
+  function crustTex() { const k = fcell(26, FLAT_TEX.on); return (u, v) => { const h = hash2(Math.floor(u * k) | 0, Math.floor(v * k) | 0); return h < 0.30 ? -2 : (h > 0.70 ? 1 : 0); }; }
+  function weedTex() { const fl = FLAT_TEX.on, cu = fcell(9, fl), cv = fcell(17, fl); return (u, v) => { const h = hash2(Math.floor(u * cu) | 0, Math.floor(v * cv) | 0); return h < 0.34 ? -2 : (h > 0.8 ? 1 : 0); }; }
   function treadTex(p) { p = p || 0.30; return (u, v) => { const f = ((v % p) + p) % p; return f < 0.045 ? -2 : (f < 0.09 ? 1 : 0); }; }
-  function rustTex() { return (u, v) => { const h = hash2(Math.floor(u * 9) | 0, Math.floor(v * 9) | 0); return h < 0.22 ? -2 : (h > 0.88 ? 1 : 0); }; }
+  function rustTex() { const k = fcell(9, FLAT_TEX.on); return (u, v) => { const h = hash2(Math.floor(u * k) | 0, Math.floor(v * k) | 0); return h < 0.22 ? -2 : (h > 0.88 ? 1 : 0); }; }
   function sheetTex(p) { p = p || 0.62; return (u, v) => { const f = (((u % p) + p) % p) / p; if (f < 0.05) return -2; if (f < 0.16) return -1; if (f < 0.50) return 0; if (f < 0.66) return 1; return hash2(Math.floor(u / p) | 0, Math.floor(v * 2.2) | 0) < 0.35 ? -1 : 0; }; }
   function sheetWoodTex(p) { p = p || 0.30; return (u, v) => { const f = (((u % p) + p) % p) / p; if (f < 0.10) return -2; if (f > 0.90) return -1; return hash2(Math.floor(u / p) | 0, Math.floor(v * 1.7) | 0) < 0.42 ? -1 : 0; }; }
   function cubeTex(p) { p = p || 0.50; return (u, v) => { const fu = (((u % p) + p) % p) / p, fv = (((v % p) + p) % p) / p; if (fu < 0.07 || fv < 0.07) return -2; if (fu > 0.90 || fv > 0.90) return -1; return 0; }; }
@@ -118,10 +124,10 @@
   function paveTex() { return (u, v) => { const k = Math.floor(v / 0.6), f = v - k * 0.6; if (f < 0.03) return -2; const g = ((u + (k & 1) * 0.45) % 0.9 + 0.9) % 0.9; return g < 0.03 ? -2 : hash2(Math.floor(u * 4), Math.floor(v * 4)) < 0.2 ? -1 : 0; }; }
   function panelTex() { return (u, v) => { const f = ((v % 0.3) + 0.3) % 0.3; return f < 0.02 ? -1 : 0; }; }
   // a cast deck: saw-cut joints on the bay and its half, a sparse broad cure mottle and a few pits, so a big slab stays calm
-  function slabTex(bay, wid) { bay = bay || 3.0; wid = wid || 2.4; return (u, v) => { const fu = ((u % bay) + bay) % bay, fv = ((v % wid) + wid) % wid;
+  function slabTex(bay, wid) { bay = bay || 3.0; wid = wid || 2.4; const pits = !FLAT_TEX.on || FLAT_TEX.pits; return (u, v) => { const fu = ((u % bay) + bay) % bay, fv = ((v % wid) + wid) % wid;
     if (fu < 0.03) return -2; if (Math.abs(fu - bay / 2) < 0.015 || fv < 0.02) return -1;
-    if (hash2(Math.floor(u / 0.9) + 7, Math.floor(v / 0.7)) < 0.10) return -1; return hash2(Math.floor(u * 16), Math.floor(v * 16)) < 0.025 ? -1 : 0; }; }
-  function iceTex() { return (u, v) => { const h = hash2(Math.floor(u * 14) | 0, Math.floor(v * 5) | 0); return h < 0.22 ? -1 : h > 0.82 ? 1 : 0; }; }
+    if (hash2(Math.floor(u / 0.9) + 7, Math.floor(v / 0.7)) < 0.10) return -1; return pits && hash2(Math.floor(u * 16), Math.floor(v * 16)) < 0.025 ? -1 : 0; }; }
+  function iceTex() { const k = fcell(14, FLAT_TEX.on); return (u, v) => { const h = hash2(Math.floor(u * k) | 0, Math.floor(v * 5) | 0); return h < 0.22 ? -1 : h > 0.82 ? 1 : 0; }; }
 
   // ============================ FACES (outward winding; part · group · layer ride along) ======================
   // part: what the pixel is (deck, pile, ladder…) · grp: 0 fixed, else a moving group · lay: 0 floor layer (the
@@ -456,7 +462,7 @@
   }
 
   root.WharfGeo2 = { DEG, clamp, h2r, r2h, mix, desat, r5, mulberry32, hash2, SIX, MATDEF, makeMats, CTX, at, F, wall, slab, box, tube, pipe, beam, cone, torusZ, torusY, decalY, decalZ,
-    plankTex, grainTex, sawnTex, formTex, ribTex, rockTex, crustTex, weedTex, treadTex, rustTex, sheetTex, sheetWoodTex, cubeTex, gratingTex, blockTex, paveTex, panelTex, slabTex, iceTex,
+    FLAT_TEX, plankTex, grainTex, sawnTex, formTex, ribTex, rockTex, crustTex, weedTex, treadTex, rustTex, sheetTex, sheetWoodTex, cubeTex, gratingTex, blockTex, paveTex, panelTex, slabTex, iceTex,
     frame, matAtZ, zSplit, isBarn, isWeed, texFor, bandedPile, weedFringe, bandedWall, sheetWall, blockWall,
     CHAR, FIT, ladderAt, rungList, tyreAt, foamAt, panelAt, cleatAt, bollardAt, ringAt, railRun, bullRail, cutRuns, dolphinCluster, rubbleStone,
     DECK, plankDeck, underFrame, icicles, HULLS, HULL, CLASSES, slotOf, packBerths, berthPlan, fleetFit };

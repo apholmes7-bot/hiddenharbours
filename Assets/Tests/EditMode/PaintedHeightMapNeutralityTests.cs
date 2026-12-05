@@ -1,4 +1,4 @@
-﻿using System.Security.Cryptography;
+using System.Security.Cryptography;
 using System.Text;
 using NUnit.Framework;
 using UnityEditor;
@@ -334,7 +334,7 @@ namespace HiddenHarbours.Tests.EditMode
                     {
                         AssetPath = "Assets/_Project/Data/Terrain/StPetersSeabed.asset",
                         PngPath = "Assets/_Project/Data/Terrain/StPetersSeabed_HeightTex.png",
-                        Width = 1520, Height = 1040, Min = -4f, Max = 12f,
+                        Width = 1520, Height = 1040, Min = -13f, Max = 12f,
                         WorldCenter = new Vector2(0f, 0f), WorldSize = new Vector2(760f, 520f),
                         // Terrain PR 5 B: ground.stp_island's import (StPetersPlan.manifest.json's height values).
                         Bits = 16, StillBound = true,
@@ -342,7 +342,8 @@ namespace HiddenHarbours.Tests.EditMode
                         // (ground.stp_*_brook_bed, ground.stp_alder_run_bed, ground.stp_*_mouth_hollow_fill):
                         // independent PNG decode, little-endian R16, bottom row first; equals the manifest's height
                         // values. The beds move 9,853 texels, none inside the north cut; the 1e-5 m decode bar stands.
-                        CodesSha256 = "2ff67757d1eff837646fe530ab75c69d93fd6bc82f50fedee38dd9b3e3704cd9",
+                        // Then ground.stp_east_deep (owner, 2026-12-04): the open floor east of the island falls to -12 m, and the range widens to -13..12 m.
+                        CodesSha256 = "9ace80e6c8b0906ee85e7997015ce061b2a6c6f98b4972754399586eb96fde99",
                     };
                 case "NineMileCreek":
                     return new CommittedMap

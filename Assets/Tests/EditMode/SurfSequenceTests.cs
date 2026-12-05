@@ -26,7 +26,14 @@ namespace HiddenHarbours.Tests.EditMode
         const string WaterPath = "Assets/_Project/Art/Shaders/HiddenHarboursWater.shader";
         const string AdvectPath = "Assets/_Project/Art/Shaders/HiddenHarboursFoamBufferAdvect.shader";
         const string Dial = "_SurfFringeSequenceStrength";
-        const string BaseWaterHash = "c6da30e8c92a41b935dfb46c838dc32e5ab9c9bd587d69561f625c19ab7452a1";
+        const string BaseWaterHash = "df9c5fa5603cfd6c52ba84d1ee72fd1dca38ecebcb9a1f4d429eb7cb546815b5";
+        // Re-approved at the shore steer's dry-land reach (fix/water-swell-steer-near-shore-only, the spring-low pale lines
+        // over the deepened St Peters shelf, under the owner's ruling of 12-04 to deepen the seabed): SwellDir and
+        // FoamDriftDir read ShoreSteerDir in place of ShoreDir, which keeps the shore direction only where dry land at
+        // _WaterLevel lies uphill within _ShorewardDryReach (full within _ShorewardDryFull; twin WaterSurface.ShoreDryDistance
+        // and ShoreDryKeep); reach 0 is ShoreDir bit-exact. Only the steer's direction moved: the breaker refraction, the beach
+        // swash and the shore helpers copied into the foam pass still read ShoreDir; no surf, bore or wash term moved, and the
+        // B1 blocks are byte-identical.
         // Re-approved at the shore finish (fix/shore-wash-colour, the take-six look: a teal strip at the rock foot and a
         // checker in the backwash): one hard wash band (washBand) gates the floor in the shallows off inside the run-up wash
         // under _WashFloorPainted (the bed stays the painted bake; twin ShallowsFloorMath.ReadsFloor) and mutes the depth
@@ -282,6 +289,15 @@ namespace HiddenHarbours.Tests.EditMode
                         Assert.That(Regex.Matches(yaml, line).Count, Is.EqualTo(1), files[i] + ": " + shoreKey);
                         yaml = Regex.Replace(yaml, line, "");
                     }
+                    // The shore steer's dry-land reach (fix/water-swell-steer-near-shore-only): the base Water.mat gains
+                    // _ShorewardDryFull 40 and _ShorewardDryReach 55 (the presets keep the shader's 0, the older steer).
+                    // Exactly those two values are authorized; they are stripped before the hash. ArtRenderingTests pins
+                    // what the steer does with them.
+                    foreach (string steerKey in new[] { "    - _ShorewardDryFull: 40\n", "    - _ShorewardDryReach: 55\n" })
+                    {
+                        Assert.That(Regex.Matches(yaml, Regex.Escape(steerKey)).Count, Is.EqualTo(1), files[i] + ": " + steerKey.Trim());
+                        yaml = yaml.Replace(steerKey, "");
+                    }
                 }
                 // The foam band's ground bound (fix/stp-shoreline-repeat, 11-26): every sea material gains
                 // _FoamBandMaxMetres 2.5 and _FoamBandSlopeFloor 0.02. Exactly those two values are authorized; they
@@ -422,7 +438,9 @@ namespace HiddenHarbours.Tests.EditMode
                 // The drain (fix/shore-wash-colour, 11-28) adds ShoreToneHard01, ShoreToneDrain01, LeftFoamDrainStep01, LeftFoamTopAlpha,
                 // LeftFoamToned01 and LeftFoamCarried01, the CPU twins of the shader's tones, drain ladder and carry; no surf twin moved; the pinned source includes them.
                 // The arrival (fix/shore-wash-colour, 11-29) publishes the sheet's sweep speed, _SurfDepositSweepFromMetres, the slope floor and the ground scale for the foam pass (FoamInjectionRegistry.PublishSurfDepositSweep); no surf twin moved; the pinned source includes it.
-                Is.EqualTo("82757640dcbced5cad8be04acc4f4b3c3a9ea8b630ca2fe51b66b665a28735b4"));
+                // The shore steer's dry-land reach (fix/water-swell-steer-near-shore-only) adds ShoreDrySamples, ShoreDryDistance and
+                // ShoreDryKeep, the CPU twins of the shader's ShoreSteerDir march and fade; no surf twin moved; the pinned source includes them.
+                Is.EqualTo("be6f6a560cef83ddfb390b3c5cb8680a0cb740d9833a2a4be0347e7b5748e5b9"));
         }
 
         static void RequireGpu()
