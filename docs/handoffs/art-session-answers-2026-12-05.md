@@ -266,3 +266,15 @@ Added to Round 5 by the same ruling:
    Mix them the way a real town does: mostly sodium on the old streets, halide where work goes on at night, LED only where something is new.
 
 Apply only what fits your kit, update your Status section, then stop.
+﻿
+
+# Round 7 (12-05): signs and lamps follow the building's era
+
+Ruling, after seeing the first test in the game. It narrows Rounds 5 and 6:
+
+- **Rustic and old buildings keep old signs and old light.** A painted board, lit if at all by one warm lamp over it (incandescent, or sodium on a pole). No neon, no backlit box, no LED, no metal halide. This covers St Peters, the old wharf sheds and buyers, cottages and farmhouses, the old island store, the light station, and the older houses anywhere.
+- **Contemporary buildings get contemporary signs and light.** Neon, backlit box signs, LED and metal halide belong to places like the plaza and its grocery store, the gas station, the vehicle dealer, the gym, the newer marina and resort buildings.
+- **In between** (a 1950s to 1970s diner, tavern or fish plant): one modest neon word or a small backlit box is fine, with sodium or fluorescent lamps.
+- Decide per building from its own age and look, and record the era in the sidecar (`"era": "rustic" | "mid" | "contemporary"`) next to the sign and lamp data.
+
+If you already gave a rustic building a neon or backlit sign under Round 5 or 6, change it back to a painted board with a warm lamp recorded as data. Update your Status section, then stop.
