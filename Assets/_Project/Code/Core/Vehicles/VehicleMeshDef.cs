@@ -348,6 +348,18 @@ namespace HiddenHarbours.Core
                  "the baker; the driver poses each one every LateUpdate.")]
         public VehicleFitment[] Wheels = Array.Empty<VehicleFitment>();
 
+        [Header("Look")]
+        [Tooltip("Flat stepped tones (owner ruling 2026-12-05: no dots on any art). True packs the flat " +
+                 "dither weight for every body ramp, which the facet shader reads as 'take the nearer " +
+                 "step', so each face shows one ramp colour. False keeps the rig's own weights: the old " +
+                 "look, and the default, so a def is unchanged until it is switched. The wheel fittings " +
+                 "are HullPropMeshDefs and follow their own switch.")]
+        public bool FlatTones;
+
+        /// <summary>The dither weight a <see cref="FlatTones"/> def packs: the facet shader and the reference
+        /// rasteriser read weight 0 as the half-step threshold, the nearer ramp step whatever the Bayer cell.</summary>
+        public const float FlatToneDitherWeight = 0f;
+
         /// <summary>
         /// The geometric turn radius at full lock, measured to the REAR AXLE CENTRE, in metres —
         /// derived from this def's own Ackermann angles rather than transcribed.

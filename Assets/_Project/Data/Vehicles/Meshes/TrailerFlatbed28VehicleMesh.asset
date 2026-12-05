@@ -374,6 +374,7 @@ MonoBehaviour:
     - down
     - up
     ParentSlot: 
+  FlatTones: 1
 --- !u!43 &6131255606987608104
 Mesh:
   m_ObjectHideFlags: 0

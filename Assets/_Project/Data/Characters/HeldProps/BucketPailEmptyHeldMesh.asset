@@ -300,6 +300,7 @@ MonoBehaviour:
   BucketTierId: pail
   BucketFill: empty
   BucketCatch: 
+  FlatTones: 1
 --- !u!43 &9130866356617309847
 Mesh:
   m_ObjectHideFlags: 0

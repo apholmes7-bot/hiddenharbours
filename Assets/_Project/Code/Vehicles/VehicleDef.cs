@@ -44,6 +44,13 @@ namespace HiddenHarbours.Vehicles
                  "she cannot be drawn OR driven — the wheelbase and lock angles live there.")]
         public VehicleMeshDef Mesh;
 
+        [Tooltip("The paint jobs this model comes in (one VehiclePaintSchemeDef per file, baked against Mesh). " +
+                 "A placement that names none wears one of these, picked from the world seed and the " +
+                 "placement's stable key (VehiclePaintPick); empty means every one wears the mesh's own colours. " +
+                 "The list's length and order are part of the pick: editing it re-deals which parked truck wears which " +
+                 "paint (nothing is saved, so that is a look change, not a broken save).")]
+        public VehiclePaintSchemeDef[] PaintSchemes = System.Array.Empty<VehiclePaintSchemeDef>();
+
         [Header("Mass & power")]
         [Tooltip("Kerb mass. Not yet used by the kinematic drive model — recorded because the ferry, " +
                  "the wharf crane and any future load limit will all ask, and because a one-tonne " +
