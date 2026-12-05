@@ -19,7 +19,7 @@
    A .meta is written once (fresh GUID) and on a re-bake only its rect and pivot change. The default outDir is
    Assets/_Project/Art/Sprites/Cumberland/Marina; with another outDir no meta, sidecar or pin is written. */
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
-const H = require('../nmc-shore-kit/lib/host.cjs'), KS = require('../nmc-shore-kit/lib/keyScene.cjs'), META = require('./lib/meta.cjs'), WATER = require('./bakeWater.cjs'), DS = require('./lib/despeckle.cjs');
+const H = require('../nmc-shore-kit/lib/host.cjs'), KS = require('../nmc-shore-kit/lib/keyScene.cjs'), META = require('./lib/meta.cjs'), LK = require('./lib/lampKinds.cjs'), WATER = require('./bakeWater.cjs'), DS = require('./lib/despeckle.cjs');
 const KIT = __dirname, RIGS = path.resolve(KIT, '..'), ROOT = path.resolve(RIGS, '../../..');
 const ART = 'Assets/_Project/Art/Sprites/Cumberland/Marina', DATA = 'Assets/_Project/Data/KeyScenes';
 const SCENES = ['keyscene.cmb_marina', 'keyscene.cmb_marina_ashore'], recordPath = (id) => DATA + '/KeyScene_' + id.replace('keyscene.', '') + '.asset';
@@ -118,7 +118,7 @@ function colliders(ctx, sp) { const K = ctx.NmcStores.KINDS[sp.kind], P = [], ad
 
 function sidecar(ctx, sp, d, f, onHost) {
   const first = sp.first, cols = colliders(ctx, sp), bb = bounds(d.model), south = Math.min(...cols.flatMap(c => c.pts.map(p => p[1]))), K = ctx.NmcStores.KINDS[sp.kind];
-  const lights = d.lamps.map(l => ({ at: [r3(-l.p[0]), r3(-l.p[1]), r3(l.p[2])], px: toPx(f, sp.dir, -l.p[0], -l.p[1], l.p[2]), colour: l.c, intensity: r3(l.I), reachM: r3(l.r), when: 'night', castsShadows: true }));
+  const lights = d.lamps.map(l => ({ at: [r3(-l.p[0]), r3(-l.p[1]), r3(l.p[2])], px: toPx(f, sp.dir, -l.p[0], -l.p[1], l.p[2]), ...LK.kindOf(l), intensity: r3(l.I), reachM: r3(l.r), when: 'night', castsShadows: true }));
   const stations = d.st.map(s => ({ id: s.id, verb: s.verb, at: (s.at || []).map(r3), stand: (s.stand || []).map(r3), px: s.at ? toPx(f, sp.dir, s.at[0], s.at[1], s.at[2]) : null }));
   const boards = d.boards.map(b => { const rows = onHost.filter(o => o.board === b.id && sp.ids.includes(o.host)).map(o => o.row.id);
     return { id: b.id, rows, words: b.words, waitingFor: b.waiting, lettering: b.words ? 'painted on the board in this sprite' : 'none: the board is drawn blank; the name goes on as a layer of its own over these corners once the owner gives it',

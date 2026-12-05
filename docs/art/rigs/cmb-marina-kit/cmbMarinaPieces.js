@@ -9,13 +9,14 @@
 
    Signs. Every board sits on its building (or on its posts) and every building's board has two gooseneck lamps over it, lit dusk to dawn
    by the game (their lights are published; the night picture does not paint them).
-   A board with plain working words carries them as painted letters; a board waiting for a name is drawn blank, and its corners are published
-   (C.boards) so the name can go on as a layer of its own once the owner gives it. No name is invented here.
+   A board with plain working words, or a name the owner has given, carries them as painted letters; a board waiting for a name is drawn
+   blank, and its corners are published (C.boards) so the name can go on as a layer of its own once the owner gives it. No name is invented
+   here.
    Windows. Marine windows: one pane in its frame, no cross frame, no muntins. Each pane glows warm after dark (the night picture).
 
    Kinds:
      cmbOffice      the marina office and chandlery, 14 x 9 m: a front gable over the chandlery door, the office door to its west, a deck
-                    along the front, the name board (blank, waiting) in the gable, OFFICE and CHANDLERY boards over their doors, a cupola
+                    along the front, the name board (CUMBERLAND COVE / MARINA) in the gable, OFFICE and CHANDLERY boards over their doors, a cupola
      cmbWashrooms   the washroom and shower block, 6 x 5 m: two doors, high frosted lights, the WASHROOMS SHOWERS board
      cmbBoatShed    the boat shed and workshop, 24 x 14 m: a gable front on the apron, a sliding door 7 m wide, a clerestory, the BOAT SHED board
      cmbFuelLocker  the fuel attendant's locker on the T-head, 2.2 x 1.2 x 2.1 m: a door, a window, hose reels, the FUEL board
@@ -39,6 +40,8 @@
   /* letters on the pixel grid. At facing 4 a south face is square to the camera: sx = ox + e S, sy = oy - (n sin40 + z cos40) S, with ox and oy
      whole pixels. A one-pixel stroke whose edges fall on pixel centres covers two pixels (a word with an odd count of font columns lands its
      edges on .5), so the text's left edge and its foot are moved, by under half a pixel, onto pixel boundaries. At other facings, as drawn. */
+  /* the kind of the lamp just laid (lib/lampKinds.cjs): the marina's fittings are new, so its lamps are LED */
+  const kindLast = (C, k) => { C.lamps[C.lamps.length - 1].kind = k; };
   function pxLetters(C, str, eC, n, z0, scale, mat, o) { o = o || {}; const d = o.d || 0.1;
     if (o.face === 'N') { northLetters(C, str, eC, n, z0, scale, mat, o); return; }
     if (C.dir === 4) { const tw = textW(str, scale); eC = Math.round((eC - tw / 2) * S) / S + tw / 2;
@@ -79,7 +82,7 @@
     // a lantern beside it, the Shore Lane door's (shoreLaneLib doorX)
     if (o.lantern != null) { const u = o.lantern, z = h.z0 + 1.72; fbox(C, M, u - 0.03, u + 0.03, z + 0.24, z + 0.3, 0, 0.14, 'iron', { tag: 'lantern.arm' });
       fbox(C, M, u - 0.075, u + 0.075, z, z + 0.24, 0.05, 0.2, 'iron', { tag: 'lantern', em: 'glow:cream' }); fbox(C, M, u - 0.095, u + 0.095, z + 0.24, z + 0.29, 0.03, 0.22, 'iron', { tag: 'lantern.cap' });
-      const p = M(u, z + 0.1, 0.3); lamp(C, p[0], p[1], p[2], '#ffc774', 0.5, 4.2); }
+      const p = M(u, z + 0.1, 0.3); lamp(C, p[0], p[1], p[2], '#ffc774', 0.5, 4.2); kindLast(C, o.lampKind || 'LED'); }
     fbox(C, M, h.u0 - 0.05, h.u1 + 0.05, h.z0 - 0.04, h.z0 + 0.02, -0.1, 0.12, 'conc', { tag: 'door.sill' }); }
   /* a board on a south face at n (its face at n - d), e0..e1 by z0..z1; words painted on it, or blank and published as waiting;
      two gooseneck lamps over it, each with its bulb glowing after dark and its light published */
@@ -97,7 +100,7 @@
       cyl(C, e, n - 0.34, 0.1, z1 + 0.44, z1 + 0.54, 8, 'iron', { tag: 'sign.goose', top: 'iron' });
       // the bulb hangs a hand below the shade's rim, so a pixel of it shows through the camera and reads as lit after dark
       box(C, e - 0.045, e + 0.045, n - 0.4, n - 0.29, z1 + 0.34, z1 + 0.44, 'cream', { tag: 'sign.bulb', em: 'glow:cream' });
-      lamp(C, e, n - 0.34, z1 + 0.36, '#ffd9a0', 0.55, 3.2); } }
+      lamp(C, e, n - 0.34, z1 + 0.36, '#ffd9a0', 0.55, 3.2); kindLast(C, o.lampKind || 'LED'); } }
   /* a gable roof over e0..e1 x n0..n1, its ridge along e at nr, eaves at z, pitch p (rise per run), overhang oh */
   function gableE(C, e0, e1, n0, n1, z, p, oh, mat) { const nr = (n0 + n1) / 2, zr = z + (nr - n0) * p, zo = z - oh * p;
     roofQ(C, [e0 - oh, n0 - oh, zo], [e1 + oh, n0 - oh, zo], [e1 + oh, nr, zr], [e0 - oh, nr, zr], mat, { tex: TEX.roofSh });
@@ -143,19 +146,21 @@
     const zr = gableE(C, e0, e1, n0, n1, eave, p, 0.25, 'roofA'), nMeet = n0 + (peak - eave) / p;
     for (const sg of [-1, 1]) roofQ(C, [sg * (gw + 0.3), n0 - 0.4, eave - 0.3 * p], [0, n0 - 0.4, peak + 0.02], [0, nMeet + 0.2, peak + 0.02], [sg * (gw + 0.3), nMeet + 0.2, eave - 0.3 * p], 'roofA', { tex: TEX.roofSh });
     box(C, -gw - 0.32, gw + 0.32, n0 - 0.45, n0 - 0.38, eave - 0.3, eave - 0.22, 'trimW', { tag: 'trim.fascia' });
-    // the boards: the name in the gable (blank, waiting), OFFICE and CHANDLERY over their doors
-    board(C, 'name', -1.55, 1.55, n0, eave + 0.05, eave + 0.75, { waiting: 'the marina’s name', goose: true });
+    // the boards: the marina's name in the gable, given by the owner 2026-12-05, on two lines (one line is 131 px, the gable's board 99 px).
+    // Two lines need the board 0.1 m taller than the gable's wall shows between the rakes, so it stands proud on the gable's fascia, 0.42 m
+    // out, in front of the rakes, which would otherwise hide the top line's ends. OFFICE and CHANDLERY over their doors.
+    board(C, 'name', -1.55, 1.55, n0 - 0.42, eave - 0.08, eave + 0.72, { words: 'CUMBERLAND COVE|MARINA', goose: true });
     board(C, 'office', -3.85, -1.95, n0, fz + 2.3, fz + 2.72, { words: 'OFFICE', goose: false });
     board(C, 'chandlery', -1.3, 1.3, n0 - 0.02, fz + 2.34, fz + 2.76, { words: 'CHANDLERY', goose: false });
     // OFFICE and CHANDLERY sit under the eave: a gooseneck pair each, hung from the wall over them
     for (const [a, b] of [[-3.85, -1.95], [-1.3, 1.3]]) for (const t of [0.2, 0.8]) { const e = a + (b - a) * t, z = fz + 3.12;
       stick(C, [e, n0 - 0.02, z + 0.1], [e, n0 - 0.27, z + 0.08], 0.035, 'iron', { tag: 'sign.goose' }); cyl(C, e, n0 - 0.3, 0.09, z - 0.02, z + 0.08, 8, 'iron', { tag: 'sign.goose', top: 'iron' });
-      box(C, e - 0.04, e + 0.04, n0 - 0.36, n0 - 0.25, z - 0.11, z - 0.02, 'cream', { tag: 'sign.bulb', em: 'glow:cream' }); lamp(C, e, n0 - 0.3, z - 0.08, '#ffd9a0', 0.45, 2.6); }
+      box(C, e - 0.04, e + 0.04, n0 - 0.36, n0 - 0.25, z - 0.11, z - 0.02, 'cream', { tag: 'sign.bulb', em: 'glow:cream' }); lamp(C, e, n0 - 0.3, z - 0.08, '#ffd9a0', 0.45, 2.6); kindLast(C, 'LED'); }
     // the cupola and its vane
     const cz = zr; box(C, -0.55, 0.55, 0.25, 1.35, cz - 0.3, cz + 0.7, 'trimW', { tag: 'cupola', s: { mat: 'trimW', tex: TEX.slats } });
     gableN(C, -0.7, 0.7, 0.1, 1.5, cz + 0.7, 0.9, 0.05, 'roofA');
     stick(C, [0, 0.8, cz + 1.3], [0, 0.8, cz + 2.0], 0.03, 'iron', { tag: 'vane' }); box(C, -0.35, 0.3, 0.77, 0.83, cz + 1.75, cz + 1.9, 'iron', { tag: 'vane' });
-    lamp(C, 0, n0 - 1.0, fz + 2.2, '#ffd39a', 0.4, 3.5);
+    lamp(C, 0, n0 - 1.0, fz + 2.2, '#ffd39a', 0.4, 3.5); kindLast(C, 'LED');
     C.dims = { w: 14, d: 9, h: +(cz + 2.0).toFixed(2), floor: fz };
     C.door = { e: -2.9, n: n0, z: fz, facing: 'S' };
     C.st.push({ id: 'officeDoor', verb: 'enter', at: [-2.9, n0, fz], stand: [-2.9, -3.8] }, { id: 'chandleryDoor', verb: 'enter', at: [0, n0, fz], stand: [0, -3.8] }); };
@@ -171,7 +176,8 @@
     // the frosted light sits low enough that its head clears the board's foot (the board's two lines need 0.76 m)
     const H = [{ u0: 0.35, u1: 1.25, z0: fz, z1: fz + 2.05 }, { u0: 4.75, u1: 5.65, z0: fz, z1: fz + 2.05 }, { u0: 1.85, u1: 4.15, z0: fz + 1.45, z1: fz + 1.78 }];
     const front = southWall(C, e0, e1, n0, eave, { z0: fz, holes: H });
-    doorX(C, front, H[0], { mat: 'navy', lantern: 1.6 }); doorX(C, front, H[1], { mat: 'navy' }); marineWin(C, front, H[2], { glass: 'frost' });
+    // the Shore Lane door's lantern names no kind of its own
+    doorX(C, front, H[0], { mat: 'navy', lantern: 1.6 }); kindLast(C, 'LED'); doorX(C, front, H[1], { mat: 'navy' }); marineWin(C, front, H[2], { glass: 'frost' });
     pxLetters(C, 'MEN', -3 + 0.8, n0 - 0.01, fz + 2.2, 1, 'navy', { d: 0.012, tag: 'wall.letter' }); pxLetters(C, 'WOMEN', -3 + 5.2, n0 - 0.01, fz + 2.2, 1, 'navy', { d: 0.012, tag: 'wall.letter' });
     for (const sg of [-1, 1]) sideWall(C, n0, n1, sg > 0 ? e1 : e0, eave, sg, { z0: fz, outline: gableOutline(5, fz, eave, 2.5, eave + 2.5 * p), holes: [{ u0: 1.6, u1: 3.4, z0: fz + 1.6, z1: fz + 1.95 }] });
     northWall(C, e0, e1, n1, eave, { z0: fz });
@@ -331,5 +337,5 @@
 
   root.CmbMarinaPieces = { revision: '1.1 (2026-12-05: Group A, the owner\u2019s rulings: window glass only at night, letters one pixel a pixel, the travel lift and the flagpole redrawn)',
     kinds: ['cmbOffice', 'cmbWashrooms', 'cmbBoatShed', 'cmbFuelLocker', 'cmbFuelPump', 'cmbDockCart', 'cmbPostSign', 'cmbCradle', 'cmbJackStands', 'cmbTravelLift', 'cmbFlagpole'],
-    lib: { marineWin, board, gableE, gableN, glassDoor } };
+    lib: { marineWin, board, gableE, gableN, glassDoor, kindLast } };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

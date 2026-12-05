@@ -156,7 +156,6 @@ layer. These wait for the owner:
 
 | Row | Where | Waiting for |
 |---|---|---|
-| `prop.cmb_marina_name_board` | the marina office's fascia | the marina's name |
 | `prop.cmb_lodge_name_board` | over the lodge's verandah steps | the resort's name |
 | `prop.cmb_resort_gate_sign` | the resort's gate on the road | the resort's name |
 | `prop.cmb_club_name_board` | over the clubhouse door | the club's name |
@@ -166,10 +165,17 @@ layer. These wait for the owner:
 Boards with plain working words: OFFICE, CHANDLERY, WASHROOMS SHOWERS, BOAT SHED, FUEL, NO WAKE, DINING ROOM,
 PRO SHOP, CANTEEN, STOP, and each tee's HOLE n PAR n. The store has no name in the plan and gets no name board.
 
+Names the owner has given (2026-12-05), lettered in the records (`cmb.lettering`) and on their boards:
+
+| Row | Where | Name |
+|---|---|---|
+| `prop.cmb_marina_name_board` | the marina office's gable | CUMBERLAND COVE MARINA |
+
 ## 7. Open questions (recommendation first)
 
 1. **Names.** Leave the marina, the resort and the club unnamed and their boards blank, as ruled. The golf club's
    working name in code and docs is not on any board. Is it the club's name, or only a working label?
+   *Answered 2026-12-05:* the marina is CUMBERLAND COVE MARINA (§6).
 2. **The houses' size.** The plan's seven house lots are all 10 × 8 m (storey-and-a-half, bungalow, two-storey); the
    handoff asks for houses larger than the working harbours', each different. Recommend: keep each lot's place, grow
    the footprints to 12 to 16 m with wings and a garage, and regrade the pads in CMB2. Or keep 10 × 8 and vary only
@@ -226,7 +232,8 @@ The bar float (question 9) is wanted, with its bar and stage, in a later group.
 - No picture has a scattered single pixel.
 - "DSL" on the yellow pump stands. Names stay blank, and buildings stand square to the grid.
 If the owner answers otherwise, the records change and the kit bakes again; row ids stay. Every row stays unplaced.
-The marina's name board is drawn blank, its corners in the office's sidecar.
+The marina's name board carries the name the owner gave on 2026-12-05, CUMBERLAND COVE MARINA, on two lines, its
+corners in the office's sidecar.
 
 ## 7b. Group B, the resort: drawn (2026-12-05)
 
