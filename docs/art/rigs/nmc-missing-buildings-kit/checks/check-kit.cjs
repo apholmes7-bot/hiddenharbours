@@ -20,6 +20,15 @@
        (THE TIDE TABLE) keeps its Words anchor, and its letters lie inside its recorded corners;
      one art pixel per pixel, exactly: every word's letters in the day picture are its face's glyphs laid out at 1:1 in its ink, no
        more and no fewer pixels.
+   and rounds 5 and 6 of 12-05 (lit signs, lamp kinds):
+     every lamp has a fixture, a kind of light from the round's list (high-pressure sodium, metal halide, LED, fluorescent,
+       incandescent, neon, navigation or marker light) and a hex colour that suits its kind;
+     every lit sign has the full data (id, its _sign picture, colours, the unlit colour, a cast-light colour, radius, strength, when
+       it is lit: always, at night or opening hours), an anchor sign_n and the sign emitter on the data row, and a words entry that
+       says it is lit; its tube colour is none of the colours main street's signs use;
+     each _sign picture is the day picture's size, its meta the day picture's rect and pivot; it is flat (one colour, the tube's,
+       fully opaque: no halo, no falloff) and holds the sign's tube pixels and nothing else (its face's glyphs at 1:1, each the
+       unlit tube colour by day); no _sign file is left behind for a sign that is not lit.
      the re-bake writes the same bytes; the pinned kit files are the ones sources.json names; no file of this folder uses the
    word the handoff retires for a bucket. */
 const fs = require('fs'), path = require('path'), cp = require('child_process');
@@ -29,6 +38,20 @@ const ROOT = H.ROOT, folder = path.join(ROOT, SPRITES), QUICK = process.argv.inc
 let fails = 0, passes = 0; const ok = (c, msg) => { if (c) passes++; else { fails++; console.log('FAIL ' + msg); } };
 const man = JSON.parse(fs.readFileSync(path.join(folder, 'NmcMissingBuildings.sprites.json'), 'utf8'));
 const hex = (r, g, b) => '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('');
+/* round 5 and 6 of 12-05: lamp kinds and lit signs. A lamp's colour must suit its kind: incandescent and sodium warm (red well over
+   blue); metal halide and LED a white that is neutral or cool (blue at least red's less 24, every channel over 180); fluorescent
+   green-white (green the strongest); navigation and marker lights red, green or white; neon its own colour. */
+const HEX = /^#[0-9a-f]{6}$/, WHEN = ['always', 'at night', 'opening hours'], SIGN_KINDS = ['neon', 'backlit box'];
+const LIGHT_KINDS = ['high-pressure sodium', 'metal halide', 'LED', 'fluorescent', 'incandescent', 'neon', 'navigation light', 'marker light'];
+const rgbOf = (h) => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16)), dist = (a, b) => { const p = rgbOf(a), q = rgbOf(b); return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]); };
+const suits = (kind, h) => { const [r, g, b] = rgbOf(h);
+  if (kind === 'incandescent' || kind === 'high-pressure sodium') return r > b + 40;
+  if (kind === 'metal halide' || kind === 'LED') return b >= r - 24 && Math.min(r, g, b) > 180;
+  if (kind === 'fluorescent') return g >= r && g >= b;
+  if (kind === 'navigation light' || kind === 'marker light') return (r > 2 * g && r > 2 * b) || (g > 2 * r) || Math.min(r, g, b) > 200;
+  return kind === 'neon'; };
+/* the colours main street's lit signs use (NmcStores' neon: the OPEN signs red, the grocery green, the lumber store cream, blue), every step */
+const MAIN_STREET_NEON = ['red', 'green', 'cream', 'blue'].flatMap(k => ctx().NmcStores.NEON[k]);
 ok(man.ppu === 32 && man.elevationDeg === 40, 'manifest: 32 px a metre at 40 degrees');
 ok(man.sprites.length === P.length, 'manifest: one entry a piece');
 for (const p of P) {
@@ -77,10 +100,41 @@ for (const p of P) {
     else if (side.panes.lit) console.log('note: ' + p.key + ': no lit pane in view');
   } else { ok(!fs.existsSync(path.join(folder, p.file + '_glow.png')) && !fs.existsSync(path.join(folder, p.file + '_glow.png.meta')), p.key + ': no lit glass in view, so no _glow file left behind');
     console.log('note: ' + p.key + ': no lit window glass in view, no _glow (' + side.panes.lit + ' lit panes, none in view)'); }
-  // lamps: recorded, never painted
-  for (const l of side.lights) ok(/^lamp_\d+$/.test(l.id) && typeof l.kind === 'string' && l.at.length === 2 && typeof l.heightM === 'number' && l.px.length === 2 && l.px[0] >= 0 && l.px[1] >= 0 && l.px[0] < s.w && l.px[1] < s.h,
-    p.key + ': lamp ' + l.id + ' recorded with its kind, metres, height and its pixel on the picture');
+  // lamps: recorded, never painted; each one's kind of light from round 6's list, and a colour that suits the kind
+  for (const l of side.lights) ok(/^lamp_\d+$/.test(l.id) && typeof l.fixture === 'string' && l.fixture && l.at.length === 2 && typeof l.heightM === 'number' && l.px.length === 2 && l.px[0] >= 0 && l.px[1] >= 0 && l.px[0] < s.w && l.px[1] < s.h,
+    p.key + ': lamp ' + l.id + ' recorded with its fixture, metres, height and its pixel on the picture');
+  for (const l of side.lights) ok(LIGHT_KINDS.includes(l.kind) && HEX.test(l.hex || '') && l.light && l.light.colour === l.hex && suits(l.kind, l.hex),
+    p.key + ': lamp ' + l.id + ' has a kind from the list (' + l.kind + ') and a hex colour that suits it (' + l.hex + ')');
   const asset = p.def ? fs.readFileSync(path.join(ROOT, DEFS, 'SetPiece_nmc_' + p.key + '.asset'), 'utf8') : null;
+  // lit signs (round 5 of 12-05): the full data, and a _sign picture the day picture's size and pivot holding the tubes alone, flat
+  { const litM = ctx().NmcStores.frame('mb_' + p.kind, p.dir, p.opts).mdl.dims.x.signs.filter(q => q.neon), LS = side.litSigns || [], SM = s.signs || [];
+    ok(Array.isArray(side.litSigns) && LS.length === litM.length && SM.length === litM.length, p.key + ': one sidecar entry and one _sign picture for each lit sign (' + litM.length + ')');
+    for (const f of fs.readdirSync(folder).filter(f => f.startsWith(p.file + '_sign') && /\.png(\.meta)?$/.test(f))) ok(LS.some(q => f === q.sprite || f === q.sprite + '.meta'), p.key + ': no _sign file left behind (' + f + ')');
+    LS.forEach((q, k) => { const ms = litM[k] || { neon: {} }, sm = SM[k] || {}, w = side.words.find(x => x.lit === q.id);
+      ok(q.id === 'sign_' + (k + 1) && typeof q.text === 'string' && q.text.length > 0 && SIGN_KINDS.includes(q.kind) && q.sprite === p.file + '_sign' + (k ? '_' + (k + 1) : '') + '.png'
+        && Array.isArray(q.colours) && q.colours.length > 0 && q.colours.every(h => HEX.test(h)) && HEX.test(q.unlitColour || '') && q.castLight && HEX.test(q.castLight.colour || '')
+        && q.castLight.radiusM > 0 && q.castLight.strength > 0 && WHEN.includes(q.when) && q.at.length === 2 && typeof q.heightM === 'number' && q.px.length === 2 && q.board.length === 4 && q.boardPx.length === 4 && q.letterPx.length === 4,
+        p.key + ': lit sign ' + q.id + ' carries the full data (id, sprite, colours, cast-light colour, radius, strength, when lit, place)');
+      ok(q.colours[0] === ms.neon.tube && q.unlitColour === ms.neon.unlit && q.castLight.colour === ms.neon.cast && q.when === ms.neon.when && sm.file === q.sprite && sm.id === q.id && sm.pixels === q.tubePixels,
+        p.key + ': lit sign ' + q.id + ' is the model’s, and the manifest names its picture');
+      ok(w && w.painted === false && w.text === q.text && JSON.stringify(w.letterPx) === JSON.stringify(q.letterPx), p.key + ': the words entry of ' + q.id + ' says it is lit, not painted');
+      const near = MAIN_STREET_NEON.filter(h => dist(h, q.colours[0]) < 60); ok(!near.length, p.key + ': ' + q.id + '’s tube colour ' + q.colours[0] + ' is none of the colours main street’s signs use (' + near.join(' ') + ')');
+      if (asset) ok(asset.includes('  - Name: ' + q.id + '\n') && /\n    - sign\n/.test(asset), p.key + ': the data row anchors ' + q.id + ' and lists the sign as an emitter');
+      const gF = path.join(folder, q.sprite); if (!fs.existsSync(gF) || !fs.existsSync(gF + '.meta')) { ok(false, p.key + ': ' + q.sprite + ' and its meta exist'); return; }
+      const g = H.unpng(fs.readFileSync(gF)), gm = fs.readFileSync(gF + '.meta', 'utf8');
+      ok(g.w === day.w && g.h === day.h, p.key + ': ' + q.sprite + ' is the day picture’s size (' + g.w + ' x ' + g.h + ')');
+      ok(metaOk(gm, s.w, s.h) && gm.includes('pivot: {x: ' + pv[1] + ', y: ' + pv[2] + '}'), p.key + ': ' + q.sprite + '’s meta has the day picture’s rect and pivot');
+      // the tube pixels: the face's glyphs at 1:1 from the letter box, each one the unlit tube by day
+      const f = faces(ctx().NmcStores.FONT)[w ? w.face : 'mid'], want = new Set(); let gx = q.letterPx[0];
+      for (const ch of q.text) { const gl = ch === ' ' ? [] : f.glyph(ch); gl.forEach((row, r) => [...row].forEach((v, c) => { if (v === '#') want.add((q.letterPx[1] + r) * day.w + gx + c); })); gx += (gl.length ? gl[0].length : 3) + f.gap; }
+      const tube = parseInt(q.colours[0].slice(1), 16), unlit = parseInt(q.unlitColour.slice(1), 16), col = (im, i) => (im.rgba[i * 4] << 16) | (im.rgba[i * 4 + 1] << 8) | im.rgba[i * 4 + 2];
+      let n = 0, semi = 0, other = 0, offTube = 0, notUnlit = 0; const cols = new Set();
+      for (let i = 0; i < g.w * g.h; i++) { const a = g.rgba[i * 4 + 3]; if (!a) continue; n++; if (a !== 255) semi++; cols.add(col(g, i)); if (col(g, i) !== tube) other++; if (!want.has(i)) offTube++;
+        if (!day.rgba[i * 4 + 3] || col(day, i) !== unlit) notUnlit++; }
+      let missing = 0; for (const i of want) if (!g.rgba[i * 4 + 3]) missing++;
+      ok(semi === 0 && other === 0 && cols.size === 1, p.key + ': ' + q.sprite + ' is flat: one colour, the tube’s, fully opaque, no halo and no falloff (' + cols.size + ' colours, ' + semi + ' part-transparent)');
+      ok(offTube === 0 && missing === 0 && n === q.tubePixels && n === want.size, p.key + ': ' + q.sprite + ' holds the sign’s tube pixels and nothing else (' + n + ' pixels, ' + offTube + ' off the tubes, ' + missing + ' missing)');
+      ok(notUnlit === 0, p.key + ': by day every tube pixel of ' + q.id + ' is the unlit tube colour ' + q.unlitColour + ' (' + notUnlit + ' not)'); }); }
   if (asset) for (const l of side.lights) ok(asset.includes('  - Name: ' + l.id + '\n'), p.key + ': the data row anchors ' + l.id);
   // words
   for (const w of side.words) { ok(!('scale' in w), p.key + ': no word is scaled');
