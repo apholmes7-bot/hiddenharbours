@@ -1,0 +1,186 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "msBlock_20c0b6",
+ "piece": "msBlock",
+ "source": "main-street/nmcMainStreet.js 1.0 (main street redrawn, 10-05)",
+ "scenes": [
+  "nmcMainStreet"
+ ],
+ "rows": [
+  "structure.nmc_main_street_wine"
+ ],
+ "dir": 4,
+ "options": {
+  "id": "wine",
+  "w": 8,
+  "d": 9.6,
+  "fl": [
+   4.4
+  ],
+  "clad": "clapG",
+  "top": {
+   "t": "false",
+   "par": 1.4,
+   "cor": "bracket",
+   "rise": 2
+  },
+  "bays": [
+   {
+    "w": 8,
+    "n": 0,
+    "s": {
+     "id": "wine",
+     "word": "WINE & SPIRITS",
+     "sign": "plum",
+     "ink": "gilt",
+     "frame": "plum",
+     "door": "R",
+     "disp": "wine",
+     "aw": {
+      "t": "solid",
+      "m": [
+       "plum"
+      ],
+      "pj": 1.2
+     },
+     "lit": 1,
+     "goose": true
+    }
+   }
+  ],
+  "walk": [
+   {
+    "k": "planter",
+    "e": -3.3,
+    "n": -0.5,
+    "m": "wood"
+   }
+  ]
+ },
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "msBlock_20c0b6.png",
+  "w": 298,
+  "h": 395,
+  "pivotPx": [
+   148,
+   370
+  ],
+  "pivotUnity": [
+   0.497,
+   0.063
+  ],
+  "inkPx": [
+   6,
+   7,
+   289,
+   387
+  ],
+  "night": "msBlock_20c0b6_night.png",
+  "nightPanes": 1
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "dotsFlattened": 4773,
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 7.8,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -4,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     9.6
+    ],
+    [
+     -4,
+     9.6
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": 0,
+  "pivotToSouthEdgePx": 0,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [
+  {
+   "id": "door.wine",
+   "verb": "enter",
+   "at": [
+    3.15,
+    0.3
+   ],
+   "stand": [
+    3.15,
+    -0.9
+   ],
+   "atPx": [
+    249,
+    360
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "at": [
+    -2,
+    -0.56
+   ],
+   "z": 4.31,
+   "type": "incandescent",
+   "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
+   "strength": 0.5,
+   "radiusMetres": 3,
+   "atPx": [
+    84,
+    276
+   ]
+  },
+  {
+   "at": [
+    2,
+    -0.56
+   ],
+   "z": 4.31,
+   "type": "incandescent",
+   "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
+   "strength": 0.5,
+   "radiusMetres": 3,
+   "atPx": [
+    212,
+    276
+   ]
+  }
+ ],
+ "era": "rustic",
+ "strings": [],
+ "windows": 2,
+ "emitters": [
+  "glow",
+  "win"
+ ],
+ "lit": true,
+ "words": []
+}
