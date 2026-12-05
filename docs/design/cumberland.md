@@ -209,3 +209,10 @@ Owner questions for the next paste, recommendation first:
 2. Review the Lawn/Grass course treatment in the first plates before requesting additional paint materials.
 3. Leave the marina, resort and course unnamed until the owner supplies their names to the Art desk.
    None of these questions blocks Phase A.
+
+## Art step 1: key-scene records (2026-12-04)
+
+Nine key-scene records now hold Cumberland's places as data, every row unplaced: the marina, the marina ashore,
+the resort, the clubhouse, the course, the north beach, the village, the fork and Route 91. The inventory, the
+plan, the map sketch and the owner's questions are in [`cmb-key-scenes/README.md`](cmb-key-scenes/README.md).
+No scene, ground or test gate changed; placement remains a later, named step.

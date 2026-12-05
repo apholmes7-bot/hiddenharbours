@@ -1,0 +1,1288 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c5d4ebc05de4cf6957872faaf3cb719, type: 3}
+  m_Name: KeyScene_cmb_village
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.KeySceneDef
+  Id: keyscene.cmb_village
+  DisplayName: 'The village: five houses along the road to Rocky Point, the hall and the church'
+  RegionId: region.cumberland
+  Source: 'Assets/_Project/Data/Terrain/CumberlandGround/plan.json, sha256 26e65c680ea99c24dab713eb3654bd85820077a4787988b0d8473deb1bab3db1; Assets/_Project/Data/Terrain/CumberlandGround/CumberlandSeabed_HeightTex_plan.png, sha256 649a864b7b55a6449f66a91db9194aaafbd4a883a5e1b9dd6f65181e9dd06718; written by docs/design/cmb-key-scenes/tools/cmb_key_scenes.py'
+  Placed: 0
+  Pieces:
+  - Id: structure.cmb_house_1
+    Kind: building
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: house
+    State: 
+    At: {x: -120, y: -80}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 0
+    HasSortY: 1
+    SortY: -84
+    Layer: raised
+    Walk: solid
+    Collider: 'the footprint [[-125, -84], [-115, -84], [-115, -76], [-125, -76]]'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"house 1: a storey-and-a-half house"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[10, 8]'
+    - Key: cmb.source
+      Value: '"lot.cmb_house_1 (plan.json lots)"'
+    - Key: cmb.question
+      Value: '"Q2"'
+    - Key: cmb.kitchen
+      Value: '"a full kitchen"'
+    - Key: cmb.bathroom
+      Value: '"a bathroom with a tub"'
+    - Key: cmb.interior
+      Value: '"closed for now: exteriors only"'
+    - Key: cmb.forSale
+      Value: '""'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: structure.cmb_garage_1
+    Kind: building
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: garage
+    State: 
+    At: {x: -110.5, y: -80}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 0
+    HasSortY: 1
+    SortY: -83.5
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"house 1’s garage, one bay"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[5, 7]'
+    - Key: cmb.question
+      Value: '"Q2"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_mailbox_1
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: mailbox
+    State: 
+    At: {x: -117.8, y: -56}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"house 1’s mailbox on its post"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.reuse
+      Value: '"candidate: NineMileCreek/Shore mailbox (look-rule check owed)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_front_fence_1
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: picketFence
+    State: 
+    At: {x: -124, y: -73.5}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 0
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"house 1’s front picket fence, a 6 m run"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[6, 0.3, 1.0]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: vehicle.cmb_house_car_1
+    Kind: vehicle
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: parkedCar
+    State: 
+    At: {x: -120, y: -71}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 0
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"house 1’s car in the drive"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.question
+      Value: '"Q12"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: structure.cmb_house_2
+    Kind: building
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: house
+    State: 
+    At: {x: -70, y: -64}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 0
+    HasSortY: 1
+    SortY: -68
+    Layer: raised
+    Walk: solid
+    Collider: 'the footprint [[-75, -68], [-65, -68], [-65, -60], [-75, -60]]'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"house 2: a storey-and-a-half house"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[10, 8]'
+    - Key: cmb.source
+      Value: '"lot.cmb_house_2 (plan.json lots)"'
+    - Key: cmb.question
+      Value: '"Q2"'
+    - Key: cmb.kitchen
+      Value: '"a full kitchen"'
+    - Key: cmb.bathroom
+      Value: '"a bathroom with a tub"'
+    - Key: cmb.interior
+      Value: '"closed for now: exteriors only"'
+    - Key: cmb.forSale
+      Value: '""'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: structure.cmb_garage_2
+    Kind: building
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: garage
+    State: 
+    At: {x: -60.5, y: -64}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 0
+    HasSortY: 1
+    SortY: -67.5
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"house 2’s garage, one bay"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[5, 7]'
+    - Key: cmb.question
+      Value: '"Q2"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_mailbox_2
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: mailbox
+    State: 
+    At: {x: -67.8, y: -43}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"house 2’s mailbox on its post"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.reuse
+      Value: '"candidate: NineMileCreek/Shore mailbox (look-rule check owed)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_front_fence_2
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: stoneWall
+    State: 
+    At: {x: -74, y: -57.5}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 0
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"house 2’s front low stone wall, a 6 m run"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[6, 0.3, 1.0]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: vehicle.cmb_house_car_2
+    Kind: vehicle
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: parkedCar
+    State: 
+    At: {x: -70, y: -55}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 0
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"house 2’s car in the drive"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.question
+      Value: '"Q12"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: structure.cmb_house_3
+    Kind: building
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: house
+    State: 
+    At: {x: -40, y: -16}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -20
+    Layer: raised
+    Walk: solid
+    Collider: 'the footprint [[-45, -20], [-35, -20], [-35, -12], [-45, -12]]'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"house 3: a bungalow"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[10, 8]'
+    - Key: cmb.source
+      Value: '"lot.cmb_house_3 (plan.json lots)"'
+    - Key: cmb.question
+      Value: '"Q2"'
+    - Key: cmb.kitchen
+      Value: '"a full kitchen"'
+    - Key: cmb.bathroom
+      Value: '"a bathroom with a tub"'
+    - Key: cmb.interior
+      Value: '"closed for now: exteriors only"'
+    - Key: cmb.forSale
+      Value: '""'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: structure.cmb_garage_3
+    Kind: building
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: garage
+    State: 
+    At: {x: -30.5, y: -16}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -19.5
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"house 3’s garage, one bay"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[5, 7]'
+    - Key: cmb.question
+      Value: '"Q2"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_mailbox_3
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: mailbox
+    State: 
+    At: {x: -37.8, y: -38}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 0
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"house 3’s mailbox on its post"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.reuse
+      Value: '"candidate: NineMileCreek/Shore mailbox (look-rule check owed)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_front_fence_3
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: picketFence
+    State: 
+    At: {x: -44, y: -22.5}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"house 3’s front picket fence, a 6 m run"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[6, 0.3, 1.0]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: vehicle.cmb_house_car_3
+    Kind: vehicle
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: parkedCar
+    State: 
+    At: {x: -40, y: -25}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"house 3’s car in the drive"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.question
+      Value: '"Q12"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: structure.cmb_house_4
+    Kind: building
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: house
+    State: 
+    At: {x: -10, y: -58}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 0
+    HasSortY: 1
+    SortY: -62
+    Layer: raised
+    Walk: solid
+    Collider: 'the footprint [[-15, -62], [-5, -62], [-5, -54], [-15, -54]]'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"house 4: a two-storey house"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[10, 8]'
+    - Key: cmb.source
+      Value: '"lot.cmb_house_4 (plan.json lots)"'
+    - Key: cmb.question
+      Value: '"Q2"'
+    - Key: cmb.kitchen
+      Value: '"a full kitchen"'
+    - Key: cmb.bathroom
+      Value: '"a bathroom with a tub"'
+    - Key: cmb.interior
+      Value: '"closed for now: exteriors only"'
+    - Key: cmb.forSale
+      Value: '"home.cumberland_two_storey"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: structure.cmb_garage_4
+    Kind: building
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: garage
+    State: 
+    At: {x: -0.5, y: -58}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 0
+    HasSortY: 1
+    SortY: -61.5
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"house 4’s garage, one bay"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[5, 7]'
+    - Key: cmb.question
+      Value: '"Q2"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_mailbox_4
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: mailbox
+    State: 
+    At: {x: -7.8, y: -34.5}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"house 4’s mailbox on its post"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.reuse
+      Value: '"candidate: NineMileCreek/Shore mailbox (look-rule check owed)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_front_fence_4
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: stoneWall
+    State: 
+    At: {x: -14, y: -51.5}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 0
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"house 4’s front low stone wall, a 6 m run"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[6, 0.3, 1.0]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: vehicle.cmb_house_car_4
+    Kind: vehicle
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: parkedCar
+    State: 
+    At: {x: -10, y: -49}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 0
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"house 4’s car in the drive"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.question
+      Value: '"Q12"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: structure.cmb_house_5
+    Kind: building
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: house
+    State: 
+    At: {x: 20, y: -12}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -16
+    Layer: raised
+    Walk: solid
+    Collider: 'the footprint [[15, -16], [25, -16], [25, -8], [15, -8]]'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"house 5: a storey-and-a-half house"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[10, 8]'
+    - Key: cmb.source
+      Value: '"lot.cmb_house_5 (plan.json lots)"'
+    - Key: cmb.question
+      Value: '"Q2"'
+    - Key: cmb.kitchen
+      Value: '"a full kitchen"'
+    - Key: cmb.bathroom
+      Value: '"a bathroom with a tub"'
+    - Key: cmb.interior
+      Value: '"closed for now: exteriors only"'
+    - Key: cmb.forSale
+      Value: '""'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: structure.cmb_garage_5
+    Kind: building
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: garage
+    State: 
+    At: {x: 29.5, y: -12}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -15.5
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"house 5’s garage, one bay"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[5, 7]'
+    - Key: cmb.question
+      Value: '"Q2"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_mailbox_5
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: mailbox
+    State: 
+    At: {x: 22.2, y: -32}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 0
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"house 5’s mailbox on its post"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.reuse
+      Value: '"candidate: NineMileCreek/Shore mailbox (look-rule check owed)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_front_fence_5
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: picketFence
+    State: 
+    At: {x: 16, y: -18.5}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"house 5’s front picket fence, a 6 m run"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[6, 0.3, 1.0]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: vehicle.cmb_house_car_5
+    Kind: vehicle
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: parkedCar
+    State: 
+    At: {x: 20, y: -21}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"house 5’s car in the drive"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.question
+      Value: '"Q12"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: structure.cmb_hall
+    Kind: building
+    Owner: CMB3
+    Kit: none
+    Piece: communityHall
+    State: 
+    At: {x: -150, y: -50}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -56
+    Layer: raised
+    Walk: solid
+    Collider: 'the footprint [[-161, -56], [-139, -56], [-139, -44], [-161, -44]]'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the hall: a community hall, one storey, clapboard"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[22, 12]'
+    - Key: cmb.source
+      Value: '"lot.cmb_hall (plan.json lots)"'
+    - Key: cmb.question
+      Value: '"Q13"'
+    - Key: cmb.kitchen
+      Value: '"a hall kitchen"'
+    - Key: cmb.bathroom
+      Value: '"two washrooms"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: structure.cmb_church
+    Kind: building
+    Owner: CMB3
+    Kit: none
+    Piece: church
+    State: 
+    At: {x: -98, y: -30}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -39
+    Layer: raised
+    Walk: solid
+    Collider: 'the footprint [[-103, -39], [-93, -39], [-93, -21], [-103, -21]]'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the church: a white wooden church, its steeple to the road"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[10, 18]'
+    - Key: cmb.source
+      Value: '"lot.cmb_church (plan.json lots)"'
+    - Key: cmb.question
+      Value: '"Q13"'
+    - Key: cmb.bathroom
+      Value: '"one washroom"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_street_lamp_01
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: streetLamp
+    State: 
+    At: {x: -174.79, y: -80.21}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a street lamp on a wooden pole, a cobra head"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.reuse
+      Value: '"candidate: Art/Sprites/Utility/streetLamp.png (look-rule check owed)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_street_lamp_02
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: streetLamp
+    State: 
+    At: {x: -132.31, y: -55}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a street lamp on a wooden pole, a cobra head"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.reuse
+      Value: '"candidate: Art/Sprites/Utility/streetLamp.png (look-rule check owed)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_street_lamp_03
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: streetLamp
+    State: 
+    At: {x: -85.42, y: -40.48}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a street lamp on a wooden pole, a cobra head"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.reuse
+      Value: '"candidate: Art/Sprites/Utility/streetLamp.png (look-rule check owed)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_street_lamp_04
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: streetLamp
+    State: 
+    At: {x: -37.65, y: -32.14}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a street lamp on a wooden pole, a cobra head"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.reuse
+      Value: '"candidate: Art/Sprites/Utility/streetLamp.png (look-rule check owed)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_street_lamp_05
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: streetLamp
+    State: 
+    At: {x: 10.61, y: -27.11}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a street lamp on a wooden pole, a cobra head"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.reuse
+      Value: '"candidate: Art/Sprites/Utility/streetLamp.png (look-rule check owed)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: road.cmb_rocky_point_road
+    Kind: setPiece
+    Owner: CMB2
+    Kit: 'road path kit v4 (docs/art/rigs/road-path-kit-v4), ground paint'
+    Piece: road
+    State: 
+    At: {x: -80, y: -46}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the road to Rocky Point: asphalt, 5.8 m, in tiling pieces"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[5.8, 600]'
+    - Key: cmb.source
+      Value: '"road.cmb.rocky_point_road (plan.json roads)"'
+    - Key: cmb.pieces
+      Value: '"straight, bend, T, end, the Y at the fork: they tile both ways"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  Lights:
+  - PieceId: prop.cmb_street_lamp_01
+    Preset: 
+    Pool: 1
+    ReachMetres: 12
+    At: {x: 0, y: -1.2, z: 7.5}
+    Colour: '#ffcf86'
+    Intensity: 0.9
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_street_lamp_02
+    Preset: 
+    Pool: 1
+    ReachMetres: 12
+    At: {x: 0, y: -1.2, z: 7.5}
+    Colour: '#ffcf86'
+    Intensity: 0.9
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_street_lamp_03
+    Preset: 
+    Pool: 1
+    ReachMetres: 12
+    At: {x: 0, y: -1.2, z: 7.5}
+    Colour: '#ffcf86'
+    Intensity: 0.9
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_street_lamp_04
+    Preset: 
+    Pool: 1
+    ReachMetres: 12
+    At: {x: 0, y: -1.2, z: 7.5}
+    Colour: '#ffcf86'
+    Intensity: 0.9
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_street_lamp_05
+    Preset: 
+    Pool: 1
+    ReachMetres: 12
+    At: {x: 0, y: -1.2, z: 7.5}
+    Colour: '#ffcf86'
+    Intensity: 0.9
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  RetiredIds: []
+  PlacementIds: []
