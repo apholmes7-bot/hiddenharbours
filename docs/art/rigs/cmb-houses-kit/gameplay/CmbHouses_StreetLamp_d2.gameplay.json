@@ -101,6 +101,7 @@
  "stations": [],
  "options": {},
  "boards": [],
+ "era": "rustic",
  "light": {
   "emitters": [],
   "when": "dusk to dawn (the game’s lamp rule)",

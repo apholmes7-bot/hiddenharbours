@@ -58,6 +58,12 @@ const roadName = (o) => 'Road_' + SURF[o.s] + '_' + SHAPE[o.shape];
 
 /* record piece -> the kind that draws it, its sprite's name, its options; building: a building's sidecar block; layer: 'floor' for a piece
    that lies on the ground and is walked over. hedgeRun is split into its runs (runsOf) */
+/* each piece's era (the owner's round 7, 2026-12-05: signs and lamps follow the building's own age and look): the village's and
+   Route 91's houses are older island houses (the bungalows, the youngest, are from the 1950s and 60s), so every house and its garage is
+   rustic, a warm incandescent lamp by each door; the street lamps are sodium on a pole and the fork's board is a plain painted board, both
+   rustic too. Written into the sidecar of every building and every piece with a lamp or a board; the bake stops if a lamp does not fit
+   its piece's era. */
+const ERA = { cmbHouse: 'rustic', cmbGarage: 'rustic', cmbStreetLamp: 'rustic', cmbForkSign: 'rustic' };
 const PIECES = {
   house: { kind: 'cmbHouse', building: true, opts: (r) => ({ v: HOUSE_V[r.id] }), name: (o) => 'House_' + o.v },
   garage: { kind: 'cmbGarage', building: true, opts: (r) => ({ c: garageOf(r.id) }), name: (o) => 'Garage_' + o.c },
@@ -199,7 +205,7 @@ function sidecar(ctx, sp, pic) {
       rowFacings: rowDirs, drawnAt: sp.kit ? 'a kit piece: no row places it yet' : rowDirs.some(r => r !== sp.dir) ? 'in the map’s own turn (facing 4): a flat junction, the record’s facing does not turn it' : 'the rows’ own facing' },
     size: d.dims, bounds: bb, foot: [0, 0], footprint: K.foot, layer: sp.layer, walk: sp.walk || (cols.length ? 'solid' : 'open'), mount: first ? first.standsOn || 'ground' : 'ground', colliders: cols, decks: dk,
     sort: { southEdgeM: r3(south), pivotYOffsetUnits: r3(south * SE), note: sp.kind === 'cmbHouse' ? 'YSortSprite.SortPivotYOffset: the foot of the house’s main body’s south wall (porches and steps are in front of it), in the piece’s own frame before its facing. A row with its own SortY in the record overrides this.' : sp.layer === 'floor' ? 'on the floor layer: under everything that stands on it' : 'YSortSprite.SortPivotYOffset: the foot of its southmost solid edge, in the piece’s own frame before its facing. A row with its own SortY in the record overrides this.' },
-    stations, options: sp.options, boards,
+    stations, options: sp.options, boards, era: LK.eraFor(ERA[sp.kind], sp, lights, boards),
     light: { emitters: [...new Set(d.EM.filter(Boolean).map(n => n.split(':')[0]))], when: lights.length || f.night ? 'dusk to dawn (the game’s lamp rule)' : 'none', lights } };
   if (sp.kind === 'cmbRoad') side.tiling = { moduleM: HP.MODULE, modulePx: [HP.MODULE * PPU, r3(HP.MODULE * PPU * SE)], note: 'Flat, one tone a surface, no edge step: a straight, bend, tee, end or mouth fills its 7 m cell to the pixel, so the pieces butt both ways. The Y is three cells square.', surface: HP.RD[sp.options.s] };
   if (sp.kind === 'cmbHedgerow') side.run = { lengthM: r3(HP.lib.hedgeRun(sp.options).L), openEnds: [sp.options.open0 ? 'start' : null, sp.options.open1 ? 'end' : null].filter(Boolean), note: 'One straight run of the row’s line. An open end is cut on the mitre with the next run and has no end face or edge step: the next run carries on.' };

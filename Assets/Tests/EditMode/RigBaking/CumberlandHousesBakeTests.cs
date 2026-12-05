@@ -155,6 +155,7 @@ namespace HiddenHarbours.Tests.RigBaking
                 // the street lamps are older fittings, high-pressure sodium; the houses' and garages' door lamps are incandescent porch lights
                 string kind = s.Sprite.Contains("StreetLamp") ? "\"lampKind\": \"high-pressure sodium\",\\s*\"colour\": \"#ff9a3c\"" : "\"lampKind\": \"incandescent\",\\s*\"colour\": \"#ffc774\"";
                 Assert.That(Regex.Matches(text, kind).Count, Is.EqualTo(s.Lights), s.Sprite + ": every lamp carries its kind and its kind's colour");
+                if (s.Lights > 0 || s.Building) Assert.That(text, Does.Contain("\"era\": \"rustic\""), s.Sprite + ": the village is older houses and old street lamps, rustic (the owner's round 7)");
             }
         }
 

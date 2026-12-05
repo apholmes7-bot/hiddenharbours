@@ -176,6 +176,7 @@
   "v": 2
  },
  "boards": [],
+ "era": "rustic",
  "light": {
   "emitters": [
    "win",

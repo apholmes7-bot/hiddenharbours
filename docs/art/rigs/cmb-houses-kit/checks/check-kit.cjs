@@ -115,6 +115,11 @@ row(lamps.every(q => side(q.sp.name).light.lights.length === 1 && side(q.sp.name
 { const LKc = require('../../cmb-marina-kit/lib/lampKinds.cjs'), all = done.flatMap(q => side(q.sp.name).light.lights.map(l => [q.sp, l]));
   const want = (sp) => sp.kind === 'cmbStreetLamp' ? 'high-pressure sodium' : 'incandescent', bad = all.filter(([sp, l]) => l.lampKind !== want(sp) || l.colour !== LKc.KINDS[want(sp)]);
   row(all.length > 0 && !bad.length, 'lamp-kinds', all.length + ' lamps: ' + all.filter(([sp]) => sp.kind === 'cmbStreetLamp').length + ' street lamps high-pressure sodium (' + LKc.KINDS['high-pressure sodium'] + '), the rest door lamps on the houses and garages, incandescent (' + LKc.KINDS.incandescent + ')' + (bad.length ? '; wrong: ' + [...new Set(bad.map(([sp]) => sp.name))].join(', ') : '')); }
+// eras (round 7): every house and garage, the street lamps and the fork's board are rustic; no other sidecar names an era
+{ const wrong = [], got = {};
+  for (const q of done) { const sc = side(q.sp.name), needs = q.sp.building || sc.light.lights.length || (sc.boards || []).length;
+    if (needs ? sc.era !== 'rustic' : sc.era !== undefined) wrong.push(q.sp.name); else if (needs) got[q.sp.kind] = (got[q.sp.kind] || 0) + 1; }
+  row(!wrong.length && got.cmbHouse === 7 && got.cmbGarage === 7 && got.cmbStreetLamp === 4 && got.cmbForkSign === 1, 'eras', 'rustic: ' + Object.entries(got).map(([k, v]) => v + ' ' + k).join(', ') + (wrong.length ? '; wrong: ' + wrong.join(', ') : '')); }
 const fork = side('CmbHouses_ForkSign');
 row(fork.boards.length === 2 && fork.boards.every(b => b.words === null && /owner to confirm/.test(b.waitingFor) && b.cornersPx.length === 4 && b.seen), 'fork-boards', 'the fork’s two boards blank, waiting for ' + (fork.boards[0] || {}).waitingFor + ', their four corners each recorded');
 const gate = today.rows.find(r => r.id === 'prop.cmb_south_farm_gate');

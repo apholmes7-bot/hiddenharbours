@@ -222,6 +222,7 @@
    ]
   }
  ],
+ "era": "rustic",
  "light": {
   "emitters": [],
   "when": "none",
