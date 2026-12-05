@@ -44,6 +44,8 @@ const BOARDS = { 'prop.cmb_fuel_sign': ['structure.cmb_fuel_locker', 'fuel'], 'p
    wall its lookups flicker in and out of the surface's own shadow: rows of short dashes (shadow acne). The finer map is asked for here, in
    this kit's load, and the shared pass is not changed */
 const SUN_RES = 64;
+/* the marina is new (the owner's round 7): every building, sign and lamp here is contemporary, so its lamps are LED */
+const ERA = 'contemporary';
 function load() { const ctx = vm.createContext({ console }); for (const f of SCRIPTS) vm.runInContext(fs.readFileSync(path.join(RIGS, f), 'utf8'), ctx, { filename: f });
   const L = ctx.CoastalPass.light, model = L.model; L.model = (faces, M, o) => model(faces, M, Object.assign({}, o, { sunRes: SUN_RES })); return ctx; }
 
@@ -129,7 +131,7 @@ function sidecar(ctx, sp, d, f, onHost) {
     sprite: { file: sp.name + '.png', w: f.w, h: f.h, pivotPx: [f.px, f.py], pivotUnity: [+(f.px / f.w).toFixed(6), +((f.h - f.py) / f.h).toFixed(6)], ppu: PPU, dir: sp.dir, glow: f.night ? sp.name + '_glow.png' : null },
     size: d.dims, bounds: bb, foot: [0, 0], footprint: K.foot, layer: 'raised', walk: 'solid', mount: first.standsOn || 'ground', colliders: cols,
     sort: { southEdgeM: r3(south), pivotYOffsetUnits: r3(south * SE), note: 'YSortSprite.SortPivotYOffset: the foot of its southmost solid edge, in the piece’s own frame before its facing. A row with its own SortY in the record overrides this.' },
-    stations, options: sp.options, boards,
+    stations, options: sp.options, boards, era: LK.eraFor(ERA, sp, lights, boards),
     light: { emitters: [...new Set(d.EM.filter(Boolean).map(n => n.split(':')[0]))], when: lights.length || f.night ? 'dusk to dawn (the game’s lamp rule)' : 'none', lights } };
   if (sp.building) { const wins = new Set(d.EM.filter(n => /^win/.test(n || ''))).size; side.building = { door: d.door ? { at: [r3(d.door.e), r3(d.door.n), r3(d.door.z)], facing: d.door.facing, px: toPx(f, sp.dir, d.door.e, d.door.n, d.door.z) } : null, glowingWindows: wins,
     interior: first.options['cmb.holds'] || null, kitchen: first.options['cmb.kitchen'] || null, bathroom: first.options['cmb.bathroom'] || null, windows: first.options['cmb.windows'] || 'marine: no cross frames',
