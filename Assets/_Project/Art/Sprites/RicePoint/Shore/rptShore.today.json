@@ -315,12 +315,12 @@
   "RptShore_wireCable.png": {
    "w": 89,
    "h": 28,
-   "sha256": "674ce142c7a56ad754525709f14d8b9a6931fb8d7c7ab40621574148e7b3f9f3"
+   "sha256": "bdaba5b5e4785a404e6ceeb4f91c65f02c910d6f80fdcab048617147c09644c2"
   },
   "RptShore_lifebuoy.png": {
    "w": 26,
    "h": 20,
-   "sha256": "22eb24fd35b50729f06f9673bdbc96b614f7af1d8fc603839cc9078628de2b5f"
+   "sha256": "9de251aee7753f63c8f7200e6582cbd348b1805699b0cf79e23b80ce63b4cc10"
   }
  },
  "sidecars": {
