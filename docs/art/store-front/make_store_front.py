@@ -144,6 +144,38 @@ def sign_night():
             img.putpixel((x, y), tuple(min(255, int(round(c * lit * k))) for c, k in zip((r, g, b), warm)) + (255,))
     return img
 
+
+# Neon tube colours for a lit sign's GLOW picture (owner 2026-12-05: "i want the cool neon colours"). Flat and
+# full-bright: the game draws the glow over the night's darkness and casts the light itself, so no halo is painted.
+NEON = {
+    "t": (64, 232, 255),    # cyan tube, the letters
+    "f": (255, 48, 84),     # red tube, the frame and the diamonds
+}
+
+
+def sign_glow():
+    # The name board's glow picture, the neon demonstration of a lit sign (LitSignDef sign.leblancs_store_neon):
+    # the same 60x13 rect and bottom-centre pivot as StoreFront_Sign, transparent except what burns. The letters
+    # are the day lettering's own pixels at native size, in cyan; one red tube runs round the wood frame and the
+    # two diamonds burn red. No dots, no outline, no soft edge.
+    day = sign()
+    w, h = day.size
+    img = canvas(w, h)
+    cream = P["c"] + (255,)
+    for y in range(h):
+        for x in range(w):
+            on_frame = (x in (1, w - 2) and 1 <= y <= h - 2) or (y in (1, h - 2) and 1 <= x <= w - 2)
+            px = day.getpixel((x, y))
+            if on_frame:
+                img.putpixel((x, y), NEON["f"] + (255,))
+            elif px == cream and not (x <= 7 or x >= w - 8):
+                img.putpixel((x, y), NEON["t"] + (255,))
+    for cx in (5, w - 6):
+        for dx, dy in ((0, 4), (-1, 5), (0, 5), (1, 5), (0, 6)):
+            img.putpixel((cx + dx, dy), NEON["f"] + (255,))
+    return img
+
+
 # A gooseneck lamp: a plate on the wall, an iron arm curving up and over, a green enamel shade hung from its
 # end with the bulb under it. Drawn for the lamp on the board's left (its plate outside the board, its shade
 # over the board's end); the right one is its mirror.
@@ -272,7 +304,7 @@ def bucket_stand():
 
 def main(out):
     os.makedirs(out, exist_ok=True)
-    for name, img in (("StoreFront_Sign", sign()), ("StoreFront_SignNight", sign_night()), ("StoreFront_LampLeft", lamp(False)), ("StoreFront_LampRight", lamp(True)),
+    for name, img in (("StoreFront_Sign", sign()), ("StoreFront_SignNight", sign_night()), ("StoreFront_SignGlow", sign_glow()),("StoreFront_LampLeft", lamp(False)), ("StoreFront_LampRight", lamp(True)),
                       ("StoreFront_PotatoCrate", potato_crate()),
                       ("StoreFront_BuoyRack", buoy_rack()), ("StoreFront_BucketStand", bucket_stand())):
         img.save(os.path.join(out, name + ".png"))

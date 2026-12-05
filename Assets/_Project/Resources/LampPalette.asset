@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e5a818bb472482581e65f68e1229fd7, type: 3}
+  m_Name: LampPalette
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.LampPalette
+  _kinds:
+  - Type: 1
+    Colour: {r: 1, g: 0.58, b: 0.2, a: 1}
+    DefaultReachMetres: 4.5
+    DefaultStrength: 1.1
+  - Type: 2
+    Colour: {r: 0.78, g: 0.88, b: 1, a: 1}
+    DefaultReachMetres: 7
+    DefaultStrength: 1.3
+  - Type: 3
+    Colour: {r: 0.93, g: 0.96, b: 1, a: 1}
+    DefaultReachMetres: 5
+    DefaultStrength: 1.2
+  - Type: 4
+    Colour: {r: 0.8, g: 1, b: 0.84, a: 1}
+    DefaultReachMetres: 3.5
+    DefaultStrength: 0.9
+  - Type: 5
+    Colour: {r: 1, g: 0.64, b: 0.3, a: 1}
+    DefaultReachMetres: 3
+    DefaultStrength: 0.9
+  - Type: 6
+    Colour: {r: 1, g: 0.18, b: 0.32, a: 1}
+    DefaultReachMetres: 2.5
+    DefaultStrength: 0.7
+  - Type: 7
+    Colour: {r: 1, g: 0.12, b: 0.1, a: 1}
+    DefaultReachMetres: 1.5
+    DefaultStrength: 0.6
+  _signStyles:
+  - Style: 0
+    GlowBrightness: 1
+    CastType: 6
+    CastStrengthScale: 1
+  - Style: 1
+    GlowBrightness: 0.85
+    CastType: 3
+    CastStrengthScale: 1
+  - Style: 2
+    GlowBrightness: 0.9
+    CastType: 5
+    CastStrengthScale: 1
+  _rules:
+  - Scene: NineMileCreek
+    ParentContains: NmcWharfLamps
+    IdPrefix: lamp_prop.nmc_light_lot
+    Type: 1
+    Why: The car park poles by the yard are old street lights, high-pressure sodium.
+  - Scene: NineMileCreek
+    ParentContains: NmcWharfLamps
+    IdPrefix: lamp_prop.nmc_light_
+    Type: 2
+    Why: The quay, ramp and trap court floods are where work goes on at night, metal halide.
+  - Scene: NineMileCreek
+    ParentContains: structure.nmc_camp_tennis
+    IdPrefix: lamp_
+    Type: 3
+    Why: The campground's tennis court lights are new, LED.
+  - Scene: NineMileCreek
+    ParentContains: structure.nmc_camp_comfort
+    IdPrefix: lamp_
+    Type: 4
+    Why: The comfort station is a wash house, fluorescent tubes.
+  - Scene: NineMileCreek
+    ParentContains: camper.nmc_camp_
+    IdPrefix: lamp_
+    Type: 5
+    Why: A camper's porch light, incandescent.
+  - Scene: NineMileCreek
+    ParentContains: _lamp
+    IdPrefix: lamp_
+    Type: 5
+    Why: A garden lamp by a waterfront house, incandescent.

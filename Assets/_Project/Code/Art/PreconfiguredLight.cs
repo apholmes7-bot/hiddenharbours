@@ -48,6 +48,18 @@ namespace HiddenHarbours.Art
         [Tooltip("This placement's pool reach in metres. Zero keeps the preset's reach.")]
         [Min(0f)] [SerializeField] private float _reachOverrideMetres;
 
+        [Tooltip("What kind of lamp this is (sodium, metal halide, LED, fluorescent, incandescent, neon, navigation): " +
+                 "its colour comes from the Lamp Palette. Unset keeps the preset's colour, unless a palette placement " +
+                 "rule names a type for this light's place.")]
+        [SerializeField] private LampType _lampType = LampType.Unset;
+
+        /// <summary>The lamp type this placement names (Unset = the palette's rules, else the preset's colour).</summary>
+        public LampType LampType
+        {
+            get => _lampType;
+            set { _lampType = value; ConfigureLight(); }
+        }
+
         public float ReachOverrideMetres
         {
             get => _reachOverrideMetres;
@@ -124,6 +136,9 @@ namespace HiddenHarbours.Art
             // is on a wall, so its light falls out and down and never onto the eave, a canopy or the roof.
             // Matched by this placement's id (its object's name), from data; nothing matched = free-standing.
             LampMounts.Current.ApplyTo(_light, gameObject.name, _preset);
+            // The kind of lamp it is sets its colour (Lamp Palette): the type this placement names, else the type
+            // a palette rule gives its place. Neither = the preset's colour, exactly as before.
+            LampPalette.Current.ApplyTo(_light, _lampType);
         }
 
 #if UNITY_EDITOR

@@ -670,6 +670,10 @@ namespace HiddenHarbours.Art
 
         private void OnEnable()
         {
+            // A lamp the palette's rules give a type takes that type's colour (LampPalette), so a scene's lamps
+            // change colour by data with no scene edit. Play only: an edit-mode recolour would be saved into the
+            // scene. A PreconfiguredLight on the same object re-stamps its preset after this and applies it again.
+            if (Application.isPlaying) LampPalette.Current.ApplyTo(this, LampType.Unset);
             ApplyQuadEnabled();
             _timer = 0f;
             Tick();   // correct on the first frame
