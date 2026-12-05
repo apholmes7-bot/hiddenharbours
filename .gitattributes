@@ -428,3 +428,8 @@ docs/art/rigs/gameplay/vehicles/sedanIsoRig.sedan4door.gameplay.json text eol=lf
 docs/art/rigs/family-van-kit/**/*.js                   text eol=lf
 docs/art/rigs/family-van-kit/**/*.md                   text eol=lf
 docs/art/rigs/gameplay/vehicles/familyVanIsoRig.familyVan.gameplay.json text eol=lf
+
+# SUV kit: keep the rig and its sidecar LF so the pinned hash holds; any PNG keeps LFS.
+docs/art/rigs/suv-kit/**/*.js                          text eol=lf
+docs/art/rigs/suv-kit/**/*.md                          text eol=lf
+docs/art/rigs/gameplay/vehicles/suvIsoRig.suv4door.gameplay.json text eol=lf
