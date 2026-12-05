@@ -1,0 +1,46 @@
+{
+ "schema": "hidden-harbours/yard-and-lane-piece@1",
+ "piece": "hedgeLowCornerSE",
+ "def": "proppiece.yard_box_hedge_corner_se",
+ "defAsset": "Assets/_Project/Data/PropPieces/YardAndLane/PropPiece_YardLane_hedgeLowCornerSE.asset",
+ "run": null,
+ "display": "Low box hedge corner",
+ "family": "hedge",
+ "layer": "raised",
+ "ppu": 32,
+ "sprite": {
+  "file": "YardLane_hedgeLowCornerSE.png",
+  "w": 22,
+  "h": 43,
+  "pivotPx": [
+   11,
+   42
+  ],
+  "pivotUnity": [
+   0.5,
+   0.02325581
+  ]
+ },
+ "sizeMetres": {
+  "east": 0.7,
+  "north": 1.35,
+  "up": 1
+ },
+ "anchor": "half a metre south of the corner’s vertex (where the two hedge lines cross), at the ground: where the southern arm’s first bay would stand",
+ "note": "runs south and east (a yard’s north-west corner); it draws the corner and the arm’s first metre, so the north-south run starts 1 m from the vertex",
+ "opens": null,
+ "units": "plan metres from the ground point: +e east, +n north (a north metre is 0.6428 world units, ADR 0042)",
+ "walk": "solid",
+ "footprint": [
+  {
+   "e0": -0.35,
+   "n0": -0.5,
+   "e1": 0.35,
+   "n1": 0.85
+  }
+ ],
+ "sortLine": "the ground line through the pivot: a figure north of it is drawn behind, south of it in front",
+ "castsShadow": false,
+ "lights": [],
+ "night": "none (no window or lamp)"
+}

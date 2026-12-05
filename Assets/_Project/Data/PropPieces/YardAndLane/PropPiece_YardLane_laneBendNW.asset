@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f54899a1b1f36945962af0d3e6db371, type: 3}
+  m_Name: PropPiece_YardLane_laneBendNW
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.PropPieceDef
+  Id: proppiece.yard_gravel_lane_bend_nw
+  DisplayName: Gravel lane bend
+  Layer: floor
+  Sprites:
+  - {fileID: 4293891721341788561, guid: 9b87bace007ed0d5af2ac5849426015c, type: 3}
+  DirectionStepDegrees: 0
+  PlanLengthMetres: 0
+  HeightMetres: 0
+  RunColliderThicknessMetres: 0
+  Colliders: []
+  CastsShadow: 0
