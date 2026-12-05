@@ -5,17 +5,18 @@
    this kit's library (RptHarbour), draws it at the record's own options through the Nine Mile Creek rasteriser (NmcStores on
    CoastalPass.light, the fixed 40 degree camera, 32 px = 1 m) under the bake sky every Nine Mile Creek sheet uses
    (WeatherSky.at({ time: 14, cloud: 0.1, wind: 0.3 })), and writes, as nmc-shore-kit/bake.cjs does:
-     <outDir>/<Sprite>.png            the piece at dir 4, already turned onto the region grid by the row's rpt.rotDeg (the
-                                      wharf frame's -27.9), cropped, its pivot the row's ground point (a mount: its anchor)
-     <outDir>/<Sprite>_night.png      for a piece with lit parts: the window panes and lamp heads as they glow after dark, and a
-                                      word board with its letters as its two gooseneck lamps light it; nothing else, the same
-                                      size and pivot (drawn over the day sprite)
+     <outDir>/<Sprite>.png            the piece at dir 4, square to the region grid (one front and the roof, as the Nine Mile
+                                      Creek buildings), cropped, its pivot the row's ground point (a mount: its anchor)
+     <outDir>/<Sprite>_night.png      for a piece with windows: the window glass as it glows after dark, in two or three warm
+                                      steps, and nothing else (no lamp, no sign light, no light pool: the game lights each lamp
+                                      from the sidecar's list); the same size and pivot (drawn over the day sprite)
      <outDir>/rptHarbour.today.json   the manifest: kit script hashes, each record's hash, every row -> its sprite, its place,
                                       its sort line, every PNG's and sidecar's sha256, and the rows of the same scenes that
                                       other kits draw
      gameplay/<Sprite>.gameplay.json  the sidecar (beside this script): bounds, colliders, foot, sort, walk, mount, anchors,
                                       the sign, lights (each casts shadows)
-   Rows that draw the same picture (same piece, same turn, same options) share one sprite.
+   Rows that draw the same picture (same piece, same options) share one sprite. A row may still turn its piece with rpt.rotDeg
+   (counterclockwise degrees); no group A row does.
    A .meta beside each PNG is written once (fresh GUID) and on a re-bake only its rect and pivot change. Default outDir is
    Assets/_Project/Art/Sprites/RicePoint/Harbour; with another outDir no meta, sidecar or pin is written. */
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
@@ -26,9 +27,9 @@ const recordPath = (id) => DATA + '/KeyScene_' + id.replace('keyscene.', '') + '
 const BAKE_SKY = { time: 14, cloud: 0.1, wind: 0.3 }, PPU = 32, SE = Math.sin(40 * Math.PI / 180), CE = Math.cos(40 * Math.PI / 180), DIR = 4;
 const OLD_KEYLINES = [[0x1a, 0x1c, 0x22], [0x10, 0x1d, 0x21]];           // the retired outline colours (ADR 0031); none may come back
 const EDGE_STEP = 0.86;                                                  // a silhouette pixel is its own fill, one tone darker
-const SIGN_LIT = /^sign\.(board|letter|rim)$/;                           // a word board's faces: in the night picture as its lamps light them
+const NIGHT_LIT = /^win:/;                                               // the night picture: window glass, nothing else
 const r3 = (v) => +(+v).toFixed(3), family = (kit) => /^[A-Za-z0-9]+/.exec(kit)[0];
-/* how a walker meets each piece: solid (blocked by its colliders), over (overhead: no collider) */
+/* how a walker meets each piece: solid (blocked by its colliders: K.colliders, else K.foot), over (overhead: no collider) */
 const WALK = { iceChute: 'over' }, LAYER = { iceChute: 'overhead' };
 
 // ---- the rows, and the pictures they need ------------------------------------------------------------------------------------------------
@@ -52,10 +53,34 @@ function draw(ctx, sp) {
   if (!NS.B[sp.piece] || !ctx.RptHarbour.KINDS[sp.piece]) throw new Error('no builder for ' + sp.piece + ' (' + sp.kit + ')');
   const fr = NS.frame(sp.piece, DIR, o), day = NS.relight(fr, sky, { lit: 0 }), night = NS.relight(fr, CPL.NIGHT_SKY, { need: 1 }), m = fr.mdl, g = fr.gb;
   const N = fr.W * fr.H, lit = new Uint8Array(N);
-  for (let i = 0; i < N; i++) if (g.a[i] && (/^(win|glow)/.test(m.EM[g.em[i]] || '') || SIGN_LIT.test(m.TAGS[g.tg[i]] || ''))) lit[i] = 1;
-  return { w: fr.W, h: fr.H, px: fr.C.ox, py: fr.C.oy, a: g.a, day, night, lit, EM: m.EM, emAt: g.em, lamps: m.lamps || [], model: m, st: m.st || [], door: m.door || null };
+  for (let i = 0; i < N; i++) if (g.a[i] && NIGHT_LIT.test(m.EM[g.em[i]] || '')) lit[i] = 1;
+  return { w: fr.W, h: fr.H, px: fr.C.ox, py: fr.C.oy, a: g.a, day, night, lit, EM: m.EM, emAt: g.em, mi: g.mi, tg: g.tg, TAGS: m.TAGS, lamps: m.lamps || [], model: m, st: m.st || [], door: m.door || null };
 }
-/* crop to the drawn pixels, step the silhouette, cut the night overlay (nmc-shore-kit's finish, unchanged) */
+/* no dots (look rule 1): texture is carried by flat shapes, never by scattered pixels. The lighting pass reads its sun shadow and
+   its sky visibility pixel by pixel and the edge step flips along a sloped edge, so they leave single pixels and short dashes on
+   shadow edges, grazing faces and thin members. Every patch of one colour (eight-connected) smaller than MIN_SHAPE pixels takes the
+   colour most of the drawn pixels around it carry, those of its own part first; a patch with nothing drawn around it is cleared.
+   A patch smaller than MIN_TONE that is only a tone of the part it lies on (most of the pixels around it are that same part) is
+   lighting noise too, and takes that part's tone; a small part of its own (a knob, a lamp, a bolt) keeps its colours. Repeated
+   until no small patch is left. A sign keeps its shapes (rule 6): a letter patch only ever takes a letter tone and a board patch
+   a board tone, or stays as it is. rgba: W x H; on(i): drawn; mat(i): the part (its tag); hard(i): a sign pixel. */
+const MIN_SHAPE = 4, MIN_TONE = 24;
+const N8 = [[0, -1], [-1, 0], [1, 0], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1]];
+function despeckle(rgba, W, Hh, on, mat, hard) { let changed = 0; const col = (i) => rgba[i * 4] << 16 | rgba[i * 4 + 1] << 8 | rgba[i * 4 + 2];
+  for (let pass = 0; pass < 12; pass++) { const lab = new Int32Array(W * Hh).fill(-1); let n = 0, next = 0;
+    for (let s0 = 0; s0 < W * Hh; s0++) { if (!on(s0) || lab[s0] >= 0) continue; const c = col(s0), part = [s0]; lab[s0] = next;
+      for (let k = 0; k < part.length; k++) { const i = part[k], x = i % W, y = i / W | 0; for (const [dx, dy] of N8) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= W || Y >= Hh) continue; const j = Y * W + X; if (lab[j] < 0 && on(j) && col(j) === c) { lab[j] = next; part.push(j); } } }
+      next++; if (part.length >= MIN_TONE) continue;
+      const ring = new Set(); for (const i of part) { const x = i % W, y = i / W | 0; for (const [dx, dy] of N8) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= W || Y >= Hh) continue; const j = Y * W + X; if (on(j) && col(j) !== c) ring.add(j); } }
+      const h = hard(s0), m = mat(s0), nb = [...ring], same = nb.filter(j => mat(j) === m), pool = same.length || h ? same : nb;
+      if (part.length >= MIN_SHAPE && (!same.length || same.length * 2 < nb.length)) continue;
+      if (!nb.length) { if (!h) { for (const i of part) rgba[i * 4] = rgba[i * 4 + 1] = rgba[i * 4 + 2] = rgba[i * 4 + 3] = 0; n++; } continue; }
+      if (!pool.length) continue; const cnt = new Map(); let best = col(pool[0]), bc = 0;
+      for (const j of pool) { const k = col(j), v = (cnt.get(k) || 0) + 1; cnt.set(k, v); if (v > bc) { bc = v; best = k; } }
+      for (const i of part) { rgba[i * 4] = best >> 16 & 255; rgba[i * 4 + 1] = best >> 8 & 255; rgba[i * 4 + 2] = best & 255; } n++; }
+    changed += n; if (!n) break; }
+  return changed; }
+/* crop to the drawn pixels, step the silhouette, cut the night overlay (nmc-shore-kit's finish), then clear the dots */
 function finish(d) {
   const { w, h } = d, al = d.a, on = (i) => al[i] || d.lit[i]; let x0 = w, x1 = -1, y0 = h, y1 = -1; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (on(y * w + x)) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   if (x1 < 0) throw new Error('nothing drawn'); x0 = Math.max(0, x0 - 1); y0 = Math.max(0, y0 - 1); x1 = Math.min(w - 1, x1 + 1); y1 = Math.min(h - 1, y1 + 1);
@@ -65,7 +90,9 @@ function finish(d) {
     // the edge step: only where the form is thick enough to carry it (three pixels in from the open side), so a rail or a post keeps its tone
     const open = (dx, dy) => !A(x + dx, y + dy) && A(x - dx, y - dy) && A(x - 2 * dx, y - 2 * dy), k = open(1, 0) || open(-1, 0) || open(0, 1) || open(0, -1) ? EDGE_STEP : 1; if (k !== 1) stepped++;
     day[b] = Math.round(d.day[a] * k); day[b + 1] = Math.round(d.day[a + 1] * k); day[b + 2] = Math.round(d.day[a + 2] * k); day[b + 3] = 255; }
-  return { w: W, h: Hh, px: d.px - x0, py: d.py - y0, day, night: lit ? night : null, lit, opaque, stepped };
+  const src = (i) => ((i / W | 0) + y0) * w + (i % W) + x0, signOf = (i) => (/^sign\.(letter|board)$/.exec(d.TAGS[d.tg[src(i)]] || '') || [])[1], sign = (i) => !!signOf(i), mat = (i) => d.tg[src(i)];
+  const cleared = despeckle(day, W, Hh, (i) => day[i * 4 + 3] === 255, mat, sign) + (lit ? despeckle(night, W, Hh, (i) => night[i * 4 + 3] === 255, mat, () => false) : 0);
+  return { w: W, h: Hh, px: d.px - x0, py: d.py - y0, day, night: lit ? night : null, lit, opaque, stepped, cleared };
 }
 
 // ---- where a walker meets it, and how it sorts -----------------------------------------------------------------------------------------
@@ -73,7 +100,7 @@ function finish(d) {
 const turnPt = (deg, e, n) => { const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return [r3(e * c - n * s), r3(e * s + n * c)]; };
 const rectPoly = (deg, e0, e1, n0, n1) => [[e0, n0], [e1, n0], [e1, n1], [e0, n1]].map(([e, n]) => turnPt(deg, e, n));
 function colliders(ctx, sp) { const K = ctx.RptHarbour.KINDS[sp.piece], walk = WALK[sp.piece] || 'solid', P = [];
-  if (walk === 'solid' && K.foot) P.push({ type: 'polygon', blocks: 'walk', pts: rectPoly(sp.rot, ...K.foot) });
+  if (walk === 'solid') for (const c of K.colliders || (K.foot ? [K.foot] : [])) P.push({ type: 'polygon', blocks: 'walk', pts: Array.isArray(c[0]) ? c.map(([e, n]) => turnPt(sp.rot, e, n)) : rectPoly(sp.rot, ...c) });
   return { walk, colliders: P }; }
 /* the south side of a convex outline, west to east: the chain from its westmost to its eastmost corner through its southmost */
 function southChain(pts) { if (!pts.length) return [];
@@ -90,21 +117,22 @@ function sidecar(ctx, sp, d, f, P) {
   const K = ctx.RptHarbour.KINDS[sp.piece], col = colliders(ctx, sp), bb = bounds(d.model), pts = col.colliders.flatMap(c => c.pts), chain = southChain(col.colliders.length ? col.colliders[0].pts : []);
   const south = pts.length ? Math.min(...pts.map(p => p[1])) : bb.n[0];
   const lights = d.lamps.map(l => ({ at: [r3(-l.p[0]), r3(-l.p[1]), r3(l.p[2])], px: toPx(f, -l.p[0], -l.p[1], l.p[2]), colour: l.c, intensity: r3(l.I), reachM: r3(l.r), when: 'night', castsShadows: true }));
-  const anchors = {}; for (const [k, a] of Object.entries(K.anchors || {})) { const [e, n] = turnPt(sp.rot, a[0], a[1]); anchors[k] = { at: [e, n, r3(a[2])], px: toPx(f, e, n, a[2]), wharfFrame: a }; }
+  const anchors = {}; for (const [k, a] of Object.entries(K.anchors || {})) { const [e, n] = turnPt(sp.rot, a[0], a[1]); anchors[k] = { at: [e, n, r3(a[2])], px: toPx(f, e, n, a[2]) }; }
+  const square = !sp.rot;
   let mount = sp.first.standsOn || 'ground';
   if (K.mount) { const host = P.rows.find(q => q.sp.piece === K.mount.host && q.scene === sp.scenes[0]); mount = { on: 'mount', host: K.mount.host, hostRow: host ? host.row.id : null, anchor: K.mount.anchor, anchorZ: host ? r3(sp.first.z - host.row.z) : null,
     note: 'drawn about its anchor: the pivot is the hinge on the host’s wall; place it at the host row’s ground point plus the host’s anchor' }; }
   const side = { schema: 'hidden-harbours/rpt-piece@1', generatedBy: 'rice-point-kit/bake.cjs, RptHarbour ' + ctx.RptHarbour.revision, key: sp.name, piece: sp.piece, kit: sp.kit, name: K.label,
     defType: K.sign ? 'BuildingDef' : 'SetPieceDef', scenes: sp.scenes, ids: sp.ids,
-    units: 'metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece itself stands square to the wharf frame, turned ' + sp.rot + ' degrees (clockwise) off the grid, so its show face looks ' + r3(180 - sp.rot) + ' degrees (south-south-west)',
+    units: 'metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. ' + (square ? 'The piece stands square to the grid: the camera sees its roof and its south front.' : 'The piece is turned ' + sp.rot + ' degrees counterclockwise off the grid.'),
     sprite: { file: sp.name + '.png', w: f.w, h: f.h, pivotPx: [f.px, f.py], pivotUnity: [+(f.px / f.w).toFixed(6), +((f.h - f.py) / f.h).toFixed(6)], ppu: PPU, dir: sp.dir, turnDeg: sp.rot, night: f.night ? sp.name + '_night.png' : null },
-    sizeM: { alongWharf: K.size[0], acrossWharf: K.size[1], h: K.size[2], note: 'in the wharf frame, before the turn' },
-    bounds: bb, foot: [0, 0], footWharfFrame: K.foot, layer: LAYER[sp.piece] || 'raised', walk: col.walk, mount, colliders: col.colliders,
+    sizeM: { e: K.size[0], n: K.size[1], h: K.size[2] },
+    bounds: bb, foot: [0, 0], footM: K.foot, layer: LAYER[sp.piece] || 'raised', walk: col.walk, mount, colliders: col.colliders,
     sort: { southEdgeM: r3(south), pivotYOffsetUnits: r3(south * SE), southBoundary: chain,
-      note: 'YSortSprite.SortPivotYOffset: the foot of its southmost corner, as the Nine Mile Creek pieces. The piece is turned off the grid, so one sort line is only right at that corner: along its east and west sides the true line is southBoundary (west to east, metres). ' + (K.mount ? 'A mount sorts with its host, just in front of it.' : 'A row that carries its own SortY in the record overrides this (see the manifest).') },
+      note: 'YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. ' + (square ? 'The piece is square to the grid, so one sort line holds along its whole front. ' : 'The piece is turned off the grid, so one sort line is only right at its southmost corner: along its sides the true line is southBoundary (west to east, metres). ') + (K.mount ? 'A mount sorts with its host, just in front of it.' : 'A row that carries its own SortY in the record overrides this (see the manifest).') },
     anchors, stations: (d.st || []).map(s => ({ id: s.id, verb: s.verb, at: (s.at || []).map(r3), stand: (s.stand || []).map(r3) })),
-    door: d.door ? { at: [r3(d.door.e), r3(d.door.n), r3(d.door.z)], facing: d.door.facing + ' of the wharf frame', px: toPx(f, d.door.e, d.door.n, d.door.z) } : null,
-    sign: K.sign ? { words: sp.options.sign || K.sign, on: 'its south face (the wharf frame’s), a painted board under two gooseneck lamps (one on the weigh shed)', record: 'the record’s Words stay empty: there is no Rice Point words table yet, so the words are painted into the picture' } : null,
+    door: d.door ? { at: [r3(d.door.e), r3(d.door.n), r3(d.door.z)], facing: d.door.facing + (square ? ' (the front the camera sees)' : ' of the piece'), px: toPx(f, d.door.e, d.door.n, d.door.z) } : null,
+    sign: K.sign ? { words: sp.options.sign || K.sign, on: 'its south front, the one the camera sees: a painted board, its letters one art pixel per pixel and no border, under gooseneck lamps that the game lights (light.lights)', record: 'the record’s Words stay empty: there is no Rice Point words table yet, so the words are painted into the picture' } : null,
     options: sp.options,
     light: { emitters: [...new Set(d.EM.filter(Boolean).map(n => n.split(':')[0]))], when: lights.length || f.night ? 'dusk to dawn (the game’s lamp rule)' : 'none', lights },
     residence: null };
@@ -148,7 +176,7 @@ function bake(outDir, opts) { opts = opts || {}; const real = !!opts.real, ctx =
     kit: { folder: 'docs/art/rigs/rice-point-kit', scripts: H.scriptHashes(), recordReader: { path: 'nmc-shore-kit/lib/keyScene.cjs', sha256Lf: H.sha(H.lf(path.join(H.RIGS, 'nmc-shore-kit/lib/keyScene.cjs'))) },
       revisions: { NmcStores: ctx.NmcStores.revision, RptHarbour: ctx.RptHarbour.revision } },
     bake: { sky: BAKE_SKY, lit: 0, outline: false, edgeStep: EDGE_STEP, ppu: PPU, dir: DIR, facings: 1, turnDeg: [...new Set(P.sprites.map(sp => sp.rot))], importSizeCap: 4096,
-      night: 'window panes and lamp heads (their emitters), and each word board with its letters as its gooseneck lamps light it' },
+      night: 'window glass only, in two or three warm steps; lamps, sign lighting and light pools are left to the game, which lights each lamp in a sidecar’s light.lights' },
     scenes: P.scenes.filter(s => P.rows.some(q => q.scene === s.id)).map(s => ({ id: s.id, file: s.file, sha256Lf: s.sha256Lf, placed: s.rec.placed, rows: s.rec.rows.length })),
     recordsRead: P.scenes.map(s => ({ id: s.id, file: s.file, sha256Lf: s.sha256Lf })),
     sprites: P.sprites.map(sp => ({ name: sp.name, piece: sp.piece, kit: sp.kit, file: sp.name + '.png', w: sp.f.w, h: sp.f.h, pivotPx: [sp.f.px, sp.f.py], night: sp.f.night ? sp.name + '_night.png' : null, sidecar: 'gameplay/' + sp.name + '.gameplay.json', rows: sp.ids.length, opaque: sp.f.opaque })),
@@ -168,4 +196,4 @@ function bake(outDir, opts) { opts = opts || {}; const real = !!opts.real, ctx =
 }
 
 if (require.main === module) { const arg = process.argv[2]; bake(path.resolve(arg || path.join(H.ROOT, ART)), { real: !arg }); }
-module.exports = { ART, DATA, SCENES, BAKE_SKY, PPU, EDGE_STEP, OLD_KEYLINES, PREFIX, plan, draw, finish, drawAll, sidecar, colliders, southChain, turnPt, bake, recordPath, toPx };
+module.exports = { ART, DATA, SCENES, BAKE_SKY, PPU, EDGE_STEP, MIN_SHAPE, OLD_KEYLINES, PREFIX, plan, draw, finish, drawAll, sidecar, colliders, southChain, turnPt, bake, recordPath, toPx };

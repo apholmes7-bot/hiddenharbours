@@ -101,9 +101,11 @@ the anchor height in the plan. Every record is written with `Placed: 0`, `Placem
 `HasFoot: 0`, `HasSortY: 0`: the foot, sort line, collider and placement come with each group's bake
 manifest and the named placement step. Each row also carries `rpt.uv` (its wharf-frame place),
 `rpt.sizeM`, `rpt.note`, `rpt.reference` (where an existing piece is), `rpt.group` and
-`rpt.groundZ` in its Options. A piece drawn square to the wharf frame also carries `rpt.rotDeg`
-(-27.9: the frame's turn off the grid, clockwise), and its `Dir` is 3, the nearest of eight to the
-way its front looks (bearing 208).
+`rpt.groundZ` in its Options. Every building and piece drawn for Rice Point stands square to the
+grid, its front to the south (`Dir` 4), as the Nine Mile Creek buildings do: the owner's ruling of
+12-05. Only the wharf deck, the crib face and the fender run follow the wharf's 28 degree face, as
+tiling pieces drawn along it. A row may still turn its piece with `rpt.rotDeg` (counterclockwise
+degrees); none does.
 
 A record's `.meta` and identity file are written once, with a fresh GUID, and never rewritten.
 Sign words stay in the plan (`sign`) and in each piece's sidecar, never in a record: a record's boards
@@ -117,7 +119,6 @@ carry words-table ids, and St Peters' tests forbid sign text in the key-scene fo
 | wharf ladder | `ladder.rpt_*` | `wharf-fender-kit`, `prop.wharf_ladder_nmc` (`SetPiece_wharfLadderNmc`): drawn for a +3.4 deck and the 0 +/- 2.2 tide |
 | fender string | (a fender run, not a row) | `wharf-fender-kit`, `prop.wharf_fender_string_nmc`: same deck and tide; open question 4 |
 | lamp pole | `prop.rpt_wharf_lamp_*`, `prop.rpt_landing_lamp` | `fuel-stop` (`SetPiece_lampPole`), as on the NMC wharf |
-| wharf crane | `prop.rpt_head_derrick` | `nmc-set-pieces-kit`, `wharfCrane` |
 | totes, fish boxes, trawl doors, net pile, net racks, net reel, pallets, scale, wood stack, bench | many | `Art/Sprites/Wharf/Decor` (kit `wharfDecor`) |
 | diesel pump | `prop.rpt_fuel_bowser` | `fuel-storage-kit`, `pump_sSingle_diesel` |
 | standpipe | `prop.rpt_water_standpipe` | `Art/Sprites/Utility` |
@@ -142,10 +143,11 @@ NMC shore kit does it.
 | A | bollard | 7 | 0.4 x 0.4 x 0.7 | timber, iron-capped |
 | A | gearStore | `shed.rpt_head_shed` | 6 x 5 x 4.6 | word sign, two gooseneck lamps, marine windows |
 | A | iceHouse | `structure.rpt_ice_house` | 7 x 7 x 8.1 | flake-ice plant over a bin; word sign |
-| A | iceChute | `prop.rpt_ice_chute` | 5.3 x 0.6 x 2.0 | mounted on the ice house, 4.5 m over the deck |
-| A | harbourOffice | `shed.rpt_store` | 12 x 8 x 6.9 | the old store reopened; word sign over the door |
+| A | iceChute | `prop.rpt_ice_chute` | 6.8 x 0.6 x 2.0 | mounted on the ice house's east wall, 4.5 m over the deck, reaching 6.5 m out over the berth |
+| A | harbourOffice | `shed.rpt_store` | 12 x 8 x 7.2 | the old store reopened; word sign over the door on its south front |
 | A | netLoft | `structure.rpt_net_loft` | 8 x 14 x 8.5 | two storeys, loading door and beam |
-| A | weighShed | `structure.rpt_weigh_shed` | 3.6 x 4.4 x 4.3 | over the platform scale |
+| A | weighShed | `structure.rpt_weigh_shed` | 3.6 x 4.4 x 4.3 | over the platform scale; board WEIGH SCALE |
+| A | derrick | `prop.rpt_head_derrick` | 9.75 x 3.45 x 7.2 | a 1970s steel stiff-leg derrick, red oxide, its boom out over the berth |
 | A | wireReel | 2 | 1.4 x 1.1 x 1.4 | trawl warp on a timber drum |
 | B | truckDock | `structure.rpt_truck_dock` | 6 x 7 x 1.2 | loading platform at truck-bed height |
 | B | timeClockShed | `structure.rpt_time_clock` | 1.8 x 1.5 x 2.6 | the crew's punch clock |
@@ -158,9 +160,33 @@ The look rules hold for every piece: no outlines, 32 px a metre at scale 1, flat
 three-quarter top-down like the NMC buildings, signs with readable words on the building lit by
 gooseneck lamps, a night picture for every building with windows (lit panes in two or three warm
 steps), marine windows without a cross frame, every residence with a kitchen and a bathroom.
-The works on the wharf frame are drawn square to it (28 degrees off the grid), not in eight facings.
+Every building stands square to the grid and shows its roof and its south front; its door and its
+word board are on that front. The night picture is window glass only: lamps are lit by the game from
+each sidecar's lamp list. Undecided names stay blank boards.
 
-## 6. Open questions
+## 6. The owner's rulings of 12-05
+
+From the coordinator's answers file (`docs/handoffs/art-session-answers-2026-12-05.md`, branch
+`docs/art-session-answers`):
+
+- Every building stands square to the grid, one front and the roof, like Nine Mile Creek. Only the
+  wharf deck, the crib face and the fender run follow the 28 degree face, as tiling pieces drawn along
+  it. Signs go on the front that faces the camera. Night picture: window glass only. One sort line per
+  building.
+- The ice house's place, 5 m further south with the crane moved, is accepted.
+- A working wharf today: yes (question 1). The wreck gets rust and damaged paint (question 7). A day
+  mark on the point: yes (question 11). Ledge pools: yes (question 10). Trucks: reuse the existing ones
+  (question 14). Crane: a 1970s derrick (question 13).
+
+What changed in the plan for them: the group A rows face 4 and carry no turn; the derrick is a group A
+row drawn by the Rice Point kit; the ice chute's place is the ice house's chute anchor, 3.5 m east of
+its centre; the gear store moved 0.75 m, the harbour office 3.4 m and the weigh shed 3.2 m along the
+wharf frame to keep their squared footprints on the head and the yard (the office still 1 m off the
+turning circle), and the derrick 5 m south along the face to clear the ice house's front. The office
+bench, the landing forklift and the platform scale moved with them. The questions below that the
+rulings do not answer are still open.
+
+## 7. Open questions
 
 Answer by number. Group A carries on while these are read; the other groups wait on the ones that
 touch them.
@@ -174,7 +200,7 @@ touch them.
    side, the weigh shed by the approach root, the net loft on the shed pad. The shed pad is the
    package's stage-3 cold store site, and the trap yard is its stage-2 bait shed site. Keep those free
    for growth, or use them now?
-3. **Sign words.** Proposed: HARBOUR OFFICE, ICE, GEAR STORE, NET LOFT, SCALE (the weigh shed: WEIGH SCALE would not fit its 3.6 m face in letters large enough to read), baked into the
+3. **Sign words.** Proposed: HARBOUR OFFICE, ICE, GEAR STORE, NET LOFT, WEIGH SCALE (trade words, not names; at one art pixel a letter they now fit, the weigh shed's on its square front), baked into the
    picture. Should any board carry a name (a co-op, a buyer, the place)? Should a Rice Point words
    table be made, as St Peters has?
 4. **Fenders.** The NMC fender string fits Rice Point's deck (+3.4) and tide exactly. But a fender run
@@ -203,7 +229,7 @@ touch them.
 14. **Trucks.** The dually and the forklift have no sprites yet; Group B bakes them. A 53-foot reefer
     cannot turn in the 18 m circle, so none is planned. Acceptable?
 
-## 7. Not run
+## 8. Not run
 
 No Unity editor, GPU or C# compiler was available. No test was run, in EditMode or PlayMode. The
 records have not been imported. What was checked: the writer's own rules, and a second run of the

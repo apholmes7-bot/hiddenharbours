@@ -3,25 +3,25 @@
    NmcStores' builder (plaza-stores/nmcStores.js) and rasterised by CoastalPass like every Nine Mile Creek building. Load
    nmc-set-pieces-kit/lib/weatherSky.js, nmc-set-pieces-kit/lib/coastalPass.js and plaza-stores/nmcStores.js first.
 
-   Each piece is drawn in the wharf's own frame: +e along the wharf frame's u (out from the shore, east-south-east), +n along
-   its v (north-north-east), z up from the piece's ground point (the key-scene row's place), the show face to -n. The wharf
-   frame sits 27.9 degrees off the grid, so every builder ends by turning what it drew through o.rot degrees (counterclockwise
-   positive; the bake passes the frame's own angle, -27.9) about its ground point, onto the region's grid, where the fixed
-   camera (orthographic, 40 degrees, looking north, 32 px = 1 m) draws it. Seen from that camera a piece shows its -n face
-   (south-south-west) nearly square on and its +e face (east-south-east) obliquely; the words on a building are on its -n face.
+   Each piece stands square to the grid (the owner's ruling of 12-05: one view for the whole game, buildings showing the roof and
+   one front, as the Nine Mile Creek buildings do; only the wharf deck, crib face and fender run follow the wharf's 28 degree
+   face). +e east, +n north, z up from the piece's ground point (the key-scene row's place), the front to -n, where the fixed
+   camera (orthographic, 40 degrees, looking north, 32 px = 1 m) sees it with the roof. The door and the word board of every
+   building are on that front. turn() and o.rot remain for a piece a row turns on purpose; no group A row does.
 
    The look: no keyline, no dither, flat stepped tones (each material a ramp of six; a face is one step, its texture moves
    whole boards or courses one step). Windows are single panes with no cross frame (marine windows). Lit by night a pane
    shows three warm steps, never one pale block: a blind's shadow across its head (b -1), the room (b 0), and the lamp-lit
-   middle (b +1), the CoastalPass window emitter turning those into WARM 3, 4 and 5. A word board on each building is lit by
-   two gooseneck lamps over it; each lamp head glows by night and casts a light (in the piece's lamp list) on the board.
+   middle (b +1), the CoastalPass window emitter turning those into WARM 3, 4 and 5. The night picture is that glass and nothing
+   else. A word board on each building has gooseneck lamps over it (letters one art pixel per pixel, no border); the game lights
+   each lamp from the piece's lamp list.
 
-   Pieces:  bollard . wireReel . gearStore . iceHouse . iceChute . harbourOffice . netLoft . weighShed
+   Pieces:  bollard . wireReel . gearStore . iceHouse . iceChute . harbourOffice . netLoft . weighShed . derrick
    Every piece's size, foot, anchor and walk outline are in KINDS below and in its gameplay sidecar. */
 (function (root) {
   'use strict';
   const NS = root.NmcStores; if (!NS) throw new Error('rptHarbour.js: load plaza-stores/nmcStores.js first');
-  const { md, hsh, TEX, F, box, flat, stick, cyl, letters, wall, fbox, lamp, textW } = NS.lib, B = NS.B, fl = Math.floor;
+  const { md, hsh, TEX, F, box, flat, stick, cyl, wall, fbox, lamp, textW, FONT } = NS.lib, B = NS.B, fl = Math.floor;
   const DEG = Math.PI / 180, r3 = (v) => Math.round(v * 1000) / 1000;
 
   // ---- ramps, dark to light: weathered wood, paint and iron of a working harbour ------------------------------------------------------
@@ -108,25 +108,34 @@
     fbox(C, M, u0 - w, u0, z0, z1, -0.02, 0.05, o.frame || 'rptTrim', { tag: 'door.frame' }); fbox(C, M, u1, u1 + w, z0, z1, -0.02, 0.05, o.frame || 'rptTrim', { tag: 'door.frame' });
     if (o.knob !== false) { const ku = n === 2 ? (u0 + u1) / 2 + 0.12 : u1 - 0.14; fbox(C, M, ku - 0.03, ku + 0.03, z0 + 0.95, z0 + 1.02, -0.02, 0.03, 'rptIron', { tag: 'door.knob' }); } }
 
-  /* a word board on a -n face at n (the wall's outer plane), centred on e, its foot at z0: the board, its rim, the letters proud
-     of it (ink, no glow: the lamps light it), and a gooseneck lamp over each third. Returns the board's top. */
-  function wordBoard(C, words, e, n, z0, o) { o = o || {}; const lines = Array.isArray(words) ? words : [words], sc = o.scale || 2, S = 32, CE = Math.cos(40 * DEG);
-    const lh = 7 * sc / (S * CE), gap = 2 * sc / (S * CE), tw = Math.max(...lines.map(w => textW(w, sc))), pad = o.pad != null ? o.pad : 0.16;
+  /* a word board on a -n face at n (the wall's outer plane), centred on e, its foot at z0: the board and the letters proud of it
+     (ink, no glow), and gooseneck lamps over it at o.lampAt (fractions of its width). The letters are one art pixel per pixel,
+     never grown: a word that does not fit gets a wider board or a shorter word. No border: the board stands off the wall by its
+     tone (o.board, o.ink pick the paint). Returns the board's top. */
+  function wordBoard(C, words, e, n, z0, o) { o = o || {}; const lines = Array.isArray(words) ? words : [words], sc = 1, S = 32, CE = Math.cos(40 * DEG);
+    const lh = 7 * sc / (S * CE), gap = 2 * sc / (S * CE), tw = Math.max(...lines.map(w => textW(w, sc))), pad = o.pad != null ? o.pad : 0.12;
     const w = tw + 2 * pad, h = lines.length * lh + (lines.length - 1) * gap + 2 * pad * 0.8, e0 = e - w / 2, e1 = e + w / 2, z1 = z0 + h, d = 0.05;
-    // the board is a painted panel on the wall with a painted border: flat faces only (a thin proud rim's top
-    // faces confuse the sun's shadow map and speckle the roof above)
-    const q = (a0, a1, c0, c1, nn, mat, tag) => F(C, [[a0, nn, c0], [a1, nn, c0], [a1, nn, c1], [a0, nn, c1]], mat, { tag });
-    const rw = 0.06, rim = o.rim || 'rptGreen';
-    q(e0 - rw, e1 + rw, z0 - rw, z1 + rw, n - 0.012, rim, 'sign.rim'); q(e0, e1, z0, z1, n - d, o.board || 'rptBoard', 'sign.board');
-    for (let k = 0; k < lines.length; k++) letters(C, lines[k], e, n - d, z1 - pad * 0.8 - (k + 1) * lh - k * gap, sc, o.ink || 'rptInk', { d: 0.025, tag: 'sign.letter' });
+    // a painted panel on the wall: one flat face (a thin proud rim's top faces speckle the roof above through the sun's shadow map)
+    F(C, [[e0, n - d, z0], [e1, n - d, z0], [e1, n - d, z1], [e0, n - d, z1]], o.board || 'rptBoard', { tag: 'sign.board' });
+    for (let k = 0; k < lines.length; k++) pxText(C, lines[k], e, n - d - 0.02, z1 - pad * 0.8 - (k + 1) * lh - k * gap, o.ink || 'rptInk');
     if (o.lamps !== false) for (const t of o.lampAt || [0.25, 0.75]) goose(C, e0 + w * t, n, z1 + 0.08, o.reach || 0.4);
     return { z1, w, e0, e1 }; }
-  /* a gooseneck lamp: a bracket off the wall at n, up then out over the board, a shade, its lamp head glowing by night */
+  /* sign letters, one font pixel to one art pixel: each run of a glyph row is a flat face in the wall plane n, its edges snapped to the
+     pixel grid of the square-on camera (x = ox + 32 e, y = oy - 32 (n sin 40 + z cos 40), ox and oy whole numbers), so a run covers
+     whole pixels and no more; a proud box would put its edges on pixel centres and its top face above, and draw every stroke two
+     pixels wide and one row too tall. The shared font, 5 x 7 on a 6 pixel pitch. */
+  function pxText(C, str, eC, n, z0, mat) { const S = 32, se = Math.sin(40 * DEG), ce = Math.cos(40 * DEG), ch = 1 / (S * ce);
+    const e0 = Math.round((eC - textW(str, 1) / 2) * S) / S, zb = (Math.round((n * se + z0 * ce) * S) / S - n * se) / ce;
+    for (let k = 0; k < str.length; k++) { const g = FONT[str[k]]; if (!g) continue;
+      for (let r = 0; r < 7; r++) { let c = 0; while (c < 5) { if (!((g[r] >> (4 - c)) & 1)) { c++; continue; } let c1 = c; while (c1 < 5 && ((g[r] >> (4 - c1)) & 1)) c1++;
+        const ea = e0 + (k * 6 + c) / S, eb = e0 + (k * 6 + c1) / S, z = zb + (6 - r) * ch; F(C, [[ea, n, z], [eb, n, z], [eb, n, z + ch], [ea, n, z + ch]], mat, { tag: 'sign.letter' }); c = c1; } } } }
+  /* a gooseneck lamp: a bracket off the wall at n, up then out over the board, a shade and its lamp head. The game lights it (the
+     lamp is in the piece's lamp list); nothing of it is painted into the night picture */
   function goose(C, e, n, z, reach) { const p0 = [e, n - 0.02, z], p1 = [e, n - reach * 0.55, z + 0.42], q = [e, n - reach, z + 0.36];   // the head hangs just over the board's top edge
     box(C, e - 0.06, e + 0.06, n - 0.03, n, z - 0.08, z + 0.08, 'rptIron', { tag: 'sign.goose', noN: true });
     stick(C, p0, p1, 0.055, 'rptIron', { tag: 'sign.goose' }); stick(C, p1, [q[0], q[1], q[2] + 0.06], 0.055, 'rptIron', { tag: 'sign.goose' });
     cyl(C, q[0], q[1], 0.13, q[2] - 0.1, q[2] + 0.02, 7, 'rptGreen', { tag: 'sign.goose', top: 'rptGreen' });
-    box(C, q[0] - 0.07, q[0] + 0.07, q[1] - 0.07, q[1] + 0.07, q[2] - 0.13, q[2] - 0.1, 'rptBoard', { tag: 'sign.lamp', em: 'glow:cream', noTop: true });
+    box(C, q[0] - 0.07, q[0] + 0.07, q[1] - 0.07, q[1] + 0.07, q[2] - 0.13, q[2] - 0.1, 'rptBoard', { tag: 'sign.lamp', noTop: true });
     lamp(C, q[0], q[1], q[2] - 0.15, '#ffd9a0', 0.55, 2.6); }
 
   /* a horizontal drum along e: rings of k sides from e0 to e1, radius r, its axis at (n, z) */
@@ -169,8 +178,8 @@
       holes: { S: [hole(2.4, 3.6, 0.02, 2.02), hole(0.55, 1.35, 0.95, 1.85)], E: [hole(0.9, 1.75, 1.0, 1.9), hole(3.25, 4.1, 1.0, 1.9)], W: [hole(2.1, 2.9, 1.0, 1.9)] } });
     door(C, W.S, 2.4, 3.6, 0.02, 2.02, { mat: 'rptGreen' }); pane(C, W.S, 0.55, 1.35, 0.95, 1.85); pane(C, W.E, 0.9, 1.75, 1.0, 1.9); pane(C, W.E, 3.25, 4.1, 1.0, 1.9); pane(C, W.W, 2.1, 2.9, 1.0, 1.9);
     roof(C, -hw, hw, -hd, hd, eave, ridge, 'n', 'rptGalv', 'rptCorr', 0.25);
-    wordBoard(C, o.sign || KINDS.gearStore.sign, 0, -hd - 0.02, 2.1, { scale: 2, lampAt: [0.18, 0.82] });
-    box(C, 0.6, 1.4, -hd - 0.35, -hd - 0.02, 0, 0.12, 'rptCreo', { tag: 'store.step' });     // a step at the door
+    wordBoard(C, o.sign || KINDS.gearStore.sign, 0, -hd - 0.02, 2.25, { lampAt: [0.15, 0.85] });
+    box(C, -0.5, 0.5, -hd - 0.35, -hd - 0.02, 0, 0.12, 'rptCreo', { tag: 'store.step' });   // a step at the door
     C.door = { e: 0, n: -hd, z: 0.02, facing: 'S' };
     end(C, mk); };
 
@@ -187,15 +196,15 @@
     fbox(C, W.S.M, 0.0, 7.0, 3.35, 3.45, 0.0, 0.06, 'rptGreen', { tag: 'wall.belt' });                      // the floor line of the machine room
     roof(C, -h, h, -h, h, eave, ridge, 'n', 'rptGalv', 'rptCorr', 0.3, { fascia: 'rptGreen' });
     cyl(C, 1.6, 1.2, 0.18, 6.7, 8.1, 8, 'rptGalv', { tag: 'ice.vent', top: 'rptIron' });                  // the plant's vent stack
-    wordBoard(C, o.sign || KINDS.iceHouse.sign, -1.6, -h - 0.02, 3.95, { scale: 3, lampAt: [0.2, 0.8], pad: 0.2 });
+    wordBoard(C, o.sign || KINDS.iceHouse.sign, -1.6, -h - 0.02, 4.1, { lampAt: [0.5], board: 'rptGreen', ink: 'rptBoard', pad: 0.16 });   // a green board, cream letters: the white wall would swallow a cream one
     box(C, -3.3, -2.3, -h - 0.75, -h - 0.05, 0.0, 0.85, 'rptGalv', { tag: 'ice.condenser', tex: 'rptCorr', top: 'rptGalv' });   // the condenser by the door
     drumE(C, -3.2, -2.4, -h - 0.4, 0.55, 0.22, 8, 'rptIron', { tag: 'ice.condenser.fan', noCaps: false });
     C.door = { e: -1.4, n: -h, z: 0.05, facing: 'S' };
     end(C, mk); };
 
-  /* iceChute: a hinged, covered steel chute from the ice house's port (its pivot: the hinge, on the wall) out 5 m over a hold,
-     falling 1 m, held by an iron knee brace from the wall below; drawn about its anchor, so below it z is negative */
-  B.iceChute = function (C) { const mk = begin(C), L = 5.0, fall = 1.0, w = 0.27, d = 0.3, zt = (s) => -fall * s / L;
+  /* iceChute: a hinged, covered steel chute from the ice house's port (its pivot: the hinge, on the wall) out 6.5 m over a hold,
+     falling 1.2 m, held by an iron knee brace from the wall below; drawn about its anchor, so below it z is negative */
+  B.iceChute = function (C) { const mk = begin(C), L = 6.5, fall = 1.2, w = 0.27, d = 0.3, zt = (s) => -fall * s / L;
     const seg = 1; for (let i = 0; i < seg; i++) { const a = i * L / seg, b = (i + 1) * L / seg;
       F(C, [[a, -w, zt(a) - d], [b, -w, zt(b) - d], [b, w, zt(b) - d], [a, w, zt(a) - d]], 'rptGalv', { tag: 'chute.floor', b: -1 });
       for (const s of [-1, 1]) F(C, [[a, s * w, zt(a) - d], [b, s * w, zt(b) - d], [b, s * w, zt(b)], [a, s * w, zt(a)]], 'rptGalv', { tag: 'chute.side', b: s < 0 ? 0 : -1 });
@@ -204,27 +213,27 @@
     box(C, -0.04, 0.12, -w - 0.08, w + 0.08, -d - 0.12, 0.08, 'rptIron', { tag: 'chute.hinge' });
     F(C, [[L, -w, zt(L) - d], [L, w, zt(L) - d], [L + 0.25, w, zt(L) - d - 0.35], [L + 0.25, -w, zt(L) - d - 0.35]], 'rptGalv', { tag: 'chute.spout', b: 0 });
     // held up by an iron knee brace from the wall below, not a wire from above: a wire's shadow lies along the lid as a ragged line
-    box(C, -0.02, 0.1, -0.12, 0.12, -1.85, -1.6, 'rptIron', { tag: 'chute.brace' }); stick(C, [0.05, 0, -1.72], [2.3, 0, zt(2.3) - d - 0.16], 0.05, 'rptIron', { tag: 'chute.brace' });
-    box(C, 2.2, 2.42, -0.07, 0.07, zt(2.42) - d - 0.18, zt(2.42) - d - 0.01, 'rptIron', { tag: 'chute.brace' });   // a cleat: the brace stops short of the floor, or it specks the lid
+    box(C, -0.02, 0.1, -0.12, 0.12, -1.85, -1.6, 'rptIron', { tag: 'chute.brace' }); stick(C, [0.05, 0, -1.72], [2.9, 0, zt(2.9) - d - 0.16], 0.05, 'rptIron', { tag: 'chute.brace' });
+    box(C, 2.8, 3.02, -0.07, 0.07, zt(3.02) - d - 0.18, zt(3.02) - d - 0.01, 'rptIron', { tag: 'chute.brace' });   // a cleat: the brace stops short of the floor, or it specks the lid
     end(C, mk); };
 
   /* harbourOffice: the old store reopened as the harbour office; 12 along the wharf by 8, cedar shingles and white trim, an asphalt
      gable roof along e; on its south side three windows and the word board with its two lamps; the door in the east gable */
-  B.harbourOffice = function (C) { const mk = begin(C), o = C.s.o, hw = 6, hd = 4, eave = 3.6, ridge = 6.2, fz = 0.3;
+  B.harbourOffice = function (C) { const mk = begin(C), o = C.s.o, hw = 6, hd = 4, eave = 3.9, ridge = 6.5, fz = 0.3;
     const W = walls(C, -hw, hw, -hd, hd, 0, eave, { mat: 'rptShingle', tex: 'rptCourses', gable: ['E', 'W'], ridge, skirt: fz,
-      holes: { S: [hole(1.2, 2.3, 0.95, 2.0), hole(4.0, 5.1, 0.95, 2.0), hole(9.7, 10.8, 0.95, 2.0)], E: [hole(3.4, 4.5, fz, fz + 2.05), hole(1.2, 2.2, 0.95, 2.0), hole(5.6, 6.6, 0.95, 2.0), hole(3.5, 4.4, 4.0, 4.85)],
+      holes: { S: [hole(1.2, 2.3, 0.95, 2.0), hole(4.0, 5.1, 0.95, 2.0), hole(6.85, 7.95, fz, fz + 2.05), hole(9.7, 10.8, 0.95, 2.0)], E: [hole(1.2, 2.2, 0.95, 2.0), hole(5.6, 6.6, 0.95, 2.0), hole(3.5, 4.4, 4.0, 4.85)],
         W: [hole(3.5, 4.5, 0.95, 2.0)], N: [hole(2.0, 3.1, 0.95, 2.0), hole(8.5, 9.6, 0.95, 2.0)] } });
     for (const [a, b] of [[1.2, 2.3], [4.0, 5.1], [9.7, 10.8]]) pane(C, W.S, a, b, 0.95, 2.0);
     pane(C, W.E, 1.2, 2.2, 0.95, 2.0); pane(C, W.E, 5.6, 6.6, 0.95, 2.0); pane(C, W.E, 3.5, 4.4, 4.0, 4.85); pane(C, W.W, 3.5, 4.5, 0.95, 2.0); pane(C, W.N, 2.0, 3.1, 0.95, 2.0); pane(C, W.N, 8.5, 9.6, 0.95, 2.0);
-    door(C, W.E, 3.4, 4.5, fz, fz + 2.05, { mat: 'rptGreen' });
-    box(C, hw, hw + 1.1, -0.75, 0.75, 0, fz, 'rptCreo', { tag: 'office.landing', tex: 'rptPlank', top: 'rptCreo' });          // the landing at the door
-    box(C, hw + 1.1, hw + 1.45, -0.6, 0.6, 0, fz * 0.5, 'rptCreo', { tag: 'office.step' });
+    door(C, W.S, 6.85, 7.95, fz, fz + 2.05, { mat: 'rptGreen' });                                                        // the door, on the front under the board
+    box(C, 0.75, 2.05, -hd - 1.1, -hd, 0, fz, 'rptCreo', { tag: 'office.landing', tex: 'rptPlank', top: 'rptCreo' });     // the landing at the door
+    box(C, 0.9, 1.9, -hd - 1.45, -hd - 1.1, 0, fz * 0.5, 'rptCreo', { tag: 'office.step' });
     roof(C, -hw, hw, -hd, hd, eave, ridge, 'e', 'rptRoof', 'rptRoofT', 0.3);
-    box(C, -4.4, -3.7, 0.4, 1.1, 4.8, 6.9, 'rptOchre', { tag: 'office.chimney', top: 'rptIron' });                          // a brick chimney
-    box(C, -4.5, -3.6, 0.3, 1.2, 6.75, 6.9, 'rptConc', { tag: 'office.chimney.cap', noTop: false });
-    wordBoard(C, o.sign || KINDS.harbourOffice.sign, 1.4, -hd - 0.02, 2.05, { scale: 2, lampAt: [0.1, 0.9], pad: 0.14 });
-    lamp(C, hw + 0.5, 0, 2.6, '#ffd9a0', 0.4, 2.2); box(C, hw + 0.02, hw + 0.2, -0.1, 0.1, 2.45, 2.75, 'rptBoard', { tag: 'office.doorlamp', em: 'glow:cream' });   // the door lamp
-    C.door = { e: hw, n: -0.05, z: fz, facing: 'E' };
+    box(C, -4.4, -3.7, 0.4, 1.1, 5.1, 7.2, 'rptOchre', { tag: 'office.chimney', top: 'rptIron' });                          // a brick chimney
+    box(C, -4.5, -3.6, 0.3, 1.2, 7.05, 7.2, 'rptConc', { tag: 'office.chimney.cap', noTop: false });
+    wordBoard(C, o.sign || KINDS.harbourOffice.sign, 1.4, -hd - 0.02, 2.6, { lampAt: [0.12, 0.88] });
+    lamp(C, 0.55, -hd - 0.3, 2.15, '#ffd9a0', 0.4, 2.2); box(C, 0.45, 0.65, -hd - 0.2, -hd - 0.02, 2.0, 2.3, 'rptBoard', { tag: 'office.doorlamp' });   // the door lamp
+    C.door = { e: 1.4, n: -hd, z: fz, facing: 'S' };
     end(C, mk); };
 
   /* netLoft: two storeys, 8 along the wharf by 14, red ochre clapboard and white trim, a gable roof along n; its south gable holds
@@ -245,7 +254,7 @@
     box(C, -0.1, 0.1, -hd - 1.1, -hd + 0.4, 7.25, 7.45, 'rptCreo', { tag: 'loft.beam' });
     stick(C, [0, -hd - 0.95, 7.25], [0, -hd - 0.95, 6.85], 0.03, 'rptIron', { tag: 'loft.block' }); box(C, -0.08, 0.08, -hd - 1.02, -hd - 0.88, 6.6, 6.85, 'rptCreo', { tag: 'loft.block' });
     stick(C, [0, -hd - 0.95, 6.6], [0.05, -hd - 0.9, 4.6], 0.025, 'rptCreo', { tag: 'loft.fall' });
-    wordBoard(C, o.sign || KINDS.netLoft.sign, 0, -hd - 0.02, 2.98, { scale: 2, lampAt: [0.15, 0.85] });
+    wordBoard(C, o.sign || KINDS.netLoft.sign, 0, -hd - 0.02, 3.1, { lampAt: [0.12, 0.88] });
     C.door = { e: 0, n: -hd, z: fz, facing: 'S' };
     end(C, mk); };
 
@@ -258,22 +267,46 @@
     F(C, [W.E.M(0.7, 0.55, -0.04), W.E.M(3.7, 0.55, -0.04), W.E.M(3.7, 1.95, -0.04), W.E.M(0.7, 1.95, -0.04)], 'rptWhite', { tag: 'weigh.hatch', tex: 'rptPlank', uv: [[0.7, 0.55], [3.7, 0.55], [3.7, 1.95], [0.7, 1.95]] });
     fbox(C, W.E.M, 0.6, 3.8, 0.45, 0.55, -0.02, 0.35, 'rptWhite', { tag: 'weigh.shelf', b: 1 });
     roof(C, -hw, hw, -hd, hd, eave, ridge, 'e', 'rptGalv', 'rptCorr', 0.25, { fascia: 'rptWhite' });
-    wordBoard(C, o.sign || KINDS.weighShed.sign, 0.55, -hd - 0.02, 2.12, { scale: 2, lampAt: [0.5], pad: 0.12, reach: 0.34 });
+    wordBoard(C, o.sign || KINDS.weighShed.sign, 0.3, -hd - 0.02, 2.2, { lampAt: [0.5], reach: 0.34 });
     C.door = { e: -1.1, n: -hd, z: 0.02, facing: 'S' };
     end(C, mk); };
 
-  // ---- sizes, feet and walk outlines (wharf frame, before the turn) ----------------------------------------------------------------------
-  /* foot: [e0, e1, n0, n1] the walk-blocking rectangle in the wharf frame; anchors: what a mount hangs from; size: w, d, h metres;
+  /* derrick: a 1970s steel stiff-leg derrick for the wharf head, red-oxide paint. The mast stands on the piece's ground point; its
+     two stiff legs run back 4 m to the north-west and the north-east on creosoted sills, so the camera sees both and the mast foot
+     is the southmost part (one sort line holds); the boom rises east at 38 degrees, 8 m, out over the berth, with its topping
+     lift, fall and hook, and swings through the south between the legs' feet; the winch house sits between the legs. Members are
+     thick enough to keep their shadows whole. */
+  const DK = { leg: 4, legZ: 0.45, boomLen: 8, boomDeg: 38, mastZ: 7.0, sill: 0.3, shoe: 0.25 };
+  B.derrick = function (C) { const mk = begin(C), mz = DK.mastZ, ba = DK.boomDeg * DEG, p0 = [0.25, 0, 0.8], tip = [p0[0] + DK.boomLen * Math.cos(ba), 0, p0[2] + DK.boomLen * Math.sin(ba)], q = DK.leg / Math.SQRT2;
+    box(C, -0.35, 0.35, -0.35, 0.35, 0, 0.25, 'rptIron', { tag: 'derrick.foot' });
+    box(C, -0.17, 0.17, -0.17, 0.17, 0.25, mz, 'rptRust', { tag: 'derrick.mast' }); box(C, -0.25, 0.25, -0.25, 0.25, mz, mz + 0.2, 'rptIron', { tag: 'derrick.cap' });
+    for (const sg of [-1, 1]) { const ft = [sg * q, q];
+      stick(C, [sg * 0.3, 0.3, DK.sill / 2], [ft[0] - sg * 0.18, ft[1] - 0.18, DK.sill / 2], DK.sill, 'rptCreo', { tag: 'derrick.sill' });
+      box(C, ft[0] - DK.shoe, ft[0] + DK.shoe, ft[1] - DK.shoe, ft[1] + DK.shoe, 0, 0.5, 'rptIron', { tag: 'derrick.shoe' });
+      stick(C, [sg * 0.08, 0.08, mz - 0.1], [ft[0], ft[1], DK.legZ], 0.12, 'rptRust', { tag: 'derrick.leg' }); }
+    stick(C, p0, tip, 0.14, 'rptRust', { tag: 'derrick.boom' });
+    stick(C, [0.1, 0, mz - 0.05], [tip[0] - 0.1, 0, tip[2] + 0.12], 0.035, 'rptIron', { tag: 'derrick.topping' });
+    stick(C, [tip[0], 0, tip[2] - 0.1], [tip[0], 0, 3.2], 0.03, 'rptIron', { tag: 'derrick.fall' }); box(C, tip[0] - 0.1, tip[0] + 0.1, -0.1, 0.1, 2.9, 3.2, 'rptIron', { tag: 'derrick.hook' });
+    box(C, -0.6, 0.6, 1.1, 1.9, 0, 0.9, 'rptGreen', { tag: 'derrick.winch', top: 'rptGreen' }); drumE(C, -0.5, 0.5, 0.92, 0.55, 0.18, 10, 'rptIron', { tag: 'derrick.drum' });
+    end(C, mk); };
+  /* a strip along a line from a to b (plan metres), half-width hw: a sill's walk outline */
+  const strip = (a, b, hw) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), nx = -dy / L * hw, ny = dx / L * hw;
+    return [[a[0] + nx, a[1] + ny], [b[0] + nx, b[1] + ny], [b[0] - nx, b[1] - ny], [a[0] - nx, a[1] - ny]].map(p => p.map(r3)); };
+
+  // ---- sizes, feet and walk outlines (metres about the ground point, square to the grid) ----------------------------------------------------------------------
+  /* foot: [e0, e1, n0, n1] the walk-blocking rectangle (colliders: several, where one would not do); anchors: what a mount hangs from; size: w, d, h metres;
      sign: the words painted on its board (a row may give its own in o.sign) */
   const KINDS = {
     bollard: { label: 'Timber bollard', size: [0.4, 0.4, 0.7], foot: [-0.2, 0.2, -0.2, 0.2] },
     wireReel: { label: 'Wire reel', size: [1.4, 1.1, 1.4], foot: [-0.62, 0.62, -0.55, 0.55] },
     gearStore: { label: 'The gear store', size: [6, 5, 4.6], foot: [-3, 3, -2.5, 2.5], sign: 'GEAR STORE' },
     iceHouse: { label: 'The ice house', size: [7, 7, 8.1], foot: [-3.5, 3.5, -3.5, 3.5], anchors: { chute: [3.5, 0.0, 4.5] }, sign: 'ICE' },
-    iceChute: { label: 'The ice chute', size: [5.3, 0.6, 2.0], foot: null, mount: { host: 'iceHouse', anchor: 'chute' } },
-    harbourOffice: { label: 'The harbour office', size: [12, 8, 6.9], foot: [-6, 6, -4, 4], sign: 'HARBOUR OFFICE' },
+    iceChute: { label: 'The ice chute', size: [6.8, 0.6, 2.0], foot: null, mount: { host: 'iceHouse', anchor: 'chute' } },
+    harbourOffice: { label: 'The harbour office', size: [12, 8, 7.2], foot: [-6, 6, -4, 4], sign: 'HARBOUR OFFICE' },
     netLoft: { label: 'The net loft', size: [8, 14, 8.5], foot: [-4, 4, -7, 7], sign: 'NET LOFT' },
-    weighShed: { label: 'The weigh shed', size: [3.6, 4.4, 4.3], foot: [-1.8, 1.8, -2.2, 2.2], sign: 'SCALE' },
+    derrick: { label: 'The derrick (1970s, stiff-leg)', size: [9.75, 3.45, 7.2], foot: [-0.35, 0.35, -0.35, 0.35],
+      colliders: [[-0.35, 0.35, -0.35, 0.35], strip([-0.25, 0.25], [-3.08, 3.08], 0.25), strip([0.25, 0.25], [3.08, 3.08], 0.25), [-0.6, 0.6, 1.1, 1.9]] },
+    weighShed: { label: 'The weigh shed', size: [3.6, 4.4, 4.3], foot: [-1.8, 1.8, -2.2, 2.2], sign: 'WEIGH SCALE' },
   };
   for (const k in KINDS) NS.KINDS[k] = { label: KINDS[k].label, foot: KINDS[k].foot || [0, 0, 0, 0] };
   root.RptHarbour = { revision: '1.0 (Rice Point group A, 12-04)', kinds: Object.keys(KINDS), KINDS, lib: { turn, roof, pane, door, wordBoard, goose, drumE, walls, hole } };

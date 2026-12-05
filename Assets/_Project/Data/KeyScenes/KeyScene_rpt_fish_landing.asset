@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: keyscene.rpt_fish_landing
   DisplayName: the fish landing
   RegionId: region.rice_point
-  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 26976 bytes, sha256 befb72c0f6b4c50e58176ef9fa8210b1972d8c4ff3b77a9997f95c10e7378a64, scene keyscene.rpt_fish_landing
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 26724 bytes, sha256 f876d0e1ea66b69079167ad16bd553a52084d3cda88d149f154982f90eacf6cc, scene keyscene.rpt_fish_landing
   Placed: 0
   Pieces:
   - Id: structure.rpt_truck_dock
@@ -126,7 +126,7 @@ MonoBehaviour:
     Kit: shipyardRig2 (forklift)
     Piece: forklift
     State: 
-    At: {x: -106.286, y: -80.637}
+    At: {x: -116.301, y: -78}
     Z: 4
     StandsOn: ground
     MountHost: 
@@ -145,7 +145,7 @@ MonoBehaviour:
     Words: []
     Options:
     - Key: rpt.uv
-      Value: '[-26,-6]'
+      Value: '[-36.085,-8.355]'
     - Key: rpt.reference
       Value: 'the shipyard rig''s forklift, a rig with no sprite yet, baked in group B'
     - Key: rpt.group
@@ -254,8 +254,8 @@ MonoBehaviour:
     Kit: wharfDecor
     Piece: weighScale
     State: 
-    At: {x: -97.349, y: -73.375}
-    Z: 4
+    At: {x: -96.829, y: -70.255}
+    Z: 4.008
     StandsOn: ground
     MountHost: 
     MountAnchor: 
@@ -273,13 +273,13 @@ MonoBehaviour:
     Words: []
     Options:
     - Key: rpt.uv
-      Value: '[-21.5,4.6]'
+      Value: '[-22.5,7.6]'
     - Key: rpt.reference
       Value: Art/Sprites/Wharf/Decor
     - Key: rpt.group
       Value: ref
     - Key: rpt.groundZ
-      Value: 4
+      Value: 4.008
   - Id: prop.rpt_landing_lamp
     Kind: setPiece
     Owner: 

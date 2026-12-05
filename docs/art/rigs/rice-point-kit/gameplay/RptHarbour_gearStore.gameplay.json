@@ -12,38 +12,37 @@
  "ids": [
   "shed.rpt_head_shed"
  ],
- "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece itself stands square to the wharf frame, turned -27.9 degrees (clockwise) off the grid, so its show face looks 207.9 degrees (south-south-west)",
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece stands square to the grid: the camera sees its roof and its south front.",
  "sprite": {
   "file": "RptHarbour_gearStore.png",
-  "w": 268,
-  "h": 242,
+  "w": 210,
+  "h": 231,
   "pivotPx": [
-   134,
-   165
+   105,
+   171
   ],
   "pivotUnity": [
    0.5,
-   0.318182
+   0.25974
   ],
   "ppu": 32,
   "dir": 4,
-  "turnDeg": -27.9,
+  "turnDeg": 0,
   "night": "RptHarbour_gearStore_night.png"
  },
  "sizeM": {
-  "alongWharf": 6,
-  "acrossWharf": 5,
-  "h": 4.6,
-  "note": "in the wharf frame, before the turn"
+  "e": 6,
+  "n": 5,
+  "h": 4.6
  },
  "bounds": {
   "e": [
-   -4.159,
-   4.159
+   -3.25,
+   3.25
   ],
   "n": [
-   -3.951,
-   3.951
+   -3.047,
+   2.75
   ],
   "z": [
    0,
@@ -54,7 +53,7 @@
   0,
   0
  ],
- "footWharfFrame": [
+ "footM": [
   -3,
   3,
   -2.5,
@@ -69,79 +68,74 @@
    "blocks": "walk",
    "pts": [
     [
-     -3.821,
-     -0.806
+     -3,
+     -2.5
     ],
     [
-     1.481,
-     -3.613
+     3,
+     -2.5
     ],
     [
-     3.821,
-     0.806
+     3,
+     2.5
     ],
     [
-     -1.481,
-     3.613
+     -3,
+     2.5
     ]
    ]
   }
  ],
  "sort": {
-  "southEdgeM": -3.613,
-  "pivotYOffsetUnits": -2.322,
+  "southEdgeM": -2.5,
+  "pivotYOffsetUnits": -1.607,
   "southBoundary": [
    [
-    -3.821,
-    -0.806
+    -3,
+    -2.5
    ],
    [
-    1.481,
-    -3.613
-   ],
-   [
-    3.821,
-    0.806
+    3,
+    -2.5
    ]
   ],
-  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost corner, as the Nine Mile Creek pieces. The piece is turned off the grid, so one sort line is only right at that corner: along its east and west sides the true line is southBoundary (west to east, metres). A row that carries its own SortY in the record overrides this (see the manifest)."
+  "note": "YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. The piece is square to the grid, so one sort line holds along its whole front. A row that carries its own SortY in the record overrides this (see the manifest)."
  },
  "anchors": {},
  "stations": [],
  "door": {
   "at": [
-   -1.17,
-   -2.209,
+   0,
+   -2.5,
    0.02
   ],
-  "facing": "S of the wharf frame",
+  "facing": "S (the front the camera sees)",
   "px": [
-   96.56,
-   209.947
+   105,
+   221.933
   ]
  },
  "sign": {
   "words": "GEAR STORE",
-  "on": "its south face (the wharf frame’s), a painted board under two gooseneck lamps (one on the weigh shed)",
+  "on": "its south front, the one the camera sees: a painted board, its letters one art pixel per pixel and no border, under gooseneck lamps that the game lights (light.lights)",
   "record": "the record’s Words stay empty: there is no Rice Point words table yet, so the words are painted into the picture"
  },
  "options": {},
  "light": {
   "emitters": [
-   "win",
-   "glow"
+   "win"
   ],
   "when": "dusk to dawn (the game’s lamp rule)",
   "lights": [
    {
     "at": [
-     -2.5,
-     -1.981,
-     3.217
+     -0.729,
+     -2.92,
+     3.018
     ],
     "px": [
-     54.01,
-     126.875
+     81.662,
+     157.091
     ],
     "colour": "#ffd9a0",
     "intensity": 0.55,
@@ -151,13 +145,13 @@
    },
    {
     "at": [
-     -0.233,
-     -3.181,
-     3.217
+     0.729,
+     -2.92,
+     3.018
     ],
     "px": [
-     126.544,
-     151.561
+     128.338,
+     157.091
     ],
     "colour": "#ffd9a0",
     "intensity": 0.55,

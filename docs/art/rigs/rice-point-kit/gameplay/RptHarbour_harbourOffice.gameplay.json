@@ -12,49 +12,48 @@
  "ids": [
   "shed.rpt_store"
  ],
- "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece itself stands square to the wharf frame, turned -27.9 degrees (clockwise) off the grid, so its show face looks 207.9 degrees (south-south-west)",
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece stands square to the grid: the camera sees its roof and its south front.",
  "sprite": {
   "file": "RptHarbour_harbourOffice.png",
-  "w": 487,
-  "h": 368,
+  "w": 406,
+  "h": 315,
   "pivotPx": [
-   244,
-   235
+   203,
+   202
   ],
   "pivotUnity": [
-   0.501027,
-   0.361413
+   0.5,
+   0.35873
   ],
   "ppu": 32,
   "dir": 4,
-  "turnDeg": -27.9,
+  "turnDeg": 0,
   "night": "RptHarbour_harbourOffice_night.png"
  },
  "sizeM": {
-  "alongWharf": 12,
-  "acrossWharf": 8,
-  "h": 6.9,
-  "note": "in the wharf frame, before the turn"
+  "e": 12,
+  "n": 8,
+  "h": 7.2
  },
  "bounds": {
   "e": [
-   -7.58,
-   7.58
+   -6.3,
+   6.3
   ],
   "n": [
-   -6.748,
-   6.748
+   -5.45,
+   4.3
   ],
   "z": [
    0,
-   6.9
+   7.2
   ]
  },
  "foot": [
   0,
   0
  ],
- "footWharfFrame": [
+ "footM": [
   -6,
   6,
   -4,
@@ -69,79 +68,74 @@
    "blocks": "walk",
    "pts": [
     [
-     -7.174,
-     -0.727
+     -6,
+     -4
     ],
     [
-     3.431,
-     -6.343
+     6,
+     -4
     ],
     [
-     7.174,
-     0.727
+     6,
+     4
     ],
     [
-     -3.431,
-     6.343
+     -6,
+     4
     ]
    ]
   }
  ],
  "sort": {
-  "southEdgeM": -6.343,
-  "pivotYOffsetUnits": -4.077,
+  "southEdgeM": -4,
+  "pivotYOffsetUnits": -2.571,
   "southBoundary": [
    [
-    -7.174,
-    -0.727
+    -6,
+    -4
    ],
    [
-    3.431,
-    -6.343
-   ],
-   [
-    7.174,
-    0.727
+    6,
+    -4
    ]
   ],
-  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost corner, as the Nine Mile Creek pieces. The piece is turned off the grid, so one sort line is only right at that corner: along its east and west sides the true line is southBoundary (west to east, metres). A row that carries its own SortY in the record overrides this (see the manifest)."
+  "note": "YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. The piece is square to the grid, so one sort line holds along its whole front. A row that carries its own SortY in the record overrides this (see the manifest)."
  },
  "anchors": {},
  "stations": [],
  "door": {
   "at": [
-   5.279,
-   -2.852,
+   1.4,
+   -4,
    0.3
   ],
-  "facing": "E of the wharf frame",
+  "facing": "S (the front the camera sees)",
   "px": [
-   412.928,
-   286.309
+   247.8,
+   276.923
   ]
  },
  "sign": {
   "words": "HARBOUR OFFICE",
-  "on": "its south face (the wharf frame’s), a painted board under two gooseneck lamps (one on the weigh shed)",
+  "on": "its south front, the one the camera sees: a painted board, its letters one art pixel per pixel and no border, under gooseneck lamps that the game lights (light.lights)",
   "record": "the record’s Words stay empty: there is no Rice Point words table yet, so the words are painted into the picture"
  },
  "options": {},
  "light": {
   "emitters": [
-   "win",
-   "glow"
+   "win"
   ],
   "when": "dusk to dawn (the game’s lamp rule)",
   "lights": [
    {
     "at": [
-     -2.764,
-     -3.538,
-     3.135
+     0.323,
+     -4.42,
+     3.368
     ],
     "px": [
-     155.559,
-     230.921
+     213.342,
+     210.366
     ],
     "colour": "#ffd9a0",
     "intensity": 0.55,
@@ -151,13 +145,13 @@
    },
    {
     "at": [
-     1.102,
-     -5.585,
-     3.135
+     2.477,
+     -4.42,
+     3.368
     ],
     "px": [
-     279.258,
-     273.021
+     282.258,
+     210.366
     ],
     "colour": "#ffd9a0",
     "intensity": 0.55,
@@ -167,13 +161,13 @@
    },
    {
     "at": [
-     5.744,
-     -3.042,
-     2.6
+     0.55,
+     -4.3,
+     2.15
     ],
     "px": [
-     427.823,
-     233.827
+     220.6,
+     237.744
     ],
     "colour": "#ffd9a0",
     "intensity": 0.4,

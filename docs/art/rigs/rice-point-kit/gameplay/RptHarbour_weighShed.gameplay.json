@@ -12,38 +12,37 @@
  "ids": [
   "structure.rpt_weigh_shed"
  ],
- "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece itself stands square to the wharf frame, turned -27.9 degrees (clockwise) off the grid, so its show face looks 207.9 degrees (south-south-west)",
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece stands square to the grid: the camera sees its roof and its south front.",
  "sprite": {
   "file": "RptHarbour_weighShed.png",
-  "w": 190,
-  "h": 213,
+  "w": 137,
+  "h": 187,
   "pivotPx": [
-   95,
-   153
+   67,
+   139
   ],
   "pivotUnity": [
-   0.5,
-   0.28169
+   0.489051,
+   0.256684
   ],
   "ppu": 32,
   "dir": 4,
-  "turnDeg": -27.9,
+  "turnDeg": 0,
   "night": "RptHarbour_weighShed_night.png"
  },
  "sizeM": {
-  "alongWharf": 3.6,
-  "acrossWharf": 4.4,
-  "h": 4.3,
-  "note": "in the wharf frame, before the turn"
+  "e": 3.6,
+  "n": 4.4,
+  "h": 4.3
  },
  "bounds": {
   "e": [
-   -2.958,
-   2.958
+   -2.05,
+   2.15
   ],
   "n": [
-   -3.124,
-   3.124
+   -2.687,
+   2.45
   ],
   "z": [
    0,
@@ -54,7 +53,7 @@
   0,
   0
  ],
- "footWharfFrame": [
+ "footM": [
   -1.8,
   1.8,
   -2.2,
@@ -69,79 +68,74 @@
    "blocks": "walk",
    "pts": [
     [
-     -2.62,
-     -1.102
+     -1.8,
+     -2.2
     ],
     [
-     0.561,
-     -2.787
+     1.8,
+     -2.2
     ],
     [
-     2.62,
-     1.102
+     1.8,
+     2.2
     ],
     [
-     -0.561,
-     2.787
+     -1.8,
+     2.2
     ]
    ]
   }
  ],
  "sort": {
-  "southEdgeM": -2.787,
-  "pivotYOffsetUnits": -1.791,
+  "southEdgeM": -2.2,
+  "pivotYOffsetUnits": -1.414,
   "southBoundary": [
    [
-    -2.62,
-    -1.102
+    -1.8,
+    -2.2
    ],
    [
-    0.561,
-    -2.787
-   ],
-   [
-    2.62,
-    1.102
+    1.8,
+    -2.2
    ]
   ],
-  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost corner, as the Nine Mile Creek pieces. The piece is turned off the grid, so one sort line is only right at that corner: along its east and west sides the true line is southBoundary (west to east, metres). A row that carries its own SortY in the record overrides this (see the manifest)."
+  "note": "YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. The piece is square to the grid, so one sort line holds along its whole front. A row that carries its own SortY in the record overrides this (see the manifest)."
  },
  "anchors": {},
  "stations": [],
  "door": {
   "at": [
-   -2.002,
-   -1.43,
+   -1.1,
+   -2.2,
    0.02
   ],
-  "facing": "S of the wharf frame",
+  "facing": "S (the front the camera sees)",
   "px": [
-   30.936,
-   181.924
+   31.8,
+   183.762
   ]
  },
  "sign": {
-  "words": "SCALE",
-  "on": "its south face (the wharf frame’s), a painted board under two gooseneck lamps (one on the weigh shed)",
+  "words": "WEIGH SCALE",
+  "on": "its south front, the one the camera sees: a painted board, its letters one art pixel per pixel and no border, under gooseneck lamps that the game lights (light.lights)",
   "record": "the record’s Words stay empty: there is no Rice Point words table yet, so the words are painted into the picture"
  },
  "options": {},
  "light": {
   "emitters": [
-   "win",
-   "glow"
+   "win"
   ],
   "when": "dusk to dawn (the game’s lamp rule)",
   "lights": [
    {
     "at": [
-     -0.712,
-     -2.52,
-     3.173
+     0.3,
+     -2.56,
+     2.968
     ],
     "px": [
-     72.221,
-     127.046
+     76.6,
+     118.912
     ],
     "colour": "#ffd9a0",
     "intensity": 0.55,

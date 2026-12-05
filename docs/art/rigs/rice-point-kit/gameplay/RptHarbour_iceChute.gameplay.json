@@ -12,38 +12,37 @@
  "ids": [
   "prop.rpt_ice_chute"
  ],
- "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece itself stands square to the wharf frame, turned -27.9 degrees (clockwise) off the grid, so its show face looks 207.9 degrees (south-south-west)",
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece stands square to the grid: the camera sees its roof and its south front.",
  "sprite": {
   "file": "RptHarbour_iceChute.png",
-  "w": 160,
-  "h": 107,
+  "w": 219,
+  "h": 61,
   "pivotPx": [
-   7,
+   2,
    10
   ],
   "pivotUnity": [
-   0.04375,
-   0.906542
+   0.009132,
+   0.836066
   ],
   "ppu": 32,
   "dir": 4,
-  "turnDeg": -27.9,
+  "turnDeg": 0,
   "night": null
  },
  "sizeM": {
-  "alongWharf": 5.3,
-  "acrossWharf": 0.6,
-  "h": 2,
-  "note": "in the wharf frame, before the turn"
+  "e": 6.8,
+  "n": 0.6,
+  "h": 2
  },
  "bounds": {
   "e": [
-   -0.199,
-   4.766
+   -0.04,
+   6.75
   ],
   "n": [
-   -2.695,
-   0.328
+   -0.35,
+   0.35
   ],
   "z": [
    -1.85,
@@ -54,7 +53,7 @@
   0,
   0
  ],
- "footWharfFrame": null,
+ "footM": null,
  "layer": "overhead",
  "walk": "over",
  "mount": {
@@ -67,10 +66,10 @@
  },
  "colliders": [],
  "sort": {
-  "southEdgeM": -2.695,
-  "pivotYOffsetUnits": -1.732,
+  "southEdgeM": -0.35,
+  "pivotYOffsetUnits": -0.225,
   "southBoundary": [],
-  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost corner, as the Nine Mile Creek pieces. The piece is turned off the grid, so one sort line is only right at that corner: along its east and west sides the true line is southBoundary (west to east, metres). A mount sorts with its host, just in front of it."
+  "note": "YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. The piece is square to the grid, so one sort line holds along its whole front. A mount sorts with its host, just in front of it."
  },
  "anchors": {},
  "stations": [],

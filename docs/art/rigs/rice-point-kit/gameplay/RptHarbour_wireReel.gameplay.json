@@ -13,38 +13,37 @@
   "prop.rpt_wire_reel_1",
   "prop.rpt_wire_reel_2"
  ],
- "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece itself stands square to the wharf frame, turned -27.9 degrees (clockwise) off the grid, so its show face looks 207.9 degrees (south-south-west)",
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece stands square to the grid: the camera sees its roof and its south front.",
  "sprite": {
   "file": "RptHarbour_wireReel.png",
-  "w": 54,
-  "h": 61,
+  "w": 42,
+  "h": 52,
   "pivotPx": [
-   27,
-   44
+   21,
+   40
   ],
   "pivotUnity": [
    0.5,
-   0.278689
+   0.230769
   ],
   "ppu": 32,
   "dir": 4,
-  "turnDeg": -27.9,
+  "turnDeg": 0,
   "night": null
  },
  "sizeM": {
-  "alongWharf": 1.4,
-  "acrossWharf": 1.1,
-  "h": 1.4,
-  "note": "in the wharf frame, before the turn"
+  "e": 1.4,
+  "n": 1.1,
+  "h": 1.4
  },
  "bounds": {
   "e": [
-   -0.805,
-   0.805
+   -0.62,
+   0.62
   ],
   "n": [
-   -0.837,
-   0.837
+   -0.682,
+   0.682
   ],
   "z": [
    0,
@@ -55,7 +54,7 @@
   0,
   0
  ],
- "footWharfFrame": [
+ "footM": [
   -0.62,
   0.62,
   -0.55,
@@ -70,42 +69,38 @@
    "blocks": "walk",
    "pts": [
     [
-     -0.805,
-     -0.196
+     -0.62,
+     -0.55
     ],
     [
-     0.291,
-     -0.776
+     0.62,
+     -0.55
     ],
     [
-     0.805,
-     0.196
+     0.62,
+     0.55
     ],
     [
-     -0.291,
-     0.776
+     -0.62,
+     0.55
     ]
    ]
   }
  ],
  "sort": {
-  "southEdgeM": -0.776,
-  "pivotYOffsetUnits": -0.499,
+  "southEdgeM": -0.55,
+  "pivotYOffsetUnits": -0.354,
   "southBoundary": [
    [
-    -0.805,
-    -0.196
+    -0.62,
+    -0.55
    ],
    [
-    0.291,
-    -0.776
-   ],
-   [
-    0.805,
-    0.196
+    0.62,
+    -0.55
    ]
   ],
-  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost corner, as the Nine Mile Creek pieces. The piece is turned off the grid, so one sort line is only right at that corner: along its east and west sides the true line is southBoundary (west to east, metres). A row that carries its own SortY in the record overrides this (see the manifest)."
+  "note": "YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. The piece is square to the grid, so one sort line holds along its whole front. A row that carries its own SortY in the record overrides this (see the manifest)."
  },
  "anchors": {},
  "stations": [],

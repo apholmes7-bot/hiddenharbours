@@ -12,38 +12,37 @@
  "ids": [
   "structure.rpt_ice_house"
  ],
- "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece itself stands square to the wharf frame, turned -27.9 degrees (clockwise) off the grid, so its show face looks 207.9 degrees (south-south-west)",
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece stands square to the grid: the camera sees its roof and its south front.",
  "sprite": {
   "file": "RptHarbour_iceHouse.png",
-  "w": 330,
-  "h": 355,
+  "w": 246,
+  "h": 352,
   "pivotPx": [
-   165,
-   255
+   123,
+   264
   ],
   "pivotUnity": [
    0.5,
-   0.28169
+   0.25
   ],
   "ppu": 32,
   "dir": 4,
-  "turnDeg": -27.9,
+  "turnDeg": 0,
   "night": "RptHarbour_iceHouse_night.png"
  },
  "sizeM": {
-  "alongWharf": 7,
-  "acrossWharf": 7,
-  "h": 8.1,
-  "note": "in the wharf frame, before the turn"
+  "e": 7,
+  "n": 7,
+  "h": 8.1
  },
  "bounds": {
   "e": [
-   -5.136,
-   5.136
+   -3.8,
+   3.8
   ],
   "n": [
-   -5.136,
-   5.136
+   -4.25,
+   3.8
   ],
   "z": [
    0,
@@ -54,7 +53,7 @@
   0,
   0
  ],
- "footWharfFrame": [
+ "footM": [
   -3.5,
   3.5,
   -3.5,
@@ -69,112 +68,86 @@
    "blocks": "walk",
    "pts": [
     [
-     -4.731,
-     -1.455
+     -3.5,
+     -3.5
     ],
     [
-     1.455,
-     -4.731
+     3.5,
+     -3.5
     ],
     [
-     4.731,
-     1.455
+     3.5,
+     3.5
     ],
     [
-     -1.455,
-     4.731
+     -3.5,
+     3.5
     ]
    ]
   }
  ],
  "sort": {
-  "southEdgeM": -4.731,
-  "pivotYOffsetUnits": -3.041,
+  "southEdgeM": -3.5,
+  "pivotYOffsetUnits": -2.25,
   "southBoundary": [
    [
-    -4.731,
-    -1.455
+    -3.5,
+    -3.5
    ],
    [
-    1.455,
-    -4.731
-   ],
-   [
-    4.731,
-    1.455
+    3.5,
+    -3.5
    ]
   ],
-  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost corner, as the Nine Mile Creek pieces. The piece is turned off the grid, so one sort line is only right at that corner: along its east and west sides the true line is southBoundary (west to east, metres). A row that carries its own SortY in the record overrides this (see the manifest)."
+  "note": "YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. The piece is square to the grid, so one sort line holds along its whole front. A row that carries its own SortY in the record overrides this (see the manifest)."
  },
  "anchors": {
   "chute": {
    "at": [
-    3.093,
-    -1.638,
-    4.5
-   ],
-   "px": [
-    263.976,
-    178.382
-   ],
-   "wharfFrame": [
     3.5,
     0,
     4.5
+   ],
+   "px": [
+    235,
+    153.69
    ]
   }
  },
  "stations": [],
  "door": {
   "at": [
-   -2.875,
-   -2.438,
+   -1.4,
+   -3.5,
    0.05
   ],
-  "facing": "S of the wharf frame",
+  "facing": "S (the front the camera sees)",
   "px": [
-   73,
-   303.922
+   78.2,
+   334.767
   ]
  },
  "sign": {
   "words": "ICE",
-  "on": "its south face (the wharf frame’s), a painted board under two gooseneck lamps (one on the weigh shed)",
+  "on": "its south front, the one the camera sees: a painted board, its letters one art pixel per pixel and no border, under gooseneck lamps that the game lights (light.lights)",
   "record": "the record’s Words stay empty: there is no Rice Point words table yet, so the words are painted into the picture"
  },
  "options": {},
  "light": {
   "emitters": [
-   "win",
-   "glow"
+   "win"
   ],
   "when": "dusk to dawn (the game’s lamp rule)",
   "lights": [
    {
     "at": [
-     -3.777,
-     -2.436,
-     5.417
+     -1.6,
+     -3.92,
+     4.932
     ],
     "px": [
-     44.139,
-     172.321
-    ],
-    "colour": "#ffd9a0",
-    "intensity": 0.55,
-    "reachM": 2.6,
-    "when": "night",
-    "castsShadows": true
-   },
-   {
-    "at": [
-     -2.72,
-     -2.996,
-     5.417
-    ],
-    "px": [
-     77.969,
-     183.835
+     71.8,
+     223.742
     ],
     "colour": "#ffd9a0",
     "intensity": 0.55,

@@ -16,8 +16,8 @@ row(today.kit.recordReader.sha256Lf === H.sha(H.lf(path.join(H.RIGS, 'nmc-shore-
 
 // 2. rows: every RptHarbour row of every record is baked, and nothing else
 const mine = P.scenes.flatMap(s => s.rec.rows.filter(r => /^RptHarbour\b/.test(r.kit)).map(r => r.id)), baked = today.rows.map(r => r.id);
-row(mine.length === 15 && JSON.stringify(mine.slice().sort()) === JSON.stringify(baked.slice().sort()), 'rows', mine.length + ' RptHarbour rows: ' + today.rows.length + ' baked on ' + today.sprites.length + ' sprites; ' + today.notBakedHere.length + ' rows of the same scenes drawn elsewhere');
-row(P.scenes.flatMap(s => s.rec.rows).filter(r => /^RptHarbour\b/.test(r.kit)).every(r => r.options['rpt.group'] === 'A' && r.options['rpt.rotDeg'] === -27.9 && r.dir === 3), 'rows-frame', 'each is a group A row, turned -27.9 degrees with the wharf frame, its record facing 3 (south-west, the nearest of eight to its 207.9)');
+row(mine.length === 16 && JSON.stringify(mine.slice().sort()) === JSON.stringify(baked.slice().sort()), 'rows', mine.length + ' RptHarbour rows: ' + today.rows.length + ' baked on ' + today.sprites.length + ' sprites; ' + today.notBakedHere.length + ' rows of the same scenes drawn elsewhere');
+row(P.scenes.flatMap(s => s.rec.rows).filter(r => /^RptHarbour\b/.test(r.kit)).every(r => r.options['rpt.group'] === 'A' && r.options['rpt.rotDeg'] == null && r.dir === 4) && P.sprites.every(sp => sp.rot === 0), 'square', 'each is a group A row standing square to the grid, facing 4 (south, to the camera), with no turn');
 row(new Set(baked).size === baked.length && baked.every(id => /^(structure|shed|prop)\.rpt_[a-z0-9_]+$/.test(id)), 'ids', 'every row id is unique and type.snake_case');
 row(JSON.stringify(tsv('rows.tsv').map(r => r[0]).sort()) === JSON.stringify(baked.concat(today.notBakedHere.map(r => r.id)).sort()) && tsv('sprites.tsv').length === today.sprites.length, 'pin-tables', 'pins/rows.tsv and pins/sprites.tsv list the same rows and sprites as the manifest');
 row(P.scenes.every(s => !s.rec.placed) && P.scenes.every(s => !/PlacementIds:\s*\n\s+- /.test(fs.readFileSync(path.join(H.ROOT, s.file), 'utf8'))), 'unplaced', 'every Rice Point record is still Placed: 0, with no row placed');
@@ -25,17 +25,24 @@ row(P.scenes.every(s => /\n    Words: \[\]/.test(fs.readFileSync(path.join(H.ROO
 
 // 3. each picture: drawn again, byte for byte the committed PNG; its night overlay; its meta; its sidecar; the look rules
 const isKey = (p, i) => BK.OLD_KEYLINES.some(k => p[i] === k[0] && p[i + 1] === k[1] && p[i + 2] === k[2]);
-const lone = []; let same = 0, nightOk = 0, metaOk = 0, sideOk = 0, keyPx = 0, half = 0, checker = 0, warmMin = 9, flatMax = 0, lightsOk = 0; const fails = [];
+const lone = [], dots = [], unlit = []; let same = 0, nightOk = 0, metaOk = 0, sideOk = 0, keyPx = 0, half = 0, checker = 0, warmMin = 9, flatMax = 0, lightsOk = 0; const fails = [];
 for (const { sp, d, f } of done) { const file = path.join(ART, sp.name + '.png'), disk = fs.existsSync(file) ? fs.readFileSync(file) : null, fresh = H.png(f.w, f.h, f.day), pin = today.files[sp.name + '.png'];
   if (disk && fresh.equals(disk) && pin && pin.sha256 === H.sha(disk) && pin.w === f.w && pin.h === f.h) same++; else fails.push(sp.name + ': png');
   const img = disk ? H.unpng(disk) : { w: 0, h: 0, rgba: [] }, px = img.rgba;
   for (let i = 0; i < img.w * img.h; i++) { const a = px[i * 4 + 3]; if (a !== 0 && a !== 255) half++; if (a && isKey(px, i * 4)) keyPx++; }
-  // no dither: a dithered fill is a checkerboard of two tones, so its 3 x 3 checker patches come in touching runs. A lone patch is
-  // where two thin edges cross on the 28 degree turn (a sill end, a stepped eave); it is counted, not failed
+  // no dither: a dithered fill is a checkerboard of two tones, so its 3 x 3 checker patches come in touching runs; a lone patch is
+  // counted here and caught by no-dots below
   const at = (x, y) => (y * img.w + x) * 4, eq = (i, j) => px[i] === px[j] && px[i + 1] === px[j + 1] && px[i + 2] === px[j + 2] && px[i + 3] === px[j + 3], hits = new Set();
   for (let y = 1; y + 1 < img.h; y++) for (let x = 1; x + 1 < img.w; x++) { const c = at(x, y); if (!px[c + 3]) continue; const o = [at(x - 1, y), at(x + 1, y), at(x, y - 1), at(x, y + 1)], dg = [at(x - 1, y - 1), at(x + 1, y - 1), at(x - 1, y + 1), at(x + 1, y + 1)];
     if (!eq(o[0], c) && o.every(k => eq(k, o[0])) && dg.every(k => eq(k, c))) hits.add(y * img.w + x); }
   for (const i of hits) { if (hits.has(i + 1) || hits.has(i + img.w)) checker++; else lone.push(sp.name + ' ' + (i % img.w) + ',' + (i / img.w | 0)); }
+  // no dots (look rule 1): every patch of one colour, eight-connected, is at least the bake's MIN_SHAPE pixels, signs excepted
+  // (their letters are one art pixel per pixel); the night overlay too
+  const sign = new Set(); for (let i = 0; i < d.w * d.h; i++) if (/^sign\.(letter|board)$/.test(d.TAGS[d.tg[i]] || '')) { const x = i % d.w - (d.px - f.px), y = (i / d.w | 0) - (d.py - f.py); if (x >= 0 && y >= 0 && x < f.w && y < f.h) sign.add(y * f.w + x); }
+  for (const [nm, P2] of [['', px], [' night', f.night]]) { if (!P2) continue; const lab = new Int32Array(f.w * f.h).fill(-1), col = (i) => P2[i * 4] << 16 | P2[i * 4 + 1] << 8 | P2[i * 4 + 2];
+    for (let s0 = 0; s0 < f.w * f.h; s0++) { if (P2[s0 * 4 + 3] !== 255 || lab[s0] >= 0) continue; const part = [s0]; lab[s0] = s0;
+      for (let k = 0; k < part.length; k++) { const i = part[k], x = i % f.w, y = i / f.w | 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= f.w || Y >= f.h) continue; const j = Y * f.w + X; if (lab[j] < 0 && P2[j * 4 + 3] === 255 && col(j) === col(s0)) { lab[j] = s0; part.push(j); } } }
+      if (part.length < BK.MIN_SHAPE && !part.every(i => sign.has(i))) dots.push(sp.name + nm + ' ' + (s0 % f.w) + ',' + (s0 / f.w | 0) + ' (' + part.length + ' px)'); } }
   // flat stepped tones: a material shows its ramp steps, so a picture's colours stay few
   const cols = new Set(); for (let i = 0; i < img.w * img.h; i++) if (px[i * 4 + 3]) cols.add(px[i * 4] << 16 | px[i * 4 + 1] << 8 | px[i * 4 + 2]); flatMax = Math.max(flatMax, cols.size);
   // the night overlay: the same size, only lit pixels, and for each window two or three warm steps
@@ -45,6 +52,7 @@ for (const { sp, d, f } of done) { const file = path.join(ART, sp.name + '.png')
     if (only) nightOk++; else fails.push(sp.name + ': night');
     const byWin = new Map(); for (let i = 0; i < d.w * d.h; i++) { if (!d.lit[i]) continue; const em = d.EM[d.emAt[i]] || ''; if (!/^win:/.test(em)) continue; if (!byWin.has(em)) byWin.set(em, new Set()); byWin.get(em).add(d.night[i * 4] << 16 | d.night[i * 4 + 1] << 8 | d.night[i * 4 + 2]); }
     for (const s of byWin.values()) warmMin = Math.min(warmMin, s.size);
+    for (let i = 0; i < d.w * d.h; i++) if (d.lit[i] && !/^win:/.test(d.EM[d.emAt[i]] || '')) { unlit.push(sp.name); break; }
   } else if (hasN) fails.push(sp.name + ': a night file with nothing lit'); else nightOk++;
   // the meta: PPU 32, point filter, no compression, the pivot where the bake put it
   const meta = fs.existsSync(file + '.meta') ? fs.readFileSync(file + '.meta', 'utf8') : '', pv = /\n      pivot: \{x: ([\d.]+), y: ([\d.]+)\}/.exec(meta);
@@ -55,12 +63,14 @@ for (const { sp, d, f } of done) { const file = path.join(ART, sp.name + '.png')
   if (sc.light.lights.length === d.lamps.length && (!sc.sign || sc.light.lights.length >= 1)) lightsOk++; else fails.push(sp.name + ': lights'); }
 row(same === done.length, 'pngs', same + '/' + done.length + ' pictures drawn again are byte for byte the committed PNGs, and the manifest’s sha256');
 row(nightOk === done.length, 'night', 'every lit piece has a night overlay the same size as its day picture, only lit pixels, and nothing else has one');
+row(!unlit.length, 'night-glass', 'the night pictures carry window glass and nothing else: no lamp, sign or light pool' + (unlit.length ? ' (not so: ' + unlit.join(', ') + ')' : ''));
 row(warmMin >= 2 && warmMin <= 3, 'warm-steps', 'every lit window shows ' + warmMin + ' or more warm steps (two or three, never one pale block)');
 row(metaOk === done.length, 'metas', 'every sprite imports at 32 PPU, point filter, no compression, with the bake’s rect and pivot');
 row(sideOk === done.length, 'sidecars', 'every sidecar is what the bake writes, pinned in the manifest, its colliders closed');
 row(lightsOk === done.length, 'lights', 'every sidecar lists its model’s lamps; every building with words has a lamp over them');
 row(keyPx === 0, 'no-keyline', keyPx + ' pixels in a retired outline colour');
 row(half === 0, 'hard-alpha', half + ' half-transparent pixels (every pixel is drawn or empty)');
+row(!dots.length, 'no-dots', dots.length + ' patches of one colour under ' + BK.MIN_SHAPE + ' pixels, day or night, outside the signs (look rule 1: no dots, texture in flat shapes)' + (dots.length ? ' (' + dots.slice(0, 12).join('; ') + (dots.length > 12 ? '; ...' : '') + ')' : ''));
 row(checker === 0, 'no-dither', checker + ' touching checkerboard patches (a dithered fill); ' + lone.length + ' lone crossing' + (lone.length === 1 ? '' : 's') + (lone.length ? ' (' + lone.join('; ') + ')' : ''));
 row(flatMax <= 160, 'flat-tones', 'at most ' + flatMax + ' colours in one picture (flat ramp steps under one light, no gradients)');
 const ppu = done.every(q => q.sp.dir === 4) && today.bake.ppu === 32 && today.bake.outline === false;

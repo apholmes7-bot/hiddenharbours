@@ -6,6 +6,7 @@ prop.rpt_bollard_face_4	keyscene.rpt_wharf	RptHarbour_bollard
 prop.rpt_bollard_face_5	keyscene.rpt_wharf	RptHarbour_bollard
 prop.rpt_bollard_end_1	keyscene.rpt_wharf	RptHarbour_bollard
 prop.rpt_bollard_end_2	keyscene.rpt_wharf	RptHarbour_bollard
+prop.rpt_head_derrick	keyscene.rpt_wharf	RptHarbour_derrick
 shed.rpt_head_shed	keyscene.rpt_wharf	RptHarbour_gearStore
 structure.rpt_ice_house	keyscene.rpt_wharf	RptHarbour_iceHouse
 prop.rpt_ice_chute	keyscene.rpt_wharf	RptHarbour_iceChute
@@ -23,7 +24,6 @@ ladder.rpt_inner	keyscene.rpt_wharf	-
 prop.rpt_wharf_lamp_1	keyscene.rpt_wharf	-
 prop.rpt_wharf_lamp_2	keyscene.rpt_wharf	-
 prop.rpt_wharf_lamp_3	keyscene.rpt_wharf	-
-prop.rpt_head_derrick	keyscene.rpt_wharf	-
 prop.rpt_head_totes_1	keyscene.rpt_wharf	-
 prop.rpt_head_totes_2	keyscene.rpt_wharf	-
 prop.rpt_head_totes_3	keyscene.rpt_wharf	-

@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: keyscene.rpt_wharf
   DisplayName: the trawler wharf
   RegionId: region.rice_point
-  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 26976 bytes, sha256 befb72c0f6b4c50e58176ef9fa8210b1972d8c4ff3b77a9997f95c10e7378a64, scene keyscene.rpt_wharf
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 26724 bytes, sha256 f876d0e1ea66b69079167ad16bd553a52084d3cda88d149f154982f90eacf6cc, scene keyscene.rpt_wharf
   Placed: 0
   Pieces:
   - Id: crib.rpt_head
@@ -103,7 +103,7 @@ MonoBehaviour:
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 3
+    Dir: 4
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -114,8 +114,6 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
-    - Key: rpt.rotDeg
-      Value: -27.9
     - Key: rpt.uv
       Value: '[31.6,-22]'
     - Key: rpt.sizeM
@@ -139,7 +137,7 @@ MonoBehaviour:
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 3
+    Dir: 4
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -150,8 +148,6 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
-    - Key: rpt.rotDeg
-      Value: -27.9
     - Key: rpt.uv
       Value: '[31.6,-14]'
     - Key: rpt.sizeM
@@ -173,7 +169,7 @@ MonoBehaviour:
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 3
+    Dir: 4
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -184,8 +180,6 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
-    - Key: rpt.rotDeg
-      Value: -27.9
     - Key: rpt.uv
       Value: '[31.6,-6]'
     - Key: rpt.sizeM
@@ -207,7 +201,7 @@ MonoBehaviour:
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 3
+    Dir: 4
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -218,8 +212,6 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
-    - Key: rpt.rotDeg
-      Value: -27.9
     - Key: rpt.uv
       Value: '[31.6,2]'
     - Key: rpt.sizeM
@@ -241,7 +233,7 @@ MonoBehaviour:
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 3
+    Dir: 4
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -252,8 +244,6 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
-    - Key: rpt.rotDeg
-      Value: -27.9
     - Key: rpt.uv
       Value: '[31.6,10]'
     - Key: rpt.sizeM
@@ -275,7 +265,7 @@ MonoBehaviour:
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 3
+    Dir: 4
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -286,8 +276,6 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
-    - Key: rpt.rotDeg
-      Value: -27.9
     - Key: rpt.uv
       Value: '[24,-25.6]'
     - Key: rpt.sizeM
@@ -311,7 +299,7 @@ MonoBehaviour:
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 3
+    Dir: 4
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -322,8 +310,6 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
-    - Key: rpt.rotDeg
-      Value: -27.9
     - Key: rpt.uv
       Value: '[30,-25.6]'
     - Key: rpt.sizeM
@@ -567,17 +553,17 @@ MonoBehaviour:
   - Id: prop.rpt_head_derrick
     Kind: setPiece
     Owner: 
-    Kit: nmcSetPieces
-    Piece: wharfCrane
+    Kit: RptHarbour (rice-point-kit/rptHarbour.js)
+    Piece: derrick
     State: 
-    At: {x: -59.538, y: -113.307}
+    At: {x: -62.85, y: -117.211}
     Z: 3.4
     StandsOn: deck
     MountHost: 
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 5
+    Dir: 4
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -589,13 +575,13 @@ MonoBehaviour:
     Words: []
     Options:
     - Key: rpt.uv
-      Value: '[30.6,-13]'
+      Value: '[29.5,-18]'
+    - Key: rpt.sizeM
+      Value: '[9.75,3.45,7.2]'
     - Key: rpt.note
-      Value: lifts the catch out of the hold at the face
-    - Key: rpt.reference
-      Value: 'the NMC wharf crane (nmc-set-pieces-kit); its jib swings over the berth'
+      Value: 'a 1970s steel stiff-leg derrick in red oxide: its boom rises east over the berth and lifts the catch out of the hold at the face'
     - Key: rpt.group
-      Value: ref
+      Value: A
     - Key: rpt.groundZ
       Value: 3.4
   - Id: shed.rpt_head_shed
@@ -604,14 +590,14 @@ MonoBehaviour:
     Kit: RptHarbour (rice-point-kit/rptHarbour.js)
     Piece: gearStore
     State: 
-    At: {x: -53.544, y: -92.153}
+    At: {x: -53.895, y: -92.816}
     Z: 3.4
     StandsOn: deck
     MountHost: 
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 3
+    Dir: 4
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -622,10 +608,8 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
-    - Key: rpt.rotDeg
-      Value: -27.9
     - Key: rpt.uv
-      Value: '[26,8.5]'
+      Value: '[26,7.75]'
     - Key: rpt.sizeM
       Value: '[6,5,4.6]'
     - Key: rpt.note
@@ -647,7 +631,7 @@ MonoBehaviour:
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 3
+    Dir: 4
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -658,8 +642,6 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
-    - Key: rpt.rotDeg
-      Value: -27.9
     - Key: rpt.uv
       Value: '[25.5,-6.5]'
     - Key: rpt.sizeM
@@ -676,14 +658,14 @@ MonoBehaviour:
     Kit: RptHarbour (rice-point-kit/rptHarbour.js)
     Piece: iceChute
     State: 
-    At: {x: -57.911, y: -106.814}
+    At: {x: -57.504, y: -105.177}
     Z: 7.9
     StandsOn: mount
     MountHost: structure.rpt_ice_house
     MountAnchor: chute
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 3
+    Dir: 4
     HasSortY: 0
     SortY: 0
     Layer: 
@@ -694,14 +676,12 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
-    - Key: rpt.rotDeg
-      Value: -27.9
     - Key: rpt.uv
-      Value: '[29,-6.5]'
+      Value: '[28.594,-4.863]'
     - Key: rpt.sizeM
-      Value: '[5.3,0.6,2]'
+      Value: '[6.8,0.6,2]'
     - Key: rpt.note
-      Value: 'a hinged steel chute from the ice house''s face wall, 4.5 m over the deck, out over the hold of a boat at the face'
+      Value: 'a hinged steel chute from the ice house''s east wall, 4.5 m over the deck, reaching 6.5 m out over the hold of a boat at the face (its place is the ice house''s chute anchor)'
     - Key: rpt.group
       Value: A
     - Key: rpt.groundZ

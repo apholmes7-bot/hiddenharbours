@@ -1,0 +1,181 @@
+{
+ "schema": "hidden-harbours/rpt-piece@1",
+ "generatedBy": "rice-point-kit/bake.cjs, RptHarbour 1.0 (Rice Point group A, 12-04)",
+ "key": "RptHarbour_derrick",
+ "piece": "derrick",
+ "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+ "name": "The derrick (1970s, stiff-leg)",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.rpt_wharf"
+ ],
+ "ids": [
+  "prop.rpt_head_derrick"
+ ],
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece stands square to the grid: the camera sees its roof and its south front.",
+ "sprite": {
+  "file": "RptHarbour_derrick.png",
+  "w": 314,
+  "h": 191,
+  "pivotPx": [
+   100,
+   183
+  ],
+  "pivotUnity": [
+   0.318471,
+   0.041885
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "turnDeg": 0,
+  "night": null
+ },
+ "sizeM": {
+  "e": 9.75,
+  "n": 3.45,
+  "h": 7.2
+ },
+ "bounds": {
+  "e": [
+   -3.078,
+   6.654
+  ],
+  "n": [
+   -0.35,
+   3.078
+  ],
+  "z": [
+   0,
+   7.2
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footM": [
+  -0.35,
+  0.35,
+  -0.35,
+  0.35
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "deck",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -0.35,
+     -0.35
+    ],
+    [
+     0.35,
+     -0.35
+    ],
+    [
+     0.35,
+     0.35
+    ],
+    [
+     -0.35,
+     0.35
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -0.427,
+     0.073
+    ],
+    [
+     -3.257,
+     2.903
+    ],
+    [
+     -2.903,
+     3.257
+    ],
+    [
+     -0.073,
+     0.427
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     0.073,
+     0.427
+    ],
+    [
+     2.903,
+     3.257
+    ],
+    [
+     3.257,
+     2.903
+    ],
+    [
+     0.427,
+     0.073
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -0.6,
+     1.1
+    ],
+    [
+     0.6,
+     1.1
+    ],
+    [
+     0.6,
+     1.9
+    ],
+    [
+     -0.6,
+     1.9
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -0.35,
+  "pivotYOffsetUnits": -0.225,
+  "southBoundary": [
+   [
+    -0.35,
+    -0.35
+   ],
+   [
+    0.35,
+    -0.35
+   ]
+  ],
+  "note": "YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. The piece is square to the grid, so one sort line holds along its whole front. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "anchors": {},
+ "stations": [],
+ "door": null,
+ "sign": null,
+ "options": {},
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "residence": null
+}

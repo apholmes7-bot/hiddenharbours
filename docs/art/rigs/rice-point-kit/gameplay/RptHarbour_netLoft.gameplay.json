@@ -12,38 +12,37 @@
  "ids": [
   "structure.rpt_net_loft"
  ],
- "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece itself stands square to the wharf frame, turned -27.9 degrees (clockwise) off the grid, so its show face looks 207.9 degrees (south-south-west)",
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece stands square to the grid: the camera sees its roof and its south front.",
  "sprite": {
   "file": "RptHarbour_netLoft.png",
-  "w": 464,
-  "h": 513,
+  "w": 278,
+  "h": 508,
   "pivotPx": [
-   232,
-   344
+   139,
+   361
   ],
   "pivotUnity": [
    0.5,
-   0.329435
+   0.28937
   ],
   "ppu": 32,
   "dir": 4,
-  "turnDeg": -27.9,
+  "turnDeg": 0,
   "night": "RptHarbour_netLoft_night.png"
  },
  "sizeM": {
-  "alongWharf": 8,
-  "acrossWharf": 14,
-  "h": 8.5,
-  "note": "in the wharf frame, before the turn"
+  "e": 8,
+  "n": 14,
+  "h": 8.5
  },
  "bounds": {
   "e": [
-   -7.216,
-   7.216
+   -4.3,
+   4.3
   ],
   "n": [
-   -8.464,
-   8.464
+   -8.1,
+   7.3
   ],
   "z": [
    0,
@@ -54,7 +53,7 @@
   0,
   0
  ],
- "footWharfFrame": [
+ "footM": [
   -4,
   4,
   -7,
@@ -69,79 +68,74 @@
    "blocks": "walk",
    "pts": [
     [
-     -6.811,
-     -4.315
+     -4,
+     -7
     ],
     [
-     0.26,
-     -8.058
+     4,
+     -7
     ],
     [
-     6.811,
-     4.315
+     4,
+     7
     ],
     [
-     -0.26,
-     8.058
+     -4,
+     7
     ]
    ]
   }
  ],
  "sort": {
-  "southEdgeM": -8.058,
-  "pivotYOffsetUnits": -5.18,
+  "southEdgeM": -7,
+  "pivotYOffsetUnits": -4.5,
   "southBoundary": [
    [
-    -6.811,
-    -4.315
+    -4,
+    -7
    ],
    [
-    0.26,
-    -8.058
-   ],
-   [
-    6.811,
-    4.315
+    4,
+    -7
    ]
   ],
-  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost corner, as the Nine Mile Creek pieces. The piece is turned off the grid, so one sort line is only right at that corner: along its east and west sides the true line is southBoundary (west to east, metres). A row that carries its own SortY in the record overrides this (see the manifest)."
+  "note": "YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. The piece is square to the grid, so one sort line holds along its whole front. A row that carries its own SortY in the record overrides this (see the manifest)."
  },
  "anchors": {},
  "stations": [],
  "door": {
   "at": [
-   -3.276,
-   -6.186,
+   0,
+   -7,
    0.25
   ],
-  "facing": "S of the wharf frame",
+  "facing": "S (the front the camera sees)",
   "px": [
-   127.168,
-   465.113
+   139,
+   498.856
   ]
  },
  "sign": {
   "words": "NET LOFT",
-  "on": "its south face (the wharf frame’s), a painted board under two gooseneck lamps (one on the weigh shed)",
+  "on": "its south front, the one the camera sees: a painted board, its letters one art pixel per pixel and no border, under gooseneck lamps that the game lights (light.lights)",
   "record": "the record’s Words stay empty: there is no Rice Point words table yet, so the words are painted into the picture"
  },
  "options": {},
  "light": {
   "emitters": [
-   "win",
-   "glow"
+   "win"
   ],
   "when": "dusk to dawn (the game’s lamp rule)",
   "lights": [
    {
     "at": [
-     -4.48,
-     -6.024,
-     4.097
+     -0.649,
+     -7.42,
+     3.868
     ],
     "px": [
-     88.651,
-     367.475
+     118.222,
+     418.816
     ],
     "colour": "#ffd9a0",
     "intensity": 0.55,
@@ -151,13 +145,13 @@
    },
    {
     "at": [
-     -2.464,
-     -7.091,
-     4.097
+     0.649,
+     -7.42,
+     3.868
     ],
     "px": [
-     153.138,
-     389.423
+     159.778,
+     418.816
     ],
     "colour": "#ffd9a0",
     "intensity": 0.55,
