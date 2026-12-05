@@ -5,8 +5,12 @@ geometry in plan metres (e east, n north, z up) and rendered through the shared 
 three-quarter view. Node 18+, built-ins only. (The Falls' water frames this kit once drew are not needed now: the Falls stay
 still pools.)
 
+**The vehicles are reference only.** They are not game sprites: no sprite, meta, `SetPieceDef` row or identity fixture under
+`Assets/`. The bake writes their pictures to `reference/vehicles/` and their numbers to `vehicles.data.json`, for whoever
+builds the game's vehicles. The boats and the bluff are game pieces, as before.
+
 ```
-node docs/art/rigs/nmc-street-and-shore-pieces-kit/bake.cjs                     # writes every sprite, meta, row and manifest
+node docs/art/rigs/nmc-street-and-shore-pieces-kit/bake.cjs                     # every sprite, meta, row, manifest, vehicle picture and the vehicle data
 node docs/art/rigs/nmc-street-and-shore-pieces-kit/checks/check-kit.cjs         # re-bakes in memory and checks the look rules
 node docs/art/rigs/nmc-street-and-shore-pieces-kit/review/contact-sheet.cjs     # review/contact-sheet.png
 ```
@@ -19,7 +23,9 @@ exists keeps its GUID).
 | File | What it is |
 |------|------------|
 | `parts.js` | The ramps every piece uses (all named `ss...`, added to `NmcStores.RAMP` at run time) and the builders the stores kit lacks: a lying cylinder, a waterline clip, a ragged rock slab |
-| `vehicles.js` | Five vehicle bodies, each in any paint (`o.paint`): kinds `ssPickupCrew`, `ssPickupWork`, `ssVan`, `ssSedan`, `ssCrossover` |
+| `vehicles.js` | Five vehicle bodies, each in any paint (`o.paint`): kinds `ssPickupCrew`, `ssPickupWork`, `ssVan`, `ssSedan`, `ssCrossover`; each body's sizes, wheels, style and era |
+| `vehicles.data.json` | Written by the bake: one entry per vehicle body (sizes, wheelbase, wheel, style, era, both paints in hex, the pictures, a parked spot) |
+| `reference/vehicles/*.png` | Written by the bake: the 40 vehicle pictures (five bodies, two paints, four facings); LFS, no metas |
 | `boats.js` | One open-boat hull builder from an offsets table; kinds `ssBuffDory`, `ssPunt`, `ssAluSkiff`, `ssWorkSkiff`; `o.state` `moored` or `hauled` |
 | `bluff.js` | The bluff's red sandstone as fractured columns and blocks: `ssBluffRock` (`o.k` A to E) and `ssBluffStairFace` |
 | `bake.cjs` | The bake |
@@ -27,8 +33,9 @@ exists keeps its GUID).
 | `lib/look.cjs` | The look pass: mode filter, narrow pieces and minor tones flattened, blob and lone-pixel removal, checker and stepped-band removal inside one face; then no one-pixel line or speck anywhere |
 | `lib/meta.cjs` | The Unity metas (sprite, folder, text, asset) |
 | `checks/check-kit.cjs` | The checks (below) |
+| `checks/boats-and-bluff.pin.json` | sha256 of every boat and bluff file as they were before the vehicles moved, so the checks hold them unchanged |
 | `review/contact-sheet.cjs` | The contact sheet |
-| `sources.json` | sha256 of every script, of the four delivered files as loaded, and of every sprite's pixels and bytes |
+| `sources.json` | sha256 of every script, of the four delivered files as loaded, and of every picture's pixels and bytes |
 
 The four delivered files (`nmc-set-pieces-kit/lib/weatherSky.js`, `nmc-set-pieces-kit/lib/coastalPass.js`,
 `nmc-set-pieces-kit/nmcSetPieces.js`, `plaza-stores/nmcStores.js`) are loaded as they are and never edited.
@@ -36,7 +43,7 @@ The four delivered files (`nmc-set-pieces-kit/lib/weatherSky.js`, `nmc-set-piece
 ## Facings
 
 A facing is the compass point the nose, bow or show face points to. The kit's rig dir turns counterclockwise from north
-(0 N, 2 W, 4 S, 6 E); SetPieceDef's frame is clockwise, frame = (8 - rigDir) % 8.
+(0 N, 2 W, 4 S, 6 E); SetPieceDef's frame (boats and bluff) is clockwise, frame = (8 - rigDir) % 8.
 
 | Facing | Rig dir | SetPieceDef frame | The camera sees |
 |--------|---------|-------------------|-----------------|
@@ -52,27 +59,39 @@ Vehicles and boats come in all four facings. The bluff pieces face south only (t
 Size in metres (w across, l or d front to back, h high). Sprite size in pixels and the pivot (the foot point) in pixels from
 the picture's top left. Every sprite is 32 px to the metre, pivot in its meta (alignment 9).
 
-### Vehicles: parked, doors shut, no driver, no lamp lit
+### Vehicles: reference only (parked, doors shut, no driver, no lamp lit)
 
-Foot point: the ground under the middle of the body (the plan centre of the four tyres, z 0). Windows dark by tone (no lit
-pane, so no `_glow` picture). Folder `Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Vehicles/`, files
-`<name>_<n|e|s|w>.png`.
+Pictures in `docs/art/rigs/nmc-street-and-shore-pieces-kit/reference/vehicles/`, files `<name>_<n|e|s|w>.png`, pivot (the
+ground under the middle of the body, the plan centre of the four tyres) in pixels from the picture's top left. Windows dark by
+tone (no lit pane, so no `_glow` picture). Every number below is in `vehicles.data.json`, which the bake writes from the numbers
+`vehicles.js` draws with. Metres; height is overall (the rack or rails included), the roof given where it differs. Paint hex is
+the fourth of the ramp's six steps (dark to light), the colour the model is painted; the data has all six, and the pictures carry
+the light pass on top (a sunlit roof reads about two steps lighter). The era says what each drawing reads as: the game's period
+is not ruled.
 
-| Id | Size (m) | Sprites (facing w x h @ pivot) |
-|----|----------|--------------------------------|
-| `prop.nmc_parked_pickup_crew_red` | w 2.0, l 5.3, h 1.90 | N 70x122 @35,78; E 168x84 @84,64; S 70x125 @35,81; W 168x84 @84,64 |
-| `prop.nmc_parked_pickup_crew_silver` | w 2.0, l 5.3, h 1.90 | as above |
-| `prop.nmc_parked_pickup_work_white` | w 2.0, l 5.3, h 1.94 (rack) | N 70x122 @35,78; E 168x88 @84,68; S 70x125 @35,81; W 168x88 @84,68 |
-| `prop.nmc_parked_pickup_work_green` | w 2.0, l 5.3, h 1.94 | as above |
-| `prop.nmc_parked_van_white` | w 2.0, l 5.2, h 2.20 | N 70x121 @35,77; E 166x94 @83,74; S 70x151 @35,107; W 166x94 @83,74 |
-| `prop.nmc_parked_van_blue` | w 2.0, l 5.2, h 2.20 | as above |
-| `prop.nmc_parked_sedan_tan` | w 1.8, l 4.6, h 1.44 | N 64x109 @32,67; E 148x68 @74,50; S 64x112 @32,70; W 148x68 @74,50 |
-| `prop.nmc_parked_sedan_teal` | w 1.8, l 4.6, h 1.44 | as above |
-| `prop.nmc_parked_crossover_copper` | w 1.84, l 4.6, h 1.70 (rails) | N 66x108 @33,69; E 148x74 @74,56; S 66x119 @33,80; W 148x74 @74,56 |
-| `prop.nmc_parked_crossover_silver` | w 1.84, l 4.6, h 1.70 | as above |
+| Body | Length | Width | Height | Wheelbase | Wheel dia. | Style | Era (reads as) | Paints (body hex) | Parked spot (scene, row, x, y, z, facing) |
+|------|-------:|------:|-------:|----------:|-----------:|-------|----------------|-------------------|--------------------|
+| crew pickup | 5.30 | 2.00 | 1.90 | 3.46 | 0.78 | full-size pickup, crew cab (four doors), short box | late 1990s to 2000s: square cab, flat hood, chrome bumpers | red `#8b3230`, silver `#939a9e`; trim `#969b9e`, glass `#41535b` | north creek, `vehicle.nmc_waterfront_7_truck`, (2.8, 207.1) z 5.27, facing S |
+| work pickup | 5.30 | 2.00 | 1.94 (roof 1.88) | 3.40 | 0.78 | full-size pickup, regular cab (two doors), long box, headache rack, cross toolbox | late 1990s to 2000s: square cab, flat hood, chrome bumpers | white `#c1c6c4`, green `#33573f`; trim `#969b9e`, glass `#41535b` | south shore, `vehicle.nmc_south_shore_6_truck`, (-289, -100.3) z 6, facing S |
+| cargo van | 5.20 | 2.00 | 2.20 | 3.30 | 0.74 | full-size cargo van, high roof, glass only in the front doors and the rear doors | 2010s: short sloped hood, tall square box | white `#c1c6c4`, blue `#38638b`; trim `#43494e`, glass `#41535b` | main street, `vehicle.nmc_bakery_van`, (-195.6, 256.95) z 6, facing S |
+| sedan | 4.60 | 1.80 | 1.44 | 2.82 | 0.64 | mid-size four door sedan, three-box | 2000s: raked windscreen, short deck, body-colour roof | tan `#9e8c6d`, teal `#3b6f70`; trim `#43494e`, glass `#41535b` | main street, `vehicle.nmc_lot_car_s0`, (-266.62, 259.25) z 6, facing S |
+| crossover | 4.60 | 1.84 | 1.70 (roof 1.64) | 2.74 | 0.72 | compact five door crossover, roof rails | 2010s: short hood, tall glasshouse, roof rails | copper `#8d4f2e`, silver `#939a9e`; trim `#43494e`, glass `#41535b` | main street, `vehicle.nmc_lot_car_s3`, (-258.37, 259.25) z 6, facing S |
 
-The two pickups: a crew cab with a short box, and a regular cab with a long box, a ladder rack and a toolbox. The van is a cargo
-van; the two cars are a four door sedan and a five door crossover.
+| Pictures | Facing w x h @ pivot (px) |
+|----------|---------------------------|
+| `nmc_parked_pickup_crew_{red,silver}_<facing>.png` | N 70x122 @35,78; E 168x84 @84,64; S 70x125 @35,81; W 168x84 @84,64 |
+| `nmc_parked_pickup_work_{white,green}_<facing>.png` | N 70x122 @35,78; E 168x88 @84,68; S 70x125 @35,81; W 168x88 @84,68 |
+| `nmc_parked_van_{white,blue}_<facing>.png` | N 70x121 @35,77; E 166x94 @83,74; S 70x151 @35,107; W 166x94 @83,74 |
+| `nmc_parked_sedan_{tan,teal}_<facing>.png` | N 64x109 @32,67; E 148x68 @74,50; S 64x112 @32,70; W 148x68 @74,50 |
+| `nmc_parked_crossover_{copper,silver}_<facing>.png` | N 66x108 @33,69; E 148x74 @74,56; S 66x119 @33,80; W 148x74 @74,56 |
+
+Each parked spot is the key scene row on main that already parks this kind of vehicle there (another kit's vehicle stands in it
+today: `VehicleIso`, `VanIso` or the main street kit's `msCar`); the open scene drafts leave these rows as they are. At is ground
+metres (x east, y north), z metres above datum, facing the row's `Dir` (all five face S, the kit's dir 4). The checks read each
+row back from its key scene, so a spot that moves there fails them until the data follows.
+
+The two pickups: a crew cab with a short box, and a regular cab with a long box, a headache rack and a cross toolbox. The van is
+a cargo van; the two cars are a four door sedan and a five door crossover.
 
 Every facing shows the roof and the near side or end, as the 40 degree camera sees it. In the side facings (E, W) the body comes
 down over the wheels: the wheel arch is shallower than the tyre (its crown at 1.3 tyre radii), so each tyre shows only its lower
@@ -138,16 +157,17 @@ the deck's south edge (n -1), and the foot is 3.75 m down and 5.88 m south of th
 
 ## Data rows
 
-One `SetPieceDef` per piece (24 rows) in `Assets/_Project/Data/SetPieces/SetPiece_<name>.asset`, each with its identity fixture
-in `Assets/Tests/EditMode/Fixtures/DefIdentityAdditions/<guid>.json`. The rows are metadata only (the Phase A pattern of the H7
-rows): `Frames: []` and `CellSize {0, 0}`, because a SetPieceDef's frames are its eight clockwise facings from the set piece
-builder, and these pieces have four facings (vehicles, boats) or one (the bluff). Each row's
+One `SetPieceDef` per boat and bluff piece (14 rows) in `Assets/_Project/Data/SetPieces/SetPiece_<name>.asset`, each with its
+identity fixture in `Assets/Tests/EditMode/Fixtures/DefIdentityAdditions/<guid>.json`. The vehicles have none (reference only).
+The rows are metadata only (the Phase A pattern of the H7 rows): `Frames: []` and `CellSize {0, 0}`, because a SetPieceDef's
+frames are its eight clockwise facings from the set piece builder, and these pieces have four facings (boats) or one (the
+bluff). Each row's
 `GameplayJson` carries the piece's manifest entry: size, foot point, footprint, sort point, anchors, lights (none) and every
 sprite with its facing, rig dir, SetPieceDef frame, size and pivot.
 
-The gameplay manifest for every piece is `.../StreetAndShore/StreetAndShore.bake.json`: footprints are plan metres
-`[e0, e1, n0, n1]` with the piece facing south (turn them with the facing); the sort point is the foot point for vehicles,
-boats and rocks, and the foot of the flight for the stair face.
+The gameplay manifest for the boats and the bluff is `.../StreetAndShore/StreetAndShore.bake.json`: footprints are plan metres
+`[e0, e1, n0, n1]` with the piece facing south (turn them with the facing); the sort point is the foot point for boats and
+rocks, and the foot of the flight for the stair face.
 
 ## What already existed (not redrawn)
 
@@ -168,7 +188,7 @@ occlusion coarser than a pixel, so every picture takes `lib/look.cjs`: inside ea
 rail, a tailgate's top) in one tone, minor tones merged (vehicles and boats: a tone under 40% of a piece of a face, the soft
 occlusion along a body's foot), blobs, lone pixels, checkers and stepped bands; then no one-pixel line or speck anywhere (a pixel
 of a one-pixel line takes a neighbour's colour across it). It never invents a tone. `checks/check-kit.cjs` checks, on what the
-bake wrote:
+bake wrote (the pixel and noise rules on the vehicle pictures too):
 
 1. the re-bake gives every committed file byte for byte;
 2. every sprite meta is one sprite, whole-picture rect, PPU 32, point filter, no compression, no mips, pivot at the foot; every
@@ -177,14 +197,20 @@ bake wrote:
    than the pixel inside them);
 4. no lone pixel, no 2 x 2 checker, no one-pixel stepped band inside a face; no one-pixel line or speck anywhere, inside the
    silhouette or along it, and no one-pixel limb;
-5. each sprite's width is its footprint at that facing times 32 (-6 / +20 px for mirrors, oars, motors, turf);
+5. each picture's width is its footprint at that facing times 32 (-6 / +20 px for mirrors, oars, motors, turf);
 6. in every side facing the body hides the top of each wheel (a tyre shows at most 80% of its height);
 7. one row per piece, id shape and prefix, unique, identity fixture on the row's GUID;
-8. "bucket", never "pail"; PNGs are LFS-tracked.
+8. "bucket", never "pail"; PNGs are LFS-tracked, and `git check-attr filter` gives `lfs` for every vehicle picture;
+9. no vehicle picture, meta, row or fixture anywhere under `Assets/`; every vehicle body has a full entry in
+   `vehicles.data.json` (sizes, wheelbase, wheel, style, era, two paints in hex, four pictures each, a parked spot), its numbers
+   `vehicles.js`'s, each parked spot's row read back from its key scene with the same At, Z and Dir (or marked proposed);
+10. the boats and the bluff unchanged: every boat and bluff sprite, meta, row and fixture, and their entries in the manifest, match
+   `checks/boats-and-bluff.pin.json`.
 
 ## Editor steps still owed
 
 - Wire the rows' frames: these rows carry no `Frames` (see above); a builder that reads `StreetAndShore.bake.json` (four facings
   or one facing) is editor work.
-- Place the pieces in the scenes (scene placement is not part of this kit).
+- Place the boats and the bluff in the scenes (scene placement is not part of this kit). The vehicles are not placed from here:
+  they are a reference for the game's own vehicles.
 - Look at the sprites in the editor once: import settings are in the metas, but no Unity run was made here.
