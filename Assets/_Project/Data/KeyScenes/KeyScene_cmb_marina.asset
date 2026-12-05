@@ -1493,7 +1493,7 @@ MonoBehaviour:
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 0
+    Dir: 4
     HasSortY: 0
     SortY: 0
     Layer: raised
@@ -1522,14 +1522,14 @@ MonoBehaviour:
     Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
     Piece: signBoard
     State: 
-    At: {x: 241, y: -157.3}
-    Z: 1.6
+    At: {x: 241, y: -158.55}
+    Z: 2.4
     StandsOn: mount
     MountHost: structure.cmb_fuel_locker
-    MountAnchor: its north face
+    MountAnchor: its south face
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 0
+    Dir: 4
     HasSortY: 0
     SortY: 0
     Layer: raised
@@ -3899,7 +3899,7 @@ MonoBehaviour:
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 3
+    Dir: 4
     HasSortY: 0
     SortY: 0
     Layer: raised
@@ -3911,7 +3911,7 @@ MonoBehaviour:
     Words: []
     Options:
     - Key: cmb.name
-      Value: '"a sign on two posts at the jetty’s head, facing the mouth"'
+      Value: '"a sign on two posts at the jetty’s head, facing south over the mouth"'
     - Key: cmb.artGroup
       Value: '"A"'
     - Key: cmb.status

@@ -21,7 +21,8 @@ MonoBehaviour:
   FeeRecoveryUsedFlag: 
   FeeRecoverySellerId: 
   FeeRecoveryNote: 
-  PermittedSpeciesIds: []
+  PermittedSpeciesIds:
+  - fish.rock_crab
   Catalog:
     Listed: 0
     Section: 0

@@ -683,7 +683,37 @@
       glass:{ramp: night?GLASSN:GLASSD}, fire:{ramp:FIRE}, trim:{ramp:t(TRIM)} }; }
 
   // ---- rasteriser (identical recipe; single object → always keyline) ----
-  function paint(faces, B, MATS){ const N=W*H;
+  // FLAT STEPPED TONES (owner ruling 2026-12-05: no dots of any kind, no dark outlines on interiors
+  // and props). Every face lands on its NEARER ramp step (the ordered dither never fires), the grime
+  // speckle is off, a pixel that differs from all four neighbours takes the tone its neighbours share,
+  // and the near-black keyline becomes a ring one ramp step darker than the surface it borders, so the
+  // silhouette, the cell and every crop stay the same size. {flat:false} renders exactly as before.
+  // texHeadroom: a textured face's own step is kept at least this many steps above its ramp's darkest, so its grain and
+  // joints (whole-step texture deltas) still land on a step of their own once the dither is gone.
+  const FLAT_TONES = { on:true, despecklePasses:2, rimStep:1, texHeadroom:1, texMin:0.45 };
+  function flatOf(opts){ return !!(opts && opts.flat!=null ? opts.flat : FLAT_TONES.on); }
+  function texStep(base, td, textured, n){
+    if(!textured) return base;
+    const h=Math.min(FLAT_TONES.texHeadroom, Math.floor((n-1)/2));
+    const a=Math.abs(td), d=a<FLAT_TONES.texMin?0:Math.sign(td)*Math.max(1,Math.round(a));   // a softened texture (a pass scales some by ~0.5) still lands a whole step
+    return Math.max(h, Math.min(n-1, base)) + d; }   // room is made on the DARK side only: seams, joints, grout
+  // a pixel unlike all four of its (opaque) neighbours takes the most common neighbour's tone
+  function despeckle(out, rbuf, ibuf){
+    const N4=[[0,-1],[0,1],[-1,0],[1,0]], N8=[[-1,-1],[1,-1],[-1,1],[1,1]];
+    for(let pass=0; pass<FLAT_TONES.despecklePasses; pass++){ let changed=0;
+      for(let y=1;y<H-1;y++) for(let x=1;x<W-1;x++){ const i=y*W+x, c=out[i]; if(!c) continue;
+        const js=N4.map(([dx,dy])=>(y+dy)*W+(x+dx)); if(js.some(j=>!out[j]||out[j]===c)) continue;
+        if(N8.some(([dx,dy])=>out[(y+dy)*W+(x+dx)]===c)) continue;   // a diagonal neighbour of its own tone: a stepped line, not a dot
+        let best=js[0], bn=0; for(const j of js){ let n=0; for(const k of js) if(out[k]===out[j]) n++; if(n>bn){ bn=n; best=j; } }
+        out[i]=out[best]; rbuf[i]=rbuf[best]; ibuf[i]=ibuf[best]; changed++; }
+      if(!changed) break; } }
+  // the keyline's ring, drawn as a tone step of the surface it borders instead of near-black
+  function toneRim(out, rbuf, ibuf){ const N4=[[0,-1],[0,1],[-1,0],[1,0]], ring=[];
+    for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const i=y*W+x; if(out[i]) continue;
+      for(const [dx,dy] of N4){ const nx=x+dx,ny=y+dy; if(nx<0||nx>=W||ny<0||ny>=H) continue; const j=ny*W+nx;
+        if(rbuf[j]&&out[j]){ ring.push([i, rbuf[j][Math.max(0,ibuf[j]-FLAT_TONES.rimStep)]]); break; } } }
+    for(const [i,c] of ring) out[i]=c; }
+  function paint(faces, B, MATS, ft){ const N=W*H;
     const zbuf=new Float32Array(N).fill(Infinity), dep=new Float32Array(N);
     const rbuf=new Array(N).fill(null), ibuf=new Int16Array(N), nbuf=new Array(N).fill(null);
     for(const f of faces){ const rv=f.v.map(([x,y,z])=>projVert(x,y,z,B));
@@ -700,20 +730,21 @@
           const w0=((b.sx-px)*(c.sy-py)-(c.sx-px)*(b.sy-py))/area, w1=((c.sx-px)*(a.sy-py)-(a.sx-px)*(c.sy-py))/area, w2=1-w0-w1;
           if(w0<-0.001||w1<-0.001||w2<-0.001) continue;
           const d=w0*a.d+w1*b.d+w2*c.d, deff=d-f.db, i=y*W+x;
-          if(deff<zbuf[i]){ zbuf[i]=deff; dep[i]=d; nbuf[i]=f.mat; let fi=fidx;
-            if(tex&&uv){ const uu=w0*ua[0]+w1*ub[0]+w2*uc[0], vv=w0*ua[1]+w1*ub[1]+w2*uc[1]; fi+=tex(uu,vv); }
-            let idx; if(flat){ idx=Math.round(fi); } else { const base=Math.floor(fi); idx=base+((fi-base)>BAYER[x&3][y&3]?1:0); }
+          if(deff<zbuf[i]){ zbuf[i]=deff; dep[i]=d; nbuf[i]=f.mat; let fi=fidx, td=0;
+            if(tex&&uv){ const uu=w0*ua[0]+w1*ub[0]+w2*uc[0], vv=w0*ua[1]+w1*ub[1]+w2*uc[1]; td=tex(uu,vv); fi+=td; }
+            let idx; if(ft&&!flat){ idx=texStep(Math.round(fidx), td, !!(tex&&uv), ramp.length); }
+            else if(flat){ idx=Math.round(fi); } else { const base=Math.floor(fi); idx=base+((fi-base)>BAYER[x&3][y&3]?1:0); }
             idx=Math.max(0,Math.min(ramp.length-1,idx)); rbuf[i]=ramp; ibuf[i]=idx; } }
       }
     }
     return { rbuf, ibuf, nbuf, dep };
   }
-  function post(bufs, s){ const { rbuf, ibuf, nbuf, dep }=bufs, N=W*H, out=new Array(N).fill(null);
+  function post(bufs, s, ft){ const { rbuf, ibuf, nbuf, dep }=bufs, N=W*H, out=new Array(N).fill(null);
     for(let i=0;i<N;i++){ if(rbuf[i]) out[i]=rbuf[i][ibuf[i]]; }
     for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const i=y*W+x; if(!rbuf[i]) continue;
       for(const [dx,dy] of [[1,0],[0,1]]){ const nx=x+dx,ny=y+dy; if(nx>=W||ny>=H) continue; const j=ny*W+nx; if(!rbuf[j]) continue;
         if(Math.abs(dep[i]-dep[j])>EDGE){ const far=dep[i]>dep[j]?i:j; out[far]=rbuf[far][Math.max(0,ibuf[far]-2)]; } } }
-    if(s.weather>0.02){ const rnd=mulberry32(701|((s.variant*53)|0));
+    if(!ft && s.weather>0.02){ const rnd=mulberry32(701|((s.variant*53)|0));
       for(let i=0;i<N;i++){ const m=nbuf[i]; if(!m||!rbuf[i]) continue;
         if((m==='wood'||m==='body'||m==='top'||m==='fabric'||m==='stone') && rnd()<s.weather*0.05)
           out[i]=rbuf[i][Math.max(0,ibuf[i]-1)]; } }
@@ -722,6 +753,7 @@
     for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const i=y*W+x; if(!out[i]) continue; let n=0;
       for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx=x+dx,ny=y+dy; if(nx>=0&&nx<W&&ny>=0&&ny<H&&out[ny*W+nx]) n++; }
       if(n===0){ out[i]=null; rbuf[i]=null; } }
+    if(ft){ toneRim(out, rbuf, ibuf); despeckle(out, rbuf, ibuf); return out; }
     for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const i=y*W+x; if(out[i]) continue; let touch=false;
       for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx=x+dx,ny=y+dy; if(nx>=0&&nx<W&&ny>=0&&ny<H&&rbuf[ny*W+nx]){ touch=true; break; } }
       if(touch) out[i]=KEY; }
@@ -735,7 +767,8 @@
   function render(name, dir, opts){ opts=(typeof opts==='number')?{elev:opts}:(opts||{});
     const s=resolve(name,opts), B=camBasis({dir,elev:opts.elev}), MATS=makeMats(s), out=[];
     (PROPS[name]||PROPS.chair).build(out, s);
-    return toRGBA(post(paint(out,B,MATS), s));
+    const ft=flatOf(opts);
+    return toRGBA(post(paint(out,B,MATS,ft), s, ft));
   }
   // exact, not nominal: a run prop reports the width its builder actually draws
   function footprint(name, opts){ const s=resolve(name,opts), P=PROPS[name]||PROPS.chair;

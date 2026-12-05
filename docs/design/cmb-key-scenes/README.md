@@ -139,10 +139,10 @@ tones, the same three-quarter view) before a row uses it; Group A does that chec
 | Floats, fingers, gangways in tide steps, pedestals, the security gate, the pump-out, waste, the bar float's venue | `docs/art/rigs/nmc-marina-kit` on the wharf rig pass 2 (`docs/art/rigs/nmc-shipyard-kit/wharfRig2.*.js`); Nine Mile Creek's baked water side in `Art/Sprites/NineMileCreek/WaterSide` |
 | Life ring posts, benches | `Art/Sprites/NineMileCreek/Landing` |
 | Picnic tables, stop sign, store pumps | `Art/Sprites/NineMileCreek/FuelStop`, `Art/Sprites/GasStation/Iso` |
-| Cradles, keel blocks, a travel lift | `Art/Sprites/Shipyard/Iso`, `Art/Sprites/NineMileCreek/Shore/NmcShore_boatCradle.png` |
+| Cradles, keel blocks, a travel lift | `Art/Sprites/Shipyard/Iso`, `Art/Sprites/NineMileCreek/Shore/NmcShore_boatCradle.png` (the travel lift has speckle: Group A draws it new) |
 | Hulls on the hard | `Art/Sprites/NineMileCreek/Yard` (hardA, hardB, hardC) |
 | Mailboxes, hedges, stone walls, picket fences, gate piers | `Art/Sprites/NineMileCreek/Shore`, `Art/Sprites/Yard` |
-| Dock cart, flagpole | `Art/Sprites/Wharf/Decor` |
+| Dock cart, flagpole | `Art/Sprites/Wharf/Decor` (the flagpole has speckle: Group A draws it new) |
 | Street lamps, a beacon | `Art/Sprites/Utility` |
 | Sandstone ledges | `docs/art/rigs/rock-px-kit` |
 | Roads and lanes | `docs/art/rigs/road-path-kit-v4` (the kit Nine Mile Creek's roads use) |
@@ -156,7 +156,6 @@ layer. These wait for the owner:
 
 | Row | Where | Waiting for |
 |---|---|---|
-| `prop.cmb_marina_name_board` | the marina office's fascia | the marina's name |
 | `prop.cmb_lodge_name_board` | over the lodge's verandah steps | the resort's name |
 | `prop.cmb_resort_gate_sign` | the resort's gate on the road | the resort's name |
 | `prop.cmb_club_name_board` | over the clubhouse door | the club's name |
@@ -166,10 +165,17 @@ layer. These wait for the owner:
 Boards with plain working words: OFFICE, CHANDLERY, WASHROOMS SHOWERS, BOAT SHED, FUEL, NO WAKE, DINING ROOM,
 PRO SHOP, CANTEEN, STOP, and each tee's HOLE n PAR n. The store has no name in the plan and gets no name board.
 
+Names the owner has given (2026-12-05), lettered in the records (`cmb.lettering`) and on their boards:
+
+| Row | Where | Name |
+|---|---|---|
+| `prop.cmb_marina_name_board` | the marina office's gable | CUMBERLAND COVE MARINA |
+
 ## 7. Open questions (recommendation first)
 
 1. **Names.** Leave the marina, the resort and the club unnamed and their boards blank, as ruled. The golf club's
    working name in code and docs is not on any board. Is it the club's name, or only a working label?
+   *Answered 2026-12-05:* the marina is CUMBERLAND COVE MARINA (§6).
 2. **The houses' size.** The plan's seven house lots are all 10 × 8 m (storey-and-a-half, bungalow, two-storey); the
    handoff asks for houses larger than the working harbours', each different. Recommend: keep each lot's place, grow
    the footprints to 12 to 16 m with wings and a garage, and regrade the pads in CMB2. Or keep 10 × 8 and vary only
@@ -207,6 +213,27 @@ PRO SHOP, CANTEEN, STOP, and each tee's HOLE n PAR n. The store has no name in t
     Recommend: a later group for the village's own buildings. Their rows here are marked `none`.
 
 None of these blocks Group A's small pieces. Questions 3, 4, 5, 7 and 9 decide the marina's big ones.
+
+## 7a. Group A, the marina: drawn (2026-12-04)
+
+The marina's pictures are baked: [`docs/art/rigs/cmb-marina-kit/`](../../art/rigs/cmb-marina-kit/README.md).
+- **Water side:** the wharf rig and marina kit at Cumberland's sizes: floats, fingers, the fixed pier, the bulkhead, the
+  breakwater and jetty, the ramp, the 16 m gangway in nine tide steps, and the fixtures.
+- **Shore side:** the office and chandlery, the washroom block, the boat shed, the fuel locker and pumps, the dock cart,
+  the NO WAKE sign, the cradle and the jack stands.
+
+The big pieces follow this page's recommended answers to questions 3, 4, 5 and 7, which the owner confirmed on 2026-12-05.
+The bar float (question 9) is wanted, with its bar and stage, in a later group.
+
+**The owner's rulings of 2026-12-05**, now in the kit:
+- The night pictures carry window glass only. Signs and lamps are lit by the game.
+- Letters are one art pixel a pixel: BOAT SHED is no longer drawn at double size.
+- The travel lift and the flagpole are drawn new, without speckle. The records' three rows for them point at the kit.
+- No picture has a scattered single pixel.
+- "DSL" on the yellow pump stands. Names stay blank, and buildings stand square to the grid.
+If the owner answers otherwise, the records change and the kit bakes again; row ids stay. Every row stays unplaced.
+The marina's name board carries the name the owner gave on 2026-12-05, CUMBERLAND COVE MARINA, on two lines, its
+corners in the office's sidecar.
 
 ## 8. Not this lane's
 

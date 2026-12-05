@@ -1,0 +1,48 @@
+{
+ "schema": "hidden-harbours/cmb-vehicles@1",
+ "ruling": "Round 13 (2026-12-05), item 5: the travel lift is treated like the vehicles of round 8. Its picture is reference only: it does not ship as a sprite, and no more facings are drawn. Its dimensions are data here. It is a machine that drives on its own wheels, and the player does not drive it for now.",
+ "units": "metres, measured from the drawn model. Positions are the key-scene row's own (x east, y north, in the region's frame); groundZ is the ground it stands on; facing is the row's (0 to 7, 45 degrees a step; at 4 the open end faces south, toward the camera).",
+ "vehicles": [
+  {
+   "id": "travel_lift",
+   "label": "a marine travel lift",
+   "bodyStyle": "a self-propelled boat hoist: two box-beam side frames, each on two wheeled bogies, joined by one cross beam at the shore end and open at the water end, so it straddles a slip and lifts a boat on two slings from four winches; a diesel engine housing and the controls on its east side",
+   "modelEra": "contemporary (the marina is new, round 7)",
+   "selfPropelled": true,
+   "playerDriven": false,
+   "drivenNote": "It drives on its own four wheels at a walking pace. The player does not drive it for now (round 13). No villager is named to drive it here. The controls station in its sidecar (liftControls) marks where the controls are, not a driving verb.",
+   "lengthM": 8.9,
+   "widthM": 6.73,
+   "widthNote": "6.4 m over the bogies; the engine housing on the east side adds 0.33 m",
+   "heightM": 8.9,
+   "wheels": 4,
+   "wheelbaseM": 7.8,
+   "trackM": 5.8,
+   "wheelDiameterM": 1.0,
+   "clearWidthM": 5.36,
+   "clearHeightM": 8.2,
+   "clearNote": "between the legs' inner faces, and under the top beams; the winch drums hang to 7.7 m",
+   "slings": { "count": 2, "atM": [-1.9, 1.9], "lowPointM": 2.1 },
+   "paints": [
+    {
+     "name": "Blue",
+     "frame": "#335d84",
+     "bumpers": "#c09a2c",
+     "slings": "#2d466d",
+     "engineHousing": "#c8cccd",
+     "tyres": "#2a2d2f",
+     "asDrawn": { "frameTop": "#5f83a0", "frameSide": "#324f6b", "bumpers": "#8f782f", "engineHousing": "#9ea5a7" },
+     "note": "each paint is the middle tone of the material the picture is stepped from; asDrawn gives the flat tones the picture shows at its facing"
+    }
+   ],
+   "referencePictures": {
+    "end": "CmbMarina_TravelLift (facing 4: the open end toward the camera, the cross beam behind it)",
+    "side": "none drawn (round 8: no more facings)",
+    "threeQuarter": "none drawn (round 8: no more facings)"
+   },
+   "parked": [
+    { "row": "prop.cmb_travel_lift", "scene": "keyscene.cmb_marina_ashore", "at": [273, -121], "groundZ": 3.4, "facing": 4 }
+   ]
+  }
+ ]
+}

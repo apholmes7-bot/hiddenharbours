@@ -207,9 +207,10 @@ for pid, piece, x, nm in (('prop.cmb_fuel_pump_gas', 'fuelPump', 238, 'the gasol
     m.row(pid, 'setPiece', piece, KIT['A'], (x, -156.9), 'A', 'missing', on='water', z=0.5, dir_=0, owner='CMB4', name=nm,
           size=[0.7, 0.5, 1.6], source='dock.cmb_t_head: the fuel pump and the pump-out on its north face', question='Q4',
           reuse='candidates: GasStation dispenser_sDock, Utility fuelPump (look-rule check owed)' if piece == 'fuelPump' else 'MarinaGeo pump-out (marinaRig.js)')
-m.row('structure.cmb_fuel_locker', 'setPiece', 'fuelLocker', KIT['A'], (241, -157.9), 'A', 'missing', on='water', z=0.5, dir_=0,
+m.row('structure.cmb_fuel_locker', 'setPiece', 'fuelLocker', KIT['A'], (241, -157.9), 'A', 'missing', on='water', z=0.5, dir_=4,
       owner='CMB4', name='the fuel attendant’s locker: hose reels, spill kit, the FUEL board', size=[2.2, 1.2, 2.1], question='Q4')
-sign_row(m, 'prop.cmb_fuel_sign', 'structure.cmb_fuel_locker', 'its north face', (241, -157.3), 1.6, lettering='FUEL', dir_=0)
+# the locker faces south, across the T-head's walk, so its board reads from the camera (a north face is never seen)
+sign_row(m, 'prop.cmb_fuel_sign', 'structure.cmb_fuel_locker', 'its south face', (241, -158.55), 2.4, lettering='FUEL', dir_=4)
 peds = [(223.9, l[0][1]) for l in DOCKS['dock.cmb_main_pier_fingers']['lines']] + \
        [(251.1, l[0][1]) for l in DOCKS['dock.cmb_east_pier_fingers']['lines']] + \
        [(x, -159.2) for x in (210, 220, 230, 240)] + [(226.2, -132), (226.2, -140), (263, -137)]
@@ -263,8 +264,9 @@ for k, (x, y, ux, uy) in enumerate(pts):
     m.row('structure.cmb_jetty_deck_%d' % k, 'setPiece', 'jettyDeck', KIT['A'], (x, y), 'A', 'missing', z=zc, dir_=4, owner='CMB3',
           walk='on', layer='floor', name='the jetty’s deck: timber on its crest, a rail on the basin side', size=[2.4, round(step, 2)],
           source='ridge.cmb_jetty', extra={'run': [round(ux, 3), round(uy, 3)]})
-m.row('prop.cmb_no_wake_sign', 'setPiece', 'postSign', KIT['A'], (182.4, -145), 'A', 'missing', z=3.0, dir_=3,
-      name='a sign on two posts at the jetty’s head, facing the mouth', lettering='NO WAKE', size=[1.4, 0.2, 2.2])
+# faces south, not south-west: at a diagonal facing its 5 x 7 letters squeeze until N reads as H
+m.row('prop.cmb_no_wake_sign', 'setPiece', 'postSign', KIT['A'], (182.4, -145), 'A', 'missing', z=3.0, dir_=4,
+      name='a sign on two posts at the jetty’s head, facing south over the mouth', lettering='NO WAKE', size=[1.4, 0.2, 2.2])
 m.row('structure.cmb_launch_ramp', 'setPiece', 'launchRamp', KIT['A'], (166, -136), 'A', 'missing', z=ground(166, -136), dir_=4,
       owner='CMB2', walk='on', layer='floor', name='the launch ramp: grooved concrete, 5 m wide, 1 in 7.9', size=[5, 44],
       source='slip.cmb_launch_ramp (plan.json grading)', extra={'from': [166, -114, 3.2], 'to': [166, -158, -2.4], 'pieces': 'head, run (tiles north to south), toe'})
@@ -285,7 +287,7 @@ lot_row(a, 'lot.cmb_marina_office', 'building', 'marinaOffice', 'A', 'missing',
         extra={'holds': 'the office, a chandlery counter, washrooms and showers (the plan)', 'kitchen': 'staff microwave counter',
                'bathroom': 'toilets and showers', 'windows': 'marine: no cross frames'})
 sign_row(a, 'prop.cmb_marina_name_board', 'structure.cmb_marina_office', 'the front fascia, over the door', (196, -116.7), 3.4 + 3.2,
-         waiting='the marina’s name (none given)', name='the marina’s name board')
+         lettering='CUMBERLAND COVE MARINA', name='the marina’s name board')
 sign_row(a, 'prop.cmb_office_sign', 'structure.cmb_marina_office', 'beside the door', (192, -116.7), 3.4 + 2.3, lettering='OFFICE')
 sign_row(a, 'prop.cmb_chandlery_sign', 'structure.cmb_marina_office', 'over the shop window', (200.5, -116.7), 3.4 + 2.3, lettering='CHANDLERY')
 a.row('structure.cmb_marina_washrooms', 'building', 'washroomBlock', KIT['A'], (185.8, -120.5), 'A', 'missing', z=APRON_Z, dir_=4,
@@ -304,9 +306,9 @@ for k, x in enumerate((266, 272, 278)):
 for k, y in enumerate((-109, -118)):
     a.row('prop.cmb_jack_stands_%d' % (k + 1), 'setPiece', 'jackStands', KIT['A'], (282.5, y), 'A', 'missing', z=APRON_Z, dir_=4,
           name='a set of four jack stands and keel blocks', size=[2.2, 5, 1.2])
-a.row('prop.cmb_travel_lift', 'setPiece', 'travelLift', 'Shipyard/Iso travelLift (docs/art/rigs/shipyard-iso-kit)', (273, -121), 'A',
-      'reuse', z=APRON_Z, dir_=4, variants=('travel_lift',), name='a travel lift over a lift well cut in the bulkhead',
-      size=[7, 9, 9], reuse='Art/Sprites/Shipyard/Iso/travelLift.png (look-rule check owed)', question='Q7')
+a.row('prop.cmb_travel_lift', 'setPiece', 'travelLift', KIT['A'], (273, -121), 'A',
+      'missing', z=APRON_Z, dir_=4, variants=('travel_lift',), name='a travel lift over a lift well cut in the bulkhead',
+      size=[7, 9, 9], question='Q7')   # drawn new (the owner, 2026-12-05): the yard's old picture was speckled
 for k in range(3):
     a.row('boat.cmb_hauled_%d' % (k + 1), 'boat', 'hullOnStands', 'NineMileCreek Yard hulls on the hard (Art/Sprites/NineMileCreek/Yard hardA/B/C)',
           (266 + 6 * k, -114), 'other', 'reuse', z=APRON_Z + 1.6, dir_=4, owner='boats lane', name='a hull hauled out on its cradle',
@@ -325,8 +327,8 @@ for k, x in enumerate((240, 256)):
 for k, x in enumerate((195, 213)):
     a.row('prop.cmb_bench_%d' % (k + 1), 'setPiece', 'bench', KIT['A'], (x, -124.2), 'A', 'reuse', z=APRON_Z, dir_=4,
           name='a bench facing the basin', reuse='Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_bench.png')
-a.row('prop.cmb_flagpole', 'setPiece', 'flagpole', 'Wharf/Decor flagpole', (204, -118), 'A', 'reuse', z=APRON_Z, dir_=4,
-      name='a flagpole by the office', reuse='Art/Sprites/Wharf/Decor/flagpole.png (look-rule check owed)')
+a.row('prop.cmb_flagpole', 'setPiece', 'flagpole', KIT['A'], (204, -118), 'A', 'missing', z=APRON_Z, dir_=4,
+      name='a flagpole by the office')   # drawn new (the owner, 2026-12-05): the wharf's old picture was speckled
 a.row('prop.cmb_bin_screen', 'setPiece', 'binScreen', KIT['marinaRig'], (204.5, -106), 'A', 'reuse', z=APRON_Z, dir_=4,
       name='the bin screen: general, recycling, a bottle bank', reuse='MarinaGeo waste station (marinaRig.js)')
 a.row('prop.cmb_waste_oil_tank', 'setPiece', 'oilTank', KIT['marinaRig'], (285, -107.5), 'A', 'reuse', z=APRON_Z, dir_=4,
@@ -385,8 +387,8 @@ r.row('prop.cmb_resort_gate_sign', 'setPiece', 'gateSign', KIT['B'], (238.5, 1.5
       name='the resort’s sign at its gate on the road, on two posts with two lamps', size=[2.4, 0.4, 2.4],
       waiting='the resort’s name (none given)', question='Q1')
 r.light('prop.cmb_resort_gate_sign', (0, 0.3, 2.4), 3.0, intensity=0.6, preset='gooseneck')
-r.row('prop.cmb_resort_flagpole', 'setPiece', 'flagpole', 'Wharf/Decor flagpole', (190, -74), 'B', 'reuse', z=6, dir_=4,
-      name='a flagpole on the front lawn', reuse='Art/Sprites/Wharf/Decor/flagpole.png (look-rule check owed)')
+r.row('prop.cmb_resort_flagpole', 'setPiece', 'flagpole', KIT['A'], (190, -74), 'B', 'missing', z=6, dir_=4,
+      name='a flagpole on the front lawn')   # the marina's flagpole picture (cmb-marina-kit), drawn new at the owner's word of 2026-12-05
 
 # ---- 4. the clubhouse ---------------------------------------------------------------------------------------------------------
 c = scene('clubhouse', 'The clubhouse, the 18th green and the 1st tee',

@@ -216,3 +216,19 @@ Nine key-scene records now hold Cumberland's places as data, every row unplaced:
 the resort, the clubhouse, the course, the north beach, the village, the fork and Route 91. The inventory, the
 plan, the map sketch and the owner's questions are in [`cmb-key-scenes/README.md`](cmb-key-scenes/README.md).
 No scene, ground or test gate changed; placement remains a later, named step.
+
+## Art Group A: the marina (2026-12-04)
+
+The marina's two key scenes now have their pictures, baked by [`docs/art/rigs/cmb-marina-kit/`](../art/rigs/cmb-marina-kit/README.md):
+- the water side re-baked from the wharf rig and marina kit;
+- the shore side's three buildings with their signs and night pictures, plus the fuel, yard and dock props.
+
+The records stay unplaced, and no scene, save code or test gate changed. The big pieces follow the step 1 recommendations
+(questions 3, 4, 5 and 7 in [`cmb-key-scenes/README.md`](cmb-key-scenes/README.md)). The bar float waits on question 9.
+
+The owner answered on 2026-12-05. Questions 3, 4, 5 and 7 stand as recommended, and the bar float is wanted in a later group.
+Group A was then re-baked under the settled look rules:
+- the night pictures carry window glass only, and the game lights every lamp and sign;
+- letters are one art pixel a pixel;
+- the travel lift and the flagpole are drawn new, without speckle;
+- no picture has a scattered single pixel.
