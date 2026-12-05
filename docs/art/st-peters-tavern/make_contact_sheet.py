@@ -7,12 +7,15 @@ StoreFront_Sign / _SignNight / _LampLeft / _LampRight, InteriorProp_table / _cha
 
 Row 1, day: LeBlanc's store, door-facing cell, dressed with its own store front at the offsets in
            Data/Resources/StoreFronts/StPetersGeneralStoreFront.asset | the tavern, door-facing cell, dressed with the
-           TAVERN board, the store's two gooseneck lamps and the bench at the offsets given in the README.
+           name board, the store's two gooseneck lamps and the bench at the offsets in out/TavernFront.json.
 Row 2, night: the same two, as a PREVIEW only: albedo multiplied by a flat cool night tint, each _emit texel lit to a
-           flat warm window colour by its level, the night boards swapped in. It is not the game's night shader (no
-           lamp glow sprites, no grade); it is here to show where the lit-window overlay falls.
-Row 3: the boards (day, night), the wall lamp (unlit, lit), and the existing table and chair for scale.
-Row 4: the new interior pieces: bar counter, back shelf, stool, round table; and the outside bench, eight facings each.
+           flat warm window colour by its level. LeBlanc's has its committed night board; the tavern has none (the
+           game lights it). It is not the game's night shader (no lamp light, no grade); it shows where the lit-window
+           overlay falls. On the tavern, small cyan crosses mark the light points the game lights (the two board
+           lamps and the lantern post); they are markers, not art.
+Row 3: the board, the wall lamp with its light points marked, and the existing table and chair for scale.
+Row 4: the new interior pieces: bar counter, back shelf, stool, bar stool, round table; and the outside bench, eight
+       facings each.
 Labels are drawn without anti-aliasing.
 """
 import json
@@ -34,7 +37,7 @@ WARM = (255, 205, 130)              # preview window colour
 
 # Store-front pieces, metres from the building transform (its ground-centre pivot), sprite pivots bottom centre.
 STORE_FRONT = [("sign", 0.0, 0.08), ("lampL", -0.875, 0.486), ("lampR", 0.875, 0.486)]
-TAVERN_FRONT = [("sign", 0.0, 0.5625), ("lampL", -0.8125, 0.9375), ("lampR", 0.8125, 0.9375), ("bench", 2.3125, -2.59)]
+MARK = (90, 220, 230, 255)          # light-point marker: not art
 
 
 def load(p):
@@ -83,6 +86,22 @@ def dress(base, pivot, pieces, sprites):
     return img
 
 
+def cross(img, x, y):
+    x, y = int(x), int(y)
+    for dx, dy in ((0, 0), (-2, 0), (-1, 0), (1, 0), (2, 0), (0, -2), (0, -1), (0, 1), (0, 2)):
+        if 0 <= x + dx < img.width and 0 <= y + dy < img.height:
+            img.putpixel((x + dx, y + dy), MARK)
+
+
+def lamp_marked():
+    lamp = load(os.path.join(OUT, "InteriorProp_wallLamp.png"))
+    meta = json.load(open(os.path.join(OUT, "InteriorProp_wallLamp.json")))
+    out = lamp.copy()
+    for l in meta["light"]:
+        cross(out, l["cell"] * meta["cellW"] + l["x"], l["y"])
+    return lamp, out
+
+
 def bbox_union(*imgs):
     boxes = [i.getbbox() for i in imgs if i.getbbox()]
     return (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
@@ -94,6 +113,9 @@ def main():
     tav = json.load(open(os.path.join(OUT, "Village_stPetersTavern.json")))
     sd = door_cell(store)
     td = 2   # the tavern's door-facing cell (largest door y; see the sidecar's anchors)
+    front = json.load(open(os.path.join(OUT, "TavernFront.json")))
+    key_of = {"front.sign": "sign", "front.sign_lamp_left": "lampL", "front.sign_lamp_right": "lampR", "front.bench": "bench"}
+    TAVERN_FRONT = [(key_of[p["Id"]], p["Offset"][0], p["Offset"][1]) for p in front["pieces"]]
 
     s_alb = cell(load(os.path.join(VIL, "Village_generalStore.png")), 4, store["cellW"], store["cellH"], sd)
     s_emi = cell(Image.open(os.path.join(VIL, "Village_generalStore_emit.png")).convert("L"), 4, store["cellW"], store["cellH"], sd)
@@ -108,13 +130,19 @@ def main():
     s_day_sp = {"sign": load(os.path.join(SF, "StoreFront_Sign.png")), "lampL": lampL, "lampR": lampR}
     s_ngt_sp = {"sign": load(os.path.join(SF, "StoreFront_SignNight.png")), "lampL": tint(lampL), "lampR": tint(lampR)}
     t_day_sp = {"sign": load(os.path.join(OUT, "TavernFront_Sign.png")), "lampL": lampL, "lampR": lampR, "bench": bench_piv}
-    t_ngt_sp = {"sign": load(os.path.join(OUT, "TavernFront_SignNight.png")), "lampL": tint(lampL), "lampR": tint(lampR), "bench": (tint(bench_front), bmeta["pivotX"], bmeta["pivotY"])}
+    t_ngt_sp = {"sign": tint(t_day_sp["sign"]), "lampL": tint(lampL), "lampR": tint(lampR), "bench": (tint(bench_front), bmeta["pivotX"], bmeta["pivotY"])}
 
     sp, tp = (store["pivotX"], store["pivotY"]), (tav["pivotX"], tav["pivotY"])
     s_day = dress(s_alb, sp, STORE_FRONT, s_day_sp)
     s_ngt = dress(night_of(s_alb, s_emi), sp, STORE_FRONT, s_ngt_sp)
     t_day = dress(t_alb, tp, TAVERN_FRONT, t_day_sp)
     t_ngt = dress(night_of(t_alb, t_emi), tp, TAVERN_FRONT, t_ngt_sp)
+    marks = [(tp[0] + l["metres"][0] * PPU, tp[1] - l["metres"][1] * PPU) for l in front["lamps"]["signLamps"]]
+    post = next(a for a in tav["anchors"] if a["cell"] == td).get("lamp")
+    if post:
+        marks.append((post["x"], post["y"]))
+    for mx, my in marks:
+        cross(t_ngt, mx, my)
 
     # align both buildings on their ground pivot, crop to the union of what is drawn
     def placed(img, piv, ax, ay):
@@ -128,12 +156,14 @@ def main():
 
     font = ImageFont.load_default()
     pad, lab = 8, 12
-    row3 = [("TAVERN board", load(os.path.join(OUT, "TavernFront_Sign.png"))), ("night", load(os.path.join(OUT, "TavernFront_SignNight.png"))),
-            ("wall lamp", load(os.path.join(OUT, "InteriorProp_wallLamp.png"))), ("lit", load(os.path.join(OUT, "InteriorProp_wallLamp_lit.png"))),
+    wl, wl_marked = lamp_marked()
+    row3 = [("name board", load(os.path.join(OUT, "TavernFront_Sign.png"))),
+            ("wall lamp", wl), ("light points (markers)", wl_marked),
             ("existing table", load(os.path.join(PROPS, "InteriorProp_table.png"))), ("existing chair", load(os.path.join(PROPS, "InteriorProp_chair.png")))]
     row4 = [(n, load(os.path.join(OUT, f))) for n, f in (("bar counter", "InteriorProp_barCounter.png"), ("back shelf", "InteriorProp_backShelf.png"),
-                                                         ("stool", "InteriorProp_stool.png"), ("round table", "InteriorProp_roundTable.png"),
-                                                         ("outside bench (wharf bench, flat)", "TavernFront_Bench.png"))]
+                                                         ("stool", "InteriorProp_stool.png"), ("bar stool (new)", "InteriorProp_barStool.png"),
+                                                         ("round table", "InteriorProp_roundTable.png"),
+                                                         ("outside bench (wharf bench, clean)", "TavernFront_Bench.png"))]
 
     def flow(items, width):
         rows, cur, x = [], [], 0

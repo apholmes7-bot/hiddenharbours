@@ -1,0 +1,113 @@
+{
+  "note": "Data for the tavern's StoreFrontDef, which the local team creates in the editor (asset references need the GUIDs Unity assigns at import). Offsets are metres from the building's ground point (its sprite pivot), the StoreFrontDef convention. No ShopId: the tavern sells nothing yet.",
+  "Id": "storefront.st_peters_tavern",
+  "ShopId": null,
+  "OpensHour": 12,
+  "ClosesHour": 24,
+  "board": {
+    "sprite": "TavernFront_Sign.png",
+    "w": 113,
+    "h": 13,
+    "text": "THE DORY & LANTERN",
+    "pivot": "bottom centre (0.5, 0)"
+  },
+  "pieces": [
+    {
+      "Id": "front.sign",
+      "Sprite": "TavernFront_Sign.png (this folder)",
+      "Offset": [
+        0,
+        0.5625
+      ],
+      "SortingOrder": 1061,
+      "OnlyWhileOpen": 0,
+      "HideWhileInside": 1,
+      "Glows": 0,
+      "NightSprite": null,
+      "note": "no night picture: the two lamps light the board after dark"
+    },
+    {
+      "Id": "front.sign_lamp_left",
+      "Sprite": "StoreFront_LampLeft.png (existing, Sprites/Buildings/Shops/StoreFront)",
+      "Offset": [
+        -1.7188,
+        0.9375
+      ],
+      "SortingOrder": 1062,
+      "OnlyWhileOpen": 0,
+      "HideWhileInside": 1,
+      "Glows": 1,
+      "GlowOffset": [
+        0.109,
+        0.016
+      ],
+      "GlowColor": [
+        1,
+        0.84,
+        0.58,
+        1
+      ],
+      "GlowRangeMetres": 1.25,
+      "GlowIntensity": 1,
+      "NightSprite": null
+    },
+    {
+      "Id": "front.sign_lamp_right",
+      "Sprite": "StoreFront_LampRight.png (existing, Sprites/Buildings/Shops/StoreFront)",
+      "Offset": [
+        1.7188,
+        0.9375
+      ],
+      "SortingOrder": 1062,
+      "OnlyWhileOpen": 0,
+      "HideWhileInside": 1,
+      "Glows": 1,
+      "GlowOffset": [
+        -0.109,
+        0.016
+      ],
+      "GlowColor": [
+        1,
+        0.84,
+        0.58,
+        1
+      ],
+      "GlowRangeMetres": 1.25,
+      "GlowIntensity": 1,
+      "NightSprite": null
+    },
+    {
+      "Id": "front.bench",
+      "Sprite": "TavernFront_Bench.png cell 0 (this folder)",
+      "Offset": [
+        2.3125,
+        -2.59
+      ],
+      "SortingOrder": 1080,
+      "OnlyWhileOpen": 0,
+      "HideWhileInside": 0,
+      "Glows": 0,
+      "NightSprite": null
+    }
+  ],
+  "lamps": {
+    "note": "Every light on the front, for the game to light: nothing is painted lit. metres = from the building's ground point; the lantern post's lamp is per facing in Village_stPetersTavern.json (anchors[].lamp, cell px).",
+    "signLamps": [
+      {
+        "piece": "front.sign_lamp_left",
+        "metres": [
+          -1.6098,
+          0.9535
+        ]
+      },
+      {
+        "piece": "front.sign_lamp_right",
+        "metres": [
+          1.6098,
+          0.9535
+        ]
+      }
+    ],
+    "lanternPost": "Village_stPetersTavern.json anchors[].lamp"
+  }
+}
