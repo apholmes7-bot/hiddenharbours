@@ -1,0 +1,121 @@
+{
+ "schema": "hidden-harbours/nmc-shore-piece@1",
+ "generatedBy": "nmc-shore-kit/bake.cjs, NmcShorePieces 0.1 (the shore kit, 12-04)",
+ "key": "NmcShore_lampPost",
+ "piece": "lampPost",
+ "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), lampPost",
+ "name": "A lantern post",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.nmc_south_shore",
+  "keyscene.nmc_shore_lane"
+ ],
+ "ids": [
+  "prop.nmc_south_shore_1_lamp_w",
+  "prop.nmc_south_shore_1_lamp_e",
+  "prop.nmc_south_shore_2_lamp_w",
+  "prop.nmc_south_shore_2_lamp_e",
+  "prop.nmc_south_shore_3_lamp",
+  "prop.nmc_south_shore_4_lamp_e",
+  "prop.nmc_south_shore_4_lamp_w",
+  "prop.nmc_south_shore_5_lamp",
+  "prop.nmc_south_shore_6_lamp",
+  "prop.nmc_shore_lane_6_lamp",
+  "prop.nmc_shore_lane_7_lamp",
+  "prop.nmc_shore_lane_8_lamp"
+ ],
+ "units": "metres, the piece’s own frame: +e east (right), +n north (away from the camera), +z up from its ground point (the pivot); the show face is south",
+ "sprite": {
+  "file": "NmcShore_lampPost.png",
+  "w": 14,
+  "h": 73,
+  "pivotPx": [
+   7,
+   70
+  ],
+  "pivotUnity": [
+   0.5,
+   0.041096
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "night": "NmcShore_lampPost_night.png"
+ },
+ "bounds": {
+  "e": [
+   -0.2,
+   0.2
+  ],
+  "n": [
+   -0.16,
+   0.16
+  ],
+  "z": [
+   0,
+   2.8
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -0.2,
+     -0.2
+    ],
+    [
+     0.2,
+     -0.2
+    ],
+    [
+     0.2,
+     0.2
+    ],
+    [
+     -0.2,
+     0.2
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -0.2,
+  "pivotYOffsetUnits": -0.129,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "stations": [],
+ "options": {},
+ "light": {
+  "emitters": [
+   "glow"
+  ],
+  "when": "dusk to dawn (the game’s lamp rule)",
+  "lights": [
+   {
+    "at": [
+     0,
+     0,
+     2.48
+    ],
+    "px": [
+     7,
+     9.207
+    ],
+    "colour": "#ffc774",
+    "intensity": 0.8,
+    "reachM": 6.5,
+    "when": "night",
+    "castsShadows": true
+   }
+  ]
+ },
+ "faces": "S (dir 4)"
+}

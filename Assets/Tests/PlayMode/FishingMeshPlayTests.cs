@@ -17,6 +17,8 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTest] public IEnumerator FullRodSequenceKeepsOneMeshBodyAshoreAndAboard() => _rig.RunFishingMeshSequence();
         [UnityTest] public IEnumerator MissingClipsAndNestedClaimsKeepTheSprite() => _rig.RunFishingMeshFallbacks();
         [UnityTest] public IEnumerator OneDigKeepsTheMeshAndReturnsToGait() => _rig.RunDigMeshSequence();
+        [UnityTest] public IEnumerator ASkinWithTheLandingClips_PlaysTheBeatPastTheResult_AndACastEndsIt() =>
+            _rig.RunLandingBeatSequence();
     }
 
     public partial class DeckRiderMeshPresenterPlayTests
@@ -103,6 +105,47 @@ namespace HiddenHarbours.Tests.PlayMode
                 AssertDrawnBy(rig, aboard ? AboardMesh : AshoreMesh, "normal gait after landing");
                 Assert.IsFalse(rig.Character.IsSuspended);
             }
+        }
+
+        // The plain sequence above runs on a skin with no landing clips, so the result hands back to the gait at
+        // once. A skin that carries the look's clips keeps the one mesh body through the beat after the result.
+        internal IEnumerator RunLandingBeatSequence()
+        {
+            Rig rig = NewFishingRig(out var animator);
+            PlayerRodLookDef look = PlayerRodLookDef.Shipped;
+            Assert.IsNotNull(look, "the shipped look is under Resources");
+            ShowCatchScript script = look.ShowCatch;
+            var clips = new List<CharacterSkinDef.SkinClip>(rig.Skin.Clips);
+            var states = new List<string>(rig.Skin.MeshStates);
+            foreach (string key in new[] { look.LandClipKey, script.TurnClipKey, script.ClipKey, script.StowClipKey })
+            {
+                if (string.IsNullOrEmpty(key) || states.Contains(key)) continue;
+                clips.Add(Clip(key, FishingFrames)); states.Add(key);
+            }
+            rig.Skin.Clips = clips.ToArray(); rig.Skin.MeshStates = states.ToArray();
+            animator.ConfigureRodLook(look);
+
+            EventBus.Publish(new FishingStateChanged(FishingSnapshot(FishingPhase.Landed)));
+            PoseMove(rig, false);
+            AssertDrawnBy(rig, AshoreMesh, "the lift");
+            Assert.AreEqual(look.LandClipKey, rig.Presenter.AshoreFigure.DrawnStateKey);
+            yield return null;
+
+            EventBus.Publish(new FishingStateChanged(FishingSnapshot(FishingPhase.Idle)));
+            PoseMove(rig, false);
+            Assert.IsTrue(animator.LandingRunning, "the beat plays on past the result");
+            Assert.IsTrue(rig.Character.IsSuspended, "one claimant holds the body through the beat");
+            Assert.AreEqual(look.LandClipKey, rig.Presenter.AshoreFigure.DrawnStateKey);
+            Assert.IsTrue(rig.Body.forceRenderingOff, "the sprite body stays off");
+            yield return null;
+
+            EventBus.Publish(new FishingStateChanged(FishingSnapshot(FishingPhase.WindBack)));
+            PoseMove(rig, false);
+            Assert.IsFalse(animator.LandingRunning, "a new cast takes the rod back");
+            EventBus.Publish(new FishingStateChanged(FishingSnapshot(FishingPhase.Idle)));
+            PoseMove(rig, false);
+            AssertDrawnBy(rig, AshoreMesh, "normal gait after the beat");
+            Assert.IsFalse(rig.Character.IsSuspended);
         }
 
         internal IEnumerator RunFishingMeshFallbacks()

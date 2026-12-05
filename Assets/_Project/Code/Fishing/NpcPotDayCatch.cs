@@ -115,8 +115,10 @@ namespace HiddenHarbours.Fishing
         {
             var result = new NpcPotDayCatch { DayIndex = today != null ? today.DayIndex : 0 };
             if (def == null || def.Trap == null || today == null || yesterday == null
-                || today.PotCount == 0 || yesterday.PotCount != today.PotCount)
+                || today.PotCount == 0 || yesterday.PotCount != today.PotCount || !today.Fishing)
                 return result;
+            // Setting day: the pots go over empty, nothing soaked overnight, so nothing comes up.
+            bool soaked = !today.SettingDay && yesterday.Fishing;
 
             TrapDef trap = def.Trap;
             int n = today.PotCount;
@@ -140,7 +142,7 @@ namespace HiddenHarbours.Fishing
                 string id = NpcPotDay.PotInstanceId(def, i);
                 items.Clear();
 
-                if (pool.Count > 0 && TrapSoak.IsReady(setAt, hauledAt, trap.SoakHours))
+                if (soaked && pool.Count > 0 && TrapSoak.IsReady(setAt, hauledAt, trap.SoakHours))
                 {
                     float hour = secondsPerDay > 0.0
                         ? (float)((hauledAt - today.DayStartSeconds) / secondsPerDay * 24.0)

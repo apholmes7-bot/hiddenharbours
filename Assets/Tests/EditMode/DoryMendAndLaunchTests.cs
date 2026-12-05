@@ -430,8 +430,32 @@ namespace HiddenHarbours.Tests.EditMode
             _save.SetFlag(run.NamedFlag, true);
             var flags = new SaveFlagStore();
             var giving = new BaggingHands(_save);
+            Weekday day = _clock.Weekday;
+            int sentHome = 0;
             foreach (var gift in run.Gifts)
-                Assert.AreEqual(gift.ReplyLines, SupplyRunTalk.Give(gift, _save, flags, giving), gift.Id);
+            {
+                // Asked away from home (owner 2026-12-03), a giver names the hours to call and hands nothing over.
+                float away = -1f;
+                for (float h = 0f; h < 24f && gift.GiverRoutine != null; h += 0.5f)
+                    if (!gift.IsHomeAt(day, h)) { away = h; break; }
+                float callAt = 0f;
+                if (away >= 0f && gift.AwayLines != null && gift.AwayLines.Length > 0)
+                {
+                    var windows = GiverHours.WindowsAt(GiverHours.DayOf(gift.GiverRoutine, day), gift.CallAt);
+                    Assert.IsNotEmpty(windows, gift.Id + " names hours to call");
+                    string[] said = SupplyRunTalk.Give(gift, _save, flags, giving, day, away);
+                    Assert.AreEqual(gift.AwayLinesFor(day), said, gift.Id + " away from home");
+                    StringAssert.Contains(GiverHours.Phrase(windows), string.Join(" ", said), "the hours come from the routine");
+                    Assert.IsFalse(gift.Received(_save.Current, flags), gift.Id + ": nothing is handed over away from home");
+                    callAt = windows[0].AllDay ? 12f : windows[0].From;
+                    sentHome++;
+                }
+                // Then he goes at the hour he was told, and she is at home to give it with her old words.
+                Assert.IsTrue(gift.IsHomeAt(day, callAt), gift.Id + " is at home at " + callAt);
+                Assert.AreEqual(gift.ReplyLines, SupplyRunTalk.Give(gift, _save, flags, giving, day, callAt), gift.Id);
+                Assert.IsTrue(gift.Received(_save.Current, flags), gift.Id + " is handed over at home");
+            }
+            Assert.Greater(sentHome, 0, "at least one giver keeps hours, so the come-back path is walked");
 
             ShoppingBagContents.Release(_save.Current);   // the shopping put away at home
             _hands.Holds = false;                          // and the bag no longer in his hand

@@ -173,6 +173,7 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `service-use|World/Shops/ShelfGood.cs|ShelfGood.HasFreeHand|GameServices.Hands` (1) -- PER PLAYER -- Pass the acting player's carrier through Core; retain custody with that player on leaving.
 - `service-use|World/Shops/ShelfGood.cs|ShelfGood.Press|GameServices.BagHands` (1) -- PER PLAYER -- Pass the shopper's bag hands; the purchase must enter his actual carried bag.
 - `service-use|World/WorldInteractor.cs|WorldInteractor.Begin|GameServices.BagHands` (1) -- PER PLAYER -- Pass the acting player's bag carrier into eating, mending or interaction; take goods only from that player's physical bag.
+- `service-use|World/WorldInteractor.cs|WorldInteractor.Begin|GameServices.Hands` (1) -- PER PLAYER -- Pass the acting player's carrier into the licence holder's hand-over row; take his catch only from the container in that player's hands.
 - `service-use|World/WorldInteractor.cs|WorldInteractor.GatherGifts|GameServices.CatchHands` (1) -- PER PLAYER -- Pass the acting player's catch hands; transfer the physical catch once.
 - `service-use|World/WorldInteractor.cs|WorldInteractor.GatherGifts|GameServices.Hands` (1) -- PER PLAYER -- Pass the acting player's carrier through Core; retain custody with that player on leaving.
 - `service-use|World/WorldInteractor.cs|WorldInteractor.GatherGifts|GameServices.PlayerHold` (1) -- PER PLAYER -- Select the acting player's carried bucket or explicitly named storage.
@@ -260,8 +261,11 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `lookup|App/CoopComposition/CoopProcessProof.cs|CoopProcessProof.RecordPlacement|FindFirstObjectByType<BoatController>` (1) -- PER PLAYER -- Trial composition or proof selects the first local body, boat or rider; bind the participant explicitly before expanding the trial.
 - `lookup|App/CoopComposition/CoopProcessProof.cs|CoopProcessProof.RecordPlacement|FindFirstObjectByType<DeckRiderVisual>` (1) -- PER PLAYER -- Trial composition or proof selects the first local body, boat or rider; bind the participant explicitly before expanding the trial.
 - `lookup|App/CoopComposition/CoopReplicaView.cs|CoopReplicaView.LocalPictureDatum|FindFirstObjectByType<BoatController>` (1) -- PER PLAYER -- Trial composition or proof selects the first local body, boat or rider; bind the participant explicitly before expanding the trial.
+- `lookup|App/NpcPotCrewRide.cs|NpcPotCrewRide.HoldingAnOwnLine|FindObjectsByType<BoatMooring>` (1) -- PER PLAYER -- Any held line in the world blocks the step aboard; ask whether the boarding player holds his own boat's line, so another member's rope cannot refuse him.
 - `lookup|App/PersistentHoldProxy.cs|PersistentHoldProxy.Resolve|FindAnyObjectByType<ShipHold>` (1) -- PER PLAYER -- Select the shared hull by stable hull identity or this player's boarding claim; never take an arbitrary boat.
 - `lookup|Boats/AmbientFleetPresenter.cs|AmbientFleetPresenter.EvaluateGate|FindAnyObjectByType<BoatController>` (1) -- PER PLAYER -- Select the shared hull by stable hull identity or this player's boarding claim; never take an arbitrary boat.
+- `service-use|App/NpcPotCrewRide.cs|NpcPotCrewRide.CanBoard|GameServices.PlayerTransform` (1) -- PER PLAYER -- The roster check already takes the acting player's id; resolve that member's body from the same id instead of the one published player transform.
+- `service-use|App/NpcPotCrewRide.cs|NpcPotCrewRide.TryBoard|GameServices.PlayerTransform` (1) -- PER PLAYER -- The roster check already takes the acting player's id; resolve that member's body from the same id instead of the one published player transform.
 - `service-use|Art/BoatSpotlight.cs|BoatSpotlight.PlayerSwitchesThisBeam|GameServices.Helm` (1) -- PER PLAYER -- Use one exclusive helm claim per shared hull plus a separate occupant set.
 - `service-use|Art/WalkerLights.cs|WalkerLights.BoatSpotlightAnswersTheKey|GameServices.Helm` (1) -- PER PLAYER -- Use one exclusive helm claim per shared hull plus a separate occupant set.
 - `service-use|Audio/AudioDirector.cs|AudioDirector.SampleBoat|GameServices.ActiveBoat` (1) -- PER PLAYER -- Resolve which hull this player is aboard; the dory itself stays shared.
@@ -297,6 +301,7 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `service-use|UI/RadarOverlayHost.cs|RadarOverlayHost.Update|GameServices.HelmInstruments` (1) -- PER PLAYER -- Select the named hull's instruments through this player's view or helm claim.
 - `service-use|UI/SounderOverlayHost.cs|SounderOverlayHost.Update|GameServices.HelmInstruments` (1) -- PER PLAYER -- Select the named hull's instruments through this player's view or helm claim.
 - `service-use|World/Campaign/CampaignBarrierDirector.cs|CampaignBarrierDirector.Step|GameServices.Helm` (2) -- PER PLAYER -- Use one exclusive helm claim per shared hull plus a separate occupant set.
+- `static|App/NpcPotCrewRide.cs|NpcPotCrewRide.Instance` (1) -- PER PLAYER -- One rider holds one hand's ride (phase, body, deck position); keep one ride per member keyed by player id while the skipper's boats stay shared.
 - `static|Core/Services/GameServices.cs|GameServices.ActiveBoatFuel` (1) -- PER PLAYER -- Select the hull through the acting player; fuel remains shared hull state.
 - `static|Core/Services/GameServices.cs|GameServices.ActiveBoat` (1) -- PER PLAYER -- Resolve which hull this player is aboard; the dory itself stays shared.
 - `static|Core/Services/GameServices.cs|GameServices.HelmControl` (1) -- PER PLAYER -- Bind input to the player holding the hull's exclusive helm claim.
@@ -433,7 +438,6 @@ Added personal globals are recorded debt from main, not permission to introduce 
 
 ### Notebook, gifts and relationships
 
-- `identity-use|World/WorldInteractor.cs|WorldInteractor.Give|RelationshipGraph.PlayerId` (1) -- PER PLAYER -- Pass the acting player's relationship identity; the graph may remain a shared registry of separately keyed edges.
 - `identity|Core/Relationships/RelationshipGraph.cs|RelationshipGraph.PlayerId` (1) -- PER PLAYER -- Pass the acting player's relationship identity; the graph may remain a shared registry of separately keyed edges.
 - `static|Core/Fishing/CatchRecord.cs|CatchRecords.Log` (1) -- PER PLAYER -- Keep a catch log per player; carry the acting player identity on catch events and record it once.
 - `static|Core/Services/GameServices.cs|GameServices.Relationships` (1) -- SHARED -- The graph can be shared because its edges carry identities; replace fixed player identity at callers, not the whole graph.
@@ -578,7 +582,9 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `static|Core/Clothing/PlayerWardrobe.cs|PlayerWardrobe.DirtCount` (1) -- SHARED -- Shared configuration, enum-size metadata or immutable empty rows; keep individual clothing state in the keyed wardrobe.
 - `static|Core/Clothing/PlayerWardrobe.cs|PlayerWardrobe.NeedCount` (1) -- SHARED -- Shared configuration, enum-size metadata or immutable empty rows; keep individual clothing state in the keyed wardrobe.
 - `static|Core/Config/GameConfig.cs|PlayerZoomSettings.Default` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
+- `static|Core/Crew/IBoatOwnerHulls.cs|EmptyBoatOwnerHulls.Instance` (1) -- SHARED -- This is a stateless fallback provider; retain one instance and keep real personal state outside it.
 - `static|Core/Crew/VoyageSpec.cs|EmptyVoyageCatalog.Instance` (1) -- SHARED -- This is a stateless fallback provider; retain one instance and keep real personal state outside it.
+- `static|Core/Economy/NpcFleetLandings.cs|EmptyNpcFleetLandings.Instance` (1) -- SHARED -- Stateless fallback: no NPC boat lands anything; keep one provider and no personal mutable state here.
 - `static|Core/Environment/IStillWater.cs|EmptyStillWater.Instance` (1) -- SHARED -- This is a stateless fallback provider; retain one instance and keep real personal state outside it.
 - `static|Core/Fishing/ClamShowSettings.cs|ClamShowSettings.Current` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
 - `static|Core/Fishing/IFishBehaviourFacts.cs|EmptyFishBehaviourFacts.Instance` (1) -- SHARED -- This is a stateless fallback provider; retain one instance and keep real personal state outside it.
@@ -593,9 +599,11 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `static|Core/Save/PlayerClothingRows.cs|PlayerClothingRows.None` (1) -- SHARED -- Shared configuration, enum-size metadata or immutable empty rows; keep individual clothing state in the keyed wardrobe.
 - `static|Core/Services/GameServices.cs|GameServices.AudioMix` (1) -- SHARED -- Configuration, definitions or local output settings carry no personal ownership; retain the shared provider.
 - `static|Core/Services/GameServices.cs|GameServices.BirdPresence` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
+- `static|Core/Services/GameServices.cs|GameServices.BoatOwnerHulls` (1) -- SHARED -- Keep world facts shared; which hull each boat owner sails is the same for every player.
 - `static|Core/Services/GameServices.cs|GameServices.CatchFactory` (1) -- SHARED -- Configuration, definitions or local output settings carry no personal ownership; retain the shared provider.
 - `static|Core/Services/GameServices.cs|GameServices.Config` (1) -- SHARED -- Configuration, definitions or local output settings carry no personal ownership; retain the shared provider.
 - `static|Core/Services/GameServices.cs|GameServices.Crew` (1) -- SHARED -- World work or facilities remain shared; give operations an explicit facility, region and actor when necessary.
+- `static|Core/Services/GameServices.cs|GameServices.CrewAboard` (1) -- SHARED -- World work or facilities remain shared; signing on already takes the acting player's id, so keep it keyed by member.
 - `static|Core/Services/GameServices.cs|GameServices.CrossingGate` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
 - `static|Core/Services/GameServices.cs|GameServices.Environment` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
 - `static|Core/Services/GameServices.cs|GameServices.Farm` (1) -- SHARED -- World work or facilities remain shared; give operations an explicit facility, region and actor when necessary.
@@ -605,8 +613,10 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `static|Core/Services/GameServices.cs|GameServices.FishSizes` (1) -- SHARED -- Configuration, definitions or local output settings carry no personal ownership; retain the shared provider.
 - `static|Core/Services/GameServices.cs|GameServices.FoodPerishability` (1) -- SHARED -- Configuration, definitions or local output settings carry no personal ownership; retain the shared provider.
 - `static|Core/Services/GameServices.cs|GameServices.GiftableFacts` (1) -- SHARED -- Configuration, definitions or local output settings carry no personal ownership; retain the shared provider.
+- `static|Core/Services/GameServices.cs|GameServices.HandShare` (1) -- SHARED -- Configuration, definitions or local output settings carry no personal ownership; retain the shared provider.
 - `static|Core/Services/GameServices.cs|GameServices.KitchenPower` (1) -- SHARED -- World work or facilities remain shared; give operations an explicit facility, region and actor when necessary.
 - `static|Core/Services/GameServices.cs|GameServices.Messes` (1) -- SHARED -- World work or facilities remain shared; give operations an explicit facility, region and actor when necessary.
+- `static|Core/Services/GameServices.cs|GameServices.NpcFleetLandings` (1) -- SHARED -- Keep world facts shared; the NPC fleet's landings are a pure function of world seed and day, the same for every player.
 - `static|Core/Services/GameServices.cs|GameServices.RadarContacts` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
 - `static|Core/Services/GameServices.cs|GameServices.ShoreCatch` (1) -- SHARED -- Shared catch-facts provider taking explicit world seed, angler, spot and time slot; retain those inputs.
 - `static|Core/Services/GameServices.cs|GameServices.StillWaterChanged` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
@@ -617,14 +627,18 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `static|Core/Services/GameServices.cs|GameServices.Voyages` (1) -- SHARED -- World work or facilities remain shared; give operations an explicit facility, region and actor when necessary.
 - `static|Core/Services/GameServices.cs|GameServices.WorldFrame` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
 - `static|Core/Services/GameServices.cs|GameServices._birdPresence` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
+- `static|Core/Services/GameServices.cs|GameServices._boatOwnerHulls` (1) -- SHARED -- Keep world facts shared; which hull each boat owner sails is the same for every player.
 - `static|Core/Services/GameServices.cs|GameServices._crew` (1) -- SHARED -- World work or facilities remain shared; give operations an explicit facility, region and actor when necessary.
+- `static|Core/Services/GameServices.cs|GameServices._crewAboard` (1) -- SHARED -- World work or facilities remain shared; signing on already takes the acting player's id, so keep it keyed by member.
 - `static|Core/Services/GameServices.cs|GameServices._crossingGate` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
 - `static|Core/Services/GameServices.cs|GameServices._farm` (1) -- SHARED -- World work or facilities remain shared; give operations an explicit facility, region and actor when necessary.
 - `static|Core/Services/GameServices.cs|GameServices._fishBehaviour` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
 - `static|Core/Services/GameServices.cs|GameServices._fishSchools` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
 - `static|Core/Services/GameServices.cs|GameServices._foodPerishability` (1) -- SHARED -- Configuration, definitions or local output settings carry no personal ownership; retain the shared provider.
+- `static|Core/Services/GameServices.cs|GameServices._handShare` (1) -- SHARED -- Configuration, definitions or local output settings carry no personal ownership; retain the shared provider.
 - `static|Core/Services/GameServices.cs|GameServices._kitchenPower` (1) -- SHARED -- World work or facilities remain shared; give operations an explicit facility, region and actor when necessary.
 - `static|Core/Services/GameServices.cs|GameServices._messes` (1) -- SHARED -- World work or facilities remain shared; give operations an explicit facility, region and actor when necessary.
+- `static|Core/Services/GameServices.cs|GameServices._npcFleetLandings` (1) -- SHARED -- Keep world facts shared; the NPC fleet's landings are a pure function of world seed and day, the same for every player.
 - `static|Core/Services/GameServices.cs|GameServices._radarContacts` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
 - `static|Core/Services/GameServices.cs|GameServices._shoreCatch` (1) -- SHARED -- Shared catch-facts provider taking explicit world seed, angler, spot and time slot; retain those inputs.
 - `static|Core/Services/GameServices.cs|GameServices._stillWater` (1) -- SHARED -- Keep world facts shared; query or register by region so one player's travel cannot replace another region's facts.
@@ -641,6 +655,9 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `static|Fishing/TrapSplashFx.cs|TrapSplashFx._instance` (1) -- SHARED -- This owns rendering resources or effects for a set of world objects; retain shared resources and explicit object or region inputs.
 - `static|Player/FishArtLibrary.cs|FishArtLibrary.Shared` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
 - `static|Player/PlayerFrothPresenter.cs|PlayerFrothPresenter._glyph` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
+- `static|Player/PlayerRodLookDef.cs|PlayerRodLookDef.Shipped` (1) -- SHARED -- The one shipped rod-look asset, loaded once from Resources; immutable content every player draws with, no player-state split is needed.
+- `static|Player/PlayerRodLookDef.cs|PlayerRodLookDef.s_shipped` (1) -- SHARED -- The one shipped rod-look asset, loaded once from Resources; immutable content every player draws with, no player-state split is needed.
+- `static|Player/PlayerRodLookDef.cs|PlayerRodLookDef.s_shippedLoaded` (1) -- SHARED -- Records only that the shared rod-look asset was looked up; it never selects a player.
 - `static|Player/PlayerWalkController.cs|PlayerWalkController.WalkCycle` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
 - `static|UI/ChooserAxisRepeat.cs|ChooserAxisTuning.Current` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
 - `static|World/Beach/BeachLifeDirector.cs|BeachLifeDirector.Instance` (1) -- SHARED -- This owns world objects or facts; use a session or region registry when both players occupy different places.
