@@ -7,7 +7,7 @@
   "version": "1.1.0",
   "fitOut": {
    "global": "NmcFishPlantFitOut",
-   "version": "1.0.0",
+   "version": "1.1.0",
    "installs": "itself, when loaded after nmcFishPlant.js"
   },
   "scripts": [
@@ -25,7 +25,7 @@
    },
    {
     "path": "nmcFishPlantFitOut.js",
-    "sha256Lf": "e5b12b491fdb66eb7e3456af9cfc76d579cabd9ce23a5d2dcaef3e72cf59b21a"
+    "sha256Lf": "8f424bea7fde4b3e85420c5207fe5465566fcb50585415ce3d0910953e706174"
    }
   ]
  },
@@ -6371,6 +6371,3078 @@
       },
       "light": null,
       "notes": "Long side east-west (local x). Seats both sides. The break on the table is dressing; o.dressed false for a bare table.",
+      "bake": {
+       "facings": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "plantRail",
+   "id": "structure.nmc_plant_rail",
+   "scene": null,
+   "sceneEntry": null,
+   "why": "the DeliveryEdgeRail (10 m) and ReturnsRail (7.85 m) blocks: runs end to end",
+   "options": {
+    "len": 2.5
+   },
+   "gameplay": {
+    "schema": "hidden-harbours/nmc-set-piece@1",
+    "generatedBy": "NmcFishPlant 1.1.0",
+    "key": "plantRail",
+    "id": "structure.nmc_plant_rail",
+    "name": "Safety rail",
+    "defType": "SetPieceDef",
+    "scene": null,
+    "units": "metres, the piece’s own frame: +x right, +y the show face, +z up from its ground point (the pivot)",
+    "bounds": {
+     "x": [
+      -1.32,
+      1.32
+     ],
+     "y": [
+      -0.07,
+      0.07
+     ],
+     "z": [
+      0,
+      1.125
+     ]
+    },
+    "layer": "raised",
+    "walk": "solid",
+    "mount": "ground",
+    "colliders": [
+     {
+      "type": "polygon",
+      "blocks": "walk",
+      "pts": [
+       [
+        -1.31,
+        -0.08
+       ],
+       [
+        1.31,
+        -0.08
+       ],
+       [
+        1.31,
+        0.08
+       ],
+       [
+        -1.31,
+        0.08
+       ]
+      ]
+     }
+    ],
+    "facings": [
+     {
+      "dir": 0,
+      "showFaces": "N",
+      "bearingDeg": 0,
+      "cameraSees": "its back"
+     },
+     {
+      "dir": 1,
+      "showFaces": "NW",
+      "bearingDeg": 315,
+      "cameraSees": "its back"
+     },
+     {
+      "dir": 2,
+      "showFaces": "W",
+      "bearingDeg": 270,
+      "cameraSees": "the show face, edge-on or at a diagonal"
+     },
+     {
+      "dir": 3,
+      "showFaces": "SW",
+      "bearingDeg": 225,
+      "cameraSees": "the show face"
+     },
+     {
+      "dir": 4,
+      "showFaces": "S",
+      "bearingDeg": 180,
+      "cameraSees": "the show face"
+     },
+     {
+      "dir": 5,
+      "showFaces": "SE",
+      "bearingDeg": 135,
+      "cameraSees": "the show face"
+     },
+     {
+      "dir": 6,
+      "showFaces": "E",
+      "bearingDeg": 90,
+      "cameraSees": "the show face, edge-on or at a diagonal"
+     },
+     {
+      "dir": 7,
+      "showFaces": "NE",
+      "bearingDeg": 45,
+      "cameraSees": "its back"
+     }
+    ],
+    "cells": [
+     {
+      "dir": 0,
+      "w": 92,
+      "h": 37,
+      "pivot": [
+       46,
+       32
+      ]
+     },
+     {
+      "dir": 1,
+      "w": 70,
+      "h": 74,
+      "pivot": [
+       35,
+       50
+      ]
+     },
+     {
+      "dir": 2,
+      "w": 12,
+      "h": 88,
+      "pivot": [
+       6,
+       57
+      ]
+     },
+     {
+      "dir": 3,
+      "w": 70,
+      "h": 74,
+      "pivot": [
+       35,
+       50
+      ]
+     },
+     {
+      "dir": 4,
+      "w": 92,
+      "h": 37,
+      "pivot": [
+       46,
+       32
+      ]
+     },
+     {
+      "dir": 5,
+      "w": 70,
+      "h": 74,
+      "pivot": [
+       35,
+       50
+      ]
+     },
+     {
+      "dir": 6,
+      "w": 12,
+      "h": 88,
+      "pivot": [
+       6,
+       57
+      ]
+     },
+     {
+      "dir": 7,
+      "w": 70,
+      "h": 74,
+      "pivot": [
+       35,
+       50
+      ]
+     }
+    ],
+    "anchors": {
+     "endA": [
+      -1.25,
+      0,
+      0
+     ],
+     "endB": [
+      1.25,
+      0,
+      0
+     ],
+     "lean": [
+      0,
+      0.4,
+      0
+     ],
+     "px": {
+      "endA": [
+       86,
+       32
+      ],
+      "endB": [
+       6,
+       32
+      ],
+      "lean": [
+       46,
+       40.2
+      ]
+     }
+    },
+    "options": {
+     "len": 2.5
+    },
+    "light": null,
+    "notes": "Long side local x. The DeliveryEdgeRail block (10 m north to south at shell x 16): four at len 2.5, turned to dir 2 or 6. The ReturnsRail block (7.85 m east to west at y 2): three at len 2.62, dir 4. The public side is +y (lean).",
+    "bake": {
+     "facings": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   },
+   "variants": []
+  },
+  {
+   "key": "plantOfficeCounter",
+   "id": "prop.nmc_plant_office_counter",
+   "scene": null,
+   "sceneEntry": null,
+   "why": "the OfficeCounter block (3 x 0.7 m), facing the reception",
+   "options": {
+    "len": 3,
+    "dressed": true
+   },
+   "gameplay": {
+    "schema": "hidden-harbours/nmc-set-piece@1",
+    "generatedBy": "NmcFishPlant 1.1.0",
+    "key": "plantOfficeCounter",
+    "id": "prop.nmc_plant_office_counter",
+    "name": "Office counter",
+    "defType": "SetPieceDef",
+    "scene": null,
+    "units": "metres, the piece’s own frame: +x right, +y the show face, +z up from its ground point (the pivot)",
+    "bounds": {
+     "x": [
+      -1.53,
+      1.53
+     ],
+     "y": [
+      -0.38,
+      0.38
+     ],
+     "z": [
+      0,
+      1.33
+     ]
+    },
+    "layer": "raised",
+    "walk": "solid",
+    "mount": "ground",
+    "colliders": [
+     {
+      "type": "polygon",
+      "blocks": "walk",
+      "pts": [
+       [
+        -1.53,
+        -0.38
+       ],
+       [
+        1.53,
+        -0.38
+       ],
+       [
+        1.53,
+        0.38
+       ],
+       [
+        -1.53,
+        0.38
+       ]
+      ]
+     }
+    ],
+    "facings": [
+     {
+      "dir": 0,
+      "showFaces": "N",
+      "bearingDeg": 0,
+      "cameraSees": "its back"
+     },
+     {
+      "dir": 1,
+      "showFaces": "NW",
+      "bearingDeg": 315,
+      "cameraSees": "its back"
+     },
+     {
+      "dir": 2,
+      "showFaces": "W",
+      "bearingDeg": 270,
+      "cameraSees": "the show face, edge-on or at a diagonal"
+     },
+     {
+      "dir": 3,
+      "showFaces": "SW",
+      "bearingDeg": 225,
+      "cameraSees": "the show face"
+     },
+     {
+      "dir": 4,
+      "showFaces": "S",
+      "bearingDeg": 180,
+      "cameraSees": "the show face"
+     },
+     {
+      "dir": 5,
+      "showFaces": "SE",
+      "bearingDeg": 135,
+      "cameraSees": "the show face"
+     },
+     {
+      "dir": 6,
+      "showFaces": "E",
+      "bearingDeg": 90,
+      "cameraSees": "the show face, edge-on or at a diagonal"
+     },
+     {
+      "dir": 7,
+      "showFaces": "NE",
+      "bearingDeg": 45,
+      "cameraSees": "its back"
+     }
+    ],
+    "cells": [
+     {
+      "dir": 0,
+      "w": 105,
+      "h": 47,
+      "pivot": [
+       52,
+       37
+      ]
+     },
+     {
+      "dir": 1,
+      "w": 94,
+      "h": 86,
+      "pivot": [
+       47,
+       57
+      ]
+     },
+     {
+      "dir": 2,
+      "w": 32,
+      "h": 94,
+      "pivot": [
+       16,
+       60
+      ]
+     },
+     {
+      "dir": 3,
+      "w": 94,
+      "h": 86,
+      "pivot": [
+       47,
+       57
+      ]
+     },
+     {
+      "dir": 4,
+      "w": 105,
+      "h": 52,
+      "pivot": [
+       52,
+       42
+      ]
+     },
+     {
+      "dir": 5,
+      "w": 94,
+      "h": 86,
+      "pivot": [
+       47,
+       57
+      ]
+     },
+     {
+      "dir": 6,
+      "w": 32,
+      "h": 94,
+      "pivot": [
+       16,
+       60
+      ]
+     },
+     {
+      "dir": 7,
+      "w": 94,
+      "h": 86,
+      "pivot": [
+       47,
+       57
+      ]
+     }
+    ],
+    "anchors": {
+     "customer": [
+      0,
+      0.85,
+      0
+     ],
+     "clerk": [
+      0,
+      -0.7,
+      0
+     ],
+     "px": {
+      "customer": [
+       52,
+       59.5
+      ],
+      "clerk": [
+       52,
+       27.6
+      ]
+     }
+    },
+    "options": {
+     "len": 3,
+     "dressed": true
+    },
+    "light": null,
+    "notes": "The OfficeCounter block (3 x 0.7 m, north to south at shell x 16.5): one at len 3, dir 6, the customer side (+y) on the reception. Dressing only: the register takes no money.",
+    "bake": {
+     "facings": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   },
+   "variants": [
+    {
+     "name": "dressed=false",
+     "sceneEntry": null,
+     "options": {
+      "len": 3,
+      "dressed": false
+     },
+     "gameplay": {
+      "schema": "hidden-harbours/nmc-set-piece@1",
+      "generatedBy": "NmcFishPlant 1.1.0",
+      "key": "plantOfficeCounter",
+      "id": "prop.nmc_plant_office_counter",
+      "name": "Office counter",
+      "defType": "SetPieceDef",
+      "scene": null,
+      "units": "metres, the piece’s own frame: +x right, +y the show face, +z up from its ground point (the pivot)",
+      "bounds": {
+       "x": [
+        -1.53,
+        1.53
+       ],
+       "y": [
+        -0.38,
+        0.38
+       ],
+       "z": [
+        0,
+        1.03
+       ]
+      },
+      "layer": "raised",
+      "walk": "solid",
+      "mount": "ground",
+      "colliders": [
+       {
+        "type": "polygon",
+        "blocks": "walk",
+        "pts": [
+         [
+          -1.53,
+          -0.38
+         ],
+         [
+          1.53,
+          -0.38
+         ],
+         [
+          1.53,
+          0.38
+         ],
+         [
+          -1.53,
+          0.38
+         ]
+        ]
+       }
+      ],
+      "facings": [
+       {
+        "dir": 0,
+        "showFaces": "N",
+        "bearingDeg": 0,
+        "cameraSees": "its back"
+       },
+       {
+        "dir": 1,
+        "showFaces": "NW",
+        "bearingDeg": 315,
+        "cameraSees": "its back"
+       },
+       {
+        "dir": 2,
+        "showFaces": "W",
+        "bearingDeg": 270,
+        "cameraSees": "the show face, edge-on or at a diagonal"
+       },
+       {
+        "dir": 3,
+        "showFaces": "SW",
+        "bearingDeg": 225,
+        "cameraSees": "the show face"
+       },
+       {
+        "dir": 4,
+        "showFaces": "S",
+        "bearingDeg": 180,
+        "cameraSees": "the show face"
+       },
+       {
+        "dir": 5,
+        "showFaces": "SE",
+        "bearingDeg": 135,
+        "cameraSees": "the show face"
+       },
+       {
+        "dir": 6,
+        "showFaces": "E",
+        "bearingDeg": 90,
+        "cameraSees": "the show face, edge-on or at a diagonal"
+       },
+       {
+        "dir": 7,
+        "showFaces": "NE",
+        "bearingDeg": 45,
+        "cameraSees": "its back"
+       }
+      ],
+      "cells": [
+       {
+        "dir": 0,
+        "w": 105,
+        "h": 47,
+        "pivot": [
+         52,
+         37
+        ]
+       },
+       {
+        "dir": 1,
+        "w": 94,
+        "h": 86,
+        "pivot": [
+         47,
+         57
+        ]
+       },
+       {
+        "dir": 2,
+        "w": 32,
+        "h": 94,
+        "pivot": [
+         16,
+         60
+        ]
+       },
+       {
+        "dir": 3,
+        "w": 94,
+        "h": 86,
+        "pivot": [
+         47,
+         57
+        ]
+       },
+       {
+        "dir": 4,
+        "w": 105,
+        "h": 46,
+        "pivot": [
+         52,
+         37
+        ]
+       },
+       {
+        "dir": 5,
+        "w": 94,
+        "h": 86,
+        "pivot": [
+         47,
+         57
+        ]
+       },
+       {
+        "dir": 6,
+        "w": 32,
+        "h": 94,
+        "pivot": [
+         16,
+         60
+        ]
+       },
+       {
+        "dir": 7,
+        "w": 94,
+        "h": 86,
+        "pivot": [
+         47,
+         57
+        ]
+       }
+      ],
+      "anchors": {
+       "customer": [
+        0,
+        0.85,
+        0
+       ],
+       "clerk": [
+        0,
+        -0.7,
+        0
+       ],
+       "px": {
+        "customer": [
+         52,
+         54.5
+        ],
+        "clerk": [
+         52,
+         22.6
+        ]
+       }
+      },
+      "options": {
+       "len": 3,
+       "dressed": false
+      },
+      "light": null,
+      "notes": "The OfficeCounter block (3 x 0.7 m, north to south at shell x 16.5): one at len 3, dir 6, the customer side (+y) on the reception. Dressing only: the register takes no money.",
+      "bake": {
+       "facings": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "plantReceptionBench",
+   "id": "prop.nmc_plant_reception_bench",
+   "scene": null,
+   "sceneEntry": null,
+   "why": "the ReceptionBench block (2 x 0.5 m)",
+   "options": {
+    "len": 2
+   },
+   "gameplay": {
+    "schema": "hidden-harbours/nmc-set-piece@1",
+    "generatedBy": "NmcFishPlant 1.1.0",
+    "key": "plantReceptionBench",
+    "id": "prop.nmc_plant_reception_bench",
+    "name": "Reception bench",
+    "defType": "SetPieceDef",
+    "scene": null,
+    "units": "metres, the piece’s own frame: +x right, +y the show face, +z up from its ground point (the pivot)",
+    "bounds": {
+     "x": [
+      -1,
+      1
+     ],
+     "y": [
+      -0.21,
+      0.22
+     ],
+     "z": [
+      0,
+      0.88
+     ]
+    },
+    "layer": "raised",
+    "walk": "solid",
+    "mount": "ground",
+    "colliders": [
+     {
+      "type": "polygon",
+      "blocks": "walk",
+      "pts": [
+       [
+        -1,
+        -0.25
+       ],
+       [
+        1,
+        -0.25
+       ],
+       [
+        1,
+        0.25
+       ],
+       [
+        -1,
+        0.25
+       ]
+      ]
+     }
+    ],
+    "facings": [
+     {
+      "dir": 0,
+      "showFaces": "N",
+      "bearingDeg": 0,
+      "cameraSees": "its back"
+     },
+     {
+      "dir": 1,
+      "showFaces": "NW",
+      "bearingDeg": 315,
+      "cameraSees": "its back"
+     },
+     {
+      "dir": 2,
+      "showFaces": "W",
+      "bearingDeg": 270,
+      "cameraSees": "the show face, edge-on or at a diagonal"
+     },
+     {
+      "dir": 3,
+      "showFaces": "SW",
+      "bearingDeg": 225,
+      "cameraSees": "the show face"
+     },
+     {
+      "dir": 4,
+      "showFaces": "S",
+      "bearingDeg": 180,
+      "cameraSees": "the show face"
+     },
+     {
+      "dir": 5,
+      "showFaces": "SE",
+      "bearingDeg": 135,
+      "cameraSees": "the show face"
+     },
+     {
+      "dir": 6,
+      "showFaces": "E",
+      "bearingDeg": 90,
+      "cameraSees": "the show face, edge-on or at a diagonal"
+     },
+     {
+      "dir": 7,
+      "showFaces": "NE",
+      "bearingDeg": 45,
+      "cameraSees": "its back"
+     }
+    ],
+    "cells": [
+     {
+      "dir": 0,
+      "w": 71,
+      "h": 30,
+      "pivot": [
+       35,
+       22
+      ]
+     },
+     {
+      "dir": 1,
+      "w": 62,
+      "h": 56,
+      "pivot": [
+       31,
+       36
+      ]
+     },
+     {
+      "dir": 2,
+      "w": 21,
+      "h": 66,
+      "pivot": [
+       11,
+       44
+      ]
+     },
+     {
+      "dir": 3,
+      "w": 62,
+      "h": 61,
+      "pivot": [
+       31,
+       41
+      ]
+     },
+     {
+      "dir": 4,
+      "w": 71,
+      "h": 37,
+      "pivot": [
+       35,
+       29
+      ]
+     },
+     {
+      "dir": 5,
+      "w": 62,
+      "h": 61,
+      "pivot": [
+       31,
+       41
+      ]
+     },
+     {
+      "dir": 6,
+      "w": 21,
+      "h": 66,
+      "pivot": [
+       10,
+       44
+      ]
+     },
+     {
+      "dir": 7,
+      "w": 62,
+      "h": 56,
+      "pivot": [
+       31,
+       36
+      ]
+     }
+    ],
+    "anchors": {
+     "seat": [
+      0,
+      0.1,
+      0.45
+     ],
+     "px": {
+      "seat": [
+       35,
+       20
+      ]
+     }
+    },
+    "options": {
+     "len": 2
+    },
+    "light": null,
+    "notes": "The ReceptionBench block (2 x 0.5 m on the reception’s south wall): one, dir 0, the seat facing the counter.",
+    "bake": {
+     "facings": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   },
+   "variants": []
+  },
+  {
+   "key": "plantPackingTable",
+   "id": "prop.nmc_plant_packing_table",
+   "scene": null,
+   "sceneEntry": null,
+   "why": "the PackingTableA and B blocks (4 x 1.5 m each)",
+   "options": {
+    "len": 4,
+    "dressed": true
+   },
+   "gameplay": {
+    "schema": "hidden-harbours/nmc-set-piece@1",
+    "generatedBy": "NmcFishPlant 1.1.0",
+    "key": "plantPackingTable",
+    "id": "prop.nmc_plant_packing_table",
+    "name": "Packing table",
+    "defType": "SetPieceDef",
+    "scene": null,
+    "units": "metres, the piece’s own frame: +x right, +y the show face, +z up from its ground point (the pivot)",
+    "bounds": {
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -0.75,
+      0.75
+     ],
+     "z": [
+      0,
+      1.145
+     ]
+    },
+    "layer": "raised",
+    "walk": "solid",
+    "mount": "ground",
+    "colliders": [
+     {
+      "type": "polygon",
+      "blocks": "walk",
+      "pts": [
+       [
+        -2,
+        -0.75
+       ],
+       [
+        2,
+        -0.75
+       ],
+       [
+        2,
+        0.75
+       ],
+       [
+        -2,
+        0.75
+       ]
+      ]
+     }
+    ],
+    "facings": [
+     {
+      "dir": 0,
+      "showFaces": "N",
+      "bearingDeg": 0,
+      "cameraSees": "its back"
+     },
+     {
+      "dir": 1,
+      "showFaces": "NW",
+      "bearingDeg": 315,
+      "cameraSees": "its back"
+     },
+     {
+      "dir": 2,
+      "showFaces": "W",
+      "bearingDeg": 270,
+      "cameraSees": "the show face, edge-on or at a diagonal"
+     },
+     {
+      "dir": 3,
+      "showFaces": "SW",
+      "bearingDeg": 225,
+      "cameraSees": "the show face"
+     },
+     {
+      "dir": 4,
+      "showFaces": "S",
+      "bearingDeg": 180,
+      "cameraSees": "the show face"
+     },
+     {
+      "dir": 5,
+      "showFaces": "SE",
+      "bearingDeg": 135,
+      "cameraSees": "the show face"
+     },
+     {
+      "dir": 6,
+      "showFaces": "E",
+      "bearingDeg": 90,
+      "cameraSees": "the show face, edge-on or at a diagonal"
+     },
+     {
+      "dir": 7,
+      "showFaces": "NE",
+      "bearingDeg": 45,
+      "cameraSees": "its back"
+     }
+    ],
+    "cells": [
+     {
+      "dir": 0,
+      "w": 135,
+      "h": 60,
+      "pivot": [
+       67,
+       42
+      ]
+     },
+     {
+      "dir": 1,
+      "w": 132,
+      "h": 109,
+      "pivot": [
+       66,
+       66
+      ]
+     },
+     {
+      "dir": 2,
+      "w": 56,
+      "h": 111,
+      "pivot": [
+       28,
+       67
+      ]
+     },
+     {
+      "dir": 3,
+      "w": 132,
+      "h": 109,
+      "pivot": [
+       66,
+       66
+      ]
+     },
+     {
+      "dir": 4,
+      "w": 135,
+      "h": 60,
+      "pivot": [
+       67,
+       42
+      ]
+     },
+     {
+      "dir": 5,
+      "w": 132,
+      "h": 109,
+      "pivot": [
+       66,
+       66
+      ]
+     },
+     {
+      "dir": 6,
+      "w": 56,
+      "h": 111,
+      "pivot": [
+       28,
+       67
+      ]
+     },
+     {
+      "dir": 7,
+      "w": 132,
+      "h": 109,
+      "pivot": [
+       66,
+       66
+      ]
+     }
+    ],
+    "anchors": {
+     "packerN": [
+      0,
+      -1.05,
+      0
+     ],
+     "packerS": [
+      0,
+      1.05,
+      0
+     ],
+     "px": {
+      "packerN": [
+       67,
+       20.4
+      ],
+      "packerS": [
+       67,
+       63.6
+      ]
+     }
+    },
+    "options": {
+     "len": 4,
+     "dressed": true
+    },
+    "light": null,
+    "notes": "The PackingTableA and B blocks (4 x 1.5 m each): one each at len 4, dir 4. Packers work both long sides. The cartons are a picture of a shift, not stock.",
+    "bake": {
+     "facings": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   },
+   "variants": [
+    {
+     "name": "dressed=false",
+     "sceneEntry": null,
+     "options": {
+      "len": 4,
+      "dressed": false
+     },
+     "gameplay": {
+      "schema": "hidden-harbours/nmc-set-piece@1",
+      "generatedBy": "NmcFishPlant 1.1.0",
+      "key": "plantPackingTable",
+      "id": "prop.nmc_plant_packing_table",
+      "name": "Packing table",
+      "defType": "SetPieceDef",
+      "scene": null,
+      "units": "metres, the piece’s own frame: +x right, +y the show face, +z up from its ground point (the pivot)",
+      "bounds": {
+       "x": [
+        -2,
+        2
+       ],
+       "y": [
+        -0.75,
+        0.75
+       ],
+       "z": [
+        0,
+        0.93
+       ]
+      },
+      "layer": "raised",
+      "walk": "solid",
+      "mount": "ground",
+      "colliders": [
+       {
+        "type": "polygon",
+        "blocks": "walk",
+        "pts": [
+         [
+          -2,
+          -0.75
+         ],
+         [
+          2,
+          -0.75
+         ],
+         [
+          2,
+          0.75
+         ],
+         [
+          -2,
+          0.75
+         ]
+        ]
+       }
+      ],
+      "facings": [
+       {
+        "dir": 0,
+        "showFaces": "N",
+        "bearingDeg": 0,
+        "cameraSees": "its back"
+       },
+       {
+        "dir": 1,
+        "showFaces": "NW",
+        "bearingDeg": 315,
+        "cameraSees": "its back"
+       },
+       {
+        "dir": 2,
+        "showFaces": "W",
+        "bearingDeg": 270,
+        "cameraSees": "the show face, edge-on or at a diagonal"
+       },
+       {
+        "dir": 3,
+        "showFaces": "SW",
+        "bearingDeg": 225,
+        "cameraSees": "the show face"
+       },
+       {
+        "dir": 4,
+        "showFaces": "S",
+        "bearingDeg": 180,
+        "cameraSees": "the show face"
+       },
+       {
+        "dir": 5,
+        "showFaces": "SE",
+        "bearingDeg": 135,
+        "cameraSees": "the show face"
+       },
+       {
+        "dir": 6,
+        "showFaces": "E",
+        "bearingDeg": 90,
+        "cameraSees": "the show face, edge-on or at a diagonal"
+       },
+       {
+        "dir": 7,
+        "showFaces": "NE",
+        "bearingDeg": 45,
+        "cameraSees": "its back"
+       }
+      ],
+      "cells": [
+       {
+        "dir": 0,
+        "w": 135,
+        "h": 60,
+        "pivot": [
+         67,
+         42
+        ]
+       },
+       {
+        "dir": 1,
+        "w": 132,
+        "h": 109,
+        "pivot": [
+         66,
+         66
+        ]
+       },
+       {
+        "dir": 2,
+        "w": 56,
+        "h": 111,
+        "pivot": [
+         28,
+         67
+        ]
+       },
+       {
+        "dir": 3,
+        "w": 132,
+        "h": 109,
+        "pivot": [
+         66,
+         66
+        ]
+       },
+       {
+        "dir": 4,
+        "w": 135,
+        "h": 60,
+        "pivot": [
+         67,
+         42
+        ]
+       },
+       {
+        "dir": 5,
+        "w": 132,
+        "h": 109,
+        "pivot": [
+         66,
+         66
+        ]
+       },
+       {
+        "dir": 6,
+        "w": 56,
+        "h": 111,
+        "pivot": [
+         28,
+         67
+        ]
+       },
+       {
+        "dir": 7,
+        "w": 132,
+        "h": 109,
+        "pivot": [
+         66,
+         66
+        ]
+       }
+      ],
+      "anchors": {
+       "packerN": [
+        0,
+        -1.05,
+        0
+       ],
+       "packerS": [
+        0,
+        1.05,
+        0
+       ],
+       "px": {
+        "packerN": [
+         67,
+         20.4
+        ],
+        "packerS": [
+         67,
+         63.6
+        ]
+       }
+      },
+      "options": {
+       "len": 4,
+       "dressed": false
+      },
+      "light": null,
+      "notes": "The PackingTableA and B blocks (4 x 1.5 m each): one each at len 4, dir 4. Packers work both long sides. The cartons are a picture of a shift, not stock.",
+      "bake": {
+       "facings": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "plantColdStoreDoor",
+   "id": "structure.nmc_plant_cold_store_door",
+   "scene": null,
+   "sceneEntry": null,
+   "why": "the ColdStoreDoorA and B blocks, cut at the cutaway height",
+   "options": {
+    "open": false,
+    "cut": 1.1
+   },
+   "gameplay": {
+    "schema": "hidden-harbours/nmc-set-piece@1",
+    "generatedBy": "NmcFishPlant 1.1.0",
+    "key": "plantColdStoreDoor",
+    "id": "structure.nmc_plant_cold_store_door",
+    "name": "Cold store door",
+    "defType": "SetPieceDef",
+    "scene": null,
+    "units": "metres, the piece’s own frame: +x right, +y the show face, +z up from its ground point (the pivot)",
+    "bounds": {
+     "x": [
+      -1.574,
+      1.574
+     ],
+     "y": [
+      -0.12,
+      0.424
+     ],
+     "z": [
+      0,
+      1.1
+     ]
+    },
+    "layer": "raised",
+    "walk": "solid",
+    "mount": "ground",
+    "colliders": [
+     {
+      "type": "polygon",
+      "blocks": "walk",
+      "pts": [
+       [
+        -1.3,
+        -0.12
+       ],
+       [
+        1.3,
+        -0.12
+       ],
+       [
+        1.3,
+        0.2
+       ],
+       [
+        -1.3,
+        0.2
+       ]
+      ]
+     },
+     {
+      "type": "polygon",
+      "blocks": "walk",
+      "pts": [
+       [
+        -1.58,
+        0.28
+       ],
+       [
+        -1.42,
+        0.28
+       ],
+       [
+        -1.42,
+        0.42
+       ],
+       [
+        -1.58,
+        0.42
+       ]
+      ]
+     },
+     {
+      "type": "polygon",
+      "blocks": "walk",
+      "pts": [
+       [
+        1.42,
+        0.28
+       ],
+       [
+        1.58,
+        0.28
+       ],
+       [
+        1.58,
+        0.42
+       ],
+       [
+        1.42,
+        0.42
+       ]
+      ]
+     }
+    ],
+    "facings": [
+     {
+      "dir": 0,
+      "showFaces": "N",
+      "bearingDeg": 0,
+      "cameraSees": "its back"
+     },
+     {
+      "dir": 1,
+      "showFaces": "NW",
+      "bearingDeg": 315,
+      "cameraSees": "its back"
+     },
+     {
+      "dir": 2,
+      "showFaces": "W",
+      "bearingDeg": 270,
+      "cameraSees": "the show face, edge-on or at a diagonal"
+     },
+     {
+      "dir": 3,
+      "showFaces": "SW",
+      "bearingDeg": 225,
+      "cameraSees": "the show face"
+     },
+     {
+      "dir": 4,
+      "showFaces": "S",
+      "bearingDeg": 180,
+      "cameraSees": "the show face"
+     },
+     {
+      "dir": 5,
+      "showFaces": "SE",
+      "bearingDeg": 135,
+      "cameraSees": "the show face"
+     },
+     {
+      "dir": 6,
+      "showFaces": "E",
+      "bearingDeg": 90,
+      "cameraSees": "the show face, edge-on or at a diagonal"
+     },
+     {
+      "dir": 7,
+      "showFaces": "NE",
+      "bearingDeg": 45,
+      "cameraSees": "its back"
+     }
+    ],
+    "cells": [
+     {
+      "dir": 0,
+      "w": 108,
+      "h": 43,
+      "pivot": [
+       54,
+       37
+      ]
+     },
+     {
+      "dir": 1,
+      "w": 84,
+      "h": 81,
+      "pivot": [
+       48,
+       56
+      ]
+     },
+     {
+      "dir": 2,
+      "w": 25,
+      "h": 97,
+      "pivot": [
+       17,
+       60
+      ]
+     },
+     {
+      "dir": 3,
+      "w": 84,
+      "h": 84,
+      "pivot": [
+       48,
+       51
+      ]
+     },
+     {
+      "dir": 4,
+      "w": 108,
+      "h": 46,
+      "pivot": [
+       54,
+       33
+      ]
+     },
+     {
+      "dir": 5,
+      "w": 84,
+      "h": 84,
+      "pivot": [
+       36,
+       51
+      ]
+     },
+     {
+      "dir": 6,
+      "w": 25,
+      "h": 97,
+      "pivot": [
+       7,
+       60
+      ]
+     },
+     {
+      "dir": 7,
+      "w": 84,
+      "h": 81,
+      "pivot": [
+       36,
+       56
+      ]
+     }
+    ],
+    "anchors": {
+     "through": [
+      0,
+      1,
+      0
+     ],
+     "cold": [
+      0,
+      -1,
+      0
+     ],
+     "px": {
+      "through": [
+       54,
+       53.6
+      ],
+      "cold": [
+       54,
+       12.4
+      ]
+     }
+    },
+    "options": {
+     "open": false,
+     "cut": 1.1
+    },
+    "light": null,
+    "notes": "The ColdStoreDoorA and B blocks (2.4 m openings in the cold store wall at shell x -10): one each, dir 6, the working side (+y) on the lines. The wall itself is the cutaway’s, cut at 1.1 m; this piece stops there too unless o.cut is 0.",
+    "bake": {
+     "facings": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   },
+   "variants": [
+    {
+     "name": "open=true",
+     "sceneEntry": null,
+     "options": {
+      "open": true,
+      "cut": 1.1
+     },
+     "gameplay": {
+      "schema": "hidden-harbours/nmc-set-piece@1",
+      "generatedBy": "NmcFishPlant 1.1.0",
+      "key": "plantColdStoreDoor",
+      "id": "structure.nmc_plant_cold_store_door",
+      "name": "Cold store door",
+      "defType": "SetPieceDef",
+      "scene": null,
+      "units": "metres, the piece’s own frame: +x right, +y the show face, +z up from its ground point (the pivot)",
+      "bounds": {
+       "x": [
+        -1.574,
+        3.75
+       ],
+       "y": [
+        -0.12,
+        0.424
+       ],
+       "z": [
+        0,
+        1.1
+       ]
+      },
+      "layer": "raised",
+      "walk": "solid",
+      "mount": "ground",
+      "colliders": [
+       {
+        "type": "polygon",
+        "blocks": "walk",
+        "pts": [
+         [
+          -1.3,
+          -0.12
+         ],
+         [
+          3.8,
+          -0.12
+         ],
+         [
+          3.8,
+          0.2
+         ],
+         [
+          -1.3,
+          0.2
+         ]
+        ]
+       },
+       {
+        "type": "polygon",
+        "blocks": "walk",
+        "pts": [
+         [
+          -1.58,
+          0.28
+         ],
+         [
+          -1.42,
+          0.28
+         ],
+         [
+          -1.42,
+          0.42
+         ],
+         [
+          -1.58,
+          0.42
+         ]
+        ]
+       },
+       {
+        "type": "polygon",
+        "blocks": "walk",
+        "pts": [
+         [
+          1.42,
+          0.28
+         ],
+         [
+          1.58,
+          0.28
+         ],
+         [
+          1.58,
+          0.42
+         ],
+         [
+          1.42,
+          0.42
+         ]
+        ]
+       }
+      ],
+      "facings": [
+       {
+        "dir": 0,
+        "showFaces": "N",
+        "bearingDeg": 0,
+        "cameraSees": "its back"
+       },
+       {
+        "dir": 1,
+        "showFaces": "NW",
+        "bearingDeg": 315,
+        "cameraSees": "its back"
+       },
+       {
+        "dir": 2,
+        "showFaces": "W",
+        "bearingDeg": 270,
+        "cameraSees": "the show face, edge-on or at a diagonal"
+       },
+       {
+        "dir": 3,
+        "showFaces": "SW",
+        "bearingDeg": 225,
+        "cameraSees": "the show face"
+       },
+       {
+        "dir": 4,
+        "showFaces": "S",
+        "bearingDeg": 180,
+        "cameraSees": "the show face"
+       },
+       {
+        "dir": 5,
+        "showFaces": "SE",
+        "bearingDeg": 135,
+        "cameraSees": "the show face"
+       },
+       {
+        "dir": 6,
+        "showFaces": "E",
+        "bearingDeg": 90,
+        "cameraSees": "the show face, edge-on or at a diagonal"
+       },
+       {
+        "dir": 7,
+        "showFaces": "NE",
+        "bearingDeg": 45,
+        "cameraSees": "its back"
+       }
+      ],
+      "cells": [
+       {
+        "dir": 0,
+        "w": 178,
+        "h": 43,
+        "pivot": [
+         54,
+         37
+        ]
+       },
+       {
+        "dir": 1,
+        "w": 135,
+        "h": 112,
+        "pivot": [
+         48,
+         87
+        ]
+       },
+       {
+        "dir": 2,
+        "w": 25,
+        "h": 144,
+        "pivot": [
+         17,
+         108
+        ]
+       },
+       {
+        "dir": 3,
+        "w": 128,
+        "h": 117,
+        "pivot": [
+         92,
+         84
+        ]
+       },
+       {
+        "dir": 4,
+        "w": 178,
+        "h": 46,
+        "pivot": [
+         123,
+         33
+        ]
+       },
+       {
+        "dir": 5,
+        "w": 135,
+        "h": 111,
+        "pivot": [
+         87,
+         51
+        ]
+       },
+       {
+        "dir": 6,
+        "w": 25,
+        "h": 141,
+        "pivot": [
+         7,
+         60
+        ]
+       },
+       {
+        "dir": 7,
+        "w": 128,
+        "h": 114,
+        "pivot": [
+         36,
+         56
+        ]
+       }
+      ],
+      "anchors": {
+       "through": [
+        0,
+        1,
+        0
+       ],
+       "cold": [
+        0,
+        -1,
+        0
+       ],
+       "px": {
+        "through": [
+         123,
+         53.6
+        ],
+        "cold": [
+         123,
+         12.4
+        ]
+       }
+      },
+      "options": {
+       "open": true,
+       "cut": 1.1
+      },
+      "light": null,
+      "notes": "The ColdStoreDoorA and B blocks (2.4 m openings in the cold store wall at shell x -10): one each, dir 6, the working side (+y) on the lines. The wall itself is the cutaway’s, cut at 1.1 m; this piece stops there too unless o.cut is 0.",
+      "bake": {
+       "facings": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ]
+      }
+     }
+    },
+    {
+     "name": "cut=0",
+     "sceneEntry": null,
+     "options": {
+      "open": false,
+      "cut": 0
+     },
+     "gameplay": {
+      "schema": "hidden-harbours/nmc-set-piece@1",
+      "generatedBy": "NmcFishPlant 1.1.0",
+      "key": "plantColdStoreDoor",
+      "id": "structure.nmc_plant_cold_store_door",
+      "name": "Cold store door",
+      "defType": "SetPieceDef",
+      "scene": null,
+      "units": "metres, the piece’s own frame: +x right, +y the show face, +z up from its ground point (the pivot)",
+      "bounds": {
+       "x": [
+        -1.574,
+        3.85
+       ],
+       "y": [
+        -0.12,
+        0.424
+       ],
+       "z": [
+        0,
+        2.62
+       ]
+      },
+      "layer": "raised",
+      "walk": "solid",
+      "mount": "ground",
+      "colliders": [
+       {
+        "type": "polygon",
+        "blocks": "walk",
+        "pts": [
+         [
+          -1.3,
+          -0.12
+         ],
+         [
+          1.3,
+          -0.12
+         ],
+         [
+          1.3,
+          0.2
+         ],
+         [
+          -1.3,
+          0.2
+         ]
+        ]
+       },
+       {
+        "type": "polygon",
+        "blocks": "walk",
+        "pts": [
+         [
+          -1.58,
+          0.28
+         ],
+         [
+          -1.42,
+          0.28
+         ],
+         [
+          -1.42,
+          0.42
+         ],
+         [
+          -1.58,
+          0.42
+         ]
+        ]
+       },
+       {
+        "type": "polygon",
+        "blocks": "walk",
+        "pts": [
+         [
+          1.42,
+          0.28
+         ],
+         [
+          1.58,
+          0.28
+         ],
+         [
+          1.58,
+          0.42
+         ],
+         [
+          1.42,
+          0.42
+         ]
+        ]
+       }
+      ],
+      "facings": [
+       {
+        "dir": 0,
+        "showFaces": "N",
+        "bearingDeg": 0,
+        "cameraSees": "its back"
+       },
+       {
+        "dir": 1,
+        "showFaces": "NW",
+        "bearingDeg": 315,
+        "cameraSees": "its back"
+       },
+       {
+        "dir": 2,
+        "showFaces": "W",
+        "bearingDeg": 270,
+        "cameraSees": "the show face, edge-on or at a diagonal"
+       },
+       {
+        "dir": 3,
+        "showFaces": "SW",
+        "bearingDeg": 225,
+        "cameraSees": "the show face"
+       },
+       {
+        "dir": 4,
+        "showFaces": "S",
+        "bearingDeg": 180,
+        "cameraSees": "the show face"
+       },
+       {
+        "dir": 5,
+        "showFaces": "SE",
+        "bearingDeg": 135,
+        "cameraSees": "the show face"
+       },
+       {
+        "dir": 6,
+        "showFaces": "E",
+        "bearingDeg": 90,
+        "cameraSees": "the show face, edge-on or at a diagonal"
+       },
+       {
+        "dir": 7,
+        "showFaces": "NE",
+        "bearingDeg": 45,
+        "cameraSees": "its back"
+       }
+      ],
+      "cells": [
+       {
+        "dir": 0,
+        "w": 181,
+        "h": 79,
+        "pivot": [
+         54,
+         72
+        ]
+       },
+       {
+        "dir": 1,
+        "w": 138,
+        "h": 152,
+        "pivot": [
+         48,
+         127
+        ]
+       },
+       {
+        "dir": 2,
+        "w": 25,
+        "h": 183,
+        "pivot": [
+         17,
+         147
+        ]
+       },
+       {
+        "dir": 3,
+        "w": 132,
+        "h": 156,
+        "pivot": [
+         96,
+         123
+        ]
+       },
+       {
+        "dir": 4,
+        "w": 181,
+        "h": 80,
+        "pivot": [
+         127,
+         67
+        ]
+       },
+       {
+        "dir": 5,
+        "w": 138,
+        "h": 119,
+        "pivot": [
+         90,
+         87
+        ]
+       },
+       {
+        "dir": 6,
+        "w": 25,
+        "h": 132,
+        "pivot": [
+         7,
+         95
+        ]
+       },
+       {
+        "dir": 7,
+        "w": 132,
+        "h": 115,
+        "pivot": [
+         36,
+         91
+        ]
+       }
+      ],
+      "anchors": {
+       "through": [
+        0,
+        1,
+        0
+       ],
+       "cold": [
+        0,
+        -1,
+        0
+       ],
+       "px": {
+        "through": [
+         127,
+         87.6
+        ],
+        "cold": [
+         127,
+         46.4
+        ]
+       }
+      },
+      "options": {
+       "open": false,
+       "cut": 0
+      },
+      "light": null,
+      "notes": "The ColdStoreDoorA and B blocks (2.4 m openings in the cold store wall at shell x -10): one each, dir 6, the working side (+y) on the lines. The wall itself is the cutaway’s, cut at 1.1 m; this piece stops there too unless o.cut is 0.",
+      "bake": {
+       "facings": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "plantDryRack",
+   "id": "prop.nmc_plant_dry_rack",
+   "scene": null,
+   "sceneEntry": null,
+   "why": "the DryStoreRacks block (12 x 1.5 m): two side by side",
+   "options": {
+    "bays": 3,
+    "stocked": true
+   },
+   "gameplay": {
+    "schema": "hidden-harbours/nmc-set-piece@1",
+    "generatedBy": "NmcFishPlant 1.1.0",
+    "key": "plantDryRack",
+    "id": "prop.nmc_plant_dry_rack",
+    "name": "Dry store rack",
+    "defType": "SetPieceDef",
+    "scene": null,
+    "units": "metres, the piece’s own frame: +x right, +y the show face, +z up from its ground point (the pivot)",
+    "bounds": {
+     "x": [
+      -3.04,
+      3.04
+     ],
+     "y": [
+      -0.59,
+      0.59
+     ],
+     "z": [
+      0,
+      2.4
+     ]
+    },
+    "layer": "raised",
+    "walk": "solid",
+    "mount": "ground",
+    "colliders": [
+     {
+      "type": "polygon",
+      "blocks": "walk",
+      "pts": [
+       [
+        -3.05,
+        -0.6
+       ],
+       [
+        3.05,
+        -0.6
+       ],
+       [
+        3.05,
+        0.6
+       ],
+       [
+        -3.05,
+        0.6
+       ]
+      ]
+     }
+    ],
+    "facings": [
+     {
+      "dir": 0,
+      "showFaces": "N",
+      "bearingDeg": 0,
+      "cameraSees": "its back"
+     },
+     {
+      "dir": 1,
+      "showFaces": "NW",
+      "bearingDeg": 315,
+      "cameraSees": "its back"
+     },
+     {
+      "dir": 2,
+      "showFaces": "W",
+      "bearingDeg": 270,
+      "cameraSees": "the show face, edge-on or at a diagonal"
+     },
+     {
+      "dir": 3,
+      "showFaces": "SW",
+      "bearingDeg": 225,
+      "cameraSees": "the show face"
+     },
+     {
+      "dir": 4,
+      "showFaces": "S",
+      "bearingDeg": 180,
+      "cameraSees": "the show face"
+     },
+     {
+      "dir": 5,
+      "showFaces": "SE",
+      "bearingDeg": 135,
+      "cameraSees": "the show face"
+     },
+     {
+      "dir": 6,
+      "showFaces": "E",
+      "bearingDeg": 90,
+      "cameraSees": "the show face, edge-on or at a diagonal"
+     },
+     {
+      "dir": 7,
+      "showFaces": "NE",
+      "bearingDeg": 45,
+      "cameraSees": "its back"
+     }
+    ],
+    "cells": [
+     {
+      "dir": 0,
+      "w": 202,
+      "h": 91,
+      "pivot": [
+       101,
+       74
+      ]
+     },
+     {
+      "dir": 1,
+      "w": 172,
+      "h": 172,
+      "pivot": [
+       86,
+       115
+      ]
+     },
+     {
+      "dir": 2,
+      "w": 45,
+      "h": 191,
+      "pivot": [
+       22,
+       125
+      ]
+     },
+     {
+      "dir": 3,
+      "w": 172,
+      "h": 172,
+      "pivot": [
+       86,
+       115
+      ]
+     },
+     {
+      "dir": 4,
+      "w": 202,
+      "h": 91,
+      "pivot": [
+       101,
+       74
+      ]
+     },
+     {
+      "dir": 5,
+      "w": 172,
+      "h": 172,
+      "pivot": [
+       86,
+       115
+      ]
+     },
+     {
+      "dir": 6,
+      "w": 45,
+      "h": 191,
+      "pivot": [
+       22,
+       125
+      ]
+     },
+     {
+      "dir": 7,
+      "w": 172,
+      "h": 172,
+      "pivot": [
+       86,
+       115
+      ]
+     }
+    ],
+    "anchors": {
+     "pick": [
+      0,
+      1,
+      0
+     ],
+     "px": {
+      "pick": [
+       101,
+       94.6
+      ]
+     }
+    },
+    "options": {
+     "bays": 3,
+     "stocked": true
+    },
+    "light": null,
+    "notes": "The DryStoreRacks block (12 x 1.5 m on the dry store’s north wall): two at bays 3, dir 4, side by side. The goods are dressing, not stock.",
+    "bake": {
+     "facings": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   },
+   "variants": [
+    {
+     "name": "stocked=false",
+     "sceneEntry": null,
+     "options": {
+      "bays": 3,
+      "stocked": false
+     },
+     "gameplay": {
+      "schema": "hidden-harbours/nmc-set-piece@1",
+      "generatedBy": "NmcFishPlant 1.1.0",
+      "key": "plantDryRack",
+      "id": "prop.nmc_plant_dry_rack",
+      "name": "Dry store rack",
+      "defType": "SetPieceDef",
+      "scene": null,
+      "units": "metres, the piece’s own frame: +x right, +y the show face, +z up from its ground point (the pivot)",
+      "bounds": {
+       "x": [
+        -3.04,
+        3.04
+       ],
+       "y": [
+        -0.59,
+        0.59
+       ],
+       "z": [
+        0,
+        2.4
+       ]
+      },
+      "layer": "raised",
+      "walk": "solid",
+      "mount": "ground",
+      "colliders": [
+       {
+        "type": "polygon",
+        "blocks": "walk",
+        "pts": [
+         [
+          -3.05,
+          -0.6
+         ],
+         [
+          3.05,
+          -0.6
+         ],
+         [
+          3.05,
+          0.6
+         ],
+         [
+          -3.05,
+          0.6
+         ]
+        ]
+       }
+      ],
+      "facings": [
+       {
+        "dir": 0,
+        "showFaces": "N",
+        "bearingDeg": 0,
+        "cameraSees": "its back"
+       },
+       {
+        "dir": 1,
+        "showFaces": "NW",
+        "bearingDeg": 315,
+        "cameraSees": "its back"
+       },
+       {
+        "dir": 2,
+        "showFaces": "W",
+        "bearingDeg": 270,
+        "cameraSees": "the show face, edge-on or at a diagonal"
+       },
+       {
+        "dir": 3,
+        "showFaces": "SW",
+        "bearingDeg": 225,
+        "cameraSees": "the show face"
+       },
+       {
+        "dir": 4,
+        "showFaces": "S",
+        "bearingDeg": 180,
+        "cameraSees": "the show face"
+       },
+       {
+        "dir": 5,
+        "showFaces": "SE",
+        "bearingDeg": 135,
+        "cameraSees": "the show face"
+       },
+       {
+        "dir": 6,
+        "showFaces": "E",
+        "bearingDeg": 90,
+        "cameraSees": "the show face, edge-on or at a diagonal"
+       },
+       {
+        "dir": 7,
+        "showFaces": "NE",
+        "bearingDeg": 45,
+        "cameraSees": "its back"
+       }
+      ],
+      "cells": [
+       {
+        "dir": 0,
+        "w": 202,
+        "h": 91,
+        "pivot": [
+         101,
+         74
+        ]
+       },
+       {
+        "dir": 1,
+        "w": 172,
+        "h": 172,
+        "pivot": [
+         86,
+         115
+        ]
+       },
+       {
+        "dir": 2,
+        "w": 45,
+        "h": 191,
+        "pivot": [
+         22,
+         125
+        ]
+       },
+       {
+        "dir": 3,
+        "w": 172,
+        "h": 172,
+        "pivot": [
+         86,
+         115
+        ]
+       },
+       {
+        "dir": 4,
+        "w": 202,
+        "h": 91,
+        "pivot": [
+         101,
+         74
+        ]
+       },
+       {
+        "dir": 5,
+        "w": 172,
+        "h": 172,
+        "pivot": [
+         86,
+         115
+        ]
+       },
+       {
+        "dir": 6,
+        "w": 45,
+        "h": 191,
+        "pivot": [
+         22,
+         125
+        ]
+       },
+       {
+        "dir": 7,
+        "w": 172,
+        "h": 172,
+        "pivot": [
+         86,
+         115
+        ]
+       }
+      ],
+      "anchors": {
+       "pick": [
+        0,
+        1,
+        0
+       ],
+       "px": {
+        "pick": [
+         101,
+         94.6
+        ]
+       }
+      },
+      "options": {
+       "bays": 3,
+       "stocked": false
+      },
+      "light": null,
+      "notes": "The DryStoreRacks block (12 x 1.5 m on the dry store’s north wall): two at bays 3, dir 4, side by side. The goods are dressing, not stock.",
+      "bake": {
+       "facings": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "plantWashStalls",
+   "id": "prop.nmc_plant_wash_stalls",
+   "scene": null,
+   "sceneEntry": null,
+   "why": "the staff wash, round the toilet (the shell names “no stall partition yet: no art exists”)",
+   "options": {
+    "n": 1,
+    "door": "closed",
+    "cut": 1.1
+   },
+   "gameplay": {
+    "schema": "hidden-harbours/nmc-set-piece@1",
+    "generatedBy": "NmcFishPlant 1.1.0",
+    "key": "plantWashStalls",
+    "id": "prop.nmc_plant_wash_stalls",
+    "name": "Wash stall",
+    "defType": "SetPieceDef",
+    "scene": null,
+    "units": "metres, the piece’s own frame: +x right, +y the show face, +z up from its ground point (the pivot)",
+    "bounds": {
+     "x": [
+      -0.56,
+      0.56
+     ],
+     "y": [
+      -0.73,
+      0.76
+     ],
+     "z": [
+      0,
+      1.1
+     ]
+    },
+    "layer": "raised",
+    "walk": "solid",
+    "mount": "ground",
+    "colliders": [
+     {
+      "type": "polygon",
+      "blocks": "walk",
+      "pts": [
+       [
+        -0.52,
+        -0.75
+       ],
+       [
+        0.52,
+        -0.75
+       ],
+       [
+        0.52,
+        -0.7
+       ],
+       [
+        -0.52,
+        -0.7
+       ]
+      ]
+     },
+     {
+      "type": "polygon",
+      "blocks": "walk",
+      "pts": [
+       [
+        -0.52,
+        0.62
+       ],
+       [
+        0.52,
+        0.62
+       ],
+       [
+        0.52,
+        0.76
+       ],
+       [
+        -0.52,
+        0.76
+       ]
+      ]
+     }
+    ],
+    "facings": [
+     {
+      "dir": 0,
+      "showFaces": "N",
+      "bearingDeg": 0,
+      "cameraSees": "its back"
+     },
+     {
+      "dir": 1,
+      "showFaces": "NW",
+      "bearingDeg": 315,
+      "cameraSees": "its back"
+     },
+     {
+      "dir": 2,
+      "showFaces": "W",
+      "bearingDeg": 270,
+      "cameraSees": "the show face, edge-on or at a diagonal"
+     },
+     {
+      "dir": 3,
+      "showFaces": "SW",
+      "bearingDeg": 225,
+      "cameraSees": "the show face"
+     },
+     {
+      "dir": 4,
+      "showFaces": "S",
+      "bearingDeg": 180,
+      "cameraSees": "the show face"
+     },
+     {
+      "dir": 5,
+      "showFaces": "SE",
+      "bearingDeg": 135,
+      "cameraSees": "the show face"
+     },
+     {
+      "dir": 6,
+      "showFaces": "E",
+      "bearingDeg": 90,
+      "cameraSees": "the show face, edge-on or at a diagonal"
+     },
+     {
+      "dir": 7,
+      "showFaces": "NE",
+      "bearingDeg": 45,
+      "cameraSees": "its back"
+     }
+    ],
+    "cells": [
+     {
+      "dir": 0,
+      "w": 43,
+      "h": 61,
+      "pivot": [
+       21,
+       46
+      ]
+     },
+     {
+      "dir": 1,
+      "w": 65,
+      "h": 68,
+      "pivot": [
+       33,
+       49
+      ]
+     },
+     {
+      "dir": 2,
+      "w": 55,
+      "h": 57,
+      "pivot": [
+       28,
+       42
+      ]
+     },
+     {
+      "dir": 3,
+      "w": 65,
+      "h": 72,
+      "pivot": [
+       33,
+       49
+      ]
+     },
+     {
+      "dir": 4,
+      "w": 43,
+      "h": 65,
+      "pivot": [
+       21,
+       45
+      ]
+     },
+     {
+      "dir": 5,
+      "w": 65,
+      "h": 72,
+      "pivot": [
+       32,
+       49
+      ]
+     },
+     {
+      "dir": 6,
+      "w": 55,
+      "h": 57,
+      "pivot": [
+       27,
+       42
+      ]
+     },
+     {
+      "dir": 7,
+      "w": 65,
+      "h": 68,
+      "pivot": [
+       32,
+       49
+      ]
+     }
+    ],
+    "anchors": {
+     "front": [
+      0,
+      1.2,
+      0
+     ],
+     "px": {
+      "front": [
+       21,
+       69.7
+      ]
+     }
+    },
+    "options": {
+     "n": 1,
+     "door": "closed",
+     "cut": 1.1
+    },
+    "light": null,
+    "notes": "Round the staff wash’s toilet (the fixtures set’s, shell x -13.4, y -8.5, on the north wall): one at n 1, dir 4, centred x -13.5, y -8.75, its back on the wall. The cut matches the cutaway’s walls.",
+    "bake": {
+     "facings": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   },
+   "variants": [
+    {
+     "name": "door=open",
+     "sceneEntry": null,
+     "options": {
+      "n": 1,
+      "door": "open",
+      "cut": 1.1
+     },
+     "gameplay": {
+      "schema": "hidden-harbours/nmc-set-piece@1",
+      "generatedBy": "NmcFishPlant 1.1.0",
+      "key": "plantWashStalls",
+      "id": "prop.nmc_plant_wash_stalls",
+      "name": "Wash stall",
+      "defType": "SetPieceDef",
+      "scene": null,
+      "units": "metres, the piece’s own frame: +x right, +y the show face, +z up from its ground point (the pivot)",
+      "bounds": {
+       "x": [
+        -0.56,
+        0.56
+       ],
+       "y": [
+        -0.73,
+        0.76
+       ],
+       "z": [
+        0,
+        1.1
+       ]
+      },
+      "layer": "raised",
+      "walk": "solid",
+      "mount": "ground",
+      "colliders": [
+       {
+        "type": "polygon",
+        "blocks": "walk",
+        "pts": [
+         [
+          -0.52,
+          -0.75
+         ],
+         [
+          0.52,
+          -0.75
+         ],
+         [
+          0.52,
+          -0.7
+         ],
+         [
+          -0.52,
+          -0.7
+         ]
+        ]
+       },
+       {
+        "type": "polygon",
+        "blocks": "walk",
+        "pts": [
+         [
+          -0.52,
+          0.62
+         ],
+         [
+          0.52,
+          0.62
+         ],
+         [
+          0.52,
+          0.76
+         ],
+         [
+          -0.52,
+          0.76
+         ]
+        ]
+       }
+      ],
+      "facings": [
+       {
+        "dir": 0,
+        "showFaces": "N",
+        "bearingDeg": 0,
+        "cameraSees": "its back"
+       },
+       {
+        "dir": 1,
+        "showFaces": "NW",
+        "bearingDeg": 315,
+        "cameraSees": "its back"
+       },
+       {
+        "dir": 2,
+        "showFaces": "W",
+        "bearingDeg": 270,
+        "cameraSees": "the show face, edge-on or at a diagonal"
+       },
+       {
+        "dir": 3,
+        "showFaces": "SW",
+        "bearingDeg": 225,
+        "cameraSees": "the show face"
+       },
+       {
+        "dir": 4,
+        "showFaces": "S",
+        "bearingDeg": 180,
+        "cameraSees": "the show face"
+       },
+       {
+        "dir": 5,
+        "showFaces": "SE",
+        "bearingDeg": 135,
+        "cameraSees": "the show face"
+       },
+       {
+        "dir": 6,
+        "showFaces": "E",
+        "bearingDeg": 90,
+        "cameraSees": "the show face, edge-on or at a diagonal"
+       },
+       {
+        "dir": 7,
+        "showFaces": "NE",
+        "bearingDeg": 45,
+        "cameraSees": "its back"
+       }
+      ],
+      "cells": [
+       {
+        "dir": 0,
+        "w": 43,
+        "h": 61,
+        "pivot": [
+         21,
+         46
+        ]
+       },
+       {
+        "dir": 1,
+        "w": 65,
+        "h": 68,
+        "pivot": [
+         33,
+         49
+        ]
+       },
+       {
+        "dir": 2,
+        "w": 55,
+        "h": 57,
+        "pivot": [
+         28,
+         42
+        ]
+       },
+       {
+        "dir": 3,
+        "w": 65,
+        "h": 72,
+        "pivot": [
+         33,
+         49
+        ]
+       },
+       {
+        "dir": 4,
+        "w": 43,
+        "h": 65,
+        "pivot": [
+         21,
+         45
+        ]
+       },
+       {
+        "dir": 5,
+        "w": 65,
+        "h": 72,
+        "pivot": [
+         32,
+         49
+        ]
+       },
+       {
+        "dir": 6,
+        "w": 55,
+        "h": 57,
+        "pivot": [
+         27,
+         42
+        ]
+       },
+       {
+        "dir": 7,
+        "w": 65,
+        "h": 68,
+        "pivot": [
+         32,
+         49
+        ]
+       }
+      ],
+      "anchors": {
+       "front": [
+        0,
+        1.2,
+        0
+       ],
+       "px": {
+        "front": [
+         21,
+         69.7
+        ]
+       }
+      },
+      "options": {
+       "n": 1,
+       "door": "open",
+       "cut": 1.1
+      },
+      "light": null,
+      "notes": "Round the staff wash’s toilet (the fixtures set’s, shell x -13.4, y -8.5, on the north wall): one at n 1, dir 4, centred x -13.5, y -8.75, its back on the wall. The cut matches the cutaway’s walls.",
       "bake": {
        "facings": [
         0,

@@ -1,9 +1,9 @@
 {
  "schema": "hidden-harbours/nmc-set-piece@1",
  "generatedBy": "NmcFishPlant 1.1.0",
- "kit": "NmcFishPlantFitOut 1.0.0",
+ "kit": "NmcFishPlantFitOut 1.1.0",
  "derivedFromRigSha256": "040818ddc06f1a1913f41afeafdbab31d77acb2dab1aa51b27b755514a441cf8",
- "derivedFromFitOutSha256": "e5b12b491fdb66eb7e3456af9cfc76d579cabd9ce23a5d2dcaef3e72cf59b21a",
+ "derivedFromFitOutSha256": "8f424bea7fde4b3e85420c5207fe5465566fcb50585415ce3d0910953e706174",
  "key": "plantFloorDrain",
  "id": "prop.nmc_plant_floor_drain",
  "name": "Floor drain",

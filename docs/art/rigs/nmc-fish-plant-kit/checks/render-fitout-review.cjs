@@ -35,10 +35,17 @@ PLACE.push(['plantCanSeamer', {}, -7.5, 7.25], ['plantRetort', { n: 2 }, 2.5, 7.
 for (const x of [8.8, 10.3, 11.8, 13.3, 14.8]) PLACE.push(['plantCases', { tiers: 4 }, x, 12]);
 PLACE.push(['plantFloorDrain', {}, 11, -4.2], ['plantFloorDrain', {}, -2, 4.9], ['plantFloorDrain', {}, -9, -11]);
 PLACE.push(['plantLockers', { n: 6 }, -9.5, -8.45], ['plantTimeClock', {}, -5.5, -8.15], ['plantLunchTable', {}, 1, -11.2]);
+// fit-out 1.1.0 (round 11): the rails, the counter and bench, the packing tables, the cold store doors, the racks, the stall
+for (const y of [-6.75, -4.25, -1.75, 0.75]) PLACE.push(['plantRail', { len: 2.5 }, 16, y, 6]);
+for (const x of [17.46, 20.08, 22.7]) PLACE.push(['plantRail', { len: 2.62 }, x, 2, 4]);
+PLACE.push(['plantOfficeCounter', { len: 3 }, 16.5, -11.5, 6], ['plantReceptionBench', {}, 22.5, -13.45, 0]);
+PLACE.push(['plantPackingTable', { len: 4 }, 9.5, 5.25], ['plantPackingTable', { len: 4 }, 14.5, 5.25]);
+PLACE.push(['plantColdStoreDoor', {}, -10, 2.2, 6], ['plantColdStoreDoor', {}, -10, -4.8, 6]);
+PLACE.push(['plantDryRack', { bays: 3 }, -5, 12.25], ['plantDryRack', { bays: 3 }, 1, 12.25], ['plantWashStalls', {}, -13.5, -8.75]);
 
 fs.mkdirSync(OUT, { recursive: true });
 const cut = NF.render('fishPlant', 4, { sky, lit: 0, cutaway: true }), C = NF.cellOf(NF.built('fishPlant', { cutaway: true }), 4), board = canvas(cut.w, cut.h, BG); blit(board, img(cut), 0, 0);
-const placed = PLACE.map(([key, o, x, y, d]) => { const r = NF.render(key, d == null ? 4 : d, Object.assign({ sky, lit: 0 }, o)), q = NF.projRaw([-x, -y, 0], C);   // shell x east = -local x, shell y north = -local y
+const placed = PLACE.map(([key, o, x, y, d]) => { const r = NF.render(key, d == null ? 4 : d, Object.assign({ sky, lit: 0 }, o)), q = NF.projRaw([-x, -y, 0], C.C);   // the cell's camera basis (C.C; 1.0.0 passed the cell and placed nothing). Shell x east = -local x, shell y north = -local y
   return { r, x: Math.round(C.px + q[0] - r.px), y: Math.round(C.py + q[1] - r.py), floor: NF.PIECES[key].layer === 'floor' }; });
 placed.sort((a, b) => (a.floor === b.floor ? a.y + a.r.py - (b.y + b.r.py) : a.floor ? -1 : 1));
 for (const p of placed) blit(board, img(p.r), p.x, p.y);

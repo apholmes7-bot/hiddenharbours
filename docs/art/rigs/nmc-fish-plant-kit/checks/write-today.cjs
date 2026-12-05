@@ -40,6 +40,14 @@ const TODAY = [
   ['plantTimeClock', {}, 'by the staff door, on the staff row’s wall', []],
   ['plantLockers', { n: 6, bench: false }, 'the staff entrance and wash room (the shell names “no staff lockers yet: no art exists”)', []],
   ['plantLunchTable', {}, 'the staff room', [{ dressed: false }]],
+  // fit-out 1.1.0 (round 11): the shell blocks 1.0.0 left greybox
+  ['plantRail', { len: 2.5 }, 'the DeliveryEdgeRail (10 m) and ReturnsRail (7.85 m) blocks: runs end to end', []],
+  ['plantOfficeCounter', { len: 3 }, 'the OfficeCounter block (3 x 0.7 m), facing the reception', [{ dressed: false }]],
+  ['plantReceptionBench', {}, 'the ReceptionBench block (2 x 0.5 m)', []],
+  ['plantPackingTable', { len: 4 }, 'the PackingTableA and B blocks (4 x 1.5 m each)', [{ dressed: false }]],
+  ['plantColdStoreDoor', {}, 'the ColdStoreDoorA and B blocks, cut at the cutaway height', [{ open: true }, { cut: 0 }]],
+  ['plantDryRack', { bays: 3 }, 'the DryStoreRacks block (12 x 1.5 m): two side by side', [{ stocked: false }]],
+  ['plantWashStalls', {}, 'the staff wash, round the toilet (the shell names “no stall partition yet: no art exists”)', [{ door: 'open' }]],
 ];
 const LEFT_OUT = [
   { key: 'fishPlant', why: 'the building: nmc-buildings-bake/bake.cjs bakes it as one dir-4 sprite with its cutaway (NmcFishPlant_*.png in Buildings/NineMileCreek)' },
@@ -47,7 +55,7 @@ const LEFT_OUT = [
 
 function writeToday() {
   const ctx = W.load(null, true), NF = ctx.NmcFishPlant, FO = ctx.NmcFishPlantFitOut;
-  assert(NF.VERSION === '1.1.0' && FO.VERSION === '1.0.0', 'kit version changed: ' + NF.VERSION + ' / ' + FO.VERSION);
+  assert(NF.VERSION === '1.1.0' && FO.VERSION === '1.1.0', 'kit version changed: ' + NF.VERSION + ' / ' + FO.VERSION);
   const all = NF.KEYS.concat(FO.KEYS);
   assert(equal(TODAY.map(t => t[0]).concat(LEFT_OUT.map(l => l.key)).sort(), all.slice().sort()), 'every piece is either baked or left out with a reason');
   const sky = ctx.WeatherSky.at(SKY);

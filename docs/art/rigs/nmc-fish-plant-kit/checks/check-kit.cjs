@@ -15,7 +15,7 @@ const area = (pts) => Math.abs(pts.reduce((a, p, i) => { const q = pts[(i + 1) %
 const rigSha = W.shaLf(path.join(KIT, W.RIG)), fitSha = W.shaLf(path.join(KIT, W.FITOUT));
 
 row(NF.VERSION === '1.1.0', 'kit.version', NF.VERSION);
-row(FO.VERSION === '1.0.0' && FO.KEYS.every(k => NF.PIECES[k] && W.isFitOut(NF, k) && !NF.KEYS.includes(k)) && FO.install(NF).join() === FO.KEYS.join(), 'fitout.install',
+row(FO.VERSION === '1.1.0' && FO.KEYS.every(k => NF.PIECES[k] && W.isFitOut(NF, k) && !NF.KEYS.includes(k)) && FO.install(NF).join() === FO.KEYS.join(), 'fitout.install',
   'NmcFishPlantFitOut ' + FO.VERSION + ' installed itself on load: ' + FO.KEYS.length + ' pieces in PIECES, none in the plant’s KEYS; a second install is a no-op');
 let ram = []; for (const k of FO.KEYS) for (const f of NF.built(k, {}).b.faces) if (!NF.RAMPS[f.mat] && !ram.includes(k + ':' + f.mat)) ram.push(k + ':' + f.mat);
 row(!ram.length, 'fitout.ramps', ram.length ? 'not a plant kit ramp: ' + ram.join(' ') : 'every fit-out material is a plant kit ramp');

@@ -15,18 +15,18 @@ one piece, one id, one gameplay sidecar.
 | Path | What it is |
 |---|---|
 | `docs/art/rigs/nmc-fish-plant-kit/nmcFishPlant.js` | The plant kit, now **1.1.0** (was 1.0.0). Additions only: gooseneck lamps on the south board (3) and on the east gable board (2), a small backlit box sign on the public door's porch roof with its glow (round 10), rubber dock seals on the intake bays, leveller pits in the cut, dock levellers on the apron (`plantDock` option `levellers`, default on), flat light in the kit's own render (the shared light's `flatLight`, for this kit's pieces only), then despeckle (one- and two-pixel specks, and one-pixel teeth off an edge, which read as a dotted line). The sign frames are light painted trim and the goosenecks galvanised: no dark border round a board (owner ruling 12-05). Also a guard so a piece option named `lights` is never read as the lamp list. No id, export or anchor was removed or renamed. |
-| `docs/art/rigs/nmc-fish-plant-kit/nmcFishPlantFitOut.js` | **New** companion kit (`NmcFishPlantFitOut` 1.0.0). It has 14 pieces, drawn through the plant kit's rasteriser, camera and ramps. Loaded after the plant kit, it installs itself. |
-| `docs/art/rigs/nmc-fish-plant-kit/gameplay/*.gameplay.json` | One sidecar a piece: the plant's 8 (re-pinned to the 1.1.0 rig) and the fit-out's 14 (new; they also carry the fit-out kit's hash). |
+| `docs/art/rigs/nmc-fish-plant-kit/nmcFishPlantFitOut.js` | **New** companion kit (`NmcFishPlantFitOut` 1.1.0). It has 21 pieces: 14 in 1.0.0, and 7 in 1.1.0 for the shell blocks 1.0.0 left greybox (round 11). They are drawn through the plant kit's rasteriser, camera and ramps. Loaded after the plant kit, it installs itself. |
+| `docs/art/rigs/nmc-fish-plant-kit/gameplay/*.gameplay.json` | One sidecar a piece: the plant's 8 (re-pinned to the 1.1.0 rig) and the fit-out's 21 (new; they also carry the fit-out kit's hash). |
 | `docs/art/rigs/nmc-fish-plant-kit/sources.json` | Load order and LF hashes, now including the fit-out kit. |
-| `docs/art/rigs/nmc-fish-plant-kit/checks/check-kit.cjs` | The intake check, now for 1.1.0 and the 14 fit-out pieces. |
-| `docs/art/rigs/nmc-fish-plant-kit/checks/write-sidecars.cjs` | Writes all 22 sidecars and `sources.json`. |
+| `docs/art/rigs/nmc-fish-plant-kit/checks/check-kit.cjs` | The intake check, now for 1.1.0 and the 21 fit-out pieces. |
+| `docs/art/rigs/nmc-fish-plant-kit/checks/write-sidecars.cjs` | Writes all 29 sidecars and `sources.json`. |
 | `docs/art/rigs/nmc-fish-plant-kit/checks/write-today.cjs` | **New.** Writes the bake options file for the editor's set-piece baker (below). |
-| `docs/art/rigs/nmc-fish-plant-kit/checks/render-fitout-review.cjs` | **New.** Writes review boards to `Evidence~/nmc-fish-plant-fitout`: the cutaway with every piece on its block, the pieces at 1x and 4x. Never commit the output. |
+| `docs/art/rigs/nmc-fish-plant-kit/checks/render-fitout-review.cjs` | **New.** Writes review boards to `Evidence~/nmc-fish-plant-fitout`: the cutaway with every piece on its block, the pieces at 1x and 4x. (1.0.0 projected with the wrong argument and placed no piece on the fitted board; fixed in round 11.) Never commit the output. |
 | `docs/art/rigs/nmc-buildings-bake/bake.cjs` | The building bake. The plant's sprites come out of the kit's render lit flat and despeckled, with the lamp kinds, colours and era, plus the lit sign's glow sprite and data, and the sidecar records how many pixels that changed. The community hall's bake is byte-identical. |
 | `Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcFishPlant_exterior.png`, `_cutaway.png` | Re-baked at 1.1.0. Same size, pivot, GUID and sprite id as before. |
 | `Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcFishPlant_exterior_signglow.png` (+ `.meta`) | **New.** The lit sign's glow sprite: same size, rect and pivot as the exterior, transparent except the backlit box's face and letters (section 1e). |
 | `Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcFishPlant.json` | The building sidecar: adds the five sign-lamp anchors, the despeckle counts, and the lit sign's data and glow sprite (`sprites.exterior.signs`, `signGlow`). |
-| `Assets/_Project/Art/Sprites/NineMileCreek/FishPlant/nmcFishPlant.today.json` (+ folder and file `.meta`) | **New.** The set pieces' bake options: 21 pieces and 3 variants. No sheet is baked yet. |
+| `Assets/_Project/Art/Sprites/NineMileCreek/FishPlant/nmcFishPlant.today.json` (+ folder and file `.meta`) | **New.** The set pieces' bake options: 28 pieces and 9 variants. No sheet is baked yet. |
 
 All PNGs are Git LFS (`*.png` in `.gitattributes`). Import settings: PPU 32, point filter, no compression, no mipmaps.
 This change adds one new building sprite, the lit sign's glow (`NmcFishPlant_exterior_signglow`, with a fresh `.meta`).
@@ -172,9 +172,9 @@ ContractSchema   hidden-harbours/nmc-fish-plant-contract@1
 ImportSizeCap    4096        Facings 8
 Scripts          ../nmc-set-pieces-kit/lib/weatherSky.js, ../nmc-set-pieces-kit/lib/coastalPass.js,
                  nmcFishPlant.js, nmcFishPlantFitOut.js            (this order; the fit-out installs itself)
-Pieces           the 21 key -> id pairs in the today file
+Pieces           the 28 key -> id pairs in the today file
 ExtraGameplayMembers   bake, bays, plate, site, truck, workApron
-ExtraAnchorMembers     clear, len, lights, note, state
+ExtraAnchorMembers     clear, len, lights, note, state, words
 ```
 
 Points to check when the kit entry goes in:
@@ -231,6 +231,14 @@ x east, y north. Every piece faces the camera at dir 4 unless the row says other
 | (none; the shell's note "no staff lockers yet: no art exists") | `plantLockers` (`prop.nmc_plant_lockers`) | n 6 | on the staff row's north wall, inside the staff entrance and wash (x about -9.5, y -8.45) |
 | (none) | `plantTimeClock` (`prop.nmc_plant_time_clock`, wall) | | on the same wall, by the staff door's route (x about -5.5) |
 | (none) | `plantLunchTable` (`prop.nmc_plant_lunch_table`) | dressed; variant `dressed=false` | the staff room (x about 1, y -11.2) |
+| `DeliveryEdgeRail` (15.85..16.15, -8..2) | `plantRail` (`structure.nmc_plant_rail`), fit-out 1.1.0 | len 2.5 | 4 end to end at x 16, y -6.75, -4.25, -1.75, 0.75, dir 6 (the public side, +y, east) |
+| `ReturnsRail` (16.15..24, 1.85..2.15) | `plantRail` | len 2.62 | 3 end to end at y 2, x 17.46, 20.08, 22.7, dir 4. The cutaway also draws a cut partition on this line (the brief's), so the rail stands on it |
+| `OfficeCounter` (16.15..16.85, -13..-10) | `plantOfficeCounter` (`prop.nmc_plant_office_counter`) | len 3; dressed; variant `dressed=false` | 1 at (16.5, -11.5), dir 6, the customer side (+y) on the reception |
+| `ReceptionBench` (21.5..23.5, -13.7..-13.2) | `plantReceptionBench` (`prop.nmc_plant_reception_bench`) | len 2 | 1 at (22.5, -13.45), dir 0, the seat facing north into the reception |
+| `PackingTableA` (7.5..11.5, 4.5..6) and `PackingTableB` (12.5..16.5, 4.5..6) | `plantPackingTable` (`prop.nmc_plant_packing_table`) | len 4; dressed; variant `dressed=false` | 1 on each block, at (9.5, 5.25) and (14.5, 5.25), dir 4 |
+| `ColdStoreDoorA` (-10.15..-9.85, 1..3.4) and `ColdStoreDoorB` (-10.15..-9.85, -6..-3.6) | `plantColdStoreDoor` (`structure.nmc_plant_cold_store_door`) | cut 1.1 (the cutaway's); variants `open=true`, `cut=0` (full 2.4 m with its track) | 1 on each, at (-10, 2.2) and (-10, -4.8), dir 6, the working side (+y) on the lines. At dir 4 they are edge-on: the leaf is a line and the buffer posts show |
+| `DryStoreRacks` (-8..4, 11.5..13) | `plantDryRack` (`prop.nmc_plant_dry_rack`) | bays 3; stocked; variant `stocked=false` | 2 side by side at (-5, 12.25) and (1, 12.25), dir 4 |
+| (none; the shell's note "no stall partition yet: no art exists") | `plantWashStalls` (`prop.nmc_plant_wash_stalls`) | n 1, cut 1.1, door closed; variant `door=open` | 1 round the toilet (the fixtures set's, x -13.4, y -8.5): at (-13.5, -8.75), dir 4, its back on the staff row's wall |
 
 These are the positions `render-fitout-review.cjs` uses for its fitted board, so the board shows this table. All of it
 is set dressing. No piece holds stock or shows a fill level, and the cans and cases are a picture of a working shift.
@@ -238,16 +246,11 @@ The storage caps are the economy model's.
 
 ### 2d. Still greybox after this change
 
-No piece in this change replaces these:
+Fit-out 1.1.0 (round 11) draws a piece for every block the 1.0.0 list left greybox. What is left has art elsewhere:
 
-- the partitions and cut walls (the cutaway draws them)
-- `DeliveryEdgeRail` and `ReturnsRail`
-- `OfficeCounter` and `ReceptionBench`
-- `PackingTableA` and `PackingTableB`. A fillet table would stand in, but it is the wrong furniture.
-- `ColdStoreWall`, `ColdStoreDoorA` and `ColdStoreDoorB`
-- `DryStoreRacks`
+- the partitions, the office and staff walls and `ColdStoreWall`: the cutaway draws them, cut at 1.1 m. The greybox
+  blocks can go once the cutaway sprite is in.
 - `IntakeTotes`. The existing tote art is the catch storage kit's; place that.
-- the staff wash's stalls. No partition art exists.
 
 The staff room's kitchen fixtures come from the existing `Fixtures` set.
 
@@ -255,7 +258,7 @@ The staff room's kitchen fixtures come from the existing `Fixtures` set.
 
 Ran, in Node only. These are picture and data checks, not game tests:
 
-- **The kit's intake check passes (244 checks).** Command: `node docs/art/rigs/nmc-fish-plant-kit/checks/check-kit.cjs`.
+- **The kit's intake check passes (314 checks).** Command: `node docs/art/rigs/nmc-fish-plant-kit/checks/check-kit.cjs`.
   - Every plant and fit-out piece draws at its facings, renders byte-identically twice, and fits a sheet under 4096.
   - No piece draws a keyline by default, and every fit-out material is a plant kit ramp.
   - Every sidecar is the kit's own output.

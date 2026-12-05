@@ -1,8 +1,10 @@
-/* NINE MILE CREEK FISH PLANT FIT-OUT KIT (globalThis.NmcFishPlantFitOut), 1.0.0, 2026-12-03.
+/* NINE MILE CREEK FISH PLANT FIT-OUT KIT (globalThis.NmcFishPlantFitOut), 1.1.0, 2026-12-05 (1.0.0, 2026-12-03).
    The plant's interior working pieces, the ones no furniture or kit set already draws:
      the gutting table, the fillet table, the canning line run and its filler-seamer, the retorts, the cases and the can
      stack, the flake ice bin, the platform scale, the trench drain and the floor drain, the time clock, the staff lockers,
      and the lunch table.
+   1.1.0 (append-only, owner ruling 12-05, round 11): the shell blocks 1.0.0 left greybox: the safety rail, the office
+     counter, the reception bench, the packing table, the cold store door, the dry store rack and the staff wash's stall.
    The kitchen fixtures (fridge, sink, stove, microwave, basin, toilet) are the furniture kit's and the fish totes the catch
    storage kit's; the court's tubs and boxes are the plant kit's own toteStack. None is redrawn here.
 
@@ -28,7 +30,7 @@
    this kit drew one as structure.nmc_plant_conveyor; it never shipped, and that id is not to be reused. */
 (function (root) {
   'use strict';
-  const VERSION = '1.0.0';
+  const VERSION = '1.1.0';
   const fr1 = (x, p) => ((x / p) % 1 + 1) % 1;
   const hash2 = (a, b) => { let h = Math.imul(a + 7, 374761393) ^ Math.imul(b + 3, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); return (h ^ (h >>> 16)) >>> 0; };
   const rect = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
@@ -49,6 +51,8 @@
       canRows: (u, v) => fr1(u, 0.09375) < 0.34 ? -1 : 0,
       // a slatted bench or pallet deck: 0.1 m slats, 0.03 m gaps
       slats3: (u, v) => fr1(u, 0.13) < 0.24 ? -1 : 0,
+      // 1.1.0: a PVC strip curtain, 0.2 m strips (6 px), one dark pixel where two overlap
+      strips: (u, v) => fr1(u, 0.2) < 0.16 ? -1 : 0,
     });
     const P = {};
     const legs = (out, xs, ys, z0, z1, w, mat, tag) => { for (const x of xs) for (const y of ys) box(out, x - w / 2, x + w / 2, y - w / 2, y + w / 2, z0, z1, mat, tag); };
@@ -305,6 +309,129 @@
         return ret(out, { seatFront: [0, 0.65, 0.45], seatBack: [0, -0.65, 0.45] }); },
       notes: 'Long side east-west (local x). Seats both sides. The break on the table is dressing; o.dressed false for a bare table.' };
 
+    /* ---- 1.1.0 (owner ruling 12-05, round 11): the pieces for the shell blocks still greybox in 1.0.0 ----------------------
+       The partitions and the cold store wall are the cutaway's (cut at 1.1 m); these are the rest: the safety rail, the office
+       counter, the reception bench, the packing table, the cold store door, the dry store racks and the staff wash's stall.
+       Pieces that are walls (the cold store door, the stall) stop at the cutaway's cut height by default (o.cut 1.1, the plant
+       kit's PL.CUT), so the room behind reads as inside; o.cut 0 draws them full height. Furniture is never cut. */
+    const cutAt = (o, h) => (+o.cut > 0 ? Math.min(h, +o.cut) : h);
+
+    /* SAFETY RAIL (structure.nmc_plant_rail). The pipe rail that keeps the public on the delivery edge and closes the returns
+       wash: 1.1 m, safety yellow, a mid rail and a kick plate, posts on base plates at both ends and every 1.25 m or less.
+       o.len the run (1 to 4 m); runs chain end to end, their end posts meeting. */
+    P.plantRail = { id: 'structure.nmc_plant_rail', name: 'Safety rail', defType: 'SetPieceDef', scene: null, layer: 'raised', walk: 'solid', mount: 'ground',
+      footprints: (s) => { const L = Math.max(1, Math.min(4, +s.len || 2.5)); return [rect(-L / 2 - 0.06, -0.08, L / 2 + 0.06, 0.08)]; }, defaults: { len: 2.5 },
+      build(o) { const out = [], L = Math.max(1, Math.min(4, +o.len || 2.5)), x0 = -L / 2, x1 = L / 2, n = Math.ceil(L / 1.25 - 1e-6), H = 1.1;
+        for (let k = 0; k <= n; k++) { const x = x0 + k * L / n; box(out, x - 0.07, x + 0.07, -0.07, 0.07, 0, 0.012, 'galv', 'post.plate'); stick(out, [x, 0, 0.012], [x, 0, H], 0.05, 'yellow', 'post'); }
+        stick(out, [x0, 0, H], [x1, 0, H], 0.05, 'yellow', 'rail.top'); stick(out, [x0, 0, 0.55], [x1, 0, 0.55], 0.04, 'yellow', 'rail.mid');
+        box(out, x0 + 0.03, x1 - 0.03, -0.012, 0.012, 0.03, 0.15, 'yellow', 'kick');
+        return ret(out, { endA: [x0, 0, 0], endB: [x1, 0, 0], lean: [0, 0.4, 0] }); },
+      notes: 'Long side local x. The DeliveryEdgeRail block (10 m north to south at shell x 16): four at len 2.5, turned to dir 2 or 6. The ReturnsRail block (7.85 m east to west at y 2): three at len 2.62, dir 4. The public side is +y (lean).' };
+
+    /* OFFICE COUNTER (prop.nmc_plant_office_counter). Where a fisherman is weighed out and paid: a 3 x 0.7 m counter at 1.05 m,
+       vertical boarded front, a linoleum top, and on it a cash register, a telephone, a spike of weigh slips, a ledger and a
+       bell. Customer side +y. o.len 1.5 to 4; o.dressed false for a bare top. */
+    P.plantOfficeCounter = { id: 'prop.nmc_plant_office_counter', name: 'Office counter', defType: 'SetPieceDef', scene: null, layer: 'raised', walk: 'solid', mount: 'ground',
+      footprints: (s) => { const L = Math.max(1.5, Math.min(4, +s.len || 3)); return [rect(-L / 2 - 0.03, -0.38, L / 2 + 0.03, 0.38)]; }, defaults: { len: 3, dressed: true },
+      build(o) { const out = [], L = Math.max(1.5, Math.min(4, +o.len || 3)), x0 = -L / 2, x1 = L / 2, H = 1.05;
+        box(out, x0 + 0.04, x1 - 0.04, -0.3, 0.26, 0, 0.1, 'cast', 'plinth');
+        boxT(out, x0, x1, -0.32, 0.32, 0.1, H - 0.05, 'wood', 'front', 'ribs');
+        box(out, x0 - 0.03, x1 + 0.03, -0.38, 0.38, H - 0.05, H - 0.02, 'wood', 'top.edge', { noTop: true }); flat(out, x0 - 0.03, x1 + 0.03, -0.38, 0.38, H - 0.02, 'lino', 0, 'top');
+        const z = H - 0.02;
+        if (o.dressed) { const a = x0 + 0.35;
+          box(out, a, a + 0.42, -0.3, 0.05, z, z + 0.16, 'alum', 'register'); F(out, [[a, 0.05, z + 0.16], [a + 0.42, 0.05, z + 0.16], [a + 0.42, -0.12, z + 0.26], [a, -0.12, z + 0.26]], 'alum', 0.1, 'register.keys');
+          box(out, a + 0.06, a + 0.36, -0.3, -0.12, z + 0.16, z + 0.3, 'alum', 'register.head'); panelY(out, -0.119, 1, a + 0.1, a + 0.32, z + 0.2, z + 0.27, 'chalk', 0, 'register.window');
+          box(out, a + 0.75, a + 1.0, -0.2, 0.0, z, z + 0.07, 'chalk', 'phone'); box(out, a + 0.74, a + 1.01, -0.16, -0.06, z + 0.07, z + 0.11, 'chalk', 'phone.handset');
+          box(out, 0.15, 0.45, -0.05, 0.17, z, z + 0.03, 'navy', 'ledger');
+          box(out, x1 - 0.55, x1 - 0.47, 0.0, 0.08, z, z + 0.012, 'iron', 'spike.foot'); stick(out, [x1 - 0.51, 0.04, z + 0.012], [x1 - 0.51, 0.04, z + 0.18], 0.012, 'iron', 'spike');
+          box(out, x1 - 0.58, x1 - 0.44, -0.03, 0.11, z + 0.02, z + 0.08, 'propane', 'spike.slips');
+          cyl(out, x1 - 0.25, 0.18, z, z + 0.05, 0.05, 0.03, 8, 'galv', 'bell'); }
+        return ret(out, { customer: [0, 0.85, 0], clerk: [0, -0.7, 0] }); },
+      notes: 'The OfficeCounter block (3 x 0.7 m, north to south at shell x 16.5): one at len 3, dir 6, the customer side (+y) on the reception. Dressing only: the register takes no money.' };
+
+    /* RECEPTION BENCH (prop.nmc_plant_reception_bench). A 2 m slatted bench with a back on a steel frame, for whoever waits on
+       the counter. Seat side +y. o.len 1 to 3. */
+    P.plantReceptionBench = { id: 'prop.nmc_plant_reception_bench', name: 'Reception bench', defType: 'SetPieceDef', scene: null, layer: 'raised', walk: 'solid', mount: 'ground',
+      footprints: (s) => { const L = Math.max(1, Math.min(3, +s.len || 2)); return [rect(-L / 2, -0.25, L / 2, 0.25)]; }, defaults: { len: 2 },
+      build(o) { const out = [], L = Math.max(1, Math.min(3, +o.len || 2)), x0 = -L / 2, x1 = L / 2;
+        for (const x of [x0 + 0.15, x1 - 0.15].concat(L > 2.2 ? [0] : [])) { stick(out, [x, 0.17, 0], [x, 0.17, 0.42], 0.04, 'iron', 'leg'); stick(out, [x, -0.19, 0], [x, -0.19, 0.88], 0.04, 'iron', 'leg.back');
+          stick(out, [x, -0.19, 0.42], [x, 0.19, 0.42], 0.04, 'iron', 'frame'); }
+        box(out, x0, x1, -0.2, 0.22, 0.42, 0.46, 'wood', 'seat', { noTop: true }); flat(out, x0, x1, -0.2, 0.22, 0.46, 'wood', 0.1, 'seat', 'boards');   // slats run the bench's length, on the top only: on a 1 px edge they read as a dotted line
+        for (const z of [0.56, 0.72]) box(out, x0, x1, -0.21, -0.17, z, z + 0.11, 'wood', 'back', { noTop: true });   // a board's top is under a pixel: drawn, it breaks into dashes
+        return ret(out, { seat: [0, 0.1, 0.45] }); },
+      notes: 'The ReceptionBench block (2 x 0.5 m on the reception’s south wall): one, dir 0, the seat facing the counter.' };
+
+    /* PACKING TABLE (prop.nmc_plant_packing_table). Where fillets go into waxed cartons on ice: a 4 x 1.5 m stainless table at
+       0.9 m with a lipped top and a slatted shelf of flat cartons under it; on it two packed cartons, strapped, one open on
+       ice, and a bench scale. o.len 2 to 4; o.dressed false for a clear top. */
+    P.plantPackingTable = { id: 'prop.nmc_plant_packing_table', name: 'Packing table', defType: 'SetPieceDef', scene: null, layer: 'raised', walk: 'solid', mount: 'ground',
+      footprints: (s) => { const L = Math.max(2, Math.min(4, +s.len || 4)); return [rect(-L / 2, -0.75, L / 2, 0.75)]; }, defaults: { len: 4, dressed: true },
+      build(o) { const out = [], L = Math.max(2, Math.min(4, +o.len || 4)), x0 = -L / 2, x1 = L / 2, y0 = -0.75, y1 = 0.75, H = 0.9;
+        const xs = [x0 + 0.08, x1 - 0.08].concat(L > 2.5 ? [0] : []); legs(out, xs, [y0 + 0.08, y1 - 0.08], 0, H - 0.05, 0.05, 'galv', 'leg');
+        box(out, x0 + 0.08, x1 - 0.08, y0 + 0.08, y1 - 0.08, 0.22, 0.25, 'galv', 'shelf');
+        box(out, x0, x1, y0, y1, H - 0.05, H, 'galv', 'top');
+        for (const [a, b, c, d] of [[x0, x1, y0, y0 + 0.03], [x0, x1, y1 - 0.03, y1], [x0, x0 + 0.03, y0, y1], [x1 - 0.03, x1, y0, y1]]) box(out, a, b, c, d, H, H + 0.03, 'galv', 'lip');
+        box(out, x0 + 0.25, x0 + 1.25, y0 + 0.2, y1 - 0.2, 0.25, 0.45, 'board', 'cartons.flat');
+        if (o.dressed) { const z = H;
+          for (const [cx, cy] of [[x0 + 0.55, -0.3], [x0 + 1.25, -0.3]]) { box(out, cx - 0.3, cx + 0.3, cy - 0.2, cy + 0.2, z, z + 0.24, 'propane', 'carton'); box(out, cx - 0.04, cx + 0.04, cy - 0.205, cy + 0.205, z + 0.01, z + 0.245, 'tote', 'carton.strap'); }
+          const ox = 0.1, oy = 0.15; for (const [a, b, c, d] of [[ox - 0.3, ox + 0.3, oy - 0.2, oy - 0.18], [ox - 0.3, ox + 0.3, oy + 0.18, oy + 0.2], [ox - 0.3, ox - 0.28, oy - 0.2, oy + 0.2], [ox + 0.28, ox + 0.3, oy - 0.2, oy + 0.2]]) box(out, a, b, c, d, z, z + 0.24, 'propane', 'carton.open');
+          flat(out, ox - 0.28, ox + 0.28, oy - 0.18, oy + 0.18, z + 0.18, 'propane', 0.1, 'carton.ice', 'flake');
+          box(out, x1 - 0.75, x1 - 0.4, -0.1, 0.25, z, z + 0.06, 'galv', 'scale.pan'); box(out, x1 - 0.7, x1 - 0.45, -0.32, -0.12, z, z + 0.2, 'galv', 'scale.head'); panelY(out, -0.119, 1, x1 - 0.66, x1 - 0.49, z + 0.08, z + 0.16, 'chalk', 0, 'scale.dial'); }
+        return ret(out, { packerN: [0, -1.05, 0], packerS: [0, 1.05, 0] }); },
+      notes: 'The PackingTableA and B blocks (4 x 1.5 m each): one each at len 4, dir 4. Packers work both long sides. The cartons are a picture of a shift, not stock.' };
+
+    /* COLD STORE DOOR (structure.nmc_plant_cold_store_door). The insulated sliding door in the cold store wall: a 2.4 m
+       opening with aluminium jambs and a heated sill, a 0.1 m insulated leaf with a galvanised kick plate and a pull bar, a PVC
+       strip curtain behind it, and two yellow buffer posts on the working side (+y). o.open slides the leaf aside (the
+       curtain shows); o.cut the cutaway's height (default 1.1 m; 0 for the full 2.4 m door with its track and hood). */
+    P.plantColdStoreDoor = { id: 'structure.nmc_plant_cold_store_door', name: 'Cold store door', defType: 'SetPieceDef', scene: null, layer: 'raised', walk: 'solid', mount: 'ground',
+      footprints: (s) => [rect(-1.3, -0.12, s.open ? 3.8 : 1.3, 0.2), rect(-1.58, 0.28, -1.42, 0.42), rect(1.42, 0.28, 1.58, 0.42)], defaults: { open: false, cut: 1.1 },
+      build(o) { const out = [], W2 = 1.2, Hd = 2.3, zc = cutAt(o, Hd), zj = cutAt(o, 2.45), full = !(+o.cut > 0);
+        flat(out, -W2, W2, -0.12, 0.12, 0.012, 'alum', 0.1, 'sill');
+        for (const x of [-W2 - 0.1, W2]) box(out, x, x + 0.1, -0.12, 0.12, 0, zj, 'alum', 'jamb');
+        panelY(out, 0, 1, -W2, W2, 0.02, zc, 'skylite', 0.1, 'curtain', 'strips');
+        const lx = o.open ? 2.5 : 0; box(out, lx - 1.25, lx + 1.25, 0.06, 0.16, 0.02, zc, 'propane', 'leaf');
+        panelY(out, 0.161, 1, lx - 1.2, lx + 1.2, 0.04, Math.min(zc, 0.38), 'galv', 0, 'leaf.kick');
+        if (zc > 0.95) box(out, lx + 0.98, lx + 1.04, 0.16, 0.2, 0.85, Math.min(zc, 1.45), 'galv', 'leaf.bar');
+        if (full) { box(out, -1.35, 3.85, 0.04, 0.22, 2.45, 2.62, 'alum', 'track.hood'); for (const x of [-1.3, 3.8]) box(out, x - 0.04, x + 0.04, 0.04, 0.12, 2.3, 2.45, 'alum', 'track.hanger'); }
+        for (const x of [-1.5, 1.5]) { cyl(out, x, 0.35, 0, 1.0, 0.08, 0.08, 8, 'yellow', 'buffer'); }
+        return ret(out, { through: [0, 1.0, 0], cold: [0, -1.0, 0] }); },
+      notes: 'The ColdStoreDoorA and B blocks (2.4 m openings in the cold store wall at shell x -10): one each, dir 6, the working side (+y) on the lines. The wall itself is the cutaway’s, cut at 1.1 m; this piece stops there too unless o.cut is 0.' };
+
+    /* DRY STORE RACK (prop.nmc_plant_dry_rack). Pallet racking for the dry goods: 2 m bays, 1.1 m deep, blue uprights and orange
+       beams at 1.0 and 2.0 m, 2.4 m tall; stocked with cartons, trays of empty cans and sacks of salt on pallets. o.bays 1 to 6;
+       o.stocked false for bare racking. */
+    P.plantDryRack = { id: 'prop.nmc_plant_dry_rack', name: 'Dry store rack', defType: 'SetPieceDef', scene: null, layer: 'raised', walk: 'solid', mount: 'ground',
+      footprints: (s) => { const n = Math.max(1, Math.min(6, s.bays | 0 || 3)); return [rect(-n - 0.05, -0.6, n + 0.05, 0.6)]; }, defaults: { bays: 3, stocked: true },
+      build(o) { const out = [], n = Math.max(1, Math.min(6, o.bays | 0 || 3)), x0 = -n, y0 = -0.55, y1 = 0.55, H = 2.4;
+        for (let k = 0; k <= n; k++) { const x = x0 + 2 * k; for (const y of [y0, y1]) box(out, x - 0.04, x + 0.04, y - 0.04, y + 0.04, 0, H, 'tote', 'upright');
+          for (const z of [0.15, 1.2, 2.3]) stick(out, [x, y0, z], [x, y1, z], 0.03, 'tote', 'upright.tie'); }
+        for (let k = 0; k < n; k++) { const a = x0 + 2 * k + 0.04, b = x0 + 2 * (k + 1) - 0.04;
+          for (const z of [1.0, 2.0]) for (const y of [y0, y1]) box(out, a, b, y - 0.03, y + 0.03, z - 0.1, z, 'orange', 'beam', { noTop: true });   // as the bench's back: no sub-pixel top
+          if (!o.stocked) continue;
+          for (let l = 0; l < 3; l++) { const z = l === 0 ? 0 : l === 1 ? 1.0 : 2.0, kind = (k + l) % 3, m = (a + b) / 2, top = l === 2 ? 0.34 : 0.78;
+            if (l === 0) box(out, m - 0.6, m + 0.6, -0.5, 0.5, 0, 0.14, 'wood', 'pallet'); const zb = l === 0 ? 0.14 : z;
+            if (kind === 0) boxT(out, m - 0.58, m + 0.58, -0.48, 0.48, zb, zb + top, 'board', 'goods.cartons', 'boards');
+            else if (kind === 1) boxT(out, m - 0.55, m + 0.55, -0.46, 0.46, zb, zb + top, 'alum', 'goods.cans', 'louvre');
+            else { for (const dx of [-0.3, 0.3]) box(out, m + dx - 0.27, m + dx + 0.27, -0.42, 0.42, zb, zb + Math.min(top, 0.32), 'propane', 'goods.salt'); } } }
+        return ret(out, { pick: [0, 1.0, 0] }); },
+      notes: 'The DryStoreRacks block (12 x 1.5 m on the dry store’s north wall): two at bays 3, dir 4, side by side. The goods are dressing, not stock.' };
+
+    /* WASH STALL (prop.nmc_plant_wash_stalls). The staff wash's toilet stall: painted steel partitions on feet, pilasters and a
+       door, 1.0 x 1.5 m a stall, round the toilet the fixtures set already places (not drawn here). Back to a wall, door side
+       +y. o.n stalls 1 to 3; o.door 'closed' (the default: at dir 4 the side panels are edge-on, so the door is what reads) or 'open' (swung in against the side panel); o.cut the cutaway's height (default
+       1.1 m; 0 for the full 1.95 m). */
+    P.plantWashStalls = { id: 'prop.nmc_plant_wash_stalls', name: 'Wash stall', defType: 'SetPieceDef', scene: null, layer: 'raised', walk: 'solid', mount: 'ground',
+      footprints: (s) => { const n = Math.max(1, Math.min(3, s.n | 0 || 1)); return [rect(-n / 2 - 0.02, -0.75, n / 2 + 0.02, -0.7), rect(-n / 2 - 0.02, 0.62, n / 2 + 0.02, 0.76)]; }, defaults: { n: 1, door: 'closed', cut: 1.1 },
+      build(o) { const out = [], n = Math.max(1, Math.min(3, o.n | 0 || 1)), x0 = -n / 2, yb = -0.75, yf = 0.75, zt = cutAt(o, 1.95), zp = cutAt(o, 1.95);
+        for (let k = 0; k <= n; k++) { const x = x0 + k; box(out, x - 0.0125, x + 0.0125, yb + 0.02, yf - 0.12, 0.15, zt, 'skylite', 'panel', { noTop: true });   // a 25 mm top is under a pixel: drawn, it dashes
+          box(out, x - 0.05, x + 0.05, yf - 0.12, yf, 0, zp, 'skylite', 'pilaster'); box(out, x - 0.06, x + 0.06, yf - 0.13, yf + 0.01, 0, 0.1, 'galv', 'pilaster.shoe'); }
+        for (let k = 0; k < n; k++) { const a = x0 + k + 0.05, b = x0 + k + 1 - 0.05;
+          if (o.door === 'open') { box(out, a, a + 0.025, yf - 0.06 - (b - a), yf - 0.06, 0.15, zt, 'skylite', 'door', { noTop: true }); }
+          else { box(out, a, b, yf - 0.075, yf - 0.05, 0.15, zt, 'skylite', 'door', { noTop: true }); if (zt > 0.95) box(out, b - 0.12, b - 0.06, yf - 0.05, yf - 0.03, 0.9, 0.97, 'galv', 'door.latch'); } }
+        return ret(out, { front: [0, 1.2, 0] }); },
+      notes: 'Round the staff wash’s toilet (the fixtures set’s, shell x -13.4, y -8.5, on the north wall): one at n 1, dir 4, centred x -13.5, y -8.75, its back on the wall. The cut matches the cutaway’s walls.' };
+
     // a wooden pallet, 1.2 x 1.0 m, 0.14 m: three runners, a slatted deck
     function pallet(out) { for (const y of [-0.45, -0.05, 0.35]) box(out, -0.6, 0.6, y, y + 0.1, 0, 0.1, 'wood', 'pallet.runner'); boxT(out, -0.6, 0.6, -0.5, 0.5, 0.1, 0.14, 'wood', 'pallet.deck', 'boards', 'slats3'); }
 
@@ -313,7 +440,9 @@
   }
 
   const KEYS = ['plantGutTable', 'plantFilletTable', 'plantCanLine', 'plantCanSeamer', 'plantRetort', 'plantCases', 'plantCanStack', 'plantIceBin', 'plantScale',
-    'plantTrenchDrain', 'plantFloorDrain', 'plantTimeClock', 'plantLockers', 'plantLunchTable'];
+    'plantTrenchDrain', 'plantFloorDrain', 'plantTimeClock', 'plantLockers', 'plantLunchTable',
+    // 1.1.0 (round 11): the shell blocks still greybox in 1.0.0
+    'plantRail', 'plantOfficeCounter', 'plantReceptionBench', 'plantPackingTable', 'plantColdStoreDoor', 'plantDryRack', 'plantWashStalls'];
   const API = { VERSION, KEYS, install };
   root.NmcFishPlantFitOut = API;
   if (root.NmcFishPlant && root.NmcFishPlant.helpers) install(root.NmcFishPlant);
