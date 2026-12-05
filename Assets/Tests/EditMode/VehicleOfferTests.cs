@@ -177,9 +177,9 @@ namespace HiddenHarbours.Tests.Economy
             var vehicles = AssetDatabase.FindAssets("t:" + nameof(VehicleDef), new[] { DataRoot })
                 .Select(guid => AssetDatabase.LoadAssetAtPath<VehicleDef>(AssetDatabase.GUIDToAssetPath(guid)))
                 .ToArray();
-            Assert.AreEqual(14, vehicles.Length, "a new model needs an explicitly reviewed stock entry");
-            Assert.AreEqual(14, offers.Length);
-            Assert.AreEqual(10, offers.Count(offer => offer.SellerId == DealerSeller));
+            Assert.AreEqual(15, vehicles.Length, "a new model needs an explicitly reviewed stock entry");
+            Assert.AreEqual(15, offers.Length);
+            Assert.AreEqual(11, offers.Count(offer => offer.SellerId == DealerSeller));
             Assert.AreEqual(4, offers.Count(offer => offer.SellerId == YardSeller));
             CollectionAssert.AllItemsAreUnique(vehicles.Select(def => def.Id));
             CollectionAssert.AllItemsAreUnique(offers.Select(offer => offer.Id));
@@ -199,7 +199,7 @@ namespace HiddenHarbours.Tests.Economy
         public void EveryAuthoredOffer_PaysItsSeller_AndGrantsOnlyTheBuyersDeed()
         {
             var offers = ShippedOffers();
-            Assert.AreEqual(14, offers.Count);
+            Assert.AreEqual(15, offers.Count);
             foreach (var (_, offer) in offers)
             {
                 var buyer = new FakeWallet(offer.Price);
@@ -214,7 +214,7 @@ namespace HiddenHarbours.Tests.Economy
                 Assert.AreEqual(!offer.StartsDamaged, VehicleDeeds.IsUsable(_save, offer.Id), offer.Id);
                 Assert.AreEqual(offer.SellerId, _bought[_bought.Count - 1].VendorId, offer.Id);
             }
-            Assert.AreEqual(14, _bought.Count);
+            Assert.AreEqual(15, _bought.Count);
         }
 
         [Test]
