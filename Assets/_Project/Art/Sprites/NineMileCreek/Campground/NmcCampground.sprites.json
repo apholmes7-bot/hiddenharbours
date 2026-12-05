@@ -31,7 +31,7 @@
    },
    {
     "path": "docs/art/rigs/campground/nmcCampKit.js",
-    "sha256Lf": "a22b6f0629baff223eed1ce596b61cc502e46f618ddd0ef3a1e8f8d8c4b770e1"
+    "sha256Lf": "ddbf2884792bc77ea1ed54201ed6f66d359120732128160d076f578441903cc0"
    },
    {
     "path": "docs/art/rigs/camper-iso-kit/camperIsoRig.js",
@@ -1511,7 +1511,7 @@
     0.5,
     0.517647
    ],
-   "rgbaSha256": "9c624c69cb98f818c4656281c2beee38700b60061dc6bf161fd254e449aeca6b",
+   "rgbaSha256": "9325299f0f7df9cb799939e70d65ea3117b61a6b20a34fa8232c18598120ffc3",
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
@@ -1611,7 +1611,7 @@
     0.5,
     0.517647
    ],
-   "rgbaSha256": "99152dd653ecf13eeeb50bf97fc9a3df6a61c878464489b7c51c58897b3f6949",
+   "rgbaSha256": "507f161b0d8c4582c0d1c5187939fe20045266e93a292aa1f91e58ee99db082c",
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
@@ -1710,7 +1710,7 @@
     0.5,
     0.517647
    ],
-   "rgbaSha256": "b676a5523c60ff00bfb3819987bc091edbf0d5211d8015b92b9f5abfef6cf78c",
+   "rgbaSha256": "230231035807edda563f30f2bb58a70841eef06865c1e8dd721c49405e4a230c",
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
@@ -1976,7 +1976,7 @@
     0.5,
     0.52
    ],
-   "rgbaSha256": "23e3dd20e7cb029b0cc2a53fa4e6b5c73f7e7e41b8e92ad8b3919bfa6dddf824",
+   "rgbaSha256": "10ac9c3928a3d4bef3e8ff007126e5df1e6779874349ce1edfa50dc0c6f09ccc",
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
@@ -2073,7 +2073,7 @@
     0.5,
     0.534091
    ],
-   "rgbaSha256": "3f39429d270b6c70f6c002347d93e04b669f44c966365fb7757747780eeb3275",
+   "rgbaSha256": "dcb345122c952b589549497dc04ad270d35cabed072980f70df141a8f18cb744",
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
@@ -2198,7 +2198,7 @@
     0.5,
     0.554348
    ],
-   "rgbaSha256": "9e4b0f73a71baf224cf46fb2182e91d8dede36ea944502bf377056af70eeb39d",
+   "rgbaSha256": "9a93fa3f0ddd40df8a20c7faa41b17fe438d6bd9846e72447875c11764966ab8",
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
@@ -2324,7 +2324,7 @@
     0.5,
     0.56383
    ],
-   "rgbaSha256": "9859181bd6e704cb40653b0fab10cdd36c2fc01881e2dab902f6260606ef8920",
+   "rgbaSha256": "7d06fd250baae280ee7bcf138ee0dd6b56950708e24c1e4eebae851da19b60cd",
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
@@ -2393,7 +2393,7 @@
     0.5,
     0.554348
    ],
-   "rgbaSha256": "e505a88e6eec0ae1b5ec01d72a6aa459e594bbcc633a3685d56ea9502dcc0ed8",
+   "rgbaSha256": "f5fea5c8ca1fe1f4c06fce46e1ee2a1eac22e5a9cf654cb0432cd01084fd6585",
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
@@ -2520,7 +2520,7 @@
     0.5,
     0.571429
    ],
-   "rgbaSha256": "647ecc6afd1fcf7d30c1072e9994fe124b987d96d08fdf918e4ab05bd8136df4",
+   "rgbaSha256": "fd250ca079f96b707a6fcf105ff642260234184772f4f48c6ac8e935a1761019",
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
@@ -2617,7 +2617,7 @@
     0.5,
     0.544444
    ],
-   "rgbaSha256": "5cba467e143f3a7f323927c46c975581cad05f3e2dbdd7b019e6f597bf8cb570",
+   "rgbaSha256": "c1a0c287687b32b46c9a7666669c13588b16fa9159ce5f2fca644bfcb7d67df5",
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
@@ -2686,7 +2686,7 @@
     0.5,
     0.523256
    ],
-   "rgbaSha256": "910c2c8190633768ef7c50b9e880c4916c4088a2bb4988d8c3306a0c07b6d2c1",
+   "rgbaSha256": "4ae7e9522932da807799221f076a1b8c6172f8fb54855b858f14f2852a1c746d",
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
@@ -2784,7 +2784,7 @@
     0.5,
     0.623853
    ],
-   "rgbaSha256": "6b8fbfea9c988da911e0d66ecc229fddb8fb2b4805284fe6645c9b26a15073bc",
+   "rgbaSha256": "86d56f348c2766cce3a16f03d745a56fc74499f7783d44b70da920b37f4e0f84",
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
@@ -2853,7 +2853,7 @@
     0.5,
     0.601942
    ],
-   "rgbaSha256": "207f41ddf1276a2e996a3b638800695f24a021543bb40b2a594746057b7ecdb1",
+   "rgbaSha256": "ad45a2004e9431929f2b3fd91d4fb591ea26ee68759bee29367367dd1aae662f",
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
@@ -2922,7 +2922,7 @@
     0.5,
     0.643478
    ],
-   "rgbaSha256": "4283bd3585cdd2006c0ee0b7a16350e7e210b9770029362cc42e7b353e7b5e56",
+   "rgbaSha256": "f8c7804da42c7dd9a8a19be48e93246653de8b3c08793a25ada44664fdb5aaf1",
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
@@ -2991,7 +2991,7 @@
     0.5,
     0.637168
    ],
-   "rgbaSha256": "e7acd751daed8ab09e9bbeac03bbc0cdd3dcbcc34ba3ff71aee960f687cb25a7",
+   "rgbaSha256": "2bad8c2dad5f028cfa6ddc85995ad06dc727f96e4b5ecb0924a9f23cf54f0e71",
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,

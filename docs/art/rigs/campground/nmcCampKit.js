@@ -20,6 +20,7 @@
   const WARM = '#ffcf86', COURT = '#f6f0dc', POOLC = '#8fe0ff', DOORC = '#ffc774';
 
   // ---- ramps, dark to light; a name already in the table is left as it is -------------------------------------------------------------------
+  const GRAVEL = { cell: 0.19, dark: 0.2 };      // a tent pad's gravel: patch size in metres, the share of darker patches
   const RAMPS = {
     canvasT: ['#6b5a3e', '#84704e', '#9d8760', '#b49e75', '#c8b48c', '#d9c8a4'], canvasB: ['#1f3550', '#294566', '#35577d', '#446a93', '#567ea8', '#6c93bb'],
     canvasG: ['#27402b', '#335237', '#406445', '#4f7754', '#608a65', '#749d78'], flyR: ['#5c1a17', '#78221d', '#942c25', '#ae3a30', '#c44d40', '#d66657'],
@@ -47,7 +48,7 @@
     campSeam: (u, v) => md(u, 0.9) < 0.035 ? -1 : 0,                                              // a tent's sewn panels
     campClap: (u, v) => md(v, 0.15) < 0.03 ? -1 : 0,
     campShingle: (u, v) => { const r = fl(v / 0.2), uo = u + (r & 1) * 0.16; if (md(v, 0.2) < 0.035) return -1; const h = hsh(fl(uo / 0.32), r, 301); return h > 0.86 ? 1 : h < 0.2 ? -1 : 0; },
-    campGravel: (u, v) => { const h = hsh(fl(u / 0.09), fl(v / 0.09), 302); return h > 0.9 ? 1 : h < 0.14 ? -1 : 0; },
+    campGravel: (u, v) => hsh(fl(u / GRAVEL.cell), fl(v / GRAVEL.cell), 302) < GRAVEL.dark ? -1 : 0,      // two tones, in patches of a cell (6 x 4 px) or more
     campDeck: (u, v) => (md(u, 1.5) < 0.03 || md(v, 1.5) < 0.03) ? -1 : 0,                        // a broom-finished slab's joints
     campTile: (u, v) => (md(u, 0.3) < 0.035 || md(v, 0.3) < 0.035) ? 1 : 0,
     campPicket: (u, v) => md(u, 0.19) < 0.075 ? -2 : 0,                                           // pickets with the light between them
