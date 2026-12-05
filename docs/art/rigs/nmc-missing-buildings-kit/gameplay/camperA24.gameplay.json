@@ -1,6 +1,6 @@
 {
  "schema": "hidden-harbours/nmc-missing-building@1",
- "generatedBy": "NmcMissingBuildings 1.0",
+ "generatedBy": "NmcMissingBuildings 1.1",
  "key": "camperA24",
  "id": "camper.nmc_camp_a24",
  "name": "A cream clipper trailer",
@@ -30,7 +30,7 @@
   },
   "ppu": 32,
   "elevationDeg": 40,
-  "look": "lib/look.cjs: flatten, unify, courses, letters, warm glass, despeckle"
+  "look": "lib/look.cjs: flatten, unify, courses, letters (lib/fonts.cjs, one art pixel per pixel), warm glass, despeckle, speck"
  },
  "sprite": {
   "file": "NmcMissing_camperA24.png",
@@ -102,14 +102,26 @@
  },
  "lights": [
   {
+   "id": "lamp_1",
+   "kind": "porch light",
    "at": [
     -0.62,
-    1.42,
-    2.07
+    1.16
    ],
-   "kind": "lamp",
+   "heightM": 2.07,
+   "px": [
+    141,
+    30
+   ],
    "over": null,
-   "when": "dusk to dawn"
+   "aim": null,
+   "light": {
+    "colour": "#ffcf86",
+    "radiusM": 2,
+    "intensity": 0.28
+   },
+   "when": "dusk to dawn",
+   "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
   }
  ],
  "doors": [

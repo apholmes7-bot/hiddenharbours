@@ -1,6 +1,6 @@
 {
  "schema": "hidden-harbours/nmc-missing-building@1",
- "generatedBy": "NmcMissingBuildings 1.0",
+ "generatedBy": "NmcMissingBuildings 1.1",
  "key": "terrace",
  "id": "structure.nmc_plaza_terrace",
  "name": "The coastal terrace",
@@ -26,7 +26,7 @@
   "options": {},
   "ppu": 32,
   "elevationDeg": 40,
-  "look": "lib/look.cjs: flatten, unify, courses, letters, warm glass, despeckle"
+  "look": "lib/look.cjs: flatten, unify, courses, letters (lib/fonts.cjs, one art pixel per pixel), warm glass, despeckle, speck"
  },
  "sprite": {
   "file": "NmcMissing_terrace.png",
@@ -170,44 +170,92 @@
  },
  "lights": [
   {
+   "id": "lamp_1",
+   "kind": "wall lantern",
    "at": [
     -7.32,
-    1.29,
-    2.15
+    1.24
    ],
-   "kind": "lamp",
+   "heightM": 2.14,
+   "px": [
+    221,
+    492
+   ],
    "over": null,
-   "when": "dusk to dawn"
+   "aim": null,
+   "light": {
+    "colour": "#ffc774",
+    "radiusM": 1.7,
+    "intensity": 0.22
+   },
+   "when": "dusk to dawn",
+   "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
   },
   {
+   "id": "lamp_2",
+   "kind": "wall lantern",
    "at": [
     -0.32,
-    1.29,
-    2.15
+    1.24
    ],
-   "kind": "lamp",
+   "heightM": 2.14,
+   "px": [
+    445,
+    492
+   ],
    "over": null,
-   "when": "dusk to dawn"
+   "aim": null,
+   "light": {
+    "colour": "#ffc774",
+    "radiusM": 1.7,
+    "intensity": 0.22
+   },
+   "when": "dusk to dawn",
+   "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
   },
   {
+   "id": "lamp_3",
+   "kind": "wall lantern",
    "at": [
     6.68,
-    1.29,
-    2.15
+    1.24
    ],
-   "kind": "lamp",
+   "heightM": 2.14,
+   "px": [
+    669,
+    492
+   ],
    "over": null,
-   "when": "dusk to dawn"
+   "aim": null,
+   "light": {
+    "colour": "#ffc774",
+    "radiusM": 1.7,
+    "intensity": 0.22
+   },
+   "when": "dusk to dawn",
+   "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
   },
   {
+   "id": "lamp_4",
+   "kind": "wall lantern",
    "at": [
     13.68,
-    1.29,
-    2.15
+    1.24
    ],
-   "kind": "lamp",
+   "heightM": 2.14,
+   "px": [
+    893,
+    492
+   ],
    "over": null,
-   "when": "dusk to dawn"
+   "aim": null,
+   "light": {
+    "colour": "#ffc774",
+    "radiusM": 1.7,
+    "intensity": 0.22
+   },
+   "when": "dusk to dawn",
+   "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
   }
  ],
  "doors": [

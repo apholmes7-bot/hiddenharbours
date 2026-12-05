@@ -1,6 +1,6 @@
 {
  "schema": "hidden-harbours/nmc-missing-building@1",
- "generatedBy": "NmcMissingBuildings 1.0",
+ "generatedBy": "NmcMissingBuildings 1.1",
  "key": "restaurantBar",
  "id": "structure.nmc_restaurant_bar",
  "name": "The restaurant and bar",
@@ -28,7 +28,7 @@
   "options": {},
   "ppu": 32,
   "elevationDeg": 40,
-  "look": "lib/look.cjs: flatten, unify, courses, letters, warm glass, despeckle"
+  "look": "lib/look.cjs: flatten, unify, courses, letters (lib/fonts.cjs, one art pixel per pixel), warm glass, despeckle, speck"
  },
  "sprite": {
   "file": "NmcMissing_restaurantBar.png",
@@ -154,64 +154,136 @@
  },
  "lights": [
   {
+   "id": "lamp_1",
+   "kind": "wall lantern",
    "at": [
     -1.55,
-    2.4,
-    2.55
+    2.35
    ],
-   "kind": "lamp",
+   "heightM": 2.54,
+   "px": [
+    174,
+    574
+   ],
    "over": null,
-   "when": "dusk to dawn"
+   "aim": null,
+   "light": {
+    "colour": "#ffc774",
+    "radiusM": 1.7,
+    "intensity": 0.22
+   },
+   "when": "dusk to dawn",
+   "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
   },
   {
+   "id": "lamp_2",
+   "kind": "wall lantern",
    "at": [
     1.55,
-    2.4,
-    2.55
+    2.35
    ],
-   "kind": "lamp",
+   "heightM": 2.54,
+   "px": [
+    274,
+    574
+   ],
    "over": null,
-   "when": "dusk to dawn"
+   "aim": null,
+   "light": {
+    "colour": "#ffc774",
+    "radiusM": 1.7,
+    "intensity": 0.22
+   },
+   "when": "dusk to dawn",
+   "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
   },
   {
+   "id": "lamp_3",
+   "kind": "gooseneck",
    "at": [
     -1.6,
-    1.99,
-    4.88
+    1.99
    ],
-   "kind": "gooseneck",
-   "over": "RESTAURANT",
-   "when": "dusk to dawn"
+   "heightM": 4.885,
+   "px": [
+    173,
+    524
+   ],
+   "over": "the name board (blank)",
+   "aim": null,
+   "light": {
+    "colour": "#ffd9a0",
+    "radiusM": 1.9,
+    "intensity": 0.26
+   },
+   "when": "dusk to dawn",
+   "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
   },
   {
+   "id": "lamp_4",
+   "kind": "gooseneck",
    "at": [
     1.6,
-    1.99,
-    4.88
+    1.99
    ],
-   "kind": "gooseneck",
-   "over": "RESTAURANT",
-   "when": "dusk to dawn"
+   "heightM": 4.885,
+   "px": [
+    275,
+    524
+   ],
+   "over": "the name board (blank)",
+   "aim": null,
+   "light": {
+    "colour": "#ffd9a0",
+    "radiusM": 1.9,
+    "intensity": 0.26
+   },
+   "when": "dusk to dawn",
+   "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
   },
   {
+   "id": "lamp_5",
+   "kind": "gooseneck",
    "at": [
     3.8,
-    2.59,
-    4.88
+    2.59
    ],
-   "kind": "gooseneck",
+   "heightM": 4.885,
+   "px": [
+    346,
+    512
+   ],
    "over": "BAR",
-   "when": "dusk to dawn"
+   "aim": null,
+   "light": {
+    "colour": "#ffd9a0",
+    "radiusM": 1.9,
+    "intensity": 0.26
+   },
+   "when": "dusk to dawn",
+   "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
   },
   {
+   "id": "lamp_6",
+   "kind": "gooseneck",
    "at": [
     4.9,
-    2.59,
-    4.88
+    2.59
    ],
-   "kind": "gooseneck",
+   "heightM": 4.885,
+   "px": [
+    381,
+    512
+   ],
    "over": "BAR",
-   "when": "dusk to dawn"
+   "aim": null,
+   "light": {
+    "colour": "#ffd9a0",
+    "radiusM": 1.9,
+    "intensity": 0.26
+   },
+   "when": "dusk to dawn",
+   "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
   }
  ],
  "doors": [
@@ -244,11 +316,11 @@
  ],
  "words": [
   {
-   "text": "RESTAURANT",
-   "painted": true,
-   "kind": "a sign board",
-   "scale": 2,
-   "lit": true,
+   "id": "words.nmc_restaurant_bar",
+   "text": null,
+   "blank": true,
+   "kind": "a sign board left blank: the name is not decided; the game letters it from the strings table",
+   "lamps": 2,
    "board": [
     [
      -2.15,
@@ -271,19 +343,38 @@
      4.3
     ]
    ],
+   "boardPx": [
+    [
+     155,
+     546
+    ],
+    [
+     293,
+     546
+    ],
+    [
+     293,
+     528
+    ],
+    [
+     155,
+     528
+    ]
+   ],
    "letterPx": [
-    165,
-    530,
-    118,
-    14
+    155,
+    528,
+    138,
+    18
    ]
   },
   {
    "text": "BAR",
    "painted": true,
    "kind": "a sign board",
-   "scale": 2,
-   "lit": true,
+   "face": "mid",
+   "onePixelPerPixel": true,
+   "lamps": 2,
    "board": [
     [
      3.3,
@@ -306,11 +397,29 @@
      4.3
     ]
    ],
+   "boardPx": [
+    [
+     330,
+     533
+    ],
+    [
+     397,
+     533
+    ],
+    [
+     397,
+     516
+    ],
+    [
+     330,
+     516
+    ]
+   ],
    "letterPx": [
-    346,
-    518,
-    34,
-    14
+    351,
+    519,
+    25,
+    11
    ]
   }
  ],

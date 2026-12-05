@@ -1,6 +1,6 @@
 {
  "schema": "hidden-harbours/nmc-missing-building@1",
- "generatedBy": "NmcMissingBuildings 1.0",
+ "generatedBy": "NmcMissingBuildings 1.1",
  "key": "canneryLofts",
  "id": "structure.nmc_plaza_cannery",
  "name": "The cannery loft block",
@@ -26,7 +26,7 @@
   "options": {},
   "ppu": 32,
   "elevationDeg": 40,
-  "look": "lib/look.cjs: flatten, unify, courses, letters, warm glass, despeckle"
+  "look": "lib/look.cjs: flatten, unify, courses, letters (lib/fonts.cjs, one art pixel per pixel), warm glass, despeckle, speck"
  },
  "sprite": {
   "file": "NmcMissing_canneryLofts.png",
@@ -116,24 +116,92 @@
  },
  "lights": [
   {
+   "id": "lamp_1",
+   "kind": "wall lantern",
    "at": [
     10.59,
-    1.6,
-    2.4
+    1.55
    ],
-   "kind": "lamp",
+   "heightM": 2.39,
+   "px": [
+    836,
+    645
+   ],
    "over": null,
-   "when": "dusk to dawn"
+   "aim": null,
+   "light": {
+    "colour": "#ffc774",
+    "radiusM": 1.7,
+    "intensity": 0.22
+   },
+   "when": "dusk to dawn",
+   "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
   },
   {
+   "id": "lamp_2",
+   "kind": "wall lantern",
    "at": [
     13.79,
-    1.6,
-    2.4
+    1.55
    ],
-   "kind": "lamp",
+   "heightM": 2.39,
+   "px": [
+    938,
+    645
+   ],
    "over": null,
-   "when": "dusk to dawn"
+   "aim": null,
+   "light": {
+    "colour": "#ffc774",
+    "radiusM": 1.7,
+    "intensity": 0.22
+   },
+   "when": "dusk to dawn",
+   "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
+  },
+  {
+   "id": "lamp_3",
+   "kind": "gooseneck",
+   "at": [
+    -7.793,
+    1.27
+   ],
+   "heightM": 10.535,
+   "px": [
+    248,
+    451
+   ],
+   "over": "CANNERY",
+   "aim": null,
+   "light": {
+    "colour": "#ffd9a0",
+    "radiusM": 1.9,
+    "intensity": 0.26
+   },
+   "when": "dusk to dawn",
+   "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
+  },
+  {
+   "id": "lamp_4",
+   "kind": "gooseneck",
+   "at": [
+    -5.193,
+    1.27
+   ],
+   "heightM": 10.535,
+   "px": [
+    331,
+    451
+   ],
+   "over": "CANNERY",
+   "aim": null,
+   "light": {
+    "colour": "#ffd9a0",
+    "radiusM": 1.9,
+    "intensity": 0.26
+   },
+   "when": "dusk to dawn",
+   "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
   }
  ],
  "doors": [
@@ -155,36 +223,55 @@
   {
    "text": "CANNERY",
    "painted": true,
-   "kind": "relief letters in the wall",
-   "scale": 2,
-   "lit": false,
+   "kind": "a sign board",
+   "face": "tall",
+   "onePixelPerPixel": true,
+   "lamps": 2,
    "board": [
     [
-     -8.193,
+     -8.393,
      1.78,
-     9.08
+     9.05
     ],
     [
-     -4.793,
+     -4.593,
      1.78,
-     9.08
+     9.05
     ],
     [
-     -4.793,
+     -4.593,
      1.78,
-     9.83
+     9.95
     ],
     [
-     -8.193,
+     -8.393,
      1.78,
-     9.83
+     9.95
+    ]
+   ],
+   "boardPx": [
+    [
+     228,
+     477
+    ],
+    [
+     350,
+     477
+    ],
+    [
+     350,
+     454
+    ],
+    [
+     228,
+     454
     ]
    ],
    "letterPx": [
-    248,
-    460,
-    82,
-    14
+    242,
+    456,
+    94,
+    19
    ]
   }
  ],

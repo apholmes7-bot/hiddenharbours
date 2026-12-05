@@ -1,6 +1,6 @@
 {
  "schema": "hidden-harbours/nmc-missing-building@1",
- "generatedBy": "NmcMissingBuildings 1.0",
+ "generatedBy": "NmcMissingBuildings 1.1",
  "key": "tennisCourt",
  "id": "structure.nmc_camp_tennis",
  "name": "The tennis court",
@@ -33,11 +33,11 @@
   "options": {},
   "ppu": 32,
   "elevationDeg": 40,
-  "look": "lib/look.cjs: flatten, unify, courses, letters, warm glass, despeckle, mesh tint"
+  "look": "lib/look.cjs: flatten, unify, courses, letters (lib/fonts.cjs, one art pixel per pixel), warm glass, despeckle, speck, mesh tint"
  },
  "sprite": {
   "file": "NmcMissing_tennisCourt.png",
-  "glow": "NmcMissing_tennisCourt_glow.png",
+  "glow": null,
   "w": 567,
   "h": 737,
   "sizeM": [
@@ -195,44 +195,108 @@
  },
  "lights": [
   {
+   "id": "lamp_1",
+   "kind": "floodlight",
    "at": [
+    -6.65,
+    -7.81
+   ],
+   "heightM": 6.74,
+   "px": [
+    52,
+    400
+   ],
+   "over": null,
+   "aim": [
     -4.95,
     -7.5,
-    6.6
+    0
    ],
-   "kind": "lamp",
-   "over": null,
-   "when": "dusk to dawn"
+   "light": {
+    "colour": "#f6f0dc",
+    "radiusM": 9,
+    "intensity": 0.7
+   },
+   "when": "dusk to dawn",
+   "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
   },
   {
+   "id": "lamp_2",
+   "kind": "floodlight",
    "at": [
+    6.65,
+    -7.81
+   ],
+   "heightM": 6.74,
+   "px": [
+    478,
+    400
+   ],
+   "over": null,
+   "aim": [
     4.95,
     -7.5,
-    6.6
+    0
    ],
-   "kind": "lamp",
-   "over": null,
-   "when": "dusk to dawn"
+   "light": {
+    "colour": "#f6f0dc",
+    "radiusM": 9,
+    "intensity": 0.7
+   },
+   "when": "dusk to dawn",
+   "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
   },
   {
+   "id": "lamp_3",
+   "kind": "floodlight",
    "at": [
+    -6.65,
+    7.19
+   ],
+   "heightM": 6.74,
+   "px": [
+    52,
+    92
+   ],
+   "over": null,
+   "aim": [
     -4.95,
     7.5,
-    6.6
+    0
    ],
-   "kind": "lamp",
-   "over": null,
-   "when": "dusk to dawn"
+   "light": {
+    "colour": "#f6f0dc",
+    "radiusM": 9,
+    "intensity": 0.7
+   },
+   "when": "dusk to dawn",
+   "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
   },
   {
+   "id": "lamp_4",
+   "kind": "floodlight",
    "at": [
+    6.65,
+    7.19
+   ],
+   "heightM": 6.74,
+   "px": [
+    478,
+    92
+   ],
+   "over": null,
+   "aim": [
     4.95,
     7.5,
-    6.6
+    0
    ],
-   "kind": "lamp",
-   "over": null,
-   "when": "dusk to dawn"
+   "light": {
+    "colour": "#f6f0dc",
+    "radiusM": 9,
+    "intensity": 0.7
+   },
+   "when": "dusk to dawn",
+   "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
   }
  ],
  "doors": [],

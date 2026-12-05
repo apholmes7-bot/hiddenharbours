@@ -1,6 +1,6 @@
 {
  "schema": "hidden-harbours/nmc-missing-building@1",
- "generatedBy": "NmcMissingBuildings 1.0",
+ "generatedBy": "NmcMissingBuildings 1.1",
  "key": "comfortStation",
  "id": "structure.nmc_camp_comfort_a",
  "name": "The loop A comfort station",
@@ -33,7 +33,7 @@
   "options": {},
   "ppu": 32,
   "elevationDeg": 40,
-  "look": "lib/look.cjs: flatten, unify, courses, letters, warm glass, despeckle"
+  "look": "lib/look.cjs: flatten, unify, courses, letters (lib/fonts.cjs, one art pixel per pixel), warm glass, despeckle, speck"
  },
  "sprite": {
   "file": "NmcMissing_comfortStation.png",
@@ -105,24 +105,48 @@
  },
  "lights": [
   {
+   "id": "lamp_1",
+   "kind": "wall lantern",
    "at": [
     -2,
-    -3.25,
-    2.44
+    -3.3
    ],
-   "kind": "lamp",
+   "heightM": 2.43,
+   "px": [
+    73,
+    143
+   ],
    "over": null,
-   "when": "dusk to dawn"
+   "aim": null,
+   "light": {
+    "colour": "#ffc774",
+    "radiusM": 1.7,
+    "intensity": 0.22
+   },
+   "when": "dusk to dawn",
+   "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
   },
   {
+   "id": "lamp_2",
+   "kind": "wall lantern",
    "at": [
     2,
-    -3.25,
-    2.44
+    -3.3
    ],
-   "kind": "lamp",
+   "heightM": 2.43,
+   "px": [
+    201,
+    143
+   ],
    "over": null,
-   "when": "dusk to dawn"
+   "aim": null,
+   "light": {
+    "colour": "#ffc774",
+    "radiusM": 1.7,
+    "intensity": 0.22
+   },
+   "when": "dusk to dawn",
+   "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
   }
  ],
  "doors": [
@@ -158,8 +182,9 @@
    "text": "MEN",
    "painted": true,
    "kind": "a plate on the door",
-   "scale": 1,
-   "lit": false,
+   "face": "small",
+   "onePixelPerPixel": true,
+   "lamps": 0,
    "board": [
     [
      -2.48,
@@ -182,6 +207,24 @@
      1.74
     ]
    ],
+   "boardPx": [
+    [
+     58,
+     164
+    ],
+    [
+     88,
+     164
+    ],
+    [
+     88,
+     156
+    ],
+    [
+     58,
+     156
+    ]
+   ],
    "letterPx": [
     65,
     157,
@@ -193,8 +236,9 @@
    "text": "WOMEN",
    "painted": true,
    "kind": "a plate on the door",
-   "scale": 1,
-   "lit": false,
+   "face": "small",
+   "onePixelPerPixel": true,
+   "lamps": 0,
    "board": [
     [
      1.52,
@@ -215,6 +259,24 @@
      1.52,
      -3.09,
      1.74
+    ]
+   ],
+   "boardPx": [
+    [
+     186,
+     164
+    ],
+    [
+     216,
+     164
+    ],
+    [
+     216,
+     156
+    ],
+    [
+     186,
+     156
     ]
    ],
    "letterPx": [
