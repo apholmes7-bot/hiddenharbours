@@ -40,7 +40,12 @@ const PIECES = {
 const BOARDS = { 'prop.cmb_fuel_sign': ['structure.cmb_fuel_locker', 'fuel'], 'prop.cmb_marina_name_board': ['structure.cmb_marina_office', 'name'], 'prop.cmb_office_sign': ['structure.cmb_marina_office', 'office'],
   'prop.cmb_chandlery_sign': ['structure.cmb_marina_office', 'chandlery'], 'prop.cmb_washrooms_sign': ['structure.cmb_marina_washrooms', 'washrooms'], 'prop.cmb_shed_sign': ['structure.cmb_marina_shed', 'boatShed'] };
 
-function load() { const ctx = vm.createContext({ console }); for (const f of SCRIPTS) vm.runInContext(fs.readFileSync(path.join(RIGS, f), 'utf8'), ctx, { filename: f }); return ctx; }
+/* the sun's shadow map at 64 texels a metre, twice the pixel. The pass's default (24) is coarser than the 32 px metre, and on a long roof or
+   wall its lookups flicker in and out of the surface's own shadow: rows of short dashes (shadow acne). The finer map is asked for here, in
+   this kit's load, and the shared pass is not changed */
+const SUN_RES = 64;
+function load() { const ctx = vm.createContext({ console }); for (const f of SCRIPTS) vm.runInContext(fs.readFileSync(path.join(RIGS, f), 'utf8'), ctx, { filename: f });
+  const L = ctx.CoastalPass.light, model = L.model; L.model = (faces, M, o) => model(faces, M, Object.assign({}, o, { sunRes: SUN_RES })); return ctx; }
 
 /* who draws a row this bake does not: the water bake (its own parts), the bar float's question, an existing picture the record reuses, or
    another kit as the record says */
@@ -145,7 +150,7 @@ function bake(outDir, opts) { opts = opts || {}; const real = !!opts.real, ctx =
   const today = { schema: 'hidden-harbours/cmb-marina-today@1',
     note: 'The new pieces of keyscene.cmb_marina and keyscene.cmb_marina_ashore as baked: one sprite per distinct picture, each row pointing at its sprite; each sign board row at the building it is drawn on. Written by bake.cjs; do not edit by hand.',
     kit: { folder: 'docs/art/rigs/cmb-marina-kit', scripts: SCRIPTS.map(f => ({ path: f, sha256Lf: sha(lf(path.join(RIGS, f))) })), revisions: { NmcStores: ctx.NmcStores.revision, CmbMarinaPieces: ctx.CmbMarinaPieces.revision }, shoreLaneLibrary: 'the stand-in (nmc-shore-kit/lib/shoreLaneLib.js), as Nine Mile Creek’s shore pieces' },
-    bake: { sky: BAKE_SKY, lit: 0, outline: false, edgeStep: EDGE_STEP, ppu: PPU, facing: 'each row’s own Dir', night: '_glow', importSizeCap: 4096 },
+    bake: { sky: BAKE_SKY, lit: 0, outline: false, edgeStep: EDGE_STEP, sunRes: SUN_RES, ppu: PPU, facing: 'each row’s own Dir', night: '_glow', importSizeCap: 4096 },
     scenes: P.scenes.map(s => ({ id: s.id, file: s.file, sha256Lf: s.sha256Lf, placed: s.rec.placed, rows: s.rec.rows.length })),
     sprites: P.sprites.map(sp => ({ name: sp.name, piece: sp.piece, kind: sp.kind, dir: sp.dir, file: sp.name + '.png', w: sp.f.w, h: sp.f.h, pivotPx: [sp.f.px, sp.f.py], glow: sp.f.night ? sp.name + '_glow.png' : null, sidecar: 'gameplay/' + sp.name + '.gameplay.json', rows: sp.ids.length, opaque: sp.f.opaque })),
     rows: P.rows.map(({ row, scene, sp }) => ({ id: row.id, scene, sprite: sp.name, at: row.at, z: row.z, dir: row.dir, standsOn: row.standsOn || 'ground', sortY: row.hasSortY ? row.sortY : null })),
@@ -163,4 +168,4 @@ function bake(outDir, opts) { opts = opts || {}; const real = !!opts.real, ctx =
   return today; }
 
 if (require.main === module) { const arg = process.argv[2]; bake(path.resolve(arg || path.join(ROOT, ART)), { real: !arg }); }
-module.exports = { ART, SCENES, BAKE_SKY, PPU, EDGE_STEP, OLD_KEYLINES, PIECES, BOARDS, load, plan, draw, finish, drawAll, sidecar, bake, toPx };
+module.exports = { ART, SCENES, BAKE_SKY, SUN_RES, PPU, EDGE_STEP, OLD_KEYLINES, PIECES, BOARDS, load, plan, draw, finish, drawAll, sidecar, bake, toPx };
