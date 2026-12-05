@@ -247,3 +247,22 @@ Yes to the neon. Bring back the lit sign version as glow sprites per the rule ab
 
 ## Everyone else
 If your kit has a lit sign (the tavern, The Tide Table, shop fronts, the marina and inn at Cumberland, the dealer, the gym) add its glow sprite and data. If it has only lamps, add the lamp type and colour to the data. If it has neither, nothing to do. Update your Status section, then stop.
+
+
+# Round 6 (12-05): more on lit signs and coloured light
+
+Added to Round 5 by the same ruling:
+
+1. **Signs vary by business.** Not every lit sign is neon. Give each business a sign that suits it: the grocery store a backlit plastic box sign in its own colours, wholesalers and buyers plainer signs (a painted board under a single lamp, a small backlit box, or one neon word such as OPEN or ICE), the tavern and restaurant warmer neon. Two businesses on one street should not share a sign design or colour scheme. Each lit sign still ships as a glow sprite plus data, as Round 5 says.
+2. **Coloured patio and string lights.** String lights (the campground, patios, the tavern, the marina and inn) may be multi-coloured: record each string as two end points, a bulb count and a colour list that repeats along the string (for example red, yellow, green, blue, or all warm white). Bulbs are drawn by the game; do not paint them or their light.
+3. **Lamp kinds.** Lamps are not all one kind. In each lamp's data give its kind and a hex colour:
+   - high-pressure sodium: orange (older street lamps, wharf and yard floods)
+   - metal halide: bright blue-white (the plant, the shipyard, the dealer lot, sports and work floods)
+   - LED: clean neutral or cool white (newer fittings: the marina, the resort, the fuel stop canopy)
+   - fluorescent: green-white (canopies, work sheds, shop interiors seen through glass)
+   - incandescent: warm (porches, cottages, old shops)
+   - neon: its own colour
+   - navigation and marker lights: red, green or white
+   Mix them the way a real town does: mostly sodium on the old streets, halide where work goes on at night, LED only where something is new.
+
+Apply only what fits your kit, update your Status section, then stop.
