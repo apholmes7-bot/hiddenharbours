@@ -1,0 +1,986 @@
+{
+ "schema": "hidden-harbours/nmc-set-pieces-today@1",
+ "note": "The weather face rows at their own options, one sheet per row. Gameplay blocks are the kit output, unchanged.",
+ "kit": {
+  "folder": "docs/art/rigs/nmc-set-pieces-kit",
+  "global": "NmcSetPieces",
+  "version": "1.4.0",
+  "scripts": [
+   {
+    "path": "lib/weatherSky.js",
+    "sha256Lf": "38300697d5fe685b4800b2a5252aa3c9f0fbcb08bad40e80f6ce3aee1e9c7062"
+   },
+   {
+    "path": "lib/coastalPass.js",
+    "sha256Lf": "bc6066038cfe002900f2a813dee4592a3ade32f8a13c5eeeb0f27132b53584da"
+   },
+   {
+    "path": "nmcSetPieces.js",
+    "sha256Lf": "30e659b1a54a654d18a9006c2c311212b8c93a4b17c3501654770bc6d1af1c34"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "keyscene.nmc_weather_face",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_nmc_weather_face.asset"
+  }
+ ],
+ "bake": {
+  "sky": {
+   "time": 14,
+   "cloud": 0.1,
+   "wind": 0.3
+  },
+  "lit": 0,
+  "outline": false,
+  "facings": 8,
+  "importSizeCap": 4096
+ },
+ "leftOut": [],
+ "pieces": [
+  {
+   "key": "gullySteps",
+   "id": "structure.nmc_gully_steps",
+   "kindId": "structure.nmc_gully_steps",
+   "scene": "keyscene.nmc_weather_face",
+   "sceneEntry": 0,
+   "rowDir": 0,
+   "options": {
+    "run": 7.2,
+    "rise": 6.72,
+    "width": 1.1,
+    "yaw": -90,
+    "landing": 1.2
+   },
+   "gameplay": {
+    "schema": "hidden-harbours/nmc-set-piece@1",
+    "generatedBy": "NmcSetPieces 1.4.0",
+    "key": "gullySteps",
+    "id": "structure.nmc_gully_steps",
+    "name": "The gully steps (timber, down the bluff into the cove)",
+    "defType": "SetPieceDef",
+    "scene": "keyscene.nmc_weather_face",
+    "units": "metres, the piece’s own frame: +x right, +y the show face, +z up from its ground point (the pivot)",
+    "bounds": {
+     "x": [
+      -0.695,
+      0.695
+     ],
+     "y": [
+      -7.24,
+      1.2
+     ],
+     "z": [
+      0,
+      7.67
+     ]
+    },
+    "layer": "raised",
+    "walk": "stairs",
+    "mount": "slope",
+    "colliders": [],
+    "facings": [
+     {
+      "dir": 0,
+      "showFaces": "N",
+      "bearingDeg": 0,
+      "cameraSees": "its back"
+     },
+     {
+      "dir": 1,
+      "showFaces": "NW",
+      "bearingDeg": 315,
+      "cameraSees": "its back"
+     },
+     {
+      "dir": 2,
+      "showFaces": "W",
+      "bearingDeg": 270,
+      "cameraSees": "the show face, edge-on or at a diagonal"
+     },
+     {
+      "dir": 3,
+      "showFaces": "SW",
+      "bearingDeg": 225,
+      "cameraSees": "the show face"
+     },
+     {
+      "dir": 4,
+      "showFaces": "S",
+      "bearingDeg": 180,
+      "cameraSees": "the show face"
+     },
+     {
+      "dir": 5,
+      "showFaces": "SE",
+      "bearingDeg": 135,
+      "cameraSees": "the show face"
+     },
+     {
+      "dir": 6,
+      "showFaces": "E",
+      "bearingDeg": 90,
+      "cameraSees": "the show face, edge-on or at a diagonal"
+     },
+     {
+      "dir": 7,
+      "showFaces": "NE",
+      "bearingDeg": 45,
+      "cameraSees": "its back"
+     }
+    ],
+    "cells": [
+     {
+      "dir": 0,
+      "w": 52,
+      "h": 371,
+      "pivot": [
+       26,
+       215
+      ]
+     },
+     {
+      "dir": 1,
+      "w": 226,
+      "h": 341,
+      "pivot": [
+       44,
+       218
+      ]
+     },
+     {
+      "dir": 2,
+      "w": 278,
+      "h": 229,
+      "pivot": [
+       42,
+       206
+      ]
+     },
+     {
+      "dir": 3,
+      "w": 226,
+      "h": 114,
+      "pivot": [
+       44,
+       197
+      ]
+     },
+     {
+      "dir": 4,
+      "w": 52,
+      "h": 89,
+      "pivot": [
+       26,
+       191
+      ]
+     },
+     {
+      "dir": 5,
+      "w": 226,
+      "h": 114,
+      "pivot": [
+       181,
+       197
+      ]
+     },
+     {
+      "dir": 6,
+      "w": 278,
+      "h": 229,
+      "pivot": [
+       235,
+       206
+      ]
+     },
+     {
+      "dir": 7,
+      "w": 226,
+      "h": 341,
+      "pivot": [
+       181,
+       218
+      ]
+     }
+    ],
+    "anchors": {
+     "head": [
+      0,
+      0,
+      6.72
+     ],
+     "foot": [
+      7.2,
+      0,
+      0
+     ],
+     "steps": 31,
+     "riser": 0.217,
+     "going": 0.232,
+     "note": "stairs from the bluff’s top to the ledges; the rope rails hold",
+     "px": {
+      "head": [
+       26,
+       26.3
+      ],
+      "foot": [
+       -204.4,
+       191
+      ]
+     }
+    },
+    "options": {
+     "run": 7.2,
+     "rise": 6.72,
+     "width": 1.1,
+     "yaw": -90,
+     "landing": 1.2
+    },
+    "light": null,
+    "notes": "Stand it at the foot’s ground; its head meets the bluff’s top.",
+    "steps": {
+     "rise": 6.72,
+     "run": 7.2,
+     "tide": "the ledges below are bared from about -1.4 on the ebb; the steps are the only way back up (the game warns on the flood)"
+    }
+   },
+   "variants": []
+  },
+  {
+   "key": "guardRail",
+   "id": "prop.nmc_cove_rail",
+   "kindId": "prop.nmc_guard_rail",
+   "scene": "keyscene.nmc_weather_face",
+   "sceneEntry": 1,
+   "rowDir": 0,
+   "options": {
+    "len": 17,
+    "yaw": 90
+   },
+   "gameplay": {
+    "schema": "hidden-harbours/nmc-set-piece@1",
+    "generatedBy": "NmcSetPieces 1.4.0",
+    "key": "guardRail",
+    "id": "prop.nmc_guard_rail",
+    "name": "Guard rail (timber)",
+    "defType": "SetPieceDef",
+    "scene": "keyscene.nmc_the_falls",
+    "units": "metres, the piece’s own frame: +x right, +y the show face, +z up from its ground point (the pivot)",
+    "bounds": {
+     "x": [
+      -0.07,
+      0.07
+     ],
+     "y": [
+      -8.57,
+      8.57
+     ],
+     "z": [
+      0,
+      1
+     ]
+    },
+    "layer": "raised",
+    "walk": "solid",
+    "mount": "ground",
+    "colliders": [],
+    "facings": [
+     {
+      "dir": 0,
+      "showFaces": "N",
+      "bearingDeg": 0,
+      "cameraSees": "its back"
+     },
+     {
+      "dir": 1,
+      "showFaces": "NW",
+      "bearingDeg": 315,
+      "cameraSees": "its back"
+     },
+     {
+      "dir": 2,
+      "showFaces": "W",
+      "bearingDeg": 270,
+      "cameraSees": "the show face, edge-on or at a diagonal"
+     },
+     {
+      "dir": 3,
+      "showFaces": "SW",
+      "bearingDeg": 225,
+      "cameraSees": "the show face"
+     },
+     {
+      "dir": 4,
+      "showFaces": "S",
+      "bearingDeg": 180,
+      "cameraSees": "the show face"
+     },
+     {
+      "dir": 5,
+      "showFaces": "SE",
+      "bearingDeg": 135,
+      "cameraSees": "the show face"
+     },
+     {
+      "dir": 6,
+      "showFaces": "E",
+      "bearingDeg": 90,
+      "cameraSees": "the show face, edge-on or at a diagonal"
+     },
+     {
+      "dir": 7,
+      "showFaces": "NE",
+      "bearingDeg": 45,
+      "cameraSees": "its back"
+     }
+    ],
+    "cells": [
+     {
+      "dir": 0,
+      "w": 12,
+      "h": 385,
+      "pivot": [
+       6,
+       204
+      ]
+     },
+     {
+      "dir": 1,
+      "w": 399,
+      "h": 283,
+      "pivot": [
+       199,
+       154
+      ]
+     },
+     {
+      "dir": 2,
+      "w": 556,
+      "h": 35,
+      "pivot": [
+       278,
+       29
+      ]
+     },
+     {
+      "dir": 3,
+      "w": 399,
+      "h": 283,
+      "pivot": [
+       199,
+       154
+      ]
+     },
+     {
+      "dir": 4,
+      "w": 12,
+      "h": 385,
+      "pivot": [
+       6,
+       204
+      ]
+     },
+     {
+      "dir": 5,
+      "w": 399,
+      "h": 283,
+      "pivot": [
+       199,
+       154
+      ]
+     },
+     {
+      "dir": 6,
+      "w": 556,
+      "h": 35,
+      "pivot": [
+       278,
+       29
+      ]
+     },
+     {
+      "dir": 7,
+      "w": 399,
+      "h": 283,
+      "pivot": [
+       199,
+       154
+      ]
+     }
+    ],
+    "anchors": {
+     "len": 17,
+     "px": {}
+    },
+    "options": {
+     "len": 17,
+     "yaw": 90
+    },
+    "light": null,
+    "notes": "Stand it on the ground (z = the ground), turned by o.yaw."
+   },
+   "variants": []
+  },
+  {
+   "key": "signBoard",
+   "id": "prop.nmc_gully_sign",
+   "kindId": "prop.nmc_sign_board",
+   "scene": "keyscene.nmc_weather_face",
+   "sceneEntry": 2,
+   "rowDir": 4,
+   "options": {
+    "words": "words.nmc_gully_sign"
+   },
+   "gameplay": {
+    "schema": "hidden-harbours/nmc-set-piece@1",
+    "generatedBy": "NmcSetPieces 1.4.0",
+    "key": "signBoard",
+    "id": "prop.nmc_sign_board",
+    "name": "Sign board",
+    "defType": "SetPieceDef",
+    "scene": "keyscene.nmc_the_falls",
+    "units": "metres, the piece’s own frame: +x right, +y the show face, +z up from its ground point (the pivot)",
+    "bounds": {
+     "x": [
+      -0.82,
+      0.82
+     ],
+     "y": [
+      -0.06,
+      0.3
+     ],
+     "z": [
+      0,
+      2.14
+     ]
+    },
+    "layer": "raised",
+    "walk": "solid",
+    "mount": "ground",
+    "colliders": [],
+    "facings": [
+     {
+      "dir": 0,
+      "showFaces": "N",
+      "bearingDeg": 0,
+      "cameraSees": "its back"
+     },
+     {
+      "dir": 1,
+      "showFaces": "NW",
+      "bearingDeg": 315,
+      "cameraSees": "its back"
+     },
+     {
+      "dir": 2,
+      "showFaces": "W",
+      "bearingDeg": 270,
+      "cameraSees": "the show face, edge-on or at a diagonal"
+     },
+     {
+      "dir": 3,
+      "showFaces": "SW",
+      "bearingDeg": 225,
+      "cameraSees": "the show face"
+     },
+     {
+      "dir": 4,
+      "showFaces": "S",
+      "bearingDeg": 180,
+      "cameraSees": "the show face"
+     },
+     {
+      "dir": 5,
+      "showFaces": "SE",
+      "bearingDeg": 135,
+      "cameraSees": "the show face"
+     },
+     {
+      "dir": 6,
+      "showFaces": "E",
+      "bearingDeg": 90,
+      "cameraSees": "the show face, edge-on or at a diagonal"
+     },
+     {
+      "dir": 7,
+      "showFaces": "NE",
+      "bearingDeg": 45,
+      "cameraSees": "its back"
+     }
+    ],
+    "cells": [
+     {
+      "dir": 0,
+      "w": 60,
+      "h": 62,
+      "pivot": [
+       30,
+       57
+      ]
+     },
+     {
+      "dir": 1,
+      "w": 53,
+      "h": 82,
+      "pivot": [
+       29,
+       67
+      ]
+     },
+     {
+      "dir": 2,
+      "w": 19,
+      "h": 91,
+      "pivot": [
+       13,
+       73
+      ]
+     },
+     {
+      "dir": 3,
+      "w": 53,
+      "h": 83,
+      "pivot": [
+       29,
+       69
+      ]
+     },
+     {
+      "dir": 4,
+      "w": 60,
+      "h": 62,
+      "pivot": [
+       30,
+       57
+      ]
+     },
+     {
+      "dir": 5,
+      "w": 53,
+      "h": 83,
+      "pivot": [
+       23,
+       69
+      ]
+     },
+     {
+      "dir": 6,
+      "w": 19,
+      "h": 91,
+      "pivot": [
+       5,
+       73
+      ]
+     },
+     {
+      "dir": 7,
+      "w": 53,
+      "h": 82,
+      "pivot": [
+       23,
+       67
+      ]
+     }
+    ],
+    "anchors": {
+     "words": [
+      {
+       "id": "words.nmc_gully_sign",
+       "text": "",
+       "note": "blank in pictures"
+      }
+     ],
+     "px": {}
+    },
+    "options": {
+     "w": 1.4,
+     "h": 0.9,
+     "words": "words.nmc_gully_sign"
+    },
+    "light": null,
+    "notes": "Stand it with its face (local +Y) to the path."
+   },
+   "variants": []
+  },
+  {
+   "key": "lifeRingPost",
+   "id": "prop.nmc_gully_lifering",
+   "kindId": "prop.nmc_life_ring",
+   "scene": "keyscene.nmc_weather_face",
+   "sceneEntry": 3,
+   "rowDir": 4,
+   "options": {},
+   "gameplay": {
+    "schema": "hidden-harbours/nmc-set-piece@1",
+    "generatedBy": "NmcSetPieces 1.4.0",
+    "key": "lifeRingPost",
+    "id": "prop.nmc_life_ring",
+    "name": "Life ring post",
+    "defType": "SetPieceDef",
+    "scene": "keyscene.nmc_landing",
+    "units": "metres, the piece’s own frame: +x right, +y the show face, +z up from its ground point (the pivot)",
+    "bounds": {
+     "x": [
+      -0.45,
+      0.45
+     ],
+     "y": [
+      -0.07,
+      0.28
+     ],
+     "z": [
+      0,
+      1.7
+     ]
+    },
+    "layer": "raised",
+    "walk": "solid",
+    "mount": "ground",
+    "colliders": [],
+    "facings": [
+     {
+      "dir": 0,
+      "showFaces": "N",
+      "bearingDeg": 0,
+      "cameraSees": "its back"
+     },
+     {
+      "dir": 1,
+      "showFaces": "NW",
+      "bearingDeg": 315,
+      "cameraSees": "its back"
+     },
+     {
+      "dir": 2,
+      "showFaces": "W",
+      "bearingDeg": 270,
+      "cameraSees": "the show face, edge-on or at a diagonal"
+     },
+     {
+      "dir": 3,
+      "showFaces": "SW",
+      "bearingDeg": 225,
+      "cameraSees": "the show face"
+     },
+     {
+      "dir": 4,
+      "showFaces": "S",
+      "bearingDeg": 180,
+      "cameraSees": "the show face"
+     },
+     {
+      "dir": 5,
+      "showFaces": "SE",
+      "bearingDeg": 135,
+      "cameraSees": "the show face"
+     },
+     {
+      "dir": 6,
+      "showFaces": "E",
+      "bearingDeg": 90,
+      "cameraSees": "the show face, edge-on or at a diagonal"
+     },
+     {
+      "dir": 7,
+      "showFaces": "NE",
+      "bearingDeg": 45,
+      "cameraSees": "its back"
+     }
+    ],
+    "cells": [
+     {
+      "dir": 0,
+      "w": 36,
+      "h": 54,
+      "pivot": [
+       18,
+       48
+      ]
+     },
+     {
+      "dir": 1,
+      "w": 31,
+      "h": 59,
+      "pivot": [
+       18,
+       53
+      ]
+     },
+     {
+      "dir": 2,
+      "w": 19,
+      "h": 59,
+      "pivot": [
+       12,
+       53
+      ]
+     },
+     {
+      "dir": 3,
+      "w": 31,
+      "h": 56,
+      "pivot": [
+       18,
+       49
+      ]
+     },
+     {
+      "dir": 4,
+      "w": 36,
+      "h": 52,
+      "pivot": [
+       18,
+       47
+      ]
+     },
+     {
+      "dir": 5,
+      "w": 31,
+      "h": 56,
+      "pivot": [
+       12,
+       49
+      ]
+     },
+     {
+      "dir": 6,
+      "w": 19,
+      "h": 59,
+      "pivot": [
+       6,
+       53
+      ]
+     },
+     {
+      "dir": 7,
+      "w": 31,
+      "h": 59,
+      "pivot": [
+       12,
+       53
+      ]
+     }
+    ],
+    "anchors": {
+     "take": [
+      0,
+      0.8,
+      0
+     ],
+     "px": {
+      "take": [
+       18,
+       63.5
+      ]
+     }
+    },
+    "options": {},
+    "light": null,
+    "notes": "Face (local +Y) to the path."
+   },
+   "variants": []
+  },
+  {
+   "key": "bench",
+   "id": "prop.nmc_bluff_bench",
+   "kindId": "prop.nmc_bench",
+   "scene": "keyscene.nmc_weather_face",
+   "sceneEntry": 4,
+   "rowDir": 2,
+   "options": {},
+   "gameplay": {
+    "schema": "hidden-harbours/nmc-set-piece@1",
+    "generatedBy": "NmcSetPieces 1.4.0",
+    "key": "bench",
+    "id": "prop.nmc_bench",
+    "name": "Bench",
+    "defType": "SetPieceDef",
+    "scene": "keyscene.nmc_the_falls",
+    "units": "metres, the piece’s own frame: +x right, +y the show face, +z up from its ground point (the pivot)",
+    "bounds": {
+     "x": [
+      -0.9,
+      0.9
+     ],
+     "y": [
+      -0.32,
+      0.22
+     ],
+     "z": [
+      0,
+      0.9
+     ]
+    },
+    "layer": "raised",
+    "walk": "solid",
+    "mount": "ground",
+    "colliders": [
+     {
+      "type": "polygon",
+      "blocks": "walk",
+      "pts": [
+       [
+        -0.9,
+        -0.3
+       ],
+       [
+        0.9,
+        -0.3
+       ],
+       [
+        0.9,
+        0.3
+       ],
+       [
+        -0.9,
+        0.3
+       ]
+      ]
+     }
+    ],
+    "facings": [
+     {
+      "dir": 0,
+      "showFaces": "N",
+      "bearingDeg": 0,
+      "cameraSees": "its back"
+     },
+     {
+      "dir": 1,
+      "showFaces": "NW",
+      "bearingDeg": 315,
+      "cameraSees": "its back"
+     },
+     {
+      "dir": 2,
+      "showFaces": "W",
+      "bearingDeg": 270,
+      "cameraSees": "the show face, edge-on or at a diagonal"
+     },
+     {
+      "dir": 3,
+      "showFaces": "SW",
+      "bearingDeg": 225,
+      "cameraSees": "the show face"
+     },
+     {
+      "dir": 4,
+      "showFaces": "S",
+      "bearingDeg": 180,
+      "cameraSees": "the show face"
+     },
+     {
+      "dir": 5,
+      "showFaces": "SE",
+      "bearingDeg": 135,
+      "cameraSees": "the show face"
+     },
+     {
+      "dir": 6,
+      "showFaces": "E",
+      "bearingDeg": 90,
+      "cameraSees": "the show face, edge-on or at a diagonal"
+     },
+     {
+      "dir": 7,
+      "showFaces": "NE",
+      "bearingDeg": 45,
+      "cameraSees": "its back"
+     }
+    ],
+    "cells": [
+     {
+      "dir": 0,
+      "w": 65,
+      "h": 30,
+      "pivot": [
+       32,
+       20
+      ]
+     },
+     {
+      "dir": 1,
+      "w": 60,
+      "h": 52,
+      "pivot": [
+       28,
+       33
+      ]
+     },
+     {
+      "dir": 2,
+      "w": 25,
+      "h": 63,
+      "pivot": [
+       11,
+       43
+      ]
+     },
+     {
+      "dir": 3,
+      "w": 60,
+      "h": 60,
+      "pivot": [
+       28,
+       42
+      ]
+     },
+     {
+      "dir": 4,
+      "w": 65,
+      "h": 41,
+      "pivot": [
+       32,
+       32
+      ]
+     },
+     {
+      "dir": 5,
+      "w": 60,
+      "h": 60,
+      "pivot": [
+       31,
+       42
+      ]
+     },
+     {
+      "dir": 6,
+      "w": 25,
+      "h": 63,
+      "pivot": [
+       14,
+       43
+      ]
+     },
+     {
+      "dir": 7,
+      "w": 60,
+      "h": 52,
+      "pivot": [
+       31,
+       33
+      ]
+     }
+    ],
+    "anchors": {
+     "sit": [
+      0,
+      0.05,
+      0.44
+     ],
+     "px": {
+      "sit": [
+       32,
+       22.2
+      ]
+     }
+    },
+    "options": {},
+    "light": null,
+    "notes": "Stand it facing the view (local +Y)."
+   },
+   "variants": []
+  }
+ ]
+}
