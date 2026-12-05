@@ -291,6 +291,13 @@ namespace HiddenHarbours.Tools.RigBaking
             public string Wheelbase, FrontTrack, WheelRadius, FrontAxleY, RearAxleY;
             public string MaxInnerDeg = "0", MaxOuterDeg = "0";
             public string TravelFront = "0", TravelRear = "0";
+
+            /// <summary>
+            /// Which axle steers. Front for every entry declared before rear steer existed (the
+            /// default, so none of them bakes anything different); Rear for the forklift, whose rig
+            /// publishes <c>steer.axle === 'rear'</c> (ForkliftBakeTests holds the two together).
+            /// </summary>
+            public VehicleSteeredAxle SteeredAxle = VehicleSteeredAxle.Front;
         }
 
         /// <summary>
@@ -728,6 +735,33 @@ namespace HiddenHarbours.Tools.RigBaking
                          VehicleFitmentSide.Left, -1, new Vector3(-frontWX, axF, frontR)),
                 new Axis("KnuckleFR", "{steer:1}", VehicleFitmentMotion.SteerOnly,
                          VehicleFitmentSide.Right, +1, new Vector3(frontWX, axF, frontR)),
+            };
+        }
+
+        /// <summary>
+        /// ⭐ <b>A wheeled shape whose REAR pair steer</b>, each axle on its own radius — a counterbalance
+        /// forklift. The front (drive) wheels only roll; the rear wheels steer and roll, and the rear
+        /// knuckles (kingpin brackets) steer without rolling. A sibling of
+        /// <see cref="BuildRoadAxesPerAxle"/> for the same reason that one is a sibling of
+        /// <see cref="BuildRoadAxes"/>: no existing entry's axes change.
+        /// </summary>
+        static Axis[] BuildRoadAxesRearSteer(float frontWX, float axF, float frontR,
+                                             float rearWX, float axR, float rearR)
+        {
+            return new[]
+            {
+                new Axis("WheelFL", "{wFL:0.25}", VehicleFitmentMotion.RollOnly,
+                         VehicleFitmentSide.Left, 0, new Vector3(-frontWX, axF, frontR), rollRadius: frontR),
+                new Axis("WheelFR", "{wFR:0.25}", VehicleFitmentMotion.RollOnly,
+                         VehicleFitmentSide.Right, 0, new Vector3(frontWX, axF, frontR), rollRadius: frontR),
+                new Axis("WheelRL", "{wRL:0.25}", VehicleFitmentMotion.SteerAndRoll,
+                         VehicleFitmentSide.Left, 0, new Vector3(-rearWX, axR, rearR), rollRadius: rearR),
+                new Axis("WheelRR", "{wRR:0.25}", VehicleFitmentMotion.SteerAndRoll,
+                         VehicleFitmentSide.Right, 0, new Vector3(rearWX, axR, rearR), rollRadius: rearR),
+                new Axis("KnuckleRL", "{steer:1}", VehicleFitmentMotion.SteerOnly,
+                         VehicleFitmentSide.Left, -1, new Vector3(-rearWX, axR, rearR)),
+                new Axis("KnuckleRR", "{steer:1}", VehicleFitmentMotion.SteerOnly,
+                         VehicleFitmentSide.Right, +1, new Vector3(rearWX, axR, rearR)),
             };
         }
 
@@ -1411,6 +1445,24 @@ namespace HiddenHarbours.Tools.RigBaking
             BuildRoadAxesPerAxle(0.52f, 0.95f, 0.33f, 0.60f, -0.85f, 0.56f),
             new Axis("Forks", "{lift:1}", VehicleFitmentMotion.Slide,
                      VehicleFitmentSide.Centre, 0, new Vector3(0f, 1.63f, 0.10f),
+                     slideSampleTs: LinearEnds));
+
+        // =============================================================================================
+        //  THE FORKLIFT — `docs/art/rigs/forklift-kit/forkliftIsoRig.js`, the first machine whose REAR
+        //  wheels steer. Every number is the rig's own literal: G.frontWX 0.44, G.axF 0.80, G.frontR
+        //  0.29; G.rearWX 0.44, G.axR -0.80, G.rearR 0.23. The mast's inner rails (material `mast`) are
+        //  claimed FIRST by a material filter and slide G.forks.innerTravel (1.50 m) on `lift`; the
+        //  carriage group (carriage, backrest, tines) takes what else `lift` moves and slides
+        //  G.forks.travel (3.00 m). Both are straight lines, sampled at their two ends; no door group
+        //  drives them, so they rest lowered until a lifting change does.
+        // =============================================================================================
+        static readonly Axis[] ForkliftAxes = WithDoors(
+            BuildRoadAxesRearSteer(0.44f, 0.80f, 0.29f, 0.44f, -0.80f, 0.23f),
+            new Axis("MastInner", "{lift:1}", VehicleFitmentMotion.Slide,
+                     VehicleFitmentSide.Centre, 0, new Vector3(0f, 1.105f, 0.12f),
+                     materials: new[] { "mast" }, slideSampleTs: LinearEnds),
+            new Axis("Forks", "{lift:1}", VehicleFitmentMotion.Slide,
+                     VehicleFitmentSide.Centre, 0, new Vector3(0f, 1.24f, 0.08f),
                      slideSampleTs: LinearEnds));
 
         /// <summary>
@@ -2309,6 +2361,44 @@ namespace HiddenHarbours.Tools.RigBaking
                 vehicleDefPath: "Assets/_Project/Data/Vehicles/CompactTractor.asset",
                 vehicleId: "vehicle.compact_tractor",
                 label: "Compact Tractor"),
+
+            // The forklift: rear-wheel steer, two wheel radii, an open station, a two-stage mast and
+            // the carriage group as fittings. See ForkliftAxes for the rig's numbers.
+            new Vehicle(
+                "forklift",
+                "docs/art/rigs/forklift-kit/forkliftIsoRig.js",
+                SidecarFolder + "/forkliftIsoRig.forklift.gameplay.json",
+                "ForkliftIso",
+                meshAssetPath: "Assets/_Project/Data/Vehicles/Meshes/ForkliftVehicleMesh.asset",
+                meshId: "vehiclemesh.forklift",
+                faceBuilderName: "build",
+                extraction: new RigHullExtraction
+                {
+                    FaceExpression = "build(ForkliftIso.resolve({}))",
+                    ExtraSymbols = new[] { "build" },
+                },
+                axes: ForkliftAxes,
+                chassisSource: new VehicleChassisSource
+                {
+                    Wheelbase   = "ForkliftIso.G.axF - ForkliftIso.G.axR",  // 1.60
+                    // ⚠️ THE STEERED (REAR) TRACK: the Ackermann split is solved on the axle that
+                    // steers. Her two tracks are equal (0.88), which ForkliftBakeTests holds.
+                    FrontTrack  = "ForkliftIso.G.rearWX * 2",               // 0.88
+                    // The FRONT (driven) radius: the rig's `roll` is front-wheel revolutions.
+                    WheelRadius = "ForkliftIso.G.frontR",                   // 0.29
+                    FrontAxleY  = "ForkliftIso.G.axF",                      // 0.80
+                    RearAxleY   = "ForkliftIso.G.axR",                      // -0.80
+                    MaxInnerDeg = "ForkliftIso.steer.maxInnerDeg",          // 78
+                    MaxOuterDeg = "ForkliftIso.steer.maxOuterDeg",          // 52.67 (Ackermann)
+                    TravelFront = "ForkliftIso.travel.F",                   // 0 (solid tyres, rigid axles)
+                    TravelRear  = "ForkliftIso.travel.R",                   // 0
+                    SteeredAxle = VehicleSteeredAxle.Rear,
+                },
+                azimuthAftAnchor: "tailCentre", azimuthForeAnchor: "cowlTop",
+                bodyMustNotMove: new[] { "{roll:0.25}", "{steer:1}", "{lift:1}" },
+                vehicleDefPath: "Assets/_Project/Data/Vehicles/Forklift.asset",
+                vehicleId: "vehicle.forklift",
+                label: "Forklift"),
         };
 
         /// <summary>
@@ -2372,6 +2462,8 @@ namespace HiddenHarbours.Tools.RigBaking
             "suv4door",
             // The compact tractor, baked on intake (2026-12-05).
             "compactTractor",
+            // The forklift, baked on intake (2026-12-05).
+            "forklift",
         };
 
         /// <summary>

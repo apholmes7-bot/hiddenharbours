@@ -247,6 +247,8 @@ namespace HiddenHarbours.Tools.RigBaking
             def.MaxOuterSteerDegrees = chassis.MaxOuterDeg;
             def.SuspensionTravelFrontMeters = chassis.TravelFront;
             def.SuspensionTravelRearMeters = chassis.TravelRear;
+            // Front unless the fleet entry declares rear steer: every older entry bakes what it always baked.
+            def.SteeredAxle = v.ChassisSource != null ? v.ChassisSource.SteeredAxle : VehicleSteeredAxle.Front;
             def.Wheels = fitments.ToArray();
 
             def.Ramps = ReadRamps(data);
