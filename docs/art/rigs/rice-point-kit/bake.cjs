@@ -142,6 +142,13 @@ const LAMP_KINDS = ['high-pressure sodium', 'metal halide', 'LED', 'fluorescent'
 function lampKind(l) { if (l.kind) { if (!LAMP_KINDS.includes(l.kind)) throw new Error('no lamp kind ' + l.kind); return l.kind; }
   if (String(l.c).toLowerCase() === WARM) return 'incandescent'; throw new Error('a lamp of colour ' + l.c + ' gives no kind'); }
 
+/* a building's era (round 7): rustic, mid or contemporary, from its own age and look (KINDS[piece].era), beside its sign and lamp
+   data. Every building, every piece with words and every piece with a lamp gives one; a rustic one keeps a painted board and warm
+   lamps (incandescent, or sodium only on a pole) */
+const ERAS = ['rustic', 'mid', 'contemporary'];
+function eraOf(K, sp, d) { if (!(K.building || K.sign || d.lamps.length)) return undefined; if (!ERAS.includes(K.era)) throw new Error(sp.piece + ' gives no era');
+  if (K.era === 'rustic' && d.lamps.some(l => lampKind(l) !== 'incandescent' && !(lampKind(l) === 'high-pressure sodium' && l.onPole))) throw new Error(sp.piece + ' is rustic: warm lamps only'); return K.era; }
+
 function sidecar(ctx, sp, d, f, P) {
   const K = ctx.RptHarbour.KINDS[sp.piece], col = colliders(ctx, sp), bb = bounds(d.model), pts = col.colliders.flatMap(c => c.pts), chain = southChain(col.colliders.length ? col.colliders[0].pts : []);
   const south = pts.length ? Math.min(...pts.map(p => p[1])) : bb.n[0];
@@ -161,6 +168,7 @@ function sidecar(ctx, sp, d, f, P) {
       note: 'YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. ' + (square ? 'The piece is square to the grid, so one sort line holds along its whole front. ' : 'The piece is turned off the grid, so one sort line is only right at its southmost corner: along its sides the true line is southBoundary (west to east, metres). ') + (K.mount ? 'A mount sorts with its host, just in front of it.' : 'A row that carries its own SortY in the record overrides this (see the manifest).') },
     anchors, stations: (d.st || []).map(s => ({ id: s.id, verb: s.verb, at: (s.at || []).map(r3), stand: (s.stand || []).map(r3) })),
     door: d.door ? { at: [r3(d.door.e), r3(d.door.n), r3(d.door.z)], facing: d.door.facing + (square ? ' (the front the camera sees)' : ' of the piece'), px: toPx(f, d.door.e, d.door.n, d.door.z) } : null,
+    era: eraOf(K, sp, d),
     sign: K.sign ? { words: sp.options.sign || K.sign, on: 'its south front, the one the camera sees: a painted board, its letters one art pixel per pixel and no border, under gooseneck lamps that the game lights (light.lights)', record: 'the record’s Words stay empty: there is no Rice Point words table yet, so the words are painted into the picture' } : null,
     options: sp.options,
     light: { emitters: [...new Set(d.EM.filter(Boolean).map(n => n.split(':')[0]))], when: lights.length || f.night ? 'dusk to dawn (the game’s lamp rule)' : 'none', lights },

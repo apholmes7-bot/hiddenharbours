@@ -126,12 +126,13 @@ hidden behind the deck, so they are not drawn.
 - The night overlay is the window glass and nothing else, the same size and pivot as the day picture.
   The gooseneck lamps over each board are not painted lit: each lamp is in the sidecar's light list
   (place, kind, colour, reach, `castsShadows: true`) for the game to light.
-- Lamps carry a kind and its colour (the ruling of 12-05, rounds 5 and 6). These are old fittings on
-  an old wharf. Incandescent (`#ffd9a0`, warm): the gooseneck lamps over the gear store's, the
-  harbour office's and the net loft's boards, the office's door lamp, and every house's door lamp.
-  High-pressure sodium (`#ffad5a`, orange): the lamps over the ice house's and the weigh shed's
-  boards, where the wharf works at night. No Rice Point sign is lit: the boards are painted and lit
-  from outside, so there is no glow picture and no sign glow data. There are no string lights.
+- Lamps carry a kind and its colour (the ruling of 12-05, rounds 5 and 6), and each building its era
+  (round 7: `"era"` in the sidecar, beside its sign and lamp data). Every Rice Point building is
+  rustic, the old wharf's sheds and the older houses (the cove house, a 1960s bungalow, is `mid`),
+  so every lamp is incandescent (`#ffd9a0`, warm): the gooseneck lamps over the five boards, the
+  office's door lamp, and every house's door lamp. Sodium would be only for a lamp on a pole, and
+  there is none. No Rice Point sign is lit: the boards are painted and lit from outside, so there is
+  no glow picture and no sign glow data. There are no string lights.
 
 ## What this bake does not do
 
