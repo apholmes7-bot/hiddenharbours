@@ -120,7 +120,9 @@ function make(b, o) {
     const off = [c.x - c.cropX + r.ox, c.y - c.cropY + r.oy], r1 = (v) => Math.round(v * 10) / 10;
     // the lamps of the cell's model (never painted): each one's centre projected into the picture, and whether it shows
     const lamps = (r.glow.lamps || []).map(L => ({ key: L.key, emitter: L.emitter, model: L.model, size: L.size, atPx: [r1(L.atPx[0] + off[0]), r1(L.atPx[1] + off[1])], visible: L.visible, px: L.px }));
-    cells.push(Object.assign({}, c, { nativeW: r.w, nativeH: r.h, panes, windows: wins, unframed: r.glow.unframed, lamps, off, originPx: r.originPx ? [r1(r.originPx[0] + off[0]), r1(r.originPx[1] + off[1])] : null }));
+    const strings = (r.glow.strings || []).map(S => ({ key: S.key, emitter: S.emitter, ends: S.ends, bulbs: S.bulbs, spacing: S.spacing, sag: S.sag, size: S.size,
+      atPx: S.atPx.map(p => [r1(p[0] + off[0]), r1(p[1] + off[1])]), visible: S.visible, px: S.px }));
+    cells.push(Object.assign({}, c, { nativeW: r.w, nativeH: r.h, panes, windows: wins, unframed: r.glow.unframed, lamps, strings, off, originPx: r.originPx ? [r1(r.originPx[0] + off[0]), r1(r.originPx[1] + off[1])] : null }));
   }
   // the registration check: the re-rendered day picture equals the committed one in every rendered cell
   let diff = 0; for (const c of cells) for (let y = 0; y < c.ch; y++) for (let x = 0; x < c.cw; x++) { const d = ((c.y + y) * W + c.x + x) * 4; for (let k = 0; k < 4; k++) if (reDay[d + k] !== dayPic.rgba[d + k]) { diff++; break; } }

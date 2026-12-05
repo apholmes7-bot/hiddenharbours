@@ -8,9 +8,9 @@
      const glow = WG.fromPictures('grocery_8f3fde', day, night);         // two pictures { w, h, rgba } of one size
      const glow = WG.fromMask('SetPiece_shed', w, h, mask, keys);        // a pane mask you already have
 
-   Each returns { w, h, rgba, labels, panes, windows, unframed, lamps }: the _glow overlay (warm window glass ONLY, alpha 0 or
-   255, the size of the picture it was given), the panes and windows it painted, and the lamps it found and did NOT paint
-   (a night picture carries glass and nothing else; the game lights each lamp from its record). Nothing here reads a clock or
+   Each returns { w, h, rgba, labels, panes, windows, unframed, lamps, strings }: the _glow overlay (warm window glass ONLY,
+   alpha 0 or 255, the size of the picture it was given), the panes and windows it painted, and the lamps and string lights
+   it found and did NOT paint (a night picture carries glass and nothing else; the game lights each from its record). Nothing here reads a clock or
    Math.random: the same input always gives the same bytes. */
 
 // ---- the ramp: four tones of the light pass's own WARM ramp (coastalPass.js, CoastalPass.light.WARM[1] to [4]), so a pane sits in
@@ -39,6 +39,11 @@ const UNFRAMED = 0.1;        // a pane more than 1 in 10 of whose surrounding pi
 const DRAPE_H = 12;          // a window at least 12 px tall and taller than wide hangs a drape gathered at a tie-back; others a straight band
 const SPECK_MIN = 3;         // in a pane of at least 3 px, no pixel stands alone in its tone (a pane of 1-2 px is one tone anyway)
 const LAMP_TOUCH = 0.01;     // lamp records: emitter faces whose boxes touch (within 1 cm) are one lamp
+// string lights: at least STRING_MIN lamps of one emitter and one size, none over STRING_BULB m on a side, evenly spaced at
+// most STRING_GAP m apart along one straight line in plan (each within STRING_TOL of the spacing of its place), are one string
+const STRING_MIN = 3, STRING_BULB = 0.12, STRING_GAP = 2, STRING_TOL = 0.1;
+// a fire (a stove seen through a window) is neither glass nor a lamp: it is not painted and not recorded
+const isFire = (f, name) => !!f.fire || /^fire(:|$)/.test(name || '');
 
 // FNV-1a, 32 bit: the deterministic choice per window
 function fnv(s) { let x = 0x811c9dc5; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 0x01000193) >>> 0; } return x >>> 0; }
@@ -131,7 +136,7 @@ function paint(id, w, h, mask, o) {
   for (const P of panes) { const used = new Set(); for (const q of P.px) { const c = NAMES[col[q]], a = q * 4, v = RGB[c]; out[a] = v[0]; out[a + 1] = v[1]; out[a + 2] = v[2]; out[a + 3] = 255; used.add(c); }
     P.tones = [...used].sort(); }
   return { w, h, rgba: out, labels: lab, panes: panes.map(P => ({ i: P.i, level: P.level, box: [P.x0, P.y0, P.x1, P.y1], px: P.px.length, depth: P.depth, steps: P.steps, tones: P.tones, key: P.key === Infinity ? null : P.key })),
-    windows: windows.map(V => ({ box: [V.x0, V.y0, V.x1, V.y1], panes: V.panes.map(P => P.i), key: V.key === Infinity ? null : V.key, hash: V.hash, treat: V.treat })), unframed, lamps: [] };
+    windows: windows.map(V => ({ box: [V.x0, V.y0, V.x1, V.y1], panes: V.panes.map(P => P.i), key: V.key === Infinity ? null : V.key, hash: V.hash, treat: V.treat })), unframed, lamps: [], strings: [] };
 }
 
 /* the lamps of a light-pass frame: every emitter face that is not glass (lens, lantern, sign lamp), grouped into lamps (faces
@@ -140,7 +145,7 @@ function paint(id, w, h, mask, o) {
    into this picture with the frame's own camera (sub-pixel, top-left origin), visible: whether any of its pixels shows, px } */
 function frameLamps(fr, isLampPx) {
   const faces = fr.mdl.faces, EM = fr.mdl.EM, C = fr.C, gb = fr.gb, L = [], r2 = (v) => Math.round(v * 100) / 100 + 0, r1 = (v) => Math.round(v * 10) / 10 + 0;
-  for (let fi = 0; fi < faces.length; fi++) { const f = faces[fi]; if (!f.ei || levelOfEmitter(EM[f.ei])) continue; const b = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity];
+  for (let fi = 0; fi < faces.length; fi++) { const f = faces[fi]; if (!f.ei || levelOfEmitter(EM[f.ei]) || isFire(f, EM[f.ei])) continue; const b = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity];
     for (const p of f.v) for (let k = 0; k < 3; k++) { if (p[k] < b[k]) b[k] = p[k]; if (p[k] > b[k + 3]) b[k + 3] = p[k]; } L.push({ fi, ei: f.ei, b }); }
   const par = L.map((_, i) => i), find = (i) => { while (par[i] !== i) i = par[i] = par[par[i]]; return i; }, T = LAMP_TOUCH;
   const touch = (a, b) => a[0] <= b[3] + T && b[0] <= a[3] + T && a[1] <= b[4] + T && b[1] <= a[4] + T && a[2] <= b[5] + T && b[2] <= a[5] + T;
@@ -155,7 +160,35 @@ function frameLamps(fr, isLampPx) {
       atPx: [r1(C.ox + xr * C.S), r1(C.oy - (yr * C.se + m[2] * C.ce) * C.S)], visible: g.px > 0, px: g.px }; })
     .sort((a, b) => a.model[0] - b.model[0] || a.model[1] - b.model[1] || a.model[2] - b.model[2]);
 }
-/* lamps without a frame (picture mode): 8-connected runs of lit pixels kept out of the panes, by pixel position only */
+/* string lights out of a frame's lamps (STRING_*): { lamps: the lamps that are not in a string, strings: [{ key, emitter,
+   ends: [[x, y, z], [x, y, z]] in metres (the lower x, then y, first), bulbs, spacing: m in plan, sag: m the middle hangs below
+   the straight line between the ends, size, atPx: [[px, py], [px, py]] the ends in this picture, visible: whether any bulb
+   shows, px }] }. The ends are the end bulbs' centres; the bulbs hang evenly between them. Where two strings meet at a pole,
+   the bulb there is the end of both (the kits hang one bulb from each string there, as two touching boxes). */
+function stringsOf(lamps) {
+  const n = lamps.length, kind = (L) => L.emitter + '|' + L.size.join(','), bulb = lamps.map(L => Math.max(...L.size) <= STRING_BULB);
+  const chains = [], r2 = (v) => Math.round(v * 100) / 100 + 0;
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { if (!bulb[i] || !bulb[j] || kind(lamps[i]) !== kind(lamps[j])) continue;
+    const a = lamps[i].model, v = [lamps[j].model[0] - a[0], lamps[j].model[1] - a[1]], gap = Math.hypot(v[0], v[1]); if (!gap || gap > STRING_GAP) continue;
+    const at = (p) => { for (let k = 0; k < n; k++) if (bulb[k] && kind(lamps[k]) === kind(lamps[i]) && Math.hypot(lamps[k].model[0] - p[0], lamps[k].model[1] - p[1]) <= STRING_TOL * gap) return k; return -1; };
+    const m = [i]; for (let k, p = [a[0] + v[0], a[1] + v[1]]; (k = at(p)) >= 0 && !m.includes(k); p = [lamps[k].model[0] + v[0], lamps[k].model[1] + v[1]]) m.push(k);
+    for (let k, p = [a[0] - v[0], a[1] - v[1]]; (k = at(p)) >= 0 && !m.includes(k); p = [lamps[k].model[0] - v[0], lamps[k].model[1] - v[1]]) m.unshift(k);
+    if (m.length >= STRING_MIN) chains.push(m); }
+  // keep each chain once, and only chains that are not part of a longer one (a pair two bulbs apart walks every other bulb)
+  const sets = chains.map(m => new Set(m)), keep = [], seen = new Set();
+  chains.forEach((m, c) => { const id = [...m].sort((p, q) => p - q).join(','); if (seen.has(id)) return; seen.add(id);
+    if (chains.some((o, d) => d !== c && o.length > m.length && m.every(k => sets[d].has(k)))) return; keep.push(m); });
+  const used = new Set(), strings = keep.map(m => { const lo = (p, q) => p.model[0] - q.model[0] || p.model[1] - q.model[1];
+    if (lo(lamps[m[0]], lamps[m[m.length - 1]]) > 0) m = m.slice().reverse(); m.forEach(k => used.add(k));
+    const A = lamps[m[0]], B = lamps[m[m.length - 1]], N = m.length;
+    const sag = Math.max(0, ...m.map((k, t) => A.model[2] + (B.model[2] - A.model[2]) * t / (N - 1) - lamps[k].model[2]));
+    return { key: A.key + '|' + B.key, emitter: A.emitter, ends: [A.model, B.model], bulbs: N, spacing: r2(Math.hypot(B.model[0] - A.model[0], B.model[1] - A.model[1]) / (N - 1)),
+      sag: r2(sag), size: A.size, atPx: [A.atPx, B.atPx], visible: m.some(k => lamps[k].visible), px: m.reduce((t, k) => t + lamps[k].px, 0) }; })
+    .sort((p, q) => p.ends[0][0] - q.ends[0][0] || p.ends[0][1] - q.ends[0][1] || p.ends[1][0] - q.ends[1][0] || p.ends[1][1] - q.ends[1][1]);
+  return { lamps: lamps.filter((_, k) => !used.has(k)), strings };
+}
+/* lamps without a frame (picture mode): 8-connected runs of lit pixels kept out of the panes, by pixel position only (no
+   metres, so no string can be told from its bulbs here) */
 function lampsOf(w, h, isLamp) {
   const N = w * h, seen = new Uint8Array(N), stack = new Int32Array(N), out = [];
   for (let s = 0; s < N; s++) { if (seen[s] || !isLamp[s]) continue; let sp = 0; stack[sp++] = s; seen[s] = 1;
@@ -170,14 +203,15 @@ function lampsOf(w, h, isLamp) {
 /* emitter names the light pass gives glass: 'win', 'win:<anything>' (lit window glass), 'rooflight' (dim glass) */
 const levelOfEmitter = (name) => !name ? 0 : name === 'rooflight' ? 2 : /^win(:|$)/.test(name) ? 1 : 0;
 /* from a CoastalPass light render { w, h, rgba, frame | fr }: the frame's emitter tags name the panes, its face ids key the
-   windows; the frame's other emitters (lamp lenses, lanterns, sign lamps) are returned as lamp records, never painted */
+   windows; the frame's other emitters (lamp lenses, lanterns, sign lamps, string-light bulbs) are returned as lamp and
+   string records, never painted; a fire is neither */
 function glowOf(id, R, o) {
   const fr = R.frame || R.fr, gb = fr.gb, EM = fr.mdl.EM, W = R.w, H = R.h, N = W * H, mask = new Uint8Array(N), keys = new Int32Array(N).fill(-1), other = new Uint8Array(N);
   if (fr.W !== W || fr.H !== H) throw new Error('warmGlass: the frame is ' + fr.W + 'x' + fr.H + ', the picture ' + W + 'x' + H);
   const lv = EM.map(levelOfEmitter);
   for (let i = 0; i < N; i++) { if (!gb.a[i] || !R.rgba[i * 4 + 3]) continue; const e = gb.em[i]; if (!e) continue; if (lv[e]) { mask[i] = lv[e]; keys[i] = gb.fid ? gb.fid[i] : -1; } else other[i] = 1; }
   const g = paint(id, W, H, mask, Object.assign({ keys, rgba: R.rgba }, o));
-  g.lamps = frameLamps(fr, other);
+  const S = stringsOf(frameLamps(fr, other)); g.lamps = S.lamps; g.strings = S.strings;
   return g;
 }
 /* from a pane mask you already have (e.g. a material's pixels in a rig with no emitters) */
@@ -196,4 +230,4 @@ function fromPictures(id, day, night, o) {
     const g = paint(id, day.w, day.h, mask, { rgba: n }); g.lamps = lampsOf(day.w, day.h, other); return g; }
   return paint(id, day.w, day.h, mask, { rgba: n });
 }
-module.exports = { RAMP, HEXES, WARM_FROM, STEPS, TREAT, BLIND_DEPTH, GAP, MIN_CURTAIN, MIN_BLIND, PARTED_W, PARTED_K, DRAPE_H, UNFRAMED, SPECK_MIN, LAMP_TOUCH, fnv, bandOf, bandsFor, paint, frameLamps, lampsOf, glowOf, fromMask, fromPictures, isLit, levelOfEmitter };
+module.exports = { RAMP, HEXES, WARM_FROM, STEPS, TREAT, BLIND_DEPTH, GAP, MIN_CURTAIN, MIN_BLIND, PARTED_W, PARTED_K, DRAPE_H, UNFRAMED, SPECK_MIN, LAMP_TOUCH, STRING_MIN, STRING_BULB, STRING_GAP, STRING_TOL, fnv, bandOf, bandsFor, paint, frameLamps, stringsOf, isFire, lampsOf, glowOf, fromMask, fromPictures, isLit, levelOfEmitter };
