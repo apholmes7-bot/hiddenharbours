@@ -251,6 +251,25 @@ namespace HiddenHarbours.Tests.RigBaking
                 Assert.That(flat[i] > 0, Is.EqualTo(before[i] > 0), $"{piece} dir {dir}: flat tones never move the silhouette");
         }
 
+        /// <summary>The shop interior levels (the ShopLevel_* sheets, shopBuildingRig on the shop room rig): the room
+        /// rig's flat tones, so no dither, no grime speckle, no pixel unlike all eight neighbours and no near-black
+        /// keyline (the ring is a tone step, so the silhouette is the <c>{flat:false}</c> arm's, which still dithers
+        /// and keylines).</summary>
+        [TestCase("{type:'generalStore',level:'ground',size:0.35}", 1)]
+        [TestCase("{type:'restaurant',level:'ground',size:0.5}", 6)]
+        [TestCase("{type:'fishMarket',level:'ground',size:0.4}", 3)]
+        public void ShopLevels_DrawFlatByDefault_AndKeepTheDitherAsTheAB(string opts, int dir)
+        {
+            using IRigScriptHost host = RigScriptHostFactory.Create();
+            RigCatalog.InstallModule(host, RigCatalog.Get("shopBuilding"));
+            int w = (int)host.EvaluateNumber($"ShopBuilding.sheet({opts}).W"), h = (int)host.EvaluateNumber($"ShopBuilding.sheet({opts}).H");
+            Assert.That(host.EvaluateNumber("ShopInterior._i.FLAT_TONES.on?1:0"), Is.EqualTo(1), "flat tones are the default");
+            byte[] flat = host.EvaluateBytes($"ShopBuilding.render({dir},{opts}).rgba");
+            byte[] dither = host.EvaluateBytes($"ShopBuilding.render({dir},Object.assign({{}},{opts},{{flat:false}})).rgba");
+            Assert.That(dither.Length, Is.EqualTo(flat.Length), "the cell never changes size");
+            AssertFlat(flat, dither, w, h, $"{opts} dir {dir}");
+        }
+
         static string YardPatches(string piece, int dir, string opts) =>
             SmallPatches(dir, opts, "YardIso").Replace("YardIso.frame(" + dir + ",", "YardIso.frame('" + piece + "'," + dir + ",");
 
