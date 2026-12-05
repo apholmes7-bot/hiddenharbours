@@ -12,6 +12,7 @@
     "canvas": "canvasT",
     "stripe": "burg"
    },
+   "era": "mid",
    "foot": [
     -3.15,
     4.39,
@@ -64,6 +65,7 @@
     "canvas": "canvasG",
     "stripe": "tealS"
    },
+   "era": "mid",
    "foot": [
     -3.15,
     4.39,

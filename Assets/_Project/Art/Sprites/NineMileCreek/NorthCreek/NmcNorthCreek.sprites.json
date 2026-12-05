@@ -1747,6 +1747,7 @@
    "glow": "NmcCreek_creekHouse_d4_b63aadf0_glow.png",
    "glowPixels": 26577,
    "glowRgbaSha256": "76a0a7c6249fdfff3a4d2198910714670a01f365f16b6ecf5a5fbf2c478b2cfd",
+   "era": "contemporary",
    "lamps": [
     {
      "at": [
@@ -3000,6 +3001,7 @@
    "glow": "NmcCreek_creekHouse_d4_99235fda_glow.png",
    "glowPixels": 4824,
    "glowRgbaSha256": "57925256f6abef9a23aaa31694edccd2c15645421cb395f12d5a92c83d11c2ef",
+   "era": "rustic",
    "lamps": [
     {
      "at": [
@@ -4503,6 +4505,7 @@
    "glow": "NmcCreek_creekHouse_d4_b3899673_glow.png",
    "glowPixels": 27361,
    "glowRgbaSha256": "88f665628650a8723cc95abcaaa94930380c9e5a74f5a38fb7e1d3d0f508a87a",
+   "era": "contemporary",
    "lamps": [
     {
      "at": [
@@ -6185,6 +6188,7 @@
    "glow": "NmcCreek_creekHouse_d4_1e9a9fc2_glow.png",
    "glowPixels": 32952,
    "glowRgbaSha256": "cd3b3a57faa4979e724af4ef879b7804d16b0e14ba7249eea483226e9359bc33",
+   "era": "contemporary",
    "lamps": [
     {
      "at": [
@@ -7272,6 +7276,7 @@
    "glow": "NmcCreek_creekHouse_d4_46e7956c_glow.png",
    "glowPixels": 6002,
    "glowRgbaSha256": "f529b760e83ae8e9dbe1431ba45319b08bf19b8d001893837dcca1c089140694",
+   "era": "rustic",
    "lamps": [
     {
      "at": [
@@ -8112,6 +8117,7 @@
    "glow": "NmcCreek_creekHouse_d4_fa8b3645_glow.png",
    "glowPixels": 2778,
    "glowRgbaSha256": "eed67d1c7f0c1b99460466f80bc56474bce9d127ac401ededf0b045fcf9c51ec",
+   "era": "rustic",
    "lamps": [
     {
      "at": [
@@ -9180,6 +9186,7 @@
    "glow": "NmcCreek_creekHouse_d4_f6f48f0d_glow.png",
    "glowPixels": 825,
    "glowRgbaSha256": "344c309b3abab2173a0f91ba0ef6d0cc26d218e16e24fffcd2dcf6c8cc07c121",
+   "era": "rustic",
    "lamps": [
     {
      "at": [
@@ -9636,6 +9643,7 @@
    "glow": "NmcCreek_creekHouse_d4_78e66f65_glow.png",
    "glowPixels": 48,
    "glowRgbaSha256": "6b3000a440b771db53cc36445db09c9dd4a8a4f1a70458e8867de3a5c4fc907b",
+   "era": "rustic",
    "lamps": [
     {
      "at": [
@@ -9694,6 +9702,7 @@
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
+   "era": null,
    "lamps": [],
    "strings": [],
    "ids": [
@@ -9725,6 +9734,7 @@
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
+   "era": null,
    "lamps": [],
    "strings": [],
    "ids": [
@@ -9768,6 +9778,7 @@
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
+   "era": null,
    "lamps": [],
    "strings": [],
    "ids": [
@@ -9811,6 +9822,7 @@
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
+   "era": null,
    "lamps": [],
    "strings": [],
    "ids": [
@@ -9842,6 +9854,7 @@
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
+   "era": null,
    "lamps": [],
    "strings": [],
    "ids": [
@@ -9873,6 +9886,7 @@
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
+   "era": null,
    "lamps": [],
    "strings": [],
    "ids": [
@@ -9916,6 +9930,7 @@
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
+   "era": null,
    "lamps": [],
    "strings": [],
    "ids": [
@@ -9947,6 +9962,7 @@
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
+   "era": null,
    "lamps": [],
    "strings": [],
    "ids": [
@@ -9978,6 +9994,7 @@
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
+   "era": null,
    "lamps": [],
    "strings": [],
    "ids": [
@@ -10021,6 +10038,7 @@
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
+   "era": null,
    "lamps": [],
    "strings": [],
    "ids": [
@@ -10064,6 +10082,7 @@
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
+   "era": null,
    "lamps": [],
    "strings": [],
    "ids": [
@@ -10107,6 +10126,7 @@
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
+   "era": null,
    "lamps": [],
    "strings": [],
    "ids": [
@@ -10136,6 +10156,7 @@
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
+   "era": null,
    "lamps": [],
    "strings": [],
    "ids": [
@@ -10163,6 +10184,7 @@
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
+   "era": null,
    "lamps": [],
    "strings": [],
    "ids": [
@@ -10192,6 +10214,7 @@
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
+   "era": null,
    "lamps": [],
    "strings": [],
    "ids": [
@@ -10219,6 +10242,7 @@
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
+   "era": null,
    "lamps": [],
    "strings": [],
    "ids": [
@@ -10246,6 +10270,7 @@
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
+   "era": null,
    "lamps": [],
    "strings": [],
    "ids": [
@@ -10273,6 +10298,7 @@
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
+   "era": null,
    "lamps": [],
    "strings": [],
    "ids": [
@@ -10304,6 +10330,7 @@
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
+   "era": null,
    "lamps": [],
    "strings": [],
    "ids": [
@@ -10335,6 +10362,7 @@
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
+   "era": null,
    "lamps": [],
    "strings": [],
    "ids": [
@@ -10366,6 +10394,7 @@
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
+   "era": null,
    "lamps": [],
    "strings": [],
    "ids": [
@@ -10397,6 +10426,7 @@
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
+   "era": null,
    "lamps": [],
    "strings": [],
    "ids": [
@@ -10428,6 +10458,7 @@
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
+   "era": null,
    "lamps": [],
    "strings": [],
    "ids": [
@@ -10455,6 +10486,7 @@
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
+   "era": null,
    "lamps": [
     {
      "at": [
@@ -10500,6 +10532,7 @@
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
+   "era": null,
    "lamps": [],
    "strings": [],
    "ids": [
@@ -10529,6 +10562,7 @@
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
+   "era": null,
    "lamps": [],
    "strings": [],
    "ids": [
@@ -10560,6 +10594,7 @@
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
+   "era": null,
    "lamps": [],
    "strings": [],
    "ids": [
@@ -10589,6 +10624,7 @@
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
+   "era": null,
    "lamps": [],
    "strings": [],
    "ids": [
@@ -10619,6 +10655,7 @@
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
+   "era": null,
    "lamps": [],
    "strings": [],
    "ids": [
@@ -10650,6 +10687,7 @@
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
+   "era": null,
    "lamps": [],
    "strings": [],
    "ids": [
@@ -10680,6 +10718,7 @@
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
+   "era": null,
    "lamps": [],
    "strings": [],
    "ids": [
@@ -10709,6 +10748,7 @@
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
+   "era": null,
    "lamps": [],
    "strings": [],
    "ids": [
@@ -10744,6 +10784,7 @@
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
+   "era": null,
    "lamps": [
     {
      "at": [
@@ -10788,6 +10829,7 @@
    "glow": null,
    "glowPixels": 0,
    "glowRgbaSha256": null,
+   "era": null,
    "lamps": [],
    "strings": [],
    "ids": [

@@ -9,6 +9,7 @@
    "sprite": "NmcCamp_tennisCourt_d4_4f53cda1",
    "dir": 4,
    "options": {},
+   "era": "mid",
    "foot": [
     -8.25,
     9.45,
@@ -25,8 +26,8 @@
       -7.5,
       6.6
      ],
-     "kind": "metal halide",
-     "colour": "#dcebff",
+     "kind": "sodium",
+     "colour": "#ffb45e",
      "reachM": 9,
      "intensity": 0.7,
      "when": "dusk",
@@ -38,8 +39,8 @@
       -7.5,
       6.6
      ],
-     "kind": "metal halide",
-     "colour": "#dcebff",
+     "kind": "sodium",
+     "colour": "#ffb45e",
      "reachM": 9,
      "intensity": 0.7,
      "when": "dusk",
@@ -51,8 +52,8 @@
       7.5,
       6.6
      ],
-     "kind": "metal halide",
-     "colour": "#dcebff",
+     "kind": "sodium",
+     "colour": "#ffb45e",
      "reachM": 9,
      "intensity": 0.7,
      "when": "dusk",
@@ -64,8 +65,8 @@
       7.5,
       6.6
      ],
-     "kind": "metal halide",
-     "colour": "#dcebff",
+     "kind": "sodium",
+     "colour": "#ffb45e",
      "reachM": 9,
      "intensity": 0.7,
      "when": "dusk",

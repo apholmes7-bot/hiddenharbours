@@ -18,6 +18,8 @@ const CFG = {
   notBakedHere: { DoryIso: 'the dory is the fleet’s mesh hull (Data/Boats/HullMeshes/DoryIsoHullMesh.asset), moored by the fleet step, not a sprite',
     VehicleIso: 'the two trucks are the road fleet’s existing truck prefabs, stood by the placement step, not sprites from this bake' },
   note: 'The north creek’s pieces as sprites, baked by node from the rig sources. Flat tones, no outline; a glow sprite is lit window glass only and every lamp is a recorded position.',
+  /* a house the record marks modern is contemporary; the shingled and clapboard houses and the carriage garage are older */
+  eraOf: (p, o) => p.piece !== 'creekHouse' ? null : (o.modern === true || o.modern === 'true') ? 'contemporary' : 'rustic',
   gameplayOf: (ctx, p, o) => p.piece === 'creekHouse' ? houseGameplay(ctx, p, o) : ctx.NmcCreekProps.gameplay(p.piece, o),
 };
 if (require.main === module) { const out = process.argv[2]; SB.bake(out ? Object.assign({}, CFG, { out: path.resolve(out) }) : CFG, { noMetas: !!out }); }

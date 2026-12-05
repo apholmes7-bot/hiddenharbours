@@ -104,11 +104,11 @@ function bake(cfg, o) { o = o || {}; const ctx = L.load(cfg.files), P = plan(cfg
     const same = byPixels.get(job.piece + '|' + sha); if (same) { same.ids.push(...job.ids); byKey.set(job.key, same); continue; }            // two option sets, one picture
     const s = { sprite: job.sprite, file: job.sprite + '.png', kit: job.kit, piece: job.piece, dir: job.dir, options: job.opts, w: d.c.w, h: d.c.h, pivotPx: [d.c.px, d.c.py], pivot: [+(d.c.px / d.c.w).toFixed(6), +((d.c.h - d.c.py) / d.c.h).toFixed(6)],
       rgbaSha256: L.sha(Buffer.from(d.c.rgba.buffer, d.c.rgba.byteOffset, d.c.rgba.byteLength)), glow: d.glow ? job.sprite + '_glow.png' : null, glowPixels: d.glow ? d.lit : 0,
-      glowRgbaSha256: d.glow ? L.sha(Buffer.from(d.glow.buffer)) : null, lamps: d.lamps, strings: d.strings, ids: job.ids.slice() };
+      glowRgbaSha256: d.glow ? L.sha(Buffer.from(d.glow.buffer)) : null, era: cfg.eraOf ? cfg.eraOf(job.sample, job.opts) : null, lamps: d.lamps, strings: d.strings, ids: job.ids.slice() };
     Object.defineProperty(s, 'px', { value: d, enumerable: false }); sprites.push(s); byPixels.set(job.piece + '|' + sha, s); byKey.set(job.key, s);
     if (write) { const f = path.join(cfg.out, s.file); fs.writeFileSync(f, L.png(s.w, s.h, d.c.rgba)); if (metas) fs.writeFileSync(f + '.meta', L.spriteMeta(L.readOr(f + '.meta'), s.sprite, s.w, s.h, s.pivot[0], s.pivot[1]));
       if (d.glow) { const g = path.join(cfg.out, s.glow); fs.writeFileSync(g, L.png(s.w, s.h, d.glow)); if (metas) fs.writeFileSync(g + '.meta', L.spriteMeta(L.readOr(g + '.meta'), s.sprite + '_glow', s.w, s.h, s.pivot[0], s.pivot[1])); } }
-    const D = DRIVERS[job.driver], g = D.gameplay(ctx, job.sample, job.opts, cfg); (gp[job.piece] = gp[job.piece] || []).push(Object.assign({ sprite: s.sprite, dir: job.dir, options: job.opts }, g)); }
+    const D = DRIVERS[job.driver], g = D.gameplay(ctx, job.sample, job.opts, cfg); (gp[job.piece] = gp[job.piece] || []).push(Object.assign({ sprite: s.sprite, dir: job.dir, options: job.opts }, s.era ? { era: s.era } : {}, g)); }
   /* the placements: each piece id, its sprite, where its origin stands and the line it sorts on */
   const placements = P.rows.map(({ p, key }) => { const s = byKey.get(key); return { id: p.id, kind: p.kind, piece: p.piece, sprite: s.sprite, at: p.at, z: p.z, dir: p.dir, standsOn: p.standsOn, sortY: p.hasSortY ? p.sortY : null, owner: p.owner }; });
   const manifest = { schema: 'hidden-harbours/nmc-key-scene-sprites@1', scene: cfg.scene, note: cfg.note,
@@ -124,5 +124,7 @@ function bake(cfg, o) { o = o || {}; const ctx = L.load(cfg.files), P = plan(cfg
   if (!o.quiet) console.log((write ? 'WROTE ' : 'PLANNED ') + sprites.length + ' sprites (' + sprites.filter(s => s.glow).length + ' with a glow) for ' + placements.length + ' pieces, ' + P.skipped.length + ' rows from kits baked elsewhere, in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s');
   return { ctx, manifest, sprites, gameplay: gp, plan: P }; }
 
+/* what light a building of each era may carry: old buildings keep warm old light, only contemporary ones take LED, halide and neon */
+const ERA_LIGHT = { rustic: ['incandescent', 'sodium', 'fire'], mid: ['incandescent', 'sodium', 'fluorescent', 'fire'], contemporary: ['incandescent', 'sodium', 'fluorescent', 'led', 'metal halide', 'neon', 'marker', 'fire'] };
 const LAMP_KINDS = ['sodium', 'metal halide', 'led', 'fluorescent', 'incandescent', 'neon', 'marker', 'fire'];      // 'fire' is a flame, not a fitting
-module.exports = { plan, bake, draw, crop, flatten, GLOW_STEPS, LAMP_KINDS, DRIVERS, family, SE, PPU };
+module.exports = { plan, bake, draw, crop, flatten, GLOW_STEPS, LAMP_KINDS, ERA_LIGHT, DRIVERS, family, SE, PPU };

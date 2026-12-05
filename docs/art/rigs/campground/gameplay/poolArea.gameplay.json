@@ -9,6 +9,7 @@
    "sprite": "NmcCamp_poolArea_d4_4f53cda1",
    "dir": 4,
    "options": {},
+   "era": "mid",
    "foot": [
     -9,
     9.9,
@@ -33,7 +34,7 @@
       -1.6,
       0.3
      ],
-     "kind": "led",
+     "kind": "incandescent",
      "colour": "#8fe0ff",
      "reachM": 6.5,
      "intensity": 0.55,
