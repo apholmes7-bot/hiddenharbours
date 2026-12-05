@@ -131,8 +131,8 @@ namespace HiddenHarbours.Tests.RigBaking
         }
 
         /// <summary>The owner's colour calls, held as data: every "Shingle Grey" is a true COOL grey (blue at least
-        /// red, and barely saturated), every "Faded Red" a sun-faded brick (red leading, saturation well under the
-        /// rig's own red). Measured on the scheme's lent ramp, the body paint the rig shades from.</summary>
+        /// red, and barely saturated), every "Faded Red" a sun-faded red (red leading, hue near pure red rather than
+        /// brown, saturation under the rig's own red). Measured on the scheme's lent ramp, the body paint the rig shades from.</summary>
         [Test]
         public void ShingleGreyIsACoolGrey_AndFadedRedIsASunFadedBrick()
         {
@@ -159,8 +159,11 @@ namespace HiddenHarbours.Tests.RigBaking
                     Assert.That(ColorUtility.TryParseHtmlString(hex, out Color c), Is.True, hex);
                     Color.RGBToHSV(c, out float hue, out float sat, out _);
                     Assert.That(c.r, Is.GreaterThan(c.g).And.GreaterThan(c.b), $"{s.Id} {hex}: still a red");
-                    Assert.That(hue < 0.08f || hue > 0.95f, Is.True, $"{s.Id} {hex}: brick, not orange or pink");
+                    // Owner call 2026-12-05: the brick read too brown (hue 9.5-15 deg). A sun-faded RED sits
+                    // within 9 deg of pure red, and keeps enough colour not to slide into a brown-grey.
+                    Assert.That(hue < 0.025f || hue > 0.95f, Is.True, $"{s.Id} {hex}: a faded red, not brown, orange or pink");
                     Assert.That(sat, Is.LessThan(0.55f), $"{s.Id} {hex}: sun-faded, not fresh paint");
+                    Assert.That(sat, Is.GreaterThan(0.38f), $"{s.Id} {hex}: still reads red, not a brown-grey");
                 }
         }
 
