@@ -128,7 +128,47 @@ namespace HiddenHarbours.Tests.RigBaking
                 Assert.That(flat[i], Is.EqualTo(old[i]), "flat tones never move coverage");
         }
 
+        // ---- 2. appliances: applianceIsoRig.js ---------------------------------------------------------------------
+
+        /// <summary>The appliances (the washroom and kitchen pieces, the chest freezers, the outhouse): no pixel unlike
+        /// all eight neighbours, no near-black keyline (its ring is a tone step, so coverage is the old arm's at every
+        /// pixel), and never more checker cells than the old arm, which still dithers, speckles and keylines.</summary>
+        [TestCase("toilet", "{}")]
+        [TestCase("fridge", "{door:3}")]
+        [TestCase("bath", "{fill:1,froth:1}")]
+        [TestCase("chestFreezer", "{lid:1,heap:2}")]
+        [TestCase("outhouse", "{leaf:1}")]
+        public void ApplianceRig_DrawsFlatByDefault_AndKeepsTheOldPictureAsTheAB(string piece, string opts)
+        {
+            using IRigScriptHost host = Host("appliance");
+            Assert.That(host.EvaluateNumber("ApplianceIso.FLAT_TONES.on?1:0"), Is.EqualTo(1), "flat tones are the default");
+            int w = (int)host.EvaluateNumber("ApplianceIso.W"), h = (int)host.EvaluateNumber("ApplianceIso.H");
+            int flatChk = 0, oldChk = 0;
+            for (int dir = 0; dir < 8; dir += 3)
+            {
+                byte[] flat = host.EvaluateBytes($"ApplianceIso.render('{piece}',{dir},{opts})");
+                byte[] old = host.EvaluateBytes($"ApplianceIso.render('{piece}',{dir},Object.assign({opts},{{flat:false}}))");
+                string what = $"{piece} {opts} dir {dir}";
+                Assert.That(Isolated(old, w, h), Is.GreaterThan(20), $"{what}: the A/B arm still dithers");
+                Assert.That(Isolated(flat, w, h), Is.EqualTo(0), $"{what}: no pixel unlike all eight of its neighbours");
+                flatChk += Checkerboards(flat, w, h); oldChk += Checkerboards(old, w, h);
+                Assert.That(Keyline(old, 0x1a, 0x1c, 0x22), Is.GreaterThan(0), $"{what}: the A/B arm still keylines");
+                Assert.That(Keyline(flat, 0x1a, 0x1c, 0x22), Is.EqualTo(0), $"{what}: no near-black keyline; the ring is a tone step");
+                for (int i = 3; i < flat.Length; i += 4)
+                    Assert.That(flat[i] > 0, Is.EqualTo(old[i] > 0), $"{what}: flat tones never move the silhouette");
+            }
+            Assert.That(flatChk, Is.LessThan(oldChk), $"{piece}: {flatChk} checker cells flat against {oldChk} in the old arm");
+        }
+
         // ---- shared measures --------------------------------------------------------------------------------------
+
+        static int Keyline(byte[] rgba, int r, int g, int b)
+        {
+            int n = 0;
+            for (int i = 0; i < rgba.Length; i += 4)
+                if (rgba[i + 3] != 0 && rgba[i] == r && rgba[i + 1] == g && rgba[i + 2] == b) n++;
+            return n;
+        }
 
         static string Hex(byte[] p, int i) => $"#{p[i]:x2}{p[i + 1]:x2}{p[i + 2]:x2}";
 
