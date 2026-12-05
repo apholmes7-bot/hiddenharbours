@@ -124,6 +124,36 @@ namespace HiddenHarbours.Tests.RigBaking
             Assert.That(unlitFlat, Is.EqualTo(unlitOff), $"dir {dir}: the unlit channel is not the light's to clean");
         }
 
+        /// <summary>The wharf building rig (the St Peters wharf buildings, Ginny's outbuildings, the Nine Mile Creek
+        /// sheds): roof and wall textures land as shapes of at least <c>FLAT_TEX.speck</c> px on their face, the
+        /// light is flat (no pixel unlike all eight neighbours, no closed lit patch under FLAT_LIGHT.minShape), and
+        /// the silhouette is the <c>{flat:false}</c> arm's, which still draws its fine joints and speckle.</summary>
+        [TestCase("redShed", "{weather:0.55}", 2)]
+        [TestCase("tealShack", "{sign:true}", 6)]
+        [TestCase("gambrelBarn", "{weather:1}", 5)]
+        [TestCase("fishPlant", "{weather:0.35}", 7)]
+        public void WharfBuildingRig_DrawsFlatByDefault_AndKeepsTheOldPictureAsTheAB(string preset, string extra, int dir)
+        {
+            using IRigScriptHost host = Host("wharfBuilding2");
+            int w = (int)host.EvaluateNumber("WharfBuilding2.W"), h = (int)host.EvaluateNumber("WharfBuilding2.H");
+            int minShape = (int)host.EvaluateNumber("CoastalPass.light.FLAT_LIGHT.minShape");
+            string opts = $"Object.assign({{}},WharfBuilding2.PRESETS['{preset}'],{extra})";
+            string old = $"Object.assign({{}},{opts},{{flat:false}})";
+            Assert.That(host.EvaluateNumber("WharfBuilding2.FLAT_TEX.speck"), Is.GreaterThanOrEqualTo(4), "a speck is anything under four pixels");
+            Assert.That(host.EvaluateNumber(SmallPatches(dir, opts, "WharfBuilding2")), Is.EqualTo(0),
+                $"{preset} dir {dir}: a texture patch under FLAT_TEX.speck px survives projection");
+            Assert.That(host.EvaluateNumber(SmallPatches(dir, old, "WharfBuilding2")), Is.GreaterThan(100),
+                $"{preset} dir {dir}: the A/B arm still draws its fine joints");
+            byte[] flat = host.EvaluateBytes($"WharfBuilding2.render({dir},{opts})");
+            byte[] before = host.EvaluateBytes($"WharfBuilding2.render({dir},{old})");
+            Assert.That(before.Length, Is.EqualTo(flat.Length), "the cell never changes size");
+            Assert.That(Isolated(flat, w, h), Is.EqualTo(0), $"{preset} dir {dir}: no pixel unlike all eight of its neighbours");
+            Assert.That(Isolated(before, w, h), Is.GreaterThan(100), $"{preset} dir {dir}: the A/B arm still speckles");
+            Assert.That(SmallLitPatches(flat, w, h, minShape), Is.EqualTo(0), $"{preset} dir {dir}: a lit patch under FLAT_LIGHT.minShape px survives");
+            for (int i = 3; i < flat.Length; i += 4)
+                Assert.That(flat[i] > 0, Is.EqualTo(before[i] > 0), $"{preset} dir {dir}: flat tones never move the silhouette");
+        }
+
         /// <summary>Eight-connected patches of one colour under <paramref name="minShape"/> px with no transparent
         /// pixel beside them (the silhouette's own pixels are counted only when the whole patch is inside).</summary>
         static int SmallLitPatches(byte[] rgba, int w, int h, int minShape)
@@ -157,9 +187,9 @@ namespace HiddenHarbours.Tests.RigBaking
 
         /// <summary>Patches of one texture tone on one textured face, smaller than FLAT_TEX.speck and bordered by
         /// another tone of the same face (a face too small to hold a patch is not counted).</summary>
-        static string SmallPatches(int dir, string opts) =>
-            "(function(){const fr=HouseIso.frame(" + dir + "," + opts + "),gb=fr.gb,W=fr.W,H=fr.H,F=fr.mdl.faces," +
-            "S=HouseIso.FLAT_TEX.speck,seen=new Uint8Array(W*H);let small=0;" +
+        static string SmallPatches(int dir, string opts, string rig = "HouseIso") =>
+            "(function(){const fr=" + rig + ".frame(" + dir + "," + opts + "),gb=fr.gb,W=fr.W,H=fr.H,F=fr.mdl.faces," +
+            "S=" + rig + ".FLAT_TEX.speck,seen=new Uint8Array(W*H);let small=0;" +
             "for(let i=0;i<W*H;i++){if(!gb.a[i]||seen[i])continue;const f=gb.fid[i];if(f<0||!F[f].tex||gb.em[i]){seen[i]=1;continue;}" +
             "const s=gb.sb[i],st=[i];seen[i]=1;let n=0,edge=false;while(st.length){const j=st.pop();n++;const x=j%W,y=(j-x)/W;" +
             "for(const k of [x>0?j-1:-1,x<W-1?j+1:-1,y>0?j-W:-1,y<H-1?j+W:-1]){if(k<0||!gb.a[k]||gb.fid[k]!==f)continue;" +
