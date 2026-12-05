@@ -371,3 +371,8 @@ New work goes in a NEW draft pull request cut from current `main`, not on top of
 - **1697 (Rice Point):** go on to step two: draw the pieces for the first two key scenes in your proposed order, using your own recommended answers to your open questions, and say in Status which answers you took.
 - **1700 and the drafts stacked on it (Cumberland Cove):** draw the bar float with its bar and stage, which was held for a later group, then the next group in your own plan.
 - **Everyone else:** nothing new. Stay stopped.
+
+
+# Round 12 (12-05, late): the patio restaurant is named
+
+The patio restaurant (`structure.nmc_restaurant`) is **The Sandbar**. The shared set-pieces kit letters its board THE SANDBAR and draws its lit sign (its own era, glow sprite plus data, as Rounds 5 to 7 describe). The Tide Table stays the main street restaurant and bar in the converted manor. Nothing else changes; Round 11's onward work stands.
