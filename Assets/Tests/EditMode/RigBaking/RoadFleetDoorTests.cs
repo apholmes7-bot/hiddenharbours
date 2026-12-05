@@ -115,6 +115,13 @@ namespace HiddenHarbours.Tests.RigBaking
                        Axis = VehicleHingeAxis.Vertical, PinA = -1.19f, PinB = -8.055f, Sweep = -255f },
             new Door { Vehicle = "trailerReefer53", Slot = "BarnR", Probe = "{barnR:1}", Faces = 72,
                        Axis = VehicleHingeAxis.Vertical, PinA = 1.19f, PinB = -8.055f, Sweep = 255f },
+
+            // The family van: her driver's door and the liftgate, which turns up and back about the
+            // roof's rear edge (the first top-hinged gate on a car).
+            new Door { Vehicle = "familyVan", Slot = "DoorFL", Probe = "{dFL:1}", Faces = 17,
+                       Axis = VehicleHingeAxis.Vertical, PinA = -0.90f, PinB = 1.05f, Sweep = -64f },
+            new Door { Vehicle = "familyVan", Slot = "Liftgate", Probe = "{gate:1}", Faces = 7,
+                       Axis = VehicleHingeAxis.Lateral, PinA = -2.16f, PinB = 1.66f, Sweep = -80f },
         };
 
         /// <summary>One barn leaf on the pin her sidecar publishes, in DOUBLE — the rig's own
@@ -326,10 +333,11 @@ namespace HiddenHarbours.Tests.RigBaking
         /// </summary>
         [Test]
         public void ASlidingPartReproducesTheRigBetweenItsSamples(
-            [Values("hightopVan", "trailerFlatbed28", "trailerReefer53")] string key)
+            [Values("hightopVan", "familyVan", "trailerFlatbed28", "trailerReefer53")] string key)
         {
-            string slot = key == "hightopVan" ? "SlideDoor" : "LandingGearShoes";
-            string axis = key == "hightopVan" ? "slide" : "gear";
+            bool van = key == "hightopVan" || key == "familyVan";
+            string slot = van ? "SlideDoor" : "LandingGearShoes";
+            string axis = van ? "slide" : "gear";
             VehicleFitment f = Fitment(key, slot);
 
             Assert.That(f.Motion, Is.EqualTo(VehicleFitmentMotion.Slide));
