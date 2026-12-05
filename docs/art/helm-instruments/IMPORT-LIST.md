@@ -67,7 +67,8 @@ cell**. States are `day`, `night` (panel lights on), `off` (no power) and `broke
 its stuck, bent needle into the overlay, so draw no needle frame for that state. The JSON gives, per
 part, the drive (`frame = round(value01 * (frames - 1))` for needles, and so on), the value it reads,
 the sweep and pivot, and a `procedural` block for the gauges. That block lets the host draw the needle
-with the rigs' `thickLine`, as the C# renderers do today, instead of using the strip.
+with the rigs' `thickLine`, as the C# renderers do today, instead of using the strip. If the host draws a needle that way, a needle two pixels wide needs the extra half-pixel stamps across
+its width that `helmpx.Canvas.stroke` adds, or on a diagonal it shows a ladder of one-pixel holes the strips do not have.
 
 Two ways in, both whole-pixel:
 

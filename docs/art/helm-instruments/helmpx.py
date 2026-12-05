@@ -201,6 +201,26 @@ class Canvas:
         for (x, y), c in tone.items():
             self.px(x, y, c)
 
+    def stroke(self, x0, y0, x1, y1, w, c):
+        """thickLine with no holes: the same band, stamped at half-pixel offsets across it as well, so a
+        stroke two or more pixels wide that lies on a diagonal is solid instead of a ladder of one-pixel
+        holes. A one-pixel line, and any stroke square to the grid, comes out exactly as thickLine."""
+        dx, dy = x1 - x0, y1 - y0
+        L = max(1.0, math.hypot(dx, dy))
+        n = int(math.ceil(L))
+        px_, py_ = -dy / L, dx / L
+        hw = (w - 1) / 2.0
+        js = []
+        j = -hw
+        while j <= hw + 1e-9:
+            js.append(j)
+            j += 0.5
+        for i in range(n + 1):
+            t = i / n
+            X, Y = x0 + dx * t, y0 + dy * t
+            for jj in js:
+                self.px(_jsround(X + px_ * jj), _jsround(Y + py_ * jj), c)
+
     def thick_line(self, x0, y0, x1, y1, w, c):
         """The rigs' thickLine, verbatim."""
         dx, dy = x1 - x0, y1 - y0
@@ -304,7 +324,38 @@ class Canvas:
                 a[y, x] = (0, 0, 0, 0)
             else:
                 a[y, x] = ((v >> 16) & 255, (v >> 8) & 255, v & 255, 255)
-        return len(ys)
+        return len(ys) + self.unchecker()
+
+    def unchecker(self):
+        """A pixel at the centre of a checker field (its four diagonals its own colour, its four sides
+        one other opaque colour) is dither, not a line: it takes the sides' colour. A diagonal stroke is
+        left as a line. Repeats until no field is left. Returns how many pixels changed."""
+        a = self.a
+        changed = 0
+        while True:
+            op = a[:, :, 3] > 0
+            rgb = a[:, :, :3].astype(np.int64)
+            key = np.where(op, (rgb[:, :, 0] << 16) | (rgb[:, :, 1] << 8) | rgb[:, :, 2], -1)
+            H, W = key.shape
+            k = np.pad(key, 1, constant_values=-2)
+
+            def at(dy, dx):
+                return k[1 + dy:1 + dy + H, 1 + dx:1 + dx + W]
+            side = at(-1, 0)
+            field = (op & (side >= 0) & (side != key) & (at(1, 0) == side) & (at(0, -1) == side) & (at(0, 1) == side)
+                     & (at(-1, -1) == key) & (at(-1, 1) == key) & (at(1, -1) == key) & (at(1, 1) == key))
+            ys, xs = np.nonzero(field)
+            if not len(ys):
+                return changed
+            # one pass changes only pixels no two of which touch, so a field is undone from its centres out
+            done = set()
+            for y, x in zip(ys.tolist(), xs.tolist()):
+                if any((y + dy, x + dx) in done for dy in (-1, 0, 1) for dx in (-1, 0, 1)):
+                    continue
+                v = int(side[y, x])
+                a[y, x] = ((v >> 16) & 255, (v >> 8) & 255, v & 255, 255)
+                done.add((y, x))
+            changed += len(done)
 
     def check(self, name=''):
         al = np.unique(self.a[:, :, 3])

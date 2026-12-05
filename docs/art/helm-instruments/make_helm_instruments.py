@@ -183,7 +183,7 @@ def knob(cv, cx, cy, r, ang, night, pointer=True, ramp=RUBBER, knurl=True, ptr_c
     if pointer:
         dx, dy = dirv(ang)
         col = ptr_col or (AMB[7] if night else CHR[5])
-        cv.thick_line(cx + dx * 2, cy + dy * 2, cx + dx * (r - 1), cy + dy * (r - 1), 2 if r >= 7 else 1, col)
+        cv.stroke(cx + dx * 2, cy + dy * 2, cx + dx * (r - 1), cy + dy * (r - 1), 2 if r >= 7 else 1, col)
 
 
 # =============================================================================================
@@ -234,8 +234,8 @@ class Gauge:
             ri = ro - (6 if heavy else 5 if major else 3)
             if self.R < 22:
                 ri = ro - (4 if (heavy or major) else 2)
-            cv.thick_line(cx + dx * ri, cy + dy * ri, cx + dx * ro, cy + dy * ro, 2 if heavy else 1,
-                          maj if (major or heavy) else mnr)
+            cv.stroke(cx + dx * ri, cy + dy * ri, cx + dx * ro, cy + dy * ro, 2 if heavy else 1,
+                      maj if (major or heavy) else mnr)
         if self.sym:
             icon(cv, self.sym, cx, cy + self.sym_dy, AMB[6] if night and not dead else CHR[3], centre=True)
 
@@ -256,10 +256,10 @@ class Gauge:
             mid = (ox + dx * L * 0.6, oy + dy * L * 0.6)
             bx, by = dirv(a + bent)
             tip = (mid[0] + bx * L * 0.4, mid[1] + by * L * 0.4)
-            cv.thick_line(mid[0], mid[1], tip[0], tip[1], self.needle_w, AMB[8] if night else POP['orange'])
+            cv.stroke(mid[0], mid[1], tip[0], tip[1], self.needle_w, AMB[8] if night else POP['orange'])
             tip = mid
         col = AMB[8] if night else POP['orange']
-        cv.thick_line(ox - dx * self.tail, oy - dy * self.tail, tip[0], tip[1], self.needle_w, col)
+        cv.stroke(ox - dx * self.tail, oy - dy * self.tail, tip[0], tip[1], self.needle_w, col)
         hub = max(2, self.R // 12)
         cv.circle(ox, oy, hub, CHR[3] if not night else CHR[2])
         if hub >= 3:
@@ -273,8 +273,8 @@ class Gauge:
         r = self.face_r - 3
         for a, L in ((-50, 5), (-38, 2)):
             dx, dy = dirv(a)
-            cv.thick_line(self.cx + dx * (r - L), self.cy + dy * (r - L), self.cx + dx * r, self.cy + dy * r,
-                          1, GRAPH[3])
+            cv.stroke(self.cx + dx * (r - L), self.cy + dy * (r - L), self.cx + dx * r, self.cy + dy * r,
+                      1, GRAPH[3])
 
 
 # =============================================================================================
@@ -320,12 +320,15 @@ def sheet_rows(rows):
 
 
 def write_piece(p):
-    # no lone pixels anywhere: every cell and frame is despeckled before it is laid out
+    # no lone pixels and no checker fields anywhere: every cell and frame is despeckled before it is laid
+    # out, again until nothing changes (clearing a checker can leave its corners alone)
     seen = set()
     for cv in [*p.body.values(), *p.overlay.values()] + [f for x in p.parts for f in x['day'] + x['night']]:
         if id(cv) not in seen:
             seen.add(id(cv))
-            cv.despeckle()
+            for _ in range(6):
+                if not cv.despeckle():
+                    break
     os.makedirs(SHEETS, exist_ok=True)
     os.makedirs(PIECES, exist_ok=True)
     rec = {
@@ -1345,7 +1348,7 @@ def compass_card(heading, night=False, dark=False, white=False):
         else:
             continue          # no 5 degree marks: at 32 px they would be single dots round the rim
         col = maj if k % 9 == 0 else mnr
-        c.thick_line(cx + dx * (CP_R - 1 - L), cy + dy * (CP_R - 1 - L), cx + dx * (CP_R - 1), cy + dy * (CP_R - 1), w, col)
+        c.stroke(cx + dx * (CP_R - 1 - L), cy + dy * (CP_R - 1 - L), cx + dx * (CP_R - 1), cy + dy * (CP_R - 1), w, col)
     # the rose: a thin four-point star
     for q in range(4):
         b = q * 90 - heading
@@ -1461,7 +1464,7 @@ def make_autopilot():
             dx, dy = dirv(a)
             col = CHR[5] if not night else AMB[7]
             if k == 0:
-                cv.thick_line(ox + dx * 22, oy + dy * 22, ox + dx * 30, oy + dy * 30, 2, col)
+                cv.stroke(ox + dx * 22, oy + dy * 22, ox + dx * 30, oy + dy * 30, 2, col)
             elif k < 0:
                 tx, ty = ox + dx * 25, oy + dy * 25
                 cv.poly([(tx - 2, ty + 2), (tx + 2, ty + 2), (tx, ty - 2)], col)
@@ -1939,14 +1942,14 @@ def make_portable_tank():
         if s != 'off':
             cv.circle(96, 60, 4, CHR[2] if not night else CHR[1])
             cv.rect(94, 58, 2, 1, CHR[4] if not night else CHR[2])
-            cv.thick_line(99, 62, 104, 70, 3, RUBBER[1])
+            cv.stroke(99, 62, 104, 70, 3, RUBBER[1])
             ellipse(cv, 104, 80, 4, 8, RUBBER[3] if not night else RUBBER[2])
             cv.rect(102, 75, 2, 7, RUBBER[4] if not night else RUBBER[3])
-            cv.thick_line(104, 89, 106, 112, 3, RUBBER[1])
-            cv.thick_line(106, 112, 109, 143, 3, RUBBER[1])
+            cv.stroke(104, 89, 106, 112, 3, RUBBER[1])
+            cv.stroke(106, 112, 109, 143, 3, RUBBER[1])
         else:   # disconnected: the hose lies loose on the boards
             cv.circle(96, 60, 4, CHR[1])
-            cv.thick_line(70, 136, 104, 132, 3, RUBBER[1])
+            cv.stroke(70, 136, 104, 132, 3, RUBBER[1])
             cv.circle(80, 135, 5, RUBBER[3])
     ov = p.overlay['broken']
     crack(ov, gx - 8, gy - 2, gx + 8, gy + 10, seed=6, colour=CHR[5], shadow=None, branches=1)

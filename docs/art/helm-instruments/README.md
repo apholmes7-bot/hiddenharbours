@@ -40,7 +40,7 @@ two marks on a dark dial or screen, which is not a keyline.
 
 | Path | What it is |
 |---|---|
-| `helmpx.py` | The pixel library: closed palette, the rigs' primitives (rowInset rounded rects, scanline circles, the rigs' `thickLine`), a shading step keyed from the fixed light, and the pictograms. |
+| `helmpx.py` | The pixel library: closed palette, the rigs' primitives (rowInset rounded rects, scanline circles, the rigs' `thickLine` and `stroke`, the same line with no holes), a shading step keyed from the fixed light, and the pictograms. |
 | `make_helm_instruments.py` | Draws every piece and writes its sheets and its JSON. |
 | `contact.py` | Composes the pieces and lays out the per-class contact sheets. It only reads the sheets and JSON. |
 | `lookcheck.py` | Counts dots and dark outlines per sheet. |
@@ -67,7 +67,10 @@ two marks on a dark dial or screen, which is not a keyline.
   bezel steps from its lit side to its shaded side; a needle is a light or coloured stroke; a housing's
   rim is the panel tone, one step darker than the face, not the plate's near-black rim.
 - **No dots.** Texture is carried by flat shapes two pixels or larger: knurls are radial strokes, a rocky
-  bottom is blocks, a dashed line has dashes of two or more. Every piece's frames go through a despeckle
+  bottom is blocks, a dashed line has dashes of two or more. No checker fields: a pixel at the centre of a
+  2×2 checker pattern takes its sides' colour, while a one-pixel diagonal line is kept as a line. A stroke
+  two or more pixels wide is drawn solid (`Canvas.stroke`), so a needle or tick on a diagonal is a bar, not a
+  ladder of one-pixel holes. Every piece's frames go through a despeckle
   pass before they are written, so no lone pixel survives, and `lookcheck.py` confirms it.
 - **Light from the upper left, fixed** (the rigs' key, -0.60, -0.72). A part drawn at a new angle keeps
   its highlight where the light is.
