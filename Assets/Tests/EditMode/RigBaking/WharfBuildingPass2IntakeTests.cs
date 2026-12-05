@@ -80,7 +80,9 @@ namespace HiddenHarbours.Tests.RigBaking
         public void DeliveredKitMatchesPinnedManifestAndLfBytes()
         {
             Assert.That(Sha(File.ReadAllBytes(Full(Kit + "SHA256SUMS.txt"))),
-                Is.EqualTo("e2b555946ae3a985a3d756ce530ab14479480cb9530219f3d14148645034490d"));
+                // Re-pinned on purpose 2026-12-05: line 24 (lib/interiorPropRig.js) moved when the prop
+                // rig learned flat stepped tones (no dither, no near-black keyline).
+                Is.EqualTo("7e6e3b7366d076c9bbb3643d390f670e2d3ca65ea6be92d44d1feba0fe9f52ab"));
             var lines = Lf(Kit + "SHA256SUMS.txt").Split('\n').Where(l => l.Length > 0).ToArray();
             Assert.That(lines.Length, Is.EqualTo(28));
             foreach (string line in lines)
