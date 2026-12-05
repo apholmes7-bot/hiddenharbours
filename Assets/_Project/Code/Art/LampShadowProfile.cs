@@ -46,6 +46,31 @@ namespace HiddenHarbours.Art
                  "a lamp with no published reach (every boat lamp, by default) is not a candidate at all.")]
         [Range(0, 32)] [SerializeField] private int _maxPools = 8;
 
+        [Tooltip("The most a pool may multiply what the ground already returns (dst x (1 + gain)). At night " +
+                 "the frame holds about 1% of the day's light, so this ceiling, not the lamp's intensity, is " +
+                 "what a pool looks like after dark. Raise it and every lamp's pool reads brighter at night.")]
+        [Min(1f)] [SerializeField] private float _poolMaxGain = LightMath.MaxPoolGain;
+
+        [Tooltip("ON: a pool's gain is measured against the night tint as the FRAME holds it (linear light in " +
+                 "a linear project, about a tenth of the sRGB number at night), so the pool restores the ground " +
+                 "to albedo x (ambient + lamp). OFF: against the sRGB number, the frame before (pools ~10x too " +
+                 "weak at night in a linear project).")]
+        [SerializeField] private bool _poolAmbientInFrameSpace;
+
+        [Tooltip("Pools only for lamps whose pool reaches the camera's view. Off-screen lamps then take no " +
+                 "slot, so the slots go to the lamps you can see.")]
+        [SerializeField] private bool _poolsOnlyInView;
+
+        [Tooltip("Seconds a pool takes to fade in when its lamp wins a slot, and out when it loses one " +
+                 "(unscaled time). 0 = the old hard swap, where a pool popped on or off as the camera moved.")]
+        [Min(0f)] [SerializeField] private float _poolHandOverSeconds;
+
+        [Tooltip("How much of the lamp's colour the GROUND light leaves out, toward white (0 = the lamp's own " +
+                 "colour, 1 = white light). A lantern's bloom colour is a saturated orange (1, 0.5, 0): used " +
+                 "as is, the pool lifts red only and leaves blue at zero, so lit grass reads as dark brown. A " +
+                 "share keeps the pool warm and lets the ground's own colours come up.")]
+        [Range(0f, 1f)] [SerializeField] private float _poolColourWhiteShare;
+
         [Tooltip("Do the pools light a MESH (a hull, a vehicle, a camper) by its own faces? ON: each mesh " +
                  "pixel is lit by how squarely its face looks at the lamp, so a deck near the lamp lifts and " +
                  "the far side of a cabin stays dark. OFF: every pixel is lit as ground, the frame before.")]
@@ -133,6 +158,16 @@ namespace HiddenHarbours.Art
         public float PoolEdgeSoftness { get => _poolEdgeSoftness; set => _poolEdgeSoftness = Mathf.Clamp01(value); }
         /// <summary>How many ground pools may draw at once.</summary>
         public int MaxPools { get => _maxPools; set => _maxPools = Mathf.Clamp(value, 0, 32); }
+        /// <summary>The ceiling on a pool's multiply (dst x (1 + gain)).</summary>
+        public float PoolMaxGain { get => _poolMaxGain; set => _poolMaxGain = Mathf.Max(1f, value); }
+        /// <summary>Measure a pool's gain against the tint as the frame holds it (linear in a linear project)?</summary>
+        public bool PoolAmbientInFrameSpace { get => _poolAmbientInFrameSpace; set => _poolAmbientInFrameSpace = value; }
+        /// <summary>Only lamps whose pool reaches the camera's view take a slot?</summary>
+        public bool PoolsOnlyInView { get => _poolsOnlyInView; set => _poolsOnlyInView = value; }
+        /// <summary>Seconds a pool fades in or out over when its lamp wins or loses a slot (0 = hard swap).</summary>
+        public float PoolHandOverSeconds { get => _poolHandOverSeconds; set => _poolHandOverSeconds = Mathf.Max(0f, value); }
+        /// <summary>How much of the lamp's colour the ground light leaves out, toward white (0..1).</summary>
+        public float PoolColourWhiteShare { get => _poolColourWhiteShare; set => _poolColourWhiteShare = Mathf.Clamp01(value); }
         /// <summary>Do the pools light a mesh pixel by its own face (true) or as ground (false)?</summary>
         public bool PoolsLightMeshFaces { get => _poolsLightMeshFaces; set => _poolsLightMeshFaces = value; }
         /// <summary>How far a shore lamp's ground stands above the still sea when it lights a mesh (m).</summary>

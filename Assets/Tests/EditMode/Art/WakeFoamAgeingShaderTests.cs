@@ -108,13 +108,32 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 "The shader's three-stop walk has drifted from WakeFoamAgeing.Ramp3.");
 
             string hlslLift = Body(Read(ShaderPath),
-                "float3 WakeBodyLift(float3 body, float3 foam, float lift, float whiten)");
+                "float3 WakeBodyLift(float3 body, float3 foam, float lift, float whiten, float chroma)");
             string csharpLift = Body(Read(TwinPath),
-                "public static Color BodyLift(Color body, Color foam, float lift, float whiten)");
+                "public static Color BodyLift(Color body, Color foam, float lift, float whiten, float chroma)");
 
             Assert.AreEqual(Normalize(csharpLift), Normalize(hlslLift),
                 "The shader's mid stop has drifted from WakeFoamAgeing.BodyLift: the band and the sprites " +
                 "would lift the same water to two different brightnesses at 3.45 s astern.");
+        }
+
+        /// <summary>The shore wash colour (fix/shore-wash-colour): the mid stop's grey is a twin too. The
+        /// shader's BodyLiftChroma greys by the same luma weights the C# twin publishes, and keeps the full
+        /// colour at chroma 1 (the 4-argument BodyLift is that passthrough).</summary>
+        [Test]
+        public void TheLiftChroma_IsTranscribed_AndItsPassthroughIsTheFullColour()
+        {
+            string hlsl = Normalize(Body(Read(ShaderPath), "float3 BodyLiftChroma(float3 lifted, float chroma)"));
+            string weights = string.Format(CultureInfo.InvariantCulture, "float3({0},{1},{2})",
+                WakeFoamAgeing.LumaR, WakeFoamAgeing.LumaG, WakeFoamAgeing.LumaB);
+            StringAssert.Contains(weights, hlsl,
+                "The shader greys the lifted water by other luma weights than WakeFoamAgeing's: the band and the " +
+                "sprites would pale the same churn to two different greys.");
+            StringAssert.Contains("lerp(float3(grey,grey,grey),lifted,saturate(chroma))", hlsl,
+                "BodyLiftChroma must ease from the grey to the lifted colour by chroma, so 1 is the full colour.");
+
+            Assert.AreEqual(1f, PropertyDefault(Read(ShaderPath), "_WakeBodyLiftChroma"), 1e-6f,
+                "_WakeBodyLiftChroma's shader default must be the passthrough (1); the look ships on the materials.");
         }
 
         // ==== the seam's numbers ======================================================================
@@ -221,7 +240,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.IsTrue(body.Contains("_PaletteFoam"),
                 "The walk no longer starts on the sea's foam anchor. ADR 0015's palette anchors are where " +
                 "the sea's white lives; anything else is an invented hex that a preset swap will leave behind.");
-            Assert.IsTrue(Regex.IsMatch(body, @"WakeBodyLift\s*\(\s*body\s*,\s*_PaletteFoam\.rgb\s*,\s*_WakeBodyLift\s*,\s*_WakeBodyWhiten\s*\)"),
+            Assert.IsTrue(Regex.IsMatch(body, @"WakeBodyLift\s*\(\s*body\s*,\s*_PaletteFoam\.rgb\s*,\s*_WakeBodyLift\s*,\s*_WakeBodyWhiten\s*,\s*_WakeBodyLiftChroma\s*\)"),
                 "The middle stop must be the water this texel rides on, lifted by the mood's own dials.");
             Assert.IsTrue(Regex.IsMatch(body, @"WakeFoamRamp3\s*\([^;]*_PaletteFoam\.rgb\s*,\s*lift\s*,\s*body\s*\)"),
                 "The walk must run foam -> lifted water -> the water itself, in that order.");

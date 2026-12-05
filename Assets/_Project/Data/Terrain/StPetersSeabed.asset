@@ -15,6 +15,7 @@ MonoBehaviour:
   _heightTexture: {fileID: 2800000, guid: 4b7e2c9a1d6f4e3aa8c50f2b9d71e6c4, type: 3}
   _worldCenter: {x: 0, y: 0}
   _worldSize: {x: 760, y: 520}
-  _minElevation: -4
+  _minElevation: -13
   _maxElevation: 12
   _stillLevelTexture: {fileID: 2800000, guid: 848ec1825ed76774e9256d1814b6a6f2, type: 3}
+  _stillLevelSmoothTexels: 2

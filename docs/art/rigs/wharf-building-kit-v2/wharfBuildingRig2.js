@@ -169,7 +169,26 @@
     return { x0: Math.floor(x0), y0: Math.floor(y0), w: Math.ceil(x1) - Math.floor(x0) + 1, h: Math.ceil(y1) - Math.floor(y0) + 1 }; }
   function frame(dir, opts, fo) { opts = opts || {}; const m = liveModel(opts, dir); if (!m) return null; const c = cropOf(m, opts.elev), B = camBasis(dir, opts.elev);
     const fr = root.CoastalPass.light.frame(m, { ct: B.ct, st: B.st, se: B.se, ce: B.ce, S, ox: cx - c.x0, oy: groundY - c.y0 }, c.w, c.h, fo);
-    fr.dir = dir; fr.opts = opts; fr.x0 = c.x0; fr.y0 = c.y0; fr.pivot = { x: cx - c.x0, y: groundY - c.y0 }; fr.s = m.s; return fr; }
+    fr.dir = dir; fr.opts = opts; fr.x0 = c.x0; fr.y0 = c.y0; fr.pivot = { x: cx - c.x0, y: groundY - c.y0 }; fr.s = m.s;
+    if (m.s.flat) despeckle(fr);                                   // 12-05: no texture fleck survives projection
+    fr.flatLight = !!m.s.flat;                                     // 12-05: and CoastalPass.light lights it in flat steps (FLAT_LIGHT)
+    return fr; }
+  /* the frame's texture tones after projection: a patch of one tone on one textured face smaller than FLAT_TEX.speck px (a
+     joint cut to a sliver, a course line broken at a grazing slope) takes the tone most of its neighbours on that face share.
+     Silhouettes, faces, emitters and untextured faces are never touched (the house rig's rule, the same pass). */
+  function despeckle(fr) {
+    const gb = fr.gb, W = fr.W, H = fr.H, N = W * H, faces = fr.mdl.faces, seen = new Int32Array(N).fill(-1), stack = [], comp = [], MAXS = G.FLAT_TEX.speck;
+    for (let i = 0; i < N; i++) { if (!gb.a[i] || seen[i] >= 0) continue; const fid = gb.fid[i]; if (fid < 0 || !faces[fid].tex || gb.em[i]) { seen[i] = i; continue; }
+      const sb = gb.sb[i]; comp.length = 0; stack.length = 0; stack.push(i); seen[i] = i;
+      while (stack.length) { const j = stack.pop(); comp.push(j); if (comp.length >= MAXS) break; const x = j % W, y = (j - x) / W;
+        for (const k of [x > 0 ? j - 1 : -1, x < W - 1 ? j + 1 : -1, y > 0 ? j - W : -1, y < H - 1 ? j + W : -1]) { if (k < 0 || seen[k] === i || !gb.a[k] || gb.fid[k] !== fid || gb.sb[k] !== sb) continue; seen[k] = i; stack.push(k); } }
+      if (comp.length >= MAXS || stack.length) { for (const j of stack) seen[j] = i; continue; }
+      const votes = new Map();
+      for (const j of comp) { const x = j % W, y = (j - x) / W;
+        for (const k of [x > 0 ? j - 1 : -1, x < W - 1 ? j + 1 : -1, y > 0 ? j - W : -1, y < H - 1 ? j + W : -1]) { if (k < 0 || !gb.a[k] || gb.fid[k] !== fid || gb.sb[k] === sb) continue; votes.set(gb.sb[k], (votes.get(gb.sb[k]) || 0) + 1); } }
+      let best = sb, bn = 0; for (const [s, n] of votes) if (n > bn || (n === bn && s > best)) { best = s; bn = n; }
+      for (const j of comp) gb.sb[j] = best; }
+    return fr; }
   function relight(fr, sky, o) { o = o || {}; const CPL = root.CoastalPass.light; sky = sky || CPL.skyOf(fr.opts); const R = lightRig(fr, Object.assign({}, fr.opts, o), sky), s = fr.s;
     const indoor = s.cut ? [-(s.hw - s.t), s.hw - s.t, -(s.hl - s.t), s.hl - s.t, 0.35, 1.55] : null;
     return CPL.relight(fr, sky, Object.assign({ emit: R.emit, lights: R.lights, indoor }, o)); }
@@ -223,7 +242,7 @@
 
   const API = { W, H, PX, DIRS: 8, pivot: { x: cx, y: groundY }, defaultElev: DEFAULT_ELEV, order: NAMES, pass: 2, revision: '2.0',
     TYPES: G.TYPES, PRESETS: G.PRESETS, SHAPES: G.SHAPES, SIDINGS: G.SIDINGS, ROOFS: G.ROOF_KEYS, BODY: G.BODY, TRIM: G.TRIM, DOORS: G.DOORS, WINDOWS: G.WINDOWS, CUPOLAS: G.CUPOLAS, PLINTHS: G.PLINTHS,
-    ROOF_RAMPS: G.ROOFS, RAMP: G.RAMP, CHAR: CHAR92, SCHEDULES, REQUESTS,
+    ROOF_RAMPS: G.ROOFS, RAMP: G.RAMP, CHAR: CHAR92, SCHEDULES, REQUESTS, FLAT_TEX: G.FLAT_TEX,
     resolve, dims, footprint, layout, placement, anchors, stations, stepPlan, lightsOn, lights, gameplay, checks, doorShare,
     frame, relight, castShadow, view, renderLive, render, project, cropOf: (o, elev) => cropOf(liveModel(o || {}, 0), elev), tightCell, liveModel };
   root.WharfBuilding2 = API;

@@ -180,11 +180,33 @@ namespace HiddenHarbours.Core
         /// brighter than the churn). Together they keep the stop between the water and the foam, which is
         /// what keeps the walk's luma from rising as it ages over any water darker than the foam.</para>
         ///
+        /// <para><paramref name="chroma"/> (<c>_WakeBodyLiftChroma</c>) is the share of the lifted water's
+        /// own colour the stop keeps; the rest is its grey at the same luma. Lifting a warm evening sea ×2
+        /// doubles its colour too, which drew an orange band where the backwash ages; below 1 the churn reads
+        /// lighter and paler than its water instead of more saturated. 1 = the full colour, as before.</para>
+        ///
         /// <para>TWIN of <c>WakeBodyLift</c> in <c>HiddenHarboursWater.shader</c>, line for line.</para>
         /// </summary>
-        public static Color BodyLift(Color body, Color foam, float lift, float whiten)
+        public static Color BodyLift(Color body, Color foam, float lift, float whiten, float chroma)
         {
-            return Color.Lerp(Min(body * Mathf.Max(lift, 1f), foam), foam, Mathf.Clamp01(whiten));
+            return Color.Lerp(Min(BodyLiftChroma(Min(body * Mathf.Max(lift, 1f), foam), chroma), foam), foam, Mathf.Clamp01(whiten));
+        }
+
+        /// <summary>The mid stop at its full colour (chroma 1): the look before the chroma dial.</summary>
+        public static Color BodyLift(Color body, Color foam, float lift, float whiten)
+            => BodyLift(body, foam, lift, whiten, 1f);
+
+        /// <summary>The Rec. 601 luma weights the shader's <c>BodyLiftChroma</c> greys the lifted water by.</summary>
+        public const float LumaR = 0.299f, LumaG = 0.587f, LumaB = 0.114f;
+
+        /// <summary>TWIN of <c>BodyLiftChroma</c> in the water shader: <paramref name="lifted"/> eased toward
+        /// its own grey (same luma) by 1 - <paramref name="chroma"/>; alpha untouched.</summary>
+        public static Color BodyLiftChroma(Color lifted, float chroma)
+        {
+            float grey = lifted.r * LumaR + lifted.g * LumaG + lifted.b * LumaB;
+            Color c = Color.Lerp(new Color(grey, grey, grey, lifted.a), lifted, Mathf.Clamp01(chroma));
+            c.a = lifted.a;
+            return c;
         }
 
         /// <summary>The mid stop for a gamma colour (the sprites' space): <see cref="BodyLift"/> at the
@@ -192,7 +214,7 @@ namespace HiddenHarbours.Core
         public static Color LiftOf(Color body, in SeaPaletteState palette)
         {
             return SeaPalette.ToGamma(BodyLift(SeaPalette.ToLinear(body), SeaPalette.ToLinear(palette.Foam),
-                                               palette.BodyLift, palette.BodyWhiten));
+                                               palette.BodyLift, palette.BodyWhiten, 1f - palette.BodyLiftGrey));
         }
 
         // HLSL's per-channel min, so BodyLift reads as its twin does.

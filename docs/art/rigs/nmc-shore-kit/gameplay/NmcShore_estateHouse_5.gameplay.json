@@ -1,0 +1,489 @@
+{
+ "schema": "hidden-harbours/nmc-shore-piece@1",
+ "generatedBy": "nmc-shore-kit/bake.cjs, NmcShorePieces 0.1 (the shore kit, 12-04)",
+ "key": "NmcShore_estateHouse_5",
+ "piece": "estateHouse",
+ "kit": "NmcShoreEstates.estateHouse",
+ "name": "estate 5, the shingled Colonial (19.6 x 10 m; photo 5)",
+ "defType": "BuildingDef",
+ "scenes": [
+  "keyscene.nmc_south_shore"
+ ],
+ "ids": [
+  "structure.nmc_south_shore_house_5"
+ ],
+ "units": "metres, the piece’s own frame: +e east (right), +n north (away from the camera), +z up from its ground point (the pivot); the show face is south",
+ "sprite": {
+  "file": "NmcShore_estateHouse_5.png",
+  "w": 661,
+  "h": 452,
+  "pivotPx": [
+   242,
+   286
+  ],
+  "pivotUnity": [
+   0.366112,
+   0.367257
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "night": "NmcShore_estateHouse_5_night.png"
+ },
+ "bounds": {
+  "e": [
+   -7.535,
+   13.065
+  ],
+  "n": [
+   -7.505,
+   5.535
+  ],
+  "z": [
+   -0.68,
+   9.86
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -7,
+     -5
+    ],
+    [
+     7,
+     -5
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     -7,
+     5
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     7,
+     -3.2
+    ],
+    [
+     12.6,
+     -3.2
+    ],
+    [
+     12.6,
+     4.6
+    ],
+    [
+     7,
+     4.6
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -5,
+  "pivotYOffsetUnits": -3.214,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "stations": [
+  {
+   "id": "frontDoor",
+   "verb": "enter",
+   "at": [
+    0,
+    -5,
+    0
+   ],
+   "stand": [
+    0,
+    -6.2
+   ],
+   "px": [
+    242,
+    388.846
+   ]
+  }
+ ],
+ "options": {
+  "found": {
+   "mat": "brick",
+   "tex": "brick"
+  },
+  "frame": "trimW",
+  "lites": [
+   3,
+   2
+  ],
+  "shutters": "fence",
+  "door": "trimW",
+  "patioZ": -0.3,
+  "parts": [
+   {
+    "id": "body",
+    "e0": -7,
+    "e1": 7,
+    "n0": -5,
+    "n1": 5,
+    "H": 5.6,
+    "up": 2.8,
+    "roof": {
+     "t": "hip",
+     "p": 0.62,
+     "ov": 0.45,
+     "mat": "slateB",
+     "fascia": "trimW"
+    },
+    "side": {
+     "mat": "shingleB",
+     "tex": "shingle"
+    },
+    "corners": false,
+    "S": {
+     "g": "w:1.6 w:4.2 D:7.0 w:9.8 w:12.4",
+     "u": "w:1.6 w:4.2 w:7.0 w:9.8 w:12.4"
+    },
+    "W": {
+     "g": "w:3.0 w:7.0",
+     "u": "w:3.0 w:7.0"
+    },
+    "E": {
+     "u": "w:3.0 w:7.0"
+    },
+    "N": {
+     "g": "w:2.0 w:5.0 D:8.6 w:11.6",
+     "u": "w:2.0 w:5.0 w:9.0 w:12.0"
+    }
+   },
+   {
+    "id": "east",
+    "e0": 7,
+    "e1": 12.6,
+    "n0": -3.2,
+    "n1": 4.6,
+    "H": 3,
+    "up": 2.75,
+    "roof": {
+     "t": "gable",
+     "r": "e",
+     "p": 0.85,
+     "ov": 0.4,
+     "mat": "slateB"
+    },
+    "side": {
+     "mat": "shingleB",
+     "tex": "shingle"
+    },
+    "skip": [
+     "W"
+    ],
+    "S": {
+     "g": "w:1.5 F:4.1"
+    },
+    "E": {
+     "g": "w:2.4 w:5.4"
+    },
+    "N": {
+     "g": "D:2.8"
+    }
+   }
+  ],
+  "pilasters": [
+   {
+    "e": -7,
+    "n": -5,
+    "h": 5.6
+   },
+   {
+    "e": 7,
+    "n": -5,
+    "h": 5.6
+   }
+  ],
+  "friezes": [
+   {
+    "e0": -7.1,
+    "e1": 7.1,
+    "n": -5,
+    "z0": 5.2,
+    "z1": 5.6
+   }
+  ],
+  "dormers": [
+   {
+    "e": -3.6,
+    "w": 1.5
+   },
+   {
+    "e": 3.6,
+    "w": 1.5
+   },
+   {
+    "part": "east",
+    "e": 9.8,
+    "w": 1.3
+   }
+  ],
+  "walks": [
+   {
+    "e0": -2.6,
+    "e1": 2.6,
+    "n0": -1.6,
+    "n1": 1.6,
+    "z": 8.85,
+    "zc": 7.6,
+    "rail": "white",
+    "curb": "slateB"
+   }
+  ],
+  "chimneys": [
+   {
+    "e0": -5.2,
+    "e1": -4.3,
+    "n0": 1.2,
+    "n1": 2.1,
+    "z0": 7,
+    "z1": 9.7,
+    "mat": "brick"
+   },
+   {
+    "e0": 4.3,
+    "e1": 5.2,
+    "n0": 1.2,
+    "n1": 2.1,
+    "z0": 7,
+    "z1": 9.7,
+    "mat": "brick"
+   }
+  ],
+  "porches": [
+   {
+    "side": "S",
+    "e0": -1.7,
+    "e1": 1.7,
+    "n0": -6.9,
+    "n1": -5,
+    "z": -0.12,
+    "roof": {
+     "t": "shed",
+     "z0": 3,
+     "z1": 3.15,
+     "ov": 0.2,
+     "mat": "slateB"
+    },
+    "cols": {
+     "n": 2,
+     "t": "round"
+    },
+    "steps": [
+     {
+      "at": 0,
+      "w": 1.8,
+      "mat": "brick",
+      "tex": "brick"
+     }
+    ],
+    "floor": "brick",
+    "floorTex": "brick",
+    "skirt": "brick",
+    "skirtTex": "brick"
+   }
+  ],
+  "balconies": [
+   {
+    "e0": -1.85,
+    "e1": 1.85,
+    "n0": -7.1,
+    "n1": -5.05,
+    "z": 3.22,
+    "rail": "white",
+    "sides": [
+     "S",
+     "E",
+     "W"
+    ]
+   }
+  ],
+  "furn": [
+   {
+    "k": "shrub",
+    "e": -5.8,
+    "n": -5.6,
+    "z": "g",
+    "r": 0.5,
+    "m": "boxw"
+   },
+   {
+    "k": "shrub",
+    "e": -3,
+    "n": -5.6,
+    "z": "g",
+    "r": 0.5,
+    "m": "boxw"
+   },
+   {
+    "k": "shrub",
+    "e": 3,
+    "n": -5.6,
+    "z": "g",
+    "r": 0.5,
+    "m": "boxw"
+   },
+   {
+    "k": "shrub",
+    "e": 5.8,
+    "n": -5.6,
+    "z": "g",
+    "r": 0.5,
+    "m": "boxw"
+   },
+   {
+    "k": "plant",
+    "e": -1.2,
+    "n": -7.2,
+    "z": "g",
+    "s": 1.1,
+    "bloom": "pink"
+   },
+   {
+    "k": "plant",
+    "e": 1.2,
+    "n": -7.2,
+    "z": "g",
+    "s": 1.1,
+    "bloom": "pink"
+   },
+   {
+    "k": "shrub",
+    "e": 8,
+    "n": -3.8,
+    "z": "g",
+    "r": 0.45,
+    "m": "leaf",
+    "bloom": "hydB"
+   },
+   {
+    "k": "shrub",
+    "e": 9.6,
+    "n": -3.8,
+    "z": "g",
+    "r": 0.45,
+    "m": "leaf",
+    "bloom": "hydB"
+   },
+   {
+    "k": "shrub",
+    "e": 11.2,
+    "n": -3.8,
+    "z": "g",
+    "r": 0.45,
+    "m": "leaf",
+    "bloom": "hydB"
+   }
+  ],
+  "entry": {
+   "e": 0,
+   "n": -5,
+   "facing": "S"
+  },
+  "g": {
+   "e0": -12,
+   "n0": -14,
+   "s": 1,
+   "w": 31,
+   "h": 25,
+   "note": "the ground round it from its floor, 1 m grid, sampled from the laid ground (the scene computes it)"
+  }
+ },
+ "light": {
+  "emitters": [
+   "win",
+   "glow"
+  ],
+  "when": "dusk to dawn (the game’s lamp rule)",
+  "lights": [
+   {
+    "at": [
+     0.825,
+     -5.3,
+     1.82
+    ],
+    "px": [
+     268.4,
+     350.402
+    ],
+    "colour": "#ffc774",
+    "intensity": 0.5,
+    "reachM": 4.2,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     -2.425,
+     5.3,
+     1.82
+    ],
+    "px": [
+     164.4,
+     132.369
+    ],
+    "colour": "#ffc774",
+    "intensity": 0.5,
+    "reachM": 4.2,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     8.975,
+     4.9,
+     1.82
+    ],
+    "px": [
+     529.2,
+     140.596
+    ],
+    "colour": "#ffc774",
+    "intensity": 0.5,
+    "reachM": 4.2,
+    "when": "night",
+    "castsShadows": true
+   }
+  ]
+ },
+ "residence": {
+  "door": {
+   "at": [
+    0,
+    -5,
+    0
+   ],
+   "facing": "S",
+   "px": [
+    242,
+    388.846
+   ]
+  },
+  "glowingWindows": 33,
+  "household": "a surgeon at the hospital in Sydney and her husband, a potter; they live",
+  "interior": null,
+  "interiorNote": "The record lists no rooms for this house. When its interior is drawn it needs a kitchen and a bathroom."
+ },
+ "faces": "S: its front to Route 91, the sea and the camera (dir 4)"
+}

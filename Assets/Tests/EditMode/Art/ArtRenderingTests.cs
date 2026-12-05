@@ -616,6 +616,30 @@ namespace HiddenHarbours.Tests.Art.EditMode
         }
 
         [Test]
+        public void ShoreSteer_KeepsABeach_DropsASubmergedBank_AndReachZeroIsTheOldSteer()
+        {
+            const float level = -2.2f, full = 40f, reach = 55f;
+            // a beach: the bed climbs 0.1 m per m from -4 and stands dry 18 m uphill
+            float beach = WaterSurface.ShoreDryDistance(d => -4f + 0.1f * d, level, reach);
+            Assert.AreEqual(18f, beach, 1e-3f, "the march finds the waterline between its samples");
+            Assert.AreEqual(1f, WaterSurface.ShoreDryKeep(beach, full, reach), 1e-6f, "a real beach keeps its roll-in exactly");
+            // a submerged bank: the bed climbs to the old -4 m floor and stays under water as far as the reach
+            float bank = WaterSurface.ShoreDryDistance(d => Mathf.Min(-4f, -6f + 0.3f * d), level, reach);
+            Assert.AreEqual(-1f, bank, "no dry land uphill of a submerged bank");
+            Assert.AreEqual(0f, WaterSurface.ShoreDryKeep(bank, full, reach), 1e-6f, "a bank far from any shore is left on the wind");
+            // the fade between full and reach never rises with distance and has no step
+            float last = 2f;
+            for (float d = 0f; d <= reach + 5f; d += 0.5f)
+            {
+                float k = WaterSurface.ShoreDryKeep(d, full, reach);
+                Assert.LessOrEqual(k, last + 1e-6f, "the steer never grows as the shore gets further");
+                if (last <= 1f) Assert.LessOrEqual(last - k, 0.1f, "no step in the fade");
+                last = k;
+            }
+            Assert.AreEqual(1f, WaterSurface.ShoreDryKeep(-1f, full, 0f), 1e-6f, "reach 0 is the old steer, shore or no shore");
+        }
+
+        [Test]
         public void ShorewardWeight_IsMonotonicNonIncreasing_FromShoreToDeep()
         {
             const float bias = 0.8f, falloff = 3f;

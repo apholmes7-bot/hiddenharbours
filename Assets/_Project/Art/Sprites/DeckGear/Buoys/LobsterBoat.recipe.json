@@ -7,7 +7,7 @@
     "key": "buoyIso",
     "global": "BuoyIso",
     "source": "docs/art/rigs/deck-loop-kit/Art/buoyIsoRig.js",
-    "sha256": "b7e8fe17c9eec3bb2174f8068cbc867d6b3882c677eeeb68e0c4341d90c58d9d",
+    "sha256": "9dc2eb4b09770ec38c67116b0cd1090b6f77c442d002f6172b80b5aee59293ab",
     "convention": "Clockwise",
     "prerequisites": [
       {
@@ -63,5 +63,5 @@
     "sheetW": 80,
     "sheetH": 32
   },
-  "sheetSha256": "e959615a1ada4d6e5c8b007091afaecd03a17772197efa9cd1046608a45c1120"
+  "sheetSha256": "ab41980df103a21850509f7f09bf14aede9472ed7627f8bd9e7b7d5a33684736"
 }

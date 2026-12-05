@@ -1310,11 +1310,15 @@ namespace HiddenHarbours.Tests.PlayMode
             bool liveAfter = IsoFacetFigureTarget.FiguresLive;
             int queueAfter = onFacet.renderQueue;
             int figureQueue = IsoFacetFigureTarget.FigureRenderQueue;
+            int dryQueue = IsoFacetFigureTarget.DryFigureRenderQueue;
+            // Standing dry ashore she may be in the dry figures' queue (GameConfig.FigureDryIgnoresSeaDepth);
+            // either figure queue is a hand-in, the full-size list draws neither.
+            bool InFigureQueue(int q) => q == figureQueue || q == dryQueue;
             string onRead = $" (on the call: live {liveOnCall}, queue {queueOnCall}; a frame later: " +
-                            $"live {liveAfter}, queue {queueAfter}; the figure queue {figureQueue})";
-            Assert.IsTrue(liveAfter && queueAfter == figureQueue,
+                            $"live {liveAfter}, queue {queueAfter}; the figure queues {figureQueue} and {dryQueue})";
+            Assert.IsTrue(liveAfter && InFigureQueue(queueAfter),
                 "harness, ON: a frame later her own LateUpdate has handed her in" + onRead);
-            Assert.IsTrue(liveOnCall && queueOnCall == figureQueue,
+            Assert.IsTrue(liveOnCall && InFigureQueue(queueOnCall),
                 "ON: the call that lands her hands her to the pixel target, the frame live and her facet in the " +
                 "figure queue, as her LateUpdate does a frame later" + onRead);
         }
