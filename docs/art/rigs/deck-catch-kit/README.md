@@ -81,7 +81,8 @@ pivot (22,32) at the front runner's foot (meta pivot 0.5, 0.111), body 32 px (1.
 by `Assets/_Project/Data/Traps/LobsterTrap.asset` (`TrapDef`, `trap.lobster`) as `TrapSprite` and `TrapSpriteWet`, and drawn
 by `PotDeckWorkController.RefreshPotSprite` (wet while the pot holds animals, dry once picked empty) at `PotWorldPos`, the
 pot's place on the deck. (The deck-loop kit's `trapIsoRig.js` also bakes an eight-facing wooden bow-top, at
-`Assets/_Project/Art/Sprites/DeckGear/Traps/wood.png`, with dither; no data uses it.)
+`Assets/_Project/Art/Sprites/DeckGear/Traps/wood.png`, in flat tones since main's flat pass, still with many one-pixel
+dots; no data uses it. See "Duplicates on main" below.)
 
 To swap in (gameplay data, not done here): `TrapSprite` -> `LobsterPot_Empty_S`, `TrapSpriteWet` (the pot while it holds
 animals) -> `LobsterPot_Catch_S`. Same scale (32 px/m) and the same half-round lath build; the new pivot is the ground
@@ -101,19 +102,21 @@ No data rows for the catch or the buoys: the Defs that would carry them (`DeckWo
 
 ## The shrunk icon
 
-The "shrunk icon" is `Assets/_Project/Art/Fishing/LobsterDeck.png` (384 x 48: eight 48 px frames, keylined), named by the
-lobster rule of `Assets/_Project/Data/Traps/PotDeckWork.asset` (and `RockCrabDeck.png`, `GreenCrabDeck.png` the same way).
-The player's own deck work draws it at its native 48 px (about 1.5 m on the deck). The fishers' boats draw it smaller:
-`Assets/_Project/Code/App/NpcPotDeck.cs` scales every crate slot by `NpcPotDayDef.CatchDrawScale` (constructor, line 108:
-`_crates[g][j].transform.localScale = new Vector3(def.CatchDrawScale, def.CatchDrawScale, 1f);`) and the animal in hand
-the same way (`Carry`, line 318: `float scale = sprite == _def.LandingCrateSprite ? 1f : _def.CatchDrawScale;`), with
-`CatchDrawScale: 0.4` on `NmcArsenaultLeoPotDay.asset`, `NmcDoironYvettePotDay.asset` and `NmcGallantMariePotDay.asset`.
-The landed crate is `Assets/_Project/Art/Sprites/Crate.png` (a 32 px generic box) via `LandingCrateSprite`.
+The "shrunk icon" was `Assets/_Project/Art/Fishing/LobsterDeck.png` (384 x 48: eight 48 px frames, keylined, cooked red),
+named by the lobster rule of `Assets/_Project/Data/Traps/PotDeckWork.asset` (and `RockCrabDeck.png`, `GreenCrabDeck.png`
+the same way). On main today:
+- The fishers' boats no longer shrink anything. `Assets/_Project/Code/App/NpcPotDeck.cs` draws the laid catch with
+  `FishArtLibrary.LaidCatchSprite` (`Assets/_Project/Art/Fishing/Storage/CatchItem2_lobster.png`) and the animal in hand
+  with `FishArtLibrary.HeldCatchSprite` (`Crust2Held_lobster.png`), both at true size; `NpcPotDayDef.CatchDrawScale` is
+  marked "NO LONGER READ" (the pot days still hold 0.4). Her stowed catch stands as crates (`StowAsCrates`), drawn from
+  `DeckCrateFacings`, else `LandingCrateSprite`, which all four pot days now point at main's own
+  `Assets/_Project/Art/Fishing/DeckCrate.png` (`docs/art/rigs/deck-crate-kit/deckCrateRig.js`).
+- The player's own deck work still draws `LobsterDeck.png` (and the two crab frames) at its native 48 px (about 1.5 m on
+  the deck): `PotDeckWork.asset` is unchanged.
 
-Wiring owed (gameplay data and code, not done here): point the `PotDeckWork.asset` lobster, rock crab and green crab rules
-at `Lobster_*`, `RockCrab_*`, `GreenCrab_*`; set `CatchDrawScale` to 1 on the three pot days (the new art is at true size);
-point `LandingCrateSprite` at `LobsterCrate_Full_S` (or place `prop.lobster_crate` by state); hold `LobsterHeld_*` (or the
-bare one with the rig's own hand) at the character rig's hand anchor in place of the scaled deck frame.
+Wiring owed (gameplay data, not done here): point the `PotDeckWork.asset` lobster, rock crab and green crab rules at
+`Lobster_*`, `RockCrab_*`, `GreenCrab_*` (or at main's laid catch, whichever the owner keeps; see "Duplicates on main").
+The NPC deck's crate and held lobster are wired to main's pictures already; nothing more is owed there.
 
 ## Pot buoy marks
 
@@ -131,7 +134,7 @@ band `sec`.
 | Marie Gallant | Nine Mile Creek | CapeIslander; float body blue, shared navy band | **CapeIslander** (kept): sage / navy / white |
 | Ross MacDonald | Nine Mile Creek | SternTrawler; no pot day yet | **SternTrawler** (kept): slate / orange / white |
 | Hughie Campbell | Nine Mile Creek | SideDragger (rust / yellow / navy, the player's colours swapped); no pot day yet | **SideDragger** (recoloured): blue / cream / black |
-| Monique Landry | St Peters | none on main; the open St Peters pot-boat work gives her LobsterBoat (Leo Arsenault's) and the player's yellow float | **StPetersRose** (new): pink / white / purple |
+| Monique Landry | St Peters | LobsterBoat (Leo Arsenault's), `Data/Boats/Skippers/StPetersLandryMonique.asset`; pot-day float pink (0.84, 0.32, 0.6) | **StPetersRose** (new): pink / white / purple |
 | Basil Samson | St Peters | none (licence #2, no boat or gear yet) | **SamsonLime** (new): green-lime / black / orange |
 | Celeste Bernard | Nine Mile Creek | Tanker (rock crab, her skiff) | **Tanker** (kept): grey / red / black |
 | Alma Boudreau | Nine Mile Creek | Dory | **Dory** (kept): brown / cream / red |
@@ -142,9 +145,10 @@ band `sec`.
 Every new scheme differs from every other, and from the player's, in at least two of its three coats in order.
 
 Changes owed (not made here, because they are gameplay data or code, or gated by a test this kit may not edit):
-- Monique Landry's boat-owner row (open St Peters pot-boat work): `BuoyScheme` LobsterBoat -> StPetersRose, and her pot-day
-  `BuoyColour` from the player's yellow (0.95, 0.72, 0.12) to StPetersRose's pink `#cf4f7c`. `BoatOwnerDef` schemes are
-  checked against the deck-loop kit's baked schemes, so StPetersRose (and the other two) need baking into that kit first.
+- Monique Landry's boat-owner row: `BuoyScheme` LobsterBoat -> StPetersRose. Her pot-day `BuoyColour` has already left
+  the player's yellow on main: it is pink (0.84, 0.32, 0.6), about `#d6529a`, close to StPetersRose's `#cf4f7c`; either
+  pink reads as hers. `BoatOwnerDef` schemes are checked against the deck-loop kit's baked schemes
+  (`BoatOwnerContentTests`, unchanged on main), so StPetersRose (and the other two) need baking into that kit first.
 - Armand Chiasson: `BuoyScheme` CapeIslander -> ChiassonPurple. Basil Samson: SamsonLime when he gets an owner row.
 - SideDragger's new colours (`#3a6ea5` / `#d8c8a0` / `#1d2226`) belong in the deck-loop kit's `buoyIsoRig.js` SCHEMES and
   its baked buoy; that kit is not this kit's to edit, so the deck-loop buoy still wears the old rust / yellow / navy.
@@ -161,11 +165,27 @@ Changes owed (not made here, because they are gameplay data or code, or gated by
   path (catch held up for show), not touched.
 - The deck-loop kit's buoy (`docs/art/rigs/deck-loop-kit/Art/buoyIsoRig.js`) and its eight schemes: seven kept, SideDragger
   recoloured here only; the marks reuse its cell, pivot and silhouette.
-- `Assets/_Project/Art/Sprites/Crate.png`: a generic 32 px box, not a lobster crate.
+- `Assets/_Project/Art/Sprites/Crate.png`: a generic 32 px box, not a lobster crate (the pot days no longer use it).
 - `Assets/_Project/Art/Fishing/PotWood.png` / `PotWoodWet.png` (`potRig.js`): the front-on keylined pot this kit's lobster pot
   replaces; `Assets/_Project/Art/Sprites/DeckGear/Traps/wood.png` (`trapIsoRig.js`): an eight-facing dithered bow-top no data
   uses. Neither is edited.
 - Live shell colours from `docs/art/rigs/crustaceanRig2.js` (LIVE); hand tones from the character rig's fair skin.
+
+## Duplicates on main
+
+Main now has its own picture of four things this kit draws. Nothing of main's is edited or removed; the owner picks.
+
+| Thing | Main | This kit | Suggest |
+|---|---|---|---|
+| Lobster crate | `Assets/_Project/Art/Fishing/DeckCrate.png` (`deck-crate-kit/deckCrateRig.js`, the fleet turntable; 0.72 x 0.56 x 0.40 m, lid on, 8 facings; wired as `LandingCrateSprite` and `DeckCrateFacings` on all four pot days) | `Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterCrate_*`, `LobsterCrateStack_*`, rows `prop.lobster_crate`, `prop.lobster_crate_stack` (`deckSolid.js`; 0.9 x 0.6 x 0.35 m, open top, empty / half / full, two high) | **Main's** on every deck: it is what the deck code and the pot days point at, and it is drawn on the same turntable as the boats. Keep this kit's crate only if open crates (half, full) and the two-high stack are wanted as wharf set pieces; otherwise retire it. |
+| Lobster pot | `Assets/_Project/Art/Sprites/DeckGear/Traps/wood.png` (`deck-loop-kit/Art/trapIsoRig.js`, 8 facings, flat tones, many one-pixel dots; no data uses it) | `Assets/_Project/Art/Sprites/DeckGear/LobsterPot/LobsterPot_*`, row `prop.lobster_pot` | **This kit's**: flat, no dots. Neither is wired; `LobsterTrap.asset` still holds the front-on keylined `PotWood.png`, so the swap above still stands. |
+| Lobster on deck | `Assets/_Project/Art/Fishing/Storage/CatchItem2_lobster.png` (true size, 4 variants, a few one-pixel dots; drawn by `NpcPotDeck` through `FishArtLibrary`) | `Assets/_Project/Art/Sprites/DeckGear/DeckCatch/Lobster_*`, `LobsterBanded_*` (8 facings, live olive, no dots) | **This kit's** by look (no dots, live olive, matches the catch seen in the crate), **main's** if one picture for every catch through `FishArtLibrary` matters more. Either way the player's deck still draws the keylined `LobsterDeck.png`. |
+| Lobster in hand | `Assets/_Project/Art/Fishing/Storage/Crust2Held_lobster.png` (8 facings x 2 frames; the fishers' held catch) | `Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterHeld*_L`, `_R` | As the deck lobster: keep the held one from the same source as the deck one. |
+| Pot buoys | `Assets/_Project/Art/Sprites/DeckGear/Buoys/<scheme>.png` (deck-loop kit, flat tones, one-pixel dots; the schemes `BoatOwnerDef` is tested against) | `Assets/_Project/Art/Sprites/DeckGear/Buoys/Marks/BuoyMark_<scheme>` (same cell and view, no dots, SideDragger recoloured, three new schemes) | **This kit's** for the look and the one-mark-per-fisher set, once the deck-loop kit bakes the new schemes; until then main's stay what the data points at. |
+
+Side by side on the deck tone, main's crate and pot are lighter, newer wood; this kit's are greyer, weathered wood one
+step darker (the owner's ruling of 12-05). The straight-on facings share one view; this kit's diagonals step 2:1 (see the
+top), a little shallower than main's turntable diagonals. The buoys match in view, cell and tone.
 
 ## Look doubts
 
