@@ -16,7 +16,7 @@
    },
    {
     "path": "nmcSetPieces.js",
-    "sha256Lf": "68977b297d49c35c8adceb526a902830f33a2d65d15f555f9b7bcb97905d8ba7"
+    "sha256Lf": "76db6aad6e5b73fb766ad2e0566868820fd8186a134d4a5306e2d0052da1f4a9"
    }
   ]
  },
@@ -416,6 +416,7 @@
       1.544,
       2.57
      ],
+     "era": "mid",
      "lamps": [
       {
        "id": "lamp.office_porch",
@@ -2399,6 +2400,7 @@
       3.42,
       3.1980769230769233
      ],
+     "era": "rustic",
      "lamps": [
       {
        "id": "lamp.fish_market_sign_w",
