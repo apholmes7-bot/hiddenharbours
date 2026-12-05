@@ -3,7 +3,7 @@
   "exportSymbol": "TractorIso",
   "variant": "compactTractor",
   "schema": "hidden-harbours-gameplay/compactTractor/v1",
-  "derivedFromRigSha256": "b695b27d55a3913ee0de8b69c48794d0f734a33aebcd625bcc57ec95e843812d",
+  "derivedFromRigSha256": "0a385697ad5eec2a823df1492225276ca01663c059a229b021800a478c5456c7",
   "kind": "road_vehicle",
   "label": "Compact Tractor",
   "generated": "measured on Node from the rig's own G, build() and anchors(); every number traces to a literal named under provenance",

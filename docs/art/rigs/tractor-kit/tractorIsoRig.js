@@ -135,7 +135,7 @@
     transY:[-0.95,0.26], hwTrans:0.25, transZ:[0.36,0.80],
     platY:[-0.30,0.22], platX:[0.24,0.66], platZ:0.62,
     step:{ x:[0.60,0.70], y:[-0.10,0.10], z:0.37 },
-    fender:{ r:0.66, x0:0.43, x1:0.76, wall:0.44, a0:30, a1:150, seg:8 },
+    fender:{ r:0.66, x0:0.43, x1:0.76, wall:0.434, a0:30, a1:150, seg:8 },
     seat:{ y:[-0.72,-0.30], hw:0.22, z:[0.92,1.00], back:[-0.76,-0.70], backTop:1.32 },
     seatRef:[0,-0.50,1.00],
     rops:{ x:[0.38,0.43], y:[-0.98,-0.92], z0:0.62, top:2.02, bar:0.08 },
@@ -272,8 +272,10 @@
       const ov=0.6, aa=f.a0+(f.a1-f.a0)*i/f.seg-(i>0?ov:0), ab=f.a0+(f.a1-f.a0)*(i+1)/f.seg+(i<f.seg-1?ov:0);
       // the top band, wound outward (away from the axle)
       quad(out, P(x0,ab,f.r),P(x1,ab,f.r),P(x1,aa,f.r),P(x0,aa,f.r), 'paint', sx>0?0.20:0.05);
-      // its underside, inset 2 cm, so nothing reads through the band from below
-      quad(out, P(x0,aa,f.r-0.02),P(x1,aa,f.r-0.02),P(x1,ab,f.r-0.02),P(x0,ab,f.r-0.02), 'shade', -0.9);
+      // its underside, inset 2 cm below and 12 mm in from both edges, so it never peeks past the band's
+      // edge as a dark sliver (the inner wall stands 4 mm inside the band's inner edge to close that side)
+      const u0=x0+0.012, u1=x1-0.012;
+      quad(out, P(u0,aa,f.r-0.02),P(u1,aa,f.r-0.02),P(u1,ab,f.r-0.02),P(u0,ab,f.r-0.02), 'shade', -0.9);
       // the outer lip, inset 2 mm under the band's edge so the two overlap
       const xl=sx*(f.x1-0.002), la=P(xl,aa,f.r+0.004), lb=P(xl,ab,f.r+0.004);
       const da=[la[0],la[1],la[2]-0.07], db=[lb[0],lb[1],lb[2]-0.07];
