@@ -48,4 +48,4 @@ save('fitted_4x_fillet.png', up(crop(board, 480, 300, 450, 180), 4));
 save('fitted_4x_staff.png', up(crop(board, 400, 440, 480, 150), 4));
 const rows = FO.KEYS.map(k => strip([0, 1, 2, 3, 4, 5, 6, 7].map(d => img(NF.render(k, d, { sky, lit: 0 })))));
 save('pieces_1x.png', strip(rows, true));
-save('pieces_4x.png', strip(FO.KEYS.filter(k => k !== 'plantConveyor').map(k => up(img(NF.render(k, 4, { sky, lit: 0 })), 4)).reduce((acc, c, i) => { (acc[(i / 5) | 0] = acc[(i / 5) | 0] || []).push(c); return acc; }, []).map(r => strip(r)), true));
+save('pieces_4x.png', strip(FO.KEYS.map(k => up(img(NF.render(k, 4, { sky, lit: 0 })), 4)).reduce((acc, c, i) => { (acc[(i / 5) | 0] = acc[(i / 5) | 0] || []).push(c); return acc; }, []).map(r => strip(r)), true));

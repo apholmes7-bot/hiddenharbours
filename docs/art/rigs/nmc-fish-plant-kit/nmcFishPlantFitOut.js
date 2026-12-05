@@ -1,8 +1,8 @@
 /* NINE MILE CREEK FISH PLANT FIT-OUT KIT (globalThis.NmcFishPlantFitOut), 1.0.0, 2026-12-03.
-   The plant's interior working pieces, the ones no furniture or kit set already draws, and the wharf conveyor:
+   The plant's interior working pieces, the ones no furniture or kit set already draws:
      the gutting table, the fillet table, the canning line run and its filler-seamer, the retorts, the cases and the can
      stack, the flake ice bin, the platform scale, the trench drain and the floor drain, the time clock, the staff lockers,
-     the lunch table, and the inclined belt conveyor.
+     and the lunch table.
    The kitchen fixtures (fridge, sink, stove, microwave, basin, toilet) are the furniture kit's and the fish totes the catch
    storage kit's; the court's tubs and boxes are the plant kit's own toteStack. None is redrawn here.
 
@@ -24,9 +24,8 @@
    line and the cases on the pallet are pictures of a working shift, not inventory; the brief's storage caps are the
    Economy model's (docs/design/nmc-fish-plant-key-scene-brief.md section 4).
 
-   THE CONVEYOR is PARKED. Site A is inland and truck-fed; the siting audit forbids inventing a private plant wharf to make a
-   silhouette (docs/design/nmc-fish-plant-siting.md). The piece exists because the owner asked for "a conveyor from the
-   wharf"; where it may stand (a waterfront site, or the wharf's own landing) is the owner's call, not this kit's. */
+   NO WHARF CONVEYOR. Site A is inland and truck-fed, and the owner dropped the wharf conveyor (ruling of 12-05). A draft of
+   this kit drew one as structure.nmc_plant_conveyor; it never shipped, and that id is not to be reused. */
 (function (root) {
   'use strict';
   const VERSION = '1.0.0';
@@ -306,43 +305,6 @@
         return ret(out, { seatFront: [0, 0.65, 0.45], seatBack: [0, -0.65, 0.45] }); },
       notes: 'Long side east-west (local x). Seats both sides. The break on the table is dressing; o.dressed false for a bare table.' };
 
-    /* THE WHARF CONVEYOR (structure.nmc_plant_conveyor). PARKED, see the header. An inclined belt conveyor on a steel gallery:
-       o.len (6 to 24) m of run rising o.rise (1 to 6) m from a receiving hopper at its low end (local x = 0, the wharf edge) to
-       a head drum and drop chute at its high end (x = len, the plant's intake). Two side trusses carry a 0.6 m belt, a
-       banded half-round hood covers its upper three quarters, A-frame trestles stand at a third and two thirds. */
-    P.plantConveyor = { id: 'structure.nmc_plant_conveyor', name: 'Wharf conveyor', defType: 'SetPieceDef', scene: null, layer: 'raised', walk: 'solid', mount: 'ground',
-      footprints: (s) => { const L = Math.max(6, Math.min(24, +s.len || 12)), fp = [rect(-0.75, -0.65, 0.75, 0.65), rect(L - 0.25, -0.55, L + 0.25, 0.55)]; for (const f of [1 / 3, 2 / 3]) fp.push(rect(L * f - 0.2, -0.9, L * f + 0.2, 0.9)); return fp; },
-      defaults: { len: 12, rise: 3.5, hood: true },
-      build(o) { const out = [], L = Math.max(6, Math.min(24, +o.len || 12)), R = Math.max(1, Math.min(6, +o.rise || 3.5)), z0 = 1.2, zb = (x) => z0 + R * x / L, D = 0.55, Y = 0.38;
-        // the receiving hopper at the low end: a square funnel, galvanised, on four legs
-        legs(out, [-0.55, 0.55], [-0.45, 0.45], 0, 0.9, 0.08, 'galv', 'hopper.leg');
-        const hz0 = 0.9, hz1 = 1.75, lo = [[-0.3, -0.25], [0.3, -0.25], [0.3, 0.25], [-0.3, 0.25]], hi = [[-0.72, -0.6], [0.72, -0.6], [0.72, 0.6], [-0.72, 0.6]];
-        for (let k = 0; k < 4; k++) { const a = lo[k], b = lo[(k + 1) % 4], c = hi[(k + 1) % 4], d = hi[k]; FT(out, [[a[0], a[1], hz0], [b[0], b[1], hz0], [c[0], c[1], hz1], [d[0], d[1], hz1]], 'galv', [0.15, 0, -0.15, -0.3][k], 'hopper', 'sheet'); }
-        for (let k = 0; k < 4; k++) { const d = hi[k], c = hi[(k + 1) % 4]; stick(out, [d[0], d[1], hz1], [c[0], c[1], hz1], 0.06, 'galv', 'hopper.rim'); }
-        // the two side trusses: chords, verticals and diagonals every 1.5 m
-        const nb = Math.max(4, Math.round(L / 1.5)); for (const y of [-Y, Y]) { stick(out, [0, y, zb(0)], [L, y, zb(L)], 0.07, 'galv', 'truss.chord'); stick(out, [0, y, zb(0) - D], [L, y, zb(L) - D], 0.07, 'galv', 'truss.chord');
-          for (let k = 0; k <= nb; k++) { const x = L * k / nb; stick(out, [x, y, zb(x) - D], [x, y, zb(x)], 0.05, 'galv', 'truss.post'); if (k < nb) { const x2 = L * (k + 1) / nb; stick(out, [x, y, zb(x) - D], [x2, y, zb(x2)], 0.04, 'galv', 'truss.diag'); } } }
-        for (let k = 0; k <= nb; k += 2) { const x = L * k / nb; stick(out, [x, -Y, zb(x) - D], [x, Y, zb(x) - D], 0.04, 'galv', 'truss.tie'); }
-        // the belt and its idlers' side frames
-        F(out, [[0, -0.3, zb(0) - 0.08], [L, -0.3, zb(L) - 0.08], [L, 0.3, zb(L) - 0.08], [0, 0.3, zb(0) - 0.08]], 'cast', 0, 'belt'); 
-        for (const y of [-0.34, 0.3]) F(out, [[0, y, zb(0) - 0.14], [L, y, zb(L) - 0.14], [L, y, zb(L) - 0.02], [0, y, zb(0) - 0.02]], 'galv', y > 0 ? 0.15 : -0.15, 'belt.skirt');
-        // the hood: a half round of sheet over the upper three quarters
-        if (o.hood) { const xa = L * 0.25, n = 6, rH = 0.46; for (let k = 0; k < n; k++) { const a = Math.PI * k / n, b = Math.PI * (k + 1) / n, ya = rH * Math.cos(a), yb = rH * Math.cos(b), za = rH * Math.sin(a) * 0.9, zbb = rH * Math.sin(b) * 0.9;
-            F(out, [[xa, ya, zb(xa) + za], [L, ya, zb(L) + za], [L, yb, zb(L) + zbb], [xa, yb, zb(xa) + zbb]], 'galv', [0.15, 0.1, 0.05, 0, -0.1, -0.2][k], 'hood'); }
-          // plain sheet faces and a band every metre or so: a corrugation texture on a sloped half round bakes to a diagonal moire
-          for (let x = xa; x <= L + 1e-6; x += (L - xa) / Math.max(3, Math.round(L - xa))) for (let k = 0; k < n; k++) { const a = Math.PI * k / n, b = Math.PI * (k + 1) / n; stick(out, [x, rH * Math.cos(a), zb(x) + rH * Math.sin(a) * 0.9 + 0.02], [x, rH * Math.cos(b), zb(x) + rH * Math.sin(b) * 0.9 + 0.02], 0.05, 'alum', 'hood.band'); } }
-        // A-frame trestles at a third and two thirds
-        for (const f of [1 / 3, 2 / 3]) { const x = L * f, zt = zb(x) - D; for (const y of [-Y, Y]) { stick(out, [x - 0.2, y * 2.1, 0], [x, y, zt], 0.09, 'galv', 'trestle.leg'); stick(out, [x + 0.2, y * 2.1, 0], [x, y, zt], 0.09, 'galv', 'trestle.leg'); }
-          stick(out, [x, -Y * 1.6, zt * 0.35], [x, Y * 1.6, zt * 0.35], 0.06, 'galv', 'trestle.brace'); for (const y of [-Y * 2.1, Y * 2.1]) box(out, x - 0.3, x + 0.3, y - 0.12, y + 0.12, 0, 0.05, 'conc', 'trestle.pad'); }
-        // the head: a drum housing, the drop chute, a leg pair under it
-        box(out, L - 0.35, L + 0.25, -0.45, 0.45, zb(L) - D - 0.05, zb(L) + 0.45, 'galv', 'head.housing'); box(out, L - 0.37, L + 0.27, -0.47, 0.47, zb(L) + 0.45, zb(L) + 0.52, 'navy', 'head.cap');
-        stick(out, [L + 0.1, 0, zb(L) - D - 0.05], [L + 0.1, 0, 1.2], 0.4, 'galv', 'head.chute');
-        for (const y of [-0.4, 0.4]) stick(out, [L - 0.1, y, 0], [L - 0.1, y, zb(L) - D - 0.05], 0.1, 'galv', 'head.leg'); stick(out, [L - 0.1, -0.4, (zb(L) - D) * 0.5], [L - 0.1, 0.4, (zb(L) - D) * 0.5], 0.06, 'galv', 'head.brace');
-        box(out, L - 0.35, L - 0.25, 0.45, 0.47, zb(L) - 0.2, zb(L) + 0.1, 'navy', 'head.motor');
-        return ret(out, { hopper: [0, 0, hz1], discharge: [L + 0.1, 0, 1.2], low: [0, 0, 0], high: [L, 0, 0] }); },
-      notes: 'PARKED (see the kit header): site A has no plant wharf. Run it along local +x from the hopper (x = 0, at a wharf edge) to the head (x = len, at an intake). Bake it at dir 4 or dir 0 for a run seen side on; the diagonals foreshorten it.',
-      extra(s) { return { status: 'PARKED: the plant at site A is inland and truck-fed; the siting audit forbids a private plant wharf. Owner decision needed before placement.' }; } };
-
     // a wooden pallet, 1.2 x 1.0 m, 0.14 m: three runners, a slatted deck
     function pallet(out) { for (const y of [-0.45, -0.05, 0.35]) box(out, -0.6, 0.6, y, y + 0.1, 0, 0.1, 'wood', 'pallet.runner'); boxT(out, -0.6, 0.6, -0.5, 0.5, 0.1, 0.14, 'wood', 'pallet.deck', 'boards', 'slats3'); }
 
@@ -351,7 +313,7 @@
   }
 
   const KEYS = ['plantGutTable', 'plantFilletTable', 'plantCanLine', 'plantCanSeamer', 'plantRetort', 'plantCases', 'plantCanStack', 'plantIceBin', 'plantScale',
-    'plantTrenchDrain', 'plantFloorDrain', 'plantTimeClock', 'plantLockers', 'plantLunchTable', 'plantConveyor'];
+    'plantTrenchDrain', 'plantFloorDrain', 'plantTimeClock', 'plantLockers', 'plantLunchTable'];
   const API = { VERSION, KEYS, install };
   root.NmcFishPlantFitOut = API;
   if (root.NmcFishPlant && root.NmcFishPlant.helpers) install(root.NmcFishPlant);

@@ -3,7 +3,7 @@
  "generatedBy": "NmcFishPlant 1.1.0",
  "kit": "NmcFishPlantFitOut 1.0.0",
  "derivedFromRigSha256": "e8f838f98a8e5eace32809b6205ee1fc4754897f3590b7f243db56348b81b4fa",
- "derivedFromFitOutSha256": "7460adb5e17fba2da8b15fb5f17a19374575a6a952126ba7ef92289c08760729",
+ "derivedFromFitOutSha256": "e5b12b491fdb66eb7e3456af9cfc76d579cabd9ce23a5d2dcaef3e72cf59b21a",
  "key": "plantRetort",
  "id": "prop.nmc_plant_retort",
  "name": "Retorts",

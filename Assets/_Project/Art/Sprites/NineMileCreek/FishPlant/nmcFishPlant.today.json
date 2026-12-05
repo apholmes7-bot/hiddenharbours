@@ -25,7 +25,7 @@
    },
    {
     "path": "nmcFishPlantFitOut.js",
-    "sha256Lf": "7460adb5e17fba2da8b15fb5f17a19374575a6a952126ba7ef92289c08760729"
+    "sha256Lf": "e5b12b491fdb66eb7e3456af9cfc76d579cabd9ce23a5d2dcaef3e72cf59b21a"
    }
   ]
  },
@@ -44,11 +44,7 @@
  "leftOut": [
   {
    "key": "fishPlant",
-   "why": "the building: nmc-buildings-bake/bake.cjs bakes it as one dir-4 sprite with its cutaway and its night picture (NmcFishPlant_*.png in Buildings/NineMileCreek)"
-  },
-  {
-   "key": "plantConveyor",
-   "why": "PARKED: site A is inland and truck-fed and the siting audit forbids a private plant wharf; the owner decides where a conveyor may stand before it is baked"
+   "why": "the building: nmc-buildings-bake/bake.cjs bakes it as one dir-4 sprite with its cutaway (NmcFishPlant_*.png in Buildings/NineMileCreek)"
   }
  ],
  "pieces": [

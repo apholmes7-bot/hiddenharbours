@@ -7,7 +7,7 @@
    places (NmcBuildingShells.FishPlant), and each piece's gameplay block is the kit's own output at those options, unchanged.
    No sheet is baked here: the sheets, the contract and the sprite metas are the editor's to write (the shared set-piece
    route: SetPieceKit, SetPieceSheetSlicer, SetPieceDefBuilder), once a C# kit entry names this folder. Left out: the plant
-   building itself (bake.cjs bakes it as one sprite with its cutaway and night picture) and the wharf conveyor (PARKED). */
+   building itself (bake.cjs bakes it as one sprite, with its cutaway). */
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const W = require('./write-sidecars.cjs'), B = require('../../nmc-buildings-bake/bake.cjs');
 const KIT = W.KIT, ROOT = path.resolve(KIT, '../../../..');
@@ -42,8 +42,7 @@ const TODAY = [
   ['plantLunchTable', {}, 'the staff room', [{ dressed: false }]],
 ];
 const LEFT_OUT = [
-  { key: 'fishPlant', why: 'the building: nmc-buildings-bake/bake.cjs bakes it as one dir-4 sprite with its cutaway and its night picture (NmcFishPlant_*.png in Buildings/NineMileCreek)' },
-  { key: 'plantConveyor', why: 'PARKED: site A is inland and truck-fed and the siting audit forbids a private plant wharf; the owner decides where a conveyor may stand before it is baked' },
+  { key: 'fishPlant', why: 'the building: nmc-buildings-bake/bake.cjs bakes it as one dir-4 sprite with its cutaway (NmcFishPlant_*.png in Buildings/NineMileCreek)' },
 ];
 
 function writeToday() {

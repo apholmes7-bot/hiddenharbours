@@ -15,11 +15,11 @@ one piece, one id, one gameplay sidecar.
 | Path | What it is |
 |---|---|
 | `docs/art/rigs/nmc-fish-plant-kit/nmcFishPlant.js` | The plant kit, now **1.1.0** (was 1.0.0). Additions only: gooseneck lamps on the south board (3) and on the east gable board (2), rubber dock seals on the intake bays, leveller pits in the cut, dock levellers on the apron (`plantDock` option `levellers`, default on), and despeckle in the kit's own render. Also a guard so a piece option named `lights` is never read as the lamp list. No id, export or anchor was removed or renamed. |
-| `docs/art/rigs/nmc-fish-plant-kit/nmcFishPlantFitOut.js` | **New** companion kit (`NmcFishPlantFitOut` 1.0.0). It has 15 pieces, drawn through the plant kit's rasteriser, camera and ramps. Loaded after the plant kit, it installs itself. |
-| `docs/art/rigs/nmc-fish-plant-kit/gameplay/*.gameplay.json` | One sidecar a piece: the plant's 8 (re-pinned to the 1.1.0 rig) and the fit-out's 15 (new; they also carry the fit-out kit's hash). |
+| `docs/art/rigs/nmc-fish-plant-kit/nmcFishPlantFitOut.js` | **New** companion kit (`NmcFishPlantFitOut` 1.0.0). It has 14 pieces, drawn through the plant kit's rasteriser, camera and ramps. Loaded after the plant kit, it installs itself. |
+| `docs/art/rigs/nmc-fish-plant-kit/gameplay/*.gameplay.json` | One sidecar a piece: the plant's 8 (re-pinned to the 1.1.0 rig) and the fit-out's 14 (new; they also carry the fit-out kit's hash). |
 | `docs/art/rigs/nmc-fish-plant-kit/sources.json` | Load order and LF hashes, now including the fit-out kit. |
-| `docs/art/rigs/nmc-fish-plant-kit/checks/check-kit.cjs` | The intake check, now for 1.1.0 and the 15 fit-out pieces. |
-| `docs/art/rigs/nmc-fish-plant-kit/checks/write-sidecars.cjs` | Writes all 23 sidecars and `sources.json`. |
+| `docs/art/rigs/nmc-fish-plant-kit/checks/check-kit.cjs` | The intake check, now for 1.1.0 and the 14 fit-out pieces. |
+| `docs/art/rigs/nmc-fish-plant-kit/checks/write-sidecars.cjs` | Writes all 22 sidecars and `sources.json`. |
 | `docs/art/rigs/nmc-fish-plant-kit/checks/write-today.cjs` | **New.** Writes the bake options file for the editor's set-piece baker (below). |
 | `docs/art/rigs/nmc-fish-plant-kit/checks/render-fitout-review.cjs` | **New.** Writes review boards to `Evidence~/nmc-fish-plant-fitout`: the cutaway with every piece on its block, the pieces at 1x and 4x. Never commit the output. |
 | `docs/art/rigs/nmc-buildings-bake/bake.cjs` | The building bake. The plant's sprites come out of the kit's render despeckled, and the sidecar records how many pixels that changed. The community hall's bake is byte-identical. |
@@ -143,12 +143,11 @@ Points to check when the kit entry goes in:
 - **Regenerating the options file.** Re-run `node docs/art/rigs/nmc-fish-plant-kit/checks/write-today.cjs` after any rig
   edit. The baker refuses an options file whose script hashes do not match.
 
-The options file leaves two pieces out, on purpose:
+The options file leaves one piece out, on purpose:
 
 - **`fishPlant`**: the building. `bake.cjs` bakes it as one sprite.
-- **`plantConveyor`** (`structure.nmc_plant_conveyor`): **PARKED**. Site A is inland and truck-fed, and the siting audit
-  forbids a private plant wharf. The owner decides where a conveyor may stand. Its rig and sidecar exist, so baking it
-  later is one line in `write-today.cjs`.
+
+There is no wharf conveyor: the owner dropped it (12-05). The plant at site A is inland and truck-fed.
 
 ### 2b. The court and dock (plant kit pieces, never baked until now)
 
@@ -211,7 +210,7 @@ The staff room's kitchen fixtures come from the existing `Fixtures` set.
 
 Ran, in Node only. These are picture and data checks, not game tests:
 
-- **The kit's intake check passes (248 checks).** Command: `node docs/art/rigs/nmc-fish-plant-kit/checks/check-kit.cjs`.
+- **The kit's intake check passes (238 checks).** Command: `node docs/art/rigs/nmc-fish-plant-kit/checks/check-kit.cjs`.
   - Every plant and fit-out piece draws at its facings, renders byte-identically twice, and fits a sheet under 4096.
   - No piece draws a keyline by default, and every fit-out material is a plant kit ramp.
   - Every sidecar is the kit's own output.
