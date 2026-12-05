@@ -173,6 +173,7 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `service-use|World/Shops/ShelfGood.cs|ShelfGood.HasFreeHand|GameServices.Hands` (1) -- PER PLAYER -- Pass the acting player's carrier through Core; retain custody with that player on leaving.
 - `service-use|World/Shops/ShelfGood.cs|ShelfGood.Press|GameServices.BagHands` (1) -- PER PLAYER -- Pass the shopper's bag hands; the purchase must enter his actual carried bag.
 - `service-use|World/WorldInteractor.cs|WorldInteractor.Begin|GameServices.BagHands` (1) -- PER PLAYER -- Pass the acting player's bag carrier into eating, mending or interaction; take goods only from that player's physical bag.
+- `service-use|World/WorldInteractor.cs|WorldInteractor.Begin|GameServices.Hands` (1) -- PER PLAYER -- Pass the acting player's carrier into the licence holder's hand-over row; take his catch only from the container in that player's hands.
 - `service-use|World/WorldInteractor.cs|WorldInteractor.GatherGifts|GameServices.CatchHands` (1) -- PER PLAYER -- Pass the acting player's catch hands; transfer the physical catch once.
 - `service-use|World/WorldInteractor.cs|WorldInteractor.GatherGifts|GameServices.Hands` (1) -- PER PLAYER -- Pass the acting player's carrier through Core; retain custody with that player on leaving.
 - `service-use|World/WorldInteractor.cs|WorldInteractor.GatherGifts|GameServices.PlayerHold` (1) -- PER PLAYER -- Select the acting player's carried bucket or explicitly named storage.
