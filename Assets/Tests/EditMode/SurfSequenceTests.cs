@@ -551,12 +551,15 @@ namespace HiddenHarbours.Tests.EditMode
             const int Pixels = 1120, Steps = 128;
             const float Span = 35f, Level = -2.2f, Extent = 96f;
             static readonly Vector2 Wind = new Vector2(6f, -5.3f);
-            // Site 2 sat at (50, -22) until W4-3's lee law made that corner a dead lee: it breaks no surf to score, and
-            // SurfSequence_DeadLeeDrawsNextToNoSurf guards it instead. (104.5, -65.5) is the nearest point, on a
-            // half-metre search, where the three measures can score: most of its ROI and bins are water the GPU draws,
-            // with surf at their predicted arrivals. BakedBed reads the baked texture half a texel (1.48 m, 1.09 m) off
-            // the GPU, which leaves most of the ROI of every nearer candidate on the GPU's land.
-            static readonly Vector2[] Sites = { new Vector2(128f, -71f), new Vector2(109f, 157.5f), new Vector2(104.5f, -65.5f) };
+            // The sites stand on the creek's real ground, G3 (the 1520x1120 R16 map the fixture registers since NMC H2,
+            // 0.5 m texels, BakedBed reads it within one code). The older sites were picked on the analytic premise and
+            // its 256-texel bake: on G3 at Level, (128, -71) lies on a flat terrace with no shoreward direction,
+            // (109, 157.5) is dry land, and the break contour at (104.5, -65.5) does not converge. Each site below is a
+            // point of a 1 m search over the whole map where the CPU gates of Initialize, Bins and Measure all hold: a
+            // shoreward direction, a connected break contour across the frame with surf active along it, and an ROI of
+            // water inside the full shore domain. Site 2's old corner at (50, -22) is a dead lee under W4-3's lee law;
+            // SurfSequence_DeadLeeDrawsNextToNoSurf guards it.
+            static readonly Vector2[] Sites = { new Vector2(261f, -165f), new Vector2(200f, 178f), new Vector2(174f, 16f) };
             // The storm the W4-3 lee plates were shot in (10 m/s), blown along Wind so _WindDir is unchanged.
             static readonly Vector2 StormWind = Wind.normalized * 10f;
             readonly List<Object> owned = new List<Object>();
