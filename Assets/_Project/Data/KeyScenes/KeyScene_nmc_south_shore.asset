@@ -17,7 +17,7 @@ MonoBehaviour:
   RegionId: region.nine_mile_creek
   Source: HH-nmc-key-scenes-one-scene-reissue-3-2026-10-07, hh-nmc-key-scenes/scenes/keyscene.nmc_south_shore/scene.json,
     153269 bytes, sha256 556410360a25c9d3ce0082c30538cbd358d7ec584ea60cc52b1e3bd30d123739
-  Placed: 0
+  Placed: 1
   Pieces:
   - Id: structure.nmc_south_shore_house_1
     Kind: building
@@ -4462,4 +4462,66 @@ MonoBehaviour:
   - structure.nmc_plaza_dock_grocery
   - structure.nmc_plaza_dock_lumber
   - structure.nmc_apartments_2
-  PlacementIds: []
+  PlacementIds:
+  - structure.nmc_south_shore_house_1
+  - structure.nmc_south_shore_house_2
+  - structure.nmc_south_shore_pool_2
+  - structure.nmc_south_shore_house_3
+  - structure.nmc_south_shore_house_4
+  - structure.nmc_south_shore_house_5
+  - structure.nmc_south_shore_house_6
+  - structure.nmc_south_shore_pool_6
+  - structure.nmc_south_shore_bluff_deck_1
+  - structure.nmc_south_shore_bluff_deck_2
+  - structure.nmc_south_shore_bluff_deck_3
+  - prop.nmc_south_shore_1_wall_w
+  - prop.nmc_south_shore_1_wall_e
+  - prop.nmc_south_shore_1_piers
+  - prop.nmc_south_shore_1_mailbox
+  - prop.nmc_south_shore_2_hedge_w
+  - prop.nmc_south_shore_2_hedge_e
+  - prop.nmc_south_shore_2_piers
+  - prop.nmc_south_shore_2_mailbox
+  - prop.nmc_south_shore_3_wall_w
+  - prop.nmc_south_shore_3_wall_e
+  - prop.nmc_south_shore_3_piers
+  - prop.nmc_south_shore_3_mailbox
+  - prop.nmc_south_shore_4_wall_w
+  - prop.nmc_south_shore_4_wall_e
+  - prop.nmc_south_shore_4_piers
+  - prop.nmc_south_shore_4_mailbox
+  - prop.nmc_south_shore_5_fence
+  - prop.nmc_south_shore_5_arbor
+  - prop.nmc_south_shore_5_mailbox
+  - prop.nmc_south_shore_6_hedge_e
+  - prop.nmc_south_shore_6_hedge_w
+  - prop.nmc_south_shore_6_mailbox
+  - prop.nmc_south_shore_2_kayaks
+  - prop.nmc_south_shore_2_beach
+  - prop.nmc_south_shore_3_chairs
+  - prop.nmc_south_shore_3_flag
+  - prop.nmc_south_shore_3_canoe
+  - prop.nmc_south_shore_fire
+  - prop.nmc_south_shore_drift_logs
+  - prop.nmc_south_shore_4_bikes
+  - prop.nmc_south_shore_6_shower
+  - prop.nmc_south_shore_6_boat
+  - prop.nmc_south_shore_1_lamp_w
+  - prop.nmc_south_shore_1_lamp_e
+  - prop.nmc_south_shore_2_lamp_w
+  - prop.nmc_south_shore_2_lamp_e
+  - prop.nmc_south_shore_3_lamp
+  - prop.nmc_south_shore_4_lamp_e
+  - prop.nmc_south_shore_4_lamp_w
+  - prop.nmc_south_shore_5_lamp
+  - prop.nmc_south_shore_6_lamp
+  - prop.nmc_south_shore_1_bed_w
+  - prop.nmc_south_shore_1_bed_e
+  - prop.nmc_south_shore_2_bed_w
+  - prop.nmc_south_shore_2_bed_e
+  - prop.nmc_south_shore_3_bed_w
+  - prop.nmc_south_shore_3_bed_e
+  - prop.nmc_south_shore_4_bed
+  - prop.nmc_south_shore_5_bed_w
+  - prop.nmc_south_shore_5_bed_e
+  - prop.nmc_south_shore_6_bed

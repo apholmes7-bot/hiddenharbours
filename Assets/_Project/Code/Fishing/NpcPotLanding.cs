@@ -113,24 +113,51 @@ namespace HiddenHarbours.Fishing
 
         public static NpcPotLanding Build(NpcPotDayDef def, NpcPotDay today, NpcPotDayCatch caught)
         {
-            var plan = new NpcPotLanding();
-            if (def == null || today == null || caught == null || Problem(def) != null) return plan;
+            if (def == null || today == null || caught == null || Problem(def) != null) return new NpcPotLanding();
+            int[] counts = new int[GradesOf(def)];
+            for (int g = 0; g < counts.Length; g++) counts[g] = caught.StowedAt(today.ReturnSeconds, g);
+            NpcPotLanding plan = Lay(def, today.ReturnSeconds, counts);
+            if (plan.TripCount > 0)
+            {
+                plan.SoldCount = caught.KeptCount;
+                plan.SoldKg = caught.KeptKg;
+            }
+            return plan;
+        }
 
-            int grades = (def.GradeBreaksMm != null ? def.GradeBreaksMm.Length : 0) + 1;
+        /// <summary>
+        /// Clock seconds from her making fast to being back aboard on the longest landing her Def allows: a crate
+        /// of every grade carried up the ladder, along the route and back. Zero when she cannot land at all. A boat
+        /// that goes back to a mooring stays alongside at least this long.
+        /// </summary>
+        public static double LongestSeconds(NpcPotDayDef def)
+        {
+            if (def == null || Problem(def) != null) return 0d;
+            int[] counts = new int[GradesOf(def)];
+            for (int g = 0; g < counts.Length; g++) counts[g] = 1;
+            return Lay(def, 0d, counts).EndSeconds;
+        }
+
+        private static int GradesOf(NpcPotDayDef def) => (def.GradeBreaksMm != null ? def.GradeBreaksMm.Length : 0) + 1;
+
+        private static NpcPotLanding Lay(NpcPotDayDef def, double returnSeconds, int[] counts)
+        {
+            var plan = new NpcPotLanding();
+            int grades = counts.Length;
             plan._crateCount = new int[grades];
             plan._liftedAt = new double[grades];
             plan._downAt = new double[grades];
             int last = -1;
             for (int g = 0; g < grades; g++)
             {
-                plan._crateCount[g] = caught.StowedAt(today.ReturnSeconds, g);
+                plan._crateCount[g] = counts[g];
                 plan._liftedAt[g] = double.MaxValue;
                 plan._downAt[g] = double.MaxValue;
                 if (plan._crateCount[g] > 0) last = g;
             }
             Vector2[] route = def.LandingRoute;
             plan.CounterPosition = route[route.Length - 1];
-            plan.StartSeconds = today.ReturnSeconds + def.LandingStartDelaySeconds;
+            plan.StartSeconds = returnSeconds + def.LandingStartDelaySeconds;
             plan.SoldAtSeconds = plan.EndSeconds = plan.StartSeconds;
             if (last < 0) return plan;
 
@@ -166,8 +193,6 @@ namespace HiddenHarbours.Fishing
             }
             plan.Walk(ref t, ref at, helm, def.DeckWalkSeconds, NpcLandingStep.WalkingBack, -1, false);
             plan.EndSeconds = t;
-            plan.SoldCount = caught.KeptCount;
-            plan.SoldKg = caught.KeptKg;
             return plan;
         }
 

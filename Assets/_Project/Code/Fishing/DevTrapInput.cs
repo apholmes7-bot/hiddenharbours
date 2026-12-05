@@ -71,7 +71,11 @@ namespace HiddenHarbours.Fishing
 
         /// <summary>True while the dev gear keys are live — ON DECK and not under a modal dialogue.
         /// Public + input-free so the gate itself is EditMode-testable.</summary>
-        public bool GearKeysLive => _onDeck && !InteractionGate.IsBlocked;
+        public bool GearKeysLive => _onDeck && !_carried && !InteractionGate.IsBlocked;
+
+        // On somebody else's deck (CarriedAboardChanged): the mode reads OnDeck, but the gear set from
+        // here would go over THIS boat's side, wherever she lies, so the keys stay dead.
+        private bool _carried;
 
         private void Awake()
         {
@@ -83,13 +87,22 @@ namespace HiddenHarbours.Fishing
             // Fresh components start un-decked; every transition (and the region-arrival re-assert)
             // republishes the mode, which keeps this true across scene hops.
             _onDeck = false;
+            _carried = false;
             EventBus.Subscribe<ControlModeChanged>(OnControlModeChanged);
+            EventBus.Subscribe<CarriedAboardChanged>(OnCarriedAboardChanged);
         }
 
-        private void OnDisable() => EventBus.Unsubscribe<ControlModeChanged>(OnControlModeChanged);
+        private void OnDisable()
+        {
+            EventBus.Unsubscribe<ControlModeChanged>(OnControlModeChanged);
+            EventBus.Unsubscribe<CarriedAboardChanged>(OnCarriedAboardChanged);
+        }
 
         /// <summary>Public so tests can drive the deck gate through the same path the bus uses.</summary>
         public void OnControlModeChanged(ControlModeChanged e) => _onDeck = e.Mode == ControlMode.OnDeck;
+
+        /// <summary>Public so tests can drive the carried gate through the same path the bus uses.</summary>
+        public void OnCarriedAboardChanged(CarriedAboardChanged e) => _carried = e.Carried;
 
         private void Update()
         {
@@ -105,6 +118,7 @@ namespace HiddenHarbours.Fishing
         // Console. Event-time strings only (a keypress), never per frame.
         private const string NoticePotSet = "Pot set";
         private const string NoticeTooShallow = "Too shallow here";
+        private const string NoticeTooDeep = "Too deep for this pot";
         private const string NoticeNoBait = "No bait aboard";
         private const string NoticeNotWired = "No trap gear aboard";
         // Pots-are-owned: a fresh set needs a SPARE owned pot — the cozy refusal names the fix.
@@ -139,6 +153,7 @@ namespace HiddenHarbours.Fishing
             {
                 PlacedTrapService.PlaceResult.Placed => NoticePotSet,
                 PlacedTrapService.PlaceResult.TooShallow => NoticeTooShallow,
+                PlacedTrapService.PlaceResult.TooDeep => NoticeTooDeep,
                 PlacedTrapService.PlaceResult.NoBait => NoticeNoBait,
                 PlacedTrapService.PlaceResult.NoPotStock => NoticeNoPots,
                 _ => NoticeNotWired,
@@ -174,8 +189,13 @@ namespace HiddenHarbours.Fishing
             }
             else
             {
-                EventBus.Publish(new DevNotice(result == PlacedTrapService.PlaceResult.TooShallow
-                    ? NoticeTooShallow : NoticeNotWired));
+                EventBus.Publish(new DevNotice(result switch
+                {
+                    PlacedTrapService.PlaceResult.TooShallow => NoticeTooShallow,
+                    PlacedTrapService.PlaceResult.TooDeep => NoticeTooDeep,
+                    PlacedTrapService.PlaceResult.NoBait => NoticeDeckUnbaited,
+                    _ => NoticeNotWired,
+                }));
             }
             return result;
         }

@@ -7,20 +7,20 @@
     "key": "yardIso",
     "global": "YardIso",
     "source": "docs/art/rigs/village-return/yard-landscaping-kit/yardIsoRig.js",
-    "sha256": "caa24a4edf22b1327f72608f68cd0bd1b746c132a21a4d7a7daf193fd46fcf0d",
+    "sha256": "d3c87dbc00d81c68a8e94fa2c43e29d65c4e554a3cd32820b03a185db4699675",
     "convention": "CounterClockwise",
     "prerequisites": [
       {
         "key": "interiorProp",
         "global": "PropIso",
         "source": "docs/art/rigs/interiorPropRig.js",
-        "sha256": "a6c880e159d355ded27d2202fa8f64577a0aae35829987a2c9643dda183f14a6"
+        "sha256": "474fe927a341ec4b2373e6b2bc05495b5cae994dd784d97e654ce217e67c3b25"
       },
       {
         "key": "coastalPass",
         "global": "CoastalPass",
         "source": "docs/art/rigs/village-return/houses-kit/Art/coastalPass.js",
-        "sha256": "041b0bc32040c10a1bafc57da1d3f19e76047285c2b802861cff67caca5b166d"
+        "sha256": "bc6066038cfe002900f2a813dee4592a3ade32f8a13c5eeeb0f27132b53584da"
       }
     ]
   },
@@ -81,5 +81,5 @@
     "sheetW": 384,
     "sheetH": 46
   },
-  "sheetSha256": "2a5e6d5020309565d80aa7ecd2beb9fd350e5c011a2f73303ade63b4dcea6e34"
+  "sheetSha256": "2a6245f0c2bd5c3c7b2ab5881d58ce4eb916ad04aaf6c13d8802ef18d686268b"
 }

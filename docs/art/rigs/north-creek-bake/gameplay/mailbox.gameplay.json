@@ -1,0 +1,141 @@
+{
+ "schema": "hidden-harbours/nmc-key-scene-piece@1",
+ "generatedBy": "north-creek-bake/bake.cjs",
+ "kind": "mailbox",
+ "scene": "keyscene.nmc_north_creek",
+ "units": "plan metres about the piece’s origin, e east, n north, z up, in its own unturned frame (dir 4, the show face south)",
+ "variants": [
+  {
+   "sprite": "NmcCreek_mailbox_d4_6736676b",
+   "dir": 4,
+   "options": {
+    "style": "black"
+   },
+   "kind": "mailbox",
+   "foot": [
+    -0.31,
+    0.31,
+    -0.3,
+    0.27
+   ],
+   "walk": "solid",
+   "collider": {
+    "shape": "box",
+    "box": [
+     -0.08,
+     0.08,
+     -0.08,
+     0.08
+    ]
+   },
+   "sortN": -0.08,
+   "lights": [],
+   "anchors": {
+    "interact": [
+     0,
+     -0.7,
+     0
+    ]
+   }
+  },
+  {
+   "sprite": "NmcCreek_mailbox_d4_1847bcc8",
+   "dir": 4,
+   "options": {
+    "style": "cedar"
+   },
+   "kind": "mailbox",
+   "foot": [
+    -0.31,
+    0.31,
+    -0.3,
+    0.27
+   ],
+   "walk": "solid",
+   "collider": {
+    "shape": "box",
+    "box": [
+     -0.08,
+     0.08,
+     -0.08,
+     0.08
+    ]
+   },
+   "sortN": -0.08,
+   "lights": [],
+   "anchors": {
+    "interact": [
+     0,
+     -0.7,
+     0
+    ]
+   }
+  },
+  {
+   "sprite": "NmcCreek_mailbox_d4_160dedad",
+   "dir": 4,
+   "options": {
+    "style": "white"
+   },
+   "kind": "mailbox",
+   "foot": [
+    -0.31,
+    0.31,
+    -0.3,
+    0.27
+   ],
+   "walk": "solid",
+   "collider": {
+    "shape": "box",
+    "box": [
+     -0.08,
+     0.08,
+     -0.08,
+     0.08
+    ]
+   },
+   "sortN": -0.08,
+   "lights": [],
+   "anchors": {
+    "interact": [
+     0,
+     -0.7,
+     0
+    ]
+   }
+  },
+  {
+   "sprite": "NmcCreek_mailbox_d4_a44a5dca",
+   "dir": 4,
+   "options": {
+    "style": "stone"
+   },
+   "kind": "mailbox",
+   "foot": [
+    -0.31,
+    0.31,
+    -0.3,
+    0.27
+   ],
+   "walk": "solid",
+   "collider": {
+    "shape": "box",
+    "box": [
+     -0.26,
+     0.26,
+     -0.22,
+     0.22
+    ]
+   },
+   "sortN": -0.22,
+   "lights": [],
+   "anchors": {
+    "interact": [
+     0,
+     -0.7,
+     0
+    ]
+   }
+  }
+ ]
+}

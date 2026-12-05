@@ -50,6 +50,23 @@ namespace HiddenHarbours.Economy
         public static float SellerPriceLevel(Market market)
             => CharacterFactors.ApplyPlayer(market != null ? market.PriceLevel : 1f, TraitStat.SellPrice);
 
+        /// <summary>
+        /// <see cref="SellerPriceLevel(Market)"/> for one category, with the NPC fleet's landing factor
+        /// (<see cref="Market.FleetPriceFactor"/>, plan slice S7) folded in. Exactly the per-outlet level
+        /// wherever the fleet has no say (every market but Nine Mile Creek, or no landings), so those prices
+        /// are bit-for-bit unchanged. The quote, the till and <see cref="Market.NextUnitPrice"/> all read it.
+        /// </summary>
+        public static float SellerPriceLevel(Market market, FishCategory category)
+            => WithFleet(SellerPriceLevel(market), market, category);
+
+        /// <summary>The per-outlet level times the fleet factor; untouched when the factor is exactly 1.</summary>
+        private static float WithFleet(float level, Market market, FishCategory category)
+        {
+            if (market == null) return level;
+            float fleet = market.FleetPriceFactor(category);
+            return fleet == 1f ? level : level * fleet;
+        }
+
         /// <summary>How many of <paramref name="speciesId"/> are in the hold (sellable or not).</summary>
         public static int CountOf(IHold hold, string speciesId)
         {
@@ -68,7 +85,7 @@ namespace HiddenHarbours.Economy
             int n = 0;
             var items = hold.Items;
             for (int i = 0; i < items.Count; i++)
-                if (items[i].SpeciesId == speciesId && spoil.IsSellable(items[i])) n++;
+                if (items[i].SpeciesId == speciesId && MaySell(items[i], in spoil)) n++;
             return n;
         }
 
@@ -106,11 +123,12 @@ namespace HiddenHarbours.Economy
             for (int i = 0; i < items.Count && taken < quantity; i++)
             {
                 CatchItem it = items[i];
-                if (it.SpeciesId != speciesId || !spoil.IsSellable(it)) continue;
+                if (it.SpeciesId != speciesId || !MaySell(it, in spoil)) continue;
                 if (!marketRead)
                 {
                     supply = market != null ? market.SupplyOf(it.Category) : 0f;
                     demand = market != null ? market.DemandFor(it.Category) : 1f;
+                    priceLevel = WithFleet(priceLevel, market, it.Category);   // one species = one category
                     marketRead = true;
                 }
                 total += SellPricing.MarginalPrice(it.BaseValue, it.SupplyElasticity, supply, taken,
@@ -146,7 +164,7 @@ namespace HiddenHarbours.Economy
             for (int i = 0; i < items.Count; i++)
             {
                 CatchItem it = items[i];
-                if (sold >= quantity || it.SpeciesId != speciesId || !spoil.IsSellable(it))
+                if (sold >= quantity || it.SpeciesId != speciesId || !MaySell(it, in spoil))
                 {
                     keep.Add(it);
                     continue;
@@ -156,6 +174,7 @@ namespace HiddenHarbours.Economy
                     supply = market != null ? market.SupplyOf(it.Category) : 0f;
                     demand = market != null ? market.DemandFor(it.Category) : 1f;
                     soldCategory = it.Category;
+                    priceLevel = WithFleet(priceLevel, market, it.Category);
                     marketRead = true;
                 }
                 total += SellPricing.MarginalPrice(it.BaseValue, it.SupplyElasticity, supply, sold,
@@ -195,13 +214,14 @@ namespace HiddenHarbours.Economy
             for (int i = 0; i < items.Count; i++)
             {
                 CatchItem it = items[i];
-                if (!spoil.IsSellable(it)) { keep.Add(it); continue; }   // rubbish: refused, stays aboard
+                if (!MaySell(it, in spoil)) { keep.Add(it); continue; }   // rubbish: refused, stays aboard
 
                 float baseSupply = market != null ? market.SupplyOf(it.Category) : 0f;
                 float demand = market != null ? market.DemandFor(it.Category) : 1f;
                 int already = soldPerCategory.TryGetValue(it.Category, out int s) ? s : 0;
                 grandTotal += SellPricing.MarginalPrice(it.BaseValue, it.SupplyElasticity, baseSupply,
-                                                        already, demand, spoil.ValueMultiplier(it), priceLevel);
+                                                        already, demand, spoil.ValueMultiplier(it),
+                                                        WithFleet(priceLevel, market, it.Category));
                 soldPerCategory[it.Category] = already + 1;
                 soldCount++;
             }
@@ -219,6 +239,15 @@ namespace HiddenHarbours.Economy
         }
 
         // ---- helpers ------------------------------------------------------------------------
+
+        /// <summary>
+        /// May a buyer take this unit? It must not have gone off (<see cref="SpoilContext.IsSellable"/>), and it
+        /// must be the player's own: a catch held under someone else's licence (the old fisher's lobster,
+        /// <see cref="UnderLicence"/>) is his, so no counter, shop, buyer or market takes it (owner ruling
+        /// 2026-12-04). It stays in the container, priced at nothing, until it goes back to him.
+        /// </summary>
+        public static bool MaySell(in CatchItem item, in SpoilContext spoil)
+            => spoil.IsSellable(item) && !UnderLicence.IsHoldersCatch(item.SpeciesId, GameServices.Licenses);
 
         // IHold exposes only Clear()/TryAdd() (no partial remove), so rebuild the hold with the
         // keepers: snapshot, clear, re-add. Cheap — holds are a handful of units.

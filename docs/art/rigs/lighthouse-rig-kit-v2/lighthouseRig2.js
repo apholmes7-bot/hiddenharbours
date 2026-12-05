@@ -409,8 +409,8 @@
       hWin(out, 'y', oy - Ln / 2, -1, ox - 1.5, fZ + 1.0, 0.8, 1.15, 'dwelling'); hWin(out, 'y', oy - Ln / 2, -1, ox, fZ + 2.3 + 1.0, 0.7, 0.9, 'dwelling');
       hWin(out, 'x', ox + Wd / 2, 1, oy + 2.1, fZ + 1.0, 0.8, 1.15, 'dwelling'); hWin(out, 'x', ox - Wd / 2, -1, oy - 1.6, fZ + 1.0, 0.8, 1.15, 'dwelling'); hWin(out, 'x', ox - Wd / 2, -1, oy + 2.1, fZ + 1.0, 0.8, 1.15, 'dwelling'); } });
     withCtx({ grp: 'station', tag: 'shed' }, () => { if (b.shed) { const ox = off + 1.1, oy = -1.6, Wd = 3.9, Ln = 4.9, fZ = 0.4; gableHouse(out, ox, oy, Wd, Ln, fZ, 2.85, 0.62, 'body', siTex, 'roofM', {});
-      hDoor(out, 'y', oy - Ln / 2, -1, ox + 0.9, fZ, 0.95, 2.0, 'shed'); hWin(out, 'x', ox - Wd / 2, -1, oy, fZ + 1.0, 0.75, 1.0, 'shed');
-      const hz = fZ + 2.4, hy = oy - Ln / 2 - 0.1, hx = ox - 0.7; boxS(out, hx - 0.3, hx + 0.3, hy - 0.55, hy, hz - 0.3, hz + 0.3, 'steel', 0); boxS(out, hx - 0.46, hx + 0.46, hy - 0.92, hy - 0.55, hz - 0.46, hz + 0.46, 'steel', 0); boxS(out, hx - 0.62, hx + 0.62, hy - 1.12, hy - 0.92, hz - 0.62, hz + 0.62, 'mark', 0); } });
+      hDoor(out, 'y', oy - Ln / 2, -1, ox - 0.9, fZ, 0.95, 2.0, 'shed'); hWin(out, 'x', ox - Wd / 2, -1, oy, fZ + 1.0, 0.75, 1.0, 'shed');
+      const hz = fZ + 2.4, hy = oy - Ln / 2 - 0.1, hx = ox + 0.7; boxS(out, hx - 0.3, hx + 0.3, hy - 0.55, hy, hz - 0.3, hz + 0.3, 'steel', 0); boxS(out, hx - 0.46, hx + 0.46, hy - 0.92, hy - 0.55, hz - 0.46, hz + 0.46, 'steel', 0); boxS(out, hx - 0.62, hx + 0.62, hy - 1.12, hy - 0.92, hz - 0.62, hz + 0.62, 'mark', 0); } });
     withCtx({ grp: 'station', tag: 'oilHouse' }, () => { if (b.oilHouse) { const ox = -off + 0.4, oy = -4.6, Wd = 2.5, Ln = 2.9, fZ = 0.34; gableHouse(out, ox, oy, Wd, Ln, fZ, 2.1, 0.5, 'brick', tex('stoneBlock'), 'roofM', {}); hDoor(out, 'x', ox + Wd / 2, 1, oy, fZ, 0.85, 1.85, null); } });
   }
 

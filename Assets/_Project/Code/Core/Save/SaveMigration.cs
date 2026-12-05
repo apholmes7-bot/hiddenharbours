@@ -13,7 +13,7 @@ namespace HiddenHarbours.Core
     public static class SaveMigration
     {
         /// <summary>The schema version this build writes. Bump when you add a field + a migration step.</summary>
-        public const int CurrentVersion = 28;
+        public const int CurrentVersion = 29;
 
         /// <summary>
         /// The region id Port Greywick was saved under before it was renamed Nine Mile Creek, and the id
@@ -449,6 +449,16 @@ namespace HiddenHarbours.Core
                 data.SchemaVersion = 28;
             }
 
+            // v28 -> v29: RELATIONSHIPS (owner 2026-12-04: "yes build relationships properly, save change is
+            // fine"; ADR 0067). An older game saved no standing, so the list starts empty and everyone stands as
+            // the shipped ties seed them (the load lays saved rows over the seeds, and there are none). Nothing
+            // is transformed and nothing else in the save moves. Once this step has shipped, anything new is v30.
+            if (data.SchemaVersion < 29)
+            {
+                data.RelationshipPairs = new System.Collections.Generic.List<RelationshipPairDto>();
+                data.SchemaVersion = 29;
+            }
+
             // ---- future steps go here, each guarded by `if (data.SchemaVersion < N)` and bumping to N.
 
             // Defensive null-repair (a hand-edited or partial JSON can omit reference-typed fields).
@@ -509,6 +519,8 @@ namespace HiddenHarbours.Core
             HealV27Rows(data);
             data.Photos ??= new System.Collections.Generic.List<PhotoRecordDto>();
             HealPhotos(data.Photos);
+            data.RelationshipPairs ??= new System.Collections.Generic.List<RelationshipPairDto>();
+            HealRelationshipPairs(data.RelationshipPairs);
             // Same defensive spirit as the null-repair above, for the one field where a zero is not a
             // value but a crash: a hand-edited JSON, or a row written by a build between the field landing
             // and this heal, would otherwise divide by it. Idempotent — after the v9 step there is nothing
@@ -933,6 +945,43 @@ namespace HiddenHarbours.Core
             HealClothingRackSales(data.ClothingRackSales);
             HealPlayerSkills(data.PlayerSkills);
             HealRodFittings(data.RodFittings);
+        }
+
+        /// <summary>
+        /// The v29 relationship rows' load repair: asset-free and idempotent. A null row, a row missing an id or
+        /// naming one person twice is dropped; the two ids are put in ordinal order (a pair is symmetric, so this
+        /// is the same pair); the first row for a pair keeps it and a repeat is dropped; rows are kept in ordinal
+        /// pair order, the order the graph writes. A strength is never changed here (the graph clamps it to the
+        /// config's bounds when it restores, so loading stays independent of any asset). Ids are never
+        /// rewritten, known or not: a person a later build drops is just a stranger to everyone.
+        /// </summary>
+        private static void HealRelationshipPairs(System.Collections.Generic.List<RelationshipPairDto> rows)
+        {
+            if (rows == null) return;
+            var seen = new System.Collections.Generic.HashSet<string>(System.StringComparer.Ordinal);
+            for (int i = 0; i < rows.Count; i++)
+            {
+                RelationshipPairDto r = rows[i];
+                if (r == null || string.IsNullOrEmpty(r.A) || string.IsNullOrEmpty(r.B)
+                    || string.Equals(r.A, r.B, System.StringComparison.Ordinal))
+                {
+                    rows.RemoveAt(i--);
+                    continue;
+                }
+                if (string.CompareOrdinal(r.A, r.B) > 0)
+                {
+                    string swap = r.A;
+                    r.A = r.B;
+                    r.B = swap;
+                }
+                // '\n' cannot appear in a Def id, so the joined key cannot collide across pairs.
+                if (!seen.Add(r.A + "\n" + r.B)) rows.RemoveAt(i--);
+            }
+            rows.Sort((x, y) =>
+            {
+                int c = string.CompareOrdinal(x.A, y.A);
+                return c != 0 ? c : string.CompareOrdinal(x.B, y.B);
+            });
         }
 
         /// <summary>

@@ -18,7 +18,9 @@ MonoBehaviour:
   HullRow: {fileID: 0}
   OutboardEngine: {fileID: 8300000, guid: 53a2d7c984444aefb73920fcc7f14af9, type: 3}
   WindTell: {fileID: 8300000, guid: 805cd99312b140d285f919a6d93ac161, type: 3}
-  CatchSting: {fileID: 0}
+  CatchSting: {fileID: 8300000, guid: f04c52af2499af04b8d0d092837b18d3, type: 3}
+  CatchStingGain: 0.7
+  CatchStingMinGapSeconds: 0.25
   HomeWarmth: {fileID: 0}
   LandingHit: {fileID: 8300000, guid: 202b8e8e31e142e7ac7d74f24895c181, type: 3}
   SaleChime: {fileID: 8300000, guid: 4ab2d3441b75466c91ce1b25d781a916, type: 3}

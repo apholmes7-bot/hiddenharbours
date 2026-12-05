@@ -226,6 +226,11 @@ namespace HiddenHarbours.Art
                  "searchlight sets it from its own throw.")]
         [Min(0f)] [SerializeField] private float _reachMetres;
 
+        [Tooltip("This lamp's own ceiling on how far its pool may lift the ground (the multiply's gain). 0 = the " +
+                 "profile's ceiling for every lamp, as before. A near-white floodlight over pale concrete reaches " +
+                 "white at the shared ceiling; a lower one here keeps the concrete's colour and texture.")]
+        [Min(0f)] [SerializeField] private float _poolMaxGain;
+
         /// <summary>The height a lamp that never said (2.5 m — the searchlight's own shipped figure).</summary>
         public const float DefaultLampHeightMeters = 2.5f;
 
@@ -634,6 +639,13 @@ namespace HiddenHarbours.Art
         /// this at zero by default, and only the searchlight, which is aimed at the world, sets it.</para>
         /// </summary>
         public float ReachMetres { get => _reachMetres; set => _reachMetres = Mathf.Max(0f, value); }
+        /// <summary>This lamp's own pool gain ceiling (0 = the profile's).</summary>
+        public float PoolMaxGain { get => _poolMaxGain; set => _poolMaxGain = Mathf.Max(0f, value); }
+
+        /// <summary>The gain ceiling this lamp's pool works under: its own, when it has one and it is lower,
+        /// else the profile's. Pure.</summary>
+        public static float PoolCeiling(float profileCeiling, float ownCeiling) =>
+            ownCeiling > 0f ? Mathf.Min(profileCeiling, ownCeiling) : profileCeiling;
         /// <summary>Night-gate darkness threshold (0..1) — read-only mirror for the shadow system.</summary>
         public float GateThreshold => _gateThreshold;
         /// <summary>Night-gate fade band (0..1).</summary>

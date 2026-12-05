@@ -131,6 +131,14 @@
   // the flash: on these frames of each water anim, a flash species' brightest flank pixels catch the light
   const FLASH = '#eef4f4', FLASH_N = 2, FLASH_MIX = 1/3, FLASH_A = 230;
   const FLASH_FRAMES = { swim:[1,4], dart:[0,2], thrash:[0,2], roll:[1,3], jump:[2,3] };
+  // FLAT STEPPED TONES (owner ruling 2026-12-05: no dots of any kind), the room rig's mechanism (houses-kit
+  // interiorIsoRig.js FLAT_TONES). Every facet lands on its NEARER ramp step (the ordered dither never fires), a
+  // body pixel unlike all four of its neighbours takes the tone they share (an eye is never touched), the species'
+  // spots and speckles are marks of markW px across or more instead of single pixels, the depth tint under the water
+  // lands in waterStep steps instead of a per-pixel gradient, and the spoil tint is even.
+  // The flash keeps its two pixels and its alpha (it is a blink of light on two frames, and it sets coverage). Stripes, bars, lines and the gill cover stay the lines
+  // they are. The keyline stays retired (ADR 0031). Tunables here; {flat:false} renders exactly as before.
+  const FLAT_TONES = { on:true, despecklePasses:2, markW:2, waterStep:0.14 };   // waterStep: the depth tint's step (0.30, 0.44, 0.58, 0.72)
   // the pale side (fish art pass, 2026-11-27): on these frames (resolve() sets r.pale) the belly's ramp
   // climbs the flank to the back's crown (a ring facet whose height is PALE_BACK or more stays back) and
   // the mackerel's bars start at PALE_BARS_V up the side rather than at the lateral line, so a thrash
@@ -302,7 +310,7 @@
   function _paint(r, o, c){
     c=c||CELL; const W=c.W, H=c.H;
     const B=camBasis(o), {MATS,RINDEX}=matsFor(r.spKey), {F,eyes,spine,at}=facesOf(r);
-    const SPOT=!!r.sp.spots && !r.loft;
+    const SPOT=!!r.sp.spots && !r.loft, ft=o && o.flat!=null ? !!o.flat : FLAT_TONES.on;
     const zbuf=new Float32Array(W*H).fill(Infinity), col=new Array(W*H).fill(null);
     const dep=new Float32Array(W*H), zw=new Float32Array(W*H), shv=new Float32Array(W*H), mt=new Array(W*H).fill(null);
     const ff=c.post?new Array(W*H).fill(null):null;                 // a plate's marks read which face drew each pixel
@@ -324,8 +332,9 @@
           const d=w0*a.d+w1*b.d+w2*c.d, deff=d-(f.db||0), i=y*W+x;
           if (deff<zbuf[i]){
             zbuf[i]=deff; dep[i]=d; zw[i]=w0*a.zr+w1*b.zr+w2*c.zr;
-            const base=Math.floor(fidx), idx=base+((fidx-base)>BAYER[x&3][y&3]?1:0)+M.off;
-            const RM=(spotty && ((((x*73856093)^(y*19349663))>>>0)%6)===0) ? MATS.spot : M;
+            const base=Math.floor(fidx), idx=ft ? Math.round(fidx)+M.off : base+((fidx-base)>BAYER[x&3][y&3]?1:0)+M.off;
+            const sx=ft?(x>>1):x, sy=ft?(y>>1):y;   // flat: a spot is a 2 x 2 block, never one pixel
+            const RM=(spotty && ((((sx*73856093)^(sy*19349663))>>>0)%6)===0) ? MATS.spot : M;
             col[i]=RM.ramp[Math.max(0,Math.min(4,idx))]; shv[i]=fidx; mt[i]=f.mat; if (ff) ff[i]=f;
           }
         }
@@ -366,6 +375,16 @@
         if (Math.abs(dep[i]-dep[j])>EDGE){ const far=dep[i]>dep[j]?i:j, e=RINDEX[col[far]]; if (e && e.i>0) out[far]=e.r[Math.max(0,e.i-2)]; }
       }
     }
+    // flat: a body pixel unlike all four of its neighbours takes their commonest tone (a diagonal twin makes it a line);
+    // run on the facets, and again after the plate's marks (a crumb of gill arc or line), never on an eye or the flash
+    const despeckle=(keep)=>{ for (let pass=0; pass<FLAT_TONES.despecklePasses; pass++){ let changed=0;
+      for (let y=1;y<H-1;y++) for (let x=1;x<W-1;x++){ const i=y*W+x, cc=out[i]; if (!cc || mt[i]==='eye' || flash[i] || (keep && keep(i))) continue;
+        const js=[i-W,i+W,i-1,i+1]; if (js.some(j=>!out[j]||out[j]===cc)) continue;
+        if ([i-W-1,i-W+1,i+W-1,i+W+1].some(j=>out[j]===cc)) continue;
+        let best=js[0], bn=0; for (const j of js){ let n=0; for (const k of js) if (out[k]===out[j]) n++; if (n>bn){ bn=n; best=j; } }
+        out[i]=out[best]; changed++; }
+      if (!changed) break; } };
+    if (ft) despeckle(null);
     if (r.outline) for (let y=0;y<H;y++) for (let x=0;x<W;x++){
       const i=y*W+x; if (out[i]) continue;
       for (const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
@@ -373,18 +392,19 @@
         const j=ny*W+nx; if (col[j]){ out[i]=KEY; zw[i]=zw[j]; break; }
       }
     }
-    if (c.post) c.post({ r, c, out, mt, ff, MATS, RINDEX, at, B, W, H, zbuf });
+    if (c.post){ const q={ r, c, out, mt, ff, MATS, RINDEX, at, B, W, H, zbuf, ft }; c.post(q); if (ft) despeckle(q.keep||null); }
     const rgba=new Uint8ClampedArray(W*H*4);
     for (let y=0;y<H;y++) for (let x=0;x<W;x++){
       const i=y*W+x, c=flash[i]?FLASH:out[i]; if (!c){ rgba[i*4+3]=0; continue; }
       let [rr,gg,bb]=hex2rgb(c), a=255;
       if (r.spoil>0 && c!==KEY){
-        const mixS=r.spoil*(0.40 + (BAYER[x&3][y&3] < r.spoil*0.55 ? 0.28 : 0));
+        const mixS=r.spoil*(0.40 + (ft ? r.spoil*0.55*0.28 : (BAYER[x&3][y&3] < r.spoil*0.55 ? 0.28 : 0)));   // flat: the dither's mean
         rr=rr*(1-mixS)+SPRGB[0]*mixS; gg=gg*(1-mixS)+SPRGB[1]*mixS; bb=bb*(1-mixS)+SPRGB[2]*mixS;
       }
       if (r.waterZ!=null && zw[i]<r.waterZ-0.004 && r.anim==='shadow'){ [rr,gg,bb]=KRGB; a=SHADOW_A; }
       else if (r.waterZ!=null && zw[i]<r.waterZ-0.004){
-        const dz=r.waterZ-zw[i], mix=Math.min(0.72, 0.30+dz*0.9)*(flash[i]?FLASH_MIX:1);
+        const dz=r.waterZ-zw[i], m0=Math.min(0.72, 0.30+dz*0.9), WS=FLAT_TONES.waterStep;
+        const mix=(ft ? Math.min(0.72, 0.30+Math.round((m0-0.30)/WS)*WS) : m0)*(flash[i]?FLASH_MIX:1);   // flat: the depth tint in steps
         rr=rr*(1-mix)+WRGB[0]*mix; gg=gg*(1-mix)+WRGB[1]*mix; bb=bb*(1-mix)+WRGB[2]*mix;
         a = flash[i] ? FLASH_A : dz>0.35 ? 115 : 160;
       }
@@ -571,6 +591,11 @@
       for (const sd of sides){ const done=new Set();
         for (let k=0;k<=n;k++){ const u=u0+(u1-u0)*k/n; if (half(u)<LOOK_MIN) continue;
           const i=see(surf(u,vf(u),sd),u); if (i>=0 && !done.has(i)){ done.add(i); paint(i); } } } };
+    // a spot or speckle: one pixel in the old look; flat, a mark FLAT_TONES.markW px across (it grows along its row,
+    // toward the tail first, onto the body only), so a species' pattern reads as marks and never as noise
+    const spot=(i,tone,ok)=>{ ok=ok||body; const t=tone(i); out[i]=t; if (!q.ft) return; const x=i%W;
+      let n=1; for (const j of [i+1,i-1,i+2,i-2]){ if (n>=FLAT_TONES.markW) break; const xj=j%W;
+        if (j<0||j>=W*H||Math.abs(xj-x)>2||!out[j]||!ok(j)) continue; if (Math.abs(xj-x)===2 && n===1) continue; out[j]=tone(j); n++; } };
     if (!LOOK[key] || !LOOK[key].length) return;
     // the gill cover: its edge an arc bowed back behind the head, from the nape to the throat
     if (half(0.2)>=LOOK_GILL) for (const sd of sides){ const done=new Set();
@@ -580,7 +605,7 @@
     if (key==='cod') for (const sd of sides){ const nu=Math.max(1,Math.round(at.bodyLen*S));
       for (let a=0;a<nu;a++){ const u=(a+0.5)/nu; if (u<0.03 || u>0.96 || half(u)<LOOK_MIN) continue; const nv=Math.max(2,Math.round(2*half(u)));
         for (let b=0;b<nv;b++){ const v=-1+(b+0.5)*2/nv; if (v<-0.3 || hsh(a,b+(sd>0?0:64),7)>(v>0.3?0.06:0.04)) continue;
-          const i=see(surf(u,v,sd),u); if (i>=0) out[i]=own(i,-2); } } }
+          const i=see(surf(u,v,sd),u); if (i>=0) spot(i,(j)=>own(j,-2)); } } }
     if (key==='haddock' && half(0.285)>=LOOK_MIN) for (const sd of sides){ const done=new Set();
       for (let a=-4;a<=4;a++) for (let b=-4;b<=4;b++){ if (a*a+b*b>16) continue; const u=0.285+a/4*0.042, i=see(surf(u,0.12+b/4*0.24,sd),u);
         if (i>=0 && !done.has(i)){ done.add(i); out[i]=as(i,MATS.fin.ramp,-1); } } }
@@ -594,12 +619,13 @@
     if (key==='flounder'){ const nu=Math.max(1,Math.round(at.bodyLen*S/2.5));
       for (let a=0;a<nu;a++){ const u0=a/nu, h=half(u0+0.5/nu), nv=Math.max(1,Math.round(2*h/2.5));
         for (let b=0;b<nv;b++){ if (hsh(a,b,3)>0.45) continue; const u=u0+(0.25+0.5*hsh(a,b,5))/nu, v=-1+(b+0.25+0.5*hsh(a,b,4))*2/nv;
-          if (half(u)<LOOK_MIN) continue; const i=see(surf(u,v,1),u); if (i>=0 && mt[i]==='back') out[i]=as(i,MATS.spot.ramp,0); } } }
+          if (half(u)<LOOK_MIN) continue; const i=see(surf(u,v,1),u); if (i>=0 && mt[i]==='back') spot(i,(j)=>as(j,MATS.spot.ramp,0), (j)=>mt[j]==='back'); } } }
     if (PLATE_LINE[key]){ const pale=key==='cod'||key==='pollock', ll=spline(PLATE_LINE[key]);
       line(PLATE_LINE[key][0][0],0.99,ll,(i)=>{ out[i]=pale?as(i,MATS.belly.ramp,0):key==='haddock'?as(i,MATS.fin.ramp,-1):own(i,-1); }); }
     // the eye last: the pupil the pixel it falls on, the iris round it, a rim a step under the body; the light where it has
     // room. A flatfish keeps the world's two eye pixels: its eyes sit 2 to 3 px apart, and two irises there run together.
     const ue=0.10; if (top || half(ue)<LOOK_MIN) return;
+    const pre=out.slice(); q.keep=(i)=>out[i]!==pre[i];   // flat: the eye is drawn on purpose, pixel by pixel; the clean-up leaves it
     const re=Math.max(1.2,(PLATE_EYE[key]||0.24)*half(ue)), rp=re*0.56, R=Math.ceil(re+1);
     for (const sd of sides){ const p=surf(ue,0.25,sd), v=projVert(p[0],p[1],p[2],B,c), e=I(v.sx,v.sy);
       if (e<0 || !out[e] || !(v.d-0.05<zbuf[e])) continue;
@@ -655,7 +681,7 @@
     }
     return out;
   }
-  root.FishIso2 = { W, H, pivot:{x:cx,y:cy}, KEY, SPOIL, WATER, KEYLINE_DEFAULT, ORDER, SPECIES, ANIMS, AORDER, MOTION, POSE,
+  root.FishIso2 = { W, H, pivot:{x:cx,y:cy}, KEY, SPOIL, WATER, KEYLINE_DEFAULT, FLAT_TONES, ORDER, SPECIES, ANIMS, AORDER, MOTION, POSE,
     RESTS, RPOSE, defaultElev:DEFAULT_ELEV, render, mouth, hold, sizeOf, project, shoal, dirOf, sheetOrder,
     PW, PH, PLATE_LOFT, PLATE_ALL, MARKS, renderPlate, LOOK_DEFAULT, LOOK_MIN, LOOK_GILL, LOOK };
 })(typeof globalThis!=='undefined'?globalThis:window);

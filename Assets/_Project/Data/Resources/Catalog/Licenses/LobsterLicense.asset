@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 098d14b95fd34c6d95a5ae22cf1b40a9, type: 3}
+  m_Name: LobsterLicense
+  m_EditorClassIdentifier: HiddenHarbours.Economy::HiddenHarbours.Economy.LicenseDef
+  Id: license.lobster
+  DisplayName: Lobster Licence
+  Flavor: 'A lobster licence. The fisheries office issues only so many on this coast, and they pass from one fisher to the next with a boat or a retirement. No counter sells one.'
+  Price: 0
+  NotSoldOverCounter: 1
+  FeeRecoveryGrantFlag: 
+  FeeRecoveryUsedFlag: 
+  FeeRecoverySellerId: 
+  FeeRecoveryNote: 
+  PermittedSpeciesIds:
+  - fish.lobster
+  Catalog:
+    Listed: 0
+    Section: 0
+    Sellers: []
+    SortOrder: 0

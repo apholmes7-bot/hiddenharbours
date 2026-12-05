@@ -46,8 +46,10 @@ namespace HiddenHarbours.Player
         /// <summary>
         /// Draw the frame <paramref name="splashSeconds"/> into the splash, or end it once the flipbook
         /// has played through. The order is written only when <paramref name="sorted"/>.
+        /// <paramref name="onArtGrid"/> puts it on its sheet's pixel grid.
         /// </summary>
-        public void Render(float splashSeconds, Sprite[] frames, float fps, bool sorted, int sortingOrder)
+        public void Render(float splashSeconds, Sprite[] frames, float fps, bool sorted, int sortingOrder,
+                           bool onArtGrid = false)
         {
             if (!_active) { _sr.enabled = false; return; }
             int first = Mathf.Clamp(_first, 0, frames.Length - 1);
@@ -58,7 +60,10 @@ namespace HiddenHarbours.Player
                 _sr.enabled = false;
                 return;
             }
-            _sr.transform.position = new Vector3(_pos.x, _pos.y, 0f);
+            // On the art's pixel grid when asked (the water's, at the sheet's pixels per metre), so its pixels land
+            // on the water's pixels and never between them.
+            Vector2 at = onArtGrid ? RodPresenterMath.SnapToArtGrid(_pos, frames[frame].pixelsPerUnit) : _pos;
+            _sr.transform.position = new Vector3(at.x, at.y, 0f);
             // The order is the owner's (EffectSorting.RodSplashOrder: by the side of the fisher it lands on).
             if (sorted && _sr.sortingOrder != sortingOrder) _sr.sortingOrder = sortingOrder;
             _sr.sprite = frames[frame];

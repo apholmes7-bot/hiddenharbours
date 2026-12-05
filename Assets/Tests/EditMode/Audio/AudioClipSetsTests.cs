@@ -126,6 +126,21 @@ namespace HiddenHarbours.Tests.Audio
         }
 
         [Test]
+        public void CatchStingLevelAndGap_StayThePublicSetsTunables()
+        {
+            var publicSet = NewSet();
+            publicSet.CatchStingGain = 0.4f;
+            publicSet.CatchStingMinGapSeconds = 0.6f;
+            var privateSet = NewSet();
+            privateSet.CatchStingGain = 1f;
+            privateSet.CatchStingMinGapSeconds = 0f;
+
+            var merged = Make(AudioClipSets.Overlay(publicSet, privateSet, out _));
+            Assert.AreEqual(0.4f, merged.CatchStingGain, "the sting's level is the public set's tunable");
+            Assert.AreEqual(0.6f, merged.CatchStingMinGapSeconds, "the sting's gap is the public set's tunable");
+        }
+
+        [Test]
         public void GitIgnore_CoversThePrivateFolderAndItsMeta()
         {
             // The editor's working directory is the project root, which is the repository root here.
