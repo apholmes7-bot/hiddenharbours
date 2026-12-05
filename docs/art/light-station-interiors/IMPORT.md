@@ -250,7 +250,7 @@ Legend:
 ### Upper storey (`--cells`)
 
 ```
-  4  # # # w w # # #
+  4  # # # # # # # #
   3  # n n n n n n #
   2  # n n n n n n #
   1  # n n n n n n #
