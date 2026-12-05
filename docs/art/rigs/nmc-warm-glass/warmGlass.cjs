@@ -44,6 +44,36 @@ const LAMP_TOUCH = 0.01;     // lamp records: emitter faces whose boxes touch (w
 const STRING_MIN = 3, STRING_BULB = 0.12, STRING_GAP = 2, STRING_TOL = 0.1;
 // a fire (a stove seen through a window) is neither glass nor a lamp: it is not painted and not recorded
 const isFire = (f, name) => !!f.fire || /^fire(:|$)/.test(name || '');
+// lamp kinds and the colour of the light each casts (hex): data for the game, which casts the light; the art never paints it.
+// Mixed as a real town is: sodium on the old waterfront, metal halide where work goes on at night, LED only on something new.
+const LAMP_KINDS = {
+  sodium: '#ff9a3c',        // high-pressure sodium: orange (older street lamps, wharf and yard floods)
+  metal_halide: '#e4ecff',  // metal halide: bright blue-white (the plant, the shipyard, the dealer lot, sports and work floods)
+  led: '#eef3ff',           // LED: clean cool white (newer fittings only: the marina, the resort, the fuel stop canopy)
+  fluorescent: '#e3f7e6',   // fluorescent: green-white (canopies, work sheds, shop interiors seen through glass)
+  incandescent: '#ffbd6e',  // incandescent: warm (porches, cottages, old shops)
+  neon: '#ff4a7a',          // neon: its own colour (this is only the fallback when a kit names none)
+  marker: '#ffffff',        // navigation and marker lights: red, green or white (by the lens; amber for a road clearance lamp)
+};
+const MARKER = { red: '#ff3a2a', green: '#2ee05a', white: '#ffffff', amber: '#ffb02a' };
+const STRING_COLOURS = ['#ffd08a'];   // a string's bulbs, repeating along it: all warm white unless a bake passes o.stringColours
+/* a lamp's kind from what its fitting is (the kit's face tag and emitter name, and its lens material) and where it is
+   (lights: 'work' for a site where work goes on at night, 'new' for a new build, otherwise the old town). Returns
+   { kind, colour, kindFrom, guessed? }: kindFrom says which rule chose it; guessed is set when no rule could tell. */
+function lampKind(L, lights) {
+  const t = String(L.fitting || '').toLowerCase(), m = String(L.material || '').toLowerCase(), e = String(L.emitter || '').toLowerCase(), sfx = e.split(':')[1] || '';
+  const at = (kind, why, colour) => ({ kind, colour: colour || LAMP_KINDS[kind], kindFrom: why + ' (' + (L.fitting || e || 'no tag') + ')' });
+  const placed = (why) => lights === 'new' ? at('led', why + ' on something new') : lights === 'work' ? at('metal_halide', why + ' where work goes on at night') : null;
+  if (/neon/.test(t + ' ' + m)) return at('neon', 'a neon fitting', L.neonColour);
+  if (/clearance|marker|nav\b|nav\.|beacon|anchor/.test(t)) { const c = Object.keys(MARKER).find(k => t.includes(k) || m.includes(k)) || 'white'; return at('marker', 'a marker light, ' + c + ' lens', MARKER[c]); }
+  if (/fluor|tube|canopy/.test(t)) return placed('a canopy or tube light') || at('fluorescent', 'a canopy or tube light');
+  if (/bulb|string|festoon/.test(t)) return placed('a string-light bulb') || at('incandescent', 'a string-light bulb');
+  if (/flood|intake|outbound|gable|dock|yard|pack|bay|mast|street|pole/.test(t + ' ' + sfx)) return placed('a flood') || at('sodium', 'a flood on the old waterfront');
+  if (sfx && sfx !== 'door' && sfx !== 'porch') return placed('a wall pack') || at('sodium', 'a wall pack on the old waterfront');
+  if (/door|porch|entry|public|staff|service/.test(t + ' ' + sfx)) return placed('a door lamp') || at('incandescent', 'a door or porch lamp');
+  if (/sign|name|board/.test(t)) return placed('a lamp over a sign') || at('incandescent', 'a lamp over a painted sign');
+  return Object.assign(placed('a lamp the kit does not name') || at('incandescent', 'a lamp the kit does not name'), { guessed: true });
+}
 
 // FNV-1a, 32 bit: the deterministic choice per window
 function fnv(s) { let x = 0x811c9dc5; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 0x01000193) >>> 0; } return x >>> 0; }
@@ -144,19 +174,21 @@ function paint(id, w, h, mask, o) {
    centre in metres in the piece's model frame (the same in every facing), size: [dx, dy, dz] m, atPx: that centre projected
    into this picture with the frame's own camera (sub-pixel, top-left origin), visible: whether any of its pixels shows, px } */
 function frameLamps(fr, isLampPx) {
-  const faces = fr.mdl.faces, EM = fr.mdl.EM, C = fr.C, gb = fr.gb, L = [], r2 = (v) => Math.round(v * 100) / 100 + 0, r1 = (v) => Math.round(v * 10) / 10 + 0;
+  const faces = fr.mdl.faces, EM = fr.mdl.EM, TAGS = fr.mdl.TAGS || [], MI = fr.mdl.MI || [], MN = Array.isArray(MI) ? MI : Object.keys(MI).sort((p, q) => MI[p] - MI[q]), C = fr.C, gb = fr.gb, L = [], r2 = (v) => Math.round(v * 100) / 100 + 0, r1 = (v) => Math.round(v * 10) / 10 + 0;
   for (let fi = 0; fi < faces.length; fi++) { const f = faces[fi]; if (!f.ei || levelOfEmitter(EM[f.ei]) || isFire(f, EM[f.ei])) continue; const b = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity];
     for (const p of f.v) for (let k = 0; k < 3; k++) { if (p[k] < b[k]) b[k] = p[k]; if (p[k] > b[k + 3]) b[k + 3] = p[k]; } L.push({ fi, ei: f.ei, b }); }
   const par = L.map((_, i) => i), find = (i) => { while (par[i] !== i) i = par[i] = par[par[i]]; return i; }, T = LAMP_TOUCH;
   const touch = (a, b) => a[0] <= b[3] + T && b[0] <= a[3] + T && a[1] <= b[4] + T && b[1] <= a[4] + T && a[2] <= b[5] + T && b[2] <= a[5] + T;
   for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) if (touch(L[i].b, L[j].b)) { const a = find(i), c = find(j); if (a !== c) par[Math.max(a, c)] = Math.min(a, c); }
   const G = new Map(), ofFace = new Map();
-  for (let i = 0; i < L.length; i++) { const r = find(i); if (!G.has(r)) G.set(r, { b: [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity], em: new Map(), px: 0 }); const g = G.get(r);
+  for (let i = 0; i < L.length; i++) { const r = find(i); if (!G.has(r)) G.set(r, { b: [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity], em: new Map(), tg: new Map(), mt: new Map(), px: 0 }); const g = G.get(r);
+    const fc = faces[L[i].fi], tg = TAGS[fc.ti] || '', mt = MN[fc.mi] || ''; g.tg.set(tg, (g.tg.get(tg) || 0) + 1); g.mt.set(mt, (g.mt.get(mt) || 0) + 1);
     for (let k = 0; k < 3; k++) { g.b[k] = Math.min(g.b[k], L[i].b[k]); g.b[k + 3] = Math.max(g.b[k + 3], L[i].b[k + 3]); } g.em.set(EM[L[i].ei], (g.em.get(EM[L[i].ei]) || 0) + 1); ofFace.set(L[i].fi, g); }
   if (isLampPx) for (let i = 0; i < isLampPx.length; i++) if (isLampPx[i]) { const g = ofFace.get(gb.fid[i]); if (g) g.px++; }
   return [...G.values()].map(g => { const m = [0, 1, 2].map(k => (g.b[k] + g.b[k + 3]) / 2), xr = m[0] * C.ct - m[1] * C.st, yr = m[0] * C.st + m[1] * C.ct;
     const model = m.map(r2);
-    return { key: model.join(','), emitter: [...g.em.entries()].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0][0], model, size: [0, 1, 2].map(k => r2(g.b[k + 3] - g.b[k])),
+    const top = (M) => [...M.entries()].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0][0];
+    return { key: model.join(','), emitter: top(g.em), fitting: top(g.tg), material: top(g.mt), model, size: [0, 1, 2].map(k => r2(g.b[k + 3] - g.b[k])),
       atPx: [r1(C.ox + xr * C.S), r1(C.oy - (yr * C.se + m[2] * C.ce) * C.S)], visible: g.px > 0, px: g.px }; })
     .sort((a, b) => a.model[0] - b.model[0] || a.model[1] - b.model[1] || a.model[2] - b.model[2]);
 }
@@ -182,7 +214,7 @@ function stringsOf(lamps) {
     if (lo(lamps[m[0]], lamps[m[m.length - 1]]) > 0) m = m.slice().reverse(); m.forEach(k => used.add(k));
     const A = lamps[m[0]], B = lamps[m[m.length - 1]], N = m.length;
     const sag = Math.max(0, ...m.map((k, t) => A.model[2] + (B.model[2] - A.model[2]) * t / (N - 1) - lamps[k].model[2]));
-    return { key: A.key + '|' + B.key, emitter: A.emitter, ends: [A.model, B.model], bulbs: N, spacing: r2(Math.hypot(B.model[0] - A.model[0], B.model[1] - A.model[1]) / (N - 1)),
+    return { key: A.key + '|' + B.key, emitter: A.emitter, fitting: A.fitting, material: A.material, ends: [A.model, B.model], bulbs: N, spacing: r2(Math.hypot(B.model[0] - A.model[0], B.model[1] - A.model[1]) / (N - 1)),
       sag: r2(sag), size: A.size, atPx: [A.atPx, B.atPx], visible: m.some(k => lamps[k].visible), px: m.reduce((t, k) => t + lamps[k].px, 0) }; })
     .sort((p, q) => p.ends[0][0] - q.ends[0][0] || p.ends[0][1] - q.ends[0][1] || p.ends[1][0] - q.ends[1][0] || p.ends[1][1] - q.ends[1][1]);
   return { lamps: lamps.filter((_, k) => !used.has(k)), strings };
@@ -204,14 +236,17 @@ function lampsOf(w, h, isLamp) {
 const levelOfEmitter = (name) => !name ? 0 : name === 'rooflight' ? 2 : /^win(:|$)/.test(name) ? 1 : 0;
 /* from a CoastalPass light render { w, h, rgba, frame | fr }: the frame's emitter tags name the panes, its face ids key the
    windows; the frame's other emitters (lamp lenses, lanterns, sign lamps, string-light bulbs) are returned as lamp and
-   string records, never painted; a fire is neither */
+   string records, never painted, each with its kind and light colour (lampKind; o.lights: 'work' | 'new' | the old town); a
+   fire is neither */
 function glowOf(id, R, o) {
   const fr = R.frame || R.fr, gb = fr.gb, EM = fr.mdl.EM, W = R.w, H = R.h, N = W * H, mask = new Uint8Array(N), keys = new Int32Array(N).fill(-1), other = new Uint8Array(N);
   if (fr.W !== W || fr.H !== H) throw new Error('warmGlass: the frame is ' + fr.W + 'x' + fr.H + ', the picture ' + W + 'x' + H);
   const lv = EM.map(levelOfEmitter);
   for (let i = 0; i < N; i++) { if (!gb.a[i] || !R.rgba[i * 4 + 3]) continue; const e = gb.em[i]; if (!e) continue; if (lv[e]) { mask[i] = lv[e]; keys[i] = gb.fid ? gb.fid[i] : -1; } else other[i] = 1; }
   const g = paint(id, W, H, mask, Object.assign({ keys, rgba: R.rgba }, o));
-  const S = stringsOf(frameLamps(fr, other)); g.lamps = S.lamps; g.strings = S.strings;
+  const S = stringsOf(frameLamps(fr, other)), lights = (o && o.lights) || 'old';
+  g.lamps = S.lamps.map(L => Object.assign(L, lampKind(L, lights)));
+  g.strings = S.strings.map(T => { const k = lampKind(T, lights); return Object.assign(T, { kind: k.kind, colours: ((o && o.stringColours) || STRING_COLOURS).slice(), kindFrom: k.kindFrom }); });
   return g;
 }
 /* from a pane mask you already have (e.g. a material's pixels in a rig with no emitters) */
@@ -230,4 +265,4 @@ function fromPictures(id, day, night, o) {
     const g = paint(id, day.w, day.h, mask, { rgba: n }); g.lamps = lampsOf(day.w, day.h, other); return g; }
   return paint(id, day.w, day.h, mask, { rgba: n });
 }
-module.exports = { RAMP, HEXES, WARM_FROM, STEPS, TREAT, BLIND_DEPTH, GAP, MIN_CURTAIN, MIN_BLIND, PARTED_W, PARTED_K, DRAPE_H, UNFRAMED, SPECK_MIN, LAMP_TOUCH, STRING_MIN, STRING_BULB, STRING_GAP, STRING_TOL, fnv, bandOf, bandsFor, paint, frameLamps, stringsOf, isFire, lampsOf, glowOf, fromMask, fromPictures, isLit, levelOfEmitter };
+module.exports = { RAMP, HEXES, WARM_FROM, STEPS, TREAT, BLIND_DEPTH, GAP, MIN_CURTAIN, MIN_BLIND, PARTED_W, PARTED_K, DRAPE_H, UNFRAMED, SPECK_MIN, LAMP_TOUCH, LAMP_KINDS, MARKER, STRING_COLOURS, lampKind, STRING_MIN, STRING_BULB, STRING_GAP, STRING_TOL, fnv, bandOf, bandsFor, paint, frameLamps, stringsOf, isFire, lampsOf, glowOf, fromMask, fromPictures, isLit, levelOfEmitter };
