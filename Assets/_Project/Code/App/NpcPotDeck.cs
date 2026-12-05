@@ -31,6 +31,14 @@ namespace HiddenHarbours.App
         private const float StandEpsilonMeters = 0.001f;
         private const float FacingEpsilonDegrees = 0.5f;
         private const float StarboardDegrees = 90f;
+        // A crate is drawn in front of her when its foot is this much nearer the camera than hers (world metres).
+        private const float CrateInFrontEpsilonMeters = 0.001f;
+        // How far a crate behind her is set back along the camera axis so it draws before her at her own order.
+        // A drawing-order nudge only: an orthographic camera does not change size with depth.
+        private const float CrateBehindDepthMeters = 0.01f;
+        private const string OccludedSpriteShader = "HiddenHarbours/DeckOccludedSprite";
+        private static readonly int DeckOccluderIdProperty = Shader.PropertyToID("_HHDeckOccluderId");
+        private static readonly int DeckOccluderIdTopProperty = Shader.PropertyToID("_HHDeckOccluderIdTop");
 
         private readonly NpcPotDayDef _def;
         private readonly MooredBoat _hull;
@@ -45,6 +53,13 @@ namespace HiddenHarbours.App
         private readonly Vector2[] _crateStand;
         private readonly Vector2[][] _slotDeck;        // each stowed animal's deck point, per grade
         private readonly SpriteRenderer[] _crateBoxes; // the crate itself, when the Def stows as crates
+        private readonly int[] _crateSlots;            // each crate's deck-occupant slot on her hull, or -1
+        private readonly float[] _crateIdWritten;      // the occluder id last written to each crate
+        private readonly SpriteRenderer _worn;         // the skipper's renderer: the order everything aboard keys off
+        private readonly int _restOrder;               // the order the catch and crates were made at
+        private IDeckOccupantSlots _crateSlotHost;     // the slot table the crates hold their claims in
+        private Material _crateMaterial;               // the occludable sprite material, owned here
+        private MaterialPropertyBlock _block;
         private readonly IBoatHullPresenter _resolvedHull;   // found once at binding; the host's live one wins
         private BoatHullPresenterHost _host;
         private Vector3 _inHandDeck;                         // hull-local metres, z above the keel
@@ -101,18 +116,23 @@ namespace HiddenHarbours.App
             _crates = new SpriteRenderer[grades][];
             _slotDeck = new Vector2[grades][];
             _crateBoxes = new SpriteRenderer[grades];
+            _crateSlots = new int[grades];
+            _crateIdWritten = new float[grades];
             _shown = new int[grades];
 
             _root = new GameObject("NpcPotDeck_" + def.Id);
             _root.transform.SetParent(hull.transform, worldPositionStays: false);
 
             SpriteRenderer worn = skipper != null ? skipper.GetComponent<SpriteRenderer>() : null;
+            _worn = worn;
             int layer = worn != null ? worn.sortingLayerID : 0;
             // The catch takes its carrier's order: the skipper's when she is there, else the band's Y-sort at
             // the boat's waterline pivot (ADR 0059 step 2; no fixed order in the band's low floor).
             int order = worn != null
                 ? worn.sortingOrder
                 : EffectSorting.OrderAt(SortedEffect.NpcCatch, hull.transform.position.y);
+            _restOrder = order;
+            bool crates = def.StowAsCrates && (def.LandingCrateSprite != null || HasDeckCrateArt(def));
 
             for (int g = 0; g < grades; g++)
             {
@@ -123,10 +143,17 @@ namespace HiddenHarbours.App
                 int rows = (capacity + perRow - 1) / perRow;
                 _crates[g] = new SpriteRenderer[capacity];
                 _slotDeck[g] = new Vector2[capacity];
-                if (def.StowAsCrates && def.LandingCrateSprite != null)
+                _crateSlots[g] = -1;
+                _crateIdWritten[g] = -1f;
+                if (crates)
                 {
+                    // Drawn at the game's own pixel size, at the facing of her drawn heading (Place), standing on
+                    // her sole: the art's pivot is the ground under the crate. Her hull hides what of it her near
+                    // side stands in front of, as it hides her skipper (the deck-occupant seam).
                     _crateBoxes[g] = Make($"CrateBox{g}", crate, layer, order);
-                    _crateBoxes[g].sprite = def.LandingCrateSprite;   // drawn at the game's own pixel size
+                    _crateBoxes[g].sprite = CrateFacing(def, 0f);
+                    Material occludable = CrateMaterial();
+                    if (occludable != null) _crateBoxes[g].sharedMaterial = occludable;
                 }
                 for (int j = 0; j < capacity; j++)
                 {
@@ -137,12 +164,16 @@ namespace HiddenHarbours.App
                     _crates[g][j] = Make($"Crate{g}_{j}", at, layer, order);   // the lay sprite, at its own size
                 }
             }
-            _inHand = Make("InHand", _rail, layer, order + 1);
+            // Over her and over a crate she is stowing it in (a crate in front of her takes her order plus one).
+            _inHand = Make("InHand", _rail, layer, order + 2);
             _stand = _helm;
         }
 
         public void Dispose()
         {
+            ReleaseCrateSlots();
+            if (_crateMaterial != null) Object.Destroy(_crateMaterial);
+            _crateMaterial = null;
             if (_root != null) Object.Destroy(_root);
             if (_hull != null) StandAt(_helm);
             if (_skipper != null)
@@ -313,16 +344,107 @@ namespace HiddenHarbours.App
                 Vector2 at = DrawnDeckPoint(boat, hull, _inHandDeck, fallbackHeading) + _inHandScreenOffset;
                 SetWorld(_inHand, at);
             }
+            float heading = hull != null ? hull.DrawnHeadingDegrees() : fallbackHeading;
+            Vector2 feet = DrawnDeckPoint(boat, hull, OnTheSole(_stand), fallbackHeading);
+            int herOrder = _worn != null ? _worn.sortingOrder : _restOrder;
             for (int g = 0; g < _crates.Length; g++)
             {
                 // The crate boxes are stood even while empty: three transforms, and where a crate is drawn is
                 // then always readable (the proofs ask it at any heading).
                 if (_crateBoxes[g] != null)
-                    SetWorld(_crateBoxes[g], DrawnDeckPoint(boat, hull, OnTheSole(_crateStand[g]), fallbackHeading));
+                    PlaceCrate(g, boat, hull, fallbackHeading, heading, feet, herOrder);
                 for (int j = 0; j < _crates[g].Length; j++)
                     if (_crates[g][j].enabled)
                         SetWorld(_crates[g][j], DrawnDeckPoint(boat, hull, OnTheSole(_slotDeck[g][j]), fallbackHeading));
             }
+        }
+
+        /// <summary>
+        /// Stands one crate on her sole as she is drawn this frame: the facing nearest her drawn heading (it is
+        /// stowed square to her hull), its foot on the drawn deck point, in front of her or behind her by where
+        /// its foot is against hers, and cut where her own near side stands in front of it (the occupant seam).
+        /// </summary>
+        private void PlaceCrate(int g, Vector2 boat, IBoatHullPresenter hull, float fallbackHeading, float heading,
+                                Vector2 feet, int herOrder)
+        {
+            SpriteRenderer box = _crateBoxes[g];
+            Vector3 sole = OnTheSole(_crateStand[g]);
+            Vector2 at = DrawnDeckPoint(boat, hull, sole, fallbackHeading);
+            bool inFront = at.y < feet.y - CrateInFrontEpsilonMeters;
+            Transform t = box.transform;
+            float z = _hull.transform.position.z + (inFront ? 0f : CrateBehindDepthMeters);
+            t.SetPositionAndRotation(new Vector3(at.x, at.y, z), Quaternion.identity);
+            int order = inFront ? herOrder + 1 : herOrder;
+            if (box.sortingOrder != order) box.sortingOrder = order;
+            Sprite facing = CrateFacing(_def, heading);
+            if (box.sprite != facing) box.sprite = facing;
+
+            IDeckOccupantSlots slots = hull != null ? hull.DeckOccupants : null;
+            if (!box.enabled || slots == null)
+            {
+                ReleaseCrateSlot(g);
+                return;
+            }
+            if (_crateSlotHost != null && !ReferenceEquals(_crateSlotHost, slots)) ReleaseCrateSlots();
+            _crateSlotHost = slots;
+            if (_crateSlots[g] < 0) _crateSlots[g] = slots.Claim(_crateBoxes[g]);
+            if (_crateSlots[g] < 0) { WriteCrateOccluder(g, 0f, 0f); return; }   // refused: drawn uncut, never half-hidden
+            slots.Set(_crateSlots[g], _crateBoxes[g], sole, true);
+            WriteCrateOccluder(g, slots.OccluderId(_crateSlots[g]), slots.OccluderIdTop);
+        }
+
+        /// <summary>The crate picture for a drawn hull heading: the deck sheet's facing nearest it, else the
+        /// landing crate at every heading.</summary>
+        public static Sprite CrateFacing(NpcPotDayDef def, float headingDegrees)
+        {
+            if (def == null) return null;
+            if (!HasDeckCrateArt(def)) return def.LandingCrateSprite;
+            int n = def.DeckCrateFacings.Length;
+            return def.DeckCrateFacings[IsoFacing.HeadingToFacingIndex(headingDegrees, n, 0f)];
+        }
+
+        private static bool HasDeckCrateArt(NpcPotDayDef def)
+        {
+            Sprite[] f = def.DeckCrateFacings;
+            if (f == null || f.Length == 0) return false;
+            for (int i = 0; i < f.Length; i++) if (f[i] == null) return false;
+            return true;
+        }
+
+        /// <summary>A missing shader is never fatal: the crates keep the default sprite material and draw uncut.</summary>
+        private Material CrateMaterial()
+        {
+            if (_crateMaterial != null) return _crateMaterial;
+            Shader shader = Shader.Find(OccludedSpriteShader);
+            if (shader == null) return null;
+            _crateMaterial = new Material(shader) { hideFlags = HideFlags.HideAndDontSave };
+            return _crateMaterial;
+        }
+
+        private void WriteCrateOccluder(int g, float id, float top)
+        {
+            SpriteRenderer box = _crateBoxes[g];
+            if (box == null || _crateIdWritten[g] == id) return;
+            _block ??= new MaterialPropertyBlock();
+            box.GetPropertyBlock(_block);
+            _block.SetFloat(DeckOccluderIdProperty, id);
+            _block.SetFloat(DeckOccluderIdTopProperty, top);
+            box.SetPropertyBlock(_block);
+            _crateIdWritten[g] = id;
+        }
+
+        private void ReleaseCrateSlot(int g)
+        {
+            if (_crateSlots[g] < 0) return;
+            _crateSlotHost?.Release(_crateSlots[g], _crateBoxes[g]);
+            _crateSlots[g] = -1;
+            WriteCrateOccluder(g, 0f, 0f);
+        }
+
+        private void ReleaseCrateSlots()
+        {
+            for (int g = 0; g < _crateSlots.Length; g++) ReleaseCrateSlot(g);
+            _crateSlotHost = null;
         }
 
         /// <summary>The crate box for <paramref name="grade"/>, or null when the Def does not stow as crates.</summary>

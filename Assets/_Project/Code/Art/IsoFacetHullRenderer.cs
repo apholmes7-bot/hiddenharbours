@@ -1430,6 +1430,10 @@ namespace HiddenHarbours.Art
     /// <summary>Shared metadata layout for the hull branch. Older setup callers keep full Bayer.</summary>
     public static class IsoFacetRampMeta
     {
+        /// <summary>The weight the shader reads as "no dither": the threshold is the half step, so a
+        /// pixel takes the NEARER of its two ramp steps (flat stepped tones).</summary>
+        public const float FlatWeight = 0f;
+
         public static Vector4 Pack(int length, int offset, float[] weights, int index)
             => new Vector4(length, offset, weights != null && index < weights.Length ? weights[index] : 1f, 0f);
     }

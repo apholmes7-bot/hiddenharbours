@@ -10,7 +10,7 @@
    },
    {
     "path": "nmc-set-pieces-kit/lib/coastalPass.js",
-    "sha256Lf": "041b0bc32040c10a1bafc57da1d3f19e76047285c2b802861cff67caca5b166d"
+    "sha256Lf": "bc6066038cfe002900f2a813dee4592a3ade32f8a13c5eeeb0f27132b53584da"
    },
    {
     "path": "plaza-stores/nmcStores.js",
@@ -1386,17 +1386,17 @@
   "CmbMarina_FuelPump_gas.png": {
    "w": 33,
    "h": 53,
-   "sha256": "8e7d561f3f6d6bd6c9421d6c7f1b6109446c829dbc11e3eadf6e689c465d278c"
+   "sha256": "6d135f9eb3f4857e25f974664b45adff5ae2979bbdfbc505d7d56e008f9f2359"
   },
   "CmbMarina_FuelPump_diesel.png": {
    "w": 33,
    "h": 53,
-   "sha256": "b690c1ff103a9e7bf9cf907ff8742749781e0518f342c0c4e68cc3115497f7d3"
+   "sha256": "8b8b0f56ad3f18d95a46d45f8e4e3e84f63f34abb6549f7eb495cb4e7dc3ed4c"
   },
   "CmbMarina_FuelLocker.png": {
    "w": 106,
    "h": 78,
-   "sha256": "f98eab81302bccbe99e5c0b12336d77f54fc4981e52ce38235cd08ed7d5fbb4a"
+   "sha256": "9f700cb38461ae96a586b576459df3e3484f6e30a18347e01f776128c6d1c71e"
   },
   "CmbMarina_FuelLocker_glow.png": {
    "w": 106,
@@ -1406,17 +1406,17 @@
   "CmbMarina_DockCart.png": {
    "w": 36,
    "h": 52,
-   "sha256": "0e1ae4395bed97381b81195b4804b3ad584e50cb051d01656c56c589817d115e"
+   "sha256": "9c5ef1f9bb3b05679fc737d28eec93a7e1d7701e0f0ff931eedc316d9884019a"
   },
   "CmbMarina_PostSign.png": {
    "w": 46,
    "h": 58,
-   "sha256": "ac5ce2386996bb427fbaa9e7f17b15101ea529bffb8cb05f1e0358fbb3817828"
+   "sha256": "500c44fac08c5db143e189f2a4e2a560ebbd6d50128f354ae9a216e6609ef72a"
   },
   "CmbMarina_Office.png": {
    "w": 466,
    "h": 327,
-   "sha256": "03a115bebb2617c97ff00f93967e26b5da37742713ce65be453f62bf18954f98"
+   "sha256": "49ea0c600123a8c7912f8a32746311905a0829af550f636bb5db8f44730bd85e"
   },
   "CmbMarina_Office_glow.png": {
    "w": 466,
@@ -1426,7 +1426,7 @@
   "CmbMarina_Washrooms.png": {
    "w": 214,
    "h": 219,
-   "sha256": "7c93617ee0763906bd923a78eb20f95ed1b2d745aff8234f0d659f272daa6673"
+   "sha256": "32fa670f415aa4dc0690c0dc33bf537288d8dc4faa1d15e6141aaa0a18910e55"
   },
   "CmbMarina_Washrooms_glow.png": {
    "w": 214,
@@ -1436,7 +1436,7 @@
   "CmbMarina_BoatShed.png": {
    "w": 798,
    "h": 547,
-   "sha256": "de12da4565ad926a6eeb6acebe7a8501341bacbf5962ad0a306e9aed74fb8cb2"
+   "sha256": "4dde7c3b42d16a9663c1709004cc6f30e38f5ebdae6eeac3f15b89b67ae1f9cb"
   },
   "CmbMarina_BoatShed_glow.png": {
    "w": 798,
@@ -1446,22 +1446,22 @@
   "CmbMarina_Cradle.png": {
    "w": 78,
    "h": 164,
-   "sha256": "0a1781c38ea57ac0f4a90772f1238a988acb6ca066b6b8d5d8ba57444d34e6a1"
+   "sha256": "0dcf8b7ac17e460e185687b53b5b5da3f8ae5c27cc6d44fba9c5df73f8e34601"
   },
   "CmbMarina_JackStands.png": {
    "w": 82,
    "h": 110,
-   "sha256": "4ae61810dc436e8cc43094c12d8b103559bd3526415dc66ec9169e4f9f9a339a"
+   "sha256": "fde303d4cffef7e78cb943533a2da66a960669f2990b6cbee3838774812ac661"
   },
   "CmbMarina_TravelLift.png": {
    "w": 217,
    "h": 394,
-   "sha256": "07dd3c1ea83e90b8a8936539a9197e24d787b4e9f5f63a2167741a467f2c127d"
+   "sha256": "979b1139f413c5a16f38de7fc4ed3282ca5263a835e756ce9364cac76829a64f"
   },
   "CmbMarina_Flagpole.png": {
    "w": 65,
    "h": 234,
-   "sha256": "fd7268e69ad6bc6a70e888632899ff5c85b2c3ccf6073c5ba74a88766e589185"
+   "sha256": "9f77f967c5f0069633d1c29d86433f77bc07693adaa50c431841b20bf8787653"
   }
  },
  "sidecars": {

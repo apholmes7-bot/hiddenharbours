@@ -85,7 +85,7 @@ namespace HiddenHarbours.Economy
             int n = 0;
             var items = hold.Items;
             for (int i = 0; i < items.Count; i++)
-                if (items[i].SpeciesId == speciesId && spoil.IsSellable(items[i])) n++;
+                if (items[i].SpeciesId == speciesId && MaySell(items[i], in spoil)) n++;
             return n;
         }
 
@@ -123,7 +123,7 @@ namespace HiddenHarbours.Economy
             for (int i = 0; i < items.Count && taken < quantity; i++)
             {
                 CatchItem it = items[i];
-                if (it.SpeciesId != speciesId || !spoil.IsSellable(it)) continue;
+                if (it.SpeciesId != speciesId || !MaySell(it, in spoil)) continue;
                 if (!marketRead)
                 {
                     supply = market != null ? market.SupplyOf(it.Category) : 0f;
@@ -164,7 +164,7 @@ namespace HiddenHarbours.Economy
             for (int i = 0; i < items.Count; i++)
             {
                 CatchItem it = items[i];
-                if (sold >= quantity || it.SpeciesId != speciesId || !spoil.IsSellable(it))
+                if (sold >= quantity || it.SpeciesId != speciesId || !MaySell(it, in spoil))
                 {
                     keep.Add(it);
                     continue;
@@ -214,7 +214,7 @@ namespace HiddenHarbours.Economy
             for (int i = 0; i < items.Count; i++)
             {
                 CatchItem it = items[i];
-                if (!spoil.IsSellable(it)) { keep.Add(it); continue; }   // rubbish: refused, stays aboard
+                if (!MaySell(it, in spoil)) { keep.Add(it); continue; }   // rubbish: refused, stays aboard
 
                 float baseSupply = market != null ? market.SupplyOf(it.Category) : 0f;
                 float demand = market != null ? market.DemandFor(it.Category) : 1f;
@@ -239,6 +239,15 @@ namespace HiddenHarbours.Economy
         }
 
         // ---- helpers ------------------------------------------------------------------------
+
+        /// <summary>
+        /// May a buyer take this unit? It must not have gone off (<see cref="SpoilContext.IsSellable"/>), and it
+        /// must be the player's own: a catch held under someone else's licence (the old fisher's lobster,
+        /// <see cref="UnderLicence"/>) is his, so no counter, shop, buyer or market takes it (owner ruling
+        /// 2026-12-04). It stays in the container, priced at nothing, until it goes back to him.
+        /// </summary>
+        public static bool MaySell(in CatchItem item, in SpoilContext spoil)
+            => spoil.IsSellable(item) && !UnderLicence.IsHoldersCatch(item.SpeciesId, GameServices.Licenses);
 
         // IHold exposes only Clear()/TryAdd() (no partial remove), so rebuild the hold with the
         // keepers: snapshot, clear, re-add. Cheap — holds are a handful of units.

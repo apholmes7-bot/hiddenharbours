@@ -10,7 +10,7 @@
    },
    {
     "path": "nmc-set-pieces-kit/lib/coastalPass.js",
-    "sha256Lf": "041b0bc32040c10a1bafc57da1d3f19e76047285c2b802861cff67caca5b166d"
+    "sha256Lf": "bc6066038cfe002900f2a813dee4592a3ade32f8a13c5eeeb0f27132b53584da"
    },
    {
     "path": "plaza-stores/nmcStores.js",
@@ -876,22 +876,22 @@
   "CmbShore_BankFace_1.png": {
    "w": 632,
    "h": 101,
-   "sha256": "7e1fe98cbee67089f873dd92f10de0d482cdbbd3a71953170d85ce303b005d89"
+   "sha256": "d64635ca613fe427546cce7a11e55272226f7c8a7e19b04c5b0cab37f8bdf821"
   },
   "CmbShore_BankFace_2.png": {
    "w": 636,
    "h": 106,
-   "sha256": "2eba9fcce9334ab12527023489a414c22276a444991d787b35f23971e11b1536"
+   "sha256": "ffc7622ed1269989e871279cee54154a020076b6b21e2b217154b22a4cb31062"
   },
   "CmbShore_BankFace_3.png": {
    "w": 638,
    "h": 101,
-   "sha256": "82480b3f44f5e66317f4dfad3d08f993ce10e1ecd1b29dcb0688a687cb359405"
+   "sha256": "d975b8c8ce69eafb6229bfc53233adcd97f62a57af7a641153279c2c40607f78"
   },
   "CmbShore_BeachStairs.png": {
    "w": 295,
    "h": 125,
-   "sha256": "e2bb02d237dd9ab72e4bdf852bf947c0b72f8aac161bec51cdc0e10d14e21994"
+   "sha256": "2830815e80896a8838d1e5ab4e24475408775dabf36e8a994739215aaff4dc3b"
   },
   "CmbShore_BeachTowel_A.png": {
    "w": 28,
@@ -906,17 +906,17 @@
   "CmbShore_BeachUmbrella_A.png": {
    "w": 62,
    "h": 62,
-   "sha256": "c00a0801efd5bb400ece945edc9cbc6c67a7c2b602aec390ccb83137bbd2cda4"
+   "sha256": "5f2f6544adf242097da6b63650c057ad46d81c7f35a14048c78c9c20634d2448"
   },
   "CmbShore_BeachUmbrella_B.png": {
    "w": 62,
    "h": 62,
-   "sha256": "0fb537203a00492c340c23346862ef1bd1809bdd9f738898fa5839ac93fd23ba"
+   "sha256": "a5bc7477d344a6de87b57788bee43a1d50e35d550bd9e5e7de13c8d7ba39e1d1"
   },
   "CmbShore_Canteen.png": {
    "w": 214,
    "h": 195,
-   "sha256": "983288d6ddb8d99ed38547d890728a5fb48cb01ad6c344d7b6cbbc26e8b6b7b9"
+   "sha256": "a8769f70d131fdb86e26dc369ae734f9918c4f4006285767a87b33a21de72f34"
   },
   "CmbShore_Canteen_glow.png": {
    "w": 214,
@@ -926,7 +926,7 @@
   "CmbShore_ChangeHut_1.png": {
    "w": 146,
    "h": 134,
-   "sha256": "b81fde8f20af10669268517f306d4485a2a13c36e4bba72a9426bb75469c3c65"
+   "sha256": "b451d07e614c9eaf0d9e972d14a94258cd47306d309ead09995d02753a3418d4"
   },
   "CmbShore_ChangeHut_1_glow.png": {
    "w": 146,
@@ -936,7 +936,7 @@
   "CmbShore_ChangeHut_2.png": {
    "w": 146,
    "h": 152,
-   "sha256": "335e3bb7f496cd1095093b622722de714f10a765b9d41dbbb8ec1809d0907720"
+   "sha256": "866a7d14aaa6adcfc2408bfda8f6ac2d63b69080a10fd0e2662f6b9e3c89eeb5"
   },
   "CmbShore_ChangeHut_2_glow.png": {
    "w": 146,
@@ -946,37 +946,37 @@
   "CmbShore_DuneFence.png": {
    "w": 6,
    "h": 157,
-   "sha256": "f4677539eae96a2b901166c0ba69086eefc7e26f62e3ce9029be72b9dc9aefc1"
+   "sha256": "d562a0425c7d0d3cb4ce95190cec19dc9666c1279e93dec3f06a2d268a07d1b0"
   },
   "CmbShore_Ledge_0.png": {
    "w": 123,
    "h": 73,
-   "sha256": "6384868006b07be7098e1c04faf35e45966a772b9fd744b1032ccaf025948f5a"
+   "sha256": "d0b407dfd942db17f749736fa337761b3a3d596c5cf76412e2608889a35de585"
   },
   "CmbShore_Ledge_1.png": {
    "w": 159,
    "h": 57,
-   "sha256": "7c1eb993b15b684b555d1377abbc7df6c710fc4595075cd6fffc7cc4edc4f07e"
+   "sha256": "348319350ffc73687bb870c0515128516654c0356ab1ae1d751eb082ade30dc8"
   },
   "CmbShore_Ledge_2.png": {
    "w": 130,
    "h": 62,
-   "sha256": "31d05274e386aae3eb345834b4ad8aa7d4b21a8099ddf7619261fe91e9841b62"
+   "sha256": "7a5aa3f47183bbf5986c7e4738d9e4f4ed5aa8c8fcea93fcd28553247b536a23"
   },
   "CmbShore_LifeguardChair.png": {
    "w": 48,
    "h": 96,
-   "sha256": "2bbdf4a8edb2b34bacb86174660a01222a57b8a375317c8b505fed916886b7b9"
+   "sha256": "29aa70dd62f281ea9f4da0c3ffc911644c2d8aaf76b54380c1718c20759b8c28"
   },
   "CmbShore_SwimBuoy.png": {
    "w": 18,
    "h": 168,
-   "sha256": "78c60b17ad8fd8fc12dc2b97d96e99b7a5819d1cc769aa13a822a159b554d269"
+   "sha256": "12ad6cb3c4299781cc082f03d0d1abc2ecb02e37b20e3b46e69da85fb6389ef7"
   },
   "CmbShore_SwimBuoy_end.png": {
    "w": 18,
    "h": 19,
-   "sha256": "01df4bc72a3518a87e2bdfaffeaf5b5037fc8461d3b265401c95985982f175c1"
+   "sha256": "4677defc96e52d761d727ea6431135f5a89926039e71c53faa9b61dab95ef099"
   }
  },
  "sidecars": {

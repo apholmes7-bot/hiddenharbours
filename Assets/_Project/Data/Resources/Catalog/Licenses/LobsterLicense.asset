@@ -21,7 +21,8 @@ MonoBehaviour:
   FeeRecoveryUsedFlag: 
   FeeRecoverySellerId: 
   FeeRecoveryNote: 
-  PermittedSpeciesIds: []
+  PermittedSpeciesIds:
+  - fish.lobster
   Catalog:
     Listed: 0
     Section: 0

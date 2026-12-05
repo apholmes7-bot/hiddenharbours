@@ -1596,10 +1596,11 @@ namespace HiddenHarbours.Core
                  "guarded): a new game starts with these, and an existing save gets them on its first " +
                  "load after the pots-are-owned update — so nobody is ever stranded potless mid-loop. " +
                  "Each entry names an authored TrapDef by stable id with a count. Owner-tunable; every " +
-                 "FURTHER pot is bought at the shipwright (the P2 money wheel).")]
+                 "FURTHER pot is bought at the shipwright (the P2 money wheel).\n\n" +
+                 "No lobster pots here (owner ruling 2026-12-04): the first lobster pots come from the old " +
+                 "St Peters fisher once the dory is mended (Resources/Arrangements), fished under his licence.")]
         public PotStarterEntry[] StarterPotKit =
         {
-            new PotStarterEntry("trap.lobster", 2),
             new PotStarterEntry("trap.crab", 1),
         };
 
