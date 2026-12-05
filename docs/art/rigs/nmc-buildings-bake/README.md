@@ -11,7 +11,6 @@ PR 1276 merges, and is described below.
 | `../nmc-fish-plant-kit/nmcFishPlant.js` | The fish plant model (#1203), baked exactly as drawn. |
 | `../nmc-community-hall-kit/nmcCommunityHall.js` | The parish hall model (new). It draws through the plant kit's rasteriser and light, using the set pieces kit's ramps. |
 | `bake.cjs` | Writes the sprites below, their `.meta` files and one sidecar per building. A re-bake keeps the GUIDs and sprite ids. |
-| `wharf-despeckle.cjs` | The eleven wharf building sheets (`NmcWharf_*.png`) re-baked with the plant kit's pixel pass, so they carry no specks (owner ruling 12-05). It re-renders each facing from the unchanged wharf rig and refuses unless that matches the committed cell. Re-run it after any editor re-bake of the wharf buildings, until the pass moves into the wharf rig. |
 | `contact-sheet.cjs` | The review sheet: 1x and 2x, roof on and roof hidden, beside the wharf cold store. It also draws massing proposals for the two wholesalers. These are review props only, not kit pieces. |
 
 Run from the repository root (Node 18+, built-ins only; the sheet also needs Chrome):
@@ -72,15 +71,6 @@ The plant now bakes despeckled (the kit's own render). Its boards carry goosenec
 for the game to light; no lamp light is painted into the art. It has no night picture of its own: the warm window glass
 at night comes from the shared warm-glass pass. The full import list, including the lamp anchors and the interior
 pieces, is `docs/art/nmc-fish-plant-import-list.md`.
-
-## The wharf buildings without speckle
-
-`node docs/art/rigs/nmc-buildings-bake/wharf-despeckle.cjs` (or `--check` to write nothing). Sizes, crops, pivots, sprite
-rects and `.meta` files do not change; only the pixels inside each silhouette and `pngBytes` in `Buildings.json` do.
-What it cannot do: the wharf rig draws roof corrugation finer than a pixel, so after the pass a roof still carries short
-diagonal dashes and some dotted seam lines. Flattening those needs the rig's roof texture changed. The rig's files are
-pinned by `wharf-building-kit-v2/SHA256SUMS.txt`, whose own hash a C# intake test holds
-(`WharfBuildingPass2IntakeTests`), so that change needs the pin moved too.
 
 ## Known limits
 
