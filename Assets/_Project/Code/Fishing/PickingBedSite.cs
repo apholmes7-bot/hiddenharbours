@@ -1,0 +1,243 @@
+using HiddenHarbours.Core;
+using UnityEngine;
+
+namespace HiddenHarbours.Fishing
+{
+    /// <summary>
+    /// <b>One mussel or oyster bed on the shore</b>, the thing he walks up to at low water and presses the
+    /// interact verb on. It hosts the already-tested rule (<see cref="PickingBedSession"/>) and adds nothing
+    /// to it: the tide gate, stock, regrowth, licence release and the weight roll are all the session's.
+    ///
+    /// <para><b>One press, one shellfish, into his hand.</b> The pick goes through Core's
+    /// <see cref="ICatchHands"/>, exactly as a dug clam does (<see cref="ClamDig"/>): the shellfish is in his
+    /// free hand, and he stows it in the bucket with the carry verb as he does a clam. Where no hands are
+    /// published (EditMode, a bare art scene) it falls back to the bucket he carries
+    /// (<see cref="GameServices.PlayerHold"/>), the same fallback the clam dig keeps, so nothing is ever
+    /// dropped.</para>
+    ///
+    /// <para><b>The tide decides when it is a thing to act on.</b> <see cref="IsAvailable"/> is true only
+    /// while the deterministic water level (Core <see cref="IEnvironmentService.WaterLevelAt"/>) is below the
+    /// bed's authored <see cref="PickingBedDef.UncoveredBelowMetres"/>, the bed has stock, and he has a hand
+    /// free for a catch. That last condition is what lets the bed claim
+    /// <see cref="InteractPriority.ToolTarget"/>: with a bucket held, the press picks into the other hand,
+    /// and once a shellfish is in hand the bed steps aside so the same press stows it.</para>
+    ///
+    /// <para><b>Positions.</b> The bed's position is content (<see cref="PickingBedDef.Position"/>, region
+    /// metres). The site stands at that point under its <see cref="PickingBedHost"/>, and the player's world
+    /// position is taken into the host's frame before the session compares the two.</para>
+    ///
+    /// <para><b>Seams.</b> Core only: environment, clock, hands, licences, current region and the EventBus.
+    /// No Player, World or Economy class is referenced (rule 4).</para>
+    /// </summary>
+    public sealed class PickingBedSite : MonoBehaviour, IInteractable
+    {
+        /// <summary>The one word on the interact prompt.</summary>
+        public const string PickVerb = "Pick";
+
+        [SerializeField] private PickingBedDef _bed;
+        [SerializeField] private SpriteRenderer _marker;
+
+        private bool _markerCovered;
+        private bool _markerStateKnown;
+
+        /// <summary>The bed this site hosts.</summary>
+        public PickingBedDef Bed => _bed;
+
+        /// <summary>The marker renderer (may be null when the bed has no stand-in art).</summary>
+        public SpriteRenderer Marker => _marker;
+
+        /// <summary>Wire the site in one call (host / tests).</summary>
+        public void Configure(PickingBedDef bed, SpriteRenderer marker)
+        {
+            _bed = bed;
+            _marker = marker;
+            _markerStateKnown = false;
+            RefreshMarker();
+        }
+
+        // ---- the rule, through Core ---------------------------------------------------------------------
+
+        private static double NowSeconds()
+        {
+            IGameClock clock = GameServices.Clock;
+            return clock != null ? clock.TotalSeconds : 0.0;
+        }
+
+        /// <summary>The world session's one session for this bed, or null with no bed or no tide.</summary>
+        public PickingBedSession Session => _bed == null ? null
+            : PickingBedRegistry.SessionFor(_bed, GameServices.Environment, GameServices.SecondsPerDay, NowSeconds());
+
+        /// <summary>The region he is in. Before any region reports (EditMode, a bare scene) the bed's own
+        /// region stands in, the fallback <see cref="GameServices.CurrentRegionId"/> asks consumers to use.</summary>
+        public string ActiveRegionId => string.IsNullOrEmpty(GameServices.CurrentRegionId)
+            ? (_bed != null ? _bed.RegionId : null) : GameServices.CurrentRegionId;
+
+        /// <summary>A world position in the bed's own (region) frame: the host's local space.</summary>
+        public Vector2 ToBedFrame(Vector2 world)
+        {
+            Transform frame = transform.parent;
+            return frame != null ? (Vector2)frame.InverseTransformPoint(world) : world;
+        }
+
+        /// <summary>Preview a pick from <paramref name="worldPosition"/> now. Changes nothing.</summary>
+        public PickingBedCheck CheckFrom(Vector2 worldPosition)
+        {
+            PickingBedSession session = Session;
+            if (session == null) return new PickingBedCheck(PickingBedStatus.TideUnavailable, 0);
+            return session.Check(ActiveRegionId, ToBedFrame(worldPosition), NowSeconds(),
+                GameServices.Licenses);
+        }
+
+        /// <summary>
+        /// One press: one shellfish into his hand (or bucket, with no hands), or a sentence saying why not.
+        /// Returns the session's result. Public so EditMode can drive it without the resolver.
+        /// </summary>
+        public PickingBedCheck TryPick(Vector2 worldPosition)
+        {
+            PickingBedSession session = Session;
+            if (session == null)
+            {
+                Say(_bed == null ? "This bed has no shellfish data." : "The tide for this shore is unavailable.");
+                return new PickingBedCheck(PickingBedStatus.TideUnavailable, 0);
+            }
+
+            double now = NowSeconds();
+            Vector2 at = ToBedFrame(worldPosition);
+            ILicenseService licences = GameServices.Licenses;
+            PickingBedCheck preview = session.Check(ActiveRegionId, at, now, licences);
+            if (!preview.CanPick)
+            {
+                Say(preview.Reason);
+                return preview;
+            }
+            // Picking is steady work, not a heave: the gate's settings decide whether it can ever refuse.
+            if (!EffortGate.TryBegin(EffortClass.Moderate)) return preview;
+
+            PickingBedCheck result = session.TryPick(ActiveRegionId, at, now, ResolveHands(), licences);
+            // A release without a licence already said its own line (UnlicensedCatch.ReleaseAndSay).
+            if (result.Kept)
+                Debug.Log($"[PickingBed] {_bed.Id}: picked one; {result.Remaining} left.");
+            else if (result.Status != PickingBedStatus.ReleasedUnlicensed)
+                Say(result.Reason);
+            RefreshMarker();
+            return result;
+        }
+
+        /// <summary>His hands if they are published; otherwise the bucket he carries, as the clam dig does.</summary>
+        private static ICatchHands ResolveHands()
+        {
+            ICatchHands hands = GameServices.CatchHands;
+            if (hands != null) return hands;
+            IHold bucket = GameServices.PlayerHold;
+            return bucket != null ? new HoldCatchHands(bucket) : null;
+        }
+
+        /// <summary>Is a hand free for a catch? No published hands reads true (the bucket fallback decides).</summary>
+        public static bool HasHandForCatch(ICarrier hands)
+        {
+            if (hands == null) return true;
+            if (hands is IHandsCarrier two && two.Slots != null)
+                return !two.Slots.SpansBoth && !two.Slots.Holds(HandLoad.Catch);
+            ICarriable held = hands.Carried;
+            return held == null || HandSlots.LoadOf(held) != HandLoad.Catch;
+        }
+
+        /// <summary>Is the bed bare right now? No environment reads as covered (the safe default).</summary>
+        public bool IsUncoveredNow()
+        {
+            IEnvironmentService env = GameServices.Environment;
+            return _bed != null && env != null && _bed.IsUncoveredAt(env.WaterLevelAt(NowSeconds()));
+        }
+
+        private void Say(string message)
+        {
+            EventBus.Publish(new DevNotice(message));
+            Debug.Log($"[PickingBed] {message}");
+        }
+
+        // ---- the marker ---------------------------------------------------------------------------------
+
+        private void Update() => RefreshMarker();
+
+        /// <summary>Put the marker above or under the water as the tide covers the bed. Only writes on change.</summary>
+        public void RefreshMarker()
+        {
+            if (_marker == null || _bed == null) return;
+            bool covered = !IsUncoveredNow();
+            if (_markerStateKnown && covered == _markerCovered) return;
+            _markerCovered = covered;
+            _markerStateKnown = true;
+            _marker.sortingOrder = covered ? _bed.MarkerSortingOrderCovered : _bed.MarkerSortingOrderUncovered;
+        }
+
+        // ---- the interact seam --------------------------------------------------------------------------
+
+        /// <inheritdoc/>
+        public string Id => _bed != null ? _bed.Id : $"pickingbed#{GetEntityId()}";
+
+        /// <inheritdoc/>
+        public Vector2 WorldPosition => transform.position;
+
+        /// <summary>The bed's authored reach.</summary>
+        public float ReachMeters => _bed != null ? _bed.ReachMetres : 0f;
+
+        /// <summary>A work-site, gated by <see cref="IsAvailable"/> so it never outranks putting things down
+        /// when there is no hand to pick into.</summary>
+        public int Priority => InteractPriority.ToolTarget;
+
+        /// <summary>Walked to, not sailed to.</summary>
+        public InteractContext Contexts => InteractContext.OnFoot;
+
+        /// <summary>A bed at his feet needs no facing, like the clam hole.</summary>
+        public bool RequiresFacing => false;
+
+        /// <summary>Bare, in this region, with stock, and a hand free for the shellfish.</summary>
+        public bool IsAvailable
+        {
+            get
+            {
+                if (_bed == null || !string.Equals(ActiveRegionId, _bed.RegionId, System.StringComparison.Ordinal)) return false;
+                if (!IsUncoveredNow() || !HasHandForCatch(GameServices.Hands)) return false;
+                PickingBedSession session = Session;
+                return session != null && session.RemainingAt(NowSeconds()) > 0;
+            }
+        }
+
+        /// <inheritdoc/>
+        public string VerbLabel => PickVerb;
+
+        /// <inheritdoc/>
+        public void Interact(in InteractActor actor) => TryPick(actor.Position);
+
+        private void OnEnable()
+        {
+            Interactables.Register(this);
+            _markerStateKnown = false;
+        }
+
+        private void OnDisable() => Interactables.Unregister(this);
+
+        /// <summary>
+        /// The bucket as a pair of hands, for contexts with no hands published. A shellfish offered here goes
+        /// straight into the bucket and announces <see cref="FishCaught"/>, which is what that event means
+        /// (a catch entered a hold). Nothing can be taken back out through it.
+        /// </summary>
+        public sealed class HoldCatchHands : ICatchHands
+        {
+            private readonly IHold _hold;
+
+            public HoldCatchHands(IHold hold) => _hold = hold;
+
+            public bool TryPutInHand(in CatchItem item)
+            {
+                if (_hold == null || _hold.UsedUnits >= _hold.CapacityUnits || !_hold.TryAdd(item)) return false;
+                EventBus.Publish(new FishCaught(item));
+                return true;
+            }
+
+            public bool TryTakeFromHand(out CatchItem item) { item = default; return false; }
+
+            public bool TryPeekHand(out CatchItem item) { item = default; return false; }
+        }
+    }
+}
