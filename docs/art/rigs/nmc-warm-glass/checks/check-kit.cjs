@@ -47,6 +47,15 @@ const PANE = ['shade', 'edge', 'mid', 'centre'].map(k => WG.RAMP[k]), STEP = { [
   const S = WG.stringsOf(L), got = S.strings.map(t => t.bulbs + '@' + t.ends.map(e => e[0] + ',' + e[1]).join('-')).join(' ');
   row(S.strings.length === 2 && got === '9@0,5-6,5 6@6,-1-6,5' && S.lamps.length === 10 && S.strings.every(t => t.sag > 0.25 && t.atPx.length === 2), 'rule.strings',
     'string lights become strings (two ends, a bulb count, a sag): ' + got + '; ' + S.lamps.length + ' lamps left as lamps (uneven, not bulbs, mixed emitters)'); }
+{ // lamp kinds: the fitting and the place choose the kind, and each kind its own hex
+  const k = (fitting, emitter, lights, material) => WG.lampKind({ fitting, emitter, material }, lights);
+  const cases = [[k('dock.lamp', 'lamp:bay0'), 'sodium'], [k('lamp.intake1.lens', 'lamp', 'work'), 'metal_halide'], [k('pole.flood', 'lamp', 'new'), 'led'],
+    [k('canopy.tube', 'lamp'), 'fluorescent'], [k('porch.lens', 'lamp'), 'incandescent'], [k('entry.lamp', 'lamp:front'), 'sodium'], [k('entry.lamp', 'lamp:door'), 'incandescent'],
+    [k('nav.red.lens', 'lamp'), 'marker'], [k('neon.open', 'lamp'), 'neon'], [k('mystery', 'lamp'), 'incandescent']];
+  const bad = cases.filter(([g, want]) => g.kind !== want || !/^#[0-9a-f]{6}$/.test(g.colour)).map(([g, want]) => want + '->' + g.kind);
+  const red = k('nav.red.lens', 'lamp').colour === WG.MARKER.red, guess = k('mystery', 'lamp').guessed === true && !k('porch.lens', 'lamp').guessed;
+  row(!bad.length && red && guess && Object.values(WG.LAMP_KINDS).every(h => /^#[0-9a-f]{6}$/.test(h)), 'rule.lampKinds',
+    bad.length ? 'wrong kinds: ' + bad.join(', ') : cases.length + ' fittings take their kinds (' + Object.keys(WG.LAMP_KINDS).join(', ') + '), each a hex; a red navigation lens is red; an unnamed fitting is flagged as guessed'); }
 { // picture mode finds the panes the tags find, on a re-rendered hall (no frame given)
   const BL = require('../lib/buildings.cjs'), b = BL.list().find(x => x.name === 'NmcCommunityHall_exterior'), c = BL.cellsOf(b, 1, 1)[0], r = BL.renderCell(b, c);
   const p = WG.fromPictures(b.name, { w: r.w, h: r.h, rgba: r.day }, { w: r.w, h: r.h, rgba: r.night });
@@ -119,6 +128,12 @@ for (const e of man.buildings) {
   row(sbad.length === 0, e.name + '.strings', sbad.length ? sbad.slice(0, 4).join('; ') : ST.length + ' string lights recorded as strings (' + ST.reduce((n, t) => n + t.bulbs, 0) + ' bulbs): two end points (metres, height, both ends’ pixels and pivot offsets per cell) and a bulb count each');
   const fires = L ? L.lamps.concat(ST).filter(a => /^fire(:|$)/.test(a.emitter)).length : 0;
   row(!!L && fires === 0, e.name + '.noFire', fires ? fires + ' fire entries recorded (a fire is not a lamp)' : 'no fire (stove) entry in the lamp record');
+  // every lamp a kind from the list and a hex colour; every string a non-empty list of hex colours (rounds 5 and 6)
+  const KINDS = Object.keys(WG.LAMP_KINDS), HEX = /^#[0-9a-f]{6}$/, kbad = [];
+  for (const a of (L ? L.lamps : [])) if (!KINDS.includes(a.kind) || !HEX.test(a.colour || '')) kbad.push(a.id + ' ' + a.kind + ' ' + a.colour);
+  for (const t of ST) { if (!KINDS.includes(t.kind)) kbad.push(t.id + ' kind ' + t.kind); if (!Array.isArray(t.colours) || !t.colours.length || !t.colours.every(c => HEX.test(c))) kbad.push(t.id + ' colours'); }
+  const kt = {}; for (const a of (L ? L.lamps : [])) kt[a.kind] = (kt[a.kind] || 0) + 1;
+  row(!!L && kbad.length === 0, e.name + '.lampKinds', kbad.length ? kbad.slice(0, 4).join('; ') : 'every lamp has a kind and a hex colour (' + (Object.entries(kt).map(([q, n]) => n + ' ' + q).join(', ') || 'no lamps') + ')' + (ST.length ? '; every string a colour list (' + ST.map(t => t.colours.join(' ')).join(' / ') + ')' : ''));
   // any three single lamps of one emitter and one bulb size, the middle one halfway between the other two, would be a string
   // left as bulbs: none may be
   let loose = 0; const LL = L ? L.lamps : [];

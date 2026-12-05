@@ -41,6 +41,7 @@ The day pictures must be pulled from LFS first:
 ```js
 const WG = require('../nmc-warm-glass/warmGlass.cjs');
 const glow = WG.glowOf('grocery_8f3fde', nightRender);     // a light pass render { w, h, rgba, frame } (NmcStores: { ..., fr })
+const glow = WG.glowOf('NmcFishPlant_exterior', nightRender, { lights: 'work' }); // a work site ('new' for a new build)
 const glow = WG.fromPictures('grocery_8f3fde', day, night, { isPane }); // or two pictures { w, h, rgba } of one size, no tags
 const glow = WG.fromMask('SetPiece_shed', w, h, mask, keys); // or a pane mask you already have (0 none, 1 window, 2 roof light)
 // glow = { w, h, rgba, labels, panes, windows, unframed, lamps, strings }: write glow.rgba as <day name>_glow.png beside the
@@ -50,7 +51,8 @@ const glow = WG.fromMask('SetPiece_shed', w, h, mask, keys); // or a pane mask y
 
 The one call a pull request with its own night pictures needs is the first line (or the second, with no tags):
 `WG.glowOf(name, nightRender)` on the render it already makes. Whatever that render paints for lamps, the overlay that
-comes back holds glass only.
+comes back holds glass only, and every lamp and string comes back with its kind and light colour (rule 10). Pass
+`{ lights: 'work' }` for a place where work goes on at night, `{ lights: 'new' }` for a new build.
 
 `glowOf` finds the panes from the light pass's own emitter tags (`gb.em`: `win`, `win:<anything>` is a window, `rooflight` a
 roof light) and keys each window by its glass face id (`gb.fid`), so one window makes the same choice from every facing.
@@ -166,11 +168,13 @@ it, and each string light as one string:
 
 ```
 { "schema": "hidden-harbours/nmc-lamps@1", "piece", "label", "day", "glow", "ppu": 32, "note", "frame",
-  "lamps": [ { "id": "lamp.0", "emitter": "lamp:door", "metres": [x, y], "height": z, "sizeMetres": [dx, dy, dz],
+  "lamps": [ { "id": "lamp.0", "emitter": "lamp:door", "fitting": "entry.lamp", "kind": "incandescent", "colour": "#ffbd6e",
+               "kindFrom": "a door or porch lamp (entry.lamp)", "metres": [x, y], "height": z, "sizeMetres": [dx, dy, dz],
                "kitLight": "light.staff_door",             // the fish plant and hall only: the kit's own light id, where it has one
                "cells": [ { "cell": 4, "rigDir": 4, "sprite": "<day sprite name>", "atPx": [px, py],
                             "fromPivotPx": [dx, dy], "shows": true }, ... ] }, ... ],
-  "strings": [ { "id": "string.0", "emitter": "lamp", "bulbs": 27, "spacingMetres": 0.75, "sagMetres": 0.35,
+  "strings": [ { "id": "string.0", "emitter": "lamp", "fitting": "lights.bulb", "kind": "incandescent", "colours": ["#ffd08a"],
+                 "kindFrom": "a string-light bulb (lights.bulb)", "bulbs": 27, "spacingMetres": 0.75, "sagMetres": 0.35,
                  "bulbSizeMetres": [dx, dy, dz],
                  "ends": [ { "metres": [x, y], "height": z }, { "metres": [x, y], "height": z } ],
                  "cells": [ { "cell": 4, "rigDir": 4, "sprite": "<day sprite name>", "atPx": [[px, py], [px, py]],
@@ -197,6 +201,35 @@ it, and each string light as one string:
 - Every other emitter that is not glass is a lamp, recorded with the kit's own emitter name (`lamp`, `lamp:door`,
   `lamp:front`, `lamp:bay0..2`): 35 lamps and 3 string lights (48 bulbs, all on the restaurant's patio) in all.
 - A fire is not recorded (the stoves inside the wharf sheds, `fire:stove`, which never show from outside).
+- **Kind and colour.** Every lamp has a `kind` and a hex `colour` (the light the game casts; the art never paints it), and
+  every string a `kind` and `colours`, a list that repeats bulb by bulb along it. `fitting` is the kit's own tag for the
+  lamp's faces and `kindFrom` the rule that chose the kind; `guessed: true` marks a lamp no rule could name. The kinds,
+  mixed as a real town is (sodium on the old waterfront, metal halide where work goes on at night, LED only on something
+  new):
+
+  | kind | colour | for |
+  |---|---|---|
+  | `sodium` | `#ff9a3c` | high-pressure sodium, orange: older street lamps, wharf and yard floods |
+  | `metal_halide` | `#e4ecff` | bright blue-white: the plant, the shipyard, the dealer lot, sports and work floods |
+  | `led` | `#eef3ff` | clean cool white: newer fittings only (the marina, the resort, the fuel stop canopy) |
+  | `fluorescent` | `#e3f7e6` | green-white: canopies, work sheds, shop interiors seen through glass |
+  | `incandescent` | `#ffbd6e` | warm: porches, cottages, old shops |
+  | `neon` | its own (fallback `#ff4a7a`) | a neon fitting |
+  | `marker` | red `#ff3a2a`, green `#2ee05a`, white `#ffffff` (amber `#ffb02a` for a road clearance lamp) | navigation and marker lights, by the lens |
+
+  `WG.lampKind` chooses, from the fitting's tag, its emitter name and its lens material, first match wins: a neon fitting;
+  a marker (`clearance`, `marker`, `nav`, `beacon`, `anchor`: the lens colour named in the tag or material); a canopy or
+  tube (fluorescent); a string bulb (incandescent); a flood (`flood`, `intake`, `outbound`, `gable`, `dock`, `yard`,
+  `pack`, `bay`, `mast`, `street`, `pole`: sodium) or a wall pack (an emitter `lamp:<x>` other than `door` or `porch`:
+  sodium); a door or porch lamp (`door`, `porch`, `entry`, `public`, `staff`, `service`: incandescent); a lamp over a
+  sign (`sign`, `name`, `board`: incandescent); otherwise incandescent, flagged `guessed`. Where work goes on at night
+  (`lights: 'work'`: here the fish plant and the shipyard) every one of these but a marker or neon is metal halide; on a
+  new build (`lights: 'new'`: none here) LED. A string's colours are all warm white (`#ffd08a`) unless a bake passes
+  `o.stringColours` (for example red, yellow, green, blue).
+- Here: 7 metal halide (the fish plant's floods and door lamps), 4 sodium (the cold store's front and three dock lamps),
+  20 incandescent (every door and porch lamp, and the lamps over the office's, restaurant's and fish market's painted
+  signs), 4 markers (the office trailer's amber clearance lamps); the restaurant's 3 strings are warm white. No lamp was
+  guessed.
 
 ## The overlays (all new files, beside their day pictures)
 
@@ -323,7 +356,8 @@ shore) have since reached `main` through another merge; they are still those ses
 The rule: the four glass tones are the light pass's `WARM[1..4]`; the band table; synthetic panes of 1 to 20 px give 1, 2
 and 3 steps as the table says; skewed panes (as a side wall draws them) under every treatment come out with no speck; the
 same id and position give the same pixels and another id hashes apart; made-up lamps group into the right string lights
-(two strings meeting at a pole) and leave uneven rows, lamps too big for bulbs and mixed emitters as lamps; picture mode
+(two strings meeting at a pole) and leave uneven rows, lamps too big for bulbs and mixed emitters as lamps; ten made-up
+fittings take their kinds, each kind a hex, a red navigation lens red and an unnamed fitting flagged as guessed; picture mode
 finds the same panes as the tags. Per
 overlay, from its pixels: size equal to the day picture; the day picture's pixels unchanged; alpha 0 or 255 only; **glass
 only** (every lit pixel one of the four glass tones: no lamp lens, sign light or light pool, no gradient); no keyline
@@ -335,6 +369,7 @@ ground; every cell's pixel position inside that cell, its pivot offset equal to 
 that shows sitting on an opaque day pixel; every string light held as a string (two ends with metres and a height, a bulb
 count of 3 or more, a spacing that agrees with the ends, both ends' pixels inside each cell with their pivot offsets); **no
 fire entry**; **no string light left as single bulbs** (no three single lamps of one emitter and one bulb size with one
-halfway between the other two); its text-asset `.meta`. `sources.json` pins every script and record.
+halfway between the other two); **every lamp a kind from the list and a hex colour, every string a non-empty list of
+hex colours**; its text-asset `.meta`. `sources.json` pins every script and record.
 `--rebake` re-renders all seventeen and requires the committed overlays and lamp records byte for byte (the lamp record
 refuses to be written unless the model's origin lands on the sprite pivot in every cell).
