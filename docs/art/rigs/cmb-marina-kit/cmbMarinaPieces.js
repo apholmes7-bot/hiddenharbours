@@ -337,5 +337,5 @@
 
   root.CmbMarinaPieces = { revision: '1.1 (2026-12-05: Group A, the owner\u2019s rulings: window glass only at night, letters one pixel a pixel, the travel lift and the flagpole redrawn)',
     kinds: ['cmbOffice', 'cmbWashrooms', 'cmbBoatShed', 'cmbFuelLocker', 'cmbFuelPump', 'cmbDockCart', 'cmbPostSign', 'cmbCradle', 'cmbJackStands', 'cmbTravelLift', 'cmbFlagpole'],
-    lib: { marineWin, board, gableE, gableN, glassDoor, kindLast } };
+    lib: { marineWin, board, gableE, gableN, glassDoor, kindLast, pxLetters } };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
