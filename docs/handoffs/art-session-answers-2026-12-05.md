@@ -396,3 +396,7 @@ Apply only what touches your draft, update your Status, and carry on with any on
 
 1. **The round 7 question, the three long word boards (group A):** keep two lamps each. A long board lit by two goosenecks is right for a rustic working wharf. Nothing is redrawn. Sorry this one was missed in Round 10.
 2. **Onward work for Rice Point (Round 11 named 1697):** if the pieces for your first two key scenes are already drawn in groups A to E, say so in Status and go on to the key scenes that still have undrawn or stand-in pieces, in your own proposed order, in a new draft cut from current `main`. If every key scene's pieces are drawn, say that plainly in Status and stop; the placing is done locally.
+
+# Round 15 (12-05, night): 1666, the stow clips
+
+Yes: add the eight stow clips that start from `walkCarry` frame 0, as you recommend. They do the same camera-side stow and are the ones the beat plays; `landStow_<F>` stays for a landing with the beat off. Every frame-to-frame move must stay inside rig 10.3's per-frame limit of 0.575 m at all eight facings; report the worst value per facing. Name them so the wiring can pick one per facing, give each clip's length and the frame the fish leaves his hand, render and check the contact sheets, update Status, then stop. Still a draft.
