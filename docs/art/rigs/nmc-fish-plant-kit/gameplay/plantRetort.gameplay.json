@@ -2,7 +2,7 @@
  "schema": "hidden-harbours/nmc-set-piece@1",
  "generatedBy": "NmcFishPlant 1.1.0",
  "kit": "NmcFishPlantFitOut 1.0.0",
- "derivedFromRigSha256": "e8f838f98a8e5eace32809b6205ee1fc4754897f3590b7f243db56348b81b4fa",
+ "derivedFromRigSha256": "b47d041fb24672c20277c86cc975bd86671ada82884028e108036a059da5e72e",
  "derivedFromFitOutSha256": "e5b12b491fdb66eb7e3456af9cfc76d579cabd9ce23a5d2dcaef3e72cf59b21a",
  "key": "plantRetort",
  "id": "prop.nmc_plant_retort",

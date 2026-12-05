@@ -23,8 +23,9 @@
    building and is lit by gooseneck lamps, so the south board carries three goosenecks on its frame and the east gable
    board two, each published in anchors().lights. The loading face gets dock shelters (black seal curtains round I1 and
    I2) and pit levellers in the I1 and I2 thresholds (drawn in the cutaway and behind an open door; the hinged lips that
-   bridge the 0.5 m bumper gap are the dock apron's, plantDock o.levellers). The interior working pieces and the wharf
-   conveyor are the companion kit's (nmcFishPlantFitOut.js), drawn through this one. The owner's pixel law (no mixels,
+   bridge the 0.5 m bumper gap are the dock apron's, plantDock o.levellers). Sign frames are light painted trim and the goosenecks
+   galvanised: no dark border round a board (owner ruling 12-05), the board parts from its frame and the wall by tone.
+   The interior working pieces are the companion kit's (nmcFishPlantFitOut.js), drawn through this one. The owner's pixel law (no mixels,
    flat stepped tones, no dither) is in render: every piece of this kit carries pixelPass 'despeckle' (see despeckle), so any
    host that bakes through render gets it. relight reads o.lights as the lamp list only when it is an array (the gate's and
    the yard light's option lights: true is not lamps). */
@@ -136,10 +137,10 @@
   // below the rim (it emits). Returns the lamp's point, for anchors().lights.
   function gooseneck(out, x, y, z, dx, dy, reach, tag) {
     const P = (s, h) => [x + dx * s * reach, y + dy * s * reach, z + h], px = Math.abs(dy) > 0.5 ? 0.07 : 0.03, py = Math.abs(dy) > 0.5 ? 0.03 : 0.07;
-    box(out, x - px, x + px, y - py, y + py, z - 0.09, z + 0.09, 'iron', tag + '.plate');
+    box(out, x - px, x + px, y - py, y + py, z - 0.09, z + 0.09, 'galv', tag + '.plate');
     const arc = [[0, 0], [0.02, 0.3], [0.12, 0.55], [0.4, 0.68], [0.7, 0.62], [0.92, 0.42], [1, 0.28]];   // up off the frame, over, and down at the board
-    for (let k = 0; k + 1 < arc.length; k++) stick(out, P(arc[k][0], arc[k][1]), P(arc[k + 1][0], arc[k + 1][1]), 0.05, 'iron', tag + '.arm');
-    const E = P(1, 0.28); cyl(out, E[0], E[1], E[2] - 0.17, E[2] + 0.03, 0.19, 0.06, 10, 'navy', tag + '.shade');
+    for (let k = 0; k + 1 < arc.length; k++) stick(out, P(arc[k][0], arc[k][1]), P(arc[k + 1][0], arc[k + 1][1]), 0.05, 'galv', tag + '.arm');
+    const E = P(1, 0.28); cyl(out, E[0], E[1], E[2] - 0.17, E[2] + 0.03, 0.19, 0.06, 10, 'galv', tag + '.shade');
     cyl(out, E[0], E[1], E[2] - 0.24, E[2] - 0.15, 0.09, 0.09, 8, 'lampW', tag + '.lamp', false, 'lamp');
     return [E[0], E[1], E[2] - 0.2];
   }
@@ -253,13 +254,13 @@
         // the public door's little porch roof, the lettering board over it (blank), the notice board beside it (blank)
         box(out, UX(-2.9), UX(-5.1), yS, yS + 1.25, 2.66, 2.74, 'red', 'porch.roof'); for (const u of [-3.0, -5.0]) stick(out, [UX(u), yS + 0.04, 2.0], [UX(u), yS + 1.15, 2.66], 0.06, 'iron', 'porch.bracket');
         const ySg = yS + 0.56, FC = [[UX(-7.6), ySg + 0.07, 3.36], [UX(-0.6), ySg + 0.07, 3.36], [UX(-0.6), ySg + 0.07, 3.96], [UX(-7.6), ySg + 0.07, 3.96]];
-        box(out, UX(-0.5), UX(-7.7), ySg, ySg + 0.06, 3.28, 4.04, 'navy', 'sign.frame'); F(out, FC.slice(), 'board', 0.25, 'words.nmc_fish_plant');
+        box(out, UX(-0.5), UX(-7.7), ySg, ySg + 0.06, 3.28, 4.04, 'trim', 'sign.frame'); F(out, FC.slice(), 'board', 0.25, 'words.nmc_fish_plant');
         for (const u of [-7.2, -4.1, -1.0]) { stick(out, [UX(u), ySg - 0.02, 3.2], [UX(u), ySg - 0.02, 4.0], 0.06, 'iron', 'sign.post'); stick(out, [UX(u), ySg - 0.02, 3.9], [UX(u), ySg - 0.9, 3.42], 0.05, 'iron', 'sign.stay'); }
         words.push({ id: 'words.nmc_fish_plant', text: o.text || '', corners: FC.slice().reverse(), note: 'the board standing on the lean-to\u2019s eave over the public door; the business has no name yet, blank in pictures' });
         // 1.1.0: three goosenecks on the board's top rail, bowed out over its face and looking back down at it
         for (const [k, u] of [[1, -6.9], [2, -4.1], [3, -1.3]]) signLamps.push({ id: 'light.sign_' + k, at: gooseneck(out, UX(u), ySg + 0.03, 4.0, 0, 1, 0.5, 'sign.lamp' + k), kind: 'gooseneck sign lamp, looking down at the south board' });
         const NB = [[UX(-1.9), yS + 0.05, 1.2], [UX(-0.9), yS + 0.05, 1.2], [UX(-0.9), yS + 0.05, 2.0], [UX(-1.9), yS + 0.05, 2.0]];
-        box(out, UX(-0.84), UX(-1.96), yS, yS + 0.04, 1.14, 2.06, 'wood', 'notice.frame'); F(out, NB.slice(), 'board', 0.2, 'words.nmc_fish_plant_notice');
+        box(out, UX(-0.84), UX(-1.96), yS, yS + 0.04, 1.14, 2.06, 'trim', 'notice.frame'); F(out, NB.slice(), 'board', 0.2, 'words.nmc_fish_plant_notice');
         words.push({ id: 'words.nmc_fish_plant_notice', text: '', corners: NB.slice().reverse(), note: 'the delivery hours board by the door; the game’s to letter' });
         // windows: the lobby, three on the office, two on the staff room, a high one on the changing room, a louvre on services
         const win = (u0, u1, z0, z1, id, mull) => winY(out, yS, 1, UX(u1), UX(u0), z0, z1, id, 'trim', mull);
@@ -309,7 +310,7 @@
         for (const y of [cy0 + 0.1, -10.4, -4, 2.9]) stick(out, [xE, y, 3.75], [xE - 2.8, y, cz - 0.06], 0.08, 'iron', 'canopy.bracket');
         // the gable's lettering board (blank) and the floodlight at the peak
         const GB = [[xE - 0.07, 1.2, 5.75], [xE - 0.07, -7.2, 5.75], [xE - 0.07, -7.2, 6.75], [xE - 0.07, 1.2, 6.75]];
-        box(out, xE - 0.06, xE, -7.3, 1.3, 5.68, 6.82, 'navy', 'gable.sign.frame'); F(out, GB.slice(), 'board', 0.05, 'words.nmc_fish_plant_gable');
+        box(out, xE - 0.06, xE, -7.3, 1.3, 5.68, 6.82, 'trim', 'gable.sign.frame'); F(out, GB.slice(), 'board', 0.05, 'words.nmc_fish_plant_gable');
         words.push({ id: 'words.nmc_fish_plant_gable', text: o.text || '', corners: GB.slice(), note: 'the board on the east gable, toward the gate and Route 91; blank in pictures' });
         for (const [k, y] of [[1, -5.1], [2, -0.9]]) signLamps.push({ id: 'light.gable_sign_' + k, at: gooseneck(out, xE - 0.06, y, 6.78, -1, 0, 0.5, 'gable.sign.lamp' + k), kind: 'gooseneck sign lamp, looking down at the east gable board' });
         lampE(out, xE, YC, 7.15, 'lamp.gable');
@@ -451,7 +452,7 @@
       stick(out, [0, -6.1, 2.5], [0, -6.1, 4.6], 0.09, 'galv', 'gate.lamp.pole'); stick(out, [0, -6.1, 4.6], [0, -5.2, 4.75], 0.07, 'galv', 'gate.lamp.arm'); box(out, -0.16, 0.16, -5.45, -4.95, 4.66, 4.78, 'iron', 'gate.lamp.hood'); box(out, -0.11, 0.11, -5.38, -5.02, 4.56, 4.66, 'lampW', 'gate.lamp.lens', { em: 'lamp' });
       // the board on the south return, toward the road (east, local -x): blank
       const BC = [[-0.09, 8.9, 1.0], [-0.09, 6.7, 1.0], [-0.09, 6.7, 1.75], [-0.09, 8.9, 1.75]], words = [];
-      if (f >= 3) { box(out, -0.08, -0.03, 6.62, 8.98, 0.94, 1.81, 'navy', 'gate.sign.frame'); F(out, BC.slice(), 'board', 0.05, 'words.nmc_fish_plant_gate'); words.push({ id: 'words.nmc_fish_plant_gate', text: '', corners: BC.slice(), note: 'the gate board, toward Route 91; the game’s to letter, blank in pictures' }); }
+      if (f >= 3) { box(out, -0.08, -0.03, 6.62, 8.98, 0.94, 1.81, 'trim', 'gate.sign.frame'); F(out, BC.slice(), 'board', 0.05, 'words.nmc_fish_plant_gate'); words.push({ id: 'words.nmc_fish_plant_gate', text: '', corners: BC.slice(), note: 'the gate board, toward Route 91; the game’s to letter, blank in pictures' }); }
       return { faces: out, mats: allMats(out), anchors: { gate: [0, 0, 0], postNorth: [0, -6.1, 0], postSouth: [0, 6.1, 0], inside: [3, 0, 0], outside: [-3, 0, 0], clear: [12, 2.5],
         lights: [{ id: 'light.gate', at: [0, -5.2, 4.58], kind: 'gate lamp on the north post' }], words, state: o.open ? 'open' : 'shut', note: 'clear is [metres between the posts, post height]; the opening is brief v [-6, 6] at u 26' } }; },
     notes: 'Stand it at dir 4 with its pivot on the gate centre, world (-215, -40). Open, the leaves lie along the court’s v = +6 and v = -6 lines, 6 m into the court (brief u [20, 26]). The court study’s swept paths are unproven against the open leaves: check them in the scene’s vehicle sequence.',
