@@ -270,6 +270,34 @@ namespace HiddenHarbours.Tests.RigBaking
             AssertFlat(flat, dither, w, h, $"{opts} dir {dir}");
         }
 
+        /// <summary>The shipyard kit (the 25 Shipyard/Iso sheets: five sites and twenty parts): no dither, no
+        /// weathering speckle, no pixel unlike all eight neighbours and no closed patch of one tone under
+        /// <c>FLAT_TONES.speck</c> px; the buffer and silhouette are the <c>{flat:false}</c> arm's, which still
+        /// speckles.</summary>
+        [TestCase("cradle", 3, "{}")]
+        [TestCase("shed", 6, "{}")]
+        [TestCase("smallYard", 1, "{pxPerM:32}")]
+        [TestCase("timberStack", 5, "{}")]
+        public void ShipyardKit_DrawsFlatByDefault_AndKeepsTheOldPictureAsTheAB(string key, int dir, string opts)
+        {
+            using IRigScriptHost host = RigScriptHostFactory.Create();
+            RigCatalog.InstallModule(host, RigCatalog.Get("shipyardIso"));
+            int speck = (int)host.EvaluateNumber("ShipyardIso.FLAT_TONES.speck");
+            Assert.That(host.EvaluateNumber("ShipyardIso.FLAT_TONES.on?1:0"), Is.EqualTo(1), "flat tones are the default");
+            Assert.That(speck, Is.GreaterThanOrEqualTo(4), "a speck is anything under four pixels");
+            host.Execute($"globalThis.__sf=ShipyardIso.render('{key}',{dir},{opts});");
+            host.Execute($"globalThis.__so=ShipyardIso.render('{key}',{dir},Object.assign({opts},{{flat:false}}));");
+            int w = (int)host.EvaluateNumber("__sf.w"), h = (int)host.EvaluateNumber("__sf.h");
+            Assert.That(host.EvaluateNumber("__so.w"), Is.EqualTo(w), $"{key}: the buffer never changes size");
+            Assert.That(host.EvaluateNumber("__so.h"), Is.EqualTo(h), $"{key}: the buffer never changes size");
+            byte[] flat = host.EvaluateBytes("__sf.data"), old = host.EvaluateBytes("__so.data");
+            Assert.That(Isolated(flat, w, h), Is.EqualTo(0), $"{key} dir {dir}: no pixel unlike all eight of its neighbours");
+            Assert.That(SmallLitPatches(flat, w, h, speck), Is.EqualTo(0), $"{key} dir {dir}: a closed patch under FLAT_TONES.speck px survives");
+            Assert.That(Isolated(old, w, h), Is.GreaterThan(100), $"{key} dir {dir}: the A/B arm still speckles");
+            for (int i = 3; i < flat.Length; i += 4)
+                Assert.That(flat[i] > 0, Is.EqualTo(old[i] > 0), $"{key} dir {dir}: flat tones never move the silhouette");
+        }
+
         static string YardPatches(string piece, int dir, string opts) =>
             SmallPatches(dir, opts, "YardIso").Replace("YardIso.frame(" + dir + ",", "YardIso.frame('" + piece + "'," + dir + ",");
 
