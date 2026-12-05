@@ -1,0 +1,188 @@
+{
+ "schema": "hidden-harbours/nmc-shore-piece@1",
+ "generatedBy": "nmc-shore-kit/bake.cjs, NmcShorePieces 0.1 (the shore kit, 12-04)",
+ "key": "NmcShore_driftLogs",
+ "piece": "driftLogs",
+ "kit": "NmcShoreLane (shore-lane/nmcShoreLaneProps.js), driftLogs",
+ "name": "Driftwood logs round the fire",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.nmc_south_shore",
+  "keyscene.nmc_shore_lane"
+ ],
+ "ids": [
+  "prop.nmc_south_shore_drift_logs",
+  "prop.nmc_shore_lane_drift_logs"
+ ],
+ "units": "metres, the piece’s own frame: +e east (right), +n north (away from the camera), +z up from its ground point (the pivot); the show face is south",
+ "sprite": {
+  "file": "NmcShore_driftLogs.png",
+  "w": 167,
+  "h": 124,
+  "pivotPx": [
+   82,
+   73
+  ],
+  "pivotUnity": [
+   0.491018,
+   0.41129
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "night": null
+ },
+ "bounds": {
+  "e": [
+   -2.533,
+   2.627
+  ],
+  "n": [
+   -2.51,
+   2.642
+  ],
+  "z": [
+   0,
+   0.776
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -1.6,
+     1.8
+    ],
+    [
+     1.4,
+     1.8
+    ],
+    [
+     1.4,
+     2.5
+    ],
+    [
+     -1.6,
+     2.5
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -2.6,
+     -1.4
+    ],
+    [
+     -1.85,
+     -1.4
+    ],
+    [
+     -1.85,
+     1.3
+    ],
+    [
+     -2.6,
+     1.3
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     1.9,
+     -1.1
+    ],
+    [
+     2.7,
+     -1.1
+    ],
+    [
+     2.7,
+     1.4
+    ],
+    [
+     1.9,
+     1.4
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -1.4,
+  "pivotYOffsetUnits": -0.9,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "stations": [
+  {
+   "id": "logN",
+   "verb": "sit",
+   "at": [
+    0,
+    2.1,
+    0.45
+   ],
+   "stand": [
+    0,
+    1.512
+   ],
+   "px": [
+    82,
+    18.774
+   ]
+  },
+  {
+   "id": "logW",
+   "verb": "sit",
+   "at": [
+    -2.2,
+    0,
+    0.45
+   ],
+   "stand": [
+    -1.584,
+    0
+   ],
+   "px": [
+    11.6,
+    61.969
+   ]
+  },
+  {
+   "id": "logE",
+   "verb": "sit",
+   "at": [
+    2.3,
+    0.1,
+    0.45
+   ],
+   "stand": [
+    1.656,
+    0.072
+   ],
+   "px": [
+    155.6,
+    59.912
+   ]
+  }
+ ],
+ "options": {},
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "faces": "S (dir 4)"
+}

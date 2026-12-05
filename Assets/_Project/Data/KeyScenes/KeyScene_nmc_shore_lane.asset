@@ -17,7 +17,7 @@ MonoBehaviour:
   RegionId: region.nine_mile_creek
   Source: HH-nmc-key-scenes-one-scene-reissue-3-2026-10-07, hh-nmc-key-scenes/scenes/keyscene.nmc_shore_lane/scene.json,
     58748 bytes, sha256 d08b233889c382252af5db995f7f0633169c6035657444f4a1151ca5bfc7c385
-  Placed: 0
+  Placed: 1
   Pieces:
   - Id: structure.nmc_shore_lane_6
     Kind: building
@@ -2014,4 +2014,33 @@ MonoBehaviour:
   - structure.nmc_plaza_dock_grocery
   - structure.nmc_plaza_dock_lumber
   - structure.nmc_apartments_2
-  PlacementIds: []
+  PlacementIds:
+  - structure.nmc_shore_lane_7
+  - structure.nmc_shore_lane_7_stairs
+  - structure.nmc_shore_lane_8
+  - structure.nmc_shore_lane_8_stairs
+  - prop.nmc_shore_lane_7_kayaks
+  - prop.nmc_shore_lane_7_beach_set
+  - prop.nmc_shore_lane_8_beds_n
+  - prop.nmc_shore_lane_8_beds_s
+  - prop.nmc_shore_lane_8_fence
+  - prop.nmc_shore_lane_8_shed
+  - prop.nmc_shore_lane_8_potting
+  - prop.nmc_shore_lane_8_compost
+  - prop.nmc_shore_lane_8_birdbath
+  - prop.nmc_shore_lane_8_line
+  - prop.nmc_shore_lane_mailboxes
+  - prop.nmc_shore_lane_7_bins
+  - prop.nmc_shore_lane_8_bins
+  - prop.nmc_shore_lane_sand_fence_01
+  - prop.nmc_shore_lane_sand_fence_02
+  - prop.nmc_shore_lane_sand_fence_03
+  - prop.nmc_shore_lane_sand_fence_04
+  - prop.nmc_shore_lane_fire
+  - prop.nmc_shore_lane_drift_logs
+  - prop.nmc_shore_lane_7_lamp
+  - prop.nmc_shore_lane_8_lamp
+  - prop.nmc_shore_lane_7_bikes
+  - prop.nmc_shore_lane_8_chairs
+  - prop.nmc_shore_lane_7_bed
+  - prop.nmc_shore_lane_8_bed

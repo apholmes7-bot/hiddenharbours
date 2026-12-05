@@ -17,7 +17,7 @@ MonoBehaviour:
   RegionId: region.nine_mile_creek
   Source: HH-nmc-key-scenes-one-scene-reissue-3-2026-10-07, hh-nmc-key-scenes/scenes/keyscene.nmc_landing/scene.json,
     17537 bytes, sha256 03c613163813228f615d81262435d77d092294da44be4a8d548f9ac088483cc8
-  Placed: 0
+  Placed: 1
   Pieces:
   - Id: structure.nmc_crossing_board
     Kind: setPiece
@@ -1211,4 +1211,16 @@ MonoBehaviour:
   - structure.nmc_plaza_dock_grocery
   - structure.nmc_plaza_dock_lumber
   - structure.nmc_apartments_2
-  PlacementIds: []
+  PlacementIds:
+  - structure.nmc_crossing_board
+  - prop.nmc_landing_life_ring
+  - prop.nmc_bar_stake_00
+  - prop.nmc_bar_stake_01
+  - prop.nmc_bar_stake_02
+  - prop.nmc_bar_stake_03
+  - prop.nmc_bar_stake_04
+  - prop.nmc_bar_stake_05
+  - prop.nmc_bar_stake_06
+  - prop.nmc_bar_stake_07
+  - prop.nmc_bar_stake_08
+  - prop.nmc_bar_stake_09
