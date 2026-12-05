@@ -27,6 +27,7 @@ const SHAPE_MIN_PX = 6;                                                  // flat
 const LINE_MIN_PX = 12;                                                  // ...and so is a one-pixel-thin run shorter than this (the crumbs a shadow edge leaves); a muntin or a rail is longer
 const SHARED_SPRITE = { fireRing: 'Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_fireRing_d0_a36bc7bf.png' }; // ruled 12-05: these rows use the shared picture; this bake's copy stays only until the placing step is run again
 const NIGHT_DIM_EVERY = 3, NIGHT_SPLIT_MIN_PX = 4, NIGHT_UPPER_SHARE = 0.4;      // see the night glass in finish()
+const LAMP_TYPE = { lamp: 'incandescent', fire: 'fire' };                    // ruled 12-05: each light names its kind and a hex colour. Every lamp in these two scenes is a warm incandescent lantern (posts, porches, gate piers); a fire's light is a fire's
 const SUN_MAP_RES = 96;                                                  // sun shadow map texels a metre (the pass's own default leaves a ragged band where an upper eave shades a low roof)
 const WARM_GLASS = [[214, 146, 66], [244, 184, 92], [255, 214, 128]];    // the night picture: window glass in three flat warm steps, dim to bright, and nothing else
 const r3 = (v) => +(+v).toFixed(3), family = (kit) => /^[A-Za-z0-9]+/.exec(kit)[0];
@@ -128,8 +129,8 @@ const toPx = (f, e, n, z) => [r3(f.px + e * PPU), r3(f.py - (n * SE + (z || 0) *
 
 function sidecar(ctx, sp, d, f) {
   const first = sp.first, def = first.options['nmc.def'] || {}, col = colliders(ctx, sp, d), bb = d.setPiece ? null : bounds(d.model), south = col.colliders.length ? Math.min(...col.colliders.flatMap(c => c.pts.map(p => p[1]))) : (bb ? bb.n[0] : 0);
-  const lights = d.lamps.map(l => ({ at: [r3(-l.p[0]), r3(-l.p[1]), r3(l.p[2])], px: toPx(f, -l.p[0], -l.p[1], l.p[2]), colour: l.c, intensity: r3(l.I), reachM: r3(l.r), when: 'night', castsShadows: true }));
-  for (const L of first.options['nmc.lights'] || []) lights.push({ at: L.at.map(r3), px: toPx(f, L.at[0], L.at[1], L.at[2]), colour: L.colour, intensity: r3(L.intensity), reachM: r3(L.reachM), when: L.when || 'night', castsShadows: true, pool: !!L.pool });
+  const lights = d.lamps.map(l => ({ at: [r3(-l.p[0]), r3(-l.p[1]), r3(l.p[2])], px: toPx(f, -l.p[0], -l.p[1], l.p[2]), colour: l.c, intensity: r3(l.I), reachM: r3(l.r), when: 'night', castsShadows: true, lampType: LAMP_TYPE.lamp }));
+  for (const L of first.options['nmc.lights'] || []) lights.push({ at: L.at.map(r3), px: toPx(f, L.at[0], L.at[1], L.at[2]), colour: L.colour, intensity: r3(L.intensity), reachM: r3(L.reachM), when: L.when || 'night', castsShadows: true, pool: !!L.pool, lampType: L.pool ? LAMP_TYPE.fire : LAMP_TYPE.lamp });
   const stations = (first.options['nmc.stations'] || d.st || []).map(s => ({ id: s.id, verb: s.verb, at: (s.at || []).map(r3), stand: (s.stand || []).map(r3), px: s.at ? toPx(f, s.at[0], s.at[1], s.at[2]) : null }));
   const side = { schema: 'hidden-harbours/nmc-shore-piece@1', generatedBy: 'nmc-shore-kit/bake.cjs, NmcShorePieces ' + ctx.NmcShorePieces.revision, key: sp.name, piece: sp.piece, kit: sp.kit, name: def.name || (ctx.NmcStores.KINDS[sp.piece] || {}).label || sp.piece,
     defType: def.defType || first.options['nmc.type'] || 'SetPieceDef', scenes: sp.scenes, ids: sp.ids,
@@ -201,4 +202,4 @@ function bake(outDir, opts) { opts = opts || {}; const real = !!opts.real, ctx =
 }
 
 if (require.main === module) { const arg = process.argv[2]; bake(path.resolve(arg || path.join(H.ROOT, ART)), { real: !arg }); }
-module.exports = { ART, DATA, SCENES, BAKE_SKY, PPU, EDGE_STEP, EDGE_MIN_PX, SHAPE_MIN_PX, LINE_MIN_PX, WARM_GLASS, SHARED_SPRITE, flatten, OLD_KEYLINES, HOUSES, RESIDENCES, plan, draw, finish, drawAll, sidecar, bake, recordPath, toPx };
+module.exports = { ART, DATA, SCENES, BAKE_SKY, PPU, EDGE_STEP, EDGE_MIN_PX, SHAPE_MIN_PX, LINE_MIN_PX, WARM_GLASS, SHARED_SPRITE, LAMP_TYPE, flatten, OLD_KEYLINES, HOUSES, RESIDENCES, plan, draw, finish, drawAll, sidecar, bake, recordPath, toPx };

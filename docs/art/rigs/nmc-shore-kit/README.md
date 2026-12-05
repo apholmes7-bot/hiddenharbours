@@ -49,7 +49,9 @@ or a shared rig library changes, bake again; the check names what moved.
   (`WARM_GLASS`) and nothing else, the same size and pivot as the day sprite. Each pane is brighter in its
   upper part, and every third pane is a step dimmer, so a house shows two or three steps. No lamp, lantern or fire glow
   is painted; the game lights those.
-- Every lamp is recorded in its sidecar (`light.lights`: position, pixel anchor, reach, `castsShadows: true`).
+- Every lamp is recorded in its sidecar (`light.lights`: position, pixel anchor, reach, `castsShadows: true`,
+  `lampType` and a hex `colour`). Lamps here are warm incandescent lanterns; a fire's light is typed `fire`.
+  There is no lit sign in these two scenes.
 - The word is bucket.
 
 ## What this bake does not do

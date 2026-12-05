@@ -106,7 +106,8 @@
     "reachM": 6.5,
     "when": "night",
     "castsShadows": true,
-    "pool": true
+    "pool": true,
+    "lampType": "fire"
    }
   ]
  },

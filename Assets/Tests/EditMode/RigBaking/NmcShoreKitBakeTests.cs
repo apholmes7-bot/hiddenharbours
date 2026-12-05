@@ -133,6 +133,7 @@ namespace HiddenHarbours.Tests.RigBaking
                     Assert.That(text, Does.Contain(key), s.Sprite + " sidecar lacks " + key);
                 Assert.That(Regex.Matches(text, "\"castsShadows\": true").Count, Is.EqualTo(s.Lights), s.Sprite + ": every light casts shadows");
                 Assert.That(text, Does.Not.Contain("\"castsShadows\": false"));
+                Assert.That(Regex.Matches(text, "\"lampType\": \"(incandescent|fire)\"").Count, Is.EqualTo(s.Lights), s.Sprite + ": every light names its lamp type");
                 Assert.That(Regex.IsMatch(text, "\\bpails?\\b", RegexOptions.IgnoreCase), Is.False, s.Sprite + ": the word is bucket");
             }
         }
