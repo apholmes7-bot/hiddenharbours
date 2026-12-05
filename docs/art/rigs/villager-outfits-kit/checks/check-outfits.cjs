@@ -4,14 +4,20 @@
    Checks
      rig            the rig files hash to the sha256 CharacterContract10 pins (rig 10.3), PX 32, cell 80 x 104, pivot (40, 90)
      unique         no two characters match or nearly match AFTER the change (the near rule, delta E <= nearDeltaE)
-     creator        no character is within the creator's reach, except the rows outfits.json marks as an owner decision
-                    (--strict fails on those too)
+     creator        no character is within the creator's reach (all 8 bodies of the committed CharacterBuilder10, the four
+                    women's bodies the owner is removing locally included), except a row outfits.json marks as an owner
+                    decision; --strict fails on those too
+     rulings        the owner's colour rulings (outfits.json "rulings"): no shown colour of a ruled character is within
+                    nearDeltaE of the creator outfit's colour on the same axis (Yvette Doiron, Ione Merrow: not the Oilskins)
      data           every build/fixture/NpcDef file data.cjs owns is on disk byte for byte; ids are char_build.snake_case,
                     unique across every build in the project; Preset is one CharacterBuildsBuilder bakes; Visual is that
-                    preset's visual; every colour key is a ramp CharacterRamps10 carries; a rewired NPC keeps its body
+                    preset's visual; every colour key is a ramp CharacterRamps10 carries; a rewired NPC keeps its body; no
+                    build in VillagerBuilds and no CharacterBuildDef identity fixture is left without a row
      look           every figure the kit shows (each character before and after, each creator body): alpha 0 or 255 only, no
-                    pixel in a keyline colour (#1a1c22, #101d21), no 2 x 2 checkerboard in the cloth (dither), and the lone
-                    cloth pixels counted (a pixel no 4-neighbour shares; the rig's own buttons and trims, reported, not failed)
+                    pixel in a keyline colour (#1a1c22, #101d21), no 2 x 2 checkerboard in the cloth (dither); look rule 1
+                    (no speckle): at most MAX_LONE lone pixels per figure (a pixel no 4-neighbour shares, all four neighbours
+                    alike), eye marks not counted: the rig's buttons, buckles and trim points; look rule 2 (no outline): the
+                    dark colours (L* < 25) found only on the silhouette's edge cover at most OUTLINE_SHARE of that edge
      sheets         contact-sheet.png and before-after.png are current, fully opaque, free of keyline colours and stored by LFS
      audit          docs/art/villager-outfit-audit.md, review/audit.json and the owed C# entries are current */
 const fs = require('fs'), path = require('path'), { spawnSync } = require('child_process');
@@ -21,6 +27,12 @@ const IDS = require('../lib/ids.cjs'), PNG = require('../lib/png.cjs'), DATA = r
 const strict = process.argv.includes('--strict');
 const KEYLINES = ['#1a1c22', '#101d21'].map((h) => COL.hexRgb(h).join(','));
 const CLOTH = new Set(['over', 'overD', 'overL', 'shirt', 'shirtD', 'collar', 'hat', 'hatL', 'hatD', 'apron', 'apronD']);
+const EYE = new Set(['ink', 'ink2', 'white', 'iris', 'lid', 'brow']);   /* the face's marks: one pixel by design */
+/* an outline is a dark colour found only on the silhouette's edge AND running round a good part of it; the rig's soles
+   (the bottom row) and the darkest shading step of a hat brim, hair or cloth sit on the edge too, but on a few pixels */
+const MAX_LONE = 4, OUTLINE_L = 25, OUTLINE_SHARE = 0.25;
+function lightness(r, g, b) { const f = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+  const Y = f(r) * 0.2126 + f(g) * 0.7152 + f(b) * 0.0722; return Y > 0.008856 ? 116 * Math.cbrt(Y) - 16 : 903.3 * Y; }
 let fails = 0;
 const report = (ok, name, detail) => { if (!ok) fails++; console.log((ok ? 'PASS ' : 'FAIL ') + name + (detail ? ': ' + detail : '')); };
 const info = (name, detail) => console.log('INFO ' + name + ': ' + detail);
@@ -51,6 +63,14 @@ const S = CAST.load(), { C } = S;
   const unexpected = hits.filter((x) => !x.p.ownerDecision), decided = hits.filter((x) => x.p.ownerDecision);
   report(unexpected.length === 0, 'outside the creator\'s reach', unexpected.length ? unexpected.map((x) => x.p.name + ' (' + x.h.map((h) => h.body || h.starter).join(', ') + ')').join('; ') : 'every changed or new outfit has a cut no creator body has');
   if (decided.length) (strict ? (d) => report(false, 'owner decisions (--strict)', d) : (d) => info('owner decisions', d))(decided.map((x) => x.p.name + ' = ' + x.h.map((h) => h.body || h.starter).join(', ')).join('; '));
+  else if (strict) report(true, 'owner decisions (--strict)', 'none left: every character, Aunt Ginny and Hector Bernard included, is outside the creator\'s reach');
+  info('creator bodies counted', S.bodies.map((b) => b.body.preset).join(', ') + ' (the committed CharacterBuilder10; the owner is removing ginny, nan, packer and cutter locally)');
+}
+
+/* ---- rulings ---- */
+{
+  const ruled = CAST.rulings(S), near = ruled.filter((r) => r.near);
+  report(!near.length, 'owner colour rulings', ruled.map((r) => r.p.name + ' ' + Object.entries(r.distances).map(([a, d]) => a + ' ' + r.p.after.build[a] + '/' + r.ref[a] + ' ' + d).join(' ') + (r.near ? ' NEAR' : '')).join('; ') || 'none');
 }
 
 /* ---- data ---- */
@@ -88,6 +108,11 @@ const S = CAST.load(), { C } = S;
   }
   const mapped = new Set(S.bb.mapped.map((m) => m.npcAsset)), touched = plan.rows.filter((x) => x.wired).map((x) => path.basename(x.wired, '.asset')).filter((a) => mapped.has(a));
   if (touched.length) npcProblems.push('rewired NPCs that CharacterBuildsBuilder owns: ' + touched.join(', '));
+  const planned = new Set(plan.rows.map((r) => r.asset)), orphans = REPO.list(IDS.FOLDER, '.asset').filter((rel) => !planned.has(rel));
+  const buildGuids = new Set(); for (const dir of ['Assets/_Project/Data/Characters/Builds', IDS.FOLDER]) for (const rel of REPO.list(dir, '.asset')) buildGuids.add(REPO.guidOf(rel));
+  const orphanFx = REPO.list(IDS.FIXTURES, '.json').map((rel) => ({ rel, j: JSON.parse(REPO.rd(rel)) }))
+    .filter((f) => f.j.Type === 'HiddenHarbours.Core.CharacterBuildDef' && !buildGuids.has(f.j.Guid)).map((f) => f.rel);
+  report(!orphans.length && !orphanFx.length, 'no orphans', orphans.length || orphanFx.length ? orphans.concat(orphanFx).join(', ') : 'every villager build has a row, every build identity fixture has its build');
   report(!npcProblems.length, 'NpcDef rewires', npcProblems.length ? npcProblems.join('; ') : plan.rows.filter((x) => x.wired).length + ' NPCs point at their own build, each keeps its body, none is builder-owned');
 }
 
@@ -96,12 +121,12 @@ const S = CAST.load(), { C } = S;
   const figures = [];
   for (const p of S.people) { if (p.before) figures.push([p.name + ' before', p.before.render]); figures.push([p.name + ' after', p.after.render]); }
   for (const b of S.bodies) figures.push(['creator ' + b.body.preset, b.render]);
-  const bad = [], lone = {};
+  const bad = [], lone = {}, outline = {};
   for (const [name, R] of figures) {
     if (R.W !== 80 || R.H !== 104) bad.push(name + ' cell ' + R.W + 'x' + R.H);
     const px = (x, y) => { const o = (y * R.W + x) * 4; return R.rgba[o + 3] ? R.rgba[o] + ',' + R.rgba[o + 1] + ',' + R.rgba[o + 2] : null; };
     const cloth = (x, y) => x >= 0 && y >= 0 && x < R.W && y < R.H && R.rgba[(y * R.W + x) * 4 + 3] && CLOTH.has(R.mats[R.mat[y * R.W + x]]);
-    let alpha = 0, key = 0, checker = 0, solo = 0;
+    let alpha = 0, key = 0, checker = 0, solo = 0, speck = 0; const edgeCol = {}, innerCol = new Set();
     for (let y = 0; y < R.H; y++) for (let x = 0; x < R.W; x++) {
       const a = R.rgba[(y * R.W + x) * 4 + 3]; if (a !== 0 && a !== 255) alpha++;
       const c = px(x, y); if (c && KEYLINES.indexOf(c) >= 0) key++;
@@ -114,15 +139,24 @@ const S = CAST.load(), { C } = S;
       }
       if (cloth(x, y)) { const n = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([dx, dy]) => cloth(x + dx, y + dy)).map(([dx, dy]) => px(x + dx, y + dy));
         if (n.length === 4 && n.every((v) => v !== c) && n.every((v) => v === n[0])) solo++; }
+      if (c) { const nb = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dy]) => (x + dx >= 0 && y + dy >= 0 && x + dx < R.W && y + dy < R.H) ? px(x + dx, y + dy) : null);
+        if (nb.every((v) => v) && nb.every((v) => v !== c && v === nb[0]) && !EYE.has(R.mats[R.mat[y * R.W + x]])) speck++;
+        if (nb.some((v) => !v)) edgeCol[c] = (edgeCol[c] || 0) + 1; else innerCol.add(c); }
     }
     if (alpha) bad.push(name + ' ' + alpha + ' half-alpha px');
     if (key) bad.push(name + ' ' + key + ' keyline px');
     if (checker) bad.push(name + ' ' + checker + ' checkerboard cells');
-    lone[name] = solo;
+    if (speck > MAX_LONE) bad.push(name + ' ' + speck + ' lone pixels (speckle)');
+    const ring = Object.entries(edgeCol).filter(([c, n]) => !innerCol.has(c) && lightness(...c.split(',').map(Number)) < OUTLINE_L).reduce((a, [, n]) => a + n, 0);
+    const edgeTotal = Object.values(edgeCol).reduce((a, b) => a + b, 0);
+    if (ring > OUTLINE_SHARE * edgeTotal) bad.push(name + ' ' + ring + ' of ' + edgeTotal + ' edge pixels are an edge-only dark colour (outline)');
+    lone[name] = speck; outline[name] = ring / edgeTotal;
   }
-  report(!bad.length, 'look rules', bad.length ? bad.slice(0, 8).join('; ') : figures.length + ' figures: alpha 0/255, no keyline colour, no checkerboard, scale 1 (80 x 104 at 32 px/m)');
+  report(!bad.length, 'look rules', bad.length ? bad.slice(0, 8).join('; ') : figures.length + ' figures: alpha 0/255, no keyline colour, no checkerboard, no speckle (at most ' + MAX_LONE + ' lone pixels each), no outline, scale 1 (80 x 104 at 32 px/m)');
   const counts = Object.values(lone), total = counts.reduce((a, b) => a + b, 0), worst = Object.entries(lone).sort((a, b) => b[1] - a[1])[0];
-  info('lone cloth pixels', total + ' over ' + counts.length + ' figures (most: ' + worst[0] + ' ' + worst[1] + '); the rig\'s buttons, eyelets and trim points, drawn on purpose');
+  info('lone pixels', total + ' over ' + counts.length + ' figures, eye marks not counted (most: ' + worst[0] + ' ' + worst[1] + '): buttons, buckles and trim points, not texture');
+  const worstRing = Object.entries(outline).sort((a, b) => b[1] - a[1])[0];
+  info('edge-only dark pixels', 'at most ' + Math.round(worstRing[1] * 100) + '% of a silhouette\'s edge (' + worstRing[0] + '; limit ' + OUTLINE_SHARE * 100 + '%): soles on the bottom row and the darkest shading step of brims, hair and cloth, not a ring');
 }
 
 /* ---- sheets ---- */
