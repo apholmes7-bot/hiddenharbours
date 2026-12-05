@@ -1,7 +1,8 @@
 # Rig 10.3 add-on: the stow after the catch
 
 Eight one-shot clips for the player figure (and every rig 10.3 build) that follow `land` and hand back to `hold`, and
-three more, `land_N`, `land_NE` and `land_NW`, that replace `land` at the facings where its last frame hides the fish.
+five more, `land_N`, `land_NE`, `land_E`, `land_W` and `land_NW`, that replace `land` at the facings where its last
+frame hides part of the fish.
 He turns from showing the fish and puts it in his bucket **on the side of his body that faces the camera**, so the fish
 stays in sight the whole way down. As shipped, `land` hands straight to `hold`, whose first frame puts the free left hand
 back on the rod butt: the hand and the fish go from the front-left of his chest to the front of his hips in one step,
@@ -9,13 +10,13 @@ past the body, and behind it whenever the camera is on his right or at his back.
 
 | | |
 |---|---|
-| File | `Art/characterIsoRig10.stow.js` (adds `CharacterIso10.STOW`, version 1.1.0) |
+| File | `Art/characterIsoRig10.stow.js` (adds `CharacterIso10.STOW`, version 1.2.0) |
 | Rig | rig 10.3, `docs/art/rigs/character/rig10/` — **not modified** |
-| Clips | `landStow_N`, `landStow_NE`, `landStow_E`, `landStow_SE`, `landStow_S`, `landStow_SW`, `landStow_W`, `landStow_NW`; and `land_N`, `land_NE`, `land_NW` |
+| Clips | `landStow_N`, `landStow_NE`, `landStow_E`, `landStow_SE`, `landStow_S`, `landStow_SW`, `landStow_W`, `landStow_NW`; and `land_N`, `land_NE`, `land_E`, `land_W`, `land_NW` |
 | Timing | `land`'s: 12 frames × 100 ms, played once |
 | Joints | rig 10.3's 28 bones, unchanged |
 | Mount | `rod` (the rod stays in the right hand; the rig does not draw it, the tool track does) |
-| Ends | frame 0 = frame 11 of the clip before it (`land_<F>` at N, NE, NW; `land` elsewhere) exactly; frame 11 = `hold` frame 0 exactly |
+| Ends | frame 0 = frame 11 of the clip before it (`land_<F>` at N, NE, E, W, NW; `land` elsewhere) exactly; frame 11 = `hold` frame 0 exactly |
 | Fish | left hand (`tool_L`, `pins.handL`) on frames 0–6; in the bucket from frame 7 |
 | Bucket | `bucketRig.js` tier 1, the steel bucket (rB 0.115 m, rT 0.150 m, h 0.28 m), on the ground at `pins.stow.bucket.base` |
 | Sidecar | `gameplay/characterIsoRig10.fisher.landStow.gameplay.json` |
@@ -29,17 +30,18 @@ When the fisher stands at facing F:
 
 | Facing | Play |
 |---|---|
-| N, NE, NW | `reel` → `land_F` → `landStow_F` → `hold` |
-| E, SE, S, SW, W | `reel` → `land` → `landStow_F` → `hold` |
+| N, NE, E, W, NW | `reel` → `land_F` → `landStow_F` → `hold` |
+| SE, S, SW | `reel` → `land` → `landStow_F` → `hold` |
 
 `STOW.landFor(F)` names the clip before the stow; the sidecar gives it as `facings[].before`. Each clip renders at any dir, but
 only at its own facing is the bucket on the camera's side; that is where every gate below is measured.
 
-## land_N, land_NE, land_NW (the owner's rulings of 12-05)
+## land_N, land_NE, land_E, land_W, land_NW (the owner's rulings of 12-05)
 
-At N, NE and NW the last frame of `land` holds the fish in front of his chest with his back to the camera, so part of it
-is hidden before the stow starts. These three clips are `land` itself (its own pose function, called) through frame 8,
-skinned identically; over frames 9–11 the left hand takes the fish out to his left, on the camera's side, the trunk
+At N, NE and NW the last frame of `land` holds the fish in front of his chest with his back to the camera, and at E and W
+side-on with a few of its pixels behind him, so part of it is hidden before the stow starts. These five clips are `land`
+itself (its own pose function, called) through frame 8, skinned identically; over frames 9–11 the left hand takes the
+fish out to the camera's side (to his left at N, NE, W and NW, forward and a little to his right at E), the trunk
 twists toward it (pelvis, spine and chest share the twist), the head turns to it, and the feet do not move. Same 12
 frames × 100 ms, mount `rod`, same face (the smile on 9–11).
 
@@ -47,11 +49,13 @@ frames × 100 ms, mount `rod`, same face (the smile on 9–11).
 |---|---|---|---|---|
 | `land_N` | −105°, 0.42 m, 1.00 | −30° | through −75°, 0.45 m | 0, 0.259, 0.741, 1 |
 | `land_NE` | −118°, 0.44 m, 1.02 | −28° | through −80°, 0.42 m | 0, 0.22, 0.64, 1 |
+| `land_E` | 18°, 0.42 m, 1.00 | 15° | straight | 0, 0.22, 0.64, 1 |
+| `land_W` | −60°, 0.46 m, 1.00 | −20° | straight | 0, 0.22, 0.64, 1 |
 | `land_NW` | −120°, 0.40 m, 0.98 | −25° | straight | 0, 0.22, 0.64, 1 |
 
 The paths and eases are set so the fish goes round in sight and no frame moves a limb further than rig 10.3's travel
 gate allows on any build (the boy's and the girl's gate, 0.358 m, is the tight one). Rig 10.3's own `land` is not
-changed; it is still what plays at the other five facings.
+changed; it is still what plays at the other three facings (SE, S, SW).
 
 ## Frame by frame
 
@@ -59,7 +63,7 @@ Every facing follows the same beats; where they differ is where the bucket is an
 
 | Frame | What happens |
 |---|---|
-| 0 | the clip before's f11 exactly: rod up in the right hand, the fish held up in the left (at N, NE, NW already out on the camera's side), smiling. |
+| 0 | the clip before's f11 exactly: rod up in the right hand, the fish held up in the left (at N, NE, E, W, NW already out on the camera's side), smiling. |
 | 1 | The left hand starts swinging the fish out toward the camera's side; the trunk starts to twist; where he turns on his feet, the leading foot lifts. |
 | 2 | The fish is out on the camera's side at chest height, clear of the body. |
 | 3 | Turning toward the bucket; the other foot follows; knees and hips start to bend; the head follows the fish. |
@@ -99,34 +103,33 @@ its own facing, frames 0–6 (frame 0 is the clip before's f11):
 |---|---|---|---|---|---|---|---|
 | N | 1 (`land_N` f11) | 1 | 1 | 1 | 1 | 1 | 1 |
 | NE | 1 (`land_NE` f11) | 1 | 1 | 1 | 1 | 1 | 1 |
-| E | 0.941 (`land` f11) | 1 | 1 | 1 | 1 | 1 | 1 |
+| E | 1 (`land_E` f11) | 1 | 1 | 1 | 1 | 1 | 1 |
 | SE | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | S | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | SW | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
-| W | 0.941 (`land` f11) | 1 | 1 | 1 | 1 | 1 | 1 |
+| W | 1 (`land_W` f11) | 1 | 1 | 1 | 1 | 1 | 1 |
 | NW | 1 (`land_NW` f11) | 1 | 1 | 1 | 1 | 1 | 1 |
 
-The three new clips at their own facings, frames 8–11, against `land` as shipped at the same facing:
+The five new clips at their own facings, frames 8–11, against `land` as shipped at the same facing:
 
 | Clip | f8 | f9 | f10 | f11 | `land` f8–f11 |
 |---|---|---|---|---|---|
 | `land_N` | 0.235 | 0.676 | 1 | 1 | 0.235, 0.265, 0.441, 0.441 |
 | `land_NE` | 0.706 | 0.618 | 1 | 1 | 0.706, 0.471, 0.294, 0.353 |
+| `land_E` | 1 | 1 | 1 | 1 | 1, 1, 1, 0.941 |
+| `land_W` | 0.912 | 1 | 1 | 1 | 0.912, 0.912, 0.971, 0.941 |
 | `land_NW` | 0.500 | 0.618 | 1 | 1 | 0.500, 0.529, 0.500, 0.471 |
-
-At E and W the last frame of `land` shows 0.941 of the fish (the ruling named N, NE and NW only); this add-on leaves
-those two on `land`.
 
 ## Load order
 
 `characterIsoRig10.js`, then `Art/characterIsoRig10.stow.js`, then `characterIsoRig10.poses.js`. The pose library is
-private to the rig once it registers, so the add-on wraps `definePoses` and adds its eleven poses (and the stow's
+private to the rig once it registers, so the add-on wraps `definePoses` and adds its thirteen poses (and the stow's
 post-solve pins) when the library registers. It refuses to load after the library. With it loaded, every one of rig 10.3's own
 clips exports and renders exactly as without it (the checker compares all 56 clips on every CAST10 build).
 
 rig 10.3's own `characterIsoRig10.checks.js` keeps a frozen copy of its clip table (`ANIMS_SHIPPED`), so its `timing`
 check fails whenever extra clips are loaded; run it on rig 10.3 alone, as its README says. The checker here runs all of
-rig 10.3's checks with the add-on loaded (its travel gate included, on all eleven clips) and requires every gated one
+rig 10.3's checks with the add-on loaded (its travel gate included, on all thirteen clips) and requires every gated one
 but `timing` to pass, and checks the 38 shipped entries itself.
 
 ## Check
@@ -140,7 +143,8 @@ Gates: `order`, `tables`, `untouched`, `ends`, `asLand`, `sight`, `attached`, `p
 regenerates the sidecar, the contact sheet and `SHA256SUMS.txt`.
 
 The stow sheet is one row per facing (`landStow_F` at dir F), one column per frame, 1 art pixel per png pixel; the
-land sheet (`characterIsoRig10.landShow.contact.png`) is `land_N`, `land_NE`, `land_NW` at their own dirs, frames 0–11,
+land sheet (`characterIsoRig10.landShow.contact.png`) is `land_N`, `land_NE`, `land_E`, `land_W`, `land_NW` at their own
+dirs, frames 0–11,
 with the fish drawn from frame 8 on. The held fish and the bucket are composited through the depth test the `sight`
 gate uses; the rig itself draws neither. The fish is the catch kit's mackerel sprite, which that kit dithers: for the
 sheets only, the checker flattens it (each pixel takes its neighbourhood's most common colour, then no lone pixels).
@@ -150,7 +154,7 @@ The bucket is a flat-banded frustum of the tier-1 size drawn by the checker.
 
 - The skin bake loads the rig and its pose library only (`CharacterRigKit.PosesPath`). To bake these clips it must load
   this file between the two; the add-on's sha256 is in the sidecar (`derivedFromRigSha256`) beside the two rig files'.
-- At N, NE and NW play `land_<facing>` in place of `land`; then, at every facing, `landStow_<facing>` once, then `hold`
+- At N, NE, E, W and NW play `land_<facing>` in place of `land`; then, at every facing, `landStow_<facing>` once, then `hold`
   (`facings[].before` in the sidecar).
 - Draw the landed fish at the left hand (`tool_L`) while `pins.stow.held`, and keep it there for the whole clip:
   `LandedCatchHold` moves the fish to the nearer hand when the left is behind the body, but this clip keeps the left hand

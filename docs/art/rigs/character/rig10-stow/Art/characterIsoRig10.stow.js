@@ -22,13 +22,14 @@
      bucket   the steel bucket (bucketRig.js tier 1: base radius 0.115 m, rim radius 0.150 m, 0.28 m tall), standing on the
               ground in the figure's frame at pins.stow.bucket.base. The sidecar names it per facing.
 
-   LAND AT N, NE AND NW (the owner's rulings of 12-05). At those three facings `land`'s last frame holds the fish in front
-   of his chest with his back to the camera, so part of it is hidden before the stow starts. Three more clips, land_N,
-   land_NE and land_NW, are `land` itself (its pose function, called) through frame TUNABLES.show.from, then ease the
-   fish out to the camera's side over the frames after it: the left hand goes to TUNABLES.show.facings[F] (bearing,
+   LAND AT N, NE, E, W AND NW (the owner's rulings of 12-05). At those five facings `land`'s last frame holds the fish
+   where part of it is hidden before the stow starts: in front of his chest with his back to the camera (N, NE, NW), or
+   side-on with a few of its pixels behind him (E, W). Five more clips, land_N, land_NE, land_E, land_W and land_NW, are
+   `land` itself (its pose function, called) through frame TUNABLES.show.from, then ease the fish out to the camera's
+   side over the frames after it: the left hand goes to TUNABLES.show.facings[F] (bearing,
    radius, palm height), the trunk twists toward it, the head follows it, the feet do not move. By frame 11 the fish is
-   fully in sight (the checker gates it). Play land_<F> instead of `land` at those three facings; landStow_<F> then starts
-   from land_<F> frame 11 exactly (meta.handoff names it). The other five facings keep `land` as shipped. Rig 10.3's own
+   fully in sight (the checker gates it). Play land_<F> instead of `land` at those five facings; landStow_<F> then starts
+   from land_<F> frame 11 exactly (meta.handoff names it). The other three (SE, S, SW) keep `land` as shipped. Rig 10.3's own
    `land` is not changed: it is a different clip.
 
    THE TURN. Animated, never a spin: the facing (the cell's dir) never changes. Where the bucket is behind or beside him
@@ -40,7 +41,7 @@
 
    LOAD ORDER. characterIsoRig10.js, THEN this file, THEN characterIsoRig10.poses.js. The pose library is private to the
    rig once registered, so this file wraps CharacterIso10.definePoses: when the library registers, its POSES and POST
-   tables gain the eight clips (nothing in them is changed or removed). It adds the eight names to ANIMS and ANIM_MOUNT so
+   tables gain the thirteen clips (nothing in them is changed or removed). It adds the thirteen names to ANIMS and ANIM_MOUNT so
    clipDef, clipNames, clip, render and gameplay know them. Loaded after the poses it refuses (a thrown error) rather
    than half-install. Nothing else in rig 10.3 changes: every one of its own clips poses and renders byte for byte as
    before, with or without this file (the checker renders all of them both ways and compares).
@@ -49,7 +50,7 @@
 
    EXPORTS (append-only): CharacterIso10.STOW = { VERSION, of, clips, facings, clipFor(facing), TUNABLES, bucketAt(facing,
    build), plan(facing, build), cameraBearing(facing), frames, ms, showClips, showFacings, landFor(facing) }. landFor(F)
-   names the clip to play before landStow_<F>: land_<F> at N, NE and NW, `land` elsewhere. No number below is used anywhere but through TUNABLES. */
+   names the clip to play before landStow_<F>: land_<F> at N, NE, E, W and NW, `land` elsewhere. No number below is used anywhere but through TUNABLES. */
 (function (root) {
   'use strict';
   const C = root.CharacterIso10;
@@ -57,7 +58,7 @@
   if (C.posesLoaded) throw new Error('characterIsoRig10.stow.js: load it BEFORE characterIsoRig10.poses.js (rig, then stow, then poses)');
   if (C.revision !== '10.3') throw new Error('characterIsoRig10.stow.js: written for rig 10.3, found ' + C.revision);
   if (C.STOW) return;
-  const VERSION = '1.1.0', OF = 'characterIsoRig10 10.3';
+  const VERSION = '1.2.0', OF = 'characterIsoRig10 10.3';
   const FACINGS = C.order.slice(), PREFIX = 'landStow_';
   const LAND = C.ANIMS.land, HOLD = C.ANIMS.hold, FRAMES = LAND.frames, MS = LAND.ms, END = FRAMES - 1;
   const clipFor = (f) => PREFIX + f, CLIPS = FACINGS.map(clipFor);
@@ -89,6 +90,8 @@
         N:  { deg: -105, r_m: 0.42, z_m: 1.00, twistDeg: -30, via: { deg: -75, r_m: 0.45, z_m: 1.00, at: 0.45 },
               ease: [[8, 0], [9, 0.259], [10, 0.741], [11, 1]] },
         NE: { deg: -118, r_m: 0.44, z_m: 1.02, twistDeg: -28, via: { deg: -80, r_m: 0.42, z_m: 1.04, at: 0.35 } },
+        E:  { deg: 18, r_m: 0.42, z_m: 1.00, twistDeg: 15 },
+        W:  { deg: -60, r_m: 0.46, z_m: 1.00, twistDeg: -20 },
         NW: { deg: -120, r_m: 0.40, z_m: 0.98, twistDeg: -25 },
       } },
     faceUntil: 9,                                          // land's smile kept through this frame, then hold's face
@@ -119,7 +122,7 @@
   const SHOWN = FACINGS.filter((f) => TUNABLES.show.facings[f]), showFor = (f) => 'land_' + f, SHOW_CLIPS = SHOWN.map(showFor);
   const landFor = (f) => TUNABLES.show.facings[f] ? showFor(f) : 'land';
 
-  // ---- install: the eleven names in the rig's tables now, the poses when the library registers ---------------------
+  // ---- install: the thirteen names in the rig's tables now, the poses when the library registers ---------------------
   for (const n of SHOW_CLIPS.concat(CLIPS)) { C.ANIMS[n] = { frames: FRAMES, ms: MS, oneShot: true }; C.ANIM_MOUNT[n] = C.ANIM_MOUNT.land; }
   const PLANS = new Map();
   let L = null, LANDPOSE = null, HOLDPOSE = null;

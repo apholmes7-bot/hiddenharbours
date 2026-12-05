@@ -9,32 +9,32 @@
 
    Gates:
      order      loaded after the pose library, the add-on refuses (throws) instead of half-installing.
-     tables     the eleven clips (landStow_<F> x 8, land_N, land_NE, land_NW) are in clipNames(), each with land's frames
+     tables     the thirteen clips (landStow_<F> x 8, land_<F> x 5) are in clipNames(), each with land's frames
                 and ms, played once, mount 'rod'; rig 10.3's own 38 table entries are exactly its frozen ANIMS_SHIPPED
-                string; the only additions are the eleven.
+                string; the only additions are the thirteen.
      untouched  every one of rig 10.3's own clips exports byte for byte the same with and without the add-on (clip() JSON),
                 and land f11 and hold f0 render the same pixels at every dir.
-     ends       landStow_<F> f0 skins to the clip before it (land f11, or land_<F> f11 at N, NE and NW), and its f11 to
+     ends       landStow_<F> f0 skins to the clip before it (land f11, or land_<F> f11 at N, NE, E, W and NW), and its f11 to
                 hold f0, within rig 10.3's own gate (TOL.gate_m), and the face and tool tracks are equal: no pop either
                 side of the clip.
      asLand     land_<F> is land itself through TUNABLES.show.from: every frame up to it skins to land's within the gate,
                 same face and tool tracks.
      sight      at its own facing, on every frame from 1 to the frame it goes into the bucket, no pixel of the held fish
                 is hidden by the body (the hand that holds it excepted). Frame 0 is gated too where it is land_<F> f11
-                (N, NE, NW); where it is land f11 as shipped it is reported. land_<F>'s frames from show.from are reported.
+                (N, NE, E, W, NW); where it is land f11 as shipped (SE, S, SW) it is reported. land_<F>'s frames from show.from are reported.
      attached   pins.stow.held is true from frame 0 until the let-go frame and false after; on the frame it goes in and
                 the frame it lets go the solved left palm is at the bucket mouth (palmToMouth_m <= MOUTH_TOL_M, over the
                 mouth), so the fish leaves the hand inside the bucket: never in the air.
      planted    a foot that is in contact on two frames in a row has not moved between them (FOOT_SLIDE_M).
      reach      no limb short of its target on any frame (pinsOf ikShort absent; the crouch solve's short_mm is 0).
      rigChecks  rig 10.3's characterIsoRig10.checks.js, run with the add-on loaded: every gated check passes except
-                'timing', which compares ANIMS with the frozen 38-entry string and so must see the eight extra names
+                'timing', which compares ANIMS with the frozen 38-entry string and so must see the thirteen extra names
                 (the 'tables' gate above checks the 38 instead).
      bucket     TUNABLES.bucket is bucketRig.js's tier it names (radii and height).
      sidecar    gameplay/characterIsoRig10.fisher.landStow.gameplay.json is what the rig prints now, hashes included.
      sheet      docs/art/rigs/previews/characterIsoRig10.landStow.contact.png: one row per facing (landStow_<F> at dir F),
                 one column per frame, 1 art pixel = 1 png pixel; and characterIsoRig10.landShow.contact.png: land_N,
-                land_NE, land_NW at their own dirs, frames 0-11 (the fish drawn from show.from on). The held fish (FishIso2
+                land_NE, land_E, land_W, land_NW at their own dirs, frames 0-11 (the fish drawn from show.from on). The held fish (FishIso2
                 mackerel, the catch kit's sprite, flattened for the sheet: that kit dithers, see flatFish) and the bucket
                 (a flat-banded frustum of the tier's size) are composited through the same depth test the sight gate
                 uses. The rig itself draws neither. */
@@ -249,7 +249,7 @@ for (let i = 0; i < sheet2.length; i += 4) { sheet2[i] = SHEET_BG[0]; sheet2[i +
     derivedFromRigSha256: sha(STOW), baseRigSha256: { [rel(RIG)]: sha(RIG), [rel(POSES)]: sha(POSES) },
     loadOrder: [rel(RIG), rel(STOW), rel(POSES)], build: 'fisher', units: 'metres',
     frame: { origin: 'the cell pivot on the ground under the figure', axes: '+x right, +y forward (facing), +z up', scale_px_per_m: C.PX, cell: [C.W, C.H], pivot: [C.pivot.x, C.pivot.y], elev_deg: C.ELEV, dirs: 8, order: C.order, dir0: 'facing +y (N); 45 deg steps clockwise' },
-    playback: 'At facing F play facings[F].before (land_N, land_NE, land_NW at those facings, land elsewhere) in place of land, then ' + ST.clipFor('<F>') + ' once (' + ST.frames + ' frames x ' + ST.ms + ' ms, as land), then hold. Frame 0 is the clip before\'s f' + (C.ANIMS.land.frames - 1) + ' and frame ' + (ST.frames - 1) + ' is hold f0, exactly. ' +
+    playback: 'At facing F play facings[F].before (' + ST.showClips.join(', ') + ' at those facings, land elsewhere) in place of land, then ' + ST.clipFor('<F>') + ' once (' + ST.frames + ' frames x ' + ST.ms + ' ms, as land), then hold. Frame 0 is the clip before\'s f' + (C.ANIMS.land.frames - 1) + ' and frame ' + (ST.frames - 1) + ' is hold f0, exactly. ' +
       'land_<F> is land through frame ' + ST.TUNABLES.show.from + ', then brings the fish out to the camera side by its last frame. ' +
       'The landed fish hangs from the left hand (socket tool_L, pins.handL) while pins.stow.held is true; from pins.stow.letGo.frame it is in the bucket at pins.stow.bucket.base. Keep it on the left hand for the whole clip (no nearer-hand swap): the clip keeps that hand on the camera side.',
     facings,
