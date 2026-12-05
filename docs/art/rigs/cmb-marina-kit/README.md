@@ -58,6 +58,10 @@ Sizes and pivots for every sprite and frame are in the two manifests and `pins/`
   (`EDGE_STEP`, the Nine Mile Creek rule).
 - One texel size: 32 px a metre, point filter, no mipmaps, uncompressed, no half-transparent pixel.
 - Flat stepped tones from the rig ramps.
+- The shore bake asks the lighting pass for its sun's shadow map at 64 texels a metre (`SUN_RES`, the owner's word of
+  2026-12-05). The pass's default (24) is coarser than the pixel and left rows of short dashes along the office's eave and on
+  long roofs. The shared pass is not changed. The water side's shadow map is fixed at 24 inside the shared wharf rig, so it
+  keeps the default until the shared lighting fix.
 - No scattered single pixel. A dot (an opaque pixel none of whose eight neighbours has its colour) takes its neighbours'
   colour in both bakes (`lib/despeckle.cjs`). The dots come from the shared lighting pass (its sky-occlusion bands flicker on a
   face) and from texture lines finer than a pixel; fixing them there would re-bake every Nine Mile Creek sheet, so it is a job of

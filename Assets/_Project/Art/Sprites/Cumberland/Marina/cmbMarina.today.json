@@ -40,6 +40,7 @@
   "lit": 0,
   "outline": false,
   "edgeStep": 0.86,
+  "sunRes": 64,
   "ppu": 32,
   "facing": "each row’s own Dir",
   "night": "_glow",
@@ -1385,17 +1386,17 @@
   "CmbMarina_FuelPump_gas.png": {
    "w": 33,
    "h": 53,
-   "sha256": "e96fdc89862a9b72f278b304fbcf3e908860f9b400217394ba912644aec2f7e1"
+   "sha256": "8e7d561f3f6d6bd6c9421d6c7f1b6109446c829dbc11e3eadf6e689c465d278c"
   },
   "CmbMarina_FuelPump_diesel.png": {
    "w": 33,
    "h": 53,
-   "sha256": "f482304f01e063058d4c5d6a8295182c0aaa36715b6d27eef6a94200dda09cf6"
+   "sha256": "b690c1ff103a9e7bf9cf907ff8742749781e0518f342c0c4e68cc3115497f7d3"
   },
   "CmbMarina_FuelLocker.png": {
    "w": 106,
    "h": 78,
-   "sha256": "2ce0683b3d5815a98b0ca3a324357ef6f9398a888a213a9bf4f89c45718647e1"
+   "sha256": "f98eab81302bccbe99e5c0b12336d77f54fc4981e52ce38235cd08ed7d5fbb4a"
   },
   "CmbMarina_FuelLocker_glow.png": {
    "w": 106,
@@ -1405,17 +1406,17 @@
   "CmbMarina_DockCart.png": {
    "w": 36,
    "h": 52,
-   "sha256": "e164dbee893ccf88defd7def08a0783ac8c8100fe3a434b73844a209f728eb37"
+   "sha256": "0e1ae4395bed97381b81195b4804b3ad584e50cb051d01656c56c589817d115e"
   },
   "CmbMarina_PostSign.png": {
    "w": 46,
    "h": 58,
-   "sha256": "73089b43d39bb2535a4786f5e540808e593801c18b06238497f62d842920336c"
+   "sha256": "ac5ce2386996bb427fbaa9e7f17b15101ea529bffb8cb05f1e0358fbb3817828"
   },
   "CmbMarina_Office.png": {
    "w": 466,
    "h": 327,
-   "sha256": "e7f8a5f12622ebd88e3a9692d4ce816af9152e63aa09b71449d696b23281a10f"
+   "sha256": "734e3d9def232d43ba216510e7d35ce9998c3c51391210bf25560de15066ea64"
   },
   "CmbMarina_Office_glow.png": {
    "w": 466,
@@ -1425,7 +1426,7 @@
   "CmbMarina_Washrooms.png": {
    "w": 214,
    "h": 219,
-   "sha256": "fde05346a1e781f945287449c6a2f6e8d5a1749002bbee59dee7e81465a26fd4"
+   "sha256": "7c93617ee0763906bd923a78eb20f95ed1b2d745aff8234f0d659f272daa6673"
   },
   "CmbMarina_Washrooms_glow.png": {
    "w": 214,
@@ -1435,7 +1436,7 @@
   "CmbMarina_BoatShed.png": {
    "w": 798,
    "h": 547,
-   "sha256": "6d962401036a4759a8856e7d08370612ff9fbb66364548727b1dd4e90ffc4211"
+   "sha256": "de12da4565ad926a6eeb6acebe7a8501341bacbf5962ad0a306e9aed74fb8cb2"
   },
   "CmbMarina_BoatShed_glow.png": {
    "w": 798,
@@ -1445,22 +1446,22 @@
   "CmbMarina_Cradle.png": {
    "w": 78,
    "h": 164,
-   "sha256": "959a6975859e026f3e8c19ba3afc0d3245814373781d62d70c6ddc53e217bd2d"
+   "sha256": "0a1781c38ea57ac0f4a90772f1238a988acb6ca066b6b8d5d8ba57444d34e6a1"
   },
   "CmbMarina_JackStands.png": {
    "w": 82,
    "h": 110,
-   "sha256": "1e426ff590ab3ec7108cbf399668331f6a2d26c25a3f2e6045a5052da3c67f80"
+   "sha256": "4ae61810dc436e8cc43094c12d8b103559bd3526415dc66ec9169e4f9f9a339a"
   },
   "CmbMarina_TravelLift.png": {
    "w": 217,
    "h": 394,
-   "sha256": "2c485db47fbe770bfed9e77ccfffd26c194f910c3df46cb4fd359798851e2d55"
+   "sha256": "07dd3c1ea83e90b8a8936539a9197e24d787b4e9f5f63a2167741a467f2c127d"
   },
   "CmbMarina_Flagpole.png": {
    "w": 65,
    "h": 234,
-   "sha256": "30a8187ad16b08e823202a3fad2dd784c22a9bfa11a0c0d379c8305ef0b9fb4d"
+   "sha256": "fd7268e69ad6bc6a70e888632899ff5c85b2c3ccf6073c5ba74a88766e589185"
   }
  },
  "sidecars": {
