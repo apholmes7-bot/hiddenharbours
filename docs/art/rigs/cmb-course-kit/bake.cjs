@@ -40,6 +40,11 @@ const num = (r, key, re) => { const m = re.exec(String(r.options[key] || '')); i
 const CART = new Set(['structure.cmb_cart_bridge']);
 /* record piece -> the kind that draws it, its sprite's name, its options; face: the one facing it is drawn at; fold: facings that share
    another's picture; dirs: facings drawn whether a row stands at them or not; lip: a bunker's lip, a sheet of eight pieces a radius */
+/* each piece's era (the owner's round 7, 2026-12-05: signs and lamps follow the building's own age and look): the links and its
+   clubhouse are new, built with the resort, so the clubhouse, its gate sign, the drive lamps and the hole boards are contemporary, and
+   every lamp on them is LED. Written into the sidecar of every building and every piece with a lamp or a board; the bake stops if a lamp
+   does not fit its piece's era. */
+const ERA = { cmbClubhouse: 'contemporary', cmbGateSign: 'contemporary', cmbDriveLamp: 'contemporary', cmbHoleSign: 'contemporary' };
 const PIECES = {
   clubhouse: { kind: 'cmbClubhouse', name: () => 'Clubhouse', building: true },
   gateSign: { kind: 'cmbGateSign', opts: () => ({ words: 'CUMBERLAND|LINKS' }), name: () => 'GateSign', label: 'The club’s gate sign', reuse: 'cmb-resort-kit (Group B): B.cmbGateSign, the resort’s gate sign, lettered CUMBERLAND / LINKS on both faces' },
@@ -130,7 +135,7 @@ function sidecar(ctx, sp, pic, onHost) {
       rowFacings: rowDirs, drawnAt: sp.spare ? 'a facing no row stands at yet (the carts are drawn at all four)' : rowDirs.length && rowDirs.some(r => r !== sp.dir) ? (PIECES[sp.piece].face != null ? 'facing the camera whatever the row’s facing, so its words read' : 'the same picture as the rows’ facing: the piece is the same turned half round') : 'the rows’ own facing' },
     size: d.dims, bounds: bb, foot: [0, 0], footprint: sp.kind === 'cmbGateSign' ? [cols[0].pts[0][0], cols[0].pts[1][0], -0.45, 0.35] : K.foot, layer: 'raised', walk: sp.walk || (cols.length ? 'solid' : 'open'), mount: first.standsOn || 'ground', colliders: cols, decks: dk,
     sort: { southEdgeM: r3(south), pivotYOffsetUnits: r3(south * SE), note: 'YSortSprite.SortPivotYOffset: the foot of its southmost solid edge, in the piece’s own frame before its facing. A row with its own SortY in the record overrides this.' },
-    stations, options: sp.options, boards,
+    stations, options: sp.options, boards, era: LK.eraFor(ERA[sp.kind], sp, lights, boards),
     light: { emitters: [...new Set(d.EM.filter(Boolean).map(n => n.split(':')[0]))], when: lights.length || f.night ? 'dusk to dawn (the game’s lamp rule)' : 'none', lights } };
   if (sp.building) { const wins = new Set(d.EM.filter(n => /^win/.test(n || ''))).size; side.building = { door: d.door ? { at: [r3(d.door.e), r3(d.door.n), r3(d.door.z)], facing: d.door.facing, px: toPx(d.door.e, d.door.n, d.door.z) } : null, glowingWindows: wins,
     storeys: 1, kitchen: first.options['cmb.kitchen'] || null, bathroom: first.options['cmb.bathroom'] || null, holds: first.options['cmb.holds'] || null,

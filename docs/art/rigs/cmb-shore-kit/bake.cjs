@@ -48,6 +48,10 @@ function stairsOpts(r) { const S = STAIRS[r.id]; if (!S) throw new Error(r.id + 
   let land = null; const segs = S.plan.map(([kind, a, b, risers]) => { if (kind === 'landing') { land = z(a); return [kind, n(a), n(b), land, land]; } const z0 = land != null && kind === 'flight' ? land : z(a); land = null; return kind === 'flight' ? [kind, n(a), n(b), z0, z(b), risers] : [kind, n(a), n(b), z0, z(b)]; });
   return { w: +r.options['cmb.size'][0], segs, ground: S.ground.map(([x, zz]) => [n(x), r3(zz - r.z)]) }; }
 
+/* each building's era (the owner's round 7, 2026-12-05: signs and lamps follow the building's own age and look): the canteen is an
+   old seasonal shack and the change huts are as old, so they are rustic: a painted board, lit by warm incandescent goosenecks. Written
+   into the sidecar of every building and every piece with a lamp or a board; the bake stops if a lamp does not fit its piece's era. */
+const ERA = { cmbCanteen: 'rustic', cmbChangeHut: 'rustic' };
 /* record piece -> the kind that draws it, its sprite's name, its options; face: the one facing it is drawn at; building: a building's
    sidecar block; layer: 'floor' for a piece that lies on the ground and is walked over */
 const PIECES = {
@@ -125,7 +129,7 @@ function sidecar(ctx, sp, pic, onHost) {
       rowFacings: rowDirs, drawnAt: rowDirs.length && rowDirs.some(r => r !== sp.dir) ? 'facing the camera, not the rows’ facing: this camera never shows an east wall, and the front (the hatch, the board, the doors) would stand edge on; square on the record’s footprint' : 'the rows’ own facing' },
     size: d.dims, bounds: bb, foot: [0, 0], footprint: K.foot, layer: sp.layer, walk: sp.walk || (cols.length ? 'solid' : 'open'), mount: first.standsOn || 'ground', colliders: cols, decks: dk,
     sort: { southEdgeM: r3(south), pivotYOffsetUnits: r3(south * SE), note: 'YSortSprite.SortPivotYOffset: the foot of its southmost solid edge, in the piece’s own frame before its facing. A row with its own SortY in the record overrides this.' },
-    stations, options: sp.options, boards,
+    stations, options: sp.options, boards, era: LK.eraFor(ERA[sp.kind], sp, lights, boards),
     light: { emitters: [...new Set(d.EM.filter(Boolean).map(n => n.split(':')[0]))], when: lights.length || f.night ? 'dusk to dawn (the game’s lamp rule)' : 'none', lights } };
   if (sp.kind === 'cmbBeachStairs') side.ground = { profile: sp.options.ground, note: 'the bank under the stairs’ line, sampled each metre from the plan’s height texture, in the piece’s frame (n, z): the posts and piles stop on it' };
   if (sp.building) { const wins = new Set(d.EM.filter(n => /^win/.test(n || ''))).size; side.building = { door: d.door ? { at: [r3(d.door.e), r3(d.door.n), r3(d.door.z)], facing: d.door.facing, px: toPx(d.door.e, d.door.n, d.door.z) } : null, glowingWindows: wins,

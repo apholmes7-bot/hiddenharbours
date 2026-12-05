@@ -89,7 +89,8 @@ canteen's does). The walk-blocking outline is each sidecar's `colliders`, and th
   as its row's size gives it, with its own seed. The breaks come from a fixed hash, so every bake is the same.
 - **Lights** are in each sidecar, never painted: the two goosenecks over the canteen’s CANTEEN board. They are
   incandescent, warm (`lampKind`, `colour` `#ffc774`, from `cmb-marina-kit/lib/lampKinds.cjs`, after the owner's rulings of
-  2026-12-05): the canteen is an old seasonal shack. The board is painted, lit from outside, so it has no glow picture. Each says `castsShadows: true`,
+  2026-12-05): the canteen is an old seasonal shack. The canteen and the huts record their era in the sidecar as `era`,
+  `rustic` (round 7: signs and lamps follow the building's era), so the board stays painted and its lamps warm. The board is painted, lit from outside, so it has no glow picture. Each says `castsShadows: true`,
   with a pixel anchor, a height and a reach. The huts' lights are window glass in the night picture.
 
 ## Look rules the bake holds

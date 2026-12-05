@@ -211,6 +211,7 @@
    ]
   }
  ],
+ "era": "rustic",
  "light": {
   "emitters": [
    "win",

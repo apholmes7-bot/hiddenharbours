@@ -570,6 +570,7 @@
    ]
   }
  ],
+ "era": "contemporary",
  "light": {
   "emitters": [
    "win",
@@ -587,8 +588,8 @@
      207.4,
      387.364
     ],
-    "lampKind": "incandescent",
-    "colour": "#ffc774",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.5,
     "reachM": 4.2,
     "when": "night",
@@ -604,8 +605,8 @@
      274.6,
      387.364
     ],
-    "lampKind": "incandescent",
-    "colour": "#ffc774",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.5,
     "reachM": 4.2,
     "when": "night",
@@ -655,8 +656,8 @@
      858.6,
      225.896
     ],
-    "lampKind": "incandescent",
-    "colour": "#ffc774",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.5,
     "reachM": 4.2,
     "when": "night",
@@ -672,8 +673,8 @@
      858.6,
      166.245
     ],
-    "lampKind": "incandescent",
-    "colour": "#ffc774",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.5,
     "reachM": 4.2,
     "when": "night",
@@ -723,8 +724,8 @@
      561,
      367.753
     ],
-    "lampKind": "incandescent",
-    "colour": "#ffc774",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.5,
     "reachM": 4.5,
     "when": "night",
