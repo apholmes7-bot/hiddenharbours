@@ -19,10 +19,10 @@
       "heading": "N",
       "state": "empty",
       "dir": 0,
-      "w": 30,
+      "w": 28,
       "h": 21,
       "pivotPx": [
-        15,
+        14,
         15
       ],
       "pivotUnity": [
@@ -30,7 +30,7 @@
         0.2857
       ],
       "metres": [
-        0.9375,
+        0.875,
         0.6563
       ],
       "guid": "3e828e3698d8ebbbe4cc3b8d991bd293",
@@ -43,18 +43,18 @@
       "state": "empty",
       "dir": 1,
       "w": 34,
-      "h": 30,
+      "h": 25,
       "pivotPx": [
         17,
-        19
+        17
       ],
       "pivotUnity": [
         0.5,
-        0.3667
+        0.32
       ],
       "metres": [
         1.0625,
-        0.9375
+        0.7813
       ],
       "guid": "ef47ea3e6718e0736013310b1a137ea6",
       "fileID": "2954791072345654976"
@@ -89,18 +89,18 @@
       "state": "empty",
       "dir": 3,
       "w": 34,
-      "h": 30,
+      "h": 25,
       "pivotPx": [
         17,
-        19
+        17
       ],
       "pivotUnity": [
         0.5,
-        0.3667
+        0.32
       ],
       "metres": [
         1.0625,
-        0.9375
+        0.7813
       ],
       "guid": "f6ea42c668ef34a0a0881f833656f4ad",
       "fileID": "-2701817121468286870"
@@ -111,10 +111,10 @@
       "heading": "S",
       "state": "empty",
       "dir": 4,
-      "w": 30,
+      "w": 28,
       "h": 21,
       "pivotPx": [
-        15,
+        14,
         15
       ],
       "pivotUnity": [
@@ -122,7 +122,7 @@
         0.2857
       ],
       "metres": [
-        0.9375,
+        0.875,
         0.6563
       ],
       "guid": "34e54ac013a8a24e788a5a01450c6d1b",
@@ -135,18 +135,18 @@
       "state": "empty",
       "dir": 5,
       "w": 34,
-      "h": 30,
+      "h": 25,
       "pivotPx": [
         17,
-        19
+        17
       ],
       "pivotUnity": [
         0.5,
-        0.3667
+        0.32
       ],
       "metres": [
         1.0625,
-        0.9375
+        0.7813
       ],
       "guid": "1bd1b86496c04866c70506886a70eb03",
       "fileID": "6144348079669292949"
@@ -181,18 +181,18 @@
       "state": "empty",
       "dir": 7,
       "w": 34,
-      "h": 30,
+      "h": 25,
       "pivotPx": [
         17,
-        19
+        17
       ],
       "pivotUnity": [
         0.5,
-        0.3667
+        0.32
       ],
       "metres": [
         1.0625,
-        0.9375
+        0.7813
       ],
       "guid": "ee6159efd03a44cf145fcdc9845730dd",
       "fileID": "2831706714163401133"
@@ -203,10 +203,10 @@
       "heading": "N",
       "state": "half",
       "dir": 0,
-      "w": 30,
+      "w": 28,
       "h": 21,
       "pivotPx": [
-        15,
+        14,
         15
       ],
       "pivotUnity": [
@@ -214,7 +214,7 @@
         0.2857
       ],
       "metres": [
-        0.9375,
+        0.875,
         0.6563
       ],
       "guid": "c1afba5e8f80e280917a9ae5bfee4d70",
@@ -227,18 +227,18 @@
       "state": "half",
       "dir": 1,
       "w": 34,
-      "h": 30,
+      "h": 25,
       "pivotPx": [
         17,
-        19
+        17
       ],
       "pivotUnity": [
         0.5,
-        0.3667
+        0.32
       ],
       "metres": [
         1.0625,
-        0.9375
+        0.7813
       ],
       "guid": "61a334d39d530c75fd310130f43145aa",
       "fileID": "9055244087070561416"
@@ -273,18 +273,18 @@
       "state": "half",
       "dir": 3,
       "w": 34,
-      "h": 30,
+      "h": 25,
       "pivotPx": [
         17,
-        19
+        17
       ],
       "pivotUnity": [
         0.5,
-        0.3667
+        0.32
       ],
       "metres": [
         1.0625,
-        0.9375
+        0.7813
       ],
       "guid": "61da62d910dd5010e220cd0b6810498f",
       "fileID": "-4929167995172998815"
@@ -295,10 +295,10 @@
       "heading": "S",
       "state": "half",
       "dir": 4,
-      "w": 30,
+      "w": 28,
       "h": 21,
       "pivotPx": [
-        15,
+        14,
         15
       ],
       "pivotUnity": [
@@ -306,7 +306,7 @@
         0.2857
       ],
       "metres": [
-        0.9375,
+        0.875,
         0.6563
       ],
       "guid": "3c6a211ed9e8f99f1fa6eb58b4964386",
@@ -319,18 +319,18 @@
       "state": "half",
       "dir": 5,
       "w": 34,
-      "h": 30,
+      "h": 25,
       "pivotPx": [
         17,
-        19
+        17
       ],
       "pivotUnity": [
         0.5,
-        0.3667
+        0.32
       ],
       "metres": [
         1.0625,
-        0.9375
+        0.7813
       ],
       "guid": "9cb670fdd52338103d6b6e1272077d47",
       "fileID": "1392382798132175967"
@@ -365,18 +365,18 @@
       "state": "half",
       "dir": 7,
       "w": 34,
-      "h": 30,
+      "h": 25,
       "pivotPx": [
         17,
-        19
+        17
       ],
       "pivotUnity": [
         0.5,
-        0.3667
+        0.32
       ],
       "metres": [
         1.0625,
-        0.9375
+        0.7813
       ],
       "guid": "87b37cb257ebd589ba9aca6a80e04f19",
       "fileID": "-8313800000282889504"
@@ -387,10 +387,10 @@
       "heading": "N",
       "state": "full",
       "dir": 0,
-      "w": 30,
+      "w": 28,
       "h": 21,
       "pivotPx": [
-        15,
+        14,
         15
       ],
       "pivotUnity": [
@@ -398,7 +398,7 @@
         0.2857
       ],
       "metres": [
-        0.9375,
+        0.875,
         0.6563
       ],
       "guid": "7484cb1575aabdebd86252a47f8b710c",
@@ -411,18 +411,18 @@
       "state": "full",
       "dir": 1,
       "w": 34,
-      "h": 30,
+      "h": 25,
       "pivotPx": [
         17,
-        19
+        17
       ],
       "pivotUnity": [
         0.5,
-        0.3667
+        0.32
       ],
       "metres": [
         1.0625,
-        0.9375
+        0.7813
       ],
       "guid": "a8c8afd3148f13af1fced3b006eb9f6f",
       "fileID": "-1891501142322188202"
@@ -457,18 +457,18 @@
       "state": "full",
       "dir": 3,
       "w": 34,
-      "h": 30,
+      "h": 25,
       "pivotPx": [
         17,
-        19
+        17
       ],
       "pivotUnity": [
         0.5,
-        0.3667
+        0.32
       ],
       "metres": [
         1.0625,
-        0.9375
+        0.7813
       ],
       "guid": "a8189e72ebf7e199aae79ce410009bb1",
       "fileID": "-6044699455641254836"
@@ -479,10 +479,10 @@
       "heading": "S",
       "state": "full",
       "dir": 4,
-      "w": 30,
+      "w": 28,
       "h": 21,
       "pivotPx": [
-        15,
+        14,
         15
       ],
       "pivotUnity": [
@@ -490,7 +490,7 @@
         0.2857
       ],
       "metres": [
-        0.9375,
+        0.875,
         0.6563
       ],
       "guid": "7b8208abab131024193d740b1b3ce1b7",
@@ -503,18 +503,18 @@
       "state": "full",
       "dir": 5,
       "w": 34,
-      "h": 30,
+      "h": 25,
       "pivotPx": [
         17,
-        19
+        17
       ],
       "pivotUnity": [
         0.5,
-        0.3667
+        0.32
       ],
       "metres": [
         1.0625,
-        0.9375
+        0.7813
       ],
       "guid": "3e71a493eca1dfae4177334cd928c5ee",
       "fileID": "5742202094169188089"
@@ -549,18 +549,18 @@
       "state": "full",
       "dir": 7,
       "w": 34,
-      "h": 30,
+      "h": 25,
       "pivotPx": [
         17,
-        19
+        17
       ],
       "pivotUnity": [
         0.5,
-        0.3667
+        0.32
       ],
       "metres": [
         1.0625,
-        0.9375
+        0.7813
       ],
       "guid": "96946e6bf0bef5ef0036e7897d751a5c",
       "fileID": "-2266715096706146253"
@@ -573,11 +573,13 @@
     "height": 0.35,
     "stackHeight": 0.7
   },
+  "top": 0.35,
   "states": [
     "empty",
     "half",
     "full"
   ],
+  "view": "straight-on facings (rig dir 0, 2, 4, 6): the 40 degree view; diagonal facings: depth stepped 2:1 (0.5 px per px) for even steps, heights at cos 40",
   "footprint": "polygon, metres from the pivot, per rig dir (blocks walk)",
   "footprints": [
     {

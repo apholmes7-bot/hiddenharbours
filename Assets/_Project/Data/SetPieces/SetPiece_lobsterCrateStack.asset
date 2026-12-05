@@ -20,82 +20,82 @@ MonoBehaviour:
   Layer: raised
   Walk: solid
   Mount: ground
-  BoundsMin: {x: -0.475, y: -0.3, z: 0}
-  BoundsMax: {x: 0.475, y: 0.3, z: 0.7}
+  BoundsMin: {x: -0.45, y: -0.3, z: 0}
+  BoundsMax: {x: 0.45, y: 0.3, z: 0.7}
   Frames:
   - Sprite: {fileID: -4855808381841241844, guid: e1572ac27d5fc174b777cdd4061f4a2c, type: 3}
     RigDir: 0
     ShowFaces: N
     BearingDeg: 0
     CameraSees: its back
-    NativeSize: {x: 72, y: 72}
-    NativePivot: {x: 36, y: 52}
-    Crop: {x: 21, y: 29}
-    Pivot: {x: 15, y: 23}
+    NativeSize: {x: 96, y: 96}
+    NativePivot: {x: 48, y: 66}
+    Crop: {x: 34, y: 43}
+    Pivot: {x: 14, y: 23}
   - Sprite: {fileID: -5542757043014288927, guid: 557a20f3e86fa667e315012f72c7ba66, type: 3}
     RigDir: 7
     ShowFaces: NE
     BearingDeg: 45
     CameraSees: its back
-    NativeSize: {x: 72, y: 72}
-    NativePivot: {x: 36, y: 52}
-    Crop: {x: 19, y: 24}
-    Pivot: {x: 17, y: 28}
+    NativeSize: {x: 96, y: 96}
+    NativePivot: {x: 48, y: 66}
+    Crop: {x: 31, y: 40}
+    Pivot: {x: 17, y: 26}
   - Sprite: {fileID: 4253011578301094398, guid: bd45d2b686ba2c38c8598d4848502995, type: 3}
     RigDir: 6
     ShowFaces: E
     BearingDeg: 90
     CameraSees: the show face, edge-on or at a diagonal
-    NativeSize: {x: 72, y: 72}
-    NativePivot: {x: 36, y: 52}
-    Crop: {x: 26, y: 26}
+    NativeSize: {x: 96, y: 96}
+    NativePivot: {x: 48, y: 66}
+    Crop: {x: 38, y: 40}
     Pivot: {x: 10, y: 26}
   - Sprite: {fileID: 8325669410482793403, guid: 9bc1bc170c56811a3bf1d5d62dbba23d, type: 3}
     RigDir: 5
     ShowFaces: SE
     BearingDeg: 135
     CameraSees: the show face
-    NativeSize: {x: 72, y: 72}
-    NativePivot: {x: 36, y: 52}
-    Crop: {x: 19, y: 24}
-    Pivot: {x: 17, y: 28}
+    NativeSize: {x: 96, y: 96}
+    NativePivot: {x: 48, y: 66}
+    Crop: {x: 31, y: 40}
+    Pivot: {x: 17, y: 26}
   - Sprite: {fileID: -1571808146949317046, guid: bc0f04a86c521fbc5b7d24f76199ffc9, type: 3}
     RigDir: 4
     ShowFaces: S
     BearingDeg: 180
     CameraSees: the show face
-    NativeSize: {x: 72, y: 72}
-    NativePivot: {x: 36, y: 52}
-    Crop: {x: 21, y: 29}
-    Pivot: {x: 15, y: 23}
+    NativeSize: {x: 96, y: 96}
+    NativePivot: {x: 48, y: 66}
+    Crop: {x: 34, y: 43}
+    Pivot: {x: 14, y: 23}
   - Sprite: {fileID: -1780987564965642494, guid: ff6090a4e0821e8920883b4994c30bcc, type: 3}
     RigDir: 3
     ShowFaces: SW
     BearingDeg: 225
     CameraSees: the show face
-    NativeSize: {x: 72, y: 72}
-    NativePivot: {x: 36, y: 52}
-    Crop: {x: 19, y: 24}
-    Pivot: {x: 17, y: 28}
+    NativeSize: {x: 96, y: 96}
+    NativePivot: {x: 48, y: 66}
+    Crop: {x: 31, y: 40}
+    Pivot: {x: 17, y: 26}
   - Sprite: {fileID: 5169740415039900943, guid: b2c3b18a6b03b95729db7161f85a1c89, type: 3}
     RigDir: 2
     ShowFaces: W
     BearingDeg: 270
     CameraSees: the show face, edge-on or at a diagonal
-    NativeSize: {x: 72, y: 72}
-    NativePivot: {x: 36, y: 52}
-    Crop: {x: 26, y: 26}
+    NativeSize: {x: 96, y: 96}
+    NativePivot: {x: 48, y: 66}
+    Crop: {x: 38, y: 40}
     Pivot: {x: 10, y: 26}
   - Sprite: {fileID: 563980134595486986, guid: 9c3f08d9a6c6126ea9963430290649bd, type: 3}
     RigDir: 1
     ShowFaces: NW
     BearingDeg: 315
     CameraSees: its back
-    NativeSize: {x: 72, y: 72}
-    NativePivot: {x: 36, y: 52}
-    Crop: {x: 19, y: 24}
-    Pivot: {x: 17, y: 28}
-  CellSize: {x: 34, y: 39}
+    NativeSize: {x: 96, y: 96}
+    NativePivot: {x: 48, y: 66}
+    Crop: {x: 31, y: 40}
+    Pivot: {x: 17, y: 26}
+  CellSize: {x: 34, y: 35}
   PixelsPerMetre: 32
   ElevationDeg: 40
   BakedLit: 0

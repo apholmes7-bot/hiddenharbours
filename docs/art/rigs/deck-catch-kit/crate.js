@@ -1,156 +1,101 @@
-/* LOBSTER CRATE: the slatted wooden crate a lobster boat lands her catch in, ~0.9 x 0.6 x 0.35 m, with a slatted lid and rope
+/* LOBSTER CRATE: the slatted wooden crate a lobster boat lands her catch in, 0.9 x 0.6 x 0.35 m, with a slatted lid and rope
    handles on the end boards. Day only: it carries no light, so it has no night picture.
 
-   HOW IT IS DRAWN. Not the light pass: a tiny exact ray caster of boxes, so a face is one flat tone and a slat gap is one clean
-   pixel row. Every part (end boards, side slats, floor, lid slats, rope handles, and the lobsters inside) is a box in the
-   crate's own metres; a pixel centre casts one ray down the 3/4 camera (elevation 40 degrees, 32 px to the metre) and takes the
-   nearest box it meets. The face it meets picks one step of its material's five-step ramp:
-     top (faces up)                     step 4
+   EVERY FACING SHOWS ITS TOP AND ITS NEAR SIDE (look rule 4). The crate is one solid box drawn by DeckSolid
+   (deckSolid.js), so the straight-on facings show the lid as the lightest face above the near side or end, and the
+   diagonal facings show the lid above two sides, every edge in even 2:1 steps. Tones, one flat step of the wood ramp each:
+     the lid (faces up)                 step 4
      facing west / south-west (the key) step 3
      facing south (the camera)          step 2
-     facing east / north-east           step 1
-   and anything inside the crate (the floor, the lobsters, the back of a slat) is one step darker again, two for the floor, so
-   the inside reads deep through the gaps without a dark ring anywhere. No texture, no noise, no dither: a last pass (tidy)
-   folds any pixel left alone inside one other colour into that colour.
+     facing east / south-east           step 1
+   The wood is a weathered grey-brown one step darker than the first draft, so it stands apart from the dory's scrubbed
+   pine deck (#937d60): the near sides are clearly darker than the plank and the lid is greyer.
 
-   THE FILL. Empty, half (one layer of lobsters on the floor and a few on top of it) and full (packed to just under the lid);
-   the lobsters are the live olive ones (crustaceanRig2.js LIVE) lying at seeded headings, seen through the lid and side gaps.
-   The stack is two full crates, the upper one sitting on the lower one's lid.
+   THE SLATS are one-pixel gap lines, not geometry: four across the lid (inside a rim board along each long edge) and two
+   along each long side (three boards); the end boards are solid with a rope handle. Through a gap you see the inside: the
+   gap takes a darker step of the wood, or the lobsters where the ray inside meets the catch.
+
+   THE FILL. Empty, half (a layer on the floor: seen through the lower side gap and deep through the lid) and full (packed
+   to just under the lid: seen through every gap); the lobsters are the live olive ones (crustaceanRig2.js LIVE), laid out
+   in the crate's plan at fixed places. The stack is two full crates, the upper one on the lower one's lid.
 
    FACINGS. The eight set-piece facings, rig dir d turning the crate d x 45 degrees counterclockwise (SetPieceDef.ToWorld), so
-   dir 4 shows the long side (the show face, local +y) to the camera.
+   dir 4 shows the long side (local +y, the show face) to the camera.
 
-   Exposes globalThis.LobsterCrate = { DIMS, STATES, render(state, dir) -> { w, h, px, py, rgba }, model(state) }. */
+   Exposes globalThis.LobsterCrate = { DIMS, STATES, RAMP, render(state, dir) -> { w, h, px, py, rgba, native, stats } }. */
 (function (root) {
   'use strict';
-  const PPM = 32, ELEV = 40 * Math.PI / 180, SIN = Math.sin(ELEV), COS = Math.cos(ELEV);
-  const L = 0.9, Wd = 0.6, Ht = 0.35;                      // outside length (local x), width (local y), height
-  const END = 0.03, SLAT_Z = [[0.02, 0.105], [0.16, 0.245], [0.30, 0.33]], SIDE = 0.02, FLOOR = 0.02;
-  // the gaps are 0.055-0.06 m: wide enough that a gap is an unbroken pixel row (or an unbroken stair at a diagonal facing)
-  // at 32 px to the metre, so no gap breaks into loose pixels
-  const LID_Z = [0.33, 0.35], LID_Y = [[-0.30, -0.195], [-0.135, -0.03], [0.03, 0.135], [0.195, 0.30]];
+  const S = root.DeckSolid;
+  const L = 0.9, Wd = 0.6, Ht = 0.35;
   const DIMS = { length: L, width: Wd, height: Ht, stackHeight: 2 * Ht };
+  const LID_GAPS_X = [-0.27, -0.09, 0.09, 0.27], LID_RIM = 0.06;   // four gaps across the lid, inside a rim board each side
+  const SIDE_GAPS_Z = [0.12, 0.235], POST = 0.03;                   // two gaps along each long side; corner posts 3 cm
+  const HANDLE = { halfW: 0.09, z: 0.25, halfH: 0.04 };             // a rope handle across each end board
+  const FILL = { empty: null, half: 0.11, full: 0.30 };             // height of the catch's top over the floor
 
   const RAMP = {
-    wood:  ['#463f35', '#635947', '#7f735e', '#9a8e76', '#b2a68b'],   // weathered spruce, grey-brown: apart from the dory's pine
-    rope:  ['#6e5a3c', '#8f7a55', '#b39e74', '#cdbb93', '#e3d8b8'],   // hemp (the buoy rig's rope tones)
-    shell: ['#1f2410', '#323a1a', '#454e24', '#5a6430', '#717b3d'],   // crustaceanRig2.js LIVE CARA
-    claw:  ['#22280f', '#373f1b', '#4b5626', '#616d32', '#78843f'],   // crustaceanRig2.js LIVE CLAW
+    wood: ['#322d26', '#463f35', '#635947', '#7f735e', '#9a8e76'],   // weathered spruce, one step darker than the first draft
+    rope: ['#6e5a3c', '#8f7a55', '#b39e74', '#cdbb93', '#e3d8b8'],   // hemp (the buoy rig's rope tones)
   };
-  const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+  // the live lobster's shell and claw (crustaceanRig2.js LIVE, its two lit steps): through the lid and through a side
+  const CATCH = { top: { shell: '#717b3d', claw: '#78843f' }, side: { shell: '#5a6430', claw: '#616d32' } };
 
-  function mulberry(seed) { let a = seed >>> 0; return function () { a |= 0; a = (a + 0x6D2B79F5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
-
-  // a box: centre c [x,y,z], half sizes h [x,y,z], yaw (radians, about z, in the crate's frame), material, inside flag
-  const box = (x0, x1, y0, y1, z0, z1, mat, inside, yaw) => ({ c: [(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2], h: [(x1 - x0) / 2, (y1 - y0) / 2, (z1 - z0) / 2], mat, inside: inside || 0, yaw: yaw || 0 });
-
-  function shell(z) {                                       // one crate, its floor at height z
-    const B = [];
-    for (const s of [-1, 1]) B.push(box(s < 0 ? -L / 2 : L / 2 - END, s < 0 ? -L / 2 + END : L / 2, -Wd / 2, Wd / 2, z, z + Ht - 0.02, 'wood'));   // end boards
-    for (const s of [-1, 1]) for (const [z0, z1] of SLAT_Z) B.push(box(-L / 2 + END, L / 2 - END, s < 0 ? -Wd / 2 : Wd / 2 - SIDE, s < 0 ? -Wd / 2 + SIDE : Wd / 2, z + z0, z + z1, 'wood'));
-    B.push(box(-L / 2 + END, L / 2 - END, -Wd / 2 + SIDE, Wd / 2 - SIDE, z, z + FLOOR, 'wood', 2));                                         // floor
-    for (const [y0, y1] of LID_Y) B.push(box(-L / 2, L / 2, y0, y1, z + LID_Z[0], z + LID_Z[1], 'wood'));                                     // lid slats
-    for (const s of [-1, 1]) B.push(box(s < 0 ? -L / 2 - 0.025 : L / 2, s < 0 ? -L / 2 : L / 2 + 0.025, -0.07, 0.07, z + 0.15, z + 0.21, 'rope')); // handles
-    return B;
-  }
-  // one live lobster lying at (x, y) on height z, head along yaw: carapace, tail and two claws (~0.3 m with the claws)
-  function lobster(x, y, z, yaw) {
-    const c = Math.cos(yaw), s = Math.sin(yaw), at = (u, v) => [x + u * c - v * s, y + u * s + v * c];
-    const part = (u, v, hl, hw, hh, mat) => { const [px, py] = at(u, v); return { c: [px, py, z + hh], h: [hl, hw, hh], mat, inside: 1, yaw }; };
-    const parts = [part(0.02, 0, 0.08, 0.03, 0.03, 'shell'), part(-0.11, 0, 0.06, 0.025, 0.022, 'shell'),
-      part(0.15, 0.045, 0.06, 0.022, 0.02, 'claw'), part(0.15, -0.045, 0.055, 0.018, 0.018, 'claw')];
-    // keep every part inside the crate: push the whole animal in by however far its furthest corner pokes out
-    let dx = 0, dy = 0; const IX = L / 2 - END - 0.01, IY = Wd / 2 - SIDE - 0.01;
-    for (const p of parts) for (const [u, v] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) {
-      const cx = p.c[0] + u * p.h[0] * c - v * p.h[1] * s, cy = p.c[1] + u * p.h[0] * s + v * p.h[1] * c;
-      if (cx > IX) dx = Math.min(dx, IX - cx); if (cx < -IX) dx = Math.max(dx, -IX - cx);
-      if (cy > IY) dy = Math.min(dy, IY - cy); if (cy < -IY) dy = Math.max(dy, -IY - cy);
+  // the catch in plan: [x, y, heading] per lobster, the top layer of each fill (seen through the gaps)
+  const LAYOUT = {
+    half: [[-0.25, -0.12, 0.4], [0.05, 0.13, 3.3], [0.27, -0.08, 1.9], [-0.08, -0.02, 5.6]],
+    full: [[-0.3, -0.14, 0.2], [-0.27, 0.12, 2.8], [-0.02, -0.15, 3.6], [0.0, 0.1, 0.9], [0.27, -0.12, 2.2], [0.28, 0.13, 4.9],
+      [-0.14, 0.0, 1.5], [0.15, 0.0, 4.4]],
+  };
+  // which part of a lobster (if any) covers plan point (x, y): body, tail and two claws as ellipses
+  function lobsterAt(layout, x, y) {
+    for (const [cx, cy, yaw] of layout) {
+      const c = Math.cos(yaw), s = Math.sin(yaw), u = (x - cx) * c + (y - cy) * s, v = -(x - cx) * s + (y - cy) * c;
+      const inE = (u0, v0, a, b) => ((u - u0) / a) ** 2 + ((v - v0) / b) ** 2 <= 1;
+      if (inE(0.13, 0.05, 0.06, 0.028) || inE(0.13, -0.05, 0.055, 0.024)) return 'claw';
+      if (inE(0.02, 0, 0.08, 0.036) || inE(-0.12, 0, 0.07, 0.03)) return 'shell';
     }
-    for (const p of parts) { p.c[0] += dx; p.c[1] += dy; }
-    return parts;
+    return null;
   }
-  function fill(state, z, seed) {
-    const out = [], rnd = mulberry(seed);
-    const layers = state === 'empty' ? 0 : state === 'half' ? 1.5 : 4;
-    for (let k = 0; k < Math.ceil(layers); k++) {
-      const n = k + 1 > layers ? 3 : 6, lz = z + FLOOR + k * 0.06;
-      for (let i = 0; i < n; i++) {
-        const col = i % 3, row = Math.floor(i / 3), jitter = (rnd() - 0.5) * 0.06;
-        const x = -0.27 + col * 0.27 + jitter + (k % 2 ? 0.1 : 0), y = (n === 6 ? (row ? 0.12 : -0.12) : (rnd() - 0.5) * 0.2) + (rnd() - 0.5) * 0.04;
-        out.push(...lobster(Math.max(-0.3, Math.min(0.3, x)), y, lz, (Math.floor(rnd() * 12) / 12) * Math.PI * 2));
-      }
-    }
-    return out;
-  }
+
   const STATES = ['empty', 'half', 'full', 'stack'];
-  function model(state) {
-    if (state === 'stack') return [...shell(0), ...fill('full', 0, 11), ...shell(Ht), ...fill('full', Ht, 23)];
-    return [...shell(0), ...fill(state, 0, state === 'half' ? 5 : 7)];
-  }
-
-  function hit(B, P, D, a) {                                 // nearest box a ray meets: { t, b, n (world normal) }
-    let best = null;
-    for (const b of B) {
-      const r = -(a + b.yaw), cr = Math.cos(r), sr = Math.sin(r);
-      // the box centre in the world (the crate turned by a)
-      const ca = Math.cos(a), sa = Math.sin(a), wx = b.c[0] * ca - b.c[1] * sa, wy = b.c[0] * sa + b.c[1] * ca;
-      const ox = P[0] - wx, oy = P[1] - wy, oz = P[2] - b.c[2];
-      const o = [ox * cr - oy * sr, ox * sr + oy * cr, oz], d = [D[0] * cr - D[1] * sr, D[0] * sr + D[1] * cr, D[2]];
-      let t0 = -Infinity, t1 = Infinity, ax = -1, sg = 0;
-      for (let k = 0; k < 3; k++) {
-        if (Math.abs(d[k]) < 1e-12) { if (Math.abs(o[k]) > b.h[k]) { t0 = Infinity; break; } continue; }
-        let ta = (-b.h[k] - o[k]) / d[k], tb = (b.h[k] - o[k]) / d[k], s = -1;
-        if (ta > tb) { const q = ta; ta = tb; tb = q; s = 1; }
-        if (ta > t0) { t0 = ta; ax = k; sg = s; }
-        if (tb < t1) t1 = tb;
-      }
-      if (t0 > t1 || t0 === Infinity || ax < 0) continue;
-      if (!best || t0 < best.t - 1e-9) {
-        const nl = [0, 0, 0]; nl[ax] = sg;                   // the face's normal in the box frame
-        const rb = a + b.yaw, cb = Math.cos(rb), sb = Math.sin(rb);
-        best = { t: t0, b, n: [nl[0] * cb - nl[1] * sb, nl[0] * sb + nl[1] * cb, nl[2]] };
-      }
-    }
-    return best;
-  }
-  function tone(h) {
-    let k;
-    if (h.n[2] > 0.5) k = 4;
-    else { const lit = -h.n[0] * 0.8 - h.n[1] * 0.2; k = lit > 0.45 ? 3 : lit > -0.2 ? 2 : 1; }
-    return Math.max(0, k - h.b.inside);
-  }
-
-  // a lobster glimpsed through a slat gap as one pixel, or a lone step where a diagonal gap stair breaks, reads as noise: a
-  // pixel whose four neighbours are all one other colour takes that colour (repeated until none is left)
-  function tidy(px, N) {
-    const key = (i) => px[i] << 16 | px[i + 1] << 8 | px[i + 2];
-    for (let changed = true; changed;) {
-      changed = false;
-      for (let v = 1; v < N - 1; v++) for (let u = 1; u < N - 1; u++) {
-        const o = (v * N + u) * 4; if (!px[o + 3]) continue;
-        const n = [o - 4, o + 4, o - N * 4, o + N * 4];
-        if (n.some((i) => !px[i + 3])) continue;
-        const c = key(n[0]);
-        if (c !== key(o) && n.every((i) => key(i) === c)) { for (let k = 0; k < 3; k++) px[o + k] = px[n[0] + k]; changed = true; }
+  function scene(state) {
+    const levels = state === 'stack' ? [['full', 0], ['full', Ht]] : [[state, 0]];
+    const shapes = [], lines = [];
+    for (const [fill, z0] of levels) {
+      const box = { kind: 'box', min: [-L / 2, -Wd / 2, z0], max: [L / 2, Wd / 2, z0 + Ht], z0, fill };
+      shapes.push(box);
+      const gapPaint = (h) => {
+        const k = S.planarStep(h.nw), gap = RAMP.wood[k === 4 ? 1 : Math.max(0, k - 2)];
+        const lvl = FILL[box.fill]; if (lvl == null) return { c: gap };
+        const zf = box.z0 + 0.02 + lvl, P = h.P, D = h.D, lay = LAYOUT[box.fill];
+        if (P[2] <= zf + 0.005) {                                                    // a side gap below the catch's top
+          const q = [P[0] + D[0] * 0.03, P[1] + D[1] * 0.03], part = lobsterAt(lay, q[0], q[1]);
+          return part ? { c: CATCH.side[part], gap } : { c: gap };
+        }
+        const t = (zf - P[2]) / D[2], fx = P[0] + D[0] * t, fy = P[1] + D[1] * t;   // down through the gap to the catch
+        if (Math.abs(fx) > L / 2 - 0.04 || Math.abs(fy) > Wd / 2 - 0.03) return { c: gap };
+        const part = lobsterAt(lay, fx, fy);
+        return part ? { c: CATCH[h.face === 'top' ? 'top' : 'side'][part], gap } : { c: gap };
+      };
+      for (const x of LID_GAPS_X) lines.push({ shape: box, face: 'top', pts: [[x, -Wd / 2 + LID_RIM, z0 + Ht], [x, Wd / 2 - LID_RIM, z0 + Ht]], paint: gapPaint });
+      for (const sy of [-1, 1]) for (const z of SIDE_GAPS_Z)
+        lines.push({ shape: box, face: sy < 0 ? 'y-' : 'y+', pts: [[-L / 2 + POST, sy * Wd / 2, z0 + z], [L / 2 - POST, sy * Wd / 2, z0 + z]], paint: gapPaint });
+      if (levels.length > 1 && z0 === 0) {                     // the stack: the seam under the upper crate, all the way round
+        const zs = Ht - 0.015, seam = (h) => ({ c: RAMP.wood[Math.max(0, S.planarStep(h.nw) - 2)] });
+        for (const sy of [-1, 1]) lines.push({ shape: box, face: sy < 0 ? 'y-' : 'y+', pts: [[-L / 2, sy * Wd / 2, zs], [L / 2, sy * Wd / 2, zs]], paint: seam });
+        for (const sx of [-1, 1]) lines.push({ shape: box, face: sx < 0 ? 'x-' : 'x+', pts: [[sx * L / 2, -Wd / 2, zs], [sx * L / 2, Wd / 2, zs]], paint: seam });
       }
     }
+    const tone = (h) => {
+      const k = S.planarStep(h.nw), P = h.P;
+      if ((h.face === 'x-' || h.face === 'x+') && Math.abs(P[1]) <= HANDLE.halfW && Math.abs(P[2] - h.shape.z0 - HANDLE.z) <= HANDLE.halfH) return RAMP.rope[Math.min(4, k + 1)];
+      return RAMP.wood[k];
+    };
+    return { shapes, lines, tone, N: 96, ox: 48, oy: 66 };
   }
-
   function render(state, dir) {
-    const B = model(state), a = ((dir % 8) + 8) % 8 * Math.PI / 4, N = 72, ox = 36, oy = 52, D = [0, COS, -SIN];
-    const full = new Uint8Array(N * N * 4); let x0 = N, y0 = N, x1 = -1, y1 = -1;
-    for (let v = 0; v < N; v++) for (let u = 0; u < N; u++) {
-      const X = (u + 0.5 - ox) / PPM, V = (v + 0.5 - oy) / PPM, P = [X, -V * SIN - 5 * COS, -V * COS + 5 * SIN];
-      const h = hit(B, P, D, a); if (!h) continue;
-      const [r, g, bb] = hex(RAMP[h.b.mat][tone(h)]), o = (v * N + u) * 4; full[o] = r; full[o + 1] = g; full[o + 2] = bb; full[o + 3] = 255;
-      if (u < x0) x0 = u; if (u > x1) x1 = u; if (v < y0) y0 = v; if (v > y1) y1 = v;
-    }
-    if (x0 < 1 || y0 < 1 || x1 > N - 2 || y1 > N - 2) throw new Error('crate ' + state + ' dir ' + dir + ' does not fit its buffer');
-    tidy(full, N);
-    const w = x1 - x0 + 1, h = y1 - y0 + 1, rgba = new Uint8Array(w * h * 4);
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const s = ((y + y0) * N + x + x0) * 4, d = (y * w + x) * 4; for (let k = 0; k < 4; k++) rgba[d + k] = full[s + k]; }
-    return { w, h, px: ox - x0, py: oy - y0, rgba, native: { w: N, h: N, px: ox, py: oy, cropX: x0, cropY: y0 } };
+    if (STATES.indexOf(state) < 0) throw new Error('no crate state ' + state);
+    return S.render(scene(state), ((dir % 8) + 8) % 8);
   }
-  root.LobsterCrate = { DIMS, STATES, RAMP, render, model };
+  root.LobsterCrate = { DIMS, STATES, RAMP, render };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -20,82 +20,82 @@ MonoBehaviour:
   Layer: raised
   Walk: solid
   Mount: ground
-  BoundsMin: {x: -0.475, y: -0.3, z: 0}
-  BoundsMax: {x: 0.475, y: 0.3, z: 0.35}
+  BoundsMin: {x: -0.45, y: -0.3, z: 0}
+  BoundsMax: {x: 0.45, y: 0.3, z: 0.35}
   Frames:
   - Sprite: {fileID: -3290912996206740248, guid: 3e828e3698d8ebbbe4cc3b8d991bd293, type: 3}
     RigDir: 0
     ShowFaces: N
     BearingDeg: 0
     CameraSees: its back
-    NativeSize: {x: 72, y: 72}
-    NativePivot: {x: 36, y: 52}
-    Crop: {x: 21, y: 37}
-    Pivot: {x: 15, y: 15}
+    NativeSize: {x: 96, y: 96}
+    NativePivot: {x: 48, y: 66}
+    Crop: {x: 34, y: 51}
+    Pivot: {x: 14, y: 15}
   - Sprite: {fileID: 2831706714163401133, guid: ee6159efd03a44cf145fcdc9845730dd, type: 3}
     RigDir: 7
     ShowFaces: NE
     BearingDeg: 45
     CameraSees: its back
-    NativeSize: {x: 72, y: 72}
-    NativePivot: {x: 36, y: 52}
-    Crop: {x: 19, y: 33}
-    Pivot: {x: 17, y: 19}
+    NativeSize: {x: 96, y: 96}
+    NativePivot: {x: 48, y: 66}
+    Crop: {x: 31, y: 49}
+    Pivot: {x: 17, y: 17}
   - Sprite: {fileID: -7551918353980269571, guid: dfb3b2c01441b885422c5e3c97780c31, type: 3}
     RigDir: 6
     ShowFaces: E
     BearingDeg: 90
     CameraSees: the show face, edge-on or at a diagonal
-    NativeSize: {x: 72, y: 72}
-    NativePivot: {x: 36, y: 52}
-    Crop: {x: 26, y: 34}
+    NativeSize: {x: 96, y: 96}
+    NativePivot: {x: 48, y: 66}
+    Crop: {x: 38, y: 48}
     Pivot: {x: 10, y: 18}
   - Sprite: {fileID: 6144348079669292949, guid: 1bd1b86496c04866c70506886a70eb03, type: 3}
     RigDir: 5
     ShowFaces: SE
     BearingDeg: 135
     CameraSees: the show face
-    NativeSize: {x: 72, y: 72}
-    NativePivot: {x: 36, y: 52}
-    Crop: {x: 19, y: 33}
-    Pivot: {x: 17, y: 19}
+    NativeSize: {x: 96, y: 96}
+    NativePivot: {x: 48, y: 66}
+    Crop: {x: 31, y: 49}
+    Pivot: {x: 17, y: 17}
   - Sprite: {fileID: -9198672131124724100, guid: 34e54ac013a8a24e788a5a01450c6d1b, type: 3}
     RigDir: 4
     ShowFaces: S
     BearingDeg: 180
     CameraSees: the show face
-    NativeSize: {x: 72, y: 72}
-    NativePivot: {x: 36, y: 52}
-    Crop: {x: 21, y: 37}
-    Pivot: {x: 15, y: 15}
+    NativeSize: {x: 96, y: 96}
+    NativePivot: {x: 48, y: 66}
+    Crop: {x: 34, y: 51}
+    Pivot: {x: 14, y: 15}
   - Sprite: {fileID: -2701817121468286870, guid: f6ea42c668ef34a0a0881f833656f4ad, type: 3}
     RigDir: 3
     ShowFaces: SW
     BearingDeg: 225
     CameraSees: the show face
-    NativeSize: {x: 72, y: 72}
-    NativePivot: {x: 36, y: 52}
-    Crop: {x: 19, y: 33}
-    Pivot: {x: 17, y: 19}
+    NativeSize: {x: 96, y: 96}
+    NativePivot: {x: 48, y: 66}
+    Crop: {x: 31, y: 49}
+    Pivot: {x: 17, y: 17}
   - Sprite: {fileID: -8449694491286456056, guid: edb299cf441cf4ebe1ddce855fc4b895, type: 3}
     RigDir: 2
     ShowFaces: W
     BearingDeg: 270
     CameraSees: the show face, edge-on or at a diagonal
-    NativeSize: {x: 72, y: 72}
-    NativePivot: {x: 36, y: 52}
-    Crop: {x: 26, y: 34}
+    NativeSize: {x: 96, y: 96}
+    NativePivot: {x: 48, y: 66}
+    Crop: {x: 38, y: 48}
     Pivot: {x: 10, y: 18}
   - Sprite: {fileID: 2954791072345654976, guid: ef47ea3e6718e0736013310b1a137ea6, type: 3}
     RigDir: 1
     ShowFaces: NW
     BearingDeg: 315
     CameraSees: its back
-    NativeSize: {x: 72, y: 72}
-    NativePivot: {x: 36, y: 52}
-    Crop: {x: 19, y: 33}
-    Pivot: {x: 17, y: 19}
-  CellSize: {x: 34, y: 30}
+    NativeSize: {x: 96, y: 96}
+    NativePivot: {x: 48, y: 66}
+    Crop: {x: 31, y: 49}
+    Pivot: {x: 17, y: 17}
+  CellSize: {x: 34, y: 27}
   PixelsPerMetre: 32
   ElevationDeg: 40
   BakedLit: 0
@@ -131,81 +131,81 @@ MonoBehaviour:
   - Name: state=half
     BakedOptionsJson: '{"state":"half"}'
     GameplayJson: '{"schema":"hidden-harbours/deck-catch-piece@1","key":"lobster_crate","id":"prop.lobster_crate","state":"half","dims":{"length":0.9,"width":0.6,"height":0.35,"stackHeight":0.7},"top":0.35,"anchor":"the ground under the middle of the crate","footprint":[[0.45,0.3],[-0.45,0.3],[-0.45,-0.3],[0.45,-0.3]],"sortLine":"y-sort at the pivot (its ground point)","lights":null}'
-    BoundsMin: {x: -0.475, y: -0.3, z: 0}
-    BoundsMax: {x: 0.475, y: 0.3, z: 0.35}
+    BoundsMin: {x: -0.45, y: -0.3, z: 0}
+    BoundsMax: {x: 0.45, y: 0.3, z: 0.35}
     Frames:
     - Sprite: {fileID: 8900091831019629418, guid: c1afba5e8f80e280917a9ae5bfee4d70, type: 3}
       RigDir: 0
       ShowFaces: N
       BearingDeg: 0
       CameraSees: its back
-      NativeSize: {x: 72, y: 72}
-      NativePivot: {x: 36, y: 52}
-      Crop: {x: 21, y: 37}
-      Pivot: {x: 15, y: 15}
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 34, y: 51}
+      Pivot: {x: 14, y: 15}
     - Sprite: {fileID: -8313800000282889504, guid: 87b37cb257ebd589ba9aca6a80e04f19, type: 3}
       RigDir: 7
       ShowFaces: NE
       BearingDeg: 45
       CameraSees: its back
-      NativeSize: {x: 72, y: 72}
-      NativePivot: {x: 36, y: 52}
-      Crop: {x: 19, y: 33}
-      Pivot: {x: 17, y: 19}
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 31, y: 49}
+      Pivot: {x: 17, y: 17}
     - Sprite: {fileID: -4573974795390097299, guid: 3876ae3e6e4720ea0d907ae49c0b0d4e, type: 3}
       RigDir: 6
       ShowFaces: E
       BearingDeg: 90
       CameraSees: the show face, edge-on or at a diagonal
-      NativeSize: {x: 72, y: 72}
-      NativePivot: {x: 36, y: 52}
-      Crop: {x: 26, y: 34}
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 38, y: 48}
       Pivot: {x: 10, y: 18}
     - Sprite: {fileID: 1392382798132175967, guid: 9cb670fdd52338103d6b6e1272077d47, type: 3}
       RigDir: 5
       ShowFaces: SE
       BearingDeg: 135
       CameraSees: the show face
-      NativeSize: {x: 72, y: 72}
-      NativePivot: {x: 36, y: 52}
-      Crop: {x: 19, y: 33}
-      Pivot: {x: 17, y: 19}
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 31, y: 49}
+      Pivot: {x: 17, y: 17}
     - Sprite: {fileID: 1950418599076909091, guid: 3c6a211ed9e8f99f1fa6eb58b4964386, type: 3}
       RigDir: 4
       ShowFaces: S
       BearingDeg: 180
       CameraSees: the show face
-      NativeSize: {x: 72, y: 72}
-      NativePivot: {x: 36, y: 52}
-      Crop: {x: 21, y: 37}
-      Pivot: {x: 15, y: 15}
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 34, y: 51}
+      Pivot: {x: 14, y: 15}
     - Sprite: {fileID: -4929167995172998815, guid: 61da62d910dd5010e220cd0b6810498f, type: 3}
       RigDir: 3
       ShowFaces: SW
       BearingDeg: 225
       CameraSees: the show face
-      NativeSize: {x: 72, y: 72}
-      NativePivot: {x: 36, y: 52}
-      Crop: {x: 19, y: 33}
-      Pivot: {x: 17, y: 19}
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 31, y: 49}
+      Pivot: {x: 17, y: 17}
     - Sprite: {fileID: -3980132411241945268, guid: 7347f9e0647502b4cad2016e31fa8dcc, type: 3}
       RigDir: 2
       ShowFaces: W
       BearingDeg: 270
       CameraSees: the show face, edge-on or at a diagonal
-      NativeSize: {x: 72, y: 72}
-      NativePivot: {x: 36, y: 52}
-      Crop: {x: 26, y: 34}
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 38, y: 48}
       Pivot: {x: 10, y: 18}
     - Sprite: {fileID: 9055244087070561416, guid: 61a334d39d530c75fd310130f43145aa, type: 3}
       RigDir: 1
       ShowFaces: NW
       BearingDeg: 315
       CameraSees: its back
-      NativeSize: {x: 72, y: 72}
-      NativePivot: {x: 36, y: 52}
-      Crop: {x: 19, y: 33}
-      Pivot: {x: 17, y: 19}
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 31, y: 49}
+      Pivot: {x: 17, y: 17}
     Anchors:
     - Name: top
       Position: {x: 0, y: 0, z: 0.35}
@@ -220,81 +220,81 @@ MonoBehaviour:
   - Name: state=full
     BakedOptionsJson: '{"state":"full"}'
     GameplayJson: '{"schema":"hidden-harbours/deck-catch-piece@1","key":"lobster_crate","id":"prop.lobster_crate","state":"full","dims":{"length":0.9,"width":0.6,"height":0.35,"stackHeight":0.7},"top":0.35,"anchor":"the ground under the middle of the crate","footprint":[[0.45,0.3],[-0.45,0.3],[-0.45,-0.3],[0.45,-0.3]],"sortLine":"y-sort at the pivot (its ground point)","lights":null}'
-    BoundsMin: {x: -0.475, y: -0.3, z: 0}
-    BoundsMax: {x: 0.475, y: 0.3, z: 0.35}
+    BoundsMin: {x: -0.45, y: -0.3, z: 0}
+    BoundsMax: {x: 0.45, y: 0.3, z: 0.35}
     Frames:
     - Sprite: {fileID: 2253353023544946642, guid: 7484cb1575aabdebd86252a47f8b710c, type: 3}
       RigDir: 0
       ShowFaces: N
       BearingDeg: 0
       CameraSees: its back
-      NativeSize: {x: 72, y: 72}
-      NativePivot: {x: 36, y: 52}
-      Crop: {x: 21, y: 37}
-      Pivot: {x: 15, y: 15}
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 34, y: 51}
+      Pivot: {x: 14, y: 15}
     - Sprite: {fileID: -2266715096706146253, guid: 96946e6bf0bef5ef0036e7897d751a5c, type: 3}
       RigDir: 7
       ShowFaces: NE
       BearingDeg: 45
       CameraSees: its back
-      NativeSize: {x: 72, y: 72}
-      NativePivot: {x: 36, y: 52}
-      Crop: {x: 19, y: 33}
-      Pivot: {x: 17, y: 19}
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 31, y: 49}
+      Pivot: {x: 17, y: 17}
     - Sprite: {fileID: -1928424410749867710, guid: 5e82bb3176c9fca75f330b9d8504f8d8, type: 3}
       RigDir: 6
       ShowFaces: E
       BearingDeg: 90
       CameraSees: the show face, edge-on or at a diagonal
-      NativeSize: {x: 72, y: 72}
-      NativePivot: {x: 36, y: 52}
-      Crop: {x: 26, y: 34}
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 38, y: 48}
       Pivot: {x: 10, y: 18}
     - Sprite: {fileID: 5742202094169188089, guid: 3e71a493eca1dfae4177334cd928c5ee, type: 3}
       RigDir: 5
       ShowFaces: SE
       BearingDeg: 135
       CameraSees: the show face
-      NativeSize: {x: 72, y: 72}
-      NativePivot: {x: 36, y: 52}
-      Crop: {x: 19, y: 33}
-      Pivot: {x: 17, y: 19}
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 31, y: 49}
+      Pivot: {x: 17, y: 17}
     - Sprite: {fileID: -4189403123863145370, guid: 7b8208abab131024193d740b1b3ce1b7, type: 3}
       RigDir: 4
       ShowFaces: S
       BearingDeg: 180
       CameraSees: the show face
-      NativeSize: {x: 72, y: 72}
-      NativePivot: {x: 36, y: 52}
-      Crop: {x: 21, y: 37}
-      Pivot: {x: 15, y: 15}
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 34, y: 51}
+      Pivot: {x: 14, y: 15}
     - Sprite: {fileID: -6044699455641254836, guid: a8189e72ebf7e199aae79ce410009bb1, type: 3}
       RigDir: 3
       ShowFaces: SW
       BearingDeg: 225
       CameraSees: the show face
-      NativeSize: {x: 72, y: 72}
-      NativePivot: {x: 36, y: 52}
-      Crop: {x: 19, y: 33}
-      Pivot: {x: 17, y: 19}
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 31, y: 49}
+      Pivot: {x: 17, y: 17}
     - Sprite: {fileID: 3714127411326241332, guid: d504f051dfd19a171759cd0a33ea6f03, type: 3}
       RigDir: 2
       ShowFaces: W
       BearingDeg: 270
       CameraSees: the show face, edge-on or at a diagonal
-      NativeSize: {x: 72, y: 72}
-      NativePivot: {x: 36, y: 52}
-      Crop: {x: 26, y: 34}
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 38, y: 48}
       Pivot: {x: 10, y: 18}
     - Sprite: {fileID: -1891501142322188202, guid: a8c8afd3148f13af1fced3b006eb9f6f, type: 3}
       RigDir: 1
       ShowFaces: NW
       BearingDeg: 315
       CameraSees: its back
-      NativeSize: {x: 72, y: 72}
-      NativePivot: {x: 36, y: 52}
-      Crop: {x: 19, y: 33}
-      Pivot: {x: 17, y: 19}
+      NativeSize: {x: 96, y: 96}
+      NativePivot: {x: 48, y: 66}
+      Crop: {x: 31, y: 49}
+      Pivot: {x: 17, y: 17}
     Anchors:
     - Name: top
       Position: {x: 0, y: 0, z: 0.35}

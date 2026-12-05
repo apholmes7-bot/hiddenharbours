@@ -19,10 +19,10 @@
       "heading": "N",
       "state": "stack",
       "dir": 0,
-      "w": 30,
+      "w": 28,
       "h": 29,
       "pivotPx": [
-        15,
+        14,
         23
       ],
       "pivotUnity": [
@@ -30,7 +30,7 @@
         0.2069
       ],
       "metres": [
-        0.9375,
+        0.875,
         0.9063
       ],
       "guid": "e1572ac27d5fc174b777cdd4061f4a2c",
@@ -43,18 +43,18 @@
       "state": "stack",
       "dir": 1,
       "w": 34,
-      "h": 39,
+      "h": 34,
       "pivotPx": [
         17,
-        28
+        26
       ],
       "pivotUnity": [
         0.5,
-        0.2821
+        0.2353
       ],
       "metres": [
         1.0625,
-        1.2188
+        1.0625
       ],
       "guid": "9c3f08d9a6c6126ea9963430290649bd",
       "fileID": "563980134595486986"
@@ -89,18 +89,18 @@
       "state": "stack",
       "dir": 3,
       "w": 34,
-      "h": 39,
+      "h": 34,
       "pivotPx": [
         17,
-        28
+        26
       ],
       "pivotUnity": [
         0.5,
-        0.2821
+        0.2353
       ],
       "metres": [
         1.0625,
-        1.2188
+        1.0625
       ],
       "guid": "ff6090a4e0821e8920883b4994c30bcc",
       "fileID": "-1780987564965642494"
@@ -111,10 +111,10 @@
       "heading": "S",
       "state": "stack",
       "dir": 4,
-      "w": 30,
+      "w": 28,
       "h": 29,
       "pivotPx": [
-        15,
+        14,
         23
       ],
       "pivotUnity": [
@@ -122,7 +122,7 @@
         0.2069
       ],
       "metres": [
-        0.9375,
+        0.875,
         0.9063
       ],
       "guid": "bc0f04a86c521fbc5b7d24f76199ffc9",
@@ -135,18 +135,18 @@
       "state": "stack",
       "dir": 5,
       "w": 34,
-      "h": 39,
+      "h": 34,
       "pivotPx": [
         17,
-        28
+        26
       ],
       "pivotUnity": [
         0.5,
-        0.2821
+        0.2353
       ],
       "metres": [
         1.0625,
-        1.2188
+        1.0625
       ],
       "guid": "9bc1bc170c56811a3bf1d5d62dbba23d",
       "fileID": "8325669410482793403"
@@ -181,18 +181,18 @@
       "state": "stack",
       "dir": 7,
       "w": 34,
-      "h": 39,
+      "h": 34,
       "pivotPx": [
         17,
-        28
+        26
       ],
       "pivotUnity": [
         0.5,
-        0.2821
+        0.2353
       ],
       "metres": [
         1.0625,
-        1.2188
+        1.0625
       ],
       "guid": "557a20f3e86fa667e315012f72c7ba66",
       "fileID": "-5542757043014288927"
@@ -205,9 +205,11 @@
     "height": 0.35,
     "stackHeight": 0.7
   },
+  "top": 0.7,
   "states": [
     "stack"
   ],
+  "view": "straight-on facings (rig dir 0, 2, 4, 6): the 40 degree view; diagonal facings: depth stepped 2:1 (0.5 px per px) for even steps, heights at cos 40",
   "footprint": "polygon, metres from the pivot, per rig dir (blocks walk)",
   "footprints": [
     {
