@@ -466,6 +466,13 @@ namespace HiddenHarbours.Tests.EditMode
             foreach (float quiet in m.FringeQuiet)
                 Assert.That(quiet, Is.GreaterThanOrEqualTo(.1f), "<5% fringe cover must last .1T in [.35,.65] on BOTH arrivals");
         }
+        // ADR 0040 criteria 2 and 3, timed by the swept sheet (the owner kept the swept arrival, 12-05): the sheet's front
+        // reaches a point BreakerMath.SheetSweepDelaySeconds after the bore's crest and builds over _SurfSheetBuildSeconds,
+        // both read from the shipped material. The bars are unchanged: a .08 luminance rise over the following quiet median
+        // in >=75% of active bins, and the observed ridge within .5m of where the crest's swept sheet has got to (between its
+        // leading point and its fully built point) for >=75% of the front's first .25T. On the creek's G3 sites these still
+        // fail: the swept sheet lifts the bin ribbon .01-.05 over a residue that stays at about .80, and the residue's own
+        // edge outshines the sheet's front, so the ridge rule follows the residue. Kept failing on purpose, not relaxed.
         [TestCase(0)] [TestCase(1)] [TestCase(2)]
         public void SurfSequence_ArrivalReadableOverRetainedResidue(int site)
         {
@@ -473,7 +480,8 @@ namespace HiddenHarbours.Tests.EditMode
             for (int eventIndex = 0; eventIndex < 2; eventIndex++)
             {
                 Assert.That(m.ActiveBins[eventIndex], Is.GreaterThanOrEqualTo(3), "unverified: fewer than three active 1m bins");
-                Assert.That(m.ContrastShare[eventIndex], Is.GreaterThanOrEqualTo(.75f), ">=.08 luminance rise in >=75% of active bins");
+                Assert.That(m.ContrastShare[eventIndex], Is.GreaterThanOrEqualTo(.75f),
+                    ">=.08 luminance rise at the swept sheet's arrival in >=75% of active bins");
             }
         }
         [TestCase(0)] [TestCase(1)] [TestCase(2)]
@@ -483,7 +491,8 @@ namespace HiddenHarbours.Tests.EditMode
             for (int e = 0; e < 2; e++)
             {
                 Assert.That(m.RidgeSamples[e], Is.GreaterThanOrEqualTo(8), "unverified: no sustained identifiable crest");
-                Assert.That(m.RidgeShare[e], Is.GreaterThanOrEqualTo(.75f), "observed ridge must stay within .5m of its phase-90 front");
+                Assert.That(m.RidgeShare[e], Is.GreaterThanOrEqualTo(.75f),
+                    "observed ridge must stay within .5m of its crest's swept sheet front (lead to fully built)");
             }
         }
         [TestCase(0, TestName = "SurfSequence_FringeControlArmsPreserveMain_Glass")]
@@ -577,6 +586,17 @@ namespace HiddenHarbours.Tests.EditMode
             Vector2 aim, normal, origin, residual, drift;
             Vector4 historyWorld;
             float scale, halfLife, ageHalfLife, seconds, oldLook, oldDeposit, oldScale;
+            // The sheet's arrival as the shipped material draws it (fix/shore-wash-colour, kept by the owner's look decision
+            // of 12-05): born where its front has got to, in at _SurfSheetSweepMps from _SurfSheetSweepFromMetres seaward of
+            // the waterline and up the sand at _SurfSheetSweepUpMps, then built over _SurfSheetBuildSeconds. Read from the
+            // SHIPPED material at Initialize, never from the arm under test, so a drawing that strays from its own dials fails.
+            float sweepMps, sweepFrom, sweepUp, sheetBuild, slopeFloor, groundScale;
+            // Whatever an earlier test left loaded (in a full suite run, a whole region scene with its own water, terrain,
+            // player and cameras) draws into this camera with its own real-time animation, so two renders of one arm
+            // differ. Every renderer and 2D light that existed before the rig is switched off for its life, and back on
+            // at Dispose.
+            readonly List<Behaviour> silencedLights = new List<Behaviour>();
+            readonly List<Renderer> silencedRenderers = new List<Renderer>();
             bool registrySaved;
             int resolution, site;
             public int Control = -1;
@@ -620,6 +640,10 @@ namespace HiddenHarbours.Tests.EditMode
             public void InitializeAt(Vector2 at)
             {
                 aim = at;
+                foreach (var r in Object.FindObjectsByType<Renderer>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+                    if (r.enabled) { r.enabled = false; silencedRenderers.Add(r); }
+                foreach (var b in Object.FindObjectsByType<Behaviour>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+                    if (b.enabled && b.GetType().Name == "Light2D") { b.enabled = false; silencedLights.Add(b); }
                 previousConfig = GameServices.Config;
                 var shippedConfig = AssetDatabase.LoadAssetAtPath<GameConfig>("Assets/_Project/Data/Config/GameConfig.asset");
                 Assert.That(shippedConfig, Is.Not.Null);
@@ -661,6 +685,9 @@ namespace HiddenHarbours.Tests.EditMode
                 halfLife = (float)feature.GetType().GetField("_foamHalfLifeSeconds", Private).GetValue(feature);
                 ageHalfLife = (float)feature.GetType().GetField("_foamAgeHalfLifeSeconds", Private).GetValue(feature);
                 drift = WaterSurface.FoamDriftDirection(Wind, Vector2.right, shipped.GetFloat("_FoamDriftWindVsCurrent")) * shipped.GetFloat("_Flow");
+                sweepMps = shipped.GetFloat("_SurfSheetSweepMps"); sweepFrom = shipped.GetFloat("_SurfSheetSweepFromMetres");
+                sweepUp = shipped.GetFloat("_SurfSheetSweepUpMps"); sheetBuild = shipped.GetFloat("_SurfSheetBuildSeconds");
+                slopeFloor = shipped.GetFloat("_ShoreSlopeFloor"); groundScale = shipped.GetFloat("_WashGroundScale");
                 oldLook = FoamInjectionRegistry.LookStrength; oldDeposit = FoamInjectionRegistry.SurfDepositStrength;
                 oldScale = FoamInjectionRegistry.DrawnWaveScale; registrySaved = true;
                 FoamInjectionRegistry.PublishLookStrength(0f); // Manual history pass, no automatic double step.
@@ -677,6 +704,18 @@ namespace HiddenHarbours.Tests.EditMode
             // The published surf's twin: the dominant train's own lee factor, as GameServices.FetchEnvelopeAt and the
             // shader's break gate read it; the contour above anchors at its fetch-0 value, as WaveFieldBridge does.
             float LeeEnvelopeAt(Vector2 p) => WaveFetch.At(p, Wind, Level, bed, GameServices.WaveFetch).ForWavelength(trains.Dominant.Wavelength);
+            // Metres seaward of the still waterline along the ground, as the shader's surfShoreX reads it: the depth over
+            // the ground frame's slope across +/-_WashGroundScale, floored at _ShoreSlopeFloor (the shader's GroundFrame).
+            float ShoreX(Vector2 p)
+            {
+                float h = Mathf.Max(groundScale, 1e-3f);
+                float ex = bed.ElevationAt(p + new Vector2(h, 0f)) - bed.ElevationAt(p - new Vector2(h, 0f));
+                float ey = bed.ElevationAt(p + new Vector2(0f, h)) - bed.ElevationAt(p - new Vector2(0f, h));
+                float g = Mathf.Sqrt(ex * ex + ey * ey), slope = g > 1e-5f ? g / (2f * h) : 0f;
+                return (Level - bed.ElevationAt(p)) / Mathf.Max(Mathf.Max(slope, Mathf.Clamp01(slopeFloor)), 1e-3f);
+            }
+            // Seconds after its crest the shipped sheet's front reaches p: the public twin of the shader's sweep delay.
+            float SheetLag(Vector2 p) => BreakerMath.SheetSweepDelaySeconds(ShoreX(p), sweepMps, sweepFrom, sweepUp);
             public void Publish(float time)
             {
                 seconds = time; Call("PublishTheSea", time); trains = Get<WaveTrains>("_trainsNow");
@@ -776,7 +815,7 @@ namespace HiddenHarbours.Tests.EditMode
             sealed class Bin
             {
                 public Vector2 Point, Normal;
-                public float Arrival;
+                public float Arrival, Lag;
                 public readonly List<int> Pixels = new List<int>();
                 public readonly List<Vector2> Samples = new List<Vector2>();
                 public readonly List<float>[] Quiet = { new List<float>(), new List<float>() };
@@ -840,6 +879,8 @@ namespace HiddenHarbours.Tests.EditMode
                     for (float across = -.4375f; across < .5f; across += .125f)
                     for (float shore = .0625f; shore < .5f; shore += .125f)
                         bin.Samples.Add(p + tangent * across + n * shore);
+                    // The ribbon's mean sweep delay: when the shipped sheet's front reaches this bin after its crest.
+                    bin.Lag = bin.Samples.Average(SheetLag);
                     Assert.That(bin.Pixels.Count, Is.GreaterThan(0)); bins.Add(bin);
                 }
                 return bins;
@@ -868,27 +909,50 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.That(roi.Count, Is.GreaterThan(10));
                 var m = new Measurements(); float[] streak = new float[2], oldStreak = new float[2], oldQuiet = new float[2];
                 int[] ridgeGood = new int[2]; float[] lastRidge = { float.NaN, float.NaN };
+                // The swept sheet reaches the aim aimLag after the bore's crest, and each bin its own Lag after; record on
+                // until the last bin's second quiet window behind its sheet's arrival is complete.
+                float aimLag = SheetLag(aim), lastLag = Mathf.Max(aimLag, bins.Max(b => b.Lag));
+                int frames = 3 * Steps + Mathf.CeilToInt((lastLag + sheetBuild) / dt);
                 string dir = "Evidence~/b1-sequence-tests/" + new[] { "sand", "ledge", "corner" }[site];
                 Directory.CreateDirectory(dir);
                 File.WriteAllText(dir + "/provenance.txt", FormattableString.Invariant(
-                    $"base=b5825e1f772b66adf0b7c4cdabc82416888c02d7\nwater={Hash(Read(WaterPath))}\nheight={bed.Texture.width}x{bed.Texture.height}:{bed.Texture.format}\nheightBytes={Hash(Convert.ToBase64String(bed.Texture.GetRawTextureData()))}\nGPU={SystemInfo.graphicsDeviceName}\nT={Period:R}\nstepsPerT={Steps}\nwarmupT=8\nrecordT=3\nsize={Pixels}\nspan={Span}\nflat NMC fixture; displaced/tide/mood/cost acceptance still requires Phase C\n"));
+                    $"base=b5825e1f772b66adf0b7c4cdabc82416888c02d7\nwater={Hash(Read(WaterPath))}\nheight={bed.Texture.width}x{bed.Texture.height}:{bed.Texture.format}\nheightBytes={Hash(Convert.ToBase64String(bed.Texture.GetRawTextureData()))}\nGPU={SystemInfo.graphicsDeviceName}\nT={Period:R}\nstepsPerT={Steps}\nwarmupT=8\nrecordT=3+sheet lag\nsize={Pixels}\nspan={Span}\nflat NMC fixture; displaced/tide/mood/cost acceptance still requires Phase C\n"));
                 // Warm both compiled arms, then prove the test time binding holds the same frame.
                 Shot(true, 0f); Shot(false, 0f); Shot(false, 1f);
                 CollectionAssert.AreEqual(Shot(false, 1f), Shot(false, 1f), "controlled render time must be stable");
                 using (var csv = new StreamWriter(dir + "/frames.csv"))
                 {
-                    csv.WriteLine("seconds,phase,fringeCover,originalResidueCover,ridgeDistance,phaseFrontDistance");
-                    // Three periods allow two complete arrival+quiet windows for every phase-offset bin.
-                    for (int frame = 0; frame <= 3 * Steps; frame++)
+                    csv.WriteLine("seconds,phase,fringeCover,originalResidueCover,ridgeDistance,sheetLeadDistance,sheetBuiltDistance");
+                    // Three periods allow two complete arrival+quiet windows for every phase-offset bin, plus the sweep's lag.
+                    for (int frame = 0; frame <= frames; frame++)
                     {
                         Publish((8 * Steps + frame) * dt); Step(dt);
-                        var dressed = Shot(false, 1f);
-                        var black = Shot(false, 1f, 1); var white = Shot(false, 1f, 2);
-                        float fringe = roi.Count(i => Contribution(black[i], white[i]) > .1f) / (float)roi.Count;
-                        var residue = Shot(false, 1f, 5); var bare = Shot(false, 1f, 6);
-                        float oldCover = roi.Count(i => Visible(residue[i], bare[i])) / (float)roi.Count;
-                        var eventBlack = Shot(false, 1f, 3); var eventWhite = Shot(false, 1f, 4);
-                        float ridge = float.NaN, predicted = float.NaN;
+                        // Render only the isolations a window below reads this frame. A shot changes no state (the
+                        // history steps above regardless), so skipping an unread one changes no measure; it keeps the
+                        // run inside the device's per-frame upload memory, which a test never gets to release.
+                        bool needQuiet = false, needFront = false, needBins = false;
+                        for (int e = 0; e < 2; e++)
+                        {
+                            float age = (seconds - arrival) / Period - e, front = (seconds - arrival - aimLag) / Period - e;
+                            needQuiet |= age >= .35f && age <= .65f;
+                            needFront |= front >= 0f && front <= .25f;
+                            foreach (var bin in bins)
+                            {
+                                float v = (seconds - bin.Arrival - bin.Lag) / Period - e;
+                                needBins |= (v >= -.1f && v <= .1f + sheetBuild / Period) || (v >= .35f && v <= .65f);
+                            }
+                        }
+                        var dressed = needFront || needBins ? Shot(false, 1f) : null;
+                        float fringe = float.NaN, oldCover = float.NaN;
+                        if (needQuiet)
+                        {
+                            var black = Shot(false, 1f, 1); var white = Shot(false, 1f, 2);
+                            fringe = roi.Count(i => Contribution(black[i], white[i]) > .1f) / (float)roi.Count;
+                            var residue = Shot(false, 1f, 5); var bare = Shot(false, 1f, 6);
+                            oldCover = roi.Count(i => Visible(residue[i], bare[i])) / (float)roi.Count;
+                        }
+                        var eventBlack = needFront ? Shot(false, 1f, 3) : null; var eventWhite = needFront ? Shot(false, 1f, 4) : null;
+                        float ridge = float.NaN, lead = float.NaN, built = float.NaN;
                         for (int e = 0; e < 2; e++)
                         {
                             float age = (seconds - arrival) / Period - e;
@@ -899,14 +963,20 @@ namespace HiddenHarbours.Tests.EditMode
                                 m.FringeQuiet[e] = Mathf.Max(m.FringeQuiet[e], streak[e]);
                                 oldQuiet[e] = Mathf.Max(oldQuiet[e], oldStreak[e]);
                             }
-                            if (age >= 0f && age <= .25f)
+                            // The front is followed for its first .25T from the moment the swept sheet reaches the aim.
+                            float frontAge = (seconds - arrival - aimLag) / Period - e;
+                            if (frontAge >= 0f && frontAge <= .25f)
                             {
                                 // All scheduled front samples count, including ambiguous/missing ridges.
                                 m.RidgeSamples[e]++;
-                                predicted = PredictedFront(arrival + e * Period);
+                                // The same crest identity as before; the drawn front is where its swept sheet has got to:
+                                // between the sheet's leading point (age 0) and the point where it has fully built.
+                                lead = SweptFront(arrival + e * Period, 0f);
+                                built = SweptFront(arrival + e * Period, sheetBuild);
                                 ridge = ObservedRidge(dressed, eventBlack, eventWhite, lastRidge[e]);
                                 if (!float.IsNaN(ridge)) lastRidge[e] = ridge;
-                                if (!float.IsNaN(ridge) && !float.IsNaN(predicted) && Mathf.Abs(ridge - predicted) <= .5f) ridgeGood[e]++;
+                                if (!float.IsNaN(ridge) && !float.IsNaN(lead) && !float.IsNaN(built)
+                                    && ridge >= Mathf.Min(lead, built) - .5f && ridge <= Mathf.Max(lead, built) + .5f) ridgeGood[e]++;
                             }
                             foreach (var bin in bins)
                             {
@@ -918,24 +988,28 @@ namespace HiddenHarbours.Tests.EditMode
                                         var s = Surf(p);
                                         bin.Active[e] = Mathf.Max(bin.Active[e], s.Breaking01 * s.Whitewater01 * s.Bore01);
                                     }
-                                    bin.Peak[e] = Mathf.Max(bin.Peak[e], bin.Pixels.Average(i => Luma(dressed[i])));
                                 }
-                                if (u >= .35f && u <= .65f) bin.Quiet[e].Add(bin.Pixels.Average(i => Luma(dressed[i])));
+                                // The drawn arrival is the swept sheet's: its peak window opens .1T before the sheet's
+                                // front reaches the bin and closes .1T after it has built; the quiet window follows it.
+                                float v = (seconds - bin.Arrival - bin.Lag) / Period - e;
+                                if (v >= -.1f && v <= .1f + sheetBuild / Period)
+                                    bin.Peak[e] = Mathf.Max(bin.Peak[e], bin.Pixels.Average(i => Luma(dressed[i])));
+                                if (v >= .35f && v <= .65f) bin.Quiet[e].Add(bin.Pixels.Average(i => Luma(dressed[i])));
                             }
                         }
-                        csv.WriteLine(FormattableString.Invariant($"{seconds:R},{Surf(aim).BorePhaseDegrees:R},{fringe:R},{oldCover:R},{ridge:R},{predicted:R}"));
+                        csv.WriteLine(FormattableString.Invariant($"{seconds:R},{Surf(aim).BorePhaseDegrees:R},{fringe:R},{oldCover:R},{ridge:R},{lead:R},{built:R}"));
                         if (frame % 32 == 0)
                         {
                             Shot(false, 1f); File.WriteAllBytes(dir + "/" + frame.ToString("D3") + ".png", readback.EncodeToPNG());
                             var main = Shot(true, 0f);
                             CollectionAssert.AreEqual(main, Shot(false, 0f), "zero passthrough against hash-pinned main, same frame/history");
-                            csv.Flush(); Debug.Log($"B1_SEQUENCE_PROGRESS site={site} frame={frame}/384");
+                            csv.Flush(); Debug.Log($"B1_SEQUENCE_PROGRESS site={site} frame={frame}/{frames}");
                         }
                     }
                 }
                 using (var csv = new StreamWriter(dir + "/bins.csv"))
                 {
-                    csv.WriteLine("event,x,y,arrival,active,contrast");
+                    csv.WriteLine("event,x,y,arrival,sheetLag,active,peak,quietMedian,contrast");
                     for (int e = 0; e < 2; e++)
                     {
                         int good = 0;
@@ -944,26 +1018,29 @@ namespace HiddenHarbours.Tests.EditMode
                             Assert.That(bin.Quiet[e].Count, Is.GreaterThan(0), "incomplete quiet window");
                             bin.Quiet[e].Sort(); float contrast = bin.Peak[e] - bin.Quiet[e][bin.Quiet[e].Count / 2];
                             if (bin.Active[e] >= .1f) { m.ActiveBins[e]++; if (contrast >= .08f) good++; }
-                            csv.WriteLine(FormattableString.Invariant($"{e},{bin.Point.x:R},{bin.Point.y:R},{bin.Arrival + e * Period:R},{bin.Active[e]:R},{contrast:R}"));
+                            csv.WriteLine(FormattableString.Invariant($"{e},{bin.Point.x:R},{bin.Point.y:R},{bin.Arrival + e * Period:R},{bin.Lag:R},{bin.Active[e]:R},{bin.Peak[e]:R},{bin.Quiet[e][bin.Quiet[e].Count / 2]:R},{contrast:R}"));
                         }
                         m.ContrastShare[e] = good / (float)Mathf.Max(1, m.ActiveBins[e]);
                         m.RidgeShare[e] = ridgeGood[e] / (float)Mathf.Max(1, m.RidgeSamples[e]);
-                        Debug.Log($"B1_SEQUENCE site={site} event={e}: fringe quiet={m.FringeQuiet[e]:F4}T; original residue quiet={oldQuiet[e]:F4}T ({(oldQuiet[e] >= .1f ? "PASS" : "FAIL")}); active bins={m.ActiveBins[e]}/{bins.Count}; contrast share={m.ContrastShare[e]:F4}; ridge share={m.RidgeShare[e]:F4}. Older foam diagnostic is NOT relabeled.");
+                        Debug.Log($"B1_SEQUENCE site={site} event={e}: fringe quiet={m.FringeQuiet[e]:F4}T; original residue quiet={oldQuiet[e]:F4}T ({(oldQuiet[e] >= .1f ? "PASS" : "FAIL")}); active bins={m.ActiveBins[e]}/{bins.Count}; contrast share={m.ContrastShare[e]:F4}; ridge share={m.RidgeShare[e]:F4}; sheet lag aim={aimLag:F3}s bins={bins.Min(b => b.Lag):F3}-{bins.Max(b => b.Lag):F3}s, build={sheetBuild:F3}s, T={Period:F3}s. Older foam diagnostic is NOT relabeled.");
                     }
                 }
                 return m;
             }
-            float PredictedFront(float crestArrival)
+            float SweptFront(float crestArrival, float behindSeconds)
             {
-                // Follow the same unwrapped crest arrival-time field, not whichever 90-degree root is nearest.
+                // Follow the same unwrapped crest arrival-time field, not whichever 90-degree root is nearest, and read
+                // where that crest's SWEPT sheet is behindSeconds old: the crest reaches each point at its public phase-90
+                // time, and the shipped sheet's front SheetLag after it. Sweep 0 and behindSeconds 0 is the phase-90 front.
                 float best = float.MaxValue, distance = float.NaN;
                 for (float s = -.5f; s <= 12f; s += 1f / 32)
                 {
-                    var state = Surf(aim + normal * s);
+                    Vector2 p = aim + normal * s;
+                    var state = Surf(p);
                     if (state.Breaking01 <= 0f) continue;
                     float localArrival = seconds + Mathf.DeltaAngle(90f, state.BorePhaseDegrees) / 360f * Period;
                     if (Mathf.Abs(localArrival - crestArrival) > Period * .49f) continue;
-                    float error = Mathf.Abs(localArrival - seconds);
+                    float error = Mathf.Abs(localArrival + SheetLag(p) + behindSeconds - seconds);
                     if (error < best) { best = error; distance = s; }
                 }
                 return best < Period / Steps * 2 ? distance : float.NaN;
@@ -999,6 +1076,8 @@ namespace HiddenHarbours.Tests.EditMode
                     }
                     if (registrySaved) { FoamInjectionRegistry.PublishLookStrength(oldLook); FoamInjectionRegistry.PublishSurfDeposit(oldDeposit, oldScale); }
                     GameServices.Config = previousConfig;
+                    foreach (var r in silencedRenderers) if (r != null) r.enabled = true;
+                    foreach (var b in silencedLights) if (b != null) b.enabled = true;
                 }
             }
         }
