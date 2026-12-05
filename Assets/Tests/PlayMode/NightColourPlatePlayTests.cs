@@ -26,15 +26,15 @@ namespace HiddenHarbours.Tests.PlayMode
     {
         const string SceneName = "NineMileCreek";
         const string Arg = "-nightColourPlates";
-        const string DemoSignPath = "Assets/_Project/Data/Art/LitSigns/LitSign_leblancs_store_neon.asset";
+        const string DemoSignPath = "Assets/Tests/Support/Art/LitSign_test_neon_demo.asset";
         const int PlateHeightPx = 900, PlateWidthPx = 1600, CropPx = 200, CropScale = 4;
         const float PlateWorldHeightMetres = PlateHeightPx / (float)CameraFollow.AssetsPPU;
-        const double NightHour = 23.0;
+        const double NightHour = 23.0, DayHour = 13.0;
         const int MaxSettleFrames = 600, MaxFrameOnFrames = 400;
         static readonly string[] Targets = { "NmcWharfLamps", "NmcKeyScene_nmc_campground" };
 
         GameObject _core, _anchor, _sign, _kindsRow;
-        Vector2? _campground;
+        Vector2? _campground, _wharf;
         Camera _cam;
         RenderTexture _rt;
         bool _loaded;
@@ -75,6 +75,7 @@ namespace HiddenHarbours.Tests.PlayMode
             {
                 if (!TryFrame(target, out Vector2 at)) { log.AppendLine(target + ": not found"); continue; }
                 if (target == "NmcKeyScene_nmc_campground") _campground = at;
+                if (target == "NmcWharfLamps") _wharf = at;
                 for (var e = FrameOn(at); e.MoveNext();) yield return e.Current;
                 string label = target.Replace("NmcKeyScene_nmc_", "");
 
@@ -113,6 +114,23 @@ namespace HiddenHarbours.Tests.PlayMode
                     for (int i = 0; i < 3; i++) yield return null;
                     Save("lamp-kinds-side-by-side");
                 }
+            }
+            // The string of bulbs BY DAY, beside the wharf's framed lamp: its wire sorts with the world's decor, not
+            // over it, and the bulbs and pools are off.
+            if (_wharf.HasValue)
+            {
+                if (_kindsRow != null) { Object.DestroyImmediate(_kindsRow); _kindsRow = null; }
+                _cam.targetTexture = null;
+                for (var e = SeekAndSettle(2.0 * day + DayHour / 24.0 * day); e.MoveNext();) yield return e.Current;
+                _cam.targetTexture = _rt;
+                _cam.aspect = (float)PlateWidthPx / PlateHeightPx;
+                for (var e = FrameOn(_wharf.Value); e.MoveNext();) yield return e.Current;
+                PlaceSign(_wharf.Value, signDef, lit: true);
+                for (int i = 0; i < 3; i++) yield return null;
+                var strand = _sign.GetComponentInChildren<StringLights>();
+                SpriteRenderer wire = strand != null ? strand.WireRenderer : null;
+                log.AppendLine($"string by day: wire order {(wire != null ? wire.sortingOrder : 0)}, night order {strand?.WireInNightOrder}, bulbs lit {strand?.IsLit}");
+                Save("string-lights-by-day");
             }
             File.WriteAllText(Path.Combine(_dir, "plates.txt"), log.ToString());
         }

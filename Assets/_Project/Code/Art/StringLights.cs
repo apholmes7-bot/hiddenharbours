@@ -30,6 +30,7 @@ namespace HiddenHarbours.Art
         private Sprite _wireSprite;
         private SpriteRenderer[] _bulbs = System.Array.Empty<SpriteRenderer>();
         private int _lit = -1;
+        private int _wireNight = -1;
 
         /// <summary>The record this string draws.</summary>
         public StringLightsDef Def => _def;
@@ -48,18 +49,44 @@ namespace HiddenHarbours.Art
             _def = def;
             Build();
             _lit = -1;
+            _wireNight = -1;
             Refresh();
         }
 
         private void Awake() => Build();
-        private void OnEnable() { _lit = -1; Refresh(); }
+        private void OnEnable() { _lit = -1; _wireNight = -1; Refresh(); }
         private void LateUpdate()
         {
             Refresh();
             Camera cam = Camera.main;
             if (_lit == 1) LitSignSchedule.PinGlowDepth(_bulbRoot.transform, cam);
-            PinWireDepth(cam);
+            if (_wireNight == 1) PinWireDepth(cam);
         }
+
+        /// <summary>
+        /// The wire's draw order follows the night (Core's clock, <see cref="WatchFaceState.NightAt"/>): by day it
+        /// sorts with the world's decor as a thin overhead prop (<see cref="StringLightsDef.DayWireSortingOrder"/>),
+        /// at its own depth; at night it takes the top order and is pinned after the ground pools, which would lift
+        /// its dark tone to tan. Switches only when the verdict changes; no allocation.
+        /// </summary>
+        private void RefreshWire()
+        {
+            if (_wire == null) return;
+            IGameClock clock = GameServices.Clock;
+            int want = clock == null || WatchFaceState.NightAt(clock.HourOfDay) ? 1 : 0;
+            if (want == _wireNight) return;
+            _wireNight = want;
+            var sr = _wire.GetComponent<SpriteRenderer>();
+            sr.sortingOrder = want == 1 ? _def.WireSortingOrder : _def.DayWireSortingOrder(transform.position.y);
+            if (want == 0)
+            {
+                Vector3 lp = _wire.transform.localPosition;
+                _wire.transform.localPosition = new Vector3(lp.x, lp.y, 0f);
+            }
+        }
+
+        /// <summary>Is the wire in its night order now? Tests and plates.</summary>
+        public bool WireInNightOrder => _wireNight == 1;
 
         /// <summary>
         /// How far in front of the camera the wire is pinned, metres: AFTER the ground pools (0.14), which multiply
@@ -181,6 +208,7 @@ namespace HiddenHarbours.Art
         private void Refresh()
         {
             if (_def == null || _bulbRoot == null) return;
+            RefreshWire();
             IGameClock clock = GameServices.Clock;
             bool lit = clock == null || _def.IsLit(clock.HourOfDay, WatchFaceState.NightAt(clock.HourOfDay));
             int want = lit ? 1 : 0;

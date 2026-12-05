@@ -37,9 +37,22 @@ namespace HiddenHarbours.Art
         [Tooltip("The wire the bulbs hang on: one art pixel wide, one flat dark tone (no dots, no dither). " +
                  "Alpha 0 = no wire.")]
         public Color WireColour = new Color(0.11f, 0.09f, 0.08f, 1f);
-        [Tooltip("Draw order of the wire: the bulbs' order; its depth (StringLights.WireDepthOffset) puts it after " +
-                 "the ground pools, so a pool never lifts its dark tone, and behind the bulbs.")]
+        [Tooltip("Draw order of the wire AT NIGHT: the bulbs' order; its depth (StringLights.WireDepthOffset) puts it " +
+                 "after the ground pools, so a pool never lifts its dark tone, and behind the bulbs.")]
         public int WireSortingOrder = SceneLight.MaxSortingOrder;
+        [Tooltip("Draw order of the wire BY DAY. 0 = sorted with the world's decor by the ground line under the " +
+                 "middle of the wire (a thin overhead prop: whatever stands nearer the camera draws over it).")]
+        public int WireDaySortingOrder;
+
+        /// <summary>The wire's daytime draw order for a string whose pivot stands at <paramref name="pivotWorldY"/>:
+        /// the record's own, else the decor band's order for the ground line under the wire's middle. Pure.</summary>
+        public int DayWireSortingOrder(float pivotWorldY)
+        {
+            if (WireDaySortingOrder != 0) return WireDaySortingOrder;
+            float groundY = pivotWorldY + (From.y + To.y) * 0.5f;
+            return YSortSprite.OrderFor(groundY, SortingBands.DecorBase, SortingBands.OrdersPerMetre,
+                SortingBands.DecorFloor, SortingBands.DecorCeiling);
+        }
 
         public LitSignScheduleKind Schedule = LitSignScheduleKind.Night;
         [Range(0f, 24f)] public float OpenHour = 17f;

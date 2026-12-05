@@ -11,6 +11,36 @@ namespace HiddenHarbours.Art
         LampLitBoard = 2,
     }
 
+    /// <summary>
+    /// The era of the building a sign hangs on (owner, 2026-12-05: signs and lamps follow the building's age). Rustic
+    /// and old places keep a painted board lit by one warm lamp; neon and backlit boxes are for contemporary places
+    /// (the plaza, a gas station, a vehicle dealer). Append-only.
+    /// </summary>
+    public enum LitSignEra
+    {
+        /// <summary>Old and rustic: a painted board lit by a warm lamp only.</summary>
+        Rustic = 0,
+        /// <summary>Mid-century: a lamp-lit board or a backlit box, no neon.</summary>
+        Mid = 1,
+        /// <summary>Contemporary: any style, neon included.</summary>
+        Contemporary = 2,
+    }
+
+    /// <summary>Which sign styles each era may use. Pure.</summary>
+    public static class LitSignEraRules
+    {
+        /// <summary>May a sign of <paramref name="era"/> be drawn in <paramref name="style"/>?</summary>
+        public static bool Allows(LitSignEra era, LitSignStyle style)
+        {
+            switch (era)
+            {
+                case LitSignEra.Rustic: return style == LitSignStyle.LampLitBoard;
+                case LitSignEra.Mid: return style != LitSignStyle.Neon;
+                default: return true;
+            }
+        }
+    }
+
     /// <summary>When a lit sign is lit. Append-only.</summary>
     public enum LitSignScheduleKind
     {

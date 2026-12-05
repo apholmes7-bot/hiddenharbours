@@ -5,6 +5,7 @@ using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 using HiddenHarbours.Art;
+using SortingBands = HiddenHarbours.Core.SortingBands;
 using Object = UnityEngine.Object;
 
 namespace HiddenHarbours.Tests.Art.EditMode
@@ -18,7 +19,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
     public class NightColourTests
     {
         const string PalettePath = "Assets/_Project/Resources/LampPalette.asset";
-        const string DemoSignPath = "Assets/_Project/Data/Art/LitSigns/LitSign_leblancs_store_neon.asset";
+        const string DemoSignPath = "Assets/Tests/Support/Art/LitSign_test_neon_demo.asset";
 
         static LampPalette Shipped() => AssetDatabase.LoadAssetAtPath<LampPalette>(PalettePath);
 
@@ -282,7 +283,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
         {
             var def = AssetDatabase.LoadAssetAtPath<LitSignDef>(DemoSignPath);
             Assert.That(def, Is.Not.Null, DemoSignPath);
-            Assert.That(def.Id, Is.EqualTo("sign.leblancs_store_neon"));
+            Assert.That(def.Id, Is.EqualTo("sign.test_neon_demo"));
             Assert.That(def.DaySprite, Is.Not.Null);
             Assert.That(def.GlowSprite, Is.Not.Null);
             Assert.That(LitSignSidecar.GlowMatchesDay(def.DaySprite, def.GlowSprite), Is.True,
@@ -327,7 +328,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
     ""id"": ""sign.example_coffee_board"", ""style"": ""neon"",
     ""daySprite"": ""coffeeBoard.png"", ""glowSprite"": ""coffeeBoard_glow.png"",
     ""colours"": [""#ff3048"", ""#40e8ff""], ""castColour"": ""#40e8ff"",
-    ""radiusM"": 2.5, ""strength"": 0.8, ""castOffsetM"": [0, 0.4], ""castHeightM"": 2.2,
+    ""radiusM"": 0.7, ""strength"": 0.2, ""castOffsetM"": [0, 0.4], ""castHeightM"": 2.2,
     ""schedule"": ""openingHours"", ""open"": 6, ""close"": 23 } ],
   ""lamps"": [ { ""id"": ""lamp.example_canopy"", ""type"": ""metalHalide"", ""atM"": [1.5, 2.0] } ],
   ""stringLights"": [ { ""id"": ""lights.example_patio"", ""fromM"": [0, 0, 2.4], ""toM"": [6, 0, 2.4], ""sagM"": 0.3, ""bulbs"": 12, ""colours"": [""#ff4040"", ""#40ff60"", ""#4080ff"", ""#ffd040""] } ]
@@ -353,7 +354,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 Assert.That(def.Schedule, Is.EqualTo(LitSignScheduleKind.OpeningHours));
                 Assert.That(def.OpenHour, Is.EqualTo(6f));
                 Assert.That(def.CloseHour, Is.EqualTo(23f));
-                Assert.That(def.RadiusMetres, Is.EqualTo(2.5f));
+                Assert.That(def.RadiusMetres, Is.EqualTo(0.7f));
                 Assert.That(def.CastOffset, Is.EqualTo(new Vector2(0f, 0.4f)));
                 Assert.That((Color32)def.CastColour, Is.EqualTo(new Color32(0x40, 0xe8, 0xff, 255)));
                 Assert.That(def.DominantColours.Length, Is.EqualTo(2));
@@ -482,8 +483,10 @@ namespace HiddenHarbours.Tests.Art.EditMode
         {
             var def = AssetDatabase.LoadAssetAtPath<LitSignDef>(DemoSignPath);
             LampPalette p = Shipped();
-            Assert.That(def.ResolvedRadius(p), Is.InRange(0.6f, 1.5f), "within about a metre of the sign");
-            Assert.That(def.ResolvedStrength(p), Is.GreaterThanOrEqualTo(1f), "strong enough to read as the sign's colour");
+            Assert.That(def.ResolvedRadius(p), Is.InRange(0.4f, 0.8f), "about the board's own width, fading out within about 0.6 m");
+            Assert.That(def.ResolvedStrength(p), Is.InRange(0.1f, 0.3f), "a faint tint, not a spotlight: the eye goes to the letters");
+            Color cast = def.ResolvedCastColour(p);
+            Assert.That(cast.b, Is.GreaterThanOrEqualTo(cast.g), "blue at least as strong as green, so over warm planks it reads cyan, not mint");
             Assert.That(Saturation(def.ResolvedCastColour(p)), Is.GreaterThanOrEqualTo(0.6f), "clearly coloured");
             Assert.That(def.CastOffset.y, Is.LessThan(0f), "below the board, so it washes the wall and the ground, not a halo round the letters");
             Assert.That(def.WallFacing.sqrMagnitude, Is.GreaterThan(0f), "wall-mounted: nothing falls back onto the letters");
@@ -502,7 +505,103 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 Color board = def.ResolvedCastColour(p);
                 Assert.That(box, Is.Not.EqualTo(board), "a backlit box and a lamp-lit board light differently");
                 Assert.That(board.b, Is.LessThan(box.b), "the lamp-lit board's cast is the warmer");
+                def.RadiusMetres = 0f;
                 Assert.That(def.ResolvedRadius(p), Is.GreaterThan(0f), "no radius in the record: the cast type's default");
+            }
+            finally { Object.DestroyImmediate(def); }
+        }
+
+        [Test]
+        public void ANewSign_CastsAFaintSmallWashOfItsOwnTubeColour_NotASpotlight()
+        {
+            LampPalette p = Shipped();
+            var def = ScriptableObject.CreateInstance<LitSignDef>();
+            try
+            {
+                Assert.That(def.Strength, Is.EqualTo(LitSignDef.DefaultStrength));
+                Assert.That(def.RadiusMetres, Is.EqualTo(LitSignDef.DefaultRadiusMetres));
+                Assert.That(def.ResolvedStrength(p), Is.InRange(0.1f, 0.3f), "low strength by default");
+                Assert.That(def.ResolvedRadius(p), Is.InRange(0.4f, 0.8f), "about a board's width by default");
+                def.DominantColours = new[] { new Color(1f, 0.19f, 0.33f, 1f), new Color(0.25f, 0.9f, 1f, 1f) };
+                Assert.That(def.ResolvedCastColour(p), Is.EqualTo(def.DominantColours[0]), "a neon sign casts its first tube colour");
+
+                // A sidecar that leaves the cast out keeps those defaults; it never arrives as a lamp-sized pool.
+                LitSignSidecar.File f = LitSignSidecar.Parse(ExampleSidecar);
+                f.litSigns[0].radiusM = 0f;
+                f.litSigns[0].strength = 0f;
+                f.litSigns[0].castColour = null;
+                var day = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0f), 32f);
+                var other = ScriptableObject.CreateInstance<LitSignDef>();
+                try
+                {
+                    LitSignSidecar.Fill(other, f.litSigns[0], _ => day);
+                    Assert.That(other.Strength, Is.EqualTo(LitSignDef.DefaultStrength));
+                    Assert.That(other.RadiusMetres, Is.EqualTo(LitSignDef.DefaultRadiusMetres));
+                    Assert.That((Color32)other.ResolvedCastColour(p), Is.EqualTo(new Color32(0xff, 0x30, 0x48, 255)), "the first tube colour");
+                }
+                finally { Object.DestroyImmediate(other); Object.DestroyImmediate(day); }
+            }
+            finally { Object.DestroyImmediate(def); }
+        }
+
+        [Test]
+        public void ASignsStyle_FollowsItsBuildingsEra_ARusticPlaceNeverGetsNeonOrABacklitBox()
+        {
+            Assert.That(LitSignEraRules.Allows(LitSignEra.Rustic, LitSignStyle.LampLitBoard), Is.True);
+            Assert.That(LitSignEraRules.Allows(LitSignEra.Rustic, LitSignStyle.Neon), Is.False);
+            Assert.That(LitSignEraRules.Allows(LitSignEra.Rustic, LitSignStyle.BacklitBox), Is.False);
+            Assert.That(LitSignEraRules.Allows(LitSignEra.Mid, LitSignStyle.Neon), Is.False);
+            Assert.That(LitSignEraRules.Allows(LitSignEra.Mid, LitSignStyle.BacklitBox), Is.True);
+            Assert.That(LitSignEraRules.Allows(LitSignEra.Contemporary, LitSignStyle.Neon), Is.True);
+            Assert.That(LitSignSidecar.EraOf("rustic", "s"), Is.EqualTo(LitSignEra.Rustic));
+            Assert.Throws<FormatException>(() => LitSignSidecar.EraOf("victorian", "sign.x"));
+
+            LitSignSidecar.File f = LitSignSidecar.Parse(ExampleSidecar);
+            f.litSigns[0].era = "rustic";
+            var def = ScriptableObject.CreateInstance<LitSignDef>();
+            try
+            {
+                Assert.Throws<FormatException>(() => LitSignSidecar.Fill(def, f.litSigns[0], _ => null), "a rustic neon sign is refused");
+            }
+            finally { Object.DestroyImmediate(def); }
+
+            // Every lit sign in the project, the test fixture included.
+            string[] guids = AssetDatabase.FindAssets("t:LitSignDef", new[] { "Assets" });
+            Assert.That(guids.Length, Is.GreaterThan(0));
+            foreach (string g in guids)
+            {
+                var sign = AssetDatabase.LoadAssetAtPath<LitSignDef>(AssetDatabase.GUIDToAssetPath(g));
+                Assert.That(sign.StyleSuitsEra, Is.True, $"{sign.Id}: a {sign.Era} sign may not be {sign.Style}");
+            }
+        }
+
+        [Test]
+        public void TheDemoNeon_IsATestFixtureOnly_NeverInTheGamesData()
+        {
+            var inData = AssetDatabase.FindAssets("t:LitSignDef", new[] { "Assets/_Project" })
+                .Select(g => AssetDatabase.LoadAssetAtPath<LitSignDef>(AssetDatabase.GUIDToAssetPath(g)))
+                .Where(s => s != null && (s.Id == "sign.test_neon_demo" || s.Id == "sign.leblancs_store_neon"));
+            Assert.That(inData, Is.Empty, "the neon demonstration is a test fixture; LeBlanc's keeps its lamp-lit board");
+            var demo = AssetDatabase.LoadAssetAtPath<LitSignDef>(DemoSignPath);
+            Assert.That(demo.Era, Is.EqualTo(LitSignEra.Contemporary));
+            Assert.That(demo.StyleSuitsEra, Is.True);
+        }
+
+        [Test]
+        public void AStringsWire_ByDay_SortsWithTheDecorAtItsOwnGroundLine_AndTakesTheTopOrderOnlyAtNight()
+        {
+            StringLightsDef def = PatioString(0.3f);
+            try
+            {
+                int here = def.DayWireSortingOrder(10f), nearer = def.DayWireSortingOrder(8f);
+                Assert.That(here, Is.InRange(SortingBands.DecorFloor, SortingBands.DecorCeiling), "in the decor band by day");
+                Assert.That(here, Is.LessThan(SceneLight.MaxSortingOrder));
+                Assert.That(nearer, Is.GreaterThan(here), "a string nearer the camera draws over one farther up");
+                Assert.That(here, Is.EqualTo(YSortSprite.OrderFor(10f, SortingBands.DecorBase, SortingBands.OrdersPerMetre,
+                    SortingBands.DecorFloor, SortingBands.DecorCeiling)), "sorted by the ground line under its middle");
+                def.WireDaySortingOrder = 1234;
+                Assert.That(def.DayWireSortingOrder(10f), Is.EqualTo(1234), "a record may set its own day order");
+                Assert.That(def.WireSortingOrder, Is.EqualTo(SceneLight.MaxSortingOrder), "the night order stays the top one");
             }
             finally { Object.DestroyImmediate(def); }
         }

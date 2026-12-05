@@ -154,7 +154,8 @@ NEON = {
 
 
 def sign_glow():
-    # The name board's glow picture, the neon demonstration of a lit sign (LitSignDef sign.leblancs_store_neon):
+    # The name board's glow picture, the neon demonstration of a lit sign (test fixture LitSignDef sign.test_neon_demo,
+    # never hung on the store: LeBlanc's is an old store and keeps its lamp-lit board):
     # the same 60x13 rect and bottom-centre pivot as StoreFront_Sign, transparent except what burns. The letters
     # are the day lettering's own pixels at native size, in cyan; one red tube runs round the wood frame and the
     # two diamonds burn red. No dots, no outline, no soft edge.

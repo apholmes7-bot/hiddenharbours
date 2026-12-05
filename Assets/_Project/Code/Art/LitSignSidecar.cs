@@ -32,6 +32,7 @@ namespace HiddenHarbours.Art
         {
             public string id;
             public string style = "neon";
+            public string era = "contemporary";
             public string daySprite;
             public string glowSprite;
             public string[] colours = Array.Empty<string>();
@@ -89,6 +90,18 @@ namespace HiddenHarbours.Art
             }
         }
 
+        /// <summary>The era word as a <see cref="LitSignEra"/>.</summary>
+        public static LitSignEra EraOf(string word, string id)
+        {
+            switch (word)
+            {
+                case null: case "": case "contemporary": return LitSignEra.Contemporary;
+                case "mid": return LitSignEra.Mid;
+                case "rustic": return LitSignEra.Rustic;
+                default: throw new FormatException($"{id}: era '{word}' is not rustic, mid or contemporary");
+            }
+        }
+
         /// <summary>The schedule word as a <see cref="LitSignScheduleKind"/>.</summary>
         public static LitSignScheduleKind ScheduleOf(string word, string id)
         {
@@ -139,14 +152,18 @@ namespace HiddenHarbours.Art
                 throw new FormatException($"lit sign id '{s?.id}' must start with 'sign.'");
             def.Id = s.id;
             def.Style = StyleOf(s.style, s.id);
+            def.Era = EraOf(s.era, s.id);
+            if (!def.StyleSuitsEra)
+                throw new FormatException($"{s.id}: a {s.era} sign may not be {s.style} (rustic = lampLitBoard only, mid = no neon)");
             def.DaySprite = sprite(s.daySprite) ?? throw new FormatException($"{s.id}: no sprite '{s.daySprite}'");
             def.GlowSprite = sprite(s.glowSprite) ?? throw new FormatException($"{s.id}: no sprite '{s.glowSprite}'");
             var colours = new Color[s.colours?.Length ?? 0];
             for (int i = 0; i < colours.Length; i++) colours[i] = ColourOf(s.colours[i], s.id);
             def.DominantColours = colours;
             def.CastColour = string.IsNullOrEmpty(s.castColour) ? new Color(0f, 0f, 0f, 0f) : ColourOf(s.castColour, s.id);
-            def.RadiusMetres = Mathf.Max(0f, s.radiusM);
-            def.Strength = Mathf.Max(0f, s.strength);
+            // Left out = the Def's own small, faint defaults, never the palette's lamp-sized pool.
+            if (s.radiusM > 0f) def.RadiusMetres = s.radiusM;
+            if (s.strength > 0f) def.Strength = s.strength;
             if (s.castOffsetM != null && s.castOffsetM.Length >= 2) def.CastOffset = new Vector2(s.castOffsetM[0], s.castOffsetM[1]);
             if (s.castHeightM > 0f) def.CastHeightMetres = s.castHeightM;
             def.Schedule = ScheduleOf(s.schedule, s.id);
