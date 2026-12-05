@@ -111,5 +111,10 @@ row(!missing.length && shop && nights, 'group-c', LIST.length + ' items of the h
   for (const q of done) { const sc = side(q.sp.name), needs = q.sp.building || ((sc.light || {}).lights || []).length || (sc.boards || []).length;
     if (needs ? sc.era !== 'contemporary' : sc.era !== undefined) wrong.push(q.sp.name); else if (needs) got.push(q.sp.name.replace('CmbCourse_', '')); }
   row(!wrong.length && got.includes('Clubhouse'), 'eras', got.length + ' sidecars contemporary: ' + got.join(', ') + (wrong.length ? '; wrong: ' + wrong.join(', ') : '')); }
+// vehicles (round 8): the golf cart is reference only, built later as a driveable mesh; vehicles.json gives its size (the builder's, as
+// its sidecars say), its paint and every row that parks one, as the manifest places them
+{ const V = JSON.parse(fs.readFileSync(path.join(KIT, 'vehicles.json'), 'utf8')), v = V.vehicles.find(x => x.id === 'golf_cart'), sz = side('CmbCourse_GolfCart_d0').size;
+  const rows = today.rows.filter(r => /^CmbCourse_GolfCart_/.test(r.sprite)).map(r => [r.id, r.scene, r.at.join(), r.z, r.dir].join('|')), got = v.parked.map(p => [p.row, p.scene, p.at.join(), p.groundZ, p.facing].join('|'));
+  row(V.vehicles.length === 1 && v.lengthM === sz.d && v.widthM === sz.w && v.heightM === sz.h && JSON.stringify(rows) === JSON.stringify(got), 'vehicles', 'vehicles.json: the golf cart, ' + v.lengthM + ' x ' + v.widthM + ' x ' + v.heightM + ' m, wheelbase ' + v.wheelbaseM + ' m, its paint, and the ' + got.length + ' rows that park it; its pictures are reference only'); }
 console.log('RESULT  ' + (n - bad) + ' / ' + n + ' passed' + (bad ? ', ' + bad + ' FAILED' : ''));
 process.exitCode = bad ? 1 : 0;

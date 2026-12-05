@@ -12,6 +12,7 @@ and the resort's flat sky share and dash clean-up, all read through `require`, n
 
 | Path | What |
 |---|---|
+| `vehicles.json` | The golf cart as data (round 8: vehicles are driveable meshes, so its pictures are reference only and do not ship): its length, width, height, wheelbase, wheel, seat and canopy heights, body style, era, paint as hex, and every row that parks one, with its place and facing. |
 | `cmbCoursePieces.js` | The new builders: the clubhouse, the cart shed, the golf cart, the bag rack, the tee markers, the ball washer, the bench, the hole board, the flag, the drive lamp, the footbridge, the bunker lip. |
 | `bake.cjs` | Reads both records and draws one sprite per distinct piece (piece, facing, options). It draws the name board and the PRO SHOP board onto the clubhouse, and cuts each bunker radius's lip into eight pieces on one sheet. It writes PNG, `_glow`, `.meta`, the manifest, the sidecars and the pins. |
 | `checks/check-kit.cjs` | Draws every picture and lip sheet again and holds it against what is committed. It also checks that the eight lip pieces close the ring, that the bridges are square, the carts' facings, the boards' words and the look rules. |
