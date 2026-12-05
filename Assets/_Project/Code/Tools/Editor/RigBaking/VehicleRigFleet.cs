@@ -1283,6 +1283,29 @@ namespace HiddenHarbours.Tools.RigBaking
             Hinged("Gate", "{gate:1}", VehicleFitmentSide.Centre,
                    VehicleHingeAxis.Lateral, new Vector3(0f, -2.98f, 1.03f), 92f));
 
+        // =============================================================================================
+        //  THE SEDAN — the first ordinary car, `docs/art/rigs/sedan-kit/sedanIsoRig.js`. A sibling rig
+        //  on the Dually's export contract (one body per file, as the modern pickups were added), so
+        //  the Dually's own rig and bake are untouched. Every number is the rig's own literal:
+        //  G.frontWX 0.72, G.axF 1.33, G.axR -1.27, G.wheelR 0.30. Four doors hinged on their FORWARD
+        //  edge at x ±G.hwSide (0.85), y G.doorF[1] 0.62 and G.doorR[1] -0.46, swinging `sx*64°`; the
+        //  hood turns positively about the cowl (y G.cowlY+0.02 = 0.72, z G.hoodZc 0.88) through 50°.
+        //  No gate: her trunk lid is modelled shut. Each knuckle is the brake backing plate and
+        //  caliper, which steer with the corner and never roll (17 faces a side on Node).
+        // =============================================================================================
+        static readonly Axis[] SedanAxes = WithDoors(
+            BuildRoadAxes(0.72f, 1.33f, 0.72f, 0.30f, -1.27f),
+            Hinged("DoorFL", "{dFL:1}", VehicleFitmentSide.Left,
+                   VehicleHingeAxis.Vertical, new Vector3(-0.85f, 0.62f, 0f), -64f),
+            Hinged("DoorFR", "{dFR:1}", VehicleFitmentSide.Right,
+                   VehicleHingeAxis.Vertical, new Vector3(0.85f, 0.62f, 0f), 64f),
+            Hinged("DoorRL", "{dRL:1}", VehicleFitmentSide.Left,
+                   VehicleHingeAxis.Vertical, new Vector3(-0.85f, -0.46f, 0f), -64f),
+            Hinged("DoorRR", "{dRR:1}", VehicleFitmentSide.Right,
+                   VehicleHingeAxis.Vertical, new Vector3(0.85f, -0.46f, 0f), 64f),
+            Hinged("Hood", "{hood:1}", VehicleFitmentSide.Centre,
+                   VehicleHingeAxis.Lateral, new Vector3(0f, 0.72f, 0.88f), 50f));
+
         /// <summary>
         /// One saddle body's chassis, in the ATV rig's own words — one expression set with the body
         /// substituted, because all three really do share a vocabulary.
@@ -2044,6 +2067,39 @@ namespace HiddenHarbours.Tools.RigBaking
                 vehicleDefPath: "Assets/_Project/Data/Vehicles/Modern2500.asset",
                 vehicleId: "vehicle.modern_2500",
                 label: "Modern 2500"),
+
+            // The first ordinary car: a plain four-door sedan. See SedanAxes for the rig's numbers.
+            new Vehicle(
+                "sedan4door",
+                "docs/art/rigs/sedan-kit/sedanIsoRig.js",
+                SidecarFolder + "/sedanIsoRig.sedan4door.gameplay.json",
+                "SedanIso",
+                meshAssetPath: "Assets/_Project/Data/Vehicles/Meshes/Sedan4DoorVehicleMesh.asset",
+                meshId: "vehiclemesh.sedan_4door",
+                faceBuilderName: "build",
+                extraction: new RigHullExtraction
+                {
+                    FaceExpression = "build(SedanIso.resolve({}))",
+                    ExtraSymbols = new[] { "build" },
+                },
+                axes: SedanAxes,
+                chassisSource: new VehicleChassisSource
+                {
+                    Wheelbase   = "SedanIso.G.axF - SedanIso.G.axR",     // 2.60
+                    FrontTrack  = "SedanIso.G.frontWX * 2",              // 1.44
+                    WheelRadius = "SedanIso.G.wheelR",                   // 0.30
+                    FrontAxleY  = "SedanIso.G.axF",                      // 1.33
+                    RearAxleY   = "SedanIso.G.axR",                      // -1.27
+                    MaxInnerDeg = "SedanIso.steer.maxInnerDeg",          // 34
+                    MaxOuterDeg = "SedanIso.steer.maxOuterDeg",          // 26.15 (Ackermann, as the Dually)
+                    TravelFront = "SedanIso.travel.F",                   // 0.07
+                    TravelRear  = "SedanIso.travel.R",                   // 0.08
+                },
+                azimuthAftAnchor: "trunkLatch", azimuthForeAnchor: "hoodLatch",
+                bodyMustNotMove: new[] { "{roll:0.25}", "{steer:1}" },
+                vehicleDefPath: "Assets/_Project/Data/Vehicles/Sedan4Door.asset",
+                vehicleId: "vehicle.sedan_4door",
+                label: "Sedan"),
         };
 
         /// <summary>
@@ -2099,6 +2155,8 @@ namespace HiddenHarbours.Tools.RigBaking
             "enduro250", "trike200", "utilityQuad",
             // The Modern 3500 — baked once her re-issued rig folded 27 ramps to 16 (2026-09-16); her def and id since 2026-09-18.
             "modern3500", "modern350", "modern2500",
+            // The first car, baked on intake (2026-12-05).
+            "sedan4door",
         };
 
         /// <summary>
