@@ -197,6 +197,42 @@ namespace HiddenHarbours.Tools.RigBaking
             return contract;
         }
 
+        /// <summary>
+        /// Picture-only rebake after a rig change that moves no geometry: renders with the contract's measured
+        /// bed (no terrain needed), refuses if the frame, pivot or height channel moved, then rewrites only the
+        /// albedo sheet, its hash and the script hashes. The .meta and importer settings stay as they are.
+        /// </summary>
+        public static Contract RebakeAlbedoFromContract()
+        {
+            var recipe = ReadRecipe();
+            CheckRecipe(recipe);
+            var contract = ReadContract();
+            using IRigScriptHost host = RigScriptHostFactory.Create();
+            Install(host);
+            Pixels pixels = Render(host, recipe, contract.bed);
+            if (pixels.Width != contract.width || pixels.Height != contract.height || pixels.PivotX != contract.pivotX ||
+                pixels.PivotY != contract.pivotY || Sha(pixels.HeightMap) != contract.heightSha256)
+                throw new InvalidOperationException("A picture-only rebake keeps the frame, pivot and height channel; they moved.");
+            WritePng(SheetPath, pixels.Albedo, pixels.Width, pixels.Height);
+            var hashes = new List<ScriptHash>();
+            foreach (string script in Scripts)
+                hashes.Add(new ScriptHash { path = RigFolder + script, sha256 = RigRecipe.Sha256OfSource(RigFolder + script) });
+            string weather = StPetersSetPieceKit.KitFolder + "/lib/weatherSky.js";
+            hashes.Add(new ScriptHash { path = weather, sha256 = RigRecipe.Sha256OfSource(weather) });
+            contract.scripts = hashes.ToArray();
+            contract.albedoSha256 = Sha(pixels.Albedo);
+            File.WriteAllText(Abs(ContractPath), JsonUtility.ToJson(contract, true) + "\n", new UTF8Encoding(false));
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            return contract;
+        }
+
+        /// <summary>Batchmode entry: <c>-executeMethod ...StPetersLandingDeckBaker.RebakeAlbedoFromCommandLine</c>.</summary>
+        public static void RebakeAlbedoFromCommandLine()
+        {
+            var c = RebakeAlbedoFromContract();
+            Debug.Log("[StPetersLandingDeck] ALBEDO_REBAKED " + c.albedoSha256);
+        }
+
         static void WritePng(string path, byte[] topDown, int width, int height)
         {
             var pixels = new Color32[width * height];

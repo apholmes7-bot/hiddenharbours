@@ -45,6 +45,27 @@ namespace HiddenHarbours.Tests.RigBaking
             AssertFlat(flat, dither, w, h, "seasideParlor");
         }
 
+        /// <summary>The wharf rig (water-side wharf, marina floats, the St Peters landing deck): no speckle, no
+        /// scattered single pixels, the same silhouette as the A/B arm, and no keyline either way.</summary>
+        [TestCase("timberDolphin", 1)]
+        [TestCase("concreteFloat", 6)]
+        public void WharfRig_DrawsFlatByDefault_AndKeepsTheOldPictureAsTheAB(string preset, int dir)
+        {
+            using IRigScriptHost host = RigScriptHostFactory.Create();
+            RigCatalog.InstallModule(host, RigCatalog.Get("wharfRig2"));
+            int w = (int)host.EvaluateNumber($"(globalThis.__fr=WharfRig2.frame('{preset}',{{dir:{dir}}})).w");
+            int h = (int)host.EvaluateNumber("__fr.h");
+            byte[] flat = host.EvaluateBytes("WharfRig2.relight(__fr,WharfRig2.REF_SKY)");
+            host.EvaluateNumber($"(globalThis.__fo=WharfRig2.frame('{preset}',{{dir:{dir},flat:false}})).w");
+            byte[] old = host.EvaluateBytes("WharfRig2.relight(__fo,WharfRig2.REF_SKY)");
+            Assert.That(host.EvaluateNumber("WharfRig2.FLAT_TONES.on?1:0"), Is.EqualTo(1), "flat tones are the default");
+            Assert.That(old.Length, Is.EqualTo(flat.Length), $"{preset}: the cell never changes size");
+            Assert.That(Isolated(old, w, h), Is.GreaterThan(0), $"{preset}: the A/B arm still speckles");
+            Assert.That(Isolated(flat, w, h), Is.EqualTo(0), $"{preset}: no pixel unlike all eight of its neighbours");
+            for (int i = 3; i < flat.Length; i += 4)
+                Assert.That(flat[i] > 0, Is.EqualTo(old[i] > 0), $"{preset}: flat tones never move the silhouette");
+        }
+
         static void AssertFlat(byte[] flat, byte[] dither, int w, int h, string what)
         {
             // The dither's mark is the 2x2 checker; stepped geometry can make a few by itself, so the flat
