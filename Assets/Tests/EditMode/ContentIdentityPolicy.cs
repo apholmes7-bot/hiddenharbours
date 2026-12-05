@@ -178,6 +178,8 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.Player.ToolDef", new[] { "tool" } },
             { "HiddenHarbours.Tools.GoodsModel.GoodsContainerDef", new[] { "container" } },
             { "HiddenHarbours.Tools.GoodsModel.GoodsHandlingDef", new[] { "handling" } },
+            { "HiddenHarbours.Vehicles.ForkImplementDef", new[] { "implement" } },
+            { "HiddenHarbours.Vehicles.PalletDef", new[] { "pallet" } },
             { "HiddenHarbours.Vehicles.VehicleDef", new[] { "vehicle" } },
             { "HiddenHarbours.Vehicles.VehicleTripDef", new[] { "trip" } },
             { "HiddenHarbours.World.BayDef", new[] { "bay" } },
