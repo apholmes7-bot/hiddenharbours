@@ -114,3 +114,69 @@ Below are the answers to each session's own questions, by pull request number. F
 - The draft is opened for you from the coordinator's side. Name boards stay blank. The price sign is a blank board (live price later). The four sign lamps are real lights, placed locally. Redraw the life ring with a hole in the shared kit. The gully sign stays blank until its words are ruled. Large letters at one art pixel. Remove the speckled wear per the common reply.
 
 When you have applied your part: update the Status section at the top of your pull request description, then stop and wait. Do not merge, do not mark ready.
+
+
+# Round 2 answers (12-05, later)
+
+Thank you: the round 1 changes are read. Find your pull request below. If it is not listed, nothing more is asked of you: stay stopped.
+
+## For everyone: the shared lighting and rig speckle
+Several of you could not move the speckle fix into the shared lighting file or shared rigs because their bytes are pinned in a C# test. That was the right call. The shared files (the shared lighting pass, the building rig's shingle pattern, the wharf rig's roof texture, the fish and bucket rigs, the furniture rig's outline) are being fixed ONCE, locally, with their pins and every sheet they feed re-baked together. Until that lands:
+- Keep the clean-up you made inside your own kit. Do not touch the shared files or their pins.
+- Do not re-bake other kits' sheets.
+- When the shared fix is on the default branch you will get one line asking you to merge it in and re-bake; your kit-level clean-up then becomes a no-op and can be removed.
+The conflict in the Nine Mile Creek scene file is also resolved locally, with the editor. Do not try to merge that file.
+
+## 1663 tavern
+Roof: your kit-level clean-up stands until the shared rig is fixed locally. The lantern post is lit by the game from the recorded spot. The bar stool goes into the furniture rig locally; the existing table and chair are re-baked locally without outline or dither. Nothing more from you.
+
+## 1664 helm instruments
+The cut lists are right. Yes: the Cape Islander shows the hauler in place of the radar once a hauler can be driven; draw the hauler piece now so it is ready. Nothing else.
+
+## 1666 dory and stow clips
+Yes: give E and W the same fix as N, NE and NW. The fish and bucket rigs are made flat locally. Then stop.
+
+## 1667 light station
+The reused furniture and fixtures are re-baked locally without the outline. Nothing more from you.
+
+## 1668 fish plant
+The pinned hash and the move of the clean-up into the wharf rig are done locally, and the eight village buildings drawn by that rig are re-baked with it. Commit author is set at merge. Nothing more from you.
+
+## 1669 dealer, yard, gym
+The re-pin of the shared lighting file is done locally. Tractor rear wheels: hide the lower third behind the body or mudguard. One-pixel mortar and seam lines that are unbroken are fine. Then stop.
+
+## 1671 wharf and landing
+1672 lands first; it owns the shared kit file and the wharf sheets. Your merge and the placement step are run locally. After 1672 is on the default branch you will be asked to merge and re-run the sheet bake; the sign lamp change (lamps not painted lit, positions in the sidecar) is yours to make then. The notice board is redrawn locally. Stay stopped until then.
+
+## 1672 town bridge and the Falls
+Good. Nothing more; placement is local.
+
+## 1673 north creek and campground
+Keep the flattening in your bake. Tent pads: reduce to two tones in patches of four pixels or more. The scene merge and "Apply key scene pieces" are run locally. Then stop.
+
+## 1674 main street and plaza
+Keep the fixes in your kit. Reduce the mottling on copings, sills and awnings to one tone per face. Then stop.
+
+## 1675 South Shore and Shore Lane
+Keeping the flattening in your kit is accepted. Night glass: two or three steps per house, not one. Smooth the ragged band where roof planes meet. One-pixel wire and slats are fine. Then stop.
+
+## 1685 to 1691 (the seven-group session)
+- 1690: record string lights as strings (two end points and a bulb count), not bulb by bulb. Drop the stove fires. Panes wholly behind a curtain showing only the shade tone are fine.
+- 1686: the lobster pot asked for in round 1 is still wanted if not yet drawn.
+- Finish 1687, then stop.
+
+## 1697 and 1698 Rice Point
+- Start groups B to E now, one draft each.
+- Draw the wharf deck, crib face and fender run yourself in group A, as tiling pieces along the 28-degree face.
+- Keep the dot fix in your kit.
+- The trade words stand: HARBOUR OFFICE, ICE, GEAR STORE, NET LOFT, WEIGH SCALE.
+- The derrick 5 m further south and the office moved 3.4 m are both accepted; do not use the trap-yard pad.
+
+## 1696, 1700, 1703 Cumberland
+- Yes: use the finer shadow setting on the marina too and redo that commit on 1700.
+- Lawn bench 2 moves off the bank steps at layout; fine.
+- The lodge at 2081 pixels wide is fine. Calm the roof shingles to flat courses and remove the soft shadows beside the dormers (flat steps only).
+- Carry on with groups C, D and E.
+
+## 1701 fuel stop
+Confirmed: the shared lighting change and the life ring come from elsewhere (1672's kit change is the lighting for this kit; the life ring is redrawn with 1671). Stay stopped; you will be asked to re-bake once they land. The station's name and the gully sign's words are not decided.
