@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01b51978faec4dbb8e54e23107a97ef5, type: 3}
+  m_Name: SetPiece_nmc_walkup
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SetPieceDef
+  Id: structure.nmc_plaza_walkup
+  DisplayName: 'The walk-up'
+  RigKey: walkup
+  SceneId: keyscene.nmc_plaza
+  BakedOptionsJson: '{}'
+  Layer: raised
+  Walk: behind
+  Mount: ground
+  BoundsMin: {x: -14.48, y: -20.54, z: 0}
+  BoundsMax: {x: 11.4, y: -0.04, z: 8.93}
+  Frames:
+  - Sprite: {fileID: 96407692764319262, guid: a2646fd73ccc907c624de237692c5689, type: 3}
+    RigDir: 4
+    ShowFaces: S
+    BearingDeg: 180
+    CameraSees: the show face
+    NativeSize: {x: 832, y: 598}
+    NativePivot: {x: 367, y: 595}
+    Crop: {x: 0, y: 0}
+    Pivot: {x: 367, y: 595}
+  CellSize: {x: 832, y: 598}
+  PixelsPerMetre: 32
+  ElevationDeg: 40
+  BakedLit: 0
+  Colliders:
+  - Type: polygon
+    Blocks: walk
+    Points:
+    - {x: 11.3, y: -1.54}
+    - {x: -11.3, y: -1.54}
+    - {x: -11.3, y: -20.44}
+    - {x: 11.3, y: -20.44}
+  - Type: polygon
+    Blocks: walk
+    Points:
+    - {x: -11.3, y: -8.2}
+    - {x: -14.28, y: -8.2}
+    - {x: -14.28, y: -12.6}
+    - {x: -11.3, y: -12.6}
+  - Type: polygon
+    Blocks: walk
+    Points:
+    - {x: -7.49, y: -0.04}
+    - {x: -9.69, y: -0.04}
+    - {x: -9.69, y: -1.54}
+    - {x: -7.49, y: -1.54}
+  Anchors:
+  - Name: door_walkup
+    Position: {x: -8.59, y: -1.54, z: 0.75}
+  - Name: foot
+    Position: {x: 0, y: 0, z: 0}
+  - Name: lamp_1
+    Position: {x: -7.44, y: -1.24, z: 2.29}
+  - Name: lamp_2
+    Position: {x: -9.74, y: -1.24, z: 2.29}
+  - Name: lamp_3
+    Position: {x: -11.35, y: -8.6, z: 8.74}
+  - Name: top
+    Position: {x: 0, y: -10.29, z: 8.93}
+  Path: []
+  TideMarks: []
+  Words: []
+  HasLight: 1
+  Light:
+    Emitters:
+    - lamp
+    - win
+    When: 'dusk to dawn: the _glow picture (window glass only) over the day picture; the game lights each lamp at its anchor (lamp_n) and sidecar entry'
+  IsAnimated: 0
+  Animated:
+    Part: 
+    Input: 
+    Steps: 0
+    BakedAtDeg: 0
+    RigDir: 0
+    Headings: []
+  GameplayJson: '{"schema":"hidden-harbours/nmc-missing-building@1","generatedBy":"NmcMissingBuildings 1.4 (12-05: the trailers as towable data)","key":"walkup","id":"structure.nmc_plaza_walkup","name":"The walk-up","defType":"SetPieceDef","scene":"keyscene.nmc_plaza","record":{"rowDir":4,"kit":"WalkupIso, its walkup8 preset","at":[-240.9,27.56],"footprintM":[22.6,18.9],"defType":"BuildingDef"},"replaces":null,"rendered":{"kind":"mb_walkup","renderDir":4,"options":{},"ppu":32,"elevationDeg":40,"look":"lib/look.cjs: flatten, unify, courses, letters (lib/fonts.cjs, one art pixel per pixel), warm glass, despeckle, speck"},"sprite":{"file":"NmcMissing_walkup.png","glow":"NmcMissing_walkup_glow.png","w":832,"h":598,"sizeM":[26,18.688],"pivotPx":[367,595],"pivotUnity":[0.441106,0.005017]},"units":"metres from the pivot (the foot point: the row\u2019s At on the ground): +x east, +y north, +z up, as the row shows the piece (dir 4)","foot":[0,0],"sizeM":{"w":22.6,"d":18.9,"h":7.97,"floor":0.45},"bounds":{"x":[-11.4,14.48],"y":[0.04,20.54],"z":[0,8.93]},"blocks":[[[-11.3,1.54],[11.3,1.54],[11.3,20.44],[-11.3,20.44]],[[11.3,8.2],[14.28,8.2],[14.28,12.6],[11.3,12.6]],[[7.49,0.04],[9.69,0.04],[9.69,1.54],[7.49,1.54]]],"sortLine":{"y":1.54,"px":563,"note":"a figure north of this line (above it on screen) is drawn behind the piece"},"era":"mid","eraWhy":"a 1960s to 1970s walk-up: concrete-banded buff brick, aluminium sliders, a galvanised stair tower, window air conditioners","lights":[{"id":"lamp_1","fixture":"wall lantern","kind":"fluorescent","hex":"#e2f5df","at":[7.44,1.24],"heightM":2.29,"px":[605,513],"over":null,"aim":null,"light":{"colour":"#e2f5df","radiusM":1.7,"intensity":0.22},"when":"dusk to dawn","drawn":"unlit in the day picture and absent from the _glow: the game lights it here"},{"id":"lamp_2","fixture":"wall lantern","kind":"fluorescent","hex":"#e2f5df","at":[9.74,1.24],"heightM":2.29,"px":[679,513],"over":null,"aim":null,"light":{"colour":"#e2f5df","radiusM":1.7,"intensity":0.22},"when":"dusk to dawn","drawn":"unlit in the day picture and absent from the _glow: the game lights it here"},{"id":"lamp_3","fixture":"wall lantern","kind":"fluorescent","hex":"#e2f5df","at":[11.35,8.6],"heightM":8.74,"px":[730,204],"over":null,"aim":null,"light":{"colour":"#e2f5df","radiusM":1.7,"intensity":0.22},"when":"dusk to dawn","drawn":"unlit in the day picture and absent from the _glow: the game lights it here"}],"litSigns":[],"doors":[{"id":"door.walkup","verb":"enter","at":[8.59,1.54,0.75],"stand":[8.59,0.74]}],"words":[],"panes":{"lit":8,"unlit":2,"curtained":0,"blinds":6,"cafeCurtains":0}}'
+  State: 
+  Variants: []
+  HasVendor: 0
+  Vendor:
+    Seller: 
+    At: {x: 0, y: 0, z: 0}
