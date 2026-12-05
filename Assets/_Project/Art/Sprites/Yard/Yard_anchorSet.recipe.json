@@ -7,7 +7,7 @@
     "key": "yardIso",
     "global": "YardIso",
     "source": "docs/art/rigs/village-return/yard-landscaping-kit/yardIsoRig.js",
-    "sha256": "caa24a4edf22b1327f72608f68cd0bd1b746c132a21a4d7a7daf193fd46fcf0d",
+    "sha256": "d3c87dbc00d81c68a8e94fa2c43e29d65c4e554a3cd32820b03a185db4699675",
     "convention": "CounterClockwise",
     "prerequisites": [
       {
@@ -81,5 +81,5 @@
     "sheetW": 448,
     "sheetH": 66
   },
-  "sheetSha256": "f6da0b526e4c2913c2fb3602498328c6deb612c4d99f0e234ffbdf31a3b19889"
+  "sheetSha256": "e20a2a2d9849a20c4a651cf5dc3f5e14d77c4766ff5bf1591dc8b690dfb6b8c5"
 }

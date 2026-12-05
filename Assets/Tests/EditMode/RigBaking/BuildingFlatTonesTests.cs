@@ -219,6 +219,41 @@ namespace HiddenHarbours.Tests.RigBaking
                 Assert.That(flat[i] > 0, Is.EqualTo(before[i] > 0), $"{preset} dir {dir}: flat tones never move the silhouette");
         }
 
+        /// <summary>The yard props (the 25 Yard_* sheets: walls, fences, benches, beds and the rest): plank, grain, stone,
+        /// gravel, soil, leaf and weave textures land as shapes of at least <c>FLAT_TEX.speck</c> px on their face, the
+        /// light is flat (no pixel unlike all eight neighbours, no closed lit patch under FLAT_LIGHT.minShape), and the
+        /// silhouette is the <c>{flat:false}</c> arm's, which still speckles. A prop is small, so the A/B arm's floor is
+        /// low; it must still draw fine joints and single pixels.</summary>
+        [TestCase("stoneWall", 1)]
+        [TestCase("farmStand", 5)]
+        [TestCase("trapBench", 3)]
+        [TestCase("postRail", 6)]
+        [TestCase("clothesline", 6)]
+        public void YardProps_DrawFlatByDefault_AndKeepTheOldPictureAsTheAB(string piece, int dir)
+        {
+            using IRigScriptHost host = Host("yardIso");
+            int w = (int)host.EvaluateNumber("YardIso.W"), h = (int)host.EvaluateNumber("YardIso.H");
+            int minShape = (int)host.EvaluateNumber("CoastalPass.light.FLAT_LIGHT.minShape");
+            const string opts = "({weather:0.4,compose:false,seed:53})";
+            const string old = "({weather:0.4,compose:false,seed:53,flat:false})";
+            Assert.That(host.EvaluateNumber("YardIso.FLAT_TEX.speck"), Is.GreaterThanOrEqualTo(4), "a speck is anything under four pixels");
+            Assert.That(host.EvaluateNumber(YardPatches(piece, dir, opts)), Is.EqualTo(0),
+                $"{piece} dir {dir}: a texture patch under FLAT_TEX.speck px survives projection");
+            Assert.That(host.EvaluateNumber(YardPatches(piece, dir, old)), Is.GreaterThan(5),
+                $"{piece} dir {dir}: the A/B arm still draws its fine joints");
+            byte[] flat = host.EvaluateBytes($"YardIso.render('{piece}',{dir},{opts})");
+            byte[] before = host.EvaluateBytes($"YardIso.render('{piece}',{dir},{old})");
+            Assert.That(before.Length, Is.EqualTo(flat.Length), "the cell never changes size");
+            Assert.That(Isolated(flat, w, h), Is.EqualTo(0), $"{piece} dir {dir}: no pixel unlike all eight of its neighbours");
+            Assert.That(Isolated(before, w, h), Is.GreaterThan(5), $"{piece} dir {dir}: the A/B arm still speckles");
+            Assert.That(SmallLitPatches(flat, w, h, minShape), Is.EqualTo(0), $"{piece} dir {dir}: a lit patch under FLAT_LIGHT.minShape px survives");
+            for (int i = 3; i < flat.Length; i += 4)
+                Assert.That(flat[i] > 0, Is.EqualTo(before[i] > 0), $"{piece} dir {dir}: flat tones never move the silhouette");
+        }
+
+        static string YardPatches(string piece, int dir, string opts) =>
+            SmallPatches(dir, opts, "YardIso").Replace("YardIso.frame(" + dir + ",", "YardIso.frame('" + piece + "'," + dir + ",");
+
         static string SetPiecePatches(string piece, int dir, string opts) =>
             SmallPatches(dir, opts, "StPetersSetPieces").Replace("StPetersSetPieces.frame(" + dir + ",", "StPetersSetPieces.frame('" + piece + "'," + dir + ",");
 

@@ -110,11 +110,11 @@
   "shop-building-kit/shopfrontRig.js": "9239172a34c22d5a8a8c01657a9f5adbfdde5cd40f321087ff7a2b4f188f81ba",
   "yard-landscaping-kit/IMPORT.md": "f31d3089c3a01f7e9a0d9cc1ee5ad9db772e871b036e5c363a11169b86fbb113",
   "yard-landscaping-kit/README.md": "ceb5a974ddc7f2c3369e219257c8f36fe82b0cacdab6e950c38b4d74c2f1d59c",
-  "yard-landscaping-kit/SHA256SUMS.txt": "ec45f4522bc865cd09be791f8abf6f9b0b51989c1f6b703c9e32581a534c8d7c",
-  "yard-landscaping-kit/gameplay/yardIsoRig.gameplay.json": "0206a8bab6de9f9d20a7495c6bc953d8607303463a82455abb9e9bf76726f7d1",
+  "yard-landscaping-kit/SHA256SUMS.txt": "1557cb1f32624dfa27699977ba93efb9c4076244106939a46add91d3df22a8f9",
+  "yard-landscaping-kit/gameplay/yardIsoRig.gameplay.json": "d30d148cd4840d89f0b07f42f6f9d8c1775727562dc373e313f0b6efa09af39e",
   "yard-landscaping-kit/harness.html": "abab213f99f22d2fcff8dc8c1d83e5c756737a397ba2199020641b9d5f4d850d",
   "yard-landscaping-kit/lots-phase5.json": "bf9faa4b6647fecdacdf689df9d7ce34eb0967ad0132760386f3fde10010a862",
   "yard-landscaping-kit/outbuildingIsoRig.js": "dae02f9535d388790f4c6eaae9ec00d7aa73febea2dd6405a9052c93210ef9a0",
-  "yard-landscaping-kit/yardIsoRig.js": "caa24a4edf22b1327f72608f68cd0bd1b746c132a21a4d7a7daf193fd46fcf0d",
+  "yard-landscaping-kit/yardIsoRig.js": "d3c87dbc00d81c68a8e94fa2c43e29d65c4e554a3cd32820b03a185db4699675",
   "yard-landscaping-kit/yardLots.js": "30e5c5f0687e42ca968e15a5b4c08e2d43014987bb4211acad0208f2ce5db725"
 }
