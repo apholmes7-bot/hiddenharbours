@@ -160,6 +160,40 @@ namespace HiddenHarbours.Tests.RigBaking
             Assert.That(flatChk, Is.LessThan(oldChk), $"{piece}: {flatChk} checker cells flat against {oldChk} in the old arm");
         }
 
+        // ---- 3. held tools: rodIsoRig.js, shovelIsoRig.js ----------------------------------------------------------
+
+        /// <summary>The rods (posed in hand and lying on the ground) and the clam spade: fewer lone pixels than the old
+        /// arm, no near-black keyline (the ring is one ramp step darker, so the silhouette is the old arm's), summed over
+        /// the eight facings. The rods also lose checker cells; the spade had almost none to lose (its grain is lines).</summary>
+        [TestCase("rod", "RodIso", "{tier:'coast',pitch:0.5,yaw:0.3,bend:0.2}", true)]
+        [TestCase("rod", "RodIso", "{tier:'deep',pitch:0.5,yaw:0.3,bend:0.2}", true)]
+        [TestCase("rod", "RodIso", "{tier:'cane',rest:'ground',frame:0}", true)]
+        [TestCase("shovel", "ShovelIso", "{pitch:0.6,yaw:0.2}", false)]
+        [TestCase("shovel", "ShovelIso", "{rest:'ground'}", false)]
+        public void HeldToolRig_DrawsFlatByDefault_AndKeepsTheOldPictureAsTheAB(string key, string rig, string opts, bool fewerChecks)
+        {
+            using IRigScriptHost host = Host(key);
+            Assert.That(host.EvaluateNumber($"{rig}.FLAT_TONES.on?1:0"), Is.EqualTo(1), "flat tones are the default");
+            int w = (int)host.EvaluateNumber($"{rig}.W"), h = (int)host.EvaluateNumber($"{rig}.H");
+            int flatIso = 0, oldIso = 0, flatChk = 0, oldChk = 0, oldKey = 0;
+            for (int dir = 0; dir < 8; dir++)
+            {
+                byte[] flat = host.EvaluateBytes($"{rig}.render({dir},{opts})");
+                byte[] old = host.EvaluateBytes($"{rig}.render({dir},Object.assign({opts},{{flat:false}}))");
+                string what = $"{rig} {opts} dir {dir}";
+                flatIso += Isolated(flat, w, h); oldIso += Isolated(old, w, h);
+                flatChk += Checkerboards(flat, w, h); oldChk += Checkerboards(old, w, h);
+                oldKey += Keyline(old, 0x10, 0x1a, 0x19);
+                Assert.That(Keyline(flat, 0x10, 0x1a, 0x19), Is.EqualTo(0), $"{what}: no near-black keyline; the ring is a tone step");
+                for (int i = 3; i < flat.Length; i += 4)
+                    Assert.That(flat[i] > 0, Is.EqualTo(old[i] > 0), $"{what}: flat tones never move the silhouette");
+            }
+            Assert.That(oldKey, Is.GreaterThan(0), $"{rig} {opts}: the A/B arm still keylines");
+            Assert.That(flatIso, Is.LessThan(oldIso), $"{rig} {opts}: {flatIso} lone pixels flat against {oldIso}");
+            if (fewerChecks)
+                Assert.That(flatChk, Is.LessThan(oldChk), $"{rig} {opts}: {flatChk} checker cells flat against {oldChk}");
+        }
+
         // ---- shared measures --------------------------------------------------------------------------------------
 
         static int Keyline(byte[] rgba, int r, int g, int b)
