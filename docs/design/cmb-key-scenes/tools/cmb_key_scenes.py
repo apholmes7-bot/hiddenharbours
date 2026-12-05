@@ -128,10 +128,17 @@ class Scene:
 KIT = {
     'A': 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)', 'B': 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)',
     'C': 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)', 'D': 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)',
-    'E': 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)',
+    'E': 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)',
     'marinaRig': 'MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)',
     'roads': 'road path kit v4 (docs/art/rigs/road-path-kit-v4), ground paint',
 }
+
+def r2(v):
+    return round(v + 0.0, 2) + 0.0
+
+def drive_in(d0, d1):
+    """the unit vector along a drive from the road toward its house"""
+    L = math.hypot(d1[0] - d0[0], d1[1] - d0[1]); return ((d1[0] - d0[0]) / L, (d1[1] - d0[1]) / L)
 
 def lot_row(sc, lot_id, kind, piece, group, status, **kw):
     lot = LOTS[lot_id]; b = lot['building']; w, dpt = lot['size']; f = lot['faces']
@@ -319,7 +326,7 @@ for k, x in enumerate((206.5, 232.5)):
     a.light(rid, (0, 0, 4.3), 9.0, intensity=0.9)
 for k, (x, y, dr) in enumerate([(210, -110, 0), (216, -110, 0), (222, -118, 4), (228, -118, 4)]):
     a.row('vehicle.cmb_marina_car_%d' % (k + 1), 'vehicle', 'parkedCar', KIT['E'], (x, y), 'E', 'missing', z=APRON_Z, dir_=dr,
-          name='a parked car, late 1980s', reuse='candidates: road fleet kit (docs/art/rigs/road-fleet-kit), dually iso kit', question='Q12')
+          name='a parked car, late 1980s', question='Q12')
 for k, x in enumerate((240, 256)):
     a.row('prop.cmb_picnic_table_%d' % (k + 1), 'setPiece', 'picnicTable', KIT['A'], (x, -123), 'A', 'reuse', z=APRON_Z, dir_=4,
           name='a picnic table on the promenade', reuse='Art/Sprites/NineMileCreek/FuelStop/SetPiece_picnic.png or Wharf/Decor picnicTable')
@@ -513,9 +520,11 @@ for k in range(1, 6):
     x, y = lot['at']; dr = FACES[lot['faces']]
     v.row('structure.cmb_garage_%d' % k, 'building', 'garage', KIT['E'], (x + 9.5, y), 'E', 'missing', z=6, dir_=dr, sort_y=y - 3.5,
           name='house %d’s garage, one bay' % k, size=[5, 7], question='Q2')
-    d0 = DRIVES['drive.cmb_house_%d_drive' % k]['pts'][0]
-    v.row('prop.cmb_mailbox_%d' % k, 'setPiece', 'mailbox', KIT['E'], (d0[0] + 2.2, d0[1]), 'E', 'reuse', dir_=0 if d0[1] < y else 4,
-          name='house %d’s mailbox on its post' % k, reuse='candidate: NineMileCreek/Shore mailbox (look-rule check owed)')
+    d0, d1 = DRIVES['drive.cmb_house_%d_drive' % k]['pts'][:2]; du = drive_in(d0, d1)
+    # the mailbox beside its drive just off the road (the drive starts on the road's centre line; 4.5 m in clears the 3.5 m of asphalt and
+    # shoulder), its door to the road
+    v.row('prop.cmb_mailbox_%d' % k, 'setPiece', 'mailbox', KIT['E'], (r2(d0[0] + du[0] * 4.5 + 2.2), r2(d0[1] + du[1] * 4.5)), 'E', 'reuse', dir_=4 if d0[1] < y else 0,
+          name='house %d’s mailbox on its post' % k, reuse='NineMileCreek/Shore mailbox (NmcShorePieces mailbox), drawn through cmb-houses-kit')
     side = 1 if lot['faces'] == 'N' else -1
     v.row('prop.cmb_front_fence_%d' % k, 'setPiece', 'picketFence' if k % 2 else 'stoneWall', KIT['E'], (x - 4, y + side * 6.5), 'E', 'missing',
           dir_=dr, name='house %d’s front %s, a 6 m run' % (k, 'picket fence' if k % 2 else 'low stone wall'), size=[6, 0.3, 1.0])
@@ -525,8 +534,8 @@ lot_row(v, 'lot.cmb_hall', 'building', 'communityHall', 'none', 'missing', quest
 lot_row(v, 'lot.cmb_church', 'building', 'church', 'none', 'missing', question='Q13', extra={'bathroom': 'one washroom'})
 for k, (x, y, ux, uy) in enumerate(along([[-190, -100], [-176, -88], [-160, -76], [-140, -64], [-115, -54], [-85, -46], [-55, -40], [-25, -36], [5, -33], [35, -31]], 45)[0]):
     rid = 'prop.cmb_street_lamp_%02d' % (k + 1)
-    v.row(rid, 'setPiece', 'streetLamp', KIT['E'], (x - uy * 5.5, y + ux * 5.5), 'E', 'reuse', dir_=4,
-          name='a street lamp on a wooden pole, a cobra head', reuse='candidate: Art/Sprites/Utility/streetLamp.png (look-rule check owed)')
+    v.row(rid, 'setPiece', 'streetLamp', KIT['E'], (x - uy * 5.5, y + ux * 5.5), 'E', 'missing', dir_=4,
+          name='a street lamp on a wooden pole, a cobra head')
     v.light(rid, (0, -1.2, 7.5), 12.0, intensity=0.9)
 v.row('road.cmb_rocky_point_road', 'setPiece', 'road', KIT['roads'], (-80, -46), 'E', 'missing', z=6, dir_=6, owner='CMB2', walk='on',
       layer='floor', name='the road to Rocky Point: asphalt, 5.8 m, in tiling pieces', size=[5.8, 600],
@@ -547,13 +556,12 @@ f.row('prop.cmb_fork_sign', 'setPiece', 'roadSign', KIT['E'], (-195, -101), 'E',
       name='the direction board at the fork, on two posts', size=[1.8, 0.2, 2.2], waiting='the place names on it (owner to confirm)', question='Q1')
 f.row('prop.cmb_fork_stop_sign', 'setPiece', 'stopSign', 'NineMileCreek FuelStop stopSign', (-196, -104), 'other', 'reuse', z=6, dir_=3,
       name='a stop sign where the road to Rocky Point meets Route 91', lettering='STOP', reuse='Art/Sprites/NineMileCreek/FuelStop/SetPiece_stopSign.png')
-for k, (x, y) in enumerate([(-205.5, -112), (-193, -129)]):
+for k, (x, y, dr) in enumerate([(-205.5, -112, 6), (-193, -129, 2)]):   # each lamp's arm reaches over Route 91: east from the west side, west from the east
     rid = 'prop.cmb_fork_lamp_%d' % (k + 1)
-    f.row(rid, 'setPiece', 'streetLamp', KIT['E'], (x, y), 'E', 'reuse', z=6, dir_=4, name='a street lamp at the fork',
-          reuse='candidate: Art/Sprites/Utility/streetLamp.png (look-rule check owed)')
+    f.row(rid, 'setPiece', 'streetLamp', KIT['E'], (x, y), 'E', 'missing', z=6, dir_=dr, name='a street lamp at the fork')
     f.light(rid, (0, -1.2, 7.5), 12.0, intensity=0.9)
-f.row('prop.cmb_south_farm_mailbox', 'setPiece', 'mailbox', KIT['E'], (-203, -147.5), 'E', 'reuse', z=6, dir_=6,
-      name='the south farm’s mailbox at its lane', reuse='candidate: NineMileCreek/Shore mailbox')
+f.row('prop.cmb_south_farm_mailbox', 'setPiece', 'mailbox', KIT['E'], (-204, -147.5), 'E', 'reuse', z=6, dir_=6,
+      name='the south farm’s mailbox at its lane', reuse='NineMileCreek/Shore mailbox (NmcShorePieces mailbox), drawn through cmb-houses-kit')
 f.row('prop.cmb_south_farm_gate', 'setPiece', 'farmGate', KIT['E'], (-212, -150), 'E', 'missing', z=6, dir_=6,
       name='a five-bar farm gate across the lane, open', size=[3.5, 0.2, 1.3], extra={'states': 'open, shut'})
 f.row('road.cmb_south_farm_lane', 'setPiece', 'lane', KIT['roads'], (-228, -150), 'E', 'missing', z=6, dir_=2, owner='CMB2', walk='on', layer='floor',
@@ -571,9 +579,9 @@ for k in (1, 2):
     ox = 9.5 if dr in (2, 6) else 0
     q.row('structure.cmb_route_garage_%d' % k, 'building', 'garage', KIT['E'], (x, y - 9.5), 'E', 'missing', z=6, dir_=dr, sort_y=y - 13,
           name='route house %d’s garage' % k, size=[7, 5], question='Q2')
-    d0 = DRIVES['drive.cmb_route_house_%d_drive' % k]['pts'][0]
-    q.row('prop.cmb_route_mailbox_%d' % k, 'setPiece', 'mailbox', KIT['E'], (d0[0] + (2.5 if dr == 2 else -2.5), d0[1] + 2), 'E', 'reuse', dir_=dr,
-          name='route house %d’s mailbox at the road' % k, reuse='candidate: NineMileCreek/Shore mailbox')
+    d0, d1 = DRIVES['drive.cmb_route_house_%d_drive' % k]['pts'][:2]; du = drive_in(d0, d1)
+    q.row('prop.cmb_route_mailbox_%d' % k, 'setPiece', 'mailbox', KIT['E'], (r2(d0[0] + du[0] * 4.5), r2(d0[1] + du[1] * 4.5 + 2)), 'E', 'reuse', dir_=dr,
+          name='route house %d’s mailbox at the road' % k, reuse='NineMileCreek/Shore mailbox (NmcShorePieces mailbox), drawn through cmb-houses-kit')
 for hid in ('hedge.cmb_route_west_1', 'hedge.cmb_route_west_2'):
     h = by_id(PLAN_JSON['hedges']['lines'], hid); mid = h['pts'][len(h['pts']) // 2]
     q.row('plant.cmb_' + hid.split('.cmb_')[1], 'plant', 'hedgeRun', KIT['E'], mid, 'E', 'missing', dir_=6,

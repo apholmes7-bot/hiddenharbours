@@ -1,0 +1,242 @@
+{
+ "schema": "hidden-harbours/cmb-houses-piece@1",
+ "generatedBy": "cmb-houses-kit/bake.cjs, CmbHousesPieces 1.0 (2026-12-05: Group E)",
+ "key": "CmbHouses_House_5",
+ "piece": "house",
+ "kind": "cmbHouse",
+ "name": "A village house",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.cmb_village"
+ ],
+ "ids": [
+  "structure.cmb_house_5"
+ ],
+ "kitPiece": false,
+ "reuses": null,
+ "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
+ "sprite": {
+  "file": "CmbHouses_House_5.png",
+  "w": 380,
+  "h": 387,
+  "pivotPx": [
+   190,
+   243
+  ],
+  "pivotUnity": [
+   0.5,
+   0.372093
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": "CmbHouses_House_5_glow.png",
+  "rowFacings": [
+   4
+  ],
+  "drawnAt": "the rows’ own facing"
+ },
+ "size": {
+  "w": 11,
+  "d": 10.2,
+  "h": 9.85,
+  "floor": 0.5,
+  "basement": null,
+  "foot": [
+   -5.5,
+   5.5,
+   -6.2,
+   4
+  ]
+ },
+ "bounds": {
+  "e": [
+   -5.915,
+   5.915
+  ],
+  "n": [
+   -6.76,
+   4.56
+  ],
+  "z": [
+   -0.18,
+   9.25
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footprint": [
+  -6,
+  6,
+  -4.5,
+  4.5
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the body’s walls",
+   "pts": [
+    [
+     -5.5,
+     -4
+    ],
+    [
+     5.5,
+     -4
+    ],
+    [
+     5.5,
+     4
+    ],
+    [
+     -5.5,
+     4
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the gable’s walls",
+   "pts": [
+    [
+     -1.5,
+     -4.35
+    ],
+    [
+     1.5,
+     -4.35
+    ],
+    [
+     1.5,
+     -4
+    ],
+    [
+     -1.5,
+     -4
+    ]
+   ]
+  }
+ ],
+ "decks": [
+  {
+   "id": "porch1",
+   "floor": 0.5,
+   "side": "S",
+   "pts": [
+    [
+     -2.4,
+     -6.2
+    ],
+    [
+     2.4,
+     -6.2
+    ],
+    [
+     2.4,
+     -4.35
+    ],
+    [
+     -2.4,
+     -4.35
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -4,
+  "pivotYOffsetUnits": -2.571,
+  "note": "YSortSprite.SortPivotYOffset: the foot of the house’s main body’s south wall (porches and steps are in front of it), in the piece’s own frame before its facing. A row with its own SortY in the record overrides this."
+ },
+ "stations": [
+  {
+   "id": "frontDoor",
+   "verb": "enter",
+   "at": [
+    0,
+    -4,
+    0.5
+   ],
+   "stand": [
+    0,
+    -5.3
+   ],
+   "px": [
+    190,
+    313.02
+   ]
+  }
+ ],
+ "options": {
+  "v": 5
+ },
+ "boards": [],
+ "light": {
+  "emitters": [
+   "win",
+   "glow"
+  ],
+  "when": "dusk to dawn (the game’s lamp rule)",
+  "lights": [
+   {
+    "at": [
+     0.825,
+     -4.3,
+     2.32
+    ],
+    "px": [
+     216.4,
+     274.576
+    ],
+    "colour": "#ffc774",
+    "intensity": 0.5,
+    "reachM": 4.2,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     -2.525,
+     4.3,
+     2.32
+    ],
+    "px": [
+     109.2,
+     97.681
+    ],
+    "colour": "#ffc774",
+    "intensity": 0.5,
+    "reachM": 4.2,
+    "when": "night",
+    "castsShadows": true
+   }
+  ]
+ },
+ "building": {
+  "door": {
+   "at": [
+    0,
+    -4,
+    0.5
+   ],
+   "facing": "S",
+   "px": [
+    190,
+    313.02
+   ]
+  },
+  "glowingWindows": 16,
+  "floor": 0.5,
+  "form": "A storey and a half with a steep centre gable over its door",
+  "storeys": 1.5,
+  "kitchen": "a full kitchen",
+  "bathroom": "a bathroom with a tub",
+  "forSale": null,
+  "interiorNote": "Exteriors only in this lane: the interior is not drawn."
+ }
+}

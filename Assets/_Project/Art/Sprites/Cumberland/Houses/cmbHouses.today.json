@@ -1,0 +1,3585 @@
+{
+ "schema": "hidden-harbours/cmb-houses-today@1",
+ "note": "The Group E pieces of keyscene.cmb_village, keyscene.cmb_route_91, keyscene.cmb_fork and keyscene.cmb_marina_ashore as baked: one sprite per distinct picture, each row pointing at its sprite (a hedgerow at its runs, a road or lane at the pieces it is laid from), and the kit’s pieces no row places yet. Written by bake.cjs; do not edit by hand.",
+ "kit": {
+  "folder": "docs/art/rigs/cmb-houses-kit",
+  "scripts": [
+   {
+    "path": "nmc-set-pieces-kit/lib/weatherSky.js",
+    "sha256Lf": "38300697d5fe685b4800b2a5252aa3c9f0fbcb08bad40e80f6ce3aee1e9c7062"
+   },
+   {
+    "path": "nmc-set-pieces-kit/lib/coastalPass.js",
+    "sha256Lf": "041b0bc32040c10a1bafc57da1d3f19e76047285c2b802861cff67caca5b166d"
+   },
+   {
+    "path": "plaza-stores/nmcStores.js",
+    "sha256Lf": "823ce694e88354c29183bf2f1ac613bc5cb17ac2066ad05ec074601f576452c8"
+   },
+   {
+    "path": "nmc-shore-kit/lib/shoreLaneLib.js",
+    "sha256Lf": "18a9423dec9b2858c7c2fce5193d5a89b76d3538539fe5ddbc5fd77c5d45c7a5"
+   },
+   {
+    "path": "cmb-marina-kit/cmbMarinaPieces.js",
+    "sha256Lf": "acb5b774886a900d46bcce92b76197667943dcd3f8403fa9223342650ab19245"
+   },
+   {
+    "path": "cmb-resort-kit/cmbResortPieces.js",
+    "sha256Lf": "82075d6a5d826c3dfb6f14d59ab24e4db1328b98674fd2fec8a7955d9a6fddad"
+   },
+   {
+    "path": "cmb-course-kit/cmbCoursePieces.js",
+    "sha256Lf": "84caae0e4e87bb7d52717cd2a16cb5172ff0e4c45d350dad1ee28eee7a1022a0"
+   },
+   {
+    "path": "north-creek/nmcCreekHouses.js",
+    "sha256Lf": "e77506ca97083142c1656a7a1b0aa59935e5bc2699a9871daff034b21644abc3"
+   },
+   {
+    "path": "south-shore/nmcShoreEstates.js",
+    "sha256Lf": "e9c245ba748caa6d5e4bad97657f64bb816cb2cdd14d143f99071a46292dc384"
+   },
+   {
+    "path": "nmc-shore-kit/nmcShorePieces.js",
+    "sha256Lf": "f435cfd1cc15dede2c7fe93c2f84fea90e7aa85e9d1feeeeaf10faadb2694530"
+   },
+   {
+    "path": "main-street/nmcMainStreet.js",
+    "sha256Lf": "da85e4557b0fc5388be06959449c6ee797a053da7cad692af56b2d7b2a8f4941"
+   },
+   {
+    "path": "cmb-houses-kit/cmbHousesPieces.js",
+    "sha256Lf": "a5365f18b691d6314c21cd645011864dd89616c411daefb6ad954d64eec84968"
+   }
+  ],
+  "revisions": {
+   "NmcStores": "1.1 (10-06: the side docks)",
+   "CmbMarinaPieces": "1.1 (2026-12-05: Group A, the owner’s rulings: window glass only at night, letters one pixel a pixel, the travel lift and the flagpole redrawn)",
+   "CmbResortPieces": "1.0 (2026-12-05: Group B)",
+   "CmbCoursePieces": "1.0 (2026-12-05: Group C)",
+   "CmbHousesPieces": "1.0 (2026-12-05: Group E)"
+  }
+ },
+ "bake": {
+  "sky": {
+   "time": 14,
+   "cloud": 0.1,
+   "wind": 0.3
+  },
+  "lit": 0,
+  "outline": false,
+  "edgeStep": 0.86,
+  "sunRes": 64,
+  "skyShare": "one flat value a face (flatSky)",
+  "dashFaces": "/^(roof|car\\.(pillar|rubStrip|bumper)|lamp\\.arm|gate\\.|sign\\.post|fence\\.)/",
+  "ppu": 32,
+  "facing": "each row’s own Dir (the Y in the map’s own turn)",
+  "night": "_glow",
+  "importSizeCap": 4096,
+  "roads": "edge step off (unstep), one tone a surface (flatTones), 7 m module",
+  "hedgerows": "one sprite a straight run; the edge step off at an open end only"
+ },
+ "scenes": [
+  {
+   "id": "keyscene.cmb_village",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_cmb_village.asset",
+   "sha256Lf": "ca90d711b23564dc8e6c63ab5b5a7f5e4e02f07d72c5458096e6182b60015f58",
+   "placed": false,
+   "rows": 33,
+   "groupE": 31
+  },
+  {
+   "id": "keyscene.cmb_route_91",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_cmb_route_91.asset",
+   "sha256Lf": "a54836a33c5ec1cdfc33515c57f1ae919b8bd81c36016a4059369c9df933e34c",
+   "placed": false,
+   "rows": 9,
+   "groupE": 9
+  },
+  {
+   "id": "keyscene.cmb_fork",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_cmb_fork.asset",
+   "sha256Lf": "ff9b237abfbd5a739dbf3d7f00a4fa77704c50f79f6e89728d32f710f0696419",
+   "placed": false,
+   "rows": 11,
+   "groupE": 7
+  },
+  {
+   "id": "keyscene.cmb_marina_ashore",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_cmb_marina_ashore.asset",
+   "sha256Lf": "01e509fd8795e12d2eb30df64971e79187b36d8cedaf8112a28c4d305ed8bcbb",
+   "placed": false,
+   "rows": 30,
+   "groupE": 4
+  }
+ ],
+ "sprites": [
+  {
+   "name": "CmbHouses_Car_Sedan_Grey_d0",
+   "piece": "parkedCar",
+   "kind": "cmbCar",
+   "dir": 0,
+   "file": "CmbHouses_Car_Sedan_Grey_d0.png",
+   "w": 58,
+   "h": 111,
+   "pivotPx": [
+    29,
+    67
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Car_Sedan_Grey_d0.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 6104
+  },
+  {
+   "name": "CmbHouses_Car_Sedan_Grey_d2",
+   "piece": "parkedCar",
+   "kind": "cmbCar",
+   "dir": 2,
+   "file": "CmbHouses_Car_Sedan_Grey_d2.png",
+   "w": 154,
+   "h": 68,
+   "pivotPx": [
+    77,
+    50
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Car_Sedan_Grey_d2.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 8514
+  },
+  {
+   "name": "CmbHouses_Car_Sedan_Grey_d4",
+   "piece": "parkedCar",
+   "kind": "cmbCar",
+   "dir": 4,
+   "file": "CmbHouses_Car_Sedan_Grey_d4.png",
+   "w": 58,
+   "h": 114,
+   "pivotPx": [
+    29,
+    70
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Car_Sedan_Grey_d4.gameplay.json",
+   "rows": 2,
+   "kit": false,
+   "opaque": 6266
+  },
+  {
+   "name": "CmbHouses_Car_Sedan_Grey_d6",
+   "piece": "parkedCar",
+   "kind": "cmbCar",
+   "dir": 6,
+   "file": "CmbHouses_Car_Sedan_Grey_d6.png",
+   "w": 154,
+   "h": 68,
+   "pivotPx": [
+    77,
+    50
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Car_Sedan_Grey_d6.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 8514
+  },
+  {
+   "name": "CmbHouses_Car_Sedan_Red_d0",
+   "piece": "parkedCar",
+   "kind": "cmbCar",
+   "dir": 0,
+   "file": "CmbHouses_Car_Sedan_Red_d0.png",
+   "w": 58,
+   "h": 111,
+   "pivotPx": [
+    29,
+    67
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Car_Sedan_Red_d0.gameplay.json",
+   "rows": 2,
+   "kit": false,
+   "opaque": 6104
+  },
+  {
+   "name": "CmbHouses_Car_Sedan_Red_d2",
+   "piece": "parkedCar",
+   "kind": "cmbCar",
+   "dir": 2,
+   "file": "CmbHouses_Car_Sedan_Red_d2.png",
+   "w": 154,
+   "h": 68,
+   "pivotPx": [
+    77,
+    50
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Car_Sedan_Red_d2.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 8514
+  },
+  {
+   "name": "CmbHouses_Car_Sedan_Red_d4",
+   "piece": "parkedCar",
+   "kind": "cmbCar",
+   "dir": 4,
+   "file": "CmbHouses_Car_Sedan_Red_d4.png",
+   "w": 58,
+   "h": 114,
+   "pivotPx": [
+    29,
+    70
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Car_Sedan_Red_d4.gameplay.json",
+   "rows": 1,
+   "kit": false,
+   "opaque": 6266
+  },
+  {
+   "name": "CmbHouses_Car_Sedan_Red_d6",
+   "piece": "parkedCar",
+   "kind": "cmbCar",
+   "dir": 6,
+   "file": "CmbHouses_Car_Sedan_Red_d6.png",
+   "w": 154,
+   "h": 68,
+   "pivotPx": [
+    77,
+    50
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Car_Sedan_Red_d6.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 8514
+  },
+  {
+   "name": "CmbHouses_Car_Wagon_Blue_d0",
+   "piece": "parkedCar",
+   "kind": "cmbCar",
+   "dir": 0,
+   "file": "CmbHouses_Car_Wagon_Blue_d0.png",
+   "w": 58,
+   "h": 113,
+   "pivotPx": [
+    29,
+    68
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Car_Wagon_Blue_d0.gameplay.json",
+   "rows": 2,
+   "kit": false,
+   "opaque": 6216
+  },
+  {
+   "name": "CmbHouses_Car_Wagon_Blue_d2",
+   "piece": "parkedCar",
+   "kind": "cmbCar",
+   "dir": 2,
+   "file": "CmbHouses_Car_Wagon_Blue_d2.png",
+   "w": 158,
+   "h": 68,
+   "pivotPx": [
+    79,
+    50
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Car_Wagon_Blue_d2.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 9068
+  },
+  {
+   "name": "CmbHouses_Car_Wagon_Blue_d4",
+   "piece": "parkedCar",
+   "kind": "cmbCar",
+   "dir": 4,
+   "file": "CmbHouses_Car_Wagon_Blue_d4.png",
+   "w": 58,
+   "h": 126,
+   "pivotPx": [
+    29,
+    81
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Car_Wagon_Blue_d4.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 6868
+  },
+  {
+   "name": "CmbHouses_Car_Wagon_Blue_d6",
+   "piece": "parkedCar",
+   "kind": "cmbCar",
+   "dir": 6,
+   "file": "CmbHouses_Car_Wagon_Blue_d6.png",
+   "w": 158,
+   "h": 68,
+   "pivotPx": [
+    79,
+    50
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Car_Wagon_Blue_d6.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 9068
+  },
+  {
+   "name": "CmbHouses_Car_Wagon_White_d0",
+   "piece": "parkedCar",
+   "kind": "cmbCar",
+   "dir": 0,
+   "file": "CmbHouses_Car_Wagon_White_d0.png",
+   "w": 58,
+   "h": 113,
+   "pivotPx": [
+    29,
+    68
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Car_Wagon_White_d0.gameplay.json",
+   "rows": 1,
+   "kit": false,
+   "opaque": 6216
+  },
+  {
+   "name": "CmbHouses_Car_Wagon_White_d2",
+   "piece": "parkedCar",
+   "kind": "cmbCar",
+   "dir": 2,
+   "file": "CmbHouses_Car_Wagon_White_d2.png",
+   "w": 158,
+   "h": 68,
+   "pivotPx": [
+    79,
+    50
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Car_Wagon_White_d2.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 9068
+  },
+  {
+   "name": "CmbHouses_Car_Wagon_White_d4",
+   "piece": "parkedCar",
+   "kind": "cmbCar",
+   "dir": 4,
+   "file": "CmbHouses_Car_Wagon_White_d4.png",
+   "w": 58,
+   "h": 126,
+   "pivotPx": [
+    29,
+    81
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Car_Wagon_White_d4.gameplay.json",
+   "rows": 1,
+   "kit": false,
+   "opaque": 6868
+  },
+  {
+   "name": "CmbHouses_Car_Wagon_White_d6",
+   "piece": "parkedCar",
+   "kind": "cmbCar",
+   "dir": 6,
+   "file": "CmbHouses_Car_Wagon_White_d6.png",
+   "w": 158,
+   "h": 68,
+   "pivotPx": [
+    79,
+    50
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Car_Wagon_White_d6.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 9068
+  },
+  {
+   "name": "CmbHouses_FarmGate_Open_d4",
+   "piece": "farmGate",
+   "kind": "cmbFarmGate",
+   "dir": 4,
+   "file": "CmbHouses_FarmGate_Open_d4.png",
+   "w": 120,
+   "h": 102,
+   "pivotPx": [
+    60,
+    99
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_FarmGate_Open_d4.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 680
+  },
+  {
+   "name": "CmbHouses_FarmGate_Open_d6",
+   "piece": "farmGate",
+   "kind": "cmbFarmGate",
+   "dir": 6,
+   "file": "CmbHouses_FarmGate_Open_d6.png",
+   "w": 108,
+   "h": 115,
+   "pivotPx": [
+    104,
+    76
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_FarmGate_Open_d6.gameplay.json",
+   "rows": 1,
+   "kit": false,
+   "opaque": 1783
+  },
+  {
+   "name": "CmbHouses_FarmGate_Shut_d4",
+   "piece": "farmGate",
+   "kind": "cmbFarmGate",
+   "dir": 4,
+   "file": "CmbHouses_FarmGate_Shut_d4.png",
+   "w": 120,
+   "h": 43,
+   "pivotPx": [
+    60,
+    40
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_FarmGate_Shut_d4.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 1952
+  },
+  {
+   "name": "CmbHouses_FarmGate_Shut_d6",
+   "piece": "farmGate",
+   "kind": "cmbFarmGate",
+   "dir": 6,
+   "file": "CmbHouses_FarmGate_Shut_d6.png",
+   "w": 8,
+   "h": 115,
+   "pivotPx": [
+    4,
+    76
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_FarmGate_Shut_d6.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 554
+  },
+  {
+   "name": "CmbHouses_ForkSign",
+   "piece": "roadSign",
+   "kind": "cmbForkSign",
+   "dir": 4,
+   "file": "CmbHouses_ForkSign.png",
+   "w": 62,
+   "h": 65,
+   "pivotPx": [
+    31,
+    64
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_ForkSign.gameplay.json",
+   "rows": 1,
+   "kit": false,
+   "opaque": 1880
+  },
+  {
+   "name": "CmbHouses_Garage_1",
+   "piece": "garage",
+   "kind": "cmbGarage",
+   "dir": 0,
+   "file": "CmbHouses_Garage_1.png",
+   "w": 186,
+   "h": 262,
+   "pivotPx": [
+    93,
+    185
+   ],
+   "glow": "CmbHouses_Garage_1_glow.png",
+   "sidecar": "gameplay/CmbHouses_Garage_1.gameplay.json",
+   "rows": 1,
+   "kit": false,
+   "opaque": 42792
+  },
+  {
+   "name": "CmbHouses_Garage_2",
+   "piece": "garage",
+   "kind": "cmbGarage",
+   "dir": 0,
+   "file": "CmbHouses_Garage_2.png",
+   "w": 186,
+   "h": 262,
+   "pivotPx": [
+    93,
+    185
+   ],
+   "glow": "CmbHouses_Garage_2_glow.png",
+   "sidecar": "gameplay/CmbHouses_Garage_2.gameplay.json",
+   "rows": 1,
+   "kit": false,
+   "opaque": 42792
+  },
+  {
+   "name": "CmbHouses_Garage_3",
+   "piece": "garage",
+   "kind": "cmbGarage",
+   "dir": 4,
+   "file": "CmbHouses_Garage_3.png",
+   "w": 186,
+   "h": 262,
+   "pivotPx": [
+    93,
+    185
+   ],
+   "glow": "CmbHouses_Garage_3_glow.png",
+   "sidecar": "gameplay/CmbHouses_Garage_3.gameplay.json",
+   "rows": 1,
+   "kit": false,
+   "opaque": 42792
+  },
+  {
+   "name": "CmbHouses_Garage_4",
+   "piece": "garage",
+   "kind": "cmbGarage",
+   "dir": 0,
+   "file": "CmbHouses_Garage_4.png",
+   "w": 186,
+   "h": 262,
+   "pivotPx": [
+    93,
+    185
+   ],
+   "glow": "CmbHouses_Garage_4_glow.png",
+   "sidecar": "gameplay/CmbHouses_Garage_4.gameplay.json",
+   "rows": 1,
+   "kit": false,
+   "opaque": 42792
+  },
+  {
+   "name": "CmbHouses_Garage_5",
+   "piece": "garage",
+   "kind": "cmbGarage",
+   "dir": 4,
+   "file": "CmbHouses_Garage_5.png",
+   "w": 186,
+   "h": 262,
+   "pivotPx": [
+    93,
+    185
+   ],
+   "glow": "CmbHouses_Garage_5_glow.png",
+   "sidecar": "gameplay/CmbHouses_Garage_5.gameplay.json",
+   "rows": 1,
+   "kit": false,
+   "opaque": 42792
+  },
+  {
+   "name": "CmbHouses_Garage_6",
+   "piece": "garage",
+   "kind": "cmbGarage",
+   "dir": 2,
+   "file": "CmbHouses_Garage_6.png",
+   "w": 250,
+   "h": 178,
+   "pivotPx": [
+    125,
+    121
+   ],
+   "glow": "CmbHouses_Garage_6_glow.png",
+   "sidecar": "gameplay/CmbHouses_Garage_6.gameplay.json",
+   "rows": 1,
+   "kit": false,
+   "opaque": 42748
+  },
+  {
+   "name": "CmbHouses_Garage_7",
+   "piece": "garage",
+   "kind": "cmbGarage",
+   "dir": 6,
+   "file": "CmbHouses_Garage_7.png",
+   "w": 250,
+   "h": 178,
+   "pivotPx": [
+    125,
+    121
+   ],
+   "glow": "CmbHouses_Garage_7_glow.png",
+   "sidecar": "gameplay/CmbHouses_Garage_7.gameplay.json",
+   "rows": 1,
+   "kit": false,
+   "opaque": 42748
+  },
+  {
+   "name": "CmbHouses_Hedgerow_End_d2",
+   "piece": "hedgeRun",
+   "kind": "cmbHedgerow",
+   "dir": 2,
+   "file": "CmbHouses_Hedgerow_End_d2.png",
+   "w": 66,
+   "h": 171,
+   "pivotPx": [
+    33,
+    108
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Hedgerow_End_d2.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 9780
+  },
+  {
+   "name": "CmbHouses_Hedgerow_End_d4",
+   "piece": "hedgeRun",
+   "kind": "cmbHedgerow",
+   "dir": 4,
+   "file": "CmbHouses_Hedgerow_End_d4.png",
+   "w": 194,
+   "h": 87,
+   "pivotPx": [
+    97,
+    65
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Hedgerow_End_d4.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 15312
+  },
+  {
+   "name": "CmbHouses_Hedgerow_Run_d2",
+   "piece": "hedgeRun",
+   "kind": "cmbHedgerow",
+   "dir": 2,
+   "file": "CmbHouses_Hedgerow_Run_d2.png",
+   "w": 66,
+   "h": 166,
+   "pivotPx": [
+    33,
+    112
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Hedgerow_Run_d2.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 9348
+  },
+  {
+   "name": "CmbHouses_Hedgerow_Run_d4",
+   "piece": "hedgeRun",
+   "kind": "cmbHedgerow",
+   "dir": 4,
+   "file": "CmbHouses_Hedgerow_Run_d4.png",
+   "w": 194,
+   "h": 87,
+   "pivotPx": [
+    97,
+    65
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Hedgerow_Run_d4.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 15600
+  },
+  {
+   "name": "CmbHouses_Hedgerow_W1_1",
+   "piece": "hedgeRun",
+   "kind": "cmbHedgerow",
+   "dir": 6,
+   "file": "CmbHouses_Hedgerow_W1_1.png",
+   "w": 122,
+   "h": 338,
+   "pivotPx": [
+    61,
+    193
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Hedgerow_W1_1.gameplay.json",
+   "rows": 1,
+   "kit": false,
+   "opaque": 20908
+  },
+  {
+   "name": "CmbHouses_Hedgerow_W1_2",
+   "piece": "hedgeRun",
+   "kind": "cmbHedgerow",
+   "dir": 6,
+   "file": "CmbHouses_Hedgerow_W1_2.png",
+   "w": 142,
+   "h": 465,
+   "pivotPx": [
+    71,
+    257
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Hedgerow_W1_2.gameplay.json",
+   "rows": 1,
+   "kit": false,
+   "opaque": 28812
+  },
+  {
+   "name": "CmbHouses_Hedgerow_W1_3",
+   "piece": "hedgeRun",
+   "kind": "cmbHedgerow",
+   "dir": 6,
+   "file": "CmbHouses_Hedgerow_W1_3.png",
+   "w": 150,
+   "h": 461,
+   "pivotPx": [
+    75,
+    254
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Hedgerow_W1_3.gameplay.json",
+   "rows": 1,
+   "kit": false,
+   "opaque": 28826
+  },
+  {
+   "name": "CmbHouses_Hedgerow_W1_4",
+   "piece": "hedgeRun",
+   "kind": "cmbHedgerow",
+   "dir": 6,
+   "file": "CmbHouses_Hedgerow_W1_4.png",
+   "w": 120,
+   "h": 365,
+   "pivotPx": [
+    60,
+    208
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Hedgerow_W1_4.gameplay.json",
+   "rows": 1,
+   "kit": false,
+   "opaque": 22182
+  },
+  {
+   "name": "CmbHouses_Hedgerow_W2_1",
+   "piece": "hedgeRun",
+   "kind": "cmbHedgerow",
+   "dir": 6,
+   "file": "CmbHouses_Hedgerow_W2_1.png",
+   "w": 92,
+   "h": 247,
+   "pivotPx": [
+    46,
+    149
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Hedgerow_W2_1.gameplay.json",
+   "rows": 1,
+   "kit": false,
+   "opaque": 14679
+  },
+  {
+   "name": "CmbHouses_Hedgerow_W2_2",
+   "piece": "hedgeRun",
+   "kind": "cmbHedgerow",
+   "dir": 6,
+   "file": "CmbHouses_Hedgerow_W2_2.png",
+   "w": 108,
+   "h": 460,
+   "pivotPx": [
+    54,
+    255
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Hedgerow_W2_2.gameplay.json",
+   "rows": 1,
+   "kit": false,
+   "opaque": 28483
+  },
+  {
+   "name": "CmbHouses_Hedgerow_W2_3",
+   "piece": "hedgeRun",
+   "kind": "cmbHedgerow",
+   "dir": 6,
+   "file": "CmbHouses_Hedgerow_W2_3.png",
+   "w": 74,
+   "h": 162,
+   "pivotPx": [
+    37,
+    111
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Hedgerow_W2_3.gameplay.json",
+   "rows": 1,
+   "kit": false,
+   "opaque": 9045
+  },
+  {
+   "name": "CmbHouses_House_1",
+   "piece": "house",
+   "kind": "cmbHouse",
+   "dir": 0,
+   "file": "CmbHouses_House_1.png",
+   "w": 362,
+   "h": 402,
+   "pivotPx": [
+    181,
+    212
+   ],
+   "glow": "CmbHouses_House_1_glow.png",
+   "sidecar": "gameplay/CmbHouses_House_1.gameplay.json",
+   "rows": 1,
+   "kit": false,
+   "opaque": 112776
+  },
+  {
+   "name": "CmbHouses_House_2",
+   "piece": "house",
+   "kind": "cmbHouse",
+   "dir": 0,
+   "file": "CmbHouses_House_2.png",
+   "w": 435,
+   "h": 378,
+   "pivotPx": [
+    261,
+    225
+   ],
+   "glow": "CmbHouses_House_2_glow.png",
+   "sidecar": "gameplay/CmbHouses_House_2.gameplay.json",
+   "rows": 1,
+   "kit": false,
+   "opaque": 125808
+  },
+  {
+   "name": "CmbHouses_House_3",
+   "piece": "house",
+   "kind": "cmbHouse",
+   "dir": 4,
+   "file": "CmbHouses_House_3.png",
+   "w": 466,
+   "h": 317,
+   "pivotPx": [
+    213,
+    177
+   ],
+   "glow": "CmbHouses_House_3_glow.png",
+   "sidecar": "gameplay/CmbHouses_House_3.gameplay.json",
+   "rows": 1,
+   "kit": false,
+   "opaque": 115013
+  },
+  {
+   "name": "CmbHouses_House_4",
+   "piece": "house",
+   "kind": "cmbHouse",
+   "dir": 0,
+   "file": "CmbHouses_House_4.png",
+   "w": 356,
+   "h": 420,
+   "pivotPx": [
+    178,
+    247
+   ],
+   "glow": "CmbHouses_House_4_glow.png",
+   "sidecar": "gameplay/CmbHouses_House_4.gameplay.json",
+   "rows": 1,
+   "kit": false,
+   "opaque": 129789
+  },
+  {
+   "name": "CmbHouses_House_5",
+   "piece": "house",
+   "kind": "cmbHouse",
+   "dir": 4,
+   "file": "CmbHouses_House_5.png",
+   "w": 380,
+   "h": 387,
+   "pivotPx": [
+    190,
+    243
+   ],
+   "glow": "CmbHouses_House_5_glow.png",
+   "sidecar": "gameplay/CmbHouses_House_5.gameplay.json",
+   "rows": 1,
+   "kit": false,
+   "opaque": 110244
+  },
+  {
+   "name": "CmbHouses_House_6",
+   "piece": "house",
+   "kind": "cmbHouse",
+   "dir": 2,
+   "file": "CmbHouses_House_6.png",
+   "w": 427,
+   "h": 356,
+   "pivotPx": [
+    229,
+    257
+   ],
+   "glow": "CmbHouses_House_6_glow.png",
+   "sidecar": "gameplay/CmbHouses_House_6.gameplay.json",
+   "rows": 1,
+   "kit": false,
+   "opaque": 109994
+  },
+  {
+   "name": "CmbHouses_House_7",
+   "piece": "house",
+   "kind": "cmbHouse",
+   "dir": 6,
+   "file": "CmbHouses_House_7.png",
+   "w": 435,
+   "h": 404,
+   "pivotPx": [
+    288,
+    293
+   ],
+   "glow": "CmbHouses_House_7_glow.png",
+   "sidecar": "gameplay/CmbHouses_House_7.gameplay.json",
+   "rows": 1,
+   "kit": false,
+   "opaque": 122646
+  },
+  {
+   "name": "CmbHouses_Mailbox_d0",
+   "piece": "mailbox",
+   "kind": "mailbox",
+   "dir": 0,
+   "file": "CmbHouses_Mailbox_d0.png",
+   "w": 10,
+   "h": 41,
+   "pivotPx": [
+    5,
+    39
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Mailbox_d0.gameplay.json",
+   "rows": 3,
+   "kit": false,
+   "opaque": 212
+  },
+  {
+   "name": "CmbHouses_Mailbox_d2",
+   "piece": "mailbox",
+   "kind": "mailbox",
+   "dir": 2,
+   "file": "CmbHouses_Mailbox_d2.png",
+   "w": 18,
+   "h": 36,
+   "pivotPx": [
+    11,
+    34
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Mailbox_d2.gameplay.json",
+   "rows": 1,
+   "kit": false,
+   "opaque": 277
+  },
+  {
+   "name": "CmbHouses_Mailbox_d4",
+   "piece": "mailbox",
+   "kind": "mailbox",
+   "dir": 4,
+   "file": "CmbHouses_Mailbox_d4.png",
+   "w": 10,
+   "h": 39,
+   "pivotPx": [
+    5,
+    37
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Mailbox_d4.gameplay.json",
+   "rows": 2,
+   "kit": false,
+   "opaque": 204
+  },
+  {
+   "name": "CmbHouses_Mailbox_d6",
+   "piece": "mailbox",
+   "kind": "mailbox",
+   "dir": 6,
+   "file": "CmbHouses_Mailbox_d6.png",
+   "w": 18,
+   "h": 40,
+   "pivotPx": [
+    7,
+    38
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Mailbox_d6.gameplay.json",
+   "rows": 2,
+   "kit": false,
+   "opaque": 285
+  },
+  {
+   "name": "CmbHouses_PicketFence_d0",
+   "piece": "picketFence",
+   "kind": "picketFence",
+   "dir": 0,
+   "file": "CmbHouses_PicketFence_d0.png",
+   "w": 198,
+   "h": 31,
+   "pivotPx": [
+    99,
+    28
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_PicketFence_d0.gameplay.json",
+   "rows": 1,
+   "kit": false,
+   "opaque": 2876
+  },
+  {
+   "name": "CmbHouses_PicketFence_d2",
+   "piece": "picketFence",
+   "kind": "picketFence",
+   "dir": 2,
+   "file": "CmbHouses_PicketFence_d2.png",
+   "w": 6,
+   "h": 155,
+   "pivotPx": [
+    1,
+    91
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_PicketFence_d2.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 542
+  },
+  {
+   "name": "CmbHouses_PicketFence_d4",
+   "piece": "picketFence",
+   "kind": "picketFence",
+   "dir": 4,
+   "file": "CmbHouses_PicketFence_d4.png",
+   "w": 198,
+   "h": 32,
+   "pivotPx": [
+    99,
+    31
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_PicketFence_d4.gameplay.json",
+   "rows": 2,
+   "kit": false,
+   "opaque": 2802
+  },
+  {
+   "name": "CmbHouses_PicketGate_d2",
+   "piece": "picketGate",
+   "kind": "picketFence",
+   "dir": 2,
+   "file": "CmbHouses_PicketGate_d2.png",
+   "w": 9,
+   "h": 93,
+   "pivotPx": [
+    4,
+    60
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_PicketGate_d2.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 440
+  },
+  {
+   "name": "CmbHouses_PicketGate_d4",
+   "piece": "picketGate",
+   "kind": "picketFence",
+   "dir": 4,
+   "file": "CmbHouses_PicketGate_d4.png",
+   "w": 102,
+   "h": 32,
+   "pivotPx": [
+    51,
+    31
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_PicketGate_d4.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 1558
+  },
+  {
+   "name": "CmbHouses_Road_Asphalt_Bend_d0",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 0,
+   "file": "CmbHouses_Road_Asphalt_Bend_d0.png",
+   "w": 226,
+   "h": 146,
+   "pivotPx": [
+    113,
+    73
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Asphalt_Bend_d0.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 25278
+  },
+  {
+   "name": "CmbHouses_Road_Asphalt_Bend_d2",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 2,
+   "file": "CmbHouses_Road_Asphalt_Bend_d2.png",
+   "w": 226,
+   "h": 146,
+   "pivotPx": [
+    113,
+    73
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Asphalt_Bend_d2.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 25278
+  },
+  {
+   "name": "CmbHouses_Road_Asphalt_Bend_d4",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 4,
+   "file": "CmbHouses_Road_Asphalt_Bend_d4.png",
+   "w": 226,
+   "h": 146,
+   "pivotPx": [
+    113,
+    73
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Asphalt_Bend_d4.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 25345
+  },
+  {
+   "name": "CmbHouses_Road_Asphalt_Bend_d6",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 6,
+   "file": "CmbHouses_Road_Asphalt_Bend_d6.png",
+   "w": 226,
+   "h": 146,
+   "pivotPx": [
+    113,
+    73
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Asphalt_Bend_d6.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 25345
+  },
+  {
+   "name": "CmbHouses_Road_Asphalt_End_d0",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 0,
+   "file": "CmbHouses_Road_Asphalt_End_d0.png",
+   "w": 226,
+   "h": 146,
+   "pivotPx": [
+    113,
+    73
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Asphalt_End_d0.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 28676
+  },
+  {
+   "name": "CmbHouses_Road_Asphalt_End_d2",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 2,
+   "file": "CmbHouses_Road_Asphalt_End_d2.png",
+   "w": 226,
+   "h": 146,
+   "pivotPx": [
+    113,
+    73
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Asphalt_End_d2.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 28650
+  },
+  {
+   "name": "CmbHouses_Road_Asphalt_End_d4",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 4,
+   "file": "CmbHouses_Road_Asphalt_End_d4.png",
+   "w": 226,
+   "h": 146,
+   "pivotPx": [
+    113,
+    73
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Asphalt_End_d4.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 28676
+  },
+  {
+   "name": "CmbHouses_Road_Asphalt_End_d6",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 6,
+   "file": "CmbHouses_Road_Asphalt_End_d6.png",
+   "w": 226,
+   "h": 146,
+   "pivotPx": [
+    113,
+    73
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Asphalt_End_d6.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 28702
+  },
+  {
+   "name": "CmbHouses_Road_Asphalt_Mouth_d0",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 0,
+   "file": "CmbHouses_Road_Asphalt_Mouth_d0.png",
+   "w": 226,
+   "h": 146,
+   "pivotPx": [
+    113,
+    73
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Asphalt_Mouth_d0.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 32256
+  },
+  {
+   "name": "CmbHouses_Road_Asphalt_Mouth_d2",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 2,
+   "file": "CmbHouses_Road_Asphalt_Mouth_d2.png",
+   "w": 226,
+   "h": 146,
+   "pivotPx": [
+    113,
+    73
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Asphalt_Mouth_d2.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 32256
+  },
+  {
+   "name": "CmbHouses_Road_Asphalt_Mouth_d4",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 4,
+   "file": "CmbHouses_Road_Asphalt_Mouth_d4.png",
+   "w": 226,
+   "h": 146,
+   "pivotPx": [
+    113,
+    73
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Asphalt_Mouth_d4.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 32256
+  },
+  {
+   "name": "CmbHouses_Road_Asphalt_Mouth_d6",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 6,
+   "file": "CmbHouses_Road_Asphalt_Mouth_d6.png",
+   "w": 226,
+   "h": 146,
+   "pivotPx": [
+    113,
+    73
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Asphalt_Mouth_d6.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 32256
+  },
+  {
+   "name": "CmbHouses_Road_Asphalt_Straight_d2",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 2,
+   "file": "CmbHouses_Road_Asphalt_Straight_d2.png",
+   "w": 226,
+   "h": 146,
+   "pivotPx": [
+    113,
+    73
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Asphalt_Straight_d2.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 32256
+  },
+  {
+   "name": "CmbHouses_Road_Asphalt_Straight_d4",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 4,
+   "file": "CmbHouses_Road_Asphalt_Straight_d4.png",
+   "w": 226,
+   "h": 146,
+   "pivotPx": [
+    113,
+    73
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Asphalt_Straight_d4.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 32256
+  },
+  {
+   "name": "CmbHouses_Road_Asphalt_Tee_d0",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 0,
+   "file": "CmbHouses_Road_Asphalt_Tee_d0.png",
+   "w": 226,
+   "h": 146,
+   "pivotPx": [
+    113,
+    73
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Asphalt_Tee_d0.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 32256
+  },
+  {
+   "name": "CmbHouses_Road_Asphalt_Tee_d2",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 2,
+   "file": "CmbHouses_Road_Asphalt_Tee_d2.png",
+   "w": 226,
+   "h": 146,
+   "pivotPx": [
+    113,
+    73
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Asphalt_Tee_d2.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 32256
+  },
+  {
+   "name": "CmbHouses_Road_Asphalt_Tee_d4",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 4,
+   "file": "CmbHouses_Road_Asphalt_Tee_d4.png",
+   "w": 226,
+   "h": 146,
+   "pivotPx": [
+    113,
+    73
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Asphalt_Tee_d4.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 32256
+  },
+  {
+   "name": "CmbHouses_Road_Asphalt_Tee_d6",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 6,
+   "file": "CmbHouses_Road_Asphalt_Tee_d6.png",
+   "w": 226,
+   "h": 146,
+   "pivotPx": [
+    113,
+    73
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Asphalt_Tee_d6.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 32256
+  },
+  {
+   "name": "CmbHouses_Road_Asphalt_Y",
+   "piece": "roadY",
+   "kind": "cmbRoad",
+   "dir": 4,
+   "file": "CmbHouses_Road_Asphalt_Y.png",
+   "w": 450,
+   "h": 435,
+   "pivotPx": [
+    113,
+    218
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Asphalt_Y.gameplay.json",
+   "rows": 1,
+   "kit": false,
+   "opaque": 133099
+  },
+  {
+   "name": "CmbHouses_Road_Drive_Bend_d0",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 0,
+   "file": "CmbHouses_Road_Drive_Bend_d0.png",
+   "w": 162,
+   "h": 105,
+   "pivotPx": [
+    49,
+    73
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Drive_Bend_d0.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 10834
+  },
+  {
+   "name": "CmbHouses_Road_Drive_Bend_d2",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 2,
+   "file": "CmbHouses_Road_Drive_Bend_d2.png",
+   "w": 162,
+   "h": 105,
+   "pivotPx": [
+    113,
+    73
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Drive_Bend_d2.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 10834
+  },
+  {
+   "name": "CmbHouses_Road_Drive_Bend_d4",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 4,
+   "file": "CmbHouses_Road_Drive_Bend_d4.png",
+   "w": 162,
+   "h": 105,
+   "pivotPx": [
+    113,
+    32
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Drive_Bend_d4.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 10858
+  },
+  {
+   "name": "CmbHouses_Road_Drive_Bend_d6",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 6,
+   "file": "CmbHouses_Road_Drive_Bend_d6.png",
+   "w": 162,
+   "h": 105,
+   "pivotPx": [
+    49,
+    32
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Drive_Bend_d6.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 10858
+  },
+  {
+   "name": "CmbHouses_Road_Drive_End_d0",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 0,
+   "file": "CmbHouses_Road_Drive_End_d0.png",
+   "w": 162,
+   "h": 64,
+   "pivotPx": [
+    49,
+    32
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Drive_End_d0.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 9246
+  },
+  {
+   "name": "CmbHouses_Road_Drive_End_d2",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 2,
+   "file": "CmbHouses_Road_Drive_End_d2.png",
+   "w": 98,
+   "h": 105,
+   "pivotPx": [
+    49,
+    73
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Drive_End_d2.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 9202
+  },
+  {
+   "name": "CmbHouses_Road_Drive_End_d4",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 4,
+   "file": "CmbHouses_Road_Drive_End_d4.png",
+   "w": 162,
+   "h": 64,
+   "pivotPx": [
+    113,
+    32
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Drive_End_d4.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 9246
+  },
+  {
+   "name": "CmbHouses_Road_Drive_End_d6",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 6,
+   "file": "CmbHouses_Road_Drive_End_d6.png",
+   "w": 98,
+   "h": 105,
+   "pivotPx": [
+    49,
+    32
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Drive_End_d6.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 9226
+  },
+  {
+   "name": "CmbHouses_Road_Drive_Straight_d2",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 2,
+   "file": "CmbHouses_Road_Drive_Straight_d2.png",
+   "w": 98,
+   "h": 146,
+   "pivotPx": [
+    49,
+    73
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Drive_Straight_d2.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 13824
+  },
+  {
+   "name": "CmbHouses_Road_Drive_Straight_d4",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 4,
+   "file": "CmbHouses_Road_Drive_Straight_d4.png",
+   "w": 226,
+   "h": 64,
+   "pivotPx": [
+    113,
+    32
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Drive_Straight_d4.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 13888
+  },
+  {
+   "name": "CmbHouses_Road_Lane_Bend_d0",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 0,
+   "file": "CmbHouses_Road_Lane_Bend_d0.png",
+   "w": 170,
+   "h": 110,
+   "pivotPx": [
+    57,
+    73
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Lane_Bend_d0.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 12644
+  },
+  {
+   "name": "CmbHouses_Road_Lane_Bend_d2",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 2,
+   "file": "CmbHouses_Road_Lane_Bend_d2.png",
+   "w": 170,
+   "h": 110,
+   "pivotPx": [
+    113,
+    73
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Lane_Bend_d2.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 12644
+  },
+  {
+   "name": "CmbHouses_Road_Lane_Bend_d4",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 4,
+   "file": "CmbHouses_Road_Lane_Bend_d4.png",
+   "w": 170,
+   "h": 110,
+   "pivotPx": [
+    113,
+    37
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Lane_Bend_d4.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 12661
+  },
+  {
+   "name": "CmbHouses_Road_Lane_Bend_d6",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 6,
+   "file": "CmbHouses_Road_Lane_Bend_d6.png",
+   "w": 170,
+   "h": 110,
+   "pivotPx": [
+    57,
+    37
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Lane_Bend_d6.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 12661
+  },
+  {
+   "name": "CmbHouses_Road_Lane_End_d0",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 0,
+   "file": "CmbHouses_Road_Lane_End_d0.png",
+   "w": 170,
+   "h": 74,
+   "pivotPx": [
+    57,
+    37
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Lane_End_d0.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 11201
+  },
+  {
+   "name": "CmbHouses_Road_Lane_End_d2",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 2,
+   "file": "CmbHouses_Road_Lane_End_d2.png",
+   "w": 114,
+   "h": 110,
+   "pivotPx": [
+    57,
+    73
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Lane_End_d2.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 11188
+  },
+  {
+   "name": "CmbHouses_Road_Lane_End_d4",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 4,
+   "file": "CmbHouses_Road_Lane_End_d4.png",
+   "w": 170,
+   "h": 74,
+   "pivotPx": [
+    113,
+    37
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Lane_End_d4.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 11201
+  },
+  {
+   "name": "CmbHouses_Road_Lane_End_d6",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 6,
+   "file": "CmbHouses_Road_Lane_End_d6.png",
+   "w": 114,
+   "h": 110,
+   "pivotPx": [
+    57,
+    37
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Lane_End_d6.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 11214
+  },
+  {
+   "name": "CmbHouses_Road_Lane_Straight_d2",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 2,
+   "file": "CmbHouses_Road_Lane_Straight_d2.png",
+   "w": 114,
+   "h": 146,
+   "pivotPx": [
+    57,
+    73
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Lane_Straight_d2.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 16128
+  },
+  {
+   "name": "CmbHouses_Road_Lane_Straight_d4",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 4,
+   "file": "CmbHouses_Road_Lane_Straight_d4.png",
+   "w": 226,
+   "h": 74,
+   "pivotPx": [
+    113,
+    37
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Lane_Straight_d4.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 16128
+  },
+  {
+   "name": "CmbHouses_Road_Lane_Tee_d0",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 0,
+   "file": "CmbHouses_Road_Lane_Tee_d0.png",
+   "w": 226,
+   "h": 110,
+   "pivotPx": [
+    113,
+    73
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Lane_Tee_d0.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 20160
+  },
+  {
+   "name": "CmbHouses_Road_Lane_Tee_d2",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 2,
+   "file": "CmbHouses_Road_Lane_Tee_d2.png",
+   "w": 170,
+   "h": 146,
+   "pivotPx": [
+    113,
+    73
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Lane_Tee_d2.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 20160
+  },
+  {
+   "name": "CmbHouses_Road_Lane_Tee_d4",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 4,
+   "file": "CmbHouses_Road_Lane_Tee_d4.png",
+   "w": 226,
+   "h": 110,
+   "pivotPx": [
+    113,
+    37
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Lane_Tee_d4.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 20160
+  },
+  {
+   "name": "CmbHouses_Road_Lane_Tee_d6",
+   "piece": "road",
+   "kind": "cmbRoad",
+   "dir": 6,
+   "file": "CmbHouses_Road_Lane_Tee_d6.png",
+   "w": 170,
+   "h": 146,
+   "pivotPx": [
+    57,
+    73
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_Road_Lane_Tee_d6.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 20160
+  },
+  {
+   "name": "CmbHouses_StoneWall_d0",
+   "piece": "stoneWall",
+   "kind": "stoneWall",
+   "dir": 0,
+   "file": "CmbHouses_StoneWall_d0.png",
+   "w": 194,
+   "h": 39,
+   "pivotPx": [
+    97,
+    28
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_StoneWall_d0.gameplay.json",
+   "rows": 2,
+   "kit": false,
+   "opaque": 6961
+  },
+  {
+   "name": "CmbHouses_StoneWall_d2",
+   "piece": "stoneWall",
+   "kind": "stoneWall",
+   "dir": 2,
+   "file": "CmbHouses_StoneWall_d2.png",
+   "w": 16,
+   "h": 154,
+   "pivotPx": [
+    8,
+    86
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_StoneWall_d2.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 2116
+  },
+  {
+   "name": "CmbHouses_StoneWall_d4",
+   "piece": "stoneWall",
+   "kind": "stoneWall",
+   "dir": 4,
+   "file": "CmbHouses_StoneWall_d4.png",
+   "w": 194,
+   "h": 39,
+   "pivotPx": [
+    97,
+    28
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_StoneWall_d4.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 6961
+  },
+  {
+   "name": "CmbHouses_StreetLamp_d0",
+   "piece": "streetLamp",
+   "kind": "cmbStreetLamp",
+   "dir": 0,
+   "file": "CmbHouses_StreetLamp_d0.png",
+   "w": 14,
+   "h": 227,
+   "pivotPx": [
+    7,
+    223
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_StreetLamp_d0.gameplay.json",
+   "rows": 0,
+   "kit": true,
+   "opaque": 1746
+  },
+  {
+   "name": "CmbHouses_StreetLamp_d2",
+   "piece": "streetLamp",
+   "kind": "cmbStreetLamp",
+   "dir": 2,
+   "file": "CmbHouses_StreetLamp_d2.png",
+   "w": 80,
+   "h": 189,
+   "pivotPx": [
+    75,
+    185
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_StreetLamp_d2.gameplay.json",
+   "rows": 1,
+   "kit": false,
+   "opaque": 1924
+  },
+  {
+   "name": "CmbHouses_StreetLamp_d4",
+   "piece": "streetLamp",
+   "kind": "cmbStreetLamp",
+   "dir": 4,
+   "file": "CmbHouses_StreetLamp_d4.png",
+   "w": 14,
+   "h": 189,
+   "pivotPx": [
+    7,
+    185
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_StreetLamp_d4.gameplay.json",
+   "rows": 5,
+   "kit": false,
+   "opaque": 1566
+  },
+  {
+   "name": "CmbHouses_StreetLamp_d6",
+   "piece": "streetLamp",
+   "kind": "cmbStreetLamp",
+   "dir": 6,
+   "file": "CmbHouses_StreetLamp_d6.png",
+   "w": 80,
+   "h": 189,
+   "pivotPx": [
+    5,
+    185
+   ],
+   "glow": null,
+   "sidecar": "gameplay/CmbHouses_StreetLamp_d6.gameplay.json",
+   "rows": 1,
+   "kit": false,
+   "opaque": 1924
+  }
+ ],
+ "rows": [
+  {
+   "id": "structure.cmb_house_1",
+   "scene": "keyscene.cmb_village",
+   "sprite": "CmbHouses_House_1",
+   "at": [
+    -120,
+    -80
+   ],
+   "z": 6,
+   "dir": 0,
+   "standsOn": "ground",
+   "sortY": -84
+  },
+  {
+   "id": "structure.cmb_garage_1",
+   "scene": "keyscene.cmb_village",
+   "sprite": "CmbHouses_Garage_1",
+   "at": [
+    -110.5,
+    -80
+   ],
+   "z": 6,
+   "dir": 0,
+   "standsOn": "ground",
+   "sortY": -83.5
+  },
+  {
+   "id": "prop.cmb_mailbox_1",
+   "scene": "keyscene.cmb_village",
+   "sprite": "CmbHouses_Mailbox_d0",
+   "at": [
+    -117.8,
+    -60.5
+   ],
+   "z": 6,
+   "dir": 0,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_front_fence_1",
+   "scene": "keyscene.cmb_village",
+   "sprite": "CmbHouses_PicketFence_d0",
+   "at": [
+    -124,
+    -73.5
+   ],
+   "z": 6,
+   "dir": 0,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "vehicle.cmb_house_car_1",
+   "scene": "keyscene.cmb_village",
+   "sprite": "CmbHouses_Car_Sedan_Red_d0",
+   "at": [
+    -120,
+    -71
+   ],
+   "z": 6,
+   "dir": 0,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "structure.cmb_house_2",
+   "scene": "keyscene.cmb_village",
+   "sprite": "CmbHouses_House_2",
+   "at": [
+    -70,
+    -64
+   ],
+   "z": 6,
+   "dir": 0,
+   "standsOn": "ground",
+   "sortY": -68
+  },
+  {
+   "id": "structure.cmb_garage_2",
+   "scene": "keyscene.cmb_village",
+   "sprite": "CmbHouses_Garage_2",
+   "at": [
+    -60.5,
+    -64
+   ],
+   "z": 6,
+   "dir": 0,
+   "standsOn": "ground",
+   "sortY": -67.5
+  },
+  {
+   "id": "prop.cmb_mailbox_2",
+   "scene": "keyscene.cmb_village",
+   "sprite": "CmbHouses_Mailbox_d0",
+   "at": [
+    -67.8,
+    -47.5
+   ],
+   "z": 6,
+   "dir": 0,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_front_fence_2",
+   "scene": "keyscene.cmb_village",
+   "sprite": "CmbHouses_StoneWall_d0",
+   "at": [
+    -74,
+    -57.5
+   ],
+   "z": 6,
+   "dir": 0,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "vehicle.cmb_house_car_2",
+   "scene": "keyscene.cmb_village",
+   "sprite": "CmbHouses_Car_Wagon_Blue_d0",
+   "at": [
+    -70,
+    -55
+   ],
+   "z": 6,
+   "dir": 0,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "structure.cmb_house_3",
+   "scene": "keyscene.cmb_village",
+   "sprite": "CmbHouses_House_3",
+   "at": [
+    -40,
+    -16
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": -20
+  },
+  {
+   "id": "structure.cmb_garage_3",
+   "scene": "keyscene.cmb_village",
+   "sprite": "CmbHouses_Garage_3",
+   "at": [
+    -30.5,
+    -16
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": -19.5
+  },
+  {
+   "id": "prop.cmb_mailbox_3",
+   "scene": "keyscene.cmb_village",
+   "sprite": "CmbHouses_Mailbox_d4",
+   "at": [
+    -37.8,
+    -33.5
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_front_fence_3",
+   "scene": "keyscene.cmb_village",
+   "sprite": "CmbHouses_PicketFence_d4",
+   "at": [
+    -44,
+    -22.5
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "vehicle.cmb_house_car_3",
+   "scene": "keyscene.cmb_village",
+   "sprite": "CmbHouses_Car_Sedan_Grey_d4",
+   "at": [
+    -40,
+    -25
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "structure.cmb_house_4",
+   "scene": "keyscene.cmb_village",
+   "sprite": "CmbHouses_House_4",
+   "at": [
+    -10,
+    -58
+   ],
+   "z": 6,
+   "dir": 0,
+   "standsOn": "ground",
+   "sortY": -62
+  },
+  {
+   "id": "structure.cmb_garage_4",
+   "scene": "keyscene.cmb_village",
+   "sprite": "CmbHouses_Garage_4",
+   "at": [
+    -0.5,
+    -58
+   ],
+   "z": 6,
+   "dir": 0,
+   "standsOn": "ground",
+   "sortY": -61.5
+  },
+  {
+   "id": "prop.cmb_mailbox_4",
+   "scene": "keyscene.cmb_village",
+   "sprite": "CmbHouses_Mailbox_d0",
+   "at": [
+    -7.8,
+    -39
+   ],
+   "z": 6,
+   "dir": 0,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_front_fence_4",
+   "scene": "keyscene.cmb_village",
+   "sprite": "CmbHouses_StoneWall_d0",
+   "at": [
+    -14,
+    -51.5
+   ],
+   "z": 6,
+   "dir": 0,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "vehicle.cmb_house_car_4",
+   "scene": "keyscene.cmb_village",
+   "sprite": "CmbHouses_Car_Wagon_White_d0",
+   "at": [
+    -10,
+    -49
+   ],
+   "z": 6,
+   "dir": 0,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "structure.cmb_house_5",
+   "scene": "keyscene.cmb_village",
+   "sprite": "CmbHouses_House_5",
+   "at": [
+    20,
+    -12
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": -16
+  },
+  {
+   "id": "structure.cmb_garage_5",
+   "scene": "keyscene.cmb_village",
+   "sprite": "CmbHouses_Garage_5",
+   "at": [
+    29.5,
+    -12
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": -15.5
+  },
+  {
+   "id": "prop.cmb_mailbox_5",
+   "scene": "keyscene.cmb_village",
+   "sprite": "CmbHouses_Mailbox_d4",
+   "at": [
+    22.2,
+    -27.5
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_front_fence_5",
+   "scene": "keyscene.cmb_village",
+   "sprite": "CmbHouses_PicketFence_d4",
+   "at": [
+    16,
+    -18.5
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "vehicle.cmb_house_car_5",
+   "scene": "keyscene.cmb_village",
+   "sprite": "CmbHouses_Car_Sedan_Red_d4",
+   "at": [
+    20,
+    -21
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_street_lamp_01",
+   "scene": "keyscene.cmb_village",
+   "sprite": "CmbHouses_StreetLamp_d4",
+   "at": [
+    -174.79,
+    -80.21
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_street_lamp_02",
+   "scene": "keyscene.cmb_village",
+   "sprite": "CmbHouses_StreetLamp_d4",
+   "at": [
+    -132.31,
+    -55
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_street_lamp_03",
+   "scene": "keyscene.cmb_village",
+   "sprite": "CmbHouses_StreetLamp_d4",
+   "at": [
+    -85.42,
+    -40.48
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_street_lamp_04",
+   "scene": "keyscene.cmb_village",
+   "sprite": "CmbHouses_StreetLamp_d4",
+   "at": [
+    -37.65,
+    -32.14
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_street_lamp_05",
+   "scene": "keyscene.cmb_village",
+   "sprite": "CmbHouses_StreetLamp_d4",
+   "at": [
+    10.61,
+    -27.11
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "structure.cmb_route_house_1",
+   "scene": "keyscene.cmb_route_91",
+   "sprite": "CmbHouses_House_6",
+   "at": [
+    -172,
+    -232
+   ],
+   "z": 6,
+   "dir": 2,
+   "standsOn": "ground",
+   "sortY": -237
+  },
+  {
+   "id": "structure.cmb_route_garage_1",
+   "scene": "keyscene.cmb_route_91",
+   "sprite": "CmbHouses_Garage_6",
+   "at": [
+    -172,
+    -241.5
+   ],
+   "z": 6,
+   "dir": 2,
+   "standsOn": "ground",
+   "sortY": -245
+  },
+  {
+   "id": "prop.cmb_route_mailbox_1",
+   "scene": "keyscene.cmb_route_91",
+   "sprite": "CmbHouses_Mailbox_d2",
+   "at": [
+    -187.54,
+    -230
+   ],
+   "z": 6,
+   "dir": 2,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "structure.cmb_route_house_2",
+   "scene": "keyscene.cmb_route_91",
+   "sprite": "CmbHouses_House_7",
+   "at": [
+    -222,
+    -198
+   ],
+   "z": 6,
+   "dir": 6,
+   "standsOn": "ground",
+   "sortY": -203
+  },
+  {
+   "id": "structure.cmb_route_garage_2",
+   "scene": "keyscene.cmb_route_91",
+   "sprite": "CmbHouses_Garage_7",
+   "at": [
+    -222,
+    -207.5
+   ],
+   "z": 6,
+   "dir": 6,
+   "standsOn": "ground",
+   "sortY": -211
+  },
+  {
+   "id": "prop.cmb_route_mailbox_2",
+   "scene": "keyscene.cmb_route_91",
+   "sprite": "CmbHouses_Mailbox_d6",
+   "at": [
+    -200.48,
+    -196
+   ],
+   "z": 6,
+   "dir": 6,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "plant.cmb_route_west_1",
+   "scene": "keyscene.cmb_route_91",
+   "sprite": "CmbHouses_Hedgerow_W1_1",
+   "runs": [
+    {
+     "sprite": "CmbHouses_Hedgerow_W1_1",
+     "at": [
+      -197.63,
+      -268.12
+     ],
+     "z": 6
+    },
+    {
+     "sprite": "CmbHouses_Hedgerow_W1_2",
+     "at": [
+      -199.72,
+      -251.24
+     ],
+     "z": 6
+    },
+    {
+     "sprite": "CmbHouses_Hedgerow_W1_3",
+     "at": [
+      -202.225,
+      -231.215
+     ],
+     "z": 6
+    },
+    {
+     "sprite": "CmbHouses_Hedgerow_W1_4",
+     "at": [
+      -204.365,
+      -213.595
+     ],
+     "z": 6
+    }
+   ],
+   "at": [
+    -200.92,
+    -241.24
+   ],
+   "z": 6,
+   "dir": 6,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "plant.cmb_route_west_2",
+   "scene": "keyscene.cmb_route_91",
+   "sprite": "CmbHouses_Hedgerow_W2_1",
+   "runs": [
+    {
+     "sprite": "CmbHouses_Hedgerow_W2_1",
+     "at": [
+      -207.155,
+      -185.385
+     ],
+     "z": 6
+    },
+    {
+     "sprite": "CmbHouses_Hedgerow_W2_2",
+     "at": [
+      -208.225,
+      -170.66
+     ],
+     "z": 6
+    },
+    {
+     "sprite": "CmbHouses_Hedgerow_W2_3",
+     "at": [
+      -209.005,
+      -157.775
+     ],
+     "z": 6
+    }
+   ],
+   "at": [
+    -208.88,
+    -160.55
+   ],
+   "z": 6,
+   "dir": 6,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "road.cmb_fork_y",
+   "scene": "keyscene.cmb_fork",
+   "sprite": "CmbHouses_Road_Asphalt_Y",
+   "drawnAt": 4,
+   "at": [
+    -200.3,
+    -110
+   ],
+   "z": 6,
+   "dir": 0,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_fork_sign",
+   "scene": "keyscene.cmb_fork",
+   "sprite": "CmbHouses_ForkSign",
+   "at": [
+    -195,
+    -101
+   ],
+   "z": 6,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_fork_lamp_1",
+   "scene": "keyscene.cmb_fork",
+   "sprite": "CmbHouses_StreetLamp_d6",
+   "at": [
+    -205.5,
+    -112
+   ],
+   "z": 6,
+   "dir": 6,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_fork_lamp_2",
+   "scene": "keyscene.cmb_fork",
+   "sprite": "CmbHouses_StreetLamp_d2",
+   "at": [
+    -193,
+    -129
+   ],
+   "z": 6,
+   "dir": 2,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_south_farm_mailbox",
+   "scene": "keyscene.cmb_fork",
+   "sprite": "CmbHouses_Mailbox_d6",
+   "at": [
+    -204,
+    -147.5
+   ],
+   "z": 6,
+   "dir": 6,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "prop.cmb_south_farm_gate",
+   "scene": "keyscene.cmb_fork",
+   "sprite": "CmbHouses_FarmGate_Open_d6",
+   "states": {
+    "open": "CmbHouses_FarmGate_Open_d6",
+    "shut": "CmbHouses_FarmGate_Shut_d6"
+   },
+   "at": [
+    -212,
+    -150
+   ],
+   "z": 6,
+   "dir": 6,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "vehicle.cmb_marina_car_1",
+   "scene": "keyscene.cmb_marina_ashore",
+   "sprite": "CmbHouses_Car_Sedan_Red_d0",
+   "at": [
+    210,
+    -110
+   ],
+   "z": 3.4,
+   "dir": 0,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "vehicle.cmb_marina_car_2",
+   "scene": "keyscene.cmb_marina_ashore",
+   "sprite": "CmbHouses_Car_Wagon_Blue_d0",
+   "at": [
+    216,
+    -110
+   ],
+   "z": 3.4,
+   "dir": 0,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "vehicle.cmb_marina_car_3",
+   "scene": "keyscene.cmb_marina_ashore",
+   "sprite": "CmbHouses_Car_Sedan_Grey_d4",
+   "at": [
+    222,
+    -118
+   ],
+   "z": 3.4,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  },
+  {
+   "id": "vehicle.cmb_marina_car_4",
+   "scene": "keyscene.cmb_marina_ashore",
+   "sprite": "CmbHouses_Car_Wagon_White_d4",
+   "at": [
+    228,
+    -118
+   ],
+   "z": 3.4,
+   "dir": 4,
+   "standsOn": "ground",
+   "sortY": null
+  }
+ ],
+ "laid": [
+  {
+   "id": "road.cmb_rocky_point_road",
+   "scene": "keyscene.cmb_village",
+   "surface": "asphalt",
+   "at": [
+    -80,
+    -46
+   ],
+   "z": 6,
+   "dir": 6,
+   "sizeM": [
+    5.8,
+    600
+   ],
+   "source": "road.cmb.rocky_point_road (plan.json roads)",
+   "pieces": [
+    "CmbHouses_Road_Asphalt_Bend_d0",
+    "CmbHouses_Road_Asphalt_Bend_d2",
+    "CmbHouses_Road_Asphalt_Bend_d4",
+    "CmbHouses_Road_Asphalt_Bend_d6",
+    "CmbHouses_Road_Asphalt_End_d0",
+    "CmbHouses_Road_Asphalt_End_d2",
+    "CmbHouses_Road_Asphalt_End_d4",
+    "CmbHouses_Road_Asphalt_End_d6",
+    "CmbHouses_Road_Asphalt_Mouth_d0",
+    "CmbHouses_Road_Asphalt_Mouth_d2",
+    "CmbHouses_Road_Asphalt_Mouth_d4",
+    "CmbHouses_Road_Asphalt_Mouth_d6",
+    "CmbHouses_Road_Asphalt_Straight_d2",
+    "CmbHouses_Road_Asphalt_Straight_d4",
+    "CmbHouses_Road_Asphalt_Tee_d0",
+    "CmbHouses_Road_Asphalt_Tee_d2",
+    "CmbHouses_Road_Asphalt_Tee_d4",
+    "CmbHouses_Road_Asphalt_Tee_d6"
+   ],
+   "note": "Laid along the plan’s line (plan.json roads) from these pieces: 7 m each, they butt to the pixel both ways"
+  },
+  {
+   "id": "road.cmb_route_91",
+   "scene": "keyscene.cmb_route_91",
+   "surface": "asphalt",
+   "at": [
+    -193,
+    -220
+   ],
+   "z": 6,
+   "dir": 0,
+   "sizeM": [
+    5.8,
+    170
+   ],
+   "source": "road.cmb.route_91 (plan.json roads)",
+   "pieces": [
+    "CmbHouses_Road_Asphalt_Bend_d0",
+    "CmbHouses_Road_Asphalt_Bend_d2",
+    "CmbHouses_Road_Asphalt_Bend_d4",
+    "CmbHouses_Road_Asphalt_Bend_d6",
+    "CmbHouses_Road_Asphalt_End_d0",
+    "CmbHouses_Road_Asphalt_End_d2",
+    "CmbHouses_Road_Asphalt_End_d4",
+    "CmbHouses_Road_Asphalt_End_d6",
+    "CmbHouses_Road_Asphalt_Mouth_d0",
+    "CmbHouses_Road_Asphalt_Mouth_d2",
+    "CmbHouses_Road_Asphalt_Mouth_d4",
+    "CmbHouses_Road_Asphalt_Mouth_d6",
+    "CmbHouses_Road_Asphalt_Straight_d2",
+    "CmbHouses_Road_Asphalt_Straight_d4",
+    "CmbHouses_Road_Asphalt_Tee_d0",
+    "CmbHouses_Road_Asphalt_Tee_d2",
+    "CmbHouses_Road_Asphalt_Tee_d4",
+    "CmbHouses_Road_Asphalt_Tee_d6"
+   ],
+   "note": "Laid along the plan’s line (plan.json roads) from these pieces: 7 m each, they butt to the pixel both ways"
+  },
+  {
+   "id": "road.cmb_south_farm_lane",
+   "scene": "keyscene.cmb_fork",
+   "surface": "lane",
+   "at": [
+    -228,
+    -150
+   ],
+   "z": 6,
+   "dir": 2,
+   "sizeM": [
+    3.5,
+    58
+   ],
+   "source": "lane.cmb_south_farm_lane (plan.json lanes)",
+   "pieces": [
+    "CmbHouses_Road_Lane_Bend_d0",
+    "CmbHouses_Road_Lane_Bend_d2",
+    "CmbHouses_Road_Lane_Bend_d4",
+    "CmbHouses_Road_Lane_Bend_d6",
+    "CmbHouses_Road_Lane_End_d0",
+    "CmbHouses_Road_Lane_End_d2",
+    "CmbHouses_Road_Lane_End_d4",
+    "CmbHouses_Road_Lane_End_d6",
+    "CmbHouses_Road_Lane_Straight_d2",
+    "CmbHouses_Road_Lane_Straight_d4",
+    "CmbHouses_Road_Lane_Tee_d0",
+    "CmbHouses_Road_Lane_Tee_d2",
+    "CmbHouses_Road_Lane_Tee_d4",
+    "CmbHouses_Road_Lane_Tee_d6",
+    "CmbHouses_Road_Asphalt_Mouth_d0",
+    "CmbHouses_Road_Asphalt_Mouth_d2",
+    "CmbHouses_Road_Asphalt_Mouth_d4",
+    "CmbHouses_Road_Asphalt_Mouth_d6"
+   ],
+   "note": "Laid along the plan’s line (plan.json lanes) from these pieces; it meets its road with the asphalt mouth"
+  }
+ ],
+ "kitPieces": [
+  "CmbHouses_Car_Sedan_Grey_d0",
+  "CmbHouses_Car_Sedan_Grey_d2",
+  "CmbHouses_Car_Sedan_Grey_d6",
+  "CmbHouses_Car_Sedan_Red_d2",
+  "CmbHouses_Car_Sedan_Red_d6",
+  "CmbHouses_Car_Wagon_Blue_d2",
+  "CmbHouses_Car_Wagon_Blue_d4",
+  "CmbHouses_Car_Wagon_Blue_d6",
+  "CmbHouses_Car_Wagon_White_d2",
+  "CmbHouses_Car_Wagon_White_d6",
+  "CmbHouses_FarmGate_Open_d4",
+  "CmbHouses_FarmGate_Shut_d4",
+  "CmbHouses_FarmGate_Shut_d6",
+  "CmbHouses_Hedgerow_End_d2",
+  "CmbHouses_Hedgerow_End_d4",
+  "CmbHouses_Hedgerow_Run_d2",
+  "CmbHouses_Hedgerow_Run_d4",
+  "CmbHouses_PicketFence_d2",
+  "CmbHouses_PicketGate_d2",
+  "CmbHouses_PicketGate_d4",
+  "CmbHouses_Road_Asphalt_Bend_d0",
+  "CmbHouses_Road_Asphalt_Bend_d2",
+  "CmbHouses_Road_Asphalt_Bend_d4",
+  "CmbHouses_Road_Asphalt_Bend_d6",
+  "CmbHouses_Road_Asphalt_End_d0",
+  "CmbHouses_Road_Asphalt_End_d2",
+  "CmbHouses_Road_Asphalt_End_d4",
+  "CmbHouses_Road_Asphalt_End_d6",
+  "CmbHouses_Road_Asphalt_Mouth_d0",
+  "CmbHouses_Road_Asphalt_Mouth_d2",
+  "CmbHouses_Road_Asphalt_Mouth_d4",
+  "CmbHouses_Road_Asphalt_Mouth_d6",
+  "CmbHouses_Road_Asphalt_Straight_d2",
+  "CmbHouses_Road_Asphalt_Straight_d4",
+  "CmbHouses_Road_Asphalt_Tee_d0",
+  "CmbHouses_Road_Asphalt_Tee_d2",
+  "CmbHouses_Road_Asphalt_Tee_d4",
+  "CmbHouses_Road_Asphalt_Tee_d6",
+  "CmbHouses_Road_Drive_Bend_d0",
+  "CmbHouses_Road_Drive_Bend_d2",
+  "CmbHouses_Road_Drive_Bend_d4",
+  "CmbHouses_Road_Drive_Bend_d6",
+  "CmbHouses_Road_Drive_End_d0",
+  "CmbHouses_Road_Drive_End_d2",
+  "CmbHouses_Road_Drive_End_d4",
+  "CmbHouses_Road_Drive_End_d6",
+  "CmbHouses_Road_Drive_Straight_d2",
+  "CmbHouses_Road_Drive_Straight_d4",
+  "CmbHouses_Road_Lane_Bend_d0",
+  "CmbHouses_Road_Lane_Bend_d2",
+  "CmbHouses_Road_Lane_Bend_d4",
+  "CmbHouses_Road_Lane_Bend_d6",
+  "CmbHouses_Road_Lane_End_d0",
+  "CmbHouses_Road_Lane_End_d2",
+  "CmbHouses_Road_Lane_End_d4",
+  "CmbHouses_Road_Lane_End_d6",
+  "CmbHouses_Road_Lane_Straight_d2",
+  "CmbHouses_Road_Lane_Straight_d4",
+  "CmbHouses_Road_Lane_Tee_d0",
+  "CmbHouses_Road_Lane_Tee_d2",
+  "CmbHouses_Road_Lane_Tee_d4",
+  "CmbHouses_Road_Lane_Tee_d6",
+  "CmbHouses_StoneWall_d2",
+  "CmbHouses_StoneWall_d4",
+  "CmbHouses_StreetLamp_d0"
+ ],
+ "notBakedHere": [],
+ "files": {
+  "CmbHouses_Car_Sedan_Grey_d0.png": {
+   "w": 58,
+   "h": 111,
+   "sha256": "2f3de4a0a28847b326e287c4115ff400d64e5341a57852d8d7570ae1aa5b6c2e"
+  },
+  "CmbHouses_Car_Sedan_Grey_d2.png": {
+   "w": 154,
+   "h": 68,
+   "sha256": "90eb613f14c77c6b558360ed66555b53c16fae6a334bb952a38cd5d6a0f2cd40"
+  },
+  "CmbHouses_Car_Sedan_Grey_d4.png": {
+   "w": 58,
+   "h": 114,
+   "sha256": "f0f1670856bec95e8044c032a1f389d3f8329ea61083e0a8ec81893f9a748ba0"
+  },
+  "CmbHouses_Car_Sedan_Grey_d6.png": {
+   "w": 154,
+   "h": 68,
+   "sha256": "b299e80dfb3f033bebdefc90b89547fe75493eaea1c2ff2748a51063f60c92ae"
+  },
+  "CmbHouses_Car_Sedan_Red_d0.png": {
+   "w": 58,
+   "h": 111,
+   "sha256": "4a0a35a182ebd738acd7bece290c08b9bb3576f76a75b612d1d2e52d78ff3ed3"
+  },
+  "CmbHouses_Car_Sedan_Red_d2.png": {
+   "w": 154,
+   "h": 68,
+   "sha256": "85074eadad26873008c2623228307a0b4e94aa532da74de748db78db8bcd8ec5"
+  },
+  "CmbHouses_Car_Sedan_Red_d4.png": {
+   "w": 58,
+   "h": 114,
+   "sha256": "d1530c6f2306aaecd6a0de719a9dc62957a75466f117c795fa37c0c5d2c42604"
+  },
+  "CmbHouses_Car_Sedan_Red_d6.png": {
+   "w": 154,
+   "h": 68,
+   "sha256": "aebb25b10039387e7172049dafb217567d2dc377b7743cb92e848065e95899b6"
+  },
+  "CmbHouses_Car_Wagon_Blue_d0.png": {
+   "w": 58,
+   "h": 113,
+   "sha256": "87bbf1a74410247b70c397e802838c40647235ccd904182373c72ad83058a71a"
+  },
+  "CmbHouses_Car_Wagon_Blue_d2.png": {
+   "w": 158,
+   "h": 68,
+   "sha256": "207a0ffd4068b6e72131a10eddd5cb884f021c3f23b87e95d5162733735e32a2"
+  },
+  "CmbHouses_Car_Wagon_Blue_d4.png": {
+   "w": 58,
+   "h": 126,
+   "sha256": "72c9ba7ec91b3a9708a7bb97ad1dbd4297d7e32ce2b2d99680675fe9ad1c8b84"
+  },
+  "CmbHouses_Car_Wagon_Blue_d6.png": {
+   "w": 158,
+   "h": 68,
+   "sha256": "be55960f719bd3f8b99ca29145b7e6871dbcef1538d2b49ee36476b839eac621"
+  },
+  "CmbHouses_Car_Wagon_White_d0.png": {
+   "w": 58,
+   "h": 113,
+   "sha256": "f8bac3f7873de1dd88e465b90b32163c048853a99c5778f9d36de52da07f3eac"
+  },
+  "CmbHouses_Car_Wagon_White_d2.png": {
+   "w": 158,
+   "h": 68,
+   "sha256": "c3dc25deca1541c0e43179de47362dcb34ab9cd46cf160bb901234a3789432ca"
+  },
+  "CmbHouses_Car_Wagon_White_d4.png": {
+   "w": 58,
+   "h": 126,
+   "sha256": "3599491edc195dbb598ce2279c94008964f51740e48e40652b6aecf2c00143dc"
+  },
+  "CmbHouses_Car_Wagon_White_d6.png": {
+   "w": 158,
+   "h": 68,
+   "sha256": "5027dfac625c940a664c3e69879ac7b975314bdc8e3eb6c3a26c1eb522b8bad7"
+  },
+  "CmbHouses_FarmGate_Open_d4.png": {
+   "w": 120,
+   "h": 102,
+   "sha256": "dcf0e63878f9ecf82353708f8824add3f4817df7ff4184dc4158093ba3e9295b"
+  },
+  "CmbHouses_FarmGate_Open_d6.png": {
+   "w": 108,
+   "h": 115,
+   "sha256": "b9828d69c4b97107f2e8c623dfdc4298eed5fa64f4190a042be05cbe897fd18c"
+  },
+  "CmbHouses_FarmGate_Shut_d4.png": {
+   "w": 120,
+   "h": 43,
+   "sha256": "f61020897238a26bf1150be70057f1bc092c77cb190c5563162d2e49f777fa4e"
+  },
+  "CmbHouses_FarmGate_Shut_d6.png": {
+   "w": 8,
+   "h": 115,
+   "sha256": "8845bf3ef389be4cac49bb98c07dfa488b7d722ca27d9877ffd9809c83344090"
+  },
+  "CmbHouses_ForkSign.png": {
+   "w": 62,
+   "h": 65,
+   "sha256": "cc094ff23737c71fa90db4dac75fd55e64af1d9fb2940bd2318ca5237c0685df"
+  },
+  "CmbHouses_Garage_1.png": {
+   "w": 186,
+   "h": 262,
+   "sha256": "3780ae4351653ccd32dcbc2476ea4b72441719f5e5599c937c2776da501393c8"
+  },
+  "CmbHouses_Garage_1_glow.png": {
+   "w": 186,
+   "h": 262,
+   "sha256": "97aeb8120bc11bdb19f4b8554e629f523d19e2d25ca5a46ac4b482a9234c571d"
+  },
+  "CmbHouses_Garage_2.png": {
+   "w": 186,
+   "h": 262,
+   "sha256": "375d58467f8fe8d663867a8e76f5628da7535de03ef1b619f59eba66652e003b"
+  },
+  "CmbHouses_Garage_2_glow.png": {
+   "w": 186,
+   "h": 262,
+   "sha256": "97aeb8120bc11bdb19f4b8554e629f523d19e2d25ca5a46ac4b482a9234c571d"
+  },
+  "CmbHouses_Garage_3.png": {
+   "w": 186,
+   "h": 262,
+   "sha256": "f4e1c473323f293a681bbfe3ac8f81b852e203b10ac53a4822ba4d9cfc052182"
+  },
+  "CmbHouses_Garage_3_glow.png": {
+   "w": 186,
+   "h": 262,
+   "sha256": "2db84dba752e3bed935992f3d3dbd84fc48a061bce15870c8e0c437e185d5b14"
+  },
+  "CmbHouses_Garage_4.png": {
+   "w": 186,
+   "h": 262,
+   "sha256": "7a4d2281691f9b6eb84325c59b17da6c5e04b5914af46a710743e62ca261bfbe"
+  },
+  "CmbHouses_Garage_4_glow.png": {
+   "w": 186,
+   "h": 262,
+   "sha256": "97aeb8120bc11bdb19f4b8554e629f523d19e2d25ca5a46ac4b482a9234c571d"
+  },
+  "CmbHouses_Garage_5.png": {
+   "w": 186,
+   "h": 262,
+   "sha256": "c1fc470eb935d8ed02ff28510c0d5ded04bd3342fc39c1ebdf8e4a147e946c2f"
+  },
+  "CmbHouses_Garage_5_glow.png": {
+   "w": 186,
+   "h": 262,
+   "sha256": "2db84dba752e3bed935992f3d3dbd84fc48a061bce15870c8e0c437e185d5b14"
+  },
+  "CmbHouses_Garage_6.png": {
+   "w": 250,
+   "h": 178,
+   "sha256": "38207d88f81496d48f8a2ca9334e56695e98a2e08ca7a78f51410cd41c1c7394"
+  },
+  "CmbHouses_Garage_6_glow.png": {
+   "w": 250,
+   "h": 178,
+   "sha256": "9c37fdbc339b62edc6eb1d9e66531a4b9a73690fe4ca5f1c83174979705e1e31"
+  },
+  "CmbHouses_Garage_7.png": {
+   "w": 250,
+   "h": 178,
+   "sha256": "2f540475d1668fbe2b8c122a65c80905745404ed80c8c0914c8e5d073df6f542"
+  },
+  "CmbHouses_Garage_7_glow.png": {
+   "w": 250,
+   "h": 178,
+   "sha256": "f563f70050c26323ad2b5da4ef04624259d31a405483cb91248dc3b8d5aee01e"
+  },
+  "CmbHouses_Hedgerow_End_d2.png": {
+   "w": 66,
+   "h": 171,
+   "sha256": "5532a8916656308e42845a8e2b38900d5af716cc201f4d0b209c597f672da7c2"
+  },
+  "CmbHouses_Hedgerow_End_d4.png": {
+   "w": 194,
+   "h": 87,
+   "sha256": "a7097d24163a94296a2e63c5b7a73c8e028b8124efacaee1e5c48cd613187845"
+  },
+  "CmbHouses_Hedgerow_Run_d2.png": {
+   "w": 66,
+   "h": 166,
+   "sha256": "b508bf6c464eed7da52f49e668dc995566f9f8d742d4ad216379ea453d1e8652"
+  },
+  "CmbHouses_Hedgerow_Run_d4.png": {
+   "w": 194,
+   "h": 87,
+   "sha256": "d9faa44472b161b6c9b1e5e41168dcebd93dabd6bdafa303740cc1aacd129495"
+  },
+  "CmbHouses_Hedgerow_W1_1.png": {
+   "w": 122,
+   "h": 338,
+   "sha256": "35a593b692ebed49358631c68db525aea78c676eb3dd6f52bdd4d01751152c08"
+  },
+  "CmbHouses_Hedgerow_W1_2.png": {
+   "w": 142,
+   "h": 465,
+   "sha256": "fa80b00a754cd9f4a523d06f324be62ea36074de26279f311b5274b59408f040"
+  },
+  "CmbHouses_Hedgerow_W1_3.png": {
+   "w": 150,
+   "h": 461,
+   "sha256": "26aa9b79e25a20deee48be2ad13143d5341eb4bca17983ce5aaa5b7c88cb49cc"
+  },
+  "CmbHouses_Hedgerow_W1_4.png": {
+   "w": 120,
+   "h": 365,
+   "sha256": "20bd7989159683fec93f2ea8725d122fd27ab237182e6eeddd9c57d8c00548b0"
+  },
+  "CmbHouses_Hedgerow_W2_1.png": {
+   "w": 92,
+   "h": 247,
+   "sha256": "9d54aa74c8cbb99d080959c1ad7b277bbf65801a3ef9d7d0ff3d6d7b08132d05"
+  },
+  "CmbHouses_Hedgerow_W2_2.png": {
+   "w": 108,
+   "h": 460,
+   "sha256": "73a3fe3f6e5d64d415d11abe024ff6fdcb27beac978f65867584f6ecc6f81dfb"
+  },
+  "CmbHouses_Hedgerow_W2_3.png": {
+   "w": 74,
+   "h": 162,
+   "sha256": "02e3ad012d5de677667af3e5d83b5bdd0356ff622a8efdf981d55dcf182ddc51"
+  },
+  "CmbHouses_House_1.png": {
+   "w": 362,
+   "h": 402,
+   "sha256": "dd1c08d7be769ae507070294ab9c903b7bc7ce44330dc7da15d84a694204173b"
+  },
+  "CmbHouses_House_1_glow.png": {
+   "w": 362,
+   "h": 402,
+   "sha256": "fce76aefd6f38f2bd8990a503e2dd43e4b9ab593369d4bc53f3dcf35dd54454a"
+  },
+  "CmbHouses_House_2.png": {
+   "w": 435,
+   "h": 378,
+   "sha256": "7ef23014c46f3851f4d7d14fbe590ad419f4e3572f5ed05bdee0fd43e1e2aa48"
+  },
+  "CmbHouses_House_2_glow.png": {
+   "w": 435,
+   "h": 378,
+   "sha256": "15cdc3b2ee8b9dc51cc4fedbf7dab617bf7da7c3e2ce0c2fd9c8812b5212c346"
+  },
+  "CmbHouses_House_3.png": {
+   "w": 466,
+   "h": 317,
+   "sha256": "48f513aa3c873066a059d9928aa61d70f7e79c2bc9c163bc9bc4318a6079a7b2"
+  },
+  "CmbHouses_House_3_glow.png": {
+   "w": 466,
+   "h": 317,
+   "sha256": "7548d697051cea4c4b52ddae9aeab29a87a7e25aa5bfbcc56696c8eff6b686a7"
+  },
+  "CmbHouses_House_4.png": {
+   "w": 356,
+   "h": 420,
+   "sha256": "aad6710b5b3b9c47f406ff09b09d3636df2644d4a334116b2d70810e4744b3e1"
+  },
+  "CmbHouses_House_4_glow.png": {
+   "w": 356,
+   "h": 420,
+   "sha256": "9a4301bb23901a6de7c4ea2363139fc3217a28ada1e080ae84d06fefdfbfdaba"
+  },
+  "CmbHouses_House_5.png": {
+   "w": 380,
+   "h": 387,
+   "sha256": "1e3de950e6898ad4d83c2cab48dd06b9534ea4937b0cfe0f0b4446ff1be209c7"
+  },
+  "CmbHouses_House_5_glow.png": {
+   "w": 380,
+   "h": 387,
+   "sha256": "91226ca552652303c4ca29646a4247bcaea4fc47434c6d4aa81efa1fcbfad400"
+  },
+  "CmbHouses_House_6.png": {
+   "w": 427,
+   "h": 356,
+   "sha256": "be9e59314c958a4c67ec352d136fb5cd65939360423b5ad384390a3a294a169b"
+  },
+  "CmbHouses_House_6_glow.png": {
+   "w": 427,
+   "h": 356,
+   "sha256": "0a544ffbcd669fe60b55fd74a90fe9c55e388b000c2427a77365fd70c712464b"
+  },
+  "CmbHouses_House_7.png": {
+   "w": 435,
+   "h": 404,
+   "sha256": "cbd58a0679820d90d1a46bfefdda020f134a4e0ab912ea748e294474bcd6a3c8"
+  },
+  "CmbHouses_House_7_glow.png": {
+   "w": 435,
+   "h": 404,
+   "sha256": "2ed38f9bd88607d8a35d8e5fc2c07520b0f734352e382ac32b731ab7f549ca41"
+  },
+  "CmbHouses_Mailbox_d0.png": {
+   "w": 10,
+   "h": 41,
+   "sha256": "8585d14bb78ff34ccfd0e208cf59c9e9bce9d8beccfeaeed13391922f1b8bcef"
+  },
+  "CmbHouses_Mailbox_d2.png": {
+   "w": 18,
+   "h": 36,
+   "sha256": "2784b8840f5cb7b29072be956a22a8308334b030005eeb0698a94f1f457342a8"
+  },
+  "CmbHouses_Mailbox_d4.png": {
+   "w": 10,
+   "h": 39,
+   "sha256": "6ddb3830ab66b78c2ad4e02b6d87b6fe4331afa47de27d4d337726ff7a766a34"
+  },
+  "CmbHouses_Mailbox_d6.png": {
+   "w": 18,
+   "h": 40,
+   "sha256": "070d3afd59beba37bc548d974aab2e8f161556a5438e80a58db645c097080254"
+  },
+  "CmbHouses_PicketFence_d0.png": {
+   "w": 198,
+   "h": 31,
+   "sha256": "48f9a6a2e530dc9868a3643fa2675117c6d6a36013851676e1ab1823ef255d8a"
+  },
+  "CmbHouses_PicketFence_d2.png": {
+   "w": 6,
+   "h": 155,
+   "sha256": "e46d97fa2ab9ce104dd5ad47594e864c7a6d25a423966ecede204d94d46f7835"
+  },
+  "CmbHouses_PicketFence_d4.png": {
+   "w": 198,
+   "h": 32,
+   "sha256": "44b9aa32bec842920e2c13949a2773c8dc83fb9ffef96c08c735061464ac71c7"
+  },
+  "CmbHouses_PicketGate_d2.png": {
+   "w": 9,
+   "h": 93,
+   "sha256": "587c8a3ee3fd61a7f0b85cbd198847c4a23badff46d0bec072ee7ac8b073168c"
+  },
+  "CmbHouses_PicketGate_d4.png": {
+   "w": 102,
+   "h": 32,
+   "sha256": "c8c5545f44f49e57201e714050741e560d2465c2792cab9dc1b3d7e4335ab998"
+  },
+  "CmbHouses_Road_Asphalt_Bend_d0.png": {
+   "w": 226,
+   "h": 146,
+   "sha256": "19c008b6348df2f94c22a91f2736a1b929df26bd0cefca1cb3080991b3c23c36"
+  },
+  "CmbHouses_Road_Asphalt_Bend_d2.png": {
+   "w": 226,
+   "h": 146,
+   "sha256": "0cdca93ca240bbf97b15ffb8d9397c4d3984ef81f275d4ac6905b4614a474b4e"
+  },
+  "CmbHouses_Road_Asphalt_Bend_d4.png": {
+   "w": 226,
+   "h": 146,
+   "sha256": "9a52f1fa17f8d0be7ab411e8d6b93565e55a95ae3304c10d5707d9e214115a24"
+  },
+  "CmbHouses_Road_Asphalt_Bend_d6.png": {
+   "w": 226,
+   "h": 146,
+   "sha256": "d80588dced0f5749334f680e172f64c4edbb1ff17c0e07bcf9009e4611db8ade"
+  },
+  "CmbHouses_Road_Asphalt_End_d0.png": {
+   "w": 226,
+   "h": 146,
+   "sha256": "cbe6159754a84cc9484b6c0610c4a8a230cf59771dab3dcdd2f8aef237c1ef19"
+  },
+  "CmbHouses_Road_Asphalt_End_d2.png": {
+   "w": 226,
+   "h": 146,
+   "sha256": "cdcaef080e94a2933dd24b47281b6060b57b13a99cc5ac44f930c97b6abab02d"
+  },
+  "CmbHouses_Road_Asphalt_End_d4.png": {
+   "w": 226,
+   "h": 146,
+   "sha256": "922c671f15ea4388b6e6abb78f3193375ef126806d09fe5c53ea1bd8dca2833f"
+  },
+  "CmbHouses_Road_Asphalt_End_d6.png": {
+   "w": 226,
+   "h": 146,
+   "sha256": "b8e30480aeac9b701e417513b704300d13b44db910f32b32eb8f1ba9ceec1373"
+  },
+  "CmbHouses_Road_Asphalt_Mouth_d0.png": {
+   "w": 226,
+   "h": 146,
+   "sha256": "feca37fde0190093dcb2409896c83df6158a200c1bd0e40ce72f106e378ac34b"
+  },
+  "CmbHouses_Road_Asphalt_Mouth_d2.png": {
+   "w": 226,
+   "h": 146,
+   "sha256": "ab5055463bd3f0a812783aaa6c6cb49ffb4d43fe84e5910040bd18cfb9ddc8dd"
+  },
+  "CmbHouses_Road_Asphalt_Mouth_d4.png": {
+   "w": 226,
+   "h": 146,
+   "sha256": "9327ae366896a24904569019c8d48bc3ff9b73e98857bca90ef5cd1d2731aa2f"
+  },
+  "CmbHouses_Road_Asphalt_Mouth_d6.png": {
+   "w": 226,
+   "h": 146,
+   "sha256": "c866e0e71ccf07dfe337ddac05ea18845d24c7a192f00c1a04e279ea8846e7da"
+  },
+  "CmbHouses_Road_Asphalt_Straight_d2.png": {
+   "w": 226,
+   "h": 146,
+   "sha256": "fbc53f29589a1edffaced38ba5a51604f5f4fb8e048785ff28650d5950247738"
+  },
+  "CmbHouses_Road_Asphalt_Straight_d4.png": {
+   "w": 226,
+   "h": 146,
+   "sha256": "127b89afa3b1b8709644d86749f87548499a86f0e7151b039c50a11b4ad17fc3"
+  },
+  "CmbHouses_Road_Asphalt_Tee_d0.png": {
+   "w": 226,
+   "h": 146,
+   "sha256": "24f40988afe186c4bb4c12f0e33bf14371a2820fcb2b85d6694265f6898ed0ea"
+  },
+  "CmbHouses_Road_Asphalt_Tee_d2.png": {
+   "w": 226,
+   "h": 146,
+   "sha256": "05a21d26b88d667c8ce503b0d1e6d3d0f4ea71ed987f144b79931e601711f6fe"
+  },
+  "CmbHouses_Road_Asphalt_Tee_d4.png": {
+   "w": 226,
+   "h": 146,
+   "sha256": "b673ff72e230156ce113a51a801d4cba418e89c3eded7af7342d4c904850e946"
+  },
+  "CmbHouses_Road_Asphalt_Tee_d6.png": {
+   "w": 226,
+   "h": 146,
+   "sha256": "a3bbcecfa063d86d2890541a791e8c24f3cd882b915c27f3ca5a1cb1020d09de"
+  },
+  "CmbHouses_Road_Asphalt_Y.png": {
+   "w": 450,
+   "h": 435,
+   "sha256": "012f91000e8190cbd16d97a18b77059b2a69cb0672b772a5859ed1019312db18"
+  },
+  "CmbHouses_Road_Drive_Bend_d0.png": {
+   "w": 162,
+   "h": 105,
+   "sha256": "cc5fd5885223e1202832ae3d1cee5d55d2ecde9841f4a21efb5084f5feffd38d"
+  },
+  "CmbHouses_Road_Drive_Bend_d2.png": {
+   "w": 162,
+   "h": 105,
+   "sha256": "dc54e51f11c9faf95cacffb85f7caafe5934e14edd33d7d2695d6adacb4eeb69"
+  },
+  "CmbHouses_Road_Drive_Bend_d4.png": {
+   "w": 162,
+   "h": 105,
+   "sha256": "96b06689699eba83a91ee2222662f07da3d645fa4afcb3fff760a05274b35d31"
+  },
+  "CmbHouses_Road_Drive_Bend_d6.png": {
+   "w": 162,
+   "h": 105,
+   "sha256": "7006375629423519d4c4050ddaf82bfa3f7fd40a68c02cb80437f12427903c85"
+  },
+  "CmbHouses_Road_Drive_End_d0.png": {
+   "w": 162,
+   "h": 64,
+   "sha256": "10e9f9f5cbf13551dd5f55fd46dbe10c3fd56ef3d0025395b8760a94d629a005"
+  },
+  "CmbHouses_Road_Drive_End_d2.png": {
+   "w": 98,
+   "h": 105,
+   "sha256": "183adb7c6fbcb30ca10f9447b185f9be66c35643a4340b3b419123af0b8ccb49"
+  },
+  "CmbHouses_Road_Drive_End_d4.png": {
+   "w": 162,
+   "h": 64,
+   "sha256": "509e54af0294c18bf32f3c2705978c47b276f58874599c3cc59de9c316095a99"
+  },
+  "CmbHouses_Road_Drive_End_d6.png": {
+   "w": 98,
+   "h": 105,
+   "sha256": "c338738af9817065f9f593092129f13491610cf17bde882061cdb91fc90d0ebe"
+  },
+  "CmbHouses_Road_Drive_Straight_d2.png": {
+   "w": 98,
+   "h": 146,
+   "sha256": "91312c4b2785950de3cfe5ab12a9867bd68917ff2cd44b85ff8ca55e65837bf4"
+  },
+  "CmbHouses_Road_Drive_Straight_d4.png": {
+   "w": 226,
+   "h": 64,
+   "sha256": "69e421989fe6cee68df76364a5c313017671c2c06eb2981c6bcd22701c1b7adb"
+  },
+  "CmbHouses_Road_Lane_Bend_d0.png": {
+   "w": 170,
+   "h": 110,
+   "sha256": "cb436974fec907a5eba8e5e82da3913eb5642fca18019356b3ca7fa599a7552c"
+  },
+  "CmbHouses_Road_Lane_Bend_d2.png": {
+   "w": 170,
+   "h": 110,
+   "sha256": "04d9b97ca67a39d880e1b90f995c472ddbfe0a74d0a169250748cf26dfc5c800"
+  },
+  "CmbHouses_Road_Lane_Bend_d4.png": {
+   "w": 170,
+   "h": 110,
+   "sha256": "9252440c301cad9576165ce45ed25b714da4cdf3b31753e849b6ccb5a1d57ebb"
+  },
+  "CmbHouses_Road_Lane_Bend_d6.png": {
+   "w": 170,
+   "h": 110,
+   "sha256": "b3e84b3bfa08f98b09f965ece0b1630aaadc90f985206ead16b1439fbebfff99"
+  },
+  "CmbHouses_Road_Lane_End_d0.png": {
+   "w": 170,
+   "h": 74,
+   "sha256": "be35cb13d134c3f39b8050d31abf871a17badb2df1bf8b62e9885a8040ede9cc"
+  },
+  "CmbHouses_Road_Lane_End_d2.png": {
+   "w": 114,
+   "h": 110,
+   "sha256": "7884edead2eaf3008d52ea79d756727b3d35569eedd23c7a49da0253c20d3828"
+  },
+  "CmbHouses_Road_Lane_End_d4.png": {
+   "w": 170,
+   "h": 74,
+   "sha256": "91d220e6053baded817d672747e37a41c860ef33148be6cd03c1193379885fdc"
+  },
+  "CmbHouses_Road_Lane_End_d6.png": {
+   "w": 114,
+   "h": 110,
+   "sha256": "2707496111b1519ceaad802a76ce2520f883288a6de9912fc026245f081cda68"
+  },
+  "CmbHouses_Road_Lane_Straight_d2.png": {
+   "w": 114,
+   "h": 146,
+   "sha256": "3223ce27e119a74111f840343d9376d8234128eba44ad73518d53ad3918e4799"
+  },
+  "CmbHouses_Road_Lane_Straight_d4.png": {
+   "w": 226,
+   "h": 74,
+   "sha256": "f0c980201cb6a16318f4a8a37aec7421965dc64605484fa716cfae75768c905a"
+  },
+  "CmbHouses_Road_Lane_Tee_d0.png": {
+   "w": 226,
+   "h": 110,
+   "sha256": "602b055ce7f7a4d27fda969956852c2c6e7a18ce520fd45f081fd16d0747e592"
+  },
+  "CmbHouses_Road_Lane_Tee_d2.png": {
+   "w": 170,
+   "h": 146,
+   "sha256": "6308c5fec08b926b7452937640b0b2c29840a28a122493d2881cdf6a32432bb7"
+  },
+  "CmbHouses_Road_Lane_Tee_d4.png": {
+   "w": 226,
+   "h": 110,
+   "sha256": "b23e3e30f5b850a7156cfbf5be4b03987604c73172b6b7dbc13b2a141d559e65"
+  },
+  "CmbHouses_Road_Lane_Tee_d6.png": {
+   "w": 170,
+   "h": 146,
+   "sha256": "aeacb5bbed3c6d7e290783ba6feebc5f5e513caa7f174a2dc91ea29b54cf4b64"
+  },
+  "CmbHouses_StoneWall_d0.png": {
+   "w": 194,
+   "h": 39,
+   "sha256": "a46197cf5fc8a7de22b2b26968085ec27140ab426219dd607160ca56791cc111"
+  },
+  "CmbHouses_StoneWall_d2.png": {
+   "w": 16,
+   "h": 154,
+   "sha256": "1cb8ac196193c205e7ba3783e3687af98b61ae76f1d7ab170d57c2f5ea504093"
+  },
+  "CmbHouses_StoneWall_d4.png": {
+   "w": 194,
+   "h": 39,
+   "sha256": "754b13866ec80812d5356c65d15d13c05538260c22e1465672a6b9c8fda4b238"
+  },
+  "CmbHouses_StreetLamp_d0.png": {
+   "w": 14,
+   "h": 227,
+   "sha256": "b4ac4586d98a1a912ef4df01445a70f4ab691508543ad2ee14b8872e07c18360"
+  },
+  "CmbHouses_StreetLamp_d2.png": {
+   "w": 80,
+   "h": 189,
+   "sha256": "eab59c3c1862175c477aa22f186fb60007caa6baf143baf1fb4c6e36b34c355c"
+  },
+  "CmbHouses_StreetLamp_d4.png": {
+   "w": 14,
+   "h": 189,
+   "sha256": "81bdd322c49e9e8a5195c68734bb58604bd14971947acb895d6ce92a43d481ba"
+  },
+  "CmbHouses_StreetLamp_d6.png": {
+   "w": 80,
+   "h": 189,
+   "sha256": "433f033e47f73b784b4a845440204feaf7074aa6e6bfe7337d267c5f3fe0fd5b"
+  }
+ },
+ "sidecars": {
+  "CmbHouses_Car_Sedan_Grey_d0.gameplay.json": "f333b8ed6433f406def528856c61a4dfd6a6ad1976192c612b122ec78f0276b0",
+  "CmbHouses_Car_Sedan_Grey_d2.gameplay.json": "9b9cbf93c477f8561520ccaa024560e93c5af66e5730b49e6bf54dd688b153c0",
+  "CmbHouses_Car_Sedan_Grey_d4.gameplay.json": "35af98535974adc3c296c17866d807244fd000648c1b23e50b59757bc2745707",
+  "CmbHouses_Car_Sedan_Grey_d6.gameplay.json": "9d9a22524aa39196f6ff298d22107badfc7fdaf794cc787e0a2054761d1b04c8",
+  "CmbHouses_Car_Sedan_Red_d0.gameplay.json": "8307559241dc337a70d52c5f4b557469313652b3062bf2b1a711bc47ebcd6c49",
+  "CmbHouses_Car_Sedan_Red_d2.gameplay.json": "e0bf18e1532585e0c428451144e7e188689dca349552188ce1dd102045b0e966",
+  "CmbHouses_Car_Sedan_Red_d4.gameplay.json": "74060d72a86fbffd6360b55bea3de14a3045aa8d76fbf3cfa9a9d85872740053",
+  "CmbHouses_Car_Sedan_Red_d6.gameplay.json": "0641c6864325ac3f2c6c9181054b301f4a7e1866f52832fd78ecd822891f9fe9",
+  "CmbHouses_Car_Wagon_Blue_d0.gameplay.json": "7f0601533a4099a68ac3a4b8cab402e6637c7c3cac2eac302e36969f47cba36a",
+  "CmbHouses_Car_Wagon_Blue_d2.gameplay.json": "0f43c4ca522dd6204f6f194fd40c5bec04f66d7f3a27e6a7cce6bbb82184c929",
+  "CmbHouses_Car_Wagon_Blue_d4.gameplay.json": "6944eaaf98274ed49476ccb6304c8a25550d852c5e4bb103ddd260568aae68bd",
+  "CmbHouses_Car_Wagon_Blue_d6.gameplay.json": "b39357d9ba1608d518de36bfaa9f75bb8bbeca314c173a08cae9483f1d94952c",
+  "CmbHouses_Car_Wagon_White_d0.gameplay.json": "51f7821e7a3c8e9a110e0d45544812c0b93bee2a4a6f81439caaef7eacdb4e41",
+  "CmbHouses_Car_Wagon_White_d2.gameplay.json": "e0abf6f1600de28d738b36b47072855417dce77f210dd8706686a3341038e308",
+  "CmbHouses_Car_Wagon_White_d4.gameplay.json": "e5a051cdfce4e7e8578363ada53bef06a5f90298fae4416c95f6a77a6ea73862",
+  "CmbHouses_Car_Wagon_White_d6.gameplay.json": "511d81ab55779309f024e1e588d512d8260c4824667999ab24d0f935f564d6e1",
+  "CmbHouses_FarmGate_Open_d4.gameplay.json": "1dd71c4c5960bae92f80295512f72136dcdac2c84d9a27f80b17038cfca3cb0d",
+  "CmbHouses_FarmGate_Open_d6.gameplay.json": "15b9a48724cede24f098e6705a44353802a33ee3461ba10e50dd95640c9810e7",
+  "CmbHouses_FarmGate_Shut_d4.gameplay.json": "0306c1d93241b02e15e319bb7a79a2b0651a960a546c326e85e4999187a70ebf",
+  "CmbHouses_FarmGate_Shut_d6.gameplay.json": "d6206720267ca71125655b933fdec88fca3ff2cac100c9dbb904bc2a6a2ea76e",
+  "CmbHouses_ForkSign.gameplay.json": "4e72f4b0a8d28b5d8b8754729e7264147d63d36d1a60bc91a4c51bcde1434f1c",
+  "CmbHouses_Garage_1.gameplay.json": "8cb591d0d1a3920942ad8103ebfd2f242a72b85b3b3dcebf067e4690e3661b13",
+  "CmbHouses_Garage_2.gameplay.json": "04f7b608055e1c2a3251c31fd6b32a812d304c5ab3600fbaca3467aaf709f0f3",
+  "CmbHouses_Garage_3.gameplay.json": "56fce4c3ab1fc28b837853e0432870ee5a9365e21cfa7ffe31e6e505c947ef5b",
+  "CmbHouses_Garage_4.gameplay.json": "01316a87a9e374f2bd26ed4c8df8c2bcc22d5318381aac299f90cce81dc48f2a",
+  "CmbHouses_Garage_5.gameplay.json": "26427dd9819f794076717ccc14a6e5575ae7a840d1d31413667eb4171528ba42",
+  "CmbHouses_Garage_6.gameplay.json": "08ba129c614142f9321a7cd4cc05345bbb758ec46bf0ceb83fe12804086de38a",
+  "CmbHouses_Garage_7.gameplay.json": "30b0ef7f9b80a3568dfbdf1c0067d708b2cae46ad48d7583210988060f08bc30",
+  "CmbHouses_Hedgerow_End_d2.gameplay.json": "11293186e8cb092194469e0871f4e2dbe5c95ed6db8b678f0653285921f416d5",
+  "CmbHouses_Hedgerow_End_d4.gameplay.json": "3fe45e3bcd6419b7f25cffc772d02165ca172b692ca879fc16c9ed5f353af3b1",
+  "CmbHouses_Hedgerow_Run_d2.gameplay.json": "1a0aec001823de1091af89c169b2972d7dbcbba8c375eb25d769ac38d65f11ee",
+  "CmbHouses_Hedgerow_Run_d4.gameplay.json": "7b4664a1cb5fc58f56b3dd101e6dbf5f3af325519d8fbb33388609f0f6efc56f",
+  "CmbHouses_Hedgerow_W1_1.gameplay.json": "80a3e195937f9811820e00dc17e6cc8169783b59cd4a97517cf410d693df3766",
+  "CmbHouses_Hedgerow_W1_2.gameplay.json": "e3b4eb158d6d34af3093898293c1b766250c5350452f4c9a0743954aabe7057b",
+  "CmbHouses_Hedgerow_W1_3.gameplay.json": "69d42255dd062c420c3e8b62f2521cb6865a05b16cfd0900b64472fca31433c7",
+  "CmbHouses_Hedgerow_W1_4.gameplay.json": "c77e39b0b473473fb914c2d78f82f3092591dbebf3b424463c4d2a0caee1af17",
+  "CmbHouses_Hedgerow_W2_1.gameplay.json": "23b853f07d230113b26c0b86657b75f19b9e1e4c6f07939d2712901b89cea2cc",
+  "CmbHouses_Hedgerow_W2_2.gameplay.json": "7fcbf3d16501371d768b31e086705fd73bcb789218989fa1ab1a9c6603380398",
+  "CmbHouses_Hedgerow_W2_3.gameplay.json": "be44ddb32f3d910fcf4fdf95e374c254d55b8072a18487f36d9ff4b80dc86d6c",
+  "CmbHouses_House_1.gameplay.json": "e9a6d2931008151ff9042be4fe7bd5e7abbf015aa16c9692e8243c83c7a1bf86",
+  "CmbHouses_House_2.gameplay.json": "31f56b636a530c8cfa92888a56ab78b45841d602b77b53a3dad65abe87195ec9",
+  "CmbHouses_House_3.gameplay.json": "e4d57938299a4ea6bb02684478c98492bcfa15374e7346a24ff628325b2a9e38",
+  "CmbHouses_House_4.gameplay.json": "9a2d50088c6381157ef121e0d6df36801b196bb2a4ce659b158ed5ed15f39c79",
+  "CmbHouses_House_5.gameplay.json": "03b4fb3e690a7f4c5a377c590c0acbe866c664678ff30688c875acfe89bb2298",
+  "CmbHouses_House_6.gameplay.json": "96011929e2c739b926ec9cb9e0ecfb96cd6d167a0d98c982b56b4c7d9020fabd",
+  "CmbHouses_House_7.gameplay.json": "d9a1f7735a9253876adcf212046e1f3c2e508128e1e6ad51ce6bddfb01864f92",
+  "CmbHouses_Mailbox_d0.gameplay.json": "e22ffe5c6f4e337e3590af6a65da508eafc00a06c58e38c8f6833773a9341ca8",
+  "CmbHouses_Mailbox_d2.gameplay.json": "aac47a169aaa29fbcd10e659a9a2a0787e15df7cd287d8aa38a600309f75fb3b",
+  "CmbHouses_Mailbox_d4.gameplay.json": "e0980254640c377974d788dd4274222e053eb74ccdd430ae3feb79a049a5305f",
+  "CmbHouses_Mailbox_d6.gameplay.json": "8bc86ccc81860cc51a5cbcfb6379a08d90fbcb436615ed6e4f8cb9354a97f5b9",
+  "CmbHouses_PicketFence_d0.gameplay.json": "0e4d27531d6b28456f9dde09017f14691ee02dbaa65aba59eb40ca37c5f63721",
+  "CmbHouses_PicketFence_d2.gameplay.json": "776fe181657f572cf826bd7ae057e96554b4e99c40dbe8e383b3e3c95f428f5c",
+  "CmbHouses_PicketFence_d4.gameplay.json": "1e387a31840abd30523f0fb823ce8f9eceeed0cb6ac73b35fc935858db896b9a",
+  "CmbHouses_PicketGate_d2.gameplay.json": "471a26bc23d422d1f020d06ae89d6b38af32329f091e57688c280039e832370f",
+  "CmbHouses_PicketGate_d4.gameplay.json": "f6814d3b22bd1a9475f2fe339903a240c44e972cadd6ed755fdb7d2ce7677e13",
+  "CmbHouses_Road_Asphalt_Bend_d0.gameplay.json": "ffe5fd00b5e5b0ea1574c81b1524a279ccf675d5142805bb825756d09bfd6a59",
+  "CmbHouses_Road_Asphalt_Bend_d2.gameplay.json": "dbfb970476becb0eba3acaf485dde06274d571f20dff154e68c6e8dee8f59010",
+  "CmbHouses_Road_Asphalt_Bend_d4.gameplay.json": "fbe79058c8db8d16b8e7e471bab312d90d815f630163cbd85dc84f4a101fcdd6",
+  "CmbHouses_Road_Asphalt_Bend_d6.gameplay.json": "fa2f8b77835d0f4b11d33492377cf73da5d9b2a4602a26be9186e206e99f7473",
+  "CmbHouses_Road_Asphalt_End_d0.gameplay.json": "38b1fd98adc5b3493bb58956ac01667cd831ea05b93d77a81d2288bd1dec9dae",
+  "CmbHouses_Road_Asphalt_End_d2.gameplay.json": "c3dc976a71b320d17f12751f865bbb665d099d8f8f9ec9c666054481b84feb65",
+  "CmbHouses_Road_Asphalt_End_d4.gameplay.json": "d4056924c316fb916eacebabd3a40d3ebf1349718df90e43c692297bdde8770a",
+  "CmbHouses_Road_Asphalt_End_d6.gameplay.json": "242f24aab9ee57ba13dc37d832ad62d74914ffec77b81ad699dae9e73b5c287e",
+  "CmbHouses_Road_Asphalt_Mouth_d0.gameplay.json": "5bffbf5a4f356b0901c473100b89be3ee3df12b3113b1451321b29f8cc8cdfb9",
+  "CmbHouses_Road_Asphalt_Mouth_d2.gameplay.json": "13c0dbe7caab3571342841ca5cbd7a052088d689954cc1bbd411017b995229da",
+  "CmbHouses_Road_Asphalt_Mouth_d4.gameplay.json": "4c333cea68a0e73a262d61206bb877ed93b91d450b66cbb0f6a07ab0820d854f",
+  "CmbHouses_Road_Asphalt_Mouth_d6.gameplay.json": "cf9a8f0622174104444aedc4d337db48fc17139c6f2a07718f38f84a51c607cf",
+  "CmbHouses_Road_Asphalt_Straight_d2.gameplay.json": "9e0c2828b416822e875eb8cf791fbfddbe991606ecd5b07769ba1d8bd071998f",
+  "CmbHouses_Road_Asphalt_Straight_d4.gameplay.json": "07b49bc0140350225b07b6fcb90234eab43b2e8e6c4d5f4fc20f559889e6a504",
+  "CmbHouses_Road_Asphalt_Tee_d0.gameplay.json": "61c59be7fd6dc68feb8946ef315da03e883341ec519ff002258e48b75e5ca920",
+  "CmbHouses_Road_Asphalt_Tee_d2.gameplay.json": "8b00d22b9c0e02583818c7f8fdd7786b6c97251037e84f30b0353000e9cfa9e3",
+  "CmbHouses_Road_Asphalt_Tee_d4.gameplay.json": "96d9453f52e8752b16fba5146f1aaf4fa20e2838d44c8244e00ca5cb949719ae",
+  "CmbHouses_Road_Asphalt_Tee_d6.gameplay.json": "d13d76c4a5f5e6069233c5233f242a2f69bc550f880d000bab7a60323fc39dc1",
+  "CmbHouses_Road_Asphalt_Y.gameplay.json": "7faa9e9a60572403d8055e743b66b6ff56e64bca6befc1d116ab96725e017c2f",
+  "CmbHouses_Road_Drive_Bend_d0.gameplay.json": "3b02108a966bf32e7b4aefb22e0e0ac45ab98a5f37655b7690324a2b145aeeae",
+  "CmbHouses_Road_Drive_Bend_d2.gameplay.json": "1385b026a8d7b6076ac92ec22d9604ad27d4148910afb5f5b9b482c77667e6dc",
+  "CmbHouses_Road_Drive_Bend_d4.gameplay.json": "e67f70827cc8806a57d612c5bc99c40867c90cd8a2a4333f94916c4094cbd850",
+  "CmbHouses_Road_Drive_Bend_d6.gameplay.json": "e6528f4a25bac7031eac19f30649ea1ee4df881cec7f66cc47d7689149dde9cb",
+  "CmbHouses_Road_Drive_End_d0.gameplay.json": "a5046c62ccaa0fe9a849c824ad17cc24789a7c3c6065453f8ec484e6590c6f34",
+  "CmbHouses_Road_Drive_End_d2.gameplay.json": "dd02a6f383e9973a8c027f319956c945b5efca21e19c3c0926bf71dbf5d8b6af",
+  "CmbHouses_Road_Drive_End_d4.gameplay.json": "0b7c329ac16411505a2608f2f6b7505574cd06361c493408aeb6f2b44586cbd6",
+  "CmbHouses_Road_Drive_End_d6.gameplay.json": "38a8ad9678b0c370ed75840278ae7ac5e45a89c392864e938de6c210d6db83f1",
+  "CmbHouses_Road_Drive_Straight_d2.gameplay.json": "890d93e3b2fcca0d9a263b3f5cd7f5aa3e5a5088b879d2e042277020d6cc2431",
+  "CmbHouses_Road_Drive_Straight_d4.gameplay.json": "bd718fae0b798b58cd77d2b0195fb8c829f43c9bb7232b5ace6cef99c9a42a7b",
+  "CmbHouses_Road_Lane_Bend_d0.gameplay.json": "3c433dafe08b1fd5aa28a58e4821a5f6ca2a73de4a7381d2fe878dd19f0942a0",
+  "CmbHouses_Road_Lane_Bend_d2.gameplay.json": "c0373897bac53fb285c2f946a69deb0bd570433e5c1cd143fcba0d25283f16e3",
+  "CmbHouses_Road_Lane_Bend_d4.gameplay.json": "4a7643bd29de6d359a71119c38ac5767f913276433959e62cab4078edc035619",
+  "CmbHouses_Road_Lane_Bend_d6.gameplay.json": "fdf2ee7e0faaccf50608b247c7488b887d73d82edfea944fc7096db5afee975c",
+  "CmbHouses_Road_Lane_End_d0.gameplay.json": "cb848d7342c12a60a77bfebe2e52548aad7a48061871ff5440783a6c2789dd76",
+  "CmbHouses_Road_Lane_End_d2.gameplay.json": "89bcfab9e67f6bb92da5e1abbe5d2bb57a2b3cc5367161735dbf59dcd66d97e2",
+  "CmbHouses_Road_Lane_End_d4.gameplay.json": "fc4f3847190f7bf45b56dfdf008dd7f2bd260562a8004493d7ea04ffad0c0898",
+  "CmbHouses_Road_Lane_End_d6.gameplay.json": "3376a6cd4b3711b62bccddecb840763e5ecacaf034f8c8af81157761a85f21e1",
+  "CmbHouses_Road_Lane_Straight_d2.gameplay.json": "55cd5e3bd1369c3276276bf3990941c455546700ec5834ee32859998047fd6bd",
+  "CmbHouses_Road_Lane_Straight_d4.gameplay.json": "a2de616b4981f46b23d81b0cb43d8ac80343db3e6a98ff7ea8252b6cf2c6555c",
+  "CmbHouses_Road_Lane_Tee_d0.gameplay.json": "85f8d4dfcd80178713a39529fdf8e489da8eb40b88b686c7abbd2aa24b16df98",
+  "CmbHouses_Road_Lane_Tee_d2.gameplay.json": "af7349ec688b151e38fe47cebf54808b601e2ddc9523a3625faea08d163c0156",
+  "CmbHouses_Road_Lane_Tee_d4.gameplay.json": "8efae2859caf3cb2035a61a4b5b3cc9be5c7862e82463d71345ceaeda3b2a30f",
+  "CmbHouses_Road_Lane_Tee_d6.gameplay.json": "e7b61f7974dcec82471cda2708d6da644827b33ff4eefaa9601e0109dd600751",
+  "CmbHouses_StoneWall_d0.gameplay.json": "ea7bf71d89b3a374c473a9ee93404919dfa60695a522d8587bd9621a9168171b",
+  "CmbHouses_StoneWall_d2.gameplay.json": "16f37c3a4856e185ea416607b763614d463d053300416ae5d2615524b5699a95",
+  "CmbHouses_StoneWall_d4.gameplay.json": "55a54f6e89a9845328b2b69f2912e90471158d042325932a78c43e02eeb8231e",
+  "CmbHouses_StreetLamp_d0.gameplay.json": "cda3651c27b6c36d0f8170bf32a5b9e42498d452c3edc2306a84f81f83d777d7",
+  "CmbHouses_StreetLamp_d2.gameplay.json": "e35742f67ef2f544aeebe1f6c3fbb7844ecd19c477d46b057765875bff28483d",
+  "CmbHouses_StreetLamp_d4.gameplay.json": "745bb12eed96a4e1f078ca0b803235e814d8dc3db3d787027f6ebafabcc09363",
+  "CmbHouses_StreetLamp_d6.gameplay.json": "43a0434b69c348fe7a5bccbb19790a100b606f273c798ae109fafed8b25b2982"
+ }
+}

@@ -130,10 +130,10 @@ boat.cmb_hauled_2	keyscene.cmb_marina_ashore	boat	other	reuse	NineMileCreek Yard
 boat.cmb_hauled_3	keyscene.cmb_marina_ashore	boat	other	reuse	NineMileCreek Yard hulls on the hard (Art/Sprites/NineMileCreek/Yard hardA/B/C)	278	-114	5.0	ground	4	""	Art/Sprites/NineMileCreek/Yard hardA, hardB, hardC	Q7
 prop.cmb_car_park_lamp_1	keyscene.cmb_marina_ashore	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	206.5	-114	3.4	ground	4	[0.3, 0.3, 4.5]		
 prop.cmb_car_park_lamp_2	keyscene.cmb_marina_ashore	setPiece	A	missing	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	232.5	-114	3.4	ground	4	[0.3, 0.3, 4.5]		
-vehicle.cmb_marina_car_1	keyscene.cmb_marina_ashore	vehicle	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	210	-110	3.4	ground	0	""	candidates: road fleet kit (docs/art/rigs/road-fleet-kit), dually iso kit	Q12
-vehicle.cmb_marina_car_2	keyscene.cmb_marina_ashore	vehicle	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	216	-110	3.4	ground	0	""	candidates: road fleet kit (docs/art/rigs/road-fleet-kit), dually iso kit	Q12
-vehicle.cmb_marina_car_3	keyscene.cmb_marina_ashore	vehicle	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	222	-118	3.4	ground	4	""	candidates: road fleet kit (docs/art/rigs/road-fleet-kit), dually iso kit	Q12
-vehicle.cmb_marina_car_4	keyscene.cmb_marina_ashore	vehicle	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	228	-118	3.4	ground	4	""	candidates: road fleet kit (docs/art/rigs/road-fleet-kit), dually iso kit	Q12
+vehicle.cmb_marina_car_1	keyscene.cmb_marina_ashore	vehicle	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	210	-110	3.4	ground	0	""		Q12
+vehicle.cmb_marina_car_2	keyscene.cmb_marina_ashore	vehicle	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	216	-110	3.4	ground	0	""		Q12
+vehicle.cmb_marina_car_3	keyscene.cmb_marina_ashore	vehicle	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	222	-118	3.4	ground	4	""		Q12
+vehicle.cmb_marina_car_4	keyscene.cmb_marina_ashore	vehicle	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	228	-118	3.4	ground	4	""		Q12
 prop.cmb_picnic_table_1	keyscene.cmb_marina_ashore	setPiece	A	reuse	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	240	-123	3.4	ground	4	""	Art/Sprites/NineMileCreek/FuelStop/SetPiece_picnic.png or Wharf/Decor picnicTable	
 prop.cmb_picnic_table_2	keyscene.cmb_marina_ashore	setPiece	A	reuse	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	256	-123	3.4	ground	4	""	Art/Sprites/NineMileCreek/FuelStop/SetPiece_picnic.png or Wharf/Decor picnicTable	
 prop.cmb_bench_1	keyscene.cmb_marina_ashore	setPiece	A	reuse	CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)	195	-124.2	3.4	ground	4	""	Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_bench.png	
@@ -281,56 +281,56 @@ prop.cmb_swim_buoy_3	keyscene.cmb_north_beach	setPiece	D	missing	CmbShore (docs/
 prop.cmb_swim_buoy_4	keyscene.cmb_north_beach	setPiece	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D)	72	-242	0	water	4	[0.5, 0.5, 0.4]		
 prop.cmb_swim_buoy_5	keyscene.cmb_north_beach	setPiece	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D)	72	-234	0	water	4	[0.5, 0.5, 0.4]		
 prop.cmb_swim_buoy_6	keyscene.cmb_north_beach	setPiece	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D)	72	-226	0	water	4	[0.5, 0.5, 0.4]		
-structure.cmb_house_1	keyscene.cmb_village	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-120	-80	6	ground	0	[10, 8]		Q2
-structure.cmb_garage_1	keyscene.cmb_village	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-110.5	-80	6	ground	0	[5, 7]		Q2
-prop.cmb_mailbox_1	keyscene.cmb_village	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-117.8	-56	6.0	ground	4	""	candidate: NineMileCreek/Shore mailbox (look-rule check owed)	
-prop.cmb_front_fence_1	keyscene.cmb_village	setPiece	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-124	-73.5	6.0	ground	0	[6, 0.3, 1.0]		
-vehicle.cmb_house_car_1	keyscene.cmb_village	vehicle	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-120	-71	6.0	ground	0	""		Q12
-structure.cmb_house_2	keyscene.cmb_village	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-70	-64	6	ground	0	[10, 8]		Q2
-structure.cmb_garage_2	keyscene.cmb_village	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-60.5	-64	6	ground	0	[5, 7]		Q2
-prop.cmb_mailbox_2	keyscene.cmb_village	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-67.8	-43	6.0	ground	4	""	candidate: NineMileCreek/Shore mailbox (look-rule check owed)	
-prop.cmb_front_fence_2	keyscene.cmb_village	setPiece	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-74	-57.5	6.0	ground	0	[6, 0.3, 1.0]		
-vehicle.cmb_house_car_2	keyscene.cmb_village	vehicle	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-70	-55	6.0	ground	0	""		Q12
-structure.cmb_house_3	keyscene.cmb_village	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-40	-16	6	ground	4	[10, 8]		Q2
-structure.cmb_garage_3	keyscene.cmb_village	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-30.5	-16	6	ground	4	[5, 7]		Q2
-prop.cmb_mailbox_3	keyscene.cmb_village	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-37.8	-38	6.0	ground	0	""	candidate: NineMileCreek/Shore mailbox (look-rule check owed)	
-prop.cmb_front_fence_3	keyscene.cmb_village	setPiece	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-44	-22.5	6.0	ground	4	[6, 0.3, 1.0]		
-vehicle.cmb_house_car_3	keyscene.cmb_village	vehicle	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-40	-25	6.0	ground	4	""		Q12
-structure.cmb_house_4	keyscene.cmb_village	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-10	-58	6	ground	0	[10, 8]		Q2
-structure.cmb_garage_4	keyscene.cmb_village	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-0.5	-58	6	ground	0	[5, 7]		Q2
-prop.cmb_mailbox_4	keyscene.cmb_village	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-7.8	-34.5	6.0	ground	4	""	candidate: NineMileCreek/Shore mailbox (look-rule check owed)	
-prop.cmb_front_fence_4	keyscene.cmb_village	setPiece	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-14	-51.5	6.0	ground	0	[6, 0.3, 1.0]		
-vehicle.cmb_house_car_4	keyscene.cmb_village	vehicle	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-10	-49	6.0	ground	0	""		Q12
-structure.cmb_house_5	keyscene.cmb_village	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	20	-12	6	ground	4	[10, 8]		Q2
-structure.cmb_garage_5	keyscene.cmb_village	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	29.5	-12	6	ground	4	[5, 7]		Q2
-prop.cmb_mailbox_5	keyscene.cmb_village	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	22.2	-32	6.0	ground	0	""	candidate: NineMileCreek/Shore mailbox (look-rule check owed)	
-prop.cmb_front_fence_5	keyscene.cmb_village	setPiece	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	16	-18.5	6.0	ground	4	[6, 0.3, 1.0]		
-vehicle.cmb_house_car_5	keyscene.cmb_village	vehicle	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	20	-21	6.0	ground	4	""		Q12
+structure.cmb_house_1	keyscene.cmb_village	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	-120	-80	6	ground	0	[10, 8]		Q2
+structure.cmb_garage_1	keyscene.cmb_village	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	-110.5	-80	6	ground	0	[5, 7]		Q2
+prop.cmb_mailbox_1	keyscene.cmb_village	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	-117.8	-60.5	6.0	ground	0	""	NineMileCreek/Shore mailbox (NmcShorePieces mailbox), drawn through cmb-houses-kit	
+prop.cmb_front_fence_1	keyscene.cmb_village	setPiece	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	-124	-73.5	6.0	ground	0	[6, 0.3, 1.0]		
+vehicle.cmb_house_car_1	keyscene.cmb_village	vehicle	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	-120	-71	6.0	ground	0	""		Q12
+structure.cmb_house_2	keyscene.cmb_village	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	-70	-64	6	ground	0	[10, 8]		Q2
+structure.cmb_garage_2	keyscene.cmb_village	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	-60.5	-64	6	ground	0	[5, 7]		Q2
+prop.cmb_mailbox_2	keyscene.cmb_village	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	-67.8	-47.5	6.0	ground	0	""	NineMileCreek/Shore mailbox (NmcShorePieces mailbox), drawn through cmb-houses-kit	
+prop.cmb_front_fence_2	keyscene.cmb_village	setPiece	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	-74	-57.5	6.0	ground	0	[6, 0.3, 1.0]		
+vehicle.cmb_house_car_2	keyscene.cmb_village	vehicle	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	-70	-55	6.0	ground	0	""		Q12
+structure.cmb_house_3	keyscene.cmb_village	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	-40	-16	6	ground	4	[10, 8]		Q2
+structure.cmb_garage_3	keyscene.cmb_village	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	-30.5	-16	6	ground	4	[5, 7]		Q2
+prop.cmb_mailbox_3	keyscene.cmb_village	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	-37.8	-33.5	6.0	ground	4	""	NineMileCreek/Shore mailbox (NmcShorePieces mailbox), drawn through cmb-houses-kit	
+prop.cmb_front_fence_3	keyscene.cmb_village	setPiece	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	-44	-22.5	6.0	ground	4	[6, 0.3, 1.0]		
+vehicle.cmb_house_car_3	keyscene.cmb_village	vehicle	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	-40	-25	6.0	ground	4	""		Q12
+structure.cmb_house_4	keyscene.cmb_village	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	-10	-58	6	ground	0	[10, 8]		Q2
+structure.cmb_garage_4	keyscene.cmb_village	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	-0.5	-58	6	ground	0	[5, 7]		Q2
+prop.cmb_mailbox_4	keyscene.cmb_village	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	-7.8	-39.0	6.0	ground	0	""	NineMileCreek/Shore mailbox (NmcShorePieces mailbox), drawn through cmb-houses-kit	
+prop.cmb_front_fence_4	keyscene.cmb_village	setPiece	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	-14	-51.5	6.0	ground	0	[6, 0.3, 1.0]		
+vehicle.cmb_house_car_4	keyscene.cmb_village	vehicle	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	-10	-49	6.0	ground	0	""		Q12
+structure.cmb_house_5	keyscene.cmb_village	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	20	-12	6	ground	4	[10, 8]		Q2
+structure.cmb_garage_5	keyscene.cmb_village	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	29.5	-12	6	ground	4	[5, 7]		Q2
+prop.cmb_mailbox_5	keyscene.cmb_village	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	22.2	-27.5	6.0	ground	4	""	NineMileCreek/Shore mailbox (NmcShorePieces mailbox), drawn through cmb-houses-kit	
+prop.cmb_front_fence_5	keyscene.cmb_village	setPiece	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	16	-18.5	6.0	ground	4	[6, 0.3, 1.0]		
+vehicle.cmb_house_car_5	keyscene.cmb_village	vehicle	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	20	-21	6.0	ground	4	""		Q12
 structure.cmb_hall	keyscene.cmb_village	building	none	missing	none	-150	-50	6	ground	4	[22, 12]		Q13
 structure.cmb_church	keyscene.cmb_village	building	none	missing	none	-98	-30	6	ground	4	[10, 18]		Q13
-prop.cmb_street_lamp_01	keyscene.cmb_village	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-174.79	-80.21	6.0	ground	4	""	candidate: Art/Sprites/Utility/streetLamp.png (look-rule check owed)	
-prop.cmb_street_lamp_02	keyscene.cmb_village	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-132.31	-55.0	6.0	ground	4	""	candidate: Art/Sprites/Utility/streetLamp.png (look-rule check owed)	
-prop.cmb_street_lamp_03	keyscene.cmb_village	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-85.42	-40.48	6.0	ground	4	""	candidate: Art/Sprites/Utility/streetLamp.png (look-rule check owed)	
-prop.cmb_street_lamp_04	keyscene.cmb_village	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-37.65	-32.14	6.0	ground	4	""	candidate: Art/Sprites/Utility/streetLamp.png (look-rule check owed)	
-prop.cmb_street_lamp_05	keyscene.cmb_village	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	10.61	-27.11	6.0	ground	4	""	candidate: Art/Sprites/Utility/streetLamp.png (look-rule check owed)	
+prop.cmb_street_lamp_01	keyscene.cmb_village	setPiece	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	-174.79	-80.21	6.0	ground	4	""		
+prop.cmb_street_lamp_02	keyscene.cmb_village	setPiece	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	-132.31	-55.0	6.0	ground	4	""		
+prop.cmb_street_lamp_03	keyscene.cmb_village	setPiece	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	-85.42	-40.48	6.0	ground	4	""		
+prop.cmb_street_lamp_04	keyscene.cmb_village	setPiece	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	-37.65	-32.14	6.0	ground	4	""		
+prop.cmb_street_lamp_05	keyscene.cmb_village	setPiece	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	10.61	-27.11	6.0	ground	4	""		
 road.cmb_rocky_point_road	keyscene.cmb_village	setPiece	E	missing	road path kit v4 (docs/art/rigs/road-path-kit-v4), ground paint	-80	-46	6	ground	6	[5.8, 600]		
 road.cmb_fork_y	keyscene.cmb_fork	setPiece	E	missing	road path kit v4 (docs/art/rigs/road-path-kit-v4), ground paint	-200.3	-110	6	ground	0	[24, 24]		
 structure.cmb_store	keyscene.cmb_fork	building	none	missing	none	-180	-122	6	ground	2	[16, 10]		Q13
 prop.cmb_store_pump_1	keyscene.cmb_fork	setPiece	other	reuse	GasStation iso (docs/art/rigs/gas-station-rig)	-193	-119	6	ground	2	""	Art/Sprites/GasStation/Iso or NineMileCreek/FuelStop pumps (look-rule check owed)	
 prop.cmb_store_pump_2	keyscene.cmb_fork	setPiece	other	reuse	GasStation iso (docs/art/rigs/gas-station-rig)	-193	-125	6	ground	2	""	Art/Sprites/GasStation/Iso or NineMileCreek/FuelStop pumps (look-rule check owed)	
-prop.cmb_fork_sign	keyscene.cmb_fork	setPiece	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-195	-101	6	ground	4	[1.8, 0.2, 2.2]		Q1
+prop.cmb_fork_sign	keyscene.cmb_fork	setPiece	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	-195	-101	6	ground	4	[1.8, 0.2, 2.2]		Q1
 prop.cmb_fork_stop_sign	keyscene.cmb_fork	setPiece	other	reuse	NineMileCreek FuelStop stopSign	-196	-104	6	ground	3	""	Art/Sprites/NineMileCreek/FuelStop/SetPiece_stopSign.png	
-prop.cmb_fork_lamp_1	keyscene.cmb_fork	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-205.5	-112	6	ground	4	""	candidate: Art/Sprites/Utility/streetLamp.png (look-rule check owed)	
-prop.cmb_fork_lamp_2	keyscene.cmb_fork	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-193	-129	6	ground	4	""	candidate: Art/Sprites/Utility/streetLamp.png (look-rule check owed)	
-prop.cmb_south_farm_mailbox	keyscene.cmb_fork	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-203	-147.5	6	ground	6	""	candidate: NineMileCreek/Shore mailbox	
-prop.cmb_south_farm_gate	keyscene.cmb_fork	setPiece	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-212	-150	6	ground	6	[3.5, 0.2, 1.3]		
+prop.cmb_fork_lamp_1	keyscene.cmb_fork	setPiece	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	-205.5	-112	6	ground	6	""		
+prop.cmb_fork_lamp_2	keyscene.cmb_fork	setPiece	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	-193	-129	6	ground	2	""		
+prop.cmb_south_farm_mailbox	keyscene.cmb_fork	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	-204	-147.5	6	ground	6	""	NineMileCreek/Shore mailbox (NmcShorePieces mailbox), drawn through cmb-houses-kit	
+prop.cmb_south_farm_gate	keyscene.cmb_fork	setPiece	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	-212	-150	6	ground	6	[3.5, 0.2, 1.3]		
 road.cmb_south_farm_lane	keyscene.cmb_fork	setPiece	E	missing	road path kit v4 (docs/art/rigs/road-path-kit-v4), ground paint	-228	-150	6	ground	2	[3.5, 58]		
-structure.cmb_route_house_1	keyscene.cmb_route_91	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-172	-232	6	ground	2	[10, 8]		Q2
-structure.cmb_route_garage_1	keyscene.cmb_route_91	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-172	-241.5	6	ground	2	[7, 5]		Q2
-prop.cmb_route_mailbox_1	keyscene.cmb_route_91	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-189.54	-230	6.0	ground	2	""	candidate: NineMileCreek/Shore mailbox	
-structure.cmb_route_house_2	keyscene.cmb_route_91	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-222	-198	6	ground	6	[10, 8]		Q2
-structure.cmb_route_garage_2	keyscene.cmb_route_91	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-222	-207.5	6	ground	6	[7, 5]		Q2
-prop.cmb_route_mailbox_2	keyscene.cmb_route_91	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-198.48	-196	6.0	ground	6	""	candidate: NineMileCreek/Shore mailbox	
-plant.cmb_route_west_1	keyscene.cmb_route_91	plant	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-200.92	-241.24	6.0	ground	6	[2, 69.5]		
-plant.cmb_route_west_2	keyscene.cmb_route_91	plant	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)	-208.88	-160.55	6.0	ground	6	[2, 35.1]		
+structure.cmb_route_house_1	keyscene.cmb_route_91	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	-172	-232	6	ground	2	[10, 8]		Q2
+structure.cmb_route_garage_1	keyscene.cmb_route_91	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	-172	-241.5	6	ground	2	[7, 5]		Q2
+prop.cmb_route_mailbox_1	keyscene.cmb_route_91	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	-187.54	-230.0	6.0	ground	2	""	NineMileCreek/Shore mailbox (NmcShorePieces mailbox), drawn through cmb-houses-kit	
+structure.cmb_route_house_2	keyscene.cmb_route_91	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	-222	-198	6	ground	6	[10, 8]		Q2
+structure.cmb_route_garage_2	keyscene.cmb_route_91	building	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	-222	-207.5	6	ground	6	[7, 5]		Q2
+prop.cmb_route_mailbox_2	keyscene.cmb_route_91	setPiece	E	reuse	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	-200.48	-196.0	6.0	ground	6	""	NineMileCreek/Shore mailbox (NmcShorePieces mailbox), drawn through cmb-houses-kit	
+plant.cmb_route_west_1	keyscene.cmb_route_91	plant	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	-200.92	-241.24	6.0	ground	6	[2, 69.5]		
+plant.cmb_route_west_2	keyscene.cmb_route_91	plant	E	missing	CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)	-208.88	-160.55	6.0	ground	6	[2, 35.1]		
 road.cmb_route_91	keyscene.cmb_route_91	setPiece	E	missing	road path kit v4 (docs/art/rigs/road-path-kit-v4), ground paint	-193	-220	6	ground	0	[5.8, 170]		

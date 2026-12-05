@@ -1,0 +1,297 @@
+{
+ "schema": "hidden-harbours/cmb-houses-piece@1",
+ "generatedBy": "cmb-houses-kit/bake.cjs, CmbHousesPieces 1.0 (2026-12-05: Group E)",
+ "key": "CmbHouses_ForkSign",
+ "piece": "roadSign",
+ "kind": "cmbForkSign",
+ "name": "The direction board at the fork",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.cmb_fork"
+ ],
+ "ids": [
+  "prop.cmb_fork_sign"
+ ],
+ "kitPiece": false,
+ "reuses": null,
+ "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
+ "sprite": {
+  "file": "CmbHouses_ForkSign.png",
+  "w": 62,
+  "h": 65,
+  "pivotPx": [
+   31,
+   64
+  ],
+  "pivotUnity": [
+   0.5,
+   0.015385
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null,
+  "rowFacings": [
+   4
+  ],
+  "drawnAt": "the rows’ own facing"
+ },
+ "size": {
+  "w": 1.8,
+  "d": 0.2,
+  "h": 2.2,
+  "floor": 0
+ },
+ "bounds": {
+  "e": [
+   -0.93,
+   0.93
+  ],
+  "n": [
+   -0.432,
+   0.1
+  ],
+  "z": [
+   0,
+   2.737
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footprint": [
+  -0.9,
+  0.9,
+  -0.05,
+  0.12
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "a post",
+   "pts": [
+    [
+     -0.65,
+     0
+    ],
+    [
+     -0.55,
+     0
+    ],
+    [
+     -0.55,
+     0.1
+    ],
+    [
+     -0.65,
+     0.1
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "a post",
+   "pts": [
+    [
+     0.55,
+     0
+    ],
+    [
+     0.65,
+     0
+    ],
+    [
+     0.65,
+     0.1
+    ],
+    [
+     0.55,
+     0.1
+    ]
+   ]
+  }
+ ],
+ "decks": [],
+ "sort": {
+  "southEdgeM": 0,
+  "pivotYOffsetUnits": 0,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge, in the piece’s own frame before its facing. A row with its own SortY in the record overrides this."
+ },
+ "stations": [],
+ "options": {},
+ "boards": [
+  {
+   "id": "upper",
+   "face": "S",
+   "seen": true,
+   "words": null,
+   "waitingFor": "the place names on it (owner to confirm)",
+   "lettering": "none: the board is drawn blank; the names go on as a layer of their own over these corners once the owner gives them",
+   "cornersM": [
+    [
+     -0.9,
+     -0.04,
+     1.62
+    ],
+    [
+     0.9,
+     -0.04,
+     1.62
+    ],
+    [
+     0.9,
+     -0.04,
+     2.12
+    ],
+    [
+     -0.9,
+     -0.04,
+     2.12
+    ]
+   ],
+   "cornersPx": [
+    [
+     2.2,
+     25.111
+    ],
+    [
+     59.8,
+     25.111
+    ],
+    [
+     59.8,
+     12.854
+    ],
+    [
+     2.2,
+     12.854
+    ]
+   ]
+  },
+  {
+   "id": "lower",
+   "face": "S",
+   "seen": true,
+   "words": null,
+   "waitingFor": "the place names on it (owner to confirm)",
+   "lettering": "none: the board is drawn blank; the names go on as a layer of their own over these corners once the owner gives them",
+   "cornersM": [
+    [
+     -0.9,
+     -0.04,
+     1.04
+    ],
+    [
+     0.9,
+     -0.04,
+     1.04
+    ],
+    [
+     0.9,
+     -0.04,
+     1.54
+    ],
+    [
+     -0.9,
+     -0.04,
+     1.54
+    ]
+   ],
+   "cornersPx": [
+    [
+     2.2,
+     39.329
+    ],
+    [
+     59.8,
+     39.329
+    ],
+    [
+     59.8,
+     27.072
+    ],
+    [
+     2.2,
+     27.072
+    ]
+   ]
+  }
+ ],
+ "light": {
+  "emitters": [
+   "glow"
+  ],
+  "when": "dusk to dawn (the game’s lamp rule)",
+  "lights": [
+   {
+    "at": [
+     -0.504,
+     -0.34,
+     2.48
+    ],
+    "px": [
+     14.872,
+     10.2
+    ],
+    "colour": "#ffd9a0",
+    "intensity": 0.55,
+    "reachM": 3.2,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     0.504,
+     -0.34,
+     2.48
+    ],
+    "px": [
+     47.128,
+     10.2
+    ],
+    "colour": "#ffd9a0",
+    "intensity": 0.55,
+    "reachM": 3.2,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     -0.504,
+     -0.34,
+     1.9
+    ],
+    "px": [
+     14.872,
+     24.418
+    ],
+    "colour": "#ffd9a0",
+    "intensity": 0.55,
+    "reachM": 3.2,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     0.504,
+     -0.34,
+     1.9
+    ],
+    "px": [
+     47.128,
+     24.418
+    ],
+    "colour": "#ffd9a0",
+    "intensity": 0.55,
+    "reachM": 3.2,
+    "when": "night",
+    "castsShadows": true
+   }
+  ]
+ }
+}

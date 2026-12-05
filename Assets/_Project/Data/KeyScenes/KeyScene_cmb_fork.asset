@@ -169,7 +169,7 @@ MonoBehaviour:
   - Id: prop.cmb_fork_sign
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: roadSign
     State: 
     At: {x: -195, y: -101}
@@ -243,7 +243,7 @@ MonoBehaviour:
   - Id: prop.cmb_fork_lamp_1
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: streetLamp
     State: 
     At: {x: -205.5, y: -112}
@@ -253,7 +253,7 @@ MonoBehaviour:
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 4
+    Dir: 6
     HasSortY: 0
     SortY: 0
     Layer: raised
@@ -269,15 +269,13 @@ MonoBehaviour:
     - Key: cmb.artGroup
       Value: '"E"'
     - Key: cmb.status
-      Value: '"reuse"'
-    - Key: cmb.reuse
-      Value: '"candidate: Art/Sprites/Utility/streetLamp.png (look-rule check owed)"'
+      Value: '"missing"'
     - Key: cmb.ownerScene
       Value: '"keyscene.cmb_fork"'
   - Id: prop.cmb_fork_lamp_2
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: streetLamp
     State: 
     At: {x: -193, y: -129}
@@ -287,7 +285,7 @@ MonoBehaviour:
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 4
+    Dir: 2
     HasSortY: 0
     SortY: 0
     Layer: raised
@@ -303,18 +301,16 @@ MonoBehaviour:
     - Key: cmb.artGroup
       Value: '"E"'
     - Key: cmb.status
-      Value: '"reuse"'
-    - Key: cmb.reuse
-      Value: '"candidate: Art/Sprites/Utility/streetLamp.png (look-rule check owed)"'
+      Value: '"missing"'
     - Key: cmb.ownerScene
       Value: '"keyscene.cmb_fork"'
   - Id: prop.cmb_south_farm_mailbox
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: mailbox
     State: 
-    At: {x: -203, y: -147.5}
+    At: {x: -204, y: -147.5}
     Z: 6
     StandsOn: ground
     MountHost: 
@@ -339,13 +335,13 @@ MonoBehaviour:
     - Key: cmb.status
       Value: '"reuse"'
     - Key: cmb.reuse
-      Value: '"candidate: NineMileCreek/Shore mailbox"'
+      Value: '"NineMileCreek/Shore mailbox (NmcShorePieces mailbox), drawn through cmb-houses-kit"'
     - Key: cmb.ownerScene
       Value: '"keyscene.cmb_fork"'
   - Id: prop.cmb_south_farm_gate
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: farmGate
     State: 
     At: {x: -212, y: -150}

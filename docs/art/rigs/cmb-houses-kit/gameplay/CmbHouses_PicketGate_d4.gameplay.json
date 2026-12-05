@@ -1,0 +1,173 @@
+{
+ "schema": "hidden-harbours/cmb-houses-piece@1",
+ "generatedBy": "cmb-houses-kit/bake.cjs, CmbHousesPieces 1.0 (2026-12-05: Group E)",
+ "key": "CmbHouses_PicketGate_d4",
+ "piece": "picketGate",
+ "kind": "picketFence",
+ "name": "A picket fence and its gate",
+ "defType": "SetPieceDef",
+ "scenes": [],
+ "ids": [],
+ "kitPiece": true,
+ "reuses": null,
+ "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
+ "sprite": {
+  "file": "CmbHouses_PicketGate_d4.png",
+  "w": 102,
+  "h": 32,
+  "pivotPx": [
+   51,
+   31
+  ],
+  "pivotUnity": [
+   0.5,
+   0.03125
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null,
+  "rowFacings": [],
+  "drawnAt": "a kit piece: no row places it yet"
+ },
+ "size": {
+  "w": 3,
+  "d": 0.9,
+  "h": 1.1
+ },
+ "bounds": {
+  "e": [
+   -1.57,
+   1.57
+  ],
+  "n": [
+   -0.1,
+   0.13
+  ],
+  "z": [
+   0,
+   1.11
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footprint": [
+  -15,
+  15,
+  -0.2,
+  1
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the fence",
+   "pts": [
+    [
+     -1.5,
+     -0.02
+    ],
+    [
+     -0.9,
+     -0.02
+    ],
+    [
+     -0.9,
+     0.13
+    ],
+    [
+     -1.5,
+     0.13
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the fence",
+   "pts": [
+    [
+     0.9,
+     -0.02
+    ],
+    [
+     1.5,
+     -0.02
+    ],
+    [
+     1.5,
+     0.13
+    ],
+    [
+     0.9,
+     0.13
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the gate, shut (it opens: the station gate)",
+   "pts": [
+    [
+     -0.9,
+     -0.1
+    ],
+    [
+     0.9,
+     -0.1
+    ],
+    [
+     0.9,
+     0.13
+    ],
+    [
+     -0.9,
+     0.13
+    ]
+   ]
+  }
+ ],
+ "decks": [],
+ "sort": {
+  "southEdgeM": -0.1,
+  "pivotYOffsetUnits": -0.064,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge, in the piece’s own frame before its facing. A row with its own SortY in the record overrides this."
+ },
+ "stations": [
+  {
+   "id": "gate",
+   "verb": "open",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "stand": [
+    0,
+    -0.9
+   ],
+   "px": [
+    51,
+    31
+   ]
+  }
+ ],
+ "options": {
+  "len": 3,
+  "gate": [
+   0.6,
+   2.4
+  ]
+ },
+ "boards": [],
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}
