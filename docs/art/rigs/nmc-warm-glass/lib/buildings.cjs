@@ -48,14 +48,16 @@ function context(route) {
    glass shows in no facing is reported and gets no overlay) */
 function list() {
   const out = [
-    { name: 'NmcFishPlant_exterior', route: 'plant', key: 'fishPlant', opts: { doors: 'closed' }, folder: SPR + '/Buildings/NineMileCreek', label: 'the fish plant', lights: 'work' },
-    { name: 'NmcCommunityHall_exterior', route: 'plant', key: 'communityHall', opts: {}, folder: SPR + '/Buildings/NineMileCreek', label: 'the community hall' },
+    { name: 'NmcFishPlant_exterior', route: 'plant', key: 'fishPlant', opts: { doors: 'closed' }, folder: SPR + '/Buildings/NineMileCreek', label: 'the fish plant', lights: 'work', era: 'mid' },
+    { name: 'NmcCommunityHall_exterior', route: 'plant', key: 'communityHall', opts: {}, folder: SPR + '/Buildings/NineMileCreek', label: 'the community hall', era: 'rustic' },
   ];
-  for (const [key, label] of [['officeTrailer', 'the harbourmaster’s office trailer'], ['restaurant', 'the restaurant'], ['fishMarket', 'the fish market']])
-    out.push({ name: 'SetPiece_' + key, route: 'setPiece', key, folder: SPR + '/NineMileCreek/SetPieces', label });
+  // era (round 7), from each building's own age and look: the office trailer and the patio restaurant are 1960s-70s builds,
+  // the fish market an old buyer on the wharf
+  for (const [key, label, era] of [['officeTrailer', 'the harbourmaster’s office trailer', 'mid'], ['restaurant', 'the restaurant', 'mid'], ['fishMarket', 'the fish market', 'rustic']])
+    out.push({ name: 'SetPiece_' + key, route: 'setPiece', key, folder: SPR + '/NineMileCreek/SetPieces', label, era });
   for (const r of json(WH_RECORD).buildings)
-    out.push({ name: r.sheet.replace(/\.png$/, ''), route: 'wharf', key: r.key, record: r, folder: SPR + '/Buildings/NineMileCreek', label: r.key });
-  out.push({ name: 'SetPiece_shed', route: 'shipyard', key: 'shed', glass: 'sy.glass', folder: SPR + '/NineMileCreek/Yard', label: 'the shipyard’s boat shed', lights: 'work' });
+    out.push({ name: r.sheet.replace(/\.png$/, ''), route: 'wharf', key: r.key, record: r, folder: SPR + '/Buildings/NineMileCreek', label: r.key, era: 'rustic' });   // the old wharf sheds and buyers
+  out.push({ name: 'SetPiece_shed', route: 'shipyard', key: 'shed', glass: 'sy.glass', folder: SPR + '/NineMileCreek/Yard', label: 'the shipyard’s boat shed', lights: 'work', era: 'mid' });   // a corrugated steel work shed
   return out;
 }
 const dayFile = (b) => path.join(ROOT, b.folder, b.name + '.png');
@@ -82,13 +84,13 @@ function cellsOf(b, dayW, dayH) {
 function renderCell(b, c) {
   const ctx = context(b.route), WS = ctx.WeatherSky, DAY = WS.at(DAY_SKY), NIGHT = WS.at(NIGHT_SKY), CPL = ctx.CoastalPass && ctx.CoastalPass.light;
   if (b.route === 'plant') { const NF = ctx.NmcFishPlant, R = NF.render(b.key, c.dir, Object.assign({ sky: DAY, lit: 0 }, b.opts)), n = NF.relight(R.frame, NIGHT, { lit: 1 }), dark = NF.relight(R.frame, NIGHT, { lit: 0 });
-    return { w: R.w, h: R.h, ox: 0, oy: 0, day: R.rgba, night: n, dark, originPx: [R.frame.C.ox, R.frame.C.oy], glow: WG.glowOf(b.name, { w: R.w, h: R.h, rgba: n, frame: R.frame }, { lights: b.lights }) }; }
+    return { w: R.w, h: R.h, ox: 0, oy: 0, day: R.rgba, night: n, dark, originPx: [R.frame.C.ox, R.frame.C.oy], glow: WG.glowOf(b.name, { w: R.w, h: R.h, rgba: n, frame: R.frame }, { lights: b.lights, era: b.era }) }; }
   if (b.route === 'setPiece') { const T = json(SP_TODAY), P = T.pieces.find(p => p.key === b.key), V = c.variant >= 0 ? P.variants[c.variant] : P;
     const R = ctx.NmcSetPieces.render(b.key, c.dir, Object.assign({ sky: WS.at(T.bake.sky), lit: T.bake.lit, outline: T.bake.outline }, V.options)), n = ctx.NmcSetPieces.relight(R.frame, NIGHT, { lit: 1 }), dark = ctx.NmcSetPieces.relight(R.frame, NIGHT, { lit: 0 });
-    return { w: R.w, h: R.h, ox: 0, oy: 0, day: R.rgba, night: n, dark, originPx: [R.frame.C.ox, R.frame.C.oy], glow: WG.glowOf(b.name, { w: R.w, h: R.h, rgba: n, frame: R.frame }, { lights: b.lights }) }; }
+    return { w: R.w, h: R.h, ox: 0, oy: 0, day: R.rgba, night: n, dark, originPx: [R.frame.C.ox, R.frame.C.oy], glow: WG.glowOf(b.name, { w: R.w, h: R.h, rgba: n, frame: R.frame }, { lights: b.lights, era: b.era }) }; }
   if (b.route === 'wharf') { const WB = ctx.WharfBuilding2, opts = vm.runInContext(b.record.optionsJs, ctx), fr = WB.frame(c.dir, opts);
     const day = WB.relight(fr, CPL.skyOf(opts), { outline: !!opts.outline }), n = WB.relight(fr, NIGHT, { emit: () => 1, lights: [] }), dark = WB.relight(fr, NIGHT, { emit: () => 0, lights: [] });
-    return { w: fr.W, h: fr.H, ox: fr.x0, oy: fr.y0, day, night: n, dark, originPx: [fr.C.ox, fr.C.oy], glow: WG.glowOf(b.name, { w: fr.W, h: fr.H, rgba: n, frame: fr }, { lights: b.lights }) }; }
+    return { w: fr.W, h: fr.H, ox: fr.x0, oy: fr.y0, day, night: n, dark, originPx: [fr.C.ox, fr.C.oy], glow: WG.glowOf(b.name, { w: fr.W, h: fr.H, rgba: n, frame: fr }, { lights: b.lights, era: b.era }) }; }
   if (b.route === 'shipyard') { const T = json(SY_TODAY), W = ctx.WharfRig2, Y = ctx.NmcShipyard, p = Y.parts[b.key];
     const fr = W.frame(p.modelKey, { dir: c.dir, ppu: Y.PPU, season: 'summer', stage: 'weathered', tide: 0 }), day = W.view(fr, 'lit', WS.at(T.bake.sky), { outline: !!T.bake.outline });
     const n = W.view(fr, 'lit', NIGHT, {}), MI = fr.mdl.MI, gi = Array.isArray(MI) ? MI.indexOf(b.glass) : MI[b.glass], N = fr.w * fr.h, mask = new Uint8Array(N), keys = new Int32Array(N).fill(-1);

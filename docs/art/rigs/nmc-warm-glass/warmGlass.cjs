@@ -57,22 +57,40 @@ const LAMP_KINDS = {
 };
 const MARKER = { red: '#ff3a2a', green: '#2ee05a', white: '#ffffff', amber: '#ffb02a' };
 const STRING_COLOURS = ['#ffd08a'];   // a string's bulbs, repeating along it: all warm white unless a bake passes o.stringColours
-/* a lamp's kind from what its fitting is (the kit's face tag and emitter name, and its lens material) and where it is
-   (lights: 'work' for a site where work goes on at night, 'new' for a new build, otherwise the old town). Returns
-   { kind, colour, kindFrom, guessed? }: kindFrom says which rule chose it; guessed is set when no rule could tell. */
-function lampKind(L, lights) {
+// the building's era narrows the kinds (round 7): rustic and old buildings keep old light (a warm lamp, or sodium on a pole);
+// mid (a 1950s to 1970s diner, tavern or fish plant) sodium or fluorescent, warm lamps, one modest neon word; contemporary any
+const ERAS = ['rustic', 'mid', 'contemporary'];
+const ERA_KINDS = { rustic: ['incandescent', 'sodium', 'marker'], mid: ['sodium', 'fluorescent', 'incandescent', 'neon', 'marker'],
+  contemporary: Object.keys(LAMP_KINDS) };
+/* a lamp's kind from what its fitting is (the kit's face tag and emitter name, and its lens material), where it is (lights:
+   'work' for a site where work goes on at night, 'new' for a new build) and the building's era ('rustic' | 'mid' |
+   'contemporary'). Returns { kind, colour, kindFrom, guessed? }: kindFrom says which rule chose it; guessed is set when no
+   rule could tell. It never returns a kind the era refuses (ERA_KINDS): no metal halide or LED for rustic or mid, no neon
+   or fluorescent for rustic, sodium on a rustic building only on a pole. With no era it keeps the lights-only rules. */
+function lampKind(L, lights, era) {
   const t = String(L.fitting || '').toLowerCase(), m = String(L.material || '').toLowerCase(), e = String(L.emitter || '').toLowerCase(), sfx = e.split(':')[1] || '';
-  const at = (kind, why, colour) => ({ kind, colour: colour || LAMP_KINDS[kind], kindFrom: why + ' (' + (L.fitting || e || 'no tag') + ')' });
-  const placed = (why) => lights === 'new' ? at('led', why + ' on something new') : lights === 'work' ? at('metal_halide', why + ' where work goes on at night') : null;
-  if (/neon/.test(t + ' ' + m)) return at('neon', 'a neon fitting', L.neonColour);
-  if (/clearance|marker|nav\b|nav\.|beacon|anchor/.test(t)) { const c = Object.keys(MARKER).find(k => t.includes(k) || m.includes(k)) || 'white'; return at('marker', 'a marker light, ' + c + ' lens', MARKER[c]); }
-  if (/fluor|tube|canopy/.test(t)) return placed('a canopy or tube light') || at('fluorescent', 'a canopy or tube light');
-  if (/bulb|string|festoon/.test(t)) return placed('a string-light bulb') || at('incandescent', 'a string-light bulb');
-  if (/flood|intake|outbound|gable|dock|yard|pack|bay|mast|street|pole/.test(t + ' ' + sfx)) return placed('a flood') || at('sodium', 'a flood on the old waterfront');
-  if (sfx && sfx !== 'door' && sfx !== 'porch') return placed('a wall pack') || at('sodium', 'a wall pack on the old waterfront');
-  if (/door|porch|entry|public|staff|service/.test(t + ' ' + sfx)) return placed('a door lamp') || at('incandescent', 'a door or porch lamp');
-  if (/sign|name|board/.test(t)) return placed('a lamp over a sign') || at('incandescent', 'a lamp over a painted sign');
-  return Object.assign(placed('a lamp the kit does not name') || at('incandescent', 'a lamp the kit does not name'), { guessed: true });
+  const at = (kind, why, colour) => ({ kind, colour: colour || LAMP_KINDS[kind], kindFrom: why + (era ? ', ' + era : '') + ' (' + (L.fitting || e || 'no tag') + ')' });
+  const onPole = /pole|mast|street/.test(t + ' ' + sfx), work = lights === 'work', fresh = lights === 'new';
+  // what the fitting is
+  const cls = /neon/.test(t + ' ' + m) ? 'neon' : /clearance|marker|nav\b|nav\.|beacon|anchor/.test(t) ? 'marker' : /fluor|tube|canopy/.test(t) ? 'tube'
+    : /bulb|string|festoon/.test(t) ? 'bulb' : /flood|intake|outbound|gable|dock|yard|pack|bay|mast|street|pole/.test(t + ' ' + sfx) ? 'flood'
+    : (sfx && sfx !== 'door' && sfx !== 'porch') ? 'pack' : /door|porch|entry|public|staff|service/.test(t + ' ' + sfx) ? 'door' : /sign|name|board/.test(t) ? 'sign' : 'unknown';
+  const WHY = { neon: 'a neon fitting', marker: 'a marker light', tube: 'a canopy or tube light', bulb: 'a string-light bulb', flood: 'a flood', pack: 'a wall pack', door: 'a door or porch lamp', sign: 'a lamp over a painted sign', unknown: 'a lamp the kit does not name' };
+  let r;
+  if (cls === 'marker') { const c = Object.keys(MARKER).find(k => t.includes(k) || m.includes(k)) || 'white'; r = at('marker', 'a marker light, ' + c + ' lens', MARKER[c]); }
+  else if (cls === 'neon' && era !== 'rustic') r = at('neon', WHY.neon, L.neonColour);
+  else if (cls === 'bulb') r = at('incandescent', WHY.bulb);
+  else if (era === 'rustic') r = (cls === 'flood' || cls === 'pack') && onPole ? at('sodium', WHY[cls] + ' on a pole') : at('incandescent', cls === 'neon' ? 'a neon fitting, given a warm lamp instead' : WHY[cls] + ': a warm lamp');
+  else if (era === 'mid') r = cls === 'flood' || cls === 'pack' ? at('sodium', WHY[cls]) : cls === 'tube' || (cls === 'door' && work) ? at('fluorescent', WHY[cls] + (cls === 'door' ? ' on a work building' : '')) : at('incandescent', WHY[cls]);
+  else if (era === 'contemporary') r = cls === 'flood' || cls === 'pack' ? at(fresh ? 'led' : 'metal_halide', WHY[cls]) : cls === 'tube' ? at(fresh ? 'led' : 'fluorescent', WHY.tube) : at('led', WHY[cls]);
+  else { // no era: the lights-only rules of round 6
+    const placed = (why) => fresh ? at('led', why + ' on something new') : work ? at('metal_halide', why + ' where work goes on at night') : null;
+    r = cls === 'neon' ? at('neon', WHY.neon, L.neonColour) : cls === 'tube' ? placed(WHY.tube) || at('fluorescent', WHY.tube) : cls === 'flood' ? placed(WHY.flood) || at('sodium', 'a flood on the old waterfront')
+      : cls === 'pack' ? placed(WHY.pack) || at('sodium', 'a wall pack on the old waterfront') : placed(WHY[cls]) || at('incandescent', WHY[cls]); }
+  // the era's refusal, as a last guard: never a kind the era does not allow
+  if (era && ERA_KINDS[era] && !ERA_KINDS[era].includes(r.kind)) { const was = r.kind; r = at(era === 'rustic' ? 'incandescent' : was === 'led' ? 'fluorescent' : 'sodium', WHY[cls] + ' (' + was + ' refused for ' + era + ')'); }
+  if (era === 'rustic' && r.kind === 'sodium' && !onPole) r = at('incandescent', WHY[cls] + ': sodium only on a pole');
+  return cls === 'unknown' ? Object.assign(r, { guessed: true }) : r;
 }
 
 // FNV-1a, 32 bit: the deterministic choice per window
@@ -236,7 +254,8 @@ function lampsOf(w, h, isLamp) {
 const levelOfEmitter = (name) => !name ? 0 : name === 'rooflight' ? 2 : /^win(:|$)/.test(name) ? 1 : 0;
 /* from a CoastalPass light render { w, h, rgba, frame | fr }: the frame's emitter tags name the panes, its face ids key the
    windows; the frame's other emitters (lamp lenses, lanterns, sign lamps, string-light bulbs) are returned as lamp and
-   string records, never painted, each with its kind and light colour (lampKind; o.lights: 'work' | 'new' | the old town); a
+   string records, never painted, each with its kind and light colour (lampKind; o.lights: 'work' | 'new' | the old town; o.era: 'rustic' | 'mid' |
+   'contemporary', the building's era, which narrows the kinds); a
    fire is neither */
 function glowOf(id, R, o) {
   const fr = R.frame || R.fr, gb = fr.gb, EM = fr.mdl.EM, W = R.w, H = R.h, N = W * H, mask = new Uint8Array(N), keys = new Int32Array(N).fill(-1), other = new Uint8Array(N);
@@ -244,9 +263,11 @@ function glowOf(id, R, o) {
   const lv = EM.map(levelOfEmitter);
   for (let i = 0; i < N; i++) { if (!gb.a[i] || !R.rgba[i * 4 + 3]) continue; const e = gb.em[i]; if (!e) continue; if (lv[e]) { mask[i] = lv[e]; keys[i] = gb.fid ? gb.fid[i] : -1; } else other[i] = 1; }
   const g = paint(id, W, H, mask, Object.assign({ keys, rgba: R.rgba }, o));
-  const S = stringsOf(frameLamps(fr, other)), lights = (o && o.lights) || 'old';
-  g.lamps = S.lamps.map(L => Object.assign(L, lampKind(L, lights)));
-  g.strings = S.strings.map(T => { const k = lampKind(T, lights); return Object.assign(T, { kind: k.kind, colours: ((o && o.stringColours) || STRING_COLOURS).slice(), kindFrom: k.kindFrom }); });
+  const S = stringsOf(frameLamps(fr, other)), lights = (o && o.lights) || 'old', era = (o && o.era) || null;
+  if (era && !ERAS.includes(era)) throw new Error('warmGlass: era must be one of ' + ERAS.join(', ') + ', not ' + era);
+  g.era = era;
+  g.lamps = S.lamps.map(L => Object.assign(L, lampKind(L, lights, era)));
+  g.strings = S.strings.map(T => { const k = lampKind(T, lights, era); return Object.assign(T, { kind: k.kind, colours: ((o && o.stringColours) || STRING_COLOURS).slice(), kindFrom: k.kindFrom }); });
   return g;
 }
 /* from a pane mask you already have (e.g. a material's pixels in a rig with no emitters) */
@@ -265,4 +286,4 @@ function fromPictures(id, day, night, o) {
     const g = paint(id, day.w, day.h, mask, { rgba: n }); g.lamps = lampsOf(day.w, day.h, other); return g; }
   return paint(id, day.w, day.h, mask, { rgba: n });
 }
-module.exports = { RAMP, HEXES, WARM_FROM, STEPS, TREAT, BLIND_DEPTH, GAP, MIN_CURTAIN, MIN_BLIND, PARTED_W, PARTED_K, DRAPE_H, UNFRAMED, SPECK_MIN, LAMP_TOUCH, LAMP_KINDS, MARKER, STRING_COLOURS, lampKind, STRING_MIN, STRING_BULB, STRING_GAP, STRING_TOL, fnv, bandOf, bandsFor, paint, frameLamps, stringsOf, isFire, lampsOf, glowOf, fromMask, fromPictures, isLit, levelOfEmitter };
+module.exports = { RAMP, HEXES, WARM_FROM, STEPS, TREAT, BLIND_DEPTH, GAP, MIN_CURTAIN, MIN_BLIND, PARTED_W, PARTED_K, DRAPE_H, UNFRAMED, SPECK_MIN, LAMP_TOUCH, LAMP_KINDS, MARKER, STRING_COLOURS, ERAS, ERA_KINDS, lampKind, STRING_MIN, STRING_BULB, STRING_GAP, STRING_TOL, fnv, bandOf, bandsFor, paint, frameLamps, stringsOf, isFire, lampsOf, glowOf, fromMask, fromPictures, isLit, levelOfEmitter };
