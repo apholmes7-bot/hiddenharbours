@@ -1,0 +1,338 @@
+fileFormatVersion: 2
+guid: cd5cc78d43558172c449baca5991a871
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7370347587207819637
+    second: Village_structure.nmc_cold_store_d0_glow
+  - first:
+      213: 1786708039615633877
+    second: Village_structure.nmc_cold_store_d1_glow
+  - first:
+      213: -6232656343512943279
+    second: Village_structure.nmc_cold_store_d2_glow
+  - first:
+      213: 1597585485232876930
+    second: Village_structure.nmc_cold_store_d3_glow
+  - first:
+      213: -3856094564666470293
+    second: Village_structure.nmc_cold_store_d4_glow
+  - first:
+      213: 5295593839468325993
+    second: Village_structure.nmc_cold_store_d5_glow
+  - first:
+      213: -5416891467464302696
+    second: Village_structure.nmc_cold_store_d6_glow
+  - first:
+      213: 4253906022260596151
+    second: Village_structure.nmc_cold_store_d7_glow
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Village_structure.nmc_cold_store_d0_glow
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 629
+        width: 714
+        height: 629
+      alignment: 9
+      pivot: {x: 0.5, y: 0.36565977}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05e30ab31ab9783d048c48c92b13c1ff
+      internalID: 7370347587207819637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Village_structure.nmc_cold_store_d1_glow
+      rect:
+        serializedVersion: 2
+        x: 714
+        y: 629
+        width: 714
+        height: 629
+      alignment: 9
+      pivot: {x: 0.5, y: 0.36565977}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29fa8f299c70fc054e42ff48988f8441
+      internalID: 1786708039615633877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Village_structure.nmc_cold_store_d2_glow
+      rect:
+        serializedVersion: 2
+        x: 1428
+        y: 629
+        width: 714
+        height: 629
+      alignment: 9
+      pivot: {x: 0.5, y: 0.36565977}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dfc0b3a54a741e6949de9959aa9221ac
+      internalID: -6232656343512943279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Village_structure.nmc_cold_store_d3_glow
+      rect:
+        serializedVersion: 2
+        x: 2142
+        y: 629
+        width: 714
+        height: 629
+      alignment: 9
+      pivot: {x: 0.5, y: 0.36565977}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5701a7b4f041d9e2112e2e5ca5d6976
+      internalID: 1597585485232876930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Village_structure.nmc_cold_store_d4_glow
+      rect:
+        serializedVersion: 2
+        x: 2856
+        y: 629
+        width: 714
+        height: 629
+      alignment: 9
+      pivot: {x: 0.5, y: 0.36565977}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e26ec8ff9da25a3ca168abd9ad4ae66
+      internalID: -3856094564666470293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Village_structure.nmc_cold_store_d5_glow
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 714
+        height: 629
+      alignment: 9
+      pivot: {x: 0.5, y: 0.36565977}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a56d2987ebc2152566f53ab5722651c6
+      internalID: 5295593839468325993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Village_structure.nmc_cold_store_d6_glow
+      rect:
+        serializedVersion: 2
+        x: 714
+        y: 0
+        width: 714
+        height: 629
+      alignment: 9
+      pivot: {x: 0.5, y: 0.36565977}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8358faf676ee504c2b47172f7cd26e4
+      internalID: -5416891467464302696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Village_structure.nmc_cold_store_d7_glow
+      rect:
+        serializedVersion: 2
+        x: 1428
+        y: 0
+        width: 714
+        height: 629
+      alignment: 9
+      pivot: {x: 0.5, y: 0.36565977}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 247f7c6f89e55fdc1e4b67b0ded06aac
+      internalID: 4253906022260596151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 3bd068be8a74736c9f07df45d7522421
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Village_structure.nmc_cold_store_d0_glow: 7370347587207819637
+      Village_structure.nmc_cold_store_d1_glow: 1786708039615633877
+      Village_structure.nmc_cold_store_d2_glow: -6232656343512943279
+      Village_structure.nmc_cold_store_d3_glow: 1597585485232876930
+      Village_structure.nmc_cold_store_d4_glow: -3856094564666470293
+      Village_structure.nmc_cold_store_d5_glow: 5295593839468325993
+      Village_structure.nmc_cold_store_d6_glow: -5416891467464302696
+      Village_structure.nmc_cold_store_d7_glow: 4253906022260596151
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

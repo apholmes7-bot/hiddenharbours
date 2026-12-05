@@ -1,0 +1,146 @@
+{
+ "schema": "hidden-harbours/nmc-lamps@1",
+ "piece": "NmcWharf_shed_marie",
+ "label": "structure.nmc_shed_marie",
+ "day": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_marie.png",
+ "glow": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_shed_marie_glow.png",
+ "ppu": 32,
+ "era": "rustic",
+ "note": "The lamps and string lights of this piece. Its night picture (the _glow overlay) paints warm window glass and nothing else; the game lights each lamp and string listed here.",
+ "frame": "metres in the piece’s own model frame: the origin is the piece’s ground point, which is each cell’s sprite pivot (the bake checks that the origin projects onto every pivot); x and y run across the ground along the kit’s model axes and turn with the piece; height is metres above the ground. atPx is the lamp’s centre in picture pixels (top-left origin) in that cell; fromPivotPx is atPx minus the sprite pivot (x right, y down; 32 px per metre on screen); shows is false where the building hides the lamp in that facing. A string light is its two end bulbs (ends, each with metres and height, and atPx / fromPivotPx per cell for both) and its bulb count: the bulbs hang evenly from one end to the other, the middle sagMetres below the straight line between the ends; shows is true where any of its bulbs shows. kind is the lamp’s kind (sodium, metal_halide, led, fluorescent, incandescent, neon, marker) and colour the hex of the light it casts; a string has colours, a list that repeats bulb by bulb along it. fitting is the kit’s own name for the fitting, kindFrom the rule that chose the kind. The art never paints the light. era is the building’s era (rustic, mid or contemporary), which narrows the kinds: no metal halide or LED for rustic or mid, no neon or fluorescent for rustic, sodium on a rustic building only on a pole.",
+ "lamps": [
+  {
+   "id": "lamp.0",
+   "emitter": "lamp:door",
+   "fitting": "entry.lamp",
+   "kind": "incandescent",
+   "colour": "#ffbd6e",
+   "kindFrom": "a door or porch lamp: a warm lamp, rustic (entry.lamp)",
+   "metres": [
+    0,
+    3.88
+   ],
+   "height": 2.93,
+   "sizeMetres": [
+    0.14,
+    0.1,
+    0.06
+   ],
+   "cells": [
+    {
+     "cell": 0,
+     "rigDir": 0,
+     "sprite": "Village_structure.nmc_shed_marie_d0",
+     "atPx": [
+      157,
+      109.5
+     ],
+     "fromPivotPx": [
+      0,
+      -151.5
+     ],
+     "shows": false
+    },
+    {
+     "cell": 1,
+     "rigDir": 7,
+     "sprite": "Village_structure.nmc_shed_marie_d1",
+     "atPx": [
+      558.7,
+      132.8
+     ],
+     "fromPivotPx": [
+      87.7,
+      -128.2
+     ],
+     "shows": false
+    },
+    {
+     "cell": 2,
+     "rigDir": 6,
+     "sprite": "Village_structure.nmc_shed_marie_d2",
+     "atPx": [
+      909,
+      189.2
+     ],
+     "fromPivotPx": [
+      124,
+      -71.8
+     ],
+     "shows": false
+    },
+    {
+     "cell": 3,
+     "rigDir": 5,
+     "sprite": "Village_structure.nmc_shed_marie_d3",
+     "atPx": [
+      1186.7,
+      245.5
+     ],
+     "fromPivotPx": [
+      87.7,
+      -15.5
+     ],
+     "shows": true
+    },
+    {
+     "cell": 4,
+     "rigDir": 4,
+     "sprite": "Village_structure.nmc_shed_marie_d4",
+     "atPx": [
+      1413,
+      268.9
+     ],
+     "fromPivotPx": [
+      0,
+      7.9
+     ],
+     "shows": true
+    },
+    {
+     "cell": 5,
+     "rigDir": 3,
+     "sprite": "Village_structure.nmc_shed_marie_d5",
+     "atPx": [
+      1639.3,
+      245.5
+     ],
+     "fromPivotPx": [
+      -87.7,
+      -15.5
+     ],
+     "shows": true
+    },
+    {
+     "cell": 6,
+     "rigDir": 2,
+     "sprite": "Village_structure.nmc_shed_marie_d6",
+     "atPx": [
+      1917,
+      189.2
+     ],
+     "fromPivotPx": [
+      -124,
+      -71.8
+     ],
+     "shows": false
+    },
+    {
+     "cell": 7,
+     "rigDir": 1,
+     "sprite": "Village_structure.nmc_shed_marie_d7",
+     "atPx": [
+      2267.3,
+      132.8
+     ],
+     "fromPivotPx": [
+      -87.7,
+      -128.2
+     ],
+     "shows": false
+    }
+   ]
+  }
+ ],
+ "strings": []
+}

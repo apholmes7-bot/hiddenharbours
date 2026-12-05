@@ -1,0 +1,938 @@
+{
+ "schema": "hidden-harbours/nmc-lamps@1",
+ "piece": "SetPiece_officeTrailer",
+ "label": "the harbourmaster’s office trailer",
+ "day": "Assets/_Project/Art/Sprites/NineMileCreek/SetPieces/SetPiece_officeTrailer.png",
+ "glow": "Assets/_Project/Art/Sprites/NineMileCreek/SetPieces/SetPiece_officeTrailer_glow.png",
+ "ppu": 32,
+ "era": "mid",
+ "note": "The lamps and string lights of this piece. Its night picture (the _glow overlay) paints warm window glass and nothing else; the game lights each lamp and string listed here.",
+ "frame": "metres in the piece’s own model frame: the origin is the piece’s ground point, which is each cell’s sprite pivot (the bake checks that the origin projects onto every pivot); x and y run across the ground along the kit’s model axes and turn with the piece; height is metres above the ground. atPx is the lamp’s centre in picture pixels (top-left origin) in that cell; fromPivotPx is atPx minus the sprite pivot (x right, y down; 32 px per metre on screen); shows is false where the building hides the lamp in that facing. A string light is its two end bulbs (ends, each with metres and height, and atPx / fromPivotPx per cell for both) and its bulb count: the bulbs hang evenly from one end to the other, the middle sagMetres below the straight line between the ends; shows is true where any of its bulbs shows. kind is the lamp’s kind (sodium, metal_halide, led, fluorescent, incandescent, neon, marker) and colour the hex of the light it casts; a string has colours, a list that repeats bulb by bulb along it. fitting is the kit’s own name for the fitting, kindFrom the rule that chose the kind. The art never paints the light. era is the building’s era (rustic, mid or contemporary), which narrows the kinds: no metal halide or LED for rustic or mid, no neon or fluorescent for rustic, sodium on a rustic building only on a pole.",
+ "lamps": [
+  {
+   "id": "lamp.0",
+   "emitter": "lamp",
+   "fitting": "clearance",
+   "kind": "marker",
+   "colour": "#ffb02a",
+   "kindFrom": "a marker light, amber lens, mid (clearance)",
+   "metres": [
+    -3.94,
+    -0.8
+   ],
+   "height": 2.97,
+   "sizeMetres": [
+    0.06,
+    0.1,
+    0.06
+   ],
+   "cells": [
+    {
+     "cell": 0,
+     "rigDir": 0,
+     "sprite": "SetPiece_officeTrailer_0",
+     "atPx": [
+      56.9,
+      69.8
+     ],
+     "fromPivotPx": [
+      -126.1,
+      -56.2
+     ],
+     "shows": true
+    },
+    {
+     "cell": 1,
+     "rigDir": 7,
+     "sprite": "SetPiece_officeTrailer_1",
+     "atPx": [
+      341.7,
+      62.6
+     ],
+     "fromPivotPx": [
+      -107.3,
+      -118.4
+     ],
+     "shows": true
+    },
+    {
+     "cell": 2,
+     "rigDir": 6,
+     "sprite": "SetPiece_officeTrailer_2",
+     "atPx": [
+      649.4,
+      24.3
+     ],
+     "fromPivotPx": [
+      -25.6,
+      -153.7
+     ],
+     "shows": true
+    },
+    {
+     "cell": 3,
+     "rigDir": 5,
+     "sprite": "SetPiece_officeTrailer_3",
+     "atPx": [
+      1146.1,
+      5.4
+     ],
+     "fromPivotPx": [
+      71.1,
+      -141.6
+     ],
+     "shows": true
+    },
+    {
+     "cell": 4,
+     "rigDir": 4,
+     "sprite": "SetPiece_officeTrailer_4",
+     "atPx": [
+      1533.1,
+      9.9
+     ],
+     "fromPivotPx": [
+      126.1,
+      -89.1
+     ],
+     "shows": true
+    },
+    {
+     "cell": 5,
+     "rigDir": 3,
+     "sprite": "SetPiece_officeTrailer_5",
+     "atPx": [
+      1821.3,
+      125
+     ],
+     "fromPivotPx": [
+      107.3,
+      -27
+     ],
+     "shows": true
+    },
+    {
+     "cell": 6,
+     "rigDir": 2,
+     "sprite": "SetPiece_officeTrailer_6",
+     "atPx": [
+      2045.6,
+      168.4
+     ],
+     "fromPivotPx": [
+      25.6,
+      8.4
+     ],
+     "shows": true
+    },
+    {
+     "cell": 7,
+     "rigDir": 1,
+     "sprite": "SetPiece_officeTrailer_7",
+     "atPx": [
+      2310.9,
+      148.3
+     ],
+     "fromPivotPx": [
+      -71.1,
+      -3.7
+     ],
+     "shows": true
+    }
+   ]
+  },
+  {
+   "id": "lamp.1",
+   "emitter": "lamp",
+   "fitting": "clearance",
+   "kind": "marker",
+   "colour": "#ffb02a",
+   "kindFrom": "a marker light, amber lens, mid (clearance)",
+   "metres": [
+    -3.94,
+    -0.1
+   ],
+   "height": 2.97,
+   "sizeMetres": [
+    0.06,
+    0.1,
+    0.06
+   ],
+   "cells": [
+    {
+     "cell": 0,
+     "rigDir": 0,
+     "sprite": "SetPiece_officeTrailer_0",
+     "atPx": [
+      56.9,
+      55.4
+     ],
+     "fromPivotPx": [
+      -126.1,
+      -70.6
+     ],
+     "shows": true
+    },
+    {
+     "cell": 1,
+     "rigDir": 7,
+     "sprite": "SetPiece_officeTrailer_1",
+     "atPx": [
+      357.6,
+      52.5
+     ],
+     "fromPivotPx": [
+      -91.4,
+      -128.5
+     ],
+     "shows": true
+    },
+    {
+     "cell": 2,
+     "rigDir": 6,
+     "sprite": "SetPiece_officeTrailer_2",
+     "atPx": [
+      671.8,
+      24.3
+     ],
+     "fromPivotPx": [
+      -3.2,
+      -153.7
+     ],
+     "shows": true
+    },
+    {
+     "cell": 3,
+     "rigDir": 5,
+     "sprite": "SetPiece_officeTrailer_3",
+     "atPx": [
+      1161.9,
+      15.5
+     ],
+     "fromPivotPx": [
+      86.9,
+      -131.5
+     ],
+     "shows": true
+    },
+    {
+     "cell": 4,
+     "rigDir": 4,
+     "sprite": "SetPiece_officeTrailer_4",
+     "atPx": [
+      1533.1,
+      24.3
+     ],
+     "fromPivotPx": [
+      126.1,
+      -74.7
+     ],
+     "shows": true
+    },
+    {
+     "cell": 5,
+     "rigDir": 3,
+     "sprite": "SetPiece_officeTrailer_5",
+     "atPx": [
+      1805.4,
+      135.2
+     ],
+     "fromPivotPx": [
+      91.4,
+      -16.8
+     ],
+     "shows": true
+    },
+    {
+     "cell": 6,
+     "rigDir": 2,
+     "sprite": "SetPiece_officeTrailer_6",
+     "atPx": [
+      2023.2,
+      168.4
+     ],
+     "fromPivotPx": [
+      3.2,
+      8.4
+     ],
+     "shows": true
+    },
+    {
+     "cell": 7,
+     "rigDir": 1,
+     "sprite": "SetPiece_officeTrailer_7",
+     "atPx": [
+      2295.1,
+      138.1
+     ],
+     "fromPivotPx": [
+      -86.9,
+      -13.9
+     ],
+     "shows": true
+    }
+   ]
+  },
+  {
+   "id": "lamp.2",
+   "emitter": "lamp",
+   "fitting": "clearance",
+   "kind": "marker",
+   "colour": "#ffb02a",
+   "kindFrom": "a marker light, amber lens, mid (clearance)",
+   "metres": [
+    -3.94,
+    0.1
+   ],
+   "height": 2.97,
+   "sizeMetres": [
+    0.06,
+    0.1,
+    0.06
+   ],
+   "cells": [
+    {
+     "cell": 0,
+     "rigDir": 0,
+     "sprite": "SetPiece_officeTrailer_0",
+     "atPx": [
+      56.9,
+      51.3
+     ],
+     "fromPivotPx": [
+      -126.1,
+      -74.7
+     ],
+     "shows": true
+    },
+    {
+     "cell": 1,
+     "rigDir": 7,
+     "sprite": "SetPiece_officeTrailer_1",
+     "atPx": [
+      362.1,
+      49.5
+     ],
+     "fromPivotPx": [
+      -86.9,
+      -131.5
+     ],
+     "shows": true
+    },
+    {
+     "cell": 2,
+     "rigDir": 6,
+     "sprite": "SetPiece_officeTrailer_2",
+     "atPx": [
+      678.2,
+      24.3
+     ],
+     "fromPivotPx": [
+      3.2,
+      -153.7
+     ],
+     "shows": true
+    },
+    {
+     "cell": 3,
+     "rigDir": 5,
+     "sprite": "SetPiece_officeTrailer_3",
+     "atPx": [
+      1166.4,
+      18.5
+     ],
+     "fromPivotPx": [
+      91.4,
+      -128.5
+     ],
+     "shows": true
+    },
+    {
+     "cell": 4,
+     "rigDir": 4,
+     "sprite": "SetPiece_officeTrailer_4",
+     "atPx": [
+      1533.1,
+      28.4
+     ],
+     "fromPivotPx": [
+      126.1,
+      -70.6
+     ],
+     "shows": true
+    },
+    {
+     "cell": 5,
+     "rigDir": 3,
+     "sprite": "SetPiece_officeTrailer_5",
+     "atPx": [
+      1800.9,
+      138.1
+     ],
+     "fromPivotPx": [
+      86.9,
+      -13.9
+     ],
+     "shows": true
+    },
+    {
+     "cell": 6,
+     "rigDir": 2,
+     "sprite": "SetPiece_officeTrailer_6",
+     "atPx": [
+      2016.8,
+      168.4
+     ],
+     "fromPivotPx": [
+      -3.2,
+      8.4
+     ],
+     "shows": true
+    },
+    {
+     "cell": 7,
+     "rigDir": 1,
+     "sprite": "SetPiece_officeTrailer_7",
+     "atPx": [
+      2290.6,
+      135.2
+     ],
+     "fromPivotPx": [
+      -91.4,
+      -16.8
+     ],
+     "shows": true
+    }
+   ]
+  },
+  {
+   "id": "lamp.3",
+   "emitter": "lamp",
+   "fitting": "clearance",
+   "kind": "marker",
+   "colour": "#ffb02a",
+   "kindFrom": "a marker light, amber lens, mid (clearance)",
+   "metres": [
+    -3.94,
+    0.8
+   ],
+   "height": 2.97,
+   "sizeMetres": [
+    0.06,
+    0.1,
+    0.06
+   ],
+   "cells": [
+    {
+     "cell": 0,
+     "rigDir": 0,
+     "sprite": "SetPiece_officeTrailer_0",
+     "atPx": [
+      56.9,
+      36.9
+     ],
+     "fromPivotPx": [
+      -126.1,
+      -89.1
+     ],
+     "shows": true
+    },
+    {
+     "cell": 1,
+     "rigDir": 7,
+     "sprite": "SetPiece_officeTrailer_1",
+     "atPx": [
+      377.9,
+      39.4
+     ],
+     "fromPivotPx": [
+      -71.1,
+      -141.6
+     ],
+     "shows": true
+    },
+    {
+     "cell": 2,
+     "rigDir": 6,
+     "sprite": "SetPiece_officeTrailer_2",
+     "atPx": [
+      700.6,
+      24.3
+     ],
+     "fromPivotPx": [
+      25.6,
+      -153.7
+     ],
+     "shows": true
+    },
+    {
+     "cell": 3,
+     "rigDir": 5,
+     "sprite": "SetPiece_officeTrailer_3",
+     "atPx": [
+      1182.3,
+      28.6
+     ],
+     "fromPivotPx": [
+      107.3,
+      -118.4
+     ],
+     "shows": true
+    },
+    {
+     "cell": 4,
+     "rigDir": 4,
+     "sprite": "SetPiece_officeTrailer_4",
+     "atPx": [
+      1533.1,
+      42.8
+     ],
+     "fromPivotPx": [
+      126.1,
+      -56.2
+     ],
+     "shows": true
+    },
+    {
+     "cell": 5,
+     "rigDir": 3,
+     "sprite": "SetPiece_officeTrailer_5",
+     "atPx": [
+      1785.1,
+      148.3
+     ],
+     "fromPivotPx": [
+      71.1,
+      -3.7
+     ],
+     "shows": true
+    },
+    {
+     "cell": 6,
+     "rigDir": 2,
+     "sprite": "SetPiece_officeTrailer_6",
+     "atPx": [
+      1994.4,
+      168.4
+     ],
+     "fromPivotPx": [
+      -25.6,
+      8.4
+     ],
+     "shows": true
+    },
+    {
+     "cell": 7,
+     "rigDir": 1,
+     "sprite": "SetPiece_officeTrailer_7",
+     "atPx": [
+      2274.7,
+      125
+     ],
+     "fromPivotPx": [
+      -107.3,
+      -27
+     ],
+     "shows": true
+    }
+   ]
+  },
+  {
+   "id": "lamp.4",
+   "emitter": "lamp",
+   "fitting": "sign.lens",
+   "kind": "incandescent",
+   "colour": "#ffbd6e",
+   "kindFrom": "a lamp over a painted sign, mid (sign.lens)",
+   "metres": [
+    -1.65,
+    1.54
+   ],
+   "height": 2.59,
+   "sizeMetres": [
+    0.14,
+    0.1,
+    0.03
+   ],
+   "cells": [
+    {
+     "cell": 0,
+     "rigDir": 0,
+     "sprite": "SetPiece_officeTrailer_0",
+     "atPx": [
+      130.2,
+      30.9
+     ],
+     "fromPivotPx": [
+      -52.8,
+      -95.1
+     ],
+     "shows": false
+    },
+    {
+     "cell": 1,
+     "rigDir": 7,
+     "sprite": "SetPiece_officeTrailer_1",
+     "atPx": [
+      446.6,
+      71.2
+     ],
+     "fromPivotPx": [
+      -2.4,
+      -109.8
+     ],
+     "shows": false
+    },
+    {
+     "cell": 2,
+     "rigDir": 6,
+     "sprite": "SetPiece_officeTrailer_2",
+     "atPx": [
+      724.4,
+      80.7
+     ],
+     "fromPivotPx": [
+      49.4,
+      -97.3
+     ],
+     "shows": true
+    },
+    {
+     "cell": 3,
+     "rigDir": 5,
+     "sprite": "SetPiece_officeTrailer_3",
+     "atPx": [
+      1147.3,
+      82.1
+     ],
+     "fromPivotPx": [
+      72.3,
+      -64.9
+     ],
+     "shows": false
+    },
+    {
+     "cell": 4,
+     "rigDir": 4,
+     "sprite": "SetPiece_officeTrailer_4",
+     "atPx": [
+      1459.8,
+      67.4
+     ],
+     "fromPivotPx": [
+      52.8,
+      -31.6
+     ],
+     "shows": true
+    },
+    {
+     "cell": 5,
+     "rigDir": 3,
+     "sprite": "SetPiece_officeTrailer_5",
+     "atPx": [
+      1716.4,
+      135.1
+     ],
+     "fromPivotPx": [
+      2.4,
+      -16.9
+     ],
+     "shows": false
+    },
+    {
+     "cell": 6,
+     "rigDir": 2,
+     "sprite": "SetPiece_officeTrailer_6",
+     "atPx": [
+      1970.6,
+      130.6
+     ],
+     "fromPivotPx": [
+      -49.4,
+      -29.4
+     ],
+     "shows": false
+    },
+    {
+     "cell": 7,
+     "rigDir": 1,
+     "sprite": "SetPiece_officeTrailer_7",
+     "atPx": [
+      2309.7,
+      90.2
+     ],
+     "fromPivotPx": [
+      -72.3,
+      -61.8
+     ],
+     "shows": false
+    }
+   ]
+  },
+  {
+   "id": "lamp.5",
+   "emitter": "lamp",
+   "fitting": "sign.lens",
+   "kind": "incandescent",
+   "colour": "#ffbd6e",
+   "kindFrom": "a lamp over a painted sign, mid (sign.lens)",
+   "metres": [
+    -0.85,
+    1.54
+   ],
+   "height": 2.59,
+   "sizeMetres": [
+    0.14,
+    0.1,
+    0.03
+   ],
+   "cells": [
+    {
+     "cell": 0,
+     "rigDir": 0,
+     "sprite": "SetPiece_officeTrailer_0",
+     "atPx": [
+      155.8,
+      30.9
+     ],
+     "fromPivotPx": [
+      -27.2,
+      -95.1
+     ],
+     "shows": false
+    },
+    {
+     "cell": 1,
+     "rigDir": 7,
+     "sprite": "SetPiece_officeTrailer_1",
+     "atPx": [
+      464.7,
+      82.8
+     ],
+     "fromPivotPx": [
+      15.7,
+      -98.2
+     ],
+     "shows": false
+    },
+    {
+     "cell": 2,
+     "rigDir": 6,
+     "sprite": "SetPiece_officeTrailer_2",
+     "atPx": [
+      724.4,
+      97.1
+     ],
+     "fromPivotPx": [
+      49.4,
+      -80.9
+     ],
+     "shows": false
+    },
+    {
+     "cell": 3,
+     "rigDir": 5,
+     "sprite": "SetPiece_officeTrailer_3",
+     "atPx": [
+      1129.2,
+      93.7
+     ],
+     "fromPivotPx": [
+      54.2,
+      -53.3
+     ],
+     "shows": false
+    },
+    {
+     "cell": 4,
+     "rigDir": 4,
+     "sprite": "SetPiece_officeTrailer_4",
+     "atPx": [
+      1434.2,
+      67.4
+     ],
+     "fromPivotPx": [
+      27.2,
+      -31.6
+     ],
+     "shows": true
+    },
+    {
+     "cell": 5,
+     "rigDir": 3,
+     "sprite": "SetPiece_officeTrailer_5",
+     "atPx": [
+      1698.3,
+      123.5
+     ],
+     "fromPivotPx": [
+      -15.7,
+      -28.5
+     ],
+     "shows": false
+    },
+    {
+     "cell": 6,
+     "rigDir": 2,
+     "sprite": "SetPiece_officeTrailer_6",
+     "atPx": [
+      1970.6,
+      114.1
+     ],
+     "fromPivotPx": [
+      -49.4,
+      -45.9
+     ],
+     "shows": false
+    },
+    {
+     "cell": 7,
+     "rigDir": 1,
+     "sprite": "SetPiece_officeTrailer_7",
+     "atPx": [
+      2327.8,
+      78.5
+     ],
+     "fromPivotPx": [
+      -54.2,
+      -73.5
+     ],
+     "shows": false
+    }
+   ]
+  },
+  {
+   "id": "lamp.6",
+   "emitter": "lamp",
+   "fitting": "porch.lens",
+   "kind": "incandescent",
+   "colour": "#ffbd6e",
+   "kindFrom": "a door or porch lamp, mid (porch.lens)",
+   "metres": [
+    1.05,
+    1.3
+   ],
+   "height": 2.66,
+   "sizeMetres": [
+    0.14,
+    0.1,
+    0.07
+   ],
+   "cells": [
+    {
+     "cell": 0,
+     "rigDir": 0,
+     "sprite": "SetPiece_officeTrailer_0",
+     "atPx": [
+      216.6,
+      34.1
+     ],
+     "fromPivotPx": [
+      33.6,
+      -91.9
+     ],
+     "shows": false
+    },
+    {
+     "cell": 1,
+     "rigDir": 7,
+     "sprite": "SetPiece_officeTrailer_1",
+     "atPx": [
+      502.3,
+      112.2
+     ],
+     "fromPivotPx": [
+      53.3,
+      -68.8
+     ],
+     "shows": false
+    },
+    {
+     "cell": 2,
+     "rigDir": 6,
+     "sprite": "SetPiece_officeTrailer_2",
+     "atPx": [
+      716.7,
+      134.5
+     ],
+     "fromPivotPx": [
+      41.7,
+      -43.5
+     ],
+     "shows": true
+    },
+    {
+     "cell": 3,
+     "rigDir": 5,
+     "sprite": "SetPiece_officeTrailer_3",
+     "atPx": [
+      1080.7,
+      116.2
+     ],
+     "fromPivotPx": [
+      5.7,
+      -30.8
+     ],
+     "shows": true
+    },
+    {
+     "cell": 4,
+     "rigDir": 4,
+     "sprite": "SetPiece_officeTrailer_4",
+     "atPx": [
+      1373.4,
+      60.7
+     ],
+     "fromPivotPx": [
+      -33.6,
+      -38.3
+     ],
+     "shows": true
+    },
+    {
+     "cell": 5,
+     "rigDir": 3,
+     "sprite": "SetPiece_officeTrailer_5",
+     "atPx": [
+      1660.7,
+      90.6
+     ],
+     "fromPivotPx": [
+      -53.3,
+      -61.4
+     ],
+     "shows": true
+    },
+    {
+     "cell": 6,
+     "rigDir": 2,
+     "sprite": "SetPiece_officeTrailer_6",
+     "atPx": [
+      1978.3,
+      73.3
+     ],
+     "fromPivotPx": [
+      -41.7,
+      -86.7
+     ],
+     "shows": true
+    },
+    {
+     "cell": 7,
+     "rigDir": 1,
+     "sprite": "SetPiece_officeTrailer_7",
+     "atPx": [
+      2376.3,
+      52.7
+     ],
+     "fromPivotPx": [
+      -5.7,
+      -99.3
+     ],
+     "shows": false
+    }
+   ]
+  }
+ ],
+ "strings": []
+}
