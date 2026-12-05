@@ -1734,6 +1734,9 @@ namespace HiddenHarbours.Player
         {
             DriveDemand demand = DriveInputSource.Read();
             DriveInput(demand.Throttle, demand.Steer, demand.Brake);
+            // The implement lever (forks), for a seat that has one; every other machine ignores it.
+            if (Mode == ControlMode.Driving && SeatAlive && _seat is IImplementSeat implement)
+                implement.SetImplementInput(demand.Lift);
         }
 
         /// <summary>The door was worked (Core handoff — see <see cref="DriveSeatRequested"/>). A request,
