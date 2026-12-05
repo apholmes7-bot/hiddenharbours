@@ -1,0 +1,262 @@
+{
+ "schema": "hidden-harbours/nmc-set-piece@1",
+ "generatedBy": "NmcFishPlant 1.1.0",
+ "kit": "NmcFishPlantFitOut 1.1.0",
+ "derivedFromRigSha256": "040818ddc06f1a1913f41afeafdbab31d77acb2dab1aa51b27b755514a441cf8",
+ "derivedFromFitOutSha256": "8f424bea7fde4b3e85420c5207fe5465566fcb50585415ce3d0910953e706174",
+ "key": "plantColdStoreDoor",
+ "id": "structure.nmc_plant_cold_store_door",
+ "name": "Cold store door",
+ "defType": "SetPieceDef",
+ "scene": null,
+ "units": "metres, the piece’s own frame: +x right, +y the show face, +z up from its ground point (the pivot)",
+ "bounds": {
+  "x": [
+   -1.574,
+   1.574
+  ],
+  "y": [
+   -0.12,
+   0.424
+  ],
+  "z": [
+   0,
+   1.1
+  ]
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -1.3,
+     -0.12
+    ],
+    [
+     1.3,
+     -0.12
+    ],
+    [
+     1.3,
+     0.2
+    ],
+    [
+     -1.3,
+     0.2
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -1.58,
+     0.28
+    ],
+    [
+     -1.42,
+     0.28
+    ],
+    [
+     -1.42,
+     0.42
+    ],
+    [
+     -1.58,
+     0.42
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     1.42,
+     0.28
+    ],
+    [
+     1.58,
+     0.28
+    ],
+    [
+     1.58,
+     0.42
+    ],
+    [
+     1.42,
+     0.42
+    ]
+   ]
+  }
+ ],
+ "facings": [
+  {
+   "dir": 0,
+   "showFaces": "N",
+   "bearingDeg": 0,
+   "cameraSees": "its back"
+  },
+  {
+   "dir": 1,
+   "showFaces": "NW",
+   "bearingDeg": 315,
+   "cameraSees": "its back"
+  },
+  {
+   "dir": 2,
+   "showFaces": "W",
+   "bearingDeg": 270,
+   "cameraSees": "the show face, edge-on or at a diagonal"
+  },
+  {
+   "dir": 3,
+   "showFaces": "SW",
+   "bearingDeg": 225,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 4,
+   "showFaces": "S",
+   "bearingDeg": 180,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 5,
+   "showFaces": "SE",
+   "bearingDeg": 135,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 6,
+   "showFaces": "E",
+   "bearingDeg": 90,
+   "cameraSees": "the show face, edge-on or at a diagonal"
+  },
+  {
+   "dir": 7,
+   "showFaces": "NE",
+   "bearingDeg": 45,
+   "cameraSees": "its back"
+  }
+ ],
+ "cells": [
+  {
+   "dir": 0,
+   "w": 108,
+   "h": 43,
+   "pivot": [
+    54,
+    37
+   ]
+  },
+  {
+   "dir": 1,
+   "w": 84,
+   "h": 81,
+   "pivot": [
+    48,
+    56
+   ]
+  },
+  {
+   "dir": 2,
+   "w": 25,
+   "h": 97,
+   "pivot": [
+    17,
+    60
+   ]
+  },
+  {
+   "dir": 3,
+   "w": 84,
+   "h": 84,
+   "pivot": [
+    48,
+    51
+   ]
+  },
+  {
+   "dir": 4,
+   "w": 108,
+   "h": 46,
+   "pivot": [
+    54,
+    33
+   ]
+  },
+  {
+   "dir": 5,
+   "w": 84,
+   "h": 84,
+   "pivot": [
+    36,
+    51
+   ]
+  },
+  {
+   "dir": 6,
+   "w": 25,
+   "h": 97,
+   "pivot": [
+    7,
+    60
+   ]
+  },
+  {
+   "dir": 7,
+   "w": 84,
+   "h": 81,
+   "pivot": [
+    36,
+    56
+   ]
+  }
+ ],
+ "anchors": {
+  "through": [
+   0,
+   1,
+   0
+  ],
+  "cold": [
+   0,
+   -1,
+   0
+  ],
+  "px": {
+   "through": [
+    54,
+    53.6
+   ],
+   "cold": [
+    54,
+    12.4
+   ]
+  }
+ },
+ "options": {
+  "open": false,
+  "cut": 1.1
+ },
+ "light": null,
+ "notes": "The ColdStoreDoorA and B blocks (2.4 m openings in the cold store wall at shell x -10): one each, dir 6, the working side (+y) on the lines. The wall itself is the cutaway’s, cut at 1.1 m; this piece stops there too unless o.cut is 0.",
+ "bake": {
+  "facings": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ }
+}

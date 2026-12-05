@@ -1,0 +1,226 @@
+{
+ "schema": "hidden-harbours/nmc-set-piece@1",
+ "generatedBy": "NmcFishPlant 1.1.0",
+ "kit": "NmcFishPlantFitOut 1.1.0",
+ "derivedFromRigSha256": "040818ddc06f1a1913f41afeafdbab31d77acb2dab1aa51b27b755514a441cf8",
+ "derivedFromFitOutSha256": "8f424bea7fde4b3e85420c5207fe5465566fcb50585415ce3d0910953e706174",
+ "key": "plantRail",
+ "id": "structure.nmc_plant_rail",
+ "name": "Safety rail",
+ "defType": "SetPieceDef",
+ "scene": null,
+ "units": "metres, the piece’s own frame: +x right, +y the show face, +z up from its ground point (the pivot)",
+ "bounds": {
+  "x": [
+   -1.32,
+   1.32
+  ],
+  "y": [
+   -0.07,
+   0.07
+  ],
+  "z": [
+   0,
+   1.125
+  ]
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -1.31,
+     -0.08
+    ],
+    [
+     1.31,
+     -0.08
+    ],
+    [
+     1.31,
+     0.08
+    ],
+    [
+     -1.31,
+     0.08
+    ]
+   ]
+  }
+ ],
+ "facings": [
+  {
+   "dir": 0,
+   "showFaces": "N",
+   "bearingDeg": 0,
+   "cameraSees": "its back"
+  },
+  {
+   "dir": 1,
+   "showFaces": "NW",
+   "bearingDeg": 315,
+   "cameraSees": "its back"
+  },
+  {
+   "dir": 2,
+   "showFaces": "W",
+   "bearingDeg": 270,
+   "cameraSees": "the show face, edge-on or at a diagonal"
+  },
+  {
+   "dir": 3,
+   "showFaces": "SW",
+   "bearingDeg": 225,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 4,
+   "showFaces": "S",
+   "bearingDeg": 180,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 5,
+   "showFaces": "SE",
+   "bearingDeg": 135,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 6,
+   "showFaces": "E",
+   "bearingDeg": 90,
+   "cameraSees": "the show face, edge-on or at a diagonal"
+  },
+  {
+   "dir": 7,
+   "showFaces": "NE",
+   "bearingDeg": 45,
+   "cameraSees": "its back"
+  }
+ ],
+ "cells": [
+  {
+   "dir": 0,
+   "w": 92,
+   "h": 37,
+   "pivot": [
+    46,
+    32
+   ]
+  },
+  {
+   "dir": 1,
+   "w": 70,
+   "h": 74,
+   "pivot": [
+    35,
+    50
+   ]
+  },
+  {
+   "dir": 2,
+   "w": 12,
+   "h": 88,
+   "pivot": [
+    6,
+    57
+   ]
+  },
+  {
+   "dir": 3,
+   "w": 70,
+   "h": 74,
+   "pivot": [
+    35,
+    50
+   ]
+  },
+  {
+   "dir": 4,
+   "w": 92,
+   "h": 37,
+   "pivot": [
+    46,
+    32
+   ]
+  },
+  {
+   "dir": 5,
+   "w": 70,
+   "h": 74,
+   "pivot": [
+    35,
+    50
+   ]
+  },
+  {
+   "dir": 6,
+   "w": 12,
+   "h": 88,
+   "pivot": [
+    6,
+    57
+   ]
+  },
+  {
+   "dir": 7,
+   "w": 70,
+   "h": 74,
+   "pivot": [
+    35,
+    50
+   ]
+  }
+ ],
+ "anchors": {
+  "endA": [
+   -1.25,
+   0,
+   0
+  ],
+  "endB": [
+   1.25,
+   0,
+   0
+  ],
+  "lean": [
+   0,
+   0.4,
+   0
+  ],
+  "px": {
+   "endA": [
+    86,
+    32
+   ],
+   "endB": [
+    6,
+    32
+   ],
+   "lean": [
+    46,
+    40.2
+   ]
+  }
+ },
+ "options": {
+  "len": 2.5
+ },
+ "light": null,
+ "notes": "Long side local x. The DeliveryEdgeRail block (10 m north to south at shell x 16): four at len 2.5, turned to dir 2 or 6. The ReturnsRail block (7.85 m east to west at y 2): three at len 2.62, dir 4. The public side is +y (lean).",
+ "bake": {
+  "facings": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ }
+}
