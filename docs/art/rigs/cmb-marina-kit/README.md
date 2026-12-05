@@ -58,6 +58,12 @@ Sizes and pivots for every sprite and frame are in the two manifests and `pins/`
   (`EDGE_STEP`, the Nine Mile Creek rule).
 - One texel size: 32 px a metre, point filter, no mipmaps, uncompressed, no half-transparent pixel.
 - Flat stepped tones from the rig ramps.
+- **Flat stepped tones** (main's flat-tone pass, #1713, after the owner's ruling of 2026-12-05): the shore bake asks the shared
+  lighting pass to light each frame flat (`fr.flatLight`), as main's buildings do. A shadow is a solid shape with a stepped edge, sky
+  light is even across a face, and dots, checker fields and specks join their surround. The signs keep the plain light
+  (`keepSigns`): every board, its trim and border, and every letter are copied back from the same frame lit without the cleanup,
+  which would otherwise take a letter's one-pixel strokes for specks where a shadow crosses it. The resort's, course's, shore's
+  and houses' bakes draw through this one, so they light the same way. The water side is flat by the wharf rig's own default.
 - The shore bake asks the lighting pass for its sun's shadow map at 64 texels a metre (`SUN_RES`, the owner's word of
   2026-12-05). The pass's default (24) is coarser than the pixel and left rows of short dashes along the office's eave and on
   long roofs. The shared pass is not changed. The water side's shadow map is fixed at 24 inside the shared wharf rig, so it

@@ -2446,6 +2446,46 @@ namespace HiddenHarbours.Art
             return blended.sqrMagnitude > 1e-10f ? blended.normalized : baseDir;
         }
 
+        /// <summary>The march count the shader's <c>ShoreSteerDir</c> uses (its <c>SHORE_DRY_SAMPLES</c>).</summary>
+        public const int ShoreDrySamples = 8;
+
+        /// <summary>
+        /// The pure mirror of the shader's <c>ShoreSteerDir</c> march: walking uphill from the pixel in
+        /// <see cref="ShoreDrySamples"/> equal steps to <paramref name="reach"/> metres, the distance (m) at which the
+        /// bed first stands at or over <paramref name="waterLevel"/> (dry land at this tide), found between the two
+        /// samples that straddle it; -1 when no dry land lies within reach. <paramref name="elevationAt"/> is the bed
+        /// elevation at a distance uphill (0 = the pixel).
+        /// </summary>
+        public static float ShoreDryDistance(System.Func<float, float> elevationAt, float waterLevel, float reach)
+        {
+            float step = reach / ShoreDrySamples;
+            float before = elevationAt(0f);
+            for (int i = 1; i <= ShoreDrySamples; i++)
+            {
+                float e = elevationAt(step * i);
+                if (e >= waterLevel) return step * (i - 1 + Mathf.Clamp01((waterLevel - before) / Mathf.Max(e - before, 1e-4f)));
+                before = e;
+            }
+            return -1f;
+        }
+
+        /// <summary>
+        /// How much of the shore direction the steer keeps, given the distance <paramref name="dryAt"/> (m) to dry land
+        /// uphill (<see cref="ShoreDryDistance"/>): 1 within <paramref name="full"/>, easing to 0 by
+        /// <paramref name="reach"/>, 0 when no dry land was found (a submerged bank far from any shore). A
+        /// <paramref name="reach"/> of 0 or less keeps the old steer everywhere (1). The shader's
+        /// <c>1 - smoothstep(min(full, reach), reach, dryAt)</c>. Visual direction only (rule 5).
+        /// </summary>
+        public static float ShoreDryKeep(float dryAt, float full, float reach)
+        {
+            if (!(reach > 0f)) return 1f;
+            if (dryAt < 0f) return 0f;
+            float lo = Mathf.Min(full, reach);
+            if (dryAt <= lo) return 1f;
+            if (dryAt >= reach) return 0f;
+            return 1f - Smoothstep01((dryAt - lo) / (reach - lo));
+        }
+
         /// <summary>
         /// Surface roughness / whitecap amount (0..1) from wind strength: wind speed normalized against
         /// <paramref name="windForFullRoughness"/> and saturated. A breeze ruffles; a gale whitens.

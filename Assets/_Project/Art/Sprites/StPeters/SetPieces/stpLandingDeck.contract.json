@@ -1,7 +1,7 @@
 {
     "schema": "hidden-harbours/stp-landing-deck@1",
     "recipeSha256": "352eb92cccba7a7c41d792113693a9c26c19ebc3fb59cef0574a45ab76eb9bb3",
-    "albedoSha256": "0853b84d692002232454863e5c194c023fd2e31d370d3941126d9506b47b8703",
+    "albedoSha256": "421f326873335cd37fc3d493a393984e2df2a224bf7960ac39fa493668d86459",
     "heightSha256": "ff77cc0dd33e1831ae304605cac0a8a2438d0f01a429cc15786c7cb10626a242",
     "tideFinding": "The retained height channel clips the pier at the existing published sea level.",
     "width": 1000,
@@ -42,7 +42,7 @@
     "scripts": [
         {
             "path": "docs/art/rigs/wharf-rig-kit-v2/wharfRig2.geo.js",
-            "sha256": "cc295e419ea54e83bb47035cbb668a7bacda2fed0cc420466bf219f00da4a9d1"
+            "sha256": "988b98753567de584306bdf365fbe03697b61f3801415c82dc28e9f76d74502d"
         },
         {
             "path": "docs/art/rigs/wharf-rig-kit-v2/wharfRig2.fam.js",
@@ -54,7 +54,7 @@
         },
         {
             "path": "docs/art/rigs/wharf-rig-kit-v2/wharfRig2.js",
-            "sha256": "c29219aeb9e3f36698a4a47715069343f3491922baafd5d410a2fc5fd032b4a6"
+            "sha256": "5be726967a5ee645cad6b155935b85c86f44b11b24f7c58de87e20e94044862a"
         },
         {
             "path": "docs/art/rigs/wharf-rig-kit-v2/wharfRig2.kit.js",

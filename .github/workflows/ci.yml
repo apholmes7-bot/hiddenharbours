@@ -86,7 +86,12 @@ jobs:
     # "Set up Unity" at 1.5 (EditMode 29.9, PlayMode 61.9), and main 21a9d2ce's push run 40040147781
     # was cancelled at 100 with every step green ("Set up Unity" 13.8 of it). 150 holds a slow run
     # with room to spare and still stops a hang 3.5 hours short of the default.
-    timeout-minutes: 150
+    # 2026-12-04: the suites outgrew 150. Main 3d20a3fd's push run 47386080244 took 133.5 min
+    # (EditMode 41.7, PlayMode 86.6) and PR run 47405812355 took 147.3 (EditMode 53.9, PlayMode 89.5),
+    # 2.7 min inside the cap; two PR runs the same day were cancelled at 150 inside PlayMode with
+    # nothing red. 210 holds a slow run with room to spare and still stops a hang 2.5 hours short
+    # of the default.
+    timeout-minutes: 210
     env:
       # The Unity Hub's editor folder. "Set up Unity" installs into it and lists from it
       # (`install-path`), and the editor cache restores and saves exactly this folder. Runner logs
@@ -307,7 +312,9 @@ jobs:
         #     or after the last). 129 green PlayMode phases on 11-12..14 took 75.6-84.6 min (p50 81.1); 100
         #     is 18% over the slowest. Twice the slowest would be past the job's own cap, so it is not used.
         #     If green runs climb toward 100, raise it with the measurement, as the job cap's note does.
-        timeout-minutes: 100
+        #     2026-12-04: green PlayMode phases now take 86.6-89.5 min (runs 47386080244, 47405812355),
+        #     so 100 was 12% over the slowest. 130 is 45% over it and sits inside the job cap of 210.
+        timeout-minutes: 130
         env:
           HH_TEST_WATCHDOG_DIR: ${{ github.workspace }}/artifacts
         uses: buildalon/unity-action@2d420bea0f47fbe01377601fa3231bcf4de04f3a # v3
