@@ -13,8 +13,9 @@
    a whole tone, a clapboard's lap shadow two pixels). Windows are single panes, lit by night in three warm steps (a blind's shadow
    across the head, the room, the lamp-lit middle); the night picture is that glass and nothing else. Each door has a lamp the game
    lights (the piece's lamp list); none is painted. No name boards: the houses' names are not decided.
-   Every house is a residence with a kitchen and a bathroom (look rule): its rooms are in KINDS and in its sidecar. The camera sees
-   the south front and the roof only, so the kitchen and bathroom windows, on the back and the sides, are listed, not drawn; the
+   Every house is a residence with a kitchen and a bathroom (look rule): its rooms are in KINDS and in its sidecar. The wharf house
+   is empty and boarded up today, so it has no night picture; its lived-in picture is a later stage's (KINDS.wharfHouse.stages).
+   The camera sees the south front and the roof only, so the kitchen and bathroom windows, on the back and the sides, are listed, not drawn; the
    bathroom's plumbing vent shows through the roof of each.
 
    Pieces:  strandHouse . coveHouse . brookHouse . marshCottage . wharfHouse */
@@ -43,7 +44,17 @@
   function steps(C, e, w, n, fz, mat) { const k = Math.max(1, Math.round(fz / 0.2)), rise = fz / k;
     for (let i = 0; i < k; i++) box(C, e - w / 2, e + w / 2, n - 0.3 * (k - i), n, i * rise, (i + 1) * rise, mat || 'rptConc', { tag: 'house.step', top: mat || 'rptConc', topB: 1 }); }
   /* the lamp by a door: a small fixture on the wall, its lamp in the lamp list for the game to light */
-  function doorLamp(C, e, n, z) { box(C, e - 0.08, e + 0.08, n - 0.14, n, z - 0.14, z + 0.14, 'rptIron', { tag: 'house.lamp', noN: true }); lamp(C, e, n - 0.2, z - 0.05, '#ffd9a0', 0.45, 3.2); }
+  function doorLamp(C, e, n, z, dark) { box(C, e - 0.08, e + 0.08, n - 0.14, n, z - 0.14, z + 0.14, 'rptIron', { tag: 'house.lamp', noN: true }); if (!dark) lamp(C, e, n - 0.2, z - 0.05, '#ffd9a0', 0.45, 3.2); }
+  /* boards over a window (an empty house): the glass dark behind with no emitter, so the window never glows; the frame and sill as a
+     pane's; weathered planks nailed across the opening proud of the frame, a gap of dark glass between each (0.14, so it shows two
+     pixels or more under the plank's top edge), their ends running
+     past the frame by one, two or three steps of 0.07 (whole pixels at 32 a metre, so the ragged ends leave no dots) */
+  function boards(C, Wf, u0, u1, z0, z1, seed) { const M = Wf.M, h = z1 - z0, k = Math.max(2, Math.round(h / 0.32)), gap = 0.14, bh = (h + 0.06 - gap * (k - 1)) / k, w = 0.07, d0 = -0.03, d1 = 0.05;
+    F(C, [M(u0, z0, -0.07), M(u1, z0, -0.07), M(u1, z1, -0.07), M(u0, z1, -0.07)], 'glass', { tag: 'win.dark', b: -1 });
+    fbox(C, M, u0 - w, u1 + w, z1, z1 + w, d0, d1, 'rptTrim', { tag: 'win.frame' }); fbox(C, M, u0 - w, u0, z0, z1, d0, d1, 'rptTrim', { tag: 'win.frame' });
+    fbox(C, M, u1, u1 + w, z0, z1, d0, d1, 'rptTrim', { tag: 'win.frame' }); fbox(C, M, u0 - w - 0.04, u1 + w + 0.04, z0 - 0.07, z0, d0, d1 + 0.05, 'rptTrim', { tag: 'win.sill' });
+    for (let i = 0; i < k; i++) { const a = z0 - 0.03 + i * (bh + gap), l = 0.07 * (1 + fl(hsh(i, seed, 3) * 3)), r = 0.07 * (1 + fl(hsh(i, seed, 5) * 3));
+      fbox(C, M, u0 - l, u1 + r, a, a + bh, d1, d1 + 0.035, 'rptBoardG', { tag: 'win.board', b: hsh(i, seed, 7) < 0.5 ? 0 : -1 }); } }
   /* a brick chimney through the roof, capped */
   function chimney(C, e0, e1, n0, n1, z0, z1) { box(C, e0, e1, n0, n1, z0, z1 - 0.12, 'rptOchre', { tag: 'house.chimney', noTop: true });
     box(C, e0 - 0.06, e1 + 0.06, n0 - 0.06, n1 + 0.06, z1 - 0.12, z1, 'rptConc', { tag: 'house.chimney.cap', top: 'rptConc' });
@@ -145,18 +156,22 @@
   /* wharfHouse: the old buyer's house at the slip's head, two storeys, 7 along e by 8, pale yellow clapboard and white trim, its gable
      end to the south (the lot is 7 wide and 8 deep): the door under a hood and two windows below, three windows above, a small
      attic window in the gable, a white belt between the storeys; a chimney near the ridge's north end. Its lot faced east, to the
-     yard, in the plan: square to the grid its door is on the south front, which faces the yard's north edge 4.5 m off. Drawn
-     lived in, as the key-scene notes have it (the ground plan calls it boarded up today; open question). */
-  B.wharfHouse = function (C) { const mk = begin(C), hw = 3.5, hd = 4, eave = 5.6, ridge = 8.0, fz = 0.5;
+     yard, in the plan: square to the grid its door is on the south front, which faces the yard's north edge 4.5 m off.
+     Today it is boarded up, as the ground plan has it (the answer of 12-05, round 3): boards over every window, no glass that
+     glows and its door lamp dark. o.stage 'bunkhouse' draws it as the package's stage 2 has it, reopened as the crew's bunkhouse
+     and lived in: single panes lit by night and its door lamp in the lamp list. The two pictures are the same house, the same size
+     and pivot; KINDS.wharfHouse.stages names the later one, and the bake draws it under its own name. */
+  B.wharfHouse = function (C) { const mk = begin(C), hw = 3.5, hd = 4, eave = 5.6, ridge = 8.0, fz = 0.5, lived = C.s.o.stage === 'bunkhouse';
+    const glaze = lived ? (Wf, u0, u1, z0, z1) => pane(C, Wf, u0, u1, z0, z1) : (Wf, u0, u1, z0, z1) => boards(C, Wf, u0, u1, z0, z1, fl(u0 * 10 + z0 * 3));
     const up = [[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]];
     const W = walls(C, -hw, hw, -hd, hd, 0, eave, { mat: 'rptButter', tex: 'rptClapT', gable: ['S', 'N'], ridge, skirt: fz,
       holes: { S: [hole(0.8, 1.7, fz, fz + 2.0), hole(3.0, 4.0, 1.0, 2.4), hole(5.0, 6.0, 1.0, 2.4)].concat(up.map(([a, b]) => hole(a, b, 3.6, 4.9)), [hole(3.15, 3.85, 6.15, 6.85)]) } });
     door(C, W.S, 0.8, 1.7, fz, fz + 2.0, { mat: 'rptGreen', tex: 'rptFlat' });
-    pane(C, W.S, 3.0, 4.0, 1.0, 2.4); pane(C, W.S, 5.0, 6.0, 1.0, 2.4); for (const [a, b] of up) pane(C, W.S, a, b, 3.6, 4.9); pane(C, W.S, 3.15, 3.85, 6.15, 6.85);
+    glaze(W.S, 3.0, 4.0, 1.0, 2.4); glaze(W.S, 5.0, 6.0, 1.0, 2.4); for (const [a, b] of up) glaze(W.S, a, b, 3.6, 4.9); glaze(W.S, 3.15, 3.85, 6.15, 6.85);
     fbox(C, W.S.M, 0, 2 * hw, 3.0, 3.12, 0.0, 0.06, 'rptTrim', { tag: 'wall.belt' });
     const R = roof(C, -hw, hw, -hd, hd, eave, ridge, 'n', 'rptRoof', 'rptRoofT', 0.3), zr = (e) => eave + 0.05 + (hw - Math.abs(e)) * R.slope;
     chimney(C, -0.35, 0.35, 1.9, 2.6, 7.4, 8.5); vent(C, 1.9, -0.8, zr(1.9));
-    hood(C, -hw + 0.6, -hw + 1.9, -hd, fz + 2.45, 0.5, 'rptRoof'); steps(C, -hw + 1.25, 1.2, -hd, fz); doorLamp(C, -hw + 2.05, -hd, fz + 2.1);
+    hood(C, -hw + 0.6, -hw + 1.9, -hd, fz + 2.45, 0.5, 'rptRoof'); steps(C, -hw + 1.25, 1.2, -hd, fz); doorLamp(C, -hw + 2.05, -hd, fz + 2.1, !lived);
     C.door = { e: -hw + 1.25, n: -hd, z: fz, facing: 'S' };
     end(C, mk); };
 
@@ -171,8 +186,13 @@
     marshCottage: { label: 'The marsh cottage', size: [8, 6, 6], foot: [-4, 4, -3, 3], building: true,
       residence: { windows: 3, kitchen: true, bathroom: true, rooms: 'one room across the front over the marsh (the stove at the west end); the kitchen at the back by the door to the road; a small bathroom beside it; a bedroom in the loft under the dormer' } },
     wharfHouse: { label: 'The wharf house', size: [7, 8, 8.5], foot: [-3.5, 3.5, -4, 4], building: true,
-      residence: { windows: 6, kitchen: true, bathroom: true, rooms: 'the front hall and the old buyer\'s office to the front; the kitchen at the back, its window to the slip; three bedrooms and the bathroom upstairs (its window on the east side); the attic under the gable window' } },
+      residence: { windows: 0, kitchen: true, bathroom: true, rooms: 'the front hall and the old buyer\'s office to the front; the kitchen at the back, its window to the slip; three bedrooms and the bathroom upstairs (its window on the east side); the attic under the gable window',
+        note: 'Boarded up and empty today, as the ground plan has it (lot.rpt_wharf_house): boards over every window, no window glows and its door lamp is dark. It reopens as the crew\'s bunkhouse at the package\'s stage 2: that picture is stages.bunkhouse.' },
+      /* a later stage's picture, drawn under its own name beside today's (bake.cjs): the same size and pivot, for the game to swap in */
+      stages: { bunkhouse: { stage: 2, label: 'The wharf house, reopened as the crew\'s bunkhouse', options: { stage: 'bunkhouse' },
+        when: 'the ground package\'s stage 2: lot.rpt_wharf_house reopened as the crew\'s bunkhouse (plan.json, the lot\'s stage2)',
+        residence: { windows: 6, note: 'The crew\'s bunkhouse, lived in: its six front windows glow by night (its night picture) and its door lamp is lit.' } } } },
   };
   for (const k in KINDS) NS.KINDS[k] = { label: KINDS[k].label, foot: KINDS[k].foot || [0, 0, 0, 0] };
-  root.RptRoad = { revision: '1.0 (Rice Point group D, 12-05)', kinds: Object.keys(KINDS), KINDS };
+  root.RptRoad = { revision: '1.1 (Rice Point group D, 12-05: the wharf house boarded today, the bunkhouse at stage 2)', kinds: Object.keys(KINDS), KINDS };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
