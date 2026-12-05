@@ -9,13 +9,14 @@
 
    Signs. Every board sits on its building (or on its posts) and every building's board has two gooseneck lamps over it, lit dusk to dawn
    by the game (their lights are published; the night picture does not paint them).
-   A board with plain working words carries them as painted letters; a board waiting for a name is drawn blank, and its corners are published
-   (C.boards) so the name can go on as a layer of its own once the owner gives it. No name is invented here.
+   A board with plain working words, or a name the owner has given, carries them as painted letters; a board waiting for a name is drawn
+   blank, and its corners are published (C.boards) so the name can go on as a layer of its own once the owner gives it. No name is invented
+   here.
    Windows. Marine windows: one pane in its frame, no cross frame, no muntins. Each pane glows warm after dark (the night picture).
 
    Kinds:
      cmbOffice      the marina office and chandlery, 14 x 9 m: a front gable over the chandlery door, the office door to its west, a deck
-                    along the front, the name board (blank, waiting) in the gable, OFFICE and CHANDLERY boards over their doors, a cupola
+                    along the front, the name board (CUMBERLAND COVE / MARINA) in the gable, OFFICE and CHANDLERY boards over their doors, a cupola
      cmbWashrooms   the washroom and shower block, 6 x 5 m: two doors, high frosted lights, the WASHROOMS SHOWERS board
      cmbBoatShed    the boat shed and workshop, 24 x 14 m: a gable front on the apron, a sliding door 7 m wide, a clerestory, the BOAT SHED board
      cmbFuelLocker  the fuel attendant's locker on the T-head, 2.2 x 1.2 x 2.1 m: a door, a window, hose reels, the FUEL board
@@ -143,8 +144,10 @@
     const zr = gableE(C, e0, e1, n0, n1, eave, p, 0.25, 'roofA'), nMeet = n0 + (peak - eave) / p;
     for (const sg of [-1, 1]) roofQ(C, [sg * (gw + 0.3), n0 - 0.4, eave - 0.3 * p], [0, n0 - 0.4, peak + 0.02], [0, nMeet + 0.2, peak + 0.02], [sg * (gw + 0.3), nMeet + 0.2, eave - 0.3 * p], 'roofA', { tex: TEX.roofSh });
     box(C, -gw - 0.32, gw + 0.32, n0 - 0.45, n0 - 0.38, eave - 0.3, eave - 0.22, 'trimW', { tag: 'trim.fascia' });
-    // the boards: the name in the gable (blank, waiting), OFFICE and CHANDLERY over their doors
-    board(C, 'name', -1.55, 1.55, n0, eave + 0.05, eave + 0.75, { waiting: 'the marina’s name', goose: true });
+    // the boards: the marina's name in the gable, given by the owner 2026-12-05, on two lines (one line is 131 px, the gable's board 99 px).
+    // Two lines need the board 0.1 m taller than the gable's wall shows between the rakes, so it stands proud on the gable's fascia, 0.42 m
+    // out, in front of the rakes, which would otherwise hide the top line's ends. OFFICE and CHANDLERY over their doors.
+    board(C, 'name', -1.55, 1.55, n0 - 0.42, eave - 0.08, eave + 0.72, { words: 'CUMBERLAND COVE|MARINA', goose: true });
     board(C, 'office', -3.85, -1.95, n0, fz + 2.3, fz + 2.72, { words: 'OFFICE', goose: false });
     board(C, 'chandlery', -1.3, 1.3, n0 - 0.02, fz + 2.34, fz + 2.76, { words: 'CHANDLERY', goose: false });
     // OFFICE and CHANDLERY sit under the eave: a gooseneck pair each, hung from the wall over them

@@ -15,7 +15,7 @@ let n = 0, bad = 0; const row = (ok, id, msg) => { n++; if (!ok) bad++; console.
 const tsv = (f) => fs.readFileSync(path.join(KIT, 'pins', f), 'utf8').trim().split('\n').slice(1).map(l => l.split('\t'));
 const shaFile = (f) => H.sha(fs.readFileSync(f)), shaLf = (f) => H.sha(H.lf(f)), today = JSON.parse(fs.readFileSync(path.join(ART, 'cmbMarina.today.json'), 'utf8'));
 const water = JSON.parse(fs.readFileSync(path.join(WART, 'cmbMarinaWater.today.json'), 'utf8'));
-const WORDS = new Set(['FUEL', 'OFFICE', 'CHANDLERY', 'WASHROOMS SHOWERS', 'BOAT SHED', 'NO WAKE']);   // plain working words: no names
+const WORDS = new Set(['FUEL', 'OFFICE', 'CHANDLERY', 'WASHROOMS SHOWERS', 'BOAT SHED', 'NO WAKE', 'CUMBERLAND COVE MARINA']);   // plain working words, and the marina's name as the owner gave it
 
 // 1. sources: the scripts both bakes read and the two records are the files on disk
 row(today.kit.scripts.every(s => shaLf(path.join(RIGS, s.path)) === s.sha256Lf), 'shore-scripts', 'the shore manifest’s script hashes are the files on disk');

@@ -92,8 +92,8 @@ MonoBehaviour:
       Value: '"A"'
     - Key: cmb.status
       Value: '"missing"'
-    - Key: cmb.signWaiting
-      Value: '"the marina’s name (none given)"'
+    - Key: cmb.lettering
+      Value: '"CUMBERLAND COVE MARINA"'
     - Key: cmb.lamps
       Value: '"two goosenecks over the board, lit dusk to dawn"'
     - Key: cmb.ownerScene
