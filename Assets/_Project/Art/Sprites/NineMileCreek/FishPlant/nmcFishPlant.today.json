@@ -21,7 +21,7 @@
    },
    {
     "path": "nmcFishPlant.js",
-    "sha256Lf": "97d929aa27b0dbf7b8f70fd35f209b6aebce09c13cfc418b2385fba08b7da745"
+    "sha256Lf": "2f2acb3701c041b91612313af9b385ed3f5aea90f111428f8588c4e65e77ccea"
    },
    {
     "path": "nmcFishPlantFitOut.js",
@@ -927,6 +927,8 @@
         4.58
        ],
        "kind": "gate lamp on the north post",
+       "lamp": "high-pressure sodium",
+       "colour": "#ff9330",
        "atPx": [
         196,
         25.8
@@ -1563,6 +1565,8 @@
           4.58
          ],
          "kind": "gate lamp on the north post",
+         "lamp": "high-pressure sodium",
+         "colour": "#ff9330",
          "atPx": [
           13,
           25.8
@@ -2896,7 +2900,9 @@
         1.58,
         7.04
        ],
-       "kind": "yard light, mercury white",
+       "kind": "yard light on its pole",
+       "lamp": "metal halide",
+       "colour": "#e6eeff",
        "atPx": [
         13,
         48.9

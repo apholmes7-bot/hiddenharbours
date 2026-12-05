@@ -74,21 +74,26 @@ props come from `SceneLight`s, through `LampShadowSystem`. Every lamp's position
 - Positions are in units from the root, computed from the kit's anchors at dir 4. **Drawn** is where the lamp head
   draws. **Ground** is the point under it, where the pool belongs. Height is in metres.
 - The preset column is a suggestion from `LightPresets.Kind`. Tune the radius in the preset, not here.
+- **Lamp and colour** (owner rulings 12-05): each lamp's kind and the hex colour for its light, also in the sidecars
+  (`anchors.lights[].lamp`, `.colour`). Metal halide is blue-white (`#e6eeff`), incandescent warm (`#ffc27a`).
+  The two set pieces carry theirs too: the gate lamp (`light.gate`) is high-pressure sodium (`#ff9330`), the yard light
+  (`light.yard`) metal halide.
+- The south sign is a painted board under its goosenecks, not a lit sign, so it has no glow sprite.
 
-| Anchor | Kind | Drawn (x, y) | Ground (x, y) | Height | Preset |
-|---|---|---|---|---|---|
-| `light.public_door` | door lamp | 20.00, -7.22 | 20.00, -9.08 | 2.42 | HungLantern |
-| `light.staff_door` | door lamp | -9.00, -7.22 | -9.00, -9.08 | 2.42 | HungLantern |
-| `light.service_door` | door lamp | -19.00, -7.15 | -19.00, -9.08 | 2.52 | HungLantern |
-| `light.intake1` | dock lamp, under the canopy | 24.15, 2.96 | 24.15, 0.00 | 3.86 | Worklight |
-| `light.intake2` | dock lamp, under the canopy | 24.15, 8.10 | 24.15, 5.14 | 3.86 | Worklight |
-| `light.outbound` | dock lamp, under the canopy | 24.15, 10.67 | 24.15, 7.71 | 3.86 | Worklight |
-| `light.gable_flood` | court floodlight at the east peak | 24.15, 7.31 | 24.15, 1.93 | 7.03 | Floodlight |
-| `light.sign_1` | gooseneck, south board | 17.10, -6.22 | 17.10, -9.60 | 4.42 | Lightpost (small) |
-| `light.sign_2` | gooseneck, south board | 19.90, -6.22 | 19.90, -9.60 | 4.42 | Lightpost (small) |
-| `light.sign_3` | gooseneck, south board | 22.70, -6.22 | 22.70, -9.60 | 4.42 | Lightpost (small) |
-| `light.gable_sign_1` | gooseneck, east gable board | 24.41, 8.79 | 24.41, 3.28 | 7.20 | Lightpost (small) |
-| `light.gable_sign_2` | gooseneck, east gable board | 24.41, 6.09 | 24.41, 0.58 | 7.20 | Lightpost (small) |
+| Anchor | Kind | Drawn (x, y) | Ground (x, y) | Height | Preset | Lamp | Colour |
+|---|---|---|---|---|---|---|---|
+| `light.public_door` | door lamp | 20.00, -7.22 | 20.00, -9.08 | 2.42 | HungLantern | incandescent | `#ffc27a` |
+| `light.staff_door` | door lamp | -9.00, -7.22 | -9.00, -9.08 | 2.42 | HungLantern | metal halide | `#e6eeff` |
+| `light.service_door` | door lamp | -19.00, -7.15 | -19.00, -9.08 | 2.52 | HungLantern | metal halide | `#e6eeff` |
+| `light.intake1` | dock lamp, under the canopy | 24.15, 2.96 | 24.15, 0.00 | 3.86 | Worklight | metal halide | `#e6eeff` |
+| `light.intake2` | dock lamp, under the canopy | 24.15, 8.10 | 24.15, 5.14 | 3.86 | Worklight | metal halide | `#e6eeff` |
+| `light.outbound` | dock lamp, under the canopy | 24.15, 10.67 | 24.15, 7.71 | 3.86 | Worklight | metal halide | `#e6eeff` |
+| `light.gable_flood` | court floodlight at the east peak | 24.15, 7.31 | 24.15, 1.93 | 7.03 | Floodlight | metal halide | `#e6eeff` |
+| `light.sign_1` | gooseneck, south board | 17.10, -6.22 | 17.10, -9.60 | 4.42 | Lightpost (small) | incandescent | `#ffc27a` |
+| `light.sign_2` | gooseneck, south board | 19.90, -6.22 | 19.90, -9.60 | 4.42 | Lightpost (small) | incandescent | `#ffc27a` |
+| `light.sign_3` | gooseneck, south board | 22.70, -6.22 | 22.70, -9.60 | 4.42 | Lightpost (small) | incandescent | `#ffc27a` |
+| `light.gable_sign_1` | gooseneck, east gable board | 24.41, 8.79 | 24.41, 3.28 | 7.20 | Lightpost (small) | incandescent | `#ffc27a` |
+| `light.gable_sign_2` | gooseneck, east gable board | 24.41, 6.09 | 24.41, 0.58 | 7.20 | Lightpost (small) | incandescent | `#ffc27a` |
 
 ### 1d. The words
 
@@ -214,7 +219,7 @@ The staff room's kitchen fixtures come from the existing `Fixtures` set.
 
 Ran, in Node only. These are picture and data checks, not game tests:
 
-- **The kit's intake check passes (239 checks).** Command: `node docs/art/rigs/nmc-fish-plant-kit/checks/check-kit.cjs`.
+- **The kit's intake check passes (242 checks).** Command: `node docs/art/rigs/nmc-fish-plant-kit/checks/check-kit.cjs`.
   - Every plant and fit-out piece draws at its facings, renders byte-identically twice, and fits a sheet under 4096.
   - No piece draws a keyline by default, and every fit-out material is a plant kit ramp.
   - Every sidecar is the kit's own output.

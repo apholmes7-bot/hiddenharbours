@@ -132,84 +132,108 @@
      "atPx": [
       1425,
       702.1
-     ]
+     ],
+     "lamp": "incandescent",
+     "colour": "#ffc27a"
     },
     {
      "id": "light.staff_door",
      "atPx": [
       497,
       702.1
-     ]
+     ],
+     "lamp": "metal halide",
+     "colour": "#e6eeff"
     },
     {
      "id": "light.service_door",
      "atPx": [
       177,
       699.7
-     ]
+     ],
+     "lamp": "metal halide",
+     "colour": "#e6eeff"
     },
     {
      "id": "light.intake1",
      "atPx": [
       1557.8,
       376.4
-     ]
+     ],
+     "lamp": "metal halide",
+     "colour": "#e6eeff"
     },
     {
      "id": "light.intake2",
      "atPx": [
       1557.8,
       211.8
-     ]
+     ],
+     "lamp": "metal halide",
+     "colour": "#e6eeff"
     },
     {
      "id": "light.outbound",
      "atPx": [
       1557.8,
       129.5
-     ]
+     ],
+     "lamp": "metal halide",
+     "colour": "#e6eeff"
     },
     {
      "id": "light.gable_flood",
      "atPx": [
       1557.8,
       237
-     ]
+     ],
+     "lamp": "metal halide",
+     "colour": "#e6eeff"
     },
     {
      "id": "light.sign_1",
      "atPx": [
       1332.2,
       670
-     ]
+     ],
+     "lamp": "incandescent",
+     "colour": "#ffc27a"
     },
     {
      "id": "light.sign_2",
      "atPx": [
       1421.8,
       670
-     ]
+     ],
+     "lamp": "incandescent",
+     "colour": "#ffc27a"
     },
     {
      "id": "light.sign_3",
      "atPx": [
       1511.4,
       670
-     ]
+     ],
+     "lamp": "incandescent",
+     "colour": "#ffc27a"
     },
     {
      "id": "light.gable_sign_1",
      "atPx": [
       1566.1,
       189.6
-     ]
+     ],
+     "lamp": "incandescent",
+     "colour": "#ffc27a"
     },
     {
      "id": "light.gable_sign_2",
      "atPx": [
       1566.1,
       276
-     ]
+     ],
+     "lamp": "incandescent",
+     "colour": "#ffc27a"
     }
    ],
    "pixelPass": "despeckle (the kit’s own render): 5800 px"

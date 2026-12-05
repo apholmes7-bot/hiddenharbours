@@ -2,7 +2,7 @@
  "schema": "hidden-harbours/nmc-set-piece@1",
  "generatedBy": "NmcFishPlant 1.1.0",
  "kit": "NmcFishPlantFitOut 1.0.0",
- "derivedFromRigSha256": "97d929aa27b0dbf7b8f70fd35f209b6aebce09c13cfc418b2385fba08b7da745",
+ "derivedFromRigSha256": "2f2acb3701c041b91612313af9b385ed3f5aea90f111428f8588c4e65e77ccea",
  "derivedFromFitOutSha256": "e5b12b491fdb66eb7e3456af9cfc76d579cabd9ce23a5d2dcaef3e72cf59b21a",
  "key": "plantIceBin",
  "id": "prop.nmc_plant_ice_bin",

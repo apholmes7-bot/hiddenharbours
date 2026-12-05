@@ -50,6 +50,7 @@ for (const key of NF.KEYS.concat(FO.KEYS)) {
   const blocks = gp.mount === 'ground' && gp.walk === 'solid';
   row((!blocks || gp.colliders.length > 0) && gp.colliders.every(c => area(c.pts) > 0.01), key + '.collider', 'layer ' + gp.layer + ' · walk ' + gp.walk + ' · ' + gp.colliders.length + ' polygon(s)');
   const Wd = gp.anchors.words || []; row(Wd.every(w => w.id && typeof w.text === 'string' && w.text === (NF.WORDS[w.id] || '') && w.corners && w.corners.length === 4 && B0.b.faces.some(f => f.tag === w.id)) && B0.b.faces.filter(f => /^words\./.test(f.tag || '')).every(f => Wd.some(w => w.id === f.tag)), key + '.words', Wd.length ? Wd.map(w => w.id + (w.text ? ' "' + w.text + '"' : ' (blank)')).join(', ') : 'no words');
+  { const L = gp.anchors.lights || []; if (L.length) row(L.every(l => NF.LAMP[l.lamp] && l.colour === NF.LAMP[l.lamp] && /^#[0-9a-f]{6}$/.test(l.colour)), key + '.lamps', L.map(l => l.id.replace('light.', '') + ' ' + l.lamp + ' ' + l.colour).join(', ')); }
   const L = gp.anchors.lights || []; if (gp.light) { const a = NF.render(key, dirs[0], { sky: NIGHT, lit: 0 }), b = NF.render(key, dirs[0], { sky: NIGHT, lit: 1 });
     row(sha(a.rgba) !== sha(b.rgba) && L.length > 0 && L.every(l => l.id && l.at.length === 3 && l.atPx.length === 2), key + '.night', 'emitters ' + gp.light.emitters.join(', ') + ' respond to lit; ' + L.length + ' light anchor(s)'); }
   else row(L.length === 0, key + '.night', 'no emitters, no light anchors');

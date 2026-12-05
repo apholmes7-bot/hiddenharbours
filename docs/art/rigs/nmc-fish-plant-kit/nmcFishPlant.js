@@ -135,6 +135,14 @@
   // ---- THE NAME (owner ruling 12-05, round 4): the business is North Shore Packers. The south board and the east gable board
   // carry it; the notice board (delivery hours) and the gate board stay blank for the game. o.text overrides, '' blanks.
   const WORDS = { 'words.nmc_fish_plant': 'NORTH SHORE PACKERS', 'words.nmc_fish_plant_gable': 'NORTH SHORE PACKERS' };
+  // ---- LAMP KINDS (owner rulings 12-05, rounds 5 and 6): every lamp anchor carries its kind and a hex colour for the game's
+  // light; no lamp light is painted. Metal halide where the plant works at night (its doors, dock and floods, the yard light),
+  // incandescent for the public door's porch lamp and the gooseneck sign lamps, sodium for the old lamp on the gate post.
+  const LAMP = { 'metal halide': '#e6eeff', incandescent: '#ffc27a', 'high-pressure sodium': '#ff9330' };
+  const LAMP_OF = { 'light.public_door': 'incandescent', 'light.staff_door': 'metal halide', 'light.service_door': 'metal halide',
+    'light.intake1': 'metal halide', 'light.intake2': 'metal halide', 'light.outbound': 'metal halide', 'light.gable_flood': 'metal halide',
+    'light.sign_1': 'incandescent', 'light.sign_2': 'incandescent', 'light.sign_3': 'incandescent', 'light.gable_sign_1': 'incandescent',
+    'light.gable_sign_2': 'incandescent', 'light.gate': 'high-pressure sodium', 'light.yard': 'metal halide' };
   // ---- the 5 x 7 sign font, the fuel stop rig's (fuel-stop/fuelStopRig.js FONT), one font pixel to one screen pixel --------
   const FONT = {}, G = (c, rows) => { FONT[c] = rows.map(r => parseInt(r, 2)); };
   G('A', ['01110', '10001', '10001', '11111', '10001', '10001', '10001']); G('B', ['11110', '10001', '10001', '11110', '10001', '10001', '11110']);
@@ -511,7 +519,7 @@
     footprints: [[[-0.16, -0.16], [0.16, -0.16], [0.16, 0.16], [-0.16, 0.16]]], defaults: { h: 7.5, lights: true },
     build(o) { const out = [], h = +o.h || 7.5; cyl(out, 0, 0, 0, h, 0.14, 0.1, 8, 'wood', 'pole'); stick(out, [0, 0, h - 0.5], [0, 1.5, h - 0.2], 0.07, 'galv', 'pole.arm'); stick(out, [0, 0, h - 1.3], [0, 0.9, h - 0.38], 0.04, 'iron', 'pole.stay');
       box(out, -0.17, 0.17, 1.2, 1.95, h - 0.26, h - 0.12, 'alum', 'lamp.head'); box(out, -0.14, 0.14, 1.26, 1.89, h - 0.46, h - 0.26, 'lampW', 'lamp.lens', { em: 'lamp' }); box(out, -0.3, 0.3, -0.04, 0.04, h - 1.0, h - 0.9, 'wood', 'pole.crossarm');
-      return { faces: out, mats: allMats(out), anchors: { light: [0, 1.58, h - 0.46], lights: [{ id: 'light.yard', at: [0, 1.58, h - 0.46], kind: 'yard light, mercury white' }] } }; },
+      return { faces: out, mats: allMats(out), anchors: { light: [0, 1.58, h - 0.46], lights: [{ id: 'light.yard', at: [0, 1.58, h - 0.46], kind: 'yard light on its pole' }] } }; },
     notes: 'A utility pole with a single yard lamp on a 1.5 m arm toward local +y. Suggested at the court’s north-east and south-east corners and by the staff parking, arms toward the court.' };
 
   // =====================================================================================================================
@@ -522,6 +530,7 @@
   function geomKey(key, o) { const s = spec(key, o), g = {}; for (const k of Object.keys(PIECES[key].defaults)) g[k] = s[k]; return key + '|' + JSON.stringify(g); }
   function built(key, o) { const gk = geomKey(key, o); let B = MODELS.get(gk); if (B) return B;
     const s = spec(key, o), b = PIECES[key].build(s), mdl = LT().model(b.faces, b.mats, { aoRes: 12, sunRes: 24 });
+    if (b.anchors && Array.isArray(b.anchors.lights)) for (const l of b.anchors.lights) if (LAMP_OF[l.id]) { l.lamp = LAMP_OF[l.id]; l.colour = LAMP[l.lamp]; }
     B = { key, s, b, mdl }; MODELS.set(gk, B); if (MODELS.size > 32) MODELS.delete(MODELS.keys().next().value); return B; }
   function basis(dir) { const a = ((dir | 0) % 8) * Math.PI / 4; return { ct: Math.cos(a), st: Math.sin(a), se: SE, ce: CE, S: PPU }; }
   function projRaw(p, B) { const xr = p[0] * B.ct - p[1] * B.st, yr = p[0] * B.st + p[1] * B.ct; return [xr * B.S, -(yr * B.se + p[2] * B.ce) * B.S, yr * B.ce - p[2] * B.se]; }
@@ -634,7 +643,7 @@
       ...(P.bake ? { bake: P.bake } : {}), ...(site ? { site } : {}), ...(P.extra ? P.extra(s) : {}) };
   }
   for (const k of Object.keys(PIECES)) PIECES[k].pixelPass = 'despeckle';   // 1.1.0: this kit's own pieces (see despeckle)
-  const API = { VERSION, PPU, RAMPS, TEX, PIECES, KEYS: Object.keys(PIECES), SITE, ZONES, OPENINGS, DOORS, PL, roofZ, spec, built, basis, projRaw, cellOf, frame, relight, render, despeckle, letter, WORDS, FONT, castShadow, view, facings, anchors, footprint, siteOf, gameplay, skyOf, NAMES,
+  const API = { VERSION, PPU, RAMPS, TEX, PIECES, KEYS: Object.keys(PIECES), SITE, ZONES, OPENINGS, DOORS, PL, roofZ, spec, built, basis, projRaw, cellOf, frame, relight, render, despeckle, letter, WORDS, FONT, LAMP, LAMP_OF, castShadow, view, facings, anchors, footprint, siteOf, gameplay, skyOf, NAMES,
     helpers: { F, FT, FTz, box, boxT, stick, cyl, panelX, panelY, flat, mats, allMats } };
   root.NmcFishPlant = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
