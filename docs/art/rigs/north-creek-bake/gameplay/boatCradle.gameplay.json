@@ -1,0 +1,43 @@
+{
+ "schema": "hidden-harbours/nmc-key-scene-piece@1",
+ "generatedBy": "north-creek-bake/bake.cjs",
+ "kind": "boatCradle",
+ "scene": "keyscene.nmc_north_creek",
+ "units": "plan metres about the piece’s origin, e east, n north, z up, in its own unturned frame (dir 4, the show face south)",
+ "variants": [
+  {
+   "sprite": "NmcCreek_boatCradle_d4_366008fe",
+   "dir": 4,
+   "options": {
+    "len": 5.6,
+    "m": "seaG"
+   },
+   "kind": "boatCradle",
+   "foot": [
+    -2.8,
+    2.8,
+    -2.43,
+    1.18
+   ],
+   "walk": "solid",
+   "collider": {
+    "shape": "box",
+    "box": [
+     -2.8,
+     2.8,
+     -0.952,
+     0.952
+    ]
+   },
+   "sortN": -0.952,
+   "lights": [],
+   "anchors": {
+    "work": [
+     0.56,
+     -2.38,
+     0
+    ]
+   }
+  }
+ ]
+}

@@ -234,6 +234,7 @@
   // ---- textures (integer ramp delta) ----------------------------------------
   function hash2(a,b){ let h=(a*374761393 + b*668265263)>>>0; h=(h^(h>>13))*1274126177>>>0; return ((h^(h>>16))>>>0)/4294967296; }
   function sidingTex(kind){
+    if(FLATNOW) return flatSidingTex(kind);
     if(kind==='clapboard'){ const LAP=0.30;
       return (u,v)=>{ const f=((v%LAP)+LAP)%LAP; return f<0.055?-2:(f>LAP-0.04?1:0); }; }
     if(kind==='shingle'){ const CO=0.34, SW=0.24;
@@ -248,20 +249,81 @@
     return null;
   }
   function roofTexFor(roof){
+    if(FLATNOW) return flatRoofTexFor(roof);
     if(roof==='metalSeam') return (u,v)=>{ const s=0.42; return (((u%s)+s)%s)<0.05?-2:0; };
     if(roof==='corrugated'||roof==='rusted'){ const R=0.24;
       return (u,v)=>{ const f=(((u%R)+R)%R)/R;
         if(f<0.12) return -2; if(f<0.30) return -1; if(f<0.55) return 0; if(f<0.75) return 1; return -1; }; }
     return (u,v)=>{ const CO=0.34, f=((v%CO)+CO)%CO; return f<0.05?-2:(f>CO-0.05?1:0); };
   }
-  function plankTex(pw){ const PW=pw||0.26;
+  function plankTex(pw){ if(FLATNOW) return flatPlankTex(pw); const PW=pw||0.26;
     return (u,v)=>{ const p=Math.floor(u/PW), f=((u%PW)+PW)%PW;
       if(f<0.03) return -2; return (hash2(p|0,7)<0.42?0:1) - (hash2(p|0,3)<0.22?1:0); }; }
-  function stoneTex(){ const c=0.30, bl=0.56;
+  function stoneTex(){ if(FLATNOW) return flatStoneTex(); const c=0.30, bl=0.56;
     return (u,v)=>{ const row=Math.floor(v/c), off=(row&1)*0.5*bl, fv=((v%c)+c)%c,
         su=(((u+off)%bl)+bl)%bl, r=hash2(Math.floor((u+off)/bl)|0,row|0);
       if(fv<0.05) return -2; if(su<0.05) return -1; if(fv>c-0.05) return 1; return r<0.3?-1:(r>0.8?1:0); }; }
-  function boardTex(){ const bw=0.22; return (u,v)=>{ const f=((u%bw)+bw)%bw; return f<0.03?-2:(f>bw-0.03?1:0); }; }
+  function boardTex(){ if(FLATNOW) return flatBoardTex(); const bw=0.22; return (u,v)=>{ const f=((u%bw)+bw)%bw; return f<0.03?-2:(f>bw-0.03?1:0); }; }
+  /* ---- 12-05 ruling: no dots, no outlines. The live look's textures in flat stepped tones (flatTex, the default) ----------
+     Every mark a texture makes is at least two screen pixels across at the steepest foreshortening a face gets (32 px/m;
+     walls rise at 24.5 px/m, a run seen at 45 degrees at 22.6 px/m), so a course line runs unbroken and a joint is a block,
+     not a fleck. A plank, stone or brick keeps its own tone as a whole. What projection still breaks up is cleaned on the
+     frame (despeckle below, FLAT_TEX.speck). The option is flatTex because b.flat already means the flat above the shop.
+     The factories read FLATNOW when they are called, which liveModel sets only around its own build; the classic look and
+     {flatTex:false} draw the old textures byte for byte. Tunables here. */
+  const FLAT_TEX={
+    roofLine:0.07, wallLine:0.085, line:0.08, joint:0.10,        // m: a roof course's shadow / a wall course's shadow / any other groove / a butt joint
+    clapboard:{ lap:0.30, shade:-1 },                            // one step, not two: the thicker line keeps the wall's old mean tone
+    shingle:{ course:0.34, width:0.30, shade:-1 },
+    boardBatten:{ pitch:0.30, lit:0.09, shadow:0.09 },
+    corrugated:{ pitch:0.40, shadow:0.10, lit:0.10, litAt:0.20 }, roofCorr:{ pitch:0.40, shadow:0.10, lit:0.10, litAt:0.20 },
+    seam:{ pitch:0.42, shadow:0.08, lit:0.08 }, roofCourse:{ course:0.34 },
+    stone:{ course:0.30, width:0.56, dark:0.3, pale:0.8 }, brick:{ course:0.24, width:0.48 }, board:{ pitch:0.22 },
+    plinthDb:0.02,                                               // m toward the camera: the foundation over the wall it shares a plane with
+    speck:4,                                                     // px: a patch of one texture tone smaller than this on its face takes the tone around it
+  };
+  let FLATNOW=false;
+  const fmd=(x,p)=>((x%p)+p)%p;
+  const flatCorr=(Q)=>(u,v)=>{ const f=fmd(u,Q.pitch); return f<Q.shadow?-1:(f>=Q.litAt&&f<Q.litAt+Q.lit)?1:0; };
+  function flatSidingTex(kind){
+    if(kind==='clapboard'){ const Q=FLAT_TEX.clapboard; return (u,v)=>fmd(v,Q.lap)<FLAT_TEX.wallLine?Q.shade:0; }
+    if(kind==='shingle'){ const Q=FLAT_TEX.shingle;
+      return (u,v)=>{ const row=Math.floor(v/Q.course), f=fmd(v,Q.course), su=fmd(u+(row&1)*0.5*Q.width,Q.width);
+        if(f<FLAT_TEX.wallLine) return Q.shade; if(f>Q.course-FLAT_TEX.wallLine) return 1; if(su<FLAT_TEX.joint) return -1; return 0; }; }
+    if(kind==='boardBatten'){ const Q=FLAT_TEX.boardBatten; return (u,v)=>{ const f=fmd(u,Q.pitch); return f<Q.lit?1:(f<Q.lit+Q.shadow?-1:0); }; }
+    if(kind==='corrugated') return flatCorr(FLAT_TEX.corrugated);
+    return null;
+  }
+  function flatRoofTexFor(roof){
+    if(roof==='metalSeam'){ const Q=FLAT_TEX.seam; return (u,v)=>{ const f=fmd(u,Q.pitch); return f<Q.shadow?-2:(f<Q.shadow+Q.lit?1:0); }; }
+    if(roof==='corrugated'||roof==='rusted') return flatCorr(FLAT_TEX.roofCorr);
+    const CO=FLAT_TEX.roofCourse.course; return (u,v)=>{ const f=fmd(v,CO); return f<FLAT_TEX.roofLine?-2:(f>CO-FLAT_TEX.roofLine?1:0); };
+  }
+  function flatPlankTex(pw){ const PW=pw||0.26;
+    return (u,v)=>{ const p=Math.floor(u/PW); if(fmd(u,PW)<FLAT_TEX.line) return -2; return (hash2(p|0,7)<0.42?0:1) - (hash2(p|0,3)<0.22?1:0); }; }
+  function flatStoneTex(){ const Q=FLAT_TEX.stone;
+    return (u,v)=>{ const row=Math.floor(v/Q.course), off=(row&1)*0.5*Q.width, r=hash2(Math.floor((u+off)/Q.width)|0,row|0);
+      if(fmd(v,Q.course)<FLAT_TEX.line) return -2; if(fmd(u+off,Q.width)<FLAT_TEX.joint) return -1; return r<Q.dark?-1:(r>Q.pale?1:0); }; }
+  function flatBrickTex(){ const Q=FLAT_TEX.brick;
+    return (u,v)=>{ const row=Math.floor(v/Q.course), off=(row&1)*0.5*Q.width; return (fmd(v,Q.course)<FLAT_TEX.wallLine||fmd(u+off,Q.width)<FLAT_TEX.joint)?-2:0; }; }
+  function flatBoardTex(){ const P=FLAT_TEX.board.pitch; return (u,v)=>fmd(u,P)<FLAT_TEX.line?-2:0; }
+  /* the frame's texture tones after projection: a patch of one tone on one textured face smaller than FLAT_TEX.speck px (a
+     joint cut to a sliver, a course line broken at a grazing slope) takes the tone most of its neighbours on that face share.
+     Silhouettes, faces, emitters and untextured faces are never touched (the house rig's rule, the same pass). */
+  function despeckle(fr){
+    const gb=fr.gb, W=fr.W, H=fr.H, N=W*H, faces=fr.mdl.faces, seen=new Int32Array(N).fill(-1), stack=[], comp=[], MAXS=FLAT_TEX.speck;
+    for(let i=0;i<N;i++){ if(!gb.a[i]||seen[i]>=0) continue; const fid=gb.fid[i]; if(fid<0||!faces[fid].tex||gb.em[i]) { seen[i]=i; continue; }
+      const sb=gb.sb[i]; comp.length=0; stack.length=0; stack.push(i); seen[i]=i;
+      while(stack.length){ const j=stack.pop(); comp.push(j); if(comp.length>=MAXS) break; const x=j%W, y=(j-x)/W;
+        for(const k of [x>0?j-1:-1, x<W-1?j+1:-1, y>0?j-W:-1, y<H-1?j+W:-1]){ if(k<0||seen[k]===i||!gb.a[k]||gb.fid[k]!==fid||gb.sb[k]!==sb) continue; seen[k]=i; stack.push(k); } }
+      if(comp.length>=MAXS||stack.length) { for(const j of stack) seen[j]=i; continue; }
+      const votes=new Map();
+      for(const j of comp){ const x=j%W, y=(j-x)/W;
+        for(const k of [x>0?j-1:-1, x<W-1?j+1:-1, y>0?j-W:-1, y<H-1?j+W:-1]){ if(k<0||!gb.a[k]||gb.fid[k]!==fid||gb.sb[k]===sb) continue; votes.set(gb.sb[k],(votes.get(gb.sb[k])||0)+1); } }
+      let best=sb, bn=0; for(const [s,n] of votes) if(n>bn||(n===bn&&s>best)){ best=s; bn=n; }
+      for(const j of comp) gb.sb[j]=best; }
+    return fr;
+  }
 
   // ---- fittings -------------------------------------------------------------
   function windowOn(out, axis, plane, nrm, c, z, ww, wh, style){
@@ -715,7 +777,8 @@
       rise=Math.max(0.45, Math.min(rise, cap-eave));
     }
     const ridge=eave+rise;
-    boxSolid(out, x0-0.05, x1+0.05, yB, y0, 0, b.fH,'stone', stoneTex(), -0.1);
+    const fd0=out.length; boxSolid(out, x0-0.05, x1+0.05, yB, y0, 0, b.fH,'stone', stoneTex(), -0.1);
+    if(FLATNOW) for(let i=fd0;i<out.length;i++) out[i].db=FLAT_TEX.plinthDb;   // 12-05: as the main plinth
     wall(out, x0,yB, x0,y0, 0, eave,'body',siTex);
     wall(out, x1,y0, x1,yB, 0, eave,'body',siTex);
     wall(out, x1,yB, x0,yB, 0, eave,'body',siTex);
@@ -891,7 +954,7 @@
   // ---- assemble -------------------------------------------------------------
   function build(b){
     const out=[];
-    const siTex=sidingTex(b.siding), rTex=roofTexFor(b.roof), brickTex=(u,v)=>{
+    const siTex=sidingTex(b.siding), rTex=roofTexFor(b.roof), brickTex=FLATNOW?flatBrickTex():(u,v)=>{
       const c=0.16, bl=0.40, row=Math.floor(v/c), off=(row&1)*0.5*bl, fv=((v%c)+c)%c, su=(((u+off)%bl)+bl)%bl;
       if(fv<0.03) return -2; if(su<0.035) return -2; if(fv>c-0.03) return 1; return 0; };
     const rnd=mulberry32(9137 + b.seed*613 + ((b.size*191)|0));
@@ -903,7 +966,8 @@
     boxSolid(out, -hw-0.8, hw+0.8, y1+pad-0.18, y1+pad, 0, 0.13,'stone', null, -0.5);
 
     // FOUNDATION
-    boxSolid(out, -hw-0.05, hw+0.05, y0, y1, 0, b.fH,'stone', stoneTex(), -0.1);
+    const fd0=out.length; boxSolid(out, -hw-0.05, hw+0.05, y0, y1, 0, b.fH,'stone', stoneTex(), -0.1);
+    if(FLATNOW) for(let i=fd0;i<out.length;i++) out[i].db=FLAT_TEX.plinthDb;   // 12-05: the end walls share the plinth's plane; it wins instead of striping
 
     // MASS
     const m = b.shape==='shed' ? massShed(out,b,siTex,rTex)
@@ -1129,12 +1193,16 @@
   function liveModel(opts){ const CP=root.CoastalPass; if(!CP||!CP.light) return null;
     const o={}; for(const k of Object.keys(opts).sort()) if(!LSKIP[k]&&typeof opts[k]!=='function') o[k]=opts[k];
     const key=JSON.stringify(o); let m=LMODELS.get(key); if(m) return m;
-    let b=resolve(Object.assign({},opts,{night:false})); b.ffTall=!!opts.ffTall; const MATS=makeMats(b); let faces=build(b);
+    let b=resolve(Object.assign({},opts,{night:false})); b.ffTall=!!opts.ffTall; b.flatTex=opts.flatTex!==false;   // 12-05: flat textures + flat light; {flatTex:false} draws the old picture
+    const MATS=makeMats(b); let faces; FLATNOW=b.flatTex; try{ faces=build(b); } finally { FLATNOW=false; }
     const LC=root.BuildingLifecycle; if(LC&&LC.active(opts)){ const r=LC.apply(faces,MATS,b,opts); faces=r.faces; b=r.b; }
     for(const f of faces){ if(f.mat==='glass'||f.mat==='glassHi'){ const z=Math.min(...f.v.map(p=>p[2])); f.em = z < b.fH+2.4 ? 'shop' : 'flat'; } else if(f.mat==='lampGlass') f.em='lamp'; }
     m=CP.light.model(faces,MATS); m.b=b; if(LMODELS.size>24) LMODELS.delete(LMODELS.keys().next().value); LMODELS.set(key,m); return m; }
   function frame(dir, opts, fo){ opts=opts||{}; const m=liveModel(opts); if(!m) return null; const B=camBasis({dir,elev:opts.elev});
-    const fr=root.CoastalPass.light.frame(m,{ct:B.ct,st:B.stt,se:B.se,ce:B.ce,S,ox:cx,oy:groundY},W,H,fo); fr.dir=dir; fr.b=m.b; fr.opts=opts; return fr; }
+    const fr=root.CoastalPass.light.frame(m,{ct:B.ct,st:B.stt,se:B.se,ce:B.ce,S,ox:cx,oy:groundY},W,H,fo); fr.dir=dir; fr.b=m.b; fr.opts=opts;
+    if(m.b.flatTex) despeckle(fr);                                    // 12-05: no texture fleck survives projection
+    fr.flatLight=!!m.b.flatTex;                                       // 12-05: and CoastalPass.light lights it in flat steps (FLAT_LIGHT)
+    return fr; }
   // opening hours 08:00-18:30; the flat is up 06:30-22:30 unless the game says otherwise (occupancy 'away' | 'asleep' | 'home')
   function lightsOn(opts, sky){ opts=opts||{}; const CPL=root.CoastalPass.light; sky=sky||CPL.skyOf(opts); const need=CPL.lampNeed(sky), t=opts.time!=null?+opts.time:(sky&&sky.time!=null?sky.time:14);
     const open=t>=8&&t<18.5, occ=opts.occupancy, up=occ==='home'?true:(occ==='away'||occ==='asleep')?false:(t>=6.5&&t<22.5);
@@ -1151,6 +1219,6 @@
   root.Shopfront = { W, H, PX, DIRS:8, pivot:{x:cx,y:groundY}, defaultElev:DEFAULT_ELEV,
     order:['N','NE','E','SE','S','SW','W','NW'],
     TYPES, SHAPES, SIDINGS, ROOFS:ROOF_KEYS, STOREFRONTS, SIGNS, AWNINGS, WINDOWS, BODY, TRIM, SIGN,
-    STONE, WOOD, STEEL, IRON, GALV, RUST, BRASS, CANVAS, ICE, KEY, PRESETS,
+    STONE, WOOD, STEEL, IRON, GALV, RUST, BRASS, CANVAS, ICE, KEY, PRESETS, FLAT_TEX,
     dims, render, anchors, project, CAST, frame, relight, renderLive, castShadow, lightsOn, placement };
 })(typeof globalThis!=='undefined'?globalThis:window);

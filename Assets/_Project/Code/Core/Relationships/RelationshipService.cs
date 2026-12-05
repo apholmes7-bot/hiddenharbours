@@ -11,8 +11,12 @@ namespace HiddenHarbours.Core
     /// <c>Resources/Relationships/Ties/</c> and the config is <c>Resources/Relationships/RelationshipConfig</c>,
     /// loaded once on first need. Ties are seeded in ordinal id order, so the load order cannot change the
     /// graph. A missing config means default thresholds and an empty rule table (nothing moves).
+    ///
+    /// <para><b>Saved since v29</b> (relationships slice 2): <see cref="IRelationshipPersistence"/> hands the
+    /// graph's strengths to the save and lays a loaded save's over the seeds (<see cref="RelationshipDays"/>
+    /// does both).</para>
     /// </summary>
-    public sealed class RelationshipService : IRelationshipService
+    public sealed class RelationshipService : IRelationshipService, IRelationshipPersistence
     {
         /// <summary>The folder under any <c>Resources</c> root the relationship data lives in.</summary>
         public const string ResourcesFolder = "Relationships";
@@ -34,7 +38,8 @@ namespace HiddenHarbours.Core
             _config = config ?? (() => Resources.Load<RelationshipConfig>(ConfigPath));
         }
 
-        /// <summary>The graph behind the seam (built on first read). For tests and the slice-2 save.</summary>
+        /// <summary>The graph behind the seam (built on first read, rebuilt by <see cref="Restore"/>). For
+        /// tests.</summary>
         public RelationshipGraph Graph => _graph ??= Build();
 
         public RelationshipStage Stage(string a, string b) => Graph.Stage(a, b);
@@ -46,6 +51,19 @@ namespace HiddenHarbours.Core
             List<RelationshipStageChanged> changes = Graph.ApplyDay();
             for (int i = 0; i < changes.Count; i++) EventBus.Publish(changes[i]);
             return changes.Count;
+        }
+
+        public List<RelationshipPairState> Snapshot() => Graph.Snapshot();
+
+        public void Restore(IEnumerable<RelationshipPairState> saved)
+        {
+            RelationshipGraph fresh = Build();
+            // The seeds first, the save after: Restore keeps a repeated pair's LAST value, so a saved pair
+            // overrides its seed and a seed the save never named survives as authored.
+            List<RelationshipPairState> rows = fresh.Snapshot();
+            if (saved != null) rows.AddRange(saved);
+            fresh.Restore(rows);
+            _graph = fresh;
         }
 
         private RelationshipGraph Build()

@@ -43,6 +43,9 @@ namespace HiddenHarbours.Tests.EditMode
 
     public class StPetersNorthPocketTests
     {
+        /// <summary>How many R16 codes a patch held at its own range may move when re-encoded onto the map's range.</summary>
+        const int RequantizedCodes = 1;
+
         GameObject _go;
         TidalTerrain _terrain;
         [SetUp] public void SetUp()
@@ -59,9 +62,11 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(image.BitDepth, Is.EqualTo(16));
             var heights = new float[image.Width * image.Height];
             ushort[] codes = image.Channel(0);
+            var map = StPetersTerrainPlan.LoadSeabed();                       // the map's own range, never a typed one
+            float lo = map.MinElevation, span = map.MaxElevation - map.MinElevation;
             for (int row = 0; row < image.Height; row++)
             for (int x = 0; x < image.Width; x++)
-                heights[(image.Height - row - 1) * image.Width + x] = -4f + codes[row * image.Width + x] * (16f / ushort.MaxValue);
+                heights[(image.Height - row - 1) * image.Width + x] = lo + codes[row * image.Width + x] * (span / ushort.MaxValue);
             return new PaintedHeightField(heights, image.Width, image.Height,
                 StPetersBuilder.RegionWorldCenter, StPetersBuilder.RegionWorldSize);
         }
@@ -86,11 +91,19 @@ namespace HiddenHarbours.Tests.EditMode
         {
             var image = TerrainPlanPng.Read(File.ReadAllBytes(StPetersNorthPocket.PngPath));
             ushort[] codes = image.Channel(0);
+            var map = StPetersTerrainPlan.LoadSeabed();
             ushort[] once = StPetersNorthPocket.PatchCodes(codes, image.Width, image.Height,
-                StPetersBuilder.RegionWorldCenter, StPetersBuilder.RegionWorldSize, -4, 12, _terrain);
+                StPetersBuilder.RegionWorldCenter, StPetersBuilder.RegionWorldSize, map.MinElevation, map.MaxElevation, _terrain);
             ushort[] twice = StPetersNorthPocket.PatchCodes(once, image.Width, image.Height,
-                StPetersBuilder.RegionWorldCenter, StPetersBuilder.RegionWorldSize, -4, 12, _terrain);
-            CollectionAssert.AreEqual(codes, once, "the repeatable north cut is already installed");
+                StPetersBuilder.RegionWorldCenter, StPetersBuilder.RegionWorldSize, map.MinElevation, map.MaxElevation, _terrain);
+            // The pocket's patch keeps its own range (its ask's PatchRange) and the import re-encodes it onto the map's,
+            // so a fresh cut straight at the map's range may land one code under the installed one, never more.
+            for (int i = 0; i < codes.Length; i++)
+            {
+                int under = codes[i] - once[i];
+                if (under < 0 || under > RequantizedCodes)
+                    Assert.Fail("the repeatable north cut is already installed: texel " + i + " is " + codes[i] + ", a fresh cut " + once[i]);
+            }
             CollectionAssert.AreEqual(once, twice, "a second shoulder application cannot deepen it");
             using var outside = new MemoryStream();
             int count = 0;
