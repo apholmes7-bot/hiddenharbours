@@ -1519,6 +1519,7 @@
   function frame(dir, opts, fo){ opts=opts||{}; const m=liveModel(opts); if(!m) return null; const B=camBasis({dir,elev:opts.elev});
     const fr=root.CoastalPass.light.frame(m,{ct:B.ct,st:B.stt,se:B.se,ce:B.ce,S,ox:cx,oy:groundY},W,H,fo); fr.dir=dir; fr.b=m.b; fr.opts=opts;
     if(m.b.flat) despeckle(fr);                                         // 12-05: no texture fleck survives projection
+    fr.flatLight=!!m.b.flat;                                            // 12-05: and CoastalPass.light lights it in flat steps (FLAT_LIGHT)
     return fr; }
   // every light the house gives at this hour: windows by room, the lantern(s), the door's lights; model metres + a ground pool
   function lampSet(m, st){

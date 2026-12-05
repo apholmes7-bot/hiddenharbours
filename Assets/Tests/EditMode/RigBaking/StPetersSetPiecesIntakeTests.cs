@@ -25,7 +25,9 @@ namespace HiddenHarbours.Tests.RigBaking
     {
         internal const string Kit = "docs/art/rigs/st-peters-set-pieces-kit/";
         internal const string TodayPath = "Assets/_Project/Art/Sprites/StPeters/SetPieces/stPetersSetPieces.today.json";
-        const string TodaySha256Lf = "976ace89a8c7256e646b54feb0d5405038658867985d482a0ce965e15bd0698e";
+        // Re-pinned on purpose 2026-12-05: only the lib/coastalPass.js source hash moved (the light pass learned
+        // flat steps for rigs that ask; the set pieces do not ask and bake the same pixels).
+        const string TodaySha256Lf = "4a5d117f3bf3ff1e36071d0949ec3736baa5492c852c90e2c0893320fbd762cf";
 
         /// <summary>The pieces, rig key to Def id, in the kit's KEYS order: the delivered eight, then the trolley
         /// line's loading stage and hand winch, added to the kit with the line's bedding (2026-11-25), then the net shed's
@@ -68,7 +70,7 @@ namespace HiddenHarbours.Tests.RigBaking
             ("gameplay/structure.stp_cannery_trolley_stage.gameplay.json", "411649daac4e87da2a1d5228841d301e7f78acadde7dbff0cd2956af05ce9e98"),
             ("gameplay/structure.stp_net_shed_landing.gameplay.json", "aaf02307609b5bbcba25ddce8853b08050b51b0d7ca2b4b2e4ae9a7175d8a0cb"),
             ("harness.html", "a68769a55b2c4e6d8b372c44fc11257c391ae3184596a512ce28abcf9a240b90"),
-            ("lib/coastalPass.js", "041b0bc32040c10a1bafc57da1d3f19e76047285c2b802861cff67caca5b166d"),
+            ("lib/coastalPass.js", "bc6066038cfe002900f2a813dee4592a3ade32f8a13c5eeeb0f27132b53584da"),
             ("lib/weatherSky.js", "38300697d5fe685b4800b2a5252aa3c9f0fbcb08bad40e80f6ce3aee1e9c7062"),
             ("stPetersSetPieces.js", "e32c70461cecd62a61ae021ae2308bdf9579730e3d1dcf6bcf9d771135400c8f"),
         };

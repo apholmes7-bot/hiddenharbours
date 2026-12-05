@@ -39,10 +39,10 @@
     "Art/manorIsoRig.js": "eb59dcbfae10a47ae72d9e5193b789dcee4e5c1b8cb7b3d827d6db9f28dd1241",
     "Art/interiorPropRig.js": "474fe927a341ec4b2373e6b2bc05495b5cae994dd784d97e654ce217e67c3b25",
     "Art/manorUnitIsoRig.js": "d8bfad68a876f491a642b8aaeb5c7df65cc741c931e7ba2d8a9e3f561cecaf7b",
-    "Art/houseIsoRig.js": "e5ac41c55386366c38e4e9f83ea39e58051f6bdddb6537fe4e1be373d8eae07b",
+    "Art/houseIsoRig.js": "47880f8a629d6c9d70eec9f05564e03b79c3bd98533cd0b2e7442a300c8c2111",
     "Art/interiorIsoRig.js": "fa72a8e12b16e53070e8f01e030b732b5d98a93b1568a51987ad76b49d30fef7",
     "Art/wharfBuildingRig.js": "76dbecb0e1ccadfbcacc66b9ec5787d2ebff8112b7d5976668fa953a08ed8163",
-    "Art/coastalPass.js": "041b0bc32040c10a1bafc57da1d3f19e76047285c2b802861cff67caca5b166d"
+    "Art/coastalPass.js": "bc6066038cfe002900f2a813dee4592a3ade32f8a13c5eeeb0f27132b53584da"
   },
   "dcRigs": {
     "Manor Iso.dc.html": [

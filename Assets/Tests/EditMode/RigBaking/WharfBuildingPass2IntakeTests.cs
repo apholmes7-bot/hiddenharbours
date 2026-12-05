@@ -81,8 +81,9 @@ namespace HiddenHarbours.Tests.RigBaking
         {
             Assert.That(Sha(File.ReadAllBytes(Full(Kit + "SHA256SUMS.txt"))),
                 // Re-pinned on purpose 2026-12-05: line 24 (lib/interiorPropRig.js) moved when the prop
-                // rig learned flat stepped tones (no dither, no near-black keyline).
-                Is.EqualTo("7e6e3b7366d076c9bbb3643d390f670e2d3ca65ea6be92d44d1feba0fe9f52ab"));
+                // rig learned flat stepped tones (no dither, no near-black keyline). Again 2026-12-05: line 23
+                // (lib/coastalPass.js) moved when the light pass learned flat steps for rigs that ask.
+                Is.EqualTo("d908797dfeb5b1c7faa2deaa06528b2d99bf09d568584bf06fdcaf179d290b8a"));
             var lines = Lf(Kit + "SHA256SUMS.txt").Split('\n').Where(l => l.Length > 0).ToArray();
             Assert.That(lines.Length, Is.EqualTo(28));
             foreach (string line in lines)

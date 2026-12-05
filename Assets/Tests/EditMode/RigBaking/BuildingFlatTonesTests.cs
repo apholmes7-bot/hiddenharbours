@@ -91,6 +91,70 @@ namespace HiddenHarbours.Tests.RigBaking
                 Assert.That(flat[i] > 0, Is.EqualTo(before[i] > 0), $"dir {dir}: flat textures never move the silhouette");
         }
 
+        /// <summary>The coastal light pass on the house rig's live look: the sky visibility and the sun's shadow land
+        /// as shapes, so no lit patch under <c>FLAT_LIGHT.minShape</c> pixels survives anywhere inside the picture
+        /// (textured or plain faces), no pixel is unlike all eight neighbours, and the silhouette is the arm's
+        /// with the light's cleanup off. The cleanup-off arm and the <c>{flat:false}</c> arm still speckle; the
+        /// unlit channel is untouched by the cleanup.</summary>
+        [TestCase("{era:'plain',shape:'gable',siding:'clapboard',body:'sage',roof:'asphaltBrown',size:0.25,porch:'front',weather:0.55}", 1)]
+        [TestCase("{era:'seaside',shape:'cape',siding:'shingle',body:'greyShingle',roof:'slate',weather:0}", 4)]
+        [TestCase("{era:'gothic',shape:'gable',siding:'fishscale',body:'cream',roof:'asphaltBrown',roofPatches:5,weather:0.9}", 5)]
+        public void CoastalLight_LightsTheHouseInFlatSteps_AndKeepsTheOldLightAsTheAB(string opts, int dir)
+        {
+            using IRigScriptHost host = Host("house");
+            int w = (int)host.EvaluateNumber("HouseIso.W"), h = (int)host.EvaluateNumber("HouseIso.H");
+            int minShape = (int)host.EvaluateNumber("CoastalPass.light.FLAT_LIGHT.minShape");
+            Assert.That(host.EvaluateNumber("CoastalPass.light.FLAT_LIGHT.on?1:0"), Is.EqualTo(1), "flat light is the default");
+            Assert.That(minShape, Is.GreaterThanOrEqualTo(4), "a speck is anything under four pixels");
+            byte[] flat = host.EvaluateBytes($"HouseIso.render({dir},{opts})");
+            byte[] unlitFlat = host.EvaluateBytes($"HouseIso.view(HouseIso.frame({dir},{opts}),'unlit')");
+            host.EvaluateNumber("(CoastalPass.light.FLAT_LIGHT.on=false,0)");
+            byte[] off = host.EvaluateBytes($"HouseIso.render({dir},{opts})");
+            byte[] unlitOff = host.EvaluateBytes($"HouseIso.view(HouseIso.frame({dir},{opts}),'unlit')");
+            host.EvaluateNumber("(CoastalPass.light.FLAT_LIGHT.on=true,0)");
+            byte[] old = host.EvaluateBytes($"HouseIso.render({dir},{opts.Insert(opts.Length - 1, ",flat:false")})");
+
+            Assert.That(SmallLitPatches(flat, w, h, minShape), Is.EqualTo(0), $"dir {dir}: a lit patch under FLAT_LIGHT.minShape px survives");
+            Assert.That(Isolated(flat, w, h), Is.EqualTo(0), $"dir {dir}: no pixel unlike all eight of its neighbours");
+            Assert.That(SmallLitPatches(off, w, h, minShape), Is.GreaterThan(300), $"dir {dir}: the cleanup-off arm still speckles");
+            Assert.That(SmallLitPatches(old, w, h, minShape), Is.GreaterThan(1000), $"dir {dir}: the {{flat:false}} arm still speckles");
+            Assert.That(off.Length, Is.EqualTo(flat.Length), "the cell never changes size");
+            for (int i = 3; i < flat.Length; i += 4)
+                Assert.That(flat[i], Is.EqualTo(off[i]), $"dir {dir}: flat light never moves the silhouette");
+            Assert.That(unlitFlat, Is.EqualTo(unlitOff), $"dir {dir}: the unlit channel is not the light's to clean");
+        }
+
+        /// <summary>Eight-connected patches of one colour under <paramref name="minShape"/> px with no transparent
+        /// pixel beside them (the silhouette's own pixels are counted only when the whole patch is inside).</summary>
+        static int SmallLitPatches(byte[] rgba, int w, int h, int minShape)
+        {
+            int n = 0, count = w * h;
+            var seen = new bool[count];
+            var stack = new System.Collections.Generic.Stack<int>();
+            int Col(int i) => rgba[i * 4 + 3] == 0 ? 0 : (rgba[i * 4] << 16 | rgba[i * 4 + 1] << 8 | rgba[i * 4 + 2]) + 1;
+            for (int s = 0; s < count; s++)
+            {
+                if (seen[s] || rgba[s * 4 + 3] == 0) continue;
+                int v = Col(s), size = 0; bool open = false;
+                seen[s] = true; stack.Push(s);
+                while (stack.Count > 0)
+                {
+                    int i = stack.Pop(), x = i % w, y = i / w; size++;
+                    for (int dy = -1; dy <= 1; dy++)
+                        for (int dx = -1; dx <= 1; dx++)
+                        {
+                            int xx = x + dx, yy = y + dy;
+                            if (xx < 0 || yy < 0 || xx >= w || yy >= h) { open = true; continue; }
+                            int j = yy * w + xx, c = Col(j);
+                            if (c == 0) { if (dx == 0 || dy == 0) open = true; continue; }
+                            if (c == v && !seen[j]) { seen[j] = true; stack.Push(j); }
+                        }
+                }
+                if (size < minShape && !open) n++;
+            }
+            return n;
+        }
+
         /// <summary>Patches of one texture tone on one textured face, smaller than FLAT_TEX.speck and bordered by
         /// another tone of the same face (a face too small to hold a patch is not counted).</summary>
         static string SmallPatches(int dir, string opts) =>

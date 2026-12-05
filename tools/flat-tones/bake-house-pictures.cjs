@@ -9,6 +9,8 @@
      node tools/flat-tones/bake-house-pictures.cjs --check    write nothing; exit 1 if any sheet differs
      --no-flat                                                render {flat:false} (the pre-ruling picture)
      --preview=<dir>                                          write the changed sheets to <dir>, not in place
+     --light-off                                              the coastal light pass without its flat cleanup (FLAT_LIGHT.on false)
+     --against=<dir>                                          compare with the sheets in <dir>, write nothing
 
    With --check --no-flat every committed pre-ruling sheet must come back byte for byte. */
 const fs = require('fs'), path = require('path'), vm = require('vm');
@@ -16,6 +18,7 @@ const PNG = require('./png.cjs');
 const ROOT = path.resolve(__dirname, '..', '..');
 const CHECK = process.argv.includes('--check'), NOFLAT = process.argv.includes('--no-flat');
 const PREVIEW = (process.argv.find(a => a.startsWith('--preview=')) || '').slice(10) || null;   // write the changed sheets there instead
+const AGAINST = (process.argv.find(a => a.startsWith('--against=')) || '').slice(10) || null, LIGHTOFF = process.argv.includes('--light-off');
 const CHAIN = ['docs/art/rigs/interiorPropRig.js', 'docs/art/rigs/village-return/houses-kit/Art/coastalPass.js',
   'docs/art/rigs/building-lifecycle-kit/buildingLifecycleRig.js', 'docs/art/rigs/village-return/houses-kit/Art/houseIsoRig.js'];
 const VILLAGE = 'Assets/_Project/Art/Sprites/Buildings/Village', GINNY = 'Assets/_Project/Art/Sprites/Buildings/Ginny';
@@ -23,6 +26,7 @@ const VILLAGE = 'Assets/_Project/Art/Sprites/Buildings/Village', GINNY = 'Assets
 function host() {
   const ctx = { console }; ctx.globalThis = ctx; vm.createContext(ctx);
   for (const f of CHAIN) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
+  if (LIGHTOFF) ctx.CoastalPass.light.FLAT_LIGHT.on = false;
   return ctx;
 }
 // Ginny's build as GinnyCottageShellBake.Build() makes it: the sage cottage's dials, resized, the old front, her artboard.
@@ -54,7 +58,7 @@ function main() {
   const ctx = host(), { contract, list } = jobs();
   let differ = 0, refused = 0, wrote = 0, contractDirty = false;
   for (const job of list) {
-    const file = path.join(ROOT, job.dir, job.sheet), old = PNG.decode(fs.readFileSync(file)), now = bake(ctx, job);
+    const file = path.join(ROOT, job.dir, job.sheet), old = PNG.decode(fs.readFileSync(AGAINST ? path.join(AGAINST, job.sheet) : file)), now = bake(ctx, job);
     if (old.w !== now.w || old.h !== now.h) { console.log(`REFUSED ${job.sheet}: ${now.w}x${now.h} against the committed ${old.w}x${old.h}`); refused++; continue; }
     let px = 0, alpha = 0;
     for (let i = 0; i < old.w * old.h; i++) {
@@ -65,7 +69,7 @@ function main() {
     console.log(`${px ? 'DIFFERS' : 'same   '} ${job.sheet}: ${px} px`);
     if (!px) continue; differ++;
     if (PREVIEW) { fs.writeFileSync(path.join(PREVIEW, job.sheet), PNG.encode(now.w, now.h, now.rgba)); continue; }
-    if (CHECK) continue;
+    if (CHECK || AGAINST) continue;
     const bytes = PNG.encode(now.w, now.h, now.rgba); fs.writeFileSync(file, bytes); wrote++;
     if (job.entry) { job.entry.pngBytes = bytes.length; contractDirty = true; }
   }
@@ -76,7 +80,7 @@ function main() {
     if (i !== contract.buildings.length) throw new Error('Buildings.json: pngBytes count does not match the buildings');
     fs.writeFileSync(p, next);
   }
-  console.log(`${list.length} sheets: ${differ} differ, ${refused} refused${CHECK ? '' : `, ${wrote} written`}${NOFLAT ? ' (flat:false)' : ''}`);
-  if (refused || (CHECK && differ)) process.exit(1);
+  console.log(`${list.length} sheets: ${differ} differ, ${refused} refused${CHECK ? '' : `, ${wrote} written`}${NOFLAT ? ' (flat:false)' : ''}${LIGHTOFF ? ' (light flat off)' : ''}`);
+  if (refused || ((CHECK || AGAINST) && differ)) process.exit(1);
 }
 main();
