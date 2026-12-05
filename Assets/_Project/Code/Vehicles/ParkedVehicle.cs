@@ -126,6 +126,11 @@ namespace HiddenHarbours.Vehicles
                 Controller.SetVehicle(_vehicle);
             }
 
+            // Her forks, when her def names an implement — before the door, which hands the lift lever on
+            // to them and looks for them once.
+            if (_drivable && _vehicle.Forks != null && GetComponent<ForkCarrier>() == null)
+                gameObject.AddComponent<ForkCarrier>();
+
             // Her driver's door — the way a player gets in (ADR 0035). Given to drivable machines only:
             // scenery has no wheel to take, and a door on it would register a candidate that refuses every
             // press. GetComponent first for the same reason the controller does it: Skin() is idempotent
