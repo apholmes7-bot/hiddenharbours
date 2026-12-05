@@ -19,6 +19,7 @@ plaza-stores rasteriser for the pieces no kit draws.
 | `contact-sheet.cjs` | Writes the review sheets under `review/`. |
 | `gameplay/*.gameplay.json` | One sidecar per shore sprite: foot, colliders, sort, walk, layer, stations, lights. Each board has its corners and words (or what it waits for). Each building has its door and glowing windows. |
 | `pins/*.tsv` | Both bakes' pins as plain tables, read by `CumberlandMarinaBakeTests`. |
+| `vehicles.json` | The travel lift as a vehicle (round 13, as round 8's vehicles): its length, width, height, wheels, wheelbase, track, clearances, paints as hex, era and the row that parks it. It drives on its own wheels; the player does not drive it for now. Its picture, `CmbMarina_TravelLift`, is reference only. |
 | `review/` | Contact sheets, 1x and 4x, day and night, on mid-grey and mid-green, beside Nine Mile Creek's garden cape. |
 
 The shore sprites land in `Assets/_Project/Art/Sprites/Cumberland/Marina/` with `cmbMarina.today.json`. The water sheets
@@ -105,3 +106,5 @@ Sizes and pivots for every sprite and frame are in the two manifests and `pins/`
   later groups draw.
 - No interiors: exteriors only. The office's sidecar repeats the record's room list.
 - No boats, no characters, no lighting code.
+- The travel lift does not ship as a sprite (round 13): its one picture is a reference for the vehicle built from
+  `vehicles.json`. No other facing is drawn.

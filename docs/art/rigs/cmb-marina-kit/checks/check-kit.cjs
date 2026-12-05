@@ -95,5 +95,12 @@ row(!missing.length, 'group-a', LIST.length + ' items of the handoff’s Group A
     if (sc.building || ls.length || (sc.boards || []).length) { want.push(f); if (sc.era !== 'contemporary') wrong.push(f); } else if (sc.era !== undefined) wrong.push(f); }
   const wl = water.parts.filter(p => p.lamp), wOk = wl.length === 4 && wl.every(p => p.lamp.era === 'contemporary');
   row(want.length > 0 && !wrong.length && wOk, 'eras', want.length + ' sidecars (the four buildings and the NO WAKE sign) and the ' + wl.length + ' lit water fixtures say contemporary' + (wrong.length ? '; wrong: ' + wrong.join(', ') : '')); }
+// the travel lift as a vehicle (round 13, item 5, as round 8's vehicles): its picture reference only, its dimensions data in vehicles.json,
+// a machine on its own wheels the player does not drive; the data's size and place are the sidecar's and the record row's
+{ const V = JSON.parse(fs.readFileSync(path.join(KIT, 'vehicles.json'), 'utf8')), v = V.vehicles.find(x => x.id === 'travel_lift') || {}, sc = JSON.parse(fs.readFileSync(path.join(KIT, 'gameplay', 'CmbMarina_TravelLift.gameplay.json'), 'utf8'));
+  const r = KS.read(path.join(DATA, 'KeyScene_cmb_marina_ashore.asset')).rows.find(q => q.id === 'prop.cmb_travel_lift'), p = (v.parked || [])[0] || {};
+  const ok = V.vehicles.length === 1 && v.selfPropelled === true && v.playerDriven === false && v.heightM === sc.size.h && v.lengthM <= sc.size.d && v.widthM <= sc.size.w && v.wheels === 4 && v.wheelbaseM > 0 && v.trackM > 0 && v.wheelDiameterM > 0
+    && r && p.row === r.id && p.scene === 'keyscene.cmb_marina_ashore' && JSON.stringify(p.at) === JSON.stringify(r.at) && p.groundZ === r.z && p.facing === r.dir && fs.existsSync(path.join(ART, 'CmbMarina_TravelLift.png')) && /CmbMarina_TravelLift/.test(v.referencePictures.end);
+  row(ok, 'travel-lift-vehicle', 'vehicles.json: the travel lift, ' + v.lengthM + ' x ' + v.widthM + ' x ' + v.heightM + ' m on four ' + v.wheelDiameterM + ' m wheels, self-propelled, not driven by the player; its row’s place and facing; its picture reference only'); }
 console.log('RESULT  ' + (n - bad) + ' / ' + n + ' passed' + (bad ? ', ' + bad + ' FAILED' : ''));
 process.exitCode = bad ? 1 : 0;
