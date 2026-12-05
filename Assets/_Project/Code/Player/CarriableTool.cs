@@ -196,7 +196,7 @@ namespace HiddenHarbours.Player
         /// <summary>Held outranks loose — the two rungs that close the pick-up/put-down loop with no mode
         /// flag. ⚠️ It does NOT outrank a work-site the held tool operates; see the class remarks on the
         /// inversion and <see cref="InteractPriority.ToolTarget"/>.</summary>
-        public int Priority => IsCarried ? InteractPriority.Held : CarryRung.Loose(GameServices.Hands, this);
+        public int Priority => IsCarried ? InteractPriority.Held : LooseRung();
 
         /// <summary>On your own two feet. A tool set down on a deck would have to RIDE that hull (the
         /// deck-occupant seam's twelve measured slots, not a re-parent), so the deck is not offered:
@@ -315,6 +315,14 @@ namespace HiddenHarbours.Player
             _id = id;
             _resolvedId = null;
             if (reachMeters >= 0f) _reachMeters = reachMeters;
+        }
+
+        // The rung for a loose thing, from the hands this object resolves (the one-player census allows only
+        // ResolveHands to read the relay). Found once and cached: a live player is always there.
+        private int LooseRung()
+        {
+            ResolveHands();
+            return CarryRung.Loose(_hands, this);
         }
 
         private void ResolveHands()

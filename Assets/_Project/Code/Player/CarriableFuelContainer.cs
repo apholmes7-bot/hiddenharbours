@@ -131,7 +131,7 @@ namespace HiddenHarbours.Player
 
         /// <summary>Held outranks loose (see the class remarks) — the two rungs that close the loop with
         /// no mode flag anywhere.</summary>
-        public int Priority => IsCarried ? InteractPriority.Held : CarryRung.Loose(GameServices.Hands, this);
+        public int Priority => IsCarried ? InteractPriority.Held : LooseRung();
 
         /// <summary>On your own two feet only.
         ///
@@ -304,6 +304,14 @@ namespace HiddenHarbours.Player
         /// MonoBehaviour's <c>OnEnable</c> does not fire there, so nothing publishes the relay and a test
         /// that builds hands with <c>AddComponent</c> would otherwise never be found.</para>
         /// </summary>
+        // The rung for a loose thing, from the hands this object resolves (the one-player census allows only
+        // ResolveHands to read the relay). Found once and cached: a live player is always there.
+        private int LooseRung()
+        {
+            ResolveHands();
+            return CarryRung.Loose(_hands, this);
+        }
+
         private void ResolveHands()
         {
             if (_hands != null) return;

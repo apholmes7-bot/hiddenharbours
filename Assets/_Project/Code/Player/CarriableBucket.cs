@@ -241,7 +241,7 @@ namespace HiddenHarbours.Player
         /// </summary>
         public int Priority => HeldCatch() != null
             ? InteractPriority.ToolTarget
-            : (IsCarried ? InteractPriority.Held : CarryRung.Loose(GameServices.Hands, this));
+            : (IsCarried ? InteractPriority.Held : LooseRung());
 
         /// <summary>On your own two feet. A pail set down on a deck would have to RIDE that hull (the
         /// deck-occupant seam's measured slots, not a re-parent), so the deck is not offered: board while
@@ -344,6 +344,14 @@ namespace HiddenHarbours.Player
             if (!string.IsNullOrEmpty(defId)) _defId = defId;
             _id = id;
             _resolvedId = null;
+        }
+
+        // The rung for a loose thing, from the hands this object resolves (the one-player census allows only
+        // ResolveHands to read the relay). Found once and cached: a live player is always there.
+        private int LooseRung()
+        {
+            ResolveHands();
+            return CarryRung.Loose(_hands, this);
         }
 
         private void ResolveHands()

@@ -306,14 +306,7 @@ namespace HiddenHarbours.Player
             if (!aimed && !string.IsNullOrEmpty(carriedMountBone))
             {
                 ResolveCarriedBone(figure.SkinDef, carriedMountBone);
-                if (_carriedBone != CharacterSkinDef.NoBone)
-                {
-                    gripBone = _carriedBone;
-                    // The hand the caller named is not the Def's mount hand (the free LEFT hand, with the
-                    // bucket in the right): the carried aim mirrors, so the tool angles out from the side
-                    // it is held on instead of crossing his body.
-                    offHand = _carriedBone != _mountBone;
-                }
+                if (_carriedBone != CharacterSkinDef.NoBone) gripBone = _carriedBone;
             }
             else if (!aimed && tool.CarryInNearerHand)
             {
