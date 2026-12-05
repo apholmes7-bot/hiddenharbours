@@ -48,16 +48,16 @@ node tools/light-station-rooms/build.mjs --cells
 The first command writes everything; `--check` re-renders and exits non-zero if a committed sheet differs;
 `--cells` prints the 1 m grid plans in section 4 (`--plans` prints them at 4 characters to the metre). The
 few numbers the shell decides are at the top of the script in `P`: the door's position on the side
-wall (`doorY`), whether the north gable has a window (`northGableWindow`), and the tower's radius, wall
-thickness and door bearing. Change one, re-run, re-import.
+wall (`doorY`), whether the north gable has a window (`northGableWindow`, now `false` by the owner's
+ruling of 2026-12-05), and the tower's radius, wall thickness and door bearing. Change one, re-run,
+re-import.
 
-### What the script copies, and the one thing it does differently
+### What the script copies, and what it does differently
 
 - **Camera, light and palette** come from `docs/art/rigs/village-return/houses-kit/Art/interiorIsoRig.js`,
   copied number for number:
   - 32 px = 1 m, elevation 40°, 45° steps;
   - key light `(-0.42, 0.72, 0.52)`, gain 3.1, bias 2.55;
-  - depth-edge darkening at 0.16 m and a 1 px `#1a1c22` keyline;
   - the open-dollhouse cutaway (a wall turned more than 0.35 toward the camera is dropped);
   - the 1180 × 900 native cell with the floor centre at (590, 560), the union crop, and the 2048 px
     packing of `BuildingRigBaker.ChooseGrid`.
@@ -67,9 +67,23 @@ thickness and door bearing. Change one, re-run, re-import.
 - **Catalogue furniture** (armchair, dish hutch, writing desk) is the prop rig's own model. The script
   evaluates `docs/art/rigs/interiorPropRig.js` read-only and paints `PropIso.emit` faces through the same
   camera. Nothing under `docs/art/rigs/**` is changed.
-- **Different, on purpose:** every face is rounded to the nearest step of its ramp, so tones are flat
-  and stepped. The rigs' Bayer dither and random grime speckle are **not** used, per the owner's look rule
-  (no mixels, no dither). The existing interior sheets do use them, so these read flatter beside them.
+- **Different, on purpose** (the owner's look rules, settled 2026-12-05):
+  - **Flat tones.** Every face is rounded to the nearest step of its ramp. The rigs' Bayer dither and
+    random grime speckle are **not** used.
+  - **No dark outline.** The rig's 1 px near-black keyline and its depth-edge darkening (the darker line
+    where a near edge overlaps a far one) are **not** drawn. Shapes are told apart by tone.
+  - **No dots.** After painting, no pixel is left without a neighbour of its own colour:
+    - a seam, joint or mortar pixel that breaks off a line on a steep or turned surface goes back to its
+      face's tone;
+    - any other lone pixel (a sliver of a thin face, or a detail under 2 px) takes the colour of its
+      neighbours.
+    - A 1 px crack where two faces do not quite meet (the keyline used to cover these) is filled from the
+      paint beside it.
+    - Details that must show (knobs, louvres, the radio's knobs) are drawn 2 px or larger.
+  - **Board-wall seams are half a tone step**: the colour halfway between a ramp step and the next darker
+    one. This applies to the painted boards, the beadboard dado and the ceiling boards.
+  - The existing interior sheets keep their dither, speckle and keyline, so these read flatter and cleaner
+    beside them.
 
 ## 3. Importing the sheets
 
@@ -99,21 +113,21 @@ These are the art-pipeline charter's settings, the same as the existing interior
 
 | Sheet | Size px | Cell px | Grid | Pivot px (from cell top-left) | Unity pivot | Footprint (room X × Y) |
 |---|---|---|---|---|---|---|
-| Interior_keepersHouse | 1992 × 546 | 332 × 273 | 6 × 2 | (166, 166) | (0.5, 0.391941) | 8.2 × 6.4 m |
-| Interior_keepersHouseUpper | 1992 × 560 | 332 × 280 | 6 × 2 | (166, 173) | (0.5, 0.382143) | 8.2 × 6.4 m, drawn 2.65 m up |
-| Interior_lightTower | 1216 × 161 | 152 × 161 | 8 × 1 | (76, 112) | (0.5, 0.304348) | 4.68 × 4.68 m |
+| Interior_keepersHouse | 1980 × 542 | 330 × 271 | 6 × 2 | (165, 165) | (0.5, 0.391144) | 8.2 × 6.4 m |
+| Interior_keepersHouseUpper | 1980 × 556 | 330 × 278 | 6 × 2 | (165, 172) | (0.5, 0.381295) | 8.2 × 6.4 m, drawn 2.65 m up |
+| Interior_lightTower | 1200 × 159 | 150 × 159 | 8 × 1 | (75, 111) | (0.5, 0.301887) | 4.68 × 4.68 m |
 
 The furniture sheets are all 8 × 1 grids:
 
 | Sheet | Cell px | Pivot px | Unity pivot | Footprint W × D |
 |---|---|---|---|---|
-| InteriorProp_armchair | 34 × 43 | (17, 32) | (0.5, 0.255814) | 0.72 × 0.72 m |
-| InteriorProp_kitchenDresser | 38 × 74 | (19, 62) | (0.5, 0.162162) | 1.05 × 0.50 m |
-| InteriorProp_logDesk | 46 × 48 | (23, 34) | (0.5, 0.291667) | 1.32 × 0.66 m |
-| InteriorProp_radioTable | 26 × 37 | (13, 29) | (0.5, 0.216216) | 0.62 × 0.46 m |
-| InteriorProp_oilStove | 26 × 44 | (13, 36) | (0.5, 0.181818) | 0.60 × 0.44 m |
-| InteriorProp_workBench | 56 × 61 | (28, 44) | (0.5, 0.278689) | 1.60 × 0.64 m |
-| InteriorProp_oilCans | 30 × 30 | (15, 20) | (0.5, 0.333333) | 0.80 × 0.48 m |
+| InteriorProp_armchair | 32 × 41 | (16, 31) | (0.5, 0.243902) | 0.72 × 0.72 m |
+| InteriorProp_kitchenDresser | 36 × 72 | (18, 61) | (0.5, 0.152778) | 1.05 × 0.50 m |
+| InteriorProp_logDesk | 44 × 46 | (22, 33) | (0.5, 0.282609) | 1.32 × 0.66 m |
+| InteriorProp_radioTable | 24 × 35 | (12, 28) | (0.5, 0.2) | 0.62 × 0.46 m |
+| InteriorProp_oilStove | 24 × 42 | (12, 35) | (0.5, 0.166667) | 0.60 × 0.44 m |
+| InteriorProp_workBench | 54 × 59 | (27, 43) | (0.5, 0.271186) | 1.60 × 0.64 m |
+| InteriorProp_oilCans | 28 × 28 | (14, 19) | (0.5, 0.321429) | 0.80 × 0.48 m |
 
 A furniture piece's front faces −Y in cell 0, as in `interiorPropRig.js` and the existing furniture set.
 
@@ -280,7 +294,8 @@ w gable window.
 **Windows.**
 
 - South gable at x 0: 0.7 × 0.9 m, sill 0.65 m (from the exterior's sash height).
-- North gable the same. **The exterior has no window there**: set `northGableWindow: false` to match it.
+- North gable: **no window**, as on the exterior (owner ruling 2026-12-05). The north bedroom keeps its
+  small mirror on that gable. `northGableWindow: true` would draw a window matching the south one.
 
 ### Tower ground room (`--cells`)
 
@@ -393,7 +408,7 @@ Checked against the furniture set (`Assets/_Project/Art/Sprites/Interiors/Props`
 | Kitchen chairs, desk chair | **Reused** `InteriorProp_chair` ×3 |
 | Kitchen dresser | **New** `InteriorProp_kitchenDresser`, the prop rig's glazed `hutch` in cream paint. `InteriorProp_dresser` is a bedroom chest of drawers, not a dish dresser |
 | Sink, counter, fridge, bath, WC, basin | **Reused** `Fixture_kitchenSink`, `Fixture_prepCounter`, `Fixture_fridge`, `Fixture_bath`, `Fixture_toiletModern`, `Fixture_bathroomSink` |
-| Sitting-room oil stove | **New** `InteriorProp_oilStove`: a cabinet oil heater with an enamel case, louvred front, sight glass and flue. Checked `Fixture_stove`, which has no prefab: it is a black solid-fuel stove with burner marks and a fire door. It could stand in if the owner wants no new piece |
+| Sitting-room oil stove | **New** `InteriorProp_oilStove`: a cabinet oil heater with an enamel case, louvred front, sight glass and flue. Checked `Fixture_stove`, which has no prefab: it is a black solid-fuel stove with burner marks and a fire door. The owner ruled (2026-12-05) to keep the new oil stove |
 | Two chairs | **New** `InteriorProp_armchair`, the prop rig's own wing armchair (blue, cream, walnut). The set has no upholstered chair; the audit notes there is no standalone settee or armchair |
 | Radio | **New** `InteriorProp_radioTable`: a VHF radio-telephone and handset on a small table, with a call-log pad |
 | Desk with the station log | **New** `InteriorProp_logDesk`: the prop rig's pedestal `writingDesk` with the open logbook, pen, rolled chart and inkwell |
@@ -410,34 +425,40 @@ Checked against the furniture set (`Assets/_Project/Art/Sprites/Interiors/Props`
 These are the known faults in the art as it stands, looked at side by side with `Interior_sageCottage` and
 the existing upper sheets at 1x and 4x.
 
-1. **Flatter than the cottages.** There is no dither and no grime speckle (owner rule), so big floors and
-   walls are cleaner blocks of one tone than the stippled cottage sheets beside them.
-2. **The board walls stripe.** The painted boards have a seam every 0.24 m, about 8 px. At 1x they read
-   as stripes, where the cottages' plaster reads as a stipple.
-3. **The rooms look empty bare.** That is the room-sheet contract (section 3). The sage cottage's painted-in
+1. **Flatter and cleaner than the cottages.** There is no dither, speckle or outline (owner rules), so
+   big floors and walls are cleaner blocks of one tone than the stippled, outlined cottage sheets beside
+   them.
+2. **Reused pieces still have the outline.** The furniture and fixtures this list reuses (bed, chair,
+   table, dresser, sea chest, cook stove, kitchen and bathroom fixtures) are existing sheets with the
+   old near-black keyline. Next to the new outline-free pieces they will look heavier until they are
+   re-baked; that is outside this folder.
+3. **Board seams are faint now.** At half a tone step the 0.24 m seams read as faint lines at 1x, not
+   stripes. The beadboard dado still shows a fine 3 px rhythm.
+4. **The rooms look empty bare.** That is the room-sheet contract (section 3). The sage cottage's painted-in
    furniture makes it look fuller next to them.
-4. **The ground-floor stair at facings 0 and 4 is seen end-on.** It reads as a dark column, and the treads
+5. **The ground-floor stair at facings 0 and 4 is seen end-on.** It reads as a dark column, and the treads
    are hard to see. At the diagonal facings it reads well.
-5. **The tower:**
+6. **The tower:**
    - The cut ends of the thick wall read as heavy tan posts at facings 0 and 4.
    - At this size the hatch reads more as a small blue landing than as a hatch.
    - The underside of the spiral is busy at facings 5 and 6.
-6. **The kitchen is tight**, 3.88 × 2.88 m with the chimney in it. The table stands 0.48 m from the
+7. **The kitchen is tight**, 3.88 × 2.88 m with the chimney in it. The table stands 0.48 m from the
    partition at the kitchen doorway and 0.3 m from the fridge.
-7. **The south-west quarter of the sitting room is open floor.** Nothing in the brief stands there.
-8. **The upper storey at facings 2 and 6** is half covered by the roof underside, as the cottages' upper
+8. **The south-west quarter of the sitting room is open floor.** Nothing in the brief stands there.
+9. **The upper storey at facings 2 and 6** is half covered by the roof underside, as the cottages' upper
    sheets are.
 
 ## 8. Mismatches with the committed station and the shell
 
-- **The tower is round, per the brief.** The committed station
-  (`Assets/_Project/Art/Sprites/StPeters/LightStation/LightStation.json`) is a square pyramid shaft with a
-  2.99 m inner width. This room keeps the committed `rB` (2.34 m outside) but will not register to that
-  exterior until the shell is round. `P.towerR` and `P.towerT` set it.
-- **The house door position is assumed.** The house is the rig's 6.4 × 8.2 m dwelling. Its entry is drawn
-  on the side facing the tower at y −1.0…0.0 (the tower line is about y −0.9). The exterior door is being
-  moved in the lighthouse rig right now. If it lands elsewhere, set `P.doorY` and re-run.
-- **The north gable window has no exterior partner.** See section 4.
+- **The tower is round, per the brief, and stays round** (owner ruling 2026-12-05: the outside will be made
+  round to match). The committed station
+  (`Assets/_Project/Art/Sprites/StPeters/LightStation/LightStation.json`) is still a square pyramid shaft
+  with a 2.99 m inner width. This room keeps the committed `rB` (2.34 m outside) and will register once
+  the shell is round. `P.towerR` and `P.towerT` set it.
+- **The house door stays where it is drawn** (owner ruling 2026-12-05). The house is the rig's
+  6.4 × 8.2 m dwelling. Its entry is on the side facing the tower at y −1.0…0.0 (the tower line is about
+  y −0.9). If the exterior door ends up elsewhere, set `P.doorY` and re-run.
+- **The north gable window is gone**, as on the exterior (owner ruling 2026-12-05). See section 4.
 - **The anchors are not measured.** The anchors and pivots in `rooms.json` are computed from the model
   and have not been measured by `InteriorRigAzimuthProbe` against a shell.
 
@@ -451,5 +472,5 @@ the existing upper sheets at 1x and 4x.
 - Y-sorting of the separate furniture, and the cell a turned piece shows.
 - The stair traversal between storeys at the cells given (`StairTraversal`).
 - Lighting and night: no night variant is drawn.
-- Runtime memory, by arithmetic only, at RGBA32: about 4.4 MB per house storey and 0.8 MB for the tower.
+- Runtime memory, by arithmetic only, at RGBA32: about 4.3 MB for the ground floor, 4.4 MB for the upper storey and 0.8 MB for the tower.
   It has not been profiled.

@@ -16,14 +16,17 @@
 // CAMERA, LIGHT AND PALETTE are the interior rig's, copied number for number from
 // docs/art/rigs/village-return/houses-kit/Art/interiorIsoRig.js (the rig every Interior_*.png is baked
 // from): 32 px = 1 m, orthographic, elevation 40 deg, 45 deg steps, the fixed upper-left key
-// LN = (-0.42, 0.72, 0.52), GAIN 3.1, BIAS 2.55, depth-edge darkening at 0.16 m, a 1 px #1a1c22 keyline,
-// the open-dollhouse cutaway (a wall whose outward face turns more than 0.35 toward the camera is
+// LN = (-0.42, 0.72, 0.52), GAIN 3.1, BIAS 2.55, the open-dollhouse cutaway (a wall whose outward face turns more than 0.35 toward the camera is
 // dropped), the 1180 x 900 native cell with the floor centre at (590, 560), the union crop and the
 // 2048 px packing of InteriorRigBaker / BuildingRigBaker.ChooseGrid.
 //
 // WHAT IS DIFFERENT, ON PURPOSE (the owner's look rules for this work): every face is quantised to the
 // nearest step of its ramp. The rig's ordered (Bayer) dither and its random grime speckle are NOT used,
 // so tones are flat and stepped. One pixel of art is one pixel of the sheet (no scaling anywhere).
+// The rig's 1 px near-black keyline and its depth-edge darkening (the darker line where a near edge
+// overlaps a far one) are NOT drawn either (owner ruling 2026-12-05: no dark outline on anything; shapes
+// are separated by tone). Board-wall seams sit half a tone step down (the colour halfway between a
+// ramp step and the next darker one), so painted boards do not read as stripes.
 //
 // FURNITURE drawn from the prop rig's own catalogue (docs/art/rigs/interiorPropRig.js, PropIso.emit) is
 // the SAME model the rig would bake: the rig is evaluated verbatim and read only; its faces are painted
@@ -50,7 +53,7 @@ const P = {
   plate: 2.41, storey: 2.65,
   doorY: -0.5,            // centre of the entry on the +x wall; 1.0 m wide; tower line is y = -0.9
   chimney: [0, 1.8],      // the exterior stack: x on the ridge, y = +0.22 * Ln
-  northGableWindow: true, // the exterior rig has none here (see IMPORT.md): set false to match it
+  northGableWindow: false, // owner ruling 2026-12-05: none, as on the exterior (true draws one)
   // The tower's ground room. The brief says round. Inner radius 2.0 m (4 grid cells across); the
   // wall 0.34 m, so the outside is the committed station's rB 2.34 m.
   towerR: 2.0, towerT: 0.34, towerDoorDeg: 270,
@@ -77,7 +80,7 @@ const BRICK = ['#3a201a', '#552b20', '#6e3728', '#874634', '#a05743', '#b96b55']
 const DOORDK = ['#100c0f', '#171216', '#20191e', '#2a2127', '#332830'];
 const GLASSD = ['#7d9ea6', '#a1c2c6', '#cfe6e8'];
 const GLASS_HI = '#dff0f1';
-const KEY = '#1a1c22';
+const INK = '#1a1c22';   // near-black for small details only (clock hands, pen, knobs); never an outline
 // coastalPass.js (the cottages' stair, partitions and wainscot)
 const CP = {
   join: ['#273b36', '#344c44', '#486153', '#617761', '#7b8e73', '#9eaa8b'],
@@ -106,7 +109,7 @@ const LINO_BATH = [BODY.blue[1], BODY.blue[2], BODY.blue[3], BODY.white[3], BODY
 // 2. Colour, hash, camera — interiorIsoRig.js verbatim
 // =====================================================================================================
 const DEG = Math.PI / 180, S = 32;
-const GAIN = 3.1, BIAS = 2.55, EDGE = 0.16;
+const GAIN = 3.1, BIAS = 2.55;
 const LN = (() => { const v = [-0.42, 0.72, 0.52]; const m = Math.hypot(...v); return v.map((c) => c / m); })();
 const hex2rgb = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
 const rgb2hex = (r, g, b) => '#' + [r, g, b].map((n) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0')).join('');
@@ -140,8 +143,8 @@ const keepWall = (nx, ny, B) => nx * B.stt + ny * B.ct >= -0.35;
 // =====================================================================================================
 function paint(faces, B, MATS, C) {
   const N = C.W * C.H;
-  const zbuf = new Float32Array(N).fill(Infinity), dep = new Float32Array(N);
-  const rbuf = new Array(N).fill(null), ibuf = new Int16Array(N);
+  const zbuf = new Float32Array(N).fill(Infinity);
+  const rbuf = new Array(N).fill(null), ibuf = new Int16Array(N), bbuf = new Int16Array(N);
   for (const f of faces) {
     const rv = f.v.map(([x, y, z]) => projVert(x, y, z, B, C));
     const n = normal(rv[0], rv[1], rv[2]);
@@ -166,38 +169,83 @@ function paint(faces, B, MATS, C) {
         if (w0 < -0.001 || w1 < -0.001 || w2 < -0.001) continue;
         const d = w0 * a.d + w1 * b.d + w2 * c.d, deff = d - f.db, i = y * C.W + x;
         if (deff < zbuf[i]) {
-          zbuf[i] = deff; dep[i] = d;
-          let fi = fidx;
-          if (tex && uv) fi += tex(w0 * ua[0] + w1 * ub[0] + w2 * uc[0], w0 * ua[1] + w1 * ub[1] + w2 * uc[1]);
-          rbuf[i] = ramp; ibuf[i] = Math.max(0, Math.min(ramp.length - 1, Math.round(fi)));
+          zbuf[i] = deff;
+          // ibuf holds HALF steps: an even value is a ramp step, an odd one the colour halfway between two
+          // steps (only a texture's half-step delta, the board-wall seams, makes one)
+          const td = (tex && uv) ? tex(w0 * ua[0] + w1 * ub[0] + w2 * uc[0], w0 * ua[1] + w1 * ub[1] + w2 * uc[1]) : 0;
+          const top = 2 * (ramp.length - 1);
+          rbuf[i] = ramp; ibuf[i] = Math.max(0, Math.min(top, 2 * Math.round(fidx) + Math.round(2 * td)));
+          bbuf[i] = Math.max(0, Math.min(top, 2 * Math.round(fidx)));   // the same pixel without its texture
         }
       }
     }
   }
-  return { rbuf, ibuf, dep };
+  return { rbuf, ibuf, bbuf };
 }
-function post({ rbuf, ibuf, dep }, C) {
+function post({ rbuf, ibuf, bbuf }, C) {
   const { W, H } = C, N = W * H, out = new Array(N).fill(null);
-  for (let i = 0; i < N; i++) if (rbuf[i]) out[i] = rbuf[i][ibuf[i]];
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {           // depth-edge darkening
-    const i = y * W + x; if (!rbuf[i]) continue;
-    for (const [dx, dy] of [[1, 0], [0, 1]]) {
-      const nx = x + dx, ny = y + dy; if (nx >= W || ny >= H) continue;
-      const j = ny * W + nx; if (!rbuf[j]) continue;
-      if (Math.abs(dep[i] - dep[j]) > EDGE) { const far = dep[i] > dep[j] ? i : j; out[far] = rbuf[far][Math.max(0, ibuf[far] - 2)]; }
+  const colour = (r, h) => ((h & 1) ? halfStep(r, h >> 1) : r[h >> 1]);
+  // cracks: a 1 px gap where two faces of the model do not quite meet (the wall-top cap and the wall face,
+  // a reveal and its jamb) used to be painted over by the rig's keyline. With no keyline it is a hole, so a
+  // clear pixel with paint on both sides (left and right, or above and below) takes the paint below it,
+  // else beside it. A gap two pixels or wider is left clear.
+  const painted = Uint8Array.from(rbuf, (r) => (r ? 1 : 0));   // decided on the unfilled picture, so it cannot creep
+  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+    const i = y * W + x; if (painted[i]) continue;
+    const src = (painted[i - W] && painted[i + W]) ? i + W : (painted[i - 1] && painted[i + 1]) ? i + 1 : -1;
+    if (src < 0) continue;
+    rbuf[i] = rbuf[src]; ibuf[i] = ibuf[src]; bbuf[i] = bbuf[src];
+  }
+  for (let i = 0; i < N; i++) if (rbuf[i]) out[i] = colour(rbuf[i], ibuf[i]);
+  // no dots (owner ruling 2026-12-05): a pixel that a texture (a seam, a joint, mortar) moved off its face's
+  // tone, and that has no pixel of the same colour among its eight neighbours, is a lone dot where a thin
+  // line breaks up on a steep or turned surface. It goes back to the face's own tone. Lines whose pixels
+  // touch, even corner to corner, are kept; details that are geometry (hands, knobs, a pen) are not touched.
+  const lone = [];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = y * W + x; if (!rbuf[i] || ibuf[i] === bbuf[i]) continue;
+    let same = false;
+    for (let dy = -1; dy <= 1 && !same; dy++) for (let dx = -1; dx <= 1; dx++) {
+      if (!dx && !dy) continue; const nx = x + dx, ny = y + dy;
+      if (nx >= 0 && nx < W && ny >= 0 && ny < H && out[ny * W + nx] === out[i]) { same = true; break; }
     }
+    if (!same) lone.push(i);
+  }
+  for (const i of lone) out[i] = colour(rbuf[i], bbuf[i]);
+  // then any lone pixel left: a sliver of a thin face (a baluster top, the edge of a cap or a sill), or a
+  // detail drawn smaller than 2 px. It takes the commonest colour of its same-material neighbours, or of
+  // all its neighbours if none is the same material. A detail that should show is drawn 2 px or larger.
+  for (let pass = 0; pass < 6; pass++) {   // in place, in scan order, until nothing changes (a batch would
+  let folded = 0;                           // let two lone neighbours swap colours for ever)
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = y * W + x; if (!out[i]) continue;
+    const own = new Map(), any = new Map(); let same = false;
+    for (let dy = -1; dy <= 1 && !same; dy++) for (let dx = -1; dx <= 1; dx++) {
+      if (!dx && !dy) continue; const nx = x + dx, ny = y + dy;
+      if (nx < 0 || nx >= W || ny < 0 || ny >= H) continue;
+      const j = ny * W + nx; if (!out[j]) continue;
+      if (out[j] === out[i]) { same = true; break; }
+      any.set(out[j], (any.get(out[j]) || 0) + 1);
+      if (rbuf[j] === rbuf[i]) own.set(out[j], (own.get(out[j]) || 0) + 1);
+    }
+    const tally = own.size ? own : any;
+    if (same || !tally.size) continue;
+    let best = null, bn = 0; for (const [c, n] of tally) if (n > bn || (n === bn && c < best)) { best = c; bn = n; }
+    out[i] = best; folded++;
+  }
+  if (!folded) break;
   }
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {           // despeckle isolated islands
     const i = y * W + x; if (!out[i]) continue; let n = 0;
     for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy; if (nx >= 0 && nx < W && ny >= 0 && ny < H && out[ny * W + nx]) n++; }
     if (n === 0) { out[i] = null; rbuf[i] = null; }
   }
-  const key = out.slice();                                              // 1 px keyline round the silhouette
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const i = y * W + x; if (out[i]) continue;
-    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy; if (nx >= 0 && nx < W && ny >= 0 && ny < H && rbuf[ny * W + nx]) { key[i] = KEY; break; } }
-  }
-  return key;
+  return out;   // no keyline and no depth-edge darkening (owner ruling 2026-12-05)
+}
+const HALF = new Map();   // the colour halfway between ramp step k and step k + 1, cached per ramp
+function halfStep(ramp, k) {
+  let m = HALF.get(ramp); if (!m) { m = []; HALF.set(ramp, m); }
+  return m[k] || (m[k] = mix(ramp[k], ramp[k + 1], 0.5));
 }
 
 // =====================================================================================================
@@ -256,9 +304,10 @@ function floorTex(kind, c) {
     return tone + (hash2(p * 5 | 0, Math.floor(v / 1.7) | 0) < 0.04 ? -1 : 0); };
 }
 // wall textures at coastalPass's 0.48 amplitude (it scales every plaster/paper/wood wall texture by 0.48):
-// with flat rounding that leaves a one-step seam and no highlight line
-const boardTex = (bw = 0.24) => (u) => { const f = ((u % bw) + bw) % bw; return f < 0.035 ? -1 : 0; };
-const beadTex = () => (u) => { const bw = 0.095, f = ((u % bw) + bw) % bw; return f < 0.02 ? -1 : 0; };
+// with flat rounding that leaves a seam and no highlight line. The board-wall seams are half a tone step
+// (owner ruling 2026-12-05), so painted boards, the beadboard dado and the ceiling boards do not stripe
+const boardTex = (bw = 0.24) => (u) => { const f = ((u % bw) + bw) % bw; return f < 0.035 ? -0.5 : 0; };
+const beadTex = () => (u) => { const bw = 0.095, f = ((u % bw) + bw) % bw; return f < 0.02 ? -0.5 : 0; };
 const brickTex = () => (u, v) => { const c = 0.16, bl = 0.40, row = Math.floor(v / c), off = (row & 1) * 0.5 * bl;
   const fv = ((v % c) + c) % c, su = (((u + off) % bl) + bl) % bl; if (fv < 0.03 || su < 0.035) return -2; if (fv > c - 0.03) return 1; return 0; };
 const plankTexU = (pw) => (u) => { const f = ((u % pw) + pw) % pw; return f < 0.03 ? -2 : 0; };
@@ -277,7 +326,7 @@ function roomMats(weather) {
     shadow: { ramp: ['#343a31'] }, enamel: m(CP.clay || BODY.cream), pipe: m(CP.iron, false),
     wood: m(WOOD), oak: m(CP.oak, false), runner: m(CP.red, false), rail: m(CP.ivory, false), baluster: m(CP.join, false), brick: m(BRICK),
     door: m(LS.door), doordk: { ramp: DOORDK }, glass: { ramp: GLASSD }, glassHi: { ramp: [GLASS_HI] },
-    dark: { ramp: [KEY] }, brass: m(CP.brass), dial: m(TRIM), chartSea: m(BODY.blue), chartLand: m(BODY.cream),
+    dark: { ramp: [INK] }, brass: m(CP.brass), dial: m(TRIM), chartSea: m(BODY.blue), chartLand: m(BODY.cream),
     paper: m(TRIM), red: m(BODY.red), oilskin: m(BODY.gold), rubber: m(CP.iron), mat: m(BODY.gold),
     iron: m(LS.iron), tread: m(BODY.galv), steel: m(BODY.steel), lens: m(LS.lens), boards: m(LS.boards),
   };
@@ -286,9 +335,9 @@ function roomMats(weather) {
 // ---- wall furniture: windows, doors, finish bands (interiorIsoRig.js's shapes) ----
 function windowOn(out, axis, plane, nrm, c, z, ww, wh, panesV, rails) {
   const put = putOn(axis), ct = 0.09, topZ = z + wh;
-  put(out, plane, nrm, c - ww / 2 - ct - 0.05, c + ww / 2 + ct + 0.05, z - 0.14, z - 0.02, 'trim', 0.9, 0.05);
+  put(out, plane, nrm, c - ww / 2 - ct - 0.05, c + ww / 2 + ct + 0.05, z - 0.14, z - 0.02, 'trim', 0.9, 0.065);   // sill, in front of the wall (0.05)
   put(out, plane, nrm, c - ww / 2 - ct, c + ww / 2 + ct, z - 0.02, topZ + ct, 'trim', 0.4, 0.06);
-  put(out, plane, nrm, c - ww / 2 - ct - 0.04, c + ww / 2 + ct + 0.04, topZ + ct, topZ + ct + 0.08, 'trim', 0.8, 0.05);
+  put(out, plane, nrm, c - ww / 2 - ct - 0.04, c + ww / 2 + ct + 0.04, topZ + ct, topZ + ct + 0.08, 'trim', 0.8, 0.065);   // head
   put(out, plane, nrm, c - ww / 2, c + ww / 2, z, topZ, 'glass', 0.0, 0.10);
   put(out, plane, nrm, c - ww / 2 + 0.02, c - ww / 2 + ww * 0.34, z + wh * 0.5, topZ - 0.05, 'glassHi', 0.0, 0.12);
   const mb = 0.055;
@@ -298,7 +347,7 @@ function windowOn(out, axis, plane, nrm, c, z, ww, wh, panesV, rails) {
 function plankDoorOn(out, axis, plane, nrm, c, dw, dh) {
   const put = putOn(axis), ct = 0.11, topZ = dh;
   put(out, plane, nrm, c - dw / 2 - ct, c + dw / 2 + ct, 0, topZ + ct, 'trim', 0.5, 0.06);
-  put(out, plane, nrm, c - dw / 2 - ct - 0.04, c + dw / 2 + ct + 0.04, topZ + ct, topZ + ct + 0.08, 'trim', 0.8, 0.05);
+  put(out, plane, nrm, c - dw / 2 - ct - 0.04, c + dw / 2 + ct + 0.04, topZ + ct, topZ + ct + 0.08, 'trim', 0.8, 0.065);   // head
   put(out, plane, nrm, c - dw / 2, c + dw / 2, 0, topZ, 'door', 0.05, 0.10);
   for (let i = 1; i < 4; i++) { const px = c - dw / 2 + dw * (i / 4); put(out, plane, nrm, px - 0.016, px + 0.016, 0.05, topZ - 0.05, 'door', -1.6, 0.12); }
   put(out, plane, nrm, c - dw / 2 + 0.05, c + dw / 2 - 0.05, 0.28, 0.40, 'door', -1.0, 0.12);       // ledge
@@ -538,7 +587,7 @@ function upperDecor(out, s) {
     decalY(out, Y0 + 0.008, 1, -1.63, -1.57, 1.14, 1.34, 'paper', 0.8, null, 0.08);
     decalY(out, Y0 + 0.010, 1, -1.64, -1.56, 1.34, 1.37, 'red', 0.6, null, 0.09);
   }
-  if (s.id === 'N' && P.northGableWindow) {   // a small mirror in the north bedroom
+  if (s.id === 'N') {   // a small mirror in the north bedroom
     decalY(out, Y1, -1, 1.4, 1.8, 1.10, 1.55, 'oak', 0.4, null, 0.06);
     decalY(out, Y1 - 0.004, -1, 1.45, 1.75, 1.15, 1.50, 'glass', 0, null, 0.07);
   }
@@ -769,7 +818,7 @@ function propMats(wx = WEATHER) {   // interiorPropRig.js makeMats, for our own 
   return {
     wood: t(PropIso.WOODS.oak), top: t(PropIso.WOODS.oak), pine: t(PropIso.WOODS.pine), iron: t(PropIso.IRON), tin: t(PropIso.TIN),
     brass: t(PropIso.BRASS), ceramic: t(PropIso.CERAMIC), steel: t(PropIso.BODY.steel), red: t(PropIso.BODY.red), cream: t(PropIso.BODY.cream),
-    sage: t(PropIso.BODY.sage), glass: { ramp: GLASSD }, glassHi: { ramp: [GLASS_HI] }, paper: t(TRIM), ink: t(BODY.blue), dark: { ramp: [KEY] },
+    sage: t(PropIso.BODY.sage), glass: { ramp: GLASSD }, glassHi: { ramp: [GLASS_HI] }, paper: t(TRIM), ink: t(BODY.blue), dark: { ramp: [INK] },
     lens: t(LS.lens), leather: t(PropIso.BODY.red), dial: t(BODY.cream), amber: t(BODY.gold), enamel: t(CP.clay),
   };
 }
@@ -804,7 +853,7 @@ const PROPS = {
       pbox(out, -0.30, 0.22, -0.22, 0.12, top, top + 0.03, 'leather', 0.1);          // the ledger's cover
       pbox(out, -0.28, -0.045, -0.20, 0.10, top + 0.03, top + 0.045, 'paper', 0.4);   // left page
       pbox(out, -0.035, 0.20, -0.20, 0.10, top + 0.03, top + 0.045, 'paper', 0.6);    // right page
-      for (let k = 0; k < 5; k++) flatTop(out, -0.02, 0.18, -0.17 + k * 0.05, -0.16 + k * 0.05, top + 0.046, 'ink', 0.4, 0.02);
+      flatTop(out, -0.015, 0.175, -0.17, 0.0, top + 0.046, 'ink', 1.6, 0.02);         // the written half of the page: one flat block, no lines
       pbox(out, 0.30, 0.48, -0.16, -0.15, top, top + 0.012, 'dark', 0);               // pen
       pbox(out, -0.55, 0.45, 0.17, 0.25, top, top + 0.07, 'paper', 0.2);              // a rolled chart
       pbox(out, 0.42, 0.54, 0.0, 0.12, top, top + 0.10, 'brass', 0.3);                // inkwell / stamp
@@ -822,8 +871,7 @@ const PROPS = {
       pbox(out, -0.22, 0.14, -0.13, 0.11, top + 0.10, top + 0.24, 'steel', 0.1);      // the set
       decalY(out, -0.13, -1, -0.20, -0.04, top + 0.13, top + 0.21, 'dark', 0, null, 0.05);   // speaker
       decalY(out, -0.13, -1, -0.02, 0.12, top + 0.16, top + 0.21, 'amber', 0.6, null, 0.06); // channel window
-      decalY(out, -0.13, -1, 0.0, 0.03, top + 0.12, top + 0.145, 'dark', 0, null, 0.06);     // knobs
-      decalY(out, -0.13, -1, 0.07, 0.10, top + 0.12, top + 0.145, 'dark', 0, null, 0.06);
+      decalY(out, -0.13, -1, 0.0, 0.10, top + 0.105, top + 0.15, 'dark', 0, null, 0.06);     // the knob row, one 2 px block
       decalY(out, -0.14, -1, -0.20, -0.17, top + 0.04, top + 0.06, 'red', 0.6, null, 0.06);  // power lamp
       pbox(out, 0.19, 0.27, -0.10, 0.08, top, top + 0.05, 'iron', 0.2);               // the handset in its cradle
       pbox(out, 0.17, 0.29, -0.13, -0.08, top, top + 0.07, 'iron', 0.1);
@@ -887,9 +935,9 @@ PROPS.oilStove = {
     for (const [lx, ly] of [[-w + 0.04, -d + 0.04], [w - 0.04, -d + 0.04], [-w + 0.04, d - 0.04], [w - 0.04, d - 0.04]]) pbox(out, lx - 0.025, lx + 0.025, ly - 0.025, ly + 0.025, 0, 0.06, 'iron', 0);
     pbox(out, -w, w, -d, d, 0.06, h, 'enamel', 0.0);
     pbox(out, -w + 0.03, w - 0.03, -d + 0.03, d - 0.03, h, h + 0.02, 'iron', 0.1);          // the top grille
-    for (let k = 0; k < 4; k++) decalY(out, -d, -1, -w + 0.06, w - 0.06, 0.42 + k * 0.07, 0.445 + k * 0.07, 'iron', 0, null, 0.05);
+    for (let k = 0; k < 2; k++) decalY(out, -d, -1, -w + 0.06, w - 0.06, 0.46 + k * 0.16, 0.545 + k * 0.16, 'iron', 0, null, 0.05);   // two louvres, 2 px each
     decalY(out, -d, -1, -0.07, 0.07, 0.17, 0.27, 'amber', 0.6, null, 0.06);                 // sight glass
-    decalY(out, -d, -1, 0.16, 0.22, 0.20, 0.25, 'brass', 0.6, null, 0.06);                  // the control knob
+    decalY(out, -d, -1, 0.14, 0.23, 0.18, 0.27, 'brass', 0.6, null, 0.06);                  // the control knob (2 px)
     prism(out, 0, d - 0.07, 0.06, h + 0.02, 1.25, 8, 'iron', 0.1);                          // flue, to 1.25 m
     return { faces: out, mats: m, w: 2 * w, d: 2 * d, flue: [0, d - 0.07] };
   },
