@@ -346,8 +346,8 @@
     -1.9
    ],
    "z": 4.4,
-   "type": "fluorescent",
-   "colour": "#e9ffe6",
+   "type": "LED",
+   "colour": "#f2f6ff",
    "rigColour": "#fff4e2",
    "strength": 0.6,
    "radiusMetres": 4.4,
@@ -362,8 +362,8 @@
     -1.9
    ],
    "z": 4.4,
-   "type": "fluorescent",
-   "colour": "#e9ffe6",
+   "type": "LED",
+   "colour": "#f2f6ff",
    "rigColour": "#fff4e2",
    "strength": 0.6,
    "radiusMetres": 4.4,
@@ -378,8 +378,8 @@
     -13.6
    ],
    "z": 3,
-   "type": "fluorescent",
-   "colour": "#e9ffe6",
+   "type": "LED",
+   "colour": "#f2f6ff",
    "rigColour": "#fff4e2",
    "strength": 0.7,
    "radiusMetres": 3.6,
@@ -421,6 +421,7 @@
    ]
   }
  ],
+ "era": "contemporary",
  "strings": [],
  "windows": 5,
  "emitters": [

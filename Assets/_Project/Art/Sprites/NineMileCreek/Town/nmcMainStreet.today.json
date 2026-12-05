@@ -281,7 +281,7 @@
    "recordSortY": 268.7,
    "sprite": "msBlock_29a797",
    "night": "msBlock_29a797_night",
-   "glow": "msBlock_29a797_glow",
+   "glow": null,
    "sortY": 270.2,
    "colliders": [
     {
@@ -324,7 +324,7 @@
    "recordSortY": 269,
    "sprite": "msBlock_20c0b6",
    "night": "msBlock_20c0b6_night",
-   "glow": "msBlock_20c0b6_glow",
+   "glow": null,
    "sortY": 270.2,
    "colliders": [
     {

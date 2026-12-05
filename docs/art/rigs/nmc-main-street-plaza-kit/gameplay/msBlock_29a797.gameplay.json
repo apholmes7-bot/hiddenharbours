@@ -102,8 +102,7 @@
    370
   ],
   "night": "msBlock_29a797_night.png",
-  "nightPanes": 28,
-  "glow": "msBlock_29a797_glow.png"
+  "nightPanes": 28
  },
  "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
  "foot": [
@@ -111,52 +110,6 @@
   0
  ],
  "dotsFlattened": 4254,
- "signs": [
-  {
-   "id": "sign.1.backlit_letters",
-   "glowSprite": "msBlock_29a797_glow",
-   "kind": "backlit letters",
-   "part": "sign.letter",
-   "emitter": "glow:cream",
-   "colours": [
-    "#e4ecf7"
-   ],
-   "rectPx": [
-    123,
-    253,
-    94,
-    14
-   ],
-   "castLight": {
-    "colour": "#e4ecf7",
-    "radiusMetres": 3.263,
-    "strength": 0.35
-   },
-   "on": "night"
-  },
-  {
-   "id": "sign.2.neon_cross",
-   "glowSprite": "msBlock_29a797_glow",
-   "kind": "neon cross",
-   "part": "cross",
-   "emitter": "glow:green",
-   "colours": [
-    "#2ed36e"
-   ],
-   "rectPx": [
-    290,
-    248,
-    29,
-    25
-   ],
-   "castLight": {
-    "colour": "#2ed36e",
-    "radiusMetres": 2.044,
-    "strength": 0.35
-   },
-   "on": "night"
-  }
- ],
  "from": "the model’s dims, turned to the row’s facing",
  "height": 5.7,
  "walk": "solid",
@@ -241,6 +194,7 @@
    ]
   }
  ],
+ "era": "rustic",
  "strings": [],
  "windows": 3,
  "emitters": [

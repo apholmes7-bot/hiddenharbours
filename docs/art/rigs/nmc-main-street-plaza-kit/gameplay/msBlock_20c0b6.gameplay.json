@@ -82,8 +82,7 @@
    387
   ],
   "night": "msBlock_20c0b6_night.png",
-  "nightPanes": 1,
-  "glow": "msBlock_20c0b6_glow.png"
+  "nightPanes": 1
  },
  "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
  "foot": [
@@ -91,30 +90,6 @@
   0
  ],
  "dotsFlattened": 4773,
- "signs": [
-  {
-   "id": "sign.1.neon_word",
-   "glowSprite": "msBlock_20c0b6_glow",
-   "kind": "neon word",
-   "part": "sign.letter",
-   "emitter": "glow:cream",
-   "colours": [
-    "#ffa228"
-   ],
-   "rectPx": [
-    65,
-    273,
-    166,
-    14
-   ],
-   "castLight": {
-    "colour": "#ffa228",
-    "radiusMetres": 4.613,
-    "strength": 0.35
-   },
-   "on": "night"
-  }
- ],
  "from": "the model’s dims, turned to the row’s facing",
  "height": 7.8,
  "walk": "solid",
@@ -199,6 +174,7 @@
    ]
   }
  ],
+ "era": "rustic",
  "strings": [],
  "windows": 2,
  "emitters": [

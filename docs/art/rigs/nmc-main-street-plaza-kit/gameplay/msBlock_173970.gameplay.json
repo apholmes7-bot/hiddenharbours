@@ -167,6 +167,7 @@
  },
  "stations": [],
  "lights": [],
+ "era": "rustic",
  "strings": [],
  "windows": 24,
  "emitters": [

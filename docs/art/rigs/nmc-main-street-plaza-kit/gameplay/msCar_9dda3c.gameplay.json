@@ -80,6 +80,7 @@
  },
  "stations": [],
  "lights": [],
+ "era": "rustic",
  "strings": [],
  "windows": 0,
  "emitters": [],

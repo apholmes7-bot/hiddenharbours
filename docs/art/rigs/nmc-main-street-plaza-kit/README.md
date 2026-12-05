@@ -62,12 +62,14 @@ Beside this file:
 
 - `signs`: one entry per lit sign: id, glow sprite, kind, colours, a suggested cast light (colour, radius, strength)
   and when it is on. The kinds and colours are in `sign-styles.json`, so no two businesses share a design: the
-  grocery's is a backlit box, the lumber store's lit channel letters, the wine shop's a neon word, the pharmacy's
-  backlit letters and a neon cross.
+  grocery's is a backlit box, the lumber store's lit channel letters.
+- `era`: `rustic`, `mid` or `contemporary`. Main street is rustic: its shop signs are painted boards under warm
+  goosenecks, with no glow picture, and its lamps are incandescent or sodium. The plaza is contemporary: lit signs,
+  metal halide on the lot, LED under the stores' canopies. The bus shelter is mid; the car charger is contemporary.
 - `strings`: one entry per string of lights: two end points, a bulb count, and the colours that repeat along it. No
   bulb is in any picture; the delivered builders' bulbs are taken out of the models when they load.
-- `lights`: every lamp with its kind (high-pressure sodium, metal halide, fluorescent, LED, incandescent) and a
-  colour for that kind, beside the rig's own colour. No lamp's light is painted.
+- `lights`: every lamp with its kind (high-pressure sodium, metal halide, fluorescent, LED, incandescent, by the
+  building's era) and a colour for that kind, beside the rig's own colour. No lamp's light is painted.
 
 ## Look rules, and how each is held
 
