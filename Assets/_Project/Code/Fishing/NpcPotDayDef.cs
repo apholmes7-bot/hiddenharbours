@@ -243,6 +243,20 @@ namespace HiddenHarbours.Fishing
         [Tooltip("Gap between the crates put down at the counter, metres.")]
         [Min(0f)] public float CounterCrateSpacingMeters = 0.7f;
 
+        [Header("A hand aboard (the player signed on as crew; real seconds, not clock seconds)")]
+        [Tooltip("Shortest time for the hop between the wharf and her deck, either way.")]
+        [Min(0.05f)] public float CrewStepSeconds = 0.55f;
+
+        [Tooltip("Height of the hop between the wharf and her deck, metres.")]
+        [Min(0f)] public float CrewStepHopMeters = 0.35f;
+
+        [Tooltip("Where a hand stands when he steps aboard, hull-local metres (x starboard, y bow): her open cockpit " +
+                 "aft of the house, clear of her hauler. Clamped onto her walkable deck.")]
+        public Vector2 CrewStandLocalMeters = new Vector2(-0.6f, -3.5f);
+
+        [Tooltip("How fast a hand walks her deck, metres of deck per second (before the player's own traits).")]
+        [Min(0.1f)] public float CrewDeckWalkMetersPerSecond = 2.5f;
+
         [Header("Rope and buoy")]
         [Tooltip("Rope from pot to buoy, metres. Must exceed the deepest water over the string.")]
         [Min(0.5f)] public float RopeLengthMeters = 10.5f;
