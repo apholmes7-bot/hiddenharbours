@@ -24,7 +24,8 @@ function writeToday(target) {
   fs.mkdirSync(sidecars, {recursive: true});
   const derivedFromRigSha256 = sha(Buffer.from(fs.readFileSync(path.join(KIT, 'fuelStopRig.js'), 'utf8').replaceAll('\r\n', '\n')));
   for (const p of pieces) fs.writeFileSync(path.join(sidecars, p.key + '.gameplay.json'),
-    JSON.stringify({derivedFromRigSha256, gameplay: p.gameplay}, null, 1) + '\n');
+    JSON.stringify({derivedFromRigSha256, gameplay: p.gameplay,
+      lamps: ctx.FuelStop.lamps(p.key, {}), blankBoards: ctx.FuelStop.boards(p.key, {})}, null, 1) + '\n');
   return today;
 }
 if (require.main === module) {

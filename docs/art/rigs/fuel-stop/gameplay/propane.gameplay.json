@@ -1,5 +1,5 @@
 {
- "derivedFromRigSha256": "0f6d5bac45cb7eac9110a4ce9cdc309800082affc598366b063a136b80b205e8",
+ "derivedFromRigSha256": "ec0044366827716fc21f1a99944c3ec353f3eab19947a6efd70fe2b509493747",
  "gameplay": {
   "schema": "hidden-harbours/fuel-stop-piece@1",
   "generatedBy": "FuelStopGameplay 1.0.0",
@@ -189,5 +189,7 @@
   "options": {},
   "light": null,
   "notes": "Footprint bounds are not walk blockers: canopy lanes and store doors must remain open. Collision and light placement are verified in the scene phase."
- }
+ },
+ "lamps": [],
+ "blankBoards": []
 }

@@ -1,14 +1,16 @@
 'use strict';
 const assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
+const {ctx} = require('./write-today.cjs');
 const folder = process.argv[2] || 'Assets/_Project/Art/Sprites/NineMileCreek/FuelStop';
 const raw = fs.readFileSync(path.join(folder, 'fuelStop.today.json'), 'utf8').replaceAll('\r\n', '\n');
 const today = JSON.parse(raw), contract = JSON.parse(fs.readFileSync(path.join(folder, 'fuelStop.contract.json')));
 for (const p of today.pieces) {
   const sidecar = JSON.parse(fs.readFileSync(path.join(__dirname, '../gameplay', p.key+'.gameplay.json')));
   assert.deepEqual(sidecar.gameplay, p.gameplay);
-  assert.equal(sidecar.derivedFromRigSha256, '0f6d5bac45cb7eac9110a4ce9cdc309800082affc598366b063a136b80b205e8');
+  assert.deepEqual(sidecar.lamps, JSON.parse(JSON.stringify(ctx.FuelStop.lamps(p.key, {}))), p.key + ' lamps');
+  assert.deepEqual(sidecar.blankBoards, JSON.parse(JSON.stringify(ctx.FuelStop.boards(p.key, {}))), p.key + ' blank boards');
+  assert.equal(sidecar.derivedFromRigSha256, 'ec0044366827716fc21f1a99944c3ec353f3eab19947a6efd70fe2b509493747');
 }
-const {ctx} = require('./write-today.cjs');
 const zlib = require('node:zlib');
 function decode(png) {
   assert.equal(png[24], 8); assert.equal(png[25], 6);

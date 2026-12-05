@@ -36,13 +36,21 @@ No new stock, fee or price is introduced here.
 
 ## The look rules pass
 
-`fuelStopRig.js` gained two things and nothing else. The store's sign takes four gooseneck lamps over it
-(`GOOSE`: places along the board, rise, reach, arm, shade, light), each a lamp in the rig's own night light.
-Lettering above one pixel per font pixel has its corners cut or filled (`textTex`), so a large letter steps one
-pixel at a time and is not a block enlargement. Bounds, cells, pivots, crops, stations and anchors are as they
-were, so the committed import settings and Defs stay valid: seen from straight behind (facing 0) the lamps stand
-hidden by the board and are not drawn, which keeps that frame its size. Only the store, pylon, truck and ice box
-sheets changed.
+`fuelStopRig.js` carries these changes and nothing else:
+
+- The store's sign takes four gooseneck lamps over it (`GOOSE`).
+- Every sign letter is one art pixel per font pixel (`LETTER`); no word is scaled.
+- The pylon's price board is blank. Name boards stay blank.
+- The lit picture carries no dots (`flat`): a patch of `SPECK` pixels or fewer alone in its colour, or a fragment of
+  `FRAGMENT` or fewer that is nowhere two pixels thick, is folded into its surroundings. Sign letters and lit glass are
+  left as drawn. Ragged runs along a shadow's edge that join a larger patch are the shared lighting file's and remain.
+- `FuelStop.lamps(kind)` and `FuelStop.boards(kind)` give every lamp's place and every blank board's corners, in the
+  sidecar's model frame; `write-today.cjs` writes them into each sidecar as `lamps` and `blankBoards`, beside
+  `gameplay` (which is unchanged, so the Defs stand).
+
+Bounds, cells, pivots, crops, stations and anchors are as they were, so the committed import settings and Defs stay
+valid: seen from straight behind (facing 0) the lamps stand hidden by the board and are not drawn, which keeps that
+frame its size. All seventeen sheets were re-baked.
 
 After any rig edit, in this order: `write-today.cjs`, `bake-headless.cjs` into an empty folder, copy the sheets and
 `fuelStop.contract.json` over the committed ones, move the rig hash in `check-sheets.cjs` and
@@ -57,5 +65,4 @@ node docs/art/rigs/fuel-stop/checks/contact-sheet.cjs [before-ref]
 
 writes `review/fuel-stop.contact.png` (every placed kind at facing 4, as the rig stood at `before-ref`, default
 `main`, and as it stands, each on mid grey and on asphalt) and `review/fuel-stop.close.png` (the changed parts at
-three times size). Still open, not ruled, and so not drawn: the station's name (three blank boards), and whether the
-pylon's drawn prices (the rig's `PRICE` table) should stay or read from the live station.
+three times size). Still open: the station's name (three blank boards).

@@ -1,5 +1,5 @@
 {
- "derivedFromRigSha256": "0f6d5bac45cb7eac9110a4ce9cdc309800082affc598366b063a136b80b205e8",
+ "derivedFromRigSha256": "ec0044366827716fc21f1a99944c3ec353f3eab19947a6efd70fe2b509493747",
  "gameplay": {
   "schema": "hidden-harbours/fuel-stop-piece@1",
   "generatedBy": "FuelStopGameplay 1.0.0",
@@ -223,5 +223,84 @@
    "when": "FuelStop.levels(CoastalPass.light.lampNeed(sky))"
   },
   "notes": "Footprint bounds are not walk blockers: canopy lanes and store doors must remain open. Collision and light placement are verified in the scene phase."
- }
+ },
+ "lamps": [
+  {
+   "at": [
+    0,
+    7.2,
+    2.8
+   ],
+   "colour": "#fff4e2",
+   "power": 0.8,
+   "reach": 3.6
+  },
+  {
+   "at": [
+    3.3,
+    6.47,
+    5.48
+   ],
+   "colour": "#fff4e2",
+   "power": 0.7,
+   "reach": 2.6
+  },
+  {
+   "at": [
+    1.1,
+    6.47,
+    5.48
+   ],
+   "colour": "#fff4e2",
+   "power": 0.7,
+   "reach": 2.6
+  },
+  {
+   "at": [
+    -1.1,
+    6.47,
+    5.48
+   ],
+   "colour": "#fff4e2",
+   "power": 0.7,
+   "reach": 2.6
+  },
+  {
+   "at": [
+    -3.3,
+    6.47,
+    5.48
+   ],
+   "colour": "#fff4e2",
+   "power": 0.7,
+   "reach": 2.6
+  }
+ ],
+ "blankBoards": [
+  {
+   "id": "words.nmc_station_store",
+   "corners": [
+    [
+     4.5,
+     6.165,
+     4.34
+    ],
+    [
+     -4.5,
+     6.165,
+     4.34
+    ],
+    [
+     -4.5,
+     6.165,
+     5.2
+    ],
+    [
+     4.5,
+     6.165,
+     5.2
+    ]
+   ]
+  }
+ ]
 }

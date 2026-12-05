@@ -42,7 +42,7 @@ namespace HiddenHarbours.Tests.RigBaking
             ("prop.nmc_bluff_bench", "bench"),
         };
 
-        /// <summary>The fuel stop kinds the look pass redrew: the store's sign lamps and the larger lettering.</summary>
+        /// <summary>The fuel stop kinds whose lettering or boards the look pass redrew.</summary>
         static readonly string[] RedrawnFuelStopKinds = { "store", "pylon", "truck", "iceBox" };
 
         static object Json(string path) => DeckSidecarJson.Parse(File.ReadAllText(path));
@@ -161,6 +161,13 @@ namespace HiddenHarbours.Tests.RigBaking
             Assert.That(rig, Does.Contain("tag: 'show.lamp'"), "the lamps are drawn on the store's show face");
             Assert.That(rig, Does.Contain("const BRAND = { store: '', canopy: '', pylon: '',"), "the name boards stay blank");
             Assert.That(File.ReadAllText(FuelStopRecord), Does.Contain("Id: station.nmc_store"));
+            Assert.That(rig, Does.Contain("const LETTER = 1;"), "sign letters are one art pixel per font pixel");
+            Assert.That(rig, Does.Not.Contain("['REG', PRICE.reg]"), "the price board is blank");
+            object store = Json(FuelStopSidecars + "store.gameplay.json"), pylon = Json(FuelStopSidecars + "pylon.gameplay.json");
+            Assert.That(Items(store, "lamps"), Has.Count.GreaterThanOrEqualTo(4), "the store's sidecar records its sign lamps");
+            Assert.That(Items(store, "blankBoards").Select(b => Str(b, "id")), Has.Member("words.nmc_station_store"));
+            Assert.That(Items(pylon, "blankBoards").Select(b => Str(b, "id")),
+                Is.EquivalentTo(new[] { "words.nmc_station_pylon", "pylon.price" }), "the pylon's two blank boards and their corners");
         }
 
         [Test]

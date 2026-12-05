@@ -1,6 +1,7 @@
-/* NINE MILE CREEK, THE LOOK RULES PASS: the store's sign takes four gooseneck lamps over it (GOOSE below), and lettering larger than
-   one pixel per font pixel has its corners cut so no letter is drawn in enlarged blocks (textTex). Bounds, cells, pivots and
-   stations are as they were. The part 2C header follows. */
+/* NINE MILE CREEK, THE LOOK RULES PASS (rulings of 12-05): the store's sign takes four gooseneck lamps over it (GOOSE); every sign
+   letter is one art pixel per font pixel (LETTER); the pylon's price board is blank; a board whose words are not drawn records its
+   corners (board, FuelStop.boards) and every lamp its place (FuelStop.lamps); and the lit picture carries no dots (flat, SPECK).
+   Bounds, cells, pivots and stations are as they were. The part 2C header follows. */
 /* NINE MILE CREEK, KEY SCENES PART 2C (hh-nmc-key-scenes/fuel-stop/, 2026-09-30): the wharf return's copy with one change, call 7 as
    leaned (ruled 09-30): the store's goods board reads "COFFEE  ICE  BAIT" (the groceries go to the plaza's grocery, the bait to the rivers
    and the wharf). The three name boards stay blank (the name is open). Same file name, same global (FuelStop).
@@ -82,6 +83,14 @@
     kero: { label: 'STOVE OIL', short: 'KERO', mat: 'ivory' }, def: { label: 'DIESEL EXHAUST FLUID', short: 'DEF', mat: 'blue' } };
   const PRICE = { reg: 172.9, sup: 199.9, dsl: 189.4, kero: 154.9 };
   // the store sign's gooseneck lamps, in metres: where along the board, the arm's rise and reach, its thickness, the shade's half width, and its light
+  // every sign letter is one art pixel per font pixel: a word that does not fit is shortened or its board widened, never scaled
+  const LETTER = 1;
+  // specks of this many pixels or fewer, alone in their colour, are folded into their surroundings (flat tones, no dots)
+  const SPECK = 2;
+  // and so is a fragment of this many pixels or fewer that is nowhere two pixels thick (the broken dashes of a shadow's edge)
+  const FRAGMENT = 24;
+  // how many times the picture is swept, since folding one speck can leave its neighbour alone
+  const FLAT_PASSES = 3;
   const GOOSE = { at: [-3.3, -1.1, 1.1, 3.3], rise: 0.36, reach: 0.44, arm: 0.06, shade: 0.17, colour: '#fff4e2', power: 0.7, reachLit: 2.6 };
   if (root.StationIso && root.StationIso.PRICE) { const P0 = root.StationIso.PRICE; if (P0.gas) PRICE.reg = P0.gas; if (P0.diesel) PRICE.dsl = P0.diesel; if (P0.kero) PRICE.kero = P0.kero; }
 
@@ -108,17 +117,10 @@
   G('-', ['00000', '00000', '00000', '11111', '00000', '00000', '00000']); G('$', ['00100', '01111', '10100', '01110', '00101', '11110', '00100']);
   G('>', ['01000', '00100', '00010', '00001', '00010', '00100', '01000']); G(' ', ['00000', '00000', '00000', '00000', '00000', '00000', '00000']);
   /* text on a face whose uv is (e along it, z up it): +1 on a letter pixel, -1 between. uC the text's centre, v0 its foot. */
-  /* A letter above one pixel per font pixel is not drawn as enlarged blocks: every corner of a font pixel is cut or filled from its
-     two neighbours, so a diagonal steps one pixel at a time and the whole sign stays on the one pixel size. */
   function textTex(str, uC, v0, scale) {
     const cw = scale / S, ch = scale / (S * CE40), n = str.length, us = uC - (n * 6 - 1) * cw / 2;
-    const bit = (c, r) => { if (c < 0 || r < 0 || r > 6 || c >= n * 6) return 0; const k = (c / 6) | 0, cc = c - k * 6; if (cc === 5) return 0; const g = FONT[str[k]]; return g && ((g[r] >> (4 - cc)) & 1) ? 1 : 0; };
-    return (u, v) => { const fu = (u - us) / cw, fv = (v - v0) / ch, c = Math.floor(fu), rr = Math.floor(fv), r = 6 - rr; if (c < 0 || r < 0 || r > 6 || c >= n * 6) return -1;
-      let on = bit(c, r);
-      if (scale > 1) { const sx = Math.min(scale - 1, Math.floor((fu - c) * scale)), sy = Math.min(scale - 1, Math.floor((fv - rr) * scale));
-        const hx = sx === 0 ? -1 : sx === scale - 1 ? 1 : 0, hy = sy === 0 ? 1 : sy === scale - 1 ? -1 : 0;
-        if (hx && hy) { const H = bit(c + hx, r), V = bit(c, r + hy); if (H === V && H !== on && H !== bit(c, r - hy) && V !== bit(c - hx, r)) on = H; } }
-      return on ? 1 : -1; }; }
+    return (u, v) => { const c = Math.floor((u - us) / cw), r = 6 - Math.floor((v - v0) / ch); if (c < 0 || r < 0 || r > 6 || c >= n * 6) return -1;
+      const k = (c / 6) | 0, cc = c - k * 6; if (cc === 5) return -1; const g = FONT[str[k]]; return g && ((g[r] >> (4 - cc)) & 1) ? 1 : -1; }; }
   const textW = (str, scale) => (str.length * 6 - 1) * scale / S, textH = (scale) => 7 * scale / (S * CE40);
 
   const TEX = {
@@ -217,6 +219,8 @@
   const tube = (C, e0, e1, n, z, col, o) => box(C, e0, e1, n - (o && o.d || 0.035), n, z - 0.03, z + 0.03, 'tube', { tag: 'neon.tube', em: 'neon:' + col, b: 1, noN: true });
   const tubeN = (C, e, n0, n1, z, col) => box(C, e - 0.02, e + 0.02, n0, n1, z - 0.03, z + 0.03, 'tube', { tag: 'neon.tube', em: 'neon:' + col, b: 1 });
   const lamp = (C, e, n, z, c, I, r) => C.lamps.push({ p: P(e, n, z), c, I, r });
+  /* a board whose words are not drawn (a name not ruled, a price read later): its four corners, for whoever writes on it */
+  const board = (C, id, e0, e1, n, z0, z1) => C.boards.push({ id, corners: [P(e0, n, z0), P(e1, n, z0), P(e1, n, z1), P(e0, n, z1)] });
 
   // ---- the kinds ----------------------------------------------------------------------------------------------------------------
   const B = {};
@@ -257,7 +261,7 @@
       for (const e of [-2.2, 2.2]) box(C, e - 0.07, e + 0.07, -hl - 1.97, -hl - 1.83, 0.125, 3.0, 'frame', { tag: 'entry.post' });
       for (const e of [-1.2, 0, 1.2]) box(C, e - 0.18, e + 0.18, -hl - 1.5, -hl - 1.2, 2.96, 3.0, 'enamel', { tag: 'entry.light', em: 'glow:white', b: 1 });
       lamp(C, 0, -hl - 1.2, 2.8, '#fff4e2', 0.8, 3.6);
-      const e0 = -6.3, z0 = 1.62, sc = 2, w1 = textW('OPEN', sc), w2 = textW('24/7', sc);
+      const e0 = -6.3, z0 = 1.62, sc = LETTER, w1 = textW('OPEN', sc), w2 = textW('24/7', sc);
       box(C, e0 - 0.12, e0 + w1 + w2 + 0.36, -hl - 0.03, -hl - 0.015, z0 - 0.12, z0 + textH(sc) + 0.12, 'sign', { tag: 'show.open', noN: true, s: { mat: 'sign', b: -1 } });
       plate(C, e0, e0 + w1, -hl - 0.036, z0, z0 + textH(sc), 'signR', { tag: 'show.open', em: 'neon:red', tex: textTex('OPEN', e0 + w1 / 2, z0, sc) });
       plate(C, e0 + w1 + 0.24, e0 + w1 + 0.24 + w2, -hl - 0.036, z0, z0 + textH(sc), 'sign', { tag: 'show.open', em: 'neon:blue', tex: textTex('24/7', e0 + w1 + 0.24 + w2 / 2, z0, sc) });
@@ -276,10 +280,11 @@
       box(C, -5.2, -3.0, 1.2, 2.8, eave, eave + 1.25, 'steel', { tag: 'roof.plant', s: { mat: 'steel', tex: TEX.grille } }); cyl(C, -4.1, 2.0, 0.42, eave + 1.25, eave + 1.32, 10, 'dark', { tag: 'roof.plant' });
       box(C, 2.6, 4.2, 2.4, 3.6, eave, eave + 1.0, 'steel', { tag: 'roof.plant', s: { mat: 'steel', tex: TEX.grille } }); cyl(C, 6.4, 3.4, 0.28, eave, eave + 0.9, 8, 'steel', { tag: 'roof.plant' });
       box(C, 6.1, 6.7, 3.1, 3.7, eave + 0.9, eave + 1.0, 'steel', { tag: 'roof.plant' });
-      const nS = -hl - 0.16, sz0 = 3.22, sz1 = 5.32, sc = 3, l1 = BRAND.store, l2 = 'COFFEE  ICE  BAIT', z1 = 4.34, z2 = 3.46;
+      const nS = -hl - 0.16, sz0 = 3.22, sz1 = 5.32, sc = LETTER, l1 = BRAND.store, l2 = 'COFFEE  ICE  BAIT', z1 = 4.34, z2 = 3.46;
       box(C, -4.75, 4.75, nS, -hl + 0.1, sz0, sz1, 'sign', { tag: 'show.sign', s: { mat: 'sign', b: -1 }, top: 'trim' });
       if (l1) plate(C, -4.5, 4.5, nS - 0.005, z1, z1 + textH(sc), 'signR', { tag: 'show.sign', em: 'neon:red', tex: textTex(l1, 0, z1, sc) });
-      plate(C, -4.5, 4.5, nS - 0.005, z2, z2 + textH(2), 'sign', { tag: 'show.sign', em: 'neon:teal', tex: textTex(l2, 0, z2, 2) });
+      plate(C, -4.5, 4.5, nS - 0.005, z2, z2 + textH(sc), 'sign', { tag: 'show.sign', em: 'neon:teal', tex: textTex(l2, 0, z2, sc) });
+      board(C, BRAND.words.store, -4.5, 4.5, nS - 0.005, z1, sz1 - 0.12);
       for (const z of [sz0 + 0.08, sz1 - 0.08]) tube(C, -4.62, 4.62, nS - 0.005, z, 'red', { d: 0.03 });
       for (const e of [-4.62, 4.62]) box(C, e - 0.03, e + 0.03, nS - 0.035, nS - 0.005, sz0 + 0.08, sz1 - 0.08, 'tube', { tag: 'neon.tube', em: 'neon:red', b: 1, noN: true });
       // gooseneck lamps over the sign: an arm off the board's top, out over its face, a green shade lit beneath. Seen from
@@ -378,7 +383,7 @@
     box(C, e0 + 0.18, e1 - 0.18, n0 + 0.18, n1 - 0.18, z1, z1 + 0.06, 'deck', { tag: 'canopy.roof', noTop: true });
     for (const z of [z0 + 0.05, z1 - 0.05]) { tube(C, e0, e1, n0, z, col); box(C, e0, e1, n1, n1 + 0.035, z - 0.03, z + 0.03, 'tube', { tag: 'neon.tube', em: 'neon:' + col, b: 1, noS: true });
       tubeN(C, e0 - 0.02, n0, n1, z, col); tubeN(C, e1 + 0.02, n0, n1, z, col); }
-    if (word) { const sc = 3, w = textW(word, sc) + 0.6, zt = z0 + (z1 - z0 - textH(sc)) / 2;
+    if (word) { const sc = LETTER, w = textW(word, sc) + 0.6, zt = z0 + (z1 - z0 - textH(sc)) / 2;
       plate(C, -w / 2, w / 2, n0 - 0.01, z0 + 0.12, z1 - 0.12, 'signR', { tag: 'canopy.brand', em: 'neon:' + col, tex: textTex(word, 0, zt, sc) }); } }
   /* THE CAR CANOPY. Three islands at 8 m, the lanes between them run north and south; each dispenser stands in the southern
      half of its island, inside the band the fascia does not hide (a head 1.94 m up is seen to 3.64 m behind a 5.0 m fascia). */
@@ -389,7 +394,7 @@
     box(C, -8.17, -7.83, -2.72, -2.38, 0.18, 1.46, 'ivory', { tag: 'pump.kero' }); box(C, -8.2, -7.8, -2.75, -2.35, 1.46, 1.6, 'signR', { tag: 'pump.kero', em: 'neon:amber', b: 1 });
     stick(C, [-7.82, -2.55, 1.2], [-7.6, -2.55, 0.9], 0.04, 'dark', { tag: 'pump.nozzle' }); stick(C, [-7.83, -2.55, 1.4], [-7.52, -2.55, 0.5], 0.03, 'rubber', { tag: 'pump.hose' });
     C.st.push({ id: 'nozzle.kero', verb: 'fuel', grade: 'kero', at: [-7.6, -2.55, 0.9], stand: [-7.0, -2.55], lpm: 30, reach: 3.2 });
-    deck(C, -hw, hw, -hl, hl, z0, z1, 'red', BRAND.canopy);
+    deck(C, -hw, hw, -hl, hl, z0, z1, 'red', BRAND.canopy); board(C, BRAND.words.canopy, -hw, hw, -hl - 0.01, z0 + 0.12, z1 - 0.12);
     for (const e of [-10.6, -5.7, -2.3, 2.3, 5.7, 10.6]) for (const n of [-2.0, 1.8]) lamp(C, e, n, z0 - 0.1, '#e8efff', 0.8, 5.8);
     C.clear = z0;
   };
@@ -417,18 +422,18 @@
     for (const e of [-1.05, 1.05]) box(C, e - 0.13, e + 0.13, -0.13, 0.13, 0.6, 3.45, 'sign', { tag: 'pylon.leg' });
     box(C, -hw, hw, n0, n1, 3.4, 7.6, 'sign', { tag: 'pylon.cabinet', s: { mat: 'sign', b: -1 }, top: 'trim' });
     box(C, -hw - 0.05, hw + 0.05, n0 - 0.05, n1 + 0.05, 7.52, 7.62, 'band', { tag: 'pylon.cap' });
-    const zb = 6.52; if (BRAND.pylon) plate(C, -hw + 0.12, hw - 0.12, n0 - 0.01, 6.38, 7.44, 'signR', { tag: 'pylon.brand', em: 'neon:red', tex: textTex(BRAND.pylon, 0, zb, 2) });
-    const rows = [['REG', PRICE.reg], ['SUP', PRICE.sup], ['DSL', PRICE.dsl]];
-    rows.forEach(([k, p], i) => { const z = 5.66 - i * 0.62, str = k + ' ' + (Math.round(p * 10) / 10).toFixed(1);
-      plate(C, -hw + 0.1, hw - 0.1, n0 - 0.01, z - 0.02, z + textH(2) + 0.02, 'sign', { tag: 'pylon.price', em: 'led:led', tex: textTex(str, 0, z, 2) }); });
-    const z = 3.56, w1 = textW('OPEN', 2), w2 = textW('24/7', 2), g = 0.375, e0 = -(w1 + g + w2) / 2;
-    plate(C, e0 - 0.05, e0 + w1 + 0.05, n0 - 0.01, z - 0.04, z + textH(2) + 0.04, 'signR', { tag: 'pylon.open', em: 'neon:red', tex: textTex('OPEN', e0 + w1 / 2, z, 2) });
-    plate(C, e0 + w1 + g - 0.05, e0 + w1 + g + w2 + 0.05, n0 - 0.01, z - 0.04, z + textH(2) + 0.04, 'sign', { tag: 'pylon.open', em: 'neon:blue', tex: textTex('24/7', e0 + w1 + g + w2 / 2, z, 2) });
+    const zb = 6.52; if (BRAND.pylon) plate(C, -hw + 0.12, hw - 0.12, n0 - 0.01, 6.38, 7.44, 'signR', { tag: 'pylon.brand', em: 'neon:red', tex: textTex(BRAND.pylon, 0, zb, LETTER) });
+    board(C, BRAND.words.pylon, -hw + 0.12, hw - 0.12, n0 - 0.01, 6.38, 7.44);
+    // the price board is blank: no price is drawn until the board reads the station's own (PRICE is kept for the old rig's readers)
+    board(C, 'pylon.price', -hw + 0.1, hw - 0.1, n0 - 0.01, 4.4, 6.25);
+    const z = 3.56, w1 = textW('OPEN', LETTER), w2 = textW('24/7', LETTER), g = 0.375, e0 = -(w1 + g + w2) / 2;
+    plate(C, e0 - 0.05, e0 + w1 + 0.05, n0 - 0.01, z - 0.04, z + textH(LETTER) + 0.04, 'signR', { tag: 'pylon.open', em: 'neon:red', tex: textTex('OPEN', e0 + w1 / 2, z, LETTER) });
+    plate(C, e0 + w1 + g - 0.05, e0 + w1 + g + w2 + 0.05, n0 - 0.01, z - 0.04, z + textH(LETTER) + 0.04, 'sign', { tag: 'pylon.open', em: 'neon:blue', tex: textTex('24/7', e0 + w1 + g + w2 / 2, z, LETTER) });
     for (const zz of [3.47, 4.36, 6.3]) tube(C, -hw + 0.06, hw - 0.06, n0 - 0.012, zz, zz > 6 ? 'red' : 'blue', { d: 0.012 });
   };
   // ---- the forecourt's dressing ---------------------------------------------------------------------------------------------
   B.iceBox = function (C) { C.dims = { w: 1.6, d: 0.85, h: 1.35 };
-    box(C, -0.8, 0.8, -0.42, 0.42, 0, 1.3, 'white', { tag: 'prop.ice', top: 'white', s: { mat: 'blue', em: 'neon:blue', tex: textTex('ICE', 0, 0.55, 2) } });
+    box(C, -0.8, 0.8, -0.42, 0.42, 0, 1.3, 'white', { tag: 'prop.ice', top: 'white', s: { mat: 'blue', em: 'neon:blue', tex: textTex('ICE', 0, 0.55, LETTER) } });
     box(C, -0.82, 0.82, -0.44, 0.44, 1.3, 1.36, 'blue', { tag: 'prop.ice' }); for (const e of [-0.4, 0.4]) box(C, e - 0.1, e + 0.1, -0.47, -0.42, 1.0, 1.06, 'steel', { tag: 'prop.ice' }); };
   B.propane = function (C) { C.dims = { w: 1.7, d: 0.9, h: 1.75 };
     box(C, -0.85, 0.85, -0.45, 0.45, 0, 1.55, 'steel', { tag: 'prop.propane', tex: TEX.grille, top: 'steel', topTex: TEX.grille });
@@ -490,12 +495,12 @@
     doorOpen: clamp(+(o.doorOpen || 0), 0, 1), weather: clamp(o.weather != null ? +o.weather : 0.25, 0, 1) }; }
   function mats(s) { const M = {}, keep = { glass: 1, glassHi: 1, tube: 1, sign: 1, signR: 1, signG: 1, dark: 1 };
     for (const k in RAMP) M[k] = { ramp: keep[k] ? RAMP[k] : RAMP[k].map(c => mix(c, '#5f584c', s.weather * 0.12)) }; return M; }
-  function assemble(kind, opts, dir) { const s = resolve(kind, opts), C = { s, out: [], lamps: [], st: [], dir: dir | 0, floor: 0, indoor: null, win: 0 }; (B[kind] || B.bin)(C); return C; }
+  function assemble(kind, opts, dir) { const s = resolve(kind, opts), C = { s, out: [], lamps: [], boards: [], st: [], dir: dir | 0, floor: 0, indoor: null, win: 0 }; (B[kind] || B.bin)(C); return C; }
   const MODELS = new Map();
   function camBasis(dir, elev) { const th = dir * Math.PI / 4, e = (elev != null ? elev : ELEV) * DEG; return { ct: Math.cos(th), st: Math.sin(th), se: Math.sin(e), ce: Math.cos(e) }; }
   function liveModel(kind, opts, dir) { const CP = root.CoastalPass; if (!CP || !CP.light) throw new Error('FuelStop needs CoastalPass (coastalPass.js) loaded first');
     const s = resolve(kind, opts), key = kind + '|' + JSON.stringify(s) + '|' + (s.cut ? dir | 0 : kind === 'store' && !(dir & 7) ? 'back' : 'x'); let m = MODELS.get(key); if (m) return m;
-    const C = assemble(kind, opts, dir); m = CP.light.model(C.out, mats(s)); m.kind = kind; m.s = s; m.lamps = C.lamps; m.st = C.st; m.indoor = C.indoor; m.dims = C.dims; m.door = C.door || null;
+    const C = assemble(kind, opts, dir); m = CP.light.model(C.out, mats(s)); m.kind = kind; m.s = s; m.lamps = C.lamps; m.boards = C.boards; m.st = C.st; m.indoor = C.indoor; m.dims = C.dims; m.door = C.door || null;
     m.EK = m.EM.map(nm => { const q = /^(neon|led|glow):(\w+)/.exec(nm || ''); return q ? { type: q[1], col: q[2] } : null; });
     if (MODELS.size > 40) MODELS.delete(MODELS.keys().next().value); MODELS.set(key, m); return m; }
   /* the frame, its canvas fitted to what the model draws at this facing */
@@ -526,6 +531,22 @@
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; if (!core[i]) continue; const R = NEONRGB[CK[ck[i]]], lv = L.neon;
       for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= W || Y >= H) continue; const j = Y * W + X; if (core[j] || !gb.a[j]) continue;
         const d = Math.max(Math.abs(dx), Math.abs(dy)), t = (d === 1 ? 0.42 : 0.18) * lv, c = R[3], a = j * 4; px[a] = px[a] + (c[0] - px[a]) * t; px[a + 1] = px[a + 1] + (c[1] - px[a + 1]) * t; px[a + 2] = px[a + 2] + (c[2] - px[a + 2]) * t; } }
+    for (let k = 0; k < FLAT_PASSES; k++) flat(px, gb, W, H); return px; }
+  /* Flat tones, no dots: a patch of SPECK pixels or fewer that stands alone in its colour (touching none of its own colour, corners
+     counted), or one of FRAGMENT or fewer that is nowhere two pixels thick, takes the colour most of its neighbours share. Sign letters and lit glass (emitters) are left as drawn; a line one
+     pixel wide is longer than a speck and stays. */
+  function flat(px, gb, W, H) { const N = W * H, col = new Int32Array(N), seen = new Uint8Array(N), stack = [], NB = [-1, 0, 1, 0, 0, -1, 0, 1, -1, -1, 1, -1, -1, 1, 1, 1];
+    for (let i = 0; i < N; i++) col[i] = gb.a[i] ? (px[i * 4] << 16) | (px[i * 4 + 1] << 8) | px[i * 4 + 2] : -1;
+    for (let i = 0; i < N; i++) { if (seen[i] || col[i] < 0) continue; const c = col[i], part = [i]; seen[i] = 1; stack.push(i); let fixed = false;
+      while (stack.length) { const j = stack.pop(), x = j % W, y = (j - x) / W; if (gb.em[j]) fixed = true;
+        for (let k = 0; k < 16; k += 2) { const X = x + NB[k], Y = y + NB[k + 1]; if (X < 0 || Y < 0 || X >= W || Y >= H) continue; const q = Y * W + X; if (seen[q] || col[q] !== c) continue; seen[q] = 1; part.push(q); stack.push(q); } }
+      if (fixed || part.length > FRAGMENT) continue;
+      if (part.length > SPECK) { const own = new Set(part); let thick = false; for (const j of part) if (j % W < W - 1 && own.has(j + 1) && own.has(j + W) && own.has(j + W + 1)) { thick = true; break; } if (thick) continue; }
+      const tally = new Map(); let best = -1, bestN = 0;
+      for (const j of part) { const x = j % W, y = (j - x) / W; for (let k = 0; k < 8; k += 2) { const X = x + NB[k], Y = y + NB[k + 1]; if (X < 0 || Y < 0 || X >= W || Y >= H) continue; const q = Y * W + X, v = col[q]; if (v < 0 || v === c || gb.em[q]) continue;
+        const n = (tally.get(v) || 0) + 1; tally.set(v, n); if (n > bestN || (n === bestN && v < best)) { best = v; bestN = n; } } }
+      if (best < 0) continue;
+      for (const j of part) { px[j * 4] = best >> 16; px[j * 4 + 1] = (best >> 8) & 255; px[j * 4 + 2] = best & 255; } }
     return px; }
   function castShadow(fr, sky, o) { return root.CoastalPass.light.castShadow(fr, sky || root.CoastalPass.light.REF_SKY, o); }
   function view(fr, ch, sky, o) { return (!ch || ch === 'lit') ? relight(fr, sky, o) : root.CoastalPass.light.view(fr, ch, sky, o); }
@@ -533,7 +554,9 @@
   /* the verbs, in plan metres from the pivot (the scene turns them into world metres) */
   function stations(kind, o) { const m = liveModel(kind, o || {}, 4); return m.st.map(q => Object.assign({}, q)); }
   const footprint = (kind) => (KINDS[kind] || KINDS.bin).foot.slice();
+  const lamps = (kind, o) => liveModel(kind, o || {}, 4).lamps.map(l => ({ at: l.p.map(v => Math.round(v * 1000) / 1000), colour: l.c, power: l.I, reach: l.r }));
+  const boards = (kind, o) => liveModel(kind, o || {}, 4).boards.map(b => ({ id: b.id, corners: b.corners.map(c => c.map(v => Math.round(v * 1000) / 1000)) }));
   const dims = (kind, o) => Object.assign({}, liveModel(kind, o || {}, 4).dims);
 
-  root.FuelStop = { S, KINDS, GRADES, PRICE, NEON, RAMP, FONT, resolve, frame, relight, render, castShadow, view, levels, stations, footprint, dims, textTex, textW, textH, list: () => Object.keys(KINDS) };
+  root.FuelStop = { S, KINDS, GRADES, PRICE, NEON, RAMP, FONT, resolve, frame, relight, render, castShadow, view, levels, stations, footprint, lamps, boards, dims, textTex, textW, textH, list: () => Object.keys(KINDS) };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

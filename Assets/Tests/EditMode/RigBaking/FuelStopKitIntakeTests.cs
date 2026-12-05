@@ -22,7 +22,7 @@ namespace HiddenHarbours.Tests.RigBaking
         const string Kit = "docs/art/rigs/fuel-stop/";
         static readonly (string File, long LfBytes, string Sha256Lf)[] Delivered =
         {
-            ("fuelStopRig.js", 64139, "0f6d5bac45cb7eac9110a4ce9cdc309800082affc598366b063a136b80b205e8"),
+            ("fuelStopRig.js", 66942, "ec0044366827716fc21f1a99944c3ec353f3eab19947a6efd70fe2b509493747"),
             ("nmcFuelStop.js", 38753, "f111bb6ff419a21b497e3558d5992604a7e20249f9d07b0ce9a86cc5e1ea7ccb"),
             ("nfsBake2c.js", 3932, "22c36af750d21bd970abf5a2faf9ce1e90132841636d86144302edb7b2a3c31e"),
             ("nfsBakePage2c.html", 2740, "58185806bea373555181110f9988a2acfcbb7828e63a687860d300b094a8d67d"),
