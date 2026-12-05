@@ -67,14 +67,14 @@ for (const { sp, d, f } of done) { const file = path.join(ART, sp.name + '.png')
   // the sidecar: as the bake writes it, its pins agree, colliders closed, lights the model's lamps
   const sf = path.join(H.KIT, 'gameplay', sp.name + '.gameplay.json'), text = JSON.stringify(BK.sidecar(ctx, sp, d, f, P), null, 1) + '\n', sc = JSON.parse(text);
   if (fs.existsSync(sf) && fs.readFileSync(sf, 'utf8') === text && today.sidecars[sp.name + '.gameplay.json'] === H.sha(Buffer.from(text, 'utf8')) && sc.colliders.every(c => c.pts.length >= 3)) sideOk++; else fails.push(sp.name + ': sidecar');
-  if (sc.light.lights.length === d.lamps.length && (!sc.sign || sc.light.lights.length >= 1)) lightsOk++; else fails.push(sp.name + ': lights'); }
+  if (sc.light.lights.length === d.lamps.length && (!sc.sign || sc.light.lights.length >= 1) && sc.light.lights.every(l => BK.LAMP_KINDS.includes(l.kind) && /^#[0-9a-f]{6}$/.test(l.colour))) lightsOk++; else fails.push(sp.name + ': lights'); }
 row(same === done.length, 'pngs', same + '/' + done.length + ' pictures drawn again are byte for byte the committed PNGs, and the manifest’s sha256');
 row(nightOk === done.length, 'night', 'every lit piece has a night overlay the same size as its day picture, only lit pixels, and nothing else has one');
 row(!unlit.length, 'night-glass', 'the night pictures carry window glass and nothing else: no lamp, sign or light pool' + (unlit.length ? ' (not so: ' + unlit.join(', ') + ')' : ''));
 row(warmMin >= 2 && warmMin <= 3, 'warm-steps', 'every lit window shows ' + warmMin + ' or more warm steps (two or three, never one pale block)');
 row(metaOk === done.length, 'metas', 'every sprite imports at 32 PPU, point filter, no compression, with the bake’s rect and pivot');
 row(sideOk === done.length, 'sidecars', 'every sidecar is what the bake writes, pinned in the manifest, its colliders closed');
-row(lightsOk === done.length, 'lights', 'every sidecar lists its model’s lamps; every building with words has a lamp over them');
+row(lightsOk === done.length, 'lights', 'every sidecar lists its model’s lamps, each with its kind (rounds 5 and 6) and a hex colour; every building with words has a lamp over them');
 row(keyPx === 0, 'no-keyline', keyPx + ' pixels in a retired outline colour');
 row(half === 0, 'hard-alpha', half + ' half-transparent pixels (every pixel is drawn or empty)');
 row(!dots.length, 'no-dots', dots.length + ' patches of one colour under ' + BK.MIN_SHAPE + ' pixels, day or night, outside the signs (look rule 1: no dots, texture in flat shapes)' + (dots.length ? ' (' + dots.slice(0, 12).join('; ') + (dots.length > 12 ? '; ...' : '') + ')' : ''));

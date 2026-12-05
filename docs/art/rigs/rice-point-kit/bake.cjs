@@ -136,10 +136,16 @@ function bounds(model) { let b = [1e9, -1e9, 1e9, -1e9, 1e9, -1e9]; for (const f
 /* plan metres -> the sprite's pixels, from its top-left (dir 4: east draws right, north and up draw up the screen) */
 const toPx = (f, e, n, z) => [r3(f.px + e * PPU), r3(f.py - (n * SE + (z || 0) * CE) * PPU)];
 
+/* a lamp's kind (the ruling of 12-05, rounds 5 and 6), each with its colour: what a library says (rptHarbour.js, lampOf), else an
+   incandescent lamp when its colour is that warm one (the houses' door lamps); any other lamp must say its kind */
+const LAMP_KINDS = ['high-pressure sodium', 'metal halide', 'LED', 'fluorescent', 'incandescent', 'neon', 'navigation'], WARM = '#ffd9a0';
+function lampKind(l) { if (l.kind) { if (!LAMP_KINDS.includes(l.kind)) throw new Error('no lamp kind ' + l.kind); return l.kind; }
+  if (String(l.c).toLowerCase() === WARM) return 'incandescent'; throw new Error('a lamp of colour ' + l.c + ' gives no kind'); }
+
 function sidecar(ctx, sp, d, f, P) {
   const K = ctx.RptHarbour.KINDS[sp.piece], col = colliders(ctx, sp), bb = bounds(d.model), pts = col.colliders.flatMap(c => c.pts), chain = southChain(col.colliders.length ? col.colliders[0].pts : []);
   const south = pts.length ? Math.min(...pts.map(p => p[1])) : bb.n[0];
-  const lights = d.lamps.map(l => ({ at: [r3(-l.p[0]), r3(-l.p[1]), r3(l.p[2])], px: toPx(f, -l.p[0], -l.p[1], l.p[2]), colour: l.c, intensity: r3(l.I), reachM: r3(l.r), when: 'night', castsShadows: true }));
+  const lights = d.lamps.map(l => ({ at: [r3(-l.p[0]), r3(-l.p[1]), r3(l.p[2])], px: toPx(f, -l.p[0], -l.p[1], l.p[2]), kind: lampKind(l), colour: l.c, intensity: r3(l.I), reachM: r3(l.r), when: 'night', castsShadows: true }));
   const anchors = {}; for (const [k, a] of Object.entries(K.anchors || {})) { const [e, n] = turnPt(sp.rot, a[0], a[1]); anchors[k] = { at: [e, n, r3(a[2])], px: toPx(f, e, n, a[2]) }; }
   const square = !sp.rot, tile = sp.tile ? tileBlock(sp, f, P) : null;
   let mount = sp.first.standsOn || 'ground';
@@ -233,4 +239,4 @@ function bake(outDir, opts) { opts = opts || {}; const real = !!opts.real, ctx =
 }
 
 if (require.main === module) { const arg = process.argv[2]; bake(path.resolve(arg || path.join(H.ROOT, ART)), { real: !arg }); }
-module.exports = { ART, DATA, SCENES, BAKE_SKY, PPU, EDGE_STEP, MIN_SHAPE, OLD_KEYLINES, PREFIX, LAYER, plan, placements, draw, finish, drawAll, sidecar, colliders, southChain, turnPt, bake, recordPath, toPx };
+module.exports = { ART, DATA, SCENES, BAKE_SKY, PPU, EDGE_STEP, MIN_SHAPE, OLD_KEYLINES, PREFIX, LAYER, plan, placements, draw, finish, drawAll, sidecar, colliders, southChain, turnPt, bake, recordPath, toPx, LAMP_KINDS };
