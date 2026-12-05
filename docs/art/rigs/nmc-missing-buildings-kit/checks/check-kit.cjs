@@ -16,12 +16,15 @@
      night: a _glow holds window glass only (every pixel a warm-glass tone); a piece with no lit glass in view has no _glow file;
        every lamp is in the sidecar (id, kind, metres, height, pixel on the picture) and an anchor lamp_n on the data row;
      signs: letters one art pixel per pixel, each word's box exactly its face's height (small 7, mid 11, tall 19), no scale;
-     names not decided: a blank board (no letters), its corners in the sidecar and a Words anchor on the data row.
+     names not decided: a blank board (no letters), its corners in the sidecar and a Words anchor on the data row; a named board
+       (THE TIDE TABLE) keeps its Words anchor, and its letters lie inside its recorded corners;
+     one art pixel per pixel, exactly: every word's letters in the day picture are its face's glyphs laid out at 1:1 in its ink, no
+       more and no fewer pixels.
      the re-bake writes the same bytes; the pinned kit files are the ones sources.json names; no file of this folder uses the
    word the handoff retires for a bucket. */
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const KIT = path.resolve(__dirname, '..'), H = require('../lib/host.cjs'), L = require('../lib/look.cjs'), { P, SPRITES } = require('../pieces.cjs');
-const { ctx } = require('../lib/render.cjs'), FACE_H = { small: 7, mid: 11, tall: 19 }, DEFS = 'Assets/_Project/Data/SetPieces';
+const { ctx } = require('../lib/render.cjs'), { faces } = require('../lib/fonts.cjs'), FACE_H = { small: 7, mid: 11, tall: 19 }, DEFS = 'Assets/_Project/Data/SetPieces';
 const ROOT = H.ROOT, folder = path.join(ROOT, SPRITES), QUICK = process.argv.includes('--quick');
 let fails = 0, passes = 0; const ok = (c, msg) => { if (c) passes++; else { fails++; console.log('FAIL ' + msg); } };
 const man = JSON.parse(fs.readFileSync(path.join(folder, 'NmcMissingBuildings.sprites.json'), 'utf8'));
@@ -84,6 +87,16 @@ for (const p of P) {
     if (w.blank) { ok(w.text === null && /^words\.[a-z0-9_]+$/.test(w.id) && w.board.length === 4 && w.boardPx.length === 4, p.key + ': the board ' + w.id + ' is blank, its corners recorded');
       if (asset) ok(asset.includes('  - Id: ' + w.id + '\n    BodyId: \n    Corners:\n'), p.key + ': the data row carries ' + w.id + ' as a words anchor'); continue; }
     ok(FACE_H[w.face] === w.letterPx[3] && w.onePixelPerPixel === true, p.key + ': ' + JSON.stringify(w.text) + ' in the ' + w.face + ' face at one art pixel per pixel (' + w.letterPx[3] + ' px high)');
+    if (w.id) { ok(asset && asset.includes('  - Id: ' + w.id + '\n    BodyId: \n    Corners:\n'), p.key + ': the named board keeps its words anchor ' + w.id);
+      const xs = w.boardPx.map(q => q[0]), ys = w.boardPx.map(q => q[1]), [lx, ly, lw, lh] = w.letterPx;
+      ok(lx >= Math.min(...xs) && lx + lw <= Math.max(...xs) && ly >= Math.min(...ys) && ly + lh <= Math.max(...ys), p.key + ': ' + JSON.stringify(w.text) + ' lies inside its board’s recorded corners'); }
+    { // the letters, pixel for pixel: the face's glyphs at 1:1 from the box's corner, in the sign's ink
+      const sg = ctx().NmcStores.frame('mb_' + p.kind, p.dir, p.opts).mdl.dims.x.signs.find(q => q.text === w.text), f = faces(ctx().NmcStores.FONT)[w.face];
+      const ink = sg ? parseInt(sg.ink.slice(1), 16) : -1, want = new Set(); let gx = w.letterPx[0];
+      for (const ch of w.text) { const g = ch === ' ' ? [] : f.glyph(ch); g.forEach((row, r) => [...row].forEach((v, k) => { if (v === '#') want.add((w.letterPx[1] + r) * day.w + gx + k); })); gx += (g.length ? g[0].length : 3) + f.gap; }
+      let miss = 0, extra = 0; for (let y = w.letterPx[1]; y < w.letterPx[1] + w.letterPx[3]; y++) for (let x = w.letterPx[0]; x < w.letterPx[0] + w.letterPx[2]; x++) { const i = y * day.w + x, a = i * 4;
+        const isInk = day.rgba[a + 3] && ((day.rgba[a] << 16) | (day.rgba[a + 1] << 8) | day.rgba[a + 2]) === ink; if (want.has(i) && !isInk) miss++; if (!want.has(i) && isInk) extra++; }
+      ok(sg && gx - f.gap === w.letterPx[0] + w.letterPx[2] && miss === 0 && extra === 0, p.key + ': ' + JSON.stringify(w.text) + ' is its face’s glyphs at one art pixel per pixel (' + miss + ' missing, ' + extra + ' extra)'); }
     const [x0, y0, ww, hh] = w.letterPx; let inked = 0; for (let y = y0; y < y0 + hh; y++) for (let x = x0; x < x0 + ww; x++) { if (x < 0 || y < 0 || x >= day.w || y >= day.h) continue; const i = (y * day.w + x) * 4; if (day.rgba[i + 3]) inked++; }
     ok(x0 >= 0 && y0 >= 0 && x0 + ww <= day.w && y0 + hh <= day.h && inked > ww * hh * 0.5, p.key + ': the words ' + JSON.stringify(w.text) + ' lie on the picture'); }
   console.log(p.key.padEnd(15), (s.w + ' x ' + s.h).padEnd(10), (s.w / 32).toFixed(2) + ' x ' + (s.h / 32).toFixed(2) + ' m', 'pivot', s.pivotPx.join(','), 'palette', md.palette, 'glow', s.glowPixels);

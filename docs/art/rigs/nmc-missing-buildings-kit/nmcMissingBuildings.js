@@ -152,8 +152,8 @@
     door(C, 2.7, 3.7, NF, zP, 2.85, 'mbOxblood', { glass: true, glassFrom: 0.45, lit: true, transom: 0.45, id: 'door.bar' });
     steps(C, 0, NP, 2.4, zP, 3); steps(C, 3.2, NF, 1.4, zP, 3);
     for (const e of [-1.55, 1.55]) lantern(C, e, NP, 2.55);
-    // the signs and their goosenecks
-    const sR = sign(C, '', 0, NP - 0.08, 3.58, 4.3, 4.3, { blank: true, words: 'words.nmc_restaurant_bar' }), sB = sign(C, 'BAR', 4.35, NF - 0.08, 3.58, 4.3, 2.1, { face: 'mid' });
+    // the signs and their goosenecks; the restaurant's name (THE TIDE TABLE) was decided 12-05
+    const sR = sign(C, 'THE TIDE TABLE', 0, NP - 0.08, 3.58, 4.3, 4.3, { face: 'mid', words: 'words.nmc_restaurant_bar' }), sB = sign(C, 'BAR', 4.35, NF - 0.08, 3.58, 4.3, 2.1, { face: 'mid' });
     for (const e of [-1.6, 1.6]) goose(C, sR, e, NP - 0.08, 4.98); for (const e of [3.8, 4.9]) goose(C, sB, e, NF - 0.08, 4.98);
     // the upper floor: windows with hoods and shutters
     const upper = [[-5.2, NF], [-3.5, NF], [3.2, NF], [5.3, NF], [-0.775, NP], [0.775, NP]];

@@ -209,7 +209,7 @@
     173,
     524
    ],
-   "over": "the name board (blank)",
+   "over": "THE TIDE TABLE",
    "aim": null,
    "light": {
     "colour": "#ffd9a0",
@@ -231,7 +231,7 @@
     275,
     524
    ],
-   "over": "the name board (blank)",
+   "over": "THE TIDE TABLE",
    "aim": null,
    "light": {
     "colour": "#ffd9a0",
@@ -317,9 +317,11 @@
  "words": [
   {
    "id": "words.nmc_restaurant_bar",
-   "text": null,
-   "blank": true,
-   "kind": "a sign board left blank: the name is not decided; the game letters it from the strings table",
+   "text": "THE TIDE TABLE",
+   "painted": true,
+   "kind": "a sign board",
+   "face": "mid",
+   "onePixelPerPixel": true,
    "lamps": 2,
    "board": [
     [
@@ -362,10 +364,10 @@
     ]
    ],
    "letterPx": [
-    155,
-    528,
-    138,
-    18
+    166,
+    531,
+    116,
+    11
    ]
   },
   {

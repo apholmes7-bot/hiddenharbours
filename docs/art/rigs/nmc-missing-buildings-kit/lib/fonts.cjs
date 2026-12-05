@@ -2,13 +2,19 @@
 /* fonts.cjs: the sign faces, every one drawn at its own size, one art pixel per pixel (never a smaller face grown). Strokes are one
    pixel wide, in the shapes of NmcStores' 5 x 7 face so every board in town letters alike.
      small  NmcStores' own 5 x 7 face (FONT), a gap of 1: the door plates (MEN, WOMEN)
-     mid    7 x 11, a gap of 2: the bar's board (BAR)
+     mid    7 x 11, a gap of 2: the restaurant's boards (BAR, and its name THE TIDE TABLE)
      tall   up to 11 x 19, a gap of 3: the cannery's name in its parapet (CANNERY)
    A glyph is its rows top to bottom, '#' inked. Only the letters a board here uses are drawn; letters() refuses any other. */
 const MID = {
   B: ['######.', '#.....#', '#.....#', '#.....#', '#.....#', '######.', '#.....#', '#.....#', '#.....#', '#.....#', '######.'],
   A: ['.#####.', '#.....#', '#.....#', '#.....#', '#.....#', '#######', '#.....#', '#.....#', '#.....#', '#.....#', '#.....#'],
   R: ['######.', '#.....#', '#.....#', '#.....#', '#.....#', '######.', '#..#...', '#...#..', '#....#.', '#....#.', '#.....#'],
+  T: ['#######', ...Array(10).fill('...#...')],
+  H: [...Array(5).fill('#.....#'), '#######', ...Array(5).fill('#.....#')],
+  E: ['#######', ...Array(4).fill('#......'), '######.', ...Array(4).fill('#......'), '#######'],
+  I: ['.#####.', ...Array(9).fill('...#...'), '.#####.'],
+  D: ['######.', ...Array(9).fill('#.....#'), '######.'],
+  L: [...Array(10).fill('#......'), '#######'],
 };
 const col = (n, c) => '#' + '.'.repeat(n - 2) + c; // a left stem, n wide, ending in c
 const TALL = {

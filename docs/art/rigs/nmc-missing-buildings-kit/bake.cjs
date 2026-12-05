@@ -52,7 +52,7 @@ function sidecar(p, R, files) {
     words: m.signs.map(s => s.blank
       ? { id: s.words, text: null, blank: true, kind: 'a sign board left blank: the name is not decided; the game letters it from the strings table', lamps: s.lamps,
           board: corners(s).map(pt), boardPx: corners(s).map(pix), letterPx: s.px }
-      : { text: s.text, painted: true, kind: s.relief ? 'relief letters in the wall' : s.onDoor ? 'a plate on the door' : 'a sign board', face: s.face, onePixelPerPixel: true, lamps: s.lamps,
+      : { ...(s.words ? { id: s.words } : {}), text: s.text, painted: true, kind: s.relief ? 'relief letters in the wall' : s.onDoor ? 'a plate on the door' : 'a sign board', face: s.face, onePixelPerPixel: true, lamps: s.lamps,
           board: corners(s).map(pt), boardPx: corners(s).map(pix), letterPx: s.px }),
     panes: { lit: lit.length, unlit: m.wins.length - lit.length, curtained: lit.filter(w => w.drape).length, blinds: lit.filter(w => w.blindZ != null).length, cafeCurtains: lit.filter(w => w.cafeZ != null).length },
   }; }
@@ -62,7 +62,7 @@ function setPieceAsset(p, R, side, sm) {
   const anchors = [['foot', [0, 0, 0]], ['top', [0, (m.bounds[2] + m.bounds[3]) / 2, m.bounds[5]]]];
   m.st.forEach((s, k) => anchors.push([s.id.replace(/^door\./, 'door_').replace(/\W/g, '_') + (m.st.slice(0, k).some(q => q.id === s.id) ? '_' + k : ''), s.at]));
   m.lamps.forEach((l, k) => anchors.push(['lamp_' + (k + 1), l.at]));
-  const words = m.signs.filter(s => s.blank).map(s => ['  - Id: ' + s.words, '    BodyId: ', '    Corners:',
+  const words = m.signs.filter(s => s.words).map(s => ['  - Id: ' + s.words, '    BodyId: ', '    Corners:',
     ...[[s.eC - s.w / 2, s.n, s.z0], [s.eC + s.w / 2, s.n, s.z0], [s.eC + s.w / 2, s.n, s.z1], [s.eC - s.w / 2, s.n, s.z1]].map(q => '    - ' + v3(X(q))),
     '    HasPoint: 0', '    Point: {x: 0, y: 0, z: 0}', '    Size: 0', '    Bind: ', '    Format: []']).flat();
   anchors.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
