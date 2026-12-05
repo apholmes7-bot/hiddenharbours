@@ -20,7 +20,7 @@ for (const [rel, data] of out) {
   const f = abs(rel), have = fs.existsSync(f) ? fs.readFileSync(f) : null;
   check(have && Buffer.compare(have, data) === 0, 'baked file matches the bake byte for byte', rel + (have ? '' : ' (missing)'));
 }
-for (const dir of [P.CATCH_DIR, P.MARKS_DIR]) for (const f of fs.readdirSync(abs(dir)))
+for (const dir of P.DIRS) for (const f of fs.readdirSync(abs(dir)))
   check(out.has(dir + '/' + f), 'no stray file in the kit’s sprite folders', dir + '/' + f);
 const sources = JSON.parse(fs.readFileSync(path.join(KIT, 'sources.json'), 'utf8'));
 for (const s of sources.scripts) {
@@ -99,14 +99,53 @@ for (const piece of plan.pieces) {
       check(box.h >= Math.floor(len * 0.9) && box.h <= Math.ceil(len * 1.4), 'lobster end-on height is its length x sin 40', pic.name + ' ' + box.h + ' px (' + len.toFixed(1) + ')');
     }
     if (piece.kind === 'held') check(box.h >= 6 && box.h <= Math.ceil(piece.bodyMetres * P.PPM) && box.w <= Math.ceil(piece.bodyMetres * P.PPM) + 1, 'held lobster fits 0.32 m at 32 px/m', pic.name);
-    if (piece.kind === 'setpiece' && (pic.dir === 0 || pic.dir === 4)) {
-      const D = piece.dims, tall = piece.key === 'lobster_crate_stack' ? D.stackHeight : D.height;
-      const ew = (D.length + 0.05) * P.PPM, ns = D.width * P.PPM * SIN + tall * P.PPM * COS;   // the long side across; depth x sin 40 + height x cos 40
-      check(Math.abs(box.w - ew) <= 1.5, 'crate width is 0.9 m (+ handles) at 32 px/m', pic.name + ' ' + box.w + ' vs ' + ew.toFixed(1));
-      check(Math.abs(box.h - ns) <= 1.5, 'crate height is the 40 degree view of its box', pic.name + ' ' + box.h + ' vs ' + ns.toFixed(1));
-    }
+    if (piece.kind === 'setpiece') setPieceRules(piece, pic, r, box);
     if (piece.kind === 'buoy') check(r.w === 10 && r.h === 32 && r.px === 5 && r.py === 30, 'buoy mark at the deck-loop buoy’s cell and pivot (10 x 32, 5,30)', pic.name);
   }
+}
+
+// the set pieces (crate, stack, pot): size at 32 px/m in the view each facing uses, top AND near side in every facing (look
+// rule 4), even 2:1 steps on the diagonals, and no texture made of single pixels (look rule 1)
+function setPieceRules(piece, pic, r, box) {
+  const D = piece.dims, tall = piece.top, d = pic.dir, straight = d % 2 === 0, along = d % 4 === 0, M = P.PPM, Q = Math.SQRT1_2;
+  const isPot = piece.key === 'lobster_pot', near = (a, b) => Math.abs(a - b) <= 1.5;
+  if (straight) {
+    const across = along ? D.length : D.width, deep = along ? D.width : D.length;
+    check(near(box.w, across * M), piece.label + ': straight-on width at 32 px/m', pic.name + ' ' + box.w + ' vs ' + (across * M).toFixed(1));
+    let want = deep * M * SIN + tall * M * COS;                       // depth x sin 40 + height x cos 40
+    if (isPot && along) { const ry = D.width / 2, z0 = 0.05, rz = tall - z0; want = (ry * SIN + z0 * COS + Math.hypot(ry * SIN, rz * COS)) * M; }   // the arch's crown seen past
+    check(near(box.h, want), piece.label + ': straight-on height is the 40 degree view', pic.name + ' ' + box.h + ' vs ' + want.toFixed(1));
+  } else {
+    const w = (D.length + D.width) * Q * M, h = (D.length + D.width) * Q * 0.5 * M + tall * COS * M;   // the diagonal steps depth 2:1
+    check(near(box.w, w), piece.label + ': diagonal width at 32 px/m', pic.name + ' ' + box.w + ' vs ' + w.toFixed(1));
+    check(isPot ? box.h <= Math.ceil(h) + 1 : near(box.h, h), piece.label + ': diagonal height with the 2:1 depth step', pic.name + ' ' + box.h + ' vs ' + h.toFixed(1));
+  }
+  // look rule 4: a top face and a near side in every facing, each a real share of the picture
+  const n = r.stats.top + r.stats.side;
+  check(r.stats.top >= 0.15 * n && r.stats.side >= 0.15 * n, 'look rule 4: top and near side both shown', pic.name + ' top ' + r.stats.top + ', side ' + r.stats.side);
+  // even steps: the outline's top (crate) and foot (crate and pot) run in steps of exactly two on the diagonals, flat straight on
+  const prof = (fromTop) => { const out = []; for (let x = 0; x < r.w; x++) { let y = fromTop ? 0 : r.h - 1; while (y >= 0 && y < r.h && !r.rgba[(y * r.w + x) * 4 + 3]) y += fromTop ? 1 : -1; out.push(y); } return out; };
+  const runs = (a) => { const o = []; let k = 1; for (let i = 1; i <= a.length; i++) { if (i < a.length && a[i] === a[i - 1]) k++; else { o.push([a[i - 1], k]); k = 1; } } return o; };
+  for (const fromTop of isPot ? [false] : [true, false]) {
+    const p = prof(fromTop), rs = runs(p);
+    if (straight) { check(new Set(p).size === 1, piece.label + ': straight-on ' + (fromTop ? 'top' : 'foot') + ' edge is flat', pic.name); continue; }
+    const apex = rs.reduce((b, x, i) => ((fromTop ? x[0] < rs[b][0] : x[0] > rs[b][0]) ? i : b), 0);
+    const bad = rs.filter((x, i) => i > 0 && i < rs.length - 1 && i !== apex && x[1] !== 2);
+    check(bad.length === 0, 'diagonal ' + (fromTop ? 'top' : 'foot') + ' edge steps evenly, two by two', pic.name + ' runs ' + rs.map((x) => x[1]).join(','));
+  }
+  // look rule 1: no flat shape of one pixel (a dot) anywhere in a set piece: no pixel without one of its own colour among its
+  // eight neighbours (a one-pixel line, straight or diagonal, is a line, not a dot)
+  const seen = new Uint8Array(r.w * r.h); let dots = 0;
+  const key = (i) => r.rgba[i * 4 + 3] ? (r.rgba[i * 4] << 16 | r.rgba[i * 4 + 1] << 8 | r.rgba[i * 4 + 2]) : -1;
+  for (let i = 0; i < r.w * r.h; i++) {
+    if (seen[i] || key(i) < 0) continue;
+    let size = 0; const st = [i]; seen[i] = 1;
+    while (st.length) { const j = st.pop(), x = j % r.w, y = (j - x) / r.w; size++;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) { const nx = x + dx, ny = y + dy, q = ny * r.w + nx;
+        if (nx >= 0 && ny >= 0 && nx < r.w && ny < r.h && !seen[q] && key(q) === key(j)) { seen[q] = 1; st.push(q); } } }
+    if (size === 1) dots++;
+  }
+  check(dots === 0, 'look rule 1: no one-pixel shape (no dots) in a set piece', pic.name + ' (' + dots + ')');
 }
 
 // ---- 4. buoy marks: one per fisher, none shared, mutually distinct, none the player's ----------------------------------------
@@ -129,8 +168,16 @@ for (const f of BM.FISHERS) {
   used.set(f.scheme, f.name);
 }
 check(BM.FISHERS.some((f) => f.id === 'owner.landry_monique' && f.scheme !== 'LobsterBoat'), 'Monique Landry has her own mark, not Leo Arsenault’s', '');
-for (const k of ['Dory', 'Punt', 'CapeIslander', 'LobsterBoat', 'SideDragger', 'SternTrawler', 'CoastalPacket', 'Tanker'])
+for (const k of ['Dory', 'Punt', 'CapeIslander', 'LobsterBoat', 'SternTrawler', 'CoastalPacket', 'Tanker'])
   check(BM.SCHEMES[k] && BM.SCHEMES[k].source === 'deck-loop kit', 'approved deck-loop scheme kept', k);
+// SideDragger recoloured (owner ruling 12-05): it must no longer be the player's two colours swapped, and nothing else may be
+const PL = BM.SCHEMES[BM.PLAYER];
+check(/recoloured/.test(BM.SCHEMES.SideDragger.source) && !!BM.SCHEMES.SideDragger.was, 'SideDragger recoloured, its old colours recorded', '');
+for (const k of keys.filter((k) => k !== BM.PLAYER)) {
+  const s = BM.SCHEMES[k];
+  check(!(dist(s.pri, PL.sec) <= 60 && dist(s.sec, PL.pri) <= 60), 'no scheme is the player’s colours swapped', k);
+  check(!(dist(s.pri, PL.pri) <= 60 && dist(s.sec, PL.sec) <= 60), 'no scheme is the player’s colours', k);
+}
 const deckLoop = path.join(ROOT, 'docs/art/rigs/deck-loop-kit/Art/buoyIsoRig.js');
 if (fs.existsSync(deckLoop)) {
   const src = fs.readFileSync(deckLoop, 'utf8');
@@ -139,11 +186,13 @@ if (fs.existsSync(deckLoop)) {
     const s = BM.SCHEMES[k];
     check(m && m[1] === s.pri && m[2] === s.sec && m[3] === s.top, 'kept scheme is the deck-loop kit’s verbatim', k);
   }
+  const m = src.match(/SideDragger:\s*\{\s*pri:\s*'(#[0-9a-f]{6})',\s*sec:\s*'(#[0-9a-f]{6})',\s*top:\s*'(#[0-9a-f]{6})'/), w = BM.SCHEMES.SideDragger.was;
+  check(m && w && m[1] === w.pri && m[2] === w.sec && m[3] === w.top, 'SideDragger’s recorded old colours are the deck-loop kit’s', '');
 }
 
 // ---- 5. the set-piece rows: references resolve, identity fixtures present -----------------------------------------------
 const metaIndex = new Map();
-for (const dir of [P.CATCH_DIR]) for (const f of fs.readdirSync(abs(dir)).filter((f) => f.endsWith('.png.meta'))) {
+for (const dir of P.DIRS) for (const f of fs.readdirSync(abs(dir)).filter((f) => f.endsWith('.png.meta'))) {
   const m = fs.readFileSync(path.join(abs(dir), f), 'utf8'); metaIndex.set(m.match(/^guid: (\w+)/m)[1], m.match(/^      internalID: (-?\d+)/m)[1]);
 }
 for (const piece of plan.pieces.filter((p) => p.kind === 'setpiece')) {
@@ -162,7 +211,7 @@ for (const piece of plan.pieces.filter((p) => p.kind === 'setpiece')) {
 }
 
 // ---- 6. folders, words ------------------------------------------------------------------------------------------------------
-for (const dir of [P.CATCH_DIR, P.MARKS_DIR]) check(fs.existsSync(abs(dir) + '.meta'), 'new folder has a meta', dir);
+for (const dir of P.DIRS) check(fs.existsSync(abs(dir) + '.meta'), 'new folder has a meta', dir);
 const words = [];
 const walk = (d) => { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else if (/\.(js|cjs|json|md)$/.test(f)) words.push(p); } };
 walk(KIT); words.push(abs(P.CATCH_DIR + '/deckCatchKit.contract.json'));

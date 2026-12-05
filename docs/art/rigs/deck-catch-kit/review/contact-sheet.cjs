@@ -44,6 +44,7 @@ function main() {
       ['ROCK CRAB (0.13 M) N E S W', byPiece('rock_crab')], ['GREEN CRAB (0.08 M)', byPiece('green_crab')]],
     [['CRATE EMPTY: RIG DIR 0-7 (SHOW FACE N NW W SW S SE E NE)', byPiece('lobster_crate', (p) => p.state === 'empty')], ['CRATE HALF', byPiece('lobster_crate', (p) => p.state === 'half')]],
     [['CRATE FULL', byPiece('lobster_crate', (p) => p.state === 'full')], ['TWO HIGH (FULL)', byPiece('lobster_crate_stack')]],
+    [['LOBSTER POT EMPTY: RIG DIR 0-7', byPiece('lobster_pot', (p) => p.state === 'empty')], ['LOBSTER POT WITH CATCH', byPiece('lobster_pot', (p) => p.state === 'catch')]],
     [['POT BUOY MARKS: ' + Object.keys(ctx.BuoyMarks.SCHEMES).join(' '), byPiece('buoy_marks')]],
   ];
   const GAP = 4 * S, cellW = (g) => Math.max(...g.map((p) => p.im.w)) * S + GAP;
@@ -51,7 +52,7 @@ function main() {
   const sizes = rows.map(rowSize), bandW = Math.max(...sizes.map((s) => s[0])) + 2 * PAD, bandH = sizes.reduce((a, s) => a + s[1], 0) + 2 * PAD + 14 * LABEL + 6 * S;
   const top = 12 * LABEL, sh = sheet(bandW, top + GROUNDS.length * bandH);
   sh.fill(0, 0, sh.W, sh.H, '#2b2f33');
-  sh.text(PAD, 3 * LABEL, 'DECK CATCH KIT  -  32 PX/M, SHOWN x4, DAY ONLY (NOTHING CARRIES A LIGHT)  -  CROSS = PIVOT (GROUND POINT), FIRST OF EACH GROUP', '#e8e4da');
+  sh.text(PAD, 3 * LABEL, 'DECK CATCH KIT  -  32 PX/M, SHOWN x4, DAY ONLY (NOTHING CARRIES A LIGHT)  -  CROSS = PIVOT (GROUND POINT), FIRST OF EACH GROUP  -  DIAGONAL FACINGS STEP 2:1', '#e8e4da');
   GROUNDS.forEach(([name, hex], gi) => {
     const y0 = top + gi * bandH; sh.fill(0, y0, sh.W, bandH - 4, hex);
     sh.text(PAD, y0 + PAD, name + ' ' + hex, '#15181b');
