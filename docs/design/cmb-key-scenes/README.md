@@ -156,8 +156,6 @@ layer. These wait for the owner:
 
 | Row | Where | Waiting for |
 |---|---|---|
-| `prop.cmb_lodge_name_board` | over the lodge's verandah steps | the resort's name |
-| `prop.cmb_resort_gate_sign` | the resort's gate on the road | the resort's name |
 | `prop.cmb_club_name_board` | over the clubhouse door | the club's name |
 | `prop.cmb_club_gate_sign` | the club's drive | the club's name |
 | `prop.cmb_fork_sign` | the direction board at the fork | the place names on it |
@@ -170,12 +168,14 @@ Names the owner has given (2026-12-05), lettered in the records (`cmb.lettering`
 | Row | Where | Name |
 |---|---|---|
 | `prop.cmb_marina_name_board` | the marina office's gable | CUMBERLAND COVE MARINA |
+| `prop.cmb_lodge_name_board` | over the lodge's verandah steps | THE CUMBERLAND INN |
+| `prop.cmb_resort_gate_sign` | the resort's gate on the road (widened to 3.5 m for the name) | THE CUMBERLAND INN |
 
 ## 7. Open questions (recommendation first)
 
 1. **Names.** Leave the marina, the resort and the club unnamed and their boards blank, as ruled. The golf club's
    working name in code and docs is not on any board. Is it the club's name, or only a working label?
-   *Answered 2026-12-05:* the marina is CUMBERLAND COVE MARINA (§6).
+   *Answered 2026-12-05:* the marina is CUMBERLAND COVE MARINA, the resort THE CUMBERLAND INN (§6).
 2. **The houses' size.** The plan's seven house lots are all 10 × 8 m (storey-and-a-half, bungalow, two-storey); the
    handoff asks for houses larger than the working harbours', each different. Recommend: keep each lot's place, grow
    the footprints to 12 to 16 m with wings and a garage, and regrade the pads in CMB2. Or keep 10 × 8 and vary only
@@ -249,7 +249,7 @@ The resort's pictures are baked: [`docs/art/rigs/cmb-resort-kit/`](../../art/rig
 - **The path lamp and the gate sign.**
 
 Every building has its night picture (window glass only). The benches reuse Nine Mile Creek's bench, and the flagpole is
-the marina's. The lodge's name board and both faces of the gate sign are drawn blank, waiting for the resort's name. The
+the marina's. The lodge's name board and both faces of the gate sign carry the resort's name, THE CUMBERLAND INN, given on 2026-12-05. The
 record stays unplaced.
 
 ## 8. Not this lane's

@@ -159,7 +159,8 @@
      116,
      214.339
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "incandescent",
+    "colour": "#ffc774",
     "intensity": 0.5,
     "reachM": 4,
     "when": "night",

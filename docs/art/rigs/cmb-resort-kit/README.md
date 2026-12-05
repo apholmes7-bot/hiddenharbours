@@ -52,7 +52,7 @@ The walk-blocking outline is each sidecar's `colliders`; the floors the player s
 | `CmbResort_Planter` | 4 | 1.2 x 0.6 x 0.8 | 44 x 32 | 22, 24 | -0.34 | the planter | - |
 | `CmbResort_Croquet` | 1 | 14 x 8 x 0.9 | 377 x 154 | 163, 71 | -4 (ground) | the mallet stand | - |
 | `CmbResort_PathLamp` | 12 | 0.25 x 0.25 x 1.4 | 10 x 39 | 5, 36 | -0.1 | the post | - |
-| `CmbResort_GateSign` | 1 | 2.4 x 0.4 x 2.6 | 82 x 76 | 41, 68 | -0.45 | the sign, its posts and bed | - |
+| `CmbResort_GateSign` | 1 | 3.49 x 0.4 x 2.6 | 114 x 76 | 57, 68 | -0.45 | the sign, its posts and bed | - |
 | `CmbResort_Walk_00` .. `_11` | 1 each | 1.8 x 8.04 x 0.2 | per length | per length | ground | none | walk +0.2 |
 | `CmbResort_BankSteps` | 1 | 1.8 x 24.4, +0.59 to -1.61 | 160 x 556 | 67, 283 | ground | none | two flights |
 
@@ -63,7 +63,10 @@ The walk-blocking outline is each sidecar's `colliders`; the floors the player s
   flat, without height, so they sort under everything that stands on them.
 - **Lights** are in each sidecar, never painted: each cottage's door or porch lamp, the lodge's door lamps, verandah
   lights and goosenecks, the path lamps' lanterns, the gate sign's four goosenecks. Each says `castsShadows: true`, with a pixel anchor, a height and a
-  reach.
+  reach, and names its kind and that kind's colour (`lampKind`, `colour`, from `cmb-marina-kit/lib/lampKinds.cjs`), after the owner's
+  rulings of 2026-12-05: the cottages' porch lamps, the door lanterns and the verandah's lights are incandescent, warm (`#ffc774`);
+  the path lamps and the signs' goosenecks are new LED fittings, cool white (`#f2f5ff`). The boards are painted, lit from outside by
+  their goosenecks, so none has a glow picture of its own.
 
 ## The boardwalk
 
@@ -104,9 +107,12 @@ and the apron's (+3.40) at the foot, less the row's own height (5.01).
 - The night picture (`_glow`) carries the window and door glass only, warm in three flat steps. Lamps and the boards under
   their goosenecks are not painted into it; the game lights them from the sidecars.
 - House windows: one-over-one sashes with one meeting rail, no cross frame; the dining room's picture windows are one pane.
-- Boards carry plain working words (DINING ROOM) or stand blank. The lodge's name board and both faces of the gate sign are
-  blank: their sidecars give the corners (metres and pixels) and say each waits for the resort's name. Letters are the 5 x 7
-  font at one art pixel a pixel.
+- Boards carry plain working words (DINING ROOM) or the resort's name as the owner gave it on 2026-12-05. The lodge's name board
+  reads THE CUMBERLAND INN on one line. The gate sign reads THE CUMBERLAND / INN on both faces, the back's letters laid on the
+  north face so they read from the north (the resort's row stands at facing 0, which shows the back). The name is wider than
+  the old 1.9 m board, so the sign widens to fit it: the board fits its widest line with 0.15 m each side, and the posts and
+  bed move out with it (3.49 m in all). Every board's corners are in its sidecar. Letters are the 5 x 7 font at one art pixel
+  a pixel.
 
 ## What existed and is reused
 

@@ -22,11 +22,11 @@
    },
    {
     "path": "cmb-marina-kit/cmbMarinaPieces.js",
-    "sha256Lf": "acb5b774886a900d46bcce92b76197667943dcd3f8403fa9223342650ab19245"
+    "sha256Lf": "3d1578ae56b257e6ef881cff5861c83ae496e66bdd10112186dc1337ee6e5886"
    },
    {
     "path": "cmb-resort-kit/cmbResortPieces.js",
-    "sha256Lf": "ddad3742258c33ef3748a87dd397ea5524f61eed17d7bfd47352a99a10c0a84c"
+    "sha256Lf": "52ace83ffd5c9da5e0cf67c8c64ac7c6b6f7b7b11d067cb521f094398c93b918"
    }
   ],
   "revisions": {
@@ -54,7 +54,7 @@
  "scene": {
   "id": "keyscene.cmb_resort",
   "file": "Assets/_Project/Data/KeyScenes/KeyScene_cmb_resort.asset",
-  "sha256Lf": "fa9646d52851b01fefcadc4af6b86ac051c8f9c85582fe0be641864b3664f782",
+  "sha256Lf": "95c09cf57e529a3ff98883c292c7289ce61c016dd5fe1a02eb44d61f3e52eab5",
   "placed": false,
   "rows": 59
  },
@@ -490,16 +490,16 @@
    "kind": "cmbGateSign",
    "dir": 0,
    "file": "CmbResort_GateSign.png",
-   "w": 82,
+   "w": 114,
    "h": 76,
    "pivotPx": [
-    41,
+    57,
     68
    ],
    "glow": null,
    "sidecar": "gameplay/CmbResort_GateSign.gameplay.json",
    "rows": 1,
-   "opaque": 4255
+   "opaque": 6014
   }
  ],
  "rows": [
@@ -1294,8 +1294,8 @@
    "sprite": "CmbResort_Lodge",
    "what": "board",
    "part": "name",
-   "words": null,
-   "waitingFor": "the resort’s name"
+   "words": "THE CUMBERLAND INN",
+   "waitingFor": null
   },
   {
    "id": "prop.cmb_dining_sign",
@@ -1875,7 +1875,7 @@
   "CmbResort_Lodge.png": {
    "w": 2081,
    "h": 732,
-   "sha256": "649d85627ad65610677126d743543c292b47da82c5dd07f8efe22891e88dff79"
+   "sha256": "a7a6fc849c68c2cc8c7aec25d4b87d8ac5467c901a8bae9fcb9d67c24ac6b55d"
   },
   "CmbResort_Lodge_glow.png": {
    "w": 2081,
@@ -2023,9 +2023,9 @@
    "sha256": "d01f36027fb5ff78d4ba9199ebd9ec83bfcd566bfcadc70a4a2fe724b1a49ff3"
   },
   "CmbResort_GateSign.png": {
-   "w": 82,
+   "w": 114,
    "h": 76,
-   "sha256": "373a598d912d8ecc50d027c2dbaaff1becb19c7af5be475ca4b806c87e962f9e"
+   "sha256": "1aa68e833ed791806a15320928cfa671bce0c2b952a5fbcf3fa8e456f2bb8ca0"
   },
   "CmbResort_WalkStraight.png": {
    "w": 308,
@@ -2049,11 +2049,11 @@
   }
  },
  "sidecars": {
-  "CmbResort_Lodge.gameplay.json": "7e47742b7dc8dfbe6293a5ca25298769a56130850db0bded84d77095325c72a7",
-  "CmbResort_Cottage_a.gameplay.json": "32c7a9bf3504e1153beec9c5155e084af67cfc235527c0a12d979702b9d96763",
-  "CmbResort_Cottage_b.gameplay.json": "aa99778814817cabda730f4d51979313e53be1115b0c6ad2179984c2c63b7c10",
-  "CmbResort_Cottage_c.gameplay.json": "ca06242d372fb1aa9bbe283c0f531d12499f8fff7356f374f726baacb8e2953d",
-  "CmbResort_Cottage_aTurned.gameplay.json": "d490b6fe4b3438b801ec9943706ee0db80e3807b40d81104c430b96d96460707",
+  "CmbResort_Lodge.gameplay.json": "c6ac56c9eb066d35b06924559b0ba32d116b296c55c8146d12384f481d1edc43",
+  "CmbResort_Cottage_a.gameplay.json": "fe4eb8952fb5157bc4fd7bbd45895d3431ff6932b3776102e1e55ed5a9b50ed9",
+  "CmbResort_Cottage_b.gameplay.json": "bdec9ee5ee3a75e1810bb5bebcd935066dce32c55611011b6d33f7f7cc6b90d0",
+  "CmbResort_Cottage_c.gameplay.json": "9fd398a520a1cb6fcf0895cab3f907802dabc0c0307a5b14c595710e87b3db73",
+  "CmbResort_Cottage_aTurned.gameplay.json": "d2422cedb46fa03cc707a39fad00e983f4456787366f6aec266764da863587a4",
   "CmbResort_TerraceTable.gameplay.json": "e6935308f04a5145bd206d2c49117de79b9c65c559eb72b0aff34612ceca5b8b",
   "CmbResort_Umbrella_open.gameplay.json": "7351070f9b9e2afedbdb0853047b5df0ab8ddd13cc6036114b60a18521041f34",
   "CmbResort_Umbrella_closed.gameplay.json": "123162e8a83d9c73ed24c1dfc74bb573ca2f912e5564daac4e0136c02b0d0e65",
@@ -2073,7 +2073,7 @@
   "CmbResort_Walk_10.gameplay.json": "4f4262aad45ebe1c8123000b9680ed8375a76cf82cf90cbed4db0a310ee2e238",
   "CmbResort_Walk_11.gameplay.json": "9670b5a5b829c1c43a5176fe7a0858f9e0786339745dc74df79de23d3f6b801d",
   "CmbResort_BankSteps.gameplay.json": "aa2cc02c6f9923b76e5c19876f99a1a2bacc494487ec2ca47055f48e5fb82900",
-  "CmbResort_PathLamp.gameplay.json": "d9e6ae46da220992d817f4747944fc0d1f6ea475a7b339ec0e35c6ae1baa482a",
-  "CmbResort_GateSign.gameplay.json": "7f3620b30045a88b45762bfcf5a5bc1a4b600b758f0c1f679d372d017745e1a7"
+  "CmbResort_PathLamp.gameplay.json": "d963d55c448a47da797bf58d92bad0e04c4a084e90a4e0a908bc2d037c8d86ec",
+  "CmbResort_GateSign.gameplay.json": "55898fe079ad9d36808ff859c2ea387c4398d7f331e05b544d014017211162fb"
  }
 }

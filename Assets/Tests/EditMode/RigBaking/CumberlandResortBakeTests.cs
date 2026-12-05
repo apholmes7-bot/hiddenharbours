@@ -15,7 +15,7 @@ namespace HiddenHarbours.Tests.RigBaking
     /// on the lodge (its name board, its dining sign, its dining room front) or reuse existing art. Each picture is the pinned
     /// PNG with its pivot inside it, at 32 px a metre, point filtered and uncompressed. Each piece has its gameplay sidecar, and
     /// each building has its night picture (<c>_glow</c>, window glass only). Each sign board carries plain working words or is
-    /// blank, waiting for a name. Each boardwalk module sheet's meta cuts its facings. No silhouette edge carries a retired
+    /// THE CUMBERLAND INN, the name the owner gave. Each boardwalk module sheet's meta cuts its facings. No silhouette edge carries a retired
     /// outline colour, and no pixel is half-transparent or a scattered dot.
     /// The pins are the plain tables under <c>cmb-resort-kit/pins/</c>, written by the bake. File reads and one image decode
     /// per picture: no rig host. <c>cmb-resort-kit/checks/check-kit.cjs</c> holds the same pins (and draws every picture
@@ -31,8 +31,8 @@ namespace HiddenHarbours.Tests.RigBaking
         /// <summary>The outline colours the look rules retired: the old rig keyline and the set-pieces kit's.</summary>
         static readonly Color32[] RetiredOutlines = { new Color32(0x1a, 0x1c, 0x22, 255), new Color32(0x10, 0x1d, 0x21, 255) };
 
-        /// <summary>The words a board may carry: plain working words. The resort has no name yet.</summary>
-        static readonly HashSet<string> WorkingWords = new HashSet<string> { "DINING ROOM" };
+        /// <summary>The words a board may carry: plain working words, and the resort's name as the owner gave it (2026-12-05).</summary>
+        static readonly HashSet<string> WorkingWords = new HashSet<string> { "DINING ROOM", "THE CUMBERLAND INN" };
 
         /// <summary>The rows drawn on the lodge rather than on a sprite of their own.</summary>
         static readonly string[] OnTheLodge = { "structure.cmb_resort_dining_front", "prop.cmb_lodge_name_board", "prop.cmb_dining_sign" };
@@ -157,6 +157,7 @@ namespace HiddenHarbours.Tests.RigBaking
                 foreach (string key in new[] { "\"foot\"", "\"colliders\"", "\"decks\"", "\"sort\"", "\"walk\"", "\"layer\"", "\"sprite\"" })
                     Assert.That(text, Does.Contain(key), s.Sprite + " sidecar lacks " + key);
                 Assert.That(Regex.Matches(text, "\"castsShadows\": true").Count, Is.EqualTo(s.Lights), s.Sprite + ": every light casts shadows");
+                Assert.That(Regex.Matches(text, "\"lampKind\": \"(LED\",\\s*\"colour\": \"#f2f5ff|incandescent\",\\s*\"colour\": \"#ffc774)\"").Count, Is.EqualTo(s.Lights), s.Sprite + ": every lamp is a new LED fitting or an incandescent porch lamp, each in its kind's colour");
             }
         }
 
@@ -196,9 +197,9 @@ namespace HiddenHarbours.Tests.RigBaking
         }
 
         [Test]
-        public void SignBoards_CarryPlainWorkingWords_OrStandBlank_WaitingForAName()
+        public void SignBoards_CarryPlainWorkingWords_OrTheGivenName()
         {
-            int boards = 0, blank = 0;
+            int boards = 0, named = 0;
             foreach (var s in Pins())
             {
                 string side = Sidecar(s.Sprite);
@@ -208,11 +209,11 @@ namespace HiddenHarbours.Tests.RigBaking
                     bool lettered = m.Groups[1].Value != "null", waiting = m.Groups[3].Value != "null";
                     Assert.That(lettered ^ waiting, s.Sprite + ": a board is lettered or waits for a name, not both or neither");
                     if (lettered) Assert.That(WorkingWords.Contains(m.Groups[2].Value), s.Sprite + ": \"" + m.Groups[2].Value + "\" is not a plain working word");
-                    else blank++;
+                    if (m.Groups[2].Value == "THE CUMBERLAND INN") named++;
                 }
             }
             Assert.That(boards, Is.EqualTo(4), "the lodge's name board and dining sign, the gate sign's two faces");
-            Assert.That(blank, Is.EqualTo(3), "the lodge's name board and both faces of the gate sign stand blank until the owner names the resort");
+            Assert.That(named, Is.EqualTo(3), "the lodge's name board and both faces of the gate sign carry the name the owner gave");
         }
 
         [Test]

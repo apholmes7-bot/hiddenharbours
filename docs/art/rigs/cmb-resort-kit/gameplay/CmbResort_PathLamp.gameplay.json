@@ -125,7 +125,8 @@
      5,
      6.584
     ],
-    "colour": "#ffd9a0",
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
     "intensity": 0.55,
     "reachM": 5,
     "when": "night",
