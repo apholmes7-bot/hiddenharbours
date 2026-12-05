@@ -7,7 +7,7 @@
     "key": "trap",
     "global": "TrapIso",
     "source": "docs/art/rigs/deck-loop-kit/Art/trapIsoRig.js",
-    "sha256": "051fba7656bf748f91148996e311bd0029aeb8d3b1353d27b04bbe8c1282a0cc",
+    "sha256": "d1637935bd0a7d8c095cc3ef22c7a706b9c5876dbc6fe34d5736c7b173ef8c02",
     "convention": "Clockwise",
     "prerequisites": [
       {
@@ -63,5 +63,5 @@
     "sheetW": 256,
     "sheetH": 27
   },
-  "sheetSha256": "b845b39a01454663e32886297c044980f462b9816a7c79ad7e4d352f33fb6f2c"
+  "sheetSha256": "954b264c88f2d7d895b8df5afbd42d385233ca2c4784e9556a0906e6a3b424fc"
 }
