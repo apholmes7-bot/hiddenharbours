@@ -128,6 +128,9 @@ Shader "HiddenHarbours/CliffFace"
         [HideInInspector] _ButtressB ("Buttresses: bed rows, jog, ramp deep share", Vector) = (18, 0, 0, 0)
         // A: tide zone share of the face, mark pitch, mark rows, on.
         [HideInInspector] _Tide ("Tide marks: zone share, pitch, rows, on", Vector) = (0, 0, 0, 0)
+        // Broken ledges down the face (CliffLedge): count, jitter, share, on; run min, run max, lit rows, shade rows.
+        [HideInInspector] _Ledge ("Ledges: count, jitter, share, on", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _LedgeB ("Ledges: run min, run max, lit rows, shade rows", Vector) = (10, 40, 1, 2)
         [HideInInspector] _FaultC ("Fault: variant face block scale, variant face throw scale", Vector) = (1, 1, 0, 0)
         [HideInInspector][NoScaleOffset] _UnlitVariant ("Px variant face index", 2D) = "black" {}
         [HideInInspector][NoScaleOffset] _NormalVariant ("Px variant face normal", 2D) = "bump" {}
@@ -184,6 +187,18 @@ Shader "HiddenHarbours/CliffFace"
         _BarnacleLift ("Barnacle lift to pale grey", Float) = 1.45
         // How broken the foam collar is. 0 is a solid stroke, 1 is flecks.
         _FoamBreak ("Foam collar break up", Range(0, 1)) = 0.85
+
+        [Header(MARINE GROWTH in the tidal band. Owner 12 03. Pushed per wall from the CliffFaceMixDef)]
+        // Fixed to elevation: weed lowest, mussels above, barnacles above them, nothing over the top.
+        // _Growth: foot, weed top, mussel top, top (m). _GrowthB: weed, mussel, barnacle cover, on.
+        // _GrowthC: thinning, steps, cluster texels, reference luma. Twin: CliffWaterlineMath.Pick.
+        _Growth ("Growth bands, metres", Vector) = (-2.2, -1, 0.2, 1)
+        _GrowthB ("Growth cover and on", Vector) = (0, 0, 0, 0)
+        _GrowthC ("Growth thinning, steps, cluster, luma", Vector) = (0.5, 4, 2, 0.35)
+        _GrowthWeed ("Olive weed", Color) = (0.36, 0.37, 0.15, 1)
+        _GrowthWeedGreen ("Green weed", Color) = (0.22, 0.33, 0.17, 1)
+        _GrowthMussel ("Mussel", Color) = (0.10, 0.12, 0.19, 1)
+        _GrowthBarnacle ("Barnacle", Color) = (0.74, 0.73, 0.67, 1)
 
         [Header(Sprite common)]
         _Color ("Tint", Color) = (1, 1, 1, 1)
@@ -354,6 +369,15 @@ Shader "HiddenHarbours/CliffFace"
                 float4 _Buttress;
                 float4 _ButtressB;
                 float4 _Tide;
+            float4 _Ledge;
+            float4 _LedgeB;
+            float4 _Growth;
+            float4 _GrowthB;
+            float4 _GrowthC;
+            float4 _GrowthWeed;
+            float4 _GrowthWeedGreen;
+            float4 _GrowthMussel;
+            float4 _GrowthBarnacle;
             CBUFFER_END
 
             // The shared field's HEIGHT at a plan position, transcribed from the water shader's
@@ -517,6 +541,31 @@ Shader "HiddenHarbours/CliffFace"
                 return frac((x + y) * z);
             }
 
+            // MARINE GROWTH (owner 12 03): what grows at an elevation e in a GROUND texel cell (the screen's
+            // own pixel grid, so a clump is square on screen even where a steep wall lays its elevation rows
+            // thinner than a pixel). 0 none, 1 olive weed, 2 green weed, 3 mussel, 4 barnacle.
+            // Twin: CliffWaterlineMath.Pick, GrowthDensity (0.8 is its ClusterFrayKeep).
+            float CliffGrowthPick(float e, float2 cell)
+            {
+                if (_GrowthB.w < 0.5) return 0.0;
+                if (e >= _Growth.w) return 0.0;
+                float steps = max(_GrowthC.y, 1.0);
+                float f = saturate((e - _Growth.x) / max(_Growth.w - _Growth.x, 1e-3));
+                float density = 1.0 - saturate(_GrowthC.x) * (ceil(f * steps) / steps);
+                float clusterN = max(_GrowthC.z, 1.0);
+                float2 block = floor(cell / clusterN);
+                if (e < _Growth.y)
+                {
+                    if (CliffHash(block, 11.0) < saturate(_GrowthB.x) * density && CliffHash(cell, 12.0) < 0.8)
+                        return CliffHash(block, 13.0) < 0.5 ? 2.0 : 1.0;
+                    return 0.0;
+                }
+                if (e < _Growth.z)
+                    return CliffHash(block, 14.0) < saturate(_GrowthB.y) * density && CliffHash(cell, 15.0) < 0.8
+                         ? 3.0 : 0.0;
+                return CliffHash(cell, 16.0) < saturate(_GrowthB.z) * density ? 4.0 : 0.0;
+            }
+
             // ---- HEIGHT (owner 11 27: the walls lost their height; keep the new look) -------------------
             // Upright joints and a top light, foot dark ramp on a wall laid on the screen grid, both on the
             // ground's cells. wc is the world cell (texels of world x and y). Twin: CliffHeightMath.
@@ -573,6 +622,32 @@ Shader "HiddenHarbours/CliffFace"
                 float pitch = max(_Tide.y, 1.0);
                 float m = y - pitch * floor(y / pitch);
                 return m < _Tide.z ? 1.0 : 0.0;
+            }
+
+            // Broken ledges down the face (owner 11 27: a near-vertical wall with broken ledges, not a slope).
+            // t is the whole face depth at the cell (0 brow, 1 foot), rowT the depth one texel row of world y spans,
+            // x the cell's ground texel column. Returns (band step, shade tiers): (1, 0) on a ledge's lit top,
+            // (-1, _Ledge.w tiers) in the shade under its lip, else 0. _Ledge.w is 0 where the ledges are off. Twin: CliffHeightMath.LedgeTier (0.3 is LedgeJogShare).
+            float2 CliffLedgeTier(float t, float rowT, float x)
+            {
+                if (rowT <= 0.0) return float2(0.0, 0.0);
+                [unroll] for (int i = 1; i <= 4; i++)
+                {
+                    float k = (float)i;
+                    if (k > _Ledge.x) break;
+                    float span  = _LedgeB.y - _LedgeB.x + 1.0;
+                    float len   = _LedgeB.x + floor(CliffHash(float2(k, 7.0), 60.0) * span);
+                    float phase = floor(CliffHash(float2(k, 8.0), 60.0) * len);
+                    float run   = floor((x + phase) / len);
+                    if (CliffHash(float2(run, k), 61.0) >= _Ledge.z) continue;
+                    float at  = k / (_Ledge.x + 1.0) + (CliffHash(float2(run, k), 62.0) - 0.5) * 2.0 * _Ledge.y;
+                    float jog = CliffHash(float2(run, k), 63.0) < 0.3
+                              ? (CliffHash(float2(run, k), 64.0) < 0.5 ? -1.0 : 1.0) : 0.0;
+                    float row = floor((t - at) / rowT) + jog;
+                    if (row >= 0.0 && row < _LedgeB.z) return float2(1.0, 0.0);
+                    if (row >= _LedgeB.z && row < _LedgeB.z + _LedgeB.w) return float2(-1.0, _Ledge.w);
+                }
+                return float2(0.0, 0.0);
             }
 
             // 1 in the shaded side of a buttress, else 0. Twin: CliffHeightMath.ButtressShade.
@@ -763,6 +838,17 @@ Shader "HiddenHarbours/CliffFace"
                                          + ((_Buttress.w > 0.5 && faceMass) ? CliffButtressShade(heightCell) : 0.0),
                                            (_Tide.w > 0.5 && faceMass) ? CliffTideMark(cellFaceT, heightCell.y) : 0.0,
                                            0.0);
+                // THE BROKEN LEDGES (see CliffLedgeTier): the face depth one texel row of world y spans, solved from
+                // the depth's screen derivatives like the cell step above; a ledge overrides the ramp's step.
+                // The derivatives are taken outside the branch (they need the whole quad).
+                float faceTdx = ddx(IN.band.w), faceTdy = ddy(IN.band.w);
+                if (_Ledge.w > 0.5 && faceMass && abs(gridDet) > 1e-12)
+                {
+                    float  dTdWy  = (gridWx.x * faceTdy - gridWy.x * faceTdx) / gridDet;
+                    float2 ledge  = CliffLedgeTier(cellFaceT, abs(dTdWy) / CLIFF_TEXELS_PER_METRE, heightCell.x);
+                    if (ledge.x != 0.0) rampShift.x = ledge.x;
+                    rampShift.y += ledge.y;
+                }
 
                 half4 unlit = SAMPLE_TEXTURE2D_LOD(_Unlit,  sampler_Unlit,  baseUv, 0);
                 half4 nrm   = SAMPLE_TEXTURE2D_LOD(_Normal, sampler_Normal, baseUv, 0);
@@ -865,6 +951,21 @@ Shader "HiddenHarbours/CliffFace"
 
                 if (_WaterlineStrength > 0.001 && _HHSeaLevelWorld.w > 0.5 && cellWaterline.z > 0.5)
                 {
+                    // MARINE GROWTH (owner 12 03): weed, mussel clusters and barnacle speckle fixed to the
+                    // tidal band's ELEVATION on walls whose mix turns it on (the per wall facing window is
+                    // judged on the CPU and arrives in _GrowthB.w). Drawn BEFORE the drown tint, so it
+                    // darkens under water. Each colour is carried by the lit rock's own light against a
+                    // reference luma, so it dims at dusk with the face. Whole cells; no ramp, no dither.
+                    float growth = CliffGrowthPick((cell.y + 0.5) / CLIFF_TEXELS_PER_METRE,
+                                                   floor(gridW * CLIFF_TEXELS_PER_METRE));
+                    if (growth > 0.5)
+                    {
+                        float3 gc = growth < 1.5 ? _GrowthWeed.rgb
+                                  : growth < 2.5 ? _GrowthWeedGreen.rgb
+                                  : growth < 3.5 ? _GrowthMussel.rgb : _GrowthBarnacle.rgb;
+                        float light = dot(lit, float3(0.299, 0.587, 0.114)) / max(_GrowthC.w, 0.05);
+                        lit = lerp(lit, saturate(gc * light), saturate(_WaterlineStrength));
+                    }
                     // Judged at the cell's centre row, so every band edge lands on a texel row.
                     // Twin: CliffWaterlineMath.CellElevation, SubmergenceMetres.
                     float submergence = cellWaterline.y - (cell.y + 0.5) / CLIFF_TEXELS_PER_METRE;

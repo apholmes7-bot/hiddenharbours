@@ -1,0 +1,423 @@
+{
+ "schema": "hidden-harbours/nmc-shore-piece@1",
+ "generatedBy": "nmc-shore-kit/bake.cjs, NmcShorePieces 0.1 (the shore kit, 12-04)",
+ "key": "NmcShore_summerCottage",
+ "piece": "summerCottage",
+ "kit": "NmcShoreLane.summerCottage",
+ "name": "the summer cottage (8 x 9 m)",
+ "defType": "BuildingDef",
+ "scenes": [
+  "keyscene.nmc_shore_lane"
+ ],
+ "ids": [
+  "structure.nmc_shore_lane_7"
+ ],
+ "units": "metres, the piece’s own frame: +e east (right), +n north (away from the camera), +z up from its ground point (the pivot); the show face is south",
+ "sprite": {
+  "file": "NmcShore_summerCottage.png",
+  "w": 317,
+  "h": 557,
+  "pivotPx": [
+   150,
+   291
+  ],
+  "pivotUnity": [
+   0.473186,
+   0.477558
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "night": "NmcShore_summerCottage_night.png"
+ },
+ "bounds": {
+  "e": [
+   -4.65,
+   5.2
+  ],
+  "n": [
+   -11.206,
+   5.015
+  ],
+  "z": [
+   -1.447,
+   7.665
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -4,
+     -4.5
+    ],
+    [
+     4,
+     -4.5
+    ],
+    [
+     4,
+     4.5
+    ],
+    [
+     -4,
+     4.5
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -4.5,
+  "pivotYOffsetUnits": -2.893,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "stations": [
+  {
+   "id": "door",
+   "verb": "enter",
+   "at": [
+    4,
+    0.55,
+    0.6
+   ],
+   "stand": [
+    5.9,
+    0.55
+   ],
+   "px": [
+    278,
+    264.979
+   ]
+  },
+  {
+   "id": "frenchDoors",
+   "verb": "enter",
+   "at": [
+    0,
+    -4.5,
+    0.6
+   ],
+   "stand": [
+    0,
+    -5.5
+   ],
+   "px": [
+    150,
+    368.853
+   ]
+  },
+  {
+   "id": "shower",
+   "verb": "rinse",
+   "at": [
+    4.6,
+    2.2,
+    0
+   ],
+   "stand": [
+    4.6,
+    1
+   ],
+   "px": [
+    297.2,
+    245.748
+   ]
+  },
+  {
+   "id": "hammock",
+   "verb": "rest",
+   "at": [
+    -2.625,
+    -7.68,
+    1.15
+   ],
+   "stand": [
+    -2.625,
+    -6.8
+   ],
+   "px": [
+    66,
+    420.781
+   ]
+  },
+  {
+   "id": "table",
+   "verb": "sit",
+   "at": [
+    2,
+    -6.45,
+    0.55
+   ],
+   "stand": [
+    2,
+    -5.2
+   ],
+   "px": [
+    214,
+    410.189
+   ]
+  },
+  {
+   "id": "grill",
+   "verb": "cook",
+   "at": [
+    3.95,
+    -5.1,
+    1.45
+   ],
+   "stand": [
+    3.95,
+    -5.9
+   ],
+   "px": [
+    276.4,
+    360.358
+   ]
+  },
+  {
+   "id": "stairs",
+   "verb": "descend",
+   "at": [
+    0,
+    -8.1,
+    0.55
+   ],
+   "stand": [
+    0,
+    -7.5
+   ],
+   "px": [
+    150,
+    444.128
+   ]
+  },
+  {
+   "id": "bunks",
+   "verb": "sleep",
+   "at": [
+    -2.4,
+    3,
+    1.1
+   ],
+   "stand": [
+    -2.4,
+    2
+   ],
+   "px": [
+    73.2,
+    202.328
+   ]
+  },
+  {
+   "id": "bed",
+   "verb": "sleep",
+   "at": [
+    2.75,
+    3,
+    1.1
+   ],
+   "stand": [
+    1.6,
+    2.5
+   ],
+   "px": [
+    238,
+    202.328
+   ]
+  }
+ ],
+ "options": {
+  "grade": [
+   [
+    -10,
+    -1.404
+   ],
+   [
+    -9.5,
+    -1.278
+   ],
+   [
+    -9,
+    -1.125
+   ],
+   [
+    -8.5,
+    -0.933
+   ],
+   [
+    -8,
+    -0.711
+   ],
+   [
+    -7.5,
+    -0.478
+   ],
+   [
+    -7,
+    -0.256
+   ],
+   [
+    -6.5,
+    -0.064
+   ],
+   [
+    -6,
+    0.077
+   ],
+   [
+    -5.5,
+    0.149
+   ],
+   [
+    -5,
+    0.163
+   ],
+   [
+    -4.5,
+    0.158
+   ],
+   [
+    -4,
+    0.148
+   ],
+   [
+    -3.5,
+    0.136
+   ],
+   [
+    -3,
+    0.12
+   ],
+   [
+    -2.5,
+    0.102
+   ],
+   [
+    -2,
+    0.083
+   ],
+   [
+    -1.5,
+    0.063
+   ],
+   [
+    -1,
+    0.042
+   ],
+   [
+    -0.5,
+    0.022
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0.5,
+    -0.024
+   ],
+   [
+    1,
+    -0.052
+   ],
+   [
+    1.5,
+    -0.082
+   ],
+   [
+    2,
+    -0.114
+   ],
+   [
+    2.5,
+    -0.147
+   ],
+   [
+    3,
+    -0.181
+   ],
+   [
+    3.5,
+    -0.214
+   ],
+   [
+    4,
+    -0.246
+   ],
+   [
+    4.5,
+    -0.277
+   ],
+   [
+    5,
+    -0.305
+   ],
+   [
+    5.5,
+    -0.33
+   ],
+   [
+    6,
+    -0.351
+   ]
+  ],
+  "stairE": 0
+ },
+ "light": {
+  "emitters": [
+   "win",
+   "glow"
+  ],
+  "when": "dusk to dawn (the game’s lamp rule)",
+  "lights": [
+   {
+    "at": [
+     4.3,
+     1.375,
+     2.42
+    ],
+    "px": [
+     287.6,
+     203.395
+    ],
+    "colour": "#ffc774",
+    "intensity": 0.5,
+    "reachM": 4.2,
+    "when": "night",
+    "castsShadows": true
+   }
+  ]
+ },
+ "residence": {
+  "door": {
+   "at": [
+    4,
+    0.55,
+    0.6
+   ],
+   "facing": "E",
+   "px": [
+    278,
+    264.979
+   ]
+  },
+  "glowingWindows": 16,
+  "household": null,
+  "interior": {
+   "source": "the record’s nmc.def.interior",
+   "rooms": "section: open living and dining room (slipcovered sofa, long table, games shelf), kitchen and island, stair to the loft, bunk room (two bunks), bath, bedroom",
+   "kitchen": true,
+   "bathroom": true
+  },
+  "interiorNote": null
+ },
+ "faces": "N: its door to Shore Lane; its sea side to the camera (dir 4)"
+}

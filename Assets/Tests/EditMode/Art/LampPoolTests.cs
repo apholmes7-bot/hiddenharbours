@@ -476,7 +476,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 LightPresets.ApplyFitting(light, LightPresets.Kind.Floodlight, 1.49f);
                 Assert.AreEqual(LightPresets.ReachMetres(LightPresets.Kind.Floodlight), light.ReachMetres, Eps,
                     "and a per-piece fitting overrides the BLOOM without disturbing the reach");
-                Assert.AreEqual(1.49f, light.Range, Eps);
+                Assert.AreEqual(1.49f * GlassLook.Current.BloomShare(LightPresets.Kind.Floodlight), light.Range, Eps,
+                    "a flood's glow is its head's own size (GlassLook.FloodBloomShare)");
             }
             finally { Object.DestroyImmediate(go); }
         }

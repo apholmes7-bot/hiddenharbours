@@ -526,7 +526,7 @@ namespace HiddenHarbours.Art
                 }
                 var kept = new List<Segment>();
                 foreach (Segment segment in local) if (!rejected.Contains(segment.A)) kept.Add(segment);
-                AddRunsAtLeast(kept, source.Closed, def.BrowMinimumRunMetres, segments);
+                AddRunsAtLeast(kept, source.Closed, def.MinimumRunMetres(turf), segments);
             }
             return segments.ToArray();
         }
