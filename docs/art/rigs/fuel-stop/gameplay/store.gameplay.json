@@ -1,5 +1,5 @@
 {
- "derivedFromRigSha256": "90ffa71a51211344a44863bd0ddd4ee8d11d50e4065f4c598d5d5153b3338119",
+ "derivedFromRigSha256": "9384a62b633b9d4b53fac697bb6f350f3e07d7966668f01d716df75f46ded180",
  "gameplay": {
   "schema": "hidden-harbours/fuel-stop-piece@1",
   "generatedBy": "FuelStopGameplay 1.0.0",
@@ -231,6 +231,7 @@
     7.2,
     2.8
    ],
+   "kind": "incandescent",
    "colour": "#fff4e2",
    "power": 0.8,
    "reach": 3.6
@@ -241,6 +242,7 @@
     6.47,
     5.48
    ],
+   "kind": "incandescent",
    "colour": "#fff4e2",
    "power": 0.7,
    "reach": 2.6
@@ -251,6 +253,7 @@
     6.47,
     5.48
    ],
+   "kind": "incandescent",
    "colour": "#fff4e2",
    "power": 0.7,
    "reach": 2.6
@@ -261,6 +264,7 @@
     6.47,
     5.48
    ],
+   "kind": "incandescent",
    "colour": "#fff4e2",
    "power": 0.7,
    "reach": 2.6
@@ -271,10 +275,51 @@
     6.47,
     5.48
    ],
+   "kind": "incandescent",
    "colour": "#fff4e2",
    "power": 0.7,
    "reach": 2.6
   }
  ],
- "blankBoards": []
+ "blankBoards": [],
+ "litSigns": [
+  {
+   "id": "store.open",
+   "glowSprite": "SetPiece_store_glow_open",
+   "at": [
+    4.988,
+    6.036,
+    1.62
+   ],
+   "colours": [
+    "#ff3348",
+    "#3f8cff"
+   ],
+   "castLight": {
+    "colour": "#ff3348",
+    "radiusMetres": 3,
+    "strength": 0.4
+   },
+   "on": "openingHours"
+  },
+  {
+   "id": "store.sign",
+   "glowSprite": "SetPiece_store_glow_sign",
+   "at": [
+    0,
+    6.16,
+    4.27
+   ],
+   "colours": [
+    "#ff3348",
+    "#2ee6d6"
+   ],
+   "castLight": {
+    "colour": "#ff3348",
+    "radiusMetres": 7,
+    "strength": 0.6
+   },
+   "on": "night"
+  }
+ ]
 }

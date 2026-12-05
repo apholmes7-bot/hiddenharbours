@@ -1,5 +1,5 @@
 {
- "derivedFromRigSha256": "90ffa71a51211344a44863bd0ddd4ee8d11d50e4065f4c598d5d5153b3338119",
+ "derivedFromRigSha256": "9384a62b633b9d4b53fac697bb6f350f3e07d7966668f01d716df75f46ded180",
  "gameplay": {
   "schema": "hidden-harbours/fuel-stop-piece@1",
   "generatedBy": "FuelStopGameplay 1.0.0",
@@ -361,6 +361,7 @@
     2,
     4.9
    ],
+   "kind": "led",
    "colour": "#e8efff",
    "power": 0.8,
    "reach": 5.8
@@ -371,6 +372,7 @@
     -1.8,
     4.9
    ],
+   "kind": "led",
    "colour": "#e8efff",
    "power": 0.8,
    "reach": 5.8
@@ -381,6 +383,7 @@
     2,
     4.9
    ],
+   "kind": "led",
    "colour": "#e8efff",
    "power": 0.8,
    "reach": 5.8
@@ -391,6 +394,7 @@
     -1.8,
     4.9
    ],
+   "kind": "led",
    "colour": "#e8efff",
    "power": 0.8,
    "reach": 5.8
@@ -401,6 +405,7 @@
     2,
     4.9
    ],
+   "kind": "led",
    "colour": "#e8efff",
    "power": 0.8,
    "reach": 5.8
@@ -411,6 +416,7 @@
     -1.8,
     4.9
    ],
+   "kind": "led",
    "colour": "#e8efff",
    "power": 0.8,
    "reach": 5.8
@@ -421,6 +427,7 @@
     2,
     4.9
    ],
+   "kind": "led",
    "colour": "#e8efff",
    "power": 0.8,
    "reach": 5.8
@@ -431,6 +438,7 @@
     -1.8,
     4.9
    ],
+   "kind": "led",
    "colour": "#e8efff",
    "power": 0.8,
    "reach": 5.8
@@ -441,6 +449,7 @@
     2,
     4.9
    ],
+   "kind": "led",
    "colour": "#e8efff",
    "power": 0.8,
    "reach": 5.8
@@ -451,6 +460,7 @@
     -1.8,
     4.9
    ],
+   "kind": "led",
    "colour": "#e8efff",
    "power": 0.8,
    "reach": 5.8
@@ -461,6 +471,7 @@
     2,
     4.9
    ],
+   "kind": "led",
    "colour": "#e8efff",
    "power": 0.8,
    "reach": 5.8
@@ -471,10 +482,50 @@
     -1.8,
     4.9
    ],
+   "kind": "led",
    "colour": "#e8efff",
    "power": 0.8,
    "reach": 5.8
   }
  ],
- "blankBoards": []
+ "blankBoards": [],
+ "litSigns": [
+  {
+   "id": "canopy.pumps",
+   "glowSprite": "SetPiece_canopy_glow_pumps",
+   "at": [
+    0,
+    1.25,
+    1.9
+   ],
+   "colours": [
+    "#ff3348",
+    "#ffa228"
+   ],
+   "castLight": {
+    "colour": "#ff3348",
+    "radiusMetres": 2,
+    "strength": 0.3
+   },
+   "on": "openingHours"
+  },
+  {
+   "id": "canopy.fascia",
+   "glowSprite": "SetPiece_canopy_glow_fascia",
+   "at": [
+    0,
+    4,
+    5.55
+   ],
+   "colours": [
+    "#ff3348"
+   ],
+   "castLight": {
+    "colour": "#ff3348",
+    "radiusMetres": 8,
+    "strength": 0.5
+   },
+   "on": "night"
+  }
+ ]
 }

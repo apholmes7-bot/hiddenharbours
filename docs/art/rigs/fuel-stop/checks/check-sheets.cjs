@@ -9,7 +9,9 @@ for (const p of today.pieces) {
   assert.deepEqual(sidecar.gameplay, p.gameplay);
   assert.deepEqual(sidecar.lamps, JSON.parse(JSON.stringify(ctx.FuelStop.lamps(p.key, {}))), p.key + ' lamps');
   assert.deepEqual(sidecar.blankBoards, JSON.parse(JSON.stringify(ctx.FuelStop.boards(p.key, {}))), p.key + ' blank boards');
-  assert.equal(sidecar.derivedFromRigSha256, '90ffa71a51211344a44863bd0ddd4ee8d11d50e4065f4c598d5d5153b3338119');
+  assert.deepEqual(sidecar.litSigns, JSON.parse(JSON.stringify(ctx.FuelStop.signs(p.key, {}))), p.key + ' lit signs');
+  for (const l of sidecar.lamps) { assert.ok(ctx.FuelStop.LAMP[l.kind], p.key + ' lamp kind'); assert.equal(l.colour, ctx.FuelStop.LAMP[l.kind]); }
+  assert.equal(sidecar.derivedFromRigSha256, '9384a62b633b9d4b53fac697bb6f350f3e07d7966668f01d716df75f46ded180');
 }
 const zlib = require('node:zlib');
 function decode(png) {
@@ -68,5 +70,28 @@ for (const p of contract.pieces) {
     }
   }
 }
+// the lit signs' glow sheets: one per sign in the sidecar, the day sheet's size and cells, flat full colour on the lit pixels and nothing else
+let glowSheets = 0, glowPixels = 0;
+for (const p of contract.pieces) {
+  const signs = JSON.parse(JSON.stringify(ctx.FuelStop.signs(p.key, {})));
+  assert.deepEqual((p.glow || []).map(g => [g.sign, g.sheet]), signs.map(q => [q.id, q.glowSprite]), p.key + ' glow sheets');
+  for (const g of p.glow || []) {
+    const q = signs.find(x => x.id === g.sign), png = fs.readFileSync(path.join(folder, g.sheet + '.png'));
+    assert.equal(png.readUInt32BE(16), p.sheetW); assert.equal(png.readUInt32BE(20), p.sheetH);
+    assert.ok(['night', 'always', 'openingHours'].includes(q.on)); assert.ok(q.castLight.radiusMetres > 0 && q.castLight.strength > 0 && q.castLight.strength <= 1);
+    assert.ok(g.litPixels.some(n => n > 0), g.sheet + ' is empty'); glowSheets++;
+    if (!process.argv.includes('--pixels')) continue;
+    const pixels = decode(png), want = Buffer.alloc(pixels.length), own = new Set(q.colours);
+    for (let i = 0; i < 8; i++) { const f = p.frames[i], r = ctx.FuelStop.glow(p.key, f.rigDir, {}), a = r.signs[g.sign]; let n = 0;
+      if (a) for (let y = 0; y < r.h; y++) for (let x = 0; x < r.w; x++) { const si = (y * r.w + x) * 4; if (!a[si + 3]) continue; n++;
+        const di = ((Math.floor(i / p.cols) * p.cellH + y - f.cropY) * p.sheetW + (i % p.cols) * p.cellW + x - f.cropX) * 4;
+        assert.ok(own.has('#' + [a[si], a[si + 1], a[si + 2]].map(v => v.toString(16).padStart(2, '0')).join('')), g.sheet + ' colour');
+        for (let k = 0; k < 4; k++) want[di + k] = a[si + k]; }
+      assert.equal(n, g.litPixels[i], g.sheet + ' lit pixels'); glowPixels += n; }
+    for (let i = 0; i < pixels.length; i += 4) { assert.equal(pixels[i + 3], want[i + 3], g.sheet + ' alpha');
+      if (want[i + 3]) for (let k = 0; k < 3; k++) assert.equal(pixels[i + k], want[i + k], g.sheet + ' RGB'); }
+  }
+}
+console.log('PASS: ' + glowSheets + ' glow sheets, one per lit sign, on the day sheets\' cells' + (glowPixels ? '; ' + glowPixels + ' lit pixels flat in the signs\' own colours, nothing else drawn' : ''));
 console.log('PASS: 17 PNG sheets, 136 nonempty frames, dimensions, cap, facing order, pivots, options, and today hash');
 if (process.argv.includes('--pixels')) console.log('PASS: decoded canvas PNG alpha and opaque RGB match native rig renders at every ink pixel');

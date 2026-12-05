@@ -171,6 +171,89 @@ namespace HiddenHarbours.Tests.RigBaking
                 Is.EquivalentTo(new[] { "pylon.price" }), "the pylon's price board stays blank, its corners recorded");
         }
 
+        /// <summary>The lit signs of the fuel stop, by piece: each one bakes a glow sheet and is recorded in the piece's sidecar.</summary>
+        static readonly (string Key, string[] Signs)[] LitSigns =
+        {
+            ("store", new[] { "store.open", "store.sign" }), ("canopy", new[] { "canopy.pumps", "canopy.fascia" }),
+            ("truck", new[] { "truck.pumps", "truck.fascia" }), ("pylon", new[] { "pylon.name", "pylon.open" }),
+            ("iceBox", new[] { "iceBox.ice" }),
+        };
+        static readonly string[] SignSchedules = { "night", "always", "openingHours" };
+        static readonly string[] LampKinds = { "incandescent", "led", "fluorescent", "sodium" };
+
+        static Color32 Hex(string hex)
+        {
+            Assert.That(hex, Does.Match("^#[0-9a-f]{6}$"), "a colour is a lower-case hex triple");
+            return new Color32(Convert.ToByte(hex.Substring(1, 2), 16), Convert.ToByte(hex.Substring(3, 2), 16),
+                Convert.ToByte(hex.Substring(5, 2), 16), 0xff);
+        }
+
+        [Test]
+        public void EveryLitSign_HasAGlowSheetOnItsDaySheetsCells_FlatInItsOwnColours_AndIsRecorded()
+        {
+            object contract = Json(FuelStopContract);
+            foreach (object piece in Items(contract, "pieces"))
+            {
+                string key = Str(piece, "key");
+                var signs = Items(Json(FuelStopSidecars + key + ".gameplay.json"), "litSigns");
+                var glow = Items(piece, "glow");
+                string[] expected = LitSigns.Where(l => l.Key == key).SelectMany(l => l.Signs).ToArray();
+                Assert.That(signs.Select(q => Str(q, "id")), Is.EquivalentTo(expected), key + ": the lit signs its sidecar records");
+                Assert.That(glow.Select(g => Str(g, "sign")), Is.EqualTo(signs.Select(q => Str(q, "id"))), key + ": one glow sheet per recorded sign");
+                if (signs.Count == 0) continue;
+                int width = Int(piece, "sheetW"), height = Int(piece, "sheetH");
+                Color32[] day = Pixels(FuelStopSheets + "/" + Str(piece, "sheet") + ".png", width, height);
+                for (int k = 0; k < signs.Count; k++)
+                {
+                    string sheet = Str(glow[k], "sheet");
+                    Assert.That(Str(signs[k], "glowSprite"), Is.EqualTo(sheet), "the sidecar names the glow sheet");
+                    Assert.That(sheet, Does.StartWith(Str(piece, "sheet") + "_glow_"), "a glow sheet is named for its day sheet");
+                    Assert.That(File.Exists(FuelStopSheets + "/" + sheet + ".png.meta"), Is.True, sheet + " has its import settings");
+                    Assert.That(SignSchedules, Does.Contain(Str(signs[k], "on")), sheet + ": when the sign burns");
+                    object cast = DeckSidecarJson.Member(signs[k], "castLight");
+                    Hex(Str(cast, "colour"));
+                    Assert.That(Convert.ToDouble(DeckSidecarJson.Member(cast, "radiusMetres")), Is.GreaterThan(0), sheet + ": cast light radius");
+                    Assert.That(Convert.ToDouble(DeckSidecarJson.Member(cast, "strength")), Is.InRange(0.01, 1.0), sheet + ": cast light strength");
+                    var own = Items(signs[k], "colours").Select(c => Hex(DeckSidecarJson.String(c))).ToList();
+                    Assert.That(own, Is.Not.Empty, sheet + ": the sign's own colours");
+                    // same sheet, same cells: the glow lies only on the day picture, hard-edged, in the sign's own colours
+                    Color32[] lit = Pixels(FuelStopSheets + "/" + sheet + ".png", width, height);
+                    int count = 0;
+                    for (int i = 0; i < lit.Length; i++)
+                    {
+                        if (lit[i].a == 0) continue;
+                        count++;
+                        if (lit[i].a != 0xff) Assert.Fail(sheet + ": a soft glow pixel (no halo, no falloff)");
+                        if (day[i].a != 0xff) Assert.Fail(sheet + ": glow off the day picture");
+                        if (!own.Any(c => c.r == lit[i].r && c.g == lit[i].g && c.b == lit[i].b))
+                            Assert.Fail(sheet + ": a glow pixel that is not one of the sign's colours");
+                    }
+                    Assert.That(count, Is.EqualTo(Items(glow[k], "litPixels").Sum(n => Convert.ToInt32(n))), sheet + ": lit pixels");
+                    Assert.That(count, Is.GreaterThan(0), sheet + " is empty");
+                }
+            }
+        }
+
+        [Test]
+        public void EveryLamp_CarriesItsKindAndColour_TheCanopyLightsAreLed_AndLitSignLettersAreTube()
+        {
+            foreach (string file in Directory.GetFiles(FuelStopSidecars, "*.gameplay.json"))
+                foreach (object lamp in Items(Json(file), "lamps"))
+                {
+                    Assert.That(LampKinds, Does.Contain(Str(lamp, "kind")), file + ": a lamp's kind");
+                    Hex(Str(lamp, "colour"));
+                }
+            var canopy = Items(Json(FuelStopSidecars + "canopy.gameplay.json"), "lamps");
+            Assert.That(canopy, Is.Not.Empty, "the canopy's under-lights are recorded as lamps");
+            Assert.That(canopy.Select(l => Str(l, "kind")).Distinct(), Is.EqualTo(new[] { "led" }), "the canopy's under-lights are LED");
+            Assert.That(Items(Json(FuelStopSidecars + "lampPole.gameplay.json"), "lamps").Select(l => Str(l, "kind")),
+                Is.EqualTo(new[] { "sodium" }), "the lot light is a sodium lamp");
+            string rig = File.ReadAllText(FuelStopRig);
+            Assert.That(rig, Does.Contain("const TUBE = { w: 9, h: 13, gap: 2 };"), "lit sign letters are tube, one pixel a stroke");
+            Assert.That(rig, Does.Contain("tex: tubeTex(l2, 0, z2)"), "the goods line is lit tube");
+            Assert.That(rig, Does.Contain("const GLOW_STEP = 3;"), "the glow picture is one flat step of the sign's own colour");
+        }
+
         [Test]
         public void TheWeatherFacesSheets_HoldEveryFrameInsideItsSheet_HardEdged_WithNoOutline()
         {

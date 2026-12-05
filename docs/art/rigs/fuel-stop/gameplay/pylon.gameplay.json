@@ -1,5 +1,5 @@
 {
- "derivedFromRigSha256": "90ffa71a51211344a44863bd0ddd4ee8d11d50e4065f4c598d5d5153b3338119",
+ "derivedFromRigSha256": "9384a62b633b9d4b53fac697bb6f350f3e07d7966668f01d716df75f46ded180",
  "gameplay": {
   "schema": "hidden-harbours/fuel-stop-piece@1",
   "generatedBy": "FuelStopGameplay 1.0.0",
@@ -223,6 +223,45 @@
      6.25
     ]
    ]
+  }
+ ],
+ "litSigns": [
+  {
+   "id": "pylon.name",
+   "glowSprite": "SetPiece_pylon_glow_name",
+   "at": [
+    0,
+    0.3,
+    6.9
+   ],
+   "colours": [
+    "#ff3348"
+   ],
+   "castLight": {
+    "colour": "#ff3348",
+    "radiusMetres": 5,
+    "strength": 0.5
+   },
+   "on": "night"
+  },
+  {
+   "id": "pylon.open",
+   "glowSprite": "SetPiece_pylon_glow_open",
+   "at": [
+    0,
+    0.3,
+    3.9
+   ],
+   "colours": [
+    "#ff3348",
+    "#3f8cff"
+   ],
+   "castLight": {
+    "colour": "#3f8cff",
+    "radiusMetres": 3,
+    "strength": 0.4
+   },
+   "on": "openingHours"
   }
  ]
 }

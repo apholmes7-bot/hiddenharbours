@@ -3,7 +3,7 @@
  "importSizeCap": 4096,
  "facings": 8,
  "kitVersion": "1.0.0",
- "todaySha256Lf": "461300f752740c713e795e5e8547f926633d037ae4c3d98755275080b58349ce",
+ "todaySha256Lf": "ed8182d634441de86d5c1a04c3641c544155fe915e080f27b598aa99b5e5af96",
  "skyJson": "{\"time\":14,\"cloud\":0.1,\"wind\":0.3}",
  "bakedLit": 0,
  "outline": false,
@@ -137,7 +137,37 @@
     }
    ],
    "optionsJson": "{}",
-   "variants": []
+   "variants": [],
+   "glow": [
+    {
+     "sign": "store.open",
+     "sheet": "SetPiece_store_glow_open",
+     "litPixels": [
+      0,
+      0,
+      0,
+      396,
+      513,
+      389,
+      0,
+      0
+     ]
+    },
+    {
+     "sign": "store.sign",
+     "sheet": "SetPiece_store_glow_sign",
+     "litPixels": [
+      0,
+      0,
+      229,
+      1567,
+      2029,
+      1556,
+      229,
+      0
+     ]
+    }
+   ]
   },
   {
    "key": "canopy",
@@ -266,7 +296,37 @@
     }
    ],
    "optionsJson": "{}",
-   "variants": []
+   "variants": [],
+   "glow": [
+    {
+     "sign": "canopy.pumps",
+     "sheet": "SetPiece_canopy_glow_pumps",
+     "litPixels": [
+      0,
+      0,
+      0,
+      294,
+      297,
+      264,
+      0,
+      0
+     ]
+    },
+    {
+     "sign": "canopy.fascia",
+     "sheet": "SetPiece_canopy_glow_fascia",
+     "litPixels": [
+      3232,
+      3922,
+      2114,
+      4183,
+      3596,
+      4188,
+      2114,
+      3922
+     ]
+    }
+   ]
   },
   {
    "key": "truck",
@@ -395,7 +455,37 @@
     }
    ],
    "optionsJson": "{}",
-   "variants": []
+   "variants": [],
+   "glow": [
+    {
+     "sign": "truck.pumps",
+     "sheet": "SetPiece_truck_glow_pumps",
+     "litPixels": [
+      0,
+      0,
+      0,
+      64,
+      94,
+      48,
+      0,
+      0
+     ]
+    },
+    {
+     "sign": "truck.fascia",
+     "sheet": "SetPiece_truck_glow_fascia",
+     "litPixels": [
+      1900,
+      2290,
+      1900,
+      2407,
+      2077,
+      2408,
+      1900,
+      2290
+     ]
+    }
+   ]
   },
   {
    "key": "pylon",
@@ -524,7 +614,37 @@
     }
    ],
    "optionsJson": "{}",
-   "variants": []
+   "variants": [],
+   "glow": [
+    {
+     "sign": "pylon.name",
+     "sheet": "SetPiece_pylon_glow_name",
+     "litPixels": [
+      0,
+      0,
+      0,
+      282,
+      411,
+      279,
+      0,
+      0
+     ]
+    },
+    {
+     "sign": "pylon.open",
+     "sheet": "SetPiece_pylon_glow_open",
+     "litPixels": [
+      0,
+      0,
+      0,
+      362,
+      448,
+      365,
+      0,
+      0
+     ]
+    }
+   ]
   },
   {
    "key": "iceBox",
@@ -653,7 +773,23 @@
     }
    ],
    "optionsJson": "{}",
-   "variants": []
+   "variants": [],
+   "glow": [
+    {
+     "sign": "iceBox.ice",
+     "sheet": "SetPiece_iceBox_glow_ice",
+     "litPixels": [
+      0,
+      0,
+      0,
+      35,
+      42,
+      35,
+      0,
+      0
+     ]
+    }
+   ]
   },
   {
    "key": "propane",
@@ -782,7 +918,8 @@
     }
    ],
    "optionsJson": "{}",
-   "variants": []
+   "variants": [],
+   "glow": []
   },
   {
    "key": "air",
@@ -911,7 +1048,8 @@
     }
    ],
    "optionsJson": "{}",
-   "variants": []
+   "variants": [],
+   "glow": []
   },
   {
    "key": "vacuum",
@@ -1040,7 +1178,8 @@
     }
    ],
    "optionsJson": "{}",
-   "variants": []
+   "variants": [],
+   "glow": []
   },
   {
    "key": "dumpster",
@@ -1169,7 +1308,8 @@
     }
    ],
    "optionsJson": "{}",
-   "variants": []
+   "variants": [],
+   "glow": []
   },
   {
    "key": "bench",
@@ -1298,7 +1438,8 @@
     }
    ],
    "optionsJson": "{}",
-   "variants": []
+   "variants": [],
+   "glow": []
   },
   {
    "key": "firewood",
@@ -1427,7 +1568,8 @@
     }
    ],
    "optionsJson": "{}",
-   "variants": []
+   "variants": [],
+   "glow": []
   },
   {
    "key": "lampPole",
@@ -1556,7 +1698,8 @@
     }
    ],
    "optionsJson": "{}",
-   "variants": []
+   "variants": [],
+   "glow": []
   },
   {
    "key": "barSign",
@@ -1685,7 +1828,8 @@
     }
    ],
    "optionsJson": "{}",
-   "variants": []
+   "variants": [],
+   "glow": []
   },
   {
    "key": "stopSign",
@@ -1814,7 +1958,8 @@
     }
    ],
    "optionsJson": "{}",
-   "variants": []
+   "variants": [],
+   "glow": []
   },
   {
    "key": "picnic",
@@ -1943,7 +2088,8 @@
     }
    ],
    "optionsJson": "{}",
-   "variants": []
+   "variants": [],
+   "glow": []
   },
   {
    "key": "wheelStop",
@@ -2072,7 +2218,8 @@
     }
    ],
    "optionsJson": "{}",
-   "variants": []
+   "variants": [],
+   "glow": []
   },
   {
    "key": "bin",
@@ -2201,7 +2348,8 @@
     }
    ],
    "optionsJson": "{}",
-   "variants": []
+   "variants": [],
+   "glow": []
   }
  ]
 }

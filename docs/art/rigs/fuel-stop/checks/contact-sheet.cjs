@@ -2,13 +2,15 @@
 /* The fuel stop's review sheets, so the look can be judged without the editor. Node built-ins and git only.
      node docs/art/rigs/fuel-stop/checks/contact-sheet.cjs [before-ref]
    Draws every placed kind at the rows' facing, as the rig stood at before-ref (default main) and as it stands now,
-   each on mid grey and on the forecourt's asphalt, and a close sheet of the parts that changed. */
+   each on mid grey and on the forecourt's asphalt, a close sheet of the parts that changed, and a glow sheet: every lit
+   sign's glow picture alone on a night tone, and over its day picture darkened (the game adds the bloom and the cast light). */
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm'), {execFileSync} = require('node:child_process');
 const {ROOT, scripts} = require('./write-today.cjs');
 const png = require('../../nmc-weather-face/checks/png.cjs');
 const RIG = 'docs/art/rigs/fuel-stop/fuelStopRig.js', OUT = path.join(ROOT, 'docs/art/rigs/fuel-stop/review');
 const SKY = {time: 14, cloud: 0.1, wind: 0.3}, FACING = 4, GAP = 8, LABEL_SCALE = 2, CLOSE_SCALE = 3;
 const MID_GREY = [128, 128, 128], ASPHALT = [60, 64, 68], INK = [240, 240, 232];
+const NIGHT = [14, 16, 26], DIM = 0.28, LIT_KINDS = ['store', 'canopy', 'truck', 'pylon', 'iceBox'];
 const BIG = ['store', 'canopy', 'truck', 'pylon'];
 const SMALL = ['iceBox', 'propane', 'air', 'vacuum', 'dumpster', 'bench', 'firewood', 'lampPole', 'stopSign', 'picnic', 'wheelStop', 'bin'];
 // the parts the look pass touched: kind, then the crop in the facing's own pixels (x, y, width, height)
@@ -18,7 +20,7 @@ function load(rigText) {
   const ctx = vm.createContext({console});
   for (const file of scripts) vm.runInContext(file === RIG ? rigText : fs.readFileSync(path.join(ROOT, file), 'utf8'), ctx, {filename: file});
   const sky = ctx.WeatherSky.at(SKY);
-  return {font: ctx.FuelStop.FONT, render: kind => ctx.FuelStop.render(kind, FACING, {sky})};
+  return {font: ctx.FuelStop.FONT, render: kind => ctx.FuelStop.render(kind, FACING, {sky}), glow: kind => ctx.FuelStop.glow(kind, FACING, {})};
 }
 function canvas(w, h, fill) {
   const rgba = new Uint8Array(w * h * 4);
@@ -72,4 +74,15 @@ const close = canvas(colW * 4, closeH, MID_GREY);
   CLOSE.forEach((q, i) => { blit(close, s.close[i], x0 + GAP, cy, CLOSE_SCALE, q.slice(1)); cy += q[4] * CLOSE_SCALE + GAP; });
 }));
 fs.writeFileSync(path.join(OUT, 'fuel-stop.close.png'), png.encode(close.w, close.h, close.rgba));
+const lit = LIT_KINDS.map(k => ({day: after.render(k), glow: after.glow(k)})), litW = rowW(lit.map(q => q.day)), litH = rowH(lit.map(q => q.day)) + LABEL_H + 2 * GAP;
+const glowSheet = canvas(litW, litH * 2, NIGHT);
+[['GLOW PICTURES ALONE', false], ['OVER THE DAY PICTURE DARKENED', true]].forEach(([name, over], band) => {
+  label(glowSheet, after.font, name, GAP, band * litH + GAP);
+  let x = GAP; const base = band * litH + LABEL_H + GAP + rowH(lit.map(q => q.day));
+  for (const q of lit) { const r = q.day, top = base - r.h;
+    if (over) blit(glowSheet, {w: r.w, h: r.h, rgba: r.rgba.map((v, i) => i % 4 === 3 ? v : NIGHT[i % 4] + (v - NIGHT[i % 4]) * DIM)}, x, top, 1);
+    for (const id in q.glow.signs) blit(glowSheet, {w: r.w, h: r.h, rgba: q.glow.signs[id]}, x, top, 1);
+    x += r.w + GAP; } });
+fs.writeFileSync(path.join(OUT, 'fuel-stop.glow.png'), png.encode(glowSheet.w, glowSheet.h, glowSheet.rgba));
+console.log('WROTE fuel-stop.glow.png ' + glowSheet.w + 'x' + glowSheet.h);
 console.log('WROTE fuel-stop.contact.png ' + sheet.w + 'x' + sheet.h + ' and fuel-stop.close.png ' + close.w + 'x' + close.h);

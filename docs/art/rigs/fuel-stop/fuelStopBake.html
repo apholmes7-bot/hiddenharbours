@@ -12,7 +12,7 @@ async function bake() {
     kitVersion: FuelStopGameplay.VERSION, todaySha256Lf: '', skyJson: JSON.stringify(today.bake.sky),
     bakedLit: 0, outline: false, pixelsPerMetre: 32, elevationDeg: 40, pieces: []};
   for (const p of today.pieces) {
-    const frames = [], native = [];
+    const frames = [], native = [], glows = [], lit = {};
     let cellW = 0, cellH = 0;
     for (let cell = 0; cell < 8; cell++) {
       const dir = (8 - cell) % 8, r = FuelStop.render(p.key, dir, {sky});
@@ -30,6 +30,13 @@ async function bake() {
       frames.push({cell, rigDir: dir, heading: -1, cropX: x0, cropY: y0, pivotX: r.px-x0, pivotY: r.py-y0,
         nativeW: r.w, nativeH: r.h, nativePivotX: r.px, nativePivotY: r.py, opaque});
       native.push(r);
+      // the lit signs' glow pictures stand on the day frame's own canvas and pivot
+      const g = FuelStop.glow(p.key, dir, {});
+      if (g.w !== r.w || g.h !== r.h || g.px !== r.px || g.py !== r.py) throw Error(p.key + ': glow frame differs from the day frame');
+      for (const id in g.signs) { let n = 0; const a = g.signs[id];
+        for (let i = 0; i < a.length; i += 4) { if (a[i + 3]) { n++; if (!r.rgba[i + 3]) throw Error(p.key + ': glow off the day picture'); } }
+        (lit[id] = lit[id] || [0, 0, 0, 0, 0, 0, 0, 0])[cell] = n; }
+      glows.push(g);
     }
     const cols = [8, 4, 2, 1].find(n => n * cellW <= 4096 && 8 / n * cellH <= 4096);
     if (!cols) throw Error(p.key + ': eight cells of ' + cellW + 'x' + cellH + ' exceed cap 4096');
@@ -42,9 +49,22 @@ async function bake() {
       dst.putImageData(image, (i % cols) * cellW - f.cropX, Math.floor(i / cols) * cellH - f.cropY,
         f.cropX, f.cropY, w, h);
     }
+    const signs = FuelStop.signs(p.key, {}), glow = [];
+    if (Object.keys(lit).sort().join() !== signs.map(q => q.id).sort().join()) throw Error(p.key + ': lit signs differ from the sign data');
+    for (const q of signs) {
+      const sheet = document.createElement('canvas'); sheet.width = canvas.width; sheet.height = canvas.height;
+      const to = sheet.getContext('2d');
+      for (let i = 0; i < 8; i++) { const g = glows[i], f = frames[i], a = g.signs[q.id]; if (!a) continue;
+        to.putImageData(new ImageData(a, g.w, g.h), (i % cols) * cellW - f.cropX, Math.floor(i / cols) * cellH - f.cropY,
+          f.cropX, f.cropY, Math.min(cellW, g.w - f.cropX), Math.min(cellH, g.h - f.cropY)); }
+      const saved = await fetch('/piece', {method: 'POST', body: JSON.stringify({piece: {key: p.key, sheet: q.glowSprite,
+        sheetW: sheet.width, sheetH: sheet.height, frames}, png: sheet.toDataURL('image/png')})});
+      if (!saved.ok) throw Error('Failed to save ' + q.glowSprite);
+      glow.push({sign: q.id, sheet: q.glowSprite, litPixels: lit[q.id]});
+    }
     const piece = {key: p.key, id: p.id, sheet: 'SetPiece_' + p.key, cells: 8, headings: 0,
       cellW, cellH, cols, rows, sheetW: canvas.width, sheetH: canvas.height, frames,
-      optionsJson: JSON.stringify(p.options), variants: []};
+      optionsJson: JSON.stringify(p.options), variants: [], glow};
     const response = await fetch('/piece', {method: 'POST', body: JSON.stringify({piece, png: canvas.toDataURL('image/png')})});
     if (!response.ok) throw Error('Failed to save ' + p.key);
     contract.pieces.push(piece); document.getElementById('status').textContent = p.key;
