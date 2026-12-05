@@ -18,6 +18,25 @@ namespace HiddenHarbours.Fishing
         public float UncoveredBelowMetres;
         [Min(0f)] public float ReachMetres;
 
+        [Header("Stand-in look (existing shore-plant art, no bed sprite yet)")]
+        [Tooltip("What marks the bed on the shore. Today an existing wrack sprite: the shellfish are under it.")]
+        public Sprite MarkerSprite;
+        [Tooltip("Optional material for the marker. Empty uses the renderer's default sprite material.")]
+        public Material MarkerMaterial;
+        [Tooltip("Uniform scale of the marker sprite.")]
+        [Min(0f)] public float MarkerScale = 1f;
+        [Tooltip("Sorting order while the tide covers the bed (under the water surface, like submerged weed).")]
+        public int MarkerSortingOrderCovered;
+        [Tooltip("Sorting order while the bed is bare.")]
+        public int MarkerSortingOrderUncovered;
+
+        /// <summary>True when the bed can be shown: a sprite and a positive, finite scale.</summary>
+        public bool HasMarker => MarkerSprite != null && Positive(MarkerScale);
+
+        /// <summary>Is the bed bare at this water level? The same strict rule the session applies.</summary>
+        public bool IsUncoveredAt(float waterLevelMetres)
+            => Finite(waterLevelMetres) && waterLevelMetres < UncoveredBelowMetres;
+
         public bool HasValidTuning => ValidId(Id, "pickingbed") && ValidId(RegionId, "region")
             && Finite(Position.x) && Finite(Position.y)
             && Capacity > 0 && Positive(RegrowDays) && Positive(ReachMetres)
