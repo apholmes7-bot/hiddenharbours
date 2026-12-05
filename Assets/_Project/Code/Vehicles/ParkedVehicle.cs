@@ -1,3 +1,4 @@
+using HiddenHarbours.Core;
 using UnityEngine;
 
 namespace HiddenHarbours.Vehicles
@@ -27,7 +28,24 @@ namespace HiddenHarbours.Vehicles
                  "drawn, and not simulated, which is what most trucks in a village should be.")]
         [SerializeField] private bool _drivable;
 
+        [Tooltip("The paint she wears. Empty: one of her model's PaintSchemes, picked from the world seed and " +
+                 "her stable key, so a row of one model is not all one colour and each keeps her colour.")]
+        [SerializeField] private VehiclePaintSchemeDef _paint;
+
+        [Tooltip("A stable id for this placement, for the paint pick. Empty: her model id and the spot she " +
+                 "was first dressed at (to the decimetre), which is stable for an authored placement.")]
+        [SerializeField] private string _paintKey = "";
+
         private VehicleSkinner.Rig _rig;
+
+        // Resolved once, on her first dressing, so driving her somewhere and re-enabling her there does not
+        // repaint her. Not saved: it is recomputed from (worldSeed, key) every load (rule 5).
+        private bool _paintResolved;
+        private string _resolvedKey;
+        private VehiclePaintSchemeDef _wornPaint;
+
+        /// <summary>The paint scheme she is drawn in; null when she wears her mesh's own colours.</summary>
+        public VehiclePaintSchemeDef Paint => _wornPaint;
 
         /// <summary>Which vehicle stands here.</summary>
         public VehicleDef Vehicle => _vehicle;
@@ -62,7 +80,32 @@ namespace HiddenHarbours.Vehicles
         {
             _vehicle = vehicle;
             _drivable = drivable;
+            _paintResolved = false;
             if (isActiveAndEnabled) Skin();
+        }
+
+        /// <summary>
+        /// Name her paint from code (a builder or a test). <paramref name="paint"/> null with a
+        /// <paramref name="paintKey"/> keeps the deterministic pick but from that key. Re-dresses her when live.
+        /// </summary>
+        public void ConfigurePaint(VehiclePaintSchemeDef paint, string paintKey = "")
+        {
+            _paint = paint;
+            _paintKey = paintKey ?? "";
+            _paintResolved = false;
+            if (isActiveAndEnabled) Skin();
+        }
+
+        /// <summary>
+        /// The paint a placement wears: the named one, else a pick from the model's schemes by
+        /// (<paramref name="worldSeed"/>, key). Pure, so tests and tools can ask without a scene.
+        /// </summary>
+        public static VehiclePaintSchemeDef ResolvePaint(VehicleDef vehicle, VehiclePaintSchemeDef named,
+                                                         string paintKey, Vector2 placedAt, int worldSeed)
+        {
+            if (vehicle == null) return named;
+            string key = string.IsNullOrEmpty(paintKey) ? VehiclePaintPick.PlacementKey(vehicle.Id, placedAt) : paintKey;
+            return VehiclePaintPick.Choose(named, vehicle.PaintSchemes, worldSeed, key);
         }
 
         private void OnEnable() => Skin();
@@ -94,7 +137,21 @@ namespace HiddenHarbours.Vehicles
                 if (Door == null) Door = gameObject.AddComponent<VehicleDoor>();
             }
 
-            _rig = VehicleSkinner.Apply(gameObject, _vehicle, Controller);
+            if (!_paintResolved)
+            {
+                // The KEY is fixed on her first dressing (where she was placed), so a truck driven across the
+                // village and re-enabled there keeps her colour.
+                _resolvedKey = string.IsNullOrEmpty(_paintKey)
+                    ? VehiclePaintPick.PlacementKey(_vehicle.Id, transform.position)
+                    : _paintKey;
+                _paintResolved = true;
+            }
+            // The seed is read every dressing: no environment yet (EditMode, a bare fixture, a scene enabled
+            // before the bootstrap) reads as seed 0, which is still deterministic.
+            int seed = GameServices.Environment != null ? GameServices.Environment.WorldSeed : 0;
+            _wornPaint = ResolvePaint(_vehicle, _paint, _resolvedKey, transform.position, seed);
+
+            _rig = VehicleSkinner.Apply(gameObject, _vehicle, Controller, _wornPaint);
         }
 
         private void OnDisable()

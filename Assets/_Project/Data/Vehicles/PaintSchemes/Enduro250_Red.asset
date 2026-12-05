@@ -1,0 +1,166 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87aa9cf63dad4c25a6fc3ee0f44404e4, type: 3}
+  m_Name: Enduro250_Red
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.VehiclePaintSchemeDef
+  Id: vehiclepaint.enduro_250_red
+  Label: Red
+  VehicleMeshId: vehiclemesh.enduro_250
+  SourceRigPath: docs/art/rigs/atv-pack/atvIsoRig.js
+  RigPaint: red
+  RigTrim: 
+  RigWeather: 0.3
+  Ramps:
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279309639
+    - serializedVersion: 2
+      rgba: 4279705186
+    - serializedVersion: 2
+      rgba: 4280232320
+    - serializedVersion: 2
+      rgba: 4280759193
+    - serializedVersion: 2
+      rgba: 4281615539
+    - serializedVersion: 2
+      rgba: 4282735303
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4280360219
+    - serializedVersion: 2
+      rgba: 4280886819
+    - serializedVersion: 2
+      rgba: 4281610284
+    - serializedVersion: 2
+      rgba: 4282465335
+    - serializedVersion: 2
+      rgba: 4283386180
+    - serializedVersion: 2
+      rgba: 4284438867
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279703065
+    - serializedVersion: 2
+      rgba: 4280426787
+    - serializedVersion: 2
+      rgba: 4281413168
+    - serializedVersion: 2
+      rgba: 4282400062
+    - serializedVersion: 2
+      rgba: 4283584335
+    - serializedVersion: 2
+      rgba: 4284834659
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4283979351
+    - serializedVersion: 2
+      rgba: 4285295467
+    - serializedVersion: 2
+      rgba: 4286742913
+    - serializedVersion: 2
+      rgba: 4288190616
+    - serializedVersion: 2
+      rgba: 4289638576
+    - serializedVersion: 2
+      rgba: 4291151816
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4283715657
+    - serializedVersion: 2
+      rgba: 4285228895
+    - serializedVersion: 2
+      rgba: 4287070842
+    - serializedVersion: 2
+      rgba: 4288847510
+    - serializedVersion: 2
+      rgba: 4290558386
+    - serializedVersion: 2
+      rgba: 4292269520
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4283715658
+    - serializedVersion: 2
+      rgba: 4285228895
+    - serializedVersion: 2
+      rgba: 4287005307
+    - serializedVersion: 2
+      rgba: 4288781974
+    - serializedVersion: 2
+      rgba: 4290492851
+    - serializedVersion: 2
+      rgba: 4292269521
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279768339
+    - serializedVersion: 2
+      rgba: 4280294682
+    - serializedVersion: 2
+      rgba: 4281017891
+    - serializedVersion: 2
+      rgba: 4281741613
+    - serializedVersion: 2
+      rgba: 4282596920
+    - serializedVersion: 2
+      rgba: 4283583558
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4278848570
+    - serializedVersion: 2
+      rgba: 4279112282
+    - serializedVersion: 2
+      rgba: 4279508093
+    - serializedVersion: 2
+      rgba: 4280101541
+    - serializedVersion: 2
+      rgba: 4280958153
+    - serializedVersion: 2
+      rgba: 4282341348
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4285229408
+    - serializedVersion: 2
+      rgba: 4285821285
+    - serializedVersion: 2
+      rgba: 4286544749
+    - serializedVersion: 2
+      rgba: 4287334262
+    - serializedVersion: 2
+      rgba: 4288979083
+    - serializedVersion: 2
+      rgba: 4291348400
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0

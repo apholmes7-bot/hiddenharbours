@@ -234,13 +234,18 @@ namespace HiddenHarbours.Tests.RigBaking
 
         // ---- 5. meshes drawn by the facet shader: the vehicles (VehicleMeshDef) and the held props -----------------
 
-        static readonly string[] FlatVehicleMeshes =
+        /// <summary>The whole committed fleet: every road vehicle, the Otter and the four trailers. Seventeen meshes
+        /// when the switch went on for all of them; the count is a floor so a removed mesh is noticed, not a ceiling.</summary>
+        const int VehicleMeshFloor = 17;
+
+        static string[] CommittedVehicleMeshes()
         {
-            "Assets/_Project/Data/Vehicles/Meshes/Enduro250VehicleMesh.asset",
-            "Assets/_Project/Data/Vehicles/Meshes/Trike200VehicleMesh.asset",
-            "Assets/_Project/Data/Vehicles/Meshes/UtilityQuadVehicleMesh.asset",
-            "Assets/_Project/Data/Vehicles/Meshes/Dually3500VehicleMesh.asset",
-        };
+            string[] guids = UnityEditor.AssetDatabase.FindAssets("t:VehicleMeshDef", new[] { "Assets/_Project/Data" });
+            var paths = new string[guids.Length];
+            for (int i = 0; i < guids.Length; i++) paths[i] = UnityEditor.AssetDatabase.GUIDToAssetPath(guids[i]);
+            System.Array.Sort(paths, System.StringComparer.Ordinal);
+            return paths;
+        }
 
         /// <summary>The dots on a mesh come from the facet shader's ordered dither, weighted per ramp. A flat def
         /// packs the flat weight for every body ramp; the switch is off by default, and off the def packs the rig's
@@ -315,16 +320,38 @@ namespace HiddenHarbours.Tests.RigBaking
                             Is.EqualTo(0.5));
         }
 
-        /// <summary>The ATV pack's three machines, the dually and every committed held prop draw flat.</summary>
+        /// <summary>Every committed vehicle mesh draws flat, and so does every fitting it bolts on (wheels, knuckles,
+        /// doors, hoods, gates, liftgate and landing-gear states): a door is body paint, and a dithered door on a flat
+        /// cab reads as a different truck. Found by type, so a vehicle added later without the switch fails here.</summary>
         [Test]
-        public void TheVehiclesAndEveryHeldProp_DrawFlat()
+        public void EveryVehicleMeshAndEveryFitting_DrawsFlat()
         {
-            foreach (string path in FlatVehicleMeshes)
+            string[] meshes = CommittedVehicleMeshes();
+            Assert.That(meshes.Length, Is.GreaterThanOrEqualTo(VehicleMeshFloor), "the committed vehicle fleet was found");
+            var notFlat = new System.Collections.Generic.List<string>();
+            int fittings = 0;
+            foreach (string path in meshes)
             {
                 var v = UnityEditor.AssetDatabase.LoadAssetAtPath<HiddenHarbours.Core.VehicleMeshDef>(path);
                 Assert.That(v, Is.Not.Null, path);
-                Assert.That(v.FlatTones, Is.True, $"{path} draws in flat stepped tones (owner ruling 2026-12-05)");
+                if (!v.FlatTones) notFlat.Add(path);
+                foreach (var f in v.Wheels)
+                {
+                    if (f.Prop != null) { fittings++; if (!f.Prop.FlatTones) notFlat.Add($"{path} {f.Slot} ({f.Prop.Id})"); }
+                    if (f.StateProps == null) continue;
+                    foreach (var s in f.StateProps)
+                        if (s != null) { fittings++; if (!s.FlatTones) notFlat.Add($"{path} {f.Slot} state ({s.Id})"); }
+                }
             }
+            Assert.That(fittings, Is.GreaterThan(0));
+            Assert.That(notFlat, Is.Empty, "every vehicle mesh and fitting draws in flat stepped tones (owner ruling " +
+                                           "2026-12-05); a new vehicle must set FlatTones:\n" + string.Join("\n", notFlat));
+        }
+
+        /// <summary>Every committed held prop draws flat.</summary>
+        [Test]
+        public void EveryHeldProp_DrawsFlat()
+        {
             string[] held = UnityEditor.AssetDatabase.FindAssets("t:HeldPropMeshDef", new[] { "Assets/_Project/Data" });
             Assert.That(held.Length, Is.GreaterThan(0));
             foreach (string guid in held)

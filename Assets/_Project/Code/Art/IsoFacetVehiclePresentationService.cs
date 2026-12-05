@@ -44,7 +44,10 @@ namespace HiddenHarbours.Art
         }
 
         /// <inheritdoc/>
-        public IHullMeshRenderer Install(GameObject host, VehicleMeshDef def)
+        public IHullMeshRenderer Install(GameObject host, VehicleMeshDef def) => Install(host, def, null);
+
+        /// <inheritdoc/>
+        public IHullMeshRenderer Install(GameObject host, VehicleMeshDef def, VehiclePaintSchemeDef scheme)
         {
             if (host == null) return null;
             if (def == null || !def.IsUsable())
@@ -56,9 +59,16 @@ namespace HiddenHarbours.Art
                 return null;
             }
 
+            if (scheme != null && !scheme.IsUsableFor(def))
+            {
+                Debug.LogError($"[IsoFacetVehiclePresentationService] '{host.name}': paint scheme refused — " +
+                               $"{scheme.ExplainUnusableFor(def)}. Drawing '{def.Id}' in her own colours.");
+                scheme = null;
+            }
+
             var renderer = host.GetComponent<IsoFacetHullRenderer>();
             if (renderer == null) renderer = host.AddComponent<IsoFacetHullRenderer>();
-            renderer.Configure(ToSetup(def));
+            renderer.Configure(ToSetup(def, scheme));
             HullSunShadowCaster.Fit(host);
             HullLampShadowCaster.Fit(host);
             return renderer;
@@ -66,6 +76,11 @@ namespace HiddenHarbours.Art
 
         /// <inheritdoc/>
         public IHullPropRenderer AttachWheel(GameObject host, HullPropMeshDef def, string slot)
+            => AttachWheel(host, def, slot, null);
+
+        /// <inheritdoc/>
+        public IHullPropRenderer AttachWheel(GameObject host, HullPropMeshDef def, string slot,
+                                             VehiclePaintSchemeDef scheme)
         {
             if (host == null) return null;
             if (def == null || !def.IsUsable())
@@ -106,7 +121,7 @@ namespace HiddenHarbours.Art
                 go.transform.SetParent(posed, false);
                 prop = go.AddComponent<IsoFacetPropRenderer>();
             }
-            prop.Configure(IsoFacetHullPresentationService.ToPropSetup(def));
+            prop.Configure(ToPropSetup(def, scheme));
             return prop;
         }
 
@@ -153,16 +168,29 @@ namespace HiddenHarbours.Art
         /// <see cref="SetWaterlineClamp"/> is what raises it, from her own def, on the frame she
         /// floats — and drops it again on the frame she takes the beach.</para>
         /// </summary>
-        public static IsoFacetHullSetup ToSetup(VehicleMeshDef def)
+        public static IsoFacetHullSetup ToSetup(VehicleMeshDef def) => ToSetup(def, null);
+
+        /// <summary>
+        /// <see cref="ToSetup(VehicleMeshDef)"/> in another paint. A usable <paramref name="scheme"/> supplies the
+        /// ramp table (colours, offsets and the rig's dither weights) INSTEAD of the def's; everything else comes
+        /// from the def, because a scheme is a colour and nothing else. Flat tones are a fact of the VEHICLE, so
+        /// they hold under any paint. A null or unusable scheme yields exactly the one-argument setup.
+        ///
+        /// <para><b>The cost.</b> None in draw calls: each installed renderer already owns its material and its
+        /// ramp texture, so a repainted truck is the same one draw per part with different texels, and no mesh
+        /// is duplicated per colour. What a scheme costs is its asset (~1 KB).</para>
+        /// </summary>
+        public static IsoFacetHullSetup ToSetup(VehicleMeshDef def, VehiclePaintSchemeDef scheme)
         {
-            var ramps = new Color32[def.Ramps.Length][];
-            var offsets = new int[def.Ramps.Length];
-            var dither = new float[def.Ramps.Length];
-            for (int m = 0; m < def.Ramps.Length; m++)
+            HullMeshDef.Ramp[] table = scheme != null && scheme.IsUsableFor(def) ? scheme.Ramps : def.Ramps;
+            var ramps = new Color32[table.Length][];
+            var offsets = new int[table.Length];
+            var dither = new float[table.Length];
+            for (int m = 0; m < table.Length; m++)
             {
-                ramps[m] = def.Ramps[m].Colors;
-                offsets[m] = def.Ramps[m].Offset;
-                dither[m] = def.FlatTones ? VehicleMeshDef.FlatToneDitherWeight : def.Ramps[m].DitherWeight;
+                ramps[m] = table[m].Colors;
+                offsets[m] = table[m].Offset;
+                dither[m] = def.FlatTones ? VehicleMeshDef.FlatToneDitherWeight : table[m].DitherWeight;
             }
 
             return new IsoFacetHullSetup
@@ -184,6 +212,26 @@ namespace HiddenHarbours.Art
                 WatertightDeckHeightMeters = 0f,
                 WatertightHalfBeamMeters = 0f,
             };
+        }
+
+        /// <summary>
+        /// A fitting's setup in her body's paint. The fittings are baked off the body's extraction and carry
+        /// the same table, so a scheme usable for the body is index-compatible here too — checked
+        /// (<see cref="VehiclePaintSchemeDef.IsUsableFor(HullPropMeshDef)"/>), never assumed; a table that does
+        /// not fit leaves the fitting in its own colours. Null gives exactly
+        /// <see cref="IsoFacetHullPresentationService.ToPropSetup"/>.
+        /// </summary>
+        public static IsoFacetPropSetup ToPropSetup(HullPropMeshDef def, VehiclePaintSchemeDef scheme)
+        {
+            IsoFacetPropSetup setup = IsoFacetHullPresentationService.ToPropSetup(def);
+            if (scheme == null || !scheme.IsUsableFor(def)) return setup;
+            for (int m = 0; m < scheme.Ramps.Length; m++)
+            {
+                setup.Ramps[m] = scheme.Ramps[m].Colors;
+                setup.RampOffsets[m] = scheme.Ramps[m].Offset;
+                if (!def.FlatTones) setup.RampDitherWeights[m] = scheme.Ramps[m].DitherWeight;
+            }
+            return setup;
         }
 
         // Editor-safe destroy: tests and tooling call Remove outside play mode, where

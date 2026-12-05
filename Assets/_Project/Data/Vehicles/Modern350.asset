@@ -16,6 +16,11 @@ MonoBehaviour:
   DisplayName: Modern 350
   KindToken: road_vehicle
   Mesh: {fileID: 11400000, guid: 0940d8e69a13089458a469a108c947f4, type: 2}
+  PaintSchemes:
+  - {fileID: 11400000, guid: 88d27bbdb07846718efafa95936c7040, type: 2}
+  - {fileID: 11400000, guid: 771bd4e846304d17a793146d80608b8f, type: 2}
+  - {fileID: 11400000, guid: a6fc0620bfb3444dad844da03b32b450, type: 2}
+  - {fileID: 11400000, guid: eef6606264d2485aab1a0a02945b2278, type: 2}
   MassKg: 3200
   MaxSpeedMetersPerSecond: 11.5
   MaxReverseSpeedMetersPerSecond: 4
