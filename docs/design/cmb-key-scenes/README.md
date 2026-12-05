@@ -211,6 +211,9 @@ Names the owner has given (2026-12-05), lettered in the records (`cmb.lettering`
     the 1980s and 1990s.
 13. **The hall, the church, the store and the two farms** are on the ground plan but in none of the handoff's groups.
     Recommend: a later group for the village's own buildings. Their rows here are marked `none`.
+    Drawn in round 11 (2026-12-05): the store, the hall, the church, the two farmhouses and the two barns with the
+    silo, in [`docs/art/rigs/cmb-village-kit/`](../../art/rigs/cmb-village-kit/README.md). The farm buildings have no
+    record rows yet; their sidecars carry the plan's structure and lot ids.
 
 None of these blocks Group A's small pieces. Questions 3, 4, 5, 7 and 9 decide the marina's big ones.
 
