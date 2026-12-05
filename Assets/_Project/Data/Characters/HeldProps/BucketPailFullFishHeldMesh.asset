@@ -493,3 +493,4 @@ MonoBehaviour:
   BucketTierId: pail
   BucketFill: full
   BucketCatch: fish
+  FlatTones: 1

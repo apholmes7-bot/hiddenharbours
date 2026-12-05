@@ -232,6 +232,109 @@ namespace HiddenHarbours.Tests.RigBaking
             Assert.That(flatChk, Is.LessThanOrEqualTo(oldChk), $"{rig} {opts}: {flatChk} checker cells flat against {oldChk}");
         }
 
+        // ---- 5. meshes drawn by the facet shader: the vehicles (VehicleMeshDef) and the held props -----------------
+
+        static readonly string[] FlatVehicleMeshes =
+        {
+            "Assets/_Project/Data/Vehicles/Meshes/Enduro250VehicleMesh.asset",
+            "Assets/_Project/Data/Vehicles/Meshes/Trike200VehicleMesh.asset",
+            "Assets/_Project/Data/Vehicles/Meshes/UtilityQuadVehicleMesh.asset",
+            "Assets/_Project/Data/Vehicles/Meshes/Dually3500VehicleMesh.asset",
+        };
+
+        /// <summary>The dots on a mesh come from the facet shader's ordered dither, weighted per ramp. A flat def
+        /// packs the flat weight for every body ramp; the switch is off by default, and off the def packs the rig's
+        /// own weights, as before. Flat tones change the threshold, never a ramp colour or offset.</summary>
+        [TestCase(1f)]
+        [TestCase(0.28f)]
+        public void FlatVehicle_PacksTheFlatWeight_AndTheDefaultKeepsTheRigsOwn(float rigWeight)
+        {
+            var def = UnityEngine.ScriptableObject.CreateInstance<HiddenHarbours.Core.VehicleMeshDef>();
+            try
+            {
+                var colors = new[] { new UnityEngine.Color32(1, 2, 3, 255), new UnityEngine.Color32(4, 5, 6, 255) };
+                def.Ramps = new[]
+                {
+                    new HiddenHarbours.Core.HullMeshDef.Ramp { Colors = colors, Offset = 1, DitherWeight = rigWeight },
+                    new HiddenHarbours.Core.HullMeshDef.Ramp { Colors = colors, Offset = 0, DitherWeight = 1f },
+                };
+                Assert.That(def.FlatTones, Is.False, "a def is unchanged until it is switched");
+                var rig = HiddenHarbours.Art.IsoFacetVehiclePresentationService.ToSetup(def);
+                Assert.That(rig.RampDitherWeights, Is.EqualTo(new[] { rigWeight, 1f }));
+                def.FlatTones = true;
+                var flat = HiddenHarbours.Art.IsoFacetVehiclePresentationService.ToSetup(def);
+                Assert.That(flat.RampDitherWeights, Is.EqualTo(new[] { HiddenHarbours.Core.VehicleMeshDef.FlatToneDitherWeight,
+                                                                       HiddenHarbours.Core.VehicleMeshDef.FlatToneDitherWeight }));
+                Assert.That(flat.Ramps, Is.EqualTo(rig.Ramps), "flat tones change the threshold, never the ramp");
+                Assert.That(flat.RampOffsets, Is.EqualTo(rig.RampOffsets));
+            }
+            finally { UnityEngine.Object.DestroyImmediate(def); }
+        }
+
+        /// <summary>A held prop built from a flat def packs the flat weight for every face ramp, and a tone build's
+        /// DitherScale cannot bring the dither back; the same def switched off packs the rig's weights. Run on a copy of
+        /// the committed cane rod so the mesh is a real one.</summary>
+        [Test]
+        public void FlatHeldProp_PacksTheFlatWeight_EvenUnderATone()
+        {
+            var committed = UnityEditor.AssetDatabase.LoadAssetAtPath<HiddenHarbours.Core.HeldPropMeshDef>(
+                "Assets/_Project/Data/Characters/HeldProps/RodCaneHeldMesh.asset");
+            Assert.That(committed, Is.Not.Null);
+            var def = UnityEngine.Object.Instantiate(committed);
+            var made = new System.Collections.Generic.List<UnityEngine.Object> { def };
+            try
+            {
+                var tone = new HiddenHarbours.Art.IsoFacetHeldPropMesh.Options { Tone = true, ToneGain = 1f, DitherScale = 1f };
+                def.FlatTones = false;
+                Assert.That(HiddenHarbours.Art.IsoFacetHeldPropMesh.TryBuild(def, tone, out var rig, out string why), Is.True, why);
+                made.Add(rig.Mesh);
+                def.FlatTones = true;
+                Assert.That(HiddenHarbours.Art.IsoFacetHeldPropMesh.TryBuild(def, tone, out var flat, out why), Is.True, why);
+                made.Add(flat.Mesh);
+                int faces = def.Ramps.Length;
+                Assert.That(faces, Is.GreaterThan(0));
+                for (int m = 0; m < faces; m++)
+                {
+                    Assert.That(rig.RampDitherWeights[m], Is.EqualTo(def.Ramps[m].DitherWeight), $"ramp {m}: off, the rig's weight");
+                    Assert.That(flat.RampDitherWeights[m], Is.EqualTo(HiddenHarbours.Core.HeldPropMeshDef.FlatToneDitherWeight),
+                                $"ramp {m}: flat, whatever the tone's DitherScale");
+                }
+                Assert.That(System.Linq.Enumerable.Take(rig.RampDitherWeights, faces), Has.Some.GreaterThan(0f),
+                            "the A/B arm still carries a dither to remove");
+            }
+            finally { foreach (var o in made) if (o != null) UnityEngine.Object.DestroyImmediate(o); }
+        }
+
+        /// <summary>Weight 0 is the nearer-step rule in the reference rasteriser the shader is held to.</summary>
+        [Test]
+        public void FlatToneDitherWeight_IsTheNearerStepRule()
+        {
+            Assert.That(HiddenHarbours.Core.VehicleMeshDef.FlatToneDitherWeight, Is.EqualTo(HiddenHarbours.Core.HeldPropMeshDef.FlatToneDitherWeight));
+            for (int i = 0; i < 16; i++)
+                Assert.That(RigMeshReferenceRasterizer.DitherThreshold((i + 0.5) / 16.0, HiddenHarbours.Core.VehicleMeshDef.FlatToneDitherWeight),
+                            Is.EqualTo(0.5));
+        }
+
+        /// <summary>The ATV pack's three machines, the dually and every committed held prop draw flat.</summary>
+        [Test]
+        public void TheVehiclesAndEveryHeldProp_DrawFlat()
+        {
+            foreach (string path in FlatVehicleMeshes)
+            {
+                var v = UnityEditor.AssetDatabase.LoadAssetAtPath<HiddenHarbours.Core.VehicleMeshDef>(path);
+                Assert.That(v, Is.Not.Null, path);
+                Assert.That(v.FlatTones, Is.True, $"{path} draws in flat stepped tones (owner ruling 2026-12-05)");
+            }
+            string[] held = UnityEditor.AssetDatabase.FindAssets("t:HeldPropMeshDef", new[] { "Assets/_Project/Data" });
+            Assert.That(held.Length, Is.GreaterThan(0));
+            foreach (string guid in held)
+            {
+                string path = UnityEditor.AssetDatabase.GUIDToAssetPath(guid);
+                Assert.That(UnityEditor.AssetDatabase.LoadAssetAtPath<HiddenHarbours.Core.HeldPropMeshDef>(path).FlatTones, Is.True,
+                            $"{path} draws in flat stepped tones; a new held prop must set FlatTones");
+            }
+        }
+
         // ---- shared measures --------------------------------------------------------------------------------------
 
         static int Keyline(byte[] rgba, int r, int g, int b)
