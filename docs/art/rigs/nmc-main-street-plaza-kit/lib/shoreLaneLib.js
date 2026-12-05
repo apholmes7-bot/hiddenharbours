@@ -119,7 +119,7 @@
   function umbrella(C, e, n, z, r, h, m1, m2) { m1 = m1 || 'red'; m2 = m2 || m1; const k = 8, zr = z + h - 0.42, za = z + h + 0.08;
     stick(C, [e, n, z], [e, n, za + 0.1], 0.04, 'trimW', { tag: 'umbrella.pole' });
     for (let i = 0; i < k; i++) { const a = (i + 0.5) / k * 2 * Math.PI, b = (i + 1.5) / k * 2 * Math.PI, A = [e + Math.cos(a) * r, n + Math.sin(a) * r, zr], B2 = [e + Math.cos(b) * r, n + Math.sin(b) * r, zr], m = i % 2 ? m2 : m1;
-      F(C, [A, B2, [e, n, za]], m, { tag: 'umbrella.cloth' }); F(C, [[A[0], A[1], zr - 0.12], [B2[0], B2[1], zr - 0.12], B2, A], m, { tag: 'umbrella.valance' }); F(C, [B2, A, [e, n, za]], m, { tag: 'umbrella.under', b: -2 }); } }
+      F(C, [A, B2, [e, n, za]], m, { tag: 'umbrella.cloth' }); F(C, [[A[0], A[1], zr - 0.12], [B2[0], B2[1], zr - 0.12], B2, A], m, { tag: 'umbrella.valance' }); } }
   function plant(C, e, n, z, s, bloom) { s = s || 1; cyl(C, e, n, 0.2 * s, z, z + 0.32 * s, 8, 'terra', { tag: 'plant.pot', top: 'soil' }); cyl(C, e, n, 0.26 * s, z + 0.32 * s, z + 0.7 * s, 8, 'leaf', { tag: 'plant.leaves', top: bloom || 'leaf' }); }
   const notHere = (name) => () => { throw new Error('NmcShoreLane.lib.' + name + ' is a house part of the undelivered shore-lane/nmcShoreLane.js: the stand-in in nmc-main-street-plaza-kit does not draw houses'); };
 
