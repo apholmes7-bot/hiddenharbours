@@ -10,7 +10,7 @@
    Gates:
      order      loaded after the pose library, the add-on refuses (throws) instead of half-installing.
      tables     the thirteen clips (landStow_<F> x 8, land_<F> x 5) are in clipNames(), each with land's frames
-                and ms, played once, mount 'rod'; rig 10.3's own 38 table entries are exactly its frozen ANIMS_SHIPPED
+                and ms, played once, mount 'rod'; rig 10.3's own table entries are exactly its frozen ANIMS_SHIPPED
                 string; the only additions are the thirteen.
      untouched  every one of rig 10.3's own clips exports byte for byte the same with and without the add-on (clip() JSON),
                 and land f11 and hold f0 render the same pixels at every dir.
@@ -28,15 +28,15 @@
      planted    a foot that is in contact on two frames in a row has not moved between them (FOOT_SLIDE_M).
      reach      no limb short of its target on any frame (pinsOf ikShort absent; the crouch solve's short_mm is 0).
      rigChecks  rig 10.3's characterIsoRig10.checks.js, run with the add-on loaded: every gated check passes except
-                'timing', which compares ANIMS with the frozen 38-entry string and so must see the thirteen extra names
-                (the 'tables' gate above checks the 38 instead).
+                'timing', which compares ANIMS with the frozen string and so must see the thirteen extra names
+                (the 'tables' gate above checks rig 10.3's own entries instead).
      bucket     TUNABLES.bucket is bucketRig.js's tier it names (radii and height).
      sidecar    gameplay/characterIsoRig10.fisher.landStow.gameplay.json is what the rig prints now, hashes included.
      sheet      docs/art/rigs/previews/characterIsoRig10.landStow.contact.png: one row per facing (landStow_<F> at dir F),
                 one column per frame, 1 art pixel = 1 png pixel; and characterIsoRig10.landShow.contact.png: land_N,
                 land_NE, land_E, land_W, land_NW at their own dirs, frames 0-11 (the fish drawn from show.from on). The held fish (FishIso2
-                mackerel, the catch kit's sprite, flattened for the sheet: that kit dithers, see flatFish) and the bucket
-                (a flat-banded frustum of the tier's size) are composited through the same depth test the sight gate
+                mackerel, the catch kit's own sprite) and the bucket (bucketRig.js's sprite of the tier, at rest, its
+                depth from a frustum of the tier's size) are composited through the same depth test the sight gate
                 uses. The rig itself draws neither. */
 'use strict';
 const vm = require('vm'), fs = require('fs'), path = require('path'), zlib = require('zlib'), crypto = require('crypto');
@@ -50,7 +50,7 @@ const SHEET = path.join(RIGS, 'previews', 'characterIsoRig10.landStow.contact.pn
 const WRITE = process.argv.includes('--write'), QUICK = process.argv.includes('--quick');
 // the checker's own tolerances and the sheet's layout (not the clip's numbers: those live in the add-on's TUNABLES)
 const MOUTH_TOL_M = 0.005, FOOT_SLIDE_M = 0.002, SIGHT_MIN = 1.0, FISH_SPECIES = 'mackerel', FISH_DIR = 2, FISH_NEARER_M = 0.03;
-const SHEET_BG = [92, 110, 72], BUCKET_FACETS = 16, BUCKET_RAMP_SHIFT = 0;
+const SHEET_BG = [92, 110, 72], BUCKET_FACETS = 16;
 
 const read = (f) => fs.readFileSync(f, 'utf8');
 const sha = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
@@ -126,26 +126,10 @@ function raster(zb, P, colr, out, W, H) {   // one convex polygon into a depth b
       if (w0 < -1e-6 || w1 < -1e-6 || w2 < -1e-6) continue; const d = w0 * a.d + w1 * b.d + w2 * c.d, i = y * W + x;
       if (d < zb[i]) { zb[i] = d; if (out) { out[i * 4] = colr[0]; out[i * 4 + 1] = colr[1]; out[i * 4 + 2] = colr[2]; out[i * 4 + 3] = 255; } } } }
 }
-const hex2 = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
-// the catch kit's fish sprite dithers (FishIso2 has no flat mode); for the sheet only, each pixel takes the colour most of
-// its 3 x 3 neighbourhood carries (twice), then a pixel with no 8-neighbour of its own colour takes its neighbours' most
-// common colour. The cover is the sprite's own. The delivered clips draw no fish: this touches the preview, nothing else.
-function flatFish() {
-  const fr = FI.render(FISH_DIR, { species: FISH_SPECIES, rest: 'gill', scale: 1 }), W = FI.W, H = FI.H;
-  let cur = []; for (let i = 0; i < W * H; i++) cur.push(fr[i * 4 + 3] ? (fr[i * 4] << 16 | fr[i * 4 + 1] << 8 | fr[i * 4 + 2]) : -1);
-  const N8 = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]], at = (a, x, y) => (x < 0 || y < 0 || x >= W || y >= H) ? -1 : a[y * W + x];
-  for (let pass = 0; pass < 2; pass++) { const nx = cur.slice();
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const c = cur[y * W + x]; if (c < 0) continue; const n = new Map([[c, 1]]);
-      for (const [dx, dy] of N8) { const q = at(cur, x + dx, y + dy); if (q >= 0) n.set(q, (n.get(q) || 0) + 1); }
-      let best = c; for (const [q, m] of n) if (m > n.get(best)) best = q; nx[y * W + x] = best; }
-    cur = nx; }
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const c = cur[y * W + x]; if (c < 0) continue; const n = new Map(); let same = false;
-    for (const [dx, dy] of N8) { const q = at(cur, x + dx, y + dy); if (q === c) { same = true; break; } if (q >= 0) n.set(q, (n.get(q) || 0) + 1); }
-    if (same || !n.size) continue; let best = -1, bm = 0; for (const [q, m] of n) if (m > bm) { best = q; bm = m; } cur[y * W + x] = best; }
-  const out = new Uint8ClampedArray(fr.length); for (let i = 0; i < W * H; i++) if (cur[i] >= 0) { out[i * 4] = cur[i] >> 16; out[i * 4 + 1] = cur[i] >> 8 & 255; out[i * 4 + 2] = cur[i] & 255; out[i * 4 + 3] = 255; }
-  return out;
-}
-const FISH_PX = flatFish();
+// the held fish: the catch kit's own sprite as the game draws it (flat stepped tones, its own rule since 12-05)
+const FISH_PX = FI.render(FISH_DIR, { species: FISH_SPECIES, rest: 'gill', scale: 1 });
+// the bucket: the bucket rig's own sprite of the tier TUNABLES.bucket names, at rest and empty (same 40 deg camera, 32 px/m)
+const BUCKET_PX = ST.facings.map((F, d) => BK.render(d, { tier: ST.TUNABLES.bucket.tier, rest: true, fill: 'empty' }));
 function frameOf(F, k, build, clip) {
   const d = ST.facings.indexOf(F), name = clip || ST.clipFor(F), Rr = C.render({ build, clip: name, frame: k, dir: d }), sn = Rr.snap || [0, 0];
   const pr = (p) => { const q = C.proj(p, Rr.cam); return { x: q.sx + sn[0], y: q.sy + sn[1], d: q.d }; };
@@ -153,16 +137,19 @@ function frameOf(F, k, build, clip) {
   for (const f of Rr.faces) if (!f.group && f.part !== 'hand_L') raster(body, f.v.map(pr), null, null, CW, CH);
   const pins = C.pinsOf(Rr.S), s = pins.stow || { bucket: ST.plan(F, build).bucket, held: k >= ST.TUNABLES.show.from }, cell = new Uint8ClampedArray(Rr.rgba), zb = new Float32Array(CW * CH).fill(Infinity);
   for (const f of Rr.faces) if (!f.group) raster(zb, f.v.map(pr), null, null, CW, CH);
-  // the bucket: a frustum of the tier's size, flat bands from the bucket rig's steel ramp lit by the facet's facing
-  const T = s.bucket, steel = BK.ramps.STEEL.map(hex2), base = T.base, ring = (r, z) => { const o = []; for (let i = 0; i < BUCKET_FACETS; i++) { const a = 2 * Math.PI * i / BUCKET_FACETS; o.push([base[0] + r * Math.cos(a), base[1] + r * Math.sin(a), z]); } return o; };
+  // the bucket: the bucket rig's sprite, its rest pivot on the base point. Its depth per pixel is a frustum of the tier's
+  // size with the mouth as a disc, so a hand at the mouth shows over the inside and behind the near rim; a sprite pixel
+  // the frustum misses (the folded bail) takes the rim's depth on that side, the nearer of the frustum's.
+  const T = s.bucket, base = T.base, ring = (r, z) => { const o = []; for (let i = 0; i < BUCKET_FACETS; i++) { const a = 2 * Math.PI * i / BUCKET_FACETS; o.push([base[0] + r * Math.cos(a), base[1] + r * Math.sin(a), z]); } return o; };
   const lo = ring(T.rB, 0), hi = ring(T.rT, T.h), inner = ring(T.rT - 0.012, T.h - 0.004), o2 = pr(base), faces = [];
-  for (let i = 0; i < BUCKET_FACETS; i++) { const j = (i + 1) % BUCKET_FACETS, mid = (2 * i + 1) * Math.PI / BUCKET_FACETS, q = pr([base[0] + Math.cos(mid), base[1] + Math.sin(mid), 0]);
-    const sx = (q.x - o2.x) / (Math.hypot(q.x - o2.x, q.y - o2.y) || 1);   // the facet's normal on screen: the key is upper left, so facets turned left are lit
-    const lit = Math.max(0, Math.min(steel.length - 1, Math.round(2 - 1.5 * sx) + BUCKET_RAMP_SHIFT)); faces.push({ v: [lo[i], lo[j], hi[j], hi[i]], c: steel[lit] }); }
-  faces.push({ v: inner, c: steel[0] });
-  const bz = new Float32Array(CW * CH).fill(Infinity), bc = new Uint8ClampedArray(CW * CH * 4);
-  for (const f of faces) raster(bz, f.v.map(pr), f.c, bc, CW, CH);
-  for (let i = 0; i < CW * CH; i++) if (bc[i * 4 + 3] && bz[i] < zb[i]) { cell[i * 4] = bc[i * 4]; cell[i * 4 + 1] = bc[i * 4 + 1]; cell[i * 4 + 2] = bc[i * 4 + 2]; cell[i * 4 + 3] = 255; zb[i] = bz[i]; }
+  for (let i = 0; i < BUCKET_FACETS; i++) { const j = (i + 1) % BUCKET_FACETS; faces.push([lo[i], lo[j], hi[j], hi[i]]); }
+  faces.push(inner);
+  const bz = new Float32Array(CW * CH).fill(Infinity), rimD = Math.min(...hi.map((v) => pr(v).d));
+  for (const f of faces) raster(bz, f.map(pr), null, null, CW, CH);
+  { const bp = BUCKET_PX[d], bx = Math.round(o2.x) - BK.pivotRest.x, by = Math.round(o2.y) - BK.pivotRest.y;
+    for (let j = 0; j < BK.H; j++) for (let i = 0; i < BK.W; i++) { const o = (j * BK.W + i) * 4; if (!bp[o + 3]) continue;
+      const x = bx + i, y = by + j; if (x < 0 || y < 0 || x >= CW || y >= CH) continue; const p = y * CW + x, dz = isFinite(bz[p]) ? bz[p] : rimD;
+      if (dz < zb[p]) { cell[p * 4] = bp[o]; cell[p * 4 + 1] = bp[o + 1]; cell[p * 4 + 2] = bp[o + 2]; cell[p * 4 + 3] = 255; zb[p] = dz; } } }
   // the fish at the left palm while it is held: one depth (the palm's, a touch nearer), tested against the body
   let sight = null;
   if (s.held) {

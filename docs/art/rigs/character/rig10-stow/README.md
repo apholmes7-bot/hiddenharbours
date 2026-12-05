@@ -125,12 +125,12 @@ The five new clips at their own facings, frames 8–11, against `land` as shippe
 `characterIsoRig10.js`, then `Art/characterIsoRig10.stow.js`, then `characterIsoRig10.poses.js`. The pose library is
 private to the rig once it registers, so the add-on wraps `definePoses` and adds its thirteen poses (and the stow's
 post-solve pins) when the library registers. It refuses to load after the library. With it loaded, every one of rig 10.3's own
-clips exports and renders exactly as without it (the checker compares all 56 clips on every CAST10 build).
+clips exports and renders exactly as without it (the checker compares all of rig 10.3's clips, 60 today, on every CAST10 build).
 
 rig 10.3's own `characterIsoRig10.checks.js` keeps a frozen copy of its clip table (`ANIMS_SHIPPED`), so its `timing`
 check fails whenever extra clips are loaded; run it on rig 10.3 alone, as its README says. The checker here runs all of
 rig 10.3's checks with the add-on loaded (its travel gate included, on all thirteen clips) and requires every gated one
-but `timing` to pass, and checks the 38 shipped entries itself.
+but `timing` to pass, and checks rig 10.3's own entries (42 today) itself.
 
 ## Check
 
@@ -144,11 +144,11 @@ regenerates the sidecar, the contact sheet and `SHA256SUMS.txt`.
 
 The stow sheet is one row per facing (`landStow_F` at dir F), one column per frame, 1 art pixel per png pixel; the
 land sheet (`characterIsoRig10.landShow.contact.png`) is `land_N`, `land_NE`, `land_E`, `land_W`, `land_NW` at their own
-dirs, frames 0–11,
-with the fish drawn from frame 8 on. The held fish and the bucket are composited through the depth test the `sight`
-gate uses; the rig itself draws neither. The fish is the catch kit's mackerel sprite, which that kit dithers: for the
-sheets only, the checker flattens it (each pixel takes its neighbourhood's most common colour, then no lone pixels).
-The bucket is a flat-banded frustum of the tier-1 size drawn by the checker.
+dirs, frames 0–11, with the fish drawn from frame 8 on. The held fish and the bucket are composited through the depth test the `sight`
+gate uses; the rig itself draws neither. Both are the shared rigs' own sprites as the game draws them, in flat stepped
+tones: the catch kit's mackerel (`fishIsoRig2.js`) and the tier-1 steel bucket at rest, empty (`bucketRig.js`). The
+bucket's depth per pixel comes from a frustum of its size, so a hand at the mouth shows over the inside and behind the
+near rim.
 
 ## For the engine (not done here)
 
