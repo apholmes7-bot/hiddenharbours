@@ -305,7 +305,8 @@ namespace HiddenHarbours.Art
         private void LateUpdate()
         {
             LampShadowProfile p = EnsureProfile();
-            _timer -= Time.deltaTime;
+            // Unscaled, as LampPoolSystem: the shadows follow the camera even while the game's clock is paused.
+            _timer -= Time.unscaledDeltaTime;
             bool reselect = _timer <= 0f;
             if (reselect) _timer = p.RefreshHz > 0f ? 1f / p.RefreshHz : 0.1f;
             PublishFrame(ResolveCamera(), reselect);

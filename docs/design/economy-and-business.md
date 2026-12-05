@@ -93,6 +93,12 @@ recompute effPrice from §1.2
   what makes the world feel *worked* even when the player is ashore (P3). It is **not** a full agent sim
   of every NPC — it's a believable supply curve. (Named NPCs' *social* lives are
   [`npcs-and-routines.md`](npcs-and-routines.md); their *economic output* is this aggregate.)
+  **Built (slice S7):** the three Nine Mile Creek pot boats' keepers, from the same pure `NpcPotDay` /
+  `NpcPotDayCatch` the boats are drawn from, reach the creek market through the Core seam
+  `INpcFleetLandings`. The market multiplies a capped factor into the price level from the next day
+  (`GameConfig.NpcLandingMarket`: elasticity, dip and lift caps, carry days); St Peters and the cove
+  never feel it. Recomputed from `(worldSeed, day)`, never saved. The Rice Point trawler joins when it
+  has a catch model (S9).
 
 ### 1.4 Multiple buyers / markets, auction house, contracts
 
@@ -593,7 +599,7 @@ All data-driven, behind Core seams:
   — so the #193 haul→deck→re-set cycle is stock-neutral by construction (see ADR 0020 addendum).
   Fishing gates the fresh T-set on that derivation (`PlaceResult.NoPotStock`, cozy toast: *"No spare
   pots aboard — the shipwright sells them"*) without referencing Economy.
-- **The cozy starter kit (`GameConfig.StarterPotKit`, default 2 lobster + 1 crab):** granted once per
+- **The cozy starter kit (`GameConfig.StarterPotKit`, default 1 crab pot; since 2026-12-04 no lobster pots, which come from Basil Samson once the dory is mended, see `limited-licences-and-crewing.md` 5.1):** granted once per
   game, flag-guarded (`StartingPots`, the `StartingGear`/`StartingBait` pattern) — new games and
   pre-update saves alike start playable; every further pot is bought. Owner-tunable on the config
   asset, no code, no scene rebuild.

@@ -707,6 +707,10 @@ namespace HiddenHarbours.Player
         private void StateCatchMesh(ICarriable carried, CarryHandSide hand)
         {
             if (carried is not CarriableCatch fish) return;
+            // The fish just landed is drawn by the rod's landing (on the line, then in his fist through the
+            // show-catch to the stow, RodFightPresenter at order 101): one fish, never two. Hands hold only one
+            // catch, so the one carried is the one landed. Stated every frame, never latched.
+            if (_fight != null && _fight.DrawsLandedCatch) { fish.SetSpriteVisible(false); return; }
             GameConfig config = GameServices.Config;
             bool wanted = fish.HeldMesh != null && config != null && config.MeshCatchInHand;
             if (!wanted && _catchMesh == null) { fish.SetSpriteVisible(true); return; }

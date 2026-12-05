@@ -12,6 +12,29 @@
 > landing), ui-ux (the Notebook pages) and lead-architect (the save step).
 > All numbers below are **placeholders for the owner to tune in data**.
 
+> **Owner rulings of 2026-12-04 (these win over the proposal wherever they differ):**
+> - *"First lobster pot work will happen after dory is repaired. Lobsters will be given to the old fisher
+>   on st peters who has a license but no longer fishes. You will return the catch to him and he pays you
+>   for the catch. First deckhand work will be with monique out of St. Peter's. She is a smaller fisher
+>   just fishing in st peters region. Later NMC offers longer days and rock crab. It is there where you
+>   get your first lobster boat"*
+> - *"You will buy the a license from a retired fisher in NMC. St peters has the old retired fisher and
+>   monqiue."*
+>
+> What that changes here:
+> - **The old fisher's arrangement comes first, not last** (§5.1). It opens when the dory is mended, in
+>   the first week, before any hand days and without Monique's word. It is built (see §5.1, "As built").
+> - **St Peters has exactly two lobster people:** Basil Samson (the retired holder) and Monique Landry
+>   (the working skipper, the first hand job, §5). No other St Peters holder is to be added or implied.
+> - **Rock crab is Nine Mile Creek's**, later, with the longer NMC days. At St Peters rock crab is gated
+>   and goes back; the §4 proposal of Monique holding rock crab #1 is superseded.
+> - **The player's own lobster licence is bought from a retired fisher at Nine Mile Creek** (not from
+>   Basil, as §5.1's two endings proposed), and his first lobster boat comes at NMC too. Not built yet;
+>   `license.lobster` stays a real licence that can be granted then, and holding it lets him keep and sell
+>   his own lobster anywhere.
+> - **Lobster and rock crab are gated now** (they were L0a's "release until authorised"): `license.lobster`
+>   lists `fish.lobster`, `license.rock_crab` lists `fish.rock_crab`; green crab stays free.
+
 ---
 
 ## 1. The owner's words (the brief)
@@ -204,7 +227,32 @@ in a good and a bad week, and what a sternman is worth. That last one matters: l
 sternmen himself** (the existing `role.sternman` data), and he knows what fair pay looks like
 because he took it.
 
-### 5.1 Fishing under the old fisher's licence (proposal: Basil Samson)
+### 5.1 Fishing under the old fisher's licence (Basil Samson)
+
+**As built (owner ruling 2026-12-04; supersedes the proposal below where they differ).**
+- **Who:** Basil Samson (`npc.basil_samson`), the St Peters holder of a lobster licence who no longer
+  fishes; he sells the broken dory. Data: `Resources/Arrangements/BasilLobsterArrangement.asset`
+  (`arrangement.basil_lobster`, an `UnderLicenceArrangementDef` in Core).
+- **When:** once the dory is mended. A new game hands out **no lobster pots** (the starter kit is the
+  crab pot alone); talking to Basil after the dory is mended offers a row, and taking it hands over
+  **two lobster pots, once**.
+- **What is kept:** lobster hauled in **St Peters water** (`region.st_peters`) while the arrangement stands
+  is kept, as **Basil's catch** under his licence. Anywhere else, or before he hands the pots over, it
+  goes back with the player's "I don't have a licence for this ... yet" line. Rock crab goes back at St
+  Peters regardless (it is Nine Mile Creek's, later). Season, shorts and berried hens are unchanged.
+- **His catch is not the player's:** no counter, shop, buyer or market takes it, and it cannot be given
+  as a gift (no food or recipe takes lobster). It goes back to Basil through his second row, "I've
+  brought your lobster", which takes every lobster in the bucket in the player's hands and pays.
+- **Pay:** the player's share of the going price, per animal: base value, unglutted, times freshness,
+  times `PlayerShareOfPrice` (placeholder **0.6**, from the 40% holder's share below), at least 1 a head.
+  A fresh lobster (base 28) pays 17. It is not a market sale: nothing is glutted, and it does not count
+  as selling shellfish for the first-week gate.
+- **No save change:** the arrangement stands when `boat.dory` is in `RepairedBoats` and the one-time
+  flag `st_peters.basil_lobster_pots_given` is set. Basil's catch is derived: lobster held while the
+  player does not hold `license.lobster` can only have come from Basil's pots. When the player later
+  holds `license.lobster` (bought from a retired NMC fisher), his lobster is his own and sells anywhere.
+- **Not built yet:** a pot cap per arrangement, the season renewal, Basil ending it for kept shorts,
+  and both endings below (the purchase now belongs to the retired NMC fisher).
 
 **Who.** Lean: **Basil Samson**. He exists, lives in the fisherman's cottage with Junior, has fished
 forty-one years, and is already the player's first trade (the broken dory). Selling the boat he
@@ -474,7 +522,8 @@ Each slice is one PR. Size: S (a day or less), M (a few days), L (a week).
 | L2 | Hand days: hired on Monique's and NMC boats, deck work aboard, share paid (trust in memory only) | L | gameplay-systems + economy-sim | L1, island boat (living-economy slice 4) | none yet | M2 |
 | L3 | Story sale events, wharf talk, notice board, NPC offers and winners (watch only) | M | economy-sim + world-content | L1 | none | M2 |
 | L4 | **The save step**: ADR and one bump with the rows of §8 | M | lead-architect | **owner approval** | **beyond v26** | M2 |
-| L5 | Fishing under Basil's licence, and its two endings | M | economy-sim + world-content | L2, L4 | rows 3, 4 | M2 |
+| **L5a** | **Basil's arrangement, first version** (2026-12-04 ruling): pots after the dory is mended, his lobster kept in St Peters water, not sellable, handed back and paid | S/M | economy-sim | L0a | **none** (derived) | **built, first week** |
+| L5 | Basil's arrangement, the rest: pot cap, season renewal, ending it for kept shorts (the purchase moves to the retired NMC fisher) | M | economy-sim + world-content | L5a, L4 | rows 3, 4 | M2 |
 | L6 | Buying a licence: the binding offer, first word | M | economy-sim + ui-ux | L3, L4 | rows 2, 6 | M2 |
 | L7 | Leasing licences to NPC skippers | M | economy-sim | L6, staff layer | row 5 | M3 |
 | L8 | Bluefin species, method and tags | L | gameplay-systems + economy-sim | L4, the bluefin method | row 7 | M3 |
@@ -488,7 +537,7 @@ Each slice is one PR. Size: S (a day or less), M (a few days), L (a week).
 | A6 | Hired hands work the lines and cages | M | economy-sim | A2/A5, staff layer | staff save | M3 |
 | A7 | Farm tours and tastings | S | world-content | A5, L9's booking shape | row 8 | M3/M4 |
 
-Everything except L0a, L0b and (optionally) A0 **waits until after the first week**.
+Everything except L0a, L0b, L5a and (optionally) A0 **waits until after the first week**. L0a is built: lobster and rock crab are gated on their class licences (2026-12-04).
 
 ---
 

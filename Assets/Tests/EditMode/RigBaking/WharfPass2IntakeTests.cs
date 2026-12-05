@@ -28,7 +28,7 @@ namespace HiddenHarbours.Tests.RigBaking
         public void DeliveredKitMatchesPinnedManifestAndLfBytes()
         {
             Assert.That(Sha(File.ReadAllBytes(Path.Combine(Root, Kit + "SHA256SUMS.txt"))),
-                Is.EqualTo("bcc115b9db3d8438ed2c63c48832976adfba4f110824c98cbadcf74a9f3732d5"));
+                Is.EqualTo("549bf4322529057cc17513e4eaeb085edf9058f18c4bda997876fcea491ce741"));
             var lines = Read("SHA256SUMS.txt").Split('\n').Where(l => l.Length > 0).ToArray();
             Assert.That(lines.Length, Is.EqualTo(77));
             foreach (string line in lines)
@@ -174,8 +174,10 @@ namespace HiddenHarbours.Tests.RigBaking
                 out[4*i+3]=255;
               }return out;
             }
+            // The delivered maps are the rig before the 2026-12-05 flat-tones ruling: {flat:false} is the arm
+            // that still draws them byte for byte (BuildingFlatTonesTests guards the flat default).
             function engineSheet(key,ch) {
-              var moving=key==='timberFloat',o={dir:1,tide:0.9,wind:{w:moving?0.6:0.2,gust:0.4,dir:1}};
+              var moving=key==='timberFloat',o={dir:1,tide:0.9,flat:false,wind:{w:moving?0.6:0.2,gust:0.4,dir:1}};
               var f0=WharfRig2.frame(key,o),cols=moving?4:1,w=f0.w*cols,h=f0.h*cols,rgba=new Uint8ClampedArray(w*h*4);
               for(var f=0;f<(moving?16:1);f++) {
                 var fr=WharfRig2.frame(key,Object.assign({},o,{frame:f})),p=engineMap(fr,ch);

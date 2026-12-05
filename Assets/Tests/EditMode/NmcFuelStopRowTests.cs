@@ -224,8 +224,11 @@ namespace HiddenHarbours.Tests.EditMode
         static string Ref(string doc, string field) =>
             Regex.Match(doc, "^  " + field + @": \{fileID: (-?\d+)", RegexOptions.Multiline).Groups[1].Value;
 
-        /// <summary>The components under the named objects: the wharf's own lamps and the harbour lights, which this
-        /// fuel-stop guard does not count.</summary>
+        /// <summary>Step 21's key-scene roots (landing, campground, creek, shore) carry their own fittings.</summary>
+        const string KeySceneRootPrefix = "NmcKeyScene_";
+
+        /// <summary>The components under the named objects (the wharf's own lamps and the harbour lights) and under
+        /// step 21's key-scene roots, which this fuel-stop guard does not count.</summary>
         static HashSet<string> LightsUnder(string[] docs, params string[] names)
         {
             var goOfTransform = new Dictionary<string, string>();
@@ -245,7 +248,7 @@ namespace HiddenHarbours.Tests.EditMode
             {
                 for (int i = 0; i < 64 && go.Length > 0; i++)
                 {
-                    if (nameOf.TryGetValue(go, out string n) && names.Contains(n)) return true;
+                    if (nameOf.TryGetValue(go, out string n) && (names.Contains(n) || n.StartsWith(KeySceneRootPrefix))) return true;
                     if (!transformOfGo.TryGetValue(go, out string t) || !fatherOf.TryGetValue(t, out string f) || f == "0") return false;
                     if (!goOfTransform.TryGetValue(f, out go)) return false;
                 }

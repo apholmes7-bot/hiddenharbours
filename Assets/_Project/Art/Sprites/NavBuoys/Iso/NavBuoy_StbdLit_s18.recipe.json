@@ -7,7 +7,7 @@
     "key": "navBuoy",
     "global": "NavBuoy",
     "source": "docs/art/rigs/nav-buoy-kit/navBuoyRig.js",
-    "sha256": "4163a8d2c975ecc95c4d998e01303a68becd0c6e6e13e46233526d023b16d561",
+    "sha256": "e219decd371d17e2f5433d245fbcd9a589db1305a662e6f490fd463f728ee927",
     "convention": "Clockwise",
     "prerequisites": [
       {
@@ -67,5 +67,5 @@
     "sheetW": 448,
     "sheetH": 167
   },
-  "sheetSha256": "02040a4152c1517338122f8e3d484c809c079582d94d3aa822305f70ad2a5f7b"
+  "sheetSha256": "d38c87def71b7b46826c4bbae0fde68cd393c9e9bef3daa6935a25c0a0dc7a65"
 }

@@ -103,7 +103,7 @@
   function capMatOf(kind){ return kind==='fish'?'fish':kind==='shell'?'shell':'crust'; }
 
   // ---- tier 1 & 2: round pail (rest frame — base centre at origin) ----------
-  function pailFaces(T, fill, kind){
+  function pailFaces(T, fill, kind, ft){
     const fs=[]; const rOf=(z)=>T.rB+(T.rT-T.rB)*(z/T.h);
     const bands=[[0,0.045,-0.15,0],[0.045,T.h*0.46,0,1],[T.h*0.46,T.h*0.52,-0.30,0],
                  [T.h*0.52,T.h-0.030,0,1],[T.h-0.030,T.h,0.35,0]];   // base curl / body / moulded ring / body / rolled rim
@@ -119,23 +119,27 @@
     for(const s of [-1,1])   // bail ears
       fs.push(...box([s*(T.rT+0.006),0,T.h-0.032],[0.013,0.019,0.023], T.mat==='steel'?'steel':'grip', 0.35, -0.02));
     // interior wall down to the fill line
-    const zf = fill==='empty' ? 0.030 : T.h*FILLZ[fill];
+    const zf = fill==='empty' ? 0.030 : T.h*(ft?FLAT_TONES.fillZ:FILLZ)[fill];
     const bot=oct(Math.max(0.04,rOf(zf)-0.016), zf), tin=oct(rIn,T.h);
     for(let k=0;k<8;k++){ const k2=(k+1)%8; fs.push({v:[tin[k],tin[k2],bot[k2],bot[k]],mat:T.mat,b:-1.25,db:0}); }
     // fill cap + contents
-    const rc=rOf(zf)-0.028;
+    const rc=rOf(zf)-0.028, c0=fs.length;
     fs.push({v:oct(Math.max(0.035,rc+0.012), zf+0.002),mat:fill==='empty'?T.mat:capMatOf(kind),b:fill==='empty'?-1.0:0.05,db:0});
     if(fill==='empty'){ pip(fs,-rc*0.35,-rc*0.35,zf+0.005,0.024,0.012,'sheen',-0.35); }
     else {
       items(fs, kind, zf, rc, fill==='few'?1 : fill==='half'?2 : 3, false);
       if(fill==='brim'){   // heap breaks the rim silhouette
-        fs.push(...box([0,0.008,T.h+0.014],[rc*0.72,rc*0.58,0.022],capMatOf(kind),0.22,0));
-        items(fs, kind, T.h+0.036, rc*0.78, 2, true);
+        const lift=ft?FLAT_TONES.brimHeapLift:0;   // the flat look heaps the brim higher so it reads apart from full at 1x
+        fs.push(...box([0,0.008,T.h+0.014+lift/2],[rc*0.72,rc*0.58,0.022+lift/2],capMatOf(kind),0.22,0));
+        items(fs, kind, T.h+0.036+lift, rc*0.78, 2, true);
       }
+      for(let k=c0;k<fs.length;k++) fs[k].ck=1;   // catch faces (the flat look re-draws the fish on them)
     }
     // grip roller / sleeve at the bail apex (the pivot the hand pins to)
     const az=T.h+T.bail;
+    const g0=fs.length;
     fs.push(...tube([-0.045,0,az],[0.045,0,az], T.mat==='steel'?0.017:0.021, T.grip, 0.15));
+    for(let k=g0;k<fs.length;k++) fs[k].gr=1;   // rides the bail when the flat look folds it down
     return fs;
   }
   // bail arc, sampled for the procedural plot (thin tubes would gap)
@@ -146,7 +150,7 @@
   }
 
   // ---- tier 3: fish tray (rest frame — base centre at origin) ---------------
-  function trayFaces(T, fill, kind){
+  function trayFaces(T, fill, kind, ft){
     const fs=[], LX=T.LX, LY=T.LY, h=T.h, t=0.020;
     fs.push(...box([0,0,0.014],[LX-0.004,LY-0.004,0.014],'plast',-0.55,0));            // base slab (top = interior floor, in shadow)
     for(const s of [-1,1]){
@@ -159,8 +163,8 @@
     }
     for(const sy of [-1,1]) for(const sx of [-1,1])                                     // moulded grip slots, ±0.24
       fs.push(...box([sx*0.24, sy*(LY-t), h-0.028],[0.030,t+0.005,0.011],'grip',-0.6,-0.03));
-    const zf = fill==='empty' ? 0.032 : h*FILLZ[fill];
-    const ix=LX-2*t-0.006, iy=LY-2*t-0.006;
+    const zf = fill==='empty' ? 0.032 : h*(ft?FLAT_TONES.fillZ:FILLZ)[fill];
+    const ix=LX-2*t-0.006, iy=LY-2*t-0.006, c0=fs.length;
     fs.push({v:[[-ix,-iy,zf],[ix,-iy,zf],[ix,iy,zf],[-ix,iy,zf]],mat:fill==='empty'?'plast':capMatOf(kind),b:fill==='empty'?-0.95:0.05,db:0});
     if(fill==='empty'){ pip(fs,-ix*0.45,-iy*0.35,zf+0.005,0.045,0.018,'sheen',-0.35); }
     else {
@@ -168,7 +172,9 @@
       const put=(list,z,scl,n,bT)=>{ for(let i=0;i<n;i++){ const [ux,uy,rot]=list[i%list.length];
         itemsRect(fs,kind,ux*ix*scl,uy*iy*scl,z,rot,(bT?0.30:0.18)-(i%3)*0.16); } };
       put(R, zf, 1, fill==='few'?2 : fill==='half'?4 : 5, false);
-      if(fill==='brim'){ fs.push(...box([0,0,h+0.012],[ix*0.78,iy*0.66,0.020],capMatOf(kind),0.22,0)); put(R,h+0.032,0.7,3,true); }
+      if(fill==='brim'){ const lift=ft?FLAT_TONES.brimHeapLift:0;
+        fs.push(...box([0,0,h+0.012+lift/2],[ix*0.78,iy*0.66,0.020+lift/2],capMatOf(kind),0.22,0)); put(R,h+0.032+lift,0.7,3,true); }
+      for(let k=c0;k<fs.length;k++) fs[k].ck=1;
     }
     return fs;
   }
@@ -190,9 +196,9 @@
   }
 
   const FCACHE={};
-  function facesFor(tier, fill, kind){
-    const key=tier+'|'+fill+'|'+kind;
-    if(!FCACHE[key]) FCACHE[key] = tier===3 ? trayFaces(TIERS[3],fill,kind) : pailFaces(TIERS[tier],fill,kind);
+  function facesFor(tier, fill, kind, ft){
+    const key=tier+'|'+fill+'|'+kind+'|'+(ft?1:0);
+    if(!FCACHE[key]) FCACHE[key] = tier===3 ? trayFaces(TIERS[3],fill,kind,ft) : pailFaces(TIERS[tier],fill,kind,ft);
     return FCACHE[key];
   }
 
@@ -218,8 +224,67 @@
     const m=Math.hypot(nx,ny,nz)||1; return [nx/m,ny/m,nz/m];
   }
   function shadeOf(n,se,ce){ return n[0]*LN[0] + (n[1]*se+n[2]*ce)*LN[1] + (-n[1]*ce+n[2]*se)*LN[2]; }
+  // FLAT STEPPED TONES (owner ruling 2026-12-05: no dots of any kind, no dark outlines on props). Every
+  // face lands on its NEARER ramp step (the ordered dither never fires), a face pixel that differs from
+  // all eight neighbours takes the tone its four neighbours share most, and the near-black keyline
+  // becomes a ring one ramp step darker than the surface it borders, so the silhouette, the cell and
+  // every crop keep their size. The procedural bail is a line and is left as drawn. {flat:false}
+  // renders exactly as before.
+  // shadeGain/shadeBias deepen the shadow side so the body reads on mid-grey ground; the ring takes the
+  // bordering ramp's step rimIndex at most (dark, never the near-black key), so it holds on grey, deck
+  // and sand alike. At rest the bail lies folded restBailFold degrees down the side, clear of the
+  // opening; fillZ spreads the fill lines and brimHeapLift raises the brim heap so each level reads
+  // apart at 1x. A fish catch is re-drawn as flat two-row fish (a dark back row over a pale belly row,
+  // offset one pixel so the ends step) on a mid-tone bed: fishCount per fill, each placed at the
+  // nearest spot to its fishLayout offset (fractions of the visible catch from its centre) where the
+  // whole fish fits on the catch with one bed pixel clear of the others (and of the rim when it can),
+  // shortened to fishLenMin first.
+  const FLAT_TONES = { on:true, despecklePasses:2, rimStep:1, rimIndex:0, rimMinLum:48, shadeGain:1.4, shadeBias:-0.3,
+    restBailFold:95, restBailStep:1, bailTone:2, brimHeapLift:0.05, fillZ:{ few:0.48, half:0.68, full:0.86, brim:0.96 },
+    fishBed:2, fishBack:0, fishBelly:4, fishLenFrac:0.6, fishLenMin:3, fishLenMax:6,
+    fishCount:{ few:1, half:2, full:3, brim:3 }, fishLayout:[[-0.12,-0.3],[0.12,0.3],[0.3,-0.02]] };
+  function _flatFish(out, isCatch, fill){
+    let x0=W, x1=-1, y0=H, y1=-1;
+    for(let y=0;y<H;y++) for(let x=0;x<W;x++) if(isCatch[y*W+x]){ x0=Math.min(x0,x); x1=Math.max(x1,x); y0=Math.min(y0,y); y1=Math.max(y1,y); }
+    if(x1<0) return;
+    for(let i=0;i<W*H;i++) if(isCatch[i]) out[i]=FISH[FLAT_TONES.fishBed];
+    const w=x1-x0+1, h=y1-y0+1, n=FLAT_TONES.fishCount[fill]||0, blocked=new Uint8Array(W*H);
+    const lenTop=Math.max(FLAT_TONES.fishLenMin, Math.min(FLAT_TONES.fishLenMax, Math.round(w*FLAT_TONES.fishLenFrac)));
+    const cellsOf=(px,py,L,s)=>{ const c=[]; for(let k=0;k<L-1;k++){ c.push([px+k+1-s,py,0]); c.push([px+k+s,py+1,1]); } return c; };
+    const inC=(x,y)=>x>=0&&x<W&&y>=0&&y<H&&isCatch[y*W+x];
+    const fits=(c,m)=>c.every(([x,y])=>inC(x,y)&&!blocked[y*W+x]&&(!m||(inC(x-1,y)&&inC(x+1,y)&&inC(x,y-1)&&inC(x,y+1))));
+    for(let j=0;j<n;j++){
+      const [ox,oy]=FLAT_TONES.fishLayout[j%FLAT_TONES.fishLayout.length], s=j%2;
+      const tx=(x0+x1)/2+ox*w, ty=(y0+y1)/2+oy*h;
+      let best=null;
+      for(let m=1; m>=0 && !best; m--) for(let L=lenTop; L>=FLAT_TONES.fishLenMin && !best; L--){ let bd=Infinity;
+        for(let py=y0; py<y1; py++) for(let px=x0-1; px<=x1; px++){
+          const d=(px+L/2-tx)**2+(py+0.5-ty)**2; if(d>=bd) continue;
+          const c=cellsOf(px,py,L,s); if(fits(c,m)){ bd=d; best=c; } } }
+      if(!best) continue;
+      for(const [x,y,belly] of best){ out[y*W+x]=FISH[belly?FLAT_TONES.fishBelly:FLAT_TONES.fishBack];
+        for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++){ const X=x+dx, Y=y+dy; if(X>=0&&X<W&&Y>=0&&Y<H) blocked[Y*W+X]=1; } }
+    } }
+  const _lum=(c)=>0.299*parseInt(c.slice(1,3),16)+0.587*parseInt(c.slice(3,5),16)+0.114*parseInt(c.slice(5,7),16);
+  function _rimOf(e){   // step rimIndex at most, but never darker than rimMinLum (the near-black key stays gone)
+    let k=Math.min(FLAT_TONES.rimIndex, Math.max(0,e.i-FLAT_TONES.rimStep));
+    while(k<e.i && _lum(e.r[k])<FLAT_TONES.rimMinLum) k++;
+    return e.r[k]; }
+  function _flatRing(out, col, isBail){
+    const N4=[[0,-1],[0,1],[-1,0],[1,0]], N8=[[-1,-1],[1,-1],[-1,1],[1,1]], ring=[];
+    for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const i=y*W+x; if(out[i]) continue;
+      for(const [dx,dy] of N4){ const nx=x+dx, ny=y+dy; if(nx<0||nx>=W||ny<0||ny>=H) continue; const j=ny*W+nx;
+        if(col[j]&&out[j]){ const e=RINDEX[out[j]]; ring.push([i, e ? _rimOf(e) : out[j]]); break; } } }
+    for(const [i,c] of ring) out[i]=c;
+    for(let pass=0; pass<FLAT_TONES.despecklePasses; pass++){ let changed=0;
+      for(let y=1;y<H-1;y++) for(let x=1;x<W-1;x++){ const i=y*W+x, c=out[i]; if(!c) continue;   // the flat bail is one tone, so a lone bail pixel is a dot too
+        const js=N4.map(([dx,dy])=>(y+dy)*W+(x+dx)); if(js.some(j=>!out[j]||out[j]===c)) continue;
+        if(N8.some(([dx,dy])=>out[(y+dy)*W+(x+dx)]===c)) continue;   // a stepped line, not a dot
+        let best=js[0], bn=0; for(const j of js){ let n=0; for(const k of js) if(out[k]===out[j]) n++; if(n>bn){ bn=n; best=j; } }
+        out[i]=out[best]; changed++; }
+      if(!changed) break; } }
   function _paint(faces, o, bail, bailRamp){
-    const B=camBasis(o);
+    const B=camBasis(o), ft=!!(o.flat!=null ? o.flat : FLAT_TONES.on), isBail=new Uint8Array(W*H), isCatch=new Uint8Array(W*H);
     const zbuf=new Float32Array(W*H).fill(Infinity);
     const col=new Array(W*H).fill(null);
     const dep=new Float32Array(W*H);
@@ -227,7 +292,7 @@
       const rv=f.v.map(([x,y,z])=>projVert(x,y,z,B));
       let n=normal(rv[0],rv[1],rv[2]);
       let sh=shadeOf(n,B.se,B.ce); if(sh<0 && ((f.b||0)<=-1)) sh=shadeOf([-n[0],-n[1],-n[2]],B.se,B.ce)*0.9;
-      const fidx = sh*GAIN + BIAS + (f.b||0);
+      const fidx = ft ? sh*GAIN*FLAT_TONES.shadeGain + BIAS + FLAT_TONES.shadeBias + (f.b||0) : sh*GAIN + BIAS + (f.b||0);
       const M = MATS[f.mat] || MATS.plast;
       for(let t=1;t+1<rv.length;t++) fillTri(rv[0],rv[t],rv[t+1]);
       function fillTri(a,b,c){
@@ -246,27 +311,27 @@
           const d=w0*a.d+w1*b.d+w2*c.d, deff=d-(f.db||0);
           const i=y*W+x;
           if(deff<zbuf[i]){
-            zbuf[i]=deff; dep[i]=d;
+            zbuf[i]=deff; dep[i]=d; isCatch[i]=f.ck?1:0;
             let base=Math.floor(fidx);
-            let idx=base+((fidx-base)>BAYER[x&3][y&3]?1:0)+M.off;
+            let idx=ft ? Math.round(fidx)+M.off : base+((fidx-base)>BAYER[x&3][y&3]?1:0)+M.off;
             col[i]=M.ramp[Math.max(0,Math.min(M.ramp.length-1,idx))];
           }
         }
       }
     }
     if(bail){   // procedural bail plot — unbroken at any swing angle
-      const plot=(x,y,c,d)=>{ if(x<0||x>=W||y<0||y>=H||!c) return; const i=y*W+x; if(d-0.03<zbuf[i]){ zbuf[i]=d-0.03; dep[i]=d; col[i]=c; } };
+      const plot=(x,y,c,d)=>{ if(x<0||x>=W||y<0||y>=H||!c) return; const i=y*W+x; if(d-0.03<zbuf[i]){ zbuf[i]=d-0.03; dep[i]=d; col[i]=c; isBail[i]=1; isCatch[i]=0; } };
       let px0=null, py0=null;
       for(let i=0;i<bail.length;i++){
         const u=i/(bail.length-1);
         const p=bail[i], v=projVert(p[0],p[1],p[2],B);
         const x=Math.floor(v.sx), y=Math.floor(v.sy);
         const top=Math.sin(Math.PI*u);
-        const idx=top>0.72?3:(top>0.3?2:1);
+        const idx=ft ? FLAT_TONES.bailTone : (top>0.72?3:(top>0.3?2:1));
         plot(x,y,bailRamp[idx],v.d);
         if(px0!=null && (x!==px0||y!==py0)){
-          if(Math.abs(x-px0)>=Math.abs(y-py0)) plot(x,y+1,bailRamp[Math.max(0,idx-1)],v.d);
-          else plot(x+1,y,bailRamp[Math.max(0,idx-1)],v.d);
+          if(Math.abs(x-px0)>=Math.abs(y-py0)) plot(x,y+1,bailRamp[Math.max(0,idx-(ft?0:1))],v.d);
+          else plot(x+1,y,bailRamp[Math.max(0,idx-(ft?0:1))],v.d);
         }
         px0=x; py0=y;
       }
@@ -284,6 +349,7 @@
         }
       }
     }
+    if(ft){ if(o._kind==='fish' && o._fill!=='empty') _flatFish(out, isCatch, o._fill); _flatRing(out, col, isBail); return out; }
     for(let y=0;y<H;y++) for(let x=0;x<W;x++){   // external keyline
       const i=y*W+x; if(out[i]) continue;
       let touch=false;
@@ -311,16 +377,25 @@
     const fill=FILLS.includes(opts.fill)?opts.fill:(typeof opts.fill==='number'?FILLS[Math.max(0,Math.min(4,opts.fill|0))]:'empty');
     const kind=CATCHES.includes(opts.catch)?opts.catch:'fish';
     const rest=!!opts.rest;
-    const o=Object.assign({},opts,{dir});
+    const o=Object.assign({},opts,{dir,_kind:kind,_fill:fill});
     if(rest){ o._cx=PXR.x; o._cy=PXR.y; o._oy=0; o._oz=0;
               o._roll=(opts.roll||0)*DEG; o._pitch=(opts.pitch||0)*DEG; }
     else {    o._cx=PXC.x; o._cy=PXC.y;
               o._oy = tier===3 ? T.LY : 0;
               o._oz = tier===3 ? -T.h : -(T.h+T.bail);
               o._roll=opts.tilt||0; o._pitch=opts.swing||0; }
-    const bail = tier===3 ? null : bailArc(T);
-    const bailRamp = tier===2 ? PLAST : STEEL;
-    return _toRGBA(_paint(facesFor(tier,fill,kind), o, bail, bailRamp));
+    const ft=!!(opts.flat!=null ? opts.flat : FLAT_TONES.on);
+    let bail = tier===3 ? null : bailArc(T), faces=facesFor(tier,fill,kind,ft), folded=false;
+    if(bail && rest && ft && FLAT_TONES.restBailFold){   // at rest the bail lies folded down the side, clear of the opening
+      const a=FLAT_TONES.restBailFold*DEG, z0=bail[0][2];
+      const fold=([x,y,z])=>[x, y-(z-z0)*Math.sin(a), z0+(z-z0)*Math.cos(a)];
+      bail=bail.map(fold);
+      faces=faces.map(f=>f.gr?Object.assign({},f,{v:f.v.map(fold)}):f);
+      folded=true;
+    }
+    let bailRamp = tier===2 ? PLAST : STEEL;
+    if(folded){ const r=bailRamp; bailRamp=r.map((c,i)=>r[Math.max(0,i-FLAT_TONES.restBailStep)]); }   // the folded wire sits a step darker than the rim it lies under
+    return _toRGBA(_paint(faces, o, bail, bailRamp));
   }
 
   root.BucketIso = { W, H, pivotCarry:PXC, pivotRest:PXR, DIRS:8, defaultElev:DEFAULT_ELEV,

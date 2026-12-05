@@ -48,6 +48,9 @@ namespace HiddenHarbours.Boats
             EventBus.Subscribe<BoatPurchased>(OnBoatPurchased);
             EventBus.Subscribe<ControlModeChanged>(OnControlModeChanged);
             EventBus.Subscribe<GameLoaded>(OnGameLoaded);
+            // Deckhand slice S2: every hull the player can own is known to the crew roster.
+            if (_registry != null)
+                for (int i = 0; i < _registry.Length; i++) BoatVoyageRegistration.RegisterHull(_registry[i]);
         }
 
         private void OnDisable()
