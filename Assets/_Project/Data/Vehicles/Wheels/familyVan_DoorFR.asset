@@ -1,0 +1,472 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!43 &-4685735191672149877
+Mesh:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: familyVanDoorFRMesh
+  serializedVersion: 12
+  m_SubMeshes:
+  - serializedVersion: 2
+    firstByte: 0
+    indexCount: 102
+    topology: 0
+    baseVertex: 0
+    firstVertex: 0
+    vertexCount: 68
+    localAABB:
+      m_Center: {x: 0.885, y: 0.575, z: 0.95}
+      m_Extent: {x: 0.14499998, y: 0.47499996, z: 0.67}
+  m_Shapes:
+    vertices: []
+    shapes: []
+    channels: []
+    fullWeights: []
+  m_BindPose: []
+  m_BoneNameHashes: 
+  m_RootBoneNameHash: 0
+  m_BonesAABB: []
+  m_VariableBoneCountWeights:
+    m_Data: 
+  m_MeshCompression: 0
+  m_IsReadable: 1
+  m_KeepVertices: 1
+  m_KeepIndices: 1
+  m_IndexFormat: 0
+  m_IndexBuffer: 000001000200000002000300040005000600040006000700080009000a0008000a000b000c000d000e000c000e000f00100011001200100012001300140015001600140016001700180019001a0018001a001b001c001d001e001c001e001f00200021002200200022002300240025002600240026002700280029002a0028002a002b002c002d002e002c002e002f00300031003200300032003300340035003600340036003700380039003a0038003a003b003c003d003e003c003e003f00400041004200400042004300
+  m_VertexData:
+    serializedVersion: 3
+    m_VertexCount: 68
+    m_Channels:
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 12
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 24
+      format: 0
+      dimension: 4
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    m_DataSize: 2720
+    _typelessdata: 6666663fcdcccc3d295c8f3e0000803f000000000000000000000000ec51383e00000000000000006666663f6666863f295c8f3e0000803f000000000000000000000000ec51383e00000000000000006666663f6666863f0000803f0000803f000000000000000000000000ec51383e00000000000000006666663fcdcccc3d0000803f0000803f000000000000000000000000ec51383e0000000000000000f6285c3fcdcccc3d0000803f00000000000000000000803f000000009a99993e00000000000000006666663fcdcccc3d0000803f00000000000000000000803f000000009a99993e00000000000000006666663f6666863f0000803f00000000000000000000803f000000009a99993e0000000000000000f6285c3f6666863f0000803f00000000000000000000803f000000009a99993e0000000000000000b072683f8fc2f53d8fc2f53e0000803f00000000000000000000e040cdcc4cbe0000000000000000b072683f0ad7833f8fc2f53e0000803f00000000000000000000e040cdcc4cbe0000000000000000b072683f0ad7833f295c0f3f0000803f00000000000000000000e040cdcc4cbe0000000000000000b072683f8fc2f53d295c0f3f0000803f00000000000000000000e040cdcc4cbe0000000000000000f6285c3fcdcccc3d0000803fed557b3f000000801a95423e00000000cdcccc3d0000000000000000f6285c3f6666863f0000803fed557b3f000000801a95423e00000000cdcccc3d0000000000000000a4703d3f0000003f295ccf3fed557b3f000000801a95423e00000000cdcccc3d0000000000000000a4703d3fcdcccc3d295ccf3fed557b3f000000801a95423e00000000cdcccc3d00000000000000001a3e5c3fe17a143e6666863fed557b3f000000801a95423e00006041666666bf00000000000000001a3e5c3fd7ec753f6666863fed557b3f000000801a95423e00006041666666bf000000000000000060fb413fb420fb3e713dca3fed557b3f000000801a95423e00006041666666bf000000000000000060fb413fe17a143e713dca3fed557b3f000000801a95423e00006041666666bf00000000000000003d0a573f0ad7833f0ad7a33e000080bf000000000000000000000040333333bf00000000000000003d0a573f8fc2f53d0ad7a33e000080bf000000000000000000000040333333bf00000000000000003d0a573f8fc2f53d0000803f000080bf000000000000000000000040333333bf00000000000000003d0a573f0ad7833f0000803f000080bf000000000000000000000040333333bf00000000000000006666663f0ad7233ef6285c3f00000000000080bf000000000000e040cdcc4cbe00000000000000000c026b3f0ad7233ef6285c3f00000000000080bf000000000000e040cdcc4cbe00000000000000000c026b3f0ad7233e0ad7633f00000000000080bf000000000000e040cdcc4cbe00000000000000006666663f0ad7233e0ad7633f00000000000080bf000000000000e040cdcc4cbe00000000000000000c026b3f9a99993ef6285c3f000000000000803f000000000000e040cdcc4c3e00000000000000006666663f9a99993ef6285c3f000000000000803f000000000000e040cdcc4c3e00000000000000006666663f9a99993e0ad7633f000000000000803f000000000000e040cdcc4c3e00000000000000000c026b3f9a99993e0ad7633f000000000000803f000000000000e040cdcc4c3e00000000000000000c026b3f0ad7233ef6285c3f0000803f00000000000000000000e040295c8f3e00000000000000000c026b3f9a99993ef6285c3f0000803f00000000000000000000e040295c8f3e00000000000000000c026b3f9a99993e0ad7633f0000803f00000000000000000000e040295c8f3e00000000000000000c026b3f0ad7233e0ad7633f0000803f00000000000000000000e040295c8f3e00000000000000006666663f9a99993ef6285c3f000080bf00000000000000000000e0400ad7a3be00000000000000006666663f0ad7233ef6285c3f000080bf00000000000000000000e0400ad7a3be00000000000000006666663f0ad7233e0ad7633f000080bf00000000000000000000e0400ad7a3be00000000000000006666663f9a99993e0ad7633f000080bf00000000000000000000e0400ad7a3be00000000000000006666663f0ad7233e0ad7633f00000000000000000000803f0000e040ae47e13e00000000000000000c026b3f0ad7233e0ad7633f00000000000000000000803f0000e040ae47e13e00000000000000000c026b3f9a99993e0ad7633f00000000000000000000803f0000e040ae47e13e00000000000000006666663f9a99993e0ad7633f00000000000000000000803f0000e040ae47e13e0000000000000000ae47613fe17a543fb81e853f00000000000080bf000000000000e0403333b3be00000000000000000ad7833fe17a543fb81e853f00000000000080bf000000000000e0403333b3be00000000000000000ad7833fe17a543f3d0a973f00000000000080bf000000000000e0403333b3be0000000000000000ae47613fe17a543f3d0a973f00000000000080bf000000000000e0403333b3be00000000000000000ad7833fa4707d3fb81e853f000000000000803f000000000000e040cdcc4c3d0000000000000000ae47613fa4707d3fb81e853f000000000000803f000000000000e040cdcc4c3d0000000000000000ae47613fa4707d3f3d0a973f000000000000803f000000000000e040cdcc4c3d00000000000000000ad7833fa4707d3f3d0a973f000000000000803f000000000000e040cdcc4c3d00000000000000000ad7833fe17a543fb81e853f0000803f00000000000000000000e040b81e053e00000000000000000ad7833fa4707d3fb81e853f0000803f00000000000000000000e040b81e053e00000000000000000ad7833fa4707d3f3d0a973f0000803f00000000000000000000e040b81e053e00000000000000000ad7833fe17a543f3d0a973f0000803f00000000000000000000e040b81e053e0000000000000000ae47613fa4707d3fb81e853f000080bf00000000000000000000e040d7a3f0be0000000000000000ae47613fe17a543fb81e853f000080bf00000000000000000000e040d7a3f0be0000000000000000ae47613fe17a543f3d0a973f000080bf00000000000000000000e040d7a3f0be0000000000000000ae47613fa4707d3f3d0a973f000080bf00000000000000000000e040d7a3f0be0000000000000000ae47613fe17a543f3d0a973f00000000000000000000803f0000e040e17a943e00000000000000000ad7833fe17a543f3d0a973f00000000000000000000803f0000e040e17a943e00000000000000000ad7833fa4707d3f3d0a973f00000000000000000000803f0000e040e17a943e0000000000000000ae47613fa4707d3f3d0a973f00000000000000000000803f0000e040e17a943e00000000000000006666663f3333533f6666863f00000000000080bf0000000000006041cdcc4cbe00000000000000005c8f823f3333533f6666863f00000000000080bf0000000000006041cdcc4cbe00000000000000005c8f823f3333533f8fc2953f00000000000080bf0000000000006041cdcc4cbe00000000000000006666663f3333533f8fc2953f00000000000080bf0000000000006041cdcc4cbe0000000000000000
+  m_CompressedMesh:
+    m_Vertices:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UV:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Normals:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Tangents:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Weights:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_NormalSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_TangentSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_FloatColors:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_BoneIndices:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Triangles:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UVInfo: 0
+  m_LocalAABB:
+    m_Center: {x: 0.885, y: 0.575, z: 0.95}
+    m_Extent: {x: 0.14499998, y: 0.47499996, z: 0.67}
+  m_MeshUsageFlags: 0
+  m_CookingOptions: 30
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
+  'm_MeshMetrics[0]': 1
+  'm_MeshMetrics[1]': 1
+  m_MeshOptimizationFlags: 1
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 
+  m_MeshLodInfo:
+    serializedVersion: 2
+    m_LodSelectionCurve:
+      serializedVersion: 1
+      m_LodSlope: 0
+      m_LodBias: 0
+    m_NumLevels: 1
+    m_SubMeshes:
+    - serializedVersion: 2
+      m_Levels:
+      - serializedVersion: 1
+        m_IndexStart: 0
+        m_IndexCount: 0
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7a183bdcbdd04f40ba313a1453773cd, type: 3}
+  m_Name: familyVan_DoorFR
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.HullPropMeshDef
+  Id: vehicleprop.family_van_door_fr
+  SourceRigPath: docs/art/rigs/family-van-kit/familyVanIsoRig.js
+  SourceFaceBuilder: build(FamilyVanIso.resolve({}))
+  Mesh: {fileID: -4685735191672149877}
+  FixedMesh: {fileID: 0}
+  Ramps:
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4281940244
+    - serializedVersion: 2
+      rgba: 4282993438
+    - serializedVersion: 2
+      rgba: 4284244264
+    - serializedVersion: 2
+      rgba: 4285560887
+    - serializedVersion: 2
+      rgba: 4287140687
+    - serializedVersion: 2
+      rgba: 4288785773
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4287271050
+    - serializedVersion: 2
+      rgba: 4288653220
+    - serializedVersion: 2
+      rgba: 4290166716
+    - serializedVersion: 2
+      rgba: 4291548370
+    - serializedVersion: 2
+      rgba: 4292666851
+    - serializedVersion: 2
+      rgba: 4293456111
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4285888370
+    - serializedVersion: 2
+      rgba: 4286809474
+    - serializedVersion: 2
+      rgba: 4287730576
+    - serializedVersion: 2
+      rgba: 4288586141
+    - serializedVersion: 2
+      rgba: 4289309608
+    - serializedVersion: 2
+      rgba: 4289770159
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4280492061
+    - serializedVersion: 2
+      rgba: 4280952355
+    - serializedVersion: 2
+      rgba: 4281544234
+    - serializedVersion: 2
+      rgba: 4282136370
+    - serializedVersion: 2
+      rgba: 4282925372
+    - serializedVersion: 2
+      rgba: 4283714887
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4281017891
+    - serializedVersion: 2
+      rgba: 4281872942
+    - serializedVersion: 2
+      rgba: 4282793786
+    - serializedVersion: 2
+      rgba: 4283846216
+    - serializedVersion: 2
+      rgba: 4284964439
+    - serializedVersion: 2
+      rgba: 4286148456
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279307787
+    - serializedVersion: 2
+      rgba: 4279768079
+    - serializedVersion: 2
+      rgba: 4280228372
+    - serializedVersion: 2
+      rgba: 4280819994
+    - serializedVersion: 2
+      rgba: 4281412129
+    - serializedVersion: 2
+      rgba: 4282004008
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279637270
+    - serializedVersion: 2
+      rgba: 4280426273
+    - serializedVersion: 2
+      rgba: 4281478445
+    - serializedVersion: 2
+      rgba: 4282596924
+    - serializedVersion: 2
+      rgba: 4283846734
+    - serializedVersion: 2
+      rgba: 4285163107
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4280491805
+    - serializedVersion: 2
+      rgba: 4281149476
+    - serializedVersion: 2
+      rgba: 4281873198
+    - serializedVersion: 2
+      rgba: 4282728506
+    - serializedVersion: 2
+      rgba: 4283714887
+    - serializedVersion: 2
+      rgba: 4284833109
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4283781195
+    - serializedVersion: 2
+      rgba: 4285294687
+    - serializedVersion: 2
+      rgba: 4287202171
+    - serializedVersion: 2
+      rgba: 4288979095
+    - serializedVersion: 2
+      rgba: 4290689972
+    - serializedVersion: 2
+      rgba: 4292466644
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279702803
+    - serializedVersion: 2
+      rgba: 4280294426
+    - serializedVersion: 2
+      rgba: 4281017891
+    - serializedVersion: 2
+      rgba: 4281807148
+    - serializedVersion: 2
+      rgba: 4282662456
+    - serializedVersion: 2
+      rgba: 4283714630
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279636754
+    - serializedVersion: 2
+      rgba: 4280491549
+    - serializedVersion: 2
+      rgba: 4281543978
+    - serializedVersion: 2
+      rgba: 4282727994
+    - serializedVersion: 2
+      rgba: 4284043597
+    - serializedVersion: 2
+      rgba: 4285425762
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4278848570
+    - serializedVersion: 2
+      rgba: 4279112282
+    - serializedVersion: 2
+      rgba: 4279508093
+    - serializedVersion: 2
+      rgba: 4280101541
+    - serializedVersion: 2
+      rgba: 4280958153
+    - serializedVersion: 2
+      rgba: 4282341348
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4278660170
+    - serializedVersion: 2
+      rgba: 4278927981
+    - serializedVersion: 2
+      rgba: 4279392911
+    - serializedVersion: 2
+      rgba: 4280252336
+    - serializedVersion: 2
+      rgba: 4281571020
+    - serializedVersion: 2
+      rgba: 4283806949
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4285229408
+    - serializedVersion: 2
+      rgba: 4285821285
+    - serializedVersion: 2
+      rgba: 4286544749
+    - serializedVersion: 2
+      rgba: 4287334262
+    - serializedVersion: 2
+      rgba: 4288979083
+    - serializedVersion: 2
+      rgba: 4291348400
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4281017883
+    - serializedVersion: 2
+      rgba: 4281872932
+    - serializedVersion: 2
+      rgba: 4282990895
+    - serializedVersion: 2
+      rgba: 4284240957
+    - serializedVersion: 2
+      rgba: 4286741341
+    - serializedVersion: 2
+      rgba: 4290426518
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  LightN: {x: -0.42750445, y: 0.73286474, z: 0.5292912}
+  Gain: 3.1
+  Bias: 2.55
+  Bayer16:
+  - 0.03125
+  - 0.53125
+  - 0.15625
+  - 0.65625
+  - 0.78125
+  - 0.28125
+  - 0.90625
+  - 0.40625
+  - 0.21875
+  - 0.71875
+  - 0.09375
+  - 0.59375
+  - 0.96875
+  - 0.46875
+  - 0.84375
+  - 0.34375
+  FlatTones: 1
+  Keyline:
+    serializedVersion: 2
+    rgba: 4280425498
+  PivotPx: {x: 160, y: 168}
+  PxPerMetre: 32
+  CellW: 320
+  CellH: 256
+  ElevationDeg: 40
+  PivotLocalMeters: {x: 0.9, y: 1.05, z: 0}
+  MaxSteerDegrees: 0
+  SteerAxisLocal: {x: 0, y: 0, z: 0}
+  MaxTiltDegrees: 0
+  LateralMountsMeters: []
