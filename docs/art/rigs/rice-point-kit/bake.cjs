@@ -17,7 +17,9 @@
                                       other kits draw
      gameplay/<Sprite>.gameplay.json  the sidecar (beside this script): bounds, colliders, foot, sort, walk, mount, anchors,
                                       the sign, lights (each casts shadows)
-   Rows that draw the same picture (same piece, same options) share one sprite. Every building and prop stands square to the grid.
+   Rows that draw the same picture (same piece, same options) share one sprite. A piece whose KINDS entry has stages also gets a
+   later stage's picture under its own name (<Sprite>_<stage>.png, its night and sidecar), the same size and pivot, placed by no
+   row. Every building and prop stands square to the grid.
    The wharf deck, crib faces and fender run are tiling pieces: each of their rows is a run (rpt.run) whose tiles the record lists
    (rpt.tiles: place, deck height and, for a face, the bed); the row turns its piece onto the wharf's 28 degree face with
    rpt.rotDeg (counterclockwise degrees), and tiles that draw the same picture share one sprite. A tile gets no edge step (its
@@ -42,7 +44,7 @@ const r3 = (v) => +(+v).toFixed(3), family = (kit) => /^[A-Za-z0-9]+/.exec(kit)[
 const WALK = { iceChute: 'over', deck: 'surface', cribFace: 'none', fender: 'none' }, LAYER = { iceChute: 'overhead', deck: 'deck', cribFace: 'face', fender: 'face' };
 
 // ---- the rows, and the pictures they need ------------------------------------------------------------------------------------------------
-function plan() {
+function plan(ctx) {
   const scenes = SCENES.map(id => { const file = recordPath(id), rec = KS.read(path.join(H.ROOT, file)); if (rec.id !== id) throw new Error(file + ' is ' + rec.id); return { id, file, rec, sha256Lf: H.sha(H.lf(path.join(H.ROOT, file))) }; });
   const sprites = [], byKey = new Map(), count = {}, rows = [], notBaked = [];
   const spriteFor = (r, scene, rot, options, run) => { const key = r.piece + '|' + rot + '|' + JSON.stringify(options); let sp = byKey.get(key);
@@ -62,6 +64,14 @@ function plan() {
   for (const sp of sprites) if (!sp.tile) sp.name = PREFIX + sp.piece + (count[sp.piece] > 1 ? '_' + sp.n : '');
   const perRun = new Map(); for (const sp of sprites) if (sp.tile) perRun.set(sp.run, (perRun.get(sp.run) || []).concat([sp]));
   for (const [id, l] of perRun) l.forEach((sp, i) => { sp.name = PREFIX + sp.piece + '_' + runTag(id) + (l.length > 1 ? '_' + (i + 1) : ''); });
+  // a later stage's picture (the kit's KINDS[piece].stages): the row's piece as it will stand at that stage of the package, drawn
+  // under its own name (today's name and the stage's key) right after today's picture, the same size and pivot for the game to swap
+  // in; no row places it today, and each sidecar names the other
+  const KINDS = (ctx || H.load(G))[LIB].KINDS;
+  for (const sp of sprites.slice()) { const K = KINDS[sp.piece]; if (sp.tile || !K || !K.stages) continue; sp.stages = [];
+    for (const [key, st] of Object.entries(K.stages)) { const s2 = { piece: sp.piece, kit: sp.kit, dir: sp.dir, rot: sp.rot, options: Object.assign({}, sp.options, st.options), ids: sp.ids.slice(), scenes: sp.scenes.slice(), first: sp.first, rows: sp.rows.slice(), tile: false, run: null, places: 0,
+      stageOf: sp, stageKey: key, name: sp.name + '_' + key };
+      sp.stages.push(s2); sprites.splice(sprites.indexOf(sp) + sp.stages.length, 0, s2); } }
   return { scenes, sprites, rows, notBaked };
 }
 /* a tile's drawing options from its run and its record entry [x, y, z, (bed...)]: a deck's length, sides and slope; a face's length,
@@ -165,6 +175,12 @@ function bounds(model) { let b = [1e9, -1e9, 1e9, -1e9, 1e9, -1e9]; for (const f
 /* plan metres -> the sprite's pixels, from its top-left (dir 4: east draws right, north and up draw up the screen) */
 const toPx = (f, e, n, z) => [r3(f.px + e * PPU), r3(f.py - (n * SE + (z || 0) * CE) * PPU)];
 
+/* a stage's picture: its KINDS entry with the stage's own label and household laid over today's */
+function kindOf(ctx, sp) { const K = ctx[LIB].KINDS[sp.piece]; if (!sp.stageOf) return K; const st = K.stages[sp.stageKey];
+  return Object.assign({}, K, { label: st.label || K.label, residence: K.residence ? Object.assign({}, K.residence, st.residence || {}) : null }); }
+/* a stage block of a sidecar or the manifest: which picture, at which stage of the package, and where its night and sidecar are */
+function stageBlock(ctx, s) { const st = ctx[LIB].KINDS[s.piece].stages[s.stageKey];
+  return { key: s.stageKey, stage: st.stage, when: st.when, sprite: s.name + '.png', night: s.f && s.f.night ? s.name + '_night.png' : null, sidecar: 'gameplay/' + s.name + '.gameplay.json' }; }
 /* a lamp's kind (the ruling of 12-05, rounds 5 and 6), each with its colour: what a library says (rptHarbour.js, lampOf), else an
    incandescent lamp when its colour is that warm one (the houses' door lamps); any other lamp must say its kind */
 const LAMP_KINDS = ['high-pressure sodium', 'metal halide', 'LED', 'fluorescent', 'incandescent', 'neon', 'navigation'], WARM = '#ffd9a0';
@@ -179,7 +195,7 @@ function eraOf(K, sp, d) { if (!(K.building || K.sign || d.lamps.length)) return
   if (K.era === 'rustic' && d.lamps.some(l => lampKind(l) !== 'incandescent' && !(lampKind(l) === 'high-pressure sodium' && l.onPole))) throw new Error(sp.piece + ' is rustic: warm lamps only'); return K.era; }
 
 function sidecar(ctx, sp, d, f, P) {
-  const K = ctx[LIB].KINDS[sp.piece], col = colliders(ctx, sp), bb = bounds(d.model), pts = col.colliders.flatMap(c => c.pts), chain = southChain(col.colliders.length ? col.colliders[0].pts : []);
+  const K = kindOf(ctx, sp), col = colliders(ctx, sp), bb = bounds(d.model), pts = col.colliders.flatMap(c => c.pts), chain = southChain(col.colliders.length ? col.colliders[0].pts : []);
   const south = pts.length ? Math.min(...pts.map(p => p[1])) : bb.n[0];
   const lights = d.lamps.map(l => ({ at: [r3(-l.p[0]), r3(-l.p[1]), r3(l.p[2])], px: toPx(f, -l.p[0], -l.p[1], l.p[2]), kind: lampKind(l), colour: l.c, intensity: r3(l.I), reachM: r3(l.r), when: 'night', castsShadows: true }));
   const anchors = {}; for (const [k, a] of Object.entries(K.anchors || {})) { const [e, n] = turnPt(sp.rot, a[0], a[1]); anchors[k] = { at: [e, n, r3(a[2])], px: toPx(f, e, n, a[2]) }; }
@@ -203,6 +219,10 @@ function sidecar(ctx, sp, d, f, P) {
     light: { emitters: [...new Set(d.EM.filter(Boolean).map(n => n.split(':')[0]))], when: lights.length || f.night ? 'dusk to dawn (the game’s lamp rule)' : 'none', lights },
     residence: K.residence ? residence(K, sp.piece, d, f) : null };
   if (tile) side.tile = tile;
+  if (sp.stages) side.stages = { today: 'this picture: the piece as it stands today, the one the rows place', later: sp.stages.map(s => stageBlock(ctx, s)),
+    note: 'each later picture is the same size and pivot as this one, so the game swaps its sprite (and its night overlay and its sidecar\u2019s lamps) in at that stage; nothing places it today' };
+  if (sp.stageOf) side.stage = Object.assign(stageBlock(ctx, sp), { today: { sprite: sp.stageOf.name + '.png', sidecar: 'gameplay/' + sp.stageOf.name + '.gameplay.json' },
+    note: 'a later stage\u2019s picture of the row(s) in ids, the same size and pivot as today\u2019s: no row places it today; the game swaps it in for today\u2019s at that stage' });
   return side; }
 /* a residence (look rule: every one has a kitchen and a bathroom), as the Nine Mile Creek houses' sidecars give it */
 function residence(K, piece, d, f) { const R = K.residence;
@@ -245,9 +265,9 @@ const textMeta = (old) => old || ['fileFormatVersion: 2', 'guid: ' + hex(16), 'T
 const folderMeta = (old) => old || ['fileFormatVersion: 2', 'guid: ' + hex(16), 'folderAsset: yes', 'DefaultImporter:', '  externalObjects: {}', '  userData: ', '  assetBundleName: ', '  assetBundleVariant: ', ''].join('\n');
 
 /* draws every picture: [{ sp, d (the frame), f (the finished pixels) }] */
-function drawAll(ctx, P, log) { return P.sprites.map(sp => { const d = draw(ctx, sp), f = finish(d); if (log) log(sp, f); return { sp, d, f }; }); }
+function drawAll(ctx, P, log) { return P.sprites.map(sp => { const d = draw(ctx, sp), f = finish(d); sp.f = f; if (log) log(sp, f); return { sp, d, f }; }); }
 
-function bake(outDir, opts) { opts = opts || {}; const real = !!opts.real, ctx = H.load(G), P = plan(), PINS = path.join(H.KIT, G.pins), t0 = Date.now(), files = {}, sidecars = {}, gdir = path.join(H.KIT, 'gameplay');
+function bake(outDir, opts) { opts = opts || {}; const real = !!opts.real, ctx = H.load(G), P = plan(ctx), PINS = path.join(H.KIT, G.pins), t0 = Date.now(), files = {}, sidecars = {}, gdir = path.join(H.KIT, 'gameplay');
   fs.mkdirSync(outDir, { recursive: true }); if (real) { fs.mkdirSync(gdir, { recursive: true }); fs.mkdirSync(PINS, { recursive: true }); for (const f of fs.readdirSync(gdir)) if (f.startsWith(PREFIX) && f.endsWith('.gameplay.json')) fs.unlinkSync(path.join(gdir, f)); }
   const put = (name, w, h, rgba, pvx, pvy) => { const file = path.join(outDir, name + '.png'), bytes = H.png(w, h, rgba); fs.writeFileSync(file, bytes); files[name + '.png'] = { w, h, sha256: H.sha(bytes) }; if (real) fs.writeFileSync(file + '.meta', spriteMeta(readOr(file + '.meta'), name, w, h, pvx, pvy)); };
   const done = drawAll(ctx, P, (sp, f) => console.log('BAKED ' + sp.name + ' ' + f.w + 'x' + f.h + ' pivot ' + f.px + ',' + f.py + (f.night ? ' +night (' + f.lit + ' px)' : '') + '  x' + sp.places));
@@ -261,7 +281,8 @@ function bake(outDir, opts) { opts = opts || {}; const real = !!opts.real, ctx =
       night: 'window glass only, in two or three warm steps; lamps, sign lighting and light pools are left to the game, which lights each lamp in a sidecar’s light.lights' },
     scenes: P.scenes.filter(s => P.rows.some(q => q.scene === s.id)).map(s => ({ id: s.id, file: s.file, sha256Lf: s.sha256Lf, placed: s.rec.placed, rows: s.rec.rows.length })),
     recordsRead: P.scenes.map(s => ({ id: s.id, file: s.file, sha256Lf: s.sha256Lf })),
-    sprites: P.sprites.map(sp => ({ name: sp.name, piece: sp.piece, kit: sp.kit, file: sp.name + '.png', w: sp.f.w, h: sp.f.h, pivotPx: [sp.f.px, sp.f.py], night: sp.f.night ? sp.name + '_night.png' : null, sidecar: 'gameplay/' + sp.name + '.gameplay.json', rows: sp.ids.length, places: sp.places, opaque: sp.f.opaque })),
+    sprites: P.sprites.map(sp => ({ name: sp.name, piece: sp.piece, kit: sp.kit, file: sp.name + '.png', w: sp.f.w, h: sp.f.h, pivotPx: [sp.f.px, sp.f.py], night: sp.f.night ? sp.name + '_night.png' : null, sidecar: 'gameplay/' + sp.name + '.gameplay.json', rows: sp.ids.length, places: sp.places, opaque: sp.f.opaque,
+      stage: sp.stageOf ? Object.assign({ of: sp.stageOf.name }, stageBlock(ctx, sp)) : undefined, stages: sp.stages ? sp.stages.map(s => s.name) : undefined })),
     rows: P.rows.map(({ row, scene, sp, run, tiles }) => tiles ? { id: row.id, scene, sprite: null, at: row.at, z: row.z, dir: row.dir, turnDeg: tiles[0].sp.rot, standsOn: row.standsOn || 'ground', layer: LAYER[row.piece],
       run, tiles: tiles.map(t => ({ k: t.k, sprite: t.sp.name, at: t.at, z: t.z, lip: t.lip })), nightLit: false } : { id: row.id, scene, sprite: sp.name, at: row.at, z: row.z, dir: row.dir, turnDeg: sp.rot, standsOn: row.standsOn || 'ground', sortY: row.hasSortY ? row.sortY : null,
       sortPivotYOffsetUnits: row.hasSortY ? r3((row.sortY - row.at[1]) * SE) : sp.sort.pivotYOffsetUnits, nightLit: !!sp.f.night }),
@@ -280,4 +301,4 @@ function bake(outDir, opts) { opts = opts || {}; const real = !!opts.real, ctx =
 }
 
 if (require.main === module) { const a = GR.fromArgs(process.argv), arg = a.rest[0]; use(a.G.id); bake(path.resolve(arg || path.join(H.ROOT, ART)), { real: !arg }); }
-module.exports = { get ART() { return ART; }, get PREFIX() { return PREFIX; }, get G() { return G; }, use, DATA, SCENES, BAKE_SKY, PPU, EDGE_STEP, MIN_SHAPE, OLD_KEYLINES, LAYER, plan, placements, draw, finish, drawAll, sidecar, colliders, southChain, turnPt, bake, recordPath, toPx, LAMP_KINDS };
+module.exports = { get ART() { return ART; }, get PREFIX() { return PREFIX; }, get G() { return G; }, use, DATA, SCENES, BAKE_SKY, PPU, EDGE_STEP, MIN_SHAPE, OLD_KEYLINES, LAYER, plan, placements, draw, finish, drawAll, sidecar, colliders, southChain, turnPt, bake, recordPath, toPx, kindOf, LAMP_KINDS };

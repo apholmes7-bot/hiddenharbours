@@ -32,13 +32,13 @@ function paint(cv, q, x, y, night, k, win) { blit(cv, q.w, q.h, q.day, x, y, nig
 /* where the Nine Mile Creek house's 4x crop looks: its lamps, else its door, from its own sidecar */
 function nmcLamps() { const s = JSON.parse(fs.readFileSync(path.join(H.RIGS, 'nmc-shore-kit/gameplay/NmcShore_saltbox.gameplay.json'), 'utf8')), l = s.light.lights.map(q => q.px);
   return l.length ? l : s.residence && s.residence.door ? [s.residence.door.px] : []; }
-function run() { fs.mkdirSync(OUT, { recursive: true }); const ctx = H.load(G), P = BK.plan(), FONT = ctx.NmcStores.FONT, done = BK.drawAll(ctx, P);
+function run() { fs.mkdirSync(OUT, { recursive: true }); const ctx = H.load(G), P = BK.plan(ctx), FONT = ctx.NmcStores.FONT, done = BK.drawAll(ctx, P);
   const rd = (f) => H.unpng(fs.readFileSync(path.join(H.ROOT, f))), nd = rd(NMC + '.png'), nn = rd(NMC + '_night.png');
   const nmc = { name: 'NmcShore_saltbox (existing, Nine Mile Creek)', short: 'nmc_saltbox', w: nd.w, h: nd.h, day: nd.rgba, night: nn.rgba, lamps: nmcLamps() };
   // a run's tiles: the sheets show each run's first tile, and of the approach's south side (every tile its own depth) the deepest
   const deepest = done.filter(q => /_approachSide_/.test(q.sp.name)).reduce((a, q) => !a || q.f.h > a.f.h ? q : a, null);
   const shown = done.filter(q => !q.sp.tile || q === deepest || (!/_approachSide_/.test(q.sp.name) && !/_\d+$/.test(q.sp.name)) || /_1$/.test(q.sp.name) && !/_approachSide_/.test(q.sp.name));
-  const pieces = shown.map(({ sp, d, f }) => { const side = BK.sidecar(ctx, sp, d, f, P); return { name: sp.name + '  ' + f.w + 'x' + f.h + ' px' + (sp.tile ? '  (a tile, laid ' + sp.places + 'x)' : ''), short: sp.tile ? sp.name.slice(BK.PREFIX.length).replace(/_\d+$/, '') : sp.piece, w: f.w, h: f.h, day: f.day, night: f.night, lamps: side.light.lights.map(l => l.px), building: !!side.sign }; });
+  const pieces = shown.map(({ sp, d, f }) => { const side = BK.sidecar(ctx, sp, d, f, P); return { name: sp.name + '  ' + f.w + 'x' + f.h + ' px' + (sp.tile ? '  (a tile, laid ' + sp.places + 'x)' : ''), short: sp.tile ? sp.name.slice(BK.PREFIX.length).replace(/_\d+$/, '') : sp.piece + (sp.stageKey ? '_' + sp.stageKey : ''), w: f.w, h: f.h, day: f.day, night: f.night, lamps: side.light.lights.map(l => l.px), building: !!side.sign }; });
   const all = [nmc].concat(pieces);
   // ---- 1x: one band per way, every piece bottom-aligned along it -------------------------------------------------------------------------
   const pad = 14, top = 22, tallest = Math.max(...all.map(q => q.h)), band = top + tallest + 20, W = all.reduce((s, q) => s + Math.max(q.w, 60) + pad, pad), cv1 = canvas(W, band * 4, GREY);

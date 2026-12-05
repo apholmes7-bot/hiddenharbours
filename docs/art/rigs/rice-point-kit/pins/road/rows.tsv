@@ -1,0 +1,15 @@
+id	scene	sprite
+structure.rpt_strand_house	keyscene.rpt_road_in	RptRoad_strandHouse
+structure.rpt_cove_house	keyscene.rpt_road_in	RptRoad_coveHouse
+structure.rpt_brook_house	keyscene.rpt_road_in	RptRoad_brookHouse
+structure.rpt_marsh_cottage	keyscene.rpt_road_in	RptRoad_marshCottage
+structure.rpt_wharf_house	keyscene.rpt_road_in	RptRoad_wharfHouse
+prop.rpt_strand_house_mailbox	keyscene.rpt_road_in	-
+prop.rpt_strand_house_fence	keyscene.rpt_road_in	-
+prop.rpt_strand_house_clothesline	keyscene.rpt_road_in	-
+prop.rpt_cove_house_mailbox	keyscene.rpt_road_in	-
+prop.rpt_cove_house_wood	keyscene.rpt_road_in	-
+prop.rpt_brook_house_mailbox	keyscene.rpt_road_in	-
+prop.rpt_brook_house_garden	keyscene.rpt_road_in	-
+prop.rpt_marsh_cottage_mailbox	keyscene.rpt_road_in	-
+prop.rpt_marsh_cottage_clothesline	keyscene.rpt_road_in	-
