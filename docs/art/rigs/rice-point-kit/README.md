@@ -192,7 +192,13 @@ the driftwood, the rocks and the gull in the same scene are other kits' pieces a
   shadow across its head, the room, the lamp-lit middle.
 - The night overlay is the window glass and nothing else, the same size and pivot as the day picture.
   The gooseneck lamps over each board are not painted lit: each lamp is in the sidecar's light list
-  (place, colour, reach, `castsShadows: true`) for the game to light.
+  (place, kind, colour, reach, `castsShadows: true`) for the game to light.
+- Lamps carry a kind and its colour (the ruling of 12-05, rounds 5 and 6). These are old fittings on
+  an old wharf. Incandescent (`#ffd9a0`, warm): the gooseneck lamps over the gear store's, the
+  harbour office's and the net loft's boards, the office's door lamp, and every house's door lamp.
+  High-pressure sodium (`#ffad5a`, orange): the lamps over the ice house's and the weigh shed's
+  boards, where the wharf works at night. No Rice Point sign is lit: the boards are painted and lit
+  from outside, so there is no glow picture and no sign glow data. There are no string lights.
 
 ## What this bake does not do
 

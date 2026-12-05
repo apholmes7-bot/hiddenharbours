@@ -18,7 +18,7 @@
    },
    {
     "path": "rice-point-kit/rptHarbour.js",
-    "sha256Lf": "9a20f55a77ef2e95dd5815c61ea9eca6a5a45d1ba2de45607afa697638fc3f0c"
+    "sha256Lf": "66a3591d1700c53d6a75db2fb4117a6e119f1bc9021919d2462c633a74680595"
    }
   ],
   "recordReader": {
@@ -27,7 +27,7 @@
   },
   "revisions": {
    "NmcStores": "1.1 (10-06: the side docks)",
-   "RptHarbour": "1.1 (Rice Point group A, 12-05)"
+   "RptHarbour": "1.2 (Rice Point group A, 12-05: lamp kinds)"
   }
  },
  "bake": {
@@ -2768,36 +2768,36 @@
   }
  },
  "sidecars": {
-  "RptHarbour_deck_head.gameplay.json": "b0572fa1e3b31594cc00b68bd8d6d72428e190368e0a61a0d3aec9bb0edf9434",
-  "RptHarbour_deck_approach.gameplay.json": "83a7d0e8ca564ca158aa0e2f3c3a3bde562c9fd78b912d99e65e1a58b31d55b0",
-  "RptHarbour_cribFace_face.gameplay.json": "4a626bb8dc3baee4ee8bd306b71a60abbc0396c7d9ab701c55db16bc83eb1472",
-  "RptHarbour_cribFace_end.gameplay.json": "f228716c33539ad8d8e243cf0da10ec02fefff31ea930fc421a584b81464ad9c",
-  "RptHarbour_cribFace_approachSide_1.gameplay.json": "0c801f04c7ae661253006dc96693eb177f286ca3f7d85bac1583101b8819ee38",
-  "RptHarbour_cribFace_approachSide_2.gameplay.json": "752bfa43689df548c79de90ddd739c4746560955bd2e7aea26379ce6ab8e7d3b",
-  "RptHarbour_cribFace_approachSide_3.gameplay.json": "18e2e89a3436b498753fd4ed2c48dd92fed49e0524b43c3c92f88acc90159922",
-  "RptHarbour_cribFace_approachSide_4.gameplay.json": "16324832d53f1de4f8c00e5bb1a5aee108d068f2979330751ae4688287e8bfa5",
-  "RptHarbour_cribFace_approachSide_5.gameplay.json": "da85fdc3c11b4567db84b857bbc254154ded6e5069663918c1150e160f59d239",
-  "RptHarbour_cribFace_approachSide_6.gameplay.json": "afbbd4d96ba87f307d774ed8f2d6380976a6785ed894bca13d9c06b9599865c0",
-  "RptHarbour_cribFace_approachSide_7.gameplay.json": "3b286782d30e5322620821a371caa9ee275fc12b702dd050b353e029948274b5",
-  "RptHarbour_cribFace_approachSide_8.gameplay.json": "1782a166f0c396b46112382fd982a00ac1538246bb1f2e291ae9a8440f6d62d7",
-  "RptHarbour_cribFace_approachSide_9.gameplay.json": "b3a90faf4039912514e4a1acfd17dbbac3324f5445c5e42c9ec52eac51904b7a",
-  "RptHarbour_cribFace_approachSide_10.gameplay.json": "06c4851512680955e5333acc4b3fdc8588219296bec0e719e86f470836377503",
-  "RptHarbour_cribFace_approachSide_11.gameplay.json": "38b3a5782eed0f065d8bbd026b5c97a4a6464806e8ac93e4ffc34fa39b14fc3f",
-  "RptHarbour_cribFace_approachSide_12.gameplay.json": "4f920a36927fda27380c49759fe95a69bb3ad099f4e52a692b8d4ad87e1cb7ce",
-  "RptHarbour_cribFace_approachSide_13.gameplay.json": "6b783e4093156a9e200cb8c405cf71f5ded060866aeb4dc50da61ea918bd770a",
-  "RptHarbour_cribFace_approachSide_14.gameplay.json": "db60fc4284e94f57c28fc1a99255b2218eb5ed0dd217ad4abcab9c9bd06ab0d0",
-  "RptHarbour_cribFace_approachSide_15.gameplay.json": "e995fbe49708f4d0689ba550f701233b6d4ae86b874de56a56472ed874af7154",
-  "RptHarbour_cribFace_approachSide_16.gameplay.json": "045f18094ba11faa2b2d852f9c44fe814d60f02c1beff5df39bb3cd45235f5ec",
-  "RptHarbour_cribFace_approachSide_17.gameplay.json": "94f6b2dec71261d7cd4445e16f1202218959fde109419de51c318ab6d6575eb7",
-  "RptHarbour_fender_face.gameplay.json": "dd85227c432c339cee02c3e27e0471306e33ddacfee40b19d30e2bf3f09cac8f",
-  "RptHarbour_bollard.gameplay.json": "ccec66c21b74ffd9a46b63c61014eff93c134f356b949d268ef265101ac8379a",
-  "RptHarbour_derrick.gameplay.json": "b6ac54e4b1a58b2427a32313c16a05cb9f11da862b30de228cc2382772073265",
-  "RptHarbour_gearStore.gameplay.json": "05bff87155f4c4f030d084105f1182c514381e568bbc0cd77d67ce46914cc157",
-  "RptHarbour_iceHouse.gameplay.json": "492ad9559d53241f069b4593140301362547a781bb3b1753c0be96d13c6458e3",
-  "RptHarbour_iceChute.gameplay.json": "f6efe0174566299f90867926cb57b9febce7e450ebb8184bbeba089cd2232b26",
-  "RptHarbour_harbourOffice.gameplay.json": "c8c6a085a0355a7c849e1d4c4841f22b92f403bdd9fef7e5636ea5247019d402",
-  "RptHarbour_netLoft.gameplay.json": "0ba5285776f7a1cde04ef4e1ae7f030aa86171588df25debf3642774350dcb81",
-  "RptHarbour_weighShed.gameplay.json": "39a8d03aaf5687a110c2ebe995b81cb790efe09aa6e65a05e25a6c2de10047db",
-  "RptHarbour_wireReel.gameplay.json": "c64c631e96d73c055d75ea6af5cfb3760bd63e65b8f7bb487ff0bfd0a15f7823"
+  "RptHarbour_deck_head.gameplay.json": "a436d16890b7181d433e7a2c41140930d055f12c7c29b2c335b7f7dd5f51c62b",
+  "RptHarbour_deck_approach.gameplay.json": "7a83c3504c190d8f6eb9c6caf2d0b2aa6c4a33d210e216414a1416ccec843b43",
+  "RptHarbour_cribFace_face.gameplay.json": "f783463d14a465ab3e7d32bfaa42bd038bfbbf5003e862ad2b8721d0058f0a7d",
+  "RptHarbour_cribFace_end.gameplay.json": "10dfe079d66fc07f0010e7ffde80ba89daf85b3df6d4d5194ead5f04f8501138",
+  "RptHarbour_cribFace_approachSide_1.gameplay.json": "7f21ca6ddcf72fd4cdd5dde3cb3931ce57039eee2f13850231c7aa348f639c9e",
+  "RptHarbour_cribFace_approachSide_2.gameplay.json": "505fd7366e45b549bc4c94f839d5f98fd5981ef643567912bb590dec916baf4c",
+  "RptHarbour_cribFace_approachSide_3.gameplay.json": "25dce17a2b900adfce2ee126a95d34547874851f922e557f0fc33ebf6d50ce9a",
+  "RptHarbour_cribFace_approachSide_4.gameplay.json": "fab88feebb7d4311870e89014d16d1ce65f382db652540a190a2e98e52bb3652",
+  "RptHarbour_cribFace_approachSide_5.gameplay.json": "c4110fb5e735440729868b03dba008a4c294de209612dca1316530705ceaa7ee",
+  "RptHarbour_cribFace_approachSide_6.gameplay.json": "336c50f7beac83538cfae897086cd32eea8f13281cbf9d3f4bd2b9e81cbcc883",
+  "RptHarbour_cribFace_approachSide_7.gameplay.json": "1c67b73f07a4d7af77af72bb76ef4f5317dba138b70b10c404e1b9da6c67db2e",
+  "RptHarbour_cribFace_approachSide_8.gameplay.json": "ae2986b6dd9d149ab798be6bd64b113653a870240c8956323dab2338f6970097",
+  "RptHarbour_cribFace_approachSide_9.gameplay.json": "8e865143e7d29c0e79cfa4a6f90b0ec783d8c7a0141e3a49de42933e26c067c7",
+  "RptHarbour_cribFace_approachSide_10.gameplay.json": "b90cb5074840fe508d585f6390b2fb17bfb12e6c0d209fdedf07e858a20b14ca",
+  "RptHarbour_cribFace_approachSide_11.gameplay.json": "924f372bc69233ea995d5bbb49175652c433e459f4733f072e24e576e7e556b2",
+  "RptHarbour_cribFace_approachSide_12.gameplay.json": "fc38a06001d6809b534774cfe45d350ab0556e2eb4fc90be09d0560dfbd438a2",
+  "RptHarbour_cribFace_approachSide_13.gameplay.json": "967a3e67ed420d9ca160ea253271ab746c6574eecf71676901a45ced672c8447",
+  "RptHarbour_cribFace_approachSide_14.gameplay.json": "1e25b115950b0a5cba71425eba466e7d18c74f46c8477af7252c8dc7171c1932",
+  "RptHarbour_cribFace_approachSide_15.gameplay.json": "7710f2b891d2b5ef71df7146b19e4dc8f08dc00a9408d1bf65cbf391057cc3e0",
+  "RptHarbour_cribFace_approachSide_16.gameplay.json": "b01084fd37c9af1c8e4dea9d878bb4462e62eb65d9c764c17771f551ae2a32bc",
+  "RptHarbour_cribFace_approachSide_17.gameplay.json": "fc76dfa6003d0432f8846a72bb0e04b78636cfd43a9211bcf2e86f4f566f5662",
+  "RptHarbour_fender_face.gameplay.json": "3f4a5ffd83fe06efb1c9946065291bbe9a74d3c56546b0181afdef893b079b85",
+  "RptHarbour_bollard.gameplay.json": "802e01604b516fc5f2f9a9c514d422d136334122dd0ba1c251c9f7f274a594f2",
+  "RptHarbour_derrick.gameplay.json": "73f4be66124163772d0a3a19709b34a149b98a41368c175400665be7a2a8bf12",
+  "RptHarbour_gearStore.gameplay.json": "ff296d2bb08eb87313e9b64acacb926f2601f1abd5f7146d55cf7674fe5077ec",
+  "RptHarbour_iceHouse.gameplay.json": "341f02bea7237d619821fef2473c8c6cf634108ef6a1fad2991072d115f2d785",
+  "RptHarbour_iceChute.gameplay.json": "e3e784905634e4123ef8d360abb1e6d70e88780b2137bc38e500679055387371",
+  "RptHarbour_harbourOffice.gameplay.json": "4aed5ea2b96eb0fcd1cf1bb1c254b44ce5abd467397fd796b5815db6e7ab9bdf",
+  "RptHarbour_netLoft.gameplay.json": "c9e72a601c47aa2d6042fcd14e98ed79a3f6e08d84861bfb2c51e251d4c790c8",
+  "RptHarbour_weighShed.gameplay.json": "4f6647812ea1103f6aec021acde55b5d1047bbf51003fea680d1328b7ed0597a",
+  "RptHarbour_wireReel.gameplay.json": "0e9fd17a264bb429e8160d41586119a21910b782e07d88c8ed722d8147f4d6be"
  }
 }

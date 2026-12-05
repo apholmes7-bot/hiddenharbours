@@ -1,6 +1,6 @@
 {
  "schema": "hidden-harbours/rpt-piece@1",
- "generatedBy": "rice-point-kit/bake.cjs, RptHarbour 1.1 (Rice Point group A, 12-05)",
+ "generatedBy": "rice-point-kit/bake.cjs, RptHarbour 1.2 (Rice Point group A, 12-05: lamp kinds)",
  "key": "RptHarbour_cribFace_approachSide_10",
  "piece": "cribFace",
  "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",

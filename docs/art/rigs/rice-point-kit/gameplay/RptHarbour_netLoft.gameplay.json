@@ -1,6 +1,6 @@
 {
  "schema": "hidden-harbours/rpt-piece@1",
- "generatedBy": "rice-point-kit/bake.cjs, RptHarbour 1.1 (Rice Point group A, 12-05)",
+ "generatedBy": "rice-point-kit/bake.cjs, RptHarbour 1.2 (Rice Point group A, 12-05: lamp kinds)",
  "key": "RptHarbour_netLoft",
  "piece": "netLoft",
  "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
@@ -137,6 +137,7 @@
      118.222,
      418.816
     ],
+    "kind": "incandescent",
     "colour": "#ffd9a0",
     "intensity": 0.55,
     "reachM": 2.6,
@@ -153,6 +154,7 @@
      159.778,
      418.816
     ],
+    "kind": "incandescent",
     "colour": "#ffd9a0",
     "intensity": 0.55,
     "reachM": 2.6,
