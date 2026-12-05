@@ -57,7 +57,7 @@
   {
    "id": "keyscene.cmb_marina_ashore",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_cmb_marina_ashore.asset",
-   "sha256Lf": "89a042fb3b8244a0ae27be2d5dae0c2daff28c59e67f22a29b49e3b3a990257c",
+   "sha256Lf": "562427274cc5e9fec719494025ada2d67d45e27903a47178a7515af85031d6f2",
    "placed": false,
    "rows": 30
   }
@@ -1316,28 +1316,28 @@
    "scene": "keyscene.cmb_marina_ashore",
    "piece": "parkedCar",
    "group": "E",
-   "drawnBy": "reused: candidates: road fleet kit (docs/art/rigs/road-fleet-kit), dually iso kit"
+   "drawnBy": "CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)"
   },
   {
    "id": "vehicle.cmb_marina_car_2",
    "scene": "keyscene.cmb_marina_ashore",
    "piece": "parkedCar",
    "group": "E",
-   "drawnBy": "reused: candidates: road fleet kit (docs/art/rigs/road-fleet-kit), dually iso kit"
+   "drawnBy": "CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)"
   },
   {
    "id": "vehicle.cmb_marina_car_3",
    "scene": "keyscene.cmb_marina_ashore",
    "piece": "parkedCar",
    "group": "E",
-   "drawnBy": "reused: candidates: road fleet kit (docs/art/rigs/road-fleet-kit), dually iso kit"
+   "drawnBy": "CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)"
   },
   {
    "id": "vehicle.cmb_marina_car_4",
    "scene": "keyscene.cmb_marina_ashore",
    "piece": "parkedCar",
    "group": "E",
-   "drawnBy": "reused: candidates: road fleet kit (docs/art/rigs/road-fleet-kit), dually iso kit"
+   "drawnBy": "CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)"
   },
   {
    "id": "prop.cmb_picnic_table_1",

@@ -21,7 +21,7 @@ MonoBehaviour:
   - Id: structure.cmb_route_house_1
     Kind: building
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: house
     State: 
     At: {x: -172, y: -232}
@@ -67,7 +67,7 @@ MonoBehaviour:
   - Id: structure.cmb_route_garage_1
     Kind: building
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: garage
     State: 
     At: {x: -172, y: -241.5}
@@ -103,10 +103,10 @@ MonoBehaviour:
   - Id: prop.cmb_route_mailbox_1
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: mailbox
     State: 
-    At: {x: -189.54, y: -230}
+    At: {x: -187.54, y: -230}
     Z: 6
     StandsOn: ground
     MountHost: 
@@ -131,13 +131,13 @@ MonoBehaviour:
     - Key: cmb.status
       Value: '"reuse"'
     - Key: cmb.reuse
-      Value: '"candidate: NineMileCreek/Shore mailbox"'
+      Value: '"NineMileCreek/Shore mailbox (NmcShorePieces mailbox), drawn through cmb-houses-kit"'
     - Key: cmb.ownerScene
       Value: '"keyscene.cmb_route_91"'
   - Id: structure.cmb_route_house_2
     Kind: building
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: house
     State: 
     At: {x: -222, y: -198}
@@ -183,7 +183,7 @@ MonoBehaviour:
   - Id: structure.cmb_route_garage_2
     Kind: building
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: garage
     State: 
     At: {x: -222, y: -207.5}
@@ -219,10 +219,10 @@ MonoBehaviour:
   - Id: prop.cmb_route_mailbox_2
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: mailbox
     State: 
-    At: {x: -198.48, y: -196}
+    At: {x: -200.48, y: -196}
     Z: 6
     StandsOn: ground
     MountHost: 
@@ -247,13 +247,13 @@ MonoBehaviour:
     - Key: cmb.status
       Value: '"reuse"'
     - Key: cmb.reuse
-      Value: '"candidate: NineMileCreek/Shore mailbox"'
+      Value: '"NineMileCreek/Shore mailbox (NmcShorePieces mailbox), drawn through cmb-houses-kit"'
     - Key: cmb.ownerScene
       Value: '"keyscene.cmb_route_91"'
   - Id: plant.cmb_route_west_1
     Kind: plant
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: hedgeRun
     State: 
     At: {x: -200.92, y: -241.24}
@@ -291,7 +291,7 @@ MonoBehaviour:
   - Id: plant.cmb_route_west_2
     Kind: plant
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: hedgeRun
     State: 
     At: {x: -208.88, y: -160.55}

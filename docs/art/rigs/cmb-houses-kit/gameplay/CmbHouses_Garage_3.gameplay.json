@@ -1,0 +1,204 @@
+{
+ "schema": "hidden-harbours/cmb-houses-piece@1",
+ "generatedBy": "cmb-houses-kit/bake.cjs, CmbHousesPieces 1.0 (2026-12-05: Group E)",
+ "key": "CmbHouses_Garage_3",
+ "piece": "garage",
+ "kind": "cmbGarage",
+ "name": "A one-bay garage",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.cmb_village"
+ ],
+ "ids": [
+  "structure.cmb_garage_3"
+ ],
+ "kitPiece": false,
+ "reuses": null,
+ "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
+ "sprite": {
+  "file": "CmbHouses_Garage_3.png",
+  "w": 186,
+  "h": 262,
+  "pivotPx": [
+   93,
+   185
+  ],
+  "pivotUnity": [
+   0.5,
+   0.293893
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": "CmbHouses_Garage_3_glow.png",
+  "rowFacings": [
+   4
+  ],
+  "drawnAt": "the rows’ own facing"
+ },
+ "size": {
+  "w": 5,
+  "d": 7,
+  "h": 4.77,
+  "floor": 0.12,
+  "basement": null,
+  "foot": [
+   -2.5,
+   2.5,
+   -3.5,
+   3.5
+  ]
+ },
+ "bounds": {
+  "e": [
+   -2.885,
+   2.885
+  ],
+  "n": [
+   -3.865,
+   3.865
+  ],
+  "z": [
+   -0.18,
+   4.285
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footprint": [
+  -2.55,
+  2.55,
+  -3.55,
+  3.55
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the garage’s walls",
+   "pts": [
+    [
+     -2.5,
+     -3.5
+    ],
+    [
+     2.5,
+     -3.5
+    ],
+    [
+     2.5,
+     3.5
+    ],
+    [
+     -2.5,
+     3.5
+    ]
+   ]
+  }
+ ],
+ "decks": [
+  {
+   "id": "slab",
+   "floor": 0.12,
+   "pts": [
+    [
+     -2.4,
+     -3.4
+    ],
+    [
+     2.4,
+     -3.4
+    ],
+    [
+     2.4,
+     3.4
+    ],
+    [
+     -2.4,
+     3.4
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -3.5,
+  "pivotYOffsetUnits": -2.25,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge, in the piece’s own frame before its facing. A row with its own SortY in the record overrides this."
+ },
+ "stations": [
+  {
+   "id": "bay",
+   "verb": "park",
+   "at": [
+    0,
+    -3.5,
+    0.12
+   ],
+   "stand": [
+    0,
+    -5
+   ],
+   "px": [
+    93,
+    254.051
+   ]
+  }
+ ],
+ "options": {
+  "c": 3
+ },
+ "boards": [],
+ "era": "rustic",
+ "light": {
+  "emitters": [
+   "win",
+   "glow"
+  ],
+  "when": "dusk to dawn (the game’s lamp rule)",
+  "lights": [
+   {
+    "at": [
+     -2.8,
+     0.675,
+     1.94
+    ],
+    "px": [
+     3.4,
+     123.56
+    ],
+    "lampKind": "incandescent",
+    "colour": "#ffc774",
+    "intensity": 0.5,
+    "reachM": 4.2,
+    "when": "night",
+    "castsShadows": true
+   }
+  ]
+ },
+ "building": {
+  "door": {
+   "at": [
+    0,
+    -3.5,
+    0.12
+   ],
+   "facing": "S",
+   "px": [
+    93,
+    254.051
+   ]
+  },
+  "glowingWindows": 5,
+  "floor": 0.12,
+  "form": "a one-bay garage, clad as its house",
+  "storeys": 1,
+  "kitchen": null,
+  "bathroom": null,
+  "forSale": null,
+  "interiorNote": "Exteriors only in this lane: the interior is not drawn."
+ }
+}

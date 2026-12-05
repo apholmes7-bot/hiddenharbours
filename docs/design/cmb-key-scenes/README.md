@@ -141,11 +141,11 @@ tones, the same three-quarter view) before a row uses it; Group A does that chec
 | Picnic tables, stop sign, store pumps | `Art/Sprites/NineMileCreek/FuelStop`, `Art/Sprites/GasStation/Iso` |
 | Cradles, keel blocks, a travel lift | `Art/Sprites/Shipyard/Iso`, `Art/Sprites/NineMileCreek/Shore/NmcShore_boatCradle.png` (the travel lift has speckle: Group A draws it new) |
 | Hulls on the hard | `Art/Sprites/NineMileCreek/Yard` (hardA, hardB, hardC) |
-| Mailboxes, hedges, stone walls, picket fences, gate piers | `Art/Sprites/NineMileCreek/Shore`, `Art/Sprites/Yard` |
+| Mailboxes, hedges, stone walls, picket fences, gate piers | `Art/Sprites/NineMileCreek/Shore`, `Art/Sprites/Yard` (Group E draws the mailbox, the picket fence and the stone wall through Nine Mile Creek's own builders; its hedge is a clipped privet, so the hedgerow is drawn new) |
 | Dock cart, flagpole | `Art/Sprites/Wharf/Decor` (the flagpole has speckle: Group A draws it new) |
-| Street lamps, a beacon | `Art/Sprites/Utility` |
+| Street lamps, a beacon | `Art/Sprites/Utility` (the street lamp has scattered single pixels: Group E draws a cobra-head lamp new) |
 | Sandstone ledges | `docs/art/rigs/rock-px-kit` (its sandstone sheets have scattered single pixels: Group D draws the point's ledges new) |
-| Roads and lanes | `docs/art/rigs/road-path-kit-v4` (the kit Nine Mile Creek's roads use) |
+| Roads and lanes | `docs/art/rigs/road-path-kit-v4` (the kit Nine Mile Creek's roads use; its baked atlases have soft edges and scattered pixels, so Group E draws flat tiling pieces) |
 
 Not found anywhere: a golf cart, a flag in its cup, tee markers, a ball washer, a lifeguard chair. Those are drawn new.
 
@@ -289,6 +289,30 @@ The north beach's pictures and the marina point's rock are baked: [`docs/art/rig
 The north beach's grassed bank is left to the ground paint. The canteen and the huts have night pictures, glass only. The
 point's bank rows stand where the plan's ground has no south-facing bank (the point is a ridge running south), so placing
 them waits on the regrade question 6 names. The records stay unplaced.
+
+## 7e. Group E, the houses and the lanes: drawn (2026-12-05)
+
+The village's, Route 91's and the fork's pictures, and the marina's parked cars, are baked:
+[`docs/art/rigs/cmb-houses-kit/`](../../art/rigs/cmb-houses-kit/README.md).
+- **Seven houses**, each different in footprint, cladding and roof line: two storey-and-a-half Capes with a kitchen ell (one
+  in blue-grey clapboard, one in cedar shingle), a gambrel in barn red, a hip-roofed bungalow, a two-storey house under a
+  hip roof with a porch across its front, a storey and a half with a steep centre gable, and a bungalow in an L. Each has
+  a one-bay garage clad and roofed as its house, and a night picture, glass only.
+- The houses follow question 2's recommendation: each lot keeps its place, and the footprints grow to 11 to 15.5 m with
+  wings, porches and a garage. The records still say 10 × 8 m; the pads' regrade in CMB2 is not done.
+- Each house is drawn at its row's facing, its door to its road. Where the road is north of a house (facing 0) the camera
+  sees its back, and beside it (facing 2 or 6) its side, so every face has its windows.
+- **The cars** follow question 12's recommendation: a boxy sedan and a station wagon of the late 1980s, two paints each, at
+  four facings. No existing vehicle fitted: Main Street's cars show full round wheels, and the road fleet has no family car.
+- **Street lamps** with a cobra head reaching over the road, the fork's **direction board** (two blank boards), the south
+  farm's **gate** shut and open, the **mailboxes**, the **picket fence and gate** and the **stone wall** (Nine Mile Creek's
+  builders), and the **hedgerows**, each cut into its straight runs that meet on a mitre.
+- **Road, lane and drive pieces** on a 7 m module, in every quarter turn: straights, bends, a tee, an end, and the road's
+  mouth for a lane to leave it; the Y at the fork is one piece. They butt both ways without a seam.
+
+The roads are not laid. The plan's roads run at their own angles, and these pieces turn in quarters, so laying Route 91,
+the road to Rocky Point and the farm lane waits on the road kit or the placement. The direction board's names wait (§6).
+The records stay unplaced.
 
 ## 8. Not this lane's
 

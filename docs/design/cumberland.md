@@ -264,3 +264,14 @@ The north beach's key scene and the marina point's rock now have their pictures,
 
 The north beach's grassed bank stays ground paint. The canteen and the huts have night pictures, glass only. The records
 stay unplaced, and no scene, save code or test gate changed.
+
+## Art Group E: the houses and the lanes (2026-12-05)
+
+The village's, Route 91's and the fork's key scenes now have their pictures, baked by [`docs/art/rigs/cmb-houses-kit/`](../art/rigs/cmb-houses-kit/README.md):
+- seven houses, each different in footprint, colour and roof line, and their garages, all with night pictures;
+- a sedan and a station wagon of the late 1980s in two paints at four facings, also parked at the marina;
+- street lamps, the fork's direction board, the farm gate, mailboxes, picket fence and gate, stone wall and hedgerows;
+- road, lane and drive pieces that tile both ways, with bends, a tee, an end, a lane mouth and the fork's Y.
+
+The roads are not laid along the plan's lines yet. The direction board stays blank. The records stay unplaced, and no
+scene, save code or test gate changed.

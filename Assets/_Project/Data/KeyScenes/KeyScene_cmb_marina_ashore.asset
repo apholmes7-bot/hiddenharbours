@@ -719,7 +719,7 @@ MonoBehaviour:
   - Id: vehicle.cmb_marina_car_1
     Kind: vehicle
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: parkedCar
     State: 
     At: {x: 210, y: -110}
@@ -746,8 +746,6 @@ MonoBehaviour:
       Value: '"E"'
     - Key: cmb.status
       Value: '"missing"'
-    - Key: cmb.reuse
-      Value: '"candidates: road fleet kit (docs/art/rigs/road-fleet-kit), dually iso kit"'
     - Key: cmb.question
       Value: '"Q12"'
     - Key: cmb.ownerScene
@@ -755,7 +753,7 @@ MonoBehaviour:
   - Id: vehicle.cmb_marina_car_2
     Kind: vehicle
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: parkedCar
     State: 
     At: {x: 216, y: -110}
@@ -782,8 +780,6 @@ MonoBehaviour:
       Value: '"E"'
     - Key: cmb.status
       Value: '"missing"'
-    - Key: cmb.reuse
-      Value: '"candidates: road fleet kit (docs/art/rigs/road-fleet-kit), dually iso kit"'
     - Key: cmb.question
       Value: '"Q12"'
     - Key: cmb.ownerScene
@@ -791,7 +787,7 @@ MonoBehaviour:
   - Id: vehicle.cmb_marina_car_3
     Kind: vehicle
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: parkedCar
     State: 
     At: {x: 222, y: -118}
@@ -818,8 +814,6 @@ MonoBehaviour:
       Value: '"E"'
     - Key: cmb.status
       Value: '"missing"'
-    - Key: cmb.reuse
-      Value: '"candidates: road fleet kit (docs/art/rigs/road-fleet-kit), dually iso kit"'
     - Key: cmb.question
       Value: '"Q12"'
     - Key: cmb.ownerScene
@@ -827,7 +821,7 @@ MonoBehaviour:
   - Id: vehicle.cmb_marina_car_4
     Kind: vehicle
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: parkedCar
     State: 
     At: {x: 228, y: -118}
@@ -854,8 +848,6 @@ MonoBehaviour:
       Value: '"E"'
     - Key: cmb.status
       Value: '"missing"'
-    - Key: cmb.reuse
-      Value: '"candidates: road fleet kit (docs/art/rigs/road-fleet-kit), dually iso kit"'
     - Key: cmb.question
       Value: '"Q12"'
     - Key: cmb.ownerScene

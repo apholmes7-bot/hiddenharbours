@@ -21,7 +21,7 @@ MonoBehaviour:
   - Id: structure.cmb_house_1
     Kind: building
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: house
     State: 
     At: {x: -120, y: -80}
@@ -67,7 +67,7 @@ MonoBehaviour:
   - Id: structure.cmb_garage_1
     Kind: building
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: garage
     State: 
     At: {x: -110.5, y: -80}
@@ -103,17 +103,17 @@ MonoBehaviour:
   - Id: prop.cmb_mailbox_1
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: mailbox
     State: 
-    At: {x: -117.8, y: -56}
+    At: {x: -117.8, y: -60.5}
     Z: 6
     StandsOn: ground
     MountHost: 
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 4
+    Dir: 0
     HasSortY: 0
     SortY: 0
     Layer: raised
@@ -131,13 +131,13 @@ MonoBehaviour:
     - Key: cmb.status
       Value: '"reuse"'
     - Key: cmb.reuse
-      Value: '"candidate: NineMileCreek/Shore mailbox (look-rule check owed)"'
+      Value: '"NineMileCreek/Shore mailbox (NmcShorePieces mailbox), drawn through cmb-houses-kit"'
     - Key: cmb.ownerScene
       Value: '"keyscene.cmb_village"'
   - Id: prop.cmb_front_fence_1
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: picketFence
     State: 
     At: {x: -124, y: -73.5}
@@ -171,7 +171,7 @@ MonoBehaviour:
   - Id: vehicle.cmb_house_car_1
     Kind: vehicle
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: parkedCar
     State: 
     At: {x: -120, y: -71}
@@ -205,7 +205,7 @@ MonoBehaviour:
   - Id: structure.cmb_house_2
     Kind: building
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: house
     State: 
     At: {x: -70, y: -64}
@@ -251,7 +251,7 @@ MonoBehaviour:
   - Id: structure.cmb_garage_2
     Kind: building
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: garage
     State: 
     At: {x: -60.5, y: -64}
@@ -287,17 +287,17 @@ MonoBehaviour:
   - Id: prop.cmb_mailbox_2
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: mailbox
     State: 
-    At: {x: -67.8, y: -43}
+    At: {x: -67.8, y: -47.5}
     Z: 6
     StandsOn: ground
     MountHost: 
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 4
+    Dir: 0
     HasSortY: 0
     SortY: 0
     Layer: raised
@@ -315,13 +315,13 @@ MonoBehaviour:
     - Key: cmb.status
       Value: '"reuse"'
     - Key: cmb.reuse
-      Value: '"candidate: NineMileCreek/Shore mailbox (look-rule check owed)"'
+      Value: '"NineMileCreek/Shore mailbox (NmcShorePieces mailbox), drawn through cmb-houses-kit"'
     - Key: cmb.ownerScene
       Value: '"keyscene.cmb_village"'
   - Id: prop.cmb_front_fence_2
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: stoneWall
     State: 
     At: {x: -74, y: -57.5}
@@ -355,7 +355,7 @@ MonoBehaviour:
   - Id: vehicle.cmb_house_car_2
     Kind: vehicle
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: parkedCar
     State: 
     At: {x: -70, y: -55}
@@ -389,7 +389,7 @@ MonoBehaviour:
   - Id: structure.cmb_house_3
     Kind: building
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: house
     State: 
     At: {x: -40, y: -16}
@@ -435,7 +435,7 @@ MonoBehaviour:
   - Id: structure.cmb_garage_3
     Kind: building
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: garage
     State: 
     At: {x: -30.5, y: -16}
@@ -471,17 +471,17 @@ MonoBehaviour:
   - Id: prop.cmb_mailbox_3
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: mailbox
     State: 
-    At: {x: -37.8, y: -38}
+    At: {x: -37.8, y: -33.5}
     Z: 6
     StandsOn: ground
     MountHost: 
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 0
+    Dir: 4
     HasSortY: 0
     SortY: 0
     Layer: raised
@@ -499,13 +499,13 @@ MonoBehaviour:
     - Key: cmb.status
       Value: '"reuse"'
     - Key: cmb.reuse
-      Value: '"candidate: NineMileCreek/Shore mailbox (look-rule check owed)"'
+      Value: '"NineMileCreek/Shore mailbox (NmcShorePieces mailbox), drawn through cmb-houses-kit"'
     - Key: cmb.ownerScene
       Value: '"keyscene.cmb_village"'
   - Id: prop.cmb_front_fence_3
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: picketFence
     State: 
     At: {x: -44, y: -22.5}
@@ -539,7 +539,7 @@ MonoBehaviour:
   - Id: vehicle.cmb_house_car_3
     Kind: vehicle
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: parkedCar
     State: 
     At: {x: -40, y: -25}
@@ -573,7 +573,7 @@ MonoBehaviour:
   - Id: structure.cmb_house_4
     Kind: building
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: house
     State: 
     At: {x: -10, y: -58}
@@ -619,7 +619,7 @@ MonoBehaviour:
   - Id: structure.cmb_garage_4
     Kind: building
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: garage
     State: 
     At: {x: -0.5, y: -58}
@@ -655,17 +655,17 @@ MonoBehaviour:
   - Id: prop.cmb_mailbox_4
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: mailbox
     State: 
-    At: {x: -7.8, y: -34.5}
+    At: {x: -7.8, y: -39}
     Z: 6
     StandsOn: ground
     MountHost: 
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 4
+    Dir: 0
     HasSortY: 0
     SortY: 0
     Layer: raised
@@ -683,13 +683,13 @@ MonoBehaviour:
     - Key: cmb.status
       Value: '"reuse"'
     - Key: cmb.reuse
-      Value: '"candidate: NineMileCreek/Shore mailbox (look-rule check owed)"'
+      Value: '"NineMileCreek/Shore mailbox (NmcShorePieces mailbox), drawn through cmb-houses-kit"'
     - Key: cmb.ownerScene
       Value: '"keyscene.cmb_village"'
   - Id: prop.cmb_front_fence_4
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: stoneWall
     State: 
     At: {x: -14, y: -51.5}
@@ -723,7 +723,7 @@ MonoBehaviour:
   - Id: vehicle.cmb_house_car_4
     Kind: vehicle
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: parkedCar
     State: 
     At: {x: -10, y: -49}
@@ -757,7 +757,7 @@ MonoBehaviour:
   - Id: structure.cmb_house_5
     Kind: building
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: house
     State: 
     At: {x: 20, y: -12}
@@ -803,7 +803,7 @@ MonoBehaviour:
   - Id: structure.cmb_garage_5
     Kind: building
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: garage
     State: 
     At: {x: 29.5, y: -12}
@@ -839,17 +839,17 @@ MonoBehaviour:
   - Id: prop.cmb_mailbox_5
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: mailbox
     State: 
-    At: {x: 22.2, y: -32}
+    At: {x: 22.2, y: -27.5}
     Z: 6
     StandsOn: ground
     MountHost: 
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 0
+    Dir: 4
     HasSortY: 0
     SortY: 0
     Layer: raised
@@ -867,13 +867,13 @@ MonoBehaviour:
     - Key: cmb.status
       Value: '"reuse"'
     - Key: cmb.reuse
-      Value: '"candidate: NineMileCreek/Shore mailbox (look-rule check owed)"'
+      Value: '"NineMileCreek/Shore mailbox (NmcShorePieces mailbox), drawn through cmb-houses-kit"'
     - Key: cmb.ownerScene
       Value: '"keyscene.cmb_village"'
   - Id: prop.cmb_front_fence_5
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: picketFence
     State: 
     At: {x: 16, y: -18.5}
@@ -907,7 +907,7 @@ MonoBehaviour:
   - Id: vehicle.cmb_house_car_5
     Kind: vehicle
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: parkedCar
     State: 
     At: {x: 20, y: -21}
@@ -1023,7 +1023,7 @@ MonoBehaviour:
   - Id: prop.cmb_street_lamp_01
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: streetLamp
     State: 
     At: {x: -174.79, y: -80.21}
@@ -1049,15 +1049,13 @@ MonoBehaviour:
     - Key: cmb.artGroup
       Value: '"E"'
     - Key: cmb.status
-      Value: '"reuse"'
-    - Key: cmb.reuse
-      Value: '"candidate: Art/Sprites/Utility/streetLamp.png (look-rule check owed)"'
+      Value: '"missing"'
     - Key: cmb.ownerScene
       Value: '"keyscene.cmb_village"'
   - Id: prop.cmb_street_lamp_02
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: streetLamp
     State: 
     At: {x: -132.31, y: -55}
@@ -1083,15 +1081,13 @@ MonoBehaviour:
     - Key: cmb.artGroup
       Value: '"E"'
     - Key: cmb.status
-      Value: '"reuse"'
-    - Key: cmb.reuse
-      Value: '"candidate: Art/Sprites/Utility/streetLamp.png (look-rule check owed)"'
+      Value: '"missing"'
     - Key: cmb.ownerScene
       Value: '"keyscene.cmb_village"'
   - Id: prop.cmb_street_lamp_03
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: streetLamp
     State: 
     At: {x: -85.42, y: -40.48}
@@ -1117,15 +1113,13 @@ MonoBehaviour:
     - Key: cmb.artGroup
       Value: '"E"'
     - Key: cmb.status
-      Value: '"reuse"'
-    - Key: cmb.reuse
-      Value: '"candidate: Art/Sprites/Utility/streetLamp.png (look-rule check owed)"'
+      Value: '"missing"'
     - Key: cmb.ownerScene
       Value: '"keyscene.cmb_village"'
   - Id: prop.cmb_street_lamp_04
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: streetLamp
     State: 
     At: {x: -37.65, y: -32.14}
@@ -1151,15 +1145,13 @@ MonoBehaviour:
     - Key: cmb.artGroup
       Value: '"E"'
     - Key: cmb.status
-      Value: '"reuse"'
-    - Key: cmb.reuse
-      Value: '"candidate: Art/Sprites/Utility/streetLamp.png (look-rule check owed)"'
+      Value: '"missing"'
     - Key: cmb.ownerScene
       Value: '"keyscene.cmb_village"'
   - Id: prop.cmb_street_lamp_05
     Kind: setPiece
     Owner: CMB3
-    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E)'
     Piece: streetLamp
     State: 
     At: {x: 10.61, y: -27.11}
@@ -1185,9 +1177,7 @@ MonoBehaviour:
     - Key: cmb.artGroup
       Value: '"E"'
     - Key: cmb.status
-      Value: '"reuse"'
-    - Key: cmb.reuse
-      Value: '"candidate: Art/Sprites/Utility/streetLamp.png (look-rule check owed)"'
+      Value: '"missing"'
     - Key: cmb.ownerScene
       Value: '"keyscene.cmb_village"'
   - Id: road.cmb_rocky_point_road
