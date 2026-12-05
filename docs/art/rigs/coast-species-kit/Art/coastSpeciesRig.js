@@ -17,6 +17,9 @@
 (function (root) {
   const F = root.FishIso2;
   if (!F) throw new Error('coastSpeciesRig: FishIso2 must load first');
+  // FLAT STEPPED TONES (owner ruling 2026-12-05: no dots of any kind): the fish rig's own FLAT_TONES decide, so what this
+  // file paints itself (the extra fins, the mottling) follows the rig: {flat:false} draws exactly as before.
+  const flatOf=(opts)=>!!(opts && opts.flat!=null ? opts.flat : (F.FLAT_TONES && F.FLAT_TONES.on));
 
   // ---- the three finfish ------------------------------------------------------------------------
   // len/girth/flat as the rig's own; mass = len x girth^2 x scale^3 x 390 x massK (FishIso2.hold),
@@ -65,13 +68,24 @@
   // A pixel is dry when its colour is exactly one of the species' ramp steps (a wet one is mixed with the
   // water and keeps the rig's tint). Mottles are 2x2 blotches hashed in cell space, a ramp step down into
   // the spot ramp; the smelt's band takes the band colour on its lit flank pixels.
-  function marks(sp, key, rgba, W, H){
+  function marks(sp, key, rgba, W, H, ft){
     const R={ back:mkRamp(sp.back), flank:mkRamp(sp.flank), belly:mkRamp(sp.belly), fin:mkRamp(sp.fin), spot:mkRamp(sp.spots||sp.back) };
     const at=rampIndex({ back:R.back, flank:R.flank }), seed=key.length*31+key.charCodeAt(0);
     const get=(i)=>rgb2hex(rgba[i*4],rgba[i*4+1],rgba[i*4+2]);
     const put=(i,hex)=>{ const [r,g,b]=hex2rgb(hex); rgba[i*4]=r; rgba[i*4+1]=g; rgba[i*4+2]=b; };
     let n=0; for (let i=0;i<W*H;i++) if (rgba[i*4+3]===255) n++;
-    if (sp.mottle){
+    if (sp.mottle && ft){
+      // flat: a blotch is a whole markW x markW block on dry back/flank pixels, never one pixel and never a crumb of a
+      // block cut by the outline, an eye or a line (a fish too small to hold a block shows its worldMark instead)
+      const m=Math.max(2, F.FLAT_TONES.markW|0), ok=(x,y)=>x<W&&y<H&&rgba[(y*W+x)*4+3]===255&&!!at[get(y*W+x)];
+      for (let by=0;by*m<H;by++) for (let bx=0;bx*m<W;bx++){ if (hsh(bx,by,seed)>=sp.mottle) continue;
+        let all=true; for (let dy=0;dy<m&&all;dy++) for (let dx=0;dx<m;dx++) if (!ok(bx*m+dx,by*m+dy)){ all=false; break; }
+        if (!all) continue;
+        let s=4; for (let dy=0;dy<m;dy++) for (let dx=0;dx<m;dx++){ const e=at[get((by*m+dy)*W+bx*m+dx)];   // one tone a blotch
+          s=Math.min(s, Math.max(0,Math.min(4,e.i-(e.name==='back'?1:0)))); }
+        for (let dy=0;dy<m;dy++) for (let dx=0;dx<m;dx++) put((by*m+dy)*W+bx*m+dx, R.spot[s]); }
+    }
+    else if (sp.mottle){
       const blob=n>=120?2:1;                           // at world scale a blotch is one pixel
       for (let y=0;y<H;y++) for (let x=0;x<W;x++){ const i=y*W+x; if (rgba[i*4+3]!==255) continue;
         const e=at[get(i)]; if (!e) continue;
@@ -124,7 +138,7 @@
   }
   function extraFins(sp, dir, opts, rgba){
     if (!sp.extraFins) return rgba;
-    const r=poseOf(sp, opts), plate=(opts.look==null?F.LOOK_DEFAULT:opts.look)==='plate', scale=r.scale;
+    const ft=flatOf(opts), r=poseOf(sp, opts), plate=(opts.look==null?F.LOOK_DEFAULT:opts.look)==='plate', scale=r.scale;
     const L=sp.len*scale, bodyLen=L*0.78*r.stretch, girth=sp.girth*scale, zf=sp.zflat||1, h=girth*0.55;
     const g = plate ? (u)=>{ const TAU=0.25, t=(u-0.28)/0.72;
         const f = u<0.28 ? 0.4+0.6*Math.sin(Math.PI/2*Math.max(-1,u/0.28)) : 1-0.78*(t>=TAU ? t-TAU/2 : t*t/(2*TAU))/(1-TAU/2);
@@ -158,13 +172,15 @@
           if (w0<-0.001||w1<-0.001||w2<-0.001) continue;
           const i=y*W+x; if (rgba[i*4+3]!==0) continue;
           const zw=w0*a.zr+w1*b.zr+w2*c.zr, bs=Math.floor(fidx);
-          let idx=bs+((fidx-bs)>BAYER_[x&3][y&3]?1:0);
-          if (fn.rays && x%2===0) idx-=1;                              // a spiny fin: its rays a step darker
+          // flat (the fish rig's FLAT_TONES): the nearer step, rays two pixels wide, the spoil even, the depth tint in steps
+          let idx=ft ? Math.round(fidx) : bs+((fidx-bs)>BAYER_[x&3][y&3]?1:0);
+          if (fn.rays && (ft ? ((x>>1)&1)===0 : x%2===0)) idx-=1;     // a spiny fin: its rays a step darker
           let [rr,gg,bb]=hex2rgb(ramp[Math.max(0,Math.min(4,idx))]), al=255;
-          if (r.spoil>0){ const mx=r.spoil*(0.40+(BAYER_[x&3][y&3]<r.spoil*0.55?0.28:0));
+          if (r.spoil>0){ const mx=r.spoil*(0.40+(ft ? r.spoil*0.55*0.28 : (BAYER_[x&3][y&3]<r.spoil*0.55?0.28:0)));
             rr=rr*(1-mx)+SPRGB_[0]*mx; gg=gg*(1-mx)+SPRGB_[1]*mx; bb=bb*(1-mx)+SPRGB_[2]*mx; }
           if (r.waterZ!=null && zw<r.waterZ-0.004 && r.anim==='shadow'){ [rr,gg,bb]=KRGB_; al=160; }
-          else if (r.waterZ!=null && zw<r.waterZ-0.004){ const dz=r.waterZ-zw, mx=Math.min(0.72,0.30+dz*0.9);
+          else if (r.waterZ!=null && zw<r.waterZ-0.004){ const dz=r.waterZ-zw, m0=Math.min(0.72,0.30+dz*0.9), WS=F.FLAT_TONES.waterStep;
+            const mx=ft ? Math.min(0.72, 0.30+Math.round((m0-0.30)/WS)*WS) : m0;
             rr=rr*(1-mx)+WRGB_[0]*mx; gg=gg*(1-mx)+WRGB_[1]*mx; bb=bb*(1-mx)+WRGB_[2]*mx; al=dz>0.35?115:160; }
           rgba[i*4]=Math.round(rr); rgba[i*4+1]=Math.round(gg); rgba[i*4+2]=Math.round(bb); rgba[i*4+3]=al;
         }
@@ -208,7 +224,7 @@
     if (!SPECIES[key] || (opts.look && opts.look!=='plate')) return out;
     const sp=SPECIES[key];
     extraFins(sp, dir, opts, out);
-    marks(sp, key, out, F.W, F.H);
+    marks(sp, key, out, F.W, F.H, flatOf(opts));
     let n=0; for (let i=0;i<F.W*F.H;i++) if (out[i*4+3]===255) n++;
     return n<WORLD_PX ? worldMark(sp, out, F.W, F.H) : out;           // the icon carries the full marks instead
   };
@@ -217,9 +233,9 @@
   // ---- the icon cell: the deck lay at icon scale, with the barbel ----------------------------------
   // Row 2, frame 0, as FishIconBuilder cuts every other icon; the tomcod's barbel is a 2 px line under
   // the chin, found as the lowest body pixel nearest the snout.
-  function iconCell(key){
+  function iconCell(key, opts){
     const sp=SPECIES[key]; if (!sp) return null;
-    const rgba=F.render(2, { species:key, rest:'deck', frame:0, scale:ICON[key] });
+    const rgba=F.render(2, Object.assign({ species:key, rest:'deck', frame:0, scale:ICON[key] }, opts && opts.flat!=null ? { flat:!!opts.flat } : {}));
     if (sp.band) band(sp, rgba, F.W, F.H);
     if (sp.barbel){
       const W=F.W, H=F.H; let sx=-1, sy=-1;

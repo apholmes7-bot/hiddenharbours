@@ -519,6 +519,46 @@
       if(!S){S=occMap(mdl.faces,L,mdl.sunRes);if(mdl.sun.size>12)mdl.sun.delete(mdl.sun.keys().next().value);mdl.sun.set(key,S);}return S;}
     // phase 2: the cap was 4, which left grazing roof planes striped (shadow acne); slope-scaled to 12 with a normal offset
     const sunBias=nl=>.03+.045*Math.min(12,Math.sqrt(Math.max(0,1-nl*nl))/Math.max(nl,.05)), sunOff=nl=>.03+.09*(1-nl);
+    /* 12-05 ruling: no dots of any kind, flat stepped tones only. A frame lights flat when its rig asks (o.flatLight,
+       else fr.flatLight: the houses' live look sets it, their {flat:false} clears it); the unlit channel and rigs that
+       do not ask keep the old picture byte for byte. Flat light: the sun test and the sky visibility are
+       averaged over a small window of the same face (radius smoothR px; the sun is a majority vote), so a shadow is a
+       solid shape with a stepped edge, not a scatter of map cells; the random wet glint is off; then a cleanup walks
+       the lit picture in place: a pixel unlike all four side neighbours takes the tone they share most unless it
+       continues a diagonal line, a pixel inside a checker field is a dot too, a one-pixel bump or notch on a straight
+       tone edge joins the side it sticks into, and a speck under minShape px joins what surrounds it (on the
+       silhouette, under edgeShape px: it takes the tone of the opaque pixels beside it). Coverage never moves, only
+       tones, and glowing emitters are never changed. */
+    const FLAT_LIGHT={on:true,smoothR:2,passes:3,checkerCorners:3,bumps:true,minShape:4,edgeShape:3,glint:false};
+    const flatAsked=(fr,o)=>FLAT_LIGHT.on&&(o.flatLight!=null?!!o.flatLight:!!fr.flatLight);
+    function flatClean(out,a,keep,W,H){
+      const N=W*H,c=new Int32Array(N);
+      for(let i=0;i<N;i++)c[i]=a[i]?((out[i*4]<<16)|(out[i*4+1]<<8)|out[i*4+2])+1:0;
+      const n4=[0,0,0,0],d4=[0,0,0,0],FLANK=[[0,1],[2,3],[0,2],[1,3]],FAR=[[2,3],[0,1],[1,3],[0,2]];
+      for(let pass=0;pass<FLAT_LIGHT.passes;pass++){let changed=0;
+        for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x,v=c[i];if(!v||keep[i])continue;
+          n4[0]=c[i-W];n4[1]=c[i+W];n4[2]=c[i-1];n4[3]=c[i+1];if(!n4[0]||!n4[1]||!n4[2]||!n4[3])continue;
+          d4[0]=c[i-W-1];d4[1]=c[i-W+1];d4[2]=c[i+W-1];d4[3]=c[i+W+1];
+          let same=0,k=-1;for(let j=0;j<4;j++)if(n4[j]===v){same++;k=j;}
+          let to=0;
+          if(same===0){let corners=0;for(let j=0;j<4;j++)if(d4[j]===v)corners++;
+            if(corners===0||corners>=FLAT_LIGHT.checkerCorners){let best=n4[0],bn=0;
+              for(let j=0;j<4;j++){let n=0;for(let m=0;m<4;m++)if(n4[m]===n4[j])n++;if(n>bn){bn=n;best=n4[j];}}to=best;}}
+          else if(same===1&&FLAT_LIGHT.bumps){const ot=[0,1,2,3].filter(j=>j!==k),q=n4[ot[0]];
+            if(n4[ot[1]]===q&&n4[ot[2]]===q&&d4[FLANK[k][0]]===v&&d4[FLANK[k][1]]===v&&d4[FAR[k][0]]===q&&d4[FAR[k][1]]===q)to=q;}
+          if(to&&to!==v){c[i]=to;changed++;}}
+        if(!changed)break;}
+      // a speck (eight-connected, so a diagonal line is one shape) under minShape px joins its surround
+      if(FLAT_LIGHT.minShape>1){const seen=new Uint8Array(N),comp=[],cnt=new Map();
+        for(let s=0;s<N;s++){if(!c[s]||seen[s]||keep[s])continue;const v=c[s];comp.length=0;comp.push(s);seen[s]=1;
+          for(let h=0;h<comp.length;h++){const i=comp[h],x=i%W,y=(i-x)/W;
+            for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=W||ny>=H)continue;const j=ny*W+nx;if(!seen[j]&&!keep[j]&&c[j]===v){seen[j]=1;comp.push(j);}}}
+          if(comp.length>=FLAT_LIGHT.minShape)continue;cnt.clear();let open=false;
+          for(const i of comp){const x=i%W,y=(i-x)/W;
+            for(const [dx,dy]of [[0,-1],[0,1],[-1,0],[1,0]]){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=W||ny>=H){open=true;continue;}const j=ny*W+nx,q=c[j];if(!q)open=true;else if(q!==v&&!keep[j])cnt.set(q,(cnt.get(q)||0)+1);}}
+          if((open&&comp.length>=FLAT_LIGHT.edgeShape)||!cnt.size)continue;let best=0,bn=0;for(const [q,n]of cnt)if(n>bn){bn=n;best=q;}for(const i of comp)c[i]=best;}}
+      for(let i=0;i<N;i++)if(c[i]&&!keep[i]){const q=c[i]-1;out[i*4]=q>>16&255;out[i*4+1]=q>>8&255;out[i*4+2]=q&255;}
+    }
     /* o.emit(name) -> 0..1 glow for each emitter; o.lights [{p:[x,y,z] model m, c:'#hex', I, r}] warm point lamps */
     function relight(fr,sky,o){
       o=o||{};sky=sky||REF_SKY;const gb=fr.gb,W=fr.W,H=fr.H,N=W*H,MA=fr.MA,out=new Uint8ClampedArray(N*4),unlit=sky.grade===false&&!sky.sunI;
@@ -537,24 +577,32 @@
           for(let k=0;k<3;k++){r[k]+=(ac[k]-r[k])*ta*(1-wq*.3);r[k]+=(kc[k]-r[k])*tk;r[k]*=1-wd;if(sky.wa)r[k]+=(wc[k]-r[k])*sky.wa*(1-wq*.35);if(fq)r[k]+=(fc[k]-r[k])*fq*.17;}}
         if(wq&&lcol.length){const L=lcol[li%lcol.length],t=[0,.2,.36,.5][wq];for(let k=0;k<3;k++)r[k]+=(L[k]-r[k])*t;}
         c=[clamp(Math.round(r[0]),0,255),clamp(Math.round(r[1]),0,255),clamp(Math.round(r[2]),0,255)];cache.set(key,c);return c;};
-      const E=new Float32Array(N),EL=new Float32Array(N),LI=new Uint8Array(N),LT=new Uint8Array(N);
-      for(let i=0;i<N;i++){if(!gb.a[i])continue;const nx=gb.nx[i],ny=gb.ny[i],nz=gb.nz[i],X=gb.X[i],Y=gb.Y[i],Z=gb.Z[i],sv=fr.sv[i]/255,nl=nx*Ll[0]+ny*Ll[1]+nz*Ll[2];
-        const so=nl>0?sunOff(nl):0,vis=SM&&nl>0?litIn(SM,X+nx*so,Y+ny*so,Z+nz*so,sunBias(nl)):0,sun=sunI*(nl>0?Math.pow(nl,1.25)*Math.min(1,nl/.14):0)*vis;
+      const E=new Float32Array(N),EL=new Float32Array(N),LI=new Uint8Array(N),LT=new Uint8Array(N),ft=!unlit&&flatAsked(fr,o);
+      let VS=null,SVs=null;
+      if(ft&&FLAT_LIGHT.smoothR>0){const V=new Uint8Array(N),r=FLAT_LIGHT.smoothR;VS=new Uint8Array(N);SVs=new Float32Array(N);
+        if(SM)for(let i=0;i<N;i++){if(!gb.a[i])continue;const nx=gb.nx[i],ny=gb.ny[i],nz=gb.nz[i],nl=nx*Ll[0]+ny*Ll[1]+nz*Ll[2];
+          if(nl>0){const so=sunOff(nl);V[i]=litIn(SM,gb.X[i]+nx*so,gb.Y[i]+ny*so,gb.Z[i]+nz*so,sunBias(nl));}}
+        for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(!gb.a[i])continue;const id=gb.fid[i];let n=0,sv=0,ss=0;
+          for(let dy=-r;dy<=r;dy++){const yy=y+dy;if(yy<0||yy>=H)continue;for(let dx=-r;dx<=r;dx++){const xx=x+dx;if(xx<0||xx>=W)continue;const j=yy*W+xx;if(!gb.a[j]||gb.fid[j]!==id)continue;n++;sv+=V[j];ss+=fr.sv[j];}}
+          VS[i]=sv*2>=n?1:0;SVs[i]=ss/n;}}
+      for(let i=0;i<N;i++){if(!gb.a[i])continue;const nx=gb.nx[i],ny=gb.ny[i],nz=gb.nz[i],X=gb.X[i],Y=gb.Y[i],Z=gb.Z[i],sv=(SVs?SVs[i]:fr.sv[i])/255,nl=nx*Ll[0]+ny*Ll[1]+nz*Ll[2];
+        const so=nl>0?sunOff(nl):0,vis=SM&&nl>0?(VS?VS[i]:litIn(SM,X+nx*so,Y+ny*so,Z+nz*so,sunBias(nl))):0,sun=sunI*(nl>0?Math.pow(nl,1.25)*Math.min(1,nl/.14):0)*vis;
         const ind=IB&&X>=IB[0]&&X<=IB[1]&&Y>=IB[2]&&Y<=IB[3]&&Z>-.02,sK=ind?IB[4]:1,kK=ind?IB[5]:1;   // o.indoor: inside a room the sun is a window's, the sky a soft fill
         E[i]=(.36*skyI*kK*(.30+.70*sv)*(.45+.55*Math.max(0,nz))+sun*sK+gB*(.5-.5*nz)*(.5+.5*sv))*expo;LT[i]=sun*sK>.22?1:0;
         if(lamps.length){let s=0,best=0,bi=0;for(let k=0;k<lamps.length;k++){const l=lamps[k],dx=l.p[0]-X,dy=l.p[1]-Y,dz=l.p[2]-Z,d2=dx*dx+dy*dy+dz*dz,r=l.r||3;if(d2>r*r)continue;
             const d=Math.sqrt(d2)||1e-3,ndl=(nx*dx+ny*dy+nz*dz)/d;if(ndl<=0.02)continue;const q=1-d/r,v=l.I*(.35+.65*ndl)*q*q;s+=v;if(v>best){best=v;bi=k;}}
           EL[i]=s;LI[i]=bi;}}
+      const KEEP=ft?new Uint8Array(N):null;
       for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(!gb.a[i])continue;
         const m=MA[gb.mi[i]],nz=gb.nz[i],Z=gb.Z[i],ek=gb.em[i],el=ek?elv[ek]:0;let o4=i*4,c;
-        if(el>.04){const f=fr.mdl.faces[gb.fid[i]],R=f.fire?FIRE:WARM,j=clamp(1+Math.round(el*2.6)+gb.sb[i]+(gb.sb[i]>0?1:0),0,5);c=R[j];
+        if(el>.04){if(KEEP)KEEP[i]=1;const f=fr.mdl.faces[gb.fid[i]],R=f.fire?FIRE:WARM,j=clamp(1+Math.round(el*2.6)+gb.sb[i]+(gb.sb[i]>0?1:0),0,5);c=R[j];
           if(fog>.01){const k2=fog*.25;c=[c[0]+(fc[0]-c[0])*k2,c[1]+(fc[1]-c[1])*k2,c[2]+(fc[2]-c[2])*k2];}
           out[o4]=c[0];out[o4+1]=c[1];out[o4+2]=c[2];out[o4+3]=255;continue;}
         const tot=E[i]+EL[i],db=unlit?0:faceBand(tot),lit=LT[i];let pid=gb.mi[i],bi=m.base+gb.sb[i]+db,spc=0,wk=0,wq=0;
         const dd=gb.d[i];let crev=false;
         if(x>0&&gb.a[i-1]&&dd-gb.d[i-1]>.16)crev=true;else if(x<W-1&&gb.a[i+1]&&dd-gb.d[i+1]>.16)crev=true;else if(y>0&&gb.a[i-W]&&dd-gb.d[i-W]>.16)crev=true;else if(y<H-1&&gb.a[i+W]&&dd-gb.d[i+W]>.16)crev=true;
         if(crev&&!unlit)bi-=1;
-        if(!unlit&&wet>.02){const wp=wet*m.por;wk=wp>.21?2:wp>.06?1:0;if(wet>.3&&lit&&nz>.5&&bi>=m.base+1&&hsh(x,y,7,17)<wet*m.gloss*.35)spc=2;}
+        if(!unlit&&wet>.02){const wp=wet*m.por;wk=wp>.21?2:wp>.06?1:0;if(wet>.3&&lit&&nz>.5&&bi>=m.base+1&&(!ft||FLAT_LIGHT.glint)&&hsh(x,y,7,17)<wet*m.gloss*.35)spc=2;}
         if(cover&&m.hold>0&&nz>.3&&fr.sv[i]>46){const e=.60*vn3(gb.X[i]*1.6,gb.Y[i]*1.6,Z*1.6,17)+.34*vn3(gb.X[i]*5.5,gb.Y[i]*5.5,Z*5.5,29)+(1-nz)*1.4+(1-fr.sv[i]/255)*.7+(1-m.hold)*.6;
           const k2=(e+.12)/1.3;if(k2<1&&Math.ceil(k2*254)<=snowK){pid=P0;bi=3+db+(nz>.9?1:0)-(fr.sv[i]<115?1:0);wk=0;spc=0;}}
         if(backlit&&pid!==P0&&nz>.25){const edge=(x===0||!gb.a[i-1])||(x===W-1||!gb.a[i+1])||(y===0||!gb.a[i-W]);
@@ -562,6 +610,7 @@
         if(EL[i]>.02){const wf=EL[i]/(tot+1e-6);wq=wf>.62?3:wf>.36?2:wf>.14?1:0;}
         let fq=0;if(fog>.01){const hf=clamp(Z/9,0,1);fq=Math.round(clamp(fog*(.62+.38*(1-hf)),0,1)*4);}
         c=colour(pid,Math.max(0,bi),lit,fq,spc,wk,wq,LI[i]);out[o4]=c[0];out[o4+1]=c[1];out[o4+2]=c[2];out[o4+3]=255;}
+      if(ft)flatClean(out,gb.a,KEEP,W,H);
       if(o.outline){const k=h2r(KEYLINE),a=gb.a;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(a[i])continue;
         if((x>0&&a[i-1])||(x<W-1&&a[i+1])||(y>0&&a[i-W])||(y<H-1&&a[i+W])){out[i*4]=k[0];out[i*4+1]=k[1];out[i*4+2]=k[2];out[i*4+3]=255;}}}
       return out;
@@ -603,7 +652,7 @@
       if(o.time!=null&&WS)return WS.at({time:o.time,cloud:o.cloud,rain:o.rain,fog:o.fog,snow:o.snow,wind:o.wind});
       if(o.time!=null){const k=clockNeed(o.time);return Object.assign({},k>=0.5?NIGHT_SKY:REF_SKY,{time:+o.time,need:+k.toFixed(3)});}
       if(o.night)return NIGHT_SKY;return REF_SKY;}
-    return {REF_SKY,NIGHT_SKY,UNLIT_SKY,KEYLINE,WARM,FIRE,SKYD,faceBand,model,frame,relight,castShadow,shadeAt,view,toLocal,unproj,occMap,litIn,lampNeed,skyOf,dirOf,toView};
+    return {REF_SKY,NIGHT_SKY,UNLIT_SKY,KEYLINE,WARM,FIRE,SKYD,FLAT_LIGHT,faceBand,model,frame,relight,castShadow,shadeAt,view,toLocal,unproj,occMap,litIn,lampNeed,skyOf,dirOf,toView};
   })();
 
   root.CoastalPass={enabled:true,version:'3.2.0',PALETTE,TUNING,ROOMS,apply,cottagePlan,cottageStair,light};
