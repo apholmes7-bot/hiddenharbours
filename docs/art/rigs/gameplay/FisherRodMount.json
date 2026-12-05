@@ -2,7 +2,7 @@
  "build": "fisher",
  "derivedFromRigSha256": {
   "characterIsoRig.js": "7799e1e73d2a97fc28decf8e986b6cedac07101ce63006c8cb99fd49057c3c3a",
-  "rodIsoRig.js": "befc9c0cf2e1e4b61cf2a2c8b5e55999c6fdc241ac7377c35423902e6ba1d116"
+  "rodIsoRig.js": "86b2dcdbe2f9bb1cb19731097def9a4eee9ce6860f6e8aaea3b2bbf3b2e85402"
  },
  "order": [
   "N",

@@ -398,6 +398,7 @@ MonoBehaviour:
     - down
     - up
     ParentSlot: 
+  FlatTones: 1
 --- !u!43 &6881037886687561519
 Mesh:
   m_ObjectHideFlags: 0
