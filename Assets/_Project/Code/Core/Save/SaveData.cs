@@ -571,6 +571,27 @@ namespace HiddenHarbours.Core
         /// (<see cref="RelationshipSaveRows"/>). Older saves start with none: everyone stands as seeded.
         /// </summary>
         public List<RelationshipPairDto> RelationshipPairs = new();
+
+        // ---- save v30: what he carries, and what he set down on a deck -------------------------------
+        // ONE bump carrying exactly these two lists. Where a thing is (in which hand, on which deck spot)
+        // and what is in it is something the player did, which cannot be recomputed. Rows in SaveRowsV30.cs.
+
+        /// <summary>
+        /// <b>What is in each player's hands</b>, one row per occupied hand (a two-handed thing is one row for
+        /// both): the kind, the placed thing's authored id, the hand, and its contents (a pail's catch, a can's
+        /// litres, a held catch). Written by the hands just before a save (<see cref="SaveSnapshotting"/>) and
+        /// put back on load. Added in v30 (<see cref="CarriedItemRows"/>). Older saves start with none: his
+        /// hands are empty and every placed thing is at its scene spot. The shopping bag keeps its own rows.
+        /// </summary>
+        public List<HeldItemDto> HeldItems = new();
+
+        /// <summary>
+        /// <b>What stands on each boat's deck</b>, one row per thing: the deck, the kind, the placed thing's
+        /// authored id, its deck spot in rig metres, its bearing off the bow, and its contents. Written by the
+        /// deck when something is set down or lifted and just before a save, and put back on load. Added in v30
+        /// (<see cref="CarriedItemRows"/>). Older saves start with none.
+        /// </summary>
+        public List<DeckItemDto> DeckItems = new();
     }
 
     /// <summary>
