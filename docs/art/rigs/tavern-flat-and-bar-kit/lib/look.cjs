@@ -14,8 +14,18 @@
      4. LONE     last, any pixel whose four neighbours are all opaque and all one other colour takes that colour (the check's
                  own definition of noise). Deliberate details are drawn two pixels or more, so this only ever eats speckle and
                  the one-pixel stair steps a diagonal facing makes of a seam.
-   No pixel gains a colour its face (or, in 4, its neighbours) did not already carry in this render. Deterministic. */
-const TUNING = { thinPx: 6, thinRadius: 2, blobPx: 4, passes: 3 };
+     5. DOTS     then any inside pixel that shares its colour with none of its eight neighbours (a knob, a bottle cap or a seam
+                 step left one pixel big by a diagonal facing) takes its neighbours' colour: no single pixel carries texture.
+                 4 and 5 run in turn until neither changes a pixel (one can leave the other a pixel to clear).
+   LETTERS (settled rule 6, one art pixel per pixel) are spared 4 and 5: a sign's painted letters (faces tagged TUNING.letterTags)
+   keep their one-pixel counters, since the hole in a 3 x 5 A, B or R is one pixel by design, not texture.
+   No pixel gains a colour its face (or, in 4 and 5, its neighbours) did not already carry in this render. Deterministic. */
+const TUNING = { thinPx: 6, thinRadius: 2, blobPx: 4, passes: 3, letterTags: ['px.chalk.board'] };
+
+/* which pixels of a render are a sign's letters (1) */
+function letterMask(r) { const N = r.w * r.h, m = new Uint8Array(N), gb = r.fr.gb, faces = r.fr.mdl.faces, tags = r.fr.mdl.TAGS;
+  for (let i = 0; i < N; i++) { const f = gb.fid[i]; if (f < 0 || !r.rgba[i * 4 + 3]) continue; const t = tags[faces[f].ti] || ''; if (TUNING.letterTags.some((l) => t === l || t.startsWith(l + '.'))) m[i] = 1; }
+  return m; }
 
 function flatten(r) {
   const W = r.w, H = r.h, px = r.rgba, fr = r.fr, gb = fr.gb, faces = fr.mdl.faces, tags = fr.mdl.TAGS, N = W * H;
@@ -57,15 +67,43 @@ function flatten(r) {
       if (bn * 2 < tot) continue;
       for (const i of comp) put(i, best); did += comp.length; }
     changed += did; if (!did) break; }
-  changed += despeckle(r);
+  const keep = letterMask(r);
+  for (let round = 0; round < 6; round++) { const n = despeckle(r, keep) + undot(r, keep); changed += n; if (!n) break; }
   return changed;
 }
 
+/* 5. DOTS (settled rule 1: no single pixel as texture): a pixel inside the picture (its four neighbours opaque) that shares its
+   colour with none of its eight neighbours takes the commonest colour of its four neighbours (ties: of its eight, then the
+   lowest value). Repeated until none is left: two dots side by side can each take the other's old colour. */
+function undot(im, keep) { let total = 0; for (let pass = 0; pass < 6; pass++) { const n = undotPass(im, keep); total += n; if (!n) break; } return total; }
+function undotPass(im, keep) {
+  const W = im.w, H = im.h, px = im.rgba, N = W * H, col = new Int32Array(N); let n = 0;
+  for (let i = 0; i < N; i++) col[i] = px[i * 4 + 3] ? (px[i * 4] << 16 | px[i * 4 + 1] << 8 | px[i * 4 + 2]) : -1;
+  const src = col.slice();
+  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x, c = src[i]; if (c < 0) continue;
+    if (keep && keep[i]) continue;
+    const n4 = [i - 1, i + 1, i - W, i + W], n8 = n4.concat([i - W - 1, i - W + 1, i + W - 1, i + W + 1]);
+    if (n4.some((j) => src[j] < 0) || n8.some((j) => src[j] === c)) continue;
+    const v4 = new Map(), v8 = new Map(); for (const j of n4) v4.set(src[j], (v4.get(src[j]) || 0) + 1); for (const j of n8) if (src[j] >= 0) v8.set(src[j], (v8.get(src[j]) || 0) + 1);
+    let best = -1, b4 = -1, b8 = -1; for (const [k, m] of v4) { const m8 = v8.get(k) || 0; if (m > b4 || (m === b4 && (m8 > b8 || (m8 === b8 && k < best)))) { best = k; b4 = m; b8 = m8; } }
+    col[i] = best; px[i * 4] = best >> 16; px[i * 4 + 1] = (best >> 8) & 255; px[i * 4 + 2] = best & 255; n++; }
+  return n;
+}
+/* how many dots a picture still has (the check's measure): inside pixels sharing their colour with none of their eight neighbours,
+   letters (keep) aside */
+function dots(im, keep) {
+  const W = im.w, H = im.h, px = im.rgba; let n = 0; const same = (a, b) => px[a] === px[b] && px[a + 1] === px[b + 1] && px[a + 2] === px[b + 2];
+  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = (y * W + x) * 4; if (!px[i + 3] || (keep && keep[i / 4])) continue;
+    const n4 = [i - 4, i + 4, i - W * 4, i + W * 4], n8 = n4.concat([i - W * 4 - 4, i - W * 4 + 4, i + W * 4 - 4, i + W * 4 + 4]);
+    if (n4.some((j) => !px[j + 3])) continue; if (!n8.some((j) => px[j + 3] && same(i, j))) n++; }
+  return n;
+}
+
 /* 4. a pixel whose four neighbours are opaque and one other colour takes that colour; repeated until none is left */
-function despeckle(im) {
+function despeckle(im, keep) {
   const W = im.w, H = im.h, px = im.rgba; let total = 0;
   for (let pass = 0; pass < 6; pass++) { let n = 0;
-    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = (y * W + x) * 4; if (!px[i + 3]) continue;
+    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = (y * W + x) * 4; if (!px[i + 3] || (keep && keep[i / 4])) continue;
       const nb = [i - 4, i + 4, i - W * 4, i + W * 4]; if (nb.some(j => !px[j + 3])) continue;
       const a = nb[0]; if (!nb.every(j => px[j] === px[a] && px[j + 1] === px[a + 1] && px[j + 2] === px[a + 2])) continue;
       if (px[i] === px[a] && px[i + 1] === px[a + 1] && px[i + 2] === px[a + 2]) continue;
@@ -74,12 +112,12 @@ function despeckle(im) {
   return total;
 }
 
-/* how many lone pixels a picture still has (the check's measure) */
-function lonePixels(im) {
+/* how many lone pixels a picture still has (the check's measure), letters (keep) aside */
+function lonePixels(im, keep) {
   const W = im.w, H = im.h, px = im.rgba; let n = 0;
-  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = (y * W + x) * 4; if (!px[i + 3]) continue;
+  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = (y * W + x) * 4; if (!px[i + 3] || (keep && keep[i / 4])) continue;
     const nb = [i - 4, i + 4, i - W * 4, i + W * 4]; if (nb.some(j => !px[j + 3])) continue; const a = nb[0];
     if (nb.every(j => px[j] === px[a] && px[j + 1] === px[a + 1] && px[j + 2] === px[a + 2]) && !(px[i] === px[a] && px[i + 1] === px[a + 1] && px[i + 2] === px[a + 2])) n++; }
   return n;
 }
-module.exports = { TUNING, flatten, despeckle, lonePixels };
+module.exports = { TUNING, flatten, letterMask, despeckle, undot, dots, lonePixels };

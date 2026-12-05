@@ -1,18 +1,18 @@
 {
   "schema": "hidden-harbours/tavern-furniture-sheets@1",
-  "generatedBy": "TavernFurniture 1.0.0",
+  "generatedBy": "TavernFurniture 1.1.0",
   "kit": "docs/art/rigs/tavern-flat-and-bar-kit",
   "pixelsPerMetre": 32,
   "elevationDeg": 40,
   "facings": 8,
   "frameOrder": "frame k shows rig dir (8 - k) % 8 (clockwise); each frame keeps its own pivot",
-  "glow": "a _glow sheet holds only the pixels a lit lamp changes; show it over the day sheet when the lamp is on",
+  "lamps": "drawn unlit; the game lights each lamp at its light point (piece metres; pixels per frame from the cell top-left)",
   "pieces": [
     {
       "key": "diningTable",
       "id": "prop.tavern_dining_table",
       "sheet": "SetPiece_tavern_diningTable.png",
-      "glow": null,
+      "light": null,
       "cell": [
         48,
         48
@@ -65,7 +65,7 @@
       "key": "diningChair",
       "id": "prop.tavern_dining_chair",
       "sheet": "SetPiece_tavern_diningChair.png",
-      "glow": null,
+      "light": null,
       "cell": [
         22,
         37
@@ -118,7 +118,7 @@
       "key": "wardrobe",
       "id": "prop.tavern_wardrobe",
       "sheet": "SetPiece_tavern_wardrobe.png",
-      "glow": null,
+      "light": null,
       "cell": [
         43,
         75
@@ -171,7 +171,7 @@
       "key": "bookshelf",
       "id": "prop.tavern_bookshelf",
       "sheet": "SetPiece_tavern_bookshelf.png",
-      "glow": null,
+      "light": null,
       "cell": [
         34,
         69
@@ -224,7 +224,7 @@
       "key": "writingDesk",
       "id": "prop.tavern_writing_desk",
       "sheet": "SetPiece_tavern_writingDesk.png",
-      "glow": null,
+      "light": null,
       "cell": [
         40,
         43
@@ -277,7 +277,7 @@
       "key": "coatStand",
       "id": "prop.tavern_coat_stand",
       "sheet": "SetPiece_tavern_coatStand.png",
-      "glow": null,
+      "light": null,
       "cell": [
         20,
         56
@@ -330,7 +330,7 @@
       "key": "braidedRug",
       "id": "prop.tavern_braided_rug",
       "sheet": "SetPiece_tavern_braidedRug.png",
-      "glow": null,
+      "light": null,
       "cell": [
         66,
         43
@@ -383,7 +383,7 @@
       "key": "woodBox",
       "id": "prop.tavern_wood_box",
       "sheet": "SetPiece_tavern_woodBox.png",
-      "glow": null,
+      "light": null,
       "cell": [
         28,
         29
@@ -436,7 +436,7 @@
       "key": "pictureSchooner",
       "id": "prop.tavern_picture_schooner",
       "sheet": "SetPiece_tavern_pictureSchooner.png",
-      "glow": null,
+      "light": null,
       "cell": [
         18,
         22
@@ -447,15 +447,15 @@
           6
         ],
         [
-          9,
+          8,
           6
         ],
         [
-          9,
+          8,
           6
         ],
         [
-          9,
+          8,
           5
         ],
         [
@@ -477,7 +477,7 @@
       ],
       "size": {
         "w": 0.5,
-        "d": 0.03,
+        "d": 0.06,
         "h": 1.75
       },
       "mount": "wall",
@@ -489,7 +489,7 @@
       "key": "pictureHarbour",
       "id": "prop.tavern_picture_harbour",
       "sheet": "SetPiece_tavern_pictureHarbour.png",
-      "glow": null,
+      "light": null,
       "cell": [
         22,
         25
@@ -504,7 +504,7 @@
           8
         ],
         [
-          11,
+          10,
           8
         ],
         [
@@ -530,7 +530,7 @@
       ],
       "size": {
         "w": 0.625,
-        "d": 0.03,
+        "d": 0.06,
         "h": 1.76
       },
       "mount": "wall",
@@ -542,7 +542,7 @@
       "key": "pictureLighthouse",
       "id": "prop.tavern_picture_lighthouse",
       "sheet": "SetPiece_tavern_pictureLighthouse.png",
-      "glow": null,
+      "light": null,
       "cell": [
         12,
         20
@@ -557,7 +557,7 @@
           4
         ],
         [
-          6,
+          5,
           4
         ],
         [
@@ -569,7 +569,7 @@
           4
         ],
         [
-          6,
+          7,
           4
         ],
         [
@@ -577,13 +577,13 @@
           4
         ],
         [
-          6,
+          7,
           4
         ]
       ],
       "size": {
         "w": 0.313,
-        "d": 0.03,
+        "d": 0.06,
         "h": 1.78
       },
       "mount": "wall",
@@ -595,7 +595,47 @@
       "key": "floorLamp",
       "id": "prop.tavern_floor_lamp",
       "sheet": "SetPiece_tavern_floorLamp.png",
-      "glow": "SetPiece_tavern_floorLamp_glow.png",
+      "light": {
+        "at": [
+          0,
+          0,
+          1.36
+        ],
+        "pixels": [
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            8
+          ]
+        ]
+      },
       "cell": [
         16,
         46
@@ -648,7 +688,47 @@
       "key": "tableLampBrass",
       "id": "prop.tavern_table_lamp_brass",
       "sheet": "SetPiece_tavern_tableLampBrass.png",
-      "glow": "SetPiece_tavern_tableLampBrass_glow.png",
+      "light": {
+        "at": [
+          0,
+          0,
+          0.38
+        ],
+        "pixels": [
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            5
+          ]
+        ]
+      },
       "cell": [
         10,
         18
@@ -701,7 +781,47 @@
       "key": "tableLampJar",
       "id": "prop.tavern_table_lamp_jar",
       "sheet": "SetPiece_tavern_tableLampJar.png",
-      "glow": "SetPiece_tavern_tableLampJar_glow.png",
+      "light": {
+        "at": [
+          0,
+          0,
+          0.33
+        ],
+        "pixels": [
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            5
+          ]
+        ]
+      },
       "cell": [
         12,
         16
@@ -754,7 +874,7 @@
       "key": "dartboard",
       "id": "prop.tavern_dartboard",
       "sheet": "SetPiece_tavern_dartboard.png",
-      "glow": null,
+      "light": null,
       "cell": [
         42,
         43
@@ -807,7 +927,7 @@
       "key": "wallClock",
       "id": "prop.tavern_wall_clock",
       "sheet": "SetPiece_tavern_wallClock.png",
-      "glow": null,
+      "light": null,
       "cell": [
         14,
         21
@@ -860,7 +980,7 @@
       "key": "chalkboard",
       "id": "prop.tavern_chalkboard",
       "sheet": "SetPiece_tavern_chalkboard.png",
-      "glow": null,
+      "light": null,
       "cell": [
         58,
         74
@@ -875,20 +995,20 @@
           19
         ],
         [
-          29,
-          19
-        ],
-        [
           28,
           19
         ],
         [
+          28,
+          18
+        ],
+        [
           29,
           19
         ],
         [
           29,
-          19
+          18
         ],
         [
           29,
@@ -901,7 +1021,7 @@
       ],
       "size": {
         "w": 1.75,
-        "d": 0.04,
+        "d": 0.05,
         "h": 2.38
       },
       "mount": "wall",
@@ -913,7 +1033,7 @@
       "key": "backBar",
       "id": "prop.tavern_back_bar",
       "sheet": "SetPiece_tavern_backBar.png",
-      "glow": null,
+      "light": null,
       "cell": [
         82,
         107
@@ -966,7 +1086,7 @@
       "key": "pubTable",
       "id": "prop.tavern_pub_table",
       "sheet": "SetPiece_tavern_pubTable.png",
-      "glow": null,
+      "light": null,
       "cell": [
         25,
         34
@@ -1019,7 +1139,7 @@
       "key": "pubStool",
       "id": "prop.tavern_pub_stool",
       "sheet": "SetPiece_tavern_pubStool.png",
-      "glow": null,
+      "light": null,
       "cell": [
         16,
         21
@@ -1072,7 +1192,7 @@
       "key": "highTop",
       "id": "prop.tavern_high_top",
       "sheet": "SetPiece_tavern_highTop.png",
-      "glow": null,
+      "light": null,
       "cell": [
         32,
         43
@@ -1125,7 +1245,7 @@
       "key": "highStool",
       "id": "prop.tavern_high_stool",
       "sheet": "SetPiece_tavern_highStool.png",
-      "glow": null,
+      "light": null,
       "cell": [
         18,
         30
@@ -1178,7 +1298,7 @@
       "key": "booth",
       "id": "prop.tavern_booth",
       "sheet": "SetPiece_tavern_booth.png",
-      "glow": null,
+      "light": null,
       "cell": [
         76,
         79

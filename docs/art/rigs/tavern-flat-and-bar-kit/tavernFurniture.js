@@ -1,4 +1,4 @@
-/* THE DORY & LANTERN (ST PETERS TAVERN): THE KEEPER'S FLAT AND THE BAR, A FURNITURE KIT (globalThis.TavernFurniture), 1.0.0, 2026-12-04.
+/* THE DORY & LANTERN (ST PETERS TAVERN): THE KEEPER'S FLAT AND THE BAR, A FURNITURE KIT (globalThis.TavernFurniture), 1.1.0, 2026-12-05.
    The tavern and its keeper are new and not yet in the repository (no building record, no room, no Def). This kit draws the
    furniture as standalone pieces that drop into that interior when it is built: the keeper's flat upstairs (dining table and
    chair, wardrobe, bookshelf, writing desk, coat stand, a braided rag rug, a wood box for the stove, three framed pictures, a
@@ -8,6 +8,11 @@
    Drawn on the stores kit's builders (plaza-stores/nmcStores.js, main): plan metres, e east, n north, z up, the show face
    SOUTH (toward the camera at dir 4); 32 px = 1 m; the 40 degree camera and the shared light pass (CoastalPass.light), relit
    from any WeatherSky sky. No dither, no keyline, no texture: every face is one material and the light bands it.
+
+   THE VIEW is the street buildings' own: NmcStores.render frames every piece with camBasis(dir) at ELEV 40, the function and
+   constants that draw the Nine Mile Creek street buildings, so a top shows depth x sin 40 x 32 px and a front height x cos 40
+   x 32 px, as a roof and a wall do. Every box-like piece shows its top and its near side in all eight facings.
+   LAMPS are drawn unlit and lit by the game (the settled night rule): lamp() records each light point; nothing lit is painted.
    Tones are the interior prop rig's ramps (docs/art/rigs/interiorPropRig.js: WOODS oak/walnut/pine, BODY sage/blue/red/cream,
    BRASS, CERAMIC), added to NmcStores.RAMP under tv* keys at load, so the pieces sit beside the room furniture on one ladder.
 
@@ -28,7 +33,7 @@
   'use strict';
   const NS = root.NmcStores;
   if (!NS || !NS.lib || !NS.RAMP) throw new Error('tavernFurniture.js: load plaza-stores/nmcStores.js first');
-  const VERSION = '1.0.0', PRE = 'tv_';
+  const VERSION = '1.1.0', PRE = 'tv_';
   const { F, box, plate, stick, cyl, lamp } = NS.lib;
   const S = 32, DEG = Math.PI / 180, SE = Math.sin(40 * DEG), CE = Math.cos(40 * DEG);
 
@@ -92,6 +97,7 @@
   }
   /* the pixel height of a wall-plane span at dir 4 (how many screen rows z0..z1 covers on the plane n) */
   const rowsFor = (z) => Math.round(z * CE * S);
+  const EDGE = 1 / (SE * S);   // a wall piece this deep shows one pixel row of its top edge at dir 4 (settled rule 4: face plus a sliver of top)
 
   // ---- a 3 x 5 chalk font: every glyph 4-connected, so no stroke is a lone pixel ------------------------------------------------
   const FONT3 = {};
@@ -106,13 +112,24 @@
         line += g[r].replace(/1/g, ink).replace(/0/g, bg); if (k < s.length - 1) line += bg; } rows.push(line + bg.repeat(w - line.length)); }
     return rows; }
   const MENU = ['TODAY', 'CHOWDER', 'FISH & CHIPS', 'LOBSTER ROLL'];
+  /* the chalkboard as pixel rows: a 2 px oak frame ('o') round a slate ('s') with the menu in chalk ('k'), TODAY in yellow chalk
+     ('y') and underlined. One character, one art pixel: at dir 4 every row is one screen row and every column one screen column. */
+  const CHALK = { wPx: 56, hPx: 36 };
+  function chalkImage() { const { wPx, hPx } = CHALK, iw = wPx - 4, bg = 's', rows = [];
+    const blank = () => rows.push(bg.repeat(iw));
+    blank(); blank(); rows.push(...textRows(MENU[0], iw, 'y', bg)); blank();
+    { const tw = textW3(MENU[0]), l = Math.floor((iw - tw) / 2); rows.push(bg.repeat(l) + 'y'.repeat(tw) + bg.repeat(iw - l - tw)); }
+    blank(); blank();
+    for (let k = 1; k < MENU.length; k++) { rows.push(...textRows(MENU[k], iw, 'k', bg)); if (k < MENU.length - 1) { blank(); blank(); } }
+    while (rows.length < hPx - 4) blank();
+    return Array(hPx).fill(0).map((_, r) => r < 2 || r >= hPx - 2 ? 'o'.repeat(wPx) : 'oo' + rows[r - 2] + 'oo'); }
 
   // ---- the pieces --------------------------------------------------------------------------------------------------------------
   const PIECES = {}, ORDER = [];
   /* meta: pts (named points for the game, plan metres [e, n, z]: where to sit, stand, set a lamp; the bake adds 'hang' for wall
      pieces and 'light' for lamps), name, group (flat|bar), mount (ground|wall|table), wall (the wall it backs onto at dir 4, or
      null), layer (raised|floor), walk (solid: its footprint blocks; on: walked over; behind: no footprint of its own, it hangs on
-     a wall or stands on furniture), foot [e0, e1, n0, n1] plan metres, h (metres), hang (wall pieces: hook height), lit (lamps),
+     a wall or stands on furniture), foot [e0, e1, n0, n1] plan metres, h (metres), hang (wall pieces: hook height), lamp (the game lights it at its light point),
      notes */
   function def(key, meta, build) {
     const kind = PRE + key; PIECES[key] = Object.assign({ key, kind, id: 'prop.tavern_' + key.replace(/[A-Z]/g, (m) => '_' + m.toLowerCase()) }, meta); ORDER.push(key);
@@ -234,12 +251,12 @@
   /* framed pictures: a frame box on the wall, the canvas painted on its face. rows: the canvas, top to bottom */
   function picture(C, wPx, hPx, zc, frameMat, rows, pal, tag) {
     const w = wPx / S, hz = (hPx / (CE * S)), x0 = gx(-w / 2), zb = zc - hz / 2;
-    box(C, x0, x0 + w, -0.03, -0.004, zb - 0.005, zb + hz + 0.005, frameMat, { tag: tag + '.frame' });
+    box(C, x0, x0 + w, -0.004 - EDGE, -0.004, zb - 0.005, zb + hz + 0.005, frameMat, { tag: tag + '.frame', topB: 1 });
     const fr = Array(hPx).fill(0).map((_, r) => r === 0 || r === hPx - 1 ? 'f'.repeat(wPx) : 'f' + rows[r - 1] + 'f');
-    paint(C, fr, Object.assign({ f: [frameMat, 0] }, pal), x0, -0.032, zb, tag);
+    paint(C, fr, Object.assign({ f: [frameMat, 0] }, pal), x0, -0.006 - EDGE, zb, tag);
   }
   const SKYSEA = { s: ['tvSky', 0], S: ['tvSky', 1], w: ['tvSea', 0], W: ['tvSea', -1], c: ['tvCloth', 1], h: ['tvNavy', -1], r: ['tvDartR', 0], g: ['tvLand', 0], G: ['tvLand', -1], k: ['tvRock', 0], t: ['tvWhite', 1], o: ['tvRoof', 0], y: ['tvChalkY', 0] };
-  def('pictureSchooner', { pts: {}, name: 'Picture: a schooner', group: 'flat', mount: 'wall', wall: 'north', layer: 'raised', walk: 'behind', foot: [-0.25, 0.25, -0.03, 0], h: 1.75, hang: 1.75,
+  def('pictureSchooner', { pts: {}, name: 'Picture: a schooner', group: 'flat', mount: 'wall', wall: 'north', layer: 'raised', walk: 'behind', foot: [-0.25, 0.25, -0.06, 0], h: 1.75, hang: 1.75,
     notes: 'A gilt-framed painting of a two-masted schooner under sail, 0.50 x 0.41 m. Hangs from its top centre at 1.75 m.' }, (C) => {
     picture(C, 16, 10, 1.545, 'tvGilt', [
       'ssssSSSsssssss',
@@ -251,7 +268,7 @@
       'WWwwwwwwWWwwww',
       'WWWWwwWWWWWWWW'], SKYSEA, 'pic.schooner');
   });
-  def('pictureHarbour', { pts: {}, name: 'Picture: the harbour and its light', group: 'flat', mount: 'wall', wall: 'north', layer: 'raised', walk: 'behind', foot: [-0.3125, 0.3125, -0.03, 0], h: 1.76, hang: 1.76,
+  def('pictureHarbour', { pts: {}, name: 'Picture: the harbour and its light', group: 'flat', mount: 'wall', wall: 'north', layer: 'raised', walk: 'behind', foot: [-0.3125, 0.3125, -0.06, 0], h: 1.76, hang: 1.76,
     notes: 'A walnut-framed harbour view: houses on the near shore, a white lighthouse on the point, a red dory on the water, 0.63 x 0.41 m. Hangs from its top centre at 1.76 m.' }, (C) => {
     picture(C, 20, 10, 1.555, 'tvWalnut', [
       'ssssssssssssssosss',
@@ -263,7 +280,7 @@
       'ttwttwwwwwwwwwwkkk',
       'ggggggWWWWWWWWWWWW'], SKYSEA, 'pic.harbour');
   });
-  def('pictureLighthouse', { pts: {}, name: 'Picture: a lighthouse on the rocks', group: 'flat', mount: 'wall', wall: 'north', layer: 'raised', walk: 'behind', foot: [-0.15625, 0.15625, -0.03, 0], h: 1.78, hang: 1.78,
+  def('pictureLighthouse', { pts: {}, name: 'Picture: a lighthouse on the rocks', group: 'flat', mount: 'wall', wall: 'north', layer: 'raised', walk: 'behind', foot: [-0.15625, 0.15625, -0.06, 0], h: 1.78, hang: 1.78,
     notes: 'A white-framed portrait of a red-capped lighthouse on its rock, 0.31 x 0.45 m. Hangs from its top centre at 1.78 m.' }, (C) => {
     picture(C, 10, 11, 1.555, 'tvWhite', [
       'sssoosss',
@@ -277,25 +294,26 @@
       'WWWWWWWW'], SKYSEA, 'pic.lighthouse');
   });
 
-  /* a lamp shade: a drum or empire shade of fabric, its sides the 'shade' glow and its open top the 'top' glow at night */
-  function shade(C, r0, r1, z0, z1, k) { frustum(C, 0, 0, r0, r1, z0, z1, k, 'tvShade', { tag: 'lamp.shade', em: 'glow:amber', top: 'tvCloth', topB: 1, topEm: 'glow:cream' }); }
-  def('floorLamp', { pts: {}, name: 'Floor lamp', group: 'flat', mount: 'ground', wall: null, layer: 'raised', walk: 'solid', foot: [-0.22, 0.22, -0.22, 0.22], h: 1.56, lit: true,
-    notes: 'A brass standard lamp with a linen drum shade. Unlit by day; the _glow sheet is the shade lit (warm, stepped) and the light it throws on its own stem.' }, (C) => {
+  /* a lamp shade: a drum or empire shade of fabric, drawn unlit (no emitter). The game lights the lamp: lamp() records its
+     light point, which the bake writes into the sidecar and the Def (the 'light' point), and nothing lit is painted. */
+  function shade(C, r0, r1, z0, z1, k) { frustum(C, 0, 0, r0, r1, z0, z1, k, 'tvShade', { tag: 'lamp.shade', top: 'tvCloth', topB: 1 }); }
+  def('floorLamp', { pts: {}, name: 'Floor lamp', group: 'flat', mount: 'ground', wall: null, layer: 'raised', walk: 'solid', foot: [-0.22, 0.22, -0.22, 0.22], h: 1.56, lamp: true,
+    notes: 'A brass standard lamp with a linen drum shade, drawn unlit. The game lights it at its light point, inside the shade at 1.36 m.' }, (C) => {
     cyl(C, 0, 0, 0.15, 0, 0.035, 12, 'tvBrass', { tag: 'lamp.base' }); cyl(C, 0, 0, 0.06, 0.035, 0.07, 10, 'tvBrass', { tag: 'lamp.base', b: 1 });
     stick(C, [0, 0, 0.07], [0, 0, 1.3], 0.032, 'tvBrass', { tag: 'lamp.stem' });
     shade(C, 0.22, 0.175, 1.27, 1.53, 14);
     cyl(C, 0, 0, 0.022, 1.53, 1.56, 6, 'tvBrass', { tag: 'lamp.finial' });
     lamp(C, 0, 0, 1.36, '#ffd9a0', 0.9, 1.6);
   });
-  def('tableLampBrass', { pts: {}, name: 'Table lamp, brass', group: 'flat', mount: 'table', wall: null, layer: 'raised', walk: 'behind', foot: [-0.14, 0.14, -0.14, 0.14], h: 0.5, lit: true,
-    notes: 'A brass column lamp with a linen drum shade, for a table or the desk. Its anchor is the base: stand it on the furniture top.' }, (C) => {
+  def('tableLampBrass', { pts: {}, name: 'Table lamp, brass', group: 'flat', mount: 'table', wall: null, layer: 'raised', walk: 'behind', foot: [-0.14, 0.14, -0.14, 0.14], h: 0.5, lamp: true,
+    notes: 'A brass column lamp with a linen drum shade, for a table or the desk, drawn unlit (the game lights it at its light point, 0.38 m above the base). Its anchor is the base: stand it on the furniture top.' }, (C) => {
     cyl(C, 0, 0, 0.08, 0, 0.035, 10, 'tvBrass', { tag: 'lamp.base' }); cyl(C, 0, 0, 0.035, 0.035, 0.07, 8, 'tvBrass', { tag: 'lamp.base', b: 1 });
     stick(C, [0, 0, 0.07], [0, 0, 0.34], 0.04, 'tvBrass', { tag: 'lamp.stem' });
     shade(C, 0.14, 0.11, 0.31, 0.47, 12); cyl(C, 0, 0, 0.018, 0.47, 0.5, 6, 'tvBrass', { tag: 'lamp.finial' });
     lamp(C, 0, 0, 0.38, '#ffd9a0', 0.6, 0.9);
   });
-  def('tableLampJar', { pts: {}, name: 'Table lamp, blue ginger jar', group: 'flat', mount: 'table', wall: null, layer: 'raised', walk: 'behind', foot: [-0.17, 0.17, -0.17, 0.17], h: 0.46, lit: true,
-    notes: 'A blue glazed ginger-jar lamp with an empire shade. Its anchor is the base: stand it on the furniture top.' }, (C) => {
+  def('tableLampJar', { pts: {}, name: 'Table lamp, blue ginger jar', group: 'flat', mount: 'table', wall: null, layer: 'raised', walk: 'behind', foot: [-0.17, 0.17, -0.17, 0.17], h: 0.46, lamp: true,
+    notes: 'A blue glazed ginger-jar lamp with an empire shade, drawn unlit (the game lights it at its light point, 0.33 m above the base). Its anchor is the base: stand it on the furniture top.' }, (C) => {
     cyl(C, 0, 0, 0.06, 0, 0.03, 10, 'tvJar', { tag: 'jar.foot', b: -1 }); frustum(C, 0, 0, 0.065, 0.1, 0.03, 0.09, 10, 'tvJar', { tag: 'jar.body' });
     cyl(C, 0, 0, 0.1, 0.09, 0.18, 10, 'tvJar', { tag: 'jar.body', noTop: true }); frustum(C, 0, 0, 0.1, 0.055, 0.18, 0.235, 10, 'tvJar', { tag: 'jar.shoulder', top: 'tvJar' });
     cyl(C, 0, 0, 0.022, 0.235, 0.29, 6, 'tvBrass', { tag: 'jar.neck' });
@@ -344,18 +362,10 @@
       '...BBBBB...'], { B: ['tvBrass', 0], w: ['tvCloth', 1], T: ['tvInk', 0], H: ['tvInk', 0] }, -5.5 / S, -0.082, 2.0 - 4.5 / (CE * S), 'clock.dial');
   });
 
-  def('chalkboard', { pts: { interact: [0, -0.9, 0] }, name: 'Menu chalkboard', group: 'bar', mount: 'wall', wall: 'north', layer: 'raised', walk: 'behind', foot: [-0.875, 0.875, -0.04, 0], h: 2.38, hang: 2.37,
+  def('chalkboard', { pts: { interact: [0, -0.9, 0] }, name: 'Menu chalkboard', group: 'bar', mount: 'wall', wall: 'north', layer: 'raised', walk: 'behind', foot: [-0.875, 0.875, -0.05, 0], h: 2.38, hang: 2.37,
     notes: 'An oak-framed slate, 1.75 x 1.46 m, chalked TODAY / CHOWDER / FISH & CHIPS / LOBSTER ROLL in a 3 x 5 pixel hand. Hangs from its top centre at 2.37 m. The words are painted; a later menu is a re-bake.' }, (C) => {
-    const wPx = 56, hPx = 36, z0 = 0.9, n = -0.04;
-    box(C, -wPx / 2 / S, wPx / 2 / S, n, 0, z0 - 0.01, z0 + hPx / (CE * S) + 0.01, 'tvOak', { tag: 'chalk.frame' });
-    const iw = wPx - 4, bg = 's', rows = [];
-    const blank = () => rows.push(bg.repeat(iw));
-    blank(); blank(); rows.push(...textRows(MENU[0], iw, 'y', bg)); blank();
-    { const tw = textW3(MENU[0]), l = Math.floor((iw - tw) / 2); rows.push(bg.repeat(l) + 'y'.repeat(tw) + bg.repeat(iw - l - tw)); }
-    blank(); blank();
-    for (let k = 1; k < MENU.length; k++) { rows.push(...textRows(MENU[k], iw, 'k', bg)); if (k < MENU.length - 1) { blank(); blank(); } }
-    while (rows.length < hPx - 4) blank();
-    const img = Array(hPx).fill(0).map((_, r) => r < 2 || r >= hPx - 2 ? 'o'.repeat(wPx) : 'oo' + rows[r - 2] + 'oo');
+    const { wPx, hPx } = CHALK, z0 = 0.9, n = -EDGE, img = chalkImage();
+    box(C, -wPx / 2 / S, wPx / 2 / S, n, 0, z0 - 0.01, z0 + hPx / (CE * S) + 0.01, 'tvOak', { tag: 'chalk.frame', topB: 1 });
     paint(C, img, { o: ['tvOak', 0], s: ['tvSlate', 0], k: ['tvChalk', 0], y: ['tvChalkY', 0] }, -wPx / 2 / S, n - 0.002, z0, 'chalk.board');
   });
 
@@ -433,5 +443,5 @@
     box(C, -0.05, 0.05, -0.01, 0.19, 0, 0.72, 'tvIron', { tag: 'booth.leg' }); box(C, -0.25, 0.25, -0.03, 0.21, 0, 0.04, 'tvIron', { tag: 'booth.foot' });
   });
 
-  root.TavernFurniture = { VERSION, PRE, PIECES, ORDER, RAMPS, FONT3, MENU, textRows, textW3, kind: (key) => PRE + key, list: () => ORDER.slice() };
+  root.TavernFurniture = { VERSION, PRE, PIECES, ORDER, RAMPS, FONT3, MENU, CHALK, chalkImage, textRows, textW3, kind: (key) => PRE + key, list: () => ORDER.slice() };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

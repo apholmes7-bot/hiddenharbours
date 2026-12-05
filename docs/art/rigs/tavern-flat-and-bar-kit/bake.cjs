@@ -3,10 +3,11 @@
      node docs/art/rigs/tavern-flat-and-bar-kit/bake.cjs
    Writes, per piece <key> (TavernFurniture.list()):
      Assets/_Project/Art/Sprites/Interiors/Props/Tavern/SetPiece_tavern_<key>.png (+ .meta)   eight facings, one row of cells
-     Assets/_Project/Art/Sprites/Interiors/Props/Tavern/SetPiece_tavern_<key>_glow.png (+ .meta)   lamps only: what the lit lamp changes
      Assets/_Project/Data/SetPieces/SetPiece_tavern_<key>.asset (+ .meta)                       the SetPieceDef row, id prop.tavern_<snake>
      Assets/Tests/EditMode/Fixtures/DefIdentityAdditions/<guid>.json (+ .meta)                  its identity fixture
-     docs/art/rigs/tavern-flat-and-bar-kit/gameplay/tavern_<key>.gameplay.json                  size, anchor, footprint, sort, lights
+     docs/art/rigs/tavern-flat-and-bar-kit/gameplay/tavern_<key>.gameplay.json                  size, anchor, footprint, sort, light point
+   Lamps are drawn unlit and lit by the game (the settled night rule): no _glow sheet; each lamp's light point (piece metres,
+   height, and its pixel in every frame) goes into its sidecar, its Def (the 'light' point) and the manifest.
    and once: the Tavern folder meta, the manifest Tavern.json (+ .meta) and this kit's sources.json.
    build() returns everything without writing; checks/check-kit.cjs compares it with the files on disk. */
 const fs = require('fs'), path = require('path');
@@ -42,15 +43,8 @@ function build() {
     // pictures and their metas
     const sheetRel = `${SPR}/${stem}.png`, sheetGuid = U.guidFor(ROOT, sheetRel), sheetIds = (U.readMeta(ROOT, sheetRel) || {}).ids;
     const sprites = p.frames.map((f) => { const name = `${stem}_${f.frame}`; return { name, id: U.internalId(sheetIds, name), pivot: f.pivot }; });
-    put(sheetRel, H.png(p.W, p.H, p.day)); pictures.set(sheetRel, { w: p.W, h: p.H, rgba: p.day, key, kind: 'day' });
+    put(sheetRel, H.png(p.W, p.H, p.day)); pictures.set(sheetRel, { w: p.W, h: p.H, rgba: p.day, letters: p.letters, key, kind: 'day' });
     put(sheetRel + '.meta', U.textureMeta(sheetGuid, p.cellW, p.cellH, sprites));
-    let glowRel = null;
-    if (p.glow) {
-      glowRel = `${SPR}/${stem}_glow.png`; const gGuid = U.guidFor(ROOT, glowRel), gIds = (U.readMeta(ROOT, glowRel) || {}).ids;
-      const gs = p.frames.map((f) => { const name = `${stem}_glow_${f.frame}`; return { name, id: U.internalId(gIds, name), pivot: f.pivot }; });
-      put(glowRel, H.png(p.W, p.H, p.glow)); pictures.set(glowRel, { w: p.W, h: p.H, rgba: p.glow, key, kind: 'glow' });
-      put(glowRel + '.meta', U.textureMeta(gGuid, p.cellW, p.cellH, gs));
-    }
     // the model's extent, colliders, points, lights (piece frame)
     let mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
     for (const f of p.mdl.faces) for (const v of f.v) for (let i = 0; i < 3; i++) { if (v[i] < mn[i]) mn[i] = v[i]; if (v[i] > mx[i]) mx[i] = v[i]; }
@@ -58,7 +52,7 @@ function build() {
     const f4 = P.foot, colliders = P.walk === 'solid' ? [{ type: 'polygon', blocks: 'walk', pts: [[r3(-f4[0]), r3(-f4[2])], [r3(-f4[1]), r3(-f4[2])], [r3(-f4[1]), r3(-f4[3])], [r3(-f4[0]), r3(-f4[3])]] }] : [];
     const points = {}; for (const [nm, at] of Object.entries(P.pts || {})) points[nm] = toPiece(at);
     if (P.mount === 'wall') points.hang = [0, 0, p.hangZ];
-    const lights = (p.mdl.lamps || []).map((l) => ({ at: l.p.map(r3), colour: l.c, intensity: l.I, radius: l.r }));
+    const lights = p.lights;
     if (lights.length) points.light = lights[0].at;
     const names = Object.keys(points).sort(), anchors = names.map((nm) => ({ name: nm, at: points[nm] }));
     const w = r3(f4[1] - f4[0]), d = r3(f4[3] - f4[2]);
@@ -69,7 +63,11 @@ function build() {
       foot: { e: [f4[0], f4[1]], n: [f4[2], f4[3]] }, bounds: { x: [mn[0], mx[0]], y: [mn[1], mx[1]], z: [mn[2], mx[2]] },
       layer: P.layer, walk: P.walk, mount: P.mount, wall: P.wall, hang: P.mount === 'wall' ? P.hang : null, hangZ: P.mount === 'wall' ? p.hangZ : null,
       anchor: anchorOf(P, p.hangZ), sort: sortOf(P), colliders, points: Object.fromEntries(anchors.map((a) => [a.name, a.at])),
-      light: lights.length ? { emitters: ['glow'], when: 'switched on', glow: `${stem}_glow.png`, lamps: lights, shade: 'warm stepped: edge, middle and centre tones of the shade, the open top brightest' } : null,
+      view: { elevationDeg: D.ELEV, camera: 'NmcStores camBasis at ELEV 40, the camera of the Nine Mile Creek street buildings: a top shows depth x sin 40 x 32 px, a front height x cos 40 x 32 px' },
+      light: lights.length ? { by: 'the game', when: 'switched on', note: 'The lamp is drawn unlit and the game lights it at this point; nothing lit is painted into any picture.',
+        points: lights.map((l) => ({ name: 'light', at: l.at, height: l.at[2], colour: l.colour, intensity: l.intensity, radius: l.radius,
+          pixels: p.frames.map((f) => ({ frame: f.frame, dir: f.dir, px: f.light.px, pixel: f.light.pixel })) })),
+        pixelNote: 'px: the light point in the frame\'s cell, pixels from the cell\'s top-left (the pivot plus SetPieceDef.ScreenOffsetPx); pixel: the pixel it falls in' } : null,
       facings: p.frames.map((f) => ({ dir: f.dir, showFaces: f.showFaces, bearingDeg: f.bearingDeg, cameraSees: f.cameraSees })),
       cells: p.frames.map((f) => ({ dir: f.dir, w: f.native[0], h: f.native[1], pivot: f.nativePivot })),
       sheet: { file: `${stem}.png`, cell: [p.cellW, p.cellH], frames: p.frames.map((f) => ({ frame: f.frame, dir: f.dir, pivot: f.pivot, crop: f.crop })) },
@@ -79,17 +77,17 @@ function build() {
     const defRel = `${DEFS}/${stem}.asset`, defGuid = U.guidFor(ROOT, defRel);
     const frames = p.frames.map((f, k) => ({ spriteId: sprites[k].id, guid: sheetGuid, dir: f.dir, showFaces: f.showFaces, bearingDeg: f.bearingDeg, cameraSees: f.cameraSees, native: f.native, nativePivot: f.nativePivot, crop: f.crop, pivot: f.pivot }));
     put(defRel, U.setPieceAsset({ name: stem, id, displayName: P.name, rigKey: key, sceneId: '', layer: P.layer, walk: P.walk, mount: P.mount, boundsMin: mn, boundsMax: mx,
-      frames, cell: [p.cellW, p.cellH], colliders, anchors, light: lights.length ? { emitters: ['glow'], when: 'switched on' } : null, gameplayJson: JSON.stringify(sidecar) }));
+      frames, cell: [p.cellW, p.cellH], colliders, anchors, light: lights.length ? { emitters: ['light'], when: 'switched on' } : null, gameplayJson: JSON.stringify(sidecar) }));
     put(defRel + '.meta', U.nativeMeta(defGuid));
     const fixRel = `${FIX}/${defGuid}.json`;
     put(fixRel, JSON.stringify({ Type: DEF_TYPE, Guid: defGuid, Id: id }, null, 2) + '\n');
     put(fixRel + '.meta', U.fixtureMeta(U.guidFor(ROOT, fixRel)));
     pieces.push({ key, id, name: P.name, group: P.group, w, d, h: P.h, mount: P.mount, wall: P.wall, layer: P.layer, walk: P.walk, hang: P.hang || null, hangZ: P.mount === 'wall' ? p.hangZ : null,
-      sheet: `${stem}.png`, glow: glowRel ? `${stem}_glow.png` : null, cell: [p.cellW, p.cellH], pivots: p.frames.map((f) => f.pivot), anchorKind: sidecar.anchor.kind, def: defRel, guid: defGuid, p });
+      sheet: `${stem}.png`, light: lights.length ? { at: lights[0].at, pixels: p.frames.map((f) => f.light.pixel) } : null, cell: [p.cellW, p.cellH], pivots: p.frames.map((f) => f.pivot), anchorKind: sidecar.anchor.kind, def: defRel, guid: defGuid, p });
   }
   const manifest = { schema: 'hidden-harbours/tavern-furniture-sheets@1', generatedBy: 'TavernFurniture ' + TF.VERSION, kit: KIT_REL, pixelsPerMetre: 32, elevationDeg: 40, facings: 8,
-    frameOrder: 'frame k shows rig dir (8 - k) % 8 (clockwise); each frame keeps its own pivot', glow: 'a _glow sheet holds only the pixels a lit lamp changes; show it over the day sheet when the lamp is on',
-    pieces: pieces.map((q) => ({ key: q.key, id: q.id, sheet: q.sheet, glow: q.glow, cell: q.cell, pivots: q.pivots, size: { w: q.w, d: q.d, h: q.h }, mount: q.mount, wall: q.wall, hangZ: q.hangZ, anchor: q.anchorKind })) };
+    frameOrder: 'frame k shows rig dir (8 - k) % 8 (clockwise); each frame keeps its own pivot', lamps: 'drawn unlit; the game lights each lamp at its light point (piece metres; pixels per frame from the cell top-left)',
+    pieces: pieces.map((q) => ({ key: q.key, id: q.id, sheet: q.sheet, light: q.light, cell: q.cell, pivots: q.pivots, size: { w: q.w, d: q.d, h: q.h }, mount: q.mount, wall: q.wall, hangZ: q.hangZ, anchor: q.anchorKind })) };
   put(`${SPR}/Tavern.json`, JSON.stringify(manifest, null, 2) + '\n');
   put(`${SPR}/Tavern.json.meta`, U.textMeta(U.guidFor(ROOT, `${SPR}/Tavern.json`)));
   const sources = { schema: 'hidden-harbours/tavern-furniture-sources@1', generatedBy: 'TavernFurniture ' + TF.VERSION, note: 'sha256 of every script the bake loads (LF line ends) and of every picture\'s RGBA pixels',
@@ -103,7 +101,11 @@ if (require.main === module) {
   const t0 = Date.now(), { out, pieces } = build(); let wrote = 0, same = 0;
   for (const [rel, buf] of out) { const file = path.join(ROOT, rel); fs.mkdirSync(path.dirname(file), { recursive: true });
     if (fs.existsSync(file) && Buffer.compare(fs.readFileSync(file), buf) === 0) { same++; continue; } fs.writeFileSync(file, buf); wrote++; }
-  for (const q of pieces) console.log(`${q.key.padEnd(18)} ${q.id.padEnd(32)} ${String(q.w).padStart(6)} x ${String(q.d).padEnd(6)} h ${String(q.h).padEnd(5)} ${q.mount.padEnd(6)} cell ${q.cell.join('x')}${q.glow ? '  +glow' : ''}`);
-  console.log(`bake: ${out.size} files, ${wrote} written, ${same} unchanged, ${Date.now() - t0} ms`);
+  // the sprite folder and the gameplay folder are the bake's own: a file of its naming that it no longer writes goes
+  let removed = 0;
+  for (const dir of [SPR, KIT_REL + '/gameplay']) for (const f of fs.readdirSync(path.join(ROOT, dir))) { const rel = dir + '/' + f;
+    if (!out.has(rel) && /^(SetPiece_tavern_|tavern_)/.test(f)) { fs.unlinkSync(path.join(ROOT, rel)); removed++; console.log('removed ' + rel); } }
+  for (const q of pieces) console.log(`${q.key.padEnd(18)} ${q.id.padEnd(32)} ${String(q.w).padStart(6)} x ${String(q.d).padEnd(6)} h ${String(q.h).padEnd(5)} ${q.mount.padEnd(6)} cell ${q.cell.join('x')}${q.light ? '  light ' + q.light.at.join(',') : ''}`);
+  console.log(`bake: ${out.size} files, ${wrote} written, ${same} unchanged, ${removed} removed, ${Date.now() - t0} ms`);
 }
 module.exports = { build, SPR, DEFS, FIX, KIT_REL, ROOT, SCRIPTS };
