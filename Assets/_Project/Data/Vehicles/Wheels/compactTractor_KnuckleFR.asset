@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: vehicleprop.compact_tractor_knuckle_fr
   SourceRigPath: docs/art/rigs/tractor-kit/tractorIsoRig.js
   SourceFaceBuilder: build(TractorIso.resolve({}))
-  Mesh: {fileID: 4354963421230096479}
+  Mesh: {fileID: 4508452561420034206}
   FixedMesh: {fileID: 0}
   Ramps:
   - Colors:
@@ -228,7 +228,7 @@ MonoBehaviour:
   SteerAxisLocal: {x: 0, y: 0, z: 0}
   MaxTiltDegrees: 0
   LateralMountsMeters: []
---- !u!43 &4354963421230096479
+--- !u!43 &4508452561420034206
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

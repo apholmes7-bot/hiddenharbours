@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!43 &-2893828306043346211
+--- !u!43 &-1474613146170329007
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -193,7 +193,7 @@ MonoBehaviour:
   Id: vehicleprop.compact_tractor_knuckle_fl
   SourceRigPath: docs/art/rigs/tractor-kit/tractorIsoRig.js
   SourceFaceBuilder: build(TractorIso.resolve({}))
-  Mesh: {fileID: -2893828306043346211}
+  Mesh: {fileID: -1474613146170329007}
   FixedMesh: {fileID: 0}
   Ramps:
   - Colors:
