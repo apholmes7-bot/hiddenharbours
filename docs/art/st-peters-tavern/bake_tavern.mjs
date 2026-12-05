@@ -7,21 +7,24 @@
 // WHAT IS BAKED
 //   Village_stPetersTavern.png (+ _mask, _normal, _emit, .json)
 //       The house rig (village-return houses-kit houseIsoRig.js), eight facings, cropped, packed and pivoted the way
-//       BuildingRigBaker does it, with the L2 light channels BuildingLightChannels packs: _emit is the lit-window
-//       overlay the village's night uses. The house rig draws through CoastalPass.light, which never dithers.
+//       BuildingRigBaker does it, with the L2 light channels BuildingLightChannels packs: _emit is the night picture,
+//       window glass only. The house rig draws through CoastalPass.light, which never dithers.
 //   InteriorProp_<piece>.png
 //       The interior prop rig (interiorPropRig.js), eight facings in one row, as InteriorRigBaker does it: bar counter,
-//       back shelf, stool, round table. Every piece already exists in the rig's catalogue; none has been baked before.
+//       back shelf, low stool, round table (catalogue entries never baked before) and a new bar stool.
 //   TavernFront_Bench.png (+ .json)
 //       The outside bench is NOT a new model: it is the wharf's bench (Sprites/Wharf/Decor/bench.png, wharfDecorRig.js
-//       'bench'), re-baked from its committed recipe at the recipe's own crop, cell and pivot, flat (see below).
+//       'bench'), re-baked from its committed recipe at the recipe's own crop, cell and pivot, clean (see below).
 //
-// THE ONE DEPARTURE FROM THE BAKERS. The prop rig's classic painter splits a face that falls between two ramp steps
-// with a 4x4 ordered (Bayer) dither. The owner's look rule is flat stepped tones and no dither, so the props are
-// rendered from the same source with that threshold held at one half: each texel takes the nearer ramp step instead
-// of a dither of the two. That is a single, asserted text substitution of the BAYER table; nothing else in the rig is
-// touched. The house needs no such change. The wharf decor rig paints the same way and carries the same table, so the
-// bench takes the same substitution.
+// WHERE THIS DEPARTS FROM THE EDITOR'S BAKERS (the owner's look rules of 12-05: no dither, no dark outline, no dots,
+// and a night picture of window glass only). Nothing is changed in a rig file; every change is made here.
+//   1. Props and bench are rendered from the committed rig sources with asserted text substitutions (PROP_CLEAN,
+//      BENCH_CLEAN; each must occur exactly once): the Bayer dither threshold held at one half, no depth-edge line, no
+//      weathering speckle, and in the prop rig no keyline. The bar stool is injected the same way (BAR_STOOL_FN).
+//   2. After the rig, every same-colour shape under MIN_SHAPE texels is merged into its neighbours (mergeSmallShapes),
+//      on every sheet; alpha never changes. On the house this removes the shingle courses' single and paired texels
+//      on the foreshortened slopes, which the rig's weather option does not touch.
+//   3. The tavern's _emit leaves out the lantern post's lamp (emit source 5); the sidecar records its place per cell.
 //
 // --prove re-bakes, with the rigs exactly as committed, the general store (albedo and all three light channels), the
 // committed table prop and the committed wharf bench, and refuses to write anything unless every byte matches. It needs the LFS objects of
@@ -63,8 +66,10 @@ export const PIECES = [
     note: 'the bar: the counter run in bare walnut with a butcher-block top (paint:null leaves the wood showing)' },
   { key: 'backShelf',  prop: 'shelf',      optionsJs: "{wood:'walnut',len:0.7,weather:0.45}",
     note: 'the open shelf run that stands behind the bar' },
-  { key: 'stool',      prop: 'stool',      optionsJs: "{wood:'oak',weather:0.4}", note: 'a bar stool' },
+  { key: 'stool',      prop: 'stool',      optionsJs: "{wood:'oak',weather:0.4}", note: 'the rig\'s own low stool (0.47 m seat), for the tables' },
   { key: 'roundTable', prop: 'roundTable', optionsJs: "{wood:'oak',weather:0.4}", note: 'a round pedestal table for the room' },
+  { key: 'barStool',   prop: 'barStool',   optionsJs: "{wood:'oak',weather:0.4}",
+    note: 'a bar-height stool (0.76 m seat) for the counter: a new piece, built in this bake (see BAR_STOOL_FN)' },
 ];
 
 // ---- loading the rigs -------------------------------------------------------------------------------------------
@@ -72,29 +77,55 @@ const read = (rel) => fs.readFileSync(path.join(REPO, rel), 'utf8');
 const BAYER_SRC = 'const BAYER = [[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]].map(r=>r.map(v=>(v+0.5)/16));';
 const BAYER_FLAT = 'const BAYER = [[0.5,0.5,0.5,0.5],[0.5,0.5,0.5,0.5],[0.5,0.5,0.5,0.5],[0.5,0.5,0.5,0.5]];';
 
-/** The props' source with the dither threshold held at one half. Refuses unless the table occurs exactly once. */
-function flatPropSource() {
-  return flatSource(PROP_RIG);
-}
-
 const BENCH_RECIPE = 'Assets/_Project/Art/Sprites/Wharf/Decor/bench.recipe.json';
 
-/** A rig source with its dither threshold held at one half. Refuses unless the table occurs exactly once. */
-function flatSource(rel) {
-  const src = read(rel);
-  const n = src.split(BAYER_SRC).length - 1;
-  if (n !== 1) throw new Error(`${rel}: expected the BAYER table exactly once, found ${n}; re-derive the flat substitution`);
-  return src.replace(BAYER_SRC, BAYER_FLAT);
+// The owner's look rules (12-05) ask for no dither, no dark outline and no single-pixel speckle on anything. The
+// classic painters in the prop and wharf rigs add all three in their post pass, so the clean bake drops each with one
+// asserted text substitution; nothing else in either rig changes, and the rig files themselves are not edited.
+const DEPTH_EDGE = 'out[far]=rbuf[far][Math.max(0,ibuf[far]-2)];';
+const FLAT = [BAYER_SRC, BAYER_FLAT, 'flat tones: each texel takes the nearer ramp step, never a dither of the two'];
+const NO_EDGE_LINE = [DEPTH_EDGE, '', 'no dark line: the far side of a depth step keeps its own tone instead of going two steps darker'];
+
+// A bar-height stool is a new piece: the rig's own stool (0.47 m seat) is left exactly as it is. The new one is built
+// from the rig's own primitives and materials: four straight legs, a square of rungs, a round seat at 0.76 m.
+const BAR_STOOL_ENTRY = "build:pStool },\n    barStool:   { label:'Bar stool',    cat:'seating', era:'any',    foot:[0.38,0.38], variants:['square'], def:{wood:'oak'}, build:pBarStool },";
+const BAR_STOOL_FN = '  function pBarStool(out,s){ const r=0.19, seat=0.76, lt=0.035, sp=0.13, rl=0.24, rh=0.30, rt=0.02;\n' +
+  "    for(const x of [-sp,sp]) for(const y of [-sp,sp]) leg(out, x,y, lt, 0,seat-0.05, 'wood',0);\n" +
+  "    box(out,-sp,sp, -sp-rt,-sp+rt, rl,rh, 'wood',-0.1); box(out,-sp,sp, sp-rt,sp+rt, rl,rh, 'wood',-0.1);\n" +
+  "    box(out,-sp-rt,-sp+rt, -sp,sp, rl,rh, 'wood',-0.1); box(out,sp-rt,sp+rt, -sp,sp, rl,rh, 'wood',-0.1);\n" +
+  "    prism(out,0,0,r, seat-0.06,seat, 12,'wood',0.12);\n  }\n  function pBench(out,s){";
+
+const PROP_CLEAN = [
+  FLAT, NO_EDGE_LINE,
+  ['rnd()<s.weather*0.05', 'false', 'no weathering speckle (the grime tint that weather gives the ramps stays)'],
+  ['if(touch) out[i]=KEY; }', '}', 'no keyline (ADR 0031 retired it in the newer rigs; owner ruling 12-05: no dark outline)'],
+  ['build:pStool },', BAR_STOOL_ENTRY, 'catalogue entry for the new bar stool'],
+  ['  function pBench(out,s){', BAR_STOOL_FN, 'the new bar stool builder'],
+];
+const BENCH_CLEAN = [
+  FLAT, NO_EDGE_LINE,
+  ['rnd()<s.weather*0.06', 'false', 'no weathering speckle'],
+];   // the wharf rig's keyline is already off by default (ADR 0031)
+
+/** A rig source with asserted text substitutions: each one must occur exactly once, or nothing is baked. */
+function substituted(rel, subs) {
+  let src = read(rel);
+  for (const [from, to, why] of subs) {
+    const n = src.split(from).length - 1;
+    if (n !== 1) throw new Error(`${rel}: expected ${JSON.stringify(from.slice(0, 60))} exactly once (${why}), found ${n}; re-derive the substitution`);
+    src = src.replace(from, () => to);
+  }
+  return src;
 }
 
 /** The wharf bench re-assembled from its committed recipe (rig, facings, crop, cell, pivot all from the recipe), by
- *  the rig verbatim or flat. Mirrors tools/rig-recipes/lib/recipe.mjs render(), which the proof uses as the check. */
-async function bakeBench(flat) {
+ *  the rig verbatim or clean. Mirrors tools/rig-recipes/lib/recipe.mjs render(), which the proof uses as the check. */
+async function bakeBench(clean) {
   const recipe = JSON.parse(read(BENCH_RECIPE));
   const { expand } = await import(path.join(REPO, 'tools/rig-recipes/lib/recipe.mjs'));
   const saved = globalThis[recipe.rig.global];
   delete globalThis[recipe.rig.global];
-  (0, eval)(flat ? flatSource(recipe.rig.source) : read(recipe.rig.source));
+  (0, eval)(clean ? substituted(recipe.rig.source, BENCH_CLEAN) : read(recipe.rig.source));
   const g = globalThis[recipe.rig.global];
   if (saved) globalThis[recipe.rig.global] = saved; else delete globalThis[recipe.rig.global];
   const p = recipe.pack;
@@ -125,11 +156,11 @@ function installHouse() {
   return globalThis.HouseIso;
 }
 
-/** A PropIso of its own, verbatim or flat, without disturbing the global one the house's CoastalPass uses. */
-function loadPropIso(flat) {
+/** A PropIso of its own, verbatim or clean, without disturbing the global one the house's CoastalPass uses. */
+export function loadPropIso(clean) {
   const saved = globalThis.PropIso;
   delete globalThis.PropIso;
-  (0, eval)(flat ? flatPropSource() : read(PROP_RIG));
+  (0, eval)(clean ? substituted(PROP_RIG, PROP_CLEAN) : read(PROP_RIG));
   const P = globalThis.PropIso;
   if (saved) globalThis.PropIso = saved; else delete globalThis.PropIso;
   if (!P) throw new Error(`${PROP_RIG} ran but did not install globalThis.PropIso`);
@@ -198,6 +229,10 @@ const maskByte = (v) => Math.min(255, Math.max(0, jsRound(v * 255)));
 const roundEven = (v) => { const f = Math.floor(v), d = v - f; if (d > 0.5) return f + 1; if (d < 0.5) return f; return f % 2 === 0 ? f : f + 1; };
 const clampedByte = (v) => (Number.isNaN(v) || v <= 0 ? 0 : v >= 255 ? 255 : roundEven(v));
 const normalByte = (n) => clampedByte((n * 0.5 + 0.5) * 255);
+// BuildingLightFrame's SOURCE map: kitchen 1, parlour 2, upper 3, hall 4, porch 5. Source 5 is the lantern post's lamp.
+// The owner's rule (12-05): the night picture carries warm window glass only; the game lights each lamp itself. So
+// the tavern's emit drops source 5 and the sidecar records where the lamp is in each cell instead.
+const LAMP_SOURCE = 5;
 function encodeEmit(level, source) {
   const lf = Math.fround(Math.fround(clamp01(Math.fround(level))) * 31);
   const l = Math.min(31, Math.max(0, roundEven(lf)));     // Mathf.RoundToInt: banker's rounding
@@ -237,7 +272,7 @@ function thickness(field, w, h) {
 }
 
 /** One facing's mask (RGBA), normal (RGBA) and emitter byte (R8), on the albedo's own pixels. */
-function lightChannels(H, dir, optsJs, albedo) {
+function lightChannels(H, dir, optsJs, albedo, dropLamps) {
   installLightFrame();
   const LF = globalThis.__hhBuildingLightFrame;
   const info = JSON.parse(LF.take(H, dir, (0, eval)('(' + optsJs + ')')));
@@ -257,6 +292,7 @@ function lightChannels(H, dir, optsJs, albedo) {
   const zr = Math.max(1, zmax - zmin);
   const mask = Buffer.alloc(n * 4), normal = Buffer.alloc(n * 4), emit = Buffer.alloc(n);
   let glowTexels = 0;
+  const lamp = { n: 0, x: 0, y: 0, x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
   for (let i = 0; i < n; i++) {
     if (!a[i]) continue;
     const o = i * 4, xr = nx[i] * info.ct - ny[i] * info.st, yr = nx[i] * info.st + ny[i] * info.ct;
@@ -269,17 +305,83 @@ function lightChannels(H, dir, optsJs, albedo) {
     mask[o + 2] = maskByte((-dep[i] * info.S - zmin) / zr); mask[o + 3] = albedo[o + 3];
     normal[o] = normalByte(vx); normal[o + 1] = normalByte(vy); normal[o + 2] = normalByte(vz); normal[o + 3] = 255;
     if (glow[o + 3] === 0) continue;
+    if (dropLamps && src[i] === LAMP_SOURCE) {
+      const x = i % w, y = (i / w) | 0;
+      lamp.n++; lamp.x += x + 0.5; lamp.y += y + 0.5;
+      lamp.x0 = Math.min(lamp.x0, x); lamp.y0 = Math.min(lamp.y0, y); lamp.x1 = Math.max(lamp.x1, x); lamp.y1 = Math.max(lamp.y1, y);
+      continue;
+    }
     const level = Math.min(1, Math.max(0, lum(glow[o], glow[o + 1], glow[o + 2]) / WARM_TOP_LUM));
     emit[i] = encodeEmit(level, src[i]);
     if (emit[i]) glowTexels++;
   }
-  return { mask, normal, emit, glowTexels };
+  return { mask, normal, emit, glowTexels, lamp: lamp.n ? { ...lamp, x: lamp.x / lamp.n, y: lamp.y / lamp.n } : null };
+}
+
+/** Opaque texels with no 4-neighbour of exactly the same colour in the same cell: the "dots" the look rules forbid. */
+export function singlePixels(sheet, cw, ch) {
+  const { data, w, h } = sheet; let n = 0;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = (y * w + x) * 4; if (!data[i + 3]) continue;
+    let same = false;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const nx = x + dx, ny = y + dy;
+      if (nx < 0 || ny < 0 || nx >= w || ny >= h || Math.floor(nx / cw) !== Math.floor(x / cw) || Math.floor(ny / ch) !== Math.floor(y / ch)) continue;
+      const j = (ny * w + nx) * 4;
+      if (data[j + 3] && data[j] === data[i] && data[j + 1] === data[i + 1] && data[j + 2] === data[i + 2]) { same = true; break; }
+    }
+    if (!same) n++;
+  }
+  return n;
+}
+
+// The look rules allow no dots: texture is carried by flat shapes two pixels or larger, never single pixels. What the
+// substitutions above cannot reach (a facet's tone step landing on one texel; the house rig's shingle courses, which
+// break into single and paired texels where a roof slope is foreshortened) is merged here, after the rig, on the sheet.
+export const MIN_SHAPE = 3;   // a same-colour shape smaller than this many texels is merged into its neighbours
+
+/** Merges every 4-connected same-colour shape smaller than `minSize` texels into the colour it borders most (ties: the
+ *  darker), repeating until none is left. Shapes are cut at cell edges. Alpha is never touched, and a shape with no
+ *  opaque neighbour of another colour is left as it is. Returns how many texels it re-toned and in how many passes. */
+export function mergeSmallShapes(sheet, cw, ch, minSize = MIN_SHAPE) {
+  const { data, w, h } = sheet, N = w * h; let changed = 0, passes = 0;
+  const key = (p) => (data[p * 4] << 16) | (data[p * 4 + 1] << 8) | data[p * 4 + 2];
+  const cellOf = (p) => Math.floor((p % w) / cw) + 100000 * Math.floor(((p / w) | 0) / ch);
+  const around = (p) => { const x = p % w, y = (p / w) | 0; return [x + 1 < w ? p + 1 : -1, x > 0 ? p - 1 : -1, y + 1 < h ? p + w : -1, y > 0 ? p - w : -1]; };
+  for (;;) {
+    if (++passes > 64) throw new Error('mergeSmallShapes did not settle in 64 passes');
+    const lab = new Uint8Array(N), stack = []; let any = false;
+    for (let s = 0; s < N; s++) {
+      if (lab[s] || !data[s * 4 + 3]) continue;
+      const k = key(s), c = cellOf(s), comp = []; stack.push(s); lab[s] = 1;
+      while (stack.length) {
+        const p = stack.pop(); comp.push(p);
+        for (const q of around(p)) { if (q < 0 || lab[q] || !data[q * 4 + 3] || key(q) !== k || cellOf(q) !== c) continue; lab[q] = 1; stack.push(q); }
+      }
+      if (comp.length >= minSize) continue;
+      const votes = new Map();
+      for (const p of comp) for (const q of around(p)) {
+        if (q < 0 || !data[q * 4 + 3] || cellOf(q) !== c) continue;
+        const kq = key(q); if (kq === k) continue;
+        const v = votes.get(kq) || { n: 0, q }; v.n++; votes.set(kq, v);
+      }
+      if (!votes.size) continue;
+      let best = null;
+      for (const v of votes.values()) {
+        const l = lum(data[v.q * 4], data[v.q * 4 + 1], data[v.q * 4 + 2]);
+        if (!best || v.n > best.n || (v.n === best.n && l < best.l)) best = { ...v, l };
+      }
+      for (const p of comp) { data[p * 4] = data[best.q * 4]; data[p * 4 + 1] = data[best.q * 4 + 1]; data[p * 4 + 2] = data[best.q * 4 + 2]; changed++; }
+      any = true;
+    }
+    if (!any) return { changed, passes };
+  }
 }
 
 // ---- the building bake --------------------------------------------------------------------------------------------
 const num = (v) => { const r = Math.round(v * 1e4) / 1e4; return Object.is(r, -0) ? '0' : String(r); };
 
-export function bakeBuilding(spec, { channels = true } = {}) {
+export function bakeBuilding(spec, { channels = true, dropLamps = false } = {}) {
   const H = installHouse(), opts = (0, eval)('(' + spec.optionsJs + ')');
   const cells = [], light = [];
   let glowTexels = 0;
@@ -287,7 +389,7 @@ export function bakeBuilding(spec, { channels = true } = {}) {
     const d = dirForCell(k), px = bytesOf(H.render(d, opts));
     if (px.length !== H.W * H.H * 4) throw new Error(`facing ${k} came back ${px.length} bytes`);
     cells.push(px);
-    if (channels) { const c = lightChannels(H, d, spec.optionsJs, px); light.push(c); glowTexels += c.glowTexels; }
+    if (channels) { const c = lightChannels(H, d, spec.optionsJs, px, dropLamps); light.push(c); glowTexels += c.glowTexels; }
   }
   const crop = unionCrop(cells, H.W, H.H), grid = chooseGrid(crop.cw, crop.ch, FACINGS, BUILDING_CAP);
   const sheet = pack(cells, H.W, crop, grid, 4);
@@ -296,6 +398,8 @@ export function bakeBuilding(spec, { channels = true } = {}) {
     res.mask = pack(light.map((c) => c.mask), H.W, crop, grid, 4);
     res.normal = pack(light.map((c) => c.normal), H.W, crop, grid, 4);
     res.emit = pack(light.map((c) => c.emit), H.W, crop, grid, 1);
+    res.lamps = light.map((c) => c.lamp && { x: c.lamp.x - crop.x0, y: c.lamp.y - crop.y0, x0: c.lamp.x0 - crop.x0, y0: c.lamp.y0 - crop.y0,
+      x1: c.lamp.x1 - crop.x0, y1: c.lamp.y1 - crop.y0, texels: c.lamp.n });
   }
   return res;
 }
@@ -316,10 +420,19 @@ function buildingSidecar(r, sheetName) {
     const a = H.anchors(dirForCell(k), opts);
     const st = (a[stackKey] || []).map((s) => `{"x": ${num(s.x - crop.x0)}, "y": ${num(s.y - crop.y0)}}`).join(', ');
     const extra = a.stovepipe ? `, "stovepipe": {"x": ${num(a.stovepipe.x - crop.x0)}, "y": ${num(a.stovepipe.y - crop.y0)}}` : '';
+    const lp = r.lamps && r.lamps[k];
+    const lamp = lp ? `, "lamp": {"x": ${num(lp.x)}, "y": ${num(lp.y)}, "box": [${lp.x0}, ${lp.y0}, ${lp.x1}, ${lp.y1}]}` : '';
     L.push(`    { "cell": ${k}, "door": {"x": ${num(a.door.x - crop.x0)}, "y": ${num(a.door.y - crop.y0)}}, ` +
-      `"ridge": {"x": ${num(a.ridge.x - crop.x0)}, "y": ${num(a.ridge.y - crop.y0)}}, "${stackKey}": [${st}]${extra} }` + (k === FACINGS - 1 ? '' : ','));
+      `"ridge": {"x": ${num(a.ridge.x - crop.x0)}, "y": ${num(a.ridge.y - crop.y0)}}, "${stackKey}": [${st}]${extra}${lamp} }` + (k === FACINGS - 1 ? '' : ','));
   }
-  L.push('  ],', `  "optionsJs": ${JSON.stringify(r.spec.optionsJs)},`, `  "emitTexels": ${r.glowTexels}`, '}');
+  L.push('  ],', `  "optionsJs": ${JSON.stringify(r.spec.optionsJs)},`, `  "emitTexels": ${r.glowTexels},`);
+  if (r.lamps) {
+    const n = r.lamps.reduce((t, l) => t + (l ? l.texels : 0), 0);
+    L.push(`  "lampNote": "the lantern post's lamp (emit source 5) is NOT in _emit: the game lights it. lamp = the centre of its glass in cell px from the cell's TOP-LEFT, box = its texel bounds",`,
+      `  "lampTexelsLeftOut": ${n},`);
+  }
+  L.push(`  "smallShapeNote": "same-colour shapes under ${MIN_SHAPE} texels merged into their neighbours after the rig (bake_tavern.mjs mergeSmallShapes); alpha unchanged",`,
+    `  "rigSinglePixelTexels": ${r.rigSingle},`, `  "smallShapeTexelsMerged": ${r.merged.changed},`, `  "singlePixelTexels": ${r.single}`, '}');
   return L.join('\n') + '\n';
 }
 
@@ -385,40 +498,67 @@ if (isMain) {
   if (process.argv.includes('--prove')) await prove();
   fs.mkdirSync(OUT, { recursive: true });
   console.log('tavern exterior');
-  const r = bakeBuilding(TAVERN);
+  const r = bakeBuilding(TAVERN, { dropLamps: true });
+  r.rigSingle = singlePixels(r.sheet, r.crop.cw, r.crop.ch);
+  r.merged = mergeSmallShapes(r.sheet, r.crop.cw, r.crop.ch);
+  r.single = singlePixels(r.sheet, r.crop.cw, r.crop.ch);
+  if (r.single) throw new Error(`tavern: ${r.single} single-pixel texels left after the merge`);
   const base = `Village_${TAVERN.key}`;
   writeRgba(`${base}.png`, r.sheet); writeRgba(`${base}_mask.png`, r.mask); writeRgba(`${base}_normal.png`, r.normal); writeGrey(`${base}_emit.png`, r.emit);
   fs.writeFileSync(path.join(OUT, `${base}.json`), buildingSidecar(r, `${base}.png`));
-  console.log(`  ${base}.json  cell ${r.crop.cw}x${r.crop.ch}, grid ${r.grid.cols}x${r.grid.rows}, pivot (${r.pivotX},${r.pivotY}), ${r.glowTexels} glowing texels`);
-  console.log('interior pieces (prop rig, dither threshold held at one half)');
-  const P = loadPropIso(true), V = loadPropIso(false), side = { note: 'Baked by docs/art/st-peters-tavern/bake_tavern.mjs from docs/art/rigs/interiorPropRig.js; cell px from the cell TOP-LEFT; Unity wants (pivotX/cellW, (cellH-pivotY)/cellH)', ppu: 32, facings: FACINGS, props: [] };
+  console.log(`  ${base}.json  cell ${r.crop.cw}x${r.crop.ch}, grid ${r.grid.cols}x${r.grid.rows}, pivot (${r.pivotX},${r.pivotY}), ${r.glowTexels} glowing texels, ` +
+    `lamp left out of the emit in ${r.lamps.filter(Boolean).length} cells`);
+  console.log(`    the rig left ${r.rigSingle} single-pixel texels; ${r.merged.changed} texels of shapes under ${MIN_SHAPE} px merged in ${r.merged.passes} passes; 0 left`);
+  console.log('interior pieces (prop rig, clean: flat, no keyline, no edge line, no speckle)');
+  const P = loadPropIso(true), V = loadPropIso(false);
+  const side = { note: 'Baked by docs/art/st-peters-tavern/bake_tavern.mjs from docs/art/rigs/interiorPropRig.js with the asserted substitutions listed in "clean"; cell px from the cell TOP-LEFT; Unity wants (pivotX/cellW, (cellH-pivotY)/cellH)',
+    ppu: 32, facings: FACINGS, clean: PROP_CLEAN.map((c) => c[2]).concat(`same-colour shapes under ${MIN_SHAPE} texels merged into their neighbours`), props: [] };
   for (const pc of PIECES) {
-    const b = bakeProp(P, pc.prop, pc.optionsJs), v = bakeProp(V, pc.prop, pc.optionsJs);
-    let changed = 0; for (let i = 0; i < b.sheet.data.length; i += 4) if (b.sheet.data.compare(v.sheet.data, i, i + 4, i, i + 4) !== 0) changed++;
+    const b = bakeProp(P, pc.prop, pc.optionsJs);
+    const merged = mergeSmallShapes(b.sheet, b.crop.cw, b.crop.ch);
+    const single = singlePixels(b.sheet, b.crop.cw, b.crop.ch);
+    if (single) throw new Error(`${pc.key}: ${single} single-pixel texels; the look rules allow none`);
     writeRgba(`InteriorProp_${pc.key}.png`, b.sheet);
-    console.log(`    ${changed} texels differ from the rig's dithered render`);
-    side.props.push({ key: pc.key, rig: 'interiorProp', rigScript: PROP_RIG, rigGlobal: 'PropIso', prop: pc.prop, optionsJs: pc.optionsJs, sheet: `InteriorProp_${pc.key}.png`,
-      cols: b.grid.cols, rows: b.grid.rows, cellW: b.crop.cw, cellH: b.crop.ch, nativeCellW: P.W, nativeCellH: P.H, cropX: b.crop.x0, cropY: b.crop.y0,
-      pivotX: b.pivotX, pivotY: b.pivotY, footprintW: +b.foot.w.toFixed(3), footprintD: +b.foot.d.toFixed(3), height: +b.height.toFixed(3), ditheredTexelsFlattened: changed, note: pc.note });
+    const entry = { key: pc.key, rig: 'interiorProp', rigScript: PROP_RIG, rigGlobal: 'PropIso', prop: pc.prop, newInThisBake: !V.PROPS[pc.prop], optionsJs: pc.optionsJs,
+      sheet: `InteriorProp_${pc.key}.png`, cols: b.grid.cols, rows: b.grid.rows, cellW: b.crop.cw, cellH: b.crop.ch, nativeCellW: P.W, nativeCellH: P.H,
+      cropX: b.crop.x0, cropY: b.crop.y0, pivotX: b.pivotX, pivotY: b.pivotY, footprintW: +b.foot.w.toFixed(3), footprintD: +b.foot.d.toFixed(3),
+      height: +b.height.toFixed(3), smallShapeTexelsMerged: merged.changed, singlePixelTexels: single, note: pc.note };
+    if (V.PROPS[pc.prop]) {   // what the clean bake changed against the rig as committed, cell for cell in native space
+      let recoloured = 0, outline = 0, added = 0;
+      for (let k = 0; k < FACINGS; k++) {
+        const c = P.render(pc.prop, dirForCell(k), (0, eval)('(' + pc.optionsJs + ')')), v = V.render(pc.prop, dirForCell(k), (0, eval)('(' + pc.optionsJs + ')'));
+        for (let j = 0; j < c.length; j += 4) {
+          if (v[j + 3] && !c[j + 3]) outline++; else if (!v[j + 3] && c[j + 3]) added++;
+          else if (v[j + 3] && (c[j] !== v[j] || c[j + 1] !== v[j + 1] || c[j + 2] !== v[j + 2])) recoloured++;
+        }
+      }
+      if (added) throw new Error(`${pc.key}: the clean bake made ${added} texels opaque that the rig leaves clear`);
+      Object.assign(entry, { outlineTexelsRemoved: outline, texelsRetoned: recoloured });
+      console.log(`    ${outline} outline texels removed, ${recoloured} re-toned by the substitutions, ${merged.changed} merged (shapes under ${MIN_SHAPE} px)`);
+    } else console.log(`    new piece (built in this bake from the rig's primitives), ${merged.changed} merged (shapes under ${MIN_SHAPE} px)`);
+    side.props.push(entry);
   }
   fs.writeFileSync(path.join(OUT, 'InteriorProps_tavern.json'), JSON.stringify(side, null, 2) + '\n');
   console.log('  InteriorProps_tavern.json');
-  console.log('outside bench (the wharf bench, re-baked flat from its recipe)');
+  console.log('outside bench (the wharf bench, re-baked clean from its recipe)');
   const fb = await bakeBench(true), vb = await bakeBench(false);
   let bc = 0, ba = 0;
   for (let i = 0; i < fb.sheet.data.length; i += 4) {
     if (fb.sheet.data.compare(vb.sheet.data, i, i + 4, i, i + 4) !== 0) bc++;
     if (fb.sheet.data[i + 3] !== vb.sheet.data[i + 3]) ba++;
   }
-  if (ba) throw new Error(`bench: flattening changed ${ba} alpha texels; it may only change colour`);
-  writeRgba('TavernFront_Bench.png', fb.sheet);
-  console.log(`    ${bc} texels differ from the committed, dithered bench; alpha identical`);
+  if (ba) throw new Error(`bench: the clean bake changed ${ba} alpha texels; it may only change colour`);
   const p = fb.recipe.pack;
+  const bm = mergeSmallShapes(fb.sheet, p.cellW, p.cellH);
+  const bs = singlePixels(fb.sheet, p.cellW, p.cellH);
+  if (bs) throw new Error(`bench: ${bs} single-pixel texels; the look rules allow none`);
+  writeRgba('TavernFront_Bench.png', fb.sheet);
+  console.log(`    ${bc} texels re-toned by the substitutions against the committed bench; alpha identical; ${bm.changed} merged (shapes under ${MIN_SHAPE} px)`);
   fs.writeFileSync(path.join(OUT, 'TavernFront_Bench.json'), JSON.stringify({
-    note: 'The wharf bench (Sprites/Wharf/Decor/bench.png) re-baked from its committed recipe with the dither threshold held at one half; same rig, facings, crop, cell and pivot. Cell px from the cell TOP-LEFT; Unity wants (pivotX/cellW, (cellH-pivotY)/cellH).',
+    note: 'The wharf bench (Sprites/Wharf/Decor/bench.png) re-baked from its committed recipe with the substitutions listed in "clean"; same rig, facings, crop, cell and pivot, same silhouette. Cell px from the cell TOP-LEFT; Unity wants (pivotX/cellW, (cellH-pivotY)/cellH).',
     sourceRecipe: BENCH_RECIPE, rig: fb.recipe.rig.source, rigSha256: fb.recipe.rig.sha256, piece: fb.recipe.call.args[0], opts: fb.recipe.call.opts,
-    facingDirs: fb.recipe.grid.axes[0].values, columns: fb.recipe.grid.columns, rows: fb.recipe.grid.rows, ppu: 32,
+    clean: BENCH_CLEAN.map((c) => c[2]).concat(`same-colour shapes under ${MIN_SHAPE} texels merged into their neighbours`), facingDirs: fb.recipe.grid.axes[0].values, columns: fb.recipe.grid.columns, rows: fb.recipe.grid.rows, ppu: 32,
     cellW: p.cellW, cellH: p.cellH, pivotX: p.pivotX, pivotY: p.pivotY, sheetW: p.sheetW, sheetH: p.sheetH,
-    ditheredTexelsFlattened: bc }, null, 2) + '\n');
+    texelsRetoned: bc, smallShapeTexelsMerged: bm.changed, singlePixelTexels: 0 }, null, 2) + '\n');
   console.log('  TavernFront_Bench.json');
 }
