@@ -115,6 +115,15 @@ row(lamps.every(q => side(q.sp.name).light.lights.length === 1 && side(q.sp.name
 { const LKc = require('../../cmb-marina-kit/lib/lampKinds.cjs'), all = done.flatMap(q => side(q.sp.name).light.lights.map(l => [q.sp, l]));
   const want = (sp) => sp.kind === 'cmbStreetLamp' ? 'high-pressure sodium' : 'incandescent', bad = all.filter(([sp, l]) => l.lampKind !== want(sp) || l.colour !== LKc.KINDS[want(sp)]);
   row(all.length > 0 && !bad.length, 'lamp-kinds', all.length + ' lamps: ' + all.filter(([sp]) => sp.kind === 'cmbStreetLamp').length + ' street lamps high-pressure sodium (' + LKc.KINDS['high-pressure sodium'] + '), the rest door lamps on the houses and garages, incandescent (' + LKc.KINDS.incandescent + ')' + (bad.length ? '; wrong: ' + [...new Set(bad.map(([sp]) => sp.name))].join(', ') : '')); }
+// vehicles (round 8): the cars are reference only, built later as driveable meshes; vehicles.json gives each body's size (the builder's,
+// as its sidecars say), its paints and every row that parks one, as the manifest places them (the village's five, the marina's four)
+{ const V = JSON.parse(fs.readFileSync(path.join(KIT, 'vehicles.json'), 'utf8')), bad = [];
+  for (const [id, body] of [['car_sedan', 'Sedan'], ['car_wagon', 'Wagon']]) { const v = V.vehicles.find(x => x.id === id), sz = side('CmbHouses_Car_' + body + '_' + v.paints[0].name + '_d0').size;
+    const rows = today.rows.filter(r => new RegExp('^CmbHouses_Car_' + body + '_').test(r.sprite)).map(r => [r.id, r.scene, r.at.join(), r.z, r.dir, r.sprite.split('_')[3]].join('|'));
+    const got = v.parked.map(p => [p.row, p.scene, p.at.join(), p.groundZ, p.facing, p.paint].join('|'));
+    if (!(v.lengthM === sz.d && v.widthM === sz.w && v.heightM === sz.h && JSON.stringify(rows) === JSON.stringify(got))) bad.push(id); }
+  const n = V.vehicles.reduce((a, v) => a + v.parked.length, 0);
+  row(V.vehicles.length === 2 && !bad.length && n === 9, 'vehicles', 'vehicles.json: the sedan and the wagon, their sizes, paints and the ' + n + ' rows that park them; their pictures are reference only' + (bad.length ? '; wrong: ' + bad.join(', ') : '')); }
 // eras (round 7): every house and garage, the street lamps and the fork's board are rustic; no other sidecar names an era
 { const wrong = [], got = {};
   for (const q of done) { const sc = side(q.sp.name), needs = q.sp.building || sc.light.lights.length || (sc.boards || []).length;

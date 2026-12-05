@@ -22,6 +22,7 @@ browser here, and no new pipeline:
 
 | Path | What |
 |---|---|
+| `vehicles.json` | The cars as data (round 8: vehicles are driveable meshes, so their pictures are reference only and do not ship): each body's length, width, height, wheelbase, track and wheel, body style, era, paints as hex, and every row that parks one (the village's five, the marina's four), with its place and facing. |
 | `cmbHousesPieces.js` | The new builders: the house (seven recipes), the garage, the car, the street lamp, the fork's board, the farm gate, the hedgerow, the road, lane and drive pieces. |
 | `bake.cjs` | Reads the four records and draws one sprite per distinct piece (piece, facing, options), and the kit's pieces no row places yet (`KIT_PIECES`). Cuts each hedgerow row into its straight runs. Writes PNG, `_glow`, `.meta`, the manifest, the sidecars and the pins. |
 | `checks/check-kit.cjs` | Draws every picture again and holds it against what is committed. Also checks the houses' footprints and garages, the cars' bodies and facings, the road pieces' cells and joins, the hedgerows' runs, the fork's boards, the gate's states and the look rules (32 checks). |
