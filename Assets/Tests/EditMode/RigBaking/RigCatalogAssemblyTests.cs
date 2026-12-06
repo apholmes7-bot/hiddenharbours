@@ -72,7 +72,7 @@ namespace HiddenHarbours.Tests.RigBaking
         static readonly Snapshot[] Baseline =
         {
             new Snapshot("appliance", "docs/art/rigs/appliance-kit/applianceIsoRig.js",
-                         "ApplianceIso", AzimuthConvention.CounterClockwise, "edgeStep"),
+                         "ApplianceIso", AzimuthConvention.CounterClockwise),
             new Snapshot("bobber", "docs/art/rigs/bobberRig.js",
                          "RodBobber", AzimuthConvention.Clockwise),
             new Snapshot("bucket", "docs/art/rigs/bucketRig.js",
@@ -213,10 +213,6 @@ namespace HiddenHarbours.Tests.RigBaking
             // shim before it loads; no prerequisites — a bare host with the shim renders every piece.
             new Snapshot("dialogueBubble", "docs/art/rigs/dialogue-bubble-kit/Art/dialogueBubbleRig.js",
                          "BubbleKit", AzimuthConvention.Clockwise),
-            // 2026-12-03: the stepped edge that replaced the keyline ring. A helper, not a picture rig:
-            // the rigs that use it name it as a prerequisite so the host loads it first.
-            new Snapshot("edgeStep", "docs/art/rigs/_shared/edgeStep.js",
-                         "HHEdgeStep", AzimuthConvention.CounterClockwise),
             new Snapshot("fish", "docs/art/rigs/fishIsoRig.js",
                          "FishIso", AzimuthConvention.Clockwise),
             // catch pass 2. Seven species on pass 1's cell and pivot — but NOT pass 1's pixels:
@@ -244,7 +240,7 @@ namespace HiddenHarbours.Tests.RigBaking
             new Snapshot("interior", "docs/art/rigs/village-return/houses-kit/Art/interiorIsoRig.js",
                          "InteriorIso", AzimuthConvention.CounterClockwise, "house", "coastalPass"),
             new Snapshot("interiorProp", "docs/art/rigs/interiorPropRig.js",
-                         "PropIso", AzimuthConvention.CounterClockwise, "edgeStep"),
+                         "PropIso", AzimuthConvention.CounterClockwise),
             new Snapshot("lobsterBoat", "docs/art/rigs/lobsterBoatIsoRig.js",
                          "LobsterBoatIso", AzimuthConvention.CounterClockwise),
             // Eighteen hulls off one generator (fleet rig pack). CCW re-measured against
