@@ -26,8 +26,10 @@ The file layout, the glow sprites and the rules the check holds are those of `..
 
 ## Known limits
 
-- The three aluminium trailers come from `../camper-iso-kit/camperIsoRig.js` at the record's options. That rig shades
-  with an ordered dither, as the St Peters camper does. It is not changed here.
-- The comfort station's door signs and the lamp over each sit under its porch roof, so the fixed camera does not see
-  them. Its sprite has no glow.
+- The three aluminium trailers come from `../camper-iso-kit/camperIsoRig.js` at the record's options, drawn with its
+  `flat` mode: whole ramp steps, no ordered dither. The rig's default is unchanged, so the St Peters camper sheets are
+  still dithered until they are re-baked in the editor with `flat`.
+- The comfort station's sign boards and lamps hang on its porch beam (changed in the shared set pieces kit). It has no
+  window glass, so it has no glow sprite; its two lamps are recorded.
+- A tent has no glow sprite: lit canvas is not window glass. The pop-up trailer's mesh panels are its windows.
 - Camp chairs are baked one sprite a ring (count, radius, first angle, fabrics), so 31 rings are 31 sprites.

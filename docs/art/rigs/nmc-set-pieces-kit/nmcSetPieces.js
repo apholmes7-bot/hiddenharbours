@@ -927,17 +927,17 @@
       for (let k = 0; k < 16; k++) { const a0 = k / 16 * 2 * Math.PI, a1 = (k + 1) / 16 * 2 * Math.PI, m = k % 4 === 0 ? 'lineW' : 'orange', P = (r, a, y) => [r * Math.cos(a), y, 1.28 + r * Math.sin(a)]; F(out, [P(0.32, a1, 0.28), P(0.32, a0, 0.28), P(0.17, a0, 0.28), P(0.17, a1, 0.28)], m, Math.sin(a0 + 0.2) > 0 ? 0.15 : -0.05, 'ring'); F(out, [P(0.32, a0, 0.2), P(0.32, a1, 0.2), P(0.32, a1, 0.28), P(0.32, a0, 0.28)], m, Math.sin(a0 + 0.2) > 0 ? 0.05 : -0.2, 'ring'); F(out, [P(0.17, a1, 0.2), P(0.17, a0, 0.2), P(0.17, a0, 0.28), P(0.17, a1, 0.28)], m, -0.25, 'ring'); } return { faces: out, mats: mats(['ptwood', 'flagR', 'orange', 'lineW']), anchors: { take: [0, 0.8, 0] } }; }, notes: 'Face (local +Y) to the path.' };
 
   /* THE COMFORT STATION (structure.nmc_camp_comfort) — Loop A's washrooms: an 8 x 6 m building in cedar shakes, a gable roof, two
-     doors under a porch (words.nmc_comfort_men / _women, blank), louvred vents, a lamp over each door, a drinking fountain, a bench. */
+     doors under a porch (words.nmc_comfort_men / _women, blank), louvred vents, a gooseneck lamp over each door's board on the porch beam, a fountain. */
   PIECES.comfortStation = { id: 'structure.nmc_camp_comfort', name: 'The comfort station', defType: 'SetPieceDef', scene: 'keyscene.nmc_campground', layer: 'raised', walk: 'solid', mount: 'ground',
     footprints: [[[-4, -3], [4, -3], [4, 3], [-4, 3]]], defaults: { lights: true }, build(o) { const out = [], X0 = -4, X1 = 4, Y0 = -3, Y1 = 3, ZW = 2.9;
       box(out, X0 - 0.05, X1 + 0.05, Y0 - 0.05, Y1 + 0.05, -0.3, 0.15, 'conc', 'slab', { noTop: true });
       gable(out, { x0: X0, x1: X1, y0: Y0, y1: Y1, zw: ZW, rise: 1.7, ov: 0.4, wall: 'shake', tex: 'shakes', roof: 'roofAsph', trim: 'trim', tag: 'body' });
-      const yS = Y1, words = []; for (const [x, id] of [[-2.0, 'words.nmc_comfort_men'], [2.0, 'words.nmc_comfort_women']]) {
+      const yS = Y1, yF = Y1 + 1.32, words = []; for (const [x, id] of [[-2.0, 'words.nmc_comfort_men'], [2.0, 'words.nmc_comfort_women']]) {
         panelY(out, yS + 0.01, 1, x - 0.55, x + 0.55, 0.15, 2.3, 'trim', 0.1, 'door.frame'); panelY(out, yS + 0.02, 1, x - 0.45, x + 0.45, 0.17, 2.2, 'green', 0.2, 'door.leaf');
-        const C = [[x + 0.3, yS + 0.03, 2.35], [x - 0.3, yS + 0.03, 2.35], [x - 0.3, yS + 0.03, 2.6], [x + 0.3, yS + 0.03, 2.6]]; F(out, C, 'board', 0.2, id); words.push({ id, text: '', note: 'the door\u2019s sign, blank in pictures' });
-        box(out, x - 0.08, x + 0.08, yS, yS + 0.16, 2.66, 2.8, 'cast', 'door.lamp'); box(out, x - 0.06, x + 0.06, yS + 0.04, yS + 0.2, 2.56, 2.66, 'lampW', 'door.lens', { em: 'lamp' }); }
+        const C = [[x + 0.45, yF + 0.03, 2.2], [x - 0.45, yF + 0.03, 2.2], [x - 0.45, yF + 0.03, 2.55], [x + 0.45, yF + 0.03, 2.55]]; F(out, C, 'board', 0.2, id); words.push({ id, text: '', note: 'the door\u2019s sign on the porch beam, blank in pictures', corners: [C[1], C[0], C[3], C[2]] });
+        box(out, x - 0.03, x + 0.03, yF - 0.04, yF + 0.3, 2.74, 2.79, 'cast', 'door.lamp'); box(out, x - 0.12, x + 0.12, yF + 0.16, yF + 0.4, 2.66, 2.74, 'cast', 'door.lamp'); box(out, x - 0.08, x + 0.08, yF + 0.2, yF + 0.36, 2.54, 2.66, 'lampW', 'door.lens', { em: 'lamp' }); }
       for (const x of [-3.3, 0, 3.3]) panelY(out, yS + 0.015, 1, x - 0.35, x + 0.35, 2.3, 2.6, 'alum', 0.05, 'vent', 'louvre');
-      F(out, [[3.2, yS, 2.9], [-3.2, yS, 2.9], [-3.2, yS + 1.3, 2.6], [3.2, yS + 1.3, 2.6]].reverse(), 'roofAsph', 0.12, 'porch.roof'); for (const x of [-3.1, 3.1]) box(out, x - 0.06, x + 0.06, yS + 1.18, yS + 1.3, 0, 2.6, 'trim', 'porch.post');
+      F(out, [[3.2, yS, 2.9], [-3.2, yS, 2.9], [-3.2, yS + 1.3, 2.6], [3.2, yS + 1.3, 2.6]].reverse(), 'roofAsph', 0.12, 'porch.roof'); box(out, -3.2, 3.2, yS + 1.2, yF, 2.14, 2.6, 'trim', 'porch.beam'); for (const x of [-3.1, 3.1]) box(out, x - 0.06, x + 0.06, yS + 1.18, yS + 1.3, 0, 2.6, 'trim', 'porch.post');
       box(out, 0.2, 0.55, yS + 0.3, yS + 0.62, 0, 0.9, 'galv', 'fountain'); box(out, -1.2, -0.5, yS + 0.25, yS + 0.6, 0, 1.0, 'green', 'bin');
       return { faces: out, mats: mats(['conc', 'shake', 'roofAsph', 'trim', 'green', 'board', 'cast', 'lampW', 'alum', 'galv']), anchors: { doors: [[-2.0, Y1 + 1.0, 0], [2.0, Y1 + 1.0, 0]], fountain: [0.38, Y1 + 0.9, 0], words } }; },
     notes: 'Stand it with its doors (local +Y) to the loop road.' };

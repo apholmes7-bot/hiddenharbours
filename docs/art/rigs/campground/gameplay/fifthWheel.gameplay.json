@@ -12,6 +12,7 @@
     "paint": "charcoal",
     "mat": "canvasB"
    },
+   "era": "mid",
    "foot": [
     -5.32,
     5.2,
@@ -36,6 +37,7 @@
       -1.72,
       2.9
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reachM": 3.2,
      "intensity": 0.55,
@@ -63,6 +65,7 @@
     "paint": "gold",
     "mat": "canvasT"
    },
+   "era": "mid",
    "foot": [
     -5.32,
     5.2,
@@ -87,6 +90,7 @@
       -1.72,
       2.9
      ],
+     "kind": "incandescent",
      "colour": "#ffcf86",
      "reachM": 3.2,
      "intensity": 0.55,

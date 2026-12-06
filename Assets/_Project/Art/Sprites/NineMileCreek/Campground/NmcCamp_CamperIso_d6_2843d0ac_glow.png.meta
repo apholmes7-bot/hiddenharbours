@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 38d98d3815eb97256c9797dd3750f907
+guid: 2c40aa22b79a4a3d0d58408ea30d0aab
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 651817429690316395
-    second: NmcCamp_tennisCourt_d4_4f53cda1_glow
+      213: 7901150803972209352
+    second: NmcCamp_CamperIso_d6_2843d0ac_glow
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,23 +113,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: NmcCamp_tennisCourt_d4_4f53cda1_glow
+      name: NmcCamp_CamperIso_d6_2843d0ac_glow
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 567
-        height: 737
+        width: 281
+        height: 139
       alignment: 9
-      pivot: {x: 0.467372, y: 0.450475}
+      pivot: {x: 0.427046, y: 0.417266}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 99d98b354b44316a05819e03b5400c12
-      internalID: 3477400169516190249
+      spriteID: ce13d99bcfe2e3da85e073aa4b67d4d8
+      internalID: 5300497653460366576
       vertices: []
       indices: 
       edges: []
@@ -138,7 +138,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: f172fd0b91097b4ee77e2f6b333cf76a
+    spriteID: b31ebd1259f34aed1136bbe88cef4ebc
     internalID: 0
     vertices: []
     indices: 
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      NmcCamp_tennisCourt_d4_4f53cda1_glow: 3477400169516190249
+      NmcCamp_CamperIso_d6_2843d0ac_glow: 5300497653460366576
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

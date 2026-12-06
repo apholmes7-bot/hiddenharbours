@@ -63,7 +63,7 @@ the cell at every facing, with the door open and every deployable fitted.
 | `camperInteriorRig.js` → `globalThis.CamperInterior` | The Clipper's ROOM: liner, ceiling, cutaway, fit-out, walkable levels, interactables. Needs `camperIsoRig.js` loaded first and throws without it. In `RigCatalog` as `camperInterior` (prerequisite `camper`); not baked. |
 | `camperInteriorRig.clipper.interior.json` | The room's sidecar, written by `node tools/rig-recipes/camper-interior.mjs` (`--check` fails on drift, `--plates <dir>` draws the eight cut facings and the plan). |
 
-Both shell sidecars are stamped `derivedFromRigSha256: b7a48e2f…7549`, hashed from **the exact
+Both shell sidecars are stamped `derivedFromRigSha256: d30f546b…c483`, hashed from **the exact
 `camperIsoRig.js` in this folder**. Re-hash it before you trust either file; a mismatch means one of the
 three moved without the others. The room sidecar carries two stamps: its own rig and the shell it measures
 against (both LF-folded sha256).

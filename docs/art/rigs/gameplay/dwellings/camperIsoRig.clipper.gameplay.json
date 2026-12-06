@@ -2,7 +2,7 @@
   "exportSymbol": "CamperIso",
   "rig": "camperIsoRig.js",
   "variant": "clipper",
-  "derivedFromRigSha256": "b7a48e2fe0a9755deaf4f1c658a18a089b8254a0223a7c60d5cd53b53e8e7549",
+  "derivedFromRigSha256": "d30f546b7836cfcaacfaa3da310077f72101c8c45538baf8996d394057f5c483",
   "generatedBy": "CamperIso.gameplayGeometry({variant:\"clipper\"})",
   "hull": {
     "label": "Clipper 26",

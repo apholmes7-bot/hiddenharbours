@@ -35,7 +35,7 @@ namespace HiddenHarbours.Tests.RigBaking
             ("gameplay/campTent.gameplay.json", "0cd739cf8d443093681e2b5be54746505ee5abee2b0f9a316914193364c5256d"),
             ("gameplay/cascade.gameplay.json", "003d49193c7cf3f8bd664c6952abf6e36ef0e42a205e8c36a6b141ac7956731c"),
             ("gameplay/chandlery.gameplay.json", "aecfa25158130f3c76113a9ead83a5d842d2e388cf3816bfa7a18dd613457889"),
-            ("gameplay/comfortStation.gameplay.json", "c05353807647d93d1877ee0fa5c0a9e2e9b970a785ca33666c4cc1b1bded197b"),
+            ("gameplay/comfortStation.gameplay.json", "965e9841cfd44b6c073c75307c3d0195ef73181151e637ebba3763e6e1434331"),
             ("gameplay/creekDock.gameplay.json", "f215a81646c56cb3306ecf775dceb31bb7e0f371858f16b447ace6a139eb8cef"),
             ("gameplay/crossingBoard.gameplay.json", "e8cd568bdd8ea1e489e769cf9bf15a2a835c3f3cbcac6d720a1ec1de9dec0505"),
             ("gameplay/fallsDeck.gameplay.json", "917b8446261495db5397aeebf584a94d0b969df746b1a79a5efb1e89ad60f747"),
@@ -51,7 +51,7 @@ namespace HiddenHarbours.Tests.RigBaking
             ("gameplay/siteLights.gameplay.json", "29afcb1a5fc5c72ae591b7fba6457334813e9967b3417dbac3ffb6a776e81dcd"),
             ("gameplay/sitePost.gameplay.json", "54c5dc635ab345cddec3c03f2c3be877c00021bffab0139f7046c9d32bfe8a41"),
             ("gameplay/wallStairs.gameplay.json", "b787b19bb5a05a6f60a9895ea8c164ed21675bc50176b6e74ad3245b02ec3bbe"),
-            ("nmcSetPieces.js", "30e659b1a54a654d18a9006c2c311212b8c93a4b17c3501654770bc6d1af1c34"),
+            ("nmcSetPieces.js", "2d37de4367be353afbb8fc98fe79fa4dcb757477fef073aac031a03e015cf3a9"),
         };
         // Historical stamps are pinned independently of the kit output. No other bytes may differ.
         static readonly Dictionary<string, string> Historical = new Dictionary<string, string>
