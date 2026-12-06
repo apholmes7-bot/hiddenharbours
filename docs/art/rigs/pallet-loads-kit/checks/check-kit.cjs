@@ -3,7 +3,7 @@
      node docs/art/rigs/pallet-loads-kit/checks/check-kit.cjs
    Node 18+, built-ins only. It re-runs the bake in memory (bake.cjs build()) and holds every file on disk to it byte for
    byte, then reads every committed picture back and checks it: binary alpha, no outline colours, no dots, no dark one-pixel
-   ring, no lone-pixel noise, a meta with PPU 32 / point filter / no compression / no mips / one rect = the whole picture / the
+   ring, no lone-pixel noise, no speck (every 8-connected patch of one colour 4 pixels or more), a meta with PPU 32 / point filter / no compression / no mips / one rect = the whole picture / the
    pivot at the ground point; each picture's size at 32 px/m in the 40 degree view and its top and near side; the fork
    pockets open and clear in every facing that sees an end; that the kit's pallet, forks and goods numbers are still main's
    (it reads PalletGma.asset, the two carriers, the fork implement and the three goods); the load facts (fits the pallet,
@@ -43,6 +43,30 @@ const SIN = Math.sin(40 * Math.PI / 180), COS = Math.cos(40 * Math.PI / 180);
 const colourAt = (im, x, y) => (x < 0 || y < 0 || x >= im.w || y >= im.h || im.rgba[(y * im.w + x) * 4 + 3] === 0) ? null
   : hex(im.rgba[(y * im.w + x) * 4], im.rgba[(y * im.w + x) * 4 + 1], im.rgba[(y * im.w + x) * 4 + 2]);
 
+/* specks: an 8-connected patch of one colour under MIN_PATCH pixels anywhere in the picture (the fills included). A diagonal
+   one-pixel line is one long patch, so it passes. SMALL_OK names deliberate small details that may stay under the size, by
+   colour and the picture they are in; this kit has none. */
+const MIN_PATCH = 4, SMALL_OK = [];
+function smallPatches(im) {
+  const { w, h, rgba } = im, key = new Int32Array(w * h).fill(-1), seen = new Uint8Array(w * h), out = [];
+  for (let i = 0; i < w * h; i++) if (rgba[i * 4 + 3]) key[i] = (rgba[i * 4] << 16) | (rgba[i * 4 + 1] << 8) | rgba[i * 4 + 2];
+  for (let s = 0; s < w * h; s++) {
+    if (key[s] < 0 || seen[s]) continue;
+    const px = [s]; seen[s] = 1;
+    for (let q = 0; q < px.length; q++) {
+      const x = px[q] % w, y = (px[q] / w) | 0;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const X = x + dx, Y = y + dy, j = Y * w + X;
+        if (X < 0 || Y < 0 || X >= w || Y >= h || seen[j] || key[j] !== key[s]) continue;
+        seen[j] = 1; px.push(j);
+      }
+    }
+    const c = '#' + key[s].toString(16).padStart(6, '0');
+    if (px.length < MIN_PATCH && !SMALL_OK.includes(c)) out.push({ c, x: s % w, y: (s / w) | 0, n: px.length });
+  }
+  return out;
+}
+
 function lookRules(rel, im) {
   const at = (x, y) => colourAt(im, x, y);
   let badAlpha = 0, outline = 0, lone = 0, dots = 0, opaque = 0; const colours = new Map(), edge = [];
@@ -61,6 +85,9 @@ function lookRules(rel, im) {
   check(outline === 0, 'no outline colour', rel);
   check(lone === 0, 'no lone pixel inside one other colour (no dither or noise)', rel + ' (' + lone + ' px)');
   check(dots === 0, 'look rule 1: no one-pixel shape (no dots)', rel + ' (' + dots + ')');
+  const specks = smallPatches(im);
+  check(specks.length === 0, 'no speck: every patch of one colour is ' + MIN_PATCH + ' pixels or more (8-connected)',
+    rel + ' (' + specks.length + ' patches: ' + specks.slice(0, 4).map((s) => s.c + ' at ' + s.x + ',' + s.y + ' x' + s.n).join('; ') + ')');
   check(colours.size <= 32, 'flat stepped tones (32 colours at most, no gradient)', rel + ' (' + colours.size + ')');
   if (colours.size >= 3 && edge.length) {
     const darkest = [...colours.keys()].sort((a, b) => lum(a) - lum(b))[0];

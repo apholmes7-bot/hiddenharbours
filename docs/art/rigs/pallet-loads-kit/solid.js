@@ -145,6 +145,52 @@
     }
   }
 
+  /* no specks: every patch of one colour is at least MIN_PATCH pixels (8-connected, so a diagonal one-pixel line is one long
+     patch). A smaller patch takes the colour it shares the most edge with (four-neighbour edges, then eight-neighbour, then
+     the lower hex), so a fill reads as flat patches and never as dots. Each merge removes a patch, so it ends. */
+  const MIN_PATCH = 4;
+  function patches(col, N) {
+    const id = new Int32Array(N * N).fill(-1), list = [];
+    for (let s = 0; s < N * N; s++) {
+      if (!col[s] || id[s] >= 0) continue;
+      const k = list.length, px = [s], c = col[s]; id[s] = k;
+      for (let q = 0; q < px.length; q++) {
+        const i = px[q], u = i % N;
+        for (const j of [i - N - 1, i - N, i - N + 1, i - 1, i + 1, i + N - 1, i + N, i + N + 1]) {
+          if (j < 0 || j >= N * N || Math.abs((j % N) - u) > 1 || id[j] >= 0 || col[j] !== c) continue;
+          id[j] = k; px.push(j);
+        }
+      }
+      list.push({ c, px });
+    }
+    return list;
+  }
+  function unspeck(col, N) {
+    for (let round = 0; round < 64; round++) {
+      const small = patches(col, N).filter((p) => p.px.length < MIN_PATCH);
+      if (!small.length) return;
+      let changed = false;
+      for (const p of small) {
+        const c = col[p.px[0]]; if (p.px.some((i) => col[i] !== c)) continue;      // already merged this round
+        const four = new Map(), eight = new Map();
+        for (const i of p.px) {
+          const u = i % N;
+          [i - 1, i + 1, i - N, i + N, i - N - 1, i - N + 1, i + N - 1, i + N + 1].forEach((j, n) => {
+            if (j < 0 || j >= N * N || Math.abs((j % N) - u) > 1) return;
+            const d = col[j]; if (!d || d === c || p.px.includes(j)) return;
+            if (n < 4) four.set(d, (four.get(d) || 0) + 1);
+            eight.set(d, (eight.get(d) || 0) + 1);
+          });
+        }
+        if (!eight.size) continue;                                                    // a free-standing patch keeps its colour
+        const to = [...eight.keys()].sort((a, b) => (four.get(b) || 0) - (four.get(a) || 0) || eight.get(b) - eight.get(a) || (a < b ? -1 : 1))[0];
+        for (const i of p.px) col[i] = to;
+        changed = true;
+      }
+      if (!changed) return;
+    }
+  }
+
   /* scene = { shapes, tone(hit) -> hex, lines: [{ shape, face, pts, paint(hit) -> { c } }], N, ox, oy }
      -> { w, h, px, py, rgba, native, stats: { top, side }, hitAt(x, y) } */
   function render(scene, dir) {
@@ -168,6 +214,7 @@
       }
     }
     for (let round = 0; round < 8; round++) { const before = col.join(); tidy(col, N); undot(col, N); if (col.join() === before) break; }
+    unspeck(col, N);
     let x0 = N, y0 = N, x1 = -1, y1 = -1, top = 0, side = 0;
     for (let v = 0; v < N; v++) for (let u = 0; u < N; u++) {
       const i = v * N + u; if (!col[i]) continue;
@@ -185,5 +232,5 @@
     return { w, h, px: ox - x0, py: oy - y0, rgba, native: { w: N, h: N, px: ox, py: oy, cropX: x0, cropY: y0 }, stats: { top, side }, hitAt };
   }
 
-  root.PalletSolid = { PPM, SIN, COS, rot, project, planarStep, render };
+  root.PalletSolid = { PPM, SIN, COS, MIN_PATCH, rot, project, planarStep, render };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

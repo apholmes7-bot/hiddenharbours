@@ -4,7 +4,8 @@ The standard 48 x 40 inch wooden pallet main's data calls `pallet.gma`, bare and
 (shrink-wrapped grocery cartons; 20 lb propane cylinders in a steel cage; stacked fish totes), each full and half loaded,
 in eight facings, with real sizes, weights, the load's height above the deck and its centre of mass in data, and both fork
 pockets of each end left open and clear. 32 px to the metre, scale 1, the true 3/4 view at 40 degrees at all eight facings,
-flat stepped tones, no outline, no dots, binary alpha, pivot on the ground. Day only: nothing here carries a light.
+flat stepped tones in patches of four pixels or more (no dots, no specks), no outline, binary alpha, pivot on the ground.
+Day only: nothing here carries a light.
 
 ## Run it
 
@@ -102,6 +103,8 @@ lift (2.2 m).
   full").
   - Each tier holds ten cylinders, in rows of 3, 2, 3, 2 nested into each other. The upper tier stands on the lower
     tier's collars.
+  - Each top reads as a white disc round a darker valve guard. The guard (the collar) is one flat tone, top and side, and
+    the shoulder takes the top's tone, so the top is two patches, not rings of specks.
   - The cage is 50 mm square tube: posts at the corners and the middle of each long side, four rails round.
   - **The cage's 35 kg is not a good and is not in the pallet's tare.** `Pallet.GrossMassKg` will read 361 / 191 kg for
     396 / 226 kg drawn. The sidecar records both figures (`forkCodeGrossKg`).
@@ -110,6 +113,8 @@ lift (2.2 m).
   - The totes are stacked full on their rims. Totes (layer 1, first) and (layer 3, second) are orange; the rest are
     blue.
   - The top layer is open: herring on ice. The goods are bait (`islandgood.bait`), the only fish in main's goods table.
+  - Each tote's top holds three rows of two herring laid along the tote. Each fish is one flat silver shape,
+    0.32 x 0.09 m, on one flat ice tone, with no back-and-belly split and no tail.
   - #1724's clam tote is a different object (a bushel clam tote), so it is not used here.
 
 ## Set-piece rows
@@ -145,11 +150,20 @@ the goods.
 - A goods row for landed catch, if fish totes are to carry catch to the buyer rather than bait to the wharf.
 - Placing pallets on the wharves and at the store doors.
 
+## No specks
+
+Every patch of one colour is at least four pixels (8-connected, so a diagonal one-pixel line counts as one long patch).
+The renderer ends with a pass that gives any smaller patch the colour it shares the most edge with (`solid.js`
+`unspeck`), and the check fails on any patch under four pixels in any picture. No detail is excepted.
+
+Before this rule the loads had 1144 such patches (2594 pixels, 3.0% of all pixels): the herring and their ice, the
+cylinders' shoulder and collar rings, and short seam ends. Now there are none.
+
 ## Look doubts
 
 - At 32 px/m the pallet's end is three or four pixels high, so the pockets are two pixels high. They read, but they are
   small.
-- Herring are about ten pixels long and two wide, so the open top totes read as a layer of silver fish rather than as
-  single fish.
+- Herring are about ten pixels long and two or three wide, so the open top totes read as rows of silver fish on ice
+  rather than as detailed fish.
 - The true 40 degree diagonals make lines that step one and two pixels (as main's vehicles do), not the even 2:1 steps of
   the container kits.

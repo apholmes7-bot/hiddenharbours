@@ -36,11 +36,13 @@
                 packaging included), so a carton is 26.4 litres of goods.
      PROPANE    20 lb cylinders (the island's delivery size: islandgood.propane, "20 lb cylinder, about 17 kg full"), 0.305 m
                 across and 0.46 m tall, ten to a tier in staggered rows of 3, 2, 3, 2; full two tiers (20 cylinders, the upper
-                tier standing on the lower one's collars), half one tier (10). The cage: 50 mm square steel tube, a post at
+                tier standing on the lower one's collars), half one tier (10). Each top reads as a white disc round
+                one flat darker valve guard (the collar, top and side one tone). The cage: 50 mm square steel tube, a post at
                 each corner and the middle of each long side, four rails round, 0.92 m above the deck, about 35 kg.
      FISH TOTES the stack-nest fish tote (the carry kit's fish tray, open as #1724: 0.80 x 0.50 x 0.20 m, 3.5 kg empty, 25 kg
                 full), two to a layer (a block 0.80 x 1.00), stacked full on their rims; full six layers (12 totes, 1.20 m),
-                half three (6). The top layer is open: herring on ice (bait, islandgood.bait). Mostly blue, a few orange.
+                half three (6). The top layer is open: herring on ice (bait, islandgood.bait), each fish one flat silver
+                shape on one flat ice tone. Mostly blue, a few orange.
 
    Exposes globalThis.PalletLoads = { PALLET, KEYS, PIECES: { bare, groceries, propane, fishTotes } }, each piece
    { STATES, RAMPS, LOAD, render(state, dir) -> { w, h, px, py, rgba, native, stats, hitAt } }. */
@@ -188,6 +190,7 @@
     const TUBE = 0.05, CAGE_H = 2 * CYL.height, CAGE_KG = 35;
     const RAILS = [0.0, 0.29, 0.58, CAGE_H - TUBE];                                   // the rails' bottoms above the deck
     const STEEL = ['#596065', '#7b8287', '#9fa6aa', '#c2c8cb', '#dfe3e5'];           // cylinder paint, white
+    const COLLAR = 1;                                                                 // the collar's step of STEEL
     const CAGE = ['#1f2823', '#2c3830', '#3c4c42', '#506457', '#677e6f'];            // painted steel, dark green-grey
     const LOAD = {};
     const cylCom = 0.19;                                                              // a full cylinder's centre of mass above its foot (the liquid sits low)
@@ -226,7 +229,9 @@
         const p = partOf(h), k = lit(h);
         if (p === 'pallet') return palletTone(h);
         if (p === 'cage') return CAGE[k];
-        if (p === 'collar' || p === 'foot') return STEEL[h.face === 'top' ? 3 : Math.max(0, k - 1)];
+        if (p === 'collar') return STEEL[COLLAR];                    // the valve guard: one flat patch, top and side
+        if (p === 'shoulder') return STEEL[4];                       // reads as part of the top
+        if (p === 'foot') return STEEL[Math.max(0, k - 1)];
         return STEEL[k];
       };
       return S.render(scene(shapes, lines, tone), dir);
@@ -242,7 +247,7 @@
     const KG_PER_UNIT = 1, LITRES_PER_UNIT = 12 / 10;                                // islandgood.bait: 10 kg and 12 litres a day
     const BLUE = ['#1f3345', '#2b4861', '#3a5f7d', '#4d7898', '#6992b0'];           // the carry kit's fish tray blue
     const ORANGE = ['#5a2c17', '#7d3d1f', '#a1532a', '#c06d38', '#d78b52'];
-    const HERRING = { back: '#4f6875', belly: '#a3afb2' }, ICE = '#d3dddd';
+    const HERRING = '#7b919c', ICE = '#d3dddd';
     const TY = [-T.width / 2, T.width / 2];                                          // the two totes of a layer, centred on y = -0.25 and +0.25
     const colourOf = (k, j) => ((2 * k + j) % 5 === 2 ? 'orange' : 'blue');          // totes (layer 1, first) and (layer 3, second) are orange
     const LOAD = {};
@@ -255,17 +260,17 @@
         heightAboveDeck: r4(n * T.height), goods: [{ good: 'islandgood.bait', units, unit: 'kg', kgPerUnit: KG_PER_UNIT, litresPerUnit: r4(LITRES_PER_UNIT) }],
         goodsKg: units, extraKg: 0, extraNote: null, masses };
     }
-    // herring in a tote's top layer, in the tote's own plan (x along its length, y across): five rows of two, heads alternating,
-    // close-packed so the fill reads as fish with ice between
+    // herring in a tote's top layer, in the tote's own plan (x along its length, y across): three rows of two, laid straight
+    // along the tote, each fish one flat silver shape (0.32 x 0.09 m, so about two pixels wide at every facing) on one flat
+    // ice tone. No back-and-belly split and no tails: at 32 px/m those are one-pixel specks.
+    const FISH = { rows: 3, len: 0.32, wide: 0.09 };
     function fishAt(k, j, x, y) {
-      for (let row = 0; row < 5; row++) {
-        const ry = -0.172 + row * 0.086 + (hash(k, j, row) - 0.5) * 0.016;
+      const pitch = (T.width - 2 * T.wall) / FISH.rows;
+      for (let row = 0; row < FISH.rows; row++) {
+        const ry = (row - (FISH.rows - 1) / 2) * pitch;
         for (let f = 0; f < 2; f++) {
-          const head = (row + f + k) % 2 ? 1 : -1, cx = (f ? 0.17 : -0.17) + (hash(j, row, f + k) - 0.5) * 0.05, yaw = (hash(row, f, k + j) - 0.5) * 0.2;
-          const c = Math.cos(yaw), s = Math.sin(yaw), u = ((x - cx) * c + (y - ry) * s) * head, v = -(x - cx) * s + (y - ry) * c;
-          const len = 0.31, a = len * 0.42, b = 0.05;
-          const inBody = (u / a) ** 2 + (v / b) ** 2 <= 1, tu = -u - a, inTail = tu >= -0.01 && tu <= len * 0.14 && Math.abs(v) <= 0.01 + tu * 0.5;
-          if (inBody || inTail) return v >= 0 ? HERRING.back : HERRING.belly;
+          const cx = (f ? 0.18 : -0.18) + (hash(j + 7 * k, row, f) - 0.5) * 0.04, u = (x - cx) / (FISH.len / 2), v = (y - ry) / (FISH.wide / 2);
+          if (u * u + v * v <= 1) return HERRING;
         }
       }
       return null;
@@ -295,7 +300,7 @@
       };
       return S.render(scene(shapes, lines, tone), dir);
     }
-    return { STATES, RAMPS: { wood: WOOD, blue: BLUE, orange: ORANGE, fish: [HERRING.back, HERRING.belly, ICE] }, LOAD, render, TOTE: T };
+    return { STATES, RAMPS: { wood: WOOD, blue: BLUE, orange: ORANGE, fish: [HERRING, ICE] }, LOAD, render, TOTE: T };
   })();
 
   root.PalletLoads = { PALLET, BOARDS, POCKET, WOOD, KEYS: ['bare', 'groceries', 'propane', 'fishTotes'], PIECES: { bare, groceries, propane, fishTotes }, pocketMouths };
