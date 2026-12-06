@@ -39,7 +39,8 @@ namespace HiddenHarbours.Player
     [DisallowMultipleComponent]
     [AddComponentMenu("Hidden Harbours/Carriable Bucket")]
     public sealed class CarriableBucket : MonoBehaviour,
-                                          IInteractable, ICarriable, ICarryAnchored, IHandLoad, IHold, IHandsNeeded, IMultiActionInteractable
+                                          IInteractable, ICarriable, ICarryAnchored, IHandLoad, IHold, IHandsNeeded, IMultiActionInteractable,
+                                          IDeckSetDownItem
     {
         [Header("What it holds (rule 6 — a tunable, not a literal)")]
         [Tooltip("How many catch units the pail takes. 20 is the design's clam pail, matched to the belt " +
@@ -194,6 +195,7 @@ namespace HiddenHarbours.Player
         public void OnLifted(ICarrier carrier)
         {
             _hands = carrier as CarryHands;
+            _deck = null;
             ResolveYSort();
             if (_ySort != null) _ySort.enabled = false;
         }
@@ -202,6 +204,7 @@ namespace HiddenHarbours.Player
         /// it for where it now stands.</summary>
         public void OnPlaced()
         {
+            _deck = null;
             ResolveYSort();
             if (_ySort != null) _ySort.enabled = true;
             SetDrawnElsewhere(false);   // a pail on the ground is drawn: nothing else is drawing it
@@ -241,13 +244,38 @@ namespace HiddenHarbours.Player
 
         private SpriteShadow _shadow;
 
+        // ---- set down on a boat's deck (IDeckSetDownItem) -----------------------------------------------
+
+        private IDeckSetDown _deck;   // the deck it stands on, or null
+
+        /// <summary>True while this pail stands on a boat's deck.</summary>
+        public bool OnDeck => DeckSetDownItems.Live(_deck) != null;
+
+        /// <inheritdoc/>
+        public SpriteRenderer DeckRenderer { get { ResolveRenderer(); return _renderer; } }
+
+        /// <summary>The deck holds it now: its Y-sort stands down (the deck writes the order), it is drawn as
+        /// its sprite, and its sun shadow goes quiet (that shadow is cast for level ground, not a rocking deck).</summary>
+        public void OnSetDownOnDeck(IDeckSetDown deck)
+        {
+            _deck = deck;
+            ResolveYSort();
+            if (_ySort != null) _ySort.enabled = false;
+            SetDrawnElsewhere(false);
+            if (_shadow != null) _shadow.Quiet = true;
+        }
+
+        /// <summary>The pail's baked facing for the heading the deck states (the hull's plus its bearing).</summary>
+        public void ShowDeckHeading(float compassDegrees)
+            => ShowFacing(CarryMath.BakedFacingIndex(compassDegrees, BakedFacings));
+
         // ---- IInteractable -----------------------------------------------------------------------------
 
         /// <inheritdoc/>
         public string Id => _resolvedId ??= string.IsNullOrEmpty(_id) ? $"{_defId}#{GetEntityId()}" : _id;
 
         /// <inheritdoc/>
-        public Vector2 WorldPosition => transform.position;
+        public Vector2 WorldPosition => DeckSetDownItems.WorldPosition(_deck, this, transform);
 
         /// <inheritdoc/>
         public float ReachMeters => IsCarried ? HeldReachMeters
@@ -263,10 +291,9 @@ namespace HiddenHarbours.Player
             ? InteractPriority.ToolTarget
             : (IsCarried ? InteractPriority.Held : LooseRung());
 
-        /// <summary>On your own two feet. A pail set down on a deck would have to RIDE that hull (the
-        /// deck-occupant seam's measured slots, not a re-parent), so the deck is not offered: board while
-        /// carrying and you keep hold of it, which is what a person does.</summary>
-        public InteractContext Contexts => InteractContext.OnFoot;
+        /// <summary>On your own two feet and on a boat's deck: set down aboard, the pail rides the hull at its
+        /// deck spot (<see cref="IDeckSetDown"/>) and is picked up again from the deck or the wharf beside her.</summary>
+        public InteractContext Contexts => InteractContext.OnFoot | InteractContext.OnDeck;
 
         /// <inheritdoc/>
         public bool RequiresFacing => false;
@@ -312,7 +339,7 @@ namespace HiddenHarbours.Player
 
             bool wasCarried = IsCarried;
             bool handsFull = wasCarried && CarryRung.HandsFullBesideLooseThing(_hands, actor);
-            CarryRefusal refusal = wasCarried ? _hands.TryPlace(this) : _hands.TryPickUp(this);
+            CarryRefusal refusal = wasCarried ? _hands.TryPlace(this, actor.Context == InteractContext.OnDeck) : _hands.TryPickUp(this);
             if (refusal != CarryRefusal.None)
             {
                 EventBus.Publish(new DevNotice(CarryMath.Message(refusal)));
