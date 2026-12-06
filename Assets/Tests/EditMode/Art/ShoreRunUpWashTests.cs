@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -50,6 +51,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
             ("_WashAnatomyFade", "0.05"),
             ("_WashMaxCover", "0.6"),
             // v6 (the owner's v5 clip review, "the return/pull is jarring"): the foam a wave leaves on the sand.
+            // The shader default; the drain ships 3 s on every sea material (ShippedOnMaterials below).
             ("_WashLeftFoamSeconds", "2"),
             ("_WashLeftFoamOpacity", "0.6"),
             // v8 (the editor look of f07a839): the shore surf seaward of the wash, thresholded in the wash's language.
@@ -60,6 +62,13 @@ namespace HiddenHarbours.Tests.Art.EditMode
             ("_WashSurfDetail", "3"),
             ("_WashSurfSmooth", "1.5"),
             ("_WashGroundScale", "1.5"),
+        };
+
+        /// <summary>The dials the sea materials ship away from the shader default: the drain's longer left
+        /// foam (WaterFlatToneTests pins the rest of the drain's keys).</summary>
+        static readonly Dictionary<string, string> ShippedOnMaterials = new Dictionary<string, string>
+        {
+            { "_WashLeftFoamSeconds", "3" },
         };
 
         static string Src() => File.ReadAllText(ShaderPath, Encoding.UTF8).Replace("\r\n", "\n");
@@ -230,7 +239,11 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.AreEqual(0f, WaterSurface.LeftFoamFade01(1f, 0f), "0 seconds = no left foam");
 
             string src = Src();
-            StringAssert.Contains("float leftFade = exp(-max(leftFoamAgeS, 0.0) / max(_WashLeftFoamSeconds, 1e-3));", src);
+            // The fade lives in LeftFoamToned (the drain's ladder and the carry read it at the age they are given).
+            StringAssert.Contains("float leftFade = exp(-max(ageS, 0.0) / max(_WashLeftFoamSeconds, 1e-3));", src);
+            StringAssert.Contains("float leftFoamSweptS = leftFoamAgeS - SurfSheetSweepDelay(surfShoreX);", src,
+                "the left foam ages from its own arrival (the sheet's sweep; 0 = the since-crest age itself)");
+            StringAssert.Contains("leftFoamA = LeftFoamToned(leftFoamSweptS, leftChurn, washPresence, boreEdgeLeeFade, leftCeil, leftTopA);", src);
             StringAssert.Contains("leftFoamAgeS = SurfSecondsSinceCrest(borePhase, periodS);", src,
                 "the left foam ages on the since-crest clock: pure time, no history buffer");
             StringAssert.Contains("if (!leftFoamOnly) clip(depth + edgeSwash + 1e-4);", src);
@@ -246,10 +259,13 @@ namespace HiddenHarbours.Tests.Art.EditMode
             foreach (string mat in mats)
             {
                 string yaml = File.ReadAllText(mat, Encoding.UTF8).Replace("\r\n", "\n");
-                foreach (var (key, value) in Dials)
+                foreach (var (key, shaderDefault) in Dials)
+                {
+                    string value = ShippedOnMaterials.TryGetValue(key, out string shipped) ? shipped : shaderDefault;
                     Assert.AreEqual(1, Regex.Matches(yaml, @"(?m)^    - " + Regex.Escape(key) + ": " +
                                                             Regex.Escape(value) + "$").Count,
                         Path.GetFileName(mat) + " must carry " + key + ": " + value);
+                }
             }
         }
 
@@ -401,8 +417,61 @@ namespace HiddenHarbours.Tests.Art.EditMode
                         barrel < lip && lip < heaviest && heaviest < cap && cap < washLine,
                 "the anatomy yields before it is banded, the cap follows every surf layer, and the line is laid last");
             StringAssert.Contains("? saturate(_WashMaxCover) / max(washHeaviest, 1e-4) : 1.0;", src);
-            StringAssert.Contains("* leftFade * washPresence * min(saturate(_WashLeftFoamOpacity), saturate(_WashMaxCover));", src,
+            StringAssert.Contains("* leftFade * presence * min(saturate(_WashLeftFoamOpacity), saturate(_WashMaxCover));", src,
                 "the foam left on the sand wears the same cap");
+        }
+
+        // ---- the shore wash colour (fix/shore-wash-colour, the owner's look of 11-28: "the orange and blue water at
+        // the edge of the shoreline looks off"): the surf's own layers in the wash drew smooth ramps -----------------
+
+        [Test]
+        public void InTheWash_TheSurfsSheetLipAndBarrel_AreFlatTones_UnderTheirOwnSwitch()
+        {
+            string src = Src();
+            Assert.AreEqual(1, Regex.Matches(src,
+                @"(?m)^ *_WashSurfTones +\(""[^""]*"", Range\(0,1\)\) = 0$").Count,
+                "_WashSurfTones is declared once and defaults to the older smooth wash layers");
+            Assert.AreEqual(1, Regex.Matches(src, @"(?m)^ *float  _WashSurfTones;$").Count, "its uniform is declared once");
+
+            // The helper: off (either switch) returns its input untouched, on reads against one ceiling and lays the
+            // shore's own hard tone back at a stepped one.
+            int helper = IndexOf(src, "float WashSurfTone(float v, float readCeil, float drawCeil)");
+            int toneFn = IndexOf(src, "float ShoreToneHard(float v01)");
+            Assert.Less(toneFn, helper, "the helper builds on the shore's own tones");
+            StringAssert.Contains("if (_WashSurfTones < 0.5 || _ShoreFoamTones < 0.5 || readCeil <= 1e-4) return v;", src);
+            // Through the drain's tail (ShoreToneDrain), which is ShoreToneHard while the drain is off.
+            StringAssert.Contains("return ShoreToneDrain(saturate(v / readCeil)) * drawCeil;", src);
+            int drainFn = IndexOf(src, "float ShoreToneDrain(float v01)");
+            Assert.That(toneFn < drainFn && drainFn < helper, "the drain's tail builds on the shore's own tones");
+            StringAssert.Contains("float h = ShoreToneHard(v01);", src);
+            StringAssert.Contains("if (_WashLeftFoamDrainTones < 0.5 || _ShoreFoamTones < 1.5 || h > 0.0 || v01 <= 1e-4) return h;", src);
+
+            // Each layer is toned after its own weight, inside the wash only, and before the cap reads them.
+            int barrel = IndexOf(src,
+                "float barrel = lerp(SurfBandValue(barrelV, washThin > 0.001 ? 0.5 : bay), barrelV, washThin) * strength;");
+            int barrelTone = IndexOf(src, "if (washThin > 0.001) barrel = WashSurfTone(barrel, barrelCeil, barrelCeil);");
+            int barrelDraw = IndexOf(src, "col.rgb = lerp(col.rgb, barrelTone, barrel * _SurfBarrelColor.a);");
+            int cover = IndexOf(src, "float cover = lerp(surfBanded, washSheet,");
+            int coverTone = IndexOf(src, "cover = WashSurfTone(cover, strength * lerp(1.0, saturate(_WashSheetOpacity), saturate(washOnSand)),");
+            int coverDraw = IndexOf(src, "col.rgb = lerp(col.rgb, surfFoam, cover * _SurfColor.a);");
+            int lip = IndexOf(src, "float lip = lerp(lipBanded, washLip, washThin)");
+            int lipTone = IndexOf(src, "if (washThin > 0.001) lip = WashSurfTone(lip, strength, strength);");
+            int lipDraw = IndexOf(src, "col.rgb = lerp(col.rgb, lipFoam, lip * _SurfLipColor.a);");
+            int heaviest = IndexOf(src, "float washHeaviest = max(cover * _SurfColor.a, max(lip * _SurfLipColor.a, barrel * _SurfBarrelColor.a));");
+            Assert.That(barrel < barrelTone && barrelTone < barrelDraw && barrelDraw < cover && cover < coverTone &&
+                        coverTone < coverDraw && coverDraw < lip && lip < lipTone && lipTone < lipDraw && lipDraw < heaviest,
+                "each surf layer is toned after its weight and before it is drawn, and the cap reads the toned weights");
+            StringAssert.Contains("float barrelCeil = strength * saturate(_SurfBarrelShade);", src);
+            // The sheet's drawn ceiling is a step on the sand's share, never the smooth lerp it is read against.
+            StringAssert.Contains("strength * (washOnSand >= 0.5 ? saturate(_WashSheetOpacity) : 1.0));", src);
+        }
+
+        [Test]
+        public void TheWashSurfTones_ShipOnOnEveryMaterial()
+        {
+            foreach (string path in Materials())
+                Assert.AreEqual(1, Regex.Matches(File.ReadAllText(path).Replace("\r\n", "\n"), @"(?m)^    - _WashSurfTones: 1$").Count,
+                    path + " must ship the wash's surf layers in flat tones");
         }
 
         [Test]

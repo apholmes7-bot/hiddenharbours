@@ -16,7 +16,7 @@ MonoBehaviour:
   Family: bucket
   Variant: tray_brim_crust
   SourceRigPath: docs/art/rigs/bucketRig.js
-  SourceRigSha256: 96a68403b3ead5735401a508e3b44df5799d7be8a6bde7cb0a38f12af6811b1d
+  SourceRigSha256: 5057e7b4287eac968d5d43d7ab7758334b76383a8dd0b5e5b6690c46a5e8e8ca
   SourceFaceBuilder: held.faces('tray_brim_crust')
   SourceMaterials: held.mats('tray_brim_crust')
   SourcePose: 'carry: tier 3, offset 0.0000,0.2200,-0.1800 m, swing 0, tilt 0'
@@ -35,6 +35,8 @@ MonoBehaviour:
     - serializedVersion: 2
       rgba: 4291412649
     Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
   - Colors:
     - serializedVersion: 2
       rgba: 4279702288
@@ -47,6 +49,8 @@ MonoBehaviour:
     - serializedVersion: 2
       rgba: 4284701778
     Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
   - Colors:
     - serializedVersion: 2
       rgba: 4280625685
@@ -57,6 +61,8 @@ MonoBehaviour:
     - serializedVersion: 2
       rgba: 4285300049
     Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
   - Colors:
     - serializedVersion: 2
       rgba: 4280827018
@@ -65,12 +71,16 @@ MonoBehaviour:
     - serializedVersion: 2
       rgba: 4284119776
     Offset: -1
+    _hasDitherWeight: 0
+    _ditherWeight: 0
   - Colors:
     - serializedVersion: 2
       rgba: 4286820553
     - serializedVersion: 2
       rgba: 4289779943
     Offset: -1
+    _hasDitherWeight: 0
+    _ditherWeight: 0
   RampNames:
   - plast
   - grip
@@ -116,6 +126,7 @@ MonoBehaviour:
   BucketTierId: tray
   BucketFill: brim
   BucketCatch: crust
+  FlatTones: 1
 --- !u!43 &7388743502911091401
 Mesh:
   m_ObjectHideFlags: 0

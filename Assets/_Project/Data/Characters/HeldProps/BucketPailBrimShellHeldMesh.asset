@@ -194,7 +194,7 @@ MonoBehaviour:
   Family: bucket
   Variant: pail_brim_shell
   SourceRigPath: docs/art/rigs/bucketRig.js
-  SourceRigSha256: 96a68403b3ead5735401a508e3b44df5799d7be8a6bde7cb0a38f12af6811b1d
+  SourceRigSha256: 5057e7b4287eac968d5d43d7ab7758334b76383a8dd0b5e5b6690c46a5e8e8ca
   SourceFaceBuilder: held.faces('pail_brim_shell')
   SourceMaterials: held.mats('pail_brim_shell')
   SourcePose: 'carry: tier 1, offset 0.0000,0.0000,-0.4100 m, swing 0, tilt 0'
@@ -213,6 +213,8 @@ MonoBehaviour:
     - serializedVersion: 2
       rgba: 4292005571
     Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
   - Colors:
     - serializedVersion: 2
       rgba: 4279969587
@@ -225,6 +227,8 @@ MonoBehaviour:
     - serializedVersion: 2
       rgba: 4282935946
     Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
   - Colors:
     - serializedVersion: 2
       rgba: 4279899408
@@ -235,18 +239,24 @@ MonoBehaviour:
     - serializedVersion: 2
       rgba: 4284764221
     Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
   - Colors:
     - serializedVersion: 2
       rgba: 4286820553
     - serializedVersion: 2
       rgba: 4289779943
     Offset: -1
+    _hasDitherWeight: 0
+    _ditherWeight: 0
   - Colors:
     - serializedVersion: 2
       rgba: 4292531906
     - serializedVersion: 2
       rgba: 4294045666
     Offset: -1
+    _hasDitherWeight: 0
+    _ditherWeight: 0
   RampNames:
   - steel
   - wood
@@ -300,6 +310,8 @@ MonoBehaviour:
     - serializedVersion: 2
       rgba: 4292005571
     Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
   Lines:
   - Name: bail
     Points:
@@ -488,3 +500,4 @@ MonoBehaviour:
   BucketTierId: pail
   BucketFill: brim
   BucketCatch: shell
+  FlatTones: 1

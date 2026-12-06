@@ -77,13 +77,17 @@ namespace HiddenHarbours.Core
         public const string PlayerId = "player";
 
         /// <summary>
-        /// The id a player stands under in the web, from the identity of the player acting
-        /// (<see cref="InteractActor.PlayerKey"/>). A caller that acts for a player hands his key in and asks
-        /// here, rather than naming <see cref="PlayerId"/> itself, so the one place that decides how a player
-        /// stands in the web is this one. Today every player stands under the one shared id (see
-        /// <see cref="PlayerId"/>); no key at all is nobody, and answers null.
+        /// The id the ACTING player records under, from the session's player key
+        /// (<see cref="InteractActor.PlayerKey"/>). Callers pass who is acting and never name a player
+        /// themselves, so the ownership decision lives here, in one place. Today relationships are shared
+        /// world state (ADR 0067: one village, one business, the whole crew stands under
+        /// <see cref="PlayerId"/>), so every key maps to it; a per-player web changes only this mapping.
         /// </summary>
-        public static string EndpointOf(string playerKey) => string.IsNullOrEmpty(playerKey) ? null : PlayerId;
+        public static string EndpointFor(string playerKey)
+        {
+            _ = playerKey;   // shared by ruling today; the parameter is the seam a per-player web reads
+            return PlayerId;
+        }
 
         private readonly RelationshipStageThresholds _thresholds;
         private readonly Dictionary<RelationshipEventKind, RelationshipRule> _rules =
@@ -178,13 +182,13 @@ namespace HiddenHarbours.Core
             return changes;
         }
 
-        // ---- PERSISTENCE SEAM (relationships slice 2) ------------------------------------------------
+        // ---- PERSISTENCE SEAM (relationships slice 2, save v29) ----------------------------------------
         // Strengths are shaped by the player's actions, so unlike tide and weather they must be SAVED.
-        // Slice 1 keeps them in memory only (the next save version is taken by another change). Slice 2
-        // adds a list of RelationshipPairState to SaveData with a migration, writes Snapshot() on save and
-        // calls Restore() on load. Pending events are not part of the seam: apply the day before saving.
+        // SaveData.RelationshipPairs holds them; RelationshipDays writes Snapshot() after each midnight's
+        // ApplyDay and, on load, RelationshipService lays the saved rows over the seeds through Restore().
+        // Pending events are not part of the seam: they are applied at the next midnight.
 
-        /// <summary>Every stored pair, in ordinal pair order. For the save (slice 2) and tests.</summary>
+        /// <summary>Every stored pair, in ordinal pair order. For the save (v29) and tests.</summary>
         public List<RelationshipPairState> Snapshot()
         {
             var keys = new List<PairKey>(_strengths.Keys);

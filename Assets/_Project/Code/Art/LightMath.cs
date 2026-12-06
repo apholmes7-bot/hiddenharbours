@@ -33,6 +33,44 @@ namespace HiddenHarbours.Art
             => Mathf.Max(0f, 0.299f * c.r + 0.587f * c.g + 0.114f * c.b);
 
         /// <summary>
+        /// <b>The night tint as the FRAME holds it.</b> <c>_DayNightTint</c> is published as an sRGB colour, but in
+        /// a linear project the overlay multiplies the frame by its LINEAR value, which at night is about a tenth
+        /// of the sRGB number (sRGB 0.10 is linear 0.01). A pool that restores <c>albedo x (ambient + lamp)</c>
+        /// must divide by the ambient the frame actually carries, so <paramref name="linearSpace"/> = true
+        /// returns the Rec.709 luminance of the linearised tint; false returns <see cref="Luminance"/> unchanged.
+        /// </summary>
+        public static float FrameAmbientLuminance(Color tint, bool linearSpace)
+        {
+            if (!linearSpace) return Luminance(tint);
+            float r = Mathf.GammaToLinearSpace(Mathf.Max(0f, tint.r));
+            float g = Mathf.GammaToLinearSpace(Mathf.Max(0f, tint.g));
+            float b = Mathf.GammaToLinearSpace(Mathf.Max(0f, tint.b));
+            return Mathf.Max(0f, 0.2126f * r + 0.7152f * g + 0.0722f * b);
+        }
+
+        /// <summary>
+        /// <b>A pool's hand-over weight, one step.</b> Moves <paramref name="weight"/> toward 1 while its lamp holds
+        /// a slot (<paramref name="wanted"/>) and toward 0 once it has lost it, at a rate that crosses the whole range
+        /// in <paramref name="handOverSeconds"/>. A hand-over of 0 (or a negative step, which a fixture uses to
+        /// mean "snap") jumps straight to the target. Always in [0, 1].
+        /// </summary>
+        public static float PoolHandOverStep(float weight, bool wanted, float deltaSeconds, float handOverSeconds)
+        {
+            float target = wanted ? 1f : 0f;
+            if (handOverSeconds <= 0f || deltaSeconds < 0f || float.IsInfinity(deltaSeconds)) return target;
+            return Mathf.MoveTowards(Mathf.Clamp01(weight), target, Mathf.Max(0f, deltaSeconds) / handOverSeconds);
+        }
+
+        /// <summary>
+        /// Does a pool of radius <paramref name="reach"/> round <paramref name="lamp"/> overlap the view rectangle
+        /// centred on <paramref name="eye"/> with half-extents <paramref name="halfExtents"/>? The pool quad spans
+        /// 2·reach, so it overlaps when the lamp is within half-extent + reach on both axes.
+        /// </summary>
+        public static bool PoolInView(Vector2 lamp, float reach, Vector2 eye, Vector2 halfExtents)
+            => Mathf.Abs(lamp.x - eye.x) <= halfExtents.x + Mathf.Max(0f, reach)
+            && Mathf.Abs(lamp.y - eye.y) <= halfExtents.y + Mathf.Max(0f, reach);
+
+        /// <summary>
         /// The NIGHT-GATE: how much an additive light should show right now, <c>0</c> (full daylight — the
         /// light is invisible so it can't wash the scene out) .. <c>1</c> (deep dark — the light is at full
         /// strength and cuts through). It is a smooth ramp on the day/night frame DARKNESS

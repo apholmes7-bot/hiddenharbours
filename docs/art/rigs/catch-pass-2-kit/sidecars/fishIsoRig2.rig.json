@@ -2,7 +2,7 @@
  "schema": "hidden-harbours/rig-sidecar@1",
  "rig": "Art/fishIsoRig2.js",
  "exportSymbol": "FishIso2",
- "derivedFromRigSha256": "810e6999e46412957cc307623e0fde94f05596dbb137c62eafcdd793201c98a8",
+ "derivedFromRigSha256": "b2c3dbcb58c7d1a4e1f77a0e883804e086b34540823c8a5e97d4279e1b00dce9",
  "generated": {
   "date": "2026-10-28T00:00:00.000Z",
   "by": "Art/_catchSidecars.js",

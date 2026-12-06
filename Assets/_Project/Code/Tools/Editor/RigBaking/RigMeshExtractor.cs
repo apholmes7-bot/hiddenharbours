@@ -996,6 +996,18 @@ namespace HiddenHarbours.Tools.RigBaking
                         "return out;})()",
                 },
 
+                // The sedan: the same per-pose `makeMats(s)` and the same used-set filter. On Node her
+                // rest build names 15 of 16 materials; `glow` is the night lamp and drops out.
+                ["sedanIsoRig.js"] = new Dictionary<string, string>(StringComparer.Ordinal)
+                {
+                    ["MATS"] =
+                        "(function(){var M=makeMats(resolve({})),F=build(resolve({}))," +
+                        "used={},out={};" +
+                        "for(var i=0;i<F.length;i++)used[F[i].mat]=1;" +
+                        "for(var k in M)if(used[k])out[k]=M[k];" +
+                        "return out;})()",
+                },
+
                 // ---- the OTTER 8x8 — the second road vehicle, and the first amphibian ----------
                 // Same gap and the same fix as the Dually's above: no `MATS` const, because her table
                 // is built per-pose by `makeMats(s)` off her paint and weather axes. The expression is
@@ -1372,12 +1384,12 @@ namespace HiddenHarbours.Tools.RigBaking
                 // Hosted by the crustacean rig because it is the one catch rig with a 3D light; the
                 // shellfish rig is a flat 2D stamper with no camera, gain or light of its own.
                 //   · lobster, crab — the rig's OWN builder at its OWN held pose, exactly the call its
-                //     render() makes for a held cell (crustaceanRig2.js:406: frame 0, scale 1, sway
+                //     render() makes for a held cell (crustaceanRig2.js:427: frame 0, scale 1, sway
                 //     -0.10, plus HELD_ROLL for the crab), the faces and plots moved so the grip the
                 //     builder returns is the origin (the bucket's pattern);
                 //   · green_crab — the crab, its ramps passed through the coast kit's OWN crabMap
-                //     (coastSpeciesRig.js:262-264, widened in by RigMeshSymbols.AddOnWidenings), the same
-                //     exact-then-nearest rule its recolour() applies to the crab's pixels (:266-272). The
+                //     (coastSpeciesRig.js:278-280, widened in by RigMeshSymbols.AddOnWidenings), the same
+                //     exact-then-nearest rule its recolour() applies to the crab's pixels (:282-288). The
                 //     kit's yellow mottle and five teeth are pixel passes a mesh cannot carry;
                 //   · mussel, clam, scallop, oyster, periwinkle (Shellfish2.KINDS) and the coast kit's
                 //     SHELLS (quahog, surfclam) — THE HANDFUL the game hands over: one catch item is a
@@ -1576,7 +1588,7 @@ namespace HiddenHarbours.Tools.RigBaking
         /// reconstruction in ANOTHER rig that reads them off the kit's global at bake time.
         ///
         /// <para>Today: the coast species kit's <c>crabMap</c>, the hex-for-hex map it repaints the
-        /// rock crab's pixels green with (coastSpeciesRig.js:262-264). The crustacean rig's held
+        /// rock crab's pixels green with (coastSpeciesRig.js:278-280). The crustacean rig's held
         /// reconstruction applies the SAME map to the rock crab's material ramps, so the green crab
         /// mesh is the kit's own recolour, read rather than retyped. Plain widenings (the kit's own
         /// names), so they retire the day the kit exports them.</para>

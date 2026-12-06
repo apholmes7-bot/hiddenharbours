@@ -7,7 +7,7 @@
  "variant": "basic_12u_2bed_3st",
  "derivedFromRigSha256": "b7c2936781e1719994d2676e92b725626c225f7c388d04a9243474cb17901604",
  "interiorDerivedFromRigSha256": "987df029405b0e4aa71b4ef7d4e78b1e338f55652342ab6ff22e0e67c362aab9",
- "propsDerivedFromRigSha256": "a7871f60c896f14a8fee714912c96358c5488d485a8e4202d7fc437f4d7ba5a1",
+ "propsDerivedFromRigSha256": "474fe927a341ec4b2373e6b2bc05495b5cae994dd784d97e654ce217e67c3b25",
  "placerDerivedFromRigSha256": "ccf6c302b458d7f1b8f0b66bf0805da13fe51421e95a13e6a27174d534bf2206",
  "writerDerivedFromRigSha256": "49594e4c6a6a9b3fae82d630803b465fb90d2a96b9687e5375a2eb750824e8a8",
  "generator": "WalkupIso.gameplayAll(opts)",

@@ -7,7 +7,7 @@
  "variant": "luxury_4u_3bed_3st",
  "derivedFromRigSha256": "ff74001f41a8af068ca4e544a28bbea4fe2a54a758d146298d20dbc56db7059c",
  "interiorDerivedFromRigSha256": "41b8692001c4ad0dcc3defa5cb00f8d63e20b9713f1c8e0c20887b97909e58c1",
- "propsDerivedFromRigSha256": "a7871f60c896f14a8fee714912c96358c5488d485a8e4202d7fc437f4d7ba5a1",
+ "propsDerivedFromRigSha256": "474fe927a341ec4b2373e6b2bc05495b5cae994dd784d97e654ce217e67c3b25",
  "placerDerivedFromRigSha256": "ccf6c302b458d7f1b8f0b66bf0805da13fe51421e95a13e6a27174d534bf2206",
  "writerDerivedFromRigSha256": "49594e4c6a6a9b3fae82d630803b465fb90d2a96b9687e5375a2eb750824e8a8",
  "generator": "RowhouseIso.gameplayAll(opts)",

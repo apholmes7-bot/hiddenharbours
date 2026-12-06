@@ -463,18 +463,27 @@ namespace HiddenHarbours.Tests.EditMode
         public void TheFishTone_SetsGainLiftAndDither_AndTheRodIsUntouched()
         {
             HeldPropMeshDef cod = Load<HeldPropMeshDef>(CodPath);
-            Assert.IsTrue(IsoFacetHeldPropMesh.TryBuild(cod, new IsoFacetHeldPropMesh.Options(), out var plain, out string why), why);
-            _made.Add(plain.Mesh);
-            var half = new IsoFacetHeldPropMesh.Options { Tone = true, ToneGain = 1f, ToneLift = 0f, DitherScale = 0.5f };
-            Assert.IsTrue(IsoFacetHeldPropMesh.TryBuild(cod, half, out var toned, out why), why);
-            _made.Add(toned.Mesh);
-            Assert.AreEqual(plain.RampDitherWeights.Length, toned.RampDitherWeights.Length);
-            for (int i = 0; i < plain.RampDitherWeights.Length; i++)
-                Assert.AreEqual(plain.RampDitherWeights[i] * 0.5f, toned.RampDitherWeights[i], 1e-6f, $"ramp {i}'s dither");
-            var off = new IsoFacetHeldPropMesh.Options { Tone = false, DitherScale = 0f };
-            Assert.IsTrue(IsoFacetHeldPropMesh.TryBuild(cod, off, out var untoned, out why), why);
-            _made.Add(untoned.Mesh);
-            CollectionAssert.AreEqual(plain.RampDitherWeights, untoned.RampDitherWeights, "tone off still scaled the dither");
+            // The committed cod draws in flat stepped tones (HeldPropMeshDef.FlatTones), which packs weight 0 whatever
+            // the tone says; the tone's dither arithmetic is measured on a copy switched back to the rig's own weights.
+            HeldPropMeshDef rigTone = Object.Instantiate(cod);
+            rigTone.FlatTones = false;
+            try
+            {
+                Assert.IsTrue(IsoFacetHeldPropMesh.TryBuild(rigTone, new IsoFacetHeldPropMesh.Options(), out var plain, out string why), why);
+                _made.Add(plain.Mesh);
+                Assert.That(plain.RampDitherWeights, Has.Some.GreaterThan(0f), "the rig-tone copy has a dither to scale");
+                var half = new IsoFacetHeldPropMesh.Options { Tone = true, ToneGain = 1f, ToneLift = 0f, DitherScale = 0.5f };
+                Assert.IsTrue(IsoFacetHeldPropMesh.TryBuild(rigTone, half, out var toned, out why), why);
+                _made.Add(toned.Mesh);
+                Assert.AreEqual(plain.RampDitherWeights.Length, toned.RampDitherWeights.Length);
+                for (int i = 0; i < plain.RampDitherWeights.Length; i++)
+                    Assert.AreEqual(plain.RampDitherWeights[i] * 0.5f, toned.RampDitherWeights[i], 1e-6f, $"ramp {i}'s dither");
+                var off = new IsoFacetHeldPropMesh.Options { Tone = false, DitherScale = 0f };
+                Assert.IsTrue(IsoFacetHeldPropMesh.TryBuild(rigTone, off, out var untoned, out why), why);
+                _made.Add(untoned.Mesh);
+                CollectionAssert.AreEqual(plain.RampDitherWeights, untoned.RampDitherWeights, "tone off still scaled the dither");
+            }
+            finally { Object.DestroyImmediate(rigTone); }
 
             IsoCharacterFigureRenderer figure = Fisher();
             Assert.IsTrue(figure.SetPose("idle", 0));

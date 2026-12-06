@@ -16,7 +16,7 @@ MonoBehaviour:
   Family: bucket
   Variant: tote_half_fish
   SourceRigPath: docs/art/rigs/bucketRig.js
-  SourceRigSha256: 96a68403b3ead5735401a508e3b44df5799d7be8a6bde7cb0a38f12af6811b1d
+  SourceRigSha256: 5057e7b4287eac968d5d43d7ab7758334b76383a8dd0b5e5b6690c46a5e8e8ca
   SourceFaceBuilder: held.faces('tote_half_fish')
   SourceMaterials: held.mats('tote_half_fish')
   SourcePose: 'carry: tier 2, offset 0.0000,0.0000,-0.5300 m, swing 0, tilt 0'
@@ -35,6 +35,8 @@ MonoBehaviour:
     - serializedVersion: 2
       rgba: 4291412649
     Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
   - Colors:
     - serializedVersion: 2
       rgba: 4279702288
@@ -47,6 +49,8 @@ MonoBehaviour:
     - serializedVersion: 2
       rgba: 4284701778
     Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
   - Colors:
     - serializedVersion: 2
       rgba: 4282529315
@@ -59,12 +63,16 @@ MonoBehaviour:
     - serializedVersion: 2
       rgba: 4291415223
     Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
   - Colors:
     - serializedVersion: 2
       rgba: 4292531906
     - serializedVersion: 2
       rgba: 4294045666
     Offset: -1
+    _hasDitherWeight: 0
+    _ditherWeight: 0
   RampNames:
   - plast
   - grip
@@ -117,6 +125,8 @@ MonoBehaviour:
     - serializedVersion: 2
       rgba: 4291412649
     Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
   Lines:
   - Name: bail
     Points:
@@ -305,6 +315,7 @@ MonoBehaviour:
   BucketTierId: tote
   BucketFill: half
   BucketCatch: fish
+  FlatTones: 1
 --- !u!43 &52944582645770690
 Mesh:
   m_ObjectHideFlags: 0

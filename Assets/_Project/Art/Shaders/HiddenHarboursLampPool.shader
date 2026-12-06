@@ -61,6 +61,11 @@ Shader "HiddenHarbours/LampPool"
         [NoScaleOffset] _PoolRoomTex ("Room sheet", 2D) = "white" {}
         _PoolRoomUv     ("Room sheet UV (xy min, zw max)", Vector) = (0, 0, 0, 0)
         _PoolRoomCutoff ("Room sheet alpha cut", Float) = 0
+        // A pool lights the GROUND, so it skips every pixel a building marked with this stencil bit (the
+        // LitSprite's _PoolMaskStencil): a porch lamp never paints the roof standing over its pool. Set on
+        // LampPool.mat; 0 with comparison Always (8) = no mask, as before.
+        [HideInInspector] _PoolMaskStencil ("Pool mask stencil bit", Int) = 0
+        [HideInInspector] _PoolMaskComp ("Pool mask comparison (6 = skip marked, 8 = off)", Int) = 8
     }
 
     SubShader
@@ -83,6 +88,8 @@ Shader "HiddenHarbours/LampPool"
             // sorting order, carrying a material whose shader has the name you expect — and contributing
             // exactly zero pixels. There is no error, no magenta and no warning anywhere.
             Tags { "LightMode" = "Universal2D" }
+            // Draw only where no building marked the pixel: (stencil & bit) != bit.
+            Stencil { Ref [_PoolMaskStencil] ReadMask [_PoolMaskStencil] Comp [_PoolMaskComp] Pass Keep }
 
             HLSLPROGRAM
             #pragma vertex vert

@@ -50,9 +50,19 @@ namespace HiddenHarbours.Vehicles
         /// unskinned rig and leaves the root alone.</para>
         /// </summary>
         public static Rig Apply(GameObject root, VehicleDef vehicle, VehicleController controller = null)
+            => Apply(root, vehicle, controller, null);
+
+        /// <summary>
+        /// <see cref="Apply(GameObject, VehicleDef, VehicleController)"/> in a paint scheme: the body and every
+        /// fitting take <paramref name="paint"/>'s ramp table (null: the mesh's own colours). WHICH scheme is
+        /// the caller's decision (<see cref="ParkedVehicle"/> asks <see cref="VehiclePaintPick"/>); this only
+        /// carries it to the presentation service.
+        /// </summary>
+        public static Rig Apply(GameObject root, VehicleDef vehicle, VehicleController controller,
+                                VehiclePaintSchemeDef paint)
         {
             if (root == null || vehicle == null || !vehicle.IsUsable()) return default;
-            return Install(root, vehicle.Mesh, vehicle.Id, controller);
+            return Install(root, vehicle.Mesh, vehicle.Id, controller, paint);
         }
 
         /// <summary>
@@ -78,14 +88,14 @@ namespace HiddenHarbours.Vehicles
         public static Rig ApplyTowed(GameObject root, VehicleMeshDef mesh)
         {
             if (root == null || mesh == null || !mesh.IsUsable()) return default;
-            return Install(root, mesh, mesh.Id, null);
+            return Install(root, mesh, mesh.Id, null, null);
         }
 
         /// <summary>The installer both paths share — everything a picture needs, off the MESH def and
         /// an id. Private because the two public doors above are the ones that decide what may be
         /// dressed and with what.</summary>
         private static Rig Install(GameObject root, VehicleMeshDef mesh, string vehicleId,
-                                   VehicleController controller)
+                                   VehicleController controller, VehiclePaintSchemeDef paint)
         {
             if (mesh == null) return default;
 
@@ -100,7 +110,9 @@ namespace HiddenHarbours.Vehicles
                 visual = go.transform;
             }
 
-            IHullMeshRenderer renderer = service.Install(visual.gameObject, mesh);
+            IHullMeshRenderer renderer = paint != null
+                ? service.Install(visual.gameObject, mesh, paint)
+                : service.Install(visual.gameObject, mesh);
             if (renderer == null) return default;
 
             // The wheels, in the def's own order, so the driver's fitment array and its renderer
@@ -125,8 +137,7 @@ namespace HiddenHarbours.Vehicles
                         if (f.StateProps[k] == null) continue;
                         string name = f.StateNames != null && k < f.StateNames.Length
                             ? f.StateNames[k] : k.ToString();
-                        built[k] = service.AttachWheel(
-                            visual.gameObject, f.StateProps[k], f.Slot + "#" + name);
+                        built[k] = Attach(service, visual.gameObject, f.StateProps[k], f.Slot + "#" + name, paint);
                         // Everything but the first is hidden until the driver's first pose, so a
                         // freshly skinned trailer does not flash both leg lengths at once.
                         if (built[k] != null) built[k].Visible = k == 0;
@@ -138,7 +149,7 @@ namespace HiddenHarbours.Vehicles
 
                 states.Add(null);
                 wheels.Add(f.Prop != null
-                    ? service.AttachWheel(visual.gameObject, f.Prop, f.Slot)
+                    ? Attach(service, visual.gameObject, f.Prop, f.Slot, paint)
                     : null);
             }
 
@@ -172,6 +183,12 @@ namespace HiddenHarbours.Vehicles
 
             return new Rig(true, visual, driver, renderer);
         }
+
+        /// <summary>One fitting, in the body's paint when there is one. The paint-less call is kept for the
+        /// unpainted case so a service or test double that only implements it behaves exactly as before.</summary>
+        private static IHullPropRenderer Attach(IVehicleMeshPresentationService service, GameObject host,
+                                                HullPropMeshDef prop, string slot, VehiclePaintSchemeDef paint)
+            => paint != null ? service.AttachWheel(host, prop, slot, paint) : service.AttachWheel(host, prop, slot);
 
         /// <summary>Strip a vehicle's picture off <paramref name="root"/>. Safe when unskinned.</summary>
         public static void Remove(GameObject root)

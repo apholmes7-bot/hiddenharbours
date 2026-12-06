@@ -39,8 +39,8 @@ namespace HiddenHarbours.World
         public static bool LetsThrough(TavernDef def, IRelationshipService relationships, string playerKey)
         {
             if (def == null || def.Keeper == null || string.IsNullOrEmpty(def.Keeper.Id)) return true;
-            string endpoint = RelationshipGraph.EndpointOf(playerKey);
-            if (relationships == null || endpoint == null) return false;
+            if (relationships == null || string.IsNullOrEmpty(playerKey)) return false;
+            string endpoint = RelationshipGraph.EndpointFor(playerKey);
             return def.FlatOpenTo(relationships.Stage(endpoint, def.Keeper.Id));
         }
     }

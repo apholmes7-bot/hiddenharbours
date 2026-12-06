@@ -115,6 +115,13 @@ namespace HiddenHarbours.Art
             public MeshRenderer Renderer;
             public SortingGroup Group;
             public SceneLight Light;
+            // The hand-over: 0..1, eased toward 1 while the lamp holds the slot (Wanted) and toward 0 once it
+            // has lost it; the pool's gain is scaled by it, so a pool fades rather than pops.
+            public float Weight;
+            public bool Wanted;
+            // How far this lamp's ground stands above the still sea when it lights a mesh face (0 for a lamp
+            // carried by a hull, the profile's shore lift otherwise). Decided when the lamp takes the slot.
+            public float SeaLift;
         }
 
         private static LampPoolSystem s_Instance;
@@ -124,9 +131,10 @@ namespace HiddenHarbours.Art
         private Slot[] _slots = new Slot[0];
         private readonly List<SceneLight> _chosen = new List<SceneLight>(8);
         private readonly List<float> _chosenDistSq = new List<float>(8);
-        // Per chosen lamp: how far its ground stands above the still sea when it lights a mesh face (0 for a
-        // lamp carried by a hull, the profile's shore lift otherwise). Decided at the throttled selection.
-        private readonly List<float> _chosenSeaLift = new List<float>(8);
+        // The slots drawn this frame, nearest lamp first (indices into _slots). Sized with the pool.
+        private int[] _drawn = new int[0];
+        // Scratch for the draw order (chosen nearest first, then fading). Sized with the pool.
+        private int[] _order = new int[0];
         private LampShadowProfile _profile;
         private MaterialPropertyBlock _mpb;
         private float _timer;
@@ -143,11 +151,20 @@ namespace HiddenHarbours.Art
         /// <summary>The pool size actually built. Tests.</summary>
         public int PoolSize => _slots.Length;
 
-        /// <summary>The lamp slot <paramref name="i"/> is pooling for (null when idle). Tests.</summary>
-        public SceneLight SlotLight(int i) => i >= 0 && i < _active ? _slots[i].Light : null;
+        /// <summary>The lamp drawn pool <paramref name="i"/> is pooling for (null when idle). Tests.
+        /// The drawn pools are numbered nearest lamp first; a pool still fading out comes after them.</summary>
+        public SceneLight SlotLight(int i) => i >= 0 && i < _active ? _slots[_drawn[i]].Light : null;
 
-        /// <summary>The pooled renderer in slot <paramref name="i"/> (null before the pool exists). Tests.</summary>
-        public MeshRenderer SlotRenderer(int i) => i >= 0 && i < _slots.Length ? _slots[i].Renderer : null;
+        /// <summary>The renderer of drawn pool <paramref name="i"/> (numbered as <see cref="SlotLight"/>); past
+        /// the drawn ones, the raw slot <paramref name="i"/>. Null before the pool exists. Tests.</summary>
+        public MeshRenderer SlotRenderer(int i)
+        {
+            if (i >= 0 && i < _active) return _slots[_drawn[i]].Renderer;
+            return i >= 0 && i < _slots.Length ? _slots[i].Renderer : null;
+        }
+
+        /// <summary>The hand-over weight of drawn pool <paramref name="i"/> (0..1; 1 = full). Tests.</summary>
+        public float SlotWeight(int i) => i >= 0 && i < _active ? _slots[_drawn[i]].Weight : 0f;
 
         /// <summary>The profile in force — the lamp system's own, so one asset tunes both halves.</summary>
         public LampShadowProfile Profile
@@ -199,10 +216,15 @@ namespace HiddenHarbours.Art
         private void LateUpdate()
         {
             LampShadowProfile p = EnsureProfile();
-            _timer -= Time.deltaTime;
+            // UNSCALED: the pools are a picture of the camera, not of the game's clock. On scaled time a
+            // paused game (a menu, a photo, a plate fixture freezing engine time) never chose again, and the
+            // slots stayed with the lamps round wherever the camera had been: measured 2026-12-04, all eight
+            // pools 200 m away at the creek's wharf while the camera stood in the campground.
+            float dt = Time.unscaledDeltaTime;
+            _timer -= dt;
             bool reselect = _timer <= 0f;
             if (reselect) _timer = p.RefreshHz > 0f ? 1f / p.RefreshHz : 0.1f;
-            PublishFrame(ResolveCamera(), reselect);
+            Step(ResolveCamera(), reselect, dt);
         }
 
         /// <summary>
@@ -210,7 +232,12 @@ namespace HiddenHarbours.Art
         /// every chosen pool against <paramref name="camera"/>. Public so a fixture can drive a deterministic
         /// frame without a play session — the shape <see cref="LampShadowSystem.PublishFrame"/> keeps.
         /// </summary>
-        public void PublishFrame(Camera camera, bool reselect = true)
+        /// <para>A fixture's frame has no hand-over: every pool jumps straight to its full weight (or out).</para>
+        public void PublishFrame(Camera camera, bool reselect = true) => Step(camera, reselect, -1f);
+
+        /// <summary>One frame, with the hand-over advanced by <paramref name="fadeDeltaSeconds"/> (negative =
+        /// snap, the fixture's frame).</summary>
+        private void Step(Camera camera, bool reselect, float fadeDeltaSeconds)
         {
             LampShadowProfile p = EnsureProfile();
             if (!p.PoolsEnabled || p.PoolStrength <= 0f)
@@ -221,8 +248,9 @@ namespace HiddenHarbours.Art
             EnsureMaterial();
             EnsurePool(p);
             _mpb ??= new MaterialPropertyBlock();
-            if (reselect) Select(camera);
-            Pose(camera, p);
+            bool snap = fadeDeltaSeconds < 0f || p.PoolHandOverSeconds <= 0f;
+            if (reselect) Select(camera, p, snap);
+            Pose(camera, p, fadeDeltaSeconds);
         }
 
         /// <summary>Stand every pool down (the dial at zero, a disabled system, a stopped session).</summary>
@@ -230,40 +258,81 @@ namespace HiddenHarbours.Art
         {
             _active = 0;
             Shader.SetGlobalFloat(IdFaceCount, 0f);   // no pool, so no face of hers to light
-            for (int i = 0; i < _slots.Length; i++) SetEnabled(ref _slots[i], false);
+            for (int i = 0; i < _slots.Length; i++)
+            {
+                SetEnabled(ref _slots[i], false);
+                _slots[i].Light = null;
+                _slots[i].Wanted = false;
+                _slots[i].Weight = 0f;
+            }
         }
 
         // ---- the choosing (throttled) -------------------------------------------------------------
 
-        private void Select(Camera camera)
+        private void Select(Camera camera, LampShadowProfile p, bool snap)
         {
             _chosen.Clear();
             _chosenDistSq.Clear();
-            _chosenSeaLift.Clear();
-            _active = 0;
 
             IReadOnlyList<SceneLight> lights = LampShadowSystem.LiveLights;
-            if (lights.Count == 0) return;
-
             Color tint = Shader.GetGlobalColor(IdDayNightTint);
             float luma = LightMath.Luminance(tint);
             bool cycleActive = luma >= CycleActiveLuminance;
             Vector2 eye = camera != null ? (Vector2)camera.transform.position : Vector2.zero;
+            // The view rectangle, for an orthographic camera (the game's): a lamp whose pool cannot reach the
+            // screen takes no slot, so a campground of fifty lamps spends its slots on the ones in frame.
+            bool cull = p.PoolsOnlyInView && camera != null && camera.orthographic;
+            Vector2 half = cull ? new Vector2(camera.orthographicSize * camera.aspect, camera.orthographicSize) : Vector2.zero;
             int cap = _slots.Length;
 
             for (int i = 0; i < lights.Count; i++)
             {
                 SceneLight light = lights[i];
                 if (!PoolsLight(light, luma, cycleActive, out _)) continue;
+                Vector2 at = light.WorldOrigin;
+                if (cull && !LightMath.PoolInView(at, light.ReachMetres, eye, half)) continue;
                 // Nearest to the CAMERA, not to the player: the slots should go to the pools that are on
                 // screen. The same rule WaterLightBridge picks its four water lights by.
-                float d2 = ((Vector2)light.WorldOrigin - eye).sqrMagnitude;
-                Insert(light, d2, cap);
+                Insert(light, (at - eye).sqrMagnitude, cap);
             }
-            _active = _chosen.Count;
-            float shoreLift = EnsureProfile().ShoreLampDeckLiftMetres;
-            for (int i = 0; i < _chosen.Count; i++)
-                _chosenSeaLift.Add(_chosen[i].GetComponentInParent<IsoFacetHullRenderer>() != null ? 0f : shoreLift);
+            Assign(p, snap);
+        }
+
+        /// <summary>
+        /// Hand the chosen lamps their slots. A lamp already in a slot keeps it (so a pool never jumps between
+        /// slots); a slot whose lamp was not chosen again starts fading out; a newly chosen lamp takes a free
+        /// slot and fades in. With <paramref name="snap"/> (a fixture's frame, or no hand-over) a dropped lamp
+        /// leaves its slot at once. When every slot is busy with a fading pool, the new lamp waits for the next
+        /// choosing (RefreshHz), which a hand-over of a few tenths of a second hides.
+        /// </summary>
+        private void Assign(LampShadowProfile p, bool snap)
+        {
+            for (int s = 0; s < _slots.Length; s++)
+            {
+                ref Slot slot = ref _slots[s];
+                slot.Wanted = slot.Light != null && _chosen.Contains(slot.Light);
+                if (!slot.Wanted && (snap || slot.Light == null)) { slot.Light = null; slot.Weight = 0f; }
+            }
+            float shoreLift = p.ShoreLampDeckLiftMetres;
+            for (int k = 0; k < _chosen.Count; k++)
+            {
+                SceneLight light = _chosen[k];
+                if (SlotOf(light) >= 0) continue;
+                int free = -1;
+                for (int s = 0; s < _slots.Length && free < 0; s++) if (_slots[s].Light == null) free = s;
+                if (free < 0) continue;   // waits for a fading pool to finish
+                ref Slot slot = ref _slots[free];
+                slot.Light = light;
+                slot.Wanted = true;
+                slot.Weight = snap ? 1f : 0f;
+                slot.SeaLift = light.GetComponentInParent<IsoFacetHullRenderer>() != null ? 0f : shoreLift;
+            }
+        }
+
+        private int SlotOf(SceneLight light)
+        {
+            for (int s = 0; s < _slots.Length; s++) if (_slots[s].Light == light) return s;
+            return -1;
         }
 
         /// <summary>Insertion-sort a lamp into the nearest-N slots by camera distance. O(N) with N = the pool
@@ -287,12 +356,26 @@ namespace HiddenHarbours.Art
 
         // ---- the pose (every frame) ---------------------------------------------------------------
 
-        private void Pose(Camera camera, LampShadowProfile p)
+        private void Pose(Camera camera, LampShadowProfile p, float fadeDeltaSeconds)
         {
             float z = PinnedDepth(camera);
             Color tint = Shader.GetGlobalColor(IdDayNightTint);
             float luma = LightMath.Luminance(tint);
             bool cycleActive = luma >= CycleActiveLuminance;
+            // The ambient the pool divides by: the tint as the frame holds it (see FrameAmbientLuminance).
+            float ambient = p.PoolAmbientInFrameSpace
+                ? LightMath.FrameAmbientLuminance(tint, QualitySettings.activeColorSpace == ColorSpace.Linear)
+                : luma;
+
+            // The hand-over, advanced once per frame for every occupied slot; a pool that has faded all the
+            // way out gives its slot back.
+            for (int s = 0; s < _slots.Length; s++)
+            {
+                ref Slot slot = ref _slots[s];
+                if (slot.Light == null) continue;
+                slot.Weight = LightMath.PoolHandOverStep(slot.Weight, slot.Wanted, fadeDeltaSeconds, p.PoolHandOverSeconds);
+                if (!slot.Wanted && slot.Weight <= 0f) { slot.Light = null; slot.Weight = 0f; }
+            }
 
             // The plane that turns a hull pixel's depth into its height above the still sea. It needs the
             // displaced sea's iso-depth frame (the hull depth is calibrated against it); with no sea there
@@ -304,11 +387,25 @@ namespace HiddenHarbours.Art
                       DisplacedWaterMath.HullDepthShear(HiddenHarbours.Core.IsoGround.CameraElevationDegrees))
                 : Vector4.zero);
 
-            int drawn = 0;
-            for (int i = 0; i < _slots.Length; i++)
+            // Draw order: the chosen lamps nearest first, then the pools still fading out.
+            int n = 0;
+            for (int k = 0; k < _chosen.Count; k++)
             {
+                int s = SlotOf(_chosen[k]);
+                if (s >= 0 && _slots[s].Wanted) _order[n++] = s;
+            }
+            for (int s = 0; s < _slots.Length; s++)
+            {
+                if (_slots[s].Light == null) SetEnabled(ref _slots[s], false);
+                else if (!_slots[s].Wanted) _order[n++] = s;
+            }
+
+            int drawn = 0;
+            for (int j = 0; j < n; j++)
+            {
+                int i = _order[j];
                 ref Slot slot = ref _slots[i];
-                SceneLight light = i < _active ? _chosen[i] : null;
+                SceneLight light = slot.Light;
                 if (light == null || !PoolsLight(light, luma, cycleActive, out float gate))
                 {
                     SetEnabled(ref slot, false);
@@ -332,19 +429,22 @@ namespace HiddenHarbours.Art
                 float cosHalf = cone ? Mathf.Cos(Mathf.Clamp(light.ConeHalfAngle, 0f, 180f) * Mathf.Deg2Rad) : -1f;
                 Vector2 axis = cone ? light.BeamDirection.normalized : Vector2.up;
 
-                Color c = light.Color;
+                // The ground light: the lamp's colour, a share of the way to white (PoolColourWhiteShare).
+                Color c = Color.Lerp(light.Color, Color.white, p.PoolColourWhiteShare);
                 bool linear = QualitySettings.activeColorSpace == ColorSpace.Linear;
                 // A lamp in a room lights the room's own colours: the tint's hue comes back out of what it
-                // adds (LightMath.IndoorPoolColor). Every unmarked lamp ships its colour exactly as before.
+                // adds (LightMath.IndoorPoolColor), from the lamp's own colour as the in-room branch below does.
                 if (light.Indoor)
-                    c = LightMath.IndoorPoolColor(c, tint, p.IndoorPoolOwnColour, p.IndoorPoolMaxChannelLift, linear);
+                    c = LightMath.IndoorPoolColor(light.Color, tint, p.IndoorPoolOwnColour, p.IndoorPoolMaxChannelLift, linear);
                 // ⚠⚠ DIVIDED BY THE NIGHT'S OWN LUMINANCE, and that division is what makes the pass
                 // visible at all. A multiply is bounded by what it multiplies, and by the time this pass
                 // runs ADR 0013's tint has crushed the pier to a mean luminance around 0.04 — so a naive
                 // dst × 1.6 lifted a plank by six values in 255 and the first measured run reported ZERO
                 // pixels changed. The factor that reconstructs albedo × (ambient + lamp) from a frame
                 // holding albedo × ambient is exactly 1 + lamp/ambient. See LightMath.PoolBaseGain.
-                float gain = LightMath.PoolBaseGain(p.PoolStrength, light.Intensity, gate, luma);
+                // The hand-over weight scales the whole lift, so a pool fades in and out instead of popping.
+                float gain = LightMath.PoolBaseGain(p.PoolStrength, light.Intensity, gate, ambient,
+                                 SceneLight.PoolCeiling(p.PoolMaxGain, light.PoolMaxGain)) * slot.Weight;
 
                 // A lamp standing in a lit room (RoomAmbient): INSIDE the room's rectangle the frame under
                 // its pool holds the room's ambient, not the evening, so there the hue correction and the
@@ -392,7 +492,7 @@ namespace HiddenHarbours.Art
                 // y/z: a tilted lamp's THROW (SceneLight.SetThrow, LightMath.ThrowGate), measured along `axis`:
                 // the worn headlamp lights the ground ahead of his feet, not at them. 0/0 = no throw.
                 _mpb.SetVector(IdPoolGate, new Vector4(1f, light.ThrowStartMetres, light.ThrowFullMetres, 0f));
-                float seaLift = i < _chosenSeaLift.Count ? _chosenSeaLift[i] : 0f;
+                float seaLift = slot.SeaLift;
                 _mpb.SetVector(IdPoolLampSea, new Vector4(light.LampHeightMeters + seaLift, faces ? 1f : 0f,
                                                           HiddenHarbours.Core.IsoGround.HeightScale, 0f));
                 // A lamp on a wall lights only what is in front of it (LampMounts, LightMath.PoolWallGate).
@@ -413,8 +513,8 @@ namespace HiddenHarbours.Art
 
                 slot.Renderer.sortingOrder = SceneLight.MaxSortingOrder;
                 slot.Group.sortingOrder = SceneLight.MaxSortingOrder;
-                slot.Light = light;
                 SetEnabled(ref slot, true);
+                _drawn[drawn] = i;
                 drawn++;
             }
             _active = drawn;
@@ -498,6 +598,9 @@ namespace HiddenHarbours.Art
                 grown[i] = new Slot { T = go.transform, Renderer = mr, Group = group };
             }
             _slots = grown;
+            _drawn = new int[want];
+            _order = new int[want];
+            _active = 0;
         }
 
         /// <summary>The shared CENTRED unit quad (X,Y ∈ [−1,1]), so a localScale of <c>reach</c> spans

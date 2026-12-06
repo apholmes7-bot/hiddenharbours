@@ -16,6 +16,11 @@ MonoBehaviour:
   DisplayName: Hightop Van
   KindToken: road_vehicle
   Mesh: {fileID: 11400000, guid: a3f81513f9e482c4ea3e6e7779dec46b, type: 2}
+  PaintSchemes:
+  - {fileID: 11400000, guid: ede6b338e76447ea96b93ec402e1d24c, type: 2}
+  - {fileID: 11400000, guid: 0103e77185ff473cb078e3dbc3c73cd2, type: 2}
+  - {fileID: 11400000, guid: bacf56501f6744e49a0cead9bb21d123, type: 2}
+  - {fileID: 11400000, guid: c49cfc32958349b9ab3c7c82b60940d8, type: 2}
   MassKg: 2400
   MaxSpeedMetersPerSecond: 11.5
   MaxReverseSpeedMetersPerSecond: 4

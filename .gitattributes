@@ -418,3 +418,8 @@ docs/art/rigs/camper-iso-kit/camperInteriorRig.clipper.interior.json  text eol=l
 # compares the committed file byte for byte, so a CRLF checkout would drift both for line endings alone.
 docs/art/rigs/small-shed-kit/smallShedRig.js                        text eol=lf
 docs/art/rigs/small-shed-kit/smallShedRig.lot_shed.gameplay.json    text eol=lf linguist-language=json linguist-generated
+
+# Sedan kit: keep the rig and its sidecar LF so the pinned hash holds; any PNG keeps LFS.
+docs/art/rigs/sedan-kit/**/*.js                        text eol=lf
+docs/art/rigs/sedan-kit/**/*.md                        text eol=lf
+docs/art/rigs/gameplay/vehicles/sedanIsoRig.sedan4door.gameplay.json text eol=lf
