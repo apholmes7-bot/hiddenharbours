@@ -400,8 +400,10 @@ namespace HiddenHarbours.Tests.PlayMode
             tex.Apply();
             var standIn = Spawn(new GameObject("PalletStandIn"));
             standIn.transform.SetParent(palletGo.transform, false);
-            standIn.transform.localPosition = new Vector3(0f, pallet.LiftMeters + kind.DeckHeightMeters, 0f);
             standIn.transform.localScale = new Vector3(kind.WidthMeters, kind.DepthMeters, 1f);
+            // Height reads as screen-up, not along her nose: offset in WORLD y after the footprint is turned.
+            standIn.transform.position = palletGo.transform.position
+                                         + Vector3.up * (pallet.LiftMeters + kind.DeckHeightMeters);
             var standInSr = standIn.AddComponent<SpriteRenderer>();
             standInSr.sprite = Spawn(Sprite.Create(tex, new Rect(0, 0, 1, 1), new Vector2(0.5f, 0.5f), 1f));
             standInSr.sortingOrder = 32000;
