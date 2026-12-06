@@ -278,9 +278,9 @@ namespace HiddenHarbours.App.Editor
                 var blocks = new HashSet<string>(Layout(s).Select(b => b.Name));
                 foreach (Transform c in props)
                     if (c.name.StartsWith("Zone_", StringComparison.Ordinal) || blocks.Contains(c.name))
-                        foreach (SpriteRenderer r in c.GetComponents<SpriteRenderer>()) r.enabled = false;
+                        foreach (SpriteRenderer r in c.GetComponents<SpriteRenderer>()) SwitchOffGreybox(r, d);
                 Transform step = root.transform.Find("DoorStep");
-                if (step != null) foreach (SpriteRenderer r in step.GetComponents<SpriteRenderer>()) r.enabled = false;
+                if (step != null) foreach (SpriteRenderer r in step.GetComponents<SpriteRenderer>()) SwitchOffGreybox(r, d);
 
                 // the shop's goods stood on their blocks, each sorted at its front foot
                 foreach ((string blockName, string sprite) in d.Pieces)
@@ -318,6 +318,16 @@ namespace HiddenHarbours.App.Editor
                           (d.ForSaleAtMetres.HasValue ? ", a FOR SALE sign." : "."));
             }
             finally { PrefabUtility.UnloadPrefabContents(root); }
+        }
+
+        /// <summary>A greybox quad stops drawing once its building wears its art. A house for sale also lets go of
+        /// the shared placeholder square, so it adds nothing to the shrinking placeholder census
+        /// (<c>docs/art/placeholder-square-census.md</c>); its walls are colliders on other objects and stay. The
+        /// wholesalers' quads are older census debt and keep their reference until that census retires them.</summary>
+        static void SwitchOffGreybox(SpriteRenderer r, ArtDressing d)
+        {
+            r.enabled = false;
+            if (!d.IsShop) r.sprite = null;
         }
 
         static void Picture(Transform t, Sprite sprite, Vector2 at)
