@@ -26,6 +26,7 @@ namespace HiddenHarbours.Tools.RigBaking
         static readonly int[] NativeDirs = { 0, 1, 2, 3, 4, 5, 6, 7 };
         static readonly int[] ZoomDirs = { 1, 3, 5, 7 };
         static readonly int[] PaintDirs = { 3, 7 };
+        static readonly string[] OutlineKeys = { "dually3500", "hightopVan", "utilityQuad" };
         const int Zoom = 4, PaintZoom = 2, Gap = 8;
         static readonly Color32 Ground = new Color32(112, 118, 104, 255);
         static readonly Color32 Sheet = new Color32(40, 42, 40, 255);
@@ -83,8 +84,32 @@ namespace HiddenHarbours.Tools.RigBaking
                 }
 
                 // ---- flat tones: before (the rig's weights) and after (the flat weight) ----------------------
-                var before = Render(data, mesh.Ramps, flat: false);
+                // Before: the rig's own picture (its weights and its keyline). After: what ships (flat, and the
+                // keyline as the owner's gate has it).
+                var before = Render(data, mesh.Ramps, flat: false, keyline: true);
                 var after = Render(data, mesh.Ramps, flat: true);
+
+                if (OutlineKeys.Contains(key))
+                {
+                    var inked = Render(data, mesh.Ramps, flat: true, keyline: true);
+                    var bare = Render(data, mesh.Ramps, flat: true, keyline: false);
+                    RectInt obox = Bounds(inked.Concat(bare), data.W, data.H);
+                    var orows = new List<Color32[][]>
+                    {
+                        NativeDirs.Select(d => Crop(inked[d], data.W, obox)).ToArray(),
+                        NativeDirs.Select(d => Crop(bare[d], data.W, obox)).ToArray(),
+                    };
+                    var ozoom = new List<int> { 1, 1 };
+                    for (int p = 0; p < ZoomDirs.Length; p += 2)
+                    {
+                        int[] pair = ZoomDirs.Skip(p).Take(2).ToArray();
+                        orows.Add(pair.Select(d => Crop(inked[d], data.W, obox)).ToArray()); ozoom.Add(Zoom);
+                        orows.Add(pair.Select(d => Crop(bare[d], data.W, obox)).ToArray()); ozoom.Add(Zoom);
+                    }
+                    WriteSheet(Path.Combine(dir, $"{key}_outline_before_after.png"), orows, ozoom, obox.width, obox.height);
+                    int ring = NativeDirs.Sum(d => Count(inked[d], data.Keyline)), left = NativeDirs.Sum(d => Count(bare[d], data.Keyline));
+                    summary.AppendLine($"{key} outline | keyline px with ring {ring} / without {left}");
+                }
                 RectInt box = Bounds(before.Concat(after), data.W, data.H);
 
                 int isoB = 0, isoA = 0, chkB = 0, chkA = 0, keyA = 0;
@@ -126,17 +151,46 @@ namespace HiddenHarbours.Tools.RigBaking
                 WriteSheet(Path.Combine(dir, $"{key}_paint_schemes.png"), paintRows, paintZoom, pbox.width, pbox.height);
                 File.WriteAllText(Path.Combine(dir, $"{key}_paint_schemes.txt"),
                     "left to right:\n" + string.Join("\n", mine.Select(s =>
-                        $"{s.Id}  {s.Label}  ({s.RigPaint}{(string.IsNullOrEmpty(s.RigTrim) ? "" : "/" + s.RigTrim)}, weather " +
+                        $"{s.Id}  {s.Label}  ({s.RigPaint}{(s.RigPaintRamp != null && s.RigPaintRamp.Length > 0 ? " own ramp" : "")}" +
+                        $"{(string.IsNullOrEmpty(s.RigTrim) ? "" : "/" + s.RigTrim)}, weather " +
                         $"{s.RigWeather.ToString("0.00", CultureInfo.InvariantCulture)})")) + "\n");
             }
             File.WriteAllText(Path.Combine(dir, "flat_tones_summary.txt"), summary.ToString());
             Debug.Log($"[VehicleLookProofSheet] wrote sheets to {dir}\n{summary}");
         }
 
-        /// <summary>The eight facings of <paramref name="data"/> drawn with <paramref name="table"/>'s colours.</summary>
+        /// <summary>
+        /// Whether the game draws the 1 px keyline round a hull: the owner's <see cref="GameConfig.HullKeylineFlood"/>
+        /// (ADR 0031 gate, ship OFF), read from the committed config so a sheet shows what ships.
+        /// </summary>
+        static bool ShippedKeyline()
+        {
+            string guid = AssetDatabase.FindAssets("t:GameConfig", new[] { "Assets/_Project/Data/Config" }).FirstOrDefault();
+            var cfg = guid == null ? null : AssetDatabase.LoadAssetAtPath<GameConfig>(AssetDatabase.GUIDToAssetPath(guid));
+            return cfg != null ? cfg.HullKeylineFlood : GameConfig.DefaultHullKeylineFlood;
+        }
+
+        // A keyline colour no vehicle ramp holds: the reference rasteriser always floods its keyline, so a sheet
+        // that must match the gate OFF floods this, then clears exactly those pixels back to empty.
+        static readonly Color32 NoKeylineSentinel = new Color32(255, 0, 254, 255);
+
+        /// <summary>The eight facings of <paramref name="data"/> drawn with <paramref name="table"/>'s colours,
+        /// with the game's keyline (<see cref="ShippedKeyline"/>).</summary>
         static Color32[][] Render(RigMeshData data, HullMeshDef.Ramp[] table, bool flat)
+            => Render(data, table, flat, ShippedKeyline());
+
+        /// <summary>The eight facings, with or without the 1 px keyline.</summary>
+        static Color32[][] Render(RigMeshData data, HullMeshDef.Ramp[] table, bool flat, bool keyline)
         {
             var saved = data.Materials.Select(m => (m.Ramp, m.RampHex, m.Off, m.DitherWeight)).ToArray();
+            Color32 savedKey = data.Keyline;
+            if (!keyline)
+            {
+                foreach (var ramp in table)
+                    if (ramp.Colors.Any(c => Key(c) == Key(NoKeylineSentinel)))
+                        throw new InvalidOperationException("a vehicle ramp holds the no-keyline sentinel colour");
+                data.Keyline = NoKeylineSentinel;
+            }
             try
             {
                 for (int i = 0; i < table.Length; i++)
@@ -153,13 +207,17 @@ namespace HiddenHarbours.Tools.RigBaking
                     byte[] rgba = RigMeshReferenceRasterizer.RenderFromFaces(data, new RigViewOptions(d, data.DefaultElev));
                     var px = new Color32[data.W * data.H];
                     for (int p = 0; p < px.Length; p++)
+                    {
                         px[p] = new Color32(rgba[p * 4], rgba[p * 4 + 1], rgba[p * 4 + 2], rgba[p * 4 + 3]);
+                        if (!keyline && Key(px[p]) == Key(NoKeylineSentinel)) px[p] = default;
+                    }
                     frames[d] = px;
                 }
                 return frames;
             }
             finally
             {
+                data.Keyline = savedKey;
                 for (int i = 0; i < saved.Length; i++)
                 {
                     RigMaterial m = data.Materials[i];

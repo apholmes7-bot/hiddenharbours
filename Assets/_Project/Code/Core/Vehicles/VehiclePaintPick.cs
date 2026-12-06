@@ -39,6 +39,74 @@ namespace HiddenHarbours.Core
             return i < 0 ? null : schemes[i];
         }
 
+        /// <summary>One vehicle of a model in <see cref="IndicesInRow"/>: her stable key, where she was placed,
+        /// and her scheme index when it is already settled (named, or dressed earlier), else -1 (free).</summary>
+        public struct RowPlacement
+        {
+            public string Key;
+            public Vector2 At;
+            public int FixedIndex;
+
+            public RowPlacement(string key, Vector2 at, int fixedIndex = -1)
+            {
+                Key = key ?? "";
+                At = at;
+                FixedIndex = fixedIndex;
+            }
+        }
+
+        /// <summary>
+        /// <b>A row does not repeat its neighbour's colour</b> (owner 2026-12-05). The scheme index for every
+        /// placement of ONE model in <paramref name="row"/>, pure and independent of the list's order.
+        ///
+        /// <para>Settled placements (<see cref="RowPlacement.FixedIndex"/> at least 0) keep their index. The
+        /// free ones are settled one at a time in ordinal order of their key; each starts from its seeded
+        /// pick (<see cref="Index"/>) and, while that equals the scheme of a placement within
+        /// <paramref name="radius"/> that is already settled, steps to the next scheme in the list. It
+        /// takes at most count - 1 steps, so with every scheme taken nearby it keeps its own pick. Two free
+        /// placements with the same key (the same spot to the decimetre) are degenerate and keep list order.</para>
+        /// </summary>
+        public static int[] IndicesInRow(int worldSeed, IReadOnlyList<RowPlacement> row, int count, float radius)
+        {
+            int n = row == null ? 0 : row.Count;
+            var result = new int[n];
+            if (n == 0) return result;
+            var settled = new bool[n];
+            var free = new List<int>(n);
+            for (int i = 0; i < n; i++)
+            {
+                if (row[i].FixedIndex >= 0) { result[i] = row[i].FixedIndex; settled[i] = true; }
+                else { result[i] = Index(worldSeed, row[i].Key, count); free.Add(i); }
+            }
+            // Ordinal key order, list position only as the last tie-break (equal keys are one spot).
+            free.Sort((a, b) =>
+            {
+                int c = string.CompareOrdinal(row[a].Key, row[b].Key);
+                return c != 0 ? c : a.CompareTo(b);
+            });
+
+            float r2 = radius * radius;
+            foreach (int i in free)
+            {
+                if (count > 1 && radius > 0f)
+                {
+                    int pick = result[i];
+                    for (int step = 0; step < count - 1 && TakenNearby(pick); step++) pick = (pick + 1) % count;
+                    if (!TakenNearby(pick)) result[i] = pick;
+                }
+                settled[i] = true;
+
+                bool TakenNearby(int scheme)
+                {
+                    for (int j = 0; j < n; j++)
+                        if (j != i && settled[j] && result[j] == scheme && (row[j].At - row[i].At).sqrMagnitude <= r2)
+                            return true;
+                    return false;
+                }
+            }
+            return result;
+        }
+
         /// <summary>
         /// The fallback stable key for a placement with no id of its own: the model id and the position she
         /// was placed at, to the decimetre. Placements are authored, so this is stable per scene; it is

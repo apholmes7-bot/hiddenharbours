@@ -211,6 +211,16 @@ namespace HiddenHarbours.Core
                  "of it, because they telescope and were baked at each end rather than posed.")]
         [Min(0.05f)] public float VehicleGearCrankSeconds = DefaultVehicleGearCrankSeconds;
 
+        /// <summary>The default for <see cref="VehiclePaintNeighbourRadiusMeters"/>.</summary>
+        public const float DefaultVehiclePaintNeighbourRadiusMeters = 8f;
+
+        [Header("Parked vehicle paint")]
+        [Tooltip("How close two parked vehicles of the same model must stand, in metres, before the later one " +
+                 "(by placement key) refuses to wear its neighbour's colour and takes the next scheme in its " +
+                 "list. 8 m covers the next bay either side in a row; 0 turns the rule off. A scheme named on a " +
+                 "placement is never changed.")]
+        [Min(0f)] public float VehiclePaintNeighbourRadiusMeters = DefaultVehiclePaintNeighbourRadiusMeters;
+
         [Header("Clock")]
         [Tooltip("Real seconds per in-game day. 1800 = a 30-minute day (the owner's 2026-08-01 tide-pacing " +
                  "ruling; was 1200 = 20 min). Raising this slows EVERY real-time pace in the game — tide, " +
