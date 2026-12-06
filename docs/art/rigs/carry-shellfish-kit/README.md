@@ -123,11 +123,10 @@ crate's 115 unchanged.
 
 ## In the game
 
-- **Beds.** The four placed picking beds (`Data/PickingBeds/StPeters{WestLedge,LedgeBench,WestTrail}Mussels`,
-  `StPetersWestTrailOysters`) draw these pictures: mussel variants A, B and C, oyster variant A (full and part picked). The state follows the
-  stock left (`PickingBedDef.FullSprite` / `PartPickedSprite` / `BareSprite`, thresholds `FullAtOrAboveFraction` and
-  `BareAtOrBelowFraction`). The pictures' pivot is moved to the middle of the piece in the game metas so the art centres on
-  the bed's pick point; a re-bake from this kit would put it back on the near edge.
+- **Beds: not in the game yet.** Placed alone, one 2 m piece reads as a hard-edged rectangle, so the bed pictures are
+  not imported and will be redrawn with ragged edges. The game's bed look rule is ready for them: `PickingBedDef`
+  `FullSprite` / `PartPickedSprite` / `BareSprite` with thresholds `FullAtOrAboveFraction` and
+  `BareAtOrBelowFraction`; until those are set, the shipped beds draw their stand-in.
 - **Containers.** `Data/Boats/Containers/FishTray.asset` (`container.fish_tray`, extended), `ClamTote.asset`
   (`container.clam_tote`) and `LobsterCrate.asset` (`container.lobster_crate`) carry the hands, capacity, weights,
   grips and standing pictures. The set-piece rows and their identity fixtures are not imported: the containers and beds
@@ -135,6 +134,3 @@ crate's 115 unchanged.
 - **Held back.** `CarryLobsterCrate_Part_*` and `CarryLobsterCrate_Full_*` are not imported: their one- and two-pixel
   patches (the lobster through the slats) break the no-dots rule. The crate shows its empty picture at every fill until
   clean part and full pictures land.
-- **Held back.** `MusselBed_Bare_*` and `OysterBed_Bare_*` are not imported: in the game camera their spat and litter
-  read as scattered dots on the rock. A picked-out bed shows its part-picked picture until a bare picture without
-  isolated cells lands (`PickingBedDef.BareSprite` falls back to the part-picked one).

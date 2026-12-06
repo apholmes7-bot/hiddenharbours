@@ -92,10 +92,18 @@ namespace HiddenHarbours.Tests.EditMode
             EventBus.Clear<CatchLanded>();
         }
 
-        private static PickingBedDef LoadBed()
+        /// <summary>A copy of a shipped bed (its tuning) with test-made state pictures: the shipped beds draw the
+        /// stand-in until edged bed art lands, so the swap rule is pinned on a fixture.</summary>
+        private PickingBedDef LoadBed()
         {
-            var bed = AssetDatabase.LoadAssetAtPath<PickingBedDef>(BedPath);
-            Assert.IsNotNull(bed, BedPath);
+            var shipped = AssetDatabase.LoadAssetAtPath<PickingBedDef>(BedPath);
+            Assert.IsNotNull(shipped, BedPath);
+            PickingBedDef bed = Object.Instantiate(shipped);
+            _made.Add(bed);
+            bed.FullSprite = NewSprite("full");
+            bed.PartPickedSprite = NewSprite("part");
+            bed.BareSprite = NewSprite("bare");
+            Assert.IsTrue(bed.HasStateLook);
             return bed;
         }
 
@@ -203,7 +211,7 @@ namespace HiddenHarbours.Tests.EditMode
 
             Pick(site, bed.Capacity - toPart);
             Assert.AreEqual(PickingBedLookState.Bare, site.LookState);
-            Assert.AreSame(bed.LookSpriteFor(PickingBedLookState.Bare), site.Marker.sprite);
+            Assert.AreSame(bed.BareSprite, site.Marker.sprite);
 
             double regrow = GameServices.SecondsPerDay * bed.RegrowDays;
             _clock.Seconds += regrow - 1d;

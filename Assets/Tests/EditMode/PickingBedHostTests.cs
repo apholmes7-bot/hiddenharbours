@@ -167,33 +167,26 @@ namespace HiddenHarbours.Tests.EditMode
         // ---- the data --------------------------------------------------------------------------------
 
         [Test]
-        public void PlacedBeds_AreValidStPetersContentWithShellfishBedArt()
+        public void PlacedBeds_AreValidStPetersContentWithExistingWrackArt()
         {
-            const string bedArt = "Assets/_Project/Art/Sprites/Shore/ShellfishBeds/";
             var region = AssetDatabase.LoadAssetAtPath<RegionDef>(StPetersLayerRefresh.StPetersRegionPath);
             Assert.IsNotNull(region);
+            var wrackSprites = new HashSet<Sprite>();
+            foreach (string guid in AssetDatabase.FindAssets("t:ShorePlantDef", new[] { "Assets/_Project/Data/Decor/ShorePlants" }))
+            {
+                var plant = AssetDatabase.LoadAssetAtPath<HiddenHarbours.Art.ShorePlantDef>(AssetDatabase.GUIDToAssetPath(guid));
+                if (plant != null && plant.Algae && plant.TideSprites != null) wrackSprites.UnionWith(plant.TideSprites);
+            }
+            Assert.IsNotEmpty(wrackSprites, "the check needs the existing shore-plant art");
             var ids = new HashSet<string>(StringComparer.Ordinal);
             foreach (string file in PlacedFiles)
             {
                 PickingBedDef bed = Load(file);
                 Assert.IsTrue(bed.HasValidTuning, bed.Id);
                 Assert.IsTrue(bed.HasMarker, bed.Id);
-                Assert.IsTrue(bed.HasStateLook, bed.Id + " draws its own bed art, not the stand-in");
-                Assert.IsTrue(bed.HasValidLookTuning, bed.Id);
                 Assert.IsTrue(ids.Add(bed.Id), bed.Id);
                 Assert.AreEqual(region.Id, bed.RegionId, bed.Id);
-                string kind = bed.Id.EndsWith("_oysters", StringComparison.Ordinal) ? "OysterBed_" : "MusselBed_";
-                // The bare pictures are held back (their spat and litter read as dots); a bare bed shows the part-picked one.
-                Assert.AreSame(bed.LookSpriteFor(PickingBedLookState.PartPicked), bed.LookSpriteFor(PickingBedLookState.Bare), bed.Id);
-                foreach (var (sprite, state) in new[] { (bed.FullSprite, "Full"), (bed.PartPickedSprite, "Part") })
-                {
-                    Assert.IsNotNull(sprite, bed.Id + " " + state);
-                    string path = AssetDatabase.GetAssetPath(sprite);
-                    StringAssert.StartsWith(bedArt + kind + state + "_", path, bed.Id + " " + state);
-                    Assert.AreEqual(32f, sprite.pixelsPerUnit, path);
-                    Assert.AreEqual(FilterMode.Point, sprite.texture.filterMode, path);
-                }
-                Assert.AreEqual(1f, bed.MarkerScale, bed.Id + " the 2 m piece is drawn at its own size");
+                CollectionAssert.Contains(wrackSprites, bed.MarkerSprite, bed.Id + " shows existing weed art");
                 Assert.Less(bed.MarkerSortingOrderCovered, bed.MarkerSortingOrderUncovered, bed.Id);
             }
         }
@@ -241,8 +234,7 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.AreEqual(bed.Id, site.name);
                 Assert.AreEqual(bed.Position, (Vector2)site.transform.localPosition);
                 Assert.IsNotNull(site.Marker);
-                Assert.AreSame(bed.FullSprite, site.Marker.sprite, "an unpicked bed shows its full picture");
-                Assert.AreEqual(PickingBedLookState.Full, site.LookState);
+                Assert.AreSame(bed.MarkerSprite, site.Marker.sprite);
                 Assert.AreEqual(bed.Id, site.Id);
                 Assert.AreEqual(bed.ReachMetres, site.ReachMeters);
                 Assert.AreEqual(InteractPriority.ToolTarget, site.Priority);
