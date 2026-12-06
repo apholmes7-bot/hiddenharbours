@@ -127,12 +127,23 @@ namespace HiddenHarbours.Fishing
                 HandsOrBucket(ShoreCatchHandOver.CarriedHold()), licences);
             // A release without a licence already said its own line (UnlicensedCatch.ReleaseAndSay).
             if (result.Kept)
+            {
                 Debug.Log($"[PickingBed] {_bed.Id}: picked one; {result.Remaining} left.");
+                WriteBedsToSave();   // v30: the save holds the pick even if he leaves the shore before saving
+            }
             else if (result.Status != PickingBedStatus.ReleasedUnlicensed)
                 Say(result.Reason);
             _lookKnown = false;
             RefreshMarker();
             return result;
+        }
+
+        /// <summary>Write every bed's row into the live save blob, at the clock's time (save v30). With no save
+        /// service nothing is written; with no clock each bed is written as of its last pick.</summary>
+        public static void WriteBedsToSave()
+        {
+            IGameClock clock = GameServices.Clock;
+            PickingBedRegistry.WriteTo(GameServices.Save?.Current, clock != null ? clock.TotalSeconds : double.NaN);
         }
 
         /// <summary>His hands if they are published; otherwise the bucket he carries, as the clam dig does.

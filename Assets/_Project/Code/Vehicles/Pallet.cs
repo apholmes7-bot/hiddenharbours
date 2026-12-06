@@ -13,8 +13,12 @@ namespace HiddenHarbours.Vehicles
     /// <para><b>Session only.</b> Where a pallet stands and what is on it is not saved in this slice: a
     /// placed pallet comes back as authored on a reload. Readers in other modules use it through
     /// <see cref="ILiftable"/> and <see cref="IGoodsLoad"/> and never name this class (rule 4).</para>
+    ///
+    /// <para><b>Drawn by <see cref="PalletPicture"/></b> (added with it): told whenever the goods, the
+    /// support or the pose change, it picks the picture from the kind's look data (<see cref="PalletLook"/>).</para>
     /// </summary>
     [DisallowMultipleComponent]
+    [RequireComponent(typeof(PalletPicture))]
     public sealed class Pallet : MonoBehaviour, ILiftable, IGoodsLoad
     {
         [SerializeField] private PalletDef _def;
@@ -26,6 +30,7 @@ namespace HiddenHarbours.Vehicles
 
         private LoadSupportKind _support = LoadSupportKind.Ground;
         private float _liftMeters;
+        private PalletPicture _picture;
 
         public PalletDef Def => _def;
 
@@ -37,6 +42,7 @@ namespace HiddenHarbours.Vehicles
         {
             _def = def;
             _key = key ?? "";
+            Changed();
         }
 
         /// <summary>
@@ -57,9 +63,11 @@ namespace HiddenHarbours.Vehicles
             {
                 if (_goods[i].Good != good) continue;
                 _goods[i] = new GoodsLine(good, _goods[i].Units + units);
+                Changed();
                 return true;
             }
             _goods.Add(new GoodsLine(good, units));
+            Changed();
             return true;
         }
 
@@ -73,7 +81,11 @@ namespace HiddenHarbours.Vehicles
         public float GrossMassKg => (_def != null ? _def.TareKg : 0f) + (float)GoodsLoadMath.Total(this).MassKg;
         public LoadSupportKind Support => _support;
 
-        public void SetSupport(LoadSupportKind support) => _support = support;
+        public void SetSupport(LoadSupportKind support)
+        {
+            _support = support;
+            Changed();
+        }
 
         public void SetPose(Vector2 position, float headingDegrees, float liftMeters)
         {
@@ -81,6 +93,14 @@ namespace HiddenHarbours.Vehicles
             t.SetPositionAndRotation(new Vector3(position.x, position.y, t.position.z),
                                      Quaternion.Euler(0f, 0f, headingDegrees));
             _liftMeters = liftMeters;
+            Changed();
+        }
+
+        /// <summary>Tell the picture (<see cref="PalletPicture"/>) the goods, support or pose moved.</summary>
+        private void Changed()
+        {
+            if (_picture == null) _picture = GetComponent<PalletPicture>();
+            if (_picture != null && _picture.enabled && gameObject.activeInHierarchy) _picture.Refresh();
         }
 
         // ---- IGoodsLoad -----------------------------------------------------------------------------
@@ -88,7 +108,11 @@ namespace HiddenHarbours.Vehicles
         public int LineCount => _goods.Count;
         public GoodsLine LineAt(int index) => _goods[index];
 
-        private void OnEnable() => Liftables.Register(this);
+        private void OnEnable()
+        {
+            Liftables.Register(this);
+            Changed();
+        }
         private void OnDisable() => Liftables.Unregister(this);
     }
 }
