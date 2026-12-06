@@ -36,7 +36,7 @@ namespace HiddenHarbours.Player
     [RequireComponent(typeof(FuelLevelPresenter))]
     [AddComponentMenu("Hidden Harbours/Carriable Fuel Container")]
     public sealed class CarriableFuelContainer : MonoBehaviour, IInteractable, ICarriable, IMultiActionInteractable,
-                                                 IDeckSetDownItem
+                                                 IDeckSetDownItem, ISavedCarriable
     {
         [Tooltip("Stable id — the art highlight matches on it, and it is the resolver's LAST tie-break. " +
                  "⚠️ Must be unique among live registrants: two cans sharing an id make the resolver's " +
@@ -238,6 +238,33 @@ namespace HiddenHarbours.Player
 
         private void OnDisable() => Interactables.Unregister(this);
 
+        // ---- the save (v30): found again by its authored id -----------------------------------------
+
+        private void Awake() => SavedCarriableLife.Join(this, gameObject);
+
+        private void OnDestroy() => SavedCarriables.Unregister(this);
+
+        /// <inheritdoc/>
+        public string SaveInstanceId => string.IsNullOrEmpty(_id) ? null : _id;
+
+        /// <inheritdoc/>
+        public bool AwayFromItsSpot => IsCarried || OnDeck;
+
+        /// <summary>The can's litres. It holds no catch.</summary>
+        public void SaveContents(System.Collections.Generic.List<HeldCatchDto> catchRows, out float litres)
+        {
+            catchRows?.Clear();
+            litres = Presenter != null ? Presenter.Litres : 0f;
+        }
+
+        /// <summary>Puts the saved litres back (clamped to the brim by the presenter).</summary>
+        public void LoadContents(System.Collections.Generic.IReadOnlyList<HeldCatchDto> catchRows, float litres)
+        {
+            if (Presenter == null) return;
+            float capacity = Presenter.CapacityLitres;
+            Presenter.Fill = capacity > 0f ? litres / capacity : 0f;
+        }
+
         /// <summary>
         /// Register or relinquish according to what the Def now says — an unliftable vessel is not a
         /// candidate at all (see the class remarks).
@@ -371,8 +398,10 @@ namespace HiddenHarbours.Player
         /// </summary>
         public void Configure(string id)
         {
+            SavedCarriables.Unregister(this);
             _id = id;
             _resolvedId = null;
+            SavedCarriables.Register(this);
         }
 
         /// <summary>

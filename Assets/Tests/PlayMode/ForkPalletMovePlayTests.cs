@@ -45,6 +45,7 @@ namespace HiddenHarbours.Tests.PlayMode
         const string DockSpotId = "spot.fixture_dock";
         const string StoreSpotId = "spot.fixture_store";
         const float GroceriesUnits = 120f, PropaneUnits = 40f;
+        const float PropaneOnlyUnits = 150f;   // a cage of cylinders, over the propane look's full line
         const float CarryMetres = 20f;
         const int MaxSteps = 6000;   // 120 s of physics: fails loudly, never hangs
 
@@ -124,7 +125,7 @@ namespace HiddenHarbours.Tests.PlayMode
             return t;
         }
 
-        Yard BuildYard()
+        Yard BuildYard(bool propaneOnly = false)
         {
             var mesh = new Mesh { vertices = new[] { Vector3.zero, Vector3.right, Vector3.up } };
             mesh.triangles = new[] { 0, 1, 2 };
@@ -189,6 +190,11 @@ namespace HiddenHarbours.Tests.PlayMode
             yard.Pallet = palletGo.AddComponent<Pallet>();
             yard.Pallet.Configure(Load<PalletDef>(PalletPath), "pallet.fixture_dock_1");
             palletGo.SetActive(true);
+            if (propaneOnly)
+            {
+                Assert.That(yard.Pallet.TryLoad(yard.Propane, PropaneOnlyUnits), Is.True);
+                return yard;
+            }
             Assert.That(yard.Pallet.TryLoad(yard.Groceries, GroceriesUnits), Is.True);
             Assert.That(yard.Pallet.TryLoad(yard.Propane, PropaneUnits), Is.True);
             return yard;
@@ -374,6 +380,81 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.That(DriveSeats.IsOccupied(yard.Door), Is.False, "the job handed the seat back.");
             Assert.That(yard.Pallet.Support, Is.EqualTo(LoadSupportKind.Ground));
             AssertCountsAtEachEnd(yard, "npc");
+        }
+
+        // =================================================================================================
+        //  THE PICTURE
+        // =================================================================================================
+
+        [UnityTest]
+        public IEnumerator ThePalletsPicture_FollowsItsGoods_ThroughALiftCarryAndSetDown()
+        {
+            Yard yard = BuildYard(propaneOnly: true);
+            PalletPicture picture = yard.Pallet.GetComponent<PalletPicture>();
+            Assert.That(picture, Is.Not.Null, "a pallet carries its picture");
+            PalletDef kind = yard.Pallet.Def;
+            PalletLoadLookDef look = PalletLook.LookFor(kind, yard.Pallet);
+            Assert.That(look, Is.Not.Null);
+            Assert.That(look.Id, Is.EqualTo("palletload.propane"), "a pallet of propane wears the propane cage");
+
+            yard.MachineGo.SetActive(false);
+            ForkJobRunner job = yard.MachineGo.AddComponent<ForkJobRunner>();
+            job.Configure(new[]
+            {
+                new ForkJobStep(ForkJobStepKind.Lower, null, 0f),
+                new ForkJobStep(ForkJobStepKind.Insert, new[] { Vector2.zero, new Vector2(0f, 12f) }, 0.75f),
+                new ForkJobStep(ForkJobStepKind.Raise, null, 0.2f),
+                new ForkJobStep(ForkJobStepKind.Reverse, null, 1.5f),
+                new ForkJobStep(ForkJobStepKind.Drive, new[] { new Vector2(0f, 4f), new Vector2(3f, 12f), StoreAt }, 0f),
+                new ForkJobStep(ForkJobStepKind.Lower, null, 0f),
+                new ForkJobStep(ForkJobStepKind.Reverse, null, 1.5f),
+            });
+            yard.MachineGo.SetActive(true);
+            yield return null;
+
+            Sprite[] full = look.FullFrames;
+            Assert.That(System.Array.IndexOf(full, picture.Shown), Is.GreaterThanOrEqualTo(0),
+                "on the ground it shows the full propane cage");
+            AssertPictureMatchesPallet(yard.Pallet, picture, "on the ground");
+
+            Assert.IsTrue(job.Begin(), "the job could not take the seat.");
+            int steps = 0, raisedFrames = 0;
+            var facingsSeen = new HashSet<Sprite>();
+            while (job.Running)
+            {
+                Assert.That(steps++, Is.LessThan(MaxSteps), $"the job is still on step {job.StepIndex}.");
+                yield return new WaitForFixedUpdate();
+                if (yard.Pallet.Support != LoadSupportKind.Forks || yard.Pallet.LiftMeters <= 0.01f) continue;
+                raisedFrames++;
+                facingsSeen.Add(picture.Shown);
+                Assert.That(System.Array.IndexOf(full, picture.Shown), Is.GreaterThanOrEqualTo(0),
+                    "on the forks it still shows the propane cage");
+                AssertPictureMatchesPallet(yard.Pallet, picture, "on the forks");
+            }
+            Assert.That(job.Failed, Is.False, $"the job stopped on a refusal: {job.FailedReason}.");
+            Assert.That(raisedFrames, Is.GreaterThan(0), "the pallet was never seen raised on the forks.");
+            Assert.That(facingsSeen.Count, Is.GreaterThan(1), "the turn on the way never turned the picture.");
+
+            Assert.That(yard.Pallet.Support, Is.EqualTo(LoadSupportKind.Ground));
+            Assert.That(yard.Pallet.LiftMeters, Is.EqualTo(0f));
+            Assert.That(System.Array.IndexOf(full, picture.Shown), Is.GreaterThanOrEqualTo(0),
+                "set down, it still shows the propane cage");
+            AssertPictureMatchesPallet(yard.Pallet, picture, "set down");
+        }
+
+        static void AssertPictureMatchesPallet(Pallet pallet, PalletPicture picture, string when)
+        {
+            Assert.That(picture.Shown, Is.SameAs(PalletLook.PictureFor(pallet.Def, pallet, pallet.HeadingDegrees)),
+                when + ": the picture is the one its goods and facing call for");
+            Transform child = picture.Renderer.transform;
+            float tolerance = 1f / picture.Shown.pixelsPerUnit;
+            Assert.That(child.position.x, Is.EqualTo(pallet.Position.x).Within(tolerance), when + ": x");
+            Assert.That(child.position.y,
+                Is.EqualTo(pallet.Position.y + pallet.LiftMeters * IsoGround.HeightScale).Within(tolerance),
+                when + ": raised by its lift");
+            Assert.That(Quaternion.Angle(child.rotation, Quaternion.identity), Is.LessThan(0.01f), when + ": upright");
+            Assert.That(picture.Renderer.sortingOrder, Is.EqualTo(PalletLook.OrderAt(pallet.Position.y)),
+                when + ": sorted by the ground under it");
         }
 
         IEnumerator UntilStopped(Yard yard)
