@@ -20,7 +20,7 @@ namespace HiddenHarbours.Tests.PlayMode
     /// <see cref="IsoCharacterFigureRenderer"/> ashore in St Peters at noon, through the game's camera at one
     /// screen pixel per art pixel, every frame of a clip in all eight facings (one row per facing, yaw 0, 45,
     /// ... 315 degrees, one column per frame), and a 4x strip of the key frames (0, a quarter, half, three
-    /// quarters, last) at two facings.
+    /// quarters, last) at two facings (yaw 180, to the camera, and 135).
     ///
     /// <para><b>Opt-in.</b> Runs only with <c>HH_CLIP_SHEETS=1</c> in the editor's launch shell (and a graphics
     /// device). <c>HH_CLIP_SHEETS_SET</c> names what to draw as <c>skin:clip,clip;skin:clip</c> (skins by their
@@ -42,7 +42,7 @@ namespace HiddenHarbours.Tests.PlayMode
         private const string StPetersScene = "StPeters";
         private const float NoonHour = 12f;
         private const int Facings = 8;
-        private const int TileW = 64, TileH = 96, FeetFromBottom = 10;
+        private const int TileW = 40, TileH = 60, FeetFromBottom = 6;
         private const int MaskThreshold = 24;
         private const int StripScale = 4;
         private static readonly float[] KeyFractions = { 0f, 0.25f, 0.5f, 0.75f, 1f };
@@ -60,6 +60,7 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         [UnityTest]
+        [Timeout(3600000)]
         public IEnumerator Plate_ClipSheets_FromTheGameFigure_StPetersNoon()
         {
             if (System.Environment.GetEnvironmentVariable(EnvGate) != "1")
@@ -141,14 +142,14 @@ namespace HiddenHarbours.Tests.PlayMode
                     Assert.IsTrue(skin.TryGetClip(clipKey, out CharacterSkinDef.SkinClip clip), $"{skinName} has no clip {clipKey}");
                     int n = clip.FrameCount;
                     var sheet = new byte[TileW * n * TileH * Facings * 4];
-                    var keys = new List<byte[]>();
+                    var keys = new Dictionary<int, byte[]>();
                     var keyFrames = new List<int>();
                     foreach (float f in KeyFractions)
                     {
                         int k = Mathf.Clamp(Mathf.RoundToInt(f * (n - 1)), 0, n - 1);
                         if (!keyFrames.Contains(k)) keyFrames.Add(k);
                     }
-                    int[] stripFacings = { 0, 2 };
+                    int[] stripFacings = { 4, 3 };   // yaw 180 (to the camera) and 135 (three-quarter)
 
                     for (int dir = 0; dir < Facings; dir++)
                     {
@@ -173,22 +174,21 @@ namespace HiddenHarbours.Tests.PlayMode
                             }
                             int row = Facings - 1 - dir;   // row 0 (yaw 0) at the top of the PNG (bottom-left origin)
                             Blit(tile, TileW, TileH, sheet, TileW * n, frame * TileW, row * TileH);
-                            if (keyFrames.Contains(frame) && System.Array.IndexOf(stripFacings, dir) >= 0) keys.Add(tile);
+                            if (keyFrames.Contains(frame) && System.Array.IndexOf(stripFacings, dir) >= 0) keys[dir * 1000 + frame] = tile;
                             drawn++;
                         }
                         log.AppendLine($"{skinName} {clipKey} yaw {dir * 45,3}: {n} frames, sole row {soleMin}..{soleMax} (spread {soleMax - soleMin} px), widest sideways step at the sole row between frames {worstSide} px");
                     }
                     string stem = $"{skinName}.{clipKey}";
                     SavePng(Path.Combine(outDir, stem + ".sheet-8-facings.png"), sheet, TileW * n, TileH * Facings);
-                    // the strip: key frames in order, yaw 0 then yaw 90, at 4x
+                    // the strip: key frames in order, at the first strip facing then the second, at 4x
                     var ordered = new List<byte[]>();
-                    int per = keyFrames.Count;
-                    for (int s = 0; s < stripFacings.Length; s++)
-                        for (int k = 0; k < per; k++) ordered.Add(keys[k * stripFacings.Length + s]);
+                    foreach (int sd in stripFacings)
+                        foreach (int k in keyFrames) ordered.Add(keys[sd * 1000 + k]);
                     byte[] strip = Concat(ordered, TileW, TileH);
                     int sw = TileW * ordered.Count;
                     SavePng(Path.Combine(outDir, stem + ".keys-4x.png"), Scale(strip, sw, TileH, StripScale), sw * StripScale, TileH * StripScale);
-                    log.AppendLine($"{stem}: key frames {string.Join(", ", keyFrames)} at yaw 0 then 90");
+                    log.AppendLine($"{stem}: key frames {string.Join(", ", keyFrames)} at yaw {stripFacings[0] * 45} then {stripFacings[1] * 45}");
                 }
                 figure.Visible = false;
             }
