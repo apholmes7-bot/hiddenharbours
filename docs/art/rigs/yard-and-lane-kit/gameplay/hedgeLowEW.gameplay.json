@@ -1,0 +1,46 @@
+{
+ "schema": "hidden-harbours/yard-and-lane-piece@1",
+ "piece": "hedgeLowEW",
+ "def": "proppiece.yard_box_hedge",
+ "defAsset": "Assets/_Project/Data/PropPieces/YardAndLane/PropPiece_YardLane_hedgeLow.asset",
+ "run": "ew",
+ "display": "Low box hedge",
+ "family": "hedge",
+ "layer": "raised",
+ "ppu": 32,
+ "sprite": {
+  "file": "YardLane_hedgeLowEW.png",
+  "w": 32,
+  "h": 39,
+  "pivotPx": [
+   16,
+   32
+  ],
+  "pivotUnity": [
+   0.5,
+   0.17948718
+  ]
+ },
+ "sizeMetres": {
+  "east": 1,
+  "north": 0.7,
+  "up": 1
+ },
+ "anchor": "the bay’s middle on the hedge line, at the ground (stands upright)",
+ "note": null,
+ "opens": null,
+ "units": "plan metres from the ground point: +e east, +n north (a north metre is 0.6428 world units, ADR 0042)",
+ "walk": "solid along the run",
+ "footprint": [
+  {
+   "e0": -0.5,
+   "n0": -0.35,
+   "e1": 0.5,
+   "n1": 0.35
+  }
+ ],
+ "sortLine": "the ground line through the pivot: a figure north of it is drawn behind, south of it in front",
+ "castsShadow": false,
+ "lights": [],
+ "night": "none (no window or lamp)"
+}

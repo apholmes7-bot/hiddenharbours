@@ -1,0 +1,39 @@
+{
+ "schema": "hidden-harbours/yard-and-lane-piece@1",
+ "piece": "hedgeEndS",
+ "def": "proppiece.yard_privet_hedge_end_s",
+ "defAsset": "Assets/_Project/Data/PropPieces/YardAndLane/PropPiece_YardLane_hedgeEndS.asset",
+ "run": null,
+ "display": "Privet hedge end",
+ "family": "hedge",
+ "layer": "raised",
+ "ppu": 32,
+ "sprite": {
+  "file": "YardLane_hedgeEndS.png",
+  "w": 28,
+  "h": 39,
+  "pivotPx": [
+   14,
+   38
+  ],
+  "pivotUnity": [
+   0.5,
+   0.02564103
+  ]
+ },
+ "sizeMetres": {
+  "east": 0.9,
+  "north": 0,
+  "up": 1.5
+ },
+ "anchor": "the end of the hedge line, at the ground",
+ "note": "a north-south hedge’s south end (its south face)",
+ "opens": null,
+ "units": "plan metres from the ground point: +e east, +n north (a north metre is 0.6428 world units, ADR 0042)",
+ "walk": "solid (the run it ends carries the block)",
+ "footprint": [],
+ "sortLine": "the ground line through the pivot: a figure north of it is drawn behind, south of it in front",
+ "castsShadow": false,
+ "lights": [],
+ "night": "none (no window or lamp)"
+}

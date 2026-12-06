@@ -1,0 +1,46 @@
+{
+ "schema": "hidden-harbours/yard-and-lane-piece@1",
+ "piece": "hedgeCornerNW",
+ "def": "proppiece.yard_privet_hedge_corner_nw",
+ "defAsset": "Assets/_Project/Data/PropPieces/YardAndLane/PropPiece_YardLane_hedgeCornerNW.asset",
+ "run": null,
+ "display": "Privet hedge corner",
+ "family": "hedge",
+ "layer": "raised",
+ "ppu": 32,
+ "sprite": {
+  "file": "YardLane_hedgeCornerNW.png",
+  "w": 28,
+  "h": 65,
+  "pivotPx": [
+   14,
+   48
+  ],
+  "pivotUnity": [
+   0.5,
+   0.26153846
+  ]
+ },
+ "sizeMetres": {
+  "east": 0.9,
+  "north": 1.45,
+  "up": 1.5
+ },
+ "anchor": "half a metre north of the corner’s vertex (where the two hedge lines cross), at the ground: where the northern arm’s first bay would stand",
+ "note": "runs north and west (a yard’s south-east corner); it draws the corner and the arm’s first metre, so the north-south run starts 1 m from the vertex",
+ "opens": null,
+ "units": "plan metres from the ground point: +e east, +n north (a north metre is 0.6428 world units, ADR 0042)",
+ "walk": "solid",
+ "footprint": [
+  {
+   "e0": -0.45,
+   "n0": -0.95,
+   "e1": 0.45,
+   "n1": 0.5
+  }
+ ],
+ "sortLine": "the ground line through the pivot: a figure north of it is drawn behind, south of it in front",
+ "castsShadow": false,
+ "lights": [],
+ "night": "none (no window or lamp)"
+}
