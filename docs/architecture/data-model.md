@@ -502,6 +502,31 @@ plain serializable DTOs owned by `SaveService` (`architecture/tech-architecture.
 > **Opening a v30 save in an older build loses what was in his hands and on deck, and refills every picking bed**
 > (the placed things are back at their scene spots, a held catch is gone); everything else stays.
 
+> **Save schema v31 (moved pallets; owner-approved 2026-12-06)**: `SaveData` gained ONE append-only list,
+> `Pallets` (rows in Core/Save/SaveRowsV31.cs). The `v30→v31` step gives it an empty list; nothing else moves.
+>
+> - `Pallets` (`PalletRowDto`: `PalletId` = the pallet's authored key in its scene, `ILiftable.LiftableId`;
+>   `KindId` = its `PalletDef.Id`; `X`, `Y` = where it stands, world metres; `Bearing` = its heading in degrees;
+>   `Goods` = `PalletGoodsDto` rows, `GoodId` = `IslandGoodDef.Id` and `Units`): one row per pallet the player has
+>   touched, **once per world**, not per player. A pallet is touched once forks lift it or goods are loaded onto
+>   it; an untouched pallet writes nothing and stands where its scene puts it, with its authored goods.
+> - **Always on the ground.** No lift and no support is saved. A pallet still on a machine's forks when the game
+>   is saved is written at the spot and bearing the forks held it, and reloads standing on the ground there (the
+>   machine's fork point; the machine comes back with empty forks).
+> - Written by the pallet on each lift, set-down and load of goods, and on `SaveSnapshotting`. Put back on
+>   `GameLoaded`, and on waking for a region loaded later, once per loaded save blob: the scene's own pallet
+>   (found by its key) is moved to the row's spot and bearing and carries exactly the row's goods, found again
+>   through `IslandGoodsCatalog` (the goods table by id, Resources/IslandSupply/Goods). A row of another kind is
+>   ignored; a pallet on forks at that moment stays with the machine; a good the table no longer has is left
+>   off and logged. A pallet with no key cannot be found again and is not saved.
+> - Helper: `PalletRows` (`Find`, `Write`, `Heal`). Repair (asset-free, idempotent): null rows, rows with no id
+>   or no kind, non-finite spots or bearings, and repeats (the first wins) dropped; goods lines with no good id or
+>   a count that is not a finite number above zero dropped.
+> - **Not saved:** a pallet's height on the forks, which machine held it, and anything a store takes off a
+>   delivered pallet (out of scope: nothing takes goods off a pallet yet).
+>
+> **Opening a v31 save in an older build puts every pallet back where its scene put it**; everything else stays.
+
 **Recomputed, never saved:** tide height, wind, weather, sea state, visibility (from
 `worldSeed + gameTime`), dormant NPC positions, authored geometry, **a boat's effective helm fit and
 its depth-sounder reading** (ADR 0030), **which end of a bed the pillow is on** (see below), and
