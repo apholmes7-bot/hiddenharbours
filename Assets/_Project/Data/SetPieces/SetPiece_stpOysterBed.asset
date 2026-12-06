@@ -1,0 +1,765 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01b51978faec4dbb8e54e23107a97ef5, type: 3}
+  m_Name: SetPiece_stpOysterBed
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SetPieceDef
+  Id: prop.stp_oyster_bed
+  DisplayName: 'Oyster bed'
+  RigKey: stpOysterBed
+  SceneId: 
+  BakedOptionsJson: '{"state":"full","variant":"a"}'
+  Layer: floor
+  Walk: on
+  Mount: ground
+  BoundsMin: {x: -1, y: 0, z: 0}
+  BoundsMax: {x: 1, y: 1.9447, z: 0.05}
+  Frames:
+  - Sprite: {fileID: -6085785168960758760, guid: 047745e7eae675d5d36f58d593b012a2, type: 3}
+    RigDir: 0
+    ShowFaces: N
+    BearingDeg: 0
+    CameraSees: the ground, north up (a bed does not turn)
+    NativeSize: {x: 64, y: 40}
+    NativePivot: {x: 32, y: 40}
+    Crop: {x: 0, y: 0}
+    Pivot: {x: 32, y: 40}
+  - Sprite: {fileID: -6085785168960758760, guid: 047745e7eae675d5d36f58d593b012a2, type: 3}
+    RigDir: 0
+    ShowFaces: N
+    BearingDeg: 0
+    CameraSees: the ground, north up (a bed does not turn)
+    NativeSize: {x: 64, y: 40}
+    NativePivot: {x: 32, y: 40}
+    Crop: {x: 0, y: 0}
+    Pivot: {x: 32, y: 40}
+  - Sprite: {fileID: -6085785168960758760, guid: 047745e7eae675d5d36f58d593b012a2, type: 3}
+    RigDir: 0
+    ShowFaces: N
+    BearingDeg: 0
+    CameraSees: the ground, north up (a bed does not turn)
+    NativeSize: {x: 64, y: 40}
+    NativePivot: {x: 32, y: 40}
+    Crop: {x: 0, y: 0}
+    Pivot: {x: 32, y: 40}
+  - Sprite: {fileID: -6085785168960758760, guid: 047745e7eae675d5d36f58d593b012a2, type: 3}
+    RigDir: 0
+    ShowFaces: N
+    BearingDeg: 0
+    CameraSees: the ground, north up (a bed does not turn)
+    NativeSize: {x: 64, y: 40}
+    NativePivot: {x: 32, y: 40}
+    Crop: {x: 0, y: 0}
+    Pivot: {x: 32, y: 40}
+  - Sprite: {fileID: -6085785168960758760, guid: 047745e7eae675d5d36f58d593b012a2, type: 3}
+    RigDir: 0
+    ShowFaces: N
+    BearingDeg: 0
+    CameraSees: the ground, north up (a bed does not turn)
+    NativeSize: {x: 64, y: 40}
+    NativePivot: {x: 32, y: 40}
+    Crop: {x: 0, y: 0}
+    Pivot: {x: 32, y: 40}
+  - Sprite: {fileID: -6085785168960758760, guid: 047745e7eae675d5d36f58d593b012a2, type: 3}
+    RigDir: 0
+    ShowFaces: N
+    BearingDeg: 0
+    CameraSees: the ground, north up (a bed does not turn)
+    NativeSize: {x: 64, y: 40}
+    NativePivot: {x: 32, y: 40}
+    Crop: {x: 0, y: 0}
+    Pivot: {x: 32, y: 40}
+  - Sprite: {fileID: -6085785168960758760, guid: 047745e7eae675d5d36f58d593b012a2, type: 3}
+    RigDir: 0
+    ShowFaces: N
+    BearingDeg: 0
+    CameraSees: the ground, north up (a bed does not turn)
+    NativeSize: {x: 64, y: 40}
+    NativePivot: {x: 32, y: 40}
+    Crop: {x: 0, y: 0}
+    Pivot: {x: 32, y: 40}
+  - Sprite: {fileID: -6085785168960758760, guid: 047745e7eae675d5d36f58d593b012a2, type: 3}
+    RigDir: 0
+    ShowFaces: N
+    BearingDeg: 0
+    CameraSees: the ground, north up (a bed does not turn)
+    NativeSize: {x: 64, y: 40}
+    NativePivot: {x: 32, y: 40}
+    Crop: {x: 0, y: 0}
+    Pivot: {x: 32, y: 40}
+  CellSize: {x: 64, y: 40}
+  PixelsPerMetre: 32
+  ElevationDeg: 40
+  BakedLit: 0
+  Colliders: []
+  Anchors: []
+  Path: []
+  TideMarks: []
+  Words: []
+  HasLight: 0
+  Light:
+    Emitters: []
+    When: 
+  IsAnimated: 0
+  Animated:
+    Part: 
+    Input: 
+    Steps: 0
+    BakedAtDeg: 0
+    RigDir: 0
+    Headings: []
+  GameplayJson: '{"schema":"hidden-harbours/carry-shellfish-piece@1","key":"stpOysterBed","id":"prop.stp_oyster_bed","state":"full","variant":"a","groundMetres":[2,1.9447],"tileStepPx":[64,40],"turns":false,"anchor":"the middle of the piece\u2019s near (south) edge, on the ground","sits":"over the terrain\u2019s own bare rock: transparent where the rock is bare, so it takes the rock the ground draws","joins":"every piece is a ragged patch that stands alone; any two pieces of the same state, any variants, any side, put together are exactly what the field drawing makes (the seam cells are the same in every piece), and no two pieces of any states make a straight edge over 6 px or a speck across the seam","drawnFor":"the island\u2019s south-west ledge: the West Ledges reef bench (coast.stp_west_ledges), bare at a spring low","pickingBeds":"pickingbed.st_peters_oysters (its data stands at the bar-head beach today)","lights":null}'
+  State: full
+  Variants:
+  - Name: state=full,variant=b
+    BakedOptionsJson: '{"state":"full","variant":"b"}'
+    GameplayJson: '{"schema":"hidden-harbours/carry-shellfish-piece@1","key":"stpOysterBed","id":"prop.stp_oyster_bed","state":"full","variant":"b","groundMetres":[2,1.9447],"tileStepPx":[64,40],"turns":false,"anchor":"the middle of the piece\u2019s near (south) edge, on the ground","sits":"over the terrain\u2019s own bare rock: transparent where the rock is bare, so it takes the rock the ground draws","joins":"every piece is a ragged patch that stands alone; any two pieces of the same state, any variants, any side, put together are exactly what the field drawing makes (the seam cells are the same in every piece), and no two pieces of any states make a straight edge over 6 px or a speck across the seam","drawnFor":"the island\u2019s south-west ledge: the West Ledges reef bench (coast.stp_west_ledges), bare at a spring low","pickingBeds":"pickingbed.st_peters_oysters (its data stands at the bar-head beach today)","lights":null}'
+    BoundsMin: {x: -1, y: 0, z: 0}
+    BoundsMax: {x: 1, y: 1.9447, z: 0.05}
+    Frames:
+    - Sprite: {fileID: 793526254600044251, guid: 07634d41ba74ffdcd4d28cfdb4c6a240, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: 793526254600044251, guid: 07634d41ba74ffdcd4d28cfdb4c6a240, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: 793526254600044251, guid: 07634d41ba74ffdcd4d28cfdb4c6a240, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: 793526254600044251, guid: 07634d41ba74ffdcd4d28cfdb4c6a240, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: 793526254600044251, guid: 07634d41ba74ffdcd4d28cfdb4c6a240, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: 793526254600044251, guid: 07634d41ba74ffdcd4d28cfdb4c6a240, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: 793526254600044251, guid: 07634d41ba74ffdcd4d28cfdb4c6a240, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: 793526254600044251, guid: 07634d41ba74ffdcd4d28cfdb4c6a240, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    Anchors: []
+    Colliders: []
+  - Name: state=full,variant=c
+    BakedOptionsJson: '{"state":"full","variant":"c"}'
+    GameplayJson: '{"schema":"hidden-harbours/carry-shellfish-piece@1","key":"stpOysterBed","id":"prop.stp_oyster_bed","state":"full","variant":"c","groundMetres":[2,1.9447],"tileStepPx":[64,40],"turns":false,"anchor":"the middle of the piece\u2019s near (south) edge, on the ground","sits":"over the terrain\u2019s own bare rock: transparent where the rock is bare, so it takes the rock the ground draws","joins":"every piece is a ragged patch that stands alone; any two pieces of the same state, any variants, any side, put together are exactly what the field drawing makes (the seam cells are the same in every piece), and no two pieces of any states make a straight edge over 6 px or a speck across the seam","drawnFor":"the island\u2019s south-west ledge: the West Ledges reef bench (coast.stp_west_ledges), bare at a spring low","pickingBeds":"pickingbed.st_peters_oysters (its data stands at the bar-head beach today)","lights":null}'
+    BoundsMin: {x: -1, y: 0, z: 0}
+    BoundsMax: {x: 1, y: 1.9447, z: 0.05}
+    Frames:
+    - Sprite: {fileID: 8369370847775786664, guid: f5a3377e6cbdcfffff469213905d3cd4, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: 8369370847775786664, guid: f5a3377e6cbdcfffff469213905d3cd4, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: 8369370847775786664, guid: f5a3377e6cbdcfffff469213905d3cd4, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: 8369370847775786664, guid: f5a3377e6cbdcfffff469213905d3cd4, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: 8369370847775786664, guid: f5a3377e6cbdcfffff469213905d3cd4, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: 8369370847775786664, guid: f5a3377e6cbdcfffff469213905d3cd4, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: 8369370847775786664, guid: f5a3377e6cbdcfffff469213905d3cd4, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: 8369370847775786664, guid: f5a3377e6cbdcfffff469213905d3cd4, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    Anchors: []
+    Colliders: []
+  - Name: state=part,variant=a
+    BakedOptionsJson: '{"state":"part","variant":"a"}'
+    GameplayJson: '{"schema":"hidden-harbours/carry-shellfish-piece@1","key":"stpOysterBed","id":"prop.stp_oyster_bed","state":"part","variant":"a","groundMetres":[2,1.9447],"tileStepPx":[64,40],"turns":false,"anchor":"the middle of the piece\u2019s near (south) edge, on the ground","sits":"over the terrain\u2019s own bare rock: transparent where the rock is bare, so it takes the rock the ground draws","joins":"every piece is a ragged patch that stands alone; any two pieces of the same state, any variants, any side, put together are exactly what the field drawing makes (the seam cells are the same in every piece), and no two pieces of any states make a straight edge over 6 px or a speck across the seam","drawnFor":"the island\u2019s south-west ledge: the West Ledges reef bench (coast.stp_west_ledges), bare at a spring low","pickingBeds":"pickingbed.st_peters_oysters (its data stands at the bar-head beach today)","lights":null}'
+    BoundsMin: {x: -1, y: 0, z: 0}
+    BoundsMax: {x: 1, y: 1.9447, z: 0.05}
+    Frames:
+    - Sprite: {fileID: 2657726752523583236, guid: 6963c7f7daede8313213b4ea23ff8af7, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: 2657726752523583236, guid: 6963c7f7daede8313213b4ea23ff8af7, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: 2657726752523583236, guid: 6963c7f7daede8313213b4ea23ff8af7, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: 2657726752523583236, guid: 6963c7f7daede8313213b4ea23ff8af7, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: 2657726752523583236, guid: 6963c7f7daede8313213b4ea23ff8af7, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: 2657726752523583236, guid: 6963c7f7daede8313213b4ea23ff8af7, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: 2657726752523583236, guid: 6963c7f7daede8313213b4ea23ff8af7, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: 2657726752523583236, guid: 6963c7f7daede8313213b4ea23ff8af7, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    Anchors: []
+    Colliders: []
+  - Name: state=part,variant=b
+    BakedOptionsJson: '{"state":"part","variant":"b"}'
+    GameplayJson: '{"schema":"hidden-harbours/carry-shellfish-piece@1","key":"stpOysterBed","id":"prop.stp_oyster_bed","state":"part","variant":"b","groundMetres":[2,1.9447],"tileStepPx":[64,40],"turns":false,"anchor":"the middle of the piece\u2019s near (south) edge, on the ground","sits":"over the terrain\u2019s own bare rock: transparent where the rock is bare, so it takes the rock the ground draws","joins":"every piece is a ragged patch that stands alone; any two pieces of the same state, any variants, any side, put together are exactly what the field drawing makes (the seam cells are the same in every piece), and no two pieces of any states make a straight edge over 6 px or a speck across the seam","drawnFor":"the island\u2019s south-west ledge: the West Ledges reef bench (coast.stp_west_ledges), bare at a spring low","pickingBeds":"pickingbed.st_peters_oysters (its data stands at the bar-head beach today)","lights":null}'
+    BoundsMin: {x: -1, y: 0, z: 0}
+    BoundsMax: {x: 1, y: 1.9447, z: 0.05}
+    Frames:
+    - Sprite: {fileID: -6557867122614352438, guid: 43f505075fa1d34a309932a4f03025db, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: -6557867122614352438, guid: 43f505075fa1d34a309932a4f03025db, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: -6557867122614352438, guid: 43f505075fa1d34a309932a4f03025db, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: -6557867122614352438, guid: 43f505075fa1d34a309932a4f03025db, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: -6557867122614352438, guid: 43f505075fa1d34a309932a4f03025db, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: -6557867122614352438, guid: 43f505075fa1d34a309932a4f03025db, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: -6557867122614352438, guid: 43f505075fa1d34a309932a4f03025db, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: -6557867122614352438, guid: 43f505075fa1d34a309932a4f03025db, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    Anchors: []
+    Colliders: []
+  - Name: state=part,variant=c
+    BakedOptionsJson: '{"state":"part","variant":"c"}'
+    GameplayJson: '{"schema":"hidden-harbours/carry-shellfish-piece@1","key":"stpOysterBed","id":"prop.stp_oyster_bed","state":"part","variant":"c","groundMetres":[2,1.9447],"tileStepPx":[64,40],"turns":false,"anchor":"the middle of the piece\u2019s near (south) edge, on the ground","sits":"over the terrain\u2019s own bare rock: transparent where the rock is bare, so it takes the rock the ground draws","joins":"every piece is a ragged patch that stands alone; any two pieces of the same state, any variants, any side, put together are exactly what the field drawing makes (the seam cells are the same in every piece), and no two pieces of any states make a straight edge over 6 px or a speck across the seam","drawnFor":"the island\u2019s south-west ledge: the West Ledges reef bench (coast.stp_west_ledges), bare at a spring low","pickingBeds":"pickingbed.st_peters_oysters (its data stands at the bar-head beach today)","lights":null}'
+    BoundsMin: {x: -1, y: 0, z: 0}
+    BoundsMax: {x: 1, y: 1.9447, z: 0.05}
+    Frames:
+    - Sprite: {fileID: -3805911061522417482, guid: 0536573efd98918af8f53476eb589efd, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: -3805911061522417482, guid: 0536573efd98918af8f53476eb589efd, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: -3805911061522417482, guid: 0536573efd98918af8f53476eb589efd, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: -3805911061522417482, guid: 0536573efd98918af8f53476eb589efd, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: -3805911061522417482, guid: 0536573efd98918af8f53476eb589efd, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: -3805911061522417482, guid: 0536573efd98918af8f53476eb589efd, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: -3805911061522417482, guid: 0536573efd98918af8f53476eb589efd, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: -3805911061522417482, guid: 0536573efd98918af8f53476eb589efd, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    Anchors: []
+    Colliders: []
+  - Name: state=bare,variant=a
+    BakedOptionsJson: '{"state":"bare","variant":"a"}'
+    GameplayJson: '{"schema":"hidden-harbours/carry-shellfish-piece@1","key":"stpOysterBed","id":"prop.stp_oyster_bed","state":"bare","variant":"a","groundMetres":[2,1.9447],"tileStepPx":[64,40],"turns":false,"anchor":"the middle of the piece\u2019s near (south) edge, on the ground","sits":"over the terrain\u2019s own bare rock: transparent where the rock is bare, so it takes the rock the ground draws","joins":"every piece is a ragged patch that stands alone; any two pieces of the same state, any variants, any side, put together are exactly what the field drawing makes (the seam cells are the same in every piece), and no two pieces of any states make a straight edge over 6 px or a speck across the seam","drawnFor":"the island\u2019s south-west ledge: the West Ledges reef bench (coast.stp_west_ledges), bare at a spring low","pickingBeds":"pickingbed.st_peters_oysters (its data stands at the bar-head beach today)","lights":null}'
+    BoundsMin: {x: -1, y: 0, z: 0}
+    BoundsMax: {x: 1, y: 1.9447, z: 0.05}
+    Frames:
+    - Sprite: {fileID: -5754201736213439125, guid: d5e812e210b0ef0fe17027bb660fd669, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: -5754201736213439125, guid: d5e812e210b0ef0fe17027bb660fd669, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: -5754201736213439125, guid: d5e812e210b0ef0fe17027bb660fd669, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: -5754201736213439125, guid: d5e812e210b0ef0fe17027bb660fd669, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: -5754201736213439125, guid: d5e812e210b0ef0fe17027bb660fd669, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: -5754201736213439125, guid: d5e812e210b0ef0fe17027bb660fd669, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: -5754201736213439125, guid: d5e812e210b0ef0fe17027bb660fd669, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: -5754201736213439125, guid: d5e812e210b0ef0fe17027bb660fd669, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    Anchors: []
+    Colliders: []
+  - Name: state=bare,variant=b
+    BakedOptionsJson: '{"state":"bare","variant":"b"}'
+    GameplayJson: '{"schema":"hidden-harbours/carry-shellfish-piece@1","key":"stpOysterBed","id":"prop.stp_oyster_bed","state":"bare","variant":"b","groundMetres":[2,1.9447],"tileStepPx":[64,40],"turns":false,"anchor":"the middle of the piece\u2019s near (south) edge, on the ground","sits":"over the terrain\u2019s own bare rock: transparent where the rock is bare, so it takes the rock the ground draws","joins":"every piece is a ragged patch that stands alone; any two pieces of the same state, any variants, any side, put together are exactly what the field drawing makes (the seam cells are the same in every piece), and no two pieces of any states make a straight edge over 6 px or a speck across the seam","drawnFor":"the island\u2019s south-west ledge: the West Ledges reef bench (coast.stp_west_ledges), bare at a spring low","pickingBeds":"pickingbed.st_peters_oysters (its data stands at the bar-head beach today)","lights":null}'
+    BoundsMin: {x: -1, y: 0, z: 0}
+    BoundsMax: {x: 1, y: 1.9447, z: 0.05}
+    Frames:
+    - Sprite: {fileID: 2015529983572514141, guid: cc5abd6c56aaae75d5ee74c2578c3fe3, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: 2015529983572514141, guid: cc5abd6c56aaae75d5ee74c2578c3fe3, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: 2015529983572514141, guid: cc5abd6c56aaae75d5ee74c2578c3fe3, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: 2015529983572514141, guid: cc5abd6c56aaae75d5ee74c2578c3fe3, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: 2015529983572514141, guid: cc5abd6c56aaae75d5ee74c2578c3fe3, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: 2015529983572514141, guid: cc5abd6c56aaae75d5ee74c2578c3fe3, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: 2015529983572514141, guid: cc5abd6c56aaae75d5ee74c2578c3fe3, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: 2015529983572514141, guid: cc5abd6c56aaae75d5ee74c2578c3fe3, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    Anchors: []
+    Colliders: []
+  - Name: state=bare,variant=c
+    BakedOptionsJson: '{"state":"bare","variant":"c"}'
+    GameplayJson: '{"schema":"hidden-harbours/carry-shellfish-piece@1","key":"stpOysterBed","id":"prop.stp_oyster_bed","state":"bare","variant":"c","groundMetres":[2,1.9447],"tileStepPx":[64,40],"turns":false,"anchor":"the middle of the piece\u2019s near (south) edge, on the ground","sits":"over the terrain\u2019s own bare rock: transparent where the rock is bare, so it takes the rock the ground draws","joins":"every piece is a ragged patch that stands alone; any two pieces of the same state, any variants, any side, put together are exactly what the field drawing makes (the seam cells are the same in every piece), and no two pieces of any states make a straight edge over 6 px or a speck across the seam","drawnFor":"the island\u2019s south-west ledge: the West Ledges reef bench (coast.stp_west_ledges), bare at a spring low","pickingBeds":"pickingbed.st_peters_oysters (its data stands at the bar-head beach today)","lights":null}'
+    BoundsMin: {x: -1, y: 0, z: 0}
+    BoundsMax: {x: 1, y: 1.9447, z: 0.05}
+    Frames:
+    - Sprite: {fileID: 942553189459413793, guid: 1657afea773f5841c9de46e477c05817, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: 942553189459413793, guid: 1657afea773f5841c9de46e477c05817, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: 942553189459413793, guid: 1657afea773f5841c9de46e477c05817, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: 942553189459413793, guid: 1657afea773f5841c9de46e477c05817, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: 942553189459413793, guid: 1657afea773f5841c9de46e477c05817, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: 942553189459413793, guid: 1657afea773f5841c9de46e477c05817, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: 942553189459413793, guid: 1657afea773f5841c9de46e477c05817, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    - Sprite: {fileID: 942553189459413793, guid: 1657afea773f5841c9de46e477c05817, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: the ground, north up (a bed does not turn)
+      NativeSize: {x: 64, y: 40}
+      NativePivot: {x: 32, y: 40}
+      Crop: {x: 0, y: 0}
+      Pivot: {x: 32, y: 40}
+    Anchors: []
+    Colliders: []
+  HasVendor: 0
+  Vendor:
+    Seller: 
+    At: {x: 0, y: 0, z: 0}

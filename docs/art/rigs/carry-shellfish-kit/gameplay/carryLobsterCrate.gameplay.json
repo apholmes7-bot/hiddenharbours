@@ -1,0 +1,1276 @@
+{
+  "schema": "hidden-harbours/carry-shellfish-piece@1",
+  "generatedBy": "docs/art/rigs/carry-shellfish-kit/bake.cjs",
+  "key": "carryLobsterCrate",
+  "id": "prop.carry_lobster_crate",
+  "name": "Lobster crate",
+  "what": "slatted wooden lobster crate, 0.90 x 0.60 x 0.35 m, rope handles on the end boards, open at the top: empty, part full and full of live lobster (a dark red mass with a few bold shapes, seen from above over the rim); the size and wood of the deck catch kit’s crate (#1686), redrawn here",
+  "kind": "carry",
+  "ppu": 32,
+  "scale": 1,
+  "elevationDeg": 40,
+  "anchor": "the ground under the middle of the container (on a deck: the deck point under it)",
+  "lights": null,
+  "night": "none: nothing on it carries a light",
+  "states": [
+    "empty",
+    "part",
+    "full"
+  ],
+  "dims": {
+    "length": 0.9,
+    "width": 0.6,
+    "height": 0.35,
+    "wall": 0.045,
+    "floor": 0.02
+  },
+  "top": 0.35,
+  "sortLine": "y-sort at the pivot (its ground point)",
+  "carry": {
+    "handsNeeded": 2,
+    "stance": "tray",
+    "emptyKg": 9,
+    "fullKg": 45,
+    "partFill": 0.5,
+    "weightKg": {
+      "empty": 9,
+      "part": 27,
+      "full": 45
+    },
+    "holds": "about 36 kg of live lobster",
+    "grips": {
+      "gripL": [
+        0.45,
+        0,
+        0.25
+      ],
+      "gripR": [
+        -0.45,
+        0,
+        0.25
+      ]
+    },
+    "gripsAre": "metres from the pivot (+x along the length, +y the show face, +z up): the middle of each end’s hand hold. gripL and gripR are the carrier’s left and right hand standing at the +y long side, facing the container (toward -y)",
+    "perPicture": "pictures[].grips: the two grips in each picture’s pixels from its top-left, and in metres (m)"
+  },
+  "standsOn": [
+    "ground",
+    "deck"
+  ],
+  "onDeck": "the same picture: nothing under it changes how it looks (no shadow is painted); its pivot goes on the deck point",
+  "view": "straight-on facings (rig dir 0, 2, 4, 6): the 40 degree view; diagonal facings: depth stepped 2:1 (0.5 px per px) for even steps, heights at cos 40",
+  "footprint": "polygon, metres from the pivot, per rig dir (blocks walk)",
+  "footprints": [
+    {
+      "dir": 0,
+      "showFaces": "N",
+      "points": [
+        [
+          0.45,
+          0.3
+        ],
+        [
+          -0.45,
+          0.3
+        ],
+        [
+          -0.45,
+          -0.3
+        ],
+        [
+          0.45,
+          -0.3
+        ]
+      ]
+    },
+    {
+      "dir": 1,
+      "showFaces": "NW",
+      "points": [
+        [
+          0.1061,
+          0.5303
+        ],
+        [
+          -0.5303,
+          -0.1061
+        ],
+        [
+          -0.1061,
+          -0.5303
+        ],
+        [
+          0.5303,
+          0.1061
+        ]
+      ]
+    },
+    {
+      "dir": 2,
+      "showFaces": "W",
+      "points": [
+        [
+          -0.3,
+          0.45
+        ],
+        [
+          -0.3,
+          -0.45
+        ],
+        [
+          0.3,
+          -0.45
+        ],
+        [
+          0.3,
+          0.45
+        ]
+      ]
+    },
+    {
+      "dir": 3,
+      "showFaces": "SW",
+      "points": [
+        [
+          -0.5303,
+          0.1061
+        ],
+        [
+          0.1061,
+          -0.5303
+        ],
+        [
+          0.5303,
+          -0.1061
+        ],
+        [
+          -0.1061,
+          0.5303
+        ]
+      ]
+    },
+    {
+      "dir": 4,
+      "showFaces": "S",
+      "points": [
+        [
+          -0.45,
+          -0.3
+        ],
+        [
+          0.45,
+          -0.3
+        ],
+        [
+          0.45,
+          0.3
+        ],
+        [
+          -0.45,
+          0.3
+        ]
+      ]
+    },
+    {
+      "dir": 5,
+      "showFaces": "SE",
+      "points": [
+        [
+          -0.1061,
+          -0.5303
+        ],
+        [
+          0.5303,
+          0.1061
+        ],
+        [
+          0.1061,
+          0.5303
+        ],
+        [
+          -0.5303,
+          -0.1061
+        ]
+      ]
+    },
+    {
+      "dir": 6,
+      "showFaces": "E",
+      "points": [
+        [
+          0.3,
+          -0.45
+        ],
+        [
+          0.3,
+          0.45
+        ],
+        [
+          -0.3,
+          0.45
+        ],
+        [
+          -0.3,
+          -0.45
+        ]
+      ]
+    },
+    {
+      "dir": 7,
+      "showFaces": "NE",
+      "points": [
+        [
+          0.5303,
+          -0.1061
+        ],
+        [
+          -0.1061,
+          0.5303
+        ],
+        [
+          -0.5303,
+          0.1061
+        ],
+        [
+          0.1061,
+          -0.5303
+        ]
+      ]
+    }
+  ],
+  "sameAs": "the deck catch kit’s prop.lobster_crate (#1686, not on main): the same crate, size and wood, redrawn here (open top, live lobster seen from above), so the pictures now differ from #1686; this row is the crate the player lifts, and one picture set can serve both rows later",
+  "pictures": [
+    {
+      "name": "CarryLobsterCrate_Empty_N",
+      "file": "DeckGear/Carry/CarryLobsterCrate_Empty_N.png",
+      "state": "empty",
+      "w": 28,
+      "h": 21,
+      "pivotPx": [
+        14,
+        15
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2857
+      ],
+      "metres": [
+        0.875,
+        0.6563
+      ],
+      "guid": "967a0f401a62d8128156a13aed0b838a",
+      "fileID": "-8540088071274633811",
+      "dir": 0,
+      "showFaces": "N",
+      "grips": {
+        "gripL": {
+          "x": 28.4,
+          "y": 8.8716,
+          "m": [
+            0.45,
+            0,
+            0.25
+          ]
+        },
+        "gripR": {
+          "x": -0.4,
+          "y": 8.8716,
+          "m": [
+            -0.45,
+            0,
+            0.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryLobsterCrate_Empty_NW",
+      "file": "DeckGear/Carry/CarryLobsterCrate_Empty_NW.png",
+      "state": "empty",
+      "w": 34,
+      "h": 25,
+      "pivotPx": [
+        17,
+        17
+      ],
+      "pivotUnity": [
+        0.5,
+        0.32
+      ],
+      "metres": [
+        1.0625,
+        0.7813
+      ],
+      "guid": "d68fbc618c230abcf109c6dae09b4601",
+      "fileID": "2876997982659352413",
+      "dir": 1,
+      "showFaces": "NW",
+      "grips": {
+        "gripL": {
+          "x": 27.1823,
+          "y": 5.7805,
+          "m": [
+            0.45,
+            0,
+            0.25
+          ]
+        },
+        "gripR": {
+          "x": 6.8177,
+          "y": 15.9628,
+          "m": [
+            -0.45,
+            0,
+            0.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryLobsterCrate_Empty_W",
+      "file": "DeckGear/Carry/CarryLobsterCrate_Empty_W.png",
+      "state": "empty",
+      "w": 20,
+      "h": 27,
+      "pivotPx": [
+        10,
+        18
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3333
+      ],
+      "metres": [
+        0.625,
+        0.8438
+      ],
+      "guid": "1cb9d13e06e2d9747a69bbf42509c645",
+      "fileID": "-3080729733143905180",
+      "dir": 2,
+      "showFaces": "W",
+      "grips": {
+        "gripL": {
+          "x": 10,
+          "y": 2.6155,
+          "m": [
+            0.45,
+            0,
+            0.25
+          ]
+        },
+        "gripR": {
+          "x": 10,
+          "y": 21.1278,
+          "m": [
+            -0.45,
+            0,
+            0.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryLobsterCrate_Empty_SW",
+      "file": "DeckGear/Carry/CarryLobsterCrate_Empty_SW.png",
+      "state": "empty",
+      "w": 34,
+      "h": 25,
+      "pivotPx": [
+        17,
+        17
+      ],
+      "pivotUnity": [
+        0.5,
+        0.32
+      ],
+      "metres": [
+        1.0625,
+        0.7813
+      ],
+      "guid": "66bef05bc2341588e55e0c812c9f6394",
+      "fileID": "-8964275095080718041",
+      "dir": 3,
+      "showFaces": "SW",
+      "grips": {
+        "gripL": {
+          "x": 6.8177,
+          "y": 5.7805,
+          "m": [
+            0.45,
+            0,
+            0.25
+          ]
+        },
+        "gripR": {
+          "x": 27.1823,
+          "y": 15.9628,
+          "m": [
+            -0.45,
+            0,
+            0.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryLobsterCrate_Empty_S",
+      "file": "DeckGear/Carry/CarryLobsterCrate_Empty_S.png",
+      "state": "empty",
+      "w": 28,
+      "h": 21,
+      "pivotPx": [
+        14,
+        15
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2857
+      ],
+      "metres": [
+        0.875,
+        0.6563
+      ],
+      "guid": "4f121a25e2a9249b049887dbcc820620",
+      "fileID": "4559819905161258224",
+      "dir": 4,
+      "showFaces": "S",
+      "grips": {
+        "gripL": {
+          "x": -0.4,
+          "y": 8.8716,
+          "m": [
+            0.45,
+            0,
+            0.25
+          ]
+        },
+        "gripR": {
+          "x": 28.4,
+          "y": 8.8716,
+          "m": [
+            -0.45,
+            0,
+            0.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryLobsterCrate_Empty_SE",
+      "file": "DeckGear/Carry/CarryLobsterCrate_Empty_SE.png",
+      "state": "empty",
+      "w": 34,
+      "h": 25,
+      "pivotPx": [
+        17,
+        17
+      ],
+      "pivotUnity": [
+        0.5,
+        0.32
+      ],
+      "metres": [
+        1.0625,
+        0.7813
+      ],
+      "guid": "0d6b45e1c8ede6deb4158fd82cc91186",
+      "fileID": "7128090566555679294",
+      "dir": 5,
+      "showFaces": "SE",
+      "grips": {
+        "gripL": {
+          "x": 6.8177,
+          "y": 15.9628,
+          "m": [
+            0.45,
+            0,
+            0.25
+          ]
+        },
+        "gripR": {
+          "x": 27.1823,
+          "y": 5.7805,
+          "m": [
+            -0.45,
+            0,
+            0.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryLobsterCrate_Empty_E",
+      "file": "DeckGear/Carry/CarryLobsterCrate_Empty_E.png",
+      "state": "empty",
+      "w": 20,
+      "h": 27,
+      "pivotPx": [
+        10,
+        18
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3333
+      ],
+      "metres": [
+        0.625,
+        0.8438
+      ],
+      "guid": "3bd78ccda5ddb15e4441d8756d2698fa",
+      "fileID": "-5547911705090503281",
+      "dir": 6,
+      "showFaces": "E",
+      "grips": {
+        "gripL": {
+          "x": 10,
+          "y": 21.1278,
+          "m": [
+            0.45,
+            0,
+            0.25
+          ]
+        },
+        "gripR": {
+          "x": 10,
+          "y": 2.6155,
+          "m": [
+            -0.45,
+            0,
+            0.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryLobsterCrate_Empty_NE",
+      "file": "DeckGear/Carry/CarryLobsterCrate_Empty_NE.png",
+      "state": "empty",
+      "w": 34,
+      "h": 25,
+      "pivotPx": [
+        17,
+        17
+      ],
+      "pivotUnity": [
+        0.5,
+        0.32
+      ],
+      "metres": [
+        1.0625,
+        0.7813
+      ],
+      "guid": "6d020a33143a877cf20512b402157a9d",
+      "fileID": "-25756862874613680",
+      "dir": 7,
+      "showFaces": "NE",
+      "grips": {
+        "gripL": {
+          "x": 27.1823,
+          "y": 15.9628,
+          "m": [
+            0.45,
+            0,
+            0.25
+          ]
+        },
+        "gripR": {
+          "x": 6.8177,
+          "y": 5.7805,
+          "m": [
+            -0.45,
+            0,
+            0.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryLobsterCrate_Part_N",
+      "file": "DeckGear/Carry/CarryLobsterCrate_Part_N.png",
+      "state": "part",
+      "w": 28,
+      "h": 21,
+      "pivotPx": [
+        14,
+        15
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2857
+      ],
+      "metres": [
+        0.875,
+        0.6563
+      ],
+      "guid": "bd280a35e68f0bd49236a82f343752cc",
+      "fileID": "9181496892147241088",
+      "dir": 0,
+      "showFaces": "N",
+      "grips": {
+        "gripL": {
+          "x": 28.4,
+          "y": 8.8716,
+          "m": [
+            0.45,
+            0,
+            0.25
+          ]
+        },
+        "gripR": {
+          "x": -0.4,
+          "y": 8.8716,
+          "m": [
+            -0.45,
+            0,
+            0.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryLobsterCrate_Part_NW",
+      "file": "DeckGear/Carry/CarryLobsterCrate_Part_NW.png",
+      "state": "part",
+      "w": 34,
+      "h": 25,
+      "pivotPx": [
+        17,
+        17
+      ],
+      "pivotUnity": [
+        0.5,
+        0.32
+      ],
+      "metres": [
+        1.0625,
+        0.7813
+      ],
+      "guid": "db27544825d465613176fa74219b87f8",
+      "fileID": "-3130524368741181097",
+      "dir": 1,
+      "showFaces": "NW",
+      "grips": {
+        "gripL": {
+          "x": 27.1823,
+          "y": 5.7805,
+          "m": [
+            0.45,
+            0,
+            0.25
+          ]
+        },
+        "gripR": {
+          "x": 6.8177,
+          "y": 15.9628,
+          "m": [
+            -0.45,
+            0,
+            0.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryLobsterCrate_Part_W",
+      "file": "DeckGear/Carry/CarryLobsterCrate_Part_W.png",
+      "state": "part",
+      "w": 20,
+      "h": 27,
+      "pivotPx": [
+        10,
+        18
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3333
+      ],
+      "metres": [
+        0.625,
+        0.8438
+      ],
+      "guid": "dc93c973565025a12d4e429dbec6ccac",
+      "fileID": "4237568155878243798",
+      "dir": 2,
+      "showFaces": "W",
+      "grips": {
+        "gripL": {
+          "x": 10,
+          "y": 2.6155,
+          "m": [
+            0.45,
+            0,
+            0.25
+          ]
+        },
+        "gripR": {
+          "x": 10,
+          "y": 21.1278,
+          "m": [
+            -0.45,
+            0,
+            0.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryLobsterCrate_Part_SW",
+      "file": "DeckGear/Carry/CarryLobsterCrate_Part_SW.png",
+      "state": "part",
+      "w": 34,
+      "h": 25,
+      "pivotPx": [
+        17,
+        17
+      ],
+      "pivotUnity": [
+        0.5,
+        0.32
+      ],
+      "metres": [
+        1.0625,
+        0.7813
+      ],
+      "guid": "0502e51af4345c650ae270b19d01b4e6",
+      "fileID": "-5894201144514202249",
+      "dir": 3,
+      "showFaces": "SW",
+      "grips": {
+        "gripL": {
+          "x": 6.8177,
+          "y": 5.7805,
+          "m": [
+            0.45,
+            0,
+            0.25
+          ]
+        },
+        "gripR": {
+          "x": 27.1823,
+          "y": 15.9628,
+          "m": [
+            -0.45,
+            0,
+            0.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryLobsterCrate_Part_S",
+      "file": "DeckGear/Carry/CarryLobsterCrate_Part_S.png",
+      "state": "part",
+      "w": 28,
+      "h": 21,
+      "pivotPx": [
+        14,
+        15
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2857
+      ],
+      "metres": [
+        0.875,
+        0.6563
+      ],
+      "guid": "57f86c6610794f6c50446b338428198a",
+      "fileID": "-5581590753255487583",
+      "dir": 4,
+      "showFaces": "S",
+      "grips": {
+        "gripL": {
+          "x": -0.4,
+          "y": 8.8716,
+          "m": [
+            0.45,
+            0,
+            0.25
+          ]
+        },
+        "gripR": {
+          "x": 28.4,
+          "y": 8.8716,
+          "m": [
+            -0.45,
+            0,
+            0.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryLobsterCrate_Part_SE",
+      "file": "DeckGear/Carry/CarryLobsterCrate_Part_SE.png",
+      "state": "part",
+      "w": 34,
+      "h": 25,
+      "pivotPx": [
+        17,
+        17
+      ],
+      "pivotUnity": [
+        0.5,
+        0.32
+      ],
+      "metres": [
+        1.0625,
+        0.7813
+      ],
+      "guid": "3e6013558fdc8c17f05335c196a810f2",
+      "fileID": "-1026754252208112378",
+      "dir": 5,
+      "showFaces": "SE",
+      "grips": {
+        "gripL": {
+          "x": 6.8177,
+          "y": 15.9628,
+          "m": [
+            0.45,
+            0,
+            0.25
+          ]
+        },
+        "gripR": {
+          "x": 27.1823,
+          "y": 5.7805,
+          "m": [
+            -0.45,
+            0,
+            0.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryLobsterCrate_Part_E",
+      "file": "DeckGear/Carry/CarryLobsterCrate_Part_E.png",
+      "state": "part",
+      "w": 20,
+      "h": 27,
+      "pivotPx": [
+        10,
+        18
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3333
+      ],
+      "metres": [
+        0.625,
+        0.8438
+      ],
+      "guid": "31bf2b99448b8c36b3201bc2a490bf99",
+      "fileID": "-6238925836385163342",
+      "dir": 6,
+      "showFaces": "E",
+      "grips": {
+        "gripL": {
+          "x": 10,
+          "y": 21.1278,
+          "m": [
+            0.45,
+            0,
+            0.25
+          ]
+        },
+        "gripR": {
+          "x": 10,
+          "y": 2.6155,
+          "m": [
+            -0.45,
+            0,
+            0.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryLobsterCrate_Part_NE",
+      "file": "DeckGear/Carry/CarryLobsterCrate_Part_NE.png",
+      "state": "part",
+      "w": 34,
+      "h": 25,
+      "pivotPx": [
+        17,
+        17
+      ],
+      "pivotUnity": [
+        0.5,
+        0.32
+      ],
+      "metres": [
+        1.0625,
+        0.7813
+      ],
+      "guid": "a77c972a61ecb2c9f170e9f037985bde",
+      "fileID": "-4870179272460159612",
+      "dir": 7,
+      "showFaces": "NE",
+      "grips": {
+        "gripL": {
+          "x": 27.1823,
+          "y": 15.9628,
+          "m": [
+            0.45,
+            0,
+            0.25
+          ]
+        },
+        "gripR": {
+          "x": 6.8177,
+          "y": 5.7805,
+          "m": [
+            -0.45,
+            0,
+            0.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryLobsterCrate_Full_N",
+      "file": "DeckGear/Carry/CarryLobsterCrate_Full_N.png",
+      "state": "full",
+      "w": 28,
+      "h": 21,
+      "pivotPx": [
+        14,
+        15
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2857
+      ],
+      "metres": [
+        0.875,
+        0.6563
+      ],
+      "guid": "4834012ffa010c75e8ebe8f7d191c910",
+      "fileID": "-2668054611993819048",
+      "dir": 0,
+      "showFaces": "N",
+      "grips": {
+        "gripL": {
+          "x": 28.4,
+          "y": 8.8716,
+          "m": [
+            0.45,
+            0,
+            0.25
+          ]
+        },
+        "gripR": {
+          "x": -0.4,
+          "y": 8.8716,
+          "m": [
+            -0.45,
+            0,
+            0.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryLobsterCrate_Full_NW",
+      "file": "DeckGear/Carry/CarryLobsterCrate_Full_NW.png",
+      "state": "full",
+      "w": 34,
+      "h": 25,
+      "pivotPx": [
+        17,
+        17
+      ],
+      "pivotUnity": [
+        0.5,
+        0.32
+      ],
+      "metres": [
+        1.0625,
+        0.7813
+      ],
+      "guid": "21bfa67c51c000cf6d59ec66a7a876f8",
+      "fileID": "4681993303842268414",
+      "dir": 1,
+      "showFaces": "NW",
+      "grips": {
+        "gripL": {
+          "x": 27.1823,
+          "y": 5.7805,
+          "m": [
+            0.45,
+            0,
+            0.25
+          ]
+        },
+        "gripR": {
+          "x": 6.8177,
+          "y": 15.9628,
+          "m": [
+            -0.45,
+            0,
+            0.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryLobsterCrate_Full_W",
+      "file": "DeckGear/Carry/CarryLobsterCrate_Full_W.png",
+      "state": "full",
+      "w": 20,
+      "h": 27,
+      "pivotPx": [
+        10,
+        18
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3333
+      ],
+      "metres": [
+        0.625,
+        0.8438
+      ],
+      "guid": "d52f65670c2adce51a7f68c37f3db612",
+      "fileID": "-2609240167706080083",
+      "dir": 2,
+      "showFaces": "W",
+      "grips": {
+        "gripL": {
+          "x": 10,
+          "y": 2.6155,
+          "m": [
+            0.45,
+            0,
+            0.25
+          ]
+        },
+        "gripR": {
+          "x": 10,
+          "y": 21.1278,
+          "m": [
+            -0.45,
+            0,
+            0.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryLobsterCrate_Full_SW",
+      "file": "DeckGear/Carry/CarryLobsterCrate_Full_SW.png",
+      "state": "full",
+      "w": 34,
+      "h": 25,
+      "pivotPx": [
+        17,
+        17
+      ],
+      "pivotUnity": [
+        0.5,
+        0.32
+      ],
+      "metres": [
+        1.0625,
+        0.7813
+      ],
+      "guid": "070f18e61d57a93988ad1bda26e86519",
+      "fileID": "6074523535706416926",
+      "dir": 3,
+      "showFaces": "SW",
+      "grips": {
+        "gripL": {
+          "x": 6.8177,
+          "y": 5.7805,
+          "m": [
+            0.45,
+            0,
+            0.25
+          ]
+        },
+        "gripR": {
+          "x": 27.1823,
+          "y": 15.9628,
+          "m": [
+            -0.45,
+            0,
+            0.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryLobsterCrate_Full_S",
+      "file": "DeckGear/Carry/CarryLobsterCrate_Full_S.png",
+      "state": "full",
+      "w": 28,
+      "h": 21,
+      "pivotPx": [
+        14,
+        15
+      ],
+      "pivotUnity": [
+        0.5,
+        0.2857
+      ],
+      "metres": [
+        0.875,
+        0.6563
+      ],
+      "guid": "b09d1e26e8f502fcec2f036c86a04dd5",
+      "fileID": "-2158707329842953581",
+      "dir": 4,
+      "showFaces": "S",
+      "grips": {
+        "gripL": {
+          "x": -0.4,
+          "y": 8.8716,
+          "m": [
+            0.45,
+            0,
+            0.25
+          ]
+        },
+        "gripR": {
+          "x": 28.4,
+          "y": 8.8716,
+          "m": [
+            -0.45,
+            0,
+            0.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryLobsterCrate_Full_SE",
+      "file": "DeckGear/Carry/CarryLobsterCrate_Full_SE.png",
+      "state": "full",
+      "w": 34,
+      "h": 25,
+      "pivotPx": [
+        17,
+        17
+      ],
+      "pivotUnity": [
+        0.5,
+        0.32
+      ],
+      "metres": [
+        1.0625,
+        0.7813
+      ],
+      "guid": "7b167f392c08ba74c157d5162aefd300",
+      "fileID": "3739195669686449798",
+      "dir": 5,
+      "showFaces": "SE",
+      "grips": {
+        "gripL": {
+          "x": 6.8177,
+          "y": 15.9628,
+          "m": [
+            0.45,
+            0,
+            0.25
+          ]
+        },
+        "gripR": {
+          "x": 27.1823,
+          "y": 5.7805,
+          "m": [
+            -0.45,
+            0,
+            0.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryLobsterCrate_Full_E",
+      "file": "DeckGear/Carry/CarryLobsterCrate_Full_E.png",
+      "state": "full",
+      "w": 20,
+      "h": 27,
+      "pivotPx": [
+        10,
+        18
+      ],
+      "pivotUnity": [
+        0.5,
+        0.3333
+      ],
+      "metres": [
+        0.625,
+        0.8438
+      ],
+      "guid": "af0e31a2436a2ea9ac69213b12a2461f",
+      "fileID": "90400866742154908",
+      "dir": 6,
+      "showFaces": "E",
+      "grips": {
+        "gripL": {
+          "x": 10,
+          "y": 21.1278,
+          "m": [
+            0.45,
+            0,
+            0.25
+          ]
+        },
+        "gripR": {
+          "x": 10,
+          "y": 2.6155,
+          "m": [
+            -0.45,
+            0,
+            0.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "CarryLobsterCrate_Full_NE",
+      "file": "DeckGear/Carry/CarryLobsterCrate_Full_NE.png",
+      "state": "full",
+      "w": 34,
+      "h": 25,
+      "pivotPx": [
+        17,
+        17
+      ],
+      "pivotUnity": [
+        0.5,
+        0.32
+      ],
+      "metres": [
+        1.0625,
+        0.7813
+      ],
+      "guid": "b3ecc80905486c31f43dc1f21a5f122a",
+      "fileID": "8295972255134275656",
+      "dir": 7,
+      "showFaces": "NE",
+      "grips": {
+        "gripL": {
+          "x": 27.1823,
+          "y": 15.9628,
+          "m": [
+            0.45,
+            0,
+            0.25
+          ]
+        },
+        "gripR": {
+          "x": 6.8177,
+          "y": 5.7805,
+          "m": [
+            -0.45,
+            0,
+            0.25
+          ]
+        }
+      }
+    }
+  ]
+}
