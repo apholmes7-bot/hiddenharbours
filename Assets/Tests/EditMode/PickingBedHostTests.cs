@@ -420,7 +420,7 @@ namespace HiddenHarbours.Tests.EditMode
 
             back.OnGameLoaded(default);
             Assert.AreEqual(0, PickingBedRegistry.Count);
-            Assert.AreEqual(bed.Capacity, back.Sites[0].Session.RemainingAt(_clock.Seconds), "a load refills (not saved yet)");
+            Assert.AreEqual(bed.Capacity, back.Sites[0].Session.RemainingAt(_clock.Seconds), "a load with no row for the bed refills it (the saved rows: PickingBedSaveTests)");
 
             back.Sites[0].TryPick(WorldOf(back.Sites[0]));
             _clock.Seconds -= 30d;

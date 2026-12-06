@@ -62,7 +62,9 @@ namespace HiddenHarbours.Core
     /// DRAWN, claims one deck occupant position for it (<see cref="IDeckOccupantSlots"/>) so the wheelhouse
     /// hides it when the wheelhouse is in front, and parents it to the boat so it crosses regions with her.</para>
     ///
-    /// <para><b>Not saved.</b> A thing set down aboard is session-local, like a thing set down ashore.</para>
+    /// <para><b>Saved</b> (save v30, <see cref="SaveData.DeckItems"/>): a thing with an authored id
+    /// (<see cref="ISavedCarriable"/>) is back on its deck spot after a load. A thing set down ashore is still
+    /// session-local.</para>
     /// </summary>
     public interface IDeckSetDown
     {
