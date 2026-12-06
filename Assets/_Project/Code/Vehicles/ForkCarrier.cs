@@ -97,9 +97,10 @@ namespace HiddenHarbours.Vehicles
 
         private void LateUpdate()
         {
-            PoseLoad();
+            // Occlusion first, so the load's picture (refreshed by PoseLoad) reads this frame's ids.
             PoseLiftFittings();
             PublishLoadOcclusion();
+            PoseLoad();
         }
 
         private void OnEnable() => CarriedLoads.Register(this);
@@ -115,6 +116,9 @@ namespace HiddenHarbours.Vehicles
         // ---- ICarriedLoadView -------------------------------------------------------------------------
 
         ILiftable ICarriedLoadView.Load => Load;
+
+        // Her picture must have sorted once (a fresh body holds int.MinValue until its first pose).
+        public bool DrawsLoad => LiveBody() && _body.SortingOrder != int.MinValue;
 
         /// <summary>One rung over her whole picture, so the load draws over her and her nearer parts cut
         /// it back through the occluder ids.</summary>

@@ -16,12 +16,13 @@ namespace HiddenHarbours.Fishing
     /// twice (or after a domain reload) does not stand a second bed. A Def that is invalid content or repeats
     /// an id already built is skipped and logged once, never thrown.</para>
     ///
-    /// <para><b>Saving.</b> Pick history lives in <see cref="PickingBedRegistry"/> for the world session only.
-    /// It cannot be recomputed from (world seed, game time): which shellfish he took, and when, is a player
-    /// choice. Persisting it needs a save-format row (per bed id: the outstanding pick times and the last pick
-    /// time), which is a save-version change and is not made here. Until then a load refills every bed, and
-    /// this host clears the registry on <see cref="GameLoaded"/> so a loaded game never inherits picks it did
-    /// not make.</para>
+    /// <para><b>Saving (v30).</b> Pick history lives in <see cref="PickingBedRegistry"/>. It cannot be
+    /// recomputed from (world seed, game time): which shellfish he took, and when, is a player choice. So it is
+    /// saved, one <see cref="PickingBedRow"/> per bed with picks still regrowing. This host is the registry's
+    /// link to the save: it lists its shore's beds (<see cref="PickingBedRegistry.Declare"/>), hands the
+    /// registry the loaded save on <see cref="GameLoaded"/> (and on waking, for a shore loaded after the game was
+    /// entered), and writes the rows on the save's snapshot edge. Each kept pick also writes them
+    /// (<see cref="PickingBedSite"/>), so a save made while this shore is not loaded still holds them.</para>
     /// </summary>
     public sealed class PickingBedHost : MonoBehaviour
     {
@@ -45,16 +46,31 @@ namespace HiddenHarbours.Fishing
 
         private void Awake() => Build();
 
-        private void OnEnable() => EventBus.Subscribe<GameLoaded>(OnGameLoaded);
+        private void OnEnable()
+        {
+            EventBus.Subscribe<GameLoaded>(OnGameLoaded);
+            EventBus.Subscribe<SaveSnapshotting>(OnSaveSnapshotting);
+            // A shore loaded after the game was entered: the beds take their rows from the save in play.
+            PickingBedRegistry.EnsureLoadedFrom(GameServices.Save?.Current);
+        }
 
-        private void OnDisable() => EventBus.Unsubscribe<GameLoaded>(OnGameLoaded);
+        private void OnDisable()
+        {
+            EventBus.Unsubscribe<GameLoaded>(OnGameLoaded);
+            EventBus.Unsubscribe<SaveSnapshotting>(OnSaveSnapshotting);
+        }
 
-        /// <summary>A loaded game starts every bed full (the history is not saved yet).</summary>
-        public void OnGameLoaded(GameLoaded _) => PickingBedRegistry.Reset();
+        /// <summary>A loaded game's beds are the save's: every live bed is forgotten and each bed takes its saved
+        /// row back on its first ask. No save (or no row for a bed) means full.</summary>
+        public void OnGameLoaded(GameLoaded _) => PickingBedRegistry.LoadFrom(GameServices.Save?.Current);
+
+        /// <summary>Just before a save is written: the beds' rows into it.</summary>
+        public void OnSaveSnapshotting(SaveSnapshotting _) => PickingBedSite.WriteBedsToSave();
 
         /// <summary>Stand one site per valid, distinct bed. Safe to call again.</summary>
         public void Build()
         {
+            PickingBedRegistry.Declare(_beds);
             _sites.Clear();
             var ids = new HashSet<string>(StringComparer.Ordinal);
             foreach (PickingBedDef bed in _beds)

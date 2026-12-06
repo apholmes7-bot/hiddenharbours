@@ -175,6 +175,31 @@ namespace HiddenHarbours.Fishing
             finally { _picking = false; }
         }
 
+        /// <summary>The game time of the latest pick ever kept from this bed (0 before the first).</summary>
+        public double LastPickSeconds => _lastPickSeconds;
+
+        /// <summary>
+        /// Take back a saved pick history (save v30, <see cref="PickingBedRegistry.LoadFrom"/>) on a session
+        /// nothing has been picked from yet. Pick times that are not finite or are later than
+        /// <paramref name="lastPickSeconds"/> are ignored; only the latest picks up to the bed's capacity are
+        /// kept, so a row can never make the stock negative. Afterwards <see cref="RemainingAt"/> answers exactly
+        /// as it would have in an unbroken session with the same picks. Returns false (and changes nothing) for
+        /// a session already picked from, or a non-finite last pick.
+        /// </summary>
+        public bool Restore(IReadOnlyList<double> takenAtSeconds, double lastPickSeconds)
+        {
+            if (_takenAt.Count > 0 || _lastPickSeconds != 0d || !Finite(lastPickSeconds)) return false;
+            var kept = new List<double>();
+            if (takenAtSeconds != null)
+                for (int i = 0; i < takenAtSeconds.Count; i++)
+                    if (Finite(takenAtSeconds[i]) && takenAtSeconds[i] <= lastPickSeconds) kept.Add(takenAtSeconds[i]);
+            kept.Sort();
+            if (kept.Count > _capacity) kept.RemoveRange(0, kept.Count - _capacity);
+            _takenAt.AddRange(kept);
+            _lastPickSeconds = lastPickSeconds;
+            return true;
+        }
+
         public int RemainingAt(double gameTimeSeconds)
         {
             if (!ValidTime(gameTimeSeconds)) throw new ArgumentOutOfRangeException(nameof(gameTimeSeconds));
