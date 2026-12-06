@@ -1,0 +1,114 @@
+{
+ "schema": "hidden-harbours/cmb-shore-piece@1",
+ "generatedBy": "cmb-shore-kit/bake.cjs, CmbShorePieces 1.0 (2026-12-05: Group D)",
+ "key": "CmbShore_BankFace_3",
+ "piece": "bankFace",
+ "kind": "cmbBankFace",
+ "name": "A run of the point’s red bank",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.cmb_marina"
+ ],
+ "ids": [
+  "structure.cmb_point_bank_3"
+ ],
+ "reuses": null,
+ "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
+ "sprite": {
+  "file": "CmbShore_BankFace_3.png",
+  "w": 638,
+  "h": 101,
+  "pivotPx": [
+   319,
+   95
+  ],
+  "pivotUnity": [
+   0.5,
+   0.059406
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null,
+  "rowFacings": [
+   4
+  ],
+  "drawnAt": "the rows’ own facing"
+ },
+ "size": {
+  "w": 20,
+  "d": 1,
+  "h": 3,
+  "floor": 0
+ },
+ "bounds": {
+  "e": [
+   -9.952,
+   9.952
+  ],
+  "n": [
+   -0.47,
+   1
+  ],
+  "z": [
+   0,
+   3.001
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footprint": [
+  -10,
+  10,
+  -0.4,
+  1
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the bank’s face",
+   "pts": [
+    [
+     -10,
+     -0.45
+    ],
+    [
+     10,
+     -0.45
+    ],
+    [
+     10,
+     1
+    ],
+    [
+     -10,
+     1
+    ]
+   ]
+  }
+ ],
+ "decks": [],
+ "sort": {
+  "southEdgeM": -0.45,
+  "pivotYOffsetUnits": -0.289,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge, in the piece’s own frame before its facing. A row with its own SortY in the record overrides this."
+ },
+ "stations": [],
+ "options": {
+  "L": 20,
+  "d": 1,
+  "h": 3,
+  "seed": 3
+ },
+ "boards": [],
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

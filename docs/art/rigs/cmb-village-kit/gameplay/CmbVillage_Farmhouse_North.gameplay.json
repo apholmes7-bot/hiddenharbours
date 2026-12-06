@@ -1,0 +1,318 @@
+{
+ "schema": "hidden-harbours/cmb-village-piece@1",
+ "generatedBy": "cmb-village-kit/bake.cjs, CmbVillagePieces 1.0 (2026-12-05: round 11, the village and the farms)",
+ "key": "CmbVillage_Farmhouse_North",
+ "piece": "cmbFarmhouse",
+ "kind": "cmbFarmhouse",
+ "name": "The north farmhouse: two storeys of cedar shingle, a steep centre gable, a kitchen wing",
+ "defType": "SetPieceDef",
+ "scenes": [],
+ "ids": [
+  "structure.cmb_north_farmhouse"
+ ],
+ "record": "none yet: a lot of the ground plan (lot.cmb_north_farmhouse), no key-scene row",
+ "lot": {
+  "id": "lot.cmb_north_farmhouse",
+  "at": [
+   -240,
+   122
+  ],
+  "z": 6,
+  "size": [
+   11,
+   8
+  ],
+  "faces": "E",
+  "kind": "a two-storey farmhouse"
+ },
+ "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
+ "sprite": {
+  "file": "CmbVillage_Farmhouse_North.png",
+  "w": 290,
+  "h": 391,
+  "pivotPx": [
+   143,
+   274
+  ],
+  "pivotUnity": [
+   0.493103,
+   0.299233
+  ],
+  "ppu": 32,
+  "dir": 6,
+  "glow": "CmbVillage_Farmhouse_North_glow.png",
+  "drawnAt": "the lot’s facing"
+ },
+ "size": {
+  "w": 11,
+  "d": 8,
+  "h": 10.05,
+  "floor": 0.5,
+  "basement": null,
+  "foot": [
+   -5.5,
+   5.5,
+   -4,
+   4
+  ]
+ },
+ "bounds": {
+  "e": [
+   -5.915,
+   6.06
+  ],
+  "n": [
+   -4.56,
+   4.435
+  ],
+  "z": [
+   -0.18,
+   9.45
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footprint": [
+  -5.5,
+  5.5,
+  -4,
+  4
+ ],
+ "walled": {
+  "e": [
+   -5.5,
+   5.5
+  ],
+  "n": [
+   -4,
+   4
+  ]
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the body’s walls",
+   "pts": [
+    [
+     -5.5,
+     -2.6
+    ],
+    [
+     2.5,
+     -2.6
+    ],
+    [
+     2.5,
+     4
+    ],
+    [
+     -5.5,
+     4
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the gable’s walls",
+   "pts": [
+    [
+     -2.6,
+     -2.9
+    ],
+    [
+     0.6,
+     -2.9
+    ],
+    [
+     0.6,
+     -2.6
+    ],
+    [
+     -2.6,
+     -2.6
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the wing’s walls",
+   "pts": [
+    [
+     2.5,
+     -1.5
+    ],
+    [
+     5.5,
+     -1.5
+    ],
+    [
+     5.5,
+     4
+    ],
+    [
+     2.5,
+     4
+    ]
+   ]
+  }
+ ],
+ "decks": [
+  {
+   "id": "porch1",
+   "floor": 0.5,
+   "side": "S",
+   "pts": [
+    [
+     -3.6,
+     -4
+    ],
+    [
+     1.6,
+     -4
+    ],
+    [
+     1.6,
+     -2.9
+    ],
+    [
+     -3.6,
+     -2.9
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -2.9,
+  "pivotYOffsetUnits": -1.864,
+  "note": "YSortSprite.SortPivotYOffset: the foot of the building’s south wall (porches and steps are in front of it), in the piece’s own frame before its facing. A row with its own SortY in the record overrides this."
+ },
+ "stations": [
+  {
+   "id": "frontDoor",
+   "verb": "enter",
+   "at": [
+    -1.5,
+    -2.9,
+    0.5
+   ],
+   "stand": [
+    -1.5,
+    -4.2
+   ],
+   "px": [
+    235.8,
+    292.597
+   ]
+  }
+ ],
+ "options": {
+  "v": 2
+ },
+ "boards": [],
+ "era": "rustic",
+ "light": {
+  "emitters": [
+   "win",
+   "glow"
+  ],
+  "when": "dusk to dawn (the game’s lamp rule)",
+  "lights": [
+   {
+    "at": [
+     -0.675,
+     -3.2,
+     2.32
+    ],
+    "px": [
+     245.4,
+     231.013
+    ],
+    "lampKind": "incandescent",
+    "colour": "#ffc774",
+    "intensity": 0.5,
+    "reachM": 4.2,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     5.8,
+     2.925,
+     2.32
+    ],
+    "px": [
+     49.4,
+     97.827
+    ],
+    "lampKind": "incandescent",
+    "colour": "#ffc774",
+    "intensity": 0.5,
+    "reachM": 4.2,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     -0.6,
+     -3.05,
+     2.8
+    ],
+    "px": [
+     240.6,
+     217.704
+    ],
+    "lampKind": "incandescent",
+    "colour": "#ffc774",
+    "intensity": 0.5,
+    "reachM": 4.2,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     5.65,
+     0.6,
+     2.7
+    ],
+    "px": [
+     123.8,
+     91.598
+    ],
+    "lampKind": "incandescent",
+    "colour": "#ffc774",
+    "intensity": 0.5,
+    "reachM": 4.2,
+    "when": "night",
+    "castsShadows": true
+   }
+  ]
+ },
+ "building": {
+  "door": {
+   "at": [
+    -1.5,
+    -2.9,
+    0.5
+   ],
+   "facing": "S",
+   "px": [
+    235.8,
+    292.597
+   ]
+  },
+  "glowingWindows": 19,
+  "floor": 0.5,
+  "form": "The north farmhouse: two storeys of cedar shingle, a steep centre gable, a kitchen wing",
+  "storeys": 2,
+  "names": "none: the plan gives it no name, so it has no name board",
+  "interiorNote": "Exteriors only in this lane: the interior is not drawn."
+ }
+}

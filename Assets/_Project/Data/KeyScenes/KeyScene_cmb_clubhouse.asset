@@ -1,0 +1,828 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c5d4ebc05de4cf6957872faaf3cb719, type: 3}
+  m_Name: KeyScene_cmb_clubhouse
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.KeySceneDef
+  Id: keyscene.cmb_clubhouse
+  DisplayName: 'The clubhouse, the 18th green and the 1st tee'
+  RegionId: region.cumberland
+  Source: 'Assets/_Project/Data/Terrain/CumberlandGround/plan.json, sha256 26e65c680ea99c24dab713eb3654bd85820077a4787988b0d8473deb1bab3db1; Assets/_Project/Data/Terrain/CumberlandGround/CumberlandSeabed_HeightTex_plan.png, sha256 649a864b7b55a6449f66a91db9194aaafbd4a883a5e1b9dd6f65181e9dd06718; written by docs/design/cmb-key-scenes/tools/cmb_key_scenes.py'
+  Placed: 0
+  Pieces:
+  - Id: structure.cmb_clubhouse
+    Kind: building
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
+    Piece: clubhouse
+    State: 
+    At: {x: 240, y: 62}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: 53
+    Layer: raised
+    Walk: solid
+    Collider: 'the footprint [[223, 53], [257, 53], [257, 71], [223, 71]]'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the clubhouse: the golf club''s clubhouse: one storey and a deck to the 18th green"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[34, 18]'
+    - Key: cmb.source
+      Value: '"lot.cmb_clubhouse (plan.json lots)"'
+    - Key: cmb.deck
+      Value: '"east, over the 18th green"'
+    - Key: cmb.holds
+      Value: '"the club room, the pro shop, the locker rooms"'
+    - Key: cmb.kitchen
+      Value: '"a grill kitchen"'
+    - Key: cmb.bathroom
+      Value: '"locker rooms with toilets and showers"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_clubhouse"'
+  - Id: prop.cmb_club_name_board
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
+    Piece: signBoard
+    State: 
+    At: {x: 240, y: 52.8}
+    Z: 9.4
+    StandsOn: mount
+    MountHost: structure.cmb_clubhouse
+    MountAnchor: over the front door
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: 'none: on the wall'
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the club’s name board with two gooseneck lamps"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.lettering
+      Value: '"CUMBERLAND LINKS"'
+    - Key: cmb.lamps
+      Value: '"two goosenecks over the board, lit dusk to dawn"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_clubhouse"'
+  - Id: prop.cmb_pro_shop_sign
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
+    Piece: signBoard
+    State: 
+    At: {x: 230, y: 52.8}
+    Z: 8.4
+    StandsOn: mount
+    MountHost: structure.cmb_clubhouse
+    MountAnchor: over the pro shop’s door
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: 'none: on the wall'
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a sign board with two gooseneck lamps"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.lettering
+      Value: '"PRO SHOP"'
+    - Key: cmb.lamps
+      Value: '"two goosenecks over the board, lit dusk to dawn"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_clubhouse"'
+  - Id: prop.cmb_club_gate_sign
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
+    Piece: gateSign
+    State: 
+    At: {x: 226, y: 16}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the club’s sign at its drive, on two posts with two lamps"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[2.74, 0.4, 2.4]'
+    - Key: cmb.lettering
+      Value: '"CUMBERLAND LINKS"'
+    - Key: cmb.question
+      Value: '"Q1"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_clubhouse"'
+  - Id: structure.cmb_cart_shed
+    Kind: building
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
+    Piece: cartShed
+    State: 
+    At: {x: 203, y: 60}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 1
+    SortY: 57
+    Layer: raised
+    Walk: solid
+    Collider: 'the footprint [[197, 57], [209, 57], [209, 63], [197, 63]]'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the cart shed: an open-fronted shed for eight carts, its doors to the cart path"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[12, 6]'
+    - Key: cmb.question
+      Value: '"Q11"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_clubhouse"'
+  - Id: vehicle.cmb_golf_cart_1
+    Kind: vehicle
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
+    Piece: golfCart
+    State: 
+    At: {x: 211.5, y: 55.5}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a parked golf cart (drawn at four facings)"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.2, 2.4, 1.8]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_clubhouse"'
+  - Id: vehicle.cmb_golf_cart_2
+    Kind: vehicle
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
+    Piece: golfCart
+    State: 
+    At: {x: 211.5, y: 58.5}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a parked golf cart (drawn at four facings)"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.2, 2.4, 1.8]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_clubhouse"'
+  - Id: vehicle.cmb_golf_cart_3
+    Kind: vehicle
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
+    Piece: golfCart
+    State: 
+    At: {x: 211.5, y: 61.5}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a parked golf cart (drawn at four facings)"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.2, 2.4, 1.8]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_clubhouse"'
+  - Id: vehicle.cmb_golf_cart_4
+    Kind: vehicle
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
+    Piece: golfCart
+    State: 
+    At: {x: 211.5, y: 64.5}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a parked golf cart (drawn at four facings)"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.2, 2.4, 1.8]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_clubhouse"'
+  - Id: vehicle.cmb_golf_cart_5
+    Kind: vehicle
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
+    Piece: golfCart
+    State: 
+    At: {x: 236, y: 49}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a golf cart at the clubhouse door"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.2, 2.4, 1.8]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_clubhouse"'
+  - Id: vehicle.cmb_golf_cart_6
+    Kind: vehicle
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
+    Piece: golfCart
+    State: 
+    At: {x: 244, y: 49}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a golf cart at the clubhouse door"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.2, 2.4, 1.8]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_clubhouse"'
+  - Id: prop.cmb_bag_rack
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
+    Piece: bagRack
+    State: 
+    At: {x: 250, y: 50.5}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a bag rack by the door"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[2.4, 0.6, 1.0]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_clubhouse"'
+  - Id: prop.cmb_tee_markers_1
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
+    Piece: teeMarkers
+    State: 
+    At: {x: 205, y: 96}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: 'none: on the turf'
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"hole 1’s tee markers, a pair"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[3, 0.3, 0.3]'
+    - Key: cmb.source
+      Value: '"hole.cmb_1 (plan.json course.holes)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_clubhouse"'
+  - Id: prop.cmb_ball_washer_1
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
+    Piece: ballWasher
+    State: 
+    At: {x: 204.36, y: 90.54}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a ball washer on its post, a towel and a bin"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.6, 0.4, 1.1]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_clubhouse"'
+  - Id: prop.cmb_tee_bench_1
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
+    Piece: bench
+    State: 
+    At: {x: 206.84, y: 90.25}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a slatted bench at the tee"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.6, 0.6, 0.8]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_clubhouse"'
+  - Id: prop.cmb_hole_sign_1
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
+    Piece: holeSign
+    State: 
+    At: {x: 205.64, y: 101.46}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the hole’s board: its number, par and a plan of the hole"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.8, 0.2, 1.2]'
+    - Key: cmb.lettering
+      Value: '"HOLE 1  PAR 4"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_clubhouse"'
+  - Id: prop.cmb_green_flag_18
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
+    Piece: greenFlag
+    State: 
+    At: {x: 290, y: 95}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: none
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"hole 18’s flag in its cup"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.6, 0.1, 2.3]'
+    - Key: cmb.source
+      Value: '"hole.cmb_18 (plan.json course.holes)"'
+    - Key: cmb.cloth
+      Value: '"a plain flag, numbered 18"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_clubhouse"'
+  - Id: prop.cmb_bunker_edge_8
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
+    Piece: bunkerEdge
+    State: 
+    At: {x: 278, y: 84}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"bunker 8’s lip: a turf edge over the sand, in pieces round a 6 m bowl"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[12, 12]'
+    - Key: cmb.source
+      Value: '"plan.json course.bunkers[7]"'
+    - Key: cmb.question
+      Value: '"Q11"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_clubhouse"'
+  - Id: prop.cmb_bunker_edge_9
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
+    Piece: bunkerEdge
+    State: 
+    At: {x: 300, y: 106}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"bunker 9’s lip: a turf edge over the sand, in pieces round a 5 m bowl"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[10, 10]'
+    - Key: cmb.source
+      Value: '"plan.json course.bunkers[8]"'
+    - Key: cmb.question
+      Value: '"Q11"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_clubhouse"'
+  - Id: prop.cmb_club_drive_lamp_1
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
+    Piece: pathLamp
+    State: 
+    At: {x: 236, y: 30}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a lamp on the club’s drive"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.25, 0.25, 3.2]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_clubhouse"'
+  - Id: prop.cmb_club_drive_lamp_2
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C)'
+    Piece: pathLamp
+    State: 
+    At: {x: 236, y: 44}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a lamp on the club’s drive"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.25, 0.25, 3.2]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_clubhouse"'
+  Lights:
+  - PieceId: prop.cmb_club_name_board
+    Preset: gooseneck
+    Pool: 1
+    ReachMetres: 3
+    At: {x: 0, y: -0.3, z: 0.4}
+    Colour: '#ffcf86'
+    Intensity: 0.6
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_pro_shop_sign
+    Preset: gooseneck
+    Pool: 1
+    ReachMetres: 3
+    At: {x: 0, y: -0.3, z: 0.4}
+    Colour: '#ffcf86'
+    Intensity: 0.6
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_club_gate_sign
+    Preset: gooseneck
+    Pool: 1
+    ReachMetres: 3
+    At: {x: 0, y: -0.3, z: 2.4}
+    Colour: '#ffcf86'
+    Intensity: 0.6
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_club_drive_lamp_1
+    Preset: 
+    Pool: 1
+    ReachMetres: 6
+    At: {x: 0, y: 0, z: 3}
+    Colour: '#ffcf86'
+    Intensity: 0.7
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_club_drive_lamp_2
+    Preset: 
+    Pool: 1
+    ReachMetres: 6
+    At: {x: 0, y: 0, z: 3}
+    Colour: '#ffcf86'
+    Intensity: 0.7
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  RetiredIds: []
+  PlacementIds: []
