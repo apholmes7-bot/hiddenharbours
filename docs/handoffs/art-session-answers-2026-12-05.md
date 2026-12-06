@@ -443,3 +443,18 @@ The old small green house with the red roof that stands in as the chandlery (the
 3. A night version is not needed: windows are lit by the game.
 
 Put these in a NEW draft, check a 4x crop of each facing before you post, write a Status section, then stop. Drafts stay drafts.
+
+
+
+# Round 19 (12-06): the fish-tote pallet load, diagonal facings
+
+For the session that drew 1734 (pallet loads). Everyone else: nothing new.
+
+The other pallet loads are in the game. The fish-tote load (`PalletGmaFishTotes`, Full and Half) is still held back because its four diagonal facings (NW, SW, SE, NE) read as dots and hatching:
+
+1. The tote handle slots become scattered 2 to 3 pixel dark dashes on the flat blue side faces. Make each slot at least 2 pixels tall and 4 wide, or drop the slots on the diagonals.
+2. The herring on the ice are stepped one-pixel grey dashes. Draw four to six whole fish shapes per tote top, at least 2 pixels thick, flat tones.
+3. The seams between stacked totes vanish on the diagonals, so a side reads as one speckled block. Give each tote layer a one-tone darker band at its rim so the stack reads as layers.
+4. E and W still carry a few one-pixel-high handle dashes: same fix as point 1.
+
+Put the redraws in a NEW commit on the same draft (1734), keep file names, sizes and pivots so they drop in, check a 4x crop of every facing before you post, then stop. Drafts stay drafts.
