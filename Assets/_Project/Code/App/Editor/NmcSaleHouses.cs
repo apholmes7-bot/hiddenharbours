@@ -22,9 +22,9 @@ namespace HiddenHarbours.App.Editor
     /// pieces that stand against a wall and that nobody walks through: the kitchen counters and the tubs. Beds,
     /// sofas and tables are drawn into the cutaway and left walkable, so no doorway is ever blocked by a bed.</para>
     ///
-    /// <para><b>No sale is wired.</b> No <c>HomeDoor</c>, no price and no resident: the saltbox's listing
-    /// (<c>home.nmc_shore_lane_saltbox</c>) exists already; the other two houses have structure ids and no listing.
-    /// Listing and pricing them is the owner's and the economy's call.</para>
+    /// <para><b>No sale is wired.</b> No <c>HomeDoor</c> and no resident. Each house is listed by its own
+    /// home record in <c>Data/Homes</c>, which holds its price: <c>home.nmc_shore_lane_saltbox</c>,
+    /// <c>home.nmc_sale_house_centre_gable</c> and <c>home.nmc_sale_house_bungalow</c>.</para>
     /// </summary>
     public static class NmcSaleHouses
     {

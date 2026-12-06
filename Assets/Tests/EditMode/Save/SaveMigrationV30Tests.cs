@@ -30,10 +30,10 @@ namespace HiddenHarbours.Tests.EditMode
         // ---- 1. an older save ---------------------------------------------------------------------------
 
         [Test]
-        public void TheSchemaIs30()
+        public void TheSchemaIsAtLeast30()
         {
-            Assert.AreEqual(30, SaveMigration.CurrentVersion,
-                "carried things took v30; another change that bumps the save renumbers to v31");
+            Assert.GreaterOrEqual(SaveMigration.CurrentVersion, 30,
+                "carried things took v30; a later change that bumps the save takes the next number");
         }
 
         [Test]
@@ -106,10 +106,10 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void ANewGame_IsV30_WithNoRows()
+        public void ANewGame_IsCurrent_WithNoV30Rows()
         {
             SaveData save = SaveMigration.NewGame();
-            Assert.AreEqual(30, save.SchemaVersion);
+            Assert.AreEqual(SaveMigration.CurrentVersion, save.SchemaVersion);
             Assert.AreEqual(0, save.HeldItems.Count);
             Assert.AreEqual(0, save.DeckItems.Count);
             Assert.AreEqual(0, save.PickingBeds.Count);
