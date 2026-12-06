@@ -418,7 +418,7 @@ namespace HiddenHarbours.Tests.PlayMode
             var switcherGo = Spawn(new GameObject("Switcher"));
             var switcher = switcherGo.AddComponent<HiddenHarbours.Player.ControlSwitcher>();
             switcher.Configure(walk, null, null, null, 0f, null);
-            switcher.ConfigureDriveInput(new HiddenHarbours.Player.HeldDriveInput());
+            switcher.ConfigureDriveInput(new HeldDriveInput());
             if (ShellFlow.WorldInputBlocked) ShellFlow.Reset();
             Assert.That(switcher.TryEnterDriving(door), Is.True, "the player could not take her seat");
             for (int i = 0; i < 4; i++) yield return null;
