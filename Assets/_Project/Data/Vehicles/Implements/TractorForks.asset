@@ -18,7 +18,7 @@ MonoBehaviour:
   RatedLoadCentreMeters: 0.5
   RatedFractionAtMaxLift: 0.8
   MinLiftMeters: 0.06
-  MaxLiftMeters: 2.2
+  MaxLiftMeters: 1.26
   RaiseMetersPerSecond: 0.35
   LowerMetersPerSecond: 0.45
   ForkLengthMeters: 1.07

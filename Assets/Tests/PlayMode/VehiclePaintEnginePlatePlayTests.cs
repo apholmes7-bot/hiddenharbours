@@ -329,6 +329,122 @@ namespace HiddenHarbours.Tests.PlayMode
             Save(dir, "day", Capture(cam), prefix);
         }
 
+        // ---- fork machines at work: the shipped pallet on her forks, the player in her seat, at midday ----
+
+        const float NoonHour = 12f, ForkPlateHeading = -45f, ForkPlateLift = 0.3f;
+        const string FisherVisualPath = "Assets/_Project/Data/Characters/FisherIso.asset";
+        const string OffDeckMountsPath = "Assets/_Project/Data/Characters/CharacterOffDeckMounts.asset";
+        const string PalletPlatePath = "Assets/_Project/Data/Vehicles/Pallets/PalletGma.asset";
+        static readonly Color PalletStandInColor = new Color(0.62f, 0.50f, 0.34f, 1f);
+
+        /// <summary>
+        /// The compact tractor carrying the shipped pallet, the player drawn in her seat, at midday. The pallet
+        /// kind ships no art, so its footprint is drawn here as a plain plan rectangle (a TEST stand-in, raised
+        /// by the carried height on screen). Plates <c>forks_tractor_noon_native.png</c> / <c>_4x.png</c>.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator CompactTractorCarryingThePallet_WithThePlayerSeated_AtMidday()
+        {
+            yield return ForkMachineCarryingThePallet("Assets/_Project/Data/Vehicles/CompactTractor.asset", "forks_tractor");
+        }
+
+        IEnumerator ForkMachineCarryingThePallet(string defPath, string prefix)
+        {
+            string dir = System.Environment.GetEnvironmentVariable(EnvDir);
+            if (string.IsNullOrEmpty(dir))
+                Assert.Ignore($"SKIPPED, NOT VERIFIED: set {EnvDir} to an output folder to take the vehicle engine plates.");
+            WharfNightStage.RequireAGraphicsDevice();
+            Directory.CreateDirectory(dir);
+
+            _savedClock = GameServices.Clock;
+            _savedEnv = GameServices.Environment;
+            var clock = new FixedClock { Hour = NoonHour };
+            GameServices.Clock = clock;
+            GameServices.Environment = new SeedEnvironment();
+
+            _previous = SceneManager.GetActiveScene();
+            _fixture = SceneManager.CreateScene(FixtureScene);
+            SceneManager.SetActiveScene(_fixture);
+
+            var def = AssetDatabase.LoadAssetAtPath<VehicleDef>(defPath);
+            var kind = AssetDatabase.LoadAssetAtPath<PalletDef>(PalletPlatePath);
+            var fisher = AssetDatabase.LoadAssetAtPath<CharacterVisualDef>(FisherVisualPath);
+            var mounts = AssetDatabase.LoadAssetAtPath<CharacterOffDeckMountsDef>(OffDeckMountsPath);
+            Assert.That(def, Is.Not.Null, defPath);
+            Assert.That(def.Forks, Is.Not.Null, $"{def.Id} names no forks");
+            Assert.That(kind, Is.Not.Null, PalletPlatePath);
+            Assert.That(fisher, Is.Not.Null, FisherVisualPath);
+            Assert.That(mounts, Is.Not.Null, OffDeckMountsPath);
+
+            Ground();
+            Camera cam = PlateCamera(new Vector3(0f, 0f, -10f));
+
+            // Her, drivable (so her forks and door grow), standing still.
+            var go = Spawn(new GameObject($"{def.name}@forks", typeof(Rigidbody2D)));
+            go.SetActive(false);
+            go.transform.rotation = Quaternion.Euler(0f, 0f, ForkPlateHeading);
+            go.GetComponent<Rigidbody2D>().gravityScale = 0f;
+            var parked = go.AddComponent<ParkedVehicle>();
+            parked.Configure(def, drivable: true);
+            go.SetActive(true);
+            yield return null;
+            var forks = go.GetComponent<ForkCarrier>();
+            var door = go.GetComponent<VehicleDoor>();
+            Assert.That(forks, Is.Not.Null);
+            Assert.That(door, Is.Not.Null);
+
+            // The pallet in her pockets, then raised to the carry height through the forks' own rules.
+            Vector2 under = ForkMath.ToWorld(go.transform.position, ForkPlateHeading,
+                                             def.ForkMountLocal + new Vector2(0f, kind.DepthMeters * 0.5f));
+            var palletGo = Spawn(new GameObject("Pallet_plate"));
+            palletGo.SetActive(false);
+            palletGo.transform.SetPositionAndRotation(under, Quaternion.Euler(0f, 0f, ForkPlateHeading));
+            var pallet = palletGo.AddComponent<Pallet>();
+            pallet.Configure(kind, "pallet.plate");
+            palletGo.SetActive(true);
+            forks.LiftDemand = 1f;
+            for (int i = 0; i < 400 && (forks.Load == null || forks.LiftMeters < ForkPlateLift); i++) forks.Step(0.02f);
+            forks.LiftDemand = 0f;
+            Assert.That(forks.Load, Is.SameAs(pallet), "the pallet is on her forks");
+
+            // The stand-in footprint: a plain plan rectangle at the pallet, lifted on screen by its height.
+            var tex = Spawn(new Texture2D(1, 1));
+            tex.SetPixel(0, 0, PalletStandInColor);
+            tex.Apply();
+            var standIn = Spawn(new GameObject("PalletStandIn"));
+            standIn.transform.SetParent(palletGo.transform, false);
+            standIn.transform.localPosition = new Vector3(0f, pallet.LiftMeters + kind.DeckHeightMeters, 0f);
+            standIn.transform.localScale = new Vector3(kind.WidthMeters, kind.DepthMeters, 1f);
+            var standInSr = standIn.AddComponent<SpriteRenderer>();
+            standInSr.sprite = Spawn(Sprite.Create(tex, new Rect(0, 0, 1, 1), new Vector2(0.5f, 0.5f), 1f));
+            standInSr.sortingOrder = 32000;
+
+            // The player in her seat, drawn by his shipped drive clip.
+            var playerGo = Spawn(new GameObject("Fisher", typeof(SpriteRenderer), typeof(Rigidbody2D)));
+            playerGo.GetComponent<Rigidbody2D>().gravityScale = 0f;
+            playerGo.transform.position = door.DoorWorldPosition;
+            var walk = playerGo.AddComponent<HiddenHarbours.Player.PlayerWalkController>();
+            playerGo.AddComponent<IsoCharacterSprite>().Configure(fisher);
+            playerGo.AddComponent<CharacterClipPlayer>();
+            var drive = playerGo.AddComponent<HiddenHarbours.Player.PlayerDrivePresenter>();
+            drive.ConfigureMounts(mounts);
+            var switcherGo = Spawn(new GameObject("Switcher"));
+            var switcher = switcherGo.AddComponent<HiddenHarbours.Player.ControlSwitcher>();
+            switcher.Configure(walk, null, null, null, 0f, null);
+            switcher.ConfigureDriveInput(new HiddenHarbours.Player.HeldDriveInput());
+            if (ShellFlow.WorldInputBlocked) ShellFlow.Reset();
+            Assert.That(switcher.TryEnterDriving(door), Is.True, "the player could not take her seat");
+            for (int i = 0; i < 4; i++) yield return null;
+            Assert.That(drive.IsShowing, Is.True, $"nobody is drawn in the {def.Id}'s open seat");
+
+            File.WriteAllText(Path.Combine(dir, prefix + "_state.txt"),
+                $"{def.Id}: lift {forks.LiftMeters:0.###} m, load {pallet.LiftableId} at ({pallet.Position.x:0.##},{pallet.Position.y:0.##}) " +
+                $"lifted {pallet.LiftMeters:0.###} m; heel {def.ForkMountLocal}; driver showing {drive.IsShowing}\n");
+
+            yield return Hour(clock, NoonHour);
+            Save(dir, "noon", Capture(cam), prefix);
+        }
+
         ParkedVehicle Park(VehicleDef def, Vector2 at, float headingDegrees, VehiclePaintSchemeDef paint)
         {
             var go = Spawn(new GameObject($"{def.name}@{at.x:0},{at.y:0}", typeof(Rigidbody2D)));
