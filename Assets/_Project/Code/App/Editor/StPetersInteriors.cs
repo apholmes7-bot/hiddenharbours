@@ -331,7 +331,10 @@ namespace HiddenHarbours.App.Editor
         /// under every test in the suite.</para>
         /// </summary>
         public static readonly string[] UpperLevelPlanKeys =
-            { GinnyCottagePlanKey, "harbourGable", "creamSaltbox", "whiteGable" };
+            { GinnyCottagePlanKey, "harbourGable", "creamSaltbox", "whiteGable", TavernPlanKey };
+
+        /// <summary>The St Peters tavern's plan key: its barroom's room key (the build is the tavern's alone).</summary>
+        public const string TavernPlanKey = HiddenHarbours.Tools.RigBaking.StPetersTavernShell.Key;
 
         /// <summary>
         /// <b>The storey above, per site.</b> Returns an empty plan for everything not listed, which is
@@ -383,6 +386,7 @@ namespace HiddenHarbours.App.Editor
             "harbourGable" => EmptyUpperRoom("harbourGableUpper"),
             "creamSaltbox" => EmptyUpperRoom("creamSaltboxUpper"),
             "whiteGable" => EmptyUpperRoom("whiteGableUpper"),
+            TavernPlanKey => TavernUpperLevel(),
             GinnyCottagePlanKey => new UpperLevelPlan(
                 // No baked upstairs room: the storey above draws its own painted sheet (never the ground
                 // floor's, which paints the stair, the partitions and the settee).
@@ -520,6 +524,60 @@ namespace HiddenHarbours.App.Editor
             new WallRect(-3.60f, -2.45f, 3.05f, 4.55f,
                          "the painted settee against the south wall, by the front door"),
         };
+
+        /// <summary>
+        /// <b>The tavern keeper's flat over the barroom</b> (owner 2026-12-03: "a new resident, create an
+        /// apartment above it", "a backroom for stores/kegs/maintenance"). The storey above draws its own baked
+        /// room (<c>stPetersTavernUpper</c>, the same shell one storey up, a garret under the roof).
+        ///
+        /// <para><b>The frame.</b> The room's doorway is on its model's side wall, so the footprint is turned a
+        /// quarter (<see cref="InteriorFrame"/>): +y runs south to the street door, +x runs WEST. World metres
+        /// from the ground centre are x = -plan x, y = -plan y x 0.64. The storey is 12.04 m along the street
+        /// (plan x within ±6.02) and 8.88 m deep (plan y within ±4.44).</para>
+        ///
+        /// <para><b>The stair</b> climbs the backroom's east wall from south (its foot by the backroom floor) to
+        /// north (its head on a landing by the flat's kitchen), inside, so the keeper goes up without going out
+        /// in the weather and the flat needs no second street door. Its two halves are sea chest stand-ins whose
+        /// pictures the tavern builder hides (the flight and the stairwell are drawn,
+        /// <c>make_tavern_rooms.py</c>). The barroom/backroom partition, with its doorway behind the bar, and
+        /// the stair run are the ground floor's own walls; the stairwell and the bathroom closet are the flat's
+        /// partitions. The furniture and the kitchen and bathroom are stood by <c>StPetersTavern</c> in world
+        /// metres (its kit props are drawn square to the street, which this turned frame is not).</para>
+        /// </summary>
+        static UpperLevelPlan TavernUpperLevel() => new UpperLevelPlan(
+            roomKey: HiddenHarbours.Tools.RigBaking.StPetersTavernShell.UpperKey,
+            groundAdditions: new[]
+            {
+                new Furnishing("seaChest", new Vector2(-5.3f, 1.5f), 4,
+                               "the foot of the backroom stair, on the open floor just south of the flight. A STAND-IN: " +
+                               "the builder hides its picture and box; coming down, he arrives here",
+                               InteriorFixture.StairUp),
+            },
+            furnishings: new[]
+            {
+                new Furnishing("seaChest", new Vector2(-4.45f, -2.70f), 4,
+                               "the head of the stair: he steps off the top of the flight onto the floor beside the " +
+                               "stairwell, in front of the fridge; going up, he arrives here. Round 9: the stand-in is " +
+                               "where his PIVOT lands and his feet are a stride south of it, so it cannot stand on the " +
+                               "narrow landing north of the well (his feet came down in the stairwell and the landing " +
+                               "push stood him on the north wall line); and clear of the fridge's stop, which the " +
+                               "kitchen fits at run time a foot-offset south of its art (at -3.30 the walk audit " +
+                               "found him pushed 0.27 m south on arrival)",
+                               InteriorFixture.StairDown),
+            },
+            partitions: new[]
+            {
+                new WallRect(-6.02f, -4.97f, -3.0f, 0.9f, "the stairwell: the flight comes up through the floor here"),
+                new WallRect(3.97f, 6.32f, -1.74f, -1.44f, "the bathroom closet's front wall, east-west"),
+                new WallRect(3.97f, 4.27f, -4.74f, -3.24f, "the closet's east wall, north of its door"),
+                new WallRect(3.97f, 4.27f, -2.44f, -1.44f, "the closet's east wall, south of its door"),
+            },
+            groundWalls: new[]
+            {
+                new WallRect(-3.17f, -2.87f, -2.70f, 4.74f,
+                             "the wall between the barroom and the backroom, its doorway behind the bar to the back wall"),
+                new WallRect(-6.02f, -4.97f, -3.0f, 0.9f, "the stair run along the backroom's east wall"),
+            });
 
         static UpperLevelPlan EmptyUpperRoom(string key) => new UpperLevelPlan(key,
             System.Array.Empty<Furnishing>(), System.Array.Empty<Furnishing>(),
