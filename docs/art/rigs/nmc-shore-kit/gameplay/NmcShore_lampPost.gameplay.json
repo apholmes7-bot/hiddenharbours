@@ -113,7 +113,8 @@
     "intensity": 0.8,
     "reachM": 6.5,
     "when": "night",
-    "castsShadows": true
+    "castsShadows": true,
+    "lampType": "incandescent"
    }
   ]
  },

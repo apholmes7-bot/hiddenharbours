@@ -611,7 +611,8 @@
     "intensity": 0.5,
     "reachM": 4.2,
     "when": "night",
-    "castsShadows": true
+    "castsShadows": true,
+    "lampType": "incandescent"
    },
    {
     "at": [
@@ -627,7 +628,8 @@
     "intensity": 0.5,
     "reachM": 4.2,
     "when": "night",
-    "castsShadows": true
+    "castsShadows": true,
+    "lampType": "incandescent"
    },
    {
     "at": [
@@ -643,7 +645,8 @@
     "intensity": 0.5,
     "reachM": 4.2,
     "when": "night",
-    "castsShadows": true
+    "castsShadows": true,
+    "lampType": "incandescent"
    }
   ]
  },
