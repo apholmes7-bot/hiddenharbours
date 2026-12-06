@@ -194,6 +194,24 @@ namespace HiddenHarbours.Core
         }
 
         /// <summary>
+        /// <b>One fitting's roll, in degrees, when it rolls on its OWN radius.</b> The chassis roll is
+        /// solved on <see cref="VehicleMeshDef.WheelRadiusMeters"/> (the driven axle's radius); a wheel
+        /// on a different tyre covers the same ground in a different number of turns, so its angle is
+        /// the chassis angle scaled by <c>chassisRadius / fittingRadius</c>. A tractor's 0.33 m front
+        /// wheel turns 1.7 times for each turn of her 0.56 m rear.
+        ///
+        /// <para><b>A fitting radius of 0 (or less) means "the chassis radius"</b> and returns the
+        /// input unchanged, bit for bit: every vehicle baked before per-axle radii carries 0 there, so
+        /// nothing it draws can move.</para>
+        /// </summary>
+        public static float FittingRollDegrees(float chassisRollDegrees, float chassisRadiusMeters,
+                                               float fittingRadiusMeters)
+        {
+            if (fittingRadiusMeters <= 0f || chassisRadiusMeters <= 0f) return chassisRollDegrees;
+            return chassisRollDegrees * (chassisRadiusMeters / fittingRadiusMeters);
+        }
+
+        /// <summary>
         /// The rig's suspension drop at a point <paramref name="y"/> metres along the machine, in
         /// metres — <c>dz(y) = −(susF·travelF)·t − (susR·travelR)·(1−t)</c>,
         /// <c>t = (y − rearAxleY) / wheelbase</c>. Verbatim from <c>build()</c>.

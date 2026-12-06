@@ -605,6 +605,19 @@ namespace HiddenHarbours.Core
                  "at their own 28° while her wheels take a 30° inner lock.")]
         public float SteerLockDegrees;
 
+        // ---- a wheel on its own radius ----------------------------------------------------------
+
+        [Tooltip("For a fitting that ROLLS: the radius of the tyre it rolls on, metres. Each axle carries " +
+                 "its own, so a tractor's small front wheels turn faster than her big rears over the same " +
+                 "ground (rollDegrees * WheelRadiusMeters / this).\n\n" +
+                 "0 = the chassis WheelRadiusMeters, which is what every vehicle baked before per-axle " +
+                 "radii carries, so nothing on them moves.")]
+        [Min(0f)] public float RollRadiusMeters;
+
+        /// <summary>The radius this fitting rolls on: its own, or the chassis radius when it carries none.</summary>
+        public float RollRadiusOr(float chassisRadiusMeters) =>
+            RollRadiusMeters > 0f ? RollRadiusMeters : chassisRadiusMeters;
+
         /// <summary>
         /// The declared steer axis, unit length — or <c>Vector3.zero</c> when none was declared.
         /// ⚠️ Never falls back to vertical: see the tooltip. A caller that gets zero must refuse.
