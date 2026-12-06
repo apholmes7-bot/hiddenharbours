@@ -18,7 +18,9 @@
    where the ray there meets that same face at that same point (so a hidden line stays hidden) and never on the silhouette's
    edge (so nothing reads as an outline). A last pass folds any pixel left alone inside one other colour into that colour,
    any pixel with no pixel of its own colour touching it (a dot) into its neighbours' colour, and catch seen through a gap is
-   never left as a single pixel.
+   never left as a single pixel. A scene may also ask for no specks (minPatch): then any patch of one colour smaller than
+   that takes its neighbour's colour (the fish tray and the clam tote ask for 4; the lobster crate does not, so it stays the
+   deck catch kit's pixels).
 
    Exposes globalThis.DeckSolid = { PPM, SIN, COS, stepOf, rot, project, planarStep, render(scene, dir) }. */
 (function (root) {
@@ -151,7 +153,53 @@
     }
   }
 
-  /* scene = { shapes, tone(hit) -> hex, lines: [{ shape, face, pts, paint(hit) -> { c, catch } }], N, ox, oy }
+  /* no specks (new in this kit, only for a scene that asks with minPatch): every patch of one colour is at least minPatch
+     pixels (8-connected, so a diagonal one-pixel line is one long patch). A smaller patch takes the colour it shares the
+     most edge with (four-neighbour edges, then eight-neighbour, then the lower hex). Each merge removes a patch, so it ends.
+     The lobster crate does not ask, so its pixels stay the deck catch kit's. */
+  function patches(col, N) {
+    const id = new Int32Array(N * N).fill(-1), list = [];
+    for (let s = 0; s < N * N; s++) {
+      if (!col[s] || id[s] >= 0) continue;
+      const k = list.length, px = [s], c = col[s]; id[s] = k;
+      for (let q = 0; q < px.length; q++) {
+        const i = px[q], u = i % N;
+        for (const j of [i - N - 1, i - N, i - N + 1, i - 1, i + 1, i + N - 1, i + N, i + N + 1]) {
+          if (j < 0 || j >= N * N || Math.abs((j % N) - u) > 1 || id[j] >= 0 || col[j] !== c) continue;
+          id[j] = k; px.push(j);
+        }
+      }
+      list.push({ c, px });
+    }
+    return list;
+  }
+  function unspeck(col, N, min) {
+    for (let round = 0; round < 64; round++) {
+      const small = patches(col, N).filter((p) => p.px.length < min);
+      if (!small.length) return;
+      let changed = false;
+      for (const p of small) {
+        const c = col[p.px[0]]; if (p.px.some((i) => col[i] !== c)) continue;      // already merged this round
+        const four = new Map(), eight = new Map();
+        for (const i of p.px) {
+          const u = i % N;
+          [i - 1, i + 1, i - N, i + N, i - N - 1, i - N + 1, i + N - 1, i + N + 1].forEach((j, n) => {
+            if (j < 0 || j >= N * N || Math.abs((j % N) - u) > 1) return;
+            const d = col[j]; if (!d || d === c || p.px.includes(j)) return;
+            if (n < 4) four.set(d, (four.get(d) || 0) + 1);
+            eight.set(d, (eight.get(d) || 0) + 1);
+          });
+        }
+        if (!eight.size) continue;                                                    // a free-standing patch keeps its colour
+        const to = [...eight.keys()].sort((a, b) => (four.get(b) || 0) - (four.get(a) || 0) || eight.get(b) - eight.get(a) || (a < b ? -1 : 1))[0];
+        for (const i of p.px) col[i] = to;
+        changed = true;
+      }
+      if (!changed) return;
+    }
+  }
+
+  /* scene = { shapes, tone(hit) -> hex, lines: [{ shape, face, pts, paint(hit) -> { c, catch } }], N, ox, oy, minPatch? }
      -> { w, h, px, py, rgba, native, stats: { top, side } } */
   function render(scene, dir) {
     const N = scene.N || 96, ox = scene.ox || 48, oy = scene.oy || 66, a = dir * Math.PI / 4, k = stepOf(dir);
@@ -178,6 +226,7 @@
     for (let i = 0; i < N * N; i++) if (catchAt[i] && ![i - 1, i + 1, i - N, i + N].some((j) => catchAt[j])) { col[i] = catchAt[i]; catchAt[i] = null; }
     // tidy and undot until neither changes anything (for a box one round settles it, as in the deck catch kit)
     for (let round = 0; round < 8; round++) { const before = col.join(); tidy(col, N); undot(col, N); if (col.join() === before) break; }
+    if (scene.minPatch) unspeck(col, N, scene.minPatch);
     let x0 = N, y0 = N, x1 = -1, y1 = -1, top = 0, side = 0;
     for (let v = 0; v < N; v++) for (let u = 0; u < N; u++) {
       const i = v * N + u; if (!col[i]) continue;

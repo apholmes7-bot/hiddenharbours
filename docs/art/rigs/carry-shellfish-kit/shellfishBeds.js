@@ -9,13 +9,15 @@
    rock the terrain draws there (the contact sheet shows it on wet red sandstone, the island's ledge rock).
 
    HOW IT IS BUILT. The piece is a grid of 32 x 20 cells of 2 x 2 px, every other column shifted one pixel down (a column
-   bond, so clumps do not line up in rows), and every mark is a run of two pixels side by side: there is no single pixel, so
-   no dot, by construction, even where two pieces of different states meet. A cell is covered
-   when a noise value passes the state's threshold; the noise is the same for full, part and bare (so part picked is full
-   with clumps taken out, and bare is part with nearly all of it gone). A covered cell takes the mid tone, its top run the
-   lit tone where the cell above is bare rock and its bottom run the near-side tone where the cell below is bare (the
-   clump's top and its near side); inside a clump some runs are a shell's lit back or a crevice. A bare cell may carry
-   litter: empty valves, byssus, dead shell.
+   bond, so clumps do not line up in rows). Every cell is ONE flat tone, so every mark is a patch of four pixels or more:
+   no dot and no speck, by construction, even where two pieces of different states meet. A cell is covered when a noise
+   value passes the state's threshold; the noise is the same for full, part and bare (so part picked is full with clumps
+   taken out, and bare is part with nearly all of it gone). A covered cell takes the lit tone where the cell above is bare
+   rock (the clump's top), else the near-side tone where the cell below is bare (its near side), else the mid tone; inside a
+   clump some cells are a shell's lit back (the lit tone) or a crevice (the near-side tone). Three tones per bed. A bare
+   cell may carry litter, a whole cell of one tone: empty valves, byssus, dead shell. The bottom cell of every odd column
+   lies across the seam to the piece below; each of its halves takes the tone of the cell it lies against in its own piece
+   (and is left bare if that cell is bare), so even that cell never leaves a patch of two.
 
    WHY ANY TWO PIECES MEET. The noise is the sum of an edge noise, which repeats exactly every piece (so a piece's left edge
    continues its right edge, and its top its bottom), and a variant noise, blended in from the cells that touch the edge
@@ -36,14 +38,15 @@
   const KINDS = ['mussel', 'oyster'], STATES = ['full', 'part', 'bare'], VARIANTS = ['a', 'b', 'c'];
 
   const PAL = {
-    // blue mussel (shellfishRig.js mussel tones, the lit glint one step up): mid, lit top, near side, crevice, glint
+    // blue mussel (shellfishRig.js mussel tones): mid, lit top, near side (dp and glint are kept for the record, unused:
+    // the bed is drawn in three tones)
     mussel: { mid: '#293747', hi: '#3d5064', sh: '#1b2430', dp: '#10151a', glint: '#53687c',
       litter: ['#7c8fa0', '#4a3d2c'] },                                      // empty valves (pearly inside), byssus
-    // American oyster: grey-brown rough shell, the lit ruffled edge pale
+    // American oyster: grey-brown rough shell, the lit ruffled edge pale (three tones used: mid, hi, sh)
     oyster: { mid: '#827a69', hi: '#a89f8a', sh: '#5d574b', dp: '#3e3a32', glint: '#c9c1ac',
       litter: ['#bdb39c', '#958c78'] },                                      // dead shell, old shell
   };
-  // per kind: noise lattice per piece (octaves), thresholds per state, how often a clump cell shows a glint or a crevice,
+  // per kind: noise lattice per piece (octaves), thresholds per state, how often an inner clump cell shows a lit back or a crevice,
   // litter per state
   const KIND = {
     mussel: { octaves: [[6, 0.7], [12, 0.3]], T: { full: 0.42, part: 0.53, bare: 0.64 }, glint: 0.08, crevice: 0.10,
@@ -99,20 +102,36 @@
     const beside = (gx, gy, dx) => ((gx & 1) ? [[gx + dx, gy], [gx + dx, gy + 1]] : [[gx + dx, gy - 1], [gx + dx, gy]]);
     const P = PAL[k], K = KIND[k], rgba = new Uint8Array(PW * PH * 4);
     const put = (x, y, hex) => { const o = (mod(y, PH) * PW + mod(x, PW)) * 4; rgba[o] = parseInt(hex.slice(1, 3), 16); rgba[o + 1] = parseInt(hex.slice(3, 5), 16); rgba[o + 2] = parseInt(hex.slice(5, 7), 16); rgba[o + 3] = 255; };
+    // a covered cell's one tone: the lit top where the cell above is bare rock, else the near side where the cell below is
+    // bare, else mid; inside a clump some cells are a shell's lit back (hi) or a crevice (sh). Three tones, a whole cell each.
+    const toneAt = (gx, gy) => {
+      if (!at(gx, gy)) return null;
+      if (!at(gx, gy - 1)) return P.hi;
+      if (!at(gx, gy + 1)) return P.sh;
+      const c = info[mod(gy, GH) * GW + mod(gx, GW)];
+      if (!c.straddle && [...beside(gx, gy, -1), ...beside(gx, gy, 1)].every(([x, y]) => at(x, y))) {
+        const r = hash(c.bx, c.by, c.seed * 7 + 1);
+        if (r < K.glint) return P.hi; if (r < K.glint + K.crevice) return P.sh;
+      }
+      return P.mid;
+    };
     for (let gy = 0; gy < GH; gy++) for (let gx = 0; gx < GW; gx++) {
       const c = info[gy * GW + gx], x0 = 2 * gx, y0 = 2 * gy + (gx & 1);
       if (at(gx, gy)) {
-        const openAbove = !at(gx, gy - 1), openBelow = !at(gx, gy + 1);
-        const inner = !c.straddle && !openAbove && !openBelow && [...beside(gx, gy, -1), ...beside(gx, gy, 1)].every(([x, y]) => at(x, y));
-        let top = openAbove ? P.hi : P.mid, bot = openBelow ? P.sh : P.mid;
-        if (inner) {
-          const r = hash(c.bx, c.by, c.seed * 7 + 1);
-          if (r < K.glint) top = P.glint; else if (r < K.glint + K.crevice) bot = P.dp;
+        if (c.straddle) {
+          // the seam cell: each half joins the cell it lies against in its own piece and takes that cell's tone, so neither
+          // half is ever a patch of two on its own, whatever piece is drawn beside it
+          const up = toneAt(gx, gy - 1), down = toneAt(gx, gy + 1);
+          if (up) { put(x0, y0, up); put(x0 + 1, y0, up); }
+          if (down) { put(x0, y0 + 1, down); put(x0 + 1, y0 + 1, down); }
+        } else {
+          const t = toneAt(gx, gy);
+          put(x0, y0, t); put(x0 + 1, y0, t); put(x0, y0 + 1, t); put(x0 + 1, y0 + 1, t);
         }
-        put(x0, y0, top); put(x0 + 1, y0, top); put(x0, y0 + 1, bot); put(x0 + 1, y0 + 1, bot);
-      } else {
+      } else if (!c.straddle) {
+        // litter on bare rock: an empty valve or dead shell, a whole cell (four pixels) of one tone
         const r = hash(c.bx, c.by, c.seed * 7 + 2);
-        if (r < K.litter[c.state]) { const hex = P.litter[hash(c.by, c.bx, c.seed * 7 + 3) < 0.5 ? 0 : 1]; put(x0, y0, hex); put(x0 + 1, y0, hex); }
+        if (r < K.litter[c.state]) { const hex = P.litter[hash(c.by, c.bx, c.seed * 7 + 3) < 0.5 ? 0 : 1]; put(x0, y0, hex); put(x0 + 1, y0, hex); put(x0, y0 + 1, hex); put(x0 + 1, y0 + 1, hex); }
       }
     }
     return { w: PW, h: PH, rgba };

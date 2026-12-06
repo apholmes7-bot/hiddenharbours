@@ -3964,7 +3964,7 @@
           "guid": "7ba2b36c10d98983a32835aa5f675f63",
           "fileID": "-8991365719428334083",
           "variant": "a",
-          "cover": 0.3516
+          "cover": 0.3586
         },
         {
           "name": "MusselBed_Part_B",
@@ -4010,7 +4010,7 @@
           "guid": "566e11a277963b9ecfdd47926e81a681",
           "fileID": "3930185022287807252",
           "variant": "c",
-          "cover": 0.3297
+          "cover": 0.3289
         },
         {
           "name": "MusselBed_Bare_A",
@@ -4033,7 +4033,7 @@
           "guid": "6a8d26d2499075aae4f681312be79487",
           "fileID": "-3405048997177775673",
           "variant": "a",
-          "cover": 0.1148
+          "cover": 0.1328
         },
         {
           "name": "MusselBed_Bare_B",
@@ -4056,7 +4056,7 @@
           "guid": "7acd3336a74f44556ceb2f4f52c5ef1d",
           "fileID": "-5660539634097326788",
           "variant": "b",
-          "cover": 0.2055
+          "cover": 0.2156
         },
         {
           "name": "MusselBed_Bare_C",
@@ -4079,7 +4079,7 @@
           "guid": "0b647cc3564d3946001eaf47b15d8d7b",
           "fileID": "-452445139841677577",
           "variant": "c",
-          "cover": 0.0922
+          "cover": 0.1047
         }
       ]
     },
@@ -4190,7 +4190,7 @@
           "guid": "f5a3377e6cbdcfffff469213905d3cd4",
           "fileID": "8369370847775786664",
           "variant": "c",
-          "cover": 0.5953
+          "cover": 0.5938
         },
         {
           "name": "OysterBed_Part_A",
@@ -4213,7 +4213,7 @@
           "guid": "6963c7f7daede8313213b4ea23ff8af7",
           "fileID": "2657726752523583236",
           "variant": "a",
-          "cover": 0.5219
+          "cover": 0.5266
         },
         {
           "name": "OysterBed_Part_B",
@@ -4236,7 +4236,7 @@
           "guid": "43f505075fa1d34a309932a4f03025db",
           "fileID": "-6557867122614352438",
           "variant": "b",
-          "cover": 0.4266
+          "cover": 0.4297
         },
         {
           "name": "OysterBed_Part_C",
@@ -4259,7 +4259,7 @@
           "guid": "0536573efd98918af8f53476eb589efd",
           "fileID": "-3805911061522417482",
           "variant": "c",
-          "cover": 0.3383
+          "cover": 0.3453
         },
         {
           "name": "OysterBed_Bare_A",
@@ -4282,7 +4282,7 @@
           "guid": "d5e812e210b0ef0fe17027bb660fd669",
           "fileID": "-5754201736213439125",
           "variant": "a",
-          "cover": 0.2336
+          "cover": 0.2461
         },
         {
           "name": "OysterBed_Bare_B",
@@ -4305,7 +4305,7 @@
           "guid": "cc5abd6c56aaae75d5ee74c2578c3fe3",
           "fileID": "2015529983572514141",
           "variant": "b",
-          "cover": 0.1891
+          "cover": 0.2008
         },
         {
           "name": "OysterBed_Bare_C",
@@ -4328,7 +4328,7 @@
           "guid": "1657afea773f5841c9de46e477c05817",
           "fileID": "942553189459413793",
           "variant": "c",
-          "cover": 0.1633
+          "cover": 0.175
         }
       ]
     }

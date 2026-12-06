@@ -128,7 +128,7 @@
       "guid": "7ba2b36c10d98983a32835aa5f675f63",
       "fileID": "-8991365719428334083",
       "variant": "a",
-      "cover": 0.3516
+      "cover": 0.3586
     },
     {
       "name": "MusselBed_Part_B",
@@ -174,7 +174,7 @@
       "guid": "566e11a277963b9ecfdd47926e81a681",
       "fileID": "3930185022287807252",
       "variant": "c",
-      "cover": 0.3297
+      "cover": 0.3289
     },
     {
       "name": "MusselBed_Bare_A",
@@ -197,7 +197,7 @@
       "guid": "6a8d26d2499075aae4f681312be79487",
       "fileID": "-3405048997177775673",
       "variant": "a",
-      "cover": 0.1148
+      "cover": 0.1328
     },
     {
       "name": "MusselBed_Bare_B",
@@ -220,7 +220,7 @@
       "guid": "7acd3336a74f44556ceb2f4f52c5ef1d",
       "fileID": "-5660539634097326788",
       "variant": "b",
-      "cover": 0.2055
+      "cover": 0.2156
     },
     {
       "name": "MusselBed_Bare_C",
@@ -243,7 +243,7 @@
       "guid": "0b647cc3564d3946001eaf47b15d8d7b",
       "fileID": "-452445139841677577",
       "variant": "c",
-      "cover": 0.0922
+      "cover": 0.1047
     }
   ]
 }

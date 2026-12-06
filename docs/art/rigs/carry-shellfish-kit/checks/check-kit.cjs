@@ -3,7 +3,8 @@
      node docs/art/rigs/carry-shellfish-kit/checks/check-kit.cjs
    Node 18+, built-ins only. It re-runs the bake in memory (bake.cjs build()) and holds every file on disk to it byte for
    byte, then reads every committed picture back and checks it: binary alpha, no outline colours, no dots, no dark one-pixel
-   ring, no lone-pixel noise, a meta with PPU 32 / point filter / no compression / no mips / one rect = the whole picture / the
+   ring, no lone-pixel noise, no speck (every 8-connected patch of one colour 4 pixels or more; the lobster crate, kept as
+   #1686's pixels, is the one exception, and the beds are also checked tiled and joined in pairs), a meta with PPU 32 / point filter / no compression / no mips / one rect = the whole picture / the
    pivot at the ground point; the containers' size at 32 px/m in the 40 degree view, top and near side in every facing,
    even steps, grips and weights; the beds' size, that any two pieces of a state join with no seam (the joined picture is
    exactly the picture of the two drawn as one), that variants differ, that part picked is full with clumps taken out; then
@@ -52,6 +53,36 @@ function dotsIn(w, h, rgba, wrap) {
   return dots + holes;
 }
 
+/* specks: an 8-connected patch of one colour under MIN_PATCH pixels anywhere in a picture (the fills included). A diagonal
+   one-pixel line is one long patch, so it passes. wrap = the picture tiles with itself (a bed). SMALL_OK names what may keep
+   smaller patches, by piece: only the lobster crate, which is the deck catch kit's crate (#1686) pixel for pixel and must
+   stay so; no small detail of this kit's own drawing is excepted. */
+const MIN_PATCH = 4, SMALL_OK = { carryLobsterCrate: 'the deck catch kit’s crate (#1686), kept pixel for pixel' };
+function smallPatches(w, h, rgba, wrap) {
+  const N = w * h, key = new Int32Array(N).fill(-1), seen = new Uint8Array(N), out = [];
+  for (let i = 0; i < N; i++) if (rgba[i * 4 + 3]) key[i] = (rgba[i * 4] << 16) | (rgba[i * 4 + 1] << 8) | rgba[i * 4 + 2];
+  for (let s = 0; s < N; s++) {
+    if (key[s] < 0 || seen[s]) continue;
+    const px = [s]; seen[s] = 1;
+    for (let q = 0; q < px.length; q++) {
+      const x = px[q] % w, y = (px[q] / w) | 0;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        let X = x + dx, Y = y + dy;
+        if (wrap) { X = (X + w) % w; Y = (Y + h) % h; } else if (X < 0 || Y < 0 || X >= w || Y >= h) continue;
+        const j = Y * w + X; if (seen[j] || key[j] !== key[s]) continue;
+        seen[j] = 1; px.push(j);
+      }
+    }
+    if (px.length < MIN_PATCH) out.push({ c: '#' + key[s].toString(16).padStart(6, '0'), x: s % w, y: (s / w) | 0, n: px.length });
+  }
+  return out;
+}
+const speckCheck = (what, w, h, rgba, wrap) => {
+  const sp = smallPatches(w, h, rgba, wrap);
+  check(sp.length === 0, 'no speck: every patch of one colour is ' + MIN_PATCH + ' pixels or more (8-connected)' + (wrap ? ', tiled' : ''),
+    what + ' (' + sp.length + ' patches: ' + sp.slice(0, 4).map((s) => s.c + ' at ' + s.x + ',' + s.y + ' x' + s.n).join('; ') + ')');
+};
+
 function lookRules(rel, w, h, rgba, wrap) {
   const at = (x, y) => (x < 0 || y < 0 || x >= w || y >= h || rgba[(y * w + x) * 4 + 3] === 0) ? null : hex(rgba[(y * w + x) * 4], rgba[(y * w + x) * 4 + 1], rgba[(y * w + x) * 4 + 2]);
   let badAlpha = 0, outline = 0, lone = 0, opaque = 0; const colours = new Map(), edge = [];
@@ -85,6 +116,10 @@ for (const pic of plan.pictures) {
   const im = PNG.decode(fs.readFileSync(file)), meta = fs.existsSync(file + '.meta') ? fs.readFileSync(file + '.meta', 'utf8') : '';
   check(sources.pictures[rel] === PNG.sha(im.rgba), 'sources.json pins the picture’s pixels', rel);
   lookRules(rel, im.w, im.h, im.rgba, pic.variant !== undefined);
+  if (!SMALL_OK[pic.piece]) {
+    speckCheck(rel, im.w, im.h, im.rgba, false);
+    if (pic.variant !== undefined) speckCheck(rel, im.w, im.h, im.rgba, true);
+  }
   check(!!meta, 'picture has a meta', rel);
   check(metaNum(meta, /^  spritePixelsToUnits: (\d+)/m) === 32, 'meta PPU 32', rel);
   check(metaNum(meta, /^    filterMode: (\d+)/m) === 0, 'meta point filter', rel);
@@ -169,6 +204,8 @@ for (const piece of plan.pieces.filter((p) => p.kind === 'bed')) {
       const jv = SB.renderLayout(k, [[{ state: st, variant: a }], [{ state: st, variant: b }]]).rgba;
       check(Buffer.compare(Buffer.from(v2), Buffer.from(jv)) === 0, piece.label + ' ' + st + ': ' + a + ' above ' + b + ' joins with no seam', '');
       check(dotsIn(128, 40, h2, true) === 0 && dotsIn(64, 80, v2, true) === 0, piece.label + ' ' + st + ': no dots across the seams of ' + a + ' and ' + b, '');
+      speckCheck(piece.label + ' ' + st + ': ' + a + ' beside ' + b, 128, 40, h2, true);
+      speckCheck(piece.label + ' ' + st + ': ' + a + ' above ' + b, 64, 80, v2, true);
     }
     // variants differ in the middle (beyond the joining band), so a row of pieces shows no repeat
     const mids = SB.VARIANTS.map((v) => SB.render(k, st, v).rgba);
@@ -186,6 +223,8 @@ for (const piece of plan.pieces.filter((p) => p.kind === 'bed')) {
     const A = SB.render(k, s1, 'a').rgba, Bv = SB.render(k, s2, 'b').rgba, h2 = new Uint8Array(128 * 40 * 4), v2 = new Uint8Array(64 * 80 * 4);
     blit(h2, 128, A, 64, 40, 0, 0); blit(h2, 128, Bv, 64, 40, 64, 0); blit(v2, 64, A, 64, 40, 0, 0); blit(v2, 64, Bv, 64, 40, 0, 40);
     check(dotsIn(128, 40, h2, false) === 0 && dotsIn(64, 80, v2, false) === 0, piece.label + ': ' + s1 + ' beside and above ' + s2 + ' leaves no dots', '');
+    speckCheck(piece.label + ': ' + s1 + ' beside ' + s2, 128, 40, h2, false);
+    speckCheck(piece.label + ': ' + s1 + ' above ' + s2, 64, 80, v2, false);
   }
   // part picked is full with clumps taken out, and bare is part with more taken out (litter aside): the state swaps in place
   const lit = litterOf(k);

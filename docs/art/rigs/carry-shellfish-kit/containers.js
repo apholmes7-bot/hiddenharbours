@@ -18,7 +18,8 @@
                                        the sides. Fill: whole groundfish (cod and haddock) laid on their sides, ice between.
      CLAM TOTE      0.56 x 0.38 x 0.28  vented plastic harvest tote, green, inside about 0.51 x 0.33 x 0.26 = 44 litres (a
                                        heaped bushel), a hand hole in each end, five vent slots on each long side. Fill:
-                                       soft-shell clams, seen over the rim and through the vents.
+                                       soft-shell clams, seen over the rim and through the vents (a vent shows clams
+                                       when the fill is over its middle).
      LOBSTER CRATE  0.90 x 0.60 x 0.35  the slatted wooden lobster crate with rope handles: the deck catch kit's crate (#1686),
                                        the same size, wood and drawing, copied verbatim, so the pictures are the same.
 
@@ -37,6 +38,7 @@
   const STATES = ['empty', 'part', 'full'];
   const lit = (h) => S.planarStep(h.nw);
   const insideFace = (f) => f.startsWith('in-');
+  const MIN_PATCH = 4;                                              // no patch of one colour under 4 px (fish tray, clam tote)
 
   // ---- FISH TRAY -----------------------------------------------------------------------------------------------------------
   const fishTray = (() => {
@@ -83,7 +85,7 @@
         if ((h.face === 'x-' || h.face === 'x+') && Math.abs(P[1]) <= HOLE.halfW && Math.abs(P[2] - HOLE.z) <= HOLE.halfH) return RAMP.plastic[0];
         return RAMP.plastic[k];
       };
-      return { shapes: [tub], lines, tone, N: 96, ox: 48, oy: 66 };
+      return { shapes: [tub], lines, tone, N: 96, ox: 48, oy: 66, minPatch: MIN_PATCH };
     }
     const GRIPS = { gripL: [L / 2, 0, HOLE.z], gripR: [-L / 2, 0, HOLE.z] };
     const WEIGHT = { emptyKg: 3.5, fullKg: 25, partFill: 0.5, holds: 'about 21.5 kg of whole groundfish and ice' };
@@ -96,24 +98,26 @@
     const DIMS = { length: L, width: Wd, height: Ht, wall: WALL, floor: FLOOR, insideLitres: 44 };
     const FILLZ = { empty: FLOOR, part: FLOOR + 0.12, full: Ht - 0.035 };
     const HOLE = { halfW: 0.06, z: 0.215, halfH: 0.02 };
-    const VENTS_X = [-0.2, -0.1, 0, 0.1, 0.2], VENT_Z = [0.06, 0.17];
+    const VENTS_X = [-0.2, -0.1, 0, 0.1, 0.2], VENT_Z = [0.05, 0.20];   // a slot four pixels tall
     const RAMP = { plastic: ['#203024', '#2c4231', '#3b5841', '#4e7155', '#678c6c'] };
     const CLAM = { shell: '#c9b083', light: '#e7d8b0', gap: '#8a6a48', side: '#9c7f57' };   // shellfishRig.js clam tones
-    // soft-shell clams in plan: a staggered grid of shells, each a small ellipse at its own turn
+    // soft-shell clams in plan: a staggered grid of shells, each an ellipse at its own turn in one flat tone (pale or
+    // shell), 0.10 x 0.075 m so it is a patch of four pixels or more at every facing; the gap tone between
     const hash = (i, j) => { let n = (i * 73856093) ^ (j * 19349663); n = (n ^ (n >>> 13)) * 1274126177; return ((n ^ (n >>> 16)) >>> 0) / 4294967296; };
     function clamAt(x, y) {
-      const sy = 0.075, sx = 0.09, j = Math.round(y / sy), off = (j & 1) ? sx / 2 : 0, i = Math.round((x - off) / sx);
+      const sy = 0.085, sx = 0.11, j = Math.round(y / sy), off = (j & 1) ? sx / 2 : 0, i = Math.round((x - off) / sx);
       for (const [di, dj] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) {
         const ii = i + di, jj = j + dj, cx = ii * sx + ((jj & 1) ? sx / 2 : 0), cy = jj * sy, a = hash(ii, jj) * Math.PI;
         const c = Math.cos(a), s = Math.sin(a), u = (x - cx) * c + (y - cy) * s, v = -(x - cx) * s + (y - cy) * c;
-        if ((u / 0.04) ** 2 + (v / 0.028) ** 2 <= 1) return hash(jj, ii) < 0.45 ? CLAM.light : CLAM.shell;
+        if ((u / 0.05) ** 2 + (v / 0.0375) ** 2 <= 1) return hash(jj, ii) < 0.45 ? CLAM.light : CLAM.shell;
       }
       return CLAM.gap;
     }
     function scene(state) {
       const tub = { kind: 'tub', min: [-L / 2, -Wd / 2, 0], max: [L / 2, Wd / 2, Ht], wall: WALL, fillZ: FILLZ[state] };
       const lines = [];
-      const vent = (h) => (h.P[2] < FILLZ[state] - 0.005 ? { c: CLAM.side, gap: RAMP.plastic[0] } : { c: RAMP.plastic[0] });
+      // a vent is one colour: the clams' side where the fill is over its middle, else the dark slot (half and half would be specks)
+      const vent = () => (FILLZ[state] > (VENT_Z[0] + VENT_Z[1]) / 2 ? { c: CLAM.side } : { c: RAMP.plastic[0] });
       for (const sy of [-1, 1]) for (const x of VENTS_X)
         lines.push({ shape: tub, face: sy < 0 ? 'y-' : 'y+', pts: [[x, sy * Wd / 2, VENT_Z[0]], [x, sy * Wd / 2, VENT_Z[1]]], paint: vent });
       const tone = (h) => {
@@ -123,7 +127,7 @@
         if ((h.face === 'x-' || h.face === 'x+') && Math.abs(P[1]) <= HOLE.halfW && Math.abs(P[2] - HOLE.z) <= HOLE.halfH) return RAMP.plastic[0];
         return RAMP.plastic[k];
       };
-      return { shapes: [tub], lines, tone, N: 96, ox: 48, oy: 66 };
+      return { shapes: [tub], lines, tone, N: 96, ox: 48, oy: 66, minPatch: MIN_PATCH };
     }
     const GRIPS = { gripL: [L / 2, 0, HOLE.z], gripR: [-L / 2, 0, HOLE.z] };
     const WEIGHT = { emptyKg: 2, fullKg: 29, partFill: 0.5, holds: 'about 27 kg of soft-shell clams, a heaped bushel' };

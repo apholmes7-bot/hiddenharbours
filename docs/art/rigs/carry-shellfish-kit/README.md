@@ -3,8 +3,9 @@
 Three containers the player lifts with both hands (a fish tray, a clam tote, a lobster crate), each empty, part full and
 full in eight facings, with real sizes, weights and two grip points in data; and the shellfish beds for the island's
 south-west ledge (a mussel bed and an oyster bed, full, part picked and bare, three variants each) as 2 m pieces that sit
-side by side in any order. 32 px to the metre, scale 1, the 3/4 view at 40 degrees, flat stepped tones, no outline, no
-dots, binary alpha, pivot on the ground. Day only: nothing here carries a light.
+side by side in any order. 32 px to the metre, scale 1, the 3/4 view at 40 degrees, flat stepped tones in patches of
+four pixels or more (no dots, no specks), no outline, binary alpha, pivot on the ground. Day only: nothing here carries a
+light.
 
 ## Run it
 
@@ -69,17 +70,38 @@ seed), a meta that exists keeps its GUID.
 - **It lies on the terrain's own rock.** The piece paints only the shellfish, their crevices and the litter (empty
   valves and byssus for mussels, dead shell for oysters); bare rock is transparent, so the bed takes whatever rock the
   ground draws on the ledge. The sheet shows it on wet red sandstone (`#784a3a`, the rock kit's sandstone at its wet tide).
-- **Built so no dot can happen.** A grid of 2 x 2 px cells, every other column one pixel lower; every mark is a run of two
-  pixels. A cell is covered where one noise value passes the state's threshold, the same noise for every state, so part
+- **Built so no dot or speck can happen.** A grid of 2 x 2 px cells, every other column one pixel lower. Every cell is
+  one flat tone, so every mark is a patch of four pixels or more. A covered cell is the lit tone where the cell above is
+  bare rock (a clump's top), the near-side tone where the cell below is bare (its near side), else the mid tone; inside a
+  clump some cells are a shell's lit back or a crevice. Three tones per bed. Litter on bare rock is a whole cell of one
+  tone. The bottom cell of every odd column lies across the seam to the piece below: each half takes the tone of the cell
+  it lies against in its own piece, so it is never a patch of two, whatever piece is beside it. A cell is covered where one noise value passes the state's threshold, the same noise for every state, so part
   picked is full with clumps taken out and bare keeps only spat and litter: the state swaps in place.
 - **Any two pieces meet.** The noise is an edge noise that repeats every piece, blended into a variant noise from the
   cells touching the edge inward over 8 px; every mark depends only on its cell and the cells touching it. So any two
   pieces of one state, any variants, any side, join with no seam (the check proves every pair is exactly the two drawn as
   one), and only the outermost 2 px are the same in every piece, so a field shows no repeat. Two pieces of different states
-  join with no dots, the denser one stopping at the seam (a picked edge).
+  join with no dots and no specks, the denser one stopping at the seam (a picked edge).
 - **Where.** Drawn for the West Ledges reef bench (`coast.stp_west_ledges`), which bares at a spring low. The picking
   rule's beds (`pickingbed.st_peters_mussels`, `pickingbed.st_peters_oysters`) stand at the bar-head beach in data today;
   placing these pieces, and moving or adding beds, is world-content work.
+
+## No specks
+
+Every patch of one colour is at least four pixels (8-connected, so a diagonal one-pixel line counts as one long patch).
+The check fails on any smaller patch in any picture, in every bed tiled with itself, and in every pair of beds joined
+side by side and one above the other (same state and mixed states).
+- The beds are built of one-tone cells (above), so they meet it by construction.
+- The fish tray and the clam tote ask the renderer for it (`minPatch: 4` in `solid.js`): a smaller patch takes the colour
+  it shares the most edge with. The clams are larger (0.10 x 0.075 m, one flat tone each), and a vent slot is four pixels
+  tall and one colour (the clams' side where the fill is over its middle, else the dark slot).
+- **The lobster crate is the one exception.** It is the deck catch kit's crate (#1686) pixel for pixel, so the two still
+  match; its pictures keep #1686's small patches (115 in its 24 pictures) and the check names it as excepted. Changing
+  it here would make the two crates differ; the fix belongs in #1686's kit first.
+
+Before this rule: the beds had 737 patches under four pixels (1474 pixels, 7.6% of their pixels), the fish tray and
+clam tote 216 (481 pixels), the lobster crate 115. Now: 0 in the beds, 0 in the fish tray and clam tote, and the lobster
+crate's 115 unchanged.
 
 ## Already on main (not edited)
 
@@ -96,5 +118,5 @@ seed), a meta that exists keeps its GUID.
 - The diagonal facings of the containers step depth 2:1, not sin 40: a fifth shallower than true.
 - The fish in the tray are one or two pixels deep at the straight-on facings (depth is foreshortened): they read as a
   layer of fish, not as single fish.
-- The bed texture is made of two-pixel runs on a staggered grid; seen whole it reads as clumps of shell, seen at 4x the
-  stagger shows as small vertical steps on the clump tops.
+- The bed texture is made of 2 x 2 px cells of one tone on a staggered grid; seen whole it reads as clumps of shell,
+  seen at 4x the cells show as small squares and the stagger as one-pixel steps on the clump tops.
