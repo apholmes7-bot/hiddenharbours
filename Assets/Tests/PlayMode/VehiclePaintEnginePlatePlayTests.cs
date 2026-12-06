@@ -261,7 +261,20 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return FourSchemesBesideTheSedanAndADually("Assets/_Project/Data/Vehicles/CompactTractor.asset", "tractor");
         }
 
-        IEnumerator FourSchemesBesideTheSedanAndADually(string defPath, string prefix)
+        /// <summary>
+        /// The forklift by day, laid out as the tractor's plate but with the compact tractor in the Dually's place: her
+        /// four schemes in a row, then the tractor, a sedan and the forklift in her first scheme for scale. Plates are
+        /// <c>forklift_day_native.png</c> / <c>forklift_day_4x.png</c> and <c>forklift_schemes.txt</c>.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator ForkliftsInTheirFourSchemes_BesideASedanAndTheTractor_ByDay()
+        {
+            yield return FourSchemesBesideTheSedanAndADually("Assets/_Project/Data/Vehicles/Forklift.asset", "forklift",
+                                                             "Assets/_Project/Data/Vehicles/CompactTractor.asset");
+        }
+
+        IEnumerator FourSchemesBesideTheSedanAndADually(string defPath, string prefix,
+                                                        string neighbourPath = "Assets/_Project/Data/Vehicles/Dually3500.asset")
         {
             string dir = System.Environment.GetEnvironmentVariable(EnvDir);
             if (string.IsNullOrEmpty(dir))
@@ -281,7 +294,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
             var body = AssetDatabase.LoadAssetAtPath<VehicleDef>(defPath);
             var sedan = AssetDatabase.LoadAssetAtPath<VehicleDef>("Assets/_Project/Data/Vehicles/Sedan4Door.asset");
-            var dually = AssetDatabase.LoadAssetAtPath<VehicleDef>("Assets/_Project/Data/Vehicles/Dually3500.asset");
+            var dually = AssetDatabase.LoadAssetAtPath<VehicleDef>(neighbourPath);
             Assert.That(body, Is.Not.Null, defPath);
             Assert.That(sedan, Is.Not.Null);
             Assert.That(dually, Is.Not.Null);
