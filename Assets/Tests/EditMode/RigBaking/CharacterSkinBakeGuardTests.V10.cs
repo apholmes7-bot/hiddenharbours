@@ -47,7 +47,7 @@ namespace HiddenHarbours.Tests.RigBaking
                 if (_v10Host == null)
                 {
                     _v10Host = RigScriptHostFactory.Create();
-                    CharacterSkinExtractor.Load9(_v10Host, CharacterRigKit.Rig10);
+                    CharacterSkinExtractor.Load9ForSkins(_v10Host, CharacterRigKit.Rig10);   // as the bake loads it
                 }
                 return _v10Host;
             }

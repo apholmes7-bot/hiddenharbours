@@ -203,7 +203,7 @@ namespace HiddenHarbours.Tools.RigBaking
         /// <see cref="CharacterCarryPoseDef"/> asks for <c>buckets</c>. The rig bakes no run at the wheel
         /// or the oars, so there is none to switch on.</para>
         /// </summary>
-        public static readonly string[] CastMeshStates = WithCarryAndPickStates(WithLaterIdleFidgetStates(WithShowCatchState(WithIdleFidgetStates(WithFishingAndDigStates(WithSeatedHelmStates(new[]
+        public static readonly string[] CastMeshStates = WithStowStates(WithCarryAndPickStates(WithLaterIdleFidgetStates(WithShowCatchState(WithIdleFidgetStates(WithFishingAndDigStates(WithSeatedHelmStates(new[]
         {
             CharacterSkinStateMap.Idle, CharacterSkinStateMap.Walk,
             CharacterSkinStateMap.Run, CharacterSkinStateMap.Balance,
@@ -216,7 +216,7 @@ namespace HiddenHarbours.Tools.RigBaking
             "hauler", "bench", "chop", "lift",
             "place", "toss", "board_buckets", "board_tray",
             "board_pot", "boardDown_buckets", "boardDown_tray", "boardDown_pot",
-        }))))));
+        })))))));
 
         private static string[] WithFishingAndDigStates(string[] existing)
         {
@@ -676,7 +676,7 @@ namespace HiddenHarbours.Tools.RigBaking
             {
                 // The live kit goes into the host first: ComposeV9 reads whichever kit its host holds,
                 // and a host nobody loaded reads as rig 9.
-                if (LiveRigIsV9) CharacterSkinExtractor.Load9(host, LiveKit);
+                if (LiveRigIsV9) CharacterSkinExtractor.Load9ForSkins(host, LiveKit);   // with its clip add-ons
                 bake = LiveRigIsV9 ? ComposeV9(host, preset, existing, progress)
                                    : Compose(host, preset, existing, progress);
                 if (LiveKit == CharacterRigKit.Rig10)

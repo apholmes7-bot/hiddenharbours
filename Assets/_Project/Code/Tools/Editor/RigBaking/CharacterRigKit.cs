@@ -31,7 +31,7 @@ namespace HiddenHarbours.Tools.RigBaking
         /// exports <c>TOL</c>, <c>DITHER</c>, <c>INK</c> and <c>AIM</c> (<see cref="ExportsNumbers"/>).</summary>
         public static readonly CharacterRigKit Rig10 = new CharacterRigKit(
             "characterRig10", "characterIsoRig10", "10.3", 10, "v10", "CAST10", faceMarks: true,
-            exportsNumbers: true);
+            exportsNumbers: true, clipAddOns: new[] { CharacterClipAddOn.Stow10 });
 
         /// <summary>Rig 11.0: the next-iteration proposal (2026-11-11), a copy of rig 10.3 with a key
         /// that leans left, a larger head and hands and a higher tone gain. It is no one's live rig:
@@ -86,9 +86,17 @@ namespace HiddenHarbours.Tools.RigBaking
         /// <c>R7</c> (7 decimals), and the sidecar check prints the rig's sidecars through it too.</summary>
         public readonly bool ExportsNumbers;
 
+        /// <summary>The clip add-ons the skin bake loads between the rig and its pose library, in order
+        /// (<see cref="CharacterClipAddOn"/>). Never empty-null; empty for a kit with none. Only the skin
+        /// bake and the guards that replay it load them (<see cref="CharacterSkinExtractor.Load9ForSkins"/>):
+        /// the rig's own checks and exports are read on the rig alone.</summary>
+        public readonly CharacterClipAddOn[] ClipAddOns;
+
         CharacterRigKit(string catalogKey, string rigName, string revision, int pass, string fileTag,
-                        string presetTable, bool faceMarks, bool exportsNumbers)
+                        string presetTable, bool faceMarks, bool exportsNumbers,
+                        CharacterClipAddOn[] clipAddOns = null)
         {
+            ClipAddOns = clipAddOns ?? Array.Empty<CharacterClipAddOn>();
             CatalogKey = catalogKey;
             RigName = rigName;
             Revision = revision;

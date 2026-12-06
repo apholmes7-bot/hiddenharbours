@@ -922,9 +922,12 @@ namespace HiddenHarbours.Tests.RigBaking
             if (guard.ClipRows.TryGetValue(preset, out Dictionary<string, RigClipRow9> rows)) return rows;
             var slots = new StringBuilder();
             foreach (string s in CharacterSkinDef.FaceSlotNames) slots.Append(slots.Length == 0 ? "" : ",").Append(JsQuote9(s));
+            // The clips the skin host plays: the rig's own, and its clip add-ons' taken clips (never the rest).
+            var names = new StringBuilder();
+            foreach (string n in CharacterSkinExtractor.ClipNames9(guard.Host)) names.Append(names.Length == 0 ? "" : ",").Append(JsQuote9(n));
             string text = guard.Host.EvaluateString(
                 "(function(){var G=" + guard.G + ",P=" + JsQuote9(preset) + ",S=[" + slots + "]," +
-                "N=G.clipNames(),o=[];" +
+                "N=[" + names + "],o=[];" +
                 "for(var i=0;i<N.length;i++){var c=G.clip(N[i],P),fs=[],ts=[],any=false;" +
                 "for(var t=0;t<c.tracks.length;t++){var fc=c.tracks[t].face||{},k=c.tracks[t].tool||{};" +
                 "fs.push(S.map(function(s){return s+'.'+fc[s];}).join('/'));" +
