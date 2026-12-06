@@ -313,6 +313,25 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.IsFalse(life.Fidget.Active, "the cancelled fidget resumed mid-slot");
         }
 
+        [Test]
+        public void AFigureThatWasNotDrawnSettlesAgainBeforeItFidgets()
+        {
+            CharacterSkinDef def = MakeDef();
+            IsoCharacterFigureRenderer figure = MakeFigure(def);
+            var life = new CharacterFigureLife { Library = Library(LookRight(40f)) };
+
+            // Idle from 0, then not drawn for a while (its presenter stood it down), then drawn again
+            // inside a slot that began after the first idle did but before it was drawn again.
+            life.Step(def, "npc.a", 1u, 0, figure, looks: false, idle: true);
+            life.EndIdle();
+            Assert.IsFalse(life.Fidget.Active);
+            life.Step(def, "npc.a", 1u, Settled, figure, looks: false, idle: true);
+            Assert.IsFalse(life.Fidget.Active, "a figure drawn again opened on a fidget already under way");
+
+            life.Step(def, "npc.a", 1u, Settled + 2 * FidgetSeconds, figure, looks: false, idle: true);
+            Assert.IsTrue(life.Fidget.Active, "the next slot after it settled did not play");
+        }
+
         private sealed class Near : ICharacterLookTargetSource
         {
             public Vector3 Answer;
