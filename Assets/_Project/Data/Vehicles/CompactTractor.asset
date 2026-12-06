@@ -51,4 +51,6 @@ MonoBehaviour:
   Forks: {fileID: 11400000, guid: 9d8c504d630a47c497e4e181755e7d27, type: 2}
   ForkMountName: fork_heel
   ForkMountLocal: {x: 0, y: 1.63}
+  ForkLiftSlots:
+  - Forks
   CameraWorldHeightMeters: 18
