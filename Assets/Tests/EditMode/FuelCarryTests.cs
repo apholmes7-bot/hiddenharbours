@@ -440,18 +440,25 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void A_carried_container_is_not_a_candidate_from_the_deck()
+        public void A_carried_container_pressed_on_deck_with_no_deck_underfoot_stays_in_hand()
         {
-            // Setting a can down on a deck means it has to RIDE that hull, which is the deck-occupant
-            // seam's job and not a re-parent. So board while carrying and you simply keep hold of it.
+            // Setting a can down on a deck means it has to RIDE that hull: that is the deck set-down
+            // seam's job (IDeckSetDown, DeckSetDownTests), never the ashore re-parent. So the press on
+            // deck is now offered the can, and with no deck under him it refuses and he keeps hold of it.
             CarryHands hands = Hands();
             CarriableFuelContainer can = Container(Def(), new Vector2(0.5f, 0f));
             hands.TryPickUp(can);
+            Transform heldUnder = can.transform.parent;
 
             InteractActor onDeck = InteractActor.For(Vector2.zero, Vector2.zero, ControlMode.OnDeck);
-            Assert.IsFalse(InteractResolver.TryResolveNow(onDeck, InteractResolver.DefaultFacingArcDegrees,
-                                                          out _),
-                           "on deck the press is not offered the can");
+            Assert.IsTrue(InteractResolver.TryResolveNow(onDeck, InteractResolver.DefaultFacingArcDegrees,
+                                                         out IInteractable best),
+                          "on deck the press is offered the held can");
+            Assert.AreSame(can, best);
+            Assert.AreEqual(CarryRefusal.NoDeck, hands.TryPlace(can, aboard: true),
+                            "no deck under him: refused, never the ashore set-down");
+            Assert.IsTrue(CarriedItem.IsHeld(hands, can), "still in his hand");
+            Assert.AreSame(heldUnder, can.transform.parent, "not re-parented to the region");
         }
 
         // ---- the Core seam: the can is the FIRST implementor, not a special case ---------------------
