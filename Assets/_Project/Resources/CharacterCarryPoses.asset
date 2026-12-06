@@ -34,3 +34,7 @@ MonoBehaviour:
     MeshTier: 
     MeshSwingDegPerMetrePerSecond: 0
     MeshSwingMaxDeg: 0
+  TwoHandIdleState: twoHandIdle
+  TwoHandWalkState: twoHandWalk
+  TwoHandLiftState: twoHandLift
+  TwoHandSetState: twoHandSet

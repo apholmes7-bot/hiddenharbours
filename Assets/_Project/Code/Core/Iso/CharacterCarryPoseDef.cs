@@ -103,6 +103,23 @@ namespace HiddenHarbours.Core
                  "free clip.")]
         public Row[] Rows = Array.Empty<Row>();
 
+        [Header("One thing in both hands")]
+        [Tooltip("The skin state played standing while ONE held thing takes both hands (its own IHandsNeeded " +
+                 "says 2): a tote, a fish box. Keyed off the hands data, never a DefId; empty = the free idle.")]
+        public string TwoHandIdleState = "twoHandIdle";
+
+        [Tooltip("The skin state played walking (and running: the rig bakes no two-hand run) while one held " +
+                 "thing takes both hands. Empty = the free gait.")]
+        public string TwoHandWalkState = "twoHandWalk";
+
+        [Tooltip("The one-shot played once, from its first frame, the moment one thing comes to take both " +
+                 "hands (the lift from the ground). Empty = no lift; a step cuts it short.")]
+        public string TwoHandLiftState = "twoHandLift";
+
+        [Tooltip("The one-shot played once the moment that thing leaves both hands (set down). Empty = no " +
+                 "set-down; a step cuts it short.")]
+        public string TwoHandSetState = "twoHandSet";
+
         /// <summary>The carry stance for a carriable kind, or null. Ordinal; allocation-free.</summary>
         public string CarryFor(string carriableDefId)
         {

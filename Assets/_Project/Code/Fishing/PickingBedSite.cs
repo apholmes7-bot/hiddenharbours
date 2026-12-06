@@ -116,7 +116,12 @@ namespace HiddenHarbours.Fishing
                 HandsOrBucket(ShoreCatchHandOver.CarriedHold()), licences);
             // A release without a licence already said its own line (UnlicensedCatch.ReleaseAndSay).
             if (result.Kept)
+            {
                 Debug.Log($"[PickingBed] {_bed.Id}: picked one; {result.Remaining} left.");
+                // The beat, as the clam dig signals its dig: the body clip keys off it. The catch above has
+                // already landed; nothing waits on this.
+                EventBus.Publish(new JuiceMomentCue(JuiceMoment.ShellPick, (Vector2)transform.position, 0f));
+            }
             else if (result.Status != PickingBedStatus.ReleasedUnlicensed)
                 Say(result.Reason);
             RefreshMarker();
