@@ -414,3 +414,18 @@ Thank you: the Round 11 drafts (1723 to 1727) are in, Rice Point and Cumberland 
 - **The Nine Mile Creek buildings session:** room art for the three houses that are for sale: for each, a kitchen, a bathroom, a bedroom and a main room, drawn the way main's cottage rooms are (reuse main's furniture where it exists; list what you had to add).
 - **The tavern session:** check your draft against what was decided for The Dory and Lantern: a larger room with a backroom, the keeper's apartment above, and an exterior that matches. Draw whatever of those is not drawn yet; if all are drawn, say so in Status and stop.
 - **Everyone else:** nothing new. Stay stopped.
+
+
+# Round 17 (12-06, night): the shellfish beds and containers seen in the game
+
+For the session that drew 1724 (two-hand containers and shellfish beds). Everyone else: nothing new.
+
+The pictures were tried in the game at the island's south-west ledge and on the wharf. What was found:
+
+1. **The beds read as hard rectangles.** One 2 m mussel bed is a navy block on the brown ledge, and one oyster bed is a grey block. A bed is often placed alone, so each piece must stand on its own: give every bed piece a ragged, irregular outline with real gaps of bare rock showing through (transparent pixels), no straight edge longer than about 6 pixels, and no filled corner. Keep the pieces able to sit side by side. Take the colours toward the rock they sit on (dark weed-brown and slate for mussels, pale shell on dark rock for oysters) so the patch belongs to the ledge.
+2. **Part-picked beds** still have lone light cells. Group them into patches of at least 3 by 3 pixels or drop them.
+3. **Bare beds** were not used: the spat and litter are scattered 2 by 2 cells, which read as dots. Redraw bare as a few larger scuffed patches and broken shell clumps, no scatter.
+4. **Lobster crate, part and full** were not used: the lobsters through the slats are one and two pixel patches. Redraw them as a few bold flat shapes (a back, a claw) between wider slat gaps, or as a solid dark-red mass seen from above over the open top.
+5. **Containers seen straight on** read as a flat upright panel. On the four straight facings show more of the top face (the three-quarter view sees the top) and give the near wall one darker flat tone. The fish in the full tray read as horizontal stripes: draw four to six whole fish shapes with heads and tails, flat tones.
+
+Put the redraws in a NEW commit on the same draft (1724), keep file names and sizes so they drop in, check a 4x crop of each before you post, update your Status section, then stop. Drafts stay drafts.
