@@ -252,7 +252,7 @@ namespace HiddenHarbours.Tests.EditMode
             var e = ForkMath.Engagement(s, Heel, Vector2.zero, 0f, FullyUnder(pallet.DepthMeters), 0f, pallet.Shape);
             float rated = ForkMath.RatedKgAt(s, pallet.PocketTopMeters, e.LoadCentreMeters);
             // 600 kg at 500 mm; a 1219 mm pallet's centre is 609.5 mm out (x0.82), and the deck is a
-            // little above the lowest lift (x0.996): about 490 kg gross.
+            // little above the lowest lift (x0.993 on the tractor's 1.20 m mast): about 490 kg gross.
             float heightFactor = 1f - (1f - s.RatedFractionAtMaxLift)
                 * (pallet.PocketTopMeters - s.MinLiftMeters) / (s.MaxLiftMeters - s.MinLiftMeters);
             Assert.That(rated, Is.EqualTo(600f * 0.5f / 0.6095f * heightFactor).Within(0.5f));
@@ -577,13 +577,17 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void NoShippedVehicle_CarriesForksYet()
+        public void OnlyTheFittedMachines_CarryForks()
         {
-            // The forks wait for a tractor or forklift body; the stand-in proof lives in fixtures only.
+            // Forks go on a body that publishes a fork heel (the tractor, the forklift); every such body is
+            // listed, and proven, in ShippedForkMachineTests. Any other vehicle carrying forks is a mistake.
+            var fitted = new HashSet<string>();
+            foreach (ShippedForkMachineTests.Machine m in ShippedForkMachineTests.Machines) fitted.Add(m.VehicleId);
             foreach (string guid in AssetDatabase.FindAssets("t:VehicleDef", new[] { "Assets/_Project/Data/Vehicles" }))
             {
                 var def = AssetDatabase.LoadAssetAtPath<VehicleDef>(AssetDatabase.GUIDToAssetPath(guid));
-                Assert.That(def.Forks, Is.Null, def.Id);
+                if (fitted.Contains(def.Id)) Assert.That(def.Forks, Is.Not.Null, def.Id + " is a fitted machine");
+                else Assert.That(def.Forks, Is.Null, def.Id + " carries forks but is not a fitted machine");
             }
         }
     }

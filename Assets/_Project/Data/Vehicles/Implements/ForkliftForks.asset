@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81b4f448504a4b2f8006c8a635be1e0f, type: 3}
+  m_Name: ForkliftForks
+  m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.ForkImplementDef
+  Id: implement.forklift_forks
+  DisplayName: Forklift pallet forks
+  Carrier: {fileID: 11400000, guid: 7ca265e0400748aaa24167ab5f753f79, type: 2}
+  RatedLoadCentreMeters: 0.5
+  RatedFractionAtMaxLift: 0.8
+  MinLiftMeters: 0.08
+  MaxLiftMeters: 3.08
+  RaiseMetersPerSecond: 0.35
+  LowerMetersPerSecond: 0.45
+  ForkLengthMeters: 1.07
+  ForkThicknessMeters: 0.04
+  LateralToleranceMeters: 0.15
+  AlignToleranceDegrees: 8
+  MinInsertionFraction: 0.6
+  MaxEngageSpeedMetersPerSecond: 0.3
+  SetDownClearanceMeters: 0.05
+  NearbyMeters: 2.5
+  TravelHeightMeters: 0.3
+  LoadedSpeedFraction: 0.6
+  LoadedAccelerationFraction: 0.6
+  LoadedBrakingFraction: 0.8
+  RaisedSpeedFraction: 0.35
+  RaisedSteerFraction: 0.6

@@ -133,8 +133,58 @@ namespace HiddenHarbours.Art
             Group = Band == CatchFillBand.Empty ? null : CatchFillMath.BucketGroupOf(_kinds);
 
             if (_renderer == null) return;
-            _renderer.sprite = SpriteFor(Band, Group, _direction);
+            Sprite laid = LaidSprite();
+            LaidShown = laid != null;
+            _renderer.sprite = laid != null ? laid : SpriteFor(Band, Group, _direction);
             _renderer.color = CatchSpoilMath.RendererTint(_spoil);
+        }
+
+        // ---- lying flat when set down (the tools art draft) ---------------------------------------------
+
+        private string _laidItem;      // the bucket's kind id while it lies flat, null while it stands or is held
+        private float _laidHeading;
+        private int _laidCell = -1;
+
+        /// <summary>True while the bucket has been set down to lie flat (whether or not a picture was found).</summary>
+        public bool IsLaid => _laidItem != null;
+
+        /// <summary>True when the last rebuild drew a laid picture; false when it fell back to the standing bucket
+        /// (no picture for these contents, or a missing cell).</summary>
+        public bool LaidShown { get; private set; }
+
+        /// <summary>
+        /// Lie flat toward <paramref name="compassDegrees"/>: the bucket is drawn on its side with its mouth at the
+        /// nearest of the eight bearings, empty or with clams by what it holds (<see cref="LaidToolDef"/>, found
+        /// by <paramref name="itemId"/>). Dirties only when the cell or the item changes, so a deck calling it
+        /// every frame costs a compare. With no picture for its contents the bucket keeps its standing look.
+        /// </summary>
+        public void SetLaid(string itemId, float compassDegrees)
+        {
+            if (string.IsNullOrEmpty(itemId)) { ClearLaid(); return; }
+            int cell = LaidFlatMath.Cell(compassDegrees);
+            _laidHeading = compassDegrees;
+            if (cell == _laidCell && string.Equals(itemId, _laidItem, System.StringComparison.Ordinal)) return;
+            _laidItem = itemId;
+            _laidCell = cell;
+            _dirty = true;
+        }
+
+        /// <summary>Stand the bucket back up (lifted): the standing picture at its facing.</summary>
+        public void ClearLaid()
+        {
+            if (_laidItem == null) return;
+            _laidItem = null;
+            _laidCell = -1;
+            _dirty = true;
+        }
+
+        private Sprite LaidSprite()
+        {
+            if (_laidItem == null) return null;
+            if (!LaidFlatMath.BucketContents(Band == CatchFillBand.Empty, Group, out LaidToolContents contents))
+                return null;
+            LaidToolDef def = LaidToolDef.Find(_laidItem, contents);
+            return def != null ? def.SpriteAt(LaidFlatMath.Cell(_laidHeading)) : null;
         }
 
         /// <summary>

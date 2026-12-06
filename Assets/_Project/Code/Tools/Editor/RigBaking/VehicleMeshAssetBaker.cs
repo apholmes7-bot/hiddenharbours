@@ -207,6 +207,9 @@ namespace HiddenHarbours.Tools.RigBaking
                     // VehicleMeshDriver.DeclaredAxis for why that refusal is the point.
                     SteerAxisLocal = plan.Axis.SteerAxisLocal,
                     SteerLockDegrees = plan.Axis.SteerLockDegrees,
+                    // 0 unless the fleet entry declares per-axle radii (BuildRoadAxesPerAxle); 0
+                    // reads as the chassis radius, so every older entry bakes what it always baked.
+                    RollRadiusMeters = plan.Axis.RollRadius,
                     SlidePath = plan.SlidePath,
                     StateProps = states,
                     StateNames = plan.Axis.StateNames,
@@ -244,6 +247,8 @@ namespace HiddenHarbours.Tools.RigBaking
             def.MaxOuterSteerDegrees = chassis.MaxOuterDeg;
             def.SuspensionTravelFrontMeters = chassis.TravelFront;
             def.SuspensionTravelRearMeters = chassis.TravelRear;
+            // Front unless the fleet entry declares rear steer: every older entry bakes what it always baked.
+            def.SteeredAxle = v.ChassisSource != null ? v.ChassisSource.SteeredAxle : VehicleSteeredAxle.Front;
             def.Wheels = fitments.ToArray();
 
             def.Ramps = ReadRamps(data);
