@@ -27,6 +27,7 @@ namespace HiddenHarbours.Tests.PlayMode
         public static readonly string[] Machines =
         {
             "Assets/_Project/Data/Vehicles/CompactTractor.asset",
+            "Assets/_Project/Data/Vehicles/Forklift.asset",   // rear steer: the tail swings, the forks hold their line
         };
 
         const string PalletPath = "Assets/_Project/Data/Vehicles/Pallets/PalletGma.asset";

@@ -146,6 +146,19 @@ namespace HiddenHarbours.Core
                  "the rig (steer.maxOuterDeg), never re-derived at a call site.")]
         [Min(0f)] public float MaxOuterSteerDegrees;
 
+        [Tooltip("WHICH axle steers (the rig's steer.axle). Front on every road machine: her rear axle " +
+                 "is fixed and the yaw pivots about a centre on its line.\n\n" +
+                 "Rear on a counterbalance forklift: the FRONT (drive) axle is fixed, the machine pivots " +
+                 "about a centre on the front axle line and her tail swings out of the turn; her rear " +
+                 "wheels are posed at the negated Ackermann angles, and FrontTrackMeters holds the " +
+                 "STEERED (rear) track the split is solved on.\n\n" +
+                 "Measured art, not feel: written by the bake from the fleet entry. Every def baked " +
+                 "before the field existed reads Front, which is what they are.")]
+        public VehicleSteeredAxle SteeredAxle = VehicleSteeredAxle.Front;
+
+        /// <summary>True when her REAR wheels steer and the front axle is the fixed one.</summary>
+        public bool SteersAtTheRear => SteeredAxle == VehicleSteeredAxle.Rear;
+
         [Tooltip("Suspension travel in metres, front and rear (the rig's TF/TR). The rig applies " +
                  "dz(y) = −(susF·TF)·t − (susR·TR)·(1−t), t = (y − rearAxleY)/wheelbase, to the WHOLE " +
                  "body group and not to the wheels — so anything parented to the body (a rider, a " +
@@ -540,6 +553,19 @@ namespace HiddenHarbours.Core
         /// <summary>The sidecars' <c>"kind": "x_axis"</c> — rig +x, the curb-side lateral. A hood or
         /// a tilting cab: it swings in elevation about a transverse pin and its x never changes.</summary>
         Lateral = 2,
+    }
+
+    /// <summary>
+    /// Which axle carries the steering. Append-only: a def that predates the field reads 0, Front.
+    /// </summary>
+    public enum VehicleSteeredAxle
+    {
+        /// <summary>The front pair steer; the rear axle is fixed in yaw. Every road machine.</summary>
+        Front = 0,
+
+        /// <summary>The rear pair steer; the front (drive) axle is fixed in yaw and the tail swings.
+        /// A counterbalance forklift.</summary>
+        Rear = 1,
     }
 
     /// <summary>Which side of the machine a fitting is on — the Ackermann split gives the two front

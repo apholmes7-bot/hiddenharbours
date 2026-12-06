@@ -42,6 +42,13 @@ namespace HiddenHarbours.Tests.EditMode
                 VehicleId = "vehicle.compact_tractor",
                 ImplementId = "implement.tractor_forks",
             },
+            new Machine
+            {
+                DefPath = "Assets/_Project/Data/Vehicles/Forklift.asset",
+                SidecarPath = "docs/art/rigs/gameplay/vehicles/forkliftIsoRig.forklift.gameplay.json",
+                VehicleId = "vehicle.forklift",
+                ImplementId = "implement.forklift_forks",
+            },
         };
 
         const string PalletPath = "Assets/_Project/Data/Vehicles/Pallets/PalletGma.asset";

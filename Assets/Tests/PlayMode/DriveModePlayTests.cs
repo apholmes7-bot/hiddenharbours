@@ -513,6 +513,117 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return EnterDriveForwardAndLeave("Assets/_Project/Data/Vehicles/CompactTractor.asset", "compact tractor");
         }
 
+        /// <summary>The forklift through her SHIPPED assets: an open station under the guard, so her seat is out
+        /// in the open (the driver is shown). In at the step, forward along her nose, stopped, and off again.</summary>
+        [UnityTest]
+        public IEnumerator TheShippedForkliftIsMountedDrivenForwardAndLeft()
+        {
+            var shipped = UnityEditor.AssetDatabase.LoadAssetAtPath<VehicleDef>(ForkliftPath);
+            Assert.IsNotNull(shipped, "the shipped forklift def is missing from Data/Vehicles.");
+            Assert.IsTrue(shipped.Mesh != null && shipped.Mesh.ShowsDriver,
+                "the forklift's station is open: her mesh must publish a driver seat so the driver is drawn.");
+            Assert.IsTrue(shipped.Mesh.SteersAtTheRear, "the forklift steers on her rear axle.");
+            yield return EnterDriveForwardAndLeave(ForkliftPath, "forklift");
+        }
+
+        private const string ForkliftPath = "Assets/_Project/Data/Vehicles/Forklift.asset";
+
+        /// <summary>
+        /// ⭐ <b>Her tail swings the right way.</b> Driven by the player through the real physics step at full
+        /// lock each way: she yaws the way the stick says, her FRONT axle runs on a tighter circle with no
+        /// sideways slip, and her REAR axle swings OUT of the turn (to her right on a left turn, to her left on
+        /// a right turn) on the wider circle.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator TheForkliftsTailSwingsOutOfTheTurn_EachWay()
+        {
+            foreach (float steer in new[] { 1f, -1f })
+            {
+                var shipped = UnityEditor.AssetDatabase.LoadAssetAtPath<VehicleDef>(ForkliftPath);
+                VehicleMeshDef mesh = shipped.Mesh;
+                var carGo = new GameObject("forklift turning", typeof(Rigidbody2D));
+                _spawned.Add(carGo);
+                carGo.transform.position = new Vector3(steer > 0 ? 20f : -20f, 10f, 0f);
+                carGo.GetComponent<Rigidbody2D>().gravityScale = 0f;
+                var parked = carGo.AddComponent<HiddenHarbours.Vehicles.ParkedVehicle>();
+                parked.Configure(shipped, drivable: true);
+                yield return null;
+
+                var door = carGo.GetComponent<HiddenHarbours.Vehicles.VehicleDoor>();
+                var controller = carGo.GetComponent<VehicleController>();
+                var playerGo = new GameObject("Player", typeof(SpriteRenderer), typeof(Rigidbody2D));
+                _spawned.Add(playerGo);
+                playerGo.transform.position = door.DoorWorldPosition;
+                var walk = playerGo.AddComponent<PlayerWalkController>();
+                var switcherGo = new GameObject("Switcher");
+                _spawned.Add(switcherGo);
+                var switcher = switcherGo.AddComponent<ControlSwitcher>();
+                switcher.Configure(walk, null, null, null, 0f, null);
+                var held = new HeldDriveInput();
+                switcher.ConfigureDriveInput(held);
+                if (ShellFlow.WorldInputBlocked) ShellFlow.Reset();
+                yield return null;
+                Assert.IsTrue(switcher.TryEnterDriving(door), "the forklift must be drivable");
+                yield return null;
+
+                // Wind the lock on at a standstill (she does not yaw until she rolls), then roll.
+                held.Set(0f, steer, false);
+                for (int i = 0; i < 30; i++) yield return new WaitForFixedUpdate();
+                float heading0 = carGo.transform.eulerAngles.z;
+                held.Set(0.15f, steer, false);
+                var fronts = new List<Vector2>();
+                var rears = new List<Vector2>();
+                float frontSlip = 0f, tailSwing = 0f;
+                Vector2 lastFront = default, lastRear = default;
+                for (int i = 0; i < 150; i++)
+                {
+                    yield return new WaitForFixedUpdate();
+                    Vector2 up = carGo.transform.up, right = carGo.transform.right;
+                    Vector2 root = carGo.GetComponent<Rigidbody2D>().position;
+                    Vector2 front = root + up * mesh.FrontAxleY, rear = root + up * mesh.RearAxleY;
+                    if (i > 20)
+                    {
+                        frontSlip = Mathf.Max(frontSlip, Mathf.Abs(Vector2.Dot(front - lastFront, right)) /
+                                                         Mathf.Max(1e-4f, (front - lastFront).magnitude));
+                        tailSwing += Vector2.Dot(rear - lastRear, right);
+                        fronts.Add(front); rears.Add(rear);
+                    }
+                    lastFront = front; lastRear = rear;
+                }
+                held.Set(0f, 0f, true);
+                for (int i = 0; i < 60; i++) yield return new WaitForFixedUpdate();
+                held.Release();
+
+                float turned = Mathf.DeltaAngle(heading0, carGo.transform.eulerAngles.z);
+                Debug.Log($"[forklift-turn] steer {steer}: turned {turned:0.#} deg, front lateral/stride max {frontSlip:0.000}, " +
+                          $"tail lateral sum {tailSwing:0.###} m, speed {controller.SpeedMetersPerSecond:0.###}.");
+                Assert.That(Mathf.Sign(turned), Is.EqualTo(Mathf.Sign(steer)), "she turned against the stick");
+                Assert.That(Mathf.Abs(turned), Is.GreaterThan(20f), "she barely turned at full lock");
+                Assert.That(frontSlip, Is.LessThan(0.15f), "her fixed front axle slid sideways");
+                Assert.That(Mathf.Sign(tailSwing), Is.EqualTo(Mathf.Sign(steer)),
+                    "her tail did not swing out of the turn (right on a left turn, left on a right turn)");
+
+                // The rear axle runs on the wider circle about the same centre.
+                Vector2 centre = Centre(fronts[0], fronts[fronts.Count / 2], fronts[fronts.Count - 1]);
+                float rFront = Vector2.Distance(centre, fronts[fronts.Count / 2]);
+                float rRear = Vector2.Distance(centre, rears[rears.Count / 2]);
+                Assert.That(rRear, Is.GreaterThan(rFront), "the tail is not on the outside of the turn");
+
+                Assert.IsTrue(switcher.LeaveDriving(), "getting off the forklift was refused.");
+                yield return null;
+                foreach (var o in new Object[] { carGo, playerGo, switcherGo }) Object.Destroy(o);
+                yield return null;
+            }
+        }
+
+        static Vector2 Centre(Vector2 a, Vector2 b, Vector2 c)
+        {
+            float d = 2f * (a.x * (b.y - c.y) + b.x * (c.y - a.y) + c.x * (a.y - b.y));
+            float ux = ((a.sqrMagnitude) * (b.y - c.y) + (b.sqrMagnitude) * (c.y - a.y) + (c.sqrMagnitude) * (a.y - b.y)) / d;
+            float uy = ((a.sqrMagnitude) * (c.x - b.x) + (b.sqrMagnitude) * (a.x - c.x) + (c.sqrMagnitude) * (b.x - a.x)) / d;
+            return new Vector2(ux, uy);
+        }
+
         /// <summary>
         /// One shipped road car, end to end: parked as a builder parks a truck, the player at her real
         /// driver's door, the one interact verb takes the wheel, a held throttle drives her forward along

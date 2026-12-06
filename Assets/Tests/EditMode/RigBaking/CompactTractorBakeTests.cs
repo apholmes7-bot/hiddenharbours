@@ -188,10 +188,11 @@ namespace HiddenHarbours.Tests.RigBaking
         public void NoOtherVehicleCarriesAPerAxleRadius()
         {
             // Proof that the extension moved nothing else: every other fleet entry declares radius 0 on
-            // every axis, and every other committed mesh carries 0 on every fitting.
+            // every axis, and every other committed mesh carries 0 on every fitting. The forklift is the
+            // one other machine built on per-axle radii (ForkliftBakeTests holds hers).
             foreach (VehicleRigFleet.Vehicle v in VehicleRigFleet.Vehicles)
             {
-                if (v.Key == Key) continue;
+                if (v.Key == Key || v.Key == "forklift") continue;
                 foreach (VehicleRigFleet.Axis a in v.Axes)
                     Assert.That(a.RollRadius, Is.EqualTo(0f), $"{v.Key}.{a.Slot}");
                 if (string.IsNullOrEmpty(v.MeshAssetPath)) continue;
