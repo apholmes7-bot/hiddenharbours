@@ -218,7 +218,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsTrue(File.Exists(_path), "the save was written to this case's file");
             SaveData onDisk = SaveStore.Read(_path);
             Assert.IsNotNull(onDisk);
-            Assert.AreEqual(30, onDisk.SchemaVersion);
+            Assert.AreEqual(SaveMigration.CurrentVersion, onDisk.SchemaVersion);
             Assert.AreEqual(2, onDisk.HeldItems.Count, "a row for each hand");
             Assert.AreEqual(1, onDisk.DeckItems.Count, "a row for the can on deck");
 
