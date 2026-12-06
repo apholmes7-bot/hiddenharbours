@@ -18,7 +18,7 @@ time without merge conflicts. Every Def has a stable **string `id`** (e.g., `fis
 |------------------------|--------|------|-----------------|
 | `FishSpeciesDef` | `Data/Fish/` | id, category, rarity, regions, depth band, tide/time/season/weather windows, gear/bait, size range, base value, supply elasticity, art ref, flavor, behavior flags | `design/fish-and-content.md` |
 | `BoatHullDef` / `EngineDef` / `GearDef` / `InstrumentDef` | `Data/Boats/` | the composable parts of the 8-tier ladder: length, draught, hold (HU), crew slots, seaworthiness, handling, thrust, fuel (FU), cost, unlock | `design/boats-and-navigation.md` |
-| `RegionDef` | `Data/Regions/` | id, display name, unlock gate, scene ref, tide profile, depth/seabed map ref, spawn tables, hazards, NPCs present, mood/palette grade | `design/world-and-regions.md` |
+| `RegionDef` | `Data/Regions/` | id, display name, unlock gate, scene ref, tide profile, depth/seabed map ref, spawn tables, hazards, NPCs present, mood/palette grade, how many of its houses are for sale (`HousesForSale`, checked against the listed `HomeDef`s) | `design/world-and-regions.md` |
 | `NpcDef` | `Data/NPCs/` | id, name, role, personality, art/paperdoll, home region, relationship config, quest hooks | `design/npcs-and-routines.md` |
 | `ScheduleDef` | `Data/NPCs/Schedules/` | conditional 24h schedule blocks (time + tide/weather/season/weekday/story conditions) | `design/npcs-and-routines.md` |
 | `CommodityDef` | `Data/Commodities/` | id, category, base price, demand curve, elasticity, perishability/spoilage | `design/economy-and-business.md` |
