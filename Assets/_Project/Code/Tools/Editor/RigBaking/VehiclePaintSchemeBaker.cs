@@ -98,11 +98,13 @@ namespace HiddenHarbours.Tools.RigBaking
 
                 foreach (var s in group)
                 {
-                    s.Ramps = rig.ReadTable(s.RigPaint, s.RigTrim, s.RigWeather);
+                    s.Ramps = rig.ReadTable(s.RigPaint, s.RigTrim, s.RigWeather, s.RigPaintRamp);
                     s.SourceRigPath = v.ScriptPath;
                     EditorUtility.SetDirty(s);
                     written++;
-                    log.AppendLine($"  {s.Id,-40} {s.RigPaint}{(string.IsNullOrEmpty(s.RigTrim) ? "" : "/" + s.RigTrim)} " +
+                    bool lent = s.RigPaintRamp != null && s.RigPaintRamp.Length > 0;
+                    log.AppendLine($"  {s.Id,-40} {s.RigPaint}{(lent ? "(own ramp)" : "")}" +
+                                   $"{(string.IsNullOrEmpty(s.RigTrim) ? "" : "/" + s.RigTrim)} " +
                                    $"weather {s.RigWeather.ToString("0.00", CultureInfo.InvariantCulture)}" +
                                    (SameTable(s.Ramps, mesh.Ramps) ? "   [= the committed mesh ramps]" : ""));
                 }
@@ -159,6 +161,37 @@ namespace HiddenHarbours.Tools.RigBaking
             /// order.
             /// </summary>
             public HullMeshDef.Ramp[] ReadTable(string paint, string trim, float? weather)
+                => ReadTable(paint, trim, weather, null);
+
+            /// <summary>
+            /// <see cref="ReadTable(string,string,float?)"/> with <paramref name="paintRamp"/> (when non-empty) lent
+            /// to the rig's BODY table under a scratch key for this one read, in place of <paramref name="paint"/>.
+            /// The ramp must be #rrggbb colours and exactly as long as <paramref name="paint"/>'s own ramp.
+            /// </summary>
+            public HullMeshDef.Ramp[] ReadTable(string paint, string trim, float? weather, string[] paintRamp)
+            {
+                if (paintRamp == null || paintRamp.Length == 0) return ReadTableCore(paint, trim, weather);
+                if (string.IsNullOrEmpty(paint))
+                    throw new InvalidOperationException($"{_g}: a paint ramp needs the RigPaint it stands in for.");
+                if (!_host.EvaluateBool($"Object.prototype.hasOwnProperty.call({_g}.BODY,{Quote(paint)})"))
+                    throw new InvalidOperationException($"{_g}: '{paint}' is not one of the rig's BODY paints.");
+                int want = int.Parse(_host.EvaluateString($"String({_g}.BODY[{Quote(paint)}].length)"), CultureInfo.InvariantCulture);
+                if (paintRamp.Length != want)
+                    throw new InvalidOperationException($"{_g}: the paint ramp has {paintRamp.Length} colours; the rig's " +
+                                                        $"'{paint}' has {want}.");
+                foreach (string hex in paintRamp)
+                {
+                    try { ParseHex(hex); }
+                    catch (FormatException e) { throw new InvalidOperationException($"{_g}: the paint ramp: {e.Message}", e); }
+                }
+
+                const string Lent = "__schemeRamp";
+                _host.Execute($"{_g}.BODY[{Quote(Lent)}]=[{string.Join(",", paintRamp.Select(Quote))}];");
+                try { return ReadTableCore(Lent, trim, weather); }
+                finally { _host.Execute($"delete {_g}.BODY[{Quote(Lent)}];"); }
+            }
+
+            HullMeshDef.Ramp[] ReadTableCore(string paint, string trim, float? weather)
             {
                 var over = new List<string>();
                 if (!string.IsNullOrEmpty(paint))
