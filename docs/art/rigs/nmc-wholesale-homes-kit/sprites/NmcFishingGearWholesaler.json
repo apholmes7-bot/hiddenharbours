@@ -1,0 +1,332 @@
+{
+ "schema": "nmc-building-art@1",
+ "building": "NmcFishingGearWholesaler",
+ "kit": "nmc-wholesale-homes-kit (base 1.0.0, wholesalers 1.0.0, shop goods 1.0.0, houses 1.0.0) through nmc-fish-plant-kit 1.0.0",
+ "piece": "fishingGearWholesaler",
+ "id": "structure.nmc_fishing_gear_wholesaler",
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "nightSky": {
+  "time": 22.5,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "shadowMaps": {
+  "aoRes": 96,
+  "sunRes": 128
+ },
+ "ppu": 32,
+ "dir": 4,
+ "centreWorld": [
+  -301,
+  125
+ ],
+ "footprintMetres": {
+  "eastWest": 18,
+  "northSouth": 14
+ },
+ "seller": "seller.nmc_fishing_gear_wholesaler",
+ "home": null,
+ "structure": null,
+ "shell": "NmcBuildingShells.FishingGearWholesaler (step 23)",
+ "frame": "local x = -(world east offset), local y = -(world north offset); 1 m north draws sin 40 = 0.643 units up the screen",
+ "sortPivotYOffsetUnits": -4.5,
+ "sortNote": "YSortSprite.SortPivotYOffset on the Shell: the front (south) wall’s foot, as the greybox shell sorts",
+ "sprites": {
+  "exterior": {
+   "file": "NmcFishingGearWholesaler_exterior.png",
+   "sprite": "NmcFishingGearWholesaler_exterior",
+   "w": 610,
+   "h": 556,
+   "pivotPx": [
+    305,
+    375
+   ],
+   "pivotUnity": [
+    0.5,
+    0.326
+   ],
+   "worldUnits": [
+    19.063,
+    17.375
+   ],
+   "doorPx": [
+    369,
+    543.7
+   ],
+   "words": [
+    {
+     "id": "words.nmc_fishing_gear_wholesaler",
+     "cornersPx": [
+      [
+       423.4,
+       390.4
+      ],
+      [
+       186.6,
+       390.4
+      ],
+      [
+       186.6,
+       407.6
+      ],
+      [
+       423.4,
+       407.6
+      ]
+     ]
+    }
+   ],
+   "lightsPx": [
+    {
+     "id": "lamp.sign0",
+     "atPx": [
+      389.8,
+      388.4
+     ]
+    },
+    {
+     "id": "lamp.sign1",
+     "atPx": [
+      305,
+      388.4
+     ]
+    },
+    {
+     "id": "lamp.sign2",
+     "atPx": [
+      220.2,
+      388.4
+     ]
+    }
+   ]
+  },
+  "night": {
+   "file": "NmcFishingGearWholesaler_night.png",
+   "sprite": "NmcFishingGearWholesaler_night",
+   "w": 610,
+   "h": 556,
+   "pivotPx": [
+    305,
+    375
+   ],
+   "pivotUnity": [
+    0.5,
+    0.326
+   ],
+   "worldUnits": [
+    19.063,
+    17.375
+   ],
+   "litPixels": 3060,
+   "panes": 3,
+   "steps": {
+    "edge": 642,
+    "mid": 1264,
+    "centre": 1154
+   },
+   "warmRamp": [
+    {
+     "step": "edge",
+     "hex": "#c88b3d"
+    },
+    {
+     "step": "mid",
+     "hex": "#e6b35a"
+    },
+    {
+     "step": "centre",
+     "hex": "#f6d68b"
+    }
+   ],
+   "note": "warm window glass only, in two or three flat steps: over the exterior from sunset to sunrise while the place is open or lived in. No lamp, sign light or light pool is painted: the game lights each lamp in lamps[]"
+  },
+  "cutaway": {
+   "file": "NmcFishingGearWholesaler_cutaway.png",
+   "sprite": "NmcFishingGearWholesaler_cutaway",
+   "w": 586,
+   "h": 377,
+   "pivotPx": [
+    293,
+    222
+   ],
+   "pivotUnity": [
+    0.5,
+    0.411
+   ],
+   "worldUnits": [
+    18.313,
+    11.781
+   ],
+   "doorPx": [
+    357,
+    390.7
+   ]
+  }
+ },
+ "lettering": [
+  {
+   "sprite": "exterior",
+   "id": "words.nmc_fishing_gear_wholesaler",
+   "text": "FISHING GEAR WHOLESALE",
+   "lines": [
+    "FISHING GEAR WHOLESALE"
+   ],
+   "boardPx": [
+    186,
+    390,
+    423,
+    407
+   ],
+   "painted": 316,
+   "ink": "#3a292a",
+   "litSign": false,
+   "litBy": [
+    "lamp.sign0",
+    "lamp.sign1",
+    "lamp.sign2"
+   ],
+   "inkMaterial": "red",
+   "board": "#cab57d",
+   "contrast": 6.8
+  }
+ ],
+ "cleaned": {
+  "exterior": {
+   "specks": 1,
+   "smallPieces": 3221,
+   "lonePixels": 0
+  },
+  "cutaway": {
+   "specks": 0,
+   "smallPieces": 191,
+   "lonePixels": 0
+  }
+ },
+ "era": "rustic",
+ "eraNote": "an old corrugated-iron gable warehouse by the lumber yard: a painted board under warm incandescent goosenecks",
+ "litSigns": [],
+ "lamps": [
+  {
+   "id": "lamp.sign0",
+   "kind": "incandescent",
+   "colour": "#ffd59a",
+   "fixture": "gooseneck lamp over the sign",
+   "localMetres": [
+    -2.65,
+    7.55,
+    5.79
+   ],
+   "px": [
+    389.8,
+    388.4
+   ],
+   "world": [
+    -298.35,
+    117.45
+   ],
+   "heightMetres": 5.79,
+   "light": {
+    "from": [
+     -2.65,
+     7.33,
+     4.97
+    ],
+    "colour": "#ffd59a",
+    "intensity": 1.3,
+    "radiusMetres": 1.7
+   }
+  },
+  {
+   "id": "lamp.sign1",
+   "kind": "incandescent",
+   "colour": "#ffd59a",
+   "fixture": "gooseneck lamp over the sign",
+   "localMetres": [
+    0,
+    7.55,
+    5.79
+   ],
+   "px": [
+    305,
+    388.4
+   ],
+   "world": [
+    -301,
+    117.45
+   ],
+   "heightMetres": 5.79,
+   "light": {
+    "from": [
+     0,
+     7.33,
+     4.97
+    ],
+    "colour": "#ffd59a",
+    "intensity": 1.3,
+    "radiusMetres": 1.7
+   }
+  },
+  {
+   "id": "lamp.sign2",
+   "kind": "incandescent",
+   "colour": "#ffd59a",
+   "fixture": "gooseneck lamp over the sign",
+   "localMetres": [
+    2.65,
+    7.55,
+    5.79
+   ],
+   "px": [
+    220.2,
+    388.4
+   ],
+   "world": [
+    -303.65,
+    117.45
+   ],
+   "heightMetres": 5.79,
+   "light": {
+    "from": [
+     2.65,
+     7.33,
+     4.97
+    ],
+    "colour": "#ffd59a",
+    "intensity": 1.3,
+    "radiusMetres": 1.7
+   }
+  }
+ ],
+ "door": {
+  "wall": "S",
+  "world": [
+   -299,
+   118
+  ],
+  "note": "the doorway in the south wall; the shell’s DoorWorld (NmcBuildingShells) stands just inside it, in line"
+ },
+ "anchors": {
+  "door": [
+   -2,
+   8.2,
+   0
+  ],
+  "threshold": [
+   -2,
+   7,
+   0.2
+  ],
+  "laneDoor": null,
+  "backDoor": null,
+  "loading": [
+   4.2,
+   8.6,
+   0
+  ],
+  "note": "local X = -(shell x), local Y = -(shell y); the pivot is the shell centre, world (-301, 125)"
+ }
+}
