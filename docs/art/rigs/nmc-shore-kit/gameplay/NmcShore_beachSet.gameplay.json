@@ -1,0 +1,110 @@
+{
+ "schema": "hidden-harbours/nmc-shore-piece@1",
+ "generatedBy": "nmc-shore-kit/bake.cjs, NmcShorePieces 0.1 (the shore kit, 12-04)",
+ "key": "NmcShore_beachSet",
+ "piece": "beachSet",
+ "kit": "NmcShoreLane (shore-lane/nmcShoreLaneProps.js), beachSet",
+ "name": "Beach umbrella, chairs, a towel and a cooler",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.nmc_south_shore",
+  "keyscene.nmc_shore_lane"
+ ],
+ "ids": [
+  "prop.nmc_south_shore_2_beach",
+  "prop.nmc_shore_lane_7_beach_set"
+ ],
+ "units": "metres, the piece’s own frame: +e east (right), +n north (away from the camera), +z up from its ground point (the pivot); the show face is south",
+ "sprite": {
+  "file": "NmcShore_beachSet.png",
+  "w": 126,
+  "h": 99,
+  "pivotPx": [
+   58,
+   68
+  ],
+  "pivotUnity": [
+   0.460317,
+   0.313131
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "night": null
+ },
+ "bounds": {
+  "e": [
+   -1.77,
+   2.1
+  ],
+  "n": [
+   -1.5,
+   1.355
+  ],
+  "z": [
+   0,
+   2.1
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "layer": "raised",
+ "walk": "on",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -0.1,
+     0.1
+    ],
+    [
+     0.1,
+     0.1
+    ],
+    [
+     0.1,
+     0.3
+    ],
+    [
+     -0.1,
+     0.3
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": 0.1,
+  "pivotYOffsetUnits": 0.064,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "stations": [
+  {
+   "id": "chairs",
+   "verb": "sit",
+   "at": [
+    0,
+    -0.35,
+    0.25
+   ],
+   "stand": [
+    0,
+    -1.1
+   ],
+   "px": [
+    58,
+    69.071
+   ]
+  }
+ ],
+ "options": {},
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "faces": "S (dir 4)"
+}

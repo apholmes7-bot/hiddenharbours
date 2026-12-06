@@ -1171,7 +1171,67 @@
   }
 
   // ============================ BAKE =========================================================
+  // FLAT STEPPED TONES (owner ruling 2026-12-05: no dots of any kind, no dark outlines), the room
+  // rig's mechanism (houses-kit interiorIsoRig.js FLAT_TONES). Every face lands on its NEARER ramp
+  // step (the ordered dither never fires), a texture's delta lands as a whole step, the weathering
+  // speckle is off, a patch of one tone on one material smaller than FLAT_TONES.speck px takes the
+  // tone around it on that material, and a pixel unlike all four of its neighbours takes the tone
+  // they share. If the retired keyline is asked for ({outline:true}) it is drawn as a ring one ramp
+  // step darker than the surface it borders, never near-black. Coverage never changes. Tunables here;
+  // {flat:false} renders exactly as before.
+  const FLAT_TONES = { on:true, speck:4, despecklePasses:2, rimStep:1, texHeadroom:0, texMin:0.45 };   // texHeadroom 0: a face keeps its own mean tone (the yard's sheet metal and timber sit on their ramp's dark end)
+  function flatOf(s){ return !!(s && s.flat!=null ? s.flat : FLAT_TONES.on); }
+  function texStep(base, td, textured, n){
+    if(!textured) return base;
+    const h=Math.min(FLAT_TONES.texHeadroom, Math.floor((n-1)/2));
+    const a=Math.abs(td), d=a<FLAT_TONES.texMin?0:Math.sign(td)*Math.max(1,Math.round(a));   // a softened texture still lands a whole step
+    return Math.max(h, Math.min(n-1, base)) + d; }   // room is made on the DARK side only: seams, joints, grout
+  // patches of one tone on one material under FLAT_TONES.speck px take the commonest bordering tone of that material
+  function flatPatches(out, nbuf, W, H){
+    const N=W*H, seen=new Int32Array(N).fill(-1), comp=[], st=[], MAXS=FLAT_TONES.speck;
+    for(let pass=0; pass<FLAT_TONES.despecklePasses; pass++){ let changed=0; seen.fill(-1);
+      for(let i=0;i<N;i++){ if(!out[i]||!nbuf[i]||seen[i]>=0) continue; const c=out[i], m=nbuf[i];
+        comp.length=0; st.length=0; st.push(i); seen[i]=i;
+        while(st.length){ const j=st.pop(); comp.push(j); if(comp.length>=MAXS) break; const x=j%W, y=(j-x)/W;
+          for(const k of [x>0?j-1:-1, x<W-1?j+1:-1, y>0?j-W:-1, y<H-1?j+W:-1]){ if(k<0||seen[k]===i||out[k]!==c||nbuf[k]!==m) continue; seen[k]=i; st.push(k); } }
+        if(comp.length>=MAXS){ for(const j of st) seen[j]=i; continue; }
+        const votes=new Map();
+        for(const j of comp){ const x=j%W, y=(j-x)/W;
+          for(const k of [x>0?j-1:-1, x<W-1?j+1:-1, y>0?j-W:-1, y<H-1?j+W:-1]){ if(k<0||!out[k]||nbuf[k]!==m||out[k]===c) continue; votes.set(out[k],(votes.get(out[k])||0)+1); } }
+        let best=null, bn=0; for(const [v,n] of votes) if(n>bn||(n===bn&&v>best)){ best=v; bn=n; }
+        if(best){ for(const j of comp) out[j]=best; changed++; } }
+      if(!changed) break; } }
+  // then any closed patch of one tone (8-connected, no transparent side) under FLAT_TONES.speck px, whatever its
+  // material (a bolt head, a knot, a crumb of trim inside a bigger surface), takes the commonest tone around it.
+  // A patch on the silhouette is never touched, so small parts standing against the sky keep their shape.
+  function flatCrumbs(out, W, H){
+    const N=W*H, seen=new Int32Array(N), comp=[], st=[], MAXS=FLAT_TONES.speck;
+    for(let pass=0; pass<FLAT_TONES.despecklePasses; pass++){ let changed=0; seen.fill(-1);
+      for(let i=0;i<N;i++){ if(!out[i]||seen[i]>=0) continue; const c=out[i];
+        comp.length=0; st.length=0; st.push(i); seen[i]=i; let open=false;
+        while(st.length){ const j=st.pop(); comp.push(j); const x=j%W, y=(j-x)/W;
+          for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++){ if(!dx&&!dy) continue; const xx=x+dx, yy=y+dy;
+            if(xx<0||yy<0||xx>=W||yy>=H){ open=true; continue; } const k=yy*W+xx;
+            if(!out[k]){ if(!dx||!dy) open=true; continue; } if(out[k]===c&&seen[k]!==i){ seen[k]=i; st.push(k); } } }
+        if(open||comp.length>=MAXS) continue;
+        const votes=new Map();
+        for(const j of comp){ const x=j%W;
+          for(const k of [j-1, j+1, j-W, j+W]){ if(k<0||k>=N||Math.abs(k%W-x)>1||!out[k]||out[k]===c) continue; votes.set(out[k],(votes.get(out[k])||0)+1); } }
+        let best=null, bn=0; for(const [v,n] of votes) if(n>bn||(n===bn&&v>best)){ best=v; bn=n; }
+        if(best){ for(const j of comp) out[j]=best; changed++; } }
+      if(!changed) break; } }
+  // a pixel unlike all four of its (opaque) neighbours takes the most common neighbour's tone
+  function despeckle(out, nbuf, W, H){
+    const N4=[[0,-1],[0,1],[-1,0],[1,0]], N8=[[-1,-1],[1,-1],[-1,1],[1,1]];
+    for(let pass=0; pass<FLAT_TONES.despecklePasses; pass++){ let changed=0;
+      for(let y=1;y<H-1;y++) for(let x=1;x<W-1;x++){ const i=y*W+x, c=out[i]; if(!c) continue;
+        const js=N4.map(([dx,dy])=>(y+dy)*W+(x+dx)); if(js.some(j=>!out[j]||out[j]===c)) continue;
+        if(N8.some(([dx,dy])=>out[(y+dy)*W+(x+dx)]===c)) continue;   // a diagonal neighbour of its own tone: a stepped line, not a dot
+        let best=js[0], bn=0; for(const j of js){ let n=0; for(const k of js) if(out[k]===out[j]) n++; if(n>bn){ bn=n; best=j; } }
+        out[i]=out[best]; nbuf[i]=nbuf[best]; changed++; }
+      if(!changed) break; } }
   function bake(faces, B, MATS, s, T){
+    const ft = flatOf(s);
     let minX=1e9, minY=1e9, maxX=-1e9, maxY=-1e9;
     const pf = [];
     for(const f of faces){ if(!f.v || f.v.length < 3) continue; const rv = f.v.map(([x,y,z]) => projRaw(x,y,z,B));
@@ -1199,12 +1259,13 @@
           if(w0 < -0.001 || w1 < -0.001 || w2 < -0.001) continue;
           const d = w0*a.d + w1*b.d + w2*c.d, deff = d - f.db, i = y*W + x;
           if(deff < zbuf[i]){
-            let fi = fidx;
+            let fi = fidx, td = 0;
             if(tex && uv){ const uu = w0*ua[0] + w1*ub[0] + w2*uc[0], vv = w0*ua[1] + w1*ub[1] + w2*uc[1];
               const tv = tex(uu, vv); if(tv === null) continue;               // HOLE: mesh / open web
-              fi += tv; }
+              td = tv; fi += tv; }
             zbuf[i] = deff; dep[i] = d; nbuf[i] = f.mat;
-            let idx; if(flat) idx = Math.round(fi); else { const base = Math.floor(fi); idx = base + ((fi-base) > BAYER[x&3][y&3] ? 1 : 0); }
+            let idx; if(ft && !flat) idx = texStep(Math.round(fidx), td, !!(tex && uv), ramp.length);
+            else if(flat) idx = Math.round(fi); else { const base = Math.floor(fi); idx = base + ((fi-base) > BAYER[x&3][y&3] ? 1 : 0); }
             idx = Math.max(0, Math.min(ramp.length-1, idx)); rbuf[i] = ramp; ibuf[i] = idx; } }
       }
     }
@@ -1213,7 +1274,7 @@
     for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const i=y*W+x; if(!rbuf[i]) continue;
       for(const [dx,dy] of [[1,0],[0,1]]){ const nx=x+dx, ny=y+dy; if(nx>=W||ny>=H) continue; const j=ny*W+nx; if(!rbuf[j]) continue;
         if(Math.abs(dep[i]-dep[j]) > EDGE){ const far = dep[i] > dep[j] ? i : j; out[far] = rbuf[far][Math.max(0, ibuf[far]-2)]; } } }
-    if(s.weather > 0.02){ const rnd = mulberry32(3181 | ((s.variant*97)|0));
+    if(!ft && s.weather > 0.02){ const rnd = mulberry32(3181 | ((s.variant*97)|0));
       for(let i=0;i<N;i++){ const m = nbuf[i]; if(!m || !rbuf[i]) continue;
         if(/^(pole|wood|plank|conc|galv|yel|alum|corr|sleeper)/.test(m) && rnd() < s.weather*0.055) out[i] = rbuf[i][Math.max(0, ibuf[i]-1)]; } }
     for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const i=y*W+x; if(!out[i]) continue; let n=0;
@@ -1227,7 +1288,16 @@
     // The `dep[i] = best` this pass also writes is only ever read back for pixels it painted — an
     // empty pixel takes the `!c` branch below and is written transparent with dp = Infinity — so
     // skipping the pass leaves the depth buffer as sound as it leaves the colour.
-    if(s.outline === undefined ? KEYLINE_DEFAULT : s.outline !== false){
+    if(ft){ flatPatches(out, nbuf, W, H); flatCrumbs(out, W, H); despeckle(out, nbuf, W, H); }
+    if(ft && (s.outline === undefined ? KEYLINE_DEFAULT : s.outline !== false)){   // the ring as a tone step, never near-black
+      const ring = [];
+      for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const i=y*W+x; if(out[i]) continue; let best=Infinity, bj=-1;
+        for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx=x+dx, ny=y+dy, j=ny*W+nx;
+          if(nx>=0&&nx<W&&ny>=0&&ny<H&&rbuf[j]&&dep[j]<best){ best=dep[j]; bj=j; } }
+        if(bj>=0) ring.push([i, rbuf[bj][Math.max(0, ibuf[bj]-FLAT_TONES.rimStep)], best]); }
+      for(const [i,c,d] of ring){ out[i] = c; dep[i] = d; }
+    }
+    else if(s.outline === undefined ? KEYLINE_DEFAULT : s.outline !== false){
       for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const i=y*W+x; if(out[i]) continue; let best=Infinity;
         for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx=x+dx, ny=y+dy;
           if(nx>=0&&nx<W&&ny>=0&&ny<H&&rbuf[ny*W+nx]&&dep[ny*W+nx]<best) best=dep[ny*W+nx]; }
@@ -1444,7 +1514,7 @@
   function sites(){ return Object.keys(SITES); }
 
   root.ShipyardIso = { PX, DIRS:8, defaultElev:DEFAULT_ELEV, order:['N','NE','E','SE','S','SW','W','NW'],
-    PARTS, SITES, SHIPS, SURF, KEY, KEYLINE_DEFAULT, GROWTH_ALL,
+    PARTS, SITES, SHIPS, SURF, KEY, KEYLINE_DEFAULT, GROWTH_ALL, FLAT_TONES,
     MATS: { WOOD, PLANK, POLE, IRON, GALV, ALUM, CONCRETE, ROCK, RUST, STEEL, GRASS, GRAVEL, DIRT, CORR, MESH, YEL },
     SHED_COLOURS: ['corr','galv','red','grn','buff','white'],
     SURFACES: ['gravel','conc','dirt','grass','ways'],

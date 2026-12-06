@@ -26,7 +26,41 @@ namespace HiddenHarbours.Tests.EditMode
         const string WaterPath = "Assets/_Project/Art/Shaders/HiddenHarboursWater.shader";
         const string AdvectPath = "Assets/_Project/Art/Shaders/HiddenHarboursFoamBufferAdvect.shader";
         const string Dial = "_SurfFringeSequenceStrength";
-        const string BaseWaterHash = "27c5a9d2bedf6ea5dc6db9dbcf4e7937638d062f6d282cfc2822a096c2f070cb";
+        const string BaseWaterHash = "df9c5fa5603cfd6c52ba84d1ee72fd1dca38ecebcb9a1f4d429eb7cb546815b5";
+        // Re-approved at the shore steer's dry-land reach (fix/water-swell-steer-near-shore-only, the spring-low pale lines
+        // over the deepened St Peters shelf, under the owner's ruling of 12-04 to deepen the seabed): SwellDir and
+        // FoamDriftDir read ShoreSteerDir in place of ShoreDir, which keeps the shore direction only where dry land at
+        // _WaterLevel lies uphill within _ShorewardDryReach (full within _ShorewardDryFull; twin WaterSurface.ShoreDryDistance
+        // and ShoreDryKeep); reach 0 is ShoreDir bit-exact. Only the steer's direction moved: the breaker refraction, the beach
+        // swash and the shore helpers copied into the foam pass still read ShoreDir; no surf, bore or wash term moved, and the
+        // B1 blocks are byte-identical.
+        // Re-approved at the shore finish (fix/shore-wash-colour, the take-six look: a teal strip at the rock foot and a
+        // checker in the backwash): one hard wash band (washBand) gates the floor in the shallows off inside the run-up wash
+        // under _WashFloorPainted (the bed stays the painted bake; twin ShallowsFloorMath.ReadsFloor) and mutes the depth
+        // bands' Bayer window there under _DepthDitherWashMute (twin WhitecapSalienceMath.WashDitherWindow); both 0 are the
+        // older arithmetic bit-exact; no surf, bore, wash or foam term moved, and the B1 blocks are byte-identical.
+        // Re-approved at the arrival (fix/shore-wash-colour, the owner's look of 11-29: "then just appears quickly"): the bore's
+        // sheet is born where a front has got to, from _SurfSheetSweepFromMetres seaward of the waterline in at _SurfSheetSweepMps
+        // and up the sand at _SurfSheetSweepUpMps (SurfSheetSweepDelay, twin BreakerMath.SheetSweepDelaySeconds / BoreSheetSwept01),
+        // and the foam a crest leaves on the sand ages from that same arrival; every dial 0 is the older arithmetic, bit-exact,
+        // and the B1 blocks are byte-identical.
+        // Re-approved at the drain (fix/shore-wash-colour, the owner's look of 11-28: the shore foam "vanishes then just
+        // appears quickly, its like theres two foam bands"): the foam left on the sand steps down through flat tones
+        // (LeftFoamDrainStep under _WashLeftFoamDrainTones, spread in time by the churn through _WashLeftFoamBreakup, its top
+        // tone moved to the sheet's edge tone by _WashLeftFoamJoin), the crest before's foam keeps draining one period older
+        // (_WashLeftFoamCarry, its reach from the run-in two periods back), the wash's surf tones step on down the same
+        // ladder under the edge cut (ShoreToneDrain), and the bore's sheet builds over _SurfSheetBuildSeconds; every dial 0
+        // is the older arithmetic, and the B1 blocks are byte-identical.
+        // Re-approved at the flat-toned sea (fix/shore-wash-colour, second pass): the bed under the water fades as one banded value
+        // through FloorFadeWeight under _FloorFadeOneTone with _FloorFadeTint of the per-channel fade kept as a tint, the cloud
+        // reflection goes to _CloudTones flat tones through CloudToneFlat, and the drift lanes to _DriftLineTones flat tones through
+        // DriftLaneTone; 0, 0 and 0 are the older arithmetic bit-exact; no surf, bore, wash or foam term moved.
+        // Re-approved at the shore wash colour (fix/shore-wash-colour, the owner's look at the shoreline of 11-28, the orange and
+        // blue water at the edge): the barrel's hollow takes _SurfBarrelBodyShare of its colour from its own water at
+        // _SurfBarrelBodyDark of its brightness, the wake walk's mid stop keeps _WakeBodyLiftChroma of the lifted water's colour
+        // (BodyLiftChroma, twin WakeFoamAgeing.BodyLiftChroma), and inside the wash the surf's sheet, lip and barrel weights go to
+        // the shore's flat tones through WashSurfTone under _WashSurfTones; 0, 1 and 0 are the older arithmetic bit-exact; no bore,
+        // march, timing or gate term moved, and the B1 blocks are byte-identical.
         // Re-approved at the shared art-grid gradients (fix/water-on-the-art-grid): hhWorldDx and hhWorldDy move into the
         // caustic include so its vein reads take the same explicit gradients as the sea's; only that declaration moved.
         // Re-approved at the sea on the art grid (fix/water-on-the-art-grid, the no-mixels ruling of 11-26): the fragment
@@ -132,7 +166,8 @@ namespace HiddenHarbours.Tests.EditMode
             string deposit = Code(Read(AdvectPath));
             foreach (string expression in new[] {
                 "floatphase=SurfBoreClockPhaseDeg(breakLinePt,travelS,fs);",
-                "floatbore=SurfBorePulse01(phase,_BreakerBore.x)*birth;",
+                "floatpulsePhase=phase;",                                     // the arrival sweep reads the pulse later where the front has further to come; off = the bore phase itself
+                "floatbore=SurfBorePulse01(pulsePhase,_BreakerBore.x)*birth;",
                 "floatfront=breaking*alive*bore;",
                 "foam+=front*depositStrength*SURF_DEPOSIT_RATE*max(_HHSurfDeposit.z,0.0);" })
                 StringAssert.Contains(expression, deposit);
@@ -254,6 +289,15 @@ namespace HiddenHarbours.Tests.EditMode
                         Assert.That(Regex.Matches(yaml, line).Count, Is.EqualTo(1), files[i] + ": " + shoreKey);
                         yaml = Regex.Replace(yaml, line, "");
                     }
+                    // The shore steer's dry-land reach (fix/water-swell-steer-near-shore-only): the base Water.mat gains
+                    // _ShorewardDryFull 40 and _ShorewardDryReach 55 (the presets keep the shader's 0, the older steer).
+                    // Exactly those two values are authorized; they are stripped before the hash. ArtRenderingTests pins
+                    // what the steer does with them.
+                    foreach (string steerKey in new[] { "    - _ShorewardDryFull: 40\n", "    - _ShorewardDryReach: 55\n" })
+                    {
+                        Assert.That(Regex.Matches(yaml, Regex.Escape(steerKey)).Count, Is.EqualTo(1), files[i] + ": " + steerKey.Trim());
+                        yaml = yaml.Replace(steerKey, "");
+                    }
                 }
                 // The foam band's ground bound (fix/stp-shoreline-repeat, 11-26): every sea material gains
                 // _FoamBandMaxMetres 2.5 and _FoamBandSlopeFloor 0.02. Exactly those two values are authorized; they
@@ -286,6 +330,57 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.That(Regex.Matches(yaml, @"(?m)^    - _DepthBands: 5$").Count, Is.EqualTo(1), files[i] + ": depth bands");
                 Assert.That(Regex.Matches(yaml, @"(?m)^    - _DepthBandDitherWin: 0\.5$").Count, Is.EqualTo(1), files[i] + ": depth band dither");
                 yaml = yaml.Replace("    - _DepthBands: 5\n", "    - _DepthBands: 0\n").Replace("    - _DepthBandDitherWin: 0.5\n", "");
+                // The shore wash colour (fix/shore-wash-colour, the owner's look at the shoreline of 11-28): every sea material
+                // gains the barrel's own-water share _SurfBarrelBodyShare 1 at _SurfBarrelBodyDark 0.6, the wake walk's lift
+                // chroma _WakeBodyLiftChroma 0.5 and the wash's flat surf tones _WashSurfTones 1. Exactly those four values are
+                // authorized; they are stripped before the hash. ShoreRunUpWashTests and OneFoamLanguageTests pin what they hold.
+                foreach (string washKey in new[] { "    - _SurfBarrelBodyDark: 0.6\n", "    - _SurfBarrelBodyShare: 1\n",
+                             "    - _WakeBodyLiftChroma: 0.5\n", "    - _WashSurfTones: 1\n" })
+                {
+                    Assert.That(Regex.Matches(yaml, Regex.Escape(washKey)).Count, Is.EqualTo(1), files[i] + ": " + washKey.Trim());
+                    yaml = yaml.Replace(washKey, "");
+                }
+                // The flat-toned sea (fix/shore-wash-colour, second pass): every sea material gains the bed's one-value fade
+                // _FloorFadeOneTone 1 with _FloorFadeTint 0.15; the cloud reflection's flat tones _CloudTones and the drift
+                // lines' flat tones _DriftLineTones ship at 0 (the older look) with _DriftLineCut 0.5, _DriftLineEdgeCut 0.25 and
+                // _DriftLineEdgeTone 0.5 ready. Exactly those seven values are authorized; they are stripped before the hash.
+                // WaterFlatToneTests pins them.
+                foreach (string toneKey in new[] { "    - _CloudTones: 0\n", "    - _DriftLineCut: 0.5\n", "    - _DriftLineEdgeCut: 0.25\n",
+                             "    - _DriftLineEdgeTone: 0.5\n", "    - _DriftLineTones: 0\n", "    - _FloorFadeOneTone: 1\n",
+                             "    - _FloorFadeTint: 0.15\n" })
+                {
+                    Assert.That(Regex.Matches(yaml, Regex.Escape(toneKey)).Count, Is.EqualTo(1), files[i] + ": " + toneKey.Trim());
+                    yaml = yaml.Replace(toneKey, "");
+                }
+                // The drain (fix/shore-wash-colour, the owner's look of 11-28: the foam "vanishes then just appears quickly,
+                // its like theres two foam bands"): every sea material gains the left foam's drain through three flat tones
+                // _WashLeftFoamDrainTones 3 with _WashLeftFoamBreakup 1, the carry _WashLeftFoamCarry 1, the join
+                // _WashLeftFoamJoin 1 and the sheet's build _SurfSheetBuildSeconds 0.3, and _WashLeftFoamSeconds moves 2 -> 3.
+                // Exactly those values are authorized; the new keys are stripped and the seconds map back before the hash.
+                // WaterFlatToneTests pins them.
+                // The arrival (fix/shore-wash-colour, the owner's look of 11-29: "then just appears quickly"): the sheet sweeps in
+                // _SurfSheetSweepFromMetres 10 at _SurfSheetSweepMps 5 and up the sand at _SurfSheetSweepUpMps 1, and the foam pass
+                // lays the bore's residue by the same sweep from _SurfDepositSweepFromMetres 2. Exactly those values are authorized
+                // and stripped before the hash. WaterFlatToneTests pins them.
+                foreach (string drainKey in new[] { "    - _SurfSheetSweepFromMetres: 10\n", "    - _SurfSheetSweepMps: 5\n",
+                             "    - _SurfSheetSweepUpMps: 1\n", "    - _SurfDepositSweepFromMetres: 2\n",
+                             "    - _SurfSheetBuildSeconds: 0.3\n", "    - _WashLeftFoamBreakup: 1\n",
+                             "    - _WashLeftFoamCarry: 1\n", "    - _WashLeftFoamDrainTones: 3\n", "    - _WashLeftFoamJoin: 1\n" })
+                {
+                    Assert.That(Regex.Matches(yaml, Regex.Escape(drainKey)).Count, Is.EqualTo(1), files[i] + ": " + drainKey.Trim());
+                    yaml = yaml.Replace(drainKey, "");
+                }
+                Assert.That(Regex.Matches(yaml, @"(?m)^    - _WashLeftFoamSeconds: 3$").Count, Is.EqualTo(1), files[i] + ": left foam seconds");
+                yaml = yaml.Replace("    - _WashLeftFoamSeconds: 3\n", "    - _WashLeftFoamSeconds: 2\n");
+                // The shore finish (fix/shore-wash-colour, the take-six look): inside the run-up wash the bed stays the painted
+                // bake, _WashFloorPainted 1 (the teal strip at the rock foot was the floor in the shallows' wet rock), and the
+                // depth bands lose their Bayer window there, _DepthDitherWashMute 1 (the backwash checker). Exactly those two
+                // values are authorized and stripped before the hash. WaterShoreFinishTests pins them.
+                foreach (string finishKey in new[] { "    - _DepthDitherWashMute: 1\n", "    - _WashFloorPainted: 1\n" })
+                {
+                    Assert.That(Regex.Matches(yaml, Regex.Escape(finishKey)).Count, Is.EqualTo(1), files[i] + ": " + finishKey.Trim());
+                    yaml = yaml.Replace(finishKey, "");
+                }
                 Assert.That(Hash(yaml.Replace("    - " + Dial + ": 0\n", "")), Is.EqualTo(originalHashes[i]),
                     files[i] + ": only the new zero key is authorized");
             }
@@ -314,9 +409,14 @@ namespace HiddenHarbours.Tests.EditMode
             // The wash lip (fix/thin-edge-marbling, second pass) adds _ShoreWashLip: the leading line sits a share of the film inside the drawn edge, its width follows the one foam's lace, and it is drawn through the one sheet's tear, cover and colour walk, older on the backwash (BreakerMath.WashLipInsetMeters, WashLipDrawn, WashLipWidthMeters, WashLipAge01). The bore's break gate, march and births read the probe's own envelope (surfBoreEnv) where the two lee reads step by more than _BoreLeeFade.z (BreakerMath.BoreTakesHardRead), and only the wash reads the lee lattice's ramp. With the lip dials at 0 the line is bit-exact; no B1 block moved; the pinned sources include it.
             // The final pass (fix/thin-edge-marbling) reads the lip younger over full water where no bore runs up (_ShoreThinEdge.z, BreakerMath.WashLipOverWater01 and WashLipStillAge01; 0 bit-exact), and takes the surf probe's fetch reads only where the gate can open or a shore consumer of the envelope can be non-zero (surfEnvRead), the shore zone and the gate's depth worked out first; no B1 block moved; the pinned sources include it.
             MainSource(Read(WaterPath)); // Pins the edge, clip, sheet and both twins to approved main.
-            Assert.That(Hash(Read(AdvectPath)), Is.EqualTo("c44e6f51d9260d92c832e7c4e4d319fa848475710ba64aaad57a9bc9f5bc0dfa"));
+            Assert.That(Hash(Read(AdvectPath)),
+                // The arrival (fix/shore-wash-colour, 11-29) reads the deposit's pulse later where its front has further to come, by the sheet's
+                // sweep from _HHSurfDepositSweep (0 = as before, bit-exact), outside both twins; the pinned source includes it.
+                Is.EqualTo("354a3d77df445d3f4340cd9ec2b84410358236d0aa406095456aa6c1813efeb0"));
             Assert.That(Hash(Read("Assets/_Project/Code/Core/Environment/BreakerMath.cs")),
-                Is.EqualTo("b5be496cd26c821c89fa594e3fcd75b4593758d1c1b6036b4170d664fd4cdc45"));
+                // The drain (fix/shore-wash-colour, 11-28) adds BoreSheetBuilt01, the CPU twin of the shader's sheet build; BoreSheet01 unchanged; the pinned source includes it.
+                // The arrival (fix/shore-wash-colour, 11-29) adds SheetSweepDelaySeconds and BoreSheetSwept01, the CPU twins of the shader's sheet sweep; BoreSheet01 unchanged; the pinned source includes them.
+                Is.EqualTo("0d1500f5a96f176e7bf94db4462320ee17616adac69f673ff0258c95d3bedf16"));
             Assert.That(Hash(Read("Assets/_Project/Code/Art/WaterSurface.cs")),
             // Intro at sea PR 2 moves the wind-shape lookup to the hour clock; the pinned source includes it.
             // The shore-normal pulse adds SwellShoreKeep, the CPU twin of the shader's swell yield; the pinned source includes it.
@@ -333,7 +433,14 @@ namespace HiddenHarbours.Tests.EditMode
             // The weather walls (feat/st-peters-weather-walls) pass the sampled weather through LocalWeather.Shade in SampleSimTargets and the rain strength through LocalWeather.Rain in PushUniforms: two lines, no surf twin moved, BreakerMath and both shaders untouched. With no local weather set, Shade returns the sample it was given and Rain returns the strength it was given (StPetersWeatherWallsTests.WithNoLocalWeather_TheWaterSurfaceIsFedExactlyWhatTheSimGave), so every value the surface pushes, the bore's inputs included, is bit-exact; the pinned source includes it.
             // The weather walls, second pass: the surface now asks LocalWeather.ShadeSurface, which shades only for an effect that asked for the water surface as data (CampaignBarrierDef.StormShadesWaterSurface, on for the four St Peters walls, off by default and off for the storm authored before them), and it reads the sim again at once when LocalWeather.SurfaceEdition changes, so a shade that lifts is not drawn on from a kept sample. No surf twin moved, BreakerMath and both shaders untouched. With no local weather, or with the earlier storm standing at full strength, ShadeSurface returns the sample it was given, Rain the strength it was given, and the edition never moves (StPetersWeatherWallsTests.WithNoLocalWeather_TheWaterSurfaceIsFedExactlyWhatTheSimGave and WithTheEarlierStormStandingAtFull_TheWaterSurfaceIsStillFedExactlyWhatTheSimGave); the pinned source includes it.
                 // The foam band's ground bound (fix/stp-shoreline-repeat, 11-26) adds FoamBandDepth, the CPU twin of the shader's foamBandDepth; no surf twin moved; the pinned source includes it.
-                Is.EqualTo("120d4175f44cd7bf96d94890a64c5dd5f5adf3687b97b7e9c52c8db600e83bf2"));
+                // The shore wash colour (fix/shore-wash-colour) adds _WakeBodyLiftChroma to the mood floats and publishes 1 - it as
+                // SeaPaletteState.BodyLiftGrey, so the wake sprites' mid stop greys with the band's; no surf twin moved; the pinned source includes it.
+                // The drain (fix/shore-wash-colour, 11-28) adds ShoreToneHard01, ShoreToneDrain01, LeftFoamDrainStep01, LeftFoamTopAlpha,
+                // LeftFoamToned01 and LeftFoamCarried01, the CPU twins of the shader's tones, drain ladder and carry; no surf twin moved; the pinned source includes them.
+                // The arrival (fix/shore-wash-colour, 11-29) publishes the sheet's sweep speed, _SurfDepositSweepFromMetres, the slope floor and the ground scale for the foam pass (FoamInjectionRegistry.PublishSurfDepositSweep); no surf twin moved; the pinned source includes it.
+                // The shore steer's dry-land reach (fix/water-swell-steer-near-shore-only) adds ShoreDrySamples, ShoreDryDistance and
+                // ShoreDryKeep, the CPU twins of the shader's ShoreSteerDir march and fade; no surf twin moved; the pinned source includes them.
+                Is.EqualTo("be6f6a560cef83ddfb390b3c5cb8680a0cb740d9833a2a4be0347e7b5748e5b9"));
         }
 
         static void RequireGpu()
@@ -341,14 +448,17 @@ namespace HiddenHarbours.Tests.EditMode
             if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null)
                 Assert.Ignore("SKIPPED, NOT VERIFIED: B1 sequence acceptance requires a GPU slot.");
         }
-        readonly Dictionary<int, Measurements> measured = new Dictionary<int, Measurements>();
-        Measurements Sequence(int site)
+        // The shipped look and the broken arms its two sequence checks must reject. Every arm draws the same shipped
+        // material, history and fixture; a broken arm changes only the test's own in-memory material (see Compile).
+        public enum Arm { Shipped, SheetOff, Instant, HalfPeriodLate, HalfOpacity }
+        readonly Dictionary<(int, Arm), Measurements> measured = new Dictionary<(int, Arm), Measurements>();
+        Measurements Sequence(int site, Arm arm = Arm.Shipped)
         {
             RequireGpu();
-            if (!measured.TryGetValue(site, out var result))
+            if (!measured.TryGetValue((site, arm), out var result))
             {
-                using (var rig = new RenderRig()) { rig.Initialize(site); result = rig.Measure(); }
-                measured.Add(site, result);
+                using (var rig = new RenderRig()) { rig.Initialize(site, arm); result = rig.Measure(); }
+                measured.Add((site, arm), result);
             }
             return result;
         }
@@ -359,25 +469,122 @@ namespace HiddenHarbours.Tests.EditMode
             foreach (float quiet in m.FringeQuiet)
                 Assert.That(quiet, Is.GreaterThanOrEqualTo(.1f), "<5% fringe cover must last .1T in [.35,.65] on BOTH arrivals");
         }
+
+        // ADR 0040 criteria 2 and 3, RESET TO THE SHIPPED SWEPT SHEET (owner decision, 2026-12-05: keep today's water
+        // exactly as shipped and make these two checks guard it). The old bars (a .08 rise over the FOLLOWING quiet median
+        // in >=75% of bins; the strongest luminance edge within .5 m of the front for >=75% of .25T) were written for a
+        // sheet drawn all at once; the shipped sheet sweeps in (BreakerMath.SheetSweepDelaySeconds, 1.4-1.9 s after the
+        // crest at the surf's seaward edge, across to the waterline in about .5 s), its quiet window lands on the next
+        // crest's flash, and it adds .01-.03 behind its front over a residue near .80. No honest placement met them.
+        //
+        // ARRIVAL (criterion 2, reset): every 1 m contour bin's strip, 1 m along the contour and StripMetres shoreward from
+        // the surf's seaward edge (the first point, in from the sea, where the twin's break gate is half open), timed by
+        // the twin: the peak strip luminance from PeakFromT before the swept sheet reaches the strip to PeakToT after it
+        // has built, minus the median over the window just before (BeforeFromT to PeakFromT before the sheet), i.e. the
+        // residue it arrives over. Measured on the shipped look (rise min / median, share of active strips >= the bar):
+        //   sand (261,-165)   event 0: .031 / .046, 1.00   event 1: .057 / .068, 1.00
+        //   ledge (200,178)   event 0: .022 / .040, 1.00   event 1: .046 / .068, 1.00
+        //   corner (174,16)   event 0: -.090 / .018, .595  event 1: -.021 / .031, .757
+        // Bar: a rise of .012 (.65 x the weakest site/event median, the corner's first arrival .018) in >= .45 of active
+        // strips (the weakest shipped share, .595, less .15). Sheet off: every strip at every site rises < .008, share 0.
+        // Inside the full EditMode suite the strip luminances move a little (state left by earlier tests); measured there:
+        // corner .541 / .676, sand and ledge 1.00, sheet off still 0. The front numbers do not move.
+        //
+        // FRONT (criterion 3, reset): across the crossing (the twin's leading point from the half-open gate to
+        // FrontWaterMarginMetres short of the still waterline, on the aim's shore normal), the observed front is read
+        // from the colour-isolated sheet-and-lip contribution by a fixed rule that never reads the prediction (see
+        // ObservedFront) and then compared with the twin: within FrontToleranceMetres of the span from the sheet's fully
+        // built point to its leading point, every scheduled sample counted (a missing front is a miss), and the observed
+        // front must travel FrontTravelBar of the twin's travel. Measured on the shipped look (share within .375 m,
+        // observed / twin travel): sand .706 / .765, 1.59 / 1.72 m and 1.66 / 1.72 m; ledge .647 / .706, 1.56 / 1.84 m
+        // twice; corner .860 / .884, 1.84 and 1.88 / 2.28 m. Bars: share >= .50 (the weakest, .647, less ~.15) and
+        // travel >= .6 of the twin's (weakest shipped .81). Instant sheet: share <= .235, travel <= .38 m. Half a period
+        // late: no front is found in any crossing sample (share 0).
+        const float StripMetres = .5f, PeakFromT = .1f, PeakToT = .1f, BeforeFromT = .3f;
+        const float ArrivalRiseBar = .012f, ArrivalShareBar = .45f;
+        const float CoverFloor = .02f, FrontToleranceMetres = .375f, FrontBackMetres = .25f, FrontJumpMetres = 1f, FrontGapMetres = .25f, FrontWaterMarginMetres = .5f;
+        const float FrontShareBar = .5f, FrontTravelBar = .6f, FrontMinTwinTravel = .5f;
+        const int MinActiveBins = 3, MinFrontSamples = 6;
+        const string Unverified = "unverified: ";
+
+        // null when the arrival reads; otherwise why not. An "unverified" answer is never a pass and never a rejection.
+        static string ArrivalFault(Measurements m)
+        {
+            Assert.That(m.ArrivalMeasured, Is.True, "this arm was not measured for the arrival");
+            for (int e = 0; e < 2; e++)
+            {
+                int active = m.Rise[e].Count;
+                if (active < MinActiveBins) return Unverified + $"event {e} has {active} active strips (< {MinActiveBins})";
+                float share = m.RiseShare(e, ArrivalRiseBar);
+                if (share < ArrivalShareBar)
+                    return FormattableString.Invariant($"event {e}: {share:F3} of {active} active strips rise >= {ArrivalRiseBar} over the residue just before the sheet (bar {ArrivalShareBar})");
+            }
+            return null;
+        }
+        static string FrontFault(Measurements m)
+        {
+            Assert.That(m.FrontMeasured, Is.True, "this arm was not measured for the front");
+            for (int e = 0; e < 2; e++)
+            {
+                if (m.FrontSamples[e] < MinFrontSamples) return Unverified + $"event {e} has {m.FrontSamples[e]} crossing samples (< {MinFrontSamples})";
+                if (m.TwinTravel[e] < FrontMinTwinTravel) return Unverified + FormattableString.Invariant($"event {e}: the twin's front travels {m.TwinTravel[e]:F2} m");
+                float share = m.FrontGood[e] / (float)m.FrontSamples[e];
+                if (share < FrontShareBar)
+                    return FormattableString.Invariant($"event {e}: the observed front is within {FrontToleranceMetres} m of the swept sheet's front on {share:F3} of {m.FrontSamples[e]} samples (bar {FrontShareBar})");
+                if (m.FrontTravel[e] < FrontTravelBar * m.TwinTravel[e])
+                    return FormattableString.Invariant($"event {e}: the observed front travels {m.FrontTravel[e]:F2} m of the twin's {m.TwinTravel[e]:F2} m (bar {FrontTravelBar})");
+            }
+            return null;
+        }
+
         [TestCase(0)] [TestCase(1)] [TestCase(2)]
         public void SurfSequence_ArrivalReadableOverRetainedResidue(int site)
         {
             var m = Sequence(site);
-            for (int eventIndex = 0; eventIndex < 2; eventIndex++)
-            {
-                Assert.That(m.ActiveBins[eventIndex], Is.GreaterThanOrEqualTo(3), "unverified: fewer than three active 1m bins");
-                Assert.That(m.ContrastShare[eventIndex], Is.GreaterThanOrEqualTo(.75f), ">=.08 luminance rise in >=75% of active bins");
-            }
+            Assert.That(ArrivalFault(m), Is.Null, "the swept sheet's arrival must read over the residue at its seaward-edge strip: " + m.Summary(0) + " | " + m.Summary(1));
         }
         [TestCase(0)] [TestCase(1)] [TestCase(2)]
         public void SurfSequence_FrontTracksBorePhase(int site)
         {
             var m = Sequence(site);
-            for (int e = 0; e < 2; e++)
-            {
-                Assert.That(m.RidgeSamples[e], Is.GreaterThanOrEqualTo(8), "unverified: no sustained identifiable crest");
-                Assert.That(m.RidgeShare[e], Is.GreaterThanOrEqualTo(.75f), "observed ridge must stay within .5m of its phase-90 front");
-            }
+            Assert.That(FrontFault(m), Is.Null, "the observed sheet front must follow the twin's swept front across the band: " + m.Summary(0) + " | " + m.Summary(1));
+        }
+        // THE TEETH. Each broken arm must be REJECTED by the same check the shipped look passes, for a measured reason
+        // (not for want of samples): if a broken arm passed, the check would be too loose to guard today's look.
+        [TestCase(0)] [TestCase(1)] [TestCase(2)]
+        public void SurfSequence_ArrivalCheckRejectsSheetOff(int site)
+        {
+            var m = Sequence(site, Arm.SheetOff);
+            string fault = ArrivalFault(m);
+            Assert.That(fault, Is.Not.Null, "with the sheet off the arrival check must fail: " + m.Summary(0) + " | " + m.Summary(1));
+            Assert.That(fault.StartsWith(Unverified, StringComparison.Ordinal), Is.False, fault);
+            TestContext.WriteLine("REJECTED (as it must be): " + fault);
+        }
+        [TestCase(0)] [TestCase(1)] [TestCase(2)]
+        public void SurfSequence_FrontCheckRejectsInstantSheet(int site)
+        {
+            var m = Sequence(site, Arm.Instant);
+            string fault = FrontFault(m);
+            Assert.That(fault, Is.Not.Null, "a sheet drawn all at once must fail the front check: " + m.Summary(0) + " | " + m.Summary(1));
+            Assert.That(fault.StartsWith(Unverified, StringComparison.Ordinal), Is.False, fault);
+            TestContext.WriteLine("REJECTED (as it must be): " + fault);
+        }
+        [TestCase(0)] [TestCase(1)] [TestCase(2)]
+        public void SurfSequence_FrontCheckRejectsHalfPeriodLateSheet(int site)
+        {
+            var m = Sequence(site, Arm.HalfPeriodLate);
+            string fault = FrontFault(m);
+            Assert.That(fault, Is.Not.Null, "a sheet half a period late must fail the front check: " + m.Summary(0) + " | " + m.Summary(1));
+            Assert.That(fault.StartsWith(Unverified, StringComparison.Ordinal), Is.False, fault);
+            TestContext.WriteLine("REJECTED (as it must be): " + fault);
+        }
+        // Reported, not judged: how a sheet at half its opacity scores against both bars.
+        [TestCase(0)] [TestCase(1)] [TestCase(2)]
+        public void SurfSequence_HalfOpacitySheetMarginIsReported(int site)
+        {
+            var m = Sequence(site, Arm.HalfOpacity);
+            string arrival = ArrivalFault(m), front = FrontFault(m);
+            Assert.Pass("half-opacity sheet: arrival " + (arrival ?? "PASSES") + "; front " + (front ?? "PASSES") + " | " + m.Summary(0) + " | " + m.Summary(1));
         }
         [TestCase(0, TestName = "SurfSequence_FringeControlArmsPreserveMain_Glass")]
         [TestCase(1, TestName = "SurfSequence_FringeControlArmsPreserveMain_BeatOff")]
@@ -423,8 +630,29 @@ namespace HiddenHarbours.Tests.EditMode
 
         sealed class Measurements
         {
-            public readonly float[] FringeQuiet = new float[2], ContrastShare = new float[2], RidgeShare = new float[2];
-            public readonly int[] ActiveBins = new int[2], RidgeSamples = new int[2];
+            public Arm Arm; public int Site; public bool ArrivalMeasured, FrontMeasured;
+            public readonly float[] FringeQuiet = new float[2];
+            // Per event: the rise of every ACTIVE strip (peak minus the residue just before the sheet), and every strip.
+            public readonly List<float>[] Rise = { new List<float>(), new List<float>() };
+            public readonly int[] Bins = new int[2];
+            public readonly int[] FrontSamples = new int[2], FrontTracked = new int[2], FrontGood = new int[2];
+            public readonly float[] FrontTravel = new float[2], TwinTravel = new float[2];
+            public float RiseShare(int e, float bar) => Rise[e].Count == 0 ? 0f : Rise[e].Count(r => r >= bar) / (float)Rise[e].Count;
+            public string Summary(int e)
+            {
+                var text = new StringBuilder(FormattableString.Invariant($"site {Site} {Arm} event {e}:"));
+                if (ArrivalMeasured)
+                {
+                    var sorted = Rise[e].OrderBy(r => r).ToList();
+                    float Q(float q) => sorted.Count == 0 ? float.NaN : sorted[Mathf.Clamp(Mathf.FloorToInt(q * sorted.Count), 0, sorted.Count - 1)];
+                    text.Append(FormattableString.Invariant(
+                        $" arrival active {Rise[e].Count}/{Bins[e]}, rise min {Q(0f):F3} p25 {Q(.25f):F3} median {Q(.5f):F3} max {Q(1f):F3}, share>=bar {RiseShare(e, ArrivalRiseBar):F3}, share>=.02 {RiseShare(e, .02f):F3} >=.04 {RiseShare(e, .04f):F3} >=.06 {RiseShare(e, .06f):F3};"));
+                }
+                if (FrontMeasured)
+                    text.Append(FormattableString.Invariant(
+                        $" front samples {FrontSamples[e]}, tracked {FrontTracked[e]}, within {FrontGood[e]} ({(FrontSamples[e] == 0 ? 0f : FrontGood[e] / (float)FrontSamples[e]):F3}), travel {FrontTravel[e]:F2} of twin {TwinTravel[e]:F2} m;"));
+                return text.ToString();
+            }
         }
         sealed class BakedBed : ITidalTerrain
         {
@@ -444,12 +672,15 @@ namespace HiddenHarbours.Tests.EditMode
             const int Pixels = 1120, Steps = 128;
             const float Span = 35f, Level = -2.2f, Extent = 96f;
             static readonly Vector2 Wind = new Vector2(6f, -5.3f);
-            // Site 2 sat at (50, -22) until W4-3's lee law made that corner a dead lee: it breaks no surf to score, and
-            // SurfSequence_DeadLeeDrawsNextToNoSurf guards it instead. (104.5, -65.5) is the nearest point, on a
-            // half-metre search, where the three measures can score: most of its ROI and bins are water the GPU draws,
-            // with surf at their predicted arrivals. BakedBed reads the baked texture half a texel (1.48 m, 1.09 m) off
-            // the GPU, which leaves most of the ROI of every nearer candidate on the GPU's land.
-            static readonly Vector2[] Sites = { new Vector2(128f, -71f), new Vector2(109f, 157.5f), new Vector2(104.5f, -65.5f) };
+            // The sites stand on the creek's real ground, G3 (the 1520x1120 R16 map the fixture registers since NMC H2,
+            // 0.5 m texels, BakedBed reads it within one code). The older sites were picked on the analytic premise and
+            // its 256-texel bake: on G3 at Level, (128, -71) lies on a flat terrace with no shoreward direction,
+            // (109, 157.5) is dry land, and the break contour at (104.5, -65.5) does not converge. Each site below is a
+            // point of a 1 m search over the whole map where the CPU gates of Initialize, Bins and Measure all hold: a
+            // shoreward direction, a connected break contour across the frame with surf active along it, and an ROI of
+            // water inside the full shore domain. Site 2's old corner at (50, -22) is a dead lee under W4-3's lee law;
+            // SurfSequence_DeadLeeDrawsNextToNoSurf guards it.
+            static readonly Vector2[] Sites = { new Vector2(261f, -165f), new Vector2(200f, 178f), new Vector2(174f, 16f) };
             // The storm the W4-3 lee plates were shot in (10 m/s), blown along Wind so _WindDir is unchanged.
             static readonly Vector2 StormWind = Wind.normalized * 10f;
             readonly List<Object> owned = new List<Object>();
@@ -467,8 +698,20 @@ namespace HiddenHarbours.Tests.EditMode
             Vector2 aim, normal, origin, residual, drift;
             Vector4 historyWorld;
             float scale, halfLife, ageHalfLife, seconds, oldLook, oldDeposit, oldScale;
+            // The sheet's arrival as the shipped material draws it (fix/shore-wash-colour, kept by the owner's look decision
+            // of 12-05): born where its front has got to, in at _SurfSheetSweepMps from _SurfSheetSweepFromMetres seaward of
+            // the waterline and up the sand at _SurfSheetSweepUpMps, then built over _SurfSheetBuildSeconds. Read from the
+            // SHIPPED material at Initialize, never from the arm under test, so a drawing that strays from its own dials fails.
+            float sweepMps, sweepFrom, sweepUp, sheetBuild, slopeFloor, groundScale;
+            // Whatever an earlier test left loaded (in a full suite run, a whole region scene with its own water, terrain,
+            // player and cameras) draws into this camera with its own real-time animation, so two renders of one arm
+            // differ. Every renderer and 2D light that existed before the rig is switched off for its life, and back on
+            // at Dispose.
+            readonly List<Behaviour> silencedLights = new List<Behaviour>();
+            readonly List<Renderer> silencedRenderers = new List<Renderer>();
             bool registrySaved;
             int resolution, site;
+            Arm arm;
             public int Control = -1;
             public float Period { get; private set; }
             T Own<T>(T value) where T : Object { owned.Add(value); return value; }
@@ -481,13 +724,21 @@ namespace HiddenHarbours.Tests.EditMode
                 source = Regex.Replace(source, @"\b_Time\b", "_B1Time");
                 source = source.Replace("_HHFoamBufferTex", "_B1HistoryTex").Replace("_HHFoamBufferWorld", "_B1HistoryWorld");
                 source = source.Replace("CBUFFER_START(UnityPerMaterial)",
-                    "float4 _B1Time; float4 _B1Fringe; float4 _B1Event;\nCBUFFER_START(UnityPerMaterial)");
+                    "float4 _B1Time; float4 _B1Fringe; float4 _B1Event; float4 _B1Sheet;\nCBUFFER_START(UnityPerMaterial)");
                 // Only the fringe's RGB target changes. _FoamColor also colours other layers: setting
                 // that shared material colour would NOT isolate the fringe.
                 source = source.Replace("col.rgb = lerp(col.rgb, fringeFoam, foamCoverage * _FoamColor.a);",
                     "col.rgb = lerp(col.rgb, lerp(fringeFoam, _B1Fringe.rgb, _B1Fringe.a), foamCoverage * _FoamColor.a);");
-                source = source.Replace("col.rgb = lerp(col.rgb, surfFoam, cover * _SurfColor.a);",
-                    "col.rgb = lerp(col.rgb, lerp(surfFoam, _B1Event.rgb, _B1Event.a), cover * _SurfColor.a);");
+                // The broken arms the checks must reject (test material only, never an asset): _B1Sheet.x cuts that share
+                // of the sheet's composite (colour and alpha; 1 = sheet off, .5 = half opacity), _B1Sheet.y delays the
+                // sheet's front by that many seconds. Both are read only behind a > 0 branch, so at 0 (every shipped and
+                // main shot) the arithmetic is the shipped arithmetic, untouched.
+                source = Instrument(source, "float sheetDelay = SurfSheetSweepDelay(surfShoreX);",
+                    "float sheetDelay = SurfSheetSweepDelay(surfShoreX); if (_B1Sheet.y > 0.0) sheetDelay += _B1Sheet.y;");
+                source = Instrument(source, "col.rgb = lerp(col.rgb, surfFoam, cover * _SurfColor.a);",
+                    "float b1SheetW = cover * _SurfColor.a; if (_B1Sheet.x > 0.0) b1SheetW *= 1.0 - _B1Sheet.x;\n" +
+                    "col.rgb = lerp(col.rgb, lerp(surfFoam, _B1Event.rgb, _B1Event.a), b1SheetW);");
+                source = Instrument(source, "col.a   = max(col.a, cover * _SurfColor.a);", "col.a   = max(col.a, b1SheetW);");
                 source = source.Replace("col.rgb = lerp(col.rgb, lipFoam, lip * _SurfLipColor.a);",
                     "col.rgb = lerp(col.rgb, lerp(lipFoam, _B1Event.rgb, _B1Event.a), lip * _SurfLipColor.a);");
                 var create = typeof(ShaderUtil).GetMethod("CreateShaderAsset", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static,
@@ -500,9 +751,15 @@ namespace HiddenHarbours.Tests.EditMode
                 return shader;
             }
 
-            public void Initialize(int index)
+            static string Instrument(string source, string exact, string replacement)
             {
-                site = index; InitializeAt(Sites[index]);
+                Assert.That(Regex.Matches(source, Regex.Escape(exact)).Count, Is.EqualTo(1), "instrumentation anchor: " + exact);
+                return source.Replace(exact, replacement);
+            }
+
+            public void Initialize(int index, Arm under = Arm.Shipped)
+            {
+                site = index; arm = under; InitializeAt(Sites[index]);
                 normal = Surf(aim).ShorewardDirection;
                 Assert.That(normal.sqrMagnitude, Is.GreaterThan(.5f));
             }
@@ -510,6 +767,10 @@ namespace HiddenHarbours.Tests.EditMode
             public void InitializeAt(Vector2 at)
             {
                 aim = at;
+                foreach (var r in Object.FindObjectsByType<Renderer>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+                    if (r.enabled) { r.enabled = false; silencedRenderers.Add(r); }
+                foreach (var b in Object.FindObjectsByType<Behaviour>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+                    if (b.enabled && b.GetType().Name == "Light2D") { b.enabled = false; silencedLights.Add(b); }
                 previousConfig = GameServices.Config;
                 var shippedConfig = AssetDatabase.LoadAssetAtPath<GameConfig>("Assets/_Project/Data/Config/GameConfig.asset");
                 Assert.That(shippedConfig, Is.Not.Null);
@@ -551,6 +812,9 @@ namespace HiddenHarbours.Tests.EditMode
                 halfLife = (float)feature.GetType().GetField("_foamHalfLifeSeconds", Private).GetValue(feature);
                 ageHalfLife = (float)feature.GetType().GetField("_foamAgeHalfLifeSeconds", Private).GetValue(feature);
                 drift = WaterSurface.FoamDriftDirection(Wind, Vector2.right, shipped.GetFloat("_FoamDriftWindVsCurrent")) * shipped.GetFloat("_Flow");
+                sweepMps = shipped.GetFloat("_SurfSheetSweepMps"); sweepFrom = shipped.GetFloat("_SurfSheetSweepFromMetres");
+                sweepUp = shipped.GetFloat("_SurfSheetSweepUpMps"); sheetBuild = shipped.GetFloat("_SurfSheetBuildSeconds");
+                slopeFloor = shipped.GetFloat("_ShoreSlopeFloor"); groundScale = shipped.GetFloat("_WashGroundScale");
                 oldLook = FoamInjectionRegistry.LookStrength; oldDeposit = FoamInjectionRegistry.SurfDepositStrength;
                 oldScale = FoamInjectionRegistry.DrawnWaveScale; registrySaved = true;
                 FoamInjectionRegistry.PublishLookStrength(0f); // Manual history pass, no automatic double step.
@@ -567,6 +831,18 @@ namespace HiddenHarbours.Tests.EditMode
             // The published surf's twin: the dominant train's own lee factor, as GameServices.FetchEnvelopeAt and the
             // shader's break gate read it; the contour above anchors at its fetch-0 value, as WaveFieldBridge does.
             float LeeEnvelopeAt(Vector2 p) => WaveFetch.At(p, Wind, Level, bed, GameServices.WaveFetch).ForWavelength(trains.Dominant.Wavelength);
+            // Metres seaward of the still waterline along the ground, as the shader's surfShoreX reads it: the depth over
+            // the ground frame's slope across +/-_WashGroundScale, floored at _ShoreSlopeFloor (the shader's GroundFrame).
+            float ShoreX(Vector2 p)
+            {
+                float h = Mathf.Max(groundScale, 1e-3f);
+                float ex = bed.ElevationAt(p + new Vector2(h, 0f)) - bed.ElevationAt(p - new Vector2(h, 0f));
+                float ey = bed.ElevationAt(p + new Vector2(0f, h)) - bed.ElevationAt(p - new Vector2(0f, h));
+                float g = Mathf.Sqrt(ex * ex + ey * ey), slope = g > 1e-5f ? g / (2f * h) : 0f;
+                return (Level - bed.ElevationAt(p)) / Mathf.Max(Mathf.Max(slope, Mathf.Clamp01(slopeFloor)), 1e-3f);
+            }
+            // Seconds after its crest the shipped sheet's front reaches p: the public twin of the shader's sweep delay.
+            float SheetLag(Vector2 p) => BreakerMath.SheetSweepDelaySeconds(ShoreX(p), sweepMps, sweepFrom, sweepUp);
             public void Publish(float time)
             {
                 seconds = time; Call("PublishTheSea", time); trains = Get<WaveTrains>("_trainsNow");
@@ -631,10 +907,16 @@ namespace HiddenHarbours.Tests.EditMode
                 }
                 var swap = history; history = next; next = swap;
             }
-            public Color32[] Shot(bool main, float dial, int isolation = 0)
+            // armed: draw the rig's arm (a measured shot of the candidate); unarmed shots are the shipped candidate or main.
+            public Color32[] Shot(bool main, float dial, int isolation = 0, bool armed = false)
             {
                 var mat = main ? baseline : candidate; sprite.sharedMaterial = mat;
+                bool broken = armed && !main && arm != Arm.Shipped;
                 mat.SetVector("_B1Time", new Vector4(seconds / 20, seconds, seconds * 2, seconds * 3));
+                mat.SetVector("_B1Sheet", !broken ? Vector4.zero
+                    : arm == Arm.SheetOff ? new Vector4(1f, 0f, 0f, 0f)
+                    : arm == Arm.HalfOpacity ? new Vector4(.5f, 0f, 0f, 0f)
+                    : arm == Arm.HalfPeriodLate ? new Vector4(0f, Period / 2, 0f, 0f) : Vector4.zero);
                 mat.SetTexture("_B1HistoryTex", history); mat.SetVector("_B1HistoryWorld", historyWorld);
                 mat.SetVector("_B1Fringe", isolation == 1 ? new Vector4(0, 0, 0, 1) : isolation == 2 ? Vector4.one : Vector4.zero);
                 mat.SetVector("_B1Event", isolation == 3 ? new Vector4(0, 0, 0, 1) : isolation == 4 ? Vector4.one : Vector4.zero);
@@ -644,6 +926,8 @@ namespace HiddenHarbours.Tests.EditMode
                 if (!main) block.SetFloat(Dial, dial);
                 if (Control == 1) block.SetFloat("_SurfBeatStrength", 0f);
                 if (Control == 2) block.SetFloat("_SurfRunUpStrength", 0f);
+                // The instant arm: the sweep disabled and no build, so the sheet is drawn over its band all at once.
+                if (broken && arm == Arm.Instant) { block.SetFloat("_SurfSheetSweepMps", 0f); block.SetFloat("_SurfSheetBuildSeconds", 0f); }
                 // Historical residue diagnostic, unchanged: residue-vs-bare, with surf disabled in BOTH.
                 if (isolation == 5 || isolation == 6) block.SetFloat("_SurfStrength", 0f);
                 if (isolation == 6) block.SetFloat("_WakeFoamStrength", 0f);
@@ -666,10 +950,10 @@ namespace HiddenHarbours.Tests.EditMode
             sealed class Bin
             {
                 public Vector2 Point, Normal;
-                public float Arrival;
+                public float Arrival, Lag, SeawardEdge;
                 public readonly List<int> Pixels = new List<int>();
                 public readonly List<Vector2> Samples = new List<Vector2>();
-                public readonly List<float>[] Quiet = { new List<float>(), new List<float>() };
+                public readonly List<float>[] Before = { new List<float>(), new List<float>() };
                 public readonly float[] Peak = { float.NegativeInfinity, float.NegativeInfinity }, Active = new float[2];
             }
             float FirstArrival(Vector2 p, float after)
@@ -695,6 +979,27 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.Fail("Contour root did not converge; cannot score an invented break contour.");
                 return guess;
             }
+            // The surf's seaward edge on a shore normal, from the twin alone: the first point, coming in from the sea,
+            // where the public break gate (Breaking01FromContour at the dominant train's own lee factor) is half open.
+            // Shoreward of it the sheet is drawn; the swept sheet is born there first, because its front comes in from
+            // _SurfSheetSweepFromMetres seaward of the waterline and reaches the gate before any shallower water.
+            float SeawardEdge(Vector2 p, Vector2 n)
+            {
+                for (float s = -3f; s <= 2f; s += 1f / 32)
+                {
+                    Vector2 q = p + n * s;
+                    if (BreakerMath.Breaking01FromContour(Level - bed.ElevationAt(q), contour, LeeEnvelopeAt(q)) >= .5f) return s;
+                }
+                Assert.Fail("no half-open break gate within 3 m of the contour; cannot place the seaward-edge strip");
+                return float.NaN;
+            }
+            float Waterline(Vector2 p, Vector2 n, float from)
+            {
+                for (float s = from; s <= 12f; s += 1f / 32)
+                    if (bed.ElevationAt(p + n * s) >= Level) return s;
+                Assert.Fail("no waterline within 12 m along the aim's shore normal");
+                return float.NaN;
+            }
             List<Bin> Bins()
             {
                 var points = new List<Vector2> { Root(aim) };
@@ -717,19 +1022,24 @@ namespace HiddenHarbours.Tests.EditMode
                 foreach (Vector2 p in points)
                 {
                     Vector2 n = BreakerMath.ShorewardDirection(p, GameServices.Breakers.SlopeProbeMeters, bed);
-                    var bin = new Bin { Point = p + n * .125f, Normal = n };
-                    bin.Arrival = FirstArrival(bin.Point, 8.1f * Period);
                     Vector2 tangent = new Vector2(-n.y, n.x);
+                    // Every 1 m contour bin, its strip at the sheet's seaward edge: 1 m along the contour, StripMetres
+                    // shoreward from the half-open gate. Its arrival is its own crest's, read at the strip's centre.
+                    float edge = SeawardEdge(p, n);
+                    var bin = new Bin { Point = p + n * (edge + StripMetres / 2), Normal = n, SeawardEdge = edge };
+                    bin.Arrival = FirstArrival(bin.Point, 8.1f * Period);
                     for (float across = -.5f; across < .5f; across += 1f / 32)
-                    for (float shore = 0f; shore < .5f; shore += 1f / 32)
+                    for (float shore = 0f; shore < StripMetres; shore += 1f / 32)
                     {
-                        int px = Pixel(p + tangent * across + n * shore);
+                        int px = Pixel(p + tangent * across + n * (edge + shore));
                         if (px >= 0) bin.Pixels.Add(px);
                     }
-                    // Fixed 1/8m quadrature of the same ribbon for the public-maths activity gate.
+                    // Fixed 1/8m quadrature of the same strip for the public-maths activity gate and the sweep delay.
                     for (float across = -.4375f; across < .5f; across += .125f)
-                    for (float shore = .0625f; shore < .5f; shore += .125f)
-                        bin.Samples.Add(p + tangent * across + n * shore);
+                    for (float shore = .0625f; shore < StripMetres; shore += .125f)
+                        bin.Samples.Add(p + tangent * across + n * (edge + shore));
+                    // The strip's mean sweep delay: when the shipped sheet's front reaches it after its crest.
+                    bin.Lag = bin.Samples.Average(SheetLag);
                     Assert.That(bin.Pixels.Count, Is.GreaterThan(0)); bins.Add(bin);
                 }
                 return bins;
@@ -740,10 +1050,13 @@ namespace HiddenHarbours.Tests.EditMode
                 float dt = Period / Steps;
                 for (int i = 0; i < 8 * Steps; i++) { Publish(i * dt); Step(dt); }
                 Publish(8 * Period);
+                bool shipped = arm == Arm.Shipped;
+                var m = new Measurements { Arm = arm, Site = site,
+                    ArrivalMeasured = arm != Arm.Instant && arm != Arm.HalfPeriodLate, FrontMeasured = arm != Arm.SheetOff };
                 float arrival = FirstArrival(aim, 8.1f * Period);
                 var bins = Bins(); var roi = new List<int>();
                 Vector2 tangent = new Vector2(-normal.y, normal.x);
-                for (int y = 0; y < Pixels; y += 2)
+                for (int y = 0; shipped && y < Pixels; y += 2)
                 for (int x = 0; x < Pixels; x += 2)
                 {
                     Vector2 p = aim + new Vector2((x + .5f) * Span / Pixels - Span / 2, (y + .5f) * Span / Pixels - Span / 2);
@@ -755,49 +1068,96 @@ namespace HiddenHarbours.Tests.EditMode
                         roi.Add(y * Pixels + x);
                     }
                 }
-                Assert.That(roi.Count, Is.GreaterThan(10));
-                var m = new Measurements(); float[] streak = new float[2], oldStreak = new float[2], oldQuiet = new float[2];
-                int[] ridgeGood = new int[2]; float[] lastRidge = { float.NaN, float.NaN };
-                string dir = "Evidence~/b1-sequence-tests/" + new[] { "sand", "ledge", "corner" }[site];
+                Assert.That(!shipped || roi.Count > 10, Is.True, "fringe ROI too small");
+                // The crossing the front check follows, on the aim's shore normal: from the surf's seaward edge (the
+                // half-open gate) to the still waterline. Both are fixed geometry, read once; neither moves with time.
+                float edgeS = SeawardEdge(aim, normal), waterS = Waterline(aim, normal, edgeS);
+                float[] streak = new float[2], oldStreak = new float[2], oldQuiet = new float[2];
+                float[] lastFront = { float.NaN, float.NaN }, firstFront = { float.NaN, float.NaN };
+                float[] firstLead = { float.NaN, float.NaN }, lastLead = { float.NaN, float.NaN };
+                float aimLag = SheetLag(aim), lastLag = Mathf.Max(aimLag, bins.Max(b => b.Lag));
+                int frames = 3 * Steps + Mathf.CeilToInt((lastLag + sheetBuild) / dt);
+                string dir = "Evidence~/b1-sequence-tests/" + new[] { "sand", "ledge", "corner" }[site] + (shipped ? "" : "-" + arm);
                 Directory.CreateDirectory(dir);
                 File.WriteAllText(dir + "/provenance.txt", FormattableString.Invariant(
-                    $"base=b5825e1f772b66adf0b7c4cdabc82416888c02d7\nwater={Hash(Read(WaterPath))}\nheight={bed.Texture.width}x{bed.Texture.height}:{bed.Texture.format}\nheightBytes={Hash(Convert.ToBase64String(bed.Texture.GetRawTextureData()))}\nGPU={SystemInfo.graphicsDeviceName}\nT={Period:R}\nstepsPerT={Steps}\nwarmupT=8\nrecordT=3\nsize={Pixels}\nspan={Span}\nflat NMC fixture; displaced/tide/mood/cost acceptance still requires Phase C\n"));
+                    $"base=b5825e1f772b66adf0b7c4cdabc82416888c02d7\narm={arm}\nwater={Hash(Read(WaterPath))}\nheight={bed.Texture.width}x{bed.Texture.height}:{bed.Texture.format}\nheightBytes={Hash(Convert.ToBase64String(bed.Texture.GetRawTextureData()))}\nGPU={SystemInfo.graphicsDeviceName}\nT={Period:R}\nstepsPerT={Steps}\nwarmupT=8\nrecordT=3+sheet lag\nsize={Pixels}\nspan={Span}\nedgeS={edgeS:R}\nwaterS={waterS:R}\nflat NMC fixture; displaced/tide/mood/cost acceptance still requires Phase C\n"));
                 // Warm both compiled arms, then prove the test time binding holds the same frame.
                 Shot(true, 0f); Shot(false, 0f); Shot(false, 1f);
-                CollectionAssert.AreEqual(Shot(false, 1f), Shot(false, 1f), "controlled render time must be stable");
+                CollectionAssert.AreEqual(Shot(false, 1f, 0, true), Shot(false, 1f, 0, true), "controlled render time must be stable");
+                using (var profiles = new StreamWriter(dir + "/front-profiles.csv"))
                 using (var csv = new StreamWriter(dir + "/frames.csv"))
                 {
-                    csv.WriteLine("seconds,phase,fringeCover,originalResidueCover,ridgeDistance,phaseFrontDistance");
-                    // Three periods allow two complete arrival+quiet windows for every phase-offset bin.
-                    for (int frame = 0; frame <= 3 * Steps; frame++)
+                    csv.WriteLine("seconds,phase,fringeCover,originalResidueCover,lead0,built0,front0,lead1,built1,front1");
+                    for (int frame = 0; frame <= frames; frame++)
                     {
                         Publish((8 * Steps + frame) * dt); Step(dt);
-                        var dressed = Shot(false, 1f);
-                        var black = Shot(false, 1f, 1); var white = Shot(false, 1f, 2);
-                        float fringe = roi.Count(i => Contribution(black[i], white[i]) > .1f) / (float)roi.Count;
-                        var residue = Shot(false, 1f, 5); var bare = Shot(false, 1f, 6);
-                        float oldCover = roi.Count(i => Visible(residue[i], bare[i])) / (float)roi.Count;
-                        var eventBlack = Shot(false, 1f, 3); var eventWhite = Shot(false, 1f, 4);
-                        float ridge = float.NaN, predicted = float.NaN;
+                        // The twin's front for each crest is worked out BEFORE any render, and only the shots a window
+                        // below reads are taken. A shot changes no state (the history steps above regardless), so skipping
+                        // an unread one changes no measure; it keeps the run inside the device's per-frame upload memory.
+                        float[] lead = { float.NaN, float.NaN }, built = { float.NaN, float.NaN };
+                        bool[] crossing = new bool[2];
+                        bool needQuiet = false, needBins = false;
                         for (int e = 0; e < 2; e++)
                         {
                             float age = (seconds - arrival) / Period - e;
-                            if (age >= .35f && age <= .65f)
+                            needQuiet |= shipped && age >= .35f && age <= .65f;
+                            if (m.FrontMeasured && age >= 0f && age <= .75f)
+                            {
+                                lead[e] = SweptFront(arrival + e * Period, 0f);
+                                crossing[e] = !float.IsNaN(lead[e]) && lead[e] >= edgeS && lead[e] <= waterS - FrontWaterMarginMetres;
+                                if (crossing[e]) built[e] = SweptFront(arrival + e * Period, sheetBuild);
+                            }
+                            foreach (var bin in bins)
+                            {
+                                float v = (seconds - bin.Arrival - bin.Lag) / Period - e;
+                                needBins |= m.ArrivalMeasured && v >= -BeforeFromT && v <= PeakToT + sheetBuild / Period;
+                            }
+                        }
+                        var dressed = needBins ? Shot(false, 1f, 0, true) : null;
+                        float fringe = float.NaN, oldCover = float.NaN;
+                        if (needQuiet)
+                        {
+                            var black = Shot(false, 1f, 1); var white = Shot(false, 1f, 2);
+                            fringe = roi.Count(i => Contribution(black[i], white[i]) > .1f) / (float)roi.Count;
+                            var residue = Shot(false, 1f, 5); var bare = Shot(false, 1f, 6);
+                            oldCover = roi.Count(i => Visible(residue[i], bare[i])) / (float)roi.Count;
+                        }
+                        bool needFront = crossing[0] || crossing[1];
+                        var eventBlack = needFront ? Shot(false, 1f, 3, true) : null;
+                        var eventWhite = needFront ? Shot(false, 1f, 4, true) : null;
+                        float[] observed = { float.NaN, float.NaN };
+                        for (int e = 0; e < 2; e++)
+                        {
+                            float age = (seconds - arrival) / Period - e;
+                            if (shipped && age >= .35f && age <= .65f)
                             {
                                 streak[e] = fringe < .05f ? streak[e] + 1f / Steps : 0f;
                                 oldStreak[e] = oldCover < .05f ? oldStreak[e] + 1f / Steps : 0f;
                                 m.FringeQuiet[e] = Mathf.Max(m.FringeQuiet[e], streak[e]);
                                 oldQuiet[e] = Mathf.Max(oldQuiet[e], oldStreak[e]);
                             }
-                            if (age >= 0f && age <= .25f)
+                            if (crossing[e])
                             {
-                                // All scheduled front samples count, including ambiguous/missing ridges.
-                                m.RidgeSamples[e]++;
-                                predicted = PredictedFront(arrival + e * Period);
-                                ridge = ObservedRidge(dressed, eventBlack, eventWhite, lastRidge[e]);
-                                if (!float.IsNaN(ridge)) lastRidge[e] = ridge;
-                                if (!float.IsNaN(ridge) && !float.IsNaN(predicted) && Mathf.Abs(ridge - predicted) <= .5f) ridgeGood[e]++;
+                                // Every scheduled sample counts, a lost or missing front included.
+                                m.FrontSamples[e]++;
+                                if (float.IsNaN(firstLead[e])) firstLead[e] = lead[e];
+                                lastLead[e] = lead[e];
+                                observed[e] = ObservedFront(eventBlack, eventWhite, edgeS, waterS, lastFront[e]);
+                                profiles.WriteLine(FormattableString.Invariant($"{e},{seconds:R},{lead[e]:R},{built[e]:R},{observed[e]:R},") + string.Join(",",
+                                    CoverProfile(eventBlack, eventWhite, edgeS, waterS).Select(c => c.ToString("F4", System.Globalization.CultureInfo.InvariantCulture))));
+                                if (!float.IsNaN(observed[e]))
+                                {
+                                    m.FrontTracked[e]++;
+                                    if (float.IsNaN(firstFront[e])) firstFront[e] = observed[e];
+                                    lastFront[e] = observed[e];
+                                    // Between where the sheet has fully built and where its leading point has got to;
+                                    // seaward of the gate the twin's built point is not drawn, so the gate stands for it.
+                                    float behind = float.IsNaN(built[e]) ? edgeS : Mathf.Min(built[e], lead[e]);
+                                    if (observed[e] >= behind - FrontToleranceMetres && observed[e] <= lead[e] + FrontToleranceMetres)
+                                        m.FrontGood[e]++;
+                                }
                             }
+                            if (!m.ArrivalMeasured) continue;
                             foreach (var bin in bins)
                             {
                                 float u = (seconds - bin.Arrival) / Period - e;
@@ -808,76 +1168,117 @@ namespace HiddenHarbours.Tests.EditMode
                                         var s = Surf(p);
                                         bin.Active[e] = Mathf.Max(bin.Active[e], s.Breaking01 * s.Whitewater01 * s.Bore01);
                                     }
-                                    bin.Peak[e] = Mathf.Max(bin.Peak[e], bin.Pixels.Average(i => Luma(dressed[i])));
                                 }
-                                if (u >= .35f && u <= .65f) bin.Quiet[e].Add(bin.Pixels.Average(i => Luma(dressed[i])));
+                                // The swept sheet's arrival at the strip: its peak window opens PeakFromT before the
+                                // sheet's front reaches the strip and closes PeakToT after it has built; the residue it
+                                // arrives over is the median of the window just before that.
+                                float v = (seconds - bin.Arrival - bin.Lag) / Period - e;
+                                if (v >= -PeakFromT && v <= PeakToT + sheetBuild / Period)
+                                    bin.Peak[e] = Mathf.Max(bin.Peak[e], bin.Pixels.Average(i => Luma(dressed[i])));
+                                else if (v >= -BeforeFromT && v < -PeakFromT)
+                                    bin.Before[e].Add(bin.Pixels.Average(i => Luma(dressed[i])));
                             }
                         }
-                        csv.WriteLine(FormattableString.Invariant($"{seconds:R},{Surf(aim).BorePhaseDegrees:R},{fringe:R},{oldCover:R},{ridge:R},{predicted:R}"));
+                        csv.WriteLine(FormattableString.Invariant(
+                            $"{seconds:R},{Surf(aim).BorePhaseDegrees:R},{fringe:R},{oldCover:R},{lead[0]:R},{built[0]:R},{observed[0]:R},{lead[1]:R},{built[1]:R},{observed[1]:R}"));
                         if (frame % 32 == 0)
                         {
-                            Shot(false, 1f); File.WriteAllBytes(dir + "/" + frame.ToString("D3") + ".png", readback.EncodeToPNG());
+                            if (shipped) { Shot(false, 1f); File.WriteAllBytes(dir + "/" + frame.ToString("D3") + ".png", readback.EncodeToPNG()); }
                             var main = Shot(true, 0f);
                             CollectionAssert.AreEqual(main, Shot(false, 0f), "zero passthrough against hash-pinned main, same frame/history");
-                            csv.Flush(); Debug.Log($"B1_SEQUENCE_PROGRESS site={site} frame={frame}/384");
+                            csv.Flush(); Debug.Log($"B1_SEQUENCE_PROGRESS site={site} arm={arm} frame={frame}/{frames}");
                         }
                     }
                 }
                 using (var csv = new StreamWriter(dir + "/bins.csv"))
                 {
-                    csv.WriteLine("event,x,y,arrival,active,contrast");
+                    csv.WriteLine("event,x,y,seawardEdge,arrival,sheetLag,active,peak,before,rise");
                     for (int e = 0; e < 2; e++)
                     {
-                        int good = 0;
+                        m.FrontTravel[e] = m.FrontTracked[e] >= 2 ? lastFront[e] - firstFront[e] : 0f;
+                        m.TwinTravel[e] = float.IsNaN(firstLead[e]) ? 0f : lastLead[e] - firstLead[e];
+                        if (!m.ArrivalMeasured) continue;
                         foreach (var bin in bins)
                         {
-                            Assert.That(bin.Quiet[e].Count, Is.GreaterThan(0), "incomplete quiet window");
-                            bin.Quiet[e].Sort(); float contrast = bin.Peak[e] - bin.Quiet[e][bin.Quiet[e].Count / 2];
-                            if (bin.Active[e] >= .1f) { m.ActiveBins[e]++; if (contrast >= .08f) good++; }
-                            csv.WriteLine(FormattableString.Invariant($"{e},{bin.Point.x:R},{bin.Point.y:R},{bin.Arrival + e * Period:R},{bin.Active[e]:R},{contrast:R}"));
+                            Assert.That(bin.Before[e].Count, Is.GreaterThan(0), "incomplete window before the arrival");
+                            bin.Before[e].Sort(); float before = bin.Before[e][bin.Before[e].Count / 2], rise = bin.Peak[e] - before;
+                            m.Bins[e]++;
+                            if (bin.Active[e] >= .1f) m.Rise[e].Add(rise);
+                            csv.WriteLine(FormattableString.Invariant($"{e},{bin.Point.x:R},{bin.Point.y:R},{bin.SeawardEdge:R},{bin.Arrival + e * Period:R},{bin.Lag:R},{bin.Active[e]:R},{bin.Peak[e]:R},{before:R},{rise:R}"));
                         }
-                        m.ContrastShare[e] = good / (float)Mathf.Max(1, m.ActiveBins[e]);
-                        m.RidgeShare[e] = ridgeGood[e] / (float)Mathf.Max(1, m.RidgeSamples[e]);
-                        Debug.Log($"B1_SEQUENCE site={site} event={e}: fringe quiet={m.FringeQuiet[e]:F4}T; original residue quiet={oldQuiet[e]:F4}T ({(oldQuiet[e] >= .1f ? "PASS" : "FAIL")}); active bins={m.ActiveBins[e]}/{bins.Count}; contrast share={m.ContrastShare[e]:F4}; ridge share={m.RidgeShare[e]:F4}. Older foam diagnostic is NOT relabeled.");
                     }
                 }
+                for (int e = 0; e < 2; e++)
+                    Debug.Log($"B1_SEQUENCE site={site} arm={arm} event={e}: {m.Summary(e)}" + (shipped
+                        ? $"; fringe quiet={m.FringeQuiet[e]:F4}T; original residue quiet={oldQuiet[e]:F4}T ({(oldQuiet[e] >= .1f ? "PASS" : "FAIL")})" : "")
+                        + $"; sheet lag aim={aimLag:F3}s strips={bins.Min(b => b.Lag):F3}-{bins.Max(b => b.Lag):F3}s, seaward edge {bins.Min(b => b.SeawardEdge):F3}-{bins.Max(b => b.SeawardEdge):F3}m, crossing {edgeS:F3}..{waterS:F3}m, build={sheetBuild:F3}s, T={Period:F3}s. Older foam diagnostic is NOT relabeled.");
                 return m;
             }
-            float PredictedFront(float crestArrival)
+            float SweptFront(float crestArrival, float behindSeconds)
             {
-                // Follow the same unwrapped crest arrival-time field, not whichever 90-degree root is nearest.
+                // Follow the same unwrapped crest arrival-time field, not whichever 90-degree root is nearest, and read
+                // where that crest's SWEPT sheet is behindSeconds old: the crest reaches each point at its public phase-90
+                // time, and the shipped sheet's front SheetLag after it. Sweep 0 and behindSeconds 0 is the phase-90 front.
                 float best = float.MaxValue, distance = float.NaN;
-                for (float s = -.5f; s <= 12f; s += 1f / 32)
+                for (float s = -3f; s <= 12f; s += 1f / 32)
                 {
-                    var state = Surf(aim + normal * s);
+                    Vector2 p = aim + normal * s;
+                    var state = Surf(p);
                     if (state.Breaking01 <= 0f) continue;
                     float localArrival = seconds + Mathf.DeltaAngle(90f, state.BorePhaseDegrees) / 360f * Period;
                     if (Mathf.Abs(localArrival - crestArrival) > Period * .49f) continue;
-                    float error = Mathf.Abs(localArrival - seconds);
+                    float error = Mathf.Abs(localArrival + SheetLag(p) + behindSeconds - seconds);
                     if (error < best) { best = error; distance = s; }
                 }
                 return best < Period / Steps * 2 ? distance : float.NaN;
             }
-            float ObservedRidge(Color32[] full, Color32[] black, Color32[] white, float previous)
+            // The colour-isolated sheet-and-lip contribution along the aim's shore normal, averaged over 1 m across it,
+            // every 1/32 m from a metre seaward of the gate to 1.5 m up the sand.
+            List<float> CoverProfile(Color32[] black, Color32[] white, float edgeS, float waterS)
             {
-                // Independent, fixed image rule: strongest shoreward falling luminance edge, with event
-                // RGB contribution present. Association only uses last observed ridge, not the prediction.
-                var peaks = new List<(float strength, float distance)>();
-                for (float s = -.5f; s <= 12f; s += 1f / 32)
+                Vector2 tangent = new Vector2(-normal.y, normal.x);
+                var profile = new List<float>();
+                for (float s = edgeS - 1f; s <= waterS + 1.5f; s += 1f / 32)
                 {
-                    if (!float.IsNaN(previous) && (s < previous - .25f || s > previous + .75f)) continue;
-                    int a = Pixel(aim + normal * (s - .0625f)), b = Pixel(aim + normal * (s + .0625f));
-                    if (a < 0 || b < 0 || Contribution(black[a], white[a]) < .02f) continue;
-                    float gradient = Luma(full[a]) - Luma(full[b]);
-                    if (gradient > .02f) peaks.Add((gradient, s));
+                    float sum = 0f; int count = 0;
+                    for (float across = -.5f; across < .5f; across += 1f / 16)
+                    {
+                        int px = Pixel(aim + normal * s + tangent * across);
+                        if (px < 0) continue;
+                        sum += Contribution(black[px], white[px]); count++;
+                    }
+                    profile.Add(count > 0 ? sum / count : 0f);
                 }
-                if (peaks.Count == 0) return float.NaN;
-                peaks.Sort((a, b) => b.strength.CompareTo(a.strength));
-                var best = peaks[0];
-                if (peaks.Any(p => Mathf.Abs(p.distance - best.distance) > .5f && p.strength >= .9f * best.strength)) return float.NaN;
-                return best.distance;
+                return profile;
             }
-            public void Dispose()
+            // The observed front: a fixed image rule on that profile. The sheet is born at the surf's seaward edge, so
+            // its front is the shoreward end of the covered run (contribution >= CoverFloor, gaps up to FrontGapMetres
+            // bridged) that starts within half a metre of the gate. Foam lying further up the beach and not joined to
+            // that run (the last crest's sheet near the waterline) is not this crest's front. The twin's front is never
+            // read here: the prediction does not choose the point, it is only compared with it afterwards. Crest
+            // identity: a point more than FrontBackMetres behind or FrontJumpMetres ahead of the previous observed front
+            // of the same crest is a lost front, scored as a miss.
+            float ObservedFront(Color32[] black, Color32[] white, float edgeS, float waterS, float previous)
+            {
+                var profile = CoverProfile(black, white, edgeS, waterS);
+                float front = float.NaN, gap = 0f; bool started = false;
+                for (int i = 0; i < profile.Count; i++)
+                {
+                    float s = edgeS - 1f + i / 32f;
+                    bool covered = profile[i] >= CoverFloor;
+                    if (!started)
+                    {
+                        if (s > edgeS + .5f) break;
+                        if (covered && s >= edgeS - .5f) { started = true; front = s; gap = 0f; }
+                        continue;
+                    }
+                    if (covered) { front = s; gap = 0f; }
+                    else if ((gap += 1f / 32) > FrontGapMetres) break;
+                }
+                if (!float.IsNaN(front) && !float.IsNaN(previous) && (front < previous - FrontBackMetres || front > previous + FrontJumpMetres))
+                    return float.NaN;
+                return front;
+            }            public void Dispose()
             {
                 try { if (fixture != null) fixture.TearDown(); }
                 finally
@@ -889,6 +1290,8 @@ namespace HiddenHarbours.Tests.EditMode
                     }
                     if (registrySaved) { FoamInjectionRegistry.PublishLookStrength(oldLook); FoamInjectionRegistry.PublishSurfDeposit(oldDeposit, oldScale); }
                     GameServices.Config = previousConfig;
+                    foreach (var r in silencedRenderers) if (r != null) r.enabled = true;
+                    foreach (var b in silencedLights) if (b != null) b.enabled = true;
                 }
             }
         }

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.GameConfig
   VehicleDoorSweepSeconds: 0.85
   VehicleGearCrankSeconds: 2.4
+  VehiclePaintNeighbourRadiusMeters: 8
   SecondsPerDay: 1800
   StartHour: 7.5
   WakeHour: 6
@@ -211,6 +212,15 @@ MonoBehaviour:
   MarketPriceLevelNineMileCreek: 1
   MarketPriceLevelStPetersStore: 0.9
   MarketDailyRecovery: 0.5
+  NpcLandingMarket:
+    Enabled: 1
+    NineMileCreekPort: NineMileCreek
+    SupplyPerLandedUnit: 0.02
+    MaxPriceDip: 0.25
+    MaxPriceLift: 0.15
+    CarryDays: 3
+    CarryFraction: 0.5
+    Baselines: []
   FrontedLicenceFee: 20
   MaxOneHandFishLengthMeters: 0.62
   FishLengthPerKgCubeRootMeters: 0.477
@@ -449,6 +459,7 @@ MonoBehaviour:
   HullCausticMaxUpwardNormal: 0.5
   FigurePixelTarget: 1
   FigureHeadingSteps: 0
+  FigureBeatClipBlendSeconds: 0.25
   MeshCharacter: 1
   MeshCharacterAshore: 1
   MeshCast: 1
@@ -619,8 +630,6 @@ MonoBehaviour:
     LowFuelFraction: 0.15
     NewBoatArrivesFull: 1
   StarterPotKit:
-  - TrapDefId: trap.lobster
-    Count: 2
   - TrapDefId: trap.crab
     Count: 1
   PlayerZoom:
@@ -1014,7 +1023,12 @@ MonoBehaviour:
   FigureWadeWaterlineFoamMetres: 0.1
   FigureWadeWaterlineFoam: 0.8
   FigureSwimHidesSunShadow: 1
+  FigureDryIgnoresSeaDepth: 1
+  FigureDeckClearanceMetres: 0.1
+  FigureDryStandsAtDeckHeight: 1
+  FigureDeckStandingMaxMetres: 8
   SwimStowsCarriedTools: 1
+  CarriedStowModes: 63
   MeshRodInHand: 1
   HeldPropLineWidthPx: 1.5
   MeshCatchInHand: 1

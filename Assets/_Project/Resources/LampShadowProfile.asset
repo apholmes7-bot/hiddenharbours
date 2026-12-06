@@ -14,8 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.LampShadowProfile
   _poolsEnabled: 1
   _poolStrength: 0.6
-  _poolEdgeSoftness: 0.55
-  _maxPools: 8
+  _poolEdgeSoftness: 0.9
+  _maxPools: 24
+  _poolMaxGain: 48
+  _poolAmbientInFrameSpace: 1
+  _poolsOnlyInView: 1
+  _poolHandOverSeconds: 0.35
+  _poolColourWhiteShare: 0.35
   _poolsLightMeshFaces: 1
   _shoreLampDeckLiftMetres: 1.5
   _strength: 0.8

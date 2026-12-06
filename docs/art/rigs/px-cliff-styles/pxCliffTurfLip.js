@@ -43,7 +43,13 @@
      jointGap    [min, max] spacing of the riser's upright joints
      toeShade    rows of shade the riser throws on the ledge at its foot
      rock        the riser's five colours, darkest to lightest: joint and toe, foot, middle, top, a joint's lit edge
-    terrace     [min, max] rows of flat turf under the riser (or the soil): a ledge wall's grass step ([0, 0] = none)
+     jointShare  share of the upright joints drawn, 0 to 1 (1 = all, as before; owner 11 27: height from level beds)
+     bedGap      [min, max] rows between the riser's level beds: a broken ledge each, lit top over the shade under its
+                 lip, the courses between standing proud or sitting back ([0, 0] = no beds, as before)
+     ledgeRun    [min, max] length of a run of ledge along a bed; a course's blocks run twice as long
+     ledgeShare  share of a bed's runs drawn as a ledge
+     tierBackShare share of a course's blocks that sit back, one tone down
+    terrace    [min, max] rows of flat turf under the riser (or the soil): a ledge wall's grass step ([0, 0] = none)
     terraceShade rows of shade the terrace's outer edge throws on the face below */
 (function (root) {
   'use strict';
@@ -60,6 +66,7 @@
     soil: ['#2a1c16', '#3d2a20', '#573b30', '#6c4c38', '#8b6a50'],
     straw: '#9a8d58', stone: '#8a8478', shadeColour: '#160d0a', shadeAlpha: [190, 110],
     riser: [0, 0], jointGap: [7, 15], toeShade: 2, terrace: [0, 0], terraceShade: 3,
+    jointShare: 1, bedGap: [0, 0], ledgeRun: [8, 28], ledgeShare: .7, tierBackShare: .45,
     rock: ['#2d2828', '#59382d', '#7c513a', '#955a3d', '#ad7856'],
   };
 
@@ -256,8 +263,10 @@
         js.push(j0);
         je.push(Math.min(.85, j0 + .2 + rng(ji, 5, 122) * .3));
         const litOn = rng(ji, 6, 122) < .25;
+        /* jointShare under 1 drops that share of the joints (owner 11 27: no upright rules; height comes from beds) */
+        const drawn = o.jointShare >= 1 || rng(ji, 7, 122) < o.jointShare;
         let xx = jx, gap = false;
-        for (let y = 0; y < H; y++) {
+        for (let y = 0; drawn && y < H; y++) {
           if (y % 5 === 0) {
             const r = rng(ji, y, 123);
             gap = rng(ji, y, 124) < .1;
@@ -270,6 +279,36 @@
         }
         jx += pick(o.jointGap, rng(ji, 1, 122));
       }
+      /* the beds (owner 11 27: height from level beds and broken ledges, never upright rules): level rows of the
+         strip, each a lit ledge top over a row of shade under its lip, drawn in runs along the strip that break off,
+         and now and then jog a row up or down. bedGap 0 0 draws none and leaves the strip exactly as before. */
+      const beds = [], bedOn = new Uint8Array(W), bedJog = new Int8Array(W);
+      if (o.bedGap[1] > 0) {
+        for (let y = line + pick(o.bedGap, rng(0, 9, 140)), bi = 0; y < H; bi++) { beds.push(y); y += pick(o.bedGap, rng(bi, 8, 140)); }
+        for (let x = 0, ri = 0; x < W; ri++) {
+          const len = pick(o.ledgeRun, rng(ri, 1, 141)), on = rng(ri, 2, 141) < o.ledgeShare ? 1 : 0;
+          const jog = rng(ri, 3, 141) < .3 ? (rng(ri, 4, 141) < .5 ? -1 : 1) : 0;
+          for (let k = 0; k < len && x < W; k++, x++) { bedOn[x] = on; bedJog[x] = jog; }
+        }
+      }
+      /* 1 on a ledge's lit top, 2 on the shade row under its lip, 3 on the row under that, else 0 */
+      const bedAt = (x, y, k, d) => {
+        if (!bedOn[x] || k < 3 || k > d - 4) return 0;
+        for (let i = 0; i < beds.length; i++) {
+          const b = beds[i] + bedJog[x];
+          if (y === b) return 1; if (y === b + 1) return 2; if (y === b + 2) return 3;
+        }
+        return 0;
+      };
+      /* each tier between two beds stands proud or sits back by its own hash, run by run: a recessed tier is drawn
+         one tone down, so the riser reads as stacked courses of rock, not one flat panel */
+      const tierBack = (x, y) => {
+        let ti = 0;
+        for (let i = 0; i < beds.length; i++) if (y >= beds[i] + bedJog[x]) ti = i + 1;
+        /* each tier is cut into blocks of its own length and phase, so no block edge lines up with the one above */
+        const len = 2 * pick(o.ledgeRun, rng(ti, 5, 141)), ph = FL(rng(ti, 6, 141) * len);
+        return rng(ti, FL((x + ph) / len), 144) < o.tierBackShare;
+      };
       for (let x = 0; x < W; x++) {
         const d = rh[x];
         for (let k = 0; k < d; k++) {
@@ -279,7 +318,20 @@
           const jc = crack[y * W + x], jl = lit[y * W + x];
           const inJoint = (ji) => ji > 0 && f >= js[ji - 1] && f <= je[ji - 1];
           let c = f < .24 ? K[3] : f < .66 ? K[2] : K[1];
+          if (beds.length) {
+            let bi = f < .24 ? 3 : f < .66 ? 2 : 1;
+            if (tierBack(x, y)) bi = Math.max(1, bi - 1);
+            /* a sparse grain of single texels a tone off, gathered in soft blotches, so a course is rock, not paint */
+            const g = rng(x, y, 145), blot = noise2(x, y, 9, 4, 146);
+            if (g < .06 + .1 * blot) bi = Math.max(1, bi - 1);
+            else if (g > .96 - .04 * blot) bi = Math.min(4, bi + 1);
+            c = K[bi];
+          }
+          const bed = beds.length ? bedAt(x, y, k, d) : 0;
           if (k === d - 1) c = K[0];                                   /* the toe line */
+          else if (bed === 1) c = rng(x, k, 142) < .85 ? K[4] : K[3];  /* a ledge's lit top */
+          else if (bed === 2) c = K[0];                                /* the shade under its lip */
+          else if (bed === 3) c = rng(x, k, 143) < .6 ? K[1] : c;      /* the face just under, in its shade */
           else if (inJoint(jc)) c = K[0];                              /* a joint */
           else if (inJoint(jl) && f < .6) c = K[4];                    /* its lit edge, in the upper face */
           put(x, y, c);

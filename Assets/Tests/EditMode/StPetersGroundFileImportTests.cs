@@ -50,6 +50,8 @@ namespace HiddenHarbours.Tests.EditMode
             "ground.stp_storm_mouth_hollow_fill", "ground.stp_gap_mouth_hollow_fill",
             "ground.stp_heath_brook_bed", "ground.stp_barren_brook_bed", "ground.stp_cove_brook_bed", "ground.stp_alder_run_bed",
             "ground.stp_gap_brook_bed",
+            // the open floor east of the island falls away into the deep, the lobster ground (owner, 2026-12-04)
+            "ground.stp_east_deep",
         };
 
         const string Fix4Id = "ground.stp_ne_neck_hollow_fill", CanneryHoldId = "ground.stp_cannery_hold";

@@ -291,7 +291,8 @@ namespace HiddenHarbours.Tests.EditMode
                 p.Present(frame++);
                 SpriteRenderer splash = p.SplashRenderer;
                 Assert.IsTrue(splash.enabled, $"harness: no splash at the break {offY} m from his feet");
-                Assert.AreEqual(host.transform.position.y + offY, splash.transform.position.y, 1e-4f,
+                // At her water point, put on the sheet's pixel grid (32 px/m): within half an art pixel.
+                Assert.AreEqual(host.transform.position.y + offY, splash.transform.position.y, 0.5f / 32f + 1e-4f,
                                 "harness: the splash is not at her water point");
                 if (offY >= 0f)
                 {

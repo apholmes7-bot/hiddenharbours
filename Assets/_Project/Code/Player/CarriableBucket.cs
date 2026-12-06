@@ -38,12 +38,17 @@ namespace HiddenHarbours.Player
     [DisallowMultipleComponent]
     [AddComponentMenu("Hidden Harbours/Carriable Bucket")]
     public sealed class CarriableBucket : MonoBehaviour,
-                                          IInteractable, ICarriable, ICarryAnchored, IHandLoad, IHold
+                                          IInteractable, ICarriable, ICarryAnchored, IHandLoad, IHold, IHandsNeeded, IMultiActionInteractable
     {
         [Header("What it holds (rule 6 — a tunable, not a literal)")]
         [Tooltip("How many catch units the pail takes. 20 is the design's clam pail, matched to the belt " +
                  "bucket so the two do not disagree about what a pail is.")]
         [SerializeField, Min(1)] private int _capacity = 20;
+
+        [Tooltip("How many hands it takes to carry (Core.IHandsNeeded). 1 = a bail you hold in one hand, " +
+                 "beside the shovel or the rod. 2 = a tote, a fish box or a big crate: lifted only with both " +
+                 "hands free, and the press says so when one is busy.")]
+        [SerializeField, Min(1)] private int _handsNeeded = 1;
 
         [Header("What it is (content is data — rule 2)")]
         [Tooltip("The KIND id a gate matches on — shared by every pail there will ever be. Not the " +
@@ -67,6 +72,9 @@ namespace HiddenHarbours.Player
         // In your hands is in reach BY DEFINITION — the carried tool's constant, for its reason: no
         // hip-offset tuning may ever push a held pail outside its own reach and strand it there.
         private const float HeldReachMeters = 4f;
+
+        // The word in the set-down line. The pail's only name today; a container Def would carry its own.
+        private const string BucketWord = "bucket";
 
         private readonly List<CatchItem> _items = new List<CatchItem>();
         private CarryHands _hands;      // cached — Priority reads IsCarried EVERY FRAME (rule 7)
@@ -105,6 +113,9 @@ namespace HiddenHarbours.Player
 
         /// <summary>A pail is always liftable — that is what a pail is for.</summary>
         public bool IsCarriable => true;
+
+        /// <inheritdoc/>
+        public int HandsNeeded => _handsNeeded;
 
         /// <summary>
         /// A <see cref="HandLoad.Container"/>. Stated rather than inferred even though
@@ -230,7 +241,7 @@ namespace HiddenHarbours.Player
         /// </summary>
         public int Priority => HeldCatch() != null
             ? InteractPriority.ToolTarget
-            : (IsCarried ? InteractPriority.Held : InteractPriority.Portable);
+            : (IsCarried ? InteractPriority.Held : LooseRung());
 
         /// <summary>On your own two feet. A pail set down on a deck would have to RIDE that hull (the
         /// deck-occupant seam's measured slots, not a re-parent), so the deck is not offered: board while
@@ -275,6 +286,7 @@ namespace HiddenHarbours.Player
             }
 
             bool wasCarried = IsCarried;
+            bool handsFull = wasCarried && CarryRung.HandsFullBesideLooseThing(_hands, actor);
             CarryRefusal refusal = wasCarried ? _hands.TryPlace(this) : _hands.TryPickUp(this);
             if (refusal != CarryRefusal.None)
             {
@@ -282,7 +294,7 @@ namespace HiddenHarbours.Player
                 return;
             }
 
-            EventBus.Publish(new DevNotice(wasCarried ? "You set the bucket down."
+            EventBus.Publish(new DevNotice(wasCarried ? CarryMath.SetDownLine(BucketWord, handsFull)
                                                       : "You pick up the bucket."));
         }
 
@@ -310,6 +322,32 @@ namespace HiddenHarbours.Player
             return CarriedItem.Held(_hands, HandLoad.Catch) as CarriableCatch;
         }
 
+        // ---- which of two held things to set down (the choice list) -------------------------------
+
+        /// <summary>Two rows with both hands full (this one's set-down, then the other held thing's), else
+        /// one. Read on the per-frame list build: allocation-free.</summary>
+        public int ActionCount
+        {
+            get { ResolveHands(); return HeldPair.ActionCount(_hands, this, Priority); }
+        }
+
+        /// <inheritdoc/>
+        public string ActionLabel(int index)
+        {
+            ResolveHands();
+            return index == 1 && HeldPair.OtherSetDown(_hands, this) is IInteractable other ? other.VerbLabel : VerbLabel;
+        }
+
+        /// <inheritdoc/>
+        public bool ActionAvailable(int index) => true;
+
+        /// <summary>Row 0 is this thing's own press; row 1 is the other held thing's own press.</summary>
+        public void Interact(in InteractActor actor, int index)
+        {
+            ResolveHands();
+            if (index == 1 && HeldPair.OtherSetDown(_hands, this) is IInteractable other) other.Interact(actor);
+            else Interact(actor);
+        }
         // ---- registration -------------------------------------------------------------------------------
 
         private void OnEnable() => Interactables.Register(this);
@@ -320,12 +358,26 @@ namespace HiddenHarbours.Player
         /// across the lane, because EditMode never runs a builder. A non-positive
         /// <paramref name="capacity"/> leaves the serialized value alone.</summary>
         public void Configure(int capacity, SpriteRenderer renderer, string id, string defId = null)
+            => Configure(capacity, renderer, id, defId, 0);
+
+        /// <summary>As above, also setting how many hands it takes (<see cref="HandsNeeded"/>); a
+        /// non-positive <paramref name="handsNeeded"/> leaves the serialized value alone.</summary>
+        public void Configure(int capacity, SpriteRenderer renderer, string id, string defId, int handsNeeded)
         {
+            if (handsNeeded > 0) _handsNeeded = handsNeeded;
             if (capacity > 0) _capacity = capacity;
             if (renderer != null) _renderer = renderer;
             if (!string.IsNullOrEmpty(defId)) _defId = defId;
             _id = id;
             _resolvedId = null;
+        }
+
+        // The rung for a loose thing, from the hands this object resolves (the one-player census allows only
+        // ResolveHands to read the relay). Found once and cached: a live player is always there.
+        private int LooseRung()
+        {
+            ResolveHands();
+            return CarryRung.Loose(_hands, this);
         }
 
         private void ResolveHands()

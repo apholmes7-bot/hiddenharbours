@@ -211,6 +211,16 @@ namespace HiddenHarbours.Core
                  "of it, because they telescope and were baked at each end rather than posed.")]
         [Min(0.05f)] public float VehicleGearCrankSeconds = DefaultVehicleGearCrankSeconds;
 
+        /// <summary>The default for <see cref="VehiclePaintNeighbourRadiusMeters"/>.</summary>
+        public const float DefaultVehiclePaintNeighbourRadiusMeters = 8f;
+
+        [Header("Parked vehicle paint")]
+        [Tooltip("How close two parked vehicles of the same model must stand, in metres, before the later one " +
+                 "(by placement key) refuses to wear its neighbour's colour and takes the next scheme in its " +
+                 "list. 8 m covers the next bay either side in a row; 0 turns the rule off. A scheme named on a " +
+                 "placement is never changed.")]
+        [Min(0f)] public float VehiclePaintNeighbourRadiusMeters = DefaultVehiclePaintNeighbourRadiusMeters;
+
         [Header("Clock")]
         [Tooltip("Real seconds per in-game day. 1800 = a 30-minute day (the owner's 2026-08-01 tide-pacing " +
                  "ruling; was 1200 = 20 min). Raising this slows EVERY real-time pace in the game — tide, " +
@@ -753,6 +763,11 @@ namespace HiddenHarbours.Core
                  "Higher = faster price recovery over days (economy-and-business §1.3). Deterministic — fired " +
                  "on day rollover, not per frame.")]
         [Range(0f, 1f)] public float MarketDailyRecovery = 0.5f;
+
+        [Tooltip("Plan slice S7: the NPC fleet's landings move the Nine Mile Creek market. A big landing day " +
+                 "dips that category's price there from the next day, never past Max Price Dip; St Peters and " +
+                 "the cove never feel it. Recomputed from the world seed and the day, never saved.")]
+        public NpcLandingMarketSettings NpcLandingMarket = NpcLandingMarketSettings.Default;
 
         [Header("The fronted licence fee (plan-to-m1 §7.5 — the Aunt Ginny beat)")]
         // ⚠ THIS NUMBER EXISTS TO PREVENT A DEADLOCK, not for flavour. CatchLicensePolicy.MayLand FAILS
@@ -1369,6 +1384,13 @@ namespace HiddenHarbours.Core
         [Min(0)]
         public int FigureHeadingSteps = DefaultFigureHeadingSteps;
 
+        [Tooltip("Inside a scripted beat (a fisher showing his catch, say), how long a change of clip " +
+                 "takes to blend from the pose last drawn into the new clip (s): his arms move from the " +
+                 "landing pose into his walking step instead of jumping. 0 cuts straight to the new " +
+                 "clip. Read live.")]
+        [Min(0f)]
+        public float FigureBeatClipBlendSeconds = 0.25f;
+
         /// <summary>
         /// Ship default — <b>ON</b>, by the owner's 2026-09-12 ruling ("ship it on"), taken with
         /// the look debt below written down and accepted: he wants her in play before the shader
@@ -1584,10 +1606,11 @@ namespace HiddenHarbours.Core
                  "guarded): a new game starts with these, and an existing save gets them on its first " +
                  "load after the pots-are-owned update — so nobody is ever stranded potless mid-loop. " +
                  "Each entry names an authored TrapDef by stable id with a count. Owner-tunable; every " +
-                 "FURTHER pot is bought at the shipwright (the P2 money wheel).")]
+                 "FURTHER pot is bought at the shipwright (the P2 money wheel).\n\n" +
+                 "No lobster pots here (owner ruling 2026-12-04): the first lobster pots come from the old " +
+                 "St Peters fisher once the dory is mended (Resources/Arrangements), fished under his licence.")]
         public PotStarterEntry[] StarterPotKit =
         {
-            new PotStarterEntry("trap.lobster", 2),
             new PotStarterEntry("trap.crab", 1),
         };
 
@@ -1726,11 +1749,44 @@ namespace HiddenHarbours.Core
                  "beside him. Wading keeps it.")]
         public bool FigureSwimHidesSunShadow = true;
 
-        [Tooltip("ON: while the player swims or treads water the tools he carries (the rod) are stowed: " +
-                 "neither the rod mesh on the figure nor the carried sprite is drawn, and they are drawn " +
+        [Tooltip("ON: a figure the sea is not on (dry ground or a wharf deck, no waterline) is drawn with no " +
+                 "sea in front of him, so at a wharf edge at high water a wave lifted by the moving sea no " +
+                 "longer eats his boots. Wading, swimming and treading figures keep the sea's cut exactly as " +
+                 "before, and so do the riders aboard a hull. Needs the figure pixel look ON. Read live.")]
+        public bool FigureDryIgnoresSeaDepth = true;
+
+        [Tooltip("How far (m) a dry figure's feet must stand above the still water for the sea's depth to " +
+                 "stay off him (FigureDryIgnoresSeaDepth). Closer than this, on a wet step or the tideline, " +
+                 "the sea's waves still cut his boots as they always did.")]
+        [Min(0f)] public float FigureDeckClearanceMetres = 0.1f;
+
+        [Tooltip("ON: a dry figure ashore (the same figures FigureDryIgnoresSeaDepth keeps clear of the sea) " +
+                 "stands in the hulls' depth at her real height above the still water, as a hull stands at " +
+                 "her heave. A boat moored under the pier head or alongside it then no longer cuts the boots " +
+                 "of a figure standing on the planks above her; a hull whose wheelhouse or rider truly rises " +
+                 "in front of her still covers her. OFF: every figure ashore stands at the still water, as " +
+                 "before. Riders aboard a hull are never touched. Read live.")]
+        public bool FigureDryStandsAtDeckHeight = true;
+
+        [Tooltip("The most (m) a dry figure ashore is stood above the still water in the hulls' depth " +
+                 "(FigureDryStandsAtDeckHeight). Higher ground than this counts as this high; it also stands " +
+                 "in for a place with no tide.")]
+        [Min(0f)] public float FigureDeckStandingMaxMetres = 8f;
+
+        [Tooltip("ON: while the player swims or treads water everything he carries is stowed (the rod " +
+                 "rides his back, a bucket and a held catch are not drawn): " +
+                 "neither the mesh on the figure nor the carried sprite is drawn, and they are drawn " +
                  "again the moment he finds his footing. The rod mesh has no waterline cut, so held on the " +
                  "swim pose it stood out of the water at full strength. Wading keeps them in his hands.")]
         public bool SwimStowsCarriedTools = true;
+
+        [Tooltip("The modes in which everything the player carries is put out of the picture (a rod rides " +
+                 "his back when its Def slings it): at the helm, at the oars, on a ladder, seated on a " +
+                 "fixture, in a bunk, driving. His hands are somewhere else then, and a held thing hung from " +
+                 "where his wrist would be floats or cuts through him. Each thing comes back to the SAME hand " +
+                 "when the mode ends. Untick a mode to keep things drawn in it. Swim is governed by " +
+                 "SwimStowsCarriedTools.")]
+        public CarryStowModes CarriedStowModes = CarryStow.DefaultModes;
 
         /// <summary>Code default for <see cref="HeldPropLineWidthPx"/>.</summary>
         public const float DefaultHeldPropLineWidthPx = 1.5f;

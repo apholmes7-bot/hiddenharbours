@@ -16,6 +16,12 @@ MonoBehaviour:
   DisplayName: Dually 3500
   KindToken: road_vehicle
   Mesh: {fileID: 11400000, guid: 40edf91a0b6d886418ba8b13c6f3c2ed, type: 2}
+  PaintSchemes:
+  - {fileID: 11400000, guid: 32e62ca28a8144aa84dadc0877bdb2e7, type: 2}
+  - {fileID: 11400000, guid: 03328c5ac3224dd09aa23b64b5cbfc3c, type: 2}
+  - {fileID: 11400000, guid: dfae170e69f548e2ae53027a9aa173c9, type: 2}
+  - {fileID: 11400000, guid: 0ac44dfec9a341b9bd2565c62caa867e, type: 2}
+  - {fileID: 11400000, guid: e27f2c0599e9496681dd598d565fa936, type: 2}
   MassKg: 3500
   MaxSpeedMetersPerSecond: 11
   MaxReverseSpeedMetersPerSecond: 4
