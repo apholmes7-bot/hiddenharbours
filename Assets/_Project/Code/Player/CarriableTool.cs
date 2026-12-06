@@ -48,7 +48,8 @@ namespace HiddenHarbours.Player
     [DisallowMultipleComponent]
     [AddComponentMenu("Hidden Harbours/Carriable Tool")]
     public sealed class CarriableTool : MonoBehaviour, IInteractable, ICarriable, ICarryAnchored, IRodFishingEquipment,
-                                        IRodPartsEquipment, IHandsNeeded, IMultiActionInteractable, IDeckSetDownItem
+                                        IRodPartsEquipment, IHandsNeeded, IMultiActionInteractable, IDeckSetDownItem,
+                                        ILaidFlatItem
     {
         [Header("What it is (content is data — rule 2)")]
         [Tooltip("The tool this object IS. Null makes the object inert rather than universally " +
@@ -146,6 +147,7 @@ namespace HiddenHarbours.Player
             // on the read-only Core contract — the same arrangement, for the same reason, as the fuel can.
             _hands = carrier as CarryHands;
             _deck = null;
+            StandUp();
             ResolveYSort();
             if (_ySort != null) _ySort.enabled = false;
             // In his hands = in no container: the save row goes on ANY lift, not only a rack's TryTake.
@@ -157,6 +159,7 @@ namespace HiddenHarbours.Player
         public void OnPlaced()
         {
             _deck = null;
+            StandUp();   // a rack or a holder shows the held look; a ground set-down lies flat after this
             ResolveYSort();
             if (_ySort != null) _ySort.enabled = true;
             SetDrawnElsewhere(false);   // a tool on the ground is drawn: nothing else is drawing it
@@ -205,9 +208,44 @@ namespace HiddenHarbours.Player
             if (_shadow != null) _shadow.Quiet = true;
         }
 
-        /// <summary>A no-op while the tool art is non-directional (<see cref="BakedFacings"/> is 0).</summary>
+        /// <summary>The tool lies flat on the deck at the cell nearest the heading the deck states (the hull's
+        /// plus the bearing it was set down at), so it turns with her one step at a time; the renderer is
+        /// written only when the cell changes. With no laid picture it keeps today's look.</summary>
         public void ShowDeckHeading(float compassDegrees)
-            => ShowFacing(CarryMath.BakedFacingIndex(compassDegrees, BakedFacings));
+        {
+            ShowFacing(CarryMath.BakedFacingIndex(compassDegrees, BakedFacings));
+            LayFlat(compassDegrees);
+        }
+
+        // ---- lying flat when set down (ILaidFlatItem) -------------------------------------------------
+
+        private readonly LaidFlatSprite _laid = new LaidFlatSprite();
+
+        /// <summary>True while the tool is drawn lying flat (set down on the ground or a deck).</summary>
+        public bool IsLaidFlat => _laid.IsLaid;
+
+        /// <summary>The laid cell drawn (0..7, clockwise from north), or -1 while not lying flat.</summary>
+        public int LaidCell => _laid.Cell;
+
+        /// <summary>Lie flat toward <paramref name="compassDegrees"/>: the tool's laid picture
+        /// (<see cref="LaidToolDef"/>, found by <see cref="DefId"/>) at the nearest of its eight bearings. A tool
+        /// lies at ground height, so its upright sun shadow goes quiet while it lies there.</summary>
+        public void LayFlat(float compassDegrees)
+        {
+            ResolveRenderer();
+            if (!_laid.Show(_renderer, LaidToolDef.Find(DefId, LaidToolContents.Any), compassDegrees)) return;
+            if (_shadow == null && _renderer != null) _shadow = _renderer.GetComponent<SpriteShadow>();
+            if (_shadow != null) _shadow.Quiet = true;
+        }
+
+        /// <summary>Back to the held look (lifted, or put in a rack).</summary>
+        private void StandUp()
+        {
+            if (!_laid.IsLaid) return;
+            ResolveRenderer();
+            _laid.Restore(_renderer);
+            if (_shadow != null && _renderer != null && !_renderer.forceRenderingOff) _shadow.Quiet = false;
+        }
 
         // ---- IInteractable --------------------------------------------------------------------------
 

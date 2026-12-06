@@ -648,6 +648,7 @@ namespace HiddenHarbours.Player
             thing.Transform.position = feet;
 
             thing.OnPlaced();
+            if (thing is ILaidFlatItem laid) laid.LayFlat(DrawnHeadingDegrees);   // lies the way he faced
             TakeBackSlung();
             return CarryRefusal.None;
         }
