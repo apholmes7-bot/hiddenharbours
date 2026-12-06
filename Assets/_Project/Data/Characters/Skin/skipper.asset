@@ -44407,6 +44407,11 @@ MonoBehaviour:
   - idleLook
   - idlePockets
   - idleSky
+  - pickShell
+  - twoHandLift
+  - twoHandIdle
+  - twoHandWalk
+  - twoHandSet
 --- !u!43 &6583964847598639643
 Mesh:
   m_ObjectHideFlags: 0

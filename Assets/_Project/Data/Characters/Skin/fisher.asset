@@ -45133,3 +45133,8 @@ MonoBehaviour:
   - idleLook
   - idlePockets
   - idleSky
+  - pickShell
+  - twoHandLift
+  - twoHandIdle
+  - twoHandWalk
+  - twoHandSet

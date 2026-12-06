@@ -88,8 +88,13 @@ regenerated the builds, sidecars, presets, options, shading, golden report, mani
 the row-stroke and seated-helm contracts only the hash lines moved, and the seated-helm contract's four
 `walkSha256` values were recomputed from the walks. The eleven skins and the builder tables were re-baked
 in the editor from the merged rig (`CharacterSkinAssetBaker.BakeAndEnableIdleFidgetsBatchCli`), so
-every skin carries the nine clips. No skin switches them on yet (`MeshStates` is unchanged): nothing in the
-game asks for them until the two-hand carry, the pick and a bench seat are wired to them.
+every skin carries the nine clips. Five are now wired and switched on in every skin
+(`CharacterSkinAssetBaker.EnableCarryAndPickStatesBatchCli`, which appends; `MeshStates` 51 to 56):
+`pickShell` plays on Core's `JuiceMoment.ShellPick`, published by a kept pick at a picking bed, at
+`Resources/ActionTiming/PickTiming` (2.07 s strike + 0.09 s hold, the clip's own 24 frames at 90 ms);
+`twoHandLift`, `twoHandIdle`, `twoHandWalk` and `twoHandSet` play while one held thing takes both hands
+(names in `CharacterCarryPoses.asset`). `twoHandStart` and the bench clips (`sitDown`, `sitIdle`, `standUp`)
+stay baked but off until a bench seat exists.
 
 ## 10.3 idle fidgets (2026-12-03): standing idles for the player and villagers
 
