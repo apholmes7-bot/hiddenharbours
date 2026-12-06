@@ -1,0 +1,263 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87aa9cf63dad4c25a6fc3ee0f44404e4, type: 3}
+  m_Name: Suv4Door_Silver
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.VehiclePaintSchemeDef
+  Id: vehiclepaint.suv_4door_silver
+  Label: Silver
+  VehicleMeshId: vehiclemesh.suv_4door
+  SourceRigPath: docs/art/rigs/suv-kit/suvIsoRig.js
+  RigPaint: silver
+  RigTrim: 
+  RigWeather: 0.16
+  RigPaintRamp: []
+  Ramps:
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4284702553
+    - serializedVersion: 2
+      rgba: 4286084462
+    - serializedVersion: 2
+      rgba: 4287663238
+    - serializedVersion: 2
+      rgba: 4289242526
+    - serializedVersion: 2
+      rgba: 4290690231
+    - serializedVersion: 2
+      rgba: 4292072141
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4287271050
+    - serializedVersion: 2
+      rgba: 4288719012
+    - serializedVersion: 2
+      rgba: 4290166716
+    - serializedVersion: 2
+      rgba: 4291614162
+    - serializedVersion: 2
+      rgba: 4292666852
+    - serializedVersion: 2
+      rgba: 4293456111
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4285888370
+    - serializedVersion: 2
+      rgba: 4286809474
+    - serializedVersion: 2
+      rgba: 4287730576
+    - serializedVersion: 2
+      rgba: 4288586141
+    - serializedVersion: 2
+      rgba: 4289309608
+    - serializedVersion: 2
+      rgba: 4289770159
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4280492061
+    - serializedVersion: 2
+      rgba: 4280952355
+    - serializedVersion: 2
+      rgba: 4281544234
+    - serializedVersion: 2
+      rgba: 4282136370
+    - serializedVersion: 2
+      rgba: 4282925372
+    - serializedVersion: 2
+      rgba: 4283714887
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4281017891
+    - serializedVersion: 2
+      rgba: 4281872942
+    - serializedVersion: 2
+      rgba: 4282793786
+    - serializedVersion: 2
+      rgba: 4283846216
+    - serializedVersion: 2
+      rgba: 4284964439
+    - serializedVersion: 2
+      rgba: 4286148456
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279307787
+    - serializedVersion: 2
+      rgba: 4279768079
+    - serializedVersion: 2
+      rgba: 4280228372
+    - serializedVersion: 2
+      rgba: 4280819994
+    - serializedVersion: 2
+      rgba: 4281412129
+    - serializedVersion: 2
+      rgba: 4282004008
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279637014
+    - serializedVersion: 2
+      rgba: 4280491808
+    - serializedVersion: 2
+      rgba: 4281478445
+    - serializedVersion: 2
+      rgba: 4282596924
+    - serializedVersion: 2
+      rgba: 4283846734
+    - serializedVersion: 2
+      rgba: 4285228642
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4280491805
+    - serializedVersion: 2
+      rgba: 4281149476
+    - serializedVersion: 2
+      rgba: 4281873198
+    - serializedVersion: 2
+      rgba: 4282728506
+    - serializedVersion: 2
+      rgba: 4283714887
+    - serializedVersion: 2
+      rgba: 4284833109
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4283781195
+    - serializedVersion: 2
+      rgba: 4285360223
+    - serializedVersion: 2
+      rgba: 4287202171
+    - serializedVersion: 2
+      rgba: 4289044631
+    - serializedVersion: 2
+      rgba: 4290689973
+    - serializedVersion: 2
+      rgba: 4292532436
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279702803
+    - serializedVersion: 2
+      rgba: 4280294426
+    - serializedVersion: 2
+      rgba: 4281017890
+    - serializedVersion: 2
+      rgba: 4281807148
+    - serializedVersion: 2
+      rgba: 4282662456
+    - serializedVersion: 2
+      rgba: 4283714630
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279636754
+    - serializedVersion: 2
+      rgba: 4280491549
+    - serializedVersion: 2
+      rgba: 4281543978
+    - serializedVersion: 2
+      rgba: 4282727994
+    - serializedVersion: 2
+      rgba: 4284043597
+    - serializedVersion: 2
+      rgba: 4285491298
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4278848570
+    - serializedVersion: 2
+      rgba: 4279112282
+    - serializedVersion: 2
+      rgba: 4279508093
+    - serializedVersion: 2
+      rgba: 4280101541
+    - serializedVersion: 2
+      rgba: 4280958153
+    - serializedVersion: 2
+      rgba: 4282341348
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4278660170
+    - serializedVersion: 2
+      rgba: 4278927981
+    - serializedVersion: 2
+      rgba: 4279392911
+    - serializedVersion: 2
+      rgba: 4280252336
+    - serializedVersion: 2
+      rgba: 4281571020
+    - serializedVersion: 2
+      rgba: 4283806949
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4285229408
+    - serializedVersion: 2
+      rgba: 4285821285
+    - serializedVersion: 2
+      rgba: 4286544749
+    - serializedVersion: 2
+      rgba: 4287334262
+    - serializedVersion: 2
+      rgba: 4288979083
+    - serializedVersion: 2
+      rgba: 4291348400
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4281017883
+    - serializedVersion: 2
+      rgba: 4281872932
+    - serializedVersion: 2
+      rgba: 4282990895
+    - serializedVersion: 2
+      rgba: 4284240957
+    - serializedVersion: 2
+      rgba: 4286741341
+    - serializedVersion: 2
+      rgba: 4290426518
+    Offset: 0
+    _hasDitherWeight: 0
+    _ditherWeight: 0

@@ -1,0 +1,117 @@
+{
+ "schema": "hidden-harbours/island-yard-creature@1",
+ "generatedBy": "island-yard-kit/bake.cjs, IslandYardPieces 0.1 (the island yards, 12-06)",
+ "sheets": [
+  {
+   "plumage": "red",
+   "file": "Hen_red.png"
+  },
+  {
+   "plumage": "white",
+   "file": "Hen_white.png"
+  },
+  {
+   "plumage": "black",
+   "file": "Hen_black.png"
+  },
+  {
+   "plumage": "buff",
+   "file": "Hen_buff.png"
+  }
+ ],
+ "cell": {
+  "w": 32,
+  "h": 32
+ },
+ "pivotTopLeft": {
+  "x": 16,
+  "y": 24
+ },
+ "pivotNormalisedBottomLeft": {
+  "x": 0.5,
+  "y": 0.25
+ },
+ "rows": 8,
+ "columns": 10,
+ "pixelsPerUnit": 32,
+ "facingsAreCounterClockwise": false,
+ "spriteName": "hen_<anim>_<frame>_d<row>",
+ "rowNote": "Row r is heading r: 0 north (away from the camera), +45 degrees per row, clockwise, as the gull sheet. The pivot is the ground under her feet.",
+ "order": [
+  {
+   "col": 0,
+   "anim": "stand",
+   "frame": 0
+  },
+  {
+   "col": 1,
+   "anim": "stand",
+   "frame": 1
+  },
+  {
+   "col": 2,
+   "anim": "peck",
+   "frame": 0
+  },
+  {
+   "col": 3,
+   "anim": "peck",
+   "frame": 1
+  },
+  {
+   "col": 4,
+   "anim": "peck",
+   "frame": 2
+  },
+  {
+   "col": 5,
+   "anim": "peck",
+   "frame": 3
+  },
+  {
+   "col": 6,
+   "anim": "walk",
+   "frame": 0
+  },
+  {
+   "col": 7,
+   "anim": "walk",
+   "frame": 1
+  },
+  {
+   "col": 8,
+   "anim": "walk",
+   "frame": 2
+  },
+  {
+   "col": 9,
+   "anim": "walk",
+   "frame": 3
+  }
+ ],
+ "clips": {
+  "stand": {
+   "frames": 2,
+   "ms": 480,
+   "loop": true,
+   "speedMps": 0
+  },
+  "peck": {
+   "frames": 4,
+   "ms": 110,
+   "loop": false,
+   "speedMps": 0
+  },
+  "walk": {
+   "frames": 4,
+   "ms": 140,
+   "loop": true,
+   "speedMps": 0.42
+  }
+ },
+ "size": {
+  "lengthM": 0.45,
+  "heightM": 0.46,
+  "note": "drawn at her real size, 32 px = 1 m: about 15 px long side on"
+ }
+}
