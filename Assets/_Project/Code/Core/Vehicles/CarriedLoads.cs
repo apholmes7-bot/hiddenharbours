@@ -20,6 +20,10 @@ namespace HiddenHarbours.Core
         /// <summary>The load being carried, or null.</summary>
         ILiftable Load { get; }
 
+        /// <summary>True when the machine has a posed picture to draw the load in (a baked body). False for
+        /// a machine with no body (a test stand-in): a presenter then draws the load its own way.</summary>
+        bool DrawsLoad { get; }
+
         /// <summary>
         /// Where the load's BASE CENTRE is drawn, in world (screen-plane) units: the machine's root plus
         /// the load's place on her blades and its base height, projected through her rig's own camera

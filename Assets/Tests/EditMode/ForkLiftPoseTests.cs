@@ -350,6 +350,96 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(view.LoadOccluderId, Is.EqualTo(0f));
         }
 
+        // ---- the real pallet picture draws from the view ----------------------------------------------
+
+        const string OccludedSpriteShader = "HiddenHarbours/DeckOccludedSprite";
+        const float SnapPixels = 0.75f;
+
+        static float SnapTolerance(SpriteRenderer r)
+            => r.sprite != null && r.sprite.pixelsPerUnit > 0f ? SnapPixels / r.sprite.pixelsPerUnit : 1e-4f;
+
+        [TestCaseSource(nameof(Cases))]
+        public void ThePalletPicture_IsDrawnAtTheView_WithTheLiftOnce_AndBackOnTheGroundWhenSetDown(
+            ShippedForkMachineTests.Machine m, Height h)
+        {
+            Rig rig = Build(m);
+            rig.Body.Drive();                        // her picture has sorted once
+            CarriedLoads.Register(rig.Forks);        // OnEnable does not run for an EditMode-added component
+            Pallet pallet = LoadPallet(rig);
+            var picture = pallet.GetComponent<PalletPicture>();
+            Assert.That(picture, Is.Not.Null, "a pallet always carries its picture");
+            SpriteRenderer r = picture.Renderer;
+
+            LiftTo(rig.Forks, Mathf.Max(LiftFor(rig.Def, h), pallet.Shape.PocketTopMeters + PickUpMargin));
+            Assert.That(rig.Forks.Load, Is.SameAs(pallet));
+            rig.Forks.PublishLoadOcclusion();
+            rig.Forks.Step(Dt);                      // a pose after the ids were published
+
+            ICarriedLoadView view = rig.Forks;
+            Assert.That(picture.CarriedBy, Is.SameAs(view), "on the forks, the picture is drawn in her picture");
+            Vector2 drawn = view.LoadDrawnWorldPosition;
+            float tol = SnapTolerance(r);
+            Assert.That(Vector2.Distance(r.transform.position, drawn), Is.LessThan(tol), "at the view's drawn place");
+
+            // The height appears ONCE: the view's place already carries the lift, so the picture is not raised
+            // again by the pallet's own lift on top of it.
+            float cosE = Mathf.Cos(rig.Def.Mesh.ElevationDeg * Mathf.Deg2Rad);
+            Vector2 once = Drawn(LoadLocalOf(rig, pallet), pallet.LiftMeters, rig.Def);
+            Assert.That(Vector2.Distance(r.transform.position, once), Is.LessThan(tol), "the lift is drawn once");
+            if (pallet.LiftMeters > 0.05f)
+                Assert.That(Mathf.Abs(r.transform.position.y - (once.y + pallet.LiftMeters * cosE)), Is.GreaterThan(tol),
+                    "not twice");
+
+            Assert.That(r.sortingOrder, Is.EqualTo(rig.Body.SortingOrder + SortingBands.HullYieldRungs),
+                "one rung over her picture");
+            Assert.That(r.sharedMaterial, Is.Not.Null);
+            Assert.That(r.sharedMaterial.shader.name, Is.EqualTo(OccludedSpriteShader), "masked by her nearer parts");
+            var block = new MaterialPropertyBlock();
+            r.GetPropertyBlock(block);
+            Assert.That(block.GetFloat("_HHDeckOccluderId"), Is.EqualTo(Slots.Id));
+            Assert.That(block.GetFloat("_HHDeckOccluderIdTop"), Is.EqualTo(Slots.Top));
+
+            // Down and off: the ground sort, the plain material, no ids, the ground point.
+            rig.Forks.LiftDemand = -1f;
+            for (int i = 0; i < 4000 && rig.Forks.Load != null; i++) rig.Forks.Step(Dt);
+            rig.Forks.LiftDemand = 0f;
+            Assert.That(rig.Forks.Load, Is.Null, "the pallet was set down");
+            Assert.That(picture.CarriedBy, Is.Null);
+            Assert.That(r.sortingOrder, Is.EqualTo(PalletLook.OrderAt(pallet.Position.y)), "back to the ground sort");
+            Assert.That(r.sharedMaterial == null || r.sharedMaterial.shader.name != OccludedSpriteShader, Is.True,
+                "back to the plain material");
+            Assert.That(r.HasPropertyBlock(), Is.False, "no occluder ids left on it");
+            Assert.That(Vector2.Distance(r.transform.position, pallet.Position), Is.LessThan(tol), "at its ground point");
+        }
+
+        [TestCaseSource(nameof(Machines))]
+        public void ThePalletPicture_OnAMachineWithNoBody_KeepsItsOwnRaisedDrawing(ShippedForkMachineTests.Machine m)
+        {
+            var def = Load<VehicleDef>(m.DefPath);
+            var go = new GameObject("NoBodyForks", typeof(Rigidbody2D));
+            _made.Add(go);
+            go.transform.SetPositionAndRotation(Root, Quaternion.Euler(0f, 0f, Heading));
+            go.AddComponent<VehicleController>().SetVehicle(def);
+            var forks = go.AddComponent<ForkCarrier>();
+            CarriedLoads.Register(forks);
+            Pallet pallet = LoadPallet(new Rig { Def = def });
+            LiftTo(forks, Mathf.Max(LiftFor(def, Height.Mid), pallet.Shape.PocketTopMeters + PickUpMargin));
+            Assert.That(forks.Load, Is.SameAs(pallet));
+            Assert.That(((ICarriedLoadView)forks).DrawsLoad, Is.False, "no body, no picture to draw the load in");
+
+            var picture = pallet.GetComponent<PalletPicture>();
+            SpriteRenderer r = picture.Renderer;
+            Assert.That(picture.CarriedBy, Is.Null, "drawn its own way");
+            Vector2 raised = pallet.Position + Vector2.up * (pallet.LiftMeters * IsoGround.HeightScale);
+            Assert.That(Vector2.Distance(r.transform.position, raised), Is.LessThan(SnapTolerance(r)),
+                "at its ground point raised by its lift, as before");
+            Assert.That(r.sortingOrder, Is.EqualTo(PalletLook.OrderAt(pallet.Position.y)), "by the ground under it");
+        }
+
+        /// <summary>The load centre in her frame: where the shipped pallet sits on her blades.</summary>
+        static Vector2 LoadLocalOf(Rig _, Pallet pallet)
+            => ForkMath.ToLocal(Root, Heading, pallet.Position);
+
         [TestCaseSource(nameof(Machines))]
         public void TheView_IsFoundThroughCore(ShippedForkMachineTests.Machine m)
         {

@@ -214,6 +214,19 @@ namespace HiddenHarbours.Tests.PlayMode
             _held.Set(0f, 0f, true);
             yield return UntilStopped(controller);
 
+            // ---- the real pallet picture is drawn in her picture while carried ------------------------
+            yield return null;
+            yield return null;   // two whole frames: her sort and the load's view have both settled
+            var picture = pallet.GetComponent<PalletPicture>();
+            Assert.That(picture, Is.Not.Null, "the pallet has no picture");
+            Assert.That(CarriedLoads.TryFor(pallet, out ICarriedLoadView view), Is.True, "no carrier publishes the load");
+            Assert.That(view.DrawsLoad, Is.True, $"the {def.Id} has no picture to draw the load in");
+            Assert.That(picture.CarriedBy, Is.SameAs(view));
+            AssertPictureAt(picture, view.LoadDrawnWorldPosition, "while carried, at her drawn place");
+            Assert.That(picture.Renderer.sortingOrder, Is.EqualTo(view.LoadSortingOrder), "while carried, one rung over her");
+            Assert.That(picture.Renderer.sharedMaterial.shader.name, Is.EqualTo(OccludedSpriteShader),
+                "while carried, masked by her nearer parts");
+
             Debug.Log($"[fork-machine] {def.Id}: carried {controller.OdometerMeters - odoFrom:0.##} m, turned " +
                       $"{Mathf.DeltaAngle(headingFrom, machineGo.transform.eulerAngles.z):0.#} deg.");
             Assert.That(controller.OdometerMeters - odoFrom, Is.GreaterThanOrEqualTo(CarryMetres),
@@ -242,6 +255,27 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.That(_delivered[0].SpotId, Is.EqualTo(StoreSpotId));
             Assert.That(_delivered[0].VehicleId, Is.EqualTo(def.Id));
             Assert.That(switcher.Mode, Is.EqualTo(ControlMode.Driving));
+
+            // ---- set down, the picture is back on the ground: its own sort, the plain material --------
+            yield return null;
+            Assert.That(picture.CarriedBy, Is.Null, "set down, it is no longer drawn in her picture");
+            Assert.That(picture.Renderer.sortingOrder, Is.EqualTo(PalletLook.OrderAt(pallet.Position.y)),
+                "set down, it sorts by the ground under it");
+            Assert.That(picture.Renderer.sharedMaterial == null
+                        || picture.Renderer.sharedMaterial.shader.name != OccludedSpriteShader, Is.True,
+                "set down, the plain material is back");
+            AssertPictureAt(picture, pallet.Position, "set down, at its ground point");
+        }
+
+        const string OccludedSpriteShader = "HiddenHarbours/DeckOccludedSprite";
+        // The picture snaps to its own pixel grid: under a pixel from where it was asked to stand.
+        const float SnapPixels = 0.75f;
+
+        static void AssertPictureAt(PalletPicture picture, Vector2 at, string what)
+        {
+            Sprite s = picture.Renderer.sprite;
+            float tolerance = s != null && s.pixelsPerUnit > 0f ? SnapPixels / s.pixelsPerUnit : 1e-4f;
+            Assert.That(Vector2.Distance(picture.Renderer.transform.position, at), Is.LessThan(tolerance), what);
         }
 
         IEnumerator UntilStopped(VehicleController controller)

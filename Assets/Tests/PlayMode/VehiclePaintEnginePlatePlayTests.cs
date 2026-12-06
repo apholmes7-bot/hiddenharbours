@@ -322,7 +322,11 @@ namespace HiddenHarbours.Tests.PlayMode
         const string FisherVisualPath = "Assets/_Project/Data/Characters/FisherIso.asset";
         const string OffDeckMountsPath = "Assets/_Project/Data/Characters/CharacterOffDeckMounts.asset";
         const string PalletPlatePath = "Assets/_Project/Data/Vehicles/Pallets/PalletGma.asset";
-        static readonly Color PalletStandInColor = new Color(0.62f, 0.50f, 0.34f, 1f);
+        const string GroceriesPath = "Assets/_Project/Data/Resources/IslandSupply/Goods/Groceries.asset";
+        const string PropanePath = "Assets/_Project/Data/Resources/IslandSupply/Goods/Propane.asset";
+        const float PlateGroceriesUnits = 120f, PlatePropaneUnits = 40f;
+        // The picture snaps to its own pixel grid: half a pixel on each axis, a little under 0.75 px apart.
+        const float PictureSnapPixels = 0.75f;
 
         /// <summary>
         /// The compact tractor carrying the shipped pallet, the player drawn in her seat, at midday. The pallet
@@ -399,6 +403,9 @@ namespace HiddenHarbours.Tests.PlayMode
             palletGo.transform.SetPositionAndRotation(under, Quaternion.Euler(0f, 0f, ForkPlateHeading));
             var pallet = palletGo.AddComponent<Pallet>();
             pallet.Configure(kind, "pallet.plate");
+            // A real load, so the plate shows the shipped load picture (groceries and propane).
+            Assert.That(pallet.TryLoad(AssetDatabase.LoadAssetAtPath<IslandGoodDef>(GroceriesPath), PlateGroceriesUnits), Is.True);
+            Assert.That(pallet.TryLoad(AssetDatabase.LoadAssetAtPath<IslandGoodDef>(PropanePath), PlatePropaneUnits), Is.True);
             palletGo.SetActive(true);
             float liftTo = Mathf.Min(liftWanted, def.Forks.MaxLiftMeters);
             forks.LiftDemand = 1f;
@@ -406,29 +413,8 @@ namespace HiddenHarbours.Tests.PlayMode
             forks.LiftDemand = 0f;
             Assert.That(forks.Load, Is.SameAs(pallet), "the pallet is on her forks");
 
-            // The stand-in deck (a TEST rectangle; the pallet ships no art): drawn where her carrier says the
-            // load sits in HER picture, through Core (CarriedLoads), at the order and occluder ids it gives,
-            // with the occludable sprite shader a deck rider uses, and foreshortened by her rig camera.
+            // The pallet draws itself (PalletPicture), from her carrier's view through Core.
             Assert.That(CarriedLoads.TryFor(pallet, out ICarriedLoadView view), Is.True, "no carrier publishes the load");
-            float elevation = def.Mesh.ElevationDeg * Mathf.Deg2Rad;
-            var tex = Spawn(new Texture2D(1, 1));
-            tex.SetPixel(0, 0, PalletStandInColor);
-            tex.Apply();
-            // Projector: the camera's foreshortening applied AFTER the footprint is turned, so the turned
-            // rectangle draws as the parallelogram her picture would draw it as.
-            var projector = Spawn(new GameObject("PalletStandInProjector"));
-            projector.transform.localScale = new Vector3(1f, Mathf.Sin(elevation), 1f);
-            var standIn = Spawn(new GameObject("PalletStandIn"));
-            standIn.transform.SetParent(projector.transform, false);
-            standIn.transform.localRotation = Quaternion.Euler(0f, 0f, ForkPlateHeading);
-            standIn.transform.localScale = new Vector3(kind.WidthMeters, kind.DepthMeters, 1f);
-            var standInSr = standIn.AddComponent<SpriteRenderer>();
-            standInSr.sprite = Spawn(Sprite.Create(tex, new Rect(0, 0, 1, 1), new Vector2(0.5f, 0.5f), 1f));
-            var occludable = Shader.Find("HiddenHarbours/DeckOccludedSprite");
-            Assert.That(occludable, Is.Not.Null, "the occludable sprite shader is not in the build");
-            standInSr.sharedMaterial = Spawn(new Material(occludable));
-            var mpb = new MaterialPropertyBlock();
-
             // The player in her seat, drawn by his shipped drive clip.
             var playerGo = Spawn(new GameObject("Fisher", typeof(SpriteRenderer), typeof(Rigidbody2D)));
             playerGo.GetComponent<Rigidbody2D>().gravityScale = 0f;
@@ -449,23 +435,22 @@ namespace HiddenHarbours.Tests.PlayMode
             for (int i = 0; i < 4; i++) yield return null;
             Assert.That(drive.IsShowing, Is.True, $"nobody is drawn in the {def.Id}'s open seat");
 
-            // Place, sort and mask the stand-in deck from the carrier's view of this frame.
+            // The real picture sits where her carrier draws the load, at its order, masked by her ids.
             Vector2 drawn = view.LoadDrawnWorldPosition;
-            projector.transform.position = new Vector3(drawn.x, drawn.y + kind.DeckHeightMeters * Mathf.Cos(elevation), 0f);
-            standIn.transform.localPosition = Vector3.zero;
-            standInSr.sortingOrder = view.LoadSortingOrder;
-            standInSr.GetPropertyBlock(mpb);
-            mpb.SetFloat("_HHDeckOccluderId", view.LoadOccluderId);
-            mpb.SetFloat("_HHDeckOccluderIdTop", view.LoadOccluderIdTop);
-            standInSr.SetPropertyBlock(mpb);
+            var picture = pallet.GetComponent<PalletPicture>();
+            Assert.That(picture, Is.Not.Null, "the pallet has no picture");
+            SpriteRenderer pictureSr = picture.Renderer;
+            Assert.That(picture.CarriedBy, Is.SameAs(view), "the picture is drawn in her picture while carried");
+            Assert.That(pictureSr.sprite, Is.Not.Null, "the load has a picture");
+            Assert.That(Vector2.Distance(pictureSr.transform.position, drawn), Is.LessThan(PictureSnapPixels / pictureSr.sprite.pixelsPerUnit),
+                "the picture sits at the carrier's drawn place (the lift once)");
+            Assert.That(pictureSr.sortingOrder, Is.EqualTo(view.LoadSortingOrder));
             var body = go.GetComponentInChildren<IVehicleBodyPose>();
-            int driverOrder = playerGo.GetComponent<SpriteRenderer>().sortingOrder;
-
-            File.WriteAllText(Path.Combine(dir, prefix + "_state.txt"),
+            int driverOrder = playerGo.GetComponent<SpriteRenderer>().sortingOrder;            File.WriteAllText(Path.Combine(dir, prefix + "_state.txt"),
                 $"{def.Id}: lift {forks.LiftMeters:0.###} m, load {pallet.LiftableId} at ({pallet.Position.x:0.##},{pallet.Position.y:0.##}) " +
                 $"lifted {pallet.LiftMeters:0.###} m; heel {def.ForkMountLocal}; driver showing {drive.IsShowing}; " +
                 $"orders: machine {body?.SortingOrder}, load {view.LoadSortingOrder}, driver {driverOrder}; " +
-                $"load occluder ids {view.LoadOccluderId:0.###}..{view.LoadOccluderIdTop:0.###}; drawn ({drawn.x:0.##},{drawn.y:0.##})\n");
+                $"load occluder ids {view.LoadOccluderId:0.###}..{view.LoadOccluderIdTop:0.###}; drawn ({drawn.x:0.##},{drawn.y:0.##}); picture {pictureSr.sprite.name} at ({pictureSr.transform.position.x:0.##},{pictureSr.transform.position.y:0.##}) order {pictureSr.sortingOrder} material {pictureSr.sharedMaterial.shader.name}\n");
 
             yield return Hour(clock, NoonHour);
             Save(dir, "noon", Capture(cam), prefix);
