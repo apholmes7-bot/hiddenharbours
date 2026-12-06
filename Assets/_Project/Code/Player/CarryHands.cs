@@ -572,7 +572,13 @@ namespace HiddenHarbours.Player
                                out CarryHandSide side);
             if (refusal != HandSlotRefusal.None) return CarryMath.From(refusal);
 
-            RememberParent(side, container.Transform.parent);
+            // Lifted off a boat's deck: the deck gives it up (its occupant position, its sprite) and says
+            // where it came from before it went aboard, so setting it down ashore again lands it in that
+            // region and not under the boat.
+            Transform home = container.Transform.parent;
+            IDeckSetDown deck = home != null ? home.GetComponentInParent<IDeckSetDown>() : null;
+            if (deck != null && deck.TryTakeBack(container, out Transform deckHome)) home = deckHome;
+            RememberParent(side, home);
             _lastTaken = container;
             container.OnLifted(this);
 
@@ -587,6 +593,20 @@ namespace HiddenHarbours.Player
         public CarryRefusal TryPlace() => TryPlace(Carried);
 
         /// <summary>
+        /// The press path's form: <paramref name="aboard"/> is the actor's mode (OnDeck). Aboard, a thing
+        /// goes down on the deck being walked or stays in hand; it never falls through to the ashore
+        /// set-down (which would re-parent it to a region while the boat sails off), even when no deck
+        /// walk is live under him.
+        /// </summary>
+        public CarryRefusal TryPlace(ICarriable thing, bool aboard)
+        {
+            if (!aboard) return TryPlace(thing);
+            if (TryDeckUnderfoot(out IDeckSetDown underfoot, out Vector3 feetRigLocal, out float deckBearing))
+                return TryPlaceOnDeck(thing, underfoot, feetRigLocal, deckBearing);
+            return TryPlaceOnDeck(thing, null, Vector3.zero, 0f);
+        }
+
+        /// <summary>
         /// Set one carried thing down at the fisher's feet. Returns <see cref="CarryRefusal.None"/> on
         /// success; the other hand is untouched either way.
         ///
@@ -597,6 +617,10 @@ namespace HiddenHarbours.Player
         /// </summary>
         public CarryRefusal TryPlace(ICarriable thing)
         {
+            // Standing on a deck: the thing goes down on THAT deck, in the hull's frame, or stays in hand.
+            if (TryDeckUnderfoot(out IDeckSetDown underfoot, out Vector3 feetRigLocal, out float deckBearing))
+                return TryPlaceOnDeck(thing, underfoot, feetRigLocal, deckBearing);
+
             Vector2 feet = transform.position;
             CarryHandSide side = _slots.SideOf(thing);
             CarryRefusal refusal = CarryMath.CanPlace(side != CarryHandSide.None,
@@ -627,6 +651,55 @@ namespace HiddenHarbours.Player
             TakeBackSlung();
             return CarryRefusal.None;
         }
+
+        /// <summary>
+        /// <b>Set one carried thing down on a boat's deck</b> (<see cref="IDeckSetDown"/>), at his feet in the
+        /// hull's frame. The deck decides whether that spot is clear walkable deck on his floor, away from the
+        /// helm and from other things, and whether the hull has an occupant position to hide it behind her
+        /// wheelhouse; any refusal leaves the thing in his hand. The other hand is untouched either way.
+        ///
+        /// <para>Public with the deck and his feet handed in, so a test can drive it without a boarded rig;
+        /// <see cref="TryPlace(ICarriable)"/> calls it with the deck he is standing on.</para>
+        /// </summary>
+        /// <param name="feetRigLocal">His feet in the hull's rig metres (deck point and deck height).</param>
+        /// <param name="bearingDegrees">Which way he faces off the bow: the thing keeps that bearing on deck.</param>
+        public CarryRefusal TryPlaceOnDeck(ICarriable thing, IDeckSetDown deck, Vector3 feetRigLocal,
+                                           float bearingDegrees)
+        {
+            CarryHandSide side = _slots.SideOf(thing);
+            if (side == CarryHandSide.None) return CarryRefusal.NothingCarried;
+            if (thing is not IDeckSetDownItem item) return CarryRefusal.StaysInHandAboard;
+            if (deck == null) return CarryRefusal.NoDeck;
+
+            DeckSetDownRefusal refusal = deck.TryPlace(item, feetRigLocal, bearingDegrees, ParentFor(side));
+            if (refusal != DeckSetDownRefusal.None) return CarryMath.From(refusal);
+
+            Forget(thing);
+            TakeBackSlung();
+            return CarryRefusal.None;
+        }
+
+        /// <summary>The deck he is walking right now, his feet on it in rig metres, and which way he faces off
+        /// her bow — false ashore, at the helm or in transit (the deck walk runs only while he walks a deck).
+        /// The deck is null on a boat that publishes none, which refuses rather than dropping into the sea.</summary>
+        private bool TryDeckUnderfoot(out IDeckSetDown deck, out Vector3 feetRigLocal, out float bearingDegrees)
+        {
+            deck = null;
+            feetRigLocal = default;
+            bearingDegrees = 0f;
+            if (_deckWalk == null) _deckWalk = GetComponent<DeckWalkController>();
+            if (_deckWalk == null || !_deckWalk.isActiveAndEnabled) return false;
+            Transform boat = _deckWalk.BoatRoot;
+            if (boat == null) return false;
+
+            deck = boat.GetComponent<IDeckSetDown>();
+            Vector2 stand = _deckWalk.DeckLocalPosition;
+            feetRigLocal = new Vector3(stand.x, stand.y, _deckWalk.DeckHeightMeters);
+            bearingDegrees = Mathf.DeltaAngle(DeckWalkController.DrawnHeadingDegreesOf(boat), DrawnHeadingDegrees);
+            return true;
+        }
+
+        private DeckWalkController _deckWalk;
 
         /// <summary>
         /// Hand one carried thing to a fixture that keeps it (a rod rack's slot) instead of setting it on
