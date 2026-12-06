@@ -280,13 +280,19 @@ namespace HiddenHarbours.App.Editor
             Doc lanes = scene.ComponentsOf(laneGo).Single(d => d.IsScript(typeof(RoutineLanes).FullName));
             List<string> names = WallFieldBlock(lanes.Text, "_nodeNames").Split('\n').Skip(1).Select(l => l.Substring(4)).ToList();
             List<string> positions = WallFieldBlock(lanes.Text, "_nodePositions").Split('\n').ToList();
-            int viaTotal = WallFieldBlock(lanes.Text, "_via").Split('\n').Length - 1;
             int[] parents = Ints(lanes.Field("_nodeParents")), viaStart = Ints(lanes.Field("_viaStart")), viaCount = Ints(lanes.Field("_viaCount"));
             if (positions.Count != names.Count + 1 || parents.Length != names.Count || viaStart.Length != names.Count || viaCount.Length != names.Count)
                 throw new Refusal("RoutineLanes' parallel lists disagree.");
             int parent = names.IndexOf(parentNode);
             if (parent < 0) throw new Refusal("RoutineLanes has no node " + parentNode);
             int at = names.IndexOf(laneNode);
+            // The junction's via start is where the OTHER nodes' bends end, as the lane table's own builder counts
+            // it (StPetersRoutines.BuildLaneTable), and never the count of lines under _via: the landing step's
+            // rewrite leaves a stale tail line there that no node points at, and counting it put this node one
+            // past the builder, so the landing step always had one edit left.
+            int viaTotal = 0;
+            for (int i = 0; i < names.Count; i++)
+                if (i != at) viaTotal = Math.Max(viaTotal, viaStart[i] + viaCount[i]);
             string l = lanes.Text;
             if (at < 0)
             {
@@ -300,6 +306,7 @@ namespace HiddenHarbours.App.Editor
             {
                 if (parents[at] != parent || viaCount[at] != 0) throw new Refusal($"RoutineLanes' {laneNode} is not a bendless child of {parentNode}.");
                 positions[at + 1] = "  - " + Vec2Yaml(laneAt);
+                viaStart[at] = viaTotal;
             }
             l = WithWallFieldBlock(l, "_nodePositions", string.Join("\n", positions));
             l = WithWallFieldBlock(l, "_nodeNames", "  _nodeNames:\n" + string.Join("\n", names.Select(n => "  - " + Plain(n))));
