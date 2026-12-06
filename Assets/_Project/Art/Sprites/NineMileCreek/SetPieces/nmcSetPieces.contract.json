@@ -643,7 +643,7 @@
                     "nativeH": 503,
                     "nativePivotX": 288,
                     "nativePivotY": 379,
-                    "opaque": 270990
+                    "opaque": 270723
                 },
                 {
                     "cell": 1,
@@ -657,7 +657,7 @@
                     "nativeH": 639,
                     "nativePivotX": 304,
                     "nativePivotY": 411,
-                    "opaque": 291399
+                    "opaque": 291027
                 },
                 {
                     "cell": 2,
@@ -671,7 +671,7 @@
                     "nativeH": 588,
                     "nativePivotX": 191,
                     "nativePivotY": 336,
-                    "opaque": 289189
+                    "opaque": 289178
                 },
                 {
                     "cell": 3,
@@ -685,7 +685,7 @@
                     "nativeH": 672,
                     "nativePivotX": 342,
                     "nativePivotY": 286,
-                    "opaque": 301330
+                    "opaque": 301268
                 },
                 {
                     "cell": 4,
@@ -699,7 +699,7 @@
                     "nativeH": 519,
                     "nativePivotX": 377,
                     "nativePivotY": 218,
-                    "opaque": 287416
+                    "opaque": 287369
                 },
                 {
                     "cell": 5,
@@ -713,7 +713,7 @@
                     "nativeH": 639,
                     "nativePivotX": 586,
                     "nativePivotY": 306,
-                    "opaque": 292575
+                    "opaque": 292345
                 },
                 {
                     "cell": 6,
@@ -727,7 +727,7 @@
                     "nativeH": 523,
                     "nativePivotX": 462,
                     "nativePivotY": 336,
-                    "opaque": 275898
+                    "opaque": 275759
                 },
                 {
                     "cell": 7,
@@ -741,10 +741,10 @@
                     "nativeH": 658,
                     "nativePivotX": 504,
                     "nativePivotY": 463,
-                    "opaque": 274428
+                    "opaque": 273838
                 }
             ],
-            "optionsJson": "{\"text\":\"RESTAURANT\",\"paint\":\"butter\",\"lights\":true,\"deck\":true,\"patio\":5.4}",
+            "optionsJson": "{\"text\":\"THE SANDBAR\",\"paint\":\"butter\",\"lights\":true,\"deck\":true,\"patio\":5.4}",
             "variants": []
         },
         {
@@ -1007,7 +1007,7 @@
         }
     ],
     "kitVersion": "1.4.0",
-    "todaySha256Lf": "78660ea9e42342bb9e91bfb9a3b38d657ebb3113397c432c41659b5fa341a82a",
+    "todaySha256Lf": "4ca6f6d67a319e60d3e5416b410e51b4c44fbabc733522953a46e4e6105ee9ff",
     "skyJson": "{\"time\":14,\"cloud\":0.1,\"wind\":0.3}",
     "bakedLit": 0.0,
     "outline": false,
