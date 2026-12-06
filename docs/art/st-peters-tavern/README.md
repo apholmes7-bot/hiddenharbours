@@ -38,13 +38,12 @@ scene, prefab, Def asset or C#.
   the door hood (rows 283-306 of the door-facing cell), so the board and its lamps sit **on the wall**, over the door,
   never floating. Weathered grey shingle, a patched brown roof, a red door, a stovepipe for the taproom stove.
 - **Props** come from the interior prop rig (`docs/art/rigs/interiorPropRig.js`), baked as `InteriorRigBaker` does.
-  **One deliberate departure:** that rig splits a face between two ramp steps with a 4x4 ordered dither. The owner's
-  rule is no dither, so these sheets come from the same source with the dither threshold held at one half: each texel
-  takes the nearer step. It is a single, asserted text substitution of the `BAYER` table; nothing else changes. The
-  bench takes the same substitution in the wharf decor rig. Alpha is unchanged.
-- **No keyline** (ADR 0031). The prop rig no longer rings a piece in `#1a1c22`: each silhouette pixel takes the fill
-  beside it one step darker, through the shared edge step (`docs/art/rigs/_shared/edgeStep.js`), which
-  `bake_tavern.mjs` installs before any rig runs. The proof's table is the committed, re-stepped table.
+- **Flat tones (re-baked after the 12-05 ruling).** The house rig, the room kit and the prop rig now draw flat stepped
+  tones by default: no ordered dither, no speckle, and the near-black keyline becomes a ring one step darker than the
+  surface it borders. The shell, both room sheets and nine prop sheets were re-baked from them verbatim; sizes, rects,
+  pivots, light channels and metas did not move. Two exceptions: the **rug** keeps its earlier bake (`keepCommitted`),
+  because the flat rig draws its weave as a one-pixel checker; the **bench** still takes the asserted `BAYER`
+  substitution in the wharf decor rig (that rig has no flat switch yet). Alpha is unchanged everywhere.
 - **Hand-drawn**: only the board (day, night) and the wall lamp (unlit, lit), by `make_tavern_pieces.py`, in colours
   that already exist in the repo (listed in its header). The lamp is drawn with the rig's KEY and then every KEY pixel
   is stepped by the same helper (`edge_step_png.py`, which needs node); `--outline` keeps the old keyline and
