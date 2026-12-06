@@ -10,8 +10,8 @@ using HiddenHarbours.World;
 namespace HiddenHarbours.Tests.EditMode
 {
     /// <summary>
-    /// Home buying, slice 1: the for-sale houses as data. Pins what the owner counted (St Peters 1,
-    /// Nine Mile Creek 3, Cumberland 2, Rice Point 1), that every home is priced and placed in a real
+    /// Home buying, slice 1: the for-sale houses as data. Pins what the owner counted (each
+    /// RegionDef's HousesForSale), that every home is priced and placed in a real
     /// region, that a lived-in house always says where its people go (the owner's ruling: residents
     /// stay in the game and move), and that the camper's meaning did not change when HomeDef grew.
     ///
@@ -23,15 +23,11 @@ namespace HiddenHarbours.Tests.EditMode
         private const string DataRoot = "Assets/_Project/Data";
         private const string IdPrefix = "home.";
 
-        /// <summary>The owner's counts of resident houses for sale, per region. The camper is the
-        /// separate cheap first rung and is not one of these.</summary>
-        private static readonly Dictionary<string, int> ExpectedForSaleByRegion = new Dictionary<string, int>
-        {
-            { "region.st_peters", 1 },
-            { "region.nine_mile_creek", 3 },
-            { "region.cumberland", 2 },
-            { "region.rice_point", 1 },
-        };
+        /// <summary>The owner's counts of resident houses for sale, per region, read from each
+        /// RegionDef's <c>HousesForSale</c> (data the owner tunes, never a number here). The camper is
+        /// the separate cheap first rung and is not one of these.</summary>
+        private static Dictionary<string, int> ExpectedForSaleByRegion() =>
+            LoadAll<RegionDef>().Where(r => r.HousesForSale > 0).ToDictionary(r => r.Id, r => r.HousesForSale);
 
         /// <summary>St Peters buildings that are plot-critical and must never be sold: the school,
         /// Junior and Basil's sage cottage, and the white farmhouse (the likely farm homestead).
@@ -90,8 +86,10 @@ namespace HiddenHarbours.Tests.EditMode
             var counts = Houses().Where(h => h.ListedForSale)
                                  .GroupBy(h => h.RegionId)
                                  .ToDictionary(g => g.Key, g => g.Count());
-            CollectionAssert.AreEquivalent(ExpectedForSaleByRegion, counts,
-                "the owner counted St Peters 1, Nine Mile Creek 3, Cumberland 2, Rice Point 1");
+            var expected = ExpectedForSaleByRegion();
+            Assert.That(expected, Is.Not.Empty, "no RegionDef says how many of its houses are for sale");
+            CollectionAssert.AreEquivalent(expected, counts,
+                "each region's listed houses must match its RegionDef.HousesForSale, the owner's count");
         }
 
         [Test]

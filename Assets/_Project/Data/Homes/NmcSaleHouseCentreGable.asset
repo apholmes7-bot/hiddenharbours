@@ -23,6 +23,6 @@ MonoBehaviour:
   ResidentNpcIds: []
   ResidentMove: 0
   ResidentMovesTo: 
-  ListedForSale: 0
+  ListedForSale: 1
   KeeperNpcId:
   TradeId: trade.housing
