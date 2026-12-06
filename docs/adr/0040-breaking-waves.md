@@ -877,3 +877,27 @@ other reader of the shipped birth are unchanged, and no tunable was added; the s
 master (0) and the bar (8 / 4 / 12) are unchanged. `CurlingBreakerTests` adds five cases
 for it: `OneEventReadsOneBirthThroughItsCrest`, `TheEventsBirthIsTheBoreThatCrests`,
 `NoStepAtTheCrest`, `PoseLivesFromSteepenStartToGone` and `EventBirthIsAPureFunction`.
+
+## Amendment (2026-12-05): B1 criteria 2 and 3 reset to the shipped swept sheet
+
+By owner decision on 2026-12-05 the water stays exactly as shipped (the swept, building sheet of the
+11-28 and 11-29 looks; no shader, material, dial or pin change) and the two B1 sequence checks that
+the swept sheet could not meet are reset so they guard that look. Nothing else in B1 or in any other
+gate is changed; criteria 1 and 4 and the text above stand as written.
+
+Why: the old bars assumed a sheet drawn at once. The shipped sheet reaches the surf's seaward edge
+1.4 to 1.9 s after its crest (`BreakerMath.SheetSweepDelaySeconds`), crosses to the waterline in
+about 0.5 s, and adds 0.01 to 0.03 luminance behind its front over a residue near 0.80. The quiet
+window [0.35T, 0.65T] after its arrival lands on the next crest's flash, and the strongest
+luminance edge in the frame is the waterline or the still seaward edge, not the moving front.
+
+| | Old bar | New bar (shipped measured, weakest) |
+|---|---|---|
+| 2. Arrival | Peak in +/-0.1T minus the following quiet median >= 0.08 in >= 75% of active bins, 0.5 m shoreward ribbon | Per 1 m bin, a strip 1 m along the contour and 0.5 m shoreward from the surf's seaward edge (the twin's break gate half open), timed by the twin's sweep: peak from 0.1T before the sheet reaches the strip to 0.1T after it has built, minus the median of the residue over 0.3T to 0.1T before it. Rise >= 0.012 in >= 45% of active strips, both arrivals, all three sites (weakest shipped: median 0.018, share 0.595 at the corner's first arrival; sand and ledge 1.00) |
+| 3. Front | Strongest falling luminance edge within 0.5 m of the phase-90 front for >= 75% of the first 0.25T | Across the crossing (the twin's leading point from the half-open gate to 0.5 m short of the waterline), the observed front of the colour-isolated sheet contribution (the shoreward end of the covered run that starts at the seaward edge; the prediction never chooses it) within 0.375 m of the span from the twin's built point to its leading point on >= 50% of samples, and travelling >= 60% of the twin's travel (weakest shipped: share 0.647, travel 0.81) |
+
+The checks carry broken-arm cases on the test's own material that they must reject: sheet off
+fails the arrival check (no strip rises 0.012 at any site), a sheet drawn all at once and a sheet
+half a period late fail the front check (share at most 0.235 and 0, travel at most 0.38 m). A
+half-opacity sheet is reported, not judged. Inside the full EditMode suite the arrival numbers move a
+little (state left by earlier tests): the corner's shares read 0.541 and 0.676 there; the bars hold.
