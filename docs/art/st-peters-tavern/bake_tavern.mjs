@@ -16,13 +16,12 @@
 //       The outside bench is NOT a new model: it is the wharf's bench (Sprites/Wharf/Decor/bench.png, wharfDecorRig.js
 //       'bench'), re-baked from its committed recipe at the recipe's own crop, cell and pivot, flat (see below).
 //
-// THE ONE DEPARTURE FROM THE BAKERS. The prop rig's classic painter splits a face that falls between two ramp steps
-// with a 4x4 ordered (Bayer) dither. The owner's look rule is flat stepped tones and no dither, so the props are
-// rendered from the same source with that threshold held at one half: each texel takes the nearer ramp step instead
-// of a dither of the two. That is a single, asserted text substitution of the BAYER table; nothing else in the rig is
-// touched. The house needs no such change. The wharf decor rig paints the same way and carries the same table, so the
-// bench takes the same substitution.
-//
+// FLAT TONES (12-05 ruling). The house rig and the prop rig now draw flat by default (FLAT_TEX / FLAT_LIGHT and
+// FLAT_TONES; {flat:false} is the pre-ruling picture), so the shell and the props are baked by the rigs verbatim. The
+// rug keeps its committed bake (keepCommitted): the flat rig draws its weave as a one-pixel checker. The wharf decor
+// rig has no flat switch yet, so the bench still takes the one departure from the bakers: its 4x4 ordered (Bayer)
+// dither threshold held at one half (a single, asserted text substitution of the BAYER table), so each texel takes
+// the nearer ramp step.
 // --prove re-bakes, with the rigs exactly as committed, the general store (albedo and all three light channels), the
 // committed table prop and the committed wharf bench, and refuses to write anything unless every byte matches. It needs the LFS objects of
 // those sheets in the working tree (git lfs pull --include=<them>).
@@ -72,7 +71,10 @@ export const PIECES = [
   { key: 'workbench',  prop: 'table',      optionsJs: "{wood:'pine',len:0.25,weather:0.7}", note: 'the maintenance bench: a plain pine table run against the backroom wall' },
   { key: 'toolShelf',  prop: 'shelf',      optionsJs: "{wood:'pine',len:0.3,weather:0.65}", note: 'an open shelf of tools and spares over the bench' },
   { key: 'armchair',   prop: 'armchair',   optionsJs: "{paint:'red',fabric:'blue',fabric2:'cream',wood:'walnut',weather:0.3}", note: "the keeper's armchair in the flat" },
-  { key: 'rug',        prop: 'rug',        optionsJs: "{fabric:'red',fabric2:'gold',len:0.2,weather:0.3}", note: 'a bordered rug for the sitting corner' },
+  { key: 'rug',        prop: 'rug',        optionsJs: "{fabric:'red',fabric2:'gold',len:0.2,weather:0.3}", note: 'a bordered rug for the sitting corner',
+    // The rig's flat look draws the rug's weave as a one-pixel checker (a dot field), so the rug keeps its committed
+    // pre-ruling flat bake (plain field) until the rig's weave learns two-pixel marks.
+    keepCommitted: true },
 ];
 
 // ---- loading the rigs -------------------------------------------------------------------------------------------
@@ -405,13 +407,18 @@ if (isMain) {
   writeRgba(`${base}.png`, r.sheet); writeRgba(`${base}_mask.png`, r.mask); writeRgba(`${base}_normal.png`, r.normal); writeGrey(`${base}_emit.png`, r.emit);
   fs.writeFileSync(path.join(OUT, `${base}.json`), buildingSidecar(r, `${base}.png`));
   console.log(`  ${base}.json  cell ${r.crop.cw}x${r.crop.ch}, grid ${r.grid.cols}x${r.grid.rows}, pivot (${r.pivotX},${r.pivotY}), ${r.glowTexels} glowing texels`);
-  console.log('interior pieces (prop rig, dither threshold held at one half)');
-  const P = loadPropIso(true), V = loadPropIso(false), side = { note: 'Baked by docs/art/st-peters-tavern/bake_tavern.mjs from docs/art/rigs/interiorPropRig.js; cell px from the cell TOP-LEFT; Unity wants (pivotX/cellW, (cellH-pivotY)/cellH)', ppu: 32, facings: FACINGS, props: [] };
+  console.log('interior pieces (prop rig, its own flat tones)');
+  const P = loadPropIso(false), side = { note: 'Baked by docs/art/st-peters-tavern/bake_tavern.mjs from docs/art/rigs/interiorPropRig.js; cell px from the cell TOP-LEFT; Unity wants (pivotX/cellW, (cellH-pivotY)/cellH)', ppu: 32, facings: FACINGS, props: [] };
   for (const pc of PIECES) {
-    const b = bakeProp(P, pc.prop, pc.optionsJs), v = bakeProp(V, pc.prop, pc.optionsJs);
+    if (pc.keepCommitted) {
+      const keep = JSON.parse(fs.readFileSync(path.join(OUT, 'InteriorProps_tavern.json'), 'utf8')).props.find((q) => q.key === pc.key);
+      if (!keep) throw new Error(`: keepCommitted but no committed entry`);
+      side.props.push(keep); console.log(`  InteriorProp_${pc.key}.png  kept as committed`); continue;
+    }
+    const b = bakeProp(P, pc.prop, pc.optionsJs), v = bakeProp(P, pc.prop, `Object.assign(${pc.optionsJs},{flat:false})`);
     let changed = 0; for (let i = 0; i < b.sheet.data.length; i += 4) if (b.sheet.data.compare(v.sheet.data, i, i + 4, i, i + 4) !== 0) changed++;
     writeRgba(`InteriorProp_${pc.key}.png`, b.sheet);
-    console.log(`    ${changed} texels differ from the rig's dithered render`);
+    console.log(`    ${changed} texels differ from the rig's pre-ruling {flat:false} render`);
     side.props.push({ key: pc.key, rig: 'interiorProp', rigScript: PROP_RIG, rigGlobal: 'PropIso', prop: pc.prop, optionsJs: pc.optionsJs, sheet: `InteriorProp_${pc.key}.png`,
       cols: b.grid.cols, rows: b.grid.rows, cellW: b.crop.cw, cellH: b.crop.ch, nativeCellW: P.W, nativeCellH: P.H, cropX: b.crop.x0, cropY: b.crop.y0,
       pivotX: b.pivotX, pivotY: b.pivotY, footprintW: +b.foot.w.toFixed(3), footprintD: +b.foot.d.toFixed(3), height: +b.height.toFixed(3), ditheredTexelsFlattened: changed, note: pc.note });

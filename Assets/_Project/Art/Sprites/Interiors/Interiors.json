@@ -1132,7 +1132,7 @@
                 229.7432861328125,
                 312.2113037109375
             ],
-            "pngBytes": 403468,
+            "pngBytes": 140358,
             "runtimeBytesRgba32": 6057216,
             "cropSaving": 0.82176274061203
         },
@@ -1226,7 +1226,7 @@
                 NaN,
                 NaN
             ],
-            "pngBytes": 350416,
+            "pngBytes": 152456,
             "runtimeBytesRgba32": 6164288,
             "cropSaving": 0.8186120390892029
         }
