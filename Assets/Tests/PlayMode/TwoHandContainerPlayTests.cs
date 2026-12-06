@@ -59,8 +59,19 @@ namespace HiddenHarbours.Tests.PlayMode
             return def;
         }
 
-        private static CatchItem Clam()
-            => new CatchItem("fish.softshell_clam", "Soft-shell clam", FishCategory.Shellfish, 0.05f, 1, 0.5f, 1f, default);
+        private static CatchItem Catch(string speciesId)
+            => new CatchItem(speciesId, speciesId, FishCategory.Shellfish, 0.05f, 1, 0.5f, 1f, default);
+
+        /// <summary>Fill to capacity with a catch the container takes (the first species its Def lists, or a
+        /// clam for one that takes anything). Bounded: a refused catch fails the test instead of spinning.</summary>
+        private static void Fill(CarriableBucket c)
+        {
+            string[] ok = c.Container != null ? c.Container.AcceptedSpeciesIds : null;
+            string species = ok != null && ok.Length > 0 ? ok[0] : "fish.soft_shell_clam";
+            for (int guard = 0; c.UsedUnits < c.CapacityUnits && guard <= c.CapacityUnits; guard++)
+                Assert.IsTrue(c.TryAdd(Catch(species)), $"{c.DefId} refused {species}");
+            Assert.AreEqual(c.CapacityUnits, c.UsedUnits);
+        }
 
         private CarryHands Player(Vector2 at)
         {
@@ -91,7 +102,7 @@ namespace HiddenHarbours.Tests.PlayMode
             CarryHands hands = Player(new Vector2(40f, 0f));
             CarriableBucket c = CarriedContainerBuilder.Place(Load(file), null, new Vector2(40.4f, 0f), file + "#play");
             _spawned.Add(c.gameObject);
-            while (c.UsedUnits < c.CapacityUnits) c.TryAdd(Clam());
+            Fill(c);
             yield return null;
             CollectionAssert.Contains(Interactables.Active, c, "it registered itself on enable");
             var presenter = c.GetComponent<CarriedContainerPresenter>();
@@ -194,7 +205,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 {
                     CarriableBucket c = CarriedContainerBuilder.Place(Load(files[i]), null,
                         feet + new Vector2(-0.9f - i * 0.95f, -0.2f), files[i] + "#plate");
-                    while (c.UsedUnits < c.CapacityUnits) c.TryAdd(Clam());
+                    Fill(c);
                     c.ShowFacing(4);   // facing south: frame 0, the long side to the camera
                     placed.Add(c);
                 }
