@@ -3,12 +3,17 @@
      node docs/art/rigs/carry-shellfish-kit/checks/check-kit.cjs
    Node 18+, built-ins only. It re-runs the bake in memory (bake.cjs build()) and holds every file on disk to it byte for
    byte, then reads every committed picture back and checks it: binary alpha, no outline colours, no dots, no dark one-pixel
-   ring, no lone-pixel noise, no speck (every 8-connected patch of one colour 4 pixels or more; the lobster crate, kept as
-   #1686's pixels, is the one exception, and the beds are also checked tiled and joined in pairs), a meta with PPU 32 / point filter / no compression / no mips / one rect = the whole picture / the
-   pivot at the ground point; the containers' size at 32 px/m in the 40 degree view, top and near side in every facing,
-   even steps, grips and weights; the beds' size, that any two pieces of a state join with no seam (the joined picture is
-   exactly the picture of the two drawn as one), that variants differ, that part picked is full with clumps taken out; then
-   the set-piece rows (every sprite reference resolves, anchors, identity fixture present) and the words. */
+   ring, no lone-pixel noise, no speck (every 8-connected patch of one colour 4 pixels or more, in every picture with no
+   exception; the beds are also checked tiled and joined in pairs), a meta with PPU 32 / point filter / no compression /
+   no mips / one rect = the whole picture / the pivot at the ground point; the containers' size at 32 px/m in the 40 degree
+   view, top and near side in every facing, the straight facings' near wall one flat tone darker than the rim above it,
+   whole fish and lobster shapes in the right numbers, even steps, grips and weights; the beds' size, that every piece
+   stands alone (corners bare, closed gaps of rock inside full and part, no straight run of the outline over 6 px, light
+   patches holding a 3 x 3 px square, bare as a few larger patches with no scatter), that any two pieces of a state put
+   side by side or one above the other are exactly what the field drawing makes (seam cells and near sides agree), that no
+   pair of pieces of any states makes a straight run over 6 px or a speck across the seam, that variants differ, that part
+   picked is full with clumps taken out; then the set-piece rows (every sprite reference resolves, anchors, identity
+   fixture present) and the words. */
 const fs = require('fs'), path = require('path');
 const KIT = path.resolve(__dirname, '..');
 const P = require(path.join(KIT, 'lib/plan.cjs')), PNG = require(path.join(KIT, 'lib/png.cjs')), B = require(path.join(KIT, 'bake.cjs'));
@@ -54,10 +59,9 @@ function dotsIn(w, h, rgba, wrap) {
 }
 
 /* specks: an 8-connected patch of one colour under MIN_PATCH pixels anywhere in a picture (the fills included). A diagonal
-   one-pixel line is one long patch, so it passes. wrap = the picture tiles with itself (a bed). SMALL_OK names what may keep
-   smaller patches, by piece: only the lobster crate, which is the deck catch kit's crate (#1686) pixel for pixel and must
-   stay so; no small detail of this kit's own drawing is excepted. */
-const MIN_PATCH = 4, SMALL_OK = { carryLobsterCrate: 'the deck catch kit’s crate (#1686), kept pixel for pixel' };
+   one-pixel line is one long patch, so it passes. wrap = the picture tiles with itself (a bed). No picture is excepted: the
+   lobster crate, once the deck catch kit's pixels with one and two pixel patches, is redrawn here and held to it too. */
+const MIN_PATCH = 4;
 function smallPatches(w, h, rgba, wrap) {
   const N = w * h, key = new Int32Array(N).fill(-1), seen = new Uint8Array(N), out = [];
   for (let i = 0; i < N; i++) if (rgba[i * 4 + 3]) key[i] = (rgba[i * 4] << 16) | (rgba[i * 4 + 1] << 8) | rgba[i * 4 + 2];
@@ -116,10 +120,8 @@ for (const pic of plan.pictures) {
   const im = PNG.decode(fs.readFileSync(file)), meta = fs.existsSync(file + '.meta') ? fs.readFileSync(file + '.meta', 'utf8') : '';
   check(sources.pictures[rel] === PNG.sha(im.rgba), 'sources.json pins the picture’s pixels', rel);
   lookRules(rel, im.w, im.h, im.rgba, pic.variant !== undefined);
-  if (!SMALL_OK[pic.piece]) {
-    speckCheck(rel, im.w, im.h, im.rgba, false);
-    if (pic.variant !== undefined) speckCheck(rel, im.w, im.h, im.rgba, true);
-  }
+  speckCheck(rel, im.w, im.h, im.rgba, false);
+  if (pic.variant !== undefined) speckCheck(rel, im.w, im.h, im.rgba, true);
   check(!!meta, 'picture has a meta', rel);
   check(metaNum(meta, /^  spritePixelsToUnits: (\d+)/m) === 32, 'meta PPU 32', rel);
   check(metaNum(meta, /^    filterMode: (\d+)/m) === 0, 'meta point filter', rel);
@@ -154,6 +156,19 @@ for (const piece of plan.pieces.filter((p) => p.kind === 'carry')) {
     }
     const n = r.stats.top + r.stats.side;
     check(r.stats.top >= 0.15 * n && r.stats.side >= 0.15 * n, 'look rule 4: top and near side both shown', pic.name + ' top ' + r.stats.top + ', side ' + r.stats.side);
+    if (straight) {
+      // seen straight on, the near wall is one darker flat tone (nothing drawn on it) under the near rim, so the box shows its top
+      const col = (x, y) => { const o = (y * r.w + x) * 4; return r.rgba[o + 3] ? hex(r.rgba[o], r.rgba[o + 1], r.rgba[o + 2]) : null; };
+      const c0 = col(r.w >> 1, r.h - 1); let rows = 0;
+      for (let y = r.h - 1; y >= 0; y--) { let one = true; for (let x = 0; x < r.w; x++) { const c = col(x, y); if (c && c !== c0) one = false; } if (!one) break; rows++; }
+      const rim = col(r.w >> 1, r.h - 1 - rows), want = Math.floor(piece.top * M * COS) - 1;
+      check(rows >= want && rim && lum(rim) > lum(c0), piece.label + ': straight on, the near wall is one flat tone darker than the rim above it',
+        pic.name + ' ' + rows + ' rows of ' + c0 + ' (want ' + want + '), rim ' + rim);
+    }
+    // the contents are whole drawn shapes: four to six fish in the full tray and two or three in the part tray; the lobsters a
+    // dark red mass with bold shapes on it, two or more full and one or more part
+    const shapes = r.stats.shapes || 0, want = { fishTray: { empty: [0, 0], part: [2, 3], full: [4, 6] }, lobsterCrate: { empty: [0, 0], part: [1, 2], full: [2, 4] } }[piece.part];
+    if (want) check(shapes >= want[pic.state][0] && shapes <= want[pic.state][1], piece.label + ' ' + pic.state + ': ' + want[pic.state].join(' to ') + ' whole shapes in the contents', pic.name + ' ' + shapes);
     const prof = (fromTop) => { const o = []; for (let x = 0; x < r.w; x++) { let y = fromTop ? 0 : r.h - 1; while (y >= 0 && y < r.h && !r.rgba[(y * r.w + x) * 4 + 3]) y += fromTop ? 1 : -1; o.push(y); } return o; };
     for (const fromTop of [true, false]) {
       const p = prof(fromTop), rs = runs(p);
@@ -182,27 +197,98 @@ const tray = plan.pieces.find((p) => p.part === 'fishTray').dims, crate = plan.p
 check(tray.length === 0.8 && tray.width === 0.5 && tray.height === 0.2, 'fish tray 0.80 x 0.50 x 0.20 m', JSON.stringify(tray));
 check(crate.length === 0.9 && crate.width === 0.6 && crate.height === 0.35, 'lobster crate the deck catch kit’s 0.90 x 0.60 x 0.35 m', JSON.stringify(crate));
 
-// ---- 4. the beds: size, joins, variety, nesting ---------------------------------------------------------------------------
+// ---- 4. the beds: size, a patch that stands alone, joins, variety, nesting -------------------------------------------------
 const SB = ctx.ShellfishBeds;
 const blit = (dst, dw, src, sw, sh, ox, oy) => { for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) for (let c = 0; c < 4; c++) dst[((oy + y) * dw + ox + x) * 4 + c] = src[(y * sw + x) * 4 + c]; };
 const litterOf = (k) => SB.PAL[k].litter.map((h) => parseInt(h.slice(1), 16));
+const opaqueAt = (w, h, rgba) => (x, y) => x >= 0 && y >= 0 && x < w && y < h && rgba[(y * w + x) * 4 + 3] > 0;
+const colourAt = (w, rgba) => (x, y) => (rgba[(y * w + x) * 4] << 16) | (rgba[(y * w + x) * 4 + 1] << 8) | rgba[(y * w + x) * 4 + 2];
+// the longest straight run of the outline: painted pixels in a row or column whose neighbour on one side is bare (past the
+// picture's edge counts as bare, so a piece is measured as it lies alone)
+function longestRun(w, h, rgba) {
+  const on = opaqueAt(w, h, rgba); let best = 0;
+  for (const [dx, dy] of [[0, -1], [0, 1], [-1, 0], [1, 0]]) {
+    const horiz = dy !== 0, A = horiz ? h : w, Bn = horiz ? w : h;
+    for (let a = 0; a < A; a++) for (let b = 0, run = 0; b < Bn; b++) {
+      const x = horiz ? b : a, y = horiz ? a : b;
+      if (on(x, y) && !on(x + dx, y + dy)) best = Math.max(best, ++run); else run = 0;
+    }
+  }
+  return best;
+}
+// 8-connected patches of painted pixels, all colours together or (one) per colour; each a list of pixel indices
+function patches(w, h, rgba, perColour, keep) {
+  const on = opaqueAt(w, h, rgba), colour = colourAt(w, rgba), seen = new Uint8Array(w * h), out = [];
+  for (let s = 0; s < w * h; s++) {
+    const sx = s % w, sy = (s / w) | 0; if (seen[s] || !on(sx, sy) || (keep && !keep(colour(sx, sy)))) continue;
+    const c0 = colour(sx, sy), px = [s]; seen[s] = 1;
+    for (let q = 0; q < px.length; q++) {
+      const x = px[q] % w, y = (px[q] / w) | 0;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const X = x + dx, Y = y + dy, j = Y * w + X;
+        if (!on(X, Y) || seen[j] || (perColour && colour(X, Y) !== c0) || (keep && !keep(colour(X, Y)))) continue;
+        seen[j] = 1; px.push(j);
+      }
+    }
+    out.push({ c: c0, px });
+  }
+  return out;
+}
+const holds3x3 = (w, px) => { const set = new Set(px); return px.some((s) => { const x = s % w; if (x + 2 >= w) return false; for (let b = 0; b < 3; b++) for (let a = 0; a < 3; a++) if (!set.has(s + b * w + a)) return false; return true; }); };
+// closed gaps of bare rock: 4-connected bare regions of 4 px or more that do not reach the picture's edge
+function closedGaps(w, h, rgba) {
+  const on = opaqueAt(w, h, rgba), seen = new Uint8Array(w * h); let n = 0;
+  for (let s = 0; s < w * h; s++) {
+    if (seen[s] || on(s % w, (s / w) | 0)) continue;
+    const q = [s]; seen[s] = 1; let edge = false;
+    for (let i = 0; i < q.length; i++) {
+      const x = q[i] % w, y = (q[i] / w) | 0; if (x === 0 || y === 0 || x === w - 1 || y === h - 1) edge = true;
+      for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const X = x + a, Y = y + b, j = Y * w + X; if (X >= 0 && Y >= 0 && X < w && Y < h && !seen[j] && !on(X, Y)) { seen[j] = 1; q.push(j); } }
+    }
+    if (!edge && q.length >= 4) n++;
+  }
+  return n;
+}
 for (const piece of plan.pieces.filter((p) => p.kind === 'bed')) {
-  const k = piece.shell;
+  const k = piece.shell, lights = SB.LIGHT[k].map((h) => parseInt(h.slice(1), 16)), lit = litterOf(k);
   for (const pic of piece.pictures) {
-    const r = drawn.get(pic.name);
+    const r = drawn.get(pic.name), w = r.w, h = r.h, on = opaqueAt(w, h, r.rgba);
     check(r.w === 64 && r.h === 40 && r.px === 32 && r.py === 40, piece.label + ': 64 x 40 px, pivot at the middle of the near edge', pic.name);
+    // a ragged patch that stands alone: bare corners, no straight run of the outline over 6 px
+    const corners = [[0, 0], [w - 3, 0], [0, h - 3], [w - 3, h - 3]].every(([x0, y0]) => { for (let y = y0; y < y0 + 3; y++) for (let x = x0; x < x0 + 3; x++) if (on(x, y)) return false; return true; });
+    check(corners, piece.label + ': the 3 x 3 px corners are bare rock', pic.name);
+    const run = longestRun(w, h, r.rgba);
+    check(run <= 6, piece.label + ': no straight run of the outline over 6 px', pic.name + ' ' + run + ' px');
+    // light only in patches holding a 3 x 3 px square (no lone light cell)
+    const badLight = patches(w, h, r.rgba, true).filter((p) => lights.includes(p.c) && !holds3x3(w, p.px));
+    check(badLight.length === 0, piece.label + ': every light patch holds a 3 x 3 px square', pic.name + ' (' + badLight.length + ')');
+    if (pic.state !== 'bare') {
+      // bare rock shows through closed gaps inside the patch
+      const gaps = closedGaps(w, h, r.rgba), want = pic.state === 'full' ? 2 : 1;
+      check(gaps >= want, piece.label + ' ' + pic.state + ': ' + want + ' or more closed gaps of bare rock inside the outline', pic.name + ' ' + gaps);
+    } else {
+      // a few larger patches and shell clumps, no scatter
+      const all = patches(w, h, r.rgba, false), shell = patches(w, h, r.rgba, false, (c) => !lit.includes(c));
+      check(all.length >= 1 && all.length <= 4 && all.every((p) => p.px.length >= 48), piece.label + ' bare: one to four patches of 48 px or more, no scatter',
+        pic.name + ' ' + all.map((p) => p.px.length).join(','));
+      check(shell.every((p) => holds3x3(w, p.px)), piece.label + ' bare: every broken shell clump holds a 3 x 3 px square', pic.name + ' ' + shell.length + ' clumps');
+    }
   }
   check(Math.abs(piece.groundMetres[0] - 2) < 1e-9 && Math.abs(piece.groundMetres[1] - 40 / (32 * SIN)) < 1e-3, piece.label + ': 2.00 m across, 1.94 m deep', JSON.stringify(piece.groundMetres));
   for (const st of SB.STATES) {
-    // every ordered pair of variants, side by side and one above the other, is exactly the two drawn as one
+    // every ordered pair of variants, side by side and one above the other, put together is exactly what the field drawing
+    // makes of the two (the seam cells and the near sides agree, whichever neighbour is there), and the outline across the
+    // seam still has no straight run over 6 px
     for (const a of SB.VARIANTS) for (const b of SB.VARIANTS) {
       const A = SB.render(k, st, a).rgba, Bv = SB.render(k, st, b).rgba;
       const h2 = new Uint8Array(128 * 40 * 4); blit(h2, 128, A, 64, 40, 0, 0); blit(h2, 128, Bv, 64, 40, 64, 0);
       const jh = SB.renderLayout(k, [[{ state: st, variant: a }, { state: st, variant: b }]]).rgba;
-      check(Buffer.compare(Buffer.from(h2), Buffer.from(jh)) === 0, piece.label + ' ' + st + ': ' + a + ' beside ' + b + ' joins with no seam', '');
+      check(Buffer.compare(Buffer.from(h2), Buffer.from(jh)) === 0, piece.label + ' ' + st + ': ' + a + ' beside ' + b + ' is the field drawing, no seam', '');
       const v2 = new Uint8Array(64 * 80 * 4); blit(v2, 64, A, 64, 40, 0, 0); blit(v2, 64, Bv, 64, 40, 0, 40);
       const jv = SB.renderLayout(k, [[{ state: st, variant: a }], [{ state: st, variant: b }]]).rgba;
-      check(Buffer.compare(Buffer.from(v2), Buffer.from(jv)) === 0, piece.label + ' ' + st + ': ' + a + ' above ' + b + ' joins with no seam', '');
+      check(Buffer.compare(Buffer.from(v2), Buffer.from(jv)) === 0, piece.label + ' ' + st + ': ' + a + ' above ' + b + ' is the field drawing, no seam', '');
+      const runH = longestRun(128, 40, h2), runV = longestRun(64, 80, v2);
+      check(runH <= 6 && runV <= 6, piece.label + ' ' + st + ': ' + a + ' beside and above ' + b + ' make no straight run over 6 px', runH + ' / ' + runV + ' px');
       check(dotsIn(128, 40, h2, true) === 0 && dotsIn(64, 80, v2, true) === 0, piece.label + ' ' + st + ': no dots across the seams of ' + a + ' and ' + b, '');
       speckCheck(piece.label + ' ' + st + ': ' + a + ' beside ' + b, 128, 40, h2, true);
       speckCheck(piece.label + ' ' + st + ': ' + a + ' above ' + b, 64, 80, v2, true);
@@ -218,16 +304,18 @@ for (const piece of plan.pieces.filter((p) => p.kind === 'bed')) {
       check(any > 0 && diff / any >= 0.4, piece.label + ' ' + st + ': variants ' + SB.VARIANTS[i] + ' and ' + SB.VARIANTS[j] + ' differ in the middle', Math.round(100 * diff / Math.max(1, any)) + '% of painted pixels');
     }
   }
-  // any two pieces of different states meet with no dots either (the denser one stops at the seam)
-  for (const s1 of SB.STATES) for (const s2 of SB.STATES) if (s1 !== s2) {
-    const A = SB.render(k, s1, 'a').rgba, Bv = SB.render(k, s2, 'b').rgba, h2 = new Uint8Array(128 * 40 * 4), v2 = new Uint8Array(64 * 80 * 4);
+  // any two pieces of different states, any variants, meet with no dots, no specks and no straight run over 6 px either
+  for (const s1 of SB.STATES) for (const s2 of SB.STATES) if (s1 !== s2) for (const a of SB.VARIANTS) for (const b of SB.VARIANTS) {
+    const A = SB.render(k, s1, a).rgba, Bv = SB.render(k, s2, b).rgba, h2 = new Uint8Array(128 * 40 * 4), v2 = new Uint8Array(64 * 80 * 4);
     blit(h2, 128, A, 64, 40, 0, 0); blit(h2, 128, Bv, 64, 40, 64, 0); blit(v2, 64, A, 64, 40, 0, 0); blit(v2, 64, Bv, 64, 40, 0, 40);
-    check(dotsIn(128, 40, h2, false) === 0 && dotsIn(64, 80, v2, false) === 0, piece.label + ': ' + s1 + ' beside and above ' + s2 + ' leaves no dots', '');
-    speckCheck(piece.label + ': ' + s1 + ' beside ' + s2, 128, 40, h2, false);
-    speckCheck(piece.label + ': ' + s1 + ' above ' + s2, 64, 80, v2, false);
+    const tag = s1 + ' ' + a + ' and ' + s2 + ' ' + b;
+    check(dotsIn(128, 40, h2, false) === 0 && dotsIn(64, 80, v2, false) === 0, piece.label + ': ' + tag + ' beside and above leave no dots', '');
+    const runH = longestRun(128, 40, h2), runV = longestRun(64, 80, v2);
+    check(runH <= 6 && runV <= 6, piece.label + ': ' + tag + ' beside and above make no straight run over 6 px', runH + ' / ' + runV + ' px');
+    speckCheck(piece.label + ': ' + s1 + ' ' + a + ' beside ' + s2 + ' ' + b, 128, 40, h2, false);
+    speckCheck(piece.label + ': ' + s1 + ' ' + a + ' above ' + s2 + ' ' + b, 64, 80, v2, false);
   }
   // part picked is full with clumps taken out, and bare is part with more taken out (litter aside): the state swaps in place
-  const lit = litterOf(k);
   const shell = (rgba, i) => rgba[i * 4 + 3] && !lit.includes(rgba[i * 4] << 16 | rgba[i * 4 + 1] << 8 | rgba[i * 4 + 2]);
   for (const v of SB.VARIANTS) for (const [more, less] of [['full', 'part'], ['part', 'bare']]) {
     const A = SB.render(k, more, v).rgba, L = SB.render(k, less, v).rgba; let extra = 0;

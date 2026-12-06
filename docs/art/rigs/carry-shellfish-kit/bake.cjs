@@ -86,11 +86,11 @@ function sidecar(piece, baked) {
       ...STANDS,
       view: 'straight-on facings (rig dir 0, 2, 4, 6): the 40 degree view; diagonal facings: depth stepped 2:1 (0.5 px per px) for even steps, heights at cos 40',
       footprint: 'polygon, metres from the pivot, per rig dir (blocks walk)', footprints: [0, 1, 2, 3, 4, 5, 6, 7].map((d) => ({ dir: d, showFaces: P.FACE[d], points: footprint(piece.dims, d) })) });
-    if (piece.part === 'lobsterCrate') side.sameAs = 'the deck catch kit’s prop.lobster_crate (#1686, not on main): the same crate, size, wood and drawing, so the pictures are the same pixels; this row is the crate the player lifts';
+    if (piece.part === 'lobsterCrate') side.sameAs = 'the deck catch kit’s prop.lobster_crate (#1686, not on main): the same crate, size and wood, redrawn here (open top, live lobster seen from above), so the pictures now differ from #1686; this row is the crate the player lifts, and one picture set can serve both rows later';
   } else {
     Object.assign(side, { variants: piece.variants, groundMetres: piece.groundMetres, tileStepPx: [64, 40], turns: false, layer: 'floor', sortLine: 'floor: drawn under figures',
       sits: 'over the terrain’s own bare rock: transparent where the rock is bare, so it takes the rock the ground draws',
-      joins: 'any two pieces of the same state, any variants, any side, meet with no seam (the outermost 2 px are the same in every piece); pieces of different states meet with the denser one stopping at the seam',
+      joins: 'every piece is a ragged patch that stands alone; any two pieces of the same state, any variants, any side, put together are exactly what the field drawing makes (the seam cells are the same in every piece), and no two pieces of any states make a straight edge over 6 px or a speck across the seam',
       drawnFor: 'the island’s south-west ledge: the West Ledges reef bench (coast.stp_west_ledges), bare at a spring low',
       pickingBeds: piece.shell === 'mussel' ? 'pickingbed.st_peters_mussels (its data stands at the bar-head beach today)' : 'pickingbed.st_peters_oysters (its data stands at the bar-head beach today)' });
   }

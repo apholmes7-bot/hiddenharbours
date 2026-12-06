@@ -33,13 +33,13 @@ const CONTAINERS = [
   { part: 'clamTote', key: 'carryClamTote', id: 'prop.carry_clam_tote', asset: 'SetPiece_carryClamTote', stem: 'CarryClamTote', label: 'Clam tote',
     what: 'vented plastic harvest tote, 0.56 x 0.38 x 0.28 m (a heaped bushel inside, about 44 litres), green, a hand hole in each end: empty, part full and full of soft-shell clams' },
   { part: 'lobsterCrate', key: 'carryLobsterCrate', id: 'prop.carry_lobster_crate', asset: 'SetPiece_carryLobsterCrate', stem: 'CarryLobsterCrate', label: 'Lobster crate',
-    what: 'slatted wooden lobster crate, 0.90 x 0.60 x 0.35 m, rope handles on the end boards, lid on: empty, part full and full (lobsters seen through the slats); the deck catch kit’s crate (#1686), same size and wood' },
+    what: 'slatted wooden lobster crate, 0.90 x 0.60 x 0.35 m, rope handles on the end boards, open at the top: empty, part full and full of live lobster (a dark red mass with a few bold shapes, seen from above over the rim); the size and wood of the deck catch kit’s crate (#1686), redrawn here' },
 ];
 const BEDS = [
   { shell: 'mussel', key: 'stpMusselBed', id: 'prop.stp_mussel_bed', asset: 'SetPiece_stpMusselBed', stem: 'MusselBed', label: 'Mussel bed',
-    what: 'blue mussels on bare ledge rock at low water, 2.00 x 1.94 m of ground: full, part picked and bare (spat and empty valves), three variants each' },
+    what: 'blue mussels on bare ledge rock at low water, 2.00 x 1.94 m of ground: full, part picked and bare (a few scuffed patches and broken shell clumps), ragged patches that stand alone, three variants each' },
   { shell: 'oyster', key: 'stpOysterBed', id: 'prop.stp_oyster_bed', asset: 'SetPiece_stpOysterBed', stem: 'OysterBed', label: 'Oyster bed',
-    what: 'American oysters on bare ledge rock at low water, 2.00 x 1.94 m of ground: full, part picked and bare (dead shell), three variants each' },
+    what: 'American oysters on bare ledge rock at low water, 2.00 x 1.94 m of ground: full, part picked and bare (a few scuffed patches and broken dead shell), ragged patches that stand alone, three variants each' },
 ];
 
 function plan(ctx) {

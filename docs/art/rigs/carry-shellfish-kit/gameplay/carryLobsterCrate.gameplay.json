@@ -4,7 +4,7 @@
   "key": "carryLobsterCrate",
   "id": "prop.carry_lobster_crate",
   "name": "Lobster crate",
-  "what": "slatted wooden lobster crate, 0.90 x 0.60 x 0.35 m, rope handles on the end boards, lid on: empty, part full and full (lobsters seen through the slats); the deck catch kit’s crate (#1686), same size and wood",
+  "what": "slatted wooden lobster crate, 0.90 x 0.60 x 0.35 m, rope handles on the end boards, open at the top: empty, part full and full of live lobster (a dark red mass with a few bold shapes, seen from above over the rim); the size and wood of the deck catch kit’s crate (#1686), redrawn here",
   "kind": "carry",
   "ppu": 32,
   "scale": 1,
@@ -20,7 +20,9 @@
   "dims": {
     "length": 0.9,
     "width": 0.6,
-    "height": 0.35
+    "height": 0.35,
+    "wall": 0.045,
+    "floor": 0.02
   },
   "top": 0.35,
   "sortLine": "y-sort at the pivot (its ground point)",
@@ -236,7 +238,7 @@
       ]
     }
   ],
-  "sameAs": "the deck catch kit’s prop.lobster_crate (#1686, not on main): the same crate, size, wood and drawing, so the pictures are the same pixels; this row is the crate the player lifts",
+  "sameAs": "the deck catch kit’s prop.lobster_crate (#1686, not on main): the same crate, size and wood, redrawn here (open top, live lobster seen from above), so the pictures now differ from #1686; this row is the crate the player lifts, and one picture set can serve both rows later",
   "pictures": [
     {
       "name": "CarryLobsterCrate_Empty_N",

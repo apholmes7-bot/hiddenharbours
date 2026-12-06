@@ -2566,7 +2566,7 @@
       "key": "carryLobsterCrate",
       "id": "prop.carry_lobster_crate",
       "name": "Lobster crate",
-      "what": "slatted wooden lobster crate, 0.90 x 0.60 x 0.35 m, rope handles on the end boards, lid on: empty, part full and full (lobsters seen through the slats); the deck catch kit’s crate (#1686), same size and wood",
+      "what": "slatted wooden lobster crate, 0.90 x 0.60 x 0.35 m, rope handles on the end boards, open at the top: empty, part full and full of live lobster (a dark red mass with a few bold shapes, seen from above over the rim); the size and wood of the deck catch kit’s crate (#1686), redrawn here",
       "kind": "carry",
       "ppu": 32,
       "scale": 1,
@@ -2582,7 +2582,9 @@
       "dims": {
         "length": 0.9,
         "width": 0.6,
-        "height": 0.35
+        "height": 0.35,
+        "wall": 0.045,
+        "floor": 0.02
       },
       "top": 0.35,
       "sortLine": "y-sort at the pivot (its ground point)",
@@ -2798,7 +2800,7 @@
           ]
         }
       ],
-      "sameAs": "the deck catch kit’s prop.lobster_crate (#1686, not on main): the same crate, size, wood and drawing, so the pictures are the same pixels; this row is the crate the player lifts",
+      "sameAs": "the deck catch kit’s prop.lobster_crate (#1686, not on main): the same crate, size and wood, redrawn here (open top, live lobster seen from above), so the pictures now differ from #1686; this row is the crate the player lifts, and one picture set can serve both rows later",
       "pictures": [
         {
           "name": "CarryLobsterCrate_Empty_N",
@@ -3840,7 +3842,7 @@
       "key": "stpMusselBed",
       "id": "prop.stp_mussel_bed",
       "name": "Mussel bed",
-      "what": "blue mussels on bare ledge rock at low water, 2.00 x 1.94 m of ground: full, part picked and bare (spat and empty valves), three variants each",
+      "what": "blue mussels on bare ledge rock at low water, 2.00 x 1.94 m of ground: full, part picked and bare (a few scuffed patches and broken shell clumps), ragged patches that stand alone, three variants each",
       "kind": "bed",
       "ppu": 32,
       "scale": 1,
@@ -3870,7 +3872,7 @@
       "layer": "floor",
       "sortLine": "floor: drawn under figures",
       "sits": "over the terrain’s own bare rock: transparent where the rock is bare, so it takes the rock the ground draws",
-      "joins": "any two pieces of the same state, any variants, any side, meet with no seam (the outermost 2 px are the same in every piece); pieces of different states meet with the denser one stopping at the seam",
+      "joins": "every piece is a ragged patch that stands alone; any two pieces of the same state, any variants, any side, put together are exactly what the field drawing makes (the seam cells are the same in every piece), and no two pieces of any states make a straight edge over 6 px or a speck across the seam",
       "drawnFor": "the island’s south-west ledge: the West Ledges reef bench (coast.stp_west_ledges), bare at a spring low",
       "pickingBeds": "pickingbed.st_peters_mussels (its data stands at the bar-head beach today)",
       "pictures": [
@@ -3895,7 +3897,7 @@
           "guid": "05fad106fb3d75151e26153024ae1775",
           "fileID": "-7501095880098758406",
           "variant": "a",
-          "cover": 0.6297
+          "cover": 0.5805
         },
         {
           "name": "MusselBed_Full_B",
@@ -3918,7 +3920,7 @@
           "guid": "c55d7e3bab852b9b0bba39d74eeb8120",
           "fileID": "-4537585851998129812",
           "variant": "b",
-          "cover": 0.7813
+          "cover": 0.7031
         },
         {
           "name": "MusselBed_Full_C",
@@ -3941,7 +3943,7 @@
           "guid": "a33900d044a9537e4dabd4b38223ef6b",
           "fileID": "5984704869803276860",
           "variant": "c",
-          "cover": 0.6094
+          "cover": 0.518
         },
         {
           "name": "MusselBed_Part_A",
@@ -3964,7 +3966,7 @@
           "guid": "7ba2b36c10d98983a32835aa5f675f63",
           "fileID": "-8991365719428334083",
           "variant": "a",
-          "cover": 0.3586
+          "cover": 0.2289
         },
         {
           "name": "MusselBed_Part_B",
@@ -3987,7 +3989,7 @@
           "guid": "165c992cdff2737bd94b5a1f3bc4d67b",
           "fileID": "-7925592909407038610",
           "variant": "b",
-          "cover": 0.5063
+          "cover": 0.3797
         },
         {
           "name": "MusselBed_Part_C",
@@ -4010,7 +4012,7 @@
           "guid": "566e11a277963b9ecfdd47926e81a681",
           "fileID": "3930185022287807252",
           "variant": "c",
-          "cover": 0.3289
+          "cover": 0.2578
         },
         {
           "name": "MusselBed_Bare_A",
@@ -4033,7 +4035,7 @@
           "guid": "6a8d26d2499075aae4f681312be79487",
           "fileID": "-3405048997177775673",
           "variant": "a",
-          "cover": 0.1328
+          "cover": 0.0891
         },
         {
           "name": "MusselBed_Bare_B",
@@ -4056,7 +4058,7 @@
           "guid": "7acd3336a74f44556ceb2f4f52c5ef1d",
           "fileID": "-5660539634097326788",
           "variant": "b",
-          "cover": 0.2156
+          "cover": 0.2672
         },
         {
           "name": "MusselBed_Bare_C",
@@ -4079,7 +4081,7 @@
           "guid": "0b647cc3564d3946001eaf47b15d8d7b",
           "fileID": "-452445139841677577",
           "variant": "c",
-          "cover": 0.1047
+          "cover": 0.1625
         }
       ]
     },
@@ -4089,7 +4091,7 @@
       "key": "stpOysterBed",
       "id": "prop.stp_oyster_bed",
       "name": "Oyster bed",
-      "what": "American oysters on bare ledge rock at low water, 2.00 x 1.94 m of ground: full, part picked and bare (dead shell), three variants each",
+      "what": "American oysters on bare ledge rock at low water, 2.00 x 1.94 m of ground: full, part picked and bare (a few scuffed patches and broken dead shell), ragged patches that stand alone, three variants each",
       "kind": "bed",
       "ppu": 32,
       "scale": 1,
@@ -4119,7 +4121,7 @@
       "layer": "floor",
       "sortLine": "floor: drawn under figures",
       "sits": "over the terrain’s own bare rock: transparent where the rock is bare, so it takes the rock the ground draws",
-      "joins": "any two pieces of the same state, any variants, any side, meet with no seam (the outermost 2 px are the same in every piece); pieces of different states meet with the denser one stopping at the seam",
+      "joins": "every piece is a ragged patch that stands alone; any two pieces of the same state, any variants, any side, put together are exactly what the field drawing makes (the seam cells are the same in every piece), and no two pieces of any states make a straight edge over 6 px or a speck across the seam",
       "drawnFor": "the island’s south-west ledge: the West Ledges reef bench (coast.stp_west_ledges), bare at a spring low",
       "pickingBeds": "pickingbed.st_peters_oysters (its data stands at the bar-head beach today)",
       "pictures": [
@@ -4144,7 +4146,7 @@
           "guid": "047745e7eae675d5d36f58d593b012a2",
           "fileID": "-6085785168960758760",
           "variant": "a",
-          "cover": 0.7734
+          "cover": 0.6914
         },
         {
           "name": "OysterBed_Full_B",
@@ -4167,7 +4169,7 @@
           "guid": "07634d41ba74ffdcd4d28cfdb4c6a240",
           "fileID": "793526254600044251",
           "variant": "b",
-          "cover": 0.6781
+          "cover": 0.5789
         },
         {
           "name": "OysterBed_Full_C",
@@ -4190,7 +4192,7 @@
           "guid": "f5a3377e6cbdcfffff469213905d3cd4",
           "fileID": "8369370847775786664",
           "variant": "c",
-          "cover": 0.5938
+          "cover": 0.525
         },
         {
           "name": "OysterBed_Part_A",
@@ -4213,7 +4215,7 @@
           "guid": "6963c7f7daede8313213b4ea23ff8af7",
           "fileID": "2657726752523583236",
           "variant": "a",
-          "cover": 0.5266
+          "cover": 0.3656
         },
         {
           "name": "OysterBed_Part_B",
@@ -4236,7 +4238,7 @@
           "guid": "43f505075fa1d34a309932a4f03025db",
           "fileID": "-6557867122614352438",
           "variant": "b",
-          "cover": 0.4297
+          "cover": 0.2922
         },
         {
           "name": "OysterBed_Part_C",
@@ -4259,7 +4261,7 @@
           "guid": "0536573efd98918af8f53476eb589efd",
           "fileID": "-3805911061522417482",
           "variant": "c",
-          "cover": 0.3453
+          "cover": 0.2125
         },
         {
           "name": "OysterBed_Bare_A",
@@ -4282,7 +4284,7 @@
           "guid": "d5e812e210b0ef0fe17027bb660fd669",
           "fileID": "-5754201736213439125",
           "variant": "a",
-          "cover": 0.2461
+          "cover": 0.2781
         },
         {
           "name": "OysterBed_Bare_B",
@@ -4305,7 +4307,7 @@
           "guid": "cc5abd6c56aaae75d5ee74c2578c3fe3",
           "fileID": "2015529983572514141",
           "variant": "b",
-          "cover": 0.2008
+          "cover": 0.1922
         },
         {
           "name": "OysterBed_Bare_C",
@@ -4328,7 +4330,7 @@
           "guid": "1657afea773f5841c9de46e477c05817",
           "fileID": "942553189459413793",
           "variant": "c",
-          "cover": 0.175
+          "cover": 0.1625
         }
       ]
     }

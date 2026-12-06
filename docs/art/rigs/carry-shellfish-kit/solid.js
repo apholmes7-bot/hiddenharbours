@@ -1,6 +1,7 @@
 /* SOLID: the small renderer the three carry containers share. Copied from the deck catch kit's deckSolid.js (open as #1686)
    so this kit depends on nothing unmerged; the box, the arch, the lines and the clean-up passes are unchanged, so a box drawn
-   here is the same pixels as there. One shape is new: the open tub (an open-topped box with walls, a floor and contents).
+   here is the same pixels as there. New here: the open tub (an open-topped box with walls, a floor and contents), flat
+   shapes drawn on the contents (fillArt), and the no-specks pass (minPatch).
 
    THE VIEW. 32 px to the metre, the 3/4 view at 40 degrees: a height rises cos 40 to the pixel, a depth into the picture
    recedes sin 40. On the four straight-on facings (rig dir 0, 2, 4, 6) that is exactly the game's view. On the four diagonal
@@ -19,8 +20,7 @@
    edge (so nothing reads as an outline). A last pass folds any pixel left alone inside one other colour into that colour,
    any pixel with no pixel of its own colour touching it (a dot) into its neighbours' colour, and catch seen through a gap is
    never left as a single pixel. A scene may also ask for no specks (minPatch): then any patch of one colour smaller than
-   that takes its neighbour's colour (the fish tray and the clam tote ask for 4; the lobster crate does not, so it stays the
-   deck catch kit's pixels).
+   that takes its neighbour's colour (all three containers ask for 4).
 
    Exposes globalThis.DeckSolid = { PPM, SIN, COS, stepOf, rot, project, planarStep, render(scene, dir) }. */
 (function (root) {
@@ -155,8 +155,7 @@
 
   /* no specks (new in this kit, only for a scene that asks with minPatch): every patch of one colour is at least minPatch
      pixels (8-connected, so a diagonal one-pixel line is one long patch). A smaller patch takes the colour it shares the
-     most edge with (four-neighbour edges, then eight-neighbour, then the lower hex). Each merge removes a patch, so it ends.
-     The lobster crate does not ask, so its pixels stay the deck catch kit's. */
+     most edge with (four-neighbour edges, then eight-neighbour, then the lower hex). Each merge removes a patch, so it ends. */
   function patches(col, N) {
     const id = new Int32Array(N * N).fill(-1), list = [];
     for (let s = 0; s < N * N; s++) {
@@ -199,8 +198,9 @@
     }
   }
 
-  /* scene = { shapes, tone(hit) -> hex, lines: [{ shape, face, pts, paint(hit) -> { c, catch } }], N, ox, oy, minPatch? }
-     -> { w, h, px, py, rgba, native, stats: { top, side } } */
+  /* scene = { shapes, tone(hit) -> hex, lines: [{ shape, face, pts, paint(hit) -> { c, catch } | null }], N, ox, oy,
+               fillArt?(box, dir) -> [{ u, v, c }] with .placed, minPatch? }
+     -> { w, h, px, py, rgba, native, stats: { top, side, shapes } }   (shapes: how many whole shapes fillArt placed) */
   function render(scene, dir) {
     const N = scene.N || 96, ox = scene.ox || 48, oy = scene.oy || 66, a = dir * Math.PI / 4, k = stepOf(dir);
     const Dl = rot([0, COS, -k], -a), hits = new Array(N * N).fill(null), col = new Array(N * N).fill(null);
@@ -210,6 +210,18 @@
       const h = cast(scene.shapes, rot([U, -5, (-V + 5 * k) / COS], -a), Dl);
       if (!h) continue;
       h.nw = rot(h.n, a); h.D = Dl; hits[v * N + u] = h; col[v * N + u] = scene.tone(h);
+    }
+    // contents drawn as flat shapes on the picture (fish, lobsters): the scene's fillArt gets the box round every pixel where
+    // the ray meets the contents' top and paints shapes there, so a fish or a lobster keeps its drawn size at every facing
+    // (the true view would squash it to a one or two pixel stripe); the rim and the walls in front still hide what they hide
+    let shapes = 0;
+    if (scene.fillArt) {
+      let x0 = N, y0 = N, x1 = -1, y1 = -1;
+      for (let i = 0; i < N * N; i++) if (hits[i] && hits[i].face === 'fill') { const u = i % N, v = (i / N) | 0; x0 = Math.min(x0, u); x1 = Math.max(x1, u); y0 = Math.min(y0, v); y1 = Math.max(y1, v); }
+      const isFill = (u, v) => u >= 0 && v >= 0 && u < N && v < N && !!hits[v * N + u] && hits[v * N + u].face === 'fill';
+      const art = x1 >= 0 ? scene.fillArt({ x0, y0, x1, y1, w: x1 - x0 + 1, h: y1 - y0 + 1, isFill }, dir) : [];
+      for (const p of art) { const i = p.v * N + p.u; if (isFill(p.u, p.v)) col[i] = p.c; }
+      shapes = art.placed || 0;
     }
     const edge = (i) => [i - 1, i + 1, i - N, i + N].some((j) => !hits[j]);
     for (const line of scene.lines) {
@@ -239,7 +251,7 @@
       const c = col[(y + y0) * N + x + x0]; if (!c) continue;
       const [r, g, b] = hexRgb(c), o = (y * w + x) * 4; rgba[o] = r; rgba[o + 1] = g; rgba[o + 2] = b; rgba[o + 3] = 255;
     }
-    return { w, h, px: ox - x0, py: oy - y0, rgba, native: { w: N, h: N, px: ox, py: oy, cropX: x0, cropY: y0 }, stats: { top, side } };
+    return { w, h, px: ox - x0, py: oy - y0, rgba, native: { w: N, h: N, px: ox, py: oy, cropX: x0, cropY: y0 }, stats: { top, side, shapes } };
   }
 
   root.DeckSolid = { PPM, SIN, COS, stepOf, rot, project, planarStep, render };
