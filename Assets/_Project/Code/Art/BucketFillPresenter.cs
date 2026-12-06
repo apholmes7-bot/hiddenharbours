@@ -141,22 +141,22 @@ namespace HiddenHarbours.Art
 
         // ---- lying flat when set down (the tools art draft) ---------------------------------------------
 
-        private string _laidItem;      // the pail's kind id while it lies flat, null while it stands or is held
+        private string _laidItem;      // the bucket's kind id while it lies flat, null while it stands or is held
         private float _laidHeading;
         private int _laidCell = -1;
 
-        /// <summary>True while the pail has been set down to lie flat (whether or not a picture was found).</summary>
+        /// <summary>True while the bucket has been set down to lie flat (whether or not a picture was found).</summary>
         public bool IsLaid => _laidItem != null;
 
-        /// <summary>True when the last rebuild drew a laid picture; false when it fell back to the standing pail
+        /// <summary>True when the last rebuild drew a laid picture; false when it fell back to the standing bucket
         /// (no picture for these contents, or a missing cell).</summary>
         public bool LaidShown { get; private set; }
 
         /// <summary>
-        /// Lie flat toward <paramref name="compassDegrees"/>: the pail is drawn on its side with its mouth at the
+        /// Lie flat toward <paramref name="compassDegrees"/>: the bucket is drawn on its side with its mouth at the
         /// nearest of the eight bearings, empty or with clams by what it holds (<see cref="LaidToolDef"/>, found
         /// by <paramref name="itemId"/>). Dirties only when the cell or the item changes, so a deck calling it
-        /// every frame costs a compare. With no picture for its contents the pail keeps its standing look.
+        /// every frame costs a compare. With no picture for its contents the bucket keeps its standing look.
         /// </summary>
         public void SetLaid(string itemId, float compassDegrees)
         {
@@ -169,7 +169,7 @@ namespace HiddenHarbours.Art
             _dirty = true;
         }
 
-        /// <summary>Stand the pail back up (lifted): the standing picture at its facing.</summary>
+        /// <summary>Stand the bucket back up (lifted): the standing picture at its facing.</summary>
         public void ClearLaid()
         {
             if (_laidItem == null) return;
