@@ -184,6 +184,29 @@ namespace HiddenHarbours.Fishing
             return remaining;
         }
 
+        /// <summary><see cref="RemainingAt"/> without the throw: false (and full) for a time this session
+        /// cannot answer (before its last pick, or not finite). For readers polled every frame.</summary>
+        public bool TryRemainingAt(double gameTimeSeconds, out int remaining)
+        {
+            remaining = _capacity;
+            if (!ValidTime(gameTimeSeconds)) return false;
+            remaining = RemainingAt(gameTimeSeconds);
+            return true;
+        }
+
+        /// <summary>The next game time after <paramref name="gameTimeSeconds"/> at which a picked shellfish
+        /// grows back (the stock rises by one), or positive infinity when nothing is regrowing.</summary>
+        public double NextRegrowSeconds(double gameTimeSeconds)
+        {
+            double next = double.PositiveInfinity;
+            for (int i = 0; i < _takenAt.Count; i++)
+            {
+                double back = _takenAt[i] + _regrowSeconds;
+                if (back > gameTimeSeconds && back < next) next = back;
+            }
+            return next;
+        }
+
         public PickingBedSnapshot SnapshotAt(double gameTimeSeconds)
         {
             int remaining = RemainingAt(gameTimeSeconds);

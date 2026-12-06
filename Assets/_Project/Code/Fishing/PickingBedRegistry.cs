@@ -32,6 +32,10 @@ namespace HiddenHarbours.Fishing
         /// <summary>How many beds have a live session. For tests and diagnostics.</summary>
         public static int Count => s_sessions.Count;
 
+        /// <summary>Goes up by one on every <see cref="Reset"/>, so a reader that cached what a bed looked
+        /// like can tell the beds were refilled without asking each one.</summary>
+        public static int Generation { get; private set; }
+
         /// <summary>
         /// The session for <paramref name="bed"/>, created on first ask. Null when the bed is not valid
         /// content or there is no environment (no tide to gate on): callers treat that as "not pickable".
@@ -67,6 +71,7 @@ namespace HiddenHarbours.Fishing
         public static void Reset()
         {
             s_sessions.Clear();
+            Generation++;
             s_environment = null;
             s_worldSeed = 0;
             s_secondsPerDay = 0d;

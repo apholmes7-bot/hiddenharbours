@@ -40,6 +40,16 @@ namespace HiddenHarbours.Fishing
         private bool _markerCovered;
         private bool _markerStateKnown;
 
+        // The bed-look cache: the picture changes only when a pick lands, a picked shellfish grows back, or
+        // the registry refills the beds, so the per-frame read is three comparisons until one of those.
+        private bool _lookKnown;
+        private int _lookGeneration;
+        private double _lookCheckedAt, _lookNextChange;
+        private PickingBedLookState _lookState;
+
+        /// <summary>The picture the bed shows now (full, part picked or bare).</summary>
+        public PickingBedLookState LookState => _lookState;
+
         /// <summary>The bed this site hosts.</summary>
         public PickingBedDef Bed => _bed;
 
@@ -52,6 +62,7 @@ namespace HiddenHarbours.Fishing
             _bed = bed;
             _marker = marker;
             _markerStateKnown = false;
+            _lookKnown = false;
             RefreshMarker();
         }
 
@@ -119,6 +130,7 @@ namespace HiddenHarbours.Fishing
                 Debug.Log($"[PickingBed] {_bed.Id}: picked one; {result.Remaining} left.");
             else if (result.Status != PickingBedStatus.ReleasedUnlicensed)
                 Say(result.Reason);
+            _lookKnown = false;
             RefreshMarker();
             return result;
         }
@@ -158,15 +170,55 @@ namespace HiddenHarbours.Fishing
 
         private void Update() => RefreshMarker();
 
-        /// <summary>Put the marker above or under the water as the tide covers the bed. Only writes on change.</summary>
+        /// <summary>Put the marker above or under the water as the tide covers the bed, and show the picture
+        /// for how much of the bed is left. Only writes on change.</summary>
         public void RefreshMarker()
         {
             if (_marker == null || _bed == null) return;
+            RefreshLook();
             bool covered = !IsUncoveredNow();
             if (_markerStateKnown && covered == _markerCovered) return;
             _markerCovered = covered;
             _markerStateKnown = true;
             _marker.sortingOrder = covered ? _bed.MarkerSortingOrderCovered : _bed.MarkerSortingOrderUncovered;
+        }
+
+        /// <summary>Re-read the stock and show its picture now, whatever the cache says (tools, plates).</summary>
+        public void RefreshLookNow()
+        {
+            if (_marker == null || _bed == null) return;
+            _lookKnown = false;
+            RefreshLook();
+        }
+
+        /// <summary>
+        /// Show the state picture for the stock left now (<see cref="PickingBedDef.LookStateFor"/>). Recomputed
+        /// only when something can have changed it: a pick (TryPick clears the cache), the next regrow time
+        /// passing, the clock going back, or the registry refilling the beds (a load).
+        /// </summary>
+        private void RefreshLook()
+        {
+            if (!_bed.HasStateLook) return;
+            double now = NowSeconds();
+            if (_lookKnown && _lookGeneration == PickingBedRegistry.Generation
+                && now >= _lookCheckedAt && now < _lookNextChange) return;
+
+            int remaining = _bed.Capacity;
+            double next = double.PositiveInfinity;
+            PickingBedSession session = Session;   // may refill the registry (a rewound clock): read Generation after
+            if (session != null && session.TryRemainingAt(now, out int left))
+            {
+                remaining = left;
+                next = session.NextRegrowSeconds(now);
+            }
+            _lookGeneration = PickingBedRegistry.Generation;
+            _lookCheckedAt = now;
+            _lookNextChange = next;
+            _lookKnown = true;
+
+            _lookState = _bed.LookStateFor(remaining);
+            Sprite wanted = _bed.LookSpriteFor(_lookState);
+            if (_marker.sprite != wanted) _marker.sprite = wanted;
         }
 
         // ---- the interact seam --------------------------------------------------------------------------
@@ -213,6 +265,7 @@ namespace HiddenHarbours.Fishing
         {
             Interactables.Register(this);
             _markerStateKnown = false;
+            _lookKnown = false;
         }
 
         private void OnDisable() => Interactables.Unregister(this);

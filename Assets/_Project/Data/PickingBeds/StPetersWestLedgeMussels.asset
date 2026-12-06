@@ -20,8 +20,13 @@ MonoBehaviour:
   RegrowDays: 2
   UncoveredBelowMetres: -0.6
   ReachMetres: 1.25
-  MarkerSprite: {fileID: -1056436743, guid: 9728f37a99fef4cbf30f14b41260c348, type: 3}
+  FullSprite: {fileID: -7501095880098758406, guid: 05fad106fb3d75151e26153024ae1775, type: 3}
+  PartPickedSprite: {fileID: -8991365719428334083, guid: 7ba2b36c10d98983a32835aa5f675f63, type: 3}
+  BareSprite: {fileID: 0}
+  FullAtOrAboveFraction: 0.75
+  BareAtOrBelowFraction: 0.25
+  MarkerSprite: {fileID: 0}
   MarkerMaterial: {fileID: 0}
-  MarkerScale: 0.75
+  MarkerScale: 1
   MarkerSortingOrderCovered: -8
   MarkerSortingOrderUncovered: 3
