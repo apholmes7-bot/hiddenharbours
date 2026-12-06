@@ -1028,12 +1028,18 @@ const FIXTURE_STANDINS = [
 // =====================================================================================================
 // 8. Render, crop, pack
 // =====================================================================================================
+// THE CELL ORDER. The rig's camBasis(dir) turns the camera the other way from the project's cells: the
+// interior bake renders cell k through dir (8 - k) % 8 (RigBaker.DirForCell for a counter-clockwise rig), so
+// that cell k genuinely depicts +45*k (Interiors.json conventionNote). Cells here are rendered the same way.
+// (Until 2026-12-06 this script rendered cell k through dir k: cells 1-3 and 5-7 were swapped, so the keepers'
+// house stood half a turn out at the door-east facing. Cells 0 and 4 are the same either way.)
+const dirForCell = (cell) => (8 - cell) % 8;
 // turn: the room frame is the model frame turned by turn x 45 deg counter-clockwise. Turning the model is
-// the same as turning the camera the other way, so cell d is the model seen from direction d + turn.
+// the same as turning the camera the other way, so cell d is the model seen from direction dirForCell(d) + turn.
 function renderFacings(build, C, mats, turn = 0) {
   const frames = [];
   for (let dir = 0; dir < 8; dir++) {
-    const B = camBasis((dir + turn) % 8);
+    const B = camBasis((dirForCell(dir) + turn) % 8);
     EXTRA_MATS = {};
     const faces = build(B);
     frames.push(post(paint(faces, B, Object.assign({}, mats, EXTRA_MATS), C), C));
@@ -1068,7 +1074,7 @@ function anchorsFor(points, C, crop, turn = 0) {   // project model points per f
   const res = {};
   for (const [k, p] of Object.entries(points)) {
     res[k] = { x: [], y: [] };
-    for (let dir = 0; dir < 8; dir++) { const v = projVert(p[0], p[1], p[2] || 0, camBasis((dir + turn) % 8), C); res[k].x.push(r2(v.sx - crop.x)); res[k].y.push(r2(v.sy - crop.y)); }
+    for (let dir = 0; dir < 8; dir++) { const v = projVert(p[0], p[1], p[2] || 0, camBasis((dirForCell(dir) + turn) % 8), C); res[k].x.push(r2(v.sx - crop.x)); res[k].y.push(r2(v.sy - crop.y)); }
   }
   return res;
 }
@@ -1251,7 +1257,7 @@ for (const [key, def] of Object.entries(PROPS)) {
   const made = def.make(WEATHER);
   const mats = Object.assign({}, propMats(), made.mats);
   for (const f of made.faces) if (!mats[f.mat]) f.mat = mats.p_body ? 'p_body' : 'wood';   // the prop rig's fallback
-  const frames = []; for (let dir = 0; dir < 8; dir++) { const B = camBasis(dir); frames.push(post(paint(made.faces, B, mats, PROP_CANVAS), PROP_CANVAS)); }
+  const frames = []; for (let dir = 0; dir < 8; dir++) { const B = camBasis(dirForCell(dir)); frames.push(post(paint(made.faces, B, mats, PROP_CANVAS), PROP_CANVAS)); }
   const crop = unionCrop(frames, PROP_CANVAS), g = chooseGrid(crop.w, crop.h, 8, 2048), png = pack(frames, PROP_CANVAS, crop, g.cols, g.rows);
   store[key] = { frames, crop, g, prop: true };
   emit(`Props/InteriorProp_${key}.png`, png, `${png.W}x${png.H} cell ${crop.w}x${crop.h}`);

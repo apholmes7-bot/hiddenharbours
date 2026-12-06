@@ -164,7 +164,14 @@ These values are read from the source of `BuildingInterior`. None of them has be
   - **room +X = south**.
   - The room is 8.2 m wide (X) by 6.4 m long (Y), and its door is on +Y, as on every cottage.
   - Because all 8 facings are drawn, the turn only renumbers the cells: room cell *d* is the station seen
-    from direction *d* + 2.
+    through the rig's camera direction (8 − *d*) mod 8 + 2.
+- **Cell order.** The rig's `camBasis(dir)` turns the other way from the project's cells. The interior
+  bake renders cell *k* through direction (8 − *k*) mod 8 (`RigBaker.DirForCell`), so that cell *k*
+  depicts +45°·*k*, and this script now does the same (`dirForCell`). Until 2026-12-06 it rendered cell
+  *k* through direction *k*: cells 1–3 and 5–7 were swapped, and the keepers' house stood half a turn out
+  at its door-east facing. The regenerated sheets are the old cells renumbered (new cell *d* = old cell
+  (8 − *d*) mod 8, pixel for pixel). `LightStationInteriorsTests` checks the drawn door against the cut
+  doorway at every facing, and the lino and tiles under the kitchen and bathroom pieces.
 - House: `_widthMetres` 8.2, `_lengthMetres` 6.4, `_doorOnPlusY` true, `_doorAcrossMetres` +0.5.
   - The door is 1.0 m wide and 2.05 m high (the rig's door), with walls 0.16 m thick. The component's
     defaults are 1.4 m and 0.3 m, so check both.
@@ -172,8 +179,8 @@ These values are read from the source of `BuildingInterior`. None of them has be
 - Tower: `_widthMetres` = `_lengthMetres` = 4.68, `_doorOnPlusY` false, `_doorAcrossMetres` 0, with a
   1.0 m door and 0.34 m walls. The inside test is a rectangle and the room is round, so the four corners
   of the 4.68 m square lie outside the wall. The colliders have to be round.
-- Which room cell to show for the placed station: room cell = (station facing − 2) mod 8 for the house,
-  before any `exteriorFacingOffset`; the tower is not turned. **Unverified.**
+- Which room cell to show for the placed station is found by `LightStationInteriors`, by measuring which
+  facing puts the doorway on the wall facing the tower; it is never typed.
 
 ## 4. The rooms on the 1 m grid
 

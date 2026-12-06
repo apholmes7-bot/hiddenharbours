@@ -89,6 +89,82 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.Greater(Mathf.Abs(threshold.x), Mathf.Abs(threshold.y), $"the threshold {threshold} is not on the side wall");
         }
 
+        /// <summary>
+        /// The door the sheet DRAWS at each facing (its door anchor against its floor centre, in screen pixels) and
+        /// the door the room's frame PUTS there (where the doorway collider is cut) point the same way, at every
+        /// exterior facing. Until 2026-12-06 the drawing script ordered its cells the other way round from the kit:
+        /// cells 1-3 and 5-7 were swapped, so at the keepers' door-east facing the picture's door was on the west.
+        /// </summary>
+        [Test]
+        public void TheDrawnDoorIsWhereTheFrameCutsTheDoorway_AtEveryFacing()
+        {
+            int ppu = InteriorKit.Load().ppu;
+            foreach (string key in new[] { Def().ResidenceRoomKey, Def().TowerRoomKey })
+            {
+                InteriorCatalog.Placement room = InteriorCatalog.FindRoom(key);
+                Assume.That(room.IsValid, key);
+                for (int ext = 0; ext < room.Entry.facings; ext++)
+                {
+                    int cell = InteriorCatalog.InteriorFacingFor(ext);
+                    var drawn = new Vector2(room.Entry.doorX[cell] - room.Entry.floorX[cell],
+                                            -(room.Entry.doorY[cell] - room.Entry.floorY[cell])) / ppu;
+                    Vector2 frame = LightStationInteriors.FootprintFor(room, ext, Vector2.zero).DoorWorld;
+                    Assert.Greater(Vector2.Dot(drawn.normalized, frame.normalized), 0.9f,
+                        $"{key} at exterior facing {ext} (cell {cell}): the sheet draws its door toward {drawn}, the frame cuts it toward {frame}");
+                    // (the tower's door is drawn on its round wall, inside the square frame's wall: direction only)
+                    if (key == Def().ResidenceRoomKey)
+                        Assert.AreEqual(frame.magnitude, drawn.magnitude, 0.25f, $"{key} facing {ext}: the drawn door's distance from the floor centre");
+                }
+            }
+        }
+
+        /// <summary>
+        /// Every kitchen and bathroom piece stands on the painted lino or tiles, not on the wood: the room sheet's
+        /// pixels under each row (at the facing the house is stood at) share no colour with the hall's and the
+        /// sitting room's open wood floor.
+        /// </summary>
+        [Test]
+        public void TheKitchenAndBathroomPiecesStandOnThePaintedLinoAndTiles()
+        {
+            string key = Def().ResidenceRoomKey;
+            InteriorCatalog.Placement room = InteriorCatalog.FindRoom(key);
+            Assume.That(room.IsValid, key);
+            int ext = LightStationInteriors.FacingWithTheDoorEast(key, out _);
+            int cell = InteriorCatalog.InteriorFacingFor(ext);
+            InteriorFootprint fp = LightStationInteriors.FootprintFor(room, ext, Vector2.zero);
+            var tex = new Texture2D(2, 2);
+            Assert.IsTrue(tex.LoadImage(File.ReadAllBytes(InteriorKit.RoomSheetPath(key))), "the room sheet reads");
+            try
+            {
+                int ppu = InteriorKit.Load().ppu;
+                InteriorKit.Entry e = room.Entry;
+                int cellLeft = cell % e.cols * e.cellW, cellTop = cell / e.cols * e.cellH;
+                System.Collections.Generic.HashSet<Color32> Patch(Vector2 plan)
+                {
+                    Vector2 w = fp.ModelToWorld(plan);
+                    int px = cellLeft + Mathf.RoundToInt(e.pivotX + w.x * ppu), py = cellTop + Mathf.RoundToInt(e.pivotY - w.y * ppu);
+                    var set = new System.Collections.Generic.HashSet<Color32>();
+                    for (int dx = -1; dx <= 1; dx++)
+                        for (int dy = -1; dy <= 1; dy++)
+                        {
+                            Color32 c = tex.GetPixel(px + dx, tex.height - 1 - (py + dy));
+                            if (c.a > 0) set.Add(new Color32(c.r, c.g, c.b, 255));
+                        }
+                    return set;
+                }
+                var wood = Patch(new Vector2(0.45f, 1.00f));            // the hall, beside the stair
+                wood.UnionWith(Patch(new Vector2(2.00f, -0.60f)));      // the sitting room, clear of the rug and chairs
+                Assert.IsNotEmpty(wood, "no wood floor sampled");
+                foreach (RoomFixturePlan.Row row in RoomFixturePlan.Rows.Where(r => r.InPrefab == LightStationInteriors.PrefabPath))
+                {
+                    var under = Patch(row.At);
+                    Assert.IsNotEmpty(under, $"{row.Id}: nothing painted under it");
+                    Assert.IsFalse(under.Overlaps(wood), $"{row.Id} at {row.At} stands on the painted wood floor, not the kitchen lino or the bathroom tiles");
+                }
+            }
+            finally { Object.DestroyImmediate(tex); }
+        }
+
         static GameObject Prefab(string path)
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);

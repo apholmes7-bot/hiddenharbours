@@ -585,9 +585,9 @@ namespace HiddenHarbours.App.Editor
 
         /// <summary>The keepers' house's ground floor furniture (the room sheet carries the rug, the mats and what
         /// hangs on the walls). The art's placements (rooms.json), pulled in to the stander's 0.30 m walls; the
-        /// table, its chairs and the dish dresser could not stand in the kitchen as drawn (the table stood 0.48 m from
-        /// the kitchen doorway and closed it), so the table stands in the sitting room's open south-west quarter and
-        /// the dresser is left out.</summary>
+        /// table and its chairs could not stand in the kitchen as drawn (the table stood 0.48 m from the kitchen
+        /// doorway and closed it), so the table stands in the sitting room's open south-west quarter; the dish dresser
+        /// stands in the kitchen's west corner, pulled in off the west wall.</summary>
         public static readonly Furnishing[] LightKeepersGroundFurnishings =
         {
             new Furnishing("oilStove", new Vector2(1.36f, 1.15f), KeepersTurn(90),
@@ -597,6 +597,8 @@ namespace HiddenHarbours.App.Editor
             new Furnishing("logDesk", KeepersLogDeskAt, KeepersTurn(270), "the station log desk under the chart, south wall"),
             new Furnishing("chair", KeepersDeskChair, ChairFacingOffset(KeepersDeskChair, KeepersLogDeskAt), "the log desk's chair"),
             new Furnishing("radioTable", new Vector2(3.57f, 2.30f), KeepersTurn(270), "the radio-telephone on its table, south wall"),
+            new Furnishing("kitchenDresser", new Vector2(-3.27f, -2.65f), KeepersTurn(180),
+                           "the dish dresser in the kitchen's west corner, its back to the west wall, clear of the fridge"),
             new Furnishing("table", KeepersTableAt, KeepersTurn(90), "the keepers' table, the sitting room's south-west corner"),
             new Furnishing("chair", KeepersTableChairW, ChairFacingOffset(KeepersTableChairW, KeepersTableAt), "a chair at the table's room side"),
             new Furnishing("chair", KeepersTableChairN, ChairFacingOffset(KeepersTableChairN, KeepersTableAt), "a chair at the table's east end"),
@@ -639,6 +641,8 @@ namespace HiddenHarbours.App.Editor
                 new WallRect(KeepersWellX0, KeepersWellX1, KeepersWellY0, KeepersWellY1,
                              "the stairwell and its railing: the hole the flight comes up through. Its west end is " +
                              "open onto the landing, where the flight arrives"),
+                new WallRect(KeepersChimneyX0, KeepersChimneyX1, KeepersChimneyY0, KeepersChimneyY1,
+                             "the chimney stack rising through the north bedroom (the sheet paints it on both storeys)"),
             },
             groundFurnishings: LightKeepersGroundFurnishings,
             groundWalls: new[]
