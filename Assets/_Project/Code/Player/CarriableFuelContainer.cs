@@ -36,7 +36,7 @@ namespace HiddenHarbours.Player
     [RequireComponent(typeof(FuelLevelPresenter))]
     [AddComponentMenu("Hidden Harbours/Carriable Fuel Container")]
     public sealed class CarriableFuelContainer : MonoBehaviour, IInteractable, ICarriable, IMultiActionInteractable,
-                                                 IDeckSetDownItem, ISavedCarriable
+                                                 IDeckSetDownItem, ILaidFlatItem, ISavedCarriable
     {
         [Tooltip("Stable id — the art highlight matches on it, and it is the resolver's LAST tie-break. " +
                  "⚠️ Must be unique among live registrants: two cans sharing an id make the resolver's " +
@@ -318,6 +318,7 @@ namespace HiddenHarbours.Player
             // false, which is the correct answer to "am I in the fisher's hands" when it is not.
             _hands = carrier as CarryHands;
             _deck = null;
+            if (Presenter != null) Presenter.ClearLaid();
             if (_ySort == null) _ySort = GetComponent<YSortSprite>();
             if (_ySort != null) _ySort.enabled = false;
         }
@@ -329,6 +330,7 @@ namespace HiddenHarbours.Player
         public void OnPlaced()
         {
             _deck = null;
+            if (Presenter != null) Presenter.ClearLaid();   // a ground set-down lies flat after this
             if (_ySort == null) _ySort = GetComponent<YSortSprite>();
             if (_ySort != null) _ySort.enabled = true;
             SetDrawnElsewhere(false);   // a can on the ground is drawn: nothing else is hiding it
@@ -386,7 +388,17 @@ namespace HiddenHarbours.Player
 
         /// <summary>The can's baked facing for the heading the deck states (the hull's plus its bearing).</summary>
         public void ShowDeckHeading(float compassDegrees)
-            => ShowFacing(CarryMath.BakedFacingIndex(compassDegrees, BakedFacings));
+        {
+            ShowFacing(CarryMath.BakedFacingIndex(compassDegrees, BakedFacings));
+            LayFlat(compassDegrees);
+        }
+
+        /// <summary>The can lies on its broad face, handles toward <paramref name="compassDegrees"/>. The fill
+        /// presenter owns the picture (one writer on the sprite).</summary>
+        public void LayFlat(float compassDegrees)
+        {
+            if (Presenter != null) Presenter.SetLaid(compassDegrees);
+        }
 
         /// <summary>
         /// Give this instance its stable id — for a spawner, which is the only thing that knows how many
