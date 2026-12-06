@@ -39,7 +39,7 @@ namespace HiddenHarbours.Player
     [AddComponentMenu("Hidden Harbours/Carriable Bucket")]
     public sealed class CarriableBucket : MonoBehaviour,
                                           IInteractable, ICarriable, ICarryAnchored, IHandLoad, IHold, IHandsNeeded, IMultiActionInteractable,
-                                          IDeckSetDownItem, ISavedCarriable
+                                          IDeckSetDownItem, ILaidFlatItem, ISavedCarriable
     {
         [Header("What it holds (rule 6 — a tunable, not a literal)")]
         [Tooltip("How many catch units the pail takes. 20 is the design's clam pail, matched to the belt " +
@@ -177,6 +177,7 @@ namespace HiddenHarbours.Player
         {
             _hands = carrier as CarryHands;
             _deck = null;
+            StandUp();
             ResolveYSort();
             if (_ySort != null) _ySort.enabled = false;
         }
@@ -186,6 +187,7 @@ namespace HiddenHarbours.Player
         public void OnPlaced()
         {
             _deck = null;
+            StandUp();   // a ground set-down lies flat after this
             ResolveYSort();
             if (_ySort != null) _ySort.enabled = true;
             SetDrawnElsewhere(false);   // a pail on the ground is drawn: nothing else is drawing it
@@ -248,7 +250,26 @@ namespace HiddenHarbours.Player
 
         /// <summary>The pail's baked facing for the heading the deck states (the hull's plus its bearing).</summary>
         public void ShowDeckHeading(float compassDegrees)
-            => ShowFacing(CarryMath.BakedFacingIndex(compassDegrees, BakedFacings));
+        {
+            ShowFacing(CarryMath.BakedFacingIndex(compassDegrees, BakedFacings));
+            LayFlat(compassDegrees);
+        }
+
+        // ---- lying flat when set down (ILaidFlatItem) ---------------------------------------------------
+
+        /// <summary>The bucket lies on its side, mouth toward <paramref name="compassDegrees"/>, empty or with
+        /// clams by what it holds. The presenter owns the picture (one writer on the sprite).</summary>
+        public void LayFlat(float compassDegrees)
+        {
+            ResolvePresenter();
+            if (_presenter != null) _presenter.SetLaid(DefId, compassDegrees);
+        }
+
+        private void StandUp()
+        {
+            ResolvePresenter();
+            if (_presenter != null) _presenter.ClearLaid();
+        }
 
         // ---- IInteractable -----------------------------------------------------------------------------
 

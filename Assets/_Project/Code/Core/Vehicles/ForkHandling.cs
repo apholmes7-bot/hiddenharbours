@@ -231,6 +231,19 @@ namespace HiddenHarbours.Core
             => machinePos + Rotate(local, machineHeading);
 
         /// <summary>
+        /// Where a point of a machine's rig is DRAWN relative to her root, given its plan offset
+        /// <paramref name="planOffset"/> (already turned by her heading, metres) and its height
+        /// <paramref name="heightMeters"/> above the ground: her rig camera looks down at
+        /// <paramref name="elevationDeg"/>, so ground depth draws at sin(elevation) and height at
+        /// cos(elevation), the same projection her baked picture uses.
+        /// </summary>
+        public static Vector2 ProjectRigOffset(Vector2 planOffset, float heightMeters, float elevationDeg)
+        {
+            float e = elevationDeg * Mathf.Deg2Rad;
+            return new Vector2(planOffset.x, planOffset.y * Mathf.Sin(e) + heightMeters * Mathf.Cos(e));
+        }
+
+        /// <summary>
         /// Where a load sits against the forks: in the machine's frame, which face the forks are entering,
         /// how far off centre and off square they are, how far in, and the load centre.
         /// <paramref name="heelLocal"/> is the fork heel (the backrest face, centred between the blades) in
