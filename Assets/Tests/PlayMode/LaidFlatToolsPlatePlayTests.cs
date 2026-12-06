@@ -39,7 +39,9 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTearDown]
         public IEnumerator TearDown()
         {
-            if (_out != null && _notes.Count > 0) File.WriteAllLines(Path.Combine(_out, "notes.txt"), _notes);
+            if (_out != null && _notes.Count > 0)
+                File.WriteAllLines(Path.Combine(_out, TestContext.CurrentContext.Test.Name + "-notes.txt"), _notes);
+            _notes.Clear();
             if (_stage != null) yield return _stage.TearDown();
             _stage = null;
             GameServices.Reset();
@@ -172,10 +174,230 @@ namespace HiddenHarbours.Tests.PlayMode
                 placed++;
             }
             _notes.Add($"deck: placed {placed} of {things.Length}; refused {refusals}");
-            yield return _stage.ReFrameOn(deck.transform.position);
-            Vector2 c = deck.transform.position;
+            IBoatHullPresenter hull = deck.GetComponent<BoatHullPresenterHost>()?.Presenter;
+            _notes.Add(hull != null
+                ? $"deck: hull {hull.Variant} drawn heading {hull.DrawnHeadingDegrees():0.#} visual at " +
+                  $"{(hull.Visual != null ? ((Vector2)hull.Visual.position).ToString() : "none")} continuous {hull.SupportsContinuousRock}"
+                : "deck: no hull presenter on the deck host");
+            // Framed on where the things are drawn (their mean), so the plate shows where they really went.
+            Vector2 c = Vector2.zero;
+            for (int i = 0; i < things.Length; i++) c += (Vector2)((Component)things[i]).transform.position;
+            c /= things.Length;
+            yield return _stage.ReFrameOn(c);
             Settle(bucketFill);
             Shoot("deck-0-laid", new Rect(c.x - 4f, c.y - 3f, 8f, 6f), things, names);
+        }
+
+        // ---- the four tools on a freshly skinned dory (the deck set-down plate's fixture) -----------------
+
+        private readonly List<Object> _fixture = new List<Object>();
+
+        private sealed class FrozenClock : IGameClock
+        {
+            public double TotalSeconds { get; set; } = 1000.0;
+            public GameTime Now => new GameTime(TotalSeconds);
+            public Season Season => Season.EarlySpring;
+            public int Year => 1;
+            public int DayIndex => 0;
+            public int DayOfSeason => 1;
+            public Weekday Weekday => Weekday.Monday;
+            public bool IsMarketDay => false;
+            public float HourOfDay => Noon;
+            public float DayFraction => 0.5f;
+            public bool IsPaused { get; set; }
+            public float TimeScale { get; set; } = 1f;
+        }
+
+        private sealed class SeedEnv : IEnvironmentService
+        {
+            public int WorldSeed => 1337;
+            public TideProfile ActiveTideProfile { get; set; }
+            public EnvironmentSample Sample() => new EnvironmentSample(
+                Vector2.zero, Vector2.zero, tideHeight: 0f, HiddenHarbours.Core.SeaState.Calm, visibility: 1f, seaState01: 0f);
+            public float TideHeightAt(double totalSeconds) => 0f;
+            public float WaterLevelAt(double totalSeconds) => 0f;
+        }
+
+        private sealed class FacetService : IHullMeshPresentationService
+        {
+            private readonly IsoFacetHullPresentationService _fittings = new IsoFacetHullPresentationService();
+            public IHullMeshRenderer Install(GameObject host, HullMeshDef def, HullPaintSchemeDef scheme = null)
+            {
+                if (host == null || def == null || !def.IsUsable()) return null;
+                var r = host.GetComponent<IsoFacetHullRenderer>();
+                if (r == null) r = host.AddComponent<IsoFacetHullRenderer>();
+                r.Configure(IsoFacetHullPresentationService.ToSetup(def, scheme));
+                return r;
+            }
+            public IHullPropRenderer AttachProp(GameObject host, HullPropMeshDef def, string slot) => _fittings.AttachProp(host, def, slot);
+            public void DetachProps(GameObject host) => _fittings.DetachProps(host);
+            public void DetachProp(GameObject host, string slot) => _fittings.DetachProp(host, slot);
+            public void Remove(GameObject host) => _fittings.Remove(host);
+        }
+
+        [UnityTest]
+        public IEnumerator Plate_ToolsLyingFlat_OnAFreshDoryDeck_TwoHeadings()
+        {
+            WharfNightStage.RequireAGraphicsDevice();
+            _out = System.Environment.GetEnvironmentVariable(EnvOutput);
+            if (string.IsNullOrEmpty(_out)) Assert.Ignore($"opt-in plate: set {EnvOutput} to an output folder");
+            Directory.CreateDirectory(_out);
+            ToolDef shovelDef = Load<ToolDef>("Assets/_Project/Data/Tools/Shovel.asset");
+            ToolDef rodDef = Load<ToolDef>("Assets/_Project/Data/Tools/Rod.asset");
+            var canDef = Load<FuelContainerDef>("Assets/_Project/Data/FuelContainers/jerry_s20_gas.asset");
+            var visual = Load<BoatVisualDef>("Assets/_Project/Data/Boats/Visuals/DoryIso.asset");
+            GameConfig config = Object.Instantiate(Load<GameConfig>("Assets/_Project/Data/Config/GameConfig.asset"));
+            _fixture.Add(config);
+            Sprite shovelSprite = LoadSprite("Assets/_Project/Art/Sprites/Gear/Shovel.png");
+            Sprite rodSprite = LoadSprite("Assets/_Project/Art/Sprites/Gear/Rod.png");
+
+            IHullMeshPresentationService previous = HullMeshPresentation.Service;
+            try
+            {
+                GameServices.Reset();
+                GameServices.Config = config;
+                GameServices.Clock = new FrozenClock();
+                GameServices.Environment = new SeedEnv();
+                HullMeshPresentation.Service = new FacetService();
+
+                var root = new GameObject("Boat(dory)");
+                _fixture.Add(root);
+                BoatHullSkinner.Apply(root, visual, boat: null,
+                                      new BoatHullSkinner.Options { SkipWaveMotion = true, SkipOars = true });
+                var deck = root.GetComponent<IDeckSetDown>() as DeckSetDownHost;
+                Assert.IsNotNull(deck, "the skinner published a deck host");
+                BoatDeckDef deckDef = BoatDeckAreas.Resolve(root);
+                Assert.IsNotNull(deckDef, "the dory carries deck data");
+                yield return null;
+
+                var things = new List<IDeckSetDownItem>
+                {
+                    FixtureTool("Shovel", shovelDef, shovelSprite),
+                    FixtureTool("Rod", rodDef, rodSprite),
+                };
+#if UNITY_EDITOR
+                GameObject bucketGo = DevBucketBuilder.Place(null, new Vector2(3f, 3f), "container.bucket#laid-dory");
+                _fixture.Add(bucketGo);
+                var bucket = bucketGo.GetComponent<CarriableBucket>();
+                var fill = bucket.GetComponent<BucketFillPresenter>();
+                fill.SetContents(new[] { "clam", "clam", "clam" }, 0.15f);
+                things.Add(bucket);
+#else
+                BucketFillPresenter fill = null;
+#endif
+                var canGo = new GameObject("GasCan");
+                _fixture.Add(canGo);
+                canGo.AddComponent<SpriteRenderer>();
+                var canFill = canGo.AddComponent<FuelLevelPresenter>();
+                canFill.Container = canDef;
+                canFill.Fill = 1f;
+                things.Add(canGo.AddComponent<CarriableFuelContainer>());
+
+                float[] bearings = { 90f, 0f, -45f, 180f };
+                int placed = 0;
+                foreach (Vector3 s in Candidates(deckDef))
+                {
+                    if (placed == things.Count) break;
+                    if (deck.TryPlace(things[placed], s, bearings[placed], null) != DeckSetDownRefusal.None) continue;
+                    _notes.Add($"dory: {things[placed].DefId} at rig {s} bearing {bearings[placed]}");
+                    placed++;
+                }
+                _notes.Add($"dory: placed {placed} of {things.Count}");
+
+                IBoatHullPresenter hull = root.GetComponent<BoatHullPresenterHost>().Presenter;
+                foreach (float heading in new[] { 20f, 200f })
+                {
+                    root.transform.rotation = Quaternion.Euler(0f, 0f, -heading);
+                    for (int i = 0; i < 4; i++) yield return null;
+                    if (fill != null) fill.RebuildNow();
+                    var line = new System.Text.StringBuilder($"dory heading {hull.DrawnHeadingDegrees():0.#}:");
+                    Vector3 mid = Vector3.zero;
+                    foreach (IDeckSetDownItem t in things)
+                    {
+                        SpriteRenderer sr = t.DeckRenderer;
+                        mid += t.Transform.position;
+                        line.Append($" {t.DefId} {(sr.sprite != null ? sr.sprite.name : "NULL")} order {sr.sortingOrder};");
+                    }
+                    _notes.Add(line.ToString());
+                    mid /= things.Count;
+                    ShootFixture(root.transform.position, 8f, $"dory-heading-{heading:0}");
+                    ShootFixture(mid, 4f, $"dory-heading-{heading:0}-close");
+                }
+            }
+            finally
+            {
+                HullMeshPresentation.Service = previous;
+                for (int i = _fixture.Count - 1; i >= 0; i--) if (_fixture[i] != null) Object.DestroyImmediate(_fixture[i]);
+                _fixture.Clear();
+            }
+        }
+
+        private CarriableTool FixtureTool(string name, ToolDef def, Sprite sprite)
+        {
+            var go = new GameObject(name);
+            _fixture.Add(go);
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = sprite;
+            go.AddComponent<YSortSprite>();
+            var tool = go.AddComponent<CarriableTool>();
+            tool.Configure(def, sr, $"{def.Id}#laid-dory");
+            return tool;
+        }
+
+        private void ShootFixture(Vector3 centre, float frameMetres, string name)
+        {
+            int px = Mathf.RoundToInt(frameMetres * PxPerMetre);
+            var rt = new RenderTexture(px, px, 24, RenderTextureFormat.ARGB32) { filterMode = FilterMode.Point };
+            var camGo = new GameObject("PlateCam");
+            var cam = camGo.AddComponent<Camera>();
+            cam.orthographic = true;
+            cam.orthographicSize = frameMetres * 0.5f;
+            cam.nearClipPlane = 1f;
+            cam.farClipPlane = 400f;
+            cam.clearFlags = CameraClearFlags.SolidColor;
+            cam.backgroundColor = new Color(0.20f, 0.32f, 0.38f, 1f);
+            cam.allowHDR = false;
+            cam.allowMSAA = false;
+            cam.targetTexture = rt;
+            cam.transform.position = new Vector3(centre.x, centre.y, -100f);
+            cam.Render();
+
+            RenderTexture prev = RenderTexture.active;
+            RenderTexture.active = rt;
+            var tex = new Texture2D(px, px, TextureFormat.RGBA32, false);
+            tex.ReadPixels(new Rect(0, 0, px, px), 0, 0);
+            tex.Apply();
+            RenderTexture.active = prev;
+            if (QualitySettings.activeColorSpace == ColorSpace.Linear)
+            {
+                Color[] c = tex.GetPixels();
+                for (int i = 0; i < c.Length; i++)
+                {
+                    Color k = c[i];
+                    k.r = Mathf.Clamp01(k.r); k.g = Mathf.Clamp01(k.g); k.b = Mathf.Clamp01(k.b); k.a = 1f;
+                    c[i] = k.gamma;
+                }
+                tex.SetPixels(c);
+                tex.Apply();
+            }
+            File.WriteAllBytes(Path.Combine(_out, name + ".png"), tex.EncodeToPNG());
+
+            var big = new Texture2D(px * CropScale, px * CropScale, TextureFormat.RGBA32, false);
+            Color32[] src = tex.GetPixels32();
+            var dst = new Color32[big.width * big.height];
+            for (int y = 0; y < big.height; y++)
+                for (int x = 0; x < big.width; x++)
+                    dst[y * big.width + x] = src[(y / CropScale) * px + x / CropScale];
+            big.SetPixels32(dst);
+            big.Apply();
+            File.WriteAllBytes(Path.Combine(_out, name + "-4x.png"), big.EncodeToPNG());
+
+            cam.targetTexture = null;
+            rt.Release();
+            Object.DestroyImmediate(rt);
+            Object.DestroyImmediate(tex);
+            Object.DestroyImmediate(big);
+            Object.DestroyImmediate(camGo);
         }
 
         private CarriableTool Tool(string name, ToolDef def, Sprite sprite, Vector2 at)
