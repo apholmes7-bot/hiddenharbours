@@ -650,6 +650,7 @@ namespace HiddenHarbours.Player
             thing.Transform.position = feet;
 
             thing.OnPlaced();
+            if (thing is ILaidFlatItem laid) laid.LayFlat(DrawnHeadingDegrees);   // lies the way he faced
             TakeBackSlung();
             // Where it lands is decided above; its picture follows his hands until the set-down lets go.
             if (settles) BeginSettle(thing, feet);
