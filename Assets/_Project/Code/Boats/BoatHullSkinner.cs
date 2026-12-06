@@ -776,6 +776,9 @@ namespace HiddenHarbours.Boats
             var host = root.GetComponent<BoatHullPresenterHost>();
             if (host == null) host = root.AddComponent<BoatHullPresenterHost>();
             host.Presenter = presenter;
+            // Every skinned hull is a deck things can be set down on (IDeckSetDown). Idempotent across
+            // re-skins: what stands on her deck stays, re-drawn on the new hull from its deck spot.
+            DeckSetDownHost.EnsureOn(root);
         }
 
         /// <summary>
