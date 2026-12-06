@@ -23,10 +23,22 @@ namespace HiddenHarbours.Tests.EditMode
         const int CircleClass = 58, PolygonClass = 60, SpriteClass = 212;
         const float GeometryTolerance = 0.0001f;
         static readonly Regex VectorPattern = new Regex(@"\{x: ([^,]+), y: ([^}]+)\}");
+        static readonly Regex ModificationPattern = new Regex(
+            @"- target: \{fileID: (-?\d+), guid: [0-9a-f]{32}, type: \d+\}\n\s+propertyPath: ([^\n]+)\n\s+value: ([^\n]*)\n\s+objectReference: \{fileID: (-?\d+)");
+        static readonly Regex TransformParentPattern = new Regex(@"(?m)^    m_TransformParent: \{fileID: (-?\d+)\}");
+        static readonly Regex SourcePattern = new Regex(@"fileID: (-?\d+), guid: ([0-9a-f]{32})");
+
+        // The documents the census is reading (the scene, or a building's own prefab), and where that
+        // document's root stands in the world (identity for the scene; the instance's place for a prefab).
         SceneYaml _scene;
+        Matrix4x4 _root = Matrix4x4.identity;
 
         [SetUp]
-        public void ReadCommittedText() => _scene = SceneYaml.Parse(File.ReadAllText(StPetersLayerRefresh.ScenePath));
+        public void ReadCommittedText()
+        {
+            _scene = SceneYaml.Parse(File.ReadAllText(StPetersLayerRefresh.ScenePath));
+            _root = Matrix4x4.identity;
+        }
 
         Doc Owner(Doc component) => _scene.Require(component.FieldRef("m_GameObject"), "component owner");
 
@@ -39,7 +51,7 @@ namespace HiddenHarbours.Tests.EditMode
             Matrix4x4 local = Matrix4x4.TRS(ParseVec3(transform.Field("m_LocalPosition")), rotation,
                 ParseVec3(transform.Field("m_LocalScale")));
             long parent = transform.FieldRef("m_Father");
-            return parent == 0 ? local : WorldMatrix(_scene.Require(parent, "parent transform")) * local;
+            return parent == 0 ? _root * local : WorldMatrix(_scene.Require(parent, "parent transform")) * local;
         }
 
         bool Active(Doc go)
@@ -95,15 +107,88 @@ namespace HiddenHarbours.Tests.EditMode
             float diameter = ParseFloat(foot.Field("m_Radius")) * 2f * Mathf.Max(
                 playerMatrix.MultiplyVector(Vector3.right).magnitude, playerMatrix.MultiplyVector(Vector3.up).magnitude);
             Assert.That(diameter, Is.GreaterThan(0f));
+            long playerTransform = _scene.TransformOf(player).FileId;
 
+            SceneYaml scene = _scene;
+            int fromPrefabs = 0;
             foreach (Doc building in buildings)
+            {
+                if (!building.Stripped)
+                {
+                    Census(building, playerTransform, 0L, diameter);
+                    continue;
+                }
+
+                // A building placed as a prefab instance (the tavern): the scene holds only a stub of its
+                // BuildingInterior, so the census follows it into its prefab and reads the same walls there,
+                // stood where the instance stands.
+                Doc instance = scene.Require(building.FieldRef("m_PrefabInstance"), "the building's prefab instance");
+                Match source = SourcePattern.Match(instance.Field("m_SourcePrefab"));
+                Assert.That(source.Success, Is.True, "the instance names its prefab");
+                string prefabPath = UnityEditor.AssetDatabase.GUIDToAssetPath(source.Groups[2].Value);
+                Assert.That(prefabPath, Is.Not.Empty, "the instance's prefab resolves");
+                SceneYaml prefab = SceneYaml.Parse(File.ReadAllText(prefabPath).Replace("\r\n", "\n"));
+                Match own = SourcePattern.Match(building.Field("m_CorrespondingSourceObject"));
+                Doc inPrefab = prefab.Require(ParseLong(own.Groups[1].Value), prefabPath + " BuildingInterior");
+
+                Doc rootGo = prefab.Docs.Single(d => d.ClassId == 1 && !d.Stripped &&
+                                                     prefab.TransformOf(d).FieldRef("m_Father") == 0);
+                Doc rootTransform = prefab.TransformOf(rootGo);
+                Vector3 position = ParseVec3(rootTransform.Field("m_LocalPosition"));
+                MatchCollection q = Regex.Matches(rootTransform.Field("m_LocalRotation"), @": ([^,}]+)");
+                var rotation = new Quaternion(ParseFloat(q[0].Groups[1].Value), ParseFloat(q[1].Groups[1].Value),
+                    ParseFloat(q[2].Groups[1].Value), ParseFloat(q[3].Groups[1].Value));
+                Vector3 scale = ParseVec3(rootTransform.Field("m_LocalScale"));
+                Matrix4x4 prefabRootLocal = Matrix4x4.TRS(position, rotation, scale);
+                long occupant = 0L;
+                foreach (Match m in ModificationPattern.Matches(instance.Text))
+                {
+                    long target = ParseLong(m.Groups[1].Value);
+                    string path = m.Groups[2].Value.Trim(), value = m.Groups[3].Value.Trim();
+                    Assert.That((path == "m_IsActive" || path == "m_Enabled") && value == "0", Is.False,
+                        prefabPath + ": the instance switches nothing of the building off");
+                    if (target == inPrefab.FileId && path == "_occupant") occupant = ParseLong(m.Groups[4].Value);
+                    if (target != rootTransform.FileId) continue;
+                    if (path == "m_LocalPosition.x") position.x = ParseFloat(value);
+                    else if (path == "m_LocalPosition.y") position.y = ParseFloat(value);
+                    else if (path == "m_LocalPosition.z") position.z = ParseFloat(value);
+                    else if (path == "m_LocalRotation.x") rotation.x = ParseFloat(value);
+                    else if (path == "m_LocalRotation.y") rotation.y = ParseFloat(value);
+                    else if (path == "m_LocalRotation.z") rotation.z = ParseFloat(value);
+                    else if (path == "m_LocalRotation.w") rotation.w = ParseFloat(value);
+                    else if (path.StartsWith("m_LocalScale", StringComparison.Ordinal))
+                        Assert.Fail(prefabPath + ": the census reads an unscaled building instance");
+                }
+
+                Match parentMatch = TransformParentPattern.Match(instance.Text);
+                Assert.That(parentMatch.Success, Is.True, prefabPath + " instance names its parent");
+                Doc parent = scene.Require(ParseLong(parentMatch.Groups[1].Value), "the instance's parent transform");
+                Assert.That(Active(Owner(parent)), Is.True, prefabPath + " stands under an active parent");
+                Matrix4x4 placed = WorldMatrix(parent) * Matrix4x4.TRS(position, rotation, scale);
+
+                _scene = prefab;
+                _root = placed * prefabRootLocal.inverse;
+                try { Census(inPrefab, playerTransform, occupant, diameter); }
+                finally { _scene = scene; _root = Matrix4x4.identity; }
+                fromPrefabs++;
+            }
+            TestContext.WriteLine($"CENSUS TOTAL {buildings.Length} ({fromPrefabs} read from their prefabs)");
+        }
+
+        static long ParseLong(string text) =>
+            long.Parse(text, System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture);
+
+        /// <summary>One building's census, read from whichever documents <see cref="_scene"/> holds.</summary>
+        void Census(Doc building, long playerTransform, long occupantOverride, float diameter)
+        {
             {
                 Doc go = Owner(building);
                 string who = go.Field("m_Name");
                 Assert.That(building.Field("m_Enabled"), Is.EqualTo("1"), who);
                 Assert.That(Active(go), Is.True, who);
                 // A stale explicit occupant would make the real walk test observe another body.
-                Assert.That(building.FieldRef("_occupant"), Is.EqualTo(0L).Or.EqualTo(_scene.TransformOf(player).FileId), who);
+                Assert.That(building.FieldRef("_occupant"), Is.EqualTo(0L).Or.EqualTo(playerTransform), who);
+                Assert.That(occupantOverride, Is.EqualTo(0L).Or.EqualTo(playerTransform), who + " (instance override)");
                 InteriorFootprint floor = Footprint(building);
                 float thickness = ParseFloat(building.Field("_wallThicknessMetres"));
                 float doorway = ParseFloat(building.Field("_doorwayWidthMetres"));
@@ -149,7 +234,6 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.That(unmatched, Is.Empty, who + " the entire perimeter except the doorway is closed");
                 TestContext.WriteLine($"CENSUS {who}: doorway {clearance:F3}m, foot {diameter:F3}m, {colliders.Length} solid walls, room sheet assigned");
             }
-            TestContext.WriteLine($"CENSUS TOTAL {buildings.Length}");
         }
     }
 }

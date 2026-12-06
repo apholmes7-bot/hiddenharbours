@@ -435,6 +435,9 @@ namespace HiddenHarbours.Tests.EditMode
             // its kitchen sink (a WashStationPoint) and fridge (a KitchenStoreFixture) add art and a footprint collider.
             // Basil's dory on the St Peters slip (mend and launch) adds the slip dory: a SlipDory, a DoryMendingStation,
             // a sprite with a YSortSprite and a collider, no nested prefab and no travel component.
+            // The St Peters tavern (owner 2026-12-03) is a seamless-interior shell like the NMC ones: a
+            // BuildingInterior, sprites, YSort, wall colliders, its door, lamps and front, no nested prefab
+            // and no travel component.
             // The creek's three houses for sale (the saltbox on Shore Lane, the centre-gable house, the hip-roof
             // bungalow) are the same kind of shell as the wholesalers: a BuildingInterior, sprites, YSortSprites, wall
             // colliders and a PropertyBoundary on the yard, no nested prefab and no travel component.
@@ -453,6 +456,7 @@ namespace HiddenHarbours.Tests.EditMode
                 "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcHouseCentreGable.prefab",
                 "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcHouseHipBungalow.prefab",
                 "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcHouseShoreLaneSaltbox.prefab",
+                "Assets/_Project/Prefabs/Buildings/StPeters/Tavern.prefab",
                 "Assets/_Project/Prefabs/Decor/IslandYard/IslandYard_FuelShed.prefab",
                 "Assets/_Project/Prefabs/Decor/IslandYard/IslandYard_HenYard.prefab",
                 "Assets/_Project/Prefabs/Decor/IslandYard/IslandYard_KitchenGarden.prefab",

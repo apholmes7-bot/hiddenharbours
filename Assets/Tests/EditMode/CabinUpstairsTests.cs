@@ -385,13 +385,13 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsTrue(up.IsAvailable, "standing downstairs, the way UP is the one on offer");
             Assert.IsFalse(down.IsAvailable, "and the way down is not a thing to act on");
 
-            Assert.IsTrue(up.Climb());
+            Assert.IsTrue(up.Climb(InteractActor.LocalPlayerKey));
             Assert.AreEqual(1, interior.Level);
 
             Assert.IsFalse(up.IsAvailable, "upstairs, it is the other way round");
             Assert.IsTrue(down.IsAvailable);
 
-            Assert.IsTrue(down.Climb());
+            Assert.IsTrue(down.Climb(InteractActor.LocalPlayerKey));
             Assert.AreEqual(0, interior.Level);
         }
 
@@ -421,7 +421,7 @@ namespace HiddenHarbours.Tests.EditMode
                            "downstairs the press must reach the way up, even though the way down is " +
                            "the same distance away — two stairs on one point is the design, not a tie");
 
-            up.Climb();
+            up.Climb(InteractActor.LocalPlayerKey);
             Assert.IsTrue(InteractResolver.TryResolve(Interactables.Active, actor, 120f, out best));
             Assert.AreSame(down, best, "and upstairs it reaches the way down");
         }

@@ -139,7 +139,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
         [UnityTest]
         public IEnumerator EveryHouseInStPeters_Lights_OnItsOwnSheets() =>
-            EveryHouseLights("StPeters", expectedHouses: 9, expectedOthers: 7); // O3 adds bait store, loft and shed; ice house waits. The village pass adds creamSaltbox, harbourGable and whiteGable. The cottage above the Whelps is the ninth house.
+            EveryHouseLights("StPeters", expectedHouses: 10, expectedOthers: 7); // O3 adds bait store, loft and shed; ice house waits. The village pass adds creamSaltbox, harbourGable and whiteGable. The cottage above the Whelps is the ninth house; the tavern is the tenth.
 
         [UnityTest]
         public IEnumerator EveryHouseInNineMileCreek_Lights_OnItsOwnSheets() =>
@@ -232,7 +232,7 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTest]
         public IEnumerator EveryRoomInStPeters_IsDrawnWithItsDoorwayInTheGapItsWallsLeave()
         {
-            const int expectedRooms = 8;   // the village pass adds the rooms of creamSaltbox, harbourGable and whiteGable
+            const int expectedRooms = 9;   // the village pass adds the rooms of creamSaltbox, harbourGable and whiteGable; the tavern's barroom is the ninth
             const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
             FieldInfo shellField = typeof(BuildingInterior).GetField("_shell", Private);
             FieldInfo roomField = typeof(BuildingInterior).GetField("_room", Private);

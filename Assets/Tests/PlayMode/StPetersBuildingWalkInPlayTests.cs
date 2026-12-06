@@ -30,6 +30,9 @@ namespace HiddenHarbours.Tests.PlayMode
         const float Arrive = 0.08f;
         const float StairArrive = 0.005f;
         const float GridMetres = 0.2f;
+        // The route planner's step: fine enough to find a doorway whose clear gap is only a little wider than
+        // his feet (the tavern's staff door behind the bar: 0.9 m for a 0.7 m foot circle).
+        const float PathGridMetres = 0.1f;
         const float Clearance = 0.025f;
         const float StallSeconds = 1.5f;
         const float TourBudgetSeconds = 120f; // simulated time; one load leaves headroom below 3 minutes
@@ -57,6 +60,15 @@ namespace HiddenHarbours.Tests.PlayMode
             public string Step = "entry";
             public Exception Failure;
             public bool Climbed, Completed;
+        }
+
+        // The walk audits floors, not standing: a keeper's private stair (the tavern flat) lets a
+        // friend through, so every stair is walked as one. GameServices.Reset clears it after.
+        sealed class FriendOfAll : IRelationshipService
+        {
+            public RelationshipStage Stage(string a, string b) => RelationshipStage.Friend;
+            public bool Record(in RelationshipEvent e) => false;
+            public int ApplyDay() => 0;
         }
 
         readonly HashSet<GameObject> _residentBefore = new HashSet<GameObject>();
@@ -150,6 +162,7 @@ namespace HiddenHarbours.Tests.PlayMode
             LogAssert.ignoreFailingMessages = false;
             ShellFlow.ContinueGame();
             for (int frame = 0; frame < 4; frame++) yield return null;
+            GameServices.Relationships = new FriendOfAll();   // after the load, which reseeds standing
             Assert.That(ShellFlow.WorldInputBlocked, Is.False);
             Assert.That(GameServices.OpeningCinematicRunning, Is.False, "The arrival must not take the walker");
             _walker = Object.FindObjectsByType<PlayerWalkController>(FindObjectsSortMode.None)
@@ -488,12 +501,35 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Settle();
         }
 
-        List<Vector2> PathToStair(BuildingInterior building, InteriorStair stair) =>
+        List<Vector2> PathToStair(BuildingInterior building, InteriorStair stair)
+        {
             // Reach alone is insufficient: another fixture can be nearer and win the press.
             // Keep every live candidate in the resolver and fail if no clear route selects this stair.
-            FindPath(building, at => Vector2.Distance(at, stair.WorldPosition) <= stair.ReachMeters - Arrive * 1.25f &&
-                InteractResolver.TryResolveNow(new InteractActor(at, Vector2.up, InteractContext.OnFoot),
-                    InteractResolver.DefaultFacingArcDegrees, out IInteractable best) && ReferenceEquals(best, stair));
+            var near = new List<string>();
+            try
+            {
+                return FindPath(building, at =>
+                {
+                    if (Vector2.Distance(at, stair.WorldPosition) > stair.ReachMeters - Arrive * 1.25f) return false;
+                    bool found = InteractResolver.TryResolveNow(new InteractActor(at, Vector2.up, InteractContext.OnFoot),
+                        InteractResolver.DefaultFacingArcDegrees, out IInteractable best);
+                    if (found && ReferenceEquals(best, stair)) return true;
+                    if (near.Count < 3) near.Add($"({at.x:0.00},{at.y:0.00}) picks {(found ? (best as Component)?.name ?? best.ToString() : "nothing")}");
+                    return false;
+                });
+            }
+            catch (AssertionException e) when (near.Count > 0 || e.Message.Contains("foot-clear"))
+            {
+                // What solid stands between the bar and the stair: every collider his feet would meet within
+                // a few metres of the stair, by name and box.
+                string solids = string.Join("; ", Physics2D.OverlapCircleAll(stair.WorldPosition, 4f).Where(Solid)
+                    .Select(c => $"{c.name}[{c.bounds.min.x:0.0},{c.bounds.min.y:0.0}..{c.bounds.max.x:0.0},{c.bounds.max.y:0.0}]")
+                    .Distinct().Take(40));
+                throw new AssertionException($"{e.Message} | stair {stair.Id} at {stair.WorldPosition}, reach " +
+                                             $"{stair.ReachMeters}; in reach but not chosen: {string.Join("; ", near)} | " +
+                                             $"solids near: {solids}");
+            }
+        }
 
         List<Vector2> PathToDoor(BuildingInterior building, Vector2 door) =>
             FindPath(building, at => Vector2.Distance(at, door) < GridMetres && Clear(at, door))
@@ -504,20 +540,24 @@ namespace HiddenHarbours.Tests.PlayMode
             // Small local grid of the CURRENT floor, tested against the live physics geometry.
             // Furniture and walls stay in place. This plans inputs; it never moves the player.
             InteriorFootprint floor = building.FootprintFor(building.Level);
-            int nx = Mathf.CeilToInt(floor.WidthMetres / GridMetres / 2f);
-            int ny = Mathf.CeilToInt(floor.LengthMetres / GridMetres / 2f);
+            int nx = Mathf.CeilToInt(floor.WidthMetres / PathGridMetres / 2f);
+            int ny = Mathf.CeilToInt(floor.LengthMetres / PathGridMetres / 2f);
             var points = new Dictionary<Vector2Int, Vector2>();
             for (int x = -nx; x <= nx; x++)
                 for (int y = -ny; y <= ny; y++)
                 {
-                    Vector2 at = floor.ModelToWorld(new Vector2(x * GridMetres, y * GridMetres));
-                    if (floor.Contains(at, building.WallThicknessMetres) && Clear(at, at)) points.Add(new Vector2Int(x, y), at);
+                    Vector2 at = floor.ModelToWorld(new Vector2(x * PathGridMetres, y * PathGridMetres));
+                    // Inside as the building judges it (BuildingInterior: pivot OR feet on the floor), so a
+                    // passage along the back wall, where his feet are indoors and his head over the wall, counts.
+                    if ((floor.Contains(at, building.WallThicknessMetres) ||
+                         floor.Contains(at + _footOffset, building.WallThicknessMetres)) && Clear(at, at))
+                        points.Add(new Vector2Int(x, y), at);
                 }
             var queue = new Queue<Vector2Int>();
             var previous = new Dictionary<Vector2Int, Vector2Int>();
             var start = new Vector2Int(int.MinValue, int.MinValue);
             foreach (var point in points)
-                if (Vector2.Distance(_body.position, point.Value) < GridMetres * 2f && Clear(_body.position, point.Value))
+                if (Vector2.Distance(_body.position, point.Value) < PathGridMetres * 2f && Clear(_body.position, point.Value))
                 { queue.Enqueue(point.Key); previous.Add(point.Key, start); }
             while (queue.Count > 0)
             {
@@ -538,7 +578,28 @@ namespace HiddenHarbours.Tests.PlayMode
                         queue.Enqueue(next);
                     }
             }
-            Assert.Fail(building.name + " has no foot-clear route on level " + building.Level);
+            // Say what the flood reached, so a failure names the blocker instead of only the building.
+            string seen = string.Join("; ", previous.Keys.Select(k => points[k])
+                .OrderBy(p => -p.y).Take(3).Select(p => $"({p.x:0.00},{p.y:0.00})"));
+            // And what stands on the edge of what it reached: every solid under his feet one step past it.
+            var edge = new Dictionary<string, int>();
+            foreach (Vector2Int k in previous.Keys)
+                for (int dx = -1; dx <= 1; dx++)
+                    for (int dy = -1; dy <= 1; dy++)
+                    {
+                        Vector2Int n = k + new Vector2Int(dx, dy);
+                        if (previous.ContainsKey(n)) continue;
+                        Vector2 at = floor.ModelToWorld(new Vector2(n.x * PathGridMetres, n.y * PathGridMetres));
+                        foreach (Collider2D c in Physics2D.OverlapCircleAll(at + _footOffset, _radius + Clearance).Where(Solid))
+                        {
+                            string key = $"{c.name}@{c.transform.parent?.name}";
+                            edge[key] = edge.TryGetValue(key, out int count) ? count + 1 : 1;
+                        }
+                    }
+            string blockers = string.Join("; ", edge.OrderByDescending(e => e.Value).Take(16).Select(e => $"{e.Key} x{e.Value}"));
+            Assert.Fail($"{building.name} has no foot-clear route on level {building.Level}: " +
+                        $"{points.Count} clear grid points, {previous.Count} reached from {_body.position}; " +
+                        $"northmost reached {seen}; at the edge: {blockers}");
             return null;
         }
 

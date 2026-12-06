@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f54899a1b1f36945962af0d3e6db371, type: 3}
+  m_Name: PropPiece_TavernArmchair
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.PropPieceDef
+  Id: proppiece.tavern_armchair
+  DisplayName: Armchair
+  Layer: raised
+  Sprites:
+  - {fileID: -416367371, guid: b15bc4159e6fc7f41a36e911006b52d2, type: 3}
+  - {fileID: 1546535576, guid: b15bc4159e6fc7f41a36e911006b52d2, type: 3}
+  - {fileID: -1229622487, guid: b15bc4159e6fc7f41a36e911006b52d2, type: 3}
+  - {fileID: -1915804374, guid: b15bc4159e6fc7f41a36e911006b52d2, type: 3}
+  - {fileID: -1018121884, guid: b15bc4159e6fc7f41a36e911006b52d2, type: 3}
+  - {fileID: 753480547, guid: b15bc4159e6fc7f41a36e911006b52d2, type: 3}
+  - {fileID: 230357241, guid: b15bc4159e6fc7f41a36e911006b52d2, type: 3}
+  - {fileID: 275394044, guid: b15bc4159e6fc7f41a36e911006b52d2, type: 3}
+  DirectionStepDegrees: 0
+  PlanLengthMetres: 0
+  HeightMetres: 0.95
+  RunColliderThicknessMetres: 0
+  Colliders:
+  - Points:
+    - {x: -0.36, y: -0.23140353}
+    - {x: 0.36, y: -0.23140353}
+    - {x: 0.36, y: 0.23140353}
+    - {x: -0.36, y: 0.23140353}
+  CastsShadow: 0

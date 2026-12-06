@@ -450,7 +450,7 @@ namespace HiddenHarbours.Tests.World.EditMode
             up.SetLanding(downGo.transform);
             down.SetLanding(upGo.transform);
 
-            Assert.IsTrue(up.Climb());
+            Assert.IsTrue(up.Climb(InteractActor.LocalPlayerKey));
             Assert.AreEqual(1, interior.Level);
             Assert.IsTrue(interior.IsClimbing);
             Assert.AreEqual((Vector2)downGo.transform.position, interior.Climb.Head,
@@ -459,7 +459,7 @@ namespace HiddenHarbours.Tests.World.EditMode
             Assert.AreEqual(downGo.transform.position.x, occupant.position.x, 1e-4f);
             Assert.AreEqual(downGo.transform.position.y, occupant.position.y, 1e-4f);
 
-            Assert.IsTrue(down.Climb());
+            Assert.IsTrue(down.Climb(InteractActor.LocalPlayerKey));
             Assert.AreEqual(0, interior.Level);
             Assert.AreEqual((Vector2)upGo.transform.position, interior.Climb.Head,
                 "and going down ends back at the foot");
@@ -476,7 +476,7 @@ namespace HiddenHarbours.Tests.World.EditMode
             up.Configure(interior, "fixture.test.stair_up", 0, 1, 1.2f, "");
 
             Assert.IsNull(up.Landing);
-            Assert.IsTrue(up.Climb());
+            Assert.IsTrue(up.Climb(InteractActor.LocalPlayerKey));
             Assert.AreEqual(foot.x, interior.Climb.Head.x, 1e-5f);
             Assert.AreEqual(foot.y + interior.UpperLevelY, interior.Climb.Head.y, 1e-5f);
         }
