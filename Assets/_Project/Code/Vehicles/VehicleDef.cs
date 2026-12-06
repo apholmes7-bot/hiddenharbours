@@ -188,6 +188,20 @@ namespace HiddenHarbours.Vehicles
         [Tooltip("Degrees of heading error that mean full lock. Smaller is twitchier.")]
         [Min(0f)] public float RouteSteerGainDegrees = 20f;
 
+        [Header("Implement (pallet forks)")]
+        [Tooltip("The forks she carries (implement.*), or none. With none she is an ordinary machine and " +
+                 "the lift control does nothing.")]
+        public ForkImplementDef Forks;
+
+        [Tooltip("The name of the fork mount on her body: the anchor a body's rig and sidecar publish for the " +
+                 "fork heel. Recorded so a baker can fill ForkMountLocal from the art; a hand-placed value is " +
+                 "used until then.")]
+        public string ForkMountName = "fork_heel";
+
+        [Tooltip("Where the fork heel (the backrest face, centred between the blades) sits on her body, in " +
+                 "her own frame: metres, +y = her nose, +x = her right. The blades run forward from it.")]
+        public Vector2 ForkMountLocal;
+
         [Header("Camera")]
         [Tooltip("How much world the camera shows while driving her, in metres of height. Wider than " +
                  "a boat's default: she covers ground faster than anything else the player controls.")]

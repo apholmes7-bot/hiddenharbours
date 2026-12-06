@@ -244,6 +244,7 @@ namespace HiddenHarbours.Art
 
         private Transform _quad;
         private MeshRenderer _quadRenderer;
+        [System.NonSerialized] private Color _drawnColor;
         private UnityEngine.Rendering.SortingGroup _sortingGroup;   // Sort-as-2D so the mesh beats sprites by order
         private MaterialPropertyBlock _mpb;
         private int _flickerSeed;
@@ -321,6 +322,13 @@ namespace HiddenHarbours.Art
         public float Range { get => _range; set => _range = Mathf.Max(0.01f, value); }
         /// <summary>Light colour.</summary>
         public Color Color { get => _color; set => _color = value; }
+        /// <summary>The colour the lamp's own glass and bloom were last drawn with (the last throttled push).
+        /// Follows <see cref="Color"/> at the next tick, or at once after <see cref="PushLookNow"/>.</summary>
+        public Color DrawnColour => _drawnColor;
+        /// <summary>Push colour, strength and look to the bloom and glass NOW instead of at the next throttled
+        /// tick: a recolour (the lamp palette) shows on the lamp's head the frame it lands, also while the game
+        /// clock or the engine is paused. No allocation.</summary>
+        public void PushLookNow() => Tick();
         /// <summary>Master intensity (pre-gate / pre-flicker).</summary>
         public float Intensity { get => _intensity; set => _intensity = Mathf.Max(0f, value); }
         /// <summary>Local origin offset from this transform (e.g. the bow).</summary>
@@ -670,6 +678,10 @@ namespace HiddenHarbours.Art
 
         private void OnEnable()
         {
+            // A lamp the palette's rules give a type takes that type's colour (LampPalette), so a scene's lamps
+            // change colour by data with no scene edit. Play only: an edit-mode recolour would be saved into the
+            // scene. A PreconfiguredLight on the same object re-stamps its preset after this and applies it again.
+            if (Application.isPlaying) LampPalette.Current.ApplyTo(this, LampType.Unset);
             ApplyQuadEnabled();
             _timer = 0f;
             Tick();   // correct on the first frame
@@ -792,6 +804,7 @@ namespace HiddenHarbours.Art
         /// <summary>Push the (throttled) shape/colour/intensity/gate/flicker tunables to the shared material via the MPB.</summary>
         private void Tick()
         {
+            _drawnColor = _color;
             if (_quadRenderer == null || _mpb == null) return;
 
             float halfAngle = _shape == LightShape.Radial ? 180f : _coneHalfAngle;

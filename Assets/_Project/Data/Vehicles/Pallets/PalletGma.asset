@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00063d8f2d3f478084bf0b6816841039, type: 3}
+  m_Name: PalletGma
+  m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.PalletDef
+  Id: pallet.gma
+  DisplayName: Wooden pallet
+  Carrier: {fileID: 11400000, guid: 30ef830f5dd64b87ac227ddcfffebf26, type: 2}
+  DepthMeters: 1.219
+  WidthMeters: 1.016
+  PocketBottomMeters: 0.016
+  PocketTopMeters: 0.105
+  DeckHeightMeters: 0.14
+  FourWay: 0
