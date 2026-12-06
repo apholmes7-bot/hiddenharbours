@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using HiddenHarbours.Core;
 using HiddenHarbours.Art;
+using HiddenHarbours.Boats;
 
 namespace HiddenHarbours.Player
 {
@@ -70,18 +71,35 @@ namespace HiddenHarbours.Player
                  "bend for a pail you are standing over, not one across the wharf.")]
         [SerializeField, Min(0f)] private float _reachMeters = 1.5f;
 
+        [Header("A container lifted by hand (empty = a pail)")]
+        [Tooltip("A fish tray, a clam tote or a lobster crate: its Def sets the capacity, the hands it needs, " +
+                 "the kind id, the reach and the words, and a CarriedContainerPresenter draws it. Empty = a pail.")]
+        [SerializeField] private DeckContainerDef _container;
+
         // In your hands is in reach BY DEFINITION — the carried tool's constant, for its reason: no
         // hip-offset tuning may ever push a held pail outside its own reach and strand it there.
         private const float HeldReachMeters = 4f;
 
-        // The word in the set-down line. The pail's only name today; a container Def would carry its own.
+        // The word in the set-down line for a pail; a container Def carries its own (its DisplayName).
         private const string BucketWord = "bucket";
 
         private readonly List<CatchItem> _items = new List<CatchItem>();
         private CarryHands _hands;      // cached — Priority reads IsCarried EVERY FRAME (rule 7)
         private YSortSprite _ySort;
         private BucketFillPresenter _presenter;
+        private CarriedContainerPresenter _containerPresenter;
         private string _resolvedId;
+
+        // The words, built once per container kind: the verb labels are read on the offer path every frame,
+        // so nothing may be interpolated there (rule 7).
+        private string _wordsFor;
+        private string _word, _putInLabel, _setDownLabel, _pickUpLabel, _pickedUpLine, _fullLine, _stowLine;
+
+        /// <summary>The container Def this is, or null for a pail.</summary>
+        public DeckContainerDef Container => _container;
+
+        /// <summary>What it weighs now with what is in it, kg, from its Def (0 for a pail, which has no weight data).</summary>
+        public float WeightKg => _container != null ? _container.WeightKgFor(UsedUnits) : 0f;
 
         // ---- IHold ------------------------------------------------------------------------------------
 
@@ -160,6 +178,7 @@ namespace HiddenHarbours.Player
         {
             ResolvePresenter();
             if (_presenter != null) _presenter.SetDirection(facingIndex);
+            if (_containerPresenter != null) _containerPresenter.SetCarrierFacing(facingIndex);
         }
 
         /// <inheritdoc/>
@@ -259,7 +278,8 @@ namespace HiddenHarbours.Player
         public Vector2 WorldPosition => DeckSetDownItems.WorldPosition(_deck, this, transform);
 
         /// <inheritdoc/>
-        public float ReachMeters => IsCarried ? HeldReachMeters : _reachMeters;
+        public float ReachMeters => IsCarried ? HeldReachMeters
+            : (_container != null ? _container.CarryReachMeters : _reachMeters);
 
         /// <summary>
         /// Three rungs, decided by what is in her hands. <see cref="InteractPriority.ToolTarget"/> with a
@@ -288,9 +308,14 @@ namespace HiddenHarbours.Player
         /// action can never disagree. Constant strings: this is read on the OFFER path, every frame there
         /// is a candidate, so nothing may be interpolated here (rule 7).
         /// </summary>
-        public string VerbLabel => HeldCatch() != null
-            ? "Put it in the bucket"
-            : (IsCarried ? "Set the bucket down" : "Pick up the bucket");
+        public string VerbLabel
+        {
+            get
+            {
+                ResolveWords();
+                return HeldCatch() != null ? _putInLabel : (IsCarried ? _setDownLabel : _pickUpLabel);
+            }
+        }
 
         /// <summary>True while this pail is in EITHER hand. Derived from the hands, never stored — a
         /// second copy of "am I carried" is a copy that can disagree.</summary>
@@ -321,8 +346,9 @@ namespace HiddenHarbours.Player
                 return;
             }
 
-            EventBus.Publish(new DevNotice(wasCarried ? CarryMath.SetDownLine(BucketWord, handsFull)
-                                                      : "You pick up the bucket."));
+            ResolveWords();
+            EventBus.Publish(new DevNotice(wasCarried ? CarryMath.SetDownLine(_word, handsFull)
+                                                      : _pickedUpLine));
         }
 
         /// <summary>Move the catch from her hand into this pail, or say why it did not go.</summary>
@@ -331,13 +357,15 @@ namespace HiddenHarbours.Player
             CarriableCatch held = HeldCatch();
             string what = held != null && held.HasItem ? held.Item.DisplayName : "catch";
 
+            ResolveWords();
             if (!_hands.TryGiveCatchTo(this))
             {
-                EventBus.Publish(new DevNotice(BucketStrings.Full));
+                EventBus.Publish(new DevNotice(_fullLine));
                 return;
             }
 
-            EventBus.Publish(new DevNotice($"You drop the {what} in the bucket. " +
+            if (_containerPresenter != null) _containerPresenter.RefreshNow();
+            EventBus.Publish(new DevNotice($"You drop the {what} {_stowLine} " +
                                            $"({UsedUnits}/{CapacityUnits})"));
         }
 
@@ -383,8 +411,6 @@ namespace HiddenHarbours.Player
 
         // ---- the save (v30): found again by its authored id, its catch kept -------------------------
 
-        private void Awake() => SavedCarriableLife.Join(this, gameObject);
-
         private void OnDestroy() => SavedCarriables.Unregister(this);
 
         /// <inheritdoc/>
@@ -427,7 +453,60 @@ namespace HiddenHarbours.Player
             SavedCarriables.Unregister(this);
             _id = id;
             _resolvedId = null;
+            _wordsFor = null;
             SavedCarriables.Register(this);
+        }
+
+        /// <summary>
+        /// Wire a container lifted by hand (a fish tray, a clam tote, a lobster crate) from its Def: the
+        /// capacity, the hands it needs, its kind id and its words all come from the Def, so a tray is a Def
+        /// edit and never a code change. False, and nothing changes, for a Def that is not liftable.
+        /// </summary>
+        public bool ConfigureContainer(DeckContainerDef container, SpriteRenderer renderer, string id)
+        {
+            if (container == null || !container.IsLiftable) return false;
+            _container = container;
+            Configure(container.CarryCapacityUnits, renderer, id, container.Id, container.HandsNeeded);
+            _containerPresenter = null;
+            ResolvePresenter();
+            return true;
+        }
+
+        private void Awake()
+        {
+            // A container placed in a scene or prefab carries only its Def: the numbers follow from it.
+            if (_container != null && _container.IsLiftable)
+            {
+                _capacity = _container.CarryCapacityUnits;
+                _handsNeeded = _container.HandsNeeded;
+                _defId = _container.Id;
+            }
+            SavedCarriableLife.Join(this, gameObject);
+        }
+
+        private void ResolveWords()
+        {
+            string kind = _container != null ? _container.Id : BucketWord;
+            if (ReferenceEquals(_wordsFor, kind)) return;
+            _wordsFor = kind;
+            if (_container == null)
+            {
+                _word = BucketWord;
+                _putInLabel = "Put it in the bucket";
+                _setDownLabel = "Set the bucket down";
+                _pickUpLabel = "Pick up the bucket";
+                _pickedUpLine = "You pick up the bucket.";
+                _fullLine = BucketStrings.Full;
+                _stowLine = "in the bucket.";
+                return;
+            }
+            _word = string.IsNullOrEmpty(_container.DisplayName) ? "container" : _container.DisplayName.ToLowerInvariant();
+            _putInLabel = $"Put it in the {_word}";
+            _setDownLabel = $"Set the {_word} down";
+            _pickUpLabel = $"Pick up the {_word}";
+            _pickedUpLine = $"You pick up the {_word}.";
+            _fullLine = $"The {_word} is full.";
+            _stowLine = $"in the {_word}.";
         }
 
         // The rung for a loose thing, from the hands this object resolves (the one-player census allows only
@@ -453,6 +532,7 @@ namespace HiddenHarbours.Player
         private void ResolvePresenter()
         {
             if (_presenter == null) _presenter = GetComponent<BucketFillPresenter>();
+            if (_containerPresenter == null) _containerPresenter = GetComponent<CarriedContainerPresenter>();
         }
 
         private void ResolveYSort()

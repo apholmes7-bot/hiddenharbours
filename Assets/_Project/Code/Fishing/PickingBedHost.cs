@@ -8,7 +8,8 @@ namespace HiddenHarbours.Fishing
     /// <summary>
     /// <b>The shore's picking beds</b>: one small scene object listing the bed Defs that belong on this
     /// shore. On wake it stands one <see cref="PickingBedSite"/> per bed at the bed's authored position (its
-    /// own local frame is the region frame), each with the bed's stand-in marker sprite. The scene therefore
+    /// own local frame is the region frame), each drawing the bed's own state art (full, part picked, bare;
+    /// <see cref="PickingBedDef.FullSprite"/>) or, without it, the stand-in marker sprite. The scene therefore
     /// carries one host and a list of Def references, never a bed: moving a bed, retuning it or adding one is
     /// a Def edit (rule 2), and the scene patch that places the host never needs to run again for it.
     ///
@@ -103,7 +104,8 @@ namespace HiddenHarbours.Fishing
             {
                 marker = go.GetComponent<SpriteRenderer>();
                 if (marker == null) marker = go.AddComponent<SpriteRenderer>();
-                marker.sprite = bed.MarkerSprite;
+                // The full picture to start; the site swaps in the state for the stock left (or the stand-in).
+                marker.sprite = bed.LookSpriteFor(PickingBedLookState.Full);
                 if (bed.MarkerMaterial != null) marker.sharedMaterial = bed.MarkerMaterial;
                 marker.sortingOrder = bed.MarkerSortingOrderCovered;
             }

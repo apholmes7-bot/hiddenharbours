@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b046c03655e04a4787301ffb1e38b672, type: 3}
+  m_Name: ClamTote
+  m_EditorClassIdentifier: HiddenHarbours.Boats::HiddenHarbours.Boats.DeckContainerDef
+  Id: container.clam_tote
+  DisplayName: Clam tote
+  IceHoursPerUnit: 6
+  LidMeltFactor: 2
+  MaxIceUnits: 4
+  LidReachMeters: 1.2
+  FillSprites: []
+  HandsNeeded: 2
+  CarryCapacityUnits: 60
+  EmptyWeightKg: 2
+  FullWeightKg: 29
+  FullAtOrAboveFraction: 0.75
+  CarryReachMeters: 1.5
+  StandingEmptySprites:
+  - {fileID: -8763649196942704213, guid: 1e3413879794d8ce400be593cd767da5, type: 3}
+  - {fileID: -4100010562144128857, guid: 07ace549cdc09f6dd212e18d57f527e4, type: 3}
+  - {fileID: 2543461078954739377, guid: 951d82da432450fcd70345b0eabd5b1a, type: 3}
+  - {fileID: 4818713259710643051, guid: e107086d7bc7558f1f6ffdc19073d7b2, type: 3}
+  - {fileID: 4863239539531985258, guid: c4502a9d7efec5c9fbee10b29a84f666, type: 3}
+  - {fileID: 1132742466337371541, guid: 882f7df3860fd5804e7e4f8abad84326, type: 3}
+  - {fileID: 3420514524482817070, guid: c41ec65234934956b085c648f30bd292, type: 3}
+  - {fileID: 5144240801407923483, guid: 22cb7e3ab23557808b22ef05e456cea2, type: 3}
+  StandingPartSprites:
+  - {fileID: -7441385343943891766, guid: 6ca09b2cf2c35b0cf026100e53cac02a, type: 3}
+  - {fileID: 1205337403819885345, guid: 13dc19f07b6f31321e4e87873d36c785, type: 3}
+  - {fileID: 333002474604991825, guid: db25ee256fc3516e136652d4a565f578, type: 3}
+  - {fileID: 9075198684905613204, guid: 8a3fa5d201dc3044ccbe47841879104a, type: 3}
+  - {fileID: -3627033923947056530, guid: 2c383e7735bb00b973f8f88ce49b93c9, type: 3}
+  - {fileID: -2891399767316747932, guid: 698ecdeaa2d099ca2c9d7b189972825e, type: 3}
+  - {fileID: 6781953004891112752, guid: b6b7633421ff78b264cd3339af64a557, type: 3}
+  - {fileID: -298818830969634306, guid: a34d751e003aa0404a1da7b9eb4cbf85, type: 3}
+  StandingFullSprites:
+  - {fileID: -2461202677455507482, guid: 761660188cf9f7affd05ba1e665dcfd4, type: 3}
+  - {fileID: 8177541633690058726, guid: 322d190302c3ff62d5500095c396ebf9, type: 3}
+  - {fileID: -6440466019749401906, guid: 5325724bec0d2733662bdff9cd019bf9, type: 3}
+  - {fileID: 5809844663445090361, guid: 4dea00afbdae11af1a0ae7762e774d46, type: 3}
+  - {fileID: -5967412720204127083, guid: e6fd35b0854e217f09c5b2abc95907e5, type: 3}
+  - {fileID: -8601779120564005555, guid: 73dde38f1ffc6ba784a9736b4eae7d06, type: 3}
+  - {fileID: 2165511098063101775, guid: 236f6f2037710bced570ad7635d9c997, type: 3}
+  - {fileID: -333775340644702004, guid: cda91a7afbfc1c6cddb4782e467eeced, type: 3}
+  GripLeftMeters: {x: 0.28, y: 0, z: 0.215}
+  GripRightMeters: {x: -0.28, y: 0, z: 0.215}
