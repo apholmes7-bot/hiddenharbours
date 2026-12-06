@@ -464,8 +464,49 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(def.LampsLitFromHour, Is.GreaterThan(def.OpensHour).And.LessThan(def.ClosesHour),
                         "dusk falls while it is open");
             Assert.That(front.LitFromHour, Is.EqualTo(def.LampsLitFromHour), "the windows light with the lamps");
-            Assert.That(front.Pieces.Any(p => p.Id == "front.windows_lit" && p.NightSprite != null && p.OnlyWhileOpen), Is.True,
-                        "the lit windows, only while open");
+            Assert.That(front.Pieces.Any(p => p.Id == "front.windows_lit" || p.Id == "front.upper_windows_lit"), Is.False,
+                        "no lit-window pictures on the front: the shell's own emitter sheet lights the windows");
+        }
+
+        /// <summary>The shell lights on its own sheets like every house on the rig, emitter and all, and the
+        /// lamps hold that shell so the hours can gate its windows.</summary>
+        [Test]
+        public void TheShell_BindsItsEmitterSheet_AndTheLampsGateIt()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(StPetersTavern.PrefabPath);
+            Assert.That(prefab, Is.Not.Null, StPetersTavern.PrefabPath);
+            var shell = prefab.GetComponent<SpriteRenderer>();
+            var binder = prefab.GetComponent<HiddenHarbours.Art.SpriteLightBinder>();
+            Assert.That(binder, Is.Not.Null, "the shell carries its light binder");
+            Assert.That(binder.HasLightSheet && binder.HasNormalSheet && binder.HasEmitSheet, Is.True,
+                        "mask, normal and emitter are all bound");
+            Assert.That(prefab.GetComponent<TavernLamps>().Shell, Is.SameAs(shell), "the lamps gate the shell's windows");
+        }
+
+        /// <summary>The windows outside are dark outside the tavern's hours and lit inside them: the ground
+        /// floor's rooms with the bar's lamps, the flat's with the flat's.</summary>
+        [TestCase(10f, false, 0f, 0f)]    // morning: shut and light
+        [TestCase(15f, false, 0f, 0f)]    // open, but daylight
+        [TestCase(21f, false, 1f, 1f)]    // open, after dusk
+        [TestCase(23.5f, true, 1f, 1f)]   // open, at night
+        [TestCase(0.5f, true, 0f, 1f)]    // shut at midnight, the keeper still up
+        [TestCase(3f, true, 0f, 0f)]      // shut, the keeper in bed
+        public void TheWindows_AreDarkOutsideTheHours_AndLitInsideThem(float hour, bool skyNight, float ground, float upper)
+        {
+            var go = new GameObject("tavern");
+            try
+            {
+                var shell = go.AddComponent<SpriteRenderer>();
+                var lamps = go.AddComponent<TavernLamps>();
+                lamps.Configure(Def(), new GameObject[0], new GameObject[0], shell);
+                lamps.ApplyHour(hour, skyNight);
+                EmitterSourceGains.Read(shell, out Vector4 low, out Vector4 high);
+                foreach (int s in new[] { EmitterSourceGains.Kitchen, EmitterSourceGains.Parlour, EmitterSourceGains.Hall, EmitterSourceGains.Porch })
+                    Assert.That(EmitterSourceGains.GainOf(s, low, high), Is.EqualTo(ground), $"ground-floor source {s} at {hour}");
+                Assert.That(EmitterSourceGains.GainOf(EmitterSourceGains.Upper, low, high), Is.EqualTo(upper), $"the flat at {hour}");
+                Assert.That(ground == 1f, Is.EqualTo(Def().LampsLitAt(hour, skyNight)), "the ground floor follows the bar's lamps");
+            }
+            finally { Object.DestroyImmediate(go); }
         }
 
         [TestCase(12f, false, false)] [TestCase(19f, false, false)] [TestCase(20.5f, false, true)]

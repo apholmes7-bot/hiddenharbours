@@ -271,14 +271,23 @@ namespace HiddenHarbours.Tests.EditMode
         public void TheFlatIsLit_FromDusk_UntilTheKeeperIsInBed(float hour, bool skyNight, bool lit) =>
             Assert.That(Def().FlatLitAt(hour, skyNight), Is.EqualTo(lit));
 
-        [Test]
-        public void TheFlatsWindowsOutside_GoOutWhenItsLampsDo()
+        [TestCase(21f, false, 1f)] [TestCase(0.5f, true, 1f)] [TestCase(1f, true, 0f)] [TestCase(9f, false, 0f)]
+        public void TheFlatsWindowsOutside_GoOutWhenItsLampsDo(float hour, bool skyNight, float upperGain)
         {
-            var front = AssetDatabase.LoadAssetAtPath<StoreFrontDef>(StPetersTavern.FrontPath);
-            StoreFrontPiece upper = front.Pieces.Single(p => p.Id == "front.upper_windows_lit");
-            Assert.That(upper.NightSprite, Is.Not.Null, "the upper storey has lit windows");
-            Assert.That(upper.OnlyWhileOpen, Is.False, "lit while he is home, open or shut");
-            Assert.That(upper.NightUntilHour, Is.EqualTo(Def().FlatLampsOutHour), "out with the flat's lamps");
+            // The flat's windows are the shell's upper-storey emitters, gated by the flat's own lamps.
+            var go = new GameObject("tavern");
+            try
+            {
+                var shell = go.AddComponent<SpriteRenderer>();
+                var lamps = go.AddComponent<TavernLamps>();
+                lamps.Configure(Def(), new GameObject[0], new GameObject[0], shell);
+                lamps.ApplyHour(hour, skyNight);
+                HiddenHarbours.Core.EmitterSourceGains.Read(shell, out Vector4 low, out Vector4 high);
+                Assert.That(HiddenHarbours.Core.EmitterSourceGains.GainOf(HiddenHarbours.Core.EmitterSourceGains.Upper, low, high),
+                            Is.EqualTo(upperGain), $"the flat's windows at {hour}");
+                Assert.That(upperGain == 1f, Is.EqualTo(Def().FlatLitAt(hour, skyNight)), "the same hours as the flat's lamps");
+            }
+            finally { Object.DestroyImmediate(go); }
         }
 
         // ---- StoreFrontPiece.PutOutAt --------------------------------------------------------------

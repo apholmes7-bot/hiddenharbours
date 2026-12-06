@@ -7965,7 +7965,7 @@ MonoBehaviour:
   _normalSheet: {fileID: 2800000, guid: feb5791fbbe26ee438dde8de34989daf, type: 3}
   _rimGateSheet: {fileID: 0}
   _rimGateChannel: 0
-  _emitSheet: {fileID: 0}
+  _emitSheet: {fileID: 2800000, guid: 5ef1ef8abf9d0c742a7c0f7557bcb60d, type: 3}
 --- !u!114 &6608673940661734461
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8045,6 +8045,7 @@ MonoBehaviour:
   - {fileID: 2240498872929673682}
   - {fileID: 6483493326488489838}
   - {fileID: 660706077189926578}
+  _shell: {fileID: 2595915282860439612}
 --- !u!114 &9040002231128366849
 MonoBehaviour:
   m_ObjectHideFlags: 0

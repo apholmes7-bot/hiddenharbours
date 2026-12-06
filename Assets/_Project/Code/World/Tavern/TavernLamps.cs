@@ -10,6 +10,12 @@ namespace HiddenHarbours.World
     /// draws over the night's darkness the way a lit window pane does, and the glow is a village lamp's own
     /// (built by the prefab builder), so the room reads warm and lit at night with no new lighting system.
     ///
+    /// <para><b>The windows outside.</b> The shell's own emitter sheet lights its windows, as every village
+    /// house's does, but the tavern's hours decide which: the ground floor's rooms (the kitchen, parlour, hall
+    /// and porch sources) glow while the lamps are lit, the upper storey's (the flat) while
+    /// <see cref="TavernDef.FlatLitAt"/>. The gains reach the shader through Core
+    /// (<see cref="EmitterSourceGains"/>); the dark still decides how strongly, as on every other house.</para>
+    ///
     /// <para>Lives on the tavern root (always active); the lamps themselves sit in the room's furniture, which
     /// the building shows only while someone is inside. Looks at the clock every
     /// <see cref="TavernDef.CheckRealSeconds"/>; nothing is saved (rule 5).</para>
@@ -21,6 +27,9 @@ namespace HiddenHarbours.World
         [SerializeField] private GameObject[] _lit = new GameObject[0];
         [Tooltip("What is switched on while the keeper's flat over the barroom is lit (TavernDef.FlatLitAt): its lamps' lit pictures and glows.")]
         [SerializeField] private GameObject[] _flatLit = new GameObject[0];
+        [Tooltip("The tavern's shell, whose emitter sheet lights the windows outside: the ground floor's with the lamps, the flat's with the flat.")]
+        [SerializeField] private SpriteRenderer _shell;
+        private MaterialPropertyBlock _block;
 
         private float _sinceCheck;
         private int _shown = -1;   // -1 not yet decided, 0 out, 1 lit
@@ -41,10 +50,14 @@ namespace HiddenHarbours.World
         /// <summary>True while the flat's lamps are lit.</summary>
         public bool FlatLit => _flatShown == 1;
 
+        /// <summary>The shell whose windows these lamps light.</summary>
+        public SpriteRenderer Shell => _shell;
+
         /// <summary>For the prefab builder and tests.</summary>
-        public void Configure(TavernDef def, GameObject[] lit, GameObject[] flatLit = null)
+        public void Configure(TavernDef def, GameObject[] lit, GameObject[] flatLit = null, SpriteRenderer shell = null)
         {
             _def = def;
+            _shell = shell;
             _lit = lit ?? new GameObject[0];
             _flatLit = flatLit ?? new GameObject[0];
             _shown = -1;
@@ -67,7 +80,19 @@ namespace HiddenHarbours.World
                 _flatShown = flat;
                 Switch(_flatLit, flat == 1);
             }
+            LightTheWindows();
             return want == 1;
+        }
+
+        /// <summary>Writes the shell's window gains for the state just decided: on every check, because the
+        /// write is cheap, comes only with the clock check, and a re-enabled renderer may have lost its block.</summary>
+        private void LightTheWindows()
+        {
+            if (_shell == null) return;
+            _block ??= new MaterialPropertyBlock();
+            EmitterSourceGains.ForStoreys(_shown == 1 ? 1f : 0f, _flatShown == 1 ? 1f : 0f,
+                                          out Vector4 low, out Vector4 high);
+            EmitterSourceGains.Apply(_shell, _block, low, high);
         }
 
         private static void Switch(GameObject[] objects, bool on)

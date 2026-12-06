@@ -23,7 +23,7 @@ namespace HiddenHarbours.App.Editor
     ///
     /// <para><b>The building is the tavern art drop's</b> (<c>docs/art/st-peters-tavern</c>): the grey shingle
     /// shell with its brown roof, red door and porch hood (<see cref="StPetersTavernShell"/>), the TAVERN board
-    /// under two gooseneck lamps and the lit windows on its store front, and the bar counter, back shelf,
+    /// under two gooseneck lamps on its store front, its windows lit on the shell's own emitter sheet by its hours, and the bar counter, back shelf,
     /// stools, round tables and wall lamps inside (<see cref="Furniture"/>), in a barroom baked to the shell's
     /// own footprint (the room kit's <c>stPetersTavern</c>).</para>
     ///
@@ -586,7 +586,7 @@ namespace HiddenHarbours.App.Editor
         // ---- the art ---------------------------------------------------------------------------------
 
         /// <summary>Slice the art drop's sheets: the shell and its light channels with the village kit's slicer,
-        /// the interior pieces and the bench as eight-facing rows, the board and the lit windows as single
+        /// the interior pieces and the bench as eight-facing rows, the board and the delivery door as single
         /// pictures. Re-uses sprite ids by name, so re-running on unchanged art leaves the metas alone.</summary>
         public static void SliceArt()
         {
@@ -601,8 +601,6 @@ namespace HiddenHarbours.App.Editor
             SliceSingle(SignPath, new Vector2(0.5f, 0f));
             SliceSingle(SignNightPath, new Vector2(0.5f, 0f));
             VillageBuildingKit.Entry shell = StPetersTavernShell.Entry();
-            SliceSingle(WindowsLitPath, VillageBuildingKit.NormalizedPivot(shell));
-            SliceSingle(UpperWindowsLitPath, VillageBuildingKit.NormalizedPivot(shell));
             SliceSingle(DeliveryDoorPath, VillageBuildingKit.NormalizedPivot(shell));
             // The drawn partition, stair, stairwell and closet, each pivoted on its anchor (make_tavern_rooms.py).
             foreach (RoomPieceEntry e in ReadRoomPieces().pieces)
@@ -614,9 +612,6 @@ namespace HiddenHarbours.App.Editor
         public const string SignPath = ArtFolder + "/TavernFront_Sign.png";
         public const string SignNightPath = ArtFolder + "/TavernFront_SignNight.png";
         public const string BenchPath = ArtFolder + "/TavernFront_Bench.png";
-        public const string WindowsLitPath = ArtFolder + "/TavernFront_WindowsLit.png";
-        /// <summary>The upper storey's panes lit (make_tavern_lit_windows.py): the keeper's flat after dusk.</summary>
-        public const string UpperWindowsLitPath = ArtFolder + "/TavernFront_UpperWindowsLit.png";
 
         static void SliceSingle(string path, Vector2 pivot)
         {
@@ -681,7 +676,8 @@ namespace HiddenHarbours.App.Editor
                            ?? throw new Refusal($"no {VillageBuildingCatalog.LitMaterialPath}.");
             Texture2D mask = AssetDatabase.LoadAssetAtPath<Texture2D>($"{ArtFolder}/{VillageBuildingKit.StemFor(RoomKey, VillageBuildingKit.Channel.Mask)}.png");
             Texture2D normal = AssetDatabase.LoadAssetAtPath<Texture2D>($"{ArtFolder}/{VillageBuildingKit.StemFor(RoomKey, VillageBuildingKit.Channel.Normal)}.png");
-            if (mask == null || normal == null) throw new Refusal("the tavern shell's light channels are not on disk.");
+            Texture2D emit = AssetDatabase.LoadAssetAtPath<Texture2D>($"{ArtFolder}/{VillageBuildingKit.StemFor(RoomKey, VillageBuildingKit.Channel.Emit)}.png");
+            if (mask == null || normal == null || emit == null) throw new Refusal("the tavern shell's light channels are not on disk.");
             Dictionary<string, PropPieceDef> pieceDefs = WritePieceDefs();
 
             var go = new GameObject(BuildingName);
@@ -692,9 +688,9 @@ namespace HiddenHarbours.App.Editor
                 sr.sortingOrder = VillageBuildingCatalog.SortingOrder;
                 sr.sharedMaterial = lit;
                 go.AddComponent<YSortSprite>();
-                // The house's light response (the mask and the normal), but NOT its emitter: the windows of a
-                // tavern are lit by its own hours (the store front's lit windows), not the village's sunset.
-                go.AddComponent<SpriteLightBinder>().SetSheets(mask, normal);
+                // The house's light response and its emitter, like every house on the rig. Its windows glow on
+                // their own sheet; the tavern's hours decide which storey's (TavernLamps, by light source).
+                go.AddComponent<SpriteLightBinder>().SetSheets(mask, normal, emitSheet: emit);
 
                 // Round 5: the flat over the barroom stands through the island's own upper-level pattern (the
                 // plan named after the room, StPetersInteriors.UpperLevelFor): its stair halves, the stairwell's
@@ -720,7 +716,7 @@ namespace HiddenHarbours.App.Editor
                 int fixtures = StandFlatFixtures(interior, upper);
                 litObjects.Add(StandNightGlass(go.transform, furniture, def));
                 go.AddComponent<TavernDoor>().Configure(def);
-                go.AddComponent<TavernLamps>().Configure(def, litObjects.ToArray(), flatLit.ToArray());
+                go.AddComponent<TavernLamps>().Configure(def, litObjects.ToArray(), flatLit.ToArray(), sr);
                 int gated = GateTheFlat(go, def);
 
                 Directory.CreateDirectory(PrefabFolder);
@@ -1176,8 +1172,7 @@ namespace HiddenHarbours.App.Editor
             finally { Object.DestroyImmediate(source); }
         }
 
-        /// <summary>The front: the board and its two lamps on the wall above the porch hood, the lit windows of
-        /// both storeys over the shell, the backroom's delivery door over the east window with its kegs and a
+        /// <summary>The front: the board and its two lamps on the wall above the porch hood, the backroom's delivery door over the east window with its kegs and a
         /// crate beside it, and the bench by the door. Written onto the front's Def so its pieces are the art
         /// drop's and its dusk hour is the tavern's.</summary>
         static void ConfigureFront(StoreFrontDef front, TavernDef def)
@@ -1189,19 +1184,8 @@ namespace HiddenHarbours.App.Editor
             front.LitFromHour = def.LampsLitFromHour;
             front.Pieces = new List<StoreFrontPiece>
             {
-                new StoreFrontPiece
-                {
-                    Id = "front.windows_lit", Sprite = null, Offset = Vector2.zero, SortingOrder = shellOrder + 1,
-                    OnlyWhileOpen = true, HideWhileInside = true, NightSprite = LoadSprite(WindowsLitPath),
-                },
-                // The flat's windows: lit from dusk whether the bar is open or shut, out when the keeper has gone
-                // to bed (TavernDef.FlatLampsOutHour), as the flat's own lamps are (TavernLamps).
-                new StoreFrontPiece
-                {
-                    Id = "front.upper_windows_lit", Sprite = null, Offset = Vector2.zero, SortingOrder = shellOrder + 1,
-                    HideWhileInside = true, NightSprite = LoadSprite(UpperWindowsLitPath),
-                    NightUntilHour = def.FlatLampsOutHour,
-                },
+                // No lit-window pictures: the shell's own emitter sheet lights both storeys' windows, gated by the
+                // tavern's hours (TavernLamps), so a second picture over them would only double the glow.
                 // The backroom's street door for deliveries, drawn over the facade's east ground window at the
                 // shell's own size and pivot (make_tavern_rooms.py). A picture on the wall: the house has one
                 // doorway, the front door, and this one is staff's, so it does not open.

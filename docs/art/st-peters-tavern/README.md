@@ -38,6 +38,11 @@ scene, prefab, Def asset or C#.
   the door hood (rows 283-306 of the door-facing cell), so the board and its lamps sit **on the wall**, over the door,
   never floating. Weathered grey shingle, a patched brown roof, a red door, a stovepipe for the taproom stove.
 - **Props** come from the interior prop rig (`docs/art/rigs/interiorPropRig.js`), baked as `InteriorRigBaker` does.
+- **Windows at night.** The shell's `_emit` sheet lights the windows in the game, bound like every village house's.
+  The tavern's hours pick which storey glows by the byte's source: the ground floor's sources (kitchen, parlour, hall,
+  porch) while the bar's lamps are lit, the upper storey's (3) while the flat is lit. `TavernFront_WindowsLit.png` and
+  `TavernFront_UpperWindowsLit.png` (`make_tavern_lit_windows.py`) are no longer used by the store front; the two
+  pictures over the emitter would have doubled the glow.
 - **Flat tones (re-baked after the 12-05 ruling).** The house rig, the room kit and the prop rig now draw flat stepped
   tones by default: no ordered dither, no speckle, and the near-black keyline becomes a ring one step darker than the
   surface it borders. The shell, both room sheets and nine prop sheets were re-baked from them verbatim; sizes, rects,

@@ -22,36 +22,6 @@ MonoBehaviour:
   LitFromHour: 20.5
   Material: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
   Pieces:
-  - Id: front.windows_lit
-    Sprite: {fileID: 0}
-    Offset: {x: 0, y: 0}
-    SortingOrder: 1168
-    OnlyWhileOpen: 1
-    HideWhileInside: 1
-    Glows: 0
-    GlowOffset: {x: 0, y: 0}
-    GlowColor: {r: 1, g: 0.84, b: 0.58, a: 1}
-    GlowRangeMetres: 1.25
-    GlowIntensity: 1
-    NightSprite: {fileID: 21300000, guid: ecf44d65bb9f4fd19988097f53a3fb33, type: 3}
-    GlowsOnlyWhileOpen: 0
-    NightOnlyWhileOpen: 0
-    NightUntilHour: 0
-  - Id: front.upper_windows_lit
-    Sprite: {fileID: 0}
-    Offset: {x: 0, y: 0}
-    SortingOrder: 1168
-    OnlyWhileOpen: 0
-    HideWhileInside: 1
-    Glows: 0
-    GlowOffset: {x: 0, y: 0}
-    GlowColor: {r: 1, g: 0.84, b: 0.58, a: 1}
-    GlowRangeMetres: 1.25
-    GlowIntensity: 1
-    NightSprite: {fileID: 21300000, guid: 0a4aacccea7f6c946a23197aa68e498f, type: 3}
-    GlowsOnlyWhileOpen: 0
-    NightOnlyWhileOpen: 0
-    NightUntilHour: 0.75
   - Id: front.delivery_door
     Sprite: {fileID: 21300000, guid: 638a3d838a745fc428a848574f3e97d3, type: 3}
     Offset: {x: 0, y: 0}
