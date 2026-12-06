@@ -19,6 +19,7 @@ MonoBehaviour:
   RigPaint: sterling
   RigTrim: chrome
   RigWeather: 0.2
+  RigPaintRamp: []
   Ramps:
   - Colors:
     - serializedVersion: 2

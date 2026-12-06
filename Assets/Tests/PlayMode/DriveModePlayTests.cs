@@ -393,6 +393,96 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.That(switcher.Mode, Is.EqualTo(ControlMode.Driving),
                 "the verb acted but nobody took the wheel — the request/subscription seam broke.");
         }
+
+        /// <summary>
+        /// The first car, end to end through the SHIPPED assets: the sedan parked as a builder parks a
+        /// truck, the player at her real driver's door, the one interact verb takes the wheel, a held
+        /// throttle drives her forward along her own nose, the brake stops her, and getting out gives
+        /// the walk back beside her. Distances are hers (a fraction of the run asked), never a tuned speed.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator TheShippedSedanIsEnteredDrivenForwardAndLeft()
+        {
+            const float RunMetres = 8f;
+            const int MaxSteps = 1500;
+            var shipped = UnityEditor.AssetDatabase.LoadAssetAtPath<VehicleDef>(
+                "Assets/_Project/Data/Vehicles/Sedan4Door.asset");
+            Assert.IsNotNull(shipped, "the shipped sedan def is missing from Data/Vehicles.");
+            Assert.IsNotNull(shipped.Mesh, "the shipped sedan def carries no mesh asset.");
+            Assert.IsTrue(shipped.IsUsable(), "the shipped sedan def fails IsUsable.");
+            Assert.AreNotEqual(Vector2.zero, shipped.Mesh.DriveDoorLocal, "the sedan publishes no driver's door.");
+            Assert.That(shipped.Mesh.DriveDoorLocal.x, Is.LessThan(0f), "left-hand drive: her door is on the street side.");
+
+            var carGo = new GameObject("SedanParked", typeof(Rigidbody2D));
+            _spawned.Add(carGo);
+            carGo.transform.position = new Vector3(3f, -2f, 0f);
+            carGo.GetComponent<Rigidbody2D>().gravityScale = 0f;
+            var parked = carGo.AddComponent<HiddenHarbours.Vehicles.ParkedVehicle>();
+            parked.Configure(shipped, drivable: true);
+            yield return null;
+
+            var door = carGo.GetComponent<HiddenHarbours.Vehicles.VehicleDoor>();
+            var controller = carGo.GetComponent<VehicleController>();
+            Assert.IsNotNull(door, "the parked sedan grew no door at play.");
+            Assert.IsNotNull(controller, "the parked sedan has no controller.");
+            Assert.IsTrue(door.IsDrivable, "her door reports NOT drivable with the shipped assets.");
+
+            var playerGo = new GameObject("Player", typeof(SpriteRenderer), typeof(Rigidbody2D));
+            _spawned.Add(playerGo);
+            playerGo.transform.position = door.DoorWorldPosition;
+            var walk = playerGo.AddComponent<PlayerWalkController>();
+            var switcherGo = new GameObject("Switcher");
+            _spawned.Add(switcherGo);
+            var switcher = switcherGo.AddComponent<ControlSwitcher>();
+            switcher.Configure(walk, null, null, null, 0f, null);
+            var held = new HeldDriveInput();
+            switcher.ConfigureDriveInput(held);
+            if (ShellFlow.WorldInputBlocked) ShellFlow.Reset();
+            yield return null;
+
+            var actor = new InteractActor(playerGo.transform.position, Vector2.zero, InteractContext.OnFoot);
+            Assert.IsTrue(InteractVerb.TryPerform(actor, 180f), "standing on the sedan's door point, the verb resolved nothing.");
+            yield return null;
+            Assert.That(switcher.Mode, Is.EqualTo(ControlMode.Driving), "the verb acted but nobody took the sedan's wheel.");
+            Assert.That(switcher.DrivenSeat, Is.SameAs(door), "the wheel taken is not the sedan's.");
+
+            Vector2 start = carGo.transform.position;
+            Vector2 nose = carGo.transform.up;
+            float odometer = controller.OdometerMeters;
+            held.Set(1f, 0f, false);
+            int steps = 0;
+            while (controller.OdometerMeters - odometer < RunMetres && steps < MaxSteps)
+            {
+                steps++;
+                yield return new WaitForFixedUpdate();
+            }
+            held.Set(0f, 0f, true);
+            int braking = 0;
+            while (Mathf.Abs(controller.SpeedMetersPerSecond) > 0.02f && braking < MaxSteps)
+            {
+                braking++;
+                yield return new WaitForFixedUpdate();
+            }
+            held.Release();
+            yield return null;
+
+            Vector2 moved = (Vector2)carGo.transform.position - start;
+            Debug.Log($"[sedan-drive] {steps} steps on the throttle, {braking} on the brake; moved {moved.magnitude:0.##} m " +
+                      $"(along the nose {Vector2.Dot(moved, nose):0.##} m), at rest {controller.SpeedMetersPerSecond:0.###} m/s.");
+            Assert.That(controller.OdometerMeters - odometer, Is.GreaterThanOrEqualTo(RunMetres),
+                "the sedan did not cover the run under a held throttle.");
+            Assert.That(Vector2.Dot(moved, nose), Is.GreaterThan(RunMetres * 0.9f), "she did not go forward along her own nose.");
+            Assert.That(Mathf.Abs(controller.SpeedMetersPerSecond), Is.LessThanOrEqualTo(0.02f), "the brake did not stop her.");
+            Assert.That(Vector2.Distance(playerGo.transform.position, carGo.transform.position), Is.LessThanOrEqualTo(1e-3f),
+                "the driver was not carried with the car.");
+
+            Assert.IsTrue(switcher.LeaveDriving(), "getting out of the sedan was refused.");
+            yield return null;
+            Assert.That(switcher.Mode, Is.EqualTo(ControlMode.OnFoot), "getting out did not give the walk back.");
+            Assert.IsTrue(walk.enabled, "the walk is still frozen after getting out of the sedan.");
+            float fromCar = Vector2.Distance(playerGo.transform.position, carGo.transform.position);
+            Assert.That(fromCar, Is.GreaterThan(0.5f), "the player got out inside the car body.");
+        }
 #endif
     }
 }

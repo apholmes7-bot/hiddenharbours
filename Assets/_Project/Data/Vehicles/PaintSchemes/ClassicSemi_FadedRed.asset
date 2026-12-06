@@ -19,20 +19,27 @@ MonoBehaviour:
   RigPaint: red
   RigTrim: 
   RigWeather: 0.5
+  RigPaintRamp:
+  - '#4f2725'
+  - '#63322f'
+  - '#7a3f3b'
+  - '#914e49'
+  - '#a8625b'
+  - '#bf786f'
   Ramps:
   - Colors:
     - serializedVersion: 2
-      rgba: 4279375684
+      rgba: 4280756555
     - serializedVersion: 2
-      rgba: 4279770975
+      rgba: 4281349213
     - serializedVersion: 2
-      rgba: 4280363644
+      rgba: 4282204273
     - serializedVersion: 2
-      rgba: 4280890771
+      rgba: 4283059846
     - serializedVersion: 2
-      rgba: 4281681323
+      rgba: 4284178844
     - serializedVersion: 2
-      rgba: 4282866623
+      rgba: 4285494961
     Offset: 0
     _hasDitherWeight: 0
     _ditherWeight: 0
@@ -198,17 +205,17 @@ MonoBehaviour:
     _ditherWeight: 0
   - Colors:
     - serializedVersion: 2
-      rgba: 4279638595
+      rgba: 4280953673
     - serializedVersion: 2
-      rgba: 4280033883
+      rgba: 4281480538
     - serializedVersion: 2
-      rgba: 4280560758
+      rgba: 4282269804
     - serializedVersion: 2
-      rgba: 4281022092
+      rgba: 4283059584
     - serializedVersion: 2
-      rgba: 4281812386
+      rgba: 4284112788
     - serializedVersion: 2
-      rgba: 4282866100
+      rgba: 4285297319
     Offset: 0
     _hasDitherWeight: 0
     _ditherWeight: 0

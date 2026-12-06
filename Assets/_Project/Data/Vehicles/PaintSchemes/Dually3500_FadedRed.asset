@@ -19,20 +19,27 @@ MonoBehaviour:
   RigPaint: red
   RigTrim: 
   RigWeather: 0.62
+  RigPaintRamp:
+  - '#4f2725'
+  - '#63322f'
+  - '#7a3f3b'
+  - '#914e49'
+  - '#a8625b'
+  - '#bf786f'
   Ramps:
   - Colors:
     - serializedVersion: 2
-      rgba: 4279506755
+      rgba: 4280756810
     - serializedVersion: 2
-      rgba: 4279836508
+      rgba: 4281414747
     - serializedVersion: 2
-      rgba: 4280429433
+      rgba: 4282138992
     - serializedVersion: 2
-      rgba: 4281022096
+      rgba: 4283060100
     - serializedVersion: 2
-      rgba: 4281812391
+      rgba: 4284178841
     - serializedVersion: 2
-      rgba: 4282932411
+      rgba: 4285363630
     Offset: 0
     _hasDitherWeight: 0
     _ditherWeight: 0
