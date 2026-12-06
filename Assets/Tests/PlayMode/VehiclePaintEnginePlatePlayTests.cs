@@ -348,6 +348,14 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return ForkMachineCarryingThePallet("Assets/_Project/Data/Vehicles/CompactTractor.asset", "forks_tractor");
         }
 
+        /// <summary>The forklift, laid out as the tractor's: the shipped pallet on her forks, the player in her
+        /// seat, at midday. Plates <c>forks_forklift_noon_native.png</c> / <c>_4x.png</c>.</summary>
+        [UnityTest]
+        public IEnumerator ForkliftCarryingThePallet_WithThePlayerSeated_AtMidday()
+        {
+            yield return ForkMachineCarryingThePallet("Assets/_Project/Data/Vehicles/Forklift.asset", "forks_forklift");
+        }
+
         IEnumerator ForkMachineCarryingThePallet(string defPath, string prefix)
         {
             string dir = System.Environment.GetEnvironmentVariable(EnvDir);

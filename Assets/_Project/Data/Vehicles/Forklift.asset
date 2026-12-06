@@ -48,4 +48,7 @@ MonoBehaviour:
   RouteTurnThrottle: 0.15
   RouteSlowForTurnDegrees: 12
   RouteSteerGainDegrees: 20
+  Forks: {fileID: 11400000, guid: 5dcf5a70cefe4524bad2f88d20e99cc4, type: 2}
+  ForkMountName: fork_heel
+  ForkMountLocal: {x: 0, y: 1.24}
   CameraWorldHeightMeters: 18
