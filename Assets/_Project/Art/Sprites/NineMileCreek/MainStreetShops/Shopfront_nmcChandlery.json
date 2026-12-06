@@ -1,0 +1,156 @@
+{
+  "sheet": "Shopfront_nmcChandlery.png",
+  "rig": "shopfront",
+  "build": "nmcChandlery",
+  "facings": 8,
+  "cols": 7,
+  "rows": 2,
+  "cellW": 540,
+  "cellH": 526,
+  "pivotNote": "cell px from the cell's TOP-LEFT; Unity wants (x/cellW, (cellH-y)/cellH)",
+  "pivotX": 270,
+  "pivotY": 352,
+  "nativeCellW": 1320,
+  "nativeCellH": 1180,
+  "cropX": 390,
+  "cropY": 448,
+  "convention": "CounterClockwise",
+  "conventionNote": "cell i depicts the building turned +45*i degrees, the shop kit's order",
+  "footprintWd": 7.5,
+  "footprintLn": 10,
+  "wallH": 6.29,
+  "floorH": 0.5,
+  "upperFloorZ": 3.94,
+  "ridgeZ": 9.8525,
+  "stackKey": "stacks",
+  "anchors": [
+    {
+      "cell": 0,
+      "door": {
+        "x": 202.8,
+        "y": 236.8973
+      },
+      "sign": {
+        "x": 270,
+        "y": 157.1862
+      },
+      "ridge": {
+        "x": 270,
+        "y": 110.4815
+      },
+      "stacks": []
+    },
+    {
+      "cell": 1,
+      "door": {
+        "x": 335.6195,
+        "y": 236.4765
+      },
+      "sign": {
+        "x": 389.9253,
+        "y": 189.1165
+      },
+      "ridge": {
+        "x": 270,
+        "y": 110.4815
+      },
+      "stacks": []
+    },
+    {
+      "cell": 2,
+      "door": {
+        "x": 430,
+        "y": 296.548
+      },
+      "sign": {
+        "x": 439.6,
+        "y": 266.203
+      },
+      "ridge": {
+        "x": 270,
+        "y": 110.4815
+      },
+      "stacks": []
+    },
+    {
+      "cell": 3,
+      "door": {
+        "x": 430.6547,
+        "y": 381.9227
+      },
+      "sign": {
+        "x": 389.9253,
+        "y": 343.2895
+      },
+      "ridge": {
+        "x": 270,
+        "y": 110.4815
+      },
+      "stacks": []
+    },
+    {
+      "cell": 4,
+      "door": {
+        "x": 337.2,
+        "y": 442.5893
+      },
+      "sign": {
+        "x": 270,
+        "y": 375.2198
+      },
+      "ridge": {
+        "x": 270,
+        "y": 110.4815
+      },
+      "stacks": []
+    },
+    {
+      "cell": 5,
+      "door": {
+        "x": 204.3805,
+        "y": 443.0101
+      },
+      "sign": {
+        "x": 150.0747,
+        "y": 343.2895
+      },
+      "ridge": {
+        "x": 270,
+        "y": 110.4815
+      },
+      "stacks": []
+    },
+    {
+      "cell": 6,
+      "door": {
+        "x": 110,
+        "y": 382.9386
+      },
+      "sign": {
+        "x": 100.4,
+        "y": 266.203
+      },
+      "ridge": {
+        "x": 270,
+        "y": 110.4815
+      },
+      "stacks": []
+    },
+    {
+      "cell": 7,
+      "door": {
+        "x": 109.3453,
+        "y": 297.5639
+      },
+      "sign": {
+        "x": 150.0747,
+        "y": 189.1165
+      },
+      "ridge": {
+        "x": 270,
+        "y": 110.4815
+      },
+      "stacks": []
+    }
+  ]
+}

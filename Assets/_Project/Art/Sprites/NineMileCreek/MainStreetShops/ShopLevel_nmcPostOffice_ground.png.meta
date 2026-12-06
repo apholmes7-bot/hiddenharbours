@@ -1,0 +1,338 @@
+fileFormatVersion: 2
+guid: 48d2661f59ce19f294ff08565800c3cb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6997203339997045892
+    second: ShopLevel_nmcPostOffice_ground_d0
+  - first:
+      213: 5273804117514195441
+    second: ShopLevel_nmcPostOffice_ground_d1
+  - first:
+      213: 3199003865454377190
+    second: ShopLevel_nmcPostOffice_ground_d2
+  - first:
+      213: -7404107278777510810
+    second: ShopLevel_nmcPostOffice_ground_d3
+  - first:
+      213: -1559749609588574822
+    second: ShopLevel_nmcPostOffice_ground_d4
+  - first:
+      213: -5542287089826357928
+    second: ShopLevel_nmcPostOffice_ground_d5
+  - first:
+      213: 2288844939919149471
+    second: ShopLevel_nmcPostOffice_ground_d6
+  - first:
+      213: 1784628942455332428
+    second: ShopLevel_nmcPostOffice_ground_d7
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ShopLevel_nmcPostOffice_ground_d0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 354
+        height: 307
+      alignment: 9
+      pivot: {x: 0.5, y: 0.37459283}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 207c7d57f3372a271501111a86a5b53a
+      internalID: 6997203339997045892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShopLevel_nmcPostOffice_ground_d1
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 0
+        width: 354
+        height: 307
+      alignment: 9
+      pivot: {x: 0.5, y: 0.37459283}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d722466178aba56c0592eb5554b37dd6
+      internalID: 5273804117514195441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShopLevel_nmcPostOffice_ground_d2
+      rect:
+        serializedVersion: 2
+        x: 708
+        y: 0
+        width: 354
+        height: 307
+      alignment: 9
+      pivot: {x: 0.5, y: 0.37459283}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ede3738ac8a9be567f9db66e76a613f
+      internalID: 3199003865454377190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShopLevel_nmcPostOffice_ground_d3
+      rect:
+        serializedVersion: 2
+        x: 1062
+        y: 0
+        width: 354
+        height: 307
+      alignment: 9
+      pivot: {x: 0.5, y: 0.37459283}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3dbf28f269707db60afb1c3eea099dbd
+      internalID: -7404107278777510810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShopLevel_nmcPostOffice_ground_d4
+      rect:
+        serializedVersion: 2
+        x: 1416
+        y: 0
+        width: 354
+        height: 307
+      alignment: 9
+      pivot: {x: 0.5, y: 0.37459283}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e791aa58a28bcaae640e5f4ed36c9c46
+      internalID: -1559749609588574822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShopLevel_nmcPostOffice_ground_d5
+      rect:
+        serializedVersion: 2
+        x: 1770
+        y: 0
+        width: 354
+        height: 307
+      alignment: 9
+      pivot: {x: 0.5, y: 0.37459283}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8097963698843568d11b401621906f1b
+      internalID: -5542287089826357928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShopLevel_nmcPostOffice_ground_d6
+      rect:
+        serializedVersion: 2
+        x: 2124
+        y: 0
+        width: 354
+        height: 307
+      alignment: 9
+      pivot: {x: 0.5, y: 0.37459283}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9aa06c2c0370e6b8b6566cfa0250024c
+      internalID: 2288844939919149471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShopLevel_nmcPostOffice_ground_d7
+      rect:
+        serializedVersion: 2
+        x: 2478
+        y: 0
+        width: 354
+        height: 307
+      alignment: 9
+      pivot: {x: 0.5, y: 0.37459283}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59120ab759c59981b1f0d78269250cb1
+      internalID: 1784628942455332428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 940e584a46a9e4e65e650210dfc04737
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ShopLevel_nmcPostOffice_ground_d0: 6997203339997045892
+      ShopLevel_nmcPostOffice_ground_d1: 5273804117514195441
+      ShopLevel_nmcPostOffice_ground_d2: 3199003865454377190
+      ShopLevel_nmcPostOffice_ground_d3: -7404107278777510810
+      ShopLevel_nmcPostOffice_ground_d4: -1559749609588574822
+      ShopLevel_nmcPostOffice_ground_d5: -5542287089826357928
+      ShopLevel_nmcPostOffice_ground_d6: 2288844939919149471
+      ShopLevel_nmcPostOffice_ground_d7: 1784628942455332428
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

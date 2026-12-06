@@ -1,0 +1,196 @@
+{
+  "sheet": "Shopfront_nmcTideTable.png",
+  "rig": "shopfront",
+  "build": "nmcTideTable",
+  "facings": 8,
+  "cols": 6,
+  "rows": 2,
+  "cellW": 682,
+  "cellH": 589,
+  "pivotNote": "cell px from the cell's TOP-LEFT; Unity wants (x/cellW, (cellH-y)/cellH)",
+  "pivotX": 341,
+  "pivotY": 376,
+  "nativeCellW": 1320,
+  "nativeCellH": 1180,
+  "cropX": 319,
+  "cropY": 424,
+  "convention": "CounterClockwise",
+  "conventionNote": "cell i depicts the building turned +45*i degrees, the shop kit's order",
+  "footprintWd": 9,
+  "footprintLn": 11,
+  "wallH": 6.29,
+  "floorH": 0.5,
+  "upperFloorZ": 3.94,
+  "ridgeZ": 10.115,
+  "stackKey": "stacks",
+  "anchors": [
+    {
+      "cell": 0,
+      "door": {
+        "x": 341,
+        "y": 250.6127
+      },
+      "sign": {
+        "x": 341,
+        "y": 170.9016
+      },
+      "ridge": {
+        "x": 341,
+        "y": 128.0467
+      },
+      "stacks": [
+        {
+          "x": 280.52,
+          "y": 92.5023
+        }
+      ]
+    },
+    {
+      "cell": 1,
+      "door": {
+        "x": 465.4508,
+        "y": 283.7479
+      },
+      "sign": {
+        "x": 472.239,
+        "y": 205.8442
+      },
+      "ridge": {
+        "x": 341,
+        "y": 128.0467
+      },
+      "stacks": [
+        {
+          "x": 298.2342,
+          "y": 65.0129
+        }
+      ]
+    },
+    {
+      "cell": 2,
+      "door": {
+        "x": 517,
+        "y": 363.7433
+      },
+      "sign": {
+        "x": 526.6,
+        "y": 290.203
+      },
+      "ridge": {
+        "x": 341,
+        "y": 128.0467
+      },
+      "stacks": [
+        {
+          "x": 341,
+          "y": 53.6265
+        }
+      ]
+    },
+    {
+      "cell": 3,
+      "door": {
+        "x": 465.4508,
+        "y": 443.7387
+      },
+      "sign": {
+        "x": 472.239,
+        "y": 374.5618
+      },
+      "ridge": {
+        "x": 341,
+        "y": 128.0467
+      },
+      "stacks": [
+        {
+          "x": 383.7658,
+          "y": 65.0129
+        }
+      ]
+    },
+    {
+      "cell": 4,
+      "door": {
+        "x": 341,
+        "y": 476.8739
+      },
+      "sign": {
+        "x": 341,
+        "y": 409.5044
+      },
+      "ridge": {
+        "x": 341,
+        "y": 128.0467
+      },
+      "stacks": [
+        {
+          "x": 401.48,
+          "y": 92.5023
+        }
+      ]
+    },
+    {
+      "cell": 5,
+      "door": {
+        "x": 216.5492,
+        "y": 443.7387
+      },
+      "sign": {
+        "x": 209.761,
+        "y": 374.5618
+      },
+      "ridge": {
+        "x": 341,
+        "y": 128.0467
+      },
+      "stacks": [
+        {
+          "x": 383.7658,
+          "y": 119.9916
+        }
+      ]
+    },
+    {
+      "cell": 6,
+      "door": {
+        "x": 165,
+        "y": 363.7433
+      },
+      "sign": {
+        "x": 155.4,
+        "y": 290.203
+      },
+      "ridge": {
+        "x": 341,
+        "y": 128.0467
+      },
+      "stacks": [
+        {
+          "x": 341,
+          "y": 131.3781
+        }
+      ]
+    },
+    {
+      "cell": 7,
+      "door": {
+        "x": 216.5492,
+        "y": 283.7479
+      },
+      "sign": {
+        "x": 209.761,
+        "y": 205.8442
+      },
+      "ridge": {
+        "x": 341,
+        "y": 128.0467
+      },
+      "stacks": [
+        {
+          "x": 298.2342,
+          "y": 119.9916
+        }
+      ]
+    }
+  ]
+}

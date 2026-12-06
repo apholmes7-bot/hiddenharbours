@@ -1,0 +1,338 @@
+fileFormatVersion: 2
+guid: d4ecf684db010ee0ba2845cd3635aa74
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1329604395613040802
+    second: Shopfront_nmcGrocer_d0
+  - first:
+      213: -2686947874809551657
+    second: Shopfront_nmcGrocer_d1
+  - first:
+      213: 8701582874338791228
+    second: Shopfront_nmcGrocer_d2
+  - first:
+      213: 6076649568712031654
+    second: Shopfront_nmcGrocer_d3
+  - first:
+      213: 2564435910665154826
+    second: Shopfront_nmcGrocer_d4
+  - first:
+      213: -8503828199484726291
+    second: Shopfront_nmcGrocer_d5
+  - first:
+      213: 9067907549165779759
+    second: Shopfront_nmcGrocer_d6
+  - first:
+      213: 7983457907302951532
+    second: Shopfront_nmcGrocer_d7
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Shopfront_nmcGrocer_d0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 515
+        width: 552
+        height: 515
+      alignment: 9
+      pivot: {x: 0.5, y: 0.34563107}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06cc80c7b2b566c71bed6dccfafc4675
+      internalID: 1329604395613040802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shopfront_nmcGrocer_d1
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 515
+        width: 552
+        height: 515
+      alignment: 9
+      pivot: {x: 0.5, y: 0.34563107}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25d42a8d7ceb60f898f918d74aaf55d2
+      internalID: -2686947874809551657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shopfront_nmcGrocer_d2
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 515
+        width: 552
+        height: 515
+      alignment: 9
+      pivot: {x: 0.5, y: 0.34563107}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b20cbf512855aa553ddd8e1f8041694
+      internalID: 8701582874338791228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shopfront_nmcGrocer_d3
+      rect:
+        serializedVersion: 2
+        x: 1656
+        y: 515
+        width: 552
+        height: 515
+      alignment: 9
+      pivot: {x: 0.5, y: 0.34563107}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6945c238e1df8f40eee08afadd288ac
+      internalID: 6076649568712031654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shopfront_nmcGrocer_d4
+      rect:
+        serializedVersion: 2
+        x: 2208
+        y: 515
+        width: 552
+        height: 515
+      alignment: 9
+      pivot: {x: 0.5, y: 0.34563107}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 346e0014b567031de26e8dead27ea76b
+      internalID: 2564435910665154826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shopfront_nmcGrocer_d5
+      rect:
+        serializedVersion: 2
+        x: 2760
+        y: 515
+        width: 552
+        height: 515
+      alignment: 9
+      pivot: {x: 0.5, y: 0.34563107}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33b1d8709e281cab17689832938665db
+      internalID: -8503828199484726291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shopfront_nmcGrocer_d6
+      rect:
+        serializedVersion: 2
+        x: 3312
+        y: 515
+        width: 552
+        height: 515
+      alignment: 9
+      pivot: {x: 0.5, y: 0.34563107}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 552cf413bf3420e840c4d4196bf39ed3
+      internalID: 9067907549165779759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shopfront_nmcGrocer_d7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 552
+        height: 515
+      alignment: 9
+      pivot: {x: 0.5, y: 0.34563107}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9b5165bab68c79f97e18ca225072663
+      internalID: 7983457907302951532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 3c9aef3538091d29c103a0ee5eb651ea
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Shopfront_nmcGrocer_d0: 1329604395613040802
+      Shopfront_nmcGrocer_d1: -2686947874809551657
+      Shopfront_nmcGrocer_d2: 8701582874338791228
+      Shopfront_nmcGrocer_d3: 6076649568712031654
+      Shopfront_nmcGrocer_d4: 2564435910665154826
+      Shopfront_nmcGrocer_d5: -8503828199484726291
+      Shopfront_nmcGrocer_d6: 9067907549165779759
+      Shopfront_nmcGrocer_d7: 7983457907302951532
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
