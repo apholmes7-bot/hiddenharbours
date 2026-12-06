@@ -313,7 +313,7 @@ namespace HiddenHarbours.Tests.Economy
             foreach (string type in new[] { "FuelStationDef", "HomeDef" })
             {
                 var assets = AssetDatabase.FindAssets("t:" + type, new[] { "Assets/_Project/Data" });
-                Assert.AreEqual(type == "FuelStationDef" ? 2 : 8, assets.Length);
+                Assert.AreEqual(type == "FuelStationDef" ? 2 : 10, assets.Length);
                 foreach (string guid in assets)
                 {
                     var asset = new SerializedObject(AssetDatabase.LoadMainAssetAtPath(AssetDatabase.GUIDToAssetPath(guid)));
