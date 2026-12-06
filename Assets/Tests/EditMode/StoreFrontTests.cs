@@ -165,6 +165,36 @@ namespace HiddenHarbours.Tests.EditMode
         /// <summary>A piece with a night picture gets it as a hidden child drawn at the front's night order; it
         /// shows from sunset and goes again at sunrise, and goes in with the wall while he is inside.</summary>
         [Test]
+        public void APieceOnTheWallThatIsOutOnlyWhileOpen_AnswersToBoth_InEitherOrder()
+        {
+            var def = ScriptableObject.CreateInstance<StoreFrontDef>();
+            _made.Add(def);
+            def.OpensHour = 12f;
+            def.ClosesHour = 24f;
+            def.Pieces = new List<StoreFrontPiece>
+            {
+                new StoreFrontPiece { Id = "front.windows_lit", OnlyWhileOpen = true, HideWhileInside = true },
+            };
+            var building = new GameObject("tavern");
+            _made.Add(building);
+            StoreFront front = StoreFront.Build(def, building.transform);
+            GameObject windows = front.transform.Find("front.windows_lit").gameObject;
+
+            front.ApplyHour(9f);
+            front.ApplyInside(true);
+            Assert.That(windows.activeSelf, Is.False, "shut, and he is inside");
+            front.ApplyHour(12f);
+            Assert.That(windows.activeSelf, Is.False, "the door opening never brings back what the wall took away");
+            front.ApplyInside(false);
+            Assert.That(windows.activeSelf, Is.True, "open, and he is outside");
+            front.ApplyHour(0.5f);
+            Assert.That(windows.activeSelf, Is.False, "shut again");
+            front.ApplyInside(true);
+            front.ApplyInside(false);
+            Assert.That(windows.activeSelf, Is.False, "stepping out never brings back what closing put away");
+        }
+
+        [Test]
         public void TheBoardsNightPicture_ShowsFromSunsetToSunrise_OverTheDark_AndGoesInWithTheWall()
         {
             var def = ScriptableObject.CreateInstance<StoreFrontDef>();
@@ -201,6 +231,46 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(night.gameObject.activeInHierarchy, Is.True);
             front.ApplyNight(HiddenHarbours.Core.WatchFaceState.NightAt(6f));
             Assert.That(night.gameObject.activeSelf, Is.False, "06:00: day again");
+        }
+
+        /// <summary>A board whose lamps go out at closing (the tavern's) goes dark with them, in either order of
+        /// the hour and the dark; a board without the flag (the store's) stays lit all night as it always did.</summary>
+        [Test]
+        public void ABoardPutOutWithItsLamps_IsDarkWhileClosed_AndAnOrdinaryBoardStaysLit()
+        {
+            var def = ScriptableObject.CreateInstance<StoreFrontDef>();
+            _made.Add(def);
+            def.OpensHour = 12f;
+            def.ClosesHour = 24f;
+            var tex = new Texture2D(4, 2);
+            _made.Add(tex);
+            Sprite lit = Sprite.Create(tex, new Rect(0, 0, 4, 2), new Vector2(0.5f, 0f), 32f);
+            _made.Add(lit);
+            def.Pieces = new List<StoreFrontPiece>
+            {
+                new StoreFrontPiece { Id = "front.sign", HideWhileInside = true, NightSprite = lit, NightOnlyWhileOpen = true },
+                new StoreFrontPiece { Id = "front.plain_sign", HideWhileInside = true, NightSprite = lit },
+            };
+            var building = new GameObject("tavern");
+            _made.Add(building);
+            StoreFront front = StoreFront.Build(def, building.transform);
+            GameObject board = front.transform.Find("front.sign/front.sign.night").gameObject;
+            GameObject plain = front.transform.Find("front.plain_sign/front.plain_sign.night").gameObject;
+
+            front.ApplyHour(23f);
+            front.ApplyNight(true);
+            Assert.That(board.activeSelf, Is.True, "23:00, open and dark: the board is lit");
+            Assert.That(plain.activeSelf, Is.True);
+            front.ApplyHour(0.5f);
+            Assert.That(board.activeSelf, Is.False, "00:30, shut: out with its lamps");
+            Assert.That(plain.activeSelf, Is.True, "the ordinary board stays lit after closing");
+            front.ApplyNight(false);
+            front.ApplyNight(true);
+            Assert.That(board.activeSelf, Is.False, "the dark coming again never relights a shut board");
+            front.ApplyHour(12f);
+            Assert.That(board.activeSelf, Is.True, "open again (and still dark): lit");
+            front.ApplyNight(false);
+            Assert.That(board.activeSelf, Is.False, "day");
         }
 
         /// <summary>A night picture with an open version wears it while the store is open (its windows lit after

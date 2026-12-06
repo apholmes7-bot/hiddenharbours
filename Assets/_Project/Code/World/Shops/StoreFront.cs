@@ -20,11 +20,16 @@ namespace HiddenHarbours.World
         private readonly List<GameObject> _displays = new List<GameObject>();
         private readonly List<GameObject> _onWall = new List<GameObject>();
         private readonly List<GameObject> _lamps = new List<GameObject>();
+        private readonly List<GameObject> _openLamps = new List<GameObject>();
         private readonly List<GameObject> _nightPictures = new List<GameObject>();
+        private readonly List<GameObject> _nightWhileOpen = new List<GameObject>();
         // Per night picture: its renderer, its shut picture and its open picture (null when it has none).
         private readonly List<(SpriteRenderer renderer, Sprite shut, Sprite open)> _nightSwaps =
             new List<(SpriteRenderer, Sprite, Sprite)>();
         private int _night = -1;   // -1 not yet decided, 0 day, 1 night
+        private readonly List<GameObject> _nightUntil = new List<GameObject>();
+        private readonly List<float> _nightUntilHour = new List<float>();
+        private float _hour = -1f;   // the hour last looked at, for the pictures put out early; -1 not yet
         private BuildingInterior _building;
         private float _sinceCheck;
         private int _shown = -1;   // -1 not yet decided, 0 put away, 1 out
@@ -69,7 +74,12 @@ namespace HiddenHarbours.World
                 if (def.Material != null) sr.sharedMaterial = def.Material;
                 if (piece.OnlyWhileOpen) _displays.Add(go);
                 if (piece.HideWhileInside) _onWall.Add(go);
-                if (piece.Glows) _lamps.Add(Light(go, piece));
+                if (piece.Glows)
+                {
+                    GameObject light = Light(go, piece);
+                    _lamps.Add(light);
+                    if (piece.GlowsOnlyWhileOpen) _openLamps.Add(light);
+                }
                 if (piece.NightSprite != null)
                 {
                     var lit = new GameObject(go.name + ".night");
@@ -79,6 +89,8 @@ namespace HiddenHarbours.World
                     litRenderer.sortingOrder = def.NightSortingOrder;
                     lit.SetActive(false);
                     _nightPictures.Add(lit);
+                    if (piece.NightOnlyWhileOpen) _nightWhileOpen.Add(lit);
+                    if (piece.NightUntilHour > 0f) { _nightUntil.Add(lit); _nightUntilHour.Add(piece.NightUntilHour); }
                     if (piece.NightSpriteWhileOpen != null)
                         _nightSwaps.Add((litRenderer, piece.NightSprite, piece.NightSpriteWhileOpen));
                 }
@@ -95,9 +107,31 @@ namespace HiddenHarbours.World
             int want = night ? 1 : 0;
             if (want == _night) return false;
             _night = want;
-            for (int i = 0; i < _nightPictures.Count; i++)
-                if (_nightPictures[i] != null) _nightPictures[i].SetActive(want == 1);
+            ShowNightPictures();
             return true;
+        }
+
+        /// <summary>Each night picture shows at night; one put out with the lamps (<see
+        /// cref="StoreFrontPiece.NightOnlyWhileOpen"/>) also needs the place open.</summary>
+        private void ShowNightPictures()
+        {
+            for (int i = 0; i < _nightPictures.Count; i++)
+            {
+                GameObject picture = _nightPictures[i];
+                if (picture == null) continue;
+                bool want = _night == 1 && (_shown != 0 || !_nightWhileOpen.Contains(picture));
+                int early = _nightUntil.IndexOf(picture);
+                if (early >= 0 && _hour >= 0f && StoreFrontPiece.PutOutAt(_hour, _nightUntilHour[early])) want = false;
+                if (picture.activeSelf != want) picture.SetActive(want);
+            }
+        }
+
+        /// <summary>Tells the front the hour, for the night pictures put out early in the morning (<see
+        /// cref="StoreFrontPiece.NightUntilHour"/>). Public so a test drives it without a clock.</summary>
+        public void ApplyLateHour(float hourOfDay)
+        {
+            _hour = hourOfDay;
+            if (_nightUntil.Count > 0 && _night != -1) ShowNightPictures();
         }
 
         private static GameObject Light(GameObject lamp, StoreFrontPiece piece)
@@ -127,11 +161,14 @@ namespace HiddenHarbours.World
             if (open == _shown) return false;
             _shown = open;
             for (int i = 0; i < _displays.Count; i++)
-                if (_displays[i] != null) _displays[i].SetActive(open == 1);
+                if (_displays[i] != null) ShowAsDecided(_displays[i]);
+            for (int i = 0; i < _openLamps.Count; i++)
+                if (_openLamps[i] != null) _openLamps[i].SetActive(open == 1);
             // A night picture with an open version wears it while the store is open (windows lit after dark).
             for (int i = 0; i < _nightSwaps.Count; i++)
                 if (_nightSwaps[i].renderer != null)
                     _nightSwaps[i].renderer.sprite = open == 1 ? _nightSwaps[i].open : _nightSwaps[i].shut;
+            if (_nightWhileOpen.Count > 0 && _night != -1) ShowNightPictures();
             return true;
         }
 
@@ -145,6 +182,17 @@ namespace HiddenHarbours.World
             }
         }
 
+        /// <summary>A piece is shown when both rules allow it: a display only while open, a wall piece only
+        /// while the player is outside. A piece that is both (the tavern's lit windows) answers to both, so the
+        /// hour turning never brings back a piece the wall took away, nor stepping out one the hour put away.</summary>
+        private void ShowAsDecided(GameObject piece)
+        {
+            bool open = _shown != 0 || !_displays.Contains(piece);
+            bool outside = _wallShown != 0 || !_onWall.Contains(piece);
+            bool want = open && outside;
+            if (piece.activeSelf != want) piece.SetActive(want);
+        }
+
         /// <summary>Hides the wall pieces while <paramref name="inside"/> and shows them otherwise. Returns true
         /// when that changed anything. Public so a test drives it without an occupant.</summary>
         public bool ApplyInside(bool inside)
@@ -153,7 +201,7 @@ namespace HiddenHarbours.World
             if (shown == _wallShown) return false;
             _wallShown = shown;
             for (int i = 0; i < _onWall.Count; i++)
-                if (_onWall[i] != null) _onWall[i].SetActive(shown == 1);
+                if (_onWall[i] != null) ShowAsDecided(_onWall[i]);
             return true;
         }
 
@@ -180,8 +228,11 @@ namespace HiddenHarbours.World
             if (clock != null)
             {
                 ApplyHour(clock.HourOfDay);
-                // The board is lit over the same hours as the village's windows: the shared sky's sunset to sunrise.
-                if (_nightPictures.Count > 0) ApplyNight(WatchFaceState.NightAt(clock.HourOfDay));
+                if (_nightUntil.Count > 0) ApplyLateHour(clock.HourOfDay);
+                // The board is lit over the same hours as the village's windows (the shared sky's sunset to
+                // sunrise), or from the front's own dusk hour when it names one (the tavern's windows).
+                if (_nightPictures.Count > 0)
+                    ApplyNight(_def.IsLitAt(clock.HourOfDay, WatchFaceState.NightAt(clock.HourOfDay)));
             }
             if (_onWall.Count > 0) ApplyInside(_building != null && _building.IsInside);
         }

@@ -48,8 +48,27 @@ namespace HiddenHarbours.World
         [Tooltip("One line on why the station is here. Authoring note only.")]
         public string Why;
 
+        [Tooltip("Which storey of its Interior this station is on: 0 the ground floor (every station before " +
+                 "storeys), 1 the storey above. Its occupant is drawn only while the player is inside on the same " +
+                 "storey. DERIVED by the builder, like the position, which for an upper storey is where that " +
+                 "storey is drawn.")]
+        [Min(0)] public int Storey;
+
+        [Tooltip("Upper-storey stations only: the way to the stair across the ground floor, walked in order on " +
+                 "the way up (a doorway between rooms, then the stair's foot, which is the LAST point). The walk " +
+                 "in leaves the ground floor at the foot and the walk out comes back to it. DERIVED by the builder.")]
+        public Vector2[] StairApproach;
+
+        [Tooltip("Upper-storey stations only: the head of the stair, where the storey is drawn, where the walk " +
+                 "in arrives upstairs. Between foot and head the climber is on the stair and drawn on neither " +
+                 "storey, as the player's own climb cuts from one floor to the other. DERIVED by the builder.")]
+        public Vector2 StairHead;
+
         /// <summary>True when standing here means being inside a building.</summary>
         public bool Indoors => Interior != null;
+
+        /// <summary>True when this station is up a stair: indoors, above the ground floor.</summary>
+        public bool Upstairs => Interior != null && Storey > 0;
     }
 
     /// <summary>

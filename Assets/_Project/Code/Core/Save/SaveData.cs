@@ -602,6 +602,17 @@ namespace HiddenHarbours.Core
         /// v30 (<see cref="PickingBedRows"/>). Older saves start with none: every bed is full.
         /// </summary>
         public List<PickingBedRow> PickingBeds = new();
+
+        // ---- save v31: moved pallets ----------------------------------------------------------------------
+
+        /// <summary>
+        /// <b>Each pallet the player has moved</b>, one row per pallet, once per world (not per player): its authored
+        /// key, its kind, where it stands and its bearing, and its goods. No lift: a pallet on forks at save time is
+        /// written at the fork point and reloads on the ground there. Written by the pallet on each lift, set-down
+        /// and load and just before a save; taken back on load. Added in v31 (<see cref="PalletRows"/>). Older saves
+        /// start with none: every pallet stands where its scene puts it.
+        /// </summary>
+        public List<PalletRowDto> Pallets = new();
     }
 
     /// <summary>

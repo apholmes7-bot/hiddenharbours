@@ -49,6 +49,29 @@ namespace HiddenHarbours.World
         /// shared sky's hours, <c>WatchFaceState.NightAt</c>). Same size and pivot as <see cref="Sprite"/>.</summary>
         public Sprite NightSprite;
 
+        /// <summary>A lamp that is put out while the place is closed (the tavern's door lamp after midnight).
+        /// Off for every piece authored before it, whose lamps burn all night as they always did.</summary>
+        public bool GlowsOnlyWhileOpen;
+
+        /// <summary>A night picture that is put out with the lamps while the place is closed (the tavern's board
+        /// after midnight): it shows only while open and lit. Off for every piece authored before it, whose
+        /// boards stay lit all night as they always did.</summary>
+        public bool NightOnlyWhileOpen;
+
+        /// <summary>A night picture put out after this early-morning hour (0 to 12) and lit again at the evening:
+        /// a lamp someone carries up to bed and puts out (the tavern keeper's flat over the barroom). 0 = never put
+        /// out early, as every piece authored before it. Out from this hour until <see cref="NoonHour"/>.</summary>
+        [Range(0f, 12f)] public float NightUntilHour;
+
+        /// <summary>Where the morning ends for <see cref="NightUntilHour"/>: a picture put out after midnight stays
+        /// out until noon, so the dark before dawn does not light it again.</summary>
+        public const float NoonHour = 12f;
+
+        /// <summary>True when a night picture with <paramref name="untilHour"/> is put out at
+        /// <paramref name="hourOfDay"/>.</summary>
+        public static bool PutOutAt(float hourOfDay, float untilHour) =>
+            untilHour > 0f && hourOfDay >= untilHour && hourOfDay < NoonHour;
+
         /// <summary>Optional: the lit picture used instead of <see cref="NightSprite"/> while the store is still
         /// open after dark (its windows lit as well as its board). Same size and pivot. Empty = the one night
         /// picture at every hour of the night. Append-only: a front written before it keeps its meaning.</summary>
@@ -95,6 +118,11 @@ namespace HiddenHarbours.World
                  "window pane is, and just under the lamps' own glow (32767).")]
         public int NightSortingOrder = 32765;
 
+        [Tooltip("Optional: the hour (0 to 24) this place lights its lit night pictures (its windows, its board) " +
+                 "before the shared sunset, from dusk. 0 keeps the shared sky's sunset to sunrise, as every front " +
+                 "authored before it does. The pictures still show only while their piece is out.")]
+        [Range(0f, 24f)] public float LitFromHour;
+
         [Tooltip("The material the pieces draw with (the village props' lit sprite material). Optional.")]
         public Material Material;
 
@@ -107,5 +135,13 @@ namespace HiddenHarbours.World
 
         /// <summary>True when this store is open at <paramref name="hourOfDay"/>.</summary>
         public bool IsOpenAt(float hourOfDay) => IsOpenAt(hourOfDay, OpensHour, ClosesHour);
+
+        /// <summary>True when the lit night pictures should show at <paramref name="hourOfDay"/>, given whether
+        /// the shared sky calls it night: night, or past <paramref name="litFromHour"/> when that is set.</summary>
+        public static bool IsLitAt(float hourOfDay, bool skyNight, float litFromHour)
+            => skyNight || (litFromHour > 0f && hourOfDay >= litFromHour);
+
+        /// <summary>True when this front's lit night pictures should show.</summary>
+        public bool IsLitAt(float hourOfDay, bool skyNight) => IsLitAt(hourOfDay, skyNight, LitFromHour);
     }
 }

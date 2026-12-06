@@ -18,8 +18,23 @@ namespace HiddenHarbours.Fishing
         public float UncoveredBelowMetres;
         [Min(0f)] public float ReachMetres;
 
-        [Header("Stand-in look (existing shore-plant art, no bed sprite yet)")]
-        [Tooltip("What marks the bed on the shore. Today an existing wrack sprite: the shellfish are under it.")]
+        [Header("Bed look: the shellfish as they stand, one picture per state")]
+        [Tooltip("The bed with its stock at or above Full At Or Above (of Capacity). Set this and the bed shows " +
+                 "its own art; leave it empty and the stand-in Marker Sprite is drawn instead.")]
+        public Sprite FullSprite;
+        [Tooltip("The bed part picked. Empty falls back to the full picture.")]
+        public Sprite PartPickedSprite;
+        [Tooltip("The bed picked down to spat and litter, at or below Bare At Or Below. Empty falls back to " +
+                 "the part-picked picture, then the full one.")]
+        public Sprite BareSprite;
+        [Tooltip("Fraction of Capacity still on the bed at or above which it shows full.")]
+        [Range(0f, 1f)] public float FullAtOrAboveFraction = 0.75f;
+        [Tooltip("Fraction of Capacity still on the bed at or below which it shows bare. Must be below " +
+                 "Full At Or Above; an empty bed (none left) always reads bare.")]
+        [Range(0f, 1f)] public float BareAtOrBelowFraction = 0.25f;
+
+        [Header("Stand-in look and how the marker sits (used by the bed art too)")]
+        [Tooltip("Stand-in drawn when the bed has no Full Sprite (an existing shore-plant sprite).")]
         public Sprite MarkerSprite;
         [Tooltip("Optional material for the marker. Empty uses the renderer's default sprite material.")]
         public Material MarkerMaterial;
@@ -30,8 +45,34 @@ namespace HiddenHarbours.Fishing
         [Tooltip("Sorting order while the bed is bare.")]
         public int MarkerSortingOrderUncovered;
 
-        /// <summary>True when the bed can be shown: a sprite and a positive, finite scale.</summary>
-        public bool HasMarker => MarkerSprite != null && Positive(MarkerScale);
+        /// <summary>True when the bed draws its own state art rather than the stand-in.</summary>
+        public bool HasStateLook => FullSprite != null;
+
+        /// <summary>True when the bed can be shown: a picture (state art or stand-in) and a positive, finite scale.</summary>
+        public bool HasMarker => (HasStateLook || MarkerSprite != null) && Positive(MarkerScale);
+
+        /// <summary>The thresholds make sense: both in 0..1 and bare strictly below full.</summary>
+        public bool HasValidLookTuning => BareAtOrBelowFraction >= 0f && FullAtOrAboveFraction <= 1f
+            && BareAtOrBelowFraction < FullAtOrAboveFraction;
+
+        /// <summary>Which picture this bed shows with <paramref name="remaining"/> of its stock left.</summary>
+        public PickingBedLookState LookStateFor(int remaining)
+            => PickingBedLook.StateFor(remaining, Capacity, FullAtOrAboveFraction, BareAtOrBelowFraction);
+
+        /// <summary>The picture for a state, falling back toward the full picture, then the stand-in.</summary>
+        public Sprite LookSpriteFor(PickingBedLookState state)
+        {
+            if (!HasStateLook) return MarkerSprite;
+            switch (state)
+            {
+                case PickingBedLookState.Bare:
+                    return BareSprite != null ? BareSprite : PartPickedSprite != null ? PartPickedSprite : FullSprite;
+                case PickingBedLookState.PartPicked:
+                    return PartPickedSprite != null ? PartPickedSprite : FullSprite;
+                default:
+                    return FullSprite;
+            }
+        }
 
         /// <summary>Is the bed bare at this water level? The same strict rule the session applies.</summary>
         public bool IsUncoveredAt(float waterLevelMetres)
