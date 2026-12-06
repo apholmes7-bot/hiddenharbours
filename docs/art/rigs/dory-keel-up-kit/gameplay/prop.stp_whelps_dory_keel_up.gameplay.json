@@ -1,10 +1,10 @@
 {
-  "derivedFromRigSha256": "a760d969e3f28975f308941f3d34ec377ee09bcc28bcb280785f89f51cd72859",
+  "derivedFromRigSha256": "ece926de42537ab4fe784b61a9c9353dd8e69bea0db23af9d7286103268c4278",
   "sourceRigSha256": {
     "docs/art/rigs/doryIsoRig.js": "914d04d167813dc9c4b64bcd58f2eaad779adea441879a087167c51f2d5f2027"
   },
   "schema": "hidden-harbours/dory-keel-up@1",
-  "generatedBy": "DoryKeelUpIso 1.1.0",
+  "generatedBy": "DoryKeelUpIso 1.2.0",
   "key": "doryKeelUp",
   "id": "prop.stp_whelps_dory_keel_up",
   "name": "Upturned dory, mid-repair",
@@ -15,21 +15,22 @@
     "global": "DoryIso",
     "hull": "dory_iso",
     "build": "oars",
-    "scheme": "pine-tar"
+    "scheme": "pine-tar",
+    "weathered": true
   },
   "units": "metres, the prop's own frame: +x right, +y her bow, +z up from the grass; the origin is amidships on the centreline, on the grass (the pivot)",
   "bounds": {
     "x": [
-      -0.98,
-      0.98
+      -0.827,
+      0.827
     ],
     "y": [
-      -2.243,
-      2.281
+      -2.256,
+      2.308
     ],
     "z": [
       0,
-      0.987
+      1.284
     ]
   },
   "layer": "raised",
@@ -41,79 +42,83 @@
       "blocks": "walk",
       "pts": [
         [
-          -0.98,
-          -0.57
+          -0.827,
+          -1.16
         ],
         [
-          -0.966,
-          -0.789
+          -0.816,
+          -1.34
         ],
         [
-          -0.593,
-          -1.733
+          -0.791,
+          -1.759
+        ],
+        [
+          -0.79,
+          -1.779
         ],
         [
           -0.362,
-          -2.241
+          -2.254
         ],
         [
           0.362,
-          -2.241
+          -2.254
         ],
         [
-          0.593,
-          -1.733
+          0.827,
+          -1.68
         ],
         [
-          0.98,
-          -0.67
-        ],
-        [
-          0.979,
-          0.867
-        ],
-        [
-          0.428,
-          1.769
+          0.823,
+          1.394
         ],
         [
           0.072,
-          2.273
+          2.259
         ],
         [
           -0.072,
-          2.273
+          2.259
         ],
         [
-          -0.428,
-          1.769
+          -0.796,
+          1.465
         ],
         [
-          -0.969,
-          0.952
+          -0.797,
+          1.44
         ],
         [
-          -0.979,
-          0.733
+          -0.815,
+          1.02
+        ],
+        [
+          -0.822,
+          0.866
+        ],
+        [
+          -0.823,
+          0.846
         ]
       ]
     }
   ],
   "rest": {
-    "pitchDeg": 1.5997,
-    "lift_m": 0.9823,
-    "cribTop_m": 0.48,
-    "lowestHull_m": 0.0784,
+    "pitchDeg": 0.6243,
+    "lift_m": 1.106,
+    "cribTop_m": 0.505,
+    "lowestHull_m": 0.1648,
     "rail": [
       {
         "crib": "aft",
-        "y": -0.62,
-        "lowestRail_m": 0.48
+        "y": -1.42,
+        "lowestRail_m": 0.505
       },
       {
         "crib": "fwd",
-        "y": 0.8,
-        "lowestRail_m": 0.48
+        "y": 1.12,
+        "lowestRail_m": 0.505
       }
     ]
   },
@@ -155,11 +160,11 @@
     ]
   },
   "cell": {
-    "w": 162,
-    "h": 114,
+    "w": 160,
+    "h": 126,
     "pivot": [
-      81,
-      63
+      80,
+      75
     ],
     "px_per_m": 32,
     "elev_deg": 40,
@@ -176,6 +181,12 @@
     ],
     "convention": "CounterClockwise",
     "bake": "ccw = TRUE, as the dory"
+  },
+  "views": {
+    "broadside": 2,
+    "threeQuarter": 3,
+    "use": 3,
+    "note": "dirs of the turntable; broadside = bow W, threeQuarter = bow SW (toward the camera); use = the one to place"
   },
   "facings": [
     {
@@ -230,36 +241,36 @@
   "anchors": {
     "dir": 4,
     "pivot": [
-      81,
-      63
+      80,
+      75
     ],
     "cribs": [
       {
         "id": "aft",
         "top": [
-          81,
-          38.5
+          80,
+          33.4
         ]
       },
       {
         "id": "fwd",
         "top": [
-          81,
-          67.7
+          80,
+          85.7
         ]
       }
     ],
     "stemHead": [
-      82.4,
-      107.9
+      81.4,
+      117.5
     ],
     "transom": [
-      79.4,
-      11.8
+      78.4,
+      19.6
     ],
     "keelMid": [
-      81,
-      38.9
+      80,
+      47.9
     ]
   },
   "look": {
@@ -267,37 +278,104 @@
     "keyline": false,
     "outlineArm": "{outline:true}",
     "bands": "flat, dith 0 on every material",
-    "groundDressing": "shade + tufts, sprite only; opts.ground === false drops them"
+    "groundDressing": "none by default (the game draws shadows); opts.ground === true draws the 1.1.0 shade + tufts, sprite only",
+    "weathered": "her own scheme: planking WEATHERED, rail, stem, keel batten, skeg and the oak on her rail WEATHERED_TRIM; opts.scheme paints a dory scheme unweathered",
+    "boat": "keel batten + skeg on top, outer stem at her bow, plank seams as bands >= 2 px, the turn of the bilge one tone step, her gunwale one dark edge"
   },
   "tunables": {
     "cribs": [
       {
         "id": "aft",
-        "y": -0.62,
+        "y": -1.42,
         "yawDeg": 3.5
       },
       {
         "id": "fwd",
-        "y": 0.8,
+        "y": 1.12,
         "yawDeg": -2.5
       }
     ],
-    "baulk": {
-      "len": 1.95,
-      "w": 0.22,
-      "h": 0.26
-    },
-    "sleeper": {
-      "len": 0.56,
-      "w": 0.2,
-      "h": 0.22,
-      "x": 0.64
+    "crib": {
+      "courses": [
+        {
+          "along": "foreaft",
+          "len": 0.62,
+          "w": 0.15,
+          "h": 0.125,
+          "at": [
+            -0.735,
+            0.735
+          ]
+        },
+        {
+          "along": "athwart",
+          "len": 1.62,
+          "w": 0.15,
+          "h": 0.125,
+          "at": [
+            -0.21,
+            0.21
+          ]
+        },
+        {
+          "along": "foreaft",
+          "len": 0.62,
+          "w": 0.15,
+          "h": 0.125,
+          "at": [
+            -0.735,
+            0.735
+          ]
+        },
+        {
+          "along": "athwart",
+          "len": 1.62,
+          "w": 0.16,
+          "h": 0.13,
+          "at": [
+            -0.21,
+            0.21
+          ]
+        }
+      ],
+      "sideBias": [
+        -0.1,
+        0,
+        0.1,
+        0.2
+      ]
     },
     "endGrainBias": -0.6,
     "minClear_m": 0.02,
     "restIterations": 48,
-    "restSamples": 9,
-    "lapBias": -1,
+    "restSamples": 13,
+    "bottomBias": 0,
+    "planking": {
+      "gain": 0.75,
+      "bias": 3.15
+    },
+    "seam": {
+      "girth_m": 0.085,
+      "off": -2
+    },
+    "gunwale": {
+      "girth_m": 0.05,
+      "off": -3
+    },
+    "keel": {
+      "halfW_m": 0.045,
+      "depth_m": 0.06,
+      "off": -3
+    },
+    "skeg": {
+      "len_m": 0.9,
+      "depth_m": 0.28
+    },
+    "stem": {
+      "sided_m": 0.075,
+      "moulded_m": 0.06,
+      "off": -2
+    },
     "fresh": [
       {
         "what": "strake",
