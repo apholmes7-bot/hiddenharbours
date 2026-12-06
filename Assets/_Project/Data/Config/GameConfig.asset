@@ -1028,6 +1028,12 @@ MonoBehaviour:
   FigureDeckStandingMaxMetres: 8
   SwimStowsCarriedTools: 1
   CarriedStowModes: 63
+  DeckSetDownMaxShiftMeters: 0.35
+  DeckSetDownFloorToleranceMeters: 0.3
+  DeckSetDownHelmClearanceMeters: 0.55
+  DeckSetDownSpacingMeters: 0.3
+  DeckSetDownKeepFreeOccupantPositions: 2
+  DeckSetDownMaxItemsWithoutOcclusion: 6
   MeshRodInHand: 1
   HeldPropLineWidthPx: 1.5
   MeshCatchInHand: 1
