@@ -173,6 +173,48 @@ namespace HiddenHarbours.Core
         }
 
         /// <summary>
+        /// <b>The planar velocity of a point on a machine that yaws about a FIXED axle</b>, metres per
+        /// second, world frame: <c>v = heading·speed + ω × r</c>, with <c>r</c> running from the fixed
+        /// axle's centre to the point and ω the yaw rate (degrees per second, + = counter-clockwise).
+        ///
+        /// <para>The fixed axle's own centre (r = 0) moves exactly along the heading — the no-slip
+        /// condition of the bicycle model, where <see cref="YawRateDegreesPerSecond"/>'s speed is
+        /// measured. A point BEHIND that axle on a left turn moves to the RIGHT: a rear-steered
+        /// forklift's counterweight swinging out of the turn.</para>
+        /// </summary>
+        /// <param name="headingUnit">Her nose, unit length.</param>
+        /// <param name="speedMetersPerSecond">Signed speed along the nose at the fixed axle.</param>
+        /// <param name="yawRateDegreesPerSecond">Her yaw rate, + = counter-clockwise.</param>
+        /// <param name="fromFixedAxleToPoint">World offset from the fixed axle centre to the point.</param>
+        public static Vector2 VelocityAboutFixedAxle(Vector2 headingUnit, float speedMetersPerSecond,
+                                                     float yawRateDegreesPerSecond,
+                                                     Vector2 fromFixedAxleToPoint)
+        {
+            float w = yawRateDegreesPerSecond * Mathf.Deg2Rad;
+            return headingUnit * speedMetersPerSecond +
+                   new Vector2(-w * fromFixedAxleToPoint.y, w * fromFixedAxleToPoint.x);
+        }
+
+        /// <summary>
+        /// The wheel angles a STEERED pair is drawn at, + = turned left, for a machine whose steering is
+        /// on <paramref name="axle"/>. A front pair takes the Ackermann solve unchanged (bit for bit:
+        /// the same call); a rear pair takes it NEGATED, because turning the machine left means swinging
+        /// the rear wheels' leading edges to the right. Inner and outer stay on the same sides.
+        /// </summary>
+        public static void SteeredPairDegrees(VehicleSteeredAxle axle, float steer, float maxInnerDegrees,
+                                              float wheelbaseMeters, float steeredTrackMeters,
+                                              out float leftDegrees, out float rightDegrees)
+        {
+            AckermannDegrees(steer, maxInnerDegrees, wheelbaseMeters, steeredTrackMeters,
+                             out leftDegrees, out rightDegrees);
+            if (axle == VehicleSteeredAxle.Rear)
+            {
+                leftDegrees = -leftDegrees;
+                rightDegrees = -rightDegrees;
+            }
+        }
+
+        /// <summary>
         /// <b>How far a wheel has rolled, in REVOLUTIONS</b> — the rig's own unit for its
         /// <c>roll</c>/<c>wFL…wRR</c> axes, cyclic with period 1.
         ///
@@ -191,6 +233,24 @@ namespace HiddenHarbours.Core
         {
             if (wheelRadiusMeters <= 0f) return 0f;
             return distanceMeters / (2f * Mathf.PI * wheelRadiusMeters);
+        }
+
+        /// <summary>
+        /// <b>One fitting's roll, in degrees, when it rolls on its OWN radius.</b> The chassis roll is
+        /// solved on <see cref="VehicleMeshDef.WheelRadiusMeters"/> (the driven axle's radius); a wheel
+        /// on a different tyre covers the same ground in a different number of turns, so its angle is
+        /// the chassis angle scaled by <c>chassisRadius / fittingRadius</c>. A tractor's 0.33 m front
+        /// wheel turns 1.7 times for each turn of her 0.56 m rear.
+        ///
+        /// <para><b>A fitting radius of 0 (or less) means "the chassis radius"</b> and returns the
+        /// input unchanged, bit for bit: every vehicle baked before per-axle radii carries 0 there, so
+        /// nothing it draws can move.</para>
+        /// </summary>
+        public static float FittingRollDegrees(float chassisRollDegrees, float chassisRadiusMeters,
+                                               float fittingRadiusMeters)
+        {
+            if (fittingRadiusMeters <= 0f || chassisRadiusMeters <= 0f) return chassisRollDegrees;
+            return chassisRollDegrees * (chassisRadiusMeters / fittingRadiusMeters);
         }
 
         /// <summary>

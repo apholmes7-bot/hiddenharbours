@@ -202,6 +202,12 @@ namespace HiddenHarbours.Vehicles
                  "her own frame: metres, +y = her nose, +x = her right. The blades run forward from it.")]
         public Vector2 ForkMountLocal;
 
+        [Tooltip("The sliding fittings on her body that rise with the forks, the carriage first. The first " +
+                 "travels the forks' own lift (metres above their lowest); each other one travels the same " +
+                 "share of its own baked path, which is how a telescoping mast's inner rails keep the rig's " +
+                 "ratio. Empty = nothing drawn moves with the lift.")]
+        public string[] ForkLiftSlots = System.Array.Empty<string>();
+
         [Header("Camera")]
         [Tooltip("How much world the camera shows while driving her, in metres of height. Wider than " +
                  "a boat's default: she covers ground faster than anything else the player controls.")]

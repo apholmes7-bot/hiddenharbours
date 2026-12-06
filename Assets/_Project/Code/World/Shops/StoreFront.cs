@@ -23,6 +23,9 @@ namespace HiddenHarbours.World
         private readonly List<GameObject> _openLamps = new List<GameObject>();
         private readonly List<GameObject> _nightPictures = new List<GameObject>();
         private readonly List<GameObject> _nightWhileOpen = new List<GameObject>();
+        // Per night picture: its renderer, its shut picture and its open picture (null when it has none).
+        private readonly List<(SpriteRenderer renderer, Sprite shut, Sprite open)> _nightSwaps =
+            new List<(SpriteRenderer, Sprite, Sprite)>();
         private int _night = -1;   // -1 not yet decided, 0 day, 1 night
         private readonly List<GameObject> _nightUntil = new List<GameObject>();
         private readonly List<float> _nightUntilHour = new List<float>();
@@ -88,6 +91,8 @@ namespace HiddenHarbours.World
                     _nightPictures.Add(lit);
                     if (piece.NightOnlyWhileOpen) _nightWhileOpen.Add(lit);
                     if (piece.NightUntilHour > 0f) { _nightUntil.Add(lit); _nightUntilHour.Add(piece.NightUntilHour); }
+                    if (piece.NightSpriteWhileOpen != null)
+                        _nightSwaps.Add((litRenderer, piece.NightSprite, piece.NightSpriteWhileOpen));
                 }
             }
         }
@@ -159,8 +164,22 @@ namespace HiddenHarbours.World
                 if (_displays[i] != null) ShowAsDecided(_displays[i]);
             for (int i = 0; i < _openLamps.Count; i++)
                 if (_openLamps[i] != null) _openLamps[i].SetActive(open == 1);
+            // A night picture with an open version wears it while the store is open (windows lit after dark).
+            for (int i = 0; i < _nightSwaps.Count; i++)
+                if (_nightSwaps[i].renderer != null)
+                    _nightSwaps[i].renderer.sprite = open == 1 ? _nightSwaps[i].open : _nightSwaps[i].shut;
             if (_nightWhileOpen.Count > 0 && _night != -1) ShowNightPictures();
             return true;
+        }
+
+        /// <summary>The picture each night picture wears now, in piece order (for a test).</summary>
+        public IEnumerable<Sprite> NightPictureSprites
+        {
+            get
+            {
+                for (int i = 0; i < _nightPictures.Count; i++)
+                    if (_nightPictures[i] != null) yield return _nightPictures[i].GetComponent<SpriteRenderer>().sprite;
+            }
         }
 
         /// <summary>A piece is shown when both rules allow it: a display only while open, a wall piece only
@@ -173,6 +192,7 @@ namespace HiddenHarbours.World
             bool want = open && outside;
             if (piece.activeSelf != want) piece.SetActive(want);
         }
+
         /// <summary>Hides the wall pieces while <paramref name="inside"/> and shows them otherwise. Returns true
         /// when that changed anything. Public so a test drives it without an occupant.</summary>
         public bool ApplyInside(bool inside)

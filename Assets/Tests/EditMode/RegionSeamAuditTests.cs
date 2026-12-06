@@ -438,6 +438,9 @@ namespace HiddenHarbours.Tests.EditMode
             // The St Peters tavern (owner 2026-12-03) is a seamless-interior shell like the NMC ones: a
             // BuildingInterior, sprites, YSort, wall colliders, its door, lamps and front, no nested prefab
             // and no travel component.
+            // The creek's three houses for sale (the saltbox on Shore Lane, the centre-gable house, the hip-roof
+            // bungalow) are the same kind of shell as the wholesalers: a BuildingInterior, sprites, YSortSprites, wall
+            // colliders and a PropertyBoundary on the yard, no nested prefab and no travel component.
             // The St Peters island yard adds the hen yard (a HenRun and three sprites with a YSortSprite and a footprint
             // collider each), the fuel shed and the kitchen garden (a sprite, a YSortSprite and a footprint collider,
             // the garden also a GardenBed): no nested prefab and no travel component.
@@ -450,6 +453,9 @@ namespace HiddenHarbours.Tests.EditMode
                 "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcCommunityHall.prefab",
                 "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcFishPlant.prefab",
                 "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcFishingGearWholesaler.prefab",
+                "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcHouseCentreGable.prefab",
+                "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcHouseHipBungalow.prefab",
+                "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcHouseShoreLaneSaltbox.prefab",
                 "Assets/_Project/Prefabs/Buildings/StPeters/Tavern.prefab",
                 "Assets/_Project/Prefabs/Decor/IslandYard/IslandYard_FuelShed.prefab",
                 "Assets/_Project/Prefabs/Decor/IslandYard/IslandYard_HenYard.prefab",

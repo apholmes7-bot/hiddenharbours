@@ -25,9 +25,22 @@ namespace HiddenHarbours.Vehicles
     /// </summary>
     [RequireComponent(typeof(VehicleController))]
     [DisallowMultipleComponent]
-    public sealed class ForkCarrier : MonoBehaviour
+    public sealed class ForkCarrier : MonoBehaviour, ICarriedLoadView
     {
+        private const float Unposed = -1f;
+
+        // With no rig picture the load is drawn straight down on its plan place (a top-down camera).
+        private const float PlanViewElevationDeg = 90f;
+
         private VehicleController _controller;
+
+        // ---- her picture: the fittings that rise with the lift, and the carried load's occlusion ----
+        private IVehicleBodyPose _body;
+        private int _bodyVersion = int.MinValue;
+        private float _posedLift = Unposed;
+        private IDeckOccupantSlots _occupants;
+        private int _occupantSlot = -1;
+        private float _occluderId, _occluderTop;
         private Rigidbody2D _rb;
         private float _lift = -1f;
         private ILiftable _load;
@@ -82,12 +95,135 @@ namespace HiddenHarbours.Vehicles
 
         private void FixedUpdate() => Step(Time.fixedDeltaTime);
 
-        private void LateUpdate() => PoseLoad();
+        private void LateUpdate()
+        {
+            // Occlusion first, so the load's picture (refreshed by PoseLoad) reads this frame's ids.
+            PoseLiftFittings();
+            PublishLoadOcclusion();
+            PoseLoad();
+        }
+
+        private void OnEnable() => CarriedLoads.Register(this);
 
         private void OnDisable()
         {
             LiftDemand = 0f;
             if (_controller != null) _controller.ClearImplementHandling();
+            ReleaseOccupant();
+            CarriedLoads.Unregister(this);
+        }
+
+        // ---- ICarriedLoadView -------------------------------------------------------------------------
+
+        ILiftable ICarriedLoadView.Load => Load;
+
+        // Her picture must have sorted once (a fresh body holds int.MinValue until its first pose).
+        public bool DrawsLoad => LiveBody() && _body.SortingOrder != int.MinValue;
+
+        /// <summary>One rung over her whole picture, so the load draws over her and her nearer parts cut
+        /// it back through the occluder ids.</summary>
+        public int LoadSortingOrder => LiveBody() ? _body.SortingOrder + SortingBands.HullYieldRungs : 0;
+
+        public Vector2 LoadDrawnWorldPosition
+        {
+            get
+            {
+                ReadPose(out Vector2 pos, out float heading);
+                if (_load == null || !_load.IsAlive) return pos;
+                VehicleDef def = Def;
+                float elevation = def != null && def.Mesh != null ? def.Mesh.ElevationDeg : PlanViewElevationDeg;
+                float baseHeight = Mathf.Max(0f, LiftMeters - _load.Shape.PocketTopMeters);
+                return pos + ForkMath.ProjectRigOffset(ForkMath.ToWorld(Vector2.zero, heading, _loadLocal),
+                                                       baseHeight, elevation);
+            }
+        }
+
+        public float LoadOccluderId => _occluderId;
+
+        public float LoadOccluderIdTop => _occluderTop;
+
+        /// <summary>
+        /// Pose the fittings that rise with the forks (<see cref="VehicleDef.ForkLiftSlots"/>) from the lift,
+        /// through the body's Core seam. Written only when the lift or the body's wiring changed, so a parked
+        /// machine writes once. The first slot travels the lift above its lowest, in metres; each other
+        /// travels the same share of its own baked path (the rig's telescoping ratio).
+        /// </summary>
+        public void PoseLiftFittings()
+        {
+            if (!HasForks) return;
+            string[] slots = Def.ForkLiftSlots;
+            if (slots == null || slots.Length == 0) return;
+            if (!LiveBody()) return;
+            EnsureLift();
+            if (_body.PoseVersion == _bodyVersion && _lift == _posedLift) return;
+
+            float travel = Mathf.Max(0f, _lift - Implement.MinLiftMeters);
+            float lead = _body.FittingTravelLengthMeters(slots[0]);
+            float share = lead > 0f ? Mathf.Clamp01(travel / lead) : 0f;
+            _body.SetFittingTravelMeters(slots[0], travel);
+            for (int i = 1; i < slots.Length; i++)
+                _body.SetFittingTravelMeters(slots[i], share * _body.FittingTravelLengthMeters(slots[i]));
+
+            _bodyVersion = _body.PoseVersion;
+            _posedLift = _lift;
+        }
+
+        /// <summary>
+        /// While a load is on the forks, stand it in her picture's occupant slots at the HEEL line (the
+        /// backrest face), at the blade tops' height, in her own rig metres. Anything of her nearer the
+        /// camera than that line (the fork frame or mast when she faces away) then covers the load; the
+        /// blades, which run forward from that line, never do. Publish then consult, every frame, as the
+        /// slot contract asks; released the moment the load goes down. Public so a test can drive it.
+        /// </summary>
+        public void PublishLoadOcclusion()
+        {
+            if (_load == null || !_load.IsAlive || !HasForks)
+            {
+                ReleaseOccupant();
+                return;
+            }
+            if (!LiveBody()) return;
+
+            IDeckOccupantSlots slots = _body.Occupants;
+            if (!ReferenceEquals(slots, _occupants))
+            {
+                ReleaseOccupant();
+                _occupants = slots;
+            }
+            _occupantSlot = slots.Claim(this);
+            if (_occupantSlot < 0)
+            {
+                _occluderId = _occluderTop = 0f;
+                return;
+            }
+            slots.Set(_occupantSlot, this, LoadOccupantRigLocal, true);
+            _occluderId = slots.OccluderId(_occupantSlot);
+            _occluderTop = slots.OccluderIdTop;
+        }
+
+        /// <summary>Where the carried load stands in her picture's rig metres: its lateral place on the
+        /// blades, the heel line, the blade tops' height.</summary>
+        public Vector3 LoadOccupantRigLocal => new Vector3(_loadLocal.x, Def != null ? Def.ForkMountLocal.y : 0f, LiftMeters);
+
+        private void ReleaseOccupant()
+        {
+            if (_occupants != null && _occupantSlot >= 0) _occupants.Release(_occupantSlot, this);
+            _occupantSlot = -1;
+            _occluderId = _occluderTop = 0f;
+        }
+
+        /// <summary>The body seam, found once and re-found if the body was torn down.</summary>
+        private bool LiveBody()
+        {
+            if (_body is Object o && o == null) _body = null;
+            if (_body == null) _body = FindBody();
+            return _body != null;
+        }
+
+        private IVehicleBodyPose FindBody()
+        {
+            var body = GetComponent<IVehicleBodyPose>();
+            return body ?? GetComponentInChildren<IVehicleBodyPose>(true);
         }
 
         /// <summary>One tick of the forks — the FixedUpdate body, callable directly by tests.</summary>
@@ -112,6 +248,7 @@ namespace HiddenHarbours.Vehicles
 
             PushHandling(forks);
             PoseLoad();
+            PoseLiftFittings();
         }
 
         private void Raise(in ForkSpec spec, float demand, float deltaTime)

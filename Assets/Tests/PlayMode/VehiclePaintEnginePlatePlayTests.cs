@@ -250,7 +250,31 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return FourSchemesBesideTheSedanAndADually("Assets/_Project/Data/Vehicles/Suv4Door.asset", "suv");
         }
 
-        IEnumerator FourSchemesBesideTheSedanAndADually(string defPath, string prefix)
+        /// <summary>
+        /// The compact tractor by day, laid out as the SUV's plate: her four schemes in a row, then a Dually,
+        /// a sedan and the tractor in her first scheme for scale. Plates are <c>tractor_day_native.png</c> /
+        /// <c>tractor_day_4x.png</c> and <c>tractor_schemes.txt</c>.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator CompactTractorsInTheirFourSchemes_BesideASedanAndADually_ByDay()
+        {
+            yield return FourSchemesBesideTheSedanAndADually("Assets/_Project/Data/Vehicles/CompactTractor.asset", "tractor");
+        }
+
+        /// <summary>
+        /// The forklift by day, laid out as the tractor's plate but with the compact tractor in the Dually's place: her
+        /// four schemes in a row, then the tractor, a sedan and the forklift in her first scheme for scale. Plates are
+        /// <c>forklift_day_native.png</c> / <c>forklift_day_4x.png</c> and <c>forklift_schemes.txt</c>.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator ForkliftsInTheirFourSchemes_BesideASedanAndTheTractor_ByDay()
+        {
+            yield return FourSchemesBesideTheSedanAndADually("Assets/_Project/Data/Vehicles/Forklift.asset", "forklift",
+                                                             "Assets/_Project/Data/Vehicles/CompactTractor.asset");
+        }
+
+        IEnumerator FourSchemesBesideTheSedanAndADually(string defPath, string prefix,
+                                                        string neighbourPath = "Assets/_Project/Data/Vehicles/Dually3500.asset")
         {
             string dir = System.Environment.GetEnvironmentVariable(EnvDir);
             if (string.IsNullOrEmpty(dir))
@@ -270,7 +294,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
             var body = AssetDatabase.LoadAssetAtPath<VehicleDef>(defPath);
             var sedan = AssetDatabase.LoadAssetAtPath<VehicleDef>("Assets/_Project/Data/Vehicles/Sedan4Door.asset");
-            var dually = AssetDatabase.LoadAssetAtPath<VehicleDef>("Assets/_Project/Data/Vehicles/Dually3500.asset");
+            var dually = AssetDatabase.LoadAssetAtPath<VehicleDef>(neighbourPath);
             Assert.That(body, Is.Not.Null, defPath);
             Assert.That(sedan, Is.Not.Null);
             Assert.That(dually, Is.Not.Null);
@@ -303,6 +327,162 @@ namespace HiddenHarbours.Tests.PlayMode
 
             yield return Hour(clock, DayHour);
             Save(dir, "day", Capture(cam), prefix);
+        }
+
+        // ---- fork machines at work: the shipped pallet on her forks, the player in her seat, at midday ----
+
+        const float NoonHour = 12f, ForkPlateHeading = -45f, ForkPlateLift = 0.3f;
+        const string FisherVisualPath = "Assets/_Project/Data/Characters/FisherIso.asset";
+        const string OffDeckMountsPath = "Assets/_Project/Data/Characters/CharacterOffDeckMounts.asset";
+        const string PalletPlatePath = "Assets/_Project/Data/Vehicles/Pallets/PalletGma.asset";
+        const string GroceriesPath = "Assets/_Project/Data/Resources/IslandSupply/Goods/Groceries.asset";
+        const string PropanePath = "Assets/_Project/Data/Resources/IslandSupply/Goods/Propane.asset";
+        const float PlateGroceriesUnits = 120f, PlatePropaneUnits = 40f;
+        // The picture snaps to its own pixel grid: half a pixel on each axis, a little under 0.75 px apart.
+        const float PictureSnapPixels = 0.75f;
+
+        /// <summary>
+        /// The compact tractor carrying the shipped pallet, the player drawn in her seat, at midday. The pallet
+        /// kind ships no art, so its footprint is drawn here as a plain plan rectangle (a TEST stand-in, raised
+        /// by the carried height on screen). Plates <c>forks_tractor_noon_native.png</c> / <c>_4x.png</c>.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator CompactTractorCarryingThePallet_WithThePlayerSeated_AtMidday()
+        {
+            yield return ForkMachineCarryingThePallet("Assets/_Project/Data/Vehicles/CompactTractor.asset", "forks_tractor", ForkPlateLift);
+        }
+
+        /// <summary>The tractor as above with her forks at the TOP of their travel: the tines and the load
+        /// must have risen together. Plates <c>forks_tractor_max_noon_*.png</c>.</summary>
+        [UnityTest]
+        public IEnumerator CompactTractorCarryingThePallet_AtMaxLift_WithThePlayerSeated_AtMidday()
+        {
+            yield return ForkMachineCarryingThePallet("Assets/_Project/Data/Vehicles/CompactTractor.asset", "forks_tractor_max", MaxLift);
+        }
+
+        /// <summary>The forklift, laid out as the tractor's: the shipped pallet on her forks, the player in her
+        /// seat, at midday. Plates <c>forks_forklift_noon_native.png</c> / <c>_4x.png</c>.</summary>
+        [UnityTest]
+        public IEnumerator ForkliftCarryingThePallet_WithThePlayerSeated_AtMidday()
+        {
+            yield return ForkMachineCarryingThePallet("Assets/_Project/Data/Vehicles/Forklift.asset", "forks_forklift", ForkPlateLift);
+        }
+
+        /// <summary>The forklift with her forks at the top of their travel (inner mast at half, the rig's
+        /// telescoping ratio). Plates <c>forks_forklift_max_noon_*.png</c>.</summary>
+        [UnityTest]
+        public IEnumerator ForkliftCarryingThePallet_AtMaxLift_WithThePlayerSeated_AtMidday()
+        {
+            yield return ForkMachineCarryingThePallet("Assets/_Project/Data/Vehicles/Forklift.asset", "forks_forklift_max", MaxLift);
+        }
+
+        // A lift request past any mast: the forks clamp it to the top of their own travel.
+        const float MaxLift = float.MaxValue;
+
+        IEnumerator ForkMachineCarryingThePallet(string defPath, string prefix, float liftWanted)
+        {
+            string dir = System.Environment.GetEnvironmentVariable(EnvDir);
+            if (string.IsNullOrEmpty(dir))
+                Assert.Ignore($"SKIPPED, NOT VERIFIED: set {EnvDir} to an output folder to take the vehicle engine plates.");
+            WharfNightStage.RequireAGraphicsDevice();
+            Directory.CreateDirectory(dir);
+
+            _savedClock = GameServices.Clock;
+            _savedEnv = GameServices.Environment;
+            var clock = new FixedClock { Hour = NoonHour };
+            GameServices.Clock = clock;
+            GameServices.Environment = new SeedEnvironment();
+
+            _previous = SceneManager.GetActiveScene();
+            _fixture = SceneManager.CreateScene(FixtureScene);
+            SceneManager.SetActiveScene(_fixture);
+
+            var def = AssetDatabase.LoadAssetAtPath<VehicleDef>(defPath);
+            var kind = AssetDatabase.LoadAssetAtPath<PalletDef>(PalletPlatePath);
+            var fisher = AssetDatabase.LoadAssetAtPath<CharacterVisualDef>(FisherVisualPath);
+            var mounts = AssetDatabase.LoadAssetAtPath<CharacterOffDeckMountsDef>(OffDeckMountsPath);
+            Assert.That(def, Is.Not.Null, defPath);
+            Assert.That(def.Forks, Is.Not.Null, $"{def.Id} names no forks");
+            Assert.That(kind, Is.Not.Null, PalletPlatePath);
+            Assert.That(fisher, Is.Not.Null, FisherVisualPath);
+            Assert.That(mounts, Is.Not.Null, OffDeckMountsPath);
+
+            Ground();
+            Camera cam = PlateCamera(new Vector3(0f, 0f, -10f));
+
+            // Her, drivable (so her forks and door grow), standing still.
+            var go = Spawn(new GameObject($"{def.name}@forks", typeof(Rigidbody2D)));
+            go.SetActive(false);
+            go.transform.rotation = Quaternion.Euler(0f, 0f, ForkPlateHeading);
+            go.GetComponent<Rigidbody2D>().gravityScale = 0f;
+            var parked = go.AddComponent<ParkedVehicle>();
+            parked.Configure(def, drivable: true);
+            go.SetActive(true);
+            yield return null;
+            var forks = go.GetComponent<ForkCarrier>();
+            var door = go.GetComponent<VehicleDoor>();
+            Assert.That(forks, Is.Not.Null);
+            Assert.That(door, Is.Not.Null);
+
+            // The pallet in her pockets, then raised to the carry height through the forks' own rules.
+            Vector2 under = ForkMath.ToWorld(go.transform.position, ForkPlateHeading,
+                                             def.ForkMountLocal + new Vector2(0f, kind.DepthMeters * 0.5f));
+            var palletGo = Spawn(new GameObject("Pallet_plate"));
+            palletGo.SetActive(false);
+            palletGo.transform.SetPositionAndRotation(under, Quaternion.Euler(0f, 0f, ForkPlateHeading));
+            var pallet = palletGo.AddComponent<Pallet>();
+            pallet.Configure(kind, "pallet.plate");
+            // A real load, so the plate shows the shipped load picture (groceries and propane).
+            Assert.That(pallet.TryLoad(AssetDatabase.LoadAssetAtPath<IslandGoodDef>(GroceriesPath), PlateGroceriesUnits), Is.True);
+            Assert.That(pallet.TryLoad(AssetDatabase.LoadAssetAtPath<IslandGoodDef>(PropanePath), PlatePropaneUnits), Is.True);
+            palletGo.SetActive(true);
+            float liftTo = Mathf.Min(liftWanted, def.Forks.MaxLiftMeters);
+            forks.LiftDemand = 1f;
+            for (int i = 0; i < 2000 && (forks.Load == null || forks.LiftMeters < liftTo - 1e-4f); i++) forks.Step(0.02f);
+            forks.LiftDemand = 0f;
+            Assert.That(forks.Load, Is.SameAs(pallet), "the pallet is on her forks");
+
+            // The pallet draws itself (PalletPicture), from her carrier's view through Core.
+            Assert.That(CarriedLoads.TryFor(pallet, out ICarriedLoadView view), Is.True, "no carrier publishes the load");
+            // The player in her seat, drawn by his shipped drive clip.
+            var playerGo = Spawn(new GameObject("Fisher", typeof(SpriteRenderer), typeof(Rigidbody2D)));
+            playerGo.GetComponent<Rigidbody2D>().gravityScale = 0f;
+            playerGo.transform.position = door.DoorWorldPosition;
+            var walk = playerGo.AddComponent<HiddenHarbours.Player.PlayerWalkController>();
+            playerGo.AddComponent<IsoCharacterSprite>().Configure(fisher);
+            playerGo.AddComponent<CharacterClipPlayer>();
+            // The walker's own Y-sort, as he ships: the driver's order is what the game gives him, not 0.
+            playerGo.AddComponent<YSortSprite>().Dynamic = true;
+            var drive = playerGo.AddComponent<HiddenHarbours.Player.PlayerDrivePresenter>();
+            drive.ConfigureMounts(mounts);
+            var switcherGo = Spawn(new GameObject("Switcher"));
+            var switcher = switcherGo.AddComponent<HiddenHarbours.Player.ControlSwitcher>();
+            switcher.Configure(walk, null, null, null, 0f, null);
+            switcher.ConfigureDriveInput(new HeldDriveInput());
+            if (ShellFlow.WorldInputBlocked) ShellFlow.Reset();
+            Assert.That(switcher.TryEnterDriving(door), Is.True, "the player could not take her seat");
+            for (int i = 0; i < 4; i++) yield return null;
+            Assert.That(drive.IsShowing, Is.True, $"nobody is drawn in the {def.Id}'s open seat");
+
+            // The real picture sits where her carrier draws the load, at its order, masked by her ids.
+            Vector2 drawn = view.LoadDrawnWorldPosition;
+            var picture = pallet.GetComponent<PalletPicture>();
+            Assert.That(picture, Is.Not.Null, "the pallet has no picture");
+            SpriteRenderer pictureSr = picture.Renderer;
+            Assert.That(picture.CarriedBy, Is.SameAs(view), "the picture is drawn in her picture while carried");
+            Assert.That(pictureSr.sprite, Is.Not.Null, "the load has a picture");
+            Assert.That(Vector2.Distance(pictureSr.transform.position, drawn), Is.LessThan(PictureSnapPixels / pictureSr.sprite.pixelsPerUnit),
+                "the picture sits at the carrier's drawn place (the lift once)");
+            Assert.That(pictureSr.sortingOrder, Is.EqualTo(view.LoadSortingOrder));
+            var body = go.GetComponentInChildren<IVehicleBodyPose>();
+            int driverOrder = playerGo.GetComponent<SpriteRenderer>().sortingOrder;            File.WriteAllText(Path.Combine(dir, prefix + "_state.txt"),
+                $"{def.Id}: lift {forks.LiftMeters:0.###} m, load {pallet.LiftableId} at ({pallet.Position.x:0.##},{pallet.Position.y:0.##}) " +
+                $"lifted {pallet.LiftMeters:0.###} m; heel {def.ForkMountLocal}; driver showing {drive.IsShowing}; " +
+                $"orders: machine {body?.SortingOrder}, load {view.LoadSortingOrder}, driver {driverOrder}; " +
+                $"load occluder ids {view.LoadOccluderId:0.###}..{view.LoadOccluderIdTop:0.###}; drawn ({drawn.x:0.##},{drawn.y:0.##}); picture {pictureSr.sprite.name} at ({pictureSr.transform.position.x:0.##},{pictureSr.transform.position.y:0.##}) order {pictureSr.sortingOrder} material {pictureSr.sharedMaterial.shader.name}\n");
+
+            yield return Hour(clock, NoonHour);
+            Save(dir, "noon", Capture(cam), prefix);
         }
 
         ParkedVehicle Park(VehicleDef def, Vector2 at, float headingDegrees, VehiclePaintSchemeDef paint)

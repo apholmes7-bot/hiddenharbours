@@ -37,7 +37,7 @@ namespace HiddenHarbours.Tests.EditMode
             "AeroSemi", "ClassicSemi", "ConvBox", "CaboverBox", "HightopVan",
             "Dually3500", "UtilityQuad", "Trike200", "Enduro250", "Otter8x8",
             "Modern350", "Modern2500", "Modern3500", "Sedan4Door", "FamilyVan",
-            "Suv4Door",
+            "Suv4Door", "CompactTractor", "Forklift",
         };
 
         [TestCase("Dually3500", 4f)]
@@ -47,6 +47,8 @@ namespace HiddenHarbours.Tests.EditMode
         [TestCase("Sedan4Door", 4f)]
         [TestCase("FamilyVan", 4f)]
         [TestCase("Suv4Door", 4f)]
+        [TestCase("CompactTractor", 4f)]
+        [TestCase("Forklift", 1f)]
         [TestCase("HightopVan", 4f)]
         [TestCase("CaboverBox", 4f)]
         [TestCase("ConvBox", 4f)]
@@ -68,6 +70,8 @@ namespace HiddenHarbours.Tests.EditMode
         [TestCase("Sedan4Door")]
         [TestCase("FamilyVan")]
         [TestCase("Suv4Door")]
+        [TestCase("CompactTractor")]
+        [TestCase("Forklift")]
         [TestCase("HightopVan")]
         [TestCase("CaboverBox")]
         [TestCase("ConvBox")]

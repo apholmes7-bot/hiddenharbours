@@ -273,6 +273,37 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(board.activeSelf, Is.False, "day");
         }
 
+        /// <summary>A night picture with an open version wears it while the store is open (its windows lit after
+        /// dark) and its shut picture once it closes; a piece without one keeps its single night picture.</summary>
+        [Test]
+        public void ANightPictureWithAnOpenVersion_WearsItWhileOpen_AndTheShutOneOnceClosed()
+        {
+            var def = ScriptableObject.CreateInstance<StoreFrontDef>();
+            _made.Add(def);
+            def.OpensHour = 8f;
+            def.ClosesHour = 18f;
+            var tex = new Texture2D(4, 2);
+            _made.Add(tex);
+            Sprite shut = Sprite.Create(tex, new Rect(0, 0, 4, 2), new Vector2(0.5f, 0f), 32f);
+            Sprite open = Sprite.Create(tex, new Rect(0, 0, 4, 2), new Vector2(0.5f, 0f), 32f);
+            _made.Add(shut);
+            _made.Add(open);
+            def.Pieces = new List<StoreFrontPiece>
+            {
+                new StoreFrontPiece { Id = "front.night", HideWhileInside = true, NightSprite = shut, NightSpriteWhileOpen = open },
+                new StoreFrontPiece { Id = "front.sign", HideWhileInside = true, NightSprite = shut },
+            };
+            var building = new GameObject("shop");
+            _made.Add(building);
+            StoreFront front = StoreFront.Build(def, building.transform);
+            front.ApplyHour(17.5f);
+            Assert.That(front.NightPictureSprites.ToArray(), Is.EqualTo(new[] { open, shut }), "17:30, open: windows lit");
+            front.ApplyHour(18f);
+            Assert.That(front.NightPictureSprites.ToArray(), Is.EqualTo(new[] { shut, shut }), "18:00, shut: the board only");
+            front.ApplyHour(9f);
+            Assert.That(front.NightPictureSprites.ToArray(), Is.EqualTo(new[] { open, shut }), "open again");
+        }
+
         /// <summary>The night picture draws over the day/night darkness (32760) and under the lamps' own glow
         /// (SceneLight's top order, 32767), and the shipped board's night picture is its day picture lit: the same
         /// size, pivot and density, so it lies exactly over it.</summary>

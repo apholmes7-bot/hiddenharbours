@@ -71,6 +71,11 @@ namespace HiddenHarbours.World
         /// <paramref name="hourOfDay"/>.</summary>
         public static bool PutOutAt(float hourOfDay, float untilHour) =>
             untilHour > 0f && hourOfDay >= untilHour && hourOfDay < NoonHour;
+
+        /// <summary>Optional: the lit picture used instead of <see cref="NightSprite"/> while the store is still
+        /// open after dark (its windows lit as well as its board). Same size and pivot. Empty = the one night
+        /// picture at every hour of the night. Append-only: a front written before it keeps its meaning.</summary>
+        public Sprite NightSpriteWhileOpen;
     }
 
     /// <summary>
