@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using HiddenHarbours.App;
+using HiddenHarbours.Art;
 using HiddenHarbours.Core;
 using HiddenHarbours.Fishing;
 using HiddenHarbours.Player;
@@ -250,35 +251,114 @@ namespace HiddenHarbours.Tests.PlayMode
                 $"gait {(sprite != null ? sprite.Gait.ToString() : "?")}, not drawing: {presenter.NotDrawingReason}, drawn {Drawn(presenter)}");
             Assert.AreEqual(table.TwoHandLiftState, Drawn(presenter), "the lift plays on the pick-up");
             double t0 = clock.TotalSeconds;
+            CharacterCarryPoseDef.Row row = table.TwoHandItem;
 
-            clock.SeekTo(t0 + liftSeconds * 0.5);
+            // The reach: his hands are not on it yet, so it lies on the ground in front of him, drawn.
+            AssertLoadAt(presenter, box, row, resting: true, "lift f0");
+            Assert.IsTrue(sr.enabled && sr.sprite != null, "the box is drawn through the lift");
+            clock.SeekTo(t0 + FrameSeconds(liftClip, table.TwoHandLiftGripFrame - 2));
+            yield return null;
+            Assert.Less(presenter.AshoreFigure.DrawnFrame, table.TwoHandLiftGripFrame);
+            Assert.IsTrue(hands.TwoHandLoadResting, "before the grip frame it rests");
+            AssertLoadAt(presenter, box, row, resting: true, "lift reach");
+            float groundY = box.transform.position.y;
+            if (plates) WritePlates("carry-lift-reach", at);
+
+            // The rise: from the grip frame it goes up with his hands.
+            clock.SeekTo(t0 + FrameSeconds(liftClip, 11));
             yield return null;
             Assert.AreEqual(table.TwoHandLiftState, Drawn(presenter), "mid-lift");
-            Assert.Greater(presenter.AshoreFigure.DrawnFrame, 0, "the lift runs on the game clock");
+            Assert.GreaterOrEqual(presenter.AshoreFigure.DrawnFrame, table.TwoHandLiftGripFrame);
+            Assert.IsFalse(hands.TwoHandLoadResting);
+            AssertLoadAt(presenter, box, row, resting: false, "lift rise");
+            Assert.Greater(box.transform.position.y, groundY + 0.02f, "it rose off the ground with his hands");
             if (plates) WritePlates("carry-lift-mid", at);
 
             clock.SeekTo(t0 + liftSeconds + 0.05);
             yield return null;
             Assert.AreEqual(TwoHandBeat.Hold, presenter.TwoHandBeatNow);
             Assert.AreEqual(table.TwoHandIdleState, Drawn(presenter), "holding it, standing: the two-hand idle");
+            AssertLoadAt(presenter, box, row, resting: false, "two-hand idle");
             if (plates) WritePlates("carry-idle", at);
 
+            // A few steps east: the two-hand walk, the box still between his hands.
+            float wasScale = Time.timeScale;
+            Time.timeScale = 1f;
+            var body = walk.GetComponent<Rigidbody2D>();
+            Vector2 p = at;
+            bool walking = false;
+            for (int i = 0; i < 60 && !walking; i++)
+            {
+                p += Vector2.right * WalkMetresPerFrame;
+                Teleport(walk, p);
+                if (body != null) body.linearVelocity = Vector2.right * WalkMetresPerSecond;
+                yield return null;
+                walking = Drawn(presenter) == table.TwoHandWalkState;
+            }
+            Assert.IsTrue(walking, $"walking with it: drawn {Drawn(presenter)}, gait {sprite?.Gait}");
+            AssertLoadAt(presenter, box, row, resting: false, "two-hand walk");
+            if (plates) WritePlates("carry-walk", p);
+            for (int i = 0; i < 300 && sprite != null && sprite.Gait != CharacterGait.Idle; i++)
+            {
+                Teleport(walk, p);
+                yield return null;
+            }
+            Time.timeScale = wasScale;
+            yield return null;
+            Assert.AreEqual(table.TwoHandIdleState, Drawn(presenter), "standing again");
+
+            // The set-down: the box stays in his hands until the release frame, then lies where it was put.
+            Vector3 feet = walk.transform.position;
             Assert.AreEqual(CarryRefusal.None, hands.TryPlace(box), "set down at his feet");
             yield return null;
             Assert.AreEqual(TwoHandBeat.Set, presenter.TwoHandBeatNow);
             Assert.AreEqual(table.TwoHandSetState, Drawn(presenter), "the set-down plays on putting it down");
+            Assert.IsFalse(TwoHandCarryClips.OneThingInBothHands(hands), "the hands are empty at once (the rules unchanged)");
+            Assert.AreSame(box, hands.SettlingLoad, "its picture follows his hands");
+            AssertLoadAt(presenter, box, row, resting: false, "set f0");
             double t1 = clock.TotalSeconds;
-            clock.SeekTo(t1 + setSeconds * 0.5);
+            clock.SeekTo(t1 + FrameSeconds(setClip, 4));
             yield return null;
-            if (plates) WritePlates("carry-set-mid", at);
+            Assert.Less(presenter.AshoreFigure.DrawnFrame, table.TwoHandSetReleaseFrame);
+            AssertLoadAt(presenter, box, row, resting: false, "set lowering");
+            if (plates) WritePlates("carry-set-mid", p);
+
+            clock.SeekTo(t1 + FrameSeconds(setClip, table.TwoHandSetReleaseFrame));
+            yield return null;
+            Assert.GreaterOrEqual(presenter.AshoreFigure.DrawnFrame, table.TwoHandSetReleaseFrame);
+            Assert.IsNull(hands.SettlingLoad, "released at the release frame");
+            Assert.Less(Vector2.Distance(box.transform.position, feet), 1e-3f, "it lies exactly where the hands put it");
+            if (plates) WritePlates("carry-set-released", p);
 
             clock.SeekTo(t1 + setSeconds + 0.05);
             yield return null;
             Assert.AreEqual(TwoHandBeat.None, presenter.TwoHandBeatNow);
             Assert.AreNotEqual(table.TwoHandSetState, Drawn(presenter), "the set-down ran once and handed back");
             Assert.AreNotEqual(table.TwoHandIdleState, Drawn(presenter));
+            Assert.Less(Vector2.Distance(box.transform.position, feet), 1e-3f, "still where it was put");
         }
 
+        private const float WalkMetresPerSecond = 1.2f;
+        private const float WalkMetresPerFrame = 0.02f;
+
+        /// <summary>The middle of a clip frame's span on the game clock, from the clip's start.</summary>
+        private static double FrameSeconds(CharacterSkinDef.SkinClip clip, int frame) => (frame + 0.5) / clip.FramesPerSecond;
+
+        /// <summary>The box's pivot is the row's pivot on the frame the figure drew: between the two hand
+        /// sockets (less the grip height), or the rest grip on the ground.</summary>
+        private static void AssertLoadAt(DeckRiderMeshPresenter presenter, TwoHandTestBox box,
+                                         CharacterCarryPoseDef.Row row, bool resting, string when)
+        {
+            IsoCharacterFigureRenderer figure = presenter.AshoreFigure;
+            Assert.IsNotNull(figure, when + ": the mesh figure draws him");
+            CharacterSkinDef skin = figure.SkinDef;
+            Assert.IsTrue(figure.TryBonePoint(skin.IndexOfBone(row.SocketLeft), out Vector3 l), when);
+            Assert.IsTrue(figure.TryBonePoint(skin.IndexOfBone(row.SocketRight), out Vector3 r), when);
+            Vector3 want = figure.FacetTransform.localToWorldMatrix.MultiplyPoint3x4(
+                TwoHandCarryClips.PivotInFigure(l, r, in row, resting));
+            Vector2 got = box.transform.position;
+            Assert.Less(Vector2.Distance(got, want), 2e-3f, $"{when}: the box at {got}, the row puts it at {(Vector2)want}");
+        }
         // ---- helpers --------------------------------------------------------------------------------
 
         private static bool PlatesWanted()

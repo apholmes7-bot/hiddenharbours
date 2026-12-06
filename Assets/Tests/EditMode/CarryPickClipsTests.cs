@@ -1,4 +1,7 @@
 using System.Collections.Generic;
+using System.IO;
+using System.Text.RegularExpressions;
+using HiddenHarbours.Art;
 using HiddenHarbours.Core;
 using HiddenHarbours.Fishing;
 using HiddenHarbours.Player;
@@ -306,5 +309,114 @@ namespace HiddenHarbours.Tests.EditMode
             beat.Reset();
             Assert.AreEqual(TwoHandBeat.None, beat.Step(false, false, 20d, 1d, 1d));
         }
-    }
+
+        // ---- the load between his hands (the carry table's TwoHandItem row) ----------------------------
+
+        private const string FisherSidecar = "docs/art/rigs/character/rig10/gameplay/characterIsoRig10.fisher.gameplay.json";
+
+        /// <summary>One clip's per-frame work pins from the rig's gameplay sidecar: holding, and the palms' midpoint.</summary>
+        private static List<(bool holding, Vector3 mid)> SidecarFrames(string anim)
+        {
+            string json = File.ReadAllText(Path.Combine(Application.dataPath, "..", FisherSidecar));
+            int at = json.IndexOf("\"anim\":\"" + anim + "\"", System.StringComparison.Ordinal);
+            Assert.GreaterOrEqual(at, 0, anim + " in the sidecar");
+            int end = json.IndexOf("\"anim\":\"", at + 8, System.StringComparison.Ordinal);
+            string block = end > at ? json.Substring(at, end - at) : json.Substring(at);
+            var frames = new List<(bool, Vector3)>();
+            // Each frame's work block: its holding flag, then its own mid (the grip midpoint).
+            var work = Regex.Matches(block,
+                "\"holding\":(true|false)[^}]*?\"mid\":\\[(-?[0-9.]+),(-?[0-9.]+),(-?[0-9.]+)\\]");
+            Assert.AreEqual(Regex.Matches(block, "\"frame\":").Count, work.Count, anim + ": one work block per frame");
+            foreach (Match m in work)
+                frames.Add((m.Groups[1].Value == "true",
+                            new Vector3(float.Parse(m.Groups[2].Value, System.Globalization.CultureInfo.InvariantCulture),
+                                        float.Parse(m.Groups[3].Value, System.Globalization.CultureInfo.InvariantCulture),
+                                        float.Parse(m.Groups[4].Value, System.Globalization.CultureInfo.InvariantCulture))));
+            return frames;
+        }
+
+        [Test]
+        public void TheTwoHandRow_AndTheGripAndReleaseFrames_AreTheRigsOwn()
+        {
+            var table = Resources.Load<CharacterCarryPoseDef>(CharacterCarryPoseDef.ResourcesPath);
+            Assert.IsNotNull(table);
+            CharacterCarryPoseDef.Row row = table.TwoHandItem;
+            Assert.IsTrue(row.BetweenHands, "the two-hand row holds the load between the hands");
+            Assert.IsTrue(string.IsNullOrEmpty(row.CarriableDefId), "keyed off the hands data, not a DefId");
+
+            var lift = SidecarFrames(table.TwoHandLiftState);
+            var set = SidecarFrames(table.TwoHandSetState);
+            Assert.AreEqual(lift.FindIndex(f => f.holding), table.TwoHandLiftGripFrame, "the lift's grip frame is the rig's first holding frame");
+            Assert.AreEqual(set.FindIndex(f => !f.holding), table.TwoHandSetReleaseFrame, "the set-down's release frame is the rig's first frame without it");
+            Vector3 restMid = lift[table.TwoHandLiftGripFrame].mid;
+            Assert.AreEqual(restMid.y, row.RestGripMetres.y, 0.002f, "the rest grip is the rig's ground grip");
+            Assert.AreEqual(restMid.z, row.RestGripMetres.z, 0.002f);
+            Assert.AreEqual(row.RestGripMetres.z, row.GripAbovePivotMeters, 1e-4f,
+                "resting, the load's pivot is on the ground: it is gripped as high as the rig's ground grip");
+
+            var skin = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(FisherSkin);
+            Assert.AreNotEqual(CharacterSkinDef.NoBone, skin.IndexOfBone(row.SocketLeft), row.SocketLeft);
+            Assert.AreNotEqual(CharacterSkinDef.NoBone, skin.IndexOfBone(row.SocketRight), row.SocketRight);
+            Assert.AreNotEqual(CharacterSkinDef.NoBone, skin.IndexOfBone(row.BodyBone), row.BodyBone);
+        }
+
+        [Test]
+        public void TheLoadSitsBetweenHisHands_AtTheKeyFramesOfEveryTwoHandClip_AndRestsOnTheGroundBeforeTheGrip()
+        {
+            var table = Resources.Load<CharacterCarryPoseDef>(CharacterCarryPoseDef.ResourcesPath);
+            CharacterCarryPoseDef.Row row = table.TwoHandItem;
+            var skin = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(FisherSkin);
+            var go = new GameObject("TwoHandLoadFigure");
+            _made.Add(go);
+            var figure = go.AddComponent<IsoCharacterFigureRenderer>();
+            figure.Configure(skin);
+            int l = skin.IndexOfBone(row.SocketLeft), r = skin.IndexOfBone(row.SocketRight);
+            const float Tolerance = 0.04f;   // 1.3 px at 32 px/m
+
+            foreach (string clip in new[] { table.TwoHandIdleState, table.TwoHandWalkState, table.TwoHandLiftState, table.TwoHandSetState })
+            {
+                var rig = SidecarFrames(clip);
+                Assert.IsTrue(skin.TryGetClip(clip, out var baked));
+                Assert.AreEqual(rig.Count, baked.FrameCount, clip);
+                for (int f = 0; f < baked.FrameCount; f++)
+                {
+                    Assert.IsTrue(figure.SetPose(clip, f), $"{clip} f{f}");
+                    Assert.IsTrue(figure.TryBonePoint(l, out Vector3 left));
+                    Assert.IsTrue(figure.TryBonePoint(r, out Vector3 right));
+                    Vector3 grip = TwoHandCarryClips.GripInFigure(left, right, in row, resting: false);
+                    if (rig[f].holding)
+                        Assert.Less(Vector3.Distance(grip, rig[f].mid), Tolerance,
+                            $"{clip} f{f}: the grip {grip} is between the rig's palms {rig[f].mid}");
+                    Vector3 pivot = TwoHandCarryClips.PivotInFigure(left, right, in row, resting: false);
+                    Assert.AreEqual(grip.z - row.GripAbovePivotMeters, pivot.z, 1e-5f, "the pivot hangs under the grip");
+                    Assert.AreEqual(grip.x, pivot.x, 1e-5f); Assert.AreEqual(grip.y, pivot.y, 1e-5f);
+                }
+            }
+
+            // The lift: on the ground until the grip frame, then in his hands from the very spot it lay.
+            Assert.IsTrue(figure.SetPose(table.TwoHandLiftState, table.TwoHandLiftGripFrame));
+            figure.TryBonePoint(l, out Vector3 gl); figure.TryBonePoint(r, out Vector3 gr);
+            Vector3 held = TwoHandCarryClips.PivotInFigure(gl, gr, in row, resting: false);
+            Vector3 lying = TwoHandCarryClips.PivotInFigure(gl, gr, in row, resting: true);
+            Assert.AreEqual(0f, lying.z, 1e-5f, "resting, its pivot is on the ground");
+            Assert.Less(Vector3.Distance(held, lying), Tolerance, "no jump at the grip frame");
+        }
+
+        [Test]
+        public void TheLiftRestsUntilTheGripFrame_AndTheSetDownHoldsUntilTheReleaseFrame_AndNothingElseDoes()
+        {
+            var table = Resources.Load<CharacterCarryPoseDef>(CharacterCarryPoseDef.ResourcesPath);
+            string lift = table.TwoHandLiftState, set = table.TwoHandSetState;
+            for (int f = 0; f < 16; f++)
+            {
+                Assert.AreEqual(f < table.TwoHandLiftGripFrame, TwoHandCarryClips.RestsOnGround(table, TwoHandBeat.Lift, lift, f), $"lift f{f}");
+                Assert.AreEqual(f < table.TwoHandSetReleaseFrame, TwoHandCarryClips.StillInHands(table, TwoHandBeat.Set, set, f), $"set f{f}");
+            }
+            Assert.IsFalse(TwoHandCarryClips.RestsOnGround(table, TwoHandBeat.Hold, lift, 0), "the lift cut short: in his hands");
+            Assert.IsFalse(TwoHandCarryClips.RestsOnGround(table, TwoHandBeat.Lift, "idle", 0), "another picture: in his hands");
+            Assert.IsFalse(TwoHandCarryClips.StillInHands(table, TwoHandBeat.None, set, 0), "a step cut the set-down: let go at once");
+            Assert.IsFalse(TwoHandCarryClips.StillInHands(table, TwoHandBeat.Set, "walk", 0), "another picture: let go at once");
+            Assert.IsFalse(TwoHandCarryClips.StillInHands(table, TwoHandBeat.Set, set, -1), "nothing drawn: let go");
+            Assert.IsFalse(TwoHandCarryClips.StillInHands(null, TwoHandBeat.Set, set, 0));
+        }    }
 }
