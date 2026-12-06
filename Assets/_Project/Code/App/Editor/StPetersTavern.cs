@@ -100,9 +100,14 @@ namespace HiddenHarbours.App.Editor
         /// work lamp either: the evening grade is already orange, and a lamp that multiplies the room by its own
         /// warm colour on top of it washed floor, tables and people into one orange in the round-3 21:00 plate.
         /// The 5600 K flood is nearly neutral, so it lifts the room's own colours and leaves the warmth to the
-        /// grade. Its brightness and reach are the tavern's data (<see cref="TavernDef.LampGlowIntensityScale"/>,
+        /// grade. Since lamps burn their kind's colour (<see cref="LampKind"/>), the preset keeps the fitting and the falloff and the kind sets the colour. Its brightness and reach are the tavern's data (<see cref="TavernDef.LampGlowIntensityScale"/>,
         /// <see cref="TavernDef.LampGlowReachMetres"/> and the door-end pair's own two).</summary>
         public const LightPresets.Kind LampGlowPreset = LightPresets.Kind.Floodlight;
+
+        /// <summary>What kind of lamp the wall lamps are (main's lamp colours by kind, <see cref="LampPalette"/>): an old
+        /// public room's warm incandescent bulbs. The colour is the palette's row for the kind, not one of the tavern's own;
+        /// the preset above still sets the fitting, the bloom and the falloff.</summary>
+        public const LampType LampKind = LampType.Incandescent;
 
         /// <summary>The wall lamps' glows are named from this, the prefix their mount is listed under in
         /// Resources/LampMounts (a lamp on a wall facing the camera).</summary>
@@ -846,6 +851,7 @@ namespace HiddenHarbours.App.Editor
                 // its reach fitted to its room so the pool never lights the ground outside the walls.
                 var light = glow.AddComponent<PreconfiguredLight>();
                 light.Preset = LampGlowPreset;
+                light.LampType = LampKind;
                 // The bloom is the lamp's own glass (the art's 0.24 m), not the preset's bulkhead fitting.
                 light.FittingWidthMetres = WallLampLit.FootW;
                 light.ReachOverrideMetres = LampReach(p, def);

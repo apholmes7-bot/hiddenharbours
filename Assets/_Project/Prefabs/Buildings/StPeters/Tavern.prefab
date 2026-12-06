@@ -47,8 +47,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
   _shape: 1
   _coneHalfAngle: 30
-  _range: 0.24
-  _color: {r: 1, g: 0.93837404, b: 0.88348985, a: 1}
+  _range: 0.12
+  _color: {r: 1, g: 0.74, b: 0.42, a: 1}
   _intensity: 0.87000006
   _edgeSoftness: 0.72
   _angularSoftness: 0.4
@@ -71,6 +71,7 @@ MonoBehaviour:
   _bloomLiftMetres: 1.53125
   _reachMetres: 2.6028125
   _indoor: 1
+  _poolMaxGain: 0
   _originOffset: {x: 0, y: 0}
   _refreshHz: 20
 --- !u!114 &1242647015655320538
@@ -89,6 +90,7 @@ MonoBehaviour:
   _intensityScale: 0.6
   _fittingWidthMetres: 0.24
   _reachOverrideMetres: 2.6028125
+  _lampType: 5
 --- !u!1 &109403620918269999
 GameObject:
   m_ObjectHideFlags: 0
@@ -611,8 +613,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
   _shape: 1
   _coneHalfAngle: 30
-  _range: 0.24
-  _color: {r: 1, g: 0.93837404, b: 0.88348985, a: 1}
+  _range: 0.12
+  _color: {r: 1, g: 0.74, b: 0.42, a: 1}
   _intensity: 0.87000006
   _edgeSoftness: 0.72
   _angularSoftness: 0.4
@@ -635,6 +637,7 @@ MonoBehaviour:
   _bloomLiftMetres: 1.53125
   _reachMetres: 1.4416
   _indoor: 1
+  _poolMaxGain: 0
   _originOffset: {x: 0, y: 0}
   _refreshHz: 20
 --- !u!114 &8040179564122036000
@@ -653,6 +656,7 @@ MonoBehaviour:
   _intensityScale: 0.6
   _fittingWidthMetres: 0.24
   _reachOverrideMetres: 1.4416
+  _lampType: 5
 --- !u!1 &897551482995315507
 GameObject:
   m_ObjectHideFlags: 0
@@ -1110,8 +1114,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
   _shape: 1
   _coneHalfAngle: 30
-  _range: 0.24
-  _color: {r: 1, g: 0.93837404, b: 0.88348985, a: 1}
+  _range: 0.12
+  _color: {r: 1, g: 0.74, b: 0.42, a: 1}
   _intensity: 4.3500004
   _edgeSoftness: 0.72
   _angularSoftness: 0.4
@@ -1134,6 +1138,7 @@ MonoBehaviour:
   _bloomLiftMetres: 1.53125
   _reachMetres: 1.8416
   _indoor: 1
+  _poolMaxGain: 0
   _originOffset: {x: 0, y: 0}
   _refreshHz: 20
 --- !u!114 &6059349213603787853
@@ -1152,6 +1157,7 @@ MonoBehaviour:
   _intensityScale: 3
   _fittingWidthMetres: 0.24
   _reachOverrideMetres: 1.8416
+  _lampType: 5
 --- !u!1 &1546073872138678068
 GameObject:
   m_ObjectHideFlags: 0
@@ -2302,8 +2308,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
   _shape: 1
   _coneHalfAngle: 30
-  _range: 0.24
-  _color: {r: 1, g: 0.93837404, b: 0.88348985, a: 1}
+  _range: 0.12
+  _color: {r: 1, g: 0.74, b: 0.42, a: 1}
   _intensity: 0.87000006
   _edgeSoftness: 0.72
   _angularSoftness: 0.4
@@ -2326,6 +2332,7 @@ MonoBehaviour:
   _bloomLiftMetres: 1.53125
   _reachMetres: 1.2415999
   _indoor: 1
+  _poolMaxGain: 0
   _originOffset: {x: 0, y: 0}
   _refreshHz: 20
 --- !u!114 &9144306327132554551
@@ -2344,6 +2351,7 @@ MonoBehaviour:
   _intensityScale: 0.6
   _fittingWidthMetres: 0.24
   _reachOverrideMetres: 1.2415999
+  _lampType: 5
 --- !u!1 &2351062195064876925
 GameObject:
   m_ObjectHideFlags: 0
@@ -2809,8 +2817,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
   _shape: 1
   _coneHalfAngle: 30
-  _range: 0.24
-  _color: {r: 1, g: 0.93837404, b: 0.88348985, a: 1}
+  _range: 0.12
+  _color: {r: 1, g: 0.74, b: 0.42, a: 1}
   _intensity: 1.7400001
   _edgeSoftness: 0.72
   _angularSoftness: 0.4
@@ -2833,6 +2841,7 @@ MonoBehaviour:
   _bloomLiftMetres: 1.53125
   _reachMetres: 5.4616
   _indoor: 1
+  _poolMaxGain: 0
   _originOffset: {x: 0, y: 0}
   _refreshHz: 20
 --- !u!114 &8025483564836898776
@@ -2851,6 +2860,7 @@ MonoBehaviour:
   _intensityScale: 1.2
   _fittingWidthMetres: 0.24
   _reachOverrideMetres: 5.4616
+  _lampType: 5
 --- !u!1 &3167413768065385875
 GameObject:
   m_ObjectHideFlags: 0
@@ -4404,8 +4414,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
   _shape: 1
   _coneHalfAngle: 30
-  _range: 0.24
-  _color: {r: 1, g: 0.93837404, b: 0.88348985, a: 1}
+  _range: 0.12
+  _color: {r: 1, g: 0.74, b: 0.42, a: 1}
   _intensity: 1.7400001
   _edgeSoftness: 0.72
   _angularSoftness: 0.4
@@ -4428,6 +4438,7 @@ MonoBehaviour:
   _bloomLiftMetres: 1.53125
   _reachMetres: 2.12
   _indoor: 1
+  _poolMaxGain: 0
   _originOffset: {x: 0, y: 0}
   _refreshHz: 20
 --- !u!114 &7075502228468740988
@@ -4446,6 +4457,7 @@ MonoBehaviour:
   _intensityScale: 1.2
   _fittingWidthMetres: 0.24
   _reachOverrideMetres: 2.12
+  _lampType: 5
 --- !u!1 &4695982130411923256
 GameObject:
   m_ObjectHideFlags: 0
@@ -4840,8 +4852,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
   _shape: 1
   _coneHalfAngle: 30
-  _range: 0.24
-  _color: {r: 1, g: 0.93837404, b: 0.88348985, a: 1}
+  _range: 0.12
+  _color: {r: 1, g: 0.74, b: 0.42, a: 1}
   _intensity: 4.3500004
   _edgeSoftness: 0.72
   _angularSoftness: 0.4
@@ -4864,6 +4876,7 @@ MonoBehaviour:
   _bloomLiftMetres: 1.53125
   _reachMetres: 1.8416
   _indoor: 1
+  _poolMaxGain: 0
   _originOffset: {x: 0, y: 0}
   _refreshHz: 20
 --- !u!114 &5440203448410137228
@@ -4882,6 +4895,7 @@ MonoBehaviour:
   _intensityScale: 3
   _fittingWidthMetres: 0.24
   _reachOverrideMetres: 1.8416
+  _lampType: 5
 --- !u!1 &6288828860109581034
 GameObject:
   m_ObjectHideFlags: 0
@@ -7720,8 +7734,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
   _shape: 1
   _coneHalfAngle: 30
-  _range: 0.24
-  _color: {r: 1, g: 0.93837404, b: 0.88348985, a: 1}
+  _range: 0.12
+  _color: {r: 1, g: 0.74, b: 0.42, a: 1}
   _intensity: 0.87000006
   _edgeSoftness: 0.72
   _angularSoftness: 0.4
@@ -7744,6 +7758,7 @@ MonoBehaviour:
   _bloomLiftMetres: 1.53125
   _reachMetres: 4
   _indoor: 1
+  _poolMaxGain: 0
   _originOffset: {x: 0, y: 0}
   _refreshHz: 20
 --- !u!114 &1302629049653031888
@@ -7762,6 +7777,7 @@ MonoBehaviour:
   _intensityScale: 0.6
   _fittingWidthMetres: 0.24
   _reachOverrideMetres: 4
+  _lampType: 5
 --- !u!1 &8468377209252948138
 GameObject:
   m_ObjectHideFlags: 0
@@ -8609,8 +8625,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
   _shape: 1
   _coneHalfAngle: 30
-  _range: 0.24
-  _color: {r: 1, g: 0.93837404, b: 0.88348985, a: 1}
+  _range: 0.12
+  _color: {r: 1, g: 0.74, b: 0.42, a: 1}
   _intensity: 1.7400001
   _edgeSoftness: 0.72
   _angularSoftness: 0.4
@@ -8633,6 +8649,7 @@ MonoBehaviour:
   _bloomLiftMetres: 1.53125
   _reachMetres: 4.62
   _indoor: 1
+  _poolMaxGain: 0
   _originOffset: {x: 0, y: 0}
   _refreshHz: 20
 --- !u!114 &7288288537033639878
@@ -8651,6 +8668,7 @@ MonoBehaviour:
   _intensityScale: 1.2
   _fittingWidthMetres: 0.24
   _reachOverrideMetres: 4.62
+  _lampType: 5
 --- !u!1 &9002348411509336487
 GameObject:
   m_ObjectHideFlags: 0
