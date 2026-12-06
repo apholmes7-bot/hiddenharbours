@@ -107,6 +107,11 @@ Shader "HiddenHarbours/LitSprite"
         _EmitGateSoftness ("Glow gate softness", Range(0.01, 1)) = 0.3
         // With no day and night cycle running (EditMode, a bare art scene) the glow shows at this.
         _EmitGateNoCycle ("Glow with no cycle running", Range(0, 1)) = 0
+        // How much of each light SOURCE (the emitter byte's high three bits) shows: sources 0..3 in Lo, 4..7 in
+        // Hi. A building that keeps hours of its own (the tavern) writes them per renderer through Core's
+        // EmitterSourceGains; every other house leaves them at 1 and glows by the dark alone, as before.
+        [HideInInspector] _EmitSourceGainLo ("Glow per source 0-3", Vector) = (1, 1, 1, 1)
+        [HideInInspector] _EmitSourceGainHi ("Glow per source 4-7", Vector) = (1, 1, 1, 1)
         // The stencil bit a BUILDING marks where it draws, so the lamp pools (a light on the GROUND) skip its
         // walls and roof. 0 = marks nothing, which is every material that does not set it: the default draws
         // exactly as before. The pool material reads the same bit (LampPool.mat).
@@ -214,7 +219,7 @@ Shader "HiddenHarbours/LitSprite"
                 if (_LightEmitChannels > 0.5)
                 {
                     SPRITE_LIT_DECOR_EMIT_PARAMS(emitParams)
-                    col.rgb += SpriteLitDecorEmit(IN.uv, emitParams) * WindowGlassShape(IN.uv, emitParams);
+                    col.rgb += SpriteLitDecorEmit(IN.uv, emitParams) * WindowGlassShape(IN.uv, emitParams) * SpriteLitDecorEmitSourceGain(IN.uv, emitParams);
                 }
 
                 // ---- the fisher, read through this foliage (owner ruling 2026-08-16) ---------------

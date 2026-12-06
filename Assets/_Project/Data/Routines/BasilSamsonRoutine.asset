@@ -31,9 +31,13 @@ MonoBehaviour:
     Why: back out to the pier head with a rod. He is who is there when you come home
       under power
     Doing: {fileID: 11400000, guid: e3d4c6af1f384439bd0b44de9256765b, type: 2}
-  - StartHour: 19.5
+  - StartHour: 17.5
+    StationId: station.st_peters.tavern_bar_a
+    Activity: 3
+    Why: the whole island again in the dusk, and into the tavern at the end of it
+  - StartHour: 22.5
     StationId: station.st_peters.home_sage_b
     Activity: 0
-    Why: the whole island again, in the dusk, and in
+    Why: across the green and in
   WalkSpeedMetresPerSecond: 0.95
   ScheduleJitterMinutes: 8
