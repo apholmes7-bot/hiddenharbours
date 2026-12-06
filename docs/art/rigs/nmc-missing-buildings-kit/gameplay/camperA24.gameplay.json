@@ -1,0 +1,202 @@
+{
+ "schema": "hidden-harbours/nmc-missing-building@1",
+ "generatedBy": "NmcMissingBuildings 1.4 (12-05: the trailers as towable data)",
+ "key": "camperA24",
+ "id": "camper.nmc_camp_a24",
+ "name": "A cream clipper trailer",
+ "defType": null,
+ "scene": "keyscene.nmc_campground",
+ "record": {
+  "rowDir": 2,
+  "kit": "CamperIso",
+  "defType": "VehicleDef"
+ },
+ "replaces": {
+  "sameSize": true,
+  "samePivot": true,
+  "sameId": true,
+  "pr": 1673,
+  "file": "NmcCamp_CamperIso_d2_0d892f39.png",
+  "why": "CamperIso shades with an ordered dither"
+ },
+ "rendered": {
+  "kind": "mb_camper",
+  "renderDir": 0,
+  "options": {
+   "variant": "clipper",
+   "paint": "cream",
+   "awning": true,
+   "winAwn": false
+  },
+  "ppu": 32,
+  "elevationDeg": 40,
+  "look": "lib/look.cjs: flatten, unify, courses, letters (lib/fonts.cjs, one art pixel per pixel), warm glass, despeckle, speck"
+ },
+ "sprite": {
+  "file": "NmcMissing_camperA24.png",
+  "glow": "NmcMissing_camperA24_glow.png",
+  "w": 281,
+  "h": 127,
+  "sizeM": [
+   8.781,
+   3.969
+  ],
+  "pivotPx": [
+   161,
+   105
+  ],
+  "pivotUnity": [
+   0.572954,
+   0.173228
+  ]
+ },
+ "units": "metres from the pivot (the foot point: the row\u2019s At on the ground): +x east, +y north, +z up, as the row shows the piece (dir 2)",
+ "foot": [
+  0,
+  0
+ ],
+ "sizeM": {
+  "w": 7.16,
+  "d": 2.2,
+  "h": 3,
+  "floor": 0.7
+ },
+ "bounds": {
+  "x": [
+   -4.92,
+   3.75
+  ],
+  "y": [
+   -1.094,
+   2.663
+  ],
+  "z": [
+   0,
+   3
+  ]
+ },
+ "blocks": [
+  [
+   [
+    3.58,
+    1.1
+   ],
+   [
+    -3.58,
+    1.1
+   ],
+   [
+    -3.58,
+    -1.1
+   ],
+   [
+    3.58,
+    -1.1
+   ]
+  ]
+ ],
+ "sortLine": {
+  "y": -1.1,
+  "px": 128,
+  "note": "a figure north of this line (above it on screen) is drawn behind the piece"
+ },
+ "era": "mid",
+ "eraWhy": "a vintage aluminium clipper trailer of the 1950s and 1960s",
+ "trailer": {
+  "lengthM": {
+   "body": 7.16,
+   "overall": 8.52,
+   "note": "overall = the body and the A-frame tongue to the coupler\u2019s tip; the record names it \"a 26 ft clipper (cream paint)\""
+  },
+  "widthM": 2.2,
+  "heightM": 3,
+  "hitch": {
+   "heightM": 0.42,
+   "tongueM": 1.36,
+   "note": "the coupler\u2019s middle above level ground; the tongue from the body\u2019s nose to the coupler\u2019s tip"
+  },
+  "axles": 1,
+  "wheelDiameterM": 0.68,
+  "bodyStyle": "a riveted aluminium travel trailer with rounded nose and tail: a clipper, the long model",
+  "modelEra": "1950s to 1960s",
+  "paint": {
+   "body": "#d9be80",
+   "stripe": "#b0b6b9",
+   "windowFrames": "#b0b6b9",
+   "awning": [
+    "#9a9073",
+    "#4c7760"
+   ],
+   "chassis": "#575d63",
+   "tyres": "#45494d",
+   "note": "each the lit tone of its ramp; the stripe is the bright aluminium belt; the window frames are aluminium (at 32 px a metre the panes sit straight in the skin)"
+  },
+  "stands": {
+   "scene": "keyscene.nmc_campground",
+   "pitch": "pitch.nmc_camp_a24",
+   "at": [
+    -19.02,
+    -36.38
+   ],
+   "z": 6,
+   "rowDir": 2,
+   "facing": "its hitch west, its door and awning north (its road side to the camera)",
+   "proposed": false,
+   "frame": "region metres: x east, y north; z above mean sea level",
+   "source": "Assets/_Project/Data/KeyScenes/KeyScene_nmc_campground.asset, row camper.nmc_camp_a24"
+  },
+  "moves": "towable_later",
+  "movesWhy": "not Ginny\u2019s camper (hers stands on her back lot in St Peters and never moves); a small trailer that may become towable later",
+  "household": "a painter from Baddeck in a cream clipper"
+ },
+ "lights": [
+  {
+   "id": "lamp_1",
+   "fixture": "porch light",
+   "kind": "incandescent",
+   "hex": "#ffcf86",
+   "at": [
+    -0.62,
+    1.16
+   ],
+   "heightM": 2.07,
+   "px": [
+    141,
+    30
+   ],
+   "over": null,
+   "aim": null,
+   "light": {
+    "colour": "#ffcf86",
+    "radiusM": 2,
+    "intensity": 0.28
+   },
+   "when": "dusk to dawn",
+   "drawn": "unlit in the day picture and absent from the _glow: the game lights it here"
+  }
+ ],
+ "litSigns": [],
+ "doors": [
+  {
+   "id": "door.camper",
+   "verb": "enter",
+   "at": [
+    -0.08,
+    1.1,
+    0.7
+   ],
+   "stand": [
+    -0.08,
+    1.8
+   ]
+  }
+ ],
+ "words": [],
+ "panes": {
+  "lit": 2,
+  "unlit": 2,
+  "curtained": 2,
+  "blinds": 0,
+  "cafeCurtains": 0
+ }
+}
