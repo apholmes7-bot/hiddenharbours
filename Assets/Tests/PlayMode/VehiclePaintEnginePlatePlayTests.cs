@@ -332,10 +332,21 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTest]
         public IEnumerator CompactTractorCarryingThePallet_WithThePlayerSeated_AtMidday()
         {
-            yield return ForkMachineCarryingThePallet("Assets/_Project/Data/Vehicles/CompactTractor.asset", "forks_tractor");
+            yield return ForkMachineCarryingThePallet("Assets/_Project/Data/Vehicles/CompactTractor.asset", "forks_tractor", ForkPlateLift);
         }
 
-        IEnumerator ForkMachineCarryingThePallet(string defPath, string prefix)
+        /// <summary>The tractor as above with her forks at the TOP of their travel: the tines and the load
+        /// must have risen together. Plates <c>forks_tractor_max_noon_*.png</c>.</summary>
+        [UnityTest]
+        public IEnumerator CompactTractorCarryingThePallet_AtMaxLift_WithThePlayerSeated_AtMidday()
+        {
+            yield return ForkMachineCarryingThePallet("Assets/_Project/Data/Vehicles/CompactTractor.asset", "forks_tractor_max", MaxLift);
+        }
+
+        // A lift request past any mast: the forks clamp it to the top of their own travel.
+        const float MaxLift = float.MaxValue;
+
+        IEnumerator ForkMachineCarryingThePallet(string defPath, string prefix, float liftWanted)
         {
             string dir = System.Environment.GetEnvironmentVariable(EnvDir);
             if (string.IsNullOrEmpty(dir))
@@ -389,24 +400,34 @@ namespace HiddenHarbours.Tests.PlayMode
             var pallet = palletGo.AddComponent<Pallet>();
             pallet.Configure(kind, "pallet.plate");
             palletGo.SetActive(true);
+            float liftTo = Mathf.Min(liftWanted, def.Forks.MaxLiftMeters);
             forks.LiftDemand = 1f;
-            for (int i = 0; i < 400 && (forks.Load == null || forks.LiftMeters < ForkPlateLift); i++) forks.Step(0.02f);
+            for (int i = 0; i < 2000 && (forks.Load == null || forks.LiftMeters < liftTo - 1e-4f); i++) forks.Step(0.02f);
             forks.LiftDemand = 0f;
             Assert.That(forks.Load, Is.SameAs(pallet), "the pallet is on her forks");
 
-            // The stand-in footprint: a plain plan rectangle at the pallet, lifted on screen by its height.
+            // The stand-in deck (a TEST rectangle; the pallet ships no art): drawn where her carrier says the
+            // load sits in HER picture, through Core (CarriedLoads), at the order and occluder ids it gives,
+            // with the occludable sprite shader a deck rider uses, and foreshortened by her rig camera.
+            Assert.That(CarriedLoads.TryFor(pallet, out ICarriedLoadView view), Is.True, "no carrier publishes the load");
+            float elevation = def.Mesh.ElevationDeg * Mathf.Deg2Rad;
             var tex = Spawn(new Texture2D(1, 1));
             tex.SetPixel(0, 0, PalletStandInColor);
             tex.Apply();
+            // Projector: the camera's foreshortening applied AFTER the footprint is turned, so the turned
+            // rectangle draws as the parallelogram her picture would draw it as.
+            var projector = Spawn(new GameObject("PalletStandInProjector"));
+            projector.transform.localScale = new Vector3(1f, Mathf.Sin(elevation), 1f);
             var standIn = Spawn(new GameObject("PalletStandIn"));
-            standIn.transform.SetParent(palletGo.transform, false);
+            standIn.transform.SetParent(projector.transform, false);
+            standIn.transform.localRotation = Quaternion.Euler(0f, 0f, ForkPlateHeading);
             standIn.transform.localScale = new Vector3(kind.WidthMeters, kind.DepthMeters, 1f);
-            // Height reads as screen-up, not along her nose: offset in WORLD y after the footprint is turned.
-            standIn.transform.position = palletGo.transform.position
-                                         + Vector3.up * (pallet.LiftMeters + kind.DeckHeightMeters);
             var standInSr = standIn.AddComponent<SpriteRenderer>();
             standInSr.sprite = Spawn(Sprite.Create(tex, new Rect(0, 0, 1, 1), new Vector2(0.5f, 0.5f), 1f));
-            standInSr.sortingOrder = 32000;
+            var occludable = Shader.Find("HiddenHarbours/DeckOccludedSprite");
+            Assert.That(occludable, Is.Not.Null, "the occludable sprite shader is not in the build");
+            standInSr.sharedMaterial = Spawn(new Material(occludable));
+            var mpb = new MaterialPropertyBlock();
 
             // The player in her seat, drawn by his shipped drive clip.
             var playerGo = Spawn(new GameObject("Fisher", typeof(SpriteRenderer), typeof(Rigidbody2D)));
@@ -415,6 +436,8 @@ namespace HiddenHarbours.Tests.PlayMode
             var walk = playerGo.AddComponent<HiddenHarbours.Player.PlayerWalkController>();
             playerGo.AddComponent<IsoCharacterSprite>().Configure(fisher);
             playerGo.AddComponent<CharacterClipPlayer>();
+            // The walker's own Y-sort, as he ships: the driver's order is what the game gives him, not 0.
+            playerGo.AddComponent<YSortSprite>().Dynamic = true;
             var drive = playerGo.AddComponent<HiddenHarbours.Player.PlayerDrivePresenter>();
             drive.ConfigureMounts(mounts);
             var switcherGo = Spawn(new GameObject("Switcher"));
@@ -426,9 +449,23 @@ namespace HiddenHarbours.Tests.PlayMode
             for (int i = 0; i < 4; i++) yield return null;
             Assert.That(drive.IsShowing, Is.True, $"nobody is drawn in the {def.Id}'s open seat");
 
+            // Place, sort and mask the stand-in deck from the carrier's view of this frame.
+            Vector2 drawn = view.LoadDrawnWorldPosition;
+            projector.transform.position = new Vector3(drawn.x, drawn.y + kind.DeckHeightMeters * Mathf.Cos(elevation), 0f);
+            standIn.transform.localPosition = Vector3.zero;
+            standInSr.sortingOrder = view.LoadSortingOrder;
+            standInSr.GetPropertyBlock(mpb);
+            mpb.SetFloat("_HHDeckOccluderId", view.LoadOccluderId);
+            mpb.SetFloat("_HHDeckOccluderIdTop", view.LoadOccluderIdTop);
+            standInSr.SetPropertyBlock(mpb);
+            var body = go.GetComponentInChildren<IVehicleBodyPose>();
+            int driverOrder = playerGo.GetComponent<SpriteRenderer>().sortingOrder;
+
             File.WriteAllText(Path.Combine(dir, prefix + "_state.txt"),
                 $"{def.Id}: lift {forks.LiftMeters:0.###} m, load {pallet.LiftableId} at ({pallet.Position.x:0.##},{pallet.Position.y:0.##}) " +
-                $"lifted {pallet.LiftMeters:0.###} m; heel {def.ForkMountLocal}; driver showing {drive.IsShowing}\n");
+                $"lifted {pallet.LiftMeters:0.###} m; heel {def.ForkMountLocal}; driver showing {drive.IsShowing}; " +
+                $"orders: machine {body?.SortingOrder}, load {view.LoadSortingOrder}, driver {driverOrder}; " +
+                $"load occluder ids {view.LoadOccluderId:0.###}..{view.LoadOccluderIdTop:0.###}; drawn ({drawn.x:0.##},{drawn.y:0.##})\n");
 
             yield return Hour(clock, NoonHour);
             Save(dir, "noon", Capture(cam), prefix);
