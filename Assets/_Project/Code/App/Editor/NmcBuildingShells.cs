@@ -719,7 +719,12 @@ namespace HiddenHarbours.App.Editor
                     continue;
                 }
                 SpriteRenderer sr = have.GetComponent<SpriteRenderer>() ?? throw new Refusal($"{s.Name}/{b.Name} draws nothing.");
-                Vector2 size = sr.sprite.bounds.size;
+                // A building dressed in its art lets its switched-off quads drop the placeholder square
+                // (NmcBuildingArt); the quad is still laid out in the square's units, so size it by the square.
+                if (sr.sprite == null)
+                    square ??= AssetDatabase.LoadAllAssetsAtPath(SquareSprite).OfType<Sprite>().FirstOrDefault()
+                               ?? throw new Refusal($"no sprite in {SquareSprite}; the greybox kit is missing.");
+                Vector2 size = (sr.sprite != null ? sr.sprite : square).bounds.size;
                 var at = new Vector3(world.center.x, world.center.y, 0f);
                 var scale = new Vector3(world.width / size.x, world.height / size.y, 1f);
                 if ((have.localPosition - at).sqrMagnitude > PathToleranceMetres * PathToleranceMetres) { have.localPosition = at; changed = true; }
