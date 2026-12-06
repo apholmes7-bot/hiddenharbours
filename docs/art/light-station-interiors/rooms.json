@@ -1,0 +1,805 @@
+{
+  "schema": "light-station-interiors@1",
+  "writtenBy": "tools/light-station-rooms/build.mjs",
+  "ppu": 32,
+  "facings": 8,
+  "note": "GENERATED. Do not hand-edit: re-run the script. Pivot = the floor centre (rooms) or footprint centre (props), in cropped-cell px from the cell top-left, as Interiors.json. Unity pivot = (pivotX/cellW, (cellH-pivotY)/cellH). Anchors are per facing d0..d7.",
+  "rooms": [
+    {
+      "key": "keepersHouse",
+      "label": "Keepers' house — ground floor",
+      "sheet": "Interior_keepersHouse.png",
+      "facings": 8,
+      "cols": 6,
+      "rows": 2,
+      "cellW": 330,
+      "cellH": 271,
+      "nativeCellW": 1180,
+      "nativeCellH": 900,
+      "cropX": 425,
+      "cropY": 395,
+      "pivotX": 165,
+      "pivotY": 165,
+      "unityPivotX": 0.5,
+      "unityPivotY": 0.391144,
+      "sheetW": 1980,
+      "sheetH": 542,
+      "footprintWidthMetres": 8.2,
+      "footprintLengthMetres": 6.4,
+      "storeyHeightMetres": 2.65,
+      "liftedByMetres": 0,
+      "wallHeightMetres": 2.41,
+      "convention": "CounterClockwise (cell i depicts +45*i, as Interiors.json)",
+      "roomFrame": "room +Y = toward the tower (model +x); room +X = model -y (south). The door is on room +Y.",
+      "door": {
+        "onPlusY": true,
+        "acrossMetres": 0.5,
+        "widthMetres": 1,
+        "heightMetres": 2.05
+      },
+      "anchors": {
+        "floor": {
+          "x": [
+            165,
+            165,
+            165,
+            165,
+            165,
+            165,
+            165,
+            165
+          ],
+          "y": [
+            165,
+            165,
+            165,
+            165,
+            165,
+            165,
+            165,
+            165
+          ]
+        },
+        "door": {
+          "x": [
+            181,
+            107.53,
+            67.72,
+            84.9,
+            149,
+            222.47,
+            262.28,
+            245.1
+          ],
+          "y": [
+            102.47,
+            113.51,
+            154.72,
+            201.94,
+            227.53,
+            216.49,
+            175.28,
+            128.06
+          ]
+        },
+        "stairFoot": {
+          "x": [
+            149,
+            91.23,
+            76.68,
+            113.86,
+            181,
+            238.77,
+            253.32,
+            216.14
+          ],
+          "y": [
+            108.23,
+            132.13,
+            175.28,
+            212.42,
+            221.77,
+            197.87,
+            154.72,
+            117.58
+          ]
+        },
+        "stairHead": {
+          "x": [
+            149,
+            197.13,
+            226.44,
+            219.76,
+            181,
+            132.87,
+            103.56,
+            110.24
+          ],
+          "y": [
+            139.53,
+            135.24,
+            110.32,
+            79.39,
+            60.55,
+            64.84,
+            89.75,
+            120.69
+          ]
+        },
+        "hearth": {
+          "x": [
+            107.4,
+            131.06,
+            174.6,
+            212.52,
+            222.6,
+            198.94,
+            155.4,
+            117.48
+          ],
+          "y": [
+            171.17,
+            195.54,
+            202.02,
+            186.82,
+            158.83,
+            134.46,
+            127.98,
+            143.18
+          ]
+        }
+      },
+      "placements": {
+        "furniture": [
+          {
+            "id": "oil_stove",
+            "sprite": "InteriorProp_oilStove.png (new, Props/)",
+            "roomX": 1.36,
+            "roomY": 1.15,
+            "frontDeg": 90,
+            "turnSteps": 2,
+            "modelX": 1.15,
+            "modelY": -1.36
+          },
+          {
+            "id": "rug",
+            "sprite": "baked into the room sheet (a floor piece)",
+            "roomX": 2.3,
+            "roomY": 1.35,
+            "frontDeg": 90,
+            "turnSteps": 2,
+            "modelX": 1.35,
+            "modelY": -2.3
+          },
+          {
+            "id": "armchair_w",
+            "sprite": "InteriorProp_armchair.png (new, Props/)",
+            "roomX": 2.3,
+            "roomY": 0.3,
+            "frontDeg": 180,
+            "turnSteps": 4,
+            "modelX": 0.3,
+            "modelY": -2.3
+          },
+          {
+            "id": "armchair_e",
+            "sprite": "InteriorProp_armchair.png (new, Props/)",
+            "roomX": 2.3,
+            "roomY": 2.42,
+            "frontDeg": 0,
+            "turnSteps": 0,
+            "modelX": 2.42,
+            "modelY": -2.3
+          },
+          {
+            "id": "log_desk",
+            "sprite": "InteriorProp_logDesk.png (new, Props/)",
+            "roomX": 3.56,
+            "roomY": 0.9,
+            "frontDeg": 270,
+            "turnSteps": 6,
+            "modelX": 0.9,
+            "modelY": -3.56
+          },
+          {
+            "id": "desk_chair",
+            "sprite": "InteriorProp_chair.png (reused: Assets/_Project/Art/Sprites/Interiors/Props/)",
+            "roomX": 2.98,
+            "roomY": 0.9,
+            "frontDeg": 90,
+            "turnSteps": 2,
+            "modelX": 0.9,
+            "modelY": -2.98
+          },
+          {
+            "id": "radio_table",
+            "sprite": "InteriorProp_radioTable.png (new, Props/)",
+            "roomX": 3.67,
+            "roomY": 2.3,
+            "frontDeg": 270,
+            "turnSteps": 6,
+            "modelX": 2.3,
+            "modelY": -3.67
+          },
+          {
+            "id": "kitchen_table",
+            "sprite": "InteriorProp_table.png (reused: Assets/_Project/Art/Sprites/Interiors/Props/)",
+            "roomX": -2.25,
+            "roomY": -2,
+            "frontDeg": 180,
+            "turnSteps": 4,
+            "modelX": -2,
+            "modelY": 2.25
+          },
+          {
+            "id": "kitchen_chair_w",
+            "sprite": "InteriorProp_chair.png (reused: Assets/_Project/Art/Sprites/Interiors/Props/)",
+            "roomX": -2.25,
+            "roomY": -2.72,
+            "frontDeg": 180,
+            "turnSteps": 4,
+            "modelX": -2.72,
+            "modelY": 2.25
+          },
+          {
+            "id": "kitchen_chair_e",
+            "sprite": "InteriorProp_chair.png (reused: Assets/_Project/Art/Sprites/Interiors/Props/)",
+            "roomX": -2.25,
+            "roomY": -1.28,
+            "frontDeg": 0,
+            "turnSteps": 0,
+            "modelX": -1.28,
+            "modelY": 2.25
+          },
+          {
+            "id": "kitchen_dresser",
+            "sprite": "InteriorProp_kitchenDresser.png (new, Props/)",
+            "roomX": -3.28,
+            "roomY": -2.79,
+            "frontDeg": 180,
+            "turnSteps": 4,
+            "modelX": -2.79,
+            "modelY": 3.28
+          }
+        ],
+        "fixtures": [
+          {
+            "id": "fx_range",
+            "sprite": "Appliance_cookStove (the range)",
+            "roomX": -1.8,
+            "roomY": -0.66,
+            "frontDeg": 0,
+            "turnSteps": 0,
+            "modelX": -0.66,
+            "modelY": 1.8,
+            "kind": "Stove"
+          },
+          {
+            "id": "fx_counter",
+            "sprite": "Fixture_kitchenSink at the west half of the run, Fixture_prepCounter at the east half",
+            "roomX": -3.63,
+            "roomY": -0.28,
+            "frontDeg": 90,
+            "turnSteps": 2,
+            "modelX": -0.28,
+            "modelY": 3.63,
+            "kind": "KitchenSink + PrepCounter"
+          },
+          {
+            "id": "fx_fridge",
+            "sprite": "Fixture_fridge",
+            "roomX": -3.6,
+            "roomY": -1.8,
+            "frontDeg": 90,
+            "turnSteps": 2,
+            "modelX": -1.8,
+            "modelY": 3.6,
+            "kind": "Fridge"
+          },
+          {
+            "id": "fx_tub",
+            "sprite": "Fixture_bath",
+            "roomX": -3.12,
+            "roomY": 1.36,
+            "frontDeg": 90,
+            "turnSteps": 2,
+            "modelX": 1.36,
+            "modelY": 3.12,
+            "kind": "Bath"
+          },
+          {
+            "id": "fx_basin",
+            "sprite": "Fixture_bathroomSink",
+            "roomX": -3.73,
+            "roomY": 2.25,
+            "frontDeg": 90,
+            "turnSteps": 2,
+            "modelX": 2.25,
+            "modelY": 3.73,
+            "kind": "BathroomSink"
+          },
+          {
+            "id": "fx_wc",
+            "sprite": "Fixture_toiletModern",
+            "roomX": -2.95,
+            "roomY": 2.68,
+            "frontDeg": 0,
+            "turnSteps": 0,
+            "modelX": 2.68,
+            "modelY": 2.95,
+            "kind": "Toilet"
+          }
+        ]
+      }
+    },
+    {
+      "key": "keepersHouseUpper",
+      "label": "Keepers' house — upper storey",
+      "sheet": "Interior_keepersHouseUpper.png",
+      "facings": 8,
+      "cols": 6,
+      "rows": 2,
+      "cellW": 330,
+      "cellH": 278,
+      "nativeCellW": 1180,
+      "nativeCellH": 900,
+      "cropX": 425,
+      "cropY": 388,
+      "pivotX": 165,
+      "pivotY": 172,
+      "unityPivotX": 0.5,
+      "unityPivotY": 0.381295,
+      "sheetW": 1980,
+      "sheetH": 556,
+      "footprintWidthMetres": 8.2,
+      "footprintLengthMetres": 6.4,
+      "storeyHeightMetres": 2.65,
+      "liftedByMetres": 2.65,
+      "wallHeightMetres": 2.41,
+      "convention": "CounterClockwise (cell i depicts +45*i, as Interiors.json)",
+      "roomFrame": "room +Y = toward the tower (model +x); room +X = model -y (south). The door is on room +Y.",
+      "door": null,
+      "anchors": {
+        "floor": {
+          "x": [
+            165,
+            165,
+            165,
+            165,
+            165,
+            165,
+            165,
+            165
+          ],
+          "y": [
+            172,
+            172,
+            172,
+            172,
+            172,
+            172,
+            172,
+            172
+          ]
+        },
+        "stairHead": {
+          "x": [
+            149,
+            197.13,
+            226.44,
+            219.76,
+            181,
+            132.87,
+            103.56,
+            110.24
+          ],
+          "y": [
+            211.49,
+            207.2,
+            182.28,
+            151.35,
+            132.51,
+            136.8,
+            161.72,
+            192.65
+          ]
+        },
+        "stairFoot": {
+          "x": [
+            149,
+            91.23,
+            76.68,
+            113.86,
+            181,
+            238.77,
+            253.32,
+            216.14
+          ],
+          "y": [
+            180.19,
+            204.09,
+            247.25,
+            284.38,
+            293.73,
+            269.83,
+            226.68,
+            189.55
+          ]
+        }
+      },
+      "placements": {
+        "furniture": [
+          {
+            "id": "bed_south",
+            "sprite": "InteriorProp_bed.png (reused: Assets/_Project/Art/Sprites/Interiors/Props/)",
+            "roomX": 2.5,
+            "roomY": -2.01,
+            "frontDeg": 180,
+            "turnSteps": 4,
+            "modelX": -2.01,
+            "modelY": -2.5
+          },
+          {
+            "id": "sea_chest",
+            "sprite": "InteriorProp_seaChest.png (reused: Assets/_Project/Art/Sprites/Interiors/Props/)",
+            "roomX": 2.5,
+            "roomY": -0.7,
+            "frontDeg": 180,
+            "turnSteps": 4,
+            "modelX": -0.7,
+            "modelY": -2.5
+          },
+          {
+            "id": "dresser_south",
+            "sprite": "InteriorProp_dresser.png (reused: Assets/_Project/Art/Sprites/Interiors/Props/)",
+            "roomX": 2.5,
+            "roomY": 2.79,
+            "frontDeg": 0,
+            "turnSteps": 0,
+            "modelX": 2.79,
+            "modelY": -2.5
+          },
+          {
+            "id": "bed_north",
+            "sprite": "InteriorProp_bed.png (reused: Assets/_Project/Art/Sprites/Interiors/Props/)",
+            "roomX": -2.75,
+            "roomY": -2.01,
+            "frontDeg": 180,
+            "turnSteps": 4,
+            "modelX": -2.01,
+            "modelY": 2.75
+          },
+          {
+            "id": "dresser_north",
+            "sprite": "InteriorProp_dresser.png (reused: Assets/_Project/Art/Sprites/Interiors/Props/)",
+            "roomX": -2.6,
+            "roomY": 2.79,
+            "frontDeg": 0,
+            "turnSteps": 0,
+            "modelX": 2.79,
+            "modelY": 2.6
+          }
+        ],
+        "fixtures": []
+      }
+    },
+    {
+      "key": "lightTower",
+      "label": "Light tower — ground room",
+      "sheet": "Interior_lightTower.png",
+      "facings": 8,
+      "cols": 8,
+      "rows": 1,
+      "cellW": 150,
+      "cellH": 159,
+      "nativeCellW": 1180,
+      "nativeCellH": 900,
+      "cropX": 515,
+      "cropY": 449,
+      "pivotX": 75,
+      "pivotY": 111,
+      "unityPivotX": 0.5,
+      "unityPivotY": 0.301887,
+      "sheetW": 1200,
+      "sheetH": 159,
+      "footprintWidthMetres": 4.68,
+      "footprintLengthMetres": 4.68,
+      "storeyHeightMetres": 2.65,
+      "liftedByMetres": 0,
+      "wallHeightMetres": 2.41,
+      "convention": "CounterClockwise (cell i depicts +45*i, as Interiors.json)",
+      "roomFrame": "the model frame; the door is on room -Y",
+      "door": {
+        "onPlusY": false,
+        "acrossMetres": 0,
+        "widthMetres": 1,
+        "heightMetres": 2.05
+      },
+      "anchors": {
+        "floor": {
+          "x": [
+            75,
+            75,
+            75,
+            75,
+            75,
+            75,
+            75,
+            75
+          ],
+          "y": [
+            111,
+            111,
+            111,
+            111,
+            111,
+            111,
+            111,
+            111
+          ]
+        },
+        "door": {
+          "x": [
+            75,
+            120.25,
+            139,
+            120.25,
+            75,
+            29.75,
+            11,
+            29.75
+          ],
+          "y": [
+            152.14,
+            140.09,
+            111,
+            81.91,
+            69.86,
+            81.91,
+            111,
+            140.09
+          ]
+        },
+        "stairFoot": {
+          "x": [
+            60.7,
+            99.65,
+            124.16,
+            119.87,
+            89.3,
+            50.35,
+            25.84,
+            30.13
+          ],
+          "y": [
+            142.6,
+            139.84,
+            120.19,
+            95.15,
+            79.4,
+            82.16,
+            101.81,
+            126.85
+          ]
+        },
+        "hatch": {
+          "x": [
+            53.5,
+            27.69,
+            29.59,
+            58.1,
+            96.5,
+            122.31,
+            120.41,
+            91.9
+          ],
+          "y": [
+            16.85,
+            35.18,
+            59.86,
+            76.45,
+            75.23,
+            56.9,
+            32.22,
+            15.63
+          ]
+        }
+      },
+      "placements": {
+        "furniture": [
+          {
+            "id": "work_bench",
+            "sprite": "InteriorProp_workBench.png (new, Props/)",
+            "roomX": 1.06,
+            "roomY": 1.06,
+            "frontDeg": 315,
+            "turnSteps": 7,
+            "modelX": 1.06,
+            "modelY": 1.06
+          },
+          {
+            "id": "oil_cans",
+            "sprite": "InteriorProp_oilCans.png (new, Props/)",
+            "roomX": 0,
+            "roomY": 1.7,
+            "frontDeg": 0,
+            "turnSteps": 0,
+            "modelX": 0,
+            "modelY": 1.7
+          }
+        ],
+        "fixtures": []
+      }
+    }
+  ],
+  "props": [
+    {
+      "key": "armchair",
+      "label": "Armchair (sitting room, two placed)",
+      "source": "PropIso.emit('armchair', wing) — the prop rig's own model",
+      "sheet": "InteriorProp_armchair.png",
+      "facings": 8,
+      "cols": 8,
+      "rows": 1,
+      "cellW": 32,
+      "cellH": 41,
+      "nativeCellW": 460,
+      "nativeCellH": 460,
+      "cropX": 214,
+      "cropY": 299,
+      "pivotX": 16,
+      "pivotY": 31,
+      "unityPivotX": 0.5,
+      "unityPivotY": 0.243902,
+      "sheetW": 256,
+      "sheetH": 41,
+      "propFootprintWidth": 0.72,
+      "propFootprintDepth": 0.72,
+      "front": "-Y (faces the camera in cell d0), as interiorPropRig.js"
+    },
+    {
+      "key": "kitchenDresser",
+      "label": "Kitchen dresser (glazed dish hutch)",
+      "source": "PropIso.emit('hutch', glazed) — the prop rig's own model",
+      "sheet": "InteriorProp_kitchenDresser.png",
+      "facings": 8,
+      "cols": 8,
+      "rows": 1,
+      "cellW": 36,
+      "cellH": 72,
+      "nativeCellW": 460,
+      "nativeCellH": 460,
+      "cropX": 212,
+      "cropY": 269,
+      "pivotX": 18,
+      "pivotY": 61,
+      "unityPivotX": 0.5,
+      "unityPivotY": 0.152778,
+      "sheetW": 288,
+      "sheetH": 72,
+      "propFootprintWidth": 1.05,
+      "propFootprintDepth": 0.5,
+      "front": "-Y (faces the camera in cell d0), as interiorPropRig.js"
+    },
+    {
+      "key": "logDesk",
+      "label": "Keepers' desk with the station log",
+      "source": "PropIso.emit('writingDesk', pedestal) + the logbook, pen and rolled chart (new)",
+      "sheet": "InteriorProp_logDesk.png",
+      "facings": 8,
+      "cols": 8,
+      "rows": 1,
+      "cellW": 44,
+      "cellH": 46,
+      "nativeCellW": 460,
+      "nativeCellH": 460,
+      "cropX": 208,
+      "cropY": 297,
+      "pivotX": 22,
+      "pivotY": 33,
+      "unityPivotX": 0.5,
+      "unityPivotY": 0.282609,
+      "sheetW": 352,
+      "sheetH": 46,
+      "propFootprintWidth": 1.32,
+      "propFootprintDepth": 0.66,
+      "front": "-Y (faces the camera in cell d0), as interiorPropRig.js"
+    },
+    {
+      "key": "radioTable",
+      "label": "The station's radio-telephone on its side table",
+      "source": "new model",
+      "sheet": "InteriorProp_radioTable.png",
+      "facings": 8,
+      "cols": 8,
+      "rows": 1,
+      "cellW": 24,
+      "cellH": 35,
+      "nativeCellW": 460,
+      "nativeCellH": 460,
+      "cropX": 218,
+      "cropY": 302,
+      "pivotX": 12,
+      "pivotY": 28,
+      "unityPivotX": 0.5,
+      "unityPivotY": 0.2,
+      "sheetW": 192,
+      "sheetH": 35,
+      "propFootprintWidth": 0.62,
+      "propFootprintDepth": 0.46,
+      "front": "-Y (faces the camera in cell d0), as interiorPropRig.js"
+    },
+    {
+      "key": "workBench",
+      "label": "Work bench with lamp spares (tower)",
+      "source": "new model",
+      "sheet": "InteriorProp_workBench.png",
+      "facings": 8,
+      "cols": 8,
+      "rows": 1,
+      "cellW": 54,
+      "cellH": 59,
+      "nativeCellW": 460,
+      "nativeCellH": 460,
+      "cropX": 203,
+      "cropY": 287,
+      "pivotX": 27,
+      "pivotY": 43,
+      "unityPivotX": 0.5,
+      "unityPivotY": 0.271186,
+      "sheetW": 432,
+      "sheetH": 59,
+      "propFootprintWidth": 1.6,
+      "propFootprintDepth": 0.64,
+      "front": "-Y (faces the camera in cell d0), as interiorPropRig.js"
+    },
+    {
+      "key": "oilCans",
+      "label": "Oil cans on a drip tray (tower)",
+      "source": "new model",
+      "sheet": "InteriorProp_oilCans.png",
+      "facings": 8,
+      "cols": 8,
+      "rows": 1,
+      "cellW": 28,
+      "cellH": 28,
+      "nativeCellW": 460,
+      "nativeCellH": 460,
+      "cropX": 216,
+      "cropY": 311,
+      "pivotX": 14,
+      "pivotY": 19,
+      "unityPivotX": 0.5,
+      "unityPivotY": 0.321429,
+      "sheetW": 224,
+      "sheetH": 28,
+      "propFootprintWidth": 0.8,
+      "propFootprintDepth": 0.48,
+      "front": "-Y (faces the camera in cell d0), as interiorPropRig.js"
+    },
+    {
+      "key": "oilStove",
+      "label": "Oil space heater (sitting room)",
+      "source": "new model",
+      "sheet": "InteriorProp_oilStove.png",
+      "facings": 8,
+      "cols": 8,
+      "rows": 1,
+      "cellW": 24,
+      "cellH": 42,
+      "nativeCellW": 460,
+      "nativeCellH": 460,
+      "cropX": 218,
+      "cropY": 295,
+      "pivotX": 12,
+      "pivotY": 35,
+      "unityPivotX": 0.5,
+      "unityPivotY": 0.166667,
+      "sheetW": 192,
+      "sheetH": 42,
+      "propFootprintWidth": 0.6,
+      "propFootprintDepth": 0.44,
+      "front": "-Y (faces the camera in cell d0), as interiorPropRig.js"
+    }
+  ]
+}

@@ -35,11 +35,20 @@ namespace HiddenHarbours.Tests.EditMode
             { "whiteGable", (RoomFixturePlan.WhiteGableW, RoomFixturePlan.WhiteGableL) },
             { "whiteGableUpper", (RoomFixturePlan.WhiteGableW, RoomFixturePlan.WhiteGableL) },
             { "school", (RoomFixturePlan.SchoolW, RoomFixturePlan.SchoolL) },
+            { "keepersHouse", (RoomFixturePlan.KeepersW, RoomFixturePlan.KeepersL) },   // a sourced room of its own, door on +y
         };
 
         /// <summary>The room's size from its own dialled <c>size</c>, as StPetersInteriorsTests derives it.</summary>
         static (float w, float l) Baked(string roomKey)
         {
+            // A room drawn by its own sheet (the light keepers' house) states its footprint in the catalogue
+            // instead of dialling a size.
+            if (!InteriorKit.RoomSet.Any(b => b.Key == roomKey))
+            {
+                InteriorCatalog.Placement own = InteriorCatalog.FindRoom(roomKey);
+                Assert.IsTrue(own.IsValid, $"room '{roomKey}' is neither dialled nor in the catalogue");
+                return (own.Entry.footprintWidthMetres, own.Entry.footprintLengthMetres);
+            }
             var room = InteriorKit.RoomSet.Single(b => b.Key == roomKey);
             Assert.IsNotNull(room.Dialled, $"room '{roomKey}' must be dialled to have a size");
             Assert.IsTrue(room.Dialled.TryGetValue("size", out object v), $"room '{roomKey}' must dial a size");
@@ -49,6 +58,14 @@ namespace HiddenHarbours.Tests.EditMode
 
         static Rect RectOf(Vector2 centre, Vector2 size) =>
             new Rect(centre.x - size.x * 0.5f, centre.y - size.y * 0.5f, size.x, size.y);
+
+        /// <summary>Where across its door wall the row's building has its door (plan x): the catalogue's own for a
+        /// room drawn with its door off centre (the light keepers' house), else 0, the kit's centred door.</summary>
+        static float DoorAcross(Row row)
+        {
+            InteriorCatalog.Placement baked = InteriorCatalog.FindRoom(row.RoomKey);
+            return baked.IsValid && !InteriorKit.RoomSet.Any(b => b.Key == row.RoomKey) ? InteriorCatalog.DoorModelMetres(baked).x : 0f;
+        }
 
         static bool Overlap(Rect a, Rect b) =>
             a.xMin < b.xMax - Eps && b.xMin < a.xMax - Eps && a.yMin < b.yMax - Eps && b.yMin < a.yMax - Eps;
@@ -136,7 +153,7 @@ namespace HiddenHarbours.Tests.EditMode
                 // landing under a future stair stays open).
                 InteriorCatalog.Placement baked = InteriorCatalog.FindRoom(row.RoomKey);
                 float doorEnd = baked.IsValid && InteriorCatalog.DoorModelMetres(baked).y < 0f ? -1f : 1f;
-                bool inLane = Mathf.Abs(row.At.x) < halfDoor + 0.5f && row.At.y * doorEnd > hl - 2.0f;
+                bool inLane = Mathf.Abs(row.At.x - DoorAcross(row)) < halfDoor + 0.5f && row.At.y * doorEnd > hl - 2.0f;
                 Assert.IsFalse(inLane, $"{row.Id} at {row.At} is parked in the doorway");
             }
         }
@@ -176,12 +193,16 @@ namespace HiddenHarbours.Tests.EditMode
         public void EveryHomeHasAKitchenAndABathroom_AndBathroomPiecesAreInTheirCloset()
         {
             var homes = new[] { "ginny_cottage", "sage_cottage", "red_saltbox", "white_farmhouse",
-                                "harbour_gable", "cream_saltbox", "white_gable" };
+                                "harbour_gable", "cream_saltbox", "white_gable", "light_keepers_house" };
             foreach (string home in homes)
             {
                 var mine = RoomFixturePlan.Rows.Where(r => r.BuildingKey == home).ToList();
                 foreach (Kind k in new[] { Kind.PrepCounter, Kind.Stove, Kind.Microwave, Kind.Toilet, Kind.BathroomSink })
+                {
+                    // The light station is kept in the 1980s and 90s: a range and a kettle, no microwave.
+                    if (k == Kind.Microwave && home == RoomFixturePlan.LightKeepersHouseKey) continue;
                     Assert.IsTrue(mine.Any(r => r.Kind == k), $"{home} has no {k}");
+                }
                 Assert.IsTrue(mine.Any(r => r.Kind == Kind.Shower || r.Kind == Kind.Bath), $"{home} has no shower or bath");
                 Assert.AreEqual(1, RoomFixturePlan.Closets.Count(c => c.BuildingKey == home), $"{home} needs one closet");
             }
@@ -220,7 +241,7 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.LessOrEqual(closet.Area.yMax, Eps,
                                        $"{closet.BuildingKey}'s closet reaches into the front half, where the doorway lane runs");
                 else
-                    Assert.LessOrEqual(closet.Area.xMax, -(halfDoor + 0.5f), $"{closet.BuildingKey}'s closet reaches the doorway lane");
+                    Assert.LessOrEqual(closet.Area.xMax, DoorAcross(any) - (halfDoor + 0.5f), $"{closet.BuildingKey}'s closet reaches the doorway lane");
                 Assert.GreaterOrEqual(closet.DoorTo - closet.DoorFrom, 0.8f - Eps, $"{closet.BuildingKey}'s closet door is too narrow");
                 if (closet.DoorInFront)
                     Assert.IsTrue(closet.DoorFrom >= closet.Area.xMin && closet.DoorTo <= closet.Area.xMax,
@@ -237,9 +258,11 @@ namespace HiddenHarbours.Tests.EditMode
             // docs/world/kitchens-bathrooms-placement-plan.md section 1: 8 house-kit buildings, 54 stations
             // in St Peters, of which this table holds the 46 with exact coordinates (the two shops' 7 are zones
             // awaiting an editor look; the school's outhouse is the outhouse lane's).
-            Assert.AreEqual(46, RoomFixturePlan.Rows.Count);
-            Assert.AreEqual(8, RoomFixturePlan.Rows.Select(r => r.BuildingKey).Distinct().Count());
-            Assert.AreEqual(7, RoomFixturePlan.Closets.Length);
+            // Re-counted from the table 2026-12-06: the light keepers' house adds its own 7 rows (a kitchen
+            // without a microwave, and a bathroom), one building and one closet.
+            Assert.AreEqual(53, RoomFixturePlan.Rows.Count);
+            Assert.AreEqual(9, RoomFixturePlan.Rows.Select(r => r.BuildingKey).Distinct().Count());
+            Assert.AreEqual(8, RoomFixturePlan.Closets.Length);
         }
 
         // ---- the pinned row set (the per-building split is behaviour-neutral) -----------------------
@@ -297,6 +320,13 @@ namespace HiddenHarbours.Tests.EditMode
             ("fixture.st_peters.white_gable.shower", "whiteGableUpper", "whiteGable", 1, -2.67f, -2.01f, Wall.Right),
             ("fixture.st_peters.school.prep_counter", "school", null, 0, 2.58f, 1.215f, Wall.Left),
             ("fixture.st_peters.school.microwave", "school", null, 0, 2.655f, 2.215f, Wall.Left),
+            ("fixture.st_peters.light_keepers_house.fridge", "keepersHouse", "lightKeepersHouse", 0, -3.46f, -1.80f, Wall.Right),
+            ("fixture.st_peters.light_keepers_house.kitchen_sink", "keepersHouse", "lightKeepersHouse", 0, -3.50f, -0.84f, Wall.Right),
+            ("fixture.st_peters.light_keepers_house.prep_counter", "keepersHouse", "lightKeepersHouse", 0, -3.50f, 0.35f, Wall.Right),
+            ("fixture.st_peters.light_keepers_house.stove", "keepersHouse", "lightKeepersHouse", 0, -1.80f, -0.60f, Wall.Front),
+            ("fixture.st_peters.light_keepers_house.bath", "keepersHouse", "lightKeepersHouse", 0, -3.425f, 1.78f, Wall.Right),
+            ("fixture.st_peters.light_keepers_house.bathroom_sink", "keepersHouse", "lightKeepersHouse", 0, -2.60f, 1.185f, Wall.Back),
+            ("fixture.st_peters.light_keepers_house.toilet", "keepersHouse", "lightKeepersHouse", 0, -2.60f, 2.55f, Wall.Front),
         };
 
         /// <summary>Each building's scene root and GameObject name, as the single-file table had them.</summary>
@@ -310,6 +340,7 @@ namespace HiddenHarbours.Tests.EditMode
             { "cream_saltbox", (StPetersVillage.RootName, "creamSaltbox") },
             { "white_gable", (StPetersVillage.RootName, "whiteGable") },
             { "school", (StPetersVillage.RootName, "school") },
+            { "light_keepers_house", (StPetersLayerRefresh.LightStationRootName, RoomFixturePlan.LightKeepersHouseBuilding) },
         };
 
         [Test]
