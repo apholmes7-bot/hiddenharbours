@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Boat wear: grime, finish, paint and growth drawn over a hull rig's own faces (docs/art/boat-wear-and-upkeep.md).
+// Boat wear: grime, finish and paint drawn over a hull rig's own faces (docs/art/boat-wear-and-upkeep.md).
 //
 //   node tools/rig-recipes/boat-wear.mjs                       # every check, both boats; exits non-zero on a refusal
 //   node tools/rig-recipes/boat-wear.mjs --base main           # also: without opts.wear, every render is byte-identical to <rev>
@@ -11,13 +11,21 @@
 //   block      the shared wear block is the same text in every rig that carries it
 //   base       (with --base) render, face list and paint table without opts.wear are byte-identical to <rev>
 //   clean      wear at every clean step draws what no wear draws. The only pixels allowed to move are NEAR-TIES:
-//              where the plain render's winning face sits within the mark bias (WEAR.bias) in front of the mark's
-//              parent, so the plain render resolves the pixel by less than half a millimetre (read off opts.zbuf)
+//              where the plain render's winning face sits within the mark's lift in front of the mark's parent, so the
+//              plain render resolves the pixel by less than that (read off opts.zbuf). A mark stands WEAR.lift (0.3 mm)
+//              off its parent along the parent's normal, which is lift / cos(a) along a view ray meeting the face at a;
+//              the bound is taken at a = 60 deg (2 x lift), past which a face is a grazing sliver
 //   tables     every scheme x every condition: slots in the published order, the old slots first and unmoved, 16 at
 //              most; every ramp keeps its length, runs dark to light, and every tone is on the palette pool (a tone
 //              of some scheme's own table, or the master palette)
 //   shapes     every mark at the worst condition, all 8 headings, every build: each connected piece holds a 3x3
-//              block of its own pixels (no dot, no 1-2 px sliver)
+//              block of its own pixels (no dot, no 1-2 px sliver). The block may follow the slope of the surface it
+//              lies on: three adjacent columns, each holding three of the piece's pixels, the run stepping at most one
+//              pixel from column to column and always the same way (or the same with rows and columns swapped). A
+//              hull side seen from a three-quarter heading is a strip sloping ~35 degrees and 6-10 px tall, and a mark
+//              3 px tall along it is a shape, not a sliver; an upright 3x3 cannot sit in it. Marks that share a group (one film laid over two
+//              slots, such as weed over the hull and over a stripe) are measured as one, and must carry one identical
+//              flat tone wherever they show
 //   outline    the alpha mask at the worst condition equals the clean one: wear never changes the silhouette
 //   steps      neighbouring steps of a track differ on screen at the three-quarter heading (SE) in every scheme
 //
@@ -40,6 +48,7 @@ const BOATS = [
 const BLOCK_START = '  // ==== BOAT WEAR — shared block', BLOCK_END = '  // ==== END BOAT WEAR';
 const SE = 3;                                   // order N NE E SE S SW W NW: SE is the three-quarter bow view
 const STEP_MIN_PX = 24, STEP_MIN_DE = 0.02;     // a step "reads" at SE: this many pixels move, by this mean OKLab distance
+const SHEARS = [[0, 0, 0], [0, 0, 1], [0, 1, 1], [0, 1, 2], [0, 0, -1], [0, -1, -1], [0, -1, -2]];   // a 3x3 block, upright or following a slope
 
 const args = process.argv.slice(2);
 const opt = (k) => { const i = args.indexOf(k); return i < 0 ? null : (args[i + 1] ?? ''); };
@@ -66,6 +75,7 @@ function conditions(model) { let out = [{}];
     for (const c of out) for (let s = 0; s < n; s++) next.push(Object.assign({}, c, { [t]: s })); out = next; }
   return out; }
 const worstOf = (model) => Object.fromEntries(model.order.map((t) => [t, model.tracks[t].steps.length - 1]));
+const groupsOf = (model) => { const g = {}; for (const m of model.marks) if (m.group) (g[m.group] ||= []).push(m); return Object.values(g); };
 const tracksWithSlots = (model) => model.order.filter((t) => Object.values(model.own).includes(t) || model.marks.some((m) => m.track === t));
 
 const report = { boats: {}, failures: [] };
@@ -111,9 +121,9 @@ for (const boat of BOATS) {
       const za = new Float32Array(N), zb = new Float32Array(N);
       const A = G.render(d, optsOf(boat, sc, b, { zbuf: za })), B = G.render(d, optsOf(boat, sc, b, { wear: {}, zbuf: zb })); n++;
       for (let i = 0; i < A.length; i += 4) if (!same(A, B, i)) { moved++; const dz = za[i / 4] - zb[i / 4];
-        if (dz > 0 && dz <= M.bias + 1e-6) { ties++; worstDz = Math.max(worstDz, dz); } } }
+        if (dz > 0 && dz <= 2 * M.lift + 1e-6) { ties++; worstDz = Math.max(worstDz, dz); } } }
     R.clean = { renders: n, movedPx: moved, nearTies: ties, worstTieMetres: worstDz };
-    log(`clean   ${n} renders: ${moved} px move${moved ? `, ${ties} of them near-ties (the plain render's winner within ${(worstDz * 1000).toFixed(2)} mm of the mark's parent)` : ''}`);
+    log(`clean   ${n} renders: ${moved} px move${moved ? `, ${ties} of them near-ties (the plain render's winner within ${(worstDz * 1000).toFixed(2)} mm of the mark along the ray; the lift is ${(M.lift * 1000).toFixed(1)} mm along the normal)` : ''}`);
     if (moved !== ties) fail(boat.key, 'clean', `${moved - ties} px move at a clean condition that are not near-ties`); }
 
   // ---- tables ----
@@ -125,7 +135,10 @@ for (const boat of BOATS) {
       for (const k of keys) { const r = T[k].ramp;
         if (r.length !== clean[sc][k].ramp.length) bad.push(`${sc} ${k}: ramp length ${r.length}, clean ${clean[sc][k].ramp.length}`);
         for (let i = 0; i < r.length; i++) { if (!pool.has(r[i].toLowerCase())) bad.push(`${sc} ${k}: ${r[i]} off the pool`);
-          if (i && lab(r[i])[0] < lab(r[i - 1])[0] - 1e-9) bad.push(`${sc} ${k}: step ${i} darker than step ${i - 1}`); } } }
+          if (i && lab(r[i])[0] < lab(r[i - 1])[0] - 1e-9) bad.push(`${sc} ${k}: step ${i} darker than step ${i - 1}`); } }
+      for (const g of groupsOf(M)) { const on = g.filter((m) => (cond[m.track] ?? 0) >= M.tracks[m.track].steps.indexOf(m.from));
+        const tones = new Set(on.flatMap((m) => T[m.mat].ramp.map((c) => c.toLowerCase())));
+        if (on.length && tones.size !== 1) bad.push(`${sc} ${JSON.stringify(cond)}: group ${on[0].group} is not one flat tone (${[...tones].join(' ')})`); } }
     bad = [...new Set(bad)];
     R.tables = { schemes: schemes.length, conditions: conds.length, tables, pool: pool.size, problems: bad.slice(0, 20) };
     log(`tables  ${tables} tables (${schemes.length} schemes x ${conds.length} conditions): ${bad.length ? bad.length + ' problems' : 'slots in order, lengths kept, dark->light, every tone on the ' + pool.size + '-tone pool'}`);
@@ -133,25 +146,28 @@ for (const boat of BOATS) {
 
   // ---- shapes ---- (a fresh rig: the probe repaints the marks in the rig's own table cache)
   { const P = fresh(boat), PAL = ['#ff00ff', '#00ff00', '#ff8000', '#00ffff', '#ffff00', '#8000ff'];
-    const T = P.wearMats(P.defaultScheme || P.defaultPaint, worst), marks = M.marks.map((m) => m.mat);
-    marks.forEach((m, i) => { T.MATS[m] = Object.assign({}, T.MATS[m], { ramp: T.MATS[m].ramp.map(() => PAL[i]), dith: 0 }); });
+    const T = P.wearMats(P.defaultScheme || P.defaultPaint, worst), keyOf = (m) => m.group || m.mat;
+    const marks = [...new Set(M.marks.map(keyOf))];   // a group is measured as one
+    M.marks.forEach((m) => { const i = marks.indexOf(keyOf(m)); T.MATS[m.mat] = Object.assign({}, T.MATS[m.mat], { ramp: T.MATS[m.mat].ramp.map(() => PAL[i]), dith: 0 }); });
     const out = {};
     for (const b of boat.builds) for (let d = 0; d < 8; d++) {
       const im = P.render(d, optsOf(boat, P.defaultScheme || P.defaultPaint, b, { wear: worst, flat: true, outline: false }));
       marks.forEach((m, mi) => { const want = PAL[mi], mask = new Uint8Array(N);
         for (let p = 0; p < N; p++) if (im[p * 4 + 3] && hexAt(im, p * 4) === want) mask[p] = 1;
-        const core = new Uint8Array(N);
-        for (let y = 0; y + 2 < G.H; y++) for (let x = 0; x + 2 < G.W; x++) { let ok = 1;
-          for (let a = 0; a < 3 && ok; a++) for (let c = 0; c < 3; c++) if (!mask[(y + a) * G.W + x + c]) { ok = 0; break; }
-          if (ok) for (let a = 0; a < 3; a++) for (let c = 0; c < 3; c++) core[(y + a) * G.W + x + c] = 1; }
-        const seen = new Uint8Array(N); let pieces = 0, badPieces = 0, px = 0;
-        for (let p = 0; p < N; p++) if (mask[p] && !seen[p]) { pieces++; let hasCore = 0; const st = [p]; seen[p] = 1;
+        const core = new Uint8Array(N), at = (x, y) => x >= 0 && y >= 0 && x < G.W && y < G.H && mask[y * G.W + x];
+        for (let y = 0; y < G.H; y++) for (let x = 0; x < G.W; x++) if (mask[y * G.W + x]) for (const o of SHEARS) for (const tr of [0, 1]) {
+          let ok = 1; for (let c = 0; c < 3 && ok; c++) for (let r = 0; r < 3; r++) { const u = c, v = o[c] + r;
+            if (!(tr ? at(x + v, y + u) : at(x + u, y + v))) { ok = 0; break; } }
+          if (ok) for (let c = 0; c < 3; c++) for (let r = 0; r < 3; r++) { const u = c, v = o[c] + r; core[tr ? (y + u) * G.W + x + v : (y + v) * G.W + x + u] = 1; } }
+        const seen = new Uint8Array(N); let pieces = 0, badPieces = 0, px = 0; const boxes = [];
+        for (let p = 0; p < N; p++) if (mask[p] && !seen[p]) { pieces++; let hasCore = 0; const st = [p]; seen[p] = 1; const bb = [G.W, G.H, -1, -1];
           while (st.length) { const q = st.pop(); px++; if (core[q]) hasCore = 1; const qx = q % G.W, qy = (q / G.W) | 0;
+            bb[0] = Math.min(bb[0], qx); bb[1] = Math.min(bb[1], qy); bb[2] = Math.max(bb[2], qx); bb[3] = Math.max(bb[3], qy);
             for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const nx = qx + dx, ny = qy + dy;
               if (nx < 0 || ny < 0 || nx >= G.W || ny >= G.H) continue; const r = ny * G.W + nx; if (mask[r] && !seen[r]) { seen[r] = 1; st.push(r); } } }
-          if (!hasCore) badPieces++; }
+          if (!hasCore) { badPieces++; boxes.push(`${bb[0]},${bb[1]} ${bb[2] - bb[0] + 1}x${bb[3] - bb[1] + 1}`); } }
         const o = (out[m] ||= { pieces: 0, bad: 0, px: [], where: [] }); o.pieces += pieces; o.bad += badPieces; o.px.push(px);
-        if (badPieces) o.where.push(`${b.build || 'base'}/${G.order[d]}:${badPieces}`); }); }
+        if (badPieces) o.where.push(`${b.build || 'base'}/${G.order[d]}:${badPieces} [${boxes.join('; ')}]`); }); }
     R.shapes = out;
     for (const m of marks) { const o = out[m];
       log(`shapes  ${m.padEnd(6)} px per heading ${o.px.join(' ')}; pieces without a 3x3 core: ${o.bad}${o.bad ? ' (' + o.where.join(' ') + ')' : ''}`);
@@ -236,8 +252,8 @@ if (SHEETS != null) {
       sh.write(`${boat.key}-headings`); }
     // 3. the harbour line-up: six lobsters, six schemes, six conditions
     if (boat.key === 'lobster') {
-      const LINE = [ ['gelcoat', {}, SE, 'NEW OFF THE YARD'], ['harbour', { grime: 1, finish: 1 }, 5, 'KEPT'], ['spruce', { grime: 2, finish: 1, paint: 1, growth: 1 }, SE, 'WORKED HARD'],
-        ['ochre', { finish: 1, paint: 1, growth: 1 }, 5, 'SCRUBBED - PAINT WORN'], ['buff', { finish: 2, paint: 1, growth: 2 }, SE, 'LEFT ON THE MOORING'], ['tarblack', worst, 5, 'NEGLECTED'] ];
+      const LINE = [ ['gelcoat', {}, SE, 'NEW OFF THE YARD'], ['harbour', { grime: 1, finish: 1 }, 5, 'KEPT'], ['spruce', { grime: 2, finish: 1, paint: 1 }, SE, 'WORKED HARD'],
+        ['ochre', { finish: 1, paint: 1 }, 5, 'SCRUBBED - PAINT WORN'], ['buff', { grime: 3, finish: 2, paint: 1 }, SE, 'LEFT ON THE MOORING'], ['tarblack', worst, 5, 'NEGLECTED'] ];
       const ims = LINE.map(([sc, cond, d]) => proof(sc, d, cond)), box = boxOf(ims, G.W, G.H), cols = 3;
       const sh = new Sheet(PAD + cols * (box.w + PAD), TOP + 2 * (box.h + PAD + 8) + PAD);
       sh.text('harbour line-up - six lobster boats', PAD, 4);

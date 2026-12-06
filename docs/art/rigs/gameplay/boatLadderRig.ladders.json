@@ -2,7 +2,7 @@
   "rig": "boatLadderRig.js",
   "derivedFromRigSha256": {
     "boatLadderRig.js": "7bcc187991ff6e600084c78be20020da817b1145d4f709905ee539fa28992918",
-    "lobsterBoatIsoRig.js": "5c77619159f0ebc45035410c84130444cd9c1273d61ab893b67eb06bd633c8b3",
+    "lobsterBoatIsoRig.js": "4f748e9e54bee6504bcc289286e32f8a9bbe509d1308b94a4d0e1efdb3815d85",
     "lobsterBoatVariantsIsoRig.js": "ed8d0e7a43c9e8ee68f4dfc0d48919e1e162b749252a86d193d86cdaa4772795",
     "capeIslanderIsoRig.js": "009775b481758f9802515fb205af2716c7f12ba87d46f392d50804d7cd3257db",
     "sideDraggerIsoRig.js": "63d491f7fff0610d9d8fb926ee176999015e00c476f6934f5a3e3a70436639e3",

@@ -73,9 +73,10 @@ node tools/rig-recipes/reach-continuity.mjs --json       # the measurements, mac
 ```bash
 # BOAT WEAR (docs/art/boat-wear-and-upkeep.md). For the lobster boat and the dory: the shared wear block is the
 #   same text in both rigs · without opts.wear every render, face list, table and geometry equals --base · clean
-#   wear moves no pixel but a depth near-tie · every table of every scheme x 108 conditions is in slot order,
-#   dark->light and on the palette pool · every piece of every mark holds a 3x3 core at all 8 headings · the
-#   outline never changes · every step reads at the three-quarter bow heading.
+#   wear moves no pixel but a depth near-tie · every table of every scheme x 36 conditions is in slot order,
+#   dark->light and on the palette pool · every piece of every mark holds a 3x3 core (upright or following a
+#   slope) at all 8 headings in every build · the outline never changes · every step reads at the
+#   three-quarter bow heading.
 node tools/rig-recipes/boat-wear.mjs --base origin/main
 node tools/rig-recipes/boat-wear.mjs --boat dory                         # one boat
 node tools/rig-recipes/boat-wear.mjs --sheets docs/art/proofs/boat-wear  # also write the 1x and 4x proof sheets
