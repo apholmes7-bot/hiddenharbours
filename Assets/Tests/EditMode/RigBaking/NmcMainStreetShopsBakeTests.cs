@@ -9,29 +9,33 @@ using UnityEngine;
 namespace HiddenHarbours.Tests.RigBaking
 {
     /// <summary>
-    /// The five Nine Mile Creek main street shop fronts and their ground floor rooms, held to the contract their
-    /// bake wrote (<c>nmcMainStreetShops.contract.json</c>, from <c>docs/art/rigs/nmc-main-street-shops-kit/bake.cjs</c>):
-    /// every sheet is a PNG of the contract's size, its grid holds eight cells, the pivot is inside the cell, a shell
-    /// has its sidecar, a room has the same footprint as its shell, and the rig sources are the ones the pictures
-    /// were baked from. File reads only: no rig host.
+    /// The chandlery and the two walk-in rooms baked for <c>keyscene.nmc_main_street</c>, held to the contract their bake
+    /// wrote (<c>nmcMainStreetShops.contract.json</c>, from <c>docs/art/rigs/nmc-main-street-shops-kit/bake.cjs</c>): the
+    /// three pictures are there with their sidecars, each is a PNG of the contract's size with its pivot inside it, a room
+    /// has the footprint of the building it belongs to, and the rig sources are the ones the pictures were baked from.
+    /// File reads only: no rig host.
     /// </summary>
     public class NmcMainStreetShopsBakeTests
     {
         const string Folder = "Assets/_Project/Art/Sprites/NineMileCreek/MainStreetShops/";
         const string ContractFile = "nmcMainStreetShops.contract.json";
-        const int Facings = 8;
+        const int RecordFacing = 4;                      // the key scene stands both buildings with their street side south
 
-        static readonly string[] Street = { "nmcChandlery", "nmcTideTable", "nmcGrocer", "nmcHardware", "nmcPostOffice" };
+        // file, kind, the key scene's building, footprint width and depth in metres (the record's)
+        static readonly (string File, string Kind, string Building, float Width, float Depth)[] Expected =
+        {
+            ("NmcMainStreet_chandlery.png", "building", "structure.nmc_chandlery", 9f, 7f),
+            ("NmcMainStreet_chandlery_room.png", "room", "structure.nmc_chandlery", 9f, 7f),
+            ("NmcMainStreet_post_office_room.png", "room", "structure.nmc_main_street_post_office", 8.75f, 9.6f),
+        };
 
         [Serializable] class Source { public string path; public string sha256Lf; }
-        [Serializable] class Entry
+        [Serializable] class Picture
         {
-            public string key; public string level; public string sheet; public string trade; public string preset;
-            public int facings; public int cols; public int rows; public int cellW; public int cellH;
-            public float pivotX; public float pivotY; public int sheetW; public int sheetH;
-            public float footprintWidthMetres; public float footprintLengthMetres; public float[] doorX; public float[] doorY;
+            public string file; public string sidecar; public string kind; public string building; public string piece;
+            public int dir; public int w; public int h; public float[] pivotPx; public float footprintWidthMetres; public float footprintDepthMetres;
         }
-        [Serializable] class Contract { public int ppu; public int facings; public int importSizeCap; public string[] street; public Source[] sources; public Entry[] shells; public Entry[] levels; }
+        [Serializable] class Contract { public int ppu; public int dir; public string scene; public Source[] sources; public Picture[] pictures; }
 
         Contract _contract;
 
@@ -45,53 +49,41 @@ namespace HiddenHarbours.Tests.RigBaking
         }
 
         [Test]
-        public void TheContractHoldsTheFiveFrontsInStreetOrder_EachWithItsGroundFloor()
+        public void TheContractHoldsTheChandleryAndTheTwoRooms_AtTheRecordsFootprints()
         {
-            CollectionAssert.AreEqual(Street, _contract.street);
-            CollectionAssert.AreEqual(Street, _contract.shells.Select(e => e.key).ToArray());
-            CollectionAssert.AreEqual(Street, _contract.levels.Select(e => e.key).ToArray());
-            Assert.IsTrue(_contract.levels.All(e => e.level == "ground"), "every room here is a ground floor");
+            Assert.AreEqual("keyscene.nmc_main_street", _contract.scene);
             Assert.AreEqual(32, _contract.ppu);
-            Assert.AreEqual(Facings, _contract.facings);
-        }
-
-        [Test]
-        public void EverySheetIsThePngTheContractDescribes()
-        {
-            foreach (Entry e in _contract.shells.Concat(_contract.levels))
+            Assert.AreEqual(RecordFacing, _contract.dir);
+            Assert.AreEqual(Expected.Length, _contract.pictures.Length, "exactly the three pictures");
+            foreach (var want in Expected)
             {
-                string file = Folder + e.sheet;
-                Assert.IsTrue(File.Exists(file), file + " is missing");
-                Assert.IsTrue(File.Exists(file + ".meta"), file + " has no .meta");
-                (int w, int h) = PngSize(file);
-                if (w != 0)   // 0: this checkout holds a Git LFS pointer in the picture's place; the kit's bake --check is the pin there
-                {
-                    Assert.AreEqual(e.sheetW, w, e.sheet + " width");
-                    Assert.AreEqual(e.sheetH, h, e.sheet + " height");
-                }
-                Assert.AreEqual(e.cols * e.cellW, e.sheetW, e.sheet + ": cols x cellW");
-                Assert.AreEqual(e.rows * e.cellH, e.sheetH, e.sheet + ": rows x cellH");
-                Assert.AreEqual(Facings, e.facings, e.sheet + " facings");
-                Assert.GreaterOrEqual(e.cols * e.rows, Facings, e.sheet + ": the grid holds eight cells");
-                Assert.LessOrEqual(Math.Max(e.sheetW, e.sheetH), _contract.importSizeCap, e.sheet + " is over the import cap");
-                Assert.IsTrue(e.pivotX > 0 && e.pivotX < e.cellW && e.pivotY > 0 && e.pivotY < e.cellH, e.sheet + ": the pivot is inside the cell");
-                Assert.AreEqual(e.cellW / 2f, e.pivotX, 0.01f, e.sheet + ": the pivot is the middle of the cell across");
-                Assert.AreEqual(Facings, e.doorX.Length, e.sheet + " door anchors");
-                Assert.AreEqual(Facings, e.doorY.Length, e.sheet + " door anchors");
+                Picture p = _contract.pictures.SingleOrDefault(q => q.file == want.File);
+                Assert.IsNotNull(p, want.File + " is not in the contract");
+                Assert.AreEqual(want.Kind, p.kind, want.File + " kind");
+                Assert.AreEqual(want.Building, p.building, want.File + " building");
+                Assert.AreEqual(RecordFacing, p.dir, want.File + " facing");
+                Assert.AreEqual(want.Width, p.footprintWidthMetres, 0.001f, want.File + " footprint width");
+                Assert.AreEqual(want.Depth, p.footprintDepthMetres, 0.001f, want.File + " footprint depth");
             }
         }
 
         [Test]
-        public void EveryShellHasItsSidecar_AndItsRoomSharesItsFootprint()
+        public void EveryPictureIsThePngTheContractDescribes_WithItsSidecar()
         {
-            foreach (Entry shell in _contract.shells)
+            foreach (Picture p in _contract.pictures)
             {
-                string sidecar = Folder + Path.GetFileNameWithoutExtension(shell.sheet) + ".json";
-                Assert.IsTrue(File.Exists(sidecar), sidecar + " is missing");
-                Entry room = _contract.levels.Single(l => l.key == shell.key);
-                Assert.AreEqual(shell.footprintWidthMetres, room.footprintWidthMetres, 0.001f, shell.key + ": room and shell width");
-                Assert.AreEqual(shell.footprintLengthMetres, room.footprintLengthMetres, 0.001f, shell.key + ": room and shell length");
-                Assert.AreEqual(shell.trade, room.trade, shell.key + ": room and shell trade");
+                string file = Folder + p.file;
+                Assert.IsTrue(File.Exists(file), file + " is missing");
+                Assert.IsTrue(File.Exists(file + ".meta"), file + " has no .meta");
+                Assert.IsTrue(File.Exists(Folder + p.sidecar), p.sidecar + " is missing");
+                (int w, int h) = PngSize(file);
+                if (w != 0)   // 0: this checkout holds a Git LFS pointer in the picture's place; the kit's bake --check is the pin there
+                {
+                    Assert.AreEqual(p.w, w, p.file + " width");
+                    Assert.AreEqual(p.h, h, p.file + " height");
+                }
+                Assert.AreEqual(2, p.pivotPx.Length, p.file + " pivot");
+                Assert.IsTrue(p.pivotPx[0] > 0 && p.pivotPx[0] < p.w && p.pivotPx[1] > 0 && p.pivotPx[1] < p.h, p.file + ": the pivot is inside the picture");
             }
         }
 
