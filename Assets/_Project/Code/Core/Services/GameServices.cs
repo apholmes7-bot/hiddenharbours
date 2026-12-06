@@ -1834,6 +1834,7 @@ namespace HiddenHarbours.Core
             CrossingGate = null;         // → AlwaysOpenCrossingGate.Instance; this property is never null
             IslandShelvesDirectory.Clear();   // no store's shelves outlive the services
             ShelfTills.Clear();               // nor their tills
+            Liftables.Clear();                // the loads re-register when their scene enables them
             TidalTerrain = null;
             StillWater = null;           // → EmptyStillWater.Instance; this property is never null
             PlayerTransform = null;

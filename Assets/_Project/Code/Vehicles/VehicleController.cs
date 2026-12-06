@@ -164,16 +164,45 @@ namespace HiddenHarbours.Vehicles
         public void SetTow(in VehicleKingpin pin) => Towing = pin;
 
         /// <summary>What the pedals mean right now — her afloat envelope while she is swimming, her
-        /// land one otherwise, NARROWED by whatever is on the plate. The ONE place the medium and the
-        /// load become a set of numbers.</summary>
+        /// land one otherwise, NARROWED by whatever is on the plate and whatever is on her forks. The
+        /// ONE place the medium and the load become a set of numbers.</summary>
         public DriveEnvelope Envelope
         {
             get
             {
                 if (_vehicle == null) return default(DriveEnvelope);
                 DriveEnvelope medium = IsAfloat ? _vehicle.AfloatEnvelope : _vehicle.LandEnvelope;
-                return IsTowing ? medium.With(_vehicle.TowingLoad) : medium;
+                if (IsTowing) medium = medium.With(_vehicle.TowingLoad);
+                return _implementNarrowed ? medium.With(_implementLoad) : medium;
             }
+        }
+
+        private bool _implementNarrowed;
+        private TowingLoad _implementLoad;
+        private float _implementSteerFraction = 1f;
+
+        /// <summary>True while her implement (a load on the forks, or forks raised) is narrowing her
+        /// handling.</summary>
+        public bool ImplementNarrowed => _implementNarrowed;
+
+        /// <summary>The share of her lock her implement leaves her (1 with nothing narrowing).</summary>
+        public float ImplementSteerFraction => _implementNarrowed ? _implementSteerFraction : 1f;
+
+        /// <summary>Narrow her handling for what her implement is doing: four fractions of her envelope
+        /// (the same shape a body on the plate costs her) and a share of her lock. Pushed in by
+        /// <see cref="ForkCarrier"/> each tick, never looked up — exactly as the hitch pushes a tow.</summary>
+        public void SetImplementHandling(in TowingLoad load, float steerFraction)
+        {
+            _implementNarrowed = true;
+            _implementLoad = load;
+            _implementSteerFraction = Mathf.Clamp01(steerFraction);
+        }
+
+        /// <summary>Her implement no longer narrows anything.</summary>
+        public void ClearImplementHandling()
+        {
+            _implementNarrowed = false;
+            _implementSteerFraction = 1f;
         }
 
         /// <summary>
@@ -203,6 +232,10 @@ namespace HiddenHarbours.Vehicles
                     steer = VehicleCouplingMath.CoupledSteer(steer, mesh.MaxInnerSteerDegrees,
                                                              mesh.WheelbaseMeters,
                                                              Towing.KingpinToAxleCentreMeters);
+                // Forks raised: she keeps only her implement's share of the lock (a load high on
+                // the mast is not swung hard). Untouched unless an implement is narrowing her.
+                if (_implementNarrowed && _implementSteerFraction < 1f)
+                    steer *= _implementSteerFraction;
 
                 float half = _vehicle != null ? _vehicle.SteerFalloffHalfSpeedMetersPerSecond : 0f;
                 if (half <= 0f) return steer;
@@ -265,6 +298,7 @@ namespace HiddenHarbours.Vehicles
         {
             _vehicle = vehicle;
             Towing = default;       // a swap must not carry the last machine's trailer across either
+            ClearImplementHandling();   // nor her forks' load
             _steer = 0f;
             _speed = 0f;
             _leftTrackOdometerMeters = 0f;
