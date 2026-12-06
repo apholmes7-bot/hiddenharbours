@@ -47,10 +47,17 @@ namespace HiddenHarbours.App.Editor
         }
 
         /// <summary>The patch that stands the pieces under <see cref="IslandYardRootName"/>.</summary>
-        public static LayerPatch IslandYard(SceneYaml scene, IReadOnlyList<YardPiece> pieces)
+        public static LayerPatch IslandYard(SceneYaml scene, IReadOnlyList<YardPiece> pieces) =>
+            PrefabPieces(scene, pieces, IslandYardStep, IslandYardRootName);
+
+        /// <summary>
+        /// The patch that stands prefab pieces under one root of their own, for any step built the island yard's
+        /// way (the island yard itself, the keel-up dory): the root, its transform, and an instance and a stripped
+        /// transform per piece, with ids derived from the root's name and each piece's, so a re-run edits in place.
+        /// </summary>
+        public static LayerPatch PrefabPieces(SceneYaml scene, IReadOnlyList<YardPiece> pieces, string step, string rootName)
         {
-            if (pieces == null || pieces.Count == 0) throw new Refusal($"{IslandYardStep}: no pieces to place.");
-            const string rootName = IslandYardRootName;
+            if (pieces == null || pieces.Count == 0) throw new Refusal($"{step}: no pieces to place.");
             var root = scene.Docs.Any(d => d.ClassId == GameObjectClass && !d.Stripped && d.Field("m_Name") == rootName)
                 ? scene.RootNamed(rootName) : null;
             if (root != null) RequireIdentity(scene.TransformOf(root), rootName);
@@ -58,7 +65,7 @@ namespace HiddenHarbours.App.Editor
             var ids = new IdAllocator(scene, owned);
             long Next(string name, string kind) => ids.Next(rootName + "/" + name + "/" + kind);
             long rootGo = Next("", "GameObject"), rootTr = Next("", "Transform");
-            if (root != null && root.FileId != rootGo) throw new Refusal($"{IslandYardStep}: the root has unexpected ids.");
+            if (root != null && root.FileId != rootGo) throw new Refusal($"{step}: the root has unexpected ids.");
 
             var wanted = new List<Wanted>();
             var children = new List<long>();
@@ -72,7 +79,7 @@ namespace HiddenHarbours.App.Editor
             wanted.Add(Want(GameObjectYaml(rootGo, rootName, new[] { rootTr }), rootName, "GameObject"));
             wanted.Add(Want(TransformYaml(rootTr, rootGo, Vector2.zero, children, 0), rootName, "Transform"));
 
-            var patch = new LayerPatch(IslandYardStep, rootName, rootGo);
+            var patch = new LayerPatch(step, rootName, rootGo);
             var desired = new HashSet<long>(wanted.Select(w => w.FileId));
             foreach (var doc in scene.Docs.Where(d => owned.Contains(d.FileId) && !desired.Contains(d.FileId)))
                 patch.Delete(doc, NameOfExisting(scene, doc));
@@ -81,7 +88,7 @@ namespace HiddenHarbours.App.Editor
                 var doc = scene.Get(want.FileId);
                 if (doc == null) { patch.Add(want.Text, want.Name); patch.Note(want.Owner, "added", want.Name); }
                 else if (owned.Contains(doc.FileId)) patch.Edit(doc, want.Text, want.Name);
-                else throw new Refusal($"{IslandYardStep}: {want.Name} would take an id another object holds.");
+                else throw new Refusal($"{step}: {want.Name} would take an id another object holds.");
             }
             if (root == null)
             {
@@ -147,23 +154,27 @@ namespace HiddenHarbours.App.Editor
         }
 
         /// <summary>St Peters' placed island-yard pieces: in this region, with a prefab, ordinal id order.</summary>
-        public static List<IslandYardSiteDef> PlacedIslandYardSites()
+        public static List<IslandYardSiteDef> PlacedIslandYardSites() => PlacedSitesIn(IslandYardFolder, IslandYardStep);
+
+        /// <summary>St Peters' placed sites under one folder (and its subfolders): in this region, with a prefab,
+        /// ordinal id order.</summary>
+        public static List<IslandYardSiteDef> PlacedSitesIn(string folder, string step)
         {
             var region = AssetDatabase.LoadAssetAtPath<RegionDef>(StPetersRegionPath)
-                ?? throw new Refusal($"{IslandYardStep}: {StPetersRegionPath} is not an imported region.");
+                ?? throw new Refusal($"{step}: {StPetersRegionPath} is not an imported region.");
             var sites = new List<IslandYardSiteDef>();
-            foreach (string guid in AssetDatabase.FindAssets("t:" + nameof(IslandYardSiteDef), new[] { IslandYardFolder }))
+            foreach (string guid in AssetDatabase.FindAssets("t:" + nameof(IslandYardSiteDef), new[] { folder }))
             {
                 var site = AssetDatabase.LoadAssetAtPath<IslandYardSiteDef>(AssetDatabase.GUIDToAssetPath(guid));
                 if (site == null || site.RegionId != region.Id) continue;
-                if (site.Prefab == null) throw new Refusal($"{IslandYardStep}: {site.Id ?? site.name} has no prefab.");
-                if (string.IsNullOrEmpty(site.ObjectName)) throw new Refusal($"{IslandYardStep}: {site.Id ?? site.name} has no scene name.");
+                if (site.Prefab == null) throw new Refusal($"{step}: {site.Id ?? site.name} has no prefab.");
+                if (string.IsNullOrEmpty(site.ObjectName)) throw new Refusal($"{step}: {site.Id ?? site.name} has no scene name.");
                 sites.Add(site);
             }
             sites.Sort((a, b) => string.CompareOrdinal(a.Id, b.Id));
             for (int i = 1; i < sites.Count; i++)
                 if (sites[i].Id == sites[i - 1].Id || sites[i].ObjectName == sites[i - 1].ObjectName)
-                    throw new Refusal($"{IslandYardStep}: {sites[i].Id} is authored twice.");
+                    throw new Refusal($"{step}: {sites[i].Id} is authored twice.");
             return sites;
         }
 

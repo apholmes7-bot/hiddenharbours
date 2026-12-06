@@ -443,3 +443,13 @@ docs/art/rigs/gameplay/vehicles/tractorIsoRig.compactTractor.gameplay.json text 
 docs/art/rigs/forklift-kit/**/*.js                     text eol=lf
 docs/art/rigs/forklift-kit/**/*.md                     text eol=lf
 docs/art/rigs/gameplay/vehicles/forkliftIsoRig.forklift.gameplay.json text eol=lf
+
+# The keel-up dory prop (docs/art/rigs/dory-keel-up-kit/) ships SHA256SUMS.txt, and its sidecar stamps
+# derivedFromRigSha256 over the rig's bytes AS WRITTEN, which are LF. Named files, as the truck kit
+# above explains: a folder rule would also catch a binary dropped in later. The contact sheet in
+# docs/art/rigs/previews/ is png and stays on the *.png LFS rule.
+docs/art/rigs/dory-keel-up-kit/doryKeelUpRig.js                                    text eol=lf
+docs/art/rigs/dory-keel-up-kit/tools/check.cjs                                     text eol=lf
+docs/art/rigs/dory-keel-up-kit/README.md                                           text eol=lf
+docs/art/rigs/dory-keel-up-kit/SHA256SUMS.txt                                      text eol=lf
+docs/art/rigs/dory-keel-up-kit/gameplay/prop.stp_whelps_dory_keel_up.gameplay.json text eol=lf
