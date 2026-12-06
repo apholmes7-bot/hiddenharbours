@@ -198,6 +198,38 @@ namespace HiddenHarbours.World
             return layout;
         }
 
+        /// <summary>
+        /// A STEPPED floor run (stepping planks across a lawn): single pieces spaced evenly along the whole path by
+        /// ground length, the spacing <paramref name="stepPlanMetres"/> rounded to fit the path exactly, each turned
+        /// to the segment it lands on. No ends and no bends: the ground shows between the pieces. Pure.
+        /// </summary>
+        public static Layout Stepped(IReadOnlyList<Vector2> path, float stepPlanMetres)
+        {
+            if (!(stepPlanMetres > 0f)) throw new ArgumentException("a stepped walk needs a spacing.");
+            var layout = new Layout();
+            if (path == null || path.Count < 2) return layout;
+            float total = 0f;
+            for (int i = 0; i + 1 < path.Count; i++) total += GroundLength(path[i + 1] - path[i]);
+            if (!(total > 0f)) return layout;
+            int n = Mathf.Max(1, Mathf.RoundToInt(total / stepPlanMetres));
+            int seg = 0;
+            float segStart = 0f, segLength = GroundLength(path[1] - path[0]);
+            for (int k = 0; k < n; k++)
+            {
+                float s = total * (k + 0.5f) / n;
+                while (seg + 2 < path.Count && (s > segStart + segLength || segLength <= 0f))
+                {
+                    segStart += segLength;
+                    seg++;
+                    segLength = GroundLength(path[seg + 1] - path[seg]);
+                }
+                Vector2 d = path[seg + 1] - path[seg];
+                float t = segLength > 0f ? Mathf.Clamp01((s - segStart) / segLength) : 0f;
+                layout.Parts.Add(new Part { Role = Role.Bay, At = path[seg] + d * t, Direction = d });
+            }
+            return layout;
+        }
+
         /// <summary>The fraction of a segment a ground length is (clamped to the segment).</summary>
         static float Fraction(Vector2 d, float groundMetres)
         {
