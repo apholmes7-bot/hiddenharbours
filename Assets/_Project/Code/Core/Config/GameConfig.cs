@@ -1788,6 +1788,40 @@ namespace HiddenHarbours.Core
                  "SwimStowsCarriedTools.")]
         public CarryStowModes CarriedStowModes = CarryStow.DefaultModes;
 
+        /// <summary>Code defaults for the deck set-down tunables below (read with no config wired).</summary>
+        public const float DefaultDeckSetDownMaxShiftMeters = 0.35f;
+        public const float DefaultDeckSetDownFloorToleranceMeters = 0.3f;
+        public const float DefaultDeckSetDownHelmClearanceMeters = 0.55f;
+        public const float DefaultDeckSetDownSpacingMeters = 0.3f;
+        public const int DefaultDeckSetDownKeepFreeOccupantPositions = 2;
+        public const int DefaultDeckSetDownMaxItemsWithoutOcclusion = 6;
+
+        [Header("Setting carried things down on a deck")]
+        [Tooltip("How far (m, in the hull's plan) the nearest walkable deck may be from the player's feet " +
+                 "for a carried thing to go down there. Further than this (on a washboard, half over a rail) " +
+                 "and the press says to find a clear bit of deck instead of dropping it somewhere he is not.")]
+        [Min(0f)] public float DeckSetDownMaxShiftMeters = DefaultDeckSetDownMaxShiftMeters;
+
+        [Tooltip("How far (m) above or below his feet that deck may stand and still be the floor he is on. " +
+                 "Keeps a thing from going down on the deck outside while he stands in a cabin.")]
+        [Min(0f)] public float DeckSetDownFloorToleranceMeters = DefaultDeckSetDownFloorToleranceMeters;
+
+        [Tooltip("Clear space (m) kept round the helm (the wheel or the tiller station): nothing is set " +
+                 "down closer than this.")]
+        [Min(0f)] public float DeckSetDownHelmClearanceMeters = DefaultDeckSetDownHelmClearanceMeters;
+
+        [Tooltip("How close (m) two things set down on a deck may stand. Closer is 'something's already there'.")]
+        [Min(0f)] public float DeckSetDownSpacingMeters = DefaultDeckSetDownSpacingMeters;
+
+        [Tooltip("Deck occupant positions kept free for people: a hull hides a fixed number of things behind " +
+                 "her wheelhouse, and a set-down is refused when fewer than this many would be left for a hand " +
+                 "or a passenger coming aboard later.")]
+        [Min(0)] public int DeckSetDownKeepFreeOccupantPositions = DefaultDeckSetDownKeepFreeOccupantPositions;
+
+        [Tooltip("How many things may stand on the deck of a hull that hides nothing (a sprite hull), where " +
+                 "there are no occupant positions to count.")]
+        [Min(0)] public int DeckSetDownMaxItemsWithoutOcclusion = DefaultDeckSetDownMaxItemsWithoutOcclusion;
+
         /// <summary>Code default for <see cref="HeldPropLineWidthPx"/>.</summary>
         public const float DefaultHeldPropLineWidthPx = 1.5f;
 

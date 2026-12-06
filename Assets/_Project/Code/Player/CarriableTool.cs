@@ -48,7 +48,8 @@ namespace HiddenHarbours.Player
     [DisallowMultipleComponent]
     [AddComponentMenu("Hidden Harbours/Carriable Tool")]
     public sealed class CarriableTool : MonoBehaviour, IInteractable, ICarriable, ICarryAnchored, IRodFishingEquipment,
-                                        IRodPartsEquipment, IHandsNeeded, IMultiActionInteractable
+                                        IRodPartsEquipment, IHandsNeeded, IMultiActionInteractable, IDeckSetDownItem,
+                                        ISavedCarriable
     {
         [Header("What it is (content is data — rule 2)")]
         [Tooltip("The tool this object IS. Null makes the object inert rather than universally " +
@@ -145,6 +146,7 @@ namespace HiddenHarbours.Player
             // Narrowed for the press path's TryPickUp/TryPlace, which are the carrier's own verbs and not
             // on the read-only Core contract — the same arrangement, for the same reason, as the fuel can.
             _hands = carrier as CarryHands;
+            _deck = null;
             ResolveYSort();
             if (_ySort != null) _ySort.enabled = false;
             // In his hands = in no container: the save row goes on ANY lift, not only a rack's TryTake.
@@ -155,6 +157,7 @@ namespace HiddenHarbours.Player
         /// it for where it now stands.</summary>
         public void OnPlaced()
         {
+            _deck = null;
             ResolveYSort();
             if (_ySort != null) _ySort.enabled = true;
             SetDrawnElsewhere(false);   // a tool on the ground is drawn: nothing else is drawing it
@@ -182,13 +185,38 @@ namespace HiddenHarbours.Player
 
         private SpriteShadow _shadow;   // the hidden sprite's sun caster, if the installer gave it one
 
+        // ---- set down on a boat's deck (IDeckSetDownItem) -------------------------------------------
+
+        private IDeckSetDown _deck;   // the deck it stands on, or null
+
+        /// <summary>True while this tool stands on a boat's deck.</summary>
+        public bool OnDeck => DeckSetDownItems.Live(_deck) != null;
+
+        /// <inheritdoc/>
+        public SpriteRenderer DeckRenderer { get { ResolveRenderer(); return _renderer; } }
+
+        /// <summary>The deck holds it now: its Y-sort stands down (the deck writes the order), it is drawn as
+        /// its sprite, and its sun shadow goes quiet (that shadow is cast for level ground, not a rocking deck).</summary>
+        public void OnSetDownOnDeck(IDeckSetDown deck)
+        {
+            _deck = deck;
+            ResolveYSort();
+            if (_ySort != null) _ySort.enabled = false;
+            SetDrawnElsewhere(false);
+            if (_shadow != null) _shadow.Quiet = true;
+        }
+
+        /// <summary>A no-op while the tool art is non-directional (<see cref="BakedFacings"/> is 0).</summary>
+        public void ShowDeckHeading(float compassDegrees)
+            => ShowFacing(CarryMath.BakedFacingIndex(compassDegrees, BakedFacings));
+
         // ---- IInteractable --------------------------------------------------------------------------
 
         /// <inheritdoc/>
         public string Id => _resolvedId ??= ResolveId();
 
         /// <inheritdoc/>
-        public Vector2 WorldPosition => transform.position;
+        public Vector2 WorldPosition => DeckSetDownItems.WorldPosition(_deck, this, transform);
 
         /// <inheritdoc/>
         public float ReachMeters => IsCarried ? HeldReachMeters : _reachMeters;
@@ -198,10 +226,9 @@ namespace HiddenHarbours.Player
         /// inversion and <see cref="InteractPriority.ToolTarget"/>.</summary>
         public int Priority => IsCarried ? InteractPriority.Held : LooseRung();
 
-        /// <summary>On your own two feet. A tool set down on a deck would have to RIDE that hull (the
-        /// deck-occupant seam's twelve measured slots, not a re-parent), so the deck is not offered:
-        /// board while carrying and you keep hold of it, which is what a person does.</summary>
-        public InteractContext Contexts => InteractContext.OnFoot;
+        /// <summary>On your own two feet and on a boat's deck: set down aboard, the tool rides the hull at its
+        /// deck spot (<see cref="IDeckSetDown"/>) and is picked up again from the deck or the wharf beside her.</summary>
+        public InteractContext Contexts => InteractContext.OnFoot | InteractContext.OnDeck;
 
         /// <inheritdoc/>
         public bool RequiresFacing => false;
@@ -264,7 +291,7 @@ namespace HiddenHarbours.Player
             // Asked BEFORE the set-down empties a hand: a full pair beside something loose is the case the
             // line has to explain.
             bool handsFull = wasCarried && CarryRung.HandsFullBesideLooseThing(_hands, actor);
-            CarryRefusal refusal = wasCarried ? _hands.TryPlace(this) : _hands.TryPickUp(this);
+            CarryRefusal refusal = wasCarried ? _hands.TryPlace(this, actor.Context == InteractContext.OnDeck) : _hands.TryPickUp(this);
 
             if (refusal != CarryRefusal.None)
             {
@@ -309,6 +336,28 @@ namespace HiddenHarbours.Player
 
         private void OnDisable() => Interactables.Unregister(this);
 
+        // ---- the save (v30): found again by its authored id -----------------------------------------
+
+        private void Awake() => SavedCarriableLife.Join(this, gameObject);
+
+        private void OnDestroy() => SavedCarriables.Unregister(this);
+
+        /// <inheritdoc/>
+        public string SaveInstanceId => string.IsNullOrEmpty(_id) ? null : _id;
+
+        /// <inheritdoc/>
+        public bool AwayFromItsSpot => IsCarried || OnDeck;
+
+        /// <summary>A tool holds nothing.</summary>
+        public void SaveContents(System.Collections.Generic.List<HeldCatchDto> catchRows, out float litres)
+        {
+            catchRows?.Clear();
+            litres = 0f;
+        }
+
+        /// <summary>A tool holds nothing.</summary>
+        public void LoadContents(System.Collections.Generic.IReadOnlyList<HeldCatchDto> catchRows, float litres) { }
+
         // A remembered tool whose scene loads after its rack bound walks back into that rack (save v25):
         // on Start, not OnEnable, so it is never switched off in the middle of its own activation.
         private void Start() => StowageRack.ReturnIfStored(this);
@@ -338,8 +387,10 @@ namespace HiddenHarbours.Player
         {
             _tool = tool;
             if (renderer != null) _renderer = renderer;
+            SavedCarriables.Unregister(this);
             _id = id;
             _resolvedId = null;
+            SavedCarriables.Register(this);
             if (reachMeters >= 0f) _reachMeters = reachMeters;
         }
 
