@@ -228,6 +228,83 @@ namespace HiddenHarbours.Tests.PlayMode
             Save(dir, "day", Capture(cam), "sedan");
         }
 
+        /// <summary>
+        /// The family van by day: her four schemes in a row (named, so every colour shows), and a second row of
+        /// a Dually, a Harbour Blue sedan and the van in her first scheme at one heading, for scale. Plates are
+        /// <c>familyvan_day_native.png</c> / <c>familyvan_day_4x.png</c> and <c>familyvan_schemes.txt</c>.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator FamilyVansInTheirFourSchemes_BesideASedanAndADually_ByDay()
+        {
+            yield return FourSchemesBesideTheSedanAndADually("Assets/_Project/Data/Vehicles/FamilyVan.asset", "familyvan");
+        }
+
+        /// <summary>
+        /// The SUV by day, laid out as the family van's plate: her four schemes in a row, then a Dually, a
+        /// sedan and the SUV in her first scheme for scale. Plates are <c>suv_day_native.png</c> /
+        /// <c>suv_day_4x.png</c> and <c>suv_schemes.txt</c>.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator SuvsInTheirFourSchemes_BesideASedanAndADually_ByDay()
+        {
+            yield return FourSchemesBesideTheSedanAndADually("Assets/_Project/Data/Vehicles/Suv4Door.asset", "suv");
+        }
+
+        IEnumerator FourSchemesBesideTheSedanAndADually(string defPath, string prefix)
+        {
+            string dir = System.Environment.GetEnvironmentVariable(EnvDir);
+            if (string.IsNullOrEmpty(dir))
+                Assert.Ignore($"SKIPPED, NOT VERIFIED: set {EnvDir} to an output folder to take the vehicle engine plates.");
+            WharfNightStage.RequireAGraphicsDevice();
+            Directory.CreateDirectory(dir);
+
+            _savedClock = GameServices.Clock;
+            _savedEnv = GameServices.Environment;
+            var clock = new FixedClock { Hour = 12f };
+            GameServices.Clock = clock;
+            GameServices.Environment = new SeedEnvironment();
+
+            _previous = SceneManager.GetActiveScene();
+            _fixture = SceneManager.CreateScene(FixtureScene);
+            SceneManager.SetActiveScene(_fixture);
+
+            var body = AssetDatabase.LoadAssetAtPath<VehicleDef>(defPath);
+            var sedan = AssetDatabase.LoadAssetAtPath<VehicleDef>("Assets/_Project/Data/Vehicles/Sedan4Door.asset");
+            var dually = AssetDatabase.LoadAssetAtPath<VehicleDef>("Assets/_Project/Data/Vehicles/Dually3500.asset");
+            Assert.That(body, Is.Not.Null, defPath);
+            Assert.That(sedan, Is.Not.Null);
+            Assert.That(dually, Is.Not.Null);
+            Assert.That(body.PaintSchemes, Has.Length.EqualTo(4), $"{body.name} ships four schemes");
+
+            Ground();
+            Camera cam = PlateCamera(new Vector3(0f, 0f, -10f));
+
+            var parked = new List<ParkedVehicle>();
+            for (int i = 0; i < 4; i++)
+                parked.Add(Park(body, new Vector2(-6.6f + i * 4.4f, 2.6f), DuallyHeading, body.PaintSchemes[i]));
+            parked.Add(Park(dually, new Vector2(-6.5f, -3.4f), 90f));
+            parked.Add(Park(sedan, new Vector2(-0.5f, -3.4f), 90f, sedan.PaintSchemes[0]));
+            parked.Add(Park(body, new Vector2(5f, -3.4f), 90f, body.PaintSchemes[0]));
+            for (int i = 0; i < 4; i++) yield return null;
+
+            foreach (var p in parked)
+            {
+                Assert.That(p.IsSkinned, Is.True, p.name + ": not skinned");
+                var hull = p.GetComponentInChildren<IsoFacetHullRenderer>(true);
+                Assert.That(hull, Is.Not.Null);
+                Assert.That(hull.IsConfigured, Is.True);
+            }
+            for (int i = 0; i < 4; i++)
+                Assert.That(parked[i].Paint, Is.SameAs(body.PaintSchemes[i]), parked[i].name + ": wears her named scheme");
+            Assert.That(GameServices.HullKeylineFlood, Is.False, "the outline is retired: the keyline gate must be off");
+
+            File.WriteAllText(Path.Combine(dir, prefix + "_schemes.txt"), string.Join("\n", parked.Select(p =>
+                $"{p.name} at ({p.transform.position.x:0.0},{p.transform.position.y:0.0}): {(p.Paint != null ? p.Paint.Id : "own ramps")}")) + "\n");
+
+            yield return Hour(clock, DayHour);
+            Save(dir, "day", Capture(cam), prefix);
+        }
+
         ParkedVehicle Park(VehicleDef def, Vector2 at, float headingDegrees, VehiclePaintSchemeDef paint)
         {
             var go = Spawn(new GameObject($"{def.name}@{at.x:0},{at.y:0}", typeof(Rigidbody2D)));
