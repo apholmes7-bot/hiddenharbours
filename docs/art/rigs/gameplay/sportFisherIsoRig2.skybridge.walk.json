@@ -4016,7 +4016,7 @@
    "rig": "characterIsoRig10.js",
    "exportSymbol": "CharacterIso10",
    "revision": "10.3",
-   "derivedFromRigSha256": "d4137d83d4679ce231f4362513b86d44b4beebedc75556538e6330e4f62887c8",
+   "derivedFromRigSha256": "eec553dbf9d547b3053b4c0f520426bfb63e99c0f367b9ea0df86eb8973b1e28",
    "posesDerivedFromRigSha256": "a28e5d92638d3cf1b26bbc49f887b23221acd3a9590bc36fd8b842ac6127c92d",
    "builds": 30,
    "crown_m": [
