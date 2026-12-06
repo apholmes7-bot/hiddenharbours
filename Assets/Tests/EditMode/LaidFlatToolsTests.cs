@@ -231,6 +231,22 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreSame(held, renderer.sprite);
         }
 
+        [Test]
+        public void A_deck_item_restored_from_the_save_lies_at_its_saved_bearing()
+        {
+            Boat boat = NewBoat();
+            CarriableTool shovel = Tool("tool.shovel", out _);
+            boat.Hull.Heading = 30f;
+
+            // The save keeps the bearing off the bow; the load stands it back through Restore.
+            boat.Deck.Restore(shovel, new Vector3(0f, 1f, 0.5f), 90f, null);
+
+            Assert.IsTrue(shovel.IsLaidFlat, "a reloaded deck item lies flat");
+            Assert.AreEqual(LaidFlatMath.Cell(30f + 90f), shovel.LaidCell, "at the hull's heading plus its saved bearing");
+            Assert.AreSame(LaidToolDef.Find("tool.shovel", LaidToolContents.Any).SpriteAt(shovel.LaidCell),
+                           shovel.GetComponent<SpriteRenderer>().sprite);
+        }
+
         // ---- the bucket: empty or with clams --------------------------------------------------------
 
         [Test]
