@@ -182,6 +182,7 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.Tools.GoodsModel.GoodsHandlingDef", new[] { "handling" } },
             { "HiddenHarbours.Vehicles.ForkImplementDef", new[] { "implement" } },
             { "HiddenHarbours.Vehicles.PalletDef", new[] { "pallet" } },
+            { "HiddenHarbours.Vehicles.PalletLoadLookDef", new[] { "palletload" } },
             { "HiddenHarbours.Vehicles.VehicleDef", new[] { "vehicle" } },
             { "HiddenHarbours.Vehicles.VehicleTripDef", new[] { "trip" } },
             { "HiddenHarbours.World.BayDef", new[] { "bay" } },
