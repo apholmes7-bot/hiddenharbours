@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45ad37597f9642ce885ebf99f168fbc7, type: 3}
+  m_Name: NmcSaleHouseCentreGable
+  m_EditorClassIdentifier: HiddenHarbours.Economy::HiddenHarbours.Economy.HomeDef
+  Id: home.nmc_sale_house_centre_gable
+  DisplayName: The centre-gable house
+  Flavor: 'A centre-gable house set back from Shore Lane, with a kitchen ell at the back and a hedge along the lane.'
+  Acquisition: 0
+  Price: 6500
+  Variant:
+  RegionId: region.nine_mile_creek
+  BuildingKey: structure.nmc_sale_house_centre_gable
+  ResidentNpcIds: []
+  ResidentMove: 0
+  ResidentMovesTo: 
+  ListedForSale: 0
+  KeeperNpcId:
+  TradeId: trade.housing
