@@ -116,10 +116,15 @@ namespace HiddenHarbours.Player
         public bool TryAdd(CatchItem item)
         {
             if (!CatchKeep.MayKeep(in item)) return false;   // protected: release-only, never held
+            if (!Accepts(in item)) return false;              // a crate takes lobster and crab, not clams
             if (_items.Count >= CapacityUnits) return false;
             _items.Add(item);
             return true;
         }
+
+        /// <summary>True when this takes <paramref name="item"/>: a pail takes any catch; a container only the
+        /// species its Def lists (<see cref="DeckContainerDef.AcceptedSpeciesIds"/>; an empty list takes any).</summary>
+        public bool Accepts(in CatchItem item) => _container == null || _container.Accepts(item.SpeciesId);
 
         /// <inheritdoc/>
         public void Clear() => _items.Clear();
@@ -280,6 +285,7 @@ namespace HiddenHarbours.Player
         /// clams by what it holds. The presenter owns the picture (one writer on the sprite).</summary>
         public void LayFlat(float compassDegrees)
         {
+            if (_container != null) return;   // a tray, tote or crate stands on its base; it never lies on its side
             ResolvePresenter();
             if (_presenter != null) _presenter.SetLaid(DefId, compassDegrees);
         }
@@ -379,6 +385,11 @@ namespace HiddenHarbours.Player
             string what = held != null && held.HasItem ? held.Item.DisplayName : "catch";
 
             ResolveWords();
+            if (held != null && held.HasItem && !Accepts(held.Item))
+            {
+                EventBus.Publish(new DevNotice($"The {what} doesn't go in the {_word}."));
+                return;
+            }
             if (!_hands.TryGiveCatchTo(this))
             {
                 EventBus.Publish(new DevNotice(_fullLine));

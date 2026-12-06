@@ -76,6 +76,10 @@ namespace HiddenHarbours.Boats
         [Tooltip("How many catch units it holds when carried (one fish, one clam, one lobster each).")]
         public int CarryCapacityUnits;
 
+        [Tooltip("Species ids (fish.*) this container takes when carried. Empty = it takes any catch, like the " +
+                 "pail. The clam tote takes clams, mussels and oysters; the lobster crate lobster and crab.")]
+        public string[] AcceptedSpeciesIds = System.Array.Empty<string>();
+
         [Min(0f)]
         [Tooltip("Weight of the empty container, kg.")]
         public float EmptyWeightKg;
@@ -116,6 +120,17 @@ namespace HiddenHarbours.Boats
         /// <summary>True when it can be picked up: hands, a capacity and the empty standing pictures.</summary>
         public bool IsLiftable => HandsNeeded > 0 && CarryCapacityUnits > 0
                                   && StandingEmptySprites != null && StandingEmptySprites.Length == StandingFacings;
+
+        /// <summary>True when it takes a catch of <paramref name="speciesId"/>: always with no list, else only the
+        /// listed species (ordinal match on the stable id).</summary>
+        public bool Accepts(string speciesId)
+        {
+            if (AcceptedSpeciesIds == null || AcceptedSpeciesIds.Length == 0) return true;
+            if (string.IsNullOrEmpty(speciesId)) return false;
+            for (int i = 0; i < AcceptedSpeciesIds.Length; i++)
+                if (string.Equals(AcceptedSpeciesIds[i], speciesId, System.StringComparison.Ordinal)) return true;
+            return false;
+        }
 
         /// <summary>Its weight with <paramref name="units"/> catch units in it, between empty and full.</summary>
         public float WeightKgFor(int units)

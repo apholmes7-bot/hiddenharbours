@@ -94,8 +94,18 @@ namespace HiddenHarbours.Tests.EditMode
             return best;
         }
 
-        private static CatchItem Clam()
-            => new CatchItem("fish.softshell_clam", "Soft-shell clam", FishCategory.Shellfish, 0.05f, 1, 0.5f, 1f, default);
+        private static CatchItem Clam() => Catch("fish.soft_shell_clam");
+
+        private static CatchItem Catch(string speciesId)
+            => new CatchItem(speciesId, speciesId, FishCategory.Shellfish, 0.05f, 1, 0.5f, 1f, default);
+
+        /// <summary>A catch this container takes: the first species its Def lists, or a clam for one that takes
+        /// anything.</summary>
+        private static CatchItem ItemFor(CarriableBucket c)
+        {
+            string[] ok = c.Container != null ? c.Container.AcceptedSpeciesIds : null;
+            return ok != null && ok.Length > 0 ? Catch(ok[0]) : Clam();
+        }
 
         // ---- the data --------------------------------------------------------------------------------
 
@@ -192,7 +202,7 @@ namespace HiddenHarbours.Tests.EditMode
         {
             CarryHands hands = Hands();
             CarriableBucket c = Place(file, new Vector2(0.3f, 0f));
-            while (c.UsedUnits < c.CapacityUnits) c.TryAdd(Clam());
+            while (c.UsedUnits < c.CapacityUnits) Assert.IsTrue(c.TryAdd(ItemFor(c)));
             Assert.AreEqual(2, c.HandsNeeded);
             Assert.IsTrue(HandSlots.NeedsBothHands(c));
             StringAssert.Contains(c.Container.DisplayName.ToLowerInvariant(), c.VerbLabel);
@@ -220,7 +230,7 @@ namespace HiddenHarbours.Tests.EditMode
             CarriableTool shovel = Shovel(new Vector2(0.1f, 0f));
             Assert.AreEqual(CarryRefusal.None, hands.TryPickUp(shovel));
             CarriableBucket c = Place(file, new Vector2(0.3f, 0f));
-            while (c.UsedUnits < c.CapacityUnits) c.TryAdd(Clam());
+            while (c.UsedUnits < c.CapacityUnits) Assert.IsTrue(c.TryAdd(ItemFor(c)));
 
             Assert.AreEqual(InteractPriority.Takeable, c.Priority, "it claims the press so the refusal is spoken");
             Assert.AreSame(c, Press(hands));
@@ -259,14 +269,12 @@ namespace HiddenHarbours.Tests.EditMode
 
         // ---- the save (v30 held-item rows, no format change) ------------------------------------------
 
-        private const string ClamSpecies = "fish.softshell_clam";
-
         private sealed class ClamFactory : ICatchItemFactory
         {
             public bool TryCreate(string speciesId, out CatchItem item)
             {
-                item = speciesId == ClamSpecies ? Clam() : default;
-                return speciesId == ClamSpecies;
+                item = string.IsNullOrEmpty(speciesId) ? default : Catch(speciesId);
+                return !string.IsNullOrEmpty(speciesId);
             }
         }
 
@@ -286,7 +294,7 @@ namespace HiddenHarbours.Tests.EditMode
             GameServices.CatchFactory = new ClamFactory();
             CarryHands hands = Hands();
             CarriableBucket c = Place(file, new Vector2(0.3f, 0f));
-            for (int i = 0; i < 3; i++) Assert.IsTrue(c.TryAdd(Clam()));
+            for (int i = 0; i < 3; i++) Assert.IsTrue(c.TryAdd(ItemFor(c)));
             Assert.AreEqual(CarryRefusal.None, hands.TryPickUp(c));
             Assert.IsTrue(hands.Slots.SpansBoth);
 
@@ -347,6 +355,162 @@ namespace HiddenHarbours.Tests.EditMode
             SaveData none = SaveMigration.NewGame();
             third.WriteHeld(none);
             Assert.AreEqual(0, none.HeldItems.Count);
+        }
+
+        // ---- what each container takes (owner decision: data on the Def) ------------------------------
+
+        [Test]
+        public void TheToteTakesClamsMusselsAndOysters_TheCrateLobsterAndCrab_TheTrayAnything()
+        {
+            DeckContainerDef tote = Load("ClamTote"), crate = Load("LobsterCrate"), tray = Load("FishTray");
+            foreach (string id in new[] { "fish.soft_shell_clam", "fish.atlantic_surf_clam", "fish.northern_quahog",
+                                          "fish.blue_mussel", "fish.american_oyster" })
+            {
+                Assert.IsTrue(tote.Accepts(id), "tote takes " + id);
+                Assert.IsFalse(crate.Accepts(id), "crate refuses " + id);
+            }
+            foreach (string id in new[] { "fish.lobster", "fish.rock_crab", "fish.green_crab" })
+            {
+                Assert.IsTrue(crate.Accepts(id), "crate takes " + id);
+                Assert.IsFalse(tote.Accepts(id), "tote refuses " + id);
+            }
+            Assert.IsFalse(tote.Accepts("fish.atlantic_cod"));
+            Assert.IsFalse(crate.Accepts(null));
+            Assert.IsTrue(tray.Accepts("fish.atlantic_cod"), "no list: the tray takes any catch");
+
+            // Every listed id is a real species asset: a typo would quietly refuse the catch it meant.
+            var species = new HashSet<string>();
+            foreach (string guid in AssetDatabase.FindAssets("t:FishSpeciesDef"))
+            {
+                var def = AssetDatabase.LoadAssetAtPath<HiddenHarbours.Fishing.FishSpeciesDef>(AssetDatabase.GUIDToAssetPath(guid));
+                if (def != null) species.Add(def.Id);
+            }
+            foreach (DeckContainerDef c in new[] { tote, crate })
+                foreach (string id in c.AcceptedSpeciesIds)
+                    Assert.IsTrue(species.Contains(id), $"{c.Id} lists {id}, which no FishSpeciesDef has");
+        }
+
+        [Test]
+        public void ACarriedContainerRefusesACatchItDoesNotTake_AndAPailTakesAnything()
+        {
+            CarriableBucket crate = Place("LobsterCrate", new Vector2(0.3f, 0f));
+            Assert.IsFalse(crate.TryAdd(Clam()), "no clams in the lobster crate");
+            Assert.IsTrue(crate.TryAdd(Catch("fish.rock_crab")));
+            CarriableBucket tote = Place("ClamTote", new Vector2(-0.3f, 0f));
+            Assert.IsFalse(tote.TryAdd(Catch("fish.lobster")), "no lobster in the clam tote");
+            Assert.IsTrue(tote.TryAdd(Catch("fish.blue_mussel")));
+
+            var go = new GameObject("Bucket");
+            _spawned.Add(go);
+            var pail = go.AddComponent<CarriableBucket>();
+            pail.Configure(20, go.AddComponent<SpriteRenderer>(), "container.bucket#accept-test");
+            Assert.IsTrue(pail.TryAdd(Catch("fish.lobster")), "the pail is unchanged: any catch");
+        }
+
+        [Test]
+        public void PuttingTheWrongCatchIn_SaysSo_AndTheCatchStaysInHand()
+        {
+            CarryHands hands = Hands();
+            GameServices.Hands = hands;
+            GameServices.CatchHands = hands;
+            CarriableBucket tote = Place("ClamTote", new Vector2(0.3f, 0f));
+            Assert.IsTrue(hands.TryPutInHand(Catch("fish.lobster")));
+
+            Assert.AreSame(tote, Press(hands), "holding a catch, the tote claims the press");
+            Assert.AreEqual(0, tote.UsedUnits);
+            Assert.IsTrue(hands.TryPeekHand(out CatchItem still));
+            Assert.AreEqual("fish.lobster", still.SpeciesId, "the lobster is still in his hand");
+            StringAssert.Contains("doesn't go in the", _notices[_notices.Count - 1]);
+        }
+
+        // ---- a container and a laid tool on one deck ----------------------------------------------------
+
+        private const string DeckKey = "boat.two_hand_test";
+
+        private DeckSetDownHost Deck()
+        {
+            var def = ScriptableObject.CreateInstance<BoatDeckDef>();
+            _spawned.Add(def);
+            def.Areas = new[]
+            {
+                DeckArea.From("sole", DeckAreaKind.Deck, new[]
+                {
+                    new Vector3(-1f, -2f, 0.5f), new Vector3(1f, -2f, 0.5f),
+                    new Vector3(1f, 2f, 0.5f), new Vector3(-1f, 2f, 0.5f),
+                }),
+            };
+            var boat = new GameObject("Boat");
+            _spawned.Add(boat);
+            DeckSetDownHost deck = boat.AddComponent<DeckSetDownHost>();
+            deck.Configure(null, def);
+            deck.ConfigureDeckKey(DeckKey);
+            return deck;
+        }
+
+        private static bool ShowsAStandingPicture(CarriableBucket c)
+        {
+            Sprite shown = c.GetComponent<SpriteRenderer>().sprite;
+            DeckContainerDef def = c.Container;
+            foreach (Sprite[] set in new[] { def.StandingEmptySprites, def.StandingPartSprites, def.StandingFullSprites })
+                if (set != null && System.Array.IndexOf(set, shown) >= 0) return shown != null;
+            return false;
+        }
+
+        [Test]
+        public void OnOneDeck_TheToolLiesFlat_TheContainerStands_AndBothComeBackFromTheSave()
+        {
+            HiddenHarbours.Art.LaidToolDef.ClearCache();
+            GameServices.CatchFactory = new ClamFactory();
+            CarryHands hands = Hands();
+            DeckSetDownHost deck = Deck();
+            CarriableBucket tote = Place("ClamTote", new Vector2(0.3f, 0f));
+            Assert.IsTrue(tote.TryAdd(ItemFor(tote)));
+            Assert.IsTrue(tote.TryAdd(ItemFor(tote)));
+            CarriableTool shovel = Shovel(new Vector2(0.2f, 0f));
+            var toteSpot = new Vector3(0.3f, 0.6f, 0.5f);
+            var shovelSpot = new Vector3(-0.4f, 1.2f, 0.5f);
+
+            Assert.AreEqual(CarryRefusal.None, hands.TryPickUp(tote));
+            Assert.AreEqual(CarryRefusal.None, hands.TryPlaceOnDeck(tote, deck, toteSpot, 40f));
+            Assert.AreEqual(CarryRefusal.None, hands.TryPickUp(shovel));
+            Assert.AreEqual(CarryRefusal.None, hands.TryPlaceOnDeck(shovel, deck, shovelSpot, 90f));
+            Assert.IsTrue(shovel.IsLaidFlat, "the shovel lies flat on the deck");
+            Assert.IsTrue(ShowsAStandingPicture(tote), "the tote stands: a container is never laid on its side");
+            Assert.IsNull(tote.GetComponent<HiddenHarbours.Art.BucketFillPresenter>());
+
+            SaveData save = SaveMigration.NewGame();
+            deck.WriteRows(save);
+            save = SaveSerialization.FromJson(SaveSerialization.ToJson(save));
+            Assert.AreEqual(2, save.DeckItems.Count);
+            Assert.IsTrue(save.DeckItems.Exists(r => r.KindId == "container.clam_tote"), "the tote's row names its kind");
+
+            ThrowTheWorldAway();
+            HiddenHarbours.Art.LaidToolDef.ClearCache();
+            Hands();
+            DeckSetDownHost deckBack = Deck();
+            CarriableBucket toteBack = Place("ClamTote", new Vector2(0.3f, 0f));
+            CarriableTool shovelBack = Shovel(new Vector2(0.2f, 0f));
+            deckBack.RestoreFromSave(save);
+
+            Assert.IsTrue(deckBack.Holds(toteBack) && deckBack.Holds(shovelBack), "both back on the deck");
+            Assert.IsTrue(deckBack.TryGetBearing(toteBack, out float tb));
+            Assert.AreEqual(40f, tb);
+            Assert.IsTrue(deckBack.TryGetBearing(shovelBack, out float sb));
+            Assert.AreEqual(90f, sb);
+            Assert.AreEqual(2, toteBack.UsedUnits, "the tote's clams came back");
+            Assert.IsTrue(shovelBack.IsLaidFlat, "the reloaded shovel lies flat at its bearing");
+            Assert.IsTrue(ShowsAStandingPicture(toteBack), "the reloaded tote still stands");
+        }
+
+        [Test]
+        public void SetDownOnTheGround_AContainerKeepsItsStandingPicture()
+        {
+            CarryHands hands = Hands();
+            CarriableBucket crate = Place("LobsterCrate", new Vector2(0.3f, 0f));
+            Assert.AreEqual(CarryRefusal.None, hands.TryPickUp(crate));
+            Assert.AreEqual(CarryRefusal.None, hands.TryPlace(crate));
+            crate.LayFlat(90f);   // what the hands call after a ground set-down
+            Assert.IsTrue(ShowsAStandingPicture(crate));
         }
 
         [Test]

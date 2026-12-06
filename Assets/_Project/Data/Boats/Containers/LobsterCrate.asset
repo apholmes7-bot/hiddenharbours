@@ -21,6 +21,10 @@ MonoBehaviour:
   FillSprites: []
   HandsNeeded: 2
   CarryCapacityUnits: 45
+  AcceptedSpeciesIds:
+  - fish.lobster
+  - fish.rock_crab
+  - fish.green_crab
   EmptyWeightKg: 9
   FullWeightKg: 45
   FullAtOrAboveFraction: 0.75

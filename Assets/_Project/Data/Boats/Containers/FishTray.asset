@@ -17,6 +17,7 @@ MonoBehaviour:
   FillSprites: []
   HandsNeeded: 2
   CarryCapacityUnits: 12
+  AcceptedSpeciesIds: []
   EmptyWeightKg: 3.5
   FullWeightKg: 25
   FullAtOrAboveFraction: 0.75

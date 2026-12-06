@@ -21,6 +21,12 @@ MonoBehaviour:
   FillSprites: []
   HandsNeeded: 2
   CarryCapacityUnits: 60
+  AcceptedSpeciesIds:
+  - fish.soft_shell_clam
+  - fish.atlantic_surf_clam
+  - fish.northern_quahog
+  - fish.blue_mussel
+  - fish.american_oyster
   EmptyWeightKg: 2
   FullWeightKg: 29
   FullAtOrAboveFraction: 0.75
