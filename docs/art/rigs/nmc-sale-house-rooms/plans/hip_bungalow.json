@@ -1,0 +1,405 @@
+{
+ "schema": "nmc-sale-house-rooms@1",
+ "id": "interior.nmc_sale_house_bungalow",
+ "structure": "structure.nmc_sale_house_bungalow",
+ "home": null,
+ "name": "Hip-roof bungalow",
+ "era": "mid",
+ "note": "Long and low, one storey, front door on the long south side. Frame: metres, origin the floor centre, +y toward the front door (south), +x to the left as you come in (west).",
+ "boxes": [
+  {
+   "key": "nmcHipBungalow",
+   "label": "the one floor",
+   "footprint": {
+    "Wd": 11.5,
+    "Ln": 7.5
+   },
+   "offset": [
+    0,
+    0
+   ],
+   "storeys": 1,
+   "rig": {
+    "type": "cottage",
+    "wall": "plaster",
+    "windows": "oneOverOne",
+    "winDensity": 0.35,
+    "wainscot": false,
+    "weather": 0.15
+   },
+   "rooms": [
+    {
+     "id": "living",
+     "kind": "living",
+     "name": "Living room",
+     "need": "main room",
+     "x": [
+      0.8,
+      5.75
+     ],
+     "y": [
+      -0.6,
+      3.75
+     ],
+     "floor": "oak"
+    },
+    {
+     "id": "hall",
+     "kind": "hall",
+     "name": "Hall",
+     "x": [
+      -0.6,
+      0.8
+     ],
+     "y": [
+      -0.6,
+      3.75
+     ],
+     "floor": "oak"
+    },
+    {
+     "id": "corridor",
+     "kind": "hall",
+     "name": "Bedroom corridor",
+     "x": [
+      -5.75,
+      -0.6
+     ],
+     "y": [
+      -0.6,
+      0.4
+     ],
+     "floor": "oak"
+    },
+    {
+     "id": "bedroom1",
+     "kind": "bedroom",
+     "name": "Bedroom",
+     "need": "bedroom",
+     "x": [
+      -3.4,
+      -0.6
+     ],
+     "y": [
+      0.4,
+      3.75
+     ],
+     "floor": "oak"
+    },
+    {
+     "id": "bedroom2",
+     "kind": "bedroom",
+     "name": "Small bedroom",
+     "x": [
+      -5.75,
+      -3.4
+     ],
+     "y": [
+      0.4,
+      3.75
+     ],
+     "floor": "oak"
+    },
+    {
+     "id": "kitchen",
+     "kind": "kitchen",
+     "name": "Kitchen",
+     "need": "kitchen",
+     "x": [
+      0.8,
+      5.75
+     ],
+     "y": [
+      -3.75,
+      -0.6
+     ],
+     "floor": "tile"
+    },
+    {
+     "id": "bath",
+     "kind": "bath",
+     "name": "Bathroom",
+     "need": "bathroom",
+     "x": [
+      -1.8,
+      0.8
+     ],
+     "y": [
+      -3.75,
+      -0.6
+     ],
+     "floor": "tile"
+    },
+    {
+     "id": "utility",
+     "kind": "utility",
+     "name": "Utility room",
+     "x": [
+      -5.75,
+      -1.8
+     ],
+     "y": [
+      -3.75,
+      -0.6
+     ],
+     "floor": "tile"
+    }
+   ],
+   "partitions": [
+    {
+     "x": 0.8,
+     "y": [
+      -0.6,
+      3.75
+     ],
+     "gaps": [
+      [
+       0.4,
+       2.8
+      ]
+     ]
+    },
+    {
+     "x": -0.6,
+     "y": [
+      0.4,
+      3.75
+     ]
+    },
+    {
+     "y": 0.4,
+     "x": [
+      -5.75,
+      -0.6
+     ],
+     "gaps": [
+      [
+       -2.4,
+       -1.5
+      ],
+      [
+       -4.9,
+       -4.0
+      ]
+     ]
+    },
+    {
+     "x": -3.4,
+     "y": [
+      0.4,
+      3.75
+     ]
+    },
+    {
+     "y": -0.6,
+     "x": [
+      -5.75,
+      5.75
+     ],
+     "gaps": [
+      [
+       -3.5,
+       -2.7
+      ],
+      [
+       -0.3,
+       0.5
+      ],
+      [
+       1.2,
+       2.2
+      ]
+     ]
+    },
+    {
+     "x": -1.8,
+     "y": [
+      -3.75,
+      -0.6
+     ]
+    },
+    {
+     "x": 0.8,
+     "y": [
+      -3.75,
+      -0.6
+     ]
+    }
+   ],
+   "furniture": [
+    {
+     "id": "sofa",
+     "prop": "sofa",
+     "room": "living",
+     "wall": "+x",
+     "at": 0.55,
+     "options": {
+      "fabric": "blue"
+     }
+    },
+    {
+     "id": "armchair",
+     "prop": "armchair",
+     "room": "living",
+     "wall": "+y",
+     "at": 0.3
+    },
+    {
+     "id": "rug",
+     "prop": "rug",
+     "room": "living",
+     "free": [
+      3.6,
+      1.6
+     ],
+     "options": {
+      "colour": "clay"
+     }
+    },
+    {
+     "id": "shelf",
+     "prop": "shelf",
+     "room": "living",
+     "wall": "-y",
+     "at": 0.75,
+     "options": {
+      "len": 0.4
+     }
+    },
+    {
+     "id": "range",
+     "prop": "range",
+     "room": "kitchen",
+     "wall": "-y",
+     "at": 0.15
+    },
+    {
+     "id": "sink",
+     "prop": "wetSink",
+     "room": "kitchen",
+     "wall": "-y",
+     "at": 0.45
+    },
+    {
+     "id": "counter",
+     "prop": "counter",
+     "room": "kitchen",
+     "wall": "+x",
+     "at": 0.0,
+     "options": {
+      "len": 0.3
+     }
+    },
+    {
+     "id": "fridge",
+     "prop": "fridge",
+     "room": "kitchen",
+     "wall": "+x",
+     "at": 1.0
+    },
+    {
+     "id": "table",
+     "prop": "table",
+     "room": "kitchen",
+     "free": [
+      3.4,
+      -1.75
+     ],
+     "options": {
+      "wood": "oak",
+      "len": 0
+     },
+     "chairs": 2
+    },
+    {
+     "id": "tub",
+     "prop": "tub",
+     "room": "bath",
+     "wall": "-y",
+     "at": 0.5,
+     "turn": true,
+     "options": {
+      "variant": 1
+     }
+    },
+    {
+     "id": "toilet",
+     "prop": "toilet",
+     "room": "bath",
+     "wall": "-x",
+     "at": 0.6,
+     "options": {
+      "variant": 1
+     }
+    },
+    {
+     "id": "basin",
+     "prop": "vanity",
+     "room": "bath",
+     "wall": "+x",
+     "at": 0.6
+    },
+    {
+     "id": "bed",
+     "prop": "bed",
+     "room": "bedroom1",
+     "wall": "-x",
+     "at": 0.5,
+     "options": {
+      "variant": 1,
+      "wood": "walnut",
+      "fabric": "rustOrange",
+      "fabric2": "cream"
+     }
+    },
+    {
+     "id": "dresser",
+     "prop": "dresser",
+     "room": "bedroom1",
+     "wall": "+x",
+     "at": 0.6,
+     "options": {
+      "wood": "walnut"
+     }
+    },
+    {
+     "id": "bed2",
+     "prop": "bed",
+     "room": "bedroom2",
+     "wall": "-x",
+     "at": 0.5,
+     "options": {
+      "variant": 0,
+      "wood": "pine",
+      "fabric": "sage",
+      "fabric2": "cream"
+     }
+    },
+    {
+     "id": "washer",
+     "prop": "washer",
+     "room": "utility",
+     "wall": "-y",
+     "at": 0.2
+    },
+    {
+     "id": "washtub",
+     "prop": "washtub",
+     "room": "utility",
+     "wall": "-y",
+     "at": 0.45
+    },
+    {
+     "id": "shelf2",
+     "prop": "shelf",
+     "room": "utility",
+     "wall": "-x",
+     "at": 0.5,
+     "options": {
+      "len": 0.2
+     }
+    }
+   ]
+  }
+ ]
+}

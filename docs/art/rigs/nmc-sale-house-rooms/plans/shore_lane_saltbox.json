@@ -1,0 +1,362 @@
+{
+ "schema": "nmc-sale-house-rooms@1",
+ "id": "interior.nmc_shore_lane_6",
+ "structure": "structure.nmc_shore_lane_6",
+ "home": "home.nmc_shore_lane_saltbox",
+ "name": "Saltbox on Shore Lane",
+ "era": "rustic",
+ "note": "The fisherman's place on Shore Lane: gable end to the sea, tall side east. Frame: metres, origin the floor centre, +y toward the front door (the deck, south), +x to the left as you come in (west). The lean-to gear shed on the west end is outside this box and has no room picture.",
+ "boxes": [
+  {
+   "key": "nmcShoreLaneSaltbox",
+   "label": "ground floor",
+   "footprint": {
+    "Wd": 7.2,
+    "Ln": 10
+   },
+   "offset": [
+    0,
+    0
+   ],
+   "storeys": 2,
+   "rig": {
+    "type": "saltbox",
+    "wall": "wallpaper",
+    "windows": "oneOverOne",
+    "winDensity": 0.45,
+    "wainscot": true,
+    "weather": 0.25
+   },
+   "rooms": [
+    {
+     "id": "living",
+     "kind": "living",
+     "name": "Living room",
+     "need": "main room",
+     "x": [
+      -0.6,
+      3.6
+     ],
+     "y": [
+      0.8,
+      5
+     ],
+     "floor": "oak"
+    },
+    {
+     "id": "kitchen",
+     "kind": "kitchen",
+     "name": "Kitchen",
+     "need": "kitchen",
+     "x": [
+      -3.6,
+      -0.6
+     ],
+     "y": [
+      -0.6,
+      5
+     ],
+     "floor": "tile"
+    },
+    {
+     "id": "stair",
+     "kind": "stair",
+     "name": "Stair",
+     "x": [
+      -0.6,
+      0.6
+     ],
+     "y": [
+      -3.2,
+      0.8
+     ],
+     "floor": "oak"
+    },
+    {
+     "id": "bedroom",
+     "kind": "bedroom",
+     "name": "Bedroom",
+     "need": "bedroom",
+     "x": [
+      0.6,
+      3.6
+     ],
+     "y": [
+      -3.2,
+      0.8
+     ],
+     "floor": "oak"
+    },
+    {
+     "id": "passage",
+     "kind": "passage",
+     "name": "Back passage",
+     "x": [
+      -1.6,
+      -0.6
+     ],
+     "y": [
+      -3.2,
+      -0.6
+     ],
+     "floor": "oak"
+    },
+    {
+     "id": "bath",
+     "kind": "bath",
+     "name": "Bathroom",
+     "need": "bathroom",
+     "x": [
+      -3.6,
+      -1.6
+     ],
+     "y": [
+      -3.2,
+      -0.6
+     ],
+     "floor": "tile"
+    },
+    {
+     "id": "mudroom",
+     "kind": "mudroom",
+     "name": "Mudroom",
+     "x": [
+      -3.6,
+      3.6
+     ],
+     "y": [
+      -5,
+      -3.2
+     ],
+     "floor": "oak"
+    }
+   ],
+   "partitions": [
+    {
+     "x": -0.6,
+     "y": [
+      -3.2,
+      5
+     ],
+     "gaps": [
+      [
+       4.0,
+       4.9
+      ]
+     ]
+    },
+    {
+     "y": 0.8,
+     "x": [
+      0.6,
+      3.6
+     ],
+     "gaps": [
+      [
+       2.5,
+       3.4
+      ]
+     ]
+    },
+    {
+     "x": 0.6,
+     "y": [
+      -3.2,
+      0.8
+     ]
+    },
+    {
+     "y": -0.6,
+     "x": [
+      -3.6,
+      -0.6
+     ],
+     "gaps": [
+      [
+       -1.5,
+       -0.7
+      ]
+     ]
+    },
+    {
+     "x": -1.6,
+     "y": [
+      -3.2,
+      -0.6
+     ],
+     "gaps": [
+      [
+       -1.5,
+       -0.7
+      ]
+     ]
+    },
+    {
+     "y": -3.2,
+     "x": [
+      -3.6,
+      3.6
+     ],
+     "gaps": [
+      [
+       -1.5,
+       -0.7
+      ]
+     ]
+    }
+   ],
+   "stair": {
+    "x0": -0.55,
+    "y1": 1.02
+   },
+   "furniture": [
+    {
+     "id": "range",
+     "prop": "range",
+     "room": "kitchen",
+     "wall": "-x",
+     "at": 0.15
+    },
+    {
+     "id": "sink",
+     "prop": "wetSink",
+     "room": "kitchen",
+     "wall": "-x",
+     "at": 0.45
+    },
+    {
+     "id": "counter",
+     "prop": "counter",
+     "room": "kitchen",
+     "wall": "-x",
+     "at": 0.8,
+     "options": {
+      "len": 0.3
+     }
+    },
+    {
+     "id": "fridge",
+     "prop": "fridge",
+     "room": "kitchen",
+     "wall": "+x",
+     "at": 0.1
+    },
+    {
+     "id": "table",
+     "prop": "roundTable",
+     "room": "kitchen",
+     "free": [
+      -1.75,
+      2.6
+     ],
+     "options": {
+      "wood": "pine"
+     },
+     "chairs": 2
+    },
+    {
+     "id": "tub",
+     "prop": "tub",
+     "room": "bath",
+     "wall": "-x",
+     "at": 0.0,
+     "turn": true
+    },
+    {
+     "id": "toilet",
+     "prop": "toilet",
+     "room": "bath",
+     "wall": "-y",
+     "at": 0.9,
+     "options": {
+      "variant": 1
+     }
+    },
+    {
+     "id": "basin",
+     "prop": "washstand",
+     "room": "bath",
+     "wall": "+y",
+     "at": 0.0
+    },
+    {
+     "id": "bed",
+     "prop": "bed",
+     "room": "bedroom",
+     "wall": "+x",
+     "at": 0.45,
+     "options": {
+      "variant": 1,
+      "wood": "pine",
+      "fabric": "blue",
+      "fabric2": "cream"
+     }
+    },
+    {
+     "id": "dresser",
+     "prop": "dresser",
+     "room": "bedroom",
+     "wall": "-y",
+     "at": 0.3,
+     "options": {
+      "wood": "pine"
+     }
+    },
+    {
+     "id": "settee",
+     "prop": "settee",
+     "room": "living",
+     "wall": "+x",
+     "at": 0.5
+    },
+    {
+     "id": "armchair",
+     "prop": "armchair",
+     "room": "living",
+     "wall": "+y",
+     "at": 0.35
+    },
+    {
+     "id": "rug",
+     "prop": "rug",
+     "room": "living",
+     "free": [
+      2.1,
+      2.9
+     ],
+     "options": {
+      "colour": "red"
+     }
+    },
+    {
+     "id": "seaChest",
+     "prop": "seaChest",
+     "room": "living",
+     "wall": "+y",
+     "at": 1.0
+    },
+    {
+     "id": "bench",
+     "prop": "bench",
+     "room": "mudroom",
+     "wall": "-y",
+     "at": 0.25
+    },
+    {
+     "id": "hallStand",
+     "prop": "hallStand",
+     "room": "mudroom",
+     "wall": "-y",
+     "at": 0.6
+    },
+    {
+     "id": "washer",
+     "prop": "washer",
+     "room": "mudroom",
+     "wall": "+x",
+     "at": 0.5
+    }
+   ]
+  }
+ ]
+}

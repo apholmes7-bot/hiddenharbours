@@ -1,0 +1,375 @@
+{
+ "schema": "nmc-sale-house-rooms@1",
+ "id": "interior.nmc_sale_house_centre_gable",
+ "structure": "structure.nmc_sale_house_centre_gable",
+ "home": null,
+ "name": "Centre-gable house",
+ "era": "rustic",
+ "note": "A storey and a half with a centre gable, and a one-storey back-kitchen ell to the east. Frame: metres, origin the main block's floor centre, +y toward the front door (south), +x to the left as you come in (west). The ell is its own box, offset east and back, with its doorway on its west wall into the dining room.",
+ "boxes": [
+  {
+   "key": "nmcCentreGable",
+   "label": "ground floor, main block",
+   "footprint": {
+    "Wd": 9,
+    "Ln": 7
+   },
+   "offset": [
+    0,
+    0
+   ],
+   "storeys": 2,
+   "rig": {
+    "type": "cottage",
+    "wall": "plaster",
+    "windows": "oneOverOne",
+    "winDensity": 0.5,
+    "wainscot": true,
+    "weather": 0.2
+   },
+   "rooms": [
+    {
+     "id": "parlour",
+     "kind": "parlour",
+     "name": "Parlour",
+     "need": "main room",
+     "x": [
+      1,
+      4.5
+     ],
+     "y": [
+      -0.5,
+      3.5
+     ],
+     "floor": "oak"
+    },
+    {
+     "id": "hall",
+     "kind": "hall",
+     "name": "Front hall and stair",
+     "x": [
+      -1,
+      1
+     ],
+     "y": [
+      -0.5,
+      3.5
+     ],
+     "floor": "oak"
+    },
+    {
+     "id": "bedroom",
+     "kind": "bedroom",
+     "name": "Bedroom",
+     "need": "bedroom",
+     "x": [
+      -4.5,
+      -1
+     ],
+     "y": [
+      -0.5,
+      3.5
+     ],
+     "floor": "oak"
+    },
+    {
+     "id": "bath",
+     "kind": "bath",
+     "name": "Bathroom",
+     "need": "bathroom",
+     "x": [
+      1.8,
+      4.5
+     ],
+     "y": [
+      -3.5,
+      -0.5
+     ],
+     "floor": "tile"
+    },
+    {
+     "id": "dining",
+     "kind": "dining",
+     "name": "Dining room",
+     "x": [
+      -4.5,
+      1.8
+     ],
+     "y": [
+      -3.5,
+      -0.5
+     ],
+     "floor": "oak"
+    }
+   ],
+   "partitions": [
+    {
+     "x": 1,
+     "y": [
+      -0.5,
+      3.5
+     ],
+     "gaps": [
+      [
+       1.2,
+       2.2
+      ]
+     ]
+    },
+    {
+     "x": -1,
+     "y": [
+      -0.5,
+      3.5
+     ],
+     "gaps": [
+      [
+       1.2,
+       2.2
+      ]
+     ]
+    },
+    {
+     "y": -0.5,
+     "x": [
+      -4.5,
+      4.5
+     ],
+     "gaps": [
+      [
+       -0.95,
+       0.1
+      ],
+      [
+       0.15,
+       0.95
+      ]
+     ]
+    },
+    {
+     "x": 1.8,
+     "y": [
+      -3.5,
+      -0.5
+     ],
+     "gaps": [
+      [
+       -2.4,
+       -1.5
+      ]
+     ]
+    }
+   ],
+   "stair": {
+    "x0": -0.95,
+    "y1": 2.4
+   },
+   "furniture": [
+    {
+     "id": "settee",
+     "prop": "settee",
+     "room": "parlour",
+     "wall": "+x",
+     "at": 0.5
+    },
+    {
+     "id": "armchair",
+     "prop": "armchair",
+     "room": "parlour",
+     "wall": "+y",
+     "at": 0.3
+    },
+    {
+     "id": "rug",
+     "prop": "rug",
+     "room": "parlour",
+     "free": [
+      2.9,
+      1.5
+     ],
+     "options": {
+      "colour": "green"
+     }
+    },
+    {
+     "id": "desk",
+     "prop": "writingDesk",
+     "room": "parlour",
+     "wall": "-y",
+     "at": 0.6,
+     "options": {
+      "wood": "oak"
+     }
+    },
+    {
+     "id": "bed",
+     "prop": "bed",
+     "room": "bedroom",
+     "wall": "-x",
+     "at": 0.45,
+     "options": {
+      "variant": 1,
+      "wood": "oak",
+      "fabric": "plum",
+      "fabric2": "cream"
+     }
+    },
+    {
+     "id": "dresser",
+     "prop": "dresser",
+     "room": "bedroom",
+     "wall": "-y",
+     "at": 0.4,
+     "options": {
+      "wood": "oak"
+     }
+    },
+    {
+     "id": "wardrobe",
+     "prop": "wardrobe",
+     "room": "bedroom",
+     "wall": "+x",
+     "at": 0.85,
+     "options": {
+      "wood": "oak"
+     }
+    },
+    {
+     "id": "tub",
+     "prop": "tub",
+     "room": "bath",
+     "wall": "+x",
+     "at": 0.5,
+     "turn": true,
+     "options": {
+      "variant": 1
+     }
+    },
+    {
+     "id": "toilet",
+     "prop": "toilet",
+     "room": "bath",
+     "wall": "-y",
+     "at": 0.25,
+     "options": {
+      "variant": 1
+     }
+    },
+    {
+     "id": "basin",
+     "prop": "vanity",
+     "room": "bath",
+     "wall": "+y",
+     "at": 0.35
+    },
+    {
+     "id": "table",
+     "prop": "table",
+     "room": "dining",
+     "free": [
+      -2.2,
+      -2.0
+     ],
+     "options": {
+      "wood": "oak"
+     },
+     "chairs": 4
+    },
+    {
+     "id": "sideboard",
+     "prop": "sideboard",
+     "room": "dining",
+     "wall": "-y",
+     "at": 0.25
+    }
+   ]
+  },
+  {
+   "key": "nmcCentreGableEll",
+   "label": "the back-kitchen ell",
+   "footprint": {
+    "Wd": 3.5,
+    "Ln": 4
+   },
+   "offset": [
+    -6.25,
+    -1.5
+   ],
+   "storeys": 1,
+   "doorWall": "+x",
+   "rig": {
+    "type": "cottage",
+    "wall": "plaster",
+    "windows": "oneOverOne",
+    "winDensity": 0.4,
+    "wainscot": true,
+    "weather": 0.25
+   },
+   "rooms": [
+    {
+     "id": "kitchen",
+     "kind": "kitchen",
+     "name": "Kitchen (the ell)",
+     "need": "kitchen",
+     "x": [
+      -1.75,
+      1.75
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "floor": "tile"
+    }
+   ],
+   "partitions": [],
+   "furniture": [
+    {
+     "id": "range",
+     "prop": "range",
+     "room": "kitchen",
+     "wall": "-x",
+     "at": 0.3
+    },
+    {
+     "id": "sink",
+     "prop": "wetSink",
+     "room": "kitchen",
+     "wall": "-y",
+     "at": 0.3
+    },
+    {
+     "id": "counter",
+     "prop": "counter",
+     "room": "kitchen",
+     "wall": "-y",
+     "at": 0.85,
+     "options": {
+      "len": 0.0
+     }
+    },
+    {
+     "id": "fridge",
+     "prop": "fridge",
+     "room": "kitchen",
+     "wall": "+y",
+     "at": 0.15
+    },
+    {
+     "id": "table",
+     "prop": "table",
+     "room": "kitchen",
+     "free": [
+      0.2,
+      0.9
+     ],
+     "options": {
+      "wood": "pine",
+      "len": 0
+     },
+     "chairs": 2
+    }
+   ]
+  }
+ ]
+}
