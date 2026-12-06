@@ -216,6 +216,7 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.World.GardenBedArtDef", new[] { "gardenart" } },
             { "HiddenHarbours.World.GardenBedDef", new[] { "gardenbed" } },
             { "HiddenHarbours.World.HenFlockDef", new[] { "henflock" } },
+            { "HiddenHarbours.World.HouseYardDef", new[] { "yard" } },
             { "HiddenHarbours.World.InnerVoiceLineDef", new[] { "innervoice" } },
             { "HiddenHarbours.World.IslandYardSiteDef", new[] { "yardsite" } },
             { "HiddenHarbours.World.KeySceneDef", new[] { "keyscene" } },

@@ -433,3 +433,13 @@ docs/art/rigs/gameplay/vehicles/familyVanIsoRig.familyVan.gameplay.json text eol
 docs/art/rigs/suv-kit/**/*.js                          text eol=lf
 docs/art/rigs/suv-kit/**/*.md                          text eol=lf
 docs/art/rigs/gameplay/vehicles/suvIsoRig.suv4door.gameplay.json text eol=lf
+
+# Tractor kit: keep the rig and its sidecar LF so the pinned hash holds; any PNG keeps LFS.
+docs/art/rigs/tractor-kit/**/*.js                      text eol=lf
+docs/art/rigs/tractor-kit/**/*.md                      text eol=lf
+docs/art/rigs/gameplay/vehicles/tractorIsoRig.compactTractor.gameplay.json text eol=lf
+
+# Forklift kit: keep the rig and its sidecar LF so the pinned hash holds; any PNG keeps LFS.
+docs/art/rigs/forklift-kit/**/*.js                     text eol=lf
+docs/art/rigs/forklift-kit/**/*.md                     text eol=lf
+docs/art/rigs/gameplay/vehicles/forkliftIsoRig.forklift.gameplay.json text eol=lf

@@ -1032,6 +1032,30 @@ namespace HiddenHarbours.Tools.RigBaking
                         "return out;})()",
                 },
 
+                // The compact tractor: the same per-pose `makeMats(s)` and used-set filter. On Node her
+                // rest build names 11 of 13 materials; `glow` (night) and `lensA` drop out.
+                ["tractorIsoRig.js"] = new Dictionary<string, string>(StringComparer.Ordinal)
+                {
+                    ["MATS"] =
+                        "(function(){var M=makeMats(resolve({})),F=build(resolve({}))," +
+                        "used={},out={};" +
+                        "for(var i=0;i<F.length;i++)used[F[i].mat]=1;" +
+                        "for(var k in M)if(used[k])out[k]=M[k];" +
+                        "return out;})()",
+                },
+
+                // The forklift: the same per-pose `makeMats(s)` and used-set filter. On Node her rest
+                // build names 12 of 13 materials; `glow` (night) drops out.
+                ["forkliftIsoRig.js"] = new Dictionary<string, string>(StringComparer.Ordinal)
+                {
+                    ["MATS"] =
+                        "(function(){var M=makeMats(resolve({})),F=build(resolve({}))," +
+                        "used={},out={};" +
+                        "for(var i=0;i<F.length;i++)used[F[i].mat]=1;" +
+                        "for(var k in M)if(used[k])out[k]=M[k];" +
+                        "return out;})()",
+                },
+
                 // ---- the OTTER 8x8 — the second road vehicle, and the first amphibian ----------
                 // Same gap and the same fix as the Dually's above: no `MATS` const, because her table
                 // is built per-pose by `makeMats(s)` off her paint and weather axes. The expression is

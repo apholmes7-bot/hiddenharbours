@@ -21,6 +21,9 @@ namespace HiddenHarbours.World
         private readonly List<GameObject> _onWall = new List<GameObject>();
         private readonly List<GameObject> _lamps = new List<GameObject>();
         private readonly List<GameObject> _nightPictures = new List<GameObject>();
+        // Per night picture: its renderer, its shut picture and its open picture (null when it has none).
+        private readonly List<(SpriteRenderer renderer, Sprite shut, Sprite open)> _nightSwaps =
+            new List<(SpriteRenderer, Sprite, Sprite)>();
         private int _night = -1;   // -1 not yet decided, 0 day, 1 night
         private BuildingInterior _building;
         private float _sinceCheck;
@@ -76,6 +79,8 @@ namespace HiddenHarbours.World
                     litRenderer.sortingOrder = def.NightSortingOrder;
                     lit.SetActive(false);
                     _nightPictures.Add(lit);
+                    if (piece.NightSpriteWhileOpen != null)
+                        _nightSwaps.Add((litRenderer, piece.NightSprite, piece.NightSpriteWhileOpen));
                 }
             }
         }
@@ -123,7 +128,21 @@ namespace HiddenHarbours.World
             _shown = open;
             for (int i = 0; i < _displays.Count; i++)
                 if (_displays[i] != null) _displays[i].SetActive(open == 1);
+            // A night picture with an open version wears it while the store is open (windows lit after dark).
+            for (int i = 0; i < _nightSwaps.Count; i++)
+                if (_nightSwaps[i].renderer != null)
+                    _nightSwaps[i].renderer.sprite = open == 1 ? _nightSwaps[i].open : _nightSwaps[i].shut;
             return true;
+        }
+
+        /// <summary>The picture each night picture wears now, in piece order (for a test).</summary>
+        public IEnumerable<Sprite> NightPictureSprites
+        {
+            get
+            {
+                for (int i = 0; i < _nightPictures.Count; i++)
+                    if (_nightPictures[i] != null) yield return _nightPictures[i].GetComponent<SpriteRenderer>().sprite;
+            }
         }
 
         /// <summary>Hides the wall pieces while <paramref name="inside"/> and shows them otherwise. Returns true
