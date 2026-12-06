@@ -1,4 +1,4 @@
-﻿namespace HiddenHarbours.Core
+namespace HiddenHarbours.Core
 {
     /// <summary>
     /// Forward-only schema migration for <see cref="SaveData"/> (tech-architecture.md §6: "versioned +
