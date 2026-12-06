@@ -435,6 +435,9 @@ namespace HiddenHarbours.Tests.EditMode
             // its kitchen sink (a WashStationPoint) and fridge (a KitchenStoreFixture) add art and a footprint collider.
             // Basil's dory on the St Peters slip (mend and launch) adds the slip dory: a SlipDory, a DoryMendingStation,
             // a sprite with a YSortSprite and a collider, no nested prefab and no travel component.
+            // The St Peters island yard adds the hen yard (a HenRun and three sprites with a YSortSprite and a footprint
+            // collider each), the fuel shed and the kitchen garden (a sprite, a YSortSprite and a footprint collider,
+            // the garden also a GardenBed): no nested prefab and no travel component.
             Assert.That(seen.Select(g => paths[g].Replace('\\', '/')).OrderBy(p => p, StringComparer.Ordinal), Is.EqualTo(new[] {
                 "Assets/_Project/Prefabs/Boats/SlipDory.prefab",
                 "Assets/_Project/Prefabs/Bridges/CampBrookBridge.prefab",
@@ -444,6 +447,9 @@ namespace HiddenHarbours.Tests.EditMode
                 "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcCommunityHall.prefab",
                 "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcFishPlant.prefab",
                 "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcFishingGearWholesaler.prefab",
+                "Assets/_Project/Prefabs/Decor/IslandYard/IslandYard_FuelShed.prefab",
+                "Assets/_Project/Prefabs/Decor/IslandYard/IslandYard_HenYard.prefab",
+                "Assets/_Project/Prefabs/Decor/IslandYard/IslandYard_KitchenGarden.prefab",
                 "Assets/_Project/Prefabs/Decor/NavBuoy.prefab",
                 "Assets/_Project/Prefabs/GasStation/dispenser_sDock.prefab",
                 "Assets/_Project/Prefabs/Props/Kitchen/Fridge.prefab",

@@ -49,7 +49,7 @@ namespace HiddenHarbours.Player
     [AddComponentMenu("Hidden Harbours/Carriable Tool")]
     public sealed class CarriableTool : MonoBehaviour, IInteractable, ICarriable, ICarryAnchored, IRodFishingEquipment,
                                         IRodPartsEquipment, IHandsNeeded, IMultiActionInteractable, IDeckSetDownItem,
-                                        ILaidFlatItem
+                                        ILaidFlatItem, ISavedCarriable
     {
         [Header("What it is (content is data — rule 2)")]
         [Tooltip("The tool this object IS. Null makes the object inert rather than universally " +
@@ -373,6 +373,28 @@ namespace HiddenHarbours.Player
 
         private void OnDisable() => Interactables.Unregister(this);
 
+        // ---- the save (v30): found again by its authored id -----------------------------------------
+
+        private void Awake() => SavedCarriableLife.Join(this, gameObject);
+
+        private void OnDestroy() => SavedCarriables.Unregister(this);
+
+        /// <inheritdoc/>
+        public string SaveInstanceId => string.IsNullOrEmpty(_id) ? null : _id;
+
+        /// <inheritdoc/>
+        public bool AwayFromItsSpot => IsCarried || OnDeck;
+
+        /// <summary>A tool holds nothing.</summary>
+        public void SaveContents(System.Collections.Generic.List<HeldCatchDto> catchRows, out float litres)
+        {
+            catchRows?.Clear();
+            litres = 0f;
+        }
+
+        /// <summary>A tool holds nothing.</summary>
+        public void LoadContents(System.Collections.Generic.IReadOnlyList<HeldCatchDto> catchRows, float litres) { }
+
         // A remembered tool whose scene loads after its rack bound walks back into that rack (save v25):
         // on Start, not OnEnable, so it is never switched off in the middle of its own activation.
         private void Start() => StowageRack.ReturnIfStored(this);
@@ -402,8 +424,10 @@ namespace HiddenHarbours.Player
         {
             _tool = tool;
             if (renderer != null) _renderer = renderer;
+            SavedCarriables.Unregister(this);
             _id = id;
             _resolvedId = null;
+            SavedCarriables.Register(this);
             if (reachMeters >= 0f) _reachMeters = reachMeters;
         }
 

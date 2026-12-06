@@ -13,7 +13,7 @@ namespace HiddenHarbours.Core
     public static class SaveMigration
     {
         /// <summary>The schema version this build writes. Bump when you add a field + a migration step.</summary>
-        public const int CurrentVersion = 29;
+        public const int CurrentVersion = 30;
 
         /// <summary>
         /// The region id Port Greywick was saved under before it was renamed Nine Mile Creek, and the id
@@ -459,6 +459,19 @@ namespace HiddenHarbours.Core
                 data.SchemaVersion = 29;
             }
 
+            // v29 -> v30: WHAT HE CARRIES, WHAT HE SET DOWN ON A DECK, AND THE PICKING BEDS (owner-approved save
+            // changes). An older game saved no hands, no decks and no bed picks, so all three lists start empty:
+            // his hands are empty, every placed thing stands at its scene spot and every bed is full, as an older
+            // build left them. Nothing is transformed and nothing else in the save moves. Once this step has
+            // shipped, anything new is v31.
+            if (data.SchemaVersion < 30)
+            {
+                data.HeldItems = new System.Collections.Generic.List<HeldItemDto>();
+                data.DeckItems = new System.Collections.Generic.List<DeckItemDto>();
+                data.PickingBeds = new System.Collections.Generic.List<PickingBedRow>();
+                data.SchemaVersion = 30;
+            }
+
             // ---- future steps go here, each guarded by `if (data.SchemaVersion < N)` and bumping to N.
 
             // Defensive null-repair (a hand-edited or partial JSON can omit reference-typed fields).
@@ -521,6 +534,8 @@ namespace HiddenHarbours.Core
             HealPhotos(data.Photos);
             data.RelationshipPairs ??= new System.Collections.Generic.List<RelationshipPairDto>();
             HealRelationshipPairs(data.RelationshipPairs);
+            CarriedItemRows.Heal(data);   // null-repairs both v30 lists, then the one-thing-one-place rule
+            PickingBedRows.Heal(data);    // null-repairs the v30 bed rows: one row per bed, finite times only
             // Same defensive spirit as the null-repair above, for the one field where a zero is not a
             // value but a crash: a hand-edited JSON, or a row written by a build between the field landing
             // and this heal, would otherwise divide by it. Idempotent — after the v9 step there is nothing

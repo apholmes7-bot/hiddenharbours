@@ -39,7 +39,7 @@ namespace HiddenHarbours.Player
     [AddComponentMenu("Hidden Harbours/Carriable Bucket")]
     public sealed class CarriableBucket : MonoBehaviour,
                                           IInteractable, ICarriable, ICarryAnchored, IHandLoad, IHold, IHandsNeeded, IMultiActionInteractable,
-                                          IDeckSetDownItem, ILaidFlatItem
+                                          IDeckSetDownItem, ILaidFlatItem, ISavedCarriable
     {
         [Header("What it holds (rule 6 — a tunable, not a literal)")]
         [Tooltip("How many catch units the pail takes. 20 is the design's clam pail, matched to the belt " +
@@ -402,6 +402,35 @@ namespace HiddenHarbours.Player
 
         private void OnDisable() => Interactables.Unregister(this);
 
+        // ---- the save (v30): found again by its authored id, its catch kept -------------------------
+
+        private void Awake() => SavedCarriableLife.Join(this, gameObject);
+
+        private void OnDestroy() => SavedCarriables.Unregister(this);
+
+        /// <inheritdoc/>
+        public string SaveInstanceId => string.IsNullOrEmpty(_id) ? null : _id;
+
+        /// <inheritdoc/>
+        public bool AwayFromItsSpot => IsCarried || OnDeck;
+
+        /// <summary>The pail's catch, freshness and all (the shared codec every hold uses). No fuel.</summary>
+        public void SaveContents(List<HeldCatchDto> catchRows, out float litres)
+        {
+            litres = 0f;
+            HoldCatchCodec.Capture(_items, catchRows);
+        }
+
+        /// <summary>Puts the saved catch back exactly (the codec's restore: a species that no longer resolves
+        /// is skipped, a protected one goes back in the water) and redraws the fill.</summary>
+        public void LoadContents(IReadOnlyList<HeldCatchDto> catchRows, float litres)
+        {
+            HoldCatchCodec.Restore(catchRows, GameServices.CatchFactory, _items);
+            if (_items.Count > CapacityUnits) _items.RemoveRange(CapacityUnits, _items.Count - CapacityUnits);
+            HoldCatchFillSource fill = GetComponent<HoldCatchFillSource>();
+            if (fill != null) fill.Refresh();
+        }
+
         /// <summary>Wire the pail in one call (the region builders / tests) — the Configure seam used
         /// across the lane, because EditMode never runs a builder. A non-positive
         /// <paramref name="capacity"/> leaves the serialized value alone.</summary>
@@ -416,8 +445,10 @@ namespace HiddenHarbours.Player
             if (capacity > 0) _capacity = capacity;
             if (renderer != null) _renderer = renderer;
             if (!string.IsNullOrEmpty(defId)) _defId = defId;
+            SavedCarriables.Unregister(this);
             _id = id;
             _resolvedId = null;
+            SavedCarriables.Register(this);
         }
 
         // The rung for a loose thing, from the hands this object resolves (the one-player census allows only
