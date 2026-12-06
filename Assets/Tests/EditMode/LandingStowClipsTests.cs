@@ -206,7 +206,7 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.IsFalse(skin.TryGetClip("landStow_N", out _), $"{path}: the beat-off stow is not baked");
                 Assert.IsFalse(skin.TryGetClip("land_N", out _), $"{path}: the beat-off landings are not baked");
             }
-            Assert.AreEqual(11, skins, "harness: the eleven mesh skins");
+            Assert.AreEqual(12, skins, "harness: the twelve mesh skins");
         }
 
         [Test]
