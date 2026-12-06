@@ -19,4 +19,4 @@ MonoBehaviour:
   RatedKg: 1000
   CapacityLitres: 1486
   TareKg: 0
-  Basis: 'PLACEHOLDER until the island supply data carries a forklift carrier: no carrier.forklift_* exists. Rated at one full pallet (carrier.pallet_gma, 1000 kg, 1486 L) at a 500 mm load centre, so any pallet that loads can be lifted. Kept beside the implement, outside the island supply set, so the supply plan does not count it. Economy to replace.'
+  Basis: 'PLACEHOLDER until the island supply data carries a forklift carrier: no carrier.forklift_* exists. Rated at one full pallet (carrier.pallet_gma, 1000 kg, 1486 L) at a 500 mm load centre, so any pallet that loads can be lifted. Data only: nothing in the supply plan routes goods by it. Economy to replace.'
