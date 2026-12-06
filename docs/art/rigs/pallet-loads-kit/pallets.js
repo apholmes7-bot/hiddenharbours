@@ -41,8 +41,9 @@
                 each corner and the middle of each long side, four rails round, 0.92 m above the deck, about 35 kg.
      FISH TOTES the stack-nest fish tote (the carry kit's fish tray, open as #1724: 0.80 x 0.50 x 0.20 m, 3.5 kg empty, 25 kg
                 full), two to a layer (a block 0.80 x 1.00), stacked full on their rims; full six layers (12 totes, 1.20 m),
-                half three (6). The top layer is open: herring on ice (bait, islandgood.bait), each fish one flat silver
-                shape on one flat ice tone. Mostly blue, a few orange.
+                half three (6). The top layer is open: herring on ice (bait, islandgood.bait), four whole fish to a tote
+                drawn to the picture, on one flat ice tone; each tote's rim a band one tone darker, so every layer reads;
+                a hand hole in each end where the end is seen square. Mostly blue, a few orange.
 
    Exposes globalThis.PalletLoads = { PALLET, KEYS, PIECES: { bare, groceries, propane, fishTotes } }, each piece
    { STATES, RAMPS, LOAD, render(state, dir) -> { w, h, px, py, rgba, native, stats, hitAt } }. */
@@ -243,11 +244,11 @@
   const fishTotes = (() => {
     const STATES = ['full', 'half'], LAYERS = { full: 6, half: 3 };
     const T = { length: 0.80, width: 0.50, height: 0.20, wall: 0.03, emptyKg: 3.5, fullKg: 25 };   // the carry kit's fish tray
-    const FILL_Z = 0.165, LIP_Z = 0.19, HOLE = { halfW: 0.07, z: 0.15, halfH: 0.025 };
+    const FILL_Z = 0.165, HOLE = { z: 0.15 };                                        // the ice's top; the middle of the hand hole in each end
     const KG_PER_UNIT = 1, LITRES_PER_UNIT = 12 / 10;                                // islandgood.bait: 10 kg and 12 litres a day
     const BLUE = ['#1f3345', '#2b4861', '#3a5f7d', '#4d7898', '#6992b0'];           // the carry kit's fish tray blue
     const ORANGE = ['#5a2c17', '#7d3d1f', '#a1532a', '#c06d38', '#d78b52'];
-    const HERRING = '#7b919c', ICE = '#d3dddd';
+    const ICE = '#d3dddd', HERRING = { S: '#8ea2ac', B: '#4a606d' };                // one flat ice; a herring's silver side and dark back
     const TY = [-T.width / 2, T.width / 2];                                          // the two totes of a layer, centred on y = -0.25 and +0.25
     const colourOf = (k, j) => ((2 * k + j) % 5 === 2 ? 'orange' : 'blue');          // totes (layer 1, first) and (layer 3, second) are orange
     const LOAD = {};
@@ -260,21 +261,116 @@
         heightAboveDeck: r4(n * T.height), goods: [{ good: 'islandgood.bait', units, unit: 'kg', kgPerUnit: KG_PER_UNIT, litresPerUnit: r4(LITRES_PER_UNIT) }],
         goodsKg: units, extraKg: 0, extraNote: null, masses };
     }
-    // herring in a tote's top layer, in the tote's own plan (x along its length, y across): three rows of two, laid straight
-    // along the tote, each fish one flat silver shape (0.32 x 0.09 m, so about two pixels wide at every facing) on one flat
-    // ice tone. No back-and-belly split and no tails: at 32 px/m those are one-pixel specks.
-    const FISH = { rows: 3, len: 0.32, wide: 0.09 };
-    function fishAt(k, j, x, y) {
-      const pitch = (T.width - 2 * T.wall) / FISH.rows;
-      for (let row = 0; row < FISH.rows; row++) {
-        const ry = (row - (FISH.rows - 1) / 2) * pitch;
-        for (let f = 0; f < 2; f++) {
-          const cx = (f ? 0.18 : -0.18) + (hash(j + 7 * k, row, f) - 0.5) * 0.04, u = (x - cx) / (FISH.len / 2), v = (y - ry) / (FISH.wide / 2);
-          if (u * u + v * v <= 1) return HERRING;
+
+    /* DRAWN TO THE PICTURE (solid.js paint), so each keeps its drawn size at every facing (the true 40 degree diagonal would
+       step any of them into one-pixel dashes):
+         RIM BAND  on every side face of every tote, the top RIM_PX pixels of each column take the face's tone one step darker:
+                   the tote's flared rim, which the tote above stands in. So each layer reads, the full width of each face, at
+                   every facing.
+         SLOTS     the hand hole in each end: SLOT.h x SLOT.w pixels of the ramp's darkest tone, in the rows just under the rim
+                   band, on the two facings that see the ends square (rig dir 2 and 6). At a diagonal an end is a slanted face
+                   eleven pixels wide and five rows high, two of them rim band, so no slot of that size sits clean on it: the
+                   diagonals have none. The long sides have none, as on the real tote.
+         HERRING   four whole fish shapes laid on each open tote's ice, the same four at every facing, each a pixel of ice or
+                   more from the next (even at a corner). A fish is a silver side and a dark back, each one flat tone, a forked
+                   tail and a head, three pixels deep and two or more thick everywhere but the tail's tips. They lie across the
+                   picture; only where four cannot lie across (an end seen square, on the half load: fourteen rows of ice)
+                   does one stand along the tote. */
+    const RIM_PX = 2, SLOT = { h: 2, w: 6 };
+    const FISH_ROWS = {
+      herring: ['SS..BBBBB.', '.SSSSSSSSS', 'SSSSSSSSSS'],                            // 10 x 3 px: the tail's fork to the left, the head to the right
+      herringSmall: ['SS.BBBB.', '.SSSSSSS', 'SSSSSSSS'],                             // 8 x 3 px, where the ice is too narrow for the first
+    };
+    // a fish's pixels: mirrored (fx: head to the left), turned over (fy: back down), stood up (rot: head up, or down if mirrored)
+    function fishCells(rows, fx, fy, rot) {
+      let w = rows[0].length, h = rows.length, px = [];
+      rows.forEach((r, y) => [...r].forEach((ch, x) => { if (ch !== '.') px.push([fx ? w - 1 - x : x, fy ? h - 1 - y : y, ch]); }));
+      if (rot) { px = px.map(([x, y, ch]) => [y, w - 1 - x, ch]); [w, h] = [h, w]; }
+      return { w, h, px };
+    }
+    const VARIANTS = [];
+    for (const rot of [0, 1]) for (const name of ['herring', 'herringSmall']) for (const fy of [0, 1]) for (const fx of [0, 1])
+      VARIANTS.push(Object.assign({ name, fx, fy, rot }, fishCells(FISH_ROWS[name], fx, fy, rot)));
+    const FISH_PER_TOTE = 4, BUDGET = 200000;
+
+    /* lay FISH_PER_TOTE whole fish on one tote's ice (region: the picture pixels where the ray meets that tote's ice), the same
+       count at every facing:
+         1. the first layout, in scan order, where each fish lies whole on the ice, a pixel or more of ice from every other fish
+            even at a corner, and leaves no pocket of ice under four pixels (the no-specks pass would fold it into a fish).
+            Tried with the large herring only, then with the small one too, then with fish stood along the tote too (an end
+            seen square, on the half load, has room for only three lying across);
+         2. each fish slides a pixel at a time toward the middle of the free ice round it, until none moves;
+         3. every other fish turns head to the left where it still fits.
+       A short search with a fixed budget, in a fixed order: the same fish every bake. */
+    function layFish(region, N) {
+      const RING = [-N - 1, -N, -N + 1, -1, 1, N - 1, N, N + 1];
+      let x0 = N, y0 = N, x1 = -1, y1 = -1;
+      for (const i of region) { const u = i % N, v = (i / N) | 0; x0 = Math.min(x0, u); x1 = Math.max(x1, u); y0 = Math.min(y0, v); y1 = Math.max(y1, v); }
+      const ice = new Uint8Array(N * N); for (const i of region) ice[i] = 1;   // the region keeps a pixel clear of the buffer's edge
+      const block = new Int16Array(N * N), fishAt = new Uint8Array(N * N);
+      const make = (V, x, y) => {
+        if (x < x0 || y < y0 || x + V.w - 1 > x1 || y + V.h - 1 > y1) return null;
+        const px = V.px.map(([u, v, ch]) => [(y + v) * N + x + u, ch]);
+        if (!px.every(([i]) => ice[i])) return null;
+        const zone = new Set(); for (const [i] of px) { zone.add(i); for (const d of RING) zone.add(i + d); }
+        return { V, x, y, px, zone: [...zone] };
+      };
+      const fits = (f) => f.px.every(([i]) => !block[i]);
+      const put = (f, on) => { for (const i of f.zone) block[i] += on ? 1 : -1; for (const [i] of f.px) fishAt[i] = on ? 1 : 0; };
+      // after laying fish f: does any patch of ice beside it hold under four pixels? (a patch not beside it is as it was)
+      const pocket = (f) => {
+        const seen = new Set();
+        for (const i of f.zone) {
+          if (!ice[i] || fishAt[i] || seen.has(i)) continue;
+          const patch = [i], inPatch = new Set(patch);
+          for (let q = 0; q < patch.length && patch.length < 4; q++) for (const d of RING) { const j = patch[q] + d; if (ice[j] && !fishAt[j] && !inPatch.has(j)) { inPatch.add(j); patch.push(j); } }
+          if (patch.length < 4) return true;
+          for (const j of inPatch) seen.add(j);
+        }
+        return false;
+      };
+      const tryPut = (f) => { if (!f || !fits(f)) return false; put(f, true); if (pocket(f)) { put(f, false); return false; } return true; };
+      const search = (cs) => {
+        let visits = 0, found = null; const chosen = [];
+        const walk = (from) => {
+          if (chosen.length === FISH_PER_TOTE) { found = chosen.slice(); return; }
+          for (let c = from; c < cs.length && !found && visits < BUDGET; c++) {
+            visits++;
+            if (cs.length - c < FISH_PER_TOTE - chosen.length) return;
+            if (!tryPut(cs[c])) continue;
+            chosen.push(cs[c]); walk(c + 1); chosen.pop(); put(cs[c], false);
+          }
+        };
+        walk(0);
+        return found;
+      };
+      let fish = null;
+      for (const [names, rots] of [[['herring'], [0]], [['herring', 'herringSmall'], [0]], [['herring', 'herringSmall'], [0, 1]]]) {
+        const cs = [];
+        for (const name of names) for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++)
+          for (const V of VARIANTS) if (V.name === name && rots.includes(V.rot)) { const f = make(V, x, y); if (f) cs.push(f); }
+        fish = search(cs);
+        if (fish) break;
+      }
+      if (!fish) return [];
+      for (const f of fish) put(f, true);
+      const swap = (n, g) => { const f = fish[n]; put(f, false); if (tryPut(g)) { fish[n] = g; return true; } put(f, true); return false; };
+      const room = (f, dx, dy) => { let m = 0; put(f, false); for (; m < 8; m++) { const g = make(f.V, f.x + dx * (m + 1), f.y + dy * (m + 1)); if (!g || !fits(g)) break; } put(f, true); return m; };
+      for (let pass = 0, moved = true; moved && pass < 24; pass++) {
+        moved = false;
+        for (let n = 0; n < fish.length; n++) for (const [dx, dy] of [[1, 0], [0, 1]]) {
+          const f = fish[n], a = room(f, -dx, -dy), b = room(f, dx, dy), s = a > b + 1 ? -1 : b > a + 1 ? 1 : 0;
+          if (s && swap(n, make(f.V, f.x + s * dx, f.y + s * dy))) moved = true;
         }
       }
-      return null;
+      fish.forEach((f, n) => {
+        if (f.V.fx === n % 2) return;
+        const V = VARIANTS.find((q) => q.name === f.V.name && q.fy === f.V.fy && q.rot === f.V.rot && q.fx === n % 2);
+        swap(n, make(V, f.x, f.y));
+      });
+      return fish;
     }
+
     function render(state, dir) {
       const n = LAYERS[state], { shapes, deck } = palletShapes(), lines = palletLines(deck);
       const totes = [];
@@ -284,23 +380,44 @@
           wall: T.wall, fillZ: z0 + FILL_Z, ramp: colourOf(k, j) === 'orange' ? ORANGE : BLUE };
         shapes.push(s); totes.push(s);
       }
-      const dark = (h) => ({ c: h.shape.ramp[Math.max(0, lit(h) - 1)] });
-      for (const s of totes) {
-        const y0 = s.cy - T.width / 2, y1 = s.cy + T.width / 2, xa = -T.length / 2, xb = T.length / 2;
-        for (const [face, y] of [['y-', y0], ['y+', y1]]) lines.push({ shape: s, face, pts: [[xa + 0.005, y, s.z0 + LIP_Z], [xb - 0.005, y, s.z0 + LIP_Z]], paint: dark });
-        for (const [face, x] of [['x-', xa], ['x+', xb]]) lines.push({ shape: s, face, pts: [[x, y0 + 0.005, s.z0 + LIP_Z], [x, y1 - 0.005, s.z0 + LIP_Z]], paint: dark });
-      }
       const tone = (h) => {
         if (partOf(h) === 'pallet') return palletTone(h);
-        const s = h.shape, k = lit(h), P = h.P;
-        if (h.face === 'fill') return fishAt(s.k, s.j, P[0], P[1] - s.cy) || ICE;
+        const s = h.shape, k = lit(h);
+        if (h.face === 'fill') return ICE;
         if (h.face.startsWith('in-')) return s.ramp[Math.max(0, k - 1)];
-        if ((h.face === 'x-' || h.face === 'x+') && Math.abs(P[1] - s.cy) <= HOLE.halfW && Math.abs(P[2] - s.z0 - HOLE.z) <= HOLE.halfH) return s.ramp[0];
         return s.ramp[k];
       };
-      return S.render(scene(shapes, lines, tone), dir);
+      const art = { fish: [], slots: [] };
+      const paint = ({ N, hits, col, ox }) => {
+        const side = (h, s, face) => !!h && h.shape.part === 'tote' && /^[xy][+-]$/.test(h.face) && (!s || (h.shape === s && h.face === face));
+        // the runs of one tote's one side face down each column: [u, v of the first pixel, length, hit]
+        const runs = [];
+        for (let u = 0; u < N; u++) for (let v = 0; v < N; v++) {
+          const h = hits[v * N + u]; if (!side(h) || (v > 0 && side(hits[(v - 1) * N + u], h.shape, h.face))) continue;
+          let len = 1; while (v + len < N && side(hits[(v + len) * N + u], h.shape, h.face)) len++;
+          runs.push({ u, v, len, h });
+        }
+        for (const r of runs) { const tone = r.h.shape.ramp[Math.max(0, lit(r.h) - 1)]; for (let q = 0; q < Math.min(RIM_PX, r.len); q++) col[(r.v + q) * N + r.u] = tone; }
+        if (dir === 2 || dir === 6) for (const s of totes) for (const [face, x] of [['x-', -T.length / 2], ['x+', T.length / 2]]) {
+          const c = ox + S.project([x, s.cy, s.z0 + HOLE.z], dir)[0], u0 = Math.round(c - SLOT.w / 2), cells = [];
+          for (const r of runs) if (r.h.shape === s && r.h.face === face && r.u >= u0 && r.u < u0 + SLOT.w && r.len >= RIM_PX + SLOT.h)
+            for (let q = RIM_PX; q < RIM_PX + SLOT.h; q++) { col[(r.v + q) * N + r.u] = s.ramp[0]; cells.push((r.v + q) * N + r.u); }
+          if (cells.length) art.slots.push({ k: s.k, j: s.j, face, cells: cells.length });
+        }
+        for (const s of totes) if (s.kind === 'tub') {
+          const region = new Set();
+          for (let i = 0; i < N * N; i++) if (hits[i] && hits[i].shape === s && hits[i].face === 'fill') region.add(i);
+          const fish = layFish(region, N);
+          for (const f of fish) for (const [i, ch] of f.px) col[i] = HERRING[ch];
+          art.fish.push({ k: s.k, j: s.j, count: fish.length, kinds: fish.map((f) => f.V.name + (f.V.rot ? ' stood' : '')) });
+        }
+      };
+      const r = S.render(Object.assign(scene(shapes, lines, tone), { paint }), dir);
+      r.art = art;
+      return r;
     }
-    return { STATES, RAMPS: { wood: WOOD, blue: BLUE, orange: ORANGE, fish: [HERRING, ICE] }, LOAD, render, TOTE: T };
+    return { STATES, RAMPS: { wood: WOOD, blue: BLUE, orange: ORANGE, fish: [HERRING.S, HERRING.B, ICE] }, LOAD, render, TOTE: T,
+      DRAWN: { rimPx: RIM_PX, slot: SLOT, slotFacings: [2, 6], fishRows: FISH_ROWS, fishPerTote: FISH_PER_TOTE, herring: HERRING, ice: ICE } };
   })();
 
   root.PalletLoads = { PALLET, BOARDS, POCKET, WOOD, KEYS: ['bare', 'groceries', 'propane', 'fishTotes'], PIECES: { bare, groceries, propane, fishTotes }, pocketMouths };

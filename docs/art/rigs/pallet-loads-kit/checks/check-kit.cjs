@@ -8,7 +8,9 @@
    pockets open and clear in every facing that sees an end; that the kit's pallet, forks and goods numbers are still main's
    (it reads PalletGma.asset, the two carriers, the fork implement and the three goods); the load facts (fits the pallet,
    the shipped forks can pick it up, the gross the fork code will read); then the set-piece rows (every sprite reference
-   resolves, anchors, identity fixture present) and the words.
+   resolves, anchors, identity fixture present) and the words. For the fish totes it also proves a rim band on every layer,
+   handle slots of at least 2 x 4 px and no one-pixel-high dash on the tote sides, and four to six whole herring on each open
+   tote; and that every picture already in the game is the file that shipped (checks/in-game-pictures.json).
    A line on a true 40 degree diagonal steps one and two pixels; its one-pixel steps touch the next at a corner. So a "lone"
    pixel here is one whose four neighbours are one other colour AND which touches no pixel of its own colour at a corner. */
 const fs = require('fs'), path = require('path');
@@ -168,6 +170,113 @@ for (const piece of plan.pieces) for (const pic of piece.pictures) {
     for (let i = 0; i <= steps; i++) { const t = i / steps, c = colourAt(im, Math.floor(l[0] + (rr[0] - l[0]) * t), Math.floor(l[1] + (rr[1] - l[1]) * t)); if (c && c !== POCKET) wood++; }
     check(wood > 0, piece.label + ': the ' + end + ' end shows two pockets with the middle stringer between', pic.name);
   }
+}
+
+// ---- 4b. the fish totes: a rim band on every layer, handle slots of a size, whole herring on the ice -------------------------
+/* Read from the committed pictures, with the renderer's hit under each pixel only to say which tote and face a pixel shows.
+     rim band  on every visible side face of every tote, in every column, the top pixels are one tone, one step darker in the
+               tote's ramp than the face's own tone (the face's commonest colour under its top two rows), at least 2 px of it
+               and less than the whole column;
+     sides     no patch of one colour on the tote sides is one pixel high; every mark under a band that is not the face's tone
+               (a handle slot) is at least 2 px tall and 4 px wide; slots only on the facings that see the ends square, one in
+               each end seen;
+     herring   on each open tote's ice: only the ice tone and the two fish tones; 4 to 6 fish (8-connected patches of the fish
+               tones), every one a whole fish shape exactly as drawn (head, forked tail, back), surviving one erosion with a
+               2 x 2 kernel along at least 60% of its length (two pixels thick along most of it). */
+const FTR = PL.PIECES.fishTotes, DRAWN = FTR.DRAWN, RIM = 2, ftPiece = plan.pieces.find((p) => p.part === 'fishTotes');
+const toteSide = (h) => !!h && h.shape.part === 'tote' && /^[xy][+-]$/.test(h.face);
+const fishShapes = new Set();
+for (const rows of Object.values(DRAWN.fishRows)) for (const rot of [0, 1]) for (const fy of [0, 1]) for (const fx of [0, 1]) {
+  const w = rows[0].length, h = rows.length; let px = [];
+  rows.forEach((row, y) => [...row].forEach((ch, x) => { if (ch !== '.') px.push([fx ? w - 1 - x : x, fy ? h - 1 - y : y, ch]); }));
+  if (rot) px = px.map(([x, y, ch]) => [y, w - 1 - x, ch]);
+  fishShapes.add(px.map(([x, y, ch]) => x + ',' + y + ch).sort().join(' '));
+}
+const comps = (cells, w) => {   // 8-connected patches of a set of pixel indices (picture width w)
+  const left = new Set(cells), out = [];
+  for (const s of cells) {
+    if (!left.has(s)) continue;
+    left.delete(s); const p = [s];
+    for (let q = 0; q < p.length; q++) { const x = p[q] % w; for (const d of [-w - 1, -w, -w + 1, -1, 1, w - 1, w, w + 1]) { const j = p[q] + d; if (left.has(j) && Math.abs((j % w) - x) <= 1) { left.delete(j); p.push(j); } } }
+    out.push(p);
+  }
+  return out;
+};
+const boxOf = (p, w) => { const xs = p.map((i) => i % w), ys = p.map((i) => (i / w) | 0); return { x0: Math.min(...xs), y0: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs) + 1, h: Math.max(...ys) - Math.min(...ys) + 1 }; };
+for (const pic of ftPiece.pictures) {
+  const im = onDisk.get(pic.name), r = drawn.get(pic.name); if (!im) continue;
+  const W = im.w, at = (i) => colourAt(im, i % W, (i / W) | 0), hit = (i) => r.hitAt(i % W, (i / W) | 0);
+  // the runs of one tote's one side face down each column
+  const faces = new Map();
+  for (let x = 0; x < W; x++) for (let y = 0; y < im.h; y++) {
+    const h = r.hitAt(x, y); if (!toteSide(h)) continue;
+    const up = r.hitAt(x, y - 1); if (toteSide(up) && up.shape === h.shape && up.face === h.face) continue;
+    let len = 1; for (let g; (g = r.hitAt(x, y + len)) && toteSide(g) && g.shape === h.shape && g.face === h.face;) len++;
+    const key = h.shape.k + '/' + h.shape.j + '/' + h.face; if (!faces.has(key)) faces.set(key, { shape: h.shape, face: h.face, runs: [] });
+    faces.get(key).runs.push({ x, y, len });
+  }
+  let bandFaults = 0, layers = new Set(), slotFaults = 0, slots = 0; const sideCells = [], under = [];
+  for (const [key, F] of faces) {
+    const ramp = F.shape.ramp, below = new Map();
+    for (const { x, y, len } of F.runs) for (let q = 0; q < len; q++) { const i = (y + q) * W + x; sideCells.push(i); if (q >= RIM) below.set(at(i), (below.get(at(i)) || 0) + 1); }
+    const faceTone = [...below.entries()].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0][0], fi = ramp.indexOf(faceTone);
+    const band = fi > 0 ? ramp[fi - 1] : null;
+    for (const { x, y, len } of F.runs) {
+      let b = 0; while (band && b < len && at((y + b) * W + x) === band) b++;
+      if (b < RIM || b >= len) { bandFaults++; continue; }
+      for (let q = b; q < len; q++) { const i = (y + q) * W + x; if (at(i) !== faceTone) under.push(i); }
+    }
+    if (F.runs.length >= 3) layers.add(F.shape.k);
+    void key;
+  }
+  check(bandFaults === 0, 'fish totes: every tote’s side faces carry a rim band at least ' + RIM + ' px tall, one tone darker than the face, in every column', pic.name + ' (' + bandFaults + ' columns without)');
+  check(layers.size === piece0Layers(pic.state), 'fish totes: a rim band shows on every layer', pic.name + ' (' + layers.size + ' layers)');
+  // no one-pixel-high patch on the tote sides; every mark under a band (a handle slot) at least 2 tall and 4 wide
+  const sideSet = new Set(sideCells), byColour = new Map();
+  for (const i of sideCells) { const c = at(i); if (!byColour.has(c)) byColour.set(c, []); byColour.get(c).push(i); }
+  let thin = 0;
+  for (const cells of byColour.values()) for (const p of comps(cells, W)) if (p.every((i) => sideSet.has(i)) && boxOf(p, W).h < 2) thin++;
+  check(thin === 0, 'fish totes: no patch on the tote sides is one pixel high (no dashes)', pic.name + ' (' + thin + ')');
+  const marks = new Map(); for (const i of under) { const c = at(i); if (!marks.has(c)) marks.set(c, []); marks.get(c).push(i); }
+  for (const cells of marks.values()) for (const p of comps(cells, W)) { const b = boxOf(p, W); slots++; if (b.h < 2 || b.w < 4) slotFaults++; }
+  check(slotFaults === 0, 'fish totes: every handle slot is at least 2 px tall and 4 px wide', pic.name + ' (' + slotFaults + ' of ' + slots + ' too small)');
+  const ends = DRAWN.slotFacings.includes(pic.dir) ? 2 * piece0Layers(pic.state) : 0;
+  check(slots === ends, 'fish totes: a slot in each end seen square (rig dir ' + DRAWN.slotFacings.join(' and ') + '), none on the diagonals or the long sides', pic.name + ' (' + slots + ' vs ' + ends + ')');
+  // the herring on each open tote's ice
+  const tops = new Map();
+  for (let i = 0; i < W * im.h; i++) { const h = hit(i); if (h && h.face === 'fill' && at(i)) { if (!tops.has(h.shape)) tops.set(h.shape, []); tops.get(h.shape).push(i); } }
+  check(tops.size === 2, 'fish totes: both totes of the top layer are open', pic.name + ' (' + tops.size + ')');
+  const tone = { [DRAWN.herring.S]: 'S', [DRAWN.herring.B]: 'B' };
+  for (const [s, cells] of tops) {
+    const tag = pic.name + ' tote ' + s.k + '/' + s.j;
+    check(cells.every((i) => at(i) === DRAWN.ice || tone[at(i)]), 'fish totes: the ice is one flat tone and the fish two (silver side, dark back)', tag);
+    const fish = comps(cells.filter((i) => tone[at(i)]), W);
+    check(fish.length >= 4 && fish.length <= 6, 'fish totes: four to six whole fish on each open tote', tag + ' (' + fish.length + ')');
+    for (const p of fish) {
+      const b = boxOf(p, W), key = p.map((i) => ((i % W) - b.x0) + ',' + (((i / W) | 0) - b.y0) + tone[at(i)]).sort().join(' ');
+      check(fishShapes.has(key), 'fish totes: each fish is a whole fish shape as drawn (head, forked tail, back), not clipped or run together', tag + ' at ' + b.x0 + ',' + b.y0);
+      const set = new Set(p), across = b.w >= b.h, kept = new Set();
+      for (const i of p) if (set.has(i + 1) && set.has(i + W) && set.has(i + W + 1)) { kept.add(across ? (i % W) : ((i / W) | 0)); kept.add(across ? (i % W) + 1 : ((i / W) | 0) + 1); }
+      check(kept.size >= 0.6 * (across ? b.w : b.h), 'fish totes: each fish is two pixels thick along most of its length (survives a 2 x 2 erosion)', tag + ' at ' + b.x0 + ',' + b.y0 + ' (' + kept.size + ' of ' + (across ? b.w : b.h) + ')');
+    }
+  }
+}
+function piece0Layers(state) { return FTR.LOAD[state].layers; }
+// the fish as drawn: three rows, a back patch of 4 px or more, and two fish pixels or more, touching, in every column but the
+// tail's tip (the first)
+for (const [name, rows] of Object.entries(DRAWN.fishRows)) {
+  const cols = [...rows[0]].map((_, x) => rows.map((row) => row[x] !== '.'));
+  const thick = cols.slice(1).every((c) => c.some((on, y) => on && c[y + 1]));
+  const back = rows.join('').split('').filter((ch) => ch === 'B').length, tip = cols[0].filter(Boolean).length;
+  check(rows.length === 3 && thick && back >= 4 && tip >= 2 && rows.join('').replace(/[.SB]/g, '') === '', 'fish totes: the ' + name + ' is 3 px deep, 2 px thick or more in every column but the tail’s tip, with a back of 4 px or more', JSON.stringify(rows));
+}
+
+// the pictures already in the game (the bare pallet, groceries, propane) are the bytes that shipped
+const inGame = JSON.parse(fs.readFileSync(path.join(KIT, 'checks/in-game-pictures.json'), 'utf8')).pictures;
+check(Object.keys(inGame).length === plan.pictures.filter((p) => p.piece !== ftPiece.key).length, 'every picture already in the game is pinned', '' + Object.keys(inGame).length);
+for (const [rel, sha] of Object.entries(inGame)) {
+  const f = abs(rel), now = fs.existsSync(f) ? require('crypto').createHash('sha256').update(fs.readFileSync(f)).digest('hex') : null;
+  check(now === sha, 'a picture already in the game is byte-identical to the one that shipped', rel);
 }
 
 // ---- 5. the numbers are main's ---------------------------------------------------------------------------------------------

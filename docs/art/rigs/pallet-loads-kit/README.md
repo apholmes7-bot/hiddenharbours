@@ -20,11 +20,12 @@ seed); a meta that exists keeps its GUID.
 
 | File | What |
 |---|---|
-| `solid.js` | the solid renderer, copied from the carry and shellfish kit (#1724, not on main): the true 40 degree view at every facing, and a new upright cylinder shape |
+| `solid.js` | the solid renderer, copied from the carry and shellfish kit (#1724, not on main): the true 40 degree view at every facing, a new upright cylinder shape, and a hook for drawing to the picture (only the fish totes use it) |
 | `pallets.js` | the pallet and its three loads |
 | `lib/plan.cjs` | every picture and piece, for the bake, the checks and the sheet; the numbers of main's tractor forks |
 | `gameplay/<piece>.gameplay.json` | per piece: the pallet, each state's load facts, anchors, footprints, and every picture's pivot and pocket mouths in pixels |
 | `Assets/_Project/Art/Sprites/Wharf/Pallets/palletLoadsKit.contract.json` | every picture's size, pivot and metres |
+| `checks/in-game-pictures.json` | the file hash of every picture already in the game (bare, groceries, propane), as shipped; the check fails if a bake changes one |
 
 ## The pallet is main's
 
@@ -113,8 +114,8 @@ lift (2.2 m).
   - The totes are stacked full on their rims. Totes (layer 1, first) and (layer 3, second) are orange; the rest are
     blue.
   - The top layer is open: herring on ice. The goods are bait (`islandgood.bait`), the only fish in main's goods table.
-  - Each tote's top holds three rows of two herring laid along the tote. Each fish is one flat silver shape,
-    0.32 x 0.09 m, on one flat ice tone, with no back-and-belly split and no tail.
+  - The rim bands, the hand holes and the herring are drawn to the picture, not cast (see below), so none of them steps
+    into one-pixel dashes at a diagonal.
   - #1724's clam tote is a different object (a bushel clam tote), so it is not used here.
 
 ## Set-piece rows
@@ -150,6 +151,38 @@ the goods.
 - A goods row for landed catch, if fish totes are to carry catch to the buyer rather than bait to the wharf.
 - Placing pallets on the wharves and at the store doors.
 
+## Drawn to the picture: the fish totes
+
+The true 40 degree view steps any small detail into one-pixel dashes at a diagonal. So three things on the fish totes are
+drawn to the picture after the tones are cast (`solid.js` paint, `pallets.js` fish totes), and keep their drawn size at
+every facing:
+
+- **Rim band.** On every side face of every tote, the top two pixels of each column take the face's tone one step darker:
+  the tote's flared rim, which the tote above stands in. Every layer reads as a layer, the full width of each face, on
+  all sixteen pictures.
+- **Hand holes.** One slot 2 px tall and 6 px wide in each end, the ramp's darkest tone, in the two rows under the band.
+  Only on the facings that see the ends square (rig dir 2 and 6). At a diagonal an end is a slanted face about eleven
+  pixels wide and five rows high, two of them band. A slot of 2 x 4 px there merges with the band on the dark face and
+  stacks into a column of marks on the light face, so the diagonals have none. The long sides have none, as on the real
+  tote.
+- **Herring.** Four whole fish on each open tote's ice, the same four at every facing, each at least a pixel of ice from
+  the next, even at a corner. A fish is 10 x 3 px (8 x 3 px where the ice is too narrow): a silver side and a dark back,
+  each one flat tone, a forked tail and a head, 2 px thick or more everywhere but the tail's tip.
+  - The fish lie across the picture. They turn head left and right by turns, and some lie back down.
+  - The half load's square ends (rig dir 2 and 6) have fourteen rows of ice, too few for four lanes of fish. There, one
+    fish of each tote lies along the tote.
+  - The layout is a short search in a fixed order, then each fish slides toward the middle of its free ice. It leaves no
+    pocket of ice under four pixels, so the no-specks pass changes no fish. Every bake gives the same fish.
+
+The check proves, on all sixteen pictures:
+- every visible side face of every tote has a band at least 2 px tall, one tone darker than the face, in every column,
+  on every layer;
+- no patch of one colour on the tote sides is one pixel high;
+- every mark under a band (a hand hole) is at least 2 px tall and 4 px wide, and there is one in each end seen square
+  and none anywhere else;
+- each open tote holds four to six fish, each the whole shape as drawn, surviving a 2 x 2 erosion along most of its
+  length, on one flat ice tone.
+
 ## No specks
 
 Every patch of one colour is at least four pixels (8-connected, so a diagonal one-pixel line counts as one long patch).
@@ -163,7 +196,11 @@ cylinders' shoulder and collar rings, and short seam ends. Now there are none.
 
 - At 32 px/m the pallet's end is three or four pixels high, so the pockets are two pixels high. They read, but they are
   small.
-- Herring are about ten pixels long and two or three wide, so the open top totes read as rows of silver fish on ice
-  rather than as detailed fish.
+- Herring are drawn ten pixels long and three deep, so the open totes read as small silver fish with dark backs on ice,
+  not as detailed fish. On the straight facings four fish fill a tote's ice nearly edge to edge.
+- On the half load's square ends, the fish that lies along each tote shows its dark back as a short upright stripe
+  beside the tote's wall.
+- On the diagonals the rim bands follow the true 40 degree slope, so their edges step one and two pixels. On the lit face
+  the band is one step darker, which is plain at 4x but quiet at 1x.
 - The true 40 degree diagonals make lines that step one and two pixels (as main's vehicles do), not the even 2:1 steps of
   the container kits.

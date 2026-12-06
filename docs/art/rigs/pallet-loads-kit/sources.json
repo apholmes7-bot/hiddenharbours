@@ -3,11 +3,11 @@
   "scripts": [
     {
       "path": "docs/art/rigs/pallet-loads-kit/solid.js",
-      "sha256Lf": "19487c9a83b5090db17028a3075a2ebca1b500e828b050887241bfcd3a8d6463"
+      "sha256Lf": "63027c0d72f6ad324f55a7f0c7694729fa3de1af95496b3a2553a7103049de47"
     },
     {
       "path": "docs/art/rigs/pallet-loads-kit/pallets.js",
-      "sha256Lf": "a7a4855ac788b60f6d962c5181251f35656c3d7ea681ceeb12cd72e735eb55c0"
+      "sha256Lf": "d0fe818055cf176f0b362e8d224b9ad7d93558de8f2febd62fea0aa35f9e73d4"
     },
     {
       "path": "docs/art/rigs/pallet-loads-kit/lib/plan.cjs",
@@ -67,21 +67,21 @@
     "Assets/_Project/Art/Sprites/Wharf/Pallets/PalletGmaPropane_Half_SE.png": "c2a260e05a9b4128e24aa1b59fd40541516a9e124fb471180c003578b4adac29",
     "Assets/_Project/Art/Sprites/Wharf/Pallets/PalletGmaPropane_Half_E.png": "ec0dfc6d0f161457c353db8c2bf6def64b0276f7519c36c6ffdbf9446a15e7b9",
     "Assets/_Project/Art/Sprites/Wharf/Pallets/PalletGmaPropane_Half_NE.png": "da8be19c21501eaa7538ac2a4126f68ae5738fcba02661a34c6bc344f7a116c8",
-    "Assets/_Project/Art/Sprites/Wharf/Pallets/PalletGmaFishTotes_Full_N.png": "5eeb16a45be0bcfbfe36c417870b513685f411f1f4ff47e9cb6e0caa4935e1e1",
-    "Assets/_Project/Art/Sprites/Wharf/Pallets/PalletGmaFishTotes_Full_NW.png": "1acdc1f2bb81ecbc86111ee0aab215df69434692dc3470fae121c076a391ec5b",
-    "Assets/_Project/Art/Sprites/Wharf/Pallets/PalletGmaFishTotes_Full_W.png": "50f7bd762249ff51e1a352ac627ca88404368b9c574b1a838fe2831f8e7ad51a",
-    "Assets/_Project/Art/Sprites/Wharf/Pallets/PalletGmaFishTotes_Full_SW.png": "aead0a6afb1754437d9dd84865113354f8d50764341b665f0aff1f436c6d9b75",
-    "Assets/_Project/Art/Sprites/Wharf/Pallets/PalletGmaFishTotes_Full_S.png": "d35d4a4d886c4cc797aaa0aa8e61eb9ce739caa96a9306542771ccb10e227196",
-    "Assets/_Project/Art/Sprites/Wharf/Pallets/PalletGmaFishTotes_Full_SE.png": "c50c210f6faaaf37e7d0b21fd8443ed4b476d5c9c755d96421725815d79afdf8",
-    "Assets/_Project/Art/Sprites/Wharf/Pallets/PalletGmaFishTotes_Full_E.png": "ba2e416b947f34bcf540cb73ad80c04c933f55ad20d69092d86a8d6671ae2ce1",
-    "Assets/_Project/Art/Sprites/Wharf/Pallets/PalletGmaFishTotes_Full_NE.png": "688c52e136ce03474b56bf9d532c12c6e31cb8c35931df2ad292362bd9033061",
-    "Assets/_Project/Art/Sprites/Wharf/Pallets/PalletGmaFishTotes_Half_N.png": "67d3fbbca132419b23adeadbc3cc31de1bbd04ae65129977c1fd66e4990627a0",
-    "Assets/_Project/Art/Sprites/Wharf/Pallets/PalletGmaFishTotes_Half_NW.png": "f811eab78dd41e9b60986660b1a13dbf0a587de4f5fb28909d8a34951a03003b",
-    "Assets/_Project/Art/Sprites/Wharf/Pallets/PalletGmaFishTotes_Half_W.png": "79ede209179cdcfc7f896f84b117b8a4ed3fb8c68ed5bc366a812f90fc38758b",
-    "Assets/_Project/Art/Sprites/Wharf/Pallets/PalletGmaFishTotes_Half_SW.png": "1d22271ee965de0787fa10fc398020bdf0bd97afc9dca33d4f624f91f4ec4a4e",
-    "Assets/_Project/Art/Sprites/Wharf/Pallets/PalletGmaFishTotes_Half_S.png": "c7558f99bb0ec5e525e06704e701409f90b84b7e9384bb8108d045c579b1202b",
-    "Assets/_Project/Art/Sprites/Wharf/Pallets/PalletGmaFishTotes_Half_SE.png": "a69dbd722b97c19e857407381f834a8a92d7c58925e11eb9d66946b8c3ea1282",
-    "Assets/_Project/Art/Sprites/Wharf/Pallets/PalletGmaFishTotes_Half_E.png": "6b872e301c5a7ff14bd4e8ed7c161616d555eda4ee199f68719ba5b10c55b4d0",
-    "Assets/_Project/Art/Sprites/Wharf/Pallets/PalletGmaFishTotes_Half_NE.png": "7dcaabf0709abf919b92eac59ac49dcab15361927bf30aea1048c3ac6a979a52"
+    "Assets/_Project/Art/Sprites/Wharf/Pallets/PalletGmaFishTotes_Full_N.png": "717d8718344396a25c5ef6cf3810b6014c9bdb6df94db3b51a9e2d4254ad0fb3",
+    "Assets/_Project/Art/Sprites/Wharf/Pallets/PalletGmaFishTotes_Full_NW.png": "f4b3f61a86de934b8c9fff2eb16cce3ceecde57df7dc65601b0a7bdbc6ece4a8",
+    "Assets/_Project/Art/Sprites/Wharf/Pallets/PalletGmaFishTotes_Full_W.png": "17a7888c8c963573246ab74a53bd89fc51a284e415e0b8011eb65092ca5a6d55",
+    "Assets/_Project/Art/Sprites/Wharf/Pallets/PalletGmaFishTotes_Full_SW.png": "9fed83d1bd2a7efa02449eebb56555e0793780625880b86f7b28ec0a9244b781",
+    "Assets/_Project/Art/Sprites/Wharf/Pallets/PalletGmaFishTotes_Full_S.png": "51d53106c5e7b4f8abe8f8d8d3bccd866d290cead6bc045e0511de4cc8d776f0",
+    "Assets/_Project/Art/Sprites/Wharf/Pallets/PalletGmaFishTotes_Full_SE.png": "b4129dd541b07b780deb776e42a1dd30026c0f46b5788f37371f291a8f92900d",
+    "Assets/_Project/Art/Sprites/Wharf/Pallets/PalletGmaFishTotes_Full_E.png": "479371c10cb3f4e82a45acecfd816f19239b3b4e9aea31ed9f482e22c58081d6",
+    "Assets/_Project/Art/Sprites/Wharf/Pallets/PalletGmaFishTotes_Full_NE.png": "2bd6c260fb26576419301503f57d543455e115b00cd3f821f7a411ffbb11ff9a",
+    "Assets/_Project/Art/Sprites/Wharf/Pallets/PalletGmaFishTotes_Half_N.png": "a9df87db973b27aa9c4a34e9dbb168cd18fc28da9315b5c234f8768ca4a9fe6d",
+    "Assets/_Project/Art/Sprites/Wharf/Pallets/PalletGmaFishTotes_Half_NW.png": "f1584a94cb860e0519a96755297bf05d7e3ba2864b5cfe581dbdc3301152b68c",
+    "Assets/_Project/Art/Sprites/Wharf/Pallets/PalletGmaFishTotes_Half_W.png": "6252edaa19e0f6bfd5f99a07494f8517222fa7b7153df9e2fb4a96bfc1b85f82",
+    "Assets/_Project/Art/Sprites/Wharf/Pallets/PalletGmaFishTotes_Half_SW.png": "8e2dcaddfc529a1f2eaacb217be518b77636b6e257995407a1fceb46eb8d1412",
+    "Assets/_Project/Art/Sprites/Wharf/Pallets/PalletGmaFishTotes_Half_S.png": "f8211a741d7547485941a7eb230897c33cd0f866bec8d42c7fbfcbaa9c5014e6",
+    "Assets/_Project/Art/Sprites/Wharf/Pallets/PalletGmaFishTotes_Half_SE.png": "3cfdbe66932def3a6c350a941efe3c5f89a1f579e11f4a4bcfb58a992600517c",
+    "Assets/_Project/Art/Sprites/Wharf/Pallets/PalletGmaFishTotes_Half_E.png": "3475522a5da73c880b624d2594fa96a93e383854e9ddaeb0d3f78a791f3fdd26",
+    "Assets/_Project/Art/Sprites/Wharf/Pallets/PalletGmaFishTotes_Half_NE.png": "6a8fdc96fc613068d33c05f74d3b27ac9b317ecd6200a6fb7cec626012e66bf4"
   }
 }

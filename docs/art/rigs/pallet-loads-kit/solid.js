@@ -5,6 +5,8 @@
         and its wharf pallet draw it, so a load on a machine's forks lines up with the machine. (The container kits snapped the
         diagonal depth to 2:1; that is not done here.)
      2. One shape is new: the upright cylinder (a gas cylinder's body, shoulder, collar and foot ring).
+   And one hook is new: a scene may paint to the picture (scene.paint) after the tones and before the lines and clean-up passes.
+   Only the fish totes use it.
 
    THE VIEW. 32 px to the metre, the 3/4 view at 40 degrees: a height rises cos 40 to the pixel, a depth into the picture
    recedes sin 40. Rig dir d turns the piece d x 45 degrees counterclockwise (SetPieceDef.ToWorld), so a point's offset from
@@ -191,7 +193,8 @@
     }
   }
 
-  /* scene = { shapes, tone(hit) -> hex, lines: [{ shape, face, pts, paint(hit) -> { c } }], N, ox, oy }
+  /* scene = { shapes, tone(hit) -> hex, lines: [{ shape, face, pts, paint(hit) -> { c } }], N, ox, oy,
+               paint?({ N, hits, col, dir, ox, oy }) recolours col in place }
      -> { w, h, px, py, rgba, native, stats: { top, side }, hitAt(x, y) } */
   function render(scene, dir) {
     const N = scene.N || 128, ox = scene.ox || 64, oy = scene.oy || 100, a = dir * Math.PI / 4;
@@ -202,6 +205,9 @@
       if (!h) continue;
       h.nw = rot(h.n, a); hits[v * N + u] = h; col[v * N + u] = scene.tone(h);
     }
+    // a scene may draw to the picture before the lines and the clean-up passes (the fish totes: their rim bands, handle slots
+    // and herring keep a drawn size at every facing); a scene without paint is drawn exactly as before
+    if (scene.paint) scene.paint({ N, hits, col, dir, ox, oy });
     const edge = (i) => [i - 1, i + 1, i - N, i + N].some((j) => !hits[j]);
     for (const line of scene.lines) {
       for (const p of rasterLine(line, dir, ox, oy)) {
