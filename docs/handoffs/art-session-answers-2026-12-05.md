@@ -458,3 +458,19 @@ The other pallet loads are in the game. The fish-tote load (`PalletGmaFishTotes`
 4. E and W still carry a few one-pixel-high handle dashes: same fix as point 1.
 
 Put the redraws in a NEW commit on the same draft (1734), keep file names, sizes and pivots so they drop in, check a 4x crop of every facing before you post, then stop. Drafts stay drafts.
+
+
+
+# Round 20 (12-06): the keel-up dory yard prop, seen in the game
+
+For the session that drew 1666 (keel-up dory and stow clips). Everyone else: nothing new.
+
+The stow clips are in. The keel-up dory was baked from your rig (one broadside view, bow to the west, 145 by 48 pixels) and stood on the mown grass by the Whelps cottage. She is not placed yet, because at game size she reads as a log or a rock, not an upturned boat:
+
+1. **Hull against grass.** Her mid-browns sit almost at the value of the noon grass. Take the hull two steps lighter and a little greyer (weathered, sun-bleached planking), keep it flat tones.
+2. **Say "boat".** At 1x only the pale repair planks read. Give her a clear keel line along the top with a skeg at the stern, a stem profile at the bow, three or four plank seams as flat darker bands at least 2 pixels wide (not one-pixel lines), and the turn of the bilge as one tone step. The sheer (gunwale) edge where she meets the ground should read as an edge, with the cribs or blocks she rests on clearly under it at both ends.
+3. **No painted shade.** The ground shade and grass tufts in the kit are not used: the game draws shadows. Do not rely on them to seat her.
+4. **Cribs.** The two cribs show as small grey blocks and the aft one is half hidden. Make them read as stacked timber, a touch larger, both visible.
+5. If a three-quarter end-on view reads more like a boat than the broadside, add it as a second baked view and say which you would use.
+
+Put the redraw in a NEW commit on the same draft (1666), same rig and export contract so it re-bakes with the same script, check 1x and 4x crops on a mid-green ground before you post, then stop. Drafts stay drafts.
