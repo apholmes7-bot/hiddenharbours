@@ -429,3 +429,17 @@ The pictures were tried in the game at the island's south-west ledge and on the 
 5. **Containers seen straight on** read as a flat upright panel. On the four straight facings show more of the top face (the three-quarter view sees the top) and give the near wall one darker flat tone. The fish in the full tray read as horizontal stripes: draw four to six whole fish shapes with heads and tails, flat tones.
 
 Put the redraws in a NEW commit on the same draft (1724), keep file names and sizes so they drop in, check a 4x crop of each before you post, update your Status section, then stop. Drafts stay drafts.
+
+
+
+# Round 18 (12-06): Nine Mile Creek's main street needs its shop fronts, chandlery first
+
+For the session that drew the Nine Mile Creek building kits. Everyone else: nothing new.
+
+The old small green house with the red roof that stands in as the chandlery (the shop that sells the fishing rod) is old art and is to come out of the game. It cannot come out until the main street has a real chandlery to move the rod counter into, and the main street's buildings have no pictures yet.
+
+1. **Chandlery first.** A two-storey wooden main-street shop front for a ship chandler and tackle shop: big ground-floor shop window, a recessed door, a blank name board over the window (no lettering baked in), living quarters above. Same three-quarter view, same 32 pixels a metre and the same eight facings and file layout as your existing shop fronts, so it drops into the shop kit. Flat stepped tones, no dots, no outlines, no painted light or glow. Also its ground floor room: a counter, a rod rack on the wall, shelves, a door to a back store.
+2. **Then the rest of the street, one front at a time**, in this order: the restaurant and bar (The Tide Table), a grocer, a hardware shop, a post office. Vary roof shape, width and cladding colour so the row does not read as one building repeated; keep them the same storey heights so they stand shoulder to shoulder.
+3. A night version is not needed: windows are lit by the game.
+
+Put these in a NEW draft, check a 4x crop of each facing before you post, write a Status section, then stop. Drafts stay drafts.
