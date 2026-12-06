@@ -511,8 +511,8 @@
    "rig": "characterIsoRig10.js",
    "exportSymbol": "CharacterIso10",
    "revision": "10.3",
-   "derivedFromRigSha256": "d4137d83d4679ce231f4362513b86d44b4beebedc75556538e6330e4f62887c8",
-   "posesDerivedFromRigSha256": "01efc3b7c4ee9c06054674ffff8b161b7674ae0cf92967e4784ab24099f0becb",
+   "derivedFromRigSha256": "e23fd32c5af2568dc9b2c2e1b399df7487597098e2ba151b38d958779959b856",
+   "posesDerivedFromRigSha256": "2317bd0a653d8c0db9e48c87e32ea59ff3acb7530b9ce2994a244e754947eac5",
    "builds": 30,
    "crown_m": [
     1.257,
