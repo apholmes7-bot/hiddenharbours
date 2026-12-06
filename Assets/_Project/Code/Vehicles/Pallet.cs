@@ -10,8 +10,9 @@ namespace HiddenHarbours.Vehicles
     /// lines of island goods (<see cref="GoodsLine"/>: the economy's own goods table and units), and they
     /// stay on it however it is moved.
     ///
-    /// <para><b>Session only.</b> Where a pallet stands and what is on it is not saved in this slice: a
-    /// placed pallet comes back as authored on a reload. Readers in other modules use it through
+    /// <para><b>Saved once moved</b> (save v31, <c>Pallet.Saved.cs</c>): a pallet forks have lifted, or goods were
+    /// loaded onto, writes where it stands and what is on it, and comes back there after a reload. An untouched
+    /// pallet comes back as authored. Readers in other modules use it through
     /// <see cref="ILiftable"/> and <see cref="IGoodsLoad"/> and never name this class (rule 4).</para>
     ///
     /// <para><b>Drawn by <see cref="PalletPicture"/></b> (added with it): told whenever the goods, the
@@ -19,7 +20,7 @@ namespace HiddenHarbours.Vehicles
     /// </summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(PalletPicture))]
-    public sealed class Pallet : MonoBehaviour, ILiftable, IGoodsLoad
+    public sealed partial class Pallet : MonoBehaviour, ILiftable, IGoodsLoad
     {
         [SerializeField] private PalletDef _def;
 
@@ -43,6 +44,7 @@ namespace HiddenHarbours.Vehicles
             _def = def;
             _key = key ?? "";
             Changed();
+            if (isActiveAndEnabled) RestoreFrom(GameServices.Save?.Current);
         }
 
         /// <summary>
@@ -64,10 +66,12 @@ namespace HiddenHarbours.Vehicles
                 if (_goods[i].Good != good) continue;
                 _goods[i] = new GoodsLine(good, _goods[i].Units + units);
                 Changed();
+                MarkMoved();
                 return true;
             }
             _goods.Add(new GoodsLine(good, units));
             Changed();
+            MarkMoved();
             return true;
         }
 
@@ -83,8 +87,10 @@ namespace HiddenHarbours.Vehicles
 
         public void SetSupport(LoadSupportKind support)
         {
+            bool lifted = support != LoadSupportKind.Ground && _support == LoadSupportKind.Ground;
             _support = support;
             Changed();
+            if (lifted || _moved) MarkMoved();   // a lift is the player's doing; a set-down writes the new spot
         }
 
         public void SetPose(Vector2 position, float headingDegrees, float liftMeters)
@@ -112,7 +118,13 @@ namespace HiddenHarbours.Vehicles
         {
             Liftables.Register(this);
             Changed();
+            JoinSave();
         }
-        private void OnDisable() => Liftables.Unregister(this);
+
+        private void OnDisable()
+        {
+            Liftables.Unregister(this);
+            LeaveSave();
+        }
     }
 }
