@@ -37,6 +37,18 @@ namespace HiddenHarbours.Vehicles
         [Tooltip("True when forks may also go in from the two long sides.")]
         public bool FourWay;
 
+        [Header("Look (PalletLook picks the picture)")]
+        [Tooltip("The bare pallet, one picture per facing in rig dir order: N, NW, W, SW, S, SE, E, NE. " +
+                 "Each pivots on the ground at the pallet's centre.")]
+        public Sprite[] BareFrames = System.Array.Empty<Sprite>();
+
+        [Tooltip("The loads this pallet can wear, each for its own goods. A pallet whose goods all belong " +
+                 "to one look wears it.")]
+        public PalletLoadLookDef[] LoadLooks = System.Array.Empty<PalletLoadLookDef>();
+
+        [Tooltip("The generic wrapped load, worn when the goods are mixed across looks or not covered by any.")]
+        public PalletLoadLookDef WrappedLoadLook;
+
         /// <summary>The shape the fork maths reads.</summary>
         public LiftableShape Shape =>
             new LiftableShape(DepthMeters, WidthMeters, PocketBottomMeters, PocketTopMeters, FourWay);
