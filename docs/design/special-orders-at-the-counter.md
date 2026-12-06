@@ -107,7 +107,7 @@ another customer, swept into ordinary shelf stock, charged again, or silently re
 It keeps using the line's outstanding allowance. No expiry, storage fee or automatic refund is
 proposed for the first version. The player can check it on any later visit.
 
-The six example lines are bait, which makes storage a real question. The lean is that the store keeps
+The example lines are bait, which makes storage a real question. The lean is that the store keeps
 paid bait properly until handover, with no surprise deterioration bill. The first visible slice must
 show that storage and use the existing bait rules; the order book itself does not add a second
 freshness simulation. If suitable storage cannot be represented, keep the perishable catalogue out
@@ -171,21 +171,30 @@ hardware through either shelves or special orders. Fitted instruments, engines a
 belong in this catalogue. Ordinary repair materials belong to the island's hand-mending plan once
 specified; the special-order examples here are bait only and do not supply that required beat.
 
-The companion's six example lines use existing, currently unlisted bait items. Their prices are the
-existing per-bait prices, not the usual ten-bait counter lot; the order page must state that unit.
-Each example has a two-day model wait and a maximum of twenty individual units outstanding. These
-are authored examples for the logic, not an accepted delivery schedule or a balance verdict.
+The book offers three example lines, each an existing bait the store does not keep on its shelves.
+Their prices are the existing per-bait prices, not the usual ten-bait counter lot; the order page must
+state that unit. Each example has a two-day model wait and a maximum of twenty individual units
+outstanding. These are authored examples for the logic, not an accepted delivery schedule or a balance
+verdict.
 
-| Existing item | Price per unit | First-week reason to consider it |
-|---|---:|---|
-| `bait.herring` | 3 | Compare oily bait with the everyday capelin |
-| `bait.mackerel` | 4 | Another existing oily bait to try once the player knows his usual catch |
-| `bait.fish_scrap` | 1 | An inexpensive optional bait; never a requirement to buy pot gear |
-| `bait.sea_worm` | 4 | A shore-fishing experiment |
-| `bait.shucked_clam` | 3 | Another familiar shore bait |
-| `bait.squid_strip` | 6 | A tougher strip to try with a better-earned purse |
+| Existing item | Price per unit | First-week reason to consider it | Offered? |
+|---|---:|---|---|
+| `bait.herring` | 3 | Compare oily bait with the everyday capelin | yes |
+| `bait.mackerel` | 4 | Another existing oily bait to try once the player knows his usual catch | yes |
+| `bait.fish_scrap` | 1 | An inexpensive optional bait; never a requirement to buy pot gear | yes |
+| `bait.sea_worm` | 4 | A shore-fishing experiment | retired: now on the St Peters shelf |
+| `bait.shucked_clam` | 3 | Another familiar shore bait | retired: now on the St Peters shelf |
+| `bait.squid_strip` | 6 | A tougher strip to try with a better-earned purse | retired: now on the St Peters shelf |
 
-Offer the six as a small catalogue of optional choices, not six errands. Prefer one naturally
+Six lines were authored. The owner (2026-12-04) put sea worm, squid strip and shucked clam on the St
+Peters shelf (the store's fishing section), and a special order is for goods the store does not
+normally keep, so those three lines are **retired**: each keeps its asset and its id (ids are
+append-only) and carries `Retired` set, and the counter builds its book from the lines that are not
+retired (`SpecialOrderLineDef.OfferedLines`). A saved, paid order for a retired line still loads: it
+stays in the save, owed, and is marked for refund (`special_order.unknown_offer`), never collected as
+goods and never silently removed.
+
+Offer the three as a small catalogue of optional choices, not errands. Prefer one naturally
 motivated order and one collection during the demo if a safe supply window is approved. Introduce
 it after the player has earned and spent money at a shelf; let him decline. A line being purchasable
 does not grant a fishing licence. Every catch still needs its licence to be kept; an unlicensed
@@ -230,7 +239,7 @@ seven. A final physical playthrough must follow the goods from carrier to counte
 | Show one completed delivery in the demo? | Yes, if safely routed |
 | May uncollected bait spoil at the store? | No, store keeps it |
 | Allow cancelling a paid order before dispatch? | Full refund before dispatch |
-| Keep all six bait choices in the first catalogue? | Yes, all optional |
+| Keep all six bait choices in the first catalogue? | Answered 2026-12-04: three; sea worm, squid strip and shucked clam moved to the shelf |
 
 These are unresolved choices. Cancellation and refunds are not implemented by the companion book;
 until decided, the page must disclose payment and waiting before the player confirms an order.

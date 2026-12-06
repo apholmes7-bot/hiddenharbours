@@ -247,6 +247,7 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.World.ShopShelfSlotsDef", new[] { "shelfslots" } },
             { "HiddenHarbours.World.SlipBoatSaleDef", new[] { "slipsale" } },
             { "HiddenHarbours.World.StoreFrontDef", new[] { "storefront" } },
+            { "HiddenHarbours.World.StoreItemPicturesDef", new[] { "storepictures" } },
             { "HiddenHarbours.World.StreamDef", new[] { "stream" } },
             { "HiddenHarbours.World.StoryGateDef", new[] { "story_gate" } },
             { "HiddenHarbours.World.SupplyGiftDef", new[] { "supplygift" } },
