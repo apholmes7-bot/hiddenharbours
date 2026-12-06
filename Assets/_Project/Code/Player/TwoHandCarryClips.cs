@@ -1,4 +1,5 @@
 using HiddenHarbours.Core;
+using UnityEngine;
 
 namespace HiddenHarbours.Player
 {
@@ -60,6 +61,36 @@ namespace HiddenHarbours.Player
             };
             return string.IsNullOrEmpty(key) ? null : key;
         }
+
+        // ---- where the load is drawn (the carry table's TwoHandItem row) ----------------------------
+
+        /// <summary>
+        /// The load's sprite pivot in the figure's own frame (rig metres, z up): its grip is the midpoint of
+        /// the two hands' sockets on the frame drawn, or the row's rest grip while it lies on the ground, and
+        /// the pivot is the grip less <see cref="CharacterCarryPoseDef.Row.GripAbovePivotMeters"/> down the
+        /// figure's up. Pure.
+        /// </summary>
+        public static Vector3 PivotInFigure(Vector3 leftSocket, Vector3 rightSocket,
+                                            in CharacterCarryPoseDef.Row row, bool resting)
+            => GripInFigure(leftSocket, rightSocket, in row, resting) - new Vector3(0f, 0f, row.GripAbovePivotMeters);
+
+        /// <summary>The figure-frame grip (between the hands, or at rest): its depth against the body bone
+        /// decides which side of him the load draws on.</summary>
+        public static Vector3 GripInFigure(Vector3 leftSocket, Vector3 rightSocket,
+                                           in CharacterCarryPoseDef.Row row, bool resting)
+            => resting ? row.RestGripMetres : (leftSocket + rightSocket) * 0.5f;
+
+        /// <summary>True while the lift is drawn on a frame before his hands reach the load: it still lies
+        /// on the ground in front of him.</summary>
+        public static bool RestsOnGround(CharacterCarryPoseDef table, TwoHandBeat beat, string drawnKey, int frame)
+            => table != null && beat == TwoHandBeat.Lift && frame >= 0 && frame < table.TwoHandLiftGripFrame
+               && string.Equals(drawnKey, table.TwoHandLiftState, System.StringComparison.Ordinal);
+
+        /// <summary>True while the set-down is drawn on a frame before its release: the put-down load is still
+        /// in his hands. Any other picture (a step, another clip, the sprite body) is false: it lets go.</summary>
+        public static bool StillInHands(CharacterCarryPoseDef table, TwoHandBeat beat, string drawnKey, int frame)
+            => table != null && beat == TwoHandBeat.Set && frame >= 0 && frame < table.TwoHandSetReleaseFrame
+               && string.Equals(drawnKey, table.TwoHandSetState, System.StringComparison.Ordinal);
 
         /// <summary>The beat running now (no step taken).</summary>
         public TwoHandBeat Beat => _oneShot != TwoHandBeat.None ? _oneShot : _held ? TwoHandBeat.Hold : TwoHandBeat.None;

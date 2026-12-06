@@ -85,6 +85,18 @@ namespace HiddenHarbours.Core
                      "his leg.")]
             [Range(0f, 45f)] public float MeshSwingMaxDeg;
 
+            [Tooltip("True for a load held in BOTH hands by its sides (a tote, a fish box): its grip is the " +
+                     "midpoint of SocketLeft and SocketRight on the frame drawn, so it follows his hands through " +
+                     "every clip frame and facing, and GripAbovePivotMeters drops it down the figure's own up " +
+                     "(rig metres) rather than down the screen. False = hung from one hand's socket.")]
+            public bool BetweenHands;
+
+            [Tooltip("BetweenHands only: where the load's grip rests while it is on the ground in front of him " +
+                     "and his hands are not on it yet (the lift's reach) or no longer (after the set-down's " +
+                     "release), in the figure's own frame (rig metres: x out, y ahead, z up). The rig's ground " +
+                     "grip for the two-hand clips (the gameplay sidecar's work.restL/restR midpoint).")]
+            public Vector3 RestGripMetres;
+
             /// <summary>The socket for one hand, or null when this row hangs nothing from the
             /// figure. <see cref="CarryHandSide.None"/> reads as the right hand, the slots' default.</summary>
             public string SocketFor(CarryHandSide hand)
@@ -119,6 +131,20 @@ namespace HiddenHarbours.Core
         [Tooltip("The one-shot played once the moment that thing leaves both hands (set down). Empty = no " +
                  "set-down; a step cuts it short.")]
         public string TwoHandSetState = "twoHandSet";
+
+        [Tooltip("How a load that takes both hands is held when its kind has no row of its own: between the two " +
+                 "hands' sockets (BetweenHands), resting at RestGripMetres before the lift's grip frame and after " +
+                 "the set-down's release frame. Keyed off the hands data (IHandsNeeded), never a DefId.")]
+        public Row TwoHandItem;
+
+        [Tooltip("The lift's first frame with his hands on the load (the rig's work.holding turns true). Before " +
+                 "it the load rests on the ground in front of him; from it, it rises with his hands.")]
+        [Min(0)] public int TwoHandLiftGripFrame = 7;
+
+        [Tooltip("The set-down's first frame without the load in his hands (the rig's work.holding turns false). " +
+                 "Until it the put-down load follows his hands; from it, it lies where it was put. A step that " +
+                 "cuts the set-down short lets it go at once.")]
+        [Min(0)] public int TwoHandSetReleaseFrame = 8;
 
         /// <summary>The carry stance for a carriable kind, or null. Ordinal; allocation-free.</summary>
         public string CarryFor(string carriableDefId)
