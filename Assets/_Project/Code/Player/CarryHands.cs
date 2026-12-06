@@ -629,6 +629,7 @@ namespace HiddenHarbours.Player
             if (refusal != CarryRefusal.None) return refusal;
 
             Transform remembered = ParentFor(side);
+            bool settles = side == CarryHandSide.Both && HandSlots.NeedsBothHands(thing);
             Forget(thing);
 
             // Back to the region it came from when that parent is still alive AND still on screen; the
@@ -651,6 +652,8 @@ namespace HiddenHarbours.Player
             thing.OnPlaced();
             if (thing is ILaidFlatItem laid) laid.LayFlat(DrawnHeadingDegrees);   // lies the way he faced
             TakeBackSlung();
+            // Where it lands is decided above; its picture follows his hands until the set-down lets go.
+            if (settles) BeginSettle(thing, feet);
             return CarryRefusal.None;
         }
 
@@ -730,6 +733,7 @@ namespace HiddenHarbours.Player
         {
             KeepWaitingHeld();
             KeepBag();
+            PoseSettling();
             if (IsCarrying) ApplyCarriedPose();
             else
             {
@@ -991,6 +995,9 @@ namespace HiddenHarbours.Player
                 return;
             }
             if (carried is CarriableFuelContainer can) can.SetDrawnElsewhere(false);
+
+            // One load in both hands: between his hands on the frame drawn (CarryHands.TwoHand.cs).
+            if (TryTwoHandFigurePose(carried)) return;
 
             // Both paths are posed off the BODY AS DRAWN: the pin (or the fallback) is measured from her
             // feet in the picture, and aboard the picture is not at this root (DrawnBodyOffsetLocal). The
