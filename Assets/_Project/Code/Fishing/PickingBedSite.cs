@@ -118,6 +118,9 @@ namespace HiddenHarbours.Fishing
             if (result.Kept)
             {
                 Debug.Log($"[PickingBed] {_bed.Id}: picked one; {result.Remaining} left.");
+                // The beat, as the clam dig signals its dig: the body clip keys off it. The catch above has
+                // already landed; nothing waits on this.
+                EventBus.Publish(new JuiceMomentCue(JuiceMoment.ShellPick, (Vector2)transform.position, 0f));
                 WriteBedsToSave();   // v30: the save holds the pick even if he leaves the shore before saving
             }
             else if (result.Status != PickingBedStatus.ReleasedUnlicensed)
