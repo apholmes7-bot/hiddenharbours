@@ -130,7 +130,7 @@ namespace HiddenHarbours.Tests.EditMode
         {
             foreach (ShippedForkMachineTests.Machine m in ShippedForkMachineTests.Machines)
                 foreach (Height h in new[] { Height.Rest, Height.Mid, Height.Max })
-                    yield return new TestCaseData(m, h).SetArgDisplayNames(m.VehicleId, h.ToString());
+                    yield return new TestCaseData(m, h);
         }
 
         static T Load<T>(string path) where T : Object
