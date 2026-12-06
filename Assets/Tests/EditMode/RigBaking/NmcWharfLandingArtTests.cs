@@ -219,7 +219,8 @@ namespace HiddenHarbours.Tests.RigBaking
             var def = AssetDatabase.LoadAssetAtPath<SetPieceDef>(Defs + "/SetPiece_restaurant.asset");
             Assert.That(def, Is.Not.Null);
             // The record names the sign, its glow sheet, the building's era and each lamp; nothing of it is painted light.
-            Assert.That(def.GameplayJson, Does.Contain("\"era\":\"mid\""));
+            // Contemporary, so its OPEN sign may be neon (the owner's ruling; LitSignEraRules keeps neon out of mid).
+            Assert.That(def.GameplayJson, Does.Contain("\"era\":\"contemporary\""));
             Assert.That(def.GameplayJson, Does.Contain("\"id\":\"sign.nmc_restaurant_open\",\"glowSprite\":\"SetPiece_restaurant_glow\""));
             Assert.That(def.GameplayJson, Does.Contain("\"id\":\"lamp.restaurant_porch\""));
             Assert.That(def.GameplayJson, Does.Contain("\"id\":\"string.restaurant_deck_3\""));
