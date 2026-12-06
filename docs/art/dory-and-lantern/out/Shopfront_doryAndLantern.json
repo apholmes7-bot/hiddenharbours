@@ -1,0 +1,265 @@
+{
+  "sheet": "Shopfront_doryAndLantern.png",
+  "rig": "shopfront",
+  "build": "doryAndLantern",
+  "facings": 8,
+  "cols": 6,
+  "rows": 2,
+  "cellW": 674,
+  "cellH": 580,
+  "pivotNote": "cell px from the cell's TOP-LEFT; Unity wants (x/cellW, (cellH-y)/cellH)",
+  "pivotX": 337,
+  "pivotY": 368,
+  "nativeCellW": 1320,
+  "nativeCellH": 1180,
+  "cropX": 323,
+  "cropY": 432,
+  "convention": "CounterClockwise",
+  "conventionNote": "the catalogue's declared convention, checked at bake time from the door's turn about the pivot; cell i depicts +45*i",
+  "footprintWd": 8,
+  "footprintLn": 10.5,
+  "stackKey": "stacks",
+  "anchors": [
+    {
+      "cell": 0,
+      "door": {
+        "x": 275.56,
+        "y": 247.755
+      },
+      "ridge": {
+        "x": 337,
+        "y": 115.7569
+      },
+      "stacks": [
+        {
+          "x": 283.24,
+          "y": 80.2124
+        }
+      ],
+      "serviceDoor": {
+        "x": 380.52,
+        "y": 566.5776
+      }
+    },
+    {
+      "cell": 1,
+      "door": {
+        "x": 412.3493,
+        "y": 251.4583
+      },
+      "ridge": {
+        "x": 337,
+        "y": 115.7569
+      },
+      "stacks": [
+        {
+          "x": 298.9859,
+          "y": 55.7775
+        }
+      ],
+      "serviceDoor": {
+        "x": 135.8423,
+        "y": 524.6064
+      }
+    },
+    {
+      "cell": 2,
+      "door": {
+        "x": 505,
+        "y": 316.2504
+      },
+      "ridge": {
+        "x": 337,
+        "y": 115.7569
+      },
+      "stacks": [
+        {
+          "x": 337,
+          "y": 45.6562
+        }
+      ],
+      "serviceDoor": {
+        "x": 9,
+        "y": 383.7174
+      }
+    },
+    {
+      "cell": 3,
+      "door": {
+        "x": 499.2386,
+        "y": 404.1769
+      },
+      "ridge": {
+        "x": 337,
+        "y": 115.7569
+      },
+      "stacks": [
+        {
+          "x": 375.0141,
+          "y": 55.7775
+        }
+      ],
+      "serviceDoor": {
+        "x": 74.2957,
+        "y": 226.4416
+      }
+    },
+    {
+      "cell": 4,
+      "door": {
+        "x": 398.44,
+        "y": 463.7316
+      },
+      "ridge": {
+        "x": 337,
+        "y": 115.7569
+      },
+      "stacks": [
+        {
+          "x": 390.76,
+          "y": 80.2124
+        }
+      ],
+      "serviceDoor": {
+        "x": 293.48,
+        "y": 144.909
+      }
+    },
+    {
+      "cell": 5,
+      "door": {
+        "x": 261.6507,
+        "y": 460.0282
+      },
+      "ridge": {
+        "x": 337,
+        "y": 115.7569
+      },
+      "stacks": [
+        {
+          "x": 375.0141,
+          "y": 104.6474
+        }
+      ],
+      "serviceDoor": {
+        "x": 538.1577,
+        "y": 186.8802
+      }
+    },
+    {
+      "cell": 6,
+      "door": {
+        "x": 169,
+        "y": 395.2362
+      },
+      "ridge": {
+        "x": 337,
+        "y": 115.7569
+      },
+      "stacks": [
+        {
+          "x": 337,
+          "y": 114.7687
+        }
+      ],
+      "serviceDoor": {
+        "x": 665,
+        "y": 327.7692
+      }
+    },
+    {
+      "cell": 7,
+      "door": {
+        "x": 174.7614,
+        "y": 307.3097
+      },
+      "ridge": {
+        "x": 337,
+        "y": 115.7569
+      },
+      "stacks": [
+        {
+          "x": 298.9859,
+          "y": 104.6474
+        }
+      ],
+      "serviceDoor": {
+        "x": 599.7043,
+        "y": 485.045
+      }
+    }
+  ],
+  "optionsJs": "Object.assign({},Shopfront.PRESETS['theAnchorInn'],{body:'greyShingle',roof:'asphaltBrown',bracket:false,patio:false})",
+  "massing": {
+    "eaveMetres": 6.29,
+    "ridgeMetres": 10.29,
+    "shopFloorMetres": 0.5,
+    "upperFloorMetres": 3.94,
+    "roof": "gable, pitch 1",
+    "wing": {
+      "depth": 5,
+      "width": 8,
+      "offset": 0,
+      "wallH": 3.528,
+      "ceil": 2.728,
+      "shape": "gable",
+      "pitch": 0.62,
+      "rise": 2.48,
+      "ridgeAxis": "y"
+    },
+    "note": "two storeys over an 8 x 10.5 m footprint (the bar room and snug below, the keeper's flat above), a single-storey kitchen wing behind under its own lower gable; the wing comes from ShopBuilding.wingOf, the plan's own numbers, so the ground level stands inside this shell"
+  },
+  "nightNote": "no night channel: the shop kit's light-channel helper reads a rig's lights(), which shopfrontRig does not publish, and no committed shop shell carries one. The game lights the board's two lamps from the data below.",
+  "era": "rustic",
+  "eraNote": "an old St Peters building: a painted board lit by two warm lamps; no neon, backlit box, LED or metal halide (round 7)",
+  "board": {
+    "sprite": "TavernFront_Sign.png (docs/art/st-peters-tavern/out, draft 1663)",
+    "w": 113,
+    "h": 13,
+    "text": "THE DORY & LANTERN",
+    "pivot": "bottom centre (0.5, 0)",
+    "bottomMetresOverGrade": 3.15,
+    "centredOver": "the door",
+    "cell": 4,
+    "boardPx": {
+      "x": 398.44,
+      "y": 399.1824
+    },
+    "offset": [
+      1.92,
+      -0.9745
+    ],
+    "note": "StoreFrontDef offsets in metres from the building's ground point (the shell's pivot), for cell 4, the face-on street view the village shows. The board is drawn face-on, so the diagonal cells (3, 5) need a board drawn for them if the building is ever placed at one."
+  },
+  "lamps": [
+    {
+      "piece": "front.sign_lamp_left",
+      "sprite": "StoreFront_LampLeft.png (Sprites/Buildings/Shops/StoreFront)",
+      "offset": [
+        0.2012,
+        -0.5995
+      ],
+      "kind": "incandescent",
+      "type": "gooseneck shop lamp",
+      "colour": "#ffd694",
+      "litBy": "dusk to closing"
+    },
+    {
+      "piece": "front.sign_lamp_right",
+      "sprite": "StoreFront_LampRight.png (Sprites/Buildings/Shops/StoreFront)",
+      "offset": [
+        3.6387,
+        -0.5995
+      ],
+      "kind": "incandescent",
+      "type": "gooseneck shop lamp",
+      "colour": "#ffd694",
+      "litBy": "dusk to closing"
+    }
+  ],
+  "litSigns": [],
+  "stringLights": [],
+  "flatTonesNote": "the shop rigs draw flat stepped tones (main d92b2fa9); nothing is merged after them. loneTexels = texels with no same-colour neighbour in eight directions; stepTexels = those whose only same-colour neighbours are diagonal",
+  "loneTexels": 2,
+  "stepTexels": 2252
+}

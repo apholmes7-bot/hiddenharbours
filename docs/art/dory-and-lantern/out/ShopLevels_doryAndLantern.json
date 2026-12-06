@@ -1,0 +1,418 @@
+{
+  "note": "Per level: what is on it and how it meets the other. Cell px from the cell TOP-LEFT. Rooms in metres (0.5 m cells).",
+  "levels": [
+    {
+      "sheet": "ShopLevel_doryAndLantern_ground.png",
+      "level": "ground",
+      "optionsJs": "{type:'tavern',level:'ground',size:0.48}",
+      "levelZ": 0.5,
+      "rooms": [
+        {
+          "id": "barroom",
+          "kind": "barroom",
+          "label": "bar room",
+          "block": "main",
+          "metres": [
+            8,
+            7
+          ],
+          "ceilZ": 3.1
+        },
+        {
+          "id": "snug",
+          "kind": "snug",
+          "label": "snug",
+          "block": "main",
+          "metres": [
+            8,
+            3.5
+          ],
+          "ceilZ": 3.1
+        },
+        {
+          "id": "kitchen",
+          "kind": "kitchen",
+          "label": "kitchen",
+          "block": "wing",
+          "metres": [
+            8,
+            5
+          ],
+          "ceilZ": 2.728
+        }
+      ],
+      "clear": {
+        "barroom": {
+          "x0": -3.84,
+          "x1": 3.84,
+          "y0": -1.68,
+          "y1": 5.09
+        },
+        "snug": {
+          "x0": -3.84,
+          "x1": 3.84,
+          "y0": -5.18,
+          "y1": -1.82
+        },
+        "kitchen": {
+          "x0": -3.84,
+          "x1": 3.84,
+          "y0": -10.09,
+          "y1": -5.32
+        }
+      },
+      "stairAnchor": {
+        "rise": 3.44,
+        "well": null,
+        "clear": {
+          "x0": 2.66,
+          "x1": 4,
+          "y0": -2.7256,
+          "y1": 1.3944
+        }
+      },
+      "bakedIn": [
+        {
+          "k": "bar",
+          "room": "barroom",
+          "x": -2.25,
+          "y": 1.955,
+          "rot": 3,
+          "builtin": true
+        },
+        {
+          "k": "backBar",
+          "room": "barroom",
+          "x": -1.75,
+          "y": -1.295,
+          "rot": 0,
+          "builtin": true
+        },
+        {
+          "k": "stool",
+          "room": "barroom",
+          "x": 0,
+          "y": 2.705,
+          "rot": 1,
+          "builtin": false
+        },
+        {
+          "k": "stool",
+          "room": "barroom",
+          "x": 0,
+          "y": 1.705,
+          "rot": 1,
+          "builtin": false
+        },
+        {
+          "k": "stool",
+          "room": "barroom",
+          "x": 0,
+          "y": 0.705,
+          "rot": 1,
+          "builtin": false
+        },
+        {
+          "k": "table",
+          "room": "barroom",
+          "x": 1.5,
+          "y": 2.955,
+          "rot": 0,
+          "builtin": false
+        },
+        {
+          "k": "chair",
+          "room": "barroom",
+          "x": 2,
+          "y": 1.705,
+          "rot": 0,
+          "builtin": false
+        },
+        {
+          "k": "potbelly",
+          "room": "barroom",
+          "x": 1.75,
+          "y": 0.205,
+          "rot": 0,
+          "builtin": false
+        },
+        {
+          "k": "booth",
+          "room": "snug",
+          "x": -3,
+          "y": -3.75,
+          "rot": 3,
+          "builtin": false
+        },
+        {
+          "k": "table",
+          "room": "snug",
+          "x": 1,
+          "y": -3.5,
+          "rot": 0,
+          "builtin": false
+        },
+        {
+          "k": "chair",
+          "room": "snug",
+          "x": 1,
+          "y": -4.25,
+          "rot": 0,
+          "builtin": false
+        },
+        {
+          "k": "rug",
+          "room": "snug",
+          "x": 0.25,
+          "y": -3.25,
+          "rot": 0,
+          "builtin": false
+        },
+        {
+          "k": "pass",
+          "room": "kitchen",
+          "x": 0.75,
+          "y": -5.705,
+          "rot": 2,
+          "builtin": true
+        },
+        {
+          "k": "ovenBank",
+          "room": "kitchen",
+          "x": -1.5,
+          "y": -9.455,
+          "rot": 0,
+          "builtin": true
+        },
+        {
+          "k": "prepTable",
+          "room": "kitchen",
+          "x": 0.25,
+          "y": -7.705,
+          "rot": 0,
+          "builtin": true
+        },
+        {
+          "k": "sinkRun",
+          "room": "kitchen",
+          "x": -3,
+          "y": -7.705,
+          "rot": 3,
+          "builtin": true
+        },
+        {
+          "k": "wallShelf",
+          "room": "kitchen",
+          "x": 3,
+          "y": -7.955,
+          "rot": 1,
+          "builtin": true
+        },
+        {
+          "k": "crateStack",
+          "room": "kitchen",
+          "x": 2,
+          "y": -8.705,
+          "rot": 0,
+          "builtin": false
+        }
+      ],
+      "loneTexels": 283,
+      "stepTexels": 14897
+    },
+    {
+      "sheet": "ShopLevel_doryAndLantern_upper.png",
+      "level": "upper",
+      "optionsJs": "{type:'tavern',level:'upper',size:0.48}",
+      "levelZ": 3.94,
+      "rooms": [
+        {
+          "id": "flat",
+          "kind": "flat",
+          "label": "flat",
+          "block": "main",
+          "metres": [
+            8,
+            7
+          ],
+          "ceilZ": 1.62
+        },
+        {
+          "id": "bedroom",
+          "kind": "bedroom",
+          "label": "bedroom",
+          "block": "main",
+          "metres": [
+            8,
+            3.5
+          ],
+          "ceilZ": 1.62
+        }
+      ],
+      "clear": {
+        "flat": {
+          "x0": -3.84,
+          "x1": 3.84,
+          "y0": -1.68,
+          "y1": 5.09
+        },
+        "bedroom": {
+          "x0": -3.84,
+          "x1": 3.84,
+          "y0": -5.09,
+          "y1": -1.82
+        }
+      },
+      "stairAnchor": {
+        "rise": 3.44,
+        "well": {
+          "x0": 2.75,
+          "x1": 3.91,
+          "y0": -1.6856,
+          "y1": 1.3044
+        },
+        "clear": {
+          "x0": 2.66,
+          "x1": 4,
+          "y0": -1.7756,
+          "y1": 2.3444
+        }
+      },
+      "bakedIn": [
+        {
+          "k": "table",
+          "room": "flat",
+          "x": -0.5,
+          "y": 2.455,
+          "rot": 0,
+          "builtin": false
+        },
+        {
+          "k": "chair",
+          "room": "flat",
+          "x": -0.5,
+          "y": 0.705,
+          "rot": 0,
+          "builtin": false
+        },
+        {
+          "k": "chair",
+          "room": "flat",
+          "x": 1,
+          "y": 2.205,
+          "rot": 1,
+          "builtin": false
+        },
+        {
+          "k": "larder",
+          "room": "flat",
+          "x": 3.5,
+          "y": 2.955,
+          "rot": 1,
+          "builtin": true
+        },
+        {
+          "k": "potbelly",
+          "room": "flat",
+          "x": 1.75,
+          "y": 0.205,
+          "rot": 0,
+          "builtin": false
+        },
+        {
+          "k": "rug",
+          "room": "flat",
+          "x": -0.25,
+          "y": 2.205,
+          "rot": 0,
+          "builtin": false
+        },
+        {
+          "k": "larder",
+          "room": "bedroom",
+          "x": -3.5,
+          "y": -3.955,
+          "rot": 3,
+          "builtin": true
+        },
+        {
+          "k": "bench",
+          "room": "bedroom",
+          "x": 0,
+          "y": -4.705,
+          "rot": 0,
+          "builtin": false
+        },
+        {
+          "k": "crateStack",
+          "room": "bedroom",
+          "x": 2,
+          "y": -2.705,
+          "rot": 0,
+          "builtin": false
+        },
+        {
+          "k": "rug",
+          "room": "bedroom",
+          "x": 0.25,
+          "y": -3.205,
+          "rot": 0,
+          "builtin": false
+        }
+      ],
+      "loneTexels": 376,
+      "stepTexels": 8221
+    }
+  ],
+  "bakedInNote": "bakedIn = the furniture the kit draws into the level sheet (its own slot layout for each room kind), x/y metres from the footprint centre, +Y toward the street door. The game cannot move or use these; anything the player uses is a separate piece placed over the sheet (toPlace).",
+  "toPlace": [
+    {
+      "piece": "InteriorProp_bed.png (main, Sprites/Interiors/Props, Interiors.json \"bed\")",
+      "level": "upper",
+      "room": "bedroom",
+      "x": -1.9,
+      "y": -4.065,
+      "footprint": [
+        1.5,
+        2.05
+      ],
+      "note": "double bed, head against the back (-Y) wall, between the larder (x -3.84..-3.29, the kit's 1.0 x 0.55 m foot) and the bench (x -0.8..0.8, 1.6 x 0.4 m): 0.64 m and 0.35 m clear; the keeper's bed, and the player's once the flat is theirs: wire it as an InteriorBed"
+    },
+    {
+      "piece": "InteriorProp_dresser.png (main, Interiors.json \"dresser\")",
+      "level": "upper",
+      "room": "bedroom",
+      "x": 1.9,
+      "y": -4.8,
+      "note": "back against the back wall, east of the bench, clear of the crates in front of it"
+    },
+    {
+      "piece": "prop.tavern_* from draft 1688 (dartboard, clock, chalkboard, pub tables and stools, high-tops, booth)",
+      "level": "ground",
+      "room": "barroom / snug",
+      "note": "the evening furniture (Lantern Night: darts, cards, a story told): on the bar room's free floor and walls and in the snug, clear of bakedIn"
+    },
+    {
+      "piece": "InteriorProp_barStool.png, InteriorProp_roundTable.png from draft 1663",
+      "level": "ground",
+      "room": "barroom",
+      "note": "bar-height stools along the counter, where the kit draws low stools; round tables on the free floor"
+    },
+    {
+      "piece": "draft 1688's flat pieces (wardrobe, bookshelf, desk, coat stand, wood box, pictures, lamps)",
+      "level": "upper",
+      "room": "flat / bedroom",
+      "note": "the keeper's own things: the flat is lived in"
+    }
+  ],
+  "upperSplit": {
+    "substitution": [
+      {
+        "from": "upper:[ {id:'flat',kind:'flat',x:0,y:4,w:6,h:6} ],\n      stair:{ room:'barroom', side:'E', along:0.22 } },",
+        "to": "upper:[ {id:'flat',kind:'flat',x:0,y:6,w:6,h:4}, {id:'bedroom',kind:'bedroom',x:0,y:4,w:6,h:2} ],\n      stair:{ room:'barroom', side:'E', along:0.22 } },",
+        "why": "the keeper's flat: sitting room and kitchen over the bar room, bedroom over the snug"
+      }
+    ],
+    "note": "shopBuildingRig.js as committed draws one open room upstairs. The bake applies this one substitution to the tavern's plan line; the ground level bakes byte for byte the same with and without it (checked every run)."
+  }
+}
