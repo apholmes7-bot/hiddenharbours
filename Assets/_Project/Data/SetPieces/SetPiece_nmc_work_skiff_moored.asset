@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01b51978faec4dbb8e54e23107a97ef5, type: 3}
+  m_Name: SetPiece_nmc_work_skiff_moored
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SetPieceDef
+  Id: prop.nmc_work_skiff_moored
+  DisplayName: 'A fibreglass work skiff with a tiller outboard, moored'
+  RigKey: ssWorkSkiff
+  SceneId: ''
+  BakedOptionsJson: '{"state":"moored"}'
+  Layer: raised
+  Walk: behind
+  Mount: ground
+  BoundsMin: {x: -0.94, y: -2.4, z: 0}
+  BoundsMax: {x: 0.94, y: 2.4, z: 1.382}
+  Frames: []
+  CellSize: {x: 0, y: 0}
+  PixelsPerMetre: 32
+  ElevationDeg: 40
+  BakedLit: 0
+  Colliders: []
+  Anchors:
+  - Name: foot
+    Position: {x: 0, y: 0, z: 0}
+  Path: []
+  TideMarks: []
+  Words: []
+  HasLight: 0
+  Light:
+    Emitters: []
+    When: ''
+  IsAnimated: 0
+  GameplayJson: '{"schema":"hidden-harbours/nmc-street-and-shore@1/piece","defType":"SetPieceDef","id":"prop.nmc_work_skiff_moored","name":"A fibreglass work skiff with a tiller outboard, moored","kind":"ssWorkSkiff","options":{"state":"moored"},"group":"Boats","state":"moored","sizeM":{"w":1.88,"l":4.8,"h":1.382},"foot":"the middle of the hull on the waterline (the water surface, z 0); the hull under it is left out","footprintM":[-0.94,0.94,-2.4,2.4],"footprintFrame":"plan metres [e0, e1, n0, n1] (e east, n north) with the piece facing south; turn it with the facing","sortPointM":[0,0],"boundsM":{"min":[-0.94,-2.4,0],"max":[0.94,2.4,1.382]},"anchorsM":{"foot":[0,0,0]},"lights":[],"sprites":[{"facing":"n","bearingDeg":0,"rigDir":0,"setPieceFrame":0,"sprite":"Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_work_skiff_moored_n.png","guid":"67ecb1738333ec6f70f5ca45a0a4e6c9","w":60,"h":127,"pivotPx":[30,73]},{"facing":"e","bearingDeg":90,"rigDir":6,"setPieceFrame":2,"sprite":"Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_work_skiff_moored_e.png","guid":"ef62e2713562673d52c18b4f91842cbd","w":169,"h":46,"pivotPx":[92,31]},{"facing":"s","bearingDeg":180,"rigDir":4,"setPieceFrame":4,"sprite":"Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_work_skiff_moored_s.png","guid":"355e0d817cab389d96cf6be38c009abb","w":60,"h":127,"pivotPx":[30,81]},{"facing":"w","bearingDeg":270,"rigDir":2,"setPieceFrame":6,"sprite":"Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Boats/nmc_work_skiff_moored_w.png","guid":"0014708d51cc684cd0d7612a1107a94c","w":169,"h":46,"pivotPx":[77,31]}]}'
+  State: 'moored'
+  Variants: []
+  HasVendor: 0

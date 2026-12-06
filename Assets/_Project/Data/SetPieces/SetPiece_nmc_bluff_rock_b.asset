@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01b51978faec4dbb8e54e23107a97ef5, type: 3}
+  m_Name: SetPiece_nmc_bluff_rock_b
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SetPieceDef
+  Id: structure.nmc_bluff_rock_b
+  DisplayName: 'A narrow face of the bluff, overhanging at its top'
+  RigKey: ssBluffRock
+  SceneId: ''
+  BakedOptionsJson: '{"k":"B"}'
+  Layer: raised
+  Walk: behind
+  Mount: ground
+  BoundsMin: {x: -1.3, y: -0.9, z: 0}
+  BoundsMax: {x: 1.3, y: 0, z: 3.4}
+  Frames: []
+  CellSize: {x: 0, y: 0}
+  PixelsPerMetre: 32
+  ElevationDeg: 40
+  BakedLit: 0
+  Colliders: []
+  Anchors:
+  - Name: foot
+    Position: {x: 0, y: 0, z: 0}
+  Path: []
+  TideMarks: []
+  Words: []
+  HasLight: 0
+  Light:
+    Emitters: []
+    When: ''
+  IsAnimated: 0
+  GameplayJson: '{"schema":"hidden-harbours/nmc-street-and-shore@1/piece","defType":"SetPieceDef","id":"structure.nmc_bluff_rock_b","name":"A narrow face of the bluff, overhanging at its top","kind":"ssBluffRock","options":{"k":"B"},"group":"Bluff","sizeM":{"w":2.6,"d":0.9,"h":3.4},"foot":"the toe of the face, at the middle of its width, on the ground it stands on","footprintM":[-1.3,1.3,0,0.9],"footprintFrame":"plan metres [e0, e1, n0, n1] (e east, n north) with the piece facing south; turn it with the facing","sortPointM":[0,0],"boundsM":{"min":[-1.3,-0.9,0],"max":[1.3,0,3.4]},"anchorsM":{"foot":[0,0,0]},"lights":[],"sprites":[{"facing":"s","bearingDeg":180,"rigDir":4,"setPieceFrame":4,"sprite":"Assets/_Project/Art/Sprites/NineMileCreek/StreetAndShore/Bluff/nmc_bluff_rock_b.png","guid":"934bfe83a593f3f05b3483534c90a17c","w":87,"h":114,"pivotPx":[43,109]}]}'
+  State: ''
+  Variants: []
+  HasVendor: 0
