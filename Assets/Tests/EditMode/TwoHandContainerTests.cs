@@ -28,6 +28,7 @@ namespace HiddenHarbours.Tests.EditMode
         {
             GameServices.Reset();
             Interactables.Clear();
+            SavedCarriables.Reset();
             EventBus.Clear<DevNotice>();
             EventBus.Subscribe<DevNotice>(OnNotice);
             _notices.Clear();
@@ -38,6 +39,7 @@ namespace HiddenHarbours.Tests.EditMode
         {
             EventBus.Clear<DevNotice>();
             Interactables.Clear();
+            SavedCarriables.Reset();
             GameServices.Reset();
             foreach (Object o in _spawned) if (o != null) Object.DestroyImmediate(o);
             _spawned.Clear();
@@ -253,6 +255,98 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(1, bucket.HandsNeeded);
             Assert.AreEqual("Pick up the bucket", bucket.VerbLabel);
             Assert.AreEqual("container.bucket", bucket.DefId);
+        }
+
+        // ---- the save (v30 held-item rows, no format change) ------------------------------------------
+
+        private const string ClamSpecies = "fish.softshell_clam";
+
+        private sealed class ClamFactory : ICatchItemFactory
+        {
+            public bool TryCreate(string speciesId, out CatchItem item)
+            {
+                item = speciesId == ClamSpecies ? Clam() : default;
+                return speciesId == ClamSpecies;
+            }
+        }
+
+        /// <summary>Throw away the containers and the hands, as a load does, keeping nothing but the save.</summary>
+        private void ThrowTheWorldAway()
+        {
+            foreach (Object o in _spawned) if (o != null && !(o is ScriptableObject)) Object.DestroyImmediate(o);
+            _spawned.RemoveAll(o => o == null);
+            Interactables.Clear();
+        }
+
+        [TestCase("FishTray")]
+        [TestCase("ClamTote")]
+        [TestCase("LobsterCrate")]
+        public void AHeldContainer_RoundTripsThroughTheHeldItemRows_ByItsKindId(string file)
+        {
+            GameServices.CatchFactory = new ClamFactory();
+            CarryHands hands = Hands();
+            CarriableBucket c = Place(file, new Vector2(0.3f, 0f));
+            for (int i = 0; i < 3; i++) Assert.IsTrue(c.TryAdd(Clam()));
+            Assert.AreEqual(CarryRefusal.None, hands.TryPickUp(c));
+            Assert.IsTrue(hands.Slots.SpansBoth);
+
+            SaveData save = SaveMigration.NewGame();
+            hands.WriteHeld(save);
+            save = SaveSerialization.FromJson(SaveSerialization.ToJson(save));   // through the file format
+            Assert.AreEqual(1, save.HeldItems.Count, "one row for both hands");
+            HeldItemDto row = save.HeldItems[0];
+            Assert.AreEqual((int)CarryHandSide.Both, row.Hand);
+            Assert.AreEqual(c.Container.Id, row.KindId, "the row names the container's own kind id");
+            Assert.AreEqual(file + "#two-hand-test", row.InstanceId);
+            int saved = 0;
+            foreach (HeldCatchDto r in row.Catch) saved += r.Quantity;
+            Assert.AreEqual(3, saved, "its catch rides in the existing catch rows");
+
+            ThrowTheWorldAway();
+            CarryHands back = Hands();
+            CarriableBucket again = Place(file, new Vector2(0.3f, 0f));   // the region builds it at its spot again
+            Assert.AreEqual(0, again.UsedUnits);
+            back.RestoreHeld(save);
+
+            Assert.AreEqual(0, back.WaitingRestores);
+            Assert.IsTrue(back.Slots.SpansBoth, "back across both hands");
+            Assert.AreSame(again, back.Slots.Left, "THAT container, lifted from its spot");
+            Assert.AreSame(again.Container, c.Container, "still the same Def: two hands, its capacity, its pictures");
+            Assert.AreEqual(2, again.HandsNeeded);
+            Assert.AreEqual(3, again.UsedUnits, "every clam back");
+            Assert.AreEqual(c.Container.Id, again.DefId);
+        }
+
+        [Test]
+        public void AHeldContainerWhoseRegionIsNotLoaded_WaitsSafely_AndANoIdContainerIsNotWritten()
+        {
+            GameServices.CatchFactory = new ClamFactory();
+            CarryHands hands = Hands();
+            CarriableBucket c = Place("ClamTote", new Vector2(0.3f, 0f));
+            Assert.IsTrue(c.TryAdd(Clam()));
+            hands.TryPickUp(c);
+            SaveData save = SaveMigration.NewGame();
+            hands.WriteHeld(save);
+
+            ThrowTheWorldAway();
+            CarryHands back = Hands();
+            Assert.DoesNotThrow(() => back.RestoreHeld(save));
+            Assert.IsTrue(back.Slots.IsEmpty, "nothing is made from the row: the placed container is found, never invented");
+            Assert.AreEqual(1, back.WaitingRestores, "the row waits for the container's region");
+            SaveData next = SaveMigration.NewGame();
+            back.WriteHeld(next);
+            Assert.AreEqual(c.Container.Id, next.HeldItems[0].KindId, "and is written again, not lost");
+
+            // A container placed with no authored id cannot be found again, so it writes no row.
+            ThrowTheWorldAway();
+            CarryHands third = Hands();
+            CarriableBucket loose = CarriedContainerBuilder.Place(Load("FishTray"), null, new Vector2(0.3f, 0f), null);
+            _spawned.Add(loose.gameObject);
+            Interactables.Register(loose);
+            Assert.AreEqual(CarryRefusal.None, third.TryPickUp(loose));
+            SaveData none = SaveMigration.NewGame();
+            third.WriteHeld(none);
+            Assert.AreEqual(0, none.HeldItems.Count);
         }
 
         [Test]

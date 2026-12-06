@@ -50,8 +50,9 @@ namespace HiddenHarbours.Fishing
         /// <summary>How many beds have a live session. For tests and diagnostics.</summary>
         public static int Count => s_sessions.Count;
 
-        /// <summary>Goes up by one on every <see cref="Reset"/>, so a reader that cached what a bed looked
-        /// like can tell the beds were refilled without asking each one.</summary>
+        /// <summary>Goes up by one whenever the live beds are forgotten (a <see cref="Reset"/>, a load through
+        /// <see cref="LoadFrom"/>, or a change of world), so a reader that cached what a bed looked like knows to
+        /// ask again: the bed may now be full, or hold picks restored from a save.</summary>
         public static int Generation { get; private set; }
 
         /// <summary>How many saved rows are still waiting for their bed to be asked for. For tests.</summary>

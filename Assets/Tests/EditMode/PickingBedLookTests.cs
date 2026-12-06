@@ -259,6 +259,38 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void Site_FollowsRestoredPicks_AfterALoad()
+        {
+            PickingBedDef bed = LoadBed();
+            _tide.Level = bed.UncoveredBelowMetres - 0.5f;
+            PickingBedSite site = NewSite(bed);
+            Pick(site, bed.Capacity);
+            Assert.AreEqual(PickingBedLookState.Bare, site.LookState);
+
+            var save = new SaveData { WorldSeed = _tide.WorldSeed };
+            PickingBedRegistry.WriteTo(save, _clock.Seconds);
+            Assert.AreEqual(1, save.PickingBeds.Count, "the picked bed wrote its row");
+
+            PickingBedRegistry.Reset();   // a fresh session: every bed full
+            site.RefreshMarker();
+            Assert.AreEqual(PickingBedLookState.Full, site.LookState);
+
+            PickingBedRegistry.LoadFrom(save);   // the load: the saved picks come back
+            site.RefreshMarker();
+            Assert.AreEqual(PickingBedLookState.Bare, site.LookState, "the look follows the restored picks");
+            Assert.AreSame(bed.BareSprite, site.Marker.sprite);
+
+            double regrow = GameServices.SecondsPerDay * bed.RegrowDays;
+            _clock.Seconds += regrow;
+            site.RefreshMarker();
+            Assert.AreEqual(PickingBedLookState.Full, site.LookState, "restored picks regrow on their saved times");
+
+            PickingBedRegistry.LoadFrom(new SaveData { WorldSeed = _tide.WorldSeed });   // a save with no row
+            site.RefreshMarker();
+            Assert.AreEqual(PickingBedLookState.Full, site.LookState);
+        }
+
+        [Test]
         public void Site_LookIsDeterministic_FromThePicksAndTheGameTime()
         {
             PickingBedLookState[] first = Run(), second = Run();
