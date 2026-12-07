@@ -155,12 +155,14 @@ namespace HiddenHarbours.Tests.EditMode
             for (int i = 0; i < want.Length; i++)
                 Assert.That(Vector2.Distance(want[i], got[i]), Is.LessThan(1e-4f), $"point {i}");
 
-            // Baked at the facing the kit names for placing (rig 1.2.0 VIEWS.use: dir 3, three-quarter, bow SW),
-            // and the footprint is the kit's 1.65 x 4.51 m one (beam x length, prop metres) before it is turned.
+            // Baked side-on, the owner's ruling: the kit's broadside (rig 1.2.0 VIEWS.broadside: dir 2, bow W), and
+            // the footprint is the kit's 1.65 x 4.51 m one (beam x length, prop metres) before it is turned.
             object kit = DeckSidecarJson.Parse(File.ReadAllText(StPetersKeelUpDoryBuilder.KitSidecarPath));
-            int use = Mathf.RoundToInt(DeckSidecarJson.Float(DeckSidecarJson.Member(DeckSidecarJson.Member(kit, "views"), "use")));
-            Assert.AreEqual(use, bake.dir, "the bake stands her at the kit's VIEWS.use facing");
-            Assert.AreEqual(3, bake.dir, "three-quarter, her bow to the south-west toward the camera");
+            int broadside = Mathf.RoundToInt(DeckSidecarJson.Float(DeckSidecarJson.Member(DeckSidecarJson.Member(kit, "views"), "broadside")));
+            Assert.AreEqual(broadside, bake.dir, "the bake stands her at the kit's VIEWS.broadside facing");
+            Assert.AreEqual(2, bake.dir, "side-on to the camera, her bow to the west");
+            float[] ys = got.Select(p => p.y).ToArray();
+            Assert.AreEqual(-ys.Min(), ys.Max(), 0.002f, "side-on, the footprint is level about her sort line");
             Vector2[] plan = StPetersKeelUpDoryBuilder.FootprintPlan();
             Assert.AreEqual(1.654f, plan.Max(p => p.x) - plan.Min(p => p.x), 0.01f, "her beam over the cribs");
             Assert.AreEqual(4.513f, plan.Max(p => p.y) - plan.Min(p => p.y), 0.01f, "her length");

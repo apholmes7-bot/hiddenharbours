@@ -32,10 +32,11 @@ const lf256 = (rel) => crypto.createHash('sha256')
 for (const rel of [DORY, RIG]) vm.runInThisContext(fs.readFileSync(path.join(REPO, rel), 'utf8'), { filename: rel });
 const P = globalThis.DoryKeelUpIso;
 if (!P) throw new Error(`${RIG} ran but did not install globalThis.DoryKeelUpIso`);
-// The facing is the kit's own call (VIEWS.use, rig 1.2.0): dir 3, three-quarter, her bow to the south-west and
-// toward the camera, which reads as a boat at 1x better than the broadside (VIEWS.broadside, dir 2, the 1.1.0 bake).
-if (!P.VIEWS || !Number.isInteger(P.VIEWS.use)) throw new Error(`${RIG} names no VIEWS.use facing`);
-const FACING = P.VIEWS.use;
+// The facing is the kit's broadside (VIEWS.broadside, dir 2, bow W): side-on to the camera, the owner's ruling
+// for the yard. The kit's own recommendation (VIEWS.use, dir 3, three-quarter) is not baked: at dir 3 her
+// footprint runs on a slant but she sorts on one level line, so the player drew wrongly against her ends.
+if (!P.VIEWS || !Number.isInteger(P.VIEWS.broadside)) throw new Error(`${RIG} names no VIEWS.broadside facing`);
+const FACING = P.VIEWS.broadside;
 
 // ---- the picture: her cell at FACING, cropped to what is painted -------------------------------------------------
 const cell = P.render(FACING, OPTS), W = P.W, H = P.H;

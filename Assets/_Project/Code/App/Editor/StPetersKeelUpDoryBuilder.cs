@@ -22,10 +22,9 @@ namespace HiddenHarbours.App.Editor
     /// (<c>tools/rig-recipes/dory-keel-up.mjs</c>, recorded in <see cref="BakeRecordPath"/>); the footprint is the
     /// kit sidecar's collider (prop metres, +y her bow), turned to the baked facing the kit's own way
     /// (<see cref="SetPieceDef.ToWorld"/>) and put on screen (a metre north is <c>sin(40 degrees)</c> units up).
-    /// She sorts on her own pivot, amidships. Baked at the kit's three-quarter view (rig 1.2.0 <c>VIEWS.use</c>,
-    /// dir 3, bow SW toward the camera), her footprint runs on a slant on screen, so the one level line is right
-    /// at her middle and off toward her bow and stern ends (the broadside, dir 2, kept it level but read less as
-    /// a boat).</para>
+    /// She sorts on her own pivot, amidships. Baked side-on (the kit's broadside, rig 1.2.0 <c>VIEWS.broadside</c>,
+    /// dir 2, bow W; the owner's ruling), her footprint lies level on screen, so the one level sort line through
+    /// her middle holds along her whole length: in front of it the player draws over her, behind it under her.</para>
     ///
     /// <para>No shadow component: the island yard's pieces carry none, and the bake leaves out the kit's painted
     /// shade, so nothing under her is painted either.</para>
@@ -50,8 +49,8 @@ namespace HiddenHarbours.App.Editor
         public static readonly Vector2 SiteAt = new Vector2(162.8f, -35.6f);
 
         public const string Why = "In the Whelps cottage's yard, on the mown grass in front of the house, south of its " +
-            "south-west wall and north of the path down to the footbridge, three-quarter to the camera with her bow to the " +
-            "south-west: the cottage's dory turned over on two cribs to dry and be mended, beside the house and out of the " +
+            "south-west wall and north of the path down to the footbridge, side-on to the camera with her bow to the " +
+            "west: the cottage's dory turned over on two cribs to dry and be mended, beside the house and out of the " +
             "cliff walk. (The first site, off the west wall, stood her in the pond's sedge at the water's edge.)";
 
         /// <summary>The bake record: what <c>dory-keel-up.mjs</c> wrote beside the sprite.</summary>
@@ -141,7 +140,26 @@ namespace HiddenHarbours.App.Editor
                 p.textureCompression = TextureImporterCompression.Uncompressed;
                 imp.SetPlatformTextureSettings(p);
             }
+            FitLeftoverSliceRows(imp, bake);
             imp.SaveAndReimport();
+        }
+
+        /// <summary>The meta keeps an old slice row from before the sprite was Single (unused: the prefab points at
+        /// the single sprite). A re-bake at another size would leave its stored rect outside the new PNG, so it is
+        /// set to the bake's full size. Written through the importer's serialized data so the row's name and ids
+        /// stay as they are.</summary>
+        static void FitLeftoverSliceRows(TextureImporter imp, BakeRecord bake)
+        {
+            var so = new SerializedObject(imp);
+            SerializedProperty rows = so.FindProperty("m_SpriteSheet.m_Sprites");
+            if (rows == null || !rows.isArray) return;
+            var full = new Rect(0f, 0f, bake.sprite.w, bake.sprite.h);
+            for (int i = 0; i < rows.arraySize; i++)
+            {
+                SerializedProperty rect = rows.GetArrayElementAtIndex(i).FindPropertyRelative("m_Rect");
+                if (rect != null && rect.rectValue != full) rect.rectValue = full;
+            }
+            so.ApplyModifiedPropertiesWithoutUndo();
         }
 
         static GameObject BuildPrefab(BakeRecord bake)

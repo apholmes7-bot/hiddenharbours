@@ -38,6 +38,9 @@ namespace HiddenHarbours.Tests.PlayMode
         static readonly (string name, float hour)[] Hours = { ("noon", 12f), ("dusk", 19.5f) };
         /// <summary>Where the player stands, from her pivot: off her stern end and a little toward the camera.</summary>
         static readonly Vector2 PlayerFromDory = new Vector2(3.0f, -0.6f);
+        /// <summary>The sorting pair, from her pivot: the player just in front of her near side (drawn over her) and
+        /// just behind her far side (drawn under her), each clear of her footprint, amidships-aft.</summary>
+        static readonly (string name, Vector2 from)[] SortStands = { ("front", new Vector2(0.6f, -1.0f)), ("behind", new Vector2(0.6f, 1.0f)) };
         static readonly Vector2 WideCentre = new Vector2(161f, -31f);
 
         WharfNightStage _stage;
@@ -146,6 +149,17 @@ namespace HiddenHarbours.Tests.PlayMode
                 Write(output, $"dory-{hourName}-{ZoomFactor}x", _stage.Capture(), _stage.Width);
                 yield return Lens(WideReferenceHeight, WideCentre, cameraZ);
                 Write(output, $"dory-{hourName}-wide-cottage", _stage.Capture(), _stage.Width);
+                foreach (var (standName, from) in SortStands)
+                {
+                    Place(walk, body, at + from);
+                    for (int i = 0; i < 3; i++) yield return null;
+                    var psr = walk.GetComponentInChildren<SpriteRenderer>();
+                    index.AppendLine($"[{hourName}] player {standName} at {(Vector2)walk.transform.position} order={psr?.sortingOrder} dory order={sr.sortingOrder}");
+                    yield return Lens(native / ZoomFactor, at + new Vector2(from.x * 0.5f, from.y * 0.3f), cameraZ);
+                    Write(output, $"dory-{hourName}-{ZoomFactor}x-player-{standName}", _stage.Capture(), _stage.Width);
+                }
+                Place(walk, body, at + PlayerFromDory);
+                for (int i = 0; i < 3; i++) yield return null;
 
                 if (compare.Count == 0) continue;
                 foreach (var (lens, label) in new[] { (native, "native"), (native / ZoomFactor, ZoomFactor + "x") })
