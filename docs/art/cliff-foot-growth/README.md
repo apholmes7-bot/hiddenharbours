@@ -15,8 +15,11 @@ plans where the decals lie along the live cliff toes, and it is applied to `StPe
 mussels lowest, rockweed above them, barnacles from neap low water up, moss at the top. Each band names the painted
 grounds it may lie on (`Grounds`, the terrain's material names); the ground is checked under the picture's centre and
 four inset corners (`GroundCheckInset`), so no piece lies on sand, dune or the flats. Rockweed and mussels are kept off
-the painted rockweed canopy, where an olive frond on olive weed does not read; barnacles lie on bare rock alone (Shelf,
-Shingle, Talus, Ledge), never on a painted weed, where a pale crust reads as a blotch lying on the weed. No piece stands
+the painted rockweed canopy, where an olive frond on olive weed does not read; barnacles may lie on bare rock alone (Shelf,
+Shingle, Talus, Ledge), never on a painted weed, where a pale crust reads as a blotch lying on the weed. **Barnacles are
+not planted at St Peters** (their band's weight is 0): the dressed toes there show weed in game at the barnacle band's
+height, so even the low grey strips read as grey pieces lying on weed. The band, its grounds and the decals' weights are
+kept, so raising the band's weight plants them where rock shows. No piece stands
 within `ShorePlantClearanceMetres` of the region's own shore plants. Variant weights favour the large rockweed
 pictures and the barnacle crust strip; the smallest ones read as dots at 1x.
 
@@ -155,7 +158,7 @@ is claimed. Nothing here was seen in-engine. Unverified:
 - **Rockweed is the lowest-contrast of the four on Talus.** Its olive is close in value to the brown, as is the existing
   Rockweed tile's: it reads by mass.
 - **Barnacles at St Peters' dressed toes.** The toes there carry little bare rock in the barnacle band, and where the
-  painted ground is rock the ground can still show as weed in game (stretch B east of the island), so the low grey
-  strips can still read as small grey pieces on weed. The first, near-white oval decals read as clouds on it.
+  painted ground is rock the ground can still show as weed in game (the east cliff foot), so even the low grey strips
+  read as small grey pieces on weed; the first, near-white oval decals read as clouds on it. They are not planted there.
 - **The terrain tiles themselves carry single-pixel speckle** (the white dots on Ledge, Rockweed and Musselbed in the
   contact sheet's top row). That is committed terrain art outside this delivery, and was not changed.

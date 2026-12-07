@@ -495,12 +495,16 @@ namespace HiddenHarbours.Tests.EditMode
                 foreach (Vector2 q in inputs.Plants)
                     Assert.GreaterOrEqual(Vector2.Distance(s.At, q), inputs.Scatter.ShorePlantClearanceMetres - 1e-4f, $"{s.Name} over a shore plant at {q}");
             }
-            // The tuning's aims: barnacles a band of their own above the weed, and rockweed mostly the large pictures.
-            // Kept to bare rock, the barnacles plant 11 (re-counted from the plan; 21 when they could lie on the weed).
-            Assert.GreaterOrEqual(sites.Count(s => s.Kind == "barnacle"), 10, "barnacles make a band, not a couple of specks");
+            // The tuning's aims. Barnacles are not planted on St Peters: the dressed toes show weed in game at the
+            // barnacle band's height, so even the low crust strips read as grey pieces lying on weed. Their band's weight
+            // is 0; the pictures and the bare-rock rule stay for a shore with rock to show.
             var crusts = sites.Where(s => s.Kind == "barnacle").ToList();
-            Assert.Greater(crusts.Count(s => s.PieceId.EndsWith("_crust")), crusts.Count(s => s.PieceId.EndsWith("_speck")),
-                "barnacles are mostly the crust strip, not the few-shell speck");
+            Assert.AreEqual(0, crusts.Count, "no barnacles are planted on St Peters");
+            // Should a band ever plant them again, they are mostly the crust strip, not the few-shell speck.
+            if (crusts.Count > 0)
+                Assert.Greater(crusts.Count(s => s.PieceId.EndsWith("_crust")), crusts.Count(s => s.PieceId.EndsWith("_speck")),
+                    "barnacles are mostly the crust strip, not the few-shell speck");
+            // Rockweed is mostly the large pictures.
             var weed = sites.Where(s => s.Kind == "rockweed").ToList();
             Assert.Greater(weed.Count(s => s.PieceId.EndsWith("_drape") || s.PieceId.EndsWith("_clump")),
                 weed.Count(s => s.PieceId.EndsWith("_sprig") || s.PieceId.EndsWith("_tuft")), "rockweed is mostly the large pictures that read");

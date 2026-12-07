@@ -51,7 +51,7 @@ MonoBehaviour:
   - Kind: barnacle
     MinElevation: -0.9
     MaxElevation: 2
-    Weight: 3
+    Weight: 0
     Grounds:
     - Shelf
     - Shingle
@@ -103,13 +103,15 @@ MonoBehaviour:
     Weight: 1
   MirrorChance: 0.5
   Why: 'St Peters'' cliff-foot growth (art draft 1663), zoned by the tide: mussels lowest (bared only near spring
-    low water), rockweed above them, barnacles from neap low water to 2 m, moss above. The bands do not
-    overlap, so a falling toe grows the three in order and the barnacles make a band above the weed. Against
-    this island''s own +-2.2 m tide (StPeters.asset): the flood covers mussels first and barnacles last, and the
-    ebb bares them in the same order. Every kind lies on rock only, under its whole picture (painted Shelf,
-    Shingle, Talus, Ledge, Irish moss), never on sand, marram or the flats; rockweed and mussels are also kept
-    off the painted rockweed canopy, where an olive frond on olive weed does not read, and barnacles lie on bare
-    rock alone (Shelf, Shingle, Talus, Ledge), never on a painted weed, where a pale crust reads as a blotch lying
-    on the weed. Rockweed favours the large drape and clump pictures, barnacles the low crust strip, so the
-    small pieces that read as dots at 1x are rare. Moss grows from 2 m, which hardly a dressed toe
-    reaches, so it plants little or none here. Only decals scatter: the 2 m tiles repeat visibly over a run.'
+    low water), rockweed above them, moss above 2 m. The bands do not overlap, so a falling toe grows them in
+    order. Against this island''s own +-2.2 m tide (StPeters.asset): the flood covers mussels first, and the ebb
+    bares them first. Every kind lies on rock only, under its whole picture (painted Shelf, Shingle, Talus,
+    Ledge, Irish moss), never on sand, marram or the flats; rockweed and mussels are also kept off the painted
+    rockweed canopy, where an olive frond on olive weed does not read. Barnacles are NOT planted here (band
+    weight 0): at this island''s dressed toes the ground shows as weed in game at the barnacle band''s height
+    (-0.9 to 2 m), so even the low grey crust strips read as grey pieces lying on weed, not as a crust in the
+    rock. Their band keeps its height and its bare-rock grounds (Shelf, Shingle, Talus, Ledge, never a painted
+    weed) and their decals keep their weights, so a shore with rock to show can plant them by raising the band''s
+    weight. Rockweed favours the large drape and clump pictures, so the small pieces that read as dots at 1x are
+    rare. Moss grows from 2 m, which hardly a dressed toe reaches, so it plants little or none here. Only decals
+    scatter: the 2 m tiles repeat visibly over a run.'
