@@ -71,6 +71,17 @@ namespace HiddenHarbours.Tests.PlayMode
             public int ApplyDay() => 0;
         }
 
+        // A keeper's shut door: the light keepers' house is entered by knocking, its doorway built closed by a plug
+        // collider while its LightStationDef says ResidenceDoorShut, and only the keeper relationship is to open it
+        // (nothing in the game opens it yet). The census walks as a friend, so it passes such a door as a friend
+        // would: each row names the building and its plug child (LightStationInteriors.DoorShutName), the plug must
+        // be there and close the doorway, and it is opened for that visit only. The rows must match the Defs: one
+        // per station in the scene that stands its rooms with the door shut.
+        static readonly Dictionary<string, string> KeepersShutDoors = new Dictionary<string, string>
+        {
+            { "KeepersHouse", "DoorShut" },
+        };
+
         readonly HashSet<GameObject> _residentBefore = new HashSet<GameObject>();
         PlayerWalkController _walker;
         Rigidbody2D _body;
@@ -82,6 +93,8 @@ namespace HiddenHarbours.Tests.PlayMode
         float _timeScale, _tourSeconds, _radius;
         Vector2 _footOffset;
         bool _loaded;
+        Collider2D _openedForFriend;
+        readonly HashSet<string> _shutDoorsPassed = new HashSet<string>();
 
         static T Read<T>(BuildingInterior room, string field) where T : Object
         {
@@ -128,6 +141,8 @@ namespace HiddenHarbours.Tests.PlayMode
         public IEnumerator TearDown()
         {
             _held?.Release();
+            ShutTheKeepersDoorAgain();
+            _shutDoorsPassed.Clear();
             LogAssert.ignoreFailingMessages = false;
             if (_loaded)
             {
@@ -198,6 +213,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 // stack here so one broken visit cannot hide the buildings later in the census.
                 yield return CaptureVisit(VisitBuilding(building, gapsSeen, result), result);
                 _held.Release();
+                ShutTheKeepersDoorAgain();
                 visited++;
                 if (result.Climbed)
                 {
@@ -212,6 +228,13 @@ namespace HiddenHarbours.Tests.PlayMode
                 if (result.Completed)
                     TestContext.WriteLine($"VISITED {building.name}: room on, shell off, floor clear, exit restores shell");
             }
+            foreach (string unmatched in KeepersShutDoors.Keys.Except(_shutDoorsPassed))
+                failures.Add(unmatched + ": a declared keeper's shut door matched no building; check the row");
+            int shutByDef = Object.FindObjectsByType<LightStationLamp>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+                .Where(l => l.gameObject.scene.name == Region && l.Def != null)
+                .Select(l => l.Def).Distinct().Count(d => d.StandRoomsInScene && d.ResidenceDoorShut);
+            if (shutByDef != KeepersShutDoors.Count)
+                failures.Add($"Keeper's door census: {shutByDef} station(s) stand their rooms with the door shut, {KeepersShutDoors.Count} row(s) declared");
             foreach (string missing in ExpectedFailures.Keys.Except(expectedSeen))
                 failures.Add(missing + ": expected failure was not reproduced; check it and remove the row when fixed");
             if (!gapsSeen.SetEquals(KnownGaps.Keys))
@@ -298,6 +321,12 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.That(floor.Contains(_body.position, 0f), Is.False, building.name + " starts outside");
             AssertClosed(building);
             AssertClearFoot(building);
+            // The way out ends where he really stood outside. Where a neighbour stands close to the door (the light
+            // tower is 1.40 m from the keepers' side door), the placed pose touches it and the settle steps him off;
+            // walking back to the placed pose would then walk into the neighbour. Everywhere else the two are the same.
+            outside = _body.position;
+            result.Step = "keeper's door";
+            OpenTheKeepersDoorAsAFriend(building, outwards);
             result.Step = "doorway in";
             yield return Walk(inside, building.name + " doorway in");
             AssertFloor(building, 0);
@@ -434,6 +463,33 @@ namespace HiddenHarbours.Tests.PlayMode
             !collider.transform.IsChildOf(_walker.transform) &&
             !Physics2D.GetIgnoreLayerCollision(_foot.gameObject.layer, collider.gameObject.layer) &&
             !Physics2D.GetIgnoreCollision(_foot, collider);
+
+        /// <summary>For a declared keeper's shut door: check the plug is there and closes the doorway (shut to a
+        /// stranger), then open it for this visit as the keeper would for a friend.</summary>
+        void OpenTheKeepersDoorAsAFriend(BuildingInterior building, Vector2 outwards)
+        {
+            if (!KeepersShutDoors.TryGetValue(building.name, out string plugName)) return;
+            Assert.That(_shutDoorsPassed.Add(building.name), Is.True, "A keeper's shut door identifies one building only");
+            Collider2D[] plugs = building.GetComponentsInChildren<Collider2D>(true)
+                .Where(c => c.name == plugName).ToArray();
+            Assert.That(plugs.Length, Is.EqualTo(1), building.name + " has one " + plugName);
+            Collider2D plug = plugs[0];
+            Assert.That(plug.enabled && plug.gameObject.activeInHierarchy && !plug.isTrigger, Is.True,
+                building.name + "'s door is shut to a stranger");
+            // Mid-wall at the threshold: the plug fills the doorway's gap through the wall's thickness.
+            Vector2 inTheDoorway = building.DoorWorld - outwards * (building.WallThicknessMetres * 0.5f);
+            Assert.That(plug.OverlapPoint(inTheDoorway), Is.True, building.name + "'s " + plugName + " closes its doorway");
+            plug.enabled = false;
+            _openedForFriend = plug;
+            Physics2D.SyncTransforms();
+            TestContext.WriteLine($"KEEPER'S DOOR {building.name}: shut to a stranger, opened for the friend's visit");
+        }
+
+        void ShutTheKeepersDoorAgain()
+        {
+            if (_openedForFriend != null) _openedForFriend.enabled = true;
+            _openedForFriend = null;
+        }
 
         void AssertClearFoot(BuildingInterior building)
         {

@@ -533,8 +533,15 @@ namespace HiddenHarbours.App.Editor
         // x -0.50 it is 1.44 m (0.93 on screen); his feet then cross the flight's east edge as he passes.
         public const float KeepersStairX0 = -0.92f, KeepersStairX1 = -0.50f, KeepersStairY0 = -1.40f, KeepersStairY1 = 2.00f;
         // Its interact points: on the floor in front of the first tread (the art's stair-foot cell), and on the
-        // landing past the top one (the art's stair-head cell).
-        public const float KeepersStairAtX = -0.50f, KeepersStairAtY = 2.45f;
+        // landing past the top one (the art's stair-head cell). The foot's point is where he lands coming down, and
+        // his feet stand 0.70 m of screen (1.09 m of room x) south of it: at x -0.50 his foot circle reached the
+        // sitting room partition's east end (x +0.94, which runs to y 2.50) and was pushed 0.14 m off the landing.
+        // With that run's collider stood at x +1.10 (KeepersSittingEastX0) and the point at x -0.72, still in front
+        // of the flight (x -0.94 .. -0.06), his feet clear it by 0.12 m of screen. The point's stand-in prop is turned
+        // a quarter (KeepersStairStandInTurn) so its 0.90 m length lies along the hall and its footprint stays out of
+        // the bathroom's closet area (x up to -1.00).
+        public const float KeepersStairAtX = -0.72f, KeepersStairAtY = 2.45f;
+        const int KeepersStairStandInTurn = 2;
         public const float KeepersStairHeadX = -0.50f, KeepersStairHeadY = -1.92f;
 
         // Downstairs partitions, as drawn: sitting room | hall at room x +1.00 with its doorway at y -1.00 .. 0.00;
@@ -548,6 +555,13 @@ namespace HiddenHarbours.App.Editor
         // (x -0.20 .. 1.20), and the partition's collider stops 0.40 m short of the front wall so that whole doorway
         // is open; the 0.40 m left beside it is too narrow for him to pass into the sitting room that way.
         public const float KeepersSittingStopY = 2.50f;
+        // That east run's collider stands south of the drawn partition (x +0.94 .. +1.06), at x +1.10 .. +1.18: the
+        // side door's threshold is at x +0.50, and walking straight in along it his 0.35 foot circle (0.54 m of room
+        // x) met the drawn partition's face and was held against it, with no room to step on (the walk-in census
+        // found no clear route from where he stood). From x +1.10 the hall beside the door line is clear by 0.04 m
+        // of screen; the collider keeps 0.03 m off the oil stove's back (x +1.22), and it ends in the sitting room
+        // a hair's breadth (0.03 m of screen) past the drawn wall, which the eye cannot see at 32 px a metre.
+        public const float KeepersSittingEastX0 = 1.10f, KeepersSittingEastX1 = 1.18f;
         public const float KeepersBathY = 0.90f;
         public const float KeepersChimneyX0 = -2.10f, KeepersChimneyX1 = -1.50f, KeepersChimneyY0 = -0.30f, KeepersChimneyY1 = 0.30f;
 
@@ -612,7 +626,7 @@ namespace HiddenHarbours.App.Editor
             roomKey: LightKeepersUpperRoomKey(),
             groundAdditions: new[]
             {
-                new Furnishing("seaChest", new Vector2(KeepersStairAtX, KeepersStairAtY), 4,
+                new Furnishing("seaChest", new Vector2(KeepersStairAtX, KeepersStairAtY), KeepersStairStandInTurn,
                                "the stair's interact point, on the floor in front of the first tread. The sea " +
                                "chest is the builder's stand-in prop for it; the sheets paint the stair, so it draws nothing",
                                InteriorFixture.StairUp),
@@ -652,8 +666,9 @@ namespace HiddenHarbours.App.Editor
             groundWalls: new[]
             {
                 KeepersAlongY(KeepersSittingX, -KeepersInsideY, KeepersSittingDoorY0, "sitting room | hall, west of its doorway"),
-                KeepersAlongY(KeepersSittingX, KeepersSittingDoorY1, KeepersSittingStopY,
-                              "sitting room | hall, east of its doorway, stopped short of the front wall (KeepersSittingStopY)"),
+                new WallRect(KeepersSittingEastX0, KeepersSittingEastX1, KeepersSittingDoorY1, KeepersSittingStopY,
+                             "sitting room | hall, east of its doorway, stopped short of the front wall (KeepersSittingStopY) " +
+                             "and stood clear of the side door's line (KeepersSittingEastX0)"),
                 KeepersAlongY(KeepersBackX, KeepersKitchenDoorY1, KeepersBathDoorY0,
                               "hall | kitchen and bathroom, between the kitchen doorway and the bathroom doorway"),
                 KeepersAlongX(KeepersBathY, -KeepersInsideX, KeepersBackX - KeepersPartHalf, "kitchen | bathroom"),

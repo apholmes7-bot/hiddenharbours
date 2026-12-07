@@ -73,6 +73,7 @@ namespace HiddenHarbours.Tests.RigBaking
             "showCatch", "stowCatch", "landBeside", "walkCarry",
             "idleLook", "idlePockets", "idleSky",
             "pickShell", "twoHandLift", "twoHandIdle", "twoHandWalk", "twoHandSet",
+            "carryStow_N", "carryStow_NE", "carryStow_E", "carryStow_SE", "carryStow_S", "carryStow_SW", "carryStow_W", "carryStow_NW",
         };
 
         IRigScriptHost _host, _host9;
@@ -89,7 +90,7 @@ namespace HiddenHarbours.Tests.RigBaking
                 if (_host9 == null)
                 {
                     _host9 = RigScriptHostFactory.Create();
-                    CharacterSkinExtractor.Load9(_host9, CharacterSkinAssetBaker.LiveKit);
+                    CharacterSkinExtractor.Load9ForSkins(_host9, CharacterSkinAssetBaker.LiveKit);   // as the bake loads it
                 }
                 return _host9;
             }
@@ -310,7 +311,7 @@ namespace HiddenHarbours.Tests.RigBaking
                                     "astride_helm_jet_ski", "row_oars" };
             string[] missing = CharacterSkinAssetBaker.CastMeshStates
                 .Where(s => Array.IndexOf(calibrated, s) < 0 && !states.Contains(s)).ToArray();
-            Assert.AreEqual(51, CharacterSkinAssetBaker.CastMeshStates.Count(s => Array.IndexOf(calibrated, s) < 0));
+            Assert.AreEqual(59, CharacterSkinAssetBaker.CastMeshStates.Count(s => Array.IndexOf(calibrated, s) < 0));
             Assert.IsEmpty(missing,
                 $"the rig bakes no clip for [{string.Join(", ", missing)}], so every fresh cast def would " +
                 "refuse its switch and the cast bake would stop on the first NPC.");

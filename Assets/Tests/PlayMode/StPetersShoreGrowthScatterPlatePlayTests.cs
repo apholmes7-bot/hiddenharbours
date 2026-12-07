@@ -94,9 +94,6 @@ namespace HiddenHarbours.Tests.PlayMode
             }
             GameServices.Environment = held; LandingPropsReleaseCamera();
         }
-
-        /// <summary>The game's normal camera: <c>CameraFollow.DefaultWorldHeightMeters</c> (14 m, one texel a pixel at 448 px).</summary>
-        const float CameraFollowHeight = HiddenHarbours.App.CameraFollow.DefaultWorldHeightMeters;
 #endif
     }
 }

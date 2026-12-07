@@ -58,8 +58,10 @@ namespace HiddenHarbours.Tests.EditMode
         private static List<StPetersLayerRefresh.YardPiece> Pieces() =>
             StPetersLayerRefresh.IslandYardPieces(StPetersLayerRefresh.PlacedIslandYardSites());
 
-        /// <summary>The committed scene with the island-yard root, its pieces and its SceneRoots entry taken out.</summary>
-        private static string WithoutTheYard(string text)
+        /// <summary>The island-yard's own documents as a scene text holds them, wherever in the file they sit: the
+        /// root, its transform, and an instance and a stripped transform per piece (walked from the root's children,
+        /// so the order does not depend on the file), and the root's SceneRoots line.</summary>
+        private static (List<StPetersLayerRefresh.Doc> Docs, string Listed) YardDocs(string text)
         {
             var scene = StPetersLayerRefresh.SceneYaml.Parse(text);
             var root = scene.RootNamed(StPetersLayerRefresh.IslandYardRootName);
@@ -72,15 +74,26 @@ namespace HiddenHarbours.Tests.EditMode
                 docs.Add(scene.Get(child.FieldRef("m_PrefabInstance")));
             }
             Assert.AreEqual(8, docs.Count, "a root, its transform, and an instance and a stripped transform per piece");
+            return (docs, "  - {fileID: " + tr.FileId + "}\n");
+        }
+
+        /// <summary>The scene text with the island-yard's own documents and its SceneRoots line taken out, wherever
+        /// they sit; every other byte (any layer written before or after the yard) is left as it was.</summary>
+        private static string WithoutTheYard(string text)
+        {
+            var (docs, listed) = YardDocs(text);
             foreach (var d in docs)
             {
                 Assert.AreEqual(1, Regex.Matches(text, Regex.Escape(d.Text + "\n")).Count);
                 text = text.Replace(d.Text + "\n", "");
             }
-            string listed = "  - {fileID: " + tr.FileId + "}\n";
             Assert.AreEqual(1, Regex.Matches(text, Regex.Escape(listed)).Count, "the root is listed once in SceneRoots");
             return text.Replace(listed, "");
         }
+
+        /// <summary>The yard's document ids in the order the file holds them.</summary>
+        private static List<long> InFileOrder(string text, List<StPetersLayerRefresh.Doc> docs) =>
+            docs.OrderBy(d => text.IndexOf(d.Text + "\n", System.StringComparison.Ordinal)).Select(d => d.FileId).ToList();
 
         [Test]
         public void TheCommittedScene_HoldsTheYard_SoTheStepPlansNothing()
@@ -128,7 +141,15 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(1, patch.Ops.Count(o => o.Kind == StPetersLayerRefresh.OpKind.Edit), "only SceneRoots is edited");
             Assert.AreEqual(0, patch.Ops.Count(o => o.Kind == StPetersLayerRefresh.OpKind.Delete));
             string after = patch.ApplyTo(before);
-            Assert.AreEqual(committed, after, "the step writes exactly the committed objects");
+            // Later layers (written after the yard) follow the yard's documents in the committed file, and the step
+            // appends, so the whole file is not compared as one string: the yard's own documents are compared to the
+            // committed ones byte for byte, and everything else in the file must come back byte for byte untouched.
+            var (wrote, wroteListed) = YardDocs(after);
+            var (held, heldListed) = YardDocs(committed);
+            CollectionAssert.AreEqual(held.Select(d => d.Text), wrote.Select(d => d.Text), "the step writes exactly the committed yard documents");
+            CollectionAssert.AreEqual(InFileOrder(committed, held), InFileOrder(after, wrote), "in the committed order");
+            Assert.AreEqual(heldListed, wroteListed, "and lists the same root in SceneRoots");
+            Assert.AreEqual(before, WithoutTheYard(after), "and changes nothing else in the scene, byte for byte");
             var again = StPetersLayerRefresh.IslandYard(StPetersLayerRefresh.SceneYaml.Parse(after), pieces);
             Assert.IsTrue(again.IsEmpty, "a second run changes nothing");
         }

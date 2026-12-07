@@ -74,6 +74,24 @@ namespace HiddenHarbours.Tests.PlayMode
 
         static readonly Regex CellSuffix = new Regex(@"_d(\d+)$");
 
+        // The light station is drawn at ONE facing (its contract's `facing`), so its parts' shells carry no cell
+        // and the village rule "room cell = shell cell + the contract's offset" cannot be read off them. Its walk-in
+        // rooms are turned to the facing whose doorway lands on the declared door wall (found by measuring, in the
+        // prefab builder), so for them the check is the doorway one alone: the room's drawn doorway must land in
+        // the gap its walls leave. A shell is accepted as one-facing only when it is a part of that contract.
+        const string LightStationContractPath = "_Project/Art/Sprites/StPeters/LightStation/LightStation.json";
+
+        [Serializable] public sealed class LightStationContract
+        {
+            public int facing;
+            public LightStationPart[] parts;
+        }
+
+        [Serializable] public sealed class LightStationPart
+        {
+            public string name, sprite;
+        }
+
         readonly HashSet<GameObject> _residentBefore = new HashSet<GameObject>();
         string _loaded;
 
@@ -232,7 +250,9 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTest]
         public IEnumerator EveryRoomInStPeters_IsDrawnWithItsDoorwayInTheGapItsWallsLeave()
         {
-            const int expectedRooms = 9;   // the village pass adds the rooms of creamSaltbox, harbourGable and whiteGable; the tavern's barroom is the ninth
+            const int expectedRooms = 11;   // the village pass adds the rooms of creamSaltbox, harbourGable and whiteGable; the tavern's barroom is the ninth; the light station's keepers' house and tower are the tenth and eleventh
+            const int expectedOneFacingRooms = 2;   // the keepers' house and the tower
+            int oneFacingRooms = 0;
             const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
             FieldInfo shellField = typeof(BuildingInterior).GetField("_shell", Private);
             FieldInfo roomField = typeof(BuildingInterior).GetField("_room", Private);
@@ -242,6 +262,10 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsNotNull(upperField, "BuildingInterior no longer serializes _upperRoom; re-point this test");
 
             Interiors contract = ReadContract<Interiors>(InteriorsContractPath);
+            LightStationContract station = ReadContract<LightStationContract>(LightStationContractPath);
+            var oneFacingShells = new HashSet<string>((station.parts ?? new LightStationPart[0])
+                .Select(part => Path.GetFileNameWithoutExtension(part.sprite)));
+            Assert.IsNotEmpty(oneFacingShells, "the light station contract names no parts");
             Assert.Greater(contract.facings, 0, "the interiors contract declares no facings");
             Assert.Greater(contract.ppu, 0f, "the interiors contract declares no ppu");
             yield return Load("StPeters");
@@ -267,7 +291,14 @@ namespace HiddenHarbours.Tests.PlayMode
                 int shellCell = CellOf(shellSprite);
                 int roomCell = CellOf(room.sprite);
                 int expectedCell = (shellCell + contract.exteriorFacingOffset) % contract.facings;
-                if (shellCell < 0 || roomCell < 0)
+                bool oneFacing = shellCell < 0 && shellSprite != null && oneFacingShells.Contains(shellSprite.name);
+                if (oneFacing)
+                {
+                    oneFacingRooms++;
+                    if (roomCell < 0)
+                        failures.Add($"{who}: cannot read a facing off room '{room.sprite.name}'");
+                }
+                else if (shellCell < 0 || roomCell < 0)
                     failures.Add($"{who}: cannot read a facing off shell " +
                                  $"'{(shellSprite != null ? shellSprite.name : "none")}' or room " +
                                  $"'{room.sprite.name}'");
@@ -304,13 +335,33 @@ namespace HiddenHarbours.Tests.PlayMode
                     if (CellOf(upper.sprite) != roomCell)
                         failures.Add($"{who}: the storey above is cell {CellOf(upper.sprite)}, the room " +
                                      $"below it cell {roomCell}");
-                    CheckDoorway(contract, upper, interior.FootprintFor(1), halfDoorway, who + " (upstairs)",
-                                 failures);
+                    // A storey whose contract entry declares NO doorway (an empty door list: the light keepers'
+                    // upstairs, reached only by its stair) has no gap in its walls to check. That is accepted only
+                    // when the entry says so and the building has a working stair up to it and back down.
+                    Room upperEntry = contract.rooms?.FirstOrDefault(r =>
+                        r.key == upper.sprite.texture.name.Substring(RoomSheetPrefix.Length));
+                    bool declaresNoDoorway = upperEntry != null && upperEntry.doorX != null &&
+                                             upperEntry.doorY != null && upperEntry.doorX.Length == 0 &&
+                                             upperEntry.doorY.Length == 0;
+                    if (declaresNoDoorway)
+                    {
+                        InteriorStair[] stairs = interior.GetComponentsInChildren<InteriorStair>(true);
+                        if (!stairs.Any(st => st.FromLevel == 0 && st.ToLevel == 1) ||
+                            !stairs.Any(st => st.FromLevel == 1 && st.ToLevel == 0))
+                            failures.Add($"{who}: the storey above declares no doorway, but no stair goes up to it " +
+                                         "and back down");
+                    }
+                    else
+                        CheckDoorway(contract, upper, interior.FootprintFor(1), halfDoorway, who + " (upstairs)",
+                                     failures);
                 }
             }
 
             Assert.IsEmpty(failures, "a placed room is not drawn where its walls stand:\n  " +
                                      string.Join("\n  ", failures));
+            Assert.AreEqual(expectedOneFacingRooms, oneFacingRooms,
+                            $"St Peters places {oneFacingRooms} room(s) under a one-facing light station shell; " +
+                            $"written against {expectedOneFacingRooms}");
             Assert.AreEqual(expectedRooms, rooms,
                             $"St Peters places {rooms} village room(s); this test was written against {expectedRooms}: " +
                             string.Join(", ", counted));

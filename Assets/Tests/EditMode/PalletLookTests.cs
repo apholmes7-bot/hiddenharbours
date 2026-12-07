@@ -304,6 +304,73 @@ namespace HiddenHarbours.Tests.EditMode
             }
         }
 
+        const string FishTotesLookPath = LooksFolder + "/PalletLoadFishTotes.asset";
+        const string GroceriesLookPath = LooksFolder + "/PalletLoadGroceries.asset";
+        const string BaitPath = GoodsFolder + "/Bait.asset";
+        // The art draft's two fish-tote loads (palletGmaFishTotes.gameplay.json): 12 totes holding 300 kg of
+        // bait, and 6 totes holding 150 kg.
+        const float DraftFishTotesFullKg = 300f, DraftFishTotesHalfKg = 150f;
+
+        [Test]
+        public void ShippedFishTotes_AreWornByBait_FullAndHalfAsTheDraftDrewThem()
+        {
+            var kind = AssetDatabase.LoadAssetAtPath<PalletDef>(PalletPath);
+            var look = AssetDatabase.LoadAssetAtPath<PalletLoadLookDef>(FishTotesLookPath);
+            var bait = AssetDatabase.LoadAssetAtPath<IslandGoodDef>(BaitPath);
+            Assert.That(kind, Is.Not.Null, PalletPath);
+            Assert.That(look, Is.Not.Null, FishTotesLookPath);
+            Assert.That(bait, Is.Not.Null, BaitPath);
+            Assert.That(look.Id, Is.EqualTo("palletload.fish_totes"));
+            Assert.That(System.Array.IndexOf(kind.LoadLooks, look), Is.GreaterThanOrEqualTo(0),
+                kind.Id + " does not wear the fish totes");
+
+            Assert.That(PalletLook.LookShowing(kind, bait.Id), Is.SameAs(look), "a pallet of bait wears the fish totes");
+            Assert.That(PalletLook.LookFor(kind, new Lines(L(bait, 40f))), Is.SameAs(look));
+
+            // the draft's full load reads full and its half load reads half, against the real carrier
+            var full = new Lines(L(bait, DraftFishTotesFullKg));
+            var half = new Lines(L(bait, DraftFishTotesHalfKg));
+            Assert.That(PalletLook.Fill(kind.Carrier, full), Is.GreaterThanOrEqualTo(look.FullFromFill), "the draft's full load");
+            Assert.That(PalletLook.Fill(kind.Carrier, half), Is.LessThan(look.FullFromFill), "the draft's half load");
+            for (int d = 0; d < Facings; d++)
+            {
+                float heading = d * 45f;
+                Assert.That(PalletLook.PictureFor(kind, full, heading), Is.SameAs(look.FullFrames[d]), "full, facing " + d);
+                Assert.That(PalletLook.PictureFor(kind, half, heading), Is.SameAs(look.HalfFrames[d]), "half, facing " + d);
+                Assert.That(look.FullFrames[d].name, Does.StartWith("PalletGmaFishTotes_Full_"));
+                Assert.That(look.HalfFrames[d].name, Does.StartWith("PalletGmaFishTotes_Half_"));
+            }
+        }
+
+        [Test]
+        public void ShippedFishTotes_StandOnTheSamePalletAsTheGroceries_FacingByFacing()
+        {
+            var totes = AssetDatabase.LoadAssetAtPath<PalletLoadLookDef>(FishTotesLookPath);
+            var groceries = AssetDatabase.LoadAssetAtPath<PalletLoadLookDef>(GroceriesLookPath);
+            Assert.That(totes, Is.Not.Null, FishTotesLookPath);
+            Assert.That(groceries, Is.Not.Null, GroceriesLookPath);
+            foreach (bool full in new[] { true, false })
+            {
+                Sprite[] t = totes.FramesFor(full), g = groceries.FramesFor(full);
+                for (int d = 0; d < Facings; d++)
+                {
+                    string what = t[d].name + " vs " + g[d].name;
+                    // same pallet under both loads: the picture is as wide and its ground point sits as high
+                    Assert.That(t[d].rect.width, Is.EqualTo(g[d].rect.width), what + ": width");
+                    Assert.That(t[d].pivot.x, Is.EqualTo(g[d].pivot.x).Within(0.01f), what + ": pivot x");
+                    Assert.That(t[d].pivot.y, Is.EqualTo(g[d].pivot.y).Within(0.01f), what + ": pivot y (the ground row)");
+                    var importer = (TextureImporter)AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(t[d]));
+                    var reference = (TextureImporter)AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(g[d]));
+                    Assert.That(importer.mipmapEnabled, Is.False, what + ": no mips");
+                    Assert.That(importer.alphaIsTransparency, Is.EqualTo(reference.alphaIsTransparency), what);
+                    Assert.That(importer.spriteImportMode, Is.EqualTo(reference.spriteImportMode), what);
+                    Assert.That(importer.textureCompression, Is.EqualTo(reference.textureCompression), what);
+                    Assert.That(importer.filterMode, Is.EqualTo(reference.filterMode), what);
+                    Assert.That(importer.spritePixelsPerUnit, Is.EqualTo(reference.spritePixelsPerUnit), what);
+                }
+            }
+        }
+
         static void AssertFrames(Sprite[] frames, string what)
         {
             Assert.That(frames, Is.Not.Null, what);

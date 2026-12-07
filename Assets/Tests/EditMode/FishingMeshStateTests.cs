@@ -23,13 +23,13 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsNotNull(skin, preset);
             Assert.AreEqual("10.3", skin.SourceRigRevision, preset);
             Assert.IsTrue(skin.IsUsable(), preset);
-            Assert.AreEqual(56, skin.MeshStates.Length,
+            Assert.AreEqual(64, skin.MeshStates.Length,
                 "31 adopted states plus the nine fishing/dig states plus the one-stroke rowing clip row_oars " +
                 "plus the three idle fidget one-shots plus the show and stow catch clips plus the villager's land-beside clip plus the carry walk " +
-                "plus the three later idle fidgets (look, pockets, sky) plus the shellfish pick and the four two-hand carry clips");
-            Assert.AreEqual(56, skin.MeshStates.Distinct(StringComparer.Ordinal).Count());
+                "plus the three later idle fidgets (look, pockets, sky) plus the shellfish pick and the four two-hand carry clips plus the eight per-facing stows (carryStow_N..NW)");
+            Assert.AreEqual(64, skin.MeshStates.Distinct(StringComparer.Ordinal).Count());
             Assert.Contains("row_oars", skin.MeshStates, preset + ": row_oars");
-            foreach (string fidget in new[] { "idleShift", "idleScratch", "idleHips", "showCatch", "stowCatch", "landBeside", "walkCarry", "idleLook", "idlePockets", "idleSky", "pickShell", "twoHandLift", "twoHandIdle", "twoHandWalk", "twoHandSet" })
+            foreach (string fidget in new[] { "idleShift", "idleScratch", "idleHips", "showCatch", "stowCatch", "landBeside", "walkCarry", "idleLook", "idlePockets", "idleSky", "pickShell", "twoHandLift", "twoHandIdle", "twoHandWalk", "twoHandSet", "carryStow_N", "carryStow_NE", "carryStow_E", "carryStow_SE", "carryStow_S", "carryStow_SW", "carryStow_W", "carryStow_NW" })
                 Assert.Contains(fidget, skin.MeshStates, preset + ": " + fidget);
             foreach (string key in Required)
             {

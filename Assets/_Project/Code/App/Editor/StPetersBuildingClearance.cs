@@ -204,7 +204,16 @@ namespace HiddenHarbours.App.Editor
         /// Close the ground grid under every held building's zone. Idempotent: a second run changes
         /// nothing. Batch: <c>-executeMethod HiddenHarbours.App.Editor.StPetersBuildingClearance.ApplyToGround</c>.
         /// </summary>
-        public static void ApplyToGround()
+        public static void ApplyToGround() => Run(apply: true);
+
+        /// <summary>
+        /// The same step as <see cref="ApplyToGround"/>, writing nothing: it logs the cells it would close and the
+        /// hand-placed plants it would remove, by id. Batch: <c>-executeMethod
+        /// HiddenHarbours.App.Editor.StPetersBuildingClearance.DryRunToGround</c>.
+        /// </summary>
+        public static void DryRunToGround() => Run(apply: false);
+
+        static void Run(bool apply)
         {
             var scene = StPetersLayerRefresh.SceneYaml.Parse(File.ReadAllText(StPetersLayerRefresh.ScenePath));
             var zones = ReadZones(scene).Where(z => !IsException(z.Path)).ToList();
@@ -237,7 +246,7 @@ namespace HiddenHarbours.App.Editor
                 }
                 log.AppendLine($"{zone.Path}: {here} cell(s) closed");
             }
-            if (changed > 0)
+            if (apply && changed > 0)
             {
                 ground.Payload = Encode(map);
                 EditorUtility.SetDirty(ground);
@@ -247,17 +256,22 @@ namespace HiddenHarbours.App.Editor
             var uprooted = definition.Authored.Where(a => zones.Any(z => z.Contains(a.At))).ToArray();
             if (uprooted.Length > 0)
             {
-                var gone = new HashSet<string>(uprooted.Select(a => a.Id));
-                definition.Authored = definition.Authored.Where(a => !gone.Contains(a.Id)).ToArray();
-                EditorUtility.SetDirty(definition);
-                AssetDatabase.SaveAssetIfDirty(definition);
+                if (apply)
+                {
+                    var gone = new HashSet<string>(uprooted.Select(a => a.Id));
+                    definition.Authored = definition.Authored.Where(a => !gone.Contains(a.Id)).ToArray();
+                    EditorUtility.SetDirty(definition);
+                    AssetDatabase.SaveAssetIfDirty(definition);
+                }
                 foreach (var zone in zones)
                 {
                     var here = uprooted.Where(a => zone.Contains(a.At)).Select(a => a.Id).ToArray();
                     if (here.Length > 0) log.AppendLine($"{zone.Path}: {here.Length} authored plant(s) removed: {string.Join(", ", here)}");
                 }
             }
-            log.AppendLine($"total {changed} cell(s) closed, {uprooted.Length} authored plant(s) removed, {definition.Authored.Length} kept");
+            log.AppendLine((apply ? "" : "DRY RUN, nothing written: ") +
+                           $"total {changed} cell(s) closed, {uprooted.Length} authored plant(s) removed, " +
+                           $"{definition.Authored.Length - (apply ? 0 : uprooted.Length)} kept");
             Debug.Log("[StPetersBuildingClearance]\n" + log);
         }
 

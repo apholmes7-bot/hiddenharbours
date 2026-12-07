@@ -55,6 +55,7 @@ function image(file, rgba, w, h) {
 }
 
 // ---- one sheet, by the editor baker's rule: each cell is its ink seeded at its pivot; the grid is the widest that fits -------
+const SIGN_EMITTER = 'neon';   // the emitter name a rig gives a lit sign's tubes
 function bakeSheet(piece, sheetName, lit, outline) {
   const variants = [piece, ...piece.variants], cells = []; let cellW = 0, cellH = 0;
   for (const V of variants) for (let frame = 0; frame < FACINGS; frame++) {
@@ -70,13 +71,18 @@ function bakeSheet(piece, sheetName, lit, outline) {
   for (let c = cells.length; c >= 1; c--) if (cells.length % c === 0 && c * cellW <= CAP && (cells.length / c) * cellH <= CAP) { cols = c; rowsN = cells.length / c; break; }
   if (!cols) throw new Error(piece.key + ': no grid under the ' + CAP + ' px cap');
   const w = cols * cellW, h = rowsN * cellH, rgba = new Uint8Array(w * h * 4), frames = [];
+  // a lit sign's glow picture: the same sheet, clear but for the sign's own emitter, in its flat bright colour (no halo)
+  const sign = ((piece.gameplay.anchors || {}).signs || [])[0], glow = sign ? new Uint8Array(w * h * 4) : null, hex = sign ? parseInt(sign.colours[0].slice(1), 16) : 0;
   cells.forEach((c, i) => {
     const ox = (i % cols) * cellW, oy = Math.floor(i / cols) * cellH;
     for (let y = 0; y < cellH; y++) { const sy = c.y0 + y; if (sy >= c.r.h) continue;
       for (let x = 0; x < cellW; x++) { const sx = c.x0 + x; if (sx >= c.r.w) continue; const s = (sy * c.r.w + sx) * 4, d = ((oy + y) * w + ox + x) * 4; rgba[d] = c.r.rgba[s]; rgba[d + 1] = c.r.rgba[s + 1]; rgba[d + 2] = c.r.rgba[s + 2]; rgba[d + 3] = c.r.rgba[s + 3]; } }
+    if (glow) { const fr = c.r.frame, want = fr.mdl.EI[SIGN_EMITTER]; if (want) for (let y = 0; y < cellH; y++) { const sy = c.y0 + y; if (sy >= c.r.h) continue;
+        for (let x = 0; x < cellW; x++) { const sx = c.x0 + x; if (sx >= c.r.w) continue; const s = sy * c.r.w + sx; if (!fr.gb.a[s] || fr.gb.em[s] !== want) continue;
+          const d = ((oy + y) * w + ox + x) * 4; glow[d] = hex >> 16; glow[d + 1] = (hex >> 8) & 255; glow[d + 2] = hex & 255; glow[d + 3] = 255; } } }
     frames.push({ cell: i, rigDir: c.dir, heading: -1, cropX: c.x0, cropY: c.y0, pivotX: c.r.px - c.x0, pivotY: c.r.py - c.y0, nativeW: c.r.w, nativeH: c.r.h, nativePivotX: c.r.px, nativePivotY: c.r.py, opaque: c.opaque });
   });
-  return { rgba, w, h, entry: { key: piece.key, id: piece.id, sheet: sheetName, cells: cells.length, headings: 0, cellW, cellH, cols, rows: rowsN, sheetW: w, sheetH: h, frames,
+  return { rgba, w, h, glow, sign, entry: { key: piece.key, id: piece.id, sheet: sheetName, cells: cells.length, headings: 0, cellW, cellH, cols, rows: rowsN, sheetW: w, sheetH: h, frames,
     optionsJson: JSON.stringify(piece.gameplay.options), variants: piece.variants.map(v => v.name) } };
 }
 // the contract, laid out the way the editor's JSON writer lays it out
@@ -170,7 +176,12 @@ function wharf() {
   const todayText = JSON.stringify(today, null, 1) + '\n'; text(WHARF.folder + '/' + WHARF.today, todayText);
   const entries = [];
   for (const p of today.pieces) { const s = bakeSheet(p, WHARF.sheet(p.key), today.bake.lit, today.bake.outline); entries.push(s.entry);
-    image(WHARF.folder + '/' + s.entry.sheet + '.png', s.rgba, s.w, s.h); syncMeta(WHARF.folder + '/' + s.entry.sheet + '.png.meta', s.entry); syncDef(WHARF.def(p.key), p, s.entry); }
+    image(WHARF.folder + '/' + s.entry.sheet + '.png', s.rgba, s.w, s.h); syncMeta(WHARF.folder + '/' + s.entry.sheet + '.png.meta', s.entry); syncDef(WHARF.def(p.key), p, s.entry);
+    if (s.glow) { let lit = 0; for (let i = 3; i < s.glow.length; i += 4) if (s.glow[i]) lit++; if (!lit) throw new Error(p.key + ': the lit sign draws nothing');
+      const g = WHARF.folder + '/' + s.sign.glowSprite; image(g + '.png', s.glow, s.w, s.h);
+      // its import file is the day sheet's, under its own id and names, so every rect and pivot is the day sprite's
+      const day = lf(fs.readFileSync(abs(WHARF.folder + '/' + s.entry.sheet + '.png.meta'), 'utf8')), dayGuid = /^guid: ([0-9a-f]{32})$/m.exec(day)[1];
+      text(g + '.png.meta', day.replace(dayGuid, crypto.createHash('sha256').update('guid:' + s.sign.glowSprite).digest('hex').slice(0, 32)).split(s.entry.sheet + '_').join(s.sign.glowSprite + '_')); } }
   text(WHARF.folder + '/' + WHARF.contract, contractText(entries, todayText, today.bake.lit, today.bake.outline));
 }
 function landing() {

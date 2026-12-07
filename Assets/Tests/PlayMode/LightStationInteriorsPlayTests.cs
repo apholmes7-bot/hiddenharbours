@@ -17,14 +17,14 @@ using Object = UnityEngine.Object;
 namespace HiddenHarbours.Tests.PlayMode
 {
     /// <summary>
-    /// The light station's walk-in rooms (the keepers' house and the tower's ground room) stood where the light
-    /// station step would stand them, in the committed St Peters scene loaded for the test: the solid parts are
-    /// switched off in memory and the two prefabs stood at their places; the scene file is never written. By noon
-    /// the keepers' side door is shut and keeps him out; with the shut door taken away (the stand-in for the keeper
-    /// relationship opening it) he walks in at the side door, through the sitting room into the kitchen and the
-    /// bathroom, up the stair into both bedrooms, down and out; then into the tower to the foot of its spiral. Every
-    /// step is held walk input. With a graphics device a plate of each stop is written (HH_PLATES_OUT, else the temp
-    /// cache); without one the walk is still proved and no plate is written.
+    /// The light station's walk-in rooms (the keepers' house and the tower's ground room) as the light station step
+    /// stands them in the committed St Peters scene. From the tower's door he walks round to the keepers' side door
+    /// on the house's east wall, where the ordinary press finds the knock; at noon the shut side door keeps him out;
+    /// with the shut door taken away (the stand-in for the keeper relationship opening it) he walks in at the side
+    /// door, through the sitting room into the kitchen and the bathroom, up the stair into both bedrooms, down and
+    /// out; then into the tower to the foot of its spiral. Every step is held walk input. With a graphics device a
+    /// plate of each stop is written (HH_PLATES_OUT, else the temp cache), with the side door at night; without
+    /// one the walk is still proved and no plate is written.
     /// </summary>
     public class LightStationInteriorsPlayTests
     {
@@ -121,10 +121,10 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator TheKeepersHouseAndTheTower_StoodAsTheStepWould_AreWalkedIntoAtNoon()
+        public IEnumerator TheKeepersHouseAndTheTower_AsTheSceneStandsThem_AreWalkedIntoAtNoon_ByTheSideDoor()
         {
 #if !UNITY_EDITOR
-            Assert.Ignore("the prefabs are loaded from the project: editor only");
+            Assert.Ignore("the prefabs are checked against the project: editor only");
             yield break;
 #else
             var housePrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(HousePrefab);
@@ -150,21 +150,44 @@ namespace HiddenHarbours.Tests.PlayMode
             _walker.ConfigureWalkInput(_held);
             yield return SetHour(DayHour);
 
-            // ---- the rooms stood where the step stands them: the solid part off, the prefab at its place ----
+            // ---- the rooms as the scene stands them: the prefabs in place of the solid parts ----
             LightStationLamp station = Object.FindObjectsByType<LightStationLamp>(FindObjectsSortMode.None).Single(l => l.gameObject.scene.name == Region);
-            BuildingInterior house = Stand(station.transform, HousePart, housePrefab);
-            BuildingInterior tower = Stand(station.transform, TowerPart, towerPrefab);
+            BuildingInterior house = Room(station.transform, HousePart, housePrefab);
+            BuildingInterior tower = Room(station.transform, TowerPart, towerPrefab);
+            KnockDoor knock = Object.FindObjectsByType<KnockDoor>(FindObjectsSortMode.None)
+                .Single(k => k.gameObject.scene.name == Region && k.name == KnockDoorName);
             Physics2D.SyncTransforms();
             for (int frame = 0; frame < 4; frame++) yield return null;
 
-            // ---- the side door is shut: he is kept out ----
+            // ---- from the tower's door round to the keepers' side door, on the east wall facing the tower ----
             DoorPoints(house, out Vector2 houseOutside, out Vector2 houseInside);
-            yield return Place(houseOutside);
-            yield return Plate("01-house-outside-noon");
+            DoorPoints(tower, out Vector2 towerOutside, out Vector2 towerInside);
+            Assert.That(house.DoorWorld.x, Is.GreaterThan(house.transform.position.x + 2f), "the keepers' door is on the east wall");
+            Assert.That(Vector2.Distance(knock.WorldPosition, house.DoorWorld), Is.LessThan(0.1f), "the knock is at the side door");
+            yield return Place(towerOutside);
+            yield return Plate("10-walk-1-from-the-tower-door");
+            List<Vector2> round = FindOutdoorPath(towerOutside, houseOutside);
+            int half = round.Count / 2;
+            yield return Follow(round.Take(half).ToList(), "round toward the side door");
+            yield return Plate("11-walk-2-toward-the-side-door");
+            yield return Follow(round.Skip(half).ToList(), "to the side door");
+            yield return Walk(houseOutside, "onto the side door's step");
+            Assert.That(InteractResolver.TryResolveNow(new InteractActor(_body.position, Vector2.left, InteractContext.OnFoot),
+                InteractResolver.DefaultFacingArcDegrees, out IInteractable atDoor), Is.True, "something answers the press at the side door");
+            Assert.That(atDoor, Is.SameAs(knock), "the ordinary press at the side door knocks");
+            yield return Plate("12-walk-3-at-the-side-door");
+
+            // ---- the side door is shut: he is kept out ----
             Transform shut = house.transform.Find(DoorShut);
             Assert.That(shut, Is.Not.Null, "the keepers' side door is shut");
             yield return Push(houseInside, 2f);
             Assert.That(house.IsInside, Is.False, "the shut door keeps him out");
+
+            // ---- at night: the side door and the keeper's lamp beside it ----
+            yield return SetHour(NightHour);
+            yield return Place(houseOutside);
+            yield return Plate("08-house-side-door-night");
+            yield return SetHour(DayHour, day: 2);
 
             // ---- the relationship opens it (stood in for by taking the shut door away) ----
             shut.GetComponent<Collider2D>().enabled = false;
@@ -172,6 +195,7 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Place(houseOutside);
             yield return Walk(houseInside, "in at the side door");
             Assert.That(house.IsInside, Is.True, "he is in the keepers' house");
+            yield return Plate("15-walk-4-in-at-the-side-door");
             Assert.That(house.Level, Is.Zero);
             InteriorFootprint ground = house.FootprintFor(0);
             yield return Follow(FindPath(house, at => InSittingRoom(ground.WorldToModel(at), Deeper)), "into the sitting room");
@@ -210,7 +234,6 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.That(house.IsInside, Is.False, "he has left the house");
 
             // ---- the tower's ground room ----
-            DoorPoints(tower, out Vector2 towerOutside, out Vector2 towerInside);
             yield return Place(towerOutside);
             yield return Walk(towerInside, "in at the tower door");
             Assert.That(tower.IsInside, Is.True, "he is in the tower");
@@ -230,25 +253,63 @@ namespace HiddenHarbours.Tests.PlayMode
 
         const string TowerSpiralName = "SpiralStair";
 
-        /// <summary>Switch the station's solid part off and stand the prefab at its place, as the step would.</summary>
-        static BuildingInterior Stand(Transform station, string part, GameObject prefab)
+        const string KnockDoorName = "LightKeepersHouseDoor";
+        const float NightHour = 22f;
+
+        /// <summary>The station's part as the scene stands it: the walk-in prefab, the one child by that name.</summary>
+        static BuildingInterior Room(Transform station, string part, GameObject prefab)
         {
-            Transform solid = station.Find(part);
-            Assert.That(solid, Is.Not.Null, $"the station has its {part}");
-            Vector3 at = solid.position;
-            solid.gameObject.SetActive(false);
-            GameObject room = Object.Instantiate(prefab, at, Quaternion.identity, station);
-            room.name = part;
-            var interior = room.GetComponent<BuildingInterior>();
-            Assert.That(interior, Is.Not.Null, prefab.name + " is a room");
+            Transform[] named = station.Cast<Transform>().Where(t => t.name == part).ToArray();
+            Assert.That(named.Length, Is.EqualTo(1), $"the station stands one {part}");
+            var interior = named[0].GetComponent<BuildingInterior>();
+            Assert.That(interior, Is.Not.Null, $"the station's {part} is the walk-in {prefab.name}");
+            // (in Play the instance is no longer linked to its prefab: StPetersLightStationTests checks the source)
             return interior;
         }
 
-        IEnumerator SetHour(float hour)
+        /// <summary>A foot-clear route over the open ground between two points outside (a 0.2 m grid round them).</summary>
+        List<Vector2> FindOutdoorPath(Vector2 from, Vector2 to)
+        {
+            const float margin = 4f;
+            Vector2 min = Vector2.Min(from, to) - Vector2.one * margin, max = Vector2.Max(from, to) + Vector2.one * margin;
+            Vector2Int Key(Vector2 p) => new Vector2Int(Mathf.RoundToInt((p.x - min.x) / GridMetres), Mathf.RoundToInt((p.y - min.y) / GridMetres));
+            Vector2 At(Vector2Int k) => min + new Vector2(k.x, k.y) * GridMetres;
+            Vector2Int start = Key(from), goal = Key(to), end = Key(max);
+            var previous = new Dictionary<Vector2Int, Vector2Int> { { start, start } };
+            var queue = new Queue<Vector2Int>();
+            queue.Enqueue(start);
+            while (queue.Count > 0)
+            {
+                Vector2Int here = queue.Dequeue();
+                if (Vector2.Distance(At(here), to) < GridMetres * 1.5f && Clear(At(here), to))
+                {
+                    var path = new List<Vector2> { to };
+                    for (Vector2Int p = here; p != start; p = previous[p]) path.Add(At(p));
+                    path.Reverse();
+                    return path;
+                }
+                for (int dx = -1; dx <= 1; dx++)
+                    for (int dy = -1; dy <= 1; dy++)
+                    {
+                        Vector2Int next = here + new Vector2Int(dx, dy);
+                        if (next.x < 0 || next.y < 0 || next.x > end.x || next.y > end.y || previous.ContainsKey(next)) continue;
+                        Vector2 from2 = here == start ? from : At(here);
+                        if (!Clear(from2, At(next))) continue;
+                        previous.Add(next, here);
+                        queue.Enqueue(next);
+                    }
+            }
+            Assert.Fail($"no foot-clear way on the ground from {from} to the keepers' side door at {to} " +
+                        $"({previous.Count} points reached; at the door: " +
+                        string.Join(", ", Physics2D.OverlapCircleAll(to + _footOffset, _radius + GridMetres).Where(Solid).Select(c => c.name)) + ")");
+            return null;
+        }
+
+        IEnumerator SetHour(float hour, int day = 1)
         {
             Assert.That(GameServices.Clock, Is.Not.Null, "the region's clock");
             Assert.That(GameServices.Config, Is.Not.Null, "the region's config");
-            GameServices.Clock.SeekTo((1.0 + hour / 24.0) * GameServices.Config.SecondsPerDay);
+            GameServices.Clock.SeekTo((day + hour / 24.0) * GameServices.Config.SecondsPerDay);
             float wait = 1.2f;
             while (wait > 0f) { yield return null; wait -= Time.unscaledDeltaTime; }
             Assert.That(GameServices.Clock.HourOfDay, Is.EqualTo(hour).Within(0.5f));
