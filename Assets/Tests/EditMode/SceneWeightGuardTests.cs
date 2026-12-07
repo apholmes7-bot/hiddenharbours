@@ -162,7 +162,7 @@ namespace HiddenHarbours.Tests.EditMode
         public void StPetersPlantField_RetiresTheMeasuredRootsWithoutSavingItsChunks()
         {
             var weight = MeasureFile("Assets/_Project/Scenes/StPeters.unity");
-            const long MeasuredStPetersSceneBytes = 5_544_453;
+            const long MeasuredStPetersSceneBytes = 5_518_876;
             const long SharedSceneHeadroomBytes = 64L * 1024;
             const long MinimumPopulatedSceneBytes = 4_500_000;
             // 5,259,646 after PR 5p's plant retirement; 4,792,419 after K0 retired the 186 atlas deck tiles, 467,309 bytes;
@@ -210,9 +210,11 @@ namespace HiddenHarbours.Tests.EditMode
             // root): 25,564 bytes lighter again, re-measured from the applied scene file.
             // 5,544,453 after merging main (main's scene 5,303,150, 3,475 bytes lighter than the 5,306,625 above) and
             // re-applying the same 94 decals to it: 241,303 bytes of growth, re-measured from the applied scene file.
+            // 5,518,876 after the growth was kept out from under the drawn cliff faces (84 decals, 254 documents under
+            // the root; 215,726 bytes of growth over main's 5,303,150), re-measured from the applied scene file.
             // Main's data/water edits move this shared file by tens of bytes per merge. Allow 64 KiB
             // above the measured retirement. The 4.5 MB floor rejects a truncated scene; names prove
-            // retirement. It sits about 1,044 KB below the measured weight.
+            // retirement. It sits about 1,019 KB below the measured weight.
             Assert.LessOrEqual(weight.Bytes, MeasuredStPetersSceneBytes + SharedSceneHeadroomBytes,
                 "the named plant retirement must retain its saving with shared-scene headroom");
             Assert.Greater(weight.Bytes, MinimumPopulatedSceneBytes, "the remaining scene must stay populated");

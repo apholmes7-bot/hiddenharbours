@@ -44,6 +44,69 @@ namespace HiddenHarbours.App.Editor
             public Func<Vector2, string> Ground;
             /// <summary>Where the region's own shore plants stand (<see cref="StPetersShorePlants.Scatter"/>).</summary>
             public List<Vector2> Plants = new List<Vector2>();
+            /// <summary>The live cliff faces as the scene draws them (<see cref="DrawnCliffFaces"/>).</summary>
+            public List<Vector2[]> Faces = new List<Vector2[]>();
+        }
+
+        // The faces read from one version of the scene file, so the tests' repeated loads open it once.
+        static (DateTime written, long length, List<Vector2[]> faces) _facesRead;
+
+        /// <summary>
+        /// <b>The cliff faces as they are DRAWN</b>: for every live <see cref="CliffWallSurface"/> chunk in StPeters.unity,
+        /// the ground from its brow down to its drawn toe, the toe pushed out by the region's rough-edges jag exactly as
+        /// the chunk's face blocker stands it (<see cref="CliffWallSurface.DrawnToe"/>, <see cref="CliffWallGeometry.FacePieces"/>).
+        /// The growth sorts under the face, so a site in here would be drawn under rock. The jag reads the kit's profile
+        /// and the chunk's own run, which only the built chunk knows, so the scene is opened alongside whatever is open,
+        /// read and closed again unsaved (left open if it already was).
+        /// </summary>
+        public static List<Vector2[]> DrawnCliffFaces()
+        {
+            var file = new FileInfo(ScenePath);
+            if (_facesRead.faces != null && _facesRead.written == file.LastWriteTimeUtc && _facesRead.length == file.Length)
+                return _facesRead.faces;
+
+            Scene scene = SceneManager.GetSceneByPath(ScenePath);
+            bool opened = !scene.IsValid() || !scene.isLoaded;
+            if (opened) scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene(ScenePath, UnityEditor.SceneManagement.OpenSceneMode.Additive);
+            var faces = new List<Vector2[]>();
+            try
+            {
+                var chunks = new List<HiddenHarbours.Art.CliffWallSurface>();
+                foreach (GameObject root in scene.GetRootGameObjects())
+                    chunks.AddRange(root.GetComponentsInChildren<HiddenHarbours.Art.CliffWallSurface>(false));
+                foreach (HiddenHarbours.Art.CliffWallSurface c in chunks.Where(c => c.enabled)
+                             .OrderBy(c => c.transform.position.x).ThenBy(c => c.transform.position.y))
+                {
+                    IReadOnlyList<Vector2> brow = c.BrowPlan;
+                    Vector2[] toe = c.DrawnToe();
+                    int n = Mathf.Min(brow.Count, toe.Length);
+                    for (int s = 0; s + 1 < n; s++)
+                        faces.AddRange(HiddenHarbours.Art.CliffWallGeometry.FacePieces(brow[s], brow[s + 1], toe[s + 1], toe[s]));
+                }
+            }
+            finally
+            {
+                if (opened) UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene, true);
+            }
+            if (faces.Count == 0) throw new Refusal($"{ShoreGrowthStep}: {ScenePath} has no live cliff face to keep the growth off.");
+            _facesRead = (file.LastWriteTimeUtc, file.Length, faces);
+            return faces;
+        }
+
+        /// <summary>True when <paramref name="p"/> lies inside any of <paramref name="faces"/> (even-odd per piece).</summary>
+        public static bool UnderAFace(IReadOnlyList<Vector2[]> faces, Vector2 p)
+        {
+            foreach (Vector2[] poly in faces)
+            {
+                bool inside = false;
+                for (int i = 0, j = poly.Length - 1; i < poly.Length; j = i++)
+                {
+                    Vector2 a = poly[i], b = poly[j];
+                    if ((a.y > p.y) != (b.y > p.y) && p.x < (b.x - a.x) * (p.y - a.y) / (b.y - a.y) + a.x) inside = !inside;
+                }
+                if (inside) return true;
+            }
+            return false;
         }
 
         /// <summary>
@@ -143,15 +206,18 @@ namespace HiddenHarbours.App.Editor
                              ?? throw new Refusal($"{ShoreGrowthStep}: {StPetersTerrainPlan.SeabedPath} is not imported.");
             inputs.Ground = PaintedGround.StPeters(inputs.Terrain).At;
             inputs.Plants = StPetersShorePlants.Scatter(inputs.Terrain).Select(p => p.Position).ToList();
+            inputs.Faces = DrawnCliffFaces();
             return inputs;
         }
 
-        /// <summary>The plan over the loaded inputs, kept off the shore's own clearings.</summary>
+        /// <summary>The plan over the loaded inputs, kept off the shore's own clearings and out from under the drawn
+        /// cliff faces (a site's centre under the rock it sorts beneath would be a picture nobody sees).</summary>
         public static List<StPetersShoreGrowth.Site> PlanShoreGrowth(ShoreGrowthInputs inputs)
         {
             Func<Vector2, bool> clearOfPlants = ClearOfPoints(inputs.Plants, inputs.Scatter.ShorePlantClearanceMetres);
+            List<Vector2[]> faces = inputs.Faces ?? new List<Vector2[]>();
             return StPetersShoreGrowth.Plan(inputs.Walls, inputs.Terrain, inputs.Decals, inputs.Scatter,
-                p => StPetersShorePlants.IsPlantableShore(p) && clearOfPlants(p), inputs.Ground);
+                p => StPetersShorePlants.IsPlantableShore(p) && clearOfPlants(p) && !UnderAFace(faces, p), inputs.Ground);
         }
 
         /// <summary>A test that a point lies at least <paramref name="clearance"/> from every one of

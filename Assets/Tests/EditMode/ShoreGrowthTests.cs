@@ -509,5 +509,27 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.Greater(weed.Count(s => s.PieceId.EndsWith("_drape") || s.PieceId.EndsWith("_clump")),
                 weed.Count(s => s.PieceId.EndsWith("_sprig") || s.PieceId.EndsWith("_tuft")), "rockweed is mostly the large pictures that read");
         }
+
+        [Test]
+        public void StPeters_NoPieceStands_UnderACliffFace_AsTheSceneDrawsIt()
+        {
+            // The growth sorts under the cliff faces, so a site inside a drawn face (brow to the jagged drawn toe, the
+            // face blocker's own outline) would be a picture under rock. The faces are read from the scene's live chunks.
+            var inputs = StPetersLayerRefresh.LoadShoreGrowthInputs();
+            Assert.Greater(inputs.Faces.Count, 100, "too few drawn face pieces read to prove anything");
+            var sites = StPetersLayerRefresh.PlanShoreGrowth(inputs);
+            Assert.Greater(sites.Count, 0);
+            foreach (var s in sites)
+                Assert.IsFalse(StPetersLayerRefresh.UnderAFace(inputs.Faces, s.At), $"{s.Name} at {s.At} stands under a drawn cliff face");
+        }
+
+        [Test]
+        public void UnderAFace_IsInsideThePiece_AndOutsideItsEdge()
+        {
+            var square = new List<Vector2[]> { new[] { new Vector2(0, 0), new Vector2(2, 0), new Vector2(2, 2), new Vector2(0, 2) } };
+            Assert.IsTrue(StPetersLayerRefresh.UnderAFace(square, new Vector2(1, 1)));
+            Assert.IsFalse(StPetersLayerRefresh.UnderAFace(square, new Vector2(2.1f, 1)));
+            Assert.IsFalse(StPetersLayerRefresh.UnderAFace(square, new Vector2(1, -0.05f)));
+        }
     }
 }
