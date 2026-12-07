@@ -406,7 +406,14 @@
     const off = b.rB + 3.1;
     withCtx({ grp: 'station', tag: 'dwelling' }, () => { if (b.dwelling && !b.fam.dwelling) { const ox = -off - 1.5, oy = 0.9, Wd = 6.4, Ln = 8.2, fZ = 0.5; gableHouse(out, ox, oy, Wd, Ln, fZ, 3.7, 0.95, 'body', siTex, 'roof', { chimney: true });
       // dwellingDoorEast (metres along the east side wall from the house's middle, + away): the door and its step on that wall, not the front gable
-      if (b.dwDoorEast != null) { const dc = oy + b.dwDoorEast; hDoor(out, 'x', ox + Wd / 2, 1, dc, fZ, 1.0, 2.05, 'dwelling'); boxS(out, ox + Wd / 2, ox + Wd / 2 + 0.75, dc - 0.7, dc + 0.7, 0, fZ, 'wood', 0); }
+      // Seen straight on (facing 0) that wall is edge-on and the eave hides 0.3 m beside it, so what says 'door' from outside is
+      // what stands out from it: two steps up, a porch hood on two posts, and the door lamp hung under the hood's front corner.
+      if (b.dwDoorEast != null) { const dc = oy + b.dwDoorEast, xw = ox + Wd / 2, hz = fZ + 2.35;
+        hDoor(out, 'x', xw, 1, dc, fZ, 1.0, 2.05, 'dwelling');
+        boxS(out, xw, xw + 0.75, dc - 0.7, dc + 0.7, 0, fZ / 2, 'wood', 0); boxS(out, xw, xw + 0.4, dc - 0.7, dc + 0.7, fZ / 2, fZ, 'wood', 0);
+        boxS(out, xw, xw + 0.9, dc - 0.8, dc + 0.8, hz, hz + 0.12, 'roofM', 0);
+        for (const py of [dc - 0.7, dc + 0.7]) bar3(out, [xw + 0.82, py, 0], [xw + 0.82, py, hz], 0.05, 'trim', 1);
+        boxS(out, xw + 0.48, xw + 0.62, dc - 0.52, dc - 0.38, hz - 0.3, hz - 0.08, 'dark', 0, { em: 'lamp:door', emc: 'warm', tag: 'lamp.door', occ: false }); }
       else { hDoor(out, 'y', oy - Ln / 2, -1, ox + 1.2, fZ, 1.0, 2.05, 'dwelling'); boxS(out, ox + 0.6, ox + 1.8, oy - Ln / 2 - 0.75, oy - Ln / 2, 0, fZ, 'wood', 0); }
       hWin(out, 'y', oy - Ln / 2, -1, ox - 1.5, fZ + 1.0, 0.8, 1.15, 'dwelling'); hWin(out, 'y', oy - Ln / 2, -1, ox, fZ + 2.3 + 1.0, 0.7, 0.9, 'dwelling');
       hWin(out, 'x', ox + Wd / 2, 1, oy + 2.1, fZ + 1.0, 0.8, 1.15, 'dwelling'); hWin(out, 'x', ox - Wd / 2, -1, oy - 1.6, fZ + 1.0, 0.8, 1.15, 'dwelling'); hWin(out, 'x', ox - Wd / 2, -1, oy + 2.1, fZ + 1.0, 0.8, 1.15, 'dwelling'); } });

@@ -164545,7 +164545,7 @@ Transform:
   m_GameObject: {fileID: 1561848707}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.34, y: 0.25711504, z: 0}
+  m_LocalPosition: {x: -3.19, y: -0.03213938, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -164579,8 +164579,8 @@ MonoBehaviour:
   _sortingOrder: 32767
   _cameraDepthOffset: 0.1
   _castsShadows: 0
-  _lampHeightMeters: 2
-  _bloomLiftMetres: 1.5320889
+  _lampHeightMeters: 2.66
+  _bloomLiftMetres: 2.0376782
   _reachMetres: 3.4
   _originOffset: {x: 0, y: 0}
   _refreshHz: 20

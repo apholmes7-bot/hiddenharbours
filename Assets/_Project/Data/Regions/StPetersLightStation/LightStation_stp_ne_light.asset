@@ -29,7 +29,7 @@ MonoBehaviour:
   FlashGlowMetres: 3.6
   FlashIntensity: 1
   Colour: {r: 0.965, g: 0.839, b: 0.518, a: 1}
-  KeepersLampAt: {x: -3.34, y: 0.4, z: 2}
+  KeepersLampAt: {x: -3.19, y: -0.05, z: 2.66}
   KeepersLampReachMetres: 3.4
   BeamEdgeSoftness: 1
   BeamAngularSoftness: 0.95
