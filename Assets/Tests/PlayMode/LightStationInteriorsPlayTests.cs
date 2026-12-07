@@ -58,7 +58,7 @@ namespace HiddenHarbours.Tests.PlayMode
         SaveService _save;
         ISaveService _previousSave;
         string _previousPath;
-        float _timeScale, _radius;
+        float _timeScale, _captureBefore, _radius;
         Vector2 _footOffset;
         bool _loaded;
 
@@ -77,6 +77,7 @@ namespace HiddenHarbours.Tests.PlayMode
             _loaded = false;
             _plates.Clear();
             _timeScale = Time.timeScale;
+            _captureBefore = Time.captureDeltaTime;
             _residentBefore.Clear();
             foreach (GameObject root in PersistentRoots()) _residentBefore.Add(root);
             string run = System.Environment.GetEnvironmentVariable(SaveStore.TestRunSaveVariable);
@@ -113,6 +114,7 @@ namespace HiddenHarbours.Tests.PlayMode
             if (_save != null && _previousPath != null) _save.Open(_previousPath);
             GameServices.Save = _previousSave;
             Time.timeScale = _timeScale;
+            Time.captureDeltaTime = _captureBefore;
             _held = null;
             _walker = null;
             _save = null;
@@ -396,37 +398,59 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return null;
         }
 
+        // The walk closes its loop once a frame (the held input is read in Update) while the body moves once a physics
+        // step (FixedUpdate). On a slow runner one long frame runs several steps on the same held input, and the
+        // step after the release still runs on the last one, so he could coast past a 5 mm landing point by a
+        // centimetre or more. Each walk therefore runs lock-step, one frame per physics step, which makes the
+        // approach and the stop the same on every machine.
+        static float LockStep()
+        {
+            float before = Time.captureDeltaTime;
+            Time.captureDeltaTime = Time.fixedDeltaTime;
+            return before;
+        }
+
         IEnumerator Walk(Vector2 target, string why, float arrival = Arrive)
         {
-            float remaining = Vector2.Distance(_body.position, target) / 1.5f + 3f;
-            float stalled = 0f;
-            Vector2 checkpoint = _body.position;
-            while (Vector2.Distance(_body.position, target) > arrival && remaining > 0f)
+            float capture = LockStep();
+            try
             {
-                _held.Walk(Vector2.ClampMagnitude((target - _body.position) / 0.4f, 1f));
-                yield return null;
-                remaining -= Time.deltaTime;
-                stalled += Time.deltaTime;
-                if (stalled < StallSeconds) continue;
-                Assert.That(Vector2.Distance(checkpoint, _body.position), Is.GreaterThan(Arrive),
-                    $"{why}: blocked at {_body.position}, aiming for {target}");
-                checkpoint = _body.position;
-                stalled = 0f;
+                float remaining = Vector2.Distance(_body.position, target) / 1.5f + 3f;
+                float stalled = 0f;
+                Vector2 checkpoint = _body.position;
+                while (Vector2.Distance(_body.position, target) > arrival && remaining > 0f)
+                {
+                    _held.Walk(Vector2.ClampMagnitude((target - _body.position) / 0.4f, 1f));
+                    yield return null;
+                    remaining -= Time.deltaTime;
+                    stalled += Time.deltaTime;
+                    if (stalled < StallSeconds) continue;
+                    Assert.That(Vector2.Distance(checkpoint, _body.position), Is.GreaterThan(Arrive),
+                        $"{why}: blocked at {_body.position}, aiming for {target}");
+                    checkpoint = _body.position;
+                    stalled = 0f;
+                }
+                yield return Settle();
+                Assert.That(Vector2.Distance(_body.position, target), Is.LessThanOrEqualTo(arrival * 1.5f), why);
             }
-            yield return Settle();
-            Assert.That(Vector2.Distance(_body.position, target), Is.LessThanOrEqualTo(arrival * 1.5f), why);
+            finally { Time.captureDeltaTime = capture; }
         }
 
         /// <summary>Hold the walk toward a point for a while whether or not he gets there (the shut door).</summary>
         IEnumerator Push(Vector2 target, float seconds)
         {
-            while (seconds > 0f)
+            float capture = LockStep();
+            try
             {
-                _held.Walk(Vector2.ClampMagnitude((target - _body.position) / 0.4f, 1f));
-                yield return null;
-                seconds -= Time.deltaTime;
+                while (seconds > 0f)
+                {
+                    _held.Walk(Vector2.ClampMagnitude((target - _body.position) / 0.4f, 1f));
+                    yield return null;
+                    seconds -= Time.deltaTime;
+                }
+                yield return Settle();
             }
-            yield return Settle();
+            finally { Time.captureDeltaTime = capture; }
         }
 
         IEnumerator PressStair(InteriorStair stair, BuildingInterior building)
