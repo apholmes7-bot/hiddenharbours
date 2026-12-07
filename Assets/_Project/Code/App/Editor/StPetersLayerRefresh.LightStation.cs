@@ -40,6 +40,12 @@ namespace HiddenHarbours.App.Editor
             [Serializable] public sealed class Part
             {
                 public string name; public string sprite; public Xy pivot; public Xy offsetMetres; public Plan[] footprints;
+
+                /// <summary>The door the rig drew on a part, as its threshold from the part's ground centre (drawn
+                /// metres): the keepers' house's side door on its east wall. Absent on a part with no door to use.</summary>
+                public Xy doorMetres;
+
+                public bool HasDoor => doorMetres.x != 0f || doorMetres.y != 0f;
             }
             [Serializable] public sealed class Lantern { public float focalMetres, riseMetres, galleryRiseMetres, apexRiseMetres; }
 
