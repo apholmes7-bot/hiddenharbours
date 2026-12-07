@@ -15,44 +15,70 @@ MonoBehaviour:
   Id: scatter.stp_cliff_foot_growth
   RegionId: region.st_peters
   Seed: 1663
-  CellMetres: 1.1
+  CellMetres: 0.85
   CellJitter: 0.45
   ToeReach: 0.75
   ToeSampleMetres: 0.25
   MaxSeawardUpScreen: 0.35
-  SeawardMetres: {x: 0.1, y: 1.8}
+  SeawardMetres: {x: 0.05, y: 1.2}
   AlongJitterMetres: 0.5
   PatchMetres: 6
-  BareShare: 0.3
-  SatelliteChance: 0.5
+  BareShare: 0.25
+  SatelliteChance: 0.6
   SatelliteMetres: {x: 0.45, y: 0.95}
-  MinSpacingMetres: 0.55
+  MinSpacingMetres: 0.5
   Bands:
   - Kind: mussel
     MinElevation: -2.2
-    MaxElevation: -0.6
+    MaxElevation: -1.85
     Weight: 3
+    Grounds:
+    - Shelf
+    - Shingle
+    - Talus
+    - Ledge
+    - Irishmoss
   - Kind: rockweed
-    MinElevation: -1.9
-    MaxElevation: 1.2
+    MinElevation: -1.85
+    MaxElevation: -0.9
     Weight: 4
+    Grounds:
+    - Shelf
+    - Shingle
+    - Talus
+    - Ledge
+    - Irishmoss
   - Kind: barnacle
-    MinElevation: 0.4
-    MaxElevation: 2.2
+    MinElevation: -0.9
+    MaxElevation: 2
     Weight: 3
+    Grounds:
+    - Shelf
+    - Shingle
+    - Talus
+    - Ledge
+    - Rockweed
+    - Irishmoss
   - Kind: moss
-    MinElevation: 1.6
+    MinElevation: 2
     MaxElevation: 3.4
     Weight: 2
+    Grounds:
+    - Shelf
+    - Shingle
+    - Talus
+    - Ledge
+  GroundCheckInset: 0.25
+  ShorePlantClearanceMetres: 1.2
   Weights:
   - PieceId: decor.cliff_foot_barnacle_crust
-    Weight: 1
+    Weight: 2
   - PieceId: decor.cliff_foot_barnacle_patch
-    Weight: 2
-  - PieceId: decor.cliff_foot_barnacle_spot
     Weight: 3
-  - PieceId: decor.cliff_foot_barnacle_speck
+  - PieceId: decor.cliff_foot_barnacle_spot
     Weight: 2
+  - PieceId: decor.cliff_foot_barnacle_speck
+    Weight: 1
   - PieceId: decor.cliff_foot_moss_mat
     Weight: 1
   - PieceId: decor.cliff_foot_moss_cushion
@@ -60,7 +86,7 @@ MonoBehaviour:
   - PieceId: decor.cliff_foot_moss_tuft
     Weight: 3
   - PieceId: decor.cliff_foot_moss_fleck
-    Weight: 2
+    Weight: 1
   - PieceId: decor.cliff_foot_mussel_bed
     Weight: 1
   - PieceId: decor.cliff_foot_mussel_cluster
@@ -70,16 +96,21 @@ MonoBehaviour:
   - PieceId: decor.cliff_foot_mussel_few
     Weight: 2
   - PieceId: decor.cliff_foot_rockweed_drape
-    Weight: 1
+    Weight: 4
   - PieceId: decor.cliff_foot_rockweed_clump
-    Weight: 2
-  - PieceId: decor.cliff_foot_rockweed_tuft
     Weight: 3
+  - PieceId: decor.cliff_foot_rockweed_tuft
+    Weight: 1
   - PieceId: decor.cliff_foot_rockweed_sprig
-    Weight: 2
+    Weight: 1
   MirrorChance: 0.5
-  Why: 'St Peters'' cliff-foot growth (art draft 1663): barnacles highest, rockweed below them, mussels lowest, green
-    weed and moss at the top of the tide. Bands against this island''s own +-2.2 m tide (StPeters.asset), so the
-    flood covers mussels first and barnacles last and the ebb bares them in the same order; moss above 2.2 m stays
-    dry. One kind per 6 m patch where its band allows, so mussel beds and rockweed do not share a rock.
-    Only decals scatter: the 2 m tiles repeat visibly over a run.'
+  Why: 'St Peters'' cliff-foot growth (art draft 1663), zoned by the tide: mussels lowest (bared only near spring
+    low water), rockweed above them, barnacles from neap low water to 2 m, moss above. The bands do not
+    overlap, so a falling toe grows the three in order and the barnacles make a band above the weed. Against
+    this island''s own +-2.2 m tide (StPeters.asset): the flood covers mussels first and barnacles last, and the
+    ebb bares them in the same order. Every kind lies on rock only, under its whole picture (painted Shelf,
+    Shingle, Talus, Ledge, Irish moss), never on sand, marram or the flats; rockweed and mussels are also kept
+    off the painted rockweed canopy, where an olive frond on olive weed does not read, while the pale barnacles
+    may lie on it. Rockweed favours the large drape and clump pictures, barnacles the crust and patch, so the
+    small pieces that read as dots at 1x are rare. Moss grows from 2 m, which hardly a dressed toe
+    reaches, so it plants little or none here. Only decals scatter: the 2 m tiles repeat visibly over a run.'

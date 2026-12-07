@@ -76,6 +76,16 @@ namespace HiddenHarbours.World
         [Tooltip("Each kind's height band (m above datum) and its weight where bands overlap.")]
         public ShoreGrowthBand[] Bands = new ShoreGrowthBand[0];
 
+        [Tooltip("How far in from the picture's edge (share of its half-size, 0 the very edge, 1 the centre only) the " +
+                 "ground is checked at its four corners, besides its centre. Every point checked must be ground its " +
+                 "band allows.")]
+        [Range(0f, 1f)] public float GroundCheckInset = 0.25f;
+
+        [Tooltip("No piece stands within this distance (m, centre to centre) of one of the region's own shore plants " +
+                 "(kelp, wrack, sea lettuce): the growth lies on bare rock beside them and is never pasted over them. " +
+                 "0 ignores the plants.")]
+        [Min(0f)] public float ShorePlantClearanceMetres = 0f;
+
         [Tooltip("Each decal's weight within its kind (by ShoreGrowthDef id). A decal with no row is not scattered.")]
         public ShoreGrowthWeight[] Weights = new ShoreGrowthWeight[0];
 
@@ -105,7 +115,23 @@ namespace HiddenHarbours.World
         public float MaxElevation;
         public int Weight;
 
+        [Tooltip("The painted ground it may lie on, by the terrain's material names (Shelf, Shingle, Talus, Ledge, " +
+                 "Rockweed, Irishmoss, Sand, ...). The whole picture must lie on one of them, so a kind that needs rock " +
+                 "never lands on sand, and a kind is kept off a ground painted in its own colour, where it would not " +
+                 "read. Empty: any ground.")]
+        public string[] Grounds;
+
         public bool Holds(float elevation) => elevation >= MinElevation && elevation < MaxElevation;
+
+        /// <summary>Whether the band lets this kind lie on <paramref name="ground"/> (any ground when the band names none).</summary>
+        public bool AllowsGround(string ground)
+        {
+            if (Grounds == null || Grounds.Length == 0) return true;
+            if (string.IsNullOrEmpty(ground)) return false;
+            foreach (string g in Grounds)
+                if (string.Equals(g, ground, StringComparison.OrdinalIgnoreCase)) return true;
+            return false;
+        }
     }
 
     /// <summary>One decal's weight within its kind.</summary>

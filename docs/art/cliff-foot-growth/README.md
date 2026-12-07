@@ -9,7 +9,15 @@ rock it covers. P3 Living Working Coast. This folder is the **source** (the draw
 script and copy them across to change a picture). One `ShoreGrowthDef` record per piece is in
 `Assets/_Project/Data/Decor/CliffFootGrowth/` (written from the contract by `ShoreGrowthDefBuilder`), and the scatter's
 tunables are `ShoreGrowthScatter_StPetersCliffFoot.asset` beside them. The St Peters layer-refresh step `ShoreGrowth`
-plans where the decals would lie along the live cliff toes; it has been run as a dry run only.
+plans where the decals lie along the live cliff toes, and it is applied to `StPeters.unity` (root `StPetersShoreGrowth`).
+
+**How the scatter is tuned (all in the scatter asset).** The kinds are zoned by the tide in bands that do not overlap:
+mussels lowest, rockweed above them, barnacles from neap low water up, moss at the top. Each band names the painted
+grounds it may lie on (`Grounds`, the terrain's material names); the ground is checked under the picture's centre and
+four inset corners (`GroundCheckInset`), so no piece lies on sand, dune or the flats. Rockweed and mussels are kept off
+the painted rockweed canopy, where an olive frond on olive weed does not read. No piece stands within
+`ShorePlantClearanceMetres` of the region's own shore plants. Variant weights favour the large rockweed and barnacle
+pictures; the smallest ones read as dots at 1x.
 
 ## The look, and how it matches the floor
 

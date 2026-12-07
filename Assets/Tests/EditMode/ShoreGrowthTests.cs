@@ -356,5 +356,130 @@ namespace HiddenHarbours.Tests.EditMode
                 StPetersLayerRefresh.PlanShoreGrowth(StPetersLayerRefresh.LoadShoreGrowthInputs()), sprites, material);
             Assert.AreEqual(after, again.ApplyTo(after), "a second run changes nothing");
         }
+
+        // =========================================================================================
+        //  the scatter, applied: the committed scene is the plan
+        // =========================================================================================
+
+        [Test]
+        public void TheCommittedScene_HoldsTheGrowth_SoTheStepPlansNothing()
+        {
+            string text = File.ReadAllText(StPetersLayerRefresh.ScenePath);
+            StringAssert.Contains("m_Name: " + StPetersLayerRefresh.ShoreGrowthRootName + "\n", text, "the growth is applied");
+            var inputs = StPetersLayerRefresh.LoadShoreGrowthInputs();
+            var sites = StPetersLayerRefresh.PlanShoreGrowth(inputs);
+            var patch = StPetersLayerRefresh.ShoreGrowth(StPetersLayerRefresh.SceneYaml.Parse(text), sites,
+                StPetersLayerRefresh.ShoreGrowthSprites(inputs), new StPetersLayerRefresh.EditorKeySceneAssets().SpriteMaterial);
+            Assert.IsTrue(patch.IsEmpty, "the committed scene is what the step writes: " + patch.Summary());
+            var scene = StPetersLayerRefresh.SceneYaml.Parse(text);
+            var root = scene.RootNamed(StPetersLayerRefresh.ShoreGrowthRootName);
+            Assert.AreEqual(2 + 3 * sites.Count, scene.SubtreeOf(root.FileId).Count, "a root, its transform, and three documents per piece");
+            foreach (var s in sites) StringAssert.Contains("  m_Name: " + s.Name + "\n", text);
+        }
+
+        // =========================================================================================
+        //  the tuning rules: the ground under the picture, and the seed
+        // =========================================================================================
+
+        /// <summary>The terrain's soft grounds: sand, dune, the flats and the muds. No growth here lies on any of them.</summary>
+        static readonly string[] SoftGrounds = { "Sand", "Marram", "Ripple", "Foreshore", "Silt", "Mud", "Marsh", "Sedge", "Grass", "Lawn", "Dirt", "Path", "None" };
+
+        static ShoreGrowthScatterDef GroundTuning(int seed)
+        {
+            var t = Tuning(seed);
+            var rock = new[] { "Talus", "Ledge" };
+            for (int i = 0; i < t.Bands.Length; i++) t.Bands[i].Grounds = rock;
+            return t;
+        }
+
+        /// <summary>Sand to the west of x = 30, rock (Talus) to the east, with a sand pocket inside the rock.</summary>
+        static string SandThenRock(Vector2 p) =>
+            p.x < 30f || (p.x > 52f && p.x < 56f) ? "Sand" : "Talus";
+
+        [Test]
+        public void Plan_NeverLaysAPictureOnGround_ItsBandForbids_AnywhereUnderThePicture()
+        {
+            var t = GroundTuning(7);
+            var ground = new SlopeTerrain { Top = 1.8f, PerMetre = 1.4f };
+            try
+            {
+                var free = StPetersShoreGrowth.Plan(StraightToe(), ground, Decals(t), t, null);
+                Assert.Greater(free.Count(s => s.At.x < 30f), 0, "without the rule the sand is dressed: the test can fail");
+                var sites = StPetersShoreGrowth.Plan(StraightToe(), ground, Decals(t), t, null, SandThenRock);
+                Assert.Greater(sites.Count, 4, "the rock is dressed");
+                foreach (var s in sites)
+                {
+                    Assert.AreEqual("Talus", s.Ground, s.Name);
+                    foreach (Vector2 p in StPetersShoreGrowth.FootprintProbes(s.At, s.SizeMetres, t.GroundCheckInset))
+                        Assert.AreEqual("Talus", SandThenRock(p), $"{s.Name}: a corner of its picture lies on sand at {p}");
+                }
+            }
+            finally { Object.DestroyImmediate(t); }
+        }
+
+        [Test]
+        public void Plan_WithTheGroundRule_IsTheSamePatch_PlannedTwice_AndADifferentOne_OnAnotherSeed()
+        {
+            var t = GroundTuning(1663); var other = GroundTuning(1664);
+            var ground = new SlopeTerrain { Top = 1.8f, PerMetre = 1.4f };
+            try
+            {
+                string a = StPetersShoreGrowth.Describe(StPetersShoreGrowth.Plan(StraightToe(), ground, Decals(t), t, null, SandThenRock));
+                string b = StPetersShoreGrowth.Describe(StPetersShoreGrowth.Plan(StraightToe(), ground, Decals(t), t, null, SandThenRock));
+                string c = StPetersShoreGrowth.Describe(StPetersShoreGrowth.Plan(StraightToe(), ground, Decals(other), other, null, SandThenRock));
+                Assert.IsNotEmpty(a);
+                Assert.AreEqual(a, b, "planned twice, the same patch");
+                Assert.AreNotEqual(a, c, "the seed deals the scatter");
+            }
+            finally { Object.DestroyImmediate(t); Object.DestroyImmediate(other); }
+        }
+
+        [Test]
+        public void StPetersScatter_ZonesTheKindsByTheTide_OnRockOnly_AndKeepsWeedOffItsOwnColour()
+        {
+            var t = AssetDatabase.LoadAssetAtPath<ShoreGrowthScatterDef>(StPetersLayerRefresh.ShoreGrowthScatterPath);
+            var order = new[] { "mussel", "rockweed", "barnacle", "moss" };
+            var bands = order.Select(k => t.Bands.Single(b => b.Kind == k)).ToArray();
+            for (int i = 1; i < bands.Length; i++)
+                Assert.LessOrEqual(bands[i - 1].MaxElevation, bands[i].MinElevation,
+                    $"{bands[i - 1].Kind} lies below {bands[i].Kind} and does not overlap it, so a falling toe grows them in order");
+            foreach (var b in t.Bands)
+            {
+                Assert.IsNotNull(b.Grounds, b.Kind); Assert.IsNotEmpty(b.Grounds, b.Kind + " names the rock it lies on");
+                foreach (string g in b.Grounds)
+                {
+                    CollectionAssert.Contains(TerrainSplatBrush.MaterialNames, g, b.Kind + ": a ground the terrain paints");
+                    CollectionAssert.DoesNotContain(SoftGrounds, g, b.Kind + " never lies on soft ground");
+                }
+            }
+            foreach (string k in new[] { "rockweed", "mussel" })
+                CollectionAssert.DoesNotContain(t.Bands.Single(b => b.Kind == k).Grounds, "Rockweed",
+                    k + " is kept off the painted rockweed canopy (an olive frond on olive weed does not read; mussels and rockweed do not share a rock)");
+            Assert.Greater(t.ShorePlantClearanceMetres, 0f, "the growth keeps off the region's own shore plants");
+        }
+
+        [Test]
+        public void StPeters_NoPieceLiesOnSand_AndNoneOverAShorePlant()
+        {
+            var inputs = StPetersLayerRefresh.LoadShoreGrowthInputs();
+            var sites = StPetersLayerRefresh.PlanShoreGrowth(inputs);
+            Assert.Greater(sites.Count, 0);
+            foreach (var s in sites)
+            {
+                foreach (Vector2 p in StPetersShoreGrowth.FootprintProbes(s.At, s.SizeMetres, inputs.Scatter.GroundCheckInset))
+                {
+                    string g = inputs.Ground(p);
+                    CollectionAssert.DoesNotContain(SoftGrounds, g, $"{s.Name}: part of its picture lies on {g} at {p}");
+                    Assert.IsTrue(StPetersShoreGrowth.BandAllowsGround(inputs.Scatter, s.Kind, s.Elevation, g), $"{s.Name} on {g}");
+                }
+                foreach (Vector2 q in inputs.Plants)
+                    Assert.GreaterOrEqual(Vector2.Distance(s.At, q), inputs.Scatter.ShorePlantClearanceMetres - 1e-4f, $"{s.Name} over a shore plant at {q}");
+            }
+            // The tuning's aims: barnacles a band of their own above the weed, and rockweed mostly the large pictures.
+            Assert.GreaterOrEqual(sites.Count(s => s.Kind == "barnacle"), 15, "barnacles make a band, not a couple of specks");
+            var weed = sites.Where(s => s.Kind == "rockweed").ToList();
+            Assert.Greater(weed.Count(s => s.PieceId.EndsWith("_drape") || s.PieceId.EndsWith("_clump")),
+                weed.Count(s => s.PieceId.EndsWith("_sprig") || s.PieceId.EndsWith("_tuft")), "rockweed is mostly the large pictures that read");
+        }
     }
 }

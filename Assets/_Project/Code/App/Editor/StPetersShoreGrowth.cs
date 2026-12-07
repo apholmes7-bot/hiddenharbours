@@ -59,6 +59,8 @@ namespace HiddenHarbours.App.Editor
             public string WallId;
             public Vector2 At;
             public float Elevation;
+            /// <summary>The painted ground under the picture's centre, or null when planned without a ground rule.</summary>
+            public string Ground;
             public bool FlipX;
             public Vector2 SizeMetres;
             public bool Satellite;
@@ -93,7 +95,16 @@ namespace HiddenHarbours.App.Editor
         /// shore's own clearings: berth, dock, crossing); null keeps every point.
         /// </summary>
         public static List<Site> Plan(IReadOnlyList<WallToe> walls, ITidalTerrain terrain, IReadOnlyList<Decal> decals,
-            ShoreGrowthScatterDef t, Func<Vector2, bool> clear)
+            ShoreGrowthScatterDef t, Func<Vector2, bool> clear) => Plan(walls, terrain, decals, t, clear, null);
+
+        /// <summary>
+        /// As above, with <paramref name="groundAt"/> naming the painted ground at a point (the terrain's material
+        /// name, e.g. "Talus" or "Sand"). A kind lies only on the grounds its band allows
+        /// (<see cref="ShoreGrowthBand.Grounds"/>), checked under the picture's centre and its four inset corners.
+        /// Null skips the ground rule.
+        /// </summary>
+        public static List<Site> Plan(IReadOnlyList<WallToe> walls, ITidalTerrain terrain, IReadOnlyList<Decal> decals,
+            ShoreGrowthScatterDef t, Func<Vector2, bool> clear, Func<Vector2, string> groundAt)
         {
             var sites = new List<Site>();
             if (walls == null || terrain == null || decals == null || t == null) return sites;
@@ -135,7 +146,7 @@ namespace HiddenHarbours.App.Editor
                 // One kind per patch, where its band allows: beds come whole, and mussels and rockweed do not share a rock.
                 float kindRoll = Roll(t.Seed, px, py, StreamKind);
                 if (!TryPlace(at, cx, cy, false, kindRoll, StreamPiece, StreamMirror, s, terrain, decals, t, clear,
-                        taken, spacing, bucket, sites, out Site first))
+                        groundAt, taken, spacing, bucket, sites, out Site first))
                     continue;
 
                 if (Roll(t.Seed, cx, cy, StreamSatellite) >= t.SatelliteChance) continue;
@@ -143,7 +154,7 @@ namespace HiddenHarbours.App.Editor
                 float radius = Mathf.Lerp(t.SatelliteMetres.x, t.SatelliteMetres.y, Roll(t.Seed, cx, cy, StreamSatRadius));
                 Vector2 sat = first.At + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * radius;
                 TryPlace(sat, cx, cy, true, kindRoll, StreamSatPiece, StreamSatMirror, s, terrain, decals, t, clear,
-                    taken, spacing, bucket, sites, out _);
+                    groundAt, taken, spacing, bucket, sites, out _);
             }
 
             for (int i = 0; i < sites.Count; i++) { var x = sites[i]; x.N = i; sites[i] = x; }
@@ -152,24 +163,27 @@ namespace HiddenHarbours.App.Editor
 
         static bool TryPlace(Vector2 at, int cx, int cy, bool satellite, float kindRoll, int pieceStream, int mirrorStream,
             ToeSample s, ITidalTerrain terrain, IReadOnlyList<Decal> decals, ShoreGrowthScatterDef t,
-            Func<Vector2, bool> clear, Dictionary<(int, int), List<Vector2>> taken, float spacing, float bucket,
-            List<Site> sites, out Site site)
+            Func<Vector2, bool> clear, Func<Vector2, string> groundAt, Dictionary<(int, int), List<Vector2>> taken,
+            float spacing, float bucket, List<Site> sites, out Site site)
         {
             site = default;
             // The kind is chosen from the ground under the unsnapped point; the snap moves it less than a texel.
             float e = terrain.ElevationAt(at);
-            string kind = PickKind(t, decals, e, kindRoll);
+            string ground = groundAt?.Invoke(at);
+            string kind = PickKind(t, decals, e, groundAt == null ? null : ground, kindRoll);
             if (kind == null) return false;
             Decal piece = PickPiece(decals, kind, Roll(t.Seed, cx, cy, pieceStream));
             if (piece == null) return false;
             Vector2 snapped = SnapToPixels(at, piece.SizePx);
             float snappedE = terrain.ElevationAt(snapped);
             if (!BandHolds(t, kind, snappedE)) return false;   // the snap must not carry it out of its band
+            if (groundAt != null && !FootprintOnGround(t, kind, snappedE, snapped, piece.SizeMetres, groundAt)) return false;
             if (clear != null && !clear(snapped)) return false;
             if (!SpacingClear(taken, snapped, spacing, bucket)) return false;
             site = new Site
             {
                 PieceId = piece.Id, Kind = kind, WallId = s.WallId, At = snapped, Elevation = snappedE,
+                Ground = groundAt?.Invoke(snapped),
                 FlipX = Roll(t.Seed, cx, cy, mirrorStream) < t.MirrorChance, SizeMetres = piece.SizeMetres,
                 Satellite = satellite, Seaward = s.Seaward, CellX = cx, CellY = cy,
             };
@@ -201,21 +215,27 @@ namespace HiddenHarbours.App.Editor
 
         /// <summary>The kind for ground at <paramref name="elevation"/>: drawn by weight among the bands that hold it and
         /// have a decal to scatter, or null where none does.</summary>
-        public static string PickKind(ShoreGrowthScatterDef t, IReadOnlyList<Decal> decals, float elevation, float roll)
+        public static string PickKind(ShoreGrowthScatterDef t, IReadOnlyList<Decal> decals, float elevation, float roll) =>
+            PickKind(t, decals, elevation, null, roll);
+
+        /// <summary>As above, among the bands that also allow <paramref name="ground"/> (null: the ground rule is off).</summary>
+        public static string PickKind(ShoreGrowthScatterDef t, IReadOnlyList<Decal> decals, float elevation, string ground, float roll)
         {
             if (t.Bands == null) return null;
+            bool Fits(ShoreGrowthBand b) => b.Weight > 0 && b.Holds(elevation) && HasDecal(decals, b.Kind) &&
+                                            (ground == null || b.AllowsGround(ground));
             int total = 0;
             foreach (var b in t.Bands)
-                if (b.Weight > 0 && b.Holds(elevation) && HasDecal(decals, b.Kind)) total += b.Weight;
+                if (Fits(b)) total += b.Weight;
             if (total <= 0) return null;
             float pick = roll * total;
             foreach (var b in t.Bands)
             {
-                if (b.Weight <= 0 || !b.Holds(elevation) || !HasDecal(decals, b.Kind)) continue;
+                if (!Fits(b)) continue;
                 if (pick < b.Weight) return b.Kind;
                 pick -= b.Weight;
             }
-            return t.Bands.Last(b => b.Weight > 0 && b.Holds(elevation) && HasDecal(decals, b.Kind)).Kind;
+            return t.Bands.Last(Fits).Kind;
         }
 
         /// <summary>Whether one of <paramref name="kind"/>'s bands holds ground at <paramref name="elevation"/>.</summary>
@@ -225,6 +245,37 @@ namespace HiddenHarbours.App.Editor
             foreach (var b in t.Bands)
                 if (b.Weight > 0 && b.Kind == kind && b.Holds(elevation)) return true;
             return false;
+        }
+
+        /// <summary>Whether a band of <paramref name="kind"/> holding <paramref name="elevation"/> lets it lie on
+        /// <paramref name="ground"/>.</summary>
+        public static bool BandAllowsGround(ShoreGrowthScatterDef t, string kind, float elevation, string ground)
+        {
+            if (t.Bands == null) return false;
+            foreach (var b in t.Bands)
+                if (b.Weight > 0 && b.Kind == kind && b.Holds(elevation) && b.AllowsGround(ground)) return true;
+            return false;
+        }
+
+        /// <summary>The points a picture's ground is checked at: its centre and its four corners, drawn in by
+        /// <see cref="ShoreGrowthScatterDef.GroundCheckInset"/>.</summary>
+        public static IEnumerable<Vector2> FootprintProbes(Vector2 centre, Vector2 sizeMetres, float inset)
+        {
+            Vector2 h = sizeMetres * 0.5f * (1f - Mathf.Clamp01(inset));
+            yield return centre;
+            yield return centre + new Vector2(-h.x, -h.y);
+            yield return centre + new Vector2(h.x, -h.y);
+            yield return centre + new Vector2(-h.x, h.y);
+            yield return centre + new Vector2(h.x, h.y);
+        }
+
+        /// <summary>Whether every probe of the picture lies on ground the kind's band allows.</summary>
+        public static bool FootprintOnGround(ShoreGrowthScatterDef t, string kind, float elevation, Vector2 centre,
+            Vector2 sizeMetres, Func<Vector2, string> groundAt)
+        {
+            foreach (Vector2 p in FootprintProbes(centre, sizeMetres, t.GroundCheckInset))
+                if (!BandAllowsGround(t, kind, elevation, groundAt(p))) return false;
+            return true;
         }
 
         static bool HasDecal(IReadOnlyList<Decal> decals, string kind)
@@ -307,6 +358,7 @@ namespace HiddenHarbours.App.Editor
                   .Append(s.At.y.ToString("0.#####", CultureInfo.InvariantCulture)).Append(") ground ")
                   .Append(s.Elevation.ToString("0.###", CultureInfo.InvariantCulture)).Append(" m, ")
                   .Append(s.PieceId).Append(s.FlipX ? " mirrored" : "").Append(s.Satellite ? " satellite" : "")
+                  .Append(s.Ground != null ? ", on " + s.Ground : "")
                   .Append(", wall ").Append(s.WallId).Append('\n');
             return sb.ToString();
         }

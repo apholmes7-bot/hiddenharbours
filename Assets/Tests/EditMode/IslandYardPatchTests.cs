@@ -97,10 +97,30 @@ namespace HiddenHarbours.Tests.EditMode
             }
         }
 
+        /// <summary>The committed scene without the layers a later step appended after the yard (the cliff-foot shore
+        /// growth): the yard step appends its documents and its root at the end, so it can only write the committed
+        /// text byte for byte on the scene as it stood when the yard was last.</summary>
+        private static string WithoutLaterLayers(string text)
+        {
+            var scene = StPetersLayerRefresh.SceneYaml.Parse(text);
+            if (!scene.Docs.Any(d => d.ClassId == 1 && d.Field("m_Name") == StPetersLayerRefresh.ShoreGrowthRootName)) return text;
+            var root = scene.RootNamed(StPetersLayerRefresh.ShoreGrowthRootName);
+            long tr = scene.TransformOf(root).FileId;
+            foreach (long id in scene.SubtreeOf(root.FileId))
+            {
+                string doc = scene.Get(id).Text + "\n";
+                Assert.AreEqual(1, Regex.Matches(text, Regex.Escape(doc)).Count);
+                text = text.Replace(doc, "");
+            }
+            string listed = "  - {fileID: " + tr + "}\n";
+            Assert.AreEqual(1, Regex.Matches(text, Regex.Escape(listed)).Count, "the growth root is listed once in SceneRoots");
+            return text.Replace(listed, "");
+        }
+
         [Test]
         public void OnASceneWithoutTheYard_TheStepAddsOnlyIt_ByteForByte_AndASecondRunChangesNothing()
         {
-            string committed = SceneText();
+            string committed = WithoutLaterLayers(SceneText());
             string before = WithoutTheYard(committed);
             var pieces = Pieces();
             var patch = StPetersLayerRefresh.IslandYard(StPetersLayerRefresh.SceneYaml.Parse(before), pieces);
