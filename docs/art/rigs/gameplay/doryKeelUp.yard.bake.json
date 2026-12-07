@@ -3,37 +3,37 @@
   "generatedBy": "tools/rig-recipes/dory-keel-up.mjs",
   "id": "prop.stp_whelps_dory_keel_up",
   "key": "doryKeelUp",
-  "rigVersion": "1.1.0",
+  "rigVersion": "1.2.0",
   "rigSha256Lf": {
     "docs/art/rigs/doryIsoRig.js": "914d04d167813dc9c4b64bcd58f2eaad779adea441879a087167c51f2d5f2027",
-    "docs/art/rigs/dory-keel-up-kit/doryKeelUpRig.js": "a760d969e3f28975f308941f3d34ec377ee09bcc28bcb280785f89f51cd72859"
+    "docs/art/rigs/dory-keel-up-kit/doryKeelUpRig.js": "ece926de42537ab4fe784b61a9c9353dd8e69bea0db23af9d7286103268c4278"
   },
-  "dir": 2,
-  "bowFaces": "W",
+  "dir": 3,
+  "bowFaces": "SW",
   "options": {
     "ground": false
   },
   "cell": {
-    "w": 162,
-    "h": 114,
+    "w": 160,
+    "h": 126,
     "pivot": [
-      81,
-      63
+      80,
+      75
     ]
   },
   "crop": [
-    8,
-    31
+    27,
+    14
   ],
   "sprite": {
     "file": "IslandYard_doryKeelUp.png",
-    "w": 145,
-    "h": 48,
+    "w": 112,
+    "h": 94,
     "pivotPx": [
-      73,
-      32
+      53,
+      61
     ],
     "ppu": 32,
-    "sha256": "750239725adab21b87287616de5bb285ad7c5b0ba7f544d70fd63d02f4db9b84"
+    "sha256": "9b0cb10477805de17be258be2c7db04de893b19df4546c6acb987b19cf6fc4a6"
   }
 }

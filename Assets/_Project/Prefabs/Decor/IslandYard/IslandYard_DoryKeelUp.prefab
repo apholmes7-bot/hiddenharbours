@@ -88,7 +88,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 4.53125, y: 1.5}
+  m_Size: {x: 3.5, y: 2.9375}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -149,27 +149,28 @@ PolygonCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.50344825, y: 0.33333334}
-    oldSize: {x: 4.53125, y: 1.5}
-    newSize: {x: 4.53125, y: 1.5}
+    pivot: {x: 0.4732143, y: 0.35106382}
+    oldSize: {x: 3.5, y: 2.9375}
+    newSize: {x: 3.5, y: 2.9375}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 0.57, y: -0.63}
-      - {x: 0.789, y: -0.621}
-      - {x: 1.733, y: -0.381}
-      - {x: 2.241, y: -0.233}
-      - {x: 2.241, y: 0.233}
-      - {x: 1.733, y: 0.381}
-      - {x: 0.67, y: 0.63}
-      - {x: -0.867, y: 0.629}
-      - {x: -1.769, y: 0.275}
-      - {x: -2.273, y: 0.046}
-      - {x: -2.273, y: -0.046}
-      - {x: -1.769, y: -0.275}
-      - {x: -0.952, y: -0.623}
-      - {x: -0.733, y: -0.629}
+    - - {x: 1.405, y: 0.151}
+      - {x: 1.525, y: 0.238}
+      - {x: 1.803, y: 0.44}
+      - {x: 1.817, y: 0.45}
+      - {x: 1.85, y: 0.86}
+      - {x: 1.338, y: 1.189}
+      - {x: 0.603, y: 1.139}
+      - {x: -1.568, y: -0.26}
+      - {x: -1.648, y: -0.994}
+      - {x: -1.546, y: -1.059}
+      - {x: -0.473, y: -1.028}
+      - {x: -0.455, y: -1.017}
+      - {x: -0.145, y: -0.834}
+      - {x: -0.031, y: -0.767}
+      - {x: -0.016, y: -0.759}
   m_UseDelaunayMesh: 1

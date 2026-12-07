@@ -22,8 +22,10 @@ namespace HiddenHarbours.App.Editor
     /// (<c>tools/rig-recipes/dory-keel-up.mjs</c>, recorded in <see cref="BakeRecordPath"/>); the footprint is the
     /// kit sidecar's collider (prop metres, +y her bow), turned to the baked facing the kit's own way
     /// (<see cref="SetPieceDef.ToWorld"/>) and put on screen (a metre north is <c>sin(40 degrees)</c> units up).
-    /// She sorts on her own pivot, amidships: baked broadside, her footprint is a level band on screen, so the one
-    /// line is right along her whole length.</para>
+    /// She sorts on her own pivot, amidships. Baked at the kit's three-quarter view (rig 1.2.0 <c>VIEWS.use</c>,
+    /// dir 3, bow SW toward the camera), her footprint runs on a slant on screen, so the one level line is right
+    /// at her middle and off toward her bow and stern ends (the broadside, dir 2, kept it level but read less as
+    /// a boat).</para>
     ///
     /// <para>No shadow component: the island yard's pieces carry none, and the bake leaves out the kit's painted
     /// shade, so nothing under her is painted either.</para>
@@ -48,8 +50,8 @@ namespace HiddenHarbours.App.Editor
         public static readonly Vector2 SiteAt = new Vector2(162.8f, -35.6f);
 
         public const string Why = "In the Whelps cottage's yard, on the mown grass in front of the house, south of its " +
-            "south-west wall and north of the path down to the footbridge, broadside to the camera with her bow to the " +
-            "west: the cottage's dory turned over on two cribs to dry and be mended, beside the house and out of the " +
+            "south-west wall and north of the path down to the footbridge, three-quarter to the camera with her bow to the " +
+            "south-west: the cottage's dory turned over on two cribs to dry and be mended, beside the house and out of the " +
             "cliff walk. (The first site, off the west wall, stood her in the pond's sedge at the water's edge.)";
 
         /// <summary>The bake record: what <c>dory-keel-up.mjs</c> wrote beside the sprite.</summary>
@@ -151,18 +153,28 @@ namespace HiddenHarbours.App.Editor
                 root = PrefabUtility.LoadPrefabContents(PrefabPath);
                 for (int i = root.transform.childCount - 1; i >= 0; i--)
                     UnityEngine.Object.DestroyImmediate(root.transform.GetChild(i).gameObject);
-                foreach (Component c in root.GetComponents<Component>().Where(c => !(c is Transform) && !(c is SpriteRenderer)).ToArray())
+                // Keep the one SpriteRenderer, YSortSprite and PolygonCollider2D in place (their file ids too, so a
+                // re-bake changes only what the art changed); anything else, and any extra copy, goes.
+                var keep = new HashSet<Component>
+                {
+                    root.GetComponent<SpriteRenderer>(), root.GetComponent<YSortSprite>(), root.GetComponent<PolygonCollider2D>(),
+                };
+                foreach (Component c in root.GetComponents<Component>().Where(c => !(c is Transform) && !keep.Contains(c)).ToArray())
                     UnityEngine.Object.DestroyImmediate(c);
-                foreach (Component c in root.GetComponents<SpriteRenderer>()) UnityEngine.Object.DestroyImmediate(c);
                 root.name = PrefabName;
             }
             else root = new GameObject(PrefabName);
 
-            var sr = root.AddComponent<SpriteRenderer>();
+            var sr = GetOrAdd<SpriteRenderer>(root);
             sr.sprite = AssetDatabase.LoadAllAssetsAtPath(SpritePath).OfType<Sprite>().FirstOrDefault()
                 ?? throw new InvalidOperationException("no sprite at " + SpritePath);
-            root.AddComponent<YSortSprite>().SortPivotYOffset = 0f;
-            var poly = root.AddComponent<PolygonCollider2D>();
+            sr.drawMode = SpriteDrawMode.Simple;
+            sr.size = sr.sprite.rect.size / sr.sprite.pixelsPerUnit;   // a kept renderer re-reads the re-baked size
+            sr.flipX = sr.flipY = false;
+            GetOrAdd<YSortSprite>(root).SortPivotYOffset = 0f;
+            var poly = GetOrAdd<PolygonCollider2D>(root);
+            poly.isTrigger = false;
+            poly.offset = Vector2.zero;
             poly.pathCount = 1;
             poly.SetPath(0, FootprintScreen(bake.dir));
 
@@ -171,6 +183,13 @@ namespace HiddenHarbours.App.Editor
             else UnityEngine.Object.DestroyImmediate(root);
             if (!ok || saved == null) throw new InvalidOperationException("could not save " + PrefabPath);
             return saved;
+        }
+
+        // Unity's own null test (an editor GetComponent can hand back a stand-in object that only compares null).
+        static T GetOrAdd<T>(GameObject go) where T : Component
+        {
+            T c = go.GetComponent<T>();
+            return c != null ? c : go.AddComponent<T>();
         }
 
         static void BuildSite(GameObject prefab)

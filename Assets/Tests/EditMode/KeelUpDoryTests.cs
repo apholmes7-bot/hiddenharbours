@@ -155,14 +155,29 @@ namespace HiddenHarbours.Tests.EditMode
             for (int i = 0; i < want.Length; i++)
                 Assert.That(Vector2.Distance(want[i], got[i]), Is.LessThan(1e-4f), $"point {i}");
 
-            // Baked broadside (her bow to the west): the footprint's long axis is east-west, so one level sort line
-            // through the pivot is right along her whole length; and it is the kit's 1.96 x 4.51 m footprint.
-            Assert.AreEqual(2, bake.dir);
-            float width = got.Max(p => p.x) - got.Min(p => p.x), depth = got.Max(p => p.y) - got.Min(p => p.y);
-            Assert.AreEqual(4.514f, width, 0.01f, "her length, east-west on screen");
-            Assert.AreEqual(1.96f * StPetersIslandYardBuilder.NorthToScreen, depth, 0.01f, "her beam, north-south foreshortened");
+            // Baked at the facing the kit names for placing (rig 1.2.0 VIEWS.use: dir 3, three-quarter, bow SW),
+            // and the footprint is the kit's 1.65 x 4.51 m one (beam x length, prop metres) before it is turned.
+            object kit = DeckSidecarJson.Parse(File.ReadAllText(StPetersKeelUpDoryBuilder.KitSidecarPath));
+            int use = Mathf.RoundToInt(DeckSidecarJson.Float(DeckSidecarJson.Member(DeckSidecarJson.Member(kit, "views"), "use")));
+            Assert.AreEqual(use, bake.dir, "the bake stands her at the kit's VIEWS.use facing");
+            Assert.AreEqual(3, bake.dir, "three-quarter, her bow to the south-west toward the camera");
+            Vector2[] plan = StPetersKeelUpDoryBuilder.FootprintPlan();
+            Assert.AreEqual(1.654f, plan.Max(p => p.x) - plan.Min(p => p.x), 0.01f, "her beam over the cribs");
+            Assert.AreEqual(4.513f, plan.Max(p => p.y) - plan.Min(p => p.y), 0.01f, "her length");
             Assert.That(got.Min(p => p.y), Is.LessThan(0f));
             Assert.That(got.Max(p => p.y), Is.GreaterThan(0f), "the sort line runs inside the footprint");
+            Assert.IsTrue(Inside(got, Vector2.zero), "her pivot, where she sorts, is inside her footprint");
+        }
+
+        /// <summary>Even-odd point in polygon.</summary>
+        static bool Inside(Vector2[] poly, Vector2 p)
+        {
+            bool inside = false;
+            for (int i = 0, j = poly.Length - 1; i < poly.Length; j = i++)
+                if ((poly[i].y > p.y) != (poly[j].y > p.y) &&
+                    p.x < (poly[j].x - poly[i].x) * (p.y - poly[i].y) / (poly[j].y - poly[i].y) + poly[i].x)
+                    inside = !inside;
+            return inside;
         }
 
         // ---- the site and its id -----------------------------------------------------------------------
