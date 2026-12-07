@@ -139,10 +139,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 28
-        height: 52
+        width: 30
+        height: 56
       alignment: 9
-      pivot: {x: 0.5, y: 0.13461539}
+      pivot: {x: 0.5, y: 0.125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,12 +159,12 @@ TextureImporter:
       name: SetPiece_nmc_lifeRingPost_1
       rect:
         serializedVersion: 2
-        x: 28
+        x: 30
         y: 0
-        width: 28
-        height: 52
+        width: 30
+        height: 56
       alignment: 9
-      pivot: {x: 0.32142857, y: 0.03846154}
+      pivot: {x: 0.33333334, y: 0.035714287}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -181,12 +181,12 @@ TextureImporter:
       name: SetPiece_nmc_lifeRingPost_2
       rect:
         serializedVersion: 2
-        x: 56
+        x: 60
         y: 0
-        width: 28
-        height: 52
+        width: 30
+        height: 56
       alignment: 9
-      pivot: {x: 0.071428575, y: 0.03846154}
+      pivot: {x: 0.06666667, y: 0.08928572}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +203,12 @@ TextureImporter:
       name: SetPiece_nmc_lifeRingPost_3
       rect:
         serializedVersion: 2
-        x: 84
+        x: 90
         y: 0
-        width: 28
-        height: 52
+        width: 30
+        height: 56
       alignment: 9
-      pivot: {x: 0.32142857, y: 0.115384616}
+      pivot: {x: 0.33333334, y: 0.16071428}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +225,12 @@ TextureImporter:
       name: SetPiece_nmc_lifeRingPost_4
       rect:
         serializedVersion: 2
-        x: 112
+        x: 120
         y: 0
-        width: 28
-        height: 52
+        width: 30
+        height: 56
       alignment: 9
-      pivot: {x: 0.5, y: 0.17307693}
+      pivot: {x: 0.5, y: 0.23214285}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +247,12 @@ TextureImporter:
       name: SetPiece_nmc_lifeRingPost_5
       rect:
         serializedVersion: 2
-        x: 140
+        x: 150
         y: 0
-        width: 28
-        height: 52
+        width: 30
+        height: 56
       alignment: 9
-      pivot: {x: 0.53571427, y: 0.115384616}
+      pivot: {x: 0.6666667, y: 0.16071428}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +269,12 @@ TextureImporter:
       name: SetPiece_nmc_lifeRingPost_6
       rect:
         serializedVersion: 2
-        x: 168
+        x: 180
         y: 0
-        width: 28
-        height: 52
+        width: 30
+        height: 56
       alignment: 9
-      pivot: {x: 0.32142857, y: 0.03846154}
+      pivot: {x: 0.46666667, y: 0.08928572}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +291,12 @@ TextureImporter:
       name: SetPiece_nmc_lifeRingPost_7
       rect:
         serializedVersion: 2
-        x: 196
+        x: 210
         y: 0
-        width: 28
-        height: 52
+        width: 30
+        height: 56
       alignment: 9
-      pivot: {x: 0.53571427, y: 0.03846154}
+      pivot: {x: 0.6666667, y: 0.035714287}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []

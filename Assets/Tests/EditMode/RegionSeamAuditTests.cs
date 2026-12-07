@@ -444,6 +444,10 @@ namespace HiddenHarbours.Tests.EditMode
             // The St Peters island yard adds the hen yard (a HenRun and three sprites with a YSortSprite and a footprint
             // collider each), the fuel shed and the kitchen garden (a sprite, a YSortSprite and a footprint collider,
             // the garden also a GardenBed): no nested prefab and no travel component.
+            // The St Peters light station stands its keepers' house and tower as walk-in rooms: seamless-interior
+            // shells (a BuildingInterior, sprites, YSort, wall colliders, the house's shut side door), no travel
+            // component. The house nests its kitchen and bathroom fixtures, which brings in the bath (a
+            // WashStationPoint and its appliance art): no travel component. Re-counted: 29 sources to 32.
             Assert.That(seen.Select(g => paths[g].Replace('\\', '/')).OrderBy(p => p, StringComparer.Ordinal), Is.EqualTo(new[] {
                 "Assets/_Project/Prefabs/Boats/SlipDory.prefab",
                 "Assets/_Project/Prefabs/Bridges/CampBrookBridge.prefab",
@@ -462,6 +466,8 @@ namespace HiddenHarbours.Tests.EditMode
                 "Assets/_Project/Prefabs/Decor/IslandYard/IslandYard_KitchenGarden.prefab",
                 "Assets/_Project/Prefabs/Decor/NavBuoy.prefab",
                 "Assets/_Project/Prefabs/GasStation/dispenser_sDock.prefab",
+                "Assets/_Project/Prefabs/LightStation/LightKeepersHouse.prefab",
+                "Assets/_Project/Prefabs/LightStation/LightTower.prefab",
                 "Assets/_Project/Prefabs/Props/Kitchen/Fridge.prefab",
                 "Assets/_Project/Prefabs/Props/Kitchen/KitchenSink.prefab",
                 "Assets/_Project/Prefabs/Props/Kitchen/Microwave.prefab",
@@ -470,6 +476,7 @@ namespace HiddenHarbours.Tests.EditMode
                 "Assets/_Project/Prefabs/Props/Storage/CamperShoreLead.prefab",
                 "Assets/_Project/Prefabs/Props/Storage/GinnyGearLocker.prefab",
                 "Assets/_Project/Prefabs/Props/Storage/GinnyRodRack.prefab",
+                "Assets/_Project/Prefabs/Washrooms/Bath.prefab",
                 "Assets/_Project/Prefabs/Washrooms/Shower.prefab",
                 "Assets/_Project/Prefabs/Washrooms/Toilet.prefab",
                 "Assets/_Project/Prefabs/Washrooms/WashStand.prefab",
