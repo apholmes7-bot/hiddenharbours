@@ -16,6 +16,11 @@ MonoBehaviour:
   DisplayName: Otter 8x8
   KindToken: amphibious_vehicle
   Mesh: {fileID: 11400000, guid: 14ddece5e1c0ea54bbe5534c75bbb635, type: 2}
+  PaintSchemes:
+  - {fileID: 11400000, guid: 57c83b78b9c946a7832ca05e7180698c, type: 2}
+  - {fileID: 11400000, guid: ebb5ecad9176468394e682ec65de3438, type: 2}
+  - {fileID: 11400000, guid: f989000819c34f39a06255576a6bdfd3, type: 2}
+  - {fileID: 11400000, guid: 5448fa16ee45415580365b9067d0dc8b, type: 2}
   MassKg: 620
   MaxSpeedMetersPerSecond: 8
   MaxReverseSpeedMetersPerSecond: 3

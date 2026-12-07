@@ -1,0 +1,546 @@
+fileFormatVersion: 2
+guid: 0a4aacccea7f6c946a23197aa68e498f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1125427909626696824
+    second: TavernFront_UpperWindowsLit_0
+  - first:
+      213: -5740475342334405772
+    second: TavernFront_UpperWindowsLit_1
+  - first:
+      213: -7849917100452490894
+    second: TavernFront_UpperWindowsLit_2
+  - first:
+      213: -2646961242627772834
+    second: TavernFront_UpperWindowsLit_3
+  - first:
+      213: 795006511544683568
+    second: TavernFront_UpperWindowsLit_4
+  - first:
+      213: 353958876575257205
+    second: TavernFront_UpperWindowsLit_5
+  - first:
+      213: 3588550764874420613
+    second: TavernFront_UpperWindowsLit_6
+  - first:
+      213: -6039764067572900825
+    second: TavernFront_UpperWindowsLit_7
+  - first:
+      213: -5559383918772934183
+    second: TavernFront_UpperWindowsLit_8
+  - first:
+      213: -5453404903340620312
+    second: TavernFront_UpperWindowsLit_9
+  - first:
+      213: 452778764466707153
+    second: TavernFront_UpperWindowsLit_10
+  - first:
+      213: 4954606741570519703
+    second: TavernFront_UpperWindowsLit_11
+  - first:
+      213: -8925627777294872742
+    second: TavernFront_UpperWindowsLit_12
+  - first:
+      213: 1692237849790484638
+    second: TavernFront_UpperWindowsLit_13
+  - first:
+      213: 3647461895470490775
+    second: TavernFront_UpperWindowsLit_14
+  - first:
+      213: 3706482418087795503
+    second: TavernFront_UpperWindowsLit_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.4990099, y: 0.28597122}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: TavernFront_UpperWindowsLit_0
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 187
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88be36a674da160f0800000000000000
+      internalID: -1125427909626696824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TavernFront_UpperWindowsLit_1
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 173
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 473d44a271cb550b0800000000000000
+      internalID: -5740475342334405772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TavernFront_UpperWindowsLit_2
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 187
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 271d34fdcfd7f0390800000000000000
+      internalID: -7849917100452490894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TavernFront_UpperWindowsLit_3
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 173
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5ee1f626ca144bd0800000000000000
+      internalID: -2646961242627772834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TavernFront_UpperWindowsLit_4
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 187
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03c4ebac53e680b00800000000000000
+      internalID: 795006511544683568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TavernFront_UpperWindowsLit_5
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 173
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5725d5f09b389e400800000000000000
+      internalID: 353958876575257205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TavernFront_UpperWindowsLit_6
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 187
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 581dbce58e71dc130800000000000000
+      internalID: 3588550764874420613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TavernFront_UpperWindowsLit_7
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 173
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72c1621a4927e2ca0800000000000000
+      internalID: -6039764067572900825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TavernFront_UpperWindowsLit_8
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 187
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d9258fd7c919d2b0800000000000000
+      internalID: -5559383918772934183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TavernFront_UpperWindowsLit_9
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 173
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e54200422d9154b0800000000000000
+      internalID: -5453404903340620312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TavernFront_UpperWindowsLit_10
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 187
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dad0e923e7984600800000000000000
+      internalID: 452778764466707153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TavernFront_UpperWindowsLit_11
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 173
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7920111b49c42c440800000000000000
+      internalID: 4954606741570519703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TavernFront_UpperWindowsLit_12
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 187
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5fcaf893dcc12480800000000000000
+      internalID: -8925627777294872742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TavernFront_UpperWindowsLit_13
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 173
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e909b38cb590c7710800000000000000
+      internalID: 1692237849790484638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TavernFront_UpperWindowsLit_14
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 187
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 794aa43d4436e9230800000000000000
+      internalID: 3647461895470490775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TavernFront_UpperWindowsLit_15
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 173
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2b9a581f12107330800000000000000
+      internalID: 3706482418087795503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      TavernFront_UpperWindowsLit_0: -1125427909626696824
+      TavernFront_UpperWindowsLit_1: -5740475342334405772
+      TavernFront_UpperWindowsLit_10: 452778764466707153
+      TavernFront_UpperWindowsLit_11: 4954606741570519703
+      TavernFront_UpperWindowsLit_12: -8925627777294872742
+      TavernFront_UpperWindowsLit_13: 1692237849790484638
+      TavernFront_UpperWindowsLit_14: 3647461895470490775
+      TavernFront_UpperWindowsLit_15: 3706482418087795503
+      TavernFront_UpperWindowsLit_2: -7849917100452490894
+      TavernFront_UpperWindowsLit_3: -2646961242627772834
+      TavernFront_UpperWindowsLit_4: 795006511544683568
+      TavernFront_UpperWindowsLit_5: 353958876575257205
+      TavernFront_UpperWindowsLit_6: 3588550764874420613
+      TavernFront_UpperWindowsLit_7: -6039764067572900825
+      TavernFront_UpperWindowsLit_8: -5559383918772934183
+      TavernFront_UpperWindowsLit_9: -5453404903340620312
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

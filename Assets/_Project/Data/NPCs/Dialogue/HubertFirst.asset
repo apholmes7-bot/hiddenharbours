@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88201f4f4f3247558c87e55aa4fb8ac4, type: 3}
+  m_Name: HubertFirst
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.DialogueDef
+  Id: dialogue.hubert_first
+  FirstLines:
+  - 'Come in out of it. You''ll be the one up at Ginny''s. Hubert Gaudet. I keep the
+    place, and I live over it.'
+  - 'Door''s open at noon and I shut it at midnight. Before noon I''m out on the
+    island like anybody else.'
+  RepeatLines:
+  - 'There he is. Sit where you like, the stools don''t mind.'
+  Options:
+  - Id: option.ask_about_tavern
+    Label: 'Have you kept the place long?'
+    ReplyLines:
+    - 'Long enough that the stools are worn to the people who sit on them. My father
+      had it before me.'
+    - 'The flat upstairs came with it. I go up those stairs at half past twelve, and
+      down them again with the sun.'
+    CatalogSellerId:
+    CatalogSection:
+    SellAtSellerId:
+    NothingToSellLines: []

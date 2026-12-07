@@ -302,3 +302,4 @@ MonoBehaviour:
   BucketTierId: tray
   BucketFill: full
   BucketCatch: shell
+  FlatTones: 1

@@ -251,6 +251,10 @@ namespace HiddenHarbours.Core
         /// boats / active hull are maintained incrementally from signals, not snapshotted here.</summary>
         private void SnapshotLiveState()
         {
+            // Save v30: the lanes whose live state has no change signal of their own (what is in the hands,
+            // what stands on a deck) write their rows now, into the blob about to be written.
+            EventBus.Publish(new SaveSnapshotting());
+
             var clock = GameServices.Clock;
             if (clock != null)
             {

@@ -1,0 +1,39 @@
+{
+  "schema": "hidden-harbours/dory-keel-up-yard-bake@1",
+  "generatedBy": "tools/rig-recipes/dory-keel-up.mjs",
+  "id": "prop.stp_whelps_dory_keel_up",
+  "key": "doryKeelUp",
+  "rigVersion": "1.1.0",
+  "rigSha256Lf": {
+    "docs/art/rigs/doryIsoRig.js": "914d04d167813dc9c4b64bcd58f2eaad779adea441879a087167c51f2d5f2027",
+    "docs/art/rigs/dory-keel-up-kit/doryKeelUpRig.js": "a760d969e3f28975f308941f3d34ec377ee09bcc28bcb280785f89f51cd72859"
+  },
+  "dir": 2,
+  "bowFaces": "W",
+  "options": {
+    "ground": false
+  },
+  "cell": {
+    "w": 162,
+    "h": 114,
+    "pivot": [
+      81,
+      63
+    ]
+  },
+  "crop": [
+    8,
+    31
+  ],
+  "sprite": {
+    "file": "IslandYard_doryKeelUp.png",
+    "w": 145,
+    "h": 48,
+    "pivotPx": [
+      73,
+      32
+    ],
+    "ppu": 32,
+    "sha256": "750239725adab21b87287616de5bb285ad7c5b0ba7f544d70fd63d02f4db9b84"
+  }
+}
