@@ -1,0 +1,1972 @@
+{
+  "kit": "cliffFootGrowth",
+  "pxPerMetre": 32,
+  "view": "plan",
+  "light": "upper-left",
+  "filter": "point",
+  "alpha": "1-bit",
+  "pivot": "centre",
+  "palette": {
+    "rockweed": [
+      "#252920",
+      "#343220",
+      "#463d20",
+      "#5e5122",
+      "#7d6a3a",
+      "#968049"
+    ],
+    "moss": [
+      "#243a2e",
+      "#3f5e30",
+      "#577a39",
+      "#7fa87e"
+    ],
+    "mussel": [
+      "#1c2730",
+      "#28303b",
+      "#363b49",
+      "#49536b",
+      "#8b97ac",
+      "#a29686"
+    ],
+    "barnacle": [
+      "#6f6e6b",
+      "#98928a",
+      "#a29686",
+      "#b8b09c",
+      "#d9d2c0"
+    ]
+  },
+  "tiles": "marching squares: pick each tile by which of its corners [NW, NE, SE, SW] lie inside the patch (1 = inside); a tile with no corner inside is bare rock. Diagonal pairs (NW+SE or NE+SW only) have no piece: lay the patch so they do not occur.",
+  "pieces": [
+    {
+      "id": "decor.cliff_foot_rockweed_fill",
+      "file": "CliffFootGrowth_rockweed_fill.png",
+      "kind": "rockweed",
+      "piece": "fill",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "coverage": 0.848,
+      "colours": [
+        "#343220",
+        "#463d20",
+        "#5e5122",
+        "#7d6a3a",
+        "#968049"
+      ],
+      "what": "seamless 2 m of cover; wraps on both axes"
+    },
+    {
+      "id": "decor.cliff_foot_rockweed_edge_n",
+      "file": "CliffFootGrowth_rockweed_edge_n.png",
+      "kind": "rockweed",
+      "piece": "edge_n",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "coverage": 0.345,
+      "colours": [
+        "#343220",
+        "#463d20",
+        "#5e5122",
+        "#7d6a3a",
+        "#968049"
+      ],
+      "what": "the patch's edge n: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_rockweed_edge_e",
+      "file": "CliffFootGrowth_rockweed_edge_e.png",
+      "kind": "rockweed",
+      "piece": "edge_e",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "coverage": 0.432,
+      "colours": [
+        "#343220",
+        "#463d20",
+        "#5e5122",
+        "#7d6a3a",
+        "#968049"
+      ],
+      "what": "the patch's edge e: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_rockweed_edge_s",
+      "file": "CliffFootGrowth_rockweed_edge_s.png",
+      "kind": "rockweed",
+      "piece": "edge_s",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "coverage": 0.602,
+      "colours": [
+        "#343220",
+        "#463d20",
+        "#5e5122",
+        "#7d6a3a",
+        "#968049"
+      ],
+      "what": "the patch's edge s: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_rockweed_edge_w",
+      "file": "CliffFootGrowth_rockweed_edge_w.png",
+      "kind": "rockweed",
+      "piece": "edge_w",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "coverage": 0.524,
+      "colours": [
+        "#343220",
+        "#463d20",
+        "#5e5122",
+        "#7d6a3a",
+        "#968049"
+      ],
+      "what": "the patch's edge w: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_rockweed_outer_ne",
+      "file": "CliffFootGrowth_rockweed_outer_ne.png",
+      "kind": "rockweed",
+      "piece": "outer_ne",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "coverage": 0.145,
+      "colours": [
+        "#343220",
+        "#463d20",
+        "#5e5122",
+        "#7d6a3a",
+        "#968049"
+      ],
+      "what": "the patch's outer ne: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_rockweed_outer_nw",
+      "file": "CliffFootGrowth_rockweed_outer_nw.png",
+      "kind": "rockweed",
+      "piece": "outer_nw",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "coverage": 0.202,
+      "colours": [
+        "#343220",
+        "#463d20",
+        "#5e5122",
+        "#7d6a3a",
+        "#968049"
+      ],
+      "what": "the patch's outer nw: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_rockweed_outer_se",
+      "file": "CliffFootGrowth_rockweed_outer_se.png",
+      "kind": "rockweed",
+      "piece": "outer_se",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.27,
+      "colours": [
+        "#343220",
+        "#463d20",
+        "#5e5122",
+        "#7d6a3a",
+        "#968049"
+      ],
+      "what": "the patch's outer se: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_rockweed_outer_sw",
+      "file": "CliffFootGrowth_rockweed_outer_sw.png",
+      "kind": "rockweed",
+      "piece": "outer_sw",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "coverage": 0.407,
+      "colours": [
+        "#343220",
+        "#463d20",
+        "#5e5122",
+        "#7d6a3a",
+        "#968049"
+      ],
+      "what": "the patch's outer sw: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_rockweed_inner_ne",
+      "file": "CliffFootGrowth_rockweed_inner_ne.png",
+      "kind": "rockweed",
+      "piece": "inner_ne",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "coverage": 0.621,
+      "colours": [
+        "#343220",
+        "#463d20",
+        "#5e5122",
+        "#7d6a3a",
+        "#968049"
+      ],
+      "what": "the patch's inner ne: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_rockweed_inner_nw",
+      "file": "CliffFootGrowth_rockweed_inner_nw.png",
+      "kind": "rockweed",
+      "piece": "inner_nw",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "coverage": 0.678,
+      "colours": [
+        "#343220",
+        "#463d20",
+        "#5e5122",
+        "#7d6a3a",
+        "#968049"
+      ],
+      "what": "the patch's inner nw: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_rockweed_inner_se",
+      "file": "CliffFootGrowth_rockweed_inner_se.png",
+      "kind": "rockweed",
+      "piece": "inner_se",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "coverage": 0.742,
+      "colours": [
+        "#343220",
+        "#463d20",
+        "#5e5122",
+        "#7d6a3a",
+        "#968049"
+      ],
+      "what": "the patch's inner se: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_rockweed_inner_sw",
+      "file": "CliffFootGrowth_rockweed_inner_sw.png",
+      "kind": "rockweed",
+      "piece": "inner_sw",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "coverage": 0.729,
+      "colours": [
+        "#343220",
+        "#463d20",
+        "#5e5122",
+        "#7d6a3a",
+        "#968049"
+      ],
+      "what": "the patch's inner sw: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_moss_fill",
+      "file": "CliffFootGrowth_moss_fill.png",
+      "kind": "moss",
+      "piece": "fill",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "coverage": 0.943,
+      "colours": [
+        "#243a2e",
+        "#3f5e30",
+        "#577a39",
+        "#7fa87e"
+      ],
+      "what": "seamless 2 m of cover; wraps on both axes"
+    },
+    {
+      "id": "decor.cliff_foot_moss_edge_n",
+      "file": "CliffFootGrowth_moss_edge_n.png",
+      "kind": "moss",
+      "piece": "edge_n",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "coverage": 0.473,
+      "colours": [
+        "#243a2e",
+        "#3f5e30",
+        "#577a39",
+        "#7fa87e"
+      ],
+      "what": "the patch's edge n: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_moss_edge_e",
+      "file": "CliffFootGrowth_moss_edge_e.png",
+      "kind": "moss",
+      "piece": "edge_e",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "coverage": 0.47,
+      "colours": [
+        "#243a2e",
+        "#3f5e30",
+        "#577a39",
+        "#7fa87e"
+      ],
+      "what": "the patch's edge e: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_moss_edge_s",
+      "file": "CliffFootGrowth_moss_edge_s.png",
+      "kind": "moss",
+      "piece": "edge_s",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "coverage": 0.51,
+      "colours": [
+        "#243a2e",
+        "#3f5e30",
+        "#577a39",
+        "#7fa87e"
+      ],
+      "what": "the patch's edge s: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_moss_edge_w",
+      "file": "CliffFootGrowth_moss_edge_w.png",
+      "kind": "moss",
+      "piece": "edge_w",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "coverage": 0.498,
+      "colours": [
+        "#243a2e",
+        "#3f5e30",
+        "#577a39",
+        "#7fa87e"
+      ],
+      "what": "the patch's edge w: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_moss_outer_ne",
+      "file": "CliffFootGrowth_moss_outer_ne.png",
+      "kind": "moss",
+      "piece": "outer_ne",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "coverage": 0.268,
+      "colours": [
+        "#243a2e",
+        "#3f5e30",
+        "#577a39"
+      ],
+      "what": "the patch's outer ne: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_moss_outer_nw",
+      "file": "CliffFootGrowth_moss_outer_nw.png",
+      "kind": "moss",
+      "piece": "outer_nw",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "coverage": 0.198,
+      "colours": [
+        "#243a2e",
+        "#3f5e30",
+        "#577a39"
+      ],
+      "what": "the patch's outer nw: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_moss_outer_se",
+      "file": "CliffFootGrowth_moss_outer_se.png",
+      "kind": "moss",
+      "piece": "outer_se",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.247,
+      "colours": [
+        "#243a2e",
+        "#3f5e30",
+        "#577a39",
+        "#7fa87e"
+      ],
+      "what": "the patch's outer se: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_moss_outer_sw",
+      "file": "CliffFootGrowth_moss_outer_sw.png",
+      "kind": "moss",
+      "piece": "outer_sw",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "coverage": 0.302,
+      "colours": [
+        "#243a2e",
+        "#3f5e30",
+        "#577a39",
+        "#7fa87e"
+      ],
+      "what": "the patch's outer sw: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_moss_inner_ne",
+      "file": "CliffFootGrowth_moss_inner_ne.png",
+      "kind": "moss",
+      "piece": "inner_ne",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "coverage": 0.701,
+      "colours": [
+        "#243a2e",
+        "#3f5e30",
+        "#577a39",
+        "#7fa87e"
+      ],
+      "what": "the patch's inner ne: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_moss_inner_nw",
+      "file": "CliffFootGrowth_moss_inner_nw.png",
+      "kind": "moss",
+      "piece": "inner_nw",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "coverage": 0.787,
+      "colours": [
+        "#243a2e",
+        "#3f5e30",
+        "#577a39",
+        "#7fa87e"
+      ],
+      "what": "the patch's inner nw: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_moss_inner_se",
+      "file": "CliffFootGrowth_moss_inner_se.png",
+      "kind": "moss",
+      "piece": "inner_se",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "coverage": 0.74,
+      "colours": [
+        "#243a2e",
+        "#3f5e30",
+        "#577a39",
+        "#7fa87e"
+      ],
+      "what": "the patch's inner se: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_moss_inner_sw",
+      "file": "CliffFootGrowth_moss_inner_sw.png",
+      "kind": "moss",
+      "piece": "inner_sw",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "coverage": 0.722,
+      "colours": [
+        "#243a2e",
+        "#3f5e30",
+        "#577a39",
+        "#7fa87e"
+      ],
+      "what": "the patch's inner sw: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_mussel_fill",
+      "file": "CliffFootGrowth_mussel_fill.png",
+      "kind": "mussel",
+      "piece": "fill",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "coverage": 0.785,
+      "colours": [
+        "#1c2730",
+        "#28303b",
+        "#363b49",
+        "#49536b",
+        "#8b97ac",
+        "#a29686"
+      ],
+      "what": "seamless 2 m of cover; wraps on both axes"
+    },
+    {
+      "id": "decor.cliff_foot_mussel_edge_n",
+      "file": "CliffFootGrowth_mussel_edge_n.png",
+      "kind": "mussel",
+      "piece": "edge_n",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "coverage": 0.382,
+      "colours": [
+        "#1c2730",
+        "#28303b",
+        "#363b49",
+        "#49536b",
+        "#8b97ac",
+        "#a29686"
+      ],
+      "what": "the patch's edge n: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_mussel_edge_e",
+      "file": "CliffFootGrowth_mussel_edge_e.png",
+      "kind": "mussel",
+      "piece": "edge_e",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "coverage": 0.387,
+      "colours": [
+        "#1c2730",
+        "#28303b",
+        "#363b49",
+        "#49536b",
+        "#8b97ac",
+        "#a29686"
+      ],
+      "what": "the patch's edge e: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_mussel_edge_s",
+      "file": "CliffFootGrowth_mussel_edge_s.png",
+      "kind": "mussel",
+      "piece": "edge_s",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "coverage": 0.429,
+      "colours": [
+        "#1c2730",
+        "#28303b",
+        "#363b49",
+        "#49536b",
+        "#8b97ac",
+        "#a29686"
+      ],
+      "what": "the patch's edge s: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_mussel_edge_w",
+      "file": "CliffFootGrowth_mussel_edge_w.png",
+      "kind": "mussel",
+      "piece": "edge_w",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "coverage": 0.427,
+      "colours": [
+        "#1c2730",
+        "#28303b",
+        "#363b49",
+        "#49536b",
+        "#8b97ac",
+        "#a29686"
+      ],
+      "what": "the patch's edge w: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_mussel_outer_ne",
+      "file": "CliffFootGrowth_mussel_outer_ne.png",
+      "kind": "mussel",
+      "piece": "outer_ne",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "coverage": 0.192,
+      "colours": [
+        "#1c2730",
+        "#28303b",
+        "#363b49",
+        "#49536b",
+        "#8b97ac"
+      ],
+      "what": "the patch's outer ne: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_mussel_outer_nw",
+      "file": "CliffFootGrowth_mussel_outer_nw.png",
+      "kind": "mussel",
+      "piece": "outer_nw",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "coverage": 0.237,
+      "colours": [
+        "#1c2730",
+        "#28303b",
+        "#363b49",
+        "#49536b",
+        "#8b97ac",
+        "#a29686"
+      ],
+      "what": "the patch's outer nw: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_mussel_outer_se",
+      "file": "CliffFootGrowth_mussel_outer_se.png",
+      "kind": "mussel",
+      "piece": "outer_se",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.202,
+      "colours": [
+        "#1c2730",
+        "#28303b",
+        "#363b49",
+        "#49536b",
+        "#8b97ac",
+        "#a29686"
+      ],
+      "what": "the patch's outer se: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_mussel_outer_sw",
+      "file": "CliffFootGrowth_mussel_outer_sw.png",
+      "kind": "mussel",
+      "piece": "outer_sw",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "coverage": 0.195,
+      "colours": [
+        "#1c2730",
+        "#28303b",
+        "#363b49",
+        "#49536b",
+        "#8b97ac",
+        "#a29686"
+      ],
+      "what": "the patch's outer sw: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_mussel_inner_ne",
+      "file": "CliffFootGrowth_mussel_inner_ne.png",
+      "kind": "mussel",
+      "piece": "inner_ne",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "coverage": 0.58,
+      "colours": [
+        "#1c2730",
+        "#28303b",
+        "#363b49",
+        "#49536b",
+        "#8b97ac",
+        "#a29686"
+      ],
+      "what": "the patch's inner ne: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_mussel_inner_nw",
+      "file": "CliffFootGrowth_mussel_inner_nw.png",
+      "kind": "mussel",
+      "piece": "inner_nw",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "coverage": 0.573,
+      "colours": [
+        "#1c2730",
+        "#28303b",
+        "#363b49",
+        "#49536b",
+        "#8b97ac",
+        "#a29686"
+      ],
+      "what": "the patch's inner nw: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_mussel_inner_se",
+      "file": "CliffFootGrowth_mussel_inner_se.png",
+      "kind": "mussel",
+      "piece": "inner_se",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "coverage": 0.614,
+      "colours": [
+        "#1c2730",
+        "#28303b",
+        "#363b49",
+        "#49536b",
+        "#8b97ac",
+        "#a29686"
+      ],
+      "what": "the patch's inner se: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_mussel_inner_sw",
+      "file": "CliffFootGrowth_mussel_inner_sw.png",
+      "kind": "mussel",
+      "piece": "inner_sw",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "coverage": 0.666,
+      "colours": [
+        "#1c2730",
+        "#28303b",
+        "#363b49",
+        "#49536b",
+        "#8b97ac",
+        "#a29686"
+      ],
+      "what": "the patch's inner sw: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_barnacle_fill",
+      "file": "CliffFootGrowth_barnacle_fill.png",
+      "kind": "barnacle",
+      "piece": "fill",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "coverage": 0.542,
+      "colours": [
+        "#6f6e6b",
+        "#98928a",
+        "#a29686",
+        "#b8b09c",
+        "#d9d2c0"
+      ],
+      "what": "seamless 2 m of cover; wraps on both axes"
+    },
+    {
+      "id": "decor.cliff_foot_barnacle_edge_n",
+      "file": "CliffFootGrowth_barnacle_edge_n.png",
+      "kind": "barnacle",
+      "piece": "edge_n",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "coverage": 0.296,
+      "colours": [
+        "#6f6e6b",
+        "#98928a",
+        "#a29686",
+        "#b8b09c",
+        "#d9d2c0"
+      ],
+      "what": "the patch's edge n: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_barnacle_edge_e",
+      "file": "CliffFootGrowth_barnacle_edge_e.png",
+      "kind": "barnacle",
+      "piece": "edge_e",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "coverage": 0.23,
+      "colours": [
+        "#6f6e6b",
+        "#98928a",
+        "#a29686",
+        "#b8b09c",
+        "#d9d2c0"
+      ],
+      "what": "the patch's edge e: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_barnacle_edge_s",
+      "file": "CliffFootGrowth_barnacle_edge_s.png",
+      "kind": "barnacle",
+      "piece": "edge_s",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "coverage": 0.27,
+      "colours": [
+        "#6f6e6b",
+        "#98928a",
+        "#a29686",
+        "#b8b09c",
+        "#d9d2c0"
+      ],
+      "what": "the patch's edge s: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_barnacle_edge_w",
+      "file": "CliffFootGrowth_barnacle_edge_w.png",
+      "kind": "barnacle",
+      "piece": "edge_w",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "coverage": 0.326,
+      "colours": [
+        "#6f6e6b",
+        "#98928a",
+        "#a29686",
+        "#b8b09c",
+        "#d9d2c0"
+      ],
+      "what": "the patch's edge w: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_barnacle_outer_ne",
+      "file": "CliffFootGrowth_barnacle_outer_ne.png",
+      "kind": "barnacle",
+      "piece": "outer_ne",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "coverage": 0.142,
+      "colours": [
+        "#6f6e6b",
+        "#98928a",
+        "#a29686",
+        "#b8b09c",
+        "#d9d2c0"
+      ],
+      "what": "the patch's outer ne: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_barnacle_outer_nw",
+      "file": "CliffFootGrowth_barnacle_outer_nw.png",
+      "kind": "barnacle",
+      "piece": "outer_nw",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "coverage": 0.158,
+      "colours": [
+        "#6f6e6b",
+        "#98928a",
+        "#a29686",
+        "#b8b09c",
+        "#d9d2c0"
+      ],
+      "what": "the patch's outer nw: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_barnacle_outer_se",
+      "file": "CliffFootGrowth_barnacle_outer_se.png",
+      "kind": "barnacle",
+      "piece": "outer_se",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.128,
+      "colours": [
+        "#6f6e6b",
+        "#98928a",
+        "#a29686",
+        "#b8b09c",
+        "#d9d2c0"
+      ],
+      "what": "the patch's outer se: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_barnacle_outer_sw",
+      "file": "CliffFootGrowth_barnacle_outer_sw.png",
+      "kind": "barnacle",
+      "piece": "outer_sw",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "coverage": 0.158,
+      "colours": [
+        "#6f6e6b",
+        "#98928a",
+        "#a29686",
+        "#b8b09c",
+        "#d9d2c0"
+      ],
+      "what": "the patch's outer sw: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_barnacle_inner_ne",
+      "file": "CliffFootGrowth_barnacle_inner_ne.png",
+      "kind": "barnacle",
+      "piece": "inner_ne",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "coverage": 0.384,
+      "colours": [
+        "#6f6e6b",
+        "#98928a",
+        "#a29686",
+        "#b8b09c",
+        "#d9d2c0"
+      ],
+      "what": "the patch's inner ne: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_barnacle_inner_nw",
+      "file": "CliffFootGrowth_barnacle_inner_nw.png",
+      "kind": "barnacle",
+      "piece": "inner_nw",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "coverage": 0.458,
+      "colours": [
+        "#6f6e6b",
+        "#98928a",
+        "#a29686",
+        "#b8b09c",
+        "#d9d2c0"
+      ],
+      "what": "the patch's inner nw: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_barnacle_inner_se",
+      "file": "CliffFootGrowth_barnacle_inner_se.png",
+      "kind": "barnacle",
+      "piece": "inner_se",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "coverage": 0.375,
+      "colours": [
+        "#6f6e6b",
+        "#98928a",
+        "#a29686",
+        "#b8b09c",
+        "#d9d2c0"
+      ],
+      "what": "the patch's inner se: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_barnacle_inner_sw",
+      "file": "CliffFootGrowth_barnacle_inner_sw.png",
+      "kind": "barnacle",
+      "piece": "inner_sw",
+      "size": [
+        64,
+        64
+      ],
+      "metres": [
+        2.0,
+        2.0
+      ],
+      "tile": true,
+      "corners": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "coverage": 0.434,
+      "colours": [
+        "#6f6e6b",
+        "#98928a",
+        "#a29686",
+        "#b8b09c",
+        "#d9d2c0"
+      ],
+      "what": "the patch's inner sw: the fill with whole shapes taken away beyond a ragged boundary"
+    },
+    {
+      "id": "decor.cliff_foot_rockweed_drape",
+      "file": "CliffFootGrowth_rockweed_drape.png",
+      "kind": "rockweed",
+      "piece": "drape",
+      "size": [
+        44,
+        34
+      ],
+      "metres": [
+        1.375,
+        1.062
+      ],
+      "tile": false,
+      "coverage": 0.534,
+      "colours": [
+        "#343220",
+        "#463d20",
+        "#5e5122",
+        "#7d6a3a",
+        "#968049"
+      ],
+      "what": "a big drape hanging seaward from a crack"
+    },
+    {
+      "id": "decor.cliff_foot_rockweed_clump",
+      "file": "CliffFootGrowth_rockweed_clump.png",
+      "kind": "rockweed",
+      "piece": "clump",
+      "size": [
+        30,
+        24
+      ],
+      "metres": [
+        0.938,
+        0.75
+      ],
+      "tile": false,
+      "coverage": 0.29,
+      "colours": [
+        "#343220",
+        "#463d20",
+        "#5e5122",
+        "#7d6a3a",
+        "#968049"
+      ],
+      "what": "a clump from a few holdfasts"
+    },
+    {
+      "id": "decor.cliff_foot_rockweed_tuft",
+      "file": "CliffFootGrowth_rockweed_tuft.png",
+      "kind": "rockweed",
+      "piece": "tuft",
+      "size": [
+        18,
+        16
+      ],
+      "metres": [
+        0.562,
+        0.5
+      ],
+      "tile": false,
+      "coverage": 0.354,
+      "colours": [
+        "#343220",
+        "#463d20",
+        "#5e5122",
+        "#7d6a3a",
+        "#968049"
+      ],
+      "what": "one holdfast's tuft"
+    },
+    {
+      "id": "decor.cliff_foot_rockweed_sprig",
+      "file": "CliffFootGrowth_rockweed_sprig.png",
+      "kind": "rockweed",
+      "piece": "sprig",
+      "size": [
+        10,
+        12
+      ],
+      "metres": [
+        0.312,
+        0.375
+      ],
+      "tile": false,
+      "coverage": 0.417,
+      "colours": [
+        "#343220",
+        "#463d20",
+        "#5e5122",
+        "#968049"
+      ],
+      "what": "a single short sprig"
+    },
+    {
+      "id": "decor.cliff_foot_moss_mat",
+      "file": "CliffFootGrowth_moss_mat.png",
+      "kind": "moss",
+      "piece": "mat",
+      "size": [
+        40,
+        28
+      ],
+      "metres": [
+        1.25,
+        0.875
+      ],
+      "tile": false,
+      "coverage": 0.758,
+      "colours": [
+        "#243a2e",
+        "#3f5e30",
+        "#577a39",
+        "#7fa87e"
+      ],
+      "what": "a broad mat of cushions"
+    },
+    {
+      "id": "decor.cliff_foot_moss_cushion",
+      "file": "CliffFootGrowth_moss_cushion.png",
+      "kind": "moss",
+      "piece": "cushion",
+      "size": [
+        24,
+        18
+      ],
+      "metres": [
+        0.75,
+        0.562
+      ],
+      "tile": false,
+      "coverage": 0.764,
+      "colours": [
+        "#243a2e",
+        "#3f5e30",
+        "#577a39",
+        "#7fa87e"
+      ],
+      "what": "a cushion clump"
+    },
+    {
+      "id": "decor.cliff_foot_moss_tuft",
+      "file": "CliffFootGrowth_moss_tuft.png",
+      "kind": "moss",
+      "piece": "tuft",
+      "size": [
+        14,
+        11
+      ],
+      "metres": [
+        0.438,
+        0.344
+      ],
+      "tile": false,
+      "coverage": 0.825,
+      "colours": [
+        "#243a2e",
+        "#3f5e30",
+        "#577a39",
+        "#7fa87e"
+      ],
+      "what": "a small tuft"
+    },
+    {
+      "id": "decor.cliff_foot_moss_fleck",
+      "file": "CliffFootGrowth_moss_fleck.png",
+      "kind": "moss",
+      "piece": "fleck",
+      "size": [
+        8,
+        7
+      ],
+      "metres": [
+        0.25,
+        0.219
+      ],
+      "tile": false,
+      "coverage": 0.714,
+      "colours": [
+        "#243a2e",
+        "#3f5e30",
+        "#577a39"
+      ],
+      "what": "a single cushion"
+    },
+    {
+      "id": "decor.cliff_foot_mussel_bed",
+      "file": "CliffFootGrowth_mussel_bed.png",
+      "kind": "mussel",
+      "piece": "bed",
+      "size": [
+        40,
+        28
+      ],
+      "metres": [
+        1.25,
+        0.875
+      ],
+      "tile": false,
+      "coverage": 0.623,
+      "colours": [
+        "#1c2730",
+        "#28303b",
+        "#363b49",
+        "#49536b",
+        "#8b97ac"
+      ],
+      "what": "a bed filling a hollow"
+    },
+    {
+      "id": "decor.cliff_foot_mussel_cluster",
+      "file": "CliffFootGrowth_mussel_cluster.png",
+      "kind": "mussel",
+      "piece": "cluster",
+      "size": [
+        24,
+        17
+      ],
+      "metres": [
+        0.75,
+        0.531
+      ],
+      "tile": false,
+      "coverage": 0.694,
+      "colours": [
+        "#1c2730",
+        "#28303b",
+        "#363b49",
+        "#49536b",
+        "#8b97ac"
+      ],
+      "what": "a cluster"
+    },
+    {
+      "id": "decor.cliff_foot_mussel_clump",
+      "file": "CliffFootGrowth_mussel_clump.png",
+      "kind": "mussel",
+      "piece": "clump",
+      "size": [
+        13,
+        10
+      ],
+      "metres": [
+        0.406,
+        0.312
+      ],
+      "tile": false,
+      "coverage": 0.754,
+      "colours": [
+        "#1c2730",
+        "#28303b",
+        "#363b49"
+      ],
+      "what": "a clump of a few"
+    },
+    {
+      "id": "decor.cliff_foot_mussel_few",
+      "file": "CliffFootGrowth_mussel_few.png",
+      "kind": "mussel",
+      "piece": "few",
+      "size": [
+        9,
+        8
+      ],
+      "metres": [
+        0.281,
+        0.25
+      ],
+      "tile": false,
+      "coverage": 0.722,
+      "colours": [
+        "#1c2730",
+        "#28303b",
+        "#363b49"
+      ],
+      "what": "two or three"
+    },
+    {
+      "id": "decor.cliff_foot_barnacle_crust",
+      "file": "CliffFootGrowth_barnacle_crust.png",
+      "kind": "barnacle",
+      "piece": "crust",
+      "size": [
+        40,
+        28
+      ],
+      "metres": [
+        1.25,
+        0.875
+      ],
+      "tile": false,
+      "coverage": 0.536,
+      "colours": [
+        "#6f6e6b",
+        "#98928a",
+        "#a29686",
+        "#b8b09c",
+        "#d9d2c0"
+      ],
+      "what": "a crust"
+    },
+    {
+      "id": "decor.cliff_foot_barnacle_patch",
+      "file": "CliffFootGrowth_barnacle_patch.png",
+      "kind": "barnacle",
+      "piece": "patch",
+      "size": [
+        24,
+        18
+      ],
+      "metres": [
+        0.75,
+        0.562
+      ],
+      "tile": false,
+      "coverage": 0.586,
+      "colours": [
+        "#6f6e6b",
+        "#98928a",
+        "#a29686",
+        "#b8b09c",
+        "#d9d2c0"
+      ],
+      "what": "a patch"
+    },
+    {
+      "id": "decor.cliff_foot_barnacle_spot",
+      "file": "CliffFootGrowth_barnacle_spot.png",
+      "kind": "barnacle",
+      "piece": "spot",
+      "size": [
+        14,
+        11
+      ],
+      "metres": [
+        0.438,
+        0.344
+      ],
+      "tile": false,
+      "coverage": 0.721,
+      "colours": [
+        "#6f6e6b",
+        "#98928a",
+        "#a29686",
+        "#b8b09c",
+        "#d9d2c0"
+      ],
+      "what": "a spot"
+    },
+    {
+      "id": "decor.cliff_foot_barnacle_speck",
+      "file": "CliffFootGrowth_barnacle_speck.png",
+      "kind": "barnacle",
+      "piece": "speck",
+      "size": [
+        9,
+        8
+      ],
+      "metres": [
+        0.281,
+        0.25
+      ],
+      "tile": false,
+      "coverage": 0.472,
+      "colours": [
+        "#98928a",
+        "#b8b09c",
+        "#d9d2c0"
+      ],
+      "what": "a few"
+    }
+  ]
+}

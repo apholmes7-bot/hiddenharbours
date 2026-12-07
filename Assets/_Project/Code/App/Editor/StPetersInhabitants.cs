@@ -169,6 +169,12 @@ namespace HiddenHarbours.App.Editor
                        // that he is looking out at the water, and a wharf with everyone facing inland
                        // reads as a stage set.
                        headingDegrees: 90f),
+
+            new Person("HubertGaudet", "Hubert",
+                       StPetersTavern.Dooryard, Footing.DryGround,
+                       new Color(0.62f, 0.50f, 0.42f),
+                       "the tavern's door-yard, where the path from the green meets his door — the keeper " +
+                       "of The Dory & Lantern, who lives over it (owner 2026-12-03: \"a new resident\")"),
         };
 
         // =====================================================================================

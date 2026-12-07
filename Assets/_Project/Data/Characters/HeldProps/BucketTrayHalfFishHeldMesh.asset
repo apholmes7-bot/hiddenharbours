@@ -295,3 +295,4 @@ MonoBehaviour:
   BucketTierId: tray
   BucketFill: half
   BucketCatch: fish
+  FlatTones: 1

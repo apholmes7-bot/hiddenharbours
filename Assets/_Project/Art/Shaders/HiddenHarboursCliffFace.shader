@@ -304,6 +304,15 @@ Shader "HiddenHarbours/CliffFace"
             //      every cliff drowned to its brow.
             float4 _HHSeaLevelWorld;
 
+            // THE SEABED THE WATER IS DRAWING (SeabedGlobals, published by WaterSurface with its own _HeightTex),
+            // so the rock asks the same question the sea answers: is water drawn at this point of the screen?
+            //   _HHSeabedRect   xy world min (m), zw world size (m)
+            //   _HHSeabedRange  x min elevation, y max, w 1 when bound. Unbound or outside the rect reads as
+            //                   deep, the water's own no height map contract, so the gate is then a passthrough.
+            TEXTURE2D(_HHSeabedTex); SAMPLER(sampler_HHSeabedTex);
+            float4 _HHSeabedRect;
+            float4 _HHSeabedRange;
+
             // The ONE shared deterministic wave field, published by WaveFieldBridge. Same globals, same
             // packing and the same evaluation the water shader's WaveFieldSample uses, so the surge on
             // the rock is the swell on the sea. Count 0 (a bare scene, edit mode) means silence.
@@ -670,6 +679,31 @@ Shader "HiddenHarbours/CliffFace"
 
             // The 4 by 4 ordered dither threshold of a cell.
             static const float CLIFF_BAYER[16] = { 0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5 };
+            // WATER IS DRAWN HERE (owner 12 07: "the water line which should be out with the tide"). The ground
+            // is drawn flat at its plan position, so what shows behind a face, and below its drawn toe, is the
+            // ground at that SCREEN point. A face line at the sea's elevation is only honest where the sea is
+            // drawn there too; where the bed stands above the sea the foreshore is dry and no edge belongs.
+            // Twin: CliffWaterlineMath.SeaDrawnAt.
+            bool CliffSeaDrawnAt(float2 worldXY, float seaElevation)
+            {
+                if (_HHSeabedRange.w < 0.5) return true;
+                float2 uv = (worldXY - _HHSeabedRect.xy) / max(_HHSeabedRect.zw, float2(1e-3, 1e-3));
+                if (any(uv < 0.0) || any(uv > 1.0)) return true;
+                float bed = lerp(_HHSeabedRange.x, _HHSeabedRange.y,
+                                 SAMPLE_TEXTURE2D_LOD(_HHSeabedTex, sampler_HHSeabedTex, uv, 0).r);
+                return bed < seaElevation;
+            }
+
+            // The screen step (pixels) from a fragment to where its column's elevation equals the sea, given
+            // the elevation's screen gradient and how far under the sea the fragment is. Zero on a flat
+            // gradient (no elevation change across the screen), so the line is then judged where the cell is.
+            // Twin: CliffWaterlineMath.LineStep.
+            float2 CliffWaterlineLineStep(float2 elevationGradient, float submergence)
+            {
+                float gg = dot(elevationGradient, elevationGradient);
+                return gg > 1e-12 ? elevationGradient * (submergence / gg) : float2(0.0, 0.0);
+            }
+
             float CliffBayer4(float2 cell)
             {
                 float2 m = cell - 4.0 * floor(cell / 4.0);
@@ -949,6 +983,12 @@ Shader "HiddenHarbours/CliffFace"
                 // The texel cell was found above, before the px relight (the cliff mix picks by it too).
                 float keep = 1.0;   // 0 where the foot has dissolved into the sea
 
+                // Where this column's LINE is drawn on the screen: elevation is linear down a face quad, so the
+                // screen step that changes it by the submergence follows its screen gradient. Taken here, outside
+                // the branch, because derivatives inside a branch are undefined. Twin: CliffWaterlineMath.LineStep.
+                float2 elevGrad = float2(ddx(IN.waterline.x), ddy(IN.waterline.x));
+                float2 cellWorld = (floor(gridW * CLIFF_TEXELS_PER_METRE) + 0.5) / CLIFF_TEXELS_PER_METRE;
+
                 if (_WaterlineStrength > 0.001 && _HHSeaLevelWorld.w > 0.5 && cellWaterline.z > 0.5)
                 {
                     // MARINE GROWTH (owner 12 03): weed, mussel clusters and barnacle speckle fixed to the
@@ -972,10 +1012,26 @@ Shader "HiddenHarbours/CliffFace"
                     float strength = saturate(_WaterlineStrength);
                     float above = -submergence;   // metres above the line
 
+                    // THE SEA MUST BE DRAWN THERE (owner 12 07). seaHere: water is drawn behind this cell, so
+                    // the foot may drown and dissolve into it. seaAtLine: water is drawn where this column's
+                    // line falls AND at the row just under it where the foot opens onto the water (the wider of
+                    // the dissolve and the collar), so the line itself (foam, wet band, weed, barnacles) only
+                    // shows over water you can see. At low water a toe standing on dry foreshore keeps its rock
+                    // and carries no line.
+                    // Twin: CliffWaterlineMath.SeaDrawnAt, LineStep, LineOpeningMetres, LineIsDressed.
+                    float opening = max(max(_WetFadeMetres, _FoamCollarMetres), 0.0);
+                    float2 lineStep = CliffWaterlineLineStep(elevGrad, submergence);
+                    float2 openStep = CliffWaterlineLineStep(elevGrad, submergence - opening);
+                    float2 lineWorld = cellWorld + gridWx * lineStep.x + gridWy * lineStep.y;
+                    float2 openWorld = cellWorld + gridWx * openStep.x + gridWy * openStep.y;
+                    bool seaHere = CliffSeaDrawnAt(cellWorld, cellWaterline.y);
+                    bool seaAtLine = CliffSeaDrawnAt(lineWorld, cellWaterline.y)
+                                  && CliffSeaDrawnAt(openWorld, cellWaterline.y);
+
                     // SEEN THROUGH WATER below the line: the column ABSORBS, so the rock keeps its shape
                     // and takes the water's colour, then detail is LOST into it with depth, floored by
                     // _SubmergedFloor. In four flat steps, never a gradient.
-                    float drown = submergence > 0.0
+                    float drown = submergence > 0.0 && seaHere
                                 ? ceil(saturate(submergence / max(_SubmergedDepth, 1e-3)) * 4.0) / 4.0 : 0.0;
                     float3 wet = lit * _SubmergedTint.rgb;
                     lit = lerp(lit, wet, drown * strength);
@@ -985,7 +1041,7 @@ Shader "HiddenHarbours/CliffFace"
                     // THE FOOT DISSOLVES into the sea: four dithered steps over _WetFadeMetres, so the
                     // water shows through and the toe has no hard line. The quay's tidal face discards
                     // below its line for the same reason. Twin: CliffWaterlineMath.SubmergedKeep01.
-                    if (submergence > 0.0 && _WetFadeMetres > 0.0)
+                    if (submergence > 0.0 && _WetFadeMetres > 0.0 && seaHere)
                     {
                         float level = ceil(saturate(submergence / _WetFadeMetres) * 4.0) / 4.0;
                         keep = CliffBayer4(cell) >= level ? 1.0 : 0.0;
@@ -995,7 +1051,7 @@ Shader "HiddenHarbours/CliffFace"
                     // that steps every few columns. It rides the tide because it is measured from the
                     // line. Twin: CliffWaterlineMath.WetBandTopMetres, WetBand01.
                     float band = max(_DampBandMetres, 0.0);
-                    if (band > 0.0 && above >= 0.0)
+                    if (band > 0.0 && above >= 0.0 && seaAtLine)
                     {
                         float group = floor(cell.x / CLIFF_WET_TOP_GROUP);
                         float top = band * (0.55 + 0.9 * CliffHash(float2(group, 0.0), 1.0))
@@ -1009,14 +1065,14 @@ Shader "HiddenHarbours/CliffFace"
                     // cells its cover picks. A tint on the LIT rock, so it darkens with the day.
                     // Twin: CliffWaterlineMath.WeedFringe01.
                     float weedTop = _WeedMetres * (0.4 + 1.2 * CliffHash(float2(floor(cell.x / 2.0), 0.0), 3.0));
-                    if (_WeedMetres > 0.0 && above >= -1.0 / CLIFF_TEXELS_PER_METRE && above < weedTop
+                    if (_WeedMetres > 0.0 && seaAtLine && above >= -1.0 / CLIFF_TEXELS_PER_METRE && above < weedTop
                         && CliffHash(cell, 4.0) < _WeedDensity)
                         lit = lerp(lit, lit * _WeedTint.rgb, strength);
 
                     // BARNACLE flecks just above the weed: sparse cells lifted to a pale grey of their own
                     // light. Twin: CliffWaterlineMath.Barnacle01.
                     float barnFrom = max(_WeedMetres, 0.0) * 0.5;
-                    if (_BarnacleMetres > 0.0 && above >= barnFrom && above < barnFrom + _BarnacleMetres
+                    if (_BarnacleMetres > 0.0 && seaAtLine && above >= barnFrom && above < barnFrom + _BarnacleMetres
                         && CliffHash(cell, 5.0) < _BarnacleDensity)
                     {
                         float luma = dot(lit, float3(0.299, 0.587, 0.114));
@@ -1027,7 +1083,7 @@ Shader "HiddenHarbours/CliffFace"
                     // water, broken so it reads as broken water and not a painted stroke.
                     // Twin: CliffWaterlineMath.FoamCollar01, FoamFleck01.
                     float collar = max(_FoamCollarMetres, 0.0);
-                    if (collar > 0.0)
+                    if (collar > 0.0 && seaAtLine)
                     {
                         float c = abs(submergence - collar * saturate(_FoamCollarBias));
                         float ct = saturate(1.0 - c / collar);

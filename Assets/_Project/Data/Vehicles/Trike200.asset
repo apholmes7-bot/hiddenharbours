@@ -16,6 +16,11 @@ MonoBehaviour:
   DisplayName: Trike 200
   KindToken: road_vehicle
   Mesh: {fileID: 11400000, guid: fdd9e22f2548ba141b23a1f2959a8d7b, type: 2}
+  PaintSchemes:
+  - {fileID: 11400000, guid: 7b7a6032ab3b4125a9f227781fc48e7f, type: 2}
+  - {fileID: 11400000, guid: d367095667b4405e99218c72d3178d10, type: 2}
+  - {fileID: 11400000, guid: b6105f86a1dc4a8486df4f882f5319eb, type: 2}
+  - {fileID: 11400000, guid: 54395ff5dcea4e7abec07d975727d2e8, type: 2}
   MassKg: 132
   MaxSpeedMetersPerSecond: 7
   MaxReverseSpeedMetersPerSecond: 2

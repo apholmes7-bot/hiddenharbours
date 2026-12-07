@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4108bb4d1985b248ad446e599c1c94a, type: 3}
+  m_Name: GardenBedArt_island_bed
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.GardenBedArtDef
+  Id: gardenart.island_bed
+  Bare: {fileID: 18827933455762581, guid: 00e295ee043c4ae2b10e655abab8c43a, type: 3}
+  Crops:
+  - CropId: crop.potato
+    Seedlings: {fileID: -853341819957557125, guid: 126281ee52864313871b5cc8bf7d5bf2, type: 3}
+    Grown: {fileID: -8667936039207706885, guid: a9425b7a26e740249d516fab14c657fb, type: 3}
+    Ready: {fileID: 6337525241121025186, guid: 5f7fab559cb54281b16608d8cbaae206, type: 3}
+  - CropId: crop.carrot
+    Seedlings: {fileID: 2530206968469616820, guid: 3290fcd584e045089e107e94f213f945, type: 3}
+    Grown: {fileID: 4404973210123692973, guid: f4864db50a394109a8e22e8d8405d489, type: 3}
+    Ready: {fileID: 4957250935053022983, guid: 174dabd134f54e98a3abbbfd918ed2cf, type: 3}
+  - CropId: crop.cabbage
+    Seedlings: {fileID: -1659224297030676315, guid: 232aa9333ec74473ab73ccfc5ea8c8e7, type: 3}
+    Grown: {fileID: -4741118342116041528, guid: ee3aff91d45c421cbbccaf5d6aa07598, type: 3}
+    Ready: {fileID: -7041252924457575181, guid: 4159be9c820541efb7e1135e460713c2, type: 3}

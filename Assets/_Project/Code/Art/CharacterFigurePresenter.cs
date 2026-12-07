@@ -798,6 +798,9 @@ namespace HiddenHarbours.Art
         private void Stop(Refusal why)
         {
             _refusal = why;
+            // A figure not drawn is not standing idle: the skipper hidden aboard while he walks the wharf
+            // must settle again when he steps back on deck, not resume an idle begun before he left.
+            _life.EndIdle();
             RestoreSprite();
             if (_ashoreFigure != null) _ashoreFigure.Visible = false;
             StandDownAboard();

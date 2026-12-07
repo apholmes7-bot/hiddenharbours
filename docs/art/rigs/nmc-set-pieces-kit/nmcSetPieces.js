@@ -85,7 +85,7 @@
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
   // ---- geometry helpers (the St Peters kit's, verbatim in behaviour) ---------------------------------------------------------
   function F(out, v, mat, b, tag, em, tx) { const f = { v, mat, b: b || 0, db: 0, tag: tag || null, em: em || null }; if (tx) { f.uv = tx.uv; f.tex = tx.tex; } out.push(f); }
-  const TEX = {
+  const coursesEvery = (px) => { const c = px / (PPU * SE); return (u, v) => ((v / c) % 1 + 1) % 1 < 1 / px ? -1 : 0; }, TEX = {
     hribs: (u, v) => ((v / 0.115) % 1 + 1) % 1 < 0.3 ? -1 : 0,                       // aluminium siding, horizontal
     ribs: (u) => ((u / 0.16) % 1 + 1) % 1 < 0.45 ? 0 : -1,
     boards: (u, v) => ((v / 0.2) % 1 + 1) % 1 < 0.16 ? -1 : 0,
@@ -98,7 +98,7 @@
     wire: (u, v) => ((u / 0.05) % 1 + 1) % 1 < 0.5 && ((v / 0.05) % 1 + 1) % 1 < 0.5 ? 0 : -1,
     // 1.2.0: coursed ashlar (0.42 m courses, 0.9 m blocks, broken joints, a lighter block now and then); brick pavers in running bond
     ashlar: (u, v) => { const row = Math.floor(v / 0.42), fv = v - row * 0.42; if (fv < 0.045) return -1; const uu = u + ((row & 1) ? 0.45 : 0), col = Math.floor(uu / 0.9), fu = uu - col * 0.9; if (fu < 0.045) return -1; return (((col * 73856093) ^ (row * 19349663)) >>> 0) % 7 === 0 ? 1 : 0; },
-    pavers: (u, v) => { const row = Math.floor(v / 0.1); return ((v / 0.1) % 1 + 1) % 1 < 0.14 || ((((u / 0.2) + (row & 1) * 0.5) % 1) + 1) % 1 < 0.1 ? -1 : 0; },
+    pavers: (u, v) => { const row = Math.floor(v / 0.1); return ((v / 0.1) % 1 + 1) % 1 < 0.14 || ((((u / 0.2) + (row & 1) * 0.5) % 1) + 1) % 1 < 0.1 ? -1 : 0; },   paverCourses: coursesEvery(10), ashlarCourses: coursesEvery(19),   // the Route 91 bridge's walks and parapets, seen from above: a joint one pixel wide every 10 and 19 pixels, never a stipple
     // 1.3.0: sandstone bedding: beds about 0.2 m, a lighter bed now and then, a joint every metre or so
     bedding: (u, v) => { const row = Math.floor(v / 0.2), fv = v - row * 0.2; if (fv < 0.035) return -1; const col = Math.floor(u / 1.1 + row * 0.37), fu = u / 1.1 + row * 0.37 - col; if (fu < 0.03) return -1; let h = Math.imul(row + 7, 374761393) ^ Math.imul(col + 3, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) % 6 === 0 ? 1 : 0; },
   };
@@ -252,7 +252,7 @@
         anchors: { role: o.role, counter: HM ? [2.8, yD + 0.8, 0] : null, vendor: HM ? { seller: 'seller.nmc_harbourmaster', at: [2.8, 0.3, 1.5], sells: 'the cod licence (LicenseVendor on this counter; the game\u2019s LicenseDef)' } : null,
           flag: HM && o.flag ? [X0 + 0.22, hy + 0.95, 3.3] : null, dropBox: HM ? [0.05, yB + 0.95, 1.2] : null,
           words: HMW.concat([{ id: HM ? 'words.nmc_harbourmaster' : 'words.wharf_office', text: o.text, corners: [[sx0, yD + 0.034, sz0], [sx1, yD + 0.034, sz0], [sx1, yD + 0.034, sz1], [sx0, yD + 0.034, sz1]], note: 'the office\u2019s sign, lettered by the game' }]),
-          door: [dx, yB + 0.62, 0], interact: [dx + 0.2, yB + 0.9, 0], porchLight: [dx, yD + 0.1, zF + 1.99], hitch: [-5.62, 0, zF - 0.1] } };
+          door: [dx, yB + 0.62, 0], interact: [dx + 0.2, yB + 0.9, 0], porchLight: [dx, yD + 0.1, zF + 1.99], hitch: [-5.62, 0, zF - 0.1], signLampW: [sx0 + 0.3, yD + 0.31, sz1 + 0.13], signLampE: [sx1 - 0.3, yD + 0.31, sz1 + 0.13], era: 'mid', lamps: [{ id: 'lamp.office_porch', anchor: 'porchLight', kind: 'incandescent', colour: '#ffc58a' }, { id: 'lamp.office_sign_w', anchor: 'signLampW', kind: 'incandescent', colour: '#ffc58a' }, { id: 'lamp.office_sign_e', anchor: 'signLampE', kind: 'incandescent', colour: '#ffc58a' }] } };
     },
     notes: 'Stand it with its curb side (the door) to the yard. The hitch is the game\u2019s if it is ever towed: anchors().hitch. The porch light and the windows glow with o.lit while the office is open after dark.',
   };
@@ -369,7 +369,7 @@
       const zd = 0.7 + H * 0.55, yd = t + (b - t) * 0.45 + 0.06;
       box(out, -0.52, 0.52, yd, yd + 0.04, zd - 0.52, zd + 0.52, 'trim', 'daymark.border'); panelY(out, yd + 0.042, 1, -0.44, 0.44, zd - 0.44, zd + 0.44, day, 0.2, 'daymark');
       for (let z = 0.95; z < zt - 0.1; z += 0.3) stick(out, [-0.16, -b * 0.8 + (z / zt) * 0.3, z], [0.16, -b * 0.8 + (z / zt) * 0.3, z], 0.025, 'galv', 'ladder');
-      return { faces: out, mats: mats(['conc', 'galv', 'iron', 'trim', day, lamp]), anchors: { lamp: [0, 0, zt + 0.34], colour: red ? 'red' : 'green', note: 'flashes are the game\u2019s: the lens emits with o.lit' } };
+      return { faces: out, mats: mats(['conc', 'galv', 'iron', 'trim', day, lamp]), anchors: { lamp: [0, 0, zt + 0.34], colour: red ? 'red' : 'green', lamps: [{ id: red ? 'lamp.harbour_light_red' : 'lamp.harbour_light_green', anchor: 'lamp', kind: 'navigation', colour: red ? '#ff3b30' : '#2fe07a' }], note: 'flashes are the game\u2019s: the lens emits with o.lit' } };
     },
     notes: 'Stand on the head block of a breakwater arm, the daymark to the approach. Red on the east (starboard entering), green on the west.',
   };
@@ -410,7 +410,7 @@
     id: 'structure.nmc_restaurant', name: 'The restaurant', defType: 'SetPieceDef', scene: 'keyscene.nmc_wharf',
     layer: 'raised', walk: 'solid', mount: 'ground',
     footprints: [[[-8, -4.5], [8, -4.5], [8, 4.5], [-8, 4.5]], [[-8, 4.5], [11.6, 4.5], [11.6, 14.0], [-8, 14.0]], [[8, -3.2], [11.6, -3.2], [11.6, 4.5], [8, 4.5]]],
-    defaults: { text: 'RESTAURANT', paint: 'butter', lights: true, deck: true, patio: 5.4 },
+    defaults: { text: 'THE SANDBAR', paint: 'butter', lights: true, deck: true, patio: 5.4 },
     build(o) {
       const out = [], X0 = -8, X1 = 8, Y0 = -4.5, Y1 = 4.5, ZW = 3.4, wall = o.paint === 'red' ? 'red' : 'butter';
       box(out, X0 - 0.05, X1 + 0.05, Y0 - 0.05, Y1 + 0.05, -0.3, 0.02, 'conc', 'foundation', { noTop: true });
@@ -432,7 +432,7 @@
       box(out, -3.6, -2.0, yS - 0.55, yS - 0.2, 0.42, 0.47, 'wood', 'bench'); for (const x of [-3.45, -2.15]) box(out, x - 0.04, x + 0.04, yS - 0.52, yS - 0.23, 0, 0.42, 'iron', 'bench.leg');
       // the name board stands on the eave over the door, lit by two gooseneck lamps
       const nx0 = -3.6, nx1 = 3.6, ny = Y0 - 0.45 - 0.05, nz0 = G.ez + 0.02, nz1 = G.ez + 0.72;
-      box(out, nx0 - 0.05, nx1 + 0.05, ny - 0.06, ny, nz0 - 0.05, nz1 + 0.05, 'trim', 'name.board');
+      box(out, nx0 - 0.05, nx1 + 0.05, ny - 0.06, ny, nz0 - 0.05, nz1 + 0.05, 'trim', 'name.board'); const NEON = ['1111 1111 1111 1001', '1001 1001 1000 1101', '1001 1001 1110 1101', '1001 1111 1000 1011', '1001 1000 1000 1011', '1111 1000 1111 1001'], npx = 1 / PPU, npz = npx / CE, neX = 1.12, neZ = 1.95; box(out, neX - 2 * npx, neX + 21 * npx, Y0 - 0.04, Y0, neZ - 8 * npz, neZ + 2 * npz, 'navy', 'sign.neon_back'); NEON.forEach((row, r) => { for (let c = 0; c < row.length; c++) if (row[c] === '1') panelY(out, Y0 - 0.045, -1, neX + c * npx, neX + (c + 1) * npx, neZ - (r + 1) * npz, neZ - r * npz, 'flagR', 0.3, 'sign.neon', null, 'neon'); });   // one modest neon word, one art pixel per letter pixel
       F(out, [[nx0, ny - 0.064, nz0], [nx1, ny - 0.064, nz0], [nx1, ny - 0.064, nz1], [nx0, ny - 0.064, nz1]], 'board', -0.05, 'words.nmc_restaurant');
       for (const x of [nx0 + 1.0, nx1 - 1.0]) { stick(out, [x, ny, nz1 + 0.05], [x, ny - 0.45, nz1 + 0.3], 0.03, 'iron', 'name.lamp'); box(out, x - 0.1, x + 0.1, ny - 0.55, ny - 0.4, nz1 + 0.18, nz1 + 0.3, 'iron', 'name.lamp'); box(out, x - 0.08, x + 0.08, ny - 0.53, ny - 0.42, nz1 + 0.15, nz1 + 0.18, 'lampW', 'name.lens', { em: 'lamp' }); }
       // the roof: the kitchen hood on the yard slope, the stovepipe
@@ -468,10 +468,10 @@
           for (let s = 0; s < 8; s++) { const a0 = (s / 8) * 2 * Math.PI, a1 = ((s + 1) / 8) * 2 * Math.PI; F(out, [[tx + R * Math.cos(a0), ty + R * Math.sin(a0), zr], [tx + R * Math.cos(a1), ty + R * Math.sin(a1), zr], [tx, ty, za]], s % 2 ? m : 'trim', 0.1 + 0.06 * Math.cos(a0 + 2.4), 'patio.umbrella'); } }
         if (o.lights) { const poles = [[X0 + 0.1, YR - 0.1], [11.5, YR - 0.1], [11.5, -3.1]]; for (const [x, y] of poles) stick(out, [x, y, DZ + 1.0], [x, y, DZ + 3.1], 0.05, 'ptwood', 'lights.pole');
           const span = (A, B, n) => { for (let k = 0; k <= n; k++) { const t = k / n, sag = 0.35 * Math.sin(Math.PI * t), x = A[0] + (B[0] - A[0]) * t, y = A[1] + (B[1] - A[1]) * t, z = DZ + 3.05 - sag;
-            box(out, x - 0.045, x + 0.045, y - 0.045, y + 0.045, z - 0.1, z - 0.02, 'amber', 'lights.bulb', { em: 'lamp' }); if (k) { const t2 = (k - 1) / n; stick(out, [A[0] + (B[0] - A[0]) * t2, A[1] + (B[1] - A[1]) * t2, DZ + 3.05 - 0.35 * Math.sin(Math.PI * t2)], [x, y, z], 0.012, 'iron', 'lights.wire'); } } };
+            if (k) {   /* the bulbs are the game's: anchors().strings */ const t2 = (k - 1) / n; stick(out, [A[0] + (B[0] - A[0]) * t2, A[1] + (B[1] - A[1]) * t2, DZ + 3.05 - 0.35 * Math.sin(Math.PI * t2)], [x, y, z], 0.012, 'iron', 'lights.wire'); } } };
           span(poles[0], poles[1], 26); span(poles[1], poles[2], 14); span([X1 - 0.1, -3.1, 0], poles[2], 5); } }
-      return { faces: out, mats: mats(['butter', 'red', 'roofAsph', 'trim', 'glass', 'green', 'canvasG', 'wood', 'ptwood', 'galv', 'iron', 'conc', 'chalk', 'board', 'propane', 'navy', 'amber', 'lampW']),
-        anchors: { door: [-0.45, Y0 - 1.6, 0], takeout: [3.45, Y0 - 0.9, 0], deckDoor: [7.2, Y1 + 0.6, 0.55], deckSteps: [9.3, -4.4, 0], deckZ: 0.55, patio: o.deck ? { box: [X0, 11.6, 8.6, 8.6 + (+o.patio || 0)], z: 0.55, tables: 8, seats: 32, umbrellas: 8, note: 'the rear patio over the water: the deck extended north' } : null,
+      return { faces: out, mats: mats(['butter', 'red', 'roofAsph', 'trim', 'glass', 'green', 'canvasG', 'wood', 'ptwood', 'galv', 'iron', 'conc', 'chalk', 'board', 'propane', 'navy', 'amber', 'lampW', 'flagR']),
+        anchors: { era: 'contemporary', porchLamp: [-0.45, Y0 - 0.13, 2.25], nameLampW: [nx0 + 1.0, ny - 0.475, nz1 + 0.15], nameLampE: [nx1 - 1.0, ny - 0.475, nz1 + 0.15], neonOpen: [neX + 9.5 * npx, Y0 - 0.045, neZ - 3 * npz], lamps: [{ id: 'lamp.restaurant_porch', anchor: 'porchLamp', kind: 'incandescent', colour: '#ffc58a' }, { id: 'lamp.restaurant_name_w', anchor: 'nameLampW', kind: 'incandescent', colour: '#ffc58a' }, { id: 'lamp.restaurant_name_e', anchor: 'nameLampE', kind: 'incandescent', colour: '#ffc58a' }], signs: [{ id: 'sign.nmc_restaurant_open', glowSprite: 'SetPiece_restaurant_glow', anchor: 'neonOpen', colours: ['#ff4a3a'], castColour: '#ff6a4a', radiusM: 2.5, strength: 0.6, on: 'hours' }], strings: o.deck && o.lights ? [[[X0 + 0.1, 8.5 + (+o.patio || 0)], [11.5, 8.5 + (+o.patio || 0)], 27], [[11.5, 8.5 + (+o.patio || 0)], [11.5, -3.1], 15], [[X1 - 0.1, -3.1], [11.5, -3.1], 6]].map((q, i) => ({ id: 'string.restaurant_deck_' + (i + 1), from: [q[0][0], q[0][1], 3.6], to: [q[1][0], q[1][1], 3.6], sagM: 0.35, bulbs: q[2], colours: ['#ffd9a0'] })) : [], door: [-0.45, Y0 - 1.6, 0], takeout: [3.45, Y0 - 0.9, 0], deckDoor: [7.2, Y1 + 0.6, 0.55], deckSteps: [9.3, -4.4, 0], deckZ: 0.55, patio: o.deck ? { box: [X0, 11.6, 8.6, 8.6 + (+o.patio || 0)], z: 0.55, tables: 8, seats: 32, umbrellas: 8, note: 'the rear patio over the water: the deck extended north' } : null,
           words: [{ id: 'words.nmc_restaurant', text: o.text, corners: [[nx0, ny - 0.064, nz0], [nx1, ny - 0.064, nz0], [nx1, ny - 0.064, nz1], [nx0, ny - 0.064, nz1]], note: 'the name board over the door; the owner names the place' },
             { id: 'words.nmc_restaurant_menu', text: 'CHOWDER \u00b7 FISH & CHIPS \u00b7 LOBSTER ROLLS', corners: [[mx0, yS - 0.044, mz0], [mx1, yS - 0.044, mz0], [mx1, yS - 0.044, mz1], [mx0, yS - 0.044, mz1]], note: 'the takeout\u2019s chalk menu; the game may bind it to the day\u2019s catch' }] } };
     },
@@ -511,7 +511,7 @@
       cylX(out, X1 + 0.02, X1 + 0.2, -0.8, 1.1, 0.3, 10, 'iron', 'hose.reel'); cylX(out, X1 + 0.06, X1 + 0.16, -0.8, 1.1, 0.26, 10, 'hose', 'hose');
       for (let k = 0; k < 2; k++) box(out, 2.35, 3.05, 1.55 - 0.02, 2.05, k * 0.36, k * 0.36 + 0.34, 'tote', 'totes');
       return { faces: out, mats: mats(['shake', 'trim', 'galv', 'glass', 'chrome', 'canvasB', 'wood', 'board', 'navy', 'iron', 'lampW', 'chalk', 'siding', 'hose', 'tote', 'conc']),
-        anchors: { counter: [-1.1, Y1 + 0.85, 0], door: [1.55, Y1 + 0.7, 0], iceChest: [-3.9, -0.3, 0.96],
+        anchors: { signLampW: [sx0 + 0.6, yN + 0.42, sz1 + 0.14], signLampE: [sx1 - 0.6, yN + 0.42, sz1 + 0.14], era: 'rustic', lamps: [{ id: 'lamp.fish_market_sign_w', anchor: 'signLampW', kind: 'incandescent', colour: '#ffc58a' }, { id: 'lamp.fish_market_sign_e', anchor: 'signLampE', kind: 'incandescent', colour: '#ffc58a' }], counter: [-1.1, Y1 + 0.85, 0], door: [1.55, Y1 + 0.7, 0], iceChest: [-3.9, -0.3, 0.96],
           words: [{ id: 'words.nmc_fish_market', text: o.text, corners: [[sx0, yN + 0.044, sz0], [sx1, yN + 0.044, sz0], [sx1, yN + 0.044, sz1], [sx0, yN + 0.044, sz1]], note: 'the name board on the eave over the awning, under two gooseneck lamps' }].concat(W) } };
     },
     notes: 'Stand it with local +Y to the yard (dir 4), beside the harbourmaster\u2019s office. The window, the door lamp and the two sign lamps glow with o.lit while it is open.',
@@ -592,8 +592,8 @@
       for (const a of [-hr + 0.15, hr - 0.27]) F(out, [[a, -hL, D + 0.004], [a + 0.12, -hL, D + 0.004], [a + 0.12, hL, D + 0.004], [a, hL, D + 0.004]], 'lineW', 0.12, 'deck.edgeLine');
       for (const s of [-1, 1]) {
         box(out, s < 0 ? -kb : hr, s < 0 ? -hr : kb, -hL, hL, D - 0.02, D + 0.15, 'granite', 'deck.kerb');
-        boxT(out, s < 0 ? -pw : kb, s < 0 ? -kb : pw, -hL, hL, D - 0.02, D + 0.14, 'brick', 'deck.sidewalk', 'pavers');
-        boxT(out, s < 0 ? -hw : pw, s < 0 ? -pw : hw, -hL, hL, D - 0.02, D + 0.5, 'granite', 'deck.parapet', 'ashlar');
+        boxT(out, s < 0 ? -pw : kb, s < 0 ? -kb : pw, -hL, hL, D - 0.02, D + 0.14, 'brick', 'deck.sidewalk', 'paverCourses');
+        boxT(out, s < 0 ? -hw : pw, s < 0 ? -pw : hw, -hL, hL, D - 0.02, D + 0.5, 'granite', 'deck.parapet', 'ashlarCourses');
         railRun(out, [s * (hw - 0.22), -hL + 0.95], [s * (hw - 0.22), hL - 0.95], D + 0.5, 0.64, { post: 1.8, mat: 'railGreen', rails: [0.6, 0.3, 0.08], tag: 'deck.railing' }); }
       // the newels: granite, capped, a lantern on each, a bronze plate on the face toward the approach
       const NWh = 0.48, words = [];
@@ -908,7 +908,7 @@
       for (const x of [-hw, hw]) box(out, x - 0.08, x + 0.08, -0.08, 0.08, 0, z1 + 0.35, 'ptwood', 'post');
       box(out, -hw, hw, 0.02, 0.1, z0, z1, 'navy', 'board'); const P1 = [[-0.08, 0.104, z0 + 0.08], [-hw + 0.1, 0.104, z0 + 0.08], [-hw + 0.1, 0.104, z1 - 0.08], [-0.08, 0.104, z1 - 0.08]], P2 = [[hw - 0.1, 0.104, z0 + 0.08], [0.08, 0.104, z0 + 0.08], [0.08, 0.104, z1 - 0.08], [hw - 0.1, 0.104, z1 - 0.08]];
       F(out, P1, 'board', 0.2, 'words.nmc_crossing_notice'); F(out, P2, 'chalk', 0.2, 'words.nmc_crossing_tides');
-      F(out, [[hw + 0.25, 0.45, z1 + 0.2], [-hw - 0.25, 0.45, z1 + 0.2], [-hw - 0.25, -0.1, z1 + 0.5], [hw + 0.25, -0.1, z1 + 0.5]], 'roofAsph', 0.1, 'roof');
+      F(out, [[hw + 0.25, 0.45, z1 + 0.2], [-hw - 0.25, 0.45, z1 + 0.2], [-hw - 0.25, -0.1, z1 + 0.5], [hw + 0.25, -0.1, z1 + 0.5]], 'roofAsph', 0.1, 'roof'); panelY(out, 0.45, 1, -hw - 0.25, hw + 0.25, z1 + 0.1, z1 + 0.2, 'ptwood', -0.1, 'roof.fascia'); panelY(out, -0.1, -1, -hw - 0.25, hw + 0.25, z1 + 0.4, z1 + 0.5, 'ptwood', -0.2, 'roof.fascia'); for (const s of [-1, 1]) { const x = s * (hw + 0.25), q = [[x, 0.45, z1 + 0.1], [x, -0.1, z1 + 0.4], [x, -0.1, z1 + 0.5], [x, 0.45, z1 + 0.2]]; F(out, s > 0 ? q : q.reverse(), 'ptwood', s > 0 ? -0.05 : -0.25, 'roof.fascia'); } box(out, -hw, hw, 0.1, 0.32, z0 - 0.07, z0, 'ptwood', 'shelf'); box(out, -hw - 0.25, hw + 0.25, -0.32, -0.06, z1 + 0.44, z1 + 0.52, 'ptwood', 'roof.ridge');
       stick(out, [hw, 0, z1], [hw + 0.45, 0.1, z1], 0.04, 'cast', 'bell.bracket'); cyl(out, hw + 0.45, 0.1, z1 - 0.34, z1 - 0.05, 0.14, 0.07, 10, 'bronze', 'bell');
       return { faces: out, mats: mats(['ptwood', 'navy', 'board', 'chalk', 'roofAsph', 'cast', 'bronze']), anchors: { bell: [hw + 0.45, 0.1, z1 - 0.2], read: [0, 1.1, 0],
         words: [{ id: 'words.nmc_crossing_notice', text: '', note: 'the crossing\u2019s notice: cross on the ebb, return before the flood; blank in pictures' }, { id: 'words.nmc_crossing_tides', text: '', bind: 'tide.today', note: 'today\u2019s low and high waters from the game\u2019s tide table' }] } }; },
@@ -923,8 +923,8 @@
 
   /* A LIFE RING POST (prop.nmc_life_ring) — a post with an orange life ring (a hole, four white bands) on its red line box. */
   PIECES.lifeRingPost = { id: 'prop.nmc_life_ring', name: 'Life ring post', defType: 'SetPieceDef', scene: 'keyscene.nmc_landing', layer: 'raised', walk: 'solid', mount: 'ground', footprints: [],
-    defaults: {}, build() { const out = []; box(out, -0.07, 0.07, -0.07, 0.07, 0, 1.7, 'ptwood', 'post'); box(out, -0.45, 0.45, 0.07, 0.2, 0.95, 1.65, 'flagR', 'box');
-      for (let k = 0; k < 16; k++) { const a0 = k / 16 * 2 * Math.PI, a1 = (k + 1) / 16 * 2 * Math.PI, m = k % 4 === 0 ? 'lineW' : 'orange', P = (r, a, y) => [r * Math.cos(a), y, 1.28 + r * Math.sin(a)]; F(out, [P(0.32, a1, 0.28), P(0.32, a0, 0.28), P(0.17, a0, 0.28), P(0.17, a1, 0.28)], m, Math.sin(a0 + 0.2) > 0 ? 0.15 : -0.05, 'ring'); F(out, [P(0.32, a0, 0.2), P(0.32, a1, 0.2), P(0.32, a1, 0.28), P(0.32, a0, 0.28)], m, Math.sin(a0 + 0.2) > 0 ? 0.05 : -0.2, 'ring'); F(out, [P(0.17, a1, 0.2), P(0.17, a0, 0.2), P(0.17, a0, 0.28), P(0.17, a1, 0.28)], m, -0.25, 'ring'); } return { faces: out, mats: mats(['ptwood', 'flagR', 'orange', 'lineW']), anchors: { take: [0, 0.8, 0] } }; }, notes: 'Face (local +Y) to the path.' };
+    defaults: {}, build() { const out = []; box(out, -0.07, 0.07, -0.07, 0.07, 0, 1.7, 'ptwood', 'post'); box(out, -0.45, 0.45, 0.07, 0.36, 0.95, 1.62, 'flagR', 'box'); box(out, -0.48, 0.48, 0.04, 0.4, 1.62, 1.68, 'lineW', 'box.cap');
+      for (let k = 0; k < 16; k++) { const a0 = k / 16 * 2 * Math.PI, a1 = (k + 1) / 16 * 2 * Math.PI, m = k % 4 === 0 ? 'lineW' : 'orange', P = (r, a, y) => [r * Math.cos(a), y, 1.28 + r * Math.sin(a)]; F(out, [P(0.32, a1, 0.44), P(0.32, a0, 0.44), P(0.17, a0, 0.44), P(0.17, a1, 0.44)], m, Math.sin(a0 + 0.2) > 0 ? 0.15 : -0.05, 'ring'); F(out, [P(0.32, a0, 0.36), P(0.32, a1, 0.36), P(0.32, a1, 0.44), P(0.32, a0, 0.44)], m, Math.sin(a0 + 0.2) > 0 ? 0.05 : -0.2, 'ring'); F(out, [P(0.17, a1, 0.36), P(0.17, a0, 0.36), P(0.17, a0, 0.44), P(0.17, a1, 0.44)], m, -0.25, 'ring'); } return { faces: out, mats: mats(['ptwood', 'flagR', 'orange', 'lineW']), anchors: { take: [0, 0.8, 0] } }; }, notes: 'Face (local +Y) to the path.' };
 
   /* THE COMFORT STATION (structure.nmc_camp_comfort) — Loop A's washrooms: an 8 x 6 m building in cedar shakes, a gable roof, two
      doors under a porch (words.nmc_comfort_men / _women, blank), louvred vents, a lamp over each door, a drinking fountain, a bench. */
@@ -1043,20 +1043,63 @@
   // =====================================================================================================================
   //  THE CAMERA, THE CELL, THE LIGHT (the St Peters kit's)
   // =====================================================================================================================
-  const MODELS = new Map();
+  const MODELS = new Map(), FLAT = { aoRes: 32, sunRes: 64, thinPx: 6, thinRadius: 2, listedRadius: 6, blobPx: 6, texturedAgree: 3, passes: 3, listed: { routeBridge: ['deck.sidewalk', 'deck.parapet', 'deck.kerb'] } };   // the flat-tone pass, opt-in ({ flatPass: true }): light maps as fine as the 32 px art grid or finer; the pass's limits; the faces a fine railing shadows
   function spec(key, o) { const P = PIECES[key]; if (!P) throw new Error('NmcSetPieces: no piece "' + key + '"'); return Object.assign({}, P.defaults, o || {}); }
   function geomKey(key, o) { const s = spec(key, o), g = {}; for (const k of Object.keys(PIECES[key].defaults)) g[k] = s[k]; return key + '|' + JSON.stringify(g); }
-  function built(key, o) { const gk = geomKey(key, o); let B = MODELS.get(gk); if (B) return B;
-    const s = spec(key, o), b = PIECES[key].build(s), mdl = LT().model(b.faces, b.mats, { aoRes: 12, sunRes: 24 });
+  function built(key, o) { const fine = !!(o && o.flatPass), gk = geomKey(key, o) + (fine ? '|flatPass' : ''); let B = MODELS.get(gk); if (B) return B;
+    const s = spec(key, o), b = PIECES[key].build(s), mdl = LT().model(b.faces, b.mats, fine ? { aoRes: FLAT.aoRes, sunRes: FLAT.sunRes } : { aoRes: 12, sunRes: 24 });
     B = { key, s, b, mdl }; MODELS.set(gk, B); if (MODELS.size > 64) MODELS.delete(MODELS.keys().next().value); return B; }
   function basis(dir) { const a = ((dir | 0) % 8) * Math.PI / 4; return { ct: Math.cos(a), st: Math.sin(a), se: SE, ce: CE, S: PPU }; }
   function projRaw(p, B) { const xr = p[0] * B.ct - p[1] * B.st, yr = p[0] * B.st + p[1] * B.ct; return [xr * B.S, -(yr * B.se + p[2] * B.ce) * B.S, yr * B.ce - p[2] * B.se]; }
   function cellOf(B0, dir) { const B = basis(dir); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
     for (const f of B0.b.faces) for (const p of f.v) { const q = projRaw(p, B); if (q[0] < x0) x0 = q[0]; if (q[0] > x1) x1 = q[0]; if (q[1] < y0) y0 = q[1]; if (q[1] > y1) y1 = q[1]; }
     const pad = 3, ox = Math.ceil(-x0) + pad, oy = Math.ceil(-y0) + pad; return { w: Math.ceil(x1 - x0) + 2 * pad + 1, h: Math.ceil(y1 - y0) + 2 * pad + 1, px: ox, py: oy, C: Object.assign({}, B, { ox, oy }) }; }
-  function frame(key, dir, o) { const B0 = built(key, o), c = cellOf(B0, dir), fr = LT().frame(B0.mdl, c.C, c.w, c.h); fr.cell = c; fr.piece = key; fr.dir = dir | 0; fr.built = B0; if (!fr.C) fr.C = c.C; return fr; }
+  function frame(key, dir, o) { const B0 = built(key, o), c = cellOf(B0, dir), fr = LT().frame(B0.mdl, c.C, c.w, c.h); fr.cell = c; fr.piece = key; fr.dir = dir | 0; fr.built = B0; fr.flatLight = !(o && (o.flat === false || o.flatPass)); if (!fr.C) fr.C = c.C; return fr; }   // flat stepped tones, no dots (12-05)
   function skyOf(o) { return LT().skyOf(o || {}); }
-  function relight(fr, sky, o) { o = o || {}; const lit = o.lit != null ? +o.lit : 0; return LT().relight(fr, sky || skyOf(o), { outline: !!o.outline, lights: o.lights || [], emit: () => lit }); }
+  function relight(fr, sky, o) { o = o || {}; const lit = o.lit != null ? +o.lit : 0, px = LT().relight(fr, sky || skyOf(o), { outline: !!o.outline, lights: o.lights || [], emit: () => lit }); if (!o.outline && o.flatPass) flat(fr, px); return px; }
+  /* FLAT TONES. The light reads occlusion maps, and a map texel never lands square on an art pixel, so a lit frame can carry
+     stray pixels inside a face that should be one flat tone. Flat stepped tones are the look, so the light ends with this pass:
+       THIN   a face at most FLAT.thinPx wide on screen, or one a piece lists by tag (FLAT.listed), takes, pixel by pixel, the
+              commonest colour of its own pixels on the same texture step in a (2 r + 1) window: paint lines, kerbs and the
+              walks under a railing lose their ticks; shadows keep their shape and courses their joints.
+       BLOBS  inside one untextured face, an island of at most FLAT.blobPx pixels that does not touch the silhouette takes the
+              commonest colour its own face carries round it (the tick a paint line leaves on the road beside it). Inside a textured face only a single pixel is taken, and only when at least
+              FLAT.texturedAgree of its four neighbours agree and sit on its own texture step, so a joint or a board gap one
+              pixel wide is never taken for a stray.
+     The silhouette, every boundary between two faces and every colour stay the light's: no pixel gains a colour its own face
+     did not already carry in this frame. Deterministic. Opt-in: a caller passes { flatPass: true } (the key scene bake does);
+     every other caller keeps the light's own flat mode (fr.flatLight) and the coarse maps, so their pictures do not move. */
+  function flat(fr, px) {
+    const W = fr.W, H = fr.H, gb = fr.gb, faces = fr.mdl.faces, tags = fr.mdl.TAGS, N = W * H, col = new Int32Array(N); let changed = 0;
+    for (let i = 0; i < N; i++) col[i] = px[i * 4 + 3] ? (px[i * 4] << 16 | px[i * 4 + 1] << 8 | px[i * 4 + 2]) : -1;
+    const put = (i, c) => { col[i] = c; px[i * 4] = c >> 16; px[i * 4 + 1] = (c >> 8) & 255; px[i * 4 + 2] = c & 255; };
+    const box = new Map(), listed = FLAT.listed[fr.piece] || [], thin = new Map();
+    for (let i = 0; i < N; i++) { if (col[i] < 0) continue; const f = gb.fid[i], x = i % W, y = (i / W) | 0; let b = box.get(f); if (!b) box.set(f, b = [x, x, y, y]); if (x < b[0]) b[0] = x; if (x > b[1]) b[1] = x; if (y < b[2]) b[2] = y; if (y > b[3]) b[3] = y; }
+    for (const [f, b] of box) { if (listed.includes(tags[faces[f].ti])) thin.set(f, FLAT.listedRadius); else if (!faces[f].tex && Math.min(b[1] - b[0], b[3] - b[2]) + 1 <= FLAT.thinPx) thin.set(f, FLAT.thinRadius); }
+    if (thin.size) { const src = col.slice();
+      for (let i = 0; i < N; i++) { const f = gb.fid[i]; if (src[i] < 0 || !thin.has(f)) continue; const R = thin.get(f), x = i % W, y = (i / W) | 0, votes = new Map();
+        for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue; const j = yy * W + xx; if (src[j] < 0 || gb.fid[j] !== f || gb.sb[j] !== gb.sb[i]) continue; votes.set(src[j], (votes.get(src[j]) || 0) + 1); }
+        let best = src[i], bn = votes.get(src[i]) || 0; for (const [c, n] of votes) if (n > bn) { best = c; bn = n; }
+        if (best !== src[i]) { put(i, best); changed++; } } }
+    const stamp = new Int32Array(N);
+    for (let pass = 1; pass <= FLAT.passes; pass++) { let did = 0, mark = 0; stamp.fill(0);
+      for (let s = 0; s < N; s++) { if (stamp[s] || col[s] < 0) continue; const fid = gb.fid[s], c = col[s], textured = !!faces[fid].tex, cap = textured ? 1 : FLAT.blobPx;
+        const comp = [s]; stamp[s] = ++mark; let ok = true; const border = new Map();
+        for (let q = 0; q < comp.length && ok; q++) { const i = comp[q], x = i % W, y = (i / W) | 0;
+          for (const j of [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, y > 0 ? i - W : -1, y < H - 1 ? i + W : -1]) {
+            if (j < 0 || col[j] < 0) { ok = false; break; }
+            if (gb.fid[j] !== fid) { if (textured) { ok = false; break; } continue; }
+            if (col[j] !== c) { if (!textured || gb.sb[j] === gb.sb[i]) border.set(col[j], (border.get(col[j]) || 0) + 1); continue; }
+            if (stamp[j] === mark) continue;
+            if (stamp[j] || comp.length >= cap) { ok = false; break; }
+            stamp[j] = mark; comp.push(j); } }
+        if (!ok || !border.size) continue;
+        let best = -1, bn = 0, tot = 0; for (const [k, n] of border) { tot += n; if (n > bn || (n === bn && k < best)) { best = k; bn = n; } }
+        if (textured ? bn < FLAT.texturedAgree : bn * 2 < tot) continue;
+        for (const i of comp) put(i, best); did += comp.length; }
+      changed += did; if (!did) break; }
+    return changed;
+  }
   function render(key, dir, o) { o = o || {}; const fr = frame(key, dir, o); return { w: fr.W, h: fr.H, px: fr.cell.px, py: fr.cell.py, rgba: relight(fr, o.sky || skyOf(o), o), frame: fr }; }
   function castShadow(fr, sky) { return LT().castShadow(fr, sky, { z: 0 }); }
   function view(fr, ch, sky) { return LT().view(fr, ch, sky); }
@@ -1081,7 +1124,7 @@
   }
   // a piece painted pixel by pixel (the Falls' water): { w, h, px, py, rgba, Z }
   function paint(key, o) { const P = PIECES[key]; if (!P || !P.paint) throw new Error('NmcSetPieces: ' + key + ' has no painter'); return P.paint(spec(key, o)); }
-  const API = { VERSION, PPU, RAMPS, PIECES, KEYS: Object.keys(PIECES), CRANE, LOADS, CRANE_STATES, craneState, craneIK, craneTipZ, spec, built, basis, projRaw, cellOf, frame, relight, render, castShadow, view, facings, anchors, footprint, gameplay, skyOf, NAMES, paint, fallsZ, lipOff };
+  const API = { VERSION, PPU, RAMPS, PIECES, KEYS: Object.keys(PIECES), CRANE, LOADS, CRANE_STATES, craneState, craneIK, craneTipZ, spec, built, basis, projRaw, cellOf, frame, relight, render, flat, FLAT, castShadow, view, facings, anchors, footprint, gameplay, skyOf, NAMES, paint, fallsZ, lipOff };
   root.NmcSetPieces = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

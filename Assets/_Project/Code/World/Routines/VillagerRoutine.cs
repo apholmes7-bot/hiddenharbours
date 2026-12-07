@@ -82,6 +82,7 @@ namespace HiddenHarbours.World
         private bool _reported;
         private float _nextShelterCheck;
         private bool _headingHeld;
+        private int _holdStorey;
 
         // ---- days that leave this region (cross-region routines, owner ask 2026-11-15) -------------
         // Null for every routine that never leaves its region: those villagers run exactly the code
@@ -187,6 +188,7 @@ namespace HiddenHarbours.World
                                 Today.InterruptibleAt(pose.BlockIndex), pose.Shelter, pose.BlockIndex))
                 return false;
 
+            _holdStorey = pose.Storey;
             _talkingTo = player;
             return true;
         }
@@ -537,7 +539,7 @@ namespace HiddenHarbours.World
                     // honest move is to stop overlaying at all and hand her straight back to the pure
                     // function: that crossing is about to hide (or reveal) her anyway, so the jump
                     // happens where nobody can see it rather than through a drawn door.
-                    if (pose.Shelter != _hold.Shelter) _hold.Cancel();
+                    if (pose.Shelter != _hold.Shelter || pose.Storey != _holdStorey) _hold.Cancel();
                     break;
             }
         }
@@ -591,7 +593,14 @@ namespace HiddenHarbours.World
                 ? InteriorFor(_hold.Shelter, _hold.ShelterBlockIndex)
                 : InteriorFor(pose);
             RoutineShelter shelter = _hold.IsActive ? _hold.Shelter : pose.Shelter;
-            bool visible = RoutinePlan.IsVisible(shelter, interior == null || interior.IsInside);
+            // ⭐ AND ON THE PLAYER'S STOREY (tavern round 8). Indoors she is drawn only while the player is on
+            // the floor she is on: the bar's people are not drawn in the flat above them, nor the keeper
+            // upstairs in the bar. Every station before storeys is on the ground floor, so a house's people are
+            // drawn exactly as before while the player is downstairs, and not through the floor while he is up.
+            int storey = _hold.IsActive ? _holdStorey : pose.Storey;
+            bool visible = interior == null
+                ? RoutinePlan.IsVisible(shelter, true)
+                : RoutinePlan.IsVisible(shelter, interior.IsInside, storey, interior.Level);
 
             if (_renderer != null && _renderer.enabled != visible) _renderer.enabled = visible;
             if (_talkable != null && _talkable.enabled != visible) _talkable.enabled = visible;

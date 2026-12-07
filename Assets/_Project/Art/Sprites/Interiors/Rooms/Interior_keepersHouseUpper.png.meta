@@ -1,0 +1,338 @@
+fileFormatVersion: 2
+guid: 95b9dc90dabd59b47b43be0021526beb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8813162681638280676
+    second: Interior_keepersHouseUpper_0
+  - first:
+      213: -8927749510436067848
+    second: Interior_keepersHouseUpper_1
+  - first:
+      213: -3788121585321029489
+    second: Interior_keepersHouseUpper_2
+  - first:
+      213: 2104938415259712893
+    second: Interior_keepersHouseUpper_3
+  - first:
+      213: 1611050672626148876
+    second: Interior_keepersHouseUpper_4
+  - first:
+      213: 988346819247408946
+    second: Interior_keepersHouseUpper_5
+  - first:
+      213: -3101890306617331891
+    second: Interior_keepersHouseUpper_6
+  - first:
+      213: 7173100465116093185
+    second: Interior_keepersHouseUpper_7
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Interior_keepersHouseUpper_d0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 278
+        width: 330
+        height: 278
+      alignment: 9
+      pivot: {x: 0.5, y: 0.38129497}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 442d8af3ed0f21947a820d62b747129c
+      internalID: 139624890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Interior_keepersHouseUpper_d1
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 278
+        width: 330
+        height: 278
+      alignment: 9
+      pivot: {x: 0.5, y: 0.38129497}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 674489c1911832445b3b3c8b87c29f89
+      internalID: -125376946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Interior_keepersHouseUpper_d2
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 278
+        width: 330
+        height: 278
+      alignment: 9
+      pivot: {x: 0.5, y: 0.38129497}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 947e4f0dac3c3ca4e8b41643a558448e
+      internalID: 982461443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Interior_keepersHouseUpper_d3
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 278
+        width: 330
+        height: 278
+      alignment: 9
+      pivot: {x: 0.5, y: 0.38129497}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 098be44bd34bbe246a09b4c69c40d313
+      internalID: 1223183274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Interior_keepersHouseUpper_d4
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 278
+        width: 330
+        height: 278
+      alignment: 9
+      pivot: {x: 0.5, y: 0.38129497}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed968e048267a4b49b7f3d4901b94558
+      internalID: 1740436979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Interior_keepersHouseUpper_d5
+      rect:
+        serializedVersion: 2
+        x: 1650
+        y: 278
+        width: 330
+        height: 278
+      alignment: 9
+      pivot: {x: 0.5, y: 0.38129497}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b795575118b7a894ea9a27f4390bb106
+      internalID: -1439129733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Interior_keepersHouseUpper_d6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 330
+        height: 278
+      alignment: 9
+      pivot: {x: 0.5, y: 0.38129497}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4eec9dcfb5b36e14aad6fab3aab861f2
+      internalID: 810851775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Interior_keepersHouseUpper_d7
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 0
+        width: 330
+        height: 278
+      alignment: 9
+      pivot: {x: 0.5, y: 0.38129497}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 460aa930429733e4e9b46eeb264b6a33
+      internalID: -1418256268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 8f642ad7859ba77419047197b6816a37
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Interior_keepersHouseUpper_d0: 139624890
+      Interior_keepersHouseUpper_d1: -125376946
+      Interior_keepersHouseUpper_d2: 982461443
+      Interior_keepersHouseUpper_d3: 1223183274
+      Interior_keepersHouseUpper_d4: 1740436979
+      Interior_keepersHouseUpper_d5: -1439129733
+      Interior_keepersHouseUpper_d6: 810851775
+      Interior_keepersHouseUpper_d7: -1418256268
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -31,7 +31,7 @@ namespace HiddenHarbours.Vehicles
     /// EditMode fixture) that is a no-op rather than a null reference.</para>
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class VehicleDoor : MonoBehaviour, IInteractable, IDriveSeat
+    public sealed class VehicleDoor : MonoBehaviour, IInteractable, IDriveSeat, IImplementSeat
     {
         [Tooltip("How close (m) the player must stand to work the door. Forgiving enough not to hunt for " +
                  "a spot (P5), tight enough that you cannot open the driver's door from the curb side — " +
@@ -44,6 +44,8 @@ namespace HiddenHarbours.Vehicles
         [SerializeField] private bool _requiresFacing;
 
         private VehicleController _controller;
+        private ForkCarrier _forks;
+        private bool _forksLooked;
         private ParkedVehicle _parked;
         private string _id;
 
@@ -189,6 +191,20 @@ namespace HiddenHarbours.Vehicles
             _controller.Throttle = 0f;
             _controller.SteerDemand = 0f;
             _controller.Brake = false;
+            SetImplementInput(0f);
+        }
+
+        /// <inheritdoc/>
+        /// <remarks>Handed on to her forks when she has them (<see cref="ForkCarrier"/>); a machine with no
+        /// implement ignores it.</remarks>
+        public void SetImplementInput(float lift)
+        {
+            if (!_forksLooked)
+            {
+                _forks = GetComponent<ForkCarrier>();
+                _forksLooked = true;
+            }
+            if (_forks != null) _forks.LiftDemand = Mathf.Clamp(lift, -1f, 1f);
         }
 
         /// <inheritdoc/>
@@ -211,6 +227,7 @@ namespace HiddenHarbours.Vehicles
             // Left ON, as a handbrake. Throttle alone would leave her coasting the length of the park at
             // the def's small coast rate — a truck the player stepped out of should be where they left her.
             _controller.Brake = true;
+            SetImplementInput(0f);   // the forks stop where they are
         }
 
         // ---- the interact seam -------------------------------------------------------------------

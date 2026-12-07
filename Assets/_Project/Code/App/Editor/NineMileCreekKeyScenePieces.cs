@@ -458,14 +458,17 @@ namespace HiddenHarbours.App.Editor
             return scenes.OrderBy(s => s.Item1.Id, StringComparer.Ordinal).ToList();
         }
 
-        public static List<ScenePlan> PlanScenes()
+        public static List<ScenePlan> PlanScenes() => PlanScenes(PlacedScenes());
+
+        /// <summary>The plan for the given records, placed or not (the step itself passes <see cref="PlacedScenes"/>).</summary>
+        public static List<ScenePlan> PlanScenes(List<(KeySceneDef scene, string path)> scenes)
         {
             s_fittings = null;
             s_pictures.Clear();
             KeySceneFittingsDef fittings = Fittings();
             var manifests = ReadManifests();
             var plans = new List<ScenePlan>();
-            foreach (var (scene, path) in PlacedScenes())
+            foreach (var (scene, path) in scenes)
             {
                 var plan = new ScenePlan { Scene = scene, ScenePath = path };
                 manifests.TryGetValue(scene.Id, out var manifest);

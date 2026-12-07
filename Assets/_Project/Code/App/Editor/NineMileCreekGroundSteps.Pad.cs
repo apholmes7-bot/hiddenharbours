@@ -28,8 +28,14 @@ namespace HiddenHarbours.App.Editor
         /// inside it is struck, with the margin <see cref="NineMileCreekFields.IsGrassGround"/> gives a pad (none).
         /// Nothing else in the field's payload moves.
         /// </summary>
-        public static LayerPatch PadMeadow(SceneYaml scene, Rect pad, string step)
+        public static LayerPatch PadMeadow(SceneYaml scene, Rect pad, string step) =>
+            PadMeadow(scene, pad, pad.Contains, step);
+
+        /// <summary>The meadow steps off the ground <paramref name="inside"/> says is taken, searched within
+        /// <paramref name="bounds"/> (a walk's strip, a bed's footprint: shapes no one rectangle fits).</summary>
+        public static LayerPatch PadMeadow(SceneYaml scene, Rect bounds, Func<Vector2, bool> inside, string step)
         {
+            Rect pad = bounds;
             string rootName = NineMileCreekFieldPlanter.GrassRootName;
             Doc root = scene.RootNamed(rootName);
             var patch = new LayerPatch(step, rootName, root.FileId);
@@ -57,7 +63,7 @@ namespace HiddenHarbours.App.Editor
             {
                 int at = (iy * layout.CellsX + ix) * layout.Slots + t;
                 if (GrassFieldScatter.IsEmpty(plane[at])) continue;
-                if (!pad.Contains(GrassFieldScatter.SlotPosition(layout, ix, iy, t))) continue;
+                if (!inside(GrassFieldScatter.SlotPosition(layout, ix, iy, t))) continue;
                 plane[at] = 0;
                 struck++;
             }
@@ -71,7 +77,12 @@ namespace HiddenHarbours.App.Editor
 
         /// <summary>The planting under <paramref name="rootName"/> that stands inside <paramref name="pad"/> is
         /// retired, each plant with every document under it, as step 12 clears a carriageway.</summary>
-        public static LayerPatch PadPlanting(SceneYaml scene, string rootName, Rect pad, string step, string why)
+        public static LayerPatch PadPlanting(SceneYaml scene, string rootName, Rect pad, string step, string why) =>
+            PadPlanting(scene, rootName, p => pad.Contains(p), step, why);
+
+        /// <summary>The planting under <paramref name="rootName"/> standing where <paramref name="inside"/> says the
+        /// ground is taken is retired, as the rectangle form does.</summary>
+        public static LayerPatch PadPlanting(SceneYaml scene, string rootName, Func<Vector2, bool> inside, string step, string why)
         {
             Doc root = scene.RootNamed(rootName);
             Doc rootTr = scene.TransformOf(root);
@@ -84,7 +95,7 @@ namespace HiddenHarbours.App.Editor
                 Doc tr = scene.Require(c, "a plant's transform");
                 if (tr.Stripped) throw new Refusal($"{step}: a prefab instance under {rootName}; the planter makes none.");
                 Vector3 p = Position(tr);
-                if (!pad.Contains(new Vector2(p.x, p.y))) { kept.Add(c); continue; }
+                if (!inside(new Vector2(p.x, p.y))) { kept.Add(c); continue; }
                 Doc go = scene.Require(tr.FieldRef("m_GameObject"), "a plant");
                 string label = $"{go.Field("m_Name")} &{go.FileId.ToString(CultureInfo.InvariantCulture)} at {Vec2(p)}";
                 foreach (long id in scene.SubtreeOf(go.FileId).OrderBy(id => id))

@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f54899a1b1f36945962af0d3e6db371, type: 3}
+  m_Name: PropPiece_TavernToolShelf
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.PropPieceDef
+  Id: proppiece.tavern_tool_shelf
+  DisplayName: Tool Shelf
+  Layer: raised
+  Sprites:
+  - {fileID: 1824883247, guid: b9803c08277954049b682f3eceb40401, type: 3}
+  - {fileID: 372799402, guid: b9803c08277954049b682f3eceb40401, type: 3}
+  - {fileID: 17812986, guid: b9803c08277954049b682f3eceb40401, type: 3}
+  - {fileID: -1821694132, guid: b9803c08277954049b682f3eceb40401, type: 3}
+  - {fileID: 929799543, guid: b9803c08277954049b682f3eceb40401, type: 3}
+  - {fileID: -397996355, guid: b9803c08277954049b682f3eceb40401, type: 3}
+  - {fileID: 583011864, guid: b9803c08277954049b682f3eceb40401, type: 3}
+  - {fileID: -1338946354, guid: b9803c08277954049b682f3eceb40401, type: 3}
+  DirectionStepDegrees: 0
+  PlanLengthMetres: 0
+  HeightMetres: 1.75
+  RunColliderThicknessMetres: 0
+  Colliders:
+  - Points:
+    - {x: -0.57, y: -0.09641814}
+    - {x: 0.57, y: -0.09641814}
+    - {x: 0.57, y: 0.09641814}
+    - {x: -0.57, y: 0.09641814}
+  CastsShadow: 0

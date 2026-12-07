@@ -16,6 +16,11 @@ MonoBehaviour:
   DisplayName: Enduro 250
   KindToken: road_vehicle
   Mesh: {fileID: 11400000, guid: 4e08c3b70ed9f844c9d54b2c12911886, type: 2}
+  PaintSchemes:
+  - {fileID: 11400000, guid: 002478c05fd34c0a9ca606df498d0a5a, type: 2}
+  - {fileID: 11400000, guid: 424468a00928455db57ada6a86cff467, type: 2}
+  - {fileID: 11400000, guid: 323428ac0df14aae9b0b32ff41fab6fc, type: 2}
+  - {fileID: 11400000, guid: 7261bc60d2f24bbbaecd714c12cc9f3d, type: 2}
   MassKg: 112
   MaxSpeedMetersPerSecond: 12
   MaxReverseSpeedMetersPerSecond: 1.2
