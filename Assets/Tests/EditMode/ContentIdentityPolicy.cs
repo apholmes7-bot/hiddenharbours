@@ -242,6 +242,8 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.World.RouteDef", new[] { "route" } },
             { "HiddenHarbours.World.RoutineDef", new[] { "routine" } },
             { "HiddenHarbours.World.SaltPanDef", new[] { "pan" } },
+            { "HiddenHarbours.World.ShoreGrowthDef", new[] { "decor" } },
+            { "HiddenHarbours.World.ShoreGrowthScatterDef", new[] { "scatter" } },
             { "HiddenHarbours.World.ShoreRockDef", new[] { "rock" } },
             { "HiddenHarbours.World.ShoreRockPlacementDef", new[] { "rockplacement" } },
             { "HiddenHarbours.World.ShopShelfSlotsDef", new[] { "shelfslots" } },
