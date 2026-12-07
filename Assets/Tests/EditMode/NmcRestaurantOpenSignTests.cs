@@ -15,7 +15,7 @@ namespace HiddenHarbours.Tests.EditMode
     /// <summary>
     /// The restaurant's OPEN sign: a neon lit-sign record on a contemporary building (owner, 2026-12-06), drawn from the
     /// restaurant's day picture and the kit's glow sheet cut alike, under its own stable id; and the step that stands
-    /// it over the placed restaurant, planned but not yet applied to the scene.
+    /// it over the placed restaurant, applied to the committed scene (owner, 2026-12-06).
     /// </summary>
     public class NmcRestaurantOpenSignTests
     {
@@ -85,30 +85,30 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void TheStep_StandsOneLitSignOnTheRestaurantsGroundPoint_AndASecondPlanIsEmpty()
+        public void TheCommittedScene_IsTheStepsPlan_ASecondPlanIsEmpty()
         {
-            string before = File.ReadAllText(NineMileCreekLayerRefresh.ScenePath);
-            List<LayerPatch> patches = NineMileCreekWharfLandSide.PlanOpenSign(before, out string after);
+            List<LayerPatch> patches = NineMileCreekWharfLandSide.PlanOpenSign(File.ReadAllText(NineMileCreekLayerRefresh.ScenePath), out _);
             Assert.That(patches, Has.Count.EqualTo(1));
-            Assert.That(patches[0].IsEmpty, Is.False, "the scene does not hold the sign yet; the step is planned, not applied");
+            foreach (LayerPatch p in patches) Assert.IsTrue(p.IsEmpty, "the scene differs from the step's plan:\n" + p.Summary());
+        }
 
-            SceneYaml placed = SceneYaml.Parse(after);
+        [Test]
+        public void TheCommittedScene_StandsOneLitSignOnTheRestaurantsGroundPoint_BoundToTheRecord()
+        {
+            SceneYaml placed = SceneYaml.Parse(File.ReadAllText(NineMileCreekLayerRefresh.ScenePath));
             Doc root = placed.RootNamed(NineMileCreekWharfLandSide.OpenSignRootName);
-            Assert.That(root, Is.Not.Null);
+            Assert.That(root, Is.Not.Null, "the scene holds the sign's root");
             Doc[] signs = placed.Docs.Where(d => d.ClassId == 114 && d.IsScript("HiddenHarbours.Art.LitSign")).ToArray();
             Assert.That(signs, Has.Length.EqualTo(1), "one lit sign in the scene");
             Assert.That(AssetDatabase.TryGetGUIDAndLocalFileIdentifier(Sign, out string guid, out long _), Is.True);
             Assert.That(signs[0].Field("_def"), Does.Contain(guid));
 
             Doc go = placed.Get(signs[0].FieldRef("m_GameObject"));
+            Assert.That(go.Field("m_Name"), Is.EqualTo(Sign.Id), "the sign's object carries the record's id");
             Vector3 at = ParseVec3(placed.TransformOf(go).Field("m_LocalPosition"));
             Vector2 restaurant = NineMileCreekWharfLandSide.RestaurantInScene(placed);
             Assert.That(((Vector2)at - restaurant).magnitude, Is.LessThan(0.5f / 32f), "the glow lies on the drawn tubes");
-
-            List<LayerPatch> again = NineMileCreekWharfLandSide.PlanOpenSign(after, out string twice);
-            Assert.That(again.All(p => p.IsEmpty), Is.True, "a second plan must be empty:\n" + string.Join("\n", again.Select(p => p.Summary())));
-            Assert.That(twice, Is.EqualTo(after));
-            Assert.That(File.ReadAllText(NineMileCreekLayerRefresh.ScenePath), Is.EqualTo(before), "planning writes no scene");
+            Assert.That(((Vector2)at - NineMileCreekWharfLandSide.OpenSignAt()).magnitude, Is.LessThan(0.5f / 32f), "on the restaurant row's ground point");
         }
     }
 }
