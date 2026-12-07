@@ -46,12 +46,15 @@ namespace HiddenHarbours.App.Editor
         public static readonly string[] PlatformsWritten = { "Standalone", "iOS" };
 
         /// <summary>Where she stands in StPeters.unity (world units). See <see cref="Why"/>.</summary>
-        public static readonly Vector2 SiteAt = new Vector2(162.8f, -35.6f);
+        public static readonly Vector2 SiteAt = new Vector2(164.3f, -35.35f);
 
         public const string Why = "In the Whelps cottage's yard, on the mown grass in front of the house, south of its " +
             "south-west wall and north of the path down to the footbridge, side-on to the camera with her bow to the " +
             "west: the cottage's dory turned over on two cribs to dry and be mended, beside the house and out of the " +
-            "cliff walk. (The first site, off the west wall, stood her in the pond's sedge at the water's edge.)";
+            "cliff walk. Moved 1.52 m east-north-east of (162.8, -35.6) so no fern or shrub draws over her hull or " +
+            "either crib; her stern stays clear of the cliff walk and her drawn box clear of the cottage. One black " +
+            "huckleberry, rooted at (162.7, -35.2), stands under her hull just behind her sort line and is left as it " +
+            "is: the hull hides it. (The first site, off the west wall, stood her in the pond's sedge at the water's edge.)";
 
         /// <summary>The bake record: what <c>dory-keel-up.mjs</c> wrote beside the sprite.</summary>
         [Serializable] public sealed class BakeRecord { public string id, key; public int dir; public BakeSprite sprite; }

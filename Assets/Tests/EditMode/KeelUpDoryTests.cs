@@ -196,7 +196,11 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual("dory_keel_up", site.ObjectName);
             Assert.AreEqual(StPetersKeelUpDoryBuilder.PrefabPath, AssetDatabase.GetAssetPath(site.Prefab));
             Assert.AreEqual(StPetersKeelUpDoryBuilder.SiteAt, site.Position);
+            // Clear of the yard's ferns and shrubs, the cliff walk and the cottage's drawn box (the plate test's
+            // site search); the huckleberry under her hull is left as it is and the reason says so.
+            Assert.AreEqual(new Vector2(164.3f, -35.35f), site.Position, "the site in the cottage yard");
             Assert.That(site.Why, Is.Not.Null.And.Length.GreaterThan(40));
+            StringAssert.Contains("huckleberry", site.Why);
 
             CollectionAssert.AreEqual(new[] { site.Id }, StPetersLayerRefresh.PlacedKeelUpDorySites().Select(s => s.Id));
             Assert.IsFalse(StPetersLayerRefresh.PlacedIslandYardSites().Any(s => s.Id == site.Id),
