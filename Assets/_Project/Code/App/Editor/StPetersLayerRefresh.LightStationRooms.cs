@@ -120,16 +120,29 @@ namespace HiddenHarbours.App.Editor
             var own = new HashSet<Transform>(instance.GetComponentsInChildren<Transform>(true));
             own.UnionWith(stationTr.GetComponentsInChildren<Transform>(true));
             var hits = new SortedSet<string>(StringComparer.Ordinal);
-            foreach (Collider2D c in Object.FindObjectsByType<Collider2D>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+            // The room's walls as one solid shape, to measure a neighbour's REAL collider against, not its box.
+            var probe = new GameObject("rooms dry run footprint probe");
+            try
             {
-                if (own.Contains(c.transform) || !c.enabled || c.isTrigger) continue;
-                Bounds b = c.bounds;
-                b.extents = new Vector3(b.extents.x, b.extents.y, 1f);
-                if (!b.Intersects(box)) continue;
-                bool inside = fp.Contains(b.ClosestPoint(fp.ModelToWorld(Vector2.zero)), 0f);
-                hits.Add($"collider {PathOf(c.transform)} ({c.GetType().Name}) box x {b.min.x:0.00}..{b.max.x:0.00}, y {b.min.y:0.00}..{b.max.y:0.00}" +
-                         (inside ? " REACHES INTO THE ROOM" : " beside the room's box"));
+                var shape = probe.AddComponent<PolygonCollider2D>();
+                shape.SetPath(0, corners);
+                Physics2D.SyncTransforms();
+                foreach (Collider2D c in Object.FindObjectsByType<Collider2D>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+                {
+                    if (c == shape || own.Contains(c.transform) || !c.enabled || c.isTrigger) continue;
+                    Bounds b = c.bounds;
+                    b.extents = new Vector3(b.extents.x, b.extents.y, 1f);
+                    if (!b.Intersects(box)) continue;
+                    bool inside = fp.Contains(b.ClosestPoint(fp.ModelToWorld(Vector2.zero)), 0f);
+                    ColliderDistance2D d = Physics2D.Distance(shape, c);
+                    string real = !d.isValid ? "; real shapes: not measurable"
+                        : d.isOverlapped ? $"; real shapes OVERLAP by {-d.distance:0.00} m near ({d.pointB.x:0.00}, {d.pointB.y:0.00})"
+                        : $"; real shapes clear by {d.distance:0.00} m (nearest at ({d.pointB.x:0.00}, {d.pointB.y:0.00}))";
+                    hits.Add($"collider {PathOf(c.transform)} ({c.GetType().Name}) box x {b.min.x:0.00}..{b.max.x:0.00}, y {b.min.y:0.00}..{b.max.y:0.00}" +
+                             (inside ? " REACHES INTO THE ROOM'S BOX" : " beside the room's box") + real);
+                }
             }
+            finally { Object.DestroyImmediate(probe); }
             foreach (SpriteRenderer s in Object.FindObjectsByType<SpriteRenderer>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
             {
                 if (own.Contains(s.transform) || !s.enabled) continue;

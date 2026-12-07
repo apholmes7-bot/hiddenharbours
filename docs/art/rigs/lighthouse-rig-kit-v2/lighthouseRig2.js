@@ -145,7 +145,7 @@
     const famKey = FAMILIES[o.family] ? o.family : 'tapered', f = FAMILIES[famKey], g = (k, d) => o[k] != null ? o[k] : f[k] != null ? f[k] : d, size = clamp(o.size != null ? +o.size : 0.4, 0, 1);
     const b = { family: famKey, fam: f, size, n: f.n, rot: Math.PI / f.n, clad: g('clad', 'shingle'), body: o.body || f.body || 'white', mark: o.mark || 'red', daymark: g('daymark', 'plain'), lantern: g('lantern', 'glazed'),
       cap: g('cap', 'cone'), gallery: g('gallery', 'pipe'), plinth: g('plinth', 'concrete'), windows: clamp(g('windows', 2) | 0, 0, 4), ladder: !!g('ladder', false), weather: o.weather != null ? +o.weather : 0.25,
-      dwelling: !!o.dwelling, shed: !!o.shed, oilHouse: !!o.oilHouse, char: CHARS[o.char] ? o.char : 'Fl W 6s', doorOpen: clamp(+o.doorOpen || 0, 0, 1), wound: o.wound != null ? clamp(+o.wound, 0, 1) : 0.6, oy: 0, grewB: 0 };
+      dwelling: !!o.dwelling, shed: !!o.shed, oilHouse: !!o.oilHouse, char: CHARS[o.char] ? o.char : 'Fl W 6s', doorOpen: clamp(+o.doorOpen || 0, 0, 1), dwDoorEast: o.dwellingDoorEast != null && isFinite(+o.dwellingDoorEast) ? +o.dwellingDoorEast : null, wound: o.wound != null ? clamp(+o.wound, 0, 1) : 0.6, oy: 0, grewB: 0 };
     b.hT = f.hT[0] + size * f.hT[1]; b.rB = f.rB[0] + size * f.rB[1]; b.rT = b.rB * f.taper;
     b.zBase = b.plinth === 'none' ? 0 : b.plinth === 'concrete' ? 0.34 : b.plinth === 'rock' ? 0.95 : b.plinth === 'crib' ? 1.25 : 2.35 + size * 1.15;
     if (f.legs) { b.rB = b.rT = Math.max(1.2, 1.0 + 0.3 * size); }                                 // the stair barrel is the shaft, wide enough for the spiral
@@ -405,7 +405,9 @@
   function stationBuildings(out, b, siTex) {
     const off = b.rB + 3.1;
     withCtx({ grp: 'station', tag: 'dwelling' }, () => { if (b.dwelling && !b.fam.dwelling) { const ox = -off - 1.5, oy = 0.9, Wd = 6.4, Ln = 8.2, fZ = 0.5; gableHouse(out, ox, oy, Wd, Ln, fZ, 3.7, 0.95, 'body', siTex, 'roof', { chimney: true });
-      hDoor(out, 'y', oy - Ln / 2, -1, ox + 1.2, fZ, 1.0, 2.05, 'dwelling'); boxS(out, ox + 0.6, ox + 1.8, oy - Ln / 2 - 0.75, oy - Ln / 2, 0, fZ, 'wood', 0);
+      // dwellingDoorEast (metres along the east side wall from the house's middle, + away): the door and its step on that wall, not the front gable
+      if (b.dwDoorEast != null) { const dc = oy + b.dwDoorEast; hDoor(out, 'x', ox + Wd / 2, 1, dc, fZ, 1.0, 2.05, 'dwelling'); boxS(out, ox + Wd / 2, ox + Wd / 2 + 0.75, dc - 0.7, dc + 0.7, 0, fZ, 'wood', 0); }
+      else { hDoor(out, 'y', oy - Ln / 2, -1, ox + 1.2, fZ, 1.0, 2.05, 'dwelling'); boxS(out, ox + 0.6, ox + 1.8, oy - Ln / 2 - 0.75, oy - Ln / 2, 0, fZ, 'wood', 0); }
       hWin(out, 'y', oy - Ln / 2, -1, ox - 1.5, fZ + 1.0, 0.8, 1.15, 'dwelling'); hWin(out, 'y', oy - Ln / 2, -1, ox, fZ + 2.3 + 1.0, 0.7, 0.9, 'dwelling');
       hWin(out, 'x', ox + Wd / 2, 1, oy + 2.1, fZ + 1.0, 0.8, 1.15, 'dwelling'); hWin(out, 'x', ox - Wd / 2, -1, oy - 1.6, fZ + 1.0, 0.8, 1.15, 'dwelling'); hWin(out, 'x', ox - Wd / 2, -1, oy + 2.1, fZ + 1.0, 0.8, 1.15, 'dwelling'); } });
     withCtx({ grp: 'station', tag: 'shed' }, () => { if (b.shed) { const ox = off + 1.1, oy = -1.6, Wd = 3.9, Ln = 4.9, fZ = 0.4; gableHouse(out, ox, oy, Wd, Ln, fZ, 2.85, 0.62, 'body', siTex, 'roofM', {});

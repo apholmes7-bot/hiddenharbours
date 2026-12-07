@@ -13,7 +13,7 @@ namespace HiddenHarbours.Tests.EditMode
     /// <summary>
     /// The light station's interiors (the keepers' house and the tower's ground room): their rooms named as data,
     /// their sheets imported at the project's pixel settings, the prefabs built from them, and the light station
-    /// step that would stand them, which stands nothing new until its Def is ticked.
+    /// step that stands them now that its Def is ticked, with the exterior's side door where the room's doorway is.
     /// </summary>
     public class LightStationInteriorsTests
     {
@@ -43,11 +43,37 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void TheKeepersDoorIsShut_AndTheRoomsAreNotStoodInTheSceneYet()
+        public void TheKeepersDoorIsShut_AndTheRoomsStandInTheScene()
         {
             LightStationDef def = Def();
             Assert.IsTrue(def.ResidenceDoorShut, "the keepers' house is knocked at: its door stays shut until the relationship opens it");
-            Assert.IsFalse(def.StandRoomsInScene, "the rooms are placed by applying the step, not by this change");
+            Assert.IsTrue(def.StandRoomsInScene, "the light station step stands the keepers' house and the tower as their rooms");
+        }
+
+        [Test]
+        public void TheExteriorDrawsTheSideDoorWhereTheRoomsDoorwayIs_AndTheKnockIsAtIt()
+        {
+            // The rig draws the house's door on its east side wall (tools/rig-recipes/light-station.mjs,
+            // dwellingDoorEast); the contract says where. It must be the doorway the walk-in room cuts.
+            StPetersLayerRefresh.LightStationContract contract = StPetersLayerRefresh.LoadLightStationContract();
+            StPetersLayerRefresh.LightStationContract.Part house = contract.parts.Single(p => p.name == LightStationInteriors.ResidencePartName);
+            Assert.IsTrue(house.HasDoor, "the contract draws no door on the keepers' house");
+            Assert.That(house.doorMetres.x, Is.EqualTo(house.footprints[0].halfMetres.x).Within(1e-3f), "the door is on the east side wall");
+
+            GameObject prefab = Prefab(LightStationInteriors.PrefabPath);
+            Vector2 roomDoor = prefab.GetComponent<BuildingInterior>().DoorWorld - (Vector2)prefab.transform.position;
+            Assert.That(Vector2.Distance(roomDoor, house.doorMetres.V), Is.LessThan(0.05f),
+                $"the exterior's door at {house.doorMetres.V} is not the room's doorway at {roomDoor}");
+
+            // The knock, and the keeper's step a doorstep out from it, follow that door (owner ruling: the side wall).
+            Vector2 tower = StPetersLayerRefresh.LoadLightStations()[0].TowerAt;
+            StPetersLayerRefresh.KeeperPost post = StPetersLayerRefresh.LoadKeeperPosts().Single(p => !string.IsNullOrEmpty(p.HouseDoorDefPath));
+            Vector2 houseCentre = tower + house.offsetMetres.V;
+            Assert.That(Vector2.Distance(post.HouseDoorAt, houseCentre + house.doorMetres.V), Is.LessThan(1e-3f), "the knock is at the side door");
+            Vector2 step = post.Stops.Single(s => s.StationId == StPetersLayerRefresh.LightHouseStepStation).At;
+            Assert.Greater(step.x, post.HouseDoorAt.x, "the keeper answers outside the east wall");
+            float towerWest = tower.x - contract.parts.Single(p => p.name == LightStationInteriors.TowerPartName).footprints[0].halfMetres.x;
+            Assert.Less(step.x, towerWest, "and short of the tower");
         }
 
         [Test]
@@ -236,11 +262,12 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void TheDefaultStepStandsNoPrefab_TheRoomsStepStandsBoth()
+        public void TheTickedStepStandsBothPrefabs_TheRoomsStepStandsBoth()
         {
             var plain = new StPetersLayerRefresh.EditorLightStationAssets();
-            Assert.IsNull(plain.PrefabFor(LightStationInteriors.ResidencePartName), "unticked, the house stays a solid part");
-            Assert.IsNull(plain.PrefabFor(LightStationInteriors.TowerPartName), "unticked, the tower stays a solid part");
+            Assert.IsNotNull(plain.PrefabFor(LightStationInteriors.ResidencePartName), "ticked, the step stands the house's prefab");
+            Assert.IsNotNull(plain.PrefabFor(LightStationInteriors.TowerPartName), "ticked, the step stands the tower's prefab");
+            Assert.IsNull(plain.PrefabFor("shed"), "the shed has no room: it stays a solid part");
             var rooms = new StPetersLayerRefresh.EditorLightStationAssets(standRooms: true);
             Assert.IsNotNull(rooms.PrefabFor(LightStationInteriors.ResidencePartName), "the rooms step stands the house's prefab");
             Assert.IsNotNull(rooms.PrefabFor(LightStationInteriors.TowerPartName), "the rooms step stands the tower's prefab");

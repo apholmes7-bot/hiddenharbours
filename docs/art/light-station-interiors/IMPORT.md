@@ -8,6 +8,12 @@ that the furniture set does not have. The sheets are imported by the project men
 `World ▸ Light Station` item (`LightStationInteriors`). Standing them in St Peters is the
 light station rooms layer-refresh step, whose dry run is
 `World ▸ St Peters Layer Refresh ▸ Write the Light Station Rooms Patch (dry run)`.
+They now stand in StPeters.unity: `LightStationDef.StandRoomsInScene` is ticked and the light station
+step applied. The keepers' door is on the house's east side wall (owner ruling): the exterior sprite
+draws it there (`tools/rig-recipes/light-station.mjs`, `dwellingDoorEast`; the contract's
+`doorMetres`), and the keepers step puts the knock and the keeper's step at that door. Seen straight on,
+as the station is drawn, the east wall is edge-on: what shows from outside is the door's wooden step
+and, at night, the keeper's lamp beside it.
 
 Every PNG in this folder is written by `tools/light-station-rooms/build.mjs`; no pixel is painted by
 hand. The PNGs are covered by the repository's `*.png` Git LFS rule; check with
