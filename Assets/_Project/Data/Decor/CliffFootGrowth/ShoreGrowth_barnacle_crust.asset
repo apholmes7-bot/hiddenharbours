@@ -17,6 +17,6 @@ MonoBehaviour:
   Piece: crust
   Role: decal
   Sprite: {fileID: 21300000, guid: 090cceb999b099a44817a13533ebe85e, type: 3}
-  SizePx: {x: 40, y: 28}
+  SizePx: {x: 40, y: 14}
   Corners: 
-  Coverage: 0.536
+  Coverage: 0.575

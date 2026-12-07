@@ -17,18 +17,18 @@ namespace HiddenHarbours.Tests.PlayMode
 #if UNITY_EDITOR
         /// <summary>
         /// The cliff-foot growth scatter AS THE SCENE HOLDS IT: St Peters is loaded from its file and photographed at
-        /// fixed cameras, so the same run before and after the step is applied gives a before and an after at the same
-        /// framing. Two cliff-foot stretches at the game's normal camera (14 m tall, one texel a screen pixel) at low and
-        /// high water, and one 3x zoom of the tide line on a falling tide. The cameras come from the plan (the densest
-        /// window, and the fullest on the east side), which does not read the scene, so they do not move between the two
-        /// runs. <c>HH_PLATE_TAG</c> names the run (before / after). Evidence only: it needs a GPU.
+        /// fixed cameras, so runs before and after a change give pictures at the same framing. Two cliff-foot stretches
+        /// at the game's normal camera (14 m tall, one texel a screen pixel) and a 3x zoom of the tide line, on a falling
+        /// tide, a rising tide (-0.6 m), a tide past mean (+0.8 m) and low water. Each frame is taken three times: with
+        /// the growth, with its root hidden (the scene without the layer) and with only its barnacles hidden.
+        /// <c>HH_PLATE_TAG</c> names the run. Evidence only: it needs a GPU.
         /// </summary>
         [UnityTest] public IEnumerator StPeters_ShoreGrowthScatter_AtFixedCameras()
         {
             RequireAGraphicsDevice(); yield return LoadRegion(StPeters); EnsureTheFollow(); HoldTheMood();
             string tag = System.Environment.GetEnvironmentVariable("HH_PLATE_TAG");
             if (string.IsNullOrEmpty(tag)) tag = "now";
-            string folder = Path.GetFullPath("Evidence~/shore-growth-scatter/plates"); Directory.CreateDirectory(folder);
+            string folder = Path.GetFullPath("Evidence~/shore-growth-scatter/barnacle-rework/plates"); Directory.CreateDirectory(folder);
             string numbers = Path.Combine(folder, tag + "-numbers.txt"); File.WriteAllText(numbers, "");
             var held = GameServices.Environment;
 
@@ -38,27 +38,25 @@ namespace HiddenHarbours.Tests.PlayMode
             File.AppendAllText(numbers, $"tag={tag} scene holds {StPetersLayerRefresh.ShoreGrowthRootName}: " +
                                         $"{(root != null ? root.transform.childCount + " pieces" : "no")}; plan {sites.Count}\n");
 
-            const float normal = CameraFollowHeight, halfW = 12f, halfH = 7f;
-            Vector2 Densest(System.Collections.Generic.List<StPetersShoreGrowth.Site> pool) => pool.Select(s => s.At)
-                .OrderByDescending(c => sites.Count(o => Mathf.Abs(o.At.x - c.x) < halfW && Mathf.Abs(o.At.y - c.y) < halfH))
-                .First();
-            var east = sites.Where(s => s.At.x > StPetersBuilder.IslandCenter.x).ToList();
-            Vector2 a = Densest(sites), b = Densest(east.Count > 0 ? east : sites);
-            // The tide line: the barnacle piece with the most growth around it in a 3x frame, where the zonation turns
-            // (lowest index wins a tie).
-            var barnacles = sites.Where(s => s.Kind == "barnacle").ToList();
-            Vector2 z = barnacles.Count > 0
-                ? barnacles.Select(s => s.At).OrderByDescending(c => sites.Count(o => Mathf.Abs(o.At.x - c.x) < 2.3f && Mathf.Abs(o.At.y - c.y) < 1.3f)).First()
-                : a;
+            // Fixed cameras, so plates taken before and after a change to the plan frame the same ground: the south-west
+            // stretch (A), the east cliff foot (B) and the tide line inside B (Z, a 3x zoom). They are where the first
+            // applied plan was densest.
+            const float normal = CameraFollowHeight;
+            Vector2 a = new Vector2(-31.75f, -48.34375f), b = new Vector2(80.09375f, -78.796875f), z = new Vector2(83.625f, -78.96875f);
             const float falling = -1.2f;   // a falling tide: barnacles bared, rockweed at the water's edge, mussels under
+            const float rising = -0.6f;    // a rising tide: the weed under, the upper barnacles still bared
+            const float highish = 0.8f;    // a tide past mean: the toe's growth under
 
             var shots = new[]
             {
-                new { Name = "A-normal-low",  Centre = a, Height = normal,      Level = StPetersShorePlants.LowWaterElevation },
-                new { Name = "A-normal-high", Centre = a, Height = normal,      Level = StPetersShorePlants.HighWaterElevation },
-                new { Name = "B-normal-low",  Centre = b, Height = normal,      Level = StPetersShorePlants.LowWaterElevation },
-                new { Name = "B-normal-high", Centre = b, Height = normal,      Level = StPetersShorePlants.HighWaterElevation },
-                new { Name = "Z-3x-falling",  Centre = z, Height = normal / 3f, Level = falling },
+                new { Name = "B-normal-falling", Centre = b, Height = normal,      Level = falling },
+                new { Name = "Z-3x-falling",     Centre = z, Height = normal / 3f, Level = falling },
+                new { Name = "A-normal-falling", Centre = a, Height = normal,      Level = falling },
+                new { Name = "B-normal-rising",  Centre = b, Height = normal,      Level = rising },
+                new { Name = "Z-3x-rising",      Centre = z, Height = normal / 3f, Level = rising },
+                new { Name = "B-normal-highish", Centre = b, Height = normal,      Level = highish },
+                new { Name = "Z-3x-highish",     Centre = z, Height = normal / 3f, Level = highish },
+                new { Name = "B-normal-low",     Centre = b, Height = normal,      Level = StPetersShorePlants.LowWaterElevation },
             };
 
             void Save(string name)
@@ -74,6 +72,20 @@ namespace HiddenHarbours.Tests.PlayMode
                 yield return LandingPropsTide(held, shot.Level);
                 yield return ShadersReady(); LandingPropsCamera(shot.Centre, shot.Height); yield return null;
                 Save(tag + "-" + shot.Name);
+                // The same frame with the growth root hidden: the scene as it stands without the layer.
+                if (root != null)
+                {
+                    root.SetActive(false); yield return null;
+                    Save("bare-" + shot.Name);
+                    root.SetActive(true); yield return null;
+                    // And with only the barnacles hidden: the layer as it would stand without them.
+                    var barnacles = root.transform.Cast<Transform>().Where(c => c.name.Contains("_barnacle_")).ToList();
+                    foreach (var c in barnacles) c.gameObject.SetActive(false);
+                    yield return null;
+                    Save("nobarnacles-" + shot.Name);
+                    foreach (var c in barnacles) c.gameObject.SetActive(true);
+                    yield return null;
+                }
                 var inView = sites.Where(s => Mathf.Abs(s.At.x - shot.Centre.x) < shot.Height * 0.89f + 1f &&
                                               Mathf.Abs(s.At.y - shot.Centre.y) < shot.Height * 0.5f + 1f).ToList();
                 File.AppendAllText(numbers, $"{tag}-{shot.Name} centre={shot.Centre:R} height={shot.Height:R} tide={shot.Level:R} " +

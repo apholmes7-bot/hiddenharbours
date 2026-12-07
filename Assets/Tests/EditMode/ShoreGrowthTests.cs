@@ -134,6 +134,22 @@ namespace HiddenHarbours.Tests.EditMode
             }
         }
 
+        /// <summary>Barnacles are a low crust a step paler than the rock, not pale blotches: each decal is a strip (its
+        /// width at least twice its height, less 8 texels so the few-shell speck counts), and no tone is near-white.</summary>
+        [Test]
+        public void BarnacleDecals_AreLowStrips_OnlyAStepPalerThanTheRock()
+        {
+            const float maxLuminance = 160f;   // the rock grounds sit near 85..100; the first, near-white cut reached 210
+            const int stripSlack = 8;
+            foreach (int c in PaletteByKind()["barnacle"])
+            {
+                float lum = 0.299f * ((c >> 16) & 255) + 0.587f * ((c >> 8) & 255) + 0.114f * (c & 255);
+                Assert.LessOrEqual(lum, maxLuminance, $"#{c:x6} is too pale for a crust on this rock");
+            }
+            foreach (var p in Contract.pieces.Where(p => p.kind == "barnacle" && !p.tile))
+                Assert.GreaterOrEqual(p.size[0], 2 * p.size[1] - stripSlack, p.id + " is a strip along the rock, not an oval");
+        }
+
         static int Rgb(Color32 c) => (c.r << 16) | (c.g << 8) | c.b;
 
         static Dictionary<string, HashSet<int>> PaletteByKind()
@@ -455,6 +471,10 @@ namespace HiddenHarbours.Tests.EditMode
             foreach (string k in new[] { "rockweed", "mussel" })
                 CollectionAssert.DoesNotContain(t.Bands.Single(b => b.Kind == k).Grounds, "Rockweed",
                     k + " is kept off the painted rockweed canopy (an olive frond on olive weed does not read; mussels and rockweed do not share a rock)");
+            // Barnacles are a crust on bare rock: never on a painted weed (rockweed or Irish moss), where a pale crust
+            // reads as a blotch lying on the weed rather than as part of the rock.
+            foreach (string weed in new[] { "Rockweed", "Irishmoss" })
+                CollectionAssert.DoesNotContain(t.Bands.Single(b => b.Kind == "barnacle").Grounds, weed, "barnacles lie on bare rock only, not on " + weed);
             Assert.Greater(t.ShorePlantClearanceMetres, 0f, "the growth keeps off the region's own shore plants");
         }
 
@@ -476,7 +496,11 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.GreaterOrEqual(Vector2.Distance(s.At, q), inputs.Scatter.ShorePlantClearanceMetres - 1e-4f, $"{s.Name} over a shore plant at {q}");
             }
             // The tuning's aims: barnacles a band of their own above the weed, and rockweed mostly the large pictures.
-            Assert.GreaterOrEqual(sites.Count(s => s.Kind == "barnacle"), 15, "barnacles make a band, not a couple of specks");
+            // Kept to bare rock, the barnacles plant 11 (re-counted from the plan; 21 when they could lie on the weed).
+            Assert.GreaterOrEqual(sites.Count(s => s.Kind == "barnacle"), 10, "barnacles make a band, not a couple of specks");
+            var crusts = sites.Where(s => s.Kind == "barnacle").ToList();
+            Assert.Greater(crusts.Count(s => s.PieceId.EndsWith("_crust")), crusts.Count(s => s.PieceId.EndsWith("_speck")),
+                "barnacles are mostly the crust strip, not the few-shell speck");
             var weed = sites.Where(s => s.Kind == "rockweed").ToList();
             Assert.Greater(weed.Count(s => s.PieceId.EndsWith("_drape") || s.PieceId.EndsWith("_clump")),
                 weed.Count(s => s.PieceId.EndsWith("_sprig") || s.PieceId.EndsWith("_tuft")), "rockweed is mostly the large pictures that read");

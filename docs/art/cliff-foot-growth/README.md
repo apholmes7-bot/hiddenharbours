@@ -15,9 +15,10 @@ plans where the decals lie along the live cliff toes, and it is applied to `StPe
 mussels lowest, rockweed above them, barnacles from neap low water up, moss at the top. Each band names the painted
 grounds it may lie on (`Grounds`, the terrain's material names); the ground is checked under the picture's centre and
 four inset corners (`GroundCheckInset`), so no piece lies on sand, dune or the flats. Rockweed and mussels are kept off
-the painted rockweed canopy, where an olive frond on olive weed does not read. No piece stands within
-`ShorePlantClearanceMetres` of the region's own shore plants. Variant weights favour the large rockweed and barnacle
-pictures; the smallest ones read as dots at 1x.
+the painted rockweed canopy, where an olive frond on olive weed does not read; barnacles lie on bare rock alone (Shelf,
+Shingle, Talus, Ledge), never on a painted weed, where a pale crust reads as a blotch lying on the weed. No piece stands
+within `ShorePlantClearanceMetres` of the region's own shore plants. Variant weights favour the large rockweed
+pictures and the barnacle crust strip; the smallest ones read as dots at 1x.
 
 ## The look, and how it matches the floor
 
@@ -37,7 +38,7 @@ pictures; the smallest ones read as dots at 1x.
 | rockweed | `#252920 #343220 #463d20 #5e5122 #7d6a3a #968049` | the Rockweed terrain tile's frond ramp, topped with the two lit olives of `Sprites/Shore/SeaweedClump.png` |
 | moss / green weed | `#243a2e #3f5e30 #577a39 #7fa87e` | the art bible's kelp green and lichen/moss (4.1), and the two moss greens of `Sprites/Shore/TidePoolRock.png` |
 | mussel | `#1c2730 #28303b #363b49 #49536b #8b97ac` + `#a29686` dead valve | the Musselbed terrain tile's shells, two blues of `Sprites/Shore/Finds/Mussel.png`, the terrain's shell speckle colour |
-| barnacle | `#6f6e6b #98928a #a29686 #b8b09c #d9d2c0` | the terrain tiles' barnacle speckle colours, `TidePoolRock.png`'s pale greys, `Ledge.png`'s neutral dark grey |
+| barnacle | `#61615e #7d7b76 #8a837c #98928a` | `Irishmoss.png`'s dark and pale greys, `Shingle.png`'s grey, the terrain tiles' barnacle speckle colour: only a step paler than the rock grounds (luminance about 97 to 147 against the rock's 85 to 100) |
 
 (The byssus brown `#443927` of the earlier draft is gone: it only ever appeared as scattered specks.)
 
@@ -73,7 +74,7 @@ So a shape on a seam is drawn in both tiles or in neither, and no run ends in a 
 | rockweed | 0.85 | `_drape` 44x34, `_clump` 30x24, `_tuft` 18x16, `_sprig` 10x12 |
 | moss | 0.94 | `_mat` 40x28, `_cushion` 24x18, `_tuft` 14x11, `_fleck` 8x7 |
 | mussel | 0.79 | `_bed` 40x28, `_cluster` 24x17, `_clump` 13x10, `_few` 9x8 |
-| barnacle | 0.54 | `_crust` 40x28, `_patch` 24x18, `_spot` 14x11, `_speck` 9x8 |
+| barnacle | 0.54 | `_crust` 40x14, `_patch` 26x12, `_spot` 14x10, `_speck` 9x8 (low strips) |
 
 The ids of the fills and decals are unchanged from the first draft. Two decal canvases grew by a row or column
 (`rockweed_sprig` 10x10 to 10x12, `mussel_few` 8x7 to 9x8) to fit a whole shape. The 52 tile ids for edges and corners
@@ -87,7 +88,10 @@ The shapes:
 - **Mussel**: teardrop shells any way round. Each has a lit flank, two body tones and a shaded side; some are worn to the
   pale nacre at the hinge (a two-texel patch) and a few are dead, bleached valves.
 - **Barnacle**: acorn barnacles 3 to 6 texels across, with lit plates up and left and a dark opening on the bigger ones.
-  They crowd in clusters over flat pale scars of old plates, with bare rock between the clusters.
+  In the tiles they crowd in clusters over flat scars of old plates, with bare rock between the clusters. The decals are
+  low strips of crust instead: crowded young barnacles on a body of the shaded plates' grey along a wandering centre
+  line, thickest in the middle and tapering at the ends, the crust strip broken once by bare rock, so a decal reads as
+  a crust along the rock and never as an oval clump.
 
 `contact_cliff_foot_growth_1x.png` (572x1324) and `_4x.png` (2288x5296) show:
 - the existing Ledge, Rockweed, Musselbed and Talus tiles;
@@ -150,7 +154,8 @@ is claimed. Nothing here was seen in-engine. Unverified:
   where the floor tile's fronds tangle. It matches that tile's olives and frond width.
 - **Rockweed is the lowest-contrast of the four on Talus.** Its olive is close in value to the brown, as is the existing
   Rockweed tile's: it reads by mass.
-- **The barnacle crust reads as clustered pale rings** over flat pale scars: crust, no longer speckle, but up close
-  still a little "dotted" by its rings. Each ring is a shape of 3 to 6 texels, not a single pixel.
+- **Barnacles at St Peters' dressed toes.** The toes there carry little bare rock in the barnacle band, and where the
+  painted ground is rock the ground can still show as weed in game (stretch B east of the island), so the low grey
+  strips can still read as small grey pieces on weed. The first, near-white oval decals read as clouds on it.
 - **The terrain tiles themselves carry single-pixel speckle** (the white dots on Ledge, Rockweed and Musselbed in the
   contact sheet's top row). That is committed terrain art outside this delivery, and was not changed.

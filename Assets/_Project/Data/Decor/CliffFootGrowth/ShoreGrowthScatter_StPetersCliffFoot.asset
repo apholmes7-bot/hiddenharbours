@@ -57,8 +57,6 @@ MonoBehaviour:
     - Shingle
     - Talus
     - Ledge
-    - Rockweed
-    - Irishmoss
   - Kind: moss
     MinElevation: 2
     MaxElevation: 3.4
@@ -72,9 +70,9 @@ MonoBehaviour:
   ShorePlantClearanceMetres: 1.2
   Weights:
   - PieceId: decor.cliff_foot_barnacle_crust
-    Weight: 2
+    Weight: 4
   - PieceId: decor.cliff_foot_barnacle_patch
-    Weight: 3
+    Weight: 2
   - PieceId: decor.cliff_foot_barnacle_spot
     Weight: 2
   - PieceId: decor.cliff_foot_barnacle_speck
@@ -110,7 +108,8 @@ MonoBehaviour:
     this island''s own +-2.2 m tide (StPeters.asset): the flood covers mussels first and barnacles last, and the
     ebb bares them in the same order. Every kind lies on rock only, under its whole picture (painted Shelf,
     Shingle, Talus, Ledge, Irish moss), never on sand, marram or the flats; rockweed and mussels are also kept
-    off the painted rockweed canopy, where an olive frond on olive weed does not read, while the pale barnacles
-    may lie on it. Rockweed favours the large drape and clump pictures, barnacles the crust and patch, so the
+    off the painted rockweed canopy, where an olive frond on olive weed does not read, and barnacles lie on bare
+    rock alone (Shelf, Shingle, Talus, Ledge), never on a painted weed, where a pale crust reads as a blotch lying
+    on the weed. Rockweed favours the large drape and clump pictures, barnacles the low crust strip, so the
     small pieces that read as dots at 1x are rare. Moss grows from 2 m, which hardly a dressed toe
     reaches, so it plants little or none here. Only decals scatter: the 2 m tiles repeat visibly over a run.'
