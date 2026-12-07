@@ -148,9 +148,12 @@ namespace HiddenHarbours.Tests.EditMode
             {
                 Season season = GameCalendar.AtDay(day, _cfg.DaysPerSeason, _cfg.StartDayOfYear).Season;
                 var beachDay = new BeachDay(WorldSeed, day, season, _perHour);
-                for (int rank = 0; rank < _routines.Length; rank++)
+                // The director's rank: place by id among those whose day could ever reach the sand.
+                int rank = -1;
+                for (int r = 0; r < _routines.Length; r++)
                 {
-                    RoutineDef routine = _routines[rank];
+                    RoutineDef routine = _routines[r];
+                    if (BeachPlanning.CouldEverGo(routine, _library.Activities, Region)) rank++;
                     RoutineStop[] authored = RoutinePlanner.ResolveStops(routine, _stations, _lanes, WorldSeed,
                                                                         out string problem);
                     Assert.That(authored, Is.Not.Null, problem);
@@ -161,7 +164,7 @@ namespace HiddenHarbours.Tests.EditMode
                     };
                     evening.Went = BeachPlanning.TryPlanDay(
                         routine.Id, authored, _lanes, routine.WalkSpeedMetresPerSecond, _library.Activities,
-                        Region, rank, _terrain, sky, beachDay, out evening.Stops, out evening.Outing);
+                        Region, System.Math.Max(0, rank), _terrain, sky, beachDay, out evening.Stops, out evening.Outing);
                     if (evening.Went)
                     {
                         evening.Plan = RoutinePlanner.BuildFromStops(
@@ -514,6 +517,20 @@ namespace HiddenHarbours.Tests.EditMode
                         }
             }
             TestContext.WriteLine($"closest two people standing on the beach: {closest:0.00} m");
+        }
+
+        [Test]
+        public void OnlyPeopleWhoseDayCanReachTheSand_TakeAPlaceOnTheLines()
+        {
+            // The tavern keeper's day is bed, errands, his kitchen and the bar, and Aunt Ginny's has no
+            // free block either: neither can be given an outing, so neither may push the villagers after
+            // them (by id) onto other lines.
+            string[] neverOnTheSand = { "routine.aunt_ginny", "routine.hubert_gaudet" };
+            foreach (RoutineDef routine in _routines)
+                Assert.That(BeachPlanning.CouldEverGo(routine, _library.Activities, Region),
+                            Is.EqualTo(!neverOnTheSand.Contains(routine.Id)), routine.Id);
+            Assert.That(_routines.Count(r => BeachPlanning.CouldEverGo(r, _library.Activities, Region)),
+                        Is.GreaterThanOrEqualTo(4), "the beach regulars");
         }
 
         bool StandingOnTheBeach(Evening e, float hour, out Vector2 at)

@@ -274,14 +274,21 @@ namespace HiddenHarbours.App.Editor
             /// through the bedrooms.</summary>
             public readonly IReadOnlyList<WallRect> GroundWalls;
 
+            /// <summary>Whether the room sheets paint the stair itself (its flight downstairs, its well and
+            /// railing upstairs). Then the foot and head are already marked in the picture, so the stair
+            /// interacts keep their place but the stand-in prop that otherwise shows them is hidden.</summary>
+            public readonly bool StairPainted;
+
             public UpperLevelPlan(string roomKey,
                                   IReadOnlyList<Furnishing> groundAdditions,
                                   IReadOnlyList<Furnishing> furnishings,
                                   IReadOnlyList<WallRect> partitions,
                                   string upperSheetPath = null,
                                   IReadOnlyList<Furnishing> groundFurnishings = null,
-                                  IReadOnlyList<WallRect> groundWalls = null)
+                                  IReadOnlyList<WallRect> groundWalls = null,
+                                  bool stairPainted = false)
             {
+                StairPainted = stairPainted;
                 RoomKey = roomKey ?? "";
                 GroundAdditions = groundAdditions;
                 Furnishings = furnishings;
@@ -331,7 +338,10 @@ namespace HiddenHarbours.App.Editor
         /// under every test in the suite.</para>
         /// </summary>
         public static readonly string[] UpperLevelPlanKeys =
-            { GinnyCottagePlanKey, "harbourGable", "creamSaltbox", "whiteGable" };
+            { GinnyCottagePlanKey, "harbourGable", "creamSaltbox", "whiteGable", TavernPlanKey, LightKeepersHousePlanKey };
+
+        /// <summary>The St Peters tavern's plan key: its barroom's room key (the build is the tavern's alone).</summary>
+        public const string TavernPlanKey = HiddenHarbours.Tools.RigBaking.StPetersTavernShell.Key;
 
         /// <summary>
         /// <b>The storey above, per site.</b> Returns an empty plan for everything not listed, which is
@@ -383,6 +393,7 @@ namespace HiddenHarbours.App.Editor
             "harbourGable" => EmptyUpperRoom("harbourGableUpper"),
             "creamSaltbox" => EmptyUpperRoom("creamSaltboxUpper"),
             "whiteGable" => EmptyUpperRoom("whiteGableUpper"),
+            TavernPlanKey => TavernUpperLevel(),
             GinnyCottagePlanKey => new UpperLevelPlan(
                 // No baked upstairs room: the storey above draws its own painted sheet (never the ground
                 // floor's, which paints the stair, the partitions and the settee).
@@ -483,8 +494,174 @@ namespace HiddenHarbours.App.Editor
                                  "wall. Its open end is the corridor, where the flight arrives"),
                 }),
 
+            LightKeepersHousePlanKey => LightKeepersHousePlan(),
+
             _ => default,
         };
+
+        // ---- the light keepers' house ------------------------------------------------------------------
+        // The house's own rooms (tools/light-station-rooms/build.mjs, docs/art/light-station-interiors): downstairs
+        // the sitting room (south), the hall with the stair, the kitchen (north-west) and the bathroom (north-east);
+        // upstairs two bedrooms either side of the landing and stairwell. Every residence has a kitchen and a
+        // bathroom. The numbers below are the art's own (its rooms.json and IMPORT.md section 4) turned into the room
+        // frame the sheets are drawn in: the doorway on +y, the house's side wall facing the tower (east), so room x
+        // is the house's -y (south is +x) and room y is the house's +x. 8.2 m across (x) by 6.4 m (y).
+        // Partitions are the art's 0.12 m. Each wall stops at the building's own 0.30 m walls (x +-3.80, y +-2.90).
+        //
+        // On screen room x runs up the screen (the house's door faces east), so a gap measured across room x is
+        // squashed by the ground depth scale and must be wider than the same gap measured along room y. Two
+        // colliders are therefore narrower than the drawn piece, and each says so: the stair run (its south 0.16 m of
+        // tread is walked over, so the hall beside it is passable) and the bathroom doorway (0.8 m, the closets'
+        // least, where the sheet draws 0.7 m).
+
+        /// <summary>The plan key the light keepers' house asks for, named after the SITE.</summary>
+        public const string LightKeepersHousePlanKey = "lightKeepersHouse";
+
+        /// <summary>The light station's Def, where the keepers' rooms are named as data.</summary>
+        public const string LightStationDefPath =
+            "Assets/_Project/Data/Regions/StPetersLightStation/LightStation_stp_ne_light.asset";
+
+        /// <summary>The building's own walls' inside faces in the room frame (the stander's 0.30 m walls in from
+        /// 4.10 x 3.20), where every partition stops.</summary>
+        public const float KeepersInsideX = 3.80f, KeepersInsideY = 2.90f;
+        const float KeepersPartHalf = 0.06f;   // the art's partitions are 0.12 m
+
+        // The stair: one straight flight along the hall against the kitchen partition, foot at the door end, rising
+        // west (room -y). The art's treads span y -1.40 .. 2.24 and x -0.94 .. -0.06; the collider stops at y 2.00 so
+        // the bottom tread is floor, and at x -0.50 so the hall beside the flight is wide enough to walk: as drawn the
+        // hall is 1.00 m of room x, which the ground's squash makes 0.64 on screen, narrower than his 0.70 foot. From
+        // x -0.50 it is 1.44 m (0.93 on screen); his feet then cross the flight's east edge as he passes.
+        public const float KeepersStairX0 = -0.92f, KeepersStairX1 = -0.50f, KeepersStairY0 = -1.40f, KeepersStairY1 = 2.00f;
+        // Its interact points: on the floor in front of the first tread (the art's stair-foot cell), and on the
+        // landing past the top one (the art's stair-head cell).
+        public const float KeepersStairAtX = -0.50f, KeepersStairAtY = 2.45f;
+        public const float KeepersStairHeadX = -0.50f, KeepersStairHeadY = -1.92f;
+
+        // Downstairs partitions, as drawn: sitting room | hall at room x +1.00 with its doorway at y -1.00 .. 0.00;
+        // hall | kitchen and bathroom at room x -1.00 with the kitchen doorway at y -2.90 .. -2.00 and the bathroom
+        // doorway at the door end (drawn 2.30 .. 3.00, walled from 2.10); kitchen | bathroom at room y +0.90; the
+        // chimney breast x -2.10 .. -1.50, y -0.30 .. 0.30.
+        public const float KeepersSittingX = 1.00f, KeepersSittingDoorY0 = -1.00f, KeepersSittingDoorY1 = 0.00f;
+        public const float KeepersBackX = -1.00f, KeepersKitchenDoorY1 = -2.00f, KeepersBathDoorY0 = 2.10f;
+        // The art draws the side door 1.00 m wide from x 0.00 to 1.00, its south jamb the sitting room partition; the
+        // ground's squash makes that 0.64 on screen, narrower than his 0.70 foot. The stander cuts its 1.40 m doorway
+        // (x -0.20 .. 1.20), and the partition's collider stops 0.40 m short of the front wall so that whole doorway
+        // is open; the 0.40 m left beside it is too narrow for him to pass into the sitting room that way.
+        public const float KeepersSittingStopY = 2.50f;
+        public const float KeepersBathY = 0.90f;
+        public const float KeepersChimneyX0 = -2.10f, KeepersChimneyX1 = -1.50f, KeepersChimneyY0 = -0.30f, KeepersChimneyY1 = 0.30f;
+
+        // Upstairs, as drawn: south bedroom | landing at room x +0.90 and landing | north bedroom at room x -1.00, both
+        // with their doorway at y -2.45 .. -1.55 off the landing; the stairwell x -0.94 .. -0.06, y -1.40 .. 1.72 with
+        // its railing on the south and east sides (its west end is open: that is where the flight arrives).
+        public const float KeepersUpperSouthX = 0.90f, KeepersUpperNorthX = -1.00f;
+        public const float KeepersUpperDoorY0 = -2.45f, KeepersUpperDoorY1 = -1.55f;
+        public const float KeepersWellX0 = -0.92f, KeepersWellX1 = 0.01f, KeepersWellY0 = -1.40f, KeepersWellY1 = 1.79f;
+
+        /// <summary>The keepers' house's upper room key, read from the light station's Def (empty when the Def
+        /// is not on disk, which leaves the storey without a picture and the stander says so).</summary>
+        public static string LightKeepersUpperRoomKey()
+        {
+            var def = UnityEditor.AssetDatabase.LoadAssetAtPath<LightStationDef>(LightStationDefPath);
+            return def != null ? def.ResidenceUpperRoomKey : "";
+        }
+
+        /// <summary>A partition along room x = <paramref name="x"/>, from y0 to y1.</summary>
+        static WallRect KeepersAlongY(float x, float y0, float y1, string why) =>
+            new WallRect(x - KeepersPartHalf, x + KeepersPartHalf, y0, y1, why);
+
+        /// <summary>A partition along room y = <paramref name="y"/>, from x0 to x1.</summary>
+        static WallRect KeepersAlongX(float y, float x0, float x1, string why) =>
+            new WallRect(x0, x1, y - KeepersPartHalf, y + KeepersPartHalf, why);
+
+        /// <summary>The art's furniture turn (rooms.json frontDeg, counter-clockwise from -y) as a facing offset,
+        /// which turns the kit's props clockwise: (8 - frontDeg / 45) mod 8.</summary>
+        public static int KeepersTurn(int frontDeg) => ((8 - frontDeg / 45) % 8 + 8) % 8;
+
+        /// <summary>The kit's bed is turned by its head, not its foot: at offset 0 it draws its pillow on -Y
+        /// (BedPillowTests' table), which is the west wall both keepers' beds stand against.</summary>
+        const int KeepersBedTurn = 0;
+
+        // The keepers' table and the log desk, named so their chairs are turned by ChairFacingOffset.
+        static readonly Vector2 KeepersTableAt = new Vector2(3.41f, -1.72f), KeepersLogDeskAt = new Vector2(3.47f, 0.90f);
+        static readonly Vector2 KeepersTableChairW = new Vector2(2.72f, -1.72f), KeepersTableChairN = new Vector2(3.41f, -0.75f);
+        static readonly Vector2 KeepersDeskChair = new Vector2(2.89f, 0.90f);
+
+        /// <summary>The keepers' house's ground floor furniture (the room sheet carries the rug, the mats and what
+        /// hangs on the walls). The art's placements (rooms.json), pulled in to the stander's 0.30 m walls; the
+        /// table and its chairs could not stand in the kitchen as drawn (the table stood 0.48 m from the kitchen
+        /// doorway and closed it), so the table stands in the sitting room's open south-west quarter; the dish dresser
+        /// stands in the kitchen's west corner, pulled in off the west wall.</summary>
+        public static readonly Furnishing[] LightKeepersGroundFurnishings =
+        {
+            new Furnishing("oilStove", new Vector2(1.36f, 1.15f), KeepersTurn(90),
+                           "the sitting room's oil stove, its back to the hall partition"),
+            new Furnishing("armchair", new Vector2(2.30f, 0.30f), KeepersTurn(180), "an armchair drawn up to the stove, west"),
+            new Furnishing("armchair", new Vector2(2.30f, 2.42f), KeepersTurn(0), "the other armchair, east of the stove"),
+            new Furnishing("logDesk", KeepersLogDeskAt, KeepersTurn(270), "the station log desk under the chart, south wall"),
+            new Furnishing("chair", KeepersDeskChair, ChairFacingOffset(KeepersDeskChair, KeepersLogDeskAt), "the log desk's chair"),
+            new Furnishing("radioTable", new Vector2(3.57f, 2.30f), KeepersTurn(270), "the radio-telephone on its table, south wall"),
+            new Furnishing("kitchenDresser", new Vector2(-3.27f, -2.65f), KeepersTurn(180),
+                           "the dish dresser in the kitchen's west corner, its back to the west wall, clear of the fridge"),
+            new Furnishing("table", KeepersTableAt, KeepersTurn(90), "the keepers' table, the sitting room's south-west corner"),
+            new Furnishing("chair", KeepersTableChairW, ChairFacingOffset(KeepersTableChairW, KeepersTableAt), "a chair at the table's room side"),
+            new Furnishing("chair", KeepersTableChairN, ChairFacingOffset(KeepersTableChairN, KeepersTableAt), "a chair at the table's east end"),
+        };
+
+        static UpperLevelPlan LightKeepersHousePlan() => new UpperLevelPlan(
+            roomKey: LightKeepersUpperRoomKey(),
+            groundAdditions: new[]
+            {
+                new Furnishing("seaChest", new Vector2(KeepersStairAtX, KeepersStairAtY), 4,
+                               "the stair's interact point, on the floor in front of the first tread. The sea " +
+                               "chest is the builder's stand-in prop for it; the sheets paint the stair, so it draws nothing",
+                               InteriorFixture.StairUp),
+            },
+            furnishings: new[]
+            {
+                new Furnishing("seaChest", new Vector2(KeepersStairHeadX, KeepersStairHeadY), 4,
+                               "the head of the stairs, on the landing past the top tread",
+                               InteriorFixture.StairDown),
+                new Furnishing("bed", new Vector2(3.05f, -2.01f), KeepersBedTurn,
+                               "the south bedroom's bed, its head to the west wall and its side to the south wall, clear " +
+                               "of the doorway. Scenery: neither keeper's bed is a place for him to sleep",
+                               InteriorFixture.None, PillowSide.MinusY),
+                new Furnishing("seaChest", new Vector2(3.05f, -0.70f), KeepersTurn(180),
+                               "the sea chest at the bed's foot, its lid and front toward the room"),
+                new Furnishing("dresser", new Vector2(2.50f, 2.65f), KeepersTurn(0),
+                               "the south bedroom's dresser, its back to the east knee wall"),
+                new Furnishing("bed", new Vector2(-3.05f, -2.01f), KeepersBedTurn,
+                               "the north bedroom's bed, its head to the west wall and its side to the north wall. Scenery",
+                               InteriorFixture.None, PillowSide.MinusY),
+                new Furnishing("dresser", new Vector2(-2.60f, 2.65f), KeepersTurn(0),
+                               "the north bedroom's dresser, its back to the east knee wall"),
+            },
+            partitions: new[]
+            {
+                KeepersAlongY(KeepersUpperSouthX, -KeepersInsideY, KeepersUpperDoorY0, "south bedroom | landing, west of its door"),
+                KeepersAlongY(KeepersUpperSouthX, KeepersUpperDoorY1, KeepersInsideY, "south bedroom | landing, east of its door"),
+                KeepersAlongY(KeepersUpperNorthX, -KeepersInsideY, KeepersUpperDoorY0, "landing | north bedroom, west of its door"),
+                KeepersAlongY(KeepersUpperNorthX, KeepersUpperDoorY1, KeepersInsideY, "landing | north bedroom, east of its door"),
+                new WallRect(KeepersWellX0, KeepersWellX1, KeepersWellY0, KeepersWellY1,
+                             "the stairwell and its railing: the hole the flight comes up through. Its west end is " +
+                             "open onto the landing, where the flight arrives"),
+                new WallRect(KeepersChimneyX0, KeepersChimneyX1, KeepersChimneyY0, KeepersChimneyY1,
+                             "the chimney stack rising through the north bedroom (the sheet paints it on both storeys)"),
+            },
+            groundFurnishings: LightKeepersGroundFurnishings,
+            groundWalls: new[]
+            {
+                KeepersAlongY(KeepersSittingX, -KeepersInsideY, KeepersSittingDoorY0, "sitting room | hall, west of its doorway"),
+                KeepersAlongY(KeepersSittingX, KeepersSittingDoorY1, KeepersSittingStopY,
+                              "sitting room | hall, east of its doorway, stopped short of the front wall (KeepersSittingStopY)"),
+                KeepersAlongY(KeepersBackX, KeepersKitchenDoorY1, KeepersBathDoorY0,
+                              "hall | kitchen and bathroom, between the kitchen doorway and the bathroom doorway"),
+                KeepersAlongX(KeepersBathY, -KeepersInsideX, KeepersBackX - KeepersPartHalf, "kitchen | bathroom"),
+                new WallRect(KeepersStairX0, KeepersStairX1, KeepersStairY0, KeepersStairY1,
+                             "the stair run along the hall's kitchen partition"),
+                new WallRect(KeepersChimneyX0, KeepersChimneyX1, KeepersChimneyY0, KeepersChimneyY1, "the chimney breast in the kitchen"),
+            },
+            stairPainted: true);
 
         // Ginny's stair run, in the plan frame: along the north (+x) wall, its foot toward the front door (+y)
         // and its head at the back partition, where it comes up into the corridor. The run stops short of the
@@ -520,6 +697,60 @@ namespace HiddenHarbours.App.Editor
             new WallRect(-3.60f, -2.45f, 3.05f, 4.55f,
                          "the painted settee against the south wall, by the front door"),
         };
+
+        /// <summary>
+        /// <b>The tavern keeper's flat over the barroom</b> (owner 2026-12-03: "a new resident, create an
+        /// apartment above it", "a backroom for stores/kegs/maintenance"). The storey above draws its own baked
+        /// room (<c>stPetersTavernUpper</c>, the same shell one storey up, a garret under the roof).
+        ///
+        /// <para><b>The frame.</b> The room's doorway is on its model's side wall, so the footprint is turned a
+        /// quarter (<see cref="InteriorFrame"/>): +y runs south to the street door, +x runs WEST. World metres
+        /// from the ground centre are x = -plan x, y = -plan y x 0.64. The storey is 12.04 m along the street
+        /// (plan x within ±6.02) and 8.88 m deep (plan y within ±4.44).</para>
+        ///
+        /// <para><b>The stair</b> climbs the backroom's east wall from south (its foot by the backroom floor) to
+        /// north (its head on a landing by the flat's kitchen), inside, so the keeper goes up without going out
+        /// in the weather and the flat needs no second street door. Its two halves are sea chest stand-ins whose
+        /// pictures the tavern builder hides (the flight and the stairwell are drawn,
+        /// <c>make_tavern_rooms.py</c>). The barroom/backroom partition, with its doorway behind the bar, and
+        /// the stair run are the ground floor's own walls; the stairwell and the bathroom closet are the flat's
+        /// partitions. The furniture and the kitchen and bathroom are stood by <c>StPetersTavern</c> in world
+        /// metres (its kit props are drawn square to the street, which this turned frame is not).</para>
+        /// </summary>
+        static UpperLevelPlan TavernUpperLevel() => new UpperLevelPlan(
+            roomKey: HiddenHarbours.Tools.RigBaking.StPetersTavernShell.UpperKey,
+            groundAdditions: new[]
+            {
+                new Furnishing("seaChest", new Vector2(-5.3f, 1.5f), 4,
+                               "the foot of the backroom stair, on the open floor just south of the flight. A STAND-IN: " +
+                               "the builder hides its picture and box; coming down, he arrives here",
+                               InteriorFixture.StairUp),
+            },
+            furnishings: new[]
+            {
+                new Furnishing("seaChest", new Vector2(-4.45f, -2.70f), 4,
+                               "the head of the stair: he steps off the top of the flight onto the floor beside the " +
+                               "stairwell, in front of the fridge; going up, he arrives here. Round 9: the stand-in is " +
+                               "where his PIVOT lands and his feet are a stride south of it, so it cannot stand on the " +
+                               "narrow landing north of the well (his feet came down in the stairwell and the landing " +
+                               "push stood him on the north wall line); and clear of the fridge's stop, which the " +
+                               "kitchen fits at run time a foot-offset south of its art (at -3.30 the walk audit " +
+                               "found him pushed 0.27 m south on arrival)",
+                               InteriorFixture.StairDown),
+            },
+            partitions: new[]
+            {
+                new WallRect(-6.02f, -4.97f, -3.0f, 0.9f, "the stairwell: the flight comes up through the floor here"),
+                new WallRect(3.97f, 6.32f, -1.74f, -1.44f, "the bathroom closet's front wall, east-west"),
+                new WallRect(3.97f, 4.27f, -4.74f, -3.24f, "the closet's east wall, north of its door"),
+                new WallRect(3.97f, 4.27f, -2.44f, -1.44f, "the closet's east wall, south of its door"),
+            },
+            groundWalls: new[]
+            {
+                new WallRect(-3.17f, -2.87f, -2.70f, 4.74f,
+                             "the wall between the barroom and the backroom, its doorway behind the bar to the back wall"),
+                new WallRect(-6.02f, -4.97f, -3.0f, 0.9f, "the stair run along the backroom's east wall"),
+            });
 
         static UpperLevelPlan EmptyUpperRoom(string key) => new UpperLevelPlan(key,
             System.Array.Empty<Furnishing>(), System.Array.Empty<Furnishing>(),
@@ -654,6 +885,15 @@ namespace HiddenHarbours.App.Editor
                                "the dresser against the right wall, turned a quarter"),
                 new Furnishing("seaChest", new Vector2(2.90f, -2.60f), 4,
                                "back-left corner, out of the way of the table"),
+            },
+
+            // ---- the light tower's round ground room: its door on -y (south). The art's placements (rooms.json).
+            "lightTower" => new[]
+            {
+                new Furnishing("workBench", new Vector2(1.06f, 1.06f), KeepersTurn(315),
+                               "the keepers' work bench square to the curved wall, north-east, clear of the stair"),
+                new Furnishing("oilCans", new Vector2(0.00f, 1.70f), KeepersTurn(0),
+                               "the lamp-oil cans on their drip tray against the north wall, opposite the door"),
             },
 
             _ => System.Array.Empty<Furnishing>(),
@@ -899,7 +1139,8 @@ namespace HiddenHarbours.App.Editor
             // --- a painted upstairs paints the stair on both sheets: the stand-in prop keeps its
             //     interact and loses its picture, and its footprint too (the run's own wall rect is the
             //     solid part; the head stands in the corridor, which its box would block).
-            if (!string.IsNullOrEmpty(plan.UpperSheetPath))
+            //     The light keepers' sheets are rooms of their own that paint their stair too (StairPainted).
+            if (!string.IsNullOrEmpty(plan.UpperSheetPath) || plan.StairPainted)
                 foreach (Transform root in new[] { groundProps, upperPropsGo.transform })
                     foreach (InteriorStair stair in root.GetComponentsInChildren<InteriorStair>(true))
                     {

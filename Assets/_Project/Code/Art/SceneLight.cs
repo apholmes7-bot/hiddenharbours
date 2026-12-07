@@ -226,6 +226,12 @@ namespace HiddenHarbours.Art
                  "searchlight sets it from its own throw.")]
         [Min(0f)] [SerializeField] private float _reachMetres;
 
+        [Tooltip("Is this lamp INSIDE a room (a barroom's wall lamp, a kitchen lantern)? ON: its pool adds " +
+                 "the room's own colours under the lamp's own colour, and only the unlit part of the room " +
+                 "keeps the evening tint (LightMath.IndoorPoolColor, dialled by the LampShadowProfile). OFF: " +
+                 "the pool scales the tinted frame as every outdoor lamp does.")]
+        [SerializeField] private bool _indoor;
+
         [Tooltip("This lamp's own ceiling on how far its pool may lift the ground (the multiply's gain). 0 = the " +
                  "profile's ceiling for every lamp, as before. A near-white floodlight over pale concrete reaches " +
                  "white at the shared ceiling; a lower one here keeps the concrete's colour and texture.")]
@@ -647,6 +653,8 @@ namespace HiddenHarbours.Art
         /// this at zero by default, and only the searchlight, which is aimed at the world, sets it.</para>
         /// </summary>
         public float ReachMetres { get => _reachMetres; set => _reachMetres = Mathf.Max(0f, value); }
+        /// <summary>Is this lamp inside a room? Its pool then lights in the room's own colours, not the tint's.</summary>
+        public bool Indoor { get => _indoor; set => _indoor = value; }
         /// <summary>This lamp's own pool gain ceiling (0 = the profile's).</summary>
         public float PoolMaxGain { get => _poolMaxGain; set => _poolMaxGain = Mathf.Max(0f, value); }
 

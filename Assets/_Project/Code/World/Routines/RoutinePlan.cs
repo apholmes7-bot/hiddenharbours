@@ -50,8 +50,13 @@ namespace HiddenHarbours.World
         /// <summary>Which side of a threshold they are on — see <see cref="RoutineShelter"/>.</summary>
         public readonly RoutineShelter Shelter;
 
+        /// <summary>Which storey of the building they are in, while inside one: 0 the ground floor, 1 the storey
+        /// above, or <see cref="RoutinePlan.OnTheStair"/> while climbing between them (drawn on neither).
+        /// Always 0 outdoors.</summary>
+        public readonly int Storey;
+
         public RoutinePose(Vector2 position, int blockIndex, RoutineActivity activity, bool walking,
-                           float headingDegrees, RoutineShelter shelter)
+                           float headingDegrees, RoutineShelter shelter, int storey = 0)
         {
             Position = position;
             BlockIndex = blockIndex;
@@ -59,6 +64,7 @@ namespace HiddenHarbours.World
             Walking = walking;
             HeadingDegrees = headingDegrees;
             Shelter = shelter;
+            Storey = storey;
         }
     }
 
@@ -171,6 +177,66 @@ namespace HiddenHarbours.World
             shelter != RoutineShelter.OutOfSight &&
             (shelter == RoutineShelter.Outdoors || sharesInterior);
 
+        /// <summary>
+        /// The reveal with storeys (tavern round 8): an occupant indoors is drawn only while the player is
+        /// inside the same building (<paramref name="playerInside"/>) AND on the same storey
+        /// (<paramref name="playerStorey"/>). One on the stair (<see cref="OnTheStair"/>) is drawn on neither.
+        /// Outdoors, the storeys say nothing. With every storey 0 this is <see cref="IsVisible(RoutineShelter,
+        /// bool)"/> for a player on the ground floor, which is every house's day before storeys.
+        /// </summary>
+        public static bool IsVisible(RoutineShelter shelter, bool playerInside, int occupantStorey, int playerStorey) =>
+            IsVisible(shelter, playerInside && occupantStorey == playerStorey);
+
+        /// <summary>The storey of someone on the stair between two floors: on neither.</summary>
+        public const int OnTheStair = -1;
+
+        // ---- storeys (empty for a day with no upstairs station: every pose is on storey 0) -----------------
+        int[] _leaveStorey = System.Array.Empty<int>(), _arriveStorey = System.Array.Empty<int>();
+        float[] _leaveStairFrom = System.Array.Empty<float>(), _leaveStairTo = System.Array.Empty<float>();
+        float[] _arriveStairFrom = System.Array.Empty<float>(), _arriveStairTo = System.Array.Empty<float>();
+
+        /// <summary>True when some block of this day goes up a stair.</summary>
+        public bool HasStoreys => _leaveStorey.Length > 0;
+
+        /// <summary>
+        /// Give the day its storeys (<see cref="RoutinePlanner"/>). Per block, along its route: the storey it
+        /// sets out on (<paramref name="leaveStorey"/>) until <paramref name="leaveStairFrom"/>, on the stair to
+        /// <paramref name="leaveStairTo"/>, the ground floor until <paramref name="arriveStairFrom"/>, on the
+        /// stair to <paramref name="arriveStairTo"/>, then <paramref name="arriveStorey"/>. Read only while the
+        /// pose is indoors.
+        /// </summary>
+        public void SetStoreys(int[] leaveStorey, float[] leaveStairFrom, float[] leaveStairTo,
+                               int[] arriveStorey, float[] arriveStairFrom, float[] arriveStairTo)
+        {
+            int n = BlockCount;
+            if (leaveStorey == null || leaveStorey.Length != n || leaveStairFrom == null || leaveStairFrom.Length != n ||
+                leaveStairTo == null || leaveStairTo.Length != n || arriveStorey == null || arriveStorey.Length != n ||
+                arriveStairFrom == null || arriveStairFrom.Length != n || arriveStairTo == null || arriveStairTo.Length != n)
+                throw new System.ArgumentException("one storey entry per block");
+            _leaveStorey = leaveStorey; _leaveStairFrom = leaveStairFrom; _leaveStairTo = leaveStairTo;
+            _arriveStorey = arriveStorey; _arriveStairFrom = arriveStairFrom; _arriveStairTo = arriveStairTo;
+        }
+
+        /// <summary>Give <paramref name="other"/> (a plan of the same blocks) this plan's storeys, so a rebuilt
+        /// copy samples the same floors. Nothing happens when this plan has none.</summary>
+        public void CopyStoreysTo(RoutinePlan other)
+        {
+            if (other == null || !HasStoreys) return;
+            other.SetStoreys(_leaveStorey, _leaveStairFrom, _leaveStairTo, _arriveStorey, _arriveStairFrom, _arriveStairTo);
+        }
+
+        /// <summary>The storey <paramref name="distance"/> metres along block <paramref name="block"/>'s route
+        /// is on, for a pose indoors. 0 for a day with no storeys. Pure.</summary>
+        public int StoreyAlong(int block, float distance)
+        {
+            if (block < 0 || block >= _leaveStorey.Length) return 0;
+            if (distance < _leaveStairFrom[block]) return _leaveStorey[block];
+            if (distance < _leaveStairTo[block]) return OnTheStair;
+            if (distance < _arriveStairFrom[block]) return 0;
+            if (distance < _arriveStairTo[block]) return OnTheStair;
+            return _arriveStorey[block];
+        }
+
         bool HiddenAt(int block) => block >= 0 && block < OutOfSight.Length && OutOfSight[block];
 
         public int BlockCount => DepartureHours.Length;
@@ -265,9 +331,13 @@ namespace HiddenHarbours.World
                                       ? RoutineShelter.OutOfSight : RoutineShelter.InsideOrigin)
                                    : RoutineShelter.Outdoors;
 
+            int storey = shelter == RoutineShelter.InsideOrigin || shelter == RoutineShelter.InsideDestination
+                ? StoreyAlong(block, distance)
+                : 0;
+
             return new RoutinePose(position, block,
                                    Activities.Length > block ? Activities[block] : RoutineActivity.Home,
-                                   walking, heading, shelter);
+                                   walking, heading, shelter, storey);
         }
     }
 }

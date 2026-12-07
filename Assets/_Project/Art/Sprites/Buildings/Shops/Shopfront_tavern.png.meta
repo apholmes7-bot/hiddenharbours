@@ -1,0 +1,338 @@
+fileFormatVersion: 2
+guid: 90bead6ac8280354cafbfe8c7c270fc9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5030630479786608766
+    second: Shopfront_tavern_0
+  - first:
+      213: 8946977144856543140
+    second: Shopfront_tavern_1
+  - first:
+      213: -6602766419065159792
+    second: Shopfront_tavern_2
+  - first:
+      213: 5443540640387388433
+    second: Shopfront_tavern_3
+  - first:
+      213: -91726683710582582
+    second: Shopfront_tavern_4
+  - first:
+      213: 5321836484963662680
+    second: Shopfront_tavern_5
+  - first:
+      213: 2987770749123192249
+    second: Shopfront_tavern_6
+  - first:
+      213: -7150293392517584679
+    second: Shopfront_tavern_7
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Shopfront_tavern_d0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 549
+        width: 564
+        height: 549
+      alignment: 9
+      pivot: {x: 0.5, y: 0.32969034}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6442992e8467ef34b97cdf8230d412b7
+      internalID: -536614894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shopfront_tavern_d1
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 549
+        width: 564
+        height: 549
+      alignment: 9
+      pivot: {x: 0.5, y: 0.32969034}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 709b1aef9dbaee7409abf74fe98052d4
+      internalID: -1798654052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shopfront_tavern_d2
+      rect:
+        serializedVersion: 2
+        x: 1128
+        y: 549
+        width: 564
+        height: 549
+      alignment: 9
+      pivot: {x: 0.5, y: 0.32969034}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8319f20310493554e883dd285f58002f
+      internalID: 1526525434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shopfront_tavern_d3
+      rect:
+        serializedVersion: 2
+        x: 1692
+        y: 549
+        width: 564
+        height: 549
+      alignment: 9
+      pivot: {x: 0.5, y: 0.32969034}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4677cee510ba62f44ae7b97c16dd3bdc
+      internalID: 1248706640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shopfront_tavern_d4
+      rect:
+        serializedVersion: 2
+        x: 2256
+        y: 549
+        width: 564
+        height: 549
+      alignment: 9
+      pivot: {x: 0.5, y: 0.32969034}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8baedf42461e135488ba38d862f7694d
+      internalID: -2083910766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shopfront_tavern_d5
+      rect:
+        serializedVersion: 2
+        x: 2820
+        y: 549
+        width: 564
+        height: 549
+      alignment: 9
+      pivot: {x: 0.5, y: 0.32969034}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00614412b516fdc4892181bd6419368b
+      internalID: 1866377757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shopfront_tavern_d6
+      rect:
+        serializedVersion: 2
+        x: 3384
+        y: 549
+        width: 564
+        height: 549
+      alignment: 9
+      pivot: {x: 0.5, y: 0.32969034}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bbabfe240b1d0b94e9896ffb1c3674eb
+      internalID: 826633016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shopfront_tavern_d7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 564
+        height: 549
+      alignment: 9
+      pivot: {x: 0.5, y: 0.32969034}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25e70f6e21bb1724991656781b01b9a1
+      internalID: 543960444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ca9f8dd670a07f54d8b93b9c68fdbf5b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Shopfront_tavern_d0: -536614894
+      Shopfront_tavern_d1: -1798654052
+      Shopfront_tavern_d2: 1526525434
+      Shopfront_tavern_d3: 1248706640
+      Shopfront_tavern_d4: -2083910766
+      Shopfront_tavern_d5: 1866377757
+      Shopfront_tavern_d6: 826633016
+      Shopfront_tavern_d7: 543960444
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
