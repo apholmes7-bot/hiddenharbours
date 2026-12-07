@@ -48,6 +48,7 @@ namespace HiddenHarbours.Tests.EditMode
             { "whiteGable", (RoomFixturePlan.WhiteGableW, RoomFixturePlan.WhiteGableL) },
             { "whiteGableUpper", (RoomFixturePlan.WhiteGableW, RoomFixturePlan.WhiteGableL) },
             { "school", (RoomFixturePlan.SchoolW, RoomFixturePlan.SchoolL) },
+            { "keepersHouse", (RoomFixturePlan.KeepersW, RoomFixturePlan.KeepersL) },
         };
 
         static Rect RectOf(Vector2 centre, Vector2 size) =>
@@ -68,7 +69,11 @@ namespace HiddenHarbours.Tests.EditMode
             if (row.Level == 0)
             {
                 foreach (var f in StPetersInteriors.GroundFurnishingsFor(row.RoomKey, row.PlanKey)) yield return f;
-                if (plan.GroundAdditions != null) foreach (var f in plan.GroundAdditions) yield return f;
+                // A painted stair's stand-in prop keeps its interact but loses its box (StPetersInteriors:
+                // StairPainted), so it is no obstacle on the floor.
+                if (plan.GroundAdditions != null)
+                    foreach (var f in plan.GroundAdditions)
+                        if (!(plan.StairPainted && f.Fixture == StPetersInteriors.InteriorFixture.StairUp)) yield return f;
             }
             else if (plan.Furnishings != null)
                 foreach (var f in plan.Furnishings) yield return f;
@@ -288,7 +293,10 @@ namespace HiddenHarbours.Tests.EditMode
                 {
                     InteriorCatalog.Placement baked = InteriorCatalog.FindRoom(first.RoomKey);
                     float doorEnd = baked.IsValid && InteriorCatalog.DoorModelMetres(baked).y < 0f ? -1f : 1f;
-                    start = new Vector2(0f, doorEnd * (hl - Radius - Step));
+                    // A room drawn with its door off centre (the light keepers' house) is walked in from that door.
+                    float across = baked.IsValid && !InteriorKit.RoomSet.Any(b => b.Key == first.RoomKey)
+                        ? InteriorCatalog.DoorModelMetres(baked).x : 0f;
+                    start = new Vector2(across, doorEnd * (hl - Radius - Step));
                 }
                 else
                 {
@@ -419,7 +427,8 @@ namespace HiddenHarbours.Tests.EditMode
             int chairs = 0;
             foreach (var (where, list) in FurnishingLists())
             {
-                var tables = list.Where(f => f.PropKey == "table").ToList();
+                // A desk is a table its chair sits at (the keepers' log desk and its chair).
+                var tables = list.Where(f => f.PropKey == "table" || f.PropKey == "logDesk").ToList();
                 if (tables.Count == 0) continue;
                 foreach (var chair in list.Where(f => f.PropKey == "chair"))
                 {

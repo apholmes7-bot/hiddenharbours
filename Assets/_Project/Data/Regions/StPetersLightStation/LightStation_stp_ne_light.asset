@@ -70,3 +70,8 @@ MonoBehaviour:
   GlassSpillPeakDepth: 0.3
   GlassSpillDitherLastBand: 1
   GlassSpillBands: 3
+  ResidenceRoomKey: keepersHouse
+  ResidenceUpperRoomKey: keepersHouseUpper
+  TowerRoomKey: lightTower
+  ResidenceDoorShut: 1
+  StandRoomsInScene: 0
