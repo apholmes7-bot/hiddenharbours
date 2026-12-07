@@ -66,7 +66,15 @@ namespace HiddenHarbours.Player
             if (!Draws(skin, look.LandClipKey)) return false;
             ShowCatchScript s = look.ShowCatch;
             return !s.Enabled || ((string.IsNullOrEmpty(s.TurnClipKey) || Draws(skin, s.TurnClipKey)) &&
-                                  Draws(skin, s.ClipKey) && Draws(skin, s.StowClipKey));
+                                  Draws(skin, s.ClipKey) && Draws(skin, s.StowClipKey) && DrawsEvery(skin, s.StowClipKeysByFacing));
+        }
+
+        private static bool DrawsEvery(CharacterSkinDef skin, string[] keys)
+        {
+            if (keys == null) return true;
+            foreach (string key in keys)
+                if (!Draws(skin, key)) return false;
+            return true;
         }
 
         private static bool Draws(CharacterSkinDef skin, string key) =>
@@ -79,7 +87,8 @@ namespace HiddenHarbours.Player
             key = null; frame = 0; heading = baseHeading;
             if (!LandingRunning) return false;
             PlayerRodLookDef look = RodLook;
-            PlayerLandingPose pose = PlayerLandingBeat.Evaluate(look, _landingSeconds);
+            // His own heading is the one he stands at once back round: the stow is that facing's.
+            PlayerLandingPose pose = PlayerLandingBeat.Evaluate(look, _landingSeconds, baseHeading);
             if (string.IsNullOrEmpty(pose.StateKey) || !skin.DrawsAsMesh(pose.StateKey) ||
                 !skin.TryGetClip(pose.StateKey, out var clip) || !clip.KeysWellFormed(skin.BoneCount)) return false;
             key = pose.StateKey;

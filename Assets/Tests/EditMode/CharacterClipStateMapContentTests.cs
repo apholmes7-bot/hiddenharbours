@@ -66,9 +66,9 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.IsTrue(skin.DrawsAsMesh("stowCatch"), file + ": stowCatch switch");
                 Assert.IsTrue(skin.DrawsAsMesh("landBeside"), file + ": landBeside switch");
             Assert.IsTrue(skin.DrawsAsMesh("walkCarry"), file + ": walkCarry switch");
-                Assert.AreEqual(52, Array.FindAll(skin.MeshStates, s => Array.IndexOf(seated, s) < 0).Length,
-                    file + ": the 27 existing states plus eight rod clips, dig, row_oars, the three idle fidgets, the show and stow catch clips, the land-beside clip, the carry walk, the three later idle fidgets, the shellfish pick and the four two-hand carry clips");
-                Assert.AreEqual(56, skin.MeshStates.Length, file);
+                Assert.AreEqual(60, Array.FindAll(skin.MeshStates, s => Array.IndexOf(seated, s) < 0).Length,
+                    file + ": the 27 existing states plus eight rod clips, dig, row_oars, the three idle fidgets, the show and stow catch clips, the land-beside clip, the carry walk, the three later idle fidgets, the shellfish pick, the four two-hand carry clips and the eight per-facing stows");
+                Assert.AreEqual(64, skin.MeshStates.Length, file);
             }
         }
     }
