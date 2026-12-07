@@ -32,6 +32,16 @@ namespace HiddenHarbours.Tests.PlayMode
     {
         const string EnvOutput = "HH_KEEL_UP_DORY_PLATES";
         const string EnvCompare = "HH_KEEL_UP_DORY_COMPARE";
+        /// <summary>A file to write a site search to instead of shooting plates: every spot on a grid round the site,
+        /// with what her footprint and drawn box would meet there.</summary>
+        const string EnvSearch = "HH_KEEL_UP_DORY_SEARCH";
+        /// <summary>Set: the stand-in (never a scene instance) carries the scene props' projected sun shadow, for a
+        /// side-by-side look. Nothing is written to the prefab.</summary>
+        const string EnvShadowTrial = "HH_KEEL_UP_DORY_SHADOW_TRIAL";
+        /// <summary>"x,y": stand the in-memory stand-in there instead of at the site (a candidate spot; never a
+        /// scene instance, and the site Def is not changed).</summary>
+        const string EnvAt = "HH_KEEL_UP_DORY_AT";
+        const float SearchReach = 5f, SearchStep = 0.125f, GroundMargin = 0.3f;
         const float GameLensSize = 7.03125f;
         const int WideReferenceHeight = 900;
         const int ZoomFactor = 3;
@@ -104,7 +114,15 @@ namespace HiddenHarbours.Tests.PlayMode
             if (inScene) _placed = placed;
             else
             {
-                _dory = Object.Instantiate(site.Prefab, new Vector3(site.Position.x, site.Position.y, 0f), Quaternion.identity);
+                Vector2 standAt = site.Position;
+                string over = System.Environment.GetEnvironmentVariable(EnvAt);
+                if (!string.IsNullOrEmpty(over))
+                {
+                    string[] xy = over.Split(',');
+                    standAt = new Vector2(float.Parse(xy[0], System.Globalization.CultureInfo.InvariantCulture),
+                                          float.Parse(xy[1], System.Globalization.CultureInfo.InvariantCulture));
+                }
+                _dory = Object.Instantiate(site.Prefab, new Vector3(standAt.x, standAt.y, 0f), Quaternion.identity);
                 _dory.name = site.ObjectName;
                 placed = _dory;
             }
@@ -112,6 +130,18 @@ namespace HiddenHarbours.Tests.PlayMode
             var walk = Object.FindAnyObjectByType<PlayerWalkController>();
             Assert.IsNotNull(walk);
             var body = walk.GetComponent<Rigidbody2D>();
+
+            string search = System.Environment.GetEnvironmentVariable(EnvSearch);
+            if (!string.IsNullOrEmpty(search))
+            {
+                yield return null;
+                File.WriteAllText(search, SearchSites(placed.transform, walk.transform.root, site.Position));
+                Debug.Log("[KeelUpDoryPlates] site search written to " + search);
+                yield break;
+            }
+            if (!string.IsNullOrEmpty(System.Environment.GetEnvironmentVariable(EnvShadowTrial)) && !inScene &&
+                placed.GetComponent<SpriteShadow>() == null)
+                placed.AddComponent<SpriteShadow>();
 
             yield return _stage.FrameOn(site.Position);
             _pinnedFollow = Object.FindAnyObjectByType<CameraFollow>();
@@ -182,7 +212,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 }
             }
 
-            index.AppendLine($"{site.Id} '{site.ObjectName}' at {site.Position} prefab order={sr.sortingOrder} sprite={sr.sprite?.name} " +
+            index.AppendLine($"{site.Id} '{site.ObjectName}' site {site.Position} stood at {(Vector2)placed.transform.position} prefab order={sr.sortingOrder} sprite={sr.sprite?.name} " +
                              $"bounds={sr.bounds.min}..{sr.bounds.max}");
             index.AppendLine($"player at {(Vector2)walk.transform.position} order={walk.GetComponentInChildren<SpriteRenderer>()?.sortingOrder}");
             index.AppendLine(Overlaps(placed.transform, walk.transform.root));
@@ -233,6 +263,157 @@ namespace HiddenHarbours.Tests.PlayMode
                    "\noverlapping triggers: " + (triggers.Count == 0 ? "none" : string.Join(", ", triggers)) +
                    "\nsprites whose drawn box touches hers: " + (drawn.Count == 0 ? "none" : string.Join(", ", drawn)) +
                    "\nmeadow plants inside her drawn footprint: " + plants;
+        }
+
+        /// <summary>A plant as drawn: its root and its drawn rectangle (world units), and its family.</summary>
+        struct DrawnPlant { public Vector2 Root; public Rect Drawn; public string Family, Species; }
+
+        static object Member(object o, string name)
+        {
+            const BindingFlags all = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
+            var t = o.GetType();
+            FieldInfo f = t.GetField(name, all);
+            if (f != null) return f.GetValue(o);
+            PropertyInfo p = t.GetProperty(name, all);
+            return p?.GetValue(o);
+        }
+
+        /// <summary>Every built plant site (scattered and authored) near a point, as the field draws it.</summary>
+        static List<DrawnPlant> PlantsNear(Vector2 at, float reach)
+        {
+            var list = new List<DrawnPlant>();
+            foreach (var field in Object.FindObjectsByType<PlantField>(FindObjectsSortMode.None))
+            {
+                object hp = Member(field, "HeightProjection");
+                float heightProjection = hp is float h ? h : 0f;
+                if (!(Member(field, "_sites") is IList sites)) continue;
+                foreach (object s in sites)
+                {
+                    float x = (float)Member(s, "X"), y = (float)Member(s, "Y"), z = (float)Member(s, "Z");
+                    if (Mathf.Abs(x - at.x) > reach || Mathf.Abs(y - at.y) > reach) continue;
+                    object cell = Member(s, "Cell");
+                    object def = Member(s, "Def");
+                    var p = new DrawnPlant { Root = new Vector2(x, y), Family = def != null ? Member(def, "Family") as string : null,
+                                             Species = def != null ? (def as Object)?.name : null };
+                    float rootY = y + z * heightProjection;
+                    if (cell != null && Member(cell, "Rect") is Rect r && Member(cell, "Pivot") is Vector2 pv)
+                        p.Drawn = Rect.MinMaxRect(x - pv.x / 32f, rootY - pv.y / 32f, x + (r.width - pv.x) / 32f, rootY + (r.height - pv.y) / 32f);
+                    else p.Drawn = new Rect(x, rootY, 0f, 0f);
+                    list.Add(p);
+                }
+            }
+            return list;
+        }
+
+        /// <summary>Stands her at every grid spot round <paramref name="origin"/> and lists, nearest first, what she
+        /// would meet: solid colliders and triggers under her footprint, ground under her (with a margin) that is not
+        /// the site's own zone, plants rooted inside her drawn box, plants rooted in front of her sort line whose
+        /// drawing crosses hers, and other sprites whose drawn box touches hers.</summary>
+        static string SearchSites(Transform piece, Transform player, Vector2 origin)
+        {
+            var sr = piece.GetComponent<SpriteRenderer>();
+            var poly = piece.GetComponent<PolygonCollider2D>();
+            Vector3 home = piece.position;
+            IPlantFieldGround groundSource = null;
+            foreach (var field in Object.FindObjectsByType<PlantField>(FindObjectsSortMode.None))
+                if (field.GroundSource is IPlantFieldGround g && origin.x >= field.Origin.x && origin.y >= field.Origin.y &&
+                    origin.x < field.Origin.x + field.Width * field.CellSize && origin.y < field.Origin.y + field.Height * field.CellSize)
+                { groundSource = g; break; }
+            Assert.IsNotNull(groundSource, "the plant field's painted ground");
+            string ZoneAt(Vector2 p) { PlantGroundSample s = groundSource.Sample(p.x, p.y); return s.Excluded ? "excluded" : $"r{s.Recipe}m{s.Material}"; }
+            string zoneHome = ZoneAt(origin);
+            var plants = PlantsNear(origin, SearchReach + 5f);
+            var sprites = new List<SpriteRenderer>();
+            foreach (SpriteRenderer other in Object.FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None))
+            {
+                if (other == null || !other.enabled || other.sprite == null || other.transform.IsChildOf(piece) || other.transform.root == player) continue;
+                Bounds b = other.bounds;
+                if (b.size.x > 40f || b.size.y > 40f) continue;
+                if (Mathf.Abs(b.center.x - origin.x) > SearchReach + 30f || Mathf.Abs(b.center.y - origin.y) > SearchReach + 30f) continue;
+                sprites.Add(other);
+            }
+            var paths = new List<(string id, float half, Vector2[] pts)>();
+#if UNITY_EDITOR
+            foreach (string guid in UnityEditor.AssetDatabase.FindAssets("t:PathDef"))
+            {
+                var path = UnityEditor.AssetDatabase.LoadAssetAtPath<PathDef>(UnityEditor.AssetDatabase.GUIDToAssetPath(guid));
+                if (path == null || path.Weight <= 0f || path.Material == "grass" || path.Points == null || path.Points.Length < 2) continue;
+                paths.Add((path.Id, path.Width * 0.5f, path.Points));
+            }
+#endif
+            var rows = new List<(float dist, int fails, string line)>();
+            var found = new List<Collider2D>();
+            for (float dx = -SearchReach; dx <= SearchReach + 1e-3f; dx += SearchStep)
+            for (float dy = -SearchReach; dy <= SearchReach + 1e-3f; dy += SearchStep)
+            {
+                Vector2 at = origin + new Vector2(dx, dy);
+                piece.position = new Vector3(at.x, at.y, home.z);
+                Physics2D.SyncTransforms();
+                var colliders = new SortedSet<string>();
+                found.Clear();
+                poly.Overlap(new ContactFilter2D { useTriggers = true }, found);
+                foreach (Collider2D c in found)
+                    if (c != null && !c.transform.IsChildOf(piece) && c.transform.root != player)
+                        colliders.Add((c.isTrigger ? "trigger " : "") + NameOf(c.transform));
+                Bounds mine = sr.bounds;
+                Rect drawn = Rect.MinMaxRect(mine.min.x, mine.min.y, mine.max.x, mine.max.y);
+                Bounds pb = poly.bounds;
+                var ground = new SortedSet<string>();
+                for (float gx = mine.min.x; gx <= mine.max.x + 1e-3f; gx += 0.25f)
+                for (float gy = pb.min.y - GroundMargin; gy <= pb.max.y + GroundMargin + 1e-3f; gy += 0.25f)
+                {
+                    string z = ZoneAt(new Vector2(gx, gy));
+                    if (z != zoneHome) ground.Add(z);
+                }
+                var onPaths = new SortedSet<string>();
+                Rect groundRect = Rect.MinMaxRect(mine.min.x, pb.min.y - GroundMargin, mine.max.x, pb.max.y + GroundMargin);
+                foreach (var (id, half, pts) in paths)
+                    for (int i = 0; i + 1 < pts.Length; i++)
+                        if (SegmentToRect(pts[i], pts[i + 1], groundRect) < half) { onPaths.Add(id); break; }
+                int rootedIn = 0, grassIn = 0;
+                var rootedNames = new SortedSet<string>();
+                var over = new SortedSet<string>();
+                foreach (DrawnPlant p in plants)
+                {
+                    bool grass = p.Family == "grass";
+                    if (drawn.Contains(p.Root))
+                    {
+                        if (grass) grassIn++; else rootedIn++;
+                        rootedNames.Add($"{p.Species}@({p.Root.x:0.0},{p.Root.y:0.0}){(p.Root.y < at.y ? " front" : " behind")}");
+                    }
+                    else if (!grass && p.Root.y < at.y && p.Drawn.Overlaps(drawn)) over.Add($"{p.Species}@({p.Root.x:0.0},{p.Root.y:0.0})");
+                }
+                var touching = new SortedSet<string>();
+                foreach (SpriteRenderer other in sprites)
+                    if (other.bounds.Intersects(mine)) touching.Add(NameOf(other.transform));
+                int fails = colliders.Count + ground.Count + onPaths.Count + rootedIn + grassIn + over.Count + touching.Count;
+                rows.Add((dx * dx + dy * dy, fails,
+                    $"({at.x:0.00},{at.y:0.00}) d={Mathf.Sqrt(dx * dx + dy * dy):0.00} fails={fails} colliders=[{string.Join("; ", colliders)}] " +
+                    $"ground=[{string.Join(",", ground)}] paths=[{string.Join(",", onPaths)}] rootedIn={rootedIn} grassIn={grassIn} [{string.Join("; ", rootedNames)}] drawsOver=[{string.Join("; ", over)}] " +
+                    $"sprites=[{string.Join("; ", touching)}]"));
+            }
+            piece.position = home;
+            Physics2D.SyncTransforms();
+            rows.Sort((a, b) => a.fails != b.fails ? a.fails.CompareTo(b.fails) : a.dist.CompareTo(b.dist));
+            var text = new StringBuilder();
+            text.AppendLine($"site {origin} zone '{zoneHome}' plants near {plants.Count} sprites near {sprites.Count} " +
+                            $"grid +-{SearchReach} step {SearchStep}; sorted by fails then distance");
+            foreach (var r in rows) text.AppendLine(r.line);
+            return text.ToString();
+        }
+
+        /// <summary>Shortest distance from a segment to a rectangle (0 if they meet), by sampling the segment.</summary>
+        static float SegmentToRect(Vector2 a, Vector2 b, Rect r)
+        {
+            float best = float.MaxValue;
+            int n = Mathf.Max(2, Mathf.CeilToInt(Vector2.Distance(a, b) / 0.05f));
+            for (int i = 0; i <= n; i++)
+            {
+                Vector2 p = Vector2.Lerp(a, b, i / (float)n);
+                float dx = Mathf.Max(r.xMin - p.x, 0f, p.x - r.xMax), dy = Mathf.Max(r.yMin - p.y, 0f, p.y - r.yMax);
+                best = Mathf.Min(best, Mathf.Sqrt(dx * dx + dy * dy));
+            }
+            return best;
         }
 
         static string NameOf(Transform t)
