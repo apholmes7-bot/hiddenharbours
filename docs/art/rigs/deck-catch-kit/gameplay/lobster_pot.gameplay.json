@@ -398,7 +398,7 @@
     "rig": "docs/art/rigs/potRig.js (wood)",
     "heldBy": "Assets/_Project/Data/Traps/LobsterTrap.asset TrapSprite / TrapSpriteWet (TrapDef), drawn by PotDeckWorkController.RefreshPotSprite",
     "oldSizePivot": "44 x 36 px cell, single sprite, pivot (22,32) = the front runner’s foot, body 32 px (1.0 m) wide, front-on, 1 px keyline",
-    "swapIn": "TrapSprite -> LobsterPot_Empty_S, TrapSpriteWet (the pot while it holds animals) -> LobsterPot_Catch_S; pivot is the ground under the middle, so the art sits about 0.18 m further up the deck than the old front-foot pivot put it"
+    "swapIn": "not applied (main keeps PotWood and PotWoodWet); if it ever is: TrapSprite -> LobsterPot_Empty_S, TrapSpriteWet (the pot while it holds animals) -> LobsterPot_Catch_S; pivot is the ground under the middle, so the art sits about 0.18 m further up the deck than the old front-foot pivot put it"
   },
   "view": "straight-on facings (rig dir 0, 2, 4, 6): the 40 degree view; diagonal facings: depth stepped 2:1 (0.5 px per px) for even steps, heights at cos 40",
   "footprint": "polygon, metres from the pivot, per rig dir (blocks walk)",

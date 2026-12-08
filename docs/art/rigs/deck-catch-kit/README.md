@@ -14,22 +14,17 @@ two pixels; heights are unchanged, so the diagonal pictures are about a fifth sh
 
 The choices between this kit and main's own pictures (see "Duplicates on main" below) are made, and the bake applies them:
 
-- **Taken:** the held lobster, the pot and the buoy marks. Where main already draws the thing, the bake writes this kit's
-  pixels into **main's own file** (`REPLACE` in `lib/plan.cjs`). The sheet keeps its size and its `.meta` (GUID, sprite
-  ids, rects, pivots) is never written, so every reference to it stays put:
-
-  | Main's file | Used by | Filled with |
-  |---|---|---|
-  | `Fishing/Storage/Crust2Held_lobster.png` (8 facing rows x 2 frames, 64 x 64, grip 32,16) | the held lobster, player and fishers | `LobsterHeldBare_R` for facings N, NE, E, SE; `_L` for S, SW, W, NW (the carrier's own hand) |
-  | `Fishing/PotWood.png`, `PotWoodWet.png` (44 x 36, pivot 22,32 = the front foot) | `LobsterTrap.asset` TrapSprite / TrapSpriteWet | `LobsterPot_Empty_SW` / `LobsterPot_Catch_SW`, bottom edge on the old foot line |
-
-  The buoy marks stay in their own folder: main's `DeckGear/Buoys/<scheme>.png` are the deck-loop kit's baked sheets, pinned by
-  its recipes and contract and used by no data, so they are not written over here.
-- **Held back, main kept: the deck lobster and crabs.** Main's 48 px `Fishing/LobsterDeck.png`, `RockCrabDeck.png`,
-  `GreenCrabDeck.png` and the laid `Fishing/Storage/CatchItem2_lobster.png` and `CatchItem2_crab.png` stay as they are.
-  The kit's true-size deck lobster, banded lobster, rock crab and green crab (`lobster`, `lobster_banded`, `rock_crab`,
-  `green_crab`) are in `HOLD`: still drawn on the review sheet, but no picture or sidecar of them is written. The held
-  lobster (bare and banded, with and without the hand) is taken.
+- **Taken, as new files only:** the eight-facing pot (`DeckGear/LobsterPot`, set piece `prop.lobster_pot`) and the buoy marks
+  (`DeckGear/Buoys/Marks`). Nothing of main's is written over: `REPLACE` in `lib/plan.cjs` is empty. The buoy marks stay in
+  their own folder: main's `DeckGear/Buoys/<scheme>.png` are the deck-loop kit's baked sheets, pinned by its recipes and
+  contract and used by no data. The eight-facing pot is the same grey lath design the on-deck pot was turned down for; it is
+  kept as a set piece for the project lead to judge, not wired into the deck work.
+- **Held back, main kept: the deck lobster and crabs, the held lobster and the pot on deck.** Main's 48 px
+  `Fishing/LobsterDeck.png`, `RockCrabDeck.png`, `GreenCrabDeck.png`, the laid `Fishing/Storage/CatchItem2_lobster.png` and
+  `CatchItem2_crab.png`, the held `Fishing/Storage/Crust2Held_lobster.png` and the deck pot `Fishing/PotWood.png` and
+  `PotWoodWet.png` stay as they are. The kit's deck lobster, banded lobster, rock crab, green crab and every held lobster
+  (`lobster`, `lobster_banded`, `rock_crab`, `green_crab`, `lobster_held`, `lobster_held_banded`, `lobster_held_bare`,
+  `lobster_held_bare_banded`) are in `HOLD`: still drawn on the review sheet, but no picture or sidecar of them is written.
 - **Held back, main kept: the lobster crate** and its two-high stack (`HOLD` in `lib/plan.cjs`). The kit still draws them
   (`plan(ctx, { withHeld: true })`, the review sheet) but writes no picture, set-piece row or fixture for them; main's
   `Fishing/DeckCrate.png` stays the crate.
@@ -73,8 +68,8 @@ the piece's ground point.
 |---|---|---|---|
 | Live lobster on the deck (`lobster`), **held: drawn, not written** | `DeckGear/DeckCatch/Lobster_<N NE E SE S SW W NW>` | body 0.32 m; 12 x 5 px side-on (0.38 x 0.16 m with the claws), 6 x 7 px end-on, 11 x 7 px diagonal | the middle of its footprint: (6,3) W and E, (3,4) N, (3,3) S, (6,3) NW and SW, (5,3) NE and SE |
 | Banded lobster (`lobster_banded`), **held** | `LobsterBanded_<8 headings>` | as above; a one-pixel pale band on each claw | as above |
-| Lobster in the player's hand (`lobster_held`, `lobster_held_banded`) | `LobsterHeld_<L R>`, `LobsterHeldBanded_<L R>` | 10 x 8 px (0.31 x 0.25 m) | the grip (5,2): the middle of the hand across the back; pins to the character rig's hand anchor |
-| Held lobster, no hand (`lobster_held_bare`, `lobster_held_bare_banded`) | `LobsterHeldBare_<L R>`, `LobsterHeldBareBanded_<L R>` | 10 x 8 px | the grip (5,2), for any carrier's own hand |
+| Lobster in the player's hand (`lobster_held`, `lobster_held_banded`), **held** | `LobsterHeld_<L R>`, `LobsterHeldBanded_<L R>` | 10 x 8 px (0.31 x 0.25 m) | the grip (5,2): the middle of the hand across the back; pins to the character rig's hand anchor |
+| Held lobster, no hand (`lobster_held_bare`, `lobster_held_bare_banded`), **held** | `LobsterHeldBare_<L R>`, `LobsterHeldBareBanded_<L R>` | 10 x 8 px | the grip (5,2), for any carrier's own hand |
 | Rock crab (`rock_crab`), **held** | `RockCrab_<N E S W>` | carapace 0.13 m; 8 x 5 px (N/S, legs spread), 6 x 5 px (E/W) | the middle of its footprint: (4,3) N/S, (3,3) E/W |
 | Green crab (`green_crab`), **held** | `GreenCrab_<N E S W>` | carapace 0.08 m; 5 x 4 px (N/S), 4 x 4 px (E/W) | (3,2) N/S, (2,2) E/W |
 | Lobster crate (`prop.lobster_crate`), **held: drawn, not written** | `LobsterCrate_<Empty Half Full>_<face>`, eight faces each | 0.9 x 0.6 x 0.35 m; 28 x 21 px long side on (N, S), 20 x 27 px end on (W, E), 34 x 25 px diagonal | the ground under the middle: (14,15), (10,18), (17,17). Anchor `top` at z 0.35 m |
@@ -113,7 +108,7 @@ pot's place on the deck. (The deck-loop kit's `trapIsoRig.js` also bakes an eigh
 `Assets/_Project/Art/Sprites/DeckGear/Traps/wood.png`, in flat tones since main's flat pass, still with many one-pixel
 dots; no data uses it. See "Duplicates on main" below.)
 
-Applied by pixels instead (see "Decided" at the top): PotWood and PotWoodWet now hold the south-west view, its foot on the old foot line, so no data changes. The earlier data swap read: `TrapSprite` -> `LobsterPot_Empty_S`, `TrapSpriteWet` (the pot while it holds
+Decided (see the top): main keeps PotWood and PotWoodWet, so nothing here is applied. The earlier data swap read: `TrapSprite` -> `LobsterPot_Empty_S`, `TrapSpriteWet` (the pot while it holds
 animals) -> `LobsterPot_Catch_S`. Same scale (32 px/m) and the same half-round lath build; the new pivot is the ground
 under the middle of the pot (the point `PotWorldPos` names, and the deck-loop TrapIso convention), so the art sits about
 0.18 m further up the deck on screen than the old front-foot pivot put it. A placed pot (wharf, stacks) uses the

@@ -23,7 +23,7 @@
     },
     {
       "path": "docs/art/rigs/deck-catch-kit/lib/plan.cjs",
-      "sha256Lf": "15d7ae81c19b87427e4161e3d59e8b5f5a653f6f077e6fdeea82f72a7241fcc7"
+      "sha256Lf": "fc222e704083fe3d9835caceea2745112b5989a5e2753bba669d890fc75129ce"
     },
     {
       "path": "docs/art/rigs/deck-catch-kit/lib/png.cjs",
@@ -35,18 +35,10 @@
     },
     {
       "path": "docs/art/rigs/deck-catch-kit/bake.cjs",
-      "sha256Lf": "62602a13304c3b5f9fa44021214e74de9cea2996e8bd2770e2fd784d4d5c71b8"
+      "sha256Lf": "9700d63252d4a23f840436439b74f085bd82b605ff7dbe9082fe5a0dc83ac9a2"
     }
   ],
   "pictures": {
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterHeld_L.png": "535c041d12ddd7d6b3a53a904df211e6ae617373046a51cb5b0d0b70417b47b2",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterHeld_R.png": "9379366f255a43f09e23aae26d21665ca4f4d41edd00834380a918cd11d75bd0",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterHeldBanded_L.png": "4d45934487fd0be82fce8682903c31c84757ea5d2ae76036daf483f072f3f6f2",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterHeldBanded_R.png": "39d840c465d2a0d300821e74fd31e3b6eba46c68d4ed44d6b0e83e066fd4f4ba",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterHeldBare_L.png": "98344c665522629a497f4b4019b73d9ff3cb7c6a8423c7c8c96d4e5986964726",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterHeldBare_R.png": "396dfae363ceda2f4590590f4e127cb6ad7f6c179bb1064906343739608c66e5",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterHeldBareBanded_L.png": "96bed3d4d8ed75cfad15d0f5d0fc1e8fa2ee0e49e414d085edfb41a1622d2329",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterHeldBareBanded_R.png": "8213da3d39f12336f81d5cd247bef2d6835de9b0002f7a4e29b915f5da07dfb0",
     "Assets/_Project/Art/Sprites/DeckGear/LobsterPot/LobsterPot_Empty_N.png": "0bc91ea2580f8b4ba674327635e434d826f7458e7237dd35f76d8a86cbd5f649",
     "Assets/_Project/Art/Sprites/DeckGear/LobsterPot/LobsterPot_Empty_NW.png": "6aa38b9d4e0e778b1756078c7b2b88498cfa58b6b69ba38cfbe1ebff59a48ee1",
     "Assets/_Project/Art/Sprites/DeckGear/LobsterPot/LobsterPot_Empty_W.png": "f8529702602b25d375e5f19159562dd6182d7ddc855eb9727fc9cd561419d592",
@@ -76,9 +68,5 @@
     "Assets/_Project/Art/Sprites/DeckGear/Buoys/Marks/BuoyMark_ChiassonPurple.png": "8b87cf201f104bbc9d8fde54da77b1cc792ede0ca169089132caf92ad67f7bbc",
     "Assets/_Project/Art/Sprites/DeckGear/Buoys/Marks/BuoyMark_Player.png": "c97c5db069fa43e31d553c7248489014135fa8b3266c4469ba567062e1178fa0"
   },
-  "replaces": {
-    "Assets/_Project/Art/Fishing/Storage/Crust2Held_lobster.png": "749748110c80f772fbfd36a0105b437b464ccb13e65e555ef051cf4150abe861",
-    "Assets/_Project/Art/Fishing/PotWood.png": "357bd5b7a2024759676a7ca2d218de71576b6f0b3f7cb53053970fffe2cf7a8f",
-    "Assets/_Project/Art/Fishing/PotWoodWet.png": "357bd5b7a2024759676a7ca2d218de71576b6f0b3f7cb53053970fffe2cf7a8f"
-  }
+  "replaces": {}
 }

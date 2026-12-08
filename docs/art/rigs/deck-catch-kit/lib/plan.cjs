@@ -60,7 +60,7 @@ function plan(ctx, opts) {
     replaces: { sprite: 'Assets/_Project/Art/Fishing/PotWood.png (+ PotWoodWet.png)', rig: 'docs/art/rigs/potRig.js (wood)',
       heldBy: 'Assets/_Project/Data/Traps/LobsterTrap.asset TrapSprite / TrapSpriteWet (TrapDef), drawn by PotDeckWorkController.RefreshPotSprite',
       oldSizePivot: '44 x 36 px cell, single sprite, pivot (22,32) = the front runner\u2019s foot, body 32 px (1.0 m) wide, front-on, 1 px keyline',
-      swapIn: 'TrapSprite -> LobsterPot_Empty_S, TrapSpriteWet (the pot while it holds animals) -> LobsterPot_Catch_S; pivot is the ground under the middle, so the art sits about 0.18 m further up the deck than the old front-foot pivot put it' } };
+      swapIn: 'not applied (main keeps PotWood and PotWoodWet); if it ever is: TrapSprite -> LobsterPot_Empty_S, TrapSpriteWet (the pot while it holds animals) -> LobsterPot_Catch_S; pivot is the ground under the middle, so the art sits about 0.18 m further up the deck than the old front-foot pivot put it' } };
   pieces.push(crate, stack, pot);
   for (const [state, stem] of crateStates) for (let d = 0; d < 8; d++)
     add(crate, { folder: CATCH_DIR, name: stem + '_' + FACE[d], heading: FACE[d], state, dir: d, draw: () => LC.render(state, d) });
@@ -78,8 +78,9 @@ function plan(ctx, opts) {
 }
 
 /* HOLD: pieces the kit still draws (plan(ctx, { withHeld: true }), the review sheet) but does not write to Assets. Main keeps its
-   own deck lobster and crabs (the 48 px LobsterDeck, RockCrabDeck, GreenCrabDeck and the laid CatchItem2 sheets), and its
-   own lobster crate, Assets/_Project/Art/Fishing/DeckCrate.png (deck-crate-kit/deckCrateRig.js), wired on every pot day. */
+   own deck lobster and crabs (the 48 px LobsterDeck, RockCrabDeck, GreenCrabDeck and the laid CatchItem2 sheets), its held lobster
+   (Crust2Held_lobster), its pot on deck (PotWood, PotWoodWet) and its
+   lobster crate, Assets/_Project/Art/Fishing/DeckCrate.png (deck-crate-kit/deckCrateRig.js), wired on every pot day. */
 const HOLD = {
   lobster_crate: 'main keeps Fishing/DeckCrate.png; this crate would first need resizing to it (0.72 x 0.56 x 0.40 m, lid on)',
   lobster_crate_stack: 'the two-high stack of the held crate',
@@ -87,6 +88,10 @@ const HOLD = {
   lobster_banded: 'the banded deck lobster, held with the bare one',
   rock_crab: 'main keeps its deck rock crab, Fishing/RockCrabDeck.png and the laid CatchItem2_crab.png',
   green_crab: 'main keeps its deck green crab, Fishing/GreenCrabDeck.png',
+  lobster_held: 'main keeps its held lobster, Fishing/Storage/Crust2Held_lobster.png',
+  lobster_held_banded: 'held with the plain held lobster',
+  lobster_held_bare: 'held with the plain held lobster',
+  lobster_held_bare_banded: 'held with the plain held lobster',
 };
 
 /* REPLACE: main's pictures this kit's art replaces, at main's own paths. Only the pixels are written: each sheet keeps its
@@ -97,11 +102,5 @@ const HOLD = {
 const row = (n, w, h, px, py, names, anchor) => names.slice(0, n).map((pic, i) => ({ x: i * w, y: 0, w, h, px, py, pic, anchor }));
 const HELD_BY_FACING = ['R', 'R', 'R', 'R', 'L', 'L', 'L', 'L'];   // facing index clockwise from north: east half head right, south and west half head left
 const REPLACE = [
-  { path: 'Assets/_Project/Art/Fishing/Storage/Crust2Held_lobster.png', w: 128, h: 512, use: 'CatchItemLibrary held lobster: eight facing rows x two frames, the carrier’s own hand',
-    cells: [0, 1, 2, 3, 4, 5, 6, 7].flatMap((d) => [0, 1].map((f) => ({ x: f * 64, y: d * 64, w: 64, h: 64, px: 32, py: 16, pic: 'LobsterHeldBare_' + HELD_BY_FACING[d] }))) },
-  { path: 'Assets/_Project/Art/Fishing/PotWood.png', w: 44, h: 36, use: 'LobsterTrap.asset TrapSprite (the pot on deck, dry)',
-    cells: [{ x: 0, y: 0, w: 44, h: 36, px: 22, py: 32, pic: 'LobsterPot_Empty_SW', anchor: 'foot' }] },
-  { path: 'Assets/_Project/Art/Fishing/PotWoodWet.png', w: 44, h: 36, use: 'LobsterTrap.asset TrapSpriteWet (the pot while it holds animals)',
-    cells: [{ x: 0, y: 0, w: 44, h: 36, px: 22, py: 32, pic: 'LobsterPot_Catch_SW', anchor: 'foot' }] },
 ];
 module.exports = { KIT, ROOT, SCRIPTS, CATCH_DIR, MARKS_DIR, POT_DIR, DIRS, SETPIECE_DIR, FIXTURE_DIR, PPM, FACE, CAMERA_SEES, BEARING, HOLD, REPLACE, lf, load, plan };

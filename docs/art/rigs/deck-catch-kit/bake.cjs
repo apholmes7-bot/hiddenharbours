@@ -3,9 +3,8 @@
    their identity fixtures, and sources.json, byte for byte.
      node docs/art/rigs/deck-catch-kit/bake.cjs
    Node 18+, built-ins only. Writes:
-     Assets/_Project/Art/Sprites/DeckGear/DeckCatch/<Name>.png (+ .meta)   lobsters and crabs; pivot = the ground point
-     the pixels (only) of main's sheets the kit replaces, plan.cjs REPLACE: Fishing/LobsterDeck, RockCrabDeck, GreenCrabDeck,
-       Storage/CatchItem2_lobster, CatchItem2_crab, Crust2Held_lobster, PotWood, PotWoodWet (their .meta is never written)
+     the pixels (only) of any main sheet listed in plan.cjs REPLACE (none now: main keeps its deck animals, held lobster and pot;
+       a listed sheet's .meta is never written)
      Assets/_Project/Art/Sprites/DeckGear/Buoys/Marks/BuoyMark_<Scheme>.png (+ .meta)
      Assets/_Project/Art/Sprites/DeckGear/LobsterPot/LobsterPot_<Empty|Catch>_<face>.png (+ .meta)
      Assets/_Project/Art/Sprites/DeckGear/DeckCatch/deckCatchKit.contract.json (+ .meta)   every picture's size, pivot, metres
