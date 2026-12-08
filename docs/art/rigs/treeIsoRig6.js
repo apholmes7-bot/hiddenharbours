@@ -60,15 +60,17 @@
   // Every tone a ramp may use, and nothing else: the checker refuses any albedo or ramp tone off this list.
   // The first block is the project's 22-colour master ramp (art bible 4.1), the ones a tree uses. The second is
   // the tree EXTENSION: the master ramp has three greens, which cannot carry three species in four bands, and
-  // no dark red. e1-e3 are pass 4's own species greens (spruce, maple, tamarack); e4 and e5 are new.
+  // no dark red. e1-e3 are pass 4's own species greens (spruce, maple, tamarack); e4 new leaf, e5 dark red. e6 and e7
+  // are the LEAF red and orange: duller and browner than the buoy red and orange, which stay reserved for man-made
+  // things so a buoy is still the brightest thing on screen beside an autumn hillside. No ramp uses red or orange.
   const PALETTE = {
     navy: '#16242E', stormG: '#3A4248', fogG: '#6E7A80', mist: '#A7B0B3', haze: '#A9C7D4', foam: '#E8EEF0',
     tar: '#241A14', wood: '#5A4632', drift: '#8A6F4E', sand: '#B49A74', canvas: '#D8C39A',
     kelp: '#243A2E', glass: '#4F8A6B', moss: '#7FA87E',
     red: '#C0392B', orange: '#E07B27', yellow: '#E8B23A', warm: '#F4D58D',
-    e1: '#33614A', e2: '#3D6F30', e3: '#638A38', e4: '#A3BF52', e5: '#7E2A20',
+    e1: '#33614A', e2: '#3D6F30', e3: '#638A38', e4: '#A3BF52', e5: '#7E2A20', e6: '#A8432A', e7: '#C8752E',
   };
-  const PALETTE_EXTENSION = ['e1', 'e2', 'e3', 'e4', 'e5'];
+  const PALETTE_EXTENSION = ['e1', 'e2', 'e3', 'e4', 'e5', 'e6', 'e7'];   // the TREE SET: for trees only, not the master ramp
   const PAL_RGB = {}; for (const k in PALETTE) PAL_RGB[k] = h2r(PALETTE[k]);
   const R4 = (a, b, c, d) => [a, b, c, d];
 
@@ -108,11 +110,11 @@
       fork: 0.26, nP: 5, depthK: 0.62, trunkK: 1.2,
       ramps: {
         bare: { folA: R4('kelp', 'e1', 'e2', 'e3'), folB: R4('kelp', 'e1', 'e2', 'e3'), bark: R4('tar', 'wood', 'wood', 'drift'), twig: R4('tar', 'wood', 'drift', 'drift') },
-        bud: { folA: R4('e5', 'red', 'red', 'orange'), folB: R4('e5', 'e5', 'red', 'red'), bark: R4('tar', 'wood', 'wood', 'drift'), twig: R4('tar', 'wood', 'drift', 'drift') },
+        bud: { folA: R4('e5', 'e6', 'e6', 'e7'), folB: R4('e5', 'e5', 'e6', 'e6'), bark: R4('tar', 'wood', 'wood', 'drift'), twig: R4('tar', 'wood', 'drift', 'drift') },
         leafout: { folA: R4('e2', 'e3', 'e4', 'e4'), folB: R4('e2', 'e3', 'e3', 'e4'), bark: R4('tar', 'wood', 'wood', 'drift'), twig: R4('tar', 'wood', 'drift', 'drift') },
         summer: { folA: R4('kelp', 'e1', 'e2', 'e3'), folB: R4('kelp', 'e1', 'e2', 'e2'), bark: R4('tar', 'wood', 'wood', 'drift'), twig: R4('tar', 'wood', 'drift', 'drift') },
-        peak: { folA: R4('e5', 'red', 'red', 'orange'), folB: R4('e5', 'e5', 'red', 'orange'), bark: R4('tar', 'wood', 'wood', 'drift'), twig: R4('tar', 'wood', 'drift', 'drift') },
-        fall: { folA: R4('tar', 'e5', 'wood', 'drift'), folB: R4('e5', 'e5', 'red', 'orange'), bark: R4('tar', 'wood', 'wood', 'drift'), twig: R4('tar', 'wood', 'drift', 'drift') },
+        peak: { folA: R4('e5', 'e6', 'e6', 'e7'), folB: R4('e5', 'e5', 'e6', 'e7'), bark: R4('tar', 'wood', 'wood', 'drift'), twig: R4('tar', 'wood', 'drift', 'drift') },
+        fall: { folA: R4('tar', 'e5', 'wood', 'drift'), folB: R4('e5', 'e5', 'e6', 'e7'), bark: R4('tar', 'wood', 'wood', 'drift'), twig: R4('tar', 'wood', 'drift', 'drift') },
       },
       year: [['bare', 0], ['bud', 6], ['leafout', 14], ['summer', 21], ['peak', 64], ['fall', 72], ['bare', 78]], turnDays: 8, stagger: 5 },
     { key: 'Tamarack', name: 'Tamarack', latin: 'Larix laricina', form: 'larch', evergreen: false,
@@ -122,7 +124,7 @@
         bare: { folA: R4('kelp', 'e2', 'e3', 'moss'), folB: R4('kelp', 'e2', 'e3', 'moss'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
         leafout: { folA: R4('e2', 'e3', 'e4', 'e4'), folB: R4('e3', 'e3', 'e4', 'e4'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
         summer: { folA: R4('kelp', 'e2', 'e3', 'moss'), folB: R4('kelp', 'e2', 'e3', 'e3'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
-        peak: { folA: R4('drift', 'orange', 'yellow', 'yellow'), folB: R4('wood', 'drift', 'orange', 'yellow'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
+        peak: { folA: R4('drift', 'e7', 'yellow', 'yellow'), folB: R4('wood', 'drift', 'e7', 'yellow'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
         fall: { folA: R4('wood', 'drift', 'yellow', 'yellow'), folB: R4('tar', 'wood', 'drift', 'sand'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
       },
       year: [['bare', 0], ['leafout', 14], ['summer', 23], ['peak', 72], ['fall', 79], ['bare', 84]], turnDays: 6, stagger: 4 },
@@ -499,6 +501,15 @@
         for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const x = X + dx, y = Y + dy; if (x < 0 || y < 0 || x >= W || y >= Hh) continue; const j = y * W + x; if (part[j] === part[i]) c[occ[j]]++; }
         o2[i] = c[2] >= c[1] && c[2] >= c[0] ? 2 : c[1] >= c[0] ? 1 : 0; }
       occ.set(o2); }
+    // wood faces by the row: each run of one limb across a row is split left | right (thirds when 9 px or wider), so
+    // the edge between a limb's lit and shaded face is a clean line and not a ladder of alternating pixels
+    for (let Y = 0; Y < Hh; Y++) for (let X = 0; X < W;) {
+      const i = Y * W + X, p = part[i]; if (p < 0 || parts[p].kind !== 'limb') { X++; continue; }
+      let e = X; while (e < W && part[Y * W + e] === p) e++;
+      const n = e - X;
+      for (let x = X; x < e; x++) { const j = Y * W + x; if (face[j] === 0) continue; const t = (x - X + 0.5) / n; face[j] = n < 3 ? 2 : n >= 9 ? (t < 0.34 ? 1 : t > 0.66 ? 3 : 2) : (t < 0.5 ? 1 : 3); }
+      X = e;
+    }
     for (let pass = 0; pass < 4; pass++) {
       const lab = new Int32Array(N).fill(-1), comps = []; const stack = [];
       const keyOf = (i) => part[i] * 64 + face[i] * 4 + occ[i];
@@ -643,10 +654,12 @@
   //   band  = e cut at three thresholds -> 0 shade · 1 half · 2 lit · 3 key        (the only quantisation)
   //   tone  = ramp[state][material][band]; a clump at or under the turn wears the `to` ramp, the rest `from`
   //   out   = tone x the sky's light colour for that band (cool ambient in the low bands, the sun's colour in the high)
-  //   lamps = each adds one or two bands and its own colour, by the CLUMP's distance and facing, so it bands per clump;
+  //   lamps = the nearest-acting lamp lifts a face one or two steps and pulls its colour toward the lamp's own (warm),
+  //           by the CLUMP's distance and facing, so it bands per clump;
   //           a clump more than half a metre beyond the trunk, seen from the lamp, takes none
   // sky: { sunV (view), sunW (world), sunI, skyI, kc (sun colour) ka (its share), ac (shade colour) aa (its share),
   // tgt (brightness, 0.62 = afternoon) } — the fields WeatherSky.at() returns.
+  const LAMP_SHARE = [0, 0.4, 0.6], LAMP_GAIN = [0, 1.7, 2.4];   // per lamp step: how far toward the lamp's colour, how bright
   const REF_SKY = { name: 'reference afternoon', sunW: REF_KEY, sunV: KEY_V, sunI: 1, skyI: 0.6, kc: '#fff0cf', ac: '#1d3b4a', ka: 0.16, aa: 0.30, tgt: 0.62 };
   const hex = (c) => typeof c === 'string' ? h2r(c) : c;
   // the four flat multipliers a sky gives the four bands: ambient colour low, sun colour high, times exposure
@@ -687,12 +700,16 @@
           if (eastPx * L.p[0] + southPx * L.p[1] < -0.5 * M2PX * Math.hypot(L.p[0], L.p[1])) continue;   // the far side of the trunk stays dark
           const lv = toView(mul(v, 1 / (d || 1))), f = nv[0] * lv[0] + nv[1] * lv[1] + nv[2] * lv[2]; if (f < 0.12) continue;
           const e = L.i * (1 - d / L.range) * (0.45 + 0.55 * f), s = e > 0.42 ? 2 : e > 0.16 ? 1 : 0; if (!s) continue;
-          lift = Math.max(lift, s); const k = s === 2 ? 0.62 : 0.34; lr += L.c[0] / 255 * k; lg += L.c[1] / 255 * k; lb += L.c[2] / 255 * k;
+          if (s > lift) { lift = s; lr = L.c[0]; lg = L.c[1]; lb = L.c[2]; }
         }
       }
-      band = Math.min(BANDS - 1, Math.max(band, lift ? Math.min(BANDS - 1, lift + 1) : 0));
-      const c = PAL_RGB[tones[band]], m = LC[lift ? Math.max(0, band - lift) : band];
-      out[q] = c[0] * (m[0] + lr); out[q + 1] = c[1] * (m[1] + lg); out[q + 2] = c[2] * (m[2] + lb); out[q + 3] = 255;
+      // A lamp does not pick a brighter tone of the leaf (that only made lit foliage a brighter green). It lifts
+      // the face to at least `half` (one step) or `lit` (two), then moves the colour toward the LAMP's colour at
+      // the tone's own brightness, by a flat share per step. So lamp-lit foliage reads warm, in two flat steps.
+      const lb2 = lift ? Math.max(band, lift) : band, c = PAL_RGB[tones[lb2]], m = LC[band];
+      let r = c[0] * m[0], g = c[1] * m[1], b = c[2] * m[2];
+      if (lift) { const lum = (c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11) / 255 * LAMP_GAIN[lift], w = LAMP_SHARE[lift]; r = lerp(r, lr * lum, w); g = lerp(g, lg * lum, w); b = lerp(b, lb * lum, w); }
+      out[q] = r; out[q + 1] = g; out[q + 2] = b; out[q + 3] = 255;
     }
     return out;
   }

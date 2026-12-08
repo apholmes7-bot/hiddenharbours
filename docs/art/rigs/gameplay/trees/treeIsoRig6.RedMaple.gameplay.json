@@ -15,7 +15,7 @@
   ],
   "rig": "Art/treeIsoRig6.js",
   "exportSymbol": "TreeRig6",
-  "derivedFromRigSha256": "7b0d13bc41db1500dc835a95dccbae4b03ce45e345c8c392cdf4f3abbe56cb07",
+  "derivedFromRigSha256": "9cc5fa33b19f91589fb63a07335c5b10a45fe7b28900e15c1f480e08e4f37256",
   "species": "RedMaple",
   "frame": {
     "units": "metres (scene)",
@@ -158,15 +158,15 @@
       "bud": {
         "folA": [
           "#7E2A20",
-          "#C0392B",
-          "#C0392B",
-          "#E07B27"
+          "#A8432A",
+          "#A8432A",
+          "#C8752E"
         ],
         "folB": [
           "#7E2A20",
           "#7E2A20",
-          "#C0392B",
-          "#C0392B"
+          "#A8432A",
+          "#A8432A"
         ],
         "bark": [
           "#241A14",
@@ -254,15 +254,15 @@
       "peak": {
         "folA": [
           "#7E2A20",
-          "#C0392B",
-          "#C0392B",
-          "#E07B27"
+          "#A8432A",
+          "#A8432A",
+          "#C8752E"
         ],
         "folB": [
           "#7E2A20",
           "#7E2A20",
-          "#C0392B",
-          "#E07B27"
+          "#A8432A",
+          "#C8752E"
         ],
         "bark": [
           "#241A14",
@@ -293,8 +293,8 @@
         "folB": [
           "#7E2A20",
           "#7E2A20",
-          "#C0392B",
-          "#E07B27"
+          "#A8432A",
+          "#C8752E"
         ],
         "bark": [
           "#241A14",

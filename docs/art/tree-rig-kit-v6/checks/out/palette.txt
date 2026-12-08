@@ -59,13 +59,13 @@ ok    RedMaple bare snow tone haze
 ok    RedMaple bare snow tone foam
 ok    RedMaple bare snow tone foam
 ok    RedMaple bud folA tone e5
-ok    RedMaple bud folA tone red
-ok    RedMaple bud folA tone red
-ok    RedMaple bud folA tone orange
+ok    RedMaple bud folA tone e6
+ok    RedMaple bud folA tone e6
+ok    RedMaple bud folA tone e7
 ok    RedMaple bud folB tone e5
 ok    RedMaple bud folB tone e5
-ok    RedMaple bud folB tone red
-ok    RedMaple bud folB tone red
+ok    RedMaple bud folB tone e6
+ok    RedMaple bud folB tone e6
 ok    RedMaple bud bark tone tar
 ok    RedMaple bud bark tone wood
 ok    RedMaple bud bark tone wood
@@ -119,13 +119,13 @@ ok    RedMaple summer snow tone haze
 ok    RedMaple summer snow tone foam
 ok    RedMaple summer snow tone foam
 ok    RedMaple peak folA tone e5
-ok    RedMaple peak folA tone red
-ok    RedMaple peak folA tone red
-ok    RedMaple peak folA tone orange
+ok    RedMaple peak folA tone e6
+ok    RedMaple peak folA tone e6
+ok    RedMaple peak folA tone e7
 ok    RedMaple peak folB tone e5
 ok    RedMaple peak folB tone e5
-ok    RedMaple peak folB tone red
-ok    RedMaple peak folB tone orange
+ok    RedMaple peak folB tone e6
+ok    RedMaple peak folB tone e7
 ok    RedMaple peak bark tone tar
 ok    RedMaple peak bark tone wood
 ok    RedMaple peak bark tone wood
@@ -144,8 +144,8 @@ ok    RedMaple fall folA tone wood
 ok    RedMaple fall folA tone drift
 ok    RedMaple fall folB tone e5
 ok    RedMaple fall folB tone e5
-ok    RedMaple fall folB tone red
-ok    RedMaple fall folB tone orange
+ok    RedMaple fall folB tone e6
+ok    RedMaple fall folB tone e7
 ok    RedMaple fall bark tone tar
 ok    RedMaple fall bark tone wood
 ok    RedMaple fall bark tone wood
@@ -219,12 +219,12 @@ ok    Tamarack summer snow tone haze
 ok    Tamarack summer snow tone foam
 ok    Tamarack summer snow tone foam
 ok    Tamarack peak folA tone drift
-ok    Tamarack peak folA tone orange
+ok    Tamarack peak folA tone e7
 ok    Tamarack peak folA tone yellow
 ok    Tamarack peak folA tone yellow
 ok    Tamarack peak folB tone wood
 ok    Tamarack peak folB tone drift
-ok    Tamarack peak folB tone orange
+ok    Tamarack peak folB tone e7
 ok    Tamarack peak folB tone yellow
 ok    Tamarack peak bark tone tar
 ok    Tamarack peak bark tone tar
@@ -259,4 +259,4 @@ ok    Tamarack fall snow tone haze
 ok    Tamarack fall snow tone foam
 ok    Tamarack fall snow tone foam
 ok    1726416 albedo pixels over every species, stage, shape, state and variant: 0 off the palette or not binary alpha
-ok    tones used: 19 (14 from the 22-colour master ramp, 5 tree extension: e1 e2 e3 e5 e4)
+ok    tones used: 19 (12 from the 22-colour master ramp, 7 tree extension: e1 e2 e3 e5 e6 e7 e4)

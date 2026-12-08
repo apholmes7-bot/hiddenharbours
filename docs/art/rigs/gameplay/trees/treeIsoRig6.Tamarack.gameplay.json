@@ -15,7 +15,7 @@
   ],
   "rig": "Art/treeIsoRig6.js",
   "exportSymbol": "TreeRig6",
-  "derivedFromRigSha256": "7b0d13bc41db1500dc835a95dccbae4b03ce45e345c8c392cdf4f3abbe56cb07",
+  "derivedFromRigSha256": "9cc5fa33b19f91589fb63a07335c5b10a45fe7b28900e15c1f480e08e4f37256",
   "species": "Tamarack",
   "frame": {
     "units": "metres (scene)",
@@ -214,14 +214,14 @@
       "peak": {
         "folA": [
           "#8A6F4E",
-          "#E07B27",
+          "#C8752E",
           "#E8B23A",
           "#E8B23A"
         ],
         "folB": [
           "#5A4632",
           "#8A6F4E",
-          "#E07B27",
+          "#C8752E",
           "#E8B23A"
         ],
         "bark": [

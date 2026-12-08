@@ -73,8 +73,9 @@ crown, so the sun side of the tree is lighter as a whole. Per pixel the engine h
 The sum: `exposure = sky x (how much the face sees the sky) x skyShade[step] + sun x max(0, normal . sun) x
 sunShade[step]`, cut at three thresholds into **four bands**: shade, half, lit, key. The tone is
 `ramp[state][material][band]`, times the sky's colour for that band (the shade colour in the low bands, the sun's
-colour in the high ones). That is the only quantisation and there is no gradient anywhere. A lamp adds one or two
-bands and its own colour by the clump's distance and facing; a clump more than half a metre beyond the trunk, seen
+colour in the high ones). That is the only quantisation and there is no gradient anywhere. A lamp lifts a face one or two
+bands and pulls its colour toward the lamp's own (a flat share per band, so lamp-lit foliage reads warm, not
+green) by the clump's distance and facing; a clump more than half a metre beyond the trunk, seen
 from the lamp, takes none. `TreeRig6.light()` is the reference: it reads only those values. It is for proof sheets,
 not for the game.
 
@@ -106,6 +107,7 @@ for the proof sheets.
 
 ## Palette
 
-`TreeRig6.PALETTE`: 18 tones of the 22-colour master ramp plus a five-tone tree extension (`e1` `#33614A`, `e2`
+`TreeRig6.PALETTE`: 18 tones of the 22-colour master ramp plus a seven-tone **tree set**, for trees only (`e1` `#33614A`, `e2`
 `#3D6F30`, `e3` `#638A38` are pass 4's own spruce, maple and tamarack greens; `e4` `#A3BF52` new leaf; `e5` `#7E2A20`
-dark red). The checker refuses any ramp tone or albedo pixel off that list.
+dark red; `e6` `#A8432A` leaf red; `e7` `#C8752E` leaf orange). No ramp uses the master buoy red or orange: those stay
+for man-made things. The master palette is not widened; that is decided once all ten species are drawn. The checker refuses any ramp tone or albedo pixel off that list.
