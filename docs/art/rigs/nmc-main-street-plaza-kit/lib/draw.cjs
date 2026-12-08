@@ -101,10 +101,32 @@ function render(ctx, v, o) { o = o || {}; const sky = ctx.WeatherSky.at(DAY), op
   const R = ctx.NmcStores.render(v.kind, v.dir, opts), im = { w: R.w, h: R.h, px: R.px, py: R.py, rgba: R.rgba };
   if (o.night) { const g = glassOverlay(R.fr); im.rgba = g.rgba; im.panes = g.panes; return im; }
   if (o.glow) { const g = signGlow(ctx, R.fr, v); im.rgba = g.rgba; im.signs = g.signs; return im; }
-  if (o.raw) { im.dots = 0; return im; } const keep = wordMask(R.fr); im.dots = flatten(im, keep, R.fr); im.trim = oneTone(im, keep, R.fr);
+  if (o.raw) { im.dots = 0; return im; } const keep = wordMask(R.fr); im.porch = porchShade(im, keep, R.fr, opts); im.dots = flatten(im, keep, R.fr); im.trim = oneTone(im, keep, R.fr);
   /* the two passes feed each other (a face made one tone can leave a dot beside it), so they run until both hold; once a face is one tone the fragment rule leaves it alone */
   for (let k = 0; k < 6 && (dots(im, keep) || trimTones(im, keep, R.fr) > 1); k++) { oneTone(im, keep, R.fr); im.dots += flatten(im, keep, R.fr, trimMask(im, keep, R.fr)); }
   im.dotsLeft = dots(im, keep); im.trimTones = trimTones(im, keep, R.fr); return im; }
+/* Under a porch roof the light pass leaves ragged shade: the sun and sky maps catch the columns, rails and brackets in scraps
+   (ruled look: one or two clean flat shapes). So every pixel inside a porch's box (the deck up to the roof's eave and the house
+   front behind it) takes the commonest tone of its own kind there: one material, one texture step, one
+   facing. The texture's own courses stay (they are another step); the scraps of light and shade go. Lettering is left as drawn.
+   The box is the delivered builder's own porch: the defaults are its own (depth 2.2, deck 0.45, height 2.9, the roof 0.2 past
+   each end and 0.3 past the front). Returns how many pixels changed. */
+/* the porch's own front (its rails and columns) keeps its light: it stands in the sun before the shade and reads against it */
+const PORCH_FRONT = /^(rail\.|porch\.column)/;
+const PORCH_DEF = { d: 2.2, z: 0.45, h: 2.9, endOver: 0.2, frontOver: 0.3, behind: 0.05, eps: 0.005 };
+function porchShade(im, keep, fr, o) { const P = o && o.porch; if (!P || typeof P !== 'object') return 0;
+  const gb = fr.gb, rgba = im.rgba, N = im.w * im.h, D = PORCH_DEF, hw = (o.w || 8) / 2, pd = P.d || D.d, pz = P.z || D.z, ph = P.h || D.h;
+  const e0 = (P.e0 != null ? P.e0 : -hw) - D.endOver, e1 = (P.e1 != null ? P.e1 : hw) + D.endOver, n0 = -pd - D.frontOver, n1 = D.behind, z0 = pz - D.eps, z1 = pz + ph - D.eps;
+  const facing = (i) => gb.nz[i] > 0.6 ? 0 : gb.ny[i] < -0.6 ? 1 : gb.nx[i] > 0.6 ? 2 : gb.nx[i] < -0.6 ? 3 : 4, groups = new Map();
+  const front = fr.mdl.TAGS.map(t => PORCH_FRONT.test(t || ''));
+  for (let i = 0; i < N; i++) { if (!gb.a[i] || !rgba[i * 4 + 3] || (keep && keep[i]) || front[gb.tg[i]]) continue; const X = -gb.X[i], Y = -gb.Y[i], Z = gb.Z[i];   // the light pass's model space is the plan turned half round (x = -e, y = -n)
+    if (X < e0 || X > e1 || Y < n0 || Y > n1 || Z < z0 || Z > z1) continue;
+    const k = (gb.mi[i] * 8 + (gb.sb[i] + 4)) * 8 + facing(i); let q = groups.get(k); if (!q) groups.set(k, q = { px: [], n: new Map() });
+    const c = rgba[i * 4] << 16 | rgba[i * 4 + 1] << 8 | rgba[i * 4 + 2]; q.px.push(i); q.n.set(c, (q.n.get(c) || 0) + 1); }
+  let changed = 0;
+  for (const q of groups.values()) { if (q.n.size < 2) continue; let best = 0, bn = -1; for (const [c, n] of q.n) if (n > bn || (n === bn && c < best)) { bn = n; best = c; }
+    for (const i of q.px) { const a = i * 4, c = rgba[a] << 16 | rgba[a + 1] << 8 | rgba[a + 2]; if (c === best) continue; rgba[a] = best >> 16; rgba[a + 1] = (best >> 8) & 255; rgba[a + 2] = best & 255; changed++; } }
+  return changed; }
 /* Trim holds one tone per face (ruled 12-05, round 2). A coping, a sill, an awning and the plain stone and painted bands of a front
    (courses, lintels, cornice caps, fascias, canopies, plinths, sign panels, blank boards) have no texture, so every second tone on one of their faces is the light pass's
    mottling. Each such face takes the tone most of it already has. Returns { faces, pixels } changed. */

@@ -133,14 +133,14 @@
    638
   ],
   "night": "msBlock_6c2360_night.png",
-  "nightPanes": 28
+  "nightPanes": 30
  },
  "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
  "foot": [
   0,
   0
  ],
- "dotsFlattened": 8687,
+ "dotsFlattened": 8822,
  "from": "the model’s dims, turned to the row’s facing",
  "height": 12.25,
  "walk": "solid",
@@ -242,8 +242,8 @@
   },
   {
    "at": [
-    -3.897,
-    1.405
+    -4.304,
+    1.812
    ],
    "z": 4.31,
    "type": "incandescent",
@@ -252,14 +252,14 @@
    "strength": 0.5,
    "radiusMetres": 3,
    "atPx": [
-    60,
-    465
+    47,
+    457
    ]
   },
   {
    "at": [
-    -2.698,
-    0.206
+    -2.291,
+    -0.201
    ],
    "z": 4.31,
    "type": "incandescent",
@@ -268,8 +268,8 @@
    "strength": 0.5,
    "radiusMetres": 3,
    "atPx": [
-    99,
-    490
+    112,
+    498
    ]
   }
  ],

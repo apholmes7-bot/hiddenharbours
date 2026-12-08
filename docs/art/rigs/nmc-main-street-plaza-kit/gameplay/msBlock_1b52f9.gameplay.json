@@ -256,14 +256,14 @@
    659
   ],
   "night": "msBlock_1b52f9_night.png",
-  "nightPanes": 40
+  "nightPanes": 42
  },
  "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
  "foot": [
   0,
   0
  ],
- "dotsFlattened": 14639,
+ "dotsFlattened": 14724,
  "from": "the model’s dims, turned to the row’s facing",
  "height": 12.35,
  "walk": "solid",
@@ -445,8 +445,8 @@
   },
   {
    "at": [
-    4.295,
-    0.203
+    3.888,
+    -0.204
    ],
    "z": 4.31,
    "type": "incandescent",
@@ -455,14 +455,14 @@
    "strength": 0.5,
    "radiusMetres": 3,
    "atPx": [
-    334,
-    513
+    321,
+    522
    ]
   },
   {
    "at": [
-    5.494,
-    1.402
+    5.901,
+    1.809
    ],
    "z": 4.31,
    "type": "incandescent",
@@ -471,14 +471,14 @@
    "strength": 0.5,
    "radiusMetres": 3,
    "atPx": [
-    373,
-    489
+    386,
+    480
    ]
   },
   {
    "at": [
     6.26,
-    3.725
+    5.686
    ],
    "z": 4.31,
    "type": "incandescent",
@@ -488,13 +488,13 @@
    "radiusMetres": 3,
    "atPx": [
     397,
-    441
+    400
    ]
   },
   {
    "at": [
     6.26,
-    6.375
+    7.276
    ],
    "z": 4.31,
    "type": "incandescent",
@@ -504,13 +504,13 @@
    "radiusMetres": 3,
    "atPx": [
     397,
-    386
+    368
    ]
   },
   {
    "at": [
     6.26,
-    8.925
+    10.738
    ],
    "z": 4.31,
    "type": "incandescent",
@@ -520,13 +520,13 @@
    "radiusMetres": 3,
    "atPx": [
     397,
-    334
+    296
    ]
   },
   {
    "at": [
     6.26,
-    11.375
+    12.208
    ],
    "z": 4.31,
    "type": "incandescent",
@@ -536,7 +536,7 @@
    "radiusMetres": 3,
    "atPx": [
     397,
-    283
+    266
    ]
   }
  ],
