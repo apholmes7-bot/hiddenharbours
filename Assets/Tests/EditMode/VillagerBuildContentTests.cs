@@ -74,6 +74,20 @@ namespace HiddenHarbours.Tests.EditMode
 
             foreach (var b in In(VillagerFolder))
             {
+                // Baked: the build wears the villager's own outfit (CharacterOutfits), with that outfit's own visual and skin.
+                var outfit = HiddenHarbours.Tools.RigBaking.CharacterOutfits.Find(
+                    HiddenHarbours.Tools.RigBaking.CharacterRigKit.Rig10, b.Preset);
+                if (outfit != null && !baked.Contains(b.Preset))
+                {
+                    Assert.AreEqual("char_build." + outfit.Key, b.Id, $"'{b.Id}' wears outfit '{outfit.Key}', which is another villager's.");
+                    Assert.IsTrue(b.HasBakedBody, $"'{b.Id}' wears outfit '{outfit.Key}' with no baked body behind it.");
+                    Assert.AreEqual(CharacterVisualLibraryBuilder.CastVisualId(outfit.Key), b.Visual.Id,
+                        $"'{b.Id}' wears outfit '{outfit.Key}' but wires visual '{b.Visual.Id}': Preset and Visual move together.");
+                    Assert.AreEqual("charskin." + outfit.Key, b.Visual.Skin != null ? b.Visual.Skin.Id : null,
+                        $"'{b.Id}': the outfit's visual does not draw the outfit's own skin.");
+                    continue;
+                }
+                // Not baked: the build stands on the body the villager wore, with that body's visual.
                 Assert.Contains(b.Preset, baked,
                     $"'{b.Id}' names preset '{b.Preset}', which is not one the bake produces " +
                     $"({string.Join(", ", baked)}). A build with no body behind it places an invisible person.");
@@ -116,9 +130,9 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void EveryNpcWearingAVillagerBuild_WearsItsOwn_AndNoBuilderOwnsIt()
+        public void EveryNpcWearingAVillagerBuild_WearsItsOwn_AndTheBuilderAgrees()
         {
-            var mapped = new HashSet<string>(CharacterBuildsBuilder.CastMapping.Select(m => m.npcAsset), System.StringComparer.Ordinal);
+            var mapped = CharacterBuildsBuilder.CastMapping.ToDictionary(m => m.npcAsset, m => m.preset, System.StringComparer.Ordinal);
             int wearing = 0;
             foreach (string guid in AssetDatabase.FindAssets("t:NpcDef", new[] { DataNpcs }))
             {
@@ -129,8 +143,11 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.IsTrue(npc.Id.StartsWith("npc.", System.StringComparison.Ordinal), $"{path} has id '{npc.Id}'.");
                 Assert.AreEqual("char_build." + npc.Id.Substring("npc.".Length), npc.Build.Id,
                     $"{npc.DisplayName} wears '{npc.Build.Id}': a villager build is one person's outfit, named for them.");
-                Assert.IsFalse(mapped.Contains(System.IO.Path.GetFileNameWithoutExtension(path)),
-                    $"{npc.DisplayName}'s Build is owned by CharacterBuildsBuilder.CastMapping, which would overwrite it on the next run.");
+                // A builder-owned NPC wears a villager build only when the mapping names that build's outfit, so the
+                // builder's next run writes the same build back.
+                if (mapped.TryGetValue(System.IO.Path.GetFileNameWithoutExtension(path), out string preset))
+                    Assert.AreEqual(preset, npc.Build.Preset,
+                        $"{npc.DisplayName}'s Build is owned by CharacterBuildsBuilder.CastMapping ('{preset}'), which would overwrite '{npc.Build.Preset}' on its next run.");
                 Assert.IsTrue(npc.HasBakedBody, $"{npc.DisplayName}'s build has no baked sheets behind it.");
             }
             Assert.That(wearing, Is.GreaterThanOrEqualTo(10), "the NPCs the audit dressed lost their own builds");

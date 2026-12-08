@@ -48,7 +48,10 @@ namespace HiddenHarbours.Tools.RigBaking
         /// cast's. Rig 9's kit carried it as <c>rules.notOffered</c>; rig 10's kit carries no rules
         /// block, so the lift states it here and writes it into the contract.
         /// </summary>
-        public static readonly (string Field, string Value)[] CastOnly = { ("age", "child") };
+        /// <para>Owner, 2026-12-05: Hector's olive drab oilskins are a colour the creator does not offer.
+        /// The ramp is the cast's own (<see cref="CharacterOutfits.CastRamps"/>, installed in the host,
+        /// never in the rig file), so it is cast-only too.</para>
+        public static readonly (string Field, string Value)[] CastOnly = { ("age", "child"), ("outfit", "drab") };
 
         /// <summary>The kit the builder is lifted from: rig 10.3, the kit the cast is baked from.</summary>
         public static CharacterRigKit Kit => CharacterRigKit.Rig10;

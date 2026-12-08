@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.CharacterBuildDef
   Id: char_build.leo_arsenault
   PlayerDisplayName: 
-  Preset: skipper
-  Visual: {fileID: 11400000, guid: d9524c99b3334ef45b8fddc702972736, type: 2}
+  Preset: leo_arsenault
+  Visual: {fileID: 11400000, guid: a84a3ff86c2b2a6439a02ea0255061b7, type: 2}
   Skin: 
   Hair: 
   Outfit: navy

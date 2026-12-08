@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.CharacterBuildDef
   Id: char_build.eileen_doiron
   PlayerDisplayName: 
-  Preset: nan
-  Visual: {fileID: 11400000, guid: cc7e4619e6983df4c8922f506e46b7ae, type: 2}
+  Preset: eileen_doiron
+  Visual: {fileID: 11400000, guid: bf1c6354fe7a4554781e219c0fcd44d6, type: 2}
   Skin: 
   Hair: 
   Outfit: moss

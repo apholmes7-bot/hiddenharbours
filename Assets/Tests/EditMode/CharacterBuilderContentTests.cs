@@ -81,9 +81,11 @@ namespace HiddenHarbours.Tests.EditMode
                 CollectionAssert.IsNotEmpty(f.Options, $"{f.Name} offers nothing");
                 CollectionAssert.AllItemsAreUnique(f.Options, $"{f.Name} offers an option twice");
             }
-            CollectionAssert.AreEqual(new[] { "age child" },
+            // Ruling 2 (2026-09-24): children are the cast's. Owner, 2026-12-05: Hector's olive drab oilskins
+            // are a colour the creator does not offer (the cast ramp CharacterOutfits.CastRamps installs).
+            CollectionAssert.AreEqual(new[] { "age child", "outfit drab" },
                 c.Fields.SelectMany(f => (f.CastOnly ?? Array.Empty<string>()).Select(v => $"{f.Name} {v}")).ToArray(),
-                "ruling 2: children are the cast's, and nothing else is held back");
+                "children and the drab cast ramp are the cast's, and nothing else is held back");
 
             Assert.AreEqual(10, c.Presets.Length, "presets only: the ten core presets (owner)");
             Assert.AreEqual("fisher", c.Presets[0].Key);
@@ -128,7 +130,7 @@ namespace HiddenHarbours.Tests.EditMode
 
             Assert.AreEqual(ColourFields.Length, b.Ramps.Axes.Length, "an axis that is no colour field");
             Assert.AreEqual(b.Ramps.RampCount, axisRamps);
-            Assert.AreEqual(69, axisRamps, "rig 10.3 offers 69 colour options");
+            Assert.AreEqual(70, axisRamps, "rig 10.3 offers 69 colour options, and the cast adds its drab outfit ramp");
             Assert.AreEqual(6, b.Ramps.Fixed.Length, "rig 10.3 paints six fixed ramps (belt, boot, brass, ink, ink2, white)");
             CollectionAssert.AllItemsAreUnique(ids, "ids are stable and unique (rule 2)");
         }
@@ -248,6 +250,10 @@ namespace HiddenHarbours.Tests.EditMode
                 else Assert.IsNull(player, $"the player is refused '{p.Key}'");
             }
             StringAssert.Contains("cast-only", CharacterBuilder.Refuse(b, new CharacterRecipe { Age = "child" }, CharacterAudience.Player));
+            // The cast's drab ramp: the cast may wear it, the creator never offers it (owner, 2026-12-05).
+            StringAssert.Contains("cast-only", CharacterBuilder.Refuse(b, new CharacterRecipe { Outfit = "drab" }, CharacterAudience.Player));
+            Assert.IsNull(CharacterBuilder.Refuse(b, new CharacterRecipe { Outfit = "drab" }, CharacterAudience.Cast),
+                "the cast is refused its own drab ramp");
             Assert.IsNull(CharacterBuilder.Refuse(b, new CharacterRecipe(), CharacterAudience.Player),
                 "an empty recipe is the player's default build, as baked");
         }
@@ -332,6 +338,10 @@ namespace HiddenHarbours.Tests.EditMode
                                                                       string.Join("\n  ", detail));
             Assert.AreEqual("#e8eae3", Hex(wardrobe.Ramp("hair", "white").Shades.Last()));
             Assert.AreEqual("#dfe1db", Hex(b.Ramps.Ramp("hair", "white").Shades.Last()));
+            // The cast's own ramp (outfit.drab, owner 2026-12-05) is not the rig's: it is held apart, by name,
+            // so the rig's own 24 stay pinned.
+            CollectionAssert.Contains(added, "outfit.drab", "the cast's drab ramp is in the builder's ramps");
+            added.Remove("outfit.drab");
             Assert.AreEqual(24, added.Count, "the keys rig 10.3 adds: " + string.Join(" ", added));
             Debug.Log($"[CharacterBuilderContentTests] ramps: {b.Ramps.RampCount} axis ramps against the wardrobe's " +
                       $"{wardrobe.RampCount}; changed {string.Join("; ", detail)}; added {added.Count}: {string.Join(" ", added)}.");

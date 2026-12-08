@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.CharacterBuildDef
   Id: char_build.dan_peters
   PlayerDisplayName: 
-  Preset: fisher
-  Visual: {fileID: 11400000, guid: d18a2f3452843654099637d9cf859b95, type: 2}
+  Preset: dan_peters
+  Visual: {fileID: 11400000, guid: a2429874aa6f409478a39085407dab2f, type: 2}
   Skin: 
   Hair: black
   Outfit: slate

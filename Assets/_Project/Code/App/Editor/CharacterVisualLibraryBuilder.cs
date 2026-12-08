@@ -236,9 +236,19 @@ namespace HiddenHarbours.App.Editor
                     AssetName = CastAssetName(outfit.Stem),
                     Id = CastVisualId(outfit.Key),
                     Stem = outfit.BaseStem,
-                    Folder = outfit.BasePreset,
+                    Folder = BaseFolder(outfit),
                     IdleFrames = 6, WalkFrames = 8, RunFrames = 6,
                 };
+        }
+
+        /// <summary>Where an outfit's base sheets live: the base's own kit's folder. A cast preset's sheets sit in
+        /// <c>Iso/&lt;preset&gt;/</c>, but the player's fisher (<see cref="Kits"/>) sits at the <c>Iso</c> root, so
+        /// an outfit over the fisher body read an empty folder and came out with no sheets at all.</summary>
+        static string BaseFolder(Tools.RigBaking.CharacterOutfits.Outfit outfit)
+        {
+            foreach (var kit in Kits)
+                if (string.Equals(kit.Stem, outfit.BaseStem, System.StringComparison.Ordinal)) return kit.Folder;
+            return outfit.BasePreset;
         }
 
         /// <summary>Build (or refresh in place) only the outfits' defs, leaving every other def alone.

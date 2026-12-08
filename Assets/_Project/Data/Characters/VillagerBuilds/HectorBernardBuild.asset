@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.CharacterBuildDef
   Id: char_build.hector_bernard
   PlayerDisplayName: 
-  Preset: skipper
-  Visual: {fileID: 11400000, guid: d9524c99b3334ef45b8fddc702972736, type: 2}
+  Preset: hector_bernard
+  Visual: {fileID: 11400000, guid: 7857c3a93a5c33b4f81d27ee686913da, type: 2}
   Skin: 
   Hair: 
-  Outfit: 
+  Outfit: drab
   Shirt: cream
   HatCol: char
   ApronCol: 

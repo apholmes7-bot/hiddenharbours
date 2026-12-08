@@ -186,7 +186,9 @@ MonoBehaviour:
     - rose
     - sky
     - orange
-    CastOnly: []
+    - drab
+    CastOnly:
+    - drab
   - Name: shirt
     Kind: 1
     Options:

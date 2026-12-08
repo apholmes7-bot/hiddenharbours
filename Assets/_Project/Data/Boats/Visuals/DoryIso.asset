@@ -384,6 +384,7 @@ MonoBehaviour:
     BodyClearTwistMaxDegrees: 20
     LookIntoTurnDegrees: 6
     HeadLookIntoTurnDegrees: 16
+    GirthSlideMaxMeters: 0.06
   HelmBarMesh: {fileID: 0}
   MotorRockRollDegrees: 3.4
   MotorRockPitchDegrees: 1.9

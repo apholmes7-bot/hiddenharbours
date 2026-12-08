@@ -76,23 +76,17 @@ const S = CAST.load(), { C } = S;
    these fields must answer exactly as the base's do. An outfit that changes one of them cannot be baked through
    CharacterOutfits until that rule or the outfit changes; a value outside the rig's OPTIONS cannot be baked at all. */
 {
-  const STRUCTURAL = ['shape', 'age', 'height', 'weight', 'head', 'skin', 'hair', 'hairStyle', 'beard', 'eyes',
-    'eyeShape', 'apronCol', 'bottom', 'sex', 'frame'];
-  const ok = [], blocked = [];
-  for (const p of S.people) {
-    if (!p.outfit || p.outfit === 'current' || p.status === 'proposal') continue;
-    const changes = p.outfit, base = C.normBuild(p.base);
-    /* a cast-only ramp is registered in the kit's own copy of the rig only; the shipped rig does not offer it yet */
-    const castOnly = (f, v) => (S.DESIGN.castRamps || []).some((r) => r.axis === f && r.key === v);
-    const notOffered = Object.entries(changes).filter(([f, v]) => castOnly(f, v) || !(Array.isArray(C.OPTIONS[f]) && C.OPTIONS[f].indexOf(v) >= 0)).map(([f, v]) => f + ' ' + v);
-    const probe = '__bakeable_' + p.key; C.BUILDS[probe] = Object.assign({}, C.BUILDS[p.base], changes);
-    const after = C.normBuild(probe); delete C.BUILDS[probe];
-    const person = STRUCTURAL.filter((f) => String(base[f]) !== String(after[f]));
-    if (!notOffered.length && !person.length) ok.push(p.name);
-    else blocked.push(p.name + ' (' + [].concat(person.map((f) => 'changes ' + f), notOffered.map((x) => 'no ramp ' + x)).join(', ') + ')');
-  }
-  info('bakeable through CharacterOutfits today', ok.length + ': ' + ok.join(', '));
-  info('not bakeable through CharacterOutfits today', blocked.length + ': ' + blocked.join('; '));
+  const BP = require('../lib/bakeplan.cjs'), outfits = REPO.castOutfits(), plans = S.people.map((p) => BP.plan(C, S.DESIGN.castRamps, p)).filter(Boolean);
+  const ok = plans.filter((b) => b.bake), held = plans.filter((b) => !b.bake), name = (k) => S.people.find((p) => p.key === k).name;
+  info('baked through CharacterOutfits (clothes)', ok.length + ': ' + ok.map((b) => name(b.key) + (b.recolour.length ? ' (+ ' + b.recolour.map(([f, v]) => f + ' ' + v).join(', ') + ' from the build at run time)' : '')).join(', '));
+  info('not baked', held.length + ': ' + held.map((b) => name(b.key) + ' (' + b.blocked.join(', ') + ')').join('; '));
+  /* CharacterOutfits carries exactly the clothes half of every bakeable outfit, and nothing of a held one */
+  const wrong = [];
+  for (const b of ok) { const o = outfits[b.key]; if (!o) { wrong.push(name(b.key) + ' missing'); continue; }
+    const want = Object.fromEntries(b.clothes), got = o.changes;
+    if (JSON.stringify(Object.keys(want).sort().map((k) => [k, want[k]])) !== JSON.stringify(Object.keys(got).sort().map((k) => [k, got[k]]))) wrong.push(name(b.key) + ' differs'); }
+  for (const b of held) if (outfits[b.key]) wrong.push(name(b.key) + ' is in CharacterOutfits but cannot be baked');
+  report(!wrong.length, 'CharacterOutfits carries the bakeable clothes', wrong.length ? wrong.join('; ') : ok.length + ' villager outfits, clothes only');
 }
 
 /* ---- rulings ---- */
@@ -131,7 +125,8 @@ const S = CAST.load(), { C } = S;
   const problems = [];
   for (const r of plan.rows) {
     const t = REPO.rd(r.asset), preset = REPO.field(t, 'Preset'), visual = REPO.refGuid(t, 'Visual');
-    if (S.bb.presets.indexOf(preset) < 0) problems.push(r.key + ' preset ' + preset + ' is not baked');
+    const outfitBaked = preset === r.key && !!REPO.castOutfits()[preset] && !!visualOfPreset[preset];
+    if (S.bb.presets.indexOf(preset) < 0 && !outfitBaked) problems.push(r.key + ' preset ' + preset + ' is not baked');
     if (visual !== visualOfPreset[preset]) problems.push(r.key + ' visual is not the ' + preset + ' visual');
     for (const [f, ax] of REPO.COLOUR_FIELDS) { const v = REPO.field(t, f); if (v && !(ramps[ax] && ramps[ax].has(v))) problems.push(r.key + ' ' + ax + ' ' + v + ' not in CharacterRamps10'); }
     const fx = IDS.FIXTURES + '/' + r.guid + '.json';
@@ -140,19 +135,27 @@ const S = CAST.load(), { C } = S;
   }
   report(!problems.length, 'builds valid', problems.length ? problems.join('; ') : 'preset baked, visual matches, colour keys in CharacterRamps10, identity fixtures present, GUIDs stable');
   const npcProblems = [];
+  /* a wired NPC points at its own build, which wears the body it wore (not baked yet) or its own baked outfit; a skipper
+     on deck wears its outfit's visual; a builder-owned NPC is wired by the builder's mapping, which must name its outfit */
+  const mappedPreset = new Map(S.bb.mapped.map((m) => [m.npcAsset, m.preset]));
   for (const r of plan.rows.filter((x) => x.wired)) {
-    const n = REPO.npcs().find((x) => x.path === r.wired), p = S.people.find((x) => x.key === r.key);
-    if (!n || n.build !== r.guid) npcProblems.push(r.wired + ' does not point at ' + r.id);
-    else if (p.now.preset !== r.preset) npcProblems.push(r.wired + ' would change body ' + p.now.preset + ' -> ' + r.preset);
+    const p = S.people.find((x) => x.key === r.key), rel = r.wired.replace(/ \(.*\)$/, '');
+    if (p.now.kind === 'owner') {
+      const o = REPO.owners().find((x) => x.path === rel);
+      if (!o || !S.visuals[o.skipper] || S.visuals[o.skipper].preset !== r.key) npcProblems.push(rel + ' does not wear ' + r.key + "'s visual");
+      continue;
+    }
+    const n = REPO.npcs().find((x) => x.path === rel);
+    if (!n || n.build !== r.guid) { npcProblems.push(rel + ' does not point at ' + r.id); continue; }
+    if (r.preset !== p.base && r.preset !== r.key) npcProblems.push(rel + ' would change body ' + p.base + ' -> ' + r.preset);
+    if (mappedPreset.has(n.asset) && mappedPreset.get(n.asset) !== r.key) npcProblems.push(rel + " is CastMapping's and the mapping does not name " + r.key);
   }
-  const mapped = new Set(S.bb.mapped.map((m) => m.npcAsset)), touched = plan.rows.filter((x) => x.wired).map((x) => path.basename(x.wired, '.asset')).filter((a) => mapped.has(a));
-  if (touched.length) npcProblems.push('rewired NPCs that CharacterBuildsBuilder owns: ' + touched.join(', '));
   const planned = new Set(plan.rows.map((r) => r.asset)), orphans = REPO.list(IDS.FOLDER, '.asset').filter((rel) => !planned.has(rel));
   const buildGuids = new Set(); for (const dir of ['Assets/_Project/Data/Characters/Builds', IDS.FOLDER]) for (const rel of REPO.list(dir, '.asset')) buildGuids.add(REPO.guidOf(rel));
   const orphanFx = REPO.list(IDS.FIXTURES, '.json').map((rel) => ({ rel, j: JSON.parse(REPO.rd(rel)) }))
     .filter((f) => f.j.Type === 'HiddenHarbours.Core.CharacterBuildDef' && !buildGuids.has(f.j.Guid)).map((f) => f.rel);
   report(!orphans.length && !orphanFx.length, 'no orphans', orphans.length || orphanFx.length ? orphans.concat(orphanFx).join(', ') : 'every villager build has a row, every build identity fixture has its build');
-  report(!npcProblems.length, 'NpcDef rewires', npcProblems.length ? npcProblems.join('; ') : plan.rows.filter((x) => x.wired).length + ' NPCs point at their own build, each keeps its body, none is builder-owned');
+  report(!npcProblems.length, 'NpcDef rewires', npcProblems.length ? npcProblems.join('; ') : plan.rows.filter((x) => x.wired).length + ' NPCs and skippers wear their own build or baked outfit, each on its own base body');
 }
 
 /* ---- look ---- */

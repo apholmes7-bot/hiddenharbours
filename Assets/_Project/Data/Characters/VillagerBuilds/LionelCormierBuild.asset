@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.CharacterBuildDef
   Id: char_build.lionel_cormier
   PlayerDisplayName: 
-  Preset: fisher
-  Visual: {fileID: 11400000, guid: d18a2f3452843654099637d9cf859b95, type: 2}
+  Preset: lionel_cormier
+  Visual: {fileID: 11400000, guid: 610f4d2cec8171844be96e1d1b66b745, type: 2}
   Skin: 
   Hair: brown
   Outfit: slate

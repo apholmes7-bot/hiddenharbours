@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.CharacterBuildDef
   Id: char_build.marie_gallant
   PlayerDisplayName: 
-  Preset: packer
-  Visual: {fileID: 11400000, guid: 3e7e6cd365b6b544795d580d1bddaf6f, type: 2}
+  Preset: marie_gallant
+  Visual: {fileID: 11400000, guid: 4a801a58cdfdd8740bb413f64faa2ddd, type: 2}
   Skin: 
   Hair: 
   Outfit: teal

@@ -58,6 +58,9 @@ namespace HiddenHarbours.Tests.EditMode
             {
                 var skin = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(file.Replace('\\', '/'));
                 if (skin == null || !skin.TryGetClip(RowingFigure.RowStrokeKey, out var clip) || clip.FrameCount <= 0) continue;
+                // A figure kept off the oars is never sat at them (it stands braced instead), so the rowing
+                // solve is not its pose; CharacterOutfitsTests holds which skins those are.
+                if (skin.KeptOffTheOars) continue;
                 yield return skin;
             }
         }
