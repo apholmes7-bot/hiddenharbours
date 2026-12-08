@@ -50,18 +50,22 @@ const CHECKS = {
     o.push([true, removed + ' px of foliage dropped by the tidy for having no foliage neighbour to fold into (measured)']);
     return o;
   },
-  steps() {      // light is stepped: one normal per leaf and per mass's dark, four tones at most, under every proof sky
-    const o = []; let maxN = 0, maxD = 0, maxTones = 0;
+  steps() {      // light is stepped: one normal per leaf and per mass's dark, four tones at most (five on foliage, with the tip), under every proof sky
+    const o = []; let maxN = 0, maxD = 0, maxTones = 0, maxFol = 0, litN = 0, litDots = 0;
     const skies = [WS.at({ time: 5.9 }), WS.at({ time: 11.5 }), WS.at({ time: 19.2 }), WS.at({ time: 14, cloud: 1, rain: 0.8 }), WS.at({ time: 22.75 })];
     for (const k of KEYS) for (const sh of R.byKey[k].shapes) { const fr = R.frame(k, { stage: 'mature', shape: sh, variant: 0 });
       const nrm = R.channel(fr, 'normal'), per = new Map(), dark = new Map();
       for (let i = 0; i < fr.w * fr.h; i++) { if (fr.part[i] < 0 || fr.parts[fr.part[i]].kind !== 'clump') continue; const n = nrm[i * 4] << 16 | nrm[i * 4 + 1] << 8 | nrm[i * 4 + 2];
         const M = fr.leaf[i] >= 0 ? per : dark, id = fr.leaf[i] >= 0 ? fr.leaf[i] : fr.parts[fr.part[i]].m, s = M.get(id) || new Set(); s.add(n); M.set(id, s); }
       for (const s of per.values()) maxN = Math.max(maxN, s.size); for (const s of dark.values()) maxD = Math.max(maxD, s.size);
-      for (const sky of skies) { const lit = R.light(fr, sky, { state: DEF[sh] }), byMat = new Map(); for (let i = 0; i < fr.w * fr.h; i++) { if (fr.part[i] < 0) continue; const s = byMat.get(fr.mat[i]) || new Set(); s.add(lit[i * 4] << 16 | lit[i * 4 + 1] << 8 | lit[i * 4 + 2]); byMat.set(fr.mat[i], s); } for (const s of byMat.values()) maxTones = Math.max(maxTones, s.size); } }
+      for (const sky of skies) { const lit = R.light(fr, sky, { state: DEF[sh] }), byMat = new Map(); for (let i = 0; i < fr.w * fr.h; i++) { if (fr.part[i] < 0) continue; const s = byMat.get(fr.mat[i]) || new Set(); s.add(lit[i * 4] << 16 | lit[i * 4 + 1] << 8 | lit[i * 4 + 2]); byMat.set(fr.mat[i], s); } for (const [m, s] of byMat) if (/^fol/.test(R.MAT_KEYS[m])) maxFol = Math.max(maxFol, s.size); else maxTones = Math.max(maxTones, s.size);
+        const W = fr.w, col = (j) => lit[j * 4] << 16 | lit[j * 4 + 1] << 8 | lit[j * 4 + 2];
+        for (let i = 0; i < W * fr.h; i++) { if (fr.part[i] < 0 || fr.parts[fr.part[i]].kind !== 'clump') continue; litN++; const c = col(i), x = i % W;
+          if (![x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W].some(j => j >= 0 && j < W * fr.h && fr.part[j] >= 0 && col(j) === c)) litDots++; } } }
     o.push([maxN === 1, 'most distinct normals on one leaf: ' + maxN + ' (one)']);
     o.push([maxD === 1, 'most distinct normals on one mass\'s dark between the leaves: ' + maxD + ' (one)']);
-    o.push([maxTones <= R.BANDS, 'most distinct lit tones of one material on one tree, over five skies: ' + maxTones + ' (bands: ' + R.BANDS + ')']);
+    o.push([maxTones <= R.BANDS && maxFol <= R.BANDS + 1, 'most distinct lit tones of one material on one tree, over five skies: wood ' + maxTones + ' (bands: ' + R.BANDS + '), foliage ' + maxFol + ' (bands + the tip: ' + (R.BANDS + 1) + ')']);
+    o.push([litDots === 0, 'lit foliage, every shape, five skies: ' + litDots + ' of ' + litN + ' px are a single pixel of their own tone (leaf edges and tips are lines, never dots)']);
     return o;
   },
   pivot() {      // one cell and one pivot per species and stage; the foot is wood and does not move with the sway

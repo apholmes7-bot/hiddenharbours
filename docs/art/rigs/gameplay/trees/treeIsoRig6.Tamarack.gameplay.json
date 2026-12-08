@@ -15,7 +15,7 @@
   ],
   "rig": "Art/treeIsoRig6.js",
   "exportSymbol": "TreeRig6",
-  "derivedFromRigSha256": "de0639c30a1e0a435c9a0e149c7db220b82568f67f13de5583a00757a7703d57",
+  "derivedFromRigSha256": "232e56b25848dd52f8944cd09c57be573418983ac340624a30c7ee6f33a68e37",
   "species": "Tamarack",
   "frame": {
     "units": "metres (scene)",

@@ -76,8 +76,8 @@
     // THE TREE SET (trees only). Greens near pass 4's own, shade - mid - high, per species, over one deep tone; the
     // high tones are set so a lit side reads under the game's light without going mint or lime.
     t0: '#13241D',
-    sp1: '#19322C', sp2: '#284C3A', sp3: '#607655',
-    mp1: '#1D3622', mp2: '#305725', mp3: '#6E8345',
+    sp1: '#19322C', sp2: '#284C3A', sp3: '#506E4F',
+    mp1: '#1D3622', mp2: '#305725', mp3: '#587939',
     tm1: '#2C4025', tm2: '#43602A', tm3: '#789040',
     bk1: '#212525', bk2: '#382D24', bk3: '#6F5942',   // bark: pass 4's own shade grey, mid and lit browns
     e5: '#7E2A20', e6: '#A8432A', e7: '#C8752E', e8: '#C1A040', e9: '#917A2C',   // leaf dark red, red, orange, yellow, gold
@@ -302,7 +302,7 @@
   //   a leaf's seam (its bottom row, over another leaf)         its own tone, one step down
   //   a contour where a nearer floret overlaps it                one step down (two on a conifer, across masses)
   //   pass 4's tone break, leaf by leaf                          one step down, or (fewer) one step up
-  //   the dark between the leaves                                its MASS's normal, one step down
+  //   the dark between the leaves                                its MASS's normal, two steps down
   // Then the clean-up (TIDY): every leaf is a cluster holding a 2 x 2 block, and nothing the engine can tell apart
   // is a single pixel (lines are allowed, dots never). Pass 4's single-pixel tip highlight is not carried.
   const FACE = { TOP: 0, LEFT: 1, FRONT: 2, RIGHT: 3, UNDER: 4 };
@@ -379,7 +379,7 @@
     for (const S of stamp.values()) { const x = S.x / S.k, y = S.y / S.k, M = mass.get(S.m); S.n = bend(norm3(S.n), massN(M, x, y), crownN(x, y)); S.occ = occOf(reach(S.n, S.js), S.ao / S.k); delete S.js; }
     for (let y = 0; y < H4; y++) for (let x = 0; x < W4; x++) {
       const j = y * W4 + x; if (!isF(j)) continue; const s = v.st[j];
-      if (s < 0) { step[j] = STEP.DARK; useMass[j] = 1; continue; }
+      if (s < 0) { step[j] = STEP.DEEP; useMass[j] = 1; continue; }
       let crev = 0;
       for (const k of [x > 0 ? j - 1 : -1, x < W4 - 1 ? j + 1 : -1, y > 0 ? j - W4 : -1, y < H4 - 1 ? j + W4 : -1]) {
         if (k < 0 || !v.a[k] || v.id[k] === v.id[j] || !(v.z[k] > v.z[j] + 1.0)) continue;
@@ -525,7 +525,7 @@
     const nb = (i) => { const x = i % W; return [i >= W ? i - W : -1, i < N - W ? i + W : -1, x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1]; };
     const copyN = (i, j) => { fr.nv[i * 3] = fr.nv[j * 3]; fr.nv[i * 3 + 1] = fr.nv[j * 3 + 1]; fr.nv[i * 3 + 2] = fr.nv[j * 3 + 2]; };
     const asLeaf = (i, j) => { part[i] = part[j]; fr.mat[i] = fr.mat[j]; fr.hz[i] = fr.hz[j]; fr.leaf[i] = fr.leaf[j]; fr.occ[i] = fr.occ[j]; fr.order[i] = fr.order[j]; copyN(i, j); if (!(fr.depth[i] > fr.depth[j])) fr.depth[i] = fr.depth[j]; fr.merged++; };
-    const asDark = (i) => { const P = parts[part[i]]; fr.leaf[i] = -1; fr.brk[i] = STEP.DARK; fr.occ[i] = P.occ; fr.order[i] = P.orderByte; fr.nv[i * 3] = P.nm[0]; fr.nv[i * 3 + 1] = P.nm[1]; fr.nv[i * 3 + 2] = P.nm[2]; fr.merged++; };
+    const asDark = (i) => { const P = parts[part[i]]; fr.leaf[i] = -1; fr.brk[i] = STEP.DEEP; fr.occ[i] = P.occ; fr.order[i] = P.orderByte; fr.nv[i * 3] = P.nm[0]; fr.nv[i * 3 + 1] = P.nm[1]; fr.nv[i * 3 + 2] = P.nm[2]; fr.merged++; };
     const take = (i, j) => { asLeaf(i, j); fr.face[i] = fr.face[j]; fr.brk[i] = fr.brk[j]; };
     const drop = (i) => { const w = fr.wood; part[i] = w.part[i]; fr.face[i] = w.face[i]; fr.mat[i] = w.mat[i]; fr.hz[i] = w.hz[i]; fr.brk[i] = w.brk[i]; fr.depth[i] = w.depth[i]; fr.leaf[i] = -1; fr.order[i] = 0;
       fr.nv[i * 3] = w.nv[i * 3]; fr.nv[i * 3 + 1] = w.nv[i * 3 + 1]; fr.nv[i * 3 + 2] = w.nv[i * 3 + 2]; fr.removed++; };
@@ -627,7 +627,7 @@
   const REF_KEY = dirOf(290, 55), REF_RIM = [0.55, -0.55, 0.62];   // pass 4's afternoon key; the back light is its mirror, behind
   const KEY_V = toView(REF_KEY), RIM_V = toView(norm3(REF_RIM));
   function faceNormalView(fr, i) { return [fr.nv[i * 3], fr.nv[i * 3 + 1], fr.nv[i * 3 + 2]]; }
-  const BAND_CUT = [0.28, 0.64, 0.90];                                 // exposure -> band: shade | half | lit | key
+  const BAND_CUT = [0.28, 0.64, 0.80];                                 // exposure -> band: shade | half | lit | key
   function bandOf(e) { return e < BAND_CUT[0] ? 0 : e < BAND_CUT[1] ? 1 : e < BAND_CUT[2] ? 2 : 3; }
   const SKY_OCC = [1, 0.80, 0.60], SUN_OCC = [1, 0.70, 0.40];
   const TRANS = 0.40;                                                   // sun through a leaf turned away from it (foliage only)
@@ -682,16 +682,19 @@
   // the flat depth, and the snow byte. Per pixel:
   //   e     = sky x (how much the face sees the sky) x skyShade[self-shadow]  +  sun x max(0, N.L) x sunShade[self-shadow]
   //   band  = e cut at three thresholds -> 0 shade · 1 half · 2 lit · 3 key        (the only quantisation)
+  //           then the tone step (form B bits 2-3), then the leaf edges and tips (LEAF EDGES, in light())
   //   tone  = ramp[state][material][band]; a clump at or under the turn wears the `to` ramp, the rest `from`
   //   out   = pass 4's grade (the game's harmony grade): the tone moves toward the sky's ambient colour by
-  //           aa x (1 - u) x (1 - 0.35 amb), then toward the sun's colour by ka x u (x 0.3 in the three low bands,
-  //           pass 4's unlit share, so one band is one colour), then toward the wash by wa. u is the tone's place on pass 4's five-step ramp
+  //           aa x (1 - u) x (1 - 0.35 amb), then toward the sun's colour by ka x u (x 0.3 in the low bands: the two
+  //           lowest on foliage, the three lowest on wood; pass 4's unlit share, so one band is one colour), then toward
+  //           the wash by wa. A tip is the key tone then pulled TIP_SHARE toward the sun's colour. u is the tone's place on pass 4's five-step ramp
   //           (deep 0, shade .25, mid .5, lit .75), so a pass 6 tree under a sky takes the colours pass 4 takes.
   //   lamps = the nearest-acting lamp lifts a pixel one or two steps and pulls its colour toward the lamp's own (warm),
   //           by its leaf MASS's distance and facing, so it bands per mass;
   //           a mass more than half a metre beyond the trunk, seen from the lamp, takes none
   // sky: { sunV (view), sunW (world), sunI, skyI, kc (sun colour) ka (its share), ac (shade colour) aa (its share),
   // tgt (brightness, 0.62 = afternoon) } — the fields WeatherSky.at() returns.
+  const TIP_SHARE = 0.28;   // a leaf's tip: the key tone this far toward the sun's colour (pass 4's pale tip, as a line, never a dot)
   const LAMP_SHARE = [0, 0.4, 0.6], LAMP_GAIN = [0, 1.7, 2.4], LAMP_CAP = 1.1;   // per lamp step: how far toward the lamp's colour, how bright; never brighter than LAMP_CAP (lamp-lit snow is warm cream, not glare)
   const REF_SKY = { name: 'reference afternoon', sunW: REF_KEY, sunV: KEY_V, sunI: 1, skyI: 0.6, kc: '#fff0cf', ac: '#1d3b4a', ka: 0.16, aa: 0.30, tgt: 0.62 };
   const hex = (c) => typeof c === 'string' ? h2r(c) : c;
@@ -720,14 +723,58 @@
     const dayness = clamp(sunI * 1.2 + skyI * 0.5, 0, 1);
     const lamps = (o.lamps || []).map(l => ({ p: [l.east * PPU, l.south * PPU, (l.up == null ? 2.4 : l.up) * PPU], range: (l.range || 6) * PPU, c: hex(l.colour || '#ffb964'), i: l.intensity == null ? 1 : l.intensity }));
     const zr = Math.max(1, fr.zmax - fr.zmin), M8 = M2PX * HEIGHT_STEP_M;
+    // LEAF EDGES, as pass 4 shades its leaves, but following the sun the game gives and never leaving a dot. Read
+    // from the normal sheet alone: a leaf is one normal, so a change of normal is a leaf's edge.
+    //   the side away from the sun: one step down where another leaf lies beyond it (in the lit and key bands)
+    //   the top and the side toward the sun, on a leaf in the key band: the TIP, the key tone pulled toward the sun's
+    //   colour (pass 4's pale tip)
+    // Each only where the leaf runs on at least 2 px behind that edge, so what is left of the leaf is never one pixel,
+    // and only as a line: an edge pixel with no edge pixel beside it along the edge is not drawn. No dots either way.
+    const nk = new Int32Array(N).fill(-1);
+    for (let i = 0; i < N; i++) if (fr.part[i] >= 0 && parts[fr.part[i]].kind === 'clump') { const n = faceNormalView(fr, i), qn = (v) => Math.round((v * 0.5 + 0.5) * 255); nk[i] = (qn(n[0]) << 16) | (qn(n[1]) << 8) | qn(n[2]); }
+    let slx = sunV[0], sly = sunV[1]; { const ll = Math.hypot(slx, sly); if (ll < 0.18) { slx = -0.6; sly = -0.8; } else { slx /= ll; sly /= ll; } }
+    const rax = slx > 0.38 ? -1 : slx < -0.38 ? 1 : 0, ray = sly > 0.38 ? -1 : sly < -0.38 ? 1 : 0;   // screen side away from the sun
+    const kc = hex(sky.kc || '#fff0cf');
+    const nkAt = (x, y) => x < 0 || y < 0 || x >= W || y >= Hh ? -1 : nk[y * W + x];
+    const BAND = new Int8Array(N).fill(-1), SNOWED = new Uint8Array(N), NV = new Array(N);
     for (let i = 0; i < N; i++) {
       if (fr.part[i] < 0) continue;
-      const p = parts[fr.part[i]], q = i * 4, fol = p.kind === 'clump', nv = faceNormalView(fr, i), oc = fr.occ[i];
-      const snowed = snowByte > 0 && fr.snow[i] <= snowByte;
+      const fol = parts[fr.part[i]].kind === 'clump', nv = NV[i] = faceNormalView(fr, i), snowed = SNOWED[i] = snowByte > 0 && fr.snow[i] <= snowByte ? 1 : 0;
+      const band = bandOf((exposure(nv, fr.occ[i], sunV, sunI, skyI, fol)) / (0.4 + 0.6 * dayness) * (snowed ? 1.25 : 1));
+      BAND[i] = stepBand(band, fr.brk[i], fol, snowed);   // under snow a seam still shows; a lighter break does not
+    }
+    const EDGE = new Uint8Array(N);   // 1 = the side away from the sun, 2 = a tip on the top, 3 = a tip on the sun side
+    if (sunI > 0.05 && (rax || ray)) {
+      for (let i = 0; i < N; i++) {
+        if (nk[i] < 0 || SNOWED[i] || BAND[i] < 2) continue;
+        const x = i % W, y = (i / W) | 0, me = nk[i];
+        const away = (dx) => { const a = nkAt(x + dx, y); return a !== -1 && a !== me && nkAt(x - dx, y) === me && nkAt(x - 2 * dx, y) === me; };
+        const top = (dy) => nkAt(x, y - dy) !== me && nkAt(x, y + dy) === me && nkAt(x, y + 2 * dy) === me;
+        if (rax && away(rax)) EDGE[i] = 1;
+        else if (BAND[i] === 3 && ray && STEP_OF[fr.brk[i]] >= 0 && top(ray)) EDGE[i] = 2;
+        else if (BAND[i] === 3 && rax && STEP_OF[fr.brk[i]] >= 0 && nkAt(x - rax, y) !== me && nkAt(x + rax, y) === me && nkAt(x + 2 * rax, y) === me) EDGE[i] = 3;
+      }
+      const ln = (i, d) => { const j = i + d; return j >= 0 && j < N && EDGE[j] === EDGE[i] && nk[j] === nk[i] && BAND[j] === BAND[i]; };
+      for (let i = 0; i < N; i++) if (EDGE[i] && !(EDGE[i] !== 2 ? ln(i, -W) || ln(i, W) : (i % W > 0 && ln(i, -1)) || (i % W < W - 1 && ln(i, 1)))) EDGE[i] |= 8;
+      for (let i = 0; i < N; i++) if (EDGE[i] & 8) EDGE[i] = 0;
+      // then no foliage pixel may end as a dot of its own tone: an edge that makes one is taken back
+      const sel = (i) => { const ob = fr.order[i]; return (ob && ob <= turnByte) || !ob ? 1 : 0; }, fk = (i) => (((BAND[i] * 4 - (EDGE[i] === 1 ? 4 : 0) + (EDGE[i] >= 2 ? 1 : 0)) * 8 + fr.mat[i]) * 2 + SNOWED[i]) * 2 + sel(i);   // the tone a pixel ends in
+      for (let pass = 0; pass < 4; pass++) {
+        let ch = 0;
+        for (let i = 0; i < N; i++) {
+          if (nk[i] < 0) continue; const x = i % W, k = fk(i), nb = [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W].filter(j => j >= 0 && j < N && fr.part[j] >= 0);
+          if (nb.some(j => nk[j] >= 0 && fk(j) === k)) continue;
+          if (EDGE[i]) { EDGE[i] = 0; ch++; } else for (const j of nb) if (EDGE[j] && nk[j] === nk[i]) { EDGE[j] = 0; ch++; }
+        }
+        if (!ch) break;
+      }
+    }
+    for (let i = 0; i < N; i++) {
+      if (fr.part[i] < 0) continue;
+      const p = parts[fr.part[i]], q = i * 4, fol = p.kind === 'clump', nv = NV[i], snowed = SNOWED[i];
       const ob = fol ? fr.order[i] : 0, R = (ob && ob <= turnByte) || !ob ? to : from;
       const tones = snowed ? SNOW_RAMP : R[MAT_KEYS[fr.mat[i]]];
-      let band = bandOf((exposure(nv, oc, sunV, sunI, skyI, fol)) / (0.4 + 0.6 * dayness) * (snowed ? 1.25 : 1));
-      band = stepBand(band, fr.brk[i], fol, snowed);   // under snow a seam still shows; a lighter break does not
+      const band = BAND[i] - (EDGE[i] === 1 ? 1 : 0), tip = EDGE[i] >= 2;
       // lamps: read back from the channels' own quantities — clump east and height (form R, G), flat depth (mask B)
       let lr = 0, lg = 0, lb = 0, lift = 0;
       if (lamps.length) {
@@ -746,8 +793,9 @@
       // A lamp does not pick a brighter tone of the leaf (that only made lit foliage a brighter green). It lifts
       // the face to at least `half` (one step) or `lit` (two), then moves the colour toward the LAMP's colour at
       // the tone's own brightness, by a flat share per step. So lamp-lit foliage reads warm, in two flat steps.
-      const lb2 = lift ? Math.max(band, lift) : band, c = PAL_RGB[tones[lb2]], gc = grade(c, band, band >= 3, sky);
+      const lb2 = lift ? Math.max(band, lift) : band, c = PAL_RGB[tones[lb2]], gc = grade(c, band, band >= (fol ? 2 : 3), sky);
       let r = gc[0], g = gc[1], b = gc[2];
+      if (tip) { r = lerp(r, kc[0], TIP_SHARE); g = lerp(g, kc[1], TIP_SHARE); b = lerp(b, kc[2], TIP_SHARE); }
       if (lift) { const lum = Math.min(LAMP_CAP, (c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11) / 255 * LAMP_GAIN[lift]), w = LAMP_SHARE[lift]; r = lerp(r, lr * lum, w); g = lerp(g, lg * lum, w); b = lerp(b, lb * lum, w); }
       out[q] = r; out[q + 1] = g; out[q + 2] = b; out[q + 3] = 255;
     }

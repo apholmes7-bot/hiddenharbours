@@ -73,9 +73,22 @@ flat: one normal and one self-shadow step for the whole leaf. Pass 4's leaf deta
 `_form` blue bits 2-3, applied by the lighter, never painted: a leaf's bottom row over another leaf is one step down
 (its seam); a contour where a nearer floret overlaps is one step down (two on a conifer, across masses); pass 4's
 tone break, leaf by leaf, is one step down or, less often, one step up; the dark between the leaves is its mass's
-normal one step down. Then the tidy: every leaf piece holds a 2 x 2 block of itself, or it folds into its neighbour;
+normal two steps down (as pass 4 draws its gaps). Then the tidy: every leaf piece holds a 2 x 2 block of itself, or it folds into its neighbour;
 nothing the engine can tell apart is a single pixel (normal, material, step, self-shadow, turn order). Lines are
 allowed, dots never. The `shapes` check counts both and fails on either; both are 0 on every frame.
+
+**Leaf edges and tips.** Pass 4 shades each leaf against the sun: the edge away from the sun a step down, the pixel
+nearest the sun pale. Pass 6 does the same in the lighter, from the sun the game gives, reading only the normal sheet
+(a leaf is one normal, so a change of normal is a leaf's edge):
+
+- the side away from the sun, where another leaf lies beyond it, is one step down (lit and key bands only);
+- the top and the side toward the sun of a leaf in the key band is the TIP: the key tone pulled 0.28 toward the
+  sun's colour (no new palette tone; warm at sunset, pale at noon);
+- each only where the leaf runs on at least 2 px behind that edge, only as a line (an edge pixel needs another along
+  the edge), and an edge that would leave any pixel a dot of its own tone is taken back. Not under snow.
+
+The `steps` check lights every shape under five skies and fails on any foliage pixel that ends a single pixel of its
+own tone: 0 of 289,855. With the tip, foliage shows at most five tones under one sky (wood four).
 
 **One lit side, one shaded side.** A leaf's normal is BENT: its own facing blended with its mass's (a sphere fitted
 to the mass) and the crown's. Each species has its own blend (conifers lean harder on the mass, so each tier of a
@@ -106,11 +119,12 @@ turn order (`_form` A) and the snow byte (`_snow`). Then
              + sun x max(0, normal . sun) x sunShade[shadow] x 0.8
              + (foliage turned away from the sun) sun x 0.40 x (-normal . sun)^0.7 x sunShade[shadow]
 
-with skyShade 1, 0.80, 0.60 and sunShade 1, 0.70, 0.40, cut at 0.28, 0.64 and 0.90 into **four bands**: shade, half,
+with skyShade 1, 0.80, 0.60 and sunShade 1, 0.70, 0.40, cut at 0.28, 0.64 and 0.80 into **four bands**: shade, half,
 lit, key. The tone step moves the band: a step down always; a step up never lifts a leaf into the key band (the key
 is only for leaves the sun itself reaches, so no pale leaf sits alone in the shade) and is not applied under snow. The tone is
-`ramp[state][material][band]`, times the sky's colour for that band (the shade colour in the two low bands, the
-sun's colour in the two high ones). That is the only quantisation and there is no gradient anywhere. A lamp lifts a
+`ramp[state][material][band]`, times the sky's colour for that band (the shade colour in the low bands, the sun's
+colour in the high ones: on foliage the top two bands take the sun's colour, as pass 4's sunlit leaves do; on wood
+the top one). Then the leaf edges and tips above. That is the only quantisation and there is no gradient anywhere. A lamp lifts a
 mass one or two bands and pulls its colour toward the lamp's own (a flat share per band, so lamp-lit foliage reads
 warm, not green), by the mass's distance and facing, never past 1.1 of the tone (so lamp-lit snow does not glare);
 a mass more than half a metre beyond the trunk, seen from the lamp, takes none. `TreeRig6.light()` is the reference: it
@@ -145,14 +159,14 @@ for the proof sheets.
 ## Palette
 
 `TreeRig6.PALETTE`: the master ramp tones the trees use plus a **tree set** (`PALETTE_EXTENSION`), for trees only.
-One shared deep tone `t0` `#13241D`; greens near pass 4's own, shade, mid and high per species (spruce `#19322C`
-`#284C3A` `#607655`; maple `#1D3622` `#305725` `#6E8345`; tamarack `#2C4025` `#43602A` `#789040`); bark, one ramp
+One shared deep tone `t0` `#13241D`; greens are pass 4's own (under the preview sky they grade to exactly the
+greens pass 4 shows), shade, mid and high per species (spruce `#19322C` `#284C3A` `#506E4F`; maple `#1D3622`
+`#305725` `#587939`; tamarack `#2C4025` `#43602A` `#789040`); bark, one ramp
 for all three, pass 4's shade grey, mid and lit browns (`#212525` `#382D24` `#6F5942`). Leaf colours: dark red
 `#7E2A20`, red `#A8432A`, orange `#C8752E`, yellow `#C1A040`, gold `#917A2C`. No ramp uses the master buoy red,
 orange or oilskin yellow, nor mint or lime tones. The master palette is not widened; that is decided once all ten
 species are drawn. The checker refuses any ramp tone or albedo pixel off that list.
 
-Changed since the last version of this pull request: spruce high `#506E4F` → `#607655`, maple high `#587939` →
-`#6E8345`, tamarack mid `#4D6C2C` → `#43602A` (so a lit side reads under the game's light, and summer tamarack is
-not lime); bark is its own ramp `bk1` `bk2` `bk3` (pass 4's bark tones; it was the master tar, wood and drift); summer's second foliage ramp is now the same as the first on
+Changed in this round: tamarack mid `#4D6C2C` → `#43602A` (summer tamarack is not lime; under the sun it grades to
+pass 4's own mid green). Spruce and maple high are back on pass 4's tones (a lighter try read as pale blotches); bark is its own ramp `bk1` `bk2` `bk3` (pass 4's bark tones; it was the master tar, wood and drift); summer's second foliage ramp is now the same as the first on
 all three species (the lighter one read as a pale patch against the ground).
