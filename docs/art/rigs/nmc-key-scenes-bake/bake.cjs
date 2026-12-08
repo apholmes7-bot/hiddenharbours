@@ -39,7 +39,7 @@ const HELD = {};
 const NETWORK = 'Assets/_Project/Data/Terrain/NineMileCreekRoads/NineMileCreekRoadNetwork.json';
 const APPROACHES = [{ scene: 'town_bridge', of: 'structure.nmc_route91_bridge', bridge: 'bridge.nmc_route91_river', piece: 'routeApproach',
   ends: [{ id: 'structure.nmc_route91_approach_south', side: -1 }, { id: 'structure.nmc_route91_approach_north', side: 1 }] }];
-const OVERLAP_M = 0.5, LEN_STEP_M = 0.05, MIN_LEN_M = 0.5;
+const OVERLAP_M = 0.5, LEN_STEP_M = 0.05, MIN_LEN_M = 0.5, SLEW_MIN_M = 0.25;
 const KEYLINES = ['#1a1c22', '#101d21'];               // the retired outline colour and the kit's own keyline (ADR 0031)
 
 const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
@@ -165,7 +165,7 @@ function approaches(SP, scene, P) {
     const len = Math.ceil(need / LEN_STEP_M - 1e-9) * LEN_STEP_M;
     if (len < MIN_LEN_M) return { id: e.id, side: e.side, meets: true, seat, edgeY: +edgeY.toFixed(3) };
     const fl = floorAt(net, seat, seat[1] + e.side * OVERLAP_M);                      // the road floor's centre and width where the approach ends
-    const opts = { len: +len.toFixed(2), toward: -e.side, width, deck: d.z, road, farShift: +(fl.x - br.At[0]).toFixed(2), farRoad: fl.w };
+    const opts = { len: +len.toFixed(2), toward: -e.side, width, deck: d.z, road, farShift: Math.abs(fl.x - br.At[0]) < SLEW_MIN_M ? 0 : +(fl.x - br.At[0]).toFixed(2) };   // only the centre line slews (a tapered edge line stair-steps), and not for less than SLEW_MIN_M
     return { id: e.id, side: e.side, meets: false, of: spec.of, bridge: spec.bridge, piece: spec.piece, dir: 0, opts,
       at: [br.At[0], +groundY.toFixed(3)], seat, edgeY: +edgeY.toFixed(3), farY: +(edgeY + e.side * opts.len * B.se).toFixed(3) };
   });

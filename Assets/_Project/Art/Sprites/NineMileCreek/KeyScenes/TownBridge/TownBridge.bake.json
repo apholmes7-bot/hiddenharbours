@@ -19,7 +19,7 @@
    },
    {
     "path": "nmcSetPieces.js",
-    "sha256Lf": "312ef69221a28b1b6b219e0f3355dba1d97e7a987d1acd9859343331ed3f5980"
+    "sha256Lf": "bcec40568eb7a73bc12b23173f2503baa87c72c04e8a386a57d698da300ef617"
    }
   ]
  },
@@ -3284,12 +3284,12 @@
    "spriteFileId": "1147239881506189117",
    "piece": "routeApproach",
    "dir": 0,
-   "optionsJson": "{\"len\":17.95,\"toward\":1,\"width\":9.5,\"deck\":6,\"road\":6.6,\"farShift\":0.09,\"farRoad\":5.8}",
+   "optionsJson": "{\"len\":17.95,\"toward\":1,\"width\":9.5,\"deck\":6,\"road\":6.6,\"farShift\":0}",
    "w": 312,
    "h": 397,
    "pivotX": 156,
    "pivotY": 174,
-   "rgbaSha256": "9898642b6420cd7742c01085fbfe432bc22ac961acc9708eb8abc9a5c7ea5274",
+   "rgbaSha256": "e1f3d33ec4931bb6dc10c737159eedf8c56dc7e758cc3bdcfc3de17f88e3d798",
    "atX": -176.8,
    "atY": 193.43,
    "seatX": -176.7,
@@ -3309,12 +3309,12 @@
    "spriteFileId": "4112040591405875799",
    "piece": "routeApproach",
    "dir": 0,
-   "optionsJson": "{\"len\":3.4,\"toward\":-1,\"width\":9.5,\"deck\":6,\"road\":6.6,\"farShift\":-0.93,\"farRoad\":5.8}",
+   "optionsJson": "{\"len\":3.4,\"toward\":-1,\"width\":9.5,\"deck\":6,\"road\":6.6,\"farShift\":-0.93}",
    "w": 312,
    "h": 97,
    "pivotX": 156,
    "pivotY": 244,
-   "rgbaSha256": "f2c97ebf6031138066b50848d030577d070a69ab95fed786eba4a3287237c547",
+   "rgbaSha256": "369496d487335c095c5d7d2f7c87a4e37c9f8e306dd575a1cb268314a2020e89",
    "atX": -176.8,
    "atY": 216.57,
    "seatX": -177.74,
