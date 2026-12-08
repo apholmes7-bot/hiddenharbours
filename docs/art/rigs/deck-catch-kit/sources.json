@@ -1,0 +1,56 @@
+{
+  "note": "sha256 of every script the bake runs (LF text) and of every picture’s raw RGBA pixels. check-kit.cjs holds the bake to these.",
+  "scripts": [
+    {
+      "path": "docs/art/rigs/deck-catch-kit/deckCatch.js",
+      "sha256Lf": "e5a1232ee7a60616c76f4dd7ee4dbb487baa76e08274fc0707918514cfd281e8"
+    },
+    {
+      "path": "docs/art/rigs/deck-catch-kit/deckSolid.js",
+      "sha256Lf": "0fd9b5b614d185da7b5ecc65336979e87e7f07f183e0c25329c10d827dd1a359"
+    },
+    {
+      "path": "docs/art/rigs/deck-catch-kit/crate.js",
+      "sha256Lf": "4f61a2843787ef3809b968d31c6f1d4587d0ef99ec50350571126ea6d49ef881"
+    },
+    {
+      "path": "docs/art/rigs/deck-catch-kit/lobsterPot.js",
+      "sha256Lf": "bb28cd737906eb0fd3984bd34199c3bc72f0518a5b5ef8b000bace7f3b3e927c"
+    },
+    {
+      "path": "docs/art/rigs/deck-catch-kit/buoyMarks.js",
+      "sha256Lf": "cbe366fa19439ebf56880eb5c2522e065216c934ce8d9494823e09e177eda038"
+    },
+    {
+      "path": "docs/art/rigs/deck-catch-kit/lib/plan.cjs",
+      "sha256Lf": "3d432dc744b3073ef452d94b8ff321a422b14d923417ad0e65272368f41472af"
+    },
+    {
+      "path": "docs/art/rigs/deck-catch-kit/lib/png.cjs",
+      "sha256Lf": "0430198cb797bdc019f0a1fd44043b27892c5c35a8ea28d750d485f3a848f192"
+    },
+    {
+      "path": "docs/art/rigs/deck-catch-kit/lib/meta.cjs",
+      "sha256Lf": "33cac11179942488434cc80fd881255c42e154bec6775271b65c1664f50a8cda"
+    },
+    {
+      "path": "docs/art/rigs/deck-catch-kit/bake.cjs",
+      "sha256Lf": "9700d63252d4a23f840436439b74f085bd82b605ff7dbe9082fe5a0dc83ac9a2"
+    }
+  ],
+  "pictures": {
+    "Assets/_Project/Art/Sprites/DeckGear/Buoys/Marks/BuoyMark_Dory.png": "fa2ccac1abe1b99a7e23bc98f16579d9233c5b89dc20396beb01765ede29eb59",
+    "Assets/_Project/Art/Sprites/DeckGear/Buoys/Marks/BuoyMark_Punt.png": "36162626e127143c385a6c541e46b21f06debf8bb25a21fe381b68042eaca6c4",
+    "Assets/_Project/Art/Sprites/DeckGear/Buoys/Marks/BuoyMark_CapeIslander.png": "24fa10303ad1e5a33f56b538ccee27c94f6bbfa0137f102e4cc8e1aea308a331",
+    "Assets/_Project/Art/Sprites/DeckGear/Buoys/Marks/BuoyMark_LobsterBoat.png": "2bcedad4baa4311f3285cf8af1cf3267bdb6f4c5bed2c716770996f725edd8d8",
+    "Assets/_Project/Art/Sprites/DeckGear/Buoys/Marks/BuoyMark_SideDragger.png": "ff5f234099b6a3be2243ca6d7faab13563065cc292b7dfa171114b737cb8c809",
+    "Assets/_Project/Art/Sprites/DeckGear/Buoys/Marks/BuoyMark_SternTrawler.png": "522105b7c9fc5b80e5fb1af3944c7fbd1b6cbbfd8e0b79c56fdec014af2151b3",
+    "Assets/_Project/Art/Sprites/DeckGear/Buoys/Marks/BuoyMark_CoastalPacket.png": "80ed1b5a42440934a67f60cd62de78c208314652b7958078958be525b3c9e9e4",
+    "Assets/_Project/Art/Sprites/DeckGear/Buoys/Marks/BuoyMark_Tanker.png": "60afa4436ac86858fbbe9ad6f172e758e9479dbf6ec624c9585a6cf76b180be5",
+    "Assets/_Project/Art/Sprites/DeckGear/Buoys/Marks/BuoyMark_StPetersRose.png": "82ae735ca2bd65a940515c51a319ff8aad821e07817b06eae0cc620d6073f1a7",
+    "Assets/_Project/Art/Sprites/DeckGear/Buoys/Marks/BuoyMark_SamsonLime.png": "2853f7d19c70d52ef9e60f552b02f063dfaecebfa2d9e5f72a8eeb2439b97ac3",
+    "Assets/_Project/Art/Sprites/DeckGear/Buoys/Marks/BuoyMark_ChiassonPurple.png": "8b87cf201f104bbc9d8fde54da77b1cc792ede0ca169089132caf92ad67f7bbc",
+    "Assets/_Project/Art/Sprites/DeckGear/Buoys/Marks/BuoyMark_Player.png": "c97c5db069fa43e31d553c7248489014135fa8b3266c4469ba567062e1178fa0"
+  },
+  "replaces": {}
+}

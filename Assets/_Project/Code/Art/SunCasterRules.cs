@@ -13,6 +13,9 @@ namespace HiddenHarbours.Art
         [Tooltip("Wildcards matched against the renderer object's name and its sprite name.")]
         public string[] Names = Array.Empty<string>();
         public bool CastsGroundContact;
+        [Tooltip("A TRUNK: draws the profile's narrow trunk-foot shade at its pivot (the trees). Off for " +
+                 "everything else.")]
+        public bool CastsTrunkFoot;
         public float FootOffset;
         [Tooltip("For named legacy standing art whose sorting order predates SortingBands.")]
         public bool AllowOutsideBands;

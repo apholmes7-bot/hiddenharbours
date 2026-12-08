@@ -33,7 +33,7 @@
   },
   {
    "path": "docs/art/rigs/nmc-fish-plant-kit/nmcFishPlant.js",
-   "sha256Lf": "a83ae8687592de43902259157195ecc4ff3128f36d850f4844f08623e37f32d9"
+   "sha256Lf": "040818ddc06f1a1913f41afeafdbab31d77acb2dab1aa51b27b755514a441cf8"
   },
   {
    "path": "docs/art/rigs/nmc-set-pieces-kit/lib/coastalPass.js",
@@ -149,11 +149,11 @@
  "pictures": [
   {
    "day": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcFishPlant_exterior.png",
-   "daySha256Pixels": "32737402074e5dbb72574ca73c5db9d9ca97a820334029869f151c22f3bb7a67",
+   "daySha256Pixels": "a09f13335827b38da598796fc204342afdf841354b88f56f6e198ca1113e085b",
    "glow": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcFishPlant_exterior_glow.png",
-   "glowSha256Pixels": "791d43a19b5ee7e6567198d91c2ea65e3e8f2466835e4d1301cc6a794abcf5f1",
+   "glowSha256Pixels": "50544062e8d3a44bfc917ac9c009fd406cdf1237c9eb2968568273917839dcc7",
    "lamps": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcFishPlant_exterior_lamps.json",
-   "lampsSha256Lf": "e38b23da2117353a92407eafa0570905b1e24ad010e20910861d2aee03250b5b"
+   "lampsSha256Lf": "90811f26d871960e29cdf3142e684879706cd1ff5a9c904962d03fcdd535b7f6"
   },
   {
    "day": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcCommunityHall_exterior.png",

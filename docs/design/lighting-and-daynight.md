@@ -220,6 +220,25 @@ light cannot disagree about what the ground plane is). It rides the same `_Shado
 under cloud and vanishes at night with everything else, and it writes the same stencil, so a crown's pool
 and its own rake meet without doubling. It is the runtime half of the pass-4 "root AO" upstream ask.
 
+**4b · ...and the TREES no longer draw it (2026-12-08).** The owner: the circular shadow at the base of each
+trunk "reads wrongly and seems to be a default". It was a default: the region scenes bake every tree's
+`SpriteShadow` without the `_castsGroundContact` field, so each read the component's default (on), and the
+installer left baked casters alone, so `SunCasterRules`' `legacy_tree` flag never reached a single species
+tree. The pool was also crown-wide (`2 × 0.42 × the sprite's width`, several metres) and soft, and because it
+draws first and writes the one-shade stencil, it blocked the real crown shade wherever it lay. Now:
+- a class rule that NAMES a baked caster sets its flags (`SunCasterInstaller.Consider`); casters no class
+  names keep what they were baked with, so posts, buildings, shrubs and figures are unchanged (proved on the
+  St Peters plate: 0 pixels changed in a frame of a lamp post, fence and flowers, at 09:00, 13:00, 18:00);
+- the `tree` class (the ten kit species) and `legacy_tree` have `CastsGroundContact: 0` and
+  `CastsTrunkFoot: 1`, pinned by a test that walks the kit's sheet prefixes, so a new species with no rule
+  fails;
+- a TRUNK FOOT shade takes the pool's child: the trunk's own columns, read by the shader off the caster's
+  sheet a few pixels above the pivot (and at the root flare), widened by `_trunkFootSpread`, in a band from
+  `_trunkFootFront` in front of the foot to `_trunkFootBack` behind, dragged sideways toward the shadow by
+  `_trunkFootLean × the shadow direction's east-west part`. Narrow, lopsided, flat, decided per art pixel.
+  Its darkness is `_trunkFootAlpha` × the cast alpha. All in `SpriteShadowProfile`.
+- Plates: `Evidence~/trees-no-round-shadow/` (`TreeTrunkShadePlatePlayTests`).
+
 **⚠️ `_maxLength` was a dead clamp and now binds.** It caps the length MULTIPLIER, whose own ceiling is
 `LengthAtHorizon` (5) — so the shipped 7 never clamped a caster in this game, and a mature white pine threw
 **54.8 m at 07:00 and 61.9 m at 06:30**. The asset ships **3** (≈41 m for that pine); the code default stays

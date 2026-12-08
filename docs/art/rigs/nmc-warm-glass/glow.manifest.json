@@ -57,10 +57,11 @@
    "era": "mid",
    "lampKinds": {
     "fluorescent": 3,
-    "sodium": 4
+    "incandescent": 3,
+    "sodium": 6
    },
    "lampsFile": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcFishPlant_exterior_lamps.json",
-   "lamps": 7,
+   "lamps": 12,
    "strings": 0,
    "cells": [
     {
@@ -81,12 +82,12 @@
       "dim 3 steps": 10
      },
      "treatments": {
-      "blind 1/3": 1,
-      "blind 1/4": 2,
-      "blind 3/5": 4,
-      "curtain right": 1,
-      "curtains parted": 5,
-      "plain": 8
+      "blind 1/4": 3,
+      "blind 3/5": 2,
+      "curtain left": 2,
+      "curtain right": 3,
+      "curtains parted": 1,
+      "plain": 10
      },
      "unframedLeftUnlit": []
     }
@@ -94,8 +95,8 @@
    "panesSeen": 49,
    "windowsSeen": 21,
    "litPixels": 90260,
-   "glowSha256Pixels": "791d43a19b5ee7e6567198d91c2ea65e3e8f2466835e4d1301cc6a794abcf5f1",
-   "daySha256Pixels": "32737402074e5dbb72574ca73c5db9d9ca97a820334029869f151c22f3bb7a67"
+   "glowSha256Pixels": "50544062e8d3a44bfc917ac9c009fd406cdf1237c9eb2968568273917839dcc7",
+   "daySha256Pixels": "a09f13335827b38da598796fc204342afdf841354b88f56f6e198ca1113e085b"
   },
   {
    "name": "NmcCommunityHall_exterior",
