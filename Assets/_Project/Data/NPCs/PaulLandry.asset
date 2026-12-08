@@ -17,7 +17,7 @@ MonoBehaviour:
   Kind: 0
   Dialogue: {fileID: 11400000, guid: 76960ab7fc034a42a95177ae8ac4e8d1, type: 2}
   CompletionFlag: met_paul
-  Build: {fileID: 11400000, guid: e2f8f5fbb3760dc4ba2f13d192d64a46, type: 2}
+  Build: {fileID: 11400000, guid: 1716971338a28df5c7d7c88ea81e98bd, type: 2}
   Gifts:
     LovedItemIds:
     - fish.atlantic_surf_clam

@@ -1,0 +1,410 @@
+{
+ "schema": "hidden-harbours/nmc-lamps@1",
+ "piece": "SetPiece_fishMarket",
+ "label": "the fish market",
+ "day": "Assets/_Project/Art/Sprites/NineMileCreek/SetPieces/SetPiece_fishMarket.png",
+ "glow": "Assets/_Project/Art/Sprites/NineMileCreek/SetPieces/SetPiece_fishMarket_glow.png",
+ "ppu": 32,
+ "era": "rustic",
+ "note": "The lamps and string lights of this piece. Its night picture (the _glow overlay) paints warm window glass and nothing else; the game lights each lamp and string listed here.",
+ "frame": "metres in the piece’s own model frame: the origin is the piece’s ground point, which is each cell’s sprite pivot (the bake checks that the origin projects onto every pivot); x and y run across the ground along the kit’s model axes and turn with the piece; height is metres above the ground. atPx is the lamp’s centre in picture pixels (top-left origin) in that cell; fromPivotPx is atPx minus the sprite pivot (x right, y down; 32 px per metre on screen); shows is false where the building hides the lamp in that facing. A string light is its two end bulbs (ends, each with metres and height, and atPx / fromPivotPx per cell for both) and its bulb count: the bulbs hang evenly from one end to the other, the middle sagMetres below the straight line between the ends; shows is true where any of its bulbs shows. kind is the lamp’s kind (sodium, metal_halide, led, fluorescent, incandescent, neon, marker) and colour the hex of the light it casts; a string has colours, a list that repeats bulb by bulb along it. fitting is the kit’s own name for the fitting, kindFrom the rule that chose the kind. The art never paints the light. era is the building’s era (rustic, mid or contemporary), which narrows the kinds: no metal halide or LED for rustic or mid, no neon or fluorescent for rustic, sodium on a rustic building only on a pole.",
+ "lamps": [
+  {
+   "id": "lamp.0",
+   "emitter": "lamp",
+   "fitting": "sign.lens",
+   "kind": "incandescent",
+   "colour": "#ffbd6e",
+   "kindFrom": "a lamp over a painted sign: a warm lamp, rustic (sign.lens)",
+   "metres": [
+    -1.95,
+    3.42
+   ],
+   "height": 3.21,
+   "sizeMetres": [
+    0.16,
+    0.12,
+    0.03
+   ],
+   "cells": [
+    {
+     "cell": 0,
+     "rigDir": 0,
+     "sprite": "SetPiece_fishMarket_0",
+     "atPx": [
+      81.6,
+      4.9
+     ],
+     "fromPivotPx": [
+      -62.4,
+      -149.1
+     ],
+     "shows": false
+    },
+    {
+     "cell": 1,
+     "rigDir": 7,
+     "sprite": "SetPiece_fishMarket_1",
+     "atPx": [
+      472.3,
+      6.1
+     ],
+     "fromPivotPx": [
+      33.3,
+      -156.9
+     ],
+     "shows": false
+    },
+    {
+     "cell": 2,
+     "rigDir": 6,
+     "sprite": "SetPiece_fishMarket_2",
+     "atPx": [
+      791.4,
+      55.1
+     ],
+     "fromPivotPx": [
+      109.4,
+      -118.9
+     ],
+     "shows": false
+    },
+    {
+     "cell": 3,
+     "rigDir": 5,
+     "sprite": "SetPiece_fishMarket_3",
+     "atPx": [
+      1148.5,
+      96.6
+     ],
+     "fromPivotPx": [
+      121.5,
+      -57.4
+     ],
+     "shows": false
+    },
+    {
+     "cell": 4,
+     "rigDir": 4,
+     "sprite": "SetPiece_fishMarket_4",
+     "atPx": [
+      1349.4,
+      113.6
+     ],
+     "fromPivotPx": [
+      62.4,
+      -8.4
+     ],
+     "shows": false
+    },
+    {
+     "cell": 5,
+     "rigDir": 3,
+     "sprite": "SetPiece_fishMarket_5",
+     "atPx": [
+      1585.7,
+      153.3
+     ],
+     "fromPivotPx": [
+      -33.3,
+      -0.7
+     ],
+     "shows": true
+    },
+    {
+     "cell": 6,
+     "rigDir": 2,
+     "sprite": "SetPiece_fishMarket_6",
+     "atPx": [
+      1770.6,
+      135.3
+     ],
+     "fromPivotPx": [
+      -109.4,
+      -38.7
+     ],
+     "shows": false
+    },
+    {
+     "cell": 7,
+     "rigDir": 1,
+     "sprite": "SetPiece_fishMarket_7",
+     "atPx": [
+      2084.5,
+      53.9
+     ],
+     "fromPivotPx": [
+      -121.5,
+      -100.1
+     ],
+     "shows": true
+    }
+   ]
+  },
+  {
+   "id": "lamp.1",
+   "emitter": "lamp",
+   "fitting": "sign.lens",
+   "kind": "incandescent",
+   "colour": "#ffbd6e",
+   "kindFrom": "a lamp over a painted sign: a warm lamp, rustic (sign.lens)",
+   "metres": [
+    -0.25,
+    3.42
+   ],
+   "height": 3.21,
+   "sizeMetres": [
+    0.16,
+    0.12,
+    0.03
+   ],
+   "cells": [
+    {
+     "cell": 0,
+     "rigDir": 0,
+     "sprite": "SetPiece_fishMarket_0",
+     "atPx": [
+      136,
+      4.9
+     ],
+     "fromPivotPx": [
+      -8,
+      -149.1
+     ],
+     "shows": false
+    },
+    {
+     "cell": 1,
+     "rigDir": 7,
+     "sprite": "SetPiece_fishMarket_1",
+     "atPx": [
+      510.7,
+      30.9
+     ],
+     "fromPivotPx": [
+      71.7,
+      -132.1
+     ],
+     "shows": true
+    },
+    {
+     "cell": 2,
+     "rigDir": 6,
+     "sprite": "SetPiece_fishMarket_2",
+     "atPx": [
+      791.4,
+      90.1
+     ],
+     "fromPivotPx": [
+      109.4,
+      -83.9
+     ],
+     "shows": false
+    },
+    {
+     "cell": 3,
+     "rigDir": 5,
+     "sprite": "SetPiece_fishMarket_3",
+     "atPx": [
+      1110,
+      121.3
+     ],
+     "fromPivotPx": [
+      83,
+      -32.7
+     ],
+     "shows": true
+    },
+    {
+     "cell": 4,
+     "rigDir": 4,
+     "sprite": "SetPiece_fishMarket_4",
+     "atPx": [
+      1295,
+      113.6
+     ],
+     "fromPivotPx": [
+      8,
+      -8.4
+     ],
+     "shows": false
+    },
+    {
+     "cell": 5,
+     "rigDir": 3,
+     "sprite": "SetPiece_fishMarket_5",
+     "atPx": [
+      1547.3,
+      128.6
+     ],
+     "fromPivotPx": [
+      -71.7,
+      -25.4
+     ],
+     "shows": true
+    },
+    {
+     "cell": 6,
+     "rigDir": 2,
+     "sprite": "SetPiece_fishMarket_6",
+     "atPx": [
+      1770.6,
+      100.4
+     ],
+     "fromPivotPx": [
+      -109.4,
+      -73.6
+     ],
+     "shows": false
+    },
+    {
+     "cell": 7,
+     "rigDir": 1,
+     "sprite": "SetPiece_fishMarket_7",
+     "atPx": [
+      2123,
+      29.1
+     ],
+     "fromPivotPx": [
+      -83,
+      -124.9
+     ],
+     "shows": true
+    }
+   ]
+  },
+  {
+   "id": "lamp.2",
+   "emitter": "lamp",
+   "fitting": "door.lens",
+   "kind": "incandescent",
+   "colour": "#ffbd6e",
+   "kindFrom": "a door or porch lamp: a warm lamp, rustic (door.lens)",
+   "metres": [
+    1.55,
+    2.7
+   ],
+   "height": 2.16,
+   "sizeMetres": [
+    0.16,
+    0.12,
+    0.08
+   ],
+   "cells": [
+    {
+     "cell": 0,
+     "rigDir": 0,
+     "sprite": "SetPiece_fishMarket_0",
+     "atPx": [
+      193.6,
+      45.5
+     ],
+     "fromPivotPx": [
+      49.6,
+      -108.5
+     ],
+     "shows": false
+    },
+    {
+     "cell": 1,
+     "rigDir": 7,
+     "sprite": "SetPiece_fishMarket_1",
+     "atPx": [
+      535.2,
+      93.3
+     ],
+     "fromPivotPx": [
+      96.2,
+      -69.7
+     ],
+     "shows": false
+    },
+    {
+     "cell": 2,
+     "rigDir": 6,
+     "sprite": "SetPiece_fishMarket_2",
+     "atPx": [
+      768.4,
+      152.9
+     ],
+     "fromPivotPx": [
+      86.4,
+      -21.1
+     ],
+     "shows": false
+    },
+    {
+     "cell": 3,
+     "rigDir": 5,
+     "sprite": "SetPiece_fishMarket_3",
+     "atPx": [
+      1053,
+      162.9
+     ],
+     "fromPivotPx": [
+      26,
+      8.9
+     ],
+     "shows": false
+    },
+    {
+     "cell": 4,
+     "rigDir": 4,
+     "sprite": "SetPiece_fishMarket_4",
+     "atPx": [
+      1237.4,
+      124.6
+     ],
+     "fromPivotPx": [
+      -49.6,
+      2.6
+     ],
+     "shows": true
+    },
+    {
+     "cell": 5,
+     "rigDir": 3,
+     "sprite": "SetPiece_fishMarket_5",
+     "atPx": [
+      1522.8,
+      117.8
+     ],
+     "fromPivotPx": [
+      -96.2,
+      -36.2
+     ],
+     "shows": false
+    },
+    {
+     "cell": 6,
+     "rigDir": 2,
+     "sprite": "SetPiece_fishMarket_6",
+     "atPx": [
+      1793.6,
+      89.2
+     ],
+     "fromPivotPx": [
+      -86.4,
+      -84.8
+     ],
+     "shows": false
+    },
+    {
+     "cell": 7,
+     "rigDir": 1,
+     "sprite": "SetPiece_fishMarket_7",
+     "atPx": [
+      2180,
+      39.2
+     ],
+     "fromPivotPx": [
+      -26,
+      -114.8
+     ],
+     "shows": false
+    }
+   ]
+  }
+ ],
+ "strings": []
+}

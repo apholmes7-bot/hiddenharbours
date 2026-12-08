@@ -1,0 +1,173 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "msBlock_df0c7b",
+ "piece": "msBlock",
+ "source": "main-street/nmcMainStreet.js 1.0 (main street redrawn, 10-05)",
+ "scenes": [
+  "nmcMainStreet"
+ ],
+ "rows": [
+  "structure.nmc_main_street_visitor"
+ ],
+ "dir": 4,
+ "options": {
+  "id": "visitor",
+  "w": 12,
+  "d": 9.6,
+  "fl": [
+   4
+  ],
+  "base": 0.45,
+  "clad": "cedarN",
+  "tex": "shingle",
+  "top": {
+   "t": "gable",
+   "rise": 4.4,
+   "ov": 0.45,
+   "roof": "roofA"
+  },
+  "up": "cap",
+  "bays": [
+   {
+    "w": 3,
+    "door": 1,
+    "dw": 0.95,
+    "dh": 2.25,
+    "word": "WASHROOMS",
+    "wm": "awnG",
+    "n": 0
+   },
+   {
+    "w": 6,
+    "door": 1,
+    "dw": 1.8,
+    "dh": 2.45,
+    "gw": 3,
+    "gww": 1,
+    "gwh": 1.9,
+    "n": 0,
+    "box": "trimW"
+   },
+   {
+    "w": 3,
+    "door": 1,
+    "dw": 0.95,
+    "dh": 2.25,
+    "word": "WASHROOMS",
+    "wm": "awnG",
+    "n": 0
+   }
+  ],
+  "porch": {
+   "d": 2.4,
+   "e0": -3.2,
+   "e1": 3.2,
+   "z": 0.45,
+   "h": 2.75,
+   "word": "VISITOR INFORMATION",
+   "sign": "awnG",
+   "ink": "trimW",
+   "steps": 2.2,
+   "sc": 0
+  },
+  "walk": [
+   {
+    "k": "bin",
+    "e": 5.2,
+    "n": -1
+   }
+  ]
+ },
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "msBlock_df0c7b.png",
+  "w": 432,
+  "h": 500,
+  "pivotPx": [
+   215,
+   421
+  ],
+  "pivotUnity": [
+   0.498,
+   0.158
+  ],
+  "inkPx": [
+   6,
+   6,
+   423,
+   492
+  ],
+  "night": "msBlock_df0c7b_night.png",
+  "nightPanes": 6
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "dotsFlattened": 5222,
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 8.4,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -6,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     9.6
+    ],
+    [
+     -6,
+     9.6
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": 0,
+  "pivotToSouthEdgePx": 0,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [],
+ "lights": [
+  {
+   "at": [
+    0,
+    -1.2
+   ],
+   "z": 3,
+   "type": "incandescent",
+   "colour": "#ffd39a",
+   "rigColour": "#ffd39a",
+   "strength": 0.5,
+   "radiusMetres": 4,
+   "atPx": [
+    215,
+    372
+   ]
+  }
+ ],
+ "era": "rustic",
+ "strings": [],
+ "windows": 6,
+ "emitters": [
+  "win"
+ ],
+ "lit": true,
+ "words": []
+}

@@ -1,0 +1,542 @@
+{
+ "schema": "hidden-harbours/nmc-lamps@1",
+ "piece": "NmcWharf_cold_store",
+ "label": "structure.nmc_cold_store",
+ "day": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_cold_store.png",
+ "glow": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcWharf_cold_store_glow.png",
+ "ppu": 32,
+ "era": "rustic",
+ "note": "The lamps and string lights of this piece. Its night picture (the _glow overlay) paints warm window glass and nothing else; the game lights each lamp and string listed here.",
+ "frame": "metres in the piece’s own model frame: the origin is the piece’s ground point, which is each cell’s sprite pivot (the bake checks that the origin projects onto every pivot); x and y run across the ground along the kit’s model axes and turn with the piece; height is metres above the ground. atPx is the lamp’s centre in picture pixels (top-left origin) in that cell; fromPivotPx is atPx minus the sprite pivot (x right, y down; 32 px per metre on screen); shows is false where the building hides the lamp in that facing. A string light is its two end bulbs (ends, each with metres and height, and atPx / fromPivotPx per cell for both) and its bulb count: the bulbs hang evenly from one end to the other, the middle sagMetres below the straight line between the ends; shows is true where any of its bulbs shows. kind is the lamp’s kind (sodium, metal_halide, led, fluorescent, incandescent, neon, marker) and colour the hex of the light it casts; a string has colours, a list that repeats bulb by bulb along it. fitting is the kit’s own name for the fitting, kindFrom the rule that chose the kind. The art never paints the light. era is the building’s era (rustic, mid or contemporary), which narrows the kinds: no metal halide or LED for rustic or mid, no neon or fluorescent for rustic, sodium on a rustic building only on a pole.",
+ "lamps": [
+  {
+   "id": "lamp.0",
+   "emitter": "lamp:front",
+   "fitting": "entry.lamp",
+   "kind": "incandescent",
+   "colour": "#ffbd6e",
+   "kindFrom": "a wall pack: a warm lamp, rustic (entry.lamp)",
+   "metres": [
+    -2.2,
+    7.81
+   ],
+   "height": 4,
+   "sizeMetres": [
+    0.26,
+    0.15,
+    0.04
+   ],
+   "cells": [
+    {
+     "cell": 0,
+     "rigDir": 0,
+     "sprite": "Village_structure.nmc_cold_store_d0",
+     "atPx": [
+      286.6,
+      140.4
+     ],
+     "fromPivotPx": [
+      -70.4,
+      -258.6
+     ],
+     "shows": false
+    },
+    {
+     "cell": 1,
+     "rigDir": 7,
+     "sprite": "Village_structure.nmc_cold_store_d1",
+     "atPx": [
+      1197.8,
+      155.4
+     ],
+     "fromPivotPx": [
+      126.8,
+      -243.6
+     ],
+     "shows": false
+    },
+    {
+     "cell": 2,
+     "rigDir": 6,
+     "sprite": "Village_structure.nmc_cold_store_d2",
+     "atPx": [
+      2034.8,
+      255.7
+     ],
+     "fromPivotPx": [
+      249.8,
+      -143.3
+     ],
+     "shows": false
+    },
+    {
+     "cell": 3,
+     "rigDir": 5,
+     "sprite": "Village_structure.nmc_cold_store_d3",
+     "atPx": [
+      2725.4,
+      382.5
+     ],
+     "fromPivotPx": [
+      226.4,
+      -16.5
+     ],
+     "shows": false
+    },
+    {
+     "cell": 4,
+     "rigDir": 4,
+     "sprite": "Village_structure.nmc_cold_store_d4",
+     "atPx": [
+      3283.4,
+      461.5
+     ],
+     "fromPivotPx": [
+      70.4,
+      62.5
+     ],
+     "shows": true
+    },
+    {
+     "cell": 5,
+     "rigDir": 3,
+     "sprite": "Village_structure.nmc_cold_store_d5",
+     "atPx": [
+      230.2,
+      1075.5
+     ],
+     "fromPivotPx": [
+      -126.8,
+      47.5
+     ],
+     "shows": false
+    },
+    {
+     "cell": 6,
+     "rigDir": 2,
+     "sprite": "Village_structure.nmc_cold_store_d6",
+     "atPx": [
+      821.2,
+      975.2
+     ],
+     "fromPivotPx": [
+      -249.8,
+      -52.8
+     ],
+     "shows": false
+    },
+    {
+     "cell": 7,
+     "rigDir": 1,
+     "sprite": "Village_structure.nmc_cold_store_d7",
+     "atPx": [
+      1558.6,
+      848.4
+     ],
+     "fromPivotPx": [
+      -226.4,
+      -179.6
+     ],
+     "shows": false
+    }
+   ]
+  },
+  {
+   "id": "lamp.1",
+   "emitter": "lamp:bay0",
+   "fitting": "dock.lamp",
+   "kind": "incandescent",
+   "colour": "#ffbd6e",
+   "kindFrom": "a flood: a warm lamp, rustic (dock.lamp)",
+   "metres": [
+    4.88,
+    -4.81
+   ],
+   "height": 4.01,
+   "sizeMetres": [
+    0.15,
+    0.26,
+    0.04
+   ],
+   "cells": [
+    {
+     "cell": 0,
+     "rigDir": 0,
+     "sprite": "Village_structure.nmc_cold_store_d0",
+     "atPx": [
+      513,
+      399.7
+     ],
+     "fromPivotPx": [
+      156,
+      0.7
+     ],
+     "shows": false
+    },
+    {
+     "cell": 1,
+     "rigDir": 7,
+     "sprite": "Village_structure.nmc_cold_store_d1",
+     "atPx": [
+      1072.4,
+      441.6
+     ],
+     "fromPivotPx": [
+      1.4,
+      42.6
+     ],
+     "shows": false
+    },
+    {
+     "cell": 2,
+     "rigDir": 6,
+     "sprite": "Village_structure.nmc_cold_store_d2",
+     "atPx": [
+      1631,
+      401
+     ],
+     "fromPivotPx": [
+      -154,
+      2
+     ],
+     "shows": false
+    },
+    {
+     "cell": 3,
+     "rigDir": 5,
+     "sprite": "Village_structure.nmc_cold_store_d3",
+     "atPx": [
+      2279.8,
+      301.6
+     ],
+     "fromPivotPx": [
+      -219.2,
+      -97.4
+     ],
+     "shows": false
+    },
+    {
+     "cell": 4,
+     "rigDir": 4,
+     "sprite": "Village_structure.nmc_cold_store_d4",
+     "atPx": [
+      3057,
+      201.7
+     ],
+     "fromPivotPx": [
+      -156,
+      -197.3
+     ],
+     "shows": false
+    },
+    {
+     "cell": 5,
+     "rigDir": 3,
+     "sprite": "Village_structure.nmc_cold_store_d5",
+     "atPx": [
+      355.6,
+      788.8
+     ],
+     "fromPivotPx": [
+      -1.4,
+      -239.2
+     ],
+     "shows": false
+    },
+    {
+     "cell": 6,
+     "rigDir": 2,
+     "sprite": "Village_structure.nmc_cold_store_d6",
+     "atPx": [
+      1225,
+      829.4
+     ],
+     "fromPivotPx": [
+      154,
+      -198.6
+     ],
+     "shows": false
+    },
+    {
+     "cell": 7,
+     "rigDir": 1,
+     "sprite": "Village_structure.nmc_cold_store_d7",
+     "atPx": [
+      2004.2,
+      928.8
+     ],
+     "fromPivotPx": [
+      219.2,
+      -99.2
+     ],
+     "shows": false
+    }
+   ]
+  },
+  {
+   "id": "lamp.2",
+   "emitter": "lamp:bay1",
+   "fitting": "dock.lamp",
+   "kind": "incandescent",
+   "colour": "#ffbd6e",
+   "kindFrom": "a flood: a warm lamp, rustic (dock.lamp)",
+   "metres": [
+    4.88,
+    0
+   ],
+   "height": 4.01,
+   "sizeMetres": [
+    0.15,
+    0.26,
+    0.04
+   ],
+   "cells": [
+    {
+     "cell": 0,
+     "rigDir": 0,
+     "sprite": "Village_structure.nmc_cold_store_d0",
+     "atPx": [
+      513,
+      300.7
+     ],
+     "fromPivotPx": [
+      156,
+      -98.3
+     ],
+     "shows": false
+    },
+    {
+     "cell": 1,
+     "rigDir": 7,
+     "sprite": "Village_structure.nmc_cold_store_d1",
+     "atPx": [
+      1181.3,
+      371.6
+     ],
+     "fromPivotPx": [
+      110.3,
+      -27.4
+     ],
+     "shows": false
+    },
+    {
+     "cell": 2,
+     "rigDir": 6,
+     "sprite": "Village_structure.nmc_cold_store_d2",
+     "atPx": [
+      1785,
+      401
+     ],
+     "fromPivotPx": [
+      0,
+      2
+     ],
+     "shows": false
+    },
+    {
+     "cell": 3,
+     "rigDir": 5,
+     "sprite": "Village_structure.nmc_cold_store_d3",
+     "atPx": [
+      2388.7,
+      371.6
+     ],
+     "fromPivotPx": [
+      -110.3,
+      -27.4
+     ],
+     "shows": false
+    },
+    {
+     "cell": 4,
+     "rigDir": 4,
+     "sprite": "Village_structure.nmc_cold_store_d4",
+     "atPx": [
+      3057,
+      300.7
+     ],
+     "fromPivotPx": [
+      -156,
+      -98.3
+     ],
+     "shows": false
+    },
+    {
+     "cell": 5,
+     "rigDir": 3,
+     "sprite": "Village_structure.nmc_cold_store_d5",
+     "atPx": [
+      246.7,
+      858.8
+     ],
+     "fromPivotPx": [
+      -110.3,
+      -169.2
+     ],
+     "shows": false
+    },
+    {
+     "cell": 6,
+     "rigDir": 2,
+     "sprite": "Village_structure.nmc_cold_store_d6",
+     "atPx": [
+      1071,
+      829.4
+     ],
+     "fromPivotPx": [
+      0,
+      -198.6
+     ],
+     "shows": false
+    },
+    {
+     "cell": 7,
+     "rigDir": 1,
+     "sprite": "Village_structure.nmc_cold_store_d7",
+     "atPx": [
+      1895.3,
+      858.8
+     ],
+     "fromPivotPx": [
+      110.3,
+      -169.2
+     ],
+     "shows": false
+    }
+   ]
+  },
+  {
+   "id": "lamp.3",
+   "emitter": "lamp:bay2",
+   "fitting": "dock.lamp",
+   "kind": "incandescent",
+   "colour": "#ffbd6e",
+   "kindFrom": "a flood: a warm lamp, rustic (dock.lamp)",
+   "metres": [
+    4.88,
+    4.81
+   ],
+   "height": 4.01,
+   "sizeMetres": [
+    0.15,
+    0.26,
+    0.04
+   ],
+   "cells": [
+    {
+     "cell": 0,
+     "rigDir": 0,
+     "sprite": "Village_structure.nmc_cold_store_d0",
+     "atPx": [
+      513,
+      201.7
+     ],
+     "fromPivotPx": [
+      156,
+      -197.3
+     ],
+     "shows": false
+    },
+    {
+     "cell": 1,
+     "rigDir": 7,
+     "sprite": "Village_structure.nmc_cold_store_d1",
+     "atPx": [
+      1290.2,
+      301.6
+     ],
+     "fromPivotPx": [
+      219.2,
+      -97.4
+     ],
+     "shows": false
+    },
+    {
+     "cell": 2,
+     "rigDir": 6,
+     "sprite": "Village_structure.nmc_cold_store_d2",
+     "atPx": [
+      1939,
+      401
+     ],
+     "fromPivotPx": [
+      154,
+      2
+     ],
+     "shows": false
+    },
+    {
+     "cell": 3,
+     "rigDir": 5,
+     "sprite": "Village_structure.nmc_cold_store_d3",
+     "atPx": [
+      2497.6,
+      441.6
+     ],
+     "fromPivotPx": [
+      -1.4,
+      42.6
+     ],
+     "shows": false
+    },
+    {
+     "cell": 4,
+     "rigDir": 4,
+     "sprite": "Village_structure.nmc_cold_store_d4",
+     "atPx": [
+      3057,
+      399.7
+     ],
+     "fromPivotPx": [
+      -156,
+      0.7
+     ],
+     "shows": false
+    },
+    {
+     "cell": 5,
+     "rigDir": 3,
+     "sprite": "Village_structure.nmc_cold_store_d5",
+     "atPx": [
+      137.8,
+      928.8
+     ],
+     "fromPivotPx": [
+      -219.2,
+      -99.2
+     ],
+     "shows": false
+    },
+    {
+     "cell": 6,
+     "rigDir": 2,
+     "sprite": "Village_structure.nmc_cold_store_d6",
+     "atPx": [
+      917,
+      829.4
+     ],
+     "fromPivotPx": [
+      -154,
+      -198.6
+     ],
+     "shows": false
+    },
+    {
+     "cell": 7,
+     "rigDir": 1,
+     "sprite": "Village_structure.nmc_cold_store_d7",
+     "atPx": [
+      1786.4,
+      788.8
+     ],
+     "fromPivotPx": [
+      1.4,
+      -239.2
+     ],
+     "shows": false
+    }
+   ]
+  }
+ ],
+ "strings": []
+}

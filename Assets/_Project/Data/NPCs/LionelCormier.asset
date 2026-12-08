@@ -18,7 +18,7 @@ MonoBehaviour:
   Dialogue: {fileID: 11400000, guid: 081903da25b94839853d9adbd3c02476, type: 2}
   CompletionFlag: met_lionel
   Voice: {fileID: 0}
-  Build: {fileID: 11400000, guid: 2b27ab4c0b694b5f806e0d25514ca44a, type: 2}
+  Build: {fileID: 11400000, guid: 903bef5b6f7a55c39ff112b938fff2fd, type: 2}
   Gifts:
     LovedItemIds:
     - fish.haddock

@@ -448,6 +448,8 @@ namespace HiddenHarbours.Tests.EditMode
             // shells (a BuildingInterior, sprites, YSort, wall colliders, the house's shut side door), no travel
             // component. The house nests its kitchen and bathroom fixtures, which brings in the bath (a
             // WashStationPoint and its appliance art): no travel component. Re-counted: 29 sources to 32.
+            // The keel-up dory in the Whelps cottage yard adds one source: a sprite, a YSortSprite and a polygon
+            // collider, no nested prefab and no travel component. Re-counted: 33.
             Assert.That(seen.Select(g => paths[g].Replace('\\', '/')).OrderBy(p => p, StringComparer.Ordinal), Is.EqualTo(new[] {
                 "Assets/_Project/Prefabs/Boats/SlipDory.prefab",
                 "Assets/_Project/Prefabs/Bridges/CampBrookBridge.prefab",
@@ -461,6 +463,7 @@ namespace HiddenHarbours.Tests.EditMode
                 "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcHouseHipBungalow.prefab",
                 "Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcHouseShoreLaneSaltbox.prefab",
                 "Assets/_Project/Prefabs/Buildings/StPeters/Tavern.prefab",
+                "Assets/_Project/Prefabs/Decor/IslandYard/IslandYard_DoryKeelUp.prefab",
                 "Assets/_Project/Prefabs/Decor/IslandYard/IslandYard_FuelShed.prefab",
                 "Assets/_Project/Prefabs/Decor/IslandYard/IslandYard_HenYard.prefab",
                 "Assets/_Project/Prefabs/Decor/IslandYard/IslandYard_KitchenGarden.prefab",

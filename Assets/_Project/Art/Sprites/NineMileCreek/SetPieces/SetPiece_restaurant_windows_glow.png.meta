@@ -1,0 +1,338 @@
+fileFormatVersion: 2
+guid: b2dd4275168cd1f300c4fd9dc1982814
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -56585728934617210
+    second: SetPiece_restaurant_windows_0_glow
+  - first:
+      213: 5048463715480496367
+    second: SetPiece_restaurant_windows_1_glow
+  - first:
+      213: 7053557572158073618
+    second: SetPiece_restaurant_windows_2_glow
+  - first:
+      213: -7968054651759825835
+    second: SetPiece_restaurant_windows_3_glow
+  - first:
+      213: 6120641620194360918
+    second: SetPiece_restaurant_windows_4_glow
+  - first:
+      213: 1569988139910910502
+    second: SetPiece_restaurant_windows_5_glow
+  - first:
+      213: 1743735859685797462
+    second: SetPiece_restaurant_windows_6_glow
+  - first:
+      213: 5812354828194010085
+    second: SetPiece_restaurant_windows_7_glow
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SetPiece_restaurant_windows_0_glow
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 665
+        width: 883
+        height: 665
+      alignment: 9
+      pivot: {x: 0.3227633, y: 0.43458647}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63a065073e9f9551419b964dc8136f87
+      internalID: -56585728934617210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_restaurant_windows_1_glow
+      rect:
+        serializedVersion: 2
+        x: 883
+        y: 665
+        width: 883
+        height: 665
+      alignment: 9
+      pivot: {x: 0.34088334, y: 0.3879699}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0adc9bf29ac37896269d696724478ee6
+      internalID: 5048463715480496367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_restaurant_windows_2_glow
+      rect:
+        serializedVersion: 2
+        x: 1766
+        y: 665
+        width: 883
+        height: 665
+      alignment: 9
+      pivot: {x: 0.21177803, y: 0.49924812}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4f229e6ec6d500c1e969daecd36181c
+      internalID: 7053557572158073618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_restaurant_windows_3_glow
+      rect:
+        serializedVersion: 2
+        x: 2649
+        y: 665
+        width: 883
+        height: 665
+      alignment: 9
+      pivot: {x: 0.38278595, y: 0.57443607}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9364a556d72246f443ed730d5b58541
+      internalID: -7968054651759825835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_restaurant_windows_4_glow
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 883
+        height: 665
+      alignment: 9
+      pivot: {x: 0.42242354, y: 0.6766917}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d0a6003d51bd6a1e60c4ec6817739be
+      internalID: 6120641620194360918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_restaurant_windows_5_glow
+      rect:
+        serializedVersion: 2
+        x: 883
+        y: 0
+        width: 883
+        height: 665
+      alignment: 9
+      pivot: {x: 0.6591166, y: 0.54586464}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4977291a4b851d9030c7ab66a7ee89e4
+      internalID: 1569988139910910502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_restaurant_windows_6_glow
+      rect:
+        serializedVersion: 2
+        x: 1766
+        y: 0
+        width: 883
+        height: 665
+      alignment: 9
+      pivot: {x: 0.5186863, y: 0.49924812}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92a9e521ba60a4d3d200a2b3cc988bbd
+      internalID: 1743735859685797462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_restaurant_windows_7_glow
+      rect:
+        serializedVersion: 2
+        x: 2649
+        y: 0
+        width: 883
+        height: 665
+      alignment: 9
+      pivot: {x: 0.56738394, y: 0.30827066}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9d4fea583ab605917e7a3d9ed70907e
+      internalID: 5812354828194010085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 2407e9423483dc0a8393477f5fa5c7c7
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SetPiece_restaurant_windows_0_glow: -56585728934617210
+      SetPiece_restaurant_windows_1_glow: 5048463715480496367
+      SetPiece_restaurant_windows_2_glow: 7053557572158073618
+      SetPiece_restaurant_windows_3_glow: -7968054651759825835
+      SetPiece_restaurant_windows_4_glow: 6120641620194360918
+      SetPiece_restaurant_windows_5_glow: 1569988139910910502
+      SetPiece_restaurant_windows_6_glow: 1743735859685797462
+      SetPiece_restaurant_windows_7_glow: 5812354828194010085
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

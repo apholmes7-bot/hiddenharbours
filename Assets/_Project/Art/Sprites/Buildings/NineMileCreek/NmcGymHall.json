@@ -1,0 +1,180 @@
+{
+ "schema": "nmc-building-art@1",
+ "building": "NmcGymHall",
+ "id": "structure.nmc_gym_hall",
+ "era": "contemporary",
+ "kit": "nmc-trades-kit/nmcGym.js 1.2.0",
+ "lightPass": "nmc-trades-kit/tradeLight.js 1.2.0",
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "dir": 4,
+ "footprintMetres": {
+  "acrossScreen": 16,
+  "deep": 12
+ },
+ "frame": "local x = -(screen right), local y = toward the camera at dir 4; 1 m of local y draws sin 40 = 0.643 units down the screen",
+ "sortPivotYOffsetUnits": -3.857,
+ "sortNote": "YSortSprite.SortPivotYOffset on the Shell: the front wall’s foot, as the greybox shells sort",
+ "sprites": {
+  "exterior": {
+   "file": "NmcGymHall_exterior.png",
+   "sprite": "NmcGymHall_exterior",
+   "w": 545,
+   "h": 409,
+   "pivotPx": [
+    272,
+    246
+   ],
+   "pivotUnity": [
+    0.499,
+    0.399
+   ],
+   "worldUnits": [
+    17.031,
+    12.781
+   ],
+   "doorPx": [
+    272,
+    394.1
+   ],
+   "words": [
+    {
+     "id": "words.nmc_gym",
+     "cornersPx": [
+      [
+       192,
+       283.6
+      ],
+      [
+       352,
+       283.6
+      ],
+      [
+       352,
+       297.8
+      ],
+      [
+       192,
+       297.8
+      ]
+     ]
+    }
+   ],
+   "lightsPx": [
+    {
+     "id": "light.gym_sign_w",
+     "atPx": [
+      220.8,
+      290
+     ],
+     "heightM": 3.76,
+     "castsShadows": true,
+     "fitting": "gooseneck over the wall sign and the door",
+     "kind": "LED",
+     "colour": "#f0f3f7"
+    },
+    {
+     "id": "light.gym_sign_e",
+     "atPx": [
+      323.2,
+      290
+     ],
+     "heightM": 3.76,
+     "castsShadows": true,
+     "fitting": "gooseneck over the wall sign and the door",
+     "kind": "LED",
+     "colour": "#f0f3f7"
+    }
+   ]
+  },
+  "cutaway": {
+   "file": "NmcGymHall_cutaway.png",
+   "sprite": "NmcGymHall_cutaway",
+   "w": 523,
+   "h": 325,
+   "pivotPx": [
+    261,
+    161
+   ],
+   "pivotUnity": [
+    0.499,
+    0.505
+   ],
+   "worldUnits": [
+    16.344,
+    10.156
+   ],
+   "doorPx": [
+    261,
+    309.1
+   ],
+   "words": [],
+   "lightsPx": []
+  }
+ },
+ "doors": [
+  {
+   "id": "front",
+   "wall": "front",
+   "local": [
+    0,
+    6,
+    0
+   ],
+   "width": 2
+  }
+ ],
+ "programme": {
+  "source": "owner ask 2026-11-15 and this pass; docs/world/nmc-gym.md (the hall back-room option)",
+  "floors": 1,
+  "grossM2": 192,
+  "zones": [
+   {
+    "key": "training",
+    "local": {
+     "x": [
+      -8,
+      4
+     ],
+     "y": [
+      -6,
+      6
+     ]
+    },
+    "m2": 144
+   },
+   {
+    "key": "changing",
+    "local": {
+     "x": [
+      4,
+      8
+     ],
+     "y": [
+      -1,
+      6
+     ]
+    },
+    "m2": 28
+   },
+   {
+    "key": "showers",
+    "local": {
+     "x": [
+      4,
+      8
+     ],
+     "y": [
+      -6,
+      -1
+     ]
+    },
+    "m2": 20
+   }
+  ]
+ }
+}
