@@ -1,0 +1,46 @@
+{
+ "schema": "hidden-harbours/yard-and-lane-piece@1",
+ "piece": "mailboxWestCedar",
+ "def": "proppiece.yard_mailbox_west_cedar",
+ "defAsset": "Assets/_Project/Data/PropPieces/YardAndLane/PropPiece_YardLane_mailboxWestCedar.asset",
+ "run": null,
+ "display": "Cedar post box",
+ "family": "mail",
+ "layer": "raised",
+ "ppu": 32,
+ "sprite": {
+  "file": "YardLane_mailboxWestCedar.png",
+  "w": 16,
+  "h": 34,
+  "pivotPx": [
+   8,
+   33
+  ],
+  "pivotUnity": [
+   0.5,
+   0.02941176
+  ]
+ },
+ "sizeMetres": {
+  "east": 0.5,
+  "north": 0.26,
+  "up": 1.44
+ },
+ "anchor": "the post’s foot",
+ "note": "door to the west (a lane on that side)",
+ "opens": null,
+ "units": "plan metres from the ground point: +e east, +n north (a north metre is 0.6428 world units, ADR 0042)",
+ "walk": "solid at the post",
+ "footprint": [
+  {
+   "e0": -0.06,
+   "n0": -0.06,
+   "e1": 0.06,
+   "n1": 0.06
+  }
+ ],
+ "sortLine": "the ground line through the pivot: a figure north of it is drawn behind, south of it in front",
+ "castsShadow": true,
+ "lights": [],
+ "night": "none (no window or lamp)"
+}

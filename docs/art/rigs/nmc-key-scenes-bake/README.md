@@ -24,7 +24,7 @@ node docs/art/rigs/nmc-key-scenes-bake/contact-sheet.cjs
 
 ## Output
 
-`Assets/_Project/Art/Sprites/NineMileCreek/KeyScenes/TownBridge/` (22 sprites for 40 placements) and
+`Assets/_Project/Art/Sprites/NineMileCreek/KeyScenes/TownBridge/` (34 sprites for 52 placements, plus the two approaches) and
 `.../KeyScenes/TheFalls/` (6 sprites for 6 placements). Import settings: PPU 32, point filter, no compression, no
 mipmaps. Each sprite's pivot is the piece's ground point, which is the record's `At`; for a wall or a lamp that stands
 on a bench or a deck the pivot lies below the pixels. Pieces that share a kit piece, a facing and options share one
@@ -39,21 +39,31 @@ Each folder's `<Folder>.bake.json` lists:
 - `gameplay`: per sprite, the kit's own layer, walk, mount, bounds, colliders and anchors at the record's options,
   and the path of the kit's sidecar. For the bridge, `surfaces` gives the deck in map coordinates: one strip to drive
   (the 6.6 m roadway), two to walk (the sidewalks) and two that block (the parapets), all at +6 m. The bridge has no
-  ground collider, because the boardwalks and small craft pass under it.
+  ground collider, because the boardwalks and small craft pass under it. The scene step (21) reads the bridge's deck
+  anchor from here: the bridge sorts from its deck's far edge, so whoever stands on it draws over it, and its parapets
+  become two walk-blocking walls laid against the deck's outside faces (never on the deck the road network makes
+  standable).
+- `approaches`: the road onto the bridge on each bank (kit piece `routeApproach`), below.
 - `otherKits`: the record's pieces that other kits draw (the town dory; the Falls' five rock blocks). Not baked here.
 - `kit` and `bake`: the hashes of the three kit scripts and the sky.
 
 ## Held back
 
-Twelve of the town bridge's 34 pictures are not baked into the game until the kit draws them to the look rules
-(`HELD` in `bake.cjs`). Their rows stay in the record and wait; the placement step reports them as waiting.
+None. `HELD` in `bake.cjs` is empty since kit 1.4.0's redraw: the eleven boardwalk runs lay their boards as long flat
+planks with a joint every six pixels, and their fascia, kerb and rail read as flat faces (no ticks, no lone pixels); the
+river deck's patio bulbs are drawn unlit, because the game lights them. A picture put back on the list keeps its rows
+waiting in the record, and the placement step reports them as waiting.
 
-- The eleven boardwalk runs (`nmc_town_north_00`..`05`, `nmc_town_south_00`..`04`): the deck's board joints break
-  into a grid of short ticks, with lone dark pixels along the fascia and the rail shadow. That reads as dots.
-- The river deck (`nmc_river_deck`): the amber bulbs on its patio strings read lit by day, which is painted light.
-  The strings belong to the game, as the restaurant's do.
+## Approaches
 
-Taking a picture off the list is a kit change plus one re-bake; nothing else moves.
+The bridge's picture is drawn squashed (ADR 0042) while the road network lays Route 91 and the bridge's standable deck in
+plan metres, so the drawn deck stops short of the road's end on each bank (by about 11 m on the south bank, 1.7 m on the
+north). For each bank the bake measures the gap from the drawn deck end to the network's bridge seat
+(`NineMileCreekRoadNetwork.json`, `bridges[].a/b`), and draws the bridge's own deck carried on that far plus 0.5 m, at
+its height and width: `nmc_route91_approach_south` (17.95 m) and `nmc_route91_approach_north` (3.4 m). The manifest's
+`approaches` gives each one's sprite, where it stands, the seat, the drawn deck end, its far end and its top. Scene step
+22 (`NineMileCreekBridgeApproaches`) stands them, sorted from their top edge: the south one in front of the bridge, the
+north one behind it. Walking is unchanged: the network's deck already covers the plan span they are drawn over.
 
 ## Flat tones
 

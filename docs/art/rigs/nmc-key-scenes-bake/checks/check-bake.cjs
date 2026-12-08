@@ -29,8 +29,20 @@ for (const scene of B.SCENES) {
   row(JSON.stringify(M.sprites.map(s => s.sprite)) === JSON.stringify(P.sprites.map(s => s.sprite)) && new Set(M.sprites.map(s => s.guid)).size === M.sprites.length, tag + '.sprites', M.sprites.length + ' sprites, unique names and guids');
   row(M.placements.every(q => M.sprites.some(s => s.sprite === q.sprite && s.usedBy.includes(q.id))), tag + '.used', 'every placement names a sprite that names it back');
   row(M.placements.every(q => q.lightsJson ? ['sodium', 'incandescent'].includes(q.lampKind) && /^#[0-9a-f]{6}$/.test(q.lampColour) && ['rustic', 'mid', 'contemporary'].includes(q.era) : !q.lampKind && !q.era), tag + '.lamps', M.placements.filter(q => q.lightsJson).length + ' lit placements carry a lamp kind, a cast colour and an era; nothing is painted lit');
-  const files = fs.readdirSync(dir).sort(), want = M.sprites.flatMap(s => [s.file, s.file + '.meta']).concat([scene.folder + '.bake.json', scene.folder + '.bake.json.meta']).sort();
-  row(JSON.stringify(files) === JSON.stringify(want), tag + '.files', 'the folder holds the manifest, the sprites and their metas, nothing else');
+  const drawn = (M.approaches || []).filter(a => !a.meets);
+  const files = fs.readdirSync(dir).sort(), want = M.sprites.concat(drawn).flatMap(s => [s.file, s.file + '.meta']).concat([scene.folder + '.bake.json', scene.folder + '.bake.json.meta']).sort();
+  row(JSON.stringify(files) === JSON.stringify(want), tag + '.files', 'the folder holds the manifest, the sprites, the approaches and their metas, nothing else');
+  // the approaches: re-measured against the network's seats and re-drawn, held to the same look rules as every sprite
+  { const A = B.approaches(SP, scene, P), bad = [];
+    if (JSON.stringify(A.map(a => a.id)) !== JSON.stringify((M.approaches || []).map(a => a.id))) bad.push('ids');
+    for (const a of A) { const m = (M.approaches || []).find(q => q.id === a.id); if (!m || m.meets !== a.meets) { bad.push(a.id); continue; } if (a.meets) continue;
+      const b = B.bakeSprite(ctx, a.piece, a.dir, a.opts), f = B.readPng(fs.readFileSync(path.join(dir, m.file))), asset = M.folder + '/' + m.file;
+      let soft = 0, key = 0; for (let i = 0; i < f.w * f.h; i++) { const al = f.rgba[i * 4 + 3]; if (al !== 0 && al !== 255) soft++; if (al && B.KEYLINES.includes(hex(f, i))) key++; }
+      if (B.sha(Buffer.from(b.rgba)) !== m.rgbaSha256 || B.sha(Buffer.from(f.rgba)) !== m.rgbaSha256 || b.px !== m.pivotX || b.py !== m.pivotY || m.optionsJson !== JSON.stringify(a.opts)
+        || m.atX !== a.at[0] || m.atY !== a.at[1] || m.seatY !== a.seat[1] || m.farEdgeY !== a.farY || m.deckEdgeY !== a.edgeY || soft || key || b.specks
+        || fs.readFileSync(path.join(dir, m.file + '.meta'), 'utf8') !== B.spriteMeta(asset, m.sprite, m.w, m.h, m.pivotX / m.w, (m.h - m.pivotY) / m.h)
+        || a.side * (a.farY - a.seat[1]) < 0) bad.push(a.id); }
+    row(!bad.length, tag + '.approaches', bad.length ? bad.join(' ') : drawn.length + ' approach(es) drawn from the bridge’s drawn deck end past the network’s seat, ringless, flat, unlit, repeatable'); }
   const fails = { png: [], repeat: [], meta: [], alpha: [], keyline: [], specks: [], pivot: [], sidecar: [] };
   for (let k = 0; k < M.sprites.length; k++) { const s = M.sprites[k], p = P.sprites[k], b = B.bakeSprite(ctx, p.piece, p.dir, p.opts), f = B.readPng(fs.readFileSync(path.join(dir, s.file)));
     if (f.w !== s.w || f.h !== s.h || B.sha(Buffer.from(f.rgba)) !== s.rgbaSha256) fails.png.push(s.sprite);
