@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f54899a1b1f36945962af0d3e6db371, type: 3}
+  m_Name: PropPiece_YardLane_picketPostBay
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.PropPieceDef
+  Id: proppiece.yard_picket_fence_post_bay
+  DisplayName: White picket fence
+  Layer: raised
+  Sprites:
+  - {fileID: 4344000126745845983, guid: cb05c86277879e8ac60b7e47bc2ee8ea, type: 3}
+  - {fileID: 2158849127936660848, guid: fde70a98e5eff713834d14ccab75d658, type: 3}
+  DirectionStepDegrees: 90
+  PlanLengthMetres: 1
+  HeightMetres: 1.1
+  RunColliderThicknessMetres: 0.15
+  Colliders: []
+  CastsShadow: 0

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f54899a1b1f36945962af0d3e6db371, type: 3}
+  m_Name: PropPiece_YardLane_flagPath
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.PropPieceDef
+  Id: proppiece.yard_flagstone_path
+  DisplayName: Flagstone path
+  Layer: floor
+  Sprites:
+  - {fileID: -6067742180476089336, guid: d5b8321833f4139f6727c139fe451b72, type: 3}
+  - {fileID: -6045475688617167482, guid: e146a0053cfbb922b2d8189baf8072dd, type: 3}
+  DirectionStepDegrees: 90
+  PlanLengthMetres: 1
+  HeightMetres: 0
+  RunColliderThicknessMetres: 0
+  Colliders: []
+  CastsShadow: 0

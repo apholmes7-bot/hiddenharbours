@@ -347,6 +347,28 @@ is already tight (ADR 0032).
 weather`), so at sunset the alpha reaches 0, the renderer is disabled, and both arms are the same frame.
 The lamps and their shadows are not touched by any of this.
 
+### 5.6 A prop sits on the ground — the contact shade (`ContactShade`)
+
+The sun's cast silhouette at noon is a short stub that runs NORTH, behind its caster, where the prop's own
+picture hides it; the ground-contact pool (§5.3) is only for casters over 3 m. So a crate, a tote or a
+keel-up dory on grass had nothing dark where it meets the ground and read as hovering. `ContactShade` is
+that missing term: sky occlusion under and just beside a footprint.
+
+- **Opt in:** add `ContactShade` to the prop. Footprint, first that applies: the authored
+  `FootprintSize`/`FootprintCentre` (drawn units, prop-local; a bake fills them from its sidecar with
+  `ContactShadeMath.FootprintFromGroundPolygon`), else the prop's own `Collider2D`, else its drawn width at
+  the profile's fallback depth, centred on its pivot. Per prop: `Roundness` (0 square, 1 rounded ends) and `Weight` (lower for a
+  thing on legs).
+- **Look:** `Resources/ContactShadeProfile.asset` — core alpha, colour, ambient floor (what is left at
+  night / full overcast: the shade is scaled by `lerp(floor, 1, _ShadowStrength)`), number of flat tones,
+  rim spread in art pixels, a whole-pixel shift away from a low sun. Every shaded cell is one art pixel on
+  the 32 PPU grid (the shader evaluates the shape at the art pixel's centre), tones are flat, nothing is
+  dithered, and it is drawn on the ground only, never on the prop.
+- **Sorting and cost:** one fixed rung, `SortingBands.ContactShade` (= `DecorFloor + 1`): over terrain,
+  wharf deck, interior floors and floor pieces; under every Y-sorted sprite, figure and hull. One shared
+  material, one shared quad texture, no property block (size from derivatives, per-prop dials as the
+  renderer colour), so all shades batch; no per-frame script work for a static prop.
+
 ## 6. Night lights — additive 2D lights + the boat spotlight — SHIPPED (ADR 0016)
 
 The multiply overlay darkens uniformly; it cannot by itself let a lantern/boat-light punch a bright hole in

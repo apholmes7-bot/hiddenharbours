@@ -105,6 +105,11 @@ namespace HiddenHarbours.Tests.EditMode
                 "underneath the planks they are standing on.");
             Assert.AreEqual(SortingBands.WharfDeckMax, SortingBands.InteriorFloor,
                 "an interior floor and the deck's near row both sit one below the decor band, by design.");
+            Assert.Less(SortingBands.DecorFloor, SortingBands.ContactShade,
+                "a prop's contact shade lies OVER the flat floor pieces at the decor floor.");
+            Assert.Less(SortingBands.ContactShade,
+                SortingBands.DecorBase - (int)((SortingBands.DecorHalfExtentMetres - 1) * SortingBands.OrdersPerMetre),
+                "the contact shade must sit under every Y-sorted sprite of a region that fits in the band.");
             Assert.Less(SortingBands.DecorFloor, SortingBands.DecorCeiling, "the decor band is inverted");
             Assert.Less(SortingBands.DecorCeiling, SortingBands.AboveDecor,
                 "AboveDecor is what the ropes and the rain use to clear ALL decor whatever its Y — it must " +

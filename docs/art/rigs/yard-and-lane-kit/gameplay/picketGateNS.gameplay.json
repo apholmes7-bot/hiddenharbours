@@ -1,0 +1,39 @@
+{
+ "schema": "hidden-harbours/yard-and-lane-piece@1",
+ "piece": "picketGateNS",
+ "def": "proppiece.yard_picket_gate",
+ "defAsset": "Assets/_Project/Data/PropPieces/YardAndLane/PropPiece_YardLane_picketGate.asset",
+ "run": "ns",
+ "display": "White picket gate",
+ "family": "picket",
+ "layer": "raised",
+ "ppu": 32,
+ "sprite": {
+  "file": "YardLane_picketGateNS.png",
+  "w": 6,
+  "h": 39,
+  "pivotPx": [
+   2,
+   33
+  ],
+  "pivotUnity": [
+   0.33333333,
+   0.15384615
+  ]
+ },
+ "sizeMetres": {
+  "east": 0.08,
+  "north": 0.92,
+  "up": 1.11
+ },
+ "anchor": "the leaf’s middle on the fence line, at the ground (stands upright, seen end on: a strip a few pixels wide)",
+ "note": null,
+ "opens": null,
+ "units": "plan metres from the ground point: +e east, +n north (a north metre is 0.6428 world units, ADR 0042)",
+ "walk": "open (a gate: a walker passes when it stands open)",
+ "footprint": [],
+ "sortLine": "the ground line through the pivot: a figure north of it is drawn behind, south of it in front",
+ "castsShadow": false,
+ "lights": [],
+ "night": "none (no window or lamp)"
+}

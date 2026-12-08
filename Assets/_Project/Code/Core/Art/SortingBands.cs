@@ -78,6 +78,20 @@ namespace HiddenHarbours.Core
         public const int DecorFloor = 2;
 
         /// <summary>
+        /// The CONTACT SHADE under a ground prop (<c>ContactShade</c>, Art): the soft dark patch where a
+        /// crate, a tote or a keel-up dory meets the ground. One rung over <see cref="DecorFloor"/>, which the
+        /// flat floor pieces (yard patches, key-scene pads) already use, so the shade lies on them, on the
+        /// wharf deck and on the terrain, and under every standing sprite, figure and hull.
+        ///
+        /// <para>It is a rung INSIDE the band on purpose: there is no integer between
+        /// <see cref="WharfDeckMax"/> and <see cref="DecorFloor"/>. Y-sorted decor reaches this order only
+        /// north of <c>DecorHalfExtentMetres − 1 / OrdersPerMetre</c> (299.75 m), which no region does
+        /// (<c>SortingBandsTests</c> keeps every region inside ±300 m). One fixed order for every shade is
+        /// also what lets all of them draw in one batch.</para>
+        /// </summary>
+        public const int ContactShade = DecorFloor + 1;
+
+        /// <summary>
         /// Sorting-order steps per world metre of Y — a depth step every 0.25 m. Unchanged by the re-base:
         /// it is the FEEL of the layering (how far you must walk before you pass behind something), and the
         /// defect was never resolution, only reach.

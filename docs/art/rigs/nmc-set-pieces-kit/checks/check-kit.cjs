@@ -31,11 +31,11 @@ const SIDECAR_STAMPS = {
 };
 const LF_ONLY = ['creekDock', 'gullySteps'];
 const POLYGON_PINS = {
-  guardRail: { id: 'prop.nmc_guard_rail', line: 884, scene: 'keyscene.nmc_the_falls' },
-  signBoard: { id: 'prop.nmc_sign_board', line: 896, scene: 'keyscene.nmc_the_falls' },
-  barStake: { id: 'prop.nmc_bar_stake', line: 919, scene: 'keyscene.nmc_landing' },
-  lifeRingPost: { id: 'prop.nmc_life_ring', line: 925, scene: 'keyscene.nmc_landing' },
-  sitePost: { id: 'prop.nmc_site_post', line: 969, scene: 'keyscene.nmc_campground' },
+  guardRail: { id: 'prop.nmc_guard_rail', line: 921, scene: 'keyscene.nmc_the_falls' },
+  signBoard: { id: 'prop.nmc_sign_board', line: 933, scene: 'keyscene.nmc_the_falls' },
+  barStake: { id: 'prop.nmc_bar_stake', line: 956, scene: 'keyscene.nmc_landing' },
+  lifeRingPost: { id: 'prop.nmc_life_ring', line: 962, scene: 'keyscene.nmc_landing' },
+  sitePost: { id: 'prop.nmc_site_post', line: 1006, scene: 'keyscene.nmc_campground' },
 };
 const sourceLines = fs.readFileSync(path.join(KIT, 'nmcSetPieces.js'), 'utf8').split(/\r?\n/);
 row(Object.keys(POLYGON_PINS).sort().join(',') === 'barStake,guardRail,lifeRingPost,signBoard,sitePost',

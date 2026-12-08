@@ -80,6 +80,25 @@ namespace HiddenHarbours.App.Editor
             /// <summary>The deck you stand on, in world metres: its seats' line at the bridge's width, squared to the
             /// axes (the StandablePlatform's footprint).</summary>
             public Rect Footprint;
+
+            /// <summary>Where water runs under the deck at spring high water, as stretches of the route's s
+            /// (<c>measures.water</c>); empty when the network measured none.</summary>
+            public List<Vector2> WaterS = new List<Vector2>();
+
+            /// <summary>The water stretches as world y ranges (x the lower, y the upper), read along the line from
+            /// seat <see cref="A"/> (at <see cref="StartS"/>) to seat <see cref="B"/> (at <see cref="EndS"/>).</summary>
+            public List<Vector2> WaterY()
+            {
+                var spans = new List<Vector2>();
+                float len = EndS - StartS;
+                if (Mathf.Abs(len) < 1e-4f) return spans;
+                foreach (Vector2 w in WaterS)
+                {
+                    float y0 = Mathf.Lerp(A.y, B.y, (w.x - StartS) / len), y1 = Mathf.Lerp(A.y, B.y, (w.y - StartS) / len);
+                    spans.Add(new Vector2(Mathf.Min(y0, y1), Mathf.Max(y0, y1)));
+                }
+                return spans;
+            }
         }
 
         /// <summary>
@@ -176,6 +195,19 @@ namespace HiddenHarbours.App.Editor
 
         /// <summary>The network, read once per domain. <paramref name="root"/> is the project folder (the editor's
         /// working directory when omitted).</summary>
+        static List<Vector2> WaterOf(object bridge)
+        {
+            var spans = new List<Vector2>();
+            var measures = MiniJson.Dict(bridge, "measures");
+            if (measures == null) return spans;
+            foreach (object w in MiniJson.List(measures, "water") ?? new List<object>())
+            {
+                var p = Point(w as List<object>);
+                spans.Add(p);
+            }
+            return spans;
+        }
+
         public static Network Load(string root = null)
         {
             if (_cached != null && root == null) return _cached;
@@ -202,6 +234,7 @@ namespace HiddenHarbours.App.Editor
                     A = Point(MiniJson.List(o, "a")),
                     B = Point(MiniJson.List(o, "b")),
                     Footprint = Box(MiniJson.Dict(o, "footprint")),
+                    WaterS = WaterOf(o),
                 });
 
             foreach (object o in MiniJson.List(json, "clearances"))
