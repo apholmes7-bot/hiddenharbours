@@ -1,0 +1,38 @@
+{
+ "schema": "hidden-harbours/yard-and-lane-piece@1",
+ "piece": "laneEndN",
+ "def": "proppiece.yard_gravel_lane_end_n",
+ "defAsset": "Assets/_Project/Data/PropPieces/YardAndLane/PropPiece_YardLane_laneEndN.asset",
+ "run": null,
+ "family": "lane",
+ "layer": "floor",
+ "ppu": 32,
+ "sprite": {
+  "file": "YardLane_laneEndN.png",
+  "w": 96,
+  "h": 62,
+  "pivotPx": [
+   48,
+   31
+  ],
+  "pivotUnity": [
+   0.5,
+   0.5
+  ]
+ },
+ "sizeMetres": {
+  "east": 3,
+  "north": 3,
+  "up": 0
+ },
+ "anchor": "the junction’s centre on the ground (where the centre lines meet)",
+ "note": "opens south",
+ "opens": "S",
+ "units": "plan metres from the ground point: +e east, +n north (a north metre is 0.6428 world units, ADR 0042)",
+ "walk": "floor",
+ "footprint": [],
+ "sortLine": "none: a floor piece lies under every figure and is walked on",
+ "castsShadow": false,
+ "lights": [],
+ "night": "none (no window or lamp)"
+}

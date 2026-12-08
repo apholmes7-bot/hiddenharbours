@@ -29,20 +29,17 @@ const LAMPS = [
 ];
 // Pictures held back until the kit draws them to the look rules. The bake writes no sprite and no placement for them; the
 // manifest lists them under `held` with the reason and the ids that wait, and the scene step leaves those rows waiting.
-const HELD = {
-  nmc_town_north_00: 'the boardwalk deck: its board joints break into a grid of short ticks and lone dark pixels along the fascia and the rail shadow (dots)',
-  nmc_town_north_01: 'the boardwalk deck: its board joints break into a grid of short ticks and lone dark pixels along the fascia and the rail shadow (dots)',
-  nmc_town_north_02: 'the boardwalk deck: its board joints break into a grid of short ticks and lone dark pixels along the fascia and the rail shadow (dots)',
-  nmc_town_north_03: 'the boardwalk deck: its board joints break into a grid of short ticks and lone dark pixels along the fascia and the rail shadow (dots)',
-  nmc_town_north_04: 'the boardwalk deck: its board joints break into a grid of short ticks and lone dark pixels along the fascia and the rail shadow (dots)',
-  nmc_town_north_05: 'the boardwalk deck: its board joints break into a grid of short ticks and lone dark pixels along the fascia and the rail shadow (dots)',
-  nmc_town_south_00: 'the boardwalk deck: its board joints break into a grid of short ticks and lone dark pixels along the fascia and the rail shadow (dots)',
-  nmc_town_south_01: 'the boardwalk deck: its board joints break into a grid of short ticks and lone dark pixels along the fascia and the rail shadow (dots)',
-  nmc_town_south_02: 'the boardwalk deck: its board joints break into a grid of short ticks and lone dark pixels along the fascia and the rail shadow (dots)',
-  nmc_town_south_03: 'the boardwalk deck: its board joints break into a grid of short ticks and lone dark pixels along the fascia and the rail shadow (dots)',
-  nmc_town_south_04: 'the boardwalk deck: its board joints break into a grid of short ticks and lone dark pixels along the fascia and the rail shadow (dots)',
-  nmc_river_deck: 'the amber bulbs on the patio strings read lit by day (painted light); the strings belong to the game, as the restaurant’s do',
-};
+// 1.4.0 empties it: the boardwalks lay their boards as long flat planks with a joint every six pixels (no ticks), their
+// fascia, kerb and rail read as flat faces, and the river deck's patio bulbs are drawn unlit (the game lights them).
+const HELD = {};
+// The road to the river bridge on each bank. The bridge's picture is drawn squashed (ADR 0042: a plan metre north is
+// sin 40 of a metre up the screen) while the road network lays the road in plan metres, so the drawn deck ends short of
+// where the road ends on both banks. An approach is the bridge's own deck carried on from its drawn end to the road's end
+// (the network's bridge seat), at the deck's height and width, overlapping the road by OVERLAP_M so no ground shows.
+const NETWORK = 'Assets/_Project/Data/Terrain/NineMileCreekRoads/NineMileCreekRoadNetwork.json';
+const APPROACHES = [{ scene: 'town_bridge', of: 'structure.nmc_route91_bridge', bridge: 'bridge.nmc_route91_river', piece: 'routeApproach',
+  ends: [{ id: 'structure.nmc_route91_approach_south', side: -1 }, { id: 'structure.nmc_route91_approach_north', side: 1 }] }];
+const OVERLAP_M = 0.5, LEN_STEP_M = 0.05, MIN_LEN_M = 0.5;
 const KEYLINES = ['#1a1c22', '#101d21'];               // the retired outline colour and the kit's own keyline (ADR 0031)
 
 const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
@@ -143,6 +140,26 @@ function spriteMeta(assetPath, sprite, w, h, pvx, pvy) {
 const textMeta = (assetPath) => ['fileFormatVersion: 2', 'guid: ' + idHex(assetPath), 'TextScriptImporter:', '  externalObjects: {}', '  userData: ', '  assetBundleName: ', '  assetBundleVariant: ', ''].join('\n');
 const folderMeta = (assetPath) => ['fileFormatVersion: 2', 'guid: ' + idHex(assetPath), 'folderAsset: yes', 'DefaultImporter:', '  externalObjects: {}', '  userData: ', '  assetBundleName: ', '  assetBundleVariant: ', ''].join('\n');
 
+// ---- the approaches of a scene: where each stands, how long, against the network's road ends. Pure (no render).
+function approaches(SP, scene, P) {
+  const spec = APPROACHES.find(a => a.scene === scene.suffix); if (!spec) return [];
+  const br = P.mine.find(p => p.id === spec.of); if (!br) throw new Error(spec.of + ': the bridge the approaches meet is not baked');
+  if (br.Dir % 8 !== 0) throw new Error(spec.of + ': an approach is laid square to the map (rig dir 0); this bridge is turned');
+  const net = JSON.parse(fs.readFileSync(path.join(ROOT, NETWORK), 'utf8')), nb = net.bridges.find(b => b.id === spec.bridge);
+  if (!nb) throw new Error(NETWORK + ': no ' + spec.bridge);
+  const B = SP.basis(0), d = SP.gameplay(br.Piece, br.opts).anchors.deck, road = d.roadway[1] - d.roadway[0], width = d.box[1] - d.box[0];
+  return spec.ends.map(e => {
+    const seat = [nb.a, nb.b].sort((u, v) => e.side * (v[1] - u[1]))[0];          // the seat on this bank: north is the larger y
+    const groundY = br.At[1] + (e.side > 0 ? d.box[3] : d.box[2]) * B.se, edgeY = groundY + d.z * B.ce;
+    const need = e.side * ((seat[1] + e.side * OVERLAP_M) - edgeY) / B.se;          // plan metres from the drawn deck end past the road end
+    const len = Math.ceil(need / LEN_STEP_M - 1e-9) * LEN_STEP_M;
+    if (len < MIN_LEN_M) return { id: e.id, side: e.side, meets: true, seat, edgeY: +edgeY.toFixed(3) };
+    const opts = { len: +len.toFixed(2), toward: -e.side, width, deck: d.z, road };
+    return { id: e.id, side: e.side, meets: false, of: spec.of, bridge: spec.bridge, piece: spec.piece, dir: 0, opts,
+      at: [br.At[0], +groundY.toFixed(3)], seat, edgeY: +edgeY.toFixed(3), farY: +(edgeY + e.side * opts.len * B.se).toFixed(3) };
+  });
+}
+
 // ---- a scene's plan: which sprites, who uses each. Pure (no render), so the check and the sheets share it.
 const tail = (id) => id.replace(/^[a-z]+\./, '');
 function plan(scene) {
@@ -177,7 +194,7 @@ function bakeScene(ctx, scene, outRoot, log) {
   const manifest = { schema: SCHEMA, scene: P.rec.id, record: P.recordPath, recordSource: P.rec.source, recordPlaced: P.rec.placed,
     kit: { folder: 'docs/art/rigs/nmc-set-pieces-kit', global: 'NmcSetPieces', version: SP.VERSION, scripts: SCRIPTS.map(f => ({ path: f, sha256Lf: shaLf(path.join(KIT, f)) })) },
     bake: { sky: SKY, lit: 0, outline: false, ppu: PPU, elevationDeg: 40 },
-    folder, held: P.held, sprites: [], placements: [], gameplay: [], otherKits: P.others.map(p => ({ id: p.id, kit: p.Kit, piece: p.Piece })) };
+    folder, held: P.held, sprites: [], placements: [], gameplay: [], approaches: [], otherKits: P.others.map(p => ({ id: p.id, kit: p.Kit, piece: p.Piece })) };
   for (const s of P.sprites) {
     const b = bakeSprite(ctx, s.piece, s.dir, s.opts), file = s.sprite + '.png', asset = folder + '/' + file, g = SP.gameplay(s.piece, s.opts);
     fs.writeFileSync(path.join(dir, file), png(b.w, b.h, b.rgba));
@@ -190,6 +207,17 @@ function bakeScene(ctx, scene, outRoot, log) {
     if (log) log(P.rec.id + '  ' + file + '  ' + b.w + 'x' + b.h + '  pivot ' + b.px + ',' + b.py + '  used by ' + s.usedBy.length);
   }
   manifest.placements.sort((a, b) => P.mine.findIndex(p => p.id === a.id) - P.mine.findIndex(p => p.id === b.id));
+  // the approaches: a sprite each, placed by their own scene step (22), never by the record (they are not its rows)
+  for (const a of approaches(SP, scene, P)) {
+    if (a.meets) { manifest.approaches.push({ id: a.id, meets: true, seatX: a.seat[0], seatY: a.seat[1], deckEdgeY: a.edgeY }); continue; }
+    const name = tail(a.id), b = bakeSprite(ctx, a.piece, a.dir, a.opts), file = name + '.png', asset = folder + '/' + file;
+    fs.writeFileSync(path.join(dir, file), png(b.w, b.h, b.rgba));
+    fs.writeFileSync(path.join(dir, file + '.meta'), spriteMeta(asset, name, b.w, b.h, b.px / b.w, (b.h - b.py) / b.h));
+    manifest.approaches.push({ id: a.id, meets: false, of: a.of, bridge: a.bridge, sprite: name, file, guid: idHex(asset), spriteFileId: idInt(asset + '#sprite'), piece: a.piece, dir: a.dir,
+      optionsJson: JSON.stringify(a.opts), w: b.w, h: b.h, pivotX: b.px, pivotY: b.py, rgbaSha256: sha(Buffer.from(b.rgba)),
+      atX: a.at[0], atY: a.at[1], seatX: a.seat[0], seatY: a.seat[1], deckEdgeY: a.edgeY, farEdgeY: a.farY, topY: +(a.at[1] + b.py / PPU).toFixed(4) });
+    if (log) log(P.rec.id + '  ' + file + '  ' + b.w + 'x' + b.h + '  approach ' + a.opts.len + ' m');
+  }
   const mf = scene.folder + '.bake.json';
   fs.writeFileSync(path.join(dir, mf), JSON.stringify(manifest, null, 1) + '\n');
   fs.writeFileSync(path.join(dir, mf + '.meta'), textMeta(folder + '/' + mf));
@@ -203,4 +231,4 @@ if (require.main === module) {
   for (const scene of SCENES) { const m = bakeScene(ctx, scene, outRoot, console.log); console.log('WROTE ' + m.folder + ': ' + m.sprites.length + ' sprites for ' + m.placements.length + ' placements'); }
   console.log('DONE in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s');
 }
-module.exports = { HELD, LAMPS, ROOT, KIT, ART, RECORDS, SCENES, SCRIPTS, SKY, PPU, SCHEMA, KEYLINES, WATER_MATERIALS, load, plan, bakeSprite, bakeScene, readRecord, png, readPng, sha, shaLf, spriteMeta, idHex, idInt };
+module.exports = { HELD, APPROACHES, NETWORK, OVERLAP_M, approaches, LAMPS, ROOT, KIT, ART, RECORDS, SCENES, SCRIPTS, SKY, PPU, SCHEMA, KEYLINES, WATER_MATERIALS, load, plan, bakeSprite, bakeScene, readRecord, png, readPng, sha, shaLf, spriteMeta, idHex, idInt };

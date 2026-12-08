@@ -77,6 +77,8 @@
     foam: ['#6f8c93', '#8eaeb4', '#b0cccf', '#cfe2e2', '#e6f1ef', '#f6fbfa'],
     waterLip: ['#2d4a52', '#3a5c63', '#4a6f75', '#5d8387', '#739799', '#8aabab'],
     charcoal: ['#141312', '#1d1b19', '#272421', '#322e2a', '#3e3934', '#4b453f'],
+    // 1.4.0, the key scenes' redraw: string-light glass by day, unlit (the game lights it after dark)
+    bulbOff: ['#33312c', '#45423b', '#58544b', '#6b665b', '#7d776a', '#8e8879'],
     flame: ['#7a2a06', '#a83c08', '#d2590d', '#ec7e1c', '#f7a53a', '#fcd070'],
     redstone: ['#3f2319', '#57301f', '#6d3f2c', '#8a4f36', '#a86444', '#c07a57'],
     redstoneWet: ['#28150f', '#391f16', '#4c2a1e', '#623727', '#784532', '#8e5540'],
@@ -85,7 +87,9 @@
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
   // ---- geometry helpers (the St Peters kit's, verbatim in behaviour) ---------------------------------------------------------
   function F(out, v, mat, b, tag, em, tx) { const f = { v, mat, b: b || 0, db: 0, tag: tag || null, em: em || null }; if (tx) { f.uv = tx.uv; f.tex = tx.tex; } out.push(f); }
-  const coursesEvery = (px) => { const c = px / (PPU * SE); return (u, v) => ((v / c) % 1 + 1) % 1 < 1 / px ? -1 : 0; }, TEX = {
+  const coursesEvery = (px) => { const c = px / (PPU * SE); return (u, v) => ((v / c) % 1 + 1) % 1 < 1 / px ? -1 : 0; },
+    jointsEvery = (px) => { const c = px / PPU; return (u) => ((u / c) % 1 + 1) % 1 < 1 / px ? -1 : 0; }, TEX = {
+    plankJoints: jointsEvery(6),   // 1.4.0: a town boardwalk's planks, seen from above: a joint one pixel wide every 6 pixels along the run, unbroken across the deck
     hribs: (u, v) => ((v / 0.115) % 1 + 1) % 1 < 0.3 ? -1 : 0,                       // aluminium siding, horizontal
     ribs: (u) => ((u / 0.16) % 1 + 1) % 1 < 0.45 ? 0 : -1,
     boards: (u, v) => ((v / 0.2) % 1 + 1) % 1 < 0.16 ? -1 : 0,
@@ -565,9 +569,10 @@
     stick(out, [tx, ty, z + 0.76], [tx, ty, z + 2.5], 0.04, 'trim', tag + '.umbrella.pole'); const R = 1.25, zr = z + 2.08, za = z + 2.52;
     for (let s = 0; s < 8; s++) { const a0 = (s / 8) * 2 * Math.PI, a1 = ((s + 1) / 8) * 2 * Math.PI; F(out, [[tx + R * Math.cos(a0), ty + R * Math.sin(a0), zr], [tx + R * Math.cos(a1), ty + R * Math.sin(a1), zr], [tx, ty, za]], s % 2 ? m : 'trim', 0.1 + 0.06 * Math.cos(a0 + 2.4), tag + '.umbrella'); } }
   // a string of lights from A to B (plan points, top z at each end), sagging; bulbs glow with o.lit
-  function lightString(out, A, B, za, zb, n, sag, tag) { let prev = null;
+  // (bulb: the glass's ramp; 'amber' by default, 'bulbOff' where the day picture must show the glass unlit and the game lights it)
+  function lightString(out, A, B, za, zb, n, sag, tag, bulb) { let prev = null;
     for (let k = 0; k <= n; k++) { const t = k / n, x = A[0] + (B[0] - A[0]) * t, y = A[1] + (B[1] - A[1]) * t, z = za + (zb - za) * t - sag * Math.sin(Math.PI * t);
-      if (k && k < n) box(out, x - 0.045, x + 0.045, y - 0.045, y + 0.045, z - 0.11, z - 0.03, 'amber', tag + '.bulb', { em: 'lamp' });
+      if (k && k < n) box(out, x - 0.045, x + 0.045, y - 0.045, y + 0.045, z - 0.11, z - 0.03, bulb || 'amber', tag + '.bulb', { em: 'lamp' });
       if (prev) stick(out, prev, [x, y, z], 0.012, 'cast', tag + '.wire'); prev = [x, y, z]; } }
 
   /* THE ROUTE 91 BRIDGE (structure.nmc_route91_bridge) — the owner's commission of 08-20: the bridge where the through road
@@ -587,7 +592,7 @@
       box(out, -hw, hw, -hL, hL, D - 0.27, D - 0.02, 'conc', 'deck.slab', { noTop: true });
       for (const x of [-hw + 0.25, -2.4, 0, 2.4, hw - 0.25]) box(out, x - 0.18, x + 0.18, -hL, hL, S, D - 0.27, 'railGreen', 'deck.girder', { noTop: true });
       // the roadway: asphalt, a double yellow centre line, white edge lines
-      F(out, [[-hr, -hL, D], [hr, -hL, D], [hr, hL, D], [-hr, hL, D]], 'asphalt', 0.1, 'deck.road');
+      F(out, [[-hr, -hL, D], [hr, -hL, D], [hr, hL, D], [-hr, hL, D]], 'asphalt', -1, 'deck.road');
       for (const x of [-0.17, 0.07]) F(out, [[x, -hL, D + 0.004], [x + 0.1, -hL, D + 0.004], [x + 0.1, hL, D + 0.004], [x, hL, D + 0.004]], 'lineY', 0.12, 'deck.centreLine');
       for (const a of [-hr + 0.15, hr - 0.27]) F(out, [[a, -hL, D + 0.004], [a + 0.12, -hL, D + 0.004], [a + 0.12, hL, D + 0.004], [a, hL, D + 0.004]], 'lineW', 0.12, 'deck.edgeLine');
       for (const s of [-1, 1]) {
@@ -625,7 +630,7 @@
         if (o.gauge) { const gx0 = pl - 0.62, gx1 = pl - 0.34, gy = yp - pt - 0.012, z0 = 0.0, z1 = capZ - 0.42; panelY(out, gy, -1, gx0, gx1, z0, z1, 'lineW', 0.2, 'gauge.nmc_bridge_clearance');
           for (let z = z0 + 0.5; z < z1; z += 0.5) panelY(out, gy - 0.004, -1, gx0 + ((Math.round(z * 2) % 2) ? 0.12 : 0), gx1, z - 0.025, z + 0.025, 'cast', 0, 'gauge.tick'); } }
       // the abutments, under the deck's ends
-      for (const sy of [-1, 1]) boxT(out, -hw - 0.7, hw + 0.7, sy < 0 ? -hL - 1.2 : hL, sy < 0 ? -hL : hL + 1.2, 2.2, D - 0.27, 'granite', 'abutment.' + (sy < 0 ? 'S' : 'N'), 'ashlar');
+      for (const sy of [-1, 1]) boxT(out, -hw - 0.7, hw + 0.7, sy < 0 ? -hL : hL - 1.2, sy < 0 ? -hL + 1.2 : hL, 2.2, D - 0.27, 'granite', 'abutment.' + (sy < 0 ? 'S' : 'N'), 'ashlar');   // under the deck's ends, not past them: past the north end it drew a course across the road
       const ys = [-hL].concat(o.piers, [hL]), SP = []; for (let k = 0; k + 1 < ys.length; k++) SP.push({ from: ys[k], to: ys[k + 1], clearM: +(ys[k + 1] - ys[k] - (k > 0 ? pt : 0) - (k + 2 < ys.length ? pt : 0)).toFixed(2) });
       return { faces: out, mats: mats(['conc', 'railGreen', 'asphalt', 'lineY', 'lineW', 'granite', 'graniteWet', 'brick', 'cast', 'lampW', 'bronze', 'leaf', 'flowerR', 'flowerY']),
         anchors: { deck: { z: D, box: [-hw, hw, -hL, hL], roadway: [-hr, hr], sidewalks: [[-pw, -kb], [kb, pw]], note: 'the roadway carries Route 91; the sidewalks are walkable; the parapets block' },
@@ -637,6 +642,37 @@
       boats: 'small craft pass under the middle span; the end spans cover the town boardwalks (2.3 m over their +3.0 decks)', drive: 'Route 91 (road.nmc.route_91) on the roadway', walk: 'both sidewalks; the parapets and railings block',
       lamps: 'four standards over the piers, two lanterns each, and a lantern on each newel, lit dusk to dawn' } }),
     notes: 'Stand it at dir 0 with z 0 at the bridge\u2019s centre on Route 91 (-176.8, 205): local +y is north. The names on the plates are the owner\u2019s (words.nmc_bridge_name, words.nmc_bridge_year), blank in pictures.',
+  };
+
+  /* THE ROUTE 91 BRIDGE'S APPROACH (structure.nmc_route91_approach) — 1.4.0: the bridge's own roadway carried on from a deck
+     end over the bank to where the road on the ground takes over: the same asphalt, paint, granite kerbs, brick walks and parapet
+     with its railing as the deck, at the deck's height, with no slab face (the bank is under it) and a low granite post where the
+     parapet ends. Local +y runs toward the bridge (o.toward +1, the default) or away from it (-1); the approach runs from local
+     y = 0 (the deck end it meets) back to y = -len (or +len). Heights above mean sea level: stand it at z 0, at the deck end
+     (the bridge's centre plus its half length along its axis, squashed as a picture placement is). */
+  PIECES.routeApproach = {
+    id: 'structure.nmc_route91_approach', name: 'The Route 91 bridge’s approach', defType: 'SetPieceDef', scene: 'keyscene.nmc_town_bridge',
+    layer: 'raised', walk: 'deck', mount: 'bank',
+    footprints: [], defaults: { len: 6, toward: 1, width: 9.5, deck: 6.0, road: 6.6 },
+    build(o) {
+      const out = [], L = o.len, s = o.toward < 0 ? -1 : 1, y0 = s > 0 ? -L : 0, y1 = s > 0 ? 0 : L, hw = o.width / 2, D = o.deck, hr = o.road / 2, kb = hr + 0.15, pw = hw - 0.45;
+      F(out, [[-hr, y0, D], [hr, y0, D], [hr, y1, D], [-hr, y1, D]], 'asphalt', -1, 'deck.road');
+      for (const x of [-0.17, 0.07]) F(out, [[x, y0, D + 0.004], [x + 0.1, y0, D + 0.004], [x + 0.1, y1, D + 0.004], [x, y1, D + 0.004]], 'lineY', 0.12, 'deck.centreLine');
+      for (const a of [-hr + 0.15, hr - 0.27]) F(out, [[a, y0, D + 0.004], [a + 0.12, y0, D + 0.004], [a + 0.12, y1, D + 0.004], [a, y1, D + 0.004]], 'lineW', 0.12, 'deck.edgeLine');
+      const far = s > 0 ? y0 : y1, near = s > 0 ? y1 : y0;   // the end on the bank, the end at the deck
+      for (const sx of [-1, 1]) {
+        box(out, sx < 0 ? -kb : hr, sx < 0 ? -hr : kb, y0, y1, D - 0.02, D + 0.15, 'granite', 'deck.kerb', { noFront: s < 0, noBack: s > 0 });
+        boxT(out, sx < 0 ? -pw : kb, sx < 0 ? -kb : pw, y0, y1, D - 0.02, D + 0.14, 'brick', 'deck.sidewalk', 'paverCourses');
+        boxT(out, sx < 0 ? -hw : pw, sx < 0 ? -pw : hw, y0, y1, D - 0.02, D + 0.5, 'granite', 'deck.parapet', 'ashlarCourses');
+        const xr = sx * (hw - 0.22), ya = far + s * 0.5, yb = near - s * 0.12;
+        railRun(out, [xr, Math.min(ya, yb)], [xr, Math.max(ya, yb)], D + 0.5, 0.64, { post: 1.8, mat: 'railGreen', rails: [0.6, 0.3, 0.08], tag: 'deck.railing' });
+        const px = sx * (hw - 0.24), py = far + s * 0.3;
+        boxT(out, px - 0.3, px + 0.3, py - 0.3, py + 0.3, D - 0.02, D + 0.95, 'granite', 'post.' + (sx < 0 ? 'W' : 'E'), 'ashlar');
+        box(out, px - 0.36, px + 0.36, py - 0.36, py + 0.36, D + 0.95, D + 1.07, 'granite', 'post.' + (sx < 0 ? 'W' : 'E') + '.cap'); }
+      return { faces: out, mats: mats(['asphalt', 'lineY', 'lineW', 'granite', 'brick', 'railGreen']),
+        anchors: { deck: { z: D, box: [-hw, hw, y0, y1], roadway: [-hr, hr], sidewalks: [[-pw, -kb], [kb, pw]], note: 'the bridge’s roadway on over the bank; the sidewalks are walkable; the parapets block' }, len: L, toward: s } };
+    },
+    notes: 'Stand it at z 0 at the deck end it meets, at the bridge’s facing; the road on the ground meets its far end. Visual: the walk is the bridge’s.',
   };
 
   /* THE RIVER WALL (structure.nmc_river_wall) — coursed granite from the north bench (+2.7) up to Water Street (+6.0), a cap
@@ -667,16 +703,17 @@
     footprints: [], defaults: { len: 12, width: 2.4, deck: 3.0, ground: [0.8, 0.8], rail: -1, yaw: 0, pile: 2.4, ext: 0.12 },
     build(o) { const out = [], L = o.len, hx = L / 2 + o.ext, hy = o.width / 2, D = o.deck, G = o.ground;
       const gAt = (x) => { const t = clamp((x + L / 2) / L, 0, 1) * (G.length - 1), k = Math.min(G.length - 2, Math.floor(t)); return G[k] + (G[k + 1] - G[k]) * (t - k); };
-      FT(out, [[-hx, -hy, D], [hx, -hy, D], [hx, hy, D], [-hx, hy, D]], 'wood', 0.12, 'deck.floor', 'treads');
+      const ky = -(o.rail || -1) < 0 ? [-hy + 0.02, hy] : [-hy, hy - 0.02];   // 1.4.0: the boards stop just short of the kerb side's edge, so the stringer's top, not a sliver of board, shows under the kerb
+      FT(out, [[-hx, ky[0], D], [hx, ky[0], D], [hx, ky[1], D], [-hx, ky[1], D]], 'wood', 0.12, 'deck.floor', 'plankJoints');
       for (const s of [-1, 1]) box(out, -hx, hx, s * hy - 0.06, s * hy + 0.06, D - 0.32, D - 0.01, 'ptwood', 'deck.stringer');
       const n = Math.max(1, Math.round(L / o.pile)), rs = o.rail || -1;
       for (let k = 0; k <= n; k++) { const x = -L / 2 + L * k / n;
         for (const s of [-1, 1]) cyl(out, x, s * (hy - 0.14), gAt(x) - 0.4, D - 0.32, 0.13, 0.13, 8, 'ptwood', 'deck.pile');
-        box(out, x - 0.09, x + 0.09, -hy - 0.05, hy + 0.05, D - 0.44, D - 0.32, 'ptwood', 'deck.cap');
+        box(out, x - 0.09, x + 0.09, -hy + 0.1, hy - 0.1, D - 0.44, D - 0.32, 'ptwood', 'deck.cap');   // 1.4.0: set back behind the stringers, so its ends do not fleck the fascia
         if (k < n) { const x2 = -L / 2 + L * (k + 1) / n, ys = rs * (hy - 0.02), gz = Math.max(gAt(x), gAt(x2)) + 0.25;
           if (D - 0.5 - gz > 0.7) { stick(out, [x, ys, gz], [x2, ys, D - 0.5], 0.06, 'ptwood', 'deck.brace'); stick(out, [x2, ys, gz], [x, ys, D - 0.5], 0.06, 'ptwood', 'deck.brace'); } } }
       if (o.rail) railRun(out, [-L / 2 - o.ext, o.rail * (hy - 0.07)], [L / 2 + o.ext, o.rail * (hy - 0.07)], D, 1.05, { post: 2.0, mat: 'ptwood', rails: [1.0, 0.55], pw: 0.05, rw: 0.06, tag: 'deck.rail' });
-      box(out, -hx, hx, -rs * (hy - 0.08) - 0.07, -rs * (hy - 0.08) + 0.07, D, D + 0.12, 'ptwood', 'deck.kerb');
+      box(out, -hx, hx, -rs * (hy - 0.08) - 0.07, -rs * (hy - 0.08) + 0.07, D - 0.01, D + 0.12, 'ptwood', 'deck.kerb');   // 1.4.0: down to the stringer's top, closing the gap the boards' edge showed through
       turn(out, 0, o.yaw, 0, 0);
       return { faces: out, mats: mats(['wood', 'ptwood']), anchors: { deck: D, width: o.width, len: L, rail: o.rail } }; },
     notes: 'Heights above mean sea level: stand it at z 0. One segment per straight run of the plan\u2019s boardwalk line; the deck is walkable, the rail blocks.',
@@ -716,7 +753,7 @@
       for (let k = 0; k < o.tables; k++) umbrellaTable(out, -hx + o.len * (k + 0.5) / o.tables, y0 * 0.52, D, UMB[k % UMB.length], 'deck.table' + k);
       if (o.lights) { const P = [[-hx + 0.1, y0 + 0.1], [-hx / 3, y0 + 0.1], [hx / 3, y0 + 0.1], [hx - 0.1, y0 + 0.1]];
         for (const [x, y] of P) stick(out, [x, y, D + 1.0], [x, y, D + 3.0], 0.05, 'ptwood', 'lights.pole');
-        for (let k = 0; k + 1 < P.length; k++) lightString(out, P[k], P[k + 1], D + 2.95, D + 2.95, 16, 0.32, 'lights'); }
+        for (let k = 0; k + 1 < P.length; k++) lightString(out, P[k], P[k + 1], D + 2.95, D + 2.95, 16, 0.32, 'lights', 'bulbOff'); }   // unlit glass by day: the game lights the strings
       let foot = null;
       if (o.stairs) { const n = Math.round((D - B) / 0.185), rz = (D - B) / n, g = 0.27, w = 1.2;
         for (let k = 0; k < n; k++) { const z1 = D - k * rz, x1 = -hx - k * g; box(out, x1 - g, x1, -w, -0.02, B - 0.1, z1 - rz, 'ptwood', 'stairs.step'); }
@@ -724,7 +761,7 @@
         for (let k = 0; k <= n; k += 4) { const x = -hx - k * g, z = D - k * rz; box(out, x - 0.04, x + 0.04, -w + 0.01, -w + 0.09, z - 0.2, z + 0.95, 'trim', 'stairs.post'); }
         foot = [+(-hx - n * g).toFixed(2), -0.6, B]; }
       turn(out, 0, o.yaw, 0, 0);
-      return { faces: out, mats: mats(['wood', 'ptwood', 'trim', 'cast', 'railGreen', 'canvasG', 'canvasB', 'flagR', 'amber']),
+      return { faces: out, mats: mats(['wood', 'ptwood', 'trim', 'cast', 'railGreen', 'canvasG', 'canvasB', 'flagR', 'bulbOff']),
         anchors: { deck: D, box: [-hx, hx, y0, 0], tables: o.tables, seats: o.tables * 4, stairsFoot: foot, note: 'walkable deck; the railing blocks; the stairs reach the bench, the boardwalk\u2019s landing beside them' } }; },
     notes: 'Heights above mean sea level: stand it at z 0 with its back (y = 0) on the wall\u2019s face. The bulbs glow with o.lit.',
   };
@@ -1043,7 +1080,7 @@
   // =====================================================================================================================
   //  THE CAMERA, THE CELL, THE LIGHT (the St Peters kit's)
   // =====================================================================================================================
-  const MODELS = new Map(), FLAT = { aoRes: 32, sunRes: 64, thinPx: 6, thinRadius: 2, listedRadius: 6, blobPx: 6, texturedAgree: 3, passes: 3, listed: { routeBridge: ['deck.sidewalk', 'deck.parapet', 'deck.kerb'] } };   // the flat-tone pass, opt-in ({ flatPass: true }): light maps as fine as the 32 px art grid or finer; the pass's limits; the faces a fine railing shadows
+  const MODELS = new Map(), FLAT = { aoRes: 32, sunRes: 64, thinPx: 6, thinRadius: 2, listedRadius: 6, blobPx: 6, texturedAgree: 3, passes: 3, listed: { routeBridge: ['deck.sidewalk', 'deck.parapet', 'deck.kerb'], routeApproach: ['deck.sidewalk', 'deck.parapet', 'deck.kerb'], boardwalk: ['deck.floor', 'deck.stringer', 'deck.kerb', 'deck.rail.bar', 'deck.rail.post'] }, merge: { boardwalk: ['deck.rail.bar', 'deck.kerb', 'deck.stringer'] }, absorb: { boardwalk: [['deck.floor', 'deck.kerb'], ['deck.floor', 'deck.stringer']] } };   // the flat-tone pass, opt-in ({ flatPass: true }): light maps as fine as the 32 px art grid or finer; the pass's limits; the faces a fine railing shadows
   function spec(key, o) { const P = PIECES[key]; if (!P) throw new Error('NmcSetPieces: no piece "' + key + '"'); return Object.assign({}, P.defaults, o || {}); }
   function geomKey(key, o) { const s = spec(key, o), g = {}; for (const k of Object.keys(PIECES[key].defaults)) g[k] = s[k]; return key + '|' + JSON.stringify(g); }
   function built(key, o) { const fine = !!(o && o.flatPass), gk = geomKey(key, o) + (fine ? '|flatPass' : ''); let B = MODELS.get(gk); if (B) return B;
@@ -1073,12 +1110,14 @@
     const W = fr.W, H = fr.H, gb = fr.gb, faces = fr.mdl.faces, tags = fr.mdl.TAGS, N = W * H, col = new Int32Array(N); let changed = 0;
     for (let i = 0; i < N; i++) col[i] = px[i * 4 + 3] ? (px[i * 4] << 16 | px[i * 4 + 1] << 8 | px[i * 4 + 2]) : -1;
     const put = (i, c) => { col[i] = c; px[i * 4] = c >> 16; px[i * 4 + 1] = (c >> 8) & 255; px[i * 4 + 2] = c & 255; };
-    const box = new Map(), listed = FLAT.listed[fr.piece] || [], thin = new Map();
+    const box = new Map(), listed = FLAT.listed[fr.piece] || [], thin = new Map(), merge = FLAT.merge[fr.piece] || [];
+    // faces a piece merges by tag vote as one face (a thin rail's top and front, stair-stepped along a turned run, read as one bar)
+    const group = (f) => { const t = tags[faces[f].ti]; return merge.includes(t) ? 'tag:' + t : f; };
     for (let i = 0; i < N; i++) { if (col[i] < 0) continue; const f = gb.fid[i], x = i % W, y = (i / W) | 0; let b = box.get(f); if (!b) box.set(f, b = [x, x, y, y]); if (x < b[0]) b[0] = x; if (x > b[1]) b[1] = x; if (y < b[2]) b[2] = y; if (y > b[3]) b[3] = y; }
     for (const [f, b] of box) { if (listed.includes(tags[faces[f].ti])) thin.set(f, FLAT.listedRadius); else if (!faces[f].tex && Math.min(b[1] - b[0], b[3] - b[2]) + 1 <= FLAT.thinPx) thin.set(f, FLAT.thinRadius); }
     if (thin.size) { const src = col.slice();
-      for (let i = 0; i < N; i++) { const f = gb.fid[i]; if (src[i] < 0 || !thin.has(f)) continue; const R = thin.get(f), x = i % W, y = (i / W) | 0, votes = new Map();
-        for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue; const j = yy * W + xx; if (src[j] < 0 || gb.fid[j] !== f || gb.sb[j] !== gb.sb[i]) continue; votes.set(src[j], (votes.get(src[j]) || 0) + 1); }
+      for (let i = 0; i < N; i++) { const f = gb.fid[i]; if (src[i] < 0 || !thin.has(f)) continue; const R = thin.get(f), x = i % W, y = (i / W) | 0, votes = new Map(), gf = group(f);
+        for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue; const j = yy * W + xx; if (src[j] < 0 || (gb.fid[j] !== f && group(gb.fid[j]) !== gf) || gb.sb[j] !== gb.sb[i]) continue; votes.set(src[j], (votes.get(src[j]) || 0) + 1); }
         let best = src[i], bn = votes.get(src[i]) || 0; for (const [c, n] of votes) if (n > bn) { best = c; bn = n; }
         if (best !== src[i]) { put(i, best); changed++; } } }
     const stamp = new Int32Array(N);
@@ -1098,6 +1137,25 @@
         if (textured ? bn < FLAT.texturedAgree : bn * 2 < tot) continue;
         for (const i of comp) put(i, best); did += comp.length; }
       changed += did; if (!did) break; }
+    // ABSORB (1.4.0, per piece, FLAT.absorb): an island of at most FLAT.blobPx pixels of one listed face showing through a
+    // host face it is listed against, touching nothing else, takes the host's commonest colour round it: a thin kerb on a
+    // turned run lets a pixel of the boards behind it through where its faces meet. The only rule that moves a colour across
+    // a face boundary, and only between the pairs a piece names.
+    for (const [own, host] of FLAT.absorb[fr.piece] || []) { stamp.fill(0); let mark = 0;
+      const tagAt = (i) => tags[faces[gb.fid[i]].ti];
+      for (let s = 0; s < N; s++) { if (stamp[s] || col[s] < 0 || tagAt(s) !== own) continue;
+        const c = col[s], comp = [s]; stamp[s] = ++mark; let ok = true; const border = new Map();
+        for (let q = 0; q < comp.length && ok; q++) { const i = comp[q], x = i % W, y = (i / W) | 0;
+          for (const j of [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, y > 0 ? i - W : -1, y < H - 1 ? i + W : -1]) {
+            if (j < 0 || col[j] < 0) { ok = false; break; }
+            const t = tagAt(j);
+            if (t === own) { if (col[j] !== c || (stamp[j] && stamp[j] !== mark) || (stamp[j] !== mark && comp.length >= FLAT.blobPx)) { ok = false; break; }
+              if (stamp[j] !== mark) { stamp[j] = mark; comp.push(j); } continue; }
+            if (t !== host) { ok = false; break; }
+            border.set(col[j], (border.get(col[j]) || 0) + 1); } }
+        if (!ok || !border.size) continue;
+        let best = -1, bn = 0; for (const [k, n] of border) if (n > bn || (n === bn && k < best)) { best = k; bn = n; }
+        for (const i of comp) put(i, best); changed += comp.length; } }
     return changed;
   }
   function render(key, dir, o) { o = o || {}; const fr = frame(key, dir, o); return { w: fr.W, h: fr.H, px: fr.cell.px, py: fr.cell.py, rgba: relight(fr, o.sky || skyOf(o), o), frame: fr }; }

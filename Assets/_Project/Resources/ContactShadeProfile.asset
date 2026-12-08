@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 275846f489c940dd9bba6a54e9caaf89, type: 3}
+  m_Name: ContactShadeProfile
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.ContactShadeProfile
+  _id: art.contact_shade
+  _maxAlpha: 0.34
+  _color: {r: 0.04, g: 0.05, b: 0.1, a: 1}
+  _ambientFloor: 0.45
+  _tones: 2
+  _spreadPx: 2
+  _sunOffsetPx: 1
+  _pixelsPerUnit: 32
+  _fallbackDepthRatio: 0.3

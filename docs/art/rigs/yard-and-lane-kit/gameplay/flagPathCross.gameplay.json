@@ -1,0 +1,39 @@
+{
+ "schema": "hidden-harbours/yard-and-lane-piece@1",
+ "piece": "flagPathCross",
+ "def": "proppiece.yard_flagstone_path_cross",
+ "defAsset": "Assets/_Project/Data/PropPieces/YardAndLane/PropPiece_YardLane_flagPathCross.asset",
+ "run": null,
+ "display": "Flagstone path crossing",
+ "family": "flag",
+ "layer": "floor",
+ "ppu": 32,
+ "sprite": {
+  "file": "YardLane_flagPathCross.png",
+  "w": 32,
+  "h": 21,
+  "pivotPx": [
+   16,
+   11
+  ],
+  "pivotUnity": [
+   0.5,
+   0.47619048
+  ]
+ },
+ "sizeMetres": {
+  "east": 1,
+  "north": 1,
+  "up": 0
+ },
+ "anchor": "the junction’s centre on the ground (where the centre lines meet)",
+ "note": "opens north, east, south, west",
+ "opens": "NESW",
+ "units": "plan metres from the ground point: +e east, +n north (a north metre is 0.6428 world units, ADR 0042)",
+ "walk": "floor",
+ "footprint": [],
+ "sortLine": "none: a floor piece lies under every figure and is walked on",
+ "castsShadow": false,
+ "lights": [],
+ "night": "none (no window or lamp)"
+}

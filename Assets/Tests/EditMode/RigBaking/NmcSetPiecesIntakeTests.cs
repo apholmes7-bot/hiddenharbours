@@ -35,7 +35,7 @@ namespace HiddenHarbours.Tests.RigBaking
             ("gameplay/campTent.gameplay.json", "0cd739cf8d443093681e2b5be54746505ee5abee2b0f9a316914193364c5256d"),
             ("gameplay/cascade.gameplay.json", "003d49193c7cf3f8bd664c6952abf6e36ef0e42a205e8c36a6b141ac7956731c"),
             ("gameplay/chandlery.gameplay.json", "aecfa25158130f3c76113a9ead83a5d842d2e388cf3816bfa7a18dd613457889"),
-            ("gameplay/comfortStation.gameplay.json", "965e9841cfd44b6c073c75307c3d0195ef73181151e637ebba3763e6e1434331"),
+            ("gameplay/comfortStation.gameplay.json", "c05353807647d93d1877ee0fa5c0a9e2e9b970a785ca33666c4cc1b1bded197b"),
             ("gameplay/creekDock.gameplay.json", "f215a81646c56cb3306ecf775dceb31bb7e0f371858f16b447ace6a139eb8cef"),
             ("gameplay/crossingBoard.gameplay.json", "12bcf82755e9c78ae2c21237ae4f98c5e3dfe1fec5e6ff3f2227dfdae3f5705c"),
             ("gameplay/fallsDeck.gameplay.json", "917b8446261495db5397aeebf584a94d0b969df746b1a79a5efb1e89ad60f747"),
@@ -46,12 +46,12 @@ namespace HiddenHarbours.Tests.RigBaking
             ("gameplay/picnicTable.gameplay.json", "4931956b2c988e78856ca721d8b0708cbacc3881c6ca8e650b50409e94e8fbac"),
             ("gameplay/riverDeck.gameplay.json", "c2bffba15e1bdedc72aadf02cbbf1b686bb11aeed1f21b3bd3d8a85bc0c76ae9"),
             ("gameplay/riverWall.gameplay.json", "dbd3a1e0842dde7516865ae40204807439129854b5db719337e3adf04507e3ac"),
-            ("gameplay/routeBridge.gameplay.json", "c8682435e645d5bf287266e3079a4a513d2f8f84e9d83e13e14638cbf59a97bc"),
+            ("gameplay/routeBridge.gameplay.json", "46b9988e57b908837cbb5c01c49edacb9fbf94ebdf077870764331de875ba5af"),
             ("gameplay/signBoard.gameplay.json", "5770bb419e7703fa44b135102ffebd0df36087cc84dee3f0f6dbda4c5c8db1fc"),
             ("gameplay/siteLights.gameplay.json", "29afcb1a5fc5c72ae591b7fba6457334813e9967b3417dbac3ffb6a776e81dcd"),
             ("gameplay/sitePost.gameplay.json", "54c5dc635ab345cddec3c03f2c3be877c00021bffab0139f7046c9d32bfe8a41"),
             ("gameplay/wallStairs.gameplay.json", "b787b19bb5a05a6f60a9895ea8c164ed21675bc50176b6e74ad3245b02ec3bbe"),
-            ("nmcSetPieces.js", "12967bf51028f11314c03ec981071ddd8f39c4766e62182376a11cdbe6ccaedc"),
+            ("nmcSetPieces.js", "5051bc0d94214f0976ef3d50c5ff1dfa10dd96a6c46a65c958ed3320ca464da1"),
         };
         // Historical stamps are pinned independently of the kit output. No other bytes may differ.
         static readonly Dictionary<string, string> Historical = new Dictionary<string, string>
@@ -147,7 +147,7 @@ namespace HiddenHarbours.Tests.RigBaking
             Assert.That(NmcSetPieceKit.Scripts, Is.EqualTo(Scripts));
             Assert.That(File.ReadAllText(Abs(Kit + "checks/check-kit.cjs")), Does.Contain("['lib/weatherSky.js', 'lib/coastalPass.js', 'nmcSetPieces.js']"));
             using var host = Host();
-            Assert.That(host.EvaluateNumber("NmcSetPieces.KEYS.length"), Is.EqualTo(29));
+            Assert.That(host.EvaluateNumber("NmcSetPieces.KEYS.length"), Is.EqualTo(30));   // 1.4.0 adds routeApproach
             Assert.That(host.EvaluateString("NmcSetPieces.KEYS.filter(function(k){return __t.pieces.some(function(p){return p.key===k;});}).join(',')"), Is.EqualTo(string.Join(",", Pieces.Select(p => p.Key))));
             Assert.That(NmcSetPieceKit.Pieces.Select(p => p.Key).Intersect(StPetersSetPieceKit.Pieces.Select(p => p.Key)), Is.Empty);
         }
