@@ -9,7 +9,7 @@ const SCRIPTS = ['deckCatch.js', 'deckSolid.js', 'crate.js', 'lobsterPot.js', 'b
 const CATCH_DIR = 'Assets/_Project/Art/Sprites/DeckGear/DeckCatch';
 const MARKS_DIR = 'Assets/_Project/Art/Sprites/DeckGear/Buoys/Marks';
 const POT_DIR = 'Assets/_Project/Art/Sprites/DeckGear/LobsterPot';
-const DIRS = [CATCH_DIR, MARKS_DIR, POT_DIR];   // the kit's own sprite folders (it owns every file in them)
+const DIRS = [CATCH_DIR, MARKS_DIR];   // the kit's own sprite folders (it owns every file in them); POT_DIR stays unwritten while the pot is held
 const SETPIECE_DIR = 'Assets/_Project/Data/SetPieces';
 const FIXTURE_DIR = 'Assets/Tests/EditMode/Fixtures/DefIdentityAdditions';
 const PPM = 32;
@@ -92,6 +92,7 @@ const HOLD = {
   lobster_held_banded: 'held with the plain held lobster',
   lobster_held_bare: 'held with the plain held lobster',
   lobster_held_bare_banded: 'held with the plain held lobster',
+  lobster_pot: 'main keeps its pot, Fishing/PotWood.png and PotWoodWet.png; the eight-facing set piece prop.lobster_pot is held too',
 };
 
 /* REPLACE: main's pictures this kit's art replaces, at main's own paths. Only the pixels are written: each sheet keeps its

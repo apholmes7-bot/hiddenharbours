@@ -14,11 +14,11 @@ two pixels; heights are unchanged, so the diagonal pictures are about a fifth sh
 
 The choices between this kit and main's own pictures (see "Duplicates on main" below) are made, and the bake applies them:
 
-- **Taken, as new files only:** the eight-facing pot (`DeckGear/LobsterPot`, set piece `prop.lobster_pot`) and the buoy marks
-  (`DeckGear/Buoys/Marks`). Nothing of main's is written over: `REPLACE` in `lib/plan.cjs` is empty. The buoy marks stay in
-  their own folder: main's `DeckGear/Buoys/<scheme>.png` are the deck-loop kit's baked sheets, pinned by its recipes and
-  contract and used by no data. The eight-facing pot is the same grey lath design the on-deck pot was turned down for; it is
-  kept as a set piece for the project lead to judge, not wired into the deck work.
+- **Taken, as new files only: the buoy marks** (`DeckGear/Buoys/Marks`). Nothing of main's is written over: `REPLACE` in
+  `lib/plan.cjs` is empty. The marks stay in their own folder: main's `DeckGear/Buoys/<scheme>.png` are the deck-loop kit's
+  baked sheets, pinned by its recipes and contract and used by no data.
+- **Held back: the eight-facing pot** (`lobster_pot`, set piece `prop.lobster_pot`). It is in `HOLD`: still drawn on the
+  review sheet, but no picture, sidecar, set-piece row or fixture of it is written, and `DeckGear/LobsterPot` is not made.
 - **Held back, main kept: the deck lobster and crabs, the held lobster and the pot on deck.** Main's 48 px
   `Fishing/LobsterDeck.png`, `RockCrabDeck.png`, `GreenCrabDeck.png`, the laid `Fishing/Storage/CatchItem2_lobster.png` and
   `CatchItem2_crab.png`, the held `Fishing/Storage/Crust2Held_lobster.png` and the deck pot `Fishing/PotWood.png` and
@@ -74,7 +74,7 @@ the piece's ground point.
 | Green crab (`green_crab`), **held** | `GreenCrab_<N E S W>` | carapace 0.08 m; 5 x 4 px (N/S), 4 x 4 px (E/W) | (3,2) N/S, (2,2) E/W |
 | Lobster crate (`prop.lobster_crate`), **held: drawn, not written** | `LobsterCrate_<Empty Half Full>_<face>`, eight faces each | 0.9 x 0.6 x 0.35 m; 28 x 21 px long side on (N, S), 20 x 27 px end on (W, E), 34 x 25 px diagonal | the ground under the middle: (14,15), (10,18), (17,17). Anchor `top` at z 0.35 m |
 | Lobster crates, two high (`prop.lobster_crate_stack`), **held** | `LobsterCrateStack_<face>` | 0.9 x 0.6 x 0.70 m; 28 x 29, 20 x 35, 34 x 34 px | the ground under the lower crate: (14,23), (10,26), (17,26). Anchor `top` at z 0.70 m |
-| Lobster pot (`prop.lobster_pot`) | `DeckGear/LobsterPot/LobsterPot_<Empty Catch>_<face>`, eight faces each | 0.9 x 0.55 x 0.40 m, half-round bow-top; 28 x 18 px long side on, 18 x 28 px end on, 32 x 23 px diagonal | the ground under the middle: (14,12), (9,19), (16,15). Anchor `top` at z 0.40 m |
+| Lobster pot (`prop.lobster_pot`), **held** | `DeckGear/LobsterPot/LobsterPot_<Empty Catch>_<face>`, eight faces each | 0.9 x 0.55 x 0.40 m, half-round bow-top; 28 x 18 px long side on, 18 x 28 px end on, 32 x 23 px diagonal | the ground under the middle: (14,12), (9,19), (16,15). Anchor `top` at z 0.40 m |
 | Pot buoy marks (`buoy_marks`) | `DeckGear/Buoys/Marks/BuoyMark_<scheme>` | 10 x 32 px, the deck-loop buoy's own cell | (5,30) under the keel toggle, the deck-loop buoy's own pivot |
 
 Footprints: deck catch blocks nothing; the crates block walk with their 0.9 x 0.6 m rectangle, the pot with its

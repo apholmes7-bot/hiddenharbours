@@ -23,7 +23,7 @@
     },
     {
       "path": "docs/art/rigs/deck-catch-kit/lib/plan.cjs",
-      "sha256Lf": "fc222e704083fe3d9835caceea2745112b5989a5e2753bba669d890fc75129ce"
+      "sha256Lf": "3d432dc744b3073ef452d94b8ff321a422b14d923417ad0e65272368f41472af"
     },
     {
       "path": "docs/art/rigs/deck-catch-kit/lib/png.cjs",
@@ -39,22 +39,6 @@
     }
   ],
   "pictures": {
-    "Assets/_Project/Art/Sprites/DeckGear/LobsterPot/LobsterPot_Empty_N.png": "0bc91ea2580f8b4ba674327635e434d826f7458e7237dd35f76d8a86cbd5f649",
-    "Assets/_Project/Art/Sprites/DeckGear/LobsterPot/LobsterPot_Empty_NW.png": "6aa38b9d4e0e778b1756078c7b2b88498cfa58b6b69ba38cfbe1ebff59a48ee1",
-    "Assets/_Project/Art/Sprites/DeckGear/LobsterPot/LobsterPot_Empty_W.png": "f8529702602b25d375e5f19159562dd6182d7ddc855eb9727fc9cd561419d592",
-    "Assets/_Project/Art/Sprites/DeckGear/LobsterPot/LobsterPot_Empty_SW.png": "e31a34f3d9dea0f7f22a735c618ee9bba943beaa7764b10d6972974839a1671b",
-    "Assets/_Project/Art/Sprites/DeckGear/LobsterPot/LobsterPot_Empty_S.png": "0bc91ea2580f8b4ba674327635e434d826f7458e7237dd35f76d8a86cbd5f649",
-    "Assets/_Project/Art/Sprites/DeckGear/LobsterPot/LobsterPot_Empty_SE.png": "6aa38b9d4e0e778b1756078c7b2b88498cfa58b6b69ba38cfbe1ebff59a48ee1",
-    "Assets/_Project/Art/Sprites/DeckGear/LobsterPot/LobsterPot_Empty_E.png": "f8529702602b25d375e5f19159562dd6182d7ddc855eb9727fc9cd561419d592",
-    "Assets/_Project/Art/Sprites/DeckGear/LobsterPot/LobsterPot_Empty_NE.png": "e31a34f3d9dea0f7f22a735c618ee9bba943beaa7764b10d6972974839a1671b",
-    "Assets/_Project/Art/Sprites/DeckGear/LobsterPot/LobsterPot_Catch_N.png": "3b473111ded1ba69c05e79a32bb5d6e9eaa2c5b3b68b9ce8ff39a89803b27185",
-    "Assets/_Project/Art/Sprites/DeckGear/LobsterPot/LobsterPot_Catch_NW.png": "12dd744e428d101b064bd2b1e3146a186cade664fa6cd0d20fc3125424e2b097",
-    "Assets/_Project/Art/Sprites/DeckGear/LobsterPot/LobsterPot_Catch_W.png": "2e3ce2df6113c9849725bad3d4868d6ea8d5e4bf5ed248a6e40a3b3a3553d530",
-    "Assets/_Project/Art/Sprites/DeckGear/LobsterPot/LobsterPot_Catch_SW.png": "e31a34f3d9dea0f7f22a735c618ee9bba943beaa7764b10d6972974839a1671b",
-    "Assets/_Project/Art/Sprites/DeckGear/LobsterPot/LobsterPot_Catch_S.png": "870fb4801b0563914d175fbf0932602e28618c90018f8b2b23c5a0f556c60350",
-    "Assets/_Project/Art/Sprites/DeckGear/LobsterPot/LobsterPot_Catch_SE.png": "6aa38b9d4e0e778b1756078c7b2b88498cfa58b6b69ba38cfbe1ebff59a48ee1",
-    "Assets/_Project/Art/Sprites/DeckGear/LobsterPot/LobsterPot_Catch_E.png": "3b3e07648c1c0547b91775be05650bfd1782c83f85006cc2373a524311c96d7e",
-    "Assets/_Project/Art/Sprites/DeckGear/LobsterPot/LobsterPot_Catch_NE.png": "dfcf1ff7bff37d91dae9959e90aa47382e8fc362c970ad845b45a98533c10f61",
     "Assets/_Project/Art/Sprites/DeckGear/Buoys/Marks/BuoyMark_Dory.png": "fa2ccac1abe1b99a7e23bc98f16579d9233c5b89dc20396beb01765ede29eb59",
     "Assets/_Project/Art/Sprites/DeckGear/Buoys/Marks/BuoyMark_Punt.png": "36162626e127143c385a6c541e46b21f06debf8bb25a21fe381b68042eaca6c4",
     "Assets/_Project/Art/Sprites/DeckGear/Buoys/Marks/BuoyMark_CapeIslander.png": "24fa10303ad1e5a33f56b538ccee27c94f6bbfa0137f102e4cc8e1aea308a331",
