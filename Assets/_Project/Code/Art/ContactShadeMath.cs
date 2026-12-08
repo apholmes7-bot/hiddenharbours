@@ -41,7 +41,7 @@ namespace HiddenHarbours.Art
 
         /// <summary>
         /// The fallback footprint for a prop with nothing better: its drawn width, a depth of
-        /// <paramref name="depthRatio"/> of that width, centred on the pivot (where it meets the ground).
+        /// <paramref name="depthRatio"/> of that width, centred on the pivot.
         /// </summary>
         public static Vector2 FallbackSize(float drawnWidth, float depthRatio)
             => drawnWidth > 0f ? new Vector2(drawnWidth, drawnWidth * Mathf.Max(0f, depthRatio)) : Vector2.zero;

@@ -9,7 +9,8 @@
 // sorting order, so they draw in one batch. What differs per prop arrives without breaking that:
 //   * the quad's SIZE: recovered from screen-space derivatives (world units per uv). The quad is axis-aligned
 //     and unrotated (ContactShade poses it so), so ddx(world.x)/ddx(uv.x) is exact, batched or not;
-//   * roundness and weight: the renderer's VERTEX COLOUR (r = roundness, a = weight), read as numbers;
+//   * roundness and weight: the renderer's COLOUR (r = roundness, a = weight; per-draw unity_SpriteColor),
+//     read as numbers;
 //   * the look: globals ContactShade.PublishLook pushes from the profile once;
 //   * the light: the _SunDir / _SunElevation / _ShadowStrength globals DayNightController publishes.
 //
@@ -77,7 +78,9 @@ Shader "HiddenHarbours/ContactShade"
                 OUT.positionCS = placed.positionCS;
                 OUT.worldXY = placed.positionWS.xy;
                 OUT.uv = IN.uv;
-                OUT.color = IN.color;
+                // A SpriteRenderer's colour reaches the shader as the per-draw unity_SpriteColor (the vertex
+                // colour is white), exactly as URP's own sprite passes take it.
+                OUT.color = IN.color * unity_SpriteColor;
                 return OUT;
             }
 
@@ -105,12 +108,13 @@ Shader "HiddenHarbours/ContactShade"
                 float2 p = cellCentrePx - (round(centre * ppu) + offsetPx);
 
                 // Rounded rectangle, signed distance in pixels (ContactShadeMath.RoundedRectDistancePx).
-                // A SpriteRenderer's colour reaches the vertex stream converted to linear in a linear-space
-                // project; roundness is a NUMBER, so undo that to read back what ContactShade wrote. (Alpha,
-                // the weight, is never converted.)
+                // unity_SpriteColor arrives converted to LINEAR in this linear-space project (measured by the
+                // mirror plate: a written 0.5 drew as 0.21). Roundness is a number, so undo the conversion.
+                // (Alpha, the weight, is not converted.)
                 float roundness = saturate(IN.color.r);
                 #if !defined(UNITY_COLORSPACE_GAMMA)
-                    roundness = saturate(LinearToSRGB(roundness));
+                    roundness = saturate(roundness <= 0.0031308 ? 12.92 * roundness
+                                                                : 1.055 * pow(roundness, 1.0 / 2.4) - 0.055);
                 #endif
                 float r = roundness * min(halfPx.x, halfPx.y);
                 float2 q = abs(p) - (halfPx - r);

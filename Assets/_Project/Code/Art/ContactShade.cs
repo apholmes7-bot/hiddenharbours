@@ -13,12 +13,12 @@ namespace HiddenHarbours.Art
     /// pivot — what a bake writes from its sidecar, see <see cref="ContactShadeMath.FootprintFromGroundPolygon"/>);
     /// else the prop's own walk-blocking <see cref="Collider2D"/>, which is already the footprint in drawn
     /// units; else the prop's drawn width at <see cref="ContactShadeProfile.FallbackDepthRatio"/> depth,
-    /// centred on the pivot.</para>
+    /// centred on its pivot (a baked prop's pivot is the middle of its footprint).</para>
     ///
     /// <para><b>How it draws.</b> One pooled child <see cref="SpriteRenderer"/> carrying a shared unit quad,
     /// scaled to the footprint plus the profile's margin and posed on the art grid, with the ONE shared
     /// <c>HiddenHarbours/ContactShade</c> material and NO property block: the per-prop dials (roundness,
-    /// weight) ride the renderer's vertex colour, the profile rides shader globals, and the light state is
+    /// weight) ride the renderer's colour, the profile rides shader globals, and the light state is
     /// the <c>_ShadowStrength</c> / <c>_SunDir</c> / <c>_SunElevation</c> globals
     /// <see cref="DayNightController"/> already publishes. So every shade in the frame shares one material,
     /// one texture and one sorting order (<see cref="SortingBands.ContactShade"/>) and draws in one batch,
@@ -207,7 +207,7 @@ namespace HiddenHarbours.Art
             float sy = Mathf.Abs(parent.y) > 1e-5f ? Mathf.Abs(parent.y) : 1f;
             t.localScale = new Vector3(quad.x / sx, quad.y / sy, 1f);
 
-            // The per-prop dials, as VERTEX COLOUR so no property block splits the batch: r = roundness,
+            // The per-prop dials, as the renderer's COLOUR (per-draw unity_SpriteColor) so no property block splits the batch: r = roundness,
             // a = weight. The shader reads them as numbers, never as a tint.
             _shade.color = new Color(_roundness, 1f, 1f, _weight);
             _shade.sortingLayerID = 0;
@@ -237,9 +237,13 @@ namespace HiddenHarbours.Art
                     return;
                 }
             }
-            centre = Vector2.zero;
             var r = GetComponent<Renderer>();
-            size = r != null ? ContactShadeMath.FallbackSize(r.bounds.size.x, p.FallbackDepthRatio) : Vector2.zero;
+            if (r == null) { centre = Vector2.zero; size = Vector2.zero; return; }
+            // On the PIVOT: a baked prop's pivot is the middle of its footprint on the ground (the dory's
+            // collider is centred on it, and the yard kit's pivots sit a third of the way up their cells,
+            // where the ground under the picture is). Depth from the drawn width.
+            size = ContactShadeMath.FallbackSize(r.bounds.size.x, p.FallbackDepthRatio);
+            centre = Vector2.zero;
         }
     }
 }

@@ -237,8 +237,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.AreEqual(0, r.sortingLayerID, "the one sorting layer");
             Assert.AreSame(ContactShade.SharedMaterial, r.sharedMaterial);
             Assert.IsFalse(r.HasPropertyBlock(), "no property block: it would split the batch");
-            Assert.AreEqual(0.25f, r.color.r, 1f / 255f, "roundness rides the vertex colour");
-            Assert.AreEqual(0.8f, r.color.a, 1f / 255f, "weight rides the vertex colour");
+            Assert.AreEqual(0.25f, r.color.r, 1f / 255f, "roundness rides the renderer colour");
+            Assert.AreEqual(0.8f, r.color.a, 1f / 255f, "weight rides the renderer colour");
 
             Vector3 p = r.transform.position;
             Assert.AreEqual(Mathf.Round(p.x * Ppu), p.x * Ppu, 1e-3f);
@@ -276,7 +276,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
         }
 
         [Test]
-        public void WithNothingAtAllTheDrawnWidthIsUsed()
+        public void WithNothingAtAllTheDrawnWidthIsUsedOnThePivot()
         {
             var go = Make("Barrel");
             var sr = go.AddComponent<SpriteRenderer>();
@@ -287,7 +287,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
             cs.ResolveFootprint(ContactShade.SharedProfile, out var c, out var s);
             Assert.AreEqual(1f, s.x, 1e-4f);
             Assert.AreEqual(ContactShade.SharedProfile.FallbackDepthRatio, s.y, 1e-4f);
-            Assert.AreEqual(Vector2.zero, c);
+            Assert.AreEqual(Vector2.zero, c, "centred on the pivot, the middle of a baked prop's footprint");
         }
 
         [Test]
