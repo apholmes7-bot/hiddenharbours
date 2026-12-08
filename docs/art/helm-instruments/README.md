@@ -168,11 +168,11 @@ two marks on a dark dial or screen, which is not a keyline.
 ## What the contact sheets show
 
 - `contact/class_<n>_<name>_1x.png` and `_4x*.png`: each boat class's band, day over night, with the
-  redrawn wheel, lever and wind dial in their places. Every band fits the band as it is: at most 1280 px
-  and `MaxPieces = 11`, caps included, in one row. There is no overhead row. Where a hull would carry
+  redrawn wheel, lever and wind dial in their places. Every band fits the band as it is: at most 1280 px,
+  at most 512 px on each side of the centred wheel, and `MaxPieces = 11`, caps included, in one row. There is no overhead row. Where a hull would carry
   more than fits, the band keeps the instruments the game already drives, and the class note says what
   was left out; any 112 px piece can take another's place. `contact/classes.json` lists each class's
-  band, its width and its note.
+  band, its width, the width on each side of the wheel, and its note.
 
 | Class | Band (left to right) | Width | Left out for want of room |
 |---|---|---|---|
@@ -187,7 +187,7 @@ two marks on a dark dial or screen, which is not a keyline.
 | Sport fishers | cap, switches, tach_twin, sounder, radar, wheel, compass, plotter, tanks, twin_levers, cap | 1128 | temp_oil, vhf, autopilot |
 | Draggers | cap, tach, sounder, radar, paper_chart, wheel, compass, winch, fuel, lever + gear, cap | 1168 | switches, warn_lamps, temp_oil, vhf, autopilot |
 | Ships | cap, warn_lamps, sounder, radar, vhf, wheel, compass, plotter, autopilot, telegraph, cap | 1120 | temp_oil, tanks |
-| Sloops | cap, switches, sounder, speed, wind_speed, wind, wheel, compass_white, autopilot, vhf, cap | 1136 | the auxiliary engine's gauges |
+| Sloops | cap, switches, sounder, wind_speed, wind, wheel, compass_white, speed, autopilot, vhf, cap | 1136 | the auxiliary engine's gauges |
 
 - `contact/pieces_states_*.png`: every band piece in its four states. `contact/tiller_states_*.png`: the
   two tiller cards in theirs.

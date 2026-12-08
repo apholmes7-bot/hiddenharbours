@@ -232,8 +232,8 @@ def existing(kind, night):
 # the classes: what each one's whole helm holds, left to right (centre = wheel or tiller)
 # ---------------------------------------------------------------------------------------------
 CAP = ('cap', 16)
-# (key, title, band, note). Each band is the band as it is: at most 1280 px and HelmBandGeometry.MaxPieces
-# = 11 pieces, caps included, with no second row (the owner's ruling of 12-05: cut to fit the band). Where a
+# (key, title, band, note). Each band is the band as it is: at most 1280 px, at most 512 px on each side of the
+# wheel (HelmBandGeometry.SpanW, the wheel centred), and HelmBandGeometry.MaxPieces = 11 pieces, caps included, with no second row (the owner's ruling of 12-05: cut to fit the band). Where a
 # hull would carry more than fits, the band keeps the instruments the game already drives and the note says
 # what was left out; any 112 px piece can stand in for another. Compass: the white card on open boats, the
 # black card in wheelhouses (the same ruling). '*wheel', '*drive' and '*wind' are the redrawn rigs; '*drive'
@@ -277,9 +277,9 @@ CLASSES = [
      [CAP, 'warn_lamps', 'sounder', 'radar', 'vhf', '*wheel', 'compass', 'plotter', 'autopilot', 'telegraph', CAP],
      'bridge, black card; the engine order telegraph in place of a lever. Left out: temp_oil, tanks'),
     ('10_sloop', 'Sloops (sloop 30, sloop 88)',
-     [CAP, 'switches', 'sounder', 'speed', 'wind_speed', '*wind', '*wheel', 'compass_white', 'autopilot', 'vhf', CAP],
-     'open cockpit, white card; sail: the redrawn wind dial, wind speed and the speed log lead; the auxiliary engine '
-     'is not drawn here'),
+     [CAP, 'switches', 'sounder', 'wind_speed', '*wind', '*wheel', 'compass_white', 'speed', 'autopilot', 'vhf', CAP],
+     'open cockpit, white card; sail: the redrawn wind dial and wind speed lead, left of the wheel, the speed log right '
+     'of it (440 px each side); the auxiliary engine is not drawn here'),
 ]
 
 
@@ -327,6 +327,32 @@ def band_row(items, night):
         paste(row, c, x, h - c.height if c.height > H else 0)
         x += c.width
     return row, w
+
+
+RIG_W = {'*wheel': 256, '*drive': 120, '*drive_g': 120, '*wind': 112}   # drive = the lever's window + the gear column
+
+
+def item_w(i):
+    if isinstance(i, tuple):
+        return i[1]
+    if i in RIG_W:
+        return RIG_W[i]
+    with open(os.path.join(HERE, 'pieces', i + '.json')) as f:
+        return json.load(f)['size'][0]
+
+
+def sides(d):
+    """Widths left and right of the wheel, caps included (0, 0 for a band with no wheel)."""
+    if '*wheel' not in d:
+        return 0, 0
+    i = d.index('*wheel')
+    return sum(item_w(x) for x in d[:i]), sum(item_w(x) for x in d[i + 1:])
+
+
+def fits(d, width):
+    """The band as it is: 1280 px, 512 px each side of the centred wheel, 11 pieces."""
+    l, r = sides(d)
+    return width <= 1280 and l <= 512 and r <= 512 and len(d) <= 11
 
 
 def class_sheet(key, dash):
@@ -453,11 +479,13 @@ def main():
         json.dump([{'class': k, 'title': t,
                     'band': [i if isinstance(i, str) else 'cap' for i in d],
                     'band_width': widths[k], 'band_pieces': len(d),
-                    'fits_band': widths[k] <= 1280 and len(d) <= 11, 'note': n}
+                    'left_width': sides(d)[0], 'right_width': sides(d)[1],
+                    'fits_band': fits(d, widths[k]), 'note': n}
                    for k, t, d, n in CLASSES], f, indent=2)
         f.write('\n')
     for k, t, d, n in CLASSES:
-        print(f'{k:20s} band {widths[k]:5d} ({len(d)} pieces)  fits {widths[k] <= 1280 and len(d) <= 11}')
+        l, r = sides(d)
+        print(f'{k:20s} band {widths[k]:5d} ({len(d)} pieces)  left {l:4d}  right {r:4d}  fits {fits(d, widths[k])}')
 
 
 if __name__ == '__main__':

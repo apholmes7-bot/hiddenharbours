@@ -122,6 +122,27 @@ This pass changed none of these:
 | `wind` | the wind dial piece of `WindRig`, whose drum digits break the no-text rule | needle frame `round((awa + 180) / 5) % 72` from `HelmWind.TryRead` |
 | `cap` | the band's end caps, which use the plate's near-black rim | draw it at each end of the band |
 
-Every band in `contact/classes.json` fits the band as it is: one row, at most 1280 px and 11 pieces,
-caps included. There is no overhead row. The README's class table lists what each class carries and
-what was left out for want of room.
+Every band in `contact/classes.json` fits the band as it is: one row, at most 1280 px, at most 512 px
+on each side of the centred wheel, and 11 pieces, caps included. There is no overhead row. The README's
+class table lists what each class carries and what was left out for want of room.
+
+## 6. Slot widths: the band tables are code
+
+The band's two layouts (`Skiff` and `Pilot` in `HelmBandGeometry.cs`) hold each slot's width in C#. Four
+slot widths already match the pieces; the others do not, so the tables need an edit (code, not data)
+before these pieces drop in:
+
+| Slot | Width today (skiff / pilot) | Piece | Piece width |
+|---|---|---|---|
+| Cap | 16 | `cap` | 16 |
+| Wheel | 256 | `wheel` | 256 |
+| Compass | 112 | `compass`, `compass_white` | 112 |
+| Drive | 120 | `lever` (96) + `gear` (24) | 120 |
+| Switches | 134 / 154 | `switches` | 112 |
+| Tach | 128 / 116 | `tach` (`tach_twin` 88) | 112 |
+| Fuel | 128 / 116 | `fuel` | 88 |
+| SounderPlate, RadarPlate, GpsPlate | 104 | `sounder`, `radar` (112), `plotter` (120) | 112, 112, 120 |
+
+A narrower piece can sit centred in a wider slot with the band's panel tone either side, but the
+sounder, radar and plotter are wider than their 104 px plates, so those tables have to change. The
+class bands in `contact/classes.json` use the piece widths.
