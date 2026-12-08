@@ -11,7 +11,7 @@ fef94539cd11f0d057881f14603a238133fcc70150237260a752bd8c0e48e42a  ../rigs/gamepl
 f8363caf577a5dc63f2a9aae42c0ebd90f4a50e87ca459becdeb10d347121fcc  ../rigs/gameplay/trees/treeIsoRig6.WhiteBirch.gameplay.json
 174c7ef8e1bcdc969503e79c9551390fbc007d02ba9cc03732d2ab51fb8eb383  ../rigs/gameplay/trees/treeIsoRig6.RedOak.gameplay.json
 bbcafb4fb75d63b968932d6e21ea178fcd8ae33854359bfc4647bed935f1b0f7  ../rigs/gameplay/trees/treeIsoRig6.TremblingAspen.gameplay.json
-87af48bdcbe7ac61596a54fded13803417052edf2ec287fc2bce27520ea2bf83  README.md
+8a5bb3bd2fbe11e106ef9209b0feb75269140c1bed57b3a9b167084a830dd1a3  README.md
 64370af2a48e80b4013fb42e8b1635ee8bb715096202704d6402769f25c00799  audit/pass4-channels.png
 dab389cf5587174874a9401de387d0bfecdbfd22e09e2325f512890b33b79f53  audit/pass4-maple-crown-4x.png
 ad4cbb08f8e6e85070fa6b29b60beac675dc224fec3df9549bf182e72808b6d7  audit/pass4-maple-crown-normal-4x.png

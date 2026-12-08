@@ -162,8 +162,8 @@ tone's hue. A warm or neutral sky colour brings its hue too; a blue one brings n
 multipliers of a blue ambient are neutral. So shade, dawn, overcast and night stay in each tree's own greens and
 browns, darker, never navy or teal. A pale ambient lifts a tone by at most 1.15 (`SKY_LIFT`). The `hue` check fails on
 any tree pixel (snow itself aside) whose blue is at least its green and above its red: ten species, summer, bare and
-peak, bare and under 0.8 snow, six skies: 0 of 2,964,306. (With the blue sky's hue at 0.2, as the last round had, the
-night alone gave 151,666 of 494,051: the deep tone went teal.)
+peak, bare and under 0.8 snow, six skies: 0 of 2,964,306. (With a blue sky colour still bringing 0.2 of its hue, this
+round's first try, the night alone gave 151,666 of 494,051: the deep tone went teal.)
 
 `TreeRig6.light()` is the reference: it reads only those values. It is for proof sheets, not for the game.
 
