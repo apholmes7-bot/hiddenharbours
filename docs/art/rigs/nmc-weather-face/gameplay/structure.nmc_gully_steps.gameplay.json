@@ -1,0 +1,192 @@
+{
+ "schema": "hidden-harbours/nmc-set-piece@1",
+ "generatedBy": "NmcSetPieces 1.4.0",
+ "key": "gullySteps",
+ "id": "structure.nmc_gully_steps",
+ "name": "The gully steps (timber, down the bluff into the cove)",
+ "defType": "SetPieceDef",
+ "scene": "keyscene.nmc_weather_face",
+ "units": "metres, the piece’s own frame: +x right, +y the show face, +z up from its ground point (the pivot)",
+ "bounds": {
+  "x": [
+   -0.695,
+   0.695
+  ],
+  "y": [
+   -7.24,
+   1.2
+  ],
+  "z": [
+   0,
+   7.67
+  ]
+ },
+ "layer": "raised",
+ "walk": "stairs",
+ "mount": "slope",
+ "colliders": [],
+ "facings": [
+  {
+   "dir": 0,
+   "showFaces": "N",
+   "bearingDeg": 0,
+   "cameraSees": "its back"
+  },
+  {
+   "dir": 1,
+   "showFaces": "NW",
+   "bearingDeg": 315,
+   "cameraSees": "its back"
+  },
+  {
+   "dir": 2,
+   "showFaces": "W",
+   "bearingDeg": 270,
+   "cameraSees": "the show face, edge-on or at a diagonal"
+  },
+  {
+   "dir": 3,
+   "showFaces": "SW",
+   "bearingDeg": 225,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 4,
+   "showFaces": "S",
+   "bearingDeg": 180,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 5,
+   "showFaces": "SE",
+   "bearingDeg": 135,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 6,
+   "showFaces": "E",
+   "bearingDeg": 90,
+   "cameraSees": "the show face, edge-on or at a diagonal"
+  },
+  {
+   "dir": 7,
+   "showFaces": "NE",
+   "bearingDeg": 45,
+   "cameraSees": "its back"
+  }
+ ],
+ "cells": [
+  {
+   "dir": 0,
+   "w": 52,
+   "h": 371,
+   "pivot": [
+    26,
+    215
+   ]
+  },
+  {
+   "dir": 1,
+   "w": 226,
+   "h": 341,
+   "pivot": [
+    44,
+    218
+   ]
+  },
+  {
+   "dir": 2,
+   "w": 278,
+   "h": 229,
+   "pivot": [
+    42,
+    206
+   ]
+  },
+  {
+   "dir": 3,
+   "w": 226,
+   "h": 114,
+   "pivot": [
+    44,
+    197
+   ]
+  },
+  {
+   "dir": 4,
+   "w": 52,
+   "h": 89,
+   "pivot": [
+    26,
+    191
+   ]
+  },
+  {
+   "dir": 5,
+   "w": 226,
+   "h": 114,
+   "pivot": [
+    181,
+    197
+   ]
+  },
+  {
+   "dir": 6,
+   "w": 278,
+   "h": 229,
+   "pivot": [
+    235,
+    206
+   ]
+  },
+  {
+   "dir": 7,
+   "w": 226,
+   "h": 341,
+   "pivot": [
+    181,
+    218
+   ]
+  }
+ ],
+ "anchors": {
+  "head": [
+   0,
+   0,
+   6.72
+  ],
+  "foot": [
+   7.2,
+   0,
+   0
+  ],
+  "steps": 31,
+  "riser": 0.217,
+  "going": 0.232,
+  "note": "stairs from the bluff’s top to the ledges; the rope rails hold",
+  "px": {
+   "head": [
+    26,
+    26.3
+   ],
+   "foot": [
+    -204.4,
+    191
+   ]
+  }
+ },
+ "options": {
+  "run": 7.2,
+  "rise": 6.72,
+  "width": 1.1,
+  "yaw": -90,
+  "landing": 1.2
+ },
+ "light": null,
+ "notes": "Stand it at the foot’s ground; its head meets the bluff’s top.",
+ "steps": {
+  "rise": 6.72,
+  "run": 7.2,
+  "tide": "the ledges below are bared from about -1.4 on the ebb; the steps are the only way back up (the game warns on the flood)"
+ }
+}

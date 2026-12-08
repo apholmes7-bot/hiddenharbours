@@ -16,9 +16,9 @@ const server = http.createServer(async (req, res) => {
       const text = Buffer.concat(buffers).toString();
       if (req.url === '/piece') {
         const {piece, png} = JSON.parse(text);
-        if (!/^[A-Za-z]+$/.test(piece.key) || !png.startsWith('data:image/png;base64,')) throw Error('Invalid output');
+        if (!/^[A-Za-z]+$/.test(piece.key) || !/^SetPiece_[A-Za-z]+(_glow_[A-Za-z]+)?$/.test(piece.sheet) || !png.startsWith('data:image/png;base64,')) throw Error('Invalid output');
         fs.writeFileSync(path.join(output, piece.sheet + '.png'), Buffer.from(png.split(',')[1], 'base64'));
-        console.log(piece.key + ' ' + piece.sheetW + 'x' + piece.sheetH + ' frames ' + piece.frames.length);
+        console.log(piece.sheet + ' ' + piece.sheetW + 'x' + piece.sheetH + ' frames ' + piece.frames.length);
       } else if (req.url === '/done') {
         const contract = JSON.parse(text);
         contract.todaySha256Lf = crypto.createHash('sha256').update(todayText).digest('hex');
