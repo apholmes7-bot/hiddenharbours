@@ -68,9 +68,14 @@
     tar: '#241A14', wood: '#5A4632', drift: '#8A6F4E', sand: '#B49A74', canvas: '#D8C39A',
     kelp: '#243A2E', glass: '#4F8A6B', moss: '#7FA87E',
     red: '#C0392B', orange: '#E07B27', yellow: '#E8B23A', warm: '#F4D58D',
-    e1: '#33614A', e2: '#3D6F30', e3: '#638A38', e4: '#A3BF52', e5: '#7E2A20', e6: '#A8432A', e7: '#C8752E',
+    // THE TREE SET (trees only). Greens are pass 4's own ramp tones, shade - mid - high, per species, over one deep tone.
+    t0: '#13241D',
+    sp1: '#19322C', sp2: '#284C3A', sp3: '#506E4F',
+    mp1: '#1D3622', mp2: '#305725', mp3: '#587939',
+    tm1: '#2C4025', tm2: '#4D6C2C', tm3: '#789040',
+    e5: '#7E2A20', e6: '#A8432A', e7: '#C8752E', e8: '#C1A040', e9: '#917A2C',   // leaf dark red, red, orange, yellow, gold
   };
-  const PALETTE_EXTENSION = ['e1', 'e2', 'e3', 'e4', 'e5', 'e6', 'e7'];   // the TREE SET: for trees only, not the master ramp
+  const PALETTE_EXTENSION = ['t0', 'sp1', 'sp2', 'sp3', 'mp1', 'mp2', 'mp3', 'tm1', 'tm2', 'tm3', 'e5', 'e6', 'e7', 'e8', 'e9'];   // the TREE SET: for trees only, not the master ramp
   const PAL_RGB = {}; for (const k in PALETTE) PAL_RGB[k] = h2r(PALETTE[k]);
   const R4 = (a, b, c, d) => [a, b, c, d];
 
@@ -101,31 +106,31 @@
       real: 21, crown: 6.0, dbh: 0.55, wind: [0.040, 2.4],
       cb: 0.20, tiers: 10, taper: 0.80, droop: 0.34, gappy: 0.10, lean: 0.05, dead: 2, collar: true, plate: [0.56, 0.31, 0.21],
       ramps: {
-        summer: { folA: R4('navy', 'kelp', 'e1', 'glass'), folB: R4('navy', 'navy', 'kelp', 'e1'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
-        flush: { folA: R4('kelp', 'e1', 'glass', 'moss'), folB: R4('navy', 'navy', 'kelp', 'e1'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
+        summer: { folA: R4('t0', 'sp1', 'sp2', 'sp3'), folB: R4('t0', 'sp1', 'sp2', 'sp2'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
+        flush: { folA: R4('sp1', 'sp2', 'sp3', 'sp3'), folB: R4('t0', 'sp1', 'sp2', 'sp3'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
       },
       year: [['summer', 0], ['flush', 24], ['summer', 40]], turnDays: 4, stagger: 3 },
     { key: 'RedMaple', name: 'Red Maple', latin: 'Acer rubrum', form: 'round', evergreen: false,
       real: 20, crown: 9.0, dbh: 0.60, wind: [0.045, 3.0],
       fork: 0.26, nP: 5, depthK: 0.62, trunkK: 1.2,
       ramps: {
-        bare: { folA: R4('kelp', 'e1', 'e2', 'e3'), folB: R4('kelp', 'e1', 'e2', 'e3'), bark: R4('tar', 'wood', 'wood', 'drift'), twig: R4('tar', 'wood', 'drift', 'drift') },
-        bud: { folA: R4('e5', 'e6', 'e6', 'e7'), folB: R4('e5', 'e5', 'e6', 'e6'), bark: R4('tar', 'wood', 'wood', 'drift'), twig: R4('tar', 'wood', 'drift', 'drift') },
-        leafout: { folA: R4('e2', 'e3', 'e4', 'e4'), folB: R4('e2', 'e3', 'e3', 'e4'), bark: R4('tar', 'wood', 'wood', 'drift'), twig: R4('tar', 'wood', 'drift', 'drift') },
-        summer: { folA: R4('kelp', 'e1', 'e2', 'e3'), folB: R4('kelp', 'e1', 'e2', 'e2'), bark: R4('tar', 'wood', 'wood', 'drift'), twig: R4('tar', 'wood', 'drift', 'drift') },
-        peak: { folA: R4('e5', 'e6', 'e6', 'e7'), folB: R4('e5', 'e5', 'e6', 'e7'), bark: R4('tar', 'wood', 'wood', 'drift'), twig: R4('tar', 'wood', 'drift', 'drift') },
-        fall: { folA: R4('tar', 'e5', 'wood', 'drift'), folB: R4('e5', 'e5', 'e6', 'e7'), bark: R4('tar', 'wood', 'wood', 'drift'), twig: R4('tar', 'wood', 'drift', 'drift') },
+        bare: { folA: R4('t0', 'mp1', 'mp2', 'mp3'), folB: R4('t0', 'mp1', 'mp2', 'mp3'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
+        bud: { folA: R4('e5', 'e6', 'e6', 'e7'), folB: R4('e5', 'e5', 'e6', 'e6'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
+        leafout: { folA: R4('mp1', 'mp2', 'mp3', 'tm3'), folB: R4('mp1', 'mp2', 'mp3', 'mp3'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
+        summer: { folA: R4('t0', 'mp1', 'mp2', 'mp3'), folB: R4('t0', 'mp1', 'mp2', 'mp2'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
+        peak: { folA: R4('e5', 'e6', 'e6', 'e7'), folB: R4('e5', 'e5', 'e6', 'e7'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
+        fall: { folA: R4('tar', 'e5', 'wood', 'drift'), folB: R4('e5', 'e5', 'e6', 'e7'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
       },
       year: [['bare', 0], ['bud', 6], ['leafout', 14], ['summer', 21], ['peak', 64], ['fall', 72], ['bare', 78]], turnDays: 8, stagger: 5 },
     { key: 'Tamarack', name: 'Tamarack', latin: 'Larix laricina', form: 'larch', evergreen: false,
       real: 17, crown: 5.2, dbh: 0.40, wind: [0.056, 3.0],
       cb: 0.24, tiers: 9, taper: 0.72, droop: 0.10, gappy: 0.22, lean: 0.07, dead: 1, collar: false,
       ramps: {
-        bare: { folA: R4('kelp', 'e2', 'e3', 'moss'), folB: R4('kelp', 'e2', 'e3', 'moss'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
-        leafout: { folA: R4('e2', 'e3', 'e4', 'e4'), folB: R4('e3', 'e3', 'e4', 'e4'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
-        summer: { folA: R4('kelp', 'e2', 'e3', 'moss'), folB: R4('kelp', 'e2', 'e3', 'e3'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
-        peak: { folA: R4('drift', 'e7', 'yellow', 'yellow'), folB: R4('wood', 'drift', 'e7', 'yellow'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
-        fall: { folA: R4('wood', 'drift', 'yellow', 'yellow'), folB: R4('tar', 'wood', 'drift', 'sand'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
+        bare: { folA: R4('t0', 'tm1', 'tm2', 'tm3'), folB: R4('t0', 'tm1', 'tm2', 'tm3'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
+        leafout: { folA: R4('tm1', 'tm2', 'tm3', 'tm3'), folB: R4('tm1', 'tm2', 'tm2', 'tm3'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
+        summer: { folA: R4('t0', 'tm1', 'tm2', 'tm3'), folB: R4('t0', 'tm1', 'tm2', 'tm2'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
+        peak: { folA: R4('wood', 'e9', 'e8', 'e8'), folB: R4('wood', 'e9', 'e9', 'e8'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
+        fall: { folA: R4('wood', 'e9', 'e8', 'e8'), folB: R4('tar', 'wood', 'e9', 'e9'), bark: R4('tar', 'tar', 'wood', 'drift'), twig: R4('tar', 'tar', 'wood', 'drift') },
       },
       year: [['bare', 0], ['leafout', 14], ['summer', 23], ['peak', 72], ['fall', 79], ['bare', 84]], turnDays: 6, stagger: 4 },
   ];
@@ -178,142 +183,35 @@
     const C = { c, r, yaw: yaw || 0, mat, g, lobes: o.lobes || [], env: o.env || [0, 0, 0], rank: o.rank == null ? 0.5 : o.rank, keep: o.keep == null ? 0.5 : o.keep, kind: o.kind || 'puff', idx: T.clumps.length };
     T.clumps.push(C); return C;
   }
-  function puffLobes(rng, r, n, flat) {   // lobes round the upper rim and the front of a puff
-    const out = [];
-    for (let i = 0; i < n; i++) {
-      const a = (i + 0.5 * rng()) / n * Math.PI * 1.5 - Math.PI * 0.25, k = 0.56 + 0.16 * rng(), d = 0.58 + 0.12 * rng();
-      out.push({ o: [Math.cos(a) * r[0] * d, (rng() - 0.25) * r[1] * 0.7, Math.sin(a) * r[2] * d * (flat || 1)], r: [Math.max(2.2, r[0] * k), Math.max(2.2, r[1] * k), Math.max(2.0, r[2] * k)] });
+  // ---- THE FORM COMES FROM PASS 4 ------------------------------------------------------------------
+  // Pass 6 does not grow its own trees. It asks the live rig (TreeRig4, loaded beside it, never edited) for the
+  // summer tree of the same species, variant and size and takes its skeleton and leaf masses as they are: every
+  // limb, and every leaf mass as ONE clump whose lobes are that mass's ellipsoids. So the silhouette, the fork,
+  // the sky gaps, the root flare and the true height are pass 4's by construction, for every variant and stage.
+  // Pass 4 space: x across, y down the sheet (baseY the ground), z toward the camera  ->  here: east, south, up.
+  function buildFrom4(sp, size, variant) {
+    const P4 = globalThis.TreeRig4; if (!P4 || !P4.model) throw new Error('TreeRig6: load treeIsoRig4.js first; pass 6 takes its tree forms from it');
+    const g = P4.model(sp.key, { size, season: 'summer', variant }).g, T = newTree(sp, size, variant);
+    const W3 = (x, y, z) => [x - g.cx, z, g.baseY - y];
+    T.H = g.H; T.trunkR = g.trunkR;
+    if (g.env.ell) { const e = g.env.ell; T.env = { c: W3(e.x, e.y, 0), r: [e.rx, e.rz, e.ry] }; }
+    else { const e = g.env.cone; T.env = { c: W3(e.x, (e.yb + e.yt) / 2, 0), r: [e.r, e.r, Math.max(4, (e.yb - e.yt) / 2)], cone: true }; }
+    T.cw = Math.max(14, T.env.r[0] * 2);
+    const stemR = g.trunkR * 1.6 + 2;
+    for (const L of g.limbs) {
+      const a = W3(L[0], L[1], L[2]), b = W3(L[3], L[4], L[5]), low = Math.max(a[2], b[2]) < T.H * 0.06 || (L[8] === 2 && Math.min(a[2], b[2]) <= 1);
+      const onStem = L[8] === 2 && Math.hypot(a[0], a[1]) < stemR && Math.hypot(b[0], b[1]) < stemR;
+      limb(T, a, mul(add(a, b), 0.5), b, L[6], L[7], L[8] === 2 ? MAT.BARK : MAT.TWIG, (low || onStem) ? 0 : 1 + L[9], (low || onStem) ? 0 : 1);
     }
-    return out;
-  }
-
-  // ROUND BROADLEAF (red maple): a short bole, ascending limbs that arch out to a rounded crown, every limb
-  // ending in a fan of twigs. The clumps sit on the limb ends; the bare tree is this skeleton with none.
-  function buildRound(sp, size, variant) {
-    const T = newTree(sp, size, variant), rng = rngOf(hashKey(sp.key) + variant * 7919 + 11), H = T.H, cw = T.cw, dk = sp.depthK;
-    const young = size < 0.35, mid = size < 0.6;
-    const forkH = H * (sp.fork + (rng() - 0.5) * 0.05), rT = Math.max(1.1, sp.dbh * M2PX * 0.5 * size * sp.trunkK);
-    const lean = (rng() - 0.5) * 0.06 * H, F = [lean, 0, forkH];
-    limb(T, [0, 0, 0], [lean * 0.3, 0, forkH * 0.5], F, rT * 1.25, rT * 0.86, MAT.BARK, 0, 0);
-    const crownH = H - forkH, Cc = [lean, 0, forkH + crownH * 0.50], Rx = cw / 2, Ry = cw / 2 * dk, Rz = crownH * 0.56;
-    T.env = { c: Cc, r: [Rx, Ry, Rz] };
-    const nP = young ? 3 : mid ? 4 : sp.nP, a0 = rng() * 6.28;
-    const rC = clamp(cw * (young ? 0.27 : mid ? 0.22 : 0.185), 5, 34);
-    const ends = [];
-    const twigFan = (E, dir, g, n, len) => {
-      for (let i = 0; i < n; i++) {
-        const sp_ = (i - (n - 1) / 2) * 0.62 + (rng() - 0.5) * 0.3, ca = Math.cos(sp_), sa = Math.sin(sp_);
-        const d = norm3([dir[0] * ca - dir[2] * sa * 0.8, dir[1] + (rng() - 0.5) * 0.5, dir[2] * ca + dir[0] * sa * 0.8 + 0.35]);
-        const L = len * (0.75 + 0.5 * rng()), b = add(E, mul(d, L)), c = add(add(E, mul(d, L * 0.5)), [0, 0, L * 0.12]);
-        limb(T, E, c, b, 0.62, 0.5, MAT.TWIG, g, 3);
-        T.tips.push({ c: b, g });
-        if (!young && rng() < 0.7) { const s2 = rng() < 0.5 ? 1 : -1, m = bez(E, c, b, 0.55), b2 = add(m, [s2 * L * 0.42, (rng() - 0.5) * L * 0.2, L * 0.34]); limb(T, m, add(m, [s2 * L * 0.2, 0, L * 0.22]), b2, 0.5, 0.5, MAT.TWIG, g, 3); T.tips.push({ c: b2, g }); }
-      }
-    };
-    const endClump = (E, g, k, mat) => {
-      const r = [rC * k, rC * k * 0.85, rC * k * 0.88];
-      const out = norm3([(E[0] - Cc[0]) / Rx, (E[1] - Cc[1]) / Ry, (E[2] - Cc[2]) / Rz]);
-      const hN = clamp((E[2] - forkH) / crownH, 0, 1), rN = clamp(Math.hypot((E[0] - Cc[0]) / Rx, (E[1] - Cc[1]) / Ry), 0, 1);
-      return clump(T, add(E, [0, 0, r[2] * 0.15]), r, 0, mat, g, { lobes: puffLobes(rng, r, young ? 3 : 4 + (rng() < 0.5 ? 1 : 0)), env: out, rank: 0.55 * hN + 0.45 * rN + (rng() - 0.5) * 0.3 });
-    };
-    for (let i = 0; i <= nP; i++) {
-      const g = ++T.groups, leader = i === nP;
-      const az = a0 + i / nP * 6.283 + (rng() - 0.5) * 0.5, ca = Math.cos(az), sa = Math.sin(az);
-      const reach = leader ? 0.12 : 0.62 + 0.16 * rng(), top = leader ? 0.74 : -0.10 + 0.62 * rng();
-      const E = [Cc[0] + ca * Rx * reach, Cc[1] + sa * Ry * reach, Cc[2] + Rz * top];
-      const C = [F[0] + (E[0] - F[0]) * 0.30, F[1] + (E[1] - F[1]) * 0.30, F[2] + (E[2] - F[2]) * 0.62];
-      const r0 = rT * (leader ? 0.62 : 0.56), r1 = Math.max(0.7, rT * 0.22);
-      limb(T, F, C, E, r0, r1, MAT.BARK, g, 1);
-      const dirE = norm3(sub(E, C));
-      twigFan(E, dirE, g, young ? 2 : 3, cw * 0.11);
-      ends.push(endClump(E, g, leader ? 1.0 : 1.05, i % 2 ? MAT.FOL_A : MAT.FOL_B));
-      const nS = young ? 1 : mid ? 2 : 3;
-      for (let j = 0; j < nS && !leader; j++) {
-        const t = 0.38 + j * 0.2 + rng() * 0.08, S = bez(F, C, E, t), side = (j % 2 ? 1 : -1) * (0.55 + 0.4 * rng());
-        const az2 = az + side, rr = 0.80 + 0.16 * rng(), tp = j === 0 ? -0.62 + 0.25 * rng() : j === 1 ? -0.25 + 0.4 * rng() : 0.2 + 0.5 * rng();
-        const E2 = [Cc[0] + Math.cos(az2) * Rx * rr, Cc[1] + Math.sin(az2) * Ry * rr, Cc[2] + Rz * tp];
-        const C2 = [S[0] + (E2[0] - S[0]) * 0.45, S[1] + (E2[1] - S[1]) * 0.45, S[2] + (E2[2] - S[2]) * 0.62 + Rx * 0.08];
-        limb(T, S, C2, E2, Math.max(0.8, r0 * (0.62 - j * 0.1)), 0.6, MAT.BARK, g, 2);
-        twigFan(E2, norm3(sub(E2, C2)), g, young ? 2 : 3, cw * 0.10);
-        ends.push(endClump(E2, g, 0.86 + 0.2 * rng(), (i + j) % 2 ? MAT.FOL_B : MAT.FOL_A));
-      }
-    }
-    // the heart of the crown: a few clumps across its face so the crown closes and the far limbs do not show through
-    const nFill = young ? 2 : mid ? 4 : 7;
-    for (let i = 0; i < nFill; i++) {
-      const a = rng() * 6.283, rr = 0.15 + 0.3 * rng();
-      const E = [Cc[0] + Math.cos(a) * Rx * rr, Cc[1] + Ry * (0.2 + 0.45 * rng()), Cc[2] + Rz * (-0.55 + 1.1 * (i + rng()) / nFill)];
-      const c = endClump(E, 1 + (i % T.groups), 1.18, i % 2 ? MAT.FOL_A : MAT.FOL_B); c.fill = true; c.rank -= 0.25;
-    }
-    rankClumps(T);
-    return T;
-  }
-
-  // SPIRE (red spruce) and LARCH (tamarack): one straight stem, whorls of boughs. A spruce bough is a
-  // drooping plate with a lifted tip and a dark collar of foliage round the stem; a tamarack bough is a
-  // thin level limb with a few soft tufts and spur twigs, and the stem shows all the way up.
-  function buildSpire(sp, size, variant) {
-    const T = newTree(sp, size, variant), rng = rngOf(hashKey(sp.key) + variant * 7919 + 23), H = T.H, cw = T.cw, larch = sp.form === 'larch';
-    const rT = Math.max(1.1, sp.dbh * M2PX * 0.5 * size * 1.1), lean = (rng() - 0.5) * 2 * sp.lean * H;
-    const top = [lean, 0, H], bow = [lean * 0.25 + (rng() - 0.5) * H * 0.02, 0, H * 0.5];
-    limb(T, [0, 0, 0], bow, top, rT * 1.2, 0.55, MAT.BARK, 0, 0);
-    const stem = (z) => bez([0, 0, 0], bow, top, clamp(z / H, 0, 1));
-    const cbH = H * sp.cb, n = clamp(Math.round(sp.tiers * Math.pow(size, 0.45)), 4, sp.tiers), Rmax = cw / 2;
-    T.env = { c: [lean * 0.5, 0, (cbH + H) / 2], r: [Rmax, Rmax, (H - cbH) / 2], cone: true, cbH, H };
-    const a0 = rng() * 6.28;
-    // stubs of dead lower boughs under the live crown
-    for (let d = 0; d < sp.dead && size > 0.3; d++) {
-      const z = cbH * (0.45 + 0.5 * (d + rng()) / sp.dead), S = stem(z), az = rng() * 6.283, L = Rmax * (0.25 + 0.2 * rng());
-      const E = [S[0] + Math.cos(az) * L, S[1] + Math.sin(az) * L * 0.6, z - L * 0.15];
-      limb(T, S, [(S[0] + E[0]) / 2, (S[1] + E[1]) / 2, z + L * 0.05], E, 0.7, 0.5, MAT.TWIG, 0, 2);
-    }
-    for (let k = 0; k < n; k++) {
-      const u = k / n, z = cbH + (H * 0.94 - cbH) * (1 - Math.pow(1 - u, 1.22)) + (larch ? (rng() - 0.5) * H * 0.02 : 0);
-      const Rk = Math.max(larch ? 5 : 6, Rmax * Math.pow(1 - u, sp.taper) * (0.9 + 0.2 * rng())), S = stem(z);
-      const zNext = cbH + (H * 0.94 - cbH) * (1 - Math.pow(1 - (k + 1) / n, 1.22)), gap = Math.max(5, zNext - z);
-      const m = clamp(Math.round(Rk / (larch ? 9 : 7)) + 2, 3, larch ? 5 : 7);
-      if (sp.collar && Rk > 9) {
-        const r = [Rk * 0.46, Rk * 0.46, Math.max(3.5, gap * 0.52)];
-        clump(T, [S[0], S[1], z + gap * 0.1], r, 0, MAT.FOL_B, 0, { env: [0, 0.3, 0.2], rank: 0.2 + 0.6 * u, kind: 'collar', keep: 1 });
-      }
-      for (let j = 0; j < m; j++) {
-        if (rng() < sp.gappy && k > 0) continue;
-        const g = ++T.groups, az = a0 + k * 2.1 + (j + (rng() - 0.5) * 0.5) / m * 6.283, ca = Math.cos(az), sa = Math.sin(az);
-        const L = Rk * (0.82 + 0.3 * rng()), drop = sp.droop * L * (0.6 + 0.5 * (1 - u));
-        const E = [S[0] + ca * L, S[1] + sa * L, z - drop + L * 0.06];
-        const C = [S[0] + ca * L * 0.5, S[1] + sa * L * 0.5, z + L * (larch ? 0.10 : 0.16)];
-        limb(T, S, C, E, Math.max(0.7, rT * 0.2 * (1 - u) + 0.6), 0.5, larch ? MAT.TWIG : MAT.BARK, g, 1);
-        const out = norm3([ca, sa, 0.25]);
-        if (larch) {
-          // tufts along the bough, and spur twigs that are the bare tree's texture
-          const nT = Rk > 18 ? 3 : 2;
-          for (let q = 0; q < nT; q++) {
-            const t = (q + 0.9) / (nT + 0.4), P = bez(S, C, E, t), r0 = clamp(Rk * (0.24 - 0.03 * q) * (0.9 + 0.3 * rng()), 3.2, 11);
-            const r = [r0 * 1.25, r0, r0 * 0.78];
-            clump(T, [P[0], P[1], P[2] - r[2] * 0.25], r, az, (q + j) % 2 ? MAT.FOL_A : MAT.FOL_B, g, { lobes: puffLobes(rng, r, 2, 0.8), env: out, rank: 0.5 * u + 0.5 * t + (rng() - 0.5) * 0.3 });
-            const sgn = q % 2 ? 1 : -1, tw = [P[0] - sa * sgn * r0 * 0.9, P[1] + ca * sgn * r0 * 0.9, P[2] - r0 * 0.55];
-            limb(T, P, [(P[0] + tw[0]) / 2, (P[1] + tw[1]) / 2, P[2] - r0 * 0.1], tw, 0.5, 0.5, MAT.TWIG, g, 3); T.tips.push({ c: tw, g });
-          }
-          T.tips.push({ c: E, g });
-        } else {
-          const r = [Math.max(4.5, L * sp.plate[0]), Math.max(4, L * sp.plate[1]), Math.max(3.4, L * sp.plate[2])];
-          const P = bez(S, C, E, 0.62), lobes = [];
-          lobes.push({ o: [r[0] * 0.72, 0, -r[2] * 0.15 + L * 0.07], r: [Math.max(3, r[0] * 0.5), Math.max(3, r[1] * 0.62), Math.max(2.6, r[2] * 0.7)] });      // the lifted tip
-          lobes.push({ o: [r[0] * 0.05, r[1] * 0.45, -r[2] * 0.75], r: [Math.max(3, r[0] * 0.55), Math.max(3, r[1] * 0.5), Math.max(2.6, r[2] * 0.75)] });      // the hang
-          if (r[0] > 9) lobes.push({ o: [-r[0] * 0.5, -r[1] * 0.3, -r[2] * 0.6], r: [Math.max(3, r[0] * 0.45), Math.max(3, r[1] * 0.5), Math.max(2.6, r[2] * 0.7)] });
-          clump(T, P, r, az, j % 2 ? MAT.FOL_A : MAT.FOL_A, g, { lobes, env: out, rank: 0.5 + 0.4 * u + (rng() - 0.5) * 0.2, kind: 'plate' });
-        }
-      }
-    }
-    // the leader
-    const g = ++T.groups, zt = H * 0.94;
-    if (larch) {
-      T.tips.push({ c: top, g });
-    } else {
-      const r1 = [Math.max(4, Rmax * 0.14), Math.max(4, Rmax * 0.14), Math.max(5, H * 0.035)];
-      clump(T, add(stem(zt - r1[2] * 0.6), [0, 0, 0]), r1, 0, MAT.FOL_A, g, { env: [0, 0.2, 1], rank: 0.9, kind: 'collar' });
-      const r2 = [3.2, 3.2, Math.max(4.2, H * 0.03)];
-      clump(T, add(stem(zt + r1[2] * 0.7), [0, 0, 0]), r2, 0, MAT.FOL_A, g, { env: [0, 0.2, 1], rank: 0.95, kind: 'collar' });
+    const by = new Map(); for (const c of g.clumps) { if (!by.has(c.m)) by.set(c.m, []); by.get(c.m).push(c); }
+    for (const [m, list] of by) {
+      const main = list.reduce((A, B) => A.rx * A.ry * A.rz >= B.rx * B.ry * B.rz ? A : B), c = W3(main.x, main.y, main.z);
+      const lobes = list.filter(q => q !== main).map(q => ({ o: sub(W3(q.x, q.y, q.z), c), r: [q.rx, q.rz, q.ry] }));
+      const e = [(c[0] - T.env.c[0]) / T.env.r[0], (c[1] - T.env.c[1]) / T.env.r[1], (c[2] - T.env.c[2]) / T.env.r[2]];
+      const rank = clamp(c[2] / T.H, 0, 1) * 0.6 + clamp(Math.hypot(e[0], e[1]), 0, 1.2) * 0.3 + 0.1 * ((m * 0.618) % 1);
+      clump(T, c, [main.rx, main.rz, main.ry], 0, m % 3 === 1 ? MAT.FOL_B : MAT.FOL_A, 1 + m, { lobes, env: e, rank });
+      // deciduous: a twig to each lobe, so the bare and thin shapes keep the crown's outline in wood
+      if (!sp.evergreen) for (const l of lobes) { const b = add(c, mul(l.o, 0.9)); limb(T, c, add(mul(add(c, b), 0.5), [0, 0, -1]), b, 1.0, 0.7, MAT.TWIG, 1 + m, 2).spray = true; }
     }
     rankClumps(T);
     return T;
@@ -328,8 +226,8 @@
   function shapeClumps(T, shape) {
     if (shape === 'bare') return [];
     if (shape === 'full') return T.clumps;
-    if (shape === 'thin') return T.clumps.map(c => Object.assign({}, c, { r: mul(c.r, c.kind === 'collar' ? 0.7 : 0.56).map(v => Math.max(2.4, v)), lobes: c.lobes.slice(0, 2).map(l => ({ o: mul(l.o, 0.58), r: mul(l.r, 0.58).map(v => Math.max(2.0, v)) })) }));
-    if (shape === 'fall') return T.clumps.filter(c => c.order > 0.5).map(c => Object.assign({}, c, { r: mul(c.r, 0.9), lobes: c.lobes.slice(0, 3) }));
+    if (shape === 'thin') return T.clumps.map(c => Object.assign({}, c, { r: mul(c.r, 0.56).map(v => Math.max(2.4, v)), lobes: c.lobes.map(l => ({ o: l.o, r: mul(l.r, 0.56).map(v => Math.max(2.0, v)) })) }));
+    if (shape === 'fall') return T.clumps.filter(c => c.order > 0.5).map(c => Object.assign({}, c, { r: mul(c.r, 0.9), lobes: c.lobes.filter((l, i) => i % 2 === 0) }));
     throw new Error('TreeRig6: unknown shape "' + shape + '"');
   }
 
@@ -337,7 +235,7 @@
   function model(key, o) {
     o = o || {}; const sp = need(key), size = sizeOf(o), variant = (o.variant | 0) % VARIANTS, id = key + '|' + size + '|' + variant;
     let T = MODELS.get(id);
-    if (!T) { T = sp.form === 'round' ? buildRound(sp, size, variant) : buildSpire(sp, size, variant); T.key = key; MODELS.set(id, T); }
+    if (!T) { T = buildFrom4(sp, size, variant); T.key = key; MODELS.set(id, T); }
     return T;
   }
 
@@ -349,6 +247,7 @@
     const bend = sp.wind[0] * T.H * w, la = sp.wind[1] * T.H / 300 * w;
     if (w <= 0 || (sway | 0) === 0) return { at: (P) => P, w, id: true };
     return { w, at: (P, g) => {
+      if (P[2] <= Math.max(4, T.H * 0.06)) return P;                                             // the foot rows are rigid
       const hz = Math.pow(clamp(P[2] / T.H, 0, 1), 1.8), r = Math.hypot(P[0] - (T.env ? T.env.c[0] : 0), P[1]) / (T.cw / 2);
       const gp = ph + (g || 0) * 2.399;
       const dx = bend * hz * (0.35 * w + 0.5 * Math.sin(ph)) + (g ? la * Math.pow(clamp(r, 0, 1.3), 1.2) * Math.sin(gp) : 0);
@@ -391,7 +290,7 @@
   const FACE = { TOP: 0, LEFT: 1, FRONT: 2, RIGHT: 3, UNDER: 4 };
   const FACE_N = [[0, 0.12, 1], [-0.86, 0.42, 0.12], [0, 1, 0.16], [0.86, 0.42, 0.12], [0, 0.55, -0.84]];
   const LOBE_W = 0.6;                                                   // how much a lobe bends the face boundary
-  const ENV_W = 0.55;                                                   // how much of a clump's normal is the crown's
+  const ENV_W = 1.5;                                                    // how much of a clump's normal is the crown's
   const WOOD_N = [[0, 0.3, 1], [-0.80, 0.56, 0.16], [0, 1, 0.12], [0.80, 0.56, 0.16], [0, 0.6, -0.8]];
 
   function frame(key, o) {
@@ -407,13 +306,13 @@
 
     // limbs first: sampled spheres
     for (const L of T.limbs) {
+      if (L.spray && shape === 'full') continue;                       // the twig spray shows only where leaves are thin or gone
       const a = L.a, c = L.c, b = L.b, lg = L.level > 0 ? L.g : 0;   // each sampled point is posed, so the foot is exactly still
       const pid = parts.length; parts.push({ kind: 'limb', mat: L.mat, limb: L, n: WOOD_N.map(norm3), c: pose.at(bez(a, c, b, 0.5), lg), orderByte: 0, g: L.g, level: L.level });
       const len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) + Math.hypot(c[0] - (a[0] + b[0]) / 2, c[1] - (a[1] + b[1]) / 2, c[2] - (a[2] + b[2]) / 2);
       const steps = Math.max(2, Math.ceil(len * 2.2)), flat = Math.abs(b[2] - a[2]) < 1.2 * Math.hypot(b[0] - a[0], b[1] - a[1]);
       for (let s = 0; s <= steps; s++) {
         const t = s / steps, P = pose.at(bez(a, c, b, t), lg); let r = lerp(L.r0, L.r1, t);
-        if (L.level === 0 && t < 0.06) r *= 1 + (0.06 - t) * 5;            // the root flare
         const sx = px + P[0], sy = py - P[2] * CE + P[1] * SE, dP = P[1] * CE + P[2] * SE;
         if (r < 0.8) {
           const X = Math.round(sx), Y = Math.round(sy); if (X < 0 || Y < 0 || X >= W || Y >= Hh) continue;
@@ -423,7 +322,7 @@
         const rr = Math.max(r, 1.0), x0 = Math.floor(sx - rr), x1 = Math.ceil(sx + rr), y0 = Math.floor(sy - rr), y1 = Math.ceil(sy + rr);
         for (let Y = y0; Y <= y1; Y++) for (let X = x0; X <= x1; X++) {
           if (X < 0 || Y < 0 || X >= W || Y >= Hh) continue;
-          if (L.level === 0 && Y > py + Math.max(1, Math.round(L.r0 * 0.42))) continue;   // the foot is cut flat: the near root flare, no more
+          if (Y > py + 1) continue;   // the foot is cut flat, one row under the pivot as in pass 4
           const dx = X + 0.5 - sx - 0.5, dy = Y + 0.5 - sy - 0.5, d2 = dx * dx + dy * dy; if (d2 > rr * rr) continue;
           const i = Y * W + X, dd = dP + Math.sqrt(rr * rr - d2); if (dd <= depth[i]) continue;
           const nx = dx / rr, ny = dy / rr;
@@ -439,7 +338,7 @@
       const cc = pose.at(C.c, C.g), pid = parts.length, e = norm3(C.env);
       const stock = C.kind === 'plate' ? [[0, 0.1, 1], [-0.8, 0.45, 0.25], [0, 1, 0.2], [0.8, 0.45, 0.25], [0, 0.5, -0.86]] : FACE_N;
       const wEnv = C.kind === 'collar' ? 0.3 : ENV_W;
-      parts.push({ kind: 'clump', mat: C.mat, clump: C, c: cc, n: stock.map(n => norm3([n[0] + e[0] * wEnv, n[1] + e[1] * wEnv * 0.6, n[2] + e[2] * wEnv * 0.5])), orderByte: C.orderByte, g: C.g });
+      parts.push({ kind: 'clump', mat: C.mat, clump: C, c: cc, n: stock.map(n => norm3([n[0] + e[0] * wEnv, n[1] + e[1] * wEnv * 0.8, n[2] + Math.max(0, e[2]) * wEnv * 0.3])), orderByte: C.orderByte, g: C.g });
       const lobes = [{ o: [0, 0, 0], r: C.r }].concat(C.lobes);
       for (const l of lobes) ell.push({ pid, mc: cc, mr: C.r, c: add(cc, rot(l.o, C.yaw)), r: l.r, yaw: C.yaw, main: l.o[0] === 0 && l.o[1] === 0 && l.o[2] === 0 });
     }
@@ -506,9 +405,9 @@
   for (const k in LEAF_ST) { LEAF_SH[k] = []; for (const rows of LEAF_ST[k]) for (const mir of [false, true]) { const h = rows.length, w = rows[0].length, px = [];
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (rows[y][mir ? w - 1 - x : x] !== '.') px.push([x - (w >> 1), y - (h >> 1)]); LEAF_SH[k].push(px); } }
   const GRAINS = {   // lattice pitch px · rotation · jitter · share of leaves a step darker · share a step lighter
-    RedSpruce: { st: 'needle', w: 4.6, h: 2.6, rot: -0.62, jit: 0.60, dark: 0.16, light: 0.05 },
-    RedMaple:  { st: 'maple',  w: 4.3, h: 3.2, rot: -0.30, jit: 0.75, dark: 0.24, light: 0.10 },
-    Tamarack:  { st: 'tuft',   w: 2.9, h: 2.8, rot:  0.60, jit: 0.80, dark: 0.18, light: 0.06 },
+    RedSpruce: { st: 'needle', w: 4.6, h: 2.6, rot: -0.62, jit: 0.60, dark: 0.13, light: 0 },
+    RedMaple:  { st: 'maple',  w: 4.3, h: 3.2, rot: -0.30, jit: 0.75, dark: 0.15, light: 0 },
+    Tamarack:  { st: 'tuft',   w: 2.9, h: 2.8, rot:  0.60, jit: 0.80, dark: 0.13, light: 0 },
   };
   function lh(a, b, c) { let x = (Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263) + Math.imul(c | 0, 1274126177)) | 0; x = Math.imul(x ^ (x >>> 13), 1103515245); x ^= x >>> 16; return (x >>> 0) / 4294967296; }
   function leaves(fr) {
@@ -542,7 +441,54 @@
           part[j] = pid; face[j] = face0[S.s]; occ[j] = occ0[S.s]; mat[j] = P.mat; brk[j] = bk; leaf[j] = sid; }
       }
     }
-    fr.leaves = n;
+    // NO SINGLE PIXELS. (1) a leaf pixel that overhangs the clump must sit in a 2 x 2 block of tree, or it goes;
+    // (2) every foliage pixel must sit in a 2 x 2 block of its own value (clump, face, self-shadow, break), or it
+    // takes the value of a neighbour that does.
+    const op = (i) => part[i] >= 0;
+    for (let pass = 0; pass < 3; pass++) { const kill = [];
+      for (let y = 1; y < Hh - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x; if (part[i] < 0 || part0[i] >= 0) continue;
+        const l = op(i - 1), r = op(i + 1), u = op(i - W), d = op(i + W);
+        if (!((l && u && op(i - W - 1)) || (r && u && op(i - W + 1)) || (l && d && op(i + W - 1)) || (r && d && op(i + W + 1)))) kill.push(i); }
+      for (const i of kill) { part[i] = -1; mat[i] = 0; depth[i] = -1e9; leaf[i] = 0; brk[i] = 0; }
+      if (!kill.length) break; }
+    const isF = (i) => part[i] >= 0 && parts[part[i]].kind === 'clump';
+    const K = new Int32Array(N).fill(-1), setK = (i) => { K[i] = isF(i) ? part[i] * 256 + face[i] * 16 + occ[i] * 4 + brk[i] : -1; };
+    for (let i = 0; i < N; i++) setK(i);
+    // would pixel i, holding value k, sit in a 2 x 2 block of k?
+    const fits = (i, k) => { const l = K[i - 1] === k, r = K[i + 1] === k, u = K[i - W] === k, d = K[i + W] === k;
+      return (l && u && K[i - W - 1] === k) || (r && u && K[i - W + 1] === k) || (l && d && K[i + W - 1] === k) || (r && d && K[i + W + 1] === k); };
+    const take = (i, j) => { part[i] = part[j]; face[i] = face[j]; occ[i] = occ[j]; brk[i] = brk[j]; leaf[i] = leaf[j]; mat[i] = mat[j]; K[i] = K[j]; };
+        const drop = (i) => { leaf[i] = 0; brk[i] = 0; K[i] = -1;   // what a leaf hid comes back if it was wood
+      if (part0[i] >= 0 && parts[part0[i]].kind === 'limb') { part[i] = part0[i]; face[i] = face0[i]; occ[i] = occ0[i]; depth[i] = depth0[i]; hz[i] = hz0[i]; mat[i] = parts[part0[i]].mat; }
+      else { part[i] = -1; mat[i] = 0; depth[i] = -1e9; } };
+    let left = 0;
+    for (let pass = 0; pass < 24; pass++) { left = 0;
+      for (let y = 1; y < Hh - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x; if (K[i] < 0 || fits(i, K[i])) continue;
+        let best = -1, fb = -1;
+        for (const j of [i - 1, i + 1, i - W, i + W]) { if (K[j] < 0 || K[j] === K[i]) continue; if (fits(i, K[j])) { if (best < 0 || part[j] === part[i]) best = j; } else if (fits(j, K[j]) && fb < 0) fb = j; }
+        if (best >= 0) take(i, best);
+        else if (pass >= 3 && (part[i - 1] < 0 || part[i + 1] < 0 || part[i - W] < 0 || part[i + W] < 0) && y < py - 2) drop(i);   // a lone pixel on the outline
+        else if (pass >= 6) { left++;   // stuck: make the fullest 2 x 2 block round it one value
+          let bb = null, bn = 0;
+          for (const q of [[i - W - 1, i - W, i - 1], [i - W, i - W + 1, i + 1], [i - 1, i + W - 1, i + W], [i + 1, i + W, i + W + 1]]) { if (K[q[0]] < 0 || K[q[1]] < 0 || K[q[2]] < 0) continue;
+            for (const j of q) { let n = 0; for (const t of q) if (K[t] === K[j]) n++; if (n > bn) { bn = n; bb = [q, j]; } } }
+          if (bb) { const src = bb[1]; for (const t of bb[0]) if (K[t] !== K[src]) take(t, src); take(i, src); } }
+        else { if (fb >= 0 && pass >= 2) take(i, fb); left++; } }
+      if (!left) break; }
+    for (let pass = 0; pass < 12 && left; pass++) { left = 0;   // what is still loose and on the outline goes
+      for (let y = 1; y < Hh - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x; if (K[i] < 0 || fits(i, K[i])) continue;
+        let j = -1; for (const t of [i - W, i + W, i - 1, i + 1]) if (K[t] >= 0 && K[t] !== K[i] && fits(i, K[t])) { j = t; break; }
+        if (j >= 0) take(i, j); else if (part[i - 1] < 0 || part[i + 1] < 0 || part[i - W] < 0 || part[i + W] < 0 || (part0[i] >= 0 && parts[part0[i]].kind === 'limb')) drop(i); else {
+          let done = false; for (const t of [i - 1, i + 1, i - W, i + W]) if (part[t] >= 0 && K[t] < 0) { take(i, t); depth[i] = depth[t]; hz[i] = hz[t]; brk[i] = 0; leaf[i] = 0; K[i] = -1; done = true; break; }
+          if (!done) for (const t of [i - W, i + W, i - 1, i + 1]) if (K[t] >= 0 && K[t] !== K[i]) { take(i, t); break; } }
+        left++; } }
+    for (let pass = 0; pass < 8 && left; pass++) { left = 0;    // the last few: one value over the fullest 2 x 2 block round each
+      for (let y = 1; y < Hh - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x; if (K[i] < 0 || fits(i, K[i])) continue; left++;
+        let bb = null, bn = -1;
+        for (const q of [[i - W - 1, i - W, i - 1], [i - W, i - W + 1, i + 1], [i - 1, i + W - 1, i + W], [i + 1, i + W, i + W + 1]]) { if (K[q[0]] < 0 || K[q[1]] < 0 || K[q[2]] < 0) continue;
+          let n = 0; for (const t of q) if (K[t] === K[i]) n++; if (n > bn) { bn = n; bb = q; } }
+        if (bb) { for (const t of bb) if (K[t] !== K[i]) take(t, i); } else drop(i); } }
+    fr.leaves = n; fr.loose = left;
   }
 
   // ---- TIDY: no shape under 3 x 3 ----------------------------------------------------------------
@@ -637,6 +583,12 @@
         while (st.length) { const i = st.pop(); pxs.push(i); const x = i % W; for (const j of [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W]) if (j >= 0 && j < N && snow[j] === 64 && !seen[j]) { seen[j] = 1; st.push(j); } }
         let ok = false; for (const i of pxs) { let all = (i % W) + 2 < W && i + 2 * W + 2 < N; for (let dy = 0; dy < 3 && all; dy++) for (let dx = 0; dx < 3; dx++) if (snow[i + dy * W + dx] !== 64) { all = false; break; } if (all) { ok = true; break; } }
         if (!ok) for (const i of pxs) snow[i] = 128; } }
+    // snow on foliage keeps the leaf rule: a snowed pixel outside a 2 x 2 block of snow waits for the next step
+    for (const cover of [64, 128, 200]) for (let pass = 0; pass < 4; pass++) { const up = [], s = (i) => snow[i] <= cover && part[i] >= 0;
+      for (let Y = 1; Y < Hh - 1; Y++) for (let X = 1; X < W - 1; X++) { const i = Y * W + X; if (snow[i] > cover || part[i] < 0 || parts[part[i]].kind !== 'clump') continue;
+        const l = s(i - 1), r = s(i + 1), u = s(i - W), d = s(i + W);
+        if (!((l && u && s(i - W - 1)) || (r && u && s(i - W + 1)) || (l && d && s(i + W - 1)) || (r && d && s(i + W + 1)))) up.push(i); }
+      if (!up.length) break; for (const i of up) snow[i] = cover === 64 ? 128 : cover === 128 ? 200 : 255; }
     fr.snow = snow;
   }
 
@@ -787,7 +739,7 @@
   }
   function castShadow(fr, sky) {
     const sh = shearOf(sky || REF_SKY), W = fr.w, Hh = fr.h, px = fr.pivot[0], py = fr.pivot[1];
-    const tr = Math.max(2, fr.T.limbs[0].r0 * 1.3), ex = Math.round(tr * 2.2 + 2), ey = Math.round(tr * 0.8 + 1.5);
+    const tr = Math.max(2, (fr.T.trunkR || fr.T.limbs[0].r0) * 1.3), ex = Math.round(tr * 2.2 + 2), ey = Math.round(tr * 0.8 + 1.5);
     let x0 = -ex, x1 = ex, y0 = -ey, y1 = ey;
     if (sh) for (const h of [0, py]) for (const x of [-px, W - px]) { const X = x + h * sh[0], Y = h * sh[1]; x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y); }
     x0 = Math.floor(x0) - 1; y0 = Math.floor(y0) - 1; const w = Math.ceil(x1) - x0 + 2, h = Math.ceil(y1) - y0 + 2, a = new Uint8Array(w * h);

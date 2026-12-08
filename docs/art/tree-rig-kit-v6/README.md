@@ -58,12 +58,21 @@ A and mask B.
 
 ## The light, in plain words
 
-**Leaves.** Crowns carry pass 4's leaf read (the owner preferred it to bare clumps): each clump's surface is laid
-with pass 4's leaf stencils on a jittered lattice that rides the clump. A leaf is flat: it takes the one face and
-self-shadow step under its centre, and may carry a tone break of one step, stored in `_form` blue bits 2-3 (0 none,
-1 one step darker, 2 one step lighter; the base between leaves is one step darker). Leaves overhang what is behind
-their clump, so outlines are cut by leaf shapes. This breaks the 3 x 3 rule on purpose; the `shapes` check judges the
-clump form under the leaves (`frame(key, { leaf: false })`) and reports the leaf layer's single-pixel share.
+**Form.** Pass 6 does not grow its own trees. It asks the live rig (`treeIsoRig4.js`, loaded first, never edited) for
+the summer tree of the same species, variant and size and takes its limbs and leaf masses as they are; each pass 4
+leaf mass is one pass 6 clump. So silhouette, fork, visible limbs, sky gaps, root flare and true height are pass 4's:
+measured over ten height slices they agree to a pixel or two (mature maple 262 px against 263; spruce 308 against
+308; tamarack 242 against 242). The bare, thin and fall shapes are the same skeleton with a twig to each leaf mass.
+
+**Leaves.** Each clump is laid with pass 4's leaf stencils on a jittered lattice that rides the clump. A leaf is
+flat: it takes the one face and self-shadow step under its centre, and may be one step darker (never lighter),
+stored in `_form` blue bits 2-3. Then the no-single-pixel rule: every foliage pixel must sit in a 2 x 2 block of its
+own value or it takes a neighbour's, and an overhanging leaf pixel outside any 2 x 2 block of tree is removed. The
+`shapes` check fails on any single pixel of its own value; about 0.004% of foliage pixels remain as a one-pixel tab
+where four clusters meet at a point. Snow on foliage follows the same 2 x 2 rule.
+
+**Light, by side.** A clump's face directions lean hard toward where the clump sits on the crown, so a tree has one
+lit side and one shaded side that follow the sun, and under-faces and clumps beneath others are a step darker.
 
 Nothing is lit in the colour sheet. A crown is a modest number of clumps; each clump has five flat faces (top, left,
 front, right, under); every pixel of a face carries that face's single normal, tilted by where the clump sits on the
@@ -114,7 +123,9 @@ for the proof sheets.
 
 ## Palette
 
-`TreeRig6.PALETTE`: 18 tones of the 22-colour master ramp plus a seven-tone **tree set**, for trees only (`e1` `#33614A`, `e2`
-`#3D6F30`, `e3` `#638A38` are pass 4's own spruce, maple and tamarack greens; `e4` `#A3BF52` new leaf; `e5` `#7E2A20`
-dark red; `e6` `#A8432A` leaf red; `e7` `#C8752E` leaf orange). No ramp uses the master buoy red or orange: those stay
-for man-made things. The master palette is not widened; that is decided once all ten species are drawn. The checker refuses any ramp tone or albedo pixel off that list.
+`TreeRig6.PALETTE`: the master ramp tones the trees use plus a **tree set**, for trees only. Its greens are pass 4's
+own ramp tones: one shared deep tone `t0` `#13241D`, then shade, mid and high per species (spruce `#19322C` `#284C3A`
+`#506E4F`; maple `#1D3622` `#305725` `#587939`; tamarack `#2C4025` `#4D6C2C` `#789040`). Leaf colours: dark red
+`#7E2A20`, red `#A8432A`, orange `#C8752E`, yellow `#C1A040`, gold `#917A2C`. No ramp uses the master buoy red,
+orange or oilskin yellow, nor the old mint and lime tones. The master palette is not widened; that is decided once
+all ten species are drawn. The checker refuses any ramp tone or albedo pixel off that list.

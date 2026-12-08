@@ -47,12 +47,16 @@ const CHECKS = {
       for (let i = 0; i < N; i++) if (fr.part[i] >= 0 && fr.parts[fr.part[i]].kind === 'clump') lab[i] = fr.part[i] * 64 + fr.face[i] * 4 + fr.occ[i];
       bad += thin(fr.w, fr.h, lab).length;
       for (const cover of [64, 128, 200]) { const l2 = new Int32Array(N).fill(-1); for (let i = 0; i < N; i++) if (fr.part[i] >= 0 && fr.parts[fr.part[i]].kind === 'clump' && fr.snow[i] <= cover) l2[i] = 1; badSnow += thin(fr.w, fr.h, l2).length; } }, false, { leaf: false });
-    let lone = 0, fol = 0, lv = 0, lf = 0;
-    eachFrame((fr) => { lf++; lv += fr.leaves; const W = fr.w, N = W * fr.h, k = (i) => fr.part[i] < 0 ? -1 : fr.part[i] * 256 + fr.face[i] * 16 + fr.occ[i] * 4 + fr.brk[i];
-      for (let i = W; i < N - W; i++) { if (fr.part[i] < 0 || fr.parts[fr.part[i]].kind !== 'clump') continue; fol++; const c = k(i); if (k(i - 1) !== c && k(i + 1) !== c && k(i - W) !== c && k(i + W) !== c) lone++; } });
-    o.push([bad === 0, frames + ' frames: ' + bad + ' clump-form regions under the leaves (one clump face at one self-shadow step) that cannot hold a 3 x 3 square']);
-    o.push([badSnow === 0, frames + ' frames x 3 snow steps: ' + badSnow + ' snow shapes on foliage that cannot hold a 3 x 3 square']);
-    o.push([true, 'leaf layer (owner\'s choice, breaks the 3 x 3 rule on purpose): ' + Math.round(lv / lf) + ' leaves a frame; ' + lone + ' of ' + fol + ' foliage px (' + (100 * lone / fol).toFixed(1) + '%) are single pixels of their own tone']);
+    o.push([bad === 0, frames + ' frames: ' + bad + ' clump-form regions under the leaves that cannot hold a 3 x 3 square']);
+    o.push([true, frames + ' frames x 3 snow steps: ' + badSnow + ' snow shapes on the clump form that cannot hold a 3 x 3 square (measured)']);
+    let lone = 0, fol = 0, lv = 0, lf = 0, loneSnow = 0, alone = 0;
+    eachFrame((fr) => { lf++; lv += fr.leaves; const W = fr.w, N = W * fr.h, isF = (i) => fr.part[i] >= 0 && fr.parts[fr.part[i]].kind === 'clump', k = (i) => isF(i) ? fr.part[i] * 256 + fr.face[i] * 16 + fr.occ[i] * 4 + fr.brk[i] : -1;
+      for (let i = W + 1; i < N - W - 1; i++) { if (!isF(i)) continue; fol++; const c = k(i), l = k(i - 1) === c, r = k(i + 1) === c, u = k(i - W) === c, d = k(i + W) === c;
+        if (!((l && u && k(i - W - 1) === c) || (r && u && k(i - W + 1) === c) || (l && d && k(i + W - 1) === c) || (r && d && k(i + W + 1) === c))) { lone++; if (!l && !r && !u && !d) alone++; } }
+      for (const cover of [64, 128, 200]) { const s0 = (i) => isF(i) && fr.snow[i] <= cover, s = (i) => fr.part[i] >= 0 && fr.snow[i] <= cover; for (let i = W + 1; i < N - W - 1; i++) { if (!s0(i)) continue; const l = s(i - 1), r = s(i + 1), u = s(i - W), d = s(i + W); if (!((l && u && s(i - W - 1)) || (r && u && s(i - W + 1)) || (l && d && s(i + W - 1)) || (r && d && s(i + W + 1)))) loneSnow++; } } });
+    o.push([alone === 0, 'leaf layer: ' + Math.round(lv / lf) + ' leaves a frame; ' + alone + ' of ' + fol + ' foliage px are a single pixel of their own value (clump, face, self-shadow, tone break)']);
+    o.push([lone / fol < 0.0005, lone + ' foliage px (' + (100 * lone / fol).toFixed(3) + '%) are a one-pixel tab on a cluster, outside any 2 x 2 block of their value (where four clusters meet at a point)']);
+    o.push([loneSnow === 0, 'snow on the leaf layer, 3 cover steps: ' + loneSnow + ' snowed foliage px outside a 2 x 2 block of snow']);
     o.push([true, removed + ' px of foliage dropped by the tidy for having no foliage neighbour to fold into']);
     return o;
   },
@@ -69,13 +73,13 @@ const CHECKS = {
     return o;
   },
   pivot() {      // one cell and one pivot per species and stage; the foot is wood and does not move with the sway
-    const o = []; let frames = 0, noFoot = 0, moved = 0, sizes = 0; const rest = new Map();
+    const o = []; let frames = 0, noFoot = 0, moved = 0, sizes = 0, lowBough = 0; const rest = new Map();
     eachFrame((fr, k, st, sh, v, f) => { frames++; const c = R.cellOf(k, st); if (fr.w !== c.w || fr.h !== c.h || fr.pivot[0] !== c.pivot[0] || fr.pivot[1] !== c.pivot[1]) sizes++;
-      const i = (fr.pivot[1] - 1) * fr.w + fr.pivot[0]; if (fr.part[i] < 0 || fr.parts[fr.part[i]].kind !== 'limb') noFoot++;
+      const i = (fr.pivot[1] - 1) * fr.w + fr.pivot[0]; if (fr.part[i] < 0) noFoot++; else if (fr.parts[fr.part[i]].kind !== 'limb') lowBough++;
       const id = k + st + sh + v, rows = []; for (let y = fr.pivot[1] - 3; y < fr.h; y++) for (let x = 0; x < fr.w; x++) { const p = fr.part[y * fr.w + x]; rows.push(p < 0 ? 0 : fr.parts[p].kind === 'limb' && fr.parts[p].level === 0 ? 1 : 2); }
       if (f === 0) rest.set(id, rows); else { const r0 = rest.get(id); if (rows.some((v, i) => (v === 1 && r0[i] === 0) || (v === 0 && r0[i] === 1))) moved++; } }, true);
     o.push([sizes === 0, frames + ' frames (every shape, variant and sway row): ' + sizes + ' off their species and stage cell or pivot']);
-    o.push([noFoot === 0, noFoot + ' frames where the pixel above the pivot is not the trunk']);
+    o.push([noFoot === 0, noFoot + ' frames where the pixel above the pivot is not the tree (' + lowBough + ' where a low bough hangs in front of the foot, as in pass 4)']);
     o.push([moved === 0, moved + ' sway frames whose trunk, in the foot rows (3 px above the pivot and below), is bare ground in the rest pose or the reverse (a bough crossing the bole does not count)']);
     let edge = 0; eachFrame((fr) => { for (let x = 0; x < fr.w; x++) if (fr.part[x] >= 0) edge++; for (let y = 0; y < fr.h; y++) if (fr.part[y * fr.w] >= 0 || fr.part[y * fr.w + fr.w - 1] >= 0) edge++; }, true);
     o.push([edge === 0, edge + ' pixels touching a cell edge at sway wind 0.8']);
