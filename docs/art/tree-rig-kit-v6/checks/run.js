@@ -163,18 +163,26 @@ const CHECKS = {
       if (!sp.evergreen) { const day = sp.year.find(y => y[0] === 'peak')[1] - sp.turnDays / 2, turns = []; for (let u = 0; u < 1; u += 0.1) turns.push(R.seasonAt(k, day, u).turn); o.push([Math.max(...turns) - Math.min(...turns) > 0.3, k + ' mid-turn, ten trees: turn runs ' + Math.min(...turns) + ' to ' + Math.max(...turns)]); } }
     return o;
   },
-  lamp() {       // a lamp 2 m east, head 2.5 m up: mass by mass by distance, in the tree's own ramp, never above the head plus 1 m
-    const o = [], night = WS.at({ time: 22.75 }), LP = { east: 2, south: 0.4, up: 2.5, range: 7, intensity: 1.15 }, cap = (LP.up + 1) * R.PPU, mr = 1.0 * R.M2PX;
+  lamp() {       // a lamp 2 m east, head 2.5 m up: mass by mass by distance, in the tree's own ramp, never above the head plus 1 m; a high crown on its lowest masses' lower faces, one step, never above the head plus 2 m
+    const o = [], night = WS.at({ time: 22.75 }), LP = { east: 2, south: 0.4, up: 2.5, range: 7, intensity: 1.15 }, cap1 = (LP.up + 1) * R.PPU, mr = 1.0 * R.M2PX, M8 = R.M2PX * R.HEIGHT_STEP_M;
+    const crown = (fr) => { let b = 1e9; for (const P of fr.parts) if (P.kind === 'clump') b = Math.min(b, Math.round(P.c[2] / M8) * M8 - mr); return b; };
     for (const k of KEYS) { const sp = R.byKey[k];
       for (const st of sp.evergreen ? ['summer'] : ['summer', 'bare']) {
         const fr = R.frame(k, { stage: 'mature', variant: 0, state: st }), l = R.light(fr, night, { state: st, lamps: [LP] }), N = fr.w * fr.h;
+        const hc = crown(fr) > cap1, cap = hc ? (LP.up + 2) * R.PPU : cap1;
         let f1 = 0, f2 = 0, w = 0, tan = 0, high = 0, wr = 0; const per = new Map();
         for (let i = 0; i < N; i++) { const s = l.lamp[i]; if (fr.part[i] < 0) continue; const P = fr.parts[fr.part[i]], fol = P.kind === 'clump';
           if (fol) { if (!per.has(fr.part[i])) per.set(fr.part[i], new Set()); per.get(fr.part[i]).add(s); } else if (fr.hz[i] <= cap && fr.hz[i] >= (LP.up - 1) * R.PPU) wr++;
           if (!s) continue;
           if (fol) { if (s === 2) f2++; else f1++; if (st === 'summer' && l[i * 4] > l[i * 4 + 1]) tan++; if (P.c[2] - mr > cap) high++; } else w++; }
-        const split = [...per.values()].filter(v => v.size > 1).length;
-        o.push([(w > 0 || wr < 50) && tan === 0 && high === 0 && split === 0, k + ' ' + st + ': foliage ' + f2 + ' px two steps, ' + f1 + ' one step; wood ' + w + ' px (trunk near side, twigs) of ' + wr + ' showing within 1 m of the head height (lit wherever 50 or more show); ' + tan + ' lit summer foliage px redder than green (must be 0: its own greens, not tan); ' + high + ' px on masses whose bottom is above the lamp head + 1 m; ' + split + ' masses split by the lit edge']); } }
+        const split = hc ? 0 : [...per.values()].filter(v => v.size > 1).length;   // a high crown lights lower faces, leaf by leaf
+        o.push([(w > 0 || wr < 50) && tan === 0 && high === 0 && split === 0 && !(hc && f2), k + ' ' + st + ': ' + (hc ? 'high crown, lower faces: ' : '') + 'foliage ' + f2 + ' px two steps, ' + f1 + ' one step; wood ' + w + ' px (trunk near side, twigs) of ' + wr + ' showing within 1 m of the head height (lit wherever 50 or more show); ' + tan + ' lit summer foliage px redder than green (must be 0: its own greens, not tan); ' + high + ' px on masses whose bottom is above the lamp head + ' + (hc ? 2 : 1) + ' m; ' + (hc ? 'two steps on a high crown must be 0' : split + ' masses split by the lit edge')]); } }
+    // every size of the trees whose crowns start high: the lowest masses light, one step on a high crown
+    for (const k of ['RedMaple', 'WhiteBirch', 'RedOak', 'TremblingAspen', 'WhitePine']) { const c = []; let bad = 0;
+      for (const st of R.STAGE_KEYS) { const fr = R.frame(k, { stage: st, variant: 0, state: 'summer' }), l = R.light(fr, night, { state: 'summer', lamps: [LP] }), hc = crown(fr) > cap1; let n1 = 0, n2 = 0;
+        for (let i = 0; i < l.lamp.length; i++) if (fr.part[i] >= 0 && fr.parts[fr.part[i]].kind === 'clump') { if (l.lamp[i] === 1) n1++; else if (l.lamp[i] === 2) n2++; }
+        if (hc && n2) bad++; c.push(st + ' ' + n2 + '/' + n1 + (hc ? ' (high crown)' : '')); }
+      o.push([bad === 0, k + ' summer, every size, lamp-lit foliage px two steps / one step: ' + c.join(', ')]); }
     return o;
   },
   shadow() {     // the shadow is the silhouette sheared from the foot: it meets the trunk at every sun; no disc
@@ -200,7 +208,7 @@ const CHECKS = {
     o.push([true, 'Pass 6 per shape: albedo mask normal form + snow = 17 B/px (lean: 13 B/px once the engine colours from the ramp table and drops the albedo sheet).']);
     for (const k of KEYS) { const sp = R.byKey[k], c4 = R4.cellOf(R4.byKey[k], 1), px4 = c4.w * c4.h * 4, b4 = px4 * (21 + 21 + (R4.byKey[k].fall ? 4 : 0)), n4 = 12 + (R4.byKey[k].fall ? 1 : 0);
       const c6 = R.cellOf(k, 'mature'), px6 = c6.w * c6.h * 4, b6 = px6 * 17 * sp.shapes.length, b6l = px6 * 13 * sp.shapes.length; t4 += b4; t6 += b6; t6l += b6l;
-      o.push([true, k + ': pass 4 cell ' + c4.w + 'x' + c4.h + ', ' + n4 + ' sheets, ' + px4 + ' px a sheet, ' + MB(b4) + ' MB for 3 seasons  ->  pass 6 cell ' + c6.w + 'x' + c6.h + ', ' + (5 * sp.shapes.length) + ' sheets + a ' + (R.MAT_KEYS.length * 4) + 'x' + sp.states.length + ' ramp table, ' + px6 + ' px a sheet, ' + MB(b6) + ' MB (lean ' + MB(b6l) + ' MB) for ' + sp.states.length + ' states']); }
+      o.push([true, k + ': pass 4 cell ' + c4.w + 'x' + c4.h + ', ' + n4 + ' sheets, ' + px4 + ' px a sheet, ' + MB(b4) + ' MB for 3 seasons  ->  pass 6 cell ' + c6.w + 'x' + c6.h + ', ' + (5 * sp.shapes.length) + ' sheets + a ' + (R.MAT_KEYS.length * 4) + 'x' + R.rampRows(k).length + ' ramp table (a row a state and a row per extra peak colour), ' + px6 + ' px a sheet, ' + MB(b6) + ' MB (lean ' + MB(b6l) + ' MB) for ' + sp.states.length + ' states']); }
     o.push([true, KEYS.length + ' species, mature: pass 4 ' + MB(t4) + ' MB  ->  pass 6 ' + MB(t6) + ' MB (lean ' + MB(t6l) + ' MB)']);
     let a6 = 0, a6l = 0, a4 = 0, sheets = 0; for (const k of KEYS) { const sp = R.byKey[k]; for (const st of R.STAGE_KEYS) { const c6 = R.cellOf(k, st), px6 = c6.w * c6.h * 4; a6 += px6 * 17 * sp.shapes.length; a6l += px6 * 13 * sp.shapes.length; sheets += 5 * sp.shapes.length;
       const c4 = R4.cellOf(R4.byKey[k], R.STAGES[st]), px4 = c4.w * c4.h * 4; a4 += px4 * (21 + 21 + (R4.byKey[k].fall ? 4 : 0)); } sheets++; }

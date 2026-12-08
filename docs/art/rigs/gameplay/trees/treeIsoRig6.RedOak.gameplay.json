@@ -15,7 +15,7 @@
   ],
   "rig": "Art/treeIsoRig6.js",
   "exportSymbol": "TreeRig6",
-  "derivedFromRigSha256": "85a388099a7930d59812817d880de785bd102e2a9620e57fe6375521a170a584",
+  "derivedFromRigSha256": "a16b1551a006191f24a583ea891c618874612baf37a3e78434445d5ad02ec9cd",
   "species": "RedOak",
   "frame": {
     "units": "metres (scene)",
@@ -515,7 +515,7 @@
           "base_m": 0.923,
           "top_m": 2.279,
           "walk_under": false,
-          "parts": 1880
+          "parts": 1892
         }
       },
       "LIGHT": {
@@ -611,7 +611,7 @@
           "base_m": 1.78,
           "top_m": 5.042,
           "walk_under": false,
-          "parts": 1549
+          "parts": 1581
         }
       },
       "LIGHT": {
@@ -707,7 +707,7 @@
           "base_m": 2.972,
           "top_m": 7.915,
           "walk_under": true,
-          "parts": 3261
+          "parts": 3326
         }
       },
       "LIGHT": {
@@ -803,7 +803,7 @@
           "base_m": 4.242,
           "top_m": 12.599,
           "walk_under": true,
-          "parts": 4524
+          "parts": 4645
         }
       },
       "LIGHT": {

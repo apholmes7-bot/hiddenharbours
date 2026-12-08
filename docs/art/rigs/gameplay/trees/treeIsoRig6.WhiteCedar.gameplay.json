@@ -15,7 +15,7 @@
   ],
   "rig": "Art/treeIsoRig6.js",
   "exportSymbol": "TreeRig6",
-  "derivedFromRigSha256": "85a388099a7930d59812817d880de785bd102e2a9620e57fe6375521a170a584",
+  "derivedFromRigSha256": "a16b1551a006191f24a583ea891c618874612baf37a3e78434445d5ad02ec9cd",
   "species": "WhiteCedar",
   "frame": {
     "units": "metres (scene)",

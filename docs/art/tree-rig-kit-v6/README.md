@@ -10,7 +10,8 @@ game bakes from and is untouched; pass 5 (`treeIsoRig5.js`) is the earlier three
     checks/render.js                             the proof sheets and the pass 4 audit sheets
     checks/out/                                  what the checks printed
     proofs/                                      proof sheets at 1x, and 4x nearest-neighbour where the sheet is
-                                                 at most 2400 px a side (the ten-species sheets are 1x only)
+                                                 at most 2400 px a side (the ten-species sheets, and the stages
+                                                 and variants sheets drawn per state, are 1x only)
     audit/                                       the live pass 4, drawn by its own code, for the audit
     SHA256SUMS.txt                               every file above
 
@@ -36,6 +37,25 @@ Pass 6 reads pass 4's trees, so `weatherSky.js`, `treeIsoRig4.js` and `treeMaps4
 
 After a rig edit: `sidecars`, `render.js`, `run.js` (all checks), then `sums`. The sidecars carry the rig's hash.
 
+## The sheets (final for hand-over)
+
+    proofs/stages-<state>.png      every stage (sapling, young, pole, mature; variant 1), a row a species that has the
+    proofs/variants-<state>.png    state; and the four variants at mature. <state>: bare, leafout, summer, peak, fall,
+                                   snow (a deciduous tree bare and an evergreen in summer, under 0.8 cover, on snow)
+    proofs/sway.png                four sway frames (wind 0.8) in summer | bare | snowed, a row a species
+    proofs/seasons.png             a tree through its year, the turn half way, the extra peak colours, snow
+    proofs/light.png               dawn, noon, sunset, storm, night, night with a lamp (and bare under the lamp)
+    proofs/hillside-*.png          the five hillsides and the turn day by day
+    proofs/shadow.png              the game's sheared shadow and the root-flare seat, three suns
+    proofs/bark-before-after.png   each trunk at 3x, before and after the quiet grain, noon and sunset
+    proofs/channels.png            the baked sheets of one tree
+    proofs/compare.png, compare-7.png   pass 4 | pass 6 colour sheet | pass 6 lit, one sky
+
+The sway sheet shows what the wind shares do (crown top, sway range between frames at wind 0.8, mature variant 0):
+the maple 9.9 px in summer, 5.1 bare, 2.5 bare under full snow; the oak 8.0, 3.2, 2.3; the birch 14.6, 5.5, 3.2;
+the red spruce 11.5 in summer, 5.7 under full snow; the white pine 18.2 and 8.9. A laden evergreen keeps half its
+sway (`SNOW_WIND` 0.5); a laden bare tree a quarter or less. (Measured with a scratch script, not a check.)
+
 ## What is kept from pass 4 (the contract)
 
 PPU 32; bake scale 0.6 of true height; one view, three-quarter from the south at 40 degrees; the pivot on the
@@ -59,6 +79,7 @@ Cells and pivots are new numbers under the same rule, as they were in every earl
 | wind share per state, and under snow | sidecar `WIND`, `STATES.*.wind_share` | bare 0.45, leaf-out 0.8, fall 0.75, full 1; a fully laden tree keeps half of that |
 | `CANOPY` keyed by shape | sidecar | pass 4 keyed it by season group |
 | `frame.chain`, `frame.hung`, `frame.cutWood`, `light().band`, `light().base`, `light().lamp` | rig JS only (not baked, nothing reads them in the game) | the limb chain of each wood pixel (segments of one limb share it); the leaf and wood pixels the hang step took off (nothing floats, below); each pixel's final light band, its band before the tone step (-1 off the tree), and the lamp steps it took (0, 1, 2), for the checks |
+| `frame.parts[].chain`; the bark kind `seam`; the tunables `LAMP_LOW`, `LAMP_UNDER`, `BARK_SUN`, `BARK_SUN_DIM`, `BARK_SUN_UP`, `FEED_MIN`, `FEED_BEND2`, `FEED_KINK`, `FEED_FORK`, `SNOW_MAIN`, `SNOW_MAIN_UP`, `SNOW_MAIN_GAP`, `SNOW_MAIN_DEEP`, `FORK_WEDGE` | rig JS only (the fifth note; nothing new is baked, no channel or sidecar field changes) | a wood part's limb chain (the snow finds the three thickest limbs by it); the white pine's thin bark seams; the high-crown lamp, the bark's sun side, the bent and forked feeder twigs and the main-limb snow, each described below |
 
 Changed meaning, same channel, same reader: mask R is the light BAND under the afternoon key (0, 85, 170, 255), not a
 ramp; mask B is flat per leaf mass; the normal has one value per leaf (and one per mass for the dark between its
@@ -102,7 +123,10 @@ Twig crowns show in the thin, fall and bare shapes (under full leaf they are ins
   of their limb, the leaves hiding the gap. Bare, those crowns were tufts in the air (124 pieces, 13,484 px, over the
   400 rest frames before this fix). Where no limb reaches the centre, a feeder twig runs to it from the nearest wood,
   wood below the centre preferred; it is a twig like the rest (shown in the thin, fall and bare shapes), 0.9 px thick
-  at the crown and up to 0.8 of its parent's thickness at the start.
+  at the crown and up to 0.8 of its parent's thickness at the start. It is never a straight spoke: past 6 px it runs
+  in two pieces with a bend between them (three pieces past 24 px, the second bend the other way), each bend set off
+  square to its run by 0.14 of its length (0.7 to 1.3 times that), and at its last bend it forks, a second thinner
+  twig running into the mass a little to the side of its centre (`FEED_MIN`, `FEED_BEND2`, `FEED_KINK`, `FEED_FORK`).
 - **Hang** (in the clean-up, before it and again after it). A patch of leaves that touches nothing joined to the
   trunk falls, the wood behind it coming back, and a speck of wood cut off from the tree goes. Leaves lost against
   the last round: leaf-out maple 3.1 %, oak 3.6 %, aspen 2.9 %, birch 1.7 %, tamarack under 0.1 %; fall at most 0.5 %;
@@ -175,7 +199,8 @@ so there is no even rhythm (`GRAIN` in the rig):
 
 | Bark | Species | Lane across | Streak length | Cell along | Cells with a streak | Share of bark darkened |
 |---|---|---|---|---|---|---|
-| plate seams | maple, tamarack, white pine | 3 px | 5-12 px | 24 px | 40 % | 7.7, 12.4, 12.7 % |
+| plate seams | maple, tamarack | 3 px | 5-12 px | 24 px | 40 % | 7.8, 12.3 % |
+| thin seams | white pine | 2 px | 7-14 px | 28 px | 30 % | 14.8 % |
 | scale edges | red spruce, black spruce | 2 px | 2-4 px | 9 px | 30 % | 6.0, 6.0 % |
 | long furrows | oak | 2 px | 8-20 px | 30 px | 36 % | 17.1 % |
 | long strips | cedar | 2 px | 10-22 px | 32 px | 36 % | 9.8 % |
@@ -194,6 +219,18 @@ Tones each bark uses (all in the 25-tone set, none added), shade to lit; grain m
 | birch | white birch | `bk2` `pg1` `pa2` `pb3` |
 | aspen | trembling aspen | `bk2` `pg1` `pa2` `pa3` |
 | twigs | every species | `t0` `tar` `bk2` `bk2` |
+
+**The bark's sun side.** With the sun high (its height over the view's up at least 0.5, `BARK_SUN_UP`: noon and the
+afternoon, not sunset or a low dawn) and not dimmed, the sun side of each trunk and limb takes the mid and light bark
+tones, one step apart, so a trunk reads round and lit at 1x and never as one dark brown with a 1 px edge: across the
+limb (-1 at one edge, +1 at the other), the light tone covers a strip 0.7 wide (about a third of the width) centred
+where the sun meets the bark, inside a lit strip 1.3 wide (`BARK_SUN`). The noon sun stands a little behind the
+trees, so where it meets the bark from behind, the strip lies on the screen side it comes from. Self-shadow still
+holds the strip down (a pixel in the half shade goes no higher than lit; in full shade, none). The quiet grain is
+laid on top as before; the `bark` check still finds 0 pairs two tones apart. Share of trunk bark in the light / mid
+tone at noon (before / after): red spruce 1/37 → 20/31 %, maple 1/60 → 27/43, tamarack 22/51 → 41/44, black spruce
+20/35 → 44/23, fir 3/31 → 12/58, white pine 1/45 → 28/35, cedar 0/0 → 0/31, birch 50/34 → 59/26, oak 6/52 → 32/41,
+aspen 25/55 → 53/33. Sunset is unchanged.
 
 `proofs/bark-before-after.png` is each species' trunk at 3x, mature variant 0 (evergreens in summer, broadleaves bare),
 before and after at noon, then before and after at sunset. "Before" is the rig at commit `0cf19795`, read with
@@ -234,11 +271,25 @@ whose bottom is more than 1 m above the lamp head is lit, and above the head one
 out upward. Wood is lit pixel by pixel on the face toward the lamp: two steps on a face turned to it, one on a face
 side-on; a twig from any side, up its tree's bark tones (the twig ramp stops at the dark mid brown, which a lamp would
 not show). Under a dim sky the lifted tone takes the same dimming as the rest of the tree, so a lit mass is its steps
-up, not a pale block. Lamp-lit snow is the snow tone at 0.72, warmed: cream, not glare. The trees whose lowest leaves
-hang above the reach (maple, birch, oak, aspen, pine: 4.0 to 6.1 m up against a cap of 3.5 m for a lamp head at
-2.5 m) light their trunk's near side only. `lamp` check: every species, summer and bare, 0 lit leaf pixels redder than
-green, 0 on masses above the cap, 0 masses split by the lit edge, and the trunk's near side lit wherever 50 px or more
-of it show within a metre of the head's height. The light sheet adds each deciduous tree bare under the lamp. On the
+up, not a pale block. Lamp-lit snow is the snow tone at 0.72, warmed: cream, not glare.
+
+**A high crown under a lamp.** A tree whose every mass starts more than 1 m above the lamp head (the broadleaves, and
+the white pine once grown) lights instead the LOWER FACES of its lowest masses, those whose bottom is within 2 m above
+the head (`LAMP_LOW`): the leaves turned toward the lamp by 0.2 or more (`LAMP_UNDER`), one step, by the same reach;
+two steps only where a mass hangs within a metre. The crown's lowest mass is the lowest mass height in the form sheet
+(G), one number a sprite. With the lamp of the proof sheets (2 m east, head 2.5 m up, range 7 m) the rule as written
+lights a mature birch's lowest masses (113 px, one step) and a pole oak's (51 px), and still no leaves on a mature
+maple, oak, aspen or white pine: their lowest masses start 3.9 to 6.2 m up (1.4 to 3.7 m over the head), and those
+within 2 m of the head lie past 0.30 of the lamp's range. The smaller trees, whose crowns start within a metre of the
+head, are lit as before (lamp-lit leaf px, two steps / one step: maple young 311/1447, birch young 202/1469 and pole
+101/472, white pine young 294/2490, oak sapling 0/1240 and young 0/2711, aspen young 0/1293). Two knobs, for the team
+to set in the engine, measured together (each alone changes nothing on a mature tree): `LAMP_LOW` 4 m with a reach of
+0.45 of the range for high crowns lights a mature maple 612 px, birch 335 and aspen 220, the oak and the pine still 0;
+with a reach of 0.6, maple 812, birch 474, aspen 287, white pine 114, oak 0. The
+trunk's near side is lit on every tree as before. `lamp` check: every species, summer and bare, 0 lit leaf pixels
+redder than green, 0 on masses above the cap (high crowns: 2 m), 0 masses split by the lit edge (low crowns), and the
+trunk's near side lit wherever 50 px or more of it show within a metre of the head's height; every size of the five
+high-crowned trees listed. The light sheet adds each deciduous tree bare under the lamp. On the
 snow-night hillside the bare tamarack drawn over the lamp's pool stands about 8 m in front of it, out of reach, so it
 stays dark there.
 
@@ -255,7 +306,8 @@ round's first try, the night alone gave 151,666 of 494,051: the deep tone went t
 **Single pixels on the lit result.** The `lit` check lights every state of every species (mature, variant 0), each
 extra peak colour, three snow covers and the young oak's winter leaves under the afternoon sky, and counts pixels
 that are a single pixel of their own final colour: foliage and snow must be 0 and are; wood is counted, not gated (a
-twig's diagonal stroke is allowed): 35 of 866,606 tree px, most on bare limbs under snow, the rest a single
+twig's diagonal stroke is allowed): 108 of 867,891 tree px, 104 of them on bare limbs under snow (a cap's end
+against bark), the rest a single
 in-between tone where a hard light edge meets a limb's corner. Per species and state:
 `checks/out/lit.txt`.
 
@@ -309,8 +361,13 @@ shape.
   overhang it takes none. A shelf is level, so it is lit facing up and takes no tone step: one leaf's snow is one
   tone. What a shelf leaves of a leaf is never one pixel (it joins the shelf).
 - **Bare trees, no icing:** snow lies only on the top two rows (three on a limb 6 px thick) of a limb at least 3 px
-  thick that leans well out of the upright, where its top faces up, broken by a noise into short caps; and as a small
-  wedge in each fork (the wood where two limbs part, open above). Each column of a cap takes its top pixel's facing
+  thick that leans well out of the upright, where its top faces up, broken by a noise into short caps; and as a
+  wedge in each fork (the wood where two limbs part, open above): 7 px wide at its top row, narrowing a pixel a side
+  each row down, from the first cover step. The tree's **three thickest limbs** (`SNOW_MAIN`, by the limb chain's
+  thickest radius) hold more: a cap from 2 px thick, on an edge facing up by 0.2 or more, in 6 px pieces of which 0.3
+  are left bare, one cover step sooner, and 0.4 of the limb's thickness deep (2 or 3 px) measured ACROSS the limb, so
+  on a steep limb it is a solid shape, not a 1 px line. Still never a white limb: snowed wood at full cover is 6.5 to
+  10 % of a mature maple's wood, 7 to 8 % of a mature oak's (it was 3 to 5 %), 2 to 5 % of a birch's or aspen's. Each column of a cap takes its top pixel's facing
   and shade, so a cap is one flat shape two or three rows deep; snow on wood is lit facing up and takes no tone step.
   A cap's lower edge, where it sits on bare wood of its limb, is one snow tone darker (`haze` under `foam`, the snow's
   own shade), so the cap reads on snow-covered ground too; only where that edge runs on along the limb (never a dot,
@@ -342,8 +399,8 @@ from the ramp table and drops the albedo sheet); pass 4 per season with its own 
 
 | Ten species | Pass 4 | Pass 6 | Pass 6 lean |
 |---|---|---|---|
-| mature only (what the game imports today) | 132.87 MB | 105.81 MB | 80.91 MB |
-| all four stages (what the bake writes: 510 sheets and the ramp tables) | 236.87 MB | 183.59 MB | 140.39 MB |
+| mature only (what the game imports today) | 132.87 MB | 105.89 MB | 80.98 MB |
+| all four stages (what the bake writes: 510 sheets and the ramp tables) | 236.87 MB | 183.52 MB | 140.34 MB |
 
 ## Palette
 

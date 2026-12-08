@@ -47,6 +47,7 @@ function drawLamp(im, x, y, g) {   // a post, a lit head, and a flat two-step po
 const BARK_BEFORE = '0cf19795';   // the commit the bark sheet's "before" column is drawn from (the loud grain)
 const LAMP = { east: 2, south: 0.4, up: 2.5, range: 7, colour: '#ffb964', intensity: 1.15 };
 const KEYS3 = ['RedSpruce', 'RedMaple', 'Tamarack'], KEYS = R.SPECIES.map(s => s.key);
+const STATE_SHEETS = ['bare', 'leafout', 'summer', 'peak', 'fall', 'snow'];   // the states the stages and variants sheets are drawn in
 
 const SHEETS = {
   // each species under dawn, noon, sunset, overcast storm, moonlit night, and night with one warm lamp 2 m east (head
@@ -119,14 +120,25 @@ const SHEETS = {
       return L.row(ims, DARK, 4); });
     out('proofs/channels', L.stack(rows, DARK));
   },
-  // every stage, summer and bare, and the four variants
+  // every stage and every variant in each state of the year: one sheet a state (STATE_SHEETS), a row a species that has
+  // that state, afternoon sky, no cast shadow. "snow" is a deciduous tree bare and an evergreen in summer under
+  // SNOW_SHEET cover, on snow ground. stages-<state>: sapling young pole mature (variant 1). variants-<state>: mature,
+  // variants 0 1 2 3. Then the SWAY sheet: each species' four sway frames (wind 0.8) in summer | bare | snowed, so the
+  // bare tree moves less (STATES.bare.wind) and the snowed one least (SNOW_WIND at that cover); an evergreen has no bare.
+  // No 4x copies of the per-state sheets: twelve of them would weigh more than the rest of the proofs together.
   stages() {
-    const rows = KEYS.map(k => L.row((R.byKey[k].evergreen ? ['summer'] : ['summer', 'bare']).flatMap(state => R.STAGE_KEYS.map(st => plate(k, { stage: st, variant: 1, state }, SKIES.afternoon, { padX: 4, padB: 8, shadow: false }))), GROUND, 0));
-    out('proofs/stages', L.stack(rows, GROUND));
-    const v = KEYS.map(k => L.row([0, 1, 2, 3].flatMap(vv => (R.byKey[k].evergreen ? ['summer'] : ['summer', 'bare']).map(st => plate(k, { stage: 'mature', variant: vv, state: st }, SKIES.afternoon, { padX: 4, padB: 8, shadow: false }))), GROUND, 0));
-    out('proofs/variants', L.stack(v, GROUND));
-    const sw = KEYS.map(k => L.row([0, 1, 2, 3].map(f => plate(k, { stage: 'mature', variant: 0, state: 'summer', sway: f, wind: 0.8 }, SKIES.afternoon, { padX: 4, padB: 8, shadow: false })), GROUND, 0));
-    out('proofs/sway', L.stack(sw, GROUND));
+    const SNOW_SHEET = 0.8, P = { padX: 4, padB: 8, shadow: false };
+    const pick = (k, name) => name === 'snow' ? { state: R.byKey[k].evergreen ? 'summer' : 'bare', snow: SNOW_SHEET } : { state: name };
+    const lo = (o) => o.snow ? Object.assign({}, P, { light: { snow: o.snow }, ground: SNOWG }) : P;
+    for (const name of STATE_SHEETS) {
+      const ks = KEYS.filter(k => name === 'snow' || R.byKey[k].states.includes(name)), bg = groundOf(SKIES.afternoon, name === 'snow' ? SNOWG : GROUND);
+      out('proofs/stages-' + name, L.stack(ks.map(k => { const o = pick(k, name); return L.row(R.STAGE_KEYS.map(st => plate(k, Object.assign({ stage: st, variant: 1 }, o), SKIES.afternoon, lo(o))), bg, 0); }), DARK), false);
+      out('proofs/variants-' + name, L.stack(ks.map(k => { const o = pick(k, name); return L.row([0, 1, 2, 3].map(vv => plate(k, Object.assign({ stage: 'mature', variant: vv }, o), SKIES.afternoon, lo(o))), bg, 0); }), DARK), false);
+    }
+    const sw = KEYS.map(k => { const grp = (o) => L.row([0, 1, 2, 3].map(f => plate(k, Object.assign({ stage: 'mature', variant: 0, sway: f, wind: 0.8 }, o), SKIES.afternoon, lo(o))), groundOf(SKIES.afternoon, o.snow ? SNOWG : GROUND), 0);
+      const su = grp({ state: 'summer' }), ba = R.byKey[k].evergreen ? L.img(su.w, su.h, DARK) : grp({ state: 'bare' });
+      return L.row([su, ba, grp(pick(k, 'snow'))], DARK, 6); });
+    out('proofs/sway', L.stack(sw, DARK));
   },
   // side by side, one species a row: pass 4 under the preview sky | pass 6 colour sheet (unlit, as baked) | pass 6 under the same sky
   compare(keys, name) {   // pass 4 under the preview sky | pass 6's colour sheet (what is baked: no light in it) | pass 6 under the same sky   // like for like: one sky, one ground, one shadow rule
