@@ -1,0 +1,249 @@
+{
+  "schema": "hidden-harbours/carry-shellfish-piece@1",
+  "generatedBy": "docs/art/rigs/carry-shellfish-kit/bake.cjs",
+  "key": "stpOysterBed",
+  "id": "prop.stp_oyster_bed",
+  "name": "Oyster bed",
+  "what": "American oysters on bare ledge rock at low water, 2.00 x 1.94 m of ground: full, part picked and bare (dead shell), three variants each",
+  "kind": "bed",
+  "ppu": 32,
+  "scale": 1,
+  "elevationDeg": 40,
+  "anchor": "the middle of the piece’s near (south) edge, on the ground",
+  "lights": null,
+  "night": "none: nothing on it carries a light",
+  "states": [
+    "full",
+    "part",
+    "bare"
+  ],
+  "variants": [
+    "a",
+    "b",
+    "c"
+  ],
+  "groundMetres": [
+    2,
+    1.9447
+  ],
+  "tileStepPx": [
+    64,
+    40
+  ],
+  "turns": false,
+  "layer": "floor",
+  "sortLine": "floor: drawn under figures",
+  "sits": "over the terrain’s own bare rock: transparent where the rock is bare, so it takes the rock the ground draws",
+  "joins": "any two pieces of the same state, any variants, any side, meet with no seam (the outermost 2 px are the same in every piece); pieces of different states meet with the denser one stopping at the seam",
+  "drawnFor": "the island’s south-west ledge: the West Ledges reef bench (coast.stp_west_ledges), bare at a spring low",
+  "pickingBeds": "pickingbed.st_peters_oysters (its data stands at the bar-head beach today)",
+  "pictures": [
+    {
+      "name": "OysterBed_Full_A",
+      "file": "Shore/ShellfishBeds/OysterBed_Full_A.png",
+      "state": "full",
+      "w": 64,
+      "h": 40,
+      "pivotPx": [
+        32,
+        40
+      ],
+      "pivotUnity": [
+        0.5,
+        0
+      ],
+      "metres": [
+        2,
+        1.25
+      ],
+      "guid": "047745e7eae675d5d36f58d593b012a2",
+      "fileID": "-6085785168960758760",
+      "variant": "a",
+      "cover": 0.7734
+    },
+    {
+      "name": "OysterBed_Full_B",
+      "file": "Shore/ShellfishBeds/OysterBed_Full_B.png",
+      "state": "full",
+      "w": 64,
+      "h": 40,
+      "pivotPx": [
+        32,
+        40
+      ],
+      "pivotUnity": [
+        0.5,
+        0
+      ],
+      "metres": [
+        2,
+        1.25
+      ],
+      "guid": "07634d41ba74ffdcd4d28cfdb4c6a240",
+      "fileID": "793526254600044251",
+      "variant": "b",
+      "cover": 0.6781
+    },
+    {
+      "name": "OysterBed_Full_C",
+      "file": "Shore/ShellfishBeds/OysterBed_Full_C.png",
+      "state": "full",
+      "w": 64,
+      "h": 40,
+      "pivotPx": [
+        32,
+        40
+      ],
+      "pivotUnity": [
+        0.5,
+        0
+      ],
+      "metres": [
+        2,
+        1.25
+      ],
+      "guid": "f5a3377e6cbdcfffff469213905d3cd4",
+      "fileID": "8369370847775786664",
+      "variant": "c",
+      "cover": 0.5938
+    },
+    {
+      "name": "OysterBed_Part_A",
+      "file": "Shore/ShellfishBeds/OysterBed_Part_A.png",
+      "state": "part",
+      "w": 64,
+      "h": 40,
+      "pivotPx": [
+        32,
+        40
+      ],
+      "pivotUnity": [
+        0.5,
+        0
+      ],
+      "metres": [
+        2,
+        1.25
+      ],
+      "guid": "6963c7f7daede8313213b4ea23ff8af7",
+      "fileID": "2657726752523583236",
+      "variant": "a",
+      "cover": 0.5266
+    },
+    {
+      "name": "OysterBed_Part_B",
+      "file": "Shore/ShellfishBeds/OysterBed_Part_B.png",
+      "state": "part",
+      "w": 64,
+      "h": 40,
+      "pivotPx": [
+        32,
+        40
+      ],
+      "pivotUnity": [
+        0.5,
+        0
+      ],
+      "metres": [
+        2,
+        1.25
+      ],
+      "guid": "43f505075fa1d34a309932a4f03025db",
+      "fileID": "-6557867122614352438",
+      "variant": "b",
+      "cover": 0.4297
+    },
+    {
+      "name": "OysterBed_Part_C",
+      "file": "Shore/ShellfishBeds/OysterBed_Part_C.png",
+      "state": "part",
+      "w": 64,
+      "h": 40,
+      "pivotPx": [
+        32,
+        40
+      ],
+      "pivotUnity": [
+        0.5,
+        0
+      ],
+      "metres": [
+        2,
+        1.25
+      ],
+      "guid": "0536573efd98918af8f53476eb589efd",
+      "fileID": "-3805911061522417482",
+      "variant": "c",
+      "cover": 0.3453
+    },
+    {
+      "name": "OysterBed_Bare_A",
+      "file": "Shore/ShellfishBeds/OysterBed_Bare_A.png",
+      "state": "bare",
+      "w": 64,
+      "h": 40,
+      "pivotPx": [
+        32,
+        40
+      ],
+      "pivotUnity": [
+        0.5,
+        0
+      ],
+      "metres": [
+        2,
+        1.25
+      ],
+      "guid": "d5e812e210b0ef0fe17027bb660fd669",
+      "fileID": "-5754201736213439125",
+      "variant": "a",
+      "cover": 0.2461
+    },
+    {
+      "name": "OysterBed_Bare_B",
+      "file": "Shore/ShellfishBeds/OysterBed_Bare_B.png",
+      "state": "bare",
+      "w": 64,
+      "h": 40,
+      "pivotPx": [
+        32,
+        40
+      ],
+      "pivotUnity": [
+        0.5,
+        0
+      ],
+      "metres": [
+        2,
+        1.25
+      ],
+      "guid": "cc5abd6c56aaae75d5ee74c2578c3fe3",
+      "fileID": "2015529983572514141",
+      "variant": "b",
+      "cover": 0.2008
+    },
+    {
+      "name": "OysterBed_Bare_C",
+      "file": "Shore/ShellfishBeds/OysterBed_Bare_C.png",
+      "state": "bare",
+      "w": 64,
+      "h": 40,
+      "pivotPx": [
+        32,
+        40
+      ],
+      "pivotUnity": [
+        0.5,
+        0
+      ],
+      "metres": [
+        2,
+        1.25
+      ],
+      "guid": "1657afea773f5841c9de46e477c05817",
+      "fileID": "942553189459413793",
+      "variant": "c",
+      "cover": 0.175
+    }
+  ]
+}

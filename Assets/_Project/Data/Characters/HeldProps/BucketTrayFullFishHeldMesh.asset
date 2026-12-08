@@ -117,6 +117,7 @@ MonoBehaviour:
   BucketTierId: tray
   BucketFill: full
   BucketCatch: fish
+  FlatTones: 1
 --- !u!43 &5289187990568532272
 Mesh:
   m_ObjectHideFlags: 0

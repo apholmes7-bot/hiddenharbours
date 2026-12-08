@@ -1,0 +1,442 @@
+{
+ "schema": "nmc-prop-art@1",
+ "kit": "nmc-wholesale-homes-kit (base 1.0.0, wholesalers 1.0.0, shop goods 1.0.0, houses 1.0.0) through nmc-fish-plant-kit 1.0.0",
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "shadowMaps": {
+  "aoRes": 32,
+  "sunRes": 64
+ },
+ "ppu": 32,
+ "dir": 4,
+ "pivot": "the ground centre of the piece (shopFixtures.contract.json: a bottom-centre pivot sinks a piece under the 3/4 camera)",
+ "light": {
+  "indoor": "CoastalPass o.indoor [x0,x1,y0,y1,0,1]: sky fill, no sun",
+  "day": "the bake sky as the buildings"
+ },
+ "sprites": [
+  {
+   "file": "NmcShop_TradeCounterBoatGear.png",
+   "sprite": "NmcShop_TradeCounterBoatGear",
+   "group": "fixture",
+   "piece": "shop_tradeCounter",
+   "id": "fixture.nmc_wholesale_trade_counter",
+   "options": {
+    "len": 2.6
+   },
+   "light": "indoor",
+   "w": 93,
+   "h": 51,
+   "pivotPx": [
+    46,
+    43
+   ],
+   "pivotUnity": [
+    0.495,
+    0.157
+   ],
+   "footprintMetres": [
+    2.66,
+    0.62
+   ],
+   "specksCleaned": 0,
+   "lettering": [],
+   "note": "The trade counter, seller behind it (north), customer in front. o.len is the shell block's length: 2.6 (boat gear, block TradeCounter x 1.8..4.4) or 4.5 (fishing gear, block TradeCounter x 3.0..7.5); o.scale adds the platform scale for goods sold by weight."
+  },
+  {
+   "file": "NmcShop_TradeCounterFishingGear.png",
+   "sprite": "NmcShop_TradeCounterFishingGear",
+   "group": "fixture",
+   "piece": "shop_tradeCounter",
+   "id": "fixture.nmc_wholesale_trade_counter",
+   "options": {
+    "len": 4.5,
+    "scale": true
+   },
+   "light": "indoor",
+   "w": 153,
+   "h": 54,
+   "pivotPx": [
+    76,
+    46
+   ],
+   "pivotUnity": [
+    0.497,
+    0.148
+   ],
+   "footprintMetres": [
+    4.56,
+    0.62
+   ],
+   "specksCleaned": 0,
+   "lettering": [],
+   "note": "The trade counter, seller behind it (north), customer in front. o.len is the shell block's length: 2.6 (boat gear, block TradeCounter x 1.8..4.4) or 4.5 (fishing gear, block TradeCounter x 3.0..7.5); o.scale adds the platform scale for goods sold by weight."
+  },
+  {
+   "file": "NmcShop_DemoCaseLoranSounder.png",
+   "sprite": "NmcShop_DemoCaseLoranSounder",
+   "group": "fixture",
+   "piece": "shop_demoCase",
+   "id": "fixture.nmc_boat_gear_demo_case",
+   "options": {},
+   "light": "indoor",
+   "w": 110,
+   "h": 55,
+   "pivotPx": [
+    55,
+    45
+   ],
+   "pivotUnity": [
+    0.5,
+    0.182
+   ],
+   "footprintMetres": [
+    3.2,
+    0.5
+   ],
+   "specksCleaned": 0,
+   "lettering": [],
+   "note": "The glass case against the stock room wall (shell block ElectronicsCase, x -4.2..-1.0), the demo units on top, switched on: the Loran-C (left as seen) and the depth sounder (right). Their screens are lit in the picture; they are display, not the instruments on a helm."
+  },
+  {
+   "file": "NmcShelf_Electronics.png",
+   "sprite": "NmcShelf_Electronics",
+   "group": "goods",
+   "piece": "shop_electronicsShelf",
+   "id": "fixture.nmc_boat_gear_electronics_shelf",
+   "options": {
+    "stocked": true
+   },
+   "light": "indoor",
+   "w": 65,
+   "h": 73,
+   "pivotPx": [
+    32,
+    65
+   ],
+   "pivotUnity": [
+    0.492,
+    0.11
+   ],
+   "footprintMetres": [
+    1.8,
+    0.45
+   ],
+   "specksCleaned": 3,
+   "lettering": [],
+   "note": "Shelving open to the camera, 1.8 m wide, four levels: retail boxes (sounders, Loran sets, VHF radios, compasses) in white card with coloured bands. o.stocked false is the bare shelf, the empty cover. At dir 4 a shelf against an east or west wall shows only its end: stand it against a north wall or partition, facing the door, for its goods to read."
+  },
+  {
+   "file": "NmcShelf_ElectronicsEmpty.png",
+   "sprite": "NmcShelf_ElectronicsEmpty",
+   "group": "goods",
+   "piece": "shop_electronicsShelf",
+   "id": "fixture.nmc_boat_gear_electronics_shelf",
+   "options": {
+    "stocked": false
+   },
+   "light": "indoor",
+   "w": 65,
+   "h": 66,
+   "pivotPx": [
+    32,
+    57
+   ],
+   "pivotUnity": [
+    0.492,
+    0.136
+   ],
+   "footprintMetres": [
+    1.8,
+    0.45
+   ],
+   "specksCleaned": 3,
+   "lettering": [],
+   "note": "Shelving open to the camera, 1.8 m wide, four levels: retail boxes (sounders, Loran sets, VHF radios, compasses) in white card with coloured bands. o.stocked false is the bare shelf, the empty cover. At dir 4 a shelf against an east or west wall shows only its end: stand it against a north wall or partition, facing the door, for its goods to read."
+  },
+  {
+   "file": "NmcShop_AntennaCableReels.png",
+   "sprite": "NmcShop_AntennaCableReels",
+   "group": "fixture",
+   "piece": "shop_antennaReels",
+   "id": "fixture.nmc_boat_gear_antenna_reels",
+   "options": {},
+   "light": "indoor",
+   "w": 78,
+   "h": 73,
+   "pivotPx": [
+    47,
+    62
+   ],
+   "pivotUnity": [
+    0.603,
+    0.151
+   ],
+   "footprintMetres": [
+    1.7,
+    0.7
+   ],
+   "specksCleaned": 1,
+   "lettering": [],
+   "note": "A floor display: three cable reels hung on a rack, faces to the camera (coax, red power cable, grey), and VHF whip antennas standing in a blue drum with a boxed antenna beside."
+  },
+  {
+   "file": "NmcShop_RopeCoils.png",
+   "sprite": "NmcShop_RopeCoils",
+   "group": "goods",
+   "piece": "shop_ropeCoils",
+   "id": "prop.nmc_fishing_gear_rope_coils",
+   "options": {},
+   "light": "indoor",
+   "w": 46,
+   "h": 50,
+   "pivotPx": [
+    23,
+    34
+   ],
+   "pivotUnity": [
+    0.5,
+    0.32
+   ],
+   "footprintMetres": [
+    1.2,
+    1.2
+   ],
+   "specksCleaned": 0,
+   "lettering": [],
+   "note": "Coils of rope, manila and polypropylene, strapped and stacked two high on a pallet (shell block RopeCoils, 1.2 x 1.2 m)."
+  },
+  {
+   "file": "NmcShelf_Twine.png",
+   "sprite": "NmcShelf_Twine",
+   "group": "goods",
+   "piece": "shop_twineShelf",
+   "id": "fixture.nmc_fishing_gear_twine_shelf",
+   "options": {
+    "stocked": true
+   },
+   "light": "indoor",
+   "w": 65,
+   "h": 64,
+   "pivotPx": [
+    32,
+    56
+   ],
+   "pivotUnity": [
+    0.492,
+    0.125
+   ],
+   "footprintMetres": [
+    1.8,
+    0.45
+   ],
+   "specksCleaned": 0,
+   "lettering": [],
+   "note": "Wooden shelving of twine: spools standing in rows by colour (orange, white, green, blue, yellow, black), balls of manila twine on the top. o.stocked false is the bare shelf. Read note: as the electronics shelf, it wants a north-facing wall to read."
+  },
+  {
+   "file": "NmcShelf_TwineEmpty.png",
+   "sprite": "NmcShelf_TwineEmpty",
+   "group": "goods",
+   "piece": "shop_twineShelf",
+   "id": "fixture.nmc_fishing_gear_twine_shelf",
+   "options": {
+    "stocked": false
+   },
+   "light": "indoor",
+   "w": 65,
+   "h": 62,
+   "pivotPx": [
+    32,
+    53
+   ],
+   "pivotUnity": [
+    0.492,
+    0.145
+   ],
+   "footprintMetres": [
+    1.8,
+    0.45
+   ],
+   "specksCleaned": 5,
+   "lettering": [],
+   "note": "Wooden shelving of twine: spools standing in rows by colour (orange, white, green, blue, yellow, black), balls of manila twine on the top. o.stocked false is the bare shelf. Read note: as the electronics shelf, it wants a north-facing wall to read."
+  },
+  {
+   "file": "NmcShop_PotStack.png",
+   "sprite": "NmcShop_PotStack",
+   "group": "goods",
+   "piece": "shop_potStack",
+   "id": "prop.nmc_fishing_gear_pot_stack",
+   "options": {},
+   "light": "indoor",
+   "w": 70,
+   "h": 60,
+   "pivotPx": [
+    35,
+    46
+   ],
+   "pivotUnity": [
+    0.5,
+    0.233
+   ],
+   "footprintMetres": [
+    2,
+    2
+   ],
+   "specksCleaned": 52,
+   "lettering": [],
+   "note": "Stacked lobster pots in green vinyl-coated wire: one column four high, one three, a low stack of two behind (shell block PotStack, 2 x 2 m, 1.8 m high)."
+  },
+  {
+   "file": "NmcShop_FloatBins.png",
+   "sprite": "NmcShop_FloatBins",
+   "group": "goods",
+   "piece": "shop_floatBins",
+   "id": "prop.nmc_fishing_gear_float_bins",
+   "options": {},
+   "light": "indoor",
+   "w": 70,
+   "h": 40,
+   "pivotPx": [
+    35,
+    28
+   ],
+   "pivotUnity": [
+    0.5,
+    0.3
+   ],
+   "footprintMetres": [
+    2,
+    0.9
+   ],
+   "specksCleaned": 1,
+   "lettering": [],
+   "note": "Two grey bulk bins heaped with floats: orange and red in one, yellow and white in the other, a price card on each."
+  },
+  {
+   "file": "NmcShop_NetBales.png",
+   "sprite": "NmcShop_NetBales",
+   "group": "goods",
+   "piece": "shop_netBales",
+   "id": "prop.nmc_fishing_gear_net_bales",
+   "options": {},
+   "light": "indoor",
+   "w": 59,
+   "h": 61,
+   "pivotPx": [
+    29,
+    43
+   ],
+   "pivotUnity": [
+    0.492,
+    0.295
+   ],
+   "footprintMetres": [
+    1.6,
+    1.4
+   ],
+   "specksCleaned": 0,
+   "lettering": [],
+   "note": "Bales of net on a pallet, compressed and strapped: green nylon and orange, two layers (shell block NetBales, 1.6 x 1.4 m, 1.2 m high)."
+  },
+  {
+   "file": "NmcShop_OilskinRack.png",
+   "sprite": "NmcShop_OilskinRack",
+   "group": "goods",
+   "piece": "shop_oilskinRack",
+   "id": "fixture.nmc_fishing_gear_oilskin_rack",
+   "options": {},
+   "light": "indoor",
+   "w": 66,
+   "h": 54,
+   "pivotPx": [
+    33,
+    45
+   ],
+   "pivotUnity": [
+    0.5,
+    0.167
+   ],
+   "footprintMetres": [
+    1.7,
+    0.6
+   ],
+   "specksCleaned": 0,
+   "lettering": [],
+   "note": "Oilskins on a galvanised rail: jackets and bib pants in oilskin yellow and orange (one green), boots in pairs under. Open to the camera."
+  },
+  {
+   "file": "NmcProp_ForSaleSign.png",
+   "sprite": "NmcProp_ForSaleSign",
+   "group": "prop",
+   "piece": "forSaleSign",
+   "id": "prop.nmc_for_sale_sign",
+   "options": {},
+   "light": "day",
+   "w": 46,
+   "h": 60,
+   "pivotPx": [
+    6,
+    55
+   ],
+   "pivotUnity": [
+    0.13,
+    0.083
+   ],
+   "footprintMetres": [
+    0.3,
+    0.3
+   ],
+   "specksCleaned": 0,
+   "lettering": [
+    {
+     "id": "words.for_sale",
+     "text": "FOR SALE",
+     "lines": [
+      "FOR",
+      "SALE"
+     ],
+     "boardPx": [
+      11,
+      15,
+      40,
+      31
+     ],
+     "painted": 110,
+     "ink": "#8b2b2d"
+    }
+   ],
+   "note": "The sign at a house's gate while it is on the market: a white post and arm, a white board with a red foot band, \"FOR SALE\" lettered red by the bake in two lines. Take it away when the house is sold."
+  },
+  {
+   "file": "NmcProp_MovingBoxes.png",
+   "sprite": "NmcProp_MovingBoxes",
+   "group": "prop",
+   "piece": "movingBoxes",
+   "id": "prop.nmc_moving_boxes",
+   "options": {},
+   "light": "day",
+   "w": 70,
+   "h": 59,
+   "pivotPx": [
+    34,
+    46
+   ],
+   "pivotUnity": [
+    0.486,
+    0.22
+   ],
+   "footprintMetres": [
+    2,
+    1.2
+   ],
+   "specksCleaned": 1,
+   "lettering": [],
+   "note": "The residents moving out: a stack of cartons, a rolled rug on end, a floor lamp, a kitchen chair. Placed by the door of the house the day it comes on the market."
+  }
+ ]
+}

@@ -173,6 +173,13 @@ namespace HiddenHarbours.Player
         private CharacterCarryPoseDef _carryPoses;
         private bool _carryPosesLoaded;
 
+        // One held thing in both hands (a tote, a fish box): the two-hand idle/walk, the lift once and the
+        // set-down once, keyed off the hands data (TwoHandCarryClips), the names from the carry table.
+        private readonly TwoHandCarryClips _twoHand = new TwoHandCarryClips();
+
+        /// <summary>The two-hand beat as of the last pose (plates and tests).</summary>
+        public TwoHandBeat TwoHandBeatNow => _twoHand.Beat;
+
         // Ashore. A figure of her own under her body, the body it is hiding (and only while it is),
         // and the latch that decides when the id pool may be asked again.
         private IsoCharacterFigureRenderer _ashoreFigure;
@@ -384,6 +391,7 @@ namespace HiddenHarbours.Player
                 Stop("no rider");
                 return;
             }
+            StepTwoHand(stand);
             if (!aboard) { ForgetHelmPose(); PoseAshore(stand); return; }
 
             // ⭐ ABOARD, her ashore figure hides and her body is given back BEFORE the rider mirrors
@@ -443,6 +451,8 @@ namespace HiddenHarbours.Player
                 return;
             }
             FellBackToGait = fellBack;
+            ApplyTwoHand(skin, character, meshOnly,
+                         apply: !clipPose && !Rowing && string.IsNullOrEmpty(seatedKey), ref stateKey);
 
             // ADR 0041: the switch is PER STATE. A state not listed still plays its sheet, which is
             // how the sheets retire one at a time at parity instead of all at once on a promise.
@@ -600,6 +610,7 @@ namespace HiddenHarbours.Player
                 return;
             }
             FellBackToGait = fellBack;
+            ApplyTwoHand(skin, character, meshOnly, apply: !clipPose, ref stateKey);
 
             if (meshOnly)
             {
@@ -1028,20 +1039,61 @@ namespace HiddenHarbours.Player
         }
 
         /// <summary>
+        /// One thing in both hands: steps the two-hand beat once a frame, from the top of the pose, so a
+        /// change of hands is seen the frame it happens whichever path then draws (or does not draw) him.
+        /// </summary>
+        private void StepTwoHand(ICharacterFigureStand stand)
+        {
+            CarryNow(out ICarrier hands);   // loads the table once; the same hands the carry stance reads
+            bool held = TwoHandCarryClips.OneThingInBothHands(hands);
+            IsoCharacterSprite character = stand.FigureCharacter;
+            bool moving = character != null && character.Gait != CharacterGait.Idle;
+            CharacterSkinDef skin = ResolveSkin(stand);
+            double now = GameServices.Clock != null ? GameServices.Clock.TotalSeconds : 0d;
+            string lift = _carryPoses != null ? _carryPoses.TwoHandLiftState : null;
+            string set = _carryPoses != null ? _carryPoses.TwoHandSetState : null;
+            _twoHand.Step(held, moving, now, OneShotSeconds(skin, lift), OneShotSeconds(skin, set));
+        }
+
+        /// <summary>
+        /// When <paramref name="apply"/> and he stands Free, swaps in the two-hand state for this frame's
+        /// beat, if the skin carries it; a skin without it keeps the resolved clip. Allocation-free.
+        /// </summary>
+        private void ApplyTwoHand(CharacterSkinDef skin, IsoCharacterSprite character, bool meshOnly, bool apply,
+                                  ref string stateKey)
+        {
+            if (!apply || character.Stance != CharacterStance.Free) return;
+            string key = TwoHandCarryClips.StateFor(_carryPoses, _twoHand.Beat, character.Gait);
+            if (key != null && skin.TryGetClip(key, out _) && (meshOnly || skin.DrawsAsMesh(key))) stateKey = key;
+        }
+
+        /// <summary>A one-shot clip's length in seconds on this skin; 0 when it is missing.</summary>
+        private static double OneShotSeconds(CharacterSkinDef skin, string key)
+        {
+            if (skin == null || string.IsNullOrEmpty(key) || !skin.TryGetClip(key, out CharacterSkinDef.SkinClip clip))
+                return 0d;
+            return clip.FramesPerSecond > 0f ? clip.FrameCount / (double)clip.FramesPerSecond : 0d;
+        }
+
+        /// <summary>
         /// The carry stance for what her hands hold (character PR 2a): the held thing says what it is,
         /// and the table (<see cref="CharacterCarryPoseDef"/>, one asset under Resources) says which of
         /// the rig's carry poses that asks for — never a literal here. Null for empty hands, for a
         /// thing with no row, or with no table; the state map then plays the free body.
         /// Allocation-free after the one load.
         /// </summary>
-        private string CarryNow()
+        private string CarryNow() => CarryNow(out _);
+
+        /// <summary>The carry stance, and the hands it was read from (the one read of the player's hands
+        /// here; the two-hand beat asks the same pair rather than reading them a second time).</summary>
+        private string CarryNow(out ICarrier hands)
         {
             if (!_carryPosesLoaded)
             {
                 _carryPoses = Resources.Load<CharacterCarryPoseDef>(CharacterCarryPoseDef.ResourcesPath);
                 _carryPosesLoaded = true;
             }
-            ICarrier hands = GameServices.Hands;
+            hands = GameServices.Hands;
             return _carryPoses != null && hands != null ? _carryPoses.CarryFor(hands) : null;
         }
 

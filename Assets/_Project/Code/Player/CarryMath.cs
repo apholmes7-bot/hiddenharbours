@@ -30,6 +30,19 @@ namespace HiddenHarbours.Player
         /// <see cref="GameConfig.MaxOneHandFishLengthMeters"/>) and at least one of them is not free.
         /// Deliberately NOT "hands full": you can lift this, just not while holding something.</summary>
         NeedsBothHands,
+        /// <summary>Aboard, and this boat has no deck to set anything on (no deck data or no deck host).</summary>
+        NoDeck,
+        /// <summary>Aboard, and no clear bit of walkable deck is at his feet on the floor he stands on.</summary>
+        OffTheDeck,
+        /// <summary>Aboard, and his feet are in the helm's clear space.</summary>
+        AtTheHelm,
+        /// <summary>Aboard, and something set down already stands there.</summary>
+        SpotTaken,
+        /// <summary>Aboard, and the deck has no room left for another thing (its occupant positions are kept
+        /// for people).</summary>
+        DeckFull,
+        /// <summary>Aboard, and this is not a thing that goes down on a deck (a fish, the shopping bag).</summary>
+        StaysInHandAboard,
     }
 
     /// <summary>
@@ -315,7 +328,35 @@ namespace HiddenHarbours.Player
             CarryRefusal.NoGround => "Nowhere dry to set it down.",
             CarryRefusal.OneOfThoseAlready => "You've got one of those already.",
             CarryRefusal.NeedsBothHands => "That one needs both hands.",
+            CarryRefusal.NoDeck => "There's nowhere aboard to set that down.",
+            CarryRefusal.OffTheDeck => "Find a clear bit of deck to set it down.",
+            CarryRefusal.AtTheHelm => "Not by the helm. Step away first.",
+            CarryRefusal.SpotTaken => "Something's already there.",
+            CarryRefusal.DeckFull => "No more room on this deck.",
+            CarryRefusal.StaysInHandAboard => "Better keep hold of that aboard.",
             _ => null,
         };
+
+        /// <summary>The carrier's refusal for a deck's answer (<see cref="DeckSetDownRefusal"/>).</summary>
+        public static CarryRefusal From(DeckSetDownRefusal refusal) => refusal switch
+        {
+            DeckSetDownRefusal.None => CarryRefusal.None,
+            DeckSetDownRefusal.NoDeck => CarryRefusal.NoDeck,
+            DeckSetDownRefusal.OffTheDeck => CarryRefusal.OffTheDeck,
+            DeckSetDownRefusal.AtTheHelm => CarryRefusal.AtTheHelm,
+            DeckSetDownRefusal.SpotTaken => CarryRefusal.SpotTaken,
+            _ => CarryRefusal.DeckFull,
+        };
+
+        /// <summary>
+        /// The line for a set-down. When the hands were FULL beside something loose
+        /// (<see cref="CarryRung.HandsFullBesideLooseThing"/>), the press set a held thing down instead of
+        /// picking the loose one up, and the line says so plainly rather than leaving the player to wonder
+        /// why the other thing stayed on the ground. Built on the press, never per frame.
+        /// </summary>
+        public static string SetDownLine(string what, bool handsWereFull)
+            => handsWereFull
+                ? $"Your hands are full, so you set the {what} down."
+                : $"You set the {what} down.";
     }
 }

@@ -194,7 +194,7 @@ MonoBehaviour:
   Family: shovel
   Variant: 
   SourceRigPath: docs/art/rigs/shovelIsoRig.js
-  SourceRigSha256: f79bb1c82377f4c910c1952a83f091588df1d71b40b0fcc4f24bbd3e57e1464e
+  SourceRigSha256: 4b5d54ba53da52e5bf34451c469eb28199eff9ca2ca10f2f1dc5c00be1fc7f97
   SourceFaceBuilder: held.faces('')
   SourceMaterials: held.mats('')
   SourcePose: 'held: pitch -34.0000 deg, yaw 8.0000 deg, zOff 0'
@@ -492,3 +492,4 @@ MonoBehaviour:
   BucketTierId: 
   BucketFill: 
   BucketCatch: 
+  FlatTones: 1

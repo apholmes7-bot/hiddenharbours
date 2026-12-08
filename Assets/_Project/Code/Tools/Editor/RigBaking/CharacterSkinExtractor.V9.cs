@@ -125,7 +125,26 @@ namespace HiddenHarbours.Tools.RigBaking
         /// revision with its poses is left as it is; re-running the body would wipe what a sidecar
         /// added (the checks) for nothing. A host holds one kit: asking one host for another refuses,
         /// since every reader would then read whichever global it named.</summary>
-        public static void Load9(IRigScriptHost host, CharacterRigKit kit)
+        public static void Load9(IRigScriptHost host, CharacterRigKit kit) => Load9(host, kit, addOns: false);
+
+        /// <summary>
+        /// The host the skin bake reads: <paramref name="kit"/> with its clip add-ons
+        /// (<see cref="CharacterRigKit.ClipAddOns"/>) run between the rig and its pose library, so the add-ons'
+        /// taken clips bake like the rig's own. A host already holding the kit without them refuses (an add-on
+        /// cannot load after the pose library); one holding them is left as it is. The rig's own checks and
+        /// exports are never read on such a host.
+        /// </summary>
+        public static void Load9ForSkins(IRigScriptHost host, CharacterRigKit kit) => Load9(host, kit, addOns: true);
+
+        /// <summary>The hosts that hold their kit's clip add-ons. Weak, as <see cref="HostKits"/>.</summary>
+        static readonly ConditionalWeakTable<IRigScriptHost, CharacterRigKit> HostsWithAddOns =
+            new ConditionalWeakTable<IRigScriptHost, CharacterRigKit>();
+
+        /// <summary>True when <paramref name="host"/> holds its kit's clip add-ons.</summary>
+        public static bool HoldsClipAddOns(IRigScriptHost host) =>
+            host != null && HostsWithAddOns.TryGetValue(host, out _);
+
+        static void Load9(IRigScriptHost host, CharacterRigKit kit, bool addOns)
         {
             if (host == null) throw new ArgumentNullException(nameof(host));
             CharacterRigKit held = HostKits.TryGetValue(host, out CharacterRigKit h) ? h : null;
@@ -134,9 +153,23 @@ namespace HiddenHarbours.Tools.RigBaking
                 throw new InvalidOperationException(
                     $"This host holds {held}. One host reads one character rig, so {kit} needs a host of its own.");
 
-            if (!host.EvaluateBool(Loaded9Js(kit)))
+            bool loaded = host.EvaluateBool(Loaded9Js(kit));
+            if (loaded && addOns && kit.ClipAddOns.Length > 0 && !HoldsClipAddOns(host))
+                throw new InvalidOperationException(
+                    $"This host already holds {kit} without its clip add-ons, and an add-on cannot load after the " +
+                    "pose library. The skin bake needs a host of its own (Load9ForSkins first).");
+            if (!loaded)
             {
                 RigCatalog.InstallModule(host, kit.Entry);
+                if (addOns)
+                    foreach (CharacterClipAddOn addOn in kit.ClipAddOns)
+                    {
+                        host.Execute(ReadRepoText(addOn.ScriptPath));
+                        if (!host.EvaluateBool(addOn.LoadedJs))
+                            throw new InvalidOperationException(
+                                $"{addOn.ScriptPath} ran and the add-on is not there (or not the version this " +
+                                $"reader is written for): {addOn.LoadedJs}");
+                    }
                 host.Execute(ReadRepoText(kit.PosesPath));
 
                 string g = kit.GlobalName;
@@ -158,6 +191,30 @@ namespace HiddenHarbours.Tools.RigBaking
             // the rig's CAST10 and its bytes stay as they ship (CharacterOutfits).
             CharacterOutfits.Install(host, kit);
             if (held == null) HostKits.Add(host, kit);
+            if (!loaded && addOns && kit.ClipAddOns.Length > 0) HostsWithAddOns.Add(host, kit);
+        }
+
+        /// <summary>The add-on clips a skin host leaves out: every clip an add-on adds but the bake does not
+        /// take (<see cref="CharacterClipAddOn.TakenClipsJs"/>). Empty for a host without add-ons.</summary>
+        static HashSet<string> UntakenAddOnClips(IRigScriptHost host)
+        {
+            var left = new HashSet<string>(StringComparer.Ordinal);
+            if (!HoldsClipAddOns(host)) return left;
+            foreach (CharacterClipAddOn addOn in KitOf(host).ClipAddOns)
+            {
+                foreach (string n in SplitList(host.EvaluateString($"({addOn.AddedClipsJs}).join(',')"))) left.Add(n);
+                foreach (string n in SplitList(host.EvaluateString($"({addOn.TakenClipsJs}).join(',')"))) left.Remove(n);
+            }
+            return left;
+        }
+
+        static string[] WithoutUntaken(IRigScriptHost host, string[] names)
+        {
+            HashSet<string> left = UntakenAddOnClips(host);
+            if (left.Count == 0) return names;
+            var kept = new List<string>(names.Length);
+            foreach (string n in names) if (!left.Contains(n)) kept.Add(n);
+            return kept.ToArray();
         }
 
         /// <summary>Also install the host's own checks (runChecks), for the guards that replay them.
@@ -1444,11 +1501,11 @@ namespace HiddenHarbours.Tools.RigBaking
 
         /// <summary>Every clip rig 9 ships, by the name <c>clip(name, p)</c> takes.</summary>
         public static string[] ClipNames9(IRigScriptHost host) =>
-            SplitList(host.EvaluateString($"{KitOf(host).GlobalName}.clipNames().join(',')"));
+            WithoutUntaken(host, SplitList(host.EvaluateString($"{KitOf(host).GlobalName}.clipNames().join(',')")));
 
         /// <summary>The ANIMS rows (the plain clips), for the turntable sign's frame plan.</summary>
         public static string[] Anims9(IRigScriptHost host) =>
-            SplitList(host.EvaluateString($"Object.keys({KitOf(host).GlobalName}.ANIMS).join(',')"));
+            WithoutUntaken(host, SplitList(host.EvaluateString($"Object.keys({KitOf(host).GlobalName}.ANIMS).join(',')")));
 
         public static int FrameCount9(IRigScriptHost host, string anim) =>
             (int)host.EvaluateNumber($"{KitOf(host).GlobalName}.ANIMS[{Js(anim)}].frames");

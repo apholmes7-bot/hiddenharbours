@@ -35,7 +35,8 @@ namespace HiddenHarbours.Player
     [DisallowMultipleComponent]
     [RequireComponent(typeof(FuelLevelPresenter))]
     [AddComponentMenu("Hidden Harbours/Carriable Fuel Container")]
-    public sealed class CarriableFuelContainer : MonoBehaviour, IInteractable, ICarriable
+    public sealed class CarriableFuelContainer : MonoBehaviour, IInteractable, ICarriable, IMultiActionInteractable,
+                                                 IDeckSetDownItem, ILaidFlatItem, ISavedCarriable
     {
         [Tooltip("Stable id — the art highlight matches on it, and it is the resolver's LAST tie-break. " +
                  "⚠️ Must be unique among live registrants: two cans sharing an id make the resolver's " +
@@ -124,22 +125,18 @@ namespace HiddenHarbours.Player
         /// than at her feet. Reporting the truth keeps <see cref="WorldPosition"/> meaning one thing for
         /// every candidate (it is what the art highlight will draw at); <see cref="HeldReachMeters"/> is
         /// what stops that honesty costing anything.</summary>
-        public Vector2 WorldPosition => transform.position;
+        public Vector2 WorldPosition => DeckSetDownItems.WorldPosition(_deck, this, transform);
 
         /// <inheritdoc/>
         public float ReachMeters => IsCarried ? HeldReachMeters : _reachMeters;
 
         /// <summary>Held outranks loose (see the class remarks) — the two rungs that close the loop with
         /// no mode flag anywhere.</summary>
-        public int Priority => IsCarried ? InteractPriority.Held : InteractPriority.Portable;
+        public int Priority => IsCarried ? InteractPriority.Held : LooseRung();
 
-        /// <summary>On your own two feet only.
-        ///
-        /// <para><b>Deck carrying is out of scope on purpose.</b> A can set down on a deck has to RIDE that
-        /// hull — rock, heave and all — which is the deck-occupant seam's twelve measured slots, not a
-        /// re-parent. So the deck is not offered: board while carrying and you keep hold of it (which is
-        /// what a person does), and you set it down when you step ashore.</para></summary>
-        public InteractContext Contexts => InteractContext.OnFoot;
+        /// <summary>On your own two feet and on a boat's deck: set down aboard, the can rides the hull at its
+        /// deck spot (<see cref="IDeckSetDown"/>) and is picked up again from the deck or the wharf beside her.</summary>
+        public InteractContext Contexts => InteractContext.OnFoot | InteractContext.OnDeck;
 
         /// <inheritdoc/>
         public bool RequiresFacing => _requiresFacing;
@@ -195,7 +192,8 @@ namespace HiddenHarbours.Player
             }
 
             bool wasCarried = IsCarried;
-            CarryRefusal refusal = wasCarried ? _hands.TryPlace(this) : _hands.TryPickUp(this);
+            bool handsFull = wasCarried && CarryRung.HandsFullBesideLooseThing(_hands, actor);
+            CarryRefusal refusal = wasCarried ? _hands.TryPlace(this, actor.Context == InteractContext.OnDeck) : _hands.TryPickUp(this);
 
             if (refusal != CarryRefusal.None)
             {
@@ -204,14 +202,68 @@ namespace HiddenHarbours.Player
             }
 
             string what = Container != null ? Container.DisplayName : "it";
-            EventBus.Publish(new DevNotice(wasCarried ? $"You set the {what} down." : $"You pick up the {what}."));
+            EventBus.Publish(new DevNotice(wasCarried ? CarryMath.SetDownLine(what, handsFull)
+                                                      : $"You pick up the {what}."));
         }
 
+        // ---- which of two held things to set down (the choice list) -------------------------------
+
+        /// <summary>Two rows with both hands full (this one's set-down, then the other held thing's), else
+        /// one. Read on the per-frame list build: allocation-free.</summary>
+        public int ActionCount
+        {
+            get { ResolveHands(); return HeldPair.ActionCount(_hands, this, Priority); }
+        }
+
+        /// <inheritdoc/>
+        public string ActionLabel(int index)
+        {
+            ResolveHands();
+            return index == 1 && HeldPair.OtherSetDown(_hands, this) is IInteractable other ? other.VerbLabel : VerbLabel;
+        }
+
+        /// <inheritdoc/>
+        public bool ActionAvailable(int index) => true;
+
+        /// <summary>Row 0 is this thing's own press; row 1 is the other held thing's own press.</summary>
+        public void Interact(in InteractActor actor, int index)
+        {
+            ResolveHands();
+            if (index == 1 && HeldPair.OtherSetDown(_hands, this) is IInteractable other) other.Interact(actor);
+            else Interact(actor);
+        }
         // ---- registration -------------------------------------------------------------------------
 
         private void OnEnable() => RefreshRegistration();
 
         private void OnDisable() => Interactables.Unregister(this);
+
+        // ---- the save (v30): found again by its authored id -----------------------------------------
+
+        private void Awake() => SavedCarriableLife.Join(this, gameObject);
+
+        private void OnDestroy() => SavedCarriables.Unregister(this);
+
+        /// <inheritdoc/>
+        public string SaveInstanceId => string.IsNullOrEmpty(_id) ? null : _id;
+
+        /// <inheritdoc/>
+        public bool AwayFromItsSpot => IsCarried || OnDeck;
+
+        /// <summary>The can's litres. It holds no catch.</summary>
+        public void SaveContents(System.Collections.Generic.List<HeldCatchDto> catchRows, out float litres)
+        {
+            catchRows?.Clear();
+            litres = Presenter != null ? Presenter.Litres : 0f;
+        }
+
+        /// <summary>Puts the saved litres back (clamped to the brim by the presenter).</summary>
+        public void LoadContents(System.Collections.Generic.IReadOnlyList<HeldCatchDto> catchRows, float litres)
+        {
+            if (Presenter == null) return;
+            float capacity = Presenter.CapacityLitres;
+            Presenter.Fill = capacity > 0f ? litres / capacity : 0f;
+        }
 
         /// <summary>
         /// Register or relinquish according to what the Def now says — an unliftable vessel is not a
@@ -265,6 +317,8 @@ namespace HiddenHarbours.Player
             // hands in the game; a carrier that is not CarryHands would leave this null and IsCarried
             // false, which is the correct answer to "am I in the fisher's hands" when it is not.
             _hands = carrier as CarryHands;
+            _deck = null;
+            if (Presenter != null) Presenter.ClearLaid();
             if (_ySort == null) _ySort = GetComponent<YSortSprite>();
             if (_ySort != null) _ySort.enabled = false;
         }
@@ -275,8 +329,75 @@ namespace HiddenHarbours.Player
         /// static, which is that component's documented one-shot re-sort.</summary>
         public void OnPlaced()
         {
+            _deck = null;
+            if (Presenter != null) Presenter.ClearLaid();   // a ground set-down lies flat after this
             if (_ySort == null) _ySort = GetComponent<YSortSprite>();
             if (_ySort != null) _ySort.enabled = true;
+            SetDrawnElsewhere(false);   // a can on the ground is drawn: nothing else is hiding it
+        }
+
+        /// <summary>
+        /// <b>Held out of the picture while the hands are stowed</b> (at the helm, the oars, on a ladder,
+        /// seated, in a bunk, driving, swimming), as <see cref="CarriableBucket.SetDrawnElsewhere"/> is for a
+        /// pail: the carrier states it every frame and never latches it. By
+        /// <see cref="Renderer.forceRenderingOff"/>, which the fill presenter never writes, and the sun shadow
+        /// goes quiet with it; given back on <see cref="OnPlaced"/>.
+        /// </summary>
+        public void SetDrawnElsewhere(bool drawnElsewhere)
+        {
+            if (_renderer == null) _renderer = GetComponent<SpriteRenderer>();
+            if (_renderer == null) return;
+            if (_renderer.forceRenderingOff != drawnElsewhere)
+                _renderer.forceRenderingOff = drawnElsewhere;
+            if (_shadow == null) _shadow = _renderer.GetComponent<SpriteShadow>();
+            if (_shadow != null && _shadow.Quiet != drawnElsewhere) _shadow.Quiet = drawnElsewhere;
+        }
+
+        /// <summary>True while the sprite is held out of the picture (<see cref="SetDrawnElsewhere"/>).</summary>
+        public bool DrawnElsewhere => _renderer != null && _renderer.forceRenderingOff;
+
+        private SpriteShadow _shadow;
+
+        // ---- set down on a boat's deck (IDeckSetDownItem) -------------------------------------------
+
+        private IDeckSetDown _deck;   // the deck it stands on, or null
+
+        /// <summary>True while this can stands on a boat's deck.</summary>
+        public bool OnDeck => DeckSetDownItems.Live(_deck) != null;
+
+        /// <inheritdoc/>
+        public SpriteRenderer DeckRenderer
+        {
+            get
+            {
+                if (_renderer == null) _renderer = GetComponent<SpriteRenderer>();
+                return _renderer;
+            }
+        }
+
+        /// <summary>The deck holds it now: its Y-sort stands down (the deck writes the order), it is drawn as
+        /// its sprite, and its sun shadow goes quiet (that shadow is cast for level ground, not a rocking deck).</summary>
+        public void OnSetDownOnDeck(IDeckSetDown deck)
+        {
+            _deck = deck;
+            if (_ySort == null) _ySort = GetComponent<YSortSprite>();
+            if (_ySort != null) _ySort.enabled = false;
+            SetDrawnElsewhere(false);
+            if (_shadow != null) _shadow.Quiet = true;
+        }
+
+        /// <summary>The can's baked facing for the heading the deck states (the hull's plus its bearing).</summary>
+        public void ShowDeckHeading(float compassDegrees)
+        {
+            ShowFacing(CarryMath.BakedFacingIndex(compassDegrees, BakedFacings));
+            LayFlat(compassDegrees);
+        }
+
+        /// <summary>The can lies on its broad face, handles toward <paramref name="compassDegrees"/>. The fill
+        /// presenter owns the picture (one writer on the sprite).</summary>
+        public void LayFlat(float compassDegrees)
+        {
+            if (Presenter != null) Presenter.SetLaid(compassDegrees);
         }
 
         /// <summary>
@@ -289,8 +410,10 @@ namespace HiddenHarbours.Player
         /// </summary>
         public void Configure(string id)
         {
+            SavedCarriables.Unregister(this);
             _id = id;
             _resolvedId = null;
+            SavedCarriables.Register(this);
         }
 
         /// <summary>
@@ -302,6 +425,14 @@ namespace HiddenHarbours.Player
         /// MonoBehaviour's <c>OnEnable</c> does not fire there, so nothing publishes the relay and a test
         /// that builds hands with <c>AddComponent</c> would otherwise never be found.</para>
         /// </summary>
+        // The rung for a loose thing, from the hands this object resolves (the one-player census allows only
+        // ResolveHands to read the relay). Found once and cached: a live player is always there.
+        private int LooseRung()
+        {
+            ResolveHands();
+            return CarryRung.Loose(_hands, this);
+        }
+
         private void ResolveHands()
         {
             if (_hands != null) return;

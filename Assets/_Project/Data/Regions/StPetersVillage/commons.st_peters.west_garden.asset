@@ -33,7 +33,7 @@ MonoBehaviour:
     MetadataJson: "{}"
   - PieceId: "prop.stp_vl_common_garden_beds_03"
     Kind: "gardenBeds"
-    Position: {x: -12.5, y: 16.0}
+    Position: {x: -14.25, y: 16.0}
     RouteId: ""
     Road: ""
     MetadataJson: "{}"

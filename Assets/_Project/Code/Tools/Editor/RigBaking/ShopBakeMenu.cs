@@ -71,10 +71,7 @@ namespace HiddenHarbours.Tools.RigBaking
                 {
                     AssertPresetSize(build);
 
-                    var req = BuildingBakeRequest.FromPreset(
-                        "shopfront", build.Preset, RigCatalog.Get("shopfront").GlobalName,
-                        ShopsFolder, ShopKit.ShellStemFor(build.Key),
-                        ShopKit.Facings, ShopKit.ImportSizeCap);
+                    var req = ShellRequest(build);
 
                     BuildingBakeResult r = BuildingRigBaker.Bake(req);
                     shells.Add(ShellEntry(build, r));
@@ -186,10 +183,7 @@ namespace HiddenHarbours.Tools.RigBaking
                 {
                     AssertPresetSize(build);
 
-                    var req = BuildingBakeRequest.FromPreset(
-                        "shopfront", build.Preset, RigCatalog.Get("shopfront").GlobalName,
-                        ShopsFolder, ShopKit.ShellStemFor(build.Key),
-                        ShopKit.Facings, ShopKit.ImportSizeCap);
+                    var req = ShellRequest(build);
 
                     BuildingBakeResult r = BuildingRigBaker.Bake(req);
                     shells.Add(ShellEntry(build, r));
@@ -387,7 +381,7 @@ namespace HiddenHarbours.Tools.RigBaking
                 rigScript = rig.ScriptPath,
                 rigGlobal = rig.GlobalName,
                 sheet = Path.GetFileName(r.AssetPath),
-                optionsJs = $"Object.assign({{}},{rig.GlobalName}.PRESETS['{build.Preset}'])",
+                optionsJs = build.ShellOptionsJs(rig.GlobalName),
                 facings = r.Facings,
                 cols = r.Columns,
                 rows = r.Rows,
@@ -540,9 +534,7 @@ namespace HiddenHarbours.Tools.RigBaking
                 using IRigScriptHost host = RigScriptHostFactory.Create();
                 RigCatalog.InstallModule(host, RigCatalog.Get("shopBuilding"));   // installs all three
 
-                string shellOpts =
-                    $"Object.assign({{}},{RigCatalog.Get("shopfront").GlobalName}." +
-                    $"PRESETS['{build.Value.Preset}'])";
+                string shellOpts = build.Value.ShellOptionsJs(RigCatalog.Get("shopfront").GlobalName);
                 string levelOpts =
                     ShopLevelBaker.OptionsLiteral(build.Value.Trade, level.level, build.Value.Size);
 
@@ -556,6 +548,19 @@ namespace HiddenHarbours.Tools.RigBaking
             throw new InvalidOperationException(
                 "[shops] No baked level belongs to a build in ShopKit.ShopSet, so the shell↔level facing " +
                 "offset cannot be MEASURED. Refusing to write a contract with an assumed offset.");
+        }
+
+        /// <summary>The bake request for one shell: the preset whole, or with the build's own
+        /// <see cref="ShopKit.Build.ShellOverrides"/> laid over it.</summary>
+        static BuildingBakeRequest ShellRequest(ShopKit.Build build)
+        {
+            string global = RigCatalog.Get("shopfront").GlobalName;
+            if (string.IsNullOrEmpty(build.ShellOverrides))
+                return BuildingBakeRequest.FromPreset("shopfront", build.Preset, global,
+                    ShopsFolder, ShopKit.ShellStemFor(build.Key), ShopKit.Facings, ShopKit.ImportSizeCap);
+            return BuildingBakeRequest.FromOptions("shopfront", build.ShellOptionsJs(global), build.Preset,
+                ShopsFolder, ShopKit.ShellStemFor(build.Key), ShopKit.Facings,
+                requireDistinctFromDefault: true, maxSheetDimension: ShopKit.ImportSizeCap);
         }
 
         /// <summary>

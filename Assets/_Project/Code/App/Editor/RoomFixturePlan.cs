@@ -170,12 +170,18 @@ namespace HiddenHarbours.App.Editor
             /// (<see cref="InteriorFixturePlacement.PlacedRows"/>).</summary>
             public readonly bool Placed;
 
+            /// <summary>The prefab asset path this row is stood inside, for a building built as a prefab (the light
+            /// keepers' house): its prefab builder stands the row once, and the scene holds an instance. Null for a
+            /// building stood by the region builder.</summary>
+            public readonly string InPrefab;
+
             public Row(string buildingKey, string buildingRoot, string building, string roomKey, string planKey,
-                       int level, Kind kind, Vector2 at, Compass door, Wall wall, bool placed = false)
+                       int level, Kind kind, Vector2 at, Compass door, Wall wall, bool placed = false,
+                       string inPrefab = null)
             {
                 BuildingKey = buildingKey; BuildingRoot = buildingRoot; Building = building;
                 RoomKey = roomKey; PlanKey = planKey; Level = level; Kind = kind; At = at;
-                Door = door; Wall = wall; Placed = placed;
+                Door = door; Wall = wall; Placed = placed; InPrefab = inPrefab;
             }
 
             /// <summary><c>fixture.st_peters.&lt;building&gt;.&lt;slot&gt;</c>, the washstand's pattern.</summary>
@@ -274,6 +280,7 @@ namespace HiddenHarbours.App.Editor
         public const float CreamW = 6.84f, CreamL = 8.47f;
         public const float WhiteGableW = 6.84f, WhiteGableL = 8.47f;
         public const float SchoolW = 6.36f, SchoolL = 7.63f;
+        public const float KeepersW = 8.20f, KeepersL = 6.40f;
 
         // ---- the rows -----------------------------------------------------------------------------
         // The building order is fixed: it is the row order, and so the order the placement step writes.
@@ -295,6 +302,7 @@ namespace HiddenHarbours.App.Editor
             r.AddRange(CreamSaltboxRows());
             r.AddRange(WhiteGableRows());
             r.AddRange(SchoolRows());
+            r.AddRange(LightKeepersHouseRows());
             return r.ToArray();
         }
 
@@ -308,6 +316,7 @@ namespace HiddenHarbours.App.Editor
             HarbourGableCloset(),
             CreamSaltboxCloset(),
             WhiteGableCloset(),
+            LightKeepersHouseCloset(),
         };
 
         /// <summary>
