@@ -112,6 +112,16 @@ const SHEETS = {
     const sw = KEYS.map(k => L.row([0, 1, 2, 3].map(f => plate(k, { stage: 'mature', variant: 0, state: 'summer', sway: f, wind: 0.8 }, SKIES.afternoon, { padX: 4, padB: 8, shadow: false })), GROUND, 0));
     out('proofs/sway', L.stack(sw, GROUND));
   },
+  // side by side, one species a row: pass 4 (live, its own light) | pass 6 clumps only | pass 6 with leaves
+  compare() {
+    for (const f of ['treeIsoRig4.js', 'treeMaps4.js']) (0, eval)(fs.readFileSync(path.join(RIGS, f), 'utf8'));
+    const R4 = globalThis.TreeRig4, M4 = globalThis.TreeMaps4, sky = SKIES ? R.REF_SKY || WS.at({ time: 15 }) : null;
+    const rows = KEYS.map(k => { const f4 = M4.rest(k, { stage: 'mature', season: 'summer', variant: 0 }), a = L.img(f4.v.w + 60, f4.v.h + 26, GROUND);
+      L.blit(a, { w: f4.v.w, h: f4.v.h, rgba: new Uint8ClampedArray(R4.relight(f4, R4.REF_SKY)) }, 30, 0);
+      const s2 = WS.at({ time: 15 }), lo = { ground: GROUND };
+      return L.row([a, plate(k, { stage: 'mature', variant: 0, state: 'summer', leaf: false }, s2, lo), plate(k, { stage: 'mature', variant: 0, state: 'summer' }, s2, lo)], DARK, 6); });
+    out('proofs/compare', L.stack(rows, DARK));
+  },
   // THE LIVE PASS (4), drawn by its own code, for the audit
   audit() {
     for (const f of ['treeIsoRig4.js', 'treeMaps4.js']) (0, eval)(fs.readFileSync(path.join(RIGS, f), 'utf8'));
