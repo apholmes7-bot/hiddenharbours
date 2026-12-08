@@ -16,7 +16,20 @@ node tools/nmc-walls/measure-features.cjs --ground-plan <ground/plan.json> [--pl
 - `--ground-plan` is H2's ground plan (re-issue 3, sha256 `06d0217c…`). It is not in the repo; the script checks its hash.
 - `--plan B` (the default) banks a wall where G3's face under its toe is one the default bake does not draw (bank, under
   55°): the brow stays on G3 and the toe stands as built. `--plan A` gives no wall there.
+- `--walls-from <file>` reads the walls from that text instead of the scene. Step 11 has already been applied to the
+  committed scene, so a re-run reads the walls as they stood before it: `Assets/Tests/EditMode/Fixtures/NineMileCreekWallsBeforeG3.txt`.
+- `--retire-banked` (plan B only) retires the banked pieces instead of standing them: the same walls stand as under
+  plan A, but every id stays the one plan B gives (plan A cuts no banked piece, so its later ids shift, and ids are
+  append-only).
 - `--write` writes the Defs and their metas. Without it, only the tables are written.
+
+`node tools/nmc-walls/check-defs.cjs --out <dir>` compares a run's `walls.json` with the committed Defs, to the bit. Before
+changing anything, check that a plain plan B run reproduces them:
+
+```
+node tools/nmc-walls/derive-walls.cjs --ground-plan <plan.json> --walls-from Assets/Tests/EditMode/Fixtures/NineMileCreekWallsBeforeG3.txt --out <dir>
+node tools/nmc-walls/check-defs.cjs --out <dir>
+```
 - `--out` is where the tables go: `inventory.csv`, `newfaces.csv`, `walls.json` and `summary-plan<B|A>.md` (and
   `measures.md` from `measure-features.cjs`).
 
