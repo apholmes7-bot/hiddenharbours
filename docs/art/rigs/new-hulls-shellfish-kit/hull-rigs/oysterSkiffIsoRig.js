@@ -1,13 +1,14 @@
 /* Parametric ISO oyster tonging skiff, on the hull layout (docs/art/hull-layout-spec.md): one rig for the hull,
    her gear and the walk.
-   An island oyster skiff, 5.5 m x 2.0 m: a flat-bottomed, slab-sided, hard-chine plank skiff, beamy for her
-   length and low in the water, the beam carried aft to a wide transom, the bow full and blunt under a short
-   deck. She is worked standing on her bottom boards. A wide flat rail cap; a culling board across the
-   gunwales forward, with the morning's oysters on it; a pair of long-shafted oyster tongs racked along the
-   port side, or standing over the starboard side at work; oyster crates stacked to port, a full one to
-   starboard; a bucket; a stern thwart for whoever has the tiller; a fuel tank in the stern; a small tiller
-   outboard on the transom that tilts clear of the bottom.
-   Cell 250x192, pivot (125,112), 8 dirs, 45deg steps, 40deg camera, upper-left key, flat stepped tones (no
+   An island oyster tonging skiff, 5.5 m x 2.0 m: a flat-bottomed, wall-sided plank skiff with a flat sheer
+   and a wide flat floor, her full beam carried from the transom to well forward of amidships, then closed in
+   a blunt, wide V to a flat stem two-thirds of a metre across. She is worked standing on her bottom boards.
+   A wide flat rail cap; a culling board raised on chocks across the gunwales forward, lipped all round, with
+   the morning's oysters on it; a pair of long-shafted oyster tongs racked along the port side, or at work
+   over the starboard side: the shafts crossed, leaning outboard from the tonger's hands, the heads in the
+   water; wooden oyster crates stacked to port, a full one to starboard; a bucket; a stern thwart for whoever
+   has the tiller; a fuel tank in the stern; a small tiller outboard on the transom that tilts clear.
+   Cell 250x176, pivot (125,96), 8 dirs, 45deg steps, 40deg camera, upper-left key, flat stepped tones (no
    paint dithers), no outline ring (ADR 0031: KEYLINE_DEFAULT false; render(dir,{outline:true}) is the A/B),
    depth-edge darkening kept, NO AA. 32 px = 1 m.
 
@@ -17,8 +18,8 @@
              hull       shell, rail cap, the outboard
              rigging    the tongs (the part that moves with the work)
      cut     'deck'     nothing lifts: an open boat with nothing over her
-     state   tongs      0..1: under 0.5 the tongs lie racked along the port side; from 0.5 they stand over the
-                        starboard side, their heads on the bottom
+     state   tongs      0..1: under 0.5 the tongs lie racked along the port side; from 0.5 they are at work over the
+                        starboard side, crossed and leaning outboard, their heads in the water
              tilt       0..1: the outboard from down to tilted clear
      paint   SCHEMES / matsFor(scheme): topsides, rail and sheer strake, bottom, the inside
      wear    opts.wear {grime,finish,paint} (docs/art/boat-wear-and-upkeep.md): opt-in and additive. Three mark
@@ -27,7 +28,7 @@
    The walk is written to her walk file by the hull-walk writer, never by hand. */
 (function (root) {
   const PX = 32, S = 32;                 // px per metre / projection scale
-  const W = 250, H = 192, cx = 125, cy = 112;   // cell + pivot (= projection of boat origin)
+  const W = 250, H = 176, cx = 125, cy = 96;   // cell + pivot (= projection of boat origin)
   const DEG = Math.PI / 180;
   const DEFAULT_ELEV = 40;               // camera elevation, degrees above the horizon
   const KEYLINE_DEFAULT = false;         // ADR 0031: no outline ring
@@ -54,7 +55,7 @@
   const WOOD  = ['#33271b','#473627','#5e4630','#6b4f35','#8a6a48','#9a7853','#a98352'];   // doryIsoRig RAMP: bare plank
   const RUST  = ['#4a100e','#7c1a15','#a8241b','#cf3626','#e2573c'];                       // fishToteRig RUST: the fuel tank
   const TEAL  = ['#0d3f3c','#14554e','#1c7367','#2ba39a','#49b8aa'];                       // fishToteRig TEAL
-  const PLAST = ['#33474f','#476069','#5f7d8a','#86a3ad','#a9c2c9'];                       // fishToteRig PLAST: oyster crates
+  const PINE  = ['#4f4130','#665540','#7d6950','#937d60','#a89172','#b9a384','#c8b496'];   // doryIsoRig PINE: scrubbed boards: the crates, the culling board
   const SHELL = ['#3a4148','#565f66','#7a858c','#9fabb1','#c3ced2'];                       // bucketRig STEEL: oyster shell, grey and rough
 
   // ---- the paint axis (hull-layout spec §5). A scheme sets four ramps: the topsides (hull), the rail cap and
@@ -79,7 +80,7 @@
   const slot = (r, off) => ({ ramp: r, off: off == null ? offOf(r) : off, dith: 0 });
   function hullMatsOf(key){ const P = SCHEME_BY[key];
     return { hull: slot(P.hull), stripe: slot(P.stripe), bottom: slot(P.bottom), inner: slot(P.inner, P.inner.length < 7 ? 0 : 0), wood: slot(WOOD, 0), steel: slot(STEEL, 0),
-      dark: slot(MOTO, 0), rope: slot(ROPE, -1), crate: slot(PLAST, -1), shell: slot(SHELL, -1), tank: slot(RUST, -1), shaft: slot(BUFF, 0) }; }
+      dark: slot(MOTO, 0), rope: slot(ROPE, -1), crate: slot(PINE, 0), shell: slot(SHELL, -1), tank: slot(RUST, -1), shaft: slot(BUFF, 0) }; }
   function tableOf(MATS) {
     const RINDEX = {}; for (const k in MATS) MATS[k].ramp.forEach((c, i) => { if (!RINDEX[c]) RINDEX[c] = { r: MATS[k].ramp, i }; });
     const ramps = [], at = {}, M = {};
@@ -309,22 +310,22 @@
   const BAYER = [[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]].map(r=>r.map(v=>(v+0.5)/16));   // exported for the contract; no paint dithers
 
   // ---- the hull. Offsets, stern (0) -> bow (8): [sheer half-breadth, chine half-breadth, sheer z, bottom z] (m).
-  // A flat bottom: the chine is the bottom's edge. Dead flat from the thwart to the culling board, a little rocker
-  // at the ends.
+  // A flat bottom: the chine is the bottom's edge. Flat sheer, wall sides, the beam carried forward; the bow closes
+  // in a blunt wide V to a flat stem. A little rocker at the ends.
   const L = 5.5, HALF = L/2, TH = 0.04;
   const DWL = 0.15, FLOOR = 0.05;                       // the bottom boards lie this far over the bottom's underside
   const NSEG = 22, U_FD = 18/22;                        // the bow deck's after edge: y = 1.75
   const RAKE = 0.22;                                    // the stem head stands this far ahead of the forefoot
   const T = [
-    [0.84,0.74,0.56,0.04],
-    [0.93,0.83,0.54,0.01],
-    [0.98,0.88,0.53,0.00],
-    [1.00,0.90,0.53,0.00],
-    [1.00,0.90,0.54,0.00],
-    [0.97,0.86,0.56,0.00],
-    [0.86,0.72,0.60,0.02],
-    [0.62,0.46,0.66,0.07],
-    [0.14,0.08,0.74,0.16],
+    [0.90,0.84,0.54,0.03],
+    [0.96,0.90,0.54,0.00],
+    [1.00,0.94,0.54,0.00],
+    [1.00,0.94,0.54,0.00],
+    [1.00,0.94,0.54,0.00],
+    [1.00,0.94,0.54,0.00],
+    [0.98,0.91,0.54,0.01],
+    [0.86,0.75,0.55,0.05],
+    [0.34,0.24,0.57,0.14],
   ];
   const lerp = (a,b,t)=>a+(b-a)*t, clamp01 = (v)=>Math.max(0,Math.min(1,v));
   const q3 = (v) => Math.round(v * 1000) / 1000, q4 = (v) => Math.round(v * 10000) / 10000, v3 = (p) => [q3(p[0]), q3(p[1]), q3(p[2])];
@@ -354,7 +355,7 @@
 
   // ---- the gear ----
   const THWART = { y0: -2.05, y1: -1.77, z: 0.38, t: 0.04 };
-  const BOARD = { y0: 0.82, y1: 1.40, t: 0.03, lip: 0.07 };          // the culling board, across the gunwales
+  const BOARD = { y0: 0.82, y1: 1.40, t: 0.03, lip: 0.09, rise: 0.10 };   // the culling board: raised on chocks across the gunwales, lipped all round
   const CRATE = { hx: 0.26, hy: 0.19, h: 0.27 };                      // an oyster crate: 0.52 x 0.38 x 0.27 m
   const CRATES = [ { x:-0.50, y:-0.45, n:2, full:false }, { x:-0.50, y:-0.02, n:1, full:false }, { x:0.52, y:0.42, n:1, full:true } ];
   const BUCKET = { x: -0.58, y: -1.42, r0: 0.12, r1: 0.15, h: 0.27 };
@@ -362,7 +363,7 @@
   const MOTOR = { y: -HALF-0.05, maxDeg: 62 };                        // the tilt hinge, on the transom's top
   const TONGS = { len: 3.60, head: 0.85, gap: 0.05, shaft: 0.028, rake: 0.20,
     rack: { a: [-0.80,-1.95], b: [-0.62,1.62], lift: 0.05 },          // racked: lying on the port rail cap and the culling board, heads forward
-    work: { x: 1.16, y: -0.55, z: 0.30, lean: 0.10, spread: 0.11 } }; // at work: over the starboard side, the pivot at the waterline's height
+    work: { y: -0.55, pin: [1.24, 0.24], hands: [0.60, 1.38], open: 0.34 } };   // at work: the pin just over the water outboard of the starboard rail [x, z]; the tonger's hands [x, z]; the handles this far apart either side
   const BITT = { y: 2.42, h: 0.14 };
   const COIL = { y: 2.02, ro: 0.17, ri: 0.07 };
   const CLEATS = [ { id:'stern_port', s:-1, y:-2.45 }, { id:'stern_star', s:1, y:-2.45 } ];
@@ -401,7 +402,11 @@
     for(let k=0;k<n;k++){ const k2=(k+1)%n, mid=v_mul(v_add(r0[k],r0[k2]),0.5); face([r0[k],r0[k2],r2[k2],r2[k]],mat,b,db,v_sub(mid,A),tag); }
     face(r2.slice(),mat,b,db,ax,tag); face(r0.slice(),mat,b,db,v_mul(ax,-1),tag);
   }
-  const tube=(A,B,hw,mat,b,db,tag)=>prism(A,B,hw*Math.SQRT2,4,mat,b,db,null,tag);   // a square bar, hw its half-width
+  // a square bar, hw its half-width. A bar under 2.3 px across (hw <= THIN) is painted ONE tone, the ramp's top or its
+  // bottom by the sign of b - 0.5: its four sides would otherwise take four tones a pixel wide each, and scatter
+  // single pixels along it at every heading.
+  const THIN = 0.036;
+  const tube=(A,B,hw,mat,b,db,tag)=>prism(A,B,hw*Math.SQRT2,4,mat,hw<=THIN?((b||0)>=0.5?9:-9):b,db,null,tag);
   // a flat ring lying in a plane: centre c, unit axes e1 and e2, radii ri..ro, n pieces
   function ring(c,e1,e2,ri,ro,n,mat,b,db,nrm,tag){
     for(let i=0;i<n;i++){ const a=2*Math.PI*i/n, a2=2*Math.PI*(i+1)/n, P=(r,t)=>v_add(c,v_add(v_mul(e1,r*Math.cos(t)),v_mul(e2,r*Math.sin(t))));
@@ -411,7 +416,7 @@
   (function build(){
     // ---- the shell: the flat bottom, the topsides in three bands, the inside, the rail cap ----
     for(let i=0;i<NSEG;i++){ const u0=i/NSEG, u1=(i+1)/NSEG; SEC='hull';
-      face([skin(-1,u0,0),skin(-1,u1,0),skin(1,u1,0),skin(1,u0,0)],'bottom',-1.0,0,[0,0,-1]); }
+      face([skin(-1,u0,0,0.03),skin(-1,u1,0,0.03),skin(1,u1,0,0.03),skin(1,u0,0,0.03)],'bottom',-1.0,0,[0,0,-1]); }   // drawn in 3 cm under the chine: its edge does not peek past the boot
     for(const side of [-1,1]){
       const out=[side,0.15,-0.2];
       for(let i=0;i<NSEG;i++){
@@ -475,11 +480,12 @@
       box([0,THWART.y1-0.02,(THWART.z-THWART.t+floorZ(uOf(ym)))/2],[0.03,0.02,(THWART.z-THWART.t-floorZ(uOf(ym)))/2],'wood',-0.6,0); }
     // ---- the culling board: a plank tray across the gunwales, a lip on three sides, the oysters heaped to port ----
     SEC='board';
-    { const ym=(BOARD.y0+BOARD.y1)/2, um=uOf(ym), hw=station(um).ws+0.03, zb=capZ(um)+0.004, zt=zb+BOARD.t, hy=(BOARD.y1-BOARD.y0)/2;
-      box([0,ym,zb+BOARD.t/2],[hw,hy,BOARD.t/2],'wood',0.9,0);
-      box([0,BOARD.y1-0.015,zt+BOARD.lip/2],[hw,0.015,BOARD.lip/2],'wood',-0.2,0);
-      box([0,BOARD.y0+0.015,zt+BOARD.lip/2],[hw,0.015,BOARD.lip/2],'wood',-0.2,0);
-      box([-hw+0.015,ym,zt+BOARD.lip/2],[0.015,hy,BOARD.lip/2],'wood',-0.2,0);
+    { const ym=(BOARD.y0+BOARD.y1)/2, um=uOf(ym), hw=station(um).ws+0.04, zb=capZ(um)+BOARD.rise, zt=zb+BOARD.t, hy=(BOARD.y1-BOARD.y0)/2;
+      for(const sx of [-1,1]) box([sx*(station(um).ws-CAP_W/2),ym,capZ(um)+BOARD.rise/2],[CAP_W/2,hy-0.06,BOARD.rise/2],'wood',-0.8,0);   // the chocks on the rail caps
+      box([0,ym,zb+BOARD.t/2],[hw,hy,BOARD.t/2],'crate',0.6,0);
+      box([0,BOARD.y1-0.02,zt+BOARD.lip/2],[hw,0.02,BOARD.lip/2],'crate',-0.8,0);
+      box([0,BOARD.y0+0.02,zt+BOARD.lip/2],[hw,0.02,BOARD.lip/2],'crate',-0.8,0);
+      for(const sx of [-1,1]) box([sx*(hw-0.02),ym,zt+BOARD.lip/2],[0.02,hy,BOARD.lip/2],'crate',-0.8,0);
       SEC='catch';
       // the heap: flat-topped steps of shell, lowest at its edge
       box([-0.42,ym,zt+0.035],[0.40,0.19,0.035],'shell',-1.8,0);
@@ -488,8 +494,7 @@
     // ---- the oyster crates: stacked to port, a full one to starboard ----
     for(const c of CRATES){ const zf=floorZ(uOf(c.y));
       for(let k=0;k<c.n;k++){ const z=zf+k*CRATE.h; SEC='crate';
-        box([c.x,c.y,z+CRATE.h/2],[CRATE.hx,CRATE.hy,CRATE.h/2],'crate',0,0);
-        box([c.x,c.y,z+CRATE.h*0.52],[CRATE.hx+0.012,CRATE.hy+0.012,0.03],'crate',-1.0,0);             // the band round its middle
+        box([c.x,c.y,z+CRATE.h/2],[CRATE.hx,CRATE.hy,CRATE.h/2],'crate',(k%2)?-1.0:0,0);   // one plain block a crate, every other one a step darker
         if(k===c.n-1){ const top=z+CRATE.h+0.002;
           face([[c.x-CRATE.hx+0.04,c.y-CRATE.hy+0.04,top],[c.x+CRATE.hx-0.04,c.y-CRATE.hy+0.04,top],[c.x+CRATE.hx-0.04,c.y+CRATE.hy-0.04,top],[c.x-CRATE.hx+0.04,c.y+CRATE.hy-0.04,top]],
             c.full?'shell':'crate',c.full?-1.2:-2.2,0.004,[0,0,1]); } } }
@@ -525,16 +530,18 @@
     OUT=save[0]; SEC=save[1]; return out; }
   // the tongs: two shafts crossed at a pin, a toothed rake head on each
   function tongsGeo(t){ const G=TONGS;
-    if(clamp01(t)<0.5){ const r=G.rack, ua=uOf(r.a[1]), za=capZ(ua)+r.lift+0.03, zb=capZ(uOf(BOARD.y1))+BOARD.t+BOARD.lip+r.lift+0.03;
+    if(clamp01(t)<0.5){ const r=G.rack, ua=uOf(r.a[1]), za=capZ(ua)+r.lift+0.03, zb=capZ(uOf(BOARD.y1))+BOARD.rise+BOARD.t+BOARD.lip+r.lift+0.03;
       const A=[r.a[0],r.a[1],za], B=[r.b[0],r.b[1],zb], d=v_norm(v_sub(B,A)), side=v_norm(v_cross(d,[0,0,1]));
       const pin=v_add(A,v_mul(d,G.len-G.head));
       return { racked:true, pin, shafts:[-1,1].map((s)=>{ const o=v_mul(side,s*G.gap*0.5); return { handle:v_add(A,v_mul(side,s*G.gap*1.6)), head:v_add(v_add(A,v_mul(d,G.len)),v_mul(side,-s*G.gap*1.6)), o }; }), across:side, cutZ:null }; }
-    const w=G.work, pin=[w.x,w.y,w.z];
-    return { racked:false, pin, shafts:[-1,1].map((s)=>{ const d=v_norm([-w.lean,s*w.spread,1]); return { handle:v_add(pin,v_mul(d,G.len-G.head)), head:v_sub(pin,v_mul(d,G.head)), d }; }), across:[1,0,0], cutZ:0 }; }
+    const w=G.work, pin=[w.pin[0],w.y,w.pin[1]];
+    // each shaft runs from a hand, down and outboard over the rail, through the pin, and on to the keel's depth: the two cross at the pin
+    return { racked:false, pin, shafts:[-1,1].map((s)=>{ const handle=[w.hands[0],w.y+s*w.open,w.hands[1]], d=v_sub(pin,handle), k=(handle[2])/(handle[2]-pin[2]);
+      return { handle, head:v_add(handle,v_mul(d,k)) }; }), across:[1,0,0], cutZ:null }; }
   function tongsFaces(t, out){ const save=[OUT,SEC]; OUT=out; SEC='tongs'; const G=TONGS, g=tongsGeo(t);
     for(const s of g.shafts){ let lo=s.head;
-      if(g.cutZ!=null){ const k=(g.cutZ-s.head[2])/(s.handle[2]-s.head[2]); lo=v_add(s.head,v_mul(v_sub(s.handle,s.head),k)); }   // at work the heads are on the bottom, under the water: the shafts are drawn to her keel's depth
-      tube(lo,s.handle,G.shaft,'shaft',0.2,0); }
+      if(g.cutZ!=null){ const k=(g.cutZ-s.head[2])/(s.handle[2]-s.head[2]); lo=v_add(s.head,v_mul(v_sub(s.handle,s.head),k)); }   // unused at work: the shafts already end at her keel's depth, the heads below that in the water and out of the picture
+      tube(lo,s.handle,G.shaft,'shaft',1,0); }
     if(g.racked) for(const s of g.shafts){ const a=v_add(s.head,v_mul(g.across,-G.rake)), b=v_add(s.head,v_mul(g.across,G.rake));
       tube(a,b,0.022,'steel',0.2,0);
       box([s.head[0],s.head[1],s.head[2]-0.045],[G.rake,0.02,0.03],'steel',-0.9,0); }                                          // the teeth
@@ -604,7 +611,7 @@
     if(opts.zbuf) opts.zbuf.set(zbuf);   // opt-in, for the wear checks (each pixel's effective depth)
     const out=new Array(W*H).fill(null);
     for(let i=0;i<W*H;i++) out[i]=col[i];
-    if(doEdge){
+    if(doEdge && opts.edge!==false){   // render(dir,{edge:false}) is the A/B: the faces alone
       // inner depth-edge separation: darken the farther side of a big depth step
       for(let y=0;y<H;y++) for(let x=0;x<W;x++){
         const i=y*W+x; if(!col[i]) continue;
@@ -742,9 +749,9 @@
         { id: 'outboard', group: 'state', state: 'tilt', lv: 'hull', ro: 'fit', hinge: v3([0, MOTOR.y, capZ(0) + 0.02]), axis: [1, 0, 0], maxDeg: MOTOR.maxDeg,
           note: 'the tiller outboard on the transom: tilt 0..1 swings it about hinge through maxDeg, the leg aft and up clear of the bottom. partFaces(\'outboard\', state) gives it alone' },
         { id: 'tongs', group: 'state', state: 'tongs', lv: 'rigging', ro: 'rig', pinRacked: v3(g0.pin), pinWorking: v3(g1.pin), length: TONGS.len,
-          note: 'the oyster tongs: under 0.5 racked along the port rail and the culling board, heads forward; from 0.5 standing over the starboard side at work, the heads on the bottom and out of the picture. partFaces(\'tongs\', state)' },
+          note: 'the oyster tongs: under 0.5 racked along the port rail and the culling board, heads forward; from 0.5 at work over the starboard side: the shafts crossed at the pin just over the water, leaning outboard from the tonger’s hands, drawn to the keel’s depth; the heads are below that in the water. partFaces(\'tongs\', state)' },
       ],
-      states: { tongs: '0..1 (under 0.5 racked along the port side, from 0.5 over the starboard side at work)', tilt: '0..1 (the outboard from down to tilted clear)' },
+      states: { tongs: '0..1 (under 0.5 racked along the port side, from 0.5 at work over the starboard side, crossed and leaning outboard)', tilt: '0..1 (the outboard from down to tilted clear)' },
     };
   }
   // renderCut(dir, key, opts): the gate's lift set dropped (whole levels, or level:role), painted as render paints
@@ -791,7 +798,7 @@
     const g0 = tongsGeo(0), g1 = tongsGeo(1), um = uOf(TONGS.work.y);
     const RAIL = [station(um).ws - CAP_W / 2, TONGS.work.y, capZ(um)];
     const PILOT = [HELM_SEAT.x, yA + 0.03, COCKPIT_Z];
-    const ymB = (BOARD.y0 + BOARD.y1) / 2, zB = capZ(uOf(ymB)) + BOARD.t;
+    const ymB = (BOARD.y0 + BOARD.y1) / 2, zB = capZ(uOf(ymB)) + BOARD.rise + BOARD.t;
     const cleatPos = (c) => { const u = uOf(c.y); return [q4(c.s * (station(u).ws - CAP_W / 2 + 0.01)), q4(c.y), q4(capZ(u) + 0.06)]; };
     const bitt = [0, BITT.y, q4(deckZ(uOf(BITT.y)) + BITT.h)];
     const tillerGrip = [0.06, MOTOR.y + 0.70, capZ(0) + 0.02 + 0.175];
@@ -811,7 +818,7 @@
       { id: 'helm', action: 'enter_helm', label: 'Tiller', prompt: 'Take the tiller', at: xyz(tillerGrip), reach: on(HELM_SEAT.x, yA + 0.03), area: 'floor',
         seat: xyz([HELM_SEAT.x, HELM_SEAT.y, HELM_SEAT.z]), stand: xyz(PILOT),
         note: 'she is steered from the stern thwart by the outboard’s tiller, the helmsman sitting to starboard of it. Taken from the boards forward of the thwart.' },
-      { id: 'tongs', action: 'tong', label: 'Oyster tongs', prompt: 'Tong the bed', state: 'tongs', at: xyz(RAIL), reach: on(0.45, TONGS.work.y), area: 'floor',
+      { id: 'tongs', action: 'tong', label: 'Oyster tongs', prompt: 'Tong the bed', state: 'tongs', at: xyz(RAIL), reach: on(0.30, TONGS.work.y), area: 'floor',
         note: 'the starboard rail amidships: where the tongs are worked. The tonger stands on the boards and works them hand over hand over the rail' },
       { id: 'culling_board', action: 'cull', label: 'Culling board', prompt: 'Cull the catch', at: xyz([0.10, BOARD.y0, zB]), reach: on(-0.12, yB - 0.03), area: 'floor',
         note: 'the culling board across the gunwales: the lick is dumped on it, the oysters knocked apart and measured, the shell pushed back over the side' },

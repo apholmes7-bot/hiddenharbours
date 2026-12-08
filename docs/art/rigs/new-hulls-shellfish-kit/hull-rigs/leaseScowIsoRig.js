@@ -1,11 +1,12 @@
 /* Parametric ISO lease work scow, on the hull layout (docs/art/hull-layout-spec.md): one rig for the hull, her
    gear and the walk.
-   A shellfish lease's work scow, 8.0 m x 3.0 m: a flat-bottomed, wall-sided, square-ended timber scow, her
-   bottom raked up at the bow to a square apron and a little at the stern to a plumb transom. A flat planked
-   working deck inside a low bulwark, the full length of her. An outboard on the transom, a helm box and a fuel
-   tank in the stern; a small slewing davit at the starboard rail forward, a capstan beside it and a roller on
-   the bow apron for the moorings; and the deck loaded for a day on the lease: concrete mooring anchors, two
-   bundles of lease buoys, coils of rope, two reels of sock netting on their stand.
+   A shellfish lease's work scow, 8.0 m x 3.0 m: a flat-bottomed, wall-sided, square-ended scow of welded
+   plate, painted. Her bottom rakes up at the bow to a tall square apron with two push knees and a roller on
+   it, and a little at the stern to a low plumb transom. A flat plate working deck inside a low coaming, the
+   full length of her. An outboard on the transom, a helm box and a fuel tank in the stern; a small slewing
+   davit at the starboard rail forward and a capstan beside it for the moorings; and the deck loaded for a
+   day on the lease: concrete mooring anchors, two bundles of lease buoys, coils of rope, two reels of sock
+   netting on their stand. The anchors, the buoys and the sock netting leave the deck as they are laid.
    Cell 340x234, pivot (170,132), 8 dirs, 45deg steps, 40deg camera, upper-left key, flat stepped tones (no
    paint dithers), no outline ring (ADR 0031: KEYLINE_DEFAULT false; render(dir,{outline:true}) is the A/B),
    depth-edge darkening kept, NO AA. 32 px = 1 m.
@@ -16,6 +17,8 @@
              rigging    the davit's arm and fall (the part that moves with the work)
      cut     'deck'     nothing lifts: an open boat with nothing over her
      state   davit      0..1: the davit's arm from inboard over the deck to out over the starboard side
+             anchorsLaid, buoysLaid, socksLaid   0..1 each: the share of that cargo already laid on the lease.
+                        0 is the loaded deck (four anchors, two bundles, two full reels), 1 is none left
              tilt       0..1: the outboard from down to tilted clear
      paint   SCHEMES / matsFor(scheme): topsides, rail cap and sheer strake, bottom, the bulwark's inside
      wear    opts.wear {grime,finish,paint} (docs/art/boat-wear-and-upkeep.md): opt-in and additive. Three mark
@@ -48,7 +51,6 @@
   const GREY  = ['#33393f','#444c53','#586169','#6d777f','#848e95','#9ca5aa','#b5bcbf'];   // doryIsoRig squall-grey paint: workboat grey, concrete
   const TAR   = ['#0b0c0e','#121417','#1a1d21','#24282d','#2f353b','#3d444b','#4f575e'];   // doryIsoRig tar-black paint
   const ROPE  = ['#6f6040','#8d7b53','#a99567','#c3af7f','#d7c699'];                       // doryIsoRig ROPE
-  const WOOD  = ['#33271b','#473627','#5e4630','#6b4f35','#8a6a48','#9a7853','#a98352'];   // doryIsoRig RAMP: the deck's plank
   const RUST  = ['#4a100e','#7c1a15','#a8241b','#cf3626','#e2573c'];                       // fishToteRig RUST: the fuel tank
   const ORNG  = ['#6a2610','#903414','#b8461a','#d75e26','#ee7c3e'];                       // skiffMotorRig ORNG: lease buoys
 
@@ -56,24 +58,24 @@
   // sheer strake (stripe), the bottom and boot (bottom), and the inside (inner). A five-step ramp sits one step
   // down (off -1). Every paint is flat: dith 0.
   const SCHEMES = [
-    { id: 'lease-grey', label: 'LEASE GREY', note: 'Workboat grey topsides, a yellow rail cap and sheer strake, a black bottom, grey inside: the plain working scow.',
-      hull: GREY, stripe: OCHRE, bottom: TAR, inner: DECKF },
-    { id: 'tar-black', label: 'TAR BLACK', note: 'Tarred black topsides, a white rail, a black bottom, grey inside.',
-      hull: TAR, stripe: HULLW, bottom: TAR, inner: DECKF },
-    { id: 'oxide-red', label: 'OXIDE RED', note: 'Red oxide topsides, a white rail, a black bottom, grey inside.',
-      hull: OXIDE, stripe: HULLW, bottom: TAR, inner: DECKF },
-    { id: 'spruce-green', label: 'SPRUCE GREEN', note: 'Dark green topsides, a yellow rail, red oxide bottom, grey inside.',
-      hull: GREEN, stripe: OCHRE, bottom: OXIDE, inner: DECKF },
-    { id: 'harbour-white', label: 'HARBOUR WHITE', note: 'White topsides, a blue rail, red oxide bottom, grey inside.',
-      hull: HULLW, stripe: BLUE, bottom: OXIDE, inner: DECKF },
+    { id: 'lease-grey', label: 'LEASE GREY', note: 'Workboat grey topsides and coaming, a bare alloy rail cap, a black bottom: the plain working scow.',
+      hull: GREY, stripe: STEEL, bottom: TAR, inner: GREY },
+    { id: 'bare-alloy', label: 'BARE ALLOY', note: 'Unpainted welded alloy all over, a black bottom.',
+      hull: STEEL, stripe: STEEL, bottom: TAR, inner: STEEL },
+    { id: 'oxide-red', label: 'OXIDE RED', note: 'Red oxide topsides, a grey rail cap and coaming, a black bottom.',
+      hull: OXIDE, stripe: GREY, bottom: TAR, inner: GREY },
+    { id: 'spruce-green', label: 'SPRUCE GREEN', note: 'Dark green topsides, a grey rail cap, red oxide bottom, grey-green inside.',
+      hull: GREEN, stripe: GREY, bottom: OXIDE, inner: DECKF },
+    { id: 'safety-yellow', label: 'SAFETY YELLOW', note: 'Machinery yellow topsides, a black rail cap, a black bottom, grey inside.',
+      hull: OCHRE, stripe: TAR, bottom: TAR, inner: GREY },
   ];
   const DEFAULT_SCHEME = 'lease-grey';
   const SCHEME_BY = {}; SCHEMES.forEach(p => { SCHEME_BY[p.id] = p; });
-  const HULL_MATS = ['hull','stripe','bottom','inner','wood','steel','dark','rope','buoy','block','sock','tank'];
+  const HULL_MATS = ['hull','stripe','bottom','inner','plate','steel','dark','rope','buoy','block','sock','tank'];
   const offOf = (r) => (r.length < 7 ? -1 : 0);
   const slot = (r, off) => ({ ramp: r, off: off == null ? offOf(r) : off, dith: 0 });
   function hullMatsOf(key){ const P = SCHEME_BY[key];
-    return { hull: slot(P.hull), stripe: slot(P.stripe), bottom: slot(P.bottom), inner: slot(P.inner, P.inner.length < 7 ? 0 : 0), wood: slot(WOOD, 0), steel: slot(STEEL, 0),
+    return { hull: slot(P.hull), stripe: slot(P.stripe), bottom: slot(P.bottom), inner: slot(P.inner, P.inner.length < 7 ? 0 : 0), plate: slot(STEEL, -2), steel: slot(STEEL, 0),
       dark: slot(MOTO, 0), rope: slot(ROPE, -1), buoy: slot(ORNG, -1), block: slot(GREY, 0), sock: slot(HULLW, 0), tank: slot(RUST, -1) }; }
   function tableOf(MATS) {
     const RINDEX = {}; for (const k in MATS) MATS[k].ramp.forEach((c, i) => { if (!RINDEX[c]) RINDEX[c] = { r: MATS[k].ramp, i }; });
@@ -282,8 +284,8 @@
   function skiffWearSpec(key){
     return { own: { hull:['finish','paint'], stripe:['finish','paint'], inner:['finish','paint'] }, marks: SKIFF_MARKS }; }
   const SKIFF_MARKS = [
-    { mat:'dmud', track:'grime', from:1, over:'wood', note:'mud on the deck: in the lane between the gear, where the anchors and lines are dragged to the davit',
-      stain:(s,O)=>wTint(O.wood.ramp, skiffPool(), 'muck', WEAR_RULE.film.muck[s-1]) },
+    { mat:'dmud', track:'grime', from:1, over:'plate', note:'mud on the deck: in the lane between the gear, where the anchors and lines are dragged to the davit',
+      stain:(s,O)=>wTint(O.plate.ramp, skiffPool(), 'muck', WEAR_RULE.film.muck[s-1]) },
     { mat:'hscum', track:'grime', from:2, over:'hull', note:'the scum line along the topsides over the boot',
       stain:(s,O)=>wTint(O.hull.ramp, skiffPool(), 'scum', WEAR_RULE.film.scum[s-1]) },
     { mat:'scuff', track:'paint', from:1, over:'hull', note:'scuffs on the topsides: the starboard side under the davit, the port side where she lies alongside',
@@ -309,7 +311,7 @@
   const L = 8.0, HALF = L/2, TH = 0.05;
   const DWL = 0.30, DECK = 0.55, FLOOR = DECK;          // the working deck: watertight, 0.25 m over the waterline
   const NSEG = 32, U_FD = 1;
-  const RAKE = 0.30;                                    // the apron's head stands this far ahead of its foot
+  const RAKE = 0.45;                                    // the apron's head stands this far ahead of its foot
   const T = [
     [1.46,1.40,0.85,0.22],
     [1.50,1.44,0.85,0.03],
@@ -317,9 +319,9 @@
     [1.50,1.45,0.85,0.00],
     [1.50,1.45,0.85,0.00],
     [1.50,1.45,0.85,0.00],
-    [1.50,1.45,0.86,0.00],
-    [1.48,1.42,0.88,0.12],
-    [1.42,1.34,0.92,0.50],
+    [1.50,1.45,0.88,0.00],
+    [1.48,1.42,0.96,0.12],
+    [1.42,1.34,1.10,0.50],
   ];
   const lerp = (a,b,t)=>a+(b-a)*t, clamp01 = (v)=>Math.max(0,Math.min(1,v));
   const q3 = (v) => Math.round(v * 1000) / 1000, q4 = (v) => Math.round(v * 10000) / 10000, v3 = (p) => [q3(p[0]), q3(p[1]), q3(p[2])];
@@ -397,7 +399,11 @@
     for(let k=0;k<n;k++){ const k2=(k+1)%n, mid=v_mul(v_add(r0[k],r0[k2]),0.5); face([r0[k],r0[k2],r2[k2],r2[k]],mat,b,db,v_sub(mid,A),tag); }
     face(r2.slice(),mat,b,db,ax,tag); face(r0.slice(),mat,b,db,v_mul(ax,-1),tag);
   }
-  const tube=(A,B,hw,mat,b,db,tag)=>prism(A,B,hw*Math.SQRT2,4,mat,b,db,null,tag);   // a square bar, hw its half-width
+  // a square bar, hw its half-width. A bar under 2.3 px across (hw <= THIN) is painted ONE tone, the ramp's top or its
+  // bottom by the sign of b - 0.5: its four sides would otherwise take four tones a pixel wide each, and scatter
+  // single pixels along it at every heading.
+  const THIN = 0.036;
+  const tube=(A,B,hw,mat,b,db,tag)=>prism(A,B,hw*Math.SQRT2,4,mat,hw<=THIN?((b||0)>=0.5?9:-9):b,db,null,tag);
   // a flat ring lying in a plane: centre c, unit axes e1 and e2, radii ri..ro, n pieces
   function ring(c,e1,e2,ri,ro,n,mat,b,db,nrm,tag){
     for(let i=0;i<n;i++){ const a=2*Math.PI*i/n, a2=2*Math.PI*(i+1)/n, P=(r,t)=>v_add(c,v_add(v_mul(e1,r*Math.cos(t)),v_mul(e2,r*Math.sin(t))));
@@ -406,7 +412,7 @@
   (function build(){
     // ---- the shell: the flat bottom, the topsides in three bands, the bulwark's inside, the rail cap ----
     for(let i=0;i<NSEG;i++){ const u0=i/NSEG, u1=(i+1)/NSEG; SEC='hull';
-      face([skin(-1,u0,0),skin(-1,u1,0),skin(1,u1,0),skin(1,u0,0)],'bottom',-1.0,0,[0,0,-1]); }
+      face([skin(-1,u0,0,0.03),skin(-1,u1,0,0.03),skin(1,u1,0,0.03),skin(1,u0,0,0.03)],'bottom',-1.0,0,[0,0,-1]); }   // drawn in 3 cm under the chine: its edge does not peek past the boot
     for(const side of [-1,1]){
       const out=[side,0.05,-0.1];
       for(let i=0;i<NSEG;i++){
@@ -432,7 +438,7 @@
       const hw=station(0).ws+0.015, zc=capZ(0);
       face([[-hw,-HALF-0.015,zc],[hw,-HALF-0.015,zc],[hw,-HALF+TH+0.09,zc],[-hw,-HALF+TH+0.09,zc]],'stripe',0.3,0.025,[0,0,1]);
       SEC='rail_fit';
-      box([0,-HALF-0.02,sheerZ(0)-0.16],[0.24,0.02,0.17],'wood',0.2,0.01); }
+      box([0,-HALF-0.02,sheerZ(0)-0.16],[0.24,0.02,0.17],'plate',0.2,0.01); }
     // ---- the bow apron: square across, raked; its inside; its cap; the roller on it ----
     SEC='stem';
     { const zs=bandsAt(1);
@@ -445,16 +451,18 @@
       const t=skin(1,1,1), zc=capZ(1);
       face([[-t[0]-0.015,t[1]+0.015,zc],[t[0]+0.015,t[1]+0.015,zc],[t[0]+0.015,t[1]-TH-0.10,zc],[-t[0]-0.015,t[1]-TH-0.10,zc]],'stripe',0.3,0.025,[0,0,1]);
       SEC='rail_fit';
+      for(const sx of [-1,1]){ const a=skinZ(1,1,station(1).cz+0.04), b=skin(1,1,1);   // the push knees: two rubber-faced posts down the apron
+        tube([sx*0.72,a[1]+0.05,a[2]],[sx*0.72,b[1]+0.05,b[2]-0.02],0.075,'dark',0.2,0); }
       for(const sx of [-1,1]) box([sx*(ROLLER.hw+0.03),t[1]-0.04,zc+0.07],[0.025,0.07,0.07],'dark',0.2,0);
       prism([-ROLLER.hw,t[1]-0.04,zc+0.09],[ROLLER.hw,t[1]-0.04,zc+0.09],ROLLER.r,6,'steel',0.4,0); }
-    // ---- the deck: five strakes fore and aft, every other one a step darker ----
+    // ---- the deck: flat plate, one tone ----
     SEC='deck';
     { const XS=[-9,-0.90,-0.30,0.30,0.90,9];
       for(let i=0;i<NSEG;i++){ const u0=i/NSEG, u1=(i+1)/NSEG, p0=skinZ(1,u0,DECK,TH), p1=skinZ(1,u1,DECK,TH);
         const y0=i===0?-HALF+TH:p0[1], y1=i===NSEG-1?p1[1]-TH:p1[1], h0=p0[0], h1=p1[0];
         for(let k=0;k<5;k++){ const a0=Math.max(-h0,XS[k]), b0=Math.min(h0,XS[k+1]), a1=Math.max(-h1,XS[k]), b1=Math.min(h1,XS[k+1]);
           if(b0-a0<1e-6 && b1-a1<1e-6) continue;
-          face([[a0,y0,DECK],[Math.max(a0,b0),y0,DECK],[Math.max(a1,b1),y1,DECK],[a1,y1,DECK]],'wood',k%2?-1.1:0,0,[0,0,1]); } } }
+          face([[a0,y0,DECK],[Math.max(a0,b0),y0,DECK],[Math.max(a1,b1),y1,DECK],[a1,y1,DECK]],'plate',0,0,[0,0,1]); } } }
     // ---- the bitts: a pair of posts and a cross pin at each corner ----
     SEC='rail_fit';
     for(const c of BITTS){ const u=uOf(c.y), x=c.s*(station(u).ws-TH-0.12);
@@ -463,24 +471,10 @@
     // ---- the helm box and the fuel tank ----
     SEC='helm';
     box([HELMBOX.x,HELMBOX.y,DECK+HELMBOX.h/2],[HELMBOX.hx,HELMBOX.hy,HELMBOX.h/2],'inner',0.2,0);
-    box([HELMBOX.x,HELMBOX.y,DECK+HELMBOX.h+0.015],[HELMBOX.hx+0.02,HELMBOX.hy+0.02,0.015],'wood',0.6,0);
+    box([HELMBOX.x,HELMBOX.y,DECK+HELMBOX.h+0.015],[HELMBOX.hx+0.02,HELMBOX.hy+0.02,0.015],'plate',0.6,0);
     SEC='tank';
     box([TANK.x,TANK.y,DECK+TANK.h/2],[TANK.hx,TANK.hy,TANK.h/2],'tank',0,0);
     box([TANK.x-0.05,TANK.y+0.08,DECK+TANK.h+0.015],[0.04,0.04,0.015],'dark',0.5,0);
-    // ---- the mooring anchors: concrete blocks, an iron eye on each ----
-    SEC='anchor';
-    for(const [x,y] of BLOCKS){
-      box([x,y,DECK+BLOCK.hz/2],[BLOCK.h,BLOCK.h,BLOCK.hz/2],'block',0,0);
-      box([x,y,DECK+BLOCK.hz+0.045],[0.035,0.10,0.045],'dark',0.2,0.004); }
-    // ---- the buoy bundles: lease buoys stood on end and lashed together ----
-    SEC='buoy';
-    for(const B of BUNDLES){
-      for(let i=0;i<B.nx;i++) for(let j=0;j<B.ny;j++){ const x=B.x+(i-(B.nx-1)/2)*BUOY.pitch, y=B.y+(j-(B.ny-1)/2)*BUOY.pitch;
-        prism([x,y,DECK],[x,y,DECK+BUOY.h*0.72],BUOY.r,8,'buoy',0,0);
-        prism([x,y,DECK+BUOY.h*0.72],[x,y,DECK+BUOY.h],BUOY.r,8,'buoy',0.6,0,BUOY.r*0.45); }
-      // the lashing: a turn of rope round the four
-      const hx=(B.nx*BUOY.pitch)/2+0.012, hy=(B.ny*BUOY.pitch)/2+0.012;
-      box([B.x,B.y,DECK+BUOY.h*0.42],[hx,hy,0.03],'rope',-0.4,0); }
     // ---- the rope coils ----
     SEC='coil';
     for(const c of COILS) for(let k=0;k<c.n;k++){ const z0=DECK+k*0.09;
@@ -494,7 +488,7 @@
         box([x,(y0+y1)/2,DECK+0.03],[0.03,(y1-y0)/2,0.03],'dark',0.2,0);                                   // the stand's foot
         for(const y of REELS){ tube([x,y-0.24,DECK+0.05],[x,y,REEL.z],0.025,'dark',0.2,0); tube([x,y+0.24,DECK+0.05],[x,y,REEL.z],0.025,'dark',-0.4,0); } }
       for(const y of REELS){
-        prism([REEL.x-REEL.hx,y,REEL.z],[REEL.x+REEL.hx,y,REEL.z],REEL.r,8,'sock',-0.4,0);                 // the netting on the drum
+        prism([REEL.x-REEL.hx,y,REEL.z],[REEL.x+REEL.hx,y,REEL.z],0.09,6,'steel',-0.8,0);                   // the bare drum
         for(const sx of [-1,1]) prism([REEL.x+sx*REEL.hx,y,REEL.z],[REEL.x+sx*(REEL.hx+0.03),y,REEL.z],REEL.rf,8,'steel',-0.4,0); } }
     // ---- the capstan: a waisted drum on a base ----
     SEC='capstan';
@@ -521,6 +515,24 @@
     tube([0,0.07,0.12],[0.06,0.66,0.19],0.025,'dark',0.4,0);                 // the tiller arm
     tube([0.06,0.66,0.19],[0.075,0.82,0.21],0.033,'dark',-0.6,0);            // its grip
     for(const f of tmp){ f.v=f.v.map(([x,y,z])=>[x, hy+y*ca+z*sa, hz-y*sa+z*ca]); out.push(f); }
+    OUT=save[0]; SEC=save[1]; return out; }
+  // the cargo that is laid on the lease: what is left of it on deck. A share laid of 0 is the loaded deck.
+  const leftOf = (laid, n) => Math.round((1-clamp01(laid))*n);
+  function cargoFaces(st, out){ const save=[OUT,SEC]; OUT=out;
+    SEC='anchor';                                                             // concrete blocks, an iron eye cast in each
+    for(const [x,y] of BLOCKS.slice(0,leftOf(st.anchorsLaid,BLOCKS.length))){
+      box([x,y,DECK+BLOCK.hz/2],[BLOCK.h,BLOCK.h,BLOCK.hz/2],'block',-1.4,0);
+      box([x,y,DECK+BLOCK.hz+0.045],[0.04,0.11,0.045],'dark',0.2,0.004); }
+    SEC='buoy';                                                               // lease buoys stood on end and lashed together
+    for(const B of BUNDLES.slice(0,leftOf(st.buoysLaid,BUNDLES.length))){
+      for(let i=0;i<B.nx;i++) for(let j=0;j<B.ny;j++){ const x=B.x+(i-(B.nx-1)/2)*BUOY.pitch, y=B.y+(j-(B.ny-1)/2)*BUOY.pitch;
+        prism([x,y,DECK],[x,y,DECK+BUOY.h*0.72],BUOY.r,8,'buoy',0,0);
+        prism([x,y,DECK+BUOY.h*0.72],[x,y,DECK+BUOY.h],BUOY.r,8,'buoy',0.6,0,BUOY.r*0.45); }
+      const hx=(B.nx*BUOY.pitch)/2+0.012, hy=(B.ny*BUOY.pitch)/2+0.012;
+      box([B.x,B.y,DECK+BUOY.h*0.42],[hx,hy,0.03],'rope',-0.4,0); }
+    SEC='sock';                                                               // the netting on each drum
+    for(const y of REELS.slice(0,leftOf(st.socksLaid,REELS.length)))
+      prism([REEL.x-REEL.hx+0.005,y,REEL.z],[REEL.x+REEL.hx-0.005,y,REEL.z],REEL.r,8,'sock',-0.4,0);
     OUT=save[0]; SEC=save[1]; return out; }
   // the davit: the arm slews about the post from inboard (over the deck, toward the centreline) to out over the side
   function davitGeo(t){ const D=DAVIT, a=lerp(180,0,clamp01(t))*DEG, top=[D.x,D.y,DECK+D.post], dir=[Math.cos(a),-Math.sin(a),0];
@@ -597,7 +609,7 @@
     if(opts.zbuf) opts.zbuf.set(zbuf);   // opt-in, for the wear checks (each pixel's effective depth)
     const out=new Array(W*H).fill(null);
     for(let i=0;i<W*H;i++) out[i]=col[i];
-    if(doEdge){
+    if(doEdge && opts.edge!==false){   // render(dir,{edge:false}) is the A/B: the faces alone
       // inner depth-edge separation: darken the farther side of a big depth step
       for(let y=0;y<H;y++) for(let x=0;x<W;x++){
         const i=y*W+x; if(!col[i]) continue;
@@ -652,7 +664,7 @@
   function bounds(dir, opts){
     opts=Object.assign({}, norm(opts), {dir}); const B=camBasis(opts);
     let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
-    for(const st of [{davit:0,tilt:0},{davit:1,tilt:1},{davit:0.5,tilt:0}]) for(const f of faceList(st)) for(const p of f.v){
+    for(const st of [{davit:0,tilt:0},{davit:1,tilt:1},{davit:0.5,tilt:0},{davit:0.25},{davit:0.75}]) for(const f of faceList(st)) for(const p of f.v){
       const q=projVert(p[0],p[1],p[2],B); if(q.sx<x0)x0=q.sx; if(q.sx>x1)x1=q.sx; if(q.sy<y0)y0=q.sy; if(q.sy>y1)y1=q.sy; }
     return { x0, y0, x1, y1 };
   }
@@ -667,7 +679,7 @@
   const GHOST_ROLES = ['shell', 'wall', 'roof', 'lining', 'part', 'tall', 'trim'];
   // section -> [level, role]
   const SECTIONS = { hull: ['hull', 'shell'], transom: ['hull', 'shell'], stem: ['hull', 'shell'], lining: ['hull', 'lining'], cap: ['hull', 'trim'], rail_fit: ['hull', 'fit'],
-    motor: ['hull', 'fit'], deck: ['main_deck', 'floor'], helm: ['main_deck', 'fit'], tank: ['main_deck', 'fit'], anchor: ['main_deck', 'fit'], buoy: ['main_deck', 'fit'],
+    motor: ['hull', 'fit'], deck: ['main_deck', 'floor'], helm: ['main_deck', 'fit'], tank: ['main_deck', 'fit'], anchor: ['main_deck', 'fit'], buoy: ['main_deck', 'fit'], sock: ['main_deck', 'fit'],
     coil: ['main_deck', 'fit'], reel: ['main_deck', 'fit'], capstan: ['main_deck', 'fit'], davit_post: ['main_deck', 'tall'], davit: ['rigging', 'rig'] };
   const ORDER = ['N','NE','E','SE','S','SW','W','NW'];
   const FRAME = 'metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above';
@@ -697,7 +709,7 @@
   })();
 
   function stateOf(o) { o = (o && typeof o === 'object') ? o : {};
-    return { davit: clamp01(+o.davit || 0), tilt: clamp01(+o.tilt || 0), wear: o.wear != null && o.wear !== false }; }
+    return { davit: clamp01(+o.davit || 0), anchorsLaid: clamp01(+o.anchorsLaid || 0), buoysLaid: clamp01(+o.buoysLaid || 0), socksLaid: clamp01(+o.socksLaid || 0), tilt: clamp01(+o.tilt || 0), wear: o.wear != null && o.wear !== false }; }
   function tagged(f, it) { const t = SECTIONS[f.sec]; const o = { v: f.v.map((p) => p.slice()), mat: f.mat, b: f.b, db: f.db, lv: LV[t[0]], ro: RO[t[1]], it: !!it };
     if (f.tag) o.tag = f.tag; return o; }
   const _pc = {};
@@ -705,6 +717,8 @@
     for (const f of F) out.push(tagged(f));
     const mk = 'm' + s.tilt; if (!_pc[mk]) _pc[mk] = motorFaces(s.tilt, []);
     for (const f of _pc[mk]) out.push(tagged(f));
+    const ck = 'c' + [s.anchorsLaid, s.buoysLaid, s.socksLaid].map((v, i) => leftOf(v, [BLOCKS, BUNDLES, REELS][i].length)).join(''); if (!_pc[ck]) _pc[ck] = cargoFaces(s, []);
+    for (const f of _pc[ck]) out.push(tagged(f));
     const tk = 'd' + s.davit; if (!_pc[tk]) _pc[tk] = davitFaces(s.davit, []);
     for (const f of _pc[tk]) out.push(tagged(f));
     if (s.wear) for (const f of WF) out.push(tagged(f));                                          // the wear marks, last
@@ -712,6 +726,7 @@
   function partFaces(id, state) { const s = stateOf(state);
     if (id === 'outboard') return motorFaces(s.tilt, []).map((f) => tagged(f));
     if (id === 'davit') return davitFaces(s.davit, []).map((f) => tagged(f));
+    if (id === 'cargo') return cargoFaces(s, []).map((f) => tagged(f));
     return []; }
   function interiorFaces() { return []; }
   function doorFaces() { return []; }
@@ -732,8 +747,11 @@
           note: 'the tiller outboard on the transom: tilt 0..1 swings it about hinge through maxDeg, the leg aft and up clear of the bottom. partFaces(\'outboard\', state) gives it alone' },
         { id: 'davit', group: 'state', state: 'davit', lv: 'rigging', ro: 'rig', post: v3(g0.top), slewAxis: [0, 0, 1], slewDeg: [180, 0], hookInboard: v3(g0.hook), hookOut: v3(g1.hook),
           note: 'the davit’s arm, brace, sheave, fall and hook: davit 0..1 slews it about the post from inboard over the deck, round by the bow, to out over the starboard side. partFaces(\'davit\', state); the post and foot stay (main_deck, tall)' },
+        { id: 'cargo', group: 'state', state: 'anchorsLaid, buoysLaid, socksLaid', lv: 'main_deck', ro: 'fit', anchors: BLOCKS.length, bundles: BUNDLES.length, reels: REELS.length,
+          note: 'the cargo that is laid on the lease: the mooring anchors, the buoy bundles, the netting on the two reels. Each share laid (0..1) takes them off the deck from the last listed to the first: the count left is round((1 - laid) x n). partFaces(\'cargo\', state) gives what is left. The coils of rope, the reel stand and its bare drums stay' },
       ],
-      states: { davit: '0..1 (0 the arm inboard over the deck, 1 out over the starboard side)', tilt: '0..1 (the outboard from down to tilted clear)' },
+      states: { davit: '0..1 (0 the arm inboard over the deck, 1 out over the starboard side)', anchorsLaid: '0..1 (the share of the four mooring anchors laid; 0 all four on deck)',
+        buoysLaid: '0..1 (the share of the two buoy bundles laid)', socksLaid: '0..1 (the share of the two reels of sock netting run off)', tilt: '0..1 (the outboard from down to tilted clear)' },
     };
   }
   // renderCut(dir, key, opts): the gate's lift set dropped (whole levels, or level:role), painted as render paints
@@ -795,7 +813,7 @@
       { id: 'rail', of: 'area', z: q3(capZ(0.5)), reason: 'the bulwark’s rail cap: ' + CAP_W + ' m wide, ' + q3(sheer - COCKPIT_Z) + ' m over the deck and ' + q3(sheer - DWL) +
         ' m over the water. Stepped over to board and worked over, not walked. She has no ladder: a swimmer comes aboard over it (ladderOn).', waitsOn: ['ladderOn'] },
       { id: 'helm_box', of: 'seat', at: xyz([HELM_SEAT.x, HELM_SEAT.y, HELM_SEAT.z]), reason: 'the helm box in the starboard quarter (anchors.helm): a locker, and the seat of whoever has the tiller, ' + HELMBOX.h + ' m over the deck. A seat, not a standing surface.' },
-      { id: 'deck_cargo', of: 'area', z: COCKPIT_Z, reason: 'the deck under the mooring anchors, the buoy bundles, the rope coils and the sock-netting reels: the day’s load. It is the holes of the deck area; an emptied scow would give it back (see the import list).', waitsOn: ['cargoStates'] },
+      { id: 'deck_cargo', of: 'area', z: COCKPIT_Z, reason: 'the deck under the mooring anchors and the buoy bundles: the walk’s holes are cut for the loaded deck (every cargo state at 0). As the anchors and bundles are laid their deck is clear in the picture but stays a hole here: one walk a hull. A walk that follows the cargo waits on the game (cargoWalk).', waitsOn: ['cargoWalk'] },
       { id: 'washboards', of: 'washboards', reason: 'a decked scow inside a low bulwark: the whole deck is the walk; there is no side deck outside it.' },
       { id: 'house', of: 'room', reason: 'an open boat: no house, no room, no door.' },
     ];

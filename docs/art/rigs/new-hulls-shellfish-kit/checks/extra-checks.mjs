@@ -9,6 +9,7 @@
 //                master palette, in a fleet ramp (any #rrggbb written in the FLEET rigs below), or in ADDITIONS
 //   X2 flat      no paint has dith above 0, in any scheme
 //   X3 pixels    no picture has a single isolated pixel: an opaque pixel none of whose eight neighbours has its colour.
+//                X3b prints, without judging, the count with the rig's tidy pass off: what a bake that skips the pass would meet.
 //                Counted on render at the eight headings in every state at both ends, and on renderCut at every key
 //   X4 cell      at every heading, every rock frame and every state at both ends, no opaque pixel on the cell's border
 //   X5 ramps     the hull's faces use at most 16 ramps and the room's at most 24, in every scheme
@@ -65,6 +66,10 @@ function checkHull(h) {
     for (const k of keys) { const per = FACINGS.map((_, d) => { const r = isolated(G.renderCut(d, k, {}), W, H); if (r.n) where.push('cut ' + k + ' ' + FACINGS[d] + ' @ ' + r.at.slice(0, 4).join(' ')); return r.n; });
       total += per.reduce((a, b) => a + b, 0); rows.push('cut ' + k + ' ' + per.join(' ')); }
     check('X3 no single isolated pixel, N..NW', total === 0, rows.join('; ') + (where.length ? ' | ' + where.slice(0, 12).join(' | ') : '')); }
+  // X3b, a count and not a pass: the same test with the rig's lone-pixel pass off ({ tidy: false }). The pass runs in the rig's own
+  // painter, so it cleans the pictures and the proofs; a bake that rasterises the faces itself never runs it. This is what is left for it.
+  { const per = FACINGS.map((_, d) => isolated(G.render(d, { tidy: false }), W, H).n);
+    console.log('INFO X3b lone pixels with the tidy pass off, N..NW: ' + per.join(' ') + ' (the pass does not reach a baked mesh)'); }
   // X4
   { let n = 0, pics = 0, margin = Infinity;
     for (const st of states) for (let d = 0; d < 8; d++) for (let i = 0; i < G.ROCK.frames; i++) { const im = G.render(d, Object.assign({}, st, G.rock(i))); pics++; n += border(im, W, H);

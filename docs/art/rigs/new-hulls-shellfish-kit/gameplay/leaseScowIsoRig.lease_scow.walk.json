@@ -5,7 +5,7 @@
  "hull": "lease_scow",
  "label": "Lease scow 26",
  "kind": "open",
- "derivedFromRigSha256": "7c708f019f2911dbf56b79f7b1590caf81d9a53b10f4fa6f420111b1575a5da0",
+ "derivedFromRigSha256": "dcefca10815ac24a4987b04e08f41657ae48f481b9e84d105d7e5a46c96068ff",
  "authoring": "Written by the rig: LeaseScowIso.byId('lease_scow').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -175,59 +175,59 @@
       1.78
      ],
      [
-      1.199,
+      1.198,
       2.03
      ],
      [
-      1.195,
+      1.194,
       2.28
      ],
      [
-      1.19,
+      1.188,
       2.53
      ],
      [
-      1.181,
+      1.178,
       2.78
      ],
      [
-      1.166,
+      1.161,
       3.03
      ],
      [
-      1.139,
+      1.124,
       3.28
      ],
      [
       -0.002,
-      3.456
+      3.308
      ],
      [
       0.002,
-      3.456
+      3.308
      ],
      [
-      -1.139,
+      -1.124,
       3.28
      ],
      [
-      -1.166,
+      -1.161,
       3.03
      ],
      [
-      -1.181,
+      -1.178,
       2.78
      ],
      [
-      -1.19,
+      -1.188,
       2.53
      ],
      [
-      -1.195,
+      -1.194,
       2.28
      ],
      [
-      -1.199,
+      -1.198,
       2.03
      ],
      [
@@ -469,7 +469,7 @@
       ]
      ]
     ],
-    "note": "the working deck, transom to bow apron: 7.176 m long, flat, inside a 0.3 m bulwark. Holes: the helm box, the fuel tank, the four mooring anchors, the buoy bundle and coils to starboard, the buoy bundle to port, the sock-netting reels, the davit’s foot, the capstan (each grown by the walker’s radius)."
+    "note": "the working deck, transom to bow apron: 7.028 m long, flat, inside a 0.3 m bulwark. Holes: the helm box, the fuel tank, the four mooring anchors, the buoy bundle and coils to starboard, the buoy bundle to port, the sock-netting reels, the davit’s foot, the capstan (each grown by the walker’s radius)."
    }
   ]
  },
@@ -530,7 +530,7 @@
   "bowRoller": {
    "x": 0,
    "y": 3.96,
-   "z": 1.092
+   "z": 1.272
   },
   "mooringAnchors": [
    {
@@ -701,11 +701,11 @@
    "at": {
     "x": 0,
     "y": 3.96,
-    "z": 1.092
+    "z": 1.272
    },
    "reach": {
     "x": 0,
-    "y": 3.426,
+    "y": 3.278,
     "z": 0.55
    },
    "area": "deck",
@@ -849,9 +849,9 @@
    "id": "deck_cargo",
    "of": "area",
    "z": 0.55,
-   "reason": "the deck under the mooring anchors, the buoy bundles, the rope coils and the sock-netting reels: the day’s load. It is the holes of the deck area; an emptied scow would give it back (see the import list).",
+   "reason": "the deck under the mooring anchors and the buoy bundles: the walk’s holes are cut for the loaded deck (every cargo state at 0). As the anchors and bundles are laid their deck is clear in the picture but stays a hole here: one walk a hull. A walk that follows the cargo waits on the game (cargoWalk).",
    "waitsOn": [
-    "cargoStates"
+    "cargoWalk"
    ]
   },
   {
@@ -926,7 +926,7 @@
     }
    ],
    "waitsOn": [
-    "cargoStates",
+    "cargoWalk",
     "ladderOn"
    ]
   }

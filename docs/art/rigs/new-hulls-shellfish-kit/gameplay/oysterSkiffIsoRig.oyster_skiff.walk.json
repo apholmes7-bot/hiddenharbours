@@ -5,21 +5,21 @@
  "hull": "oyster_skiff",
  "label": "Oyster skiff 18",
  "kind": "open",
- "derivedFromRigSha256": "20efa6afe4fe500346ec324971646e37034c41211113dae8e0ac92e02cddde2a",
+ "derivedFromRigSha256": "649cc350459362d57adcb00028c66b79d3b7b0a9ff7bacb09cecca994196a19a",
  "authoring": "Written by the rig: OysterSkiffIso.byId('oyster_skiff').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
  "loa_m": 5.5,
  "beam_m": 2,
- "bottom_m": 1.8,
+ "bottom_m": 1.88,
  "DWL": 0.15,
  "cockpitZ": 0.05,
  "cell": {
   "W": 250,
-  "H": 192,
+  "H": 176,
   "pivot": {
    "x": 125,
-   "y": 112
+   "y": 96
   },
   "pxPerM": 32,
   "defaultElev": 40,
@@ -83,83 +83,83 @@
     "z": 0.05,
     "poly": [
      [
-      0.607,
+      0.666,
       -1.54
      ],
      [
-      0.621,
+      0.675,
       -1.29
      ],
      [
-      0.63,
+      0.676,
       -1.04
      ],
      [
-      0.635,
+      0.673,
       -0.79
      ],
      [
-      0.639,
+      0.673,
       -0.54
      ],
      [
-      0.641,
+      0.673,
       -0.29
      ],
      [
-      0.638,
+      0.673,
       -0.04
      ],
      [
-      0.631,
+      0.674,
       0.21
      ],
      [
-      0.618,
+      0.675,
       0.46
      ],
      [
-      0.607,
+      0.674,
       0.59
      ],
      [
-      -0.607,
+      -0.674,
       0.59
      ],
      [
-      -0.618,
+      -0.675,
       0.46
      ],
      [
-      -0.631,
+      -0.674,
       0.21
      ],
      [
-      -0.638,
+      -0.673,
       -0.04
      ],
      [
-      -0.641,
+      -0.673,
       -0.29
      ],
      [
-      -0.639,
+      -0.673,
       -0.54
      ],
      [
-      -0.635,
+      -0.673,
       -0.79
      ],
      [
-      -0.63,
+      -0.676,
       -1.04
      ],
      [
-      -0.621,
+      -0.675,
       -1.29
      ],
      [
-      -0.607,
+      -0.666,
       -1.54
      ]
     ],
@@ -246,48 +246,48 @@
   "tiller": {
    "x": 0.06,
    "y": -2.1,
-   "z": 0.767
+   "z": 0.747
   },
   "driveMounts": [
    {
     "x": 0,
     "y": -2.8,
-    "z": 0.592
+    "z": 0.572
    }
   ],
   "tongs": {
    "rail": {
-    "x": 0.9368,
+    "x": 0.935,
     "y": -0.55,
-    "z": 0.5432
+    "z": 0.552
    },
    "pinRacked": {
-    "x": -0.6617,
-    "y": 0.7936,
-    "z": 0.7558
+    "x": -0.6618,
+    "y": 0.7913,
+    "z": 0.8011
    },
    "pinWorking": {
-    "x": 1.16,
+    "x": 1.24,
     "y": -0.55,
-    "z": 0.3
+    "z": 0.24
    },
    "handles": [
     {
-     "x": 0.888,
-     "y": -0.8492,
-     "z": 3.0201
+     "x": 0.6,
+     "y": -0.89,
+     "z": 1.38
     },
     {
-     "x": 0.888,
-     "y": -0.2508,
-     "z": 3.0201
+     "x": 0.6,
+     "y": -0.21,
+     "z": 1.38
     }
    ]
   },
   "cullingBoard": {
    "x": 0,
    "y": 1.11,
-   "z": 0.6242
+   "z": 0.6813
   },
   "crates": [
    {
@@ -328,18 +328,18 @@
   "painter": {
    "x": 0,
    "y": 2.42,
-   "z": 0.8306
+   "z": 0.6861
   },
   "sternEyes": [
    {
-    "x": -0.8202,
+    "x": -0.8681,
     "y": -2.45,
-    "z": 0.6241
+    "z": 0.612
    },
    {
-    "x": 0.8202,
+    "x": 0.8681,
     "y": -2.45,
-    "z": 0.6241
+    "z": 0.612
    }
   ]
  },
@@ -352,7 +352,7 @@
    "at": {
     "x": 0.06,
     "y": -2.1,
-    "z": 0.767
+    "z": 0.747
    },
    "reach": {
     "x": 0.3,
@@ -379,12 +379,12 @@
    "prompt": "Tong the bed",
    "state": "tongs",
    "at": {
-    "x": 0.9368,
+    "x": 0.935,
     "y": -0.55,
-    "z": 0.5432
+    "z": 0.552
    },
    "reach": {
-    "x": 0.45,
+    "x": 0.3,
     "y": -0.55,
     "z": 0.05
    },
@@ -399,7 +399,7 @@
    "at": {
     "x": 0.1,
     "y": 0.82,
-    "z": 0.6242
+    "z": 0.6813
    },
    "reach": {
     "x": -0.12,
@@ -452,7 +452,7 @@
    "at": {
     "x": 0,
     "y": -2.74,
-    "z": 0.712
+    "z": 0.692
    },
    "reach": {
     "x": 0,
@@ -470,7 +470,7 @@
    "pos": [
     0,
     2.42,
-    0.8306
+    0.6861
    ],
    "note": "the bitt on the bow deck: the painter and the anchor rode live on it"
   },
@@ -478,9 +478,9 @@
    "id": "stern_port",
    "type": "cleat",
    "pos": [
-    -0.8202,
+    -0.8681,
     -2.45,
-    0.6241
+    0.612
    ],
    "note": "the port quarter’s cleat, on the rail cap"
   },
@@ -488,9 +488,9 @@
    "id": "stern_star",
    "type": "cleat",
    "pos": [
-    0.8202,
+    0.8681,
     -2.45,
-    0.6241
+    0.612
    ],
    "note": "the starboard quarter’s cleat, on the rail cap"
   }
@@ -509,14 +509,14 @@
   {
    "id": "bow_deck",
    "of": "area",
-   "z": 0.661,
+   "z": 0.539,
    "reason": "the bow deck forward of y 1.75: 1 m long, drawing in to the stem, the bitt and a coil of rope on it. Reached over, not stood on."
   },
   {
    "id": "under_the_board",
    "of": "area",
    "z": 0.05,
-   "reason": "the boards from the culling board forward to the bow deck’s bulkhead (y 0.82 .. 1.75): the board crosses the gunwales 0.544 m over them. Stowage, not a floor."
+   "reason": "the boards from the culling board forward to the bow deck’s bulkhead (y 0.82 .. 1.75): the board crosses the gunwales 0.601 m over them. Stowage, not a floor."
   },
   {
    "id": "stern",

@@ -23,7 +23,7 @@ export const HULLS = [
   { key: 'oyster-skiff', rig: 'oysterSkiffIsoRig.js', sym: 'OysterSkiffIso', hull: 'oyster_skiff',
     gear: [['tongs racked', { tongs: 0 }], ['tongs over the side', { tongs: 1 }], ['outboard down', { tilt: 0 }], ['outboard tilted', { tilt: 1 }]], gearDirs: [3, 7] },
   { key: 'lease-scow', rig: 'leaseScowIsoRig.js', sym: 'LeaseScowIso', hull: 'lease_scow',
-    gear: [['davit inboard', { davit: 0 }], ['davit out', { davit: 1 }], ['outboard down', { tilt: 0 }], ['outboard tilted', { tilt: 1 }]], gearDirs: [3, 7] },
+    gear: [['davit inboard', { davit: 0 }], ['davit out', { davit: 1 }], ['deck loaded', { anchorsLaid: 0, buoysLaid: 0, socksLaid: 0 }], ['half laid', { anchorsLaid: 0.5, buoysLaid: 0.5, socksLaid: 0.5 }], ['all laid', { anchorsLaid: 1, buoysLaid: 1, socksLaid: 1 }], ['outboard tilted', { tilt: 1 }]], gearDirs: [3, 7] },
 ];
 export const FACINGS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
 const SE = 3, NW = 7;
