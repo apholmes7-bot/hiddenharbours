@@ -23,15 +23,15 @@ ok    Tamarack full at 16.5 h: the shadow meets the trunk foot (17 foot-side px)
 ok    Tamarack full at 18.6 h: the shadow meets the trunk foot (17 foot-side px), 3623 px of shadow
 ok    Tamarack full with no sun: 18 px of root-flare shade show, 11 px wide against a trunk 9 px wide (at most 1.5 widths), 5 left of the axis and 11 right (lopsided)
 ok    Tamarack thin at 11.5 h: the shadow meets the trunk foot (22 foot-side px), 2004 px of shadow
-ok    Tamarack thin at 16.5 h: the shadow meets the trunk foot (17 foot-side px), 2543 px of shadow
+ok    Tamarack thin at 16.5 h: the shadow meets the trunk foot (17 foot-side px), 2542 px of shadow
 ok    Tamarack thin at 18.6 h: the shadow meets the trunk foot (17 foot-side px), 3315 px of shadow
 ok    Tamarack thin with no sun: 18 px of root-flare shade show, 11 px wide against a trunk 9 px wide (at most 1.5 widths), 5 left of the axis and 11 right (lopsided)
 ok    Tamarack fall at 11.5 h: the shadow meets the trunk foot (22 foot-side px), 2023 px of shadow
-ok    Tamarack fall at 16.5 h: the shadow meets the trunk foot (17 foot-side px), 2601 px of shadow
+ok    Tamarack fall at 16.5 h: the shadow meets the trunk foot (17 foot-side px), 2600 px of shadow
 ok    Tamarack fall at 18.6 h: the shadow meets the trunk foot (17 foot-side px), 3399 px of shadow
 ok    Tamarack fall with no sun: 18 px of root-flare shade show, 11 px wide against a trunk 9 px wide (at most 1.5 widths), 5 left of the axis and 11 right (lopsided)
-ok    Tamarack bare at 11.5 h: the shadow meets the trunk foot (22 foot-side px), 1680 px of shadow
-ok    Tamarack bare at 16.5 h: the shadow meets the trunk foot (17 foot-side px), 2173 px of shadow
+ok    Tamarack bare at 11.5 h: the shadow meets the trunk foot (22 foot-side px), 1681 px of shadow
+ok    Tamarack bare at 16.5 h: the shadow meets the trunk foot (17 foot-side px), 2172 px of shadow
 ok    Tamarack bare at 18.6 h: the shadow meets the trunk foot (17 foot-side px), 2751 px of shadow
 ok    Tamarack bare with no sun: 18 px of root-flare shade show, 11 px wide against a trunk 9 px wide (at most 1.5 widths), 5 left of the axis and 11 right (lopsided)
 ok    BlackSpruce full at 11.5 h: the shadow meets the trunk foot (24 foot-side px), 854 px of shadow

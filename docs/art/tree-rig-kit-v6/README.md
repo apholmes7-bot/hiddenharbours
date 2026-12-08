@@ -29,6 +29,7 @@ Pass 6 reads pass 4's trees, so `weatherSky.js`, `treeIsoRig4.js` and `treeMaps4
     node docs/art/tree-rig-kit-v6/checks/run.js             # every check; exit 1 on a failure
     node docs/art/tree-rig-kit-v6/checks/render.js          # proofs/*.png
     node docs/art/tree-rig-kit-v6/checks/render.js audit    # audit/*.png (pass 4)
+    node docs/art/tree-rig-kit-v6/checks/render.js bark     # proofs/bark-before-after.png alone (needs git history)
     node docs/art/tree-rig-kit-v6/checks/run.js bake <dir>  # every sheet + Trees6.json, rest layout (add `sway` for 4 x 4)
     node docs/art/tree-rig-kit-v6/checks/run.js sidecars    # after any rig edit
     node docs/art/tree-rig-kit-v6/checks/run.js sums        # after everything else, last
@@ -57,6 +58,7 @@ Cells and pivots are new numbers under the same rule, as they were in every earl
 | states, year table, turn and stagger days | sidecar `STATES`, `YEAR`; `Trees6.json` | see The year below |
 | wind share per state, and under snow | sidecar `WIND`, `STATES.*.wind_share` | bare 0.45, leaf-out 0.8, fall 0.75, full 1; a fully laden tree keeps half of that |
 | `CANOPY` keyed by shape | sidecar | pass 4 keyed it by season group |
+| `frame.chain`, `light().band`, `light().base` | rig JS only (not baked, nothing reads them in the game) | the limb chain of each wood pixel (segments of one limb share it); each pixel's final light band and its band before the tone step, -1 off the tree, for the checks |
 
 Changed meaning, same channel, same reader: mask R is the light BAND under the afternoon key (0, 85, 170, 255), not a
 ramp; mask B is flat per leaf mass; the normal has one value per leaf (and one per mass for the dark between its
@@ -126,13 +128,52 @@ heart of the crown. Which side is lit comes from the normals, not from this.
 
 **Wood.** Limbs and the trunk are drawn from the skeleton. Across a limb the normal steps in fifths of its radius,
 2 px at a time, with the limb's axis snapped to 16 directions, so a limb is lit on one side and shaded on the other
-in flat strips along its length. The trunk tapers and flares at the foot (pass 4's flare). Bark grain is pass 4's own
-rule and noise on pass 4's own pixel grid, one step down or up (two down for knots and birch bands): plates on
-maple, tamarack and white pine; scales on the spruces; long furrows on the oak; strips on the cedar; rare dark knots
-on the smooth fir and aspen; dark bands across the birch's white bark (its trunk and limbs; its twigs stay brown);
-keyed to the rest pose so the grain rides the bark when the tree sways. Wood takes its self-shadow from the same
+in flat strips along its length. The trunk tapers and flares at the foot (pass 4's flare). Wood takes its self-shadow from the same
 trace where pass 4 drew wood, is two steps down where pass 4 drew leaves in front of it or where crown closes over
 it within 6 px, and takes the shade of the crown above it everywhere else. Snow: see Snow below.
+
+**Bark, one band at a time.** A trunk reads first as one lit side and one shaded side; the grain is a quiet second
+read. Two rules in `light()` hold that (`checks/out/bark.txt` counts both, four skies, every species and variant):
+
+- *Light.* Where two neighbouring bark pixels of one limb would sit two bands or more apart (a light strip skipping
+  the narrow lit band, or a self-shadow edge), the brighter steps down to one above the darker. A limb is one chain of
+  segments (`frame.chain`), so a trunk's segment joins are no edge. A bark pixel left alone in its band, with every
+  neighbour one band to the same side, takes their band. Twigs (a pixel wide) keep pass 4's step.
+- *Grain.* Grain only ever darkens bark by one step of its own ramp: never up, never two. A grain pixel beside a
+  brighter part of its limb keeps that part's band, and a grain pixel left with no neighbour of its tone is dropped,
+  so no stripe sits two tones under its neighbour, the lightest bark tone never touches the darkest, and grain is
+  never a dot.
+
+The grain itself is a few streaks laid along each limb's own axis (pixels counted along and across the limb, keyed to
+the rest pose, so it rides the bark when the tree sways and runs along every limb, never across it). Each streak sits
+in a lane across the limb and a cell along it, at a random length and place in its cell, and only some cells have one,
+so there is no even rhythm (`GRAIN` in the rig):
+
+| Bark | Species | Lane across | Streak length | Cell along | Cells with a streak | Share of bark darkened |
+|---|---|---|---|---|---|---|
+| plate seams | maple, tamarack, white pine | 3 px | 5-12 px | 24 px | 40 % | 7.7, 12.4, 12.7 % |
+| scale edges | red spruce, black spruce | 2 px | 2-4 px | 9 px | 30 % | 6.0, 6.0 % |
+| long furrows | oak | 2 px | 8-20 px | 30 px | 36 % | 17.1 % |
+| long strips | cedar | 2 px | 10-22 px | 32 px | 36 % | 9.8 % |
+| rare knots | fir, aspen | 2 px | 2-3 px | 20 px | 15 % | 0.0, 0.8 % |
+| short flat marks | birch | 3-5 px wide, 2 px tall | | 9 px | 50 % | 4.4 % |
+
+The birch keeps its dark marks as a few short flat dashes, placed unevenly along the trunk and limbs (its twigs stay
+brown). The fir shows only a short stub of trunk under its skirt (about 100 px of bark a tree), where none of its rare
+knots happen to fall: its trunk is plain.
+
+Tones each bark uses (all in the 25-tone set, none added), shade to lit; grain moves a pixel one tone to the left:
+
+| Bark | Species | Tones |
+|---|---|---|
+| brown bark | red spruce, black spruce, fir, white pine, cedar, maple, tamarack, oak | `t0` `tar` `bk2` `bk3` |
+| birch | white birch | `bk2` `pg1` `pa2` `pb3` |
+| aspen | trembling aspen | `bk2` `pg1` `pa2` `pa3` |
+| twigs | every species | `t0` `tar` `bk2` `bk2` |
+
+`proofs/bark-before-after.png` is each species' trunk at 3x, mature variant 0 (evergreens in summer, broadleaves bare),
+before and after at noon, then before and after at sunset. "Before" is the rig at commit `0cf19795`, read with
+`git show`, so `node checks/render.js bark` needs the git history (a shallow clone without that commit cannot draw it).
 
 **The sum.** Per pixel the engine has the normal (`_normal`), the self-shadow step and tone step and material index
 (`_form` B), the mass centre (`_form` R, G and `_mask` B, flat across the mass, so a lamp changes whole masses), the
@@ -170,7 +211,8 @@ round's first try, the night alone gave 151,666 of 494,051: the deep tone went t
 **Single pixels on the lit result.** The `lit` check lights every state of every species (mature, variant 0), each
 extra peak colour, three snow covers and the young oak's winter leaves under the afternoon sky, and counts pixels
 that are a single pixel of their own final colour: foliage and snow must be 0 and are; wood is counted, not gated (a
-twig's diagonal stroke is allowed): 52 of 896,307 tree px, all on bare limbs under snow. Per species and state:
+twig's diagonal stroke is allowed): 55 of 896,318 tree px, 42 on bare limbs under snow, the other 13 a single
+in-between tone where a hard light edge meets a limb's corner. Per species and state:
 `checks/out/lit.txt`.
 
 ## The year

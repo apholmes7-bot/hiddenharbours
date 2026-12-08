@@ -1,10 +1,10 @@
-ok    RedSpruce: 7309 px lit by the lamp; 0 on clumps centred more than 0.75 m west of the trunk; 0 beyond its range in height
-ok    RedMaple: 3386 px lit by the lamp; 0 on clumps centred more than 0.75 m west of the trunk; 0 beyond its range in height
-ok    Tamarack: 4240 px lit by the lamp; 0 on clumps centred more than 0.75 m west of the trunk; 0 beyond its range in height
+ok    RedSpruce: 7310 px lit by the lamp; 0 on clumps centred more than 0.75 m west of the trunk; 0 beyond its range in height
+ok    RedMaple: 3384 px lit by the lamp; 0 on clumps centred more than 0.75 m west of the trunk; 0 beyond its range in height
+ok    Tamarack: 4242 px lit by the lamp; 0 on clumps centred more than 0.75 m west of the trunk; 0 beyond its range in height
 ok    BlackSpruce: 2518 px lit by the lamp; 0 on clumps centred more than 0.75 m west of the trunk; 0 beyond its range in height
 ok    BalsamFir: 6407 px lit by the lamp; 0 on clumps centred more than 0.75 m west of the trunk; 0 beyond its range in height
-ok    WhitePine: 3170 px lit by the lamp; 0 on clumps centred more than 0.75 m west of the trunk; 0 beyond its range in height
+ok    WhitePine: 3169 px lit by the lamp; 0 on clumps centred more than 0.75 m west of the trunk; 0 beyond its range in height
 ok    WhiteCedar: 5349 px lit by the lamp; 0 on clumps centred more than 0.75 m west of the trunk; 0 beyond its range in height
-ok    WhiteBirch: 6199 px lit by the lamp; 0 on clumps centred more than 0.75 m west of the trunk; 0 beyond its range in height
-ok    RedOak: 5121 px lit by the lamp; 0 on clumps centred more than 0.75 m west of the trunk; 0 beyond its range in height
+ok    WhiteBirch: 6200 px lit by the lamp; 0 on clumps centred more than 0.75 m west of the trunk; 0 beyond its range in height
+ok    RedOak: 5131 px lit by the lamp; 0 on clumps centred more than 0.75 m west of the trunk; 0 beyond its range in height
 ok    TremblingAspen: 1812 px lit by the lamp; 0 on clumps centred more than 0.75 m west of the trunk; 0 beyond its range in height

@@ -15,7 +15,7 @@
   ],
   "rig": "Art/treeIsoRig6.js",
   "exportSymbol": "TreeRig6",
-  "derivedFromRigSha256": "2997069bb40313a586abab45714da26cfd11a5dbeb863df31ac579cad803c7ef",
+  "derivedFromRigSha256": "159b22e94f8a518a8b9213af26f3c4882d710a99651cc5804f553645fa3da9f6",
   "species": "WhitePine",
   "frame": {
     "units": "metres (scene)",

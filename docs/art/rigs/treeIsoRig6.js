@@ -442,9 +442,8 @@
   // WOOD is drawn here from the pass 4 skeleton that every shape shares: spheres sampled along each limb, the
   // nearest wins. A pixel's normal is set across the limb's axis (the axis snapped to 16 directions, the place
   // across it to 2 px and to fifths of the radius), so a limb is lit on one side and shaded on the other in flat
-  // strips along its length, never a gradient and never a 1 px stripe. Bark grain is pass 4's own rule and noise on
-  // pass 4's own pixel grid (plates on maple and tamarack, scales on spruce), keyed to the REST pose so it rides
-  // the bark when the tree sways. Wood self-shadow is pass 4's traced crown shadow on its limbs (see SELF-SHADOW);
+  // strips along its length, never a gradient and never a 1 px stripe. Bark grain is quiet (see BARK GRAIN): a few
+  // dark streaks along each limb, one step down, keyed to the limb at rest so it rides the bark when the tree sways. Wood self-shadow is pass 4's traced crown shadow on its limbs (see SELF-SHADOW);
   // wood seen through a gap in the crown is buried, two steps down.
   // LEAVES are pass 4's own: its summer rest frame (TreeMaps4.rest, wind 0) gives every leaf (stamp), the dark
   // between the leaves, and each pixel's leaf mass. They are placed by the pivot, kept or dropped by shape (whole
@@ -497,6 +496,16 @@
     RedOak:    { tone: 0.24, bark: 'furrow', conifer: false },
     TremblingAspen: { tone: 0.20, bark: 'smooth', conifer: false },
   };
+  // the quiet bark grain, per pass 4 grain: lane width across the limb, streak length range and cell length along it
+  // (px), chance a cell holds a streak. Streaks are one step down, never up; never across the limb.
+  const GRAIN = {
+    plate:  { lane: 3, len: [5, 12], cell: 24, p: 0.40 },   // maple, tamarack, white pine: short plate seams
+    scale:  { lane: 2, len: [2, 4], cell: 9, p: 0.30 },     // spruces: small scale edges
+    furrow: { lane: 2, len: [8, 20], cell: 30, p: 0.36 },   // oak: long furrows
+    shred:  { lane: 2, len: [10, 22], cell: 32, p: 0.36 },  // cedar: long strips
+    smooth: { lane: 2, len: [2, 3], cell: 20, p: 0.15 },    // fir, aspen: rare knots
+  };
+  const BIRCH_MARK = { cell: 9, p: 0.5 };                     // birch: a dash in a cell of this many px along the stem, at this chance
   function lh(a, b, c) { let x = (Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263) + Math.imul(c | 0, 1274126177)) | 0; x = Math.imul(x ^ (x >>> 13), 1103515245); x ^= x >>> 16; return (x >>> 0) / 4294967296; }
   const occOf = (sv, ao) => { const q = VIS_MIX * sv + (1 - VIS_MIX) * ao; return q >= VIS_OCC[0] ? 0 : q >= VIS_OCC[1] ? 1 : 2; };
 
@@ -573,18 +582,26 @@
     const depth = new Float32Array(N).fill(-1e9), part = new Int16Array(N).fill(-1), face = new Uint8Array(N), mat = new Uint8Array(N), hz = new Float32Array(N);
     const nv = new Float32Array(N * 3), occ = new Uint8Array(N), brk = new Uint8Array(N), leaf = new Int32Array(N).fill(-1), order = new Uint8Array(N);
     const wr = new Float32Array(N), gx = new Int16Array(N), gy = new Int16Array(N);
+    const ga = new Float32Array(N), gc = new Float32Array(N), gch = new Int16Array(N);   // bark grain: px along the limb (from its chain's start), px across it, chain id
     const parts = [];
     const setN = (i, a, b, c) => { nv[i * 3] = a; nv[i * 3 + 1] = b; nv[i * 3 + 2] = c; };
 
     // WOOD
+    // a CHAIN is a run of limbs, each starting where the last ended (the trunk's segments, a scaffold's): the grain runs
+    // on along it unbroken. A limb that forks off a point another already continues from starts a chain of its own.
+    const chainAt = new Map(), kq = (q) => q.map(v => Math.round(v * 4)).join(','); let li = -1;
     for (const L of T.limbs) {
+      li++;
       if (L.spray && shape === 'full') continue;                       // the twig spray shows only where leaves are thin or gone
       const a = L.a, c = L.c, b = L.b, lg = L.level > 0 ? L.g : 0;   // each sampled point is posed, so the foot is exactly still
       const pid = parts.length; parts.push({ kind: 'limb', mat: L.mat, limb: L, c: pose.at(bez(a, c, b, 0.5), lg), orderByte: 0, g: L.g, level: L.level });
       const len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) + Math.hypot(c[0] - (a[0] + b[0]) / 2, c[1] - (a[1] + b[1]) / 2, c[2] - (a[2] + b[2]) / 2);
       const steps = Math.max(2, Math.ceil(len * 2.2));
+      const prev = chainAt.get(kq(a)), chain = prev && !prev.used ? prev.chain : li; if (prev) prev.used = true;
+      let arc = prev ? prev.arc : 0, prx = 0, pry = 0;
       for (let s = 0; s <= steps; s++) {
         const t = s / steps, R0 = bez(a, c, b, t), P = pose.at(R0, lg), r = lerp(L.r0, L.r1, t);
+        { const rx = R0[0], ry = -R0[2] * CE + R0[1] * SE; if (s > 0) arc += Math.hypot(rx - prx, ry - pry); prx = rx; pry = ry; }   // px along the limb, at rest
         const sx = px + P[0], sy = py - P[2] * CE + P[1] * SE, dP = P[1] * CE + P[2] * SE;
         const shx = Math.round(sx - (px + R0[0])), shy = Math.round(sy - (py - R0[2] * CE + R0[1] * SE));
         const Tg = [2 * (1 - t) * (c[0] - a[0]) + 2 * t * (b[0] - c[0]), 2 * (1 - t) * (c[1] - a[1]) + 2 * t * (b[1] - c[1]), 2 * (1 - t) * (c[2] - a[2]) + 2 * t * (b[2] - c[2])];
@@ -601,23 +618,26 @@
           const l2 = nx * nx + ny * ny, k = l2 > 0.92 ? Math.sqrt(0.92 / l2) : 1; nx *= k; ny *= k;
           depth[i] = dd; part[i] = pid; face[i] = ny < -0.35 ? FACE.TOP : FACE.FRONT; mat[i] = L.mat; hz[i] = P[2];
           setN(i, nx, ny, Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny))); wr[i] = r; gx[i] = X - shx; gy[i] = Y - shy;
+          ga[i] = arc + dx * tx + dy * ty; gc[i] = dx * -ty + dy * tx; gch[i] = chain;
         }
       }
+      chainAt.set(kq(b), { chain, arc, used: false });
     }
-    // bark grain: pass 4's own rule and noise, on pass 4's own pixel grid at the rest pose, so a trunk carries pass 4's
-    // plates (or scales) exactly, both ways, and they ride the limb as it sways
-    const sd = (key.length * 13 + Math.round(sp.real * 7)) % 97, P4 = leaves4(key, size, T.variant).pivot, gox = px - P4.x, goy = py - P4.y;
-    const vn = (x, y, q) => { const n = Math.sin(x * 127.1 + y * 311.7 + q * 74.7) * 43758.5453; return n - Math.floor(n); };
+    // BARK GRAIN, quiet (GRAIN): a few dark streaks running ALONG each limb, never across it, one step down and never up,
+    // of uneven length and spacing, so a trunk reads first as its lit side and its shaded side and the grain second.
+    // Lanes run along the limb (LANE px wide across it); each lane is cut into cells along it, and a cell holds one
+    // streak (with chance P, LEN px long, anywhere in the cell) or none. Keyed to the limb's own length and width at
+    // rest, so it rides the limb as it sways and runs on unbroken from one trunk segment to the next. The birch keeps
+    // its dark marks as a few short flat dashes across the bark (2 px tall, 3 to 5 wide), placed unevenly: no ladder.
+    const sd = (key.length * 13 + Math.round(sp.real * 7)) % 97, GR = GRAIN[info.bark];
     for (let i = 0; i < N; i++) {
-      if (part[i] < 0 || wr[i] < 1.6) continue; const x = gx[i] - gox, y = gy[i] - goy;
-      const G = info.bark, md = (a, m) => ((a % m) + m) % m;
-      if (G === 'plate') { const col = Math.floor((x + Math.floor(y / 14)) / 3), sn = vn(col, Math.floor(y / 14), sd + 11);
-        brk[i] = sn < 0.22 ? STEP.DARK : sn > 0.78 ? STEP.LIGHT : 0; if (md(y + col * 5, 14) === 0 && vn(col, 9, sd) > 0.4) brk[i] = STEP.DARK; }
-      else if (G === 'scale') { const sn = vn(Math.floor(x / 2), Math.floor(y / 3), sd + 11); brk[i] = sn < 0.24 ? STEP.DARK : sn > 0.80 ? STEP.LIGHT : 0; }
-      else if (G === 'furrow') { const sn = vn(Math.floor((x + Math.floor(y / 11)) / 2), 3, sd + 11); brk[i] = sn < 0.30 ? STEP.DARK : sn > 0.62 ? STEP.LIGHT : 0; }   // oak: long ridges
-      else if (G === 'shred') { const sn = vn(Math.floor(x / 1.5), Math.floor(y / 22), sd + 11); brk[i] = sn < 0.18 ? STEP.DARK : sn > 0.84 ? STEP.LIGHT : 0; }   // cedar: strips
-      else if (G === 'smooth') { brk[i] = vn(Math.floor(x / 6), Math.floor(y / 9), sd + 11) > 0.93 && md(x, 6) < 2 && md(y, 9) < 2 ? STEP.DEEP : 0; }   // fir, aspen: rare dark knots
-      else if (G === 'paper' && mat[i] === MAT.BARK) { const bY = Math.floor(y / 5), seg = Math.floor((x + bY * 3) / 7); brk[i] = vn(seg, bY, sd + 23) > 0.74 && md(y, 5) < 2 ? STEP.DEEP : 0; }   // birch: dark bands on white
+      if (part[i] < 0 || wr[i] < 1.6) continue; const ch = sd * 131 + gch[i], a = ga[i], c = gc[i];
+      if (GR) { const k = Math.floor((c + 64 + lh(ch, 1, 3) * GR.lane) / GR.lane), sh = lh(k, ch, 7) * GR.cell, j = Math.floor((a + sh) / GR.cell), pos = a + sh - j * GR.cell;
+        const len = Math.round(GR.len[0] + lh(k, j, ch + 3) * (GR.len[1] - GR.len[0])), st = lh(k, j, ch + 5) * (GR.cell - len);
+        brk[i] = lh(k, j, ch + 1) < GR.p && pos >= st && pos < st + len ? STEP.DARK : 0; }
+      else if (info.bark === 'paper' && mat[i] === MAT.BARK) { const j = Math.floor(a / BIRCH_MARK.cell), o = Math.floor(lh(j, ch, 32) * (BIRCH_MARK.cell - 2)), at = a - j * BIRCH_MARK.cell;
+        const cc = (lh(j, ch, 33) * 2 - 1) * wr[i] * 0.5, hl = 1 + Math.floor(lh(j, ch, 34) * 2);
+        brk[i] = lh(j, ch, 31) < BIRCH_MARK.p && at >= o && at < o + 2 && Math.abs(c - cc) <= hl ? STEP.DARK : 0; }
     }
     const wood = { depth: depth.slice(), part: part.slice(), face: face.slice(), mat: mat.slice(), hz: hz.slice(), nv: nv.slice(), brk: brk.slice() };
 
@@ -666,7 +686,7 @@
       const sh = t ? n / t : 0; occ[i] = sh >= WOOD_OCC[1] ? 2 : sh >= WOOD_OCC[0] ? 1 : 0;
     }
     const fr = { key, sp, T, size, stage: stageName(size), shape, state, variant: T.variant, sway: o.sway | 0, w: W, h: Hh, pivot: cell.pivot.slice(), cell,
-      depth, part, face, mat, hz, nv, occ, brk, leaf, order, wr, parts, wood, removed: 0, merged: 0, leaves: 0, loose: 0 };
+      depth, part, face, mat, hz, nv, occ, brk, leaf, order, wr, chain: gch, parts, wood, removed: 0, merged: 0, leaves: 0, loose: 0 };
     tidy(fr);
     finish(fr);
     return fr;
@@ -1001,7 +1021,7 @@
     const rax = slx > 0.38 ? -1 : slx < -0.38 ? 1 : 0, ray = sly > 0.38 ? -1 : sly < -0.38 ? 1 : 0;   // screen side away from the sun
     const kc = hex(sky.kc || '#fff0cf');
     const nkAt = (x, y) => x < 0 || y < 0 || x >= W || y >= Hh ? -1 : nk[y * W + x];
-    const BAND = new Int8Array(N).fill(-1), SNOWED = new Uint8Array(N), NV = new Array(N);
+    const BAND = new Int8Array(N).fill(-1), BASE = new Int8Array(N).fill(-1), SNOWED = new Uint8Array(N), NV = new Array(N);
     for (let i = 0; i < N; i++) {
       if (fr.part[i] < 0) continue;
       const fol = parts[fr.part[i]].kind === 'clump', snowed = SNOWED[i] = snowByte > 0 && fr.snow[i] <= snowByte ? 1 : 0;
@@ -1009,8 +1029,41 @@
       const sunPart = sunI * Math.max(0, nv[0] * sunV[0] + nv[1] * sunV[1] + nv[2] * sunV[2]) * SUN_OCC[fr.occ[i]];
       let band = Math.min(sunPart >= KEY_SUN ? 3 : 2, bandOf((exposure(nv, fr.occ[i], sunV, sunI, skyI, fol)) / (0.4 + 0.6 * dayness) * (snowed ? 1.25 : 1)));   // the key band is the SUN's: no key under a grey sky
       if (!snowed && snowByte > 0 && sp.paleBark && (fr.mat[i] === MAT.BARK || fr.mat[i] === MAT.TWIG)) band = Math.max(Math.min(band, 1), band - 1);   // pale bark reads on snow one step darker, down to its warm dark (never the green-black deep)
-      BAND[i] = snowed ? band : stepBand(band, fr.brk[i], fol, snowed);   // snow is flat: a shelf or a cap takes no tone step
+      BAND[i] = snowed ? band : stepBand(band, fr.brk[i], fol, snowed); BASE[i] = band;   // snow is flat: a shelf or a cap takes no tone step
     }
+    // wood is lit one band at a time: where two neighbouring pixels of one limb differ by two bands or more (a light
+    // strip skipping the narrow lit band, or a self-shadow edge), the brighter steps down to one above the darker, so a
+    // trunk reads as one lit side and one shaded side with no hard stripe between, and never the lightest by the darkest
+    // (bark only: a twig is a line a pixel wide, where one band between two would be a dot).
+    // One limb is one chain of segments (fr.chain), so a trunk's segment joins are no edge; a frame without chains (pass
+    // 4's own, in the compare sheet) goes by part
+    const isWd = (i) => fr.part[i] >= 0 && parts[fr.part[i]].kind !== 'clump';
+    const lm = fr.chain ? (i, j) => j >= 0 && j < N && isWd(j) && fr.chain[j] === fr.chain[i] : (i, j) => j >= 0 && j < N && fr.part[j] === fr.part[i];
+    const nb4 = (i) => { const x = i % W; return [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W]; };
+    const nb8 = (i) => { const x = i % W, o = []; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if ((dx || dy) && x + dx >= 0 && x + dx < W) o.push(i + dy * W + dx); return o; };
+    { const wd = (i) => BASE[i] >= 0 && !SNOWED[i] && isWd(i) && fr.mat[i] !== MAT.TWIG;   // twigs, a pixel thick, keep pass 4's step
+      for (let pass = 0; pass < 3; pass++) { let ch = 0;
+        for (let i = 0; i < N; i++) { if (!wd(i)) continue; for (const j of nb4(i)) if (lm(i, j) && wd(j) && BASE[i] - BASE[j] >= 2) { BASE[i] = BASE[j] + 1; ch++; } }
+        if (!ch) break; }
+      // and what that leaves is never a dot: a wood pixel with no 8-neighbour of its limb in its band, whose limb
+      // 4-neighbours all sit one band to the same side, takes their band
+      for (let i = 0; i < N; i++) { if (!wd(i) || nb8(i).some(j => lm(i, j) && wd(j) && BASE[j] === BASE[i])) continue; let lo = 0, hi = 0;
+        for (const j of nb4(i)) if (lm(i, j) && wd(j)) { if (BASE[j] < BASE[i]) lo++; else hi++; }
+        if (lo && !hi) BASE[i]--; else if (hi && !lo) BASE[i]++; }
+      for (let i = 0; i < N; i++) if (wd(i)) BAND[i] = stepBand(BASE[i], fr.brk[i], false, false); }
+    // bark grain is one step from what is beside it, never two: a streak pixel beside a brighter light strip of its own
+    // limb keeps its strip's tone (so no stripe sits two tones under its neighbour)
+    for (let i = 0; i < N; i++) if (BAND[i] >= 0 && BAND[i] !== BASE[i] && isWd(i) && nb4(i).some(j => lm(i, j) && BASE[j] > BASE[i])) BAND[i] = BASE[i];
+    // grain is a streak, never a dot: a streak pixel left with no 8-neighbour of its own limb in its tone keeps its base
+    // band; and snow is never a dot of its own tone: a snowed pixel with no snowed 4-neighbour of its band takes the band
+    // most of its snowed 4-neighbours have (the lighter on a tie)
+    for (let pass = 0; pass < 3; pass++) { let ch = 0;
+      for (let i = 0; i < N; i++) if (BAND[i] >= 0 && BAND[i] !== BASE[i] && !SNOWED[i] && isWd(i) && !nb8(i).some(j => lm(i, j) && BAND[j] === BAND[i])) { BAND[i] = BASE[i]; ch++; }
+      for (let i = 0; i < N; i++) {
+        if (!SNOWED[i] || BAND[i] < 0) continue; const cnt = [0, 0, 0, 0]; let same = false, any = false;
+        for (const j of nb4(i)) if (j >= 0 && j < N && SNOWED[j] && BAND[j] >= 0) { any = true; if (BAND[j] === BAND[i]) same = true; cnt[BAND[j]]++; }
+        if (any && !same) { let b = 3; for (let k = 3; k >= 0; k--) if (cnt[k] > cnt[b]) b = k; BAND[i] = b; ch++; } }
+      if (!ch) break; }
     const EDGE = new Uint8Array(N);   // 1 = the side away from the sun, 2 = a tip on the top, 3 = a tip on the sun side
     if (sunI > 0.05 && (rax || ray)) {
       for (let i = 0; i < N; i++) {
@@ -1073,6 +1126,7 @@
       if (lift) { const lum = Math.min(LAMP_CAP, (c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11) / 255 * LAMP_GAIN[lift]), w = LAMP_SHARE[lift]; r = lerp(r, lr * lum, w); g = lerp(g, lg * lum, w); b = lerp(b, lb * lum, w); }
       out[q] = r; out[q + 1] = g; out[q + 2] = b; out[q + 3] = 255;
     }
+    out.band = BAND; out.base = BASE;   // each pixel's final band and its band before tone steps (-1 off the tree), for the checks
     return out;
   }
 

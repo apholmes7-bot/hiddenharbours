@@ -3,6 +3,7 @@
 //   node checks/render.js              every proof sheet → proofs/<name>.png and proofs/<name>-4x.png
 //   node checks/render.js light        just those (light · seasons · shadow · hillside · channels · stages)
 //   node checks/render.js audit        the pass 4 audit sheets → audit/ (the live rig, drawn by its own code)
+//   node checks/render.js bark         bark before | after, 3x, noon and sunset (reads the before rig from git)
 // Every lit pixel is drawn by TreeRig6.light(), the reference lighter, from the baked channels' values.
 'use strict';
 const fs = require('fs'), path = require('path'), L = require('./lib.js');
@@ -43,6 +44,7 @@ function drawLamp(im, x, y, g) {   // a post, a lit head, and a flat two-step po
   for (let h = 0; h < 78; h++) for (let dx = -1; dx <= 0; dx++) { const X = x + dx, Y = y - h; if (X < 0 || Y < 0 || X >= im.w || Y >= im.h) continue; const d = (Y * im.w + X) * 4; im.rgba[d] = 36; im.rgba[d + 1] = 30; im.rgba[d + 2] = 28; }
   for (let dy = -84; dy <= -78; dy++) for (let dx = -3; dx <= 2; dx++) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= im.w || Y >= im.h) continue; const d = (Y * im.w + X) * 4; im.rgba[d] = 255; im.rgba[d + 1] = 214; im.rgba[d + 2] = 141; }
 }
+const BARK_BEFORE = '0cf19795';   // the commit the bark sheet's "before" column is drawn from (the loud grain)
 const LAMP = { east: 2, south: 0.4, up: 2.5, range: 7, colour: '#ffb964', intensity: 1.15 };
 const KEYS3 = ['RedSpruce', 'RedMaple', 'Tamarack'], KEYS = R.SPECIES.map(s => s.key);
 
@@ -136,6 +138,19 @@ const SHEETS = {
   },
   // the same sheet for the seven species added after the first three (one row each, conifers then broadleaves)
   compare7() { SHEETS.compare(['BlackSpruce', 'BalsamFir', 'WhitePine', 'WhiteCedar', 'WhiteBirch', 'RedOak', 'TremblingAspen'], 'compare-7'); },
+  // BARK, before and after the quiet grain: each species' lower trunk (and the oak's limb bases), mature variant 0,
+  // 3x, at noon and at sunset. "Before" is this rig as it stood at BARK_BEFORE (read from git, so the sheet needs the
+  // repository); each row: before noon | after noon | before sunset | after sunset. Deciduous trees bare, so limbs show.
+  bark() {
+    const src = require('child_process').execSync('git show ' + BARK_BEFORE + ':docs/art/rigs/treeIsoRig6.js', { cwd: KIT, maxBuffer: 1 << 26 }).toString();
+    (0, eval)(src.replace(/root\.TreeRig6 = /, 'root.TreeRig6Before = ')); const RB = globalThis.TreeRig6Before;
+    const CW = 96, CH = 128, crop = (rig, key, sky) => { const sp = rig.byKey[key], st = sp.evergreen ? 'summer' : 'bare', fr = rig.frame(key, { stage: 'mature', variant: 0, state: st });
+      const g = groundOf(sky, GROUND), im = L.img(CW, CH, g), l = rig.light(fr, sky, { state: st }), x0 = fr.pivot[0] - CW / 2, y0 = fr.pivot[1] + 4 - CH;
+      for (let y = 0; y < CH; y++) for (let x = 0; x < CW; x++) { const X = x + x0, Y = y + y0; if (X < 0 || Y < 0 || X >= fr.w || Y >= fr.h || fr.part[Y * fr.w + X] < 0) continue; const s = (Y * fr.w + X) * 4, d = (y * CW + x) * 4; im.rgba[d] = l[s]; im.rgba[d + 1] = l[s + 1]; im.rgba[d + 2] = l[s + 2]; }
+      return L.up(im, 3); };
+    const rows = KEYS.map(k => L.row([crop(RB, k, SKIES.noon), crop(R, k, SKIES.noon), crop(RB, k, SKIES.sunset), crop(R, k, SKIES.sunset)], DARK, 6));
+    out('proofs/bark-before-after', L.stack(rows, DARK), false);
+  },
   // THE LIVE PASS (4), drawn by its own code, for the audit
   audit() {
     for (const f of ['treeIsoRig4.js', 'treeMaps4.js']) (0, eval)(fs.readFileSync(path.join(RIGS, f), 'utf8'));

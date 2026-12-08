@@ -104,6 +104,23 @@ const CHECKS = {
     o.push([blue === 0, 'tree px (snow itself aside) that read navy or teal, blue at least green and above red: ten species, summer, bare and peak, bare and under 0.8 snow, six skies: ' + blue + ' of ' + n + ' (' + per.join(', ') + ')']);
     return o;
   },
+  bark() {       // quiet bark: grain is a few streaks one step from what is beside them, never two; never the lightest by the darkest
+    const o = [], skies = { noon: WS.at({ time: 11.5 }), afternoon: WS.at({ time: 14 }), sunset: WS.at({ time: 19.2 }), overcast: WS.at({ time: 13, cloud: 1 }) };
+    let far = 0, pairs = 0, ends = 0, all = 0, farAll = 0, gpx = 0, bpx = 0; const per = [];
+    for (const k of KEYS) { const sp = R.byKey[k], st = sp.evergreen ? 'summer' : 'bare'; let kg = 0, kb = 0;
+      for (let v = 0; v < R.VARIANTS; v++) { const fr = R.frame(k, { stage: 'mature', variant: v, state: st }), W = fr.w, N = W * fr.h;
+        const bark = (i) => fr.part[i] >= 0 && fr.parts[fr.part[i]].kind !== 'clump' && fr.mat[i] === R.MAT.BARK;
+        for (let i = 0; i < N; i++) if (bark(i)) { kb++; if (fr.brk[i]) kg++; }
+        for (const name in skies) { const B = R.light(fr, skies[name], { state: st }).band;
+          for (let i = 0; i < N; i++) { if (!bark(i)) continue; const x = i % W;
+            for (const j of [x < W - 1 ? i + 1 : -1, i + W]) { if (j < 0 || j >= N || !bark(j) || fr.chain[j] !== fr.chain[i]) continue; all++;
+              const d = Math.abs(B[i] - B[j]); if (d === 3) ends++; if (d >= 2) farAll++; if (fr.brk[i] || fr.brk[j]) { pairs++; if (d >= 2) far++; } } } } }
+      gpx += kg; bpx += kb; per.push(k + ' ' + (100 * kg / kb).toFixed(1) + '%'); }
+    o.push([far === 0, 'bark beside grain, ten species, mature, four variants, noon, afternoon, sunset and overcast: ' + far + ' of ' + pairs + ' neighbouring pairs two or more bark tones apart (must be 0)']);
+    o.push([farAll === 0 && ends === 0, 'bark anywhere along one limb, its segment joins included (light strips and self-shadow edges too): ' + farAll + ' of ' + all + ' neighbouring pairs two or more tones apart; ' + ends + ' the lightest beside the darkest']);
+    o.push([true, 'share of the bark the grain darkens (one step, never up): ' + (100 * gpx / bpx).toFixed(1) + '% overall; ' + per.join(', ')]);
+    return o;
+  },
   pivot() {      // one cell and one pivot per species and stage; the foot is wood and does not move with the sway
     const o = []; let frames = 0, noFoot = 0, moved = 0, sizes = 0, lowBough = 0; const rest = new Map();
     eachFrame((fr, k, st, sh, v, f) => { frames++; const c = R.cellOf(k, st); if (fr.w !== c.w || fr.h !== c.h || fr.pivot[0] !== c.pivot[0] || fr.pivot[1] !== c.pivot[1]) sizes++;
