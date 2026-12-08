@@ -6,7 +6,7 @@ Fixes three look flaws in the Nine Mile Creek main-street blocks, all by the dra
    - The corner block's blade signs (CANDY, FUDGE) ran through the bay's awning, whose cloth hid each word's first letter. A gooseneck also hung over each word. The blades are now drawn a little higher, over the awning, and the east face's goosenecks stand north of them.
    - The chamfer words (CAFE on the corner block, DELI on the east corner) were squeezed onto the slanted fascia and did not read. They are now on a small board facing the street, hung on two rods, with the goosenecks near each end of the bay.
    - All of this is an override in `nmcTownProps.js`; the delivered main-street script is not edited.
-3. **Ragged shade under the porches.** The light pass left scraps of shade on the house front and deck under each porch roof. A pass in `lib/draw.cjs` (`porchShade`) gives every pixel inside a porch's box the commonest tone of its own material, texture step and facing. The shade becomes one flat shape, and the rails and columns keep their light. The visitor centre has a porch too, so it changes as well.
+3. **Ragged shade under the porches.** The light pass left scraps of shade on the house front and deck under each porch roof. A pass in `lib/draw.cjs` (`porchShade`) gives every pixel under a porch's roof outline the commonest tone of its own material, texture step and facing. The shade becomes one flat shape, and the rails and columns keep their light. The visitor centre has a porch too, so it changes as well.
 
 The kit README also records the open sort-line question for the later placement step, with a recommendation (place blocks on the wall line, keep the record's line as data) and the reason.
 
