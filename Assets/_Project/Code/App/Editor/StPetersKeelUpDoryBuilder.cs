@@ -22,8 +22,9 @@ namespace HiddenHarbours.App.Editor
     /// (<c>tools/rig-recipes/dory-keel-up.mjs</c>, recorded in <see cref="BakeRecordPath"/>); the footprint is the
     /// kit sidecar's collider (prop metres, +y her bow), turned to the baked facing the kit's own way
     /// (<see cref="SetPieceDef.ToWorld"/>) and put on screen (a metre north is <c>sin(40 degrees)</c> units up).
-    /// She sorts on her own pivot, amidships: baked broadside, her footprint is a level band on screen, so the one
-    /// line is right along her whole length.</para>
+    /// She sorts on her own pivot, amidships. Baked side-on (the kit's broadside, rig 1.2.0 <c>VIEWS.broadside</c>,
+    /// dir 2, bow W; the owner's ruling), her footprint lies level on screen, so the one level sort line through
+    /// her middle holds along her whole length: in front of it the player draws over her, behind it under her.</para>
     ///
     /// <para>No shadow component: the island yard's pieces carry none, and the bake leaves out the kit's painted
     /// shade, so nothing under her is painted either.</para>
@@ -45,12 +46,15 @@ namespace HiddenHarbours.App.Editor
         public static readonly string[] PlatformsWritten = { "Standalone", "iOS" };
 
         /// <summary>Where she stands in StPeters.unity (world units). See <see cref="Why"/>.</summary>
-        public static readonly Vector2 SiteAt = new Vector2(162.8f, -35.6f);
+        public static readonly Vector2 SiteAt = new Vector2(164.3f, -35.35f);
 
         public const string Why = "In the Whelps cottage's yard, on the mown grass in front of the house, south of its " +
-            "south-west wall and north of the path down to the footbridge, broadside to the camera with her bow to the " +
+            "south-west wall and north of the path down to the footbridge, side-on to the camera with her bow to the " +
             "west: the cottage's dory turned over on two cribs to dry and be mended, beside the house and out of the " +
-            "cliff walk. (The first site, off the west wall, stood her in the pond's sedge at the water's edge.)";
+            "cliff walk. Moved 1.52 m east-north-east of (162.8, -35.6) so no fern or shrub draws over her hull or " +
+            "either crib; her stern stays clear of the cliff walk and her drawn box clear of the cottage. One black " +
+            "huckleberry, rooted at (162.7, -35.2), stands under her hull just behind her sort line and is left as it " +
+            "is: the hull hides it. (The first site, off the west wall, stood her in the pond's sedge at the water's edge.)";
 
         /// <summary>The bake record: what <c>dory-keel-up.mjs</c> wrote beside the sprite.</summary>
         [Serializable] public sealed class BakeRecord { public string id, key; public int dir; public BakeSprite sprite; }
@@ -139,7 +143,26 @@ namespace HiddenHarbours.App.Editor
                 p.textureCompression = TextureImporterCompression.Uncompressed;
                 imp.SetPlatformTextureSettings(p);
             }
+            FitLeftoverSliceRows(imp, bake);
             imp.SaveAndReimport();
+        }
+
+        /// <summary>The meta keeps an old slice row from before the sprite was Single (unused: the prefab points at
+        /// the single sprite). A re-bake at another size would leave its stored rect outside the new PNG, so it is
+        /// set to the bake's full size. Written through the importer's serialized data so the row's name and ids
+        /// stay as they are.</summary>
+        static void FitLeftoverSliceRows(TextureImporter imp, BakeRecord bake)
+        {
+            var so = new SerializedObject(imp);
+            SerializedProperty rows = so.FindProperty("m_SpriteSheet.m_Sprites");
+            if (rows == null || !rows.isArray) return;
+            var full = new Rect(0f, 0f, bake.sprite.w, bake.sprite.h);
+            for (int i = 0; i < rows.arraySize; i++)
+            {
+                SerializedProperty rect = rows.GetArrayElementAtIndex(i).FindPropertyRelative("m_Rect");
+                if (rect != null && rect.rectValue != full) rect.rectValue = full;
+            }
+            so.ApplyModifiedPropertiesWithoutUndo();
         }
 
         static GameObject BuildPrefab(BakeRecord bake)
@@ -151,18 +174,28 @@ namespace HiddenHarbours.App.Editor
                 root = PrefabUtility.LoadPrefabContents(PrefabPath);
                 for (int i = root.transform.childCount - 1; i >= 0; i--)
                     UnityEngine.Object.DestroyImmediate(root.transform.GetChild(i).gameObject);
-                foreach (Component c in root.GetComponents<Component>().Where(c => !(c is Transform) && !(c is SpriteRenderer)).ToArray())
+                // Keep the one SpriteRenderer, YSortSprite and PolygonCollider2D in place (their file ids too, so a
+                // re-bake changes only what the art changed); anything else, and any extra copy, goes.
+                var keep = new HashSet<Component>
+                {
+                    root.GetComponent<SpriteRenderer>(), root.GetComponent<YSortSprite>(), root.GetComponent<PolygonCollider2D>(),
+                };
+                foreach (Component c in root.GetComponents<Component>().Where(c => !(c is Transform) && !keep.Contains(c)).ToArray())
                     UnityEngine.Object.DestroyImmediate(c);
-                foreach (Component c in root.GetComponents<SpriteRenderer>()) UnityEngine.Object.DestroyImmediate(c);
                 root.name = PrefabName;
             }
             else root = new GameObject(PrefabName);
 
-            var sr = root.AddComponent<SpriteRenderer>();
+            var sr = GetOrAdd<SpriteRenderer>(root);
             sr.sprite = AssetDatabase.LoadAllAssetsAtPath(SpritePath).OfType<Sprite>().FirstOrDefault()
                 ?? throw new InvalidOperationException("no sprite at " + SpritePath);
-            root.AddComponent<YSortSprite>().SortPivotYOffset = 0f;
-            var poly = root.AddComponent<PolygonCollider2D>();
+            sr.drawMode = SpriteDrawMode.Simple;
+            sr.size = sr.sprite.rect.size / sr.sprite.pixelsPerUnit;   // a kept renderer re-reads the re-baked size
+            sr.flipX = sr.flipY = false;
+            GetOrAdd<YSortSprite>(root).SortPivotYOffset = 0f;
+            var poly = GetOrAdd<PolygonCollider2D>(root);
+            poly.isTrigger = false;
+            poly.offset = Vector2.zero;
             poly.pathCount = 1;
             poly.SetPath(0, FootprintScreen(bake.dir));
 
@@ -171,6 +204,13 @@ namespace HiddenHarbours.App.Editor
             else UnityEngine.Object.DestroyImmediate(root);
             if (!ok || saved == null) throw new InvalidOperationException("could not save " + PrefabPath);
             return saved;
+        }
+
+        // Unity's own null test (an editor GetComponent can hand back a stand-in object that only compares null).
+        static T GetOrAdd<T>(GameObject go) where T : Component
+        {
+            T c = go.GetComponent<T>();
+            return c != null ? c : go.AddComponent<T>();
         }
 
         static void BuildSite(GameObject prefab)
