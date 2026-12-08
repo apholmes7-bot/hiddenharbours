@@ -12,7 +12,7 @@
   "idleHips":    { "weight": 1, "who": "youth, adult, elder; not stance folded or pockets (the hands are busy)", "note": "hands on hips, lean back (10.3)" },
   "idlePockets": { "weight": 2, "who": "youth and adult in trousers, shorts, overalls, waders or coveralls; not stance pockets (already there) or folded", "note": "hands in pockets, rock on the toes (10.3)" },
   "idleSky":     { "weight": 1, "who": "everyone outdoors", "note": "hand shading the eyes, a look along the sky and sea (10.3); this is the look-out-to-sea fidget, no second clip was made" },
-  "idleStretch": { "weight": 1, "who": "adult and elder; never a child", "note": "hands to the small of the back, lean back, chin up (12.0)" },
+  "idleStretch": { "weight": 1, "who": "youth, adult and elder; never a child", "note": "hands to the small of the back, lean back, chin up (12.0)" },
   "idleCap":     { "weight": 1, "who": "only a build whose hat is watchcap, ballcap, flatcap, captain, souwester, bucket or beret", "note": "hand to the peak, the head dips as the cap is pulled down (12.0)" },
   "idleBounce":  { "weight": 3, "who": "child only", "note": "up on the toes twice (12.0)" }
  },

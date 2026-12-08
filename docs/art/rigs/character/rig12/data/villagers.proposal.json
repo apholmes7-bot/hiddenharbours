@@ -1,0 +1,351 @@
+{
+ "schema": "hidden-harbours/character-villagers-proposal@1",
+ "rig": "characterIsoRig12.js",
+ "status": "PROPOSAL for the local team to review, applied to nothing. Keyed by the villager keys of docs/art/rigs/villager-outfits-kit/outfits.json (pull request 1685), which this kit reads and does not copy or edit.",
+ "howToRead": "per villager: head (one of rig 10.3's seven head shapes; absent = the body's own), headSize and stance (rig 12.0's two build fields), and two favourite fidgets. The fidget table, its weights and the transition rule are data/people.proposal.json's.",
+ "basilBody": {
+  "note": "outfits.json keeps Basil as 'current'; his build is read from CharacterOutfits.cs on main",
+  "base": "skipper",
+  "outfit": {
+   "garment": "sweater",
+   "shirt": "cream",
+   "outfit": "char",
+   "hat": "captain",
+   "hatCol": "navy"
+  }
+ },
+ "people": {
+  "aunt_ginny": {
+   "head": "heart",
+   "headSize": "large",
+   "stance": "easy",
+   "fidgets": [
+    "idleHips",
+    "idleLook"
+   ]
+  },
+  "basil": {
+   "headSize": "regular",
+   "stance": "plain",
+   "fidgets": [
+    "idleSky",
+    "idleCap"
+   ],
+   "why": "the owner's standing decision: Basil is not changed. Only his favourite fidgets are named."
+  },
+  "hector_bernard": {
+   "head": "square",
+   "headSize": "large",
+   "stance": "folded",
+   "fidgets": [
+    "idleCap",
+    "idleStretch"
+   ]
+  },
+  "sam_landry": {
+   "head": "round",
+   "headSize": "big",
+   "stance": "plain",
+   "fidgets": [
+    "idleBounce",
+    "idleLook"
+   ]
+  },
+  "lucie_landry": {
+   "head": "oval",
+   "headSize": "big",
+   "stance": "easy",
+   "fidgets": [
+    "idleBounce",
+    "idleSky"
+   ]
+  },
+  "rose_macisaac": {
+   "head": "heart",
+   "headSize": "large",
+   "stance": "upright",
+   "fidgets": [
+    "idleLook",
+    "idleShift"
+   ]
+  },
+  "marguerite_leblanc": {
+   "head": "pear",
+   "headSize": "large",
+   "stance": "folded",
+   "fidgets": [
+    "idleLook",
+    "idleShift"
+   ]
+  },
+  "eileen_doiron": {
+   "head": "oval",
+   "headSize": "large",
+   "stance": "upright",
+   "fidgets": [
+    "idleLook",
+    "idleSky"
+   ]
+  },
+  "junior_poirier": {
+   "head": "long",
+   "headSize": "large",
+   "stance": "pockets",
+   "fidgets": [
+    "idleCap",
+    "idleScratch"
+   ]
+  },
+  "monique_landry": {
+   "head": "round",
+   "headSize": "large",
+   "stance": "plain",
+   "fidgets": [
+    "idleSky",
+    "idleCap"
+   ]
+  },
+  "angus_gillis": {
+   "head": "square",
+   "headSize": "large",
+   "stance": "easy",
+   "fidgets": [
+    "idleShift",
+    "idleScratch"
+   ]
+  },
+  "theresa_gillis": {
+   "head": "round",
+   "headSize": "large",
+   "stance": "pockets",
+   "fidgets": [
+    "idleStretch",
+    "idleLook"
+   ]
+  },
+  "dougie_macneil": {
+   "head": "long",
+   "headSize": "large",
+   "stance": "easy",
+   "fidgets": [
+    "idleCap",
+    "idleScratch"
+   ]
+  },
+  "rene_chiasson": {
+   "head": "wide",
+   "headSize": "large",
+   "stance": "folded",
+   "fidgets": [
+    "idleLook",
+    "idleCap"
+   ]
+  },
+  "paul_landry": {
+   "head": "long",
+   "headSize": "large",
+   "stance": "pockets",
+   "fidgets": [
+    "idleStretch",
+    "idleCap"
+   ]
+  },
+  "alban_doucet": {
+   "head": "long",
+   "headSize": "large",
+   "stance": "upright",
+   "fidgets": [
+    "idleSky",
+    "idleLook"
+   ]
+  },
+  "odile_marchand": {
+   "head": "oval",
+   "headSize": "large",
+   "stance": "stooped",
+   "fidgets": [
+    "idleSky",
+    "idleLook"
+   ]
+  },
+  "hubert_gaudet": {
+   "head": "wide",
+   "headSize": "large",
+   "stance": "easy",
+   "fidgets": [
+    "idleHips",
+    "idleLook"
+   ]
+  },
+  "wendell_arsenault": {
+   "head": "square",
+   "headSize": "large",
+   "stance": "pockets",
+   "fidgets": [
+    "idleCap",
+    "idleLook"
+   ]
+  },
+  "claudette_boudreau": {
+   "head": "heart",
+   "headSize": "large",
+   "stance": "upright",
+   "fidgets": [
+    "idleHips",
+    "idleLook"
+   ]
+  },
+  "lionel_cormier": {
+   "head": "wide",
+   "headSize": "large",
+   "stance": "folded",
+   "fidgets": [
+    "idleCap",
+    "idleScratch"
+   ]
+  },
+  "bernadette_pitre": {
+   "head": "wide",
+   "headSize": "large",
+   "stance": "easy",
+   "fidgets": [
+    "idleHips",
+    "idleSky"
+   ]
+  },
+  "leo_arsenault": {
+   "head": "square",
+   "headSize": "large",
+   "stance": "easy",
+   "fidgets": [
+    "idleSky",
+    "idleCap"
+   ]
+  },
+  "yvette_doiron": {
+   "head": "long",
+   "headSize": "large",
+   "stance": "pockets",
+   "fidgets": [
+    "idleShift",
+    "idleCap"
+   ]
+  },
+  "marie_gallant": {
+   "head": "pear",
+   "headSize": "large",
+   "stance": "easy",
+   "fidgets": [
+    "idleSky",
+    "idleStretch"
+   ]
+  },
+  "celeste_bernard": {
+   "head": "round",
+   "headSize": "large",
+   "stance": "plain",
+   "fidgets": [
+    "idleSky",
+    "idleShift"
+   ]
+  },
+  "alma_boudreau": {
+   "head": "round",
+   "headSize": "large",
+   "stance": "stooped",
+   "fidgets": [
+    "idleStretch",
+    "idleLook"
+   ]
+  },
+  "ross_macdonald": {
+   "headSize": "large",
+   "stance": "folded",
+   "fidgets": [
+    "idleCap",
+    "idleLook"
+   ]
+  },
+  "dan_peters": {
+   "head": "heart",
+   "headSize": "large",
+   "stance": "pockets",
+   "fidgets": [
+    "idleScratch",
+    "idleShift"
+   ]
+  },
+  "mara_fenwick": {
+   "head": "oval",
+   "headSize": "large",
+   "stance": "upright",
+   "fidgets": [
+    "idleLook",
+    "idleSky"
+   ]
+  },
+  "tobin_rell": {
+   "head": "long",
+   "headSize": "regular",
+   "stance": "pockets",
+   "fidgets": [
+    "idleScratch",
+    "idleShift"
+   ]
+  },
+  "elsi_brindle": {
+   "head": "heart",
+   "headSize": "large",
+   "stance": "upright",
+   "fidgets": [
+    "idleLook",
+    "idleShift"
+   ]
+  },
+  "orrin_vale": {
+   "head": "square",
+   "headSize": "large",
+   "stance": "upright",
+   "fidgets": [
+    "idleCap",
+    "idleSky"
+   ]
+  },
+  "nella_tarn": {
+   "head": "heart",
+   "headSize": "large",
+   "stance": "pockets",
+   "fidgets": [
+    "idleLook",
+    "idleSky"
+   ]
+  },
+  "vey_corren": {
+   "head": "wide",
+   "headSize": "regular",
+   "stance": "easy",
+   "fidgets": [
+    "idleShift",
+    "idleScratch"
+   ]
+  },
+  "ione_merrow": {
+   "head": "pear",
+   "headSize": "large",
+   "stance": "easy",
+   "fidgets": [
+    "idleLook",
+    "idleStretch"
+   ]
+  },
+  "pell_wickett": {
+   "head": "round",
+   "headSize": "large",
+   "stance": "plain",
+   "fidgets": [
+    "idleCap",
+    "idleLook"
+   ]
+  }
+ }
+}

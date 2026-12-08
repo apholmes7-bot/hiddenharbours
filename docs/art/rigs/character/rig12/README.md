@@ -62,6 +62,9 @@ Not new, because 10.3 has them: the blink (`BLINK`), the look direction and `loo
 | `renders/audit/` | rig 10.3 as it ships: the before |
 | `renders/proof/` | before beside after, strips and GIFs of the clips, silhouettes, the line-up; `report.json` lists every sheet's layout and the silhouette count |
 | `tools/check.cjs`, `tools/sheets.cjs`, `tools/kit.js` | the checker, the sheet writer, the file writers |
+| `data/villagers.proposal.json` | hand-written: per villager (the 37 keys of the outfits kit) a head shape, a head size, a stance and two fidgets. A proposal, applied to nothing |
+| `tools/villagers.cjs` | reads the villagers' outfits (below) and writes `renders/villagers/` |
+| `renders/villagers/` | the 37 villagers in the outfits they will wear: rig 10.3 beside rig 12.0 as proposed at 8 facings, silhouettes, the cast in colour, the line-up; `report.json` holds the silhouette count, the outfits that fight a head or a stance, the pairs still alike and the gates |
 
 ## Checking and regenerating
 
@@ -70,6 +73,15 @@ node tools/sheets.cjs            # every proof sheet (reads ../rig10 for the bef
 node tools/check.cjs --write     # data files, sidecars, golden report, then SHA256SUMS.txt
 node tools/check.cjs             # checks all of the above against a fresh regeneration
 ```
+
+`node tools/villagers.cjs [--gates] [--ref <git ref>]` writes the villager sheets. It does not copy the outfits kit:
+it reads `docs/art/rigs/villager-outfits-kit/outfits.json` from disk when that folder is there, and otherwise from
+git (`origin/claude/new-session-3xrhmo-outfits` by default; the sheets here were made from commit `3fb61460`). The
+kit's extra outfit colours are registered in memory only. When the kit changes (a villager added, an outfit
+changed), run it again; a villager with no row in `data/villagers.proposal.json` is drawn `regular`, `plain`.
+`--gates` runs rig 12's checks on every villager as proposed (about six minutes): 701 / 703; the two that fail
+(Basil and Orrin Vale, one pixel of see-through at the neck with the head turned to a limit) fail the same way
+with the outfit and no proposal.
 
 Run the sheets before `--write`, because the sums cover the renders. The golden suite takes about eight minutes.
 

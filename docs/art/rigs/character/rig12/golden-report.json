@@ -5,7 +5,7 @@
  "derivedFromRigSha256": "359042b511888d91f52cc523bb404a56b56ebbac21f79453bf81dfc2a9ad1680",
  "posesDerivedFromRigSha256": "9a76af4f877a7d42f2ff0c6db52678b6e8a2f953f3d73bf2e427c57158c04a78",
  "checksSha256": "f2c08afe2d965512719131e65df63f05a96c4bc53e84be16a92f869fa471734d",
- "proposalSha256": "2c3aedbd6478f96a2718e96821977d35add53e7effb5d6c579c422a3bf8f75cc",
+ "proposalSha256": "b1ea2379f92b03b19a0583ea4e75f07a87ee9c1fde3ea117eb1158ecf6fcb88e",
  "authoring": "CharacterIso12.CHECKS run to the end on every CAST build as it is (asShipped) and with data/people.proposal.json laid over it (asProposed). tools/check.cjs.",
  "summary": {
   "builds": 30,
