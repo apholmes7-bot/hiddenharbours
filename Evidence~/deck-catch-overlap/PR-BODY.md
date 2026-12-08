@@ -1,73 +1,68 @@
 ## What & why
-A deck catch kit (`docs/art/rigs/deck-catch-kit`):
-- live lobster (eight headings, also banded), rock crab and green crab at true size on deck
-- the lobster in the player's hand, with and without the hand
-- a slatted lobster crate (empty, half, full, two high)
-- a wooden lath lobster pot (empty, with catch)
+A deck catch kit (`docs/art/rigs/deck-catch-kit`), applied with the project lead's row-by-row choices. It draws:
+- live lobster (also banded), rock crab and green crab at true size
+- the held lobster
+- a wooden lath lobster pot
 - one pot-buoy mark per fisher
 
-All in flat stepped tones, no outline, no dots, day only. That is 92 pictures and three set-piece rows (`prop.lobster_crate`, `prop.lobster_crate_stack`, `prop.lobster_pot`), one per file, each with a stable id and its identity fixture.
+All in flat stepped tones, no outline, no dots, day only.
 
-**This change overlaps pictures main already has, and the choice between them is left to the project lead.** Nothing of main's is edited, and nothing in this change is wired into gameplay data yet. Landing it alone changes no picture in the game.
+- **Taken, written over main's own files.** Where main already draws the thing, the kit's bake writes the new pixels into main's file. Each sheet keeps its size, cells and pivots, and its `.meta` and GUID are untouched, so no scene, prefab or data reference moves:
+  - `Fishing/LobsterDeck.png`, `RockCrabDeck.png`, `GreenCrabDeck.png`: the player's deck work.
+  - `Fishing/Storage/CatchItem2_lobster.png`, `CatchItem2_crab.png`: the laid catch.
+  - `Fishing/Storage/Crust2Held_lobster.png`: the held lobster, for the player and the fishers.
+  - `Fishing/PotWood.png`, `PotWoodWet.png`: the pot on deck.
+- **Taken, new files.** These have no counterpart on main:
+  - the per-heading deck catch pictures and the banded lobster
+  - the held lobster with the player's hand
+  - the eight-facing pot and its set-piece row `prop.lobster_pot`
+  - the buoy marks, including three new fishers' schemes
+- **Held back.** The new lobster crate and its two-high stack. Main's `Fishing/DeckCrate.png` stays the crate. The kit still draws them (hold list in `lib/plan.cjs`), but no picture, set-piece row or fixture for them is in `Assets/`.
+- **No change.** Totes and buckets stay main's.
 
 **Backlog item:** deck work art, catch, crates and pot buoys
 **Pillar(s) served:** P1 Sea Has Moods, P5 Cozy but with Teeth
 **Owning role:** art-pipeline
 
-## The overlaps (main on the left, this change on the right)
-`Evidence~/deck-catch-overlap/main-left-change-right-1x.png` and `...-3x.png` show one row per overlapping thing, on the dory's deck tone. The single-pixel dot counts below are pixels that differ from all eight neighbours; this change has none.
+## Sizes and pivots against main
+Every replaced sheet keeps main's size, cells and pivots exactly. What is drawn inside them differs:
+- **Deck animals:** now true size (the lobster about 0.38 m with claws), much smaller than the 48 px drawings they replace. Each picture's ground point sits on the cell pivot.
+- **Held lobster:** the grip sits on the old grip (32,16). Facings N, NE, E and SE hold the lobster head right; S, SW, W and NW hold it head left.
+- **Pot:** now the south-west view, 0.9 m long against the old 1.0 m front-on drawing. Its bottom edge sits on the old foot line (pivot 22,32), so it stands where the old pot stood. From the long side the half-round top read as a flat box, too close to a crate.
+- **Buoy marks:** they stay in their own folder. Main's `DeckGear/Buoys/<scheme>.png` are the deck-loop kit's baked sheets, pinned by its recipes and contract and used by no data, so they are not written over.
 
-1. **Catch on deck.** Main has two versions.
-   - The player's deck uses `Fishing/LobsterDeck.png`, `RockCrabDeck.png` and `GreenCrabDeck.png`: 48 px frames, keylined, cooked red, about 1.5 m on deck, 270 / 143 / 34 dots.
-   - The fishers' boats use `Fishing/Storage/CatchItem2_lobster.png` and `CatchItem2_crab.png`: true size, a few dots.
-   - This change: true size, live olive, eight headings for the lobster and four for the crabs, no dots.
-2. **Lobster crate.**
-   - Main: `Fishing/DeckCrate.png`, lid on, lighter new wood, 0.72 x 0.56 x 0.40 m, eight turntable facings, 40 dots. It is wired on all four pot days.
-   - This change: open top, empty / half / full, two high, greyer weathered wood, 0.9 x 0.6 x 0.35 m. Its diagonal facings step depth 2:1, about a fifth shallower than main's turntable.
-3. **Totes, buckets and crates.**
-   - Main: totes (`Storage/Tote_*`), buckets (`Storage/Bucket_tote_*`) and a generic `Sprites/Crate.png`.
-   - This change draws no tote or bucket. Its crate is for lobster (the catch seen through the slats), which keeps to the standing rule: crate for lobster and crab, tote for clams, mussels and oysters.
-   - The overlap is only crate against crate (row 2).
-4. **Pot buoys and floats.**
-   - Main: the deck-loop buoys `Sprites/DeckGear/Buoys/<scheme>.png` (eight facings each, 16 dots each), `Fishing/LobsterBuoys.png` (keylined) and `Fishing/PotFloats.png` (the floats on the water).
-   - This change: one mark per fisher, one facing, in the deck-loop buoy's cell. Seven schemes are kept, SideDragger is recoloured off the player's colours, and three are new: StPetersRose, ChiassonPurple, SamsonLime. There is also a Player mark for comparison.
-   - This change draws no float on the water, so the "pot floats drawn 2x" rule is untouched.
-
-Two more overlaps that are not in the four named:
-
-5. **Lobster pot.**
-   - Main: `Fishing/PotWood.png`, in use, front-on, keylined, 13 dots. Also `Sprites/DeckGear/Traps/wood.png`: eight facings, 342 dots, used by no data.
-   - This change: eight facings, flat, no dots.
-6. **Lobster in hand.**
-   - Main: `Storage/Crust2Held_lobster.png`, the fishers' held catch, 7 dots.
-   - This change: the lobster in the player's hand, left and right, plus bare-grip versions for any carrier.
-
-## What is new, with no overlap
-- **The banded lobster** and the **three new fishers' buoy marks** (and the Player mark). Main has no picture for any of them.
-- **The lobster pot** is in practice also free to land. Main's pot in use is keylined, and its eight-facing one is dotted and used by no data, so landing this pot replaces nothing until `LobsterTrap.asset` is pointed at it.
-- The open crate states and the two-high stack are new as *states*, but they are a second crate style. They only make sense if the lead keeps this change's crate.
-
-**Can it be split? Yes, by the kit's own plan.** Every picture, Def and check comes from the one list in `lib/plan.cjs`. Removing a group from that list and re-running `bake.cjs` and `check-kit.cjs` yields a smaller, self-consistent kit. A natural split:
-- **(A) now:** lobster pot, buoy marks, banded lobster.
-- **(B) after the lead chooses:** deck lobster and crabs, the held lobster, and the crates.
-
-I did not make the split, because the lead has not chosen yet.
+## For a later art pass: the crate
+To come back as the open, half, full and two-high states of main's crate, the held crate has to be redrawn at main's size: 0.72 x 0.56 x 0.40 m instead of 0.9 x 0.6 x 0.35 m, with main's lid line, lighter wood and eight true 40 degree turntable facings instead of the squashed 2:1 diagonals. Then it reads as main's crate opened and can return as the wharf set pieces `prop.lobster_crate` and `prop.lobster_crate_stack`.
 
 ## How I tested
-- Merged with main: no conflicts. Every file in the change is new. No scene or prefab is touched. PNGs are LFS, and every file has its `.meta`.
-- `node docs/art/rigs/deck-catch-kit/checks/check-kit.cjs`: 2599 checks, 0 failed. On a fresh Windows checkout it first shows 17 rows failing on CRLF line endings only. After the bake re-writes the text at LF they pass, and `git` sees no change.
-- `node docs/art/rigs/deck-catch-kit/bake.cjs`: byte-identical. The kit is reproducible.
-- An independent dot count: 0 in all 92 pictures. The ids `prop.lobster_crate`, `prop.lobster_crate_stack` and `prop.lobster_pot` are not used anywhere on main.
-- Not verified: no EditMode tests were run locally (identity fixtures, set-piece content tests). CI runs them.
+- Merged with main: no conflicts.
+- `node docs/art/rigs/deck-catch-kit/checks/check-kit.cjs`: 1657 checks, 0 failed (60 pictures). The check re-runs the bake and holds every written file to it byte for byte, the eight replaced sheets included.
+- `bake.cjs` is reproducible.
+- `review/contact-sheet.cjs` still draws the held crate, and its picture is unchanged.
+- The replaced sheets' `.meta` files are byte-identical to main's. The tests that read these sheets check cell size, count and pivot, which are unchanged:
+  - `TrapKitArtTests`
+  - `CatchStorageSheetSliceTests`
+  - `CatchItemLibraryPass2Tests`
+- An independent dot count finds 0 single-pixel dots in all 60 pictures and all 8 replaced sheets.
+- The word "bucket" is used throughout; the other word does not appear anywhere in the kit.
+- Pictures:
+  - `Evidence~/deck-catch-overlap/today-vs-new-1x.png` and `...-3x.png`: just what changes, today on the left, new on the right.
+  - `main-left-change-right-1x.png` and `...-3x.png`: the comparison the choices were made from.
+- **Not run:** content validation, the tests that touch these sprites, and the full EditMode suite. They need an editor, and three were already running on the machine (the limit). They are owed before merge, from CI or a freed editor.
 
 ## Definition of Done (check all; see coordination.md §3)
-- [ ] Meets the backlog item's acceptance criteria (waits on the lead's choice for rows 1, 2, 4 and 6)
+- [x] Meets the backlog item's acceptance criteria (the lead's choices applied)
 - [x] Obeys the ten project rules
-- [ ] Tests pass locally (kit checks pass; EditMode left to CI)
-- [ ] If `Data/` changed: content-validation test passes (left to CI)
+- [ ] Tests pass locally (kit checks pass; EditMode not run, see above)
+- [ ] If `Data/` changed: content-validation test passes (not run, see above)
 - [x] No stray files (`Library/`, builds, secrets); new binaries are LFS-tracked
-- [x] Docs updated in this PR (kit README, which already lists these duplicates)
-- [x] Leaves a working, playable build
+- [x] Docs updated in this PR (kit README: the decisions, the replacements, the hold)
+- [x] Leaves a working, playable build (no reference moves; EditMode owed)
 
 ## Notes for reviewers
-For the project lead to choose, row by row, from the side-by-side picture. The kit README's "Duplicates on main" and "Changes owed" sections list the data wiring each choice needs (deck rules, pot-day float colours, boat-owner buoy schemes).
+What reads wrong, or differently, in the pictures:
+- **Deck animals:** the six crawl frames all hold one still picture (the kit draws no crawl cycle), so keepers on deck no longer crawl. Rear and defend show the head-on view instead of a raised-claw pose, so the nip beat loses its claws-up picture.
+- **Green crab:** at true size it is a 5 x 4 px fleck on deck.
+- **Wet pot:** it differs from the dry one only by a little olive inside. The old wet pot showed weed and drips.
+- **Held lobster:** it is one side-on picture per side (left or right), not eight views.
+- **Editor bakers:** two editor bakers still write the old pictures: `CoastSpeciesBaker` (`GreenCrabDeck.png`) and `CatchPass2StorageBaker` (the laid and held sheets). Running either would put the old pictures back; the kit's check would then fail and catch it.

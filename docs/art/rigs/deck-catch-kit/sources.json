@@ -23,7 +23,7 @@
     },
     {
       "path": "docs/art/rigs/deck-catch-kit/lib/plan.cjs",
-      "sha256Lf": "5ff0b27a1dcb06d022d0e7503e95ea58217fd7043d2c12876675c67dd59b0483"
+      "sha256Lf": "cc194d63126a3396f0fc3a681ab13697f52acd373f580a092b38b92ea5782261"
     },
     {
       "path": "docs/art/rigs/deck-catch-kit/lib/png.cjs",
@@ -35,7 +35,7 @@
     },
     {
       "path": "docs/art/rigs/deck-catch-kit/bake.cjs",
-      "sha256Lf": "31550c6a3c7a646c929aaa6e6d5cf9478591842d1457245ef12ef2711ea44fbd"
+      "sha256Lf": "62602a13304c3b5f9fa44021214e74de9cea2996e8bd2770e2fd784d4d5c71b8"
     }
   ],
   "pictures": {
@@ -71,38 +71,6 @@
     "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/GreenCrab_E.png": "da971d75baf4c92ef5c9c232fa76e62cf59561e4856ee5cc7d3ceeffa48adccd",
     "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/GreenCrab_S.png": "f15047928364860bb5ac2bc38e1106a4c98d17d0f09ba220d5b41a1930053a1c",
     "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/GreenCrab_W.png": "3d6da1b9932350a977339238aee99f3065cb0bd9686f4296b06d0399bd43f6c8",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterCrate_Empty_N.png": "26c2505b67725684bada51cb467b62750ad3cccd97401bd0c8275676f6247eaa",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterCrate_Empty_NW.png": "d177c1db6c3af23672b852ed25978d00d87e93a61cb282c97cd7b02c98c7c9c6",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterCrate_Empty_W.png": "aabe56c77e5eeb5a868af83e8a0a0441b31c3b056b6c87646fd1971e23501f81",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterCrate_Empty_SW.png": "713005e6034fe70bbb9f00ca508f76fabe3f1a17786ed5c480e3bed5a32c5a87",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterCrate_Empty_S.png": "26c2505b67725684bada51cb467b62750ad3cccd97401bd0c8275676f6247eaa",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterCrate_Empty_SE.png": "d177c1db6c3af23672b852ed25978d00d87e93a61cb282c97cd7b02c98c7c9c6",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterCrate_Empty_E.png": "aabe56c77e5eeb5a868af83e8a0a0441b31c3b056b6c87646fd1971e23501f81",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterCrate_Empty_NE.png": "713005e6034fe70bbb9f00ca508f76fabe3f1a17786ed5c480e3bed5a32c5a87",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterCrate_Half_N.png": "3af8ffd5fa1465d4f1bbf50721b842fb85788293ae4009b8f756541a8fa488a0",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterCrate_Half_NW.png": "02fad9823e046ff53b195ee1641019837ed3f8fd220e28ffb7631e99db2a15f0",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterCrate_Half_W.png": "faad553599c52852e280a6cdac50969171660ed7a007fdb77f700e1f60785bd8",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterCrate_Half_SW.png": "c531d330c13082d0ce2db50fa2465f9fc8796fcf203181589c7b3af3078464c1",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterCrate_Half_S.png": "728b98142e169be6972476ae419bf1d092cfdf6730c662416621972ad0c16984",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterCrate_Half_SE.png": "e57f06f0bdc79bd960ccec7b9fb9997221018c1c8109e72207f85c561c09442d",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterCrate_Half_E.png": "2fd6c480dd47be2ad61f21d418974b21aa20c3d66f384dd3c3875de8409aae4b",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterCrate_Half_NE.png": "09611836a6020bbcef26a36c465ba4b005b7520954632a90a41530f8ab8b8f31",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterCrate_Full_N.png": "0b9d2f77246a91e0ea30150c59846e35fd6fb3aabed7201e5b7ce574e5b440fe",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterCrate_Full_NW.png": "575a5d8b2695b650114f67fcdec75159a329cfa3b5abc5167deba08b4b095949",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterCrate_Full_W.png": "7d7a2771c68b63bfc36a1f2631ad7226cf9819e6927770baa5cd80fb0e497bcd",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterCrate_Full_SW.png": "b60351fcf8bb6fe8a8fdc0a8edaadea3a022b2d0ef25a744e237f3f44c1e630d",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterCrate_Full_S.png": "de7dad63c5f9b3d3b92e4bf72596948b607a7634d7e49aae088a4887b0bcd1e6",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterCrate_Full_SE.png": "51f409f1aa14208ad906bd302e1c3565721372b55fdc8a26aa0b0c965c04f58e",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterCrate_Full_E.png": "4314e277dfbec8eb12f0c4fad75c645088fcaeb8b87c6bd1c8c698f66562cd98",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterCrate_Full_NE.png": "8bb4715eb5a5bb63fe6e91eab7f1afb12eeb2cd6a33fcab9f9cf4c71ebcfc1fd",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterCrateStack_N.png": "91434237bbf854db2980c0888d62e817a1b783a80588a4252fac197d786e1f6b",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterCrateStack_NW.png": "dbb7242f7d318a89391ab8d3dc4ce7827f4633309ba34f5fb863c901d8a57755",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterCrateStack_W.png": "eeac0ddaa5cd6ccb34eb5e05959e3ee1cd87465c3016f23358c6e1494eebf515",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterCrateStack_SW.png": "577c6a6facf2b97612dbc37512bc16b86493854b0a019cfc1936b0dd00e08ca1",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterCrateStack_S.png": "4b4e937bcdf37a269bd9b35a37d7c3fd46d0ef82be6f352e4cf080abdb7d11b3",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterCrateStack_SE.png": "65c3a6930aab140cf71fa0d538f3e574ff4aaaa99d276259fd36798412dcff11",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterCrateStack_E.png": "e0aca79dd10c39da197330ec1a4e8c48706d96ee61758f9db560115196330791",
-    "Assets/_Project/Art/Sprites/DeckGear/DeckCatch/LobsterCrateStack_NE.png": "c103c3b63a563ce8de2e2ec5722882645ff0230941fd2407d69ddeeff06910e6",
     "Assets/_Project/Art/Sprites/DeckGear/LobsterPot/LobsterPot_Empty_N.png": "0bc91ea2580f8b4ba674327635e434d826f7458e7237dd35f76d8a86cbd5f649",
     "Assets/_Project/Art/Sprites/DeckGear/LobsterPot/LobsterPot_Empty_NW.png": "6aa38b9d4e0e778b1756078c7b2b88498cfa58b6b69ba38cfbe1ebff59a48ee1",
     "Assets/_Project/Art/Sprites/DeckGear/LobsterPot/LobsterPot_Empty_W.png": "f8529702602b25d375e5f19159562dd6182d7ddc855eb9727fc9cd561419d592",
@@ -131,5 +99,15 @@
     "Assets/_Project/Art/Sprites/DeckGear/Buoys/Marks/BuoyMark_SamsonLime.png": "2853f7d19c70d52ef9e60f552b02f063dfaecebfa2d9e5f72a8eeb2439b97ac3",
     "Assets/_Project/Art/Sprites/DeckGear/Buoys/Marks/BuoyMark_ChiassonPurple.png": "8b87cf201f104bbc9d8fde54da77b1cc792ede0ca169089132caf92ad67f7bbc",
     "Assets/_Project/Art/Sprites/DeckGear/Buoys/Marks/BuoyMark_Player.png": "c97c5db069fa43e31d553c7248489014135fa8b3266c4469ba567062e1178fa0"
+  },
+  "replaces": {
+    "Assets/_Project/Art/Fishing/LobsterDeck.png": "77b8b634416b7ae14111344e3c50aa50b48e7e13f0c3b2f7c7d2273d869a4b7e",
+    "Assets/_Project/Art/Fishing/RockCrabDeck.png": "1c27cca1ab33bc6102cd696dcd7e85c29c30bce5776a317732823c678e0b02fd",
+    "Assets/_Project/Art/Fishing/GreenCrabDeck.png": "7e34c40592da8c6eaf534f8697c88bab474ba27fefce940a2df88b282ea31218",
+    "Assets/_Project/Art/Fishing/Storage/CatchItem2_lobster.png": "a67eaac8ec44409fcf4db944c74c5e342caebf608df117e377a3038d63d68878",
+    "Assets/_Project/Art/Fishing/Storage/CatchItem2_crab.png": "dcb1976ab0d621fc5dd1447fcb07915921a7bd6789336e230e501d5284c083ce",
+    "Assets/_Project/Art/Fishing/Storage/Crust2Held_lobster.png": "749748110c80f772fbfd36a0105b437b464ccb13e65e555ef051cf4150abe861",
+    "Assets/_Project/Art/Fishing/PotWood.png": "357bd5b7a2024759676a7ca2d218de71576b6f0b3f7cb53053970fffe2cf7a8f",
+    "Assets/_Project/Art/Fishing/PotWoodWet.png": "357bd5b7a2024759676a7ca2d218de71576b6f0b3f7cb53053970fffe2cf7a8f"
   }
 }

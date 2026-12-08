@@ -1,13 +1,15 @@
 'use strict';
-/* bake.cjs: re-bakes every picture of the deck-catch kit, its meta, the sidecars, the contract, the two set-piece rows and
+/* bake.cjs: re-bakes every picture of the deck-catch kit, its meta, the sidecars, the contract, the set-piece row and
    their identity fixtures, and sources.json, byte for byte.
      node docs/art/rigs/deck-catch-kit/bake.cjs
    Node 18+, built-ins only. Writes:
-     Assets/_Project/Art/Sprites/DeckGear/DeckCatch/<Name>.png (+ .meta)   lobsters, crabs, crates; pivot = the ground point
+     Assets/_Project/Art/Sprites/DeckGear/DeckCatch/<Name>.png (+ .meta)   lobsters and crabs; pivot = the ground point
+     the pixels (only) of main's sheets the kit replaces, plan.cjs REPLACE: Fishing/LobsterDeck, RockCrabDeck, GreenCrabDeck,
+       Storage/CatchItem2_lobster, CatchItem2_crab, Crust2Held_lobster, PotWood, PotWoodWet (their .meta is never written)
      Assets/_Project/Art/Sprites/DeckGear/Buoys/Marks/BuoyMark_<Scheme>.png (+ .meta)
      Assets/_Project/Art/Sprites/DeckGear/LobsterPot/LobsterPot_<Empty|Catch>_<face>.png (+ .meta)
      Assets/_Project/Art/Sprites/DeckGear/DeckCatch/deckCatchKit.contract.json (+ .meta)   every picture's size, pivot, metres
-     Assets/_Project/Data/SetPieces/SetPiece_lobsterCrate.asset, SetPiece_lobsterCrateStack.asset, SetPiece_lobsterPot.asset (+ .meta)
+     Assets/_Project/Data/SetPieces/SetPiece_lobsterPot.asset (+ .meta)   (the crate and its stack are held: plan.cjs HOLD)
      Assets/Tests/EditMode/Fixtures/DefIdentityAdditions/<guid>.json (+ .meta)   one per new set-piece row
      docs/art/rigs/deck-catch-kit/gameplay/<piece>.gameplay.json, sources.json
    A meta that exists keeps its GUID and sprite ids; a new one takes ids derived from its path, so a bake from nothing is
@@ -35,6 +37,26 @@ function bakePictures(plan) {
     const meta = M.spriteMeta(M.readOr(abs(rel) + '.meta'), pic.name, im.w, im.h, im.px / im.w, (im.h - im.py) / im.h);
     write(rel + '.meta', meta);
     out.set(pic.name, { im, rel, sha: PNG.sha(im.rgba), guid: M.guidOf(meta), fileID: M.internalIdOf(meta) });
+  }
+  return out;
+}
+
+// main's sheets this kit replaces (plan.cjs REPLACE): the pixels only, at main's path and size; the .meta is never written
+function bakeReplacements(baked) {
+  const out = new Map();
+  for (const r of P.REPLACE) {
+    const rgba = new Uint8Array(r.w * r.h * 4);
+    for (const c of r.cells) {
+      const b = baked.get(c.pic); if (!b) throw new Error('REPLACE ' + r.path + ': no picture ' + c.pic);
+      const im = b.im, ox = c.x + c.px - (c.anchor === 'foot' ? Math.round(im.w / 2) : im.px), oy = c.y + c.py - (c.anchor === 'foot' ? im.h : im.py);
+      if (ox < c.x || oy < c.y || ox + im.w > c.x + c.w || oy + im.h > c.y + c.h) throw new Error('REPLACE ' + r.path + ': ' + c.pic + ' does not fit its cell');
+      for (let y = 0; y < im.h; y++) for (let x = 0; x < im.w; x++) {
+        const s = (y * im.w + x) * 4; if (!im.rgba[s + 3]) continue;
+        rgba.set(im.rgba.subarray(s, s + 4), ((oy + y) * r.w + ox + x) * 4);
+      }
+    }
+    write(r.path, PNG.encode(r.w, r.h, rgba));
+    out.set(r.path, PNG.sha(rgba));
   }
   return out;
 }
@@ -127,7 +149,7 @@ function build() {
   OUT = new Map();
   const ctx = P.load(), plan = P.plan(ctx);
   folderMetas();
-  const baked = bakePictures(plan), sides = {};
+  const baked = bakePictures(plan), replaced = bakeReplacements(baked), sides = {};
   for (const piece of plan.pieces) {
     sides[piece.key] = sidecar(piece, baked, ctx);
     write('docs/art/rigs/deck-catch-kit/gameplay/' + piece.key + '.gameplay.json', JSON.stringify(sides[piece.key], null, 2) + '\n');
@@ -149,7 +171,8 @@ function build() {
 
   const sources = { note: 'sha256 of every script the bake runs (LF text) and of every picture’s raw RGBA pixels. check-kit.cjs holds the bake to these.',
     scripts: [...P.SCRIPTS, 'lib/plan.cjs', 'lib/png.cjs', 'lib/meta.cjs', 'bake.cjs'].map((s) => ({ path: 'docs/art/rigs/deck-catch-kit/' + s, sha256Lf: shaText(path.join(P.KIT, s)) })),
-    pictures: Object.fromEntries([...baked.entries()].map(([n, b]) => [b.rel, b.sha])) };
+    pictures: Object.fromEntries([...baked.entries()].map(([n, b]) => [b.rel, b.sha])),
+    replaces: Object.fromEntries([...replaced.entries()]) };
   write('docs/art/rigs/deck-catch-kit/sources.json', JSON.stringify(sources, null, 2) + '\n');
   const out = OUT; OUT = null;
   return { out, plan, ctx, baked, sources };
@@ -162,6 +185,7 @@ function main() {
   for (const dir of P.DIRS) for (const f of fs.readdirSync(abs(dir))) {
     if (!out.has(dir + '/' + f)) { fs.unlinkSync(path.join(abs(dir), f)); console.log('REMOVED stale ' + dir + '/' + f); }
   }
+  console.log('REPLACED the pixels of ' + P.REPLACE.length + ' sheets of main (metas untouched); held, not written: ' + Object.keys(P.HOLD).join(', '));
   console.log('BAKED ' + baked.size + ' pictures, ' + plan.pieces.length + ' sidecars, 1 contract, ' + plan.pieces.filter((p) => p.kind === 'setpiece').length + ' set-piece rows (' + out.size + ' files)');
 }
 if (require.main === module) main();

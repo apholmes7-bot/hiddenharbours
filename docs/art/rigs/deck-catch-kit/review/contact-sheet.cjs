@@ -34,8 +34,8 @@ function sheet(W, H) {
 }
 
 function main() {
-  const ctx = P.load(), plan = P.plan(ctx), pics = new Map();
-  for (const p of plan.pictures) { const im = PNG.decode(fs.readFileSync(path.join(P.ROOT, p.folder, p.name + '.png'))), r = p.draw(); im.px = r.px; im.py = r.py; pics.set(p.name, Object.assign({}, p, { im })); }
+  const ctx = P.load(), plan = P.plan(ctx, { withHeld: true }), pics = new Map();
+  for (const p of plan.pictures) { const f = path.join(P.ROOT, p.folder, p.name + '.png'), r = p.draw(), im = fs.existsSync(f) ? PNG.decode(fs.readFileSync(f)) : r; im.px = r.px; im.py = r.py; pics.set(p.name, Object.assign({}, p, { im })); }   // a held piece (plan.cjs HOLD) has no file: its drawing
   const byPiece = (key, filter) => plan.pieces.find((q) => q.key === key).pictures.filter(filter || (() => true)).map((p) => pics.get(p.name));
   // the rows of each band: [label, pictures]
   const rows = [

@@ -26,7 +26,7 @@ const FACE = ['N', 'NW', 'W', 'SW', 'S', 'SE', 'E', 'NE'];
 const CAMERA_SEES = (f) => /^(N|NE|NW)$/.test(f) ? 'its back' : /^(E|W)$/.test(f) ? 'the show face, edge-on or at a diagonal' : 'the show face';
 const BEARING = { N: 0, NE: 45, E: 90, SE: 135, S: 180, SW: 225, W: 270, NW: 315 };
 
-function plan(ctx) {
+function plan(ctx, opts) {
   const DC = ctx.DeckCatch, LC = ctx.LobsterCrate, LP = ctx.LobsterPot, BM = ctx.BuoyMarks, pictures = [], pieces = [];
   const add = (piece, pic) => { pic.piece = piece.key; pictures.push(pic); piece.pictures.push(pic); };
 
@@ -73,6 +73,40 @@ function plan(ctx) {
   pieces.push(marks);
   for (const k of Object.keys(BM.SCHEMES)) add(marks, { folder: MARKS_DIR, name: 'BuoyMark_' + k, heading: '-', scheme: k, draw: () => BM.render(k) });
 
-  return { pictures, pieces };
+  if (opts && opts.withHeld) return { pictures, pieces, held: [] };
+  return { pictures: pictures.filter((p) => !HOLD[p.piece]), pieces: pieces.filter((p) => !HOLD[p.key]), held: pieces.filter((p) => HOLD[p.key]) };
 }
-module.exports = { KIT, ROOT, SCRIPTS, CATCH_DIR, MARKS_DIR, POT_DIR, DIRS, SETPIECE_DIR, FIXTURE_DIR, PPM, FACE, CAMERA_SEES, BEARING, lf, load, plan };
+
+/* HOLD: pieces the kit still draws (plan(ctx, { withHeld: true }), the review sheet) but does not write to Assets. Main keeps its
+   own lobster crate, Assets/_Project/Art/Fishing/DeckCrate.png (deck-crate-kit/deckCrateRig.js), wired on every pot day. */
+const HOLD = {
+  lobster_crate: 'main keeps Fishing/DeckCrate.png; this crate would first need resizing to it (0.72 x 0.56 x 0.40 m, lid on)',
+  lobster_crate_stack: 'the two-high stack of the held crate',
+};
+
+/* REPLACE: main's pictures this kit's art replaces, at main's own paths. Only the pixels are written: each sheet keeps its
+   size, and its .meta (GUID, sprite ids, rects, pivots) is never touched, so every reference to it stays. A cell is filled
+   with one kit picture placed so its pivot lands on the cell's pivot (top-left pixel edges), or with anchor 'foot' so its
+   bottom edge sits on the pivot line, centred on the pivot column (the old pot's pivot is its front foot). The pot on deck is the
+   south-west view: from the long side (S) the half-round top reads as a flat-topped box, much like a crate. */
+const row = (n, w, h, px, py, names, anchor) => names.slice(0, n).map((pic, i) => ({ x: i * w, y: 0, w, h, px, py, pic, anchor }));
+const HELD_BY_FACING = ['R', 'R', 'R', 'R', 'L', 'L', 'L', 'L'];   // facing index clockwise from north: east half head right, south and west half head left
+const REPLACE = [
+  { path: 'Assets/_Project/Art/Fishing/LobsterDeck.png', w: 384, h: 48, use: 'PotDeckWork.asset lobster rules: crawl frames 0-5, rear 6, defend 7',
+    cells: row(8, 48, 48, 24, 24, ['Lobster_W', 'Lobster_W', 'Lobster_W', 'Lobster_W', 'Lobster_W', 'Lobster_W', 'Lobster_S', 'Lobster_S']) },
+  { path: 'Assets/_Project/Art/Fishing/RockCrabDeck.png', w: 384, h: 48, use: 'PotDeckWork.asset rock crab rules: crawl 0-5, rear 6, defend 7',
+    cells: row(8, 48, 48, 24, 24, Array(8).fill('RockCrab_S')) },
+  { path: 'Assets/_Project/Art/Fishing/GreenCrabDeck.png', w: 384, h: 48, use: 'PotDeckWork.asset green crab rules: crawl 0-5, rear 6, defend 7',
+    cells: row(8, 48, 48, 24, 24, Array(8).fill('GreenCrab_S')) },
+  { path: 'Assets/_Project/Art/Fishing/Storage/CatchItem2_lobster.png', w: 256, h: 64, use: 'CatchItemLibrary laid lobster, four lay variants',
+    cells: row(4, 64, 64, 32, 40, ['Lobster_W', 'Lobster_SW', 'Lobster_E', 'Lobster_NW']) },
+  { path: 'Assets/_Project/Art/Fishing/Storage/CatchItem2_crab.png', w: 256, h: 64, use: 'CatchItemLibrary laid crab, four lay variants',
+    cells: row(4, 64, 64, 32, 40, ['RockCrab_N', 'RockCrab_E', 'RockCrab_S', 'RockCrab_W']) },
+  { path: 'Assets/_Project/Art/Fishing/Storage/Crust2Held_lobster.png', w: 128, h: 512, use: 'CatchItemLibrary held lobster: eight facing rows x two frames, the carrier’s own hand',
+    cells: [0, 1, 2, 3, 4, 5, 6, 7].flatMap((d) => [0, 1].map((f) => ({ x: f * 64, y: d * 64, w: 64, h: 64, px: 32, py: 16, pic: 'LobsterHeldBare_' + HELD_BY_FACING[d] }))) },
+  { path: 'Assets/_Project/Art/Fishing/PotWood.png', w: 44, h: 36, use: 'LobsterTrap.asset TrapSprite (the pot on deck, dry)',
+    cells: [{ x: 0, y: 0, w: 44, h: 36, px: 22, py: 32, pic: 'LobsterPot_Empty_SW', anchor: 'foot' }] },
+  { path: 'Assets/_Project/Art/Fishing/PotWoodWet.png', w: 44, h: 36, use: 'LobsterTrap.asset TrapSpriteWet (the pot while it holds animals)',
+    cells: [{ x: 0, y: 0, w: 44, h: 36, px: 22, py: 32, pic: 'LobsterPot_Catch_SW', anchor: 'foot' }] },
+];
+module.exports = { KIT, ROOT, SCRIPTS, CATCH_DIR, MARKS_DIR, POT_DIR, DIRS, SETPIECE_DIR, FIXTURE_DIR, PPM, FACE, CAMERA_SEES, BEARING, HOLD, REPLACE, lf, load, plan };

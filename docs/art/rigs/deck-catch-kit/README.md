@@ -10,6 +10,36 @@ the four straight-on facings they are the true 40 degree view. On the four diago
 2:1 (half a pixel of depth per pixel across, instead of sin 40 = 0.643) so every edge, slat and lath runs in even steps of
 two pixels; heights are unchanged, so the diagonal pictures are about a fifth shallower than a true 40 degree view.
 
+## Decided: what this kit writes over main, and what it holds back
+
+The choices between this kit and main's own pictures (see "Duplicates on main" below) are made, and the bake applies them:
+
+- **Taken:** the deck lobster and crabs, the held lobster, the pot and the buoy marks. Where main already draws the thing,
+  the bake writes this kit's pixels into **main's own file** (`REPLACE` in `lib/plan.cjs`). The sheet keeps its size and its
+  `.meta` (GUID, sprite ids, rects, pivots) is never written, so every reference to it stays put:
+
+  | Main's file | Used by | Filled with |
+  |---|---|---|
+  | `Fishing/LobsterDeck.png` (8 cells 48 x 48, pivot 24,24) | `PotDeckWork.asset` lobster rules: crawl 0-5, rear 6, defend 7 | `Lobster_W` in the six crawl cells, `Lobster_S` for rear and defend |
+  | `Fishing/RockCrabDeck.png`, `GreenCrabDeck.png` (same cells) | the crab rules | `RockCrab_S` / `GreenCrab_S` in every cell |
+  | `Fishing/Storage/CatchItem2_lobster.png` (4 cells 64 x 64, pivot 32,40) | `CatchItemLibrary` laid lobster, four lay variants | `Lobster_W`, `_SW`, `_E`, `_NW` |
+  | `Fishing/Storage/CatchItem2_crab.png` (same cells) | laid crab | `RockCrab_N`, `_E`, `_S`, `_W` |
+  | `Fishing/Storage/Crust2Held_lobster.png` (8 facing rows x 2 frames, 64 x 64, grip 32,16) | the held lobster, player and fishers | `LobsterHeldBare_R` for facings N, NE, E, SE; `_L` for S, SW, W, NW (the carrier's own hand) |
+  | `Fishing/PotWood.png`, `PotWoodWet.png` (44 x 36, pivot 22,32 = the front foot) | `LobsterTrap.asset` TrapSprite / TrapSpriteWet | `LobsterPot_Empty_SW` / `LobsterPot_Catch_SW`, bottom edge on the old foot line |
+
+  The pictures are true size, so the deck animals are far smaller than the 48 px drawings they replace. The crawl cells all
+  hold one still picture (this kit draws no crawl cycle), and rear and defend show the head-on view (no raised-claw pose).
+  The buoy marks stay in their own folder: main's `DeckGear/Buoys/<scheme>.png` are the deck-loop kit's baked sheets, pinned by
+  its recipes and contract and used by no data, so they are not written over here.
+- **Held back, main kept:** the lobster crate and its two-high stack (`HOLD` in `lib/plan.cjs`). The kit still draws them
+  (`plan(ctx, { withHeld: true })`, the review sheet) but writes no picture, set-piece row or fixture for them; main's
+  `Fishing/DeckCrate.png` stays the crate.
+  *For a later art pass:* to come back as the open, half, full and two-high states of main's crate, this crate has to be
+  redrawn at main's size, 0.72 x 0.56 x 0.40 m instead of 0.9 x 0.6 x 0.35 m, with main's lid line, lighter wood and eight true
+  40 degree turntable facings (not the 2:1 diagonals). Then it reads as main's crate opened, and can return as the wharf set
+  pieces `prop.lobster_crate` and `prop.lobster_crate_stack`.
+- **No change:** totes and buckets stay main's.
+
 ## Run it
 
 Node 18 or later, built-ins only, from the repo root:
@@ -48,8 +78,8 @@ the piece's ground point.
 | Held lobster, no hand (`lobster_held_bare`, `lobster_held_bare_banded`) | `LobsterHeldBare_<L R>`, `LobsterHeldBareBanded_<L R>` | 10 x 8 px | the grip (5,2), for any carrier's own hand |
 | Rock crab (`rock_crab`) | `RockCrab_<N E S W>` | carapace 0.13 m; 8 x 5 px (N/S, legs spread), 6 x 5 px (E/W) | the middle of its footprint: (4,3) N/S, (3,3) E/W |
 | Green crab (`green_crab`) | `GreenCrab_<N E S W>` | carapace 0.08 m; 5 x 4 px (N/S), 4 x 4 px (E/W) | (3,2) N/S, (2,2) E/W |
-| Lobster crate (`prop.lobster_crate`) | `LobsterCrate_<Empty Half Full>_<face>`, eight faces each | 0.9 x 0.6 x 0.35 m; 28 x 21 px long side on (N, S), 20 x 27 px end on (W, E), 34 x 25 px diagonal | the ground under the middle: (14,15), (10,18), (17,17). Anchor `top` at z 0.35 m |
-| Lobster crates, two high (`prop.lobster_crate_stack`) | `LobsterCrateStack_<face>` | 0.9 x 0.6 x 0.70 m; 28 x 29, 20 x 35, 34 x 34 px | the ground under the lower crate: (14,23), (10,26), (17,26). Anchor `top` at z 0.70 m |
+| Lobster crate (`prop.lobster_crate`), **held: drawn, not written** | `LobsterCrate_<Empty Half Full>_<face>`, eight faces each | 0.9 x 0.6 x 0.35 m; 28 x 21 px long side on (N, S), 20 x 27 px end on (W, E), 34 x 25 px diagonal | the ground under the middle: (14,15), (10,18), (17,17). Anchor `top` at z 0.35 m |
+| Lobster crates, two high (`prop.lobster_crate_stack`), **held** | `LobsterCrateStack_<face>` | 0.9 x 0.6 x 0.70 m; 28 x 29, 20 x 35, 34 x 34 px | the ground under the lower crate: (14,23), (10,26), (17,26). Anchor `top` at z 0.70 m |
 | Lobster pot (`prop.lobster_pot`) | `DeckGear/LobsterPot/LobsterPot_<Empty Catch>_<face>`, eight faces each | 0.9 x 0.55 x 0.40 m, half-round bow-top; 28 x 18 px long side on, 18 x 28 px end on, 32 x 23 px diagonal | the ground under the middle: (14,12), (9,19), (16,15). Anchor `top` at z 0.40 m |
 | Pot buoy marks (`buoy_marks`) | `DeckGear/Buoys/Marks/BuoyMark_<scheme>` | 10 x 32 px, the deck-loop buoy's own cell | (5,30) under the keel toggle, the deck-loop buoy's own pivot |
 
@@ -84,7 +114,7 @@ pot's place on the deck. (The deck-loop kit's `trapIsoRig.js` also bakes an eigh
 `Assets/_Project/Art/Sprites/DeckGear/Traps/wood.png`, in flat tones since main's flat pass, still with many one-pixel
 dots; no data uses it. See "Duplicates on main" below.)
 
-To swap in (gameplay data, not done here): `TrapSprite` -> `LobsterPot_Empty_S`, `TrapSpriteWet` (the pot while it holds
+Applied by pixels instead (see "Decided" at the top): PotWood and PotWoodWet now hold the south-west view, its foot on the old foot line, so no data changes. The earlier data swap read: `TrapSprite` -> `LobsterPot_Empty_S`, `TrapSpriteWet` (the pot while it holds
 animals) -> `LobsterPot_Catch_S`. Same scale (32 px/m) and the same half-round lath build; the new pivot is the ground
 under the middle of the pot (the point `PotWorldPos` names, and the deck-loop TrapIso convention), so the art sits about
 0.18 m further up the deck on screen than the old front-foot pivot put it. A placed pot (wharf, stacks) uses the
@@ -92,7 +122,7 @@ under the middle of the pot (the point `PotWorldPos` names, and the deck-loop Tr
 
 ## Set-piece rows
 
-`Assets/_Project/Data/SetPieces/SetPiece_lobsterCrate.asset` (`prop.lobster_crate`, state `empty`, variants `state=half`
+The crate rows are held back (main keeps its crate); only the pot row is written. As first drafted: `Assets/_Project/Data/SetPieces/SetPiece_lobsterCrate.asset` (`prop.lobster_crate`, state `empty`, variants `state=half`
 and `state=full`), `SetPiece_lobsterCrateStack.asset` (`prop.lobster_crate_stack`) and `SetPiece_lobsterPot.asset`
 (`prop.lobster_pot`, state `empty`, variant `state=catch`), each with its identity fixture in
 `Assets/Tests/EditMode/Fixtures/DefIdentityAdditions/`. Layer raised, walk solid, mount ground, no light.
@@ -114,7 +144,7 @@ the same way). On main today:
 - The player's own deck work still draws `LobsterDeck.png` (and the two crab frames) at its native 48 px (about 1.5 m on
   the deck): `PotDeckWork.asset` is unchanged.
 
-Wiring owed (gameplay data, not done here): point the `PotDeckWork.asset` lobster, rock crab and green crab rules at
+Applied by pixels (see "Decided" at the top): the three deck sheets now hold this kit's pictures, so no rule changes. The earlier wiring note read: point the `PotDeckWork.asset` lobster, rock crab and green crab rules at
 `Lobster_*`, `RockCrab_*`, `GreenCrab_*` (or at main's laid catch, whichever the owner keeps; see "Duplicates on main").
 The NPC deck's crate and held lobster are wired to main's pictures already; nothing more is owed there.
 
@@ -171,7 +201,7 @@ Changes owed (not made here, because they are gameplay data or code, or gated by
   uses. Neither is edited.
 - Live shell colours from `docs/art/rigs/crustaceanRig2.js` (LIVE); hand tones from the character rig's fair skin.
 
-## Duplicates on main
+## Duplicates on main (decided: see the top)
 
 Main now has its own picture of four things this kit draws. Nothing of main's is edited or removed; the owner picks.
 
