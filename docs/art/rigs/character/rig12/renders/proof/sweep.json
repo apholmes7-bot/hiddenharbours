@@ -1,0 +1,52 @@
+{
+ "schema": "hidden-harbours/character-head-sweep@1",
+ "rig": "characterIsoRig12.js",
+ "revision": "12.3",
+ "checks": [
+  "look",
+  "light"
+ ],
+ "heads": {
+  "runs": 560,
+  "fails": [
+   {
+    "body": "packer",
+    "head": "round",
+    "headSize": "huge",
+    "check": "look",
+    "value": "1 px"
+   },
+   {
+    "body": "packer",
+    "head": "square",
+    "headSize": "huge",
+    "check": "look",
+    "value": "1 px"
+   },
+   {
+    "body": "packer",
+    "head": "wide",
+    "headSize": "huge",
+    "check": "look",
+    "value": "1 px"
+   },
+   {
+    "body": "packer",
+    "head": "pear",
+    "headSize": "huge",
+    "check": "look",
+    "value": "1 px"
+   }
+  ]
+ },
+ "hats": {
+  "runs": 672,
+  "fails": []
+ },
+ "summary": {
+  "heads": "the ten core bodies x 7 head shapes x 4 head sizes x 2 checks",
+  "hats": "the fisher x every hat x every head shape x every head size x 2 checks",
+  "pass": 1228,
+  "of": 1232
+ }
+}

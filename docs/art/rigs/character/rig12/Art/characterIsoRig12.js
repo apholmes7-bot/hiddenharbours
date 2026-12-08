@@ -284,12 +284,14 @@
   const SKINS = { porcelain:['#7a4a3e','#9a6353','#b8806c','#d29e88','#e6bda9','#f4dccb'], fair:['#6b4028','#8a5636','#a8724a','#c98d63','#e0a981','#f0c9a2'],
     rose:['#75402f','#96573f','#b47254','#d18f6d','#e7ae8d','#f6cfb4'], olive:['#4d3c22','#68522f','#85703f','#a28c55','#bda872','#d6c497'],
     tan:['#59331f','#754628','#936036','#b07d4a','#cc9a63','#e2b57e'], bronze:['#4a2a17','#63391f','#80502c','#9d6a3d','#b98653','#d1a271'],
-    umber:['#3a2116','#4f2f1e','#68422a','#835838','#9e7049','#b98c60'], deep:['#301c12','#45291a','#5e3a24','#7a4f31','#966843','#b08055'],
-    ebony:['#291811','#3d251a','#573424','#724530','#93583e','#b66d4c'] };   /* 12.3: a warm ramp at 10.3's darkness, tone for tone (10.3: a grey-brown, '#221a1a' to '#8e7a70'; the same luma at each step within 1), so the face parts from grey hair and black cloth by colour, not by being lighter */
+    umber:['#3a2116','#4f2f1e','#68422a','#835838','#9e7049','#b98c60'], deep:['#45291a','#5e3a24','#7a4f31','#966843','#b08055','#c89a69'],
+    ebony:['#3d251a','#573424','#724530','#93583e','#b66d4c','#d0825a'] };   /* 12.3: deep and ebony are each one step up their own ladder, in the ramp itself. 12.1 and 12.2 drew these two skins a tone up by a rule the game cannot make (it swaps whole ramps at fixed steps); these are the tones the 12.2 sheets showed. ebony is the warm ramp of 12.2 (10.3: a grey-brown, '#221a1a' to '#8e7a70'). */
   const HAIRS = { blond:['#7a5a1c','#946218','#b07d1f','#e0b13a','#f2cf6a'], sand:['#6b5636','#877049','#a68d60','#c4ab7c','#ddc79c'],
     black:['#0e1114','#171b21','#232a32','#333c46','#4a545f'], brown:['#33271b','#473627','#5e4630','#6b4f35','#8a6a48'],
     auburn:['#3d1a14','#57271c','#732f21','#8f4029','#ab5738'], ginger:['#5e2013','#7d301c','#9c4327','#b85835','#d07048'],
-    salt:['#2a2f31','#40474a','#5c656a','#7d878b','#a3adaf'], grey:['#6f7a78','#878b85','#a2a7a0','#bcc2ba','#cfd4cc'], white:['#8a908c','#a3a8a3','#bcc0ba','#d3d6cf','#dfe1db'] };
+    salt:['#2a2f31','#40474a','#5c656a','#7d878b','#a3adaf'], grey:['#6f7a78','#878b85','#a2a7a0','#bcc2ba','#cfd4cc'], white:['#8a908c','#a3a8a3','#bcc0ba','#d3d6cf','#dfe1db'],
+    /* 12.3, appended: black one step down its ladder, for near-black hair beside a deep or ebony face (the hair ramp keeps hair and face apart; 12.1 did it by moving steps) */
+    jet:['#07090b','#0e1114','#171b21','#232a32','#333c46'] };
   const OUTFITS = { teal:['#0d3f3c','#14554e','#1c7367','#2ba39a','#49b8aa'], navy:['#0e1526','#172644','#223764','#2f4c88','#4166ac'],
     oil:['#946218','#b07d1f','#cf9d24','#e0b13a','#f2cf6a'], rust:['#4a100e','#7c1a15','#a8241b','#cf3626','#e2573c'],
     slate:['#1b2429','#28353c','#374852','#485c68','#5c7280'], moss:['#20291f','#2e3a2a','#3e4d37','#4f6045','#627457'],
@@ -321,7 +323,7 @@
      eye sits on a lit tone; and hair whose lightest drawn tone is not at least `gap` (luma, 0..255) below the face's darkest drawn tone is
      taken `hairDrop` tones down its ramp, so the hair and the face stay apart. Hair lighter than the face (grey, white, blond) is left alone.
      A rule on the two ramps: no build is hand-tuned. */
-  const FACE_VALUE={ skins:['deep','ebony'], lift:1, gap:26, hairDrop:1 };
+  const FACE_VALUE={ skins:[], lift:0, gap:0, hairDrop:0, retired:'12.3: no tone shift; the lift is in the deep and ebony ramps, and near-black hair on them is the jet ramp' };
   const hex2=(c)=>[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)];
   const mixHex=(a,b,t)=>{ const A=hex2(a), B2=hex2(b); return '#'+[0,1,2].map(i=>Math.round(A[i]+(B2[i]-A[i])*t).toString(16).padStart(2,'0')).join(''); };
   const T6={ gain:2.4, bias:2.7, lo:2, hi:5 }, T5={ gain:2.4, bias:1.8, lo:1, hi:4 };
@@ -508,6 +510,11 @@
   /* 12.2: a ponytail's front hangs closer to the neck on a larger head (m per unit of head size past 1): the scaled tail stood a pixel
      off the turned head and the ground showed through the gap */
   const TAIL_IN = 0.16;
+  /* 12.3: the ear's lower edge comes up until the skull under it is within EAR_TUCK (m) of the skull at the ear's middle */
+  const EAR_TUCK = 0.006;
+  /* 12.3: every hat's shell but the hood's is HAT_EDGE (m) thicker (a thicker hood hides the brows at one facing). On the long head the flat cap's lower edge ran exactly through pixel centres at the
+     big size, and the pixel fell to the cap at E and to the hair at W (the E-is-W-mirrored check, 1 px) */
+  const HAT_EDGE = 0.0015;
   /* 12.2: with the arms folded, a forearm's stripes cross the chest's and the two rhythms fight; they are laid flat (the top's own colour) */
   /* 12.2: with the arms folded, a forearm's stripes cross the chest's and the two rhythms fight; they are laid flat (the top's own colour) */
   /* 12.2: the neck's top goes up into a larger skull (m per unit of head scale past 1), so a turned big head opens no gap behind the jaw */
@@ -518,10 +525,10 @@
   const SPECKS = { min:2, passes:2, island:3, islandGap:24, islandOf:['hair','hairD','hairL'] };
   const STANCE_CLIPS = ['idle','idleShift','idleScratch','idleHips','idleLook','idlePockets','idleSky','idleStretch','idleCap','idleBounce','stanceIn','stanceOut'];
   const HEAD_SIZES = { regular:1, large:1.14, big:1.28, huge:1.42 };   /* 12.2: huge, one step past big, for the side-by-side the owner asked for */
-  /* 12.1 A CHILD'S OWN PROPORTIONS, a build field. 'scaled' is 10.3's child (an adult scaled down, the default). 'child' applies CHILD to a
-     build whose age is child and to no other: shorter legs under a longer body, narrower shoulders, thinner limbs, arms a little longer for the body (arm: so the hands still reach the ground work the clips were made for), and the head shape
+  /* 12.3 A CHILD'S OWN PROPORTIONS, by rule: every build whose age is child has them, and no other build (12.1 made it a field; 10.3's child
+     was an adult scaled down): shorter legs under a longer body, narrower shoulders, thinner limbs, arms a little longer for the body (arm: so the hands still reach the ground work the clips were made for), and the head shape
      taken `round` of the way to the round head with fuller cheeks. Lengths stay constant in every clip. */
-  const PROPORTIONS = { scaled:null, child:{ leg:0.82, torso:1.15, arm:1.06, shoulder:0.86, limbR:0.92, round:0.6, cheek:1.07 } };
+  const PROPORTIONS = { child:{ leg:0.82, torso:1.15, arm:1.06, shoulder:0.86, limbR:0.92, round:0.6, cheek:1.07, neckLen:0.7 } };   /* neckLen (12.3): the longer body carried a longer neck with it; under 10.3's head size that left a pixel of ground between the nape and a hood's collar with the head tipped up */
   const STANCES = {
     plain:{ label:'Plain', stoop:0 },
     easy:{ label:'Easy slouch', stoop:1, shift:0.050, drop:0.014, hipRoll:5.5, free:{ out:0.034, fwd:0.010, yaw:-10 }, pitch:1.5, head:{ pitch:1, roll:-3.5 }, arms:'hang' },
@@ -532,10 +539,15 @@
     head:Object.keys(HEADS), skin:Object.keys(SKINS), hair:Object.keys(HAIRS), hairStyle:['crop','mop','bob','long','bun','ponytail','buzz','bald'],
     beard:Object.keys(BEARDS), eyes:Object.keys(EYES), eyeShape:Object.keys(EYE_SHAPES),
     garment:Object.keys(GARMENTS), outfit:Object.keys(OUTFITS), shirt:Object.keys(SHIRTS), hat:Object.keys(HATS), hatCol:Object.keys(HATCOLS), apronCol:Object.keys(APRONS), bottom:Object.keys(BOTTOMS),
-    sex:Object.keys(SEX), frame:Object.keys(FRAMES.m).concat(Object.keys(FRAMES.f).filter(k=>!FRAMES.m[k])),
-    headSize:Object.keys(HEAD_SIZES), stance:Object.keys(STANCES), proportions:Object.keys(PROPORTIONS) };
+    sex:Object.keys(SEX), frame:Object.keys(FRAMES.m).concat(Object.keys(FRAMES.f).filter(k=>!FRAMES.m[k])) };
   /* 10.1: sex and frame are the last two fields (frame is checked against the sex's own list) */
-  const FIELDS = ['shape','age','height','weight','head','skin','hair','hairStyle','beard','eyes','eyeShape','garment','outfit','shirt','hat','hatCol','apronCol','bottom','sex','frame','headSize','stance','proportions'];
+  const FIELDS = ['shape','age','height','weight','head','skin','hair','hairStyle','beard','eyes','eyeShape','garment','outfit','shirt','hat','hatCol','apronCol','bottom','sex','frame'];
+  /* 12.3 PERSON DATA, beside the build. The saved character is the twenty FIELDS above, rig 10.3's, same names and order. Head size and stance
+     are not build fields: they are a person's, carried in a separate row keyed as the build is (PERSON_FIELDS, ids in PERSON_OPTIONS, append
+     only). normBuild(build, person) takes the row; withPerson(build, person) is the same thing by name. A normalised build carries the two as
+     plain properties, outside FIELDS, so buildKey() tells two people on one build apart. RETIRED ids are never offered and never reused. */
+  const PERSON_FIELDS = ['headSize','stance'], PERSON_OPTIONS = { headSize:Object.keys(HEAD_SIZES), stance:Object.keys(STANCES) }, PERSON_DEFAULT = { headSize:'regular', stance:'plain' };
+  const RETIRED = { stance:['upright','pockets'] };
 
   /* ============================ the cast ============================ */
   const BUILDS = {
@@ -543,12 +555,12 @@
     ginny:   { label:'Ginny',      shape:0.75, age:'adult', height:0,  weight:-1, head:'heart',  skin:'rose',      hair:'ginger', hairStyle:'bob',      beard:'none',    eyes:'amber', eyeShape:'round',  garment:'overalls',  outfit:'rust',  shirt:'moss',  hat:'hood',      hatCol:'navy', apronCol:'canvas' },
     skipper: { label:'Skipper',    shape:0,    age:'elder', height:1,  weight:1,  head:'square', skin:'tan',       hair:'salt',   hairStyle:'crop',     beard:'full',    eyes:'slate', eyeShape:'lidded', garment:'oilskins',  outfit:'oil',   shirt:'navy',  hat:'souwester', hatCol:'oil',  apronCol:'canvas' },
     nan:     { label:'Nan',        shape:0.75, age:'elder', height:-1, weight:1,  head:'round',  skin:'porcelain', hair:'white',  hairStyle:'bun',      beard:'none',    eyes:'sky',   eyeShape:'lidded', garment:'skirt',     outfit:'slate', shirt:'cream', hat:'kerchief',  hatCol:'rust', apronCol:'canvas' },
-    deckboss:{ label:'Deck boss',  shape:0,    age:'adult', height:2,  weight:2,  head:'wide',   skin:'deep',      hair:'black',  hairStyle:'buzz',     beard:'mutton',  eyes:'bark',  eyeShape:'narrow', garment:'vest',      outfit:'navy',  shirt:'slate', hat:'flatcap',   hatCol:'char', apronCol:'canvas' },
+    deckboss:{ label:'Deck boss',  shape:0,    age:'adult', height:2,  weight:2,  head:'wide',   skin:'deep',      hair:'jet',  hairStyle:'buzz',     beard:'mutton',  eyes:'bark',  eyeShape:'narrow', garment:'vest',      outfit:'navy',  shirt:'slate', hat:'flatcap',   hatCol:'char', apronCol:'canvas' },
     packer:  { label:'Packer',     shape:1,    age:'adult', height:0,  weight:1,  head:'pear',   skin:'umber',     hair:'black',  hairStyle:'bun',      beard:'none',    eyes:'bark',  eyeShape:'round',  garment:'apron',     outfit:'slate', shirt:'white', hat:'kerchief',  hatCol:'teal', apronCol:'canvas' },
     cutter:  { label:'Cutter',     shape:0.75, age:'youth', height:-1, weight:-1, head:'oval',   skin:'olive',     hair:'auburn', hairStyle:'ponytail', beard:'none',    eyes:'moss',  eyeShape:'narrow', garment:'apron',     outfit:'moss',  shirt:'ochre', hat:'none',      hatCol:'oat',  apronCol:'rubber' },
     hand:    { label:'Deckhand',   shape:0.25, age:'youth', height:1,  weight:-1, head:'long',   skin:'bronze',    hair:'brown',  hairStyle:'crop',     beard:'none',    eyes:'bark',  eyeShape:'round',  garment:'workshirt', outfit:'slate', shirt:'ochre', hat:'ballcap',   hatCol:'navy', apronCol:'canvas' },
     boy:     { label:'Wharf boy',  shape:0.25, age:'child', height:0,  weight:0,  head:'round',  skin:'fair',      hair:'brown',  hairStyle:'mop',      beard:'none',    eyes:'sky',   eyeShape:'round',  garment:'sweater',   outfit:'navy',  shirt:'red',   hat:'watchcap',  hatCol:'navy', apronCol:'canvas' },
-    girl:    { label:'Wharf girl', shape:0.5,  age:'child', height:0,  weight:-1, head:'oval',   skin:'ebony',     hair:'black',  hairStyle:'long',     beard:'none',    eyes:'umber', eyeShape:'round',  garment:'workshirt', outfit:'moss',  shirt:'cream', hat:'none',      hatCol:'oat',  apronCol:'canvas' } };
+    girl:    { label:'Wharf girl', shape:0.5,  age:'child', height:0,  weight:-1, head:'oval',   skin:'ebony',     hair:'jet',  hairStyle:'long',     beard:'none',    eyes:'umber', eyeShape:'round',  garment:'workshirt', outfit:'moss',  shirt:'cream', hat:'none',      hatCol:'oat',  apronCol:'canvas' } };
   for(const k of Object.keys(BUILDS)) BUILDS[k].bottom = BUILDS[k].garment==='skirt' ? 'skirt' : 'trousers';
   /* 10.1: each preset's sex and frame */
   const SEXFRAME = { fisher:['m','average'], ginny:['f','average'], skipper:['m','stocky'], nan:['f','full'], deckboss:['m','broad'], packer:['f','pear'], cutter:['f','slender'], hand:['m','lean'], boy:['m','average'], girl:['f','average'] };
@@ -558,16 +570,16 @@
   const NPC20 = {
     harbourmaster:{ label:'Harbourmaster', sex:'m', frame:'broad', shape:0.25, age:'elder', height:1, weight:1, head:'square', skin:'tan', hair:'grey', hairStyle:'crop', beard:'vandyke', eyes:'slate', eyeShape:'lidded', garment:'peacoat', bottom:'trousers', outfit:'navy', shirt:'white', hat:'captain', hatCol:'white', apronCol:'canvas' },
     lightkeeper:{ label:'Lightkeeper', sex:'f', frame:'slender', shape:0.75, age:'elder', height:1, weight:-1, head:'long', skin:'porcelain', hair:'white', hairStyle:'bun', beard:'none', eyes:'sea', eyeShape:'narrow', garment:'greatcoat', bottom:'trousers', outfit:'slate', shirt:'cream', hat:'watchcap', hatCol:'navy', apronCol:'ochre' },
-    ferry:{ label:'Ferry captain', sex:'f', frame:'average', shape:0.75, age:'adult', height:0, weight:0, head:'oval', skin:'deep', hair:'black', hairStyle:'ponytail', beard:'none', eyes:'bark', eyeShape:'round', garment:'vest', bottom:'trousers', outfit:'navy', shirt:'white', hat:'captain', hatCol:'navy', apronCol:'canvas' },
+    ferry:{ label:'Ferry captain', sex:'f', frame:'average', shape:0.75, age:'adult', height:0, weight:0, head:'oval', skin:'deep', hair:'jet', hairStyle:'ponytail', beard:'none', eyes:'bark', eyeShape:'round', garment:'vest', bottom:'trousers', outfit:'navy', shirt:'white', hat:'captain', hatCol:'navy', apronCol:'canvas' },
     monger:{ label:'Fishmonger', sex:'m', frame:'heavy', shape:0.25, age:'adult', height:0, weight:2, head:'round', skin:'rose', hair:'ginger', hairStyle:'crop', beard:'full', eyes:'sky', eyeShape:'round', garment:'apron', bottom:'trousers', outfit:'char', shirt:'sky', hat:'flatcap', hatCol:'char', apronCol:'white' },
     mender:{ label:'Net mender', sex:'f', frame:'full', shape:0.75, age:'elder', height:-1, weight:1, head:'round', skin:'umber', hair:'grey', hairStyle:'bun', beard:'none', eyes:'umber', eyeShape:'lidded', garment:'cardigan', bottom:'longskirt', outfit:'moss', shirt:'cream', hat:'kerchief', hatCol:'rust', apronCol:'canvas' },
     boatwright:{ label:'Boatwright', sex:'m', frame:'stocky', shape:0.25, age:'adult', height:0, weight:1, head:'wide', skin:'bronze', hair:'brown', hairStyle:'mop', beard:'chinstrap', eyes:'bark', eyeShape:'narrow', garment:'singlet', bottom:'trousers', outfit:'khaki', shirt:'white', hat:'none', hatCol:'oat', apronCol:'canvas' },
     postie:{ label:'Postmistress', sex:'f', frame:'hourglass', shape:0.75, age:'adult', height:0, weight:0, head:'heart', skin:'fair', hair:'auburn', hairStyle:'bob', beard:'none', eyes:'moss', eyeShape:'round', garment:'pinafore', bottom:'trousers', outfit:'sky', shirt:'white', hat:'beret', hatCol:'navy', apronCol:'canvas' },
     grocer:{ label:'Grocer', sex:'m', frame:'heavy', shape:0.25, age:'elder', height:-1, weight:1, head:'pear', skin:'porcelain', hair:'white', hairStyle:'bald', beard:'moustache', eyes:'sky', eyeShape:'lidded', garment:'cardigan', bottom:'trousers', outfit:'wine', shirt:'white', hat:'none', hatCol:'char', apronCol:'canvas' },
-    diver:{ label:'Diver', sex:'f', frame:'average', shape:0.75, age:'youth', height:1, weight:-1, head:'oval', skin:'ebony', hair:'black', hairStyle:'buzz', beard:'none', eyes:'umber', eyeShape:'narrow', garment:'wetsuit', bottom:'trousers', outfit:'black', shirt:'white', hat:'none', hatCol:'char', apronCol:'orange' },
+    diver:{ label:'Diver', sex:'f', frame:'average', shape:0.75, age:'youth', height:1, weight:-1, head:'oval', skin:'ebony', hair:'jet', hairStyle:'buzz', beard:'none', eyes:'umber', eyeShape:'narrow', garment:'wetsuit', bottom:'trousers', outfit:'black', shirt:'white', hat:'none', hatCol:'char', apronCol:'orange' },
     lobsterman:{ label:'Lobsterman', sex:'m', frame:'lean', shape:0.25, age:'adult', height:1, weight:-1, head:'long', skin:'fair', hair:'sand', hairStyle:'crop', beard:'stubble', eyes:'sea', eyeShape:'narrow', garment:'waders', bottom:'trousers', outfit:'moss', shirt:'red', hat:'ballcap', hatCol:'teal', apronCol:'canvas' },
     cafe:{ label:'Caf\u00e9 owner', sex:'f', frame:'pear', shape:0.75, age:'adult', height:-1, weight:1, head:'round', skin:'olive', hair:'brown', hairStyle:'long', beard:'none', eyes:'amber', eyeShape:'round', garment:'breton', bottom:'skirt', outfit:'slate', shirt:'cream', hat:'none', hatCol:'oat', apronCol:'red' },
-    swimmer:{ label:'Swimmer', sex:'m', frame:'average', shape:0.25, age:'youth', height:1, weight:-1, head:'long', skin:'deep', hair:'black', hairStyle:'crop', beard:'none', eyes:'bark', eyeShape:'round', garment:'trunks', bottom:'trousers', outfit:'sky', shirt:'white', hat:'none', hatCol:'char', apronCol:'canvas' },
+    swimmer:{ label:'Swimmer', sex:'m', frame:'average', shape:0.25, age:'youth', height:1, weight:-1, head:'long', skin:'deep', hair:'jet', hairStyle:'crop', beard:'none', eyes:'bark', eyeShape:'round', garment:'trunks', bottom:'trousers', outfit:'sky', shirt:'white', hat:'none', hatCol:'char', apronCol:'canvas' },
     oldsalt:{ label:'Old salt', sex:'m', frame:'average', shape:0, age:'elder', height:0, weight:0, head:'square', skin:'ebony', hair:'white', hairStyle:'bald', beard:'long', eyes:'slate', eyeShape:'lidded', garment:'peacoat', bottom:'trousers', outfit:'char', shirt:'cream', hat:'watchcap', hatCol:'char', apronCol:'canvas' },
     lifeguard:{ label:'Lifeguard', sex:'f', frame:'slender', shape:0.75, age:'adult', height:1, weight:0, head:'oval', skin:'tan', hair:'blond', hairStyle:'ponytail', beard:'none', eyes:'sea', eyeShape:'round', garment:'swimsuit', bottom:'trousers', outfit:'rust', shirt:'white', hat:'bucket', hatCol:'white', apronCol:'canvas' },
     painter:{ label:'Painter', sex:'m', frame:'lean', shape:0.25, age:'adult', height:0, weight:-1, head:'heart', skin:'porcelain', hair:'auburn', hairStyle:'mop', beard:'goatee', eyes:'moss', eyeShape:'round', garment:'breton', bottom:'cropped', outfit:'char', shirt:'white', hat:'beret', hatCol:'black', apronCol:'navy' },
@@ -579,7 +591,7 @@
   Object.assign(BUILDS, NPC20);
   const NPCS = Object.keys(NPC20), CAST = CAST10.concat(NPCS);
   const READY = CAST.slice();
-  function normBuild(b){
+  function normBuild(b, person){
     if(typeof b==='string') b=Object.assign({ preset:b }, BUILDS[b]||{}); b=b||{};
     const D0=BUILDS.fisher, o={ label:b.label||'Custom', preset:BUILDS[b.preset] ? b.preset : null }, pick=(k)=>OPTIONS[k].indexOf(b[k])>=0 ? b[k] : D0[k];
     /* 10.1: the sex as given, else read off the shape (past the middle with no beard reads f); the frame from the sex's list, else average */
@@ -589,7 +601,9 @@
     for(const k of FIELDS.slice(4)) if(k!=='sex' && k!=='frame') o[k]=pick(k);
     o.sex=sx; o.frame=FRAMES[sx][b.frame] ? b.frame : 'average';
     if(b.name!=null) o.name=String(b.name).slice(0,16);
+    for(const k of PERSON_FIELDS){ const v=person && person[k]!=null ? person[k] : b[k]; o[k]=PERSON_OPTIONS[k].indexOf(v)>=0 ? v : PERSON_DEFAULT[k]; }
     return o; }
+  const withPerson=(b, person)=>normBuild(Object.assign({}, typeof b==='string' ? normBuild(b) : b, { preset:null }, typeof b==='string' ? { preset:b } : {}), person);
   /* 10.2: randomBuild(rnd, o) draws a build, sex first. A man never draws a skirt or a dress (GARMENTS and BOTTOMS fem); a woman may draw
      anything, men's swimwear with a top. Beards only on adult and elder men (a youth: none, stubble or a moustache), grey hair mostly on
      elders, bald only on men past youth, a hat three draws in five, swimwear one in twelve. o: { sex, age } holds either; rnd: Math.random. */
@@ -602,8 +616,8 @@
     return normBuild({ sex, frame:r(Object.keys(FRAMES[sex])), age, height:r(OPTIONS.height), weight:r(OPTIONS.weight), head:r(OPTIONS.head), skin:r(OPTIONS.skin), hair:r(hairs), hairStyle:r(styles),
       beard, eyes:r(OPTIONS.eyes), eyeShape:r(OPTIONS.eyeShape), garment, bottom:r(OPTIONS.bottom.filter(k=>sex==='f' || !BOTTOMS[k].fem)), outfit:r(OPTIONS.outfit), shirt:r(OPTIONS.shirt),
       hat: rnd()<0.4 ? 'none' : r(OPTIONS.hat.slice(1)), hatCol:r(OPTIONS.hatCol), apronCol:r(OPTIONS.apronCol) }); }
-  const buildKey=(n)=>'b:'+JSON.stringify(FIELDS.reduce((o,k)=>(o[k]=n[k],o),{}));
-  const sameBuild=(a,b)=>FIELDS.every(k=>a[k]===b[k]);
+  const buildKey=(n)=>'b:'+JSON.stringify(FIELDS.reduce((o,k)=>(o[k]=n[k],o),{}))+(PERSON_FIELDS.some(k=>n[k]!=null && n[k]!==PERSON_DEFAULT[k]) ? '|p:'+PERSON_FIELDS.map(k=>n[k]||PERSON_DEFAULT[k]).join(',') : '');
+  const sameBuild=(a,b)=>FIELDS.every(k=>a[k]===b[k]) && PERSON_FIELDS.every(k=>(a[k]||PERSON_DEFAULT[k])===(b[k]||PERSON_DEFAULT[k]));
   const HSTEP = 1/(PX*Math.cos(ELEV*DEG));
   function zmOf(D,z){ const T=D.zm; if(z<=T[0][0]) return z;
     for(let i=0;i+1<T.length;i++) if(z<=T[i+1][0]){ const a=T[i], c=T[i+1]; return a[1]+(c[1]-a[1])*(z-a[0])/(c[0]-a[0]); }
@@ -623,8 +637,8 @@
   /* proportions for every build, derived from P10 as pass 9 derived them from pass 8's Fisher. All lengths are constant in every clip. */
   function dimsOf(b){
     /* 10.1: the shape slider is read against the sex's own norm; X is the sex and frame (frameOf) */
-    const ag0=AGES[b.age]||AGES.adult, CP=(b.age==='child' && PROPORTIONS[b.proportions]) || null;
-    const ag=CP ? Object.assign({}, ag0, { leg:ag0.leg*CP.leg, torso:ag0.torso*CP.torso, shoulder:ag0.shoulder*CP.shoulder, limbR:ag0.limbR*CP.limbR }) : ag0;
+    const ag0=AGES[b.age]||AGES.adult, CP=b.age==='child' ? PROPORTIONS.child : null;
+    const ag=CP ? Object.assign({}, ag0, { leg:ag0.leg*CP.leg, torso:ag0.torso*CP.torso, shoulder:ag0.shoulder*CP.shoulder, limbR:ag0.limbR*CP.limbR, neckLen:ag0.neckLen*CP.neckLen }) : ag0;
     const HS0=HEADS[b.head]||HEADS.round, HS=CP ? { w:HS0.w.map((v,i)=>(v+(1-v)*CP.round)*(i<=2?CP.cheek:1)), chin:HS0.chin+(1-HS0.chin)*CP.round, z:HS0.z+(1-HS0.z)*CP.round, c:HS0.c+(1-HS0.c)*CP.round } : HS0;
     const s=b.shape, w=b.weight, h=b.height, s0=(SEX[b.sex]||SEX.m).shape, sf=(k)=>shapeF(k,s)/shapeF(k,s0), X=frameOf(b);
     const hK=ag.height*sf('height')*X.height; let leg=P10.leg*hK*ag.leg*X.leg, tor=P10.tor*hK*ag.torso*X.torso; leg+=0.55*h*HSTEP; tor+=0.45*h*HSTEP;
@@ -720,7 +734,7 @@
     far:{ az:21, yaw:(g)=>180+45*g, dx:(g,c,s)=>-g*c+g*(s||0) }, side:{ az:24, yaw:(g)=>180-90*g, dx:(g,c,s)=>-g*(c+1-(s||0)) } };
   const PT_UNDER = { head:1, nose:1, beard:1, face:1 }, FACE_EMPTY = { 'brows.flat':'the fringe\'s edge is the flat brow' };
   function meshOf(b, D, SK){
-    const ix=SK.ix, F=[], FG=[], GM=garmentOf(b), BB=brimBeard(b), HAT0=HATS[b.hat]||null, HAT=(HAT0 && BB) ? Object.assign({}, HAT0, { F:HAT0.F+BRIM_BEARD.brimUp*RS }) : HAT0;
+    const ix=SK.ix, F=[], FG=[], GM=garmentOf(b), BB=brimBeard(b), HAT0=HATS[b.hat]||null, HAT=HAT0 ? Object.assign({}, HAT0, { e:HAT0.e+(b.hat==='hood' ? 0 : HAT_EDGE) }, BB ? { F:HAT0.F+BRIM_BEARD.brimUp*RS } : {}) : null;
     const R1=(id)=>[[ix[id],1]];
     const newell=(v)=>{ let x=0,y=0,z=0; for(let i=0;i<v.length;i++){ const a=v[i], c=v[(i+1)%v.length]; x+=(a[1]-c[1])*(a[2]+c[2]); y+=(a[2]-c[2])*(a[0]+c[0]); z+=(a[0]-c[0])*(a[1]+c[1]); } return [x,y,z]; };
     const cen=(v)=>{ const c=[0,0,0]; for(const p of v){ c[0]+=p[0]; c[1]+=p[1]; c[2]+=p[2]; } return vmul(c,1/v.length); };
@@ -929,7 +943,11 @@
     const nz0=fz(1.226), nz1=fz(1.284), nwd=0.024*D.headK, nb=[[-nwd,nz1],[nwd,nz1],[nwd,nz0],[-nwd,nz0]].map(([x,z])=>[x,yFb(z),z]), tip=[0,yFb(fz(1.24))+0.040,fz(1.236)];
     for(let i=0;i<4;i++) put([nb[i],nb[(i+1)%4],tip], same(3,HD), i===2?'skinD':'skin', 'nose', { inside:hc });
     const earX=hwb(fz(1.295));
-    for(const g of [-1,1]) extrudeX('ear', [[-0.032,fz(1.235)],[0.016,fz(1.235)],[0.016,fz(1.345)],[-0.032,fz(1.345)]], g>0?earX-0.008:-earX-0.018, g>0?earX+0.018:-earX+0.008, HD, 'skinD');
+    /* 12.3: the ear's root is buried in the skull over its whole height. It was buried at the ear's middle only (earX-0.008): on a head that
+       narrows under the ear (heart) the lower half stood off the jaw, and at the big head the gap was a whole pixel of ground between jaw and ear */
+    let earBot=1.235; while(earBot<1.285 && hwb(fz(earBot))<earX-EAR_TUCK) earBot+=0.005;
+    const earIn=Math.min(earX, hwb(fz(earBot)), hwb(fz(1.345)))-0.008;
+    for(const g of [-1,1]) extrudeX('ear', [[-0.032,fz(earBot)],[0.016,fz(earBot)],[0.016,fz(1.345)],[-0.032,fz(1.345)]], g>0?earIn:-earX-0.018, g>0?earX+0.018:-earIn, HD, 'skinD');
 
     /* ---------------- hair ---------------- */
     /* a shell band is cut at every skull ring it spans, so it stays e outside the skull all the way (9.1 ran one quad across the
@@ -1397,9 +1415,11 @@
       zb[i]=dq; dep[i]=cd; mat[i]=mIx[f.mat]!=null ? mIx[f.mat] : mIx.skin; stp[i]=stepOf(M,nx,ny,nz,f.b); fid[i]=fi; lt[i]=0; }
     /* inner contour: across a depth break the far pixel drops one step */
     const lit=stp.slice();
-    if(o.flat && mIx[o.flat.mat]!=null && mIx[o.flat.to]!=null){ const from=mIx[o.flat.mat], to=mIx[o.flat.to], on=(i)=>fid[i]>=0 && String(faces[fid[i]].part).indexOf(o.flat.part)===0, hit=[];
+    if(o.flat && mIx[o.flat.mat]!=null && mIx[o.flat.to]!=null){ const from=mIx[o.flat.mat], to=mIx[o.flat.to], on=(i)=>fid[i]>=0 && String(faces[fid[i]].part).indexOf(o.flat.part)===0, hit=[], lone=[];
       for(let i=0;i<N;i++) if(mat[i]===from && on(i)) hit.push(i);
-      for(const i of hit){ let src=-1; for(const d of [-Wd,Wd,-1,1]){ const j=i+d; if(j>=0 && j<N && mat[j]===to && on(j)){ src=j; break; } } mat[i]=to; if(src>=0){ stp[i]=stp[src]; lit[i]=lit[src]; lt[i]=lt[src]; } } }
+      for(const i of hit){ let src=-1; for(const d of [-Wd,Wd,-1,1]){ const j=i+d; if(j>=0 && j<N && mat[j]===to && on(j)){ src=j; break; } } mat[i]=to; if(src>=0){ stp[i]=stp[src]; lit[i]=lit[src]; lt[i]=lt[src]; } else lone.push(i); }
+      /* a flattened pixel with no neighbour of the plain material keeps inside the steps that material already shows */
+      if(lone.length){ let lo=Infinity, hi=-Infinity; for(let i=0;i<N;i++) if(mat[i]===to && lone.indexOf(i)<0){ if(lit[i]<lo) lo=lit[i]; if(lit[i]>hi) hi=lit[i]; } if(hi>=lo) for(const i of lone){ lit[i]=clamp(lit[i],lo,hi); stp[i]=clamp(stp[i],lo,hi); } } }
     if(o.edges!==false){ const drop=new Uint8Array(N);
       for(let y=0;y<Hd;y++) for(let x=0;x<Wd;x++){ const i=y*Wd+x; if(mat[i]<0) continue;
         for(const [dx,dy] of [[1,0],[0,1]]){ const X=x+dx, Y=y+dy; if(X>=Wd||Y>=Hd) continue; const j=Y*Wd+X; if(mat[j]<0) continue;
@@ -1410,23 +1430,23 @@
        tone among those neighbours. Fixed colours (the face marks, brass on its own ramp with no neighbour) are never touched. Two passes;
        each reads the tones of the pass before, so the rule has no handedness. render({specks:false}) turns it off; specks counts them. */
     /* 12.2: a material laid flat on some parts (FOLD_FLAT: the Breton's stripes on the forearms while the arms are folded across the chest) */
-    let specks=0;
-    if(o.specks!==false) for(let pass=0;pass<SPECKS.passes;pass++){ const src=stp.slice(), eff=(i)=>{ const M=MATS[keysM[mat[i]]]; return Math.min(M.ramp.length-1, src[i]); };
+    let specks=0; const speckAt=[];
+    if(o.specks===true) for(let pass=0;pass<SPECKS.passes;pass++){ const src=stp.slice(), eff=(i)=>{ const M=MATS[keysM[mat[i]]]; return Math.min(M.ramp.length-1, src[i]); };
       for(let y=0;y<Hd;y++) for(let x=0;x<Wd;x++){ const i=y*Wd+x; if(mat[i]<0) continue; const M=MATS[keysM[mat[i]]]; if(M.fixed) continue; const e=eff(i); let best=-1, same=0, n=0;
         for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++){ if(!dx&&!dy) continue; const X=x+dx, Y=y+dy; if(X<0||Y<0||X>=Wd||Y>=Hd) continue; const j=Y*Wd+X; if(mat[j]<0) continue;
           const Mj=MATS[keysM[mat[j]]]; if(Mj.ramp!==M.ramp) continue; n++; const ej=eff(j); if(ej>=e) same++; else if(ej>best) best=ej; }
-        if(n>=SPECKS.min && !same && best>=0){ stp[i]=best; specks++; } } }
+        if(n>=SPECKS.min && !same && best>=0){ stp[i]=best; specks++; speckAt.push([x,y]); } } }
     /* an island: up to SPECKS.island touching pixels of a ramp with no other pixel of that ramp beside them, lighter than everything that touches
        them (a wisp of white hair under a kerchief). They take the lightest pixel touching them, material and tone. Only the hair's materials (SPECKS.islandOf): a stripe, a hand or a button is small on purpose. */
     const islands={};
-    if(o.specks!==false){ const lum=(i)=>{ const M=MATS[keysM[mat[i]]], c=hex2(M.ramp[Math.min(M.ramp.length-1,stp[i])]); return 0.299*c[0]+0.587*c[1]+0.114*c[2]; }, done=new Uint8Array(N), fix=[];
+    if(o.specks===true){ const lum=(i)=>{ const M=MATS[keysM[mat[i]]], c=hex2(M.ramp[Math.min(M.ramp.length-1,stp[i])]); return 0.299*c[0]+0.587*c[1]+0.114*c[2]; }, done=new Uint8Array(N), fix=[];
       for(let i=0;i<N;i++){ if(mat[i]<0 || done[i]) continue; const M=MATS[keysM[mat[i]]]; if(M.fixed || SPECKS.islandOf.indexOf(keysM[mat[i]])<0) continue;
         const grp=[i], seen={[i]:1}; let big=false, bl=-1, bj=-1, lo=Infinity;
         for(let q=0;q<grp.length && !big;q++){ const a=grp[q], x=a%Wd, y=(a/Wd)|0; lo=Math.min(lo,lum(a));
           for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++){ if(!dx&&!dy) continue; const X=x+dx, Y=y+dy; if(X<0||Y<0||X>=Wd||Y>=Hd) continue; const j=Y*Wd+X; if(mat[j]<0 || seen[j]) continue;
             if(MATS[keysM[mat[j]]].ramp===M.ramp){ seen[j]=1; grp.push(j); if(grp.length>SPECKS.island) big=true; } else { const l=lum(j); if(l>bl){ bl=l; bj=j; } } } }
         for(const a of grp) done[a]=1; if(!big && bj>=0 && lo>bl+SPECKS.islandGap) fix.push([grp,bj]); }
-      for(const [grp,bj] of fix){ const k=keysM[mat[grp[0]]]; islands[k]=(islands[k]||0)+grp.length; specks+=grp.length; for(const a of grp){ mat[a]=mat[bj]; stp[a]=stp[bj]; lit[a]=lit[bj]; } } }
+      for(const [grp,bj] of fix){ const k=keysM[mat[grp[0]]]; islands[k]=(islands[k]||0)+grp.length; specks+=grp.length; for(const a of grp){ speckAt.push([a%Wd,(a/Wd)|0]); mat[a]=mat[bj]; stp[a]=stp[bj]; lit[a]=lit[bj]; } } }
     const col=new Array(N).fill(null); for(let i=0;i<N;i++) if(mat[i]>=0){ const M=MATS[keysM[mat[i]]], n=M.ramp.length; let s=Math.min(n-1,stp[i]);
       if(GR){ if(!M.fixed) s=clamp(s+GR.db,0,n-1); col[i]=gradeHex(M.ramp[s], n>1 ? s/(n-1) : 0.5, lt[i], GR); } else col[i]=M.ramp[s]; }
     const out=col.slice();
@@ -1439,7 +1459,7 @@
       if(src) out[i]=mixHex(SHADING.keyline, src, SHADING.keylineMix); }
     const rgba=new Uint8ClampedArray(N*4);
     for(let i=0;i<N;i++){ const c=out[i]; if(!c) continue; rgba[i*4]=parseInt(c.slice(1,3),16); rgba[i*4+1]=parseInt(c.slice(3,5),16); rgba[i*4+2]=parseInt(c.slice(5,7),16); rgba[i*4+3]=255; }
-    return { rgba, W:Wd, H:Hd, mat, step:stp, lit, face:fid, mats:keysM, faces, specks, islands }; }
+    return { rgba, W:Wd, H:Hd, mat, step:stp, lit, face:fid, mats:keysM, faces, specks, speckAt, islands }; }
   function paintSolved(S, B, o){ o=o||{}; const C=camOf(o), faces=posed(S,B,o.face); let snap=null;
     if(o.snapHead!==false){ const hq=proj(fkp(S.W[B.sk.ix.head], B.D.headMid), C); snap=[Math.round(hq.sx-0.5)+0.5-hq.sx, Math.round(hq.sy-0.5)+0.5-hq.sy]; }
     const GR=o.sky ? skyGrade(o.sky) : null, R=paint(faces, C, B.mats, { snap, keyline:o.keyline, edges:o.edges, specks:o.specks, grade:GR, flat:(S.I && S.I.meta && S.I.meta.folded) ? FOLD_FLAT : null }); R.cam=C; R.snap=snap; R.grade=GR; return R; }
@@ -1493,9 +1513,9 @@
   const zcOfBuild=(B,z)=>1.31+((B.D.headZ+(z-B.D.headZ)/B.D.kH)-B.D.eyeZ)/B.D.zs;   /* 10.0: undo the head's scale first */
 
   const API = {
-    rig:'characterIsoRig12', pass:12, revision:'12.2', PX, W, H, pivot:PIVOT, ELEV, order:ORDER, SHADING, DITHER, TOL, INK, INK_ROLES, EYE_WHITE, EYE_ON_DARK, FACE_VALUE, BRIM_BEARD, AIM, R7, BOTTOMS, garmentOf, BEARDS, randomBuild, CAST10, NPCS,
+    rig:'characterIsoRig12', pass:12, revision:'12.3', PX, W, H, pivot:PIVOT, ELEV, order:ORDER, SHADING, DITHER, TOL, INK, INK_ROLES, EYE_WHITE, EYE_ON_DARK, FACE_VALUE, BRIM_BEARD, AIM, R7, BOTTOMS, garmentOf, BEARDS, randomBuild, CAST10, NPCS,
     ANIMS, ANIMS_SHIPPED, SEGMENTS, GROUPS, ANIM_MOUNT, CARRIES, CARRY_ORDER, CARRY_CLIPS, CONTRACT, BUILDS, CAST, READY, SOCKETS, HUMANOID,
-    OPTIONS, FIELDS, STANCES, STANCE_CLIPS, STANCE_WALK, FOLD_FLAT, SPECKS, HEAD_SIZES, PROPORTIONS, AGES, SHAPE, SEX, FRAMES, frameOf, HEADS, GARMENTS, HATS, EYE_SHAPES, ROLES, PT_UNDER, FACE_EMPTY, HSTEP, normBuild, buildKey, dimsOf, kOf, zmOf,
+    OPTIONS, FIELDS, PERSON_FIELDS, PERSON_OPTIONS, PERSON_DEFAULT, RETIRED, withPerson, STANCES, STANCE_CLIPS, STANCE_WALK, FOLD_FLAT, SPECKS, HEAD_SIZES, PROPORTIONS, AGES, SHAPE, SEX, FRAMES, frameOf, HEADS, GARMENTS, HATS, EYE_SHAPES, ROLES, PT_UNDER, FACE_EMPTY, HSTEP, normBuild, buildKey, dimsOf, kOf, zmOf,
     palettes:{ SKINS, HAIRS, OUTFITS, SHIRTS, HATCOLS, APRONS, EYES },
     GROUP_ORDER, FACE_SLOTS, ROCK_BONES, ROCK_W, FRAME_DOC, saddleOpts, colliderOf, blinkClip, lookContract, EAR, HAIRLINES, HAIR_UNDER, hairline, hairSide, hairBound, inHair, zcOf:zcOfBuild, BLINK, LOOK, lookAt, lookE,
     clipDef, clipNames, uOf, modeOf, buildOf, baseIntent, intentOf, solve, evalClip, rockDelta, counterLean, pinsOf, exportLocals,

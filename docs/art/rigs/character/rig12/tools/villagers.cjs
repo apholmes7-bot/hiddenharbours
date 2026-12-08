@@ -2,14 +2,14 @@
 /* Hidden Harbours — character kit 12.0: tools/villagers.cjs. The named villagers in the outfits they will wear.
      node tools/villagers.cjs [--ref <git ref>] [--gates]
    Outfits are READ from docs/art/rigs/villager-outfits-kit/outfits.json: from disk when that kit is in the checkout, else from the
-   git ref given (default origin/claude/new-session-3xrhmo-outfits, pull request 1685). Nothing of that kit is copied or edited.
+   git ref given (default origin/main). Nothing of that kit is copied or edited.
    BEFORE is rig 10.3 with each outfit. AFTER is rig 12 with the same outfit and data/villagers.proposal.json laid over it.
    Writes renders/villagers/ and renders/villagers/report.json (the commit the outfits were read at, the silhouette count, every
    outfit that fights a head or a stance). --gates also runs rig 12's checks on every villager as proposed (about six minutes). */
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm'), zlib = require('zlib'), cp = require('child_process');
 const ROOT = path.resolve(__dirname, '..'), abs = (p) => path.join(ROOT, p), argv = process.argv.slice(2), GATES = argv.includes('--gates');
-const REF = argv.includes('--ref') ? argv[argv.indexOf('--ref') + 1] : 'origin/claude/new-session-3xrhmo-outfits', REL = 'docs/art/rigs/villager-outfits-kit/outfits.json';
+const REF = argv.includes('--ref') ? argv[argv.indexOf('--ref') + 1] : 'origin/main', REL = 'docs/art/rigs/villager-outfits-kit/outfits.json';
 const onDisk = path.resolve(ROOT, '../../villager-outfits-kit/outfits.json'); let OUT, source;
 if (fs.existsSync(onDisk)) { OUT = JSON.parse(fs.readFileSync(onDisk, 'utf8')); source = { from: 'disk', path: REL }; }
 else { OUT = JSON.parse(cp.execFileSync('git', ['show', REF + ':' + REL], { cwd: ROOT, maxBuffer: 1 << 26 }).toString('utf8')); source = { from: 'git', ref: REF, commit: cp.execFileSync('git', ['rev-parse', REF], { cwd: ROOT }).toString().trim(), path: REL }; }
@@ -19,13 +19,13 @@ const PROP = JSON.parse(fs.readFileSync(abs('data/villagers.proposal.json'), 'ut
 /* the cast-only ramps, added to the in-memory rigs only, as the outfits kit does */
 const TABLE = { outfit: 'OUTFITS', shirt: 'SHIRTS', hatCol: 'HATCOLS', apronCol: 'APRONS' };
 for (const R of [A, C]) for (const r of OUT.castRamps || []) { R.palettes[TABLE[r.axis]][r.key] = r.ramp.slice(); if (R.OPTIONS[r.axis].indexOf(r.key) < 0) R.OPTIONS[r.axis].push(r.key); }
-const PEOPLE = OUT.characters.map((d) => { let base = d.base, outfit = d.outfit; if (outfit === 'current') { if (d.key === 'basil') { base = PROP.basilBody.base; outfit = PROP.basilBody.outfit; } else outfit = {}; } return { key: d.key, name: d.name, role: d.role, status: d.status, base, outfit }; });
+const PEOPLE = OUT.characters.map((d) => { let base = d.base, outfit = d.outfit; if (outfit === 'current') { const own = PROP[d.key + 'Body']; if (own) { base = own.base; outfit = own.outfit; } else outfit = {}; } return { key: d.key, name: d.name, role: d.role, status: d.status, base, outfit }; });
 const problems = [];
 for (const p of PEOPLE) if (!PROP.people[p.key]) problems.push('no proposal row for ' + p.key); for (const k of Object.keys(PROP.people)) if (!PEOPLE.find((p) => p.key === k)) problems.push('proposal row ' + k + ' is not a villager in outfits.json');
 const before = (p) => A.normBuild(Object.assign({}, A.BUILDS[p.base], p.outfit, { label: p.name }));
 const BODY = ['shape', 'age', 'height', 'weight', 'sex', 'frame'];
-const after = (p) => { const q = PROP.people[p.key] || {}, o = Object.assign({}, C.BUILDS[p.base], p.outfit, { label: p.name, headSize: q.headSize, stance: q.stance, proportions: q.proportions });
-  if (q.body) { if (!C.BUILDS[q.body]) problems.push(p.key + ': body "' + q.body + '" is not a preset'); else for (const f of BODY) o[f] = C.BUILDS[q.body][f]; } if (q.head) o.head = q.head; return C.normBuild(o); };
+const after = (p) => { const q = PROP.people[p.key] || {}, o = Object.assign({}, C.BUILDS[p.base], p.outfit, { label: p.name });
+  if (q.body) { if (q.body.core !== p.base || C.CAST10.indexOf(q.body.core) < 0) problems.push(p.key + ': body.core "' + q.body.core + '" is not the core body the outfits table gives (' + p.base + ')'); for (const f of BODY) { if (q.body[f] == null) problems.push(p.key + ': body.' + f + ' missing'); o[f] = q.body[f]; } } if (q.head) o.head = q.head; return C.normBuild(o, { headSize: q.headSize, stance: q.stance }); };
 const plain = (p) => C.normBuild(Object.assign({}, C.BUILDS[p.base], p.outfit, { label: p.name }));
 const CAPS = ['watchcap', 'ballcap', 'flatcap', 'captain', 'souwester', 'bucket', 'beret'];
 for (const p of PEOPLE) { const q = PROP.people[p.key], b = after(p); if (!q) continue;
@@ -47,12 +47,12 @@ const cell = (R, b, d, clip, f) => [R, { build: b, clip: clip || 'idle', frame: 
 const report = { schema: 'hidden-harbours/character-villagers-proof@1', outfitsReadFrom: source, villagers: PEOPLE.length, order: PEOPLE.map((p) => p.key), sheets: {} };
 /* 1. everyone at 8 headings: before (left 8) beside after (right 8), ten people a sheet */
 for (let i = 0, n = 1; i < PEOPLE.length; i += 10, n++) both(grid(PEOPLE.slice(i, i + 10).map((p) => eight(A, before(p)).concat(eight(C, after(p))))), 'renders/villagers/idle8.before-after.' + n, 3);
-report.sheets['idle8.before-after.N'] = 'ten villagers a sheet in outfits.json order; left 8 columns rig 10.3 in the outfit at N NE E SE S SW W NW, right 8 rig 12.0 as proposed';
+report.sheets['idle8.before-after.N'] = 'ten villagers a sheet in outfits.json order; left 8 columns rig 10.3 in the outfit at N NE E SE S SW W NW, right 8 rig 12.3 as proposed';
 /* 2. silhouettes at SE, and the count */
 const rows19 = (R, of) => [0, 19].map((i) => PEOPLE.slice(i, i + 19).map((p) => cell(R, of(p), 3)));
 both(grid(rows19(A, before), { sil: true, bg: WHITE }), 'renders/villagers/silhouettes.before'); both(grid(rows19(C, after), { sil: true, bg: WHITE }), 'renders/villagers/silhouettes.after');
 both(grid(rows19(A, before).concat(rows19(C, after))), 'renders/villagers/cast.before-after', 3);
-report.sheets['silhouettes.before|after'] = 'the villagers in outfits.json order, nineteen a row, idle f0 at SE, black on white'; report.sheets['cast.before-after'] = 'the same order in colour: two rows rig 10.3, two rows rig 12.0 as proposed';
+report.sheets['silhouettes.before|after'] = 'the villagers in outfits.json order, nineteen a row, idle f0 at SE, black on white'; report.sheets['cast.before-after'] = 'the same order in colour: two rows rig 10.3, two rows rig 12.3 as proposed';
 const ALIKE = 0.80, mask = (R, b) => { const r = R.render({ build: b, clip: 'idle', frame: 0, dir: 3 }), m = new Uint8Array(R.W * R.H); let n = 0; for (let i = 0; i < m.length; i++) if (r.rgba[i * 4 + 3]) { m[i] = 1; n++; } return { m, n }; };
 const count = (R, of) => { const M = PEOPLE.map((p) => mask(R, of(p))), near = PEOPLE.map(() => ({ iou: 0, to: null })), pairs = [];
   for (let i = 0; i < M.length; i++) for (let j = i + 1; j < M.length; j++) { let s = 0; for (let k = 0; k < M[i].m.length; k++) if (M[i].m[k] && M[j].m[k]) s++; const iou = s / (M[i].n + M[j].n - s); if (iou > ALIKE) pairs.push([PEOPLE[i].key, PEOPLE[j].key, +iou.toFixed(3)]);
@@ -74,10 +74,16 @@ for (const p of PEOPLE) { const b = after(p), e = [2, 3, 4, 5, 6].map((d) => fac
   if (s1 < 12) fights.push(Object.assign({ fight: 'only ' + s1 + ' px of face and neck skin show at S' }, row));
   (report.faces = report.faces || {})[p.key] = row; }
 report.materials = K.materialsReport(C, PEOPLE.map((p) => [p.key, after(p)]));
-const bodyOf = (k) => (PROP.people[k] && PROP.people[k].body) || PEOPLE.find((p) => p.key === k).base;
+{ const per = {}; let total = 0; for (const p of PEOPLE) { per[p.key] = K.specksList(C, after(p)); total += per[p.key].total; }
+  report.specks = { cleanUp: 'OFF by default since 12.3; these are the pixels it would flatten, so they are what the game will show', counted: 'idle frame 0 at 8 headings per villager as proposed, cell pixels [x, y] per heading', total, per }; }
+/* the cap-and-beard faces, like for like: the same outfit on rig 10.3 (left) and on rig 12.3 as proposed (right), E SE S SW W */
+{ const CB = ['orrin_vale', 'basil', 'hector_bernard', 'paul_landry', 'leo_arsenault', 'hubert'].map((k) => PEOPLE.find((p) => p.key === k)).filter(Boolean);
+  both(grid(CB.map((p) => [2, 3, 4, 5, 6].map((d) => cell(A, before(p), d)).concat([2, 3, 4, 5, 6].map((d) => cell(C, after(p), d))))), 'renders/villagers/faces.cap-beard.before-after');
+  report.sheets['faces.cap-beard.before-after'] = 'rows ' + CB.map((p) => p.key).join(', ') + ' (the skipper body); left five columns rig 10.3 in the outfit the table gives, right five rig 12.3 as proposed, at E SE S SW W'; }
+const bodyOf = (k) => (PROP.people[k] && PROP.people[k].body) ? JSON.stringify(BODY.map((f) => PROP.people[k].body[f])) : PEOPLE.find((p) => p.key === k).base;
 report.fights = fights; report.stillAlike = report.silhouettes.after.pairs.map(([a, b, s]) => { const x = after(PEOPLE.find((p) => p.key === a)), y = after(PEOPLE.find((p) => p.key === b)); return { a, b, shared: s, sameHat: x.hat === y.hat, sameGarment: x.garment === y.garment, sameStance: x.stance === y.stance, sameBody: bodyOf(a) === bodyOf(b) }; });
 /* 4. a wharf line-up of eight villagers */
-const LINE = [['basil', 3, 'idleSky', 9], ['alma_boudreau', 4, 'idleStretch', 8], ['sam_landry', 5, 'idleBounce', 4], ['rene_chiasson', 4, 'idle', 2], ['aunt_ginny', 3, 'idleHips', 7], ['hector_bernard', 5, 'idleCap', 8], ['lucie_landry', 4, 'idleLook', 5], ['hubert_gaudet', 3, 'idle', 0]].map(([k, d, c, f]) => [PEOPLE.find((p) => p.key === k), d, c, f]);
+const LINE = [['basil', 3, 'idleSky', 9], ['alma_boudreau', 4, 'idleStretch', 8], ['sam_landry', 5, 'idleBounce', 4], ['rene_chiasson', 4, 'idle', 2], ['aunt_ginny', 3, 'idleHips', 7], ['hector_bernard', 5, 'idleCap', 8], ['lucie_landry', 4, 'idleLook', 5], ['hubert', 3, 'idle', 0]].map(([k, d, c, f]) => [PEOPLE.find((p) => p.key === k), d, c, f]);
 const lineup = (cells) => { const img = mk(36 * 8 + 24, 84, GREY); cells.forEach((c, i) => put(img, c[0], c[0].render(c[1]), 12 + i * 36 - 22, 4 - 20, { cw: 80, ch: 104, ox: 0, oy: 0 })); return img; };
 both(lineup(LINE.map(([p, d]) => cell(A, before(p), d))), 'renders/villagers/lineup.before'); both(lineup(LINE.map(([p, d, c, f]) => cell(C, after(p), d, c, f))), 'renders/villagers/lineup.after');
 report.sheets['lineup.before|after'] = LINE.map(([p, d, c, f]) => p.key + ' ' + c + ' f' + f);

@@ -72,7 +72,7 @@
     }
     /* 12.0: the build's stance, laid over the idle pose (STANCES in the rig). The hands of pockets and folded are found in the world and
        handed on as chest-frame points with a pole, so a fidget's arm path starts from them as it starts from a hanging hand. */
-    const STANCE_FX={ neck:0.60, head:0.25, hips:[0.040,-0.005,0.045], hipsEl:[0.75,-0.85,-0.45], pocket:[0.050,0.030,-0.075], pocketEl:[0.35,-1,-0.1], foldR:[-0.085,0.100,0.030], foldL:[0.100,0.116,0.005], foldEl:[0.95,-0.10,-0.55] };
+    const STANCE_FX={ neck:0.60, head:0.25, hips:[0.040,-0.005,0.045], hipsEl:[0.75,-0.85,-0.45], pocket:[0.050,0.030,-0.075], pocketEl:[0.35,-1,-0.1], foldR:[-0.085,0.125,-0.015], foldL:[0.100,0.132,-0.025], foldEl:[0.95,-0.10,-0.55] };
     function stanceOn(I,K,X){ const D=K.D, k=K.k, sk=K.B.sk, ix=sk.ix;
       if(X.roll0){ I.pelvis.roll=0; I.spine.roll=0; I.chest.roll=0; I.pelvis.yaw=0; I.spine.yaw=0; }
       if(X.shift){ I.pelvis.p[0]+=X.shift*k.x; I.pelvis.roll-=X.hipRoll; I.spine.roll+=X.hipRoll*0.75; I.chest.roll+=X.hipRoll*0.15; }

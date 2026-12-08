@@ -2,7 +2,7 @@
  "schema": "hidden-harbours/character-people-proposal@1",
  "rig": "characterIsoRig12.js",
  "status": "PROPOSAL for the local team to review. Nothing here is applied to a build, a preset or a Def. tools/check.cjs gates every row and tools/sheets.cjs draws them.",
- "howToRead": "people.<preset key>: the new build fields (headSize, stance, and for a child proportions) and the two fidget clips this person favours. A favourite plays at the fidget table's weight times favouriteWeight; every other fidget the person is allowed plays at its own weight.",
+ "howToRead": "people.<preset key>: person data beside the build, not build fields (headSize, stance), and the two fidget clips this person favours. A favourite plays at the fidget table's weight times favouriteWeight; every other fidget the person is allowed plays at its own weight.",
  "favouriteWeight": 3,
  "idleSeconds": {
   "betweenFidgets": [
@@ -76,8 +76,8 @@
   "packer": { "headSize": "big", "stance": "easy", "fidgets": ["idleShift", "idleStretch"] },
   "cutter": { "headSize": "big", "stance": "hips", "fidgets": ["idleShift", "idleLook"] },
   "hand": { "headSize": "big", "stance": "easy", "fidgets": ["idleCap", "idleScratch"] },
-  "boy": { "headSize": "big", "proportions": "child", "stance": "plain", "fidgets": ["idleBounce", "idleLook"] },
-  "girl": { "headSize": "big", "proportions": "child", "stance": "easy", "fidgets": ["idleBounce", "idleSky"] },
+  "boy": { "headSize": "big", "stance": "plain", "fidgets": ["idleBounce", "idleLook"] },
+  "girl": { "headSize": "big", "stance": "easy", "fidgets": ["idleBounce", "idleSky"] },
   "harbourmaster": { "headSize": "big", "stance": "hips", "fidgets": ["idleSky", "idleCap"] },
   "lightkeeper": { "headSize": "big", "stance": "plain", "fidgets": ["idleSky", "idleLook"] },
   "ferry": { "headSize": "big", "stance": "folded", "fidgets": ["idleCap", "idleLook"] },
@@ -97,11 +97,11 @@
   "mechanic": { "headSize": "big", "stance": "hips", "fidgets": ["idleScratch", "idleStretch"] },
   "baker": { "headSize": "big", "stance": "hips", "fidgets": ["idleLook", "idleShift"] },
   "tourist": { "headSize": "big", "stance": "plain", "fidgets": ["idleLook", "idleSky"] },
-  "paperboy": { "headSize": "big", "proportions": "child", "stance": "plain", "fidgets": ["idleBounce", "idleCap"] }
+  "paperboy": { "headSize": "big", "stance": "plain", "fidgets": ["idleBounce", "idleCap"] }
  },
  "rules": {
   "headSize": "everyone big (x1.28), adults as well as children (decided on the second-pass review); Basil keeps regular; huge (x1.42) is a test size for children only, see renders/proof/headSize.children-test",
-  "proportions": "every child: child",
+  "proportions": "by rule: a build whose age is child has a child's proportions; there is no field and no option",
   "player": "the player is plain and has no stance choice in the creator (decided 12-08)"
  }
 }

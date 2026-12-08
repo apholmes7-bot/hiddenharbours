@@ -1,8 +1,8 @@
 {
  "schema": "hidden-harbours/character-shading@3",
  "rig": "characterIsoRig12.js",
- "revision": "12.2",
- "derivedFromRigSha256": "30f871e551a40f20a4695054949f8800f50d32193d4c13cd8d582f0dc436c99d",
+ "revision": "12.3",
+ "derivedFromRigSha256": "73ba0f61e8d0a451ba2bfead1d9a8f9291b42e7df18caabca2157a180f10d90b",
  "build": "fisher",
  "key": [
   0,

@@ -12,7 +12,7 @@ const ROOT = path.resolve(__dirname, '..'), abs = (p) => path.join(ROOT, p), wan
 const load = (dir, n) => { for (const s of ['.js', '.poses.js']) vm.runInThisContext(fs.readFileSync(path.join(dir, 'Art/characterIsoRig' + n + s), 'utf8'), { filename: 'characterIsoRig' + n + s }); return globalThis['CharacterIso' + n]; };
 const A = load(path.resolve(ROOT, '../rig10'), 10), C = load(ROOT, 12), K = require('./kit.js');
 const PROP = JSON.parse(fs.readFileSync(abs('data/people.proposal.json'), 'utf8'));
-const proposed = (k) => Object.assign({}, C.normBuild(k), { preset: null, headSize: PROP.people[k].headSize, stance: PROP.people[k].stance, proportions: PROP.people[k].proportions || 'scaled' });
+const proposed = (k) => Object.assign(C.normBuild(k, { headSize: PROP.people[k].headSize, stance: PROP.people[k].stance }), { preset: null });
 const GREY = [128, 128, 128], WHITE = [255, 255, 255], DIRS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
 /* ---- pixels ---- */
 const mk = (W, H, bg) => { const o = new Uint8Array(W * H * 4); for (let i = 0; i < W * H; i++) { o[i * 4] = bg[0]; o[i * 4 + 1] = bg[1]; o[i * 4 + 2] = bg[2]; o[i * 4 + 3] = 255; } return { W, H, rgba: o }; };
@@ -44,7 +44,7 @@ function gif(frames, delaysCs, file) { const W = frames[0].W, H = frames[0].H; l
     for (let i = 0; i < data.length; i += 255) { const n = Math.min(255, data.length - i); out.push(n); for (let j = 0; j < n; j++) out.push(data[i + j]); } out.push(0); });
   out.push(0x3B); fs.mkdirSync(path.dirname(abs(file)), { recursive: true }); fs.writeFileSync(abs(file), Buffer.from(out)); written.push(file); }
 const frames = (R, clip) => R.ANIMS[R.clipDef(clip).anim].frames, eight = (R, b, clip, f) => [0, 1, 2, 3, 4, 5, 6, 7].map((d) => [R, { build: b, clip, frame: f, dir: d }]);
-const report = { schema: 'hidden-harbours/character-proof@1', rig: 'characterIsoRig12.js', before: 'rig 10.3 (../rig10)', after: 'rig 12.2 with data/people.proposal.json', ground: GREY, dirs: DIRS, sheets: {} };
+const report = { schema: 'hidden-harbours/character-proof@1', rig: 'characterIsoRig12.js', before: 'rig 10.3 (../rig10)', after: 'rig 12.3 with data/people.proposal.json', ground: GREY, dirs: DIRS, sheets: {} };
 
 /* ================= the audit: rig 10.3 as it ships ================= */
 if (want === 'all' || want === 'audit') {
@@ -58,11 +58,11 @@ if (want === 'all' || want === 'audit') {
 if (want === 'all' || want === 'proof') {
   /* 1. the three figures, idle at 8 headings: before over after */
   const THREE = ['fisher', 'boy', 'nan']; both(grid(THREE.flatMap((k) => [eight(A, k, 'idle', 0), eight(C, proposed(k), 'idle', 0)]), TIGHT), 'renders/proof/three.idle8.before-after');
-  report.sheets['proof/three.idle8.before-after'] = 'rows: fisher 10.3, fisher 12.2 as proposed, boy 10.3, boy 12.2, nan 10.3, nan 12.2; columns N NE E SE S SW W NW';
+  report.sheets['proof/three.idle8.before-after'] = 'rows: fisher 10.3, fisher 12.3 as proposed, boy 10.3, boy 12.3, nan 10.3, nan 12.3; columns N NE E SE S SW W NW';
   /* 2. the options on the three: head sizes, stances */
-  for (const k of THREE) { both(grid(C.OPTIONS.headSize.map((h) => eight(C, Object.assign({}, C.normBuild(k), { preset: null, headSize: h }), 'idle', 0)), TIGHT), 'renders/proof/options.headSize.' + k);
-    both(grid(C.OPTIONS.stance.map((s) => eight(C, Object.assign({}, proposed(k), { stance: s }), 'idle', 0)), TIGHT), 'renders/proof/options.stance.' + k); }
-  report.sheets['proof/options.headSize.<key>'] = 'rows ' + C.OPTIONS.headSize.join(', ') + '; 8 headings'; report.sheets['proof/options.stance.<key>'] = 'rows ' + C.OPTIONS.stance.join(', ') + ' (at the proposed head size); 8 headings';
+  for (const k of THREE) { both(grid(C.PERSON_OPTIONS.headSize.map((h) => eight(C, Object.assign({}, C.normBuild(k), { preset: null, headSize: h }), 'idle', 0)), TIGHT), 'renders/proof/options.headSize.' + k);
+    both(grid(C.PERSON_OPTIONS.stance.map((s) => eight(C, Object.assign({}, proposed(k), { stance: s }), 'idle', 0)), TIGHT), 'renders/proof/options.stance.' + k); }
+  report.sheets['proof/options.headSize.<key>'] = 'rows ' + C.PERSON_OPTIONS.headSize.join(', ') + '; 8 headings'; report.sheets['proof/options.stance.<key>'] = 'rows ' + C.PERSON_OPTIONS.stance.join(', ') + ' (at the proposed head size); 8 headings';
   /* 3. the clips: new ones, and the 10.3 fidgets started from a stance. rows = 8 headings, columns = frames */
   const CLIPS = [['idleStretch', 'nan'], ['idleStretch', 'fisher'], ['idleCap', 'boy'], ['idleCap', 'oldsalt'], ['idleBounce', 'boy'], ['idleBounce', 'girl'], ['stanceOut', 'nan'], ['stanceIn', 'nan'], ['stanceOut', 'skipper'], ['stanceIn', 'cutter'], ['walkStooped', 'nan'], ['walkStooped', 'oldsalt'], ['idleShift', 'fisher'],
     ['idleScratch', 'boatwright'], ['idleLook', 'nan'], ['idleSky', 'harbourmaster'], ['idleShift', 'girl'], ['idleHips', 'ginny'], ['idlePockets', 'fisher']];
@@ -93,23 +93,32 @@ if (want === 'all' || want === 'proof') {
   both(grid(['boy', 'girl', 'paperboy'].map((k) => eight(A, k, 'idle', 0).concat(eight(C, proposed(k), 'idle', 0))), TIGHT), 'renders/proof/children.before-after');
   report.sheets['proof/children.before-after'] = 'rows boy, girl, paperboy; left 8 headings rig 10.3, right 8 rig 12 as proposed (big head, proportions child)';
   both(grid(['oldsalt', 'deckboss', 'girl', 'ferry', 'diver', 'swimmer'].map((k) => [2, 3, 4, 5, 6].map((d) => [A, { build: k, clip: 'idle', frame: 0, dir: d }]).concat([2, 3, 4, 5, 6].map((d) => [C, { build: proposed(k), clip: 'idle', frame: 0, dir: d }]))), TIGHT), 'renders/proof/faces.dark-skin.before-after');
-  report.sheets['proof/faces.dark-skin.before-after'] = 'rows oldsalt, deckboss, girl, ferry, diver, swimmer; left five columns rig 10.3 at E SE S SW W, right five rig 12 as proposed (FACE_VALUE: skin a tone up, near-black hair a tone down)';
+  report.sheets['proof/faces.dark-skin.before-after'] = 'rows oldsalt, deckboss, girl, ferry, diver, swimmer; left five columns rig 10.3 at E SE S SW W, right five rig 12 as proposed (the deep and ebony ramps, and jet hair; no tone shift)';
   /* 12.2: the brim and the beard (BRIM_BEARD), and the cap-and-beard faces: Orrin Vale is the skipper's body in the outfit pull request 1685 gives him */
-  { const ORRIN = Object.assign({}, C.BUILDS.skipper, { garment: 'sweater', bottom: 'trousers', hat: 'ballcap', outfit: 'navy', shirt: 'navy', hatCol: 'oat', hair: 'grey', preset: null });
-    const rowsCB = [['oldsalt', 'oldsalt'], ['diver', 'diver'], ['skipper', ORRIN], ['monger', 'monger'], ['skipper', 'skipper']].map(([k, b]) => [2, 3, 4, 5, 6].map((d) => [A, { build: typeof b === 'string' ? b : Object.assign({}, A.BUILDS.skipper, { garment: 'sweater', bottom: 'trousers', hat: 'ballcap', hair: 'grey' }), clip: 'idle', frame: 0, dir: d }]).concat([2, 3, 4, 5, 6].map((d) => [C, { build: typeof b === 'string' ? proposed(b) : Object.assign({}, proposed(k), b), clip: 'idle', frame: 0, dir: d }])));
+  { const rowsCB = ['oldsalt', 'diver', 'monger', 'skipper'].map((k) => [2, 3, 4, 5, 6].map((d) => [A, { build: k, clip: 'idle', frame: 0, dir: d }]).concat([2, 3, 4, 5, 6].map((d) => [C, { build: proposed(k), clip: 'idle', frame: 0, dir: d }])));
     both(grid(rowsCB, TIGHT), 'renders/proof/faces.cap-beard.before-after');
-    report.sheets['proof/faces.cap-beard.before-after'] = 'rows oldsalt, diver, Orrin Vale (the skipper body in his 1685 outfit; the 10.3 side is the skipper in a ballcap and sweater), monger, skipper; left five columns rig 10.3 at E SE S SW W, right five rig 12.2 as proposed (BRIM_BEARD: brim a row up, no beard on the eye row, the row under the eyes skin; the warm ebony ramp)';
+    report.sheets['proof/faces.cap-beard.before-after'] = 'rows oldsalt, diver, monger, skipper; left five columns rig 10.3 at E SE S SW W, right five rig 12.3 as proposed (BRIM_BEARD). Orrin Vale, like for like in his outfit, is renders/villagers/faces.cap-beard.before-after';
     const HK = C.CAST10.concat(Object.keys(C.BUILDS)).filter((k, i, a) => a.indexOf(k) === i && C.BUILDS[k] && ['hood', 'kerchief'].indexOf(C.normBuild(C.BUILDS[k]).hat) >= 0);
     both(grid(HK.map((k) => [7, 0, 1].map((d) => [A, { build: k, clip: 'idle', frame: 0, dir: d }]).concat([7, 0, 1].map((d) => [C, { build: proposed(k), clip: 'idle', frame: 0, dir: d }]))), TIGHT), 'renders/proof/hoods.back.before-after');
-    report.sheets['proof/hoods.back.before-after'] = 'rows ' + HK.join(', ') + ' (every hood and kerchief build); left three columns rig 10.3 at NW N NE, right three rig 12.2 as proposed at the big head (HAIR_UNDER: no hair bands on the back of the head under a kerchief)'; }
+    report.sheets['proof/hoods.back.before-after'] = 'rows ' + HK.join(', ') + ' (every hood and kerchief build); left three columns rig 10.3 at NW N NE, right three rig 12.3 as proposed at the big head (HAIR_UNDER: no hair bands on the back of the head under a kerchief)'; }
   { const KIDS = ['boy', 'girl', 'paperboy'], up = (k) => Object.assign({}, proposed(k), { headSize: 'huge' });
     both(grid(KIDS.map((k) => eight(C, proposed(k), 'idle', 0).concat(eight(C, up(k), 'idle', 0))), TIGHT), 'renders/proof/headSize.children-test');
     report.sheets['proof/headSize.children-test'] = 'rows ' + KIDS.join(', ') + '; left 8 headings as proposed (big, x1.28), right 8 one step beyond (huge, x1.42). A test only: no preset or villager uses huge'; }
   report.materials = require('./kit.js').materialsReport(C, C.CAST.map((k) => [k, proposed(k)]));
-  { const K2 = require('./kit.js'), per = {}; let total = 0; for (const k of C.CAST) { per[k] = K2.specksOf(C, proposed(k)); total += per[k]; }
-    report.specks = { counted: 'pixels the speck rule (SPECKS in the rig) flattened into the next tone, the thirty as proposed, idle frame 0 at 8 headings (240 renders)', total, perBuild: per }; }
+  /* 12.3: the nine skins on the fisher, the hats at every head size, every garment in every stance */
+  { const SK = C.OPTIONS.skin.filter((k) => A.OPTIONS.skin.indexOf(k) >= 0);
+    both(grid(SK.map((sk) => [3, 4, 5].map((d) => [A, { build: Object.assign({}, A.normBuild('fisher'), { preset: null, skin: sk }), clip: 'idle', frame: 0, dir: d }]).concat([3, 4, 5].map((d) => [C, { build: Object.assign({}, proposed('fisher'), { skin: sk }), clip: 'idle', frame: 0, dir: d }]))), TIGHT), 'renders/proof/faces.nine-skins.fisher.before-after');
+    report.sheets['proof/faces.nine-skins.fisher.before-after'] = 'rows ' + SK.join(', ') + ' (the skins the creator offers) on the fisher; left three columns rig 10.3 at SE S SW, right three rig 12.3 at the big head';
+    const HATK = C.OPTIONS.hat.filter((h) => h !== 'none');
+    for (const hs of C.PERSON_OPTIONS.headSize) both(grid(HATK.map((h) => eight(C, C.normBuild(Object.assign({}, C.BUILDS.fisher, { hat: h }), { headSize: hs }), 'idle', 0)), TIGHT), 'renders/proof/hats.headSize.' + hs, 3);
+    report.sheets['proof/hats.headSize.<size>'] = 'one sheet per head size (' + C.PERSON_OPTIONS.headSize.join(', ') + '); rows every hat, hood and kerchief (' + HATK.join(', ') + ') on the fisher; 8 headings';
+    const GK = C.OPTIONS.garment, onWho = (g) => (C.GARMENTS[g].fem ? 'ginny' : 'fisher');
+    for (const stn of C.PERSON_OPTIONS.stance) both(grid(GK.map((g) => eight(C, C.normBuild(Object.assign({}, C.BUILDS[onWho(g)], { garment: g, hat: 'none' }), { headSize: 'big', stance: stn }), 'idle', 0)), TIGHT), 'renders/proof/garments.stance.' + stn, 3);
+    report.sheets['proof/garments.stance.<stance>'] = 'one sheet per stance (' + C.PERSON_OPTIONS.stance.join(', ') + '); rows every garment (' + GK.join(', ') + '), on the fisher, or on ginny where the garment is marked fem; big head, bareheaded; 8 headings'; }
+  { const K2 = require('./kit.js'), per = {}; let total = 0; for (const k of C.CAST) { per[k] = K2.specksList(C, proposed(k)); total += per[k].total; }
+    report.specks = { cleanUp: 'OFF by default since 12.3: render() draws what the mesh and the ramps give, as the game shader does. render({ specks: true }) turns the two-pass clean-up on; nothing in this kit does', counted: 'every pixel the clean-up would flatten: the thirty as proposed, idle frame 0 at 8 headings (240 renders), as cell pixels [x, y] per heading', total, core: C.CAST10.reduce((n, k) => n + per[k].total, 0), per }; }
   for (let p = 0; p < 3; p++) both(grid(C.CAST.slice(p * 10, p * 10 + 10).map((k) => eight(C, proposed(k), 'idle', 0)), TIGHT), 'renders/proof/proposed.idle8.' + (p + 1));
-  report.sheets['proof/proposed.idle8.N'] = 'rig 12.2 as proposed, ten builds a sheet in CAST order, idle f0, 8 headings (the AFTER of audit/idle8.N)';
+  report.sheets['proof/proposed.idle8.N'] = 'rig 12.3 as proposed, ten builds a sheet in CAST order, idle f0, 8 headings (the AFTER of audit/idle8.N)';
   fs.writeFileSync(abs('renders/proof/report.json'), JSON.stringify(report, null, 1)); written.push('renders/proof/report.json');
   console.log('silhouettes: before ' + report.silhouettes.before.standAlone + ' / 30 stand alone (' + report.silhouettes.before.alikePairs + ' alike pairs); after ' + report.silhouettes.after.standAlone + ' / 30 (' + report.silhouettes.after.alikePairs + ' alike pairs)'); }
 console.log(written.length + ' files written under renders/');

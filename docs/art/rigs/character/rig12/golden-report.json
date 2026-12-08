@@ -1,11 +1,11 @@
 {
  "schema": "hidden-harbours/character-golden@4",
  "rig": "characterIsoRig12.js",
- "revision": "12.2",
- "derivedFromRigSha256": "30f871e551a40f20a4695054949f8800f50d32193d4c13cd8d582f0dc436c99d",
- "posesDerivedFromRigSha256": "60f431a945065669f3c4fa576e92046337e7ee93e5ee3733a9e62ddf956ef848",
+ "revision": "12.3",
+ "derivedFromRigSha256": "73ba0f61e8d0a451ba2bfead1d9a8f9291b42e7df18caabca2157a180f10d90b",
+ "posesDerivedFromRigSha256": "0b458325aec30899f5a971e4a0d6e171c8fc84f58699a7f05eff35b0ef394964",
  "checksSha256": "f2c08afe2d965512719131e65df63f05a96c4bc53e84be16a92f869fa471734d",
- "proposalSha256": "784fe131ec31bf140037348118407a622c27e2356e212372d265a80af057fc71",
+ "proposalSha256": "39b67786b64e8d60a93ac28172a5b4b9411d1cf9ff967e17578de0bd945e86c7",
  "authoring": "CharacterIso12.CHECKS run to the end on every CAST build as it is (asShipped) and with data/people.proposal.json laid over it (asProposed). tools/check.cjs.",
  "summary": {
   "builds": 30,
@@ -286,7 +286,7 @@
      "gate": true,
      "pass": true,
      "value": "0 px",
-     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (bob): front hairline 1.463, corners 1.39, temples 1.425, over the ear 1.311, nape 1.2. The skin meant to show, most in one render: face and forehead 21 px, temples 3, over the ear line 0, nape 0. Painted scalp (hair-coloured skull) showing through the shell: at most 5 px."
+     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (bob): front hairline 1.463, corners 1.39, temples 1.425, over the ear 1.311, nape 1.2. The skin meant to show, most in one render: face and forehead 21 px, temples 3, over the ear line 1, nape 0. Painted scalp (hair-coloured skull) showing through the shell: at most 5 px."
     },
     {
      "id": "gaze",
@@ -592,7 +592,7 @@
      "gate": true,
      "pass": true,
      "value": "0.375 m",
-     "detail": "Largest single-frame vertex move 0.375 m (board f1→2), gate 0.491 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). Cloth (skirt, apron) reported: 0.293 m (reach f4→5). The mounts at the fitted saddle: 0.260 m (mountDown f11→12). Reported: the mounts at the default saddle, 0.700 m (mountDown f7→8). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.521 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.400 m (a 0.55 m drop in six frames, 570 ms)."
+     "detail": "Largest single-frame vertex move 0.375 m (board f1→2), gate 0.491 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). Cloth (skirt, apron) reported: 0.293 m (reach f4→5). The mounts at the fitted saddle: 0.260 m (mountDown f11→12). Reported: the mounts at the default saddle, 0.700 m (mountDown f7→8). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.522 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.400 m (a 0.55 m drop in six frames, 570 ms)."
     },
     {
      "id": "cell",
@@ -1276,7 +1276,7 @@
      "gate": true,
      "pass": true,
      "value": "0 px",
-     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (crop): front hairline 1.452, corners 1.39, temples 1.425, over the ear 1.311, nape 1.245. The skin meant to show, most in one render: face and forehead 24 px, temples 6, over the ear line 1, nape 6. Painted scalp (hair-coloured skull) showing through the shell: at most 1 px."
+     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (crop): front hairline 1.452, corners 1.39, temples 1.425, over the ear 1.311, nape 1.245. The skin meant to show, most in one render: face and forehead 24 px, temples 6, over the ear line 2, nape 6. Painted scalp (hair-coloured skull) showing through the shell: at most 1 px."
     },
     {
      "id": "gaze",
@@ -1353,7 +1353,7 @@
      "gate": true,
      "pass": true,
      "value": "0.0000000 m",
-     "detail": "28 bones (17 deform + root + 10 sockets). Largest change in any joint-to-joint length over 764 frames: 0.0000000 m (walk f0 hand_R). No tip, cuff, hem or inseam bones."
+     "detail": "28 bones (17 deform + root + 10 sockets). Largest change in any joint-to-joint length over 764 frames: 0.0000000 m (idleStretch f8 hand_R). No tip, cuff, hem or inseam bones."
     },
     {
      "id": "skin",
@@ -1361,7 +1361,7 @@
      "gate": true,
      "pass": true,
      "value": "8 blended",
-     "detail": "2290 vertices, 0 with weights that do not sum to 1. 8 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 0.802 m (and the bib or apron edge that rides it)."
+     "detail": "2298 vertices, 0 with weights that do not sum to 1. 8 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 0.740 m (and the bib or apron edge that rides it)."
     },
     {
      "id": "roundtrip",
@@ -1369,7 +1369,7 @@
      "gate": true,
      "pass": true,
      "value": "0.0000000 m",
-     "detail": "764 frames through clip() → quaternion → matrix → FK → linear-blend skin, against the solver's own worlds. Worst 0.0000000 m at astrideStand f1; gate 0.000001 m."
+     "detail": "764 frames through clip() → quaternion → matrix → FK → linear-blend skin, against the solver's own worlds. Worst 0.0000000 m at astride f1; gate 0.000001 m."
     },
     {
      "id": "continuity",
@@ -1377,7 +1377,172 @@
      "gate": true,
      "pass": true,
      "value": "0 flips",
-     "detail": "Sign continuity on every bone of every clip. Largest joint step between two frames: 141.6° (mountCab f6→7 hip_R) — a slerp between neighbours never takes the long way round."
+     "detail": "Sign continuity on every bone of every clip. Largest joint step between two frames: 174.9° (mountCabDown f9→10 hip_R) — a slerp between neighbours never takes the long way round."
+    },
+    {
+     "id": "rock",
+     "title": "Deck rock is a three-bone additive, keyed on the rock alone",
+     "gate": true,
+     "pass": true,
+     "value": "3 of 28 bones",
+     "detail": "3056 rocked frames (every clip, every frame, four sea states). Bones touched: spine, chest, head. Every other bone unchanged to 0.0000000. Deltas equal the table (keyed on the rock alone) to 0.0000000; clip + table through quaternions skins to the rocked solve within 0.0000000 m. Table: 147 rows. Rig 7 part 2 measured 21 of 45 bones and 176° of arm spread for one rock."
+    },
+    {
+     "id": "loops",
+     "title": "Loops close: u = 1 is u = 0, the ladder included (it is body-anchored)",
+     "gate": true,
+     "pass": true,
+     "value": "0.0000000 m",
+     "detail": "42 looping clips. Worst seam 0.0000000 m (balance)."
+    },
+    {
+     "id": "handoffs",
+     "title": "One-shots meet the clips they hand to, to the micron",
+     "gate": true,
+     "pass": true,
+     "value": "0.0000000 m",
+     "detail": "board last = idle on the deck 0.0000000 · boardDown f0 = idle on the deck 0.0000000 · boardDown last = idle on the dock 0.0000000 · mountUp f0 = idle beside the machine 0.0000000 · mountUp last = astride f0 0.0000000 · mountDown f0 = astride f0 0.0000000 · mountDown last = idle beside 0.0000000 · mountCab last = astride(bench) f0 0.0000000 · mountCabDown f0 = astride(bench) f0 0.0000000 · reach last = idle 0.0000000 · idleShift f0 = idle f0 0.0000000 · idleShift last = idle f0 0.0000000 · idleScratch f0 = idle f0 0.0000000 · idleScratch last = idle f0 0.0000000 · idleHips f0 = idle f0 0.0000000 · idleHips last = idle f0 0.0000000 · idleLook f0 = idle f0 0.0000000 · idleLook last = idle f0 0.0000000 · idlePockets f0 = idle f0 0.0000000 · idlePockets last = idle f0 0.0000000 · idleSky f0 = idle f0 0.0000000 · idleSky last = idle f0 0.0000000 · idleStretch f0 = idle f0 0.0000000 · idleStretch last = idle f0 0.0000000 · idleCap f0 = idle f0 0.0000000 · idleCap last = idle f0 0.0000000 · idleBounce f0 = idle f0 0.0000000 · idleBounce last = idle f0 0.0000000 · stanceOut f0 = idle f0 0.0000000 · stanceIn f0 = the plain idle 0.0000000 · stanceIn last = idle f0 0.0000000 · plain: the plain idle = idle f0 0.0000000 · twoHandStart f0 = twoHandIdle f0 0.0000000 · twoHandStart last = twoHandWalk f0 0.0000000 · twoHandLift f0 = idle f0 0.0000000 · twoHandLift last = twoHandIdle f0 0.0000000 · twoHandSet f0 = twoHandIdle f0 0.0000000 · twoHandSet last = idle f0 0.0000000 · pickShell f0 = idle f0 0.0000000 · pickShell last = idle f0 0.0000000 · sitDown f0 = idle f0 0.0000000 · sitDown last = sitIdle f0 0.0000000 · standUp f0 = sitIdle f0 0.0000000 · standUp last = idle f0 0.0000000"
+    },
+    {
+     "id": "contacts",
+     "title": "Contacts: no skate at the engine speed, no sole below the ground, limbs make their targets",
+     "gate": true,
+     "pass": true,
+     "value": "0.00 mm skate",
+     "detail": "Planted-foot drift against a ground moving at the clip speed: 0.00 mm (walk L). Deepest vertex below z = 0 on grounded clips: 0.1 mm (board f2). Limbs short of a target by > 5 mm on gated clips: none. Reported, not gated: drive 47 mm, astride 123 mm, astrideStand 143 mm, mountUp 284 mm, mountDown 280 mm, mountCab 161 mm, mountCabDown 163 mm, sitDown 14 mm, sitIdle 16 mm, standUp 14 mm — at the default saddle, whose seat and pegs these legs cannot reach. Saddle family at the fitted saddle (the default scaled to 0.4, the idle spot 0.6 m beside it): worst limb 0 mm, seat gap 0 mm, standing foot on the ground until the seat carries the body — reported (a build smaller than the Fisher)."
+    },
+    {
+     "id": "travel",
+     "title": "No limb teleports: every vertex moves ≤ 0.35 m between frames (scaled by limb length)",
+     "gate": true,
+     "pass": true,
+     "value": "0.338 m",
+     "detail": "Largest single-frame vertex move 0.338 m (swim f2→3), gate 0.350 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). The mounts at the fitted saddle: 0.274 m (mountDown f5→6), reported on a build smaller than the Fisher. Reported: the mounts at the default saddle and the world-contract clips (rail, bench, cab) on this build smaller than the Fisher, 0.575 m (mountDown f8→9). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.416 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.392 m (a 0.55 m drop in six frames, 570 ms)."
+    },
+    {
+     "id": "cell",
+     "title": "Every frame fits the 80 × 104 cell at every facing, keyline included, 1 px spare",
+     "gate": true,
+     "pass": true,
+     "value": "6 px spare",
+     "detail": "5600 renders. Tightest: 6 px (stagger f3 SE). Swim, sleep and tread, gated with the rest on every build: 6 px (tread f4 SE). The four mount clips start a reachX beside the machine and are stamped into its cell (saddle.at), so they are not held to this one."
+    },
+    {
+     "id": "face",
+     "title": "The face resolves at 32 px/m: two eyes in front views, one in profile, none from behind",
+     "gate": true,
+     "pass": true,
+     "value": "8 / 8 facings",
+     "detail": "Every face group draws at S: eyes.open 2 · eyes.half 2 · eyes.shut 4 · eyes.wide 4 · eyes.left 2 · eyes.right 2 · brows.flat 0 · brows.up 0 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 3 · mouth.smile 3 px (the brows sit under the watchcap, reported). Every state changes its slot pixels at S against the default, except brows.up. At the diagonals these read the same as the default: eyes.wide SW, mouth.open SE, mouth.open SW."
+    },
+    {
+     "id": "hair",
+     "title": "Hair: no skull skin where the hair is — 16 facings, idle, walk and the head turned to its limits",
+     "gate": true,
+     "pass": true,
+     "value": "0 px",
+     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (mop): front hairline 1.474, corners 1.39, temples 1.425, over the ear 1.311, nape 1.225. The skin meant to show, most in one render: face and forehead 21 px, temples 4, over the ear line 1, nape 3. Painted scalp (hair-coloured skull) showing through the shell: at most 1 px."
+    },
+    {
+     "id": "gaze",
+     "title": "Gaze: eyes.left and eyes.right move the pupils at every facing where the eyes show",
+     "gate": true,
+     "pass": true,
+     "value": "10 facings",
+     "detail": "At 32 px/m, idle f0, 16 facings: the pupil (the ink and iris pixels) of eyes.left and of eyes.right against eyes.open, screen x of the pupils' centre (\"hidden\" where the only eye shown turns away in profile). Where two eyes show, eyes.left and eyes.right each move the pupils; where one eye shows in profile the two read apart (toward the camera the pupil stays, away it turns white)."
+    },
+    {
+     "id": "look",
+     "title": "Look-at: the head turned to every limit opens no gap in the hair, hood or collar; the aim lands within AIM.bar_deg",
+     "gate": true,
+     "pass": true,
+     "value": "0 px",
+     "detail": "256 renders: idle f0 and walk f2 at 16 facings, the head turned to each limit (yaw ±60, pitch -15 / 20 and the four corners; neck 0.4, head 0.6). Scalp inside the hair region: 0 px. See-through at the neck, collar or hood beyond the unturned pose: 0 px. Aim (share 1): for 21 targets 2 m away inside the limits, lookAt() then the turn points the head's +y within 2.83° of the target (worst at bearing 50°, -0.35 m); bar 9° (AIM.bar_deg)."
+    },
+    {
+     "id": "tones",
+     "title": "Tone discipline: each material lights at most four ramp steps in a frame (the contour step aside)",
+     "gate": true,
+     "pass": true,
+     "value": "4 steps",
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (shirt · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+    },
+    {
+     "id": "light",
+     "title": "Top-of-frame key: the rest pose at E is the mirror of W, to the pixel",
+     "gate": true,
+     "pass": true,
+     "value": "0 px differ",
+     "detail": "E against W mirrored: 0 px differ. S against itself mirrored (head snap off — an odd-width head cannot sit on a pixel centre and be centred on the pivot seam at once): 0 px. An upper-left key cannot pass this; the key is 0.000, 0.811, 0.585 (right, up, toward camera) — the fleet key without its left component."
+    },
+    {
+     "id": "budget",
+     "title": "Budget against rig 7 (reported: over 1,000 tris is allowed)",
+     "gate": false,
+     "pass": false,
+     "value": "1152 tris",
+     "detail": "1152 tris (573 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2098 KB of clip JSON against 2,155 KB for 35 · bind mesh 164 KB against 235 KB."
+    },
+    {
+     "id": "sidecar",
+     "title": "Gameplay sidecar: every clip, every frame, the sections its mount needs",
+     "gate": true,
+     "pass": true,
+     "value": "78 clips · 764 frames",
+     "detail": "Schema hidden-harbours/character-gameplay@1. Walk 0.609 m/s, run 1.675 m/s, ladder 0.545 m/s (the Fisher 0.727 and 2.0, scaled by this build's leg length 0.838; ladder 0.545). No section missing."
+    },
+    {
+     "id": "heights",
+     "title": "World heights: the crown in the plain idle is the build's designed height",
+     "gate": true,
+     "pass": true,
+     "value": "1.223 m",
+     "detail": "Crown in the plain idle 1.223 m (in this build's stance, plain, 1.223 m) against the build's 1.239 m (child, height step 0; the Fisher 1.782 designed, 1.766 in idle; rig 7's 1.523). Hip joint 0.488 (rig 7 0.587). Palms at rest 0.479 m. Legs 0.423 m hip to ankle (rig 7 0.541), arms 0.479 m shoulder to palm."
+    }
+   ]
+  },
+  "girl": {
+   "gated": "19 / 19",
+   "checks": [
+    {
+     "id": "timing",
+     "title": "Clip table equals the shipped sheets — frames, ms, one-shot, settle",
+     "gate": true,
+     "pass": true,
+     "value": "60 / 60",
+     "detail": "rig 6 not loaded — compared against the shipped string. helm_idle rides idle (6f/170ms) · helm_walk rides walk (8f/110ms) · oars_idle rides idle (6f/170ms) · oars_row rides walk (8f/110ms)"
+    },
+    {
+     "id": "skeleton",
+     "title": "Skeleton: 28 bones, parents first, identity bind, every deform length constant in every frame",
+     "gate": true,
+     "pass": true,
+     "value": "0.0000000 m",
+     "detail": "28 bones (17 deform + root + 10 sockets). Largest change in any joint-to-joint length over 764 frames: 0.0000000 m (idleCap f9 hand_R). No tip, cuff, hem or inseam bones."
+    },
+    {
+     "id": "skin",
+     "title": "Skin weights: every vertex sums to 1; the only blended ring is the waist",
+     "gate": true,
+     "pass": true,
+     "value": "8 blended",
+     "detail": "2246 vertices, 0 with weights that do not sum to 1. 8 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 0.739 m (and the bib or apron edge that rides it)."
+    },
+    {
+     "id": "roundtrip",
+     "title": "Export round trip: quaternions out → FK → skinned mesh equals the solver",
+     "gate": true,
+     "pass": true,
+     "value": "0.0000000 m",
+     "detail": "764 frames through clip() → quaternion → matrix → FK → linear-blend skin, against the solver's own worlds. Worst 0.0000000 m at boardDown+buckets f1; gate 0.000001 m."
+    },
+    {
+     "id": "continuity",
+     "title": "Quaternion tracks stay in one hemisphere frame to frame",
+     "gate": true,
+     "pass": true,
+     "value": "0 flips",
+     "detail": "Sign continuity on every bone of every clip. Largest joint step between two frames: 174.4° (mountCabDown f9→10 hip_R) — a slerp between neighbours never takes the long way round."
     },
     {
      "id": "rock",
@@ -1408,24 +1573,24 @@
      "title": "Contacts: no skate at the engine speed, no sole below the ground, limbs make their targets",
      "gate": true,
      "pass": true,
-     "value": "0.03 mm skate",
-     "detail": "Planted-foot drift against a ground moving at the clip speed: 0.03 mm (walk R). Deepest vertex below z = 0 on grounded clips: 0.1 mm (board f2). Limbs short of a target by > 5 mm on gated clips: none. Reported, not gated: astride 61 mm, astrideStand 55 mm, mountUp 107 mm, mountDown 103 mm, mountCab 60 mm, mountCabDown 58 mm — at the default saddle, whose seat and pegs these legs cannot reach. Saddle family at the fitted saddle (the default scaled to 0.4, the idle spot 0.6 m beside it): worst limb 0 mm, seat gap 0 mm, standing foot on the ground until the seat carries the body — reported (a build smaller than the Fisher)."
+     "value": "0.00 mm skate",
+     "detail": "Planted-foot drift against a ground moving at the clip speed: 0.00 mm (walk L). Deepest vertex below z = 0 on grounded clips: 0.1 mm (board f2). Limbs short of a target by > 5 mm on gated clips: none. Reported, not gated: drive 46 mm, astride 124 mm, astrideStand 144 mm, mountUp 283 mm, mountDown 280 mm, mountCab 161 mm, mountCabDown 163 mm, sitDown 15 mm, sitIdle 17 mm, standUp 15 mm — at the default saddle, whose seat and pegs these legs cannot reach. Saddle family at the fitted saddle (the default scaled to 0.4, the idle spot 0.6 m beside it): worst limb 0 mm, seat gap 0 mm, standing foot on the ground until the seat carries the body — reported (a build smaller than the Fisher)."
     },
     {
      "id": "travel",
      "title": "No limb teleports: every vertex moves ≤ 0.35 m between frames (scaled by limb length)",
      "gate": true,
      "pass": true,
-     "value": "0.322 m",
-     "detail": "Largest single-frame vertex move 0.322 m (swim f2→3), gate 0.358 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). The mounts at the fitted saddle: 0.270 m (mountDown f5→6), reported on a build smaller than the Fisher. Reported: the mounts at the default saddle and the world-contract clips (rail, bench, cab) on this build smaller than the Fisher, 0.564 m (mountCab f6→7). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.426 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.399 m (a 0.55 m drop in six frames, 570 ms)."
+     "value": "0.337 m",
+     "detail": "Largest single-frame vertex move 0.337 m (swim f1→2), gate 0.350 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). The mounts at the fitted saddle: 0.269 m (mountDown f5→6), reported on a build smaller than the Fisher. Reported: the mounts at the default saddle and the world-contract clips (rail, bench, cab) on this build smaller than the Fisher, 0.573 m (mountDown f8→9). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.413 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.392 m (a 0.55 m drop in six frames, 570 ms)."
     },
     {
      "id": "cell",
      "title": "Every frame fits the 80 × 104 cell at every facing, keyline included, 1 px spare",
      "gate": true,
      "pass": true,
-     "value": "5 px spare",
-     "detail": "5600 renders. Tightest: 5 px (drive f0 S). Swim, sleep and tread, gated with the rest on every build: 6 px (tread f4 SE). The four mount clips start a reachX beside the machine and are stamped into its cell (saddle.at), so they are not held to this one."
+     "value": "6 px spare",
+     "detail": "5600 renders. Tightest: 6 px (tread f4 SE). Swim, sleep and tread, gated with the rest on every build: 6 px (tread f4 SE). The four mount clips start a reachX beside the machine and are stamped into its cell (saddle.at), so they are not held to this one."
     },
     {
      "id": "face",
@@ -1433,7 +1598,7 @@
      "gate": true,
      "pass": true,
      "value": "8 / 8 facings",
-     "detail": "Every face group draws at S: eyes.open 2 · eyes.half 2 · eyes.shut 4 · eyes.wide 4 · eyes.left 2 · eyes.right 2 · brows.flat 0 · brows.up 0 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 3 · mouth.smile 3 px (the brows sit under the watchcap, reported). Every state changes its slot pixels at S against the default, except brows.up. At the diagonals these read the same as the default: mouth.open SE, mouth.open SW."
+     "detail": "Every face group draws at S: eyes.open 2 · eyes.half 2 · eyes.shut 4 · eyes.wide 4 · eyes.left 2 · eyes.right 2 · brows.flat 0 · brows.up 3 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 3 · mouth.smile 3 px. Every state changes its slot pixels at S against the default. At the diagonals these read the same as the default: mouth.open SE, mouth.open SW."
     },
     {
      "id": "hair",
@@ -1441,172 +1606,7 @@
      "gate": true,
      "pass": true,
      "value": "0 px",
-     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (mop): front hairline 1.474, corners 1.39, temples 1.425, over the ear 1.311, nape 1.225. The skin meant to show, most in one render: face and forehead 20 px, temples 5, over the ear line 1, nape 4. Painted scalp (hair-coloured skull) showing through the shell: at most 2 px."
-    },
-    {
-     "id": "gaze",
-     "title": "Gaze: eyes.left and eyes.right move the pupils at every facing where the eyes show",
-     "gate": true,
-     "pass": true,
-     "value": "11 facings",
-     "detail": "At 32 px/m, idle f0, 16 facings: the pupil (the ink and iris pixels) of eyes.left and of eyes.right against eyes.open, screen x of the pupils' centre (\"hidden\" where the only eye shown turns away in profile). Where two eyes show, eyes.left and eyes.right each move the pupils; where one eye shows in profile the two read apart (toward the camera the pupil stays, away it turns white)."
-    },
-    {
-     "id": "look",
-     "title": "Look-at: the head turned to every limit opens no gap in the hair, hood or collar; the aim lands within AIM.bar_deg",
-     "gate": true,
-     "pass": true,
-     "value": "0 px",
-     "detail": "256 renders: idle f0 and walk f2 at 16 facings, the head turned to each limit (yaw ±60, pitch -15 / 20 and the four corners; neck 0.4, head 0.6). Scalp inside the hair region: 0 px. See-through at the neck, collar or hood beyond the unturned pose: 0 px. Aim (share 1): for 21 targets 2 m away inside the limits, lookAt() then the turn points the head's +y within 2.82° of the target (worst at bearing 50°, -0.35 m); bar 9° (AIM.bar_deg)."
-    },
-    {
-     "id": "tones",
-     "title": "Tone discipline: each material lights at most four ramp steps in a frame (the contour step aside)",
-     "gate": true,
-     "pass": true,
-     "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (shirt · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
-    },
-    {
-     "id": "light",
-     "title": "Top-of-frame key: the rest pose at E is the mirror of W, to the pixel",
-     "gate": true,
-     "pass": true,
-     "value": "0 px differ",
-     "detail": "E against W mirrored: 0 px differ. S against itself mirrored (head snap off — an odd-width head cannot sit on a pixel centre and be centred on the pivot seam at once): 0 px. An upper-left key cannot pass this; the key is 0.000, 0.811, 0.585 (right, up, toward camera) — the fleet key without its left component."
-    },
-    {
-     "id": "budget",
-     "title": "Budget against rig 7 (reported: over 1,000 tris is allowed)",
-     "gate": false,
-     "pass": false,
-     "value": "1148 tris",
-     "detail": "1148 tris (571 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2089 KB of clip JSON against 2,155 KB for 35 · bind mesh 163 KB against 235 KB."
-    },
-    {
-     "id": "sidecar",
-     "title": "Gameplay sidecar: every clip, every frame, the sections its mount needs",
-     "gate": true,
-     "pass": true,
-     "value": "78 clips · 764 frames",
-     "detail": "Schema hidden-harbours/character-gameplay@1. Walk 0.743 m/s, run 2.043 m/s, ladder 0.545 m/s (the Fisher 0.727 and 2.0, scaled by this build's leg length 1.022; ladder 0.545). No section missing."
-    },
-    {
-     "id": "heights",
-     "title": "World heights: the crown in the plain idle is the build's designed height",
-     "gate": true,
-     "pass": true,
-     "value": "1.257 m",
-     "detail": "Crown in the plain idle 1.257 m (in this build's stance, plain, 1.257 m) against the build's 1.273 m (child, height step 0; the Fisher 1.782 designed, 1.766 in idle; rig 7's 1.523). Hip joint 0.583 (rig 7 0.587). Palms at rest 0.542 m. Legs 0.516 m hip to ankle (rig 7 0.541), arms 0.453 m shoulder to palm."
-    }
-   ]
-  },
-  "girl": {
-   "gated": "19 / 19",
-   "checks": [
-    {
-     "id": "timing",
-     "title": "Clip table equals the shipped sheets — frames, ms, one-shot, settle",
-     "gate": true,
-     "pass": true,
-     "value": "60 / 60",
-     "detail": "rig 6 not loaded — compared against the shipped string. helm_idle rides idle (6f/170ms) · helm_walk rides walk (8f/110ms) · oars_idle rides idle (6f/170ms) · oars_row rides walk (8f/110ms)"
-    },
-    {
-     "id": "skeleton",
-     "title": "Skeleton: 28 bones, parents first, identity bind, every deform length constant in every frame",
-     "gate": true,
-     "pass": true,
-     "value": "0.0000000 m",
-     "detail": "28 bones (17 deform + root + 10 sockets). Largest change in any joint-to-joint length over 764 frames: 0.0000000 m (board f6 foot_R). No tip, cuff, hem or inseam bones."
-    },
-    {
-     "id": "skin",
-     "title": "Skin weights: every vertex sums to 1; the only blended ring is the waist",
-     "gate": true,
-     "pass": true,
-     "value": "8 blended",
-     "detail": "2254 vertices, 0 with weights that do not sum to 1. 8 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 0.802 m (and the bib or apron edge that rides it)."
-    },
-    {
-     "id": "roundtrip",
-     "title": "Export round trip: quaternions out → FK → skinned mesh equals the solver",
-     "gate": true,
-     "pass": true,
-     "value": "0.0000000 m",
-     "detail": "764 frames through clip() → quaternion → matrix → FK → linear-blend skin, against the solver's own worlds. Worst 0.0000000 m at astride f2; gate 0.000001 m."
-    },
-    {
-     "id": "continuity",
-     "title": "Quaternion tracks stay in one hemisphere frame to frame",
-     "gate": true,
-     "pass": true,
-     "value": "0 flips",
-     "detail": "Sign continuity on every bone of every clip. Largest joint step between two frames: 140.8° (mountCab f6→7 hip_R) — a slerp between neighbours never takes the long way round."
-    },
-    {
-     "id": "rock",
-     "title": "Deck rock is a three-bone additive, keyed on the rock alone",
-     "gate": true,
-     "pass": true,
-     "value": "3 of 28 bones",
-     "detail": "3056 rocked frames (every clip, every frame, four sea states). Bones touched: spine, chest, head. Every other bone unchanged to 0.0000000. Deltas equal the table (keyed on the rock alone) to 0.0000000; clip + table through quaternions skins to the rocked solve within 0.0000000 m. Table: 147 rows. Rig 7 part 2 measured 21 of 45 bones and 176° of arm spread for one rock."
-    },
-    {
-     "id": "loops",
-     "title": "Loops close: u = 1 is u = 0, the ladder included (it is body-anchored)",
-     "gate": true,
-     "pass": true,
-     "value": "0.0000000 m",
-     "detail": "42 looping clips. Worst seam 0.0000000 m (stagger)."
-    },
-    {
-     "id": "handoffs",
-     "title": "One-shots meet the clips they hand to, to the micron",
-     "gate": true,
-     "pass": true,
-     "value": "0.0000000 m",
-     "detail": "board last = idle on the deck 0.0000000 · boardDown f0 = idle on the deck 0.0000000 · boardDown last = idle on the dock 0.0000000 · mountUp f0 = idle beside the machine 0.0000000 · mountUp last = astride f0 0.0000000 · mountDown f0 = astride f0 0.0000000 · mountDown last = idle beside 0.0000000 · mountCab last = astride(bench) f0 0.0000000 · mountCabDown f0 = astride(bench) f0 0.0000000 · reach last = idle 0.0000000 · idleShift f0 = idle f0 0.0000000 · idleShift last = idle f0 0.0000000 · idleScratch f0 = idle f0 0.0000000 · idleScratch last = idle f0 0.0000000 · idleHips f0 = idle f0 0.0000000 · idleHips last = idle f0 0.0000000 · idleLook f0 = idle f0 0.0000000 · idleLook last = idle f0 0.0000000 · idlePockets f0 = idle f0 0.0000000 · idlePockets last = idle f0 0.0000000 · idleSky f0 = idle f0 0.0000000 · idleSky last = idle f0 0.0000000 · idleStretch f0 = idle f0 0.0000000 · idleStretch last = idle f0 0.0000000 · idleCap f0 = idle f0 0.0000000 · idleCap last = idle f0 0.0000000 · idleBounce f0 = idle f0 0.0000000 · idleBounce last = idle f0 0.0000000 · stanceOut f0 = idle f0 0.0000000 · stanceIn f0 = the plain idle 0.0000000 · stanceIn last = idle f0 0.0000000 · plain: the plain idle = idle f0 0.0000000 · twoHandStart f0 = twoHandIdle f0 0.0000000 · twoHandStart last = twoHandWalk f0 0.0000000 · twoHandLift f0 = idle f0 0.0000000 · twoHandLift last = twoHandIdle f0 0.0000000 · twoHandSet f0 = twoHandIdle f0 0.0000000 · twoHandSet last = idle f0 0.0000000 · pickShell f0 = idle f0 0.0000000 · pickShell last = idle f0 0.0000000 · sitDown f0 = idle f0 0.0000000 · sitDown last = sitIdle f0 0.0000000 · standUp f0 = sitIdle f0 0.0000000 · standUp last = idle f0 0.0000000"
-    },
-    {
-     "id": "contacts",
-     "title": "Contacts: no skate at the engine speed, no sole below the ground, limbs make their targets",
-     "gate": true,
-     "pass": true,
-     "value": "0.02 mm skate",
-     "detail": "Planted-foot drift against a ground moving at the clip speed: 0.02 mm (walk R). Deepest vertex below z = 0 on grounded clips: 0.1 mm (board f2). Limbs short of a target by > 5 mm on gated clips: none. Reported, not gated: astride 64 mm, astrideStand 56 mm, mountUp 106 mm, mountDown 103 mm, mountCab 61 mm, mountCabDown 61 mm — at the default saddle, whose seat and pegs these legs cannot reach. Saddle family at the fitted saddle (the default scaled to 0.4, the idle spot 0.6 m beside it): worst limb 0 mm, seat gap 0 mm, standing foot on the ground until the seat carries the body — reported (a build smaller than the Fisher)."
-    },
-    {
-     "id": "travel",
-     "title": "No limb teleports: every vertex moves ≤ 0.35 m between frames (scaled by limb length)",
-     "gate": true,
-     "pass": true,
-     "value": "0.320 m",
-     "detail": "Largest single-frame vertex move 0.320 m (swim f2→3), gate 0.359 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). The mounts at the fitted saddle: 0.264 m (mountDown f5→6), reported on a build smaller than the Fisher. Reported: the mounts at the default saddle and the world-contract clips (rail, bench, cab) on this build smaller than the Fisher, 0.562 m (mountCab f6→7). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.426 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.398 m (a 0.55 m drop in six frames, 570 ms)."
-    },
-    {
-     "id": "cell",
-     "title": "Every frame fits the 80 × 104 cell at every facing, keyline included, 1 px spare",
-     "gate": true,
-     "pass": true,
-     "value": "5 px spare",
-     "detail": "5600 renders. Tightest: 5 px (drive f0 S). Swim, sleep and tread, gated with the rest on every build: 6 px (tread f4 SE). The four mount clips start a reachX beside the machine and are stamped into its cell (saddle.at), so they are not held to this one."
-    },
-    {
-     "id": "face",
-     "title": "The face resolves at 32 px/m: two eyes in front views, one in profile, none from behind",
-     "gate": true,
-     "pass": true,
-     "value": "8 / 8 facings",
-     "detail": "Every face group draws at S: eyes.open 2 · eyes.half 2 · eyes.shut 4 · eyes.wide 4 · eyes.left 2 · eyes.right 2 · brows.flat 0 · brows.up 2 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 3 · mouth.smile 3 px. Every state changes its slot pixels at S against the default. At the diagonals every state still changes pixels."
-    },
-    {
-     "id": "hair",
-     "title": "Hair: no skull skin where the hair is — 16 facings, idle, walk and the head turned to its limits",
-     "gate": true,
-     "pass": true,
-     "value": "0 px",
-     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (long): front hairline 1.466, corners 1.39, temples 1.425, over the ear 1.311, nape 1.2. The skin meant to show, most in one render: face and forehead 19 px, temples 4, over the ear line 0, nape 0. Painted scalp (hair-coloured skull) showing through the shell: at most 1 px."
+     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (long): front hairline 1.471, corners 1.39, temples 1.425, over the ear 1.311, nape 1.2. The skin meant to show, most in one render: face and forehead 23 px, temples 4, over the ear line 0, nape 0. Painted scalp (hair-coloured skull) showing through the shell: at most 1 px."
     },
     {
      "id": "gaze",
@@ -1622,7 +1622,7 @@
      "gate": true,
      "pass": true,
      "value": "0 px",
-     "detail": "256 renders: idle f0 and walk f2 at 16 facings, the head turned to each limit (yaw ±60, pitch -15 / 20 and the four corners; neck 0.4, head 0.6). Scalp inside the hair region: 0 px. See-through at the neck, collar or hood beyond the unturned pose: 0 px. Aim (share 1): for 21 targets 2 m away inside the limits, lookAt() then the turn points the head's +y within 2.82° of the target (worst at bearing 50°, -0.35 m); bar 9° (AIM.bar_deg)."
+     "detail": "256 renders: idle f0 and walk f2 at 16 facings, the head turned to each limit (yaw ±60, pitch -15 / 20 and the four corners; neck 0.4, head 0.6). Scalp inside the hair region: 0 px. See-through at the neck, collar or hood beyond the unturned pose: 0 px. Aim (share 1): for 21 targets 2 m away inside the limits, lookAt() then the turn points the head's +y within 2.83° of the target (worst at bearing 50°, -0.35 m); bar 9° (AIM.bar_deg)."
     },
     {
      "id": "tones",
@@ -1645,8 +1645,8 @@
      "title": "Budget against rig 7 (reported: over 1,000 tris is allowed)",
      "gate": false,
      "pass": false,
-     "value": "1146 tris",
-     "detail": "1146 tris (554 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2097 KB of clip JSON against 2,155 KB for 35 · bind mesh 160 KB against 235 KB."
+     "value": "1142 tris",
+     "detail": "1142 tris (552 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2096 KB of clip JSON against 2,155 KB for 35 · bind mesh 159 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -1654,15 +1654,15 @@
      "gate": true,
      "pass": true,
      "value": "78 clips · 764 frames",
-     "detail": "Schema hidden-harbours/character-gameplay@1. Walk 0.745 m/s, run 2.05 m/s, ladder 0.545 m/s (the Fisher 0.727 and 2.0, scaled by this build's leg length 1.025; ladder 0.545). No section missing."
+     "detail": "Schema hidden-harbours/character-gameplay@1. Walk 0.611 m/s, run 1.681 m/s, ladder 0.545 m/s (the Fisher 0.727 and 2.0, scaled by this build's leg length 0.840; ladder 0.545). No section missing."
     },
     {
      "id": "heights",
      "title": "World heights: the crown in the plain idle is the build's designed height",
      "gate": true,
      "pass": true,
-     "value": "1.262 m",
-     "detail": "Crown in the plain idle 1.262 m (in this build's stance, plain, 1.262 m) against the build's 1.278 m (child, height step 0; the Fisher 1.782 designed, 1.766 in idle; rig 7's 1.523). Hip joint 0.583 (rig 7 0.587). Palms at rest 0.541 m. Legs 0.518 m hip to ankle (rig 7 0.541), arms 0.452 m shoulder to palm."
+     "value": "1.224 m",
+     "detail": "Crown in the plain idle 1.224 m (in this build's stance, plain, 1.224 m) against the build's 1.240 m (child, height step 0; the Fisher 1.782 designed, 1.766 in idle; rig 7's 1.523). Hip joint 0.488 (rig 7 0.587). Palms at rest 0.478 m. Legs 0.424 m hip to ankle (rig 7 0.541), arms 0.477 m shoulder to palm."
     }
    ]
   },
@@ -1763,7 +1763,7 @@
      "gate": true,
      "pass": true,
      "value": "8 / 8 facings",
-     "detail": "Every face group draws at S: eyes.open 6 · eyes.half 6 · eyes.shut 8 · eyes.wide 4 · eyes.left 6 · eyes.right 6 · brows.flat 0 · brows.up 1 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 3 · mouth.smile 3 px (the brows sit under the captain, reported). Every state changes its slot pixels at S against the default. At the diagonals these read the same as the default: brows.up SE, brows.up SW."
+     "detail": "Every face group draws at S: eyes.open 6 · eyes.half 6 · eyes.shut 8 · eyes.wide 4 · eyes.left 6 · eyes.right 6 · brows.flat 0 · brows.up 0 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 3 · mouth.smile 3 px (the brows sit under the captain, reported). Every state changes its slot pixels at S against the default, except brows.up. At the diagonals these read the same as the default: brows.up SE, brows.up SW."
     },
     {
      "id": "hair",
@@ -1936,7 +1936,7 @@
      "gate": true,
      "pass": true,
      "value": "0 px",
-     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (bun): front hairline 1.449, corners 1.39, temples 1.425, over the ear 1.311, nape 1.26. The skin meant to show, most in one render: face and forehead 21 px, temples 5, over the ear line 1, nape 8. Painted scalp (hair-coloured skull) showing through the shell: at most 1 px."
+     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (bun): front hairline 1.449, corners 1.39, temples 1.425, over the ear 1.311, nape 1.26. The skin meant to show, most in one render: face and forehead 21 px, temples 5, over the ear line 2, nape 8. Painted scalp (hair-coloured skull) showing through the shell: at most 0 px."
     },
     {
      "id": "gaze",
@@ -2407,7 +2407,7 @@
      "gate": true,
      "pass": true,
      "value": "0.375 m",
-     "detail": "Largest single-frame vertex move 0.375 m (board f1→2), gate 0.491 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). Cloth (skirt, apron) reported: 0.299 m (reach f4→5). The mounts at the fitted saddle: 0.260 m (mountDown f11→12). Reported: the mounts at the default saddle, 0.700 m (mountDown f7→8). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.521 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.400 m (a 0.55 m drop in six frames, 570 ms)."
+     "detail": "Largest single-frame vertex move 0.375 m (board f1→2), gate 0.491 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). Cloth (skirt, apron) reported: 0.299 m (reach f4→5). The mounts at the fitted saddle: 0.260 m (mountDown f11→12). Reported: the mounts at the default saddle, 0.700 m (mountDown f7→8). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.522 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.400 m (a 0.55 m drop in six frames, 570 ms)."
     },
     {
      "id": "cell",
@@ -3091,7 +3091,7 @@
      "gate": true,
      "pass": true,
      "value": "0 px",
-     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (buzz): front hairline 1.425, corners 1.425, temples 1.425, over the ear 1.311, nape 1.3. The skin meant to show, most in one render: face and forehead 20 px, temples 6, over the ear line 1, nape 10. Painted scalp (hair-coloured skull) showing through the shell: at most 37 px."
+     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (buzz): front hairline 1.425, corners 1.425, temples 1.425, over the ear 1.311, nape 1.3. The skin meant to show, most in one render: face and forehead 20 px, temples 6, over the ear line 2, nape 10. Painted scalp (hair-coloured skull) showing through the shell: at most 37 px."
     },
     {
      "id": "gaze",
@@ -3248,7 +3248,7 @@
      "gate": true,
      "pass": true,
      "value": "8 / 8 facings",
-     "detail": "Every face group draws at S: eyes.open 2 · eyes.half 2 · eyes.shut 4 · eyes.wide 4 · eyes.left 2 · eyes.right 2 · brows.flat 0 · brows.up 4 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 3 · mouth.smile 3 px (the brows sit under the ballcap, reported). Every state changes its slot pixels at S against the default. At the diagonals every state still changes pixels."
+     "detail": "Every face group draws at S: eyes.open 2 · eyes.half 2 · eyes.shut 4 · eyes.wide 4 · eyes.left 2 · eyes.right 2 · brows.flat 0 · brows.up 2 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 3 · mouth.smile 3 px (the brows sit under the ballcap, reported). Every state changes its slot pixels at S against the default. At the diagonals every state still changes pixels."
     },
     {
      "id": "hair",
@@ -3586,7 +3586,7 @@
      "gate": true,
      "pass": true,
      "value": "0 px",
-     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (crop): front hairline 1.452, corners 1.39, temples 1.425, over the ear 1.311, nape 1.245. The skin meant to show, most in one render: face and forehead 27 px, temples 6, over the ear line 1, nape 6. Painted scalp (hair-coloured skull) showing through the shell: at most 1 px."
+     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (crop): front hairline 1.452, corners 1.39, temples 1.425, over the ear 1.311, nape 1.245. The skin meant to show, most in one render: face and forehead 27 px, temples 6, over the ear line 2, nape 6. Painted scalp (hair-coloured skull) showing through the shell: at most 1 px."
     },
     {
      "id": "gaze",
@@ -3610,7 +3610,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (over · idle f0 SE). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -3751,7 +3751,7 @@
      "gate": true,
      "pass": true,
      "value": "0 px",
-     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (bald): bald: the horseshoe, back of the head, canonical z 1.3-1.425. The skin meant to show, most in one render: face and forehead 21 px, temples 5, over the ear line 2, nape 16. Painted scalp (hair-coloured skull) showing through the shell: at most 11 px."
+     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (bald): bald: the horseshoe, back of the head, canonical z 1.3-1.425. The skin meant to show, most in one render: face and forehead 20 px, temples 5, over the ear line 2, nape 15. Painted scalp (hair-coloured skull) showing through the shell: at most 11 px."
     },
     {
      "id": "gaze",
@@ -3892,7 +3892,7 @@
      "gate": true,
      "pass": true,
      "value": "0.405 m",
-     "detail": "Largest single-frame vertex move 0.405 m (cast f4→5), gate 0.567 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). The mounts at the fitted saddle: 0.265 m (mountDown f8→9). Reported: the mounts at the default saddle, 0.672 m (mountDown f7→8). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.587 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.405 m (a 0.55 m drop in six frames, 570 ms)."
+     "detail": "Largest single-frame vertex move 0.405 m (cast f4→5), gate 0.567 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). The mounts at the fitted saddle: 0.265 m (mountDown f8→9). Reported: the mounts at the default saddle, 0.672 m (mountDown f7→8). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.588 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.405 m (a 0.55 m drop in six frames, 570 ms)."
     },
     {
      "id": "cell",
@@ -4057,7 +4057,7 @@
      "gate": true,
      "pass": true,
      "value": "0.429 m",
-     "detail": "Largest single-frame vertex move 0.429 m (cast f4→5), gate 0.587 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). The mounts at the fitted saddle: 0.267 m (mountDown f3→4). Reported: the mounts at the default saddle, 0.643 m (mountDown f7→8). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.610 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.396 m (a 0.55 m drop in six frames, 570 ms)."
+     "detail": "Largest single-frame vertex move 0.429 m (cast f4→5), gate 0.587 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). The mounts at the fitted saddle: 0.267 m (mountDown f3→4). Reported: the mounts at the default saddle, 0.643 m (mountDown f7→8). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.611 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.396 m (a 0.55 m drop in six frames, 570 ms)."
     },
     {
      "id": "cell",
@@ -4818,7 +4818,7 @@
      "gate": true,
      "pass": true,
      "value": "0.0000000 m",
-     "detail": "28 bones (17 deform + root + 10 sockets). Largest change in any joint-to-joint length over 764 frames: 0.0000000 m (walk f0 hand_R). No tip, cuff, hem or inseam bones."
+     "detail": "28 bones (17 deform + root + 10 sockets). Largest change in any joint-to-joint length over 764 frames: 0.0000000 m (idleStretch f8 hand_R). No tip, cuff, hem or inseam bones."
     },
     {
      "id": "skin",
@@ -4826,7 +4826,7 @@
      "gate": true,
      "pass": true,
      "value": "8 blended",
-     "detail": "2302 vertices, 0 with weights that do not sum to 1. 8 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 0.802 m (and the bib or apron edge that rides it)."
+     "detail": "2302 vertices, 0 with weights that do not sum to 1. 8 distinct blended positions (spine 0.5 / chest 0.5), all on this build's waist ring at 0.740 m (and the bib or apron edge that rides it)."
     },
     {
      "id": "roundtrip",
@@ -4834,7 +4834,7 @@
      "gate": true,
      "pass": true,
      "value": "0.0000000 m",
-     "detail": "764 frames through clip() → quaternion → matrix → FK → linear-blend skin, against the solver's own worlds. Worst 0.0000000 m at astrideStand f1; gate 0.000001 m."
+     "detail": "764 frames through clip() → quaternion → matrix → FK → linear-blend skin, against the solver's own worlds. Worst 0.0000000 m at astride f1; gate 0.000001 m."
     },
     {
      "id": "continuity",
@@ -4842,7 +4842,7 @@
      "gate": true,
      "pass": true,
      "value": "0 flips",
-     "detail": "Sign continuity on every bone of every clip. Largest joint step between two frames: 141.6° (mountCab f6→7 hip_R) — a slerp between neighbours never takes the long way round."
+     "detail": "Sign continuity on every bone of every clip. Largest joint step between two frames: 174.9° (mountCabDown f9→10 hip_R) — a slerp between neighbours never takes the long way round."
     },
     {
      "id": "rock",
@@ -4858,7 +4858,7 @@
      "gate": true,
      "pass": true,
      "value": "0.0000000 m",
-     "detail": "42 looping clips. Worst seam 0.0000000 m (ladderDown)."
+     "detail": "42 looping clips. Worst seam 0.0000000 m (balance)."
     },
     {
      "id": "handoffs",
@@ -4873,24 +4873,24 @@
      "title": "Contacts: no skate at the engine speed, no sole below the ground, limbs make their targets",
      "gate": true,
      "pass": true,
-     "value": "0.03 mm skate",
-     "detail": "Planted-foot drift against a ground moving at the clip speed: 0.03 mm (walk R). Deepest vertex below z = 0 on grounded clips: 0.1 mm (board f2). Limbs short of a target by > 5 mm on gated clips: none. Reported, not gated: astride 61 mm, astrideStand 55 mm, mountUp 107 mm, mountDown 103 mm, mountCab 60 mm, mountCabDown 58 mm — at the default saddle, whose seat and pegs these legs cannot reach. Saddle family at the fitted saddle (the default scaled to 0.4, the idle spot 0.6 m beside it): worst limb 0 mm, seat gap 0 mm, standing foot on the ground until the seat carries the body — reported (a build smaller than the Fisher)."
+     "value": "0.00 mm skate",
+     "detail": "Planted-foot drift against a ground moving at the clip speed: 0.00 mm (walk L). Deepest vertex below z = 0 on grounded clips: 0.1 mm (board f2). Limbs short of a target by > 5 mm on gated clips: none. Reported, not gated: drive 47 mm, astride 123 mm, astrideStand 143 mm, mountUp 284 mm, mountDown 280 mm, mountCab 161 mm, mountCabDown 163 mm, sitDown 14 mm, sitIdle 16 mm, standUp 14 mm — at the default saddle, whose seat and pegs these legs cannot reach. Saddle family at the fitted saddle (the default scaled to 0.4, the idle spot 0.6 m beside it): worst limb 0 mm, seat gap 0 mm, standing foot on the ground until the seat carries the body — reported (a build smaller than the Fisher)."
     },
     {
      "id": "travel",
      "title": "No limb teleports: every vertex moves ≤ 0.35 m between frames (scaled by limb length)",
      "gate": true,
      "pass": true,
-     "value": "0.322 m",
-     "detail": "Largest single-frame vertex move 0.322 m (swim f2→3), gate 0.358 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). The mounts at the fitted saddle: 0.270 m (mountDown f5→6), reported on a build smaller than the Fisher. Reported: the mounts at the default saddle and the world-contract clips (rail, bench, cab) on this build smaller than the Fisher, 0.564 m (mountCab f6→7). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.428 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.399 m (a 0.55 m drop in six frames, 570 ms)."
+     "value": "0.338 m",
+     "detail": "Largest single-frame vertex move 0.338 m (swim f2→3), gate 0.350 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). The mounts at the fitted saddle: 0.274 m (mountDown f5→6), reported on a build smaller than the Fisher. Reported: the mounts at the default saddle and the world-contract clips (rail, bench, cab) on this build smaller than the Fisher, 0.575 m (mountDown f8→9). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.417 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.392 m (a 0.55 m drop in six frames, 570 ms)."
     },
     {
      "id": "cell",
      "title": "Every frame fits the 80 × 104 cell at every facing, keyline included, 1 px spare",
      "gate": true,
      "pass": true,
-     "value": "5 px spare",
-     "detail": "5600 renders. Tightest: 5 px (drive f0 S). Swim, sleep and tread, gated with the rest on every build: 6 px (tread f4 SE). The four mount clips start a reachX beside the machine and are stamped into its cell (saddle.at), so they are not held to this one."
+     "value": "6 px spare",
+     "detail": "5600 renders. Tightest: 6 px (stagger f3 SE). Swim, sleep and tread, gated with the rest on every build: 6 px (tread f4 SE). The four mount clips start a reachX beside the machine and are stamped into its cell (saddle.at), so they are not held to this one."
     },
     {
      "id": "face",
@@ -4898,7 +4898,7 @@
      "gate": true,
      "pass": true,
      "value": "8 / 8 facings",
-     "detail": "Every face group draws at S: eyes.open 2 · eyes.half 2 · eyes.shut 4 · eyes.wide 4 · eyes.left 2 · eyes.right 2 · brows.flat 0 · brows.up 0 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 3 · mouth.smile 3 px (the brows sit under the watchcap, reported). Every state changes its slot pixels at S against the default, except brows.up. At the diagonals every state still changes pixels."
+     "detail": "Every face group draws at S: eyes.open 2 · eyes.half 2 · eyes.shut 4 · eyes.wide 4 · eyes.left 2 · eyes.right 2 · brows.flat 0 · brows.up 0 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 3 · mouth.smile 3 px (the brows sit under the watchcap, reported). Every state changes its slot pixels at S against the default, except brows.up. At the diagonals these read the same as the default: mouth.open SE, mouth.open SW."
     },
     {
      "id": "hair",
@@ -4906,14 +4906,14 @@
      "gate": true,
      "pass": true,
      "value": "0 px",
-     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (mop): front hairline 1.466, corners 1.39, temples 1.425, over the ear 1.311, nape 1.225. The skin meant to show, most in one render: face and forehead 19 px, temples 4, over the ear line 1, nape 4. Painted scalp (hair-coloured skull) showing through the shell: at most 2 px."
+     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (mop): front hairline 1.471, corners 1.39, temples 1.425, over the ear 1.311, nape 1.225. The skin meant to show, most in one render: face and forehead 20 px, temples 4, over the ear line 2, nape 3. Painted scalp (hair-coloured skull) showing through the shell: at most 2 px."
     },
     {
      "id": "gaze",
      "title": "Gaze: eyes.left and eyes.right move the pupils at every facing where the eyes show",
      "gate": true,
      "pass": true,
-     "value": "11 facings",
+     "value": "10 facings",
      "detail": "At 32 px/m, idle f0, 16 facings: the pupil (the ink and iris pixels) of eyes.left and of eyes.right against eyes.open, screen x of the pupils' centre (\"hidden\" where the only eye shown turns away in profile). Where two eyes show, eyes.left and eyes.right each move the pupils; where one eye shows in profile the two read apart (toward the camera the pupil stays, away it turns white)."
     },
     {
@@ -4922,7 +4922,7 @@
      "gate": true,
      "pass": true,
      "value": "0 px",
-     "detail": "256 renders: idle f0 and walk f2 at 16 facings, the head turned to each limit (yaw ±60, pitch -15 / 20 and the four corners; neck 0.4, head 0.6). Scalp inside the hair region: 0 px. See-through at the neck, collar or hood beyond the unturned pose: 0 px. Aim (share 1): for 21 targets 2 m away inside the limits, lookAt() then the turn points the head's +y within 2.82° of the target (worst at bearing 50°, -0.35 m); bar 9° (AIM.bar_deg)."
+     "detail": "256 renders: idle f0 and walk f2 at 16 facings, the head turned to each limit (yaw ±60, pitch -15 / 20 and the four corners; neck 0.4, head 0.6). Scalp inside the hair region: 0 px. See-through at the neck, collar or hood beyond the unturned pose: 0 px. Aim (share 1): for 21 targets 2 m away inside the limits, lookAt() then the turn points the head's +y within 2.83° of the target (worst at bearing 50°, -0.35 m); bar 9° (AIM.bar_deg)."
     },
     {
      "id": "tones",
@@ -4930,7 +4930,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (boot · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (shirtD · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -4946,7 +4946,7 @@
      "gate": false,
      "pass": false,
      "value": "1156 tris",
-     "detail": "1156 tris (573 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2089 KB of clip JSON against 2,155 KB for 35 · bind mesh 164 KB against 235 KB."
+     "detail": "1156 tris (573 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2098 KB of clip JSON against 2,155 KB for 35 · bind mesh 164 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -4954,15 +4954,15 @@
      "gate": true,
      "pass": true,
      "value": "78 clips · 764 frames",
-     "detail": "Schema hidden-harbours/character-gameplay@1. Walk 0.743 m/s, run 2.043 m/s, ladder 0.545 m/s (the Fisher 0.727 and 2.0, scaled by this build's leg length 1.022; ladder 0.545). No section missing."
+     "detail": "Schema hidden-harbours/character-gameplay@1. Walk 0.609 m/s, run 1.675 m/s, ladder 0.545 m/s (the Fisher 0.727 and 2.0, scaled by this build's leg length 0.838; ladder 0.545). No section missing."
     },
     {
      "id": "heights",
      "title": "World heights: the crown in the plain idle is the build's designed height",
      "gate": true,
      "pass": true,
-     "value": "1.263 m",
-     "detail": "Crown in the plain idle 1.263 m (in this build's stance, plain, 1.263 m) against the build's 1.279 m (child, height step 0; the Fisher 1.782 designed, 1.766 in idle; rig 7's 1.523). Hip joint 0.583 (rig 7 0.587). Palms at rest 0.542 m. Legs 0.516 m hip to ankle (rig 7 0.541), arms 0.453 m shoulder to palm."
+     "value": "1.226 m",
+     "detail": "Crown in the plain idle 1.226 m (in this build's stance, plain, 1.226 m) against the build's 1.242 m (child, height step 0; the Fisher 1.782 designed, 1.766 in idle; rig 7's 1.523). Hip joint 0.488 (rig 7 0.587). Palms at rest 0.479 m. Legs 0.423 m hip to ankle (rig 7 0.541), arms 0.479 m shoulder to palm."
     }
    ]
   }
@@ -4970,10 +4970,9 @@
  "asProposed": {
   "fisher": {
    "gated": "19 / 19",
-   "build": {
+   "person": {
     "headSize": "big",
-    "stance": "plain",
-    "proportions": "scaled"
+    "stance": "plain"
    },
    "checks": [
     {
@@ -5078,7 +5077,7 @@
      "gate": true,
      "pass": true,
      "value": "0 px",
-     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (mop): front hairline 1.428, corners 1.39, temples 1.425, over the ear 1.311, nape 1.225. The skin meant to show, most in one render: face and forehead 40 px, temples 8, over the ear line 1, nape 9. Painted scalp (hair-coloured skull) showing through the shell: at most 1 px."
+     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (mop): front hairline 1.428, corners 1.39, temples 1.425, over the ear 1.311, nape 1.225. The skin meant to show, most in one render: face and forehead 40 px, temples 8, over the ear line 3, nape 9. Painted scalp (hair-coloured skull) showing through the shell: at most 1 px."
     },
     {
      "id": "gaze",
@@ -5118,7 +5117,7 @@
      "gate": false,
      "pass": false,
      "value": "1165 tris",
-     "detail": "1165 tris (565 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2077 KB of clip JSON against 2,155 KB for 35 · bind mesh 154 KB against 235 KB."
+     "detail": "1165 tris (565 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2073 KB of clip JSON against 2,155 KB for 35 · bind mesh 154 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -5140,10 +5139,9 @@
   },
   "ginny": {
    "gated": "19 / 19",
-   "build": {
+   "person": {
     "headSize": "big",
-    "stance": "easy",
-    "proportions": "scaled"
+    "stance": "easy"
    },
    "checks": [
     {
@@ -5288,7 +5286,7 @@
      "gate": false,
      "pass": false,
      "value": "1157 tris",
-     "detail": "1157 tris (549 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2123 KB of clip JSON against 2,155 KB for 35 · bind mesh 159 KB against 235 KB."
+     "detail": "1157 tris (549 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2119 KB of clip JSON against 2,155 KB for 35 · bind mesh 159 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -5310,10 +5308,9 @@
   },
   "skipper": {
    "gated": "19 / 19",
-   "build": {
+   "person": {
     "headSize": "big",
-    "stance": "folded",
-    "proportions": "scaled"
+    "stance": "folded"
    },
    "checks": [
     {
@@ -5393,8 +5390,8 @@
      "title": "No limb teleports: every vertex moves ≤ 0.35 m between frames (scaled by limb length)",
      "gate": true,
      "pass": true,
-     "value": "0.432 m",
-     "detail": "Largest single-frame vertex move 0.432 m (idleSky f4→5), gate 0.512 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). The mounts at the fitted saddle: 0.257 m (mountDown f3→4). Reported: the mounts at the default saddle, 0.696 m (mountDown f7→8). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.599 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.404 m (a 0.55 m drop in six frames, 570 ms)."
+     "value": "0.409 m",
+     "detail": "Largest single-frame vertex move 0.409 m (swim f4→5), gate 0.512 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). The mounts at the fitted saddle: 0.257 m (mountDown f3→4). Reported: the mounts at the default saddle, 0.696 m (mountDown f7→8). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.599 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.404 m (a 0.55 m drop in six frames, 570 ms)."
     },
     {
      "id": "cell",
@@ -5458,7 +5455,7 @@
      "gate": false,
      "pass": false,
      "value": "1444 tris",
-     "detail": "1444 tris (722 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2140 KB of clip JSON against 2,155 KB for 35 · bind mesh 207 KB against 235 KB."
+     "detail": "1444 tris (722 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2136 KB of clip JSON against 2,155 KB for 35 · bind mesh 207 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -5480,10 +5477,9 @@
   },
   "nan": {
    "gated": "19 / 19",
-   "build": {
+   "person": {
     "headSize": "big",
-    "stance": "stooped",
-    "proportions": "scaled"
+    "stance": "stooped"
    },
    "checks": [
     {
@@ -5580,7 +5576,7 @@
      "gate": true,
      "pass": true,
      "value": "8 / 8 facings",
-     "detail": "Every face group draws at S: eyes.open 6 · eyes.half 6 · eyes.shut 8 · eyes.wide 4 · eyes.left 6 · eyes.right 6 · brows.flat 0 · brows.up 2 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 3 · mouth.smile 3 px (the brows sit under the kerchief, reported). Every state changes its slot pixels at S against the default. At the diagonals every state still changes pixels."
+     "detail": "Every face group draws at S: eyes.open 6 · eyes.half 6 · eyes.shut 8 · eyes.wide 4 · eyes.left 6 · eyes.right 6 · brows.flat 0 · brows.up 0 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 3 · mouth.smile 3 px (the brows sit under the kerchief, reported). Every state changes its slot pixels at S against the default, except brows.up. At the diagonals every state still changes pixels."
     },
     {
      "id": "hair",
@@ -5588,7 +5584,7 @@
      "gate": true,
      "pass": true,
      "value": "0 px",
-     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (bun): front hairline 1.432, corners 1.39, temples 1.425, over the ear 1.311, nape 1.335. The skin meant to show, most in one render: face and forehead 32 px, temples 6, over the ear line 2, nape 20. Painted scalp (hair-coloured skull) showing through the shell: at most 1 px."
+     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (bun): front hairline 1.432, corners 1.39, temples 1.425, over the ear 1.311, nape 1.335. The skin meant to show, most in one render: face and forehead 32 px, temples 6, over the ear line 3, nape 20. Painted scalp (hair-coloured skull) showing through the shell: at most 1 px."
     },
     {
      "id": "gaze",
@@ -5628,7 +5624,7 @@
      "gate": false,
      "pass": false,
      "value": "1208 tris",
-     "detail": "1208 tris (604 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2139 KB of clip JSON against 2,155 KB for 35 · bind mesh 173 KB against 235 KB."
+     "detail": "1208 tris (604 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2135 KB of clip JSON against 2,155 KB for 35 · bind mesh 173 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -5650,10 +5646,9 @@
   },
   "deckboss": {
    "gated": "19 / 19",
-   "build": {
+   "person": {
     "headSize": "big",
-    "stance": "folded",
-    "proportions": "scaled"
+    "stance": "folded"
    },
    "checks": [
     {
@@ -5734,7 +5729,7 @@
      "gate": true,
      "pass": true,
      "value": "0.508 m",
-     "detail": "Largest single-frame vertex move 0.508 m (swim f4→5), gate 0.613 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). The mounts at the fitted saddle: 0.293 m (mountDown f3→4). Reported: the mounts at the default saddle, 0.680 m (mountDown f7→8). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.675 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.404 m (a 0.55 m drop in six frames, 570 ms)."
+     "detail": "Largest single-frame vertex move 0.508 m (swim f4→5), gate 0.613 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). The mounts at the fitted saddle: 0.293 m (mountDown f3→4). Reported: the mounts at the default saddle, 0.680 m (mountDown f7→8). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.676 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.404 m (a 0.55 m drop in six frames, 570 ms)."
     },
     {
      "id": "cell",
@@ -5750,7 +5745,7 @@
      "gate": true,
      "pass": true,
      "value": "8 / 8 facings",
-     "detail": "Every face group draws at S: eyes.open 2 · eyes.half 2 · eyes.shut 4 · eyes.wide 4 · eyes.left 2 · eyes.right 2 · brows.flat 0 · brows.up 2 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 3 · mouth.smile 3 px (the brows sit under the flatcap, reported). Every state changes its slot pixels at S against the default. At the diagonals every state still changes pixels."
+     "detail": "Every face group draws at S: eyes.open 2 · eyes.half 2 · eyes.shut 4 · eyes.wide 4 · eyes.left 2 · eyes.right 2 · brows.flat 0 · brows.up 2 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 3 · mouth.smile 3 px (the brows sit under the flatcap, reported). Every state changes its slot pixels at S against the default. At the diagonals these read the same as the default: brows.up SE, brows.up SW."
     },
     {
      "id": "hair",
@@ -5798,7 +5793,7 @@
      "gate": false,
      "pass": false,
      "value": "1081 tris",
-     "detail": "1081 tris (519 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2132 KB of clip JSON against 2,155 KB for 35 · bind mesh 151 KB against 235 KB."
+     "detail": "1081 tris (519 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2127 KB of clip JSON against 2,155 KB for 35 · bind mesh 151 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -5820,10 +5815,9 @@
   },
   "packer": {
    "gated": "19 / 19",
-   "build": {
+   "person": {
     "headSize": "big",
-    "stance": "easy",
-    "proportions": "scaled"
+    "stance": "easy"
    },
    "checks": [
     {
@@ -5904,7 +5898,7 @@
      "gate": true,
      "pass": true,
      "value": "0.392 m",
-     "detail": "Largest single-frame vertex move 0.392 m (idleSky f15→16), gate 0.532 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). Cloth (skirt, apron) reported: 0.431 m (reach f3→4). The mounts at the fitted saddle: 0.265 m (mountDown f11→12). Reported: the mounts at the default saddle, 0.730 m (mountDown f7→8). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.578 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.398 m (a 0.55 m drop in six frames, 570 ms)."
+     "detail": "Largest single-frame vertex move 0.392 m (idleSky f15→16), gate 0.532 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). Cloth (skirt, apron) reported: 0.431 m (reach f3→4). The mounts at the fitted saddle: 0.265 m (mountDown f11→12). Reported: the mounts at the default saddle, 0.730 m (mountDown f7→8). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.579 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.398 m (a 0.55 m drop in six frames, 570 ms)."
     },
     {
      "id": "cell",
@@ -5968,7 +5962,7 @@
      "gate": false,
      "pass": false,
      "value": "1101 tris",
-     "detail": "1101 tris (540 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2137 KB of clip JSON against 2,155 KB for 35 · bind mesh 155 KB against 235 KB."
+     "detail": "1101 tris (540 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2133 KB of clip JSON against 2,155 KB for 35 · bind mesh 155 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -5990,10 +5984,9 @@
   },
   "cutter": {
    "gated": "19 / 19",
-   "build": {
+   "person": {
     "headSize": "big",
-    "stance": "hips",
-    "proportions": "scaled"
+    "stance": "hips"
    },
    "checks": [
     {
@@ -6098,7 +6091,7 @@
      "gate": true,
      "pass": true,
      "value": "0 px",
-     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (ponytail): front hairline 1.428, corners 1.39, temples 1.425, over the ear 1.311, nape 1.26. The skin meant to show, most in one render: face and forehead 31 px, temples 7, over the ear line 2, nape 8. Painted scalp (hair-coloured skull) showing through the shell: at most 1 px."
+     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (ponytail): front hairline 1.428, corners 1.39, temples 1.425, over the ear 1.311, nape 1.26. The skin meant to show, most in one render: face and forehead 31 px, temples 7, over the ear line 3, nape 8. Painted scalp (hair-coloured skull) showing through the shell: at most 1 px."
     },
     {
      "id": "gaze",
@@ -6138,7 +6131,7 @@
      "gate": false,
      "pass": false,
      "value": "1141 tris",
-     "detail": "1141 tris (544 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2131 KB of clip JSON against 2,155 KB for 35 · bind mesh 157 KB against 235 KB."
+     "detail": "1141 tris (544 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2126 KB of clip JSON against 2,155 KB for 35 · bind mesh 157 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -6160,10 +6153,9 @@
   },
   "hand": {
    "gated": "19 / 19",
-   "build": {
+   "person": {
     "headSize": "big",
-    "stance": "easy",
-    "proportions": "scaled"
+    "stance": "easy"
    },
    "checks": [
     {
@@ -6268,7 +6260,7 @@
      "gate": true,
      "pass": true,
      "value": "0 px",
-     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (crop): front hairline 1.452, corners 1.39, temples 1.425, over the ear 1.311, nape 1.245. The skin meant to show, most in one render: face and forehead 41 px, temples 10, over the ear line 3, nape 14. Painted scalp (hair-coloured skull) showing through the shell: at most 2 px."
+     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (crop): front hairline 1.452, corners 1.39, temples 1.425, over the ear 1.311, nape 1.245. The skin meant to show, most in one render: face and forehead 41 px, temples 10, over the ear line 4, nape 14. Painted scalp (hair-coloured skull) showing through the shell: at most 2 px."
     },
     {
      "id": "gaze",
@@ -6308,7 +6300,7 @@
      "gate": false,
      "pass": false,
      "value": "1111 tris",
-     "detail": "1111 tris (536 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2135 KB of clip JSON against 2,155 KB for 35 · bind mesh 155 KB against 235 KB."
+     "detail": "1111 tris (536 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2131 KB of clip JSON against 2,155 KB for 35 · bind mesh 155 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -6330,10 +6322,9 @@
   },
   "boy": {
    "gated": "19 / 19",
-   "build": {
+   "person": {
     "headSize": "big",
-    "stance": "plain",
-    "proportions": "child"
+    "stance": "plain"
    },
    "checks": [
     {
@@ -6350,7 +6341,7 @@
      "gate": true,
      "pass": true,
      "value": "0.0000000 m",
-     "detail": "28 bones (17 deform + root + 10 sockets). Largest change in any joint-to-joint length over 764 frames: 0.0000000 m (idleStretch f8 hand_R). No tip, cuff, hem or inseam bones."
+     "detail": "28 bones (17 deform + root + 10 sockets). Largest change in any joint-to-joint length over 764 frames: 0.0000000 m (idleCap f10 hand_R). No tip, cuff, hem or inseam bones."
     },
     {
      "id": "skin",
@@ -6366,7 +6357,7 @@
      "gate": true,
      "pass": true,
      "value": "0.0000000 m",
-     "detail": "764 frames through clip() → quaternion → matrix → FK → linear-blend skin, against the solver's own worlds. Worst 0.0000000 m at astride f1; gate 0.000001 m."
+     "detail": "764 frames through clip() → quaternion → matrix → FK → linear-blend skin, against the solver's own worlds. Worst 0.0000000 m at idleCap f7; gate 0.000001 m."
     },
     {
      "id": "continuity",
@@ -6414,7 +6405,7 @@
      "gate": true,
      "pass": true,
      "value": "0.338 m",
-     "detail": "Largest single-frame vertex move 0.338 m (swim f2→3), gate 0.350 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). The mounts at the fitted saddle: 0.274 m (mountDown f5→6), reported on a build smaller than the Fisher. Reported: the mounts at the default saddle and the world-contract clips (rail, bench, cab) on this build smaller than the Fisher, 0.575 m (mountDown f8→9). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.451 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.392 m (a 0.55 m drop in six frames, 570 ms)."
+     "detail": "Largest single-frame vertex move 0.338 m (swim f2→3), gate 0.350 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). The mounts at the fitted saddle: 0.274 m (mountDown f5→6), reported on a build smaller than the Fisher. Reported: the mounts at the default saddle and the world-contract clips (rail, bench, cab) on this build smaller than the Fisher, 0.575 m (mountDown f8→9). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.448 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.392 m (a 0.55 m drop in six frames, 570 ms)."
     },
     {
      "id": "cell",
@@ -6454,7 +6445,7 @@
      "gate": true,
      "pass": true,
      "value": "0 px",
-     "detail": "256 renders: idle f0 and walk f2 at 16 facings, the head turned to each limit (yaw ±60, pitch -15 / 20 and the four corners; neck 0.4, head 0.6). Scalp inside the hair region: 0 px. See-through at the neck, collar or hood beyond the unturned pose: 0 px. Aim (share 1): for 21 targets 2 m away inside the limits, lookAt() then the turn points the head's +y within 3.33° of the target (worst at bearing 50°, -0.35 m); bar 9° (AIM.bar_deg)."
+     "detail": "256 renders: idle f0 and walk f2 at 16 facings, the head turned to each limit (yaw ±60, pitch -15 / 20 and the four corners; neck 0.4, head 0.6). Scalp inside the hair region: 0 px. See-through at the neck, collar or hood beyond the unturned pose: 0 px. Aim (share 1): for 21 targets 2 m away inside the limits, lookAt() then the turn points the head's +y within 3.34° of the target (worst at bearing 50°, -0.35 m); bar 9° (AIM.bar_deg)."
     },
     {
      "id": "tones",
@@ -6478,7 +6469,7 @@
      "gate": false,
      "pass": false,
      "value": "1152 tris",
-     "detail": "1152 tris (573 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2132 KB of clip JSON against 2,155 KB for 35 · bind mesh 164 KB against 235 KB."
+     "detail": "1152 tris (573 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2128 KB of clip JSON against 2,155 KB for 35 · bind mesh 164 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -6493,17 +6484,16 @@
      "title": "World heights: the crown in the plain idle is the build's designed height",
      "gate": true,
      "pass": true,
-     "value": "1.294 m",
-     "detail": "Crown in the plain idle 1.294 m (in this build's stance, plain, 1.294 m) against the build's 1.310 m (child, height step 0; the Fisher 1.782 designed, 1.766 in idle; rig 7's 1.523). Hip joint 0.488 (rig 7 0.587). Palms at rest 0.479 m. Legs 0.423 m hip to ankle (rig 7 0.541), arms 0.479 m shoulder to palm."
+     "value": "1.285 m",
+     "detail": "Crown in the plain idle 1.285 m (in this build's stance, plain, 1.285 m) against the build's 1.301 m (child, height step 0; the Fisher 1.782 designed, 1.766 in idle; rig 7's 1.523). Hip joint 0.488 (rig 7 0.587). Palms at rest 0.479 m. Legs 0.423 m hip to ankle (rig 7 0.541), arms 0.479 m shoulder to palm."
     }
    ]
   },
   "girl": {
    "gated": "19 / 19",
-   "build": {
+   "person": {
     "headSize": "big",
-    "stance": "easy",
-    "proportions": "child"
+    "stance": "easy"
    },
    "checks": [
     {
@@ -6536,7 +6526,7 @@
      "gate": true,
      "pass": true,
      "value": "0.0000000 m",
-     "detail": "764 frames through clip() → quaternion → matrix → FK → linear-blend skin, against the solver's own worlds. Worst 0.0000000 m at place f3; gate 0.000001 m."
+     "detail": "764 frames through clip() → quaternion → matrix → FK → linear-blend skin, against the solver's own worlds. Worst 0.0000000 m at boardDown+buckets f1; gate 0.000001 m."
     },
     {
      "id": "continuity",
@@ -6584,7 +6574,7 @@
      "gate": true,
      "pass": true,
      "value": "0.337 m",
-     "detail": "Largest single-frame vertex move 0.337 m (swim f1→2), gate 0.350 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). The mounts at the fitted saddle: 0.269 m (mountDown f5→6), reported on a build smaller than the Fisher. Reported: the mounts at the default saddle and the world-contract clips (rail, bench, cab) on this build smaller than the Fisher, 0.573 m (mountDown f8→9). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.449 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.392 m (a 0.55 m drop in six frames, 570 ms)."
+     "detail": "Largest single-frame vertex move 0.337 m (swim f1→2), gate 0.350 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). The mounts at the fitted saddle: 0.269 m (mountDown f5→6), reported on a build smaller than the Fisher. Reported: the mounts at the default saddle and the world-contract clips (rail, bench, cab) on this build smaller than the Fisher, 0.573 m (mountDown f8→9). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.445 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.392 m (a 0.55 m drop in six frames, 570 ms)."
     },
     {
      "id": "cell",
@@ -6624,7 +6614,7 @@
      "gate": true,
      "pass": true,
      "value": "0 px",
-     "detail": "256 renders: idle f0 and walk f2 at 16 facings, the head turned to each limit (yaw ±60, pitch -15 / 20 and the four corners; neck 0.4, head 0.6). Scalp inside the hair region: 0 px. See-through at the neck, collar or hood beyond the unturned pose: 0 px. Aim (share 1): for 21 targets 2 m away inside the limits, lookAt() then the turn points the head's +y within 4.18° of the target (worst at bearing 50°, -0.35 m); bar 9° (AIM.bar_deg)."
+     "detail": "256 renders: idle f0 and walk f2 at 16 facings, the head turned to each limit (yaw ±60, pitch -15 / 20 and the four corners; neck 0.4, head 0.6). Scalp inside the hair region: 0 px. See-through at the neck, collar or hood beyond the unturned pose: 0 px. Aim (share 1): for 21 targets 2 m away inside the limits, lookAt() then the turn points the head's +y within 4.19° of the target (worst at bearing 50°, -0.35 m); bar 9° (AIM.bar_deg)."
     },
     {
      "id": "tones",
@@ -6648,7 +6638,7 @@
      "gate": false,
      "pass": false,
      "value": "1146 tris",
-     "detail": "1146 tris (554 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2136 KB of clip JSON against 2,155 KB for 35 · bind mesh 160 KB against 235 KB."
+     "detail": "1146 tris (554 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2132 KB of clip JSON against 2,155 KB for 35 · bind mesh 160 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -6663,17 +6653,16 @@
      "title": "World heights: the crown in the plain idle is the build's designed height",
      "gate": true,
      "pass": true,
-     "value": "1.296 m",
-     "detail": "Crown in the plain idle 1.296 m (in this build's stance, easy, 1.282 m) against the build's 1.312 m (child, height step 0; the Fisher 1.782 designed, 1.766 in idle; rig 7's 1.523). Hip joint 0.488 (rig 7 0.587). Palms at rest 0.478 m. Legs 0.424 m hip to ankle (rig 7 0.541), arms 0.477 m shoulder to palm."
+     "value": "1.287 m",
+     "detail": "Crown in the plain idle 1.287 m (in this build's stance, easy, 1.273 m) against the build's 1.303 m (child, height step 0; the Fisher 1.782 designed, 1.766 in idle; rig 7's 1.523). Hip joint 0.488 (rig 7 0.587). Palms at rest 0.478 m. Legs 0.424 m hip to ankle (rig 7 0.541), arms 0.477 m shoulder to palm."
     }
    ]
   },
   "harbourmaster": {
    "gated": "19 / 19",
-   "build": {
+   "person": {
     "headSize": "big",
-    "stance": "hips",
-    "proportions": "scaled"
+    "stance": "hips"
    },
    "checks": [
     {
@@ -6818,7 +6807,7 @@
      "gate": false,
      "pass": false,
      "value": "1294 tris",
-     "detail": "1294 tris (624 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2139 KB of clip JSON against 2,155 KB for 35 · bind mesh 180 KB against 235 KB."
+     "detail": "1294 tris (624 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2135 KB of clip JSON against 2,155 KB for 35 · bind mesh 180 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -6840,10 +6829,9 @@
   },
   "lightkeeper": {
    "gated": "19 / 19",
-   "build": {
+   "person": {
     "headSize": "big",
-    "stance": "plain",
-    "proportions": "scaled"
+    "stance": "plain"
    },
    "checks": [
     {
@@ -6948,7 +6936,7 @@
      "gate": true,
      "pass": true,
      "value": "0 px",
-     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (bun): front hairline 1.425, corners 1.39, temples 1.425, over the ear 1.311, nape 1.26. The skin meant to show, most in one render: face and forehead 35 px, temples 9, over the ear line 2, nape 11. Painted scalp (hair-coloured skull) showing through the shell: at most 1 px."
+     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (bun): front hairline 1.425, corners 1.39, temples 1.425, over the ear 1.311, nape 1.26. The skin meant to show, most in one render: face and forehead 35 px, temples 9, over the ear line 4, nape 11. Painted scalp (hair-coloured skull) showing through the shell: at most 2 px."
     },
     {
      "id": "gaze",
@@ -6988,7 +6976,7 @@
      "gate": false,
      "pass": false,
      "value": "1200 tris",
-     "detail": "1200 tris (597 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2140 KB of clip JSON against 2,155 KB for 35 · bind mesh 171 KB against 235 KB."
+     "detail": "1200 tris (597 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2136 KB of clip JSON against 2,155 KB for 35 · bind mesh 171 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -7010,10 +6998,9 @@
   },
   "ferry": {
    "gated": "19 / 19",
-   "build": {
+   "person": {
     "headSize": "big",
-    "stance": "folded",
-    "proportions": "scaled"
+    "stance": "folded"
    },
    "checks": [
     {
@@ -7093,8 +7080,8 @@
      "title": "No limb teleports: every vertex moves ≤ 0.35 m between frames (scaled by limb length)",
      "gate": true,
      "pass": true,
-     "value": "0.418 m",
-     "detail": "Largest single-frame vertex move 0.418 m (idleSky f4→5), gate 0.541 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). The mounts at the fitted saddle: 0.257 m (mountDown f11→12). Reported: the mounts at the default saddle, 0.687 m (mountDown f7→8). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.613 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.398 m (a 0.55 m drop in six frames, 570 ms)."
+     "value": "0.391 m",
+     "detail": "Largest single-frame vertex move 0.391 m (cast f4→5), gate 0.541 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). The mounts at the fitted saddle: 0.257 m (mountDown f11→12). Reported: the mounts at the default saddle, 0.687 m (mountDown f7→8). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.614 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.398 m (a 0.55 m drop in six frames, 570 ms)."
     },
     {
      "id": "cell",
@@ -7158,7 +7145,7 @@
      "gate": false,
      "pass": false,
      "value": "1126 tris",
-     "detail": "1126 tris (543 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2121 KB of clip JSON against 2,155 KB for 35 · bind mesh 157 KB against 235 KB."
+     "detail": "1126 tris (543 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2116 KB of clip JSON against 2,155 KB for 35 · bind mesh 157 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -7180,10 +7167,9 @@
   },
   "monger": {
    "gated": "19 / 19",
-   "build": {
+   "person": {
     "headSize": "big",
-    "stance": "easy",
-    "proportions": "scaled"
+    "stance": "easy"
    },
    "checks": [
     {
@@ -7328,7 +7314,7 @@
      "gate": false,
      "pass": false,
      "value": "1276 tris",
-     "detail": "1276 tris (608 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2092 KB of clip JSON against 2,155 KB for 35 · bind mesh 173 KB against 235 KB."
+     "detail": "1276 tris (608 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2088 KB of clip JSON against 2,155 KB for 35 · bind mesh 173 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -7350,10 +7336,9 @@
   },
   "mender": {
    "gated": "19 / 19",
-   "build": {
+   "person": {
     "headSize": "big",
-    "stance": "folded",
-    "proportions": "scaled"
+    "stance": "folded"
    },
    "checks": [
     {
@@ -7386,7 +7371,7 @@
      "gate": true,
      "pass": true,
      "value": "0.0000000 m",
-     "detail": "764 frames through clip() → quaternion → matrix → FK → linear-blend skin, against the solver's own worlds. Worst 0.0000000 m at showCatch f6; gate 0.000001 m."
+     "detail": "764 frames through clip() → quaternion → matrix → FK → linear-blend skin, against the solver's own worlds. Worst 0.0000000 m at idleCap f6; gate 0.000001 m."
     },
     {
      "id": "continuity",
@@ -7458,7 +7443,7 @@
      "gate": true,
      "pass": true,
      "value": "0 px",
-     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (bun): front hairline 1.432, corners 1.39, temples 1.425, over the ear 1.311, nape 1.335. The skin meant to show, most in one render: face and forehead 35 px, temples 6, over the ear line 2, nape 12. Painted scalp (hair-coloured skull) showing through the shell: at most 1 px."
+     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (bun): front hairline 1.432, corners 1.39, temples 1.425, over the ear 1.311, nape 1.335. The skin meant to show, most in one render: face and forehead 35 px, temples 6, over the ear line 3, nape 12. Painted scalp (hair-coloured skull) showing through the shell: at most 1 px."
     },
     {
      "id": "gaze",
@@ -7498,7 +7483,7 @@
      "gate": false,
      "pass": false,
      "value": "1196 tris",
-     "detail": "1196 tris (598 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2138 KB of clip JSON against 2,155 KB for 35 · bind mesh 171 KB against 235 KB."
+     "detail": "1196 tris (598 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2133 KB of clip JSON against 2,155 KB for 35 · bind mesh 171 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -7520,10 +7505,9 @@
   },
   "boatwright": {
    "gated": "19 / 19",
-   "build": {
+   "person": {
     "headSize": "big",
-    "stance": "folded",
-    "proportions": "scaled"
+    "stance": "folded"
    },
    "checks": [
     {
@@ -7603,8 +7587,8 @@
      "title": "No limb teleports: every vertex moves ≤ 0.35 m between frames (scaled by limb length)",
      "gate": true,
      "pass": true,
-     "value": "0.433 m",
-     "detail": "Largest single-frame vertex move 0.433 m (idleSky f4→5), gate 0.525 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). The mounts at the fitted saddle: 0.258 m (mountDown f11→12). Reported: the mounts at the default saddle, 0.704 m (mountDown f7→8). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.612 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.405 m (a 0.55 m drop in six frames, 570 ms)."
+     "value": "0.409 m",
+     "detail": "Largest single-frame vertex move 0.409 m (cast f4→5), gate 0.525 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). The mounts at the fitted saddle: 0.258 m (mountDown f11→12). Reported: the mounts at the default saddle, 0.704 m (mountDown f7→8). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.612 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.405 m (a 0.55 m drop in six frames, 570 ms)."
     },
     {
      "id": "cell",
@@ -7668,7 +7652,7 @@
      "gate": false,
      "pass": false,
      "value": "1147 tris",
-     "detail": "1147 tris (558 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2127 KB of clip JSON against 2,155 KB for 35 · bind mesh 160 KB against 235 KB."
+     "detail": "1147 tris (558 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2123 KB of clip JSON against 2,155 KB for 35 · bind mesh 160 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -7690,10 +7674,9 @@
   },
   "postie": {
    "gated": "19 / 19",
-   "build": {
+   "person": {
     "headSize": "big",
-    "stance": "easy",
-    "proportions": "scaled"
+    "stance": "easy"
    },
    "checks": [
     {
@@ -7774,7 +7757,7 @@
      "gate": true,
      "pass": true,
      "value": "0.391 m",
-     "detail": "Largest single-frame vertex move 0.391 m (cast f4→5), gate 0.541 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). Cloth (skirt, apron) reported: 0.317 m (reach f4→5). The mounts at the fitted saddle: 0.257 m (mountDown f11→12). Reported: the mounts at the default saddle, 0.694 m (mountDown f7→8). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.602 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.398 m (a 0.55 m drop in six frames, 570 ms)."
+     "detail": "Largest single-frame vertex move 0.391 m (cast f4→5), gate 0.541 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). Cloth (skirt, apron) reported: 0.317 m (reach f4→5). The mounts at the fitted saddle: 0.257 m (mountDown f11→12). Reported: the mounts at the default saddle, 0.694 m (mountDown f7→8). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.603 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.398 m (a 0.55 m drop in six frames, 570 ms)."
     },
     {
      "id": "cell",
@@ -7838,7 +7821,7 @@
      "gate": false,
      "pass": false,
      "value": "1151 tris",
-     "detail": "1151 tris (558 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2124 KB of clip JSON against 2,155 KB for 35 · bind mesh 160 KB against 235 KB."
+     "detail": "1151 tris (558 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2119 KB of clip JSON against 2,155 KB for 35 · bind mesh 160 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -7860,10 +7843,9 @@
   },
   "grocer": {
    "gated": "19 / 19",
-   "build": {
+   "person": {
     "headSize": "big",
-    "stance": "stooped",
-    "proportions": "scaled"
+    "stance": "stooped"
    },
    "checks": [
     {
@@ -8008,7 +7990,7 @@
      "gate": false,
      "pass": false,
      "value": "1115 tris",
-     "detail": "1115 tris (538 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2141 KB of clip JSON against 2,155 KB for 35 · bind mesh 156 KB against 235 KB."
+     "detail": "1115 tris (538 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2136 KB of clip JSON against 2,155 KB for 35 · bind mesh 156 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -8030,10 +8012,9 @@
   },
   "diver": {
    "gated": "19 / 19",
-   "build": {
+   "person": {
     "headSize": "big",
-    "stance": "easy",
-    "proportions": "scaled"
+    "stance": "easy"
    },
    "checks": [
     {
@@ -8138,7 +8119,7 @@
      "gate": true,
      "pass": true,
      "value": "0 px",
-     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (buzz): front hairline 1.425, corners 1.425, temples 1.425, over the ear 1.311, nape 1.3. The skin meant to show, most in one render: face and forehead 34 px, temples 9, over the ear line 2, nape 18. Painted scalp (hair-coloured skull) showing through the shell: at most 62 px."
+     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (buzz): front hairline 1.425, corners 1.425, temples 1.425, over the ear 1.311, nape 1.3. The skin meant to show, most in one render: face and forehead 34 px, temples 10, over the ear line 3, nape 18. Painted scalp (hair-coloured skull) showing through the shell: at most 62 px."
     },
     {
      "id": "gaze",
@@ -8178,7 +8159,7 @@
      "gate": false,
      "pass": true,
      "value": "970 tris",
-     "detail": "970 tris (465 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2136 KB of clip JSON against 2,155 KB for 35 · bind mesh 135 KB against 235 KB."
+     "detail": "970 tris (465 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2132 KB of clip JSON against 2,155 KB for 35 · bind mesh 135 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -8200,10 +8181,9 @@
   },
   "lobsterman": {
    "gated": "19 / 19",
-   "build": {
+   "person": {
     "headSize": "big",
-    "stance": "folded",
-    "proportions": "scaled"
+    "stance": "folded"
    },
    "checks": [
     {
@@ -8236,7 +8216,7 @@
      "gate": true,
      "pass": true,
      "value": "0.0000000 m",
-     "detail": "764 frames through clip() → quaternion → matrix → FK → linear-blend skin, against the solver's own worlds. Worst 0.0000000 m at idleLook f14; gate 0.000001 m."
+     "detail": "764 frames through clip() → quaternion → matrix → FK → linear-blend skin, against the solver's own worlds. Worst 0.0000000 m at idleSky f15; gate 0.000001 m."
     },
     {
      "id": "continuity",
@@ -8283,8 +8263,8 @@
      "title": "No limb teleports: every vertex moves ≤ 0.35 m between frames (scaled by limb length)",
      "gate": true,
      "pass": true,
-     "value": "0.498 m",
-     "detail": "Largest single-frame vertex move 0.498 m (idleSky f4→5), gate 0.602 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). The mounts at the fitted saddle: 0.275 m (mountDown f3→4). Reported: the mounts at the default saddle, 0.653 m (mountDown f7→8). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.655 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.396 m (a 0.55 m drop in six frames, 570 ms)."
+     "value": "0.462 m",
+     "detail": "Largest single-frame vertex move 0.462 m (idleSky f4→5), gate 0.602 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). The mounts at the fitted saddle: 0.275 m (mountDown f3→4). Reported: the mounts at the default saddle, 0.653 m (mountDown f7→8). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.656 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.396 m (a 0.55 m drop in six frames, 570 ms)."
     },
     {
      "id": "cell",
@@ -8348,7 +8328,7 @@
      "gate": false,
      "pass": false,
      "value": "1130 tris",
-     "detail": "1130 tris (547 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2132 KB of clip JSON against 2,155 KB for 35 · bind mesh 157 KB against 235 KB."
+     "detail": "1130 tris (547 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2128 KB of clip JSON against 2,155 KB for 35 · bind mesh 157 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -8370,10 +8350,9 @@
   },
   "cafe": {
    "gated": "19 / 19",
-   "build": {
+   "person": {
     "headSize": "big",
-    "stance": "folded",
-    "proportions": "scaled"
+    "stance": "folded"
    },
    "checks": [
     {
@@ -8453,8 +8432,8 @@
      "title": "No limb teleports: every vertex moves ≤ 0.35 m between frames (scaled by limb length)",
      "gate": true,
      "pass": true,
-     "value": "0.400 m",
-     "detail": "Largest single-frame vertex move 0.400 m (idleSky f4→5), gate 0.525 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). Cloth (skirt, apron) reported: 0.311 m (reach f4→5). The mounts at the fitted saddle: 0.263 m (mountDown f11→12). Reported: the mounts at the default saddle, 0.728 m (mountDown f7→8). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.575 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.400 m (a 0.55 m drop in six frames, 570 ms)."
+     "value": "0.381 m",
+     "detail": "Largest single-frame vertex move 0.381 m (cast f4→5), gate 0.525 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). Cloth (skirt, apron) reported: 0.311 m (reach f4→5). The mounts at the fitted saddle: 0.263 m (mountDown f11→12). Reported: the mounts at the default saddle, 0.728 m (mountDown f7→8). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.575 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.400 m (a 0.55 m drop in six frames, 570 ms)."
     },
     {
      "id": "cell",
@@ -8518,7 +8497,7 @@
      "gate": false,
      "pass": false,
      "value": "1283 tris",
-     "detail": "1283 tris (628 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2134 KB of clip JSON against 2,155 KB for 35 · bind mesh 180 KB against 235 KB."
+     "detail": "1283 tris (628 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2130 KB of clip JSON against 2,155 KB for 35 · bind mesh 180 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -8540,10 +8519,9 @@
   },
   "swimmer": {
    "gated": "19 / 19",
-   "build": {
+   "person": {
     "headSize": "big",
-    "stance": "easy",
-    "proportions": "scaled"
+    "stance": "easy"
    },
    "checks": [
     {
@@ -8648,7 +8626,7 @@
      "gate": true,
      "pass": true,
      "value": "0 px",
-     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (crop): front hairline 1.452, corners 1.39, temples 1.425, over the ear 1.311, nape 1.245. The skin meant to show, most in one render: face and forehead 41 px, temples 10, over the ear line 3, nape 14. Painted scalp (hair-coloured skull) showing through the shell: at most 3 px."
+     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (crop): front hairline 1.452, corners 1.39, temples 1.425, over the ear 1.311, nape 1.245. The skin meant to show, most in one render: face and forehead 41 px, temples 10, over the ear line 4, nape 14. Painted scalp (hair-coloured skull) showing through the shell: at most 3 px."
     },
     {
      "id": "gaze",
@@ -8672,7 +8650,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (over · idle f0 SW). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -8688,7 +8666,7 @@
      "gate": false,
      "pass": false,
      "value": "1052 tris",
-     "detail": "1052 tris (502 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2135 KB of clip JSON against 2,155 KB for 35 · bind mesh 145 KB against 235 KB."
+     "detail": "1052 tris (502 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2130 KB of clip JSON against 2,155 KB for 35 · bind mesh 145 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -8710,10 +8688,9 @@
   },
   "oldsalt": {
    "gated": "19 / 19",
-   "build": {
+   "person": {
     "headSize": "big",
-    "stance": "stooped",
-    "proportions": "scaled"
+    "stance": "stooped"
    },
    "checks": [
     {
@@ -8794,7 +8771,7 @@
      "gate": true,
      "pass": true,
      "value": "0.424 m",
-     "detail": "Largest single-frame vertex move 0.424 m (idleSky f15→16), gate 0.545 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). The mounts at the fitted saddle: 0.263 m (mountDown f3→4). Reported: the mounts at the default saddle, 0.672 m (mountDown f7→8). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.616 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.398 m (a 0.55 m drop in six frames, 570 ms)."
+     "detail": "Largest single-frame vertex move 0.424 m (idleSky f15→16), gate 0.545 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). The mounts at the fitted saddle: 0.263 m (mountDown f3→4). Reported: the mounts at the default saddle, 0.672 m (mountDown f7→8). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.617 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.398 m (a 0.55 m drop in six frames, 570 ms)."
     },
     {
      "id": "cell",
@@ -8818,7 +8795,7 @@
      "gate": true,
      "pass": true,
      "value": "0 px",
-     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (bald): bald: the horseshoe, back of the head, canonical z 1.3-1.425. The skin meant to show, most in one render: face and forehead 37 px, temples 8, over the ear line 4, nape 27. Painted scalp (hair-coloured skull) showing through the shell: at most 18 px."
+     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (bald): bald: the horseshoe, back of the head, canonical z 1.3-1.425. The skin meant to show, most in one render: face and forehead 37 px, temples 6, over the ear line 4, nape 27. Painted scalp (hair-coloured skull) showing through the shell: at most 18 px."
     },
     {
      "id": "gaze",
@@ -8858,7 +8835,7 @@
      "gate": false,
      "pass": false,
      "value": "1320 tris",
-     "detail": "1320 tris (649 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2139 KB of clip JSON against 2,155 KB for 35 · bind mesh 187 KB against 235 KB."
+     "detail": "1320 tris (649 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2135 KB of clip JSON against 2,155 KB for 35 · bind mesh 187 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -8880,10 +8857,9 @@
   },
   "lifeguard": {
    "gated": "19 / 19",
-   "build": {
+   "person": {
     "headSize": "big",
-    "stance": "hips",
-    "proportions": "scaled"
+    "stance": "hips"
    },
    "checks": [
     {
@@ -8988,7 +8964,7 @@
      "gate": true,
      "pass": true,
      "value": "0 px",
-     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (ponytail): front hairline 1.426, corners 1.39, temples 1.425, over the ear 1.311, nape 1.26. The skin meant to show, most in one render: face and forehead 32 px, temples 6, over the ear line 2, nape 9. Painted scalp (hair-coloured skull) showing through the shell: at most 1 px."
+     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (ponytail): front hairline 1.426, corners 1.39, temples 1.425, over the ear 1.311, nape 1.26. The skin meant to show, most in one render: face and forehead 32 px, temples 6, over the ear line 3, nape 9. Painted scalp (hair-coloured skull) showing through the shell: at most 1 px."
     },
     {
      "id": "gaze",
@@ -9028,7 +9004,7 @@
      "gate": false,
      "pass": false,
      "value": "1097 tris",
-     "detail": "1097 tris (526 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2134 KB of clip JSON against 2,155 KB for 35 · bind mesh 152 KB against 235 KB."
+     "detail": "1097 tris (526 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2130 KB of clip JSON against 2,155 KB for 35 · bind mesh 152 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -9050,10 +9026,9 @@
   },
   "painter": {
    "gated": "19 / 19",
-   "build": {
+   "person": {
     "headSize": "big",
-    "stance": "easy",
-    "proportions": "scaled"
+    "stance": "easy"
    },
    "checks": [
     {
@@ -9142,7 +9117,7 @@
      "gate": true,
      "pass": true,
      "value": "1 px spare",
-     "detail": "5600 renders. Tightest: 1 px (sleep f3 S). Swim, sleep and tread, gated with the rest on every build: 1 px (sleep f3 S). The four mount clips start a reachX beside the machine and are stamped into its cell (saddle.at), so they are not held to this one."
+     "detail": "5600 renders. Tightest: 1 px (sleep f2 S). Swim, sleep and tread, gated with the rest on every build: 1 px (sleep f2 S). The four mount clips start a reachX beside the machine and are stamped into its cell (saddle.at), so they are not held to this one."
     },
     {
      "id": "face",
@@ -9158,7 +9133,7 @@
      "gate": true,
      "pass": true,
      "value": "0 px",
-     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (mop): front hairline 1.426, corners 1.39, temples 1.425, over the ear 1.311, nape 1.225. The skin meant to show, most in one render: face and forehead 31 px, temples 9, over the ear line 2, nape 6. Painted scalp (hair-coloured skull) showing through the shell: at most 1 px."
+     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (mop): front hairline 1.426, corners 1.39, temples 1.425, over the ear 1.311, nape 1.225. The skin meant to show, most in one render: face and forehead 31 px, temples 9, over the ear line 3, nape 6. Painted scalp (hair-coloured skull) showing through the shell: at most 1 px."
     },
     {
      "id": "gaze",
@@ -9198,7 +9173,7 @@
      "gate": false,
      "pass": false,
      "value": "1375 tris",
-     "detail": "1375 tris (668 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2113 KB of clip JSON against 2,155 KB for 35 · bind mesh 191 KB against 235 KB."
+     "detail": "1375 tris (668 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2109 KB of clip JSON against 2,155 KB for 35 · bind mesh 191 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -9220,10 +9195,9 @@
   },
   "coastguard": {
    "gated": "19 / 19",
-   "build": {
+   "person": {
     "headSize": "big",
-    "stance": "plain",
-    "proportions": "scaled"
+    "stance": "plain"
    },
    "checks": [
     {
@@ -9304,7 +9278,7 @@
      "gate": true,
      "pass": true,
      "value": "0.391 m",
-     "detail": "Largest single-frame vertex move 0.391 m (cast f4→5), gate 0.541 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). The mounts at the fitted saddle: 0.257 m (mountDown f11→12). Reported: the mounts at the default saddle, 0.694 m (mountDown f7→8). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.592 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.398 m (a 0.55 m drop in six frames, 570 ms)."
+     "detail": "Largest single-frame vertex move 0.391 m (cast f4→5), gate 0.541 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). The mounts at the fitted saddle: 0.257 m (mountDown f11→12). Reported: the mounts at the default saddle, 0.694 m (mountDown f7→8). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.593 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.398 m (a 0.55 m drop in six frames, 570 ms)."
     },
     {
      "id": "cell",
@@ -9328,7 +9302,7 @@
      "gate": true,
      "pass": true,
      "value": "0 px",
-     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (ponytail): front hairline 1.426, corners 1.39, temples 1.425, over the ear 1.311, nape 1.26. The skin meant to show, most in one render: face and forehead 32 px, temples 7, over the ear line 2, nape 9. Painted scalp (hair-coloured skull) showing through the shell: at most 1 px."
+     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (ponytail): front hairline 1.426, corners 1.39, temples 1.425, over the ear 1.311, nape 1.26. The skin meant to show, most in one render: face and forehead 32 px, temples 7, over the ear line 3, nape 9. Painted scalp (hair-coloured skull) showing through the shell: at most 1 px."
     },
     {
      "id": "gaze",
@@ -9368,7 +9342,7 @@
      "gate": false,
      "pass": false,
      "value": "1253 tris",
-     "detail": "1253 tris (600 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2119 KB of clip JSON against 2,155 KB for 35 · bind mesh 173 KB against 235 KB."
+     "detail": "1253 tris (600 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2114 KB of clip JSON against 2,155 KB for 35 · bind mesh 173 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -9390,10 +9364,9 @@
   },
   "mechanic": {
    "gated": "19 / 19",
-   "build": {
+   "person": {
     "headSize": "big",
-    "stance": "hips",
-    "proportions": "scaled"
+    "stance": "hips"
    },
    "checks": [
     {
@@ -9538,7 +9511,7 @@
      "gate": false,
      "pass": false,
      "value": "1005 tris",
-     "detail": "1005 tris (483 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2135 KB of clip JSON against 2,155 KB for 35 · bind mesh 140 KB against 235 KB."
+     "detail": "1005 tris (483 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2130 KB of clip JSON against 2,155 KB for 35 · bind mesh 140 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -9560,10 +9533,9 @@
   },
   "baker": {
    "gated": "19 / 19",
-   "build": {
+   "person": {
     "headSize": "big",
-    "stance": "hips",
-    "proportions": "scaled"
+    "stance": "hips"
    },
    "checks": [
     {
@@ -9668,7 +9640,7 @@
      "gate": true,
      "pass": true,
      "value": "0 px",
-     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (bun): front hairline 1.432, corners 1.39, temples 1.425, over the ear 1.311, nape 1.335. The skin meant to show, most in one render: face and forehead 39 px, temples 6, over the ear line 2, nape 12. Painted scalp (hair-coloured skull) showing through the shell: at most 1 px."
+     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (bun): front hairline 1.432, corners 1.39, temples 1.425, over the ear 1.311, nape 1.335. The skin meant to show, most in one render: face and forehead 39 px, temples 6, over the ear line 3, nape 12. Painted scalp (hair-coloured skull) showing through the shell: at most 1 px."
     },
     {
      "id": "gaze",
@@ -9708,7 +9680,7 @@
      "gate": false,
      "pass": false,
      "value": "1105 tris",
-     "detail": "1105 tris (546 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2117 KB of clip JSON against 2,155 KB for 35 · bind mesh 156 KB against 235 KB."
+     "detail": "1105 tris (546 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2113 KB of clip JSON against 2,155 KB for 35 · bind mesh 156 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -9730,10 +9702,9 @@
   },
   "tourist": {
    "gated": "19 / 19",
-   "build": {
+   "person": {
     "headSize": "big",
-    "stance": "plain",
-    "proportions": "scaled"
+    "stance": "plain"
    },
    "checks": [
     {
@@ -9878,7 +9849,7 @@
      "gate": false,
      "pass": false,
      "value": "1091 tris",
-     "detail": "1091 tris (526 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2118 KB of clip JSON against 2,155 KB for 35 · bind mesh 152 KB against 235 KB."
+     "detail": "1091 tris (526 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2113 KB of clip JSON against 2,155 KB for 35 · bind mesh 152 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -9900,10 +9871,9 @@
   },
   "paperboy": {
    "gated": "19 / 19",
-   "build": {
+   "person": {
     "headSize": "big",
-    "stance": "plain",
-    "proportions": "child"
+    "stance": "plain"
    },
    "checks": [
     {
@@ -9920,7 +9890,7 @@
      "gate": true,
      "pass": true,
      "value": "0.0000000 m",
-     "detail": "28 bones (17 deform + root + 10 sockets). Largest change in any joint-to-joint length over 764 frames: 0.0000000 m (idleStretch f8 hand_R). No tip, cuff, hem or inseam bones."
+     "detail": "28 bones (17 deform + root + 10 sockets). Largest change in any joint-to-joint length over 764 frames: 0.0000000 m (idleCap f10 hand_R). No tip, cuff, hem or inseam bones."
     },
     {
      "id": "skin",
@@ -9936,7 +9906,7 @@
      "gate": true,
      "pass": true,
      "value": "0.0000000 m",
-     "detail": "764 frames through clip() → quaternion → matrix → FK → linear-blend skin, against the solver's own worlds. Worst 0.0000000 m at astride f1; gate 0.000001 m."
+     "detail": "764 frames through clip() → quaternion → matrix → FK → linear-blend skin, against the solver's own worlds. Worst 0.0000000 m at idleCap f7; gate 0.000001 m."
     },
     {
      "id": "continuity",
@@ -9984,7 +9954,7 @@
      "gate": true,
      "pass": true,
      "value": "0.338 m",
-     "detail": "Largest single-frame vertex move 0.338 m (swim f2→3), gate 0.350 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). The mounts at the fitted saddle: 0.274 m (mountDown f5→6), reported on a build smaller than the Fisher. Reported: the mounts at the default saddle and the world-contract clips (rail, bench, cab) on this build smaller than the Fisher, 0.575 m (mountDown f8→9). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.453 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.392 m (a 0.55 m drop in six frames, 570 ms)."
+     "detail": "Largest single-frame vertex move 0.338 m (swim f2→3), gate 0.350 m (0.35 m on the Fisher, scaled by this build's limb length and shoulder width). The mounts at the fitted saddle: 0.274 m (mountDown f5→6), reported on a build smaller than the Fisher. Reported: the mounts at the default saddle and the world-contract clips (rail, bench, cab) on this build smaller than the Fisher, 0.575 m (mountDown f8→9). Every loop wrap is checked except the four segments the table lists as loops but the game chains in order (castBack, castRelease, strike, land). Reported, not gated, because the shipped frame count sets the pace: reach 0.450 m (280 ms from the hand opening at the ground to the idle it hands to), boardDown 0.392 m (a 0.55 m drop in six frames, 570 ms)."
     },
     {
      "id": "cell",
@@ -10000,7 +9970,7 @@
      "gate": true,
      "pass": true,
      "value": "8 / 8 facings",
-     "detail": "Every face group draws at S: eyes.open 2 · eyes.half 2 · eyes.shut 4 · eyes.wide 4 · eyes.left 2 · eyes.right 2 · brows.flat 0 · brows.up 2 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 3 · mouth.smile 3 px (the brows sit under the watchcap, reported). Every state changes its slot pixels at S against the default. At the diagonals every state still changes pixels."
+     "detail": "Every face group draws at S: eyes.open 2 · eyes.half 2 · eyes.shut 4 · eyes.wide 4 · eyes.left 2 · eyes.right 2 · brows.flat 0 · brows.up 0 · brows.knit 2 · mouth.flat 1 · mouth.open 1 · mouth.grit 3 · mouth.smile 3 px (the brows sit under the watchcap, reported). Every state changes its slot pixels at S against the default, except brows.up. At the diagonals every state still changes pixels."
     },
     {
      "id": "hair",
@@ -10008,7 +9978,7 @@
      "gate": true,
      "pass": true,
      "value": "0 px",
-     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (mop): front hairline 1.436, corners 1.39, temples 1.425, over the ear 1.311, nape 1.225. The skin meant to show, most in one render: face and forehead 40 px, temples 7, over the ear line 2, nape 5. Painted scalp (hair-coloured skull) showing through the shell: at most 5 px."
+     "detail": "128 renders (16 facings × idle f0, f3, walk f2, f6 and idle with the head turned to yaw ±60 and pitch −15 / +20). Skull skin inside the hair region: 0 px; skull faces painted skin inside it: 0. Hair region (mop): front hairline 1.436, corners 1.39, temples 1.425, over the ear 1.311, nape 1.225. The skin meant to show, most in one render: face and forehead 40 px, temples 7, over the ear line 2, nape 6. Painted scalp (hair-coloured skull) showing through the shell: at most 5 px."
     },
     {
      "id": "gaze",
@@ -10024,7 +9994,7 @@
      "gate": true,
      "pass": true,
      "value": "0 px",
-     "detail": "256 renders: idle f0 and walk f2 at 16 facings, the head turned to each limit (yaw ±60, pitch -15 / 20 and the four corners; neck 0.4, head 0.6). Scalp inside the hair region: 0 px. See-through at the neck, collar or hood beyond the unturned pose: 0 px. Aim (share 1): for 21 targets 2 m away inside the limits, lookAt() then the turn points the head's +y within 3.33° of the target (worst at bearing 50°, -0.35 m); bar 9° (AIM.bar_deg)."
+     "detail": "256 renders: idle f0 and walk f2 at 16 facings, the head turned to each limit (yaw ±60, pitch -15 / 20 and the four corners; neck 0.4, head 0.6). Scalp inside the hair region: 0 px. See-through at the neck, collar or hood beyond the unturned pose: 0 px. Aim (share 1): for 21 targets 2 m away inside the limits, lookAt() then the turn points the head's +y within 3.34° of the target (worst at bearing 50°, -0.35 m); bar 9° (AIM.bar_deg)."
     },
     {
      "id": "tones",
@@ -10048,7 +10018,7 @@
      "gate": false,
      "pass": false,
      "value": "1160 tris",
-     "detail": "1160 tris (575 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2132 KB of clip JSON against 2,155 KB for 35 · bind mesh 165 KB against 235 KB."
+     "detail": "1160 tris (575 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2128 KB of clip JSON against 2,155 KB for 35 · bind mesh 165 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -10063,8 +10033,8 @@
      "title": "World heights: the crown in the plain idle is the build's designed height",
      "gate": true,
      "pass": true,
-     "value": "1.297 m",
-     "detail": "Crown in the plain idle 1.297 m (in this build's stance, plain, 1.297 m) against the build's 1.313 m (child, height step 0; the Fisher 1.782 designed, 1.766 in idle; rig 7's 1.523). Hip joint 0.488 (rig 7 0.587). Palms at rest 0.479 m. Legs 0.423 m hip to ankle (rig 7 0.541), arms 0.479 m shoulder to palm."
+     "value": "1.288 m",
+     "detail": "Crown in the plain idle 1.288 m (in this build's stance, plain, 1.288 m) against the build's 1.305 m (child, height step 0; the Fisher 1.782 designed, 1.766 in idle; rig 7's 1.523). Hip joint 0.488 (rig 7 0.587). Palms at rest 0.479 m. Legs 0.423 m hip to ankle (rig 7 0.541), arms 0.479 m shoulder to palm."
     }
    ]
   }

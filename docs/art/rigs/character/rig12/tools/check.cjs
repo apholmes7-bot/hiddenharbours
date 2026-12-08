@@ -17,12 +17,13 @@ const C = globalThis.CharacterIso12, K = require('./kit.js'), st = { rig: shaFil
 say('character kit check — ' + C.rig + ' ' + C.revision + ', node ' + process.version + '\nrig ' + st.rig + '\nposes ' + st.poses + '\nchecks ' + st.checks);
 const t0 = Date.now(), secs = () => ((Date.now() - t0) / 1000).toFixed(0) + ' s';
 const PROP = JSON.parse(fs.readFileSync(abs('data/people.proposal.json'), 'utf8')), THREE = ['fisher', 'boy', 'nan'];
-const proposed = (k) => Object.assign({}, C.normBuild(k), { preset: null, label: C.normBuild(k).label, headSize: PROP.people[k].headSize, stance: PROP.people[k].stance, proportions: PROP.people[k].proportions || 'scaled' });
+const person = (k) => ({ headSize: PROP.people[k].headSize, stance: PROP.people[k].stance });
+const proposed = (k) => Object.assign(C.normBuild(k, person(k)), { preset: null });
 
 /* 1. the proposal's rows name real things */
 const CAPS = ['watchcap', 'ballcap', 'flatcap', 'captain', 'souwester', 'bucket', 'beret'];
 for (const k of C.CAST) { const p = PROP.people[k], b = C.normBuild(k); if (!p) { problems.push('proposal: no row for ' + k); continue; }
-  if (C.OPTIONS.headSize.indexOf(p.headSize) < 0) problems.push('proposal: ' + k + ' headSize ' + p.headSize); if (C.OPTIONS.stance.indexOf(p.stance) < 0) problems.push('proposal: ' + k + ' stance ' + p.stance);
+  if (C.PERSON_OPTIONS.headSize.indexOf(p.headSize) < 0) problems.push('proposal: ' + k + ' headSize ' + p.headSize); if (C.PERSON_OPTIONS.stance.indexOf(p.stance) < 0) problems.push('proposal: ' + k + ' stance ' + p.stance);
   if (!Array.isArray(p.fidgets) || p.fidgets.length !== 2) problems.push('proposal: ' + k + ' needs two fidgets');
   for (const f of p.fidgets || []) { if (!C.ANIMS[f] || !PROP.fidgets[f]) problems.push('proposal: ' + k + ' fidget ' + f + ' is not a clip in the fidget table');
     if (f === 'idleCap' && CAPS.indexOf(b.hat) < 0) problems.push('proposal: ' + k + ' has idleCap and no cap (' + b.hat + ')');
@@ -34,9 +35,14 @@ for (const f of Object.keys(PROP.fidgets)) if (!C.ANIMS[f]) problems.push('propo
 say('proposal: ' + Object.keys(PROP.people).length + ' people, ' + Object.keys(PROP.fidgets).length + ' fidgets (' + secs() + ')');
 
 /* 2. the data files and the three figures' sidecars */
-const gp = (k) => JSON.stringify(Object.assign({ derivedFromRigSha256: st.rig, posesDerivedFromRigSha256: st.poses, proposalSha256: shaFile('data/people.proposal.json') }, C.gameplay(proposed(k))), K.R7 || ((kk, v) => typeof v === 'number' ? +v.toFixed(7) : v));
-const DATA = [['data/options.v12.json', () => K.optionsFile(C, st)], ['data/shading.v12.json', () => K.shadingFile(C, st)], ['builds/presets.json', () => K.presetsFile(C, st)]];
-for (const k of THREE) DATA.push(['gameplay/characterIsoRig12.' + k + '.gameplay.json', () => gp(k)]);
+/* the sidecar is the core body as it bakes: its twenty build fields with its person row (head size, stance) laid on. walkStooped: the speed at which
+   this body's feet stay planted when a person on it stands stooped (the clip's own speed_mps is this body in its own stance) */
+const planted = (k) => { const sp = (clip, stance) => C.render({ build: C.normBuild(k, { headSize: PROP.people[k].headSize, stance }), clip, frame: 0, dir: 2 }).S.I.meta.speed;
+  return { clip: 'walkStooped', stance: 'stooped', planted_speed_mps: sp('walkStooped', 'stooped'), walk_speed_mps: sp('walk', 'stooped'), stride_share: C.STANCE_WALK.stride,
+    note: 'move a stooped person on this body at planted_speed_mps while walkStooped plays, or the feet slide; a person who is not stooped plays walk at walk_speed_mps' }; };
+const gp = (k) => JSON.stringify(Object.assign({ derivedFromRigSha256: st.rig, posesDerivedFromRigSha256: st.poses, proposalSha256: shaFile('data/people.proposal.json'), person: person(k), walkStooped: planted(k) }, C.gameplay(proposed(k))), K.R7 || ((kk, v) => typeof v === 'number' ? +v.toFixed(7) : v));
+const DATA = [['data/options.v12.json', () => K.optionsFile(C, st)], ['data/shading.v12.json', () => K.shadingFile(C, st)], ['builds/presets.json', () => K.presetsFile(C, st, PROP.people)]];
+for (const k of C.CAST10) { DATA.push(['gameplay/characterIsoRig12.' + k + '.gameplay.json', () => gp(k)]); DATA.push(['builds/' + k + '.v12.json', () => K.buildFile(C, k, st, person(k))]); }
 let dataSame = 0;
 for (const [p, make] of DATA) { const s = make(); if (WRITE) { fs.mkdirSync(path.dirname(abs(p)), { recursive: true }); fs.writeFileSync(abs(p), s); dataSame++; continue; }
   if (!fs.existsSync(abs(p))) { problems.push(p + ': missing'); continue; } if (fs.readFileSync(abs(p), 'utf8') === s) dataSame++; else problems.push(p + ': DIFFERS from its regeneration'); }
@@ -48,7 +54,7 @@ if (!QUICK) { const out = { schema: 'hidden-harbours/character-golden@4', rig: '
     proposalSha256: shaFile('data/people.proposal.json'), authoring: 'CharacterIso12.CHECKS run to the end on every CAST build as it is (asShipped) and with data/people.proposal.json laid over it (asProposed). tools/check.cjs.', summary: null, asShipped: {}, asProposed: {} }, failures = [];
   for (const [set, of] of [['asShipped', (k) => k], ['asProposed', proposed]]) for (const k of C.CAST) { const rows = K.runBuild(C, of(k)), g = rows.filter((r) => r.gate); gated += g.length; gPass += g.filter((r) => r.pass).length;
     for (const r of g) if (!r.pass) { failures.push(set + ' · ' + k + ' · ' + r.id + ' · ' + r.value); problems.push('golden: ' + set + ' · ' + k + ' · ' + r.id + ' fails (' + r.value + ')'); }
-    out[set][k] = { gated: g.filter((r) => r.pass).length + ' / ' + g.length, build: set === 'asProposed' ? { headSize: PROP.people[k].headSize, stance: PROP.people[k].stance, proportions: PROP.people[k].proportions || 'scaled' } : undefined, checks: rows }; }
+    out[set][k] = { gated: g.filter((r) => r.pass).length + ' / ' + g.length, person: set === 'asProposed' ? person(k) : undefined, checks: rows }; }
   out.summary = { builds: C.CAST.length, sets: 2, checks: C.CHECKS.length, gated, gatedPass: gPass, failures };
   const s = JSON.stringify(out, null, 1);
   if (WRITE) fs.writeFileSync(abs('golden-report.json'), s); else if (!fs.existsSync(abs('golden-report.json')) || fs.readFileSync(abs('golden-report.json'), 'utf8') !== s) problems.push('golden-report.json: DIFFERS from its regeneration');

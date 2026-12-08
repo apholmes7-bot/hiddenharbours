@@ -11,14 +11,14 @@
   const head = (C, st, schema, authoring, rigName) => ({ schema, rig: rigName || 'characterIsoRig12.js', exportSymbol: 'CharacterIso12', derivedFromRigSha256: st.rig, posesDerivedFromRigSha256: st.poses, revision: C.revision, authoring });
 
   /* ---------------- the data files ---------------- */
-  function buildFile(C, key, st) {
-    return JSON.stringify(Object.assign(head(C, st, 'hidden-harbours/character-export@2', 'CharacterIso12.exportBuild(key); numbers rounded to 7 decimals. Do not hand-edit — re-generate.', 'characterIsoRig12'), C.exportBuild(key)), R7); }
+  function buildFile(C, key, st, person) {
+    return JSON.stringify(Object.assign(head(C, st, 'hidden-harbours/character-export@2', 'CharacterIso12.exportBuild() of the preset with its person row (head size, stance) laid on; numbers rounded to 7 decimals. Do not hand-edit — re-generate.', 'characterIsoRig12'), { person: person || null }, C.exportBuild(person ? Object.assign(C.normBuild(key, person), { preset: null }) : key)), R7); }
   function gameplayFile(C, key, st) {
     return JSON.stringify(Object.assign({ derivedFromRigSha256: st.rig, posesDerivedFromRigSha256: st.poses }, C.gameplay(key)), R7); }
-  function presetsFile(C, st) { const builds = {};
-    for (const k of C.CAST) { const n = C.normBuild(k); builds[k] = { label: n.label, set: C.CAST10.indexOf(k) >= 0 ? 'core' : 'npc', key: C.buildKey(n), build: n }; }
+  function presetsFile(C, st, people) { const builds = {};
+    for (const k of C.CAST) { const n = C.normBuild(k); const bf = {}; for (const f of C.FIELDS) bf[f] = n[f]; builds[k] = { label: n.label, set: C.CAST10.indexOf(k) >= 0 ? 'core' : 'archetype', key: C.buildKey(n), build: bf, person: (people && people[k]) ? { headSize: people[k].headSize, stance: people[k].stance } : null }; }
     return j1(Object.assign(head(C, st, 'hidden-harbours/character-builds@2', 'Generated from CharacterIso12.normBuild() for every CAST key. Do not hand-edit.'), {
-      storage: "a player build: localStorage['hh.player.build.v12'] = normBuild() + name; store buildKey(build)", fields: C.FIELDS, cast: C.CAST, core: C.CAST10, npcs: C.NPCS, builds })); }
+      storage: "a player build: localStorage['hh.player.build.v12'] = normBuild() + name; store buildKey(build)", fields: C.FIELDS, personFields: C.PERSON_FIELDS, personNote: 'build is the saved character: exactly the twenty fields. person is separate per-person data keyed the same way; it is not part of the saved character', cast: C.CAST, core: C.CAST10, npcs: C.NPCS, builds })); }
   const RANDOM_RULES = [
     'sex drawn first (m, f), unless given; age adult 3 in 6, youth, elder, child 1 in 6 each, unless given',
     'a man never draws a garment or bottom marked fem (skirt and shawl, dress, gown, sundress, pinafore, swimsuit, bikini; skirt, long skirt); a woman may draw anything',
@@ -30,8 +30,8 @@
   function optionsFile(C, st) { const garments = {};
     for (const [k, g] of Object.entries(JSON.parse(JSON.stringify(C.GARMENTS)))) garments[k] = Object.assign(g, { group: g.swim ? 'swimwear' : g.top ? 'top' : 'outfit' });
     return j1(Object.assign(head(C, st, 'hidden-harbours/character-options@2', "Generated from the rig's tables. Do not hand-edit."), {
-      options: C.OPTIONS, fields: C.FIELDS, garments, bottoms: C.BOTTOMS, beards: C.BEARDS, hats: C.HATS, sex: C.SEX, frames: C.FRAMES, ages: C.AGES, heads: C.HEADS,
-      eyeShapes: Object.keys(C.EYE_SHAPES), headSizes: C.HEAD_SIZES, stances: C.STANCES, stanceClips: C.STANCE_CLIPS, stanceWalk: C.STANCE_WALK, proportions: C.PROPORTIONS, faceValue: C.FACE_VALUE, specks: C.SPECKS, eyeOnDark: C.EYE_ON_DARK, palettes: C.palettes, randomBuild: { call: 'CharacterIso12.randomBuild(rnd, { sex, age })', rules: RANDOM_RULES } })); }
+      options: C.OPTIONS, fields: C.FIELDS, person: { fields: C.PERSON_FIELDS, options: C.PERSON_OPTIONS, defaults: C.PERSON_DEFAULT, retired: C.RETIRED, note: 'per-person data beside the build, not build fields; ids append only; retired ids are never offered and never reused; child proportions follow from age: child by rule' }, garments, bottoms: C.BOTTOMS, beards: C.BEARDS, hats: C.HATS, sex: C.SEX, frames: C.FRAMES, ages: C.AGES, heads: C.HEADS,
+      eyeShapes: Object.keys(C.EYE_SHAPES), headSizes: C.HEAD_SIZES, stances: C.STANCES, stanceClips: C.STANCE_CLIPS, stanceWalk: C.STANCE_WALK, proportions: C.PROPORTIONS, specks: C.SPECKS, eyeOnDark: C.EYE_ON_DARK, palettes: C.palettes, randomBuild: { call: 'CharacterIso12.randomBuild(rnd, { sex, age })', rules: RANDOM_RULES } })); }
   function shadingFile(C, st) {
     return j1(Object.assign({ schema: 'hidden-harbours/character-shading@3', rig: 'characterIsoRig12.js', revision: C.revision, derivedFromRigSha256: st.rig, build: 'fisher' }, C.shadingContract('fisher'),
       { dither: C.DITHER, tolerance: C.TOL, ink: { colours: C.INK, roles: C.INK_ROLES, eyeWhite: C.EYE_WHITE }, aim: C.AIM })); }
@@ -123,12 +123,15 @@
   /* the materials a build's mesh uses (idle f0, the face at rest), ramp materials apart from the fixed colours; over = more ramp materials than `limit` */
   function materialsOf(C, build, limit) { const B = C.buildOf(build), r = C.render({ build, clip: 'idle', frame: 0, dir: 4 }), used = []; for (const f of r.faces) if (used.indexOf(f.mat) < 0) used.push(f.mat);
     const ramp = used.filter((m) => B.mats[m] && !B.mats[m].fixed).sort(), fixed = used.filter((m) => B.mats[m] && B.mats[m].fixed).sort(), ramps = []; for (const m of ramp) if (ramps.indexOf(B.mats[m].ramp) < 0) ramps.push(B.mats[m].ramp);
-    return { rampMaterials: ramp.length, fixedColours: fixed.length, distinctRamps: ramps.length, over: ramp.length > (limit || 16), ramp, fixed }; }
-  function materialsReport(C, rows, limit) { const per = {}, over = []; for (const [k, b] of rows) { per[k] = materialsOf(C, b, limit); if (per[k].over) over.push(k + ' (' + per[k].rampMaterials + ')'); }
-    return { limit: limit || 16, counted: 'the material names on the faces of the build\'s mesh at idle frame 0 with the face at rest. rampMaterials are the shaded ones (a ramp, gain, bias and offset each; over, overD and overL are three materials on one ramp); fixedColours are the single colours (ink, white, lid and the like; other face states add iris, brow, lip and mouth). distinctRamps counts the colour ramps behind the ramp materials. The baker\'s own count was not run here.',
+    const all = new Set(B.mesh.faces.map((f) => f.mat)).size;
+    return { slots: all, rampMaterials: ramp.length, fixedColours: fixed.length, distinctRamps: ramps.length, over: all > (limit || 32), ramp, fixed }; }
+  function materialsReport(C, rows, limit) { const per = {}, over = []; for (const [k, b] of rows) { per[k] = materialsOf(C, b, limit); if (per[k].over) over.push(k + ' (' + per[k].slots + ')'); }
+    return { limit: limit || 32, highest: Math.max.apply(null, Object.keys(per).map((k) => per[k].slots)), slotsCounted: 'slots: every material name on the build\'s whole mesh, shaded and fixed, every face state included (the eyes, brows and mouths not shown at rest). This is the baker\'s count: on rig 10.3 it gives packer 24, cutter 23, fisher 22, deck boss 21, the numbers main bakes. The limit is the 32 tone slots of CharacterSkinDef.V9RampSlots.', counted: 'the material names on the faces of the build\'s mesh at idle frame 0 with the face at rest. rampMaterials are the shaded ones (a ramp, gain, bias and offset each; over, overD and overL are three materials on one ramp); fixedColours are the single colours (ink, white, lid and the like; other face states add iris, brow, lip and mouth). distinctRamps counts the colour ramps behind the ramp materials.',
       over, per }; }
   /* the pixels the speck rule flattens, idle f0 at the 8 headings */
-  function specksOf(C, build) { let n = 0; for (let d = 0; d < 8; d++) n += C.render({ build, clip: 'idle', frame: 0, dir: d }).specks; return n; }
-  return { materialsOf, materialsReport, specksOf, R7, mulberry32, buildFile, gameplayFile, presetsFile, optionsFile, shadingFile, runBuild, goldenFile, cellsOf, renderGrid, castGrid, renderPlan, manifestFile, STRIPS, LIMITS, TARGETS,
+  function specksOf(C, build) { let n = 0; for (let d = 0; d < 8; d++) n += C.render({ build, clip: 'idle', frame: 0, dir: d, specks: true }).specks; return n; }
+  /* every speck left at 1x, idle f0: per heading the cell pixels [x, y] the optional clean-up would flatten. The clean-up is OFF by default (12.3) */
+  function specksList(C, build) { const DIRS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'], out = { total: 0, at: {} }; for (let d = 0; d < 8; d++) { const r = C.render({ build, clip: 'idle', frame: 0, dir: d, specks: true }); out.total += r.specks; if (r.speckAt.length) out.at[DIRS[d]] = r.speckAt; } return out; }
+  return { materialsOf, materialsReport, specksOf, specksList, R7, mulberry32, buildFile, gameplayFile, presetsFile, optionsFile, shadingFile, runBuild, goldenFile, cellsOf, renderGrid, castGrid, renderPlan, manifestFile, STRIPS, LIMITS, TARGETS,
     scanlines, pngBytes, decodePNG, crc32, canon, randomSweep, RANDOM_RULES };
 });

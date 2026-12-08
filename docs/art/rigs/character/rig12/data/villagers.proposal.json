@@ -1,8 +1,8 @@
 {
- "schema": "hidden-harbours/character-villagers-proposal@1",
+ "schema": "hidden-harbours/character-villagers-proposal@2",
  "rig": "characterIsoRig12.js",
- "status": "PROPOSAL for the local team to review, applied to nothing. Keyed by the villager keys of docs/art/rigs/villager-outfits-kit/outfits.json (pull request 1685), which this kit reads and does not copy or edit.",
- "howToRead": "per villager: head (one of rig 10.3's seven head shapes; absent = the body's own), headSize, stance and proportions (rig 12's build fields), two favourite fidgets, and for six people body: the preset whose shape, age, height, weight, sex and frame the villager would take in place of the outfits kit's base (skin, hair, eyes, beard and the whole outfit stay the kit's). The fidget table, its weights and the transition rule are data/people.proposal.json's.",
+ "status": "PROPOSAL for the local team, applied to nothing. Person data: one row per villager, keyed by the row keys of docs/art/rigs/villager-outfits-kit/outfits.json on main, with the id the game stores. An outfit row holds clothes only; nothing here is a garment, a hat or a clothes colour.",
+ "howToRead": "per villager: id (as the game stores it); head (one of rig 10.3's seven head shapes; absent = the core body's own); headSize and stance (person data, not build fields); body, for six people: the core body they stand on and the six body numbers they take on it (shape, age, height, weight, sex, frame), a person's numbers and not an archetype; two favourite fidgets. Child proportions follow from age: child by rule. Skin, hair, eyes, beard stay the core body's unless the outfits table already changes them.",
  "basilBody": {
   "note": "outfits.json keeps Basil as 'current'; his build is read from CharacterOutfits.cs on main",
   "base": "skipper",
@@ -16,6 +16,7 @@
  },
  "people": {
   "aunt_ginny": {
+   "id": "npc.aunt_ginny",
    "head": "heart",
    "headSize": "big",
    "stance": "easy",
@@ -25,15 +26,16 @@
    ]
   },
   "basil": {
-   "headSize": "regular",
+   "id": "npc.basil_samson",
+   "headSize": "big",
    "stance": "plain",
    "fidgets": [
     "idleSky",
     "idleCap"
-   ],
-   "why": "the owner's standing decision: Basil is not changed. Only his favourite fidgets are named."
+   ]
   },
   "hector_bernard": {
+   "id": "npc.hector_bernard",
    "head": "square",
    "headSize": "big",
    "stance": "folded",
@@ -43,26 +45,27 @@
    ]
   },
   "sam_landry": {
+   "id": "npc.sam_landry",
    "head": "round",
    "headSize": "big",
    "stance": "plain",
    "fidgets": [
     "idleBounce",
     "idleLook"
-   ],
-   "proportions": "child"
+   ]
   },
   "lucie_landry": {
+   "id": "npc.lucie_landry",
    "head": "oval",
    "headSize": "big",
    "stance": "easy",
    "fidgets": [
     "idleBounce",
     "idleSky"
-   ],
-   "proportions": "child"
+   ]
   },
   "rose_macisaac": {
+   "id": "npc.rose_macisaac",
    "head": "heart",
    "headSize": "big",
    "stance": "hips",
@@ -72,6 +75,7 @@
    ]
   },
   "marguerite_leblanc": {
+   "id": "npc.marguerite_leblanc",
    "head": "pear",
    "headSize": "big",
    "stance": "folded",
@@ -81,6 +85,7 @@
    ]
   },
   "eileen_doiron": {
+   "id": "npc.eileen_doiron",
    "head": "oval",
    "headSize": "big",
    "stance": "hips",
@@ -90,6 +95,7 @@
    ]
   },
   "junior_poirier": {
+   "id": "npc.junior_poirier",
    "head": "long",
    "headSize": "big",
    "stance": "hips",
@@ -99,6 +105,7 @@
    ]
   },
   "monique_landry": {
+   "id": "npc.monique_landry",
    "head": "round",
    "headSize": "big",
    "stance": "plain",
@@ -108,6 +115,7 @@
    ]
   },
   "angus_gillis": {
+   "id": "npc.angus_gillis",
    "head": "square",
    "headSize": "big",
    "stance": "easy",
@@ -117,6 +125,7 @@
    ]
   },
   "theresa_gillis": {
+   "id": "npc.theresa_gillis",
    "head": "round",
    "headSize": "big",
    "stance": "hips",
@@ -126,6 +135,7 @@
    ]
   },
   "dougie_macneil": {
+   "id": "npc.dougie_macneil",
    "head": "long",
    "headSize": "big",
    "stance": "easy",
@@ -135,6 +145,7 @@
    ]
   },
   "rene_chiasson": {
+   "id": "npc.rene_chiasson",
    "head": "wide",
    "headSize": "big",
    "stance": "folded",
@@ -144,7 +155,8 @@
    ]
   },
   "paul_landry": {
-   "head": "square",
+   "id": "npc.paul_landry",
+   "head": "long",
    "headSize": "big",
    "stance": "hips",
    "fidgets": [
@@ -153,6 +165,7 @@
    ]
   },
   "alban_doucet": {
+   "id": "npc.alban_doucet",
    "head": "long",
    "headSize": "big",
    "stance": "hips",
@@ -162,6 +175,7 @@
    ]
   },
   "odile_marchand": {
+   "id": "npc.odile_marchand",
    "head": "oval",
    "headSize": "big",
    "stance": "easy",
@@ -169,10 +183,19 @@
     "idleSky",
     "idleLook"
    ],
-   "body": "lightkeeper"
+   "body": {
+    "core": "packer",
+    "shape": 0.75,
+    "age": "elder",
+    "height": 1,
+    "weight": -1,
+    "sex": "f",
+    "frame": "slender",
+    "was": "the lightkeeper archetype's numbers"
+   }
   },
-  "hubert_gaudet": {
-   "head": "wide",
+  "hubert": {
+   "id": "npc.hubert_gaudet",
    "headSize": "big",
    "stance": "easy",
    "fidgets": [
@@ -181,6 +204,7 @@
    ]
   },
   "wendell_arsenault": {
+   "id": "npc.wendell_arsenault",
    "head": "square",
    "headSize": "big",
    "stance": "hips",
@@ -190,16 +214,27 @@
    ]
   },
   "claudette_boudreau": {
-   "head": "round",
+   "id": "npc.claudette_boudreau",
+   "head": "heart",
    "headSize": "big",
    "stance": "plain",
    "fidgets": [
     "idleHips",
     "idleLook"
    ],
-   "body": "postie"
+   "body": {
+    "core": "packer",
+    "shape": 0.75,
+    "age": "adult",
+    "height": 0,
+    "weight": 0,
+    "sex": "f",
+    "frame": "hourglass",
+    "was": "the postie archetype's numbers"
+   }
   },
   "lionel_cormier": {
+   "id": "npc.lionel_cormier",
    "head": "wide",
    "headSize": "big",
    "stance": "folded",
@@ -209,6 +244,7 @@
    ]
   },
   "bernadette_pitre": {
+   "id": "npc.bernadette_pitre",
    "head": "wide",
    "headSize": "big",
    "stance": "easy",
@@ -218,6 +254,7 @@
    ]
   },
   "leo_arsenault": {
+   "id": "owner.arsenault_leo",
    "head": "square",
    "headSize": "big",
    "stance": "easy",
@@ -227,6 +264,7 @@
    ]
   },
   "yvette_doiron": {
+   "id": "owner.doiron_yvette",
    "head": "long",
    "headSize": "big",
    "stance": "folded",
@@ -236,6 +274,7 @@
    ]
   },
   "marie_gallant": {
+   "id": "owner.gallant_marie",
    "head": "pear",
    "headSize": "big",
    "stance": "easy",
@@ -243,9 +282,19 @@
     "idleSky",
     "idleStretch"
    ],
-   "body": "lifeguard"
+   "body": {
+    "core": "packer",
+    "shape": 0.75,
+    "age": "adult",
+    "height": 1,
+    "weight": 0,
+    "sex": "f",
+    "frame": "slender",
+    "was": "the lifeguard archetype's numbers"
+   }
   },
   "celeste_bernard": {
+   "id": "owner.bernard_celeste",
    "head": "round",
    "headSize": "big",
    "stance": "plain",
@@ -255,6 +304,7 @@
    ]
   },
   "alma_boudreau": {
+   "id": "owner.boudreau_alma",
    "head": "round",
    "headSize": "big",
    "stance": "folded",
@@ -264,6 +314,7 @@
    ]
   },
   "ross_macdonald": {
+   "id": "owner.macdonald_ross",
    "headSize": "big",
    "stance": "folded",
    "fidgets": [
@@ -272,6 +323,7 @@
    ]
   },
   "dan_peters": {
+   "id": "owner.peters_dan",
    "head": "heart",
    "headSize": "big",
    "stance": "plain",
@@ -281,6 +333,7 @@
    ]
   },
   "mara_fenwick": {
+   "id": "npc.mara_fenwick",
    "head": "oval",
    "headSize": "big",
    "stance": "hips",
@@ -288,9 +341,19 @@
     "idleLook",
     "idleSky"
    ],
-   "body": "tourist"
+   "body": {
+    "core": "hand",
+    "shape": 0.75,
+    "age": "adult",
+    "height": 0,
+    "weight": 0,
+    "sex": "f",
+    "frame": "average",
+    "was": "the tourist archetype's numbers"
+   }
   },
   "tobin_rell": {
+   "id": "npc.tobin_rell",
    "head": "long",
    "headSize": "big",
    "stance": "folded",
@@ -298,10 +361,20 @@
     "idleScratch",
     "idleShift"
    ],
-   "body": "mechanic"
+   "body": {
+    "core": "hand",
+    "shape": 0.25,
+    "age": "adult",
+    "height": -1,
+    "weight": 1,
+    "sex": "m",
+    "frame": "stocky",
+    "was": "the mechanic archetype's numbers"
+   }
   },
   "elsi_brindle": {
-   "head": "oval",
+   "id": "npc.elsi_brindle",
+   "head": "heart",
    "headSize": "big",
    "stance": "hips",
    "fidgets": [
@@ -310,6 +383,7 @@
    ]
   },
   "orrin_vale": {
+   "id": "npc.orrin_vale",
    "head": "square",
    "headSize": "big",
    "stance": "stooped",
@@ -319,6 +393,7 @@
    ]
   },
   "nella_tarn": {
+   "id": "npc.nella_tarn",
    "head": "heart",
    "headSize": "big",
    "stance": "folded",
@@ -328,6 +403,7 @@
    ]
   },
   "vey_corren": {
+   "id": "npc.vey_corren",
    "head": "wide",
    "headSize": "big",
    "stance": "plain",
@@ -337,6 +413,7 @@
    ]
   },
   "ione_merrow": {
+   "id": "npc.ione_merrow",
    "head": "pear",
    "headSize": "big",
    "stance": "easy",
@@ -346,6 +423,7 @@
    ]
   },
   "pell_wickett": {
+   "id": "npc.pell_wickett",
    "head": "round",
    "headSize": "big",
    "stance": "plain",
@@ -353,35 +431,34 @@
     "idleCap",
     "idleLook"
    ],
-   "body": "painter"
+   "body": {
+    "core": "hand",
+    "shape": 0.25,
+    "age": "adult",
+    "height": 0,
+    "weight": -1,
+    "sex": "m",
+    "frame": "lean",
+    "was": "the painter archetype's numbers"
+   }
   }
  },
- "bodyMoves": {
-  "why": "the owner's decision of 12-08: of the seven on the hand body and the six on the packer body, move two or three each onto other bodies",
-  "hand": {
-   "moved": [
-    "mara_fenwick",
-    "tobin_rell",
-    "pell_wickett"
-   ],
-   "stay": [
-    "junior_poirier",
-    "dougie_macneil",
-    "ross_macdonald",
-    "vey_corren"
-   ]
-  },
-  "packer": {
-   "moved": [
-    "odile_marchand",
-    "claudette_boudreau",
-    "marie_gallant"
-   ],
-   "stay": [
-    "marguerite_leblanc",
-    "theresa_gillis",
-    "celeste_bernard"
-   ]
+ "hubertBody": {
+  "note": "outfits.json keeps Hubert as 'current' (row key hubert, base hubert); his clothes are read from CharacterOutfits.cs on main: the skipper's elder body, bareheaded, a white shirt and a canvas apron",
+  "base": "skipper",
+  "outfit": {
+   "garment": "apron",
+   "shirt": "white",
+   "outfit": "char",
+   "hat": "none"
   }
- }
+ },
+ "notDrawn": [
+  "Armand Chiasson (owner.chiasson_armand): his outfit comes from the local team",
+  "Hughie Campbell (owner.campbell_hughie)",
+  "the retired fisher who sells the licence",
+  "the Nine Mile Creek harbourmaster and yard hand",
+  "any further school children",
+  "any unnamed worker or crew"
+ ]
 }
