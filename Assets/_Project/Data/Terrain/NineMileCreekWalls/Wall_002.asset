@@ -111,8 +111,8 @@ MonoBehaviour:
   - -1.6137277
   - -1.6365104
   - -1.6541095
-  SourceList: 'inventory.csv (tools/nmc-walls/derive-walls.cjs, plan B)'
-  SourceListSha256: 5db63e57d2372609ff3bb33e722f9ee4e3f9ef7cae298da377ff921d02f51e5f
+  SourceList: 'inventory.csv (tools/nmc-walls/derive-walls.cjs, plan B, banked retired)'
+  SourceListSha256: be1d897c2a3da6201dc5b8bc391e1d48715196bbff5a6d68b539affce26076a5
   SourceRow: 2
   MeasuredOn: 'G3: NineMileCreekGround_Height.png (pixels sha256 5924a6428d593bc80bc3eabe6c3887b39b05abe6aa5142b7ef9a0d6f9e8b02b0)'
   FaceNeeded: 

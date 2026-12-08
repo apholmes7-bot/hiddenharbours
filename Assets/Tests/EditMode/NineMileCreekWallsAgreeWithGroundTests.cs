@@ -53,15 +53,19 @@ namespace HiddenHarbours.Tests.EditMode
         /// 49 Defs. Three were split (021 to 023 each give a new id, 086 to 088); 046 to 085 retire, the ramp's eight among
         /// them; 089 to 117 are held, the faces G3 asks for that the scene does not wear yet (the south shore's bluff
         /// first).</summary>
-        const int DefCount = 118, LiveCount = 49, SceneCount = 86, FirstNew = 86;
+        const int DefCount = 118, LiveCount = 26, SceneCount = 86, FirstNew = 86;
         const int FirstRetired = 46, LastRetired = 85, FirstHeld = 89, LastHeld = 117;
 
         /// <summary>The banked walls, standing as built (plan B): G3's face under their toes is 42 to 55°.</summary>
-        static readonly int[] Banked = Enumerable.Range(24, 22).Append(88).ToArray();
+        static readonly int[] Banked = new int[0];
+
+        /// <summary>The walls plan B banked and plan A gives none (derive-walls.cjs --retire-banked): retired, each keeping
+        /// its id and its lines as a record. G3's face under their toes is 42 to 55°, which the default bake does not draw.</summary>
+        static readonly int[] RetiredBanked = Enumerable.Range(24, 22).Append(88).ToArray();
 
         /// <summary>The joins where two standing walls share a brow station but not its toe, so the second follows none and
         /// starts its own run (its <c>u</c> from 0): the committed scene's toe line already jumped at each.</summary>
-        static readonly string[] BrowOnlyJoins = { "016-017", "035-036" };
+        static readonly string[] BrowOnlyJoins = { "016-017" };
 
         /// <summary>G3's extent, either side of its centre at the origin (m).</summary>
         static readonly Vector2 HalfExtent = new Vector2(380f, 280f);
@@ -330,7 +334,7 @@ namespace HiddenHarbours.Tests.EditMode
             foreach (CliffWallDef d in _defs)
             {
                 int n = int.Parse(d.RealId);
-                bool shouldRetire = n >= FirstRetired && n <= LastRetired, shouldHold = n >= FirstHeld && n <= LastHeld;
+                bool shouldRetire = (n >= FirstRetired && n <= LastRetired) || RetiredBanked.Contains(n), shouldHold = n >= FirstHeld && n <= LastHeld;
                 Assert.AreEqual(shouldRetire, d.Status == CliffWallStatus.Retired, $"{d.Id} is {d.Status}");
                 Assert.AreEqual(shouldHold, d.Status == CliffWallStatus.Held, $"{d.Id} is {d.Status}");
                 Assert.AreEqual(n >= FirstNew && n < FirstHeld, !string.IsNullOrEmpty(d.SplitFrom),

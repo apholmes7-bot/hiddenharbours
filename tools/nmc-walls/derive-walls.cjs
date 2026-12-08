@@ -28,6 +28,11 @@ const FIRST_NEW = 86;         // the scene's walls are 000 to 085
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i < 0 ? d : process.argv[i + 1]; };
 const PLAN = arg('--plan', 'B'), WRITE = process.argv.includes('--write'), OUT = path.resolve(ROOT, arg('--out', 'artifacts/nmc-h3'));
+// --retire-banked (plan B): plan A's walls with plan B's ids. Plan A cuts no banked piece, so the ids after the first new
+// one shift (a banked split's id goes to a held face) and ids are append-only; this keeps every id plan B gives and
+// retires the banked pieces instead, so the same walls stand as under plan A.
+const RETIRE_BANKED = process.argv.includes('--retire-banked');
+if (RETIRE_BANKED && PLAN !== 'B') throw new Error('--retire-banked is plan B with its banked pieces retired');
 const H2 = arg('--h2', null), GROUND_PLAN = arg('--ground-plan', null);
 if (!['A', 'B'].includes(PLAN)) throw new Error('--plan is A or B');
 const f = Math.fround, sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
@@ -38,12 +43,16 @@ const g3 = G.decode(path.join(ROOT, GROUND));
 if (g3.pixelsSha256 !== G3_PIXELS) throw new Error(`G3's pixels are ${g3.pixelsSha256}, not the live ground's ${G3_PIXELS}`);
 const g = G.field(g3.codes), at = (p) => f(g.at(p[0], p[1]));
 const sceneText = fs.readFileSync(path.join(ROOT, SCENE), 'utf8');
-const { root, walls } = S.cliffWalls(sceneText);
+// --walls-from <file>: read the walls from that text instead of the scene (the walls as the scene held them before
+// step 11, NineMileCreekWallsBeforeG3.txt), so a re-run starts where the first run did; the quay's runs stay the scene's.
+const WALLS_FROM = arg('--walls-from', null);
+const wallsText = WALLS_FROM ? fs.readFileSync(path.resolve(ROOT, WALLS_FROM), 'utf8').replace(/\r\n/g, '\n') : sceneText;
+const { root, walls } = S.cliffWalls(wallsText);
 // The wharf's faces: every steep piece of G3 that QuayWalls' runs touch (the quay's own faces, and what joins them)
 const map = FM.steepPieces(g), quayRuns = S.boundaryRuns(sceneText, 'QuayWalls');
 const quayPieces = new Set(quayRuns.flatMap(r => [...map.piecesAlong(r)]));
 const MEASURED_ON = `G3: NineMileCreekGround_Height.png (pixels sha256 ${G3_PIXELS})`;
-const SOURCE_LIST = 'inventory.csv (tools/nmc-walls/derive-walls.cjs, plan ' + PLAN + ')';
+const SOURCE_LIST = 'inventory.csv (tools/nmc-walls/derive-walls.cjs, plan ' + PLAN + (RETIRE_BANKED ? ', banked retired' : '') + ')';
 
 // ---- each station against G3 ------------------------------------------------------------------------------------
 const P = (b, d, s) => [f(b[0] + d[0] * s), f(b[1] + d[1] * s)];
@@ -160,6 +169,7 @@ for (const d of defs) {
   d.name = 'Wall_' + d.id.slice(-3);
   for (const s of d.stations) { s.browPass9 = at(s.brow); s.toePass9 = at(s.toe); }
 }
+if (RETIRE_BANKED) for (const d of defs) if (d.status === 'Banked') { d.status = 'Retired'; d.live = false; d.retiredBank = true; }
 
 // ---- runs: a piece follows the live piece whose last station is its first, to the bit ----------------------------
 const live = defs.filter(d => d.live).map(d => ({ d, first: C.samples(toLines(d))[0], last: C.samples(toLines(d)).at(-1) }));
@@ -199,6 +209,13 @@ const STEP07 = 'Step 07 of the ground swap (#959) set it inactive; step 11 remov
 for (const d of defs) {
   if (d.why) continue;
   const w = d.wall, sts = d.row.sts;
+  if (d.retiredBank) {
+    const own = d.stations.map(s => sts[s.k]);
+    d.why = `Retired (banked, plan A's walls): stations ${kRange(d.stations)} stood as built with the toe ${range(own.map(s => s.rt), 1)} m off G3, ` +
+      `where G3's face is ${own.some(s => s.overlaps) ? range(own.filter(s => s.overlaps).map(s => s.face.batter), 0) + ' deg' : 'out of reach'}; ` +
+      `no face the default bake draws stands on that bank, so the ground's own shading shows it. Its lines are kept as a record; the id is never used again.`;
+    continue;
+  }
   if (d.status === 'Retired') {
     const off = sts.map(s => s.rb), faces = sts.filter(s => s.overlaps).map(s => s.face.batter);
     d.why = `Retired: G3 holds no face here a wall can stand on (its brow ${range(off)} m off the ground` +
