@@ -1,0 +1,620 @@
+{
+ "schema": "hidden-harbours/character-proof@1",
+ "rig": "characterIsoRig12.js",
+ "before": "rig 10.3 (../rig10)",
+ "after": "rig 12.0 with data/people.proposal.json",
+ "ground": [
+  128,
+  128,
+  128
+ ],
+ "dirs": [
+  "N",
+  "NE",
+  "E",
+  "SE",
+  "S",
+  "SW",
+  "W",
+  "NW"
+ ],
+ "sheets": {
+  "proof/three.idle8.before-after": "rows: fisher 10.3, fisher 12.0 as proposed, boy 10.3, boy 12.0, nan 10.3, nan 12.0; columns N NE E SE S SW W NW",
+  "proof/options.headSize.<key>": "rows regular, large, big; 8 headings",
+  "proof/options.stance.<key>": "rows plain, upright, easy, stooped, pockets, folded (at the proposed head size); 8 headings",
+  "proof/clip.idleStretch.nan": {
+   "build": "nan",
+   "stance": "stooped",
+   "headSize": "large",
+   "frames": 18,
+   "ms": 200,
+   "rows": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW"
+   ],
+   "gif": "8 headings in a row, N first, at 4x, 200 ms a frame"
+  },
+  "proof/clip.idleStretch.fisher": {
+   "build": "fisher",
+   "stance": "plain",
+   "headSize": "large",
+   "frames": 18,
+   "ms": 200,
+   "rows": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW"
+   ],
+   "gif": "8 headings in a row, N first, at 4x, 200 ms a frame"
+  },
+  "proof/clip.idleCap.boy": {
+   "build": "boy",
+   "stance": "plain",
+   "headSize": "big",
+   "frames": 16,
+   "ms": 170,
+   "rows": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW"
+   ],
+   "gif": "8 headings in a row, N first, at 4x, 170 ms a frame"
+  },
+  "proof/clip.idleCap.oldsalt": {
+   "build": "oldsalt",
+   "stance": "stooped",
+   "headSize": "large",
+   "frames": 16,
+   "ms": 170,
+   "rows": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW"
+   ],
+   "gif": "8 headings in a row, N first, at 4x, 170 ms a frame"
+  },
+  "proof/clip.idleBounce.boy": {
+   "build": "boy",
+   "stance": "plain",
+   "headSize": "big",
+   "frames": 12,
+   "ms": 130,
+   "rows": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW"
+   ],
+   "gif": "8 headings in a row, N first, at 4x, 130 ms a frame"
+  },
+  "proof/clip.idleBounce.girl": {
+   "build": "girl",
+   "stance": "easy",
+   "headSize": "big",
+   "frames": 12,
+   "ms": 130,
+   "rows": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW"
+   ],
+   "gif": "8 headings in a row, N first, at 4x, 130 ms a frame"
+  },
+  "proof/clip.stanceOut.nan": {
+   "build": "nan",
+   "stance": "stooped",
+   "headSize": "large",
+   "frames": 7,
+   "ms": 110,
+   "rows": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW"
+   ],
+   "gif": "8 headings in a row, N first, at 4x, 110 ms a frame"
+  },
+  "proof/clip.stanceIn.nan": {
+   "build": "nan",
+   "stance": "stooped",
+   "headSize": "large",
+   "frames": 7,
+   "ms": 110,
+   "rows": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW"
+   ],
+   "gif": "8 headings in a row, N first, at 4x, 110 ms a frame"
+  },
+  "proof/clip.stanceOut.skipper": {
+   "build": "skipper",
+   "stance": "folded",
+   "headSize": "large",
+   "frames": 7,
+   "ms": 110,
+   "rows": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW"
+   ],
+   "gif": "8 headings in a row, N first, at 4x, 110 ms a frame"
+  },
+  "proof/clip.stanceIn.paperboy": {
+   "build": "paperboy",
+   "stance": "pockets",
+   "headSize": "big",
+   "frames": 7,
+   "ms": 110,
+   "rows": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW"
+   ],
+   "gif": "8 headings in a row, N first, at 4x, 110 ms a frame"
+  },
+  "proof/clip.idleScratch.boatwright": {
+   "build": "boatwright",
+   "stance": "folded",
+   "headSize": "large",
+   "frames": 13,
+   "ms": 200,
+   "rows": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW"
+   ],
+   "gif": "8 headings in a row, N first, at 4x, 200 ms a frame"
+  },
+  "proof/clip.idleLook.nan": {
+   "build": "nan",
+   "stance": "stooped",
+   "headSize": "large",
+   "frames": 22,
+   "ms": 200,
+   "rows": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW"
+   ],
+   "gif": "8 headings in a row, N first, at 4x, 200 ms a frame"
+  },
+  "proof/clip.idleSky.harbourmaster": {
+   "build": "harbourmaster",
+   "stance": "upright",
+   "headSize": "large",
+   "frames": 20,
+   "ms": 200,
+   "rows": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW"
+   ],
+   "gif": "8 headings in a row, N first, at 4x, 200 ms a frame"
+  },
+  "proof/clip.idleShift.girl": {
+   "build": "girl",
+   "stance": "easy",
+   "headSize": "big",
+   "frames": 12,
+   "ms": 200,
+   "rows": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW"
+   ],
+   "gif": "8 headings in a row, N first, at 4x, 200 ms a frame"
+  },
+  "proof/clip.idleHips.ginny": {
+   "build": "ginny",
+   "stance": "easy",
+   "headSize": "large",
+   "frames": 16,
+   "ms": 250,
+   "rows": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW"
+   ],
+   "gif": "8 headings in a row, N first, at 4x, 250 ms a frame"
+  },
+  "proof/clip.idlePockets.fisher": {
+   "build": "fisher",
+   "stance": "plain",
+   "headSize": "large",
+   "frames": 20,
+   "ms": 200,
+   "rows": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW"
+   ],
+   "gif": "8 headings in a row, N first, at 4x, 200 ms a frame"
+  },
+  "proof/silhouettes.before|after": "the thirty in CAST order, fifteen a row, idle f0 at SE, filled black on white",
+  "proof/lineup.before|after": {
+   "people": [
+    {
+     "build": "oldsalt",
+     "dir": "SE",
+     "after": "idleSky f9"
+    },
+    {
+     "build": "nan",
+     "dir": "S",
+     "after": "idleStretch f8"
+    },
+    {
+     "build": "boy",
+     "dir": "SW",
+     "after": "idleBounce f4"
+    },
+    {
+     "build": "deckboss",
+     "dir": "S",
+     "after": "idle f2"
+    },
+    {
+     "build": "ginny",
+     "dir": "SE",
+     "after": "idleHips f7"
+    },
+    {
+     "build": "harbourmaster",
+     "dir": "SW",
+     "after": "idleCap f8"
+    },
+    {
+     "build": "girl",
+     "dir": "S",
+     "after": "idleLook f5"
+    },
+    {
+     "build": "hand",
+     "dir": "E",
+     "after": "idle f0"
+    }
+   ],
+   "before": "rig 10.3, everyone on idle f0",
+   "gif": "lineup.after.4x.gif: 14 s at 100 ms a step; each person loops idle and plays the fidget above once, at a start of their own"
+  },
+  "proof/eyes.dark-skin.before-after": "rows oldsalt, deckboss, girl, ferry, diver, swimmer; left five columns rig 10.3 at E SE S SW W, right five rig 12.0 (head regular, stance plain)",
+  "proof/proposed.idle8.N": "rig 12.0 as proposed, ten builds a sheet in CAST order, idle f0, 8 headings (the AFTER of audit/idle8.N)"
+ },
+ "silhouettes": {
+  "measure": "idle f0 at SE, pivot on pivot; shared = pixels in both / pixels in either; alike when shared > 0.8; standAlone = builds alike to no other",
+  "before": {
+   "alikePairs": 101,
+   "standAlone": 0,
+   "of": 30,
+   "nearest": {
+    "fisher": {
+     "to": "lobsterman",
+     "shared": 0.868
+    },
+    "ginny": {
+     "to": "ferry",
+     "shared": 0.894
+    },
+    "skipper": {
+     "to": "mechanic",
+     "shared": 0.915
+    },
+    "nan": {
+     "to": "mender",
+     "shared": 0.918
+    },
+    "deckboss": {
+     "to": "monger",
+     "shared": 0.879
+    },
+    "packer": {
+     "to": "cafe",
+     "shared": 0.904
+    },
+    "cutter": {
+     "to": "diver",
+     "shared": 0.853
+    },
+    "hand": {
+     "to": "swimmer",
+     "shared": 0.905
+    },
+    "boy": {
+     "to": "paperboy",
+     "shared": 0.982
+    },
+    "girl": {
+     "to": "boy",
+     "shared": 0.926
+    },
+    "harbourmaster": {
+     "to": "skipper",
+     "shared": 0.873
+    },
+    "lightkeeper": {
+     "to": "diver",
+     "shared": 0.853
+    },
+    "ferry": {
+     "to": "coastguard",
+     "shared": 0.914
+    },
+    "monger": {
+     "to": "deckboss",
+     "shared": 0.879
+    },
+    "mender": {
+     "to": "nan",
+     "shared": 0.918
+    },
+    "boatwright": {
+     "to": "mechanic",
+     "shared": 0.938
+    },
+    "postie": {
+     "to": "tourist",
+     "shared": 0.97
+    },
+    "grocer": {
+     "to": "skipper",
+     "shared": 0.91
+    },
+    "diver": {
+     "to": "cutter",
+     "shared": 0.853
+    },
+    "lobsterman": {
+     "to": "painter",
+     "shared": 0.921
+    },
+    "cafe": {
+     "to": "baker",
+     "shared": 0.929
+    },
+    "swimmer": {
+     "to": "hand",
+     "shared": 0.905
+    },
+    "oldsalt": {
+     "to": "harbourmaster",
+     "shared": 0.865
+    },
+    "lifeguard": {
+     "to": "ferry",
+     "shared": 0.873
+    },
+    "painter": {
+     "to": "lobsterman",
+     "shared": 0.921
+    },
+    "coastguard": {
+     "to": "ferry",
+     "shared": 0.914
+    },
+    "mechanic": {
+     "to": "boatwright",
+     "shared": 0.938
+    },
+    "baker": {
+     "to": "cafe",
+     "shared": 0.929
+    },
+    "tourist": {
+     "to": "postie",
+     "shared": 0.97
+    },
+    "paperboy": {
+     "to": "boy",
+     "shared": 0.982
+    }
+   }
+  },
+  "after": {
+   "alikePairs": 30,
+   "standAlone": 5,
+   "of": 30,
+   "nearest": {
+    "fisher": {
+     "to": "harbourmaster",
+     "shared": 0.862
+    },
+    "ginny": {
+     "to": "swimmer",
+     "shared": 0.9
+    },
+    "skipper": {
+     "to": "boatwright",
+     "shared": 0.893
+    },
+    "nan": {
+     "to": "mender",
+     "shared": 0.82
+    },
+    "deckboss": {
+     "to": "boatwright",
+     "shared": 0.801
+    },
+    "packer": {
+     "to": "grocer",
+     "shared": 0.801
+    },
+    "cutter": {
+     "to": "lightkeeper",
+     "shared": 0.782
+    },
+    "hand": {
+     "to": "coastguard",
+     "shared": 0.813
+    },
+    "boy": {
+     "to": "paperboy",
+     "shared": 0.91
+    },
+    "girl": {
+     "to": "paperboy",
+     "shared": 0.848
+    },
+    "harbourmaster": {
+     "to": "fisher",
+     "shared": 0.862
+    },
+    "lightkeeper": {
+     "to": "coastguard",
+     "shared": 0.787
+    },
+    "ferry": {
+     "to": "boatwright",
+     "shared": 0.801
+    },
+    "monger": {
+     "to": "grocer",
+     "shared": 0.782
+    },
+    "mender": {
+     "to": "cafe",
+     "shared": 0.821
+    },
+    "boatwright": {
+     "to": "skipper",
+     "shared": 0.893
+    },
+    "postie": {
+     "to": "tourist",
+     "shared": 0.907
+    },
+    "grocer": {
+     "to": "packer",
+     "shared": 0.801
+    },
+    "diver": {
+     "to": "ginny",
+     "shared": 0.864
+    },
+    "lobsterman": {
+     "to": "fisher",
+     "shared": 0.85
+    },
+    "cafe": {
+     "to": "tourist",
+     "shared": 0.827
+    },
+    "swimmer": {
+     "to": "ginny",
+     "shared": 0.9
+    },
+    "oldsalt": {
+     "to": "mechanic",
+     "shared": 0.774
+    },
+    "lifeguard": {
+     "to": "fisher",
+     "shared": 0.839
+    },
+    "painter": {
+     "to": "fisher",
+     "shared": 0.787
+    },
+    "coastguard": {
+     "to": "postie",
+     "shared": 0.838
+    },
+    "mechanic": {
+     "to": "skipper",
+     "shared": 0.832
+    },
+    "baker": {
+     "to": "postie",
+     "shared": 0.9
+    },
+    "tourist": {
+     "to": "postie",
+     "shared": 0.907
+    },
+    "paperboy": {
+     "to": "boy",
+     "shared": 0.91
+    }
+   }
+  }
+ }
+}
