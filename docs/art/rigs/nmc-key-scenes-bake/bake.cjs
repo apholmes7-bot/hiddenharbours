@@ -140,6 +140,16 @@ function spriteMeta(assetPath, sprite, w, h, pvx, pvy) {
 const textMeta = (assetPath) => ['fileFormatVersion: 2', 'guid: ' + idHex(assetPath), 'TextScriptImporter:', '  externalObjects: {}', '  userData: ', '  assetBundleName: ', '  assetBundleVariant: ', ''].join('\n');
 const folderMeta = (assetPath) => ['fileFormatVersion: 2', 'guid: ' + idHex(assetPath), 'folderAsset: yes', 'DefaultImporter:', '  externalObjects: {}', '  userData: ', '  assetBundleName: ', '  assetBundleVariant: ', ''].join('\n');
 
+// ---- the road floor at a bridge seat: the network route that starts or ends there, its centre x at plan y and its width.
+// The approach's painted lines run on into the floor's (its asphalt stays the bridge's, kerb to kerb).
+function floorAt(net, seat, y) {
+  for (const r of net.routes) for (const [i, j] of [[0, 1], [r.pts.length - 1, r.pts.length - 2]]) {
+    const a = r.pts[i], b = r.pts[j]; if (!b || Math.hypot(a[0] - seat[0], a[1] - seat[1]) > 0.2) continue;
+    const t = (y - a[1]) / (b[1] - a[1]); return { x: a[0] + (b[0] - a[0]) * t, w: r.w, route: r.id };
+  }
+  throw new Error(NETWORK + ': no route meets the bridge seat at ' + seat);
+}
+
 // ---- the approaches of a scene: where each stands, how long, against the network's road ends. Pure (no render).
 function approaches(SP, scene, P) {
   const spec = APPROACHES.find(a => a.scene === scene.suffix); if (!spec) return [];
@@ -154,7 +164,8 @@ function approaches(SP, scene, P) {
     const need = e.side * ((seat[1] + e.side * OVERLAP_M) - edgeY) / B.se;          // plan metres from the drawn deck end past the road end
     const len = Math.ceil(need / LEN_STEP_M - 1e-9) * LEN_STEP_M;
     if (len < MIN_LEN_M) return { id: e.id, side: e.side, meets: true, seat, edgeY: +edgeY.toFixed(3) };
-    const opts = { len: +len.toFixed(2), toward: -e.side, width, deck: d.z, road };
+    const fl = floorAt(net, seat, seat[1] + e.side * OVERLAP_M);                      // the road floor's centre and width where the approach ends
+    const opts = { len: +len.toFixed(2), toward: -e.side, width, deck: d.z, road, farShift: +(fl.x - br.At[0]).toFixed(2), farRoad: fl.w };
     return { id: e.id, side: e.side, meets: false, of: spec.of, bridge: spec.bridge, piece: spec.piece, dir: 0, opts,
       at: [br.At[0], +groundY.toFixed(3)], seat, edgeY: +edgeY.toFixed(3), farY: +(edgeY + e.side * opts.len * B.se).toFixed(3) };
   });

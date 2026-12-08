@@ -822,7 +822,7 @@ MonoBehaviour:
     Kit: NmcSetPieces 1.2.0 (hh-nmc-key-scenes/nmc-set-pieces-kit/nmcSetPieces.js)
     Piece: boardwalk
     State: 
-    At: {x: -183.4, y: 212.5}
+    At: {x: -186.585, y: 212.645}
     Z: 0
     StandsOn: ground
     MountHost: 
@@ -831,7 +831,7 @@ MonoBehaviour:
     Foot: {x: 0, y: 0}
     Dir: 0
     HasSortY: 1
-    SortY: 211.2
+    SortY: 211.345
     Layer: raised
     Walk: deck; the rail blocks
     Collider: 
@@ -841,13 +841,13 @@ MonoBehaviour:
     Words: []
     Options:
     - Key: len
-      Value: 13.214
+      Value: 6.837
     - Key: width
       Value: 2.4
     - Key: deck
       Value: 3
     - Key: ground
-      Value: '[0.69,0.72,0.77,0.83,0.9]'
+      Value: '[0.69,0.71,0.72,0.75,0.77]'
     - Key: rail
       Value: -1
     - Key: yaw
@@ -868,7 +868,7 @@ MonoBehaviour:
     Kit: NmcSetPieces 1.2.0 (hh-nmc-key-scenes/nmc-set-pieces-kit/nmcSetPieces.js)
     Piece: boardwalk
     State: 
-    At: {x: -168.4, y: 211.3}
+    At: {x: -165.215, y: 210.959}
     Z: 0
     StandsOn: ground
     MountHost: 
@@ -877,7 +877,7 @@ MonoBehaviour:
     Foot: {x: 0, y: 0}
     Dir: 0
     HasSortY: 1
-    SortY: 210
+    SortY: 209.659
     Layer: raised
     Walk: deck; the rail blocks
     Collider: 
@@ -887,13 +887,13 @@ MonoBehaviour:
     Words: []
     Options:
     - Key: len
-      Value: 16.896
+      Value: 10.49
     - Key: width
       Value: 2.4
     - Key: deck
       Value: 3
     - Key: ground
-      Value: '[0.9,0.9,0.91,0.92,0.95]'
+      Value: '[0.91,0.91,0.92,0.93,0.95]'
     - Key: rail
       Value: -1
     - Key: yaw
@@ -1098,7 +1098,7 @@ MonoBehaviour:
     Kit: NmcSetPieces 1.2.0 (hh-nmc-key-scenes/nmc-set-pieces-kit/nmcSetPieces.js)
     Piece: boardwalk
     State: 
-    At: {x: -182.4, y: 195.35}
+    At: {x: -185.585, y: 195.435}
     Z: 0
     StandsOn: ground
     MountHost: 
@@ -1107,7 +1107,7 @@ MonoBehaviour:
     Foot: {x: 0, y: 0}
     Dir: 0
     HasSortY: 1
-    SortY: 196.55
+    SortY: 196.635
     Layer: raised
     Walk: deck; the rail blocks
     Collider: 
@@ -1117,13 +1117,13 @@ MonoBehaviour:
     Words: []
     Options:
     - Key: len
-      Value: 11.204
+      Value: 4.832
     - Key: width
       Value: 2.4
     - Key: deck
       Value: 3
     - Key: ground
-      Value: '[2.1,2.01,1.91,1.82,1.74]'
+      Value: '[2.1,2.06,2.02,1.98,1.94]'
     - Key: rail
       Value: 1
     - Key: yaw
@@ -1144,7 +1144,7 @@ MonoBehaviour:
     Kit: NmcSetPieces 1.2.0 (hh-nmc-key-scenes/nmc-set-pieces-kit/nmcSetPieces.js)
     Piece: boardwalk
     State: 
-    At: {x: -170.4, y: 194.5}
+    At: {x: -167.215, y: 194.152}
     Z: 0
     StandsOn: ground
     MountHost: 
@@ -1153,7 +1153,7 @@ MonoBehaviour:
     Foot: {x: 0, y: 0}
     Dir: 0
     HasSortY: 1
-    SortY: 195.7
+    SortY: 195.352
     Layer: raised
     Walk: deck; the rail blocks
     Collider: 
@@ -1163,13 +1163,13 @@ MonoBehaviour:
     Words: []
     Options:
     - Key: len
-      Value: 12.876
+      Value: 6.468
     - Key: width
       Value: 2.4
     - Key: deck
       Value: 3
     - Key: ground
-      Value: '[1.74,1.72,1.68,1.63,1.57]'
+      Value: '[1.68,1.66,1.63,1.6,1.57]'
     - Key: rail
       Value: 1
     - Key: yaw
