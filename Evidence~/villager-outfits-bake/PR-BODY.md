@@ -82,6 +82,7 @@ Ten villagers re-pointed: six in St Peters, four in Nine Mile Creek. A second pl
   - `lineup-row-a-3x.png` and `lineup-row-b-3x.png`: each row at 3x.
 - Villagers in place (`VillagersInPlacePlatePlayTests`, opt-in): each of the ten where its scene puts it at noon, with the player stood a step beside so an indoor villager is seen through the room's cutaway. All ten are drawn as meshes.
   - `in-place/in-place-sheet-3x.png`: all ten at 3x.
+  - Retaken after the person-colour fix, together with the line-up: Marguerite's apron and Alban's red trim now show their own colours.
   - `in-place/<scene>-<name>-game-zoom.png` and `-3x.png`: one pair each.
 - What reads badly in place:
   - Rose MacIsaac: maroon apron on the dark slate floor of her kitchen; low contrast, she reads as a dark shape.
