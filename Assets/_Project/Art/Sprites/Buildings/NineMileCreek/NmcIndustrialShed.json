@@ -1,0 +1,226 @@
+{
+ "schema": "nmc-building-art@1",
+ "building": "NmcIndustrialShed",
+ "id": "structure.nmc_industrial_shed",
+ "era": "mid",
+ "kit": "nmc-trades-kit/nmcIndustrialYard.js 1.2.0",
+ "lightPass": "nmc-trades-kit/tradeLight.js 1.2.0",
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "dir": 4,
+ "footprintMetres": {
+  "acrossScreen": 20,
+  "deep": 14
+ },
+ "frame": "local x = -(screen right), local y = toward the camera at dir 4; 1 m of local y draws sin 40 = 0.643 units down the screen",
+ "sortPivotYOffsetUnits": -4.5,
+ "sortNote": "YSortSprite.SortPivotYOffset on the Shell: the front wall’s foot, as the greybox shells sort",
+ "sprites": {
+  "exterior": {
+   "file": "NmcIndustrialShed_exterior.png",
+   "sprite": "NmcIndustrialShed_exterior",
+   "w": 673,
+   "h": 515,
+   "pivotPx": [
+    336,
+    301
+   ],
+   "pivotUnity": [
+    0.499,
+    0.416
+   ],
+   "worldUnits": [
+    21.031,
+    16.094
+   ],
+   "doorPx": [
+    532.8,
+    469.7
+   ],
+   "words": [
+    {
+     "id": "words.nmc_industrial_yard",
+     "cornersPx": [
+      [
+       198.4,
+       315.1
+      ],
+      [
+       460.8,
+       315.1
+      ],
+      [
+       460.8,
+       331.3
+      ],
+      [
+       198.4,
+       331.3
+      ]
+     ]
+    }
+   ],
+   "lightsPx": [
+    {
+     "id": "light.industrial_office_door",
+     "atPx": [
+      532.8,
+      387.1
+     ],
+     "heightM": 2.47,
+     "castsShadows": true,
+     "fitting": "wall pack over the office door",
+     "kind": "high-pressure sodium",
+     "colour": "#ff9d4a"
+    },
+    {
+     "id": "light.industrial_sign_w",
+     "atPx": [
+      230.4,
+      323
+     ],
+     "heightM": 5.58,
+     "castsShadows": true,
+     "fitting": "gooseneck over the wall sign",
+     "kind": "high-pressure sodium",
+     "colour": "#ff9d4a"
+    },
+    {
+     "id": "light.industrial_sign_c",
+     "atPx": [
+      329.6,
+      323
+     ],
+     "heightM": 5.58,
+     "castsShadows": true,
+     "fitting": "gooseneck over the wall sign",
+     "kind": "high-pressure sodium",
+     "colour": "#ff9d4a"
+    },
+    {
+     "id": "light.industrial_sign_e",
+     "atPx": [
+      428.8,
+      323
+     ],
+     "heightM": 5.58,
+     "castsShadows": true,
+     "fitting": "gooseneck over the wall sign",
+     "kind": "high-pressure sodium",
+     "colour": "#ff9d4a"
+    }
+   ]
+  },
+  "cutaway": {
+   "file": "NmcIndustrialShed_cutaway.png",
+   "sprite": "NmcIndustrialShed_cutaway",
+   "w": 651,
+   "h": 392,
+   "pivotPx": [
+    325,
+    178
+   ],
+   "pivotUnity": [
+    0.499,
+    0.546
+   ],
+   "worldUnits": [
+    20.344,
+    12.25
+   ],
+   "doorPx": [
+    521.8,
+    346.7
+   ],
+   "words": [],
+   "lightsPx": []
+  }
+ },
+ "doors": [
+  {
+   "id": "office",
+   "wall": "front",
+   "local": [
+    -6.15,
+    7,
+    0
+   ],
+   "width": 0.9
+  },
+  {
+   "id": "bayA",
+   "wall": "front",
+   "local": [
+    -2.5,
+    7,
+    0
+   ],
+   "width": 4.4,
+   "kind": "roll-up door, 4.4 m clear"
+  },
+  {
+   "id": "bayB",
+   "wall": "front",
+   "local": [
+    2.9,
+    7,
+    0
+   ],
+   "width": 4.3999999999999995,
+   "kind": "roll-up door, 4.4 m clear"
+  }
+ ],
+ "programme": {
+  "source": "docs/world/nmc-dealer-lot.md (envelope 48 x 36 m for the yard)",
+  "floors": 1,
+  "grossM2": 280,
+  "zones": [
+   {
+    "key": "shop",
+    "local": {
+     "x": [
+      -5.5,
+      10
+     ],
+     "y": [
+      -7,
+      7
+     ]
+    },
+    "m2": 217
+   },
+   {
+    "key": "office",
+    "local": {
+     "x": [
+      -10,
+      -5.5
+     ],
+     "y": [
+      0,
+      7
+     ]
+    },
+    "m2": 31.5
+   },
+   {
+    "key": "partsRoom",
+    "local": {
+     "x": [
+      -10,
+      -5.5
+     ],
+     "y": [
+      -7,
+      0
+     ]
+    },
+    "m2": 31.5
+   }
+  ]
+ }
+}

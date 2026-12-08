@@ -45,6 +45,7 @@
    "words": [
     {
      "id": "words.nmc_community_hall",
+     "text": "",
      "cornersPx": [
       [
        189.2,
@@ -66,6 +67,7 @@
     },
     {
      "id": "words.nmc_community_hall_notice",
+     "text": "",
      "cornersPx": [
       [
        56.4,

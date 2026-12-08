@@ -1,0 +1,197 @@
+{
+ "schema": "hidden-harbours/nmc-set-piece@1",
+ "generatedBy": "nmc-trades-kit via NmcFishPlant 1.0.0",
+ "key": "gymSkippingRope",
+ "id": "prop.nmc_gym_skipping_rope",
+ "name": "A skipping spot (gym_equipment.skipping_rope)",
+ "defType": "SetPieceDef",
+ "scene": null,
+ "units": "metres, the piece’s own frame: +x right, +y the show face, +z up from its ground point (the pivot)",
+ "bounds": {
+  "x": [
+   -0.5,
+   0.5
+  ],
+  "y": [
+   -0.08,
+   1
+  ],
+  "z": [
+   0,
+   1.75
+  ]
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "floor, back to a wall (-y)",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -0.5,
+     -0.08
+    ],
+    [
+     0.5,
+     -0.08
+    ],
+    [
+     0.5,
+     1
+    ],
+    [
+     -0.5,
+     1
+    ]
+   ]
+  }
+ ],
+ "facings": [
+  {
+   "dir": 0,
+   "showFaces": "N",
+   "bearingDeg": 0,
+   "cameraSees": "its back"
+  },
+  {
+   "dir": 1,
+   "showFaces": "NW",
+   "bearingDeg": 315,
+   "cameraSees": "its back"
+  },
+  {
+   "dir": 2,
+   "showFaces": "W",
+   "bearingDeg": 270,
+   "cameraSees": "the show face, edge-on or at a diagonal"
+  },
+  {
+   "dir": 3,
+   "showFaces": "SW",
+   "bearingDeg": 225,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 4,
+   "showFaces": "S",
+   "bearingDeg": 180,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 5,
+   "showFaces": "SE",
+   "bearingDeg": 135,
+   "cameraSees": "the show face"
+  },
+  {
+   "dir": 6,
+   "showFaces": "E",
+   "bearingDeg": 90,
+   "cameraSees": "the show face, edge-on or at a diagonal"
+  },
+  {
+   "dir": 7,
+   "showFaces": "NE",
+   "bearingDeg": 45,
+   "cameraSees": "its back"
+  }
+ ],
+ "cells": [
+  {
+   "dir": 0,
+   "w": 39,
+   "h": 51,
+   "pivot": [
+    19,
+    47
+   ]
+  },
+  {
+   "dir": 1,
+   "w": 53,
+   "h": 58,
+   "pivot": [
+    37,
+    47
+   ]
+  },
+  {
+   "dir": 2,
+   "w": 42,
+   "h": 62,
+   "pivot": [
+    35,
+    48
+   ]
+  },
+  {
+   "dir": 3,
+   "w": 53,
+   "h": 74,
+   "pivot": [
+    37,
+    48
+   ]
+  },
+  {
+   "dir": 4,
+   "w": 39,
+   "h": 73,
+   "pivot": [
+    20,
+    48
+   ]
+  },
+  {
+   "dir": 5,
+   "w": 53,
+   "h": 74,
+   "pivot": [
+    15,
+    48
+   ]
+  },
+  {
+   "dir": 6,
+   "w": 42,
+   "h": 62,
+   "pivot": [
+    6,
+    48
+   ]
+  },
+  {
+   "dir": 7,
+   "w": 53,
+   "h": 58,
+   "pivot": [
+    15,
+    47
+   ]
+  }
+ ],
+ "anchors": {
+  "use": [
+   0,
+   0.5,
+   0.015
+  ],
+  "wall": "-y",
+  "equipment": "gym_equipment.skipping_rope",
+  "px": {
+   "use": [
+    20,
+    57.9
+   ]
+  }
+ },
+ "options": {},
+ "light": null,
+ "notes": "A skipping rope on a wall hook over a square of rubber flooring to skip on. 1 x 1 tile (its Def).",
+ "bake": {
+  "facings": "all"
+ },
+ "era": "contemporary"
+}
