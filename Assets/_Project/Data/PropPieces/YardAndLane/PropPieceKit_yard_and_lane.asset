@@ -1,0 +1,592 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54e56c3f6b269794eaf22c63100c0be7, type: 3}
+  m_Name: PropPieceKit_yard_and_lane
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.PropPieceKitDef
+  Id: proppiecekit.yard_and_lane
+  Kit: yardAndLane
+  Pieces:
+  - Piece: picket
+    Main: {fileID: 11400000, guid: 7c58b8db988f2d3dbe995b6014fbc9c3, type: 2}
+    Alternate: {fileID: 11400000, guid: d533a296db697957efad9e7093ca8de8, type: 2}
+    AlternateEvery: 2
+    Corner: {fileID: 11400000, guid: 99c8343ecb9ef7c7d0cb5b0d330cb5ea, type: 2}
+    End: {fileID: 11400000, guid: 99c8343ecb9ef7c7d0cb5b0d330cb5ea, type: 2}
+    Gate: {fileID: 11400000, guid: 15a2e148cce5daf47cd477ed36ef4972, type: 2}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 90
+  - Piece: flagPath
+    Main: {fileID: 11400000, guid: 75626cbdedeeee95ae08da325a69e68c, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 11400000, guid: de3396747a31de8929f885cf6e1605ba, type: 2}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: lane
+    Main: {fileID: 11400000, guid: 880985b23da784a3b811157aa576536b, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 11400000, guid: f7226170ba2dce9248d6af7c44a3681d, type: 2}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: hedge
+    Main: {fileID: 11400000, guid: 53c5ab78ef7257ca114fa14a75e17371, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: hedgeLow
+    Main: {fileID: 11400000, guid: 598a0d2fcab08c8bb52017cd72a072eb, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: flagPathCornerNE
+    Main: {fileID: 11400000, guid: 22d84bd6d23e903f60c45733f1f4b7af, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: flagPathCornerSE
+    Main: {fileID: 11400000, guid: 95aaaf54045ae9cbeab3043e8ec2dfc8, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: flagPathCornerSW
+    Main: {fileID: 11400000, guid: a8c2927069b116bcf1dd69b2a1eed280, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: flagPathCornerNW
+    Main: {fileID: 11400000, guid: 44822dafc105ee0388579f5e4b6103a6, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: flagPathTeeN
+    Main: {fileID: 11400000, guid: 9bd9c788cc3cd12d2287933f6750d250, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: flagPathTeeE
+    Main: {fileID: 11400000, guid: 8003d5484cf6a7f31bda4df22dfbaef4, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: flagPathTeeS
+    Main: {fileID: 11400000, guid: 0540d9be6d19c626bf730a8f039b575d, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: flagPathTeeW
+    Main: {fileID: 11400000, guid: a0823557532917e7b33673dbfb3c3182, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: flagPathEndN
+    Main: {fileID: 11400000, guid: 2963733957714871cc4dce63fc222711, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: flagPathEndE
+    Main: {fileID: 11400000, guid: f404ada9d3a6e3a430fc69cc5c62e564, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: flagPathEndS
+    Main: {fileID: 11400000, guid: e91716f536a19b7776e593145b676dfa, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: flagPathEndW
+    Main: {fileID: 11400000, guid: 5c743c93f09ebf77a30f5b3b18601ec4, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: flagPathCross
+    Main: {fileID: 11400000, guid: de3396747a31de8929f885cf6e1605ba, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: laneBendNE
+    Main: {fileID: 11400000, guid: e9c1bf28f0c7d8c5b8d59acf10c56ba6, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: laneBendSE
+    Main: {fileID: 11400000, guid: 294ba535bab35135beb93e2a234fbaf1, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: laneBendSW
+    Main: {fileID: 11400000, guid: 6b2b5bf6afcc33277c716345d0e15aff, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: laneBendNW
+    Main: {fileID: 11400000, guid: 5b7f207d3ca93836636f5c8843b54015, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: laneTeeN
+    Main: {fileID: 11400000, guid: 475522169f33964022802f4140077845, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: laneTeeE
+    Main: {fileID: 11400000, guid: 0fa33a3e6ee24935f07ec241fdc6fb67, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: laneTeeS
+    Main: {fileID: 11400000, guid: 63377f143449d22f0bb17631873f6562, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: laneTeeW
+    Main: {fileID: 11400000, guid: 68569ae69847fde3881bb560d0732c07, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: laneEndN
+    Main: {fileID: 11400000, guid: e376500b1e596de999b43e40cd569244, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: laneEndE
+    Main: {fileID: 11400000, guid: 522267290424ed7f9cc5527c625246b2, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: laneEndS
+    Main: {fileID: 11400000, guid: 834ba3d93f9e2ffc13920d2b04a8bae5, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: laneEndW
+    Main: {fileID: 11400000, guid: f39e34fb1f05e95356d179e7066886c5, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: laneCross
+    Main: {fileID: 11400000, guid: f7226170ba2dce9248d6af7c44a3681d, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: gravelPadNS
+    Main: {fileID: 11400000, guid: 9ffea7f335092e78fa6cf284d8525164, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: gravelPadEW
+    Main: {fileID: 11400000, guid: eb9573738c97000e1a0735cf6790c92d, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: picketPost
+    Main: {fileID: 11400000, guid: 99c8343ecb9ef7c7d0cb5b0d330cb5ea, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: hedgeCornerNE
+    Main: {fileID: 11400000, guid: 1e8f67a5422407b4fb791eb9a5008b39, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: hedgeCornerSE
+    Main: {fileID: 11400000, guid: 117f3de1ec809737cbdaaf81fd4889b4, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: hedgeCornerSW
+    Main: {fileID: 11400000, guid: 388b8e750c646369be9ad15855048eac, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: hedgeCornerNW
+    Main: {fileID: 11400000, guid: 7cfd6107a46fd5fd8b12a5b91fafba49, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: hedgeEndS
+    Main: {fileID: 11400000, guid: eec63cec96acd6988ffc13c0a2962b89, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: hedgeLowCornerNE
+    Main: {fileID: 11400000, guid: f4b387529f55f1b1947f8540c49a93b9, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: hedgeLowCornerSE
+    Main: {fileID: 11400000, guid: 463a129b5787313ee4f932e5989f6cb1, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: hedgeLowCornerSW
+    Main: {fileID: 11400000, guid: 8ba5f413e993804e3737c4a39b34bfd0, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: hedgeLowCornerNW
+    Main: {fileID: 11400000, guid: de1f106b3961335661b30924af40097b, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: hedgeLowEndS
+    Main: {fileID: 11400000, guid: 27b5b247d605a0b807f2cb02952ee888, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: mailboxEastWhite
+    Main: {fileID: 11400000, guid: 1cb9d206d1364bc3ce9b0cf8a82c9391, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: mailboxWestWhite
+    Main: {fileID: 11400000, guid: 64e4c3c5ae6859d6e3fdabacb0b20e20, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: mailboxEastBlack
+    Main: {fileID: 11400000, guid: 1d12c31023254297bd0f69d8cfebc749, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: mailboxWestBlack
+    Main: {fileID: 11400000, guid: 424bea11d9e168cd5e1de6b883353c89, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: mailboxEastCedar
+    Main: {fileID: 11400000, guid: 8d58ebbb02bfd38d26247ce049eb5179, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: mailboxWestCedar
+    Main: {fileID: 11400000, guid: 05db5be2e6485b2caba9e25a6bd0dc9e, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: mailboxesEast
+    Main: {fileID: 11400000, guid: 9c84470b6fe961984d39a4ef5a795b6f, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  - Piece: mailboxesWest
+    Main: {fileID: 11400000, guid: 661a0485aaf269713f00be697b08c07b, type: 2}
+    Alternate: {fileID: 0}
+    AlternateEvery: 0
+    Corner: {fileID: 0}
+    End: {fileID: 0}
+    Gate: {fileID: 0}
+    Bend: {fileID: 0}
+    CornerTurnDegrees: 20
+    GateGapMaxMetres: 1.6
+    GateSwingDegrees: 70
+  Dressings: []
+  BakedRuns: []
+  BakeStripMaxMetres: 12

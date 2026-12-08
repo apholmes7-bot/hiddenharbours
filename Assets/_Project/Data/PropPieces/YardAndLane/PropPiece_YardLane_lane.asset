@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f54899a1b1f36945962af0d3e6db371, type: 3}
+  m_Name: PropPiece_YardLane_lane
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.PropPieceDef
+  Id: proppiece.yard_gravel_lane
+  DisplayName: Gravel lane
+  Layer: floor
+  Sprites:
+  - {fileID: 42920787933239004, guid: 397a5ada4d5e3a18a49dfad60904dbce, type: 3}
+  - {fileID: -6707737576324976360, guid: f9320d1fa3ef17c53ce45a853d5529a2, type: 3}
+  DirectionStepDegrees: 90
+  PlanLengthMetres: 3
+  HeightMetres: 0
+  RunColliderThicknessMetres: 0
+  Colliders: []
+  CastsShadow: 0
