@@ -20,11 +20,11 @@
   },
   {
    "path": "docs/art/rigs/nmc-main-street-plaza-kit/lib/lookRules.js",
-   "sha256Lf": "66b3c046226981a0a3b1f36b3d7ee6f60755b4a53da79e21aba5e5154150d60f"
+   "sha256Lf": "bd1b973ace09c9942794f48f1e527e38eba7901ad3a899f49fa1365f0193c1bf"
   },
   {
    "path": "docs/art/rigs/nmc-main-street-plaza-kit/lib/shoreLaneLib.js",
-   "sha256Lf": "a59bb161cb8db6717f90c77aeeab0393628a8039aeadb5b1b0652de230ccd55e"
+   "sha256Lf": "267ba9edafa9ae642b9487bb4ba6aa87990ebd2a79dc858e683241b223bd44c0"
   },
   {
    "path": "docs/art/rigs/north-creek/nmcCreekHouses.js",
@@ -40,7 +40,7 @@
   },
   {
    "path": "docs/art/rigs/nmc-main-street-plaza-kit/nmcTownProps.js",
-   "sha256Lf": "c9bf1a832bd1e7b2bf9689b76a39370ceccea865e2c1d3b3c69e02f10a25952a"
+   "sha256Lf": "1f40ebdd51f4ef4be53376e8fbf9b24d8f77887f8f25f9ec2416a736ca4187ff"
   }
  ],
  "records": [
@@ -56,7 +56,7 @@
   }
  ],
  "pictures": {
-  "msBlock_66b94d.png": "b32ddfcbb6a45f54843ff0b04c5df56216642eb862c36f51100335961727e109",
+  "msBlock_66b94d.png": "d48db27300737458a2ed4b48f068b2a4db2c90666871282e678410090d849e7f",
   "msBlock_66b94d_night.png": "d4d54767113a4ad13dff8d997fa5282cced4d7b5eb6ee996a4ffe14e6541f240",
   "msBlock_ede51f.png": "b5d39232e333a4b6174dd8194ab0e0e9f7eac0ae87026522690e4d4569b27216",
   "msBlock_ede51f_night.png": "82ea91b5fd6846f8777c8d80a5497f3026b6cd463d32bd45bf119bbd1a282c41",
@@ -64,25 +64,25 @@
   "msBlock_681a30_night.png": "1018722b486f2d887b1f118e4168fa05ad592fd7777132000b09f041dce8fd99",
   "msBlock_087cf2.png": "a35499971700a9002e2580e2fa2368f392d7eb29379a75e1723806af0b6567cb",
   "msBlock_087cf2_night.png": "44a267faa818fa04f260594465e6862a53de5e7986e77b64e39609963905ac15",
-  "msBlock_1b52f9.png": "efb3ab87da2a111c6c10e75cf0a4d16834a641edf90b793aa48adc7b5591e5bb",
-  "msBlock_1b52f9_night.png": "d04273fd2f1170fea478da47162474ce5afa7ff06ac0b1774ae7fedfd22b7906",
+  "msBlock_1b52f9.png": "8f336d1d99e1793aeaa4184f2d83d10050c4d5948ccff02cf21a8819fc96381e",
+  "msBlock_1b52f9_night.png": "80ff848e033fed8536f03093e94e147808cfa4e4b1c09862cd289480f08829c5",
   "msBlock_3776fa.png": "21bd56931b8b63af6698713a2240e9490e8ac447b64989ba66b0328eb189e991",
   "msBlock_3776fa_night.png": "da76555045874e43473f9b8839e356b10fb375b7e45fd72b6c23f589492a54b1",
   "msBlock_29a797.png": "ac424557895b9a60f9cde49d535abfbf3a987b63f5cd13084f530e05d61b529a",
   "msBlock_29a797_night.png": "a76bbd5c1e0d52fb06a4653db824d88f4356d957ca4f6c74f1b7ad6532c92b19",
   "msBlock_20c0b6.png": "89966c4490db5e32eae27f7b32a2dbcdcf9aefa02b45da273b8ca2a2f6dc3475",
   "msBlock_20c0b6_night.png": "1cc0c3b40751b79afeea8d7ae1b4fffaaa3eb0628701017bb8e81c5036965e08",
-  "msBlock_df0c7b.png": "fa6a81f7eed8a8eb101f4902804eebb6c6af81c6df937766e33a4cc8d79ddda9",
+  "msBlock_df0c7b.png": "9d28ae43b350bf56beff1e035e97c5166ebff39d8c7136c3702d8338536027c0",
   "msBlock_df0c7b_night.png": "c1c194fe7936ae868f616520679878cb681bdb1d08549d413b5d615fc344f8e5",
   "msBlock_1471e2.png": "49c119d99dbb7e4c793500db7c972645da98dfbce8a3bb367df2a45bbbcde39f",
   "msBlock_1471e2_night.png": "ca04cc538e1487274690af79038c6f731c477ba42f16869bd22d8a8d672b76a4",
-  "msBlock_6c2360.png": "e6636ee285e26e467e144e23139805b1fe57cf1adbb3c5fe58e271b224919721",
-  "msBlock_6c2360_night.png": "451b703a840824b577b5afd833a29ca54922d88749d728b698ef5aecce46ff78",
+  "msBlock_6c2360.png": "30c690f18d688e939d6c91637c62f6da5244ff0c59fba15174692510fce4be22",
+  "msBlock_6c2360_night.png": "8626106b906cef54729a041aaa5f870967cb8fff0777616a091ffddfdebbf2d9",
   "msBlock_15b4bd.png": "6d2172cc3d99b157b4d0696f9d3b11bbc13777d4576faf400016dfd98593c0db",
   "msBlock_15b4bd_night.png": "e2a6a7956a0f8339b8b229efffd0344cae5688702a16c8f8dfdf8aa7d9d74f7e",
-  "msBlock_e596ca.png": "5be16394f95793fc0837608816151a13d454c073600712b8767b794c3543bf30",
+  "msBlock_e596ca.png": "428ab84bcabfa9ea35c86f3bdcb818983989c0c755dc7cd4fe865dd3c0553f11",
   "msBlock_e596ca_night.png": "2f72ff61caa5be1df1c0065fc9499e1e7f4f572c2c240749529dc3c6511a5b15",
-  "msBlock_f5d9c2.png": "d84101765fbd70748162a51d320242b8f200caf1de610d20d85048bb26ec9121",
+  "msBlock_f5d9c2.png": "65d43429d340df8f2f4bf5505084ec7fbf6420c1f2939a6a80504ede8fcf00ab",
   "msBlock_f5d9c2_night.png": "dcdc9562dac569fad164ff56151dba669fefd386bdfa70425559790073338c4f",
   "msBlock_173970.png": "5f50daa1393003a8b100fc80366d18972b87205eb086d6d7f74580c24587e742",
   "msBlock_173970_night.png": "3ceed2dd022fea2e37e152d9ebf728de489f4e8d1b48d8ee95da5016633762d2",
@@ -142,7 +142,7 @@
   "bbqs_b1e43a.png": "8f937f5c5b45f6cb47c2b91120b604c9e3ddabddfb8c3e6f31819dc96aa2eec4",
   "wheelbarrows_3dc22f.png": "6e28159247373aca298c7b6a0abbadfdc749dee5dbc5957d9b9b629da2668d5d",
   "propaneCage_8dc5d2.png": "7553f505bbeb1f35a595dd25472b1ef474c6ad03e618b7204ceb6fbb203076d2",
-  "lumberShed_937213.png": "daf9bcdd4fd5f1e35967778aec9a4d5d5ac28a968fed141fd739847a995bec35",
+  "lumberShed_937213.png": "80b468a4fb68cea6ef8b2733d34b6c936549805792d319f64a3cc32985e250e7",
   "lumberRack_408669.png": "2a236d7512b2d88e1d2da3a3d84c339beab1b4521080e2a715b5b75d05fecb15",
   "yardOffice_f32635.png": "83029a0dbe8fb13331da099f98567451beca46a5cc1943b351b184b903aa05f3",
   "yardOffice_f32635_night.png": "1663f8a6507df01e2f29ae55735f96f0cb240fc678cc9ba16c1e892873746559",

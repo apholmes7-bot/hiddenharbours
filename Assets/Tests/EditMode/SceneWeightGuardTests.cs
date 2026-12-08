@@ -162,7 +162,7 @@ namespace HiddenHarbours.Tests.EditMode
         public void StPetersPlantField_RetiresTheMeasuredRootsWithoutSavingItsChunks()
         {
             var weight = MeasureFile("Assets/_Project/Scenes/StPeters.unity");
-            const long MeasuredStPetersSceneBytes = 5_518_876;
+            const long MeasuredStPetersSceneBytes = 5_522_390;
             const long SharedSceneHeadroomBytes = 64L * 1024;
             const long MinimumPopulatedSceneBytes = 4_500_000;
             // 5,259,646 after PR 5p's plant retirement; 4,792,419 after K0 retired the 186 atlas deck tiles, 467,309 bytes;
@@ -212,6 +212,9 @@ namespace HiddenHarbours.Tests.EditMode
             // re-applying the same 94 decals to it: 241,303 bytes of growth, re-measured from the applied scene file.
             // 5,518,876 after the growth was kept out from under the drawn cliff faces (84 decals, 254 documents under
             // the root; 215,726 bytes of growth over main's 5,303,150), re-measured from the applied scene file.
+            // 5,522,390 with the keel-up dory placed in the Whelps cottage yard by the KeelUpDory step on top of the
+            // shore growth (her prefab instance, its stripped transform, her root and its transform: 95 lines, 3,514
+            // bytes over main's 5,518,876), re-measured from the applied scene file.
             // Main's data/water edits move this shared file by tens of bytes per merge. Allow 64 KiB
             // above the measured retirement. The 4.5 MB floor rejects a truncated scene; names prove
             // retirement. It sits about 1,019 KB below the measured weight.

@@ -17,7 +17,7 @@ MonoBehaviour:
   Kind: 0
   Dialogue: {fileID: 11400000, guid: 7b5112291b0f4c1b85247fc41b194103, type: 2}
   CompletionFlag: met_dougie
-  Build: {fileID: 11400000, guid: 0b7b08407b6e3e248a7565666848676e, type: 2}
+  Build: {fileID: 11400000, guid: 1206412225382928fa93eff8cf11fb42, type: 2}
   Gifts:
     LovedItemIds:
     - fish.winter_flounder

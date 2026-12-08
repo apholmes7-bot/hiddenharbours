@@ -92,6 +92,11 @@
     brick: (u, v) => { const ch = 0.25, cw = 0.5, row = fl(v / ch), uu = u + (row & 1) * cw / 2; if (md(v, ch) < LINE) return -1; const k = hsh(fl(uu / cw), row, 7); return k < 0.14 ? -1 : k > 0.93 ? 1 : 0; },
     band: (u) => md(u, 1.5) < LINE ? -1 : 0,
     seam: (u) => md(u, 0.5) < LINE ? -1 : 0,
+    /* a standing-seam ROOF: its seams run from eave to ridge, so at this view they lie on a slant. At the wall seam's two-texel joint and
+       half-metre pitch a slanted seam came out under two screen pixels thick and broke into dashes that read as rain; here each seam
+       is four texels (over two screen pixels on the slant, one unbroken stepped line) at a metre's pitch. shoreLaneLib's roofQ uses it
+       wherever a roof asks for seam. */
+    seamRoof: (u) => md(u, 1.0) < 0.125 ? -1 : 0,
     rib: (u) => md(u, 0.3125) < LINE ? -1 : 0,
     split: (u, v) => { const row = fl(v / 0.25), uu = u + (row & 1) * 0.25; if (md(v, 0.25) < LINE) return -1; return hsh(fl(uu / 0.5), row, 13) < 0.15 ? -1 : 0; },
     stucco: () => 0,

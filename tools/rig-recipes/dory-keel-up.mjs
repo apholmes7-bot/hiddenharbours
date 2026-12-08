@@ -4,7 +4,7 @@
 //   node tools/rig-recipes/dory-keel-up.mjs --check    # fail if the committed sprite or record has drifted
 //
 // The two rigs are run VERBATIM, in the kit's order (doryIsoRig.js, then doryKeelUpRig.js), as the kit's own
-// checker loads them. One facing is baked, the one the yard stands her at (FACING below): the yard pieces are
+// checker loads them. One facing is baked, the one the kit says to place (FACING below): the yard pieces are
 // single sprites under a fixed camera, like the island yard's fuel shed and henhouse. The ground dressing (the
 // shade under her and the grass tufts) is left out (`ground: false`): a painted shadow is not drawn into a prop,
 // and the tufts would sit on whatever ground the site has rather than on the grass they were drawn for.
@@ -23,9 +23,6 @@ const DORY = 'docs/art/rigs/doryIsoRig.js';
 const RIG = 'docs/art/rigs/dory-keel-up-kit/doryKeelUpRig.js';
 const SPRITE = 'Assets/_Project/Art/Sprites/StPeters/Yards/IslandYard_doryKeelUp.png';
 const RECORD = 'docs/art/rigs/gameplay/doryKeelUp.yard.bake.json';
-// dir 2: broadside, her bow to the west, the starboard garboard (the new one) toward the camera. Broadside keeps
-// her footprint a level band on screen, so one sort line is right along her whole length.
-const FACING = 2;
 const OPTS = { ground: false };
 
 const lf256 = (rel) => crypto.createHash('sha256')
@@ -35,6 +32,11 @@ const lf256 = (rel) => crypto.createHash('sha256')
 for (const rel of [DORY, RIG]) vm.runInThisContext(fs.readFileSync(path.join(REPO, rel), 'utf8'), { filename: rel });
 const P = globalThis.DoryKeelUpIso;
 if (!P) throw new Error(`${RIG} ran but did not install globalThis.DoryKeelUpIso`);
+// The facing is the kit's broadside (VIEWS.broadside, dir 2, bow W): side-on to the camera, the owner's ruling
+// for the yard. The kit's own recommendation (VIEWS.use, dir 3, three-quarter) is not baked: at dir 3 her
+// footprint runs on a slant but she sorts on one level line, so the player drew wrongly against her ends.
+if (!P.VIEWS || !Number.isInteger(P.VIEWS.broadside)) throw new Error(`${RIG} names no VIEWS.broadside facing`);
+const FACING = P.VIEWS.broadside;
 
 // ---- the picture: her cell at FACING, cropped to what is painted -------------------------------------------------
 const cell = P.render(FACING, OPTS), W = P.W, H = P.H;

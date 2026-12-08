@@ -94,11 +94,31 @@ are the rig models' own; wheelbase, wheel diameter and era are suggestions.
   2 px at size 3 and 3 px at size 5. The check fails if any large letter equals the small font grown.
 - Signs sit on the building under gooseneck lamps: every shop bay, the post office's frieze, the grocery, the lumber store, the yard office and
   the plaza's sign. The check counts two per shop sign.
+- Side and chamfer signs read whole: on a corner block's east face the blade signs stand over the awning and their goosenecks north
+  of them; a chamfer's word is on a board facing the street, not squeezed onto the slanted fascia (`nmcTownProps.js`).
+- Seam roofs: a roof's standing seams are drawn four texels wide at a metre's pitch (`seamRoof` in `lib/lookRules.js`), so on
+  the slant each is one unbroken stepped line, not dashes.
+- Porches: under a porch roof every pixel of the deck and the house front takes the commonest tone of its own material, texture
+  step and facing (`porchShade` in `lib/draw.cjs`), so the shade is one flat shape; the rails and columns keep their light.
 - Lights cast shadows: the game's to do. No lamp's light is baked. Each sidecar lists its lamps (place, height,
   colour, reach) so the placement step can stand a shadow-casting light at each one. That step is still owed.
 - Words: only what a row or a delivered kit gives. Nothing was named here. The yard office's board and each block's
   parapet plaque are blank.
 
+## The sort line: an open question for the placement step (not decided here)
+
+Each manifest row carries two sort lines. `sortY` is the row's ground point, which for a block is its front wall line (the
+foot of its picture, where its footprint starts). `recordSortY` is the record's own `SortY`. For the fifteen blocks the record's
+line lies south of the wall by 0.1 m (the east row, which has nothing in front of it) up to 3.3 m and 3.5 m (the porch houses
+and the visitor centre, porch and steps included). It is therefore the south edge of everything the piece puts in front of its
+wall: awnings, porches, steps, the sidewalk things.
+
+Recommendation: place each block on `sortY`, the wall line, and keep `recordSortY` as data. Reason: the game sorts each
+picture as one piece. On the record's line, anyone standing on the walk under an awning or on a porch deck sorts behind the
+whole two- or three-storey picture and disappears behind its front. On the wall line they draw in front of the building, which is
+right for the walk and the porch and only wrong for the thin porch roof and awning edge over their head. If those have to cover
+the player, the better fix is to bake each porch roof and awning as its own picture sorted on its own south edge, not to move
+the whole building's line.
 ## Known limits
 
 - The footprint blocks are boxes from each model's own dimensions, turned to the row's facing. They have not been

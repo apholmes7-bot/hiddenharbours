@@ -1,0 +1,259 @@
+{
+ "schema": "hidden-harbours/nmc-lamps@1",
+ "piece": "NmcFishPlant_exterior",
+ "label": "the fish plant",
+ "day": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcFishPlant_exterior.png",
+ "glow": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcFishPlant_exterior_glow.png",
+ "ppu": 32,
+ "era": "mid",
+ "note": "The lamps and string lights of this piece. Its night picture (the _glow overlay) paints warm window glass and nothing else; the game lights each lamp and string listed here.",
+ "frame": "metres in the piece’s own model frame: the origin is the piece’s ground point, which is each cell’s sprite pivot (the bake checks that the origin projects onto every pivot); x and y run across the ground along the kit’s model axes and turn with the piece; height is metres above the ground. atPx is the lamp’s centre in picture pixels (top-left origin) in that cell; fromPivotPx is atPx minus the sprite pivot (x right, y down; 32 px per metre on screen); shows is false where the building hides the lamp in that facing. A string light is its two end bulbs (ends, each with metres and height, and atPx / fromPivotPx per cell for both) and its bulb count: the bulbs hang evenly from one end to the other, the middle sagMetres below the straight line between the ends; shows is true where any of its bulbs shows. kind is the lamp’s kind (sodium, metal_halide, led, fluorescent, incandescent, neon, marker) and colour the hex of the light it casts; a string has colours, a list that repeats bulb by bulb along it. fitting is the kit’s own name for the fitting, kindFrom the rule that chose the kind. The art never paints the light. era is the building’s era (rustic, mid or contemporary), which narrows the kinds: no metal halide or LED for rustic or mid, no neon or fluorescent for rustic, sodium on a rustic building only on a pole.",
+ "lamps": [
+  {
+   "id": "lamp.0",
+   "emitter": "lamp",
+   "fitting": "lamp.outbound.lens",
+   "kind": "sodium",
+   "colour": "#ff9a3c",
+   "kindFrom": "a flood, mid (lamp.outbound.lens)",
+   "metres": [
+    -24.15,
+    -12
+   ],
+   "height": 3.91,
+   "sizeMetres": [
+    0.22,
+    0.26,
+    0.14
+   ],
+   "kitLight": "light.outbound",
+   "cells": [
+    {
+     "cell": 0,
+     "rigDir": 4,
+     "sprite": "NmcFishPlant_exterior",
+     "atPx": [
+      1557.8,
+      128.3
+     ],
+     "fromPivotPx": [
+      772.8,
+      -342.7
+     ],
+     "shows": false
+    }
+   ]
+  },
+  {
+   "id": "lamp.1",
+   "emitter": "lamp",
+   "fitting": "lamp.intake2.lens",
+   "kind": "sodium",
+   "colour": "#ff9a3c",
+   "kindFrom": "a flood, mid (lamp.intake2.lens)",
+   "metres": [
+    -24.15,
+    -8
+   ],
+   "height": 3.91,
+   "sizeMetres": [
+    0.22,
+    0.26,
+    0.14
+   ],
+   "kitLight": "light.intake2",
+   "cells": [
+    {
+     "cell": 0,
+     "rigDir": 4,
+     "sprite": "NmcFishPlant_exterior",
+     "atPx": [
+      1557.8,
+      210.6
+     ],
+     "fromPivotPx": [
+      772.8,
+      -260.4
+     ],
+     "shows": false
+    }
+   ]
+  },
+  {
+   "id": "lamp.2",
+   "emitter": "lamp",
+   "fitting": "lamp.gable.lens",
+   "kind": "sodium",
+   "colour": "#ff9a3c",
+   "kindFrom": "a flood, mid (lamp.gable.lens)",
+   "metres": [
+    -24.15,
+    -3
+   ],
+   "height": 7.08,
+   "sizeMetres": [
+    0.22,
+    0.26,
+    0.14
+   ],
+   "kitLight": "light.gable_flood",
+   "cells": [
+    {
+     "cell": 0,
+     "rigDir": 4,
+     "sprite": "NmcFishPlant_exterior",
+     "atPx": [
+      1557.8,
+      235.7
+     ],
+     "fromPivotPx": [
+      772.8,
+      -235.3
+     ],
+     "shows": false
+    }
+   ]
+  },
+  {
+   "id": "lamp.3",
+   "emitter": "lamp",
+   "fitting": "lamp.intake1.lens",
+   "kind": "sodium",
+   "colour": "#ff9a3c",
+   "kindFrom": "a flood, mid (lamp.intake1.lens)",
+   "metres": [
+    -24.15,
+    0
+   ],
+   "height": 3.91,
+   "sizeMetres": [
+    0.22,
+    0.26,
+    0.14
+   ],
+   "kitLight": "light.intake1",
+   "cells": [
+    {
+     "cell": 0,
+     "rigDir": 4,
+     "sprite": "NmcFishPlant_exterior",
+     "atPx": [
+      1557.8,
+      375.2
+     ],
+     "fromPivotPx": [
+      772.8,
+      -95.8
+     ],
+     "shows": false
+    }
+   ]
+  },
+  {
+   "id": "lamp.4",
+   "emitter": "lamp",
+   "fitting": "lamp.public.lens",
+   "kind": "fluorescent",
+   "colour": "#e3f7e6",
+   "kindFrom": "a door or porch lamp on a work building, mid (lamp.public.lens)",
+   "metres": [
+    -20,
+    14.12
+   ],
+   "height": 2.46,
+   "sizeMetres": [
+    0.2,
+    0.16,
+    0.12
+   ],
+   "kitLight": "light.public_door",
+   "cells": [
+    {
+     "cell": 0,
+     "rigDir": 4,
+     "sprite": "NmcFishPlant_exterior",
+     "atPx": [
+      1425,
+      701.1
+     ],
+     "fromPivotPx": [
+      640,
+      230.1
+     ],
+     "shows": false
+    }
+   ]
+  },
+  {
+   "id": "lamp.5",
+   "emitter": "lamp",
+   "fitting": "lamp.staff.lens",
+   "kind": "fluorescent",
+   "colour": "#e3f7e6",
+   "kindFrom": "a door or porch lamp on a work building, mid (lamp.staff.lens)",
+   "metres": [
+    9,
+    14.12
+   ],
+   "height": 2.46,
+   "sizeMetres": [
+    0.2,
+    0.16,
+    0.12
+   ],
+   "kitLight": "light.staff_door",
+   "cells": [
+    {
+     "cell": 0,
+     "rigDir": 4,
+     "sprite": "NmcFishPlant_exterior",
+     "atPx": [
+      497,
+      701.1
+     ],
+     "fromPivotPx": [
+      -288,
+      230.1
+     ],
+     "shows": true
+    }
+   ]
+  },
+  {
+   "id": "lamp.6",
+   "emitter": "lamp",
+   "fitting": "lamp.service.lens",
+   "kind": "fluorescent",
+   "colour": "#e3f7e6",
+   "kindFrom": "a door or porch lamp on a work building, mid (lamp.service.lens)",
+   "metres": [
+    19,
+    14.12
+   ],
+   "height": 2.56,
+   "sizeMetres": [
+    0.2,
+    0.16,
+    0.12
+   ],
+   "kitLight": "light.service_door",
+   "cells": [
+    {
+     "cell": 0,
+     "rigDir": 4,
+     "sprite": "NmcFishPlant_exterior",
+     "atPx": [
+      177,
+      698.7
+     ],
+     "fromPivotPx": [
+      -608,
+      227.7
+     ],
+     "shows": true
+    }
+   ]
+  }
+ ],
+ "strings": []
+}

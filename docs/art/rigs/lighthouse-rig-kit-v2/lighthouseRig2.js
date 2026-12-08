@@ -405,15 +405,26 @@
   function stationBuildings(out, b, siTex) {
     const off = b.rB + 3.1;
     withCtx({ grp: 'station', tag: 'dwelling' }, () => { if (b.dwelling && !b.fam.dwelling) { const ox = -off - 1.5, oy = 0.9, Wd = 6.4, Ln = 8.2, fZ = 0.5; gableHouse(out, ox, oy, Wd, Ln, fZ, 3.7, 0.95, 'body', siTex, 'roof', { chimney: true });
-      // dwellingDoorEast (metres along the east side wall from the house's middle, + away): the door and its step on that wall, not the front gable
-      // Seen straight on (facing 0) that wall is edge-on and the eave hides 0.3 m beside it, so what says 'door' from outside is
-      // what stands out from it: two steps up, a porch hood on two posts, and the door lamp hung under the hood's front corner.
-      if (b.dwDoorEast != null) { const dc = oy + b.dwDoorEast, xw = ox + Wd / 2, hz = fZ + 2.35;
-        hDoor(out, 'x', xw, 1, dc, fZ, 1.0, 2.05, 'dwelling');
-        boxS(out, xw, xw + 0.75, dc - 0.7, dc + 0.7, 0, fZ / 2, 'wood', 0); boxS(out, xw, xw + 0.4, dc - 0.7, dc + 0.7, fZ / 2, fZ, 'wood', 0);
-        boxS(out, xw, xw + 0.9, dc - 0.8, dc + 0.8, hz, hz + 0.12, 'roofM', 0);
-        for (const py of [dc - 0.7, dc + 0.7]) bar3(out, [xw + 0.82, py, 0], [xw + 0.82, py, hz], 0.05, 'trim', 1);
-        boxS(out, xw + 0.48, xw + 0.62, dc - 0.52, dc - 0.38, hz - 0.3, hz - 0.08, 'dark', 0, { em: 'lamp:door', emc: 'warm', tag: 'lamp.door', occ: false }); }
+      // dwellingDoorEast (metres along the east side wall from the house's middle, + away): the door and its porch on that wall, not the front gable.
+      // Seen straight on (facing 0) that wall is edge-on and the main eave hides what hugs it, so what says 'door' from outside is what stands
+      // out from it, kept inside the 1.4 m to the tower: a landing at the sill with two steps coming down toward the viewer (their risers face
+      // him), a gabled hood on two knee braces whose ridge runs out from the wall (both slopes face up), and the door lamp hung on a rod under
+      // the hood, past the eave and high enough under it that the hood's front edge does not hide it. The lamp's centre is the Def's
+      // KeepersLampAt (x 0.55 out from the wall, 0.45 m toward the viewer from the door's middle, 2.66 m up), where the night light stands.
+      if (b.dwDoorEast != null) { const dc = oy + b.dwDoorEast, xw = ox + Wd / 2, hz = fZ + 2.65, hx = xw + 0.95, hy = 0.78, hr = hz + 0.42, st = fZ / 3, sx = xw + 0.82;
+        hDoor(out, 'x', xw, 1, dc, fZ, 1.0, 2.05, null);
+        boxS(out, xw, sx, dc - 0.62, dc + 0.66, 0, fZ, 'wood', 0);
+        boxS(out, xw, sx, dc - 0.96, dc - 0.62, 0, 2 * st, 'wood', 0); boxS(out, xw, sx, dc - 1.30, dc - 0.96, 0, st, 'wood', 0);
+        out.push(F([[xw, dc, hr], [hx, dc, hr], [hx, dc - hy, hz], [xw, dc - hy, hz]], 'roofM', 0, { tag: 'porch' }));
+        out.push(F([[hx, dc, hr], [xw, dc, hr], [xw, dc + hy, hz], [hx, dc + hy, hz]], 'roofM', 0, { tag: 'porch' }));
+        out.push(F([[hx, dc, hr], [hx, dc + hy, hz], [hx, dc - hy, hz]], 'body', 0, { tag: 'porch' }));
+        boxS(out, xw, hx + 0.02, dc - hy - 0.04, dc - hy + 0.02, hz - 0.12, hz, 'trim', 0); boxS(out, xw, hx + 0.03, dc - 0.04, dc + 0.04, hr - 0.03, hr + 0.04, 'trim', 0);
+        for (const py of [dc - hy + 0.08, dc + hy - 0.08]) bar3(out, [xw, py, hz - 0.62], [xw + 0.62, py, hz - 0.02], 0.045, 'trim', 1);
+        const lx = xw + 0.55, ly = dc - 0.45, lz = 2.66;
+        bar3(out, [lx, ly, lz + 0.25], [lx, ly, hz - 0.12], 0.03, 'dark', 1);
+        boxS(out, lx - 0.13, lx + 0.13, ly - 0.13, ly + 0.13, lz + 0.19, lz + 0.25, 'dark', 0);
+        boxS(out, lx - 0.12, lx + 0.12, ly - 0.12, ly + 0.12, lz - 0.19, lz + 0.19, 'glass', 0, { em: 'lamp:door', emc: 'warm', tag: 'lamp.door', occ: false });
+        boxS(out, lx - 0.13, lx + 0.13, ly - 0.13, ly + 0.13, lz - 0.24, lz - 0.19, 'dark', 0); }
       else { hDoor(out, 'y', oy - Ln / 2, -1, ox + 1.2, fZ, 1.0, 2.05, 'dwelling'); boxS(out, ox + 0.6, ox + 1.8, oy - Ln / 2 - 0.75, oy - Ln / 2, 0, fZ, 'wood', 0); }
       hWin(out, 'y', oy - Ln / 2, -1, ox - 1.5, fZ + 1.0, 0.8, 1.15, 'dwelling'); hWin(out, 'y', oy - Ln / 2, -1, ox, fZ + 2.3 + 1.0, 0.7, 0.9, 'dwelling');
       hWin(out, 'x', ox + Wd / 2, 1, oy + 2.1, fZ + 1.0, 0.8, 1.15, 'dwelling'); hWin(out, 'x', ox - Wd / 2, -1, oy - 1.6, fZ + 1.0, 0.8, 1.15, 'dwelling'); hWin(out, 'x', ox - Wd / 2, -1, oy + 2.1, fZ + 1.0, 0.8, 1.15, 'dwelling'); } });

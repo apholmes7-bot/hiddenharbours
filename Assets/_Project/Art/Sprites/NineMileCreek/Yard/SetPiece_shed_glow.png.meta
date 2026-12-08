@@ -1,0 +1,338 @@
+fileFormatVersion: 2
+guid: 8f7bd9ee829017af8acf74d10f4f6538
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -247723677885732435
+    second: SetPiece_shed_0_glow
+  - first:
+      213: -81766322273355773
+    second: SetPiece_shed_1_glow
+  - first:
+      213: -1204096815540565719
+    second: SetPiece_shed_2_glow
+  - first:
+      213: 1746799232848135096
+    second: SetPiece_shed_3_glow
+  - first:
+      213: 1053607335374873890
+    second: SetPiece_shed_4_glow
+  - first:
+      213: -2126110691613255016
+    second: SetPiece_shed_5_glow
+  - first:
+      213: -3288382604034293584
+    second: SetPiece_shed_6_glow
+  - first:
+      213: -5213251977732208090
+    second: SetPiece_shed_7_glow
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SetPiece_shed_0_glow
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 538
+        width: 804
+        height: 538
+      alignment: 9
+      pivot: {x: 0.23134328, y: 0.47769517}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 763f90c756503968c20c962195a94edf
+      internalID: -247723677885732435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_shed_1_glow
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 538
+        width: 804
+        height: 538
+      alignment: 9
+      pivot: {x: 0.46517414, y: 0.44237918}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b21ab6c29b001e57b5255952a3fa2702
+      internalID: -81766322273355773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_shed_2_glow
+      rect:
+        serializedVersion: 2
+        x: 1608
+        y: 538
+        width: 804
+        height: 538
+      alignment: 9
+      pivot: {x: 0.43781096, y: 0.535316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 779056a99a98b7b867612ff6d3f2d6d4
+      internalID: -1204096815540565719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_shed_3_glow
+      rect:
+        serializedVersion: 2
+        x: 2412
+        y: 538
+        width: 804
+        height: 538
+      alignment: 9
+      pivot: {x: 0.33706468, y: 0.40892193}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78948d90fd5347829e55287f0cc506e5
+      internalID: 1746799232848135096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_shed_4_glow
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 804
+        height: 538
+      alignment: 9
+      pivot: {x: 0.23134328, y: 0.47769517}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6483f2ee24a31d48f36dfd40c37d8f8
+      internalID: 1053607335374873890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_shed_5_glow
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 0
+        width: 804
+        height: 538
+      alignment: 9
+      pivot: {x: 0.53482586, y: 0.44237918}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88dd920a8a69f6c58951571ecf6b18d2
+      internalID: -2126110691613255016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_shed_6_glow
+      rect:
+        serializedVersion: 2
+        x: 1608
+        y: 0
+        width: 804
+        height: 538
+      alignment: 9
+      pivot: {x: 0.53731346, y: 0.535316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5d3925488e6c4b8071be94e51ac8c2f
+      internalID: -3288382604034293584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_shed_7_glow
+      rect:
+        serializedVersion: 2
+        x: 2412
+        y: 0
+        width: 804
+        height: 538
+      alignment: 9
+      pivot: {x: 0.32587063, y: 0.3401487}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4fca41d5c9573f03139404c4b4aed32
+      internalID: -5213251977732208090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 6b0ff1cb2ce9a04f6052865c7f93a85e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SetPiece_shed_0_glow: -247723677885732435
+      SetPiece_shed_1_glow: -81766322273355773
+      SetPiece_shed_2_glow: -1204096815540565719
+      SetPiece_shed_3_glow: 1746799232848135096
+      SetPiece_shed_4_glow: 1053607335374873890
+      SetPiece_shed_5_glow: -2126110691613255016
+      SetPiece_shed_6_glow: -3288382604034293584
+      SetPiece_shed_7_glow: -5213251977732208090
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
