@@ -460,5 +460,11 @@
   "the Nine Mile Creek harbourmaster and yard hand",
   "any further school children",
   "any unnamed worker or crew"
- ]
+ ],
+ "outfitDecisions": {
+  "orrin_vale": {
+   "hatCol": "teal"
+  }
+ },
+ "outfitDecisionsNote": "Clothes the owner decided that main's outfits row does not hold yet. The sheets draw them; the local team changes the row. Orrin Vale's cap is teal (an existing hat colour; no ramp is added)."
 }

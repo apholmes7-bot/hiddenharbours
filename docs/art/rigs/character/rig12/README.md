@@ -1,4 +1,4 @@
-# Character rig 12 (revision 12.3, a proposal beside rig 10.3)
+# Character rig 12 (revision 12.4, a proposal beside rig 10.3)
 
 Rig 10.3 is what the game bakes and it is untouched. Rig 11.0 (a look proposal) is untouched. Nothing reads this
 kit yet: no catalog entry, no baker, no Def, no scene.
@@ -18,8 +18,8 @@ With a person row at its defaults (`regular`, `plain`) every 10.3 clip puts ever
 every build but a child (whose proportions are now the child's own). The pixels differ from 10.3 on the two darkest
 skins (new ramps) and where a shape rule below acts.
 
-Every colour effect is a ramp and every clean-up is a shape: the renderer does nothing the game's shader cannot.
-The speck clean-up is **off by default** (see 7).
+Every colour effect is a ramp. The speck clean-up is **deleted**: the lone lit pixels are fixed in the mesh and by one
+shading rule the bake has to carry (see 7).
 
 ## What is new
 
@@ -58,10 +58,19 @@ The speck clean-up is **off by default** (see 7).
    ramp. Near-black hair is kept apart from such a face by the hair ramp: `jet` (appended to the hair colours, black
    one step down). The five presets with black hair on these skins use it (deck boss, wharf girl; ferry, diver,
    swimmer). The eye is 10.3's ink eye on every skin.
-7. **The speck clean-up is off by default.** It is still in the painter (`SPECKS`, two passes) behind
-   `render({ specks:true })`, which nothing in this kit uses: the game's shader has no such pass, so the sheets now
-   show what the game would. `render()` reports `speckAt`, and every speck left at 1x is listed per person and
-   heading, as cell pixels, in `renders/proof/report.json` and `renders/villagers/report.json` under `specks`.
+7. **Lone lit pixels (12.4).** The pixel clean-up is deleted; `render({ countSpecks:true })` only counts what is left
+   and changes no pixel. Two fixes replace it, both on by default:
+   * **In the mesh** (`LONE`, applied in `meshOf`): the facets that caught the light alone get numbers the bake
+     already reads per face, the smooth normal `sn`, the tone bias `b` and the material. The waist cap and the
+     shoulder cap are lit on their normal laid level (like the wall beside them), a toe's top is two tones down, a
+     boot's mouth is dark and in the boot's material, a forearm's end cap and a shirt collar's top edge are biased
+     down, and the scalp under a hood is the hood's lining. Nothing to copy if the bake takes faces from the rig.
+   * **One shading rule** (`LONE_TONE`, in `paint` after the contour pass; `lone` in `data/shading.v12.json`, with
+     the rule spelled out): a face of which at most `px` (3) pixels show, lighter than every pixel of its ramp on
+     another face touching them, takes the lightest such tone. Two passes. It changes a face's tone, never a single
+     pixel's. **This is the one thing the bake's paint port must add.**
+   The count left per person and heading is in `renders/proof/report.json` and `renders/villagers/report.json`
+   under `specks`.
    What was turned into a shape: the hair under a kerchief (9), the ear on a narrowing head (11). The rest are
    single lit pixels on facet joins (sleeve cuffs, hat crowns, hair) and are listed, not fixed.
 
@@ -86,7 +95,28 @@ The speck clean-up is **off by default** (see 7).
    (`renders/proof/sweep.json`).
 13. **The stow add-on, copied for rig 12**: `stow/` is rig 10's `rig10-stow` add-on (the `landStow_<F>`, `land_<F>`
    and `carryStow_<F>` clips) with only the rig it names changed, with its own checker, sidecar, sheets and sums
-   (`node stow/tools/check.cjs`). Rig 12 itself does not carry those clips.
+   (`node stow/tools/check.cjs`). Rig 12 itself does not carry those clips. They are the player's: by rule a child
+   body (`age: child`) is outside the add-on's single-frame travel gate, and its travel is reported, not gated.
+14. **Creator hair, beards and greying (12.4).** All are appended values of the existing `hair`, `hairStyle` and
+    `beard` fields; no field and no body is added, and none is for villagers only.
+    * Hair colours `chestnut`, `strawberry`, `ash`: five-tone ramps like the rest.
+    * Greying: for every colour that is not already a grey, `<colour>_g1` (first grey) and `<colour>_g2` (mostly
+      grey), each tone mixed 0.38 / 0.70 of the way to the same tone of `grey` (`GREYING`). Ramps, appended after
+      all base colours.
+    * Hair styles `fade` (short back and sides: hair on top, the back and sides painted on the skull, so it reads
+      from behind and under a cap), `shoulder` (between the bob and the long), `receding` (the crop with the front
+      line and corners taken back), `thin` (a ring of short hair, the crown bare).
+    * Beards `short` (trimmed close, no mass), `walrus` (a moustache over the mouth), `curtain` (under the jaw from
+      ear to ear, lip and cheeks bare). 10.3's `stubble` is already a flat tone (the jaw rings in the `stub`
+      material, no dots) and `moustache` is already a moustache alone.
+    * A cap must sit well away from every hair colour or it reads as hair or a bald head at 1x. Every hair colour is
+      measured against the nine hat colours; the pairs that read as one are in `renders/proof/report.json` under
+      `creator.hairVsHat`, with the sheet `proof/creator.hair-vs-hats`.
+    * `tools/sweep.cjs` runs each new style and beard on every head shape and head size and under every hat, and
+      every gated check on the fisher wearing each.
+15. **Anchors** (`tools/anchors.cjs`): the head, crown, palm, carry, back and seat marks on the ten core bodies at
+    every head size (8 headings) and in every stance over the idle loop, with the measurements in
+    `renders/proof/anchors.json`. Head size scales the mesh on the head bone, not a bone: no socket moves.
 
 Not new, because 10.3 has them: the blink (`BLINK`), the look direction and `lookAt()` (`LOOK`), seven head shapes
 (`HEADS`), and the fidgets shift, scratch, hands on hips, look around, hands in pockets and shade the eyes.
@@ -158,10 +188,9 @@ the outfit alone (no person row) is reported as such and does not fail the run; 
 Run the sheets before `--write`, because the sums cover the renders. The golden suite takes about twelve minutes.
 
 Results on Node 22 are in `golden-report.json` (`summary`), `renders/villagers/report.json` (`gates`),
-`renders/proof/sweep.json` (`summary`, `heads.fails`, `hats.fails`) and the stow copy's own output. Known, and left
-listed: the packer at the unused `huge` head fails `look` by 1 px on four head shapes; in the stow copy the boy and
-the girl exceed the single-frame travel gate with the add-on's clips loaded (a child's proportions; the add-on is
-the player's).
+`renders/proof/sweep.json` (`summary` and the four `fails` lists), `renders/proof/anchors.json` (`summary`) and the
+stow copy's own output. Known, and left listed: the packer at the unused `huge` head fails `look` by 1 px on four
+head shapes; Basil and Orrin fail `look` by 1 px with the head turned to its limit, as they do in the outfit alone.
 
 None of this ran in Unity. No bake, no import, no C# test was run.
 
@@ -182,7 +211,10 @@ C.FIELDS; C.PERSON_FIELDS; C.PERSON_OPTIONS; C.RETIRED; C.STANCES; C.STANCE_WALK
 * The game's skin ramps come from `docs/art/rigs/character/options.json` (the rig 6 file), untouched here. Adopting
   rig 12 means taking the `deep` and `ebony` ramps and the `jet` hair ramp from `data/options.v12.json`.
 * `lookAt()` assumes a level chest (see "Why the aim bar is wide").
-* The packer at `huge`, and the stow copy on the two children (above).
+* The packer at `huge`; Basil's and Orrin's neck at the head's turn limit (above).
 * Tone slots: counted the baker's way (every material name on the mesh, every face state), under the 32 slots of
   `CharacterSkinDef.V9RampSlots`; `materials.highest` in the two reports.
-* More hair, beards and greying for the creator: the next pass, not started. `jet` is the only colour added.
+* Lone lit pixels are not at zero on every core body: see `specks.per` in `renders/proof/report.json`.
+* Orrin Vale is drawn with a teal cap (owner decision); main's outfits row still says `oat`.
+  `renders/villagers/report.json` `importList` holds that and the rows whose hair colour should move to the person
+  row. This kit does not edit the outfits table.

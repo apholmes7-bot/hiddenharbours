@@ -2,9 +2,9 @@
  "schema": "hidden-harbours/character-options@2",
  "rig": "characterIsoRig12.js",
  "exportSymbol": "CharacterIso12",
- "derivedFromRigSha256": "73ba0f61e8d0a451ba2bfead1d9a8f9291b42e7df18caabca2157a180f10d90b",
+ "derivedFromRigSha256": "6656d4104d0121ec62f7cb94bc3956700b471a1fc12f22ce245f3224243bfe54",
  "posesDerivedFromRigSha256": "0b458325aec30899f5a971e4a0d6e171c8fc84f58699a7f05eff35b0ef394964",
- "revision": "12.3",
+ "revision": "12.4",
  "authoring": "Generated from the rig's tables. Do not hand-edit.",
  "options": {
   "shape": [
@@ -64,7 +64,30 @@
    "salt",
    "grey",
    "white",
-   "jet"
+   "jet",
+   "chestnut",
+   "strawberry",
+   "ash",
+   "blond_g1",
+   "sand_g1",
+   "black_g1",
+   "brown_g1",
+   "auburn_g1",
+   "ginger_g1",
+   "jet_g1",
+   "chestnut_g1",
+   "strawberry_g1",
+   "ash_g1",
+   "blond_g2",
+   "sand_g2",
+   "black_g2",
+   "brown_g2",
+   "auburn_g2",
+   "ginger_g2",
+   "jet_g2",
+   "chestnut_g2",
+   "strawberry_g2",
+   "ash_g2"
   ],
   "hairStyle": [
    "crop",
@@ -74,7 +97,11 @@
    "bun",
    "ponytail",
    "buzz",
-   "bald"
+   "bald",
+   "fade",
+   "shoulder",
+   "receding",
+   "thin"
   ],
   "beard": [
    "none",
@@ -86,7 +113,10 @@
    "sideburns",
    "mutton",
    "full",
-   "long"
+   "long",
+   "short",
+   "walrus",
+   "curtain"
   ],
   "eyes": [
    "sea",
@@ -765,6 +795,52 @@
    "group": "swimwear"
   }
  },
+ "added_12_4": {
+  "note": "appended values of existing fields, in the order given; no new field and no new body. All are offered to the creator; none is for villagers only. Every hair colour is a five-tone ramp in palettes.",
+  "hair": [
+   "chestnut",
+   "strawberry",
+   "ash"
+  ],
+  "greying": {
+   "rule": "<colour>_g1 and <colour>_g2 for every colour but salt, grey, white: each tone mixed g1 / g2 of the way to the same tone of `grey`",
+   "g1": 0.38,
+   "g2": 0.7,
+   "keys": [
+    "blond_g1",
+    "sand_g1",
+    "black_g1",
+    "brown_g1",
+    "auburn_g1",
+    "ginger_g1",
+    "jet_g1",
+    "chestnut_g1",
+    "strawberry_g1",
+    "ash_g1",
+    "blond_g2",
+    "sand_g2",
+    "black_g2",
+    "brown_g2",
+    "auburn_g2",
+    "ginger_g2",
+    "jet_g2",
+    "chestnut_g2",
+    "strawberry_g2",
+    "ash_g2"
+   ]
+  },
+  "hairStyle": [
+   "fade",
+   "shoulder",
+   "receding",
+   "thin"
+  ],
+  "beard": [
+   "short",
+   "walrus",
+   "curtain"
+  ]
+ },
  "bottoms": {
   "trousers": {
    "label": "Trousers"
@@ -967,6 +1043,57 @@
     "wEnd": 0.6,
     "drop": 3.6,
     "fwd": 0.02
+   }
+  },
+  "short": {
+   "label": "Short beard",
+   "r0": [
+    0,
+    1,
+    2,
+    3,
+    7
+   ],
+   "r1": [
+    0,
+    1,
+    2,
+    3,
+    7
+   ],
+   "bot": "beard",
+   "marks": {
+    "1": "T",
+    "2": "A"
+   }
+  },
+  "walrus": {
+   "label": "Walrus moustache",
+   "marks": {
+    "1": "T",
+    "2": "T"
+   }
+  },
+  "curtain": {
+   "label": "Chin curtain",
+   "r0": [
+    0,
+    1,
+    2,
+    3,
+    7
+   ],
+   "r1": [
+    3,
+    7
+   ],
+   "bot": "beard",
+   "mass": {
+    "w": 0.86,
+    "wMid": 1.5,
+    "wEnd": 1.2,
+    "drop": 0.9,
+    "fwd": 0.006
    }
   }
  },
@@ -1642,6 +1769,167 @@
     "#171b21",
     "#232a32",
     "#333c46"
+   ],
+   "chestnut": [
+    "#3a2416",
+    "#52321e",
+    "#6c4227",
+    "#855333",
+    "#a26a45"
+   ],
+   "strawberry": [
+    "#7a4a22",
+    "#96602c",
+    "#b47a3a",
+    "#d69a52",
+    "#ecb97a"
+   ],
+   "ash": [
+    "#3f3a33",
+    "#565046",
+    "#6f685c",
+    "#8a8273",
+    "#a69e8e"
+   ],
+   "blond_g1": [
+    "#76663f",
+    "#8f7241",
+    "#ab8d50",
+    "#d2b76b",
+    "#e5d18f"
+   ],
+   "sand_g1": [
+    "#6d644f",
+    "#877a60",
+    "#a49778",
+    "#c1b494",
+    "#d8ccae"
+   ],
+   "black_g1": [
+    "#33393a",
+    "#424647",
+    "#535a5c",
+    "#676f72",
+    "#7d8588"
+   ],
+   "brown_g1": [
+    "#4a473e",
+    "#5f564b",
+    "#786b5b",
+    "#8a7b68",
+    "#a4927a"
+   ],
+   "auburn_g1": [
+    "#503e3a",
+    "#694d44",
+    "#855d51",
+    "#a07160",
+    "#b98770"
+   ],
+   "ginger_g1": [
+    "#644239",
+    "#815344",
+    "#9e6955",
+    "#ba8068",
+    "#d0967a"
+   ],
+   "jet_g1": [
+    "#2f3434",
+    "#3c3f3f",
+    "#4c5051",
+    "#5d6466",
+    "#6e7679"
+   ],
+   "chestnut_g1": [
+    "#4e453b",
+    "#665445",
+    "#816855",
+    "#9a7d66",
+    "#b39278"
+   ],
+   "strawberry_g1": [
+    "#765c43",
+    "#90704e",
+    "#ad8b61",
+    "#cca97a",
+    "#e1c399"
+   ],
+   "ash_g1": [
+    "#51524d",
+    "#69665e",
+    "#828076",
+    "#9d9a8e",
+    "#b6b3a6"
+   ],
+   "blond_g2": [
+    "#72705c",
+    "#8b7f64",
+    "#a69a79",
+    "#c7bd94",
+    "#dad3af"
+   ],
+   "sand_g2": [
+    "#6e6f64",
+    "#878373",
+    "#a39f8d",
+    "#bebba7",
+    "#d3d0be"
+   ],
+   "black_g2": [
+    "#525b5a",
+    "#656967",
+    "#7c827f",
+    "#939a97",
+    "#a7aeab"
+   ],
+   "brown_g2": [
+    "#5d615c",
+    "#747269",
+    "#8e8a7e",
+    "#a4a092",
+    "#bab4a4"
+   ],
+   "auburn_g2": [
+    "#605d5a",
+    "#796d66",
+    "#94837a",
+    "#af9b8f",
+    "#c4afa0"
+   ],
+   "ginger_g2": [
+    "#6a5f5a",
+    "#847066",
+    "#a0897c",
+    "#bba292",
+    "#cfb6a4"
+   ],
+   "jet_g2": [
+    "#505857",
+    "#636663",
+    "#787d7a",
+    "#8e9491",
+    "#a0a6a4"
+   ],
+   "chestnut_g2": [
+    "#5f605b",
+    "#777066",
+    "#92897c",
+    "#aca192",
+    "#c2b4a4"
+   ],
+   "strawberry_g2": [
+    "#726c5e",
+    "#8c7e6a",
+    "#a79a81",
+    "#c4b69b",
+    "#d8ccb3"
+   ],
+   "ash_g2": [
+    "#616763",
+    "#787972",
+    "#93948c",
+    "#adafa5",
+    "#c3c4b9"
    ]
   },
   "OUTFITS": {

@@ -1,13 +1,13 @@
 {
  "schema": "hidden-harbours/character-gameplay-addon@1",
  "rig": "characterIsoRig12.js",
- "revision": "12.3",
+ "revision": "12.4",
  "addOn": "characterIsoRig12.stow.js",
  "exportSymbol": "CharacterIso12.STOW",
  "version": "1.3.0",
  "derivedFromRigSha256": "b35b21f9e7e7aaad7325dcc364de3451d1a0fd94072a47f093e0a66e907e9a97",
  "baseRigSha256": {
-  "docs/art/rigs/character/rig12/Art/characterIsoRig12.js": "73ba0f61e8d0a451ba2bfead1d9a8f9291b42e7df18caabca2157a180f10d90b",
+  "docs/art/rigs/character/rig12/Art/characterIsoRig12.js": "6656d4104d0121ec62f7cb94bc3956700b471a1fc12f22ce245f3224243bfe54",
   "docs/art/rigs/character/rig12/Art/characterIsoRig12.poses.js": "0b458325aec30899f5a971e4a0d6e171c8fc84f58699a7f05eff35b0ef394964"
  },
  "loadOrder": [

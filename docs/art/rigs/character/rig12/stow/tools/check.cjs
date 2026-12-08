@@ -249,11 +249,14 @@ for (let i = 0; i < sheet2.length; i += 4) { sheet2[i] = SHEET_BG[0]; sheet2[i +
 
 // ---- rig 10.3's own checks, with the add-on loaded ------------------------------------------------------------------
 {
-  const bad = [], seen = []; let timingOnly = true;
+  const bad = [], seen = [], excluded = []; let timingOnly = true;
   for (const b of BUILDS) { const rows = C.runChecks(b);
-    for (const r of rows) { if (r.gate && !r.pass) { if (r.id === 'timing') continue; bad.push(b + ':' + r.id + ' ' + r.value); } }
+    /* 12.4, by rule: the add-on's clips are the player's and a child never plays them, so a child body (age child) is outside the
+       single-frame travel gate while the add-on is loaded. Every other check still gates the children; their travel is reported. */
+    const child = C.normBuild(b).age === 'child';
+    for (const r of rows) { if (r.gate && !r.pass) { if (r.id === 'timing') continue; if (child && r.id === 'travel') { excluded.push(b + ' ' + r.value); continue; } bad.push(b + ':' + r.id + ' ' + r.value); } }
     const tr = rows.find((r) => r.id === 'travel'); seen.push(b + ' travel ' + tr.value); }
-  ok('rigChecks', bad.length === 0 && timingOnly, BUILDS.length + ' builds, every gated check but timing' + (bad.length ? '; failing: ' + bad.join(', ') : ' passes'));
+  ok('rigChecks', bad.length === 0 && timingOnly, BUILDS.length + ' builds, every gated check but timing' + (bad.length ? '; failing: ' + bad.join(', ') : ' passes') + (excluded.length ? '; children outside the travel gate by rule: ' + excluded.join(', ') : ''));
   seen.forEach((s) => note(s));
 }
 

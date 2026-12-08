@@ -1,7 +1,7 @@
 {
  "schema": "hidden-harbours/character-head-sweep@1",
  "rig": "characterIsoRig12.js",
- "revision": "12.3",
+ "revision": "12.4",
  "checks": [
   "look",
   "light"
@@ -43,10 +43,20 @@
   "runs": 672,
   "fails": []
  },
+ "options": {
+  "runs": 1064,
+  "fails": []
+ },
+ "optionsAllChecks": {
+  "runs": 133,
+  "fails": []
+ },
  "summary": {
   "heads": "the ten core bodies x 7 head shapes x 4 head sizes x 2 checks",
   "hats": "the fisher x every hat x every head shape x every head size x 2 checks",
-  "pass": 1228,
-  "of": 1232
+  "options": "each new hair style and beard on the fisher x (every head shape bareheaded + every hat) x every head size x 2 checks",
+  "optionsAllChecks": "every gated check of the rig on the fisher wearing each new option, big head",
+  "pass": 2425,
+  "of": 2429
  }
 }

@@ -2,7 +2,7 @@
  "schema": "hidden-harbours/character-proof@1",
  "rig": "characterIsoRig12.js",
  "before": "rig 10.3 (../rig10)",
- "after": "rig 12.3 with data/people.proposal.json",
+ "after": "rig 12.4 with data/people.proposal.json",
  "ground": [
   128,
   128,
@@ -19,199 +19,6 @@
   "NW"
  ],
  "sheets": {
-  "audit/idle8.N": "rig 10.3, ten builds a sheet in CAST order, idle f0, columns N NE E SE S SW W NW",
-  "audit/clips.deckboss": {
-   "rows": [
-    "idle",
-    "walk",
-    "run",
-    "hold",
-    "cast",
-    "dig",
-    "balance",
-    "stagger",
-    "bite",
-    "strike",
-    "reel",
-    "land",
-    "castBack",
-    "castRelease",
-    "board",
-    "boardDown",
-    "haul",
-    "ladderDown",
-    "hauler",
-    "bench",
-    "chop",
-    "lift",
-    "place",
-    "toss",
-    "swim",
-    "tread",
-    "sleep",
-    "drive",
-    "reach",
-    "astride",
-    "astrideStand",
-    "mountUp",
-    "mountDown",
-    "mountCab",
-    "mountCabDown",
-    "idleShift",
-    "idleScratch",
-    "idleHips",
-    "idleLook",
-    "idlePockets",
-    "idleSky",
-    "showCatch",
-    "stowCatch",
-    "landBeside",
-    "walkCarry",
-    "twoHandIdle",
-    "twoHandStart",
-    "twoHandWalk",
-    "twoHandLift",
-    "twoHandSet",
-    "pickShell",
-    "sitDown",
-    "sitIdle",
-    "standUp"
-   ],
-   "cell": [
-    80,
-    104
-   ],
-   "dir": "SE",
-   "note": "every clip of rig 10.3, one row each, every frame; .base.3x is the base group alone"
-  },
-  "audit/clips.boy": {
-   "rows": [
-    "idle",
-    "walk",
-    "run",
-    "hold",
-    "cast",
-    "dig",
-    "balance",
-    "stagger",
-    "bite",
-    "strike",
-    "reel",
-    "land",
-    "castBack",
-    "castRelease",
-    "board",
-    "boardDown",
-    "haul",
-    "ladderDown",
-    "hauler",
-    "bench",
-    "chop",
-    "lift",
-    "place",
-    "toss",
-    "swim",
-    "tread",
-    "sleep",
-    "drive",
-    "reach",
-    "astride",
-    "astrideStand",
-    "mountUp",
-    "mountDown",
-    "mountCab",
-    "mountCabDown",
-    "idleShift",
-    "idleScratch",
-    "idleHips",
-    "idleLook",
-    "idlePockets",
-    "idleSky",
-    "showCatch",
-    "stowCatch",
-    "landBeside",
-    "walkCarry",
-    "twoHandIdle",
-    "twoHandStart",
-    "twoHandWalk",
-    "twoHandLift",
-    "twoHandSet",
-    "pickShell",
-    "sitDown",
-    "sitIdle",
-    "standUp"
-   ],
-   "cell": [
-    80,
-    104
-   ],
-   "dir": "SE",
-   "note": "every clip of rig 10.3, one row each, every frame; .base.3x is the base group alone"
-  },
-  "audit/clips.nan": {
-   "rows": [
-    "idle",
-    "walk",
-    "run",
-    "hold",
-    "cast",
-    "dig",
-    "balance",
-    "stagger",
-    "bite",
-    "strike",
-    "reel",
-    "land",
-    "castBack",
-    "castRelease",
-    "board",
-    "boardDown",
-    "haul",
-    "ladderDown",
-    "hauler",
-    "bench",
-    "chop",
-    "lift",
-    "place",
-    "toss",
-    "swim",
-    "tread",
-    "sleep",
-    "drive",
-    "reach",
-    "astride",
-    "astrideStand",
-    "mountUp",
-    "mountDown",
-    "mountCab",
-    "mountCabDown",
-    "idleShift",
-    "idleScratch",
-    "idleHips",
-    "idleLook",
-    "idlePockets",
-    "idleSky",
-    "showCatch",
-    "stowCatch",
-    "landBeside",
-    "walkCarry",
-    "twoHandIdle",
-    "twoHandStart",
-    "twoHandWalk",
-    "twoHandLift",
-    "twoHandSet",
-    "pickShell",
-    "sitDown",
-    "sitIdle",
-    "standUp"
-   ],
-   "cell": [
-    80,
-    104
-   ],
-   "dir": "SE",
-   "note": "every clip of rig 10.3, one row each, every frame; .base.3x is the base group alone"
-  },
   "proof/three.idle8.before-after": "rows: fisher 10.3, fisher 12.3 as proposed, boy 10.3, boy 12.3, nan 10.3, nan 12.3; columns N NE E SE S SW W NW",
   "proof/options.headSize.<key>": "rows regular, large, big, huge; 8 headings",
   "proof/options.stance.<key>": "rows plain, easy, stooped, folded, hips (at the proposed head size); 8 headings",
@@ -606,13 +413,18 @@
   },
   "proof/children.before-after": "rows boy, girl, paperboy; left 8 headings rig 10.3, right 8 rig 12 as proposed (big head, proportions child)",
   "proof/faces.dark-skin.before-after": "rows oldsalt, deckboss, girl, ferry, diver, swimmer; left five columns rig 10.3 at E SE S SW W, right five rig 12 as proposed (the deep and ebony ramps, and jet hair; no tone shift)",
-  "proof/faces.cap-beard.before-after": "rows oldsalt, diver, monger, skipper; left five columns rig 10.3 at E SE S SW W, right five rig 12.3 as proposed (BRIM_BEARD). Orrin Vale, like for like in his outfit, is renders/villagers/faces.cap-beard.before-after",
-  "proof/hoods.back.before-after": "rows ginny, nan, packer, mender, baker (every hood and kerchief build); left three columns rig 10.3 at NW N NE, right three rig 12.3 as proposed at the big head (HAIR_UNDER: no hair bands on the back of the head under a kerchief)",
+  "proof/faces.cap-beard.before-after": "rows oldsalt, diver, monger, skipper; left five columns rig 10.3 at E SE S SW W, right five rig 12.4 as proposed (BRIM_BEARD). Orrin Vale, like for like in his outfit, is renders/villagers/faces.cap-beard.before-after",
+  "proof/hoods.back.before-after": "rows ginny, nan, packer, mender, baker (every hood and kerchief build); left three columns rig 10.3 at NW N NE, right three rig 12.4 as proposed at the big head (HAIR_UNDER: no hair bands on the back of the head under a kerchief)",
   "proof/headSize.children-test": "rows boy, girl, paperboy; left 8 headings as proposed (big, x1.28), right 8 one step beyond (huge, x1.42). A test only: no preset or villager uses huge",
-  "proof/faces.nine-skins.fisher.before-after": "rows porcelain, fair, rose, olive, tan, bronze, umber, deep, ebony (the skins the creator offers) on the fisher; left three columns rig 10.3 at SE S SW, right three rig 12.3 at the big head",
+  "proof/faces.nine-skins.fisher.before-after": "rows porcelain, fair, rose, olive, tan, bronze, umber, deep, ebony (the skins the creator offers) on the fisher; left three columns rig 10.3 at SE S SW, right three rig 12.4 at the big head",
   "proof/hats.headSize.<size>": "one sheet per head size (regular, large, big, huge); rows every hat, hood and kerchief (watchcap, souwester, ballcap, kerchief, flatcap, hood, tophat, bowler, captain, sunhat, bucket, beret) on the fisher; 8 headings",
-  "proof/garments.stance.<stance>": "one sheet per stance (plain, easy, stooped, folded, hips); rows every garment (tee, longsleeve, workshirt, sweater, vest, apron, breton, hoodie, cardigan, peacoat, lifevest, singlet, overalls, oilskins, skirt, suit, tux, dress, gown, waders, coveralls, greatcoat, wetsuit, sundress, pinafore, trunks, briefs, swimsuit, bikini), on the fisher, or on ginny where the garment is marked fem; big head, bareheaded; 8 headings",
-  "proof/proposed.idle8.N": "rig 12.3 as proposed, ten builds a sheet in CAST order, idle f0, 8 headings (the AFTER of audit/idle8.N)"
+  "proof/garments.<headSize>.<stance>": "one sheet per head size (regular, large, big) and stance (plain, easy, stooped, folded, hips): fifteen sheets; rows every garment (tee, longsleeve, workshirt, sweater, vest, apron, breton, hoodie, cardigan, peacoat, lifevest, singlet, overalls, oilskins, skirt, suit, tux, dress, gown, waders, coveralls, greatcoat, wetsuit, sundress, pinafore, trunks, briefs, swimsuit, bikini), on the fisher, or on ginny where the garment is marked fem; bareheaded; 8 headings",
+  "proof/creator.styles-beards": "rows: hair styles fade, shoulder, receding, thin, then beards short, walrus, curtain; columns: fisher, skipper, deckboss, hand, each at SE, S, SW and N (from behind); bareheaded, big head",
+  "proof/creator.greying": "rows: blond, sand, black, brown, auburn, ginger, jet, chestnut, strawberry, ash; columns: fisher, skipper, deckboss, hand, each in the colour, its first grey (_g1) and mostly grey (_g2), facing S, bareheaded (the deck boss in a crop so the hair shows)",
+  "proof/creator.colours": "rows: the new colours chestnut, strawberry, ash; columns: fisher, skipper, deckboss, hand at SE, S, SW, N",
+  "proof/creator.hats.<option>": "one sheet per new hair style and beard; rows every hat, hood and kerchief (watchcap, souwester, ballcap, kerchief, flatcap, hood, tophat, bowler, captain, sunhat, bucket, beret) on the fisher; 8 headings; big head",
+  "proof/creator.hair-vs-hats": "rows: every 12.4 hair colour (chestnut, strawberry, ash, blond_g1, sand_g1, black_g1, brown_g1, auburn_g1, ginger_g1, jet_g1, chestnut_g1, strawberry_g1, ash_g1, blond_g2, sand_g2, black_g2, brown_g2, auburn_g2, ginger_g2, jet_g2, chestnut_g2, strawberry_g2, ash_g2); columns: a ball cap in each hat colour (oil, navy, rust, teal, char, oat, black, white, straw); the fisher in a crop, facing SE, big head",
+  "proof/proposed.idle8.N": "rig 12.4 as proposed, ten builds a sheet in CAST order, idle f0, 8 headings (the AFTER of audit/idle8.N)"
  },
  "silhouettes": {
   "measure": "idle f0 at SE, pivot on pivot; shared = pixels in both / pixels in either; alike when shared > 0.8; standAlone = builds alike to no other",
@@ -1694,626 +1506,40 @@
   }
  },
  "specks": {
-  "cleanUp": "OFF by default since 12.3: render() draws what the mesh and the ramps give, as the game shader does. render({ specks: true }) turns the two-pass clean-up on; nothing in this kit does",
+  "cleanUp": "DELETED in 12.4. The dots are fixed in the mesh (LONE: sn, b and material per face, numbers the bake already reads) and by one shading rule (LONE_TONE, data/shading.v12.json `lone`). render({ countSpecks: true }) only counts what is left; it changes no pixel",
   "counted": "every pixel the clean-up would flatten: the thirty as proposed, idle frame 0 at 8 headings (240 renders), as cell pixels [x, y] per heading",
-  "total": 1002,
-  "core": 376,
+  "total": 65,
+  "core": 14,
   "per": {
    "fisher": {
-    "total": 40,
-    "at": {
-     "N": [
-      [
-       37,
-       54
-      ],
-      [
-       38,
-       54
-      ],
-      [
-       41,
-       54
-      ],
-      [
-       42,
-       54
-      ],
-      [
-       45,
-       64
-      ],
-      [
-       45,
-       69
-      ]
-     ],
-     "NE": [
-      [
-       38,
-       54
-      ],
-      [
-       40,
-       55
-      ],
-      [
-       39,
-       67
-      ],
-      [
-       45,
-       71
-      ]
-     ],
-     "E": [
-      [
-       43,
-       65
-      ],
-      [
-       36,
-       70
-      ],
-      [
-       37,
-       72
-      ],
-      [
-       39,
-       73
-      ]
-     ],
-     "SE": [
-      [
-       42,
-       55
-      ],
-      [
-       32,
-       64
-      ],
-      [
-       42,
-       66
-      ],
-      [
-       37,
-       67
-      ],
-      [
-       46,
-       67
-      ],
-      [
-       36,
-       71
-      ],
-      [
-       41,
-       86
-      ],
-      [
-       35,
-       88
-      ]
-     ],
-     "S": [
-      [
-       36,
-       55
-      ],
-      [
-       47,
-       68
-      ],
-      [
-       35,
-       83
-      ]
-     ],
-     "SW": [
-      [
-       35,
-       55
-      ],
-      [
-       37,
-       55
-      ],
-      [
-       37,
-       66
-      ],
-      [
-       44,
-       66
-      ],
-      [
-       43,
-       89
-      ]
-     ],
-     "W": [
-      [
-       36,
-       66
-      ],
-      [
-       40,
-       73
-      ],
-      [
-       40,
-       81
-      ],
-      [
-       36,
-       85
-      ]
-     ],
-     "NW": [
-      [
-       41,
-       54
-      ],
-      [
-       46,
-       61
-      ],
-      [
-       40,
-       67
-      ],
-      [
-       35,
-       72
-      ],
-      [
-       41,
-       81
-      ],
-      [
-       34,
-       83
-      ]
-     ]
-    }
+    "total": 0,
+    "at": {}
    },
    "ginny": {
-    "total": 40,
-    "at": {
-     "N": [
-      [
-       38,
-       58
-      ],
-      [
-       43,
-       58
-      ],
-      [
-       45,
-       67
-      ],
-      [
-       33,
-       85
-      ],
-      [
-       34,
-       87
-      ],
-      [
-       37,
-       87
-      ]
-     ],
-     "NE": [
-      [
-       44,
-       54
-      ],
-      [
-       37,
-       68
-      ],
-      [
-       39,
-       69
-      ],
-      [
-       43,
-       69
-      ],
-      [
-       45,
-       71
-      ],
-      [
-       45,
-       74
-      ],
-      [
-       40,
-       84
-      ],
-      [
-       44,
-       89
-      ],
-      [
-       38,
-       54
-      ],
-      [
-       39,
-       55
-      ]
-     ],
-     "E": [
-      [
-       40,
-       75
-      ]
-     ],
-     "SE": [
-      [
-       43,
-       56
-      ],
-      [
-       44,
-       57
-      ],
-      [
-       40,
-       58
-      ],
-      [
-       34,
-       74
-      ],
-      [
-       37,
-       86
-      ],
-      [
-       39,
-       86
-      ],
-      [
-       42,
-       86
-      ],
-      [
-       35,
-       88
-      ]
-     ],
-     "S": [
-      [
-       39,
-       57
-      ],
-      [
-       41,
-       59
-      ],
-      [
-       42,
-       69
-      ]
-     ],
-     "SW": [
-      [
-       34,
-       56
-      ],
-      [
-       44,
-       73
-      ],
-      [
-       35,
-       83
-      ],
-      [
-       43,
-       90
-      ]
-     ],
-     "W": [
-      [
-       42,
-       71
-      ],
-      [
-       39,
-       74
-      ],
-      [
-       39,
-       91
-      ]
-     ],
-     "NW": [
-      [
-       46,
-       63
-      ],
-      [
-       44,
-       64
-      ],
-      [
-       37,
-       68
-      ],
-      [
-       35,
-       73
-      ],
-      [
-       40,
-       86
-      ]
-     ]
-    }
+    "total": 0,
+    "at": {}
    },
    "skipper": {
-    "total": 45,
+    "total": 2,
     "at": {
-     "N": [
-      [
-       33,
-       85
-      ],
-      [
-       37,
-       87
-      ],
-      [
-       35,
-       88
-      ]
-     ],
-     "NE": [
-      [
-       44,
-       54
-      ],
-      [
-       36,
-       68
-      ],
-      [
-       43,
-       69
-      ],
-      [
-       40,
-       84
-      ]
-     ],
      "E": [
       [
-       45,
-       52
-      ],
-      [
-       37,
-       58
-      ],
-      [
-       44,
-       59
-      ],
-      [
        44,
        69
-      ],
-      [
-       40,
-       70
-      ]
-     ],
-     "SE": [
-      [
-       45,
-       51
-      ],
-      [
-       36,
-       55
-      ],
-      [
-       46,
-       80
-      ],
-      [
-       37,
-       83
-      ],
-      [
-       41,
-       86
-      ],
-      [
-       34,
-       88
-      ]
-     ],
-     "S": [
-      [
-       35,
-       52
-      ],
-      [
-       43,
-       52
-      ],
-      [
-       38,
-       66
-      ],
-      [
-       35,
-       67
-      ],
-      [
-       44,
-       69
-      ],
-      [
-       45,
-       82
-      ]
-     ],
-     "SW": [
-      [
-       34,
-       50
-      ],
-      [
-       43,
-       54
-      ],
-      [
-       35,
-       58
-      ],
-      [
-       33,
-       63
-      ],
-      [
-       36,
-       80
-      ],
-      [
-       38,
-       83
-      ],
-      [
-       44,
-       89
       ]
      ],
      "W": [
       [
        35,
        55
-      ],
-      [
-       42,
-       58
-      ],
-      [
-       35,
-       59
-      ],
-      [
-       42,
-       70
-      ],
-      [
-       36,
-       83
-      ],
-      [
-       40,
-       89
-      ]
-     ],
-     "NW": [
-      [
-       35,
-       53
-      ],
-      [
-       34,
-       68
-      ],
-      [
-       43,
-       68
-      ],
-      [
-       37,
-       70
-      ],
-      [
-       40,
-       70
-      ],
-      [
-       40,
-       78
-      ],
-      [
-       40,
-       85
-      ],
-      [
-       45,
-       86
       ]
      ]
     }
    },
    "nan": {
-    "total": 34,
+    "total": 7,
     "at": {
-     "N": [
-      [
-       41,
-       58
-      ],
-      [
-       34,
-       69
-      ],
-      [
-       45,
-       69
-      ]
-     ],
-     "NE": [
-      [
-       46,
-       56
-      ],
-      [
-       42,
-       59
-      ],
-      [
-       47,
-       62
-      ],
-      [
-       41,
-       70
-      ],
-      [
-       36,
-       86
-      ],
-      [
-       43,
-       89
-      ],
-      [
-       45,
-       89
-      ]
-     ],
      "E": [
-      [
-       45,
-       86
-      ],
       [
        42,
        58
@@ -2327,58 +1553,10 @@
        58
       ]
      ],
-     "SE": [
-      [
-       33,
-       74
-      ],
-      [
-       36,
-       89
-      ]
-     ],
      "S": [
       [
-       39,
-       62
-      ],
-      [
-       37,
-       64
-      ],
-      [
        34,
-       69
-      ],
-      [
-       31,
        70
-      ],
-      [
-       45,
-       70
-      ],
-      [
-       34,
-       86
-      ],
-      [
-       42,
-       88
-      ],
-      [
-       45,
-       88
-      ]
-     ],
-     "SW": [
-      [
-       47,
-       74
-      ],
-      [
-       42,
-       90
       ]
      ],
      "W": [
@@ -2393,1098 +1571,76 @@
       [
        37,
        58
-      ]
-     ],
-     "NW": [
-      [
-       33,
-       55
-      ],
-      [
-       38,
-       58
-      ],
-      [
-       39,
-       58
-      ],
-      [
-       37,
-       59
-      ],
-      [
-       32,
-       62
       ]
      ]
     }
    },
    "deckboss": {
-    "total": 36,
+    "total": 2,
     "at": {
-     "N": [
-      [
-       38,
-       52
-      ],
-      [
-       32,
-       59
-      ],
-      [
-       35,
-       65
-      ],
-      [
-       37,
-       87
-      ],
-      [
-       34,
-       88
-      ]
-     ],
-     "NE": [
-      [
-       35,
-       51
-      ],
-      [
-       33,
-       52
-      ],
-      [
-       46,
-       63
-      ],
-      [
-       37,
-       65
-      ],
-      [
-       35,
-       85
-      ],
-      [
-       44,
-       87
-      ]
-     ],
-     "E": [
-      [
-       45,
-       59
-      ],
-      [
-       39,
-       88
-      ],
-      [
-       41,
-       88
-      ],
-      [
-       37,
-       89
-      ],
-      [
-       38,
-       91
-      ]
-     ],
-     "SE": [
-      [
-       45,
-       63
-      ],
-      [
-       42,
-       65
-      ],
-      [
-       41,
-       86
-      ],
-      [
-       37,
-       88
-      ]
-     ],
-     "S": [
-      [
-       35,
-       62
-      ],
-      [
-       40,
-       63
-      ]
-     ],
      "SW": [
       [
        30,
        58
       ],
       [
-       34,
-       63
-      ],
-      [
        42,
        65
-      ],
-      [
-       42,
-       66
-      ],
-      [
-       37,
-       84
-      ]
-     ],
-     "W": [
-      [
-       41,
-       82
-      ],
-      [
-       40,
-       91
-      ]
-     ],
-     "NW": [
-      [
-       45,
-       62
-      ],
-      [
-       34,
-       64
-      ],
-      [
-       42,
-       65
-      ],
-      [
-       37,
-       66
-      ],
-      [
-       40,
-       85
-      ],
-      [
-       45,
-       86
-      ],
-      [
-       36,
-       90
       ]
      ]
     }
    },
    "packer": {
-    "total": 43,
-    "at": {
-     "N": [
-      [
-       41,
-       57
-      ],
-      [
-       33,
-       71
-      ],
-      [
-       35,
-       81
-      ],
-      [
-       32,
-       85
-      ],
-      [
-       33,
-       87
-      ],
-      [
-       36,
-       87
-      ]
-     ],
-     "NE": [
-      [
-       43,
-       55
-      ],
-      [
-       39,
-       70
-      ],
-      [
-       42,
-       84
-      ],
-      [
-       45,
-       84
-      ]
-     ],
-     "E": [
-      [
-       36,
-       50
-      ],
-      [
-       36,
-       70
-      ],
-      [
-       37,
-       71
-      ],
-      [
-       39,
-       77
-      ],
-      [
-       45,
-       84
-      ],
-      [
-       40,
-       86
-      ]
-     ],
-     "SE": [
-      [
-       36,
-       55
-      ],
-      [
-       43,
-       57
-      ],
-      [
-       44,
-       62
-      ],
-      [
-       45,
-       67
-      ],
-      [
-       37,
-       71
-      ],
-      [
-       32,
-       75
-      ],
-      [
-       44,
-       83
-      ],
-      [
-       38,
-       86
-      ],
-      [
-       42,
-       86
-      ]
-     ],
-     "S": [
-      [
-       39,
-       57
-      ],
-      [
-       36,
-       63
-      ],
-      [
-       34,
-       84
-      ]
-     ],
-     "SW": [
-      [
-       41,
-       55
-      ],
-      [
-       34,
-       57
-      ],
-      [
-       37,
-       59
-      ],
-      [
-       44,
-       74
-      ],
-      [
-       35,
-       82
-      ],
-      [
-       44,
-       90
-      ]
-     ],
-     "W": [
-      [
-       42,
-       68
-      ],
-      [
-       40,
-       91
-      ]
-     ],
-     "NW": [
-      [
-       34,
-       53
-      ],
-      [
-       36,
-       54
-      ],
-      [
-       40,
-       57
-      ],
-      [
-       45,
-       65
-      ],
-      [
-       42,
-       69
-      ],
-      [
-       42,
-       81
-      ],
-      [
-       40,
-       85
-      ]
-     ]
-    }
+    "total": 0,
+    "at": {}
    },
    "cutter": {
-    "total": 34,
+    "total": 1,
     "at": {
-     "N": [
-      [
-       35,
-       70
-      ],
-      [
-       36,
-       70
-      ],
-      [
-       44,
-       70
-      ],
-      [
-       34,
-       86
-      ]
-     ],
-     "NE": [
-      [
-       38,
-       60
-      ],
-      [
-       40,
-       71
-      ],
-      [
-       38,
-       80
-      ],
-      [
-       41,
-       83
-      ],
-      [
-       36,
-       86
-      ],
-      [
-       40,
-       90
-      ]
-     ],
-     "E": [
-      [
-       40,
-       85
-      ],
-      [
-       37,
-       90
-      ]
-     ],
-     "SE": [
-      [
-       35,
-       63
-      ],
-      [
-       33,
-       64
-      ],
-      [
-       30,
-       66
-      ],
-      [
-       36,
-       70
-      ],
-      [
-       37,
-       85
-      ],
-      [
-       39,
-       85
-      ],
-      [
-       41,
-       86
-      ],
-      [
-       35,
-       88
-      ]
-     ],
      "S": [
-      [
-       39,
-       59
-      ],
-      [
-       37,
-       61
-      ],
-      [
-       35,
-       69
-      ],
       [
        36,
        82
-      ]
-     ],
-     "SW": [
-      [
-       42,
-       71
-      ],
-      [
-       43,
-       89
-      ]
-     ],
-     "W": [
-      [
-       44,
-       59
-      ],
-      [
-       40,
-       72
-      ],
-      [
-       36,
-       85
-      ],
-      [
-       38,
-       85
-      ],
-      [
-       42,
-       85
-      ]
-     ],
-     "NW": [
-      [
-       41,
-       60
-      ],
-      [
-       34,
-       83
-      ],
-      [
-       40,
-       85
       ]
      ]
     }
    },
    "hand": {
-    "total": 37,
+    "total": 1,
     "at": {
-     "N": [
-      [
-       41,
-       56
-      ],
-      [
-       35,
-       65
-      ],
-      [
-       46,
-       65
-      ],
-      [
-       37,
-       68
-      ],
-      [
-       40,
-       68
-      ]
-     ],
-     "NE": [
-      [
-       44,
-       53
-      ],
-      [
-       34,
-       63
-      ],
-      [
-       42,
-       68
-      ],
-      [
-       44,
-       71
-      ],
-      [
-       40,
-       82
-      ]
-     ],
-     "E": [
-      [
-       44,
-       52
-      ],
-      [
-       36,
-       60
-      ],
-      [
-       37,
-       68
-      ],
-      [
-       40,
-       74
-      ]
-     ],
      "SE": [
       [
-       37,
-       54
-      ],
-      [
-       43,
-       56
-      ],
-      [
        44,
        69
-      ],
-      [
-       43,
-       85
-      ],
-      [
-       41,
-       86
-      ],
-      [
-       35,
-       88
-      ]
-     ],
-     "S": [
-      [
-       42,
-       53
-      ],
-      [
-       39,
-       57
-      ],
-      [
-       36,
-       58
-      ],
-      [
-       39,
-       60
-      ],
-      [
-       33,
-       63
-      ]
-     ],
-     "SW": [
-      [
-       40,
-       52
-      ],
-      [
-       36,
-       58
-      ],
-      [
-       42,
-       68
-      ],
-      [
-       34,
-       69
-      ],
-      [
-       36,
-       85
-      ],
-      [
-       43,
-       89
-      ]
-     ],
-     "W": [
-      [
-       36,
-       52
-      ],
-      [
-       37,
-       68
-      ]
-     ],
-     "NW": [
-      [
-       46,
-       62
-      ],
-      [
-       45,
-       63
-      ],
-      [
-       37,
-       68
-      ],
-      [
-       37,
-       89
       ]
      ]
     }
    },
    "boy": {
-    "total": 33,
+    "total": 1,
     "at": {
-     "N": [
-      [
-       37,
-       66
-      ],
-      [
-       42,
-       66
-      ],
-      [
-       44,
-       76
-      ]
-     ],
-     "NE": [
-      [
-       35,
-       66
-      ],
-      [
-       44,
-       69
-      ],
-      [
-       41,
-       70
-      ],
-      [
-       44,
-       79
-      ],
-      [
-       40,
-       84
-      ],
-      [
-       41,
-       88
-      ]
-     ],
      "E": [
       [
-       40,
-       80
-      ],
-      [
        38,
        85
-      ],
-      [
-       40,
-       89
-      ]
-     ],
-     "SE": [
-      [
-       42,
-       67
-      ],
-      [
-       44,
-       67
-      ],
-      [
-       35,
-       79
-      ]
-     ],
-     "S": [
-      [
-       39,
-       66
-      ],
-      [
-       35,
-       67
-      ],
-      [
-       33,
-       76
-      ],
-      [
-       35,
-       76
-      ],
-      [
-       44,
-       76
-      ]
-     ],
-     "SW": [
-      [
-       35,
-       67
-      ],
-      [
-       37,
-       67
-      ],
-      [
-       44,
-       79
-      ]
-     ],
-     "W": [
-      [
-       38,
-       67
-      ],
-      [
-       39,
-       80
-      ],
-      [
-       42,
-       85
-      ],
-      [
-       41,
-       90
-      ]
-     ],
-     "NW": [
-      [
-       42,
-       66
-      ],
-      [
-       44,
-       66
-      ],
-      [
-       38,
-       70
-      ],
-      [
-       35,
-       79
-      ],
-      [
-       40,
-       85
-      ],
-      [
-       43,
-       87
       ]
      ]
     }
    },
    "girl": {
-    "total": 34,
-    "at": {
-     "N": [
-      [
-       35,
-       60
-      ],
-      [
-       45,
-       60
-      ],
-      [
-       35,
-       73
-      ],
-      [
-       45,
-       73
-      ],
-      [
-       34,
-       77
-      ]
-     ],
-     "NE": [
-      [
-       44,
-       62
-      ],
-      [
-       38,
-       77
-      ]
-     ],
-     "E": [
-      [
-       40,
-       63
-      ],
-      [
-       42,
-       68
-      ],
-      [
-       36,
-       69
-      ],
-      [
-       41,
-       71
-      ],
-      [
-       40,
-       80
-      ]
-     ],
-     "SE": [
-      [
-       37,
-       63
-      ],
-      [
-       43,
-       66
-      ],
-      [
-       36,
-       69
-      ],
-      [
-       41,
-       69
-      ],
-      [
-       37,
-       71
-      ],
-      [
-       36,
-       79
-      ]
-     ],
-     "S": [
-      [
-       34,
-       61
-      ],
-      [
-       39,
-       67
-      ],
-      [
-       41,
-       68
-      ],
-      [
-       39,
-       69
-      ],
-      [
-       43,
-       69
-      ],
-      [
-       33,
-       71
-      ],
-      [
-       42,
-       88
-      ]
-     ],
-     "SW": [
-      [
-       45,
-       72
-      ],
-      [
-       39,
-       78
-      ]
-     ],
-     "W": [
-      [
-       37,
-       67
-      ],
-      [
-       42,
-       75
-      ],
-      [
-       40,
-       80
-      ],
-      [
-       40,
-       85
-      ],
-      [
-       36,
-       87
-      ]
-     ],
-     "NW": [
-      [
-       46,
-       70
-      ],
-      [
-       39,
-       78
-      ]
-     ]
-    }
+    "total": 0,
+    "at": {}
    },
    "harbourmaster": {
-    "total": 33,
+    "total": 4,
     "at": {
-     "N": [
-      [
-       37,
-       84
-      ],
-      [
-       37,
-       87
-      ]
-     ],
-     "NE": [
-      [
-       38,
-       49
-      ],
-      [
-       45,
-       49
-      ]
-     ],
-     "E": [
-      [
-       41,
-       88
-      ]
-     ],
      "SE": [
-      [
-       37,
-       50
-      ],
-      [
-       40,
-       52
-      ],
       [
        45,
        54
-      ],
-      [
-       43,
-       56
-      ],
-      [
-       44,
-       57
-      ],
-      [
-       35,
-       68
-      ],
-      [
-       41,
-       86
-      ],
-      [
-       34,
-       88
-      ],
-      [
-       37,
-       88
       ]
      ],
      "S": [
-      [
-       29,
-       57
-      ],
       [
        42,
        60
@@ -3492,184 +1648,26 @@
       [
        41,
        62
-      ],
-      [
-       34,
-       66
-      ],
-      [
-       45,
-       66
-      ],
-      [
-       37,
-       86
       ]
      ],
      "SW": [
       [
        34,
        54
-      ],
-      [
-       43,
-       68
-      ],
-      [
-       35,
-       84
-      ],
-      [
-       39,
-       88
-      ],
-      [
-       44,
-       89
-      ]
-     ],
-     "W": [
-      [
-       41,
-       50
-      ],
-      [
-       37,
-       53
-      ],
-      [
-       36,
-       88
-      ]
-     ],
-     "NW": [
-      [
-       34,
-       49
-      ],
-      [
-       41,
-       49
-      ],
-      [
-       42,
-       84
-      ],
-      [
-       40,
-       85
-      ],
-      [
-       34,
-       86
       ]
      ]
     }
    },
    "lightkeeper": {
-    "total": 35,
+    "total": 3,
     "at": {
-     "N": [
-      [
-       42,
-       57
-      ]
-     ],
-     "NE": [
-      [
-       46,
-       50
-      ],
-      [
-       44,
-       53
-      ],
-      [
-       38,
-       56
-      ],
-      [
-       37,
-       82
-      ],
-      [
-       40,
-       82
-      ],
-      [
-       36,
-       86
-      ],
-      [
-       41,
-       86
-      ],
-      [
-       43,
-       86
-      ],
-      [
-       38,
-       87
-      ],
-      [
-       44,
-       89
-      ]
-     ],
      "E": [
-      [
-       36,
-       49
-      ],
-      [
-       41,
-       55
-      ],
-      [
-       43,
-       83
-      ],
       [
        44,
        52
       ]
      ],
-     "SE": [
-      [
-       40,
-       54
-      ],
-      [
-       38,
-       55
-      ],
-      [
-       35,
-       88
-      ]
-     ],
      "S": [
-      [
-       39,
-       58
-      ],
-      [
-       42,
-       59
-      ],
-      [
-       38,
-       60
-      ],
-      [
-       46,
-       69
-      ],
-      [
-       35,
-       85
-      ],
       [
        43,
        53
@@ -3677,410 +1675,56 @@
      ],
      "SW": [
       [
-       43,
-       89
-      ],
-      [
        34,
        51
-      ]
-     ],
-     "W": [
-      [
-       43,
-       49
-      ],
-      [
-       38,
-       55
-      ],
-      [
-       40,
-       83
-      ]
-     ],
-     "NW": [
-      [
-       35,
-       53
-      ],
-      [
-       41,
-       56
-      ],
-      [
-       40,
-       83
-      ],
-      [
-       40,
-       86
-      ],
-      [
-       44,
-       87
-      ],
-      [
-       38,
-       89
       ]
      ]
     }
    },
    "ferry": {
-    "total": 31,
+    "total": 1,
     "at": {
-     "N": [
-      [
-       44,
-       52
-      ],
-      [
-       44,
-       66
-      ],
-      [
-       34,
-       84
-      ],
-      [
-       37,
-       84
-      ],
-      [
-       35,
-       88
-      ]
-     ],
-     "NE": [
-      [
-       36,
-       86
-      ],
-      [
-       38,
-       86
-      ],
-      [
-       44,
-       87
-      ]
-     ],
-     "E": [
-      [
-       44,
-       50
-      ],
-      [
-       36,
-       52
-      ],
-      [
-       45,
-       60
-      ],
-      [
-       41,
-       88
-      ],
-      [
-       37,
-       90
-      ]
-     ],
-     "SE": [
-      [
-       35,
-       50
-      ],
-      [
-       44,
-       63
-      ],
-      [
-       43,
-       67
-      ],
-      [
-       41,
-       86
-      ]
-     ],
-     "S": [
-      [
-       39,
-       55
-      ],
-      [
-       44,
-       68
-      ],
-      [
-       37,
-       86
-      ]
-     ],
-     "SW": [
-      [
-       42,
-       51
-      ],
-      [
-       34,
-       63
-      ],
-      [
-       35,
-       84
-      ],
-      [
-       41,
-       89
-      ]
-     ],
      "W": [
       [
-       35,
-       50
-      ],
-      [
-       45,
-       50
-      ],
-      [
        36,
        68
-      ],
-      [
-       36,
-       88
-      ]
-     ],
-     "NW": [
-      [
-       38,
-       52
-      ],
-      [
-       34,
-       60
-      ],
-      [
-       37,
-       86
       ]
      ]
     }
    },
    "monger": {
-    "total": 35,
+    "total": 3,
     "at": {
-     "N": [
-      [
-       32,
-       65
-      ],
-      [
-       46,
-       67
-      ],
-      [
-       36,
-       68
-      ],
-      [
-       32,
-       85
-      ],
-      [
-       33,
-       87
-      ],
-      [
-       37,
-       87
-      ]
-     ],
      "NE": [
-      [
-       44,
-       54
-      ],
       [
        48,
        65
-      ],
-      [
-       38,
-       79
-      ],
-      [
-       45,
-       89
-      ]
-     ],
-     "E": [
-      [
-       45,
-       60
-      ],
-      [
-       43,
-       85
       ]
      ],
      "SE": [
       [
-       41,
-       51
-      ],
-      [
-       45,
-       54
-      ],
-      [
-       43,
-       82
-      ],
-      [
        39,
        83
-      ],
-      [
-       36,
-       85
-      ],
-      [
-       42,
-       86
-      ],
-      [
-       34,
-       88
-      ]
-     ],
-     "S": [
-      [
-       35,
-       49
-      ],
-      [
-       36,
-       50
-      ],
-      [
-       45,
-       85
       ]
      ],
      "SW": [
       [
-       36,
-       50
-      ],
-      [
-       37,
-       50
-      ],
-      [
        34,
        54
-      ],
-      [
-       32,
-       58
-      ],
-      [
-       46,
-       72
-      ],
-      [
-       38,
-       86
-      ],
-      [
-       40,
-       86
-      ],
-      [
-       44,
-       90
-      ]
-     ],
-     "W": [
-      [
-       35,
-       49
-      ],
-      [
-       39,
-       80
-      ]
-     ],
-     "NW": [
-      [
-       37,
-       49
-      ],
-      [
-       36,
-       51
-      ],
-      [
-       43,
-       67
       ]
      ]
     }
    },
    "mender": {
-    "total": 33,
+    "total": 9,
     "at": {
-     "N": [
-      [
-       34,
-       68
-      ]
-     ],
      "NE": [
-      [
-       46,
-       62
-      ],
-      [
-       47,
-       63
-      ],
-      [
-       42,
-       64
-      ],
-      [
-       36,
-       86
-      ],
       [
        44,
        56
       ]
      ],
      "E": [
-      [
-       36,
-       52
-      ],
-      [
-       45,
-       60
-      ],
-      [
-       47,
-       63
-      ],
-      [
-       46,
-       66
-      ],
       [
        45,
        55
@@ -4090,29 +1734,7 @@
        57
       ]
      ],
-     "SE": [
-      [
-       37,
-       57
-      ],
-      [
-       45,
-       67
-      ],
-      [
-       38,
-       89
-      ]
-     ],
      "S": [
-      [
-       39,
-       59
-      ],
-      [
-       45,
-       88
-      ],
       [
        36,
        56
@@ -4124,31 +1746,11 @@
      ],
      "SW": [
       [
-       33,
-       67
-      ],
-      [
        36,
        68
-      ],
-      [
-       42,
-       90
       ]
      ],
      "W": [
-      [
-       43,
-       52
-      ],
-      [
-       34,
-       60
-      ],
-      [
-       32,
-       63
-      ],
       [
        34,
        55
@@ -4160,824 +1762,86 @@
       [
        38,
        57
-      ]
-     ],
-     "NW": [
-      [
-       35,
-       56
-      ],
-      [
-       44,
-       58
-      ],
-      [
-       33,
-       62
-      ],
-      [
-       43,
-       87
-      ],
-      [
-       37,
-       90
       ]
      ]
     }
    },
    "boatwright": {
-    "total": 29,
-    "at": {
-     "N": [
-      [
-       35,
-       57
-      ],
-      [
-       37,
-       84
-      ],
-      [
-       37,
-       87
-      ]
-     ],
-     "NE": [
-      [
-       34,
-       55
-      ],
-      [
-       36,
-       56
-      ],
-      [
-       47,
-       60
-      ],
-      [
-       38,
-       69
-      ],
-      [
-       41,
-       87
-      ],
-      [
-       44,
-       87
-      ]
-     ],
-     "E": [
-      [
-       36,
-       69
-      ],
-      [
-       38,
-       87
-      ]
-     ],
-     "SE": [
-      [
-       44,
-       56
-      ],
-      [
-       41,
-       69
-      ],
-      [
-       41,
-       86
-      ]
-     ],
-     "S": [
-      [
-       39,
-       54
-      ],
-      [
-       45,
-       68
-      ],
-      [
-       34,
-       86
-      ],
-      [
-       37,
-       86
-      ],
-      [
-       42,
-       87
-      ],
-      [
-       45,
-       87
-      ]
-     ],
-     "SW": [
-      [
-       35,
-       56
-      ],
-      [
-       40,
-       70
-      ],
-      [
-       35,
-       84
-      ],
-      [
-       39,
-       88
-      ],
-      [
-       41,
-       89
-      ]
-     ],
-     "W": [
-      [
-       36,
-       88
-      ]
-     ],
-     "NW": [
-      [
-       31,
-       64
-      ],
-      [
-       44,
-       83
-      ],
-      [
-       45,
-       86
-      ]
-     ]
-    }
+    "total": 0,
+    "at": {}
    },
    "postie": {
-    "total": 32,
+    "total": 4,
     "at": {
-     "N": [
-      [
-       39,
-       57
-      ],
-      [
-       42,
-       57
-      ]
-     ],
-     "NE": [
-      [
-       45,
-       52
-      ],
-      [
-       41,
-       58
-      ],
-      [
-       46,
-       74
-      ]
-     ],
-     "E": [
-      [
-       44,
-       61
-      ],
-      [
-       39,
-       76
-      ],
-      [
-       45,
-       85
-      ]
-     ],
      "SE": [
-      [
-       39,
-       53
-      ],
-      [
-       41,
-       54
-      ],
       [
        38,
        56
       ],
       [
-       43,
-       56
-      ],
-      [
        39,
        58
-      ],
-      [
-       43,
-       59
-      ],
-      [
-       44,
-       59
-      ],
-      [
-       33,
-       74
-      ],
-      [
-       35,
-       88
-      ]
-     ],
-     "S": [
-      [
-       39,
-       57
-      ],
-      [
-       35,
-       87
-      ],
-      [
-       37,
-       87
       ]
      ],
      "SW": [
       [
-       36,
-       53
-      ],
-      [
-       42,
-       53
-      ],
-      [
-       35,
-       58
-      ],
-      [
-       33,
-       59
-      ],
-      [
-       42,
-       90
-      ]
-     ],
-     "W": [
-      [
-       41,
-       52
-      ],
-      [
-       40,
-       57
-      ],
-      [
-       36,
-       58
+       37,
+       87
       ]
      ],
      "NW": [
       [
        43,
        50
-      ],
-      [
-       42,
-       56
-      ],
-      [
-       35,
-       68
-      ],
-      [
-       35,
-       74
       ]
      ]
     }
    },
    "grocer": {
-    "total": 19,
-    "at": {
-     "N": [
-      [
-       45,
-       50
-      ],
-      [
-       46,
-       72
-      ],
-      [
-       48,
-       72
-      ],
-      [
-       35,
-       88
-      ]
-     ],
-     "NE": [
-      [
-       32,
-       68
-      ],
-      [
-       43,
-       75
-      ]
-     ],
-     "E": [
-      [
-       39,
-       88
-      ]
-     ],
-     "SE": [
-      [
-       45,
-       58
-      ],
-      [
-       31,
-       72
-      ],
-      [
-       45,
-       85
-      ],
-      [
-       41,
-       86
-      ],
-      [
-       34,
-       88
-      ]
-     ],
-     "S": [
-      [
-       34,
-       55
-      ],
-      [
-       31,
-       68
-      ],
-      [
-       42,
-       87
-      ]
-     ],
-     "SW": [
-      [
-       48,
-       72
-      ]
-     ],
-     "W": [
-      [
-       36,
-       88
-      ]
-     ],
-     "NW": [
-      [
-       36,
-       75
-      ],
-      [
-       37,
-       86
-      ]
-     ]
-    }
+    "total": 0,
+    "at": {}
    },
    "diver": {
-    "total": 34,
+    "total": 1,
     "at": {
-     "N": [
-      [
-       38,
-       70
-      ],
-      [
-       46,
-       72
-      ],
-      [
-       33,
-       85
-      ],
-      [
-       34,
-       87
-      ],
-      [
-       37,
-       87
-      ],
-      [
-       43,
-       91
-      ]
-     ],
      "NE": [
       [
        44,
-       75
-      ],
-      [
-       40,
-       84
-      ],
-      [
-       44,
        85
-      ],
-      [
-       44,
-       89
-      ]
-     ],
-     "E": [
-      [
-       42,
-       86
-      ]
-     ],
-     "SE": [
-      [
-       37,
-       56
-      ],
-      [
-       43,
-       58
-      ],
-      [
-       43,
-       83
-      ],
-      [
-       42,
-       86
-      ],
-      [
-       38,
-       87
-      ],
-      [
-       35,
-       88
-      ]
-     ],
-     "S": [
-      [
-       39,
-       59
-      ],
-      [
-       40,
-       70
-      ],
-      [
-       32,
-       71
-      ],
-      [
-       35,
-       85
-      ],
-      [
-       37,
-       85
-      ],
-      [
-       42,
-       86
-      ]
-     ],
-     "SW": [
-      [
-       35,
-       83
-      ],
-      [
-       41,
-       87
-      ],
-      [
-       43,
-       90
-      ]
-     ],
-     "W": [
-      [
-       35,
-       54
-      ],
-      [
-       40,
-       75
-      ],
-      [
-       35,
-       86
-      ]
-     ],
-     "NW": [
-      [
-       40,
-       58
-      ],
-      [
-       36,
-       61
-      ],
-      [
-       42,
-       69
-      ],
-      [
-       40,
-       86
-      ],
-      [
-       37,
-       89
       ]
      ]
     }
    },
    "lobsterman": {
-    "total": 49,
+    "total": 4,
     "at": {
      "N": [
       [
-       36,
-       53
-      ],
-      [
-       42,
-       53
-      ],
-      [
-       43,
-       53
-      ],
-      [
-       34,
-       58
-      ],
-      [
-       45,
-       58
-      ],
-      [
-       48,
-       58
-      ],
-      [
        48,
        60
-      ],
-      [
-       45,
-       86
-      ],
-      [
-       37,
-       87
-      ]
-     ],
-     "NE": [
-      [
-       35,
-       52
-      ],
-      [
-       38,
-       53
-      ],
-      [
-       48,
-       63
-      ],
-      [
-       45,
-       78
-      ],
-      [
-       40,
-       84
-      ],
-      [
-       42,
-       90
-      ]
-     ],
-     "E": [
-      [
-       40,
-       66
-      ],
-      [
-       41,
-       80
       ]
      ],
      "SE": [
       [
-       37,
-       47
-      ],
-      [
-       48,
-       58
-      ],
-      [
-       41,
-       65
-      ],
-      [
        35,
        66
       ],
       [
-       46,
-       77
-      ],
-      [
-       44,
-       78
-      ],
-      [
        37,
        79
-      ],
-      [
-       41,
-       86
-      ],
-      [
-       35,
-       88
-      ]
-     ],
-     "S": [
-      [
-       43,
-       46
-      ],
-      [
-       37,
-       47
-      ],
-      [
-       41,
-       47
-      ],
-      [
-       36,
-       53
-      ],
-      [
-       43,
-       65
-      ]
-     ],
-     "SW": [
-      [
-       35,
-       59
-      ],
-      [
-       38,
-       61
-      ],
-      [
-       38,
-       65
-      ],
-      [
-       34,
-       77
-      ],
-      [
-       37,
-       77
-      ],
-      [
-       43,
-       89
-      ]
-     ],
-     "W": [
-      [
-       37,
-       46
-      ],
-      [
-       36,
-       57
-      ],
-      [
-       35,
-       80
       ]
      ],
      "NW": [
       [
-       37,
-       47
-      ],
-      [
-       42,
-       52
-      ],
-      [
-       44,
-       52
-      ],
-      [
-       41,
-       53
-      ],
-      [
        44,
        55
-      ],
-      [
-       36,
-       65
-      ],
-      [
-       39,
-       75
-      ],
-      [
-       33,
-       77
-      ],
-      [
-       40,
-       85
       ]
      ]
     }
    },
    "cafe": {
-    "total": 35,
+    "total": 6,
     "at": {
-     "N": [
-      [
-       44,
-       69
-      ]
-     ],
-     "NE": [
-      [
-       43,
-       53
-      ],
-      [
-       35,
-       65
-      ],
-      [
-       43,
-       67
-      ],
-      [
-       35,
-       85
-      ],
-      [
-       37,
-       86
-      ],
-      [
-       42,
-       89
-      ]
-     ],
      "E": [
       [
        44,
@@ -4986,561 +1850,72 @@
       [
        41,
        65
-      ],
-      [
-       45,
-       85
-      ],
-      [
-       38,
-       88
       ]
      ],
      "SE": [
       [
-       35,
-       52
-      ],
-      [
        45,
        59
       ],
       [
-       46,
-       60
-      ],
-      [
        34,
        68
-      ],
-      [
-       47,
-       78
-      ],
-      [
-       38,
-       89
-      ]
-     ],
-     "S": [
-      [
-       34,
-       50
-      ],
-      [
-       44,
-       50
-      ],
-      [
-       39,
-       56
-      ],
-      [
-       37,
-       86
-      ],
-      [
-       34,
-       87
-      ],
-      [
-       46,
-       87
-      ],
-      [
-       43,
-       88
       ]
      ],
      "SW": [
       [
-       44,
-       52
-      ],
-      [
        34,
        59
-      ],
-      [
-       34,
-       64
-      ],
-      [
-       43,
-       70
-      ],
-      [
-       44,
-       90
       ]
      ],
      "W": [
       [
        38,
        65
-      ],
-      [
-       42,
-       85
-      ]
-     ],
-     "NW": [
-      [
-       36,
-       67
-      ],
-      [
-       41,
-       85
-      ],
-      [
-       45,
-       86
-      ],
-      [
-       43,
-       87
       ]
      ]
     }
    },
    "swimmer": {
-    "total": 35,
+    "total": 2,
     "at": {
-     "N": [
-      [
-       35,
-       71
-      ],
-      [
-       34,
-       85
-      ],
-      [
-       41,
-       91
-      ]
-     ],
-     "NE": [
-      [
-       44,
-       54
-      ],
-      [
-       33,
-       63
-      ],
-      [
-       36,
-       67
-      ],
-      [
-       42,
-       69
-      ],
-      [
-       45,
-       73
-      ],
-      [
-       40,
-       76
-      ],
-      [
-       40,
-       83
-      ],
-      [
-       37,
-       86
-      ],
-      [
-       37,
-       88
-      ]
-     ],
-     "E": [
-      [
-       39,
-       85
-      ],
-      [
-       37,
-       89
-      ]
-     ],
-     "SE": [
-      [
-       43,
-       52
-      ],
-      [
-       37,
-       54
-      ],
-      [
-       43,
-       56
-      ],
-      [
-       42,
-       68
-      ],
-      [
-       40,
-       69
-      ],
-      [
-       35,
-       73
-      ],
-      [
-       36,
-       87
-      ],
-      [
-       41,
-       88
-      ],
-      [
-       44,
-       89
-      ]
-     ],
-     "S": [
-      [
-       39,
-       57
-      ],
-      [
-       35,
-       68
-      ]
-     ],
      "SW": [
       [
-       46,
-       65
-      ],
-      [
-       41,
-       69
-      ],
-      [
        36,
        83
-      ],
-      [
-       37,
-       89
-      ],
-      [
-       43,
-       89
-      ]
-     ],
-     "W": [
-      [
-       35,
-       86
       ]
      ],
      "NW": [
       [
-       39,
-       68
-      ],
-      [
-       36,
-       73
-      ],
-      [
        37,
        75
-      ],
-      [
-       40,
-       85
       ]
      ]
     }
    },
    "oldsalt": {
-    "total": 30,
+    "total": 2,
     "at": {
-     "N": [
-      [
-       32,
-       71
-      ],
-      [
-       34,
-       71
-      ],
-      [
-       35,
-       88
-      ]
-     ],
-     "NE": [
-      [
-       42,
-       54
-      ]
-     ],
-     "E": [
-      [
-       42,
-       53
-      ],
-      [
-       36,
-       58
-      ]
-     ],
      "SE": [
       [
-       42,
-       55
-      ],
-      [
        46,
        58
-      ],
-      [
-       45,
-       61
-      ],
-      [
-       43,
-       64
-      ],
-      [
-       33,
-       71
-      ],
-      [
-       41,
-       86
-      ],
-      [
-       39,
-       87
-      ]
-     ],
-     "S": [
-      [
-       44,
-       54
-      ],
-      [
-       46,
-       67
-      ],
-      [
-       35,
-       86
-      ],
-      [
-       37,
-       86
-      ],
-      [
-       42,
-       87
-      ],
-      [
-       44,
-       87
       ]
      ],
      "SW": [
       [
-       36,
-       55
-      ],
-      [
        32,
        58
-      ],
-      [
-       36,
-       64
-      ],
-      [
-       39,
-       88
-      ]
-     ],
-     "W": [
-      [
-       35,
-       52
-      ],
-      [
-       43,
-       58
-      ],
-      [
-       42,
-       73
-      ]
-     ],
-     "NW": [
-      [
-       46,
-       68
-      ],
-      [
-       37,
-       74
-      ],
-      [
-       40,
-       83
-      ],
-      [
-       40,
-       85
       ]
      ]
     }
    },
    "lifeguard": {
-    "total": 28,
-    "at": {
-     "N": [
-      [
-       42,
-       56
-      ],
-      [
-       35,
-       88
-      ],
-      [
-       43,
-       91
-      ]
-     ],
-     "NE": [
-      [
-       35,
-       64
-      ],
-      [
-       41,
-       66
-      ],
-      [
-       40,
-       68
-      ],
-      [
-       40,
-       84
-      ],
-      [
-       44,
-       91
-      ],
-      [
-       40,
-       92
-      ]
-     ],
-     "E": [
-      [
-       43,
-       52
-      ],
-      [
-       39,
-       69
-      ],
-      [
-       43,
-       87
-      ],
-      [
-       37,
-       92
-      ]
-     ],
-     "SE": [
-      [
-       44,
-       54
-      ],
-      [
-       44,
-       65
-      ],
-      [
-       36,
-       68
-      ],
-      [
-       41,
-       86
-      ],
-      [
-       35,
-       88
-      ]
-     ],
-     "S": [
-      [
-       39,
-       54
-      ],
-      [
-       37,
-       87
-      ]
-     ],
-     "SW": [
-      [
-       35,
-       64
-      ],
-      [
-       39,
-       85
-      ]
-     ],
-     "W": [
-      [
-       36,
-       52
-      ],
-      [
-       40,
-       90
-      ]
-     ],
-     "NW": [
-      [
-       41,
-       55
-      ],
-      [
-       44,
-       64
-      ],
-      [
-       38,
-       66
-      ],
-      [
-       40,
-       85
-      ]
-     ]
-    }
+    "total": 0,
+    "at": {}
    },
    "painter": {
-    "total": 45,
+    "total": 5,
     "at": {
      "N": [
       [
@@ -5550,530 +1925,53 @@
       [
        46,
        61
-      ],
-      [
-       34,
-       69
-      ],
-      [
-       47,
-       69
       ]
      ],
      "NE": [
       [
-       39,
-       54
-      ],
-      [
        35,
        56
-      ],
-      [
-       43,
-       60
-      ],
-      [
-       33,
-       61
-      ],
-      [
-       43,
-       63
-      ],
-      [
-       42,
-       65
-      ],
-      [
-       42,
-       66
-      ],
-      [
-       36,
-       67
-      ],
-      [
-       44,
-       72
-      ],
-      [
-       40,
-       82
-      ],
-      [
-       36,
-       85
-      ],
-      [
-       38,
-       86
-      ]
-     ],
-     "E": [
-      [
-       39,
-       71
-      ],
-      [
-       39,
-       87
       ]
      ],
      "SE": [
       [
-       43,
-       53
-      ],
-      [
-       32,
-       64
-      ],
-      [
        37,
        71
-      ],
-      [
-       46,
-       79
-      ],
-      [
-       39,
-       87
-      ],
-      [
-       35,
-       88
       ]
      ],
      "S": [
       [
-       39,
-       54
-      ],
-      [
-       33,
-       62
-      ],
-      [
-       33,
-       65
-      ],
-      [
        33,
        66
-      ],
-      [
-       44,
-       66
-      ],
-      [
-       42,
-       87
-      ]
-     ],
-     "SW": [
-      [
-       41,
-       51
-      ],
-      [
-       34,
-       68
-      ],
-      [
-       42,
-       70
-      ],
-      [
-       36,
-       83
-      ],
-      [
-       40,
-       89
-      ],
-      [
-       43,
-       89
-      ]
-     ],
-     "W": [
-      [
-       40,
-       72
-      ],
-      [
-       33,
-       79
-      ]
-     ],
-     "NW": [
-      [
-       37,
-       59
-      ],
-      [
-       38,
-       63
-      ],
-      [
-       38,
-       64
-      ],
-      [
-       44,
-       64
-      ],
-      [
-       39,
-       67
-      ],
-      [
-       36,
-       69
-      ],
-      [
-       36,
-       71
       ]
      ]
     }
    },
    "coastguard": {
-    "total": 31,
+    "total": 2,
     "at": {
-     "N": [
-      [
-       44,
-       68
-      ]
-     ],
      "NE": [
       [
        37,
        58
-      ],
-      [
-       35,
-       65
-      ],
-      [
-       36,
-       67
-      ],
-      [
-       39,
-       69
-      ],
-      [
-       36,
-       86
-      ],
-      [
-       41,
-       87
-      ],
-      [
-       43,
-       87
-      ],
-      [
-       40,
-       90
-      ]
-     ],
-     "E": [
-      [
-       36,
-       68
-      ]
-     ],
-     "SE": [
-      [
-       38,
-       52
-      ],
-      [
-       43,
-       67
-      ],
-      [
-       36,
-       69
-      ],
-      [
-       39,
-       87
-      ]
-     ],
-     "S": [
-      [
-       39,
-       56
-      ],
-      [
-       35,
-       86
-      ],
-      [
-       42,
-       87
-      ],
-      [
-       44,
-       87
-      ]
-     ],
-     "SW": [
-      [
-       41,
-       52
-      ],
-      [
-       37,
-       85
-      ]
-     ],
-     "W": [
-      [
-       40,
-       75
-      ],
-      [
-       39,
-       87
       ]
      ],
      "NW": [
       [
        42,
        58
-      ],
-      [
-       46,
-       62
-      ],
-      [
-       44,
-       65
-      ],
-      [
-       43,
-       67
-      ],
-      [
-       40,
-       84
-      ],
-      [
-       34,
-       86
-      ],
-      [
-       37,
-       86
-      ],
-      [
-       40,
-       86
-      ],
-      [
-       44,
-       87
       ]
      ]
     }
    },
    "mechanic": {
-    "total": 29,
-    "at": {
-     "N": [
-      [
-       44,
-       69
-      ],
-      [
-       35,
-       88
-      ]
-     ],
-     "NE": [
-      [
-       37,
-       69
-      ],
-      [
-       36,
-       86
-      ],
-      [
-       38,
-       86
-      ]
-     ],
-     "E": [
-      [
-       42,
-       87
-      ],
-      [
-       40,
-       88
-      ]
-     ],
-     "SE": [
-      [
-       42,
-       84
-      ],
-      [
-       41,
-       86
-      ],
-      [
-       36,
-       87
-      ],
-      [
-       39,
-       87
-      ],
-      [
-       34,
-       88
-      ]
-     ],
-     "S": [
-      [
-       34,
-       52
-      ],
-      [
-       44,
-       52
-      ],
-      [
-       39,
-       56
-      ],
-      [
-       34,
-       68
-      ],
-      [
-       45,
-       68
-      ]
-     ],
-     "SW": [
-      [
-       37,
-       84
-      ],
-      [
-       40,
-       88
-      ],
-      [
-       42,
-       88
-      ],
-      [
-       44,
-       89
-      ]
-     ],
-     "W": [
-      [
-       36,
-       70
-      ],
-      [
-       37,
-       88
-      ]
-     ],
-     "NW": [
-      [
-       35,
-       54
-      ],
-      [
-       42,
-       69
-      ],
-      [
-       40,
-       83
-      ],
-      [
-       43,
-       83
-      ],
-      [
-       40,
-       85
-      ],
-      [
-       45,
-       86
-      ]
-     ]
-    }
+    "total": 0,
+    "at": {}
    },
    "baker": {
-    "total": 22,
+    "total": 3,
     "at": {
-     "N": [
-      [
-       39,
-       56
-      ],
-      [
-       34,
-       66
-      ],
-      [
-       45,
-       66
-      ]
-     ],
-     "NE": [
-      [
-       44,
-       53
-      ],
-      [
-       36,
-       86
-      ]
-     ],
-     "E": [
-      [
-       35,
-       49
-      ],
-      [
-       38,
-       69
-      ]
-     ],
-     "SE": [
-      [
-       45,
-       55
-      ]
-     ],
      "S": [
-      [
-       39,
-       56
-      ],
-      [
-       47,
-       62
-      ],
       [
        33,
        64
@@ -6081,254 +1979,490 @@
       [
        46,
        64
-      ],
-      [
-       34,
-       67
-      ],
-      [
-       45,
-       67
-      ],
-      [
-       37,
-       87
-      ],
-      [
-       45,
-       88
       ]
      ],
      "SW": [
       [
-       42,
-       54
-      ],
-      [
        37,
        63
-      ]
-     ],
-     "W": [
-      [
-       44,
-       49
-      ],
-      [
-       41,
-       86
-      ]
-     ],
-     "NW": [
-      [
-       44,
-       84
-      ],
-      [
-       44,
-       87
       ]
      ]
     }
    },
    "tourist": {
-    "total": 16,
+    "total": 2,
     "at": {
-     "N": [
-      [
-       35,
-       66
-      ],
-      [
-       44,
-       66
-      ],
-      [
-       46,
-       66
-      ],
-      [
-       47,
-       70
-      ]
-     ],
-     "NE": [
-      [
-       36,
-       86
-      ],
-      [
-       40,
-       90
-      ]
-     ],
-     "S": [
-      [
-       39,
-       56
-      ],
-      [
-       35,
-       66
-      ],
-      [
-       44,
-       66
-      ],
-      [
-       32,
-       70
-      ],
-      [
-       32,
-       72
-      ]
-     ],
      "W": [
-      [
-       37,
-       54
-      ],
       [
        38,
        54
-      ],
-      [
-       42,
-       86
       ]
      ],
      "NW": [
       [
-       35,
-       59
-      ],
-      [
-       40,
-       86
+       34,
+       69
       ]
      ]
     }
    },
    "paperboy": {
-    "total": 25,
-    "at": {
-     "NE": [
-      [
-       44,
-       69
-      ],
-      [
-       41,
-       70
-      ],
-      [
-       44,
-       79
-      ],
-      [
-       39,
-       85
-      ]
-     ],
-     "E": [
-      [
-       40,
-       80
-      ],
-      [
-       38,
-       85
-      ]
-     ],
-     "SE": [
-      [
-       42,
-       67
-      ],
-      [
-       44,
-       67
-      ],
-      [
-       35,
-       79
-      ],
-      [
-       41,
-       85
-      ]
-     ],
-     "S": [
-      [
-       39,
-       66
-      ],
-      [
-       35,
-       67
-      ],
-      [
-       33,
-       76
-      ]
-     ],
-     "SW": [
-      [
-       35,
-       67
-      ],
-      [
-       37,
-       67
-      ],
-      [
-       44,
-       79
-      ]
-     ],
-     "W": [
-      [
-       39,
-       80
-      ],
-      [
-       40,
-       85
-      ],
-      [
-       42,
-       85
-      ],
-      [
-       39,
-       89
-      ],
-      [
-       41,
-       90
-      ]
-     ],
-     "NW": [
-      [
-       38,
-       70
-      ],
-      [
-       35,
-       79
-      ],
-      [
-       42,
-       80
-      ],
-      [
-       40,
-       85
-      ]
-     ]
-    }
+    "total": 0,
+    "at": {}
    }
   }
+ },
+ "creator": {
+  "hairVsHat": {
+   "method": "mean redmean distance between tones 1 to 3 of the hair ramp and of the hat ramp",
+   "limit": 111.5,
+   "limitFrom": {
+    "grey hair, oat cap": 111.5,
+    "blond hair, straw hat": 64.4
+   },
+   "readAsOne": [
+    {
+     "hair": "white",
+     "hat": "white",
+     "distance": 7.8,
+     "new": false
+    },
+    {
+     "hair": "jet",
+     "hat": "black",
+     "distance": 12.1,
+     "new": false
+    },
+    {
+     "hair": "blond_g1",
+     "hat": "straw",
+     "distance": 23.3,
+     "new": true
+    },
+    {
+     "hair": "auburn_g2",
+     "hat": "oat",
+     "distance": 27.5,
+     "new": true
+    },
+    {
+     "hair": "black",
+     "hat": "char",
+     "distance": 30.3,
+     "new": false
+    },
+    {
+     "hair": "chestnut_g2",
+     "hat": "oat",
+     "distance": 31.4,
+     "new": true
+    },
+    {
+     "hair": "black",
+     "hat": "black",
+     "distance": 32,
+     "new": false
+    },
+    {
+     "hair": "ash_g1",
+     "hat": "oat",
+     "distance": 35.3,
+     "new": true
+    },
+    {
+     "hair": "ginger_g2",
+     "hat": "oat",
+     "distance": 36.3,
+     "new": true
+    },
+    {
+     "hair": "sand",
+     "hat": "oat",
+     "distance": 36.6,
+     "new": false
+    },
+    {
+     "hair": "brown_g2",
+     "hat": "oat",
+     "distance": 36.9,
+     "new": true
+    },
+    {
+     "hair": "sand",
+     "hat": "straw",
+     "distance": 38,
+     "new": false
+    },
+    {
+     "hair": "strawberry_g1",
+     "hat": "straw",
+     "distance": 39.5,
+     "new": true
+    },
+    {
+     "hair": "strawberry",
+     "hat": "straw",
+     "distance": 41.2,
+     "new": true
+    },
+    {
+     "hair": "strawberry_g1",
+     "hat": "oat",
+     "distance": 45.7,
+     "new": true
+    },
+    {
+     "hair": "blond",
+     "hat": "oil",
+     "distance": 51.3,
+     "new": false
+    },
+    {
+     "hair": "black_g2",
+     "hat": "oat",
+     "distance": 51.9,
+     "new": true
+    },
+    {
+     "hair": "sand_g1",
+     "hat": "oat",
+     "distance": 52.4,
+     "new": true
+    },
+    {
+     "hair": "jet_g2",
+     "hat": "oat",
+     "distance": 53.7,
+     "new": true
+    },
+    {
+     "hair": "blond_g1",
+     "hat": "oat",
+     "distance": 62,
+     "new": true
+    },
+    {
+     "hair": "ash_g2",
+     "hat": "oat",
+     "distance": 62.7,
+     "new": true
+    },
+    {
+     "hair": "ginger_g1",
+     "hat": "oat",
+     "distance": 63.1,
+     "new": true
+    },
+    {
+     "hair": "blond",
+     "hat": "straw",
+     "distance": 64.4,
+     "new": false
+    },
+    {
+     "hair": "ginger",
+     "hat": "rust",
+     "distance": 64.7,
+     "new": false
+    },
+    {
+     "hair": "blond_g2",
+     "hat": "oat",
+     "distance": 65.3,
+     "new": true
+    },
+    {
+     "hair": "strawberry_g2",
+     "hat": "oat",
+     "distance": 66.6,
+     "new": true
+    },
+    {
+     "hair": "grey",
+     "hat": "white",
+     "distance": 68.3,
+     "new": false
+    },
+    {
+     "hair": "chestnut_g1",
+     "hat": "oat",
+     "distance": 70.7,
+     "new": true
+    },
+    {
+     "hair": "jet",
+     "hat": "char",
+     "distance": 74.1,
+     "new": false
+    },
+    {
+     "hair": "strawberry",
+     "hat": "oil",
+     "distance": 74.7,
+     "new": true
+    },
+    {
+     "hair": "ginger_g1",
+     "hat": "straw",
+     "distance": 75.1,
+     "new": true
+    },
+    {
+     "hair": "brown_g1",
+     "hat": "oat",
+     "distance": 75.8,
+     "new": true
+    },
+    {
+     "hair": "sand_g1",
+     "hat": "straw",
+     "distance": 77.3,
+     "new": true
+    },
+    {
+     "hair": "brown",
+     "hat": "char",
+     "distance": 78.5,
+     "new": false
+    },
+    {
+     "hair": "jet_g1",
+     "hat": "char",
+     "distance": 79.6,
+     "new": true
+    },
+    {
+     "hair": "ginger_g2",
+     "hat": "straw",
+     "distance": 80.1,
+     "new": true
+    },
+    {
+     "hair": "sand_g2",
+     "hat": "oat",
+     "distance": 81,
+     "new": true
+    },
+    {
+     "hair": "ash",
+     "hat": "oat",
+     "distance": 81.9,
+     "new": true
+    },
+    {
+     "hair": "blond_g1",
+     "hat": "oil",
+     "distance": 83,
+     "new": true
+    },
+    {
+     "hair": "blond_g2",
+     "hat": "straw",
+     "distance": 83,
+     "new": true
+    },
+    {
+     "hair": "auburn_g2",
+     "hat": "straw",
+     "distance": 86,
+     "new": true
+    },
+    {
+     "hair": "auburn",
+     "hat": "rust",
+     "distance": 86.3,
+     "new": false
+    },
+    {
+     "hair": "auburn_g1",
+     "hat": "oat",
+     "distance": 87.3,
+     "new": true
+    },
+    {
+     "hair": "jet_g1",
+     "hat": "navy",
+     "distance": 87.3,
+     "new": true
+    },
+    {
+     "hair": "strawberry",
+     "hat": "oat",
+     "distance": 87.9,
+     "new": true
+    },
+    {
+     "hair": "chestnut_g2",
+     "hat": "straw",
+     "distance": 88.4,
+     "new": true
+    },
+    {
+     "hair": "black",
+     "hat": "navy",
+     "distance": 89.1,
+     "new": false
+    },
+    {
+     "hair": "strawberry_g2",
+     "hat": "straw",
+     "distance": 91.1,
+     "new": true
+    },
+    {
+     "hair": "sand_g2",
+     "hat": "white",
+     "distance": 94.5,
+     "new": true
+    },
+    {
+     "hair": "brown_g2",
+     "hat": "straw",
+     "distance": 95.1,
+     "new": true
+    },
+    {
+     "hair": "ash_g1",
+     "hat": "straw",
+     "distance": 97.3,
+     "new": true
+    },
+    {
+     "hair": "chestnut_g1",
+     "hat": "straw",
+     "distance": 100.5,
+     "new": true
+    },
+    {
+     "hair": "strawberry_g1",
+     "hat": "oil",
+     "distance": 102.4,
+     "new": true
+    },
+    {
+     "hair": "black_g1",
+     "hat": "navy",
+     "distance": 102.7,
+     "new": true
+    },
+    {
+     "hair": "salt",
+     "hat": "teal",
+     "distance": 103.3,
+     "new": false
+    },
+    {
+     "hair": "chestnut",
+     "hat": "char",
+     "distance": 103.3,
+     "new": true
+    },
+    {
+     "hair": "salt",
+     "hat": "oat",
+     "distance": 105,
+     "new": false
+    },
+    {
+     "hair": "black_g1",
+     "hat": "char",
+     "distance": 106.9,
+     "new": true
+    },
+    {
+     "hair": "sand",
+     "hat": "oil",
+     "distance": 107.5,
+     "new": false
+    },
+    {
+     "hair": "black_g1",
+     "hat": "teal",
+     "distance": 108.5,
+     "new": true
+    },
+    {
+     "hair": "strawberry_g2",
+     "hat": "white",
+     "distance": 110,
+     "new": true
+    },
+    {
+     "hair": "ash_g2",
+     "hat": "straw",
+     "distance": 110.4,
+     "new": true
+    },
+    {
+     "hair": "chestnut",
+     "hat": "rust",
+     "distance": 110.7,
+     "new": true
+    },
+    {
+     "hair": "sand_g2",
+     "hat": "straw",
+     "distance": 111,
+     "new": true
+    },
+    {
+     "hair": "auburn_g1",
+     "hat": "straw",
+     "distance": 111.1,
+     "new": true
+    },
+    {
+     "hair": "grey",
+     "hat": "oat",
+     "distance": 111.5,
+     "new": false
+    }
+   ]
+  },
+  "hairColours": [
+   "chestnut",
+   "strawberry",
+   "ash"
+  ],
+  "greying": {
+   "steps": [
+    "_g1",
+    "_g2"
+   ],
+   "of": [
+    "blond",
+    "sand",
+    "black",
+    "brown",
+    "auburn",
+    "ginger",
+    "jet",
+    "chestnut",
+    "strawberry",
+    "ash"
+   ],
+   "mix": {
+    "g1": 0.38,
+    "g2": 0.7,
+    "to": "grey",
+    "greys": [
+     "salt",
+     "grey",
+     "white"
+    ]
+   }
+  },
+  "hairStyles": [
+   "fade",
+   "shoulder",
+   "receding",
+   "thin"
+  ],
+  "beards": [
+   "short",
+   "walrus",
+   "curtain"
+  ],
+  "villagerOnly": []
  }
 }

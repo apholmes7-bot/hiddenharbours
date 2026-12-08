@@ -1,8 +1,8 @@
 {
  "schema": "hidden-harbours/character-golden@4",
  "rig": "characterIsoRig12.js",
- "revision": "12.3",
- "derivedFromRigSha256": "73ba0f61e8d0a451ba2bfead1d9a8f9291b42e7df18caabca2157a180f10d90b",
+ "revision": "12.4",
+ "derivedFromRigSha256": "6656d4104d0121ec62f7cb94bc3956700b471a1fc12f22ce245f3224243bfe54",
  "posesDerivedFromRigSha256": "0b458325aec30899f5a971e4a0d6e171c8fc84f58699a7f05eff35b0ef394964",
  "checksSha256": "f2c08afe2d965512719131e65df63f05a96c4bc53e84be16a92f869fa471734d",
  "proposalSha256": "39b67786b64e8d60a93ac28172a5b4b9411d1cf9ff967e17578de0bd945e86c7",
@@ -640,7 +640,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (shirt · idle f0 NE). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 S). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -656,7 +656,7 @@
      "gate": false,
      "pass": false,
      "value": "1204 tris",
-     "detail": "1204 tris (602 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2102 KB of clip JSON against 2,155 KB for 35 · bind mesh 171 KB against 235 KB."
+     "detail": "1204 tris (602 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2102 KB of clip JSON against 2,155 KB for 35 · bind mesh 172 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -805,7 +805,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (over · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 E). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -970,7 +970,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (shirt · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 NE). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -1151,7 +1151,7 @@
      "gate": false,
      "pass": false,
      "value": "1145 tris",
-     "detail": "1145 tris (546 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2094 KB of clip JSON against 2,155 KB for 35 · bind mesh 157 KB against 235 KB."
+     "detail": "1145 tris (546 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2094 KB of clip JSON against 2,155 KB for 35 · bind mesh 158 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -1300,7 +1300,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (over · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 E). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -1465,7 +1465,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (shirt · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 SE). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -1795,7 +1795,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (boot · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (over · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -1960,7 +1960,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (boot · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 S). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -2125,7 +2125,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (boot · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 SE). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -2455,7 +2455,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (over · idle f0 NE). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 S). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -2636,7 +2636,7 @@
      "gate": false,
      "pass": false,
      "value": "1143 tris",
-     "detail": "1143 tris (556 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2090 KB of clip JSON against 2,155 KB for 35 · bind mesh 158 KB against 235 KB."
+     "detail": "1143 tris (556 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2090 KB of clip JSON against 2,155 KB for 35 · bind mesh 159 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -2785,7 +2785,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (boot · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (hair · idle f0 NE). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -3940,7 +3940,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 NE). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -4270,7 +4270,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (shirt · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (apron · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -4286,7 +4286,7 @@
      "gate": false,
      "pass": false,
      "value": "1251 tris",
-     "detail": "1251 tris (599 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2084 KB of clip JSON against 2,155 KB for 35 · bind mesh 172 KB against 235 KB."
+     "detail": "1251 tris (599 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2084 KB of clip JSON against 2,155 KB for 35 · bind mesh 173 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -4600,7 +4600,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 SE). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -4930,7 +4930,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (shirtD · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 SE). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -5270,7 +5270,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (over · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -5777,7 +5777,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (over · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 NE). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -6284,7 +6284,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (over · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 E). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -6453,7 +6453,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (shirt · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 SE). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -6791,7 +6791,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (boot · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (over · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -6807,7 +6807,7 @@
      "gate": false,
      "pass": false,
      "value": "1294 tris",
-     "detail": "1294 tris (624 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2135 KB of clip JSON against 2,155 KB for 35 · bind mesh 180 KB against 235 KB."
+     "detail": "1294 tris (624 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2135 KB of clip JSON against 2,155 KB for 35 · bind mesh 181 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -6960,7 +6960,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (boot · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 E). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -7129,7 +7129,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (boot · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 E). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -7298,7 +7298,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (hat · idle f0 SE). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -7467,7 +7467,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (over · idle f0 NE). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 E). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -7821,7 +7821,7 @@
      "gate": false,
      "pass": false,
      "value": "1151 tris",
-     "detail": "1151 tris (558 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2119 KB of clip JSON against 2,155 KB for 35 · bind mesh 160 KB against 235 KB."
+     "detail": "1151 tris (558 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2119 KB of clip JSON against 2,155 KB for 35 · bind mesh 161 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -8143,7 +8143,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (over · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (overD · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -8666,7 +8666,7 @@
      "gate": false,
      "pass": false,
      "value": "1052 tris",
-     "detail": "1052 tris (502 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2130 KB of clip JSON against 2,155 KB for 35 · bind mesh 145 KB against 235 KB."
+     "detail": "1052 tris (502 faces) against rig 7's 1,570 · 28 bones against 45 · 78 clips, 764 frames, 2130 KB of clip JSON against 2,155 KB for 35 · bind mesh 146 KB against 235 KB."
     },
     {
      "id": "sidecar",
@@ -9326,7 +9326,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (apron · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",
@@ -10002,7 +10002,7 @@
      "gate": true,
      "pass": true,
      "value": "4 steps",
-     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (shirtD · idle f0 N). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
+     "detail": "392 renders. The most lit steps any one material spends in a frame: 4 (skin · idle f0 SE). The inner contour darkens one step past that — the outline doing its job, not a fifth tone."
     },
     {
      "id": "light",

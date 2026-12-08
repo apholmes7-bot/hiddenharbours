@@ -1,8 +1,8 @@
 {
  "schema": "hidden-harbours/character-shading@3",
  "rig": "characterIsoRig12.js",
- "revision": "12.3",
- "derivedFromRigSha256": "73ba0f61e8d0a451ba2bfead1d9a8f9291b42e7df18caabca2157a180f10d90b",
+ "revision": "12.4",
+ "derivedFromRigSha256": "6656d4104d0121ec62f7cb94bc3956700b471a1fc12f22ce245f3224243bfe54",
  "build": "fisher",
  "key": [
   0,
@@ -516,5 +516,74 @@
   "targets": "from the head point (head bone * headMid) of idle f0, unturned: distance_m away at each bearing (from the figure's +y toward +x) and at each height dz; only the targets whose need is inside the limits",
   "measure": "turn = lookAt(S, target, share), applied: the angle between the turned head bone's +y and the target seen from the turned head point",
   "measured": "10.3 on the 30 builds: 2.82 to 2.98 deg, the seven elders 3.65 to 3.73 (9.2: 1.70, the skipper and Nan 2.40)"
+ },
+ "lone": {
+  "px": 3,
+  "passes": 2,
+  "rule": "THE ONE RULE THE BAKE MUST ADD. After the contour pass, repeat `passes` times, each pass reading the tones of the pass before: for every face that is not a point mark and not a fixed colour, of which at most `px` pixels show, take mine = its lightest shown tone and top = the lightest tone among the pixels touching its pixels (8 neighbours) that belong to another face whose material has the same ramp; tones are step indices clamped to the ramp. If there is such a pixel and mine > top, every pixel of the face above top becomes top."
+ },
+ "loneFacets": {
+  "note": "ALREADY IN THE MESH: nothing to copy if the bake takes faces from the rig. Per face, first matching rule: part and material by pattern, `up` = range of the rest normal z, `hat` = only on builds with that hat; then flat (lit on its normal laid level: sn), b (added to the tone bias), to (material).",
+  "rules": [
+   {
+    "part": "^pelvis$",
+    "up": [
+     0.5,
+     2
+    ],
+    "flat": true
+   },
+   {
+    "part": "^foot_",
+    "up": [
+     0.5,
+     2
+    ],
+    "b": -2
+   },
+   {
+    "part": "^boot_",
+    "mat": "^bootL$",
+    "up": [
+     0.5,
+     2
+    ],
+    "b": -3,
+    "to": "boot"
+   },
+   {
+    "part": "^torso$",
+    "up": [
+     0.5,
+     2
+    ],
+    "flat": true
+   },
+   {
+    "part": "^fore_",
+    "up": [
+     0.5,
+     2
+    ],
+    "b": -4
+   },
+   {
+    "part": "^collar$",
+    "mat": "^shirt",
+    "up": [
+     0.5,
+     2
+    ],
+    "b": -3
+   },
+   {
+    "part": "^head$",
+    "mat": "^hair",
+    "hat": [
+     "hood"
+    ],
+    "to": "hat"
+   }
+  ]
  }
 }
