@@ -12,6 +12,10 @@
    does not ask for it, so this pass sets fr.flatLight on every frame it renders; the shared clean-up runs inside relight
    and this kit's clean-up runs after it. The gooseneck rule and the finer maps are still this kit's own.
 
+   1.2.0: a cutaway casts no shadow (TUNE.cutawayShadows off). The walls cut at 1.1 m threw sun and sky shadows across the
+   floors, painted bands and scallops the owner's rule forbids; with no casting faces the rooms light in flat tones. The
+   exteriors and every prop are unchanged.
+
    WHAT IT DOES, per render:
    1. Gooseneck lamps cast no sun or sky shadow. Faces tagged *.lamp.arm, *.lamp.shade, *.lamp.lens and *.lamp.plate are
       left out of the shadow maps, so the arms do not streak the sign boards under them. (In the game each lamp is a
@@ -26,19 +30,21 @@
    Tunables are in TUNE. Node or a browser, no dependencies beyond coastalPass.js and nmcFishPlant.js loaded first. */
 (function (root) {
   'use strict';
-  const VERSION = '1.1.0';
-  const TUNE = { sunRes: 96, aoRes: 32, island: 4, teethPasses: 2, noCast: /(^|\.)lamp\.(arm|shade|lens|plate)$/ };
+  const VERSION = '1.2.0';
+  const TUNE = { sunRes: 96, aoRes: 32, island: 4, teethPasses: 2, cutawayShadows: false, noCast: /(^|\.)lamp\.(arm|shade|lens|plate)$/ };
 
   const LT = () => { const c = root.CoastalPass; if (!c || !c.light) throw new Error('NmcTradeLight needs coastalPass.js loaded first'); return c.light; };
   const nrm = (v) => { const L = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / L, v[1] / L, v[2] / L]; };   // the shared pass's own
   const sunKey = (L) => L.map(q => Math.round(q * 300)).join(',');                                              // the shared pass's cache key
 
-  // the model's shadow maps, built once from the casting faces only
-  function prime(mdl) {
-    if (mdl.tradeLight === VERSION) return;
-    const L = LT(), cast = mdl.faces.filter(f => !TUNE.noCast.test(mdl.TAGS[f.ti] || ''));
+  // the model's shadow maps, built once from the casting faces only. A cutaway (o.cutaway) casts nothing when
+  // TUNE.cutawayShadows is off: the cut walls throw no sun or sky shadow on the floors, so a room reads in flat tones.
+  function prime(mdl, quiet) {
+    const tag = VERSION + (quiet ? '/quiet' : '');
+    if (mdl.tradeLight === tag) return;
+    const L = LT(), cast = quiet ? [] : mdl.faces.filter(f => !TUNE.noCast.test(mdl.TAGS[f.ti] || ''));
     mdl.castFaces = cast; mdl.aoRes = TUNE.aoRes; mdl.sunRes = TUNE.sunRes;
-    mdl.ao = L.SKYD.map(d => L.occMap(cast, d, mdl.aoRes)); mdl.sun = new Map(); mdl.tradeLight = VERSION;
+    mdl.ao = L.SKYD.map(d => L.occMap(cast, d, mdl.aoRes)); mdl.sun = new Map(); mdl.tradeLight = tag;
   }
 
   // ---- the clean-up
@@ -83,7 +89,7 @@
 
   // ---- NF.render, through the above. Same return shape; r.cleaned counts the pixels' patches the clean-up moved.
   function render(NF, key, dir, o) {
-    o = o || {}; const L = LT(), B0 = NF.built(key, o); prime(B0.mdl);
+    o = o || {}; const L = LT(), B0 = NF.built(key, o); prime(B0.mdl, !!o.cutaway && !TUNE.cutawayShadows);
     const sky = o.sky || NF.skyOf(o), fr = NF.frame(key, dir, o), mdl = B0.mdl;
     const Lw = sky.sunW || L.REF_SKY.sunW, Ll = nrm(L.toLocal(fr.C, Lw)), k = sunKey(Ll);
     if (!mdl.sun.has(k)) { if (mdl.sun.size > 12) mdl.sun.delete(mdl.sun.keys().next().value); mdl.sun.set(k, L.occMap(mdl.castFaces, Ll, mdl.sunRes)); }

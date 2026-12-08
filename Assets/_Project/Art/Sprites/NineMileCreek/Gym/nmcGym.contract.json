@@ -3,7 +3,7 @@
  "kit": "nmc-trades-kit/nmcGym.js",
  "kitVersion": "1.2.0",
  "partsVersion": "1.2.0",
- "lightPassVersion": "1.1.0",
+ "lightPassVersion": "1.2.0",
  "era": "contemporary",
  "importSizeCap": 4096,
  "facings": 8,

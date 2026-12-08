@@ -56,6 +56,9 @@ GUID and sprite id in the existing metas; only rects and pivots change.
   cast none, so no streak crosses a sign board. In the game, every lamp is listed with `castsShadows: true`, its
   position, height, kind and colour, so each becomes a `SceneLight` with `CastsShadows` on and casters carry
   `SpriteShadow` (docs/design/lighting-and-daynight.md section 5.2).
+- **No painted shadow on a floor.** A cutaway is rendered with no casting faces (`tradeLight.js` 1.2.0,
+  `TUNE.cutawayShadows` off), so the walls cut at 1.1 m throw no sun or sky shadow across the rooms. The exteriors and
+  the props keep their sun shadows.
 - **Night.** Nothing is baked lit and there is no night proof. No glow, halo or light pool is painted. The pole sign's
   glow sheet is flat colour on the sign faces only, for the game to show at night; the lot string's bulbs are not drawn
   at all (the game draws them from `anchors.strings`); lamps and sign light are the game's SceneLights.
