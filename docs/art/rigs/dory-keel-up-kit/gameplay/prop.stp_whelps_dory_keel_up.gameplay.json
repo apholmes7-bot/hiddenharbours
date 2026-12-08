@@ -1,7 +1,7 @@
 {
   "derivedFromRigSha256": "ece926de42537ab4fe784b61a9c9353dd8e69bea0db23af9d7286103268c4278",
   "sourceRigSha256": {
-    "docs/art/rigs/doryIsoRig.js": "914d04d167813dc9c4b64bcd58f2eaad779adea441879a087167c51f2d5f2027"
+    "docs/art/rigs/doryIsoRig.js": "624dad4d9473a6b74ee06358ccc49df67318751af1e6e08a1b282a00ba38ad24"
   },
   "schema": "hidden-harbours/dory-keel-up@1",
   "generatedBy": "DoryKeelUpIso 1.2.0",

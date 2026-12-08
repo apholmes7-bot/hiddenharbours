@@ -1,0 +1,178 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "lumberShed_937213",
+ "piece": "lumberShed",
+ "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.2 (12-05: the settled look rules; string lights as data) (the record names NmcStores, whose props file was not delivered)",
+ "scenes": [
+  "nmcPlaza"
+ ],
+ "rows": [
+  "structure.nmc_lumber_shed"
+ ],
+ "dir": 4,
+ "options": {
+  "w": 16,
+  "lane": 7,
+  "d": 18,
+  "arrows": true
+ },
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "lumberShed_937213.png",
+  "w": 564,
+  "h": 598,
+  "pivotPx": [
+   281,
+   405
+  ],
+  "pivotUnity": [
+   0.498,
+   0.323
+  ],
+  "inkPx": [
+   6,
+   6,
+   555,
+   589
+  ]
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "dotsFlattened": 9106,
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 8.16,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -8,
+     -9
+    ],
+    [
+     -3.5,
+     -9
+    ],
+    [
+     -3.5,
+     9
+    ],
+    [
+     -8,
+     9
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     3.5,
+     -9
+    ],
+    [
+     8,
+     -9
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     3.5,
+     9
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": -9,
+  "pivotToSouthEdgePx": 185,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [
+  {
+   "id": "lane.in",
+   "verb": "drive",
+   "at": [
+    0,
+    -10
+   ],
+   "stand": [
+    0,
+    -12
+   ],
+   "atPx": [
+    281,
+    611
+   ]
+  },
+  {
+   "id": "lane.out",
+   "verb": "drive",
+   "at": [
+    0,
+    10
+   ],
+   "stand": [
+    0,
+    12
+   ],
+   "atPx": [
+    281,
+    199
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "at": [
+    0,
+    -5
+   ],
+   "z": 5.2,
+   "type": "fluorescent",
+   "colour": "#e9ffe6",
+   "rigColour": "#fff1d8",
+   "strength": 0.5,
+   "radiusMetres": 7,
+   "atPx": [
+    281,
+    380
+   ]
+  },
+  {
+   "at": [
+    0,
+    5
+   ],
+   "z": 5.2,
+   "type": "fluorescent",
+   "colour": "#e9ffe6",
+   "rigColour": "#fff1d8",
+   "strength": 0.5,
+   "radiusMetres": 7,
+   "atPx": [
+    281,
+    175
+   ]
+  }
+ ],
+ "era": "contemporary",
+ "strings": [],
+ "windows": 0,
+ "emitters": [],
+ "lit": true,
+ "words": []
+}

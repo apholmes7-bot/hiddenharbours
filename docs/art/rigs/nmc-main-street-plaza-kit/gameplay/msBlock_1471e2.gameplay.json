@@ -1,0 +1,181 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "msBlock_1471e2",
+ "piece": "msBlock",
+ "source": "main-street/nmcMainStreet.js 1.0 (main street redrawn, 10-05)",
+ "scenes": [
+  "nmcMainStreet"
+ ],
+ "rows": [
+  "structure.nmc_main_street_post_office"
+ ],
+ "dir": 4,
+ "options": {
+  "id": "post_office",
+  "w": 8.75,
+  "d": 9.6,
+  "fl": [
+   4.6
+  ],
+  "clad": "brick",
+  "top": {
+   "t": "flat",
+   "par": 1.3,
+   "cor": "corbel",
+   "plaque": 1,
+   "raise": 0.5,
+   "rw": 1.6
+  },
+  "bays": [
+   {
+    "w": 2.7,
+    "gw": 1,
+    "gww": 1.1,
+    "gwh": 1.9,
+    "gup": "round",
+    "n": 0
+   },
+   {
+    "w": 3.35,
+    "door": 1,
+    "dw": 1.7,
+    "dh": 2.7,
+    "n": 0
+   },
+   {
+    "w": 2.7,
+    "gw": 1,
+    "gww": 1.1,
+    "gwh": 1.9,
+    "gup": "round",
+    "n": 0
+   }
+  ],
+  "frieze": {
+   "word": "POST OFFICE",
+   "mat": "stoneL",
+   "ink": "navy"
+  },
+  "flatDoor": "awnG",
+  "walk": [
+   {
+    "k": "mailbox",
+    "e": 2.6,
+    "n": -1.2
+   }
+  ]
+ },
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "msBlock_1471e2.png",
+  "w": 302,
+  "h": 391,
+  "pivotPx": [
+   150,
+   355
+  ],
+  "pivotUnity": [
+   0.497,
+   0.092
+  ],
+  "inkPx": [
+   6,
+   7,
+   293,
+   382
+  ],
+  "night": "msBlock_1471e2_night.png",
+  "nightPanes": 8
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "dotsFlattened": 2766,
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 6.4,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -4.375,
+     0
+    ],
+    [
+     4.375,
+     0
+    ],
+    [
+     4.375,
+     9.6
+    ],
+    [
+     -4.375,
+     9.6
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": 0,
+  "pivotToSouthEdgePx": 0,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [],
+ "lights": [
+  {
+   "at": [
+    -2.981,
+    -0.7
+   ],
+   "z": 4.57,
+   "type": "incandescent",
+   "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
+   "strength": 0.5,
+   "radiusMetres": 3.2,
+   "atPx": [
+    55,
+    257
+   ]
+  },
+  {
+   "at": [
+    2.981,
+    -0.7
+   ],
+   "z": 4.57,
+   "type": "incandescent",
+   "colour": "#ffd9a0",
+   "rigColour": "#ffd9a0",
+   "strength": 0.5,
+   "radiusMetres": 3.2,
+   "atPx": [
+    245,
+    257
+   ]
+  }
+ ],
+ "era": "rustic",
+ "strings": [],
+ "windows": 3,
+ "emitters": [
+  "win"
+ ],
+ "lit": true,
+ "words": [
+  {
+   "id": "post_office",
+   "board": "blank: no ruled wording"
+  }
+ ]
+}

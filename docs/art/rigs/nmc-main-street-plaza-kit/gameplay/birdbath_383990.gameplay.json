@@ -1,0 +1,86 @@
+{
+ "schema": "hidden-harbours/nmc-town-piece@1",
+ "key": "birdbath_383990",
+ "piece": "birdbath",
+ "source": "nmc-main-street-plaza-kit/nmcTownProps.js 1.2 (12-05: the settled look rules; string lights as data) (the record names NmcShoreLane, whose props file was not delivered)",
+ "scenes": [
+  "nmcPlaza"
+ ],
+ "rows": [
+  "prop.nmc_flats_terrace_birdbath_1",
+  "prop.nmc_flats_garden_birdbath"
+ ],
+ "dir": 4,
+ "options": {},
+ "bakeSky": {
+  "time": 14,
+  "cloud": 0.1,
+  "wind": 0.3
+ },
+ "ppu": 32,
+ "sprite": {
+  "file": "birdbath_383990.png",
+  "w": 35,
+  "h": 46,
+  "pivotPx": [
+   17,
+   34
+  ],
+  "pivotUnity": [
+   0.486,
+   0.261
+  ],
+  "inkPx": [
+   7,
+   7,
+   26,
+   37
+  ]
+ },
+ "units": "metres from the pivot: +x east, +y north, as the row faces the piece (dir 4)",
+ "foot": [
+  0,
+  0
+ ],
+ "dotsFlattened": 87,
+ "from": "the model’s dims, turned to the row’s facing",
+ "height": 0.83,
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -0.35,
+     -0.35
+    ],
+    [
+     0.35,
+     -0.35
+    ],
+    [
+     0.35,
+     0.35
+    ],
+    [
+     -0.35,
+     0.35
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeMetres": -0.35,
+  "pivotToSouthEdgePx": 7,
+  "note": "the piece sorts on its south edge: SortY = the row’s y + southEdgeMetres"
+ },
+ "stations": [],
+ "lights": [],
+ "era": "contemporary",
+ "strings": [],
+ "windows": 0,
+ "emitters": [],
+ "lit": false,
+ "words": []
+}
