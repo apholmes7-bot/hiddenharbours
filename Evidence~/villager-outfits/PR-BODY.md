@@ -12,7 +12,7 @@ Brought up to date with main in this pass:
   before reading the outfit table (a comment between Basil's and Hubert's entries ran one into the other).
 - The outfit check now names which outfits the editor's outfit bake can take as they stand (13) and which it cannot (12).
 
-**Backlog item:** owner ruling, villagers wear unique outfits (Basil keeps outfit A)
+**Backlog item:** ruling: every villager wears an outfit of their own (Basil keeps outfit A)
 **Pillar(s) served:** P3 Living Coast
 **Owning role:** art-pipeline
 
