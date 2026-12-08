@@ -23,7 +23,7 @@ const CHECKS = {
   },
   palette() {    // every ramp tone and every albedo pixel is a palette tone
     const o = [], pal = new Set(Object.values(R.PALETTE).map(h => h.toLowerCase())), used = new Set();
-    for (const k of KEYS) for (const st of R.byKey[k].states) { const r = R.rampOf(k, st); for (const m of R.MAT_KEYS) if (r[m]) for (const t of r[m]) { o.push([t in R.PALETTE, k + ' ' + st + ' ' + m + ' tone ' + t]); used.add(t); } }
+    for (const k of KEYS) for (const [, st, v] of R.rampRows(k)) { const r = R.rampOf(k, st, { variant: v }); for (const m of R.MAT_KEYS) if (r[m]) for (const t of r[m]) { o.push([t in R.PALETTE, k + ' ' + st + ' ' + m + ' tone ' + t]); used.add(t); } }
     let off = 0, n = 0;
     eachFrame((fr, k) => { for (const st of R.byKey[k].states) { if (R.STATES[st].shape !== fr.shape) continue; const a = R.channel(fr, 'albedo', { state: st }); for (let i = 0; i < a.length; i += 4) { if (!a[i + 3]) continue; n++; if (a[i + 3] !== 255) off++; const h = '#' + [a[i], a[i + 1], a[i + 2]].map(v => v.toString(16).padStart(2, '0')).join(''); if (!pal.has(h)) off++; } } });
     o.push([off === 0, n + ' albedo pixels over every species, stage, shape, state and variant: ' + off + ' off the palette or not binary alpha']);
@@ -32,7 +32,7 @@ const CHECKS = {
     return o;
   },
   shapes() {     // leaves are clusters; nothing the engine can tell apart is a single pixel
-    const o = []; let frames = 0, pieces = 0, sliver = 0, dots = 0, px = 0, lv = 0, loneSnow = 0, removed = 0;
+    const o = []; let frames = 0, pieces = 0, sliver = 0, dots = 0, px = 0, lv = 0, loneSnow = 0, twigSnow = 0, removed = 0;
     eachFrame((fr) => { frames++; lv += fr.leaves; removed += fr.removed; const W = fr.w, N = W * fr.h, isF = (i) => fr.part[i] >= 0 && fr.parts[fr.part[i]].kind === 'clump';
       // CLUSTER: every connected piece of one leaf holds a 2 x 2 block of that leaf
       const lab = new Int32Array(N).fill(-1), st = []; let id = 0;
@@ -43,10 +43,13 @@ const CHECKS = {
       const nrm = R.channel(fr, 'normal'), form = R.channel(fr, 'form'), key = (i) => fr.part[i] < 0 ? -1 : ((nrm[i * 4] * 256 + nrm[i * 4 + 1]) * 256 + nrm[i * 4 + 2]) * 65536 + form[i * 4 + 2] * 256 + form[i * 4 + 3];
       for (let i = 0; i < N; i++) { if (fr.part[i] < 0) continue; px++; const k = key(i), x = i % W, wood = !isF(i), at = (j, ok) => ok && j >= 0 && j < N && key(j) === k;   // wood: a diagonal stroke is a line too
         if (!(at(i - 1, x > 0) || at(i + 1, x < W - 1) || at(i - W, true) || at(i + W, true) || (wood && (at(i - W - 1, x > 0) || at(i - W + 1, x < W - 1) || at(i + W - 1, x > 0) || at(i + W + 1, x < W - 1))))) dots++; }
-      for (const cover of [64, 128, 200]) { const s0 = (i) => isF(i) && fr.snow[i] <= cover, s = (i) => i >= 0 && i < N && fr.part[i] >= 0 && fr.snow[i] <= cover; for (let i = W + 1; i < N - W - 1; i++) { if (!s0(i)) continue; const l = s(i - 1), r = s(i + 1), u = s(i - W), d = s(i + W); if (!((l && u && s(i - W - 1)) || (r && u && s(i - W + 1)) || (l && d && s(i + W - 1)) || (r && d && s(i + W + 1)))) loneSnow++; } } });
+      for (const cover of [64, 128, 200]) { const S = (j) => j >= 0 && j < N && fr.part[j] >= 0 && fr.snow[j] <= cover; for (let i = 0; i < N; i++) { if (!S(i)) continue; const x = i % W;
+        if (fr.mat[i] === R.MAT.TWIG) twigSnow++;
+        if (isF(i) && ![x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W].some(j => S(j) && isF(j) && fr.leaf[j] === fr.leaf[i] && (fr.leaf[i] >= 0 || fr.parts[fr.part[j]].m === fr.parts[fr.part[i]].m))) loneSnow++; } } });
     o.push([sliver === 0, frames + ' frames, ' + Math.round(lv / frames) + ' leaves a frame: ' + sliver + ' of ' + pieces + ' leaf pieces cannot hold a 2 x 2 block of their leaf']);
     o.push([dots === 0, dots + ' of ' + px + ' tree px are a single pixel of their own value (normal, material, step, self-shadow, turn order): lines allowed (wood may run diagonally), dots never']);
-    o.push([loneSnow === 0, 'snow on the leaves, 3 cover steps: ' + loneSnow + ' snowed foliage px outside a 2 x 2 block of snow']);
+    o.push([loneSnow === 0, 'snow on the leaves, 3 cover steps: ' + loneSnow + ' snowed foliage px without a snowed 4-neighbour of their own leaf (one leaf\'s snow is one tone, so none is a dot)']);
+    o.push([twigSnow === 0, 'snow on the twigs, 3 cover steps: ' + twigSnow + ' px (twigs stay bark; snow lies on thick limbs and in forks)']);
     o.push([true, removed + ' px of foliage dropped by the tidy for having no foliage neighbour to fold into (measured)']);
     return o;
   },
@@ -66,6 +69,39 @@ const CHECKS = {
     o.push([maxD === 1, 'most distinct normals on one mass\'s dark between the leaves: ' + maxD + ' (one)']);
     o.push([maxTones <= R.BANDS && maxFol <= R.BANDS + 1, 'most distinct lit tones of one material on one tree, over five skies: wood ' + maxTones + ' (bands: ' + R.BANDS + '), foliage ' + maxFol + ' (bands + the tip: ' + (R.BANDS + 1) + ')']);
     o.push([litDots === 0, 'lit foliage, every shape, five skies: ' + litDots + ' of ' + litN + ' px are a single pixel of their own tone (leaf edges and tips are lines, never dots)']);
+    return o;
+  },
+  lit() {        // single pixels of their own colour in the LIT output, per species and state, at the season strip's sky
+    const o = [], sky = WS.at({ time: 14 }), rows = []; let fT = 0, sT = 0, wT = 0, nT = 0;
+    const count = (fr, l) => { const W = fr.w, N = W * fr.h, c = (j) => (l[j * 4] << 16) | (l[j * 4 + 1] << 8) | l[j * 4 + 2]; let f = 0, s = 0, w = 0, n = 0;
+      for (let i = 0; i < N; i++) { if (fr.part[i] < 0) continue; n++; const x = i % W, me = c(i), wood = fr.parts[fr.part[i]].kind !== 'clump', at = (j, ok) => ok && j >= 0 && j < N && fr.part[j] >= 0 && c(j) === me;
+        if (at(i - 1, x > 0) || at(i + 1, x < W - 1) || at(i - W, true) || at(i + W, true)) continue;
+        if (wood && (at(i - W - 1, x > 0) || at(i - W + 1, x < W - 1) || at(i + W - 1, x > 0) || at(i + W + 1, x < W - 1))) continue;   // a twig's diagonal stroke is a line
+        if (l.snowed && l.snowed[i]) s++; else if (wood) w++; else f++; }
+      return { f, s, w, n }; };
+    for (const k of KEYS) { const sp = R.byKey[k], cells = [];
+      const runs = sp.states.map(st => [st, { stage: 'mature', state: st }, {}]);
+      for (let v = 1; v <= (sp.peaks || []).length; v++) runs.push(['peak/' + (v + 1), { stage: 'mature', state: 'peak' }, { u: { variant: v } }]);
+      const win = sp.evergreen ? 'summer' : 'bare';
+      for (const c of [0.26, 0.55, 0.9]) runs.push([win + '+snow ' + c, { stage: 'mature', state: win }, { snow: c }]);
+      if (sp.winterLeaves) runs.push(['pole bare+snow 0.6', { stage: 'pole', state: 'bare' }, { snow: 0.6 }]);
+      for (const [name, fo, lo] of runs) { const fr = R.frame(k, Object.assign({ variant: 0 }, fo)), l = R.light(fr, sky, Object.assign({ state: fo.state }, lo));
+        if (lo.snow) { const sb = Math.round(lo.snow * 254); l.snowed = fr.snow.map(v => v <= sb ? 1 : 0); }
+        const r = count(fr, l); fT += r.f; sT += r.s; wT += r.w; nT += r.n; cells.push(name + ' ' + r.f + '/' + r.s + '/' + r.w); }
+      rows.push(k + ': ' + cells.join(' · ')); }
+    o.push([fT === 0 && sT === 0, 'lit, mature variant 0, every state, peak colour and snow cover, afternoon sky: ' + fT + ' foliage, ' + sT + ' snow and ' + wT + ' wood px of ' + nT + ' tree px are a single pixel of their own colour (foliage and snow must be 0)']);
+    for (const r of rows) o.push([true, r + '   (foliage/snow/wood single px)']);
+    return o;
+  },
+  hue() {        // shade, dawn, overcast and night stay in each tree's own greens and browns: no tree pixel reads navy or teal
+    const o = [], skies = { dawn: WS.at({ time: 5.9 }), noon: WS.at({ time: 11.5 }), sunset: WS.at({ time: 19.2 }), storm: WS.at({ time: 14, cloud: 1, rain: 0.8 }), overcast: WS.at({ time: 13, cloud: 1 }), night: WS.at({ time: 22.75 }) };
+    let blue = 0, n = 0; const per = [];
+    for (const name in skies) { let b = 0, m = 0;
+      for (const k of KEYS) for (const st of R.byKey[k].states.filter(s => ['summer', 'bare', 'peak'].includes(s))) for (const snow of [0, 0.8]) {
+        const fr = R.frame(k, { stage: 'mature', variant: 0, state: st, snow }), l = R.light(fr, skies[name], { state: st, snow }), sb = Math.round(snow * 254);
+        for (let i = 0; i < fr.part.length; i++) { if (fr.part[i] < 0 || (snow && fr.snow[i] <= sb)) continue; m++; if (l[i * 4 + 2] >= l[i * 4 + 1] && l[i * 4 + 2] > l[i * 4]) b++; } }
+      per.push(name + ' ' + b); blue += b; n += m; }
+    o.push([blue === 0, 'tree px (snow itself aside) that read navy or teal, blue at least green and above red: ten species, summer, bare and peak, bare and under 0.8 snow, six skies: ' + blue + ' of ' + n + ' (' + per.join(', ') + ')']);
     return o;
   },
   pivot() {      // one cell and one pivot per species and stage; the foot is wood and does not move with the sway
@@ -97,9 +133,21 @@ const CHECKS = {
       o.push([lit > 0 && west === 0 && high === 0, k + ': ' + lit + ' px lit by the lamp; ' + west + ' on clumps centred more than 0.75 m west of the trunk; ' + high + ' beyond its range in height']); }
     return o;
   },
-  shadow() {     // the shadow is the silhouette sheared from the foot: it covers the foot at every sun
+  shadow() {     // the shadow is the silhouette sheared from the foot: it meets the trunk at every sun; no disc
     const o = [];
-    for (const k of KEYS) for (const sh of R.byKey[k].shapes) for (const t of [11.5, 16.5, 18.6]) { const fr = R.frame(k, { stage: 'mature', variant: 0, shape: sh }), c = R.castShadow(fr, WS.at({ time: t })); const ok = c.a[(-c.y0) * c.w + (-c.x0)] === 1; let n = 0; for (const v of c.a) n += v; o.push([ok, k + ' ' + sh + ' at ' + t + ' h: foot covered, ' + n + ' px of shadow']); }
+    for (const k of KEYS) for (const sh of R.byKey[k].shapes) {
+      const fr = R.frame(k, { stage: 'mature', variant: 0, shape: sh }), W = fr.w, px = fr.pivot[0], py = fr.pivot[1];
+      const tree = (X, Y) => { const x = X + px, y = Y + py; return x >= 0 && y >= 0 && x < W && y < fr.h && fr.part[y * W + x] >= 0; };
+      for (const t of [11.5, 16.5, 18.6]) { const c = R.castShadow(fr, WS.at({ time: t })), at = (X, Y) => { const x = X - c.x0, y = Y - c.y0; return x >= 0 && y >= 0 && x < c.w && y < c.h && c.a[y * c.w + x] === 1; };
+        let meet = 0, n = 0; for (const v of c.a) n += v;
+        for (const [X, Y] of c.foot.px) for (const [ex, ey] of [[1, 0], [-1, 0], [0, 1], [1, 1], [-1, 1]]) if (!tree(X + ex, Y + ey) && at(X + ex, Y + ey)) meet++;
+        o.push([meet > 0, k + ' ' + sh + ' at ' + t + ' h: the shadow meets the trunk foot (' + meet + ' foot-side px), ' + n + ' px of shadow']); }
+      // no sun (overcast, storm, a dark night): only the root-flare shade is left. It must be small, flare-shaped and lopsided, not a disc
+      const c = R.castShadow(fr, { sunW: [0, 0, -1] }); let vis = 0, xa = 1e9, xb = -1e9, l = 0, r = 0;
+      for (let y = 0; y < c.h; y++) for (let x = 0; x < c.w; x++) { if (!c.a[y * c.w + x]) continue; const X = x + c.x0, Y = y + c.y0; if (tree(X, Y)) continue; vis++; xa = Math.min(xa, X); xb = Math.max(xb, X); if (X < 0) l++; else if (X > 0) r++; }
+      const wide = xb - xa + 1, tw = c.foot.tw;
+      o.push([vis > 0 && wide <= Math.ceil(tw * 1.5) + 1 && l !== r, k + ' ' + sh + ' with no sun: ' + vis + ' px of root-flare shade show, ' + wide + ' px wide against a trunk ' + tw + ' px wide (at most 1.5 widths), ' + l + ' left of the axis and ' + r + ' right (lopsided)']);
+    }
     return o;
   },
   budget() {     // texture memory, pass 4 as shipped against pass 6, mature, four variants at rest
@@ -110,6 +158,9 @@ const CHECKS = {
       const c6 = R.cellOf(k, 'mature'), px6 = c6.w * c6.h * 4, b6 = px6 * 17 * sp.shapes.length, b6l = px6 * 13 * sp.shapes.length; t4 += b4; t6 += b6; t6l += b6l;
       o.push([true, k + ': pass 4 cell ' + c4.w + 'x' + c4.h + ', ' + n4 + ' sheets, ' + px4 + ' px a sheet, ' + MB(b4) + ' MB for 3 seasons  ->  pass 6 cell ' + c6.w + 'x' + c6.h + ', ' + (5 * sp.shapes.length) + ' sheets + a ' + (R.MAT_KEYS.length * 4) + 'x' + sp.states.length + ' ramp table, ' + px6 + ' px a sheet, ' + MB(b6) + ' MB (lean ' + MB(b6l) + ' MB) for ' + sp.states.length + ' states']); }
     o.push([true, KEYS.length + ' species, mature: pass 4 ' + MB(t4) + ' MB  ->  pass 6 ' + MB(t6) + ' MB (lean ' + MB(t6l) + ' MB)']);
+    let a6 = 0, a6l = 0, a4 = 0, sheets = 0; for (const k of KEYS) { const sp = R.byKey[k]; for (const st of R.STAGE_KEYS) { const c6 = R.cellOf(k, st), px6 = c6.w * c6.h * 4; a6 += px6 * 17 * sp.shapes.length; a6l += px6 * 13 * sp.shapes.length; sheets += 5 * sp.shapes.length;
+      const c4 = R4.cellOf(R4.byKey[k], R.STAGES[st]), px4 = c4.w * c4.h * 4; a4 += px4 * (21 + 21 + (R4.byKey[k].fall ? 4 : 0)); } sheets++; }
+    o.push([true, KEYS.length + ' species, ALL FOUR STAGES (what the bake writes, ' + sheets + ' sheets with the ramp tables): pass 6 ' + MB(a6) + ' MB (lean ' + MB(a6l) + ' MB); pass 4 at the same four stages would be ' + MB(a4) + ' MB (the game imports pass 4 mature only)']);
     return o;
   },
   sums() {
@@ -125,7 +176,7 @@ function sumFiles() {
 }
 function sidecars() {
   const r1 = (v) => +v.toFixed(3);
-  for (const k of KEYS) { const sp = R.byKey[k], ramps = {}; for (const st of sp.states) { const r = R.rampOf(k, st); ramps[st] = {}; for (const m of R.MAT_KEYS) if (r[m]) ramps[st][m] = r[m].map(t => R.PALETTE[t]); }
+  for (const k of KEYS) { const sp = R.byKey[k], ramps = {}; for (const [row, st, v] of R.rampRows(k)) { const r = R.rampOf(k, st, { variant: v }); ramps[row] = {}; for (const m of R.MAT_KEYS) if (r[m]) ramps[row][m] = r[m].map(t => R.PALETTE[t]); }
     const STAGES = {};
     for (const st of R.STAGE_KEYS) { const size = R.STAGES[st], spec = R.sheetSpec(k, size), CAN = {};
       for (const sh of sp.shapes) { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, lo = 1e9, hi = 0, n = 0;
@@ -144,7 +195,7 @@ function sidecars() {
       SHAPES: sp.shapes, STATES: Object.fromEntries(sp.states.map(s => [s, { shape: R.STATES[s].shape, wind_share: R.STATES[s].wind }])),
       YEAR: { year_days: R.YEAR_DAYS, day_0: 'the first day of EarlySpring', table: sp.year.map(([state, day]) => ({ state, first_day: day })), turn_days: sp.turnDays, stagger_days: sp.stagger,
         law: 'day_for_tree = day − (u − 0.5) · stagger_days, u the per-tree number 0–1. The state is the last table row at or before that day. Over the turn_days before a row whose shape is the same, turn = 1 − days_left / turn_days and a clump whose form.A byte ≤ turn · 255 wears the next state\'s ramp. A row with a different shape is a sheet swap on its day. TreeRig6.seasonAt is the reference.' },
-      RAMPS: { materials: R.MAT_KEYS, bands: ['shade', 'half', 'lit', 'key'], by_state: ramps },
+      RAMPS: { materials: R.MAT_KEYS, bands: ['shade', 'half', 'lit', 'key'], by_state: ramps, peak_variants: 1 + (sp.peaks || []).length, peak_pick: 'variant = floor(frac(u · 4.618) · peak_variants), u the per-tree number that also staggers the year; variant 0 is the plain state row, variant v ≥ 1 the row named state/(v+1)' },
       LIGHT: { baked: false, bands: R.BANDS, law: 'TreeRig6.light: exposure = sky · (0.56 + 0.30 · up-facing) · skyShade[s] + sun · max(0, N·L) · sunShade[s] · 0.8 (+ sun · 0.4 · (−N·L)^0.7 · sunShade[s] on foliage turned away), cut at ' + R.BAND_CUT.join(' / ') + ' into four bands; the form tone step moves the band (a step up never into key, none under snow); leaf edges from the normal sheet: away from the sun one band down, toward it on a key leaf the tip; tone = ramp[state][material][band] × the sky colour for the band. The kit README has the exact rule.', band_cut: R.BAND_CUT, sky_shade: [1, 0.80, 0.60], sun_shade: [1, 0.70, 0.40] },
       STAGES,
       WIND: { sway_rows: R.SWAY, foot_fixed: true, species: { bend: sp.wind[0], limb_sway_px_per_300px: sp.wind[1] }, state_share: 'STATES.*.wind_share', snow_share: R.SNOW_WIND, law: 'trunk ∝ (height / H)^1.8, zero at the ground; each limb group sways on its own phase; clumps move whole.' },

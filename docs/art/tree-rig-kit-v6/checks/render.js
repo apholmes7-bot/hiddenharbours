@@ -59,20 +59,22 @@ const SHEETS = {
   seasons() {
     const strip = (k, list) => L.row(list.map(([o, lo]) => plate(k, Object.assign({ stage: 'mature', variant: 0 }, o), SKIES.afternoon, Object.assign({ padX: 6, padB: 14 }, lo))), DARK, 2);
     const T = (from, to, turn) => [{ state: from }, { light: { state: from, from, to, turn } }];
+    const PV = (k) => (R.byKey[k].peaks || []).map((_, v) => [{ state: 'peak' }, { light: { u: { variant: v + 1 } } }]);   // the other peak colours a tree may take
     out('proofs/seasons', L.stack([
-      strip('RedMaple', [[{ state: 'bare' }], [{ state: 'bud' }], T('bud', 'leafout', 0.5), [{ state: 'leafout' }], [{ state: 'summer' }], T('summer', 'peak', 0.35), T('summer', 'peak', 0.7), [{ state: 'peak' }], [{ state: 'fall' }], [{ state: 'bare' }, { light: { snow: 0.6 }, ground: SNOWG }]]),
+      strip('RedMaple', [[{ state: 'bare' }], [{ state: 'bud' }], T('bud', 'leafout', 0.5), [{ state: 'leafout' }], [{ state: 'summer' }], T('summer', 'peak', 0.35), T('summer', 'peak', 0.7), [{ state: 'peak' }], ...PV('RedMaple'), [{ state: 'fall' }], [{ state: 'bare' }, { light: { snow: 0.6 }, ground: SNOWG }]]),
       strip('Tamarack', [[{ state: 'bare' }], [{ state: 'leafout' }], [{ state: 'summer' }], T('summer', 'peak', 0.35), T('summer', 'peak', 0.7), [{ state: 'peak' }], [{ state: 'fall' }], [{ state: 'bare' }, { light: { snow: 0.6 }, ground: SNOWG }]]),
       strip('RedSpruce', [[{ state: 'summer' }], T('summer', 'flush', 0.5), [{ state: 'flush' }], [{ state: 'summer' }, { light: { snow: 0.26 }, ground: SNOWG }], [{ state: 'summer' }, { light: { snow: 0.55 }, ground: SNOWG }], [{ state: 'summer' }, { light: { snow: 0.9 }, ground: SNOWG }]]),
     ].concat(KEYS.filter(k => KEYS3.indexOf(k) < 0).map(k => {   // the seven added later: each state of the year in order, the turn half way, then snow
       const Y = R.byKey[k].year, list = [];
-      Y.forEach(([st], i) => { const nx = Y[i + 1]; list.push([{ state: st }]); if (nx && nx[0] !== st && R.STATES[nx[0]].shape === R.STATES[st].shape) list.push(T(st, nx[0], 0.5)); });
+      Y.forEach(([st], i) => { const nx = Y[i + 1]; list.push([{ state: st }]); if (st === 'peak') list.push(...PV(k)); if (nx && nx[0] !== st && R.STATES[nx[0]].shape === R.STATES[st].shape) list.push(T(st, nx[0], 0.5)); });
       list.push([{ state: R.byKey[k].evergreen ? 'summer' : 'bare' }, { light: { snow: 0.6 }, ground: SNOWG }]);
+      if (R.byKey[k].winterLeaves) list.push([{ state: 'bare', stage: 'pole' }, { light: { snow: 0.6 }, ground: SNOWG }]);   // a pole oak holds a few leaves all winter
       return strip(k, list); })), DARK));
   },
-  // the ground shadow at high, mid and low sun; full and bare
+  // the ground shadow at high, mid and low sun; every species, full and bare
   shadow() {
     const suns = [WS.at({ time: 11.5 }), WS.at({ time: 16.5 }), WS.at({ time: 18.6 })];
-    const rows = [['RedSpruce', 'summer'], ['RedMaple', 'summer'], ['RedMaple', 'bare'], ['Tamarack', 'summer'], ['Tamarack', 'bare']].map(([k, st]) =>
+    const rows = KEYS.flatMap(k => R.byKey[k].evergreen ? [[k, 'summer']] : [[k, 'summer'], [k, 'bare']]).map(([k, st]) =>
       L.row(suns.map(s => plate(k, { stage: 'mature', variant: 0, state: st }, s, { padX: 230, padB: 60 })), DARK, 2));
     out('proofs/shadow', L.stack(rows, DARK));
   },
@@ -93,7 +95,7 @@ const SHEETS = {
       if (opt.lamp) drawLamp(im, lampAt.x, lampAt.y, g);
       for (const f of frames) {
         const lamps = opt.lamp ? [Object.assign({}, LAMP, { east: (lampAt.x - f.t.x) / R.PPU, south: (lampAt.y - f.t.y) / R.SE / R.PPU })] : null;
-        L.blit(im, { w: f.fr.w, h: f.fr.h, rgba: R.light(f.fr, sky, { state: s_(f.s), from: f.s.from, to: f.s.to, turn: f.s.turn, snow: opt.snow, lamps }) }, f.t.x - f.fr.pivot[0], f.t.y - f.fr.pivot[1]);
+        L.blit(im, { w: f.fr.w, h: f.fr.h, rgba: R.light(f.fr, sky, { state: s_(f.s), from: f.s.from, to: f.s.to, turn: f.s.turn, snow: opt.snow, lamps, u: f.t.u }) }, f.t.x - f.fr.pivot[0], f.t.y - f.fr.pivot[1]);
       }
       out('proofs/hillside-' + name, im, false);
     };
@@ -127,7 +129,7 @@ const SHEETS = {
     const R4 = globalThis.TreeRig4, M4 = globalThis.TreeMaps4, sky = WS.at({ time: 15 }), lo = { ground: GROUND }, g = groundOf(sky, GROUND);
     const rows = (keys || KEYS3).map(k => { const f4 = M4.rest(k, { stage: 'mature', season: 'summer', variant: 0 }), V = f4.v, pv = f4.mdl.pivot, a = L.img(V.w + 60, V.h + 26, g);
       const part = new Int16Array(V.w * V.h).fill(-1); for (let i = 0; i < part.length; i++) if (V.a[i]) part[i] = 0;
-      drawShadow(a, { w: V.w, h: V.h, pivot: [pv.x, pv.y], part, T: { trunkR: f4.mdl.g.trunkR } }, sky, 30 + pv.x, pv.y, shadeOf(g, sky));
+      drawShadow(a, { w: V.w, h: V.h, pivot: [pv.x, pv.y], part, parts: [{ kind: 'limb' }], T: { trunkR: f4.mdl.g.trunkR } }, sky, 30 + pv.x, pv.y, shadeOf(g, sky));
       L.blit(a, { w: V.w, h: V.h, rgba: new Uint8ClampedArray(R4.relight(f4, sky)) }, 30, 0);
       return L.row([a, albedoPlate(k, sky), plate(k, { stage: 'mature', variant: 0, state: 'summer' }, sky, lo)], DARK, 6); });
     out('proofs/' + (name || 'compare'), L.stack(rows, DARK));

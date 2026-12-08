@@ -1,4 +1,4 @@
 ok    1600 frames (every shape, variant and sway row): 0 off their species and stage cell or pivot
-ok    0 frames where the pixel above the pivot is not the tree (120 where a low bough hangs in front of the foot, as in pass 4)
+ok    0 frames where the pixel above the pivot is not the tree (128 where a low bough hangs in front of the foot, as in pass 4)
 ok    0 sway frames whose trunk, in the foot rows (3 px above the pivot and below), is bare ground in the rest pose or the reverse (a bough crossing the bole does not count)
 ok    0 pixels touching a cell edge at sway wind 0.8

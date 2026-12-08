@@ -1,75 +1,100 @@
-ok    RedSpruce full at 11.5 h: foot covered, 4694 px of shadow
-ok    RedSpruce full at 16.5 h: foot covered, 5732 px of shadow
-ok    RedSpruce full at 18.6 h: foot covered, 7530 px of shadow
-ok    RedMaple full at 11.5 h: foot covered, 5594 px of shadow
-ok    RedMaple full at 16.5 h: foot covered, 6940 px of shadow
-ok    RedMaple full at 18.6 h: foot covered, 9113 px of shadow
-ok    RedMaple thin at 11.5 h: foot covered, 3712 px of shadow
-ok    RedMaple thin at 16.5 h: foot covered, 4908 px of shadow
-ok    RedMaple thin at 18.6 h: foot covered, 6144 px of shadow
-ok    RedMaple fall at 11.5 h: foot covered, 3976 px of shadow
-ok    RedMaple fall at 16.5 h: foot covered, 5007 px of shadow
-ok    RedMaple fall at 18.6 h: foot covered, 6500 px of shadow
-ok    RedMaple bare at 11.5 h: foot covered, 1902 px of shadow
-ok    RedMaple bare at 16.5 h: foot covered, 2720 px of shadow
-ok    RedMaple bare at 18.6 h: foot covered, 3388 px of shadow
-ok    Tamarack full at 11.5 h: foot covered, 2284 px of shadow
-ok    Tamarack full at 16.5 h: foot covered, 2875 px of shadow
-ok    Tamarack full at 18.6 h: foot covered, 3771 px of shadow
-ok    Tamarack thin at 11.5 h: foot covered, 1682 px of shadow
-ok    Tamarack thin at 16.5 h: foot covered, 2138 px of shadow
-ok    Tamarack thin at 18.6 h: foot covered, 2644 px of shadow
-ok    Tamarack fall at 11.5 h: foot covered, 1892 px of shadow
-ok    Tamarack fall at 16.5 h: foot covered, 2396 px of shadow
-ok    Tamarack fall at 18.6 h: foot covered, 3082 px of shadow
-ok    Tamarack bare at 11.5 h: foot covered, 1162 px of shadow
-ok    Tamarack bare at 16.5 h: foot covered, 1472 px of shadow
-ok    Tamarack bare at 18.6 h: foot covered, 1861 px of shadow
-ok    BlackSpruce full at 11.5 h: foot covered, 911 px of shadow
-ok    BlackSpruce full at 16.5 h: foot covered, 1167 px of shadow
-ok    BlackSpruce full at 18.6 h: foot covered, 1514 px of shadow
-ok    BalsamFir full at 11.5 h: foot covered, 2871 px of shadow
-ok    BalsamFir full at 16.5 h: foot covered, 3549 px of shadow
-ok    BalsamFir full at 18.6 h: foot covered, 4632 px of shadow
-ok    WhitePine full at 11.5 h: foot covered, 6798 px of shadow
-ok    WhitePine full at 16.5 h: foot covered, 8400 px of shadow
-ok    WhitePine full at 18.6 h: foot covered, 10801 px of shadow
-ok    WhiteCedar full at 11.5 h: foot covered, 2360 px of shadow
-ok    WhiteCedar full at 16.5 h: foot covered, 2991 px of shadow
-ok    WhiteCedar full at 18.6 h: foot covered, 3942 px of shadow
-ok    WhiteBirch full at 11.5 h: foot covered, 4153 px of shadow
-ok    WhiteBirch full at 16.5 h: foot covered, 5276 px of shadow
-ok    WhiteBirch full at 18.6 h: foot covered, 6970 px of shadow
-ok    WhiteBirch thin at 11.5 h: foot covered, 2960 px of shadow
-ok    WhiteBirch thin at 16.5 h: foot covered, 3905 px of shadow
-ok    WhiteBirch thin at 18.6 h: foot covered, 4915 px of shadow
-ok    WhiteBirch fall at 11.5 h: foot covered, 2753 px of shadow
-ok    WhiteBirch fall at 16.5 h: foot covered, 3641 px of shadow
-ok    WhiteBirch fall at 18.6 h: foot covered, 4708 px of shadow
-ok    WhiteBirch bare at 11.5 h: foot covered, 1555 px of shadow
-ok    WhiteBirch bare at 16.5 h: foot covered, 2230 px of shadow
-ok    WhiteBirch bare at 18.6 h: foot covered, 2759 px of shadow
-ok    RedOak full at 11.5 h: foot covered, 10827 px of shadow
-ok    RedOak full at 16.5 h: foot covered, 13270 px of shadow
-ok    RedOak full at 18.6 h: foot covered, 17367 px of shadow
-ok    RedOak thin at 11.5 h: foot covered, 7524 px of shadow
-ok    RedOak thin at 16.5 h: foot covered, 9571 px of shadow
-ok    RedOak thin at 18.6 h: foot covered, 11978 px of shadow
-ok    RedOak fall at 11.5 h: foot covered, 5995 px of shadow
-ok    RedOak fall at 16.5 h: foot covered, 7451 px of shadow
-ok    RedOak fall at 18.6 h: foot covered, 9567 px of shadow
-ok    RedOak bare at 11.5 h: foot covered, 3875 px of shadow
-ok    RedOak bare at 16.5 h: foot covered, 5051 px of shadow
-ok    RedOak bare at 18.6 h: foot covered, 6313 px of shadow
-ok    TremblingAspen full at 11.5 h: foot covered, 2675 px of shadow
-ok    TremblingAspen full at 16.5 h: foot covered, 3395 px of shadow
-ok    TremblingAspen full at 18.6 h: foot covered, 4440 px of shadow
-ok    TremblingAspen thin at 11.5 h: foot covered, 1966 px of shadow
-ok    TremblingAspen thin at 16.5 h: foot covered, 2609 px of shadow
-ok    TremblingAspen thin at 18.6 h: foot covered, 3251 px of shadow
-ok    TremblingAspen fall at 11.5 h: foot covered, 1509 px of shadow
-ok    TremblingAspen fall at 16.5 h: foot covered, 2133 px of shadow
-ok    TremblingAspen fall at 18.6 h: foot covered, 2662 px of shadow
-ok    TremblingAspen bare at 11.5 h: foot covered, 1164 px of shadow
-ok    TremblingAspen bare at 16.5 h: foot covered, 1762 px of shadow
-ok    TremblingAspen bare at 18.6 h: foot covered, 2140 px of shadow
+ok    RedSpruce full at 11.5 h: the shadow meets the trunk foot (39 foot-side px), 4414 px of shadow
+ok    RedSpruce full at 16.5 h: the shadow meets the trunk foot (34 foot-side px), 5439 px of shadow
+ok    RedSpruce full at 18.6 h: the shadow meets the trunk foot (34 foot-side px), 7238 px of shadow
+ok    RedSpruce full with no sun: 27 px of root-flare shade show, 14 px wide against a trunk 12 px wide (at most 1.5 widths), 10 left of the axis and 15 right (lopsided)
+ok    RedMaple full at 11.5 h: the shadow meets the trunk foot (45 foot-side px), 5305 px of shadow
+ok    RedMaple full at 16.5 h: the shadow meets the trunk foot (41 foot-side px), 6625 px of shadow
+ok    RedMaple full at 18.6 h: the shadow meets the trunk foot (41 foot-side px), 8807 px of shadow
+ok    RedMaple full with no sun: 31 px of root-flare shade show, 16 px wide against a trunk 14 px wide (at most 1.5 widths), 12 left of the axis and 17 right (lopsided)
+ok    RedMaple thin at 11.5 h: the shadow meets the trunk foot (45 foot-side px), 4397 px of shadow
+ok    RedMaple thin at 16.5 h: the shadow meets the trunk foot (41 foot-side px), 5662 px of shadow
+ok    RedMaple thin at 18.6 h: the shadow meets the trunk foot (41 foot-side px), 7333 px of shadow
+ok    RedMaple thin with no sun: 31 px of root-flare shade show, 16 px wide against a trunk 14 px wide (at most 1.5 widths), 12 left of the axis and 17 right (lopsided)
+ok    RedMaple fall at 11.5 h: the shadow meets the trunk foot (45 foot-side px), 4627 px of shadow
+ok    RedMaple fall at 16.5 h: the shadow meets the trunk foot (41 foot-side px), 5857 px of shadow
+ok    RedMaple fall at 18.6 h: the shadow meets the trunk foot (41 foot-side px), 7588 px of shadow
+ok    RedMaple fall with no sun: 31 px of root-flare shade show, 16 px wide against a trunk 14 px wide (at most 1.5 widths), 12 left of the axis and 17 right (lopsided)
+ok    RedMaple bare at 11.5 h: the shadow meets the trunk foot (45 foot-side px), 3113 px of shadow
+ok    RedMaple bare at 16.5 h: the shadow meets the trunk foot (41 foot-side px), 4201 px of shadow
+ok    RedMaple bare at 18.6 h: the shadow meets the trunk foot (41 foot-side px), 5297 px of shadow
+ok    RedMaple bare with no sun: 31 px of root-flare shade show, 16 px wide against a trunk 14 px wide (at most 1.5 widths), 12 left of the axis and 17 right (lopsided)
+ok    Tamarack full at 11.5 h: the shadow meets the trunk foot (22 foot-side px), 2138 px of shadow
+ok    Tamarack full at 16.5 h: the shadow meets the trunk foot (17 foot-side px), 2727 px of shadow
+ok    Tamarack full at 18.6 h: the shadow meets the trunk foot (17 foot-side px), 3623 px of shadow
+ok    Tamarack full with no sun: 18 px of root-flare shade show, 11 px wide against a trunk 9 px wide (at most 1.5 widths), 5 left of the axis and 11 right (lopsided)
+ok    Tamarack thin at 11.5 h: the shadow meets the trunk foot (22 foot-side px), 2004 px of shadow
+ok    Tamarack thin at 16.5 h: the shadow meets the trunk foot (17 foot-side px), 2543 px of shadow
+ok    Tamarack thin at 18.6 h: the shadow meets the trunk foot (17 foot-side px), 3315 px of shadow
+ok    Tamarack thin with no sun: 18 px of root-flare shade show, 11 px wide against a trunk 9 px wide (at most 1.5 widths), 5 left of the axis and 11 right (lopsided)
+ok    Tamarack fall at 11.5 h: the shadow meets the trunk foot (22 foot-side px), 2023 px of shadow
+ok    Tamarack fall at 16.5 h: the shadow meets the trunk foot (17 foot-side px), 2601 px of shadow
+ok    Tamarack fall at 18.6 h: the shadow meets the trunk foot (17 foot-side px), 3399 px of shadow
+ok    Tamarack fall with no sun: 18 px of root-flare shade show, 11 px wide against a trunk 9 px wide (at most 1.5 widths), 5 left of the axis and 11 right (lopsided)
+ok    Tamarack bare at 11.5 h: the shadow meets the trunk foot (22 foot-side px), 1680 px of shadow
+ok    Tamarack bare at 16.5 h: the shadow meets the trunk foot (17 foot-side px), 2173 px of shadow
+ok    Tamarack bare at 18.6 h: the shadow meets the trunk foot (17 foot-side px), 2751 px of shadow
+ok    Tamarack bare with no sun: 18 px of root-flare shade show, 11 px wide against a trunk 9 px wide (at most 1.5 widths), 5 left of the axis and 11 right (lopsided)
+ok    BlackSpruce full at 11.5 h: the shadow meets the trunk foot (24 foot-side px), 854 px of shadow
+ok    BlackSpruce full at 16.5 h: the shadow meets the trunk foot (20 foot-side px), 1116 px of shadow
+ok    BlackSpruce full at 18.6 h: the shadow meets the trunk foot (20 foot-side px), 1473 px of shadow
+ok    BlackSpruce full with no sun: 16 px of root-flare shade show, 8 px wide against a trunk 6 px wide (at most 1.5 widths), 5 left of the axis and 9 right (lopsided)
+ok    BalsamFir full at 11.5 h: the shadow meets the trunk foot (22 foot-side px), 2902 px of shadow
+ok    BalsamFir full at 16.5 h: the shadow meets the trunk foot (17 foot-side px), 3660 px of shadow
+ok    BalsamFir full at 18.6 h: the shadow meets the trunk foot (17 foot-side px), 4841 px of shadow
+ok    BalsamFir full with no sun: 18 px of root-flare shade show, 11 px wide against a trunk 9 px wide (at most 1.5 widths), 5 left of the axis and 11 right (lopsided)
+ok    WhitePine full at 11.5 h: the shadow meets the trunk foot (69 foot-side px), 6158 px of shadow
+ok    WhitePine full at 16.5 h: the shadow meets the trunk foot (64 foot-side px), 7708 px of shadow
+ok    WhitePine full at 18.6 h: the shadow meets the trunk foot (64 foot-side px), 10102 px of shadow
+ok    WhitePine full with no sun: 46 px of root-flare shade show, 23 px wide against a trunk 22 px wide (at most 1.5 widths), 21 left of the axis and 23 right (lopsided)
+ok    WhiteCedar full at 11.5 h: the shadow meets the trunk foot (33 foot-side px), 2221 px of shadow
+ok    WhiteCedar full at 16.5 h: the shadow meets the trunk foot (44 foot-side px), 2823 px of shadow
+ok    WhiteCedar full at 18.6 h: the shadow meets the trunk foot (38 foot-side px), 3761 px of shadow
+ok    WhiteCedar full with no sun: 21 px of root-flare shade show, 10 px wide against a trunk 7 px wide (at most 1.5 widths), 6 left of the axis and 13 right (lopsided)
+ok    WhiteBirch full at 11.5 h: the shadow meets the trunk foot (22 foot-side px), 4005 px of shadow
+ok    WhiteBirch full at 16.5 h: the shadow meets the trunk foot (15 foot-side px), 5123 px of shadow
+ok    WhiteBirch full at 18.6 h: the shadow meets the trunk foot (15 foot-side px), 6814 px of shadow
+ok    WhiteBirch full with no sun: 16 px of root-flare shade show, 10 px wide against a trunk 9 px wide (at most 1.5 widths), 5 left of the axis and 9 right (lopsided)
+ok    WhiteBirch thin at 11.5 h: the shadow meets the trunk foot (22 foot-side px), 3254 px of shadow
+ok    WhiteBirch thin at 16.5 h: the shadow meets the trunk foot (15 foot-side px), 4295 px of shadow
+ok    WhiteBirch thin at 18.6 h: the shadow meets the trunk foot (15 foot-side px), 5504 px of shadow
+ok    WhiteBirch thin with no sun: 16 px of root-flare shade show, 10 px wide against a trunk 9 px wide (at most 1.5 widths), 5 left of the axis and 9 right (lopsided)
+ok    WhiteBirch fall at 11.5 h: the shadow meets the trunk foot (22 foot-side px), 3110 px of shadow
+ok    WhiteBirch fall at 16.5 h: the shadow meets the trunk foot (15 foot-side px), 4134 px of shadow
+ok    WhiteBirch fall at 18.6 h: the shadow meets the trunk foot (15 foot-side px), 5326 px of shadow
+ok    WhiteBirch fall with no sun: 16 px of root-flare shade show, 10 px wide against a trunk 9 px wide (at most 1.5 widths), 5 left of the axis and 9 right (lopsided)
+ok    WhiteBirch bare at 11.5 h: the shadow meets the trunk foot (22 foot-side px), 2262 px of shadow
+ok    WhiteBirch bare at 16.5 h: the shadow meets the trunk foot (15 foot-side px), 3167 px of shadow
+ok    WhiteBirch bare at 18.6 h: the shadow meets the trunk foot (15 foot-side px), 3916 px of shadow
+ok    WhiteBirch bare with no sun: 16 px of root-flare shade show, 10 px wide against a trunk 9 px wide (at most 1.5 widths), 5 left of the axis and 9 right (lopsided)
+ok    RedOak full at 11.5 h: the shadow meets the trunk foot (63 foot-side px), 10232 px of shadow
+ok    RedOak full at 16.5 h: the shadow meets the trunk foot (58 foot-side px), 12645 px of shadow
+ok    RedOak full at 18.6 h: the shadow meets the trunk foot (58 foot-side px), 16754 px of shadow
+ok    RedOak full with no sun: 42 px of root-flare shade show, 21 px wide against a trunk 19 px wide (at most 1.5 widths), 17 left of the axis and 23 right (lopsided)
+ok    RedOak thin at 11.5 h: the shadow meets the trunk foot (63 foot-side px), 8410 px of shadow
+ok    RedOak thin at 16.5 h: the shadow meets the trunk foot (58 foot-side px), 10648 px of shadow
+ok    RedOak thin at 18.6 h: the shadow meets the trunk foot (58 foot-side px), 13611 px of shadow
+ok    RedOak thin with no sun: 42 px of root-flare shade show, 21 px wide against a trunk 19 px wide (at most 1.5 widths), 17 left of the axis and 23 right (lopsided)
+ok    RedOak fall at 11.5 h: the shadow meets the trunk foot (63 foot-side px), 7483 px of shadow
+ok    RedOak fall at 16.5 h: the shadow meets the trunk foot (58 foot-side px), 9524 px of shadow
+ok    RedOak fall at 18.6 h: the shadow meets the trunk foot (58 foot-side px), 12112 px of shadow
+ok    RedOak fall with no sun: 42 px of root-flare shade show, 21 px wide against a trunk 19 px wide (at most 1.5 widths), 17 left of the axis and 23 right (lopsided)
+ok    RedOak bare at 11.5 h: the shadow meets the trunk foot (63 foot-side px), 6429 px of shadow
+ok    RedOak bare at 16.5 h: the shadow meets the trunk foot (58 foot-side px), 8359 px of shadow
+ok    RedOak bare at 18.6 h: the shadow meets the trunk foot (58 foot-side px), 10411 px of shadow
+ok    RedOak bare with no sun: 42 px of root-flare shade show, 21 px wide against a trunk 19 px wide (at most 1.5 widths), 17 left of the axis and 23 right (lopsided)
+ok    TremblingAspen full at 11.5 h: the shadow meets the trunk foot (25 foot-side px), 2538 px of shadow
+ok    TremblingAspen full at 16.5 h: the shadow meets the trunk foot (19 foot-side px), 3257 px of shadow
+ok    TremblingAspen full at 18.6 h: the shadow meets the trunk foot (19 foot-side px), 4300 px of shadow
+ok    TremblingAspen full with no sun: 17 px of root-flare shade show, 9 px wide against a trunk 7 px wide (at most 1.5 widths), 5 left of the axis and 10 right (lopsided)
+ok    TremblingAspen thin at 11.5 h: the shadow meets the trunk foot (25 foot-side px), 2022 px of shadow
+ok    TremblingAspen thin at 16.5 h: the shadow meets the trunk foot (19 foot-side px), 2758 px of shadow
+ok    TremblingAspen thin at 18.6 h: the shadow meets the trunk foot (19 foot-side px), 3540 px of shadow
+ok    TremblingAspen thin with no sun: 17 px of root-flare shade show, 9 px wide against a trunk 7 px wide (at most 1.5 widths), 5 left of the axis and 10 right (lopsided)
+ok    TremblingAspen fall at 11.5 h: the shadow meets the trunk foot (25 foot-side px), 1522 px of shadow
+ok    TremblingAspen fall at 16.5 h: the shadow meets the trunk foot (19 foot-side px), 2209 px of shadow
+ok    TremblingAspen fall at 18.6 h: the shadow meets the trunk foot (19 foot-side px), 2796 px of shadow
+ok    TremblingAspen fall with no sun: 17 px of root-flare shade show, 9 px wide against a trunk 7 px wide (at most 1.5 widths), 5 left of the axis and 10 right (lopsided)
+ok    TremblingAspen bare at 11.5 h: the shadow meets the trunk foot (25 foot-side px), 1276 px of shadow
+ok    TremblingAspen bare at 16.5 h: the shadow meets the trunk foot (19 foot-side px), 1949 px of shadow
+ok    TremblingAspen bare at 18.6 h: the shadow meets the trunk foot (19 foot-side px), 2445 px of shadow
+ok    TremblingAspen bare with no sun: 17 px of root-flare shade show, 9 px wide against a trunk 7 px wide (at most 1.5 widths), 5 left of the axis and 10 right (lopsided)

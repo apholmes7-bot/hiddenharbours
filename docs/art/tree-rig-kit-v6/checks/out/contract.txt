@@ -62,21 +62,21 @@ ok    RedSpruce/pole cell 123x229 pivot 61,224 sway sheet 492x916 fits 2048
 ok    RedSpruce/pole metres: 8.82
 ok    RedSpruce/mature cell 176x321 pivot 90,316 sway sheet 704x1284 fits 2048
 ok    RedSpruce/mature metres: 12.6
-ok    RedMaple/sapling cell 68x71 pivot 32,66 sway sheet 272x284 fits 2048
+ok    RedMaple/sapling cell 70x74 pivot 34,69 sway sheet 280x296 fits 2048
 ok    RedMaple/sapling metres: 2.64
-ok    RedMaple/young cell 111x128 pivot 57,123 sway sheet 444x512 fits 2048
+ok    RedMaple/young cell 118x131 pivot 60,126 sway sheet 472x524 fits 2048
 ok    RedMaple/young metres: 5.4
-ok    RedMaple/pole cell 164x189 pivot 82,184 sway sheet 656x756 fits 2048
+ok    RedMaple/pole cell 171x191 pivot 84,186 sway sheet 684x764 fits 2048
 ok    RedMaple/pole metres: 8.4
-ok    RedMaple/mature cell 239x310 pivot 118,304 sway sheet 956x1240 fits 2048
+ok    RedMaple/mature cell 254x316 pivot 125,310 sway sheet 1016x1264 fits 2048
 ok    RedMaple/mature metres: 12
-ok    Tamarack/sapling cell 51x69 pivot 25,62 sway sheet 204x276 fits 2048
+ok    Tamarack/sapling cell 53x71 pivot 26,64 sway sheet 212x284 fits 2048
 ok    Tamarack/sapling metres: 2.24
-ok    Tamarack/young cell 70x125 pivot 34,120 sway sheet 280x500 fits 2048
+ok    Tamarack/young cell 70x126 pivot 34,121 sway sheet 280x504 fits 2048
 ok    Tamarack/young metres: 4.59
-ok    Tamarack/pole cell 105x187 pivot 52,182 sway sheet 420x748 fits 2048
+ok    Tamarack/pole cell 110x189 pivot 55,184 sway sheet 440x756 fits 2048
 ok    Tamarack/pole metres: 7.14
-ok    Tamarack/mature cell 147x262 pivot 73,257 sway sheet 588x1048 fits 2048
+ok    Tamarack/mature cell 153x263 pivot 76,258 sway sheet 612x1052 fits 2048
 ok    Tamarack/mature metres: 10.2
 ok    BlackSpruce/sapling cell 47x55 pivot 24,45 sway sheet 188x220 fits 2048
 ok    BlackSpruce/sapling metres: 1.45
@@ -110,29 +110,29 @@ ok    WhiteCedar/pole cell 94x156 pivot 45,144 sway sheet 376x624 fits 2048
 ok    WhiteCedar/pole metres: 5.46
 ok    WhiteCedar/mature cell 132x220 pivot 67,202 sway sheet 528x880 fits 2048
 ok    WhiteCedar/mature metres: 7.8
-ok    WhiteBirch/sapling cell 62x65 pivot 31,60 sway sheet 248x260 fits 2048
+ok    WhiteBirch/sapling cell 63x66 pivot 31,61 sway sheet 252x264 fits 2048
 ok    WhiteBirch/sapling metres: 2.24
-ok    WhiteBirch/young cell 99x116 pivot 50,111 sway sheet 396x464 fits 2048
+ok    WhiteBirch/young cell 102x117 pivot 52,112 sway sheet 408x468 fits 2048
 ok    WhiteBirch/young metres: 4.59
-ok    WhiteBirch/pole cell 145x173 pivot 72,168 sway sheet 580x692 fits 2048
+ok    WhiteBirch/pole cell 149x173 pivot 74,168 sway sheet 596x692 fits 2048
 ok    WhiteBirch/pole metres: 7.14
-ok    WhiteBirch/mature cell 213x269 pivot 106,264 sway sheet 852x1076 fits 2048
+ok    WhiteBirch/mature cell 216x270 pivot 109,265 sway sheet 864x1080 fits 2048
 ok    WhiteBirch/mature metres: 10.2
-ok    RedOak/sapling cell 83x75 pivot 41,70 sway sheet 332x300 fits 2048
+ok    RedOak/sapling cell 85x75 pivot 41,70 sway sheet 340x300 fits 2048
 ok    RedOak/sapling metres: 2.9
-ok    RedOak/young cell 160x144 pivot 80,139 sway sheet 640x576 fits 2048
+ok    RedOak/young cell 162x145 pivot 82,140 sway sheet 648x580 fits 2048
 ok    RedOak/young metres: 5.94
-ok    RedOak/pole cell 242x224 pivot 117,219 sway sheet 968x896 fits 2048
+ok    RedOak/pole cell 244x224 pivot 118,219 sway sheet 976x896 fits 2048
 ok    RedOak/pole metres: 9.24
-ok    RedOak/mature cell 348x333 pivot 173,327 sway sheet 1392x1332 fits 2048
+ok    RedOak/mature cell 350x334 pivot 175,328 sway sheet 1400x1336 fits 2048
 ok    RedOak/mature metres: 13.2
-ok    TremblingAspen/sapling cell 56x68 pivot 27,63 sway sheet 224x272 fits 2048
+ok    TremblingAspen/sapling cell 56x69 pivot 27,64 sway sheet 224x276 fits 2048
 ok    TremblingAspen/sapling metres: 2.38
-ok    TremblingAspen/young cell 83x123 pivot 41,118 sway sheet 332x492 fits 2048
+ok    TremblingAspen/young cell 83x124 pivot 41,119 sway sheet 332x496 fits 2048
 ok    TremblingAspen/young metres: 4.86
 ok    TremblingAspen/pole cell 119x176 pivot 58,171 sway sheet 476x704 fits 2048
 ok    TremblingAspen/pole metres: 7.56
-ok    TremblingAspen/mature cell 166x287 pivot 83,282 sway sheet 664x1148 fits 2048
+ok    TremblingAspen/mature cell 166x288 pivot 83,283 sway sheet 664x1152 fits 2048
 ok    TremblingAspen/mature metres: 10.8
 ok    sheetSpec refuses a stage NAME (pass 4 returned a degenerate cell)
 ok    an unknown species key throws (pass 4 drew the default tree)

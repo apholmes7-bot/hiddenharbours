@@ -15,7 +15,7 @@
   ],
   "rig": "Art/treeIsoRig6.js",
   "exportSymbol": "TreeRig6",
-  "derivedFromRigSha256": "6e575d218bb85b52771cf41eb2818cdc8165a90023506ca554b7a93d1ad036cc",
+  "derivedFromRigSha256": "2997069bb40313a586abab45714da26cfd11a5dbeb863df31ac579cad803c7ef",
   "species": "BalsamFir",
   "frame": {
     "units": "metres (scene)",
@@ -91,27 +91,27 @@
       "summer": {
         "folA": [
           "#13241D",
-          "#19322C",
-          "#265033",
-          "#4E7348"
+          "#243A2E",
+          "#284C3A",
+          "#506E4F"
         ],
         "folB": [
           "#13241D",
-          "#19322C",
-          "#265033",
-          "#4E7348"
+          "#243A2E",
+          "#284C3A",
+          "#506E4F"
         ],
         "bark": [
           "#13241D",
-          "#212525",
+          "#241A14",
           "#382D24",
           "#6F5942"
         ],
         "twig": [
           "#13241D",
-          "#212525",
+          "#241A14",
           "#382D24",
-          "#6F5942"
+          "#382D24"
         ],
         "snow": [
           "#6E7A80",
@@ -122,28 +122,28 @@
       },
       "flush": {
         "folA": [
-          "#19322C",
-          "#265033",
-          "#4E7348",
-          "#4E7348"
+          "#243A2E",
+          "#284C3A",
+          "#506E4F",
+          "#506E4F"
         ],
         "folB": [
           "#13241D",
-          "#19322C",
-          "#265033",
-          "#4E7348"
+          "#243A2E",
+          "#284C3A",
+          "#506E4F"
         ],
         "bark": [
           "#13241D",
-          "#212525",
+          "#241A14",
           "#382D24",
           "#6F5942"
         ],
         "twig": [
           "#13241D",
-          "#212525",
+          "#241A14",
           "#382D24",
-          "#6F5942"
+          "#382D24"
         ],
         "snow": [
           "#6E7A80",
@@ -152,7 +152,9 @@
           "#E8EEF0"
         ]
       }
-    }
+    },
+    "peak_variants": 1,
+    "peak_pick": "variant = floor(frac(u · 4.618) · peak_variants), u the per-tree number that also staggers the year; variant 0 is the plain state row, variant v ≥ 1 the row named state/(v+1)"
   },
   "LIGHT": {
     "baked": false,
