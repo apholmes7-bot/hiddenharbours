@@ -41,10 +41,11 @@ namespace HiddenHarbours.Tests.PlayMode
         private const string CleanupSceneName = "CastAshoreCleanup";
         private const string SkipperOwnerPath = "Assets/_Project/Data/Boats/Owners/MacdonaldRoss.asset";
 
-        /// <summary>St Peters' villager who wears the same art def as Ross MacDonald's skipper (HandIso).
-        /// Until 2026-11-25 this was Basil in Leo Arsenault's skipper's def; Basil now wears his own outfit
-        /// (BasilIso, charskin.basil), which no boat's skipper wears, so the pair moved to one that still
-        /// shares a def.</summary>
+        /// <summary>The St Peters villager whose own art def is also put aboard a boat as its skipper, so one
+        /// skinned def is drawn in two places in one world. Until 2026-11-25 this was Basil in Leo Arsenault's
+        /// skipper's def, then Junior in Ross MacDonald's (both the deckhand). Since every villager wears an
+        /// outfit of their own, no committed boat owner shares a St Peters villager's def any more, so the test
+        /// puts the villager's own def aboard a clone of a committed owner (<see cref="TheSharedDefVillager"/>).</summary>
         private const string SharedDefVillagerName = "JuniorPoirier";
 
         /// <summary>St Peters stands six routines today. Fewer means the scene lost villagers, and a check
@@ -539,30 +540,31 @@ namespace HiddenHarbours.Tests.PlayMode
         private static string PathOf(Transform t) =>
             t.parent == null ? t.name : $"{PathOf(t.parent)}/{t.name}";
 
-        /// <summary>Junior, who wears Ross MacDonald's skipper's own art def, and that def's skin: one skinned
-        /// def in two places, from the committed data.</summary>
+        /// <summary>Junior as the scene places him, and his own art def's skin, with that SAME def put aboard a
+        /// clone of Ross MacDonald's committed boat as its skipper: one skinned def in two places in one world.
+        /// The committed owner asset is never written; only its clone names Junior's def.</summary>
         private IsoCharacterSprite TheSharedDefVillager(out BoatOwnerDef owner, out CharacterSkinDef skin)
         {
             IsoCharacterSprite villager = Villagers().SingleOrDefault(v => v.name == SharedDefVillagerName);
             Assert.IsNotNull(villager, $"harness: St Peters has no villager named '{SharedDefVillagerName}'");
+            CharacterVisualDef sharedDef = villager.Visual;
+            Assert.IsNotNull(sharedDef, $"harness: {SharedDefVillagerName} wears no art def");
 
             BoatOwnerDef committedOwner = Load<BoatOwnerDef>(SkipperOwnerPath);
-            CharacterVisualDef committedDef = committedOwner.Skipper;
-            Assert.IsNotNull(committedDef, $"harness: {SkipperOwnerPath} names no skipper");
-            Assert.AreSame(committedDef, villager.Visual,
-                $"harness: {SharedDefVillagerName} wears '{villager.Visual?.name}', not '{committedDef.name}' like " +
-                $"'{committedOwner.Id}''s skipper, so this is no longer one def in two places");
+            Assert.IsNotNull(committedOwner.Skipper, $"harness: {SkipperOwnerPath} names no skipper, so no one is aboard");
             Assert.Greater(committedOwner.AboardCount(), 0, $"harness: '{committedOwner.Id}' has no room aboard");
 
-            skin = committedDef.Skin;
-            Assert.IsNotNull(skin, $"harness: '{committedDef.name}' links no CharacterSkinDef");
+            skin = sharedDef.Skin;
+            Assert.IsNotNull(skin, $"harness: '{sharedDef.name}' links no CharacterSkinDef");
             Assert.IsTrue(skin.IsUsable(), $"harness: '{skin.Id}' is not usable, so no figure could be built from it");
             Assert.IsTrue(skin.DrawsAsMesh(CharacterSkinStateMap.Idle),
                 $"harness: '{skin.Id}' does not switch on '{CharacterSkinStateMap.Idle}'");
 
-            // A clone of the owner, so the committed asset is never written; it names the same skipper def.
+            // A clone of the owner, so the committed asset is never written; its skipper is the villager's own def.
             owner = Object.Instantiate(committedOwner);
             owner.name = committedOwner.name;
+            owner.Skipper = sharedDef;
+            Assert.AreSame(villager.Visual, owner.Skipper, "harness: the clone does not carry the villager's own def aboard");
             _spawned.Add(owner);
             return villager;
         }
